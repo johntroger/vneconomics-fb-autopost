@@ -13,10 +13,43 @@ if ($code === '') {
 
 $pdo = getDbConnection();
 $record = null;
+$bookRecord = null;
 if ($pdo) {
-    $stmt = $pdo->prepare("SELECT * FROM user_nfts WHERE verify_code = :c LIMIT 1");
-    $stmt->execute([':c' => $code]);
-    $record = $stmt->fetch();
+    try {
+        $bStmt = $pdo->prepare("SELECT * FROM vne_book_nfts WHERE verify_code = :c LIMIT 1");
+        $bStmt->execute([':c' => $code]);
+        $bookRecord = $bStmt->fetch();
+    } catch (\Throwable $e) {}
+
+    if (!$bookRecord) {
+        $stmt = $pdo->prepare("SELECT * FROM user_nfts WHERE verify_code = :c LIMIT 1");
+        $stmt->execute([':c' => $code]);
+        $record = $stmt->fetch();
+    }
+}
+
+if ($bookRecord) {
+    $cover = trim((string)($bookRecord['cover_image'] ?? ''));
+    if ($cover === '') {
+        $cover = 'https://vneconomics.com/logo-vneconomics.png';
+    } elseif (!str_starts_with($cover, 'http')) {
+        $cover = 'https://vneconomics.com/' . ltrim($cover, '/');
+    }
+    header('Content-Type: application/json; charset=utf-8');
+    echo json_encode([
+        'name'         => $bookRecord['book_title'] . ' (' . $code . ')',
+        'description'  => 'Chứng nhận Sở hữu Sách Độc bản 1-of-1 On-chain - VNEconomics (vneconomics.com). Chủ sở hữu: ' . ($bookRecord['owner_name'] ?? '') . '. Mã SHA-256: ' . ($bookRecord['sha256_proof'] ?? ''),
+        'image'        => $cover,
+        'external_url' => 'https://vneconomics.com/verify/' . rawurlencode($code),
+        'attributes'   => [
+            ['trait_type' => 'Tựa Sách', 'value' => $bookRecord['book_title'] ?? ''],
+            ['trait_type' => 'Chủ Sở Hữu', 'value' => $bookRecord['owner_name'] ?? ''],
+            ['trait_type' => 'Mã Xác Thực', 'value' => $code],
+            ['trait_type' => 'Bằng Chứng SHA-256', 'value' => $bookRecord['sha256_proof'] ?? ''],
+            ['trait_type' => 'Sổ Cái', 'value' => $bookRecord['network'] ?? 'Ethereum Sepolia Testnet'],
+        ],
+    ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    exit;
 }
 
 $title = $record['title'] ?? 'VNEconomics Digital Certificate (Testnet)';

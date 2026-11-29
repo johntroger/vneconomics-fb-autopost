@@ -16,7 +16,7 @@ import type { CatalogProduct } from '../../core/data/catalogService.ts';
 import { handleCoverImageError, resolveCoverOrLogo } from '../../core/data/catalogService.ts';
 import { useTranslation } from '../../core/i18n/index.ts';
 import { getSavedProfile } from '../account/accountService.ts';
-import { detectCardanoWallets } from '../web3/multiChainWalletService.ts';
+import { detectCardanoWallets, formatWalletError } from '../web3/multiChainWalletService.ts';
 import {
   formatShortWallet,
   getBookNftBySlug,
@@ -41,7 +41,7 @@ export const BookNftMintModal: React.FC<BookNftMintModalProps> = ({
   const profile = getSavedProfile();
 
   const [ownerName, setOwnerName] = useState(profile?.displayName || '');
-  const [mintingMode, setMintingMode] = useState<'evm' | 'cardano' | 'sandbox' | null>(null);
+  const [mintingMode, setMintingMode] = useState<'evm' | 'cardano' | null>(null);
   const [errorMsg, setErrorMsg] = useState('');
   const [mintedRecord, setMintedRecord] = useState<BookNftRecord | null>(null);
   const [existingOwner, setExistingOwner] = useState<BookNftRecord | null>(null);
@@ -67,7 +67,7 @@ export const BookNftMintModal: React.FC<BookNftMintModalProps> = ({
   const { src: coverSrc, isFallbackLogo } = resolveCoverOrLogo(book.cover_image);
   const activeRecord = mintedRecord || existingOwner;
 
-  const handleMint = async (mode: 'evm' | 'cardano' | 'sandbox', cardanoWalletId?: string) => {
+  const handleMint = async (mode: 'evm' | 'cardano', cardanoWalletId?: string) => {
     setErrorMsg('');
     setMintingMode(mode);
     try {
@@ -95,11 +95,10 @@ export const BookNftMintModal: React.FC<BookNftMintModalProps> = ({
       }
     } catch (err) {
       setErrorMsg(
-        err instanceof Error
-          ? err.message
-          : isEn
-            ? 'Could not mint Book NFT.'
-            : 'Không thể đúc NFT Sách.',
+        formatWalletError(
+          err,
+          isEn ? 'Could not mint Book NFT.' : 'Không thể đúc NFT Sách trên ví Testnet.',
+        ),
       );
     } finally {
       setMintingMode(null);
@@ -213,14 +212,30 @@ export const BookNftMintModal: React.FC<BookNftMintModalProps> = ({
                 </div>
               </dl>
 
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <Link
-                  to={`/verify/${activeRecord.verify_code}`}
-                  onClick={onClose}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-bold transition-colors"
-                >
-                  {isEn ? 'View Public Certificate' : 'Xem Chứng nhận Độc bản'} <ExternalLink className="w-3.5 h-3.5" />
-                </Link>
+              <div className="flex flex-wrap items-center justify-between gap-2.5">
+                <div className="flex flex-wrap items-center gap-2">
+                  {activeRecord.contract_address.startsWith('0x') && (
+                    <a
+                      href={
+                        activeRecord.network.toLowerCase().includes('base')
+                          ? `https://base-sepolia.blockscout.com/token/${activeRecord.contract_address}/instance/${activeRecord.token_id}`
+                          : `https://eth-sepolia.blockscout.com/token/${activeRecord.contract_address}/instance/${activeRecord.token_id}`
+                      }
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors"
+                    >
+                      {isEn ? 'View on Blockscout' : 'Xem NFT trên Blockscout'} <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  )}
+                  <Link
+                    to={`/verify/${activeRecord.verify_code}`}
+                    onClick={onClose}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-bold transition-colors"
+                  >
+                    {isEn ? 'View Public Certificate' : 'Xem Chứng nhận Độc bản'} <ExternalLink className="w-3.5 h-3.5" />
+                  </Link>
+                </div>
                 <button
                   type="button"
                   onClick={onClose}
@@ -249,63 +264,51 @@ export const BookNftMintModal: React.FC<BookNftMintModalProps> = ({
                 <button
                   type="button"
                   disabled={mintingMode !== null}
-                  onClick={() => handleMint('sandbox')}
+                  onClick={() => handleMint('evm')}
                   className="w-full py-3 px-4 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors shadow-sm disabled:opacity-50"
                 >
-                  {mintingMode === 'sandbox' ? (
+                  {mintingMode === 'evm' ? (
                     <Loader2 className="w-4 h-4 animate-spin" />
                   ) : (
-                    <Sparkles className="w-4 h-4 text-amber-300" />
+                    <Wallet className="w-4 h-4 text-amber-300" />
                   )}
-                  {mintingMode === 'sandbox'
+                  {mintingMode === 'evm'
                     ? isEn
-                      ? 'Minting 1-of-1 Book NFT...'
-                      : 'Đang đúc NFT Sách Độc bản...'
+                      ? 'Confirming On-Chain Mint in Wallet...'
+                      : 'Đang xác nhận đúc On-Chain trên ví Testnet...'
                     : isEn
-                      ? 'Claim & Mint 1-of-1 Book NFT Now ($0 Testnet Sandbox)'
-                      : 'Đúc NFT Sở hữu Sách Đầu tiên Ngay (0đ Sandbox)'}
+                      ? 'Mint 1-of-1 Book NFT via EVM Testnet (Sepolia)'
+                      : 'Đúc NFT Sách On-Chain qua Ví EVM Testnet (Sepolia)'}
                 </button>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {cardanoWallets.length > 0 ? (
                   <button
                     type="button"
                     disabled={mintingMode !== null}
-                    onClick={() => handleMint('evm')}
-                    className="py-2.5 px-3 rounded-xl border border-slate-300 dark:border-ink-700 bg-slate-50 dark:bg-ink-800 hover:border-[#146EBE] text-xs font-semibold inline-flex items-center justify-center gap-1.5 disabled:opacity-50"
+                    onClick={() => handleMint('cardano', cardanoWallets[0])}
+                    className="w-full py-2.5 px-3 rounded-xl border border-slate-300 dark:border-ink-700 bg-slate-50 dark:bg-ink-800 hover:border-[#146EBE] text-xs font-semibold inline-flex items-center justify-center gap-1.5 disabled:opacity-50"
                   >
-                    <Wallet className="w-3.5 h-3.5 text-[#146EBE]" />
-                    {mintingMode === 'evm'
-                      ? isEn
-                        ? 'Connecting EVM...'
-                        : 'Đang kết nối EVM...'
-                      : isEn
-                        ? 'Mint via EVM Testnet'
-                        : 'Đúc qua Ví EVM Testnet'}
+                    <Sparkles className="w-3.5 h-3.5 text-editorial-navy dark:text-sky-400" />
+                    {isEn
+                      ? `Mint via Cardano Preprod (${cardanoWallets[0].toUpperCase()})`
+                      : `Đúc qua Ví Cardano Preprod (${cardanoWallets[0].toUpperCase()})`}
                   </button>
+                ) : (
+                  <Link
+                    to="/cardano-hub/"
+                    onClick={onClose}
+                    className="w-full py-2.5 px-3 rounded-xl border border-slate-300 dark:border-ink-700 bg-slate-50 dark:bg-ink-800 hover:border-[#146EBE] text-xs font-semibold inline-flex items-center justify-center gap-1.5"
+                  >
+                    <Wallet className="w-3.5 h-3.5 text-editorial-navy dark:text-sky-400" />
+                    {isEn ? 'Connect EVM / Cardano Testnet Wallet' : 'Kết nối Ví EVM / Cardano Testnet'}
+                  </Link>
+                )}
 
-                  {cardanoWallets.length > 0 ? (
-                    <button
-                      type="button"
-                      disabled={mintingMode !== null}
-                      onClick={() => handleMint('cardano', cardanoWallets[0])}
-                      className="py-2.5 px-3 rounded-xl border border-slate-300 dark:border-ink-700 bg-slate-50 dark:bg-ink-800 hover:border-[#146EBE] text-xs font-semibold inline-flex items-center justify-center gap-1.5 disabled:opacity-50"
-                    >
-                      <Wallet className="w-3.5 h-3.5 text-editorial-navy dark:text-sky-400" />
-                      {isEn
-                        ? `Mint via Cardano (${cardanoWallets[0].toUpperCase()})`
-                        : `Đúc qua Cardano (${cardanoWallets[0].toUpperCase()})`}
-                    </button>
-                  ) : (
-                    <Link
-                      to="/cardano-hub/"
-                      onClick={onClose}
-                      className="py-2.5 px-3 rounded-xl border border-slate-300 dark:border-ink-700 bg-slate-50 dark:bg-ink-800 hover:border-[#146EBE] text-xs font-semibold inline-flex items-center justify-center gap-1.5"
-                    >
-                      <Wallet className="w-3.5 h-3.5 text-editorial-navy dark:text-sky-400" />
-                      {isEn ? 'Connect Cardano CIP-30' : 'Kết nối Ví Cardano CIP-30'}
-                    </Link>
-                  )}
-                </div>
+                <p className="text-[11px] text-ink-500 text-center">
+                  {isEn
+                    ? 'On-chain Testnet minting only ($0 real money). Minted ERC-721 NFTs appear live on Blockscout.'
+                    : 'Bắt buộc đúc thật qua ví Testnet (0đ tiền thật). NFT ERC-721 sau khi đúc sẽ hiển thị trực tiếp ảnh & metadata trên Blockscout.'}
+                </p>
               </div>
             </div>
           )}

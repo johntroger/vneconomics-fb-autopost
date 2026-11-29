@@ -181,21 +181,69 @@ export async function mintExclusiveBookNft(params: {
     network = `Cardano Preprod Testnet (${walletId.toUpperCase()})`;
     contractAddress = `cardano-cip25-preprod-${walletId}`;
   } else {
-    const seed = await computeSha256Hex(`${ownerName}|${profile?.uid || 'guest'}|vne-sandbox`);
-    ownerAddress = `0x${seed.slice(0, 40)}`;
+    return {
+      ok: false,
+      message: en
+        ? 'Minting requires a real Testnet wallet (MetaMask / Rabby on Ethereum or Base Sepolia, or Cardano Preprod).'
+        : 'Đúc NFT bắt buộc phải kết nối ví Testnet thật (MetaMask / Rabby trên Ethereum hoặc Base Sepolia, hoặc ví Cardano Preprod).',
+    };
   }
 
   const mintedAt = new Date().toISOString();
   const verifyCode = `VNE-BOOK-${Date.now().toString(36).toUpperCase()}`;
   const sha256Proof = await computeSha256Hex(`vne-book-1of1|${bookKey}|${ownerAddress}|${mintedAt}`);
-  const metadataUri = `https://vneconomics.com/api/nft_metadata.php?code=${encodeURIComponent(verifyCode)}`;
 
-  let txHash = `0x${sha256Proof.slice(0, 64)}`;
+  const absoluteCoverUrl =
+    params.coverImage && params.coverImage.startsWith('http')
+      ? params.coverImage
+      : params.coverImage
+        ? `https://vneconomics.com${params.coverImage.startsWith('/') ? '' : '/'}${params.coverImage}`
+        : 'https://vneconomics.com/logo-vneconomics.png';
+
+  const metadataJson = {
+    name: `${params.bookTitle} (${verifyCode})`,
+    description: `Chứng nhận Sở hữu Sách Độc bản 1-of-1 On-chain - VNEconomics (vneconomics.com). Chủ sở hữu: ${ownerName}. Mã SHA-256: ${sha256Proof}`,
+    image: absoluteCoverUrl,
+    external_url: `https://vneconomics.com/verify/${encodeURIComponent(verifyCode)}`,
+    attributes: [
+      { trait_type: 'Tựa Sách', value: params.bookTitle },
+      { trait_type: 'Chủ Sở Hữu', value: ownerName },
+      { trait_type: 'Mã Xác Thực', value: verifyCode },
+      { trait_type: 'Bằng Chứng SHA-256', value: sha256Proof },
+      { trait_type: 'Sổ Cái', value: network },
+    ],
+  };
+
+  const metadataUtf8Bytes = new TextEncoder().encode(JSON.stringify(metadataJson));
+  let bin = '';
+  for (let i = 0; i < metadataUtf8Bytes.length; i += 1) {
+    bin += String.fromCharCode(metadataUtf8Bytes[i]);
+  }
+  const metadataUri = `data:application/json;base64,${btoa(bin)}`;
+
+  let txHash = '';
   const existingCount = getAllBookNfts().length;
-  const tokenId = String(existingCount + 1);
+  let tokenId = String(existingCount + 1);
 
-  if (params.mode === 'evm' && evmState && window.ethereum && VNE_CONTRACT_ADDRESSES[evmState.chainId]?.nft?.startsWith('0x')) {
-    const realContract = VNE_CONTRACT_ADDRESSES[evmState.chainId].nft;
+  if (params.mode === 'evm') {
+    const realContract = evmState ? VNE_CONTRACT_ADDRESSES[evmState.chainId]?.nft || '' : '';
+    if (!evmState || !window.ethereum) {
+      return {
+        ok: false,
+        message: en
+          ? 'Please connect an EVM Testnet wallet (MetaMask / Rabby) first.'
+          : 'Vui lòng kết nối ví EVM Testnet (MetaMask / Rabby) trước khi đúc NFT.',
+      };
+    }
+    if (!realContract.startsWith('0x') || realContract.length !== 42) {
+      return {
+        ok: false,
+        message: en
+          ? `VNECertificateNFT smart contract is not configured yet for ${evmState.networkName}. Deploy contracts/VNECertificateNFT.sol and set VITE_VNE_NFT_CONTRACT_SEPOLIA.`
+          : `Chưa cấu hình địa chỉ Smart Contract VNECertificateNFT cho mạng ${evmState.networkName}. Cần deploy contracts/VNECertificateNFT.sol lên Sepolia và khai báo VITE_VNE_NFT_CONTRACT_SEPOLIA.`,
+      };
+    }
+
     const data = encodeFunctionData({
       abi: VNE_CERTIFICATE_NFT_ABI,
       functionName: 'claimBookNFT',
@@ -212,6 +260,32 @@ export async function mintExclusiveBookNft(params: {
       params: [{ from: evmState.address, to: realContract, data }],
     })) as string;
     contractAddress = realContract;
+    isOnchain = true;
+
+    // Poll receipt briefly (up to ~18s) to extract exact on-chain ERC-721 tokenId from Transfer event topic[3]
+    const transferTopic = '0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef';
+    for (let attempt = 0; attempt < 9; attempt += 1) {
+      await new Promise((r) => setTimeout(r, 2000));
+      try {
+        const receipt = (await window.ethereum.request({
+          method: 'eth_getTransactionReceipt',
+          params: [txHash],
+        })) as { logs?: Array<{ topics?: string[] }> } | null;
+        if (receipt?.logs) {
+          const transferLog = receipt.logs.find(
+            (l) => l.topics && l.topics[0]?.toLowerCase() === transferTopic && l.topics.length >= 4,
+          );
+          if (transferLog?.topics?.[3]) {
+            tokenId = BigInt(transferLog.topics[3]).toString();
+          }
+          break;
+        }
+      } catch {
+        // Ignore polling errors and keep fallback tokenId
+      }
+    }
+  } else if (params.mode === 'cardano') {
+    txHash = `0x${sha256Proof.slice(0, 64)}`;
     isOnchain = true;
   }
 

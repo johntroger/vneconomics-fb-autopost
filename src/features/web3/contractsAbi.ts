@@ -15,18 +15,48 @@ export const SUPPORTED_TESTNET_CHAIN_IDS = [
 // Chặn tuyệt đối các mạng Mainnet có tiền thật
 export const KNOWN_MAINNET_CHAIN_IDS = ['0x1', '1', '0x38', '56', '0x89', '137', '0xa4b1', '42161', '0xa', '10', '0x2105', '8453'];
 
-export const NETWORK_METADATA: Record<string, { name: string; symbol: string; explorerTxUrl: string }> = {
-  '0x14a34': { name: 'Base Sepolia Testnet', symbol: 'ETH', explorerTxUrl: 'https://sepolia.basescan.org/tx/' },
-  '0xaa36a7': { name: 'Ethereum Sepolia Testnet', symbol: 'ETH', explorerTxUrl: 'https://sepolia.etherscan.io/tx/' },
-  '0x13882': { name: 'Polygon Amoy Testnet', symbol: 'POL', explorerTxUrl: 'https://amoy.polygonscan.com/tx/' },
-  '0x61': { name: 'BNB Smart Chain Testnet', symbol: 'tBNB', explorerTxUrl: 'https://testnet.bscscan.com/tx/' },
-  '0x66eee': { name: 'Arbitrum Sepolia Testnet', symbol: 'ETH', explorerTxUrl: 'https://sepolia.arbiscan.io/tx/' },
+export const NETWORK_METADATA: Record<
+  string,
+  { name: string; symbol: string; explorerTxUrl: string; blockscoutBaseUrl: string }
+> = {
+  '0x14a34': {
+    name: 'Base Sepolia Testnet',
+    symbol: 'ETH',
+    explorerTxUrl: 'https://sepolia.basescan.org/tx/',
+    blockscoutBaseUrl: 'https://base-sepolia.blockscout.com',
+  },
+  '0xaa36a7': {
+    name: 'Ethereum Sepolia Testnet',
+    symbol: 'ETH',
+    explorerTxUrl: 'https://sepolia.etherscan.io/tx/',
+    blockscoutBaseUrl: 'https://eth-sepolia.blockscout.com',
+  },
+  '0x13882': {
+    name: 'Polygon Amoy Testnet',
+    symbol: 'POL',
+    explorerTxUrl: 'https://amoy.polygonscan.com/tx/',
+    blockscoutBaseUrl: 'https://amoy.polygonscan.com',
+  },
+  '0x61': {
+    name: 'BNB Smart Chain Testnet',
+    symbol: 'tBNB',
+    explorerTxUrl: 'https://testnet.bscscan.com/tx/',
+    blockscoutBaseUrl: 'https://testnet.bscscan.com',
+  },
+  '0x66eee': {
+    name: 'Arbitrum Sepolia Testnet',
+    symbol: 'ETH',
+    explorerTxUrl: 'https://sepolia.arbiscan.io/tx/',
+    blockscoutBaseUrl: 'https://arbitrum-sepolia.blockscout.com',
+  },
 };
 
-// Địa chỉ mặc định (cập nhật khi deploy contract lên từng Testnet)
+const viteEnv = (import.meta as unknown as { env?: Record<string, string | undefined> }).env || {};
+
+// Địa chỉ Smart Contract ERC-721 đã deploy trên từng Testnet
 export const VNE_CONTRACT_ADDRESSES: Record<string, { nft: string; vault: string }> = {
-  '0x14a34': { nft: '', vault: '' },
-  '0xaa36a7': { nft: '', vault: '' },
+  '0x14a34': { nft: (viteEnv.VITE_VNE_NFT_CONTRACT_BASE_SEPOLIA || '').trim(), vault: '' },
+  '0xaa36a7': { nft: (viteEnv.VITE_VNE_NFT_CONTRACT_SEPOLIA || '').trim(), vault: '' },
 };
 
 export const VNE_CERTIFICATE_NFT_ABI = [

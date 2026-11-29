@@ -53,6 +53,8 @@ jobs:
           VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}
           VITE_FIREBASE_AUTH_DOMAIN: ${{ secrets.VITE_FIREBASE_AUTH_DOMAIN }}
           VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
+          VITE_VNE_NFT_CONTRACT_SEPOLIA: ${{ secrets.VITE_VNE_NFT_CONTRACT_SEPOLIA }}
+          VITE_VNE_NFT_CONTRACT_BASE_SEPOLIA: ${{ secrets.VITE_VNE_NFT_CONTRACT_BASE_SEPOLIA }}
         run: npm run build
 
       - name: 7. Assemble Production Payload
