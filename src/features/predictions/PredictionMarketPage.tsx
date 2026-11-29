@@ -23,6 +23,7 @@ import {
   connectCardanoWallet,
   connectEvmTestnetWallet,
   detectCardanoWallets,
+  formatWalletError,
   switchToBaseSepolia,
 } from '../web3/multiChainWalletService.ts';
 import { useWalletSession } from '../web3/useWalletSession.ts';
@@ -362,7 +363,7 @@ export const PredictionMarketPage: React.FC = () => {
             : `Đã kết nối ${state.walletName} (${state.networkName}).`,
       });
     } catch (err) {
-      setNotice({ ok: false, msg: err instanceof Error ? err.message : 'EVM connection failed.' });
+      setNotice({ ok: false, msg: formatWalletError(err, isEn ? 'EVM connection failed.' : 'Kết nối ví EVM thất bại.') });
     } finally {
       setWalletBusy(false);
     }
@@ -386,7 +387,7 @@ export const PredictionMarketPage: React.FC = () => {
             : `Đã kết nối ví Cardano ${walletId.toUpperCase()} (Preprod).`,
       });
     } catch (err) {
-      setNotice({ ok: false, msg: err instanceof Error ? err.message : 'Cardano connection failed.' });
+      setNotice({ ok: false, msg: formatWalletError(err, isEn ? 'Cardano connection failed.' : 'Kết nối ví Cardano thất bại.') });
     } finally {
       setWalletBusy(false);
     }
@@ -418,7 +419,7 @@ export const PredictionMarketPage: React.FC = () => {
         explorerUrl: proof.explorerUrl,
       });
     } catch (err) {
-      setNotice({ ok: false, msg: err instanceof Error ? err.message : 'Transaction failed.' });
+      setNotice({ ok: false, msg: formatWalletError(err, isEn ? 'Transaction failed.' : 'Giao dịch thất bại.') });
     } finally {
       setTradeBusy(false);
     }
@@ -445,7 +446,7 @@ export const PredictionMarketPage: React.FC = () => {
         explorerUrl: proof.explorerUrl,
       });
     } catch (err) {
-      setNotice({ ok: false, msg: err instanceof Error ? err.message : 'Sell failed.' });
+      setNotice({ ok: false, msg: formatWalletError(err, isEn ? 'Sell failed.' : 'Bán vị thế thất bại.') });
     } finally {
       setTradeBusy(false);
     }
@@ -1253,6 +1254,54 @@ export const PredictionMarketPage: React.FC = () => {
                         Cardano Preprod (tADA)
                       </button>
                     </div>
+
+                    {/* Inline Wallet Status & Quick Connect */}
+                    {tradeChain === 'evm' ? (
+                      evm ? (
+                        <div className="mt-2 flex items-center justify-between gap-2 rounded-lg bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1.5 text-[11px]">
+                          <span className="font-semibold text-emerald-700 dark:text-emerald-300 truncate">
+                            {evm.walletName} • {evm.address.slice(0, 6)}...{evm.address.slice(-4)} ({evm.networkName})
+                          </span>
+                          {(evm.isMainnetDanger || !evm.isTestnet) && (
+                            <button
+                              type="button"
+                              onClick={() => void switchToBaseSepolia().then(handleConnectEvm)}
+                              className="shrink-0 px-2 py-0.5 rounded bg-red-600 text-white font-bold"
+                            >
+                              {isEn ? 'Switch Sepolia' : 'Đổi Sepolia'}
+                            </button>
+                          )}
+                        </div>
+                      ) : (
+                        <button
+                          type="button"
+                          disabled={walletBusy}
+                          onClick={() => void handleConnectEvm()}
+                          className="mt-2 w-full inline-flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-lg bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-[11px] font-bold"
+                        >
+                          <Wallet className="w-3.5 h-3.5" />
+                          <span>{isEn ? 'Connect EVM Sepolia Wallet' : 'Kết nối ví EVM Sepolia ngay'}</span>
+                        </button>
+                      )
+                    ) : cardano ? (
+                      <div className="mt-2 rounded-lg bg-sky-500/10 border border-sky-500/30 px-2.5 py-1.5 text-[11px] font-semibold text-sky-700 dark:text-sky-300 truncate">
+                        Cardano {cardano.walletId.toUpperCase()} ({cardano.isTestnet ? 'Preprod' : 'MAINNET BLOCKED'})
+                      </div>
+                    ) : (
+                      <div className="mt-2 flex flex-wrap gap-1.5">
+                        {(cardanoWallets.length > 0 ? cardanoWallets : ['lace', 'eternl']).slice(0, 3).map((wid) => (
+                          <button
+                            key={wid}
+                            type="button"
+                            disabled={walletBusy}
+                            onClick={() => void handleConnectCardano(wid)}
+                            className="flex-1 py-1.5 px-2 rounded-lg border border-[#146EBE]/50 text-[#146EBE] dark:text-sky-300 text-[11px] font-bold capitalize"
+                          >
+                            {isEn ? `Connect ${wid}` : `Kết nối ${wid}`}
+                          </button>
+                        ))}
+                      </div>
+                    )}
                   </div>
 
                   {/* HYBRID MODE TOGGLE */}

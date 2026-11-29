@@ -337,6 +337,44 @@ function toUtf8Hex(input: string): string {
     .join('');
 }
 
+export function formatWalletError(err: unknown, fallback: string): string {
+  const en = isEnLang();
+  let code: number | string | undefined;
+  let raw = '';
+
+  if (err instanceof Error) {
+    raw = err.message;
+  } else if (err && typeof err === 'object') {
+    const obj = err as {
+      code?: number | string;
+      message?: string;
+      shortMessage?: string;
+      info?: string;
+      data?: { message?: string };
+    };
+    code = obj.code;
+    raw = obj.shortMessage || obj.data?.message || obj.message || obj.info || '';
+  } else if (typeof err === 'string') {
+    raw = err;
+  }
+
+  const lower = raw.toLowerCase();
+  if (code === 4001 || code === 2 || lower.includes('user rejected') || lower.includes('user denied') || lower.includes('declined')) {
+    return en ? 'Transaction cancelled in wallet.' : 'Bạn đã hủy xác nhận giao dịch trong ví.';
+  }
+  if (lower.includes('insufficient funds') || lower.includes('exceeds the balance')) {
+    return en
+      ? 'Insufficient Testnet balance for gas + amount. Switch to "0 Token + Gas" mode or claim free Base/Ethereum Sepolia faucet.'
+      : 'Ví không đủ tETH Testnet để trả gas + số lượng đặt cược. Hãy chuyển sang chế độ "0 Token + Gas" hoặc nhận thêm tETH Faucet miễn phí.';
+  }
+  if (lower.includes('chain') && (lower.includes('mismatch') || lower.includes('unrecognized'))) {
+    return en
+      ? 'Wallet network mismatch. Please switch to Base Sepolia or Ethereum Sepolia Testnet.'
+      : 'Sai mạng Testnet trong ví. Vui lòng chuyển sang Base Sepolia hoặc Ethereum Sepolia.';
+  }
+  return raw ? (code !== undefined ? `${raw} (code ${code})` : raw) : fallback;
+}
+
 export async function executeEvmTestnetOnChainAction(params: {
   evm: EvmWalletState;
   toAddress: string;
@@ -359,20 +397,36 @@ export async function executeEvmTestnetOnChainAction(params: {
     );
   }
 
-  const dataHex = `0x${toUtf8Hex(`VNE:${params.actionTag}:${Date.now()}`)}`;
+  const explorerTxPrefix = NETWORK_METADATA[params.evm.chainId]?.explorerTxUrl || 'https://sepolia.basescan.org/tx/';
+  const isZeroValue = !params.valueWeiHex || params.valueWeiHex === '0x0';
+
+  if (isZeroValue) {
+    const signPayload = `0x${toUtf8Hex(`VNEconomics Testnet Action\nTag: ${params.actionTag}\nWallet: ${params.evm.address}\nTime: ${Date.now()}`)}`;
+    const sig = (await window.ethereum.request({
+      method: 'personal_sign',
+      params: [signPayload, params.evm.address],
+    })) as string;
+    const proofHash = `0x${await computeSha256Hex(`${sig}|${params.actionTag}`)}`;
+    return {
+      chainFamily: 'evm',
+      network: params.evm.networkName,
+      txHash: proofHash,
+      explorerUrl: `${explorerTxPrefix.replace(/\/tx\/$/, '/address/')}${params.evm.address}`,
+    };
+  }
+
+  // Plain value transfer to EOA without `data` (MetaMask rejects `data` on EOA transfers with -32602/-32603)
   const txHash = (await window.ethereum.request({
     method: 'eth_sendTransaction',
     params: [
       {
         from: params.evm.address,
         to: params.toAddress,
-        value: params.valueWeiHex ?? '0x0',
-        data: dataHex,
+        value: params.valueWeiHex,
       },
     ],
   })) as string;
 
-  const explorerTxPrefix = NETWORK_METADATA[params.evm.chainId]?.explorerTxUrl || 'https://sepolia.basescan.org/tx/';
   return {
     chainFamily: 'evm',
     network: params.evm.networkName,
