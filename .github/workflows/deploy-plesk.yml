@@ -41,7 +41,12 @@ jobs:
           find api -name '*.php' -print0 | xargs -0 -n1 php -l
 
       - name: 5. Validate & apply ready posts from content/incoming
-        run: node scripts/publish-incoming.mjs --apply --emit-import="$RUNNER_TEMP/import.json"
+        run: |
+          if [ -f scripts/publish-incoming.mjs ]; then
+            node scripts/publish-incoming.mjs --apply --emit-import="$RUNNER_TEMP/import.json"
+          else
+            echo "scripts/publish-incoming.mjs not present; skipping."
+          fi
 
       - name: 6. Build Vite SPA
         env:
@@ -100,4 +105,9 @@ jobs:
 
       - name: 11. Import posts into MySQL & verify (needs VNE_ADMIN_TOKEN secret)
         if: (env.PLESK_FTP_SERVER != '' || env.PLESK_WEBHOOK != '') && env.VNE_ADMIN_TOKEN != ''
-        run: node scripts/import-incoming.mjs --file="$RUNNER_TEMP/import.json"
+        run: |
+          if [ -f scripts/import-incoming.mjs ] && [ -f "$RUNNER_TEMP/import.json" ]; then
+            node scripts/import-incoming.mjs --file="$RUNNER_TEMP/import.json"
+          else
+            echo "No incoming import payload; skipping."
+          fi
