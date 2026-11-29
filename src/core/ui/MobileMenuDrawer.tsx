@@ -18,6 +18,10 @@ interface MobileMenuDrawerProps {
   onClose: () => void;
   socialLinks: SocialLink[];
   points: number;
+  hasAiKey?: boolean;
+  walletConnected?: boolean;
+  walletMainnetDanger?: boolean;
+  walletLabel?: string;
 }
 
 interface DrawerLink {
@@ -33,7 +37,16 @@ interface DrawerGroup {
   links: DrawerLink[];
 }
 
-export const MobileMenuDrawer: React.FC<MobileMenuDrawerProps> = ({ isOpen, onClose, socialLinks, points }) => {
+export const MobileMenuDrawer: React.FC<MobileMenuDrawerProps> = ({
+  isOpen,
+  onClose,
+  socialLinks,
+  points,
+  hasAiKey = false,
+  walletConnected = false,
+  walletMainnetDanger = false,
+  walletLabel,
+}) => {
   const { lang, isEn, t } = useTranslation();
   const location = useLocation();
   const [openGroup, setOpenGroup] = useState<string | null>(null);
@@ -168,17 +181,33 @@ export const MobileMenuDrawer: React.FC<MobileMenuDrawerProps> = ({ isOpen, onCl
             </Link>
             <Link
               to="/ai-lab/"
-              className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl border border-paper-300 dark:border-ink-700 text-ink-800 dark:text-paper-200 text-xs font-semibold"
+              className={`flex items-center justify-center gap-1.5 py-2.5 rounded-xl border text-xs font-semibold ${
+                hasAiKey
+                  ? 'border-emerald-500/50 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300'
+                  : 'border-paper-300 dark:border-ink-700 text-ink-800 dark:text-paper-200'
+              }`}
             >
               <Sparkles className="w-4 h-4 text-editorial-teal" />
-              {t('nav.aiKey')}
+              <span>{t('nav.aiKey')}</span>
+              <span className={`w-2 h-2 rounded-full ${hasAiKey ? 'bg-emerald-500' : 'bg-ink-400/50'}`} />
             </Link>
             <Link
               to="/cardano-hub/"
-              className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl border border-paper-300 dark:border-ink-700 text-ink-800 dark:text-paper-200 text-xs font-semibold"
+              className={`flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl border text-xs font-semibold ${
+                walletMainnetDanger
+                  ? 'border-red-500/60 bg-red-500/10 text-red-700 dark:text-red-300'
+                  : walletConnected
+                    ? 'border-emerald-500/50 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300'
+                    : 'border-paper-300 dark:border-ink-700 text-ink-800 dark:text-paper-200'
+              }`}
             >
-              <Wallet className="w-4 h-4 text-editorial-navy dark:text-sky-400" />
-              {t('nav.testnetWallet')}
+              <Wallet className={`w-4 h-4 shrink-0 ${walletConnected ? 'text-emerald-600 dark:text-emerald-400' : 'text-editorial-navy dark:text-sky-400'}`} />
+              <span className="truncate">{walletMainnetDanger ? 'Mainnet!' : walletLabel || t('nav.testnetWallet')}</span>
+              <span
+                className={`w-2 h-2 rounded-full shrink-0 ${
+                  walletMainnetDanger ? 'bg-red-500' : walletConnected ? 'bg-emerald-500' : 'bg-ink-400/50'
+                }`}
+              />
             </Link>
           </div>
 

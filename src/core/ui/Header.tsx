@@ -19,6 +19,7 @@ import { AuthModal } from '../../features/account/AuthModal.tsx';
 import { UserProfileModal } from '../../features/account/UserProfileModal.tsx';
 import { SIM_MENU_ITEMS } from '../../features/sim/simLabsService.ts';
 import { MARKET_MENU_ITEMS } from '../../features/market/marketFeedService.ts';
+import { useWalletSession } from '../../features/web3/useWalletSession.ts';
 
 const SOCIAL_LINKS = [
   {
@@ -66,6 +67,25 @@ export const Header: React.FC = () => {
   const location = useLocation();
   const [points, setPoints] = useState(() => getPointsState().totalPoints);
   const [hasAiKey, setHasAiKey] = useState(() => Boolean(getUserAIConfig().apiKey));
+  const { evm, cardano } = useWalletSession();
+  const walletConnected = Boolean(evm?.connected || cardano?.connected);
+  const walletMainnetDanger = Boolean(evm?.isMainnetDanger || cardano?.isMainnetDanger);
+  const walletShortLabel = evm?.connected
+    ? `${evm.address.slice(0, 6)}...${evm.address.slice(-4)}`
+    : cardano?.connected
+      ? `ADA • ${cardano.walletId.toUpperCase()}`
+      : t('nav.testnetWallet');
+  const walletTooltip = evm?.connected
+    ? isEn
+      ? `Connected: ${evm.walletName} (${evm.networkName}) — ${evm.address}`
+      : `Đã kết nối: ${evm.walletName} (${evm.networkName}) — ${evm.address}`
+    : cardano?.connected
+      ? isEn
+        ? `Connected: Cardano ${cardano.walletId.toUpperCase()} (${cardano.isTestnet ? 'Preprod Testnet' : 'MAINNET BLOCKED'})`
+        : `Đã kết nối: Cardano ${cardano.walletId.toUpperCase()} (${cardano.isTestnet ? 'Preprod Testnet' : 'CHẶN MAINNET'})`
+      : isEn
+        ? 'Connect 0-Cost Testnet Wallet (EVM & Cardano)'
+        : 'Kết nối Ví Blockchain Testnet 0đ (EVM & Cardano)';
   const [searchQuery, setSearchQuery] = useState('');
   const [searchOpen, setSearchOpen] = useState(false);
   const [topicsOpen, setTopicsOpen] = useState(false);
@@ -584,24 +604,63 @@ export const Header: React.FC = () => {
           <div className="flex items-center gap-1 sm:gap-2 shrink-0 lg:pl-3 lg:border-l lg:border-paper-200 dark:lg:border-ink-800">
             <Link
               to="/ai-lab/"
-              title={isEn ? 'Connect your free personal AI Assistant (Gemini / OpenAI)' : 'Kết nối Trợ lý AI cá nhân miễn phí (Gemini / OpenAI)'}
-              className="hidden sm:inline-flex items-center gap-1.5 p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-900 text-xs font-medium text-ink-800 dark:text-paper-200 hover:border-editorial-teal transition-colors"
+              title={
+                hasAiKey
+                  ? isEn
+                    ? 'Personal AI Assistant connected'
+                    : 'Đã kết nối Trợ lý AI cá nhân'
+                  : isEn
+                    ? 'Connect your free personal AI Assistant (Gemini / OpenAI)'
+                    : 'Kết nối Trợ lý AI cá nhân miễn phí (Gemini / OpenAI)'
+              }
+              className={`hidden sm:inline-flex items-center gap-1.5 p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg border text-xs font-medium transition-colors ${
+                hasAiKey
+                  ? 'border-emerald-500/50 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 hover:border-emerald-500'
+                  : 'border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-900 text-ink-800 dark:text-paper-200 hover:border-editorial-teal'
+              }`}
             >
               <Sparkles className="w-3.5 h-3.5 text-editorial-teal dark:text-emerald-400" />
               <span className="hidden xl:inline">{t('nav.aiKey')}</span>
               <span
-                className={`hidden sm:inline-block w-2 h-2 rounded-full ${hasAiKey ? 'bg-emerald-500' : 'bg-ink-400/50'}`}
+                className={`hidden sm:inline-block w-2 h-2 rounded-full ${
+                  hasAiKey ? 'bg-emerald-500 ring-2 ring-emerald-500/25' : 'bg-ink-400/50'
+                }`}
                 title={hasAiKey ? (isEn ? 'Personal Key connected' : 'Đã kết nối Key cá nhân') : isEn ? 'No Key set' : 'Chưa nhập Key'}
               />
             </Link>
 
             <Link
               to="/cardano-hub/"
-              title={isEn ? 'Connect 0-Cost Testnet Wallet (EVM & Cardano)' : 'Kết nối Ví Blockchain Testnet 0đ (EVM & Cardano)'}
-              className="hidden sm:inline-flex items-center gap-1.5 p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-900 text-xs font-medium text-ink-800 dark:text-paper-200 hover:border-editorial-navy transition-colors"
+              title={walletTooltip}
+              className={`hidden sm:inline-flex items-center gap-1.5 p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg border text-xs font-medium transition-colors ${
+                walletMainnetDanger
+                  ? 'border-red-500/60 bg-red-500/10 text-red-700 dark:text-red-300 hover:border-red-500'
+                  : walletConnected
+                    ? 'border-emerald-500/50 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 hover:border-emerald-500'
+                    : 'border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-900 text-ink-800 dark:text-paper-200 hover:border-editorial-navy'
+              }`}
             >
-              <Wallet className="w-3.5 h-3.5 text-editorial-navy dark:text-sky-400" />
-              <span className="hidden xl:inline">{t('nav.testnetWallet')}</span>
+              <Wallet
+                className={`w-3.5 h-3.5 ${
+                  walletMainnetDanger
+                    ? 'text-red-600 dark:text-red-400'
+                    : walletConnected
+                      ? 'text-emerald-600 dark:text-emerald-400'
+                      : 'text-editorial-navy dark:text-sky-400'
+                }`}
+              />
+              <span className={`hidden xl:inline ${walletConnected ? 'font-mono text-[11px] font-semibold' : ''}`}>
+                {walletMainnetDanger ? 'Mainnet!' : walletShortLabel}
+              </span>
+              <span
+                className={`hidden sm:inline-block w-2 h-2 rounded-full ${
+                  walletMainnetDanger
+                    ? 'bg-red-500 ring-2 ring-red-500/25'
+                    : walletConnected
+                      ? 'bg-emerald-500 ring-2 ring-emerald-500/25'
+                      : 'bg-ink-400/50'
+                }`}
+              />
             </Link>
 
             <Link
@@ -643,6 +702,10 @@ export const Header: React.FC = () => {
         onClose={() => setMobileMenuOpen(false)}
         socialLinks={SOCIAL_LINKS}
         points={points}
+        hasAiKey={hasAiKey}
+        walletConnected={walletConnected}
+        walletMainnetDanger={walletMainnetDanger}
+        walletLabel={walletShortLabel}
       />
 
       <AuthModal

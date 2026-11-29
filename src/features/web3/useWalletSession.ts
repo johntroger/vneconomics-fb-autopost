@@ -9,15 +9,22 @@ import {
 } from './multiChainWalletService.ts';
 
 const SESSION_KEY = 'vne_wallet_session_v1';
+export const WALLET_SESSION_UPDATED_EVENT = 'vne:wallet-session-updated';
 
 interface WalletSessionFlags {
   evm: boolean;
   cardanoId: string | null;
 }
 
-// Bộ nhớ dùng chung giữa các trang trong cùng phiên SPA (Sàn Dự báo, Cardano Hub, ...)
+// Bộ nhớ dùng chung giữa các trang trong cùng phiên SPA (Sàn Dự báo, Cardano Hub, Header...)
 let sharedEvm: EvmWalletState | null = null;
 let sharedCardano: CardanoWalletState | null = null;
+
+function notifyWalletSessionUpdated(): void {
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent(WALLET_SESSION_UPDATED_EVENT));
+  }
+}
 
 function readFlags(): WalletSessionFlags {
   try {
@@ -51,17 +58,25 @@ export function useWalletSession() {
     sharedEvm = state;
     writeFlags({ evm: Boolean(state) });
     setEvmState(state);
+    notifyWalletSessionUpdated();
   }, []);
 
   const setCardano = useCallback((state: CardanoWalletState | null) => {
     sharedCardano = state;
     writeFlags({ cardanoId: state ? state.walletId : null });
     setCardanoState(state);
+    notifyWalletSessionUpdated();
   }, []);
 
   useEffect(() => {
     let cancelled = false;
     const flags = readFlags();
+
+    const syncShared = () => {
+      if (cancelled) return;
+      setEvmState(sharedEvm);
+      setCardanoState(sharedCardano);
+    };
 
     const refreshEvm = async () => {
       const next = await restoreEvmWallet();
@@ -69,6 +84,7 @@ export function useWalletSession() {
       sharedEvm = next;
       setEvmState(next);
       if (!next) writeFlags({ evm: false });
+      notifyWalletSessionUpdated();
     };
 
     if (flags.evm) void refreshEvm();
@@ -79,16 +95,19 @@ export function useWalletSession() {
         sharedCardano = next;
         setCardanoState(next);
         if (!next) writeFlags({ cardanoId: null });
+        notifyWalletSessionUpdated();
       });
     }
 
     const unsubscribe = subscribeEvmWalletEvents(() => {
       if (readFlags().evm) void refreshEvm();
     });
+    window.addEventListener(WALLET_SESSION_UPDATED_EVENT, syncShared);
 
     return () => {
       cancelled = true;
       unsubscribe();
+      window.removeEventListener(WALLET_SESSION_UPDATED_EVENT, syncShared);
     };
   }, []);
 
