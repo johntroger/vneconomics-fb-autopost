@@ -1,6 +1,13 @@
 import { getProducts, type CatalogProduct } from '../../core/data/catalogService.ts';
 import { getLanguage, type SupportedLanguage } from '../../core/i18n/i18nService.ts';
 import { getFirebaseIdToken } from '../account/accountService.ts';
+import {
+  getAllPublicProfiles,
+  getCurrentUserOriginalHandle,
+  getCurrentUserPublicHandle,
+  getPublicProfile,
+  normalizeHandle,
+} from '../account/publicProfileService.ts';
 import { claimPracticePoints, isItemUnlocked } from '../game/vneGameService.ts';
 import { getAllBookNfts } from '../library/bookNftRegistryService.ts';
 
@@ -422,4 +429,138 @@ export function claimDailyReadingBonus(): {
       : '+25 VNE Points đã cộng vào ví của bạn nhờ hoàn thành 3/3 Nhiệm vụ Đọc sách!',
     quests: nextQuests,
   };
+}
+
+export interface PublicBookshelfOwner {
+  handle: string;
+  originalHandle: string;
+  displayName: string;
+  bio: string;
+  location: string;
+  specialtyTag: string;
+  avatarUrl: string;
+}
+
+export interface PublicBookshelfPayload {
+  found: boolean;
+  isMe: boolean;
+  owner: PublicBookshelfOwner;
+  books: BookshelfBook[];
+  notes: BookshelfNoteEntry[];
+}
+
+export interface CommunityBookshelfSummary {
+  handle: string;
+  displayName: string;
+  specialtyTag: string;
+  location: string;
+  avatarUrl?: string;
+}
+
+export function getPublicBookshelfPath(handle: string): string {
+  const clean = normalizeHandle(handle);
+  return clean ? `/tu-sach-cua-toi/${clean}` : '/tu-sach-cua-toi/';
+}
+
+export function getPublicBookshelfUrl(handle: string): string {
+  const clean = normalizeHandle(handle);
+  return clean ? `https://vneconomics.com/tu-sach-cua-toi/${clean}` : 'https://vneconomics.com/tu-sach-cua-toi/';
+}
+
+export async function fetchPublicBookshelf(handle: string): Promise<PublicBookshelfPayload> {
+  const clean = normalizeHandle(handle);
+  const myOrig = getCurrentUserOriginalHandle();
+  const myPublic = getCurrentUserPublicHandle();
+  const isMe = Boolean(clean && (clean === myOrig || clean === myPublic));
+
+  const localProfile = getPublicProfile(clean);
+  const fallbackOwner: PublicBookshelfOwner = {
+    handle: localProfile.custom_handle || clean,
+    originalHandle: localProfile.original_handle || clean,
+    displayName: localProfile.display_name || `@${clean}`,
+    bio: localProfile.bio || '',
+    location: localProfile.location || 'Việt Nam',
+    specialtyTag: localProfile.specialty_tag || 'VNEconomics Reader',
+    avatarUrl: localProfile.avatar_url || '',
+  };
+
+  try {
+    const res = await fetch(`/api/bookshelf.php?handle=${encodeURIComponent(clean)}`, {
+      headers: { Accept: 'application/json' },
+    });
+    if (res.ok) {
+      const json = await res.json();
+      const data = json?.data;
+      if (data && data.owner) {
+        const serverBooks = Array.isArray(data.books) ? (data.books as BookshelfBook[]) : [];
+        const serverNotes = Array.isArray(data.notes) ? (data.notes as BookshelfNoteEntry[]) : [];
+        return {
+          found: Boolean(data.found) || isMe,
+          isMe,
+          owner: {
+            handle: data.owner.handle || fallbackOwner.handle,
+            originalHandle: data.owner.originalHandle || fallbackOwner.originalHandle,
+            displayName: data.owner.displayName || fallbackOwner.displayName,
+            bio: data.owner.bio || fallbackOwner.bio,
+            location: data.owner.location || fallbackOwner.location,
+            specialtyTag: data.owner.specialtyTag || fallbackOwner.specialtyTag,
+            avatarUrl: data.owner.avatarUrl || fallbackOwner.avatarUrl,
+          },
+          books: isMe && serverBooks.length === 0 ? getBookshelfBooks() : serverBooks,
+          notes: isMe && serverNotes.length === 0 ? getBookshelfNotes() : serverNotes,
+        };
+      }
+    }
+  } catch {
+    // Fallback to local state when offline / localhost without PHP
+  }
+
+  return {
+    found: isMe || Boolean(localProfile.display_name),
+    isMe,
+    owner: fallbackOwner,
+    books: isMe ? getBookshelfBooks() : [],
+    notes: isMe ? getBookshelfNotes() : [],
+  };
+}
+
+export async function fetchCommunityBookshelfProfiles(): Promise<CommunityBookshelfSummary[]> {
+  const localMap = getAllPublicProfiles();
+  const merged = new Map<string, CommunityBookshelfSummary>();
+
+  const addEntry = (raw: {
+    custom_handle?: string;
+    original_handle?: string;
+    display_name?: string;
+    specialty_tag?: string;
+    location?: string;
+    avatar_url?: string;
+  }) => {
+    const handle = normalizeHandle(raw.custom_handle || raw.original_handle);
+    if (!handle) return;
+    merged.set(handle, {
+      handle,
+      displayName: raw.display_name || `@${handle}`,
+      specialtyTag: raw.specialty_tag || 'VNEconomics Reader',
+      location: raw.location || 'Việt Nam',
+      avatarUrl: raw.avatar_url || undefined,
+    });
+  };
+
+  Object.values(localMap).forEach(addEntry);
+
+  try {
+    const res = await fetch('/api/profiles.php', { headers: { Accept: 'application/json' } });
+    if (res.ok) {
+      const json = await res.json();
+      const profilesObj = json?.data?.profiles || json?.profiles;
+      if (profilesObj && typeof profilesObj === 'object') {
+        Object.values(profilesObj as Record<string, Record<string, string>>).forEach(addEntry);
+      }
+    }
+  } catch {
+    // Ignore when PHP backend is unavailable
+  }
+
+  return Array.from(merged.values()).slice(0, 12);
 }

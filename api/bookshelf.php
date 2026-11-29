@@ -11,8 +11,112 @@ require_once __DIR__ . '/core/bootstrap.php';
 vneBootstrapApi();
 vneEnforceRateLimit('bookshelf', 40, 60);
 
-$claims = vneRequireAuth();
+$method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 $pdo = getDbConnection();
+
+// Public Read-Only Bookshelf Endpoint: GET /api/bookshelf.php?handle=<handle>
+if ($method === 'GET' && isset($_GET['handle']) && trim((string)$_GET['handle']) !== '') {
+    $handle = strtolower(preg_replace('/[^a-z0-9_-]/i', '', (string)$_GET['handle']));
+    if (strlen($handle) < 2 || strlen($handle) > 64) {
+        vneJsonError('Handle không hợp lệ.', 400, 'INVALID_HANDLE');
+    }
+
+    $ownerProfile = null;
+    if ($pdo) {
+        try {
+            $pStmt = $pdo->prepare(
+                "SELECT original_handle, custom_handle, display_name, bio, location, specialty_tag, avatar_url
+                 FROM vne_public_profiles
+                 WHERE custom_handle = :h1 OR original_handle = :h2 LIMIT 1"
+            );
+            $pStmt->execute([':h1' => $handle, ':h2' => $handle]);
+            $pRow = $pStmt->fetch();
+            if ($pRow) {
+                $ownerProfile = $pRow;
+            }
+        } catch (PDOException $e) {
+            error_log('Public bookshelf profile lookup error: ' . $e->getMessage());
+        }
+    }
+
+    if (!$ownerProfile) {
+        $profilesFile = dirname(__DIR__) . '/data/public_profiles.json';
+        if (file_exists($profilesFile)) {
+            $decoded = json_decode((string)@file_get_contents($profilesFile), true);
+            if (is_array($decoded)) {
+                foreach ($decoded as $cfg) {
+                    if (
+                        strtolower((string)($cfg['custom_handle'] ?? '')) === $handle ||
+                        strtolower((string)($cfg['original_handle'] ?? '')) === $handle
+                    ) {
+                        $ownerProfile = $cfg;
+                        break;
+                    }
+                }
+            }
+        }
+    }
+
+    $origHandle = strtolower((string)($ownerProfile['original_handle'] ?? $handle));
+    $books = [];
+    $notes = [];
+    $userRow = null;
+
+    if ($pdo) {
+        try {
+            $uStmt = $pdo->prepare(
+                "SELECT id, display_name, avatar_url, bio
+                 FROM users
+                 WHERE slug = :slug
+                    OR LOWER(SUBSTRING_INDEX(COALESCE(email, ''), '@', 1)) = :orig
+                 LIMIT 1"
+            );
+            $uStmt->execute([':slug' => $handle, ':orig' => $origHandle]);
+            $userRow = $uStmt->fetch() ?: null;
+
+            if ($userRow) {
+                $uidInt = (int)$userRow['id'];
+                $bStmt = $pdo->prepare(
+                    "SELECT book_key AS id, book_slug AS bookSlug, title, author_or_category AS authorOrCategory,
+                            cover_image AS coverImage, status, progress_pct AS progressPct, reading_exp AS readingExp,
+                            personal_goal AS personalGoal, added_at AS addedAt, last_read_at AS lastReadAt
+                     FROM user_bookshelf WHERE user_id = :u ORDER BY COALESCE(last_read_at, added_at) DESC LIMIT 200"
+                );
+                $bStmt->execute([':u' => $uidInt]);
+                $books = $bStmt->fetchAll() ?: [];
+
+                $nStmt = $pdo->prepare(
+                    "SELECT CONCAT('note_', id) AS id, book_key AS bookId, book_title AS bookTitle,
+                            tag, note, page_or_chapter AS pageOrChapter, created_at AS createdAt
+                     FROM user_bookshelf_notes WHERE user_id = :u ORDER BY created_at DESC LIMIT 100"
+                );
+                $nStmt->execute([':u' => $uidInt]);
+                $notes = $nStmt->fetchAll() ?: [];
+            }
+        } catch (PDOException $e) {
+            error_log('Public bookshelf fetch error: ' . $e->getMessage());
+        }
+    }
+
+    $found = ($ownerProfile !== null) || ($userRow !== null);
+    $effectiveHandle = (string)($ownerProfile['custom_handle'] ?? $origHandle);
+    vneJsonSuccess([
+        'found' => $found,
+        'owner' => [
+            'handle' => $effectiveHandle,
+            'originalHandle' => $origHandle,
+            'displayName' => (string)($ownerProfile['display_name'] ?? $userRow['display_name'] ?? '@' . $effectiveHandle),
+            'bio' => (string)($ownerProfile['bio'] ?? $userRow['bio'] ?? ''),
+            'location' => (string)($ownerProfile['location'] ?? 'Việt Nam'),
+            'specialtyTag' => (string)($ownerProfile['specialty_tag'] ?? 'VNEconomics Reader'),
+            'avatarUrl' => (string)($ownerProfile['avatar_url'] ?? $userRow['avatar_url'] ?? ''),
+        ],
+        'books' => $books,
+        'notes' => $notes,
+    ]);
+}
+
+$claims = vneRequireAuth();
 if (!$pdo) {
     vneJsonError('Không thể kết nối cơ sở dữ liệu.', 503, 'DB_UNAVAILABLE');
 }
@@ -25,8 +129,6 @@ if (!$user) {
     vneJsonError('Tài khoản chưa tồn tại trong hệ thống.', 403, 'USER_NOT_SYNCED');
 }
 $userId = (int)$user['id'];
-
-$method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
 if ($method === 'GET') {
     $bStmt = $pdo->prepare(

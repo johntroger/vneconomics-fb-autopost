@@ -248,32 +248,41 @@ export const PublicProfilePage: React.FC<PublicProfilePageProps> = ({ forcedHand
               </button>
             </div>
 
-            {isMe && (
-              <div className="flex flex-wrap items-center gap-2">
-                {!profileConfig.has_edited_once ? (
-                  <button
-                    type="button"
-                    onClick={handleOpenEdit}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-ink-950 text-xs font-bold shadow-xs"
+            <div className="flex flex-wrap items-center gap-2">
+              <Link
+                to={`/tu-sach-cua-toi/${effectiveHandle}`}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-500/25 hover:bg-emerald-500/35 border border-emerald-300/30 text-white text-xs font-bold"
+              >
+                <BookMarked className="w-3.5 h-3.5 text-amber-300" />
+                {isEn ? 'View Public Bookshelf' : 'Xem Tủ sách công khai'}
+              </Link>
+              {isMe && (
+                <>
+                  {!profileConfig.has_edited_once ? (
+                    <button
+                      type="button"
+                      onClick={handleOpenEdit}
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-ink-950 text-xs font-bold shadow-xs"
+                    >
+                      <Edit3 className="w-3.5 h-3.5" />
+                      {isEn ? 'Customize URL & Profile (1x)' : 'Tùy chỉnh URL & Hồ sơ (1 lần)'}
+                    </button>
+                  ) : (
+                    <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-white/10 text-[11px] text-sky-100">
+                      <Lock className="w-3.5 h-3.5" />
+                      {isEn ? '1/1 URL edit locked' : 'Đã khóa lượt sửa URL (1/1)'}
+                    </span>
+                  )}
+                  <Link
+                    to="/tu-sach-cua-toi/"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold"
                   >
-                    <Edit3 className="w-3.5 h-3.5" />
-                    {isEn ? 'Customize URL & Profile (1x)' : 'Tùy chỉnh URL & Hồ sơ (1 lần)'}
-                  </button>
-                ) : (
-                  <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-white/10 text-[11px] text-sky-100">
-                    <Lock className="w-3.5 h-3.5" />
-                    {isEn ? '1/1 URL edit locked' : 'Đã khóa lượt sửa URL (1/1)'}
-                  </span>
-                )}
-                <Link
-                  to="/tu-sach-cua-toi/"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold"
-                >
-                  <BookMarked className="w-3.5 h-3.5 text-amber-300" />
-                  {isEn ? 'Open My Bookshelf' : 'Mở Tủ sách của tôi'}
-                </Link>
-              </div>
-            )}
+                    <BookMarked className="w-3.5 h-3.5 text-amber-300" />
+                    {isEn ? 'Manage My Bookshelf' : 'Quản lý Tủ sách'}
+                  </Link>
+                </>
+              )}
+            </div>
           </div>
         </div>
 
