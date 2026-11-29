@@ -56,7 +56,10 @@ const viteEnv = (import.meta as unknown as { env?: Record<string, string | undef
 // Địa chỉ Smart Contract ERC-721 đã deploy trên từng Testnet
 export const VNE_CONTRACT_ADDRESSES: Record<string, { nft: string; vault: string }> = {
   '0x14a34': { nft: (viteEnv.VITE_VNE_NFT_CONTRACT_BASE_SEPOLIA || '').trim(), vault: '' },
-  '0xaa36a7': { nft: (viteEnv.VITE_VNE_NFT_CONTRACT_SEPOLIA || '').trim(), vault: '' },
+  '0xaa36a7': {
+    nft: (viteEnv.VITE_VNE_NFT_CONTRACT_SEPOLIA || '0x68320796b0763e7d13534ddf9fe5ee3513b91cfc').trim(),
+    vault: '',
+  },
 };
 
 export const VNE_CERTIFICATE_NFT_ABI = [

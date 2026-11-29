@@ -215,31 +215,16 @@ contract VNECertificateNFT is IERC721 {
         return (_owners[tokenId], tokenId);
     }
 
-    /**
-     * @notice Production-grade signed voucher minting for 1-of-1 Book NFTs (anti-bot & replay-protected).
-     */
-    function claimBookNFTWithVoucher(
+    function _mintBookInternal(
         address recipient,
         string calldata bookSlug,
         string calldata title,
         string calldata sha256Proof,
-        string calldata uri,
-        bytes32 nonce,
-        uint256 expiresAt,
-        bytes calldata signature
-    ) external returns (uint256) {
-        require(recipient != address(0), "Invalid recipient");
-        require(bytes(bookSlug).length > 0, "Book slug required");
-        require(block.timestamp <= expiresAt, "Voucher expired");
-        require(!usedVoucherNonces[nonce], "Voucher already used");
-
-        bytes32 digest = keccak256(abi.encodePacked(address(this), block.chainid, recipient, bookSlug, sha256Proof, nonce, expiresAt));
-        require(_verifyVoucherSignature(digest, signature), "Invalid voucher signature");
-
+        string calldata uri
+    ) private returns (uint256) {
         bytes32 keyHash = keccak256(abi.encodePacked(bookSlug));
         require(bookClaimedTokenId[keyHash] == 0, "Book already claimed by first minter");
 
-        usedVoucherNonces[nonce] = true;
         uint256 tokenId = _nextTokenId;
         _nextTokenId += 1;
 
@@ -260,6 +245,35 @@ contract VNECertificateNFT is IERC721 {
         emit CertificateMinted(tokenId, recipient, "book", title, sha256Proof, uri);
         emit BookNFTClaimed(tokenId, keyHash, recipient, bookSlug, sha256Proof);
         return tokenId;
+    }
+
+    struct BookVoucherRequest {
+        address recipient;
+        string bookSlug;
+        string title;
+        string sha256Proof;
+        string uri;
+        bytes32 nonce;
+        uint256 expiresAt;
+    }
+
+    /**
+     * @notice Production-grade signed voucher minting for 1-of-1 Book NFTs (anti-bot & replay-protected).
+     */
+    function claimBookNFTWithVoucher(
+        BookVoucherRequest calldata req,
+        bytes calldata signature
+    ) external returns (uint256) {
+        require(req.recipient != address(0), "Invalid recipient");
+        require(bytes(req.bookSlug).length > 0, "Book slug required");
+        require(block.timestamp <= req.expiresAt, "Voucher expired");
+        require(!usedVoucherNonces[req.nonce], "Voucher already used");
+        bytes32 digest = keccak256(
+            abi.encodePacked(address(this), block.chainid, req.recipient, req.bookSlug, req.sha256Proof, req.nonce, req.expiresAt)
+        );
+        require(_verifyVoucherSignature(digest, signature), "Invalid voucher signature");
+        usedVoucherNonces[req.nonce] = true;
+        return _mintBookInternal(req.recipient, req.bookSlug, req.title, req.sha256Proof, req.uri);
     }
 
     function upgradeMilestone(
