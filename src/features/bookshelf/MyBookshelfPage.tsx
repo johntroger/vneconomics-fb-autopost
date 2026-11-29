@@ -657,14 +657,38 @@ export const MyBookshelfPage: React.FC = () => {
                           {isEn ? 'Mint NFT 1/1' : 'Đúc NFT 1/1'}
                         </button>
                       )}
-                      {claimedNft && (
-                        <Link
-                          to={`/verify/${claimedNft.verify_code}`}
-                          className="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold inline-flex items-center gap-1"
-                        >
-                          NFT 1/1 <ExternalLink className="w-3 h-3" />
-                        </Link>
-                      )}
+                      {claimedNft &&
+                        (claimedNft.contract_address.startsWith('0x') && claimedNft.contract_address.length === 42 ? (
+                          <a
+                            href={
+                              (claimedNft.network || '').toLowerCase().includes('base')
+                                ? `https://base-sepolia.blockscout.com/token/${claimedNft.contract_address}/instance/${claimedNft.token_id}`
+                                : `https://eth-sepolia.blockscout.com/token/${claimedNft.contract_address}/instance/${claimedNft.token_id}`
+                            }
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            title={isEn ? 'View live NFT on Blockscout' : 'Xem NFT trực tiếp trên Blockscout'}
+                            className="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold inline-flex items-center gap-1 transition-colors"
+                          >
+                            NFT 1/1 <ExternalLink className="w-3 h-3" />
+                          </a>
+                        ) : claimedNft.chain_family === 'cardano' ? (
+                          <a
+                            href={`https://preprod.cardanoscan.io/transaction/${claimedNft.tx_hash}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold inline-flex items-center gap-1 transition-colors"
+                          >
+                            NFT 1/1 <ExternalLink className="w-3 h-3" />
+                          </a>
+                        ) : (
+                          <Link
+                            to={`/verify/${claimedNft.verify_code}`}
+                            className="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold inline-flex items-center gap-1"
+                          >
+                            NFT 1/1 <ExternalLink className="w-3 h-3" />
+                          </Link>
+                        ))}
                     </div>
                   </div>
                 );
