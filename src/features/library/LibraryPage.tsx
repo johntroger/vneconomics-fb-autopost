@@ -190,7 +190,16 @@ export const LibraryPage: React.FC = () => {
     const bookCost = getResourcePointCost(activeProduct.points_cost);
     const unlocked = isItemUnlocked(`product:${activeProduct.slug}`);
     const { src: coverSrc, isFallbackLogo } = resolveCoverOrLogo(activeProduct.cover_image);
-    const downloadHref = resolveMediaUrl(activeProduct.external_url);
+    const directExternalHref = resolveMediaUrl(activeProduct.external_url);
+    const extractedDescHref = (() => {
+      const html = activeProduct.description_html || '';
+      const matches = [...html.matchAll(/href=["'](https?:\/\/[^"']+)["']/gi)]
+        .map((m) => m[1])
+        .filter((u) => !/\.(jpg|jpeg|png|webp|gif|svg)(\?|$)/i.test(u));
+      return matches.find((u) => u.includes('thuvientphcm.gov.vn')) || matches[0] || '';
+    })();
+    const bookInfoHref = directExternalHref || extractedDescHref;
+    const isDirectPdf = Boolean(directExternalHref && /\.pdf(\?|$)/i.test(directExternalHref));
     const meta = getBookMeta(activeProduct);
     const relatedBooks = products
       .filter((p) => p.category_slug === activeProduct.category_slug && p.slug !== activeProduct.slug)
@@ -269,10 +278,25 @@ export const LibraryPage: React.FC = () => {
                 <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
                 <span>{isEn ? '$0 Real Money' : '0đ tiền thật'}</span>
               </div>
-              <div className="p-2.5 rounded-lg bg-paper-100 dark:bg-ink-950 border border-paper-200 dark:border-ink-800 flex items-center gap-1.5">
-                <Download className="w-4 h-4 text-[#146EBE] shrink-0" />
-                <span>{isEn ? 'Instant Download' : 'Tải tức thì'}</span>
-              </div>
+              {bookInfoHref ? (
+                <a
+                  href={bookInfoHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-2.5 rounded-lg bg-paper-100 dark:bg-ink-950 border border-paper-200 dark:border-ink-800 hover:border-[#146EBE] flex items-center gap-1.5 text-[#146EBE] dark:text-sky-300 font-semibold transition-colors"
+                >
+                  <ExternalLink className="w-4 h-4 shrink-0" />
+                  <span className="truncate">{isEn ? 'More Book Info' : 'Xem thêm thông tin sách'}</span>
+                </a>
+              ) : (
+                <a
+                  href="#book-details"
+                  className="p-2.5 rounded-lg bg-paper-100 dark:bg-ink-950 border border-paper-200 dark:border-ink-800 hover:border-[#146EBE] flex items-center gap-1.5 text-ink-700 dark:text-paper-200 font-medium transition-colors"
+                >
+                  <ExternalLink className="w-4 h-4 text-[#146EBE] shrink-0" />
+                  <span className="truncate">{isEn ? 'More Book Info' : 'Xem thêm thông tin sách'}</span>
+                </a>
+              )}
             </div>
           </div>
 
@@ -326,21 +350,22 @@ export const LibraryPage: React.FC = () => {
                   <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-bold">
                     <Unlock className="w-4 h-4" /> {isEn ? 'Owned in Library' : 'Đã sở hữu trong Tủ sách'}
                   </span>
-                  {downloadHref ? (
+                  {bookInfoHref && (
                     <a
-                      href={downloadHref}
+                      href={bookInfoHref}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="px-6 py-3 rounded-xl bg-[#146EBE] text-white text-sm font-bold inline-flex items-center gap-2 hover:opacity-90 shadow-sm"
                     >
-                      <Download className="w-4 h-4" /> {isEn ? 'Download Resource Now' : 'Tải tài liệu ngay'}
+                      {isDirectPdf ? <Download className="w-4 h-4" /> : <ExternalLink className="w-4 h-4" />}
+                      {isDirectPdf
+                        ? isEn
+                          ? 'Download Resource Now'
+                          : 'Tải tài liệu ngay'
+                        : isEn
+                          ? 'View Book & Borrow Link'
+                          : 'Xem thêm thông tin sách'}
                     </a>
-                  ) : (
-                    <span className="text-xs text-ink-500">
-                      {isEn
-                        ? 'Original file link is synced from the central archive repository.'
-                        : 'Link file gốc sẽ được đồng bộ từ WooCommerce postmeta khi Cutover.'}
-                    </span>
                   )}
                 </div>
               ) : (
