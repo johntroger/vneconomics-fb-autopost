@@ -144,7 +144,11 @@ export async function mintExclusiveBookNft(params: {
   }
 
   const profile = getSavedProfile();
-  const ownerName = params.customOwnerName?.trim() || profile?.displayName || (en ? 'VNEconomics Pioneer' : 'Độc giả Tiên phong VNE');
+  const ownerName = (
+    params.customOwnerName?.trim() ||
+    profile?.displayName ||
+    (en ? 'VNEconomics Pioneer' : 'Độc giả Tiên phong VNE')
+  ).slice(0, 24);
 
   let evmState: EvmWalletState | null = null;
   let cardanoState: CardanoWalletState | null = null;

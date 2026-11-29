@@ -40,7 +40,7 @@ export const BookNftMintModal: React.FC<BookNftMintModalProps> = ({
   const { isEn } = useTranslation();
   const profile = getSavedProfile();
 
-  const [ownerName, setOwnerName] = useState(profile?.displayName || '');
+  const [ownerName, setOwnerName] = useState(() => (profile?.displayName || '').slice(0, 24));
   const [mintingMode, setMintingMode] = useState<'evm' | 'cardano' | null>(null);
   const [errorMsg, setErrorMsg] = useState('');
   const [mintedRecord, setMintedRecord] = useState<BookNftRecord | null>(null);
@@ -248,14 +248,18 @@ export const BookNftMintModal: React.FC<BookNftMintModalProps> = ({
           ) : (
             <div className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-ink-700 dark:text-ink-300 mb-1.5">
-                  {isEn ? 'Owner Display Name on Certificate' : 'Tên chủ sở hữu ghi trên NFT Sách'}
-                </label>
+                <div className="flex items-center justify-between mb-1.5">
+                  <label className="block text-xs font-semibold text-ink-700 dark:text-ink-300">
+                    {isEn ? 'Owner Display Name on Certificate' : 'Tên chủ sở hữu ghi trên NFT Sách'}
+                  </label>
+                  <span className="text-[11px] tabular-nums text-ink-400">{ownerName.length}/24</span>
+                </div>
                 <input
                   type="text"
+                  maxLength={24}
                   value={ownerName}
-                  onChange={(e) => setOwnerName(e.target.value)}
-                  placeholder={isEn ? 'e.g., Alex Nguyen (optional)' : 'VD: Nguyễn Minh Anh (tùy chọn)'}
+                  onChange={(e) => setOwnerName(e.target.value.slice(0, 24))}
+                  placeholder={isEn ? 'Max 24 characters (optional)' : 'Tối đa 24 ký tự (tùy chọn)'}
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-ink-700 bg-slate-50 dark:bg-ink-950 text-xs sm:text-sm"
                 />
               </div>

@@ -821,38 +821,42 @@ export const LibraryPage: React.FC = () => {
                         }
                       />
 
-                      <span
-                        className={`absolute top-2 left-2 px-2 py-0.5 rounded text-[10px] font-bold uppercase shadow-sm ${
-                          unlocked
-                            ? 'bg-[#146EBE] text-white'
-                            : 'bg-amber-400 text-ink-950'
-                        }`}
-                      >
-                        {unlocked
-                          ? isEn
-                            ? 'Owned'
-                            : 'Đã mở khóa'
-                          : `${itemCost} VNE`}
-                      </span>
+                      <div className="absolute top-2 inset-x-2 flex items-center justify-between gap-1.5 pointer-events-none">
+                        <span
+                          className={`shrink-0 px-2 py-0.5 rounded text-[10px] font-bold uppercase shadow-sm ${
+                            unlocked
+                              ? 'bg-[#146EBE] text-white'
+                              : 'bg-amber-400 text-ink-950'
+                          }`}
+                        >
+                          {unlocked
+                            ? isEn
+                              ? 'Owned'
+                              : 'Đã mở khóa'
+                            : `${itemCost} VNE`}
+                        </span>
 
-                      {(() => {
-                        const nftOwner = bookNftMap.get(item.slug);
-                        return (
-                          <span
-                            className={`absolute top-2 right-2 px-1.5 py-0.5 rounded text-[9px] font-bold shadow-sm ${
-                              nftOwner
-                                ? 'bg-slate-900/85 text-amber-300 border border-amber-400/40'
-                                : 'bg-white/90 text-[#146EBE] border border-[#146EBE]/30'
-                            }`}
-                          >
-                            {nftOwner
-                              ? `NFT: ${nftOwner.owner_name.split(' ').slice(-1)[0]}`
-                              : isEn
-                                ? '1/1 NFT Open'
-                                : 'Độc bản 0/1'}
-                          </span>
-                        );
-                      })()}
+                        {(() => {
+                          const nftOwner = bookNftMap.get(item.slug);
+                          const shortOwner = nftOwner ? nftOwner.owner_name.split(' ').slice(-1)[0] : '';
+                          return (
+                            <span
+                              title={nftOwner ? `NFT Owner: ${nftOwner.owner_name}` : undefined}
+                              className={`min-w-0 max-w-[105px] truncate px-1.5 py-0.5 rounded text-[9px] font-bold shadow-sm ${
+                                nftOwner
+                                  ? 'bg-slate-900/90 text-amber-300 border border-amber-400/40'
+                                  : 'bg-white/95 text-[#146EBE] border border-[#146EBE]/30'
+                              }`}
+                            >
+                              {nftOwner
+                                ? `NFT: ${shortOwner}`
+                                : isEn
+                                  ? '1/1 NFT Open'
+                                  : 'Độc bản 0/1'}
+                            </span>
+                          );
+                        })()}
+                      </div>
                     </div>
 
                     <div className="p-3.5 space-y-1.5">
