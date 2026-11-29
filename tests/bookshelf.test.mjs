@@ -21,4 +21,16 @@ test('My Bookshelf service and page implement My Garden-inspired features for VN
 
   const app = fs.readFileSync(path.join(ROOT, 'src/App.tsx'), 'utf8');
   assert.match(app, /path="\/tu-sach-cua-toi\/\*"/);
+  assert.match(app, /path="\/tu-sach-cong-cong\/\*"/);
+
+  const pubNftPage = fs.readFileSync(
+    path.join(ROOT, 'src/features/bookshelf/PublicNftBookshelfPage.tsx'),
+    'utf8',
+  );
+  assert.match(pubNftPage, /PublicNftBookshelfPage/);
+  assert.match(pubNftPage, /syncBookNftsFromServer/);
+
+  assert.match(svc, /export async function addNoteDiscussion/);
+  assert.match(svc, /export async function toggleNoteLike/);
+  assert.match(page, /xl:grid-cols-12/);
 });

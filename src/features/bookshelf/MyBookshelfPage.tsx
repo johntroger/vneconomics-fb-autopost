@@ -10,15 +10,17 @@ import {
   Copy,
   ExternalLink,
   Globe,
-  Grid2X2,
-  LayoutGrid,
+  Heart,
   Loader2,
+  Lock,
   MapPin,
+  MessageSquare,
   NotebookPen,
   Plus,
   Search,
+  Send,
   Share2,
-  Target,
+  Star,
   Trash2,
   Users,
   X,
@@ -33,11 +35,14 @@ import {
 import { useTranslation } from '../../core/i18n/index.ts';
 import { useSEO } from '../../core/seo/useSEO.ts';
 import { useDebouncedValue } from '../../core/utils/storageSchema.ts';
-import { getPointsState, POINTS_UPDATED_EVENT } from '../game/vneGameService.ts';
+import { getSavedProfile } from '../account/accountService.ts';
 import {
+  getCurrentUserOriginalHandle,
   getCurrentUserPublicHandle,
+  getPublicProfile,
   normalizeHandle,
 } from '../account/publicProfileService.ts';
+import { getPointsState, POINTS_UPDATED_EVENT } from '../game/vneGameService.ts';
 import { BookNftMintModal } from '../library/BookNftMintModal.tsx';
 import {
   BOOK_NFTS_UPDATED_EVENT,
@@ -50,21 +55,26 @@ import {
   addBookshelfNote,
   addCatalogBookToShelf,
   addCustomBookToShelf,
+  addNoteDiscussion,
   BOOKSHELF_UPDATED_EVENT,
   calculateReaderRank,
   claimDailyReadingBonus,
   claimDailyReadingCheckin,
   deleteBookshelfNote,
+  deleteNoteDiscussion,
   fetchCommunityBookshelfProfiles,
   fetchPublicBookshelf,
   getBookshelfNotes,
   getDailyReadingQuests,
+  getNoteDiscussions,
+  getNoteLikeSummary,
   getPublicBookshelfPath,
   getPublicBookshelfUrl,
   logReadingSession,
   removeBookFromShelf,
   syncBookshelfFromServer,
   syncBookshelfWithOwnedResources,
+  toggleNoteLike,
   updateBookStatus,
   type BookNoteTag,
   type BookReadingStatus,
@@ -74,21 +84,21 @@ import {
   type PublicBookshelfPayload,
 } from './bookshelfService.ts';
 
-type ShelfTab = 'books' | 'notes' | 'goals' | 'nft_gallery';
-type ShelfFilter = 'all' | 'reading' | 'want_to_read' | 'completed' | 'nft_owned';
+type ShelfFilter = 'all' | BookReadingStatus;
+type PersonalWallView = 'reflections_wall' | 'nft_gallery';
 
 const NOTE_TAG_LABELS: Record<'vi' | 'en', Record<BookNoteTag, string>> = {
   vi: {
-    quote: 'Trích dẫn hay',
-    insight: 'Bài học cốt lõi',
-    summary: 'Tóm tắt chương',
-    question: 'Câu hỏi mở',
+    insight: 'Cảm nhận sau khi đọc',
+    quote: 'Trích dẫn tâm đắc',
+    summary: 'Đúc kết cốt lõi',
+    question: 'Câu hỏi mở cùng bàn luận',
   },
   en: {
-    quote: 'Key Quote',
-    insight: 'Core Insight',
-    summary: 'Chapter Summary',
-    question: 'Open Question',
+    insight: 'Reading Reflection',
+    quote: 'Favorite Quote',
+    summary: 'Key Takeaway',
+    question: 'Open Discussion Question',
   },
 };
 
@@ -113,26 +123,34 @@ export const MyBookshelfPage: React.FC = () => {
   const isPublicView = Boolean(publicHandle);
 
   const catalogProducts = useMemo(() => getProducts(lang), [lang]);
+  const savedAccount = getSavedProfile();
+  const myPublicHandle = getCurrentUserPublicHandle();
+  const myOrigHandle = getCurrentUserOriginalHandle();
+  const isSignedIn = Boolean(savedAccount && (myPublicHandle || myOrigHandle));
 
   const [books, setBooks] = useState<BookshelfBook[]>(() => syncBookshelfWithOwnedResources(lang));
   const [notes, setNotes] = useState<BookshelfNoteEntry[]>(() => getBookshelfNotes());
   const [quests, setQuests] = useState(() => getDailyReadingQuests());
   const [bookNfts, setBookNfts] = useState<BookNftRecord[]>(() => getAllBookNfts());
   const [points, setPoints] = useState(() => getPointsState().totalPoints);
+  const [socialTick, setSocialTick] = useState(0);
 
-  // Public Bookshelf & Community Discovery State
-  const myPublicHandle = getCurrentUserPublicHandle();
+  // Personal Wall State
+  const [wallView, setWallView] = useState<PersonalWallView>('reflections_wall');
+  const [statusFilter, setStatusFilter] = useState<ShelfFilter>('all');
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedBookFilterId, setSelectedBookFilterId] = useState<string | null>(null);
+  const [toast, setToast] = useState<{ ok: boolean; msg: string; showAccountCta?: boolean } | null>(null);
+
+  // Public Profile & Community State
   const [copiedShareUrl, setCopiedShareUrl] = useState(false);
   const [publicPayload, setPublicPayload] = useState<PublicBookshelfPayload | null>(null);
   const [publicLoading, setPublicLoading] = useState(false);
   const [communityShelves, setCommunityShelves] = useState<CommunityBookshelfSummary[]>([]);
 
-  const [activeTab, setActiveTab] = useState<ShelfTab>('books');
-  const [statusFilter, setStatusFilter] = useState<ShelfFilter>('all');
-  const [viewMode, setViewMode] = useState<'compact' | 'detailed'>('detailed');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedNoteBookId, setSelectedNoteBookId] = useState<string | null>(null);
-  const [toast, setToast] = useState<{ ok: boolean; msg: string; showAccountCta?: boolean } | null>(null);
+  // Discussion Drafts per Note ID
+  const [commentDrafts, setCommentDrafts] = useState<Record<string, string>>({});
+  const [commentBusyNoteId, setCommentBusyNoteId] = useState<string | null>(null);
 
   // Add Book Modal
   const [isAddBookOpen, setIsAddBookOpen] = useState(false);
@@ -143,32 +161,58 @@ export const MyBookshelfPage: React.FC = () => {
   const [newStatus, setNewStatus] = useState<BookReadingStatus>('reading');
   const [newGoal, setNewGoal] = useState('');
 
-  // Add Note Modal
+  // Add Reflection / Note Modal
   const [isAddNoteOpen, setIsAddNoteOpen] = useState(false);
   const [noteBookId, setNoteBookId] = useState('');
   const [noteTag, setNoteTag] = useState<BookNoteTag>('insight');
+  const [noteRating, setNoteRating] = useState<number>(5);
   const [noteChapter, setNoteChapter] = useState('');
   const [noteBody, setNoteBody] = useState('');
 
   // Mint Book NFT Modal
   const [nftModalBook, setNftModalBook] = useState<CatalogProduct | null>(null);
 
+  const effectiveOwnerHandle = isPublicView
+    ? publicPayload?.owner.handle || publicHandle
+    : myPublicHandle || myOrigHandle || 'me';
+
+  const myLocalProfile = useMemo(
+    () => (myPublicHandle ? getPublicProfile(myPublicHandle) : null),
+    [myPublicHandle],
+  );
+
+  const ownerDisplay = useMemo(() => {
+    if (isPublicView && publicPayload?.owner) {
+      return publicPayload.owner;
+    }
+    const handle = myPublicHandle || myOrigHandle || '';
+    return {
+      handle,
+      originalHandle: myOrigHandle || handle,
+      displayName:
+        myLocalProfile?.display_name ||
+        savedAccount?.displayName ||
+        (isEn ? 'My Personal Bookshelf' : 'Tủ Sách Cá Nhân Của Tôi'),
+      bio:
+        myLocalProfile?.bio ||
+        (isEn
+          ? 'Personal reading space: storing reflections, favorite quotes, and side-by-side book discussions with fellow VNEconomics readers.'
+          : 'Không gian đọc sách cá nhân: lưu giữ cảm nhận sau mỗi cuốn sách trong tủ và trao đổi góc nhìn cùng cộng đồng độc giả VNEconomics.'),
+      location: myLocalProfile?.location || 'Việt Nam',
+      specialtyTag: myLocalProfile?.specialty_tag || 'VNEconomics Reader',
+      avatarUrl: myLocalProfile?.avatar_url || '',
+    };
+  }, [isPublicView, publicPayload, myPublicHandle, myOrigHandle, myLocalProfile, savedAccount, isEn]);
+
   useSEO({
     title: isPublicView
       ? isEn
-        ? `${publicPayload?.owner.displayName || '@' + publicHandle}'s Bookshelf | VNEconomics`
-        : `Tủ Sách của ${publicPayload?.owner.displayName || '@' + publicHandle} | VNEconomics`
+        ? `${ownerDisplay.displayName}'s Personal Bookshelf | VNEconomics`
+        : `Tủ Sách Cá Nhân của ${ownerDisplay.displayName} | VNEconomics`
       : isEn
-        ? 'My Bookshelf & Reading Diary | VNEconomics'
-        : 'Tủ Sách Của Tôi & Nhật Ký Đọc Sách | VNEconomics',
-    description: isPublicView
-      ? publicPayload?.owner.bio ||
-        (isEn
-          ? `Explore ${publicPayload?.owner.displayName || '@' + publicHandle}'s public bookshelf and reading diary on VNEconomics.`
-          : `Khám phá tủ sách công khai và nhật ký đọc sách của ${publicPayload?.owner.displayName || '@' + publicHandle} trên VNEconomics.`)
-      : isEn
-        ? 'Personal digital bookshelf on VNEconomics: track reading progress, record quotes and insights, complete daily reading quests, and manage your 1-of-1 Book NFTs.'
-        : 'Tủ sách cá nhân trên VNEconomics: theo dõi tiến độ đọc, lưu nhật ký trích dẫn, hoàn thành nhiệm vụ đọc sách mỗi ngày và quản lý bộ sưu tập NFT Sách 1/1.',
+        ? 'Personal Bookshelf & Reading Reflections | VNEconomics'
+        : 'Tủ Sách Cá Nhân & Cảm Nhận Đọc Sách | VNEconomics',
+    description: ownerDisplay.bio,
     canonicalPath: isPublicView ? `/tu-sach-cua-toi/${publicHandle}` : '/tu-sach-cua-toi/',
   });
 
@@ -184,10 +228,12 @@ export const MyBookshelfPage: React.FC = () => {
     }
     let cancelled = false;
     setPublicLoading(true);
+    setSelectedBookFilterId(null);
     void fetchPublicBookshelf(publicHandle).then((res) => {
       if (!cancelled) {
         setPublicPayload(res);
         setPublicLoading(false);
+        setSocialTick((t) => t + 1);
       }
     });
     return () => {
@@ -196,17 +242,21 @@ export const MyBookshelfPage: React.FC = () => {
   }, [isPublicView, publicHandle]);
 
   useEffect(() => {
-    if (isPublicView) return;
-    setBooks(syncBookshelfWithOwnedResources(lang));
-    setToast(null);
-    void syncBookshelfFromServer();
     const syncAll = () => {
-      setBooks(syncBookshelfWithOwnedResources(lang));
-      setNotes(getBookshelfNotes());
-      setQuests(getDailyReadingQuests());
+      if (!isPublicView) {
+        setBooks(syncBookshelfWithOwnedResources(lang));
+        setNotes(getBookshelfNotes());
+        setQuests(getDailyReadingQuests());
+      }
+      setSocialTick((t) => t + 1);
     };
     const syncPoints = () => setPoints(getPointsState().totalPoints);
     const syncNfts = () => setBookNfts(getAllBookNfts());
+
+    if (!isPublicView) {
+      setBooks(syncBookshelfWithOwnedResources(lang));
+      void syncBookshelfFromServer();
+    }
 
     window.addEventListener(BOOKSHELF_UPDATED_EVENT, syncAll);
     window.addEventListener(POINTS_UPDATED_EVENT, syncPoints);
@@ -227,11 +277,22 @@ export const MyBookshelfPage: React.FC = () => {
     [isPublicView, publicPayload, notes],
   );
 
+  const canManageShelf = !isPublicView || Boolean(publicPayload?.isMe);
+
   const bookNftMap = useMemo(() => {
     const map = new Map<string, BookNftRecord>();
     for (const r of bookNfts) map.set(r.book_slug, r);
     return map;
   }, [bookNfts]);
+
+  const ownerMintedNfts = useMemo(() => {
+    const targetHandle = normalizeHandle(ownerDisplay.handle);
+    const targetName = (ownerDisplay.displayName || '').trim().toLowerCase();
+    return bookNfts.filter((nft) => {
+      const nOwner = (nft.owner_name || '').replace(/^@/, '').trim().toLowerCase();
+      return (targetHandle && nOwner === targetHandle) || (targetName && nOwner === targetName);
+    });
+  }, [bookNfts, ownerDisplay]);
 
   const totalReadingExp = useMemo(
     () => activeBooks.reduce((sum, b) => sum + (b.readingExp || 0), 0),
@@ -247,8 +308,7 @@ export const MyBookshelfPage: React.FC = () => {
   const filteredBooks = useMemo(() => {
     const q = debouncedSearch.trim().toLowerCase();
     return activeBooks.filter((b) => {
-      if (statusFilter === 'nft_owned' && (!b.bookSlug || !bookNftMap.has(b.bookSlug))) return false;
-      if (statusFilter !== 'all' && statusFilter !== 'nft_owned' && b.status !== statusFilter) return false;
+      if (statusFilter !== 'all' && b.status !== statusFilter) return false;
       if (!q) return true;
       const localized = b.bookSlug ? getProductBySlug(b.bookSlug, lang) : undefined;
       const displayTitle = localized?.title || b.title;
@@ -257,7 +317,21 @@ export const MyBookshelfPage: React.FC = () => {
         b.authorOrCategory.toLowerCase().includes(q)
       );
     });
-  }, [activeBooks, statusFilter, debouncedSearch, bookNftMap, lang]);
+  }, [activeBooks, statusFilter, debouncedSearch, lang]);
+
+  const filteredNotes = useMemo(() => {
+    if (!selectedBookFilterId) return activeNotes;
+    return activeNotes.filter((n) => n.bookId === selectedBookFilterId);
+  }, [activeNotes, selectedBookFilterId]);
+
+  const bookByIdMap = useMemo(() => {
+    const map = new Map<string, BookshelfBook>();
+    for (const b of activeBooks) map.set(b.id, b);
+    return map;
+  }, [activeBooks]);
+
+  const currentViewHandle = isPublicView ? publicHandle : myPublicHandle || myOrigHandle;
+  const currentShareUrl = currentViewHandle ? getPublicBookshelfUrl(currentViewHandle) : '';
 
   const handleCopyBookshelfUrl = (urlToCopy: string) => {
     if (!urlToCopy) return;
@@ -273,12 +347,13 @@ export const MyBookshelfPage: React.FC = () => {
         await navigator.share({ title: titleText, url: urlToShare });
         return;
       } catch {
-        // User cancelled or share unsupported, fall back to copy
+        // Fallback to copy
       }
     }
     handleCopyBookshelfUrl(urlToShare);
   };
 
+  // Daily Reading Quests handlers
   const handleCheckin = () => {
     const next = claimDailyReadingCheckin();
     setQuests(next);
@@ -307,205 +382,197 @@ export const MyBookshelfPage: React.FC = () => {
     });
   };
 
+  const handleOpenNoteModal = (preselectedBookId?: string) => {
+    const fallbackBookId = preselectedBookId || selectedBookFilterId || activeBooks[0]?.id || '';
+    setNoteBookId(fallbackBookId);
+    setNoteTag('insight');
+    setNoteRating(5);
+    setNoteChapter('');
+    setNoteBody('');
+    setIsAddNoteOpen(true);
+  };
+
   const handleAddBookSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (addMode === 'catalog') {
       const target = catalogProducts.find((p) => p.slug === selectedCatalogSlug);
       if (!target) return;
       addCatalogBookToShelf(target, newStatus, newGoal);
+      setBooks(syncBookshelfWithOwnedResources(lang));
       setToast({
         ok: true,
-        msg: isEn ? `Added "${target.title}" to My Bookshelf!` : `Đã thêm "${target.title}" vào Tủ sách của tôi!`,
+        msg: isEn ? `Added "${target.title}" to your shelf!` : `Đã thêm "${target.title}" vào Tủ sách cá nhân!`,
       });
     } else {
       if (!customTitle.trim()) return;
       addCustomBookToShelf({
         title: customTitle,
-        authorOrCategory: customAuthor || (isEn ? 'Personal Reading' : 'Sách cá nhân'),
+        authorOrCategory: customAuthor || (isEn ? 'Personal Book' : 'Sách cá nhân'),
         status: newStatus,
         personalGoal: newGoal,
       });
+      setBooks(syncBookshelfWithOwnedResources(lang));
       setToast({
         ok: true,
-        msg: isEn ? `Added "${customTitle.trim()}" to My Bookshelf!` : `Đã thêm "${customTitle.trim()}" vào Tủ sách của tôi!`,
+        msg: isEn ? `Added "${customTitle}" to your shelf!` : `Đã thêm "${customTitle}" vào Tủ sách cá nhân!`,
       });
     }
-    setBooks(syncBookshelfWithOwnedResources(lang));
     setCustomTitle('');
     setCustomAuthor('');
     setNewGoal('');
-    setSelectedCatalogSlug('');
     setIsAddBookOpen(false);
-  };
-
-  const handleOpenNoteModal = (preselectBookId?: string) => {
-    const targetId = preselectBookId || books[0]?.id || '';
-    setNoteBookId(targetId);
-    setIsAddNoteOpen(true);
   };
 
   const handleAddNoteSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!noteBody.trim()) return;
-    const book = books.find((b) => b.id === noteBookId);
-    const localizedTitle = book?.bookSlug ? getProductBySlug(book.bookSlug, lang)?.title : undefined;
+    const targetBook = activeBooks.find((b) => b.id === noteBookId);
     const res = addBookshelfNote({
-      bookId: book?.id || 'general',
-      bookTitle: localizedTitle || book?.title || (isEn ? 'General Reading Note' : 'Ghi chú đọc sách chung'),
+      bookId: targetBook?.id || 'general',
+      bookTitle: targetBook?.title || (isEn ? 'General Reading Reflection' : 'Cảm nhận đọc sách chung'),
       tag: noteTag,
+      rating: noteRating,
       note: noteBody,
       pageOrChapter: noteChapter,
     });
     setNotes(res.notes);
     setQuests(res.quests);
     setBooks(syncBookshelfWithOwnedResources(lang));
-    setNoteBody('');
-    setNoteChapter('');
     setIsAddNoteOpen(false);
     setToast({
       ok: true,
-      msg: isEn ? 'Saved note to your Reading Diary (+20 Reading EXP)!' : 'Đã lưu ghi chú vào Nhật ký đọc sách (+20 Reading EXP)!',
+      msg: isEn
+        ? 'Published your book reflection (+20 Reading EXP)!'
+        : 'Đã đăng cảm nhận sách lên Tủ sách cá nhân (+20 Reading EXP)!',
     });
+  };
+
+  const handleSubmitDiscussion = async (noteId: string) => {
+    const draft = (commentDrafts[noteId] || '').trim();
+    if (!draft) return;
+    setCommentBusyNoteId(noteId);
+    try {
+      await addNoteDiscussion({
+        ownerHandle: effectiveOwnerHandle,
+        noteId,
+        body: draft,
+      });
+      setCommentDrafts((prev) => ({ ...prev, [noteId]: '' }));
+      setSocialTick((t) => t + 1);
+    } catch (err) {
+      setToast({
+        ok: false,
+        msg: err instanceof Error ? err.message : isEn ? 'Unable to post comment.' : 'Không thể gửi bình luận.',
+        showAccountCta: !isSignedIn,
+      });
+    } finally {
+      setCommentBusyNoteId(null);
+    }
+  };
+
+  const handleToggleLike = async (noteId: string) => {
+    try {
+      await toggleNoteLike({ ownerHandle: effectiveOwnerHandle, noteId });
+      setSocialTick((t) => t + 1);
+    } catch (err) {
+      setToast({
+        ok: false,
+        msg: err instanceof Error ? err.message : isEn ? 'Sign in required.' : 'Vui lòng đăng nhập.',
+        showAccountCta: true,
+      });
+    }
   };
 
   const noteTags = NOTE_TAG_LABELS[lang];
   const statusLabels = STATUS_LABELS[lang];
-  const currentViewHandle = isPublicView ? publicHandle : myPublicHandle;
-  const currentShareUrl = currentViewHandle ? getPublicBookshelfUrl(currentViewHandle) : '';
-  const publicOwner = publicPayload?.owner;
+  const selectedBookObj = selectedBookFilterId ? bookByIdMap.get(selectedBookFilterId) : null;
+
+  // Keep reference to socialTick so memoized lookups stay fresh
+  void socialTick;
 
   return (
-    <div className="w-full px-4 sm:px-6 lg:px-8 py-6 space-y-6 pb-12">
-      {/* Hero Header (Inspired by GardenPage in yeutrongcay) */}
+    <div className="w-full px-4 sm:px-6 lg:px-8 py-6 space-y-6 pb-14">
+      {/* PERSONAL PROFILE HERO BANNER */}
       <section className="rounded-2xl bg-gradient-to-r from-[#0F172A] via-[#1E3A8A] to-[#146EBE] text-white p-6 sm:p-8 space-y-5 shadow-sm">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div className="flex items-start gap-4 max-w-3xl">
-            {isPublicView && publicOwner && (
-              publicOwner.avatarUrl ? (
-                <img
-                  src={publicOwner.avatarUrl}
-                  alt={publicOwner.displayName}
-                  className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border-2 border-white/25 shrink-0"
-                />
-              ) : (
-                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/15 border-2 border-white/25 flex items-center justify-center font-serif text-2xl sm:text-3xl font-extrabold text-amber-300 shrink-0">
-                  {(publicOwner.displayName || publicHandle).charAt(0).toUpperCase()}
-                </div>
-              )
+            {ownerDisplay.avatarUrl ? (
+              <img
+                src={ownerDisplay.avatarUrl}
+                alt={ownerDisplay.displayName}
+                className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border-2 border-white/25 shrink-0"
+              />
+            ) : (
+              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/15 border-2 border-white/25 flex items-center justify-center font-serif text-2xl sm:text-3xl font-extrabold text-amber-300 shrink-0">
+                {(ownerDisplay.displayName || 'V').charAt(0).toUpperCase()}
+              </div>
             )}
-            <div className="space-y-2 min-w-0">
+
+            <div className="space-y-1.5 min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 border border-white/20 text-[10px] font-bold uppercase tracking-wider">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 border border-white/20 text-[10px] font-bold uppercase tracking-wider">
                   <BookMarked className="w-3.5 h-3.5 text-amber-300" />
-                  {isPublicView
-                    ? isEn ? 'Public Reader Bookshelf' : 'Tủ Sách Công Khai • VNEconomics'
-                    : isEn ? 'Personal Digital Bookshelf' : 'Tủ Sách Số Cá Nhân • VNEconomics'}
+                  {isEn ? 'Personal Reader Page' : 'Tủ Sách Cá Nhân'}
                 </span>
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-400/20 border border-amber-300/30 text-[10px] font-bold text-amber-200">
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/30 text-[10px] font-bold text-amber-200">
                   Lv.{rank.level} • {rank.title}
                 </span>
-                {isPublicView && publicOwner && (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/10 text-[10px] font-semibold text-sky-100">
-                    <MapPin className="w-3 h-3" /> {publicOwner.location || 'Việt Nam'}
-                  </span>
-                )}
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/10 text-[10px] font-semibold text-sky-100">
+                  <MapPin className="w-3 h-3" /> {ownerDisplay.location}
+                </span>
               </div>
-              <h1 className="font-serif text-2xl sm:text-4xl font-bold leading-tight">
-                {isPublicView
-                  ? isEn
-                    ? `${publicOwner?.displayName || '@' + publicHandle}'s Bookshelf`
-                    : `Tủ Sách của ${publicOwner?.displayName || '@' + publicHandle}`
-                  : isEn
-                    ? 'My Bookshelf & Reading Diary'
-                    : 'Tủ Sách Của Tôi & Nhật Ký Đọc Sách'}
+
+              <h1 className="font-serif text-2xl sm:text-3xl font-bold leading-tight">
+                {ownerDisplay.displayName}
               </h1>
-              <p className="text-xs sm:text-sm text-sky-100 leading-relaxed">
-                {isPublicView
-                  ? publicOwner?.bio ||
-                    (isEn
-                      ? `Public reading collection and diary shared by @${publicOwner?.handle || publicHandle}.`
-                      : `Bộ sưu tập sách và nhật ký đọc sách công khai được chia sẻ bởi @${publicOwner?.handle || publicHandle}.`)
-                  : isEn
-                    ? 'Track your unlocked VNEconomics books, record reading progress & key insights, complete daily reading quests, and showcase your 1-of-1 Book NFT collection.'
-                    : 'Quản lý toàn bộ sách đã mở khóa & sách yêu thích, theo dõi tiến độ đọc, lưu trích dẫn tâm đắc, hoàn thành nhiệm vụ đọc mỗi ngày và trưng bày bộ sưu tập NFT Sách 1/1.'}
+              {ownerDisplay.handle && (
+                <div className="text-xs font-mono font-bold text-amber-300">@{ownerDisplay.handle}</div>
+              )}
+              <p className="text-xs sm:text-sm text-sky-100/90 leading-relaxed pt-0.5">
+                {ownerDisplay.bio}
               </p>
             </div>
           </div>
 
-          <div className="flex flex-col sm:items-end gap-2.5 shrink-0">
-            {isPublicView ? (
-              <div className="flex flex-wrap items-center gap-2">
-                {currentShareUrl && (
-                  <>
-                    <button
-                      type="button"
-                      onClick={() => handleCopyBookshelfUrl(currentShareUrl)}
-                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-ink-950 text-xs sm:text-sm font-bold shadow-sm transition-colors"
-                    >
-                      {copiedShareUrl ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-                      {copiedShareUrl ? (isEn ? 'Copied Link' : 'Đã sao chép') : isEn ? 'Copy Shelf URL' : 'Sao chép link Tủ sách'}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        void handleShareBookshelfUrl(
-                          currentShareUrl,
-                          `${publicOwner?.displayName || '@' + publicHandle} — VNEconomics`,
-                        )
-                      }
-                      className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs sm:text-sm font-bold transition-colors"
-                    >
-                      <Share2 className="w-4 h-4 text-amber-300" />
-                      {isEn ? 'Share' : 'Chia sẻ'}
-                    </button>
-                  </>
-                )}
-                {publicPayload?.isMe && (
-                  <Link
-                    to="/tu-sach-cua-toi/"
-                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs sm:text-sm font-semibold transition-colors"
-                  >
-                    {isEn ? 'Manage My Shelf →' : 'Quản lý Tủ sách →'}
-                  </Link>
-                )}
-              </div>
-            ) : (
-              <div className="flex flex-wrap items-center gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => setIsAddBookOpen(true)}
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-ink-950 text-xs sm:text-sm font-bold shadow-sm transition-colors"
-                >
-                  <Plus className="w-4 h-4" />
-                  {isEn ? 'Add Book to Shelf' : 'Thêm sách vào Tủ'}
-                </button>
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            {canManageShelf && (
+              <>
                 <button
                   type="button"
                   onClick={() => handleOpenNoteModal()}
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-ink-950 text-xs sm:text-sm font-bold shadow-sm transition-colors"
+                >
+                  <NotebookPen className="w-4 h-4" />
+                  {isEn ? 'Write Book Reflection' : 'Viết cảm nhận sách'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setIsAddBookOpen(true)}
                   className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs sm:text-sm font-bold transition-colors"
                 >
-                  <NotebookPen className="w-4 h-4 text-amber-300" />
-                  {isEn ? 'Write Reading Note' : 'Ghi Nhật ký đọc'}
+                  <Plus className="w-4 h-4 text-amber-300" />
+                  {isEn ? 'Add Book' : 'Thêm sách vào Tủ'}
                 </button>
-                <Link
-                  to="/thu-vien-sach/"
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs sm:text-sm font-semibold transition-colors"
-                >
-                  {isEn ? 'Browse Library →' : 'Khám phá Thư viện →'}
-                </Link>
-              </div>
+              </>
             )}
+            <Link
+              to="/tu-sach-cong-cong/"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-500/25 hover:bg-emerald-500/35 border border-emerald-300/30 text-white text-xs sm:text-sm font-bold transition-colors"
+            >
+              <Globe className="w-4 h-4 text-emerald-300" />
+              {isEn ? 'Public NFT Bookshelf →' : 'Tủ sách Công cộng (NFT) →'}
+            </Link>
           </div>
         </div>
 
-        {/* Shareable Public Bookshelf URL Bar (giống yeutrongcay) */}
+        {/* Shareable Personal URL Bar */}
         <div className="rounded-xl bg-black/25 border border-white/15 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
           {currentShareUrl ? (
             <>
               <div className="flex items-center gap-2 min-w-0 text-xs">
-                <Globe className="w-4 h-4 text-emerald-300 shrink-0" />
+                <Share2 className="w-4 h-4 text-emerald-300 shrink-0" />
                 <span className="text-sky-100/80 font-semibold shrink-0">
-                  {isEn ? 'Public Bookshelf URL:' : 'Link Tủ sách công khai:'}
+                  {isEn ? 'Personal Shelf URL:' : 'URL Tủ sách cá nhân:'}
                 </span>
                 <span className="font-mono text-amber-300 truncate">{currentShareUrl}</span>
               </div>
@@ -516,62 +583,61 @@ export const MyBookshelfPage: React.FC = () => {
                   className="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white inline-flex items-center gap-1 transition-colors"
                 >
                   {copiedShareUrl ? <Check className="w-3.5 h-3.5 text-emerald-300" /> : <Copy className="w-3.5 h-3.5" />}
-                  {copiedShareUrl ? (isEn ? 'Copied!' : 'Đã sao chép!') : isEn ? 'Copy Link' : 'Sao chép'}
+                  {copiedShareUrl ? (isEn ? 'Copied!' : 'Đã sao chép!') : isEn ? 'Copy Link' : 'Sao chép link'}
                 </button>
                 <button
                   type="button"
-                  onClick={() =>
-                    void handleShareBookshelfUrl(
-                      currentShareUrl,
-                      isEn ? 'My VNEconomics Bookshelf' : 'Tủ sách VNEconomics của tôi',
-                    )
-                  }
+                  onClick={() => void handleShareBookshelfUrl(currentShareUrl, ownerDisplay.displayName)}
                   className="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white inline-flex items-center gap-1 transition-colors"
                 >
                   <Share2 className="w-3.5 h-3.5 text-sky-300" />
                   {isEn ? 'Share' : 'Chia sẻ'}
                 </button>
-                {!isPublicView && (
+                {!isPublicView ? (
                   <Link
                     to={getPublicBookshelfPath(currentViewHandle)}
-                    className="px-3 py-1.5 rounded-lg bg-emerald-500/25 hover:bg-emerald-500/35 border border-emerald-300/30 text-emerald-100 inline-flex items-center gap-1 transition-colors"
+                    className="px-3 py-1.5 rounded-lg bg-emerald-500/25 hover:bg-emerald-500/35 border border-emerald-300/30 text-emerald-100 inline-flex items-center gap-1"
                   >
-                    {isEn ? 'View Public Page' : 'Xem trang công khai'} <ExternalLink className="w-3 h-3" />
+                    {isEn ? 'Preview Public URL' : 'Xem URL công khai'} <ExternalLink className="w-3 h-3" />
                   </Link>
+                ) : (
+                  isSignedIn && (
+                    <Link
+                      to="/tu-sach-cua-toi/"
+                      className="px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white inline-flex items-center gap-1"
+                    >
+                      {isEn ? 'My Own Shelf →' : 'Về Tủ sách của tôi →'}
+                    </Link>
+                  )
                 )}
-                <Link
-                  to={`/u/${currentViewHandle}`}
-                  className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-sky-100 inline-flex items-center gap-1 transition-colors"
-                >
-                  {isEn ? 'Profile' : 'Hồ sơ'} <ExternalLink className="w-3 h-3" />
-                </Link>
               </div>
             </>
           ) : (
             <div className="w-full flex flex-wrap items-center justify-between gap-2 text-xs">
-              <div className="flex items-center gap-2 text-sky-100/90">
-                <Globe className="w-4 h-4 text-amber-300 shrink-0" />
-                <span>
-                  {isEn
-                    ? 'Sign in to get your own unique public Bookshelf URL and share it with others.'
-                    : 'Đăng nhập tài khoản để nhận URL Tủ sách công khai riêng và chia sẻ cho mọi người cùng xem.'}
-                </span>
-              </div>
+              <span className="text-sky-100/90">
+                {isEn
+                  ? 'Sign in to claim your personal Bookshelf URL and exchange reflections with other readers.'
+                  : 'Đăng nhập tài khoản để nhận URL Tủ sách cá nhân riêng và trao đổi cảm nhận cùng các độc giả khác.'}
+              </span>
               <Link
                 to="/tai-khoan/"
                 className="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-ink-950 font-bold"
               >
-                {isEn ? 'Sign In / Create URL →' : 'Đăng nhập nhận URL →'}
+                {isEn ? 'Sign In →' : 'Đăng nhập nhận URL →'}
               </Link>
             </div>
           )}
         </div>
 
-        {/* Key Metrics */}
-        <div className={`grid grid-cols-2 ${isPublicView ? 'sm:grid-cols-4' : 'sm:grid-cols-5'} gap-3 pt-1`}>
+        {/* Metrics Strip */}
+        <div className={`grid grid-cols-2 ${!isPublicView ? 'sm:grid-cols-5' : 'sm:grid-cols-4'} gap-3`}>
           <div className="p-3 rounded-xl bg-white/10 border border-white/15">
             <div className="text-[11px] text-sky-100/80">{isEn ? 'Books in Shelf' : 'Sách trong Tủ'}</div>
             <div className="text-xl font-extrabold tabular-nums">{activeBooks.length}</div>
+          </div>
+          <div className="p-3 rounded-xl bg-white/10 border border-white/15">
+            <div className="text-[11px] text-sky-100/80">{isEn ? 'Reflections' : 'Bài cảm nhận'}</div>
+            <div className="text-xl font-extrabold tabular-nums text-amber-300">{activeNotes.length}</div>
           </div>
           <div className="p-3 rounded-xl bg-white/10 border border-white/15">
             <div className="text-[11px] text-sky-100/80">{isEn ? 'Completed' : 'Đã đọc xong'}</div>
@@ -579,11 +645,7 @@ export const MyBookshelfPage: React.FC = () => {
           </div>
           <div className="p-3 rounded-xl bg-white/10 border border-white/15">
             <div className="text-[11px] text-sky-100/80">{isEn ? 'Reading EXP' : 'Điểm Đọc (EXP)'}</div>
-            <div className="text-xl font-extrabold tabular-nums text-amber-300">{totalReadingExp}</div>
-          </div>
-          <div className="p-3 rounded-xl bg-white/10 border border-white/15">
-            <div className="text-[11px] text-sky-100/80">{isEn ? '1/1 Book NFTs' : 'NFT Sách 1/1'}</div>
-            <div className="text-xl font-extrabold tabular-nums text-sky-200">{bookNfts.length}</div>
+            <div className="text-xl font-extrabold tabular-nums text-sky-200">{totalReadingExp}</div>
           </div>
           {!isPublicView && (
             <div className="p-3 rounded-xl bg-white/10 border border-white/15 col-span-2 sm:col-span-1">
@@ -595,24 +657,6 @@ export const MyBookshelfPage: React.FC = () => {
           )}
         </div>
       </section>
-
-      {isPublicView && publicLoading && (
-        <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-8 text-center flex items-center justify-center gap-2 text-xs font-semibold text-ink-500">
-          <Loader2 className="w-4 h-4 animate-spin text-[#146EBE]" />
-          <span>{isEn ? 'Loading public bookshelf...' : 'Đang tải Tủ sách công khai...'}</span>
-        </div>
-      )}
-
-      {/* Daily Reading Quests HUD (Owner only) */}
-      {!isPublicView && (
-        <DailyReadingQuestsHud
-          isEn={isEn}
-          quests={quests}
-          onCheckin={handleCheckin}
-          onOpenNoteModal={() => handleOpenNoteModal()}
-          onClaimBonus={handleClaimQuestBonus}
-        />
-      )}
 
       {toast && (
         <div
@@ -626,7 +670,7 @@ export const MyBookshelfPage: React.FC = () => {
             <span>{toast.msg}</span>
             {toast.showAccountCta && (
               <Link to="/tai-khoan/" className="underline font-bold text-[#146EBE]">
-                {isEn ? 'Register Account →' : 'Đăng ký tài khoản →'}
+                {isEn ? 'Sign In / Register →' : 'Đăng nhập tài khoản →'}
               </Link>
             )}
           </div>
@@ -636,509 +680,633 @@ export const MyBookshelfPage: React.FC = () => {
         </div>
       )}
 
-      {/* Main Tabs */}
-      <div className="flex flex-wrap items-center gap-2 border-b border-paper-300 dark:border-ink-800 pb-3">
-        {(
-          [
-            {
-              id: 'books',
-              icon: BookOpen,
-              label: isPublicView
-                ? isEn ? `Bookshelf (${activeBooks.length})` : `Tủ sách (${activeBooks.length})`
-                : isEn ? `My Books (${activeBooks.length})` : `Kệ sách của tôi (${activeBooks.length})`,
-            },
-            {
-              id: 'notes',
-              icon: NotebookPen,
-              label: isEn ? `Reading Diary (${activeNotes.length})` : `Nhật ký & Ghi chú (${activeNotes.length})`,
-            },
-            ...(!isPublicView
-              ? [{ id: 'goals' as const, icon: Target, label: isEn ? 'Reading Goals' : 'Mục tiêu & Tiến độ' }]
-              : []),
-            { id: 'nft_gallery', icon: Award, label: isEn ? `1/1 Book NFTs (${bookNfts.length})` : `Bộ sưu tập NFT 1/1 (${bookNfts.length})` },
-          ] as const
-        ).map((tab) => {
-          const Icon = tab.icon;
-          const active = activeTab === tab.id;
-          return (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setActiveTab(tab.id)}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors ${
-                active
-                  ? 'bg-[#146EBE] text-white shadow-xs'
-                  : 'bg-paper-100 dark:bg-ink-900 text-ink-700 dark:text-ink-300 border border-paper-300 dark:border-ink-800 hover:border-[#146EBE]'
-              }`}
-            >
-              <Icon className="w-4 h-4" />
-              {tab.label}
-            </button>
-          );
-        })}
+      {isPublicView && publicLoading && (
+        <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-8 text-center flex items-center justify-center gap-2 text-xs font-semibold text-ink-500">
+          <Loader2 className="w-4 h-4 animate-spin text-[#146EBE]" />
+          <span>{isEn ? 'Loading personal bookshelf...' : 'Đang tải Tủ sách cá nhân...'}</span>
+        </div>
+      )}
+
+      {/* Daily Reading Quests HUD (Owner personal habit tracker) */}
+      {!isPublicView && (
+        <DailyReadingQuestsHud
+          isEn={isEn}
+          quests={quests}
+          onCheckin={handleCheckin}
+          onOpenNoteModal={() => handleOpenNoteModal()}
+          onClaimBonus={handleClaimQuestBonus}
+        />
+      )}
+
+      {/* Mode Switcher: Reflections & Discussions Wall vs Owner's 1/1 NFTs */}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-paper-300 dark:border-ink-800 pb-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setWallView('reflections_wall')}
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors ${
+              wallView === 'reflections_wall'
+                ? 'bg-[#146EBE] text-white shadow-xs'
+                : 'bg-paper-100 dark:bg-ink-900 text-ink-700 dark:text-ink-300 border border-paper-300 dark:border-ink-800'
+            }`}
+          >
+            <MessageSquare className="w-4 h-4" />
+            {isEn
+              ? `Shelf & Reading Reflections (${activeNotes.length})`
+              : `Tủ sách & Cảm nhận Độc giả (${activeNotes.length})`}
+          </button>
+          <button
+            type="button"
+            onClick={() => setWallView('nft_gallery')}
+            className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors ${
+              wallView === 'nft_gallery'
+                ? 'bg-[#146EBE] text-white shadow-xs'
+                : 'bg-paper-100 dark:bg-ink-900 text-ink-700 dark:text-ink-300 border border-paper-300 dark:border-ink-800'
+            }`}
+          >
+            <Award className="w-4 h-4" />
+            {isEn
+              ? `Collected 1/1 NFTs (${ownerMintedNfts.length})`
+              : `NFT Sách Độc bản sở hữu (${ownerMintedNfts.length})`}
+          </button>
+        </div>
+
+        <Link
+          to="/tu-sach-cong-cong/"
+          className="text-xs font-bold text-[#146EBE] dark:text-sky-400 hover:underline inline-flex items-center gap-1"
+        >
+          <Globe className="w-3.5 h-3.5" />
+          {isEn ? 'Browse All Community NFT Books →' : 'Xem tất cả Sách NFT tại Tủ sách Công cộng →'}
+        </Link>
       </div>
 
-      {/* TAB 1: MY BOOKS */}
-      {activeTab === 'books' && (
-        <div className="space-y-4">
-          {/* Filters + View Mode */}
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-1.5">
-              {(
-                [
-                  { id: 'all', label: isEn ? 'All' : 'Tất cả' },
-                  { id: 'reading', label: isEn ? 'Reading' : 'Đang đọc' },
-                  { id: 'want_to_read', label: isEn ? 'Want to Read' : 'Muốn đọc' },
-                  { id: 'completed', label: isEn ? 'Completed' : 'Đã đọc xong' },
-                  { id: 'nft_owned', label: isEn ? '1/1 NFT Owned' : 'Sở hữu NFT 1/1' },
-                ] as const
-              ).map((f) => (
+      {wallView === 'nft_gallery' ? (
+        <BookshelfNftGalleryTab lang={lang} isEn={isEn} bookNfts={ownerMintedNfts} />
+      ) : (
+        /* PERSONAL PAGE MAIN LAYOUT: LEFT SHELF SIDEBAR + RIGHT SPLIT-CARD REFLECTIONS & DISCUSSIONS */
+        <div className="flex flex-col lg:flex-row items-start gap-6">
+          {/* LEFT COLUMN: PERSONAL BOOKSHELF LIST */}
+          <aside className="w-full lg:w-80 xl:w-96 shrink-0 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-4 space-y-4 lg:sticky lg:top-20">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="font-serif text-base font-bold text-ink-950 dark:text-paper-50 flex items-center gap-2">
+                <BookOpen className="w-4 h-4 text-[#146EBE]" />
+                {isEn ? `Books in Shelf (${activeBooks.length})` : `Kệ sách cá nhân (${activeBooks.length})`}
+              </h2>
+              {canManageShelf && (
                 <button
-                  key={f.id}
                   type="button"
-                  onClick={() => setStatusFilter(f.id)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
-                    statusFilter === f.id
-                      ? 'bg-[#146EBE] text-white'
-                      : 'bg-paper-100 dark:bg-ink-900 text-ink-700 dark:text-ink-300 border border-paper-300 dark:border-ink-800'
-                  }`}
+                  onClick={() => setIsAddBookOpen(true)}
+                  className="px-2.5 py-1 rounded-lg bg-[#146EBE]/10 text-[#146EBE] dark:text-sky-300 text-xs font-bold hover:bg-[#146EBE]/20 inline-flex items-center gap-1"
                 >
-                  {f.label}
+                  <Plus className="w-3.5 h-3.5" /> {isEn ? 'Add' : 'Thêm'}
                 </button>
-              ))}
+              )}
             </div>
 
-            <div className="flex items-center gap-2">
-              <div className="relative flex-1 md:w-56">
+            {/* Search & Status Filter */}
+            <div className="space-y-2">
+              <div className="relative">
                 <Search className="w-3.5 h-3.5 text-ink-400 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder={isEn ? 'Filter shelf...' : 'Tìm sách trong tủ...'}
-                  className="w-full pl-8 pr-3 py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 text-xs"
+                  placeholder={isEn ? 'Filter shelf books...' : 'Tìm sách trong tủ...'}
+                  className="w-full pl-8 pr-3 py-1.5 rounded-xl border border-paper-300 dark:border-ink-700 bg-white dark:bg-ink-950 text-xs"
                 />
               </div>
-              <div className="inline-flex rounded-lg border border-paper-300 dark:border-ink-700 overflow-hidden">
-                <button
-                  type="button"
-                  onClick={() => setViewMode('detailed')}
-                  className={`p-1.5 ${viewMode === 'detailed' ? 'bg-[#146EBE] text-white' : 'bg-paper-50 dark:bg-ink-900 text-ink-500'}`}
-                  title={isEn ? 'Detailed view' : 'Xem chi tiết'}
-                >
-                  <LayoutGrid className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setViewMode('compact')}
-                  className={`p-1.5 ${viewMode === 'compact' ? 'bg-[#146EBE] text-white' : 'bg-paper-50 dark:bg-ink-900 text-ink-500'}`}
-                  title={isEn ? 'Compact view' : 'Xem thu gọn'}
-                >
-                  <Grid2X2 className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-          </div>
-
-          {filteredBooks.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 p-10 text-center space-y-3">
-              <BookMarked className="w-10 h-10 text-[#146EBE] mx-auto" />
-              <h3 className="font-serif text-lg font-bold text-ink-950 dark:text-paper-50">
-                {isEn ? 'Your Bookshelf is Ready' : 'Tủ sách cá nhân của bạn đang chờ những cuốn sách đầu tiên'}
-              </h3>
-              <p className="text-xs sm:text-sm text-ink-600 dark:text-ink-400 max-w-lg mx-auto">
-                {isEn
-                  ? 'Any book you unlock with VNE Points or mint as a 1-of-1 NFT automatically appears here. You can also add books from the VNEconomics Library or your personal reading list!'
-                  : 'Mọi cuốn sách bạn mở khóa bằng VNE Points hoặc đúc NFT 1/1 sẽ tự động xuất hiện tại đây. Bạn cũng có thể thêm ngay sách từ Thư viện VNEconomics hoặc sách ngoài đang đọc!'}
-              </p>
-              <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
-                <button
-                  type="button"
-                  onClick={() => setIsAddBookOpen(true)}
-                  className="px-4 py-2.5 rounded-xl bg-[#146EBE] text-white text-xs font-bold inline-flex items-center gap-1.5"
-                >
-                  <Plus className="w-4 h-4" /> {isEn ? 'Add First Book' : 'Thêm cuốn sách đầu tiên'}
-                </button>
-                <Link
-                  to="/thu-vien-sach/"
-                  className="px-4 py-2.5 rounded-xl border border-paper-300 dark:border-ink-700 text-xs font-semibold hover:border-[#146EBE]"
-                >
-                  {isEn ? 'Go to Library' : 'Đi tới Thư viện Sách'}
-                </Link>
-              </div>
-            </div>
-          ) : (
-            <div
-              className={
-                viewMode === 'compact'
-                  ? 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4'
-                  : 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4'
-              }
-            >
-              {filteredBooks.map((book) => {
-                const catalogMatch = book.bookSlug ? getProductBySlug(book.bookSlug, lang) : undefined;
-                const displayTitle = catalogMatch?.title || book.title;
-                const { src: coverSrc, isFallbackLogo } = resolveCoverOrLogo(
-                  catalogMatch?.cover_image ?? book.coverImage,
-                );
-                const claimedNft = book.bookSlug ? bookNftMap.get(book.bookSlug) : undefined;
-
-                return (
-                  <div
-                    key={book.id}
-                    className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 overflow-hidden hover:border-[#146EBE] transition-all flex flex-col justify-between"
+              <div className="flex flex-wrap gap-1">
+                {(
+                  [
+                    { id: 'all', label: isEn ? 'All' : 'Tất cả' },
+                    { id: 'reading', label: isEn ? 'Reading' : 'Đang đọc' },
+                    { id: 'completed', label: isEn ? 'Done' : 'Đã xong' },
+                    { id: 'want_to_read', label: isEn ? 'Wishlist' : 'Muốn đọc' },
+                  ] as const
+                ).map((f) => (
+                  <button
+                    key={f.id}
+                    type="button"
+                    onClick={() => setStatusFilter(f.id)}
+                    className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors ${
+                      statusFilter === f.id
+                        ? 'bg-[#146EBE] text-white'
+                        : 'bg-paper-100 dark:bg-ink-950 text-ink-600 dark:text-ink-300 border border-paper-200 dark:border-ink-800'
+                    }`}
                   >
-                    <div className={viewMode === 'compact' ? 'p-3 space-y-2.5' : 'p-4 flex gap-4'}>
-                      <div
-                        className={
-                          viewMode === 'compact'
-                            ? 'relative aspect-[3/4] rounded-xl bg-paper-100 dark:bg-ink-950 overflow-hidden flex items-center justify-center p-2'
-                            : 'relative w-24 h-32 rounded-xl bg-paper-100 dark:bg-ink-950 overflow-hidden flex items-center justify-center p-2 shrink-0'
-                        }
-                      >
-                        <img
-                          src={coverSrc}
-                          alt={displayTitle}
-                          loading="lazy"
-                          onError={handleCoverImageError}
-                          className={
-                            isFallbackLogo
-                              ? 'w-full h-full object-contain p-3'
-                              : 'w-full h-full object-contain'
-                          }
-                        />
-                        {claimedNft && (
-                          <span className="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded bg-slate-900/85 text-amber-300 text-[9px] font-bold">
-                            NFT 1/1
-                          </span>
-                        )}
-                      </div>
+                    {f.label}
+                  </button>
+                ))}
+              </div>
+            </div>
 
-                      <div className="flex-1 min-w-0 space-y-2">
-                        <div className="flex items-start justify-between gap-2">
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-editorial-teal truncate">
-                            {catalogMatch?.category_name || book.authorOrCategory}
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() => setBooks(removeBookFromShelf(book.id))}
-                            title={isEn ? 'Remove from shelf' : 'Xóa khỏi tủ sách'}
-                            className="p-1 rounded-lg text-ink-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 shrink-0"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </button>
-                        </div>
+            {/* Books List */}
+            {filteredBooks.length === 0 ? (
+              <div className="p-6 text-center rounded-xl border border-dashed border-paper-300 dark:border-ink-700 text-xs text-ink-500 space-y-2">
+                <p>{isEn ? 'No books in this view yet.' : 'Chưa có cuốn sách nào trong mục này.'}</p>
+                {canManageShelf && (
+                  <button
+                    type="button"
+                    onClick={() => setIsAddBookOpen(true)}
+                    className="px-3 py-1.5 rounded-lg bg-[#146EBE] text-white font-bold"
+                  >
+                    {isEn ? '+ Add First Book' : '+ Thêm sách đầu tiên'}
+                  </button>
+                )}
+              </div>
+            ) : (
+              <div className="space-y-2.5 max-h-[600px] overflow-y-auto pr-1">
+                {filteredBooks.map((book) => {
+                  const catalogMatch = book.bookSlug ? getProductBySlug(book.bookSlug, lang) : undefined;
+                  const displayTitle = catalogMatch?.title || book.title;
+                  const { src: coverSrc } = resolveCoverOrLogo(catalogMatch?.cover_image ?? book.coverImage);
+                  const claimedNft = book.bookSlug ? bookNftMap.get(book.bookSlug) : undefined;
+                  const isSelected = selectedBookFilterId === book.id;
+                  const noteCountForBook = activeNotes.filter((n) => n.bookId === book.id).length;
 
-                        <h3 className="font-serif text-sm font-bold text-ink-950 dark:text-paper-50 line-clamp-2">
-                          {book.bookSlug ? (
-                            <Link to={`/product/${book.bookSlug}/`} className="hover:text-[#146EBE]">
-                              {displayTitle}
-                            </Link>
-                          ) : (
-                            displayTitle
-                          )}
-                        </h3>
+                  return (
+                    <div
+                      key={book.id}
+                      className={`p-3 rounded-xl border transition-all space-y-2.5 ${
+                        isSelected
+                          ? 'border-[#146EBE] bg-[#146EBE]/5 dark:bg-sky-500/10'
+                          : 'border-paper-200 dark:border-ink-800 bg-white dark:bg-ink-950/70 hover:border-paper-300'
+                      }`}
+                    >
+                      <div className="flex gap-3">
+                        <button
+                          type="button"
+                          onClick={() => setSelectedBookFilterId(isSelected ? null : book.id)}
+                          className="w-12 h-16 rounded-lg overflow-hidden bg-paper-200 dark:bg-ink-800 shrink-0 border border-paper-300 dark:border-ink-700"
+                          title={isEn ? 'Filter reflections by this book' : 'Lọc cảm nhận theo cuốn sách này'}
+                        >
+                          <img
+                            src={coverSrc}
+                            alt={displayTitle}
+                            onError={handleCoverImageError}
+                            className="w-full h-full object-cover"
+                            loading="lazy"
+                          />
+                        </button>
 
-                        <div className="flex flex-wrap items-center gap-1.5 text-[10px]">
-                          {isPublicView ? (
-                            <span className="px-2 py-0.5 rounded-md border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950 font-semibold text-ink-800 dark:text-paper-200">
-                              {statusLabels[book.status]}
-                            </span>
-                          ) : (
-                            <select
-                              value={book.status}
-                              onChange={(e) => setBooks(updateBookStatus(book.id, e.target.value as BookReadingStatus))}
-                              aria-label={isEn ? 'Reading status' : 'Trạng thái đọc'}
-                              className="px-2 py-0.5 rounded-md border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950 font-semibold text-ink-800 dark:text-paper-200"
+                        <div className="flex-1 min-w-0 space-y-1">
+                          <div className="flex items-start justify-between gap-1">
+                            <button
+                              type="button"
+                              onClick={() => setSelectedBookFilterId(isSelected ? null : book.id)}
+                              className="text-left font-serif font-bold text-xs text-ink-950 dark:text-paper-50 line-clamp-2 hover:text-[#146EBE]"
                             >
-                              <option value="want_to_read">{statusLabels.want_to_read}</option>
-                              <option value="reading">{statusLabels.reading}</option>
-                              <option value="completed">{statusLabels.completed}</option>
-                            </select>
-                          )}
-                          <span className="px-2 py-0.5 rounded-md bg-amber-400/15 text-amber-700 dark:text-amber-300 font-bold tabular-nums">
-                            {book.readingExp} EXP
-                          </span>
-                        </div>
-
-                        {/* Progress Bar */}
-                        <div className="space-y-1">
-                          <div className="flex items-center justify-between text-[10px] text-ink-500 tabular-nums">
-                            <span>{isEn ? 'Reading Progress' : 'Tiến độ đọc'}</span>
-                            <strong className="text-ink-900 dark:text-paper-100">{book.progressPct}%</strong>
+                              {displayTitle}
+                            </button>
+                            {canManageShelf && (
+                              <button
+                                type="button"
+                                onClick={() => setBooks(removeBookFromShelf(book.id))}
+                                className="p-0.5 text-ink-400 hover:text-rose-600 shrink-0"
+                                title={isEn ? 'Remove from shelf' : 'Xóa khỏi tủ'}
+                              >
+                                <Trash2 className="w-3 h-3" />
+                              </button>
+                            )}
                           </div>
-                          <div className="h-2 rounded-full bg-paper-200 dark:bg-ink-800 overflow-hidden">
-                            <div
-                              className={`h-full rounded-full transition-all ${
-                                book.progressPct >= 100 ? 'bg-emerald-500' : 'bg-[#146EBE]'
-                              }`}
-                              style={{ width: `${book.progressPct}%` }}
-                            />
+
+                          <div className="flex flex-wrap items-center gap-1.5 text-[10px]">
+                            {canManageShelf ? (
+                              <select
+                                value={book.status}
+                                onChange={(e) =>
+                                  setBooks(updateBookStatus(book.id, e.target.value as BookReadingStatus))
+                                }
+                                className="px-1.5 py-0.5 rounded border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 font-semibold"
+                              >
+                                <option value="want_to_read">{statusLabels.want_to_read}</option>
+                                <option value="reading">{statusLabels.reading}</option>
+                                <option value="completed">{statusLabels.completed}</option>
+                              </select>
+                            ) : (
+                              <span className="px-1.5 py-0.5 rounded bg-paper-100 dark:bg-ink-900 font-semibold text-ink-600 dark:text-paper-300">
+                                {statusLabels[book.status]}
+                              </span>
+                            )}
+
+                            <span className="px-1.5 py-0.5 rounded bg-[#146EBE]/10 text-[#146EBE] dark:text-sky-300 font-semibold">
+                              {noteCountForBook} {isEn ? 'notes' : 'cảm nhận'}
+                            </span>
+
+                            {claimedNft && (
+                              <Link
+                                to={`/verify/${claimedNft.verify_code}`}
+                                className="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-bold"
+                              >
+                                NFT 1/1
+                              </Link>
+                            )}
+                          </div>
+
+                          {/* Compact Progress Bar */}
+                          <div className="flex items-center gap-2 pt-0.5">
+                            <div className="flex-1 h-1.5 rounded-full bg-paper-200 dark:bg-ink-800 overflow-hidden">
+                              <div
+                                className={`h-full rounded-full ${
+                                  book.progressPct >= 100 ? 'bg-emerald-500' : 'bg-[#146EBE]'
+                                }`}
+                                style={{ width: `${book.progressPct}%` }}
+                              />
+                            </div>
+                            <span className="text-[10px] font-bold tabular-nums text-ink-600 dark:text-paper-300">
+                              {book.progressPct}%
+                            </span>
                           </div>
                         </div>
                       </div>
-                    </div>
 
-                    {/* Action Bar */}
-                    <div className="px-3.5 py-2.5 bg-paper-100/70 dark:bg-ink-950/60 border-t border-paper-200 dark:border-ink-800 flex flex-wrap items-center gap-1.5">
-                      {!isPublicView && (
-                        <>
+                      {canManageShelf && (
+                        <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-paper-200/70 dark:border-ink-800/80">
                           <button
                             type="button"
                             disabled={book.progressPct >= 100}
                             onClick={() => handleLogRead(book.id)}
-                            className="px-2.5 py-1.5 rounded-lg bg-[#146EBE] hover:bg-[#0f5ba0] disabled:opacity-50 text-white text-[11px] font-bold"
+                            className="px-2 py-1 rounded-md bg-[#146EBE] hover:bg-[#0f5ba0] disabled:opacity-50 text-white text-[10px] font-bold"
                           >
-                            {book.progressPct >= 100
-                              ? isEn
-                                ? 'Finished ✓'
-                                : 'Đã xong ✓'
-                              : isEn
-                                ? '+15% Read'
-                                : '+15% Đọc tiếp'}
+                            {book.progressPct >= 100 ? (isEn ? 'Done ✓' : 'Đã xong ✓') : '+15%'}
                           </button>
                           <button
                             type="button"
                             onClick={() => handleOpenNoteModal(book.id)}
-                            className="px-2.5 py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 text-[11px] font-semibold hover:border-[#146EBE]"
+                            className="px-2 py-1 rounded-md border border-paper-300 dark:border-ink-700 text-[10px] font-semibold hover:border-[#146EBE]"
                           >
-                            {isEn ? 'Note' : 'Ghi chú'}
+                            {isEn ? '+ Write Reflection' : '+ Viết cảm nhận'}
                           </button>
                           {catalogMatch && !claimedNft && (
                             <button
                               type="button"
                               onClick={() => setNftModalBook(catalogMatch)}
-                              className="px-2.5 py-1.5 rounded-lg bg-amber-400/20 text-amber-800 dark:text-amber-300 text-[11px] font-bold hover:bg-amber-400/30"
+                              className="px-2 py-1 rounded-md bg-amber-400/20 text-amber-800 dark:text-amber-300 text-[10px] font-bold"
                             >
-                              {isEn ? 'Mint NFT 1/1' : 'Đúc NFT 1/1'}
+                              {isEn ? 'Mint NFT' : 'Đúc NFT'}
                             </button>
                           )}
-                        </>
+                        </div>
                       )}
-                      {isPublicView && book.bookSlug && (
-                        <Link
-                          to={`/product/${book.bookSlug}/`}
-                          className="px-2.5 py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 text-[11px] font-semibold hover:border-[#146EBE] inline-flex items-center gap-1"
-                        >
-                          {isEn ? 'View Book' : 'Xem sách'} <ExternalLink className="w-3 h-3" />
-                        </Link>
-                      )}
-                      {claimedNft &&
-                        (claimedNft.contract_address.startsWith('0x') && claimedNft.contract_address.length === 42 ? (
-                          <a
-                            href={
-                              (claimedNft.network || '').toLowerCase().includes('base')
-                                ? `https://base-sepolia.blockscout.com/token/${claimedNft.contract_address}/instance/${claimedNft.token_id}`
-                                : `https://eth-sepolia.blockscout.com/token/${claimedNft.contract_address}/instance/${claimedNft.token_id}`
-                            }
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            title={isEn ? 'View live NFT on Blockscout' : 'Xem NFT trực tiếp trên Blockscout'}
-                            className="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold inline-flex items-center gap-1 transition-colors"
-                          >
-                            NFT 1/1 <ExternalLink className="w-3 h-3" />
-                          </a>
-                        ) : claimedNft.chain_family === 'cardano' ? (
-                          <a
-                            href={`https://preprod.cardanoscan.io/transaction/${claimedNft.tx_hash}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold inline-flex items-center gap-1 transition-colors"
-                          >
-                            NFT 1/1 <ExternalLink className="w-3 h-3" />
-                          </a>
-                        ) : (
-                          <Link
-                            to={`/verify/${claimedNft.verify_code}`}
-                            className="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold inline-flex items-center gap-1"
-                          >
-                            NFT 1/1 <ExternalLink className="w-3 h-3" />
-                          </Link>
-                        ))}
                     </div>
-                  </div>
-                );
-              })}
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* TAB 2: READING DIARY & NOTES TIMELINE */}
-      {activeTab === 'notes' && (
-        <div className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-2">
-              <select
-                value={selectedNoteBookId || ''}
-                onChange={(e) => setSelectedNoteBookId(e.target.value || null)}
-                className="px-3 py-2 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 text-xs font-semibold"
-              >
-                <option value="">{isEn ? 'All books in diary' : 'Tất cả sách trong nhật ký'}</option>
-                {activeBooks.map((b) => (
-                  <option key={b.id} value={b.id}>
-                    {b.title}
-                  </option>
-                ))}
-              </select>
-            </div>
-            {!isPublicView && (
-              <button
-                type="button"
-                onClick={() => handleOpenNoteModal()}
-                className="px-4 py-2 rounded-xl bg-[#146EBE] text-white text-xs font-bold inline-flex items-center gap-1.5"
-              >
-                <Plus className="w-4 h-4" /> {isEn ? 'Add Note / Quote' : 'Thêm ghi chú / trích dẫn'}
-              </button>
+                  );
+                })}
+              </div>
             )}
-          </div>
+          </aside>
 
-          {activeNotes.filter((n) => !selectedNoteBookId || n.bookId === selectedNoteBookId).length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 p-10 text-center space-y-2">
-              <NotebookPen className="w-10 h-10 text-ink-400 mx-auto" />
-              <p className="text-sm font-semibold text-ink-700 dark:text-ink-300">
-                {isPublicView
-                  ? isEn
-                    ? 'This reader has not published any reading notes yet.'
-                    : 'Độc giả này chưa có ghi chú đọc sách nào.'
-                  : isEn
-                    ? 'No reading notes yet. Save your favorite quotes and insights to earn +20 Reading EXP!'
-                    : 'Chưa có ghi chú đọc sách nào. Lưu ngay trích dẫn và bài học tâm đắc để nhận +20 Reading EXP!'}
-              </p>
-            </div>
-          ) : (
-            <div className="space-y-3">
-              {activeNotes
-                .filter((n) => !selectedNoteBookId || n.bookId === selectedNoteBookId)
-                .map((entry) => (
-                  <div
-                    key={entry.id}
-                    className="p-5 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-2.5"
+          {/* RIGHT MAIN WALL: READING REFLECTIONS & SIDE-BY-SIDE READER DISCUSSIONS */}
+          <div className="flex-1 min-w-0 w-full space-y-5">
+            {/* Wall Header & Active Book Filter Banner */}
+            <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+              <div className="space-y-0.5">
+                <h2 className="font-serif text-lg font-bold text-ink-950 dark:text-paper-50 flex items-center gap-2">
+                  <NotebookPen className="w-5 h-5 text-[#146EBE]" />
+                  {isEn
+                    ? 'Reading Reflections & Reader Discussions'
+                    : 'Cảm Nhận Đọc Sách & Trao Đổi Cùng Độc Giả'}
+                </h2>
+                <p className="text-xs text-ink-500">
+                  {selectedBookObj
+                    ? isEn
+                      ? `Showing reflections for "${selectedBookObj.title}"`
+                      : `Đang lọc cảm nhận của cuốn "${selectedBookObj.title}"`
+                    : isEn
+                      ? 'Personal book thoughts on the left — live exchanges with fellow readers right beside each post.'
+                      : 'Bên trái lưu giữ cảm nhận cá nhân sau khi đọc sách — bên cạnh là không gian trao đổi trực tiếp với các độc giả khác.'}
+                </p>
+              </div>
+
+              <div className="flex items-center gap-2">
+                {selectedBookFilterId && (
+                  <button
+                    type="button"
+                    onClick={() => setSelectedBookFilterId(null)}
+                    className="px-3 py-1.5 rounded-xl border border-paper-300 dark:border-ink-700 text-xs font-semibold inline-flex items-center gap-1"
                   >
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="px-2.5 py-0.5 rounded-full bg-[#146EBE]/10 text-[#146EBE] dark:text-sky-300 font-bold text-[11px]">
-                          {noteTags[entry.tag]}
-                        </span>
-                        <strong className="text-ink-950 dark:text-paper-50">{entry.bookTitle}</strong>
-                        {entry.pageOrChapter && (
-                          <span className="text-ink-500">• {entry.pageOrChapter}</span>
-                        )}
-                      </div>
-                      <div className="flex items-center gap-2 text-ink-500">
-                        <span className="inline-flex items-center gap-1 text-[11px] tabular-nums">
-                          <Calendar className="w-3.5 h-3.5" /> {entry.createdAt.slice(0, 10)}
-                        </span>
-                        {!isPublicView && (
+                    <X className="w-3.5 h-3.5" />
+                    {isEn ? 'Show All Books' : 'Xem tất cả sách'}
+                  </button>
+                )}
+                {canManageShelf && (
+                  <button
+                    type="button"
+                    onClick={() => handleOpenNoteModal()}
+                    className="px-4 py-2 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-bold inline-flex items-center gap-1.5"
+                  >
+                    <Plus className="w-4 h-4" />
+                    {isEn ? 'Post Reflection' : 'Đăng cảm nhận mới'}
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {/* Split-Card Feed */}
+            {filteredNotes.length === 0 ? (
+              <div className="rounded-2xl border border-dashed border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 p-12 text-center space-y-3">
+                <NotebookPen className="w-10 h-10 text-ink-400 mx-auto" />
+                <h3 className="font-serif text-base font-bold text-ink-900 dark:text-paper-50">
+                  {canManageShelf
+                    ? isEn
+                      ? 'Share Your First Reading Reflection'
+                      : 'Hãy viết bài cảm nhận sách đầu tiên trên Tủ sách của bạn'
+                    : isEn
+                      ? 'No Reading Reflections Published Yet'
+                      : 'Độc giả này chưa đăng bài cảm nhận sách nào'}
+                </h3>
+                <p className="text-xs text-ink-500 max-w-md mx-auto">
+                  {canManageShelf
+                    ? isEn
+                      ? 'Record what moved you after reading a book, save memorable quotes, and invite other readers to discuss right beside your reflection.'
+                      : 'Lưu lại góc nhìn tâm đắc sau khi đọc một cuốn sách để lưu giữ kỷ niệm đọc và mở không gian bàn luận cùng độc giả khác.'
+                    : isEn
+                      ? 'Check back later or explore other readers’ personal bookshelves below.'
+                      : 'Hãy quay lại sau hoặc khám phá tủ sách cá nhân của các độc giả khác ở bên dưới.'}
+                </p>
+                {canManageShelf && (
+                  <button
+                    type="button"
+                    onClick={() => handleOpenNoteModal()}
+                    className="px-4 py-2 rounded-xl bg-[#146EBE] text-white text-xs font-bold inline-flex items-center gap-1.5"
+                  >
+                    <NotebookPen className="w-4 h-4" />
+                    {isEn ? 'Write Reflection (+20 EXP)' : 'Viết cảm nhận ngay (+20 EXP)'}
+                  </button>
+                )}
+              </div>
+            ) : (
+              <div className="space-y-5">
+                {filteredNotes.map((entry) => {
+                  const linkedBook = bookByIdMap.get(entry.bookId);
+                  const catalogBook = linkedBook?.bookSlug
+                    ? getProductBySlug(linkedBook.bookSlug, lang)
+                    : undefined;
+                  const { src: coverSrc } = resolveCoverOrLogo(
+                    catalogBook?.cover_image ?? linkedBook?.coverImage,
+                  );
+                  const discussions = getNoteDiscussions(effectiveOwnerHandle, entry.id);
+                  const likeInfo = getNoteLikeSummary(effectiveOwnerHandle, entry.id);
+                  const draftText = commentDrafts[entry.id] || '';
+                  const stars = entry.rating && entry.rating >= 1 && entry.rating <= 5 ? entry.rating : 5;
+
+                  return (
+                    <article
+                      key={entry.id}
+                      className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 overflow-hidden shadow-xs grid grid-cols-1 xl:grid-cols-12"
+                    >
+                      {/* LEFT SIDE (xl:col-span-7): OWNER'S BOOK REFLECTION */}
+                      <div className="xl:col-span-7 p-5 sm:p-6 flex flex-col justify-between space-y-4">
+                        <div className="space-y-3.5">
+                          {/* Book & Tag Header */}
+                          <div className="flex items-start justify-between gap-3">
+                            <div className="flex items-center gap-3 min-w-0">
+                              <img
+                                src={coverSrc}
+                                alt={entry.bookTitle}
+                                onError={handleCoverImageError}
+                                className="w-11 h-14 rounded-lg object-cover border border-paper-300 dark:border-ink-700 shrink-0"
+                                loading="lazy"
+                              />
+                              <div className="min-w-0 space-y-1">
+                                <div className="flex flex-wrap items-center gap-1.5">
+                                  <span className="px-2 py-0.5 rounded-full bg-[#146EBE]/10 text-[#146EBE] dark:text-sky-300 font-bold text-[10px]">
+                                    {noteTags[entry.tag]}
+                                  </span>
+                                  <span className="inline-flex items-center gap-0.5 text-amber-500">
+                                    {Array.from({ length: 5 }).map((_, idx) => (
+                                      <Star
+                                        key={idx}
+                                        className={`w-3 h-3 ${
+                                          idx < stars ? 'fill-amber-400 text-amber-400' : 'text-paper-300 dark:text-ink-700'
+                                        }`}
+                                      />
+                                    ))}
+                                  </span>
+                                </div>
+                                <h3 className="font-serif font-bold text-sm sm:text-base text-ink-950 dark:text-paper-50 line-clamp-1">
+                                  {linkedBook?.bookSlug ? (
+                                    <Link
+                                      to={`/product/${linkedBook.bookSlug}/`}
+                                      className="hover:text-[#146EBE]"
+                                    >
+                                      {catalogBook?.title || entry.bookTitle}
+                                    </Link>
+                                  ) : (
+                                    entry.bookTitle
+                                  )}
+                                </h3>
+                                <div className="flex flex-wrap items-center gap-2 text-[11px] text-ink-500">
+                                  {entry.pageOrChapter && <span>{entry.pageOrChapter} •</span>}
+                                  <span className="inline-flex items-center gap-1 tabular-nums">
+                                    <Calendar className="w-3 h-3" /> {entry.createdAt.slice(0, 10)}
+                                  </span>
+                                </div>
+                              </div>
+                            </div>
+
+                            {canManageShelf && (
+                              <button
+                                type="button"
+                                onClick={() => setNotes(deleteBookshelfNote(entry.id))}
+                                className="p-1.5 rounded-lg text-ink-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30"
+                                title={isEn ? 'Delete reflection' : 'Xóa bài cảm nhận'}
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </button>
+                            )}
+                          </div>
+
+                          {/* Reflection Content */}
+                          <div className="text-sm text-ink-800 dark:text-paper-200 leading-relaxed whitespace-pre-wrap pt-1">
+                            {entry.note}
+                          </div>
+                        </div>
+
+                        {/* Reflection Footer: Empathy / Like + Count */}
+                        <div className="pt-3 border-t border-paper-200 dark:border-ink-800 flex items-center justify-between gap-2 text-xs">
                           <button
                             type="button"
-                            onClick={() => setNotes(deleteBookshelfNote(entry.id))}
-                            className="p-1 rounded-lg hover:text-rose-600"
-                            title={isEn ? 'Delete note' : 'Xóa ghi chú'}
+                            onClick={() => void handleToggleLike(entry.id)}
+                            className={`px-3 py-1.5 rounded-xl font-bold inline-flex items-center gap-1.5 transition-colors ${
+                              likeInfo.likedByMe
+                                ? 'bg-rose-500/15 text-rose-600 dark:text-rose-400 border border-rose-300/50'
+                                : 'bg-paper-100 dark:bg-ink-950 text-ink-700 dark:text-paper-300 border border-paper-200 dark:border-ink-800 hover:border-rose-400'
+                            }`}
                           >
-                            <Trash2 className="w-3.5 h-3.5" />
+                            <Heart className={`w-3.5 h-3.5 ${likeInfo.likedByMe ? 'fill-rose-500 text-rose-500' : ''}`} />
+                            <span>
+                              {isEn ? 'Resonate' : 'Đồng cảm'} ({likeInfo.count})
+                            </span>
                           </button>
+
+                          <span className="text-[11px] font-semibold text-ink-500 inline-flex items-center gap-1">
+                            <MessageSquare className="w-3.5 h-3.5 text-[#146EBE]" />
+                            {discussions.length}{' '}
+                            {isEn ? 'reader exchanges' : 'phản hồi trao đổi'}
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* RIGHT SIDE BESIDE IT (xl:col-span-5): READER DISCUSSIONS PANEL */}
+                      <div className="xl:col-span-5 bg-paper-100/75 dark:bg-ink-950/70 border-t xl:border-t-0 xl:border-l border-paper-200 dark:border-ink-800 p-4 sm:p-5 flex flex-col justify-between space-y-3">
+                        <div className="space-y-3">
+                          <div className="flex items-center justify-between text-xs font-bold text-ink-800 dark:text-paper-200">
+                            <span className="inline-flex items-center gap-1.5">
+                              <MessageSquare className="w-3.5 h-3.5 text-[#146EBE]" />
+                              {isEn ? 'Reader Exchanges' : 'Trao đổi từ Độc giả khác'}
+                            </span>
+                            <span className="text-[11px] font-semibold text-ink-500">
+                              {discussions.length}
+                            </span>
+                          </div>
+
+                          {discussions.length === 0 ? (
+                            <div className="py-6 px-3 text-center rounded-xl border border-dashed border-paper-300 dark:border-ink-800 text-[11px] text-ink-500">
+                              {isEn
+                                ? 'No reader replies yet. Start a conversation about this book reflection!'
+                                : 'Chưa có trao đổi nào. Hãy là độc giả đầu tiên chia sẻ góc nhìn cùng chủ tủ sách!'}
+                            </div>
+                          ) : (
+                            <div className="space-y-2.5 max-h-64 overflow-y-auto pr-1">
+                              {discussions.map((disc) => {
+                                const canDeleteDisc =
+                                  canManageShelf ||
+                                  (myPublicHandle && disc.authorHandle === myPublicHandle) ||
+                                  (myOrigHandle && disc.authorHandle === myOrigHandle);
+
+                                return (
+                                  <div
+                                    key={disc.id}
+                                    className="p-2.5 rounded-xl bg-white dark:bg-ink-900 border border-paper-200 dark:border-ink-800 space-y-1 text-xs"
+                                  >
+                                    <div className="flex items-center justify-between gap-2">
+                                      <Link
+                                        to={getPublicBookshelfPath(disc.authorHandle)}
+                                        className="flex items-center gap-1.5 min-w-0 hover:text-[#146EBE]"
+                                      >
+                                        {disc.authorAvatar ? (
+                                          <img
+                                            src={disc.authorAvatar}
+                                            alt={disc.authorName}
+                                            className="w-5 h-5 rounded-full object-cover shrink-0"
+                                          />
+                                        ) : (
+                                          <span className="w-5 h-5 rounded-full bg-[#146EBE]/15 text-[#146EBE] dark:text-sky-300 flex items-center justify-center text-[10px] font-bold shrink-0">
+                                            {disc.authorName.charAt(0).toUpperCase()}
+                                          </span>
+                                        )}
+                                        <strong className="truncate text-[11px]">{disc.authorName}</strong>
+                                        <span className="text-[10px] font-mono text-ink-400 truncate">
+                                          @{disc.authorHandle}
+                                        </span>
+                                      </Link>
+
+                                      <div className="flex items-center gap-1.5 shrink-0">
+                                        <span className="text-[10px] text-ink-400 tabular-nums">
+                                          {disc.createdAt.slice(0, 10)}
+                                        </span>
+                                        {canDeleteDisc && (
+                                          <button
+                                            type="button"
+                                            onClick={() =>
+                                              void deleteNoteDiscussion({
+                                                ownerHandle: effectiveOwnerHandle,
+                                                noteId: entry.id,
+                                                discussionId: disc.id,
+                                              })
+                                            }
+                                            className="text-ink-400 hover:text-rose-600"
+                                            title={isEn ? 'Remove comment' : 'Xóa trao đổi'}
+                                          >
+                                            <X className="w-3 h-3" />
+                                          </button>
+                                        )}
+                                      </div>
+                                    </div>
+                                    <p className="text-xs text-ink-700 dark:text-paper-200 leading-snug whitespace-pre-wrap">
+                                      {disc.body}
+                                    </p>
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          )}
+                        </div>
+
+                        {/* Comment Composer (Authenticated VNEconomics Accounts Only) */}
+                        {isSignedIn ? (
+                          <form
+                            onSubmit={(e) => {
+                              e.preventDefault();
+                              void handleSubmitDiscussion(entry.id);
+                            }}
+                            className="flex items-center gap-2 pt-2 border-t border-paper-200 dark:border-ink-800"
+                          >
+                            <input
+                              type="text"
+                              maxLength={600}
+                              value={draftText}
+                              onChange={(e) =>
+                                setCommentDrafts((prev) => ({ ...prev, [entry.id]: e.target.value }))
+                              }
+                              placeholder={
+                                isEn
+                                  ? `Reply as @${myPublicHandle || myOrigHandle}...`
+                                  : `Trao đổi dưới tên @${myPublicHandle || myOrigHandle}...`
+                              }
+                              className="flex-1 px-3 py-1.5 rounded-xl border border-paper-300 dark:border-ink-700 bg-white dark:bg-ink-900 text-xs focus:outline-none focus:border-[#146EBE]"
+                            />
+                            <button
+                              type="submit"
+                              disabled={commentBusyNoteId === entry.id || draftText.trim().length < 2}
+                              className="p-2 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] disabled:opacity-50 text-white shrink-0"
+                              title={isEn ? 'Send reply' : 'Gửi trao đổi'}
+                            >
+                              {commentBusyNoteId === entry.id ? (
+                                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                              ) : (
+                                <Send className="w-3.5 h-3.5" />
+                              )}
+                            </button>
+                          </form>
+                        ) : (
+                          <div className="pt-2 border-t border-paper-200 dark:border-ink-800 flex items-center justify-between gap-2 text-[11px]">
+                            <span className="text-ink-500 inline-flex items-center gap-1">
+                              <Lock className="w-3 h-3" />
+                              {isEn ? 'Sign in to join discussion' : 'Đăng nhập để tham gia trao đổi'}
+                            </span>
+                            <Link
+                              to="/tai-khoan/"
+                              className="px-2.5 py-1 rounded-lg bg-[#146EBE] text-white font-bold shrink-0"
+                            >
+                              {isEn ? 'Sign In' : 'Đăng nhập'}
+                            </Link>
+                          </div>
                         )}
                       </div>
-                    </div>
-                    <p className="text-sm text-ink-800 dark:text-ink-200 leading-relaxed whitespace-pre-wrap">
-                      {entry.note}
-                    </p>
-                  </div>
-                ))}
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* TAB 3: READING GOALS */}
-      {activeTab === 'goals' && (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-6 space-y-4">
-            <h2 className="font-serif text-lg font-bold text-ink-950 dark:text-paper-50 flex items-center gap-2">
-              <Target className="w-5 h-5 text-[#146EBE]" />
-              {isEn ? 'Reader Level & Progress' : 'Cấp bậc Độc giả & Tiến độ'}
-            </h2>
-            <div className="space-y-2">
-              <div className="flex items-center justify-between text-xs font-semibold">
-                <span>
-                  Lv.{rank.level} — {rank.title}
-                </span>
-                <span className="tabular-nums text-[#146EBE]">
-                  {totalReadingExp} / {rank.nextThreshold} EXP
-                </span>
+                    </article>
+                  );
+                })}
               </div>
-              <div className="h-3 rounded-full bg-paper-200 dark:bg-ink-800 overflow-hidden">
-                <div
-                  className="h-full rounded-full bg-gradient-to-r from-[#146EBE] to-emerald-500"
-                  style={{ width: `${Math.min(100, Math.round((totalReadingExp / rank.nextThreshold) * 100))}%` }}
-                />
-              </div>
-            </div>
-            <p className="text-xs text-ink-600 dark:text-ink-400 leading-relaxed">
-              {isEn
-                ? 'Every +15% reading session awards +15 Reading EXP (+35 EXP upon finishing a book), and every reading note adds +20 Reading EXP.'
-                : 'Mỗi phiên đọc (+15% tiến độ) thưởng +15 Reading EXP (+35 EXP khi hoàn tất 100% cuốn sách), và mỗi ghi chú nhật ký cộng +20 Reading EXP.'}
-            </p>
-          </div>
-
-          <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-6 space-y-3">
-            <h2 className="font-serif text-lg font-bold text-ink-950 dark:text-paper-50">
-              {isEn ? 'Suggested Books to Add Next' : 'Gợi ý sách nên thêm vào Tủ'}
-            </h2>
-            <div className="space-y-2.5">
-              {catalogProducts.slice(0, 4).map((p) => {
-                const alreadyAdded = books.some((b) => b.bookSlug === p.slug);
-                return (
-                  <div
-                    key={p.slug}
-                    className="p-3 rounded-xl border border-paper-200 dark:border-ink-800 bg-paper-100 dark:bg-ink-950 flex items-center justify-between gap-3"
-                  >
-                    <div className="min-w-0">
-                      <Link to={`/product/${p.slug}/`} className="text-xs font-bold line-clamp-1 hover:text-[#146EBE]">
-                        {p.title}
-                      </Link>
-                      <div className="text-[11px] text-ink-500">{p.category_name}</div>
-                    </div>
-                    <button
-                      type="button"
-                      disabled={alreadyAdded}
-                      onClick={() => {
-                        addCatalogBookToShelf(p, 'want_to_read');
-                        setBooks(syncBookshelfWithOwnedResources(lang));
-                        setToast({
-                          ok: true,
-                          msg: isEn ? `Added "${p.title}" to My Bookshelf!` : `Đã thêm "${p.title}" vào Tủ sách!`,
-                        });
-                      }}
-                      className="shrink-0 px-3 py-1.5 rounded-lg bg-[#146EBE] disabled:bg-emerald-600 text-white text-[11px] font-bold"
-                    >
-                      {alreadyAdded ? (isEn ? 'In Shelf ✓' : 'Trong tủ ✓') : isEn ? '+ Add' : '+ Thêm'}
-                    </button>
-                  </div>
-                );
-              })}
-            </div>
+            )}
           </div>
         </div>
       )}
 
-      {/* TAB 4: 1-OF-1 BOOK NFT GALLERY */}
-      {activeTab === 'nft_gallery' && (
-        <BookshelfNftGalleryTab lang={lang} isEn={isEn} bookNfts={bookNfts} />
-      )}
-
-      {/* Community Public Bookshelves Discovery */}
+      {/* COMMUNITY READER BOOKSHELVES DISCOVERY */}
       {communityShelves.length > 0 && (
         <section className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 sm:p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-serif text-lg font-bold text-ink-950 dark:text-paper-50 flex items-center gap-2">
               <Users className="w-5 h-5 text-[#146EBE]" />
-              {isEn ? 'Community Public Bookshelves' : 'Tủ sách Công khai của Cộng đồng'}
+              {isEn ? 'Explore Other Personal Bookshelves' : 'Ghé thăm Tủ sách Cá nhân của Độc giả khác'}
             </h2>
-            <span className="text-xs text-ink-500">
-              {isEn ? 'Click any reader to explore their shelf' : 'Nhấn vào độc giả để tham quan tủ sách riêng'}
-            </span>
+            <Link
+              to="/tu-sach-cong-cong/"
+              className="text-xs font-bold text-[#146EBE] dark:text-sky-400 hover:underline"
+            >
+              {isEn ? 'Public NFT Bookshelf →' : 'Tủ sách Công cộng (NFT) →'}
+            </Link>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             {communityShelves.map((reader) => (
@@ -1181,52 +1349,54 @@ export const MyBookshelfPage: React.FC = () => {
       {isAddBookOpen && (
         <div className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white dark:bg-ink-900 rounded-2xl w-full max-w-lg border border-paper-300 dark:border-ink-800 shadow-2xl overflow-hidden">
-            <div className="px-5 py-4 bg-[#146EBE] text-white flex items-center justify-between">
-              <h2 className="font-serif font-bold text-base">
-                {isEn ? 'Add Book to My Bookshelf' : 'Thêm sách vào Tủ sách của tôi'}
-              </h2>
-              <button type="button" onClick={() => setIsAddBookOpen(false)} className="p-1 rounded-lg hover:bg-white/15">
-                <X className="w-4 h-4" />
+            <div className="p-5 border-b border-paper-200 dark:border-ink-800 flex items-center justify-between">
+              <h3 className="font-serif text-lg font-bold">
+                {isEn ? 'Add Book to Personal Shelf' : 'Thêm sách vào Tủ sách cá nhân'}
+              </h3>
+              <button
+                type="button"
+                onClick={() => setIsAddBookOpen(false)}
+                className="p-1 rounded-lg hover:bg-paper-200 dark:hover:bg-ink-800"
+              >
+                <X className="w-5 h-5" />
               </button>
             </div>
             <form onSubmit={handleAddBookSubmit} className="p-5 space-y-4 text-xs">
-              <div className="flex gap-2">
+              <div className="grid grid-cols-2 gap-2">
                 <button
                   type="button"
                   onClick={() => setAddMode('catalog')}
-                  className={`flex-1 py-2 rounded-xl font-bold border ${
+                  className={`py-2 rounded-xl font-bold border ${
                     addMode === 'catalog'
                       ? 'bg-[#146EBE] text-white border-[#146EBE]'
                       : 'border-paper-300 dark:border-ink-700'
                   }`}
                 >
-                  {isEn ? 'From VNEconomics Library' : 'Chọn từ Thư viện VNE'}
+                  {isEn ? 'From VNEconomics Library' : 'Từ Thư viện VNEconomics'}
                 </button>
                 <button
                   type="button"
                   onClick={() => setAddMode('custom')}
-                  className={`flex-1 py-2 rounded-xl font-bold border ${
+                  className={`py-2 rounded-xl font-bold border ${
                     addMode === 'custom'
                       ? 'bg-[#146EBE] text-white border-[#146EBE]'
                       : 'border-paper-300 dark:border-ink-700'
                   }`}
                 >
-                  {isEn ? 'Custom Personal Book' : 'Nhập sách ngoài đang đọc'}
+                  {isEn ? 'External Personal Book' : 'Sách ngoài đang đọc'}
                 </button>
               </div>
 
               {addMode === 'catalog' ? (
-                <div className="space-y-1.5">
-                  <label className="font-bold block">
-                    {isEn ? 'Select a book from catalog' : 'Chọn sách từ danh mục'}
-                  </label>
+                <div className="space-y-1">
+                  <label className="font-bold">{isEn ? 'Select Book' : 'Chọn đầu sách'}</label>
                   <select
                     required
                     value={selectedCatalogSlug}
                     onChange={(e) => setSelectedCatalogSlug(e.target.value)}
-                    className="w-full px-3 py-2.5 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-950"
+                    className="w-full px-3 py-2 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-950"
                   >
-                    <option value="">{isEn ? '-- Choose a book --' : '-- Chọn đầu sách --'}</option>
+                    <option value="">{isEn ? '-- Choose a book --' : '-- Chọn một cuốn sách --'}</option>
                     {catalogProducts.map((p) => (
                       <option key={p.slug} value={p.slug}>
                         {p.title}
@@ -1235,54 +1405,51 @@ export const MyBookshelfPage: React.FC = () => {
                   </select>
                 </div>
               ) : (
-                <div className="space-y-3">
+                <>
                   <div className="space-y-1">
-                    <label className="font-bold block">{isEn ? 'Book Title' : 'Tên cuốn sách'}</label>
+                    <label className="font-bold">{isEn ? 'Book Title *' : 'Tên cuốn sách *'}</label>
                     <input
-                      required
                       type="text"
+                      required
                       value={customTitle}
                       onChange={(e) => setCustomTitle(e.target.value)}
-                      placeholder={isEn ? 'e.g., The Bitcoin Standard' : 'VD: Tư duy Kinh tế số...'}
                       className="w-full px-3 py-2 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-950"
                     />
                   </div>
                   <div className="space-y-1">
-                    <label className="font-bold block">{isEn ? 'Author / Topic' : 'Tác giả / Chủ đề'}</label>
+                    <label className="font-bold">{isEn ? 'Author / Topic' : 'Tác giả / Chủ đề'}</label>
                     <input
                       type="text"
                       value={customAuthor}
                       onChange={(e) => setCustomAuthor(e.target.value)}
-                      placeholder={isEn ? 'e.g., Saifedean Ammous' : 'VD: Blockchain / Kinh tế học'}
                       className="w-full px-3 py-2 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-950"
                     />
                   </div>
-                </div>
+                </>
               )}
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="space-y-1">
-                  <label className="font-bold block">{isEn ? 'Status' : 'Trạng thái'}</label>
-                  <select
-                    value={newStatus}
-                    onChange={(e) => setNewStatus(e.target.value as BookReadingStatus)}
-                    className="w-full px-3 py-2 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-950"
-                  >
-                    <option value="want_to_read">{statusLabels.want_to_read}</option>
-                    <option value="reading">{statusLabels.reading}</option>
-                    <option value="completed">{statusLabels.completed}</option>
-                  </select>
-                </div>
-                <div className="space-y-1">
-                  <label className="font-bold block">{isEn ? 'Reading Goal (optional)' : 'Mục tiêu đọc (tùy chọn)'}</label>
-                  <input
-                    type="text"
-                    value={newGoal}
-                    onChange={(e) => setNewGoal(e.target.value)}
-                    placeholder={isEn ? 'e.g., Finish this month' : 'VD: Đọc xong trong tháng này'}
-                    className="w-full px-3 py-2 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-950"
-                  />
-                </div>
+              <div className="space-y-1">
+                <label className="font-bold">{isEn ? 'Reading Status' : 'Trạng thái đọc'}</label>
+                <select
+                  value={newStatus}
+                  onChange={(e) => setNewStatus(e.target.value as BookReadingStatus)}
+                  className="w-full px-3 py-2 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-950"
+                >
+                  <option value="reading">{statusLabels.reading}</option>
+                  <option value="want_to_read">{statusLabels.want_to_read}</option>
+                  <option value="completed">{statusLabels.completed}</option>
+                </select>
+              </div>
+
+              <div className="space-y-1">
+                <label className="font-bold">{isEn ? 'Personal Reading Goal (optional)' : 'Mục tiêu đọc cá nhân (tùy chọn)'}</label>
+                <input
+                  type="text"
+                  value={newGoal}
+                  onChange={(e) => setNewGoal(e.target.value)}
+                  placeholder={isEn ? 'e.g. Finish 1 chapter every evening' : 'VD: Đọc 1 chương mỗi tối và viết cảm nhận'}
+                  className="w-full px-3 py-2 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-950"
+                />
               </div>
 
               <div className="flex justify-end gap-2 pt-2">
@@ -1294,7 +1461,7 @@ export const MyBookshelfPage: React.FC = () => {
                   {isEn ? 'Cancel' : 'Hủy'}
                 </button>
                 <button type="submit" className="px-5 py-2 rounded-xl bg-[#146EBE] text-white font-bold">
-                  {isEn ? 'Add to Shelf' : 'Thêm vào Tủ'}
+                  {isEn ? 'Add to Shelf' : 'Thêm vào Tủ sách'}
                 </button>
               </div>
             </form>
@@ -1302,37 +1469,42 @@ export const MyBookshelfPage: React.FC = () => {
         </div>
       )}
 
-      {/* ADD READING NOTE MODAL */}
+      {/* WRITE READING REFLECTION MODAL */}
       {isAddNoteOpen && (
         <div className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white dark:bg-ink-900 rounded-2xl w-full max-w-lg border border-paper-300 dark:border-ink-800 shadow-2xl overflow-hidden">
-            <div className="px-5 py-4 bg-[#146EBE] text-white flex items-center justify-between">
-              <h2 className="font-serif font-bold text-base">
-                {isEn ? 'Write Reading Diary Entry' : 'Ghi Nhật ký & Trích dẫn Đọc sách'}
-              </h2>
-              <button type="button" onClick={() => setIsAddNoteOpen(false)} className="p-1 rounded-lg hover:bg-white/15">
-                <X className="w-4 h-4" />
+            <div className="p-5 border-b border-paper-200 dark:border-ink-800 flex items-center justify-between">
+              <h3 className="font-serif text-lg font-bold">
+                {isEn ? 'Write Book Reflection' : 'Viết cảm nhận sau khi đọc sách'}
+              </h3>
+              <button
+                type="button"
+                onClick={() => setIsAddNoteOpen(false)}
+                className="p-1 rounded-lg hover:bg-paper-200 dark:hover:bg-ink-800"
+              >
+                <X className="w-5 h-5" />
               </button>
             </div>
             <form onSubmit={handleAddNoteSubmit} className="p-5 space-y-4 text-xs">
               <div className="space-y-1">
-                <label className="font-bold block">{isEn ? 'Book' : 'Sách'}</label>
+                <label className="font-bold">{isEn ? 'Book in Your Shelf' : 'Chọn sách trong Tủ của bạn'}</label>
                 <select
                   value={noteBookId}
                   onChange={(e) => setNoteBookId(e.target.value)}
                   className="w-full px-3 py-2 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-950"
                 >
-                  <option value="">{isEn ? 'General Reading Note' : 'Ghi chú đọc sách chung'}</option>
-                  {books.map((b) => (
+                  <option value="">{isEn ? 'General Reading Reflection' : 'Cảm nhận đọc sách chung'}</option>
+                  {activeBooks.map((b) => (
                     <option key={b.id} value={b.id}>
                       {b.title}
                     </option>
                   ))}
                 </select>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+
+              <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label className="font-bold block">{isEn ? 'Note Type' : 'Loại ghi chú'}</label>
+                  <label className="font-bold">{isEn ? 'Reflection Type' : 'Loại bài chia sẻ'}</label>
                   <select
                     value={noteTag}
                     onChange={(e) => setNoteTag(e.target.value as BookNoteTag)}
@@ -1344,28 +1516,55 @@ export const MyBookshelfPage: React.FC = () => {
                     <option value="question">{noteTags.question}</option>
                   </select>
                 </div>
+
                 <div className="space-y-1">
-                  <label className="font-bold block">{isEn ? 'Chapter / Page' : 'Chương / Trang'}</label>
-                  <input
-                    type="text"
-                    value={noteChapter}
-                    onChange={(e) => setNoteChapter(e.target.value)}
-                    placeholder={isEn ? 'e.g., Chapter 2, p.45' : 'VD: Chương 2, trang 45'}
-                    className="w-full px-3 py-2 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-950"
-                  />
+                  <label className="font-bold">{isEn ? 'Your Rating' : 'Đánh giá cảm nhận'}</label>
+                  <div className="flex items-center gap-1 py-1.5">
+                    {[1, 2, 3, 4, 5].map((val) => (
+                      <button
+                        key={val}
+                        type="button"
+                        onClick={() => setNoteRating(val)}
+                        className="p-1"
+                      >
+                        <Star
+                          className={`w-5 h-5 ${
+                            val <= noteRating ? 'fill-amber-400 text-amber-400' : 'text-paper-300 dark:text-ink-700'
+                          }`}
+                        />
+                      </button>
+                    ))}
+                  </div>
                 </div>
               </div>
+
               <div className="space-y-1">
-                <label className="font-bold block">{isEn ? 'Your Note / Key Takeaway' : 'Nội dung ghi chú / Trích dẫn'}</label>
-                <textarea
-                  required
-                  rows={4}
-                  value={noteBody}
-                  onChange={(e) => setNoteBody(e.target.value)}
-                  placeholder={isEn ? 'Write what you learned or want to remember...' : 'Ghi lại trích dẫn hay hoặc bài học bạn tâm đắc...'}
+                <label className="font-bold">{isEn ? 'Chapter / Page (optional)' : 'Chương / Trang sách (tùy chọn)'}</label>
+                <input
+                  type="text"
+                  value={noteChapter}
+                  onChange={(e) => setNoteChapter(e.target.value)}
+                  placeholder={isEn ? 'e.g. Chapter 4, p. 112' : 'VD: Chương 4 — Trang 112'}
                   className="w-full px-3 py-2 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-950"
                 />
               </div>
+
+              <div className="space-y-1">
+                <label className="font-bold">{isEn ? 'Your Reflection / Quote *' : 'Nội dung cảm nhận / suy ngẫm *'}</label>
+                <textarea
+                  required
+                  rows={5}
+                  value={noteBody}
+                  onChange={(e) => setNoteBody(e.target.value)}
+                  placeholder={
+                    isEn
+                      ? 'Share your thoughts, takeaways, or a question for other readers to discuss...'
+                      : 'Chia sẻ cảm nhận của bạn sau khi đọc, trích dẫn tâm đắc hoặc câu hỏi để các độc giả khác cùng bàn luận bên cạnh...'
+                  }
+                  className="w-full px-3 py-2 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-950"
+                />
+              </div>
+
               <div className="flex justify-end gap-2 pt-2">
                 <button
                   type="button"
@@ -1375,7 +1574,7 @@ export const MyBookshelfPage: React.FC = () => {
                   {isEn ? 'Cancel' : 'Hủy'}
                 </button>
                 <button type="submit" className="px-5 py-2 rounded-xl bg-[#146EBE] text-white font-bold">
-                  {isEn ? 'Save Note (+20 EXP)' : 'Lưu ghi chú (+20 EXP)'}
+                  {isEn ? 'Publish (+20 EXP)' : 'Đăng cảm nhận (+20 EXP)'}
                 </button>
               </div>
             </form>

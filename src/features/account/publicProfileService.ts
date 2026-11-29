@@ -24,6 +24,7 @@ export const RESERVED_VNE_ROUTES = [
   'digital-marketing',
   'nghien-cuu-khoa-hoc',
   'thu-vien-sach',
+  'tu-sach-cong-cong',
   'tu-sach-cua-toi',
   'product',
   'hoc-vien',

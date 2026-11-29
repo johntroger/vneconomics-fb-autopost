@@ -104,7 +104,8 @@ export const MobileMenuDrawer: React.FC<MobileMenuDrawerProps> = ({
       label: t('nav.library'),
       links: [
         { to: '/thu-vien-sach/', label: isEn ? 'Digital Book Library' : 'Thư viện Sách & Tài liệu', color: '#146EBE' },
-        { to: '/tu-sach-cua-toi/', label: t('nav.myBookshelf'), color: '#10B981' },
+        { to: '/tu-sach-cong-cong/', label: isEn ? 'Public NFT Bookshelf' : 'Tủ sách Công cộng (NFT)', color: '#F59E0B' },
+        { to: '/tu-sach-cua-toi/', label: isEn ? 'Personal Bookshelf' : 'Tủ sách Cá nhân', color: '#10B981' },
         { to: '/ai-skills/', label: t('nav.aiSkills'), color: '#8B5CF6' },
       ],
     },

@@ -33,6 +33,7 @@ const VerifyNftPage = lazy(() => import('./features/web3/VerifyNftPage.tsx').the
 const AccountPage = lazy(() => import('./features/account/AccountPage.tsx').then((m) => ({ default: m.AccountPage })));
 const PublicProfilePage = lazy(() => import('./features/account/PublicProfilePage.tsx').then((m) => ({ default: m.PublicProfilePage })));
 const MyBookshelfPage = lazy(() => import('./features/bookshelf/MyBookshelfPage.tsx').then((m) => ({ default: m.MyBookshelfPage })));
+const PublicNftBookshelfPage = lazy(() => import('./features/bookshelf/PublicNftBookshelfPage.tsx').then((m) => ({ default: m.PublicNftBookshelfPage })));
 
 const STATIC_PAGE_SLUGS = [
   've-chung-toi',
@@ -107,6 +108,7 @@ export default function App() {
 
             {/* Library, Academy, Glossary */}
             <Route path="/thu-vien-sach/*" element={<LibraryPage />} />
+            <Route path="/tu-sach-cong-cong/*" element={<PublicNftBookshelfPage />} />
             <Route path="/tu-sach-cua-toi/*" element={<MyBookshelfPage />} />
             <Route path="/product/:slug/*" element={<LibraryPage />} />
             <Route path="/hoc-vien/*" element={<AcademyPage />} />

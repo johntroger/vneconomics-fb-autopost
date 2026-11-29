@@ -185,6 +185,7 @@ export const Header: React.FC = () => {
     location.pathname.startsWith('/gia-chung-khoan');
   const isLibraryActive =
     location.pathname.startsWith('/thu-vien-sach') ||
+    location.pathname.startsWith('/tu-sach-cong-cong') ||
     location.pathname.startsWith('/tu-sach-cua-toi') ||
     location.pathname.startsWith('/ai-skills');
   const isAcademyActive =
@@ -488,7 +489,8 @@ export const Header: React.FC = () => {
                 >
                   {[
                     { to: '/thu-vien-sach/', label: isEn ? 'Digital Book Library' : 'Thư viện Sách & Tài liệu', color: '#146EBE' },
-                    { to: '/tu-sach-cua-toi/', label: t('nav.myBookshelf'), color: '#10B981' },
+                    { to: '/tu-sach-cong-cong/', label: isEn ? 'Public NFT Bookshelf' : 'Tủ sách Công cộng (NFT)', color: '#F59E0B' },
+                    { to: '/tu-sach-cua-toi/', label: isEn ? 'Personal Bookshelf' : 'Tủ sách Cá nhân', color: '#10B981' },
                     { to: '/ai-skills/', label: t('nav.aiSkills'), color: '#8B5CF6' },
                   ].map((item) => (
                     <NavLink

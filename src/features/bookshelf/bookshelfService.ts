@@ -1,6 +1,6 @@
 import { getProducts, type CatalogProduct } from '../../core/data/catalogService.ts';
 import { getLanguage, type SupportedLanguage } from '../../core/i18n/i18nService.ts';
-import { getFirebaseIdToken } from '../account/accountService.ts';
+import { getFirebaseIdToken, getSavedProfile } from '../account/accountService.ts';
 import {
   getAllPublicProfiles,
   getCurrentUserOriginalHandle,
@@ -50,6 +50,10 @@ export async function syncBookshelfFromServer(): Promise<void> {
       }
       safeWrite(KEY_SHELF_NOTES, Array.from(localNotes.values()));
     }
+    const myHandle = getCurrentUserPublicHandle() || getCurrentUserOriginalHandle();
+    if (myHandle) {
+      mergeRemoteSocialData(myHandle, data.discussionsByNote, data.likesByNote);
+    }
   } catch {
     // Offline/localhost fallback
   }
@@ -60,6 +64,8 @@ export const BOOKSHELF_UPDATED_EVENT = 'vne:bookshelf-updated';
 const KEY_SHELF_BOOKS = 'vne_my_bookshelf_v1';
 const KEY_SHELF_NOTES = 'vne_bookshelf_notes_v1';
 const KEY_SHELF_QUESTS = 'vne_bookshelf_daily_quests_v1';
+const KEY_SHELF_DISCUSSIONS = 'vne_bookshelf_discussions_v1';
+const KEY_SHELF_LIKES = 'vne_bookshelf_likes_v1';
 
 export type BookReadingStatus = 'want_to_read' | 'reading' | 'completed';
 export type BookNoteTag = 'quote' | 'insight' | 'summary' | 'question';
@@ -83,9 +89,26 @@ export interface BookshelfNoteEntry {
   bookId: string;
   bookTitle: string;
   tag: BookNoteTag;
+  rating?: number;
   note: string;
   pageOrChapter?: string;
   createdAt: string;
+}
+
+export interface BookshelfDiscussionItem {
+  id: string;
+  noteId: string;
+  ownerHandle: string;
+  authorHandle: string;
+  authorName: string;
+  authorAvatar?: string;
+  body: string;
+  createdAt: string;
+}
+
+export interface NoteLikesState {
+  count: number;
+  likedHandles: string[];
 }
 
 export interface DailyReadingQuestsState {
@@ -315,14 +338,18 @@ export function addBookshelfNote(params: {
   bookId: string;
   bookTitle: string;
   tag: BookNoteTag;
+  rating?: number;
   note: string;
   pageOrChapter?: string;
 }): { notes: BookshelfNoteEntry[]; quests: DailyReadingQuestsState } {
+  const cleanRating =
+    params.rating && params.rating >= 1 && params.rating <= 5 ? Math.round(params.rating) : undefined;
   const entry: BookshelfNoteEntry = {
     id: `note_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
     bookId: params.bookId,
     bookTitle: params.bookTitle,
     tag: params.tag,
+    rating: cleanRating,
     note: params.note.trim(),
     pageOrChapter: params.pageOrChapter?.trim() || undefined,
     createdAt: new Date().toISOString(),
@@ -350,6 +377,7 @@ export function addBookshelfNote(params: {
 export function deleteBookshelfNote(noteId: string): BookshelfNoteEntry[] {
   const next = getBookshelfNotes().filter((n) => n.id !== noteId);
   safeWrite(KEY_SHELF_NOTES, next);
+  pushBookshelfAction({ action: 'delete_note', note_id: noteId });
   return next;
 }
 
@@ -447,6 +475,8 @@ export interface PublicBookshelfPayload {
   owner: PublicBookshelfOwner;
   books: BookshelfBook[];
   notes: BookshelfNoteEntry[];
+  discussionsByNote: Record<string, BookshelfDiscussionItem[]>;
+  likesByNote: Record<string, NoteLikesState>;
 }
 
 export interface CommunityBookshelfSummary {
@@ -455,6 +485,226 @@ export interface CommunityBookshelfSummary {
   specialtyTag: string;
   location: string;
   avatarUrl?: string;
+}
+
+function makeNoteSocialKey(ownerHandle: string, noteId: string): string {
+  return `${normalizeHandle(ownerHandle)}::${noteId}`;
+}
+
+function getAllLocalDiscussions(): Record<string, BookshelfDiscussionItem[]> {
+  return safeRead<Record<string, BookshelfDiscussionItem[]>>(KEY_SHELF_DISCUSSIONS, {});
+}
+
+function getAllLocalLikes(): Record<string, NoteLikesState> {
+  return safeRead<Record<string, NoteLikesState>>(KEY_SHELF_LIKES, {});
+}
+
+function mergeRemoteSocialData(
+  ownerHandle: string,
+  remoteDiscussions?: Record<string, BookshelfDiscussionItem[]>,
+  remoteLikes?: Record<string, NoteLikesState>,
+): void {
+  const cleanOwner = normalizeHandle(ownerHandle);
+  if (!cleanOwner) return;
+
+  if (remoteDiscussions && typeof remoteDiscussions === 'object') {
+    const discMap = getAllLocalDiscussions();
+    for (const [noteId, list] of Object.entries(remoteDiscussions)) {
+      if (!Array.isArray(list)) continue;
+      const key = makeNoteSocialKey(cleanOwner, noteId);
+      const existing = discMap[key] || [];
+      const byId = new Map<string, BookshelfDiscussionItem>();
+      for (const item of existing) byId.set(item.id, item);
+      for (const item of list) byId.set(item.id, item);
+      discMap[key] = Array.from(byId.values()).sort((a, b) => a.createdAt.localeCompare(b.createdAt));
+    }
+    safeWrite(KEY_SHELF_DISCUSSIONS, discMap);
+  }
+
+  if (remoteLikes && typeof remoteLikes === 'object') {
+    const likesMap = getAllLocalLikes();
+    for (const [noteId, state] of Object.entries(remoteLikes)) {
+      if (state && typeof state.count === 'number') {
+        likesMap[makeNoteSocialKey(cleanOwner, noteId)] = {
+          count: state.count,
+          likedHandles: Array.isArray(state.likedHandles) ? state.likedHandles : [],
+        };
+      }
+    }
+    safeWrite(KEY_SHELF_LIKES, likesMap);
+  }
+}
+
+export function getNoteDiscussions(ownerHandle: string, noteId: string): BookshelfDiscussionItem[] {
+  const cleanOwner = normalizeHandle(ownerHandle);
+  if (!cleanOwner || !noteId) return [];
+  const all = getAllLocalDiscussions();
+  return all[makeNoteSocialKey(cleanOwner, noteId)] || [];
+}
+
+export function getNoteLikeSummary(ownerHandle: string, noteId: string): {
+  count: number;
+  likedByMe: boolean;
+} {
+  const cleanOwner = normalizeHandle(ownerHandle);
+  const myHandle = normalizeHandle(getCurrentUserPublicHandle() || getCurrentUserOriginalHandle());
+  const state = getAllLocalLikes()[makeNoteSocialKey(cleanOwner, noteId)];
+  if (!state) return { count: 0, likedByMe: false };
+  return {
+    count: state.count,
+    likedByMe: Boolean(myHandle && state.likedHandles.includes(myHandle)),
+  };
+}
+
+export async function addNoteDiscussion(params: {
+  ownerHandle: string;
+  noteId: string;
+  body: string;
+}): Promise<BookshelfDiscussionItem> {
+  const isEn = getLanguage() === 'en';
+  const savedUser = getSavedProfile();
+  const myHandle = normalizeHandle(getCurrentUserPublicHandle() || getCurrentUserOriginalHandle());
+  if (!savedUser || !myHandle) {
+    throw new Error(
+      isEn
+        ? 'Please sign in to your VNEconomics account to join the discussion.'
+        : 'Vui lòng đăng nhập tài khoản VNEconomics để tham gia trao đổi.',
+    );
+  }
+
+  const cleanBody = params.body.trim();
+  if (cleanBody.length < 2) {
+    throw new Error(
+      isEn ? 'Comment must be at least 2 characters.' : 'Nội dung trao đổi cần tối thiểu 2 ký tự.',
+    );
+  }
+
+  const cleanOwner = normalizeHandle(params.ownerHandle);
+  const myPubCfg = getPublicProfile(myHandle);
+  const optimistic: BookshelfDiscussionItem = {
+    id: `disc_local_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
+    noteId: params.noteId,
+    ownerHandle: cleanOwner,
+    authorHandle: myHandle,
+    authorName: myPubCfg.display_name || savedUser.displayName || `@${myHandle}`,
+    authorAvatar: myPubCfg.avatar_url || undefined,
+    body: cleanBody,
+    createdAt: new Date().toISOString(),
+  };
+
+  try {
+    const token = await getFirebaseIdToken();
+    if (token) {
+      const res = await fetch('/api/bookshelf.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({
+          action: 'add_discussion',
+          owner_handle: cleanOwner,
+          note_id: params.noteId,
+          body: cleanBody,
+        }),
+      });
+      if (res.ok) {
+        const json = await res.json();
+        const serverDisc = json?.data?.discussion as BookshelfDiscussionItem | undefined;
+        if (serverDisc && serverDisc.id) {
+          const all = getAllLocalDiscussions();
+          const key = makeNoteSocialKey(cleanOwner, params.noteId);
+          all[key] = [...(all[key] || []), serverDisc];
+          safeWrite(KEY_SHELF_DISCUSSIONS, all);
+          return serverDisc;
+        }
+      }
+    }
+  } catch {
+    // Offline / local fallback
+  }
+
+  const all = getAllLocalDiscussions();
+  const key = makeNoteSocialKey(cleanOwner, params.noteId);
+  all[key] = [...(all[key] || []), optimistic];
+  safeWrite(KEY_SHELF_DISCUSSIONS, all);
+  return optimistic;
+}
+
+export async function deleteNoteDiscussion(params: {
+  ownerHandle: string;
+  noteId: string;
+  discussionId: string;
+}): Promise<void> {
+  const cleanOwner = normalizeHandle(params.ownerHandle);
+  const all = getAllLocalDiscussions();
+  const key = makeNoteSocialKey(cleanOwner, params.noteId);
+  all[key] = (all[key] || []).filter((d) => d.id !== params.discussionId);
+  safeWrite(KEY_SHELF_DISCUSSIONS, all);
+
+  pushBookshelfAction({
+    action: 'delete_discussion',
+    discussion_id: params.discussionId,
+  });
+}
+
+export async function toggleNoteLike(params: {
+  ownerHandle: string;
+  noteId: string;
+}): Promise<{ count: number; likedByMe: boolean }> {
+  const isEn = getLanguage() === 'en';
+  const savedUser = getSavedProfile();
+  const myHandle = normalizeHandle(getCurrentUserPublicHandle() || getCurrentUserOriginalHandle());
+  if (!savedUser || !myHandle) {
+    throw new Error(
+      isEn
+        ? 'Please sign in to react to this reflection.'
+        : 'Vui lòng đăng nhập tài khoản VNEconomics để thả cảm xúc.',
+    );
+  }
+
+  const cleanOwner = normalizeHandle(params.ownerHandle);
+  const key = makeNoteSocialKey(cleanOwner, params.noteId);
+  const allLikes = getAllLocalLikes();
+  const current = allLikes[key] || { count: 0, likedHandles: [] };
+  const already = current.likedHandles.includes(myHandle);
+  const nextHandles = already
+    ? current.likedHandles.filter((h) => h !== myHandle)
+    : [...current.likedHandles, myHandle];
+  const nextCount = Math.max(0, already ? current.count - 1 : current.count + 1);
+
+  allLikes[key] = { count: nextCount, likedHandles: nextHandles };
+  safeWrite(KEY_SHELF_LIKES, allLikes);
+
+  try {
+    const token = await getFirebaseIdToken();
+    if (token) {
+      const res = await fetch('/api/bookshelf.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({
+          action: 'toggle_note_like',
+          owner_handle: cleanOwner,
+          note_id: params.noteId,
+        }),
+      });
+      if (res.ok) {
+        const json = await res.json();
+        if (typeof json?.data?.count === 'number') {
+          const liked = Boolean(json.data.liked);
+          allLikes[key] = {
+            count: json.data.count,
+            likedHandles: liked
+              ? Array.from(new Set([...nextHandles, myHandle]))
+              : nextHandles.filter((h) => h !== myHandle),
+          };
+          safeWrite(KEY_SHELF_LIKES, allLikes);
+          return { count: json.data.count, likedByMe: liked };
+        }
+      }
+    }
+  } catch {
+    // Offline fallback
+  }
+
+  return { count: nextCount, likedByMe: !already };
 }
 
 export function getPublicBookshelfPath(handle: string): string {
@@ -494,11 +744,13 @@ export async function fetchPublicBookshelf(handle: string): Promise<PublicBooksh
       if (data && data.owner) {
         const serverBooks = Array.isArray(data.books) ? (data.books as BookshelfBook[]) : [];
         const serverNotes = Array.isArray(data.notes) ? (data.notes as BookshelfNoteEntry[]) : [];
+        const effHandle = data.owner.handle || fallbackOwner.handle;
+        mergeRemoteSocialData(effHandle, data.discussionsByNote, data.likesByNote);
         return {
           found: Boolean(data.found) || isMe,
           isMe,
           owner: {
-            handle: data.owner.handle || fallbackOwner.handle,
+            handle: effHandle,
             originalHandle: data.owner.originalHandle || fallbackOwner.originalHandle,
             displayName: data.owner.displayName || fallbackOwner.displayName,
             bio: data.owner.bio || fallbackOwner.bio,
@@ -508,6 +760,8 @@ export async function fetchPublicBookshelf(handle: string): Promise<PublicBooksh
           },
           books: isMe && serverBooks.length === 0 ? getBookshelfBooks() : serverBooks,
           notes: isMe && serverNotes.length === 0 ? getBookshelfNotes() : serverNotes,
+          discussionsByNote: data.discussionsByNote || {},
+          likesByNote: data.likesByNote || {},
         };
       }
     }
@@ -521,6 +775,8 @@ export async function fetchPublicBookshelf(handle: string): Promise<PublicBooksh
     owner: fallbackOwner,
     books: isMe ? getBookshelfBooks() : [],
     notes: isMe ? getBookshelfNotes() : [],
+    discussionsByNote: {},
+    likesByNote: {},
   };
 }
 
