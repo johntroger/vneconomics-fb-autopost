@@ -135,6 +135,34 @@ if ($method === 'POST') {
         }
     }
 
+    if ($action === 'read_post_reward') {
+        $slug = vneSanitizeSlug((string)($body['slug'] ?? ''));
+        $title = vneSanitizePlainText((string)($body['title'] ?? $slug), 180);
+        if ($slug === '') {
+            vneJsonError('Thiếu mã bài viết.', 400, 'INVALID_SLUG');
+        }
+        $idem = "read_post_{$userId}_{$slug}";
+        $points = 10;
+
+        $pdo->beginTransaction();
+        try {
+            ensureServerDailyPointsReset($pdo, $userId);
+            $ins = $pdo->prepare("INSERT IGNORE INTO user_point_events (user_id, points_delta, action_type, reason, idempotency_key) VALUES (:u, :p, 'read_post', :r, :k)");
+            $ins->execute([':u' => $userId, ':p' => $points, ':r' => "Đọc hiểu bài viết: {$title}", ':k' => $idem]);
+            if ($ins->rowCount() === 0) {
+                $pdo->rollBack();
+                vneJsonError('Bạn đã nhận điểm cho bài viết này rồi.', 409, 'ALREADY_CLAIMED');
+            }
+            $pdo->prepare("UPDATE user_points SET total_points = total_points + :p, lifetime_earned = lifetime_earned + :p2 WHERE user_id = :u")
+                ->execute([':p' => $points, ':p2' => $points, ':u' => $userId]);
+            $pdo->commit();
+            vneJsonSuccess(['points_added' => $points, 'slug' => $slug]);
+        } catch (\Throwable $e) {
+            $pdo->rollBack();
+            vneJsonError('Không thể cộng điểm đọc hiểu lúc này.', 500);
+        }
+    }
+
     if ($action === 'practice_reward') {
         $points = max(1, min(60, (int)($body['points'] ?? 0)));
         $reason = vneSanitizePlainText((string)($body['reason'] ?? 'Luyện tập VNEconomics'), 180);

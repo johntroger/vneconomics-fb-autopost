@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "slug": "mau-bai-viet-vne-template",
+  "pillar_slug": "ai-cong-nghe",
+  "published_at": "2026-11-28T08:00:00+07:00",
+  "reading_minutes": 4,
+  "title": {
+    "vi": "Bài mẫu: Doanh nghiệp nhỏ nên kiểm tra gì trước khi dùng AI?",
+    "en": "Sample Article: What Should Small Businesses Check Before Adopting AI?"
+  },
+  "excerpt": {
+    "vi": "Bài mẫu minh hoạ cấu trúc gói nội dung Việt–Anh: metadata, ảnh, FAQ và nguồn trích dẫn theo từng ngôn ngữ.",
+    "en": "A sample article showing the bilingual content package: metadata, images, FAQ and citations for each language."
+  },
+  "tldr": {
+    "vi": "Trước khi triển khai AI, doanh nghiệp nhỏ nên xác định bài toán, kiểm tra chất lượng dữ liệu, đo chi phí sai sót và giữ người chịu trách nhiệm cuối cùng.",
+    "en": "Before deploying AI, small businesses should define the problem, check data quality, measure the cost of errors and keep a person accountable for the final decision."
+  },
+  "seo": {
+    "title": {
+      "vi": "Doanh nghiệp nhỏ cần kiểm tra gì trước khi dùng AI?",
+      "en": "What Small Businesses Should Check Before Using AI"
+    },
+    "description": {
+      "vi": "Danh sách kiểm tra ngắn giúp doanh nghiệp nhỏ đánh giá bài toán, dữ liệu, chi phí sai sót và trách nhiệm trước khi dùng AI.",
+      "en": "A short checklist for small businesses to review the problem, data, cost of errors and accountability before using AI."
+    }
+  },
+  "featured_image": {
+    "file": "mau-bai-viet-vne-template-cover.png",
+    "alt": {
+      "vi": "Ảnh minh hoạ nhân viên xem bảng kiểm tra triển khai AI.",
+      "en": "Illustration of a staff member reviewing an AI adoption checklist."
+    },
+    "caption": {
+      "vi": "Ảnh minh hoạ. Nguồn: VNEconomics.",
+      "en": "Illustrative image. Source: VNEconomics."
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      { "q": "Doanh nghiệp nhỏ có cần dữ liệu lớn để dùng AI không?", "a": "Không nhất thiết. Nhiều tác vụ chỉ cần dữ liệu sạch, đúng bối cảnh và đủ để kiểm tra kết quả." }
+    ],
+    "en": [
+      { "q": "Do small businesses need big data to use AI?", "a": "Not necessarily. Many tasks only need clean, relevant data that is sufficient to verify the results." }
+    ]
+  },
+  "citations": {
+    "vi": [
+      { "title": "Khung quản lý rủi ro AI (AI RMF 1.0)", "publisher": "NIST", "url": "https://www.nist.gov/itl/ai-risk-management-framework", "published_at": "2023-01", "accessed_at": "2026-11-28" }
+    ],
+    "en": [
+      { "title": "AI Risk Management Framework (AI RMF 1.0)", "publisher": "NIST", "url": "https://www.nist.gov/itl/ai-risk-management-framework", "published_at": "2023-01", "accessed_at": "2026-11-28" }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Trước khi triển khai AI, doanh nghiệp nhỏ cần ưu tiên kiểm tra yếu tố nào đầu tiên?",
+      "options": [
+        "Mua ngay gói phần mềm AI đắt nhất thị trường",
+        "Xác định rõ bài toán cần giải, kiểm tra chất lượng dữ liệu và người chịu trách nhiệm cuối cùng",
+        "Sa thải toàn bộ nhân sự vận hành thủ công",
+        "Chỉ dùng AI để tạo nội dung mạng xã hội"
+      ],
+      "correctIndex": 1,
+      "explanation": "Doanh nghiệp nhỏ cần bắt đầu từ bài toán thực tế, dữ liệu sạch và giữ con người kiểm soát quyết định cuối cùng.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "What should a small business prioritize before deploying AI?",
+      "options": [
+        "Purchasing the most expensive AI software suite immediately",
+        "Defining the problem clearly, checking data quality, and keeping a human accountable",
+        "Replacing all operational staff right away",
+        "Using AI strictly for social media posts"
+      ],
+      "correctIndex": 1,
+      "explanation": "Small businesses should start with a clear problem, clean relevant data, and human accountability for final decisions.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

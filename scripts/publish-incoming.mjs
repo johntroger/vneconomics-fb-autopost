@@ -1,0 +1,382 @@
+#!/usr/bin/env node
+/**
+ * Pipeline nhập bài từ content/incoming/<slug>/ (Việt–Anh).
+ *
+ *   node scripts/publish-incoming.mjs --check                 Kiểm tra gói "ready" (mặc định)
+ *   node scripts/publish-incoming.mjs --check --include-drafts  Kiểm tra cả bản nháp (để thử mẫu)
+ *   node scripts/publish-incoming.mjs --apply [--emit-import=file.json]
+ *        Ghi: public/posts-content/<slug>(.en).json, public/wp-content/uploads/YYYY/MM/*,
+ *        cập nhật src/data/catalog(.en).json (upsert theo slug) và xuất payload nhập MySQL.
+ *   Tuỳ chọn: --root=<thư mục gốc>  --slug=<chỉ một bài>
+ *
+ * Chỉ bài có meta.status === "ready" được xử lý. "draft"/"archived" luôn bị bỏ qua khi --apply.
+ * Chạy lại nhiều lần cho kết quả giống nhau (upsert theo slug, ghi đè file cùng tên).
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+export const PILLARS = {
+  'kinh-te-so': 1,
+  'blockchain-tai-san-so': 2,
+  'ai-cong-nghe': 3,
+  'digital-marketing': 4,
+  'nghien-cuu-khoa-hoc': 5,
+};
+const STATUSES = ['draft', 'ready', 'archived'];
+const IMG_EXT = /\.(webp|jpe?g|png)$/i;
+const MAX_IMG_BYTES = 600 * 1024;
+const VN_RE = /[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]/i;
+const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const DATE_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})$/;
+
+const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
+const str = (v) => typeof v === 'string' && v.trim() !== '';
+
+function bilingual(errors, obj, label, { max = 0, min = 1 } = {}) {
+  if (!isObj(obj)) return void errors.push(`${label} phải là object {vi, en}`);
+  for (const l of ['vi', 'en']) {
+    const v = obj[l];
+    if (!str(v)) errors.push(`${label}.${l} bắt buộc (chuỗi không rỗng)`);
+    else {
+      if (v.length < min) errors.push(`${label}.${l} quá ngắn (< ${min} ký tự)`);
+      if (max && v.length > max) errors.push(`${label}.${l} quá dài (${v.length} > ${max} ký tự)`);
+    }
+  }
+  if (str(obj.en) && VN_RE.test(obj.en)) errors.push(`${label}.en chứa ký tự tiếng Việt`);
+}
+
+function validateHtml(html, label, errors) {
+  if (/<\s*(script|iframe|style|object|embed)\b/i.test(html)) errors.push(`${label}: cấm thẻ script/iframe/style/object/embed`);
+  if (/\son[a-z]+\s*=/i.test(html)) errors.push(`${label}: cấm thuộc tính sự kiện on*=`);
+  if (/\sstyle\s*=/i.test(html)) errors.push(`${label}: cấm style inline`);
+  if (/javascript:/i.test(html)) errors.push(`${label}: cấm javascript: URL`);
+  if (/<\s*h1\b/i.test(html)) errors.push(`${label}: không dùng <h1> trong thân bài (tiêu đề đã là H1)`);
+  if (!/<p[\s>]/i.test(html)) errors.push(`${label}: thiếu đoạn <p>`);
+  for (const m of html.matchAll(/<img\b[^>]*>/gi)) {
+    if (!/\salt\s*=\s*"[^"]+"/i.test(m[0])) errors.push(`${label}: <img> thiếu alt`);
+    const src = /\ssrc\s*=\s*"([^"]*)"/i.exec(m[0])?.[1] ?? '';
+    if (!/^images\/[^/]+$/.test(src)) errors.push(`${label}: <img src="${src}"> phải dạng images/<tên-file>`);
+  }
+  for (const m of html.matchAll(/<a\b[^>]*\shref\s*=\s*"([^"]*)"/gi)) {
+    if (!/^(https:\/\/|\/|#|mailto:)/i.test(m[1])) errors.push(`${label}: liên kết không hợp lệ "${m[1]}" (dùng https://)`);
+  }
+}
+
+function imageRefs(html) {
+  return [...html.matchAll(/<img\b[^>]*\ssrc\s*=\s*"images\/([^"/]+)"/gi)].map((m) => m[1]);
+}
+
+function ym(publishedAt) {
+  return publishedAt.slice(0, 7).replace('-', '/');
+}
+
+function dbDate(publishedAt) {
+  return publishedAt.slice(0, 19).replace('T', ' ');
+}
+
+/** Đọc & kiểm tra một gói. Trả {errors, warnings, pkg}. */
+export function loadPackage(dir, folderName) {
+  const errors = [];
+  const warnings = [];
+  const read = (f) => {
+    const p = path.join(dir, f);
+    return fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : null;
+  };
+  const rawMeta = read('meta.json');
+  if (rawMeta === null) return { errors: ['thiếu meta.json'], warnings, pkg: null };
+  let meta;
+  try {
+    meta = JSON.parse(rawMeta);
+  } catch (e) {
+    return { errors: [`meta.json không phải JSON hợp lệ: ${e.message}`], warnings, pkg: null };
+  }
+
+  if (meta.schema_version !== 1) errors.push('schema_version phải là 1');
+  if (!STATUSES.includes(meta.status)) errors.push(`status phải thuộc ${STATUSES.join('|')}`);
+  if (!str(meta.slug) || !SLUG_RE.test(meta.slug)) errors.push('slug phải là chữ thường, số, gạch ngang');
+  else if (meta.slug !== folderName) errors.push(`slug "${meta.slug}" phải trùng tên thư mục "${folderName}"`);
+  if (!(meta.pillar_slug in PILLARS)) errors.push(`pillar_slug phải thuộc: ${Object.keys(PILLARS).join(', ')}`);
+  if (!str(meta.published_at) || !DATE_RE.test(meta.published_at)) errors.push('published_at phải dạng ISO 8601 có múi giờ, vd 2026-11-28T08:00:00+07:00');
+  if (!Number.isInteger(meta.reading_minutes) || meta.reading_minutes < 1 || meta.reading_minutes > 60) errors.push('reading_minutes phải là số nguyên 1–60');
+  if (meta.allow_overwrite_legacy !== undefined && typeof meta.allow_overwrite_legacy !== 'boolean') errors.push('allow_overwrite_legacy phải là boolean');
+
+  bilingual(errors, meta.title, 'title', { max: 110, min: 10 });
+  bilingual(errors, meta.excerpt, 'excerpt', { max: 320, min: 40 });
+  bilingual(errors, meta.tldr, 'tldr', { max: 500, min: 40 });
+  if (!isObj(meta.seo)) errors.push('seo phải là object {title:{vi,en}, description:{vi,en}}');
+  else {
+    bilingual(errors, meta.seo.title, 'seo.title', { max: 70, min: 10 });
+    bilingual(errors, meta.seo.description, 'seo.description', { max: 170, min: 50 });
+  }
+
+  // Ảnh
+  const slug = str(meta.slug) ? meta.slug : folderName;
+  const nameRe = new RegExp(`^${slug.replace(/[-]/g, '\\-')}-[a-z0-9][a-z0-9-]*\\.(webp|jpe?g|png)$`);
+  const imgs = [];
+  if (!isObj(meta.featured_image)) errors.push('featured_image phải là object {file, alt:{vi,en}, caption:{vi,en}}');
+  else imgs.push({ ...meta.featured_image, _label: 'featured_image', featured: true });
+  if (meta.images !== undefined && !Array.isArray(meta.images)) errors.push('images phải là mảng');
+  (meta.images || []).forEach((im, i) => imgs.push({ ...im, _label: `images[${i}]` }));
+  const seen = new Set();
+  for (const im of imgs) {
+    const l = im._label;
+    if (!str(im.file)) {
+      errors.push(`${l}.file bắt buộc`);
+      continue;
+    }
+    if (seen.has(im.file)) errors.push(`${l}.file trùng "${im.file}"`);
+    seen.add(im.file);
+    if (!nameRe.test(im.file)) errors.push(`${l}.file "${im.file}" phải bắt đầu bằng "${slug}-" và đuôi webp/jpg/png, chữ thường`);
+    const fp = path.join(dir, 'images', im.file);
+    if (!fs.existsSync(fp)) errors.push(`${l}: không thấy images/${im.file}`);
+    else if (fs.statSync(fp).size > MAX_IMG_BYTES) errors.push(`${l}: images/${im.file} > ${MAX_IMG_BYTES / 1024} KB`);
+    bilingual(errors, im.alt, `${l}.alt`, { max: 200, min: 8 });
+    bilingual(errors, im.caption, `${l}.caption`, { max: 240, min: 5 });
+  }
+  const imagesDir = path.join(dir, 'images');
+  if (fs.existsSync(imagesDir)) {
+    for (const f of fs.readdirSync(imagesDir)) {
+      if (IMG_EXT.test(f) && !seen.has(f)) warnings.push(`images/${f} không khai báo trong meta (sẽ bị bỏ qua)`);
+    }
+  }
+
+  // FAQ & citations
+  const fq = meta.faq;
+  if (fq !== undefined) {
+    if (!isObj(fq)) errors.push('faq phải là {vi:[{q,a}], en:[{q,a}]}');
+    else {
+      for (const l of ['vi', 'en']) {
+        if (!Array.isArray(fq[l])) errors.push(`faq.${l} phải là mảng`);
+        else fq[l].forEach((it, i) => {
+          if (!str(it?.q) || !str(it?.a)) errors.push(`faq.${l}[${i}] cần q và a`);
+          else if (l === 'en' && VN_RE.test(it.q + it.a)) errors.push(`faq.en[${i}] chứa ký tự tiếng Việt`);
+        });
+      }
+      if (Array.isArray(fq.vi) && Array.isArray(fq.en) && fq.vi.length !== fq.en.length) errors.push('faq.vi và faq.en phải cùng số câu');
+    }
+  }
+  const ci = meta.citations;
+  if (!isObj(ci)) errors.push('citations phải là {vi:[...], en:[...]} (ít nhất 1 nguồn mỗi ngôn ngữ)');
+  else {
+    for (const l of ['vi', 'en']) {
+      if (!Array.isArray(ci[l]) || ci[l].length < 1) errors.push(`citations.${l} cần ≥ 1 nguồn`);
+      else ci[l].forEach((c, i) => {
+        const lb = `citations.${l}[${i}]`;
+        if (!str(c?.title)) errors.push(`${lb}.title bắt buộc`);
+        if (!str(c?.publisher)) errors.push(`${lb}.publisher bắt buộc`);
+        if (!str(c?.url) || !/^https:\/\/\S+$/.test(c.url)) errors.push(`${lb}.url phải là https://...`);
+        if (!str(c?.accessed_at) || !/^\d{4}-\d{2}-\d{2}$/.test(c.accessed_at)) errors.push(`${lb}.accessed_at phải YYYY-MM-DD`);
+        if (c?.published_at !== undefined && !/^\d{4}(-\d{2}(-\d{2})?)?$/.test(c.published_at)) errors.push(`${lb}.published_at phải YYYY[-MM[-DD]]`);
+        if (l === 'en' && VN_RE.test(`${c?.title ?? ''}${c?.publisher ?? ''}`)) warnings.push(`${lb} chứa ký tự tiếng Việt (nguồn gốc tiếng Việt thì thêm dịch tên)`);
+      });
+    }
+    if (Array.isArray(ci.vi) && Array.isArray(ci.en) && ci.vi.length !== ci.en.length) errors.push('citations.vi và citations.en phải cùng số nguồn (cùng thứ tự)');
+  }
+
+  // Quiz (tuỳ chọn trong meta.json, khuyến khích có để dùng cho Read-to-Earn & Arena)
+  const qz = meta.quiz;
+  if (qz !== undefined) {
+    if (!isObj(qz)) errors.push('quiz phải là object {vi:{...}, en:{...}}');
+    else {
+      for (const l of ['vi', 'en']) {
+        const ql = qz[l];
+        const lb = `quiz.${l}`;
+        if (!isObj(ql)) {
+          errors.push(`${lb} phải là object`);
+          continue;
+        }
+        if (!str(ql.prompt)) errors.push(`${lb}.prompt bắt buộc`);
+        if (!Array.isArray(ql.options) || ql.options.length !== 4 || ql.options.some((o) => !str(o))) {
+          errors.push(`${lb}.options phải là mảng đúng 4 đáp án không rỗng`);
+        }
+        if (!Number.isInteger(ql.correctIndex) || ql.correctIndex < 0 || ql.correctIndex > 3) {
+          errors.push(`${lb}.correctIndex phải là số nguyên 0–3`);
+        }
+        if (!str(ql.explanation)) errors.push(`${lb}.explanation bắt buộc`);
+        if (l === 'en') {
+          const allEnText = `${ql.prompt ?? ''} ${(ql.options || []).join(' ')} ${ql.explanation ?? ''}`;
+          if (VN_RE.test(allEnText)) errors.push('quiz.en chứa ký tự tiếng Việt');
+        }
+      }
+    }
+  }
+
+  // Thân bài
+  const bodyVi = read('body.vi.html');
+  const bodyEn = read('body.en.html');
+  if (bodyVi === null) errors.push('thiếu body.vi.html');
+  if (bodyEn === null) errors.push('thiếu body.en.html');
+  for (const [l, b] of [['vi', bodyVi], ['en', bodyEn]]) {
+    if (b === null) continue;
+    validateHtml(b, `body.${l}.html`, errors);
+    if (b.replace(/<[^>]+>/g, ' ').trim().split(/\s+/).length < 150) warnings.push(`body.${l}.html dưới 150 từ`);
+    for (const f of imageRefs(b)) if (!seen.has(f)) errors.push(`body.${l}.html tham chiếu images/${f} chưa khai báo trong meta`);
+  }
+  if (bodyEn !== null && VN_RE.test(bodyEn)) errors.push('body.en.html chứa ký tự tiếng Việt');
+  if (bodyVi && bodyEn && imageRefs(bodyVi).sort().join() !== imageRefs(bodyEn).sort().join()) warnings.push('body.vi và body.en dùng bộ ảnh khác nhau');
+
+  return { errors, warnings, pkg: errors.length ? null : { meta, bodyVi, bodyEn, dir } };
+}
+
+function rewriteImages(html, prefix) {
+  return html.replace(/(<img\b[^>]*\ssrc\s*=\s*")images\/([^"/]+)(")/gi, `$1${prefix}/$2$3`);
+}
+
+export function main(argv) {
+  const arg = (k) => argv.find((a) => a.startsWith(`--${k}=`))?.split('=').slice(1).join('=');
+  const flag = (k) => argv.includes(`--${k}`);
+  const ROOT = path.resolve(arg('root') || path.join(path.dirname(fileURLToPath(import.meta.url)), '..'));
+  const apply = flag('apply');
+  const includeDrafts = flag('include-drafts');
+  const only = arg('slug');
+  const incoming = path.join(ROOT, 'content', 'incoming');
+  const log = (...a) => console.log(...a);
+  let failed = 0;
+
+  if (!fs.existsSync(incoming)) {
+    log('Không có content/incoming — bỏ qua.');
+    return 0;
+  }
+  const folders = fs.readdirSync(incoming, { withFileTypes: true })
+    .filter((d) => d.isDirectory() && !d.name.startsWith('_') && (!only || d.name === only))
+    .map((d) => d.name);
+
+  const catPath = path.join(ROOT, 'src', 'data', 'catalog.json');
+  const catEnPath = path.join(ROOT, 'src', 'data', 'catalog.en.json');
+  const cat = fs.existsSync(catPath) ? JSON.parse(fs.readFileSync(catPath, 'utf8')) : { posts: [] };
+  const catEn = fs.existsSync(catEnPath) ? JSON.parse(fs.readFileSync(catEnPath, 'utf8')) : { posts: [] };
+
+  const ready = [];
+  const slugs = new Set();
+  for (const f of folders) {
+    const dir = path.join(incoming, f);
+    const { errors, warnings, pkg } = loadPackage(dir, f);
+    const status = (() => { try { return JSON.parse(fs.readFileSync(path.join(dir, 'meta.json'), 'utf8')).status; } catch { return '?'; } })();
+    const relevant = status === 'ready' || (includeDrafts && status === 'draft');
+    if (!relevant) {
+      log(`- ${f}: bỏ qua (status=${status})`);
+      continue;
+    }
+    if (slugs.has(f)) errors.push('slug trùng');
+    slugs.add(f);
+    const existing = cat.posts.find((p) => p.slug === f);
+    if (pkg && existing && existing.source !== 'incoming' && !pkg.meta.allow_overwrite_legacy) {
+      errors.push('slug trùng bài cũ trong catalog; đặt allow_overwrite_legacy:true nếu thực sự muốn ghi đè');
+    }
+    warnings.forEach((w) => log(`  ⚠ ${f}: ${w}`));
+    if (errors.length) {
+      failed++;
+      log(`✗ ${f}`);
+      errors.forEach((e) => log(`    - ${e}`));
+    } else {
+      log(`✓ ${f} (${status})`);
+      if (status === 'ready') ready.push(pkg);
+    }
+  }
+
+  if (failed) {
+    log(`\n${failed} gói lỗi — dừng.`);
+    return 1;
+  }
+  if (!apply) {
+    log(`\nKiểm tra xong: ${ready.length} bài ready hợp lệ. (Dùng --apply để xuất bản vào bản build.)`);
+    return 0;
+  }
+
+  const importPosts = [];
+  const pc = path.join(ROOT, 'public', 'posts-content');
+  fs.mkdirSync(pc, { recursive: true });
+  for (const { meta, bodyVi, bodyEn, dir } of ready) {
+    const prefix = `/wp-content/uploads/${ym(meta.published_at)}`;
+    const upDir = path.join(ROOT, 'public', prefix);
+    fs.mkdirSync(upDir, { recursive: true });
+    const all = [meta.featured_image, ...(meta.images || [])];
+    for (const im of all) fs.copyFileSync(path.join(dir, 'images', im.file), path.join(upDir, im.file));
+
+    const htmlVi = rewriteImages(bodyVi, prefix);
+    const htmlEn = rewriteImages(bodyEn, prefix);
+    const feat = `${prefix}/${meta.featured_image.file}`;
+    fs.writeFileSync(path.join(pc, `${meta.slug}.json`), JSON.stringify({ slug: meta.slug, content_html: htmlVi, faq_json: meta.faq?.vi ?? null, citations_json: meta.citations.vi, quiz_json: meta.quiz ?? null }));
+    fs.writeFileSync(path.join(pc, `${meta.slug}.en.json`), JSON.stringify({ slug: meta.slug, content_html: htmlEn, faq_json: meta.faq?.en ?? null, citations_json: meta.citations.en, quiz_json: meta.quiz ?? null }));
+
+    // Đồng bộ câu hỏi vào public/data/article-quizzes.json nếu bài có quiz
+    if (meta.quiz) {
+      const quizBankPath = path.join(ROOT, 'public', 'data', 'article-quizzes.json');
+      fs.mkdirSync(path.dirname(quizBankPath), { recursive: true });
+      const bank = fs.existsSync(quizBankPath) ? JSON.parse(fs.readFileSync(quizBankPath, 'utf8')) : { version: 1, items: [] };
+      const items = Array.isArray(bank.items) ? bank.items : [];
+      const idx = items.findIndex((it) => it.slug === meta.slug);
+      const quizItem = {
+        slug: meta.slug,
+        pillar_slug: meta.pillar_slug,
+        title: meta.title,
+        quiz: meta.quiz,
+      };
+      if (idx >= 0) items[idx] = quizItem;
+      else items.unshift(quizItem);
+      fs.writeFileSync(quizBankPath, JSON.stringify({ version: 1, updatedAt: new Date().toISOString(), items }, null, 2));
+    }
+
+    // wp_id giả ổn định (>= 9_000_000) cho khoá React/catalog
+    let h = 0;
+    for (const c of meta.slug) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+    const base = {
+      wp_id: 9_000_000 + (h % 900_000),
+      post_type: 'post',
+      slug: meta.slug,
+      pillar_slug: meta.pillar_slug,
+      pillar_id: PILLARS[meta.pillar_slug],
+      featured_image: feat,
+      reading_minutes: meta.reading_minutes,
+      published_at: dbDate(meta.published_at),
+      tag_ids: [],
+      legacy_categories: [],
+      source: 'incoming',
+    };
+    const entryVi = { ...base, title: meta.title.vi, tldr_summary: meta.tldr.vi, excerpt: meta.excerpt.vi, author_name: 'Ban Biên Tập VNEconomics', seo_title: meta.seo.title.vi, seo_desc: meta.seo.description.vi };
+    const entryEn = { ...base, title: meta.title.en, tldr_summary: meta.tldr.en, excerpt: meta.excerpt.en, author_name: 'VNEconomics Editorial', seo_title: meta.seo.title.en, seo_desc: meta.seo.description.en };
+    for (const [c, e] of [[cat, entryVi], [catEn, entryEn]]) {
+      const i = c.posts.findIndex((p) => p.slug === meta.slug);
+      if (i >= 0) c.posts[i] = { ...c.posts[i], ...e, wp_id: c.posts[i].wp_id ?? e.wp_id };
+      else c.posts.unshift(e);
+    }
+    importPosts.push({
+      slug: meta.slug,
+      title: meta.title.vi,
+      tldr_summary: meta.tldr.vi,
+      excerpt: meta.excerpt.vi,
+      content_html: htmlVi,
+      pillar_slug: meta.pillar_slug,
+      featured_image: feat,
+      seo_title: meta.seo.title.vi,
+      seo_desc: meta.seo.description.vi,
+      reading_minutes: meta.reading_minutes,
+      published_at: dbDate(meta.published_at),
+      faq_json: meta.faq?.vi ?? null,
+      citations_json: meta.citations.vi,
+      quiz_json: meta.quiz ?? null,
+    });
+    log(`→ đã áp dụng ${meta.slug}`);
+  }
+
+  const dump = (p, o, ref) => {
+    const raw = fs.readFileSync(p, 'utf8');
+    fs.writeFileSync(p, JSON.stringify(o, null, /^\{\s*\n/.test(raw) ? 2 : 0));
+  };
+  if (ready.length) {
+    dump(catPath, cat);
+    dump(catEnPath, catEn);
+  }
+  const emit = arg('emit-import');
+  if (emit) {
+    fs.mkdirSync(path.dirname(path.resolve(emit)), { recursive: true });
+    fs.writeFileSync(emit, JSON.stringify({ posts: importPosts }));
+  }
+  log(`\nXuất bản ${ready.length} bài vào bản build.`);
+  return 0;
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
+  process.exit(main(process.argv.slice(2)));
+}

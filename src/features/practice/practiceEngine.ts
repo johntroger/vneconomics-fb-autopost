@@ -1,10 +1,14 @@
 import type { SupportedLanguage } from '../../core/i18n/i18nService.ts';
+import type { PillarSlug } from '../../core/types/index.ts';
 import type { GlossaryDomain } from '../glossary/glossaryEnrichment.ts';
 
 const KEY_SRS = 'vne_srs_progress_v1';
 const KEY_MISTAKES = 'vne_mistake_vault_v1';
 const KEY_HISTORY = 'vne_practice_history_v1';
 const KEY_QUESTS = 'vne_daily_quests_v1';
+
+export type PracticeDomain = PillarSlug;
+export type PracticeSourceType = 'glossary' | 'article';
 
 export type DiagnosticTag =
   | 'nham-lan-khai-niem'
@@ -14,7 +18,7 @@ export type DiagnosticTag =
 
 export interface PracticeQuestion {
   id: string;
-  domain: GlossaryDomain;
+  domain: GlossaryDomain | PracticeDomain;
   domainLabel: string;
   prompt: string;
   options: string[];
@@ -22,6 +26,26 @@ export interface PracticeQuestion {
   explanation: string;
   diagnosticTag: DiagnosticTag;
   relatedSlug?: string;
+  sourceType?: PracticeSourceType;
+  articleSlug?: string;
+  articleTitle?: string;
+}
+
+export function normalizePracticeDomain(domain: GlossaryDomain | PracticeDomain): PracticeDomain {
+  if (domain === 'blockchain') return 'blockchain-tai-san-so';
+  if (domain === 'ai') return 'ai-cong-nghe';
+  return domain;
+}
+
+export function getPracticeDomainLabel(domain: PracticeDomain, lang: SupportedLanguage): string {
+  const labels: Record<PracticeDomain, { vi: string; en: string }> = {
+    'kinh-te-so': { vi: 'Kinh tế số', en: 'Digital Economy' },
+    'blockchain-tai-san-so': { vi: 'Blockchain & Tài sản số', en: 'Blockchain & Web3' },
+    'ai-cong-nghe': { vi: 'AI & Công nghệ', en: 'AI & Tech' },
+    'digital-marketing': { vi: 'Digital Marketing', en: 'Digital Marketing' },
+    'nghien-cuu-khoa-hoc': { vi: 'Nghiên cứu Khoa học', en: 'Academic Research' },
+  };
+  return labels[domain]?.[lang === 'en' ? 'en' : 'vi'] || domain;
 }
 
 export interface SrsRecord {
@@ -44,7 +68,7 @@ export interface MistakeEntry {
 
 export interface PracticeSessionLog {
   id: string;
-  domain: 'all' | GlossaryDomain;
+  domain: 'all' | GlossaryDomain | PracticeDomain;
   score: number;
   total: number;
   pointsEarned: number;
@@ -441,11 +465,148 @@ const PRACTICE_QUESTIONS_EN: Record<string, Partial<PracticeQuestion>> = {
 };
 
 export function getLocalizedPracticeQuestions(lang: SupportedLanguage): PracticeQuestion[] {
-  if (lang === 'vi') return PRACTICE_QUESTIONS;
+  if (lang === 'vi') return PRACTICE_QUESTIONS.map((q) => ({ ...q, sourceType: 'glossary' as const }));
   return PRACTICE_QUESTIONS.map((q) => ({
     ...q,
     ...(PRACTICE_QUESTIONS_EN[q.id] || {}),
+    sourceType: 'glossary' as const,
   }));
+}
+
+interface RawArticleQuizLocale {
+  prompt: string;
+  options: string[];
+  correctIndex: number;
+  explanation: string;
+  diagnosticTag?: DiagnosticTag;
+}
+
+interface RawArticleQuizItem {
+  slug: string;
+  pillar_slug: PracticeDomain;
+  title: { vi?: string; en?: string } | string;
+  quiz?: {
+    vi?: RawArticleQuizLocale;
+    en?: RawArticleQuizLocale;
+  };
+}
+
+const VALID_DIAGNOSTIC_TAGS: DiagnosticTag[] = [
+  'nham-lan-khai-niem',
+  'bay-ky-thuat',
+  'ngu-canh-vi-mo',
+  'ao-giac-ai',
+];
+
+export function mapArticleQuizItemsToQuestions(
+  items: RawArticleQuizItem[],
+  lang: SupportedLanguage,
+): PracticeQuestion[] {
+  const out: PracticeQuestion[] = [];
+  for (const item of items) {
+    if (!item?.slug || !item?.quiz) continue;
+    const localized = lang === 'en' ? item.quiz.en : item.quiz.vi || item.quiz.en;
+    if (
+      !localized ||
+      !localized.prompt ||
+      !Array.isArray(localized.options) ||
+      localized.options.length !== 4 ||
+      typeof localized.correctIndex !== 'number'
+    ) {
+      continue;
+    }
+    const domain = item.pillar_slug || 'kinh-te-so';
+    const rawTag = localized.diagnosticTag;
+    const diagnosticTag: DiagnosticTag =
+      rawTag && VALID_DIAGNOSTIC_TAGS.includes(rawTag) ? rawTag : 'nham-lan-khai-niem';
+    const title =
+      typeof item.title === 'string'
+        ? item.title
+        : (lang === 'en' ? item.title?.en : item.title?.vi) || item.title?.vi || item.slug;
+
+    out.push({
+      id: `art_${item.slug}`,
+      domain,
+      domainLabel: getPracticeDomainLabel(domain, lang),
+      prompt: localized.prompt,
+      options: localized.options,
+      correctIndex: localized.correctIndex,
+      explanation: localized.explanation,
+      diagnosticTag,
+      sourceType: 'article',
+      articleSlug: item.slug,
+      articleTitle: title,
+    });
+  }
+  return out;
+}
+
+let cachedArticleQuizItems: RawArticleQuizItem[] | null = null;
+
+export async function fetchArticlePracticeQuestions(lang: SupportedLanguage): Promise<PracticeQuestion[]> {
+  if (!cachedArticleQuizItems) {
+    try {
+      const res = await fetch('/data/article-quizzes.json');
+      if (res.ok) {
+        const json = (await res.json()) as { items?: RawArticleQuizItem[] };
+        cachedArticleQuizItems = Array.isArray(json.items) ? json.items : [];
+      } else {
+        cachedArticleQuizItems = [];
+      }
+    } catch {
+      cachedArticleQuizItems = [];
+    }
+  }
+  return mapArticleQuizItemsToQuestions(cachedArticleQuizItems, lang);
+}
+
+export function buildBalancedQuizSession(
+  bank: PracticeQuestion[],
+  domainFilter: 'all' | PracticeDomain,
+  sourceFilter: 'all' | PracticeSourceType = 'all',
+  shuffleSeed = 0,
+  limit = 10,
+): PracticeQuestion[] {
+  const filtered = bank.filter((q) => {
+    const matchDomain = domainFilter === 'all' || normalizePracticeDomain(q.domain) === domainFilter;
+    const matchSource = sourceFilter === 'all' || (q.sourceType || 'glossary') === sourceFilter;
+    return matchDomain && matchSource;
+  });
+
+  const seededCopy = [...filtered];
+  for (let i = seededCopy.length - 1; i > 0; i--) {
+    const j = (i * 7 + (shuffleSeed + 1) * 13) % (i + 1);
+    [seededCopy[i], seededCopy[j]] = [seededCopy[j], seededCopy[i]];
+  }
+
+  if (domainFilter !== 'all' || seededCopy.length <= limit) {
+    return seededCopy.slice(0, limit);
+  }
+
+  // Round-robin across pillars so 'all' isn't dominated by a single category
+  const buckets = new Map<PracticeDomain, PracticeQuestion[]>();
+  for (const q of seededCopy) {
+    const dom = normalizePracticeDomain(q.domain);
+    const list = buckets.get(dom) || [];
+    list.push(q);
+    buckets.set(dom, list);
+  }
+
+  const balanced: PracticeQuestion[] = [];
+  const keys = Array.from(buckets.keys());
+  let idx = 0;
+  while (balanced.length < limit && keys.length > 0) {
+    const key = keys[idx % keys.length];
+    const bucket = buckets.get(key);
+    if (bucket && bucket.length > 0) {
+      const nextQ = bucket.shift();
+      if (nextQ) balanced.push(nextQ);
+      idx++;
+    } else {
+      keys.splice(idx % keys.length, 1);
+    }
+  }
+  return balanced;
 }
 
 export const DIAGNOSTIC_TAG_LABELS: Record<DiagnosticTag, string> = {
@@ -598,7 +759,7 @@ export function getPracticeHistory(): PracticeSessionLog[] {
 }
 
 export function savePracticeSession(
-  domain: 'all' | GlossaryDomain,
+  domain: 'all' | GlossaryDomain | PracticeDomain,
   score: number,
   total: number,
   pointsEarned: number,

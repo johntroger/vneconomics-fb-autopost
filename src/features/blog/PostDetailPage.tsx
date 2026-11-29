@@ -1,13 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, BookOpen, Check, Coins, Copy, Globe, Sparkles } from 'lucide-react';
+import { ArrowLeft, BookOpen, Check, CheckCircle2, Clock, Coins, Copy, Globe, HelpCircle, Sparkles, XCircle } from 'lucide-react';
 import { getLocalizedPillar, resolvePillarBySlug } from '../../core/config/pillars.ts';
 import { getPostBySlug, getPosts, resolveMediaUrl } from '../../core/data/catalogService.ts';
 import { useTranslation } from '../../core/i18n/index.ts';
 import { useSEO } from '../../core/seo/useSEO.ts';
 import { sanitizeHtmlContent } from '../../core/utils/sanitize.ts';
 import { callUserAI } from '../ai/userAIService.ts';
-import { claimArticleReadReward } from '../game/vneGameService.ts';
+import { claimArticleReadReward, hasClaimedArticleRead } from '../game/vneGameService.ts';
 import { PublicProfilePage } from '../account/PublicProfilePage.tsx';
 import {
   getCurrentUserOriginalHandle,
@@ -15,6 +15,58 @@ import {
   hasPublicProfile,
   normalizeHandle,
 } from '../account/publicProfileService.ts';
+
+interface ArticleQuizLocale {
+  prompt: string;
+  options: string[];
+  correctIndex: number;
+  explanation: string;
+  diagnosticTag?: string;
+}
+
+interface ArticleQuizBundle {
+  vi?: ArticleQuizLocale;
+  en?: ArticleQuizLocale;
+}
+
+interface ArticleQuizBankFile {
+  items?: Array<{ slug: string; quiz?: ArticleQuizBundle }>;
+}
+
+let cachedQuizBankPromise: Promise<Map<string, ArticleQuizBundle>> | null = null;
+
+function loadArticleQuizBank(): Promise<Map<string, ArticleQuizBundle>> {
+  if (!cachedQuizBankPromise) {
+    cachedQuizBankPromise = fetch('/data/article-quizzes.json')
+      .then((res) => (res.ok ? res.json() : { items: [] }))
+      .then((data: ArticleQuizBankFile) => {
+        const map = new Map<string, ArticleQuizBundle>();
+        for (const item of data.items || []) {
+          if (item?.slug && item?.quiz) {
+            map.set(item.slug, item.quiz);
+          }
+        }
+        return map;
+      })
+      .catch(() => new Map<string, ArticleQuizBundle>());
+  }
+  return cachedQuizBankPromise;
+}
+
+function parseQuizPayload(raw: unknown): ArticleQuizBundle | null {
+  if (!raw) return null;
+  if (typeof raw === 'string') {
+    try {
+      return JSON.parse(raw) as ArticleQuizBundle;
+    } catch {
+      return null;
+    }
+  }
+  if (typeof raw === 'object') {
+    return raw as ArticleQuizBundle;
+  }
+  return null;
+}
 
 const VN_CHAR_RE =
   /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđÀÁẠẢÃÂẦẤẬẨẪĂẰẮẶẲẴÈÉẸẺẼÊỀẾỆỂỄÌÍỊỈĨÒÓỌỎÕÔỒỐỘỔỖƠỜỚỢỞỠÙÚỤỦŨƯỪỨỰỬỮỲÝỴỶỸĐ]/;
@@ -54,6 +106,11 @@ export const PostDetailPage: React.FC = () => {
   const [rewardMsg, setRewardMsg] = useState('');
   const [copiedCite, setCopiedCite] = useState(false);
 
+  const [articleQuiz, setArticleQuiz] = useState<ArticleQuizBundle | null>(null);
+  const [quizSelected, setQuizSelected] = useState<number | null>(null);
+  const [quizCooldownSec, setQuizCooldownSec] = useState(0);
+  const [quizClaimed, setQuizClaimed] = useState(() => hasClaimedArticleRead(slug));
+
   useSEO({
     title: post?.seo_title || `${slug} | VNEconomics`,
     description:
@@ -85,12 +142,42 @@ export const PostDetailPage: React.FC = () => {
   }, []);
 
   useEffect(() => {
+    setQuizSelected(null);
+    setQuizCooldownSec(0);
+    setQuizClaimed(hasClaimedArticleRead(slug));
+  }, [slug]);
+
+  useEffect(() => {
+    if (quizCooldownSec <= 0) return;
+    const timer = setTimeout(() => {
+      setQuizCooldownSec((s) => {
+        if (s <= 1) {
+          setQuizSelected(null);
+          return 0;
+        }
+        return s - 1;
+      });
+    }, 1000);
+    return () => clearTimeout(timer);
+  }, [quizCooldownSec]);
+
+  useEffect(() => {
     let cancelled = false;
     setLoadingBody(true);
     setAiResult('');
     setAiError('');
     setRewardMsg('');
     setHasFullEnglishBody(false);
+    setArticleQuiz(null);
+
+    async function loadQuizFallback() {
+      const bank = await loadArticleQuizBank();
+      const found = bank.get(slug) || null;
+      if (!cancelled && found) {
+        setArticleQuiz((prev) => prev || found);
+      }
+    }
+    void loadQuizFallback();
 
     async function loadContent() {
       // 1. Check cached browser-translated English edition when in EN mode
@@ -109,12 +196,35 @@ export const PostDetailPage: React.FC = () => {
         }
       }
 
+      // 1b. Static English edition shipped by content/incoming pipeline (/posts-content/<slug>.en.json)
+      if (isEn) {
+        try {
+          const enRes = await fetch(`/posts-content/${encodeURIComponent(slug)}.en.json`);
+          if (enRes.ok) {
+            const enJson = await enRes.json();
+            const parsedQuiz = parseQuizPayload(enJson?.quiz_json);
+            if (parsedQuiz && !cancelled) setArticleQuiz(parsedQuiz);
+            if (enJson?.content_html && !VN_CHAR_RE.test(enJson.content_html)) {
+              if (!cancelled) {
+                setBodyHtml(sanitizeHtmlContent(enJson.content_html));
+                setHasFullEnglishBody(true);
+              }
+              return;
+            }
+          }
+        } catch {
+          // Fall through to API / summary
+        }
+      }
+
       // 2. Try backend PHP REST API
       let fetchedHtml = '';
       try {
         const res = await fetch(`/api/posts.php?slug=${encodeURIComponent(slug)}`);
         if (res.ok) {
           const json = await res.json();
+          const apiQuiz = parseQuizPayload(json?.data?.quiz_json);
+          if (apiQuiz && !cancelled) setArticleQuiz(apiQuiz);
           if (isEn && json?.data?.content_html_en && !VN_CHAR_RE.test(json.data.content_html_en)) {
             if (!cancelled) {
               setBodyHtml(sanitizeHtmlContent(json.data.content_html_en));
@@ -154,6 +264,8 @@ export const PostDetailPage: React.FC = () => {
           const staticRes = await fetch(`/posts-content/${encodeURIComponent(slug)}.json`);
           if (staticRes.ok) {
             const staticJson = await staticRes.json();
+            const staticQuiz = parseQuizPayload(staticJson?.quiz_json);
+            if (staticQuiz && !cancelled) setArticleQuiz(staticQuiz);
             if (staticJson?.content_html) {
               fetchedHtml = staticJson.content_html;
             }
@@ -282,6 +394,29 @@ export const PostDetailPage: React.FC = () => {
   const apaCitation = `${post.author_name} (${post.published_at.slice(0, 4)}). ${post.title}. VNEconomics. https://vneconomics.com/${post.slug}/`;
   const related = getPosts(post.pillar_slug, lang).filter((p) => p.slug !== post.slug).slice(0, 3);
   const coverUrl = resolveMediaUrl(post.featured_image);
+  const activeQuiz: ArticleQuizLocale | undefined = isEn
+    ? articleQuiz?.en
+    : articleQuiz?.vi || articleQuiz?.en;
+
+  const handleSelectQuizOption = (idx: number) => {
+    if (!activeQuiz || quizSelected !== null || quizCooldownSec > 0) return;
+    setQuizSelected(idx);
+    if (idx === activeQuiz.correctIndex) {
+      if (!quizClaimed) {
+        const res = claimArticleReadReward(post.slug, post.title);
+        setQuizClaimed(true);
+        setRewardMsg(
+          isEn
+            ? res.ok
+              ? '+10 VNE Points credited to your learning balance!'
+              : 'You have already claimed points for this article.'
+            : res.message,
+        );
+      }
+    } else {
+      setQuizCooldownSec(10);
+    }
+  };
 
   return (
     <>
@@ -373,6 +508,93 @@ export const PostDetailPage: React.FC = () => {
                   </div>
                 </div>
               )}
+
+              {/* Reading Comprehension 4-Option Quiz (+10 VNE Points) */}
+              {activeQuiz && (
+                <section
+                  id="article-read-quiz"
+                  className="mt-8 rounded-2xl border-2 border-[#146EBE]/30 bg-sky-50/60 dark:bg-sky-950/20 p-5 sm:p-6 space-y-4"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#146EBE] text-white text-[11px] font-bold uppercase tracking-wider">
+                      <HelpCircle className="w-3.5 h-3.5" />
+                      {isEn ? 'Reading Check (+10 VNE)' : 'Kiểm tra đọc hiểu (+10 VNE)'}
+                    </span>
+                    {quizClaimed && (
+                      <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                        <CheckCircle2 className="w-4 h-4" />
+                        {isEn ? 'Completed (+10 VNE earned)' : 'Đã xác nhận đọc xong (+10 VNE)'}
+                      </span>
+                    )}
+                  </div>
+
+                  <h2 className="font-serif text-lg sm:text-xl font-bold text-ink-950 dark:text-paper-50 leading-snug">
+                    {activeQuiz.prompt}
+                  </h2>
+
+                  <div className="space-y-2.5">
+                    {activeQuiz.options.map((opt, idx) => {
+                      const isAnswered = quizSelected !== null;
+                      const isCorrect = idx === activeQuiz.correctIndex;
+                      const isChosen = idx === quizSelected;
+                      let cls =
+                        'border-paper-300 dark:border-ink-700 bg-white dark:bg-ink-900 hover:border-[#146EBE]';
+                      if (isAnswered) {
+                        if (isCorrect && (isChosen || quizClaimed)) {
+                          cls =
+                            'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200';
+                        } else if (isChosen && !isCorrect) {
+                          cls = 'border-rose-500 bg-rose-50 dark:bg-rose-950/40 text-rose-900 dark:text-rose-200';
+                        }
+                      }
+                      return (
+                        <button
+                          key={opt}
+                          type="button"
+                          disabled={isAnswered || quizCooldownSec > 0}
+                          onClick={() => handleSelectQuizOption(idx)}
+                          className={`w-full text-left p-3.5 rounded-xl border text-xs sm:text-sm font-medium transition-colors flex items-start gap-3 ${cls}`}
+                        >
+                          <span className="w-6 h-6 rounded-full border border-current flex items-center justify-center text-xs font-bold shrink-0">
+                            {String.fromCharCode(65 + idx)}
+                          </span>
+                          <span className="flex-1 pt-0.5">{opt}</span>
+                          {isAnswered && isCorrect && (isChosen || quizClaimed) && (
+                            <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+                          )}
+                          {isAnswered && isChosen && !isCorrect && (
+                            <XCircle className="w-5 h-5 text-rose-600 shrink-0" />
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {quizSelected !== null && quizSelected === activeQuiz.correctIndex && (
+                    <div className="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 space-y-1.5 text-xs sm:text-sm text-emerald-900 dark:text-emerald-200">
+                      <div className="font-bold flex items-center gap-1.5">
+                        <Coins className="w-4 h-4 text-amber-500" />
+                        {rewardMsg ||
+                          (isEn
+                            ? 'Correct! Reading verified (+10 VNE Points).'
+                            : 'Chính xác! Đã xác nhận đọc xong (+10 VNE Points).')}
+                      </div>
+                      <p className="text-xs leading-relaxed opacity-90">{activeQuiz.explanation}</p>
+                    </div>
+                  )}
+
+                  {quizCooldownSec > 0 && (
+                    <div className="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800 text-xs font-medium text-rose-800 dark:text-rose-200 flex items-center gap-2">
+                      <Clock className="w-4 h-4 shrink-0" />
+                      <span>
+                        {isEn
+                          ? `Not quite right. Please review the article above and try again in ${quizCooldownSec}s.`
+                          : `Chưa chính xác! Hãy xem lại nội dung bài viết phía trên và thử lại sau ${quizCooldownSec} giây.`}
+                      </span>
+                    </div>
+                  )}
+                </section>
+              )}
             </div>
           )}
         </article>
@@ -449,23 +671,42 @@ export const PostDetailPage: React.FC = () => {
           {/* Read-to-Earn + APA Citation */}
           <section className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-4">
             <div className="space-y-2">
-              <button
-                type="button"
-                onClick={() => {
-                  const res = claimArticleReadReward(post.slug, post.title);
-                  setRewardMsg(
-                    isEn
-                      ? res.ok
-                        ? '+10 VNE Points credited to your learning balance!'
-                        : 'You have already claimed points for this article.'
-                      : res.message,
-                  );
-                }}
-                className="w-full py-2.5 px-4 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
-              >
-                <Coins className="w-4 h-4 text-amber-300" />
-                {isEn ? 'Confirm Read & Earn (+10 VNE Points)' : 'Xác nhận đã đọc xong (+10 VNE Points)'}
-              </button>
+              {quizClaimed ? (
+                <div className="w-full py-2.5 px-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-xs font-semibold inline-flex items-center justify-center gap-1.5">
+                  <CheckCircle2 className="w-4 h-4" />
+                  {isEn ? 'Reading Verified (+10 VNE Earned)' : 'Đã xác nhận đọc xong (+10 VNE)'}
+                </div>
+              ) : activeQuiz ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    document.getElementById('article-read-quiz')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                  }}
+                  className="w-full py-2.5 px-4 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
+                >
+                  <HelpCircle className="w-4 h-4 text-amber-300" />
+                  {isEn ? 'Answer Quiz to Earn +10 VNE' : 'Trả lời câu hỏi nhận +10 VNE'}
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const res = claimArticleReadReward(post.slug, post.title);
+                    if (res.ok) setQuizClaimed(true);
+                    setRewardMsg(
+                      isEn
+                        ? res.ok
+                          ? '+10 VNE Points credited to your learning balance!'
+                          : 'You have already claimed points for this article.'
+                        : res.message,
+                    );
+                  }}
+                  className="w-full py-2.5 px-4 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
+                >
+                  <Coins className="w-4 h-4 text-amber-300" />
+                  {isEn ? 'Confirm Read & Earn (+10 VNE Points)' : 'Xác nhận đã đọc xong (+10 VNE Points)'}
+                </button>
+              )}
               {rewardMsg && <div className="text-xs font-medium text-emerald-600 dark:text-emerald-400">{rewardMsg}</div>}
             </div>
 

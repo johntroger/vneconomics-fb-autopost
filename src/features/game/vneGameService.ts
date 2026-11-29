@@ -249,6 +249,11 @@ export function claimDailyCheckin(): { ok: boolean; message: string; state: VneP
   };
 }
 
+export function hasClaimedArticleRead(slug: string): boolean {
+  const readList = safeReadJson<string[]>(KEY_READ_POSTS, []);
+  return readList.includes(slug);
+}
+
 export function claimArticleReadReward(slug: string, title: string): { ok: boolean; message: string; state: VnePointsState } {
   const en = isEnLang();
   const readList = safeReadJson<string[]>(KEY_READ_POSTS, []);
@@ -262,6 +267,14 @@ export function claimArticleReadReward(slug: string, title: string): { ok: boole
   readList.push(slug);
   safeWriteJson(KEY_READ_POSTS, readList.slice(-500));
   const state = mutatePoints(10, en ? `Completed reading: ${title.slice(0, 50)}` : `Hoàn thành đọc bài: ${title.slice(0, 50)}`);
+  void getFirebaseIdToken().then((token) => {
+    if (!token) return;
+    return fetch('/api/game.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      body: JSON.stringify({ action: 'read_post_reward', slug, title }),
+    });
+  }).catch(() => {});
   return {
     ok: true,
     message: en ? '+10 VNE Points credited to your balance!' : '+10 VNE Points đã được cộng vào tài khoản!',

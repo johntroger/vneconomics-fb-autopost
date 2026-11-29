@@ -9,6 +9,7 @@ import {
   CheckCircle2,
   Clock,
   Coins,
+  ExternalLink,
   Filter,
   Flame,
   Layers,
@@ -27,21 +28,27 @@ import { markTermMastered } from '../account/accountService.ts';
 import { claimPracticePoints, hasRegisteredAccount } from '../game/vneGameService.ts';
 import { getLexiconEntries, type GlossaryDomain } from '../glossary/glossaryEnrichment.ts';
 import {
+  buildBalancedQuizSession,
+  fetchArticlePracticeQuestions,
   getDailyQuests,
   getDiagnosticTagLabel,
   getLocalizedPracticeQuestions,
   getMistakeVault,
+  getPracticeDomainLabel,
   getPracticeHistory,
   getSrsMap,
   isSrsDue,
   markQuestClaimed,
+  normalizePracticeDomain,
   previewSrsInterval,
   recordPracticeMistake,
   resolvePracticeMistake,
   savePracticeSession,
   submitSrsReview,
   type DiagnosticTag,
+  type PracticeDomain,
   type PracticeQuestion,
+  type PracticeSourceType,
 } from './practiceEngine.ts';
 
 type PracticeTab = 'arena' | 'flashcards' | 'mistakes' | 'quests' | 'analytics';
@@ -50,7 +57,9 @@ type ArenaMode = 'classic' | 'blitz60';
 export const PracticeArenaPage: React.FC = () => {
   const { lang, isEn, t } = useTranslation();
   const [activeTab, setActiveTab] = useState<PracticeTab>('arena');
-  const [domainFilter, setDomainFilter] = useState<'all' | GlossaryDomain>('all');
+  const [domainFilter, setDomainFilter] = useState<'all' | PracticeDomain>('all');
+  const [sourceFilter, setSourceFilter] = useState<'all' | PracticeSourceType>('all');
+  const [articleQuestions, setArticleQuestions] = useState<PracticeQuestion[]>([]);
   const [arenaMode, setArenaMode] = useState<ArenaMode>('classic');
   const [shuffleSeed, setShuffleSeed] = useState(0);
   const [blitzActive, setBlitzActive] = useState(false);
@@ -92,17 +101,24 @@ export const PracticeArenaPage: React.FC = () => {
     canonicalPath: '/luyen-tap/',
   });
 
-  const localizedBank = useMemo(() => getLocalizedPracticeQuestions(lang), [lang]);
-  const questions = useMemo(() => {
-    const base = domainFilter === 'all' ? localizedBank : localizedBank.filter((q) => q.domain === domainFilter);
-    if (shuffleSeed === 0) return base;
-    const copy = [...base];
-    for (let i = copy.length - 1; i > 0; i--) {
-      const j = (i * 7 + shuffleSeed * 13) % (i + 1);
-      [copy[i], copy[j]] = [copy[j], copy[i]];
-    }
-    return copy;
-  }, [localizedBank, domainFilter, shuffleSeed]);
+  useEffect(() => {
+    let cancelled = false;
+    void fetchArticlePracticeQuestions(lang).then((items) => {
+      if (!cancelled) setArticleQuestions(items);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [lang]);
+
+  const localizedBank = useMemo(
+    () => [...getLocalizedPracticeQuestions(lang), ...articleQuestions],
+    [lang, articleQuestions],
+  );
+  const questions = useMemo(
+    () => buildBalancedQuizSession(localizedBank, domainFilter, sourceFilter, shuffleSeed, 10),
+    [localizedBank, domainFilter, sourceFilter, shuffleSeed],
+  );
 
   const practiceHistory = useMemo(() => getPracticeHistory(), [questVersion, quizFinished]);
   const analyticsStats = useMemo(() => {
@@ -122,15 +138,20 @@ export const PracticeArenaPage: React.FC = () => {
       if (tag in tagCounts) tagCounts[tag] += m.mistakeCount;
     });
 
-    const domainScores: Record<GlossaryDomain, { correct: number; total: number }> = {
+    const domainScores: Record<PracticeDomain, { correct: number; total: number }> = {
       'kinh-te-so': { correct: 0, total: 0 },
-      blockchain: { correct: 0, total: 0 },
-      ai: { correct: 0, total: 0 },
+      'blockchain-tai-san-so': { correct: 0, total: 0 },
+      'ai-cong-nghe': { correct: 0, total: 0 },
+      'digital-marketing': { correct: 0, total: 0 },
+      'nghien-cuu-khoa-hoc': { correct: 0, total: 0 },
     };
     practiceHistory.forEach((h) => {
-      if (h.domain !== 'all' && h.domain in domainScores) {
-        domainScores[h.domain].correct += h.score;
-        domainScores[h.domain].total += h.total;
+      if (h.domain !== 'all') {
+        const norm = normalizePracticeDomain(h.domain);
+        if (norm in domainScores) {
+          domainScores[norm].correct += h.score;
+          domainScores[norm].total += h.total;
+        }
       }
     });
 
@@ -141,8 +162,16 @@ export const PracticeArenaPage: React.FC = () => {
 
   const srsMap = useMemo(() => getSrsMap(), [srsVersion]);
   const flashcards = useMemo(() => {
-    const entries = getLexiconEntries(lang).filter((e) => e.isFlagship || domainFilter === 'all' || e.domain === domainFilter);
-    const filtered = domainFilter === 'all' ? entries : entries.filter((e) => e.domain === domainFilter);
+    const mappedGlossaryDomain: 'all' | GlossaryDomain =
+      domainFilter === 'blockchain-tai-san-so'
+        ? 'blockchain'
+        : domainFilter === 'ai-cong-nghe'
+          ? 'ai'
+          : domainFilter === 'kinh-te-so'
+            ? 'kinh-te-so'
+            : 'all';
+    const entries = getLexiconEntries(lang).filter((e) => e.isFlagship || mappedGlossaryDomain === 'all' || e.domain === mappedGlossaryDomain);
+    const filtered = mappedGlossaryDomain === 'all' ? entries : entries.filter((e) => e.domain === mappedGlossaryDomain);
     const dueFirst = [...filtered].sort((a, b) => Number(isSrsDue(srsMap[b.slug])) - Number(isSrsDue(srsMap[a.slug])));
     return dueFirst.slice(0, 30);
   }, [domainFilter, srsMap, lang]);
@@ -161,9 +190,10 @@ export const PracticeArenaPage: React.FC = () => {
 
   const currentMistake = mistakes[revengeIndex % Math.max(1, mistakes.length)];
 
-  const resetQuiz = (nextDomain?: 'all' | GlossaryDomain, nextMode?: ArenaMode) => {
+  const resetQuiz = (nextDomain?: 'all' | PracticeDomain, nextMode?: ArenaMode, nextSource?: 'all' | PracticeSourceType) => {
     if (nextDomain) setDomainFilter(nextDomain);
     if (nextMode) setArenaMode(nextMode);
+    if (nextSource) setSourceFilter(nextSource);
     setQuizIndex(0);
     setSelectedOption(null);
     setScore(0);
@@ -390,16 +420,26 @@ export const PracticeArenaPage: React.FC = () => {
             <div className="text-[11px] font-bold uppercase tracking-wider text-ink-500 px-2 pb-1">
               {isEn ? 'Knowledge Pillars' : 'Chuyên mục Kiến thức'}
             </div>
-            {(['all', 'kinh-te-so', 'blockchain', 'ai'] as const).map((dom) => {
-              const cnt = dom === 'all' ? localizedBank.length : localizedBank.filter((q) => q.domain === dom).length;
+            {(
+              [
+                'all',
+                'kinh-te-so',
+                'blockchain-tai-san-so',
+                'ai-cong-nghe',
+                'digital-marketing',
+                'nghien-cuu-khoa-hoc',
+              ] as const
+            ).map((dom) => {
+              const cnt =
+                dom === 'all'
+                  ? localizedBank.length
+                  : localizedBank.filter((q) => normalizePracticeDomain(q.domain) === dom).length;
               const label =
                 dom === 'all'
-                  ? isEn ? 'All Pillars' : 'Tất cả Trụ cột'
-                  : dom === 'kinh-te-so'
-                    ? isEn ? 'Digital Economy' : 'Kinh tế số'
-                    : dom === 'blockchain'
-                      ? 'Blockchain & Web3'
-                      : 'AI & Agents';
+                  ? isEn
+                    ? 'All Pillars'
+                    : 'Tất cả Trụ cột'
+                  : getPracticeDomainLabel(dom, lang);
               return (
                 <button
                   key={dom}
@@ -416,6 +456,32 @@ export const PracticeArenaPage: React.FC = () => {
                 </button>
               );
             })}
+          </div>
+
+          <div className="space-y-1 pt-3 border-t border-slate-200 dark:border-ink-800">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-ink-500 px-2 pb-1">
+              {isEn ? 'Question Source' : 'Nguồn câu hỏi'}
+            </div>
+            {(
+              [
+                ['all', isEn ? 'All Questions' : 'Tất cả nguồn'],
+                ['article', isEn ? 'From Articles' : 'Từ Bài viết'],
+                ['glossary', isEn ? 'From Lexicon' : 'Từ Từ điển'],
+              ] as const
+            ).map(([srcKey, srcLabel]) => (
+              <button
+                key={srcKey}
+                type="button"
+                onClick={() => resetQuiz(undefined, undefined, srcKey)}
+                className={`w-full flex items-center justify-between px-3 py-1.5 rounded-xl transition-colors ${
+                  sourceFilter === srcKey
+                    ? 'bg-[#146EBE]/10 text-[#146EBE] dark:text-sky-300 font-bold'
+                    : 'text-ink-700 dark:text-ink-300 hover:bg-slate-100 dark:hover:bg-ink-800 font-medium'
+                }`}
+              >
+                <span className="truncate">{srcLabel}</span>
+              </button>
+            ))}
           </div>
 
           <div className="space-y-2 pt-3 border-t border-slate-200 dark:border-ink-800">
@@ -569,6 +635,28 @@ export const PracticeArenaPage: React.FC = () => {
                   {currentQuestion.prompt}
                 </h2>
 
+                {currentQuestion.articleSlug && (
+                  <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-900/60 text-xs">
+                    <span className="text-amber-900 dark:text-amber-200 font-medium">
+                      {isEn
+                        ? 'Unsure about this topic? Read the source article first:'
+                        : 'Chưa rõ kiến thức này? Đọc bài viết gốc để nắm ý chính:'}
+                    </span>
+                    <Link
+                      to={`/${currentQuestion.articleSlug}/`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-bold text-[#146EBE] dark:text-sky-300 hover:underline max-w-full"
+                    >
+                      <BookOpen className="w-3.5 h-3.5 shrink-0" />
+                      <span className="truncate max-w-[260px] sm:max-w-[360px]">
+                        {currentQuestion.articleTitle || currentQuestion.articleSlug}
+                      </span>
+                      <ExternalLink className="w-3 h-3 shrink-0" />
+                    </Link>
+                  </div>
+                )}
+
                 <div className="space-y-2.5">
                   {currentQuestion.options.map((opt, idx) => {
                     const isAnswered = selectedOption !== null;
@@ -615,7 +703,18 @@ export const PracticeArenaPage: React.FC = () => {
                       {currentQuestion.explanation}
                     </p>
                     <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                      {currentQuestion.relatedSlug ? (
+                      {currentQuestion.articleSlug ? (
+                        <Link
+                          to={`/${currentQuestion.articleSlug}/`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-xs font-semibold text-[#146EBE] hover:underline inline-flex items-center gap-1"
+                        >
+                          <BookOpen className="w-3.5 h-3.5" />
+                          {isEn ? 'Read Source Article' : 'Đọc bài viết gốc'}
+                          <ExternalLink className="w-3 h-3" />
+                        </Link>
+                      ) : currentQuestion.relatedSlug ? (
                         <Link
                           to={`/tu-dien/${currentQuestion.relatedSlug}/`}
                           className="text-xs font-semibold text-[#146EBE] hover:underline inline-flex items-center gap-1"
@@ -798,6 +897,25 @@ export const PracticeArenaPage: React.FC = () => {
               <h2 className="font-serif text-lg font-bold text-ink-950 dark:text-paper-50">
                 {currentMistake.question.prompt}
               </h2>
+              {currentMistake.question.articleSlug && (
+                <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/60 text-xs">
+                  <span className="text-amber-900 dark:text-amber-200 font-medium">
+                    {isEn ? 'Review source article:' : 'Xem lại bài viết gốc:'}
+                  </span>
+                  <Link
+                    to={`/${currentMistake.question.articleSlug}/`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-bold text-[#146EBE] dark:text-sky-300 hover:underline"
+                  >
+                    <BookOpen className="w-3.5 h-3.5 shrink-0" />
+                    <span className="truncate max-w-[260px] sm:max-w-[360px]">
+                      {currentMistake.question.articleTitle || currentMistake.question.articleSlug}
+                    </span>
+                    <ExternalLink className="w-3 h-3 shrink-0" />
+                  </Link>
+                </div>
+              )}
               <div className="space-y-2">
                 {currentMistake.question.options.map((opt, idx) => (
                   <button
