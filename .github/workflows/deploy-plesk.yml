@@ -85,7 +85,11 @@ jobs:
           set net:max-retries 5
           set net:reconnect-interval-base 3
           mirror --reverse --parallel=4 --verbose \
+            ./dist/assets /assets
+          mirror --reverse --parallel=4 --verbose \
             --exclude-glob .git* \
+            --exclude ^assets/ \
+            --exclude ^index\.html$ \
             --exclude ^api/config\.php$ \
             --exclude ^api/cache/ \
             --exclude ^api/data/ \
@@ -93,6 +97,7 @@ jobs:
             --exclude ^uploads/ \
             --exclude ^\.well-known/ \
             ./dist /
+          put ./dist/index.html -o /index.html
           bye
           LFTP_EOF
 

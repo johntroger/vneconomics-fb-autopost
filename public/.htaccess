@@ -40,6 +40,7 @@
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteCond %{REQUEST_URI} !^/api/
+  RewriteCond %{REQUEST_URI} !^/assets/
   RewriteCond %{REQUEST_URI} !^/uploads/
   RewriteCond %{REQUEST_URI} !^/wp-content/
   RewriteRule ^ index.html [L]
