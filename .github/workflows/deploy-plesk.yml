@@ -67,26 +67,32 @@ jobs:
           echo "<?php header('HTTP/1.0 403 Forbidden'); exit; ?>" > dist/uploads/index.php
           echo "vneconomics.com build completed at $(date -u) (${GITHUB_SHA::7})" > dist/build-info.txt
 
-      - name: 8. Deploy to Plesk via FTPS
+      - name: 8. Deploy to Plesk via FTPS (lftp with TLS & auto-retry)
         if: env.PLESK_FTP_SERVER != '' && env.PLESK_FTP_USERNAME != '' && env.PLESK_FTP_PASSWORD != ''
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.PLESK_FTP_SERVER }}
-          username: ${{ secrets.PLESK_FTP_USERNAME }}
-          password: ${{ secrets.PLESK_FTP_PASSWORD }}
-          protocol: ftps
-          security: loose
-          local-dir: ./dist/
-          server-dir: ${{ secrets.PLESK_FTP_DIR || '/httpdocs/' }}
-          exclude: |
-            **/.git*
-            **/.git*/**
-            api/config.php
-            api/cache/**
-            api/data/**
-            wp-content/**
-            uploads/**
-            .well-known/**
+        env:
+          FTP_DIR: ${{ secrets.PLESK_FTP_DIR || '/' }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+          lftp -u "$PLESK_FTP_USERNAME","$PLESK_FTP_PASSWORD" "$PLESK_FTP_SERVER" <<'LFTP_EOF'
+          set cmd:fail-exit true
+          set ftp:ssl-allow true
+          set ftp:ssl-force true
+          set ftp:ssl-protect-data true
+          set ssl:verify-certificate false
+          set net:timeout 30
+          set net:max-retries 5
+          set net:reconnect-interval-base 3
+          mirror --reverse --parallel=4 --verbose \
+            --exclude-glob .git* \
+            --exclude ^api/config\.php$ \
+            --exclude ^api/cache/ \
+            --exclude ^api/data/ \
+            --exclude ^wp-content/ \
+            --exclude ^uploads/ \
+            --exclude ^\.well-known/ \
+            ./dist /
+          bye
+          LFTP_EOF
 
       - name: 9. Sync 'production' Branch (Git Release Archive)
         run: |
