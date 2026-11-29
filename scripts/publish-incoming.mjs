@@ -300,9 +300,9 @@ export function main(argv) {
     fs.writeFileSync(path.join(pc, `${meta.slug}.json`), JSON.stringify({ slug: meta.slug, content_html: htmlVi, faq_json: meta.faq?.vi ?? null, citations_json: meta.citations.vi, quiz_json: meta.quiz ?? null }));
     fs.writeFileSync(path.join(pc, `${meta.slug}.en.json`), JSON.stringify({ slug: meta.slug, content_html: htmlEn, faq_json: meta.faq?.en ?? null, citations_json: meta.citations.en, quiz_json: meta.quiz ?? null }));
 
-    // Đồng bộ câu hỏi vào public/data/article-quizzes.json nếu bài có quiz
+    // Đồng bộ câu hỏi vào public/posts-content/article-quizzes.json nếu bài có quiz
     if (meta.quiz) {
-      const quizBankPath = path.join(ROOT, 'public', 'data', 'article-quizzes.json');
+      const quizBankPath = path.join(ROOT, 'public', 'posts-content', 'article-quizzes.json');
       fs.mkdirSync(path.dirname(quizBankPath), { recursive: true });
       const bank = fs.existsSync(quizBankPath) ? JSON.parse(fs.readFileSync(quizBankPath, 'utf8')) : { version: 1, items: [] };
       const items = Array.isArray(bank.items) ? bank.items : [];

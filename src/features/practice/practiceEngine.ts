@@ -546,7 +546,7 @@ let cachedArticleQuizItems: RawArticleQuizItem[] | null = null;
 export async function fetchArticlePracticeQuestions(lang: SupportedLanguage): Promise<PracticeQuestion[]> {
   if (!cachedArticleQuizItems) {
     try {
-      const res = await fetch('/data/article-quizzes.json');
+      const res = await fetch('/posts-content/article-quizzes.json');
       if (res.ok) {
         const json = (await res.json()) as { items?: RawArticleQuizItem[] };
         cachedArticleQuizItems = Array.isArray(json.items) ? json.items : [];

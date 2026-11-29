@@ -17,7 +17,7 @@ const ROOT = path.resolve(import.meta.dirname, '..');
 const CATALOG_PATH = path.join(ROOT, 'src', 'data', 'catalog.json');
 const CATALOG_EN_PATH = path.join(ROOT, 'src', 'data', 'catalog.en.json');
 const POSTS_DIR = path.join(ROOT, 'public', 'posts-content');
-const OUT_JSON_PATH = path.join(ROOT, 'public', 'data', 'article-quizzes.json');
+const OUT_JSON_PATH = path.join(ROOT, 'public', 'posts-content', 'article-quizzes.json');
 const OUT_SQL_PATH = path.join(ROOT, 'exports', 'article_quizzes.sql');
 
 const argVal = (k) => process.argv.find((a) => a.startsWith(`--${k}=`))?.split('=')[1];

@@ -37,7 +37,7 @@ let cachedQuizBankPromise: Promise<Map<string, ArticleQuizBundle>> | null = null
 
 function loadArticleQuizBank(): Promise<Map<string, ArticleQuizBundle>> {
   if (!cachedQuizBankPromise) {
-    cachedQuizBankPromise = fetch('/data/article-quizzes.json')
+    cachedQuizBankPromise = fetch('/posts-content/article-quizzes.json')
       .then((res) => (res.ok ? res.json() : { items: [] }))
       .then((data: ArticleQuizBankFile) => {
         const map = new Map<string, ArticleQuizBundle>();
@@ -672,10 +672,16 @@ export const PostDetailPage: React.FC = () => {
           <section className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-4">
             <div className="space-y-2">
               {quizClaimed ? (
-                <div className="w-full py-2.5 px-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-xs font-semibold inline-flex items-center justify-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    document.getElementById('article-read-quiz')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                  }}
+                  className="w-full py-2.5 px-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-xs font-semibold inline-flex items-center justify-center gap-1.5 hover:bg-emerald-100/80 transition-colors"
+                >
                   <CheckCircle2 className="w-4 h-4" />
                   {isEn ? 'Reading Verified (+10 VNE Earned)' : 'Đã xác nhận đọc xong (+10 VNE)'}
-                </div>
+                </button>
               ) : activeQuiz ? (
                 <button
                   type="button"
