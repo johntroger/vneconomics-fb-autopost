@@ -16,16 +16,47 @@ $pdo = getDbConnection();
 
 $storeDir = dirname(__DIR__) . '/uploads';
 $storeFile = $storeDir . '/predictions_registry.json';
+$catStoreFile = $storeDir . '/prediction_categories.json';
 
 function requireValidAdminToken(array $config): void {
     $expected = trim((string)($config['security']['admin_token'] ?? ''));
     $provided = trim((string)($_SERVER['HTTP_X_ADMIN_TOKEN'] ?? ''));
-    if ($expected === '' || str_starts_with($expected, 'THAY_BANG_')) {
-        vneJsonError('Admin Token not configured in api/config.php.', 503, 'ADMIN_TOKEN_NOT_CONFIGURED');
+    if ($expected !== '' && !str_starts_with($expected, 'THAY_BANG_') && $provided !== '' && hash_equals($expected, $provided)) {
+        return;
     }
-    if ($provided === '' || !hash_equals($expected, $provided)) {
-        vneJsonError('Missing or invalid X-Admin-Token.', 403, 'FORBIDDEN');
+    vneVerifyAdminAccess();
+}
+
+function ensurePredictionCategoryTable(PDO $pdo): void {
+    static $ensured = false;
+    if ($ensured) {
+        return;
     }
+    $pdo->exec(
+        "CREATE TABLE IF NOT EXISTS vne_prediction_categories (
+            id VARCHAR(48) NOT NULL PRIMARY KEY,
+            label_vi VARCHAR(120) NOT NULL,
+            label_en VARCHAR(120) NOT NULL,
+            reason VARCHAR(500) NULL,
+            proposer_name VARCHAR(120) NULL,
+            status ENUM('pending_review', 'approved', 'rejected') NOT NULL DEFAULT 'pending_review',
+            review_note VARCHAR(255) NULL,
+            created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            reviewed_at DATETIME NULL,
+            INDEX idx_pred_cat_status (status, created_at)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci"
+    );
+    $ensured = true;
+}
+
+function readCategoryJsonStore($fp): array {
+    rewind($fp);
+    $raw = stream_get_contents($fp);
+    $decoded = $raw ? json_decode($raw, true) : null;
+    if (!is_array($decoded) || !isset($decoded['categories']) || !is_array($decoded['categories'])) {
+        return ['categories' => []];
+    }
+    return $decoded;
 }
 
 function readPredictionsJsonStore($fp): array {
@@ -47,9 +78,55 @@ function ensureJsonFallbackDir(string $dir): void {
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
 if ($method === 'GET') {
+    $resource = vneSanitizePlainText((string)($_GET['resource'] ?? 'markets'), 32);
     $includePending = !empty($_GET['include_pending']);
     if ($includePending) {
         requireValidAdminToken($config);
+    }
+
+    if ($resource === 'categories') {
+        if ($pdo) {
+            try {
+                ensurePredictionCategoryTable($pdo);
+                $sql = $includePending
+                    ? "SELECT id, label_vi, label_en, reason, proposer_name, status, review_note, created_at, reviewed_at FROM vne_prediction_categories ORDER BY created_at DESC LIMIT 200"
+                    : "SELECT id, label_vi, label_en, reason, proposer_name, status, review_note, created_at, reviewed_at FROM vne_prediction_categories WHERE status = 'approved' ORDER BY created_at ASC LIMIT 200";
+                $stmt = $pdo->query($sql);
+                $categories = [];
+                while ($row = $stmt->fetch()) {
+                    $categories[] = [
+                        'id' => $row['id'],
+                        'labelVi' => $row['label_vi'],
+                        'labelEn' => $row['label_en'],
+                        'reason' => $row['reason'] ?? '',
+                        'proposerName' => $row['proposer_name'] ?? '',
+                        'status' => $row['status'],
+                        'reviewNote' => $row['review_note'] ?? '',
+                        'createdAt' => gmdate('c', strtotime((string)$row['created_at']) ?: time()),
+                        'reviewedAt' => !empty($row['reviewed_at']) ? gmdate('c', strtotime((string)$row['reviewed_at']) ?: time()) : null,
+                    ];
+                }
+                vneJsonSuccess(['categories' => $categories]);
+            } catch (PDOException $e) {
+                error_log('GET vne_prediction_categories error: ' . $e->getMessage());
+                vneJsonSuccess(['categories' => []]);
+            }
+        }
+
+        $categories = [];
+        if (file_exists($catStoreFile)) {
+            $raw = @file_get_contents($catStoreFile);
+            $store = $raw ? json_decode($raw, true) : null;
+            if (is_array($store['categories'] ?? null)) {
+                foreach ($store['categories'] as $cat) {
+                    $status = (string)($cat['status'] ?? 'pending_review');
+                    if ($includePending || $status === 'approved') {
+                        $categories[] = $cat;
+                    }
+                }
+            }
+        }
+        vneJsonSuccess(['categories' => $categories]);
     }
 
     if ($pdo) {
@@ -285,6 +362,140 @@ if ($method === 'POST') {
         }
 
         vneJsonSuccess(['market_id' => $marketId, 'status' => $nextStatus]);
+    }
+
+    if ($action === 'submit_category') {
+        $cat = $body['category'] ?? null;
+        if (!is_array($cat) || empty($cat['id']) || empty($cat['labelVi'])) {
+            vneJsonError('Invalid category proposal payload.', 400);
+        }
+        $catId = preg_replace('/[^a-z0-9\-_]/', '', strtolower((string)$cat['id']));
+        $catId = substr((string)$catId, 0, 48);
+        $labelVi = vneSanitizePlainText((string)$cat['labelVi'], 120);
+        $labelEn = vneSanitizePlainText((string)($cat['labelEn'] ?? $labelVi), 120);
+        $reason = vneSanitizePlainText((string)($cat['reason'] ?? ''), 500);
+        $proposerName = vneSanitizePlainText((string)($cat['proposerName'] ?? ''), 120);
+
+        if ($catId === '' || strlen($labelVi) < 3) {
+            vneJsonError('Category ID and labelVi (>= 3 chars) are required.', 400);
+        }
+
+        $record = [
+            'id' => $catId,
+            'labelVi' => $labelVi,
+            'labelEn' => $labelEn !== '' ? $labelEn : $labelVi,
+            'reason' => $reason,
+            'proposerName' => $proposerName,
+            'status' => 'pending_review',
+            'reviewNote' => '',
+            'createdAt' => gmdate('c'),
+            'reviewedAt' => null,
+        ];
+
+        if ($pdo) {
+            try {
+                ensurePredictionCategoryTable($pdo);
+                $stmt = $pdo->prepare(
+                    "INSERT INTO vne_prediction_categories (id, label_vi, label_en, reason, proposer_name, status)
+                     VALUES (:id, :lvi, :len, :reason, :proposer, 'pending_review')
+                     ON DUPLICATE KEY UPDATE
+                       label_vi = IF(status = 'pending_review', VALUES(label_vi), label_vi),
+                       label_en = IF(status = 'pending_review', VALUES(label_en), label_en),
+                       reason = IF(status = 'pending_review', VALUES(reason), reason)"
+                );
+                $stmt->execute([
+                    ':id' => $catId,
+                    ':lvi' => $labelVi,
+                    ':len' => $record['labelEn'],
+                    ':reason' => $reason,
+                    ':proposer' => $proposerName,
+                ]);
+            } catch (PDOException $e) {
+                error_log('POST submit_category DB error: ' . $e->getMessage());
+                vneJsonError('Database error submitting category proposal.', 500);
+            }
+        } else {
+            ensureJsonFallbackDir($storeDir);
+            $fp = fopen($catStoreFile, 'c+');
+            if ($fp && flock($fp, LOCK_EX)) {
+                $store = readCategoryJsonStore($fp);
+                if (!isset($store['categories'][$catId])) {
+                    $store['categories'][$catId] = $record;
+                    ftruncate($fp, 0);
+                    rewind($fp);
+                    fwrite($fp, json_encode($store, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT));
+                    fflush($fp);
+                }
+                flock($fp, LOCK_UN);
+                fclose($fp);
+            }
+        }
+
+        vneJsonSuccess(['category' => $record], 201);
+    }
+
+    if (in_array($action, ['approve_category', 'reject_category'], true)) {
+        requireValidAdminToken($config);
+        $catId = preg_replace('/[^a-z0-9\-_]/', '', strtolower((string)($body['category_id'] ?? '')));
+        $catId = substr((string)$catId, 0, 48);
+        if ($catId === '') {
+            vneJsonError('Missing category_id.', 400);
+        }
+
+        $nextStatus = $action === 'approve_category' ? 'approved' : 'rejected';
+        $labelVi = vneSanitizePlainText((string)($body['label_vi'] ?? ''), 120);
+        $labelEn = vneSanitizePlainText((string)($body['label_en'] ?? ''), 120);
+        $reviewNote = vneSanitizePlainText((string)($body['review_note'] ?? ''), 255);
+
+        if ($pdo) {
+            try {
+                ensurePredictionCategoryTable($pdo);
+                $stmt = $pdo->prepare(
+                    "UPDATE vne_prediction_categories
+                     SET status = :status,
+                         label_vi = COALESCE(NULLIF(:lvi, ''), label_vi),
+                         label_en = COALESCE(NULLIF(:len, ''), label_en),
+                         review_note = :note,
+                         reviewed_at = NOW()
+                     WHERE id = :id"
+                );
+                $stmt->execute([
+                    ':status' => $nextStatus,
+                    ':lvi' => $labelVi,
+                    ':len' => $labelEn,
+                    ':note' => $reviewNote,
+                    ':id' => $catId,
+                ]);
+            } catch (PDOException $e) {
+                error_log('Admin category action DB error: ' . $e->getMessage());
+                vneJsonError('Database error updating category.', 500);
+            }
+        } else {
+            ensureJsonFallbackDir($storeDir);
+            $fp = fopen($catStoreFile, 'c+');
+            if ($fp && flock($fp, LOCK_EX)) {
+                $store = readCategoryJsonStore($fp);
+                if (isset($store['categories'][$catId])) {
+                    $store['categories'][$catId]['status'] = $nextStatus;
+                    if ($labelVi !== '') {
+                        $store['categories'][$catId]['labelVi'] = $labelVi;
+                    }
+                    if ($labelEn !== '') {
+                        $store['categories'][$catId]['labelEn'] = $labelEn;
+                    }
+                    $store['categories'][$catId]['reviewNote'] = $reviewNote;
+                    $store['categories'][$catId]['reviewedAt'] = gmdate('c');
+                    ftruncate($fp, 0);
+                    rewind($fp);
+                    fwrite($fp, json_encode($store, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT));
+                    fflush($fp);
+                }
+                flock($fp, LOCK_UN);
+                fclose($fp);
+            }
+        }
+
+        vneJsonSuccess(['category_id' => $catId, 'status' => $nextStatus]);
     }
 
     vneJsonError('Unsupported action.', 400);

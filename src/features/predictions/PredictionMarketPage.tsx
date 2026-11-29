@@ -31,19 +31,23 @@ import {
   buildOutcomeOrderBook,
   claimResolvedPredictionPosition,
   createCustomPredictionMarket,
+  getPendingCategoryProposals,
   getPredictionActivity,
+  getPredictionCategories,
   getPredictionMarkets,
   getPredictionPositions,
   getPredictionWatchlist,
   placePredictionBetOnChain,
-  PREDICTION_CATEGORIES,
   PREDICTIONS_UPDATED_EVENT,
   quoteBuyShares,
   quoteSellShares,
   sellPredictionPositionOnChain,
+  submitCategoryProposal,
+  syncPredictionCategoriesFromServer,
   togglePredictionWatchlist,
   type PredictionActivity,
   type PredictionCategory,
+  type PredictionCategoryProposal,
   type PredictionChainFamily,
   type PredictionMarket,
   type PredictionMarketType,
@@ -226,9 +230,20 @@ export const PredictionMarketPage: React.FC = () => {
   });
 
   const [markets, setMarkets] = useState<PredictionMarket[]>(() => getPredictionMarkets());
+  const [categories, setCategories] = useState(() => getPredictionCategories());
+  const [pendingCategoryProposals, setPendingCategoryProposals] = useState<PredictionCategoryProposal[]>(() =>
+    getPendingCategoryProposals(),
+  );
   const [positions, setPositions] = useState<PredictionPosition[]>(() => getPredictionPositions());
   const [activity, setActivity] = useState<PredictionActivity[]>(() => getPredictionActivity());
   const [watchlist, setWatchlist] = useState<string[]>(() => getPredictionWatchlist());
+
+  // Propose New Category State
+  const [proposeTopicOpen, setProposeTopicOpen] = useState(false);
+  const [proposeTopicLabel, setProposeTopicLabel] = useState('');
+  const [proposeTopicReason, setProposeTopicReason] = useState('');
+  const [proposeTopicBusy, setProposeTopicBusy] = useState(false);
+  const [proposeTopicFeedback, setProposeTopicFeedback] = useState<{ ok: boolean; msg: string } | null>(null);
 
   // Sidebar Filters (e-commerce style)
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
@@ -275,8 +290,11 @@ export const PredictionMarketPage: React.FC = () => {
   const [createBusy, setCreateBusy] = useState(false);
 
   useEffect(() => {
+    void syncPredictionCategoriesFromServer();
     const sync = () => {
       setMarkets(getPredictionMarkets());
+      setCategories(getPredictionCategories());
+      setPendingCategoryProposals(getPendingCategoryProposals());
       setPositions(getPredictionPositions());
       setActivity(getPredictionActivity());
       setWatchlist(getPredictionWatchlist());
@@ -285,15 +303,44 @@ export const PredictionMarketPage: React.FC = () => {
     return () => window.removeEventListener(PREDICTIONS_UPDATED_EVENT, sync);
   }, []);
 
+  const handleSubmitCategoryProposal = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setProposeTopicBusy(true);
+    setProposeTopicFeedback(null);
+    try {
+      const proposer = evm?.address || cardano?.addressHex || undefined;
+      await submitCategoryProposal({
+        labelVi: proposeTopicLabel,
+        reason: proposeTopicReason,
+        proposerName: proposer,
+      });
+      setProposeTopicLabel('');
+      setProposeTopicReason('');
+      setProposeTopicFeedback({
+        ok: true,
+        msg: isEn
+          ? 'Topic submitted! It will appear here once approved by Admin.'
+          : 'Đã gửi đề xuất! Chủ đề sẽ hiển thị sau khi Admin duyệt.',
+      });
+    } catch (err) {
+      setProposeTopicFeedback({
+        ok: false,
+        msg: err instanceof Error ? err.message : isEn ? 'Unable to submit topic.' : 'Không thể gửi đề xuất.',
+      });
+    } finally {
+      setProposeTopicBusy(false);
+    }
+  };
+
   const categoryCounts = useMemo(() => {
     const counts: Record<string, number> = { all: markets.length };
-    for (const c of PREDICTION_CATEGORIES) {
+    for (const c of categories) {
       if (c.id !== 'all') {
         counts[c.id] = markets.filter((m) => m.category === c.id).length;
       }
     }
     return counts;
-  }, [markets]);
+  }, [markets, categories]);
 
   const filteredMarkets = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -563,7 +610,7 @@ export const PredictionMarketPage: React.FC = () => {
             <div className="text-[11px] font-bold uppercase tracking-wider text-ink-500 px-1">
               {isEn ? 'Market Categories' : 'Chủ đề Dự báo'}
             </div>
-            {PREDICTION_CATEGORIES.map((cat) => {
+            {categories.map((cat) => {
               const active = categoryFilter === cat.id;
               return (
                 <button
@@ -584,6 +631,105 @@ export const PredictionMarketPage: React.FC = () => {
                 </button>
               );
             })}
+
+            {/* User Topic Proposal Trigger & Inline Form */}
+            <div className="pt-1.5">
+              <button
+                type="button"
+                onClick={() => {
+                  setProposeTopicOpen((prev) => !prev);
+                  setProposeTopicFeedback(null);
+                }}
+                className="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-dashed border-paper-300 dark:border-ink-700 text-[11px] font-semibold text-[#146EBE] dark:text-sky-400 hover:bg-[#146EBE]/5 dark:hover:bg-sky-500/10 transition-colors"
+              >
+                <Plus className="w-3.5 h-3.5" />
+                <span>{isEn ? 'Suggest a New Topic' : 'Đề xuất chủ đề mới'}</span>
+              </button>
+
+              {proposeTopicOpen && (
+                <form
+                  onSubmit={handleSubmitCategoryProposal}
+                  className="mt-2 p-3 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-100/80 dark:bg-ink-950/60 space-y-2.5 text-xs"
+                >
+                  <div className="text-[11px] font-bold text-ink-800 dark:text-paper-200">
+                    {isEn ? 'Propose a Topic for Admin Review' : 'Gửi chủ đề để Admin duyệt'}
+                  </div>
+                  <input
+                    type="text"
+                    required
+                    maxLength={80}
+                    value={proposeTopicLabel}
+                    onChange={(e) => setProposeTopicLabel(e.target.value)}
+                    placeholder={
+                      isEn ? 'e.g. Real Estate & Gold' : 'VD: Bất động sản, Vàng & Tỷ giá...'
+                    }
+                    className="w-full px-2.5 py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 text-xs focus:outline-none focus:border-[#146EBE]"
+                  />
+                  <input
+                    type="text"
+                    maxLength={240}
+                    value={proposeTopicReason}
+                    onChange={(e) => setProposeTopicReason(e.target.value)}
+                    placeholder={
+                      isEn
+                        ? 'Example markets or reason (optional)'
+                        : 'Gợi ý kèo / lý do cần thiết (tùy chọn)'
+                    }
+                    className="w-full px-2.5 py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 text-[11px] focus:outline-none focus:border-[#146EBE]"
+                  />
+                  {proposeTopicFeedback && (
+                    <div
+                      className={`text-[11px] leading-snug rounded-lg px-2.5 py-1.5 ${
+                        proposeTopicFeedback.ok
+                          ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300'
+                          : 'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300'
+                      }`}
+                    >
+                      {proposeTopicFeedback.msg}
+                    </div>
+                  )}
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="submit"
+                      disabled={proposeTopicBusy || proposeTopicLabel.trim().length < 3}
+                      className="flex-1 py-1.5 px-2.5 rounded-lg bg-[#146EBE] hover:bg-[#115a9e] disabled:opacity-50 text-white text-[11px] font-bold inline-flex items-center justify-center gap-1"
+                    >
+                      {proposeTopicBusy && <Loader2 className="w-3 h-3 animate-spin" />}
+                      <span>{isEn ? 'Submit' : 'Gửi Admin duyệt'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setProposeTopicOpen(false);
+                        setProposeTopicFeedback(null);
+                      }}
+                      className="py-1.5 px-2.5 rounded-lg border border-paper-300 dark:border-ink-700 text-[11px] font-semibold text-ink-600 dark:text-paper-300 hover:bg-paper-200 dark:hover:bg-ink-800"
+                    >
+                      {isEn ? 'Close' : 'Đóng'}
+                    </button>
+                  </div>
+                </form>
+              )}
+
+              {pendingCategoryProposals.length > 0 && (
+                <div className="mt-2 space-y-1 px-1">
+                  <div className="text-[10px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+                    {isEn ? 'Pending Review' : 'Đề xuất đang chờ duyệt'}
+                  </div>
+                  {pendingCategoryProposals.slice(0, 3).map((p) => (
+                    <div
+                      key={p.id}
+                      className="flex items-center justify-between gap-2 text-[11px] text-ink-600 dark:text-paper-300"
+                    >
+                      <span className="truncate">{isEn ? p.labelEn : p.labelVi}</span>
+                      <span className="shrink-0 px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 text-[10px] font-semibold">
+                        {isEn ? 'Pending' : 'Chờ duyệt'}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
 
           {/* Testnet Chains Checkbox */}
@@ -1686,7 +1832,7 @@ export const PredictionMarketPage: React.FC = () => {
                     onChange={(e) => setNewCategory(e.target.value as PredictionCategory)}
                     className="w-full px-3 py-2 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-950"
                   >
-                    {PREDICTION_CATEGORIES.filter((c) => c.id !== 'all').map((c) => (
+                    {categories.filter((c) => c.id !== 'all').map((c) => (
                       <option key={c.id} value={c.id}>
                         {isEn ? c.labelEn : c.labelVi}
                       </option>

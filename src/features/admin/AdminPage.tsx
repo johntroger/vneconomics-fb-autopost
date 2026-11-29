@@ -23,13 +23,18 @@ import {
 } from '../account/accountService.ts';
 import { AiPredictionReviewCard } from '../predictions/AiPredictionReviewCard.tsx';
 import {
+  approveCategoryProposal,
   approvePendingMarket,
+  getCustomCategoryProposals,
   getPredictionMarkets,
   PREDICTIONS_UPDATED_EVENT,
+  rejectCategoryProposal,
   rejectPendingMarket,
   resolveMarketOutcome,
   saveMarketAiModeration,
   saveMarketAiOracleScan,
+  syncPredictionCategoriesFromServer,
+  type PredictionCategoryProposal,
   type PredictionMarket,
   type PredictionSide,
 } from '../predictions/predictionMarketService.ts';
@@ -153,18 +158,50 @@ export const AdminPage: React.FC = () => {
   const [markets, setMarkets] = useState<PredictionMarket[]>(() =>
     getPredictionMarkets({ includePending: true }),
   );
-  const [oracleTab, setOracleTab] = useState<'resolve' | 'pending'>('resolve');
+  const [categoryProposals, setCategoryProposals] = useState<PredictionCategoryProposal[]>(() =>
+    getCustomCategoryProposals(),
+  );
+  const [catEditVi, setCatEditVi] = useState<Record<string, string>>({});
+  const [catEditEn, setCatEditEn] = useState<Record<string, string>>({});
+  const [oracleTab, setOracleTab] = useState<'resolve' | 'pending' | 'categories'>('resolve');
   const [busyMarketId, setBusyMarketId] = useState<string | null>(null);
   const [batchBusy, setBatchBusy] = useState(false);
   const [extraEvidenceByMarket, setExtraEvidenceByMarket] = useState<Record<string, string>>({});
   const [selectedWinOutcomeByMarket, setSelectedWinOutcomeByMarket] = useState<Record<string, string>>({});
   const [adminNotice, setAdminNotice] = useState<string | null>(null);
 
+  const getAdminAuthHeaders = async (): Promise<Record<string, string>> => {
+    if (authMethod === 'token' && adminToken.trim()) {
+      return { 'X-Admin-Token': adminToken.trim() };
+    }
+    if (authMethod === 'firebase') {
+      const idToken = await getFirebaseIdToken();
+      if (idToken) {
+        return { Authorization: `Bearer ${idToken}` };
+      }
+    }
+    return {};
+  };
+
   useEffect(() => {
-    const sync = () => setMarkets(getPredictionMarkets({ includePending: true }));
+    const sync = () => {
+      setMarkets(getPredictionMarkets({ includePending: true }));
+      setCategoryProposals(getCustomCategoryProposals());
+    };
     window.addEventListener(PREDICTIONS_UPDATED_EVENT, sync);
     return () => window.removeEventListener(PREDICTIONS_UPDATED_EVENT, sync);
   }, []);
+
+  useEffect(() => {
+    if (!isUnlocked) return;
+    void (async () => {
+      const headers = await getAdminAuthHeaders();
+      await syncPredictionCategoriesFromServer({
+        includePending: Object.keys(headers).length > 0,
+        adminHeaders: headers,
+      });
+    })();
+  }, [isUnlocked, authMethod]);
 
   const pendingMarkets = useMemo(
     () => markets.filter((m) => m.status === 'pending_review'),
@@ -173,6 +210,14 @@ export const AdminPage: React.FC = () => {
   const activeMarkets = useMemo(
     () => markets.filter((m) => m.status === 'active'),
     [markets],
+  );
+  const pendingCategories = useMemo(
+    () => categoryProposals.filter((c) => c.status === 'pending_review'),
+    [categoryProposals],
+  );
+  const approvedCustomCategories = useMemo(
+    () => categoryProposals.filter((c) => c.status === 'approved'),
+    [categoryProposals],
   );
 
   const handleScanOneMarket = async (market: PredictionMarket) => {
@@ -467,7 +512,162 @@ export const AdminPage: React.FC = () => {
                   ? `Pending New Markets (${pendingMarkets.length})`
                   : `Duyệt kèo cộng đồng mới (${pendingMarkets.length})`}
               </button>
+              <button
+                type="button"
+                onClick={() => setOracleTab('categories')}
+                className={`px-3.5 py-2 rounded-xl transition-colors ${
+                  oracleTab === 'categories'
+                    ? 'bg-[#146EBE] text-white'
+                    : 'bg-paper-100 dark:bg-ink-800 text-ink-700 dark:text-paper-200'
+                }`}
+              >
+                {isEn
+                  ? `Topic Proposals (${pendingCategories.length})`
+                  : `Duyệt chủ đề đề xuất (${pendingCategories.length})`}
+              </button>
             </div>
+
+            {oracleTab === 'categories' && (
+              <div className="space-y-4">
+                {pendingCategories.length === 0 ? (
+                  <p className="text-xs text-ink-500 py-4">
+                    {isEn
+                      ? 'No pending topic proposals from users.'
+                      : 'Hiện chưa có đề xuất chủ đề mới nào từ người dùng.'}
+                  </p>
+                ) : (
+                  pendingCategories.map((cat) => {
+                    const editedVi = catEditVi[cat.id] ?? cat.labelVi;
+                    const editedEn = catEditEn[cat.id] ?? cat.labelEn;
+                    return (
+                      <div
+                        key={cat.id}
+                        className="rounded-xl border border-paper-300 dark:border-ink-800 bg-paper-100/50 dark:bg-ink-950/50 p-4 space-y-3"
+                      >
+                        <div className="flex flex-wrap items-start justify-between gap-3">
+                          <div className="space-y-1 flex-1 min-w-[220px]">
+                            <div className="flex items-center gap-2">
+                              <span className="text-sm font-bold text-ink-950 dark:text-paper-50">
+                                {cat.labelVi}
+                              </span>
+                              <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-paper-200 dark:bg-ink-800 text-ink-600 dark:text-paper-300">
+                                {cat.id}
+                              </span>
+                            </div>
+                            {cat.reason && (
+                              <p className="text-xs text-ink-600 dark:text-paper-300">
+                                {isEn ? 'Reason / Suggestion: ' : 'Lý do / Gợi ý: '}
+                                {cat.reason}
+                              </p>
+                            )}
+                            <div className="text-[11px] text-ink-500">
+                              {cat.proposerName ? `${isEn ? 'Proposed by' : 'Người đề xuất'}: ${cat.proposerName} • ` : ''}
+                              {new Date(cat.createdAt).toLocaleString()}
+                            </div>
+                          </div>
+
+                          <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
+                            <button
+                              type="button"
+                              onClick={() =>
+                                void (async () => {
+                                  const headers = await getAdminAuthHeaders();
+                                  await approveCategoryProposal(cat.id, {
+                                    labelVi: editedVi,
+                                    labelEn: editedEn,
+                                    adminHeaders: headers,
+                                  });
+                                  setAdminNotice(
+                                    isEn
+                                      ? `Approved topic "${editedEn || editedVi}".`
+                                      : `Đã duyệt chủ đề "${editedVi}" lên bộ lọc Sàn Dự báo.`,
+                                  );
+                                })()
+                              }
+                              className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white inline-flex items-center gap-1"
+                            >
+                              <CheckCircle2 className="w-3.5 h-3.5" />
+                              <span>{isEn ? 'Approve' : 'Duyệt thêm vào mục'}</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                void (async () => {
+                                  const headers = await getAdminAuthHeaders();
+                                  await rejectCategoryProposal(cat.id, {
+                                    reason: 'Rejected by Admin',
+                                    adminHeaders: headers,
+                                  });
+                                  setAdminNotice(
+                                    isEn
+                                      ? `Rejected topic "${cat.labelVi}".`
+                                      : `Đã từ chối đề xuất chủ đề "${cat.labelVi}".`,
+                                  );
+                                })()
+                              }
+                              className="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white inline-flex items-center gap-1"
+                            >
+                              <XCircle className="w-3.5 h-3.5" />
+                              <span>{isEn ? 'Reject' : 'Từ chối'}</span>
+                            </button>
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-2 border-t border-paper-200 dark:border-ink-800 text-xs">
+                          <label className="space-y-1">
+                            <span className="text-[11px] font-semibold text-ink-500">
+                              {isEn ? 'Vietnamese Label (editable)' : 'Tên hiển thị Tiếng Việt (có thể sửa)'}
+                            </span>
+                            <input
+                              type="text"
+                              value={editedVi}
+                              onChange={(e) =>
+                                setCatEditVi((prev) => ({ ...prev, [cat.id]: e.target.value }))
+                              }
+                              className="w-full px-2.5 py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900"
+                            />
+                          </label>
+                          <label className="space-y-1">
+                            <span className="text-[11px] font-semibold text-ink-500">
+                              {isEn ? 'English Label (editable)' : 'Tên Tiếng Anh (tùy chọn)'}
+                            </span>
+                            <input
+                              type="text"
+                              value={editedEn}
+                              onChange={(e) =>
+                                setCatEditEn((prev) => ({ ...prev, [cat.id]: e.target.value }))
+                              }
+                              className="w-full px-2.5 py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900"
+                            />
+                          </label>
+                        </div>
+                      </div>
+                    );
+                  })
+                )}
+
+                {approvedCustomCategories.length > 0 && (
+                  <div className="pt-3 border-t border-paper-200 dark:border-ink-800 space-y-2">
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-ink-500">
+                      {isEn
+                        ? `Approved Community Topics (${approvedCustomCategories.length})`
+                        : `Chủ đề cộng đồng đã duyệt (${approvedCustomCategories.length})`}
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      {approvedCustomCategories.map((c) => (
+                        <span
+                          key={c.id}
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/50 text-xs font-medium text-emerald-800 dark:text-emerald-300"
+                        >
+                          <CheckCircle2 className="w-3 h-3" />
+                          <span>{isEn ? c.labelEn : c.labelVi}</span>
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
 
             {oracleTab === 'pending' && (
               <div className="space-y-4">

@@ -12,7 +12,20 @@ import {
   type OnChainTestnetProof,
 } from '../web3/multiChainWalletService.ts';
 
-export type PredictionCategory = 'macro' | 'crypto' | 'ai-tech' | 'policy' | 'climate';
+export type PredictionCategory = 'macro' | 'crypto' | 'ai-tech' | 'policy' | 'climate' | (string & {});
+export type CategoryProposalStatus = 'pending_review' | 'approved' | 'rejected';
+
+export interface PredictionCategoryProposal {
+  id: string;
+  labelVi: string;
+  labelEn: string;
+  reason?: string;
+  proposerName?: string;
+  status: CategoryProposalStatus;
+  reviewNote?: string;
+  createdAt: string;
+  reviewedAt?: string | null;
+}
 export type PredictionMarketType = 'binary' | 'multi';
 export type PredictionStatus = 'active' | 'resolved' | 'pending_review' | 'rejected';
 export type PredictionChainFamily = 'evm' | 'cardano';
@@ -148,6 +161,7 @@ export interface OutcomeOrderBook {
 }
 
 export const KEY_CUSTOM_MARKETS = 'vne_prediction_custom_markets_v1';
+export const KEY_CUSTOM_CATEGORIES = 'vne_prediction_custom_categories_v1';
 export const KEY_MARKET_OVERRIDES = 'vne_prediction_market_overrides_v1';
 export const KEY_POSITIONS = 'vne_prediction_positions_v1';
 export const KEY_ACTIVITY = 'vne_prediction_activity_v1';
@@ -1060,6 +1074,248 @@ export async function createCustomPredictionMarket(params: {
   );
 
   return { market, proof };
+}
+
+function slugifyCategoryLabel(label: string): string {
+  return label
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd')
+    .replace(/Đ/g, 'D')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 44);
+}
+
+export function getCustomCategoryProposals(): PredictionCategoryProposal[] {
+  return safeReadJson<PredictionCategoryProposal[]>(KEY_CUSTOM_CATEGORIES, []);
+}
+
+export function getPendingCategoryProposals(): PredictionCategoryProposal[] {
+  return getCustomCategoryProposals().filter((c) => c.status === 'pending_review');
+}
+
+export function getPredictionCategories(options?: {
+  includePending?: boolean;
+}): Array<{
+  id: PredictionCategory | 'all';
+  labelVi: string;
+  labelEn: string;
+  isCustom?: boolean;
+  status?: CategoryProposalStatus;
+}> {
+  const custom = getCustomCategoryProposals();
+  const visibleCustom = options?.includePending
+    ? custom.filter((c) => c.status !== 'rejected')
+    : custom.filter((c) => c.status === 'approved');
+
+  const seen = new Set(PREDICTION_CATEGORIES.map((c) => c.id));
+  const extra = visibleCustom
+    .filter((c) => !seen.has(c.id))
+    .map((c) => ({
+      id: c.id as PredictionCategory,
+      labelVi: c.labelVi,
+      labelEn: c.labelEn || c.labelVi,
+      isCustom: true,
+      status: c.status,
+    }));
+
+  return [...PREDICTION_CATEGORIES, ...extra];
+}
+
+export async function submitCategoryProposal(params: {
+  labelVi: string;
+  labelEn?: string;
+  reason?: string;
+  proposerName?: string;
+}): Promise<PredictionCategoryProposal> {
+  const cleanVi = params.labelVi.trim();
+  if (cleanVi.length < 3) {
+    throw new Error(
+      isEnLang()
+        ? 'Topic name must be at least 3 characters.'
+        : 'Tên chủ đề đề xuất cần tối thiểu 3 ký tự.',
+    );
+  }
+  if (cleanVi.length > 80) {
+    throw new Error(
+      isEnLang()
+        ? 'Topic name must be 80 characters or fewer.'
+        : 'Tên chủ đề đề xuất tối đa 80 ký tự.',
+    );
+  }
+
+  const slug = slugifyCategoryLabel(cleanVi) || `topic-${Date.now().toString(36)}`;
+  const existingBuiltIn = PREDICTION_CATEGORIES.find(
+    (c) => c.id === slug || c.labelVi.toLowerCase() === cleanVi.toLowerCase(),
+  );
+  if (existingBuiltIn) {
+    throw new Error(
+      isEnLang()
+        ? 'This topic already exists in the filter list.'
+        : 'Chủ đề này đã có sẵn trong danh sách bộ lọc.',
+    );
+  }
+
+  const current = getCustomCategoryProposals();
+  const duplicate = current.find(
+    (c) =>
+      c.status !== 'rejected' &&
+      (c.id === slug || c.labelVi.toLowerCase() === cleanVi.toLowerCase()),
+  );
+  if (duplicate) {
+    throw new Error(
+      duplicate.status === 'pending_review'
+        ? isEnLang()
+          ? 'This topic has already been suggested and is awaiting Admin review.'
+          : 'Chủ đề này đã được đề xuất và đang chờ Admin duyệt.'
+        : isEnLang()
+          ? 'This topic is already approved.'
+          : 'Chủ đề này đã được duyệt.',
+    );
+  }
+
+  const proposal: PredictionCategoryProposal = {
+    id: slug,
+    labelVi: cleanVi,
+    labelEn: (params.labelEn || '').trim() || cleanVi,
+    reason: (params.reason || '').trim() || undefined,
+    proposerName: (params.proposerName || '').trim() || undefined,
+    status: 'pending_review',
+    createdAt: new Date().toISOString(),
+  };
+
+  safeWriteJson(KEY_CUSTOM_CATEGORIES, [proposal, ...current.filter((c) => c.id !== slug)]);
+
+  try {
+    await fetch('/api/predictions.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        action: 'submit_category',
+        category: proposal,
+      }),
+    });
+  } catch {
+    // Offline / local dev fallback: already persisted in localStorage
+  }
+
+  return proposal;
+}
+
+export async function approveCategoryProposal(
+  categoryId: string,
+  options?: { labelVi?: string; labelEn?: string; note?: string; adminHeaders?: Record<string, string> },
+): Promise<void> {
+  const current = getCustomCategoryProposals();
+  const next = current.map((c) =>
+    c.id === categoryId
+      ? {
+          ...c,
+          labelVi: options?.labelVi?.trim() || c.labelVi,
+          labelEn: options?.labelEn?.trim() || c.labelEn,
+          status: 'approved' as const,
+          reviewNote: options?.note?.trim() || c.reviewNote,
+          reviewedAt: new Date().toISOString(),
+        }
+      : c,
+  );
+  safeWriteJson(KEY_CUSTOM_CATEGORIES, next);
+
+  if (options?.adminHeaders && Object.keys(options.adminHeaders).length > 0) {
+    try {
+      await fetch('/api/predictions.php', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          ...options.adminHeaders,
+        },
+        body: JSON.stringify({
+          action: 'approve_category',
+          category_id: categoryId,
+          label_vi: options?.labelVi?.trim() || '',
+          label_en: options?.labelEn?.trim() || '',
+          review_note: options?.note?.trim() || '',
+        }),
+      });
+    } catch {
+      // Best-effort sync
+    }
+  }
+}
+
+export async function rejectCategoryProposal(
+  categoryId: string,
+  options?: { reason?: string; adminHeaders?: Record<string, string> },
+): Promise<void> {
+  const current = getCustomCategoryProposals();
+  const next = current.map((c) =>
+    c.id === categoryId
+      ? {
+          ...c,
+          status: 'rejected' as const,
+          reviewNote: options?.reason?.trim() || 'Rejected by Admin',
+          reviewedAt: new Date().toISOString(),
+        }
+      : c,
+  );
+  safeWriteJson(KEY_CUSTOM_CATEGORIES, next);
+
+  if (options?.adminHeaders && Object.keys(options.adminHeaders).length > 0) {
+    try {
+      await fetch('/api/predictions.php', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          ...options.adminHeaders,
+        },
+        body: JSON.stringify({
+          action: 'reject_category',
+          category_id: categoryId,
+          review_note: options?.reason?.trim() || 'Rejected by Admin',
+        }),
+      });
+    } catch {
+      // Best-effort sync
+    }
+  }
+}
+
+export async function syncPredictionCategoriesFromServer(options?: {
+  includePending?: boolean;
+  adminHeaders?: Record<string, string>;
+}): Promise<void> {
+  try {
+    const query = options?.includePending
+      ? '/api/predictions.php?resource=categories&include_pending=1'
+      : '/api/predictions.php?resource=categories';
+    const res = await fetch(query, {
+      headers: options?.adminHeaders || {},
+    });
+    if (!res.ok) return;
+    const json = await res.json();
+    const serverList: PredictionCategoryProposal[] = Array.isArray(json?.data?.categories)
+      ? json.data.categories
+      : Array.isArray(json?.categories)
+        ? json.categories
+        : [];
+    if (serverList.length === 0) return;
+
+    const local = getCustomCategoryProposals();
+    const byId = new Map<string, PredictionCategoryProposal>();
+    for (const item of local) {
+      byId.set(item.id, item);
+    }
+    for (const item of serverList) {
+      if (item && item.id) {
+        byId.set(item.id, item);
+      }
+    }
+    safeWriteJson(KEY_CUSTOM_CATEGORIES, Array.from(byId.values()));
+  } catch {
+    // Ignore network / local dev errors when PHP API is unavailable
+  }
 }
 
 export const PREDICTION_TREASURY = {
