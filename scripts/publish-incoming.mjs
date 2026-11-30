@@ -174,30 +174,32 @@ export function loadPackage(dir, folderName) {
     if (Array.isArray(ci.vi) && Array.isArray(ci.en) && ci.vi.length !== ci.en.length) errors.push('citations.vi và citations.en phải cùng số nguồn (cùng thứ tự)');
   }
 
-  // Quiz (tuỳ chọn trong meta.json, khuyến khích có để dùng cho Read-to-Earn & Arena)
+  // Quiz (bắt buộc trong meta.json để dùng cho Read-to-Earn & Arena)
   const qz = meta.quiz;
-  if (qz !== undefined) {
-    if (!isObj(qz)) errors.push('quiz phải là object {vi:{...}, en:{...}}');
-    else {
-      for (const l of ['vi', 'en']) {
-        const ql = qz[l];
-        const lb = `quiz.${l}`;
-        if (!isObj(ql)) {
-          errors.push(`${lb} phải là object`);
-          continue;
-        }
-        if (!str(ql.prompt)) errors.push(`${lb}.prompt bắt buộc`);
-        if (!Array.isArray(ql.options) || ql.options.length !== 4 || ql.options.some((o) => !str(o))) {
-          errors.push(`${lb}.options phải là mảng đúng 4 đáp án không rỗng`);
-        }
-        if (!Number.isInteger(ql.correctIndex) || ql.correctIndex < 0 || ql.correctIndex > 3) {
-          errors.push(`${lb}.correctIndex phải là số nguyên 0–3`);
-        }
-        if (!str(ql.explanation)) errors.push(`${lb}.explanation bắt buộc`);
-        if (l === 'en') {
-          const allEnText = `${ql.prompt ?? ''} ${(ql.options || []).join(' ')} ${ql.explanation ?? ''}`;
-          if (VN_RE.test(allEnText)) errors.push('quiz.en chứa ký tự tiếng Việt');
-        }
+  const VALID_QUIZ_TAGS = ['nham-lan-khai-niem', 'bay-ky-thuat', 'ngu-canh-vi-mo', 'ao-giac-ai'];
+  if (!isObj(qz)) errors.push('quiz bắt buộc và phải là object {vi:{...}, en:{...}}');
+  else {
+    for (const l of ['vi', 'en']) {
+      const ql = qz[l];
+      const lb = `quiz.${l}`;
+      if (!isObj(ql)) {
+        errors.push(`${lb} phải là object`);
+        continue;
+      }
+      if (!str(ql.prompt)) errors.push(`${lb}.prompt bắt buộc`);
+      if (!Array.isArray(ql.options) || ql.options.length !== 4 || ql.options.some((o) => !str(o))) {
+        errors.push(`${lb}.options phải là mảng đúng 4 đáp án không rỗng`);
+      }
+      if (!Number.isInteger(ql.correctIndex) || ql.correctIndex < 0 || ql.correctIndex > 3) {
+        errors.push(`${lb}.correctIndex phải là số nguyên 0–3`);
+      }
+      if (!str(ql.explanation)) errors.push(`${lb}.explanation bắt buộc`);
+      if (ql.diagnosticTag !== undefined && !VALID_QUIZ_TAGS.includes(ql.diagnosticTag)) {
+        errors.push(`${lb}.diagnosticTag phải thuộc: ${VALID_QUIZ_TAGS.join(', ')}`);
+      }
+      if (l === 'en') {
+        const allEnText = `${ql.prompt ?? ''} ${(ql.options || []).join(' ')} ${ql.explanation ?? ''}`;
+        if (VN_RE.test(allEnText)) errors.push('quiz.en chứa ký tự tiếng Việt');
       }
     }
   }

@@ -1,0 +1,75 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { main, loadPackage, PILLARS } from '../scripts/publish-incoming.mjs';
+
+const ROOT = path.resolve(import.meta.dirname, '..');
+const SAMPLE = 'mau-bai-viet-vne-template';
+
+function sandbox(status) {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'vne-pub-'));
+  fs.cpSync(path.join(ROOT, 'content', 'incoming', SAMPLE), path.join(tmp, 'content', 'incoming', SAMPLE), { recursive: true });
+  fs.mkdirSync(path.join(tmp, 'src', 'data'), { recursive: true });
+  for (const f of ['catalog.json', 'catalog.en.json']) fs.writeFileSync(path.join(tmp, 'src', 'data', f), JSON.stringify({ posts: [{ slug: 'old', wp_id: 1 }] }));
+  const mp = path.join(tmp, 'content', 'incoming', SAMPLE, 'meta.json');
+  const meta = JSON.parse(fs.readFileSync(mp, 'utf8'));
+  meta.status = status;
+  fs.writeFileSync(mp, JSON.stringify(meta));
+  return tmp;
+}
+const quiet = (fn) => {
+  const l = console.log;
+  console.log = () => {};
+  try { return fn(); } finally { console.log = l; }
+};
+
+test('five pillar slugs match migrations', () => {
+  assert.deepEqual(Object.keys(PILLARS), ['kinh-te-so', 'blockchain-tai-san-so', 'ai-cong-nghe', 'digital-marketing', 'nghien-cuu-khoa-hoc']);
+});
+
+test('sample package is valid', () => {
+  const r = loadPackage(path.join(ROOT, 'content', 'incoming', SAMPLE), SAMPLE);
+  assert.deepEqual(r.errors, []);
+});
+
+test('draft is never published by --apply', () => {
+  const tmp = sandbox('draft');
+  assert.equal(quiet(() => main([`--root=${tmp}`, '--apply'])), 0);
+  const cat = JSON.parse(fs.readFileSync(path.join(tmp, 'src/data/catalog.json'), 'utf8'));
+  assert.equal(cat.posts.length, 1);
+  assert.ok(!fs.existsSync(path.join(tmp, 'public/posts-content', `${SAMPLE}.json`)));
+});
+
+test('ready is applied once; re-run does not duplicate', () => {
+  const tmp = sandbox('ready');
+  const emit = path.join(tmp, 'import.json');
+  for (let i = 0; i < 2; i++) assert.equal(quiet(() => main([`--root=${tmp}`, '--apply', `--emit-import=${emit}`])), 0);
+  for (const f of ['catalog.json', 'catalog.en.json']) {
+    const c = JSON.parse(fs.readFileSync(path.join(tmp, 'src/data', f), 'utf8'));
+    assert.equal(c.posts.filter((p) => p.slug === SAMPLE).length, 1);
+    assert.equal(c.posts.length, 2);
+  }
+  assert.ok(fs.existsSync(path.join(tmp, 'public/posts-content', `${SAMPLE}.en.json`)));
+  assert.ok(fs.existsSync(path.join(tmp, 'public/wp-content/uploads/2026/11', `${SAMPLE}-cover.png`)));
+  const en = JSON.parse(fs.readFileSync(path.join(tmp, 'public/posts-content', `${SAMPLE}.en.json`), 'utf8'));
+  assert.match(en.content_html, /src="\/wp-content\/uploads\/2026\/11\//);
+  assert.equal(JSON.parse(fs.readFileSync(emit, 'utf8')).posts.length, 1);
+});
+
+test('Vietnamese in English body fails validation', () => {
+  const tmp = sandbox('ready');
+  const p = path.join(tmp, 'content/incoming', SAMPLE, 'body.en.html');
+  fs.appendFileSync(p, '<p>Đây là tiếng Việt.</p>');
+  assert.equal(quiet(() => main([`--root=${tmp}`, '--check'])), 1);
+});
+
+test('missing quiz in meta.json fails validation', () => {
+  const tmp = sandbox('ready');
+  const mp = path.join(tmp, 'content/incoming', SAMPLE, 'meta.json');
+  const meta = JSON.parse(fs.readFileSync(mp, 'utf8'));
+  delete meta.quiz;
+  fs.writeFileSync(mp, JSON.stringify(meta));
+  assert.equal(quiet(() => main([`--root=${tmp}`, '--check'])), 1);
+});
