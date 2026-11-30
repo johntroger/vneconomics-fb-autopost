@@ -121,10 +121,10 @@ export const SIM_MENU_ITEMS: SimMenuEntry[] = [
   {
     slug: 'marketing-sim',
     to: '/mo-phong/marketing-sim/',
-    titleVi: 'Đấu trường Digital Marketing (ROI)',
-    titleEn: 'Digital Marketing ROI Arena',
-    descVi: 'Phân bổ ngân sách 50M ảo, A/B Test & tối ưu ROAS',
-    descEn: 'Allocate virtual ad budgets, A/B test & optimize ROAS',
+    titleVi: 'Kinh tế lượng Digital Marketing & Đấu trường CMO',
+    titleEn: 'Digital Marketing Econometrics & CMO Arena',
+    descVi: 'Mô phỏng MMM (Hill & Adstock), Cohort LTV:CAC vs. POAS, Kiểm định A/B, Shapley & 6 cú sốc thị trường',
+    descEn: 'Simulate Hill & Adstock MMM, Cohort LTV:CAC vs. POAS, Statistical A/B, Shapley MTA & 6 market shocks',
     accentColor: '#F59E0B',
   },
   {

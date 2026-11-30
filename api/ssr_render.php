@@ -284,6 +284,21 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             'description' => $desc,
         ];
     }
+    // 4e. Phòng Thí nghiệm Kinh tế lượng Digital Marketing (/mo-phong/marketing-sim/)
+    elseif (count($segments) >= 2 && $segments[0] === 'mo-phong' && $segments[1] === 'marketing-sim') {
+        $title = 'Phòng Thí nghiệm Kinh tế lượng Digital Marketing & Đấu trường CMO | VNEconomics';
+        $desc = 'Mô phỏng đường cong bão hòa Hill & Adstock MMM trên 6 kênh, bẫy lợi nhuận ROAS vs. POAS, Cohort LTV:CAC, Kiểm định A/B thống kê, Phân bổ Shapley và 6 cú sốc thị trường Việt Nam.';
+        $bodyHtml = '<section><h1>' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . '</h1><p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p></section>';
+        $schemas[] = [
+            '@context' => 'https://schema.org',
+            '@type' => 'WebApplication',
+            'name' => 'VNEconomics Digital Marketing Econometrics & CMO Arena',
+            'applicationCategory' => 'EducationalApplication',
+            'operatingSystem' => 'Web',
+            'url' => $baseUrl . '/mo-phong/marketing-sim/',
+            'description' => $desc,
+        ];
+    }
     // 5. Bài viết / Trang tĩnh / Hồ sơ Công khai (/<slug>/)
     elseif (count($segments) === 1) {
         $slug = vneSanitizeSlug($segments[0]);

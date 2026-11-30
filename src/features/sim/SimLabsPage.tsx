@@ -11,7 +11,6 @@ import {
   FlaskConical,
   Landmark,
   Loader2,
-  Megaphone,
   ShieldCheck,
   Vote,
   Wallet,
@@ -71,12 +70,6 @@ export const SimLabsPage: React.FC = () => {
   const [newPropType, setNewPropType] = useState<GovActionType>('economy');
   const [newPropTitle, setNewPropTitle] = useState('');
   const [newPropDesc, setNewPropDesc] = useState('');
-
-  // 4. Marketing ROI Simulator
-  const [seoBudget, setSeoBudget] = useState(30);
-  const [adsBudget, setAdsBudget] = useState(40);
-  const [kolBudget, setKolBudget] = useState(30);
-  const [abBoost, setAbBoost] = useState(false);
 
   // 5. AI & Big Data Lab
   const [dataCleaned, setDataCleaned] = useState(false);
@@ -235,10 +228,6 @@ export const SimLabsPage: React.FC = () => {
   // Impermanent Loss formula: 2 * sqrt(k) / (1 + k) - 1
   const kRatio = Math.max(0.1, 1 + ilPriceChangePct / 100);
   const ilPct = ((2 * Math.sqrt(kRatio)) / (1 + kRatio) - 1) * 100;
-
-  const estimatedRoas = Number(
-    (1.8 + seoBudget * 0.02 + adsBudget * 0.015 + kolBudget * 0.018 + (abBoost ? 0.85 : 0)).toFixed(2),
-  );
 
   return (
     <div className="w-full px-4 sm:px-6 lg:px-8 py-6 space-y-6">
@@ -739,48 +728,6 @@ export const SimLabsPage: React.FC = () => {
           </section>
         );
       })()}
-
-      {/* LAB 4: MARKETING ROI SIM */}
-      {labSlug === 'marketing-sim' && (
-        <section className="p-6 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-5">
-          <h2 className="font-serif text-xl font-bold flex items-center gap-2">
-            <Megaphone className="w-5 h-5 text-amber-500" />
-            {isEn ? 'Digital Marketing Budget & ROAS Simulator' : 'Đấu trường Phân bổ Ngân sách Marketing & ROAS'}
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-            <div className="p-4 rounded-xl bg-paper-100 dark:bg-ink-950 space-y-2">
-              <div className="font-bold">SEO & Content: {seoBudget}%</div>
-              <input type="range" min={10} max={70} value={seoBudget} onChange={(e) => setSeoBudget(Number(e.target.value))} className="w-full" />
-            </div>
-            <div className="p-4 rounded-xl bg-paper-100 dark:bg-ink-950 space-y-2">
-              <div className="font-bold">Search & Social Ads: {adsBudget}%</div>
-              <input type="range" min={10} max={70} value={adsBudget} onChange={(e) => setAdsBudget(Number(e.target.value))} className="w-full" />
-            </div>
-            <div className="p-4 rounded-xl bg-paper-100 dark:bg-ink-950 space-y-2">
-              <div className="font-bold">KOL & Affiliate: {kolBudget}%</div>
-              <input type="range" min={10} max={70} value={kolBudget} onChange={(e) => setKolBudget(Number(e.target.value))} className="w-full" />
-            </div>
-          </div>
-          <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-xl bg-amber-400/15 border border-amber-400/40">
-            <div className="text-sm font-bold tabular-nums">
-              {isEn ? 'Projected Campaign ROAS:' : 'ROAS Dự kiến:'} <span className="text-xl text-[#146EBE]">{estimatedRoas}x</span>
-            </div>
-            <button
-              type="button"
-              disabled={abBoost}
-              onClick={() => {
-                const res = spendVnePoints(15, 'Marketing A/B Testing Boost');
-                if (!res.ok) return refreshPoints(false, res.message);
-                setAbBoost(true);
-                refreshPoints(true, isEn ? 'A/B Testing applied (+0.85x ROAS)!' : 'Đã chạy A/B Testing (+0.85x ROAS)!');
-              }}
-              className="px-4 py-2 rounded-xl bg-[#146EBE] disabled:bg-emerald-600 text-white text-xs font-bold"
-            >
-              {abBoost ? (isEn ? 'A/B Test Active ✓' : 'Đã bật A/B Test ✓') : isEn ? 'Run A/B Test (15 VNE)' : 'Chạy A/B Testing (15 VNE)'}
-            </button>
-          </div>
-        </section>
-      )}
 
       {/* LAB 5: AI & BIG DATA LAB */}
       {labSlug === 'ai-data-lab' && (
