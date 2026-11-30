@@ -18,7 +18,7 @@ if ($method === 'GET') {
     if ($slug !== '') {
         $stmt = $pdo->prepare(
             "SELECT id, wp_id, slug, title, category_slug, category_name, unlock_type, points_cost,
-                    cover_image, short_description, description_html, faq_json, download_count
+                    cover_image, external_url, short_description, description_html, faq_json, download_count
              FROM products WHERE slug = :slug AND status = 'published' LIMIT 1"
         );
         $stmt->execute([':slug' => $slug]);
@@ -32,7 +32,7 @@ if ($method === 'GET') {
     $cached = vneCacheGet($cacheKey, 300);
     if ($cached !== null) vneJsonSuccess($cached);
 
-    $sql = "SELECT id, slug, title, category_slug, category_name, unlock_type, points_cost, cover_image, short_description, download_count
+    $sql = "SELECT id, wp_id, slug, title, category_slug, category_name, unlock_type, points_cost, cover_image, external_url, short_description, download_count
             FROM products WHERE status = 'published'";
     $params = [];
     if ($cat !== '') {
@@ -50,8 +50,54 @@ if ($method === 'GET') {
 
 if ($method === 'POST') {
     vneEnforceRateLimit('unlock', 20, 60);
-    $claims = vneRequireAuth();
     $body = vneReadJsonBody();
+    $action = (string)($body['action'] ?? 'unlock');
+
+    if ($action === 'upsert_book') {
+        vneVerifyAdminAccess();
+        $slug = vneSanitizeSlug((string)($body['slug'] ?? ''));
+        $title = vneSanitizePlainText((string)($body['title'] ?? ''), 500);
+        $catSlug = vneSanitizeSlug((string)($body['category_slug'] ?? 'kinh-te-so'));
+        $catName = vneSanitizePlainText((string)($body['category_name'] ?? 'Sách Kinh tế số'), 150);
+        $cover = vneSanitizePlainText((string)($body['cover_image'] ?? ''), 500);
+        $extUrl = vneSanitizePlainText((string)($body['external_url'] ?? ''), 700);
+        $shortDesc = vneSanitizePlainText((string)($body['short_description'] ?? ''), 1000);
+        $descHtml = vneSanitizeHtml((string)($body['description_html'] ?? ''));
+        $pointsCost = max(0, min(500, (int)($body['points_cost'] ?? 10)));
+        if ($slug === '' || $title === '') {
+            vneJsonError('Thiếu slug hoặc tiêu đề sách.', 400);
+        }
+        $stmt = $pdo->prepare("
+            INSERT INTO products (slug, title, category_slug, category_name, unlock_type, points_cost, cover_image, external_url, short_description, description_html, status)
+            VALUES (:slug, :title, :cs, :cn, :ut, :pc, :ci, :eu, :sd, :dh, 'published')
+            ON DUPLICATE KEY UPDATE
+              title = VALUES(title),
+              category_slug = VALUES(category_slug),
+              category_name = VALUES(category_name),
+              points_cost = VALUES(points_cost),
+              cover_image = COALESCE(NULLIF(VALUES(cover_image), ''), cover_image),
+              external_url = COALESCE(NULLIF(VALUES(external_url), ''), external_url),
+              short_description = COALESCE(NULLIF(VALUES(short_description), ''), short_description),
+              description_html = COALESCE(NULLIF(VALUES(description_html), ''), description_html),
+              status = 'published'
+        ");
+        $stmt->execute([
+            ':slug' => $slug,
+            ':title' => $title,
+            ':cs' => $catSlug ?: 'kinh-te-so',
+            ':cn' => $catName,
+            ':ut' => $pointsCost > 0 ? 'points' : 'free',
+            ':pc' => $pointsCost,
+            ':ci' => $cover ?: null,
+            ':eu' => $extUrl ?: null,
+            ':sd' => $shortDesc,
+            ':dh' => $descHtml,
+        ]);
+        vneCacheDeleteByPrefix('products_list_');
+        vneJsonSuccess(['saved' => true, 'slug' => $slug, 'url' => "https://vneconomics.com/product/{$slug}/"], 201);
+    }
+
+    $claims = vneRequireAuth();
     $productId = (int)($body['product_id'] ?? 0);
     if ($productId <= 0) vneJsonError('Thiếu product_id.', 400);
 

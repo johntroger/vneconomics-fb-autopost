@@ -63,8 +63,33 @@ function getBookMeta(item: CatalogProduct) {
 export const LibraryPage: React.FC = () => {
   const { slug } = useParams<{ slug?: string }>();
   const { lang, isEn } = useTranslation();
-  const products = getProducts(lang);
-  const activeProduct = slug ? getProductBySlug(slug, lang) : undefined;
+  const staticProducts = getProducts(lang);
+  const [dynamicProducts, setDynamicProducts] = useState<CatalogProduct[]>([]);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch('/api/products.php')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((json: { ok?: boolean; data?: CatalogProduct[] } | null) => {
+        if (!cancelled && json?.ok && Array.isArray(json.data) && json.data.length > 0) {
+          setDynamicProducts(json.data);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const products = useMemo(() => {
+    if (dynamicProducts.length === 0) return staticProducts;
+    const seen = new Set(staticProducts.map((p) => p.slug));
+    const extras = dynamicProducts.filter((p) => p.slug && !seen.has(p.slug));
+    return extras.length > 0 ? [...extras, ...staticProducts] : staticProducts;
+  }, [staticProducts, dynamicProducts]);
+
+  const activeProduct =
+    (slug ? getProductBySlug(slug, lang) || products.find((p) => p.slug === slug) : undefined);
 
   const [category, setCategory] = useState('all');
   const [unlockFilter, setUnlockFilter] = useState<UnlockFilter>('all');
