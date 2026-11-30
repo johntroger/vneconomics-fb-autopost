@@ -5,6 +5,10 @@ import {
   MARKET_MENU_ITEMS,
   computeLivePaperPrices,
 } from '../src/features/market/marketFeedService.ts';
+import {
+  estimateMaxSafeLoan,
+  simulateLoanSchedule,
+} from '../src/features/market/loanDecisionEngine.ts';
 import { REFERENCE_MARKET_PRICES, updateLiveMarketPrices } from '../src/features/game/vneGameService.ts';
 
 test('MARKET_MENU_ITEMS defines 8 distinct market data pages with SEO paths', () => {
@@ -31,4 +35,48 @@ test('computeLivePaperPrices derives valid VND prices and updates REFERENCE_MARK
   updateLiveMarketPrices({ BTC: prices.BTC, ADA: prices.ADA });
   assert.equal(REFERENCE_MARKET_PRICES.BTC.priceVnd, prices.BTC);
   assert.equal(REFERENCE_MARKET_PRICES.ADA.priceVnd, prices.ADA);
+});
+
+test('loanDecisionEngine simulates promotional-to-floating schedules, EMI vs declining, and prepayment savings', () => {
+  const declining = simulateLoanSchedule({
+    principal: 1_200_000_000,
+    termMonths: 120,
+    promoMonths: 12,
+    promoRateAnnual: 6.0,
+    floatingRateAnnual: 9.0,
+    method: 'declining',
+  });
+  const emi = simulateLoanSchedule({
+    principal: 1_200_000_000,
+    termMonths: 120,
+    promoMonths: 12,
+    promoRateAnnual: 6.0,
+    floatingRateAnnual: 9.0,
+    method: 'emi',
+  });
+
+  // Month 1 declining: 10M principal + 6M interest = 16M
+  assert.equal(Math.round(declining.firstPromoPayment), 16_000_000);
+  // Declining balance always pays less total interest than EMI for positive rates
+  assert.ok(declining.totalInterest < emi.totalInterest);
+  assert.equal(declining.actualMonths, 120);
+  assert.equal(Math.round(declining.yearlySchedule.at(-1).endingBalance), 0);
+
+  // Extra principal prepayment shortens tenure and saves interest
+  const prepaid = simulateLoanSchedule({
+    principal: 1_200_000_000,
+    termMonths: 120,
+    promoMonths: 12,
+    promoRateAnnual: 6.0,
+    floatingRateAnnual: 9.0,
+    method: 'declining',
+    extraMonthlyPrincipal: 5_000_000,
+  });
+  assert.ok(prepaid.actualMonths < 120);
+  assert.ok(prepaid.monthsSaved > 0);
+  assert.ok(prepaid.totalInterest < declining.totalInterest);
+
+  // Safe loan ceiling scales positively with monthly payment budget
+  const safeCap = estimateMaxSafeLoan(14_000_000, 240, 9.0, 'declining');
+  assert.ok(safeCap > 1_000_000_000 && safeCap < 1_300_000_000);
 });

@@ -65,11 +65,11 @@ export const MARKET_MENU_ITEMS: MarketMenuItem[] = [
   {
     type: 'interest_rate',
     path: '/lai-suat-ngan-hang/',
-    titleVi: 'Lãi suất Ngân hàng & Vay',
-    titleEn: 'Bank Deposit & Loan Rates',
-    descVi: 'So sánh lãi suất tiết kiệm tại quầy & online 30+ ngân hàng VN + Máy tính lãi',
-    descEn: 'Compare Vietnam 30+ commercial bank counter & online deposit rates + calculator',
-    sourceLabel: 'Techcombank Market Aggregator (30+ Banks) • Looker Studio',
+    titleVi: 'Lãi suất Ngân hàng & Quyết định Vay',
+    titleEn: 'Bank Deposit Rates & Loan Decision Advisor',
+    descVi: 'Lãi suất tiết kiệm 30+ ngân hàng VN + Mô phỏng khoản vay ưu đãi/thả nổi, đánh giá DTI & Stress Test lãi suất',
+    descEn: 'Compare 30+ Vietnam bank deposit rates + Promo/floating loan simulator, DTI health & rate-shock stress test',
+    sourceLabel: 'Techcombank Market Aggregator (30+ Banks) • VNE Credit Engine',
     accentColor: '#059669',
   },
   {

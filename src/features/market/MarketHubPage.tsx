@@ -26,6 +26,7 @@ import {
   subscribeBinanceRealtime,
   type MarketBundle,
 } from './marketFeedService.ts';
+import { LoanDecisionSimulator } from './LoanDecisionSimulator.tsx';
 
 function formatUsd(val: number, decimals = 2): string {
   if (!Number.isFinite(val)) return '$0.00';
@@ -76,8 +77,10 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
   const [fxFrom, setFxFrom] = useState('USD');
   const [fxTo, setFxTo] = useState('VND');
 
-  // Compound Interest Calculator state
+  // Compound Interest Calculator & Loan Decision Simulator state
   const [rateChannel, setRateChannel] = useState<'counter' | 'online'>('counter');
+  const [selectedLoanBank, setSelectedLoanBank] = useState<string>('Vietcombank');
+  const [bankGroupFilter, setBankGroupFilter] = useState<'All' | 'Big4' | 'TMCP'>('All');
   const [principal, setPrincipal] = useState(100000000);
   const [annualRate, setAnnualRate] = useState(5.2);
   const [years, setYears] = useState(5);
@@ -728,109 +731,204 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
           )}
 
           {/* 5. INTEREST RATES */}
-          {activeType === 'interest_rate' && (
-            <div className="space-y-6">
-              <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-4">
-                <div className="flex items-center justify-between flex-wrap gap-3">
-                  <div className="space-y-1">
-                    <h2 className="font-bold text-sm flex items-center gap-2">
-                      <Landmark className="w-4 h-4 text-emerald-600" />
-                      {isEn
-                        ? `Vietnam Commercial Bank Deposit Rates (%/year) — ${bundle.rates.banks.length} Banks`
-                        : `Bảng Lãi suất Tiết kiệm ${bundle.rates.banks.length} Ngân hàng Việt Nam (%/năm)`}
-                    </h2>
+          {activeType === 'interest_rate' && (() => {
+            const getBankM12 = (b: MarketBundle['rates']['banks'][number]) =>
+              rateChannel === 'online' && b.online?.m12 ? b.online.m12 : b.m12;
+            const topDepositBank = [...bundle.rates.banks].sort((a, b) => getBankM12(b) - getBankM12(a))[0];
+            const big4Banks = bundle.rates.banks.filter((b) => b.group === 'Big4');
+            const big4Avg12m =
+              big4Banks.length > 0
+                ? big4Banks.reduce((sum, b) => sum + getBankM12(b), 0) / big4Banks.length
+                : 4.7;
+            const avgMarket12m =
+              bundle.rates.banks.length > 0
+                ? bundle.rates.banks.reduce((sum, b) => sum + getBankM12(b), 0) / bundle.rates.banks.length
+                : 5.2;
+            const filteredBanks =
+              bankGroupFilter === 'All'
+                ? bundle.rates.banks
+                : bundle.rates.banks.filter((b) => b.group === bankGroupFilter);
+
+            return (
+              <div className="space-y-6">
+                {/* Market Rate Pulse Summary */}
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div className="p-4 rounded-2xl border border-emerald-300/60 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/20 space-y-1">
+                    <div className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+                      {isEn ? 'Highest 12M Deposit Rate' : 'Lãi tiết kiệm 12T cao nhất'}
+                    </div>
+                    <div className="text-xl font-bold tabular-nums">
+                      {topDepositBank ? `${getBankM12(topDepositBank).toFixed(2)}% • ${topDepositBank.bank}` : '—'}
+                    </div>
                     <div className="text-[11px] text-ink-500">
-                      {bundle.rates.source}
-                      {bundle.rates.sourceDate ? ` • ${isEn ? 'Updated' : 'Cập nhật'} ${bundle.rates.sourceDate}` : ''}
-                      {' • '}
-                      {isEn ? 'Click any row to load 12M rate into calculator' : 'Bấm vào dòng để nạp lãi suất 12T vào máy tính'}
+                      {rateChannel === 'online'
+                        ? isEn ? 'Online channel' : 'Kênh gửi Online'
+                        : isEn ? 'Counter channel' : 'Kênh gửi Tại quầy'}
                     </div>
                   </div>
-                  <div className="inline-flex rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-800 p-0.5 text-xs font-semibold">
-                    <button
-                      type="button"
-                      onClick={() => setRateChannel('counter')}
-                      className={`px-3 py-1.5 rounded-lg transition-colors ${
-                        rateChannel === 'counter'
-                          ? 'bg-emerald-600 text-white shadow-sm'
-                          : 'text-ink-600 dark:text-ink-300 hover:text-ink-900 dark:hover:text-white'
-                      }`}
-                    >
-                      {isEn ? 'At Counter' : 'Tại quầy'}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setRateChannel('online')}
-                      className={`px-3 py-1.5 rounded-lg transition-colors ${
-                        rateChannel === 'online'
-                          ? 'bg-emerald-600 text-white shadow-sm'
-                          : 'text-ink-600 dark:text-ink-300 hover:text-ink-900 dark:hover:text-white'
-                      }`}
-                    >
-                      {isEn ? 'Online' : 'Gửi Online'}
-                    </button>
+
+                  <div className="p-4 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-1">
+                    <div className="text-xs font-semibold text-ink-500">
+                      {isEn ? 'Big4 Average 12M Base' : 'Trung bình 12T nhóm Big4'}
+                    </div>
+                    <div className="text-xl font-bold tabular-nums text-[#146EBE] dark:text-sky-400">
+                      {big4Avg12m.toFixed(2)}%/yr
+                    </div>
+                    <div className="text-[11px] text-ink-500">
+                      {isEn ? 'Low-cost mortgage benchmark' : 'Mốc cơ sở vay mua nhà lãi thấp'}
+                    </div>
+                  </div>
+
+                  <div className="p-4 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-1">
+                    <div className="text-xs font-semibold text-ink-500">
+                      {isEn ? 'Est. Floating Loan Rate (+3.5%)' : 'Lãi vay thả nổi dự kiến (+3.5%)'}
+                    </div>
+                    <div className="text-xl font-bold tabular-nums text-amber-600 dark:text-amber-400">
+                      {(big4Avg12m + 3.5).toFixed(2)}% – {(avgMarket12m + 3.5).toFixed(2)}%
+                    </div>
+                    <div className="text-[11px] text-ink-500">
+                      {isEn ? 'Big4 vs Commercial Bank range' : 'Biên tham chiếu Big4 → TMCP'}
+                    </div>
                   </div>
                 </div>
-                <div className="overflow-x-auto">
-                  <table className="w-full text-xs text-left">
-                    <thead>
-                      <tr className="border-b border-paper-200 dark:border-ink-800 text-ink-500">
-                        <th className="py-2 pr-3">{isEn ? 'Bank' : 'Ngân hàng'}</th>
-                        <th className="py-2 pr-2">{isEn ? 'Group' : 'Nhóm'}</th>
-                        <th className="py-2 text-right">1M</th>
-                        <th className="py-2 text-right">3M</th>
-                        <th className="py-2 text-right">6M</th>
-                        <th className="py-2 text-right">12M</th>
-                        <th className="py-2 text-right">18M</th>
-                        <th className="py-2 text-right">24M</th>
-                        <th className="py-2 text-right">36M</th>
-                        <th className="py-2 pl-3 text-right">{isEn ? 'Avg Loan' : 'Vay TB'}</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-paper-200 dark:divide-ink-800 tabular-nums">
-                      {bundle.rates.banks.map((b) => {
-                        const rowRates = rateChannel === 'online' && b.online ? b.online : b;
-                        const fmtRate = (v?: number) => (typeof v === 'number' && v > 0 ? `${v.toFixed(2)}%` : '—');
-                        return (
-                          <tr
-                            key={b.bank}
-                            onClick={() => setAnnualRate(rowRates.m12 || b.m12)}
-                            className="cursor-pointer hover:bg-paper-100 dark:hover:bg-ink-800/50"
-                          >
-                            <td className="py-2.5 pr-3 font-bold whitespace-nowrap">{b.bank}</td>
-                            <td className="py-2.5 pr-2 text-ink-500">{b.group}</td>
-                            <td className="py-2.5 text-right">{fmtRate(rowRates.m1)}</td>
-                            <td className="py-2.5 text-right">{fmtRate(rowRates.m3)}</td>
-                            <td className="py-2.5 text-right">{fmtRate(rowRates.m6)}</td>
-                            <td className="py-2.5 text-right font-bold text-emerald-600">{fmtRate(rowRates.m12)}</td>
-                            <td className="py-2.5 text-right">{fmtRate(rowRates.m18)}</td>
-                            <td className="py-2.5 text-right">{fmtRate(rowRates.m24)}</td>
-                            <td className="py-2.5 text-right">{fmtRate(rowRates.m36)}</td>
-                            <td className="py-2.5 pl-3 text-right text-amber-600 font-semibold">
-                              {typeof b.loanAvg === 'number' ? `${b.loanAvg.toFixed(2)}%` : '—'}
-                            </td>
-                          </tr>
-                        );
-                      })}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
 
-              <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-3">
-                <div className="flex items-center gap-2 font-bold text-sm">
-                  <Landmark className="w-4 h-4 text-editorial-teal" />
-                  {isEn ? 'Extended 30+ Bank Rates (Google Looker Studio)' : 'Báo cáo Mở rộng 30+ Ngân hàng (Google Looker Studio)'}
-                </div>
-                <iframe
-                  title={isEn ? 'VNEconomics Bank Interest Rates Table' : 'Bảng lãi suất ngân hàng VNEconomics'}
-                  src="https://lookerstudio.google.com/embed/reporting/b1571a03-2fd0-466b-bcd7-7a6e642b6937/page/wWgSF"
-                  className="w-full h-[420px] rounded-xl border border-paper-200 dark:border-ink-800"
-                  loading="lazy"
+                {/* Interactive Loan Decision & Stress-Test Simulator */}
+                <LoanDecisionSimulator
+                  banks={bundle.rates.banks}
+                  rateChannel={rateChannel}
+                  selectedBankName={selectedLoanBank}
+                  onSelectBankName={setSelectedLoanBank}
+                  isEn={isEn}
                 />
+
+                {/* Full 30+ Bank Deposit & Reference Loan Table */}
+                <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-4">
+                  <div className="flex items-center justify-between flex-wrap gap-3">
+                    <div className="space-y-1">
+                      <h2 className="font-bold text-sm flex items-center gap-2">
+                        <Landmark className="w-4 h-4 text-emerald-600" />
+                        {isEn
+                          ? `Vietnam Commercial Bank Deposit Rates (%/year) — ${bundle.rates.banks.length} Banks`
+                          : `Bảng Lãi suất Tiết kiệm ${bundle.rates.banks.length} Ngân hàng Việt Nam (%/năm)`}
+                      </h2>
+                      <div className="text-[11px] text-ink-500">
+                        {bundle.rates.source}
+                        {bundle.rates.sourceDate ? ` • ${isEn ? 'Updated' : 'Cập nhật'} ${bundle.rates.sourceDate}` : ''}
+                        {' • '}
+                        {isEn
+                          ? 'Click any bank row to sync with Loan Simulator & Compound Calculator'
+                          : 'Bấm vào ngân hàng bất kỳ để nạp vào Bộ Mô phỏng Vay & Máy tính Lãi kép'}
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2">
+                      <div className="inline-flex rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-800 p-0.5 text-xs font-semibold">
+                        {(['All', 'Big4', 'TMCP'] as const).map((grp) => (
+                          <button
+                            key={grp}
+                            type="button"
+                            onClick={() => setBankGroupFilter(grp)}
+                            className={`px-2.5 py-1.5 rounded-lg transition-colors ${
+                              bankGroupFilter === grp
+                                ? 'bg-[#146EBE] text-white shadow-sm'
+                                : 'text-ink-600 dark:text-ink-300 hover:text-ink-900 dark:hover:text-white'
+                            }`}
+                          >
+                            {grp === 'All' ? (isEn ? 'All' : 'Tất cả') : grp}
+                          </button>
+                        ))}
+                      </div>
+
+                      <div className="inline-flex rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-800 p-0.5 text-xs font-semibold">
+                        <button
+                          type="button"
+                          onClick={() => setRateChannel('counter')}
+                          className={`px-3 py-1.5 rounded-lg transition-colors ${
+                            rateChannel === 'counter'
+                              ? 'bg-emerald-600 text-white shadow-sm'
+                              : 'text-ink-600 dark:text-ink-300 hover:text-ink-900 dark:hover:text-white'
+                          }`}
+                        >
+                          {isEn ? 'At Counter' : 'Tại quầy'}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setRateChannel('online')}
+                          className={`px-3 py-1.5 rounded-lg transition-colors ${
+                            rateChannel === 'online'
+                              ? 'bg-emerald-600 text-white shadow-sm'
+                              : 'text-ink-600 dark:text-ink-300 hover:text-ink-900 dark:hover:text-white'
+                          }`}
+                        >
+                          {isEn ? 'Online' : 'Gửi Online'}
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-xs text-left">
+                      <thead>
+                        <tr className="border-b border-paper-200 dark:border-ink-800 text-ink-500">
+                          <th className="py-2 pr-3">{isEn ? 'Bank' : 'Ngân hàng'}</th>
+                          <th className="py-2 pr-2">{isEn ? 'Group' : 'Nhóm'}</th>
+                          <th className="py-2 text-right">1M</th>
+                          <th className="py-2 text-right">3M</th>
+                          <th className="py-2 text-right">6M</th>
+                          <th className="py-2 text-right">12M</th>
+                          <th className="py-2 text-right">18M</th>
+                          <th className="py-2 text-right">24M</th>
+                          <th className="py-2 text-right">36M</th>
+                          <th className="py-2 pl-3 text-right">{isEn ? 'Avg Loan' : 'Vay TB'}</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-paper-200 dark:divide-ink-800 tabular-nums">
+                        {filteredBanks.map((b) => {
+                          const rowRates = rateChannel === 'online' && b.online ? b.online : b;
+                          const fmtRate = (v?: number) => (typeof v === 'number' && v > 0 ? `${v.toFixed(2)}%` : '—');
+                          const isSelected = b.bank === selectedLoanBank;
+                          return (
+                            <tr
+                              key={b.bank}
+                              onClick={() => {
+                                setAnnualRate(rowRates.m12 || b.m12);
+                                setSelectedLoanBank(b.bank);
+                              }}
+                              className={`cursor-pointer transition-colors ${
+                                isSelected
+                                  ? 'bg-emerald-50/80 dark:bg-emerald-950/30'
+                                  : 'hover:bg-paper-100 dark:hover:bg-ink-800/50'
+                              }`}
+                            >
+                              <td className="py-2.5 pr-3 font-bold whitespace-nowrap">
+                                {b.bank}
+                                {isSelected && (
+                                  <span className="ml-1.5 text-[10px] px-1.5 py-0.5 rounded bg-emerald-600 text-white font-semibold">
+                                    {isEn ? 'Active' : 'Đang chọn'}
+                                  </span>
+                                )}
+                              </td>
+                              <td className="py-2.5 pr-2 text-ink-500">{b.group}</td>
+                              <td className="py-2.5 text-right">{fmtRate(rowRates.m1)}</td>
+                              <td className="py-2.5 text-right">{fmtRate(rowRates.m3)}</td>
+                              <td className="py-2.5 text-right">{fmtRate(rowRates.m6)}</td>
+                              <td className="py-2.5 text-right font-bold text-emerald-600">{fmtRate(rowRates.m12)}</td>
+                              <td className="py-2.5 text-right">{fmtRate(rowRates.m18)}</td>
+                              <td className="py-2.5 text-right">{fmtRate(rowRates.m24)}</td>
+                              <td className="py-2.5 text-right">{fmtRate(rowRates.m36)}</td>
+                              <td className="py-2.5 pl-3 text-right text-amber-600 font-semibold">
+                                {typeof b.loanAvg === 'number' ? `${b.loanAvg.toFixed(2)}%` : '—'}
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
               </div>
-            </div>
-          )}
+            );
+          })()}
 
           {/* 6. STOCK MARKET */}
           {activeType === 'stock' && (
