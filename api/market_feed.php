@@ -344,11 +344,218 @@ function vneGetMacroFeed(): array {
     return $payload;
 }
 
-function vneGetBankRatesFeed(): array {
-    // Structured reference matrix for major Vietnamese commercial banks (editable via server cache/config if needed)
+function vneExtractRateNumber(string $text): ?float {
+    $clean = trim(html_entity_decode(strip_tags($text), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+    $clean = str_replace(["\xc2\xa0", ','], [' ', '.'], $clean);
+    if (preg_match('/(\d+(?:\.\d+)?)/', $clean, $m)) {
+        $val = (float)$m[1];
+        if ($val >= 0 && $val <= 30) {
+            return round($val, 2);
+        }
+    }
+    return null;
+}
+
+function vneNormalizeBankKey(string $name): string {
+    $lower = mb_strtolower(trim($name), 'UTF-8');
+    $lower = preg_replace('/\s+/', ' ', $lower) ?? $lower;
+    if (str_contains($lower, 'cbbank') || str_contains($lower, 'vcb neo')) {
+        return 'cbbank';
+    }
+    if (str_contains($lower, 'bvbank') || str_contains($lower, 'viet capital')) {
+        return 'bvbank';
+    }
+    if (str_contains($lower, 'mb')) {
+        return 'mbbank';
+    }
+    return preg_replace('/[^a-z0-9]/', '', $lower) ?? $lower;
+}
+
+function vneDetectBankGroup(string $bankName): string {
+    $key = vneNormalizeBankKey($bankName);
+    return in_array($key, ['vietcombank', 'bidv', 'vietinbank', 'agribank'], true) ? 'Big4' : 'TMCP';
+}
+
+function vneParseTechcombankTable(\DOMElement $table): array {
+    $rows = $table->getElementsByTagName('tr');
+    if ($rows->length < 2) {
+        return [];
+    }
+
+    $colMap = [];
+    $headerCells = $rows->item(0)->getElementsByTagName('th');
+    if ($headerCells->length === 0) {
+        $headerCells = $rows->item(0)->getElementsByTagName('td');
+    }
+    for ($i = 0; $i < $headerCells->length; $i++) {
+        $label = mb_strtolower(trim(preg_replace('/\s+/', ' ', $headerCells->item($i)->textContent ?? '') ?? ''), 'UTF-8');
+        if (str_contains($label, 'ngân hàng')) {
+            $colMap['bank'] = $i;
+        } elseif (preg_match('/\b1\s*tháng\b/u', $label)) {
+            $colMap['m1'] = $i;
+        } elseif (preg_match('/\b3\s*tháng\b/u', $label)) {
+            $colMap['m3'] = $i;
+        } elseif (preg_match('/\b6\s*tháng\b/u', $label)) {
+            $colMap['m6'] = $i;
+        } elseif (preg_match('/\b12\s*tháng\b/u', $label)) {
+            $colMap['m12'] = $i;
+        } elseif (preg_match('/\b18\s*tháng\b/u', $label)) {
+            $colMap['m18'] = $i;
+        } elseif (preg_match('/\b24\s*tháng\b/u', $label)) {
+            $colMap['m24'] = $i;
+        } elseif (preg_match('/\b36\s*tháng\b/u', $label)) {
+            $colMap['m36'] = $i;
+        }
+    }
+
+    if (!isset($colMap['bank'], $colMap['m1'], $colMap['m12'])) {
+        return [];
+    }
+
+    $parsed = [];
+    for ($r = 1; $r < $rows->length; $r++) {
+        $cells = $rows->item($r)->getElementsByTagName('td');
+        if ($cells->length < 5) {
+            continue;
+        }
+        $bankName = trim(preg_replace('/\s+/', ' ', $cells->item($colMap['bank'])->textContent ?? '') ?? '');
+        if ($bankName === '' || mb_stripos($bankName, 'lưu ý') !== false) {
+            continue;
+        }
+        $entry = ['bank' => $bankName];
+        foreach (['m1', 'm3', 'm6', 'm12', 'm18', 'm24', 'm36'] as $term) {
+            $idx = $colMap[$term] ?? null;
+            $val = ($idx !== null && $idx < $cells->length) ? vneExtractRateNumber($cells->item($idx)->textContent ?? '') : null;
+            $entry[$term] = $val;
+        }
+        if ($entry['m1'] !== null || $entry['m12'] !== null) {
+            $parsed[vneNormalizeBankKey($bankName)] = $entry;
+        }
+    }
+
+    return $parsed;
+}
+
+function vneFetchTechcombankRates(): ?array {
+    $url = 'https://techcombank.com/thong-tin/blog/lai-suat-tiet-kiem';
+    $html = vneFetchHttp($url, 12);
+    if ($html === null || strlen($html) < 10000) {
+        return null;
+    }
+
+    $prevErrors = libxml_use_internal_errors(true);
+    $dom = new \DOMDocument();
+    $loaded = @$dom->loadHTML('<?xml encoding="utf-8" ?>' . $html, LIBXML_NOWARNING | LIBXML_NOERROR);
+    libxml_clear_errors();
+    libxml_use_internal_errors($prevErrors);
+
+    if (!$loaded) {
+        return null;
+    }
+
+    $xpath = new \DOMXPath($dom);
+    $nodes = $xpath->query('//h1 | //h2 | //h3 | //h4 | //table');
+    if (!$nodes) {
+        return null;
+    }
+
+    $counterTable = null;
+    $onlineTable = null;
+    $section = '';
+
+    foreach ($nodes as $node) {
+        $tag = strtolower($node->nodeName);
+        if ($tag !== 'table') {
+            $heading = mb_strtolower(trim(preg_replace('/\s+/', ' ', $node->textContent ?? '') ?? ''), 'UTF-8');
+            if (str_contains($heading, 'tại quầy')) {
+                $section = 'counter';
+            } elseif (str_contains($heading, 'online') || str_contains($heading, 'trực tuyến')) {
+                $section = 'online';
+            }
+            continue;
+        }
+
+        if (!($node instanceof \DOMElement)) {
+            continue;
+        }
+        $rows = $node->getElementsByTagName('tr');
+        if ($rows->length < 10) {
+            continue;
+        }
+
+        if ($section === 'counter' && $counterTable === null) {
+            $counterTable = vneParseTechcombankTable($node);
+        } elseif ($section === 'online' && $onlineTable === null) {
+            $onlineTable = vneParseTechcombankTable($node);
+        }
+    }
+
+    if (empty($counterTable) || count($counterTable) < 15) {
+        return null;
+    }
+
+    // Reference loan rates for major banks (since Techcombank table covers deposit rates only)
+    $loanRef = [
+        'vietcombank' => 6.8, 'bidv' => 6.9, 'vietinbank' => 6.9, 'agribank' => 6.7,
+        'techcombank' => 7.4, 'mbbank' => 7.3, 'acb' => 7.5, 'vpbank' => 8.1,
+        'tpbank' => 7.8, 'hdbank' => 7.9, 'vib' => 7.6, 'sacombank' => 7.7,
+    ];
+
+    $banks = [];
+    foreach ($counterTable as $key => $c) {
+        $o = $onlineTable[$key] ?? null;
+        $banks[] = [
+            'bank' => $c['bank'],
+            'group' => vneDetectBankGroup($c['bank']),
+            'm1' => (float)($c['m1'] ?? 0),
+            'm3' => (float)($c['m3'] ?? 0),
+            'm6' => (float)($c['m6'] ?? 0),
+            'm12' => (float)($c['m12'] ?? 0),
+            'm18' => (float)($c['m18'] ?? 0),
+            'm24' => (float)($c['m24'] ?? 0),
+            'm36' => (float)($c['m36'] ?? 0),
+            'loanAvg' => $loanRef[$key] ?? null,
+            'online' => $o ? [
+                'm1' => (float)($o['m1'] ?? 0),
+                'm3' => (float)($o['m3'] ?? 0),
+                'm6' => (float)($o['m6'] ?? 0),
+                'm12' => (float)($o['m12'] ?? 0),
+                'm18' => (float)($o['m18'] ?? 0),
+                'm24' => (float)($o['m24'] ?? 0),
+                'm36' => (float)($o['m36'] ?? 0),
+            ] : null,
+        ];
+    }
+
+    $sourceDate = null;
+    if (preg_match('/(\d{2}\/\d{2}\/\d{4})/', $html, $dm)) {
+        $sourceDate = $dm[1];
+    }
+
     return [
         'updatedAt' => gmdate('c'),
-        'source' => 'VNEconomics Vietnam Banking Rate Benchmark',
+        'sourceDate' => $sourceDate,
+        'source' => 'Techcombank Market Aggregator (30+ Banks)',
+        'banks' => $banks,
+    ];
+}
+
+function vneGetBankRatesFeed(): array {
+    $cached = vneCacheGet('market_rates_tcb_v1', 21600, 'market');
+    if (is_array($cached) && !empty($cached['banks'])) {
+        return $cached;
+    }
+
+    $live = vneFetchTechcombankRates();
+    if (is_array($live) && !empty($live['banks'])) {
+        vneCacheSet('market_rates_tcb_v1', $live, 'market');
+        return $live;
+    }
+
+    // Fallback reference matrix if upstream is temporarily unreachable
+    return [
+        'updatedAt' => gmdate('c'),
+        'source' => 'VNEconomics Vietnam Banking Rate Benchmark (Fallback)',
         'banks' => [
             ['bank' => 'Vietcombank', 'group' => 'Big4', 'm1' => 1.6, 'm3' => 1.9, 'm6' => 2.9, 'm12' => 4.6, 'm24' => 4.7, 'loanAvg' => 6.8],
             ['bank' => 'BIDV', 'group' => 'Big4', 'm1' => 1.7, 'm3' => 2.0, 'm6' => 3.0, 'm12' => 4.7, 'm24' => 4.8, 'loanAvg' => 6.9],

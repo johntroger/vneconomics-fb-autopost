@@ -77,6 +77,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
   const [fxTo, setFxTo] = useState('VND');
 
   // Compound Interest Calculator state
+  const [rateChannel, setRateChannel] = useState<'counter' | 'online'>('counter');
   const [principal, setPrincipal] = useState(100000000);
   const [annualRate, setAnnualRate] = useState(5.2);
   const [years, setYears] = useState(5);
@@ -729,49 +730,88 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
           {/* 5. INTEREST RATES */}
           {activeType === 'interest_rate' && (
             <div className="space-y-6">
-              <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-3">
-                <div className="flex items-center justify-between flex-wrap gap-2">
-                  <h2 className="font-bold text-sm flex items-center gap-2">
-                    <Landmark className="w-4 h-4 text-emerald-600" />
-                    {isEn
-                      ? 'Vietnam Commercial Bank Deposit & Loan Rates (%/year)'
-                      : 'So sánh Lãi suất Tiết kiệm & Cho vay Ngân hàng VN (%/năm)'}
-                  </h2>
-                  <span className="text-[11px] text-ink-500">
-                    {isEn ? 'Click any 12M rate to load into calculator' : 'Bấm vào lãi suất 12T để nạp vào máy tính'}
-                  </span>
+              <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-4">
+                <div className="flex items-center justify-between flex-wrap gap-3">
+                  <div className="space-y-1">
+                    <h2 className="font-bold text-sm flex items-center gap-2">
+                      <Landmark className="w-4 h-4 text-emerald-600" />
+                      {isEn
+                        ? `Vietnam Commercial Bank Deposit Rates (%/year) — ${bundle.rates.banks.length} Banks`
+                        : `Bảng Lãi suất Tiết kiệm ${bundle.rates.banks.length} Ngân hàng Việt Nam (%/năm)`}
+                    </h2>
+                    <div className="text-[11px] text-ink-500">
+                      {bundle.rates.source}
+                      {bundle.rates.sourceDate ? ` • ${isEn ? 'Updated' : 'Cập nhật'} ${bundle.rates.sourceDate}` : ''}
+                      {' • '}
+                      {isEn ? 'Click any row to load 12M rate into calculator' : 'Bấm vào dòng để nạp lãi suất 12T vào máy tính'}
+                    </div>
+                  </div>
+                  <div className="inline-flex rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-800 p-0.5 text-xs font-semibold">
+                    <button
+                      type="button"
+                      onClick={() => setRateChannel('counter')}
+                      className={`px-3 py-1.5 rounded-lg transition-colors ${
+                        rateChannel === 'counter'
+                          ? 'bg-emerald-600 text-white shadow-sm'
+                          : 'text-ink-600 dark:text-ink-300 hover:text-ink-900 dark:hover:text-white'
+                      }`}
+                    >
+                      {isEn ? 'At Counter' : 'Tại quầy'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setRateChannel('online')}
+                      className={`px-3 py-1.5 rounded-lg transition-colors ${
+                        rateChannel === 'online'
+                          ? 'bg-emerald-600 text-white shadow-sm'
+                          : 'text-ink-600 dark:text-ink-300 hover:text-ink-900 dark:hover:text-white'
+                      }`}
+                    >
+                      {isEn ? 'Online' : 'Gửi Online'}
+                    </button>
+                  </div>
                 </div>
                 <div className="overflow-x-auto">
                   <table className="w-full text-xs text-left">
                     <thead>
                       <tr className="border-b border-paper-200 dark:border-ink-800 text-ink-500">
-                        <th className="py-2">{isEn ? 'Bank' : 'Ngân hàng'}</th>
-                        <th className="py-2">{isEn ? 'Group' : 'Nhóm'}</th>
+                        <th className="py-2 pr-3">{isEn ? 'Bank' : 'Ngân hàng'}</th>
+                        <th className="py-2 pr-2">{isEn ? 'Group' : 'Nhóm'}</th>
                         <th className="py-2 text-right">1M</th>
                         <th className="py-2 text-right">3M</th>
                         <th className="py-2 text-right">6M</th>
                         <th className="py-2 text-right">12M</th>
+                        <th className="py-2 text-right">18M</th>
                         <th className="py-2 text-right">24M</th>
-                        <th className="py-2 text-right">{isEn ? 'Avg Loan' : 'Vay TB'}</th>
+                        <th className="py-2 text-right">36M</th>
+                        <th className="py-2 pl-3 text-right">{isEn ? 'Avg Loan' : 'Vay TB'}</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-paper-200 dark:divide-ink-800 tabular-nums">
-                      {bundle.rates.banks.map((b) => (
-                        <tr
-                          key={b.bank}
-                          onClick={() => setAnnualRate(b.m12)}
-                          className="cursor-pointer hover:bg-paper-100 dark:hover:bg-ink-800/50"
-                        >
-                          <td className="py-2.5 font-bold">{b.bank}</td>
-                          <td className="py-2.5 text-ink-500">{b.group}</td>
-                          <td className="py-2.5 text-right">{b.m1.toFixed(2)}%</td>
-                          <td className="py-2.5 text-right">{b.m3.toFixed(2)}%</td>
-                          <td className="py-2.5 text-right">{b.m6.toFixed(2)}%</td>
-                          <td className="py-2.5 text-right font-bold text-emerald-600">{b.m12.toFixed(2)}%</td>
-                          <td className="py-2.5 text-right">{b.m24.toFixed(2)}%</td>
-                          <td className="py-2.5 text-right text-amber-600 font-semibold">{b.loanAvg.toFixed(2)}%</td>
-                        </tr>
-                      ))}
+                      {bundle.rates.banks.map((b) => {
+                        const rowRates = rateChannel === 'online' && b.online ? b.online : b;
+                        const fmtRate = (v?: number) => (typeof v === 'number' && v > 0 ? `${v.toFixed(2)}%` : '—');
+                        return (
+                          <tr
+                            key={b.bank}
+                            onClick={() => setAnnualRate(rowRates.m12 || b.m12)}
+                            className="cursor-pointer hover:bg-paper-100 dark:hover:bg-ink-800/50"
+                          >
+                            <td className="py-2.5 pr-3 font-bold whitespace-nowrap">{b.bank}</td>
+                            <td className="py-2.5 pr-2 text-ink-500">{b.group}</td>
+                            <td className="py-2.5 text-right">{fmtRate(rowRates.m1)}</td>
+                            <td className="py-2.5 text-right">{fmtRate(rowRates.m3)}</td>
+                            <td className="py-2.5 text-right">{fmtRate(rowRates.m6)}</td>
+                            <td className="py-2.5 text-right font-bold text-emerald-600">{fmtRate(rowRates.m12)}</td>
+                            <td className="py-2.5 text-right">{fmtRate(rowRates.m18)}</td>
+                            <td className="py-2.5 text-right">{fmtRate(rowRates.m24)}</td>
+                            <td className="py-2.5 text-right">{fmtRate(rowRates.m36)}</td>
+                            <td className="py-2.5 pl-3 text-right text-amber-600 font-semibold">
+                              {typeof b.loanAvg === 'number' ? `${b.loanAvg.toFixed(2)}%` : '—'}
+                            </td>
+                          </tr>
+                        );
+                      })}
                     </tbody>
                   </table>
                 </div>

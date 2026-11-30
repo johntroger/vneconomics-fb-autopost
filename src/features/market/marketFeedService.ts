@@ -67,9 +67,9 @@ export const MARKET_MENU_ITEMS: MarketMenuItem[] = [
     path: '/lai-suat-ngan-hang/',
     titleVi: 'Lãi suất Ngân hàng & Vay',
     titleEn: 'Bank Deposit & Loan Rates',
-    descVi: 'So sánh lãi suất tiết kiệm & cho vay 12+ ngân hàng VN + Máy tính lãi',
-    descEn: 'Compare Vietnam Big4 & commercial bank deposit/loan rates + calculator',
-    sourceLabel: 'VNEconomics Banking Benchmark & Looker Studio',
+    descVi: 'So sánh lãi suất tiết kiệm tại quầy & online 30+ ngân hàng VN + Máy tính lãi',
+    descEn: 'Compare Vietnam 30+ commercial bank counter & online deposit rates + calculator',
+    sourceLabel: 'Techcombank Market Aggregator (30+ Banks) • Looker Studio',
     accentColor: '#059669',
   },
   {
@@ -111,15 +111,21 @@ export interface VcbRateItem {
   sell: number;
 }
 
-export interface BankRateItem {
-  bank: string;
-  group: string;
+export interface BankDepositTerms {
   m1: number;
   m3: number;
   m6: number;
   m12: number;
+  m18?: number;
   m24: number;
-  loanAvg: number;
+  m36?: number;
+}
+
+export interface BankRateItem extends BankDepositTerms {
+  bank: string;
+  group: string;
+  loanAvg?: number | null;
+  online?: BankDepositTerms | null;
 }
 
 export interface DefiProtocolItem {
@@ -187,6 +193,7 @@ export interface MarketBundle {
   };
   rates: {
     updatedAt: string;
+    sourceDate?: string | null;
     source: string;
     banks: BankRateItem[];
   };
