@@ -269,6 +269,21 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             ];
         }
     }
+    // 4d. Phòng Thí nghiệm DeFi (/mo-phong/defi-lab/)
+    elseif (count($segments) >= 2 && $segments[0] === 'mo-phong' && $segments[1] === 'defi-lab') {
+        $title = 'Phòng Thí nghiệm DeFi Định lượng & On-chain Testnet | VNEconomics';
+        $desc = 'Mô phỏng AMM DEX (Uniswap v2/v3), Tổn thất Tạm thời (IL), Lãi suất Đường gấp khúc & Thanh lý Lending, Staking Kép (Sandbox + Testnet), MEV Sandwich và Flash Loan trên dữ liệu thực.';
+        $bodyHtml = '<section><h1>' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . '</h1><p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p></section>';
+        $schemas[] = [
+            '@context' => 'https://schema.org',
+            '@type' => 'WebApplication',
+            'name' => 'VNEconomics DeFi Protocol & Quantitative Lab',
+            'applicationCategory' => 'EducationalApplication',
+            'operatingSystem' => 'Web',
+            'url' => $baseUrl . '/mo-phong/defi-lab/',
+            'description' => $desc,
+        ];
+    }
     // 5. Bài viết / Trang tĩnh / Hồ sơ Công khai (/<slug>/)
     elseif (count($segments) === 1) {
         $slug = vneSanitizeSlug($segments[0]);

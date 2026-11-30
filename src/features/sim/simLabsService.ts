@@ -4,6 +4,7 @@ import {
   claimPracticePoints,
   getPointsState,
   hasRegisteredAccount,
+  spendVnePoints,
 } from '../game/vneGameService.ts';
 
 export const VNE_EVM_TREASURY_ADDRESS = '0x1A81221CF769d8C3398b168Dc974D945ef9F0C26';
@@ -349,11 +350,88 @@ export const DEFI_HARVEST_BONUS_VNE = 20;
 export const DAO_VOTE_BONUS_VNE = 10;
 export const DAO_PROPOSE_BONUS_VNE = 25;
 
+export interface DefiPoolSpec {
+  id: string;
+  name: string;
+  protocol: string;
+  chainArch: 'cardano' | 'evm';
+  aprPct: number;
+  apyPct: number;
+  lockDays: number;
+  slashingRisk: boolean;
+  weiHex: string;
+  onChainLabel: string;
+  descVi: string;
+  descEn: string;
+}
+
+export const DEFI_POOL_CATALOG: DefiPoolSpec[] = [
+  {
+    id: 'cardano_spo',
+    name: 'Cardano Liquid SPO Pool',
+    protocol: 'Cardano Native (Ouroboros)',
+    chainArch: 'cardano',
+    aprPct: 4.5,
+    apyPct: 4.6,
+    lockDays: 0,
+    slashingRisk: false,
+    weiHex: '0x5af3107a4000',
+    onChainLabel: '0.0001 Testnet ETH / Preprod Proof',
+    descVi: 'Ủy quyền thanh khoản tự do (0 khóa gốc, 0 Slashing), nhận thưởng mỗi Epoch.',
+    descEn: 'Liquid native delegation (0 lockup, 0 slashing), rewards distributed per Epoch.',
+  },
+  {
+    id: 'evm_lst',
+    name: 'ETH Liquid Staking (stETH)',
+    protocol: 'Lido / EVM PoS',
+    chainArch: 'evm',
+    aprPct: 3.8,
+    apyPct: 3.87,
+    lockDays: 7,
+    slashingRisk: true,
+    weiHex: '0x5af3107a4000',
+    onChainLabel: '0.0001 Testnet ETH / Preprod Proof',
+    descVi: 'Nhận token đại diện stETH có thể đem thế chấp Lending; chịu rủi ro Slashing & hàng đợi rút.',
+    descEn: 'Receive liquid stETH usable as Lending collateral; carries validator slashing & unbonding queue risk.',
+  },
+  {
+    id: 'stable_vault',
+    name: 'USDC Lending Auto-Vault',
+    protocol: 'Aave v3 / Liqwid',
+    chainArch: 'evm',
+    aprPct: 11.4,
+    apyPct: 12.08,
+    lockDays: 0,
+    slashingRisk: false,
+    weiHex: '0x1c6bf52634000',
+    onChainLabel: '0.0005 Testnet ETH / Preprod Proof',
+    descVi: 'Lãi suất biến động theo Utilization Rate; tự động gộp lãi hàng ngày.',
+    descEn: 'Variable yield driven by pool Utilization Rate; daily auto-compounding.',
+  },
+  {
+    id: 'lp_autovault',
+    name: 'ADA/USDC LP Auto-Compound',
+    protocol: 'Minswap / Uniswap v3',
+    chainArch: 'cardano',
+    aprPct: 18.2,
+    apyPct: 19.95,
+    lockDays: 0,
+    slashingRisk: false,
+    weiHex: '0x1c6bf52634000',
+    onChainLabel: '0.0005 Testnet ETH / Preprod Proof',
+    descVi: 'Lợi suất cao từ phí giao dịch AMM + Farming, nhưng chịu rủi ro Impermanent Loss.',
+    descEn: 'High yield from AMM swap fees + farming incentives, exposed to Impermanent Loss.',
+  },
+];
+
 export interface DefiStakePosition {
   id: string;
   poolName: string;
   apyPct: number;
   stakedLabel: string;
+  mode: 'onchain' | 'sandbox';
+  principalVne: number;
+  autoCompound: boolean;
   chainFamily: 'evm' | 'cardano';
   network: string;
   txHash: string;
@@ -371,6 +449,9 @@ export function getDefiStakes(): DefiStakePosition[] {
       poolName: s.poolName,
       apyPct: Number(s.apyPct) || 12,
       stakedLabel: s.stakedLabel || 'Testnet Pool',
+      mode: s.mode === 'sandbox' ? 'sandbox' : 'onchain',
+      principalVne: Number(s.principalVne) || 0,
+      autoCompound: Boolean(s.autoCompound),
       chainFamily: s.chainFamily === 'cardano' ? 'cardano' : 'evm',
       network: s.network || 'Base Sepolia Testnet',
       txHash: s.txHash || '',
@@ -378,6 +459,110 @@ export function getDefiStakes(): DefiStakePosition[] {
       bonusVneAwarded: Number(s.bonusVneAwarded) || 0,
       stakedAt: s.stakedAt || new Date().toISOString(),
     }));
+}
+
+/**
+ * Computes live accrued VNE reward for a Sandbox stake (1 real minute = 1 simulated epoch/day).
+ */
+export function computeSandboxAccruedRewardVne(stake: DefiStakePosition, nowMs = Date.now()): number {
+  if (stake.mode !== 'sandbox' || stake.principalVne <= 0) return 0;
+  const elapsedMinutes = Math.max(0, (nowMs - new Date(stake.stakedAt).getTime()) / 60_000);
+  const simDays = Math.min(90, elapsedMinutes); // 1 min = 1 simulated day, cap 90 sim-days
+  const r = Math.max(0, stake.apyPct) / 100;
+  const yieldFactor = stake.autoCompound
+    ? Math.pow(1 + r / 365, simDays) - 1
+    : (r / 365) * simDays;
+  return Math.min(50, Math.max(0, Math.round(stake.principalVne * yieldFactor * 100) / 100));
+}
+
+export function stakeSandboxDefiPool(params: {
+  poolName: string;
+  apyPct: number;
+  amountVne: number;
+  autoCompound?: boolean;
+}): {
+  ok: boolean;
+  message: string;
+  stakes: DefiStakePosition[];
+} {
+  const isEn = getLanguage() === 'en';
+  const amount = Math.round(params.amountVne);
+  const current = getDefiStakes();
+  if (amount < 10 || amount > 500) {
+    return {
+      ok: false,
+      stakes: current,
+      message: isEn ? 'Sandbox stake must be between 10 and 500 VNE.' : 'Số VNE stake mô phỏng phải từ 10 đến 500 VNE.',
+    };
+  }
+
+  const spendRes = spendVnePoints(
+    amount,
+    isEn ? `DeFi Sandbox Stake (${params.poolName})` : `Stake DeFi Sandbox (${params.poolName})`,
+  );
+  if (!spendRes.ok) {
+    return { ok: false, stakes: current, message: spendRes.message };
+  }
+
+  const pos: DefiStakePosition = {
+    id: `sbx_${Date.now()}`,
+    poolName: params.poolName,
+    apyPct: params.apyPct,
+    stakedLabel: `${amount} VNE Sandbox`,
+    mode: 'sandbox',
+    principalVne: amount,
+    autoCompound: Boolean(params.autoCompound),
+    chainFamily: 'evm',
+    network: 'VNE Sandbox',
+    txHash: '',
+    explorerUrl: '#',
+    bonusVneAwarded: 0,
+    stakedAt: new Date().toISOString(),
+  };
+  const next = [pos, ...current];
+  safeWrite(KEY_DEFI_STAKES, next);
+  return {
+    ok: true,
+    stakes: next,
+    message: isEn
+      ? `Staked ${amount} VNE into ${params.poolName} (${params.apyPct}% APY)!`
+      : `Đã nạp ${amount} VNE vào ${params.poolName} (${params.apyPct}% APY)!`,
+  };
+}
+
+export function harvestSandboxDefiStake(stakeId: string): {
+  ok: boolean;
+  message: string;
+  stakes: DefiStakePosition[];
+} {
+  const isEn = getLanguage() === 'en';
+  const stakes = getDefiStakes();
+  const target = stakes.find((s) => s.id === stakeId && s.mode === 'sandbox');
+  if (!target) {
+    return { ok: false, message: isEn ? 'Sandbox stake not found.' : 'Không tìm thấy vị thế Sandbox.', stakes };
+  }
+
+  const yieldVne = Math.floor(computeSandboxAccruedRewardVne(target));
+  const totalReturn = target.principalVne + Math.max(1, yieldVne);
+  const claimRes = claimPracticePoints(
+    totalReturn,
+    isEn
+      ? `DeFi Sandbox Harvest (${target.poolName}: ${target.principalVne} + ${Math.max(1, yieldVne)} yield)`
+      : `Thu hoạch DeFi Sandbox (${target.poolName}: ${target.principalVne} gốc + ${Math.max(1, yieldVne)} lãi)`,
+  );
+  if (!claimRes.ok) {
+    return { ok: false, message: claimRes.message, stakes };
+  }
+
+  const next = stakes.filter((s) => s.id !== stakeId);
+  safeWrite(KEY_DEFI_STAKES, next);
+  return {
+    ok: true,
+    stakes: next,
+    message: isEn
+      ? `Harvested ${target.poolName}: +${totalReturn} VNE (${target.principalVne} principal + ${Math.max(1, yieldVne)} yield)!`
+      : `Đã tất toán ${target.poolName}: nhận +${totalReturn} VNE (${target.principalVne} gốc + ${Math.max(1, yieldVne)} lãi)!`,
+  };
 }
 
 export function recordOnChainDefiStake(params: {
@@ -425,6 +610,9 @@ export function recordOnChainDefiStake(params: {
     poolName: params.poolName,
     apyPct: params.apyPct,
     stakedLabel: params.stakedLabel,
+    mode: 'onchain',
+    principalVne: 0,
+    autoCompound: true,
     chainFamily: params.chainFamily,
     network: params.network,
     txHash: cleanTx,
