@@ -4,6 +4,7 @@ import {
   ArrowLeft,
   ArrowRight,
   Award,
+  BookOpen,
   Bot,
   Check,
   ChevronRight,
@@ -173,6 +174,235 @@ const SkillCoverVisual: React.FC<{
         </span>
       </div>
     </div>
+  );
+};
+
+const SkillInstallGuideSection: React.FC<{ isEn: boolean; compact?: boolean }> = ({
+  isEn,
+  compact = false,
+}) => {
+  const [activeTab, setActiveTab] = useState<'gemini' | 'chatgpt' | 'claude' | 'cli'>('gemini');
+  const [copiedStarter, setCopiedStarter] = useState(false);
+
+  const starterWrapper = isEn
+    ? 'Read and strictly follow the SKILL.md rules pasted/attached below. Confirm you have loaded the role and workflow, then wait for my document or task.'
+    : 'Hãy đọc kỹ và tuân thủ tuyệt đối bộ quy tắc SKILL.md tôi dán/đính kèm dưới đây. Xác nhận đã nạp xong vai trò và quy trình, sau đó chờ tôi gửi tài liệu hoặc yêu cầu cụ thể.';
+
+  const tabs: Array<{ id: 'gemini' | 'chatgpt' | 'claude' | 'cli'; label: string; badge: string }> = [
+    { id: 'gemini', label: 'Google Gemini (Web)', badge: 'Gems' },
+    { id: 'chatgpt', label: 'ChatGPT (Web)', badge: 'Custom GPT / Chat' },
+    { id: 'claude', label: 'Claude (Web)', badge: 'Skills / Projects' },
+    { id: 'cli', label: isEn ? 'IDE / CLI Agents' : 'IDE / CLI Agents', badge: 'Antigravity • Cursor' },
+  ];
+
+  const guideContent: Record<
+    'gemini' | 'chatgpt' | 'claude' | 'cli',
+    { title: string; summary: string; steps: string[]; tip: string }
+  > = isEn
+    ? {
+        gemini: {
+          title: 'How to install a GitHub Skill (SKILL.md) into Google Gemini Web (gemini.google.com)',
+          summary:
+            'Google Gemini Web does not read raw GitHub folder structures automatically—you simply copy the SKILL.md text (or upload extracted files) into a Gemini Gem to reuse forever.',
+          steps: [
+            'Open the official GitHub link of the Skill (or extract the downloaded .zip), click the SKILL.md file, and click "Copy raw file" (or download the .md file).',
+            'Open gemini.google.com -> go to "Explore Gems" -> click "New Gem".',
+            'Name your Gem (e.g., "Q1 Paper Reviewer"), paste the SKILL.md content into the "Instructions" box, and upload any extra reference files under "Knowledge".',
+            'Click "Save". From now on, open that Gem and attach your Word/PDF draft to run the Skill.',
+          ],
+          tip: 'Quick shortcut without creating a Gem: open any new Gemini chat, paste the SKILL.md text (or paste the GitHub link if Gemini search is enabled) with the starter prompt below.',
+        },
+        chatgpt: {
+          title: 'How to install a GitHub Skill (SKILL.md) into ChatGPT Web (chatgpt.com)',
+          summary:
+            'Use Custom GPTs (Plus/Team) or direct file upload in ChatGPT Free so ChatGPT follows the exact workflow instead of giving generic replies.',
+          steps: [
+            'Open the GitHub link -> open SKILL.md -> click "Copy raw file" (or click Code -> Download ZIP on GitHub to grab all files).',
+            'On chatgpt.com: go to "Explore GPTs" -> "Create" -> "Configure" (or create a Project).',
+            'Paste the SKILL.md content into "Instructions". If the pack includes Python scripts (.py) or reference guides, upload them under "Knowledge" and check "Code Interpreter".',
+            'Save (choose "Only me") and start chatting with your document.',
+          ],
+          tip: 'On ChatGPT Free: click the "+" button in a new chat, upload the SKILL.md or .zip file directly, and send the starter prompt below.',
+        },
+        claude: {
+          title: 'How to install a GitHub Skill (SKILL.md) into Claude Web (claude.ai)',
+          summary:
+            'Claude natively supports the SKILL.md standard via Customize -> Skills as well as Claude Projects.',
+          steps: [
+            'Download the Skill .zip (Make-in-VNE or GitHub Code -> Download ZIP), or open SKILL.md on GitHub and copy its raw text.',
+            'Method 1 (Native Skills): In claude.ai, open Settings / Customize -> Skills -> upload the Skill .zip or SKILL.md folder.',
+            'Method 2 (Claude Projects): Create a new Project -> paste SKILL.md into "Project Instructions" and upload any companion references into "Project Knowledge".',
+            'Attach your thesis, financial sheet, or draft inside that Project and ask Claude to execute.',
+          ],
+          tip: 'Claude Projects keep your Skill instructions separate from chat history, saving context tokens across long sessions.',
+        },
+        cli: {
+          title: 'How to install into Antigravity, Claude Code, Cursor & Codex (1-Line CLI)',
+          summary:
+            'Desktop/IDE coding agents read local .skills directories and support the open `npx skills add` installer directly.',
+          steps: [
+            'Unlock the Skill to reveal its CLI command (for example: `npx skills add obra/superpowers`).',
+            'Run that command in your project terminal—it auto-detects Antigravity, Claude Code, Cursor, and Codex.',
+            'Or manually copy the extracted Skill folder into `.claude/skills/`, `.gemini/skills/`, or `.cursor/skills/`.',
+            'Mention the task in chat; the agent dynamically loads SKILL.md only when needed.',
+          ],
+          tip: 'Never load 50+ skills into one workspace at once—keep only the 3–5 skills active for your current project.',
+        },
+      }
+    : {
+        gemini: {
+          title: 'Cách cài đặt Skill từ link GitHub vào Google Gemini bản Web (gemini.google.com)',
+          summary:
+            'Bản web Gemini không tự quét thư mục GitHub phức tạp; bạn chỉ cần copy nội dung file SKILL.md (hoặc tải file lên) vào tính năng Gemini Gem để dùng lâu dài.',
+          steps: [
+            'Mở link GitHub chính thức của Skill (hoặc giải nén file .zip vừa tải), bấm vào tệp SKILL.md rồi bấm biểu tượng "Copy raw file" (sao chép toàn bộ nội dung).',
+            'Truy cập gemini.google.com -> chọn "Khám phá Gem (Explore Gems)" -> bấm "Tạo Gem mới (New Gem)".',
+            'Đặt tên Gem (ví dụ: "Phản biện Q1"), dán toàn bộ nội dung SKILL.md vào ô "Hướng dẫn (Instructions)". Nếu gói có thêm file tài liệu/script đi kèm, bấm tải lên ở mục Kiến thức.',
+            'Bấm "Lưu". Từ nay mỗi lần làm việc, bạn chỉ cần mở Gem đó và đính kèm file Word/PDF của mình.',
+          ],
+          tip: 'Mẹo dùng nhanh không cần tạo Gem: mở cuộc trò chuyện mới trên Gemini, dán thẳng nội dung SKILL.md (hoặc dán link GitHub trực tiếp vào khung chat nếu bật tìm kiếm) kèm câu lệnh mồi bên dưới.',
+        },
+        chatgpt: {
+          title: 'Cách cài đặt Skill từ link GitHub vào ChatGPT bản Web (chatgpt.com)',
+          summary:
+            'Bạn có thể tạo Custom GPT riêng (bản Plus/Team) hoặc tải thẳng file SKILL.md / .zip vào khung chat miễn phí để ép ChatGPT chạy đúng quy trình chuẩn.',
+          steps: [
+            'Mở link GitHub -> bấm vào file SKILL.md -> bấm "Copy raw file" (hoặc bấm nút xanh Code -> Download ZIP để tải cả thư mục về máy).',
+            'Trên chatgpt.com: vào "Explore GPTs" -> bấm "Create" -> chuyển sang tab "Configure" (hoặc dùng tính năng Projects).',
+            'Dán nội dung SKILL.md vào ô "Instructions". Nếu Skill có file tham chiếu hoặc script Python (.py), tải lên mục "Knowledge" và tick chọn "Code Interpreter".',
+            'Lưu lại ở chế độ "Only me" (Chỉ mình tôi) để tái sử dụng cho mọi báo cáo/khóa luận sau này.',
+          ],
+          tip: 'Nếu dùng ChatGPT bản Miễn phí (Free): bấm dấu "+" trong khung chat mới, tải thẳng file SKILL.md hoặc file .zip lên rồi gửi kèm câu lệnh mồi bên dưới.',
+        },
+        claude: {
+          title: 'Cách cài đặt Skill từ link GitHub vào Claude bản Web (claude.ai)',
+          summary:
+            'Claude là nền tảng khai sinh chuẩn SKILL.md nên hỗ trợ cực tốt qua cả tính năng Skills (Customize) lẫn Claude Projects.',
+          steps: [
+            'Tải file .zip (gói Make-in-VNE hoặc bấm Code -> Download ZIP trên GitHub), hoặc mở SKILL.md trên GitHub và sao chép nội dung.',
+            'Cách 1 (Upload trực tiếp Skills): Trong claude.ai, vào Customize -> Skills -> tải lên file .zip hoặc thư mục chứa SKILL.md.',
+            'Cách 2 (Claude Projects): Tạo một Project mới -> dán nội dung SKILL.md vào phần "Project Instructions" và tải các file phụ trợ vào "Project Knowledge".',
+            'Mở cuộc trò chuyện trong Project đó, đính kèm bài viết/số liệu và yêu cầu Claude thực hiện.',
+          ],
+          tip: 'Dùng Claude Projects giúp tách biệt bộ quy tắc Skill khỏi lịch sử chat, tránh bị AI quên hướng dẫn khi hội thoại dài.',
+        },
+        cli: {
+          title: 'Cách cài đặt vào Antigravity, Claude Code, Cursor & Codex (1 dòng lệnh)',
+          summary:
+            'Các AI Coding Agent trên máy tính đọc trực tiếp thư mục chứa SKILL.md và hỗ trợ cài tự động qua `npx skills add`.',
+          steps: [
+            'Mở khóa Skill trên sàn để lấy lệnh CLI chuẩn (ví dụ: `npx skills add obra/superpowers`).',
+            'Mở Terminal trong thư mục dự án và chạy lệnh trên — công cụ sẽ tự nhận diện Antigravity, Claude Code, Cursor hoặc Codex.',
+            'Hoặc copy thủ công thư mục Skill vào `.claude/skills/`, `.gemini/skills/` hay `.cursor/skills/`.',
+            'Ra lệnh bằng ngôn ngữ tự nhiên; Agent sẽ tự động nạp đúng SKILL.md khi gặp tác vụ tương ứng.',
+          ],
+          tip: 'Chỉ nên kích hoạt 3–5 Skills liên quan trực tiếp đến dự án hiện tại để giữ tốc độ phản hồi nhanh và chính xác.',
+        },
+      };
+
+  const active = guideContent[activeTab];
+
+  const handleCopyStarter = () => {
+    navigator.clipboard?.writeText(starterWrapper);
+    setCopiedStarter(true);
+    setTimeout(() => setCopiedStarter(false), 2000);
+  };
+
+  return (
+    <section
+      id="huong-dan-cai-dat"
+      className={`rounded-2xl border border-slate-200 dark:border-ink-800 bg-white dark:bg-ink-900 ${
+        compact ? 'p-5 sm:p-6' : 'p-5 sm:p-7'
+      } space-y-5`}
+    >
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="space-y-1">
+          <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#046bd2] dark:text-sky-400">
+            <BookOpen className="w-3.5 h-3.5" />
+            {isEn ? 'Beginner Friendly Guide • Web & IDE' : 'Hướng dẫn cho người mới • Bản Web & IDE'}
+          </div>
+          <h2 className="font-serif text-xl sm:text-2xl font-bold text-ink-950 dark:text-paper-50">
+            {isEn
+              ? 'How to Use a GitHub Skill Link in Gemini, ChatGPT & Claude Web'
+              : 'Hướng dẫn Dán Link GitHub & Dùng AI Skill trên Gemini, ChatGPT, Claude (Bản Web)'}
+          </h2>
+        </div>
+      </div>
+
+      {/* Platform Tabs */}
+      <div className="flex flex-wrap gap-2 border-b border-slate-200 dark:border-ink-800 pb-3">
+        {tabs.map((tab) => {
+          const isSelected = activeTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setActiveTab(tab.id)}
+              className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all border ${
+                isSelected
+                  ? 'bg-[#046bd2] text-white border-[#046bd2] shadow-sm'
+                  : 'bg-slate-50 dark:bg-ink-950 text-ink-700 dark:text-ink-300 border-slate-200 dark:border-ink-800 hover:border-[#046bd2]'
+              }`}
+            >
+              <span>{tab.label}</span>
+              <span
+                className={`px-1.5 py-0.5 rounded text-[10px] font-semibold ${
+                  isSelected ? 'bg-white/20 text-white' : 'bg-slate-200/80 dark:bg-ink-800 text-ink-600 dark:text-ink-400'
+                }`}
+              >
+                {tab.badge}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Active Guide Body */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div className="lg:col-span-7 space-y-3">
+          <h3 className="text-sm sm:text-base font-extrabold text-ink-950 dark:text-paper-50">{active.title}</h3>
+          <p className="text-xs sm:text-sm text-ink-600 dark:text-ink-400 leading-relaxed">{active.summary}</p>
+          <ol className="space-y-2.5 pt-1">
+            {active.steps.map((step, i) => (
+              <li key={step} className="flex items-start gap-2.5 text-xs text-ink-800 dark:text-ink-200">
+                <span className="w-5 h-5 rounded-full bg-[#046bd2] text-white font-bold flex items-center justify-center shrink-0 text-[11px]">
+                  {i + 1}
+                </span>
+                <span className="pt-0.5 leading-relaxed">{step}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div className="lg:col-span-5 space-y-3">
+          <div className="p-4 rounded-xl bg-sky-50/80 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-900 space-y-1.5">
+            <div className="text-xs font-bold text-[#046bd2] dark:text-sky-400">
+              {isEn ? 'Pro Tip for Web Users' : 'Mẹo dùng nhanh trên trình duyệt'}
+            </div>
+            <p className="text-xs text-ink-700 dark:text-ink-300 leading-relaxed">{active.tip}</p>
+          </div>
+
+          <div className="rounded-xl bg-slate-950 text-slate-100 p-4 space-y-2.5 border border-slate-800">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-amber-300">
+                {isEn ? 'Starter Prompt (Copy & Paste First)' : 'Câu lệnh mồi (Dán trước khi chạy Skill)'}
+              </span>
+              <button
+                type="button"
+                onClick={handleCopyStarter}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-semibold text-white"
+              >
+                {copiedStarter ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                {copiedStarter ? (isEn ? 'Copied!' : 'Đã chép!') : isEn ? 'Copy' : 'Sao chép'}
+              </button>
+            </div>
+            <p className="font-mono text-[11px] leading-relaxed text-slate-200 bg-black/40 p-3 rounded-lg border border-white/10">
+              {starterWrapper}
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 };
 
@@ -662,6 +892,9 @@ const SkillDetailView: React.FC<{ slug: string }> = ({ slug }) => {
           </div>
         </div>
       )}
+
+      {/* Interactive Web AI Install Guide */}
+      <SkillInstallGuideSection isEn={isEn} compact />
 
       {/* AEO / GEO FAQ Section */}
       {skill.faqs.length > 0 && (
@@ -1229,6 +1462,9 @@ export const SkillsMarketplacePage: React.FC = () => {
             </section>
           </div>
         </div>
+
+        {/* Interactive Web AI Install Guide (Gemini, ChatGPT, Claude) */}
+        <SkillInstallGuideSection isEn={isEn} />
 
         {/* Marketplace AEO/GEO FAQ Block */}
         <section className="rounded-2xl border border-slate-200 dark:border-ink-800 bg-white dark:bg-ink-900 p-5 sm:p-7 space-y-4">
