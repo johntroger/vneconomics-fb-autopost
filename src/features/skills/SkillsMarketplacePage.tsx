@@ -189,8 +189,8 @@ const SkillInstallGuideSection: React.FC<{ isEn: boolean; compact?: boolean }> =
     : 'Hãy đọc kỹ và tuân thủ tuyệt đối bộ quy tắc SKILL.md tôi dán/đính kèm dưới đây. Xác nhận đã nạp xong vai trò và quy trình, sau đó chờ tôi gửi tài liệu hoặc yêu cầu cụ thể.';
 
   const tabs: Array<{ id: 'gemini' | 'chatgpt' | 'claude' | 'cli'; label: string; badge: string }> = [
-    { id: 'gemini', label: 'Google Gemini (Web)', badge: 'Gems' },
-    { id: 'chatgpt', label: 'ChatGPT (Web)', badge: 'Custom GPT / Chat' },
+    { id: 'gemini', label: 'Google Gemini (Web)', badge: 'Skills (/ & @)' },
+    { id: 'chatgpt', label: 'ChatGPT (Web)', badge: 'Skills / Projects' },
     { id: 'claude', label: 'Claude (Web)', badge: 'Skills / Projects' },
     { id: 'cli', label: isEn ? 'IDE / CLI Agents' : 'IDE / CLI Agents', badge: 'Antigravity • Cursor' },
   ];
@@ -203,26 +203,26 @@ const SkillInstallGuideSection: React.FC<{ isEn: boolean; compact?: boolean }> =
         gemini: {
           title: 'How to install a GitHub Skill (SKILL.md) into Google Gemini Web (gemini.google.com)',
           summary:
-            'Google Gemini Web does not read raw GitHub folder structures automatically—you simply copy the SKILL.md text (or upload extracted files) into a Gemini Gem to reuse forever.',
+            'Google has replaced standalone Gems with native Skills built on the open SKILL.md standard—letting you invoke and stack multiple skills directly inside any normal Gemini chat.',
           steps: [
             'Open the official GitHub link of the Skill (or extract the downloaded .zip), click the SKILL.md file, and click "Copy raw file" (or download the .md file).',
-            'Open gemini.google.com -> go to "Explore Gems" -> click "New Gem".',
-            'Name your Gem (e.g., "Q1 Paper Reviewer"), paste the SKILL.md content into the "Instructions" box, and upload any extra reference files under "Knowledge".',
-            'Click "Save". From now on, open that Gem and attach your Word/PDF draft to run the Skill.',
+            'Open gemini.google.com -> go to the Skills menu (or Settings -> Skills) -> click "Create Skill".',
+            'Name your Skill (e.g., "Q1 Paper Reviewer"), paste the SKILL.md content into the instructions box, and attach any companion reference files from Google Drive or your device.',
+            'Save it. In any chat—new or existing—simply type `/` or `@` followed by the Skill name to trigger it (you can stack multiple Skills in one prompt).',
           ],
-          tip: 'Quick shortcut without creating a Gem: open any new Gemini chat, paste the SKILL.md text (or paste the GitHub link if Gemini search is enabled) with the starter prompt below.',
+          tip: 'Quick shortcut: in any Gemini chat, paste the SKILL.md text (or paste the GitHub link directly if web search is enabled) with the starter prompt below.',
         },
         chatgpt: {
           title: 'How to install a GitHub Skill (SKILL.md) into ChatGPT Web (chatgpt.com)',
           summary:
-            'Use Custom GPTs (Plus/Team) or direct file upload in ChatGPT Free so ChatGPT follows the exact workflow instead of giving generic replies.',
+            'OpenAI retired standalone Custom GPTs in favor of modular Skills / Plugins and ChatGPT Projects—making SKILL.md files portable directly into your workspace.',
           steps: [
             'Open the GitHub link -> open SKILL.md -> click "Copy raw file" (or click Code -> Download ZIP on GitHub to grab all files).',
-            'On chatgpt.com: go to "Explore GPTs" -> "Create" -> "Configure" (or create a Project).',
-            'Paste the SKILL.md content into "Instructions". If the pack includes Python scripts (.py) or reference guides, upload them under "Knowledge" and check "Code Interpreter".',
-            'Save (choose "Only me") and start chatting with your document.',
+            'Method 1 (ChatGPT Skills / Plugins): Open Skills in your ChatGPT workspace -> create a new Skill -> paste the SKILL.md content into Instructions and upload any companion scripts (.py) or docs as Reference files.',
+            'Method 2 (ChatGPT Projects): Click "New Project" in the left sidebar -> paste SKILL.md into "Project Instructions" and upload extra files under "Project Files".',
+            'Open a chat inside that Project or invoke your Skill directly, attach your draft/spreadsheet, and run the workflow.',
           ],
-          tip: 'On ChatGPT Free: click the "+" button in a new chat, upload the SKILL.md or .zip file directly, and send the starter prompt below.',
+          tip: 'On ChatGPT Free: click the "+" button in any new chat, upload the SKILL.md or .zip file directly, and send the starter prompt below.',
         },
         claude: {
           title: 'How to install a GitHub Skill (SKILL.md) into Claude Web (claude.ai)',
@@ -232,9 +232,9 @@ const SkillInstallGuideSection: React.FC<{ isEn: boolean; compact?: boolean }> =
             'Download the Skill .zip (Make-in-VNE or GitHub Code -> Download ZIP), or open SKILL.md on GitHub and copy its raw text.',
             'Method 1 (Native Skills): In claude.ai, open Settings / Customize -> Skills -> upload the Skill .zip or SKILL.md folder.',
             'Method 2 (Claude Projects): Create a new Project -> paste SKILL.md into "Project Instructions" and upload any companion references into "Project Knowledge".',
-            'Attach your thesis, financial sheet, or draft inside that Project and ask Claude to execute.',
+            'Attach your thesis, financial sheet, or draft inside that Project and invoke `/skill-name` or ask Claude to execute.',
           ],
-          tip: 'Claude Projects keep your Skill instructions separate from chat history, saving context tokens across long sessions.',
+          tip: 'Claude Skills use progressive loading—instructions stay compact until triggered, saving context tokens across long sessions.',
         },
         cli: {
           title: 'How to install into Antigravity, Claude Code, Cursor & Codex (1-Line CLI)',
@@ -253,24 +253,24 @@ const SkillInstallGuideSection: React.FC<{ isEn: boolean; compact?: boolean }> =
         gemini: {
           title: 'Cách cài đặt Skill từ link GitHub vào Google Gemini bản Web (gemini.google.com)',
           summary:
-            'Bản web Gemini không tự quét thư mục GitHub phức tạp; bạn chỉ cần copy nội dung file SKILL.md (hoặc tải file lên) vào tính năng Gemini Gem để dùng lâu dài.',
+            'Google đã chuyển đổi Gems cũ sang hệ thống Skills chuẩn mở (SKILL.md), cho phép bạn gọi và kết hợp nhiều Skill ngay trong khung chat Gemini bình thường.',
           steps: [
             'Mở link GitHub chính thức của Skill (hoặc giải nén file .zip vừa tải), bấm vào tệp SKILL.md rồi bấm biểu tượng "Copy raw file" (sao chép toàn bộ nội dung).',
-            'Truy cập gemini.google.com -> chọn "Khám phá Gem (Explore Gems)" -> bấm "Tạo Gem mới (New Gem)".',
-            'Đặt tên Gem (ví dụ: "Phản biện Q1"), dán toàn bộ nội dung SKILL.md vào ô "Hướng dẫn (Instructions)". Nếu gói có thêm file tài liệu/script đi kèm, bấm tải lên ở mục Kiến thức.',
-            'Bấm "Lưu". Từ nay mỗi lần làm việc, bạn chỉ cần mở Gem đó và đính kèm file Word/PDF của mình.',
+            'Truy cập gemini.google.com -> mở mục Skills (hoặc Cài đặt -> Skills) -> chọn tạo Skill mới.',
+            'Đặt tên Skill (ví dụ: "Phản biện Q1"), dán toàn bộ nội dung SKILL.md vào phần hướng dẫn và đính kèm thêm tài liệu tham chiếu từ máy hoặc Google Drive nếu có.',
+            'Lưu lại. Khi chat ở bất kỳ cuộc hội thoại nào, chỉ cần gõ `/` hoặc `@` kèm tên Skill để gọi (có thể gọi chồng nhiều Skill cùng lúc).',
           ],
-          tip: 'Mẹo dùng nhanh không cần tạo Gem: mở cuộc trò chuyện mới trên Gemini, dán thẳng nội dung SKILL.md (hoặc dán link GitHub trực tiếp vào khung chat nếu bật tìm kiếm) kèm câu lệnh mồi bên dưới.',
+          tip: 'Mẹo dùng nhanh: mở một cuộc trò chuyện mới trên Gemini, dán thẳng nội dung SKILL.md (hoặc dán link GitHub nếu đang bật tìm kiếm web) kèm câu lệnh mồi bên dưới.',
         },
         chatgpt: {
           title: 'Cách cài đặt Skill từ link GitHub vào ChatGPT bản Web (chatgpt.com)',
           summary:
-            'Bạn có thể tạo Custom GPT riêng (bản Plus/Team) hoặc tải thẳng file SKILL.md / .zip vào khung chat miễn phí để ép ChatGPT chạy đúng quy trình chuẩn.',
+            'OpenAI đã ngừng mô hình Custom GPTs cũ để chuyển sang hệ thống Skills / Plugins và ChatGPT Projects — rất thuận tiện để nạp trực tiếp chuẩn SKILL.md.',
           steps: [
             'Mở link GitHub -> bấm vào file SKILL.md -> bấm "Copy raw file" (hoặc bấm nút xanh Code -> Download ZIP để tải cả thư mục về máy).',
-            'Trên chatgpt.com: vào "Explore GPTs" -> bấm "Create" -> chuyển sang tab "Configure" (hoặc dùng tính năng Projects).',
-            'Dán nội dung SKILL.md vào ô "Instructions". Nếu Skill có file tham chiếu hoặc script Python (.py), tải lên mục "Knowledge" và tick chọn "Code Interpreter".',
-            'Lưu lại ở chế độ "Only me" (Chỉ mình tôi) để tái sử dụng cho mọi báo cáo/khóa luận sau này.',
+            'Cách 1 (ChatGPT Skills / Plugins): Vào mục Skills trong tài khoản ChatGPT -> tạo Skill mới -> dán nội dung SKILL.md vào phần Instructions và tải các file phụ trợ/script (.py) vào Reference files.',
+            'Cách 2 (ChatGPT Projects): Chọn "New Project" ở thanh bên trái -> dán nội dung SKILL.md vào "Project Instructions" và tải tài liệu đính kèm vào "Project Files".',
+            'Mở khung chat trong Project hoặc gọi Skill vừa tạo, đính kèm bài viết/bảng số liệu và yêu cầu thực thi.',
           ],
           tip: 'Nếu dùng ChatGPT bản Miễn phí (Free): bấm dấu "+" trong khung chat mới, tải thẳng file SKILL.md hoặc file .zip lên rồi gửi kèm câu lệnh mồi bên dưới.',
         },
@@ -282,9 +282,9 @@ const SkillInstallGuideSection: React.FC<{ isEn: boolean; compact?: boolean }> =
             'Tải file .zip (gói Make-in-VNE hoặc bấm Code -> Download ZIP trên GitHub), hoặc mở SKILL.md trên GitHub và sao chép nội dung.',
             'Cách 1 (Upload trực tiếp Skills): Trong claude.ai, vào Customize -> Skills -> tải lên file .zip hoặc thư mục chứa SKILL.md.',
             'Cách 2 (Claude Projects): Tạo một Project mới -> dán nội dung SKILL.md vào phần "Project Instructions" và tải các file phụ trợ vào "Project Knowledge".',
-            'Mở cuộc trò chuyện trong Project đó, đính kèm bài viết/số liệu và yêu cầu Claude thực hiện.',
+            'Mở cuộc trò chuyện trong Project đó, đính kèm bài viết/số liệu và gõ `/ten-skill` hoặc yêu cầu Claude thực hiện.',
           ],
-          tip: 'Dùng Claude Projects giúp tách biệt bộ quy tắc Skill khỏi lịch sử chat, tránh bị AI quên hướng dẫn khi hội thoại dài.',
+          tip: 'Skills trên Claude nạp theo ngữ cảnh (progressive loading), giúp tiết kiệm token khi làm việc với bản thảo dài.',
         },
         cli: {
           title: 'Cách cài đặt vào Antigravity, Claude Code, Cursor & Codex (1 dòng lệnh)',
