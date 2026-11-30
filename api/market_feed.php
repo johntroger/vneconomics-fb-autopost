@@ -365,10 +365,11 @@ function vneNormalizeBankKey(string $name): string {
     if (str_contains($lower, 'bvbank') || str_contains($lower, 'viet capital')) {
         return 'bvbank';
     }
-    if (str_contains($lower, 'mb')) {
+    $alnum = preg_replace('/[^a-z0-9]/', '', $lower) ?? $lower;
+    if ($alnum === 'mb' || $alnum === 'mbbank') {
         return 'mbbank';
     }
-    return preg_replace('/[^a-z0-9]/', '', $lower) ?? $lower;
+    return $alnum;
 }
 
 function vneDetectBankGroup(string $bankName): string {
@@ -541,14 +542,14 @@ function vneFetchTechcombankRates(): ?array {
 }
 
 function vneGetBankRatesFeed(): array {
-    $cached = vneCacheGet('market_rates_tcb_v1', 21600, 'market');
+    $cached = vneCacheGet('market_rates_tcb_v2', 21600, 'market');
     if (is_array($cached) && !empty($cached['banks'])) {
         return $cached;
     }
 
     $live = vneFetchTechcombankRates();
     if (is_array($live) && !empty($live['banks'])) {
-        vneCacheSet('market_rates_tcb_v1', $live, 'market');
+        vneCacheSet('market_rates_tcb_v2', $live, 'market');
         return $live;
     }
 
