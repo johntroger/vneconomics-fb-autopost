@@ -70,6 +70,15 @@ if ($type === 'market') {
     foreach ($corePaths as $p) {
         echo "  <url><loc>{$baseUrl}{$p}</loc><changefreq>daily</changefreq><priority>0.8</priority></url>\n";
     }
+    $skillsJsonPath = dirname(__DIR__) . '/skills-seo-index.json';
+    if (file_exists($skillsJsonPath)) {
+        $skillsData = json_decode((string)@file_get_contents($skillsJsonPath), true);
+        foreach (($skillsData['skills'] ?? []) as $sk) {
+            if (!empty($sk['slug'])) {
+                echo "  <url><loc>{$baseUrl}/ai-skills/{$sk['slug']}/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>\n";
+            }
+        }
+    }
 } elseif ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
     $seoJson = null;
     $loadSeoJson = static function () use (&$seoJson): array {

@@ -144,18 +144,106 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
     // 4b. Sàn AI Skills (/ai-skills/ và /ai-skills/<slug>/)
     elseif (count($segments) >= 1 && $segments[0] === 'ai-skills') {
         $skillSlug = count($segments) >= 2 ? vneSanitizeSlug($segments[1]) : '';
-        $title = $skillSlug !== ''
-            ? ucwords(str_replace('-', ' ', $skillSlug)) . ' | Sàn AI Skills VNEconomics'
-            : 'Sàn AI Skills cho AI Agents | VNEconomics';
-        $desc = 'Kho AI Skills chuẩn học thuật & thực chiến dành cho Claude, Gemini, Cursor & AI Agents tại VNEconomics (mở khóa bằng 10 VNE Points, 0đ tiền thật).';
-        $schemas[] = [
-            '@context'            => 'https://schema.org',
-            '@type'               => 'SoftwareApplication',
-            'name'                => $title,
-            'applicationCategory' => 'EducationalApplication',
-            'operatingSystem'     => 'Web',
-            'offers'              => ['@type' => 'Offer', 'price' => '0', 'priceCurrency' => 'VND'],
-        ];
+        $skillsJsonPath = dirname(__DIR__) . '/skills-seo-index.json';
+        $skillsIndex = file_exists($skillsJsonPath) ? json_decode((string)@file_get_contents($skillsJsonPath), true) : null;
+        $skillsList = is_array($skillsIndex['skills'] ?? null) ? $skillsIndex['skills'] : [];
+
+        if ($skillSlug !== '') {
+            $matchedSkill = null;
+            foreach ($skillsList as $sk) {
+                if (($sk['slug'] ?? '') === $skillSlug) {
+                    $matchedSkill = $sk;
+                    break;
+                }
+            }
+            if ($matchedSkill) {
+                $title = $matchedSkill['title'] . ' | Sàn AI Skills VNEconomics';
+                $desc = $matchedSkill['tldrAnswer'] ?: $matchedSkill['shortDesc'];
+                $h = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
+                $useCasesHtml = '';
+                foreach (($matchedSkill['useCases'] ?? []) as $uc) {
+                    $useCasesHtml .= '<li>' . $h((string)$uc) . '</li>';
+                }
+                $faqHtml = '';
+                $faqEntities = [];
+                foreach (($matchedSkill['faqs'] ?? []) as $fq) {
+                    $q = (string)($fq['q'] ?? '');
+                    $a = (string)($fq['a'] ?? '');
+                    if ($q !== '' && $a !== '') {
+                        $faqHtml .= '<h3>' . $h($q) . '</h3><p>' . $h($a) . '</p>';
+                        $faqEntities[] = [
+                            '@type' => 'Question',
+                            'name' => $q,
+                            'acceptedAnswer' => ['@type' => 'Answer', 'text' => $a],
+                        ];
+                    }
+                }
+                $sourceLine = !empty($matchedSkill['sourceUrl'])
+                    ? '<p><strong>Nguồn gốc chính thức:</strong> <a href="' . $h((string)$matchedSkill['sourceUrl']) . '" rel="noopener noreferrer">' . $h((string)$matchedSkill['sourceRepo']) . '</a>' . (!empty($matchedSkill['githubStars']) ? ' (GitHub Stars: ' . $h((string)$matchedSkill['githubStars']) . ')' : '') . '</p>'
+                    : '';
+                $bodyHtml = '<article>'
+                    . '<h1>' . $h((string)$matchedSkill['title']) . '</h1>'
+                    . '<section aria-label="Tóm tắt nhanh TL;DR"><h2>Tóm tắt nhanh (TL;DR)</h2><p><strong>' . $h((string)$matchedSkill['tldrAnswer']) . '</strong></p></section>'
+                    . '<p>' . $h((string)$matchedSkill['summary']) . '</p>'
+                    . '<p><strong>Tác giả / Tổ chức:</strong> ' . $h((string)$matchedSkill['authorOrg']) . ' | <strong>Giấy phép:</strong> ' . $h((string)$matchedSkill['license']) . '</p>'
+                    . $sourceLine
+                    . ($useCasesHtml !== '' ? '<h2>Ứng dụng thực tế</h2><ul>' . $useCasesHtml . '</ul>' : '')
+                    . ($faqHtml !== '' ? '<section><h2>Câu hỏi thường gặp (FAQ)</h2>' . $faqHtml . '</section>' : '')
+                    . '</article>';
+
+                $skillSchema = [
+                    '@context'            => 'https://schema.org',
+                    '@type'               => 'SoftwareSourceCode',
+                    'name'                => $matchedSkill['title'],
+                    'description'         => $desc,
+                    'url'                 => $baseUrl . '/ai-skills/' . $skillSlug . '/',
+                    'license'             => $matchedSkill['license'],
+                    'author'              => ['@type' => 'Organization', 'name' => $matchedSkill['authorOrg']],
+                    'offers'              => ['@type' => 'Offer', 'price' => '0', 'priceCurrency' => 'VND'],
+                ];
+                if (!empty($matchedSkill['sourceUrl'])) {
+                    $skillSchema['codeRepository'] = $matchedSkill['sourceUrl'];
+                }
+                $schemas[] = $skillSchema;
+                if (!empty($faqEntities)) {
+                    $schemas[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faqEntities];
+                }
+            } else {
+                $title = ucwords(str_replace('-', ' ', $skillSlug)) . ' | Sàn AI Skills VNEconomics';
+                $desc = 'Kho AI Skills chuẩn học thuật & thực chiến dành cho Claude, Gemini, Cursor & AI Agents tại VNEconomics (mở khóa bằng 10 VNE Points, 0đ tiền thật).';
+            }
+        } else {
+            $title = 'Sàn AI Skills cho AI Agents — Kho SKILL.md Độc quyền & Top GitHub Uy tín | VNEconomics';
+            $desc = 'Kho tuyển chọn bộ kỹ năng SKILL.md độc quyền Make-in-VNE và 18 bộ mã nguồn mở uy tín nhất thị trường (Anthropic, Trail of Bits, Cardano Foundation, Vercel, obra/superpowers).';
+            $listItems = [];
+            $linksHtml = '';
+            foreach ($skillsList as $idx => $sk) {
+                $skUrl = $baseUrl . '/ai-skills/' . ($sk['slug'] ?? '') . '/';
+                $listItems[] = ['@type' => 'ListItem', 'position' => $idx + 1, 'name' => $sk['title'] ?? '', 'url' => $skUrl];
+                $linksHtml .= '<li><a href="' . htmlspecialchars($skUrl, ENT_QUOTES, 'UTF-8') . '">' . htmlspecialchars((string)($sk['title'] ?? ''), ENT_QUOTES, 'UTF-8') . '</a> — ' . htmlspecialchars((string)($sk['shortDesc'] ?? ''), ENT_QUOTES, 'UTF-8') . '</li>';
+            }
+            $bodyHtml = '<main><h1>Sàn AI Skills cho AI Agents — VNEconomics Marketplace</h1><p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p><ul>' . $linksHtml . '</ul></main>';
+            $schemas[] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'CollectionPage',
+                'name' => $title,
+                'description' => $desc,
+                'url' => $baseUrl . '/ai-skills/',
+                'mainEntity' => ['@type' => 'ItemList', 'numberOfItems' => count($listItems), 'itemListElement' => $listItems],
+            ];
+            $mFaqs = $skillsIndex['marketplace_faqs'] ?? [];
+            if (is_array($mFaqs) && !empty($mFaqs)) {
+                $schemas[] = [
+                    '@context' => 'https://schema.org',
+                    '@type' => 'FAQPage',
+                    'mainEntity' => array_map(static fn($f) => [
+                        '@type' => 'Question',
+                        'name' => $f['q'] ?? '',
+                        'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f['a'] ?? ''],
+                    ], $mFaqs),
+                ];
+            }
+        }
     }
     // 4c. Hồ sơ Công khai cá nhân (/u/<handle>)
     elseif (count($segments) >= 2 && $segments[0] === 'u') {

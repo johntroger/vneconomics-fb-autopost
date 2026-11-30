@@ -1,5 +1,8 @@
 api/config.php
 uploads/
+# LƯU Ý: "wp-content/" khớp MỌI cấp (kể cả public/wp-content/). Ảnh bài mới KHÔNG đặt ở đây:
+# nguồn ảnh nằm trong content/incoming/<slug>/images/ (được commit); scripts/publish-incoming.mjs
+# sinh public/wp-content/uploads/ ngay lúc build (CI) nên không cần commit thư mục này.
 wp-content/
 exports/
 api/cache/
@@ -9,6 +12,7 @@ dist/
 .env.local
 .gemini/
 *.zip
+!public/skill-packs/*.zip
 *.log
 .DS_Store
 Thumbs.db

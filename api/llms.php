@@ -22,8 +22,24 @@ echo "- [Nghiên cứu Khoa học & Học thuật](https://vneconomics.com/nghie
 echo "## Phân hệ Dữ liệu & Học liệu Mở\n";
 echo "- [Trung tâm Dữ liệu Thị trường](https://vneconomics.com/thi-truong/) (Giá vàng, Crypto, Tỷ giá, Lãi suất, Chứng khoán)\n";
 echo "- [Thư viện 59+ Sách & AI Skills](https://vneconomics.com/thu-vien-sach/)\n";
+echo "- [Sàn AI Skills cho AI Agents](https://vneconomics.com/ai-skills/) (Kho SKILL.md Make-in-VNE & Top GitHub Repos)\n";
 echo "- [Học viện 10 Khóa học](https://vneconomics.com/hoc-vien/)\n";
 echo "- [Từ điển Thuật ngữ AEO](https://vneconomics.com/tu-dien/)\n\n";
+
+$skillsJsonPath = dirname(__DIR__) . '/skills-seo-index.json';
+if (file_exists($skillsJsonPath)) {
+    $skillsData = json_decode((string)@file_get_contents($skillsJsonPath), true);
+    $skillsList = $skillsData['skills'] ?? [];
+    if (!empty($skillsList)) {
+        echo "## Sàn AI Agent Skills (SKILL.md)\n";
+        $skillSlice = $full ? $skillsList : array_slice($skillsList, 0, 12);
+        foreach ($skillSlice as $sk) {
+            $tldr = $full && !empty($sk['tldrAnswer']) ? ': ' . str_replace(["\r", "\n"], ' ', $sk['tldrAnswer']) : '';
+            echo "- [{$sk['title']}](https://vneconomics.com/ai-skills/{$sk['slug']}/){$tldr}\n";
+        }
+        echo "\n";
+    }
+}
 
 if ($pdo) {
     $limit = $full ? 150 : 25;
