@@ -6,7 +6,6 @@ import {
   Coins,
   ExternalLink,
   Filter,
-  FlaskConical,
   Landmark,
   Loader2,
   ShieldCheck,
@@ -16,7 +15,7 @@ import {
 import { MacroLabPanel } from './MacroLabPanel.tsx';
 import { useTranslation } from '../../core/i18n/index.ts';
 import { useSEO } from '../../core/seo/useSEO.ts';
-import { claimPracticePoints, getPointsState, spendVnePoints } from '../game/vneGameService.ts';
+import { getPointsState } from '../game/vneGameService.ts';
 import {
   connectCardanoWallet,
   connectEvmTestnetWallet,
@@ -68,10 +67,6 @@ export const SimLabsPage: React.FC = () => {
   const [newPropType, setNewPropType] = useState<GovActionType>('economy');
   const [newPropTitle, setNewPropTitle] = useState('');
   const [newPropDesc, setNewPropDesc] = useState('');
-
-  // 6. Academic Peer Review Council
-  const [citationAudited, setCitationAudited] = useState(false);
-  const [peerReviewed, setPeerReviewed] = useState(false);
 
   const meta = SIM_MENU_ITEMS.find((m) => m.slug === labSlug) || SIM_MENU_ITEMS[2];
 
@@ -723,51 +718,6 @@ export const SimLabsPage: React.FC = () => {
           </section>
         );
       })()}
-
-      {/* LAB 6: HOI DONG KHOA HOC */}
-      {labSlug === 'hoi-dong-khoa-hoc' && (
-        <section className="p-6 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-5">
-          <h2 className="font-serif text-xl font-bold flex items-center gap-2">
-            <FlaskConical className="w-5 h-5 text-teal-600" />
-            {isEn ? 'Q1 Journal Peer-Review & Citation Council' : 'Hội đồng Công bố & Phản biện Học thuật (Q1)'}
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="p-4 rounded-xl border border-paper-200 dark:border-ink-800 bg-paper-100 dark:bg-ink-950 space-y-3">
-              <div className="text-sm font-bold">{isEn ? 'Step 1: APA 7 Citation Integrity Audit' : 'Bước 1: Kiểm định Trích dẫn APA 7'}</div>
-              <button
-                type="button"
-                disabled={citationAudited}
-                onClick={() => {
-                  const res = spendVnePoints(15, 'APA 7 Citation Audit');
-                  if (!res.ok) return refreshPoints(false, res.message);
-                  setCitationAudited(true);
-                  refreshPoints(true, isEn ? 'Citation Integrity verified (-15 VNE)!' : 'Đã kiểm định trích dẫn APA 7 (-15 VNE)!');
-                }}
-                className="px-4 py-2 rounded-xl bg-[#146EBE] disabled:bg-emerald-600 text-white text-xs font-bold"
-              >
-                {citationAudited ? (isEn ? 'Audited ✓' : 'Đã kiểm định ✓') : isEn ? 'Run Citation Audit (15 VNE)' : 'Kiểm định Trích dẫn (15 VNE)'}
-              </button>
-            </div>
-            <div className="p-4 rounded-xl border border-paper-200 dark:border-ink-800 bg-paper-100 dark:bg-ink-950 space-y-3">
-              <div className="text-sm font-bold">{isEn ? 'Step 2: Pre-Submission Peer Review' : 'Bước 2: Phản biện Hội đồng Q1'}</div>
-              <button
-                type="button"
-                disabled={peerReviewed}
-                onClick={() => {
-                  const res = spendVnePoints(25, 'Q1 Peer Review Council');
-                  if (!res.ok) return refreshPoints(false, res.message);
-                  setPeerReviewed(true);
-                  claimPracticePoints(30, 'Accepted Q1 Manuscript Simulation');
-                  refreshPoints(true, isEn ? 'Manuscript accepted! Earned +30 VNE research bonus.' : 'Bản thảo được chấp nhận! Thưởng +30 VNE nghiên cứu.');
-                }}
-                className="px-4 py-2 rounded-xl bg-amber-500 disabled:bg-emerald-600 text-ink-950 disabled:text-white text-xs font-bold"
-              >
-                {peerReviewed ? (isEn ? 'Accepted Q1 ✓' : 'Đã duyệt Q1 ✓') : isEn ? 'Submit to Council (25 VNE)' : 'Nộp Hội đồng Phản biện (25 VNE)'}
-              </button>
-            </div>
-          </div>
-        </section>
-      )}
     </div>
   );
 };

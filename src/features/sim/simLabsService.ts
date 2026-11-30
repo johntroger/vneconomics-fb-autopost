@@ -139,10 +139,10 @@ export const SIM_MENU_ITEMS: SimMenuEntry[] = [
   {
     slug: 'hoi-dong-khoa-hoc',
     to: '/mo-phong/hoi-dong-khoa-hoc/',
-    titleVi: 'Hội đồng Phản biện Khoa học (Q1)',
-    titleEn: 'Academic Peer-Review Council (Q1)',
-    descVi: 'Kiểm định trích dẫn APA 7 & phản biện bản thảo chuẩn Q1',
-    descEn: 'Audit APA 7 citations & simulate Q1 journal peer review',
+    titleVi: 'Hội đồng Phản biện Khoa học & Liêm chính Q1',
+    titleEn: 'Academic Peer-Review Council & APA 7 Lab',
+    descVi: 'Thẩm định Research Gap, Lực thống kê (1-β), CR/AVE/HTMT, Kiểm toán APA 7 + Crossref DOI & Đấu trường Bình duyệt',
+    descEn: 'Stress-test Research Gaps, Statistical Power (1-β), CR/AVE/HTMT, APA 7 + Crossref DOI & 4-Round Peer Review',
     accentColor: '#14B8A6',
   },
   {

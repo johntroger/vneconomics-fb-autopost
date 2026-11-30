@@ -23,6 +23,7 @@ const CarbonExchangePage = lazy(() => import('./features/sim/CarbonExchangePage.
 const DefiLabPage = lazy(() => import('./features/sim/DefiLabPage.tsx').then((m) => ({ default: m.DefiLabPage })));
 const MarketingSimPage = lazy(() => import('./features/sim/MarketingSimPage.tsx').then((m) => ({ default: m.MarketingSimPage })));
 const AIDataLabPage = lazy(() => import('./features/sim/AIDataLabPage.tsx').then((m) => ({ default: m.AIDataLabPage })));
+const AcademicCouncilPage = lazy(() => import('./features/sim/AcademicCouncilPage.tsx').then((m) => ({ default: m.AcademicCouncilPage })));
 const SimLabsPage = lazy(() => import('./features/sim/SimLabsPage.tsx').then((m) => ({ default: m.SimLabsPage })));
 const SkillsMarketplacePage = lazy(() => import('./features/skills/SkillsMarketplacePage.tsx').then((m) => ({ default: m.SkillsMarketplacePage })));
 const PracticeArenaPage = lazy(() => import('./features/practice/PracticeArenaPage.tsx').then((m) => ({ default: m.PracticeArenaPage })));
@@ -148,6 +149,7 @@ export default function App() {
             <Route path="/mo-phong/defi-lab/*" element={<DefiLabPage />} />
             <Route path="/mo-phong/marketing-sim/*" element={<MarketingSimPage />} />
             <Route path="/mo-phong/ai-data-lab/*" element={<AIDataLabPage />} />
+            <Route path="/mo-phong/hoi-dong-khoa-hoc/*" element={<AcademicCouncilPage />} />
             <Route path="/mo-phong/:labSlug/*" element={<SimLabsPage />} />
             <Route path="/luyen-tap/*" element={<PracticeArenaPage />} />
             <Route path="/tai-khoan/*" element={<AccountPage />} />

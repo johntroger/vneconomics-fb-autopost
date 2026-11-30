@@ -314,6 +314,21 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             'description' => $desc,
         ];
     }
+    // 4g. Hội đồng Phản biện Khoa học, Tâm trắc học & Liêm chính Q1 (/mo-phong/hoi-dong-khoa-hoc/)
+    elseif (count($segments) >= 2 && $segments[0] === 'mo-phong' && $segments[1] === 'hoi-dong-khoa-hoc') {
+        $title = 'Hội đồng Phản biện Khoa học, Tâm trắc học & Liêm chính Q1 | VNEconomics';
+        $desc = 'Thẩm định Research Gap trước bẫy Desk-Reject, mô phỏng Lực thống kê (1-Beta), CR/AVE/HTMT, kiểm toán trích dẫn APA 7 + Crossref DOI thật và đấu trường bình duyệt 4 vòng chuẩn Q1.';
+        $bodyHtml = '<section><h1>' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . '</h1><p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p></section>';
+        $schemas[] = [
+            '@context' => 'https://schema.org',
+            '@type' => 'WebApplication',
+            'name' => 'VNEconomics Academic Peer-Review Council & Research Integrity Lab',
+            'applicationCategory' => 'EducationalApplication',
+            'operatingSystem' => 'Web',
+            'url' => $baseUrl . '/mo-phong/hoi-dong-khoa-hoc/',
+            'description' => $desc,
+        ];
+    }
     // 5. Bài viết / Trang tĩnh / Hồ sơ Công khai (/<slug>/)
     elseif (count($segments) === 1) {
         $slug = vneSanitizeSlug($segments[0]);

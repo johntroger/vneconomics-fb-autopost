@@ -66,6 +66,7 @@ if ($type === 'market') {
         '/mo-phong/defi-lab/',
         '/mo-phong/marketing-sim/',
         '/mo-phong/ai-data-lab/',
+        '/mo-phong/hoi-dong-khoa-hoc/',
         '/mo-phong/dao-drep/',
         '/cardano-hub/',
     ];

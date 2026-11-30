@@ -24,6 +24,7 @@ echo "- [Trung tâm Dữ liệu Thị trường](https://vneconomics.com/thi-tru
 echo "- [Thư viện 59+ Sách & AI Skills](https://vneconomics.com/thu-vien-sach/)\n";
 echo "- [Sàn AI Skills cho AI Agents](https://vneconomics.com/ai-skills/) (Kho SKILL.md Make-in-VNE & Top GitHub Repos)\n";
 echo "- [Phòng Thí nghiệm AI, Học máy Kinh tế & Pipeline Dữ liệu](https://vneconomics.com/mo-phong/ai-data-lab/) (Scaling Laws, ROC/AUC, RAG Tokenomics & Drift PSI)\n";
+echo "- [Hội đồng Phản biện Khoa học & Liêm chính Q1](https://vneconomics.com/mo-phong/hoi-dong-khoa-hoc/) (Research Gap, Tâm trắc CR/AVE/HTMT, APA 7 + Crossref DOI & Bình duyệt 4 vòng)\n";
 echo "- [Học viện 10 Khóa học](https://vneconomics.com/hoc-vien/)\n";
 echo "- [Từ điển Thuật ngữ AEO](https://vneconomics.com/tu-dien/)\n\n";
 
