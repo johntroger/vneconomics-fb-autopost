@@ -51,3 +51,6 @@ meta.json, body.vi.html, body.en.html, images/ là payload bài viết.
 preview.html và editorial-notes.txt chỉ phục vụ duyệt local; pipeline không dùng chúng để sinh nội dung xuất bản.
 Đáp án quiz C ở cả hai bản; diagnosticTag=nham-lan-khai-niem.
 Giữ nguyên bài mẫu, assets/, script, catalog và các file ngoài thư mục bài này.
+
+CẬP NHẬT XUẤT BẢN
+Người dùng đã yêu cầu đưa bài lên website. meta đã chuyển ready và published_at cập nhật theo thời điểm chuẩn bị xuất bản. Phần trạng thái draft phía trên là lịch sử duyệt; preview.html giữ nguyên bản duyệt local. Chỉ xác nhận xuất bản sau khi kiểm tra kết quả triển khai thực tế.

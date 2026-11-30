@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "status": "draft",
+  "status": "ready",
   "slug": "spunta-banca-doi-soat-lien-ngan-hang",
   "pillar_slug": "blockchain-tai-san-so",
-  "published_at": "2026-11-30T08:00:00+07:00",
+  "published_at": "2026-11-30T20:03:08+07:00",
   "reading_minutes": 7,
   "title": {
     "vi": "Spunta Banca: Các ngân hàng thống nhất dữ liệu đối soát bằng blockchain thế nào?",
