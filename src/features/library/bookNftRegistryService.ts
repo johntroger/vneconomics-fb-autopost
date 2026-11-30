@@ -1,6 +1,6 @@
 import { encodeFunctionData } from 'viem';
 import { getLanguage } from '../../core/i18n/i18nService.ts';
-import { getSavedProfile } from '../account/accountService.ts';
+import { getFirebaseIdToken, getSavedProfile } from '../account/accountService.ts';
 import { awardPracticePoints } from '../game/vneGameService.ts';
 import {
   computeSha256Hex,
@@ -313,11 +313,16 @@ export async function mintExclusiveBookNft(params: {
     status: 'ACTIVE_ORIGINAL',
   };
 
-  // Optional remote server atomic check (Write-Once 409 guard)
+  // Remote server atomic check (Write-Once 409 guard + Firebase ID Token if logged in)
   try {
+    const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+    const idToken = await getFirebaseIdToken();
+    if (idToken) {
+      headers.Authorization = `Bearer ${idToken}`;
+    }
     const res = await fetch('/api/book_nfts.php', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers,
       body: JSON.stringify({ action: 'claim_book', book: record }),
     });
     if (res.status === 409) {

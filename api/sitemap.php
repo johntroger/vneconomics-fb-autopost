@@ -70,26 +70,70 @@ if ($type === 'market') {
     foreach ($corePaths as $p) {
         echo "  <url><loc>{$baseUrl}{$p}</loc><changefreq>daily</changefreq><priority>0.8</priority></url>\n";
     }
-} elseif ($pdo) {
+} elseif ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
+    $seoJson = null;
+    $loadSeoJson = static function () use (&$seoJson): array {
+        if ($seoJson !== null) return $seoJson;
+        $path = dirname(__DIR__) . '/seo-index.json';
+        if (file_exists($path)) {
+            $decoded = json_decode((string)@file_get_contents($path), true);
+            if (is_array($decoded)) {
+                $seoJson = $decoded;
+                return $seoJson;
+            }
+        }
+        $seoJson = [];
+        return $seoJson;
+    };
+
     if ($type === 'post') {
-        $rows = $pdo->query("SELECT slug, updated_at FROM posts WHERE status = 'published' ORDER BY published_at DESC")->fetchAll();
-        foreach ($rows as $r) {
-            echo "  <url><loc>{$baseUrl}/{$r['slug']}/</loc><lastmod>" . gmdate('c', strtotime($r['updated_at'])) . "</lastmod></url>\n";
+        $rows = $pdo ? $pdo->query("SELECT slug, updated_at FROM posts WHERE status = 'published' ORDER BY published_at DESC")->fetchAll() : [];
+        if (!empty($rows)) {
+            foreach ($rows as $r) {
+                echo "  <url><loc>{$baseUrl}/{$r['slug']}/</loc><lastmod>" . gmdate('c', strtotime($r['updated_at'])) . "</lastmod></url>\n";
+            }
+        } else {
+            foreach (($loadSeoJson()['posts'] ?? []) as $p) {
+                if (empty($p['slug'])) continue;
+                $ts = !empty($p['published_at']) ? strtotime((string)$p['published_at']) : time();
+                echo "  <url><loc>{$baseUrl}/{$p['slug']}/</loc><lastmod>" . gmdate('c', $ts ?: time()) . "</lastmod></url>\n";
+            }
         }
     } elseif ($type === 'product') {
-        $rows = $pdo->query("SELECT slug, updated_at FROM products WHERE status = 'published' ORDER BY id DESC")->fetchAll();
-        foreach ($rows as $r) {
-            echo "  <url><loc>{$baseUrl}/product/{$r['slug']}/</loc><lastmod>" . gmdate('c', strtotime($r['updated_at'])) . "</lastmod></url>\n";
+        $rows = $pdo ? $pdo->query("SELECT slug, updated_at FROM products WHERE status = 'published' ORDER BY id DESC")->fetchAll() : [];
+        if (!empty($rows)) {
+            foreach ($rows as $r) {
+                echo "  <url><loc>{$baseUrl}/product/{$r['slug']}/</loc><lastmod>" . gmdate('c', strtotime($r['updated_at'])) . "</lastmod></url>\n";
+            }
+        } else {
+            foreach (($loadSeoJson()['products'] ?? []) as $p) {
+                if (empty($p['slug'])) continue;
+                echo "  <url><loc>{$baseUrl}/product/{$p['slug']}/</loc></url>\n";
+            }
         }
     } elseif ($type === 'course') {
-        $rows = $pdo->query("SELECT slug, updated_at FROM courses WHERE status = 'published' ORDER BY id DESC")->fetchAll();
-        foreach ($rows as $r) {
-            echo "  <url><loc>{$baseUrl}/course/{$r['slug']}/</loc><lastmod>" . gmdate('c', strtotime($r['updated_at'])) . "</lastmod></url>\n";
+        $rows = $pdo ? $pdo->query("SELECT slug, updated_at FROM courses WHERE status = 'published' ORDER BY id DESC")->fetchAll() : [];
+        if (!empty($rows)) {
+            foreach ($rows as $r) {
+                echo "  <url><loc>{$baseUrl}/course/{$r['slug']}/</loc><lastmod>" . gmdate('c', strtotime($r['updated_at'])) . "</lastmod></url>\n";
+            }
+        } else {
+            foreach (($loadSeoJson()['courses'] ?? []) as $cItem) {
+                if (empty($cItem['slug'])) continue;
+                echo "  <url><loc>{$baseUrl}/course/{$cItem['slug']}/</loc></url>\n";
+            }
         }
     } elseif ($type === 'glossary') {
-        $rows = $pdo->query("SELECT slug, updated_at FROM glossary_terms ORDER BY id ASC")->fetchAll();
-        foreach ($rows as $r) {
-            echo "  <url><loc>{$baseUrl}/tu-dien/{$r['slug']}/</loc><lastmod>" . gmdate('c', strtotime($r['updated_at'])) . "</lastmod></url>\n";
+        $rows = $pdo ? $pdo->query("SELECT slug, updated_at FROM glossary_terms ORDER BY id ASC")->fetchAll() : [];
+        if (!empty($rows)) {
+            foreach ($rows as $r) {
+                echo "  <url><loc>{$baseUrl}/tu-dien/{$r['slug']}/</loc><lastmod>" . gmdate('c', strtotime($r['updated_at'])) . "</lastmod></url>\n";
+            }
+        } else {
+            foreach (($loadSeoJson()['glossary'] ?? []) as $g) {
+                if (empty($g['slug'])) continue;
+                echo "  <url><loc>{$baseUrl}/tu-dien/{$g['slug']}/</loc></url>\n";
+            }
         }
     }
 }

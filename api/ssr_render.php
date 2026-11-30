@@ -40,15 +40,37 @@ $ogImage = $baseUrl . '/logo-vneconomics.png';
 $bodyHtml = '';
 $schemas = [];
 
-if ($pdo) {
+function vneSsrFindInSeoIndex(string $bucket, string $slug): ?array {
+    static $seoData = null;
+    if ($seoData === null) {
+        $path = dirname(__DIR__) . '/seo-index.json';
+        $raw = file_exists($path) ? @file_get_contents($path) : '';
+        $decoded = $raw ? json_decode($raw, true) : null;
+        $seoData = is_array($decoded) ? $decoded : [];
+    }
+    foreach (($seoData[$bucket] ?? []) as $entry) {
+        if (($entry['slug'] ?? '') === $slug) {
+            return $entry;
+        }
+    }
+    return null;
+}
+
+if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
     $segments = $rawRoute === '' ? [] : explode('/', $rawRoute);
 
     // 2. Chi tiết Sản phẩm (/product/<slug>/)
     if (count($segments) >= 2 && $segments[0] === 'product') {
         $slug = vneSanitizeSlug($segments[1]);
-        $stmt = $pdo->prepare("SELECT * FROM products WHERE slug = :s AND status = 'published' LIMIT 1");
-        $stmt->execute([':s' => $slug]);
-        $item = $stmt->fetch();
+        $item = null;
+        if ($pdo) {
+            $stmt = $pdo->prepare("SELECT * FROM products WHERE slug = :s AND status = 'published' LIMIT 1");
+            $stmt->execute([':s' => $slug]);
+            $item = $stmt->fetch() ?: null;
+        }
+        if (!$item) {
+            $item = vneSsrFindInSeoIndex('products', $slug);
+        }
         if ($item) {
             $title = $item['title'] . ' | Thư viện VNEconomics';
             $desc = $item['short_description'] ?: $desc;
@@ -71,13 +93,19 @@ if ($pdo) {
     // 3. Chi tiết Khóa học (/course/<slug>/)
     elseif (count($segments) >= 2 && $segments[0] === 'course') {
         $slug = vneSanitizeSlug($segments[1]);
-        $stmt = $pdo->prepare("SELECT * FROM courses WHERE slug = :s AND status = 'published' LIMIT 1");
-        $stmt->execute([':s' => $slug]);
-        $course = $stmt->fetch();
+        $course = null;
+        if ($pdo) {
+            $stmt = $pdo->prepare("SELECT * FROM courses WHERE slug = :s AND status = 'published' LIMIT 1");
+            $stmt->execute([':s' => $slug]);
+            $course = $stmt->fetch() ?: null;
+        }
+        if (!$course) {
+            $course = vneSsrFindInSeoIndex('courses', $slug);
+        }
         if ($course) {
             $title = $course['title'] . ' | Học viện VNEconomics';
             $bodyHtml = '<article><h1>' . htmlspecialchars($course['title'], ENT_QUOTES, 'UTF-8') . '</h1>'
-                . vneSanitizeHtml((string)$course['description_html']) . '</article>';
+                . vneSanitizeHtml((string)($course['description_html'] ?? '')) . '</article>';
             $schemas[] = [
                 '@context' => 'https://schema.org',
                 '@type'    => 'Course',
@@ -89,15 +117,21 @@ if ($pdo) {
     // 4. Chi tiết Từ điển AEO (/tu-dien/<slug>/)
     elseif (count($segments) >= 2 && $segments[0] === 'tu-dien') {
         $slug = vneSanitizeSlug($segments[1]);
-        $stmt = $pdo->prepare("SELECT * FROM glossary_terms WHERE slug = :s LIMIT 1");
-        $stmt->execute([':s' => $slug]);
-        $term = $stmt->fetch();
+        $term = null;
+        if ($pdo) {
+            $stmt = $pdo->prepare("SELECT * FROM glossary_terms WHERE slug = :s LIMIT 1");
+            $stmt->execute([':s' => $slug]);
+            $term = $stmt->fetch() ?: null;
+        }
+        if (!$term) {
+            $term = vneSsrFindInSeoIndex('glossary', $slug);
+        }
         if ($term) {
             $title = $term['term'] . ' là gì? | Từ điển VNEconomics';
             $desc = $term['short_definition'];
             $bodyHtml = '<article><h1>' . htmlspecialchars($term['term'], ENT_QUOTES, 'UTF-8') . ' là gì?</h1>'
                 . '<p><strong>' . htmlspecialchars($term['short_definition'], ENT_QUOTES, 'UTF-8') . '</strong></p>'
-                . vneSanitizeHtml((string)$term['full_explanation']) . '</article>';
+                . vneSanitizeHtml((string)($term['full_explanation'] ?? '')) . '</article>';
             $schemas[] = [
                 '@context'         => 'https://schema.org',
                 '@type'            => 'DefinedTerm',
@@ -150,11 +184,38 @@ if ($pdo) {
     // 5. Bài viết / Trang tĩnh / Hồ sơ Công khai (/<slug>/)
     elseif (count($segments) === 1) {
         $slug = vneSanitizeSlug($segments[0]);
-        $stmt = $pdo->prepare(
-            "SELECT p.*, u.display_name AS author_name FROM posts p LEFT JOIN users u ON p.author_id = u.id WHERE p.slug = :s AND p.status = 'published' LIMIT 1"
-        );
-        $stmt->execute([':s' => $slug]);
-        $post = $stmt->fetch();
+        $post = null;
+        if ($pdo) {
+            $stmt = $pdo->prepare(
+                "SELECT p.*, u.display_name AS author_name FROM posts p LEFT JOIN users u ON p.author_id = u.id WHERE p.slug = :s AND p.status = 'published' LIMIT 1"
+            );
+            $stmt->execute([':s' => $slug]);
+            $post = $stmt->fetch() ?: null;
+        }
+        if (!$post) {
+            $fallbackPost = vneSsrFindInSeoIndex('posts', $slug);
+            if ($fallbackPost) {
+                $postFile = dirname(__DIR__) . '/posts-content/' . $slug . '.json';
+                $postContent = '';
+                if (file_exists($postFile)) {
+                    $pJson = json_decode((string)@file_get_contents($postFile), true);
+                    if (is_array($pJson)) {
+                        $postContent = (string)($pJson['content_html'] ?? '');
+                    }
+                }
+                $post = [
+                    'title' => $fallbackPost['title'] ?? $slug,
+                    'seo_title' => $fallbackPost['seo_title'] ?? '',
+                    'seo_desc' => $fallbackPost['seo_desc'] ?? '',
+                    'tldr_summary' => $fallbackPost['tldr_summary'] ?? ($fallbackPost['excerpt'] ?? ''),
+                    'featured_image' => $fallbackPost['featured_image'] ?? '',
+                    'author_name' => $fallbackPost['author_name'] ?? 'Ban Biên Tập VNEconomics',
+                    'published_at' => $fallbackPost['published_at'] ?? '2026-01-01T00:00:00Z',
+                    'updated_at' => $fallbackPost['published_at'] ?? '2026-01-01T00:00:00Z',
+                    'content_html' => $postContent,
+                ];
+            }
+        }
         if ($post) {
             $title = $post['seo_title'] ?: ($post['title'] . ' | VNEconomics');
             $desc = $post['seo_desc'] ?: ($post['tldr_summary'] ?: $desc);

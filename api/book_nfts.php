@@ -68,11 +68,6 @@ if ($method === 'GET') {
 if ($method === 'POST') {
     vneEnforceRateLimit('book_nft_claim', 15, 60);
 
-    $projectId = trim((string)($config['firebase']['project_id'] ?? ''));
-    if ($projectId !== '' && $projectId !== 'YOUR_FIREBASE_PROJECT_ID') {
-        vneRequireAuth();
-    }
-
     $body = vneReadJsonBody();
     $action = (string)($body['action'] ?? 'claim_book');
 
@@ -81,6 +76,52 @@ if ($method === 'POST') {
     }
 
     $book = $body['book'];
+    $projectId = trim((string)($config['firebase']['project_id'] ?? ''));
+    if ($projectId !== '' && $projectId !== 'YOUR_FIREBASE_PROJECT_ID') {
+        $bearer = vneGetBearerToken();
+        if ($bearer !== '') {
+            vneRequireAuth();
+        } else {
+            // Cho phep ghi nhan so cai neu giao dich on-chain Sepolia da xac nhan that (status = 0x1)
+            $txHash = strtolower(trim((string)($book['tx_hash'] ?? '')));
+            $contractAddr = strtolower(trim((string)($book['contract_address'] ?? '')));
+            $ownerAddr = strtolower(trim((string)($book['owner_address'] ?? '')));
+            $isOnChain = !empty($book['is_onchain'])
+                && preg_match('/^0x[0-9a-f]{64}$/', $txHash)
+                && preg_match('/^0x[0-9a-f]{40}$/', $contractAddr);
+            $verifiedOnChain = false;
+            if ($isOnChain) {
+                $rpcPayload = json_encode([
+                    'jsonrpc' => '2.0',
+                    'id' => 1,
+                    'method' => 'eth_getTransactionReceipt',
+                    'params' => [$txHash],
+                ]);
+                $ctx = stream_context_create([
+                    'http' => [
+                        'method' => 'POST',
+                        'header' => "Content-Type: application/json\r\n",
+                        'content' => $rpcPayload,
+                        'timeout' => 6,
+                    ],
+                ]);
+                $rpcRaw = @file_get_contents('https://ethereum-sepolia-rpc.publicnode.com', false, $ctx);
+                $rpcJson = $rpcRaw ? json_decode($rpcRaw, true) : null;
+                $receipt = $rpcJson['result'] ?? null;
+                if (
+                    is_array($receipt)
+                    && strtolower((string)($receipt['status'] ?? '')) === '0x1'
+                    && strtolower((string)($receipt['to'] ?? '')) === $contractAddr
+                    && ($ownerAddr === '' || strtolower((string)($receipt['from'] ?? '')) === $ownerAddr)
+                ) {
+                    $verifiedOnChain = true;
+                }
+            }
+            if (!$verifiedOnChain) {
+                vneRequireAuth();
+            }
+        }
+    }
     $bookKey = strtolower(vneSanitizePlainText((string)($book['book_key'] ?? $book['book_slug'] ?? ''), 190));
     $bookSlug = vneSanitizePlainText((string)($book['book_slug'] ?? $bookKey), 190);
     $verifyCode = vneSanitizePlainText((string)($book['verify_code'] ?? ''), 64);

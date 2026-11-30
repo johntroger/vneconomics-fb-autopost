@@ -77,6 +77,26 @@ export const LibraryPage: React.FC = () => {
   const [, setVersion] = useState(0);
   const [bookNfts, setBookNfts] = useState<BookNftRecord[]>(() => getAllBookNfts());
   const [nftModalBook, setNftModalBook] = useState<CatalogProduct | null>(null);
+  const [lazyProductHtml, setLazyProductHtml] = useState('');
+
+  useEffect(() => {
+    if (!activeProduct || activeProduct.description_html) {
+      setLazyProductHtml('');
+      return;
+    }
+    let cancelled = false;
+    fetch(`/products-content/${encodeURIComponent(activeProduct.slug)}${isEn ? '.en' : ''}.json`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: { description_html?: string } | null) => {
+        if (!cancelled && data?.description_html) {
+          setLazyProductHtml(data.description_html);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [activeProduct?.slug, activeProduct?.description_html, isEn]);
 
   useEffect(() => {
     syncBookNftsFromServer().then(setBookNfts);
@@ -532,7 +552,9 @@ export const LibraryPage: React.FC = () => {
                     className="text-sm text-ink-700 dark:text-ink-300 leading-relaxed space-y-3"
                     dangerouslySetInnerHTML={{
                       __html: sanitizeHtmlContent(
-                        activeProduct.description_html || '<p>Tài liệu chuyên ngành Kinh tế số, Tài sản số &amp; Marketing tại VNEconomics.</p>',
+                        activeProduct.description_html ||
+                          lazyProductHtml ||
+                          '<p>Tài liệu chuyên ngành Kinh tế số, Tài sản số &amp; Marketing tại VNEconomics.</p>',
                       ),
                     }}
                   />
