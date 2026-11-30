@@ -3,6 +3,7 @@ import { Navigate, Routes, Route } from 'react-router-dom';
 import { ThemeProvider } from './core/context/ThemeContext.tsx';
 import { LanguageProvider } from './core/i18n/index.ts';
 import { Layout } from './core/ui/Layout.tsx';
+import { ErrorBoundary } from './core/ui/ErrorBoundary.tsx';
 import { PageSkeleton } from './core/ui/Skeleton.tsx';
 
 // Code-splitting theo từng phân hệ để giữ First Load JS nhẹ (< 2s LCP)
@@ -95,6 +96,7 @@ export default function App() {
     <LanguageProvider>
       <ThemeProvider>
         <Layout>
+        <ErrorBoundary>
         <Suspense fallback={<PageSkeleton />}>
           <Routes>
             <Route path="/" element={<HomePage />} />
@@ -171,6 +173,7 @@ export default function App() {
             <Route path="/:slug/*" element={<PostDetailPage />} />
           </Routes>
         </Suspense>
+        </ErrorBoundary>
       </Layout>
     </ThemeProvider>
     </LanguageProvider>

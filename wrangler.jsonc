@@ -1,0 +1,19 @@
+{
+  "$schema": "https://raw.githubusercontent.com/cloudflare/workers-sdk/main/packages/wrangler/config-schema.json",
+  "name": "vneconomics-assets",
+  "main": "cloudflare/assets-worker.ts",
+  "compatibility_date": "2026-11-12",
+  "workers_dev": false,
+  "routes": [
+    { "pattern": "vneconomics.com/assets/*", "zone_name": "vneconomics.com" },
+    { "pattern": "www.vneconomics.com/assets/*", "zone_name": "vneconomics.com" },
+    { "pattern": "vneconomics.com/posts-content/*", "zone_name": "vneconomics.com" },
+    { "pattern": "www.vneconomics.com/posts-content/*", "zone_name": "vneconomics.com" },
+    { "pattern": "vneconomics.com/course-lessons/*", "zone_name": "vneconomics.com" },
+    { "pattern": "www.vneconomics.com/course-lessons/*", "zone_name": "vneconomics.com" }
+  ],
+  "assets": {
+    "directory": "dist-cdn",
+    "not_found_handling": "none"
+  }
+}
