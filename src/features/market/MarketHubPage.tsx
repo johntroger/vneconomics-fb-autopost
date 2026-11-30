@@ -3,7 +3,6 @@ import { Link, useLocation } from 'react-router-dom';
 import {
   Activity,
   ArrowRightLeft,
-  Calculator,
   Coins,
   Globe2,
   Landmark,
@@ -27,6 +26,7 @@ import {
   type MarketBundle,
 } from './marketFeedService.ts';
 import { LoanDecisionSimulator } from './LoanDecisionSimulator.tsx';
+import { MarketSidebarWidgets } from './MarketSidebarWidgets.tsx';
 
 function formatUsd(val: number, decimals = 2): string {
   if (!Number.isFinite(val)) return '$0.00';
@@ -84,7 +84,6 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
   const [principal, setPrincipal] = useState(100000000);
   const [annualRate, setAnnualRate] = useState(5.2);
   const [years, setYears] = useState(5);
-  const futureValue = Math.round(principal * Math.pow(1 + annualRate / 100, years));
 
   // AI BYOK analysis
   const [aiAnalysis, setAiAnalysis] = useState('');
@@ -1105,91 +1104,19 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
           })()}
         </section>
 
-        {/* Compound Interest & Paper Trading CTA */}
-        <aside className="lg:col-span-4 space-y-5">
-          <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-6 space-y-4">
-            <h2 className="font-serif text-lg font-bold flex items-center gap-2">
-              <Calculator className="w-4 h-4 text-editorial-teal" />
-              {isEn ? 'Compound Interest Calculator' : 'Máy tính Lãi kép Đầu tư'}
-            </h2>
-            <div className="space-y-3 text-xs">
-              <div>
-                <label className="font-semibold block mb-1">
-                  {isEn ? 'Initial Principal (VND / Unit)' : 'Số vốn ban đầu (VND)'}
-                </label>
-                <input
-                  type="number"
-                  step={5000000}
-                  value={principal}
-                  onChange={(e) => setPrincipal(Number(e.target.value) || 0)}
-                  className="w-full px-3 py-2 rounded-lg border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950 tabular-nums"
-                />
-              </div>
-              <div className="grid grid-cols-2 gap-2">
-                <div>
-                  <label className="font-semibold block mb-1">{isEn ? 'Annual Rate (%/yr)' : 'Lãi suất (%/năm)'}</label>
-                  <input
-                    type="number"
-                    step={0.1}
-                    value={annualRate}
-                    onChange={(e) => setAnnualRate(Number(e.target.value) || 0)}
-                    className="w-full px-3 py-2 rounded-lg border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950 tabular-nums"
-                  />
-                </div>
-                <div>
-                  <label className="font-semibold block mb-1">{isEn ? 'Years' : 'Số năm'}</label>
-                  <input
-                    type="number"
-                    min={1}
-                    max={40}
-                    value={years}
-                    onChange={(e) => setYears(Math.max(1, Number(e.target.value) || 1))}
-                    className="w-full px-3 py-2 rounded-lg border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950 tabular-nums"
-                  />
-                </div>
-              </div>
-              <div className="p-3.5 rounded-xl bg-editorial-teal/10 dark:bg-emerald-950/40 border border-editorial-teal/30">
-                <div className="text-[11px] text-ink-500">
-                  {isEn ? 'Estimated Future Value' : 'Giá trị tương lai ước tính'}
-                </div>
-                <div className="text-xl font-bold tabular-nums text-editorial-teal dark:text-emerald-300">
-                  {formatVnd(futureValue, isEn)}
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-6 space-y-3">
-            <h3 className="font-serif text-lg font-bold">
-              {isEn ? 'Live-Synced Paper Trading ($0)' : 'Thực hành Đầu tư Giá Thực 0đ'}
-            </h3>
-            <p className="text-xs text-ink-600 dark:text-ink-400 leading-relaxed">
-              {isEn ? (
-                <>
-                  Use 100M virtual funds in <strong>VNE Economy Sim</strong> with live BTC, ADA &amp; Gold reference prices synced from this dashboard.
-                </>
-              ) : (
-                <>
-                  Dùng 100 triệu ₫ tiền ảo trong <strong>VNE Mô phỏng</strong> với giá BTC, ADA &amp; Vàng được đồng bộ trực tiếp từ bảng dữ liệu thật này.
-                </>
-              )}
-            </p>
-            <div className="flex flex-wrap gap-2">
-              <Link
-                to="/learn-and-earn/"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-semibold transition-colors"
-              >
-                {isEn ? 'Open Paper Trading →' : 'Mở VNE Mô phỏng →'}
-              </Link>
-              <Link
-                to="/mo-phong/san-vi-mo/"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-paper-300 dark:border-ink-700 text-xs font-semibold hover:border-[#146EBE] transition-colors"
-              >
-                {isEn ? 'Quant Macro Lab' : 'Phòng Định lượng Vĩ mô'}
-              </Link>
-            </div>
-          </div>
-        </aside>
+        <MarketSidebarWidgets
+          activeType={activeType}
+          bundle={bundle}
+          selectedCryptoSymbol={selectedCryptoSymbol}
+          selectedLoanBank={selectedLoanBank}
+          rateChannel={rateChannel}
+          principal={principal}
+          setPrincipal={setPrincipal}
+          annualRate={annualRate}
+          years={years}
+          setYears={setYears}
+          isEn={isEn}
+        />
       </div>
     </div>
   );
