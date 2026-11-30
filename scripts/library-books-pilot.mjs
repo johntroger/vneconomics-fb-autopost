@@ -424,7 +424,6 @@ function buildBookHtml(b, lang) {
   const review = isEn ? e.review_en : e.review_vi;
   const audience = isEn ? e.audience_en : e.audience_vi;
   const qs = (isEn ? e.discussion_questions_en : e.discussion_questions_vi) || [];
-  const srcs = (e.sources || []).filter((u) => /^https?:\/\//i.test(u));
 
   return [
     `<h3>${isEn ? 'Publication Profile & Library Record' : 'Hồ sơ xuất bản & Lưu chiểu Thư viện KHTH TP.HCM'}</h3>`,
@@ -432,7 +431,6 @@ function buildBookHtml(b, lang) {
     review ? `<h3>${isEn ? 'Editorial Review & Key Takeaways' : 'Đánh giá & Điểm nhấn nội dung'}</h3>\n<p>${esc(review)}</p>` : '',
     audience ? `<h3>${isEn ? 'Recommended Audience' : 'Độc giả phù hợp'}</h3>\n<p>${esc(audience)}</p>` : '',
     qs.length ? `<h3>${isEn ? 'Reflection & Discussion Prompts' : 'Câu hỏi gợi mở & Thảo luận'}</h3>\n<ul>\n${qs.map((q) => `<li>${esc(q)}</li>`).join('\n')}\n</ul>` : '',
-    srcs.length ? `<h3>${isEn ? 'Reference Sources' : 'Nguồn tham khảo'}</h3>\n<ul>\n${srcs.map((u) => `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u)}</a></li>`).join('\n')}\n</ul>` : '',
   ].filter(Boolean).join('\n');
 }
 
