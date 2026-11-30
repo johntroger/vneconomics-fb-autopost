@@ -13,6 +13,7 @@ import {
 import { useTranslation } from '../../core/i18n/index.ts';
 import { useSEO } from '../../core/seo/useSEO.ts';
 import { getPointsState, POINTS_UPDATED_EVENT } from '../game/vneGameService.ts';
+import { SimplizeChartWidget } from '../market/SimplizeChartWidget.tsx';
 import {
   DAILY_EXCHANGE_PROFIT_CAP_VNE,
   STOCK_EXCHANGE_TICKERS,
@@ -315,7 +316,7 @@ export const StockExchangePage: React.FC = () => {
           </div>
         </section>
 
-        {/* TradingView Stock Chart (4 columns) */}
+        {/* Stock Chart (4 columns): Simplize for HOSE VN stocks, TradingView for NASDAQ */}
         <section className="xl:col-span-4 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-4 space-y-3">
           <div className="flex items-center justify-between text-xs">
             <div>
@@ -326,12 +327,27 @@ export const StockExchangePage: React.FC = () => {
               {activeQuote.lastVne.toFixed(2)} VNE
             </span>
           </div>
-          <iframe
-            title={`TradingView ${activeSpec.ticker}`}
-            src={`https://s.tradingview.com/widgetembed/?symbol=${encodeURIComponent(activeSpec.tvSymbol)}&interval=D&theme=light&style=1&locale=${isEn ? 'en' : 'vi_VN'}`}
-            className="w-full h-[420px] rounded-xl border border-paper-200 dark:border-ink-800"
-            loading="lazy"
-          />
+          {activeSpec.exchange === 'HOSE' ? (
+            <SimplizeChartWidget
+              title={`Simplize ${activeSpec.ticker}`}
+              tickers={
+                activeSpec.ticker === 'E1VFVN30'
+                  ? [{ ticker: 'VN30', type: 'index' }]
+                  : [{ ticker: activeSpec.ticker, type: 'stock' }]
+              }
+              chartType="candle"
+              chartHeight={220}
+              showFi={activeSpec.ticker !== 'E1VFVN30'}
+              className="w-full h-[460px] rounded-xl border border-paper-200 dark:border-ink-800"
+            />
+          ) : (
+            <iframe
+              title={`TradingView ${activeSpec.ticker}`}
+              src={`https://s.tradingview.com/widgetembed/?symbol=${encodeURIComponent(activeSpec.tvSymbol)}&interval=D&theme=light&style=1&locale=${isEn ? 'en' : 'vi_VN'}`}
+              className="w-full h-[420px] rounded-xl border border-paper-200 dark:border-ink-800"
+              loading="lazy"
+            />
+          )}
         </section>
 
         {/* Order Ticket (3 columns) */}

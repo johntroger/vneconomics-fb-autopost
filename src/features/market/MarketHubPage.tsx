@@ -27,6 +27,21 @@ import {
 } from './marketFeedService.ts';
 import { LoanDecisionSimulator } from './LoanDecisionSimulator.tsx';
 import { MarketSidebarWidgets } from './MarketSidebarWidgets.tsx';
+import { SimplizeChartWidget, type SimplizeTicker } from './SimplizeChartWidget.tsx';
+
+const SIMPLIZE_VN_INDICES: SimplizeTicker[] = [
+  { ticker: 'VNINDEX', type: 'index' },
+  { ticker: 'VN30', type: 'index' },
+  { ticker: 'HNXINDEX', type: 'index' },
+];
+
+const SIMPLIZE_VN30_STOCKS: SimplizeTicker[] = [
+  { ticker: 'FPT', type: 'stock' },
+  { ticker: 'VCB', type: 'stock' },
+  { ticker: 'HPG', type: 'stock' },
+  { ticker: 'SSI', type: 'stock' },
+  { ticker: 'MWG', type: 'stock' },
+];
 
 function formatUsd(val: number, decimals = 2): string {
   if (!Number.isFinite(val)) return '$0.00';
@@ -398,15 +413,20 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
               </div>
 
               <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-3">
-                <div className="flex items-center gap-2 font-bold text-sm">
-                  <TrendingUp className="w-4 h-4 text-editorial-teal" />
-                  {isEn ? 'Global Market Overview Chart (VN-Index / S&P 500)' : 'Biểu đồ Thị trường Chứng khoán (VN-Index)'}
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 font-bold text-sm">
+                    <TrendingUp className="w-4 h-4 text-editorial-teal" />
+                    {isEn ? 'Vietnam Stock Market Overview (VN-Index • VN30 • HNX)' : 'Biểu đồ Thị trường Chứng khoán Việt Nam (VN-Index • VN30 • HNX)'}
+                  </div>
+                  <span className="text-[11px] font-medium text-ink-500">Simplize Live</span>
                 </div>
-                <iframe
-                  title="TradingView Overview Chart"
-                  src={`https://s.tradingview.com/widgetembed/?symbol=HOSE%3AVNINDEX&interval=D&theme=light&style=1&locale=${isEn ? 'en' : 'vi_VN'}`}
-                  className="w-full h-[420px] rounded-xl border border-paper-200 dark:border-ink-800"
-                  loading="lazy"
+                <SimplizeChartWidget
+                  title="Simplize Vietnam Market Overview Chart"
+                  tickers={SIMPLIZE_VN_INDICES}
+                  chartType="line"
+                  chartHeight={250}
+                  showFi={false}
+                  className="w-full h-[430px] rounded-xl border border-paper-200 dark:border-ink-800"
                 />
               </div>
             </div>
@@ -933,17 +953,41 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
           {activeType === 'stock' && (
             <div className="space-y-6">
               <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-3">
-                <div className="flex items-center gap-2 font-bold text-sm">
-                  <TrendingUp className="w-4 h-4 text-editorial-teal" />
-                  {isEn ? 'Vietnam Stock Market Benchmark (HOSE:VNINDEX)' : 'Biểu đồ Chỉ số Chứng khoán Việt Nam (HOSE:VNINDEX)'}
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 font-bold text-sm">
+                    <TrendingUp className="w-4 h-4 text-editorial-teal" />
+                    {isEn ? 'Vietnam Stock Market Indices (VN-Index • VN30 • HNX)' : 'Biểu đồ Chỉ số Chứng khoán Việt Nam (VN-Index • VN30 • HNX)'}
+                  </div>
+                  <span className="text-[11px] font-medium text-ink-500">Simplize Live</span>
                 </div>
-                <iframe
-                  title="TradingView VNINDEX Chart"
-                  src={`https://s.tradingview.com/widgetembed/?symbol=HOSE%3AVNINDEX&interval=D&theme=light&style=1&locale=${isEn ? 'en' : 'vi_VN'}`}
-                  className="w-full h-[460px] rounded-xl border border-paper-200 dark:border-ink-800"
-                  loading="lazy"
+                <SimplizeChartWidget
+                  title="Simplize Vietnam Stock Indices Chart"
+                  tickers={SIMPLIZE_VN_INDICES}
+                  chartType="line"
+                  chartHeight={270}
+                  showFi={false}
+                  className="w-full h-[450px] rounded-xl border border-paper-200 dark:border-ink-800"
                 />
               </div>
+
+              <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 font-bold text-sm">
+                    <Activity className="w-4 h-4 text-editorial-teal" />
+                    {isEn ? 'Top Vietnam Blue-chip Stocks & Fundamentals (FPT, VCB, HPG, SSI, MWG)' : 'Cổ phiếu Tiêu biểu & Chỉ số Tài chính (FPT, VCB, HPG, SSI, MWG)'}
+                  </div>
+                  <span className="text-[11px] font-medium text-ink-500">Simplize Live</span>
+                </div>
+                <SimplizeChartWidget
+                  title="Simplize Vietnam Blue-chip Stocks Chart"
+                  tickers={SIMPLIZE_VN30_STOCKS}
+                  chartType="candle"
+                  chartHeight={240}
+                  showFi={true}
+                  className="w-full h-[530px] rounded-xl border border-paper-200 dark:border-ink-800"
+                />
+              </div>
+
               <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-3">
                 <div className="flex items-center gap-2 font-bold text-sm">
                   <Globe2 className="w-4 h-4 text-[#146EBE]" />
