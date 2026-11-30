@@ -486,7 +486,7 @@ export const PostDetailPage: React.FC = () => {
                     <Globe className="w-4 h-4" /> Full English Translation
                   </div>
                   <p className="text-xs text-ink-700 dark:text-ink-300 leading-relaxed">
-                    Under the strict English-only policy, the untranslated archival HTML body is omitted in English mode. Generate the full English article instantaneously using your BYOK AI Key, or switch to the original Vietnamese edition below.
+                    Under the strict English-only policy, the untranslated archival HTML body is omitted in English mode. Generate the full English article instantaneously using your personal AI key, or switch to the original Vietnamese edition below.
                   </p>
                   <div className="flex flex-wrap gap-2.5">
                     <button
@@ -496,7 +496,7 @@ export const PostDetailPage: React.FC = () => {
                       className="px-4 py-2 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-bold inline-flex items-center gap-1.5 disabled:opacity-50"
                     >
                       <Sparkles className="w-3.5 h-3.5" />
-                      {translatingFull ? 'Translating full article...' : 'Translate Full Article with BYOK AI'}
+                      {translatingFull ? 'Translating full article...' : 'Translate Full Article with Personal AI'}
                     </button>
                     <button
                       type="button"
@@ -605,7 +605,7 @@ export const PostDetailPage: React.FC = () => {
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-bold flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5 text-editorial-teal" />
-                {isEn ? 'AI Reading Copilot (BYOK)' : 'Trợ lý AI Đọc bài (BYOK)'}
+                {isEn ? 'Personal AI Reading Assistant' : 'Trợ lý AI Đọc bài'}
               </span>
               <Link to="/ai-lab/" className="text-[11px] font-semibold text-editorial-teal hover:underline">
                 {isEn ? 'Configure Key →' : 'Cài đặt Key →'}
@@ -657,7 +657,7 @@ export const PostDetailPage: React.FC = () => {
             </div>
             {aiBusy && (
               <p className="text-xs text-ink-500">
-                {isEn ? 'Your AI copilot is analyzing this article...' : 'AI của bạn đang phân tích bài viết...'}
+                {isEn ? 'Your AI assistant is analyzing this article...' : 'Trợ lý AI đang phân tích bài viết...'}
               </p>
             )}
             {aiError && <p className="text-xs text-rose-600 dark:text-rose-400">{aiError}</p>}

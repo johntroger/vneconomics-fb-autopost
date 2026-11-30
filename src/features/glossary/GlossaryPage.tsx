@@ -937,7 +937,7 @@ export const GlossaryPage: React.FC = () => {
                   className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#046bd2] hover:bg-[#0356aa] text-white text-xs font-bold transition-colors"
                 >
                   <KeyRound className="w-3.5 h-3.5" />
-                  {languageMode === 'vi' ? 'Hỏi AI BYOK giải thích sâu hơn' : 'Ask AI BYOK for Deep Explanation'}
+                  {languageMode === 'vi' ? 'Hỏi Trợ lý AI giải thích sâu hơn' : 'Ask Personal AI for Deep Explanation'}
                 </Link>
               </section>
             </article>

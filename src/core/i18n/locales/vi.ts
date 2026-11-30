@@ -29,7 +29,7 @@ export const vi = {
   },
   footer: {
     brandDesc:
-      'Chuyên trang Kinh tế số, Tài sản số, AI, Digital Marketing & Nghiên cứu khoa học. Hệ sinh thái học tập 0đ tiền thật với Web3 Testnet & AI BYOK.',
+      'Chuyên trang Kinh tế số, Tài sản số, AI, Digital Marketing & Nghiên cứu khoa học. Hệ sinh thái học tập 0đ tiền thật với Web3 Testnet & Trợ lý AI cá nhân.',
     pillarsHeading: '5 Trụ cột Tri thức',
     ecosystemHeading: 'Hệ sinh thái & Dữ liệu',
     complianceHeading: 'Minh bạch & Chuẩn hóa',
@@ -41,7 +41,7 @@ export const vi = {
     simLink: 'VNE Mô phỏng & NFT Testnet',
     privacyLink: 'Chính sách Bảo mật',
     termsLink: 'Điều khoản Sử dụng',
-    copyright: 'VNEconomics.com — Nền tảng Tri thức Kinh tế số, Blockchain & AI (0đ Sandbox • Web3 Testnet • AI BYOK).',
+    copyright: 'VNEconomics.com — Nền tảng Tri thức Kinh tế số, Blockchain & AI (0đ Sandbox • Web3 Testnet • Trợ lý AI cá nhân).',
   },
   mobile: {
     home: 'Trang chủ',

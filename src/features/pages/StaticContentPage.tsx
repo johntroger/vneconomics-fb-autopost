@@ -194,12 +194,12 @@ export const StaticContentPage: React.FC<{ forcedSlug?: string }> = ({ forcedSlu
           }
         : {
             to: '/ai-lab/',
-            titleVi: 'Trợ lý AI BYOK & Không gian Học tập',
-            titleEn: 'BYOK AI Lab & Digital Learning Workspace',
+            titleVi: 'Trợ lý AI cá nhân & Không gian Học tập',
+            titleEn: 'Personal AI Assistant & Digital Learning Workspace',
             descVi: 'Kết nối API Key cá nhân ngay trên trình duyệt để tra cứu tri thức và luyện tập SM-2.',
             descEn: 'Connect your personal Gemini/OpenAI key in-browser for RAG search and research reviews.',
             btnVi: 'Mở AI Lab Ngay →',
-            btnEn: 'Open AI BYOK Lab →',
+            btnEn: 'Open Personal AI Assistant →',
           };
 
   return (
@@ -277,7 +277,7 @@ export const StaticContentPage: React.FC<{ forcedSlug?: string }> = ({ forcedSlu
                       Full-Length Edition Available via On-Demand AI Translation
                     </div>
                     <p className="text-xs text-ink-600 dark:text-ink-400">
-                      Original archival document ({page.wordCount} words) is stored in Vietnamese. Translate cleanly using your BYOK AI key.
+                      Original archival document ({page.wordCount} words) is stored in Vietnamese. Translate cleanly using your personal AI key.
                     </p>
                   </div>
                   <button
@@ -287,7 +287,7 @@ export const StaticContentPage: React.FC<{ forcedSlug?: string }> = ({ forcedSlu
                     className="px-4 py-2 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors disabled:opacity-50"
                   >
                     {aiLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <KeyRound className="w-3.5 h-3.5" />}
-                    {aiLoading ? 'Translating...' : 'Translate Full Page with BYOK AI'}
+                    {aiLoading ? 'Translating...' : 'Translate Full Page with Personal AI'}
                   </button>
                 </div>
 

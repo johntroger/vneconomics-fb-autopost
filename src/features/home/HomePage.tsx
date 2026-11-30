@@ -487,14 +487,14 @@ export const HomePage: React.FC = () => {
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-2 text-sm font-bold text-ink-950 dark:text-paper-50">
                   <KeyRound className="w-4 h-4 text-editorial-teal dark:text-emerald-400" />
-                  {isEn ? 'BYOK AI Copilot & Thesis Assistant' : 'AI BYOK Copilot & Trợ lý Khóa luận'}
+                  {isEn ? 'Personal AI Assistant & Thesis Reviewer' : 'Trợ lý AI cá nhân & Phản biện Khóa luận'}
                 </span>
                 <ArrowRight className="w-4 h-4 text-ink-400" />
               </div>
               <p className="text-xs text-ink-600 dark:text-ink-400 leading-relaxed">
                 {isEn
-                  ? 'Bring your own Gemini, OpenAI, or OpenRouter API key in-browser to query the VNE knowledge base and critique academic theses.'
-                  : 'Tự nhập key Gemini, OpenAI hoặc OpenRouter ngay trên trình duyệt để hỏi đáp kho tri thức VNE và phản biện khóa luận.'}
+                  ? 'Connect your free Gemini, OpenAI, or OpenRouter key in-browser to query the VNE knowledge base and critique academic theses.'
+                  : 'Kết nối key Gemini, OpenAI hoặc OpenRouter miễn phí của riêng bạn ngay trên trình duyệt để hỏi đáp kho tri thức VNE và phản biện khóa luận.'}
               </p>
             </Link>
 
@@ -558,7 +558,7 @@ export const HomePage: React.FC = () => {
                 <p className="text-xs text-ink-600 dark:text-ink-400">
                   {isEn ? `No results found for "${globalQuery}". Try ` : `Không tìm thấy kết quả khớp với “${globalQuery}”. Thử hỏi trực tiếp tại `}
                   <Link to="/ai-lab/" className="text-editorial-teal font-semibold hover:underline">
-                    {isEn ? 'BYOK AI Lab' : 'AI BYOK Lab'}
+                    {isEn ? 'Personal AI Assistant' : 'Trợ lý AI cá nhân'}
                   </Link>
                   .
                 </p>
@@ -655,8 +655,8 @@ export const HomePage: React.FC = () => {
             </h2>
             <p className="text-xs sm:text-sm text-ink-600 dark:text-ink-400 mt-1">
               {isEn
-                ? `${stats.posts} permalink-preserved articles with BYOK AI reading copilot & +10 VNE Points reward.`
-                : `${stats.posts} bài viết giữ nguyên đường dẫn gốc /<slug>/ kèm trợ lý đọc AI BYOK & thưởng +10 VNE Points.`}
+                ? `${stats.posts} permalink-preserved articles with a personal AI reading assistant & +10 VNE Points reward.`
+                : `${stats.posts} bài viết giữ nguyên đường dẫn gốc /<slug>/ kèm trợ lý AI đọc bài & thưởng +10 VNE Points.`}
             </p>
           </div>
           <Link to="/kinh-te-so/" className="text-xs sm:text-sm font-semibold text-editorial-teal hover:underline shrink-0">
@@ -1172,7 +1172,7 @@ export const HomePage: React.FC = () => {
             </h2>
           </div>
           <Link to="/ai-lab/" className="text-xs sm:text-sm font-semibold text-editorial-teal hover:underline shrink-0">
-            {isEn ? 'Open BYOK AI Lab →' : 'Thử nghiệm AI BYOK Lab →'}
+            {isEn ? 'Open AI Research Assistant →' : 'Mở Trợ lý Nghiên cứu AI →'}
           </Link>
         </div>
 
@@ -1229,7 +1229,7 @@ export const HomePage: React.FC = () => {
             </p>
             <div className="flex flex-wrap items-center gap-4 pt-2 text-xs font-semibold">
               <Link to="/ai-lab/" className="text-editorial-teal hover:underline">
-                {isEn ? 'BYOK AI Assistant →' : 'Trợ lý AI BYOK →'}
+                {isEn ? 'Personal AI Assistant →' : 'Trợ lý AI cá nhân →'}
               </Link>
               <Link to="/cardano-hub/" className="text-[#146EBE] dark:text-sky-400 hover:underline">
                 {isEn ? 'Cardano Hub & NFT Certificates →' : 'Cardano Hub & Chứng chỉ NFT →'}

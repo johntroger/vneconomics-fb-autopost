@@ -684,7 +684,7 @@ export const AcademyPage: React.FC = () => {
                       ? `Reviews & Comments (${(activeCourse.comments?.length || 0) + (activeCourse.reviews?.length || 0)})`
                       : `Đánh giá & Bình luận (${(activeCourse.comments?.length || 0) + (activeCourse.reviews?.length || 0)})`,
                   },
-                  { id: 'ai', label: isEn ? 'AI Study Assistant (BYOK)' : 'Trợ lý Học tập AI (BYOK)' },
+                  { id: 'ai', label: isEn ? 'Personal AI Study Assistant' : 'Trợ lý Học tập AI' },
                 ].map((t) => (
                   <button
                     key={t.id}
@@ -774,8 +774,8 @@ export const AcademyPage: React.FC = () => {
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-xs font-semibold text-ink-600 dark:text-ink-400">
                       {isEn
-                        ? 'Use your personal API Key (BYOK) to generate summaries or review quizzes for the active lesson.'
-                        : 'Dùng API Key cá nhân (BYOK) để tạo tóm tắt hoặc câu hỏi ôn tập cho bài học đang chọn.'}
+                        ? 'Use your personal AI key to generate summaries or review quizzes for the active lesson.'
+                        : 'Dùng API Key cá nhân để tạo tóm tắt hoặc câu hỏi ôn tập cho bài học đang chọn.'}
                     </span>
                     <Link to="/ai-lab/" className="text-xs font-bold text-[#146EBE] hover:underline">
                       {isEn ? 'Configure Key →' : 'Cài đặt Key →'}

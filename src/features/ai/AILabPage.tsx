@@ -32,7 +32,7 @@ export const AILabPage: React.FC = () => {
   const { lang, isEn } = useTranslation();
 
   useSEO({
-    title: isEn ? 'AI Lab & BYOK Research Assistant | VNEconomics' : 'AI Lab & Trợ lý Nghiên cứu BYOK | VNEconomics',
+    title: isEn ? 'Personal AI Assistant & Thesis Reviewer | VNEconomics' : 'Trợ lý AI cá nhân & Nghiên cứu | VNEconomics',
     description: isEn
       ? 'Connect your personal AI API Key (Gemini, OpenAI, OpenRouter) directly in the browser to query VNEconomics knowledge and review research drafts.'
       : 'Kết nối API Key cá nhân (Gemini, OpenAI, OpenRouter) ngay trên trình duyệt để hỏi đáp kho tri thức VNEconomics và nhận xét khóa luận.',
@@ -362,7 +362,7 @@ export const AILabPage: React.FC = () => {
               }`}
             >
               <BookOpen className="w-3.5 h-3.5" />
-              VNE AI Research Copilot (Mini-RAG)
+              {isEn ? 'VNE AI Knowledge Assistant' : 'Hỏi đáp Tri thức VNE bằng AI'}
             </button>
             <button
               type="button"

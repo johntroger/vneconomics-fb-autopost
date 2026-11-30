@@ -31,7 +31,7 @@ export const en: LocaleDictionary = {
   },
   footer: {
     brandDesc:
-      'Digital Economy, Digital Assets, AI, Digital Marketing & Scientific Research knowledge hub. Zero real-money sandbox featuring Web3 Testnet & BYOK AI.',
+      'Digital Economy, Digital Assets, AI, Digital Marketing & Scientific Research knowledge hub. Zero real-money sandbox featuring Web3 Testnet & Personal AI Assistant.',
     pillarsHeading: '5 Knowledge Pillars',
     ecosystemHeading: 'Ecosystem & Data',
     complianceHeading: 'Standards & Transparency',
@@ -43,7 +43,7 @@ export const en: LocaleDictionary = {
     simLink: 'VNE Economy Sim & Testnet NFT',
     privacyLink: 'Privacy Policy',
     termsLink: 'Terms of Use',
-    copyright: 'VNEconomics.com — Digital Economy, Blockchain & AI Knowledge Platform (Zero-Cost Sandbox • Web3 Testnet • BYOK AI).',
+    copyright: 'VNEconomics.com — Digital Economy, Blockchain & AI Knowledge Platform (Zero-Cost Sandbox • Web3 Testnet • Personal AI).',
   },
   mobile: {
     home: 'Home',

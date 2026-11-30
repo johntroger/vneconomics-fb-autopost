@@ -196,7 +196,7 @@ export const InternationalNewsPage: React.FC = () => {
           <div className="rounded-2xl border border-[#146EBE]/30 bg-[#CAE5EC]/40 dark:bg-ink-900 p-5 space-y-3">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#146EBE] dark:text-sky-400">
               <KeyRound className="w-4 h-4" />
-              {isEn ? 'BYOK AI Macro Copilot' : 'Trợ lý AI Đọc hiểu Tin vĩ mô'}
+              {isEn ? 'Personal AI Macro Assistant' : 'Trợ lý AI Đọc hiểu Tin vĩ mô'}
             </div>
             <p className="text-xs text-ink-700 dark:text-ink-300 leading-relaxed">
               {isEn
@@ -207,7 +207,7 @@ export const InternationalNewsPage: React.FC = () => {
               to="/ai-lab/"
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-bold transition-colors"
             >
-              {isEn ? 'Open BYOK AI Lab →' : 'Mở AI Lab Ngay →'}
+              {isEn ? 'Open Personal AI Assistant →' : 'Mở Trợ lý AI Ngay →'}
             </Link>
           </div>
         </aside>

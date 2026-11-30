@@ -362,8 +362,8 @@ export const MacroLabPanel: React.FC<{ onPointsChanged: (ok: boolean, msg: strin
         err instanceof Error
           ? err.message
           : isEn
-            ? 'Configure your personal AI Key (BYOK) in AI Lab to use Macro Strategist.'
-            : 'Hãy cấu hình AI Key cá nhân (BYOK) tại Phòng AI Lab để dùng cố vấn Vĩ mô.',
+            ? 'Configure your personal AI Key in Personal AI Assistant to use Macro Strategist.'
+            : 'Hãy kết nối API Key AI cá nhân tại Trợ lý AI để dùng cố vấn Vĩ mô.',
       );
     } finally {
       setAiBusy(false);
@@ -605,7 +605,7 @@ export const MacroLabPanel: React.FC<{ onPointsChanged: (ok: boolean, msg: strin
                   className="px-3.5 py-2 rounded-xl border border-[#146EBE] text-[#146EBE] dark:text-sky-400 text-xs font-bold inline-flex items-center gap-1.5"
                 >
                   <Sparkles className="w-3.5 h-3.5" />
-                  {aiBusy ? (isEn ? 'Reviewing...' : 'Đang phân tích...') : isEn ? 'AI Rebalance (BYOK)' : 'Cố vấn AI (BYOK)'}
+                  {aiBusy ? (isEn ? 'Reviewing...' : 'Đang phân tích...') : isEn ? 'Personal AI Advisor' : 'Cố vấn AI cá nhân'}
                 </button>
               </div>
             </div>

@@ -199,8 +199,8 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
         err instanceof Error
           ? err.message
           : isEn
-            ? 'Personal AI Key (BYOK) is not configured yet.'
-            : 'Chưa cấu hình AI Key cá nhân (BYOK).',
+            ? 'Personal AI Key is not configured yet.'
+            : 'Chưa kết nối API Key AI cá nhân.',
       );
     } finally {
       setAiLoading(false);
@@ -288,8 +288,8 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
                 ? 'Analyzing...'
                 : 'Đang phân tích...'
               : isEn
-                ? 'Analyze with AI (BYOK)'
-                : 'Phân tích bằng AI (BYOK)'}
+                ? 'Analyze with Personal AI'
+                : 'Phân tích bằng Trợ lý AI'}
           </button>
         </div>
       </div>
@@ -304,7 +304,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
       {aiAnalysis && (
         <div className="p-6 rounded-2xl border border-editorial-teal/40 bg-paper-50 dark:bg-ink-900 space-y-2">
           <div className="text-xs font-bold uppercase tracking-wider text-editorial-teal">
-            {isEn ? `AI BYOK Analysis for ${specTitle}` : `Nhận định AI BYOK cho ${specTitle}`}
+            {isEn ? `Personal AI Analysis for ${specTitle}` : `Nhận định Trợ lý AI cho ${specTitle}`}
           </div>
           <div className="text-sm whitespace-pre-wrap leading-relaxed">{aiAnalysis}</div>
         </div>

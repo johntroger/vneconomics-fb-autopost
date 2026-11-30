@@ -734,7 +734,7 @@ const SkillDetailView: React.FC<{ slug: string }> = ({ slug }) => {
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-ink-700 bg-slate-50 dark:bg-ink-800 text-ink-900 dark:text-paper-100 text-sm font-semibold hover:border-[#046bd2]"
             >
               <KeyRound className="w-4 h-4 text-editorial-teal" />
-              {isEn ? 'Test in AI BYOK Lab' : 'Chạy thử với AI BYOK Lab'}
+              {isEn ? 'Test with Personal AI' : 'Chạy thử với Trợ lý AI'}
             </Link>
           </div>
 
@@ -1251,7 +1251,7 @@ export const SkillsMarketplacePage: React.FC = () => {
                     className="block p-3 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900 hover:border-emerald-500 transition-colors"
                   >
                     <div className="text-xs font-bold text-emerald-700 dark:text-emerald-400 flex items-center justify-between">
-                      AI BYOK Copilot Lab <ChevronRight className="w-3.5 h-3.5" />
+                      Personal AI Assistant <ChevronRight className="w-3.5 h-3.5" />
                     </div>
                     <p className="text-[11px] text-ink-600 dark:text-ink-400 mt-1">
                       {isEn
