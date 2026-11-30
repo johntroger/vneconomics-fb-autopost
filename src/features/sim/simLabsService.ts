@@ -130,11 +130,11 @@ export const SIM_MENU_ITEMS: SimMenuEntry[] = [
   {
     slug: 'ai-data-lab',
     to: '/mo-phong/ai-data-lab/',
-    titleVi: 'Trung tâm Huấn luyện AI & Big Data',
-    titleEn: 'AI Agent & Big Data Lab',
-    descVi: 'Làm sạch dữ liệu, ghép AI Skill & nâng độ chính xác mô hình',
-    descEn: 'Clean datasets, attach AI Skills & boost model accuracy',
-    accentColor: '#EC4899',
+    titleVi: 'Phòng Thí nghiệm AI, Học máy & Big Data',
+    titleEn: 'AI, Econometric ML & Data Lab',
+    descVi: 'Scaling Laws, ROC/AUC tối ưu lợi nhuận, ghép SKILL.md + RAG Tokenomics & Drift PSI',
+    descEn: 'Scaling Laws, Cost-Matrix ROC/AUC, SKILL.md + RAG Tokenomics & PSI Drift Arena',
+    accentColor: '#0D9488',
   },
   {
     slug: 'hoi-dong-khoa-hoc',

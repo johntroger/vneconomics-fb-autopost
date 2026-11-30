@@ -3,9 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import {
   AlertTriangle,
   ArrowLeft,
-  Bot,
   Coins,
-  Cpu,
   ExternalLink,
   Filter,
   FlaskConical,
@@ -70,9 +68,6 @@ export const SimLabsPage: React.FC = () => {
   const [newPropType, setNewPropType] = useState<GovActionType>('economy');
   const [newPropTitle, setNewPropTitle] = useState('');
   const [newPropDesc, setNewPropDesc] = useState('');
-
-  // 5. AI & Big Data Lab
-  const [dataCleaned, setDataCleaned] = useState(false);
 
   // 6. Academic Peer Review Council
   const [citationAudited, setCitationAudited] = useState(false);
@@ -728,37 +723,6 @@ export const SimLabsPage: React.FC = () => {
           </section>
         );
       })()}
-
-      {/* LAB 5: AI & BIG DATA LAB */}
-      {labSlug === 'ai-data-lab' && (
-        <section className="p-6 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-5">
-          <h2 className="font-serif text-xl font-bold flex items-center gap-2">
-            <Bot className="w-5 h-5 text-pink-500" />
-            {isEn ? 'AI Agent & Big Data Pipeline Trainer' : 'Trung tâm Huấn luyện AI Agent & Dữ liệu lớn'}
-          </h2>
-          <div className="p-4 rounded-xl bg-paper-100 dark:bg-ink-950 flex flex-wrap items-center justify-between gap-4">
-            <div className="space-y-1">
-              <div className="text-xs font-bold text-ink-500">{isEn ? 'Model Forecast Accuracy' : 'Độ chính xác Mô hình Dự báo'}</div>
-              <div className="text-2xl font-extrabold text-[#146EBE] tabular-nums flex items-center gap-2">
-                <Cpu className="w-5 h-5" /> {dataCleaned ? '92.4% (Production Ready)' : '68.0% (Noisy Raw Data)'}
-              </div>
-            </div>
-            <button
-              type="button"
-              disabled={dataCleaned}
-              onClick={() => {
-                const res = spendVnePoints(20, 'AI Data Cleaning & Labeling');
-                if (!res.ok) return refreshPoints(false, res.message);
-                setDataCleaned(true);
-                refreshPoints(true, isEn ? 'Data cleaned & labeled! Accuracy boosted to 92.4%.' : 'Đã làm sạch & gán nhãn dữ liệu! Độ chính xác đạt 92.4%.');
-              }}
-              className="px-5 py-2.5 rounded-xl bg-[#146EBE] disabled:bg-emerald-600 text-white text-xs font-bold"
-            >
-              {dataCleaned ? (isEn ? 'Dataset Cleaned ✓' : 'Đã làm sạch Dữ liệu ✓') : isEn ? 'Clean & Label Data (20 VNE)' : 'Làm sạch & Gán nhãn Dữ liệu (20 VNE)'}
-            </button>
-          </div>
-        </section>
-      )}
 
       {/* LAB 6: HOI DONG KHOA HOC */}
       {labSlug === 'hoi-dong-khoa-hoc' && (

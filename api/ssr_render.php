@@ -299,6 +299,21 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             'description' => $desc,
         ];
     }
+    // 4f. Phòng Thí nghiệm AI, Học máy Kinh tế & Pipeline Dữ liệu lớn (/mo-phong/ai-data-lab/)
+    elseif (count($segments) >= 2 && $segments[0] === 'mo-phong' && $segments[1] === 'ai-data-lab') {
+        $title = 'Phòng Thí nghiệm AI, Học máy Kinh tế & Pipeline Dữ liệu lớn | VNEconomics';
+        $desc = 'Mô phỏng Quy luật Mở rộng dữ liệu sạch (Scaling Laws), bẫy rò rỉ dữ liệu, ROC/AUC tối ưu ngưỡng lợi nhuận, ghép SKILL.md + RAG Tokenomics và kiểm định trôi dạt PSI.';
+        $bodyHtml = '<section><h1>' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . '</h1><p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p></section>';
+        $schemas[] = [
+            '@context' => 'https://schema.org',
+            '@type' => 'WebApplication',
+            'name' => 'VNEconomics AI, Econometric ML & Agentic Data Pipeline Lab',
+            'applicationCategory' => 'EducationalApplication',
+            'operatingSystem' => 'Web',
+            'url' => $baseUrl . '/mo-phong/ai-data-lab/',
+            'description' => $desc,
+        ];
+    }
     // 5. Bài viết / Trang tĩnh / Hồ sơ Công khai (/<slug>/)
     elseif (count($segments) === 1) {
         $slug = vneSanitizeSlug($segments[0]);
