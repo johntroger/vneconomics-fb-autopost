@@ -1,0 +1,53 @@
+HỒ SƠ BIÊN TẬP — SPUNTA BANCA
+Ngày kiểm tra: 30/11/2026
+Trạng thái: draft. Chỉ duyệt flow, chưa xuất bản hoặc đặt lịch. published_at trong meta là giá trị dự kiến để schema xác định thư mục ảnh; phải chốt lại khi được phép đăng.
+
+Đối tượng: quản lý vận hành, công nghệ và dự án liên tổ chức.
+Câu hỏi chính: Các bên thống nhất dữ liệu và quyền xử lý ngoại lệ như thế nào khi dùng DLT để đối soát?
+Từ khóa đề xuất theo nội dung, chưa có dữ liệu search volume: Spunta Banca, blockchain đối soát liên ngân hàng, Corda Enterprise, DLT, interbank reconciliation.
+Chuyên mục: blockchain-tai-san-so. Không thêm taxonomy hoặc trường schema.
+
+FLOW
+Tóm tắt trong meta → tình huống giả định → lý thuyết và nghiên cứu → case thật và cơ chế Corda → trách nhiệm phối hợp → chi phí/phương án thay thế → pilot/KPI → FAQ → đọc thêm/nguồn → quiz từ meta.
+Không lặp banner trong thân bài vì trang chi tiết đã hiển thị featured_image.
+preview.html là trang duyệt local riêng, không phải bản sao giao diện production. CSS và thành phần xem đáp án chỉ nằm trong preview, không đưa vào body.
+
+NGUỒN
+1. Spahiu, Spagnoletti & Sposito (2024), International Journal of Electronic Commerce 28(2), 269–291.
+   DOI: https://doi.org/10.1080/10864415.2024.2332051
+   Đã đọc bản full text/PDF qua trang nhà xuất bản; CC BY-NC 4.0. Diễn giải bằng lời riêng, không sao chép hình/bảng.
+   Phần đối chiếu: Background/Timeline, Methodology/Dataset, Findings, Discussion/Limitations.
+   18 respondents; ba dạng legitimacy. Không suy ra quan hệ nhân quả hoặc ROI.
+   SCImago có dòng Business and International Management, 2024, Q1 trong kết quả chỉ mục đã truy cập:
+   https://www.scimagojr.com/journalsearch.php?clean=0&q=19691&tip=sid
+   Trang trực tiếp trả 403; đây là xác nhận qua bảng được công cụ tìm kiếm lập chỉ mục, chưa phải bản export từ SCImago/JCR. Không gọi là JCR Q1. Không đưa huy hiệu Q1 lên bài.
+2. Vella & Gastaldi: xuất bản online 06/11/2024; tập 34(2), 393–413 năm 2025.
+   https://doi.org/10.1111/caim.12645
+   Đã đọc full text open access. Dùng kết luận về first use case, kiến trúc trung lập và orchestrator/pioneers; chỉ một case ABILabChain.
+3. ABI Lab: https://www.abilab.it/en/workgroup/spunta-banca-dlt
+   Xác nhận chủ thể điều phối và vận hành từ tháng 3/2020.
+4. ABI Lab, thông cáo triển khai 2020, trang 1–2:
+   https://www.abilab.it/documents/20124/114977/cs%2B2020-05%2BSpunta.pdf/1b51f48c-5168-9a29-bd3f-13226118b4de
+   Đối chiếu Corda Enterprise, 94,5% trên 7 triệu bản ghi thử, nhịp ngày thay nhịp tháng, cùng quy tắc/luồng xử lý. Chỉ số từ bên triển khai, không đánh đồng với tỷ lệ hiện tại hoặc thí nghiệm nhân quả.
+5–7. Tài liệu R3 về network, flows và states theo URL trong meta.
+   Chỉ giải thích kiến trúc Corda 4; không khẳng định phiên bản cụ thể đang chạy trên Spunta.
+   Không dùng số liệu 331B trên trang marketing của R3 vì không khớp mốc/số liệu nghiên cứu; không tự sửa hoặc diễn giải con số đó.
+
+PHÂN BIỆT NỘI DUNG
+Tình huống đầu bài và luồng bốn bước: minh họa giả định/diễn giải biên tập, không phải cấu hình Spunta.
+Pilot, KPI, phương án API: đề xuất biên tập để người đọc kiểm chứng; không khẳng định đã được thử bởi VNEconomics.
+Không nêu giá, ROI, thời gian hoàn vốn hoặc bảo đảm tuân thủ pháp luật tại Việt Nam.
+Link đọc thêm có slug trong catalog và tệp nội dung local. Công cụ web trả cache miss; HEAD từ shell không phân giải được DNS nên chưa xác minh HTTP 200 trên server.
+
+ẢNH
+Tạo bằng imagegen built-in; đầu vào thương hiệu: public/logo-vneconomics.png, đã xem trước.
+Ảnh gốc được công cụ lưu ngoài workspace; bản dùng cho bài được lưu trong images/ và nén WebP bằng ffmpeg.
+Thông số bản cuối: 1600×900, 106752 byte (khoảng 104 KB). Đã xem trực tiếp sau nén.
+Prompt: Editorial illustration of two Italian bank operations desks comparing ledger entries across a permissioned network; matched items and one amber exception requiring human review; cobalt/teal/off-white; no headline, no trading imagery or coins; use original VNEconomics logo reference on a clean white plaque, preserve wordmark and proportions; wide 16:9.
+Logo được đưa vào qua tham chiếu ảnh, không tự tạo logo mới. Bản ảnh minh họa không mô tả topology thực của Corda, không phải screenshot Spunta.
+
+ĐÓNG GÓI
+meta.json, body.vi.html, body.en.html, images/ là payload bài viết.
+preview.html và editorial-notes.txt chỉ phục vụ duyệt local; pipeline không dùng chúng để sinh nội dung xuất bản.
+Đáp án quiz C ở cả hai bản; diagnosticTag=nham-lan-khai-niem.
+Giữ nguyên bài mẫu, assets/, script, catalog và các file ngoài thư mục bài này.

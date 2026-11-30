@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "slug": "spunta-banca-doi-soat-lien-ngan-hang",
+  "pillar_slug": "blockchain-tai-san-so",
+  "published_at": "2026-11-30T08:00:00+07:00",
+  "reading_minutes": 7,
+  "title": {
+    "vi": "Spunta Banca: Các ngân hàng thống nhất dữ liệu đối soát bằng blockchain thế nào?",
+    "en": "Spunta Banca: How Banks Agree on Reconciliation Data with DLT"
+  },
+  "excerpt": {
+    "vi": "Case Spunta Banca tại Italy giúp người quản lý xem xét quy tắc đối chiếu, quyền xử lý ngoại lệ và cách thử DLT trước khi mở rộng.",
+    "en": "The Spunta Banca case helps managers examine matching rules, exception ownership and how to test DLT before expanding a shared platform."
+  },
+  "tldr": {
+    "vi": "Spunta Banca dùng Corda Enterprise để hỗ trợ đối soát liên ngân hàng. Bài học ứng dụng là kết hợp dữ liệu và quy tắc chung với quyền xử lý ngoại lệ rõ ràng. Khi thử mô hình tương tự, cần so sánh với phương án API tập trung và đo cả tốc độ, khoản khớp sai lẫn tổng chi phí.",
+    "en": "Spunta Banca uses Corda Enterprise to support interbank reconciliation. The practical lesson is to combine shared data and rules with clear exception ownership. A comparable pilot should test against a centralized API alternative and measure speed, false matches and total cost."
+  },
+  "seo": {
+    "title": {
+      "vi": "Spunta Banca: Blockchain đối soát liên ngân hàng ra sao?",
+      "en": "Spunta Banca: How DLT Supports Interbank Reconciliation"
+    },
+    "description": {
+      "vi": "Phân tích Spunta Banca và Corda: quy tắc đối soát, quyền xử lý sai lệch và cách thiết kế pilot DLT dựa trên nghiên cứu cùng case Italy.",
+      "en": "Explore Spunta Banca and Corda: shared matching rules, exception ownership and how to design a DLT pilot using research and the Italian banking case."
+    }
+  },
+  "featured_image": {
+    "file": "spunta-banca-doi-soat-lien-ngan-hang-cover.webp",
+    "alt": {
+      "vi": "Minh họa hai nhân viên ngân hàng kiểm tra các khoản khớp và ngoại lệ trong mạng đối soát có kiểm soát quyền truy cập.",
+      "en": "Illustration of two bank staff reviewing matched items and an exception in a permissioned reconciliation network."
+    },
+    "caption": {
+      "vi": "Ảnh minh họa tạo bằng AI cho VNEconomics; không phải ảnh chụp hệ thống Spunta Banca.",
+      "en": "AI-generated illustration for VNEconomics; not a screenshot of the Spunta Banca system."
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      { "q": "Có thể đem nguyên mô hình Spunta áp dụng cho doanh nghiệp Việt Nam không?", "a": "Nên học cách đặt vấn đề và phối hợp, rồi thiết kế lại theo dữ liệu, đối tác và yêu cầu pháp lý của tổ chức. Case Italy không thay thế việc thẩm định một dự án tại Việt Nam." },
+      { "q": "Đối soát đã khớp có nghĩa là đã chuyển tiền không?", "a": "Không thể suy ra như vậy. Bản thiết kế phải chỉ rõ bằng chứng của từng trạng thái đối soát, hạch toán và thanh toán." },
+      { "q": "Nên kiểm tra gì trước khi chọn DLT?", "a": "Kiểm tra quy tắc đối chiếu, chất lượng dữ liệu, quyền xử lý ngoại lệ và nhu cầu chia sẻ quyền kiểm soát. Sau đó so sánh bằng pilot với phương án API tập trung." }
+    ],
+    "en": [
+      { "q": "Can a Vietnamese organization copy Spunta directly?", "a": "Use the case to frame the problem and collaboration model, then redesign around local data, partners and legal requirements. An Italian case does not replace project-specific assessment in Vietnam." },
+      { "q": "Does a matched item prove that payment has occurred?", "a": "No. The design must specify the evidence supporting reconciliation, accounting and payment states separately." },
+      { "q": "What should be checked before choosing DLT?", "a": "Check matching rules, data quality, exception ownership and the need for shared control. Then compare the proposed system with a centralized API alternative through a pilot." }
+    ]
+  },
+  "citations": {
+    "vi": [
+      { "title": "Building a Blockchain-Based Platform for Interbank Collaboration", "publisher": "International Journal of Electronic Commerce / Taylor & Francis", "url": "https://doi.org/10.1080/10864415.2024.2332051", "published_at": "2024-04-23", "accessed_at": "2026-11-30" },
+      { "title": "Creating a blockchain platform: An empirical analysis in the Italian banking sector", "publisher": "Creativity and Innovation Management / Wiley", "url": "https://doi.org/10.1111/caim.12645", "published_at": "2024-11-06", "accessed_at": "2026-11-30" },
+      { "title": "Spunta Banca DLT", "publisher": "ABI Lab", "url": "https://www.abilab.it/en/workgroup/spunta-banca-dlt", "accessed_at": "2026-11-30" },
+      { "title": "Fintech, banche: Spunta, blockchain di settore è in produzione", "publisher": "ABI Lab", "url": "https://www.abilab.it/documents/20124/114977/cs%2B2020-05%2BSpunta.pdf/1b51f48c-5168-9a29-bd3f-13226118b4de", "published_at": "2020", "accessed_at": "2026-11-30" },
+      { "title": "Corda 4.13: Networks, identity, and discovery", "publisher": "R3", "url": "https://docs.r3.com/en/platform/corda/4.13/community/key-concepts-ecosystem.html", "accessed_at": "2026-11-30" },
+      { "title": "Corda 4.13: Flows", "publisher": "R3", "url": "https://docs.r3.com/en/platform/corda/4.13/enterprise/key-concepts-flows.html", "accessed_at": "2026-11-30" },
+      { "title": "Corda 4.14: States", "publisher": "R3", "url": "https://docs.r3.com/en/platform/corda/4.14/enterprise/key-concepts-states.html", "accessed_at": "2026-11-30" }
+    ],
+    "en": [
+      { "title": "Building a Blockchain-Based Platform for Interbank Collaboration", "publisher": "International Journal of Electronic Commerce / Taylor & Francis", "url": "https://doi.org/10.1080/10864415.2024.2332051", "published_at": "2024-04-23", "accessed_at": "2026-11-30" },
+      { "title": "Creating a blockchain platform: An empirical analysis in the Italian banking sector", "publisher": "Creativity and Innovation Management / Wiley", "url": "https://doi.org/10.1111/caim.12645", "published_at": "2024-11-06", "accessed_at": "2026-11-30" },
+      { "title": "Spunta Banca DLT", "publisher": "ABI Lab", "url": "https://www.abilab.it/en/workgroup/spunta-banca-dlt", "accessed_at": "2026-11-30" },
+      { "title": "Spunta sector blockchain enters production (English description of the Italian release)", "publisher": "ABI Lab", "url": "https://www.abilab.it/documents/20124/114977/cs%2B2020-05%2BSpunta.pdf/1b51f48c-5168-9a29-bd3f-13226118b4de", "published_at": "2020", "accessed_at": "2026-11-30" },
+      { "title": "Corda 4.13: Networks, identity, and discovery", "publisher": "R3", "url": "https://docs.r3.com/en/platform/corda/4.13/community/key-concepts-ecosystem.html", "accessed_at": "2026-11-30" },
+      { "title": "Corda 4.13: Flows", "publisher": "R3", "url": "https://docs.r3.com/en/platform/corda/4.13/enterprise/key-concepts-flows.html", "accessed_at": "2026-11-30" },
+      { "title": "Corda 4.14: States", "publisher": "R3", "url": "https://docs.r3.com/en/platform/corda/4.14/enterprise/key-concepts-states.html", "accessed_at": "2026-11-30" }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Một nhóm muốn thử DLT cho đối soát giữa các tổ chức. Việc nào nên làm trước khi đánh giá hiệu quả kiến trúc sổ cái?",
+      "options": [
+        "Cho mỗi bên giữ quy tắc riêng rồi chỉ so tốc độ truyền dữ liệu",
+        "Bỏ các khoản chưa khớp khỏi tập dữ liệu để tỷ lệ tự động hóa cao hơn",
+        "Thống nhất dữ liệu, quy tắc và quyền xử lý ngoại lệ, rồi so với phương án API trên cùng điều kiện",
+        "Cho mọi thành viên xem toàn bộ dữ liệu để không cần thiết kế phân quyền"
+      ],
+      "correctIndex": 2,
+      "explanation": "Cần kiểm soát ảnh hưởng của dữ liệu và quy tắc chung trước khi quy lợi ích cho DLT. Phải đo cả khớp sai, chi phí và khả năng xử lý ngoại lệ.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "A team is piloting DLT for reconciliation across organizations. What should it do before assessing the ledger architecture?",
+      "options": [
+        "Keep separate matching rules and compare only data transfer speed",
+        "Remove unmatched items from the dataset to improve the automation rate",
+        "Agree data, rules and exception ownership, then compare with an API alternative under the same conditions",
+        "Let every member see all data so access controls are unnecessary"
+      ],
+      "correctIndex": 2,
+      "explanation": "Control for shared data and rules before attributing benefits to DLT. Measure false matches, costs and exception handling as well as speed.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

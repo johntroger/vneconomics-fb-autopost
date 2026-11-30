@@ -1,0 +1,58 @@
+<p>Two banks record the same business event, yet the item remains unresolved at the end of the day. One record lacks a reference; the other uses a different posting date. Staff exchange spreadsheets, make calls and save emails explaining why they cannot close the item. This is a hypothetical situation: the difficulty concerns both transferring data and agreeing on its meaning and ownership across organizations.</p>
+<p>Spunta Banca DLT provides a real case for examining this problem. According to <a href="https://www.abilab.it/en/workgroup/spunta-banca-dlt">ABI Lab</a>, the project coordinator, the Italian interbank reconciliation platform entered production in March 2020. For managers, the useful question is what a shared infrastructure can automate and what still requires agreement.</p>
+
+<h2>From legitimacy theory to deployment questions</h2>
+<p>Spahiu, Spagnoletti and Sposito (2024) examine Spunta through interviews with 18 respondents and project documents. They explain deployment through pragmatic, normative and cognitive legitimacy: recognized benefits, accepted rules and familiar operating practices. This is a qualitative case study, not a causal impact estimate. <a href="https://doi.org/10.1080/10864415.2024.2332051">International Journal of Electronic Commerce study</a>.</p>
+<p>A project team can translate that perspective into three questions. What does each partner gain? Who is entitled to decide the rules? Can staff resolve a difficult item without reverting to private email? These questions connect organizational theory to operational design before a team selects software.</p>
+
+<h2>How does Spunta use Corda for reconciliation?</h2>
+<p>In its <a href="https://www.abilab.it/documents/20124/114977/cs%2B2020-05%2BSpunta.pdf/1b51f48c-5168-9a29-bd3f-13226118b4de">2020 deployment announcement</a>, ABI Lab describes R3 Corda Enterprise, shared matching rules and communication within the application, with reconciliation moving from a monthly to a daily cycle. This is information from the deploying organization, not an independent ROI evaluation.</p>
+<p>The release reports 94.5% automatic matching in a test using seven million real records. That result describes a specific dataset, not a promise for another network.</p>
+<p>Corda is a permissioned distributed ledger technology, or DLT. Its nodes exchange information on a need-to-know basis rather than broadcasting every record to every member, according to <a href="https://docs.r3.com/en/platform/corda/4.13/community/key-concepts-ecosystem.html">R3 architecture documentation</a>. Describing Spunta as a system in which every bank sees every transaction would therefore be misleading.</p>
+<p>Return to the hypothetical mismatch. A pilot could use the following four steps. This is an editorial workflow illustration, not a specification of the Spunta application:</p>
+<ol>
+<li><strong>Standardize inputs:</strong> agree on identifiers, amounts, currencies, relevant dates and adjustment records.</li>
+<li><strong>Match:</strong> apply the same version of the matching rules to identify corresponding records.</li>
+<li><strong>Route:</strong> mark qualifying items as matched and assign exceptions to an operator with a reason attached.</li>
+<li><strong>Close:</strong> confirm the resolution and retain adjustment evidence, instead of recording only an unexplained completion flag.</li>
+</ol>
+<p>Corda uses flows to organize communication and agreement on ledger updates. That platform capability does not establish that every business exception has been encoded. <a href="https://docs.r3.com/en/platform/corda/4.13/enterprise/key-concepts-flows.html">R3 documentation on flows</a>.</p>
+
+<h2>Shared rules and coordination determine the operating model</h2>
+<p>Vella and Gastaldi (2025) examine ABILabChain, the infrastructure developed from Spunta. They highlight a simple initial use case, consistent architecture, and cooperation between pioneers and an orchestrator. Their analysis also concerns a single industry setting. <a href="https://doi.org/10.1111/caim.12645">Creativity and Innovation Management study</a>.</p>
+<p>For a new project, ask the parties to work through an actual exception. Who decides whether different posting dates can be matched? If IT changes an identifier format, who informs partners and repeats the tests? Does the resolution clock keep running when one party stops responding? Recording agreed answers provides more actionable design input than a general promise that blockchain will create trust.</p>
+<p>Also distinguish reconciliation from transferring money. Agreement on an item does not itself demonstrate payment. Requirements should describe reconciliation, accounting and payment states separately so users do not confuse them.</p>
+
+<h2>Who can correct an error, and who pays for operating the system?</h2>
+<p>Corda documentation describes creating a new state while retaining the previous state as history. That mechanism supports a change trail; it does not determine who is authorized to correct a real business event. <a href="https://docs.r3.com/en/platform/corda/4.14/enterprise/key-concepts-states.html">R3 documentation on states</a>.</p>
+<p>Governance design should name the adjustment requester, each party's approver, required evidence and escalation procedure when parties disagree. Security teams should examine access, retention, key management and recovery. Finance teams should include data preparation, integrations, training, upgrades and ongoing support in their cost assessment, rather than comparing infrastructure fees alone.</p>
+<p>If participants already accept a shared operator, a centralized database with APIs and audit logs deserves comparison. DLT merits testing when shared confirmation and record control across organizations are genuine requirements. The choice should follow requirements and pilot results, rather than being inferred from a banking case alone.</p>
+
+<h2>Test one process and measure both matches and corrections</h2>
+<p>Our editorial pilot proposal is to select one transaction type and a small group of willing partners, then run alongside the existing process. Compare DLT and a centralized API alternative using the same records and matching rules. This helps avoid attributing every benefit of standardization to the ledger architecture.</p>
+<ul>
+<li><strong>Quality:</strong> automatic matching rate, false matches and reopened items.</li>
+<li><strong>Time:</strong> exception resolution time, including waits between organizations.</li>
+<li><strong>Cost:</strong> integration effort, effort per item and the cost of onboarding another partner.</li>
+<li><strong>Control:</strong> traceability of approval, evidence, rule version and correction history.</li>
+</ul>
+<p>Participants should agree acceptance thresholds before testing. Fewer phone calls can coexist with more false matches, so speed alone cannot justify expansion. Consider scaling only when operators can explain an exception end to end, correction rights are clear and incremental benefits justify total costs against the alternative.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Can a Vietnamese organization copy Spunta directly?</h3>
+<p>Use the case to frame the problem and collaboration model, then redesign around local data, partners and legal requirements. An Italian case does not replace project-specific assessment in Vietnam.</p>
+<h3>Does a matched item prove that payment has occurred?</h3>
+<p>No. The design must specify the evidence supporting reconciliation, accounting and payment states separately.</p>
+<h3>What should be checked before choosing DLT?</h3>
+<p>Check matching rules, data quality, exception ownership and the need for shared control. Then compare the proposed system with a centralized API alternative through a pilot.</p>
+
+<p>Related reading: <a href="https://vneconomics.com/blockchain-doi-soat-cuoc-walmart-canada/">Freight invoice reconciliation at Walmart Canada</a> and <a href="https://vneconomics.com/tradelens-blockchain-van-tai-bien/">TradeLens and the limits of building a shared platform</a>. Select the English edition where available.</p>
+
+<h2>References</h2>
+<ol>
+<li>Spahiu, E., Spagnoletti, P., &amp; Sposito, A. (2024). <em>Building a Blockchain-Based Platform for Interbank Collaboration</em>. International Journal of Electronic Commerce, 28(2), 269-291. <a href="https://doi.org/10.1080/10864415.2024.2332051">DOI</a>.</li>
+<li>Vella, G., &amp; Gastaldi, L. (2025). <em>Creating a blockchain platform: An empirical analysis in the Italian banking sector</em>. Creativity and Innovation Management, 34(2), 393-413. <a href="https://doi.org/10.1111/caim.12645">DOI</a>.</li>
+<li>ABI Lab. <a href="https://www.abilab.it/en/workgroup/spunta-banca-dlt">Spunta Banca DLT</a>; (2020), <a href="https://www.abilab.it/documents/20124/114977/cs%2B2020-05%2BSpunta.pdf/1b51f48c-5168-9a29-bd3f-13226118b4de">Deployment announcement</a>.</li>
+<li>R3. Corda documentation: <a href="https://docs.r3.com/en/platform/corda/4.13/community/key-concepts-ecosystem.html">networks and identity</a>, <a href="https://docs.r3.com/en/platform/corda/4.13/enterprise/key-concepts-flows.html">flows</a>, <a href="https://docs.r3.com/en/platform/corda/4.14/enterprise/key-concepts-states.html">states</a>.</li>
+</ol>
+<p><em>Sources checked on November 30, 2026. The AI-generated banner is illustrative, not a screenshot of Spunta. Pilot suggestions are editorial proposals, not experimental findings from VNEconomics.</em></p>
