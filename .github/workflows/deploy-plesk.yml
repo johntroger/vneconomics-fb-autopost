@@ -117,7 +117,7 @@ jobs:
           set net:timeout 30
           set net:max-retries 5
           set net:reconnect-interval-base 3
-          $( [ "$DELTA_COUNT" -gt 0 ] && echo "mirror --reverse --no-perms --parallel=8 --verbose --exclude ^api/config\.php$ --exclude ^api/cache/ --exclude ^api/data/ --exclude ^wp-content/ --exclude ^uploads/ --exclude ^\.well-known/ ./dist-delta /" || echo "echo No non-index delta files" )
+          $( [ "$DELTA_COUNT" -gt 0 ] && echo "mirror --reverse --no-perms --parallel=8 --verbose --exclude ^api/config\.php$ --exclude ^api/cache/ --exclude ^api/data/ --exclude ^uploads/ --exclude ^\.well-known/ ./dist-delta /" || echo "echo No non-index delta files" )
           put ./dist/index.html -o /index.html
           bye
           LFTP_EOF
