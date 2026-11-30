@@ -97,11 +97,12 @@ jobs:
           set net:timeout 30
           set net:max-retries 5
           set net:reconnect-interval-base 3
-          mirror --reverse --parallel=2 --verbose \
-            ./dist/assets /assets
+          mput -O /assets ./dist/assets/*
           mirror --reverse --parallel=2 --verbose \
             --exclude-glob .git* \
             --exclude ^assets/ \
+            --exclude ^posts-content/ \
+            --exclude ^course-lessons/ \
             --exclude ^index\.html$ \
             --exclude ^api/config\.php$ \
             --exclude ^api/cache/ \
