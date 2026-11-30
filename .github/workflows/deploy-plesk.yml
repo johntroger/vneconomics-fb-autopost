@@ -6,6 +6,16 @@ on:
       - master
       - main
   workflow_dispatch:
+    inputs:
+      force_full_sync:
+        description: 'Upload full dist/ to Plesk instead of SHA-256 delta'
+        required: false
+        default: false
+        type: boolean
+
+concurrency:
+  group: deploy-plesk-vneconomics
+  cancel-in-progress: true
 
 permissions:
   contents: write
@@ -73,6 +83,7 @@ jobs:
           rm -rf dist-cdn && mkdir -p dist-cdn
           cp -r dist/assets dist-cdn/assets
           [ -d dist/posts-content ] && cp -r dist/posts-content dist-cdn/posts-content || true
+          [ -d dist/products-content ] && cp -r dist/products-content dist-cdn/products-content || true
           [ -d dist/course-lessons ] && cp -r dist/course-lessons dist-cdn/course-lessons || true
 
       - name: 7b. Deploy Static Assets to Cloudflare Workers Edge
@@ -82,13 +93,22 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: npx --yes wrangler@latest deploy
 
-      - name: 8. Deploy to Plesk via FTPS (lftp with TLS & auto-retry)
+      - name: 8. Deploy to Plesk via FTPS (SHA-256 Delta + Atomic Cutover)
         if: env.PLESK_FTP_SERVER != '' && env.PLESK_FTP_USERNAME != '' && env.PLESK_FTP_PASSWORD != ''
         env:
-          FTP_DIR: ${{ secrets.PLESK_FTP_DIR || '/' }}
+          FORCE_FULL_SYNC: ${{ inputs.force_full_sync || false }}
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq lftp
-          lftp -u "$PLESK_FTP_USERNAME","$PLESK_FTP_PASSWORD" "$PLESK_FTP_SERVER" <<'LFTP_EOF'
+          command -v lftp >/dev/null 2>&1 || sudo apt-get install -y -qq --no-install-recommends lftp || (sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends lftp)
+          PREV_DIR="NONE"
+          if [ "$FORCE_FULL_SYNC" != "true" ] && git fetch origin production --depth=1 2>/dev/null; then
+            PREV_DIR="$RUNNER_TEMP/prev-production"
+            rm -rf "$PREV_DIR" && mkdir -p "$PREV_DIR"
+            git archive FETCH_HEAD | tar -x -C "$PREV_DIR"
+          fi
+          node scripts/prepare-ftps-delta.mjs ./dist "$PREV_DIR" ./dist-delta
+          DELTA_COUNT=$(find ./dist-delta -type f | wc -l)
+          echo "Uploading $DELTA_COUNT changed file(s) + index.html to Plesk..."
+          lftp -u "$PLESK_FTP_USERNAME","$PLESK_FTP_PASSWORD" "$PLESK_FTP_SERVER" <<LFTP_EOF
           set cmd:fail-exit true
           set ftp:ssl-allow true
           set ftp:ssl-force true
@@ -97,20 +117,7 @@ jobs:
           set net:timeout 30
           set net:max-retries 5
           set net:reconnect-interval-base 3
-          mput -O /assets ./dist/assets/*
-          mirror --reverse --parallel=2 --verbose \
-            --exclude-glob .git* \
-            --exclude ^assets/ \
-            --exclude ^posts-content/ \
-            --exclude ^course-lessons/ \
-            --exclude ^index\.html$ \
-            --exclude ^api/config\.php$ \
-            --exclude ^api/cache/ \
-            --exclude ^api/data/ \
-            --exclude ^wp-content/ \
-            --exclude ^uploads/ \
-            --exclude ^\.well-known/ \
-            ./dist /
+          $( [ "$DELTA_COUNT" -gt 0 ] && echo "mirror --reverse --no-perms --parallel=8 --verbose --exclude ^api/config\.php$ --exclude ^api/cache/ --exclude ^api/data/ --exclude ^wp-content/ --exclude ^uploads/ --exclude ^\.well-known/ ./dist-delta /" || echo "echo No non-index delta files" )
           put ./dist/index.html -o /index.html
           bye
           LFTP_EOF

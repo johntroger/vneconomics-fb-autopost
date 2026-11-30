@@ -9,6 +9,8 @@
     { "pattern": "www.vneconomics.com/assets/*", "zone_name": "vneconomics.com" },
     { "pattern": "vneconomics.com/posts-content/*", "zone_name": "vneconomics.com" },
     { "pattern": "www.vneconomics.com/posts-content/*", "zone_name": "vneconomics.com" },
+    { "pattern": "vneconomics.com/products-content/*", "zone_name": "vneconomics.com" },
+    { "pattern": "www.vneconomics.com/products-content/*", "zone_name": "vneconomics.com" },
     { "pattern": "vneconomics.com/course-lessons/*", "zone_name": "vneconomics.com" },
     { "pattern": "www.vneconomics.com/course-lessons/*", "zone_name": "vneconomics.com" }
   ],
