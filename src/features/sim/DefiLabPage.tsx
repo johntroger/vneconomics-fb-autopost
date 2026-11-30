@@ -65,7 +65,6 @@ import {
   stakeSandboxDefiPool,
   VNE_EVM_TREASURY_ADDRESS,
 } from './simLabsService.ts';
-import { SimSidebarLayout } from './SimSidebarLayout.tsx';
 
 type DefiTabId = 'amm' | 'lending' | 'staking' | 'stress';
 
@@ -463,8 +462,7 @@ Give 3 concise, actionable risk-management recommendations.`
   const topProtocols = bundle.defi.topProtocols.slice(0, 6);
 
   return (
-    <SimSidebarLayout activeSlug="defi-lab">
-      <div className="space-y-5">
+    <div className="w-full px-4 sm:px-6 lg:px-8 py-6 space-y-5">
         {/* Header Banner */}
         <section className="rounded-2xl bg-gradient-to-r from-[#0F172A] via-[#31105E] to-[#146EBE] text-white p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
           <div className="space-y-2 max-w-2xl">
@@ -1628,7 +1626,6 @@ Give 3 concise, actionable risk-management recommendations.`
             </div>
           )}
         </section>
-      </div>
-    </SimSidebarLayout>
+    </div>
   );
 };

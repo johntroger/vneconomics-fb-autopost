@@ -125,13 +125,12 @@ test('Compounding, MEV Sandwich, Flash Loan, and Crisis Scenarios behave as expe
   assert.equal(DEFI_CRISIS_SCENARIOS.length, 5);
 });
 
-test('DefiLabPage is wired into App.tsx, SimSidebarLayout, and Dual-Mode staking', () => {
+test('DefiLabPage is wired into App.tsx with Dual-Mode staking and AI Advisor', () => {
   const app = fs.readFileSync(path.join(ROOT, 'src/App.tsx'), 'utf8');
   assert.match(app, /DefiLabPage/);
   assert.match(app, /path="\/mo-phong\/defi-lab\/\*"/);
 
   const page = fs.readFileSync(path.join(ROOT, 'src/features/sim/DefiLabPage.tsx'), 'utf8');
-  assert.match(page, /SimSidebarLayout/);
   assert.match(page, /useWalletSession/);
   assert.match(page, /stakeSandboxDefiPool/);
   assert.match(page, /callUserAI/);
