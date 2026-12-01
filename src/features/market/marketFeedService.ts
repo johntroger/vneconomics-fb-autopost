@@ -201,18 +201,18 @@ export interface MarketBundle {
 }
 
 const DEFAULT_BANK_RATES: BankRateItem[] = [
-  { bank: 'Vietcombank', group: 'Big4', m1: 1.6, m3: 1.9, m6: 2.9, m12: 4.6, m24: 4.7, loanAvg: 6.8 },
-  { bank: 'BIDV', group: 'Big4', m1: 1.7, m3: 2.0, m6: 3.0, m12: 4.7, m24: 4.8, loanAvg: 6.9 },
-  { bank: 'VietinBank', group: 'Big4', m1: 1.7, m3: 2.0, m6: 3.0, m12: 4.7, m24: 4.8, loanAvg: 6.9 },
-  { bank: 'Agribank', group: 'Big4', m1: 1.7, m3: 2.1, m6: 3.1, m12: 4.7, m24: 4.8, loanAvg: 6.7 },
-  { bank: 'Techcombank', group: 'TMCP', m1: 3.15, m3: 3.45, m6: 4.45, m12: 4.95, m24: 5.1, loanAvg: 7.4 },
-  { bank: 'MB Bank', group: 'TMCP', m1: 3.2, m3: 3.6, m6: 4.5, m12: 5.0, m24: 5.5, loanAvg: 7.3 },
-  { bank: 'ACB', group: 'TMCP', m1: 2.7, m3: 3.1, m6: 4.2, m12: 4.8, m24: 5.0, loanAvg: 7.5 },
-  { bank: 'VPBank', group: 'TMCP', m1: 3.5, m3: 3.8, m6: 4.8, m12: 5.3, m24: 5.6, loanAvg: 8.1 },
-  { bank: 'TPBank', group: 'TMCP', m1: 3.3, m3: 3.6, m6: 4.6, m12: 5.2, m24: 5.5, loanAvg: 7.8 },
-  { bank: 'HDBank', group: 'TMCP', m1: 3.45, m3: 3.65, m6: 5.0, m12: 5.5, m24: 5.8, loanAvg: 7.9 },
-  { bank: 'VIB', group: 'TMCP', m1: 3.2, m3: 3.5, m6: 4.5, m12: 5.1, m24: 5.3, loanAvg: 7.6 },
-  { bank: 'Sacombank', group: 'TMCP', m1: 2.8, m3: 3.2, m6: 4.4, m12: 5.0, m24: 5.2, loanAvg: 7.7 },
+  { bank: 'Vietcombank', group: 'Big4', m1: 1.6, m3: 1.9, m6: 2.9, m12: 4.6, m24: 4.7, loanAvg: 6.8, online: { m1: 1.6, m3: 1.9, m6: 2.9, m12: 4.6, m24: 4.7 } },
+  { bank: 'BIDV', group: 'Big4', m1: 1.7, m3: 2.0, m6: 3.0, m12: 4.7, m24: 4.8, loanAvg: 6.9, online: { m1: 1.9, m3: 2.2, m6: 3.2, m12: 4.8, m24: 4.9 } },
+  { bank: 'VietinBank', group: 'Big4', m1: 1.7, m3: 2.0, m6: 3.0, m12: 4.7, m24: 4.8, loanAvg: 6.9, online: { m1: 1.9, m3: 2.2, m6: 3.2, m12: 4.8, m24: 5.0 } },
+  { bank: 'Agribank', group: 'Big4', m1: 1.7, m3: 2.1, m6: 3.1, m12: 4.7, m24: 4.8, loanAvg: 6.7, online: { m1: 2.0, m3: 2.4, m6: 3.5, m12: 4.8, m24: 4.9 } },
+  { bank: 'Techcombank', group: 'TMCP', m1: 3.15, m3: 3.45, m6: 4.45, m12: 4.95, m24: 5.1, loanAvg: 7.4, online: { m1: 3.35, m3: 3.65, m6: 4.65, m12: 5.15, m24: 5.3 } },
+  { bank: 'MB Bank', group: 'TMCP', m1: 3.2, m3: 3.6, m6: 4.5, m12: 5.0, m24: 5.5, loanAvg: 7.3, online: { m1: 3.5, m3: 3.8, m6: 4.7, m12: 5.2, m24: 5.7 } },
+  { bank: 'ACB', group: 'TMCP', m1: 2.7, m3: 3.1, m6: 4.2, m12: 4.8, m24: 5.0, loanAvg: 7.5, online: { m1: 3.1, m3: 3.5, m6: 4.5, m12: 5.1, m24: 5.2 } },
+  { bank: 'VPBank', group: 'TMCP', m1: 3.5, m3: 3.8, m6: 4.8, m12: 5.3, m24: 5.6, loanAvg: 8.1, online: { m1: 3.7, m3: 4.0, m6: 5.1, m12: 5.5, m24: 5.8 } },
+  { bank: 'TPBank', group: 'TMCP', m1: 3.3, m3: 3.6, m6: 4.6, m12: 5.2, m24: 5.5, loanAvg: 7.8, online: { m1: 3.6, m3: 3.9, m6: 4.9, m12: 5.4, m24: 5.7 } },
+  { bank: 'HDBank', group: 'TMCP', m1: 3.45, m3: 3.65, m6: 5.0, m12: 5.5, m24: 5.8, loanAvg: 7.9, online: { m1: 3.85, m3: 3.95, m6: 5.3, m12: 5.8, m24: 6.1 } },
+  { bank: 'VIB', group: 'TMCP', m1: 3.2, m3: 3.5, m6: 4.5, m12: 5.1, m24: 5.3, loanAvg: 7.6, online: { m1: 3.5, m3: 3.8, m6: 4.8, m12: 5.3, m24: 5.5 } },
+  { bank: 'Sacombank', group: 'TMCP', m1: 2.8, m3: 3.2, m6: 4.4, m12: 5.0, m24: 5.2, loanAvg: 7.7, online: { m1: 3.3, m3: 3.6, m6: 4.8, m12: 5.4, m24: 5.6 } },
 ];
 
 export const FALLBACK_MARKET_BUNDLE: MarketBundle = {
@@ -226,7 +226,15 @@ export const FALLBACK_MARKET_BUNDLE: MarketBundle = {
       XRPUSDT: { symbol: 'XRPUSDT', price: 1.42, changePercent24h: 4.1, high24h: 1.48, low24h: 1.33, quoteVolume: 510000000 },
       PAXGUSDT: { symbol: 'PAXGUSDT', price: 2655, changePercent24h: 0.45, high24h: 2670, low24h: 2635, quoteVolume: 48000000 },
     },
-    fearAndGreed: [{ value: 72, classification: 'Greed', timestamp: Math.floor(Date.now() / 1000) }],
+    fearAndGreed: [
+      { value: 72, classification: 'Greed', timestamp: Math.floor(Date.now() / 1000) },
+      { value: 70, classification: 'Greed', timestamp: Math.floor(Date.now() / 1000) - 86400 },
+      { value: 68, classification: 'Greed', timestamp: Math.floor(Date.now() / 1000) - 172800 },
+      { value: 64, classification: 'Greed', timestamp: Math.floor(Date.now() / 1000) - 259200 },
+      { value: 58, classification: 'Greed', timestamp: Math.floor(Date.now() / 1000) - 345600 },
+      { value: 54, classification: 'Neutral', timestamp: Math.floor(Date.now() / 1000) - 432000 },
+      { value: 61, classification: 'Greed', timestamp: Math.floor(Date.now() / 1000) - 518400 },
+    ],
     global: {
       totalMarketCapUsd: 3240000000000,
       totalVolume24hUsd: 145000000000,
@@ -261,7 +269,12 @@ export const FALLBACK_MARKET_BUNDLE: MarketBundle = {
     globalVndPerTael: 81470000,
     sjcReferenceSellVnd: 85200000,
     spreadVnd: 3730000,
-    vnGoldItems: [],
+    vnGoldItems: [
+      { name: 'Vàng miếng SJC 9999', karat: '999.9 (24K)', buyVnd: 83200000, sellVnd: 85200000, updatedAt: 'Live Ref' },
+      { name: 'Nhẫn tròn trơn 9999', karat: '999.9 (24K)', buyVnd: 82600000, sellVnd: 84100000, updatedAt: 'Live Ref' },
+      { name: 'Vàng trang sức 999.9', karat: '999.9 (24K)', buyVnd: 81900000, sellVnd: 83800000, updatedAt: 'Live Ref' },
+      { name: 'Vàng tây trang sức 18K', karat: '750 (18K)', buyVnd: 59800000, sellVnd: 62300000, updatedAt: 'Live Ref' },
+    ],
     updatedAt: new Date().toISOString(),
     source: 'Binance PAXG/XAU • Vietcombank FX',
   },
@@ -551,4 +564,23 @@ export function computeLivePaperPrices(bundle: MarketBundle): Record<'SJC' | 'BT
     ADA: Math.round(adaUsd * usdVnd),
     VNINDEX: 25400, // Reference ETF VN30 certificate unit in VND
   };
+}
+
+export function localizeGoldProductName(name: string, isEn: boolean): string {
+  if (!isEn) return name;
+  const lower = name.toLowerCase();
+  if (lower.includes('sjc')) return 'SJC 9999 Gold Bullion';
+  if (lower.includes('nhẫn') || lower.includes('nhan') || lower.includes('tròn')) return '9999 Plain Gold Ring';
+  if (lower.includes('18k') || lower.includes('750')) return '18K Jewelry Gold (750)';
+  if (lower.includes('14k') || lower.includes('585')) return '14K Jewelry Gold (585)';
+  if (lower.includes('trang sức') || lower.includes('trang suc')) return '24K Fine Jewelry Gold';
+  if (lower.includes('bảo tín') || lower.includes('btmc') || lower.includes('rồng thăng long')) {
+    return 'BTMC Thang Long Gold Dragon 999.9';
+  }
+  // Fallback ASCII strip for any unexpected Vietnamese live feed label in EN mode
+  return name
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd')
+    .replace(/Đ/g, 'D');
 }

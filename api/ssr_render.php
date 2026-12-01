@@ -329,6 +329,111 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             'description' => $desc,
         ];
     }
+    // 4h. Trung tâm Dữ liệu Thị trường (/thi-truong/) & 7 Chuyên trang Dữ liệu Con
+    elseif (in_array($cleanPath, [
+        '/thi-truong/',
+        '/gia-vang/',
+        '/gia-crypto/',
+        '/ty-gia-ngoai-te/',
+        '/gia-chung-khoan/',
+        '/lai-suat-ngan-hang/',
+        '/lai-suat-vay-ngan-hang/',
+        '/thi-truong/vi-mo-hang-hoa/',
+        '/thi-truong/defi-onchain/',
+    ], true)) {
+        $marketSubpages = [
+            '/gia-vang/' => [
+                'name' => 'Giá Vàng & Chênh lệch SJC',
+                'desc' => 'Biểu đồ giá vàng SJC 7–365 ngày, bảng giá SJC/PNJ/DOJI/BTMC trực tuyến, XAU/USD quy đổi và máy tính hòa vốn mua vàng.',
+            ],
+            '/gia-crypto/' => [
+                'name' => 'Giá Crypto & Tài sản số Realtime',
+                'desc' => 'Bảng giá BTC, ETH, ADA, SOL, BNB, XRP realtime qua Binance WebSocket, vốn hóa toàn cầu, Fear & Greed Index và bộ tính cắt lỗ R:R.',
+            ],
+            '/ty-gia-ngoai-te/' => [
+                'name' => 'Tỷ giá Ngoại tệ Vietcombank & Máy tính Quy đổi',
+                'desc' => 'Bảng tỷ giá niêm yết chính thức Vietcombank, máy tính quy đổi 150+ ngoại tệ tức thì và ước tính phí thanh toán thẻ quốc tế.',
+            ],
+            '/gia-chung-khoan/' => [
+                'name' => 'Chứng khoán Việt Nam & Quốc tế (VN-Index • VN30 • S&P 500)',
+                'desc' => 'Biểu đồ VN-Index, VN30, HNX, chỉ số tài chính P/E, P/B, EPS nhóm cổ phiếu đầu ngành, S&P 500 và kế hoạch tích sản DCA.',
+            ],
+            '/lai-suat-ngan-hang/' => [
+                'name' => 'Lãi suất Ngân hàng & Mô phỏng Quyết định Vay',
+                'desc' => 'So sánh lãi suất tiết kiệm Online & Tại quầy hơn 30 ngân hàng Việt Nam, tính lãi thực dương và mô phỏng Stress-Test vay mua nhà.',
+            ],
+            '/thi-truong/vi-mo-hang-hoa/' => [
+                'name' => 'Hàng hóa Quốc tế & Vĩ mô Việt Nam (World Bank)',
+                'desc' => 'Số liệu tăng trưởng GDP, lạm phát CPI, GDP bình quân, FDI, Xuất khẩu Việt Nam chuẩn World Bank, biểu đồ Dầu Brent và sức mua thực.',
+            ],
+            '/thi-truong/defi-onchain/' => [
+                'name' => 'On-chain DeFi Toàn cầu (TVL Đa chuỗi)',
+                'desc' => 'Tổng giá trị khóa (TVL) trên Ethereum, Solana, Base, Arbitrum, Cardano, xếp hạng giao thức DeFi hàng đầu và tính Impermanent Loss.',
+            ],
+        ];
+
+        if ($cleanPath === '/thi-truong/') {
+            $title = 'Tổng quan Thị trường Đa Tài sản Realtime | Dữ liệu Thị trường VNEconomics';
+            $desc = 'Trung tâm dữ liệu thị trường realtime của VNEconomics: tổng hợp tiêu điểm Giá Vàng SJC, Crypto WebSocket, Tỷ giá Vietcombank, Chứng khoán VN30, Lãi suất 30+ ngân hàng, Vĩ mô World Bank và On-chain DeFi.';
+            $listItems = [];
+            $linksHtml = '';
+            $pos = 1;
+            foreach ($marketSubpages as $subPath => $meta) {
+                $subUrl = $baseUrl . $subPath;
+                $listItems[] = [
+                    '@type' => 'ListItem',
+                    'position' => $pos++,
+                    'name' => $meta['name'],
+                    'url' => $subUrl,
+                ];
+                $linksHtml .= '<li><a href="' . htmlspecialchars($subUrl, ENT_QUOTES, 'UTF-8') . '">'
+                    . htmlspecialchars($meta['name'], ENT_QUOTES, 'UTF-8') . '</a> — '
+                    . htmlspecialchars($meta['desc'], ENT_QUOTES, 'UTF-8') . '</li>';
+            }
+            $bodyHtml = '<section><h1>' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . '</h1>'
+                . '<p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p>'
+                . '<h2>7 Chuyên trang Dữ liệu Thị trường Chuyên sâu</h2><ul>' . $linksHtml . '</ul></section>';
+            $schemas[] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'CollectionPage',
+                'name' => $title,
+                'description' => $desc,
+                'url' => $canonical,
+                'mainEntity' => [
+                    '@type' => 'ItemList',
+                    'numberOfItems' => count($listItems),
+                    'itemListElement' => $listItems,
+                ],
+            ];
+            $schemas[] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'Dataset',
+                'name' => 'VNEconomics Cross-Asset Realtime Market Hub',
+                'description' => $desc,
+                'creator' => ['@type' => 'Organization', 'name' => 'VNEconomics'],
+                'url' => $canonical,
+            ];
+        } else {
+            $lookupPath = $cleanPath === '/lai-suat-vay-ngan-hang/' ? '/lai-suat-ngan-hang/' : $cleanPath;
+            $subMeta = $marketSubpages[$lookupPath] ?? [
+                'name' => 'Dữ liệu Thị trường Realtime',
+                'desc' => $desc,
+            ];
+            $title = $subMeta['name'] . ' | Dữ liệu Thị trường VNEconomics';
+            $desc = $subMeta['desc'];
+            $bodyHtml = '<section><h1>' . htmlspecialchars($subMeta['name'], ENT_QUOTES, 'UTF-8') . '</h1>'
+                . '<p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p>'
+                . '<p><a href="' . htmlspecialchars($baseUrl . '/thi-truong/', ENT_QUOTES, 'UTF-8') . '">← Quay về Tổng quan Thị trường VNEconomics</a></p></section>';
+            $schemas[] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'Dataset',
+                'name' => $subMeta['name'],
+                'description' => $desc,
+                'creator' => ['@type' => 'Organization', 'name' => 'VNEconomics'],
+                'url' => $canonical,
+            ];
+        }
+    }
     // 5. Bài viết / Trang tĩnh / Hồ sơ Công khai (/<slug>/)
     elseif (count($segments) === 1) {
         $slug = vneSanitizeSlug($segments[0]);
@@ -413,6 +518,7 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             $knownRoutes = [
                 'kinh-te-so', 'blockchain-tai-san-so', 'ai-cong-nghe', 'digital-marketing', 'nghien-cuu-khoa-hoc',
                 'thu-vien-sach', 'tu-sach-cong-cong', 'tu-sach-cua-toi', 'hoc-vien', 'tu-dien', 'thi-truong', 'du-bao', 'mo-phong', 'tin-quoc-te',
+                'gia-vang', 'gia-crypto', 'ty-gia-ngoai-te', 'lai-suat-ngan-hang', 'lai-suat-vay-ngan-hang', 'gia-chung-khoan',
                 'learn-and-earn', 'luyen-tap', 'tai-khoan', 'cardano-hub', 'ai-lab', 'ai-skills',
                 've-chung-toi', 'contact', 'hop-tac-dang-bai', 'bao-gia-quang-cao', 'terms-of-use', 'privacy-and-cookie-policy',
             ];

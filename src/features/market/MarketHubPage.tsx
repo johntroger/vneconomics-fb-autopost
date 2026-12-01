@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
   Activity,
+  ArrowLeft,
   ArrowRightLeft,
   Coins,
   Globe2,
@@ -22,10 +23,12 @@ import {
   MARKET_MENU_ITEMS,
   fetchMarketBundle,
   getCachedMarketBundle,
+  localizeGoldProductName,
   subscribeBinanceRealtime,
   type MarketBundle,
 } from './marketFeedService.ts';
 import { LoanDecisionSimulator } from './LoanDecisionSimulator.tsx';
+import { MarketOverviewShowcase } from './MarketOverviewShowcase.tsx';
 import { MarketSidebarWidgets } from './MarketSidebarWidgets.tsx';
 import { SimplizeChartWidget, type SimplizeTicker } from './SimplizeChartWidget.tsx';
 
@@ -105,18 +108,46 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
   const [aiLoading, setAiLoading] = useState(false);
   const [aiError, setAiError] = useState('');
 
-  useSEO({
-    title: isEn ? `${specTitle} | VNEconomics Market Data` : `${specTitle} | Dữ liệu Thị trường VNEconomics`,
-    description: specDesc,
-    canonicalPath: location.pathname,
-    jsonLd: {
+  const seoJsonLd = useMemo(() => {
+    const datasetSchema = {
       '@context': 'https://schema.org',
       '@type': 'Dataset',
       name: specTitle,
       description: specDesc,
       creator: { '@type': 'Organization', name: 'VNEconomics' },
       url: `https://vneconomics.com${activeSpec.path}`,
-    },
+    };
+    if (activeType !== 'overview') {
+      return datasetSchema;
+    }
+    const subItems = MARKET_MENU_ITEMS.filter((m) => m.type !== 'overview').map((m, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: isEn ? m.titleEn : m.titleVi,
+      url: `https://vneconomics.com${m.path}`,
+    }));
+    return [
+      datasetSchema,
+      {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: specTitle,
+        description: specDesc,
+        url: 'https://vneconomics.com/thi-truong/',
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: subItems.length,
+          itemListElement: subItems,
+        },
+      },
+    ];
+  }, [activeType, activeSpec.path, isEn, specDesc, specTitle]);
+
+  useSEO({
+    title: isEn ? `${specTitle} | VNEconomics Market Data` : `${specTitle} | Dữ liệu Thị trường VNEconomics`,
+    description: specDesc,
+    canonicalPath: location.pathname,
+    jsonLd: seoJsonLd,
   });
 
   const loadMarketData = async (force = false) => {
@@ -279,22 +310,33 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
       </div>
 
       {/* Header + 8 Market Tabs */}
-      <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-6 sm:p-8 space-y-5">
+      <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 sm:p-8 space-y-5">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1.5">
-            <span className="text-xs font-semibold uppercase tracking-wider text-editorial-teal">
-              Dataset Schema • {activeSpec.sourceLabel}
-            </span>
-            <h1 className="font-serif text-3xl font-bold text-ink-950 dark:text-paper-50">
+            <div className="flex flex-wrap items-center gap-2">
+              {activeType !== 'overview' && (
+                <Link
+                  to="/thi-truong/"
+                  className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-paper-200/80 dark:bg-ink-800 text-[11px] font-bold text-ink-700 dark:text-paper-200 hover:text-[#146EBE] transition-colors"
+                >
+                  <ArrowLeft className="w-3 h-3" />
+                  {isEn ? 'Market Hub' : 'Tổng quan Thị trường'}
+                </Link>
+              )}
+              <span className="text-xs font-semibold uppercase tracking-wider text-editorial-teal">
+                Dataset Schema • {activeSpec.sourceLabel}
+              </span>
+            </div>
+            <h1 className="font-serif text-2xl sm:text-3xl font-bold text-ink-950 dark:text-paper-50">
               {specTitle}
             </h1>
-            <p className="text-sm text-ink-600 dark:text-ink-400">{specDesc}</p>
+            <p className="text-sm text-ink-600 dark:text-ink-400 max-w-3xl">{specDesc}</p>
           </div>
           <button
             type="button"
             onClick={handleAnalyzeMarket}
             disabled={aiLoading}
-            className="shrink-0 px-4 py-2.5 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors"
+            className="shrink-0 px-4 py-2.5 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-all active:scale-[0.98]"
           >
             <Sparkles className="w-4 h-4" />
             {aiLoading
@@ -306,6 +348,45 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
                 : 'Phân tích bằng Trợ lý AI'}
           </button>
         </div>
+
+        {/* 8-Tab Sub-Navigation across Overview + 7 Specialized Market Pages */}
+        <nav
+          aria-label={isEn ? 'Market data categories' : 'Chuyên mục dữ liệu thị trường'}
+          className="pt-4 border-t border-paper-200 dark:border-ink-800 flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5"
+        >
+          {MARKET_MENU_ITEMS.map((item) => {
+            const isTabActive = activeType === item.type;
+            const shortLabels: Record<MarketType, { vi: string; en: string }> = {
+              overview: { vi: 'Tổng quan', en: 'Overview' },
+              gold: { vi: 'Giá Vàng & SJC', en: 'Gold & SJC' },
+              crypto: { vi: 'Giá Crypto', en: 'Crypto' },
+              forex: { vi: 'Tỷ giá FX', en: 'FX Rates' },
+              stock: { vi: 'Chứng khoán', en: 'Equities' },
+              interest_rate: { vi: 'Lãi suất & Vay', en: 'Bank Rates & Loan' },
+              macro: { vi: 'Vĩ mô & Hàng hóa', en: 'Macro & Oil' },
+              defi: { vi: 'DeFi On-chain', en: 'On-chain DeFi' },
+            };
+            const tabLabel = isEn ? shortLabels[item.type].en : shortLabels[item.type].vi;
+            return (
+              <Link
+                key={item.type}
+                to={item.path}
+                aria-current={isTabActive ? 'page' : undefined}
+                className={`shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold border transition-all duration-150 ${
+                  isTabActive
+                    ? 'bg-[#146EBE] text-white border-[#146EBE] shadow-xs'
+                    : 'bg-paper-100/80 dark:bg-ink-950 border-paper-300 dark:border-ink-800 text-ink-700 dark:text-paper-200 hover:border-[#146EBE]'
+                }`}
+              >
+                <span
+                  className="w-2 h-2 rounded-full shrink-0"
+                  style={{ backgroundColor: isTabActive ? '#FFFFFF' : item.accentColor }}
+                />
+                <span>{tabLabel}</span>
+              </Link>
+            );
+          })}
+        </nav>
       </div>
 
       {aiError && (
@@ -324,116 +405,15 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
         </div>
       )}
 
-      {/* Main Content Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <section className="lg:col-span-8 space-y-6">
-          {/* 1. OVERVIEW DASHBOARD */}
-          {activeType === 'overview' && (
-            <div className="space-y-6">
-              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-                <Link to="/gia-crypto/" className="p-5 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 hover:border-amber-500 transition-colors space-y-1.5">
-                  <div className="text-xs font-semibold text-ink-500 flex items-center justify-between">
-                    <span>Bitcoin (BTC)</span>
-                    <Coins className="w-4 h-4 text-amber-500" />
-                  </div>
-                  <div className="text-xl font-bold tabular-nums">{formatUsd(bundle.crypto.tickers.BTCUSDT?.price || 0, 0)}</div>
-                  <div className={`text-xs font-semibold tabular-nums ${(bundle.crypto.tickers.BTCUSDT?.changePercent24h || 0) >= 0 ? 'text-emerald-600' : 'text-rose-600'}`}>
-                    {(bundle.crypto.tickers.BTCUSDT?.changePercent24h || 0) >= 0 ? '+' : ''}
-                    {(bundle.crypto.tickers.BTCUSDT?.changePercent24h || 0).toFixed(2)}% (24h)
-                  </div>
-                </Link>
-
-                <Link to="/gia-vang/" className="p-5 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 hover:border-amber-600 transition-colors space-y-1.5">
-                  <div className="text-xs font-semibold text-ink-500 flex items-center justify-between">
-                    <span>{isEn ? 'Spot Gold (XAU)' : 'Vàng Thế giới (XAU)'}</span>
-                    <TrendingUp className="w-4 h-4 text-amber-600" />
-                  </div>
-                  <div className="text-xl font-bold tabular-nums">{formatUsd(bundle.gold.xauUsd, 2)}</div>
-                  <div className="text-xs text-ink-500 tabular-nums">
-                    {isEn ? 'VN Equiv:' : 'Quy đổi:'} {formatVnd(bundle.gold.globalVndPerTael, isEn)}
-                  </div>
-                </Link>
-
-                <Link to="/ty-gia-ngoai-te/" className="p-5 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 hover:border-editorial-teal transition-colors space-y-1.5">
-                  <div className="text-xs font-semibold text-ink-500 flex items-center justify-between">
-                    <span>USD / VND</span>
-                    <DollarSign className="w-4 h-4 text-editorial-teal" />
-                  </div>
-                  <div className="text-xl font-bold tabular-nums">{Math.round(bundle.forex.usdVnd).toLocaleString('en-US')}</div>
-                  <div className="text-xs text-ink-500">Vietcombank / Open FX</div>
-                </Link>
-
-                <Link to="/thi-truong/defi-onchain/" className="p-5 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 hover:border-sky-500 transition-colors space-y-1.5">
-                  <div className="text-xs font-semibold text-ink-500 flex items-center justify-between">
-                    <span>{isEn ? 'Global DeFi TVL' : 'Tổng DeFi TVL'}</span>
-                    <Layers className="w-4 h-4 text-sky-500" />
-                  </div>
-                  <div className="text-xl font-bold tabular-nums">{formatCompactUsd(bundle.defi.totalDefiTvlUsd || 0)}</div>
-                  <div className="text-xs text-ink-500">DeFiLlama Live TVL</div>
-                </Link>
-              </div>
-
-              <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-4">
-                <div className="flex items-center justify-between">
-                  <h2 className="font-bold text-sm flex items-center gap-2">
-                    <Activity className="w-4 h-4 text-[#146EBE]" />
-                    {isEn ? 'Live Crypto & Digital Assets Matrix (Binance WebSocket)' : 'Bảng giá Tài sản số Realtime (Binance WebSocket)'}
-                  </h2>
-                  <Link to="/gia-crypto/" className="text-xs font-semibold text-[#146EBE] hover:underline">
-                    {isEn ? 'Full Crypto View →' : 'Xem chi tiết →'}
-                  </Link>
-                </div>
-                <div className="overflow-x-auto">
-                  <table className="w-full text-xs text-left">
-                    <thead>
-                      <tr className="border-b border-paper-200 dark:border-ink-800 text-ink-500">
-                        <th className="py-2 pr-3">{isEn ? 'Asset' : 'Tài sản'}</th>
-                        <th className="py-2 px-3 text-right">{isEn ? 'Price (USD)' : 'Giá (USD)'}</th>
-                        <th className="py-2 px-3 text-right">{isEn ? 'Est. VND' : 'Quy đổi VNĐ'}</th>
-                        <th className="py-2 pl-3 text-right">24h %</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-paper-200 dark:divide-ink-800 tabular-nums">
-                      {cryptoList.map((t) => {
-                        const pos = t.changePercent24h >= 0;
-                        return (
-                          <tr key={t.symbol} className="hover:bg-paper-100/70 dark:hover:bg-ink-800/40">
-                            <td className="py-2.5 pr-3 font-bold">{t.symbol.replace('USDT', '')} / USDT</td>
-                            <td className="py-2.5 px-3 text-right font-semibold">{formatUsd(t.price, t.price < 5 ? 4 : 2)}</td>
-                            <td className="py-2.5 px-3 text-right text-ink-600 dark:text-ink-300">{formatVnd(t.price * bundle.forex.usdVnd, isEn)}</td>
-                            <td className={`py-2.5 pl-3 text-right font-bold ${pos ? 'text-emerald-600' : 'text-rose-600'}`}>
-                              {pos ? '+' : ''}{t.changePercent24h.toFixed(2)}%
-                            </td>
-                          </tr>
-                        );
-                      })}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-
-              <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-3">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 font-bold text-sm">
-                    <TrendingUp className="w-4 h-4 text-editorial-teal" />
-                    {isEn ? 'Vietnam Stock Market Overview (VN-Index • VN30 • HNX)' : 'Biểu đồ Thị trường Chứng khoán Việt Nam (VN-Index • VN30 • HNX)'}
-                  </div>
-                  <span className="text-[11px] font-medium text-ink-500">Simplize Live</span>
-                </div>
-                <SimplizeChartWidget
-                  title="Simplize Vietnam Market Overview Chart"
-                  tickers={SIMPLIZE_VN_INDICES}
-                  chartType="line"
-                  chartHeight={250}
-                  showFi={false}
-                  className="w-full h-[430px] rounded-xl border border-paper-200 dark:border-ink-800"
-                />
-              </div>
-            </div>
-          )}
-
-          {/* 2. GOLD PRICES & SPREAD */}
-          {activeType === 'gold' && (
+      {/* 1. OVERVIEW HUB (Full-width Asymmetric Bento Showcase of All 7 Subpages + CTAs) */}
+      {activeType === 'overview' ? (
+        <MarketOverviewShowcase bundle={bundle} wsLive={wsLive} isEn={isEn} />
+      ) : (
+        /* Main Content Grid for Dedicated Subpages */
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <section className="lg:col-span-8 space-y-6">
+            {/* 2. GOLD PRICES & SPREAD */}
+            {activeType === 'gold' && (
             <div className="space-y-6">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="p-5 rounded-2xl border border-amber-300/60 dark:border-amber-800 bg-amber-50/50 dark:bg-amber-950/20 space-y-1">
@@ -481,7 +461,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
                       <tbody className="divide-y divide-paper-200 dark:divide-ink-800 tabular-nums">
                         {bundle.gold.vnGoldItems.map((g) => (
                           <tr key={g.name}>
-                            <td className="py-2 font-semibold">{g.name}</td>
+                            <td className="py-2 font-semibold">{localizeGoldProductName(g.name, isEn)}</td>
                             <td className="py-2 text-ink-500">{g.karat}</td>
                             <td className="py-2 text-right">{formatVnd(g.buyVnd, isEn)}</td>
                             <td className="py-2 text-right font-bold">{formatVnd(g.sellVnd, isEn)}</td>
@@ -1146,22 +1126,23 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
               </div>
             );
           })()}
-        </section>
+          </section>
 
-        <MarketSidebarWidgets
-          activeType={activeType}
-          bundle={bundle}
-          selectedCryptoSymbol={selectedCryptoSymbol}
-          selectedLoanBank={selectedLoanBank}
-          rateChannel={rateChannel}
-          principal={principal}
-          setPrincipal={setPrincipal}
-          annualRate={annualRate}
-          years={years}
-          setYears={setYears}
-          isEn={isEn}
-        />
-      </div>
+          <MarketSidebarWidgets
+            activeType={activeType}
+            bundle={bundle}
+            selectedCryptoSymbol={selectedCryptoSymbol}
+            selectedLoanBank={selectedLoanBank}
+            rateChannel={rateChannel}
+            principal={principal}
+            setPrincipal={setPrincipal}
+            annualRate={annualRate}
+            years={years}
+            setYears={setYears}
+            isEn={isEn}
+          />
+        </div>
+      )}
     </div>
   );
 };

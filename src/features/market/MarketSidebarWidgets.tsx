@@ -12,7 +12,7 @@ import {
   TrendingUp,
 } from 'lucide-react';
 import type { MarketType } from '../../core/types/index.ts';
-import type { MarketBundle } from './marketFeedService.ts';
+import { localizeGoldProductName, type MarketBundle } from './marketFeedService.ts';
 
 interface MarketSidebarWidgetsProps {
   activeType: MarketType;
@@ -337,7 +337,7 @@ export const MarketSidebarWidgets: React.FC<MarketSidebarWidgetsProps> = ({
   }, [activeType]);
 
   return (
-    <aside className="lg:col-span-4 space-y-5">
+    <aside className="lg:col-span-4 lg:sticky lg:top-20 self-start space-y-5">
       {/* CARD 1: SPECIALIZED TOOL PER MARKET PAGE */}
       <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-6 space-y-4">
         {/* 1. OVERVIEW */}
@@ -439,7 +439,7 @@ export const MarketSidebarWidgets: React.FC<MarketSidebarWidgetsProps> = ({
                   >
                     {bundle.gold.vnGoldItems.map((g, idx) => (
                       <option key={g.name} value={idx}>
-                        {g.name} ({fmtVnd(g.sellVnd, isEn)})
+                        {localizeGoldProductName(g.name, isEn)} ({fmtVnd(g.sellVnd, isEn)})
                       </option>
                     ))}
                   </select>
