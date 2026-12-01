@@ -239,62 +239,114 @@ export const HomePage: React.FC = () => {
       isEn
         ? [
             {
-              title: 'Free AI-Powered IELTS Practice Platform',
-              desc: 'Practice all 4 IELTS skills with instant AI scoring and personalized diagnostics.',
-              url: 'https://ielts-practice-vietnamese.vercel.app/about',
-              image: 'https://vneconomics.com/wp-content/uploads/2026/10/ielts-practice-vietnamese.vercel.app_-800x800.jpg',
-              badge: 'EdTech AI',
+              title: 'VNEconomics Store & AI VibeCode Lab',
+              desc: 'Hands-on AI software engineering hub sharing production templates, digital products, and open-source repos.',
+              url: 'https://store.vneconomics.com/',
+              domain: 'store.vneconomics.com',
+              image: 'https://vneconomics.com/wp-content/uploads/2026/10/vibelab-banner-square-qr-800x800.png',
+              gradient: 'from-sky-600 to-indigo-700',
+              badge: 'Store & VibeCode',
             },
             {
-              title: 'Learn AI Vibe Coding & GitHub Open Lab',
-              desc: 'Hands-on AI software engineering community sharing production templates and open-source repos.',
-              url: 'https://store.vneconomics.com/',
-              image: 'https://vneconomics.com/wp-content/uploads/2026/10/vibelab-banner-square-qr-800x800.png',
-              badge: 'VibeCode Lab',
+              title: 'Exam & Competency Assessment Portal',
+              desc: 'Dedicated online testing and coursework portal hosting standardized Economics, Finance & Blockchain exam banks.',
+              url: 'https://staging-store.vneconomics.com/',
+              domain: 'staging-store.vneconomics.com',
+              image: '',
+              gradient: 'from-emerald-600 to-teal-700',
+              badge: 'Exam Portal',
+            },
+            {
+              title: 'Digital Marketing Hub for Students',
+              desc: 'Practical Digital Marketing, SEO, Content & campaign case studies tailored for Economics & Business students.',
+              url: 'https://marketing2student.com/',
+              domain: 'marketing2student.com',
+              image: '',
+              gradient: 'from-amber-500 to-orange-600',
+              badge: 'Marketing Edu',
+            },
+            {
+              title: 'Smart Agriculture with AI & Blockchain',
+              desc: 'Digital farming platform integrating IoT telemetry, AI crop diagnostics, and blockchain traceability.',
+              url: 'https://yeutrongcay.com/',
+              domain: 'yeutrongcay.com',
+              image: 'https://vneconomics.com/wp-content/uploads/2026/11/yeutrongcay-nong-nghiep-so-1.jpg',
+              gradient: 'from-green-600 to-emerald-700',
+              badge: 'AgriTech & Web3',
+            },
+            {
+              title: 'Free AI-Powered IELTS Practice Platform',
+              desc: 'Practice all 4 IELTS skills with instant AI scoring and personalized diagnostics for Vietnamese learners.',
+              url: 'https://ielts-practice-vietnamese.vercel.app/',
+              domain: 'ielts-practice-vietnamese.vercel.app',
+              image: 'https://vneconomics.com/wp-content/uploads/2026/10/ielts-practice-vietnamese.vercel.app_-800x800.jpg',
+              gradient: 'from-blue-600 to-cyan-700',
+              badge: 'EdTech AI',
             },
             {
               title: 'Scientific Research Lexicon & Journal Checker',
               desc: 'Look up quantitative methodology concepts and verify Q1/Scopus journal integrity.',
               url: 'https://vnresearch-dictionary.vercel.app/',
+              domain: 'vnresearch-dictionary.vercel.app',
               image: 'https://vneconomics.com/wp-content/uploads/2026/10/academic-modern-1080x1080-1-800x800.png',
+              gradient: 'from-violet-600 to-purple-700',
               badge: 'Academic Tool',
-            },
-            {
-              title: 'Smart Agriculture with AI & Blockchain',
-              desc: 'Digital farming platform integrating IoT telemetry, AI crop diagnostics, and traceability.',
-              url: 'https://yeutrongcay.com/',
-              image: 'https://vneconomics.com/wp-content/uploads/2026/11/yeutrongcay-nong-nghiep-so-1.jpg',
-              badge: 'AgriTech & Web3',
             },
           ]
         : [
             {
-              title: 'Học IELTS miễn phí, Hỗ trợ bởi AI',
-              desc: 'Luyện 4 kỹ năng IELTS kèm AI chấm chữa chi tiết, lộ trình cá nhân hóa cho người Việt.',
-              url: 'https://ielts-practice-vietnamese.vercel.app/about',
+              title: 'VNEconomics Store & Kho VibeCode AI',
+              desc: 'Cổng học liệu số & cộng đồng thực hành lập trình cùng AI, chia sẻ template và mã nguồn mở thực chiến.',
+              url: 'https://store.vneconomics.com/',
+              domain: 'store.vneconomics.com',
+              image: 'https://vneconomics.com/wp-content/uploads/2026/10/vibelab-banner-square-qr-800x800.png',
+              gradient: 'from-sky-600 to-indigo-700',
+              badge: 'Store & VibeCode',
+            },
+            {
+              title: 'Cổng Thi & Đánh giá Năng lực Trực tuyến',
+              desc: 'Hệ thống ngân hàng đề thi trắc nghiệm chuyên biệt cho các khóa học Kinh tế số, Tài chính & Blockchain.',
+              url: 'https://staging-store.vneconomics.com/',
+              domain: 'staging-store.vneconomics.com',
+              image: '',
+              gradient: 'from-emerald-600 to-teal-700',
+              badge: 'Cổng Thi Online',
+            },
+            {
+              title: 'Digital Marketing cho Sinh viên Kinh tế',
+              desc: 'Chuyên trang kiến thức Digital Marketing, SEO, Content & case study thực chiến dành cho sinh viên.',
+              url: 'https://marketing2student.com/',
+              domain: 'marketing2student.com',
+              image: '',
+              gradient: 'from-amber-500 to-orange-600',
+              badge: 'Marketing Edu',
+            },
+            {
+              title: 'Nông nghiệp Thông minh — AI & Blockchain',
+              desc: 'Nền tảng tri thức trồng trọt hiện đại kết hợp IoT, AI chẩn đoán cây trồng và truy xuất nguồn gốc.',
+              url: 'https://yeutrongcay.com/',
+              domain: 'yeutrongcay.com',
+              image: 'https://vneconomics.com/wp-content/uploads/2026/11/yeutrongcay-nong-nghiep-so-1.jpg',
+              gradient: 'from-green-600 to-emerald-700',
+              badge: 'AgriTech & Web3',
+            },
+            {
+              title: 'Luyện thi IELTS Miễn phí cùng AI',
+              desc: 'Luyện 4 kỹ năng IELTS kèm AI chấm chữa chi tiết, lộ trình cá nhân hóa dành cho người Việt.',
+              url: 'https://ielts-practice-vietnamese.vercel.app/',
+              domain: 'ielts-practice-vietnamese.vercel.app',
               image: 'https://vneconomics.com/wp-content/uploads/2026/10/ielts-practice-vietnamese.vercel.app_-800x800.jpg',
+              gradient: 'from-blue-600 to-cyan-700',
               badge: 'EdTech AI',
             },
             {
-              title: 'Học Vibecode bằng AI. Kho Github đa dạng',
-              desc: 'Cộng đồng thực hành lập trình cùng AI, chia sẻ template và mã nguồn mở thực chiến.',
-              url: 'https://store.vneconomics.com/',
-              image: 'https://vneconomics.com/wp-content/uploads/2026/10/vibelab-banner-square-qr-800x800.png',
-              badge: 'VibeCode Lab',
-            },
-            {
-              title: 'Từ điển Nghiên cứu Khoa học. Tra cứu tạp chí',
-              desc: 'Công cụ tra cứu khái niệm nghiên cứu, phương pháp luận và danh mục tạp chí uy tín.',
+              title: 'Từ điển Nghiên cứu Khoa học & Tạp chí',
+              desc: 'Công cụ tra cứu khái niệm nghiên cứu định lượng, phương pháp luận và danh mục tạp chí uy tín.',
               url: 'https://vnresearch-dictionary.vercel.app/',
+              domain: 'vnresearch-dictionary.vercel.app',
               image: 'https://vneconomics.com/wp-content/uploads/2026/10/academic-modern-1080x1080-1-800x800.png',
+              gradient: 'from-violet-600 to-purple-700',
               badge: 'Academic Tool',
-            },
-            {
-              title: 'Nông nghiệp thông minh. Ứng dụng AI & Blockchain',
-              desc: 'Nền tảng tri thức trồng trọt hiện đại kết hợp IoT, AI chẩn đoán và truy xuất nguồn gốc.',
-              url: 'https://yeutrongcay.com/',
-              image: 'https://vneconomics.com/wp-content/uploads/2026/11/yeutrongcay-nong-nghiep-so-1.jpg',
-              badge: 'AgriTech & Web3',
             },
           ],
     [isEn],
@@ -1176,7 +1228,7 @@ export const HomePage: React.FC = () => {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {vibecodeProjects.map((proj) => (
             <a
               key={proj.url}
@@ -1185,19 +1237,35 @@ export const HomePage: React.FC = () => {
               rel="noopener noreferrer"
               className="group rounded-xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 overflow-hidden hover:border-[#146EBE] transition-all flex flex-col"
             >
-              <div className="relative h-56 bg-paper-200 dark:bg-ink-800 overflow-hidden">
-                <img
-                  src={proj.image}
-                  alt={proj.title}
-                  loading="lazy"
-                  className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
-                />
+              <div className="relative h-48 bg-paper-200 dark:bg-ink-800 overflow-hidden">
+                {proj.image ? (
+                  <img
+                    src={proj.image}
+                    alt={proj.title}
+                    loading="lazy"
+                    className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                  />
+                ) : (
+                  <div
+                    className={`w-full h-full bg-gradient-to-br ${proj.gradient} flex flex-col items-center justify-center p-6 text-white text-center gap-2 group-hover:scale-[1.03] transition-transform duration-300`}
+                  >
+                    {proj.url.includes('staging-store') ? (
+                      <GraduationCap className="w-11 h-11 opacity-90" />
+                    ) : (
+                      <TrendingUp className="w-11 h-11 opacity-90" />
+                    )}
+                    <span className="text-xs font-mono font-semibold bg-white/15 px-3 py-1 rounded-full backdrop-blur-sm">
+                      {proj.domain}
+                    </span>
+                  </div>
+                )}
                 <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-ink-950/80 text-white backdrop-blur-sm">
                   {proj.badge}
                 </span>
               </div>
               <div className="p-4 flex-1 flex flex-col justify-between gap-2.5">
                 <div className="space-y-1.5">
+                  <div className="text-[11px] font-mono text-ink-500 truncate">{proj.domain}</div>
                   <h3 className="font-serif text-base font-bold text-ink-950 dark:text-paper-50 group-hover:text-[#146EBE] dark:group-hover:text-sky-400 line-clamp-2">
                     {proj.title}
                   </h3>
@@ -1206,7 +1274,7 @@ export const HomePage: React.FC = () => {
                   </p>
                 </div>
                 <span className="text-xs font-semibold text-[#146EBE] dark:text-sky-400 inline-flex items-center gap-1 pt-1">
-                  {t('common.readMore')} <ExternalLink className="w-3.5 h-3.5" />
+                  {isEn ? 'Visit Platform' : 'Truy cập nền tảng'} <ExternalLink className="w-3.5 h-3.5" />
                 </span>
               </div>
             </a>

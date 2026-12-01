@@ -72,7 +72,7 @@ export const en: LocaleDictionary = {
     tablesHeading: 'Market Data Tables & Global Finance–Tech News',
     youtubeHeading: 'Educational Video Channels & Playlists',
     pillarsHeading: '5 Knowledge Pillars of VNEconomics',
-    vibecodeHeading: 'Admin AI Vibe-Coded Websites',
+    vibecodeHeading: 'VNEconomics Ecosystem Websites',
     aboutBadge: 'About VNECONOMICS',
     aboutTitle: 'About VNECONOMICS',
     aboutDesc:

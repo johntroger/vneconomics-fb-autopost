@@ -70,7 +70,7 @@ export const vi = {
     tablesHeading: 'Bảng số liệu hữu ích & Tin Tài chính – Công nghệ Quốc tế',
     youtubeHeading: 'Kênh Video Học tập & Thảo luận Chuyên đề',
     pillarsHeading: '5 Trụ cột Tri thức VNEconomics',
-    vibecodeHeading: 'Website Vibecode bằng AI của Admin',
+    vibecodeHeading: 'Hệ sinh thái Website VNEconomics',
     aboutBadge: 'Giới thiệu về VNECONOMICS',
     aboutTitle: 'Giới thiệu về VNECONOMICS',
     aboutDesc:
