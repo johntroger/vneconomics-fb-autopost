@@ -179,7 +179,8 @@ async function ingest() {
     if (known.has(url)) { console.log(`  bỏ qua ${id}: đã có trong catalog`); continue; }
     const html = await getText(url);
     const marc = parseMarc(html);
-    const cover = (html.match(/https:\/\/phucvu\.thuvientphcm\.gov\.vn\/Upload\/ImageCover\/[^"'\s]+/) || [''])[0];
+    const mainSection = html.split('Thông tin xếp giá')[0];
+    const cover = (mainSection.match(/https:\/\/phucvu\.thuvientphcm\.gov\.vn\/Upload\/ImageCover\/[^"'\s]+/) || [''])[0];
     const key = marc.isbn || slugify(`${marc.title}-${marc.author}`);
     const rec = { libraryId: id, libraryUrl: url, libraryCover: cover, ...marc };
     if (byKey.has(key)) {
