@@ -27,36 +27,47 @@ if ($method === 'GET') {
         $scanned = 0;
         foreach ($scanDirs as $cfg) {
             if (!is_dir($cfg['dir'])) continue;
-            $it = new RecursiveIteratorIterator(
-                new RecursiveDirectoryIterator($cfg['dir'], FilesystemIterator::SKIP_DOTS)
-            );
-            foreach ($it as $fileInfo) {
-                if (!$fileInfo->isFile()) continue;
-                $ext = strtolower($fileInfo->getExtension());
-                if (!in_array($ext, ['png', 'jpg', 'jpeg', 'webp'], true)) continue;
-                $relPath = str_replace('\\', '/', substr($fileInfo->getPathname(), strlen($cfg['dir'])));
-                $url = $cfg['prefix'] . $relPath;
-                $isThumb = (bool)preg_match('/-\d{2,4}x\d{2,4}\.[^.]+$/i', $relPath);
-                $canonicalKey = strtolower((string)preg_replace('/(?:-\d{2,4}x\d{2,4}|-scaled)(?=\.[^.]+$)/i', '', $url));
-                $size = (int)$fileInfo->getSize();
+            try {
+                $it = new RecursiveIteratorIterator(
+                    new RecursiveDirectoryIterator($cfg['dir'], FilesystemIterator::SKIP_DOTS),
+                    RecursiveIteratorIterator::LEAVES_ONLY,
+                    RecursiveIteratorIterator::CATCH_GET_CHILD
+                );
+                foreach ($it as $fileInfo) {
+                    try {
+                        if (!$fileInfo->isFile()) continue;
+                        $ext = strtolower($fileInfo->getExtension());
+                        if (!in_array($ext, ['png', 'jpg', 'jpeg', 'webp'], true)) continue;
+                        $relPath = str_replace('\\', '/', substr($fileInfo->getPathname(), strlen($cfg['dir'])));
+                        $url = $cfg['prefix'] . $relPath;
+                        $isThumb = (bool)preg_match('/-\d{2,4}x\d{2,4}\.[^.]+$/i', $relPath);
+                        $canonicalKey = strtolower((string)preg_replace('/(?:-\d{2,4}x\d{2,4}|-scaled)(?=\.[^.]+$)/i', '', $url));
+                        $size = (int)$fileInfo->getSize();
+                        $mtime = (int)$fileInfo->getMTime();
 
-                $existing = $byCanonical[$canonicalKey] ?? null;
-                $shouldReplace = !$existing
-                    || ($existing['_is_thumb'] && !$isThumb)
-                    || ($existing['_is_thumb'] === $isThumb && $size > $existing['size']);
+                        $existing = $byCanonical[$canonicalKey] ?? null;
+                        $shouldReplace = !$existing
+                            || ($existing['_is_thumb'] && !$isThumb)
+                            || ($existing['_is_thumb'] === $isThumb && $size > $existing['size']);
 
-                if ($shouldReplace) {
-                    $byCanonical[$canonicalKey] = [
-                        'url' => $url,
-                        'name' => $fileInfo->getFilename(),
-                        'size' => $size,
-                        'modified_at' => $fileInfo->getMTime(),
-                        'source' => $cfg['source'],
-                        '_is_thumb' => $isThumb,
-                    ];
+                        if ($shouldReplace) {
+                            $byCanonical[$canonicalKey] = [
+                                'url' => $url,
+                                'name' => $fileInfo->getFilename(),
+                                'size' => $size,
+                                'modified_at' => $mtime,
+                                'source' => $cfg['source'],
+                                '_is_thumb' => $isThumb,
+                            ];
+                        }
+                        $scanned++;
+                        if ($scanned >= 1500) break 2;
+                    } catch (\Throwable $fileErr) {
+                        continue;
+                    }
                 }
-                $scanned++;
-                if ($scanned >= 2000) break 2;
+            } catch (\Throwable $dirErr) {
+                continue;
             }
         }
 
@@ -70,19 +81,23 @@ if ($method === 'GET') {
         usort($items, fn($a, $b) => $b['modified_at'] <=> $a['modified_at']);
 
         // Also include distinct cover_image URLs stored in DB products
-        $dbCovers = $pdo->query("SELECT DISTINCT cover_image, title FROM products WHERE cover_image IS NOT NULL AND cover_image != '' ORDER BY id DESC LIMIT 200");
-        foreach ($dbCovers->fetchAll() as $row) {
-            $u = trim((string)$row['cover_image']);
-            $norm = strtolower(parse_url($u, PHP_URL_PATH) ?: $u);
-            if ($u === '' || isset($seenNormUrls[$norm])) continue;
-            $seenNormUrls[$norm] = true;
-            $items[] = [
-                'url' => $u,
-                'name' => basename(parse_url($u, PHP_URL_PATH) ?: $u),
-                'size' => 0,
-                'modified_at' => 0,
-                'source' => 'database',
-            ];
+        try {
+            $dbCovers = $pdo->query("SELECT cover_image, MAX(title) AS title FROM products WHERE cover_image IS NOT NULL AND cover_image != '' GROUP BY cover_image ORDER BY MAX(id) DESC LIMIT 200");
+            foreach ($dbCovers->fetchAll() as $row) {
+                $u = trim((string)$row['cover_image']);
+                $norm = strtolower(parse_url($u, PHP_URL_PATH) ?: $u);
+                if ($u === '' || isset($seenNormUrls[$norm])) continue;
+                $seenNormUrls[$norm] = true;
+                $items[] = [
+                    'url' => $u,
+                    'name' => basename(parse_url($u, PHP_URL_PATH) ?: $u),
+                    'size' => 0,
+                    'modified_at' => 0,
+                    'source' => 'database',
+                ];
+            }
+        } catch (\Throwable $dbErr) {
+            // Non-fatal: still return filesystem media items
         }
         vneJsonSuccess(array_slice($items, 0, 300));
     }
