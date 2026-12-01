@@ -29,6 +29,7 @@ import {
   isFirebaseConfigured,
   loginWithGoogleAccount,
   signOutAccount,
+  subscribeAccountAuth,
 } from '../account/accountService.ts';
 import { AiPredictionReviewCard } from '../predictions/AiPredictionReviewCard.tsx';
 import {
@@ -94,7 +95,13 @@ export const AdminPage: React.FC = () => {
     typeof window !== 'undefined' &&
     (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
 
-  const [adminToken, setAdminToken] = useState('');
+  const [adminToken, setAdminToken] = useState(() => {
+    try {
+      return localStorage.getItem('vne_admin_token') || '';
+    } catch {
+      return '';
+    }
+  });
   const [isUnlocked, setIsUnlocked] = useState(() => isLocalhost);
   const [authMethod, setAuthMethod] = useState<'localhost' | 'token' | 'firebase' | null>(() =>
     isLocalhost ? 'localhost' : null,
@@ -104,6 +111,55 @@ export const AdminPage: React.FC = () => {
   const [adminIdentity, setAdminIdentity] = useState<string | null>(null);
 
   const firebaseReady = isFirebaseConfigured();
+
+  // Auto-authenticate on mount if already signed in with Google Admin or saved X-Admin-Token
+  useEffect(() => {
+    let cancelled = false;
+    const trySavedToken = async () => {
+      if (!adminToken.trim()) return;
+      try {
+        const res = await fetch('/api/admin_auth.php', {
+          headers: { 'X-Admin-Token': adminToken.trim() },
+        });
+        const json = await res.json().catch(() => null);
+        if (!cancelled && res.ok && json?.ok) {
+          setIsUnlocked(true);
+          setAuthMethod('token');
+          setAdminIdentity('X-Admin-Token');
+        }
+      } catch {
+        // Ignore network error during background check
+      }
+    };
+    void trySavedToken();
+
+    const unsub = subscribeAccountAuth((profile) => {
+      if (!profile) return;
+      void (async () => {
+        const idToken = await getFirebaseIdToken();
+        if (!idToken || cancelled) return;
+        try {
+          const res = await fetch('/api/admin_auth.php', {
+            headers: { Authorization: `Bearer ${idToken}` },
+          });
+          const json = await res.json().catch(() => null);
+          if (!cancelled && res.ok && json?.ok) {
+            setIsUnlocked(true);
+            setAuthMethod('firebase');
+            setAdminIdentity(profile.email || profile.uid);
+            setAdminAuthError(null);
+          }
+        } catch {
+          // Ignore if not an admin UID
+        }
+      })();
+    });
+
+    return () => {
+      cancelled = true;
+      unsub();
+    };
+  }, []);
 
   const handleUnlockWithToken = async (e?: React.FormEvent) => {
     e?.preventDefault();
@@ -127,6 +183,11 @@ export const AdminPage: React.FC = () => {
       setIsUnlocked(true);
       setAuthMethod('token');
       setAdminIdentity('X-Admin-Token');
+      try {
+        localStorage.setItem('vne_admin_token', token);
+      } catch {
+        // Ignore storage error
+      }
     } catch (err) {
       setAdminAuthError(
         err instanceof Error
@@ -180,6 +241,11 @@ export const AdminPage: React.FC = () => {
     if (authMethod === 'firebase') {
       await signOutAccount();
     }
+    try {
+      localStorage.removeItem('vne_admin_token');
+    } catch {
+      // Ignore storage error
+    }
     setIsUnlocked(false);
     setAuthMethod(null);
     setAdminToken('');
@@ -204,14 +270,12 @@ export const AdminPage: React.FC = () => {
   const [adminNotice, setAdminNotice] = useState<string | null>(null);
 
   const getAdminAuthHeaders = async (): Promise<Record<string, string>> => {
-    if (authMethod === 'token' && adminToken.trim()) {
+    if (adminToken.trim()) {
       return { 'X-Admin-Token': adminToken.trim() };
     }
-    if (authMethod === 'firebase') {
-      const idToken = await getFirebaseIdToken();
-      if (idToken) {
-        return { Authorization: `Bearer ${idToken}` };
-      }
+    const idToken = await getFirebaseIdToken();
+    if (idToken) {
+      return { Authorization: `Bearer ${idToken}` };
     }
     return {};
   };

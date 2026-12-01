@@ -251,13 +251,6 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
 
   const handleUploadCoverFile = async (file: File) => {
     if (!editor) return;
-    if (!isUnlocked) {
-      setNotice({
-        ok: false,
-        text: isEn ? 'Please unlock Admin first.' : 'Vui lòng mở khóa Admin trước khi tải ảnh lên.',
-      });
-      return;
-    }
     if (file.size > 5 * 1024 * 1024) {
       setNotice({
         ok: false,
@@ -324,13 +317,6 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!editor) return;
-    if (!isUnlocked) {
-      setNotice({
-        ok: false,
-        text: isEn ? 'Please unlock Admin first.' : 'Vui lòng mở khóa Admin trước khi lưu.',
-      });
-      return;
-    }
     const finalSlug = (editor.slug || slugifyVi(editor.title)).trim();
     if (!finalSlug || !editor.title.trim()) {
       setNotice({
@@ -658,6 +644,18 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
             </div>
 
             <form onSubmit={(e) => void handleSave(e)} className="flex-1 overflow-y-auto p-6 space-y-5">
+              {notice && (
+                <div
+                  className={`rounded-xl border px-4 py-2.5 text-xs font-semibold flex items-center gap-2 ${
+                    notice.ok
+                      ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-800 dark:text-emerald-200'
+                      : 'border-rose-500/40 bg-rose-500/10 text-rose-800 dark:text-rose-200'
+                  }`}
+                >
+                  {notice.ok ? <CheckCircle2 className="w-4 h-4 shrink-0" /> : <XCircle className="w-4 h-4 shrink-0" />}
+                  <span>{notice.text}</span>
+                </div>
+              )}
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 {/* Left 2 columns: Main fields */}
                 <div className="lg:col-span-2 space-y-4">
