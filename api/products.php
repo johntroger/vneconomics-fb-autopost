@@ -22,8 +22,9 @@ if ($method === 'GET') {
             ['dir' => $rootDir . '/uploads/books', 'prefix' => '/uploads/books', 'source' => 'uploads'],
             ['dir' => $rootDir . '/wp-content/uploads', 'prefix' => '/wp-content/uploads', 'source' => 'wp-content'],
         ];
-        $items = [];
-        $seenUrls = [];
+        $byCanonical = [];
+        $seenNormUrls = [];
+        $scanned = 0;
         foreach ($scanDirs as $cfg) {
             if (!is_dir($cfg['dir'])) continue;
             $it = new RecursiveIteratorIterator(
@@ -35,17 +36,36 @@ if ($method === 'GET') {
                 if (!in_array($ext, ['png', 'jpg', 'jpeg', 'webp'], true)) continue;
                 $relPath = str_replace('\\', '/', substr($fileInfo->getPathname(), strlen($cfg['dir'])));
                 $url = $cfg['prefix'] . $relPath;
-                if (isset($seenUrls[$url])) continue;
-                $seenUrls[$url] = true;
-                $items[] = [
-                    'url' => $url,
-                    'name' => $fileInfo->getFilename(),
-                    'size' => $fileInfo->getSize(),
-                    'modified_at' => $fileInfo->getMTime(),
-                    'source' => $cfg['source'],
-                ];
-                if (count($items) >= 400) break 2;
+                $isThumb = (bool)preg_match('/-\d{2,4}x\d{2,4}\.[^.]+$/i', $relPath);
+                $canonicalKey = strtolower((string)preg_replace('/(?:-\d{2,4}x\d{2,4}|-scaled)(?=\.[^.]+$)/i', '', $url));
+                $size = (int)$fileInfo->getSize();
+
+                $existing = $byCanonical[$canonicalKey] ?? null;
+                $shouldReplace = !$existing
+                    || ($existing['_is_thumb'] && !$isThumb)
+                    || ($existing['_is_thumb'] === $isThumb && $size > $existing['size']);
+
+                if ($shouldReplace) {
+                    $byCanonical[$canonicalKey] = [
+                        'url' => $url,
+                        'name' => $fileInfo->getFilename(),
+                        'size' => $size,
+                        'modified_at' => $fileInfo->getMTime(),
+                        'source' => $cfg['source'],
+                        '_is_thumb' => $isThumb,
+                    ];
+                }
+                $scanned++;
+                if ($scanned >= 2000) break 2;
             }
+        }
+
+        $items = [];
+        foreach ($byCanonical as $entry) {
+            unset($entry['_is_thumb']);
+            $norm = strtolower(parse_url($entry['url'], PHP_URL_PATH) ?: $entry['url']);
+            $seenNormUrls[$norm] = true;
+            $items[] = $entry;
         }
         usort($items, fn($a, $b) => $b['modified_at'] <=> $a['modified_at']);
 
@@ -53,8 +73,9 @@ if ($method === 'GET') {
         $dbCovers = $pdo->query("SELECT DISTINCT cover_image, title FROM products WHERE cover_image IS NOT NULL AND cover_image != '' ORDER BY id DESC LIMIT 200");
         foreach ($dbCovers->fetchAll() as $row) {
             $u = trim((string)$row['cover_image']);
-            if ($u === '' || isset($seenUrls[$u])) continue;
-            $seenUrls[$u] = true;
+            $norm = strtolower(parse_url($u, PHP_URL_PATH) ?: $u);
+            if ($u === '' || isset($seenNormUrls[$norm])) continue;
+            $seenNormUrls[$norm] = true;
             $items[] = [
                 'url' => $u,
                 'name' => basename(parse_url($u, PHP_URL_PATH) ?: $u),
