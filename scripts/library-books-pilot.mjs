@@ -17,7 +17,6 @@ import path from 'node:path';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const OUT = path.join(ROOT, 'exports', 'library-books');
-const BOOKS_JSON = path.join(OUT, 'pilot-books.json');
 const BASE = 'https://phucvu.thuvientphcm.gov.vn';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36';
 const DELAY_MS = 1500;
@@ -29,7 +28,26 @@ const arg = (name, def = '') => {
   return hit ? hit.slice(name.length + 3) : def;
 };
 const stage = arg('stage', 'ingest');
+const batch = arg('batch', 'pilot');
+const BOOKS_JSON = path.join(OUT, `${batch}-books.json`);
+const PREVIEW_HTML = path.join(OUT, batch === 'pilot' ? 'preview.html' : `preview-${batch}.html`);
+const CAT_SLUG = arg('category-slug', batch === 'ai' ? 'artificial-intelligence' : 'sach-kinh-te-so');
+const CAT_VI = arg('category-vi', batch === 'ai' ? 'Sách AI - Trí tuệ nhân tạo' : 'Sách Kinh tế số');
+const CAT_EN = arg('category-en', batch === 'ai' ? 'AI & Artificial Intelligence Books' : 'Digital Economy Books');
+const CONCURRENCY = Math.max(1, Number(arg('concurrency', '4')) || 4);
+const LIMIT = Number(arg('limit', '0')) || 0;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function mapPool(items, limit, fn) {
+  let idx = 0;
+  const workers = Array.from({ length: Math.min(limit, items.length) }, async () => {
+    while (idx < items.length) {
+      const i = idx++;
+      await fn(items[i], i);
+    }
+  });
+  await Promise.all(workers);
+}
 
 function loadKey() {
   if (process.env.GEMINI_BOOKS_API_KEY) return process.env.GEMINI_BOOKS_API_KEY.trim();
@@ -225,8 +243,9 @@ async function images() {
   const key = loadKey();
   const dir = path.join(OUT, 'covers');
   fs.mkdirSync(dir, { recursive: true });
-  for (const b of books) {
-    if (b.coverPick && !process.argv.includes('--force')) { console.log(`${b.slug}: đã chọn ảnh, bỏ qua`); continue; }
+  const list = LIMIT > 0 ? books.slice(0, LIMIT) : books;
+  await mapPool(list, CONCURRENCY, async (b) => {
+    if (b.coverPick && !process.argv.includes('--force')) { console.log(`${b.slug}: đã chọn ảnh, bỏ qua`); return; }
     const bdir = path.join(dir, b.slug);
     fs.mkdirSync(bdir, { recursive: true });
     // ảnh chuẩn đối chiếu từ thư viện
@@ -271,12 +290,11 @@ async function images() {
       try {
         const verdict = JSON.parse(await gemini(key, input, { schema }));
         b.coverPick = verdict;
-        console.log(`   Gemini chọn: ${verdict.best_index} - ${verdict.reason}`);
-      } catch (e) { console.log(`   Gemini lỗi: ${e.message}`); }
+        console.log(`   [${b.libraryId}] Gemini chọn: ${verdict.best_index}`);
+      } catch (e) { console.log(`   [${b.libraryId}] Gemini lỗi: ${e.message}`); }
     }
     fs.writeFileSync(BOOKS_JSON, JSON.stringify(books, null, 2), 'utf8');
-    await sleep(DELAY_MS);
-  }
+  });
   fs.writeFileSync(BOOKS_JSON, JSON.stringify(books, null, 2), 'utf8');
 }
 
@@ -284,6 +302,7 @@ async function images() {
 const ENRICH_SCHEMA = {
   type: 'object',
   properties: {
+    title_en: { type: 'string' },
     short_description_vi: { type: 'string' }, short_description_en: { type: 'string' },
     review_vi: { type: 'string' }, review_en: { type: 'string' },
     audience_vi: { type: 'string' }, audience_en: { type: 'string' },
@@ -292,7 +311,7 @@ const ENRICH_SCHEMA = {
     sources: { type: 'array', items: { type: 'string' } },
     confidence: { type: 'string', enum: ['high', 'medium', 'low'] },
   },
-  required: ['short_description_vi', 'short_description_en', 'review_vi', 'review_en', 'audience_vi', 'audience_en',
+  required: ['title_en', 'short_description_vi', 'short_description_en', 'review_vi', 'review_en', 'audience_vi', 'audience_en',
     'discussion_questions_vi', 'discussion_questions_en', 'sources', 'confidence'],
 };
 
@@ -300,13 +319,15 @@ async function enrich() {
   const key = loadKey();
   if (!key) throw new Error('Thiếu GEMINI_BOOKS_API_KEY (biến môi trường hoặc .env.local).');
   const books = JSON.parse(fs.readFileSync(BOOKS_JSON, 'utf8'));
-  for (const b of books) {
-    if (b.enriched && !process.argv.includes('--force')) { console.log(`${b.slug}: đã có nội dung, bỏ qua`); continue; }
+  const list = LIMIT > 0 ? books.slice(0, LIMIT) : books;
+  await mapPool(list, CONCURRENCY, async (b) => {
+    if (b.enriched && !process.argv.includes('--force')) { console.log(`${b.slug}: đã có nội dung, bỏ qua`); return; }
     const record = { isbn: b.isbn, title: b.title, subtitle: b.subtitle, responsibility: b.responsibility, publisher: b.publisher, year: b.year, pages: b.pages, ddc: b.ddc, summary: b.summary, contents: b.contents, subjects: b.subjects };
     const prompt = `Bạn là biên tập viên thư viện số. Viết nội dung giới thiệu sách song ngữ Việt/Anh cho website VNEconomics.
 QUY TẮC BẮT BUỘC:
 - Chỉ dùng thông tin trong HỒ SƠ MARC21 bên dưới và thông tin tìm được bằng Google Search về đúng cuốn sách này (khớp ISBN hoặc nhan đề + tác giả).
 - Tuyệt đối không bịa nội dung chương, số liệu, giải thưởng, trích dẫn. Nếu thiếu thông tin thì viết thận trọng ở mức chủ đề và đặt confidence = "low".
+- title_en: dịch nhan đề sách sang tiếng Anh tự nhiên, KHÔNG chứa ký tự tiếng Việt có dấu.
 - short_description: 150-220 ký tự. review: 120-180 từ, giọng biên tập trung lập, nêu giá trị chính. audience: 1-2 câu. discussion_questions: đúng 3 câu hỏi gợi mở.
 - Bản _en không được chứa ký tự tiếng Việt có dấu.
 - sources: các URL https đã dùng; để mảng rỗng nếu chỉ dùng MARC21.
@@ -317,7 +338,6 @@ ${JSON.stringify(record, null, 2)}`;
       b.enriched = JSON.parse(raw);
       console.log(`${b.slug}: ${b.enriched.confidence}`);
     } catch (e) {
-      // một số cấu hình không cho phép gộp tool + schema: thử lại không dùng search
       console.log(`${b.slug}: lỗi (${e.message.slice(0, 120)}), thử lại không dùng Google Search`);
       try {
         b.enriched = JSON.parse(await gemini(key, prompt, { schema: ENRICH_SCHEMA }));
@@ -325,8 +345,7 @@ ${JSON.stringify(record, null, 2)}`;
       } catch (e2) { console.log(`   thất bại: ${e2.message.slice(0, 160)}`); }
     }
     fs.writeFileSync(BOOKS_JSON, JSON.stringify(books, null, 2), 'utf8');
-    await sleep(800);
-  }
+  });
   fs.writeFileSync(BOOKS_JSON, JSON.stringify(books, null, 2), 'utf8');
 }
 
@@ -354,8 +373,8 @@ ${e ? `<h3>VI (${e.confidence})</h3><p><b>${esc(e.short_description_vi)}</b></p>
 </section>`;
   }).join('\n');
   const html = `<!doctype html><meta charset="utf-8"><title>Pilot sách thư viện</title><style>body{font:15px system-ui;max-width:1000px;margin:20px auto;padding:0 12px}section{border:1px solid #ccc;border-radius:8px;padding:12px;margin:16px 0}.row{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}figure{margin:0;font-size:12px;max-width:200px}.pick img{outline:3px solid #146EBE}</style><h1>Pilot ${books.length} sách</h1>${cards}`;
-  fs.writeFileSync(path.join(OUT, 'preview.html'), html, 'utf8');
-  console.log(`Đã tạo ${path.join(OUT, 'preview.html')}`);
+  fs.writeFileSync(PREVIEW_HTML, html, 'utf8');
+  console.log(`Đã tạo ${PREVIEW_HTML}`);
 }
 
 // ---------------------------------------------------------------- RESTORE (ảnh bìa thiếu)
@@ -363,12 +382,14 @@ async function restore() {
   const key = loadKey();
   if (!key) throw new Error('Thiếu GEMINI_BOOKS_API_KEY.');
   const books = JSON.parse(fs.readFileSync(BOOKS_JSON, 'utf8'));
-  for (const b of books) {
-    if (b.coverPick?.best_index > 0) continue;
+  const list = LIMIT > 0 ? books.slice(0, LIMIT) : books;
+  await mapPool(list, CONCURRENCY, async (b) => {
+    if (b.coverPick?.best_index > 0) return;
     const bdir = path.join(OUT, 'covers', b.slug);
+    if (!fs.existsSync(bdir)) return;
     const refFile = fs.readdirSync(bdir).find((f) => f.startsWith('library-ref.'));
-    if (!refFile) continue;
-    if (b.restoredCover && !process.argv.includes('--force')) continue;
+    if (!refFile) return;
+    if (b.restoredCover && !process.argv.includes('--force')) return;
     const ref = fs.readFileSync(path.join(bdir, refFile));
     const mime = refFile.endsWith('png') ? 'image/png' : 'image/jpeg';
     const prompt = `Đây là ảnh bìa sách độ phân giải thấp. Hãy phục dựng thành ảnh bìa sách nét, tỉ lệ dọc 2:3, độ phân giải 1K, GIỮ NGUYÊN thiết kế, bố cục, màu sắc và đặc biệt toàn bộ chữ trên bìa (tên sách, tác giả, nhà xuất bản, đúng dấu tiếng Việt). Không thêm, bớt hay thay đổi bất kỳ chi tiết, logo hay chữ nào. Chỉ trả về ảnh bìa phẳng mặt trước, không nền, không bóng đổ, không mockup.`;
@@ -402,7 +423,7 @@ async function restore() {
       break;
     }
     fs.writeFileSync(BOOKS_JSON, JSON.stringify(books, null, 2), 'utf8');
-  }
+  });
 }
 
 // ---------------------------------------------------------------- APPLY (xuất ra catalog + public)
@@ -474,8 +495,8 @@ function apply() {
       wp_id: wpId,
       slug: b.slug,
       title: b.title + (b.subtitle ? ` : ${b.subtitle}` : ''),
-      category_slug: 'sach-kinh-te-so',
-      category_name: 'Sách Kinh tế số',
+      category_slug: CAT_SLUG,
+      category_name: CAT_VI,
       unlock_type: 'points',
       points_cost: POINTS_COST,
       cover_image: coverUrl,
@@ -487,9 +508,9 @@ function apply() {
     const enEntry = {
       wp_id: wpId,
       slug: b.slug,
-      title: b.title_en || (b.title + (b.subtitle ? ` : ${b.subtitle}` : '')),
-      category_slug: 'sach-kinh-te-so',
-      category_name: 'Digital Economy Books',
+      title: b.enriched?.title_en || b.title_en || (b.title + (b.subtitle ? ` : ${b.subtitle}` : '')),
+      category_slug: CAT_SLUG,
+      category_name: CAT_EN,
       unlock_type: 'points',
       points_cost: POINTS_COST,
       cover_image: coverUrl,
