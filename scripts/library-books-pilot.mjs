@@ -194,7 +194,7 @@ async function ingest() {
     }
     await sleep(DELAY_MS);
   }
-  const books = [...byKey.values()].filter((b) => b.libraryCover && !/BookCoverDefault/i.test(b.libraryCover));
+  const books = [...byKey.values()];
   // slug phải duy nhất: cùng nhan đề + năm nhưng khác ISBN (khác NXB/lần in) -> thêm đuôi ISBN
   const seenSlugs = new Set();
   for (const b of books) {
@@ -246,6 +246,7 @@ async function images() {
   fs.mkdirSync(dir, { recursive: true });
   const list = LIMIT > 0 ? books.slice(0, LIMIT) : books;
   await mapPool(list, CONCURRENCY, async (b) => {
+    if (!b.libraryCover) { console.log(`${b.slug}: không có ảnh thư viện, dùng logo website`); return; }
     if (b.coverPick && !process.argv.includes('--force')) { console.log(`${b.slug}: đã chọn ảnh, bỏ qua`); return; }
     const bdir = path.join(dir, b.slug);
     fs.mkdirSync(bdir, { recursive: true });
@@ -473,7 +474,7 @@ function apply() {
   for (const b of books) {
     const pick = b.coverPick?.best_index ? b.coverCandidates?.[b.coverPick.best_index - 1] : null;
     const srcRel = pick ? pick.file : b.restoredCover?.file;
-    let coverUrl = b.libraryCover;
+    let coverUrl = b.libraryCover || null;
     if (srcRel) {
       const srcPath = path.join(OUT, 'covers', b.slug, srcRel);
       if (fs.existsSync(srcPath)) {
