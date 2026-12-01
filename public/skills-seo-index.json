@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T02:08:03.147Z",
+  "generated_at": "2026-12-01T05:03:43.866Z",
   "marketplace_faqs": [
     {
       "q": "AI Agent Skill (SKILL.md) là gì và khác gì prompt thông thường?",
@@ -1543,6 +1543,335 @@
       ],
       "isMakeInVNE": false,
       "isAcademicEEAT": true
+    },
+    {
+      "slug": "huggingface-official-skills",
+      "title": "Hugging Face Official AI & ML Skills",
+      "categoryName": "Khoa học Dữ liệu, AI & Trực quan hóa",
+      "shortDesc": "Bộ Skill chính chủ từ Hugging Face (~11.4K Stars, Apache-2.0) giúp AI Agent khai thác kho mô hình mở, dataset và thực nghiệm Machine Learning.",
+      "tldrAnswer": "Hugging Face Official Skills (huggingface/skills, ~11.400+ GitHub Stars, giấy phép Apache-2.0) là bộ kỹ năng chính chủ từ Hugging Face giúp AI Agent tra cứu dataset học thuật, thử nghiệm mô hình ngôn ngữ mở và thiết lập pipeline Machine Learning chuẩn xác.",
+      "summary": "Kết nối AI Agent trực tiếp với hệ sinh thái Hugging Face Hub để tìm tập dữ liệu, đánh giá mô hình và chạy fine-tuning chuẩn xác.",
+      "authorOrg": "Hugging Face Official",
+      "sourceRepo": "huggingface/skills",
+      "sourceUrl": "https://github.com/huggingface/skills",
+      "githubStars": "11,400+",
+      "license": "Apache-2.0",
+      "compatibleAgents": [
+        "Claude Code",
+        "Antigravity",
+        "Cursor",
+        "Gemini CLI"
+      ],
+      "useCases": [
+        "Tìm kiếm và tiền xử lý tập dữ liệu công khai trên Hugging Face Datasets.",
+        "Viết script huấn luyện và đánh giá mô hình NLP / FinBERT bằng chuẩn mới nhất."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub `huggingface/skills`.",
+        "Cài đặt qua `npx skills add huggingface/skills`.",
+        "Yêu cầu Agent tra cứu dataset hoặc dựng pipeline thử nghiệm mô hình."
+      ],
+      "faqs": [
+        {
+          "q": "Skill này có giúp tìm dataset kinh tế/tài chính mở trên Hugging Face không?",
+          "a": "Có. Agent có thể lọc và đọc thẻ dữ liệu (dataset card) để chọn bộ dữ liệu phù hợp với bài toán phân tích cảm xúc tài chính hoặc dự báo chuỗi thời gian."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": true
+    },
+    {
+      "slug": "excalidraw-diagram-skill",
+      "title": "Excalidraw Diagram & Architecture Sketcher",
+      "categoryName": "Khoa học Dữ liệu, AI & Trực quan hóa",
+      "shortDesc": "Vẽ sơ đồ kiến trúc, khung khái niệm nghiên cứu và lưu đồ bài giảng phong cách Excalidraw (~5.37K Stars) có vòng tự sửa lỗi hiển thị.",
+      "tldrAnswer": "Excalidraw Diagram Skill (coleam00/excalidraw-diagram-skill, ~5.370+ GitHub Stars) dạy AI Agent tạo sơ đồ tư duy, khung mô hình nghiên cứu và lưu đồ giảng dạy chuẩn Excalidraw từ mô tả tự nhiên, tự động kiểm tra bố cục tránh chồng chéo chữ.",
+      "summary": "Biến mô tả văn bản thành file sơ đồ Excalidraw đẹp mắt, không bị đè chữ hay lệch mũi tên nhờ vòng kiểm tra hình ảnh.",
+      "authorOrg": "Cole Medin (coleam00)",
+      "sourceRepo": "coleam00/excalidraw-diagram-skill",
+      "sourceUrl": "https://github.com/coleam00/excalidraw-diagram-skill",
+      "githubStars": "5,370+",
+      "license": "Open Source",
+      "compatibleAgents": [
+        "Claude Code",
+        "Antigravity",
+        "Cursor",
+        "Gemini Skills"
+      ],
+      "useCases": [
+        "Vẽ sơ đồ khung khái niệm (Conceptual Framework) và quy trình nghiên cứu.",
+        "Minh họa kiến trúc hệ thống, luồng dữ liệu cho bài giảng và đồ án CNTT/Kinh tế số."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub `coleam00/excalidraw-diagram-skill`.",
+        "Cài đặt vào dự án hoặc copy quy tắc tạo JSON Excalidraw.",
+        "Mở file `.excalidraw` xuất ra trực tiếp trên excalidraw.com để chỉnh sửa hoặc xuất PNG/SVG."
+      ],
+      "faqs": [
+        {
+          "q": "File xuất ra có mở chỉnh sửa lại được trên web Excalidraw không?",
+          "a": "Có. Chỉ cần kéo thả file `.excalidraw` vào `excalidraw.com` là bạn có thể chỉnh màu, di chuyển khối và xuất ảnh độ nét cao."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "anthropic-claude-cookbooks-skills",
+      "title": "Anthropic Claude Cookbooks (RAG, Data & Multimodal)",
+      "categoryName": "Khoa học Dữ liệu, AI & Trực quan hóa",
+      "shortDesc": "Kho mẫu thực hành chính chủ Anthropic (~55.4K Stars, MIT) về RAG, trích xuất bảng biểu PDF/ảnh, đánh giá LLM và phân tích dữ liệu.",
+      "tldrAnswer": "Anthropic Claude Cookbooks (anthropics/claude-cookbooks, ~55.400+ GitHub Stars, giấy phép MIT) cung cấp bộ công thức thực chiến chính chủ về trích xuất dữ liệu có cấu trúc từ PDF/biểu đồ, xây dựng hệ thống RAG chính xác và đánh giá chất lượng mô hình (Evals).",
+      "summary": "Tập hợp các notebook và công thức chuẩn mực nhất từ đội ngũ kỹ sư Anthropic để xây dựng ứng dụng AI xử lý dữ liệu và tài liệu thực tế.",
+      "authorOrg": "Anthropic Official",
+      "sourceRepo": "anthropics/claude-cookbooks",
+      "sourceUrl": "https://github.com/anthropics/claude-cookbooks",
+      "githubStars": "55,400+",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Antigravity",
+        "Cursor",
+        "Jupyter"
+      ],
+      "useCases": [
+        "Xây dựng chatbot tra cứu tài liệu nội bộ (RAG) có trích dẫn nguồn chính xác.",
+        "Đọc hiểu biểu đồ tài chính dạng ảnh/PDF và xuất ra JSON/CSV."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub `anthropics/claude-cookbooks`.",
+        "Chọn thư mục bài toán tương ứng (RAG, Classification, Summarization, Multimodal).",
+        "Áp dụng kiến trúc mẫu vào đồ án hoặc sản phẩm AI của bạn."
+      ],
+      "faqs": [
+        {
+          "q": "Người dùng Gemini hoặc OpenAI có học theo kiến trúc trong Cookbooks được không?",
+          "a": "Có. Tư duy thiết kế Prompt Caching, Contextual Retrieval (RAG) và LLM-as-a-Judge trong repo này áp dụng hiệu quả cho mọi mô hình AI hiện đại."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": true
+    },
+    {
+      "slug": "voltagent-awesome-agent-skills",
+      "title": "VoltAgent Awesome Agent Skills (1,000+ Official & Community)",
+      "categoryName": "Khoa học Dữ liệu, AI & Trực quan hóa",
+      "shortDesc": "Thư viện tuyển chọn hơn 1,000 Agent Skills (~37.6K Stars, MIT) từ các đội ngũ kỹ thuật uy tín cho Python, SQL, Data Visualization & AI.",
+      "tldrAnswer": "VoltAgent Awesome Agent Skills (VoltAgent/awesome-agent-skills, ~37.600+ GitHub Stars, giấy phép MIT) tổng hợp hơn 1.000 kỹ năng SKILL.md chất lượng cao từ các đội phát triển chính thức và cộng đồng, phủ rộng phân tích dữ liệu Python/SQL, trực quan hóa và tự động hóa.",
+      "summary": "Danh mục chuẩn hóa giúp lập trình viên, nhà phân tích dữ liệu và giảng viên tìm nhanh skill sạch từ các nguồn đã kiểm duyệt.",
+      "authorOrg": "VoltAgent",
+      "sourceRepo": "VoltAgent/awesome-agent-skills",
+      "sourceUrl": "https://github.com/VoltAgent/awesome-agent-skills",
+      "githubStars": "37,600+",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Codex",
+        "Gemini CLI",
+        "Cursor",
+        "Antigravity"
+      ],
+      "useCases": [
+        "Tra cứu các skill phân tích dữ liệu Pandas, SQL và trực quan hóa biểu đồ.",
+        "Tìm bộ skill chính chủ theo từng framework công nghệ đang học."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub `VoltAgent/awesome-agent-skills`.",
+        "Tìm đúng danh mục công nghệ hoặc dữ liệu bạn đang cần.",
+        "Cài đặt skill con tương ứng vào AI Agent."
+      ],
+      "faqs": [
+        {
+          "q": "Kho VoltAgent khác gì với các skill đơn lẻ?",
+          "a": "Đây là bản đồ tập hợp hơn 1.000 skill đã được phân nhóm theo lĩnh vực, giúp bạn tiết kiệm thời gian tự tìm kiếm rời rạc trên GitHub."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "sickn33-agentic-awesome-skills",
+      "title": "Agentic Awesome Skills (3,000+ Skills & Local Discovery)",
+      "categoryName": "Khoa học Dữ liệu, AI & Trực quan hóa",
+      "shortDesc": "Kho 3,000+ Agent Skills tái sử dụng (~50.6K Stars, MIT) kèm công cụ tìm kiếm danh mục cục bộ và xem trước kế hoạch (plan preview).",
+      "tldrAnswer": "Agentic Awesome Skills (sickn33/agentic-awesome-skills, ~50.600+ GitHub Stars, giấy phép MIT) cung cấp hơn 3.000 kỹ năng tái sử dụng cùng trình quản lý danh mục cục bộ AAS Core, cho phép tìm kiếm và xem trước kế hoạch trước khi chạy trên Claude, Cursor và Gemini CLI.",
+      "summary": "Hệ thống AAS Core giúp bạn quản lý, tìm kiếm và kích hoạt chọn lọc hàng nghìn kỹ năng trên Claude Code, Codex, Cursor và Gemini CLI.",
+      "authorOrg": "sickn33 (Open Source)",
+      "sourceRepo": "sickn33/agentic-awesome-skills",
+      "sourceUrl": "https://github.com/sickn33/agentic-awesome-skills",
+      "githubStars": "50,600+",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Gemini CLI",
+        "Antigravity"
+      ],
+      "useCases": [
+        "Tìm nhanh kỹ năng phù hợp cho bài toán dữ liệu, tự động hóa hoặc lập trình.",
+        "Xem trước kế hoạch thực thi (plan preview) trước khi Agent sửa tệp."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub `sickn33/agentic-awesome-skills`.",
+        "Cài đặt qua `npx skills add sickn33/agentic-awesome-skills`.",
+        "Dùng lệnh tìm kiếm để nạp đúng 2–3 skill cần thiết cho phiên làm việc."
+      ],
+      "faqs": [
+        {
+          "q": "Cài kho 3,000+ skill có làm chậm AI Agent không?",
+          "a": "Không nếu bạn dùng trình tìm kiếm danh mục cục bộ (AAS Core) để chỉ nạp đúng các skill khớp với yêu cầu hiện tại."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "phuryn-pm-skills",
+      "title": "PM Skills Marketplace (100+ Product Strategy & Growth)",
+      "categoryName": "Nghề nghiệp, Sáng tạo & Năng suất",
+      "shortDesc": "Kho Product Management Skills nổi tiếng nhất GitHub (~28.4K Stars, MIT): Discovery, viết PRD, User Stories, Định vị & Tăng trưởng.",
+      "tldrAnswer": "PM Skills Marketplace (phuryn/pm-skills, ~28.400+ GitHub Stars, giấy phép MIT) cung cấp hơn 100 kỹ năng Quản trị Sản phẩm (Product Management) từ nghiên cứu người dùng (Discovery), viết tài liệu PRD, ưu tiên tính năng đến chiến lược ra mắt sản phẩm.",
+      "summary": "Trang bị cho sinh viên Quản trị/Kinh tế số, Product Manager và Founder hơn 100 kỹ năng thực chiến từ ý tưởng đến ra mắt sản phẩm.",
+      "authorOrg": "Paweł Huryn (phuryn)",
+      "sourceRepo": "phuryn/pm-skills",
+      "sourceUrl": "https://github.com/phuryn/pm-skills",
+      "githubStars": "28,400+",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Antigravity",
+        "Cursor",
+        "Gemini Skills",
+        "ChatGPT Projects"
+      ],
+      "useCases": [
+        "Nghiên cứu nhu cầu khách hàng (Customer Discovery) và xây dựng Value Proposition.",
+        "Viết tài liệu đặc tả sản phẩm (PRD), User Stories và bảng ưu tiên RICE/ICE.",
+        "Lập chiến lược Go-to-Market cho sản phẩm số mới."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub `phuryn/pm-skills`.",
+        "Cài qua CLI hoặc copy `SKILL.md` vào ChatGPT Projects / Gemini Skills.",
+        "Chạy quy trình từ Discovery đến viết PRD cho dự án của bạn."
+      ],
+      "faqs": [
+        {
+          "q": "Người không học IT có dùng PM Skills để làm đồ án kinh doanh được không?",
+          "a": "Hoàn toàn được. Hơn 70% kỹ năng trong kho tập trung vào tư duy kinh doanh, phân tích thị trường, chiến lược sản phẩm và trải nghiệm người dùng."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "remotion-video-skills",
+      "title": "Remotion Official Video Skills (Video Bài giảng & Biểu đồ động)",
+      "categoryName": "Nghề nghiệp, Sáng tạo & Năng suất",
+      "shortDesc": "Skill chính chủ từ Remotion (~8.48K Stars) giúp AI Agent lập trình video bài giảng, biểu đồ chuyển động và phụ đề tự động bằng React.",
+      "tldrAnswer": "Remotion Official Video Skills (remotion-dev/skills, ~8.480+ GitHub Stars) là bộ kỹ năng chính chủ dạy AI Agent dựng video bài giảng, hoạt họa biểu đồ số liệu và phụ đề đồng bộ bằng React + TypeScript rồi render ra file MP4 chuyên nghiệp.",
+      "summary": "Giải pháp đột phá cho giảng viên, nhà sáng tạo nội dung giáo dục và kỹ sư muốn xuất video MP4 sắc nét trực tiếp từ code React.",
+      "authorOrg": "Remotion Official",
+      "sourceRepo": "remotion-dev/skills",
+      "sourceUrl": "https://github.com/remotion-dev/skills",
+      "githubStars": "8,480+",
+      "license": "Open Source",
+      "compatibleAgents": [
+        "Claude Code",
+        "Antigravity",
+        "Cursor"
+      ],
+      "useCases": [
+        "Tạo video hoạt họa giải thích khái niệm kinh tế, tài chính và công nghệ.",
+        "Tự động đồng bộ phụ đề (Captions) và biểu đồ chuyển động theo dữ liệu thật."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub `remotion-dev/skills`.",
+        "Cài đặt `npx skills add remotion-dev/skills` trong dự án Remotion.",
+        "Mô tả kịch bản video bài giảng để AI dựng từng scene React."
+      ],
+      "faqs": [
+        {
+          "q": "Skill này có tạo được phụ đề tự động cho video bài giảng không?",
+          "a": "Có. Bộ skill tích hợp sẵn hướng dẫn render và tạo hiệu ứng hoạt họa phụ đề (captions) chuẩn xác."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "proficiently-resume-career-skills",
+      "title": "ATS Resume Tailoring & Career Interview Prep",
+      "categoryName": "Nghề nghiệp, Sáng tạo & Năng suất",
+      "shortDesc": "Tối ưu CV theo từng mô tả công việc (JD) chuẩn hệ thống lọc ATS, viết Cover Letter và luyện phỏng vấn STAR không bịa đặt số liệu.",
+      "tldrAnswer": "ATS Resume Tailoring & Career Prep kết hợp hai kho kỹ năng uy tín (proficiently-claude-skills và resume-tailoring-skill, MIT) giúp sinh viên và ứng viên đối chiếu CV gốc với tin tuyển dụng (JD), tối ưu từ khóa vượt lọc ATS và luyện trả lời phỏng vấn STAR trung thực.",
+      "summary": "Kết hợp `proficientlyjobs/proficiently-claude-skills` (~477 Stars) và `amanattar/resume-tailoring-skill` (MIT) dành cho sinh viên sắp tốt nghiệp & người đi làm.",
+      "authorOrg": "Proficiently & Aman Attar",
+      "sourceRepo": "proficientlyjobs/proficiently-claude-skills",
+      "sourceUrl": "https://github.com/proficientlyjobs/proficiently-claude-skills",
+      "githubStars": "477+ & 136+",
+      "license": "MIT / Open Source",
+      "compatibleAgents": [
+        "Claude Code",
+        "Antigravity",
+        "Gemini Skills",
+        "ChatGPT Projects"
+      ],
+      "useCases": [
+        "Chấm điểm mức độ khớp giữa CV hiện tại và Job Description (JD) mục tiêu.",
+        "Viết lại các gạch đầu dòng kinh nghiệm theo công thức Action – Metric – Result.",
+        "Mô phỏng phỏng vấn hành vi theo phương pháp STAR và viết Cover Letter."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub `proficiently-claude-skills` và `resume-tailoring-skill`.",
+        "Nạp `SKILL.md` vào Gemini Skills, ChatGPT Projects hoặc Claude.",
+        "Gửi kèm CV gốc và link/nội dung JD vị trí muốn ứng tuyển."
+      ],
+      "faqs": [
+        {
+          "q": "Chuẩn ATS khi viết CV nghĩa là gì?",
+          "a": "ATS (Applicant Tracking System) là phần mềm lọc hồ sơ tự động của nhà tuyển dụng. Skill giúp trình bày CV 1 cột sạch sẽ, đúng từ khóa chuyên môn để không bị máy đọc lỗi."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "composio-awesome-claude-skills",
+      "title": "Composio Awesome Claude Skills (80.7K Stars Mega Directory)",
+      "categoryName": "Nghề nghiệp, Sáng tạo & Năng suất",
+      "shortDesc": "Danh mục Claude Skills lớn bậc nhất GitHub (~80.7K Stars) tổng hợp công cụ tự động hóa văn phòng, Notion, Workspace, nghiên cứu & năng suất.",
+      "tldrAnswer": "Composio Awesome Claude Skills (ComposioHQ/awesome-claude-skills, ~80.700+ GitHub Stars) là một trong những thư mục tuyển chọn Agent Skills lớn nhất trên GitHub, tổng hợp các kỹ năng và công cụ kết nối Notion, Google Workspace, Slack, nghiên cứu và năng suất cá nhân.",
+      "summary": "Kho tuyển chọn hàng đầu của ComposioHQ giúp cá nhân, giảng viên và đội nhóm tìm đúng kỹ năng tự động hóa công việc hằng ngày.",
+      "authorOrg": "ComposioHQ",
+      "sourceRepo": "ComposioHQ/awesome-claude-skills",
+      "sourceUrl": "https://github.com/ComposioHQ/awesome-claude-skills",
+      "githubStars": "80,700+",
+      "license": "Open Source",
+      "compatibleAgents": [
+        "Claude Code",
+        "Claude Web",
+        "Antigravity",
+        "Cursor",
+        "Gemini Skills"
+      ],
+      "useCases": [
+        "Tìm nhanh các skill tự động hóa Google Workspace, Notion và ghi chú công việc.",
+        "Khám phá các bộ workflow cộng đồng đã được kiểm duyệt độ phổ biến."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để truy cập `ComposioHQ/awesome-claude-skills`.",
+        "Chọn nhóm công việc (Productivity, Writing, Research, Office).",
+        "Copy file `SKILL.md` của công cụ bạn thích vào Gemini, ChatGPT hoặc Claude."
+      ],
+      "faqs": [
+        {
+          "q": "Người không biết lập trình có khai thác được kho 80.7K Stars này không?",
+          "a": "Có. Rất nhiều skill trong danh mục chỉ là file hướng dẫn Markdown (`SKILL.md`) dùng trực tiếp trên Gemini Skills, ChatGPT Projects và Claude Web."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
     }
   ]
 }
