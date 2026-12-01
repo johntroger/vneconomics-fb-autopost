@@ -1,5 +1,4 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
 import {
   ArrowLeft,
   Bookmark,
@@ -882,13 +881,6 @@ export const PredictionMarketPage: React.FC = () => {
             </div>
 
             <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-              <Link
-                to="/admin/"
-                className="inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-800 hover:border-[#146EBE] text-xs font-bold transition-colors"
-              >
-                <ShieldCheck className="w-3.5 h-3.5 text-[#146EBE]" />
-                <span>{isEn ? 'AI Oracle & Admin' : 'AI Oracle & Duyệt kèo'}</span>
-              </Link>
               <button
                 type="button"
                 onClick={() => setCreateOpen(true)}
