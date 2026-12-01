@@ -14,6 +14,58 @@ if (!$pdo) {
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
 if ($method === 'GET') {
+    $isMediaList = isset($_GET['media']) && $_GET['media'] === '1';
+    if ($isMediaList) {
+        vneVerifyAdminAccess();
+        $rootDir = dirname(__DIR__);
+        $scanDirs = [
+            ['dir' => $rootDir . '/uploads/books', 'prefix' => '/uploads/books', 'source' => 'uploads'],
+            ['dir' => $rootDir . '/wp-content/uploads', 'prefix' => '/wp-content/uploads', 'source' => 'wp-content'],
+        ];
+        $items = [];
+        $seenUrls = [];
+        foreach ($scanDirs as $cfg) {
+            if (!is_dir($cfg['dir'])) continue;
+            $it = new RecursiveIteratorIterator(
+                new RecursiveDirectoryIterator($cfg['dir'], FilesystemIterator::SKIP_DOTS)
+            );
+            foreach ($it as $fileInfo) {
+                if (!$fileInfo->isFile()) continue;
+                $ext = strtolower($fileInfo->getExtension());
+                if (!in_array($ext, ['png', 'jpg', 'jpeg', 'webp'], true)) continue;
+                $relPath = str_replace('\\', '/', substr($fileInfo->getPathname(), strlen($cfg['dir'])));
+                $url = $cfg['prefix'] . $relPath;
+                if (isset($seenUrls[$url])) continue;
+                $seenUrls[$url] = true;
+                $items[] = [
+                    'url' => $url,
+                    'name' => $fileInfo->getFilename(),
+                    'size' => $fileInfo->getSize(),
+                    'modified_at' => $fileInfo->getMTime(),
+                    'source' => $cfg['source'],
+                ];
+                if (count($items) >= 400) break 2;
+            }
+        }
+        usort($items, fn($a, $b) => $b['modified_at'] <=> $a['modified_at']);
+
+        // Also include distinct cover_image URLs stored in DB products
+        $dbCovers = $pdo->query("SELECT DISTINCT cover_image, title FROM products WHERE cover_image IS NOT NULL AND cover_image != '' ORDER BY id DESC LIMIT 200");
+        foreach ($dbCovers->fetchAll() as $row) {
+            $u = trim((string)$row['cover_image']);
+            if ($u === '' || isset($seenUrls[$u])) continue;
+            $seenUrls[$u] = true;
+            $items[] = [
+                'url' => $u,
+                'name' => basename(parse_url($u, PHP_URL_PATH) ?: $u),
+                'size' => 0,
+                'modified_at' => 0,
+                'source' => 'database',
+            ];
+        }
+        vneJsonSuccess(array_slice($items, 0, 300));
+    }
+
     $isAdminList = isset($_GET['admin']) && $_GET['admin'] === '1';
     if ($isAdminList) {
         vneVerifyAdminAccess();

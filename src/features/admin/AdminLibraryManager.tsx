@@ -84,6 +84,35 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
   const [uploadingCover, setUploadingCover] = useState(false);
   const [loadingDesc, setLoadingDesc] = useState(false);
 
+  // Media Library Picker state
+  interface MediaItem {
+    url: string;
+    name: string;
+    source?: string;
+  }
+  const [mediaOpen, setMediaOpen] = useState(false);
+  const [mediaLoading, setMediaLoading] = useState(false);
+  const [serverMedia, setServerMedia] = useState<MediaItem[]>([]);
+  const [mediaQuery, setMediaQuery] = useState('');
+
+  const openMediaPicker = async () => {
+    setMediaOpen(true);
+    setMediaQuery('');
+    setMediaLoading(true);
+    try {
+      const headers = await getAdminAuthHeaders();
+      const res = await fetch('/api/products.php?media=1', { headers });
+      const json = await res.json().catch(() => null);
+      if (res.ok && json?.ok && Array.isArray(json.data)) {
+        setServerMedia(json.data);
+      }
+    } catch {
+      // Fallback to catalog covers if PHP media endpoint unavailable
+    } finally {
+      setMediaLoading(false);
+    }
+  };
+
   const fetchDbProducts = useCallback(async () => {
     setLoading(true);
     try {
@@ -158,6 +187,32 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
 
     return [...extras, ...mergedStatic];
   }, [staticProducts, dbRows, dbBySlug]);
+
+  const allMediaItems = useMemo(() => {
+    const map = new Map<string, MediaItem>();
+    for (const m of serverMedia) {
+      if (m.url && !map.has(m.url)) {
+        map.set(m.url, m);
+      }
+    }
+    for (const item of mergedItems) {
+      if (item.cover_image && !map.has(item.cover_image)) {
+        const cleanPath = item.cover_image.split('?')[0];
+        const fname = cleanPath.split('/').pop() || item.slug;
+        map.set(item.cover_image, {
+          url: item.cover_image,
+          name: fname,
+          source: 'catalog',
+        });
+      }
+    }
+    const q = mediaQuery.trim().toLowerCase();
+    const list = Array.from(map.values());
+    if (!q) return list;
+    return list.filter(
+      (m) => m.name.toLowerCase().includes(q) || m.url.toLowerCase().includes(q),
+    );
+  }, [serverMedia, mergedItems, mediaQuery]);
 
   const categories = useMemo(() => {
     const map = new Map<string, string>();
@@ -872,6 +927,17 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                     </div>
 
                     <div className="flex flex-col gap-2">
+                      <button
+                        type="button"
+                        onClick={() => void openMediaPicker()}
+                        className="w-full px-3 py-2 rounded-lg bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                      >
+                        <ImageIcon className="w-3.5 h-3.5" />
+                        <span>
+                          {isEn ? 'Choose from Media Library' : 'Chọn từ Thư viện Media có sẵn'}
+                        </span>
+                      </button>
+
                       <label className="w-full px-3 py-2 rounded-lg bg-[#146EBE]/10 hover:bg-[#146EBE]/20 border border-[#146EBE]/30 text-[#146EBE] text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer">
                         {uploadingCover ? (
                           <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -937,6 +1003,113 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* WordPress-style Media Library Picker Modal */}
+      {mediaOpen && editor && (
+        <div className="fixed inset-0 z-[60] bg-black/75 flex items-center justify-center p-4">
+          <div className="bg-paper-50 dark:bg-ink-900 border border-paper-300 dark:border-ink-700 rounded-2xl max-w-5xl w-full max-h-[88vh] flex flex-col overflow-hidden shadow-2xl">
+            <div className="px-5 py-4 border-b border-paper-200 dark:border-ink-800 flex items-center justify-between bg-white dark:bg-ink-950 gap-3">
+              <div>
+                <h3 className="font-serif text-base font-bold text-ink-950 dark:text-paper-50 flex items-center gap-2">
+                  <ImageIcon className="w-4 h-4 text-[#146EBE]" />
+                  <span>{isEn ? 'Media Library' : 'Thư viện Media có sẵn trên máy chủ'}</span>
+                </h3>
+                <p className="text-[11px] text-ink-500">
+                  {isEn
+                    ? `Select an existing image (${allMediaItems.length} available) without re-uploading.`
+                    : `Chọn ảnh có sẵn (${allMediaItems.length} ảnh) để dùng lại, không cần upload trùng lặp.`}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setMediaOpen(false)}
+                className="p-1.5 rounded-lg hover:bg-paper-200 dark:hover:bg-ink-800 text-ink-500 cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="p-4 border-b border-paper-200 dark:border-ink-800 flex items-center gap-2 bg-paper-50 dark:bg-ink-900">
+              <div className="relative flex-1">
+                <Search className="w-4 h-4 text-ink-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  value={mediaQuery}
+                  onChange={(e) => setMediaQuery(e.target.value)}
+                  placeholder={isEn ? 'Search filename or URL...' : 'Tìm theo tên file hoặc đường dẫn ảnh...'}
+                  className="w-full pl-9 pr-3 py-2 rounded-lg border border-paper-300 dark:border-ink-700 bg-white dark:bg-ink-950 text-xs"
+                />
+              </div>
+              <button
+                type="button"
+                onClick={() => void openMediaPicker()}
+                disabled={mediaLoading}
+                className="px-3 py-2 rounded-lg border border-paper-300 dark:border-ink-700 hover:bg-paper-100 dark:hover:bg-ink-800 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${mediaLoading ? 'animate-spin' : ''}`} />
+                <span>{isEn ? 'Reload' : 'Tải lại'}</span>
+              </button>
+            </div>
+
+            <div className="flex-1 overflow-y-auto p-4">
+              {mediaLoading && allMediaItems.length === 0 ? (
+                <div className="py-16 text-center text-xs text-ink-500 flex flex-col items-center gap-2">
+                  <Loader2 className="w-6 h-6 animate-spin text-[#146EBE]" />
+                  <span>{isEn ? 'Loading media...' : 'Đang quét thư viện ảnh...'}</span>
+                </div>
+              ) : allMediaItems.length === 0 ? (
+                <div className="py-16 text-center text-xs text-ink-500">
+                  {isEn ? 'No matching images found.' : 'Không tìm thấy ảnh nào phù hợp.'}
+                </div>
+              ) : (
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
+                  {allMediaItems.map((m) => {
+                    const selected = !editor.clear_cover && editor.cover_image === m.url;
+                    const src = resolveMediaUrl(m.url) || m.url;
+                    return (
+                      <button
+                        key={m.url}
+                        type="button"
+                        onClick={() => {
+                          setEditor((prev) =>
+                            prev ? { ...prev, cover_image: m.url, clear_cover: false } : prev,
+                          );
+                          setMediaOpen(false);
+                        }}
+                        className={`group text-left rounded-xl border overflow-hidden bg-white dark:bg-ink-950 transition cursor-pointer ${
+                          selected
+                            ? 'border-[#146EBE] ring-2 ring-[#146EBE]'
+                            : 'border-paper-300 dark:border-ink-800 hover:border-[#146EBE]'
+                        }`}
+                      >
+                        <div className="aspect-[3/4] w-full bg-paper-100 dark:bg-ink-900 overflow-hidden relative">
+                          <img
+                            src={src}
+                            alt={m.name}
+                            loading="lazy"
+                            onError={handleCoverImageError}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
+                          />
+                          {m.source && (
+                            <span className="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/70 text-white text-[9px] font-semibold">
+                              {m.source}
+                            </span>
+                          )}
+                        </div>
+                        <div className="p-2">
+                          <div className="text-[11px] font-semibold text-ink-900 dark:text-paper-100 truncate">
+                            {m.name}
+                          </div>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
           </div>
         </div>
       )}
