@@ -1693,6 +1693,672 @@ export const AI_SKILLS_CATALOG: AISkillItem[] = [
     samplePrompt:
       'Using the official Vercel, Google Gemini SDK, and Cloudflare Workers guidelines, scaffold a serverless API proxy with strict TypeScript validation and edge caching.',
   },
+
+  // ============================================================================
+  // 3. BATCH 2: STUDENTS, TEACHERS, LECTURERS & RESEARCHERS (12 CURATED PACKS)
+  // ============================================================================
+  {
+    slug: 'phd-proposal-review',
+    title: 'Stress-Test Đề cương Luận án Tiến sĩ (Chuẩn Q1)',
+    categorySlug: 'nckh-luan-an',
+    categoryName: 'NCKH & Luận án Tiến sĩ (Q1)',
+    costType: 'points',
+    pointsCost: 10,
+    difficulty: 'Nâng cao',
+    shortDesc:
+      'Đóng vai Giáo sư phản biện quốc tế thẩm định đề cương luận án tiến sĩ: Research Gap, Câu hỏi nghiên cứu, Mô hình & Phương pháp luận.',
+    summary:
+      'Gói SKILL.md độc quyền Make-in-VNE chuyên dùng để stress-test đề cương nghiên cứu sinh (Quản trị, Kinh tế, Marketing) trước hội đồng xét duyệt.',
+    tldrAnswer:
+      'Stress-Test Đề cương Luận án Tiến sĩ (phd-proposal-review.zip) là gói SKILL.md do VNEconomics biên soạn theo chuẩn tạp chí Scopus Q1, giúp nghiên cứu sinh và giảng viên kiểm tra độ khớp giữa khoảng trống tri thức, giả thuyết, mô hình khái niệm và tính khả thi dữ liệu trước ngày bảo vệ đề cương.',
+    authorOrg: 'VNEconomics Research Lab',
+    license: 'VNEconomics Academic',
+    primaryTag: 'PhD Proposal',
+    tags: ['PhD Proposal', 'Scopus Q1', 'Research Design', 'Make-in-VNE'],
+    compatibleAgents: ['Antigravity', 'Claude Code', 'Gemini Skills', 'ChatGPT Projects'],
+    formatLabel: 'Gói .ZIP + SKILL.md',
+    languageLabel: 'Song ngữ Anh – Việt',
+    isRecommended: true,
+    isMakeInVNE: true,
+    isAcademicEEAT: true,
+    downloadUrl: '/skill-packs/phd-proposal-review.zip',
+    adviceStudent:
+      'Nghiên cứu sinh nên chạy skill này ít nhất 2 tuần trước buổi bảo vệ đề cương để kịp vá các lỗ hổng về biến điều tiết và phương pháp thu thập mẫu.',
+    benefitNote: 'Mở khóa tải gói phd-proposal-review.zip bằng 10 VNE Points (0đ tiền thật).',
+    useCases: [
+      'Kiểm tra tính nhất quán giữa Research Gap, Research Questions và Conceptual Model.',
+      'Phát hiện nguy cơ bị hội đồng hỏi khó về Endogeneity hoặc Common Method Bias.',
+      'Đề xuất bảng câu hỏi phản biện giả định và hướng trả lời thuyết phục.',
+    ],
+    pros: [
+      'Đóng gói thành file .zip chuẩn SKILL.md, chạy được trên cả Gemini Skills, ChatGPT Projects và Claude.',
+    ],
+    limits: [
+      'Cần cung cấp đầy đủ khung lý thuyết và thiết kế mẫu dự kiến trong đề cương.',
+    ],
+    steps: [
+      'Mở khóa bằng 10 VNE Points và tải gói phd-proposal-review.zip.',
+      'Giải nén lấy file SKILL.md nạp vào Claude Skills, Gemini Skills hoặc ChatGPT Projects.',
+      'Đính kèm file đề cương luận án và chạy lệnh thẩm định.',
+    ],
+    faqs: [
+      {
+        q: 'Skill này khác gì với Q1 Doctoral Dissertation?',
+        a: 'PhD Proposal Review tập trung chuyên sâu vào giai đoạn Đề cương (Research Gap, tính khả thi, thiết kế mô hình & thang đo), còn Q1 Doctoral Dissertation hỗ trợ toàn bộ bản thảo luận án và phản hồi Reviewer tạp chí.',
+      },
+    ],
+    samplePrompt:
+      'Act as a senior doctoral committee chair in Business/Economics. Stress-test the attached PhD research proposal across coherence of Research Gap -> Research Questions -> Conceptual Model -> Methodology, and list the top 5 critical committee questions.',
+  },
+  {
+    slug: 'imbad-academic-research-skills',
+    title: 'Academic Research Pipeline (Research → Write → Review)',
+    categorySlug: 'nckh-luan-an',
+    categoryName: 'NCKH & Luận án Tiến sĩ (Q1)',
+    costType: 'opensource',
+    pointsCost: 10,
+    difficulty: 'Nâng cao',
+    shortDesc:
+      'Kho kỹ năng nghiên cứu đạt ~59.1K Stars trên GitHub: lập kế hoạch Socratic (/ars-plan), giữ giọng văn tác giả và cổng kiểm soát chống bịa nguồn.',
+    summary:
+      'Quy trình khép kín 5 giai đoạn cho nhà nghiên cứu: Tìm hiểu (Research) → Viết (Write) → Phản biện (Review) → Sửa (Revise) → Hoàn thiện (Finalize).',
+    tldrAnswer:
+      'Academic Research Pipeline (Imbad0202/academic-research-skills, ~59.100+ GitHub Stars) là bộ quy trình nghiên cứu khoa học toàn diện cho AI Agent, nổi bật với lệnh đối thoại Socratic (/ars-plan), chuẩn hóa văn phong cá nhân và cơ chế chặn AI tự bịa tài liệu tham khảo.',
+    authorOrg: 'Imbad0202 / Open Academic',
+    sourceRepo: 'Imbad0202/academic-research-skills',
+    sourceUrl: 'https://github.com/Imbad0202/academic-research-skills',
+    githubStars: '59,100+',
+    license: 'Open Source',
+    installCommand: 'npx skills add Imbad0202/academic-research-skills',
+    primaryTag: '59.1K Stars',
+    tags: ['Academic Pipeline', 'Socratic Plan', 'Anti-Hallucination', 'PhD'],
+    compatibleAgents: ['Claude Code', 'Antigravity', 'Cursor', 'Gemini CLI'],
+    formatLabel: 'GitHub Repo (SKILL.md)',
+    languageLabel: 'English (Academic)',
+    isRecommended: true,
+    isMakeInVNE: false,
+    isAcademicEEAT: true,
+    adviceStudent:
+      'Dùng lệnh `/ars-plan` ở đầu mỗi bài báo mới để AI đặt câu hỏi gợi mở giúp bạn làm rõ luận điểm trước khi viết.',
+    benefitNote: 'Mở khóa link GitHub chính thức (~59.1K Stars) và lệnh cài bằng 10 VNE Points.',
+    useCases: [
+      'Lập kế hoạch viết bài báo khoa học qua đối thoại Socratic.',
+      'Kiểm soát tính xác thực của trích dẫn và giữ nguyên giọng văn học thuật của tác giả.',
+    ],
+    pros: [
+      'Cơ chế blocking gate nghiêm ngặt giúp giảm thiểu tình trạng AI bịa số liệu và trích dẫn.',
+    ],
+    limits: [
+      'Quy trình nhiều bước, phù hợp cho bài báo/luận án nghiêm túc hơn là bài tập ngắn.',
+    ],
+    steps: [
+      'Mở khóa bằng 10 VNE Points để xem link GitHub `Imbad0202/academic-research-skills`.',
+      'Cài đặt qua `npx skills add Imbad0202/academic-research-skills` hoặc copy `SKILL.md` vào Gemini/Claude.',
+      'Bắt đầu bằng bước lập kế hoạch nghiên cứu trước khi sinh bản thảo.',
+    ],
+    faqs: [
+      {
+        q: 'Bộ Skill này có dùng được cho sinh viên viết khóa luận tốt nghiệp không?',
+        a: 'Có. Sinh viên có thể dùng riêng phần lập dàn ý Socratic và kiểm tra tính nhất quán lập luận cho chương Tổng quan tài liệu.',
+      },
+    ],
+    samplePrompt:
+      'Use the Socratic research planning workflow to question my assumptions, clarify the core research gap, and outline a structured manuscript plan with strict citation verification gates.',
+  },
+  {
+    slug: 'k-dense-scientific-writer',
+    title: 'Scientific Writer & LaTeX Citation Pipeline (K-Dense AI)',
+    categorySlug: 'nckh-luan-an',
+    categoryName: 'NCKH & Luận án Tiến sĩ (Q1)',
+    costType: 'opensource',
+    pointsCost: 10,
+    difficulty: 'Nâng cao',
+    shortDesc:
+      'Trình viết bài báo khoa học (~2.6K Stars, MIT) từ K-Dense AI kết hợp tra cứu tài liệu thực tế, xác minh trích dẫn và xuất LaTeX.',
+    summary:
+      'Công cụ viết học thuật chuyên sâu giúp giảng viên và nghiên cứu sinh soạn thảo bản thảo bài báo, báo cáo tổng hợp có trích dẫn kiểm chứng.',
+    tldrAnswer:
+      'Scientific Writer (K-Dense-AI/claude-scientific-writer, ~2.600+ GitHub Stars, MIT) là trợ lý viết bài báo khoa học kết nối tra cứu tài liệu thời gian thực, quản lý trích dẫn xác thực và xuất bản thảo LaTeX hoàn chỉnh.',
+    authorOrg: 'K-Dense AI',
+    sourceRepo: 'K-Dense-AI/claude-scientific-writer',
+    sourceUrl: 'https://github.com/K-Dense-AI/claude-scientific-writer',
+    githubStars: '2,600+',
+    license: 'MIT',
+    installCommand: 'npx skills add K-Dense-AI/claude-scientific-writer',
+    primaryTag: '2.6K Stars • LaTeX',
+    tags: ['Scientific Writer', 'LaTeX', 'Citations', 'MIT'],
+    compatibleAgents: ['Claude Code', 'Antigravity', 'Cursor', 'Gemini CLI'],
+    formatLabel: 'GitHub Repo (MIT)',
+    languageLabel: 'English (Academic)',
+    isRecommended: false,
+    isMakeInVNE: false,
+    isAcademicEEAT: true,
+    adviceStudent:
+      'Rất hữu ích khi cần tổng hợp nhanh nhiều bài báo gốc thành phần Literature Review có cấu trúc rõ ràng.',
+    benefitNote: 'Mở khóa link GitHub chính thức (MIT) bằng 10 VNE Points.',
+    useCases: [
+      'Soạn thảo bản thảo bài báo khoa học theo chuẩn IMRAD trên LaTeX.',
+      'Quản lý và kiểm tra tính xác thực của danh mục tài liệu tham khảo.',
+    ],
+    pros: [
+      'Cùng tác giả với bộ Scientific Agent Skills 58.9K Stars, độ ổn định cao.',
+    ],
+    limits: [
+      'Cần kết nối mạng hoặc cung cấp thư mục PDF bài báo để tra cứu trích dẫn.',
+    ],
+    steps: [
+      'Mở khóa bằng 10 VNE Points để lấy link GitHub `K-Dense-AI/claude-scientific-writer`.',
+      'Cài đặt plugin hoặc nạp hướng dẫn viết vào dự án nghiên cứu.',
+      'Cung cấp dàn ý và dữ liệu để xuất bản thảo khoa học.',
+    ],
+    faqs: [
+      {
+        q: 'Scientific Writer khác gì với kho 177 Scientific Agent Skills?',
+        a: 'Kho 177 skills thiên về phân tích dữ liệu và công cụ từng ngành, còn Scientific Writer tập trung chuyên sâu vào quy trình viết, trích dẫn và biên tập bản thảo khoa học.',
+      },
+    ],
+    samplePrompt:
+      'Draft the Literature Review and Methodology sections in clean LaTeX based on the provided research notes, ensuring every claim is backed by verified citations.',
+  },
+  {
+    slug: 'claude-prism-latex-workspace',
+    title: 'Claude Prism: Offline LaTeX + Python Scientific Workspace',
+    categorySlug: 'nckh-luan-an',
+    categoryName: 'NCKH & Luận án Tiến sĩ (Q1)',
+    costType: 'opensource',
+    pointsCost: 10,
+    difficulty: 'Nâng cao',
+    shortDesc:
+      'Không gian viết khoa học chạy offline (~1.8K Stars, MIT) kết hợp LaTeX + Python + 100+ kỹ năng nghiên cứu cho giảng viên & NCS.',
+    summary:
+      'Giải pháp viết bài báo, tính toán định lượng bằng Python và biên dịch LaTeX hoàn toàn trên máy cá nhân, bảo mật dữ liệu nghiên cứu.',
+    tldrAnswer:
+      'Claude Prism (delibae/claude-prism, ~1.860+ GitHub Stars, giấy phép MIT) là môi trường viết khoa học offline-first kết hợp LaTeX, Python và hơn 100 kỹ năng nghiên cứu chạy trực tiếp trên máy cá nhân, đảm bảo an toàn dữ liệu chưa công bố.',
+    authorOrg: 'delibae (Open Source)',
+    sourceRepo: 'delibae/claude-prism',
+    sourceUrl: 'https://github.com/delibae/claude-prism',
+    githubStars: '1,860+',
+    license: 'MIT',
+    installCommand: 'git clone https://github.com/delibae/claude-prism.git',
+    primaryTag: 'LaTeX + Python',
+    tags: ['LaTeX', 'Python', 'Offline Research', 'MIT'],
+    compatibleAgents: ['Claude Code', 'Antigravity', 'Cursor'],
+    formatLabel: 'GitHub Repo (MIT)',
+    languageLabel: 'English (Academic)',
+    isRecommended: false,
+    isMakeInVNE: false,
+    isAcademicEEAT: true,
+    adviceStudent:
+      'Phù hợp cho nghiên cứu sinh làm việc với dữ liệu khảo sát nội bộ hoặc dữ liệu tài chính nhạy cảm cần xử lý local.',
+    benefitNote: 'Mở khóa link GitHub nguồn gốc bằng 10 VNE Points.',
+    useCases: [
+      'Chạy script Python phân tích thống kê và tự động nhúng bảng kết quả vào LaTeX.',
+      'Quản lý bản thảo luận án hoặc bài báo dài nhiều chương trên máy cá nhân.',
+    ],
+    pros: [
+      'Bảo mật cao nhờ ưu tiên xử lý dữ liệu tại máy local (offline-first).',
+    ],
+    limits: [
+      'Cần cài đặt sẵn môi trường Python và LaTeX (TeX Live / MiKTeX) trên máy.',
+    ],
+    steps: [
+      'Mở khóa bằng 10 VNE Points để xem link GitHub `delibae/claude-prism`.',
+      'Clone repo về máy và cài đặt theo hướng dẫn README.',
+      'Mở workspace nghiên cứu bằng Claude Code hoặc Antigravity.',
+    ],
+    faqs: [
+      {
+        q: 'Người không rành LaTeX có dùng được không?',
+        a: 'Bạn vẫn có thể đọc phần cấu trúc 100+ scientific skills bên trong repo để nạp vào Gemini/ChatGPT, nhưng chạy full workspace sẽ tối ưu nhất nếu biết cơ bản về LaTeX.',
+      },
+    ],
+    samplePrompt:
+      'Set up a local LaTeX + Python scientific writing workspace, run descriptive statistics on the CSV data, and export a publication-ready LaTeX table using booktabs.',
+  },
+  {
+    slug: 'paper-skill-sci-ieee-nature',
+    title: 'SCI / IEEE / Nature Manuscript Writing & Rebuttal Pack',
+    categorySlug: 'nckh-luan-an',
+    categoryName: 'NCKH & Luận án Tiến sĩ (Q1)',
+    costType: 'opensource',
+    pointsCost: 10,
+    difficulty: 'Nâng cao',
+    shortDesc:
+      'Bộ kỹ năng viết, biên tập, dịch thuật và trả lời phản biện (Rebuttal) chuẩn tạp chí quốc tế SCI, IEEE và Nature-family.',
+    summary:
+      'Kết hợp kho `cLin-c/paper-skill` (MIT) và `SyntaxSmith/nature-writing-skill` (đúc kết từ 44 bài báo Nature Open Access).',
+    tldrAnswer:
+      'SCI / IEEE / Nature Manuscript Pack kết hợp cLin-c/paper-skill (MIT) và SyntaxSmith/nature-writing-skill để hướng dẫn AI Agent viết Abstract, chuỗi lập luận Introduction, trình bày bằng chứng kết quả và soạn thư phản hồi phản biện chuẩn tạp chí hàng đầu.',
+    authorOrg: 'cLin-c & SyntaxSmith',
+    sourceRepo: 'cLin-c/paper-skill',
+    sourceUrl: 'https://github.com/cLin-c/paper-skill',
+    githubStars: '350+ (Combined)',
+    license: 'MIT',
+    installCommand: 'npx skills add cLin-c/paper-skill',
+    primaryTag: 'SCI / IEEE / Nature',
+    tags: ['SCI', 'IEEE', 'Nature', 'Rebuttal', 'MIT'],
+    compatibleAgents: ['Claude Code', 'Antigravity', 'Codex', 'Gemini Skills', 'ChatGPT'],
+    formatLabel: 'GitHub Repos (MIT)',
+    languageLabel: 'English (Q1/SCI)',
+    isRecommended: true,
+    isMakeInVNE: false,
+    isAcademicEEAT: true,
+    adviceStudent:
+      'Rất hữu ích khi cần nâng cấp giọng văn bài báo từ tiếng Việt/tiếng Anh trung bình lên văn phong sắc gọn của tạp chí SCI/SSCI.',
+    benefitNote: 'Mở khóa link GitHub chính thức bằng 10 VNE Points.',
+    useCases: [
+      'Xây dựng chuỗi lập luận khoảng trống (gap-chain) cho phần Introduction.',
+      'Biên tập và rút gọn Abstract đúng giới hạn từ của IEEE/Nature.',
+      'Soạn thư trả lời từng điểm góp ý của Reviewer (Point-by-point Response).',
+    ],
+    pros: [
+      'Đúc kết trực tiếp từ cấu trúc của hàng chục bài báo Nature và IEEE thực tế.',
+    ],
+    limits: [
+      'Một số ví dụ minh họa thuộc nhóm ngành Kỹ thuật/AI; cần giữ đúng thuật ngữ ngành Kinh tế/Quản trị khi áp dụng.',
+    ],
+    steps: [
+      'Mở khóa bằng 10 VNE Points để xem link GitHub `cLin-c/paper-skill` và `SyntaxSmith/nature-writing-skill`.',
+      'Cài qua CLI hoặc copy file `SKILL.md` vào Gemini Skills / ChatGPT Projects.',
+      'Gửi từng mục bản thảo để AI đánh giá và biên tập lại.',
+    ],
+    faqs: [
+      {
+        q: 'Bộ Skill này có hỗ trợ viết thư phản hồi Reviewer (Rebuttal) không?',
+        a: 'Có. Bao gồm mẫu phản hồi lịch sự, dẫn chứng trực tiếp từng thay đổi theo số dòng và trang trong bản thảo sửa đổi.',
+      },
+    ],
+    samplePrompt:
+      'Audit my manuscript Introduction and Abstract against top-tier SCI/Nature standards: tighten the gap-chain logic, eliminate redundant phrasing, and draft a point-by-point response to Reviewer #2 comments.',
+  },
+  {
+    slug: 'ngtiendong-research-agent-skill',
+    title: 'Master & PhD Research Mentor (Novelty Gate & Review)',
+    categorySlug: 'nckh-luan-an',
+    categoryName: 'NCKH & Luận án Tiến sĩ (Q1)',
+    costType: 'opensource',
+    pointsCost: 10,
+    difficulty: 'Trung bình',
+    shortDesc:
+      'Skill do tác giả Việt phát triển (MIT) dành cho học viên Cao học & NCS: kiểm soát tính mới (Novelty Gate), toán học và mô phỏng phản biện.',
+    summary:
+      'Thiết kế quy trình nghiên cứu có con người kiểm soát (Human-guided), giúp học viên thạc sĩ và nghiên cứu sinh tránh bẫy nghiên cứu trùng lặp.',
+    tldrAnswer:
+      'Master & PhD Research Mentor (ngtiendong/Academic-Research-Agent-Skill, giấy phép MIT) trang bị các cổng kiểm định nghiêm ngặt về tổng quan tài liệu, tính mới (Novelty Gate), lập kế hoạch rủi ro thực nghiệm và mô phỏng hội đồng phản biện cho học viên sau đại học.',
+    authorOrg: 'Nguyen Tien Dong (MIT)',
+    sourceRepo: 'ngtiendong/Academic-Research-Agent-Skill',
+    sourceUrl: 'https://github.com/ngtiendong/Academic-Research-Agent-Skill',
+    githubStars: '80+',
+    license: 'MIT',
+    installCommand: 'npx skills add ngtiendong/Academic-Research-Agent-Skill',
+    primaryTag: 'Master & PhD',
+    tags: ['Master Thesis', 'PhD', 'Novelty Gate', 'MIT'],
+    compatibleAgents: ['Claude Code', 'Antigravity', 'Cursor', 'Gemini CLI'],
+    formatLabel: 'GitHub Repo (MIT)',
+    languageLabel: 'English (Academic)',
+    isRecommended: false,
+    isMakeInVNE: false,
+    isAcademicEEAT: true,
+    adviceStudent:
+      'Học viên cao học nên dùng bước Novelty Gate trước khi chốt đề cương để đảm bảo đề tài đủ độ mới bảo vệ hội đồng.',
+    benefitNote: 'Mở khóa link GitHub chính thức (MIT) bằng 10 VNE Points.',
+    useCases: [
+      'Thẩm định tính mới của ý tưởng nghiên cứu qua Novelty Gate.',
+      'Lập kế hoạch rủi ro thực nghiệm và kiểm chứng mọi nhận định bằng nguồn gốc.',
+    ],
+    pros: [
+      'Cấu trúc rõ ràng, đặt con người làm trung tâm ra quyết định thay vì phó mặc cho AI.',
+    ],
+    limits: [
+      'Ví dụ gốc thiên về Khoa học máy tính, Toán và Kỹ thuật.',
+    ],
+    steps: [
+      'Mở khóa bằng 10 VNE Points để xem link GitHub `ngtiendong/Academic-Research-Agent-Skill`.',
+      'Cài đặt qua `npx skills add` hoặc copy `SKILL.md` vào AI Agent web.',
+      'Chạy từng cổng kiểm định từ Literature Grounding đến Reviewer Simulation.',
+    ],
+    faqs: [
+      {
+        q: 'Cổng Novelty Gate hoạt động như thế nào?',
+        a: 'AI sẽ đối chiếu ý tưởng của bạn với các nghiên cứu gần nhất, chỉ ra điểm trùng lặp và yêu cầu bạn chứng minh rõ đóng góp khác biệt trước khi cho phép viết tiếp.',
+      },
+    ],
+    samplePrompt:
+      'Run a Novelty Gate evaluation on my Master/PhD research idea: identify closest prior studies, challenge weak differentiation claims, and outline an experiment risk plan.',
+  },
+  {
+    slug: 'kalaris-research-co-scientist',
+    title: 'Research Co-Scientist (280+ Skills Tổng hợp & Nghiên cứu)',
+    categorySlug: 'nckh-luan-an',
+    categoryName: 'NCKH & Luận án Tiến sĩ (Q1)',
+    costType: 'opensource',
+    pointsCost: 10,
+    difficulty: 'Trung bình',
+    shortDesc:
+      'Kho 280+ Agent Skills mã nguồn mở giúp sinh viên NCKH & giảng viên tổng hợp tài liệu, đặt giả thuyết, phân tích dữ liệu và phản biện.',
+    summary:
+      'Kết hợp kho `KalarisLabs/research-agent-skills` (280+ skills) và `WenyuChiou/ai-research-skills` (~710 Stars, MIT) cho quy trình nghiên cứu đa nền tảng.',
+    tldrAnswer:
+      'Research Co-Scientist (KalarisLabs/research-agent-skills & WenyuChiou/ai-research-skills) cung cấp hơn 280 kỹ năng nghiên cứu chuẩn SKILL.md bao phủ từ tổng quan tài liệu, hình thành giả thuyết, thiết kế thực nghiệm, kiểm chứng trích dẫn đến viết bài báo.',
+    authorOrg: 'KalarisLabs & WenyuChiou',
+    sourceRepo: 'KalarisLabs/research-agent-skills',
+    sourceUrl: 'https://github.com/KalarisLabs/research-agent-skills',
+    githubStars: '710+ (WenyuChiou)',
+    license: 'MIT / Open Source',
+    installCommand: 'npx skills add KalarisLabs/research-agent-skills',
+    primaryTag: '280+ Research Skills',
+    tags: ['Co-Scientist', 'Hypothesis', 'Data Analysis', 'Peer Review'],
+    compatibleAgents: ['Claude Code', 'Codex', 'Cursor', 'Gemini CLI', 'Antigravity'],
+    formatLabel: 'GitHub Repos (SKILL.md)',
+    languageLabel: 'English (Academic)',
+    isRecommended: false,
+    isMakeInVNE: false,
+    isAcademicEEAT: true,
+    adviceStudent:
+      'Sinh viên làm NCKH sinh viên hoặc đề tài cấp trường có thể chọn 3–4 skill về Hypothesis & Data Analysis để thực hành.',
+    benefitNote: 'Mở khóa link GitHub chính thức và lệnh cài CLI bằng 10 VNE Points.',
+    useCases: [
+      'Hình thành giả thuyết nghiên cứu có cơ sở lý thuyết.',
+      'Quản lý bộ nhớ dự án nghiên cứu dài ngày và kiểm chứng trích dẫn.',
+    ],
+    pros: [
+      'Độ phủ rất rộng, tương thích mọi AI Agent hỗ trợ chuẩn SKILL.md.',
+    ],
+    limits: [
+      'Kho lớn (280+ skills) nên cần lọc đúng kỹ năng theo giai đoạn nghiên cứu.',
+    ],
+    steps: [
+      'Mở khóa bằng 10 VNE Points để xem link GitHub và lệnh cài.',
+      'Chạy `npx skills add KalarisLabs/research-agent-skills` hoặc chọn module cần dùng.',
+      'Áp dụng vào từng giai đoạn từ đặt giả thuyết đến phân tích dữ liệu.',
+    ],
+    faqs: [
+      {
+        q: 'Skill này có hỗ trợ ghi nhớ bối cảnh dự án dài ngày không?',
+        a: 'Có. Kết hợp cùng cấu trúc project memory giúp AI không quên các giả thuyết và biến số đã chốt ở các phiên làm việc trước.',
+      },
+    ],
+    samplePrompt:
+      'Act as a research co-scientist: review my research question, formulate 3 testable hypotheses with clear operationalized variables, and design a validation matrix.',
+  },
+  {
+    slug: 'obsidian-academic-second-brain',
+    title: 'Obsidian Official Skills (Second Brain & Study Vault)',
+    categorySlug: 'khoa-luan-giang-day',
+    categoryName: 'Khóa luận & Giảng dạy ĐH',
+    costType: 'opensource',
+    pointsCost: 10,
+    difficulty: 'Cơ bản',
+    shortDesc:
+      'Skill chính chủ từ Obsidian (~55.3K Stars, MIT) giúp sinh viên, giảng viên & nhà nghiên cứu xây dựng kho tri thức, giáo án và ghi chú liên kết.',
+    summary:
+      'Dạy AI Agent thao tác chuẩn mực với Markdown, Obsidian Bases và JSON Canvas để biến tài liệu học tập rời rạc thành "Bộ não thứ hai".',
+    tldrAnswer:
+      'Obsidian Official Skills (obsidianmd/obsidian-skills, ~55.300+ GitHub Stars, giấy phép MIT) là bộ kỹ năng chính chủ từ đội ngũ Obsidian, giúp AI Agent tạo ghi chú học tập Markdown có liên kết hai chiều, bảng cơ sở dữ liệu (Bases) và sơ đồ tư duy JSON Canvas.',
+    authorOrg: 'Obsidian Official',
+    sourceRepo: 'obsidianmd/obsidian-skills',
+    sourceUrl: 'https://github.com/obsidianmd/obsidian-skills',
+    githubStars: '55,300+',
+    license: 'MIT',
+    installCommand: 'npx skills add obsidianmd/obsidian-skills',
+    primaryTag: '55.3K Stars • Official',
+    tags: ['Obsidian', 'Second Brain', 'Study Notes', 'MIT'],
+    compatibleAgents: ['Claude Code', 'Antigravity', 'Cursor', 'Gemini Skills'],
+    formatLabel: 'GitHub Repo (MIT)',
+    languageLabel: 'English / Multilingual',
+    isRecommended: true,
+    isMakeInVNE: false,
+    isAcademicEEAT: true,
+    adviceStudent:
+      'Sinh viên nên dùng Obsidian kết hợp Skill này để gom toàn bộ slide bài giảng, công thức và tóm tắt sách vào một kho tri thức ôn thi cực nhanh.',
+    benefitNote: 'Mở khóa link GitHub chính chủ Obsidian (~55.3K Stars) bằng 10 VNE Points.',
+    useCases: [
+      'Chuyển slide bài giảng và PDF môn học thành ghi chú ôn tập có backlinks.',
+      'Xây dựng cơ sở dữ liệu tài liệu tham khảo bằng Obsidian Bases cho luận văn.',
+      'Vẽ sơ đồ tư duy môn học và khung lý thuyết bằng JSON Canvas.',
+    ],
+    pros: [
+      'Chính chủ Obsidian phát hành theo giấy phép MIT, dữ liệu Markdown thuần mở vĩnh viễn.',
+    ],
+    limits: [
+      'Cần cài phần mềm Obsidian (miễn phí) trên máy tính hoặc điện thoại để xem trực quan.',
+    ],
+    steps: [
+      'Mở khóa bằng 10 VNE Points để lấy link GitHub `obsidianmd/obsidian-skills`.',
+      'Cài đặt qua `npx skills add obsidianmd/obsidian-skills` vào thư mục Obsidian Vault của bạn.',
+      'Yêu cầu AI tóm tắt bài giảng hoặc tạo sơ đồ Canvas ngay trong Vault.',
+    ],
+    faqs: [
+      {
+        q: 'Sinh viên không biết lập trình có dùng Obsidian Skills được không?',
+        a: 'Hoàn toàn được. Bạn chỉ cần copy file SKILL.md từ GitHub vào Gemini Skills hoặc Claude Projects để AI xuất ra ghi chú Markdown và file `.canvas` chuẩn cho Obsidian.',
+      },
+    ],
+    samplePrompt:
+      'Convert these lecture notes into structured Obsidian Markdown notes with YAML frontmatter, wikilinks connecting core concepts, and a JSON Canvas mind-map summarizing the chapter.',
+  },
+  {
+    slug: 'deep-paper-note-obsidian',
+    title: 'DeepPaperNote: Đọc sâu Bài báo & Liên kết Vault Nghiên cứu',
+    categorySlug: 'khoa-luan-giang-day',
+    categoryName: 'Khóa luận & Giảng dạy ĐH',
+    costType: 'opensource',
+    pointsCost: 10,
+    difficulty: 'Trung bình',
+    shortDesc:
+      'Biến bài báo khoa học phức tạp thành ghi chú đọc sâu (~1.46K Stars, MIT), tự liên kết với các bài báo đã đọc và đề tài nghiên cứu của bạn.',
+    summary:
+      'Giúp sinh viên làm khóa luận, học viên cao học và giảng viên đọc hiểu sâu paper theo đúng tư duy chuyên ngành thay vì tóm tắt hời hợt.',
+    tldrAnswer:
+      'DeepPaperNote (917Dhj/DeepPaperNote, ~1.460+ GitHub Stars, giấy phép MIT) giúp AI Agent đọc sâu từng bài báo khoa học, bóc tách phương pháp và đóng góp cốt lõi, đồng thời liên kết trực tiếp với các bài báo sẵn có trong kho ghi chú nghiên cứu của bạn.',
+    authorOrg: '917Dhj (Open Source)',
+    sourceRepo: '917Dhj/DeepPaperNote',
+    sourceUrl: 'https://github.com/917Dhj/DeepPaperNote',
+    githubStars: '1,460+',
+    license: 'MIT',
+    installCommand: 'npx skills add 917Dhj/DeepPaperNote',
+    primaryTag: '1.46K Stars',
+    tags: ['Paper Reading', 'Obsidian', 'Literature Note', 'MIT'],
+    compatibleAgents: ['Claude Code', 'Codex', 'Cursor', 'Antigravity', 'Gemini Skills'],
+    formatLabel: 'GitHub Repo (MIT)',
+    languageLabel: 'English / Multilingual',
+    isRecommended: true,
+    isMakeInVNE: false,
+    isAcademicEEAT: true,
+    adviceStudent:
+      'Dùng khi đọc 15–30 bài báo nền tảng cho Chương 2 khóa luận/luận văn để không bị quên nội dung sau vài tuần.',
+    benefitNote: 'Mở khóa link GitHub chính thức (MIT) bằng 10 VNE Points.',
+    useCases: [
+      'Tạo phiếu đọc bài báo (Reading Note) chuẩn học thuật: Câu hỏi, Dữ liệu, Phương pháp, Hạn chế.',
+      'So sánh và nối link chéo giữa các bài báo cùng chủ đề trong Obsidian.',
+    ],
+    pros: [
+      'Ghi chú có chiều sâu chuyên ngành và gắn trực tiếp vào câu hỏi nghiên cứu của người đọc.',
+    ],
+    limits: [
+      'Phát huy sức mạnh tối đa khi lưu ghi chú chung một thư mục/Vault.',
+    ],
+    steps: [
+      'Mở khóa bằng 10 VNE Points để xem link GitHub `917Dhj/DeepPaperNote`.',
+      'Cài đặt via `npx skills add 917Dhj/DeepPaperNote` hoặc nạp `SKILL.md` vào Claude/Gemini.',
+      'Đính kèm file PDF bài báo kèm 2 dòng mô tả đề tài của bạn để tạo ghi chú.',
+    ],
+    faqs: [
+      {
+        q: 'Skill này khác gì với việc nhờ AI tóm tắt PDF thông thường?',
+        a: 'Tóm tắt thông thường chỉ gạch đầu dòng chung chung; DeepPaperNote đọc bài báo theo góc nhìn chuyên ngành của bạn và tạo liên kết chéo với các bài báo khác bạn đã đọc.',
+      },
+    ],
+    samplePrompt:
+      'Read the attached paper deeply for my research on [MY TOPIC]. Extract core research gap, identification strategy, key findings, limitations, and link how it connects to prior literature.',
+  },
+  {
+    slug: 'full-stack-teaching-skills',
+    title: 'Giáo viên & Giảng viên ĐH: Thiết kế Đề cương, Rubric & Đề thi',
+    categorySlug: 'khoa-luan-giang-day',
+    categoryName: 'Khóa luận & Giảng dạy ĐH',
+    costType: 'opensource',
+    pointsCost: 10,
+    difficulty: 'Cơ bản',
+    shortDesc:
+      'Bộ 3 Skill thiết kế dạy học chuẩn sư phạm (Apache-2.0): course-designer (đề cương theo thang Bloom), learning-assessor (đề thi/rubric) & giáo án.',
+    summary:
+      'Xây dựng chuyên biệt cho giáo viên phổ thông và giảng viên đại học áp dụng phương pháp Thiết kế ngược (Backward Design) và Học tập chủ động.',
+    tldrAnswer:
+      'Teaching Skills (full-stack-skills/teaching-skills, giấy phép Apache-2.0) là bộ 3 kỹ năng sư phạm dành cho giáo viên và giảng viên đại học: thiết kế đề cương môn học chuẩn đầu ra Bloom (course-designer), xây dựng ma trận đề thi & rubric chấm điểm (learning-assessor) và soạn giáo án/case study.',
+    authorOrg: 'Full-Stack Teaching Skills',
+    sourceRepo: 'full-stack-skills/teaching-skills',
+    sourceUrl: 'https://github.com/full-stack-skills/teaching-skills',
+    githubStars: 'Apache-2.0 Verified',
+    license: 'Apache-2.0',
+    installCommand: 'npx skills add full-stack-skills/teaching-skills',
+    primaryTag: 'Giảng viên & Giáo viên',
+    tags: ['Syllabus', 'Bloom Taxonomy', 'Rubric', 'Lesson Plan'],
+    compatibleAgents: ['Claude Code', 'Antigravity', 'Gemini Skills', 'ChatGPT Projects'],
+    formatLabel: 'GitHub Repo (Apache-2.0)',
+    languageLabel: 'English / Bilingual',
+    isRecommended: true,
+    isMakeInVNE: false,
+    isAcademicEEAT: true,
+    adviceStudent:
+      'Giảng viên có thể copy từng file `SKILL.md` (`course-designer`, `learning-assessor`, `teaching-resource-generator`) vào Gemini Skills để dùng soạn bài hằng tuần.',
+    benefitNote: 'Mở khóa link GitHub chính thức (Apache-2.0) bằng 10 VNE Points.',
+    useCases: [
+      'Thiết kế đề cương chi tiết học phần (Syllabus) gắn chuẩn đầu ra CLO theo thang Bloom.',
+      'Lập ma trận đề thi trắc nghiệm/tự luận và bảng tiêu chí chấm điểm (Rubric) công bằng.',
+      'Soạn kịch bản thảo luận nhóm, bài tập tình huống (Case Study) và ghi chú bài giảng.',
+    ],
+    pros: [
+      'Chuẩn phương pháp sư phạm Backward Design (Mục tiêu -> Đánh giá -> Hoạt động dạy học).',
+    ],
+    limits: [
+      'Giảng viên cần bổ sung quy chế tín chỉ và mẫu biểu riêng của trường mình khi xuất bản cuối.',
+    ],
+    steps: [
+      'Mở khóa bằng 10 VNE Points để xem link GitHub `full-stack-skills/teaching-skills`.',
+      'Mở 3 thư mục `course-designer`, `learning-assessor`, `teaching-resource-generator`.',
+      'Nạp vào Gemini Skills, ChatGPT Projects hoặc Claude để thiết kế môn học mới.',
+    ],
+    faqs: [
+      {
+        q: 'Giáo viên THPT hoặc THCS có dùng bộ Skill này được không?',
+        a: 'Được. Nguyên lý thang đo nhận thức Bloom, thiết kế rubric chấm điểm và ma trận đề kiểm tra áp dụng tốt cho cả giáo dục phổ thông lẫn đại học.',
+      },
+    ],
+    samplePrompt:
+      'Using backward design and Bloom’s Taxonomy, design a 15-week university syllabus for [COURSE NAME], complete with 4 measurable CLOs, assessment blueprint, and a 4-level grading rubric for the final project.',
+  },
+  {
+    slug: 'harness-zotero-office-academic',
+    title: 'Zotero + Office + 27 Academic Skills Hub',
+    categorySlug: 'khoa-luan-giang-day',
+    categoryName: 'Khóa luận & Giảng dạy ĐH',
+    costType: 'opensource',
+    pointsCost: 10,
+    difficulty: 'Trung bình',
+    shortDesc:
+      'Trung tâm điều phối AI Agent (~3.29K Stars, MIT) kết nối Zotero, MS Office/WPS, chuyển sơ đồ SVG sang PowerPoint và 27 kỹ năng học thuật.',
+    summary:
+      'Giải quyết bài toán thực tế của giảng viên và nghiên cứu sinh: kết nối phần mềm quản lý tài liệu Zotero với Word/PowerPoint tự động.',
+    tldrAnswer:
+      'Harness Anything (yb2460/harness-anything, ~3.290+ GitHub Stars, giấy phép MIT) tích hợp Zotero, MS Office/WPS, công cụ chuyển đổi sơ đồ SVG sang PowerPoint (.pptx) và 27 kỹ năng học thuật giúp giảng viên và sinh viên tự động hóa toàn bộ quy trình tài liệu.',
+    authorOrg: 'yb2460 (Open Source)',
+    sourceRepo: 'yb2460/harness-anything',
+    sourceUrl: 'https://github.com/yb2460/harness-anything',
+    githubStars: '3,290+',
+    license: 'MIT',
+    installCommand: 'git clone https://github.com/yb2460/harness-anything.git',
+    primaryTag: '3.29K Stars • Zotero',
+    tags: ['Zotero', 'PowerPoint', 'MS Office', '27 Academic Skills'],
+    compatibleAgents: ['Claude Code', 'Antigravity', 'Cursor'],
+    formatLabel: 'GitHub Repo (MIT)',
+    languageLabel: 'English / Multilingual',
+    isRecommended: false,
+    isMakeInVNE: false,
+    isAcademicEEAT: true,
+    adviceStudent:
+      'Tính năng chuyển SVG sang PowerPoint (`.pptx`) cực kỳ hữu ích khi bạn muốn biến sơ đồ mô hình nghiên cứu thành hình vector chỉnh sửa được trên slide.',
+    benefitNote: 'Mở khóa link GitHub chính thức (~3.29K Stars) bằng 10 VNE Points.',
+    useCases: [
+      'Kết nối AI Agent tra cứu và trích xuất tài liệu từ thư viện Zotero.',
+      'Chuyển đổi sơ đồ kiến trúc/mô hình dạng SVG thành slide PowerPoint chỉnh sửa được.',
+      'Tự động hóa thao tác trên Word, Excel, PowerPoint với 27 academic skills.',
+    ],
+    pros: [
+      'Hỗ trợ cả bộ công cụ văn phòng phổ thông lẫn phần mềm nghiên cứu Zotero.',
+    ],
+    limits: [
+      'Một số lệnh CLI cần cài đặt phần mềm Zotero/Office trên máy tính cá nhân.',
+    ],
+    steps: [
+      'Mở khóa bằng 10 VNE Points để xem link GitHub `yb2460/harness-anything`.',
+      'Clone repo hoặc trích xuất các thư mục trong 27 academic skills.',
+      'Kết nối Zotero hoặc chạy chuyển đổi SVG-to-PPTX cho bài giảng/bảo vệ.',
+    ],
+    faqs: [
+      {
+        q: 'Skill này có giúp sửa chữ trong sơ đồ khi xuất sang PowerPoint không?',
+        a: 'Có. Nhờ chuyển đổi SVG sang đối tượng vector gốc của PowerPoint, giảng viên và sinh viên có thể click sửa trực tiếp chữ và màu sắc trên slide.',
+      },
+    ],
+    samplePrompt:
+      'Query my Zotero references for [TOPIC], export clean BibTeX entries, and convert this SVG conceptual framework diagram into an editable PowerPoint (.pptx) slide.',
+  },
+  {
+    slug: 'letitbk-academic-starter-kit',
+    title: 'Academic AI Starter Kit cho Giảng viên & Nghiên cứu sinh',
+    categorySlug: 'khoa-luan-giang-day',
+    categoryName: 'Khóa luận & Giảng dạy ĐH',
+    costType: 'opensource',
+    pointsCost: 10,
+    difficulty: 'Cơ bản',
+    shortDesc:
+      'Bộ khởi đầu chuẩn mực cho nhà nghiên cứu mới dùng AI Agent (~220+ Stars, MIT): thiết lập an toàn, rà soát chéo đa mô hình & quản lý nhiều đề tài.',
+    summary:
+      'Hướng dẫn từng bước cho giảng viên và nghiên cứu sinh thiết lập môi trường AI Agent an toàn, không mất dữ liệu và kiểm chứng chéo kết quả.',
+    tldrAnswer:
+      'Academic AI Starter Kit (letitbk/claude-academic-setup, ~220+ GitHub Stars, giấy phép MIT) cung cấp bộ kỹ năng nền tảng, cấu hình bảo vệ tệp nghiên cứu an toàn và quy trình đối chiếu chéo đa mô hình (Claude + Codex/Gemini) dành cho giảng viên và nghiên cứu sinh.',
+    authorOrg: 'letitbk (Open Source)',
+    sourceRepo: 'letitbk/claude-academic-setup',
+    sourceUrl: 'https://github.com/letitbk/claude-academic-setup',
+    githubStars: '220+',
+    license: 'MIT',
+    installCommand: 'git clone https://github.com/letitbk/claude-academic-setup.git',
+    primaryTag: 'Starter Kit',
+    tags: ['Academic Setup', 'Cross-Model Review', 'Safe Settings', 'MIT'],
+    compatibleAgents: ['Claude Code', 'Codex', 'Antigravity'],
+    formatLabel: 'GitHub Repo (MIT)',
+    languageLabel: 'English (Academic)',
+    isRecommended: false,
+    isMakeInVNE: false,
+    isAcademicEEAT: true,
+    adviceStudent:
+      'Rất nên đọc phần cấu hình "Safe Settings" để tránh việc AI Agent vô tình ghi đè dữ liệu thô (`.csv`/`.sav`) khi phân tích.',
+    benefitNote: 'Mở khóa link GitHub chính thức (MIT) bằng 10 VNE Points.',
+    useCases: [
+      'Thiết lập quy tắc bảo vệ thư mục dữ liệu gốc (Read-only data guardrails).',
+      'Quy trình dùng mô hình AI thứ hai phản biện lại bản nháp do mô hình thứ nhất viết.',
+    ],
+    pros: [
+      'Viết riêng cho người làm học thuật chưa có nền tảng kỹ sư phần mềm chuyên sâu.',
+    ],
+    limits: [
+      'Tập trung vào quy trình tổ chức và an toàn dự án nghiên cứu.',
+    ],
+    steps: [
+      'Mở khóa bằng 10 VNE Points để xem link GitHub `letitbk/claude-academic-setup`.',
+      'Tham khảo cấu hình an toàn và bộ core skills đi kèm.',
+      'Áp dụng vào thư mục chứa các bài báo hoặc giáo trình đang biên soạn.',
+    ],
+    faqs: [
+      {
+        q: 'Cross-model review là gì và tại sao hữu ích trong NCKH?',
+        a: 'Là kỹ thuật dùng một AI (ví dụ Gemini hoặc Codex) kiểm tra chéo lập luận và code thống kê do một AI khác (ví dụ Claude) tạo ra, giúp phát hiện điểm mù và lỗi sai sớm.',
+      },
+    ],
+    samplePrompt:
+      'Configure safe academic workspace rules protecting raw datasets as read-only, and perform a cross-model critique of this draft methodology for hidden assumptions or statistical gaps.',
+  },
 ];
 
 export const SKILL_DIFFICULTY_LABELS: Record<'vi' | 'en', Record<SkillDifficulty, string>> = {
@@ -2758,6 +3424,400 @@ const AI_SKILLS_EN_MAP: Record<string, Partial<AISkillItem>> = {
       {
         q: 'Are Google Gemini and Cloudflare repository links included separately?',
         a: 'Yes. Along with `vercel-labs/agent-skills`, the unlocked resource section provides direct links to `google-gemini/gemini-skills` and `cloudflare/skills`.',
+      },
+    ],
+  },
+
+  // ============================================================================
+  // 3. BATCH 2: STUDENTS, TEACHERS, LECTURERS & RESEARCHERS (EN TRANSLATIONS)
+  // ============================================================================
+  'phd-proposal-review': {
+    title: 'PhD Research Proposal Stress-Test (Q1 Standard)',
+    shortDesc:
+      'Evaluates and stress-tests doctoral research proposals across Research Gap, Research Questions, Conceptual Model, and Methodology.',
+    summary:
+      'Exclusive Make-in-VNE SKILL.md .zip bundle calibrated to Q1 journal standards for doctoral candidates preparing for proposal defense.',
+    tldrAnswer:
+      'PhD Research Proposal Stress-Test (phd-proposal-review.zip) by VNEconomics audits doctoral proposals against Scopus Q1 rigor, checking coherence from Research Gap to Research Questions, Conceptual Model, and empirical feasibility.',
+    primaryTag: 'PhD Proposal',
+    tags: ['PhD Proposal', 'Scopus Q1', 'Research Design', 'Make-in-VNE'],
+    formatLabel: '.ZIP Pack + SKILL.md',
+    languageLabel: 'English & Bilingual',
+    adviceStudent:
+      'Run this skill at least two weeks before proposal defense to catch moderator/endogeneity blind spots early.',
+    benefitNote: 'Unlock phd-proposal-review.zip with 10 VNE Points ($0 real money).',
+    useCases: [
+      'Audit alignment across Research Gap, Research Questions, and Conceptual Model.',
+      'Spot committee vulnerabilities around Endogeneity or Common Method Bias.',
+      'Generate mock defense questions with strong response strategies.',
+    ],
+    pros: ['Packaged as a clean .zip SKILL.md compatible with Gemini Skills, ChatGPT Projects, and Claude.'],
+    limits: ['Requires full theoretical framing and planned sampling design in the proposal.'],
+    steps: [
+      'Unlock with 10 VNE Points and download phd-proposal-review.zip.',
+      'Extract SKILL.md into Claude Skills, Gemini Skills, or ChatGPT Projects.',
+      'Attach your doctoral proposal draft and run the stress-test.',
+    ],
+    faqs: [
+      {
+        q: 'How does this differ from Q1 Doctoral Dissertation?',
+        a: 'PhD Proposal Review focuses specifically on the proposal stage (gap justification, feasibility, model design), whereas Q1 Doctoral Dissertation covers full chapters and journal peer-review responses.',
+      },
+    ],
+  },
+  'imbad-academic-research-skills': {
+    title: 'Academic Research Pipeline (Research -> Write -> Review)',
+    shortDesc:
+      'Top-starred research suite (~59.1K Stars): Socratic planning (/ars-plan), personal voice calibration, and anti-hallucination citation gates.',
+    summary:
+      'Complete 5-stage academic lifecycle for researchers: Research -> Write -> Review -> Revise -> Finalize.',
+    tldrAnswer:
+      'Academic Research Pipeline (Imbad0202/academic-research-skills, ~59,100+ GitHub Stars) equips AI agents with a 5-stage scholarly workflow featuring Socratic dialogue planning (/ars-plan), style calibration, and strict anti-hallucination blocking gates.',
+    primaryTag: '59.1K Stars',
+    tags: ['Academic Pipeline', 'Socratic Plan', 'Anti-Hallucination', 'PhD'],
+    languageLabel: 'English (Academic)',
+    adviceStudent:
+      'Start every new paper with `/ars-plan` so the agent challenges and sharpens your thesis before drafting.',
+    benefitNote: 'Unlock the official GitHub link (~59.1K Stars) and CLI command with 10 VNE Points.',
+    useCases: [
+      'Plan scholarly papers through Socratic questioning.',
+      'Enforce citation verification and preserve your authentic academic voice.',
+    ],
+    pros: ['Strict blocking gates prevent fabricated statistics and references.'],
+    limits: ['Multi-step workflow suited for full papers and theses rather than short essays.'],
+    steps: [
+      'Unlock with 10 VNE Points to access `Imbad0202/academic-research-skills`.',
+      'Install via `npx skills add Imbad0202/academic-research-skills` or copy SKILL.md.',
+      'Run the planning step before generating manuscript prose.',
+    ],
+    faqs: [
+      {
+        q: 'Can undergraduate students use this for senior theses?',
+        a: 'Yes. Students can apply the Socratic outlining and literature coherence checks to their literature review chapters.',
+      },
+    ],
+  },
+  'k-dense-scientific-writer': {
+    title: 'Scientific Writer & LaTeX Citation Pipeline (K-Dense AI)',
+    shortDesc:
+      'General-purpose scientific writer (~2.6K Stars, MIT) by K-Dense AI combining literature extraction, verified citations, and LaTeX output.',
+    summary:
+      'Streamlines scholarly manuscript composition, synthesis, and verifiable bibliography management.',
+    tldrAnswer:
+      'Scientific Writer (K-Dense-AI/claude-scientific-writer, ~2,600+ GitHub Stars, MIT license) integrates real-time literature extraction, verified citation management, and LaTeX manuscript rendering for researchers and faculty.',
+    primaryTag: '2.6K Stars • LaTeX',
+    tags: ['Scientific Writer', 'LaTeX', 'Citations', 'MIT'],
+    languageLabel: 'English (Academic)',
+    adviceStudent:
+      'Great for synthesizing multiple primary studies into a structured, well-cited Literature Review.',
+    benefitNote: 'Unlock the official MIT GitHub repository link with 10 VNE Points.',
+    useCases: [
+      'Draft IMRAD scientific manuscripts in clean LaTeX.',
+      'Manage and verify scholarly bibliographies.',
+    ],
+    pros: ['Built by the creators of the 58.9K-star Scientific Agent Skills suite.'],
+    limits: ['Requires network search or local PDFs for citation verification.'],
+    steps: [
+      'Unlock with 10 VNE Points to access `K-Dense-AI/claude-scientific-writer`.',
+      'Install the plugin or load writing instructions into your workspace.',
+      'Provide outlines and empirical findings to draft the manuscript.',
+    ],
+    faqs: [
+      {
+        q: 'How does Scientific Writer differ from the 177 Scientific Agent Skills?',
+        a: 'The 177-skill pack focuses on domain tools and data analysis, while Scientific Writer specializes in manuscript composition, citation grounding, and LaTeX editing.',
+      },
+    ],
+  },
+  'claude-prism-latex-workspace': {
+    title: 'Claude Prism: Offline LaTeX + Python Scientific Workspace',
+    shortDesc:
+      'Offline-first scientific writing workspace (~1.8K Stars, MIT) uniting LaTeX, Python, and 100+ local research skills.',
+    summary:
+      'Designed for researchers and faculty handling sensitive or unpublished datasets locally.',
+    tldrAnswer:
+      'Claude Prism (delibae/claude-prism, ~1,860+ GitHub Stars, MIT license) is an offline-first scientific workspace combining LaTeX, Python, and 100+ research skills running locally to protect unpublished research data.',
+    primaryTag: 'LaTeX + Python',
+    tags: ['LaTeX', 'Python', 'Offline Research', 'MIT'],
+    languageLabel: 'English (Academic)',
+    adviceStudent:
+      'Ideal for PhD candidates working with confidential survey or proprietary financial datasets locally.',
+    benefitNote: 'Unlock the official MIT GitHub link with 10 VNE Points.',
+    useCases: [
+      'Run Python statistical scripts and embed tables directly into LaTeX.',
+      'Manage multi-chapter dissertations offline.',
+    ],
+    pros: ['Strong data privacy via local offline-first execution.'],
+    limits: ['Requires local Python and LaTeX (TeX Live / MiKTeX) installations.'],
+    steps: [
+      'Unlock with 10 VNE Points to view `delibae/claude-prism`.',
+      'Clone the repository and follow the local setup README.',
+      'Open your research workspace in Claude Code or Antigravity.',
+    ],
+    faqs: [
+      {
+        q: 'Can non-LaTeX users still benefit from this repository?',
+        a: 'You can extract its modular research skills for Gemini or ChatGPT, though running the full local workspace works best with basic LaTeX familiarity.',
+      },
+    ],
+  },
+  'paper-skill-sci-ieee-nature': {
+    title: 'SCI / IEEE / Nature Manuscript Writing & Rebuttal Pack',
+    shortDesc:
+      'Academic writing, polishing, translation, and rebuttal skill pack for SCI, IEEE, and Nature-family journals.',
+    summary:
+      'Combines `cLin-c/paper-skill` (MIT) and `SyntaxSmith/nature-writing-skill` distilled from 44 open-access Nature papers.',
+    tldrAnswer:
+      'SCI / IEEE / Nature Manuscript Pack unites cLin-c/paper-skill (MIT) and SyntaxSmith/nature-writing-skill to guide agents in crafting tight Abstracts, gap-chain Introductions, evidence-ladder Results, and structured reviewer rebuttals.',
+    primaryTag: 'SCI / IEEE / Nature',
+    tags: ['SCI', 'IEEE', 'Nature', 'Rebuttal', 'MIT'],
+    languageLabel: 'English (Q1/SCI)',
+    adviceStudent:
+      'Useful for elevating intermediate drafts to crisp, high-impact SCI/SSCI journal prose.',
+    benefitNote: 'Unlock both official GitHub repository links with 10 VNE Points.',
+    useCases: [
+      'Construct tight gap-chain Introductions.',
+      'Condense Abstracts to strict IEEE/Nature word limits.',
+      'Draft point-by-point Reviewer Rebuttal letters.',
+    ],
+    pros: ['Distilled directly from published Nature and IEEE journal patterns.'],
+    limits: ['Original examples lean toward CS/Engineering; preserve Business/Economics terminology when adapting.'],
+    steps: [
+      'Unlock with 10 VNE Points to access `cLin-c/paper-skill` and `SyntaxSmith/nature-writing-skill`.',
+      'Install via CLI or load SKILL.md into Gemini Skills / ChatGPT Projects.',
+      'Submit sections sequentially for structural critique and polishing.',
+    ],
+    faqs: [
+      {
+        q: 'Does it include templates for responding to reviewers?',
+        a: 'Yes. It includes structured point-by-point rebuttal workflows referencing exact line and page edits.',
+      },
+    ],
+  },
+  'ngtiendong-research-agent-skill': {
+    title: 'Master & PhD Research Mentor (Novelty Gate & Review)',
+    shortDesc:
+      'Human-guided research skill (MIT) for Master and PhD students featuring novelty gates, math formalization, and reviewer simulation.',
+    summary:
+      'Keeps the researcher in control while enforcing rigorous literature grounding and novelty checks.',
+    tldrAnswer:
+      'Master & PhD Research Mentor (ngtiendong/Academic-Research-Agent-Skill, MIT license) enforces human-guided novelty gates, literature grounding, experiment risk planning, and reviewer simulation for graduate students.',
+    primaryTag: 'Master & PhD',
+    tags: ['Master Thesis', 'PhD', 'Novelty Gate', 'MIT'],
+    languageLabel: 'English (Academic)',
+    adviceStudent:
+      'Master students should run the Novelty Gate check before locking in a thesis topic.',
+    benefitNote: 'Unlock the official MIT GitHub link with 10 VNE Points.',
+    useCases: [
+      'Stress-test topic originality via Novelty Gates.',
+      'Plan experiment risks and verify every claim against primary sources.',
+    ],
+    pros: ['Clear human-in-the-loop governance rather than blind AI generation.'],
+    limits: ['Examples focus primarily on CS, AI, Mathematics, and Engineering.'],
+    steps: [
+      'Unlock with 10 VNE Points to access `ngtiendong/Academic-Research-Agent-Skill`.',
+      'Install via `npx skills add` or paste SKILL.md into your web AI.',
+      'Progress sequentially from Literature Grounding to Reviewer Simulation.',
+    ],
+    faqs: [
+      {
+        q: 'How does the Novelty Gate work?',
+        a: 'The agent compares your idea against closest recent studies, flags overlap, and requires clear differentiation before advancing.',
+      },
+    ],
+  },
+  'kalaris-research-co-scientist': {
+    title: 'Research Co-Scientist (280+ Research & Synthesis Skills)',
+    shortDesc:
+      '280+ open-source agent skills for literature reviews, hypothesis formation, experimental design, data analysis, and peer review.',
+    summary:
+      'Unites `KalarisLabs/research-agent-skills` (280+ skills) and `WenyuChiou/ai-research-skills` (~710 Stars, MIT) for cross-agent research.',
+    tldrAnswer:
+      'Research Co-Scientist (KalarisLabs/research-agent-skills & WenyuChiou/ai-research-skills) delivers 280+ modular SKILL.md workflows covering literature synthesis, hypothesis formulation, experiment design, citation checks, and peer review.',
+    primaryTag: '280+ Research Skills',
+    tags: ['Co-Scientist', 'Hypothesis', 'Data Analysis', 'Peer Review'],
+    languageLabel: 'English (Academic)',
+    adviceStudent:
+      'Student researchers can pick 3-4 Hypothesis and Data Analysis modules for capstone or competition papers.',
+    benefitNote: 'Unlock the official GitHub links and CLI command with 10 VNE Points.',
+    useCases: [
+      'Formulate theory-grounded testable hypotheses.',
+      'Maintain project memory and verify citations across long studies.',
+    ],
+    pros: ['Broad coverage across the full research lifecycle and all major Agent Skills harnesses.'],
+    limits: ['Large 280+ skill catalog—select only modules relevant to your current stage.'],
+    steps: [
+      'Unlock with 10 VNE Points to view GitHub links and CLI commands.',
+      'Run `npx skills add KalarisLabs/research-agent-skills` or copy target modules.',
+      'Apply systematically from hypothesis design to data analysis.',
+    ],
+    faqs: [
+      {
+        q: 'Does it support long-term research project memory?',
+        a: 'Yes. It includes project memory structures so agents retain locked hypotheses and variables across sessions.',
+      },
+    ],
+  },
+  'obsidian-academic-second-brain': {
+    title: 'Obsidian Official Skills (Second Brain & Study Vault)',
+    shortDesc:
+      'Official Obsidian skills (~55.3K Stars, MIT) teaching AI agents Markdown, Obsidian Bases, and JSON Canvas for study and teaching vaults.',
+    summary:
+      'Helps students, lecturers, and researchers turn scattered lecture slides and PDFs into connected knowledge graphs.',
+    tldrAnswer:
+      'Obsidian Official Skills (obsidianmd/obsidian-skills, ~55,300+ GitHub Stars, MIT license) is maintained by the Obsidian team to help AI agents build bidirectional study notes, Obsidian Bases literature tables, and JSON Canvas mind maps.',
+    primaryTag: '55.3K Stars • Official',
+    tags: ['Obsidian', 'Second Brain', 'Study Notes', 'MIT'],
+    languageLabel: 'English / Multilingual',
+    adviceStudent:
+      'Students can combine Obsidian with this skill to organize lecture slides, formulas, and book summaries for fast exam revision.',
+    benefitNote: 'Unlock the official Obsidian GitHub link (~55.3K Stars) with 10 VNE Points.',
+    useCases: [
+      'Convert lecture slides and PDFs into interconnected Markdown study notes.',
+      'Build Obsidian Bases literature tables for dissertations.',
+      'Generate visual JSON Canvas mind maps for courses and frameworks.',
+    ],
+    pros: ['Official MIT-licensed release using open, future-proof Markdown files.'],
+    limits: ['Requires the free Obsidian app on desktop or mobile to render canvases and links.'],
+    steps: [
+      'Unlock with 10 VNE Points to access `obsidianmd/obsidian-skills`.',
+      'Install via `npx skills add obsidianmd/obsidian-skills` inside your Vault.',
+      'Ask your agent to synthesize lectures or generate Canvas diagrams.',
+    ],
+    faqs: [
+      {
+        q: 'Can non-technical students use Obsidian Skills?',
+        a: 'Yes. Copy SKILL.md into Gemini Skills or Claude Projects to generate clean Markdown notes and `.canvas` files directly.',
+      },
+    ],
+  },
+  'deep-paper-note-obsidian': {
+    title: 'DeepPaperNote: Deep Paper Reading & Vault Linking',
+    shortDesc:
+      'Turns dense academic PDFs into structured reading notes (~1.46K Stars, MIT) linked directly to your existing research vault.',
+    summary:
+      'Helps students, postgraduates, and faculty read papers through their discipline lens rather than producing shallow summaries.',
+    tldrAnswer:
+      'DeepPaperNote (917Dhj/DeepPaperNote, ~1,460+ GitHub Stars, MIT license) guides AI agents to dissect dense research papers by methodology and contribution while linking takeaways to papers already in your research vault.',
+    primaryTag: '1.46K Stars',
+    tags: ['Paper Reading', 'Obsidian', 'Literature Note', 'MIT'],
+    languageLabel: 'English / Multilingual',
+    adviceStudent:
+      'Ideal when reading 15-30 foundational papers for Chapter 2 so key details stay organized over months.',
+    benefitNote: 'Unlock the official MIT GitHub link with 10 VNE Points.',
+    useCases: [
+      'Create structured scholarly reading notes (Research Question, Data, Method, Limits).',
+      'Cross-link related studies inside an Obsidian research vault.',
+    ],
+    pros: ['Produces deep, field-aware notes tailored to your own research question.'],
+    limits: ['Works best when storing notes inside a unified research folder or Vault.'],
+    steps: [
+      'Unlock with 10 VNE Points to view `917Dhj/DeepPaperNote`.',
+      'Install via `npx skills add 917Dhj/DeepPaperNote` or load SKILL.md in Claude/Gemini.',
+      'Attach a PDF paper plus a 2-line summary of your topic.',
+    ],
+    faqs: [
+      {
+        q: 'How is DeepPaperNote better than generic PDF summarization?',
+        a: 'Generic summaries list surface points; DeepPaperNote reads from your discipline perspective and links findings to your prior notes.',
+      },
+    ],
+  },
+  'full-stack-teaching-skills': {
+    title: 'Teachers & Lecturers: Syllabus, Rubric & Exam Designer',
+    shortDesc:
+      'Three pedagogical skills (Apache-2.0): course-designer (Bloom backward design), learning-assessor (exams & rubrics), and lecture resources.',
+    summary:
+      'Purpose-built for school teachers and university lecturers designing outcome-aligned courses and active-learning materials.',
+    tldrAnswer:
+      'Teaching Skills (full-stack-skills/teaching-skills, Apache-2.0 license) provides three modular skills for teachers and university lecturers: backward-design syllabi tagged with Bloom Taxonomy (course-designer), blueprint-first exams and rubrics (learning-assessor), and lecture/case-study generators.',
+    primaryTag: 'Teachers & Faculty',
+    tags: ['Syllabus', 'Bloom Taxonomy', 'Rubric', 'Lesson Plan'],
+    languageLabel: 'English / Bilingual',
+    adviceStudent:
+      'Faculty can load `course-designer`, `learning-assessor`, and `teaching-resource-generator` into Gemini Skills for weekly prep.',
+    benefitNote: 'Unlock the official Apache-2.0 GitHub link with 10 VNE Points.',
+    useCases: [
+      'Design university syllabi mapped to measurable Bloom Taxonomy CLOs.',
+      'Build exam blueprints and transparent 4-level grading rubrics.',
+      'Draft active-learning classroom activities, lecture notes, and case studies.',
+    ],
+    pros: ['Grounded in Backward Design pedagogy (Outcomes -> Assessment -> Instruction).'],
+    limits: ['Instructors should adapt outputs to their institution formatting templates.'],
+    steps: [
+      'Unlock with 10 VNE Points to access `full-stack-skills/teaching-skills`.',
+      'Open `course-designer`, `learning-assessor`, and `teaching-resource-generator`.',
+      'Load into Gemini Skills, ChatGPT Projects, or Claude to build new courses.',
+    ],
+    faqs: [
+      {
+        q: 'Can K-12 teachers also use this skill pack?',
+        a: 'Yes. Bloom Taxonomy alignment, exam blueprints, and grading rubrics work well for both K-12 and higher education.',
+      },
+    ],
+  },
+  'harness-zotero-office-academic': {
+    title: 'Zotero + Office + 27 Academic Skills Hub',
+    shortDesc:
+      'AI agent control hub (~3.29K Stars, MIT) connecting Zotero, MS Office/WPS, SVG-to-PPTX conversion, and 27 academic skills.',
+    summary:
+      'Automates everyday academic document workflows linking Zotero reference libraries with Word and PowerPoint.',
+    tldrAnswer:
+      'Harness Anything (yb2460/harness-anything, ~3,290+ GitHub Stars, MIT license) bridges Zotero, MS Office/WPS, editable SVG-to-PowerPoint (.pptx) conversion, and 27 academic skills for lecturers, students, and researchers.',
+    primaryTag: '3.29K Stars • Zotero',
+    tags: ['Zotero', 'PowerPoint', 'MS Office', '27 Academic Skills'],
+    languageLabel: 'English / Multilingual',
+    adviceStudent:
+      'SVG-to-PPTX conversion is great for turning conceptual framework diagrams into editable vector PowerPoint slides.',
+    benefitNote: 'Unlock the official MIT GitHub link (~3.29K Stars) with 10 VNE Points.',
+    useCases: [
+      'Query and organize citations directly with Zotero.',
+      'Convert SVG conceptual diagrams into editable PowerPoint (.pptx) slides.',
+      'Automate Word, Excel, and PowerPoint workflows with 27 academic skills.',
+    ],
+    pros: ['Bridges both everyday office suites and academic Zotero libraries.'],
+    limits: ['Full desktop automation requires local Zotero and Office installations.'],
+    steps: [
+      'Unlock with 10 VNE Points to access `yb2460/harness-anything`.',
+      'Clone the repository or extract specific modules from the 27 academic skills.',
+      'Connect Zotero or run SVG-to-PPTX conversion for lectures and defenses.',
+    ],
+    faqs: [
+      {
+        q: 'Can I edit text inside diagrams converted to PowerPoint?',
+        a: 'Yes. Converting SVG into native PowerPoint vector shapes lets faculty and students edit labels and colors directly on slides.',
+      },
+    ],
+  },
+  'letitbk-academic-starter-kit': {
+    title: 'Academic AI Starter Kit for Faculty & PhD Researchers',
+    shortDesc:
+      'Beginner-friendly academic setup (~220+ Stars, MIT) with safe read-only data settings, core skills, and cross-model review workflows.',
+    summary:
+      'Helps faculty and graduate researchers adopt AI coding agents safely without risking raw datasets or multi-project confusion.',
+    tldrAnswer:
+      'Academic AI Starter Kit (letitbk/claude-academic-setup, ~220+ GitHub Stars, MIT license) provides safe workspace guardrails, core academic skills, and cross-model review workflows (e.g., Claude + Codex/Gemini) for researchers new to AI agents.',
+    primaryTag: 'Starter Kit',
+    tags: ['Academic Setup', 'Cross-Model Review', 'Safe Settings', 'MIT'],
+    languageLabel: 'English (Academic)',
+    adviceStudent:
+      'Adopt the "Safe Settings" pattern to prevent AI agents from accidentally overwriting raw `.csv`/`.sav` survey data.',
+    benefitNote: 'Unlock the official MIT GitHub link with 10 VNE Points.',
+    useCases: [
+      'Protect raw empirical datasets with read-only workspace guardrails.',
+      'Run cross-model reviews where a second AI critiques the first AI output.',
+    ],
+    pros: ['Written specifically for academic researchers rather than software engineers.'],
+    limits: ['Focuses on workspace safety, organization, and review habits.'],
+    steps: [
+      'Unlock with 10 VNE Points to view `letitbk/claude-academic-setup`.',
+      'Adopt the safe configuration rules and core skills.',
+      'Apply across active paper or curriculum folders.',
+    ],
+    faqs: [
+      {
+        q: 'What is cross-model review and why does it help researchers?',
+        a: 'It uses a second AI model (such as Gemini or Codex) to critique logic and statistical code drafted by another model, catching blind spots early.',
       },
     ],
   },
