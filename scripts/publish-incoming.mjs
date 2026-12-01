@@ -15,6 +15,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { syncAllIndexes } from './sync-all-indexes.mjs';
 
 export const PILLARS = {
   'kinh-te-so': 1,
@@ -369,6 +370,7 @@ export function main(argv) {
   if (ready.length) {
     dump(catPath, cat);
     dump(catEnPath, catEn);
+    syncAllIndexes(ROOT);
   }
   const emit = arg('emit-import');
   if (emit) {

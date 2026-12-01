@@ -43,12 +43,33 @@ if (file_exists($skillsJsonPath)) {
     }
 }
 
+$limit = $full ? 150 : 25;
+$seenPosts = [];
+$postLines = [];
 if ($pdo) {
-    $limit = $full ? 150 : 25;
     $stmt = $pdo->query("SELECT slug, title, tldr_summary FROM posts WHERE status = 'published' AND post_type = 'post' ORDER BY published_at DESC LIMIT {$limit}");
-    echo "## Bài viết Nghiên cứu & Phân tích Mới nhất\n";
     while ($row = $stmt->fetch()) {
+        $slug = (string)($row['slug'] ?? '');
+        if ($slug === '' || isset($seenPosts[$slug])) continue;
+        $seenPosts[$slug] = true;
         $summary = $full && !empty($row['tldr_summary']) ? ': ' . str_replace(["\r", "\n"], ' ', $row['tldr_summary']) : '';
-        echo "- [{$row['title']}](https://vneconomics.com/{$row['slug']}/){$summary}\n";
+        $postLines[] = "- [{$row['title']}](https://vneconomics.com/{$slug}/){$summary}";
     }
+}
+$seoIndexPath = dirname(__DIR__) . '/seo-index.json';
+if (count($postLines) < $limit && file_exists($seoIndexPath)) {
+    $seoData = json_decode((string)@file_get_contents($seoIndexPath), true);
+    foreach (($seoData['posts'] ?? []) as $p) {
+        if (count($postLines) >= $limit) break;
+        $slug = (string)($p['slug'] ?? '');
+        if ($slug === '' || isset($seenPosts[$slug])) continue;
+        $seenPosts[$slug] = true;
+        $tldrRaw = $p['tldr_summary'] ?? ($p['excerpt'] ?? '');
+        $summary = $full && $tldrRaw !== '' ? ': ' . str_replace(["\r", "\n"], ' ', (string)$tldrRaw) : '';
+        $postLines[] = "- [{$p['title']}](https://vneconomics.com/{$slug}/){$summary}";
+    }
+}
+if (!empty($postLines)) {
+    echo "## Bài viết Nghiên cứu & Phân tích Mới nhất\n";
+    echo implode("\n", $postLines) . "\n";
 }

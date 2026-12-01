@@ -73,12 +73,27 @@ export const StaticContentPage: React.FC<{ forcedSlug?: string }> = ({ forcedSlu
   const [aiTranslation, setAiTranslation] = useState('');
   const [aiLoading, setAiLoading] = useState(false);
   const [aiError, setAiError] = useState('');
+  const [lazyContentHtmlVi, setLazyContentHtmlVi] = useState('');
 
   useEffect(() => {
     setAiTranslation('');
     setAiError('');
     setAiLoading(false);
-  }, [resolvedSlug]);
+    if (!page || page.contentHtmlVi) {
+      setLazyContentHtmlVi('');
+      return;
+    }
+    let cancelled = false;
+    fetch(`/pages-content/${encodeURIComponent(page.slug)}.json`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { contentHtmlVi?: string } | null) => {
+        if (!cancelled && d?.contentHtmlVi) setLazyContentHtmlVi(d.contentHtmlVi);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [resolvedSlug, page?.slug, page?.contentHtmlVi]);
 
   const pageTitle = page ? (isEn ? page.titleEn : page.titleVi) : isEn ? 'Page Not Found' : 'Không tìm thấy trang';
   const pageDesc = page
@@ -145,7 +160,7 @@ export const StaticContentPage: React.FC<{ forcedSlug?: string }> = ({ forcedSlu
     setAiLoading(true);
     setAiError('');
     try {
-      const plainVi = page.contentHtmlVi
+      const plainVi = (page.contentHtmlVi || lazyContentHtmlVi)
         .replace(/<[^>]+>/g, ' ')
         .replace(/\s+/g, ' ')
         .trim()
@@ -312,7 +327,7 @@ export const StaticContentPage: React.FC<{ forcedSlug?: string }> = ({ forcedSlu
               className={PROSE_CLASSES}
               dangerouslySetInnerHTML={{
                 __html: sanitizeHtmlContent(
-                  page.contentHtmlVi || '<p>Nội dung trang đang được cập nhật.</p>',
+                  page.contentHtmlVi || lazyContentHtmlVi || '<p>Nội dung trang đang được cập nhật.</p>',
                 ),
               }}
             />

@@ -23,9 +23,8 @@ import {
   executeCardanoTestnetOnChainAction,
   executeEvmTestnetOnChainAction,
   switchToBaseSepolia,
-  type CardanoWalletState,
-  type EvmWalletState,
 } from '../web3/multiChainWalletService.ts';
+import { useWalletSession } from '../web3/useWalletSession.ts';
 import {
   DAO_PROPOSE_BONUS_VNE,
   DAO_VOTE_BONUS_VNE,
@@ -52,8 +51,7 @@ export const SimLabsPage: React.FC = () => {
   // 2. DeFi Staking & IL Calculator + On-chain Testnet Wallet
   const [stakes, setStakes] = useState(() => getDefiStakes());
   const [ilPriceChangePct, setIlPriceChangePct] = useState(50);
-  const [evm, setEvm] = useState<EvmWalletState | null>(null);
-  const [cardano, setCardano] = useState<CardanoWalletState | null>(null);
+  const { evm, cardano, setEvm, setCardano } = useWalletSession();
   const [cardanoWallets] = useState<string[]>(() => detectCardanoWallets());
   const [activeChainMode, setActiveChainMode] = useState<'evm' | 'cardano'>('evm');
   const [onChainBusy, setOnChainBusy] = useState(false);

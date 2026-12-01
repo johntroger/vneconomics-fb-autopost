@@ -88,6 +88,25 @@ export const GlossaryPage: React.FC = () => {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [readingProgress, setReadingProgress] = useState(0);
+  const [lazyMechanism, setLazyMechanism] = useState('');
+
+  useEffect(() => {
+    if (!selectedSlug) {
+      setLazyMechanism('');
+      return;
+    }
+    let cancelled = false;
+    setLazyMechanism('');
+    fetch(`/glossary-content/${encodeURIComponent(selectedSlug)}.${languageMode}.json`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { full_explanation?: string } | null) => {
+        if (!cancelled && d?.full_explanation) setLazyMechanism(d.full_explanation);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedSlug, languageMode]);
 
   const [bookmarks, setBookmarks] = useState<string[]>(() => {
     try {
@@ -251,7 +270,8 @@ export const GlossaryPage: React.FC = () => {
   const fontSizeClass =
     fontSizeLevel === -1 ? 'text-sm' : fontSizeLevel === 1 ? 'text-lg' : fontSizeLevel === 2 ? 'text-xl' : 'text-base';
 
-  const isHtmlMechanism = Boolean(activeEntry?.mechanism && /<[a-z][\s\S]*>/i.test(activeEntry.mechanism));
+  const activeMechanism = activeEntry?.mechanism || lazyMechanism;
+  const isHtmlMechanism = Boolean(activeMechanism && /<[a-z][\s\S]*>/i.test(activeMechanism));
 
   useSEO({
     title: slug && activeEntry
@@ -768,7 +788,7 @@ export const GlossaryPage: React.FC = () => {
                 >
                   <BookOpen className="w-3 h-3" /> {languageMode === 'en' ? 'Definition' : 'Định nghĩa'}
                 </button>
-                {activeEntry.mechanism && (
+                {activeMechanism && (
                   <button
                     type="button"
                     onClick={() => scrollToSection('section-mechanism')}
@@ -836,7 +856,7 @@ export const GlossaryPage: React.FC = () => {
               </section>
 
               {/* 3. Operational Mechanism / Full Explanation */}
-              {activeEntry.mechanism && (
+              {activeMechanism && (
                 <section
                   id="section-mechanism"
                   className="p-5 rounded-xl border border-slate-200 dark:border-ink-800 bg-slate-50/70 dark:bg-ink-900 space-y-2.5"
@@ -850,10 +870,10 @@ export const GlossaryPage: React.FC = () => {
                   {isHtmlMechanism ? (
                     <div
                       className="text-sm leading-relaxed text-ink-700 dark:text-ink-300 space-y-3 [&_a]:text-[#046bd2] [&_a]:underline"
-                      dangerouslySetInnerHTML={{ __html: sanitizeHtmlContent(activeEntry.mechanism) }}
+                      dangerouslySetInnerHTML={{ __html: sanitizeHtmlContent(activeMechanism) }}
                     />
                   ) : (
-                    <p className="text-sm leading-relaxed text-ink-700 dark:text-ink-300">{activeEntry.mechanism}</p>
+                    <p className="text-sm leading-relaxed text-ink-700 dark:text-ink-300">{activeMechanism}</p>
                   )}
                 </section>
               )}

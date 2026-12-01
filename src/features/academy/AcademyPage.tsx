@@ -114,6 +114,7 @@ export const AcademyPage: React.FC = () => {
   const [aiLoading, setAiLoading] = useState(false);
   const [aiError, setAiError] = useState('');
   const [lessonNotesMap, setLessonNotesMap] = useState<Record<number, string>>({});
+  const [lazyCourseHtml, setLazyCourseHtml] = useState('');
 
   const allLessons: Array<CourseLessonItem & { sectionTitle: string }> = useMemo(() => {
     if (!activeCourse?.sections) return [];
@@ -156,6 +157,7 @@ export const AcademyPage: React.FC = () => {
 
     let cancelled = false;
     setLessonNotesMap({});
+    setLazyCourseHtml('');
     fetch(`/course-lessons/${activeCourse.slug}.${lang}.json`)
       .then((res) => (res.ok ? res.json() : {}))
       .then((map) => {
@@ -164,6 +166,15 @@ export const AcademyPage: React.FC = () => {
         }
       })
       .catch(() => {});
+
+    if (!activeCourse.description_html) {
+      fetch(`/courses-content/${activeCourse.slug}.${lang}.json`)
+        .then((res) => (res.ok ? res.json() : null))
+        .then((d: { description_html?: string } | null) => {
+          if (!cancelled && d?.description_html) setLazyCourseHtml(d.description_html);
+        })
+        .catch(() => {});
+    }
 
     return () => {
       cancelled = true;
@@ -714,7 +725,7 @@ export const AcademyPage: React.FC = () => {
                       className="text-sm text-ink-700 dark:text-ink-300 leading-relaxed space-y-3 [&_h2]:font-serif [&_h2]:text-xl [&_h2]:font-bold [&_a]:text-[#146EBE] [&_a]:underline [&_ul]:list-disc [&_ul]:pl-5"
                       dangerouslySetInnerHTML={{
                         __html: sanitizeHtmlContent(
-                          activeCourse.description_html || '<p>Thông tin chi tiết khóa học đang được cập nhật.</p>',
+                          activeCourse.description_html || lazyCourseHtml || '<p>Thông tin chi tiết khóa học đang được cập nhật.</p>',
                         ),
                       }}
                     />
