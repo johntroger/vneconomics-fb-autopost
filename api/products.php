@@ -223,7 +223,7 @@ if ($method === 'POST') {
             ':dh' => $descHtml,
             ':st' => $status,
         ]);
-        vneCacheDeleteByPrefix('products_list_');
+        vneCacheInvalidatePrefix('products_list_');
         vneJsonSuccess([
             'saved' => true,
             'slug' => $slug,
