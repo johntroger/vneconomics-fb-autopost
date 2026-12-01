@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T05:03:43.866Z",
+  "generated_at": "2026-12-01T05:31:29.927Z",
   "marketplace_faqs": [
     {
       "q": "AI Agent Skill (SKILL.md) là gì và khác gì prompt thông thường?",
@@ -640,7 +640,7 @@
     {
       "slug": "anthropic-pptx-pdf-academic",
       "title": "Anthropic Official Slides (PPTX) & PDF Toolkit",
-      "categoryName": "Khóa luận & Giảng dạy ĐH",
+      "categoryName": "Thiết kế PowerPoint & Slide",
       "shortDesc": "Skill chính chủ Anthropic (~202K Stars) xử lý PDF giáo trình/bài báo và tạo bộ slide PowerPoint (.pptx) bảo vệ khóa luận, bài giảng ĐH.",
       "tldrAnswer": "Anthropic Official PPTX & PDF Toolkit (trong kho anthropics/skills, ~202.300+ Stars) trang bị cho AI Agent khả năng đọc/trích xuất bảng biểu từ tài liệu PDF phức tạp và tạo file PowerPoint (.pptx) chuẩn bố cục cho giảng dạy và bảo vệ khóa luận.",
       "summary": "Giải quyết trọn vẹn 2 nhu cầu phổ biến nhất của giảng viên & sinh viên: bóc tách bảng dữ liệu từ PDF và dựng slide thuyết trình sắc nét.",
@@ -1868,6 +1868,296 @@
         {
           "q": "Người không biết lập trình có khai thác được kho 80.7K Stars này không?",
           "a": "Có. Rất nhiều skill trong danh mục chỉ là file hướng dẫn Markdown (`SKILL.md`) dùng trực tiếp trên Gemini Skills, ChatGPT Projects và Claude Web."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "zarazhangrui-frontend-slides",
+      "title": "Frontend Slides (Slide Trình chiếu Web Sắc nét)",
+      "categoryName": "Thiết kế PowerPoint & Slide",
+      "shortDesc": "Kho Skill làm slide nổi tiếng nhất GitHub (~33.3K Stars, MIT): biến AI Agent thành nhà thiết kế slide tương tác đẹp chuẩn tạp chí ngay trên trình duyệt.",
+      "tldrAnswer": "Frontend Slides (zarazhangrui/frontend-slides, ~33.300+ GitHub Stars, giấy phép MIT) là bộ kỹ năng thiết kế slide phổ biến nhất trên GitHub, giúp AI Agent tạo ra các bài thuyết trình HTML/CSS chuẩn thẩm mỹ tạp chí, mượt mà trên mọi màn hình mà không cần cài phần mềm phức tạp.",
+      "summary": "Khai thác sức mạnh HTML/CSS của AI Agent để tạo bộ slide thuyết trình có hoạt họa mượt, responsive và xuất ra file tự chạy độc lập.",
+      "authorOrg": "Zara Zhang (zarazhangrui)",
+      "sourceRepo": "zarazhangrui/frontend-slides",
+      "sourceUrl": "https://github.com/zarazhangrui/frontend-slides",
+      "githubStars": "33,300+",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Antigravity",
+        "Cursor",
+        "Codex",
+        "Gemini Skills"
+      ],
+      "useCases": [
+        "Thiết kế Pitch Deck khởi nghiệp, slide giới thiệu dự án hoặc bài giảng tương tác.",
+        "Chuyển đổi nội dung báo cáo dài thành slide cô đọng, giàu phân cấp thị giác."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub `zarazhangrui/frontend-slides`.",
+        "Cài qua `npx skills add zarazhangrui/frontend-slides` hoặc nạp `SKILL.md` vào Gemini/Claude.",
+        "Nhập chủ đề, số lượng slide và phong cách màu sắc để AI tạo deck."
+      ],
+      "faqs": [
+        {
+          "q": "Làm sao để chia sẻ slide HTML tạo bởi Frontend Slides cho người khác xem?",
+          "a": "File đầu ra thường là một tệp HTML duy nhất tự chứa (self-contained), bạn có thể gửi qua Zalo/Email để mở thẳng bằng trình duyệt hoặc xuất sang PDF."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "huashu-design-pptx",
+      "title": "Huashu Design: Thiết kế PPTX Chỉnh sửa được & 92 Style",
+      "categoryName": "Thiết kế PowerPoint & Slide",
+      "shortDesc": "Skill thiết kế đa năng (~31.3K Stars, MIT) với thư viện 92 phong cách có ảnh mẫu, hỗ trợ xuất PowerPoint (.pptx) chỉnh sửa trực tiếp & Infographic.",
+      "tldrAnswer": "Huashu Design (alchaincyf/huashu-design, ~31.300+ GitHub Stars, giấy phép MIT) cung cấp thư viện 92 phong cách thị giác cùng quy trình tạo bài thuyết trình PowerPoint (.pptx) chỉnh sửa được hoàn toàn, kèm Infographic và sơ đồ minh họa.",
+      "summary": "Cho phép người dùng chọn 3 trong 6 hướng thiết kế trước khi xuất ra file PowerPoint `.pptx` có thể chỉnh sửa từng khung chữ và hình ảnh.",
+      "authorOrg": "alchaincyf (Open Source)",
+      "sourceRepo": "alchaincyf/huashu-design",
+      "sourceUrl": "https://github.com/alchaincyf/huashu-design",
+      "githubStars": "31,300+",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Antigravity"
+      ],
+      "useCases": [
+        "Thiết kế PowerPoint thuyết trình doanh nghiệp, Infographic và slide báo cáo.",
+        "Chọn nhanh tông màu và bố cục từ 92 phong cách có sẵn."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub `alchaincyf/huashu-design`.",
+        "Cài đặt qua `npx skills add alchaincyf/huashu-design`.",
+        "Chọn phong cách từ thư viện 92 mẫu và yêu cầu xuất file `.pptx`."
+      ],
+      "faqs": [
+        {
+          "q": "File .pptx xuất ra có sửa lại được chữ trên PowerPoint không?",
+          "a": "Có. Bộ skill được thiết kế để tạo ra các đối tượng chữ và khối hình gốc có thể chỉnh sửa trực tiếp trong Microsoft PowerPoint."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "genspark-genoffice-pptx",
+      "title": "GenOffice AI Suite (Tạo & Sửa File .PPTX / .DOCX Local)",
+      "categoryName": "Thiết kế PowerPoint & Slide",
+      "shortDesc": "Bộ Office mã nguồn mở (~13.2K Stars, Apache-2.0) kèm CLI & Agent Skill giúp AI tạo và chỉnh sửa trực tiếp file PowerPoint (.pptx), Word & Excel.",
+      "tldrAnswer": "GenOffice (genspark-ai/genoffice, ~13.200+ GitHub Stars, giấy phép Apache-2.0) là bộ ứng dụng văn phòng mã nguồn mở tích hợp CLI và Agent Skill, giúp AI Agent tạo mới và chỉnh sửa trực tiếp các file PowerPoint (.pptx), Word và Excel chạy cục bộ với API Key cá nhân.",
+      "summary": "Giải pháp trọn gói của Genspark AI cho phép Claude Code, Cursor và Codex thao tác trực tiếp trên file `.pptx` thật ngay trên máy tính.",
+      "authorOrg": "Genspark AI",
+      "sourceRepo": "genspark-ai/genoffice",
+      "sourceUrl": "https://github.com/genspark-ai/genoffice",
+      "githubStars": "13,200+",
+      "license": "Apache-2.0",
+      "compatibleAgents": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Antigravity"
+      ],
+      "useCases": [
+        "Tạo mới và chỉnh sửa trực tiếp file `.pptx`, `.docx`, `.xlsx` trên máy Windows/macOS/Linux.",
+        "Dùng API Key cá nhân (BYOK) để AI thiết kế lại slide cũ."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub `genspark-ai/genoffice`.",
+        "Cài đặt GenOffice hoặc CLI theo hướng dẫn trong README.",
+        "Kết nối API Key cá nhân để tạo/sửa file `.pptx`."
+      ],
+      "faqs": [
+        {
+          "q": "GenOffice có miễn phí không?",
+          "a": "Có. Phần mềm và Agent Skill đi kèm được phát hành miễn phí theo giấy phép Apache-2.0, bạn tự dùng API Key cá nhân (BYOK)."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "dashi-ppt-skill",
+      "title": "Dashi PPT Skill (Chỉnh sửa Trực tiếp & Xuất PPTX / PDF)",
+      "categoryName": "Thiết kế PowerPoint & Slide",
+      "shortDesc": "Skill tạo bài thuyết trình (~11.4K Stars, AGPL-3.0) cho phép chỉnh sửa trực quan ngay trên trình duyệt rồi xuất ra PPTX, PDF hoặc HTML.",
+      "tldrAnswer": "Dashi PPT Skill (chuspeeism/dashi-ppt-skill, ~11.400+ GitHub Stars, giấy phép AGPL-3.0) giúp AI Agent sinh bộ slide theo nhiều chủ đề thẩm mỹ, cho phép bạn tinh chỉnh trực tiếp trên trình duyệt và xuất ra định dạng PowerPoint (.pptx), PDF hoặc HTML.",
+      "summary": "Giải quyết bài toán khó chịu nhất khi làm slide bằng AI: chỉnh sửa lại từng chi tiết trực tiếp trên trình duyệt trước khi tải file PowerPoint `.pptx`.",
+      "authorOrg": "chuspeeism (Open Source)",
+      "sourceRepo": "chuspeeism/dashi-ppt-skill",
+      "sourceUrl": "https://github.com/chuspeeism/dashi-ppt-skill",
+      "githubStars": "11,400+",
+      "license": "AGPL-3.0",
+      "compatibleAgents": [
+        "Claude Code",
+        "Antigravity",
+        "Cursor",
+        "Codex"
+      ],
+      "useCases": [
+        "Sinh nhanh slide thuyết trình nhiều chủ đề màu sắc và xuất sang `.pptx` / `.pdf`.",
+        "Chỉnh sửa trực tiếp nội dung và bố cục trên trình duyệt không cần biết code."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub `chuspeeism/dashi-ppt-skill`.",
+        "Cài đặt skill via `npx skills add chuspeeism/dashi-ppt-skill`.",
+        "Sinh slide, chỉnh sửa trực quan trên trình duyệt và bấm Export PPTX."
+      ],
+      "faqs": [
+        {
+          "q": "Dashi PPT Skill có xuất được sang PDF để gửi email không?",
+          "a": "Có. Ngoài PowerPoint (.pptx) và HTML, bạn có thể xuất trực tiếp sang PDF chuẩn tỷ lệ 16:9."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "academic-pptx-defense",
+      "title": "Academic PPTX (Slide Bảo vệ Khóa luận, Luận án & Hội thảo)",
+      "categoryName": "Thiết kế PowerPoint & Slide",
+      "shortDesc": "Skill chuyên biệt cho Slide Học thuật (~1.74K Stars, MIT): bảo vệ khóa luận/luận án, báo cáo hội nghị khoa học với Action Titles & chuẩn trích dẫn.",
+      "tldrAnswer": "Academic PPTX Skill (Gabberflast/academic-pptx-skill, ~1.740+ GitHub Stars, giấy phép MIT) chuyên tạo slide bảo vệ khóa luận, luận án tiến sĩ và báo cáo hội thảo khoa học, bắt buộc dùng tiêu đề hành động (Action Titles), kỷ luật trình bày biểu đồ và trích dẫn nguồn chuẩn.",
+      "summary": "Hoạt động song hành cùng `pptx` của Anthropic, áp đặt kỷ luật lập luận học thuật, trình bày bảng biểu và trích dẫn nguồn rõ ràng trên từng slide.",
+      "authorOrg": "Gabberflast (Open Source)",
+      "sourceRepo": "Gabberflast/academic-pptx-skill",
+      "sourceUrl": "https://github.com/Gabberflast/academic-pptx-skill",
+      "githubStars": "1,740+",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Antigravity",
+        "Cursor",
+        "Gemini Skills",
+        "ChatGPT Projects"
+      ],
+      "useCases": [
+        "Chuyển bản thảo khóa luận, luận văn, luận án thành deck 12–15 slide bảo vệ trước hội đồng.",
+        "Thiết kế slide báo cáo hội thảo khoa học quốc tế (Conference Talk) đúng chuẩn trích dẫn."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub `Gabberflast/academic-pptx-skill`.",
+        "Cài đặt cùng với `anthropics/skills` (pptx) hoặc copy `SKILL.md` vào Gemini/Claude.",
+        "Đính kèm tóm tắt khóa luận/bài báo và yêu cầu dựng bộ slide bảo vệ."
+      ],
+      "faqs": [
+        {
+          "q": "Action Title trên slide học thuật là gì?",
+          "a": "Thay vì đặt tiêu đề slide là \"Kết quả hồi quy\", Action Title viết thẳng thông điệp chính: \"Niềm tin số làm tăng ý định sử dụng FinTech thêm 34% (p < 0.01)\" — giúp hội đồng nắm ý ngay lập tức."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": true
+    },
+    {
+      "slug": "slides-maker-editable-pptx",
+      "title": "Slides Maker: Bài báo → PPTX Native Charts & Animations",
+      "categoryName": "Thiết kế PowerPoint & Slide",
+      "shortDesc": "Chuyển bài báo, code và tài liệu thành file PPTX chỉnh sửa gốc (~715 Stars, MIT): có biểu đồ Native, công thức toán, Speaker Notes & Animation.",
+      "tldrAnswer": "Slides Maker (addsumtech/slides_maker, ~715+ GitHub Stars, giấy phép MIT) biến bài báo khoa học, mã nguồn hoặc tài liệu kỹ thuật thành file PowerPoint (.pptx) chỉnh sửa gốc hoàn toàn, bao gồm biểu đồ native, công thức toán học, ghi chú diễn giả (Speaker Notes) và hiệu ứng click-build.",
+      "summary": "Tích hợp quy trình tự kiểm duyệt (critic review) trước khi xuất file PowerPoint, hỗ trợ cả hiệu ứng bấm chuột và ghi chú diễn giả.",
+      "authorOrg": "addsumtech (Open Source)",
+      "sourceRepo": "addsumtech/slides_maker",
+      "sourceUrl": "https://github.com/addsumtech/slides_maker",
+      "githubStars": "715+",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Codex",
+        "Antigravity",
+        "Cursor"
+      ],
+      "useCases": [
+        "Chuyển bài báo PDF hoặc tài liệu kỹ thuật thành slide bài giảng có Speaker Notes.",
+        "Tạo biểu đồ PowerPoint native (sửa được số liệu trong Excel nhúng) và công thức toán."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub `addsumtech/slides_maker`.",
+        "Cài đặt qua `npx skills add addsumtech/slides_maker`.",
+        "Cung cấp file bài báo hoặc tài liệu nguồn để xuất deck `.pptx`."
+      ],
+      "faqs": [
+        {
+          "q": "Skill này có tạo sẵn ghi chú thuyết trình (Speaker Notes) cho từng slide không?",
+          "a": "Có. Mỗi slide xuất ra đều có thể kèm phần Speaker Notes chi tiết để giảng viên hoặc sinh viên luyện tập trước khi trình bày."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": true
+    },
+    {
+      "slug": "consulting-mck-ppt-design",
+      "title": "Consulting PPT Design System (70 Layouts chuẩn McKinsey / BCG)",
+      "categoryName": "Thiết kế PowerPoint & Slide",
+      "shortDesc": "Hệ thống thiết kế PowerPoint chuẩn công ty tư vấn (~356+ Stars, Apache-2.0 & MIT): 70 mẫu layout, nguyên lý Kim tự tháp & Storyline.",
+      "tldrAnswer": "Consulting PPT Design System kết hợp hai kho kỹ năng (likaku/Mck-ppt-design-skill và andreworia/claude-powerpoint-skills) cung cấp 70 mẫu layout PowerPoint chuẩn McKinsey/BCG cùng 12 quy tắc xây dựng Storyline, chọn biểu đồ và Action Titles thuyết phục ban lãnh đạo.",
+      "summary": "Kết hợp `likaku/Mck-ppt-design-skill` (70 layout `python-pptx`) và `andreworia/claude-powerpoint-skills` (12 skill tư vấn chiến lược).",
+      "authorOrg": "likaku & Andrew Oria",
+      "sourceRepo": "likaku/Mck-ppt-design-skill",
+      "sourceUrl": "https://github.com/likaku/Mck-ppt-design-skill",
+      "githubStars": "356+ & 28+",
+      "license": "Apache-2.0 / MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Antigravity",
+        "Cursor",
+        "Gemini Skills"
+      ],
+      "useCases": [
+        "Thiết kế slide báo cáo chiến lược kinh doanh, phân tích thị trường và đề xuất giải pháp.",
+        "Áp dụng cấu trúc Kim tự tháp (Pyramid Principle) và chọn đúng loại biểu đồ (Waterfall, Mekko, Matrix)."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub `likaku/Mck-ppt-design-skill` và `andreworia/claude-powerpoint-skills`.",
+        "Cài đặt skill vào Claude Code/Antigravity hoặc nạp `SKILL.md` vào Gemini/ChatGPT.",
+        "Chọn các layout phù hợp (2x2 Matrix, Waterfall, Timeline) và xuất `.pptx`."
+      ],
+      "faqs": [
+        {
+          "q": "Bộ 70 layout này có phù hợp cho báo cáo doanh nghiệp Việt Nam không?",
+          "a": "Rất phù hợp. Phong cách Flat Design, bảng so sánh 2x2 và biểu đồ dữ liệu chuẩn McKinsey/BCG là ngôn ngữ trình bày phổ biến nhất tại các tập đoàn và công ty tư vấn."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "brand-docs-pptx-templates",
+      "title": "BrandDocs & Marp Slides (Giữ nguyên Template PPTX Trường/Công ty)",
+      "categoryName": "Thiết kế PowerPoint & Slide",
+      "shortDesc": "Học đúng file Template PowerPoint (.pptx) có sẵn của trường/công ty để sinh slide đúng nhận diện (~307+ Stars, MIT) + Marp Markdown Slides.",
+      "tldrAnswer": "BrandDocs & Marp Slides kết hợp ferdinandobons/brand-docs (~307 Stars, MIT) và robonuggets/marp-slides (~336 Stars), giúp AI Agent học cấu trúc file PowerPoint mẫu của trường đại học hoặc doanh nghiệp để xuất slide mới giữ nguyên logo, font chữ và màu sắc nhận diện.",
+      "summary": "Kết hợp `ferdinandobons/brand-docs` (học template `.pptx/.docx/.xlsx` sẵn có) và `robonuggets/marp-slides` (22 mẫu Marp deck).",
+      "authorOrg": "Ferdinandobons & RoboNuggets",
+      "sourceRepo": "ferdinandobons/brand-docs",
+      "sourceUrl": "https://github.com/ferdinandobons/brand-docs",
+      "githubStars": "307+ & 336+",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Codex",
+        "Antigravity",
+        "Cursor"
+      ],
+      "useCases": [
+        "Điền nội dung mới vào file template `.pptx` có sẵn logo và font chuẩn của cơ quan/trường học.",
+        "Chuyển nhanh ghi chú Markdown thành slide thuyết trình bằng Marp CLI."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub `ferdinandobons/brand-docs` và `robonuggets/marp-slides`.",
+        "Cài đặt `npx skills add ferdinandobons/brand-docs` vào dự án.",
+        "Đưa file `template.pptx` vào thư mục và yêu cầu AI sinh bộ slide mới theo đúng mẫu đó."
+      ],
+      "faqs": [
+        {
+          "q": "BrandDocs có giữ được logo và chân trang (footer) trong Slide Master cũ không?",
+          "a": "Có. Skill phân tích cấu trúc XML của file `.pptx` mẫu trước khi điền nội dung mới, giúp giữ nguyên Slide Master, logo và bảng màu."
         }
       ],
       "isMakeInVNE": false,
