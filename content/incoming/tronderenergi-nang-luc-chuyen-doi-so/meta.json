@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tronderenergi-nang-luc-chuyen-doi-so",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2026-12-01T20:05:33+07:00",
+  "reading_minutes": 7,
+  "title": {
+    "vi": "TrønderEnergi: Chuyển đổi số bắt đầu từ năng lực nào?",
+    "en": "TronderEnergi: Which Capabilities Enable Digital Transformation?"
+  },
+  "excerpt": {
+    "vi": "Case doanh nghiệp năng lượng Na Uy giúp biến lý thuyết năng lực động thành câu hỏi cụ thể về cơ hội, nguồn lực, đối tác và cách thay đổi quy trình.",
+    "en": "A Norwegian energy case turns dynamic capabilities theory into practical questions about opportunities, resources, partners and process changes."
+  },
+  "tldr": {
+    "vi": "Năng lực động gồm nhận diện cơ hội, huy động nguồn lực và tái cấu hình tổ chức. Case TrønderEnergi giúp nhìn chuyển đổi số như chuỗi quyết định và phối hợp. Đầu tư nền tảng chỉ có ý nghĩa khi doanh nghiệp biết dữ liệu phục vụ quyết định nào và ai chịu trách nhiệm thực hiện.",
+    "en": "Dynamic capabilities involve sensing opportunities, seizing them and transforming the organization. The TronderEnergi case frames digitalization as coordinated decisions. Platform investment needs a defined use for data and ownership of the resulting actions."
+  },
+  "seo": {
+    "title": {
+      "vi": "TrønderEnergi: Năng lực chuyển đổi số trong ngành điện",
+      "en": "TronderEnergi: Digital Capabilities in the Energy Sector"
+    },
+    "description": {
+      "vi": "Học lý thuyết năng lực động qua case TrønderEnergi: nhận diện cơ hội, huy động nguồn lực và thiết kế pilot chuyển đổi số có trách nhiệm.",
+      "en": "Apply dynamic capabilities theory through the TronderEnergi case: sensing opportunities, committing resources and designing an accountable digital pilot."
+    }
+  },
+  "featured_image": {
+    "file": "tronderenergi-nang-luc-chuyen-doi-so-cover.webp",
+    "alt": {
+      "vi": "Minh họa đội vận hành năng lượng đối chiếu dữ liệu turbine, dự báo và kế hoạch hành động.",
+      "en": "Illustration of an energy operations team connecting turbine data, forecasts and operational decisions."
+    },
+    "caption": {
+      "vi": "Minh họa khái niệm tạo bằng AI cho VNEconomics; không phải ảnh chụp triển khai thực tế.",
+      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment."
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Năng lực động có phải là kỹ năng dùng phần mềm không?",
+        "a": "Không chỉ vậy. Nó bao gồm khả năng nhận ra cơ hội, lựa chọn và huy động nguồn lực, rồi điều chỉnh cấu trúc, quy trình và cách phối hợp."
+      },
+      {
+        "q": "Nghiên cứu TrønderEnergi có chứng minh chuyển đổi số làm tăng lợi nhuận không?",
+        "a": "Thiết kế nghiên cứu trường hợp giúp phân tích cơ chế và bối cảnh, không tách được tác động nhân quả lên lợi nhuận để áp dụng chung."
+      }
+    ],
+    "en": [
+      {
+        "q": "Are dynamic capabilities just software skills?",
+        "a": "No. They include recognizing opportunities, selecting and mobilizing resources, and changing structures, processes and collaboration."
+      },
+      {
+        "q": "Does the TronderEnergi study prove a causal profit increase?",
+        "a": "The case design explains mechanisms and context. It does not isolate a causal profit effect that can be transferred to every organization."
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Idries, A., Krogstie, J., & Rajasekharan, J. Dynamic Capabilities in Electrical Energy Digitalization: A Case from the Norwegian Ecosystem",
+        "publisher": "Energies",
+        "url": "https://doi.org/10.3390/en15228342",
+        "published_at": "2022",
+        "accessed_at": "2026-12-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Idries, A., Krogstie, J., & Rajasekharan, J. Dynamic Capabilities in Electrical Energy Digitalization: A Case from the Norwegian Ecosystem",
+        "publisher": "Energies",
+        "url": "https://doi.org/10.3390/en15228342",
+        "published_at": "2022",
+        "accessed_at": "2026-12-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Doanh nghiệp đã có dự báo tốt nhưng không ai được quyền đổi kế hoạch theo dự báo. Nút thắt chính là gì?",
+      "options": [
+        "Thiếu thêm một dashboard",
+        "Cần tăng số lượng dữ liệu bất kể chất lượng",
+        "Chưa nối năng lực phân tích với quyền quyết định và quy trình",
+        "Dự báo chắc chắn vô dụng"
+      ],
+      "correctIndex": 2,
+      "explanation": "Giá trị xuất hiện khi tín hiệu dẫn đến hành động có trách nhiệm. Tái cấu hình quyền và quy trình là một phần của năng lực chuyển đổi.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "A business has useful forecasts but nobody may change the plan using them. What is the main bottleneck?",
+      "options": [
+        "It needs another dashboard",
+        "It needs more data regardless of quality",
+        "Analytics is disconnected from decision rights and processes",
+        "Forecasting must be useless"
+      ],
+      "correctIndex": 2,
+      "explanation": "Value requires an accountable action. Changing decision rights and processes is part of transformation capability.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

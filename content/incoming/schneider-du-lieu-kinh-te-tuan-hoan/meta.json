@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "schneider-du-lieu-kinh-te-tuan-hoan",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2026-12-01T20:05:33+07:00",
+  "reading_minutes": 7,
+  "title": {
+    "vi": "Schneider Electric: Dữ liệu vận hành hỗ trợ kinh tế tuần hoàn ra sao?",
+    "en": "Schneider Electric: Using Operating Data for Circular Decisions"
+  },
+  "excerpt": {
+    "vi": "Một nghiên cứu tại đơn vị thuộc Schneider Electric cho thấy chuyển đổi số và mục tiêu tuần hoàn cần năng lực địa phương, dữ liệu vận hành và cơ chế phối hợp.",
+    "en": "A Schneider Electric subsidiary study connects digital transformation and circularity with local capabilities, operational data and coordination."
+  },
+  "tldr": {
+    "vi": "Dữ liệu cảm biến chỉ hữu ích cho kinh tế tuần hoàn khi nối được tài sản, mức sử dụng tài nguyên và một quyết định có người chịu trách nhiệm. Case Schneider giúp xem xét quan hệ giữa công nghệ, năng lực chi nhánh và yêu cầu từ các bên liên quan; không chứng minh một mức tiết kiệm chung.",
+    "en": "Sensor data supports circularity when it connects assets and resource use to an accountable decision. The Schneider case highlights technology, subsidiary capabilities and stakeholder demands, rather than proving a universal savings rate."
+  },
+  "seo": {
+    "title": {
+      "vi": "Schneider Electric: Dữ liệu cho kinh tế tuần hoàn",
+      "en": "Schneider Electric: Data for Circular Economy Decisions"
+    },
+    "description": {
+      "vi": "Phân tích case Schneider Electric: nối dữ liệu IoT với quyết định về tài nguyên, năng lực chi nhánh và cách đo một pilot kinh tế tuần hoàn.",
+      "en": "Explore how IoT data, local capabilities and stakeholder demands shape circular decisions through a Schneider Electric subsidiary case."
+    }
+  },
+  "featured_image": {
+    "file": "schneider-du-lieu-kinh-te-tuan-hoan-cover.webp",
+    "alt": {
+      "vi": "Minh họa kỹ thuật viên đối chiếu tình trạng thiết bị, dữ liệu cảm biến và phương án sửa chữa tái sử dụng.",
+      "en": "Illustration of technicians reviewing asset condition, sensor data and repair or reuse options."
+    },
+    "caption": {
+      "vi": "Minh họa khái niệm tạo bằng AI cho VNEconomics; không phải ảnh chụp triển khai thực tế.",
+      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment."
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Gắn cảm biến có đồng nghĩa với kinh tế tuần hoàn không?",
+        "a": "Không. Cần chứng minh dữ liệu dẫn tới quyết định kéo dài sử dụng, giảm lãng phí hoặc thu hồi có giá trị, đồng thời đo cả tài nguyên phát sinh từ giải pháp."
+      },
+      {
+        "q": "Có thể dùng cùng KPI cho mọi chi nhánh không?",
+        "a": "Nên thống nhất định nghĩa và đơn vị đo, nhưng phải xét sản lượng, cơ cấu sản phẩm, tuổi thiết bị và điều kiện vận hành trước khi so sánh."
+      }
+    ],
+    "en": [
+      {
+        "q": "Does installing sensors establish circularity?",
+        "a": "No. Data must lead to decisions about useful life, waste or value recovery. Resource costs introduced by the solution also need to be measured."
+      },
+      {
+        "q": "Can every subsidiary use the same KPI?",
+        "a": "Definitions and units should be consistent, but comparisons must account for output, product mix, equipment age and operating conditions."
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Pozzoli, M., Nastari, R., Pisano, S., & Schiavone, F. Do local subsidiaries have unique characteristics in strategies, knowledge, and digital transformation efforts to achieve circular economy goals?",
+        "publisher": "Journal of Innovation & Knowledge",
+        "url": "https://doi.org/10.1016/j.jik.2025.100802",
+        "published_at": "2025",
+        "accessed_at": "2026-12-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Pozzoli, M., Nastari, R., Pisano, S., & Schiavone, F. Do local subsidiaries have unique characteristics in strategies, knowledge, and digital transformation efforts to achieve circular economy goals?",
+        "publisher": "Journal of Innovation & Knowledge",
+        "url": "https://doi.org/10.1016/j.jik.2025.100802",
+        "published_at": "2025",
+        "accessed_at": "2026-12-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Chi nhánh giảm tổng điện năng vì sản lượng giảm. Có thể kết luận dự án số nâng hiệu quả tài nguyên chưa?",
+      "options": [
+        "Có, vì tổng điện giảm",
+        "Có, nếu dashboard có dữ liệu thời gian thực",
+        "Chưa; cần chuẩn hóa theo hoạt động và kiểm tra yếu tố thay đổi",
+        "Không cần đo nếu thiết bị có cảm biến"
+      ],
+      "correctIndex": 2,
+      "explanation": "Tổng tiêu thụ chịu ảnh hưởng của sản lượng và điều kiện vận hành. Phải so sánh trên cơ sở tương đương trước khi quy kết hiệu quả.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "A subsidiary uses less electricity after output falls. Does this establish better resource efficiency from digitalization?",
+      "options": [
+        "Yes, because total consumption fell",
+        "Yes, if the dashboard updates in real time",
+        "Not yet; normalize for activity and examine other changes",
+        "Sensors make further measurement unnecessary"
+      ],
+      "correctIndex": 2,
+      "explanation": "Output and operating conditions affect total consumption. Comparable conditions are needed before attributing an improvement.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

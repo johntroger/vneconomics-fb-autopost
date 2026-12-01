@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "volvo-circulor-ho-chieu-pin",
+  "pillar_slug": "blockchain-tai-san-so",
+  "published_at": "2026-12-01T20:05:33+07:00",
+  "reading_minutes": 7,
+  "title": {
+    "vi": "Volvo và Circulor: Hộ chiếu pin nối dữ liệu với vật liệu thế nào?",
+    "en": "Volvo and Circulor: Connecting Battery Data to Physical Materials"
+  },
+  "excerpt": {
+    "vi": "Hộ chiếu pin cần theo dõi cả nguồn gốc lẫn biến đổi vật liệu. Case Volvo và Circulor giúp phân biệt lịch sử dữ liệu với bằng chứng xác thực ngoài đời.",
+    "en": "Battery passports need to follow material provenance and transformation. The Volvo and Circulor case separates a data history from evidence about physical materials."
+  },
+  "tldr": {
+    "vi": "Hộ chiếu pin liên kết định danh với dữ liệu vòng đời để các bên đánh giá nguồn gốc, sử dụng và thu hồi. Blockchain có thể hỗ trợ chia sẻ lịch sử nhưng không xác nhận dữ liệu đầu vào. Cần kiểm tra vật lý, quy tắc tách/gộp lô và trách nhiệm sửa sai.",
+    "en": "A battery passport connects identifiers to lifecycle data for provenance, use and recovery decisions. Blockchain can support a shared history but cannot validate physical inputs. Lot transformations, physical checks and correction ownership remain essential."
+  },
+  "seo": {
+    "title": {
+      "vi": "Hộ chiếu pin: Bài học truy xuất từ Volvo và Circulor",
+      "en": "Battery Passports: Lessons from Volvo and Circulor"
+    },
+    "description": {
+      "vi": "Từ case Volvo–Circulor và nghiên cứu hộ chiếu pin, tìm hiểu định danh, tách gộp lô, quyền dữ liệu và cách kiểm tra truy xuất vật liệu.",
+      "en": "Learn how battery passports connect identifiers, lot transformations and lifecycle data, using research and the Volvo-Circulor traceability case."
+    }
+  },
+  "featured_image": {
+    "file": "volvo-circulor-ho-chieu-pin-cover.webp",
+    "alt": {
+      "vi": "Minh họa kỹ sư đối chiếu mô-đun pin với dữ liệu nguồn gốc và các chặng biến đổi vật liệu.",
+      "en": "Illustration of an engineer matching a battery module to provenance records and material transformation stages."
+    },
+    "caption": {
+      "vi": "Minh họa khái niệm tạo bằng AI cho VNEconomics; không phải ảnh chụp triển khai thực tế.",
+      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment."
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Hộ chiếu pin có bắt buộc phải dùng blockchain không?",
+        "a": "Về mặt khái niệm, hộ chiếu pin cần định danh và dữ liệu vòng đời đáng tin. Kiến trúc có thể khác nhau; việc chọn blockchain cần dựa trên yêu cầu phối hợp, kiểm soát và chi phí."
+      },
+      {
+        "q": "Có lịch sử trên blockchain đã đủ chứng minh vật liệu có nguồn gốc có trách nhiệm chưa?",
+        "a": "Chưa đủ. Cần bằng chứng ngoài hệ thống, kiểm tra nhà cung cấp và cách liên kết lô vật lý với bản ghi số. Dữ liệu sai vẫn có thể được ghi vào sổ cái."
+      }
+    ],
+    "en": [
+      {
+        "q": "Does a battery passport have to use blockchain?",
+        "a": "Conceptually, it needs reliable identifiers and lifecycle data. Architecture should follow collaboration, control and cost requirements; blockchain is one possible choice."
+      },
+      {
+        "q": "Does a blockchain history prove responsible material sourcing?",
+        "a": "No. Supplier checks, external evidence and a reliable link between physical lots and digital records remain necessary. Incorrect inputs can still be recorded."
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Berger, K., Schoggl, J.-P., & Baumgartner, R. J. Digital battery passports to enable circular and sustainable value chains: Conceptualization and use cases",
+        "publisher": "Journal of Cleaner Production",
+        "url": "https://doi.org/10.1016/j.jclepro.2022.131492",
+        "published_at": "2022",
+        "accessed_at": "2026-12-01"
+      },
+      {
+        "title": "Volvo Cars invests in blockchain technology firm Circulor",
+        "publisher": "Volvo Cars",
+        "url": "https://www.volvocars.com/intl/media/press-releases/694015D900D5CAE4/",
+        "published_at": "2020",
+        "accessed_at": "2026-12-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Berger, K., Schoggl, J.-P., & Baumgartner, R. J. Digital battery passports to enable circular and sustainable value chains: Conceptualization and use cases",
+        "publisher": "Journal of Cleaner Production",
+        "url": "https://doi.org/10.1016/j.jclepro.2022.131492",
+        "published_at": "2022",
+        "accessed_at": "2026-12-01"
+      },
+      {
+        "title": "Volvo Cars invests in blockchain technology firm Circulor",
+        "publisher": "Volvo Cars",
+        "url": "https://www.volvocars.com/intl/media/press-releases/694015D900D5CAE4/",
+        "published_at": "2020",
+        "accessed_at": "2026-12-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Một lô nguyên liệu được chia cho hai nhà máy. Hộ chiếu pin cần bổ sung gì để duy trì truy xuất?",
+      "options": [
+        "Chỉ sao chép mã lô cũ cho mọi sản phẩm",
+        "Quan hệ lô cha–con, lượng phân bổ và bằng chứng kiểm tra",
+        "Xóa bản ghi cũ để tránh dữ liệu trùng",
+        "Chỉ công khai ảnh của nhà cung cấp"
+      ],
+      "correctIndex": 1,
+      "explanation": "Truy xuất phải theo được biến đổi vật liệu và kiểm tra liên kết vật lý, không chỉ giữ một mã định danh.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "A material lot is split between two plants. What preserves traceability?",
+      "options": [
+        "Copying the old identifier to every product",
+        "Parent-child lot links, allocated quantities and verification evidence",
+        "Deleting the original record to prevent duplicates",
+        "Publishing only a supplier photograph"
+      ],
+      "correctIndex": 1,
+      "explanation": "Traceability must follow transformations and the physical link, rather than merely retain an identifier.",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

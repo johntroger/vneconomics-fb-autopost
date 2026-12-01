@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "wfp-building-blocks-phoi-hop-cuu-tro",
+  "pillar_slug": "blockchain-tai-san-so",
+  "published_at": "2026-12-01T20:05:33+07:00",
+  "reading_minutes": 7,
+  "title": {
+    "vi": "WFP Building Blocks: Phối hợp cứu trợ mà không đánh đổi quyền riêng tư",
+    "en": "WFP Building Blocks: Coordinating Aid While Protecting Privacy"
+  },
+  "excerpt": {
+    "vi": "Building Blocks đặt ra bài toán phối hợp giữa nhiều tổ chức cứu trợ. Phân tích nghiên cứu và case WFP để thiết kế chia sẻ tối thiểu, xử lý trùng và cơ chế khiếu nại.",
+    "en": "Building Blocks addresses coordination among aid organizations. Research and the WFP case inform minimal disclosure, overlap checks and appeal mechanisms."
+  },
+  "tldr": {
+    "vi": "Mạng phối hợp cứu trợ có thể hỗ trợ đối chiếu quyền lợi và giao dịch giữa tổ chức. Tuy nhiên, hai khoản hỗ trợ cho cùng một hộ chưa chắc là trùng sai. Phải xác định mục đích, thời gian và điều kiện chương trình, đồng thời bảo vệ dữ liệu và duy trì quyền xem xét thủ công.",
+    "en": "An aid network can help organizations reconcile entitlements and transactions. Two payments to one household are not automatically an error. Program purpose, timing and eligibility must be explicit, with data protection and manual review available."
+  },
+  "seo": {
+    "title": {
+      "vi": "WFP Building Blocks: Blockchain phối hợp cứu trợ ra sao?",
+      "en": "WFP Building Blocks: Blockchain for Aid Coordination"
+    },
+    "description": {
+      "vi": "Tìm hiểu WFP Building Blocks qua nghiên cứu blockchain nhân đạo: phối hợp dữ liệu, quyền riêng tư, phát hiện trùng và xử lý ngoại lệ.",
+      "en": "Examine WFP Building Blocks through humanitarian blockchain research, focusing on coordination, privacy, overlap checks and exception handling."
+    }
+  },
+  "featured_image": {
+    "file": "wfp-building-blocks-phoi-hop-cuu-tro-cover.webp",
+    "alt": {
+      "vi": "Minh họa nhân viên cứu trợ phối hợp thông tin hỗ trợ với các tổ chức qua mạng có phân quyền.",
+      "en": "Illustration of aid staff coordinating assistance information across organizations through a permissioned network."
+    },
+    "caption": {
+      "vi": "Minh họa khái niệm tạo bằng AI cho VNEconomics; không phải ảnh chụp triển khai thực tế.",
+      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment."
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Một hộ nhận hai khoản hỗ trợ có luôn là trùng lặp sai không?",
+        "a": "Không. Hai chương trình có thể hỗ trợ mục đích hoặc giai đoạn khác nhau. Chỉ đánh giá trùng sau khi xét quy tắc chương trình và bằng chứng phù hợp."
+      },
+      {
+        "q": "Có nên đưa thông tin cá nhân đầy đủ lên sổ cái chung?",
+        "a": "Không nên mặc định như vậy. Thiết kế cần tối thiểu hóa dữ liệu, phân quyền và đánh giá rủi ro nhận diện; lưu lịch sử không có nghĩa phải công khai danh tính."
+      }
+    ],
+    "en": [
+      {
+        "q": "Are two payments to one household always an error?",
+        "a": "No. Programs may support different needs or periods. Assess overlap against program rules and appropriate evidence."
+      },
+      {
+        "q": "Should a shared ledger contain full personal details?",
+        "a": "Do not assume it should. Minimize data, restrict access and assess identification risks. A shared history does not require public identities."
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Baharmand, H., Saeed, N., Comes, T., & Lauras, M. Developing a framework for designing humanitarian blockchain projects",
+        "publisher": "Computers in Industry",
+        "url": "https://doi.org/10.1016/j.compind.2021.103487",
+        "published_at": "2021",
+        "accessed_at": "2026-12-01"
+      },
+      {
+        "title": "How the Building Blocks blockchain network is transforming humanitarian aid",
+        "publisher": "WFP / UN Innovation Network",
+        "url": "https://www.uninnovation.network/blog/how-the-building-blocks-blockchain-network-is-transforming-humanitarian-aid",
+        "published_at": "2026-02-28",
+        "accessed_at": "2026-12-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Baharmand, H., Saeed, N., Comes, T., & Lauras, M. Developing a framework for designing humanitarian blockchain projects",
+        "publisher": "Computers in Industry",
+        "url": "https://doi.org/10.1016/j.compind.2021.103487",
+        "published_at": "2021",
+        "accessed_at": "2026-12-01"
+      },
+      {
+        "title": "How the Building Blocks blockchain network is transforming humanitarian aid",
+        "publisher": "WFP / UN Innovation Network",
+        "url": "https://www.uninnovation.network/blog/how-the-building-blocks-blockchain-network-is-transforming-humanitarian-aid",
+        "published_at": "2026-02-28",
+        "accessed_at": "2026-12-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Hệ thống thấy một hộ đã nhận hỗ trợ từ tổ chức khác. Hành động phù hợp nhất là gì?",
+      "options": [
+        "Tự động từ chối mọi hỗ trợ mới",
+        "Công khai danh tính để các bên tự kiểm tra",
+        "Xóa khoản hỗ trợ trước khỏi lịch sử",
+        "Kiểm tra mục đích, kỳ hỗ trợ, quy tắc và chuyển xem xét khi cần"
+      ],
+      "correctIndex": 3,
+      "explanation": "Trùng định danh không đồng nghĩa trùng quyền lợi sai. Quyết định phải theo chương trình và có đường xử lý ngoại lệ.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "A system finds that a household received aid from another organization. What is the best response?",
+      "options": [
+        "Automatically reject all new assistance",
+        "Publish the identity for open checking",
+        "Delete the earlier payment record",
+        "Check purpose, period and rules, with review where needed"
+      ],
+      "correctIndex": 3,
+      "explanation": "An identity match does not establish an improper duplicate. Program rules and exception handling must guide decisions.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

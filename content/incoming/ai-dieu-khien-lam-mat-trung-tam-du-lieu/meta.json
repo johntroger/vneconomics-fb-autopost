@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ai-dieu-khien-lam-mat-trung-tam-du-lieu",
+  "pillar_slug": "ai-cong-nghe",
+  "published_at": "2026-12-01T20:05:33+07:00",
+  "reading_minutes": 7,
+  "title": {
+    "vi": "AI làm mát trung tâm dữ liệu: Tiết kiệm điện trong giới hạn an toàn",
+    "en": "AI for Data Center Cooling: Energy Savings Within Safety Limits"
+  },
+  "excerpt": {
+    "vi": "Kết hợp tổng quan Applied Energy với nghiên cứu triển khai của Google để xem AI học điều khiển làm mát, cách đo điện năng và lý do phải có cơ chế can thiệp.",
+    "en": "Combine an Applied Energy review with Google deployment research to examine learning-based cooling, energy measurement and operator intervention."
+  },
+  "tldr": {
+    "vi": "AI điều khiển làm mát chọn hành động dựa trên trạng thái hệ thống và phản hồi. Mục tiêu tiết kiệm phải nằm trong giới hạn nhiệt độ, thiết bị và độ sẵn sàng. Trước khi tự động hóa, cần kiểm tra cảm biến, thử ở chế độ quan sát và so điện năng trong điều kiện tải, thời tiết tương đương.",
+    "en": "Learning-based cooling selects actions from system state and feedback. Energy objectives must respect thermal, equipment and availability limits. Validate sensors, observe recommendations first and compare energy under similar IT load and weather conditions."
+  },
+  "seo": {
+    "title": {
+      "vi": "AI làm mát trung tâm dữ liệu: Cách thử và đo hiệu quả",
+      "en": "AI Data Center Cooling: Testing Performance and Safety"
+    },
+    "description": {
+      "vi": "AI và học tăng cường cho làm mát trung tâm dữ liệu: hiểu cơ chế, đối chiếu case Google và thiết kế pilot có giới hạn an toàn.",
+      "en": "Understand AI cooling and reinforcement learning through research and the Google case, with practical guidance on baselines, constraints and pilot design."
+    }
+  },
+  "featured_image": {
+    "file": "ai-dieu-khien-lam-mat-trung-tam-du-lieu-cover.webp",
+    "alt": {
+      "vi": "Minh họa kỹ sư giám sát nhiệt độ, luồng khí và đề xuất điều khiển tại trung tâm dữ liệu.",
+      "en": "Illustration of an engineer monitoring temperature, airflow and control recommendations in a data center."
+    },
+    "caption": {
+      "vi": "Minh họa khái niệm tạo bằng AI cho VNEconomics; không phải ảnh chụp triển khai thực tế.",
+      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment."
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "PUE giảm có đủ chứng minh AI tiết kiệm điện không?",
+        "a": "Chưa đủ. Cần xem điện năng tuyệt đối, tải IT, thời tiết, phạm vi đo và chất lượng dịch vụ. Một tỷ số có thể thay đổi do mẫu số hoặc điều kiện vận hành."
+      },
+      {
+        "q": "Có nên cho AI tự thử mọi cách điều khiển?",
+        "a": "Không. Cần giới hạn hành động do kỹ sư phê duyệt, cơ chế kiểm tra và khả năng quay về bộ điều khiển đã được xác nhận khi tín hiệu hoặc kết quả bất thường."
+      }
+    ],
+    "en": [
+      {
+        "q": "Does lower PUE prove AI saved energy?",
+        "a": "Not by itself. Examine absolute energy, IT load, weather, measurement boundaries and service quality. Changes in the denominator can affect the ratio."
+      },
+      {
+        "q": "Should AI freely explore control actions?",
+        "a": "No. Engineers should define the permitted actions and checks, with a route back to a validated controller when signals or outcomes become abnormal."
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Kahil, H., Sharma, S., Valisuo, P., & Elmusrati, M. Reinforcement learning for data center energy efficiency optimization: A systematic literature review and research roadmap",
+        "publisher": "Applied Energy",
+        "url": "https://doi.org/10.1016/j.apenergy.2025.125734",
+        "published_at": "2025",
+        "accessed_at": "2026-12-01"
+      },
+      {
+        "title": "Lazic, N., et al. Data Center Cooling using Model-predictive Control",
+        "publisher": "NeurIPS / Google Research",
+        "url": "https://research.google/pubs/data-center-cooling-using-model-predictive-control/",
+        "published_at": "2018",
+        "accessed_at": "2026-12-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Kahil, H., Sharma, S., Valisuo, P., & Elmusrati, M. Reinforcement learning for data center energy efficiency optimization: A systematic literature review and research roadmap",
+        "publisher": "Applied Energy",
+        "url": "https://doi.org/10.1016/j.apenergy.2025.125734",
+        "published_at": "2025",
+        "accessed_at": "2026-12-01"
+      },
+      {
+        "title": "Lazic, N., et al. Data Center Cooling using Model-predictive Control",
+        "publisher": "NeurIPS / Google Research",
+        "url": "https://research.google/pubs/data-center-cooling-using-model-predictive-control/",
+        "published_at": "2018",
+        "accessed_at": "2026-12-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Pilot làm mát dùng ít điện hơn vào tuần có tải IT thấp và trời mát. Kết luận nào phù hợp?",
+      "options": [
+        "AI chắc chắn hiệu quả hơn",
+        "Cần chuẩn hóa tải và thời tiết, kiểm tra an toàn trước khi quy kết",
+        "Chỉ cần công bố phần trăm điện giảm",
+        "Nên bỏ giới hạn nhiệt để giảm điện thêm"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tải và thời tiết có thể giải thích thay đổi điện năng. Phải so sánh điều kiện tương đương và giữ giới hạn vận hành.",
+      "diagnosticTag": "ao-giac-ai"
+    },
+    "en": {
+      "prompt": "A cooling pilot uses less electricity during a cooler week with lower IT load. What follows?",
+      "options": [
+        "AI is definitely more efficient",
+        "Normalize load and weather and check safety before attribution",
+        "Publish only the percentage reduction",
+        "Remove thermal limits for further savings"
+      ],
+      "correctIndex": 1,
+      "explanation": "Load and weather may explain the energy change. Compare similar conditions while maintaining operating constraints.",
+      "diagnosticTag": "ao-giac-ai"
+    }
+  }
+}

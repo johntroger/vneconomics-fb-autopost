@@ -1,0 +1,26 @@
+<h2>This is a physical control problem</h2>
+<p>Reducing cooling power may save electricity immediately while creating a hot spot elsewhere. A useful controller balances energy with thermal limits and service availability. It participates in a feedback loop between measurements, actions and subsequent system states.</p>
+<h2>Connect review evidence with a deployment case</h2>
+<p><a href="https://doi.org/10.1016/j.apenergy.2025.125734">Kahil and colleagues (2025)</a> systematically review reinforcement learning for data-center energy efficiency. Different environments and evaluation methods prevent a single saving percentage from becoming a general benchmark. <a href="https://research.google/pubs/data-center-cooling-using-model-predictive-control/">Lazic and colleagues (2018)</a> describe Google work on cooling control using a learned model. The review maps methods; the deployment study concerns a particular physical setting.</p>
+<h2>Translate learning into bounded actions</h2>
+<p>A comparable design could use temperatures, airflow, equipment states, IT load and ambient conditions as inputs. Actions adjust approved setpoints. Feedback evaluates energy and constraint violations. Rewarding energy reduction without representing hot spots or delayed responses can encourage unsuitable behavior.</p>
+<p>Sensors drift, equipment changes and workloads move. A policy learned from historical conditions can become unreliable. Operators need to know when recommendations lack support and who may override them. Site-specific limits require engineering approval rather than extrapolation from a paper.</p>
+<h2>Establish a comparable baseline</h2>
+<p>Suppose the pilot week is cooler than the preceding week. Lower electricity alone does not establish an AI effect. Keep measurement boundaries and intervals consistent and record load, ambient conditions and operating modes. Disclose conditions that cannot be compared. PUE is useful but does not replace absolute energy and service measures.</p>
+<h2>Give the pilot a clear stopping rule</h2>
+<p>Validate sensors and time synchronization first. Generate recommendations in observation mode and compare them with operator decisions. Move to a narrow control scope only after testing action bounds, intervention rights and the fallback controller. Unrestricted exploration is inappropriate for a live facility.</p>
+<p>Track cooling and total electricity, IT load, adverse thermal conditions, interventions and recovery time. Include sensing, integration, model monitoring and engineering labor. Evaluate different load states rather than hiding difficult hours in an average. These are proposed pilot measures, not a claim about Google's exact dashboard.</p>
+<h2>Compare with a strong simple alternative</h2>
+<p>If airflow management or sensor reliability is poor, improve those foundations first. Compare AI with a properly tuned existing controller. Expand only when benefits survive fair comparison and operators can monitor, explain and stop the system.</p>
+<h2>Frequently asked questions</h2>
+<h3>Does lower PUE prove AI saved energy?</h3>
+<p>Not by itself. Examine absolute energy, IT load, weather, measurement boundaries and service quality. Changes in the denominator can affect the ratio.</p>
+<h3>Should AI freely explore control actions?</h3>
+<p>No. Engineers should define the permitted actions and checks, with a route back to a validated controller when signals or outcomes become abnormal.</p>
+<h2>Related reading</h2>
+<ul><li><a href="https://vneconomics.com/ai-camera-phat-hien-loi-day-chuyen/">AI in production and human intervention</a></li>
+<li><a href="https://vneconomics.com/bmw-digital-twin-thu-thay-doi-nha-may/">Digital twins and physical validation</a></li></ul>
+<h2>References</h2>
+<ol><li>Kahil, H., Sharma, S., Valisuo, P., &amp; Elmusrati, M. Reinforcement learning for data center energy efficiency optimization: A systematic literature review and research roadmap (2025). Applied Energy. <a href="https://doi.org/10.1016/j.apenergy.2025.125734">DOI / original source</a> · <a href="https://www.theseus.fi/server/api/core/bitstreams/ca64f006-4788-469c-a27e-043153959ab6/content">Read full text</a>.</li>
+<li>Lazic, N., et al. Data Center Cooling using Model-predictive Control (2018). NeurIPS / Google Research. <a href="https://research.google/pubs/data-center-cooling-using-model-predictive-control/">DOI / original source</a> · <a href="https://storage.googleapis.com/gweb-research2023-media/pubtools/4715.pdf">Read full text</a>.</li></ol>
+<p><em>The cover is an AI-generated conceptual illustration, not a photograph of the actual system. Pilot steps are VNEconomics analytical proposals, not results established by the cited studies.</em></p>

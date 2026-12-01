@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "alipay-ai-phat-hien-gian-lan",
+  "pillar_slug": "ai-cong-nghe",
+  "published_at": "2026-12-01T20:05:33+07:00",
+  "reading_minutes": 7,
+  "title": {
+    "vi": "Alipay: AI phát hiện gian lận mà không chặn nhầm khách hàng ra sao?",
+    "en": "Alipay: Detecting Fraud Without Blocking Legitimate Customers"
+  },
+  "excerpt": {
+    "vi": "Từ nghiên cứu về Alibaba và Alipay năm 2015, phân tích cách kết hợp dữ liệu, mô hình và kiểm tra thủ công để kiểm soát gian lận mà vẫn giữ trải nghiệm thanh toán.",
+    "en": "A historical Alibaba and Alipay study shows how data, models and manual review can support fraud control while protecting legitimate payment journeys."
+  },
+  "tldr": {
+    "vi": "AI chống gian lận nên tạo tín hiệu để chọn hành động phù hợp: cho qua, xác minh thêm hoặc chuyển chuyên viên. Case Alipay cho thấy cần nhiều lớp kiểm soát. Khi áp dụng, phải đo cả gian lận bỏ sót, khách bị chặn nhầm và chi phí vận hành trên dữ liệu có thứ tự thời gian.",
+    "en": "Fraud AI should inform an action: approve, request verification or send to a reviewer. The Alipay case illustrates layered controls. A pilot should measure missed fraud, legitimate customers blocked and operating costs using time-ordered data."
+  },
+  "seo": {
+    "title": {
+      "vi": "Alipay: AI phát hiện gian lận và bài toán chặn nhầm",
+      "en": "Alipay Fraud Detection: Managing False Positives"
+    },
+    "description": {
+      "vi": "Phân tích AI chống gian lận qua case Alipay: kiểm soát nhiều lớp, chi phí chặn nhầm và cách thử mô hình trên dữ liệu theo thời gian.",
+      "en": "Explore layered fraud controls through the Alipay case, with practical guidance on false positives, delayed labels and time-based model evaluation."
+    }
+  },
+  "featured_image": {
+    "file": "alipay-ai-phat-hien-gian-lan-cover.webp",
+    "alt": {
+      "vi": "Minh họa chuyên viên xem tín hiệu rủi ro thanh toán và phân luồng giao dịch cần xác minh.",
+      "en": "Illustration of an analyst reviewing payment risk signals and routing transactions for verification."
+    },
+    "caption": {
+      "vi": "Minh họa khái niệm tạo bằng AI cho VNEconomics; không phải ảnh chụp triển khai thực tế.",
+      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment."
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Độ chính xác cao có đủ để chọn mô hình chống gian lận không?",
+        "a": "Chưa đủ. Nếu gian lận hiếm, dự đoán mọi giao dịch đều hợp lệ vẫn có thể cho độ chính xác cao. Cần đo precision, recall, tổn thất và ảnh hưởng tới khách hợp lệ."
+      },
+      {
+        "q": "Có nên chặn mọi giao dịch bị mô hình gắn cờ?",
+        "a": "Nên phân tầng hành động theo mức rủi ro, giá trị giao dịch và độ tin cậy của tín hiệu. Một số trường hợp phù hợp với xác minh bổ sung hoặc kiểm tra thủ công hơn là từ chối ngay."
+      }
+    ],
+    "en": [
+      {
+        "q": "Is high accuracy enough to select a fraud model?",
+        "a": "No. Rare fraud can make an always-legitimate prediction look accurate. Evaluate precision, recall, losses and the impact on legitimate customers."
+      },
+      {
+        "q": "Should every flagged payment be blocked?",
+        "a": "Choose actions according to risk, transaction value and signal reliability. Additional verification or manual review may be more appropriate than an immediate rejection."
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Chen, J., Tao, Y., Wang, H., & Chen, T. Big data based fraud risk management at Alibaba",
+        "publisher": "The Journal of Finance and Data Science",
+        "url": "https://doi.org/10.1016/j.jfds.2015.03.001",
+        "published_at": "2015",
+        "accessed_at": "2026-12-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Chen, J., Tao, Y., Wang, H., & Chen, T. Big data based fraud risk management at Alibaba",
+        "publisher": "The Journal of Finance and Data Science",
+        "url": "https://doi.org/10.1016/j.jfds.2015.03.001",
+        "published_at": "2015",
+        "accessed_at": "2026-12-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Mô hình có tỷ lệ phát hiện gian lận cao nhưng làm nhiều khách thật bỏ thanh toán. Nên đánh giá lại điều gì?",
+      "options": [
+        "Chỉ tăng độ phức tạp của mô hình",
+        "Đổi tên điểm rủi ro thành độ tin cậy",
+        "Ngưỡng và hành động theo chi phí bỏ sót, chặn nhầm và xác minh",
+        "Loại toàn bộ giao dịch bị khiếu nại khỏi đánh giá"
+      ],
+      "correctIndex": 2,
+      "explanation": "Phát hiện là đầu vào của quyết định. Phải cân bằng tổn thất gian lận với chi phí chặn nhầm và chi phí xử lý.",
+      "diagnosticTag": "ao-giac-ai"
+    },
+    "en": {
+      "prompt": "A model catches fraud but makes many legitimate customers abandon payment. What should be reassessed?",
+      "options": [
+        "Only the complexity of the model",
+        "The name assigned to the risk score",
+        "Thresholds and actions using missed-fraud, false-positive and verification costs",
+        "Removing all disputed transactions from evaluation"
+      ],
+      "correctIndex": 2,
+      "explanation": "Detection informs a decision. Fraud losses must be balanced against false positives and handling costs.",
+      "diagnosticTag": "ao-giac-ai"
+    }
+  }
+}

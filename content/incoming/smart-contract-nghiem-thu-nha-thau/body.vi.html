@@ -1,0 +1,25 @@
+<h2>Đã làm xong chưa đồng nghĩa đã đủ điều kiện thanh toán</h2>
+<p>Một hạng mục đã thi công xong về khối lượng nhưng còn chờ kết quả kiểm tra chất lượng. Trong tình huống minh họa này, tự động giải ngân ngay khi có báo cáo tiến độ sẽ bỏ qua một điều kiện quan trọng. Smart contract chỉ thực thi điều kiện đã được biểu diễn bằng dữ liệu; nó không tự đi ra công trường để xác nhận chất lượng.</p>
+<h2>Nghiên cứu BIM–blockchain đã làm đến đâu?</h2>
+<p><a href="https://doi.org/10.1038/s41598-023-37353-0">Kamel, Bakhoum và Marzouk (2023)</a> đề xuất khung kết hợp BIM với blockchain, sử dụng dữ liệu một dự án bệnh viện tại Cairo và mô phỏng thanh toán trên Ethereum. BIM hỗ trợ gắn thông tin công việc với mô hình, còn smart contract biểu diễn các bước xử lý. Cần giữ đúng mức bằng chứng: dữ liệu dự án thực không có nghĩa mọi khoản thanh toán đã được thực hiện bằng hệ thống trong hoạt động thương mại.</p>
+<h2>Cơ chế ứng dụng: từ hạng mục đến trạng thái được phê duyệt</h2>
+<p>Một thiết kế có thể liên kết mã hạng mục trong BIM với khối lượng hợp đồng, hồ sơ thực hiện và điều kiện nghiệm thu. Bên có thẩm quyền xác nhận bằng chứng, sau đó hệ thống chuyển trạng thái để lập yêu cầu thanh toán. Nên phân biệt các trạng thái đã nộp, đang kiểm tra, được chấp nhận, đang tranh chấp và đã thanh toán. Việc gộp tất cả thành một cờ hoàn thành làm mất thông tin cần cho kiểm soát.</p>
+<p>Nếu khối lượng thay đổi, phải biết phiên bản phạm vi nào có hiệu lực. Nếu chỉ một phần bị tranh chấp, thiết kế cần thể hiện phần đó thay vì tự động coi toàn bộ hồ sơ đúng hoặc sai. Những điều kiện cụ thể phải được các bên và người phụ trách hợp đồng xác nhận trước khi chuyển thành logic phần mềm; đoạn mã không tự thay thế thỏa thuận và thẩm quyền nghiệm thu.</p>
+<h2>Điểm khó nằm ở cầu nối từ công trường vào hệ thống</h2>
+<p>Dữ liệu ngoài chuỗi có thể đến từ kỹ sư, cảm biến hoặc hệ thống quản lý hồ sơ. Cần xác thực nguồn, thời điểm, phiên bản và quyền phê duyệt. Một chữ ký chỉ chứng minh ai đã ký trong cơ chế xác thực tương ứng; nó không tự chứng minh phép đo ngoài hiện trường chính xác. Thiết kế nên giữ liên kết tới bằng chứng được quản lý, nhật ký điều chỉnh và lý do từ chối.</p>
+<h2>Pilot bắt đầu từ hồ sơ, không từ chuyển tiền thật</h2>
+<p>Đề xuất chọn một nhóm hạng mục nhỏ và chạy song song với quy trình hiện hành. Dùng môi trường thử để ghi trạng thái và mô phỏng điều kiện. Tạo trường hợp thiếu kết quả kiểm tra, nộp hồ sơ hai lần, thay đổi khối lượng, phê duyệt sai quyền và tranh chấp một phần. Đối chiếu kết quả với người quản lý dự án trước khi cân nhắc phạm vi tự động hóa cao hơn.</p>
+<p>Theo dõi thời gian chuẩn bị hồ sơ, thời gian chờ từng bên, số lần bổ sung, sai lệch phiên bản và tỷ lệ kết quả cần sửa bằng tay. Tính cả công sức liên kết BIM, duy trì mã hạng mục và cập nhật logic. So sánh với workflow tập trung có chữ ký và nhật ký kiểm toán. Đây là gợi ý pilot; không phải kết quả đo được trong nghiên cứu và không phải hướng dẫn xác định hiệu lực pháp lý tại Việt Nam.</p>
+<h2>Khi nào smart contract có ý nghĩa?</h2>
+<p>Ứng dụng có cơ sở hơn khi nhiều bên cần cùng kiểm tra lịch sử điều kiện và không muốn một bên đơn phương kiểm soát toàn bộ bản ghi. Nếu nút thắt chính là hồ sơ nghiệm thu thiếu hoặc quy tắc hợp đồng chưa rõ, nên xử lý vấn đề đó trước. Mục tiêu phù hợp là làm trạng thái, bằng chứng và trách nhiệm dễ kiểm tra hơn; mức tự động hóa phải theo độ tin cậy của đầu vào và khả năng xử lý ngoại lệ.</p>
+<h2>Câu hỏi thường gặp</h2>
+<h3>Ảnh công trường có đủ để tự động thanh toán không?</h3>
+<p>Không thể mặc định như vậy. Bằng chứng phải đáp ứng điều kiện nghiệm thu của từng hạng mục, với người có thẩm quyền xác nhận và cơ chế xử lý phần tranh chấp.</p>
+<h3>Nghiên cứu đã chuyển tiền thật trên dự án bệnh viện chưa?</h3>
+<p>Bài nghiên cứu sử dụng dữ liệu dự án thực để xây dựng và mô phỏng khung BIM–blockchain. Không nên diễn giải mô phỏng thành một triển khai thanh toán thương mại đã hoàn tất.</p>
+<h2>Đọc tiếp</h2>
+<ul><li><a href="https://vneconomics.com/spunta-banca-doi-soat-lien-ngan-hang/">Đối soát và thanh toán là các trạng thái khác nhau</a></li>
+<li><a href="https://vneconomics.com/bmw-digital-twin-thu-thay-doi-nha-may/">Mô hình số cần kiểm tra với thực tế</a></li></ul>
+<h2>Tài liệu tham khảo</h2>
+<ol><li>Kamel, M. A., Bakhoum, E. S., &amp; Marzouk, M. M. A framework for smart construction contracts using BIM and blockchain (2023). Scientific Reports. <a href="https://doi.org/10.1038/s41598-023-37353-0">DOI / nguồn gốc</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10290088/">Đọc toàn văn</a>.</li></ol>
+<p><em>Ảnh đại diện được tạo bằng AI để minh họa khái niệm, không phải ảnh chụp hệ thống thực tế. Các bước thử nghiệm trong bài là đề xuất phân tích của VNEconomics; không phải kết quả đã được nghiên cứu xác nhận.</em></p>

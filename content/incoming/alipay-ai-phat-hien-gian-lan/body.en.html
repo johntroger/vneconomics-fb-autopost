@@ -1,0 +1,25 @@
+<h2>When a legitimate customer looks suspicious</h2>
+<p>A customer changes phones, travels and makes an unusually large purchase. Those signals could also resemble account takeover. In this illustrative scenario, rejecting the payment may prevent a loss or drive away a real customer. The useful management question is what evidence should be requested next, rather than simply how often an AI prediction is correct.</p>
+<h2>What does the Alipay study establish?</h2>
+<p><a href="https://doi.org/10.1016/j.jfds.2015.03.001">Chen and colleagues (2015)</a> describe big-data risk management at Alibaba, including Alipay. Their CTU architecture combines account, device and activity checks with risk strategies and manual review. This historical, company-authored account explains a layered approach. It is not an independent trial establishing transferable fraud savings, or a description of Alipay's current system.</p>
+<h2>Connect a prediction to an action</h2>
+<p>In a comparable design, permitted transaction and behavioral data become a risk score. A policy layer uses that score and the transaction context to approve, request verification or route the case to an analyst. Review outcomes and complaints inform later evaluation. An unfamiliar device is a reason to examine evidence, not proof of fraud.</p>
+<p>False negatives miss fraud; false positives flag legitimate activity. Changing a threshold can trade one error for the other. The cost of a verification step, an abandoned purchase and an analyst review should therefore enter the decision alongside confirmed losses. A single accuracy measure obscures these choices, especially when fraud is rare.</p>
+<h2>Build a test that can be reproduced</h2>
+<p>Start with one payment flow and a reliable outcome history. Train on earlier data and evaluate on later transactions. Exclude features that become available only after an investigation. Record when labels are finalized, because disputes and fraud confirmations can arrive well after authorization. Keep unresolved cases visible rather than silently treating them as legitimate.</p>
+<p>Run in observation mode before changing customer decisions. Compare the model with existing rules on the same transactions. A subsequent controlled pilot could test additional verification while tracking payment completion, complaints, handling time and confirmed fraud. These are proposed evaluation steps, not claims about Alipay's published operating procedure.</p>
+<h2>Include the human workload</h2>
+<p>More alerts can overwhelm reviewers. Track queue age, alerts per analyst, decisions reversed after appeal and cost per handled transaction. Examine new customers and new devices separately to detect concentrated friction. Data collection also needs a defined purpose, access controls and retention limits.</p>
+<h2>Decide whether better rules come first</h2>
+<p>If complaints cannot be linked to transactions or staff cannot resolve alerts, another model may add little value. Improve labels, rules and ownership first. Expand only when business outcomes improve within an agreed false-positive limit, with a documented rollback path for changing data and behavior.</p>
+<h2>Frequently asked questions</h2>
+<h3>Is high accuracy enough to select a fraud model?</h3>
+<p>No. Rare fraud can make an always-legitimate prediction look accurate. Evaluate precision, recall, losses and the impact on legitimate customers.</p>
+<h3>Should every flagged payment be blocked?</h3>
+<p>Choose actions according to risk, transaction value and signal reliability. Additional verification or manual review may be more appropriate than an immediate rejection.</p>
+<h2>Related reading</h2>
+<ul><li><a href="https://vneconomics.com/ai-camera-phat-hien-loi-day-chuyen/">AI cameras: defect detection and exceptions</a></li>
+<li><a href="https://vneconomics.com/process-mining-nhat-ky-ho-so-vay/">Process mining from loan application logs</a></li></ul>
+<h2>References</h2>
+<ol><li>Chen, J., Tao, Y., Wang, H., &amp; Chen, T. Big data based fraud risk management at Alibaba (2015). The Journal of Finance and Data Science. <a href="https://doi.org/10.1016/j.jfds.2015.03.001">DOI / original source</a> · <a href="https://dds.sciengine.com/cfs/files/pdfs/view/2405-9188/15C7619D0B0F45268A764719ED88805C.pdf#page=1">Read full text</a>.</li></ol>
+<p><em>The cover is an AI-generated conceptual illustration, not a photograph of the actual system. Pilot steps are VNEconomics analytical proposals, not results established by the cited studies.</em></p>

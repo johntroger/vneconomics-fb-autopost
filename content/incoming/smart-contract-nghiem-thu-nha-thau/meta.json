@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "smart-contract-nghiem-thu-nha-thau",
+  "pillar_slug": "blockchain-tai-san-so",
+  "published_at": "2026-12-01T20:05:33+07:00",
+  "reading_minutes": 7,
+  "title": {
+    "vi": "Smart contract xây dựng: Ai xác nhận công việc đã đủ điều kiện thanh toán?",
+    "en": "Construction Smart Contracts: Who Confirms Work Is Ready for Payment?"
+  },
+  "excerpt": {
+    "vi": "Nghiên cứu BIM và Ethereum trên dữ liệu dự án bệnh viện giúp phân biệt tự động hóa hồ sơ thanh toán với việc xác nhận chất lượng và xử lý tranh chấp.",
+    "en": "Research using BIM, Ethereum and hospital-project data distinguishes payment workflow automation from quality acceptance and dispute resolution."
+  },
+  "tldr": {
+    "vi": "Smart contract có thể tự động xử lý điều kiện đã được mã hóa, nhưng phải nhận bằng chứng nghiệm thu đáng tin từ ngoài hệ thống. Nghiên cứu được phân tích mô phỏng thanh toán trên dữ liệu dự án thực, chưa chứng minh một triển khai thanh toán thương mại tự động ngoài công trường.",
+    "en": "A smart contract can execute encoded conditions but needs reliable acceptance evidence from outside the system. The study simulates payments using real project data; it does not establish a live commercial payment deployment on a construction site."
+  },
+  "seo": {
+    "title": {
+      "vi": "Smart contract xây dựng: Nghiệm thu trước khi thanh toán",
+      "en": "Construction Smart Contracts: Acceptance Before Payment"
+    },
+    "description": {
+      "vi": "Tìm hiểu BIM và smart contract trong xây dựng: bằng chứng nghiệm thu, dữ liệu ngoài chuỗi, tranh chấp và pilot không chuyển tiền thật.",
+      "en": "Explore BIM and construction smart contracts: acceptance evidence, off-chain inputs, disputed work and a pilot that starts without real payments."
+    }
+  },
+  "featured_image": {
+    "file": "smart-contract-nghiem-thu-nha-thau-cover.webp",
+    "alt": {
+      "vi": "Minh họa kỹ sư kiểm tra hạng mục xây dựng bên cạnh mô hình BIM và các trạng thái phê duyệt.",
+      "en": "Illustration of an engineer inspecting construction work alongside a BIM model and approval states."
+    },
+    "caption": {
+      "vi": "Minh họa khái niệm tạo bằng AI cho VNEconomics; không phải ảnh chụp triển khai thực tế.",
+      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment."
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Ảnh công trường có đủ để tự động thanh toán không?",
+        "a": "Không thể mặc định như vậy. Bằng chứng phải đáp ứng điều kiện nghiệm thu của từng hạng mục, với người có thẩm quyền xác nhận và cơ chế xử lý phần tranh chấp."
+      },
+      {
+        "q": "Nghiên cứu đã chuyển tiền thật trên dự án bệnh viện chưa?",
+        "a": "Bài nghiên cứu sử dụng dữ liệu dự án thực để xây dựng và mô phỏng khung BIM–blockchain. Không nên diễn giải mô phỏng thành một triển khai thanh toán thương mại đã hoàn tất."
+      }
+    ],
+    "en": [
+      {
+        "q": "Is a site photograph enough to trigger payment?",
+        "a": "Not by default. Evidence must meet the acceptance conditions for the work item, with authorized confirmation and handling of disputed portions."
+      },
+      {
+        "q": "Did the hospital study establish real commercial payments?",
+        "a": "It uses real project data to develop and simulate a BIM-blockchain framework. Simulation should not be presented as completed commercial deployment."
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Kamel, M. A., Bakhoum, E. S., & Marzouk, M. M. A framework for smart construction contracts using BIM and blockchain",
+        "publisher": "Scientific Reports",
+        "url": "https://doi.org/10.1038/s41598-023-37353-0",
+        "published_at": "2023",
+        "accessed_at": "2026-12-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Kamel, M. A., Bakhoum, E. S., & Marzouk, M. M. A framework for smart construction contracts using BIM and blockchain",
+        "publisher": "Scientific Reports",
+        "url": "https://doi.org/10.1038/s41598-023-37353-0",
+        "published_at": "2023",
+        "accessed_at": "2026-12-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Hệ thống nhận thông báo một hạng mục đã hoàn thành nhưng chưa có nghiệm thu chất lượng. Nên làm gì?",
+      "options": [
+        "Thanh toán ngay vì dữ liệu đã lên blockchain",
+        "Giữ trạng thái chờ bằng chứng và phê duyệt đúng thẩm quyền",
+        "Xóa điều kiện chất lượng khỏi hợp đồng",
+        "Coi ảnh chụp là đủ trong mọi trường hợp"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mã thực thi phụ thuộc dữ liệu đầu vào. Hoàn thành tiến độ không tự chứng minh đã đạt mọi điều kiện nghiệm thu.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "A system receives a completion notice without quality acceptance. What should happen?",
+      "options": [
+        "Pay immediately because the record is on blockchain",
+        "Wait for the required evidence and authorized approval",
+        "Remove quality conditions from the contract",
+        "Treat a photograph as sufficient in every case"
+      ],
+      "correctIndex": 1,
+      "explanation": "Execution depends on its inputs. Reported progress does not establish that every acceptance condition has been met.",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

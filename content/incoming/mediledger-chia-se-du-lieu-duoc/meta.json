@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "mediledger-chia-se-du-lieu-duoc",
+  "pillar_slug": "blockchain-tai-san-so",
+  "published_at": "2026-12-01T20:05:33+07:00",
+  "reading_minutes": 7,
+  "title": {
+    "vi": "MediLedger: Chia sẻ dữ liệu ngành dược mà vẫn giữ bí mật thương mại",
+    "en": "MediLedger: Sharing Pharmaceutical Data While Protecting Commercial Secrets"
+  },
+  "excerpt": {
+    "vi": "Case MediLedger cho thấy niềm tin trong chuỗi cung ứng dược nằm ở dữ liệu, quy tắc quản trị và đối tác, chứ không chỉ ở việc có một sổ cái chung.",
+    "en": "The MediLedger case connects pharmaceutical supply-chain trust with data, governance and trading partners, going beyond the presence of a shared ledger."
+  },
+  "tldr": {
+    "vi": "MediLedger giúp xem xét cách các doanh nghiệp thống nhất dữ liệu và quy tắc khi xử lý hợp đồng, điều kiện giá và khoản bù chênh lệch. Chia sẻ có chọn lọc cần đi cùng quyền truy cập, xác minh nguồn dữ liệu và cơ chế giải quyết tranh chấp; blockchain không tự bảo đảm thuốc thật.",
+    "en": "MediLedger illustrates shared data and rules for contracts, price eligibility and chargebacks. Selective sharing needs access controls, source verification and dispute resolution. A ledger does not by itself establish a medicine's authenticity."
+  },
+  "seo": {
+    "title": {
+      "vi": "MediLedger: Chia sẻ dữ liệu và niềm tin trong ngành dược",
+      "en": "MediLedger: Data Sharing and Trust in Pharma"
+    },
+    "description": {
+      "vi": "Phân tích nghiên cứu MediLedger: niềm tin, dữ liệu giá, chargeback và cách thiết kế chia sẻ có chọn lọc trong chuỗi cung ứng dược.",
+      "en": "Explore MediLedger research on trust, price eligibility and chargebacks, with practical guidance for selective pharmaceutical data sharing."
+    }
+  },
+  "featured_image": {
+    "file": "mediledger-chia-se-du-lieu-duoc-cover.webp",
+    "alt": {
+      "vi": "Minh họa các bên trong chuỗi cung ứng dược đối chiếu dữ liệu có phân quyền qua một mạng phối hợp.",
+      "en": "Illustration of pharmaceutical supply-chain partners comparing permissioned records through a shared network."
+    },
+    "caption": {
+      "vi": "Minh họa khái niệm tạo bằng AI cho VNEconomics; không phải ảnh chụp triển khai thực tế.",
+      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment."
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "MediLedger trong bài này có phải chỉ là hệ thống chống thuốc giả?",
+        "a": "Không. Nghiên cứu được phân tích tập trung vào hình thành niềm tin và chia sẻ thông tin trong mạng ngành dược, bao gồm hợp đồng, điều kiện giá và chargeback."
+      },
+      {
+        "q": "Minh bạch có nghĩa mọi thành viên xem được mọi hợp đồng?",
+        "a": "Không. Thiết kế nên chia sẻ bằng chứng hoặc trường dữ liệu cần thiết cho từng nghiệp vụ, với quyền truy cập và trách nhiệm rõ ràng."
+      }
+    ],
+    "en": [
+      {
+        "q": "Is this article only about counterfeit detection?",
+        "a": "No. The study examines trust and information sharing in the pharmaceutical network, including contracts, price eligibility and chargebacks."
+      },
+      {
+        "q": "Does transparency require every member to see all contracts?",
+        "a": "No. Share the evidence or fields needed for a particular transaction, with explicit access rights and accountability."
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Dehe, B., Wang, J. X., & Heath, S. The impact of blockchain technology on supply chain trust formation and development: The case of the pharmaceutical network",
+        "publisher": "Journal of Business Research",
+        "url": "https://doi.org/10.1016/j.jbusres.2026.116473",
+        "published_at": "2026",
+        "accessed_at": "2026-12-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Dehe, B., Wang, J. X., & Heath, S. The impact of blockchain technology on supply chain trust formation and development: The case of the pharmaceutical network",
+        "publisher": "Journal of Business Research",
+        "url": "https://doi.org/10.1016/j.jbusres.2026.116473",
+        "published_at": "2026",
+        "accessed_at": "2026-12-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Hai bên đã thống nhất bản ghi nhưng bất đồng điều kiện được hưởng giá. Cần làm rõ điều gì?",
+      "options": [
+        "Công khai mọi hợp đồng lên mạng",
+        "Chỉ tăng số nút blockchain",
+        "Ngừng ghi nhận các khoản đang tranh chấp",
+        "Phiên bản quy tắc, bằng chứng và bên có quyền xử lý ngoại lệ"
+      ],
+      "correctIndex": 3,
+      "explanation": "Đồng bộ dữ liệu không thay thế quy tắc nghiệp vụ và cơ chế phân xử. Phải biết điều kiện nào có hiệu lực tại thời điểm giao dịch.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "Partners share the same record but disagree on price eligibility. What needs clarification?",
+      "options": [
+        "Publishing every contract to the network",
+        "Only increasing the number of blockchain nodes",
+        "Stopping records of disputed claims",
+        "Rule versions, supporting evidence and exception authority"
+      ],
+      "correctIndex": 3,
+      "explanation": "Shared records do not replace business rules and dispute handling. Eligibility must refer to the rules effective at the transaction time.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}
