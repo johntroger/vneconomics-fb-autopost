@@ -83,13 +83,32 @@ export const LibraryPage: React.FC = () => {
 
   const products = useMemo(() => {
     if (dynamicProducts.length === 0) return staticProducts;
+    const dynamicBySlug = new Map(
+      dynamicProducts.filter((p) => p.slug).map((p) => [p.slug, p]),
+    );
+    const mergedStatic = staticProducts.map((base) => {
+      const ov = dynamicBySlug.get(base.slug);
+      if (!ov) return base;
+      return {
+        ...base,
+        title: ov.title || base.title,
+        category_slug: ov.category_slug || base.category_slug,
+        category_name: ov.category_name || base.category_name,
+        unlock_type: ov.unlock_type || base.unlock_type,
+        points_cost: typeof ov.points_cost === 'number' ? ov.points_cost : Number(ov.points_cost ?? base.points_cost),
+        cover_image: ov.cover_image || base.cover_image,
+        external_url: ov.external_url || base.external_url,
+        short_description: ov.short_description || base.short_description,
+        description_html: ov.description_html || base.description_html,
+      };
+    });
     const seen = new Set(staticProducts.map((p) => p.slug));
     const extras = dynamicProducts.filter((p) => p.slug && !seen.has(p.slug));
-    return extras.length > 0 ? [...extras, ...staticProducts] : staticProducts;
+    return extras.length > 0 ? [...extras, ...mergedStatic] : mergedStatic;
   }, [staticProducts, dynamicProducts]);
 
   const activeProduct =
-    (slug ? getProductBySlug(slug, lang) || products.find((p) => p.slug === slug) : undefined);
+    (slug ? products.find((p) => p.slug === slug) || getProductBySlug(slug, lang) : undefined);
 
   const [category, setCategory] = useState('all');
   const [unlockFilter, setUnlockFilter] = useState<UnlockFilter>('all');

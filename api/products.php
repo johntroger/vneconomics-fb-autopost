@@ -14,6 +14,17 @@ if (!$pdo) {
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
 if ($method === 'GET') {
+    $isAdminList = isset($_GET['admin']) && $_GET['admin'] === '1';
+    if ($isAdminList) {
+        vneVerifyAdminAccess();
+        $stmt = $pdo->query(
+            "SELECT id, wp_id, slug, title, category_slug, category_name, unlock_type, points_cost,
+                    cover_image, external_url, short_description, description_html, status, download_count, updated_at
+             FROM products ORDER BY id DESC"
+        );
+        vneJsonSuccess($stmt->fetchAll());
+    }
+
     $slug = isset($_GET['slug']) ? vneSanitizeSlug((string)$_GET['slug']) : '';
     if ($slug !== '') {
         $stmt = $pdo->prepare(
@@ -53,6 +64,30 @@ if ($method === 'POST') {
     $body = vneReadJsonBody();
     $action = (string)($body['action'] ?? 'unlock');
 
+    if ($action === 'upload_cover') {
+        vneVerifyAdminAccess();
+        $dataUri = trim((string)($body['data_uri'] ?? ''));
+        $rawSlug = vneSanitizeSlug((string)($body['slug'] ?? 'book'));
+        $slugPrefix = $rawSlug !== '' ? substr($rawSlug, 0, 60) : 'book';
+        if (!preg_match('#^data:image/(png|jpeg|jpg|webp);base64,(.+)$#i', $dataUri, $m)) {
+            vneJsonError('Định dạng ảnh không hợp lệ (chỉ hỗ trợ PNG, JPG, WEBP).', 400, 'INVALID_IMAGE');
+        }
+        $bin = base64_decode($m[2], true);
+        if ($bin === false || strlen($bin) < 64 || strlen($bin) > 5 * 1024 * 1024) {
+            vneJsonError('Dung lượng ảnh phải từ 64B đến 5MB.', 400, 'INVALID_IMAGE_SIZE');
+        }
+        $ext = strtolower($m[1]) === 'jpeg' ? 'jpg' : strtolower($m[1]);
+        $bookDir = dirname(__DIR__) . '/uploads/books';
+        if (!is_dir($bookDir)) {
+            @mkdir($bookDir, 0755, true);
+        }
+        $filename = $slugPrefix . '-' . time() . '-' . substr(bin2hex(random_bytes(4)), 0, 8) . '.' . $ext;
+        if (@file_put_contents($bookDir . '/' . $filename, $bin) === false) {
+            vneJsonError('Không thể lưu file ảnh lên máy chủ.', 500, 'UPLOAD_FAILED');
+        }
+        vneJsonSuccess(['cover_image' => '/uploads/books/' . $filename], 201);
+    }
+
     if ($action === 'upsert_book') {
         vneVerifyAdminAccess();
         $slug = vneSanitizeSlug((string)($body['slug'] ?? ''));
@@ -60,26 +95,32 @@ if ($method === 'POST') {
         $catSlug = vneSanitizeSlug((string)($body['category_slug'] ?? 'kinh-te-so'));
         $catName = vneSanitizePlainText((string)($body['category_name'] ?? 'Sách Kinh tế số'), 150);
         $cover = vneSanitizePlainText((string)($body['cover_image'] ?? ''), 500);
+        $clearCover = !empty($body['clear_cover']);
         $extUrl = vneSanitizePlainText((string)($body['external_url'] ?? ''), 700);
         $shortDesc = vneSanitizePlainText((string)($body['short_description'] ?? ''), 1000);
         $descHtml = vneSanitizeHtml((string)($body['description_html'] ?? ''));
         $pointsCost = max(0, min(500, (int)($body['points_cost'] ?? 10)));
+        $status = ($body['status'] ?? 'published') === 'draft' ? 'draft' : 'published';
         if ($slug === '' || $title === '') {
             vneJsonError('Thiếu slug hoặc tiêu đề sách.', 400);
         }
+        $coverSql = $clearCover
+            ? 'NULL'
+            : "COALESCE(NULLIF(VALUES(cover_image), ''), cover_image)";
         $stmt = $pdo->prepare("
             INSERT INTO products (slug, title, category_slug, category_name, unlock_type, points_cost, cover_image, external_url, short_description, description_html, status)
-            VALUES (:slug, :title, :cs, :cn, :ut, :pc, :ci, :eu, :sd, :dh, 'published')
+            VALUES (:slug, :title, :cs, :cn, :ut, :pc, :ci, :eu, :sd, :dh, :st)
             ON DUPLICATE KEY UPDATE
               title = VALUES(title),
               category_slug = VALUES(category_slug),
               category_name = VALUES(category_name),
+              unlock_type = VALUES(unlock_type),
               points_cost = VALUES(points_cost),
-              cover_image = COALESCE(NULLIF(VALUES(cover_image), ''), cover_image),
+              cover_image = {$coverSql},
               external_url = COALESCE(NULLIF(VALUES(external_url), ''), external_url),
               short_description = COALESCE(NULLIF(VALUES(short_description), ''), short_description),
               description_html = COALESCE(NULLIF(VALUES(description_html), ''), description_html),
-              status = 'published'
+              status = VALUES(status)
         ");
         $stmt->execute([
             ':slug' => $slug,
@@ -88,13 +129,20 @@ if ($method === 'POST') {
             ':cn' => $catName,
             ':ut' => $pointsCost > 0 ? 'points' : 'free',
             ':pc' => $pointsCost,
-            ':ci' => $cover ?: null,
+            ':ci' => $clearCover ? null : ($cover ?: null),
             ':eu' => $extUrl ?: null,
             ':sd' => $shortDesc,
             ':dh' => $descHtml,
+            ':st' => $status,
         ]);
         vneCacheDeleteByPrefix('products_list_');
-        vneJsonSuccess(['saved' => true, 'slug' => $slug, 'url' => "https://vneconomics.com/product/{$slug}/"], 201);
+        vneJsonSuccess([
+            'saved' => true,
+            'slug' => $slug,
+            'cover_image' => $clearCover ? null : ($cover ?: null),
+            'status' => $status,
+            'url' => "https://vneconomics.com/product/{$slug}/",
+        ], 201);
     }
 
     $claims = vneRequireAuth();
