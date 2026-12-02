@@ -35,7 +35,16 @@
   RewriteCond %{REQUEST_URI} !^/assets/
   RewriteCond %{REQUEST_URI} !^/wp-content/
   RewriteCond %{REQUEST_URI} !^/uploads/
-  RewriteCond %{HTTP_USER_AGENT} (googlebot|bingbot|applebot|baiduspider|gptbot|oai-searchbot|chatgpt-user|perplexitybot|claudebot|google-extended|facebookexternalhit|facebot|meta-externalagent|twitterbot|zalo|telegrambot|whatsapp|linkedinbot) [NC]
+  RewriteCond %{HTTP_USER_AGENT} (googlebot|bingbot|applebot|baiduspider|gptbot|oai-searchbot|chatgpt-user|perplexitybot|claudebot|google-extended|facebookexternalhit|facebot|meta-externalagent|twitterbot|telegrambot|whatsapp|linkedinbot) [NC]
+  RewriteRule ^(.*)$ api/ssr_render.php?route=$1 [L,QSA]
+
+  # Zalo preview crawler only (exclude Zalo mobile in-app WebView browsers)
+  RewriteCond %{REQUEST_URI} !^/api/
+  RewriteCond %{REQUEST_URI} !^/assets/
+  RewriteCond %{REQUEST_URI} !^/wp-content/
+  RewriteCond %{REQUEST_URI} !^/uploads/
+  RewriteCond %{HTTP_USER_AGENT} zalo [NC]
+  RewriteCond %{HTTP_USER_AGENT} !(iPhone|iPad|Android|AppleWebKit|Chrome|Mobile) [NC]
   RewriteRule ^(.*)$ api/ssr_render.php?route=$1 [L,QSA]
 
   # ========================================================================
