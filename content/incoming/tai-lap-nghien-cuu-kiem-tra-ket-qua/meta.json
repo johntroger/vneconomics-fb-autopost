@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tai-lap-nghien-cuu-kiem-tra-ket-qua",
+  "pillar_slug": "nghien-cuu-khoa-hoc",
+  "published_at": "2026-12-03T15:50:09+07:00",
+  "reading_minutes": 6,
+  "title": {
+    "vi": "Tái lập nghiên cứu: Khi nào nên thử lại một kết quả trước khi áp dụng?",
+    "en": "Research Replication: When Should a Finding Be Tested Again Before Use?"
+  },
+  "excerpt": {
+    "vi": "Reproducibility Project: Psychology giúp phân biệt chạy lại phân tích với lặp nghiên cứu bằng dữ liệu mới và cách đánh giá một kết quả không lặp lại.",
+    "en": "The psychology reproducibility project distinguishes rerunning analyses from collecting new evidence and helps interpret a nonreplication."
+  },
+  "tldr": {
+    "vi": "Chạy lại cùng mã trên cùng dữ liệu kiểm tra một việc; thử lại với dữ liệu mới kiểm tra việc khác. Case tái lập tâm lý học cho thấy cần đọc độ lớn tác động, bất định và khác biệt bối cảnh. Kết quả không lặp lại cần được điều tra, không tự chứng minh gian lận hay phủ định toàn ngành.",
+    "en": "Rerunning code on existing data and testing a finding with new data address different questions. The psychology project motivates examining effect sizes, uncertainty and context. A nonreplication warrants investigation, not an automatic accusation or a verdict on an entire field."
+  },
+  "seo": {
+    "title": {
+      "vi": "Tái lập nghiên cứu: Kiểm tra bằng chứng trước khi áp dụng",
+      "en": "Research Replication: Check Evidence Before Applying It"
+    },
+    "description": {
+      "vi": "Phân biệt chạy lại và tái lập bằng dữ liệu mới qua dự án tâm lý học; học cách đọc bất định và kiểm tra kết quả trước khi áp dụng.",
+      "en": "Distinguish analytical reruns from new-data replication through the psychology project, with guidance on uncertainty and applying findings."
+    }
+  },
+  "featured_image": {
+    "file": "tai-lap-nghien-cuu-kiem-tra-ket-qua-cover.webp",
+    "alt": {
+      "vi": "Ảnh ý niệm đơn sắc hai tờ dữ liệu trong suốt hơi lệch nhau và vật thể mũi tên lặp lại.",
+      "en": "Monochrome conceptual still life of imperfectly aligned transparent traces and a repeat-arrow object."
+    },
+    "caption": {
+      "vi": "Minh họa khái niệm tạo bằng AI cho VNEconomics; không phải ảnh chụp triển khai thực tế.",
+      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment."
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Không lặp được kết quả có nghĩa bài gốc gian lận?",
+        "a": "Không. Sai số, khác biệt điều kiện, giới hạn phép đo hoặc vấn đề của nghiên cứu mới đều cần được xem xét trước khi quy nguyên nhân."
+      },
+      {
+        "q": "Chạy lại cùng file có đủ kiểm tra khả năng áp dụng ở nơi khác?",
+        "a": "Không. Việc đó hỗ trợ kiểm tra tính toán; chuyển sang bối cảnh khác cần bằng chứng mới phù hợp câu hỏi và đối tượng."
+      }
+    ],
+    "en": [
+      {
+        "q": "Does nonreplication establish fraud?",
+        "a": "No. Sampling error, conditions, measurement and problems in the new study require examination before attributing a cause."
+      },
+      {
+        "q": "Does rerunning the same file establish transferability?",
+        "a": "No. It checks computation. Another context requires suitable new evidence."
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Open Science Collaboration. Estimating the reproducibility of psychological science",
+        "publisher": "Science",
+        "url": "https://doi.org/10.1126/science.aac4716",
+        "published_at": "2015",
+        "accessed_at": "2026-12-03"
+      }
+    ],
+    "en": [
+      {
+        "title": "Open Science Collaboration. Estimating the reproducibility of psychological science",
+        "publisher": "Science",
+        "url": "https://doi.org/10.1126/science.aac4716",
+        "published_at": "2015",
+        "accessed_at": "2026-12-03"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Cùng mã và dữ liệu cho ra cùng kết quả. Điều này trực tiếp chứng minh gì?",
+      "options": [
+        "Kết luận chắc chắn đúng ở mọi nơi",
+        "Không cần dữ liệu mới",
+        "Phần tính toán có thể chạy lại trong điều kiện đó",
+        "Mọi sai lệch chọn mẫu đã biến mất"
+      ],
+      "correctIndex": 2,
+      "explanation": "Chạy lại tính toán không kiểm tra toàn bộ giả thuyết, phép đo và khả năng khái quát.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "The same code and data produce the same result. What does that directly establish?",
+      "options": [
+        "Universal validity",
+        "No need for new data",
+        "Computational repeatability under those conditions",
+        "All selection bias has disappeared"
+      ],
+      "correctIndex": 2,
+      "explanation": "Repeating computation does not test every hypothesis, measurement assumption or generalization.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

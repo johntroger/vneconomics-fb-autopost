@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "facebook-do-luong-quang-cao-thuc-nghiem",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2026-12-03T15:50:14+07:00",
+  "reading_minutes": 6,
+  "title": {
+    "vi": "Facebook: Vì sao dữ liệu quảng cáo rất nhiều vẫn có thể đo sai hiệu quả?",
+    "en": "Facebook: Why Rich Advertising Data Can Still Misstate Impact"
+  },
+  "excerpt": {
+    "vi": "Nghiên cứu trên 15 thử nghiệm Facebook đối chiếu mô hình quan sát với kết quả thực nghiệm, giúp người làm marketing nhận ra giới hạn của quy gán và ghép nhóm.",
+    "en": "A study of 15 Facebook experiments compares observational models with randomized results and highlights limits of attribution and matching."
+  },
+  "tldr": {
+    "vi": "Người nhìn thấy quảng cáo có thể đã khác người không thấy về ý định mua. Nghiên cứu Facebook cho thấy nhiều biến kiểm soát chưa chắc loại được sai lệch này. Muốn đánh giá hiệu quả nhân quả, cần thiết kế nhóm đối chứng đáng tin và giữ phép đo kết quả nhất quán.",
+    "en": "Ad exposure can reflect pre-existing purchase intent. Facebook research shows that many controls do not reliably remove this selection. Causal evaluation needs credible assignment and consistent outcome measurement."
+  },
+  "seo": {
+    "title": {
+      "vi": "Facebook: Đo hiệu quả quảng cáo bằng thử nghiệm đối chứng",
+      "en": "Facebook: Advertising Measurement Versus Experiments"
+    },
+    "description": {
+      "vi": "Vì sao nhiều dữ liệu vẫn đo sai quảng cáo? Phân tích nghiên cứu Facebook, sai lệch chọn mẫu và cách dùng holdout để kiểm tra hiệu quả.",
+      "en": "Why can rich data mismeasure ads? Examine Facebook research on selection bias, observational models and credible holdout comparisons."
+    }
+  },
+  "featured_image": {
+    "file": "facebook-do-luong-quang-cao-thuc-nghiem-cover.webp",
+    "alt": {
+      "vi": "Banner typography A và B với hai nhóm chấm biểu trưng cho phép so sánh thực nghiệm.",
+      "en": "Typographic A and B banner with conceptual dot groups representing an experimental comparison."
+    },
+    "caption": {
+      "vi": "Minh họa khái niệm tạo bằng AI cho VNEconomics; không phải ảnh chụp triển khai thực tế.",
+      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment."
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Ghép nhóm theo tuổi và hành vi có thay thế thử nghiệm không?",
+        "a": "Không thể mặc định. Ghép nhóm chỉ cân bằng được các yếu tố đã đo và mô hình hóa phù hợp; khác biệt chưa quan sát vẫn có thể gây sai lệch."
+      },
+      {
+        "q": "Thử nghiệm ngẫu nhiên có luôn đáng tin?",
+        "a": "Cần kiểm tra phân nhóm, nhiễm chéo, mất dữ liệu, phép đo chuyển đổi và độ chính xác. Tên gọi thử nghiệm không thay thế các kiểm tra đó."
+      }
+    ],
+    "en": [
+      {
+        "q": "Does demographic and behavioral matching replace an experiment?",
+        "a": "Not automatically. Matching addresses measured variables under assumptions; unobserved differences can remain."
+      },
+      {
+        "q": "Is every randomized experiment trustworthy?",
+        "a": "Check assignment, contamination, missing outcomes, conversion measurement and precision. The label does not replace these checks."
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Gordon, B. R., Zettelmeyer, F., Bhargava, N., & Chapsky, D. A Comparison of Approaches to Advertising Measurement: Evidence from Big Field Experiments at Facebook",
+        "publisher": "Marketing Science",
+        "url": "https://doi.org/10.1287/mksc.2018.1135",
+        "published_at": "2019",
+        "accessed_at": "2026-12-03"
+      }
+    ],
+    "en": [
+      {
+        "title": "Gordon, B. R., Zettelmeyer, F., Bhargava, N., & Chapsky, D. A Comparison of Approaches to Advertising Measurement: Evidence from Big Field Experiments at Facebook",
+        "publisher": "Marketing Science",
+        "url": "https://doi.org/10.1287/mksc.2018.1135",
+        "published_at": "2019",
+        "accessed_at": "2026-12-03"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Nhóm thấy quảng cáo mua nhiều hơn nhóm không thấy. Vì sao chưa thể quy hết chênh lệch cho quảng cáo?",
+      "options": [
+        "Hai nhóm có thể khác sẵn về ý định mua",
+        "Dữ liệu càng nhiều càng vô dụng",
+        "Mọi quảng cáo đều không có tác động",
+        "Chỉ cần đổi mô hình thành AI"
+      ],
+      "correctIndex": 0,
+      "explanation": "Hiển thị thường liên quan đặc điểm người dùng và hệ thống phân phối. Cần đối chứng để tách ảnh hưởng của chọn mẫu.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "Exposed users buy more than unexposed users. Why is this not necessarily all caused by the ad?",
+      "options": [
+        "The groups may differ in prior purchase intent",
+        "More data is always useless",
+        "Advertising never has an effect",
+        "Calling the model AI resolves the issue"
+      ],
+      "correctIndex": 0,
+      "explanation": "Exposure can depend on users and delivery systems. A credible comparison must address selection.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

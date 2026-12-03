@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "airbnb-ab-test-anh-huong-cheo",
+  "pillar_slug": "nghien-cuu-khoa-hoc",
+  "published_at": "2026-12-03T15:50:12+07:00",
+  "reading_minutes": 6,
+  "title": {
+    "vi": "Airbnb: Khi nhóm thử nghiệm lấy khách của nhóm đối chứng",
+    "en": "Airbnb: When Treated Listings Take Demand from the Control Group"
+  },
+  "excerpt": {
+    "vi": "Nghiên cứu thử nghiệm giá trên Airbnb cho thấy các nhóm A/B có thể tác động lẫn nhau. Chia theo cụm giúp giảm một dạng sai lệch nhưng cũng làm phép đo kém chính xác hơn.",
+    "en": "An Airbnb pricing meta-experiment shows that A/B groups can affect each other. Clustering may reduce interference while sacrificing precision."
+  },
+  "tldr": {
+    "vi": "Trên sàn hai phía, thay đổi ở một gian hàng có thể dịch chuyển khách khỏi gian hàng khác. Vì vậy, chênh lệch trong A/B test chưa chắc bằng tác động khi áp dụng cho toàn sàn. Case Airbnb gợi ý thiết kế cụm theo quan hệ cạnh tranh và tính trước ảnh hưởng tới độ chính xác.",
+    "en": "On a marketplace, changing one listing can move demand away from another. An A/B contrast may differ from the effect of a platform-wide rollout. The Airbnb case motivates competition-based clusters and explicit attention to precision."
+  },
+  "seo": {
+    "title": {
+      "vi": "Airbnb: Thiết kế A/B test khi có ảnh hưởng chéo",
+      "en": "Airbnb: Designing Experiments with Marketplace Interference"
+    },
+    "description": {
+      "vi": "Hiểu ảnh hưởng chéo trong A/B test qua case Airbnb: nhóm đối chứng, phân cụm theo cạnh tranh và đánh đổi giữa sai lệch với độ chính xác.",
+      "en": "Learn about marketplace interference through Airbnb: control groups, competition-based clustering and the tradeoff between bias and precision."
+    }
+  },
+  "featured_image": {
+    "file": "airbnb-ab-test-anh-huong-cheo-cover.webp",
+    "alt": {
+      "vi": "Bản đồ cắt giấy với các cụm nhà và đường nối chéo biểu trưng cho cạnh tranh giữa nhóm thử nghiệm.",
+      "en": "Paper-cut map of housing clusters with crossing paths representing interference between experimental groups."
+    },
+    "caption": {
+      "vi": "Minh họa khái niệm tạo bằng AI cho VNEconomics; không phải ảnh chụp triển khai thực tế.",
+      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment."
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Phân nhóm ngẫu nhiên có loại được mọi ảnh hưởng chéo không?",
+        "a": "Không. Ngẫu nhiên hóa không tự ngăn người dùng hoặc người bán ở hai nhóm cạnh tranh và tác động nhau."
+      },
+      {
+        "q": "Cứ chia theo tỉnh thành là thành cụm tốt?",
+        "a": "Chưa chắc. Cụm nên phản ánh quan hệ cạnh tranh thực tế; địa giới hành chính có thể không khớp cách khách tìm và so sánh lựa chọn."
+      }
+    ],
+    "en": [
+      {
+        "q": "Does random assignment remove all interference?",
+        "a": "No. Randomization does not stop participants in different conditions from competing or affecting each other."
+      },
+      {
+        "q": "Are administrative regions automatically good clusters?",
+        "a": "No. Clusters should reflect actual competition; boundaries may not match how customers compare alternatives."
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Holtz, D., Lobel, F., Lobel, R., Liskovich, I., & Aral, S. Reducing Interference Bias in Online Marketplace Experiments Using Cluster Randomization: Evidence from a Pricing Meta-experiment on Airbnb",
+        "publisher": "Management Science",
+        "url": "https://doi.org/10.1287/mnsc.2020.01157",
+        "published_at": "2025",
+        "accessed_at": "2026-12-03"
+      }
+    ],
+    "en": [
+      {
+        "title": "Holtz, D., Lobel, F., Lobel, R., Liskovich, I., & Aral, S. Reducing Interference Bias in Online Marketplace Experiments Using Cluster Randomization: Evidence from a Pricing Meta-experiment on Airbnb",
+        "publisher": "Management Science",
+        "url": "https://doi.org/10.1287/mnsc.2020.01157",
+        "published_at": "2025",
+        "accessed_at": "2026-12-03"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Gian hàng thử nghiệm tăng đơn nhưng gian hàng đối chứng cạnh tranh trực tiếp giảm đơn. Cần kiểm tra gì?",
+      "options": [
+        "Chỉ tuyên bố tính năng tăng doanh số toàn sàn",
+        "Chỉ bỏ gian hàng giảm đơn khỏi mẫu",
+        "Khả năng dịch chuyển nhu cầu và ảnh hưởng chéo giữa nhóm",
+        "Tăng số chữ số sau dấu phẩy"
+      ],
+      "correctIndex": 2,
+      "explanation": "Chênh lệch giữa các nhóm có thể gồm chuyển dịch nhu cầu. Tác động mở rộng cần thiết kế phù hợp với sự liên kết của thị trường.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "Treated listings gain bookings while competing controls lose them. What needs examination?",
+      "options": [
+        "Declare a platform-wide sales gain",
+        "Remove declining listings from the sample",
+        "Demand displacement and interference across groups",
+        "Add more decimal places"
+      ],
+      "correctIndex": 2,
+      "explanation": "A group contrast can include displaced demand. Rollout effects require a design suited to market connections.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

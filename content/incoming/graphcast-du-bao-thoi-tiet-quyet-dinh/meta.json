@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "graphcast-du-bao-thoi-tiet-quyet-dinh",
+  "pillar_slug": "ai-cong-nghe",
+  "published_at": "2026-12-03T15:50:13+07:00",
+  "reading_minutes": 6,
+  "title": {
+    "vi": "GraphCast: Dự báo thời tiết tốt hơn đã đủ để đổi kế hoạch vận hành?",
+    "en": "GraphCast: When Better Weather Forecasts Should Change Operating Plans"
+  },
+  "excerpt": {
+    "vi": "Nghiên cứu GraphCast trên Science giúp giải thích mô hình dự báo toàn cầu và cách kiểm tra giá trị ở một quyết định địa phương, thay vì chỉ nhìn điểm chuẩn.",
+    "en": "GraphCast research in Science explains global forecasting and motivates testing value for a local decision rather than relying on benchmark scores alone."
+  },
+  "tldr": {
+    "vi": "GraphCast học từ dữ liệu tái phân tích để dự báo trạng thái thời tiết. Điểm tốt ở bài kiểm tra toàn cầu chưa bảo đảm đúng ngưỡng cần cho từng kho hàng hay tuyến vận tải. Cần xác nhận vùng, hạn dự báo, dữ liệu sẵn có và chi phí của hành động sai trước khi tích hợp.",
+    "en": "GraphCast learns from reanalysis data to forecast weather states. Global benchmark skill does not guarantee performance at a local operational threshold. Validate location, lead time, available inputs and the costs of wrong actions before integration."
+  },
+  "seo": {
+    "title": {
+      "vi": "GraphCast: Từ dự báo thời tiết AI đến quyết định vận hành",
+      "en": "GraphCast: From AI Weather Forecasts to Operating Decisions"
+    },
+    "description": {
+      "vi": "Hiểu GraphCast qua nghiên cứu Science: dữ liệu tái phân tích, dự báo nhiều bước và cách kiểm tra giá trị cho một quyết định vận hành.",
+      "en": "Understand GraphCast research: reanalysis data, multi-step forecasting and testing whether forecast skill improves a local operating decision."
+    }
+  },
+  "featured_image": {
+    "file": "graphcast-du-bao-thoi-tiet-quyet-dinh-cover.webp",
+    "alt": {
+      "vi": "Minh họa Trái Đất với hệ mây và lưới đồ thị, gợi cơ chế dự báo toàn cầu bằng AI.",
+      "en": "Conceptual Earth visualization with cloud systems and graph-mesh lines representing global AI forecasting."
+    },
+    "caption": {
+      "vi": "Minh họa khái niệm tạo bằng AI cho VNEconomics; không phải ảnh chụp triển khai thực tế.",
+      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment."
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Có thể lấy điểm dự báo toàn cầu để cam kết cho một địa điểm không?",
+        "a": "Không nên. Cần kiểm tra địa điểm, biến, hạn dự báo và ngưỡng quyết định bằng dữ liệu phù hợp với ứng dụng."
+      },
+      {
+        "q": "Mô hình dự báo nhanh có nghĩa toàn bộ hệ thống vận hành cũng rẻ hơn?",
+        "a": "Chưa chắc. Cần tính dữ liệu đầu vào, hạ tầng, tích hợp, kiểm chứng và giám sát, không chỉ thời gian chạy suy luận."
+      }
+    ],
+    "en": [
+      {
+        "q": "Can a global score guarantee a local forecast?",
+        "a": "No. Validate the location, variable, lead time and decision threshold for the application."
+      },
+      {
+        "q": "Does fast inference establish a cheaper operating system?",
+        "a": "Not by itself. Include input data, infrastructure, integration, verification and monitoring."
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Lam, R., et al. Learning skillful medium-range global weather forecasting",
+        "publisher": "Science",
+        "url": "https://doi.org/10.1126/science.adi2336",
+        "published_at": "2023",
+        "accessed_at": "2026-12-03"
+      },
+      {
+        "title": "GraphCast: AI model for faster and more accurate global weather forecasting",
+        "publisher": "Google DeepMind",
+        "url": "https://deepmind.google/blog/graphcast-ai-model-for-faster-and-more-accurate-global-weather-forecasting/",
+        "published_at": "2023-11-14",
+        "accessed_at": "2026-12-03"
+      }
+    ],
+    "en": [
+      {
+        "title": "Lam, R., et al. Learning skillful medium-range global weather forecasting",
+        "publisher": "Science",
+        "url": "https://doi.org/10.1126/science.adi2336",
+        "published_at": "2023",
+        "accessed_at": "2026-12-03"
+      },
+      {
+        "title": "GraphCast: AI model for faster and more accurate global weather forecasting",
+        "publisher": "Google DeepMind",
+        "url": "https://deepmind.google/blog/graphcast-ai-model-for-faster-and-more-accurate-global-weather-forecasting/",
+        "published_at": "2023-11-14",
+        "accessed_at": "2026-12-03"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Đội vận hành cần biết gió có vượt ngưỡng tại một điểm. Bằng chứng nào sát quyết định nhất?",
+      "options": [
+        "Chỉ thứ hạng mô hình trên toàn cầu",
+        "Chỉ tốc độ chạy suy luận",
+        "Ảnh dự báo có độ phân giải đẹp",
+        "Kiểm chứng tại vùng, hạn dự báo và ngưỡng cùng chi phí sai quyết định"
+      ],
+      "correctIndex": 3,
+      "explanation": "Điểm trung bình không thay thế kiểm chứng theo ngưỡng và điều kiện của ứng dụng.",
+      "diagnosticTag": "ao-giac-ai"
+    },
+    "en": {
+      "prompt": "An operator needs a local wind-threshold decision. Which evidence is most relevant?",
+      "options": [
+        "Only the global model ranking",
+        "Only inference speed",
+        "A visually detailed forecast image",
+        "Validation for the region, lead time and threshold with decision costs"
+      ],
+      "correctIndex": 3,
+      "explanation": "Average skill cannot replace threshold-specific validation for the application.",
+      "diagnosticTag": "ao-giac-ai"
+    }
+  }
+}

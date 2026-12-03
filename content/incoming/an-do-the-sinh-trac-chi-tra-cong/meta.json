@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "an-do-the-sinh-trac-chi-tra-cong",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2026-12-03T15:50:11+07:00",
+  "reading_minutes": 6,
+  "title": {
+    "vi": "Thẻ sinh trắc tại Ấn Độ: Số hóa chi trả phải đo cả quyền tiếp cận",
+    "en": "Biometric Smartcards in India: Digital Payments Must Preserve Access"
+  },
+  "excerpt": {
+    "vi": "Thử nghiệm chi trả công tại Andhra Pradesh cho thấy cần xem công nghệ cùng tổ chức phục vụ, thời gian chờ, khoản thực nhận và khả năng tiếp cận.",
+    "en": "An Andhra Pradesh public-payment experiment examines technology together with service organization, delays, receipts and access."
+  },
+  "tldr": {
+    "vi": "Thẻ sinh trắc là một phần của hệ thống chi trả, không tự xác định quyền hưởng. Nghiên cứu Ấn Độ đánh giá cả gói thay đổi kỹ thuật và tổ chức. Bài học là đo khoản thực nhận, thời gian và người bị bỏ lỡ, đồng thời có đường xử lý khi xác thực không thành công.",
+    "en": "A biometric card is part of payment delivery, not the entitlement decision itself. The Indian study evaluates a bundle of technical and organizational changes. Measure receipts, time and exclusion, with a review path when authentication fails."
+  },
+  "seo": {
+    "title": {
+      "vi": "Ấn Độ: Đo hiệu quả thẻ sinh trắc trong chi trả công",
+      "en": "India: Evaluating Biometric Smartcards in Public Payments"
+    },
+    "description": {
+      "vi": "Phân tích thử nghiệm thẻ sinh trắc Andhra Pradesh: chi trả nhanh, khoản thực nhận, vai trò tổ chức và cách tránh loại nhầm người hưởng.",
+      "en": "Examine the Andhra Pradesh smartcard experiment: payment delays, actual receipts, organizational change and preventing mistaken exclusion."
+    }
+  },
+  "featured_image": {
+    "file": "an-do-the-sinh-trac-chi-tra-cong-cover.webp",
+    "alt": {
+      "vi": "Minh họa khắc gỗ bàn tay đưa thẻ vào thiết bị và đường phục vụ thay thế cho người dùng.",
+      "en": "Woodcut-style illustration of a card terminal and an alternate accessible service path."
+    },
+    "caption": {
+      "vi": "Minh họa khái niệm tạo bằng AI cho VNEconomics; không phải ảnh chụp triển khai thực tế.",
+      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment."
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Xác thực sinh trắc thất bại có nghĩa người dùng không có quyền hưởng?",
+        "a": "Không. Lỗi xác thực và quyền hưởng là hai vấn đề khác nhau; cần bằng chứng và quy trình xem xét phù hợp thay vì từ chối tự động."
+      },
+      {
+        "q": "Có thể gọi đây là tác động riêng của máy quét vân tay không?",
+        "a": "Không phù hợp. Can thiệp gồm cả thay đổi công nghệ và tổ chức chi trả; nghiên cứu đánh giá gói triển khai."
+      }
+    ],
+    "en": [
+      {
+        "q": "Does failed authentication establish ineligibility?",
+        "a": "No. Authentication failure and entitlement are distinct; appropriate evidence and review are needed."
+      },
+      {
+        "q": "Does the study isolate a fingerprint scanner effect?",
+        "a": "No. The intervention bundles technological and organizational changes in payment delivery."
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Muralidharan, K., Niehaus, P., & Sukhtankar, S. Building State Capacity: Evidence from Biometric Smartcards in India",
+        "publisher": "American Economic Review",
+        "url": "https://doi.org/10.1257/aer.20141346",
+        "published_at": "2016",
+        "accessed_at": "2026-12-03"
+      }
+    ],
+    "en": [
+      {
+        "title": "Muralidharan, K., Niehaus, P., & Sukhtankar, S. Building State Capacity: Evidence from Biometric Smartcards in India",
+        "publisher": "American Economic Review",
+        "url": "https://doi.org/10.1257/aer.20141346",
+        "published_at": "2016",
+        "accessed_at": "2026-12-03"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Chi trả số nhanh hơn nhưng một nhóm không xác thực được và bị bỏ khỏi báo cáo. Đánh giá còn thiếu gì?",
+      "options": [
+        "Thêm màu cho dashboard",
+        "Chỉ đo người xác thực thành công",
+        "Đo toàn bộ người đủ điều kiện, lỗi và khả năng tiếp cận",
+        "Xem mọi lỗi là gian lận"
+      ],
+      "correctIndex": 2,
+      "explanation": "Chỉ đo ca thành công che mất loại trừ. Hiệu quả quy trình cần xét cả người không hoàn tất.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "Digital payment is faster, but users who fail authentication disappear from the report. What is missing?",
+      "options": [
+        "Dashboard colors",
+        "Only successful users should be measured",
+        "The full eligible population, failures and access",
+        "Every failure should count as fraud"
+      ],
+      "correctIndex": 2,
+      "explanation": "Successful cases alone hide exclusion. Evaluate people who do not complete the process too.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

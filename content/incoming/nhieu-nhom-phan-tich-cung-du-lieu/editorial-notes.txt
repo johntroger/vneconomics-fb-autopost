@@ -1,0 +1,4 @@
+Editorial review: 2026-12-03
+Evidence: primary studies; public full text linked. Study period and research limitations are stated in the article. Pilot steps and hypothetical examples are original proposals, not published results. No unsupported journal quartile badges.
+Image: built-in OpenAI ImageGen, conceptual illustration; compressed with ffmpeg/libwebp. Individual art direction and complete prompt: image-prompt.txt.
+Concept: Watercolor illustration of one dataset passing through different lenses to produce varied analytical shapes.

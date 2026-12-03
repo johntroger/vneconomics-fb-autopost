@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ups-orion-toi-uu-tuyen-giao-hang",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2026-12-03T15:50:10+07:00",
+  "reading_minutes": 6,
+  "title": {
+    "vi": "UPS ORION: Tuyến đường ngắn nhất có phải tuyến giao hàng tốt nhất?",
+    "en": "UPS ORION: Is the Shortest Route the Best Delivery Route?"
+  },
+  "excerpt": {
+    "vi": "Case ORION của UPS cho thấy tối ưu định tuyến cần bản đồ đúng, giờ giao nhận, cách xếp hàng và sự phối hợp của tài xế, bên cạnh thuật toán.",
+    "en": "The UPS ORION case connects routing algorithms with accurate maps, service windows, loading patterns and driver coordination."
+  },
+  "tldr": {
+    "vi": "Định tuyến tốt tối ưu mục tiêu trong tập ràng buộc vận hành, không chỉ giảm quãng đường. Case ORION mô tả cách UPS sửa dữ liệu và bổ sung điều kiện thực để tạo tuyến dùng được. Pilot cần đo đúng giờ, thời gian phục vụ, ngoại lệ và tổng chi phí trên cùng khối lượng công việc.",
+    "en": "Useful routing optimizes an objective within operating constraints rather than distance alone. ORION describes how UPS improved data and practical conditions. Evaluate punctuality, service time, exceptions and total cost for comparable workloads."
+  },
+  "seo": {
+    "title": {
+      "vi": "UPS ORION: Tối ưu giao hàng theo ràng buộc thực tế",
+      "en": "UPS ORION: Delivery Routing with Real-World Constraints"
+    },
+    "description": {
+      "vi": "Bài học UPS ORION: tối ưu tuyến cần dữ liệu bản đồ, giờ phục vụ, cách xếp hàng và KPI vận hành, không chỉ số kilomet giảm.",
+      "en": "Learn from UPS ORION: route optimization needs map data, service windows, loading and operating metrics beyond distance reduction."
+    }
+  },
+  "featured_image": {
+    "file": "ups-orion-toi-uu-tuyen-giao-hang-cover.webp",
+    "alt": {
+      "vi": "Mô hình thành phố thu nhỏ bằng giấy với xe giao hàng, tuyến đường uốn quanh và điểm hẹn thời gian.",
+      "en": "Handcrafted miniature city with a delivery van, winding route and a time-window marker."
+    },
+    "caption": {
+      "vi": "Minh họa khái niệm tạo bằng AI cho VNEconomics; không phải ảnh chụp triển khai thực tế.",
+      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment."
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "ORION có phải chỉ tìm đường ngắn nhất giữa các địa chỉ?",
+        "a": "Không. Case mô tả bài toán giao nhận có nhiều ràng buộc và yêu cầu tuyến sử dụng được trong vận hành."
+      },
+      {
+        "q": "Tài xế đi khác tuyến có luôn là không tuân thủ?",
+        "a": "Không nên mặc định. Cần ghi lý do như hiện trường đổi, điểm giao khó tiếp cận hoặc dữ liệu sai, rồi phân biệt ngoại lệ có cơ sở với vấn đề thực hiện."
+      }
+    ],
+    "en": [
+      {
+        "q": "Does ORION only find the shortest path between addresses?",
+        "a": "No. The case describes pickup and delivery with multiple constraints and implementable route requirements."
+      },
+      {
+        "q": "Is every route deviation noncompliance?",
+        "a": "No. Record reasons such as changed conditions, access problems or incorrect data before classifying the deviation."
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Holland, C., Levis, J., Nuggehalli, R., Santilli, B., & Winters, J. UPS Optimizes Delivery Routes",
+        "publisher": "Interfaces",
+        "url": "https://doi.org/10.1287/inte.2016.0875",
+        "published_at": "2017",
+        "accessed_at": "2026-12-03"
+      }
+    ],
+    "en": [
+      {
+        "title": "Holland, C., Levis, J., Nuggehalli, R., Santilli, B., & Winters, J. UPS Optimizes Delivery Routes",
+        "publisher": "Interfaces",
+        "url": "https://doi.org/10.1287/inte.2016.0875",
+        "published_at": "2017",
+        "accessed_at": "2026-12-03"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Tuyến mới ít kilomet hơn nhưng tài xế mất thêm thời gian tìm hàng và giao trễ. Nên điều chỉnh gì?",
+      "options": [
+        "Chỉ giữ KPI quãng đường",
+        "Loại mọi lý do hiện trường khỏi dữ liệu",
+        "Mục tiêu, ràng buộc và dữ liệu xếp hàng cùng giờ phục vụ",
+        "Tăng độ phức tạp thuật toán trước khi xem dữ liệu"
+      ],
+      "correctIndex": 2,
+      "explanation": "Tuyến có ích phải khả thi trong cả quy trình giao nhận. Quãng đường chỉ là một phần của mục tiêu.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "A shorter route increases package-search time and late deliveries. What needs adjustment?",
+      "options": [
+        "Keep distance as the only KPI",
+        "Remove field explanations from the data",
+        "The objective, constraints, loading data and service windows",
+        "Increase algorithm complexity before checking data"
+      ],
+      "correctIndex": 2,
+      "explanation": "A route must work across the delivery process. Distance is only part of the objective.",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

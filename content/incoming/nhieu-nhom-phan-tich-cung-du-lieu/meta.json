@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "nhieu-nhom-phan-tich-cung-du-lieu",
+  "pillar_slug": "nghien-cuu-khoa-hoc",
+  "published_at": "2026-12-03T15:50:08+07:00",
+  "reading_minutes": 6,
+  "title": {
+    "vi": "Cùng dữ liệu, nhiều kết luận: Bài học từ 29 nhóm phân tích",
+    "en": "Same Data, Different Conclusions: Lessons from 29 Analyst Teams"
+  },
+  "excerpt": {
+    "vi": "Dự án Many Analysts, One Data Set cho thấy lựa chọn mô hình và cách xử lý dữ liệu ảnh hưởng kết quả, gợi cách kiểm tra độ nhạy cho báo cáo nghiên cứu và doanh nghiệp.",
+    "en": "Many Analysts, One Data Set shows how modeling and data choices affect results and motivates sensitivity analysis for research and business reporting."
+  },
+  "tldr": {
+    "vi": "Cùng dữ liệu không bảo đảm cùng ước lượng, vì đơn vị phân tích, biến kiểm soát và mô hình có thể khác. Case 29 nhóm gợi ý ghi trước lựa chọn chính, kiểm tra phương án hợp lý khác và báo cáo phần kết luận nhạy với giả định, thay vì chỉ chọn kết quả thuận ý.",
+    "en": "Identical data does not guarantee identical estimates: units, controls and models can differ. The 29-team case motivates prespecified choices, defensible alternatives and transparent sensitivity reporting rather than selecting a preferred result."
+  },
+  "seo": {
+    "title": {
+      "vi": "Cùng dữ liệu, vì sao nhiều nhóm cho kết quả khác nhau?",
+      "en": "Why Different Analysts Obtain Different Results"
+    },
+    "description": {
+      "vi": "Tìm hiểu Many Analysts, One Data Set: lựa chọn phân tích, kiểm tra độ nhạy và cách báo cáo kết quả mà không chọn mô hình theo ý muốn.",
+      "en": "Explore Many Analysts, One Data Set: analytical choices, sensitivity checks and reporting results without selecting a preferred model after the fact."
+    }
+  },
+  "featured_image": {
+    "file": "nhieu-nhom-phan-tich-cung-du-lieu-cover.webp",
+    "alt": {
+      "vi": "Minh họa màu nước một bộ thẻ dữ liệu đi qua nhiều kính lúp rồi tạo ra các dạng kết quả khác nhau.",
+      "en": "Watercolor illustration of one dataset passing through different lenses to produce varied analytical shapes."
+    },
+    "caption": {
+      "vi": "Minh họa khái niệm tạo bằng AI cho VNEconomics; không phải ảnh chụp triển khai thực tế.",
+      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment."
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Các nhóm ra kết quả khác có nghĩa một nhóm gian lận?",
+        "a": "Không thể suy ra như vậy. Những lựa chọn có lý do về mô hình, mẫu và biến có thể tạo kết quả khác; cần xem tính phù hợp và độ nhạy."
+      },
+      {
+        "q": "Có nên chạy mọi mô hình rồi lấy trung bình?",
+        "a": "Không mặc định. Phải loại lựa chọn không phù hợp với câu hỏi và dữ liệu, giải thích các phương án hợp lý và cách tổng hợp nếu có."
+      }
+    ],
+    "en": [
+      {
+        "q": "Do different results prove misconduct?",
+        "a": "No. Defensible model, sample and variable choices can produce different estimates; assess their suitability and sensitivity."
+      },
+      {
+        "q": "Should every possible model be averaged?",
+        "a": "Not automatically. Exclude inappropriate specifications and justify the defensible set and any aggregation."
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Silberzahn, R., et al. Many Analysts, One Data Set: Making Transparent How Variations in Analytic Choices Affect Results",
+        "publisher": "Advances in Methods and Practices in Psychological Science",
+        "url": "https://doi.org/10.1177/2515245917747646",
+        "published_at": "2018",
+        "accessed_at": "2026-12-03"
+      },
+      {
+        "title": "Silberzahn, R., et al. Corrigendum: Many Analysts, One Data Set",
+        "publisher": "Advances in Methods and Practices in Psychological Science",
+        "url": "https://doi.org/10.1177/2515245918810511",
+        "published_at": "2018",
+        "accessed_at": "2026-12-03"
+      }
+    ],
+    "en": [
+      {
+        "title": "Silberzahn, R., et al. Many Analysts, One Data Set: Making Transparent How Variations in Analytic Choices Affect Results",
+        "publisher": "Advances in Methods and Practices in Psychological Science",
+        "url": "https://doi.org/10.1177/2515245917747646",
+        "published_at": "2018",
+        "accessed_at": "2026-12-03"
+      },
+      {
+        "title": "Silberzahn, R., et al. Corrigendum: Many Analysts, One Data Set",
+        "publisher": "Advances in Methods and Practices in Psychological Science",
+        "url": "https://doi.org/10.1177/2515245918810511",
+        "published_at": "2018",
+        "accessed_at": "2026-12-03"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Kết luận chỉ có ý nghĩa thống kê ở một trong nhiều cách xử lý hợp lý. Nên báo cáo thế nào?",
+      "options": [
+        "Chỉ giữ mô hình có p nhỏ nhất",
+        "Ghi lựa chọn, các kết quả kiểm tra độ nhạy và giới hạn kết luận",
+        "Đổi tên biến để kết quả mạnh hơn",
+        "Tuyên bố mọi phương pháp khác đều sai"
+      ],
+      "correctIndex": 1,
+      "explanation": "Độ nhạy với giả định là thông tin cần cho người đọc đánh giá bằng chứng, không phải kết quả cần giấu.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "A conclusion is significant under only one of several defensible analyses. What should be reported?",
+      "options": [
+        "Only the smallest p-value",
+        "The choices, sensitivity results and limits of the conclusion",
+        "Renamed variables to strengthen the claim",
+        "A declaration that every other method is wrong"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sensitivity to assumptions helps readers assess evidence and should remain visible.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

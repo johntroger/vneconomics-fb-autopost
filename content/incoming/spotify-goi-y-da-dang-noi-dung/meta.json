@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "spotify-goi-y-da-dang-noi-dung",
+  "pillar_slug": "ai-cong-nghe",
+  "published_at": "2026-12-03T15:50:13+07:00",
+  "reading_minutes": 6,
+  "title": {
+    "vi": "Spotify: Gợi ý đúng sở thích có làm người nghe khám phá ít đi?",
+    "en": "Spotify: Can Relevant Recommendations Narrow Listening Discovery?"
+  },
+  "excerpt": {
+    "vi": "Nghiên cứu Spotify tách mối liên hệ dài hạn với thử nghiệm xếp hạng ngắn hạn, giúp thiết kế gợi ý nội dung mà không chỉ chạy theo lượt nhấp.",
+    "en": "Spotify research separates long-term associations from a short-term ranking experiment and helps frame recommendation goals beyond clicks."
+  },
+  "tldr": {
+    "vi": "Độ phù hợp đo khả năng nội dung đáp ứng sở thích; đa dạng đo độ rộng theo một định nghĩa cụ thể. Case Spotify cho thấy cần đọc riêng tương quan và kết quả thực nghiệm. Một hệ gợi ý nên đo cả sử dụng, khám phá và trải nghiệm, với quyền bỏ qua gợi ý của người dùng.",
+    "en": "Relevance concerns matching preferences; diversity concerns breadth under a chosen definition. Spotify illustrates the need to separate correlations from experiments. Recommendation evaluation should include use, discovery and experience, with user control."
+  },
+  "seo": {
+    "title": {
+      "vi": "Spotify: Đo độ phù hợp và đa dạng của gợi ý nội dung",
+      "en": "Spotify: Measuring Relevance and Recommendation Diversity"
+    },
+    "description": {
+      "vi": "Phân tích nghiên cứu Spotify: gợi ý phù hợp, đa dạng nghe nhạc, giới hạn suy luận nhân quả và KPI cho thử nghiệm hệ thống gợi ý.",
+      "en": "Explore Spotify research on relevance and listening diversity, causal limits and practical metrics for recommendation experiments."
+    }
+  },
+  "featured_image": {
+    "file": "spotify-goi-y-da-dang-noi-dung-cover.webp",
+    "alt": {
+      "vi": "Các dải âm thanh trừu tượng màu tím, hồng và xanh phân nhánh biểu trưng cho khám phá nội dung.",
+      "en": "Abstract violet, pink and lime sound ribbons branching outward to represent content discovery."
+    },
+    "caption": {
+      "vi": "Minh họa khái niệm tạo bằng AI cho VNEconomics; không phải ảnh chụp triển khai thực tế.",
+      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment."
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Đa dạng có luôn là càng nhiều thể loại càng tốt?",
+        "a": "Không. Cần định nghĩa phù hợp với mục tiêu và kiểm tra trải nghiệm; nội dung khác biệt nhưng không phù hợp có thể làm người dùng khó chịu."
+      },
+      {
+        "q": "Nghiên cứu có chứng minh gợi ý làm giảm giữ chân không?",
+        "a": "Không thể gộp các kết quả thành kết luận đó. Quan hệ giữa đa dạng và giữ chân có phần quan sát; thử nghiệm xếp hạng trả lời câu hỏi ngắn hạn hẹp hơn."
+      }
+    ],
+    "en": [
+      {
+        "q": "Is more genre variety always better?",
+        "a": "No. Define diversity for the product and check experience; irrelevant novelty can frustrate users."
+      },
+      {
+        "q": "Does the study prove recommendations reduce retention?",
+        "a": "No. Diversity-retention relationships are partly observational, while the ranking experiment answers a narrower short-term question."
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Anderson, A., Maystre, L., Mehrotra, R., Anderson, I., & Lalmas, M. Algorithmic Effects on the Diversity of Consumption on Spotify",
+        "publisher": "Proceedings of The Web Conference 2020 / ACM",
+        "url": "https://doi.org/10.1145/3366423.3380281",
+        "published_at": "2020",
+        "accessed_at": "2026-12-03"
+      }
+    ],
+    "en": [
+      {
+        "title": "Anderson, A., Maystre, L., Mehrotra, R., Anderson, I., & Lalmas, M. Algorithmic Effects on the Diversity of Consumption on Spotify",
+        "publisher": "Proceedings of The Web Conference 2020 / ACM",
+        "url": "https://doi.org/10.1145/3366423.3380281",
+        "published_at": "2020",
+        "accessed_at": "2026-12-03"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Người nghe đa dạng có tỷ lệ giữ chân cao hơn trong dữ liệu quan sát. Có thể kết luận gì?",
+      "options": [
+        "Cứ ép nghe nhiều thể loại sẽ tăng giữ chân",
+        "Có mối liên hệ đáng kiểm tra, chưa tự chứng minh nhân quả",
+        "Mọi gợi ý cá nhân hóa đều có hại",
+        "Không cần thử nghiệm nữa"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sở thích, mức gắn bó và nhiều yếu tố khác có thể cùng ảnh hưởng đa dạng và giữ chân.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "Diverse listeners have higher retention in observational data. What follows?",
+      "options": [
+        "Forcing more genres will increase retention",
+        "There is an association to investigate, not automatic causal proof",
+        "All personalization is harmful",
+        "Experiments are unnecessary"
+      ],
+      "correctIndex": 1,
+      "explanation": "Preferences, engagement and other factors can influence both diversity and retention.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

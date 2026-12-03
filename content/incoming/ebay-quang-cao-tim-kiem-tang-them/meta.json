@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ebay-quang-cao-tim-kiem-tang-them",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2026-12-03T15:50:14+07:00",
+  "reading_minutes": 6,
+  "title": {
+    "vi": "eBay: Quảng cáo tìm kiếm tạo thêm đơn hàng hay nhận công của lượt mua sẵn có?",
+    "en": "eBay: Does Paid Search Create Sales or Take Credit for Existing Demand?"
+  },
+  "excerpt": {
+    "vi": "Thử nghiệm tại eBay giúp phân biệt đơn hàng được gán cho quảng cáo với đơn hàng thực sự tăng thêm, từ đó đặt lại cách đọc ROAS và ngân sách từ khóa.",
+    "en": "The eBay experiments distinguish attributed purchases from incremental sales and offer a practical way to reassess paid-search ROAS and keyword budgets."
+  },
+  "tldr": {
+    "vi": "Quảng cáo có thể nhận công cho lượt mua vốn sẽ đến qua tìm kiếm tự nhiên. Case eBay cho thấy cần đối chứng và phân biệt nhóm khách, loại từ khóa. Quyết định ngân sách nên dựa vào lợi nhuận tăng thêm trong phạm vi đã đo, không chỉ doanh thu được nền tảng gán cho quảng cáo.",
+    "en": "An ad can receive credit for a purchase that would have arrived organically. The eBay case motivates controls and customer or keyword segmentation. Budget decisions should use incremental contribution within the measured scope, not attributed revenue alone."
+  },
+  "seo": {
+    "title": {
+      "vi": "eBay: Đo doanh thu tăng thêm từ quảng cáo tìm kiếm",
+      "en": "eBay: Measuring Incremental Sales from Paid Search"
+    },
+    "description": {
+      "vi": "Học từ thử nghiệm eBay: phân biệt ROAS và doanh thu tăng thêm, thiết kế nhóm đối chứng và đọc kết quả theo loại từ khóa, nhóm khách.",
+      "en": "Learn from eBay paid-search experiments: distinguish ROAS from incrementality, define controls and assess results by keyword and customer segment."
+    }
+  },
+  "featured_image": {
+    "file": "ebay-quang-cao-tim-kiem-tang-them-cover.webp",
+    "alt": {
+      "vi": "Minh họa 3D hai đường tìm kiếm trả phí và tự nhiên cùng dẫn đến một giỏ hàng.",
+      "en": "Minimal 3D illustration of paid and organic search paths leading to the same shopping basket."
+    },
+    "caption": {
+      "vi": "Minh họa khái niệm tạo bằng AI cho VNEconomics; không phải ảnh chụp triển khai thực tế.",
+      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment."
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Có nên dừng hết quảng cáo từ khóa thương hiệu?",
+        "a": "Không thể suy ra như vậy từ case eBay. Cần đo ở chính doanh nghiệp, xét tìm kiếm tự nhiên, đối thủ, nhóm khách và thời gian đánh giá."
+      },
+      {
+        "q": "ROAS tốt có chứng minh quảng cáo sinh lời không?",
+        "a": "ROAS theo quy gán chưa cho biết bao nhiêu doanh thu sẽ biến mất nếu không chạy quảng cáo; cũng chưa trừ đủ giá vốn và chi phí phục vụ."
+      }
+    ],
+    "en": [
+      {
+        "q": "Should all brand-keyword ads be stopped?",
+        "a": "That does not follow from eBay. Test local organic visibility, competition, customer groups and the evaluation horizon."
+      },
+      {
+        "q": "Does good ROAS establish profitability?",
+        "a": "Attributed ROAS does not reveal how much revenue would disappear without the ads, or account for all product and service costs."
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Blake, T., Nosko, C., & Tadelis, S. Consumer Heterogeneity and Paid Search Effectiveness: A Large-Scale Field Experiment",
+        "publisher": "Econometrica",
+        "url": "https://doi.org/10.3982/ECTA12423",
+        "published_at": "2015",
+        "accessed_at": "2026-12-03"
+      }
+    ],
+    "en": [
+      {
+        "title": "Blake, T., Nosko, C., & Tadelis, S. Consumer Heterogeneity and Paid Search Effectiveness: A Large-Scale Field Experiment",
+        "publisher": "Econometrica",
+        "url": "https://doi.org/10.3982/ECTA12423",
+        "published_at": "2015",
+        "accessed_at": "2026-12-03"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Nhóm ngừng quảng cáo vẫn mua gần như trước qua tìm kiếm tự nhiên. Điều này gợi ý gì?",
+      "options": [
+        "Mọi quảng cáo đều vô ích",
+        "Cần tăng giá thầu để giành lại toàn bộ lượt nhấp",
+        "Một phần doanh thu quy gán có thể là nhu cầu đã tồn tại",
+        "Không cần nhóm đối chứng nữa"
+      ],
+      "correctIndex": 2,
+      "explanation": "Cần đo chênh lệch tổng kết quả giữa các điều kiện; lượt nhấp trả phí không tự chứng minh doanh thu tăng thêm.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "A holdout group keeps buying through organic search after ads are removed. What does this suggest?",
+      "options": [
+        "All advertising is useless",
+        "Bids must rise to recover every click",
+        "Some attributed revenue may reflect existing demand",
+        "The control group is no longer needed"
+      ],
+      "correctIndex": 2,
+      "explanation": "Compare total outcomes across conditions. Paid clicks alone do not establish additional sales.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}
