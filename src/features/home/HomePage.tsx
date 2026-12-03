@@ -2,22 +2,20 @@ import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
+  ArrowUpRight,
   BarChart3,
   BookOpen,
   Clock,
-  Coins,
-  Cpu,
   ExternalLink,
   FileText,
   Globe,
   GraduationCap,
-  Info,
   KeyRound,
   Layers,
   PlayCircle,
   Search,
   ShieldCheck,
-  TrendingUp,
+  X,
 } from 'lucide-react';
 import { getLocalizedPillar, TOPIC_PILLARS } from '../../core/config/pillars.ts';
 import {
@@ -34,15 +32,26 @@ import { useTranslation } from '../../core/i18n/index.ts';
 import { useSEO } from '../../core/seo/useSEO.ts';
 import { getResourcePointCost } from '../game/vneGameService.ts';
 import { PrNewswireWidget } from '../news/PrNewswireWidget.tsx';
+import {
+  HomeInteractiveLabsBento,
+  HomeLiveMarketBar,
+  useHomeLiveMarket,
+} from './HomeMarketAndLabs.tsx';
 
 const INVESTING_RATES_IFRAME_EN =
   'https://sslirates.investing.com/index.php?rows=4&bg1=FFFFFF&bg2=F1F5F8&text_color=333333&enable_border=show&border_color=0452A1&header_bg=0452A1&header_text=FFFFFF&force_lang=1';
 const INVESTING_RATES_IFRAME_VI =
   'https://sslirates.investing.com/index.php?rows=4&bg1=FFFFFF&bg2=F1F5F8&text_color=333333&enable_border=show&border_color=0452A1&header_bg=0452A1&header_text=FFFFFF&force_lang=52';
 
+const QUICK_SEARCH_TOPICS_VI = ['Cardano', 'Lãi suất', 'AI Agent', 'Kinh tế lượng', 'DeFi'];
+const QUICK_SEARCH_TOPICS_EN = ['Cardano', 'Interest Rates', 'AI Agent', 'Econometrics', 'DeFi'];
+
 export const HomePage: React.FC = () => {
   const { lang, isEn, t } = useTranslation();
   const [globalQuery, setGlobalQuery] = useState('');
+  const [selectedPillarFilter, setSelectedPillarFilter] = useState<string>('all');
+
+  const { bundle, wsConnected } = useHomeLiveMarket();
 
   const stats = getCatalogStats(lang);
   const allPosts = getPosts(undefined, lang);
@@ -50,107 +59,136 @@ export const HomePage: React.FC = () => {
   const allCourses = getCourses(lang);
   const allGlossary = getGlossaryTerms(lang);
 
-  const marketLinks = useMemo(
-    () =>
-      isEn
-        ? [
-            { label: 'VN Gold Prices', path: '/gia-vang/', hint: 'SJC • 9999' },
-            { label: 'Crypto Prices', path: '/gia-crypto/', hint: 'BTC • ADA' },
-            { label: 'FX Exchange Rates', path: '/ty-gia-ngoai-te/', hint: 'USD/VND' },
-            { label: 'Bank Interest Rates', path: '/lai-suat-ngan-hang/', hint: '30+ Banks' },
-            { label: 'VN Equities', path: '/gia-chung-khoan/', hint: 'VN30' },
-          ]
-        : [
-            { label: 'Giá vàng VN', path: '/gia-vang/', hint: 'SJC • 9999' },
-            { label: 'Giá Crypto', path: '/gia-crypto/', hint: 'BTC • ADA' },
-            { label: 'Tỷ giá Ngoại tệ', path: '/ty-gia-ngoai-te/', hint: 'USD/VND' },
-            { label: 'Lãi suất Ngân hàng', path: '/lai-suat-ngan-hang/', hint: '30+ NH' },
-            { label: 'Chứng khoán VN', path: '/gia-chung-khoan/', hint: 'VN30' },
-          ],
-    [isEn],
-  );
+  const leadCoverPost = allPosts[0];
 
-  const usefulDataTables = useMemo(
-    () =>
-      isEn
-        ? [
-            {
-              title: 'Gold Price Table',
-              desc: 'Real-time SJC, 9999, DOJI, and PNJ gold bullion quotes.',
-              path: '/gia-vang/',
-              tag: 'Domestic & Global Gold',
-            },
-            {
-              title: 'Vietnam Stock Market',
-              desc: 'Track VN-Index, VN30, HNX, and leading equities.',
-              path: '/gia-chung-khoan/',
-              tag: 'HOSE • HNX • TradingView',
-            },
-            {
-              title: 'Foreign Exchange Rates',
-              desc: 'Live USD, EUR, JPY, GBP rates and interbank conversion.',
-              path: '/ty-gia-ngoai-te/',
-              tag: 'Wise • Vietcombank',
-            },
-            {
-              title: 'Bank Deposit Rates',
-              desc: 'Compare term deposit interest rates across 30+ commercial banks.',
-              path: '/lai-suat-ngan-hang/',
-              tag: 'Savings • Compound Calc',
-            },
-            {
-              title: 'Bank Lending Rates',
-              desc: 'Reference mortgage, business loan, and consumer credit rates.',
-              path: '/lai-suat-vay-ngan-hang/',
-              tag: 'Credit • Cost of Capital',
-            },
-            {
-              title: 'Crypto & Cardano Markets',
-              desc: 'Live BTC, ETH, ADA market data and global digital asset flows.',
-              path: '/gia-crypto/',
-              tag: 'BTC • ETH • ADA',
-            },
-          ]
-        : [
-            {
-              title: 'Bảng Giá vàng',
-              desc: 'Giá vàng SJC, 9999, DOJI, PNJ cập nhật theo thời gian thực.',
-              path: '/gia-vang/',
-              tag: 'Vàng trong nước & Thế giới',
-            },
-            {
-              title: 'Bảng Giá chứng khoán',
-              desc: 'Chỉ số VN-Index, VN30, HNX và biến động cổ phiếu nổi bật.',
-              path: '/gia-chung-khoan/',
-              tag: 'HOSE • HNX • TradingView',
-            },
-            {
-              title: 'Tỷ giá ngoại tệ',
-              desc: 'Tỷ giá USD, EUR, JPY, GBP và quy đổi liên ngân hàng.',
-              path: '/ty-gia-ngoai-te/',
-              tag: 'Wise • Vietcombank',
-            },
-            {
-              title: 'Lãi suất tiền gửi ngân hàng',
-              desc: 'So sánh lãi suất tiết kiệm các kỳ hạn tại 30+ ngân hàng VN.',
-              path: '/lai-suat-ngan-hang/',
-              tag: 'Tiết kiệm • Tính lãi kép',
-            },
-            {
-              title: 'Lãi suất vay ngân hàng',
-              desc: 'Tham khảo khung lãi suất vay mua nhà, vay kinh doanh & tín chấp.',
-              path: '/lai-suat-vay-ngan-hang/',
-              tag: 'Tín dụng • Chi phí vốn',
-            },
-            {
-              title: 'Bảng giá Crypto & Cardano',
-              desc: 'Theo dõi BTC, ETH, ADA cùng xu hướng tài sản số toàn cầu.',
-              path: '/gia-crypto/',
-              tag: 'BTC • ETH • ADA',
-            },
-          ],
-    [isEn],
-  );
+  // Editorial Broadsheet Posts filtered by selected pillar (excluding the cover post when showing 'all' so there's zero duplication)
+  const editorialPosts = useMemo(() => {
+    if (selectedPillarFilter === 'all') {
+      return allPosts.slice(1, 8);
+    }
+    return allPosts.filter((p) => p.pillar_slug === selectedPillarFilter).slice(0, 7);
+  }, [allPosts, selectedPillarFilter]);
+
+  const spotlightArticle = editorialPosts[0];
+  const secondaryArticles = editorialPosts.slice(1, 3);
+  const briefingArticles = editorialPosts.slice(3, 7);
+
+  const featuredCourses = useMemo(() => allCourses.slice(0, 4), [allCourses]);
+  const featuredBooks = useMemo(() => allProducts.slice(0, 4), [allProducts]);
+
+  const pillarCounts = useMemo(() => {
+    const map: Record<string, number> = {};
+    for (const p of allPosts) {
+      map[p.pillar_slug] = (map[p.pillar_slug] || 0) + 1;
+    }
+    return map;
+  }, [allPosts]);
+
+  const pillarNameMap = useMemo(() => {
+    const map: Record<string, string> = {};
+    for (const raw of TOPIC_PILLARS) {
+      const loc = getLocalizedPillar(raw, lang);
+      map[loc.slug] = loc.name;
+    }
+    return map;
+  }, [lang]);
+
+  const usefulDataTables = useMemo(() => {
+    const sjcM = ((bundle.gold.sjcReferenceSellVnd || 86500000) / 1_000_000).toFixed(2);
+    const btcPrice = Math.round(bundle.crypto.tickers.BTCUSDT?.price || 95000).toLocaleString('en-US');
+    const usdVnd = Math.round(bundle.forex.usdVnd || 25450).toLocaleString('en-US');
+    const top12m =
+      bundle.rates.banks.length > 0
+        ? Math.max(...bundle.rates.banks.map((b) => b.online?.m12 || b.m12 || 0)).toFixed(2)
+        : '6.10';
+    const big4Loan =
+      bundle.rates.banks.length > 0
+        ? (
+            bundle.rates.banks
+              .filter((b) => b.group === 'Big4')
+              .reduce((acc, b) => acc + (b.loanAvg || 6.8), 0) /
+            Math.max(1, bundle.rates.banks.filter((b) => b.group === 'Big4').length)
+          ).toFixed(2)
+        : '6.65';
+
+    return isEn
+      ? [
+          {
+            title: 'Gold Price & SJC Spread',
+            desc: 'Real-time SJC, 9999, DOJI, PNJ quotes & global XAU/USD premium.',
+            path: '/gia-vang/',
+            metric: `${sjcM}M VND`,
+          },
+          {
+            title: 'Vietnam & US Equities',
+            desc: 'Track VN-Index, VN30, S&P 500 benchmarks & DCA compounding.',
+            path: '/gia-chung-khoan/',
+            metric: 'HOSE · SPX',
+          },
+          {
+            title: 'FX Rates & Converter',
+            desc: 'Official Vietcombank FX board & cross-border fee estimator.',
+            path: '/ty-gia-ngoai-te/',
+            metric: `${usdVnd} VND`,
+          },
+          {
+            title: 'Bank Deposit Rates',
+            desc: 'Compare term deposits across 30+ commercial banks vs CPI.',
+            path: '/lai-suat-ngan-hang/',
+            metric: `Up to ${top12m}%`,
+          },
+          {
+            title: 'Mortgage & Loan Advisor',
+            desc: 'Simulate promotional vs floating rates, DTI & rate shocks.',
+            path: '/lai-suat-vay-ngan-hang/',
+            metric: `Avg ${big4Loan}%`,
+          },
+          {
+            title: 'Crypto & Cardano Markets',
+            desc: 'Live BTC, ETH, ADA WebSocket feed & Fear/Greed sentiment.',
+            path: '/gia-crypto/',
+            metric: `BTC $${btcPrice}`,
+          },
+        ]
+      : [
+          {
+            title: 'Giá Vàng & Chênh lệch SJC',
+            desc: 'Bảng giá SJC, 9999, DOJI, PNJ trực tuyến và độ vênh XAU/USD.',
+            path: '/gia-vang/',
+            metric: `${sjcM} tr/lượng`,
+          },
+          {
+            title: 'Chứng khoán VN & Quốc tế',
+            desc: 'Biểu đồ VN-Index, VN30, S&P 500 và công cụ tích sản DCA.',
+            path: '/gia-chung-khoan/',
+            metric: 'HOSE · SPX',
+          },
+          {
+            title: 'Tỷ giá Ngoại tệ & Quy đổi',
+            desc: 'Tỷ giá niêm yết Vietcombank và ước tính phí thanh toán quốc tế.',
+            path: '/ty-gia-ngoai-te/',
+            metric: `${usdVnd} ₫`,
+          },
+          {
+            title: 'Lãi suất Tiền gửi 30+ NH',
+            desc: 'So sánh lãi tiết kiệm tại quầy/online và lãi thực dương sau CPI.',
+            path: '/lai-suat-ngan-hang/',
+            metric: `Đỉnh ${top12m}%`,
+          },
+          {
+            title: 'Lãi suất Vay & Thẩm định Nợ',
+            desc: 'Mô phỏng lãi ưu đãi/thả nổi, tỷ lệ DTI và kịch bản biến động lãi.',
+            path: '/lai-suat-vay-ngan-hang/',
+            metric: `Big4 ~${big4Loan}%`,
+          },
+          {
+            title: 'Thị trường Crypto & Cardano',
+            desc: 'Giá BTC, ETH, ADA từng giây cùng chỉ số Tham lam & Sợ hãi.',
+            path: '/gia-crypto/',
+            metric: `BTC $${btcPrice}`,
+          },
+        ];
+  }, [bundle, isEn]);
 
   const youtubePlaylists = useMemo(
     () =>
@@ -208,25 +246,25 @@ export const HomePage: React.FC = () => {
             },
             {
               videoId: 'RlKSfx5OcQ0',
-              title: 'Trí tuệ nhân tạo (AI)',
+              title: 'Trí tuệ nhân tạo (AI) trong Kinh doanh',
               url: 'https://www.youtube.com/watch?v=RlKSfx5OcQ0&list=PLKmW2URrf3Hh4o8hGOb9Z9M04Vg7nov4T',
               tag: 'Artificial Intelligence',
             },
             {
               videoId: 'VwcCdML5-5w',
-              title: 'Ứng dụng Big Data',
+              title: 'Phân tích & Ứng dụng Big Data',
               url: 'https://www.youtube.com/watch?v=VwcCdML5-5w&list=PLKmW2URrf3HitmfhJco6YyVL9eesLBx51',
               tag: 'Big Data & Analytics',
             },
             {
               videoId: 'M5lbUYuPHJI',
-              title: 'Chuyển đổi số',
+              title: 'Chuyển đổi số Doanh nghiệp',
               url: 'https://www.youtube.com/watch?v=M5lbUYuPHJI&list=PLKmW2URrf3HgLlHjocd0vZCdCaXl9v_7B',
               tag: 'Digital Transformation',
             },
             {
               videoId: 'BTZ_ZRHwLI8',
-              title: 'Thảo luận về Kinh tế',
+              title: 'Thảo luận Kinh tế học & Vĩ mô',
               url: 'https://www.youtube.com/watch?v=BTZ_ZRHwLI8&list=PLKmW2URrf3HidKwSgbUfdqp0mJkGN5SgG',
               tag: 'Kinh tế số & Vĩ mô',
             },
@@ -244,7 +282,7 @@ export const HomePage: React.FC = () => {
               url: 'https://store.vneconomics.com/',
               domain: 'store.vneconomics.com',
               image: 'https://vneconomics.com/wp-content/uploads/2026/10/vibelab-banner-square-qr-800x800.png',
-              gradient: 'from-sky-600 to-indigo-700',
+              monogram: 'VS',
               badge: 'Store & VibeCode',
             },
             {
@@ -253,7 +291,7 @@ export const HomePage: React.FC = () => {
               url: 'https://staging-store.vneconomics.com/',
               domain: 'staging-store.vneconomics.com',
               image: '',
-              gradient: 'from-emerald-600 to-teal-700',
+              monogram: 'EX',
               badge: 'Exam Portal',
             },
             {
@@ -262,7 +300,7 @@ export const HomePage: React.FC = () => {
               url: 'https://marketing2student.com/',
               domain: 'marketing2student.com',
               image: '',
-              gradient: 'from-amber-500 to-orange-600',
+              monogram: 'M2S',
               badge: 'Marketing Edu',
             },
             {
@@ -271,7 +309,7 @@ export const HomePage: React.FC = () => {
               url: 'https://yeutrongcay.com/',
               domain: 'yeutrongcay.com',
               image: 'https://vneconomics.com/wp-content/uploads/2026/11/yeutrongcay-nong-nghiep-so-1.jpg',
-              gradient: 'from-green-600 to-emerald-700',
+              monogram: 'YTC',
               badge: 'AgriTech & Web3',
             },
             {
@@ -280,7 +318,7 @@ export const HomePage: React.FC = () => {
               url: 'https://ielts-practice-vietnamese.vercel.app/',
               domain: 'ielts-practice-vietnamese.vercel.app',
               image: 'https://vneconomics.com/wp-content/uploads/2026/10/ielts-practice-vietnamese.vercel.app_-800x800.jpg',
-              gradient: 'from-blue-600 to-cyan-700',
+              monogram: 'IE',
               badge: 'EdTech AI',
             },
             {
@@ -289,7 +327,7 @@ export const HomePage: React.FC = () => {
               url: 'https://vnresearch-dictionary.vercel.app/',
               domain: 'vnresearch-dictionary.vercel.app',
               image: 'https://vneconomics.com/wp-content/uploads/2026/10/academic-modern-1080x1080-1-800x800.png',
-              gradient: 'from-violet-600 to-purple-700',
+              monogram: 'VR',
               badge: 'Academic Tool',
             },
           ]
@@ -300,7 +338,7 @@ export const HomePage: React.FC = () => {
               url: 'https://store.vneconomics.com/',
               domain: 'store.vneconomics.com',
               image: 'https://vneconomics.com/wp-content/uploads/2026/10/vibelab-banner-square-qr-800x800.png',
-              gradient: 'from-sky-600 to-indigo-700',
+              monogram: 'VS',
               badge: 'Store & VibeCode',
             },
             {
@@ -309,7 +347,7 @@ export const HomePage: React.FC = () => {
               url: 'https://staging-store.vneconomics.com/',
               domain: 'staging-store.vneconomics.com',
               image: '',
-              gradient: 'from-emerald-600 to-teal-700',
+              monogram: 'EX',
               badge: 'Cổng Thi Online',
             },
             {
@@ -318,16 +356,16 @@ export const HomePage: React.FC = () => {
               url: 'https://marketing2student.com/',
               domain: 'marketing2student.com',
               image: '',
-              gradient: 'from-amber-500 to-orange-600',
+              monogram: 'M2S',
               badge: 'Marketing Edu',
             },
             {
-              title: 'Nông nghiệp Thông minh — AI & Blockchain',
+              title: 'Nông nghiệp Thông minh & Truy xuất Web3',
               desc: 'Nền tảng tri thức trồng trọt hiện đại kết hợp IoT, AI chẩn đoán cây trồng và truy xuất nguồn gốc.',
               url: 'https://yeutrongcay.com/',
               domain: 'yeutrongcay.com',
               image: 'https://vneconomics.com/wp-content/uploads/2026/11/yeutrongcay-nong-nghiep-so-1.jpg',
-              gradient: 'from-green-600 to-emerald-700',
+              monogram: 'YTC',
               badge: 'AgriTech & Web3',
             },
             {
@@ -336,7 +374,7 @@ export const HomePage: React.FC = () => {
               url: 'https://ielts-practice-vietnamese.vercel.app/',
               domain: 'ielts-practice-vietnamese.vercel.app',
               image: 'https://vneconomics.com/wp-content/uploads/2026/10/ielts-practice-vietnamese.vercel.app_-800x800.jpg',
-              gradient: 'from-blue-600 to-cyan-700',
+              monogram: 'IE',
               badge: 'EdTech AI',
             },
             {
@@ -345,7 +383,7 @@ export const HomePage: React.FC = () => {
               url: 'https://vnresearch-dictionary.vercel.app/',
               domain: 'vnresearch-dictionary.vercel.app',
               image: 'https://vneconomics.com/wp-content/uploads/2026/10/academic-modern-1080x1080-1-800x800.png',
-              gradient: 'from-violet-600 to-purple-700',
+              monogram: 'VR',
               badge: 'Academic Tool',
             },
           ],
@@ -357,62 +395,46 @@ export const HomePage: React.FC = () => {
       isEn
         ? [
             {
-              title: 'VNEconomics Market Data Hub',
-              desc: 'Consolidated Gold, Equities, FX, Crypto charts & Compound Interest calculator.',
-              href: '/thi-truong/',
+              title: 'Commodities & Vietnam Macro (World Bank)',
+              desc: 'Vietnam GDP, CPI inflation, FDI inflows & Brent Crude benchmarks.',
+              href: '/thi-truong/vi-mo-hang-hoa/',
               internal: true,
             },
             {
-              title: 'Investing.com Global Finance & Macro Wire',
-              desc: 'Economic calendars, sovereign bond yields, commodities, and central bank moves.',
+              title: 'Investing.com Global Finance Wire',
+              desc: 'Economic calendars, sovereign bond yields, and central bank moves.',
               href: 'https://www.investing.com/',
               internal: false,
             },
             {
-              title: 'AI & Global Tech Briefings on VNEconomics',
-              desc: 'Coverage of enterprise AI, Big Data infrastructure, and global fintech.',
-              href: '/ai-cong-nghe/',
+              title: 'Global On-Chain DeFi TVL Rankings',
+              desc: 'Cross-chain liquidity flows across Ethereum, Solana, Base & Cardano.',
+              href: '/thi-truong/defi-onchain/',
               internal: true,
             },
           ]
         : [
             {
-              title: 'Trung tâm Dữ liệu Thị trường VNEconomics',
-              desc: 'Tổng hợp biểu đồ Vàng, Chứng khoán, Tỷ giá, Crypto & Công cụ tính lãi kép.',
-              href: '/thi-truong/',
+              title: 'Vĩ mô Việt Nam & Hàng hóa (World Bank)',
+              desc: 'Số liệu chuẩn GDP, CPI, FDI Việt Nam và biểu đồ giá dầu Brent quốc tế.',
+              href: '/thi-truong/vi-mo-hang-hoa/',
               internal: true,
             },
             {
-              title: 'Investing.com Việt Nam — Tin Tài chính & Vĩ mô Toàn cầu',
-              desc: 'Lịch kinh tế, trái phiếu, hàng hóa và biến động các ngân hàng trung ương.',
+              title: 'Investing.com Tin Tài chính Toàn cầu',
+              desc: 'Lịch kinh tế, lợi suất trái phiếu và động thái các ngân hàng trung ương.',
               href: 'https://vn.investing.com/',
               internal: false,
             },
             {
-              title: 'Phân tích AI & Công nghệ Quốc tế trên VNEconomics',
-              desc: 'Cập nhật xu hướng AI, Big Data, chuyển đổi số doanh nghiệp và tài chính toàn cầu.',
-              href: '/ai-cong-nghe/',
+              title: 'Xếp hạng Thanh khoản DeFi Toàn cầu (TVL)',
+              desc: 'Theo dõi dòng vốn On-chain thực tế trên Ethereum, Solana, Base & Cardano.',
+              href: '/thi-truong/defi-onchain/',
               internal: true,
             },
           ],
     [isEn],
   );
-
-  const featuredCourses = useMemo(() => allCourses.slice(0, 4), [allCourses]);
-  const featuredBooks = useMemo(() => allProducts.slice(0, 4), [allProducts]);
-  const latestPosts = useMemo(() => allPosts.slice(0, 8), [allPosts]);
-  const blockchainPosts = useMemo(
-    () => allPosts.filter((p) => p.pillar_slug === 'blockchain-tai-san-so').slice(0, 4),
-    [allPosts],
-  );
-
-  const pillarCounts = useMemo(() => {
-    const map: Record<string, number> = {};
-    for (const p of allPosts) {
-      map[p.pillar_slug] = (map[p.pillar_slug] || 0) + 1;
-    }
-    return map;
-  }, [allPosts]);
 
   const unifiedSearch = useMemo(() => {
     const q = globalQuery.trim().toLowerCase();
@@ -447,11 +469,12 @@ export const HomePage: React.FC = () => {
   }, [globalQuery, allPosts, allCourses, allProducts, allGlossary]);
 
   const ratesIframeUrl = isEn ? INVESTING_RATES_IFRAME_EN : INVESTING_RATES_IFRAME_VI;
+  const quickSearchTopics = isEn ? QUICK_SEARCH_TOPICS_EN : QUICK_SEARCH_TOPICS_VI;
 
   useSEO({
     title: isEn
-      ? 'VNEconomics — Blockchain, AI, Big Data – Foundations for the Digital Economy'
-      : 'VNEconomics — Blockchain, AI, Big Data – Nền tảng cho Kinh tế số',
+      ? 'VNEconomics · Digital Economy, Blockchain, AI & Big Data Research'
+      : 'VNEconomics · Tri thức Kinh tế số, Blockchain, AI & Dữ liệu lớn',
     description: isEn
       ? 'Digital Economy, Digital Assets, AI, Digital Marketing & Scientific Research knowledge platform. SEO, GEO & AEO optimized.'
       : 'Chuyên trang Kinh tế số, Tài sản số, Trí tuệ nhân tạo, Digital Marketing & Nghiên cứu khoa học tại Việt Nam. Chuẩn SEO, GEO, AEO.',
@@ -465,527 +488,654 @@ export const HomePage: React.FC = () => {
     },
   });
 
-  return (
-    <div className="space-y-12 pb-12">
-      {/* 1. Live Market Ticker Strip */}
-      <section className="border-b border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900/70">
-        <div className="w-full px-4 sm:px-6 lg:px-8 py-2.5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-[auto_repeat(5,minmax(0,1fr))] items-center gap-2.5 text-xs">
-          <span className="col-span-2 sm:col-span-3 lg:col-span-1 inline-flex items-center gap-1.5 font-semibold text-editorial-teal dark:text-emerald-400 shrink-0 pr-1">
-            <TrendingUp className="w-3.5 h-3.5" />
-            {t('home.marketTickerLabel')}
-          </span>
-          {marketLinks.map((item) => (
-            <Link
-              key={item.path}
-              to={item.path}
-              className="flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg bg-paper-100 dark:bg-ink-800 border border-paper-300 dark:border-ink-700 hover:border-editorial-teal transition-colors min-w-0"
-            >
-              <span className="font-semibold text-ink-900 dark:text-paper-100 whitespace-nowrap">
-                {item.label}
-              </span>
-              <span className="text-ink-500 dark:text-ink-400 tabular-nums whitespace-nowrap hidden 2xl:inline">
-                {item.hint}
-              </span>
-            </Link>
-          ))}
-        </div>
-      </section>
+  const leadCoverImg = leadCoverPost ? resolveMediaUrl(leadCoverPost.featured_image) : '';
 
-      {/* 2. Editorial Hero */}
-      <section className="w-full px-4 sm:px-6 lg:px-8">
-        <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-7 space-y-5">
-            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-editorial-teal/10 text-editorial-teal dark:bg-emerald-500/15 dark:text-emerald-300">
-              {isEn
-                ? `${stats.posts} Articles • ${stats.products} Books • ${stats.courses} Courses • ${stats.glossary_terms} AEO Terms`
-                : `${stats.posts} Bài phân tích • ${stats.products} Sách • ${stats.courses} Khóa học • ${stats.glossary_terms} Thuật ngữ AEO`}
-            </span>
-            <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-ink-950 dark:text-paper-50 leading-[1.15]">
+  return (
+    <div className="space-y-16 sm:space-y-20 pb-16">
+      {/* 1. REAL-TIME FINANCIAL PULSE TAPE */}
+      <HomeLiveMarketBar
+        bundle={bundle}
+        wsConnected={wsConnected}
+        isEn={isEn}
+        label={t('home.marketTickerLabel')}
+      />
+
+      {/* 2. EDITORIAL FRONT-PAGE HERO & INTEGRATED COMMAND SEARCH */}
+      <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pt-2 sm:pt-4 space-y-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          {/* Left 7 Cols: Masthead Value Prop + Integrated Search + Primary CTAs */}
+          <div className="lg:col-span-7 space-y-6">
+            <div className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-mono font-medium text-editorial-teal dark:text-emerald-400">
+              <span>
+                {stats.posts} {isEn ? 'research articles' : 'bài phân tích'}
+              </span>
+              <span aria-hidden="true">·</span>
+              <span>
+                {stats.courses} {isEn ? 'free courses' : 'khóa học mở'}
+              </span>
+              <span aria-hidden="true">·</span>
+              <span>
+                {stats.products} {isEn ? 'books & skills' : 'ấn phẩm & skills'}
+              </span>
+              <span aria-hidden="true">·</span>
+              <span>
+                {stats.glossary_terms} {isEn ? 'AEO terms' : 'thuật ngữ AEO'}
+              </span>
+            </div>
+
+            <h1 className="font-serif text-3xl sm:text-5xl lg:text-[3.35rem] font-bold tracking-tight text-ink-950 dark:text-paper-50 leading-[1.12] [text-wrap:balance]">
               {t('home.heroTitle')}
             </h1>
-            <p className="text-base sm:text-lg text-ink-700 dark:text-ink-400 leading-relaxed">
+
+            <p className="text-base sm:text-lg text-ink-700 dark:text-ink-300 leading-relaxed max-w-[60ch]">
               {t('home.heroDesc')}
             </p>
-            <div className="flex flex-wrap gap-3 pt-1">
+
+            {/* Integrated Instant Knowledge Search */}
+            <div className="space-y-2.5 max-w-2xl">
+              <div className="relative">
+                <Search className="w-4 h-4 text-editorial-teal dark:text-emerald-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="search"
+                  aria-label={t('home.searchHeading')}
+                  value={globalQuery}
+                  onChange={(e) => setGlobalQuery(e.target.value)}
+                  placeholder={
+                    isEn
+                      ? 'Search articles, courses, books, Stata/PLS-SEM, Cardano...'
+                      : 'Tìm bài phân tích, khóa học, sách, kinh tế lượng, Cardano...'
+                  }
+                  className="w-full pl-11 pr-10 py-3.5 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 text-sm text-ink-950 dark:text-paper-50 placeholder:text-ink-500 dark:placeholder:text-ink-400 focus:outline-none focus:ring-2 focus:ring-editorial-teal/30 focus:border-editorial-teal shadow-sm transition-all"
+                />
+                {globalQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setGlobalQuery('')}
+                    aria-label={isEn ? 'Clear search' : 'Xóa tìm kiếm'}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-md text-ink-500 hover:text-ink-900 dark:hover:text-paper-100"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                )}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-1.5 text-xs">
+                <span className="text-ink-500 dark:text-ink-400 mr-1">
+                  {isEn ? 'Quick lookup:' : 'Tra cứu nhanh:'}
+                </span>
+                {quickSearchTopics.map((topic) => (
+                  <button
+                    key={topic}
+                    type="button"
+                    onClick={() => setGlobalQuery(topic)}
+                    className="px-2.5 py-1 rounded-lg bg-paper-200/80 dark:bg-ink-800 hover:bg-editorial-teal/15 hover:text-editorial-teal text-ink-700 dark:text-ink-300 font-medium transition-colors"
+                  >
+                    {topic}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Clean Primary + Secondary Action Hierarchy */}
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <Link
                 to="/hoc-vien/"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-sm font-semibold transition-colors shadow-xs"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-editorial-teal hover:bg-[#0d655e] text-white text-sm font-semibold transition-all active:scale-[0.98]"
               >
                 <GraduationCap className="w-4 h-4" />
-                {t('home.ctaAcademy', { count: stats.courses })}
+                <span>{t('home.ctaAcademy', { count: stats.courses })}</span>
               </Link>
               <Link
                 to="/thu-vien-sach/"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-800 text-ink-900 dark:text-paper-100 text-sm font-semibold hover:border-editorial-teal"
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 text-ink-900 dark:text-paper-100 text-sm font-semibold hover:border-editorial-teal transition-all active:scale-[0.98]"
               >
-                <BookOpen className="w-4 h-4 text-editorial-teal" />
-                {t('home.ctaLibrary', { count: stats.products })}
-              </Link>
-              <Link
-                to="/learn-and-earn/"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-800 text-ink-900 dark:text-paper-100 text-sm font-semibold hover:border-editorial-teal"
-              >
-                <Coins className="w-4 h-4 text-amber-600 dark:text-amber-400" />
-                {t('home.ctaSim')}
+                <BookOpen className="w-4 h-4 text-editorial-teal dark:text-emerald-400" />
+                <span>{t('home.ctaLibrary', { count: stats.products })}</span>
               </Link>
             </div>
           </div>
 
-          <div className="lg:col-span-5 grid grid-cols-1 gap-4">
-            <Link
-              to="/ai-lab/"
-              className="p-5 rounded-xl border border-paper-300 dark:border-ink-800 bg-paper-100 dark:bg-ink-950/60 hover:border-editorial-teal transition-colors space-y-2"
-            >
-              <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-2 text-sm font-bold text-ink-950 dark:text-paper-50">
-                  <KeyRound className="w-4 h-4 text-editorial-teal dark:text-emerald-400" />
-                  {isEn ? 'Personal AI Assistant & Thesis Reviewer' : 'Trợ lý AI cá nhân & Phản biện Khóa luận'}
-                </span>
-                <ArrowRight className="w-4 h-4 text-ink-400" />
-              </div>
-              <p className="text-xs text-ink-600 dark:text-ink-400 leading-relaxed">
-                {isEn
-                  ? 'Connect your free Gemini, OpenAI, or OpenRouter key in-browser to query the VNE knowledge base and critique academic theses.'
-                  : 'Kết nối key Gemini, OpenAI hoặc OpenRouter miễn phí của riêng bạn ngay trên trình duyệt để hỏi đáp kho tri thức VNE và phản biện khóa luận.'}
-              </p>
-            </Link>
-
-            <Link
-              to="/cardano-hub/"
-              className="p-5 rounded-xl border border-paper-300 dark:border-ink-800 bg-paper-100 dark:bg-ink-950/60 hover:border-editorial-navy transition-colors space-y-2"
-            >
-              <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-2 text-sm font-bold text-ink-950 dark:text-paper-50">
-                  <ShieldCheck className="w-4 h-4 text-editorial-navy dark:text-sky-400" />
-                  {isEn ? 'Multi-chain Testnet & Cardano Hub' : 'Multi-chain Testnet & Cardano Hub'}
-                </span>
-                <ArrowRight className="w-4 h-4 text-ink-400" />
-              </div>
-              <p className="text-xs text-ink-600 dark:text-ink-400 leading-relaxed">
-                {isEn
-                  ? 'Connect EVM Testnet & Cardano CIP-30 wallets (Eternl, Lace, Vespr), explore dRep Governance, and mint $0 NFT certificates.'
-                  : 'Kết nối ví EVM Testnet & Cardano CIP-30 (Eternl, Lace, Vespr), dRep Governance và đúc NFT chứng chỉ 0đ tiền thật.'}
-              </p>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. Unified Site Search */}
-      <section className="w-full px-4 sm:px-6 lg:px-8">
-        <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-gradient-to-r from-[#146EBE]/5 via-paper-50 to-emerald-500/5 dark:from-[#146EBE]/15 dark:via-ink-900 dark:to-emerald-500/10 p-5 sm:p-7 space-y-4">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <div className="space-y-1">
-              <h2 className="font-serif text-xl sm:text-2xl font-bold text-ink-950 dark:text-paper-50">
-                {t('home.searchHeading')}
-              </h2>
-              <p className="text-xs sm:text-sm text-ink-600 dark:text-ink-400">
-                {t('home.searchSub', {
-                  posts: stats.posts,
-                  courses: stats.courses,
-                  products: stats.products,
-                  glossary: stats.glossary_terms,
-                })}
-              </p>
-            </div>
-            <div className="relative w-full lg:w-[32rem]">
-              <Search className="w-4 h-4 text-[#146EBE] dark:text-sky-400 absolute left-4 top-1/2 -translate-y-1/2" />
-              <input
-                type="search"
-                value={globalQuery}
-                onChange={(e) => setGlobalQuery(e.target.value)}
-                placeholder={
-                  isEn
-                    ? 'Search keywords: Blockchain, Cardano, AI, Digital Marketing...'
-                    : 'Nhập từ khóa: Blockchain, Cardano, AI, Digital Marketing, Stata...'
-                }
-                className="w-full pl-11 pr-4 py-3 rounded-xl border border-paper-300 dark:border-ink-700 bg-white dark:bg-ink-950 text-sm text-ink-950 dark:text-paper-50 focus:outline-none focus:border-[#146EBE]"
-              />
-            </div>
-          </div>
-
-          {unifiedSearch && (
-            <div className="pt-3 border-t border-paper-300 dark:border-ink-800 space-y-3">
-              {unifiedSearch.total === 0 ? (
-                <p className="text-xs text-ink-600 dark:text-ink-400">
-                  {isEn ? `No results found for "${globalQuery}". Try ` : `Không tìm thấy kết quả khớp với “${globalQuery}”. Thử hỏi trực tiếp tại `}
-                  <Link to="/ai-lab/" className="text-editorial-teal font-semibold hover:underline">
-                    {isEn ? 'Personal AI Assistant' : 'Trợ lý AI cá nhân'}
-                  </Link>
-                  .
-                </p>
-              ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
-                  {unifiedSearch.posts.length > 0 && (
-                    <div className="space-y-2">
-                      <h3 className="text-xs font-bold uppercase tracking-wider text-editorial-teal flex items-center gap-1.5">
-                        <FileText className="w-3.5 h-3.5" /> {isEn ? 'Articles' : 'Bài viết'} ({unifiedSearch.posts.length})
-                      </h3>
-                      <div className="space-y-1.5">
-                        {unifiedSearch.posts.map((p) => (
-                          <Link
-                            key={p.slug}
-                            to={`/${p.slug}/`}
-                            className="block p-2.5 rounded-lg bg-white dark:bg-ink-950 border border-paper-300 dark:border-ink-800 hover:border-editorial-teal text-xs font-semibold text-ink-900 dark:text-paper-100 line-clamp-2"
-                          >
-                            {p.title}
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {unifiedSearch.courses.length > 0 && (
-                    <div className="space-y-2">
-                      <h3 className="text-xs font-bold uppercase tracking-wider text-[#146EBE] dark:text-sky-400 flex items-center gap-1.5">
-                        <GraduationCap className="w-3.5 h-3.5" /> {isEn ? 'Courses' : 'Khóa học'} ({unifiedSearch.courses.length})
-                      </h3>
-                      <div className="space-y-1.5">
-                        {unifiedSearch.courses.map((c) => (
-                          <Link
-                            key={c.slug}
-                            to={`/course/${c.slug}/`}
-                            className="block p-2.5 rounded-lg bg-white dark:bg-ink-950 border border-paper-300 dark:border-ink-800 hover:border-[#146EBE] text-xs font-semibold text-ink-900 dark:text-paper-100 line-clamp-2"
-                          >
-                            {c.title}
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {unifiedSearch.products.length > 0 && (
-                    <div className="space-y-2">
-                      <h3 className="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 flex items-center gap-1.5">
-                        <BookOpen className="w-3.5 h-3.5" /> {isEn ? 'Books & Skills' : 'Sách & AI Skills'} ({unifiedSearch.products.length})
-                      </h3>
-                      <div className="space-y-1.5">
-                        {unifiedSearch.products.map((pr) => (
-                          <Link
-                            key={pr.slug}
-                            to={`/product/${pr.slug}/`}
-                            className="block p-2.5 rounded-lg bg-white dark:bg-ink-950 border border-paper-300 dark:border-ink-800 hover:border-amber-500 text-xs font-semibold text-ink-900 dark:text-paper-100 line-clamp-2"
-                          >
-                            {pr.title}
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {unifiedSearch.glossary.length > 0 && (
-                    <div className="space-y-2">
-                      <h3 className="text-xs font-bold uppercase tracking-wider text-purple-600 dark:text-purple-400 flex items-center gap-1.5">
-                        <Layers className="w-3.5 h-3.5" /> {isEn ? 'AEO Lexicon' : 'Thuật ngữ AEO'} ({unifiedSearch.glossary.length})
-                      </h3>
-                      <div className="space-y-1.5">
-                        {unifiedSearch.glossary.map((g) => (
-                          <Link
-                            key={g.slug}
-                            to={`/tu-dien/${g.slug}/`}
-                            className="block p-2.5 rounded-lg bg-white dark:bg-ink-950 border border-paper-300 dark:border-ink-800 hover:border-purple-500 text-xs font-semibold text-ink-900 dark:text-paper-100 line-clamp-2"
-                          >
-                            {g.term}
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              )}
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* 4. Latest Research Articles */}
-      <section className="w-full px-4 sm:px-6 lg:px-8 space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-          <div>
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-ink-950 dark:text-paper-50">
-              {t('home.latestPostsHeading')}
-            </h2>
-            <p className="text-xs sm:text-sm text-ink-600 dark:text-ink-400 mt-1">
-              {isEn
-                ? `${stats.posts} permalink-preserved articles with a personal AI reading assistant & +10 VNE Points reward.`
-                : `${stats.posts} bài viết giữ nguyên đường dẫn gốc /<slug>/ kèm trợ lý AI đọc bài & thưởng +10 VNE Points.`}
-            </p>
-          </div>
-          <Link to="/kinh-te-so/" className="text-xs sm:text-sm font-semibold text-editorial-teal hover:underline shrink-0">
-            {isEn ? 'Explore all articles →' : 'Khám phá kho bài viết →'}
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-          {latestPosts.map((post) => {
-            const imgUrl = resolveMediaUrl(post.featured_image);
-            return (
+          {/* Right 5 Cols: Lead Cover Story + Compact Workspace Strip */}
+          <div className="lg:col-span-5 space-y-4">
+            {leadCoverPost && (
               <Link
-                key={post.slug}
-                to={`/${post.slug}/`}
-                className="group rounded-xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 overflow-hidden hover:border-editorial-teal transition-all flex flex-col"
+                to={`/${leadCoverPost.slug}/`}
+                className="group block rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 overflow-hidden hover:border-editorial-teal transition-all shadow-sm"
               >
-                {imgUrl && (
-                  <div className="h-44 bg-paper-200 dark:bg-ink-800 overflow-hidden">
+                {leadCoverImg && (
+                  <div className="relative aspect-[16/9] bg-paper-200 dark:bg-ink-800 overflow-hidden">
                     <img
-                      src={imgUrl}
-                      alt={post.title}
+                      src={leadCoverImg}
+                      alt={leadCoverPost.title}
+                      className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
+                    />
+                  </div>
+                )}
+                <div className="p-5 sm:p-6 space-y-2.5">
+                  <div className="flex items-center justify-between gap-2 text-xs text-ink-500 dark:text-ink-400">
+                    <span className="font-semibold text-editorial-teal dark:text-emerald-400">
+                      {isEn ? 'Cover Story' : 'Tiêu điểm biên tập'} ·{' '}
+                      {pillarNameMap[leadCoverPost.pillar_slug] || leadCoverPost.pillar_slug}
+                    </span>
+                    <span className="inline-flex items-center gap-1 font-mono tabular-nums">
+                      <Clock className="w-3 h-3" /> {leadCoverPost.reading_minutes}{' '}
+                      {isEn ? 'min' : 'phút'}
+                    </span>
+                  </div>
+                  <h2 className="font-serif text-xl sm:text-2xl font-bold text-ink-950 dark:text-paper-50 group-hover:text-editorial-teal transition-colors line-clamp-2 leading-snug">
+                    {leadCoverPost.title}
+                  </h2>
+                  <p className="text-xs sm:text-sm text-ink-600 dark:text-ink-400 line-clamp-2 leading-relaxed">
+                    {leadCoverPost.tldr_summary || leadCoverPost.excerpt}
+                  </p>
+                  <div className="pt-1 inline-flex items-center gap-1.5 text-xs font-semibold text-editorial-teal">
+                    <span>{isEn ? 'Read cover analysis (+10 VNE)' : 'Đọc chuyên khảo (+10 VNE)'}</span>
+                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                  </div>
+                </div>
+              </Link>
+            )}
+
+            {/* Dual Compact Utility Tiles */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <Link
+                to="/ai-lab/"
+                className="group p-4 rounded-xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 hover:border-editorial-teal transition-all flex flex-col justify-between gap-2"
+              >
+                <div className="flex items-center justify-between">
+                  <KeyRound className="w-4 h-4 text-editorial-teal dark:text-emerald-400" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-ink-400 group-hover:text-editorial-teal transition-colors" />
+                </div>
+                <div>
+                  <div className="text-xs font-bold text-ink-950 dark:text-paper-50">
+                    {isEn ? 'Personal AI & Thesis Lab' : 'Trợ lý AI & Phản biện Khóa luận'}
+                  </div>
+                  <p className="text-[11px] text-ink-600 dark:text-ink-400 mt-0.5 line-clamp-2">
+                    {isEn
+                      ? 'Connect Gemini/OpenAI key in-browser for Q&A and thesis critique.'
+                      : 'Kết nối key Gemini/OpenAI riêng trên trình duyệt để hỏi đáp & góp ý bài.'}
+                  </p>
+                </div>
+              </Link>
+
+              <Link
+                to="/cardano-hub/"
+                className="group p-4 rounded-xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 hover:border-editorial-teal transition-all flex flex-col justify-between gap-2"
+              >
+                <div className="flex items-center justify-between">
+                  <ShieldCheck className="w-4 h-4 text-editorial-navy dark:text-sky-400" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-ink-400 group-hover:text-editorial-teal transition-colors" />
+                </div>
+                <div>
+                  <div className="text-xs font-bold text-ink-950 dark:text-paper-50">
+                    {isEn ? 'Testnet & Cardano Hub' : 'Cardano & Chứng chỉ NFT 0đ'}
+                  </div>
+                  <p className="text-[11px] text-ink-600 dark:text-ink-400 mt-0.5 line-clamp-2">
+                    {isEn
+                      ? 'CIP-30 & EVM Testnet wallets, dRep governance & verifiable NFTs.'
+                      : 'Ví CIP-30 & EVM Testnet, quản trị dRep và đúc chứng chỉ học thuật.'}
+                  </p>
+                </div>
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        {/* Live Instant Search Drawer when typing >= 2 chars */}
+        {unifiedSearch && (
+          <div className="rounded-2xl border border-editorial-teal/40 bg-paper-50 dark:bg-ink-900 p-5 sm:p-6 shadow-sm space-y-4">
+            <div className="flex items-center justify-between border-b border-paper-200 dark:border-ink-800 pb-3">
+              <span className="text-xs font-semibold text-ink-700 dark:text-ink-300">
+                {isEn
+                  ? `Found ${unifiedSearch.total} results for "${globalQuery}"`
+                  : `Tìm thấy ${unifiedSearch.total} kết quả cho “${globalQuery}”`}
+              </span>
+              <button
+                type="button"
+                onClick={() => setGlobalQuery('')}
+                className="text-xs font-semibold text-editorial-teal hover:underline"
+              >
+                {isEn ? 'Close' : 'Đóng kết quả'}
+              </button>
+            </div>
+
+            {unifiedSearch.total === 0 ? (
+              <p className="text-xs text-ink-600 dark:text-ink-400">
+                {isEn
+                  ? `No exact match for "${globalQuery}". Ask directly in `
+                  : `Chưa có tài liệu khớp chính xác với “${globalQuery}”. Bạn có thể đặt câu hỏi trực tiếp tại `}
+                <Link to="/ai-lab/" className="text-editorial-teal font-semibold hover:underline">
+                  {isEn ? 'Personal AI Assistant' : 'Trợ lý AI cá nhân'}
+                </Link>
+                .
+              </p>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+                {unifiedSearch.posts.length > 0 && (
+                  <div className="space-y-2">
+                    <h3 className="text-xs font-bold text-editorial-teal flex items-center gap-1.5">
+                      <FileText className="w-3.5 h-3.5" />{' '}
+                      {isEn ? 'Articles' : 'Bài phân tích'} ({unifiedSearch.posts.length})
+                    </h3>
+                    <div className="space-y-1.5">
+                      {unifiedSearch.posts.map((p) => (
+                        <Link
+                          key={p.slug}
+                          to={`/${p.slug}/`}
+                          className="block p-2.5 rounded-lg bg-paper-100 dark:bg-ink-950 border border-paper-200 dark:border-ink-800 hover:border-editorial-teal text-xs font-medium text-ink-900 dark:text-paper-100 line-clamp-2"
+                        >
+                          {p.title}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {unifiedSearch.courses.length > 0 && (
+                  <div className="space-y-2">
+                    <h3 className="text-xs font-bold text-editorial-navy dark:text-sky-400 flex items-center gap-1.5">
+                      <GraduationCap className="w-3.5 h-3.5" />{' '}
+                      {isEn ? 'Courses' : 'Khóa học'} ({unifiedSearch.courses.length})
+                    </h3>
+                    <div className="space-y-1.5">
+                      {unifiedSearch.courses.map((c) => (
+                        <Link
+                          key={c.slug}
+                          to={`/course/${c.slug}/`}
+                          className="block p-2.5 rounded-lg bg-paper-100 dark:bg-ink-950 border border-paper-200 dark:border-ink-800 hover:border-editorial-teal text-xs font-medium text-ink-900 dark:text-paper-100 line-clamp-2"
+                        >
+                          {c.title}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {unifiedSearch.products.length > 0 && (
+                  <div className="space-y-2">
+                    <h3 className="text-xs font-bold text-editorial-amber dark:text-amber-400 flex items-center gap-1.5">
+                      <BookOpen className="w-3.5 h-3.5" />{' '}
+                      {isEn ? 'Books & Skills' : 'Sách & AI Skills'} ({unifiedSearch.products.length})
+                    </h3>
+                    <div className="space-y-1.5">
+                      {unifiedSearch.products.map((pr) => (
+                        <Link
+                          key={pr.slug}
+                          to={`/product/${pr.slug}/`}
+                          className="block p-2.5 rounded-lg bg-paper-100 dark:bg-ink-950 border border-paper-200 dark:border-ink-800 hover:border-editorial-teal text-xs font-medium text-ink-900 dark:text-paper-100 line-clamp-2"
+                        >
+                          {pr.title}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {unifiedSearch.glossary.length > 0 && (
+                  <div className="space-y-2">
+                    <h3 className="text-xs font-bold text-ink-700 dark:text-ink-300 flex items-center gap-1.5">
+                      <Layers className="w-3.5 h-3.5" />{' '}
+                      {isEn ? 'AEO Lexicon' : 'Thuật ngữ AEO'} ({unifiedSearch.glossary.length})
+                    </h3>
+                    <div className="space-y-1.5">
+                      {unifiedSearch.glossary.map((g) => (
+                        <Link
+                          key={g.slug}
+                          to={`/tu-dien/${g.slug}/`}
+                          className="block p-2.5 rounded-lg bg-paper-100 dark:bg-ink-950 border border-paper-200 dark:border-ink-800 hover:border-editorial-teal text-xs font-medium text-ink-900 dark:text-paper-100 line-clamp-2"
+                        >
+                          {g.term}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+      </section>
+
+      {/* 3. EDITORIAL BROADSHEET (5-4-3 MAGAZINE HIERARCHY WITH LIVE PILLAR FILTER) */}
+      <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div className="border-b border-paper-300 dark:border-ink-800 pb-4 space-y-4">
+          <div className="flex flex-wrap items-baseline justify-between gap-3">
+            <h2 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-ink-950 dark:text-paper-50">
+              {isEn ? 'Latest Research & Deep-Dive Briefings' : 'Chuyên khảo & Phân tích Mới nhất'}
+            </h2>
+            <Link
+              to={selectedPillarFilter === 'all' ? '/kinh-te-so/' : `/${selectedPillarFilter}/`}
+              className="text-xs sm:text-sm font-semibold text-editorial-teal hover:underline"
+            >
+              {isEn ? 'Browse full archive →' : 'Xem toàn bộ chuyên mục →'}
+            </Link>
+          </div>
+
+          {/* Interactive Pillar Filter Tabs */}
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 text-xs">
+            <button
+              type="button"
+              onClick={() => setSelectedPillarFilter('all')}
+              className={`px-3.5 py-1.5 rounded-lg font-semibold whitespace-nowrap transition-colors ${
+                selectedPillarFilter === 'all'
+                  ? 'bg-ink-950 text-paper-50 dark:bg-paper-100 dark:text-ink-950'
+                  : 'bg-paper-200/70 dark:bg-ink-900 text-ink-700 dark:text-ink-300 hover:text-editorial-teal'
+              }`}
+            >
+              {isEn ? 'All Latest' : 'Tất cả mới nhất'}
+            </button>
+            {TOPIC_PILLARS.map((raw) => {
+              const p = getLocalizedPillar(raw, lang);
+              const active = selectedPillarFilter === p.slug;
+              return (
+                <button
+                  key={p.slug}
+                  type="button"
+                  onClick={() => setSelectedPillarFilter(p.slug)}
+                  className={`px-3.5 py-1.5 rounded-lg font-semibold whitespace-nowrap transition-colors ${
+                    active
+                      ? 'bg-editorial-teal text-white'
+                      : 'bg-paper-200/70 dark:bg-ink-900 text-ink-700 dark:text-ink-300 hover:text-editorial-teal'
+                  }`}
+                >
+                  {p.name} ({pillarCounts[p.slug] || 0})
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* 3-Column Asymmetric Broadsheet Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Column 1 (5 cols): Primary Feature Article */}
+          {spotlightArticle && (
+            <div className="lg:col-span-5">
+              <Link
+                to={`/${spotlightArticle.slug}/`}
+                className="group block space-y-3.5"
+              >
+                {resolveMediaUrl(spotlightArticle.featured_image) && (
+                  <div className="aspect-[16/10] rounded-2xl bg-paper-200 dark:bg-ink-800 overflow-hidden border border-paper-300 dark:border-ink-800">
+                    <img
+                      src={resolveMediaUrl(spotlightArticle.featured_image)}
+                      alt={spotlightArticle.title}
                       loading="lazy"
                       className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
                     />
                   </div>
                 )}
-                <div className="p-5 flex-1 flex flex-col justify-between gap-3">
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between text-[11px] text-ink-500">
-                      <span className="font-semibold uppercase text-editorial-teal">{post.pillar_slug}</span>
-                      <span className="inline-flex items-center gap-1 tabular-nums">
-                        <Clock className="w-3 h-3" /> {post.reading_minutes} {isEn ? 'min' : 'phút'}
-                      </span>
-                    </div>
-                    <h3 className="font-serif text-lg font-bold text-ink-950 dark:text-paper-50 group-hover:text-editorial-teal line-clamp-2">
-                      {post.title}
-                    </h3>
-                    <p className="text-xs text-ink-600 dark:text-ink-400 line-clamp-3 leading-relaxed">
-                      {post.tldr_summary || post.excerpt}
-                    </p>
+                <div className="space-y-2">
+                  <div className="flex items-center gap-2 text-xs text-ink-500 dark:text-ink-400">
+                    <span className="font-semibold text-editorial-teal dark:text-emerald-400">
+                      {pillarNameMap[spotlightArticle.pillar_slug] || spotlightArticle.pillar_slug}
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span className="font-mono tabular-nums">
+                      {spotlightArticle.reading_minutes} {isEn ? 'min read' : 'phút đọc'}
+                    </span>
                   </div>
-                  <div className="text-xs font-semibold text-editorial-teal flex items-center gap-1 pt-1">
-                    <span>{isEn ? 'Read (+10 VNE)' : 'Đọc bài (+10 VNE)'}</span>
+                  <h3 className="font-serif text-xl sm:text-2xl font-bold text-ink-950 dark:text-paper-50 group-hover:text-editorial-teal transition-colors leading-snug">
+                    {spotlightArticle.title}
+                  </h3>
+                  <p className="text-sm text-ink-600 dark:text-ink-400 leading-relaxed line-clamp-3">
+                    {spotlightArticle.tldr_summary || spotlightArticle.excerpt}
+                  </p>
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-editorial-teal pt-1">
+                    {isEn ? 'Read article (+10 VNE)' : 'Đọc bài & nhận +10 VNE'}{' '}
                     <ArrowRight className="w-3.5 h-3.5" />
-                  </div>
-                </div>
-              </Link>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* 5. Blockchain & Cryptocurrency Spotlight */}
-      <section className="w-full px-4 sm:px-6 lg:px-8 space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-          <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-editorial-navy dark:text-sky-400">
-              {isEn
-                ? `Core Research Focus • ${pillarCounts['blockchain-tai-san-so'] || 0} studies`
-                : `Trọng tâm nghiên cứu • ${pillarCounts['blockchain-tai-san-so'] || 0} bài chuyên sâu`}
-            </span>
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-ink-950 dark:text-paper-50 mt-0.5">
-              {t('home.blockchainHeading')}
-            </h2>
-          </div>
-          <div className="flex flex-wrap items-center gap-3 text-xs font-semibold">
-            <Link to="/cardano-hub/" className="text-editorial-navy dark:text-sky-400 hover:underline">
-              Cardano Hub →
-            </Link>
-            <Link to="/tu-dien/" className="text-editorial-teal hover:underline">
-              {isEn ? `${stats.glossary_terms} Lexicon Terms →` : `Từ điển ${stats.glossary_terms} thuật ngữ →`}
-            </Link>
-            <Link to="/blockchain-tai-san-so/" className="text-ink-800 dark:text-paper-200 hover:underline">
-              {t('common.viewAll')} →
-            </Link>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {blockchainPosts.map((post) => {
-            const imgUrl = resolveMediaUrl(post.featured_image);
-            return (
-              <Link
-                key={post.slug}
-                to={`/${post.slug}/`}
-                className="group rounded-xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 overflow-hidden hover:border-editorial-navy transition-all flex flex-col"
-              >
-                {imgUrl && (
-                  <div className="h-40 bg-paper-200 dark:bg-ink-800 overflow-hidden">
-                    <img
-                      src={imgUrl}
-                      alt={post.title}
-                      loading="lazy"
-                      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
-                    />
-                  </div>
-                )}
-                <div className="p-4 flex-1 flex flex-col justify-between gap-2.5">
-                  <div className="space-y-1.5">
-                    <h3 className="font-serif text-base font-bold text-ink-950 dark:text-paper-50 group-hover:text-editorial-navy dark:group-hover:text-sky-400 line-clamp-2">
-                      {post.title}
-                    </h3>
-                    <p className="text-xs text-ink-600 dark:text-ink-400 line-clamp-2">
-                      {post.tldr_summary || post.excerpt}
-                    </p>
-                  </div>
-                  <span className="text-[11px] font-semibold text-editorial-navy dark:text-sky-400 flex items-center gap-1">
-                    {isEn ? 'Read analysis' : 'Xem phân tích'} <ArrowRight className="w-3 h-3" />
                   </span>
                 </div>
               </Link>
-            );
-          })}
-        </div>
-      </section>
+            </div>
+          )}
 
-      {/* 6. Free Curated Courses */}
-      <section className="w-full px-4 sm:px-6 lg:px-8 space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-          <div>
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-ink-950 dark:text-paper-50">
-              {t('home.coursesHeading')}
-            </h2>
-            <p className="text-xs sm:text-sm text-ink-600 dark:text-ink-400 mt-1">
-              {isEn
-                ? 'Learn online with YouTube lectures, university-grade PPT/PDF slides & earn Testnet NFT Certificates.'
-                : 'Học trực tuyến qua video YouTube, slide PPT/PDF tài liệu chuẩn đại học & làm bài thi lấy Chứng chỉ NFT Testnet.'}
-            </p>
-          </div>
-          <Link to="/hoc-vien/" className="text-xs sm:text-sm font-semibold text-editorial-teal hover:underline shrink-0">
-            {isEn ? `View all ${stats.courses} courses →` : `Xem tất cả ${stats.courses} khóa học →`}
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {featuredCourses.map((course) => {
-            const { src: coverSrc, isFallbackLogo } = resolveCoverOrLogo(course.cover_image);
-            const lessonTotal =
-              course.lessons_count ||
-              (course.sections?.reduce((acc, s) => acc + s.items.length, 0) ?? 0);
-            const hasVideo = (course.youtube_videos?.length ?? 0) > 0;
-            const hasAttachments = (course.attachments?.length ?? 0) > 0;
-
-            return (
-              <Link
-                key={course.slug}
-                to={`/course/${course.slug}/`}
-                className="group rounded-xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 overflow-hidden hover:border-editorial-teal transition-all flex flex-col"
-              >
-                <div className="relative h-44 bg-paper-200 dark:bg-ink-800 overflow-hidden flex items-center justify-center">
-                  <img
-                    src={coverSrc}
-                    alt={course.title}
-                    loading="lazy"
-                    onError={handleCoverImageError}
-                    className={
-                      isFallbackLogo
-                        ? 'w-full h-full object-contain p-6 bg-white/85 dark:bg-ink-900/70 group-hover:scale-[1.03] transition-transform duration-300'
-                        : 'w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300'
-                    }
-                  />
-                  <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-400 text-ink-950">
-                    10 VNE
-                  </span>
-                </div>
-
-                <div className="p-4 flex-1 flex flex-col justify-between gap-3">
-                  <div className="space-y-2">
-                    <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-ink-500 dark:text-ink-400">
-                      <span className="px-2 py-0.5 rounded bg-paper-200 dark:bg-ink-800 font-medium">
-                        {course.level_label}
-                      </span>
-                      {lessonTotal > 0 && (
-                        <span>
-                          • {lessonTotal} {isEn ? 'lessons' : 'bài học'}
-                        </span>
-                      )}
-                      {hasVideo && <span>• YouTube</span>}
-                      {hasAttachments && <span>• PDF/PPT</span>}
+          {/* Column 2 (4 cols): Two Illustrated Secondary Stories */}
+          <div className="lg:col-span-4 space-y-6 lg:border-x lg:border-paper-300 dark:lg:border-ink-800 lg:px-6">
+            {secondaryArticles.map((post) => {
+              const thumb = resolveMediaUrl(post.featured_image);
+              return (
+                <Link
+                  key={post.slug}
+                  to={`/${post.slug}/`}
+                  className="group block space-y-2.5 pb-6 last:pb-0 border-b last:border-b-0 border-paper-200 dark:border-ink-800"
+                >
+                  {thumb && (
+                    <div className="aspect-[16/9] rounded-xl bg-paper-200 dark:bg-ink-800 overflow-hidden border border-paper-200 dark:border-ink-800">
+                      <img
+                        src={thumb}
+                        alt={post.title}
+                        loading="lazy"
+                        className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                      />
                     </div>
-                    <h3 className="font-serif text-base font-bold text-ink-950 dark:text-paper-50 group-hover:text-editorial-teal line-clamp-2">
-                      {course.title}
-                    </h3>
-                  </div>
-
-                  <div className="flex items-center justify-between text-xs pt-2.5 border-t border-paper-200 dark:border-ink-800">
-                    <span className="font-semibold text-amber-600 dark:text-amber-400 tabular-nums">
-                      +{course.reward_points} VNE • NFT Cert
+                  )}
+                  <div className="flex items-center gap-2 text-[11px] text-ink-500 dark:text-ink-400">
+                    <span className="font-semibold text-editorial-teal dark:text-emerald-400">
+                      {pillarNameMap[post.pillar_slug] || post.pillar_slug}
                     </span>
-                    <span className="font-semibold text-editorial-teal inline-flex items-center gap-1">
-                      {isEn ? 'Start Learning' : 'Vào học ngay'} <ArrowRight className="w-3.5 h-3.5" />
+                    <span aria-hidden="true">·</span>
+                    <span className="font-mono tabular-nums">
+                      {post.reading_minutes} {isEn ? 'min' : 'phút'}
                     </span>
                   </div>
-                </div>
-              </Link>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* 7. Digital Economy Books & AI Skills */}
-      <section className="w-full px-4 sm:px-6 lg:px-8 space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-          <div>
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-ink-950 dark:text-paper-50">
-              {t('home.booksHeading')}
-            </h2>
-            <p className="text-xs sm:text-sm text-ink-600 dark:text-ink-400 mt-1">
-              {isEn
-                ? 'Zero-cost e-commerce library storefront — unlock resources with VNE Points or Testnet Wallet.'
-                : 'Giao diện thư viện thương mại điện tử 0đ tiền thật — mở khóa bằng VNE Points hoặc Ví Testnet.'}
-            </p>
+                  <h3 className="font-serif text-lg font-bold text-ink-950 dark:text-paper-50 group-hover:text-editorial-teal transition-colors line-clamp-2 leading-snug">
+                    {post.title}
+                  </h3>
+                  <p className="text-xs text-ink-600 dark:text-ink-400 line-clamp-2 leading-relaxed">
+                    {post.tldr_summary || post.excerpt}
+                  </p>
+                </Link>
+              );
+            })}
           </div>
-          <Link to="/thu-vien-sach/" className="text-xs sm:text-sm font-semibold text-editorial-teal hover:underline shrink-0">
-            {isEn ? `View all ${allProducts.length} resources →` : `Xem tất cả ${allProducts.length} tài liệu →`}
-          </Link>
-        </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {featuredBooks.map((book) => {
-            const { src: coverSrc, isFallbackLogo } = resolveCoverOrLogo(book.cover_image);
-            return (
-              <Link
-                key={book.slug}
-                to={`/product/${book.slug}/`}
-                className="group rounded-xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 overflow-hidden hover:border-editorial-teal transition-all flex flex-col"
-              >
-                <div className="h-48 bg-paper-200 dark:bg-ink-800 overflow-hidden flex items-center justify-center">
-                  <img
-                    src={coverSrc}
-                    alt={book.title}
-                    loading="lazy"
-                    onError={handleCoverImageError}
-                    className={
-                      isFallbackLogo
-                        ? 'w-full h-full object-contain p-6 bg-white/85 dark:bg-ink-900/70 group-hover:scale-[1.03] transition-transform duration-300'
-                        : 'w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300'
-                    }
-                  />
-                </div>
-                <div className="p-4 flex-1 flex flex-col justify-between gap-3">
-                  <div className="space-y-1.5">
-                    <span className="text-[11px] font-semibold text-editorial-teal">{book.category_name}</span>
-                    <h3 className="font-semibold text-sm text-ink-950 dark:text-paper-50 group-hover:text-editorial-teal line-clamp-2">
-                      {book.title}
-                    </h3>
+          {/* Column 3 (3 cols): Clean Editorial Briefing Stream (No box soup) */}
+          <div className="lg:col-span-3 space-y-4">
+            <div className="text-xs font-bold text-ink-900 dark:text-paper-100 pb-2 border-b border-ink-900/15 dark:border-paper-100/15">
+              {isEn ? 'Research Dispatches' : 'Điểm tin Nghiên cứu'}
+            </div>
+            <div className="divide-y divide-paper-300 dark:divide-ink-800">
+              {briefingArticles.map((post, idx) => (
+                <Link
+                  key={post.slug}
+                  to={`/${post.slug}/`}
+                  className="group py-3.5 first:pt-1 last:pb-0 flex items-start gap-3"
+                >
+                  <span className="font-mono text-xs font-semibold text-ink-400 dark:text-ink-500 pt-0.5 tabular-nums">
+                    0{idx + 1}
+                  </span>
+                  <div className="space-y-1 min-w-0">
+                    <h4 className="font-serif text-sm sm:text-base font-bold text-ink-950 dark:text-paper-50 group-hover:text-editorial-teal transition-colors line-clamp-2 leading-snug">
+                      {post.title}
+                    </h4>
+                    <div className="text-[11px] text-ink-500 dark:text-ink-400 font-mono tabular-nums">
+                      {pillarNameMap[post.pillar_slug] || post.pillar_slug} · {post.reading_minutes}m
+                    </div>
                   </div>
-                  <div className="flex items-center justify-between text-xs pt-2 border-t border-paper-200 dark:border-ink-800">
-                    <span className="font-semibold text-amber-600 dark:text-amber-400 tabular-nums">
-                      {`${getResourcePointCost(book.points_cost)} VNE Points`}
-                    </span>
-                    <span className="text-ink-500 group-hover:text-editorial-teal">
-                      {isEn ? 'Details →' : 'Chi tiết →'}
-                    </span>
-                  </div>
-                </div>
-              </Link>
-            );
-          })}
+                </Link>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* 8. Useful Data Tables & International Finance News */}
-      <section className="w-full px-4 sm:px-6 lg:px-8 space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-          <div>
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-ink-950 dark:text-paper-50">
+      {/* 4. INTERACTIVE SIMULATION LABS, AI SKILLS & PRACTICE BENTO */}
+      <HomeInteractiveLabsBento isEn={isEn} />
+
+      {/* 5. ACADEMY & CURATED PUBLICATIONS (TINTED FULL-BLEED EDITORIAL BAND) */}
+      <section className="border-y border-paper-300 dark:border-ink-800 bg-paper-200/50 dark:bg-ink-900/45 py-14 sm:py-16">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+          {/* 5A. Free University-Grade Courses */}
+          <div className="space-y-6">
+            <div className="flex flex-wrap items-baseline justify-between gap-3">
+              <div className="space-y-1">
+                <h2 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-ink-950 dark:text-paper-50">
+                  {t('home.coursesHeading')}
+                </h2>
+                <p className="text-xs sm:text-sm text-ink-600 dark:text-ink-400">
+                  {isEn
+                    ? 'Structured video lectures, academic PPT/PDF slides, and verifiable Testnet NFT Certificates.'
+                    : 'Bài giảng video hệ thống, tài liệu slide PPT/PDF đại học và cấp Chứng chỉ NFT trên Testnet.'}
+                </p>
+              </div>
+              <Link
+                to="/hoc-vien/"
+                className="text-xs sm:text-sm font-semibold text-editorial-teal hover:underline"
+              >
+                {isEn
+                  ? `View all ${stats.courses} courses →`
+                  : `Xem tất cả ${stats.courses} khóa học →`}
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {featuredCourses.map((course) => {
+                const { src: coverSrc, isFallbackLogo } = resolveCoverOrLogo(course.cover_image);
+                const lessonTotal =
+                  course.lessons_count ||
+                  (course.sections?.reduce((acc, s) => acc + s.items.length, 0) ?? 0);
+                const hasVideo = (course.youtube_videos?.length ?? 0) > 0;
+                const hasAttachments = (course.attachments?.length ?? 0) > 0;
+
+                return (
+                  <Link
+                    key={course.slug}
+                    to={`/course/${course.slug}/`}
+                    className="group rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 overflow-hidden hover:border-editorial-teal transition-all flex flex-col"
+                  >
+                    <div className="h-40 bg-paper-200 dark:bg-ink-800 overflow-hidden flex items-center justify-center">
+                      <img
+                        src={coverSrc}
+                        alt={course.title}
+                        loading="lazy"
+                        onError={handleCoverImageError}
+                        className={
+                          isFallbackLogo
+                            ? 'w-full h-full object-contain p-6 bg-paper-50 dark:bg-ink-900 group-hover:scale-[1.03] transition-transform duration-300'
+                            : 'w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300'
+                        }
+                      />
+                    </div>
+
+                    <div className="p-4 flex-1 flex flex-col justify-between gap-3">
+                      <div className="space-y-2">
+                        <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-ink-500 dark:text-ink-400">
+                          <span className="px-2 py-0.5 rounded-md bg-paper-200 dark:bg-ink-800 font-medium">
+                            {course.level_label}
+                          </span>
+                          {lessonTotal > 0 && (
+                            <span className="font-mono tabular-nums">
+                              · {lessonTotal} {isEn ? 'lessons' : 'bài'}
+                            </span>
+                          )}
+                          {hasVideo && <span>· Video</span>}
+                          {hasAttachments && <span>· PDF/PPT</span>}
+                        </div>
+                        <h3 className="font-serif text-base font-bold text-ink-950 dark:text-paper-50 group-hover:text-editorial-teal line-clamp-2 leading-snug">
+                          {course.title}
+                        </h3>
+                      </div>
+
+                      <div className="flex items-center justify-between text-xs pt-2.5 border-t border-paper-200 dark:border-ink-800">
+                        <span className="font-mono font-semibold text-editorial-amber dark:text-amber-400 tabular-nums">
+                          +{course.reward_points} VNE · NFT
+                        </span>
+                        <span className="font-semibold text-editorial-teal inline-flex items-center gap-1">
+                          {isEn ? 'Enroll' : 'Vào học'} <ArrowRight className="w-3.5 h-3.5" />
+                        </span>
+                      </div>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* 5B. Digital Bookshelf Showcase (Uncropped Cover Presentation) */}
+          <div className="space-y-6 pt-4 border-t border-paper-300 dark:border-ink-800">
+            <div className="flex flex-wrap items-baseline justify-between gap-3">
+              <div className="space-y-1">
+                <h2 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-ink-950 dark:text-paper-50">
+                  {t('home.booksHeading')}
+                </h2>
+                <p className="text-xs sm:text-sm text-ink-600 dark:text-ink-400">
+                  {isEn
+                    ? 'Unlock academic monographs, quantitative guides, and AI prompts using earned VNE Points.'
+                    : 'Mở khóa sách chuyên khảo, cẩm nang định lượng và tài liệu số bằng điểm thưởng học tập VNE Points.'}
+                </p>
+              </div>
+              <Link
+                to="/thu-vien-sach/"
+                className="text-xs sm:text-sm font-semibold text-editorial-teal hover:underline"
+              >
+                {isEn
+                  ? `Explore all ${allProducts.length} publications →`
+                  : `Khám phá ${allProducts.length} tài liệu →`}
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {featuredBooks.map((book) => {
+                const { src: coverSrc } = resolveCoverOrLogo(book.cover_image);
+                return (
+                  <Link
+                    key={book.slug}
+                    to={`/product/${book.slug}/`}
+                    className="group rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 overflow-hidden hover:border-editorial-teal transition-all flex flex-col"
+                  >
+                    <div className="h-52 bg-paper-100 dark:bg-ink-950/70 p-4 flex items-center justify-center border-b border-paper-200 dark:border-ink-800">
+                      <img
+                        src={coverSrc}
+                        alt={book.title}
+                        loading="lazy"
+                        onError={handleCoverImageError}
+                        className="max-h-full max-w-full object-contain rounded shadow-sm group-hover:scale-[1.03] transition-transform duration-300"
+                      />
+                    </div>
+                    <div className="p-4 flex-1 flex flex-col justify-between gap-3">
+                      <div className="space-y-1">
+                        <div className="text-[11px] font-semibold text-editorial-teal dark:text-emerald-400">
+                          {book.category_name}
+                        </div>
+                        <h3 className="font-serif font-bold text-base text-ink-950 dark:text-paper-50 group-hover:text-editorial-teal line-clamp-2 leading-snug">
+                          {book.title}
+                        </h3>
+                      </div>
+                      <div className="flex items-center justify-between text-xs pt-2 border-t border-paper-200 dark:border-ink-800">
+                        <span className="font-mono font-semibold text-ink-700 dark:text-ink-300 tabular-nums">
+                          {getResourcePointCost(book.points_cost)} VNE Points
+                        </span>
+                        <span className="font-semibold text-editorial-teal">
+                          {isEn ? 'Read →' : 'Đọc sách →'}
+                        </span>
+                      </div>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. FINANCIAL DATA DESK & INTERNATIONAL MACRO WIRE */}
+      <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div className="flex flex-wrap items-baseline justify-between gap-3">
+          <div className="space-y-1">
+            <h2 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-ink-950 dark:text-paper-50">
               {t('home.tablesHeading')}
             </h2>
-            <p className="text-xs sm:text-sm text-ink-600 dark:text-ink-400 mt-1">
+            <p className="text-xs sm:text-sm text-ink-600 dark:text-ink-400">
               {isEn
-                ? 'Vietnam market data, global central bank policy rates, and international financial feeds.'
-                : 'Dữ liệu tài chính Việt Nam, lãi suất ngân hàng trung ương toàn cầu và dòng tin quốc tế.'}
+                ? 'Live domestic benchmarks, specialized financial calculators, and global central-bank policy rates.'
+                : 'Bảng dữ liệu thị trường Việt Nam, công cụ tính toán chuyên sâu và lãi suất điều hành các NHTW lớn.'}
             </p>
           </div>
-          <Link to="/thi-truong/" className="text-xs sm:text-sm font-semibold text-editorial-teal hover:underline shrink-0">
-            {isEn ? 'Open Market Data Hub →' : 'Mở Market Data Hub →'}
+          <Link
+            to="/thi-truong/"
+            className="text-xs sm:text-sm font-semibold text-editorial-teal hover:underline"
+          >
+            {isEn ? 'Open Market Data Hub →' : 'Mở Trung tâm Thị trường →'}
           </Link>
         </div>
 
@@ -996,51 +1146,61 @@ export const HomePage: React.FC = () => {
                 <Link
                   key={tbl.path}
                   to={tbl.path}
-                  className="group p-4 rounded-xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 hover:border-[#146EBE] transition-colors flex flex-col justify-between gap-2.5"
+                  className="group p-4 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 hover:border-editorial-teal transition-all flex flex-col justify-between gap-3"
                 >
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between gap-2">
-                      <BarChart3 className="w-4 h-4 text-[#146EBE] dark:text-sky-400 shrink-0" />
-                      <span className="text-[10px] font-semibold text-ink-500 truncate">{tbl.tag}</span>
+                      <BarChart3 className="w-4 h-4 text-editorial-teal dark:text-emerald-400 shrink-0" />
+                      <span className="text-[11px] font-mono font-semibold text-ink-700 dark:text-ink-300 bg-paper-200/80 dark:bg-ink-800 px-2 py-0.5 rounded-md tabular-nums">
+                        {tbl.metric}
+                      </span>
                     </div>
-                    <h3 className="font-semibold text-sm text-ink-950 dark:text-paper-50 group-hover:text-[#146EBE] dark:group-hover:text-sky-400">
+                    <h3 className="font-semibold text-sm text-ink-950 dark:text-paper-50 group-hover:text-editorial-teal transition-colors">
                       {tbl.title}
                     </h3>
-                    <p className="text-xs text-ink-600 dark:text-ink-400 line-clamp-2">{tbl.desc}</p>
+                    <p className="text-xs text-ink-600 dark:text-ink-400 line-clamp-2 leading-relaxed">
+                      {tbl.desc}
+                    </p>
                   </div>
                   <span className="text-[11px] font-semibold text-editorial-teal inline-flex items-center gap-1">
-                    {isEn ? 'Open data table' : 'Xem bảng số liệu'} <ArrowRight className="w-3 h-3" />
+                    {isEn ? 'Open board & calculator' : 'Mở bảng & công cụ'}{' '}
+                    <ArrowRight className="w-3 h-3" />
                   </span>
                 </Link>
               ))}
             </div>
 
-            <div className="rounded-xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-4">
+            <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 sm:p-6 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="font-serif text-lg font-bold text-ink-950 dark:text-paper-50 flex items-center gap-2">
-                  <Globe className="w-4 h-4 text-[#146EBE] dark:text-sky-400" />
-                  {isEn ? 'Global Finance & International Wire' : 'Tin Quốc tế & Tài chính – Công nghệ Tự động'}
+                  <Globe className="w-4 h-4 text-editorial-teal dark:text-emerald-400" />
+                  {isEn
+                    ? 'Global Finance & Technology Wire'
+                    : 'Dòng tin Tài chính & Công nghệ Quốc tế'}
                 </h3>
                 <Link
                   to="/tin-quoc-te/"
-                  className="text-xs font-semibold text-[#146EBE] dark:text-sky-400 hover:underline inline-flex items-center gap-1"
+                  className="text-xs font-semibold text-editorial-teal hover:underline inline-flex items-center gap-1"
                 >
-                  {isEn ? 'View All International News' : 'Xem toàn bộ Tin Quốc tế'} <ArrowRight className="w-3.5 h-3.5" />
+                  {isEn ? 'Full International Wire' : 'Xem toàn bộ Tin Quốc tế'}{' '}
+                  <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
               <PrNewswireWidget mode="widget" />
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
                 {intlFeeds.map((item) =>
                   item.internal ? (
                     <Link
                       key={item.href}
                       to={item.href}
-                      className="p-3.5 rounded-lg border border-paper-200 dark:border-ink-800 bg-paper-100/70 dark:bg-ink-950/60 hover:border-editorial-teal transition-colors space-y-1"
+                      className="p-3.5 rounded-xl border border-paper-200 dark:border-ink-800 bg-paper-100/80 dark:bg-ink-950/60 hover:border-editorial-teal transition-colors space-y-1"
                     >
                       <div className="text-xs font-bold text-ink-900 dark:text-paper-100 line-clamp-2">
                         {item.title}
                       </div>
-                      <p className="text-[11px] text-ink-600 dark:text-ink-400 line-clamp-2">{item.desc}</p>
+                      <p className="text-[11px] text-ink-600 dark:text-ink-400 line-clamp-2">
+                        {item.desc}
+                      </p>
                     </Link>
                   ) : (
                     <a
@@ -1048,13 +1208,15 @@ export const HomePage: React.FC = () => {
                       href={item.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-3.5 rounded-lg border border-paper-200 dark:border-ink-800 bg-paper-100/70 dark:bg-ink-950/60 hover:border-[#146EBE] transition-colors space-y-1"
+                      className="p-3.5 rounded-xl border border-paper-200 dark:border-ink-800 bg-paper-100/80 dark:bg-ink-950/60 hover:border-editorial-teal transition-colors space-y-1"
                     >
                       <div className="text-xs font-bold text-ink-900 dark:text-paper-100 flex items-start justify-between gap-1">
                         <span className="line-clamp-2">{item.title}</span>
                         <ExternalLink className="w-3 h-3 shrink-0 mt-0.5 text-ink-400" />
                       </div>
-                      <p className="text-[11px] text-ink-600 dark:text-ink-400 line-clamp-2">{item.desc}</p>
+                      <p className="text-[11px] text-ink-600 dark:text-ink-400 line-clamp-2">
+                        {item.desc}
+                      </p>
                     </a>
                   ),
                 )}
@@ -1062,149 +1224,90 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
 
-          <div className="lg:col-span-5 rounded-xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-3">
+          <div className="lg:col-span-5 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 sm:p-6 space-y-3.5">
             <div className="flex items-center justify-between gap-2">
               <h3 className="font-serif text-lg font-bold text-ink-950 dark:text-paper-50">
-                {isEn ? 'Global Central Bank Interest Rates' : 'Bảng lãi suất quốc tế'}
+                {isEn
+                  ? 'Global Central Bank Policy Rates'
+                  : 'Lãi suất Điều hành Ngân hàng Trung ương'}
               </h3>
               <a
                 href={ratesIframeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs font-semibold text-[#146EBE] dark:text-sky-400 hover:underline inline-flex items-center gap-1"
+                className="text-xs font-semibold text-editorial-teal hover:underline inline-flex items-center gap-1"
               >
-                {isEn ? 'Full Table' : 'Mở toàn bảng'} <ExternalLink className="w-3 h-3" />
+                {isEn ? 'Full Table' : 'Mở bảng lớn'} <ExternalLink className="w-3 h-3" />
               </a>
             </div>
-            <p className="text-xs text-ink-600 dark:text-ink-400">
+            <p className="text-xs text-ink-600 dark:text-ink-400 leading-relaxed">
               {isEn
-                ? 'Track live policy benchmark rates across major central banks (Fed, ECB, BoJ, BoE) via Investing.com.'
-                : 'Theo dõi lãi suất điều hành các ngân hàng trung ương lớn (Fed, ECB, BoJ, BoE...) từ Investing.com.'}
+                ? 'Live benchmark interest rates across Fed, ECB, BoJ, and BoE to contextualize domestic FX and capital costs.'
+                : 'Theo dõi lãi suất cơ sở của Fed, ECB, BoJ, BoE để đối chiếu áp lực tỷ giá USD/VND và mặt bằng lãi suất trong nước.'}
             </p>
-            <div className="rounded-lg overflow-hidden border border-paper-200 dark:border-ink-800 bg-white">
+            <div className="rounded-xl overflow-hidden border border-paper-200 dark:border-ink-800 bg-white">
               <iframe
                 src={ratesIframeUrl}
-                title={isEn ? 'Global Central Bank Rates - Investing.com' : 'Bảng lãi suất quốc tế - Investing.com'}
+                title={
+                  isEn
+                    ? 'Global Central Bank Rates · Investing.com'
+                    : 'Bảng lãi suất quốc tế · Investing.com'
+                }
                 loading="lazy"
-                className="w-full h-72 border-0"
+                className="w-full h-80 border-0"
               />
             </div>
           </div>
         </div>
       </section>
 
-      {/* 9. YouTube Learning Playlists */}
-      <section className="w-full px-4 sm:px-6 lg:px-8 space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-          <div>
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-ink-950 dark:text-paper-50">
-              {t('home.youtubeHeading')}
-            </h2>
-            <p className="text-xs sm:text-sm text-ink-600 dark:text-ink-400 mt-1">
-              {isEn
-                ? '6 official VNEconomics YouTube playlists on Blockchain, AI, Big Data, Digital Transformation & Economics.'
-                : '6 danh sách phát YouTube chính thức từ VNEconomics về Blockchain, AI, Big Data, Chuyển đổi số & Kinh tế.'}
-            </p>
-          </div>
-          <a
-            href="https://www.youtube.com/@vn-economics"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-red-600 dark:text-red-400 hover:underline shrink-0"
-          >
-            <PlayCircle className="w-4 h-4" />
-            {isEn ? 'Channel @vn-economics' : 'Kênh @vn-economics'} <ExternalLink className="w-3.5 h-3.5" />
-          </a>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
-          {youtubePlaylists.map((pl) => (
-            <a
-              key={pl.videoId}
-              href={pl.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group rounded-xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 overflow-hidden hover:border-red-500 transition-all flex flex-col"
-            >
-              <div className="relative aspect-video bg-ink-900 overflow-hidden">
-                <img
-                  src={`https://i.ytimg.com/vi/${pl.videoId}/hqdefault.jpg`}
-                  alt={pl.title}
-                  loading="lazy"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-                <div className="absolute inset-0 bg-black/25 group-hover:bg-black/10 transition-colors flex items-center justify-center">
-                  <PlayCircle className="w-10 h-10 text-white drop-shadow" />
-                </div>
-              </div>
-              <div className="p-3.5 flex-1 flex flex-col justify-between gap-2">
-                <div className="space-y-1">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-red-600 dark:text-red-400">
-                    {pl.tag}
-                  </span>
-                  <h3 className="font-semibold text-xs sm:text-sm text-ink-950 dark:text-paper-50 group-hover:text-red-600 dark:group-hover:text-red-400 line-clamp-2">
-                    {pl.title}
-                  </h3>
-                </div>
-                <span className="text-[11px] text-ink-500 inline-flex items-center gap-1">
-                  {isEn ? 'Watch Playlist' : 'Xem Playlist'} <ExternalLink className="w-3 h-3" />
-                </span>
-              </div>
-            </a>
-          ))}
-        </div>
-      </section>
-
-      {/* 10. 5 Knowledge Pillars */}
-      <section className="w-full px-4 sm:px-6 lg:px-8 space-y-5">
-        <div className="flex items-end justify-between gap-4">
-          <div>
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-ink-950 dark:text-paper-50">
+      {/* 7. 5 TOPICAL KNOWLEDGE PILLARS & AEO LEXICON */}
+      <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div className="flex flex-wrap items-baseline justify-between gap-4">
+          <div className="space-y-1">
+            <h2 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-ink-950 dark:text-paper-50">
               {t('home.pillarsHeading')}
             </h2>
-            <p className="text-sm text-ink-600 dark:text-ink-400 mt-1">
+            <p className="text-xs sm:text-sm text-ink-600 dark:text-ink-400">
               {isEn
-                ? 'Topical Authority Silo architecture engineered for Google Search & Generative AI Search (GEO/AEO).'
-                : 'Cấu trúc Silo chuẩn Topical Authority cho Google Search & AI Search (GEO/AEO).'}
+                ? 'Structured topical silos engineered for academic rigor, Google Search, and Generative AI citation.'
+                : 'Kiến trúc chuyên mục chuyên sâu chuẩn hóa cho tra cứu học thuật, Google Search và trích dẫn AI.'}
             </p>
           </div>
           <Link
             to="/tu-dien/"
             className="text-xs sm:text-sm font-semibold text-editorial-teal hover:underline shrink-0"
           >
-            {isEn ? `${stats.glossary_terms} AEO Terms →` : `${stats.glossary_terms} Thuật ngữ AEO →`}
+            {isEn
+              ? `${stats.glossary_terms} Defined Terms →`
+              : `Từ điển ${stats.glossary_terms} thuật ngữ →`}
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
           {TOPIC_PILLARS.map((rawPillar) => {
             const pillar = getLocalizedPillar(rawPillar, lang);
             return (
               <Link
                 key={pillar.slug}
                 to={`/${pillar.slug}/`}
-                className="group p-6 rounded-xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 hover:border-editorial-teal transition-all flex flex-col justify-between gap-4"
+                style={{ borderTopColor: pillar.accentColor }}
+                className="group p-5 rounded-2xl border border-t-4 border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 hover:border-editorial-teal transition-all flex flex-col justify-between gap-4"
               >
-                <div className="space-y-2.5">
-                  <div className="flex items-center justify-between">
-                    <span
-                      className="inline-block w-2.5 h-2.5 rounded-full"
-                      style={{ backgroundColor: pillar.accentColor }}
-                    />
-                    <span className="text-xs font-mono tabular-nums text-ink-500">
-                      {pillarCounts[pillar.slug] || 0} {isEn ? 'articles' : 'bài viết'}
-                    </span>
+                <div className="space-y-2">
+                  <div className="text-xs font-mono tabular-nums text-ink-500 dark:text-ink-400">
+                    {pillarCounts[pillar.slug] || 0} {isEn ? 'studies' : 'bài nghiên cứu'}
                   </div>
-                  <h3 className="font-serif text-xl font-bold text-ink-950 dark:text-paper-50 group-hover:text-editorial-teal">
+                  <h3 className="font-serif text-lg font-bold text-ink-950 dark:text-paper-50 group-hover:text-editorial-teal transition-colors">
                     {pillar.name}
                   </h3>
-                  <p className="text-xs sm:text-sm text-ink-600 dark:text-ink-400 leading-relaxed">
+                  <p className="text-xs text-ink-600 dark:text-ink-400 leading-relaxed">
                     {pillar.description}
                   </p>
                 </div>
-                <div className="text-xs font-semibold text-editorial-teal flex items-center gap-1">
-                  <span>{isEn ? 'Explore Pillar' : 'Khám phá Pillar'}</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                <div className="text-xs font-semibold text-editorial-teal inline-flex items-center gap-1">
+                  <span>{isEn ? 'Enter pillar' : 'Vào chuyên mục'}</span>
+                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                 </div>
               </Link>
             );
@@ -1212,122 +1315,175 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* 11. Admin AI Vibe-Coded Websites Ecosystem */}
-      <section className="w-full px-4 sm:px-6 lg:px-8 space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-          <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-[#146EBE] dark:text-sky-400 inline-flex items-center gap-1.5">
-              <Cpu className="w-3.5 h-3.5" /> {isEn ? 'Open Project Ecosystem' : 'Hệ sinh thái Dự án Mở'}
-            </span>
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-ink-950 dark:text-paper-50 mt-0.5">
-              {t('home.vibecodeHeading')}
-            </h2>
-          </div>
-          <Link to="/ai-lab/" className="text-xs sm:text-sm font-semibold text-editorial-teal hover:underline shrink-0">
-            {isEn ? 'Open AI Research Assistant →' : 'Mở Trợ lý Nghiên cứu AI →'}
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {vibecodeProjects.map((proj) => (
+      {/* 8. VIDEO LECTURES & 6 ECOSYSTEM PLATFORMS */}
+      <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+        {/* 8A. YouTube Playlists */}
+        <div className="space-y-5">
+          <div className="flex flex-wrap items-baseline justify-between gap-3">
+            <div className="space-y-1">
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-ink-950 dark:text-paper-50">
+                {t('home.youtubeHeading')}
+              </h2>
+              <p className="text-xs sm:text-sm text-ink-600 dark:text-ink-400">
+                {isEn
+                  ? '6 official playlists on Blockchain, AI, Big Data, Digital Transformation & Macroeconomics.'
+                  : '6 danh sách phát chuyên đề trên kênh YouTube chính thức về Blockchain, AI, Big Data & Kinh tế số.'}
+              </p>
+            </div>
             <a
-              key={proj.url}
-              href={proj.url}
+              href="https://www.youtube.com/@vn-economics"
               target="_blank"
               rel="noopener noreferrer"
-              className="group rounded-xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 overflow-hidden hover:border-[#146EBE] transition-all flex flex-col"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-editorial-teal hover:underline shrink-0"
             >
-              <div className="relative h-48 bg-paper-200 dark:bg-ink-800 overflow-hidden">
-                {proj.image ? (
-                  <img
-                    src={proj.image}
-                    alt={proj.title}
-                    loading="lazy"
-                    className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
-                  />
-                ) : (
-                  <div
-                    className={`w-full h-full bg-gradient-to-br ${proj.gradient} flex flex-col items-center justify-center p-6 text-white text-center gap-2 group-hover:scale-[1.03] transition-transform duration-300`}
-                  >
-                    {proj.url.includes('staging-store') ? (
-                      <GraduationCap className="w-11 h-11 opacity-90" />
-                    ) : (
-                      <TrendingUp className="w-11 h-11 opacity-90" />
-                    )}
-                    <span className="text-xs font-mono font-semibold bg-white/15 px-3 py-1 rounded-full backdrop-blur-sm">
-                      {proj.domain}
-                    </span>
-                  </div>
-                )}
-                <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-ink-950/80 text-white backdrop-blur-sm">
-                  {proj.badge}
-                </span>
-              </div>
-              <div className="p-4 flex-1 flex flex-col justify-between gap-2.5">
-                <div className="space-y-1.5">
-                  <div className="text-[11px] font-mono text-ink-500 truncate">{proj.domain}</div>
-                  <h3 className="font-serif text-base font-bold text-ink-950 dark:text-paper-50 group-hover:text-[#146EBE] dark:group-hover:text-sky-400 line-clamp-2">
-                    {proj.title}
-                  </h3>
-                  <p className="text-xs text-ink-600 dark:text-ink-400 line-clamp-2 leading-relaxed">
-                    {proj.desc}
-                  </p>
-                </div>
-                <span className="text-xs font-semibold text-[#146EBE] dark:text-sky-400 inline-flex items-center gap-1 pt-1">
-                  {isEn ? 'Visit Platform' : 'Truy cập nền tảng'} <ExternalLink className="w-3.5 h-3.5" />
-                </span>
-              </div>
+              <PlayCircle className="w-4 h-4" />
+              <span>@vn-economics</span>
+              <ExternalLink className="w-3.5 h-3.5" />
             </a>
-          ))}
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
+            {youtubePlaylists.map((pl) => (
+              <a
+                key={pl.videoId}
+                href={pl.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 overflow-hidden hover:border-editorial-teal transition-all flex flex-col"
+              >
+                <div className="relative aspect-video bg-ink-900 overflow-hidden">
+                  <img
+                    src={`https://i.ytimg.com/vi/${pl.videoId}/hqdefault.jpg`}
+                    alt={pl.title}
+                    loading="lazy"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                  <div className="absolute inset-0 bg-ink-950/25 group-hover:bg-ink-950/10 transition-colors flex items-center justify-center">
+                    <PlayCircle className="w-9 h-9 text-white drop-shadow" />
+                  </div>
+                </div>
+                <div className="p-3.5 flex-1 flex flex-col justify-between gap-2">
+                  <div className="space-y-1">
+                    <div className="text-[11px] font-medium text-editorial-teal dark:text-emerald-400">
+                      {pl.tag}
+                    </div>
+                    <h3 className="font-semibold text-xs sm:text-sm text-ink-950 dark:text-paper-50 group-hover:text-editorial-teal line-clamp-2 leading-snug">
+                      {pl.title}
+                    </h3>
+                  </div>
+                  <span className="text-[11px] text-ink-500 inline-flex items-center gap-1">
+                    {isEn ? 'Watch series' : 'Xem chuỗi video'}{' '}
+                    <ExternalLink className="w-3 h-3" />
+                  </span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+
+        {/* 8B. 6 VNEconomics Ecosystem Websites (Balanced 3x2 Grid) */}
+        <div className="space-y-5 pt-4 border-t border-paper-300 dark:border-ink-800">
+          <div className="space-y-1">
+            <h2 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-ink-950 dark:text-paper-50">
+              {t('home.vibecodeHeading')}
+            </h2>
+            <p className="text-xs sm:text-sm text-ink-600 dark:text-ink-400">
+              {isEn
+                ? 'Specialized satellite platforms for online exams, VibeCoding, academic journal verification, IELTS & AgriTech.'
+                : 'Các chuyên trang vệ tinh phục vụ thi đánh giá năng lực, thực hành VibeCode, tra cứu tạp chí khoa học, IELTS & nông nghiệp số.'}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {vibecodeProjects.map((proj) => (
+              <a
+                key={proj.url}
+                href={proj.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 overflow-hidden hover:border-editorial-teal transition-all flex flex-col"
+              >
+                <div className="relative h-44 bg-paper-200 dark:bg-ink-800 overflow-hidden border-b border-paper-200 dark:border-ink-800">
+                  {proj.image ? (
+                    <img
+                      src={proj.image}
+                      alt={proj.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                    />
+                  ) : (
+                    <div className="w-full h-full bg-gradient-to-br from-ink-900 via-ink-800 to-editorial-teal/90 flex flex-col items-center justify-center p-6 text-paper-50 text-center gap-2.5 group-hover:scale-[1.02] transition-transform duration-300">
+                      <div className="w-12 h-12 rounded-2xl border border-white/20 bg-white/10 flex items-center justify-center font-serif text-lg font-bold tracking-tight">
+                        {proj.monogram}
+                      </div>
+                      <span className="text-xs font-mono text-paper-200">{proj.domain}</span>
+                    </div>
+                  )}
+                </div>
+                <div className="p-5 flex-1 flex flex-col justify-between gap-3">
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between gap-2 text-[11px]">
+                      <span className="font-mono text-ink-500 dark:text-ink-400 truncate">
+                        {proj.domain}
+                      </span>
+                      <span className="font-semibold text-editorial-teal dark:text-emerald-400 shrink-0">
+                        {proj.badge}
+                      </span>
+                    </div>
+                    <h3 className="font-serif text-lg font-bold text-ink-950 dark:text-paper-50 group-hover:text-editorial-teal line-clamp-2 leading-snug">
+                      {proj.title}
+                    </h3>
+                    <p className="text-xs text-ink-600 dark:text-ink-400 line-clamp-2 leading-relaxed">
+                      {proj.desc}
+                    </p>
+                  </div>
+                  <span className="text-xs font-semibold text-editorial-teal inline-flex items-center gap-1">
+                    {isEn ? 'Visit platform' : 'Truy cập nền tảng'}{' '}
+                    <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  </span>
+                </div>
+              </a>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* 12. About VNECONOMICS & Mission */}
-      <section className="w-full px-4 sm:px-6 lg:px-8">
-        <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-[#CAE5EC]/40 dark:bg-ink-900 p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-7 space-y-3">
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#146EBE] dark:text-sky-400">
-              <Info className="w-4 h-4" /> {t('home.aboutBadge')}
-            </span>
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-ink-950 dark:text-paper-50">
+      {/* 9. EDITORIAL MISSION & COLOPHON */}
+      <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-200/70 dark:bg-ink-900 p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-7 space-y-3.5">
+            <h2 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-ink-950 dark:text-paper-50">
               {t('home.aboutTitle')}
             </h2>
-            <p className="text-sm sm:text-base text-ink-800 dark:text-ink-300 leading-relaxed">
+            <p className="text-sm sm:text-base text-ink-700 dark:text-ink-300 leading-relaxed max-w-[62ch]">
               {t('home.aboutDesc')}
             </p>
-            <div className="flex flex-wrap items-center gap-4 pt-2 text-xs font-semibold">
-              <Link to="/ai-lab/" className="text-editorial-teal hover:underline">
-                {isEn ? 'Personal AI Assistant →' : 'Trợ lý AI cá nhân →'}
+            <div className="flex flex-wrap items-center gap-5 pt-2 text-xs font-semibold">
+              <Link to="/ve-chung-toi/" className="text-editorial-teal hover:underline">
+                {isEn ? 'Editorial Mission & Faculty →' : 'Sứ mệnh & Ban biên tập →'}
               </Link>
-              <Link to="/cardano-hub/" className="text-[#146EBE] dark:text-sky-400 hover:underline">
-                {isEn ? 'Cardano Hub & NFT Certificates →' : 'Cardano Hub & Chứng chỉ NFT →'}
+              <Link to="/hop-tac-dang-bai/" className="text-ink-800 dark:text-paper-200 hover:underline">
+                {isEn ? 'Submit Research Article →' : 'Hợp tác gửi bài nghiên cứu →'}
               </Link>
-              <a
-                href="https://marketing2student.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-ink-700 dark:text-ink-300 hover:underline inline-flex items-center gap-1"
-              >
-                {isEn ? 'Partner: marketing2student.com' : 'Đối tác: marketing2student.com'} <ExternalLink className="w-3 h-3" />
-              </a>
+              <Link to="/contact/" className="text-ink-800 dark:text-paper-200 hover:underline">
+                {isEn ? 'Contact VNEconomics →' : 'Liên hệ →'}
+              </Link>
             </div>
           </div>
 
-          <div className="lg:col-span-5 grid grid-cols-1 gap-3.5">
-            <div className="p-4 rounded-xl bg-white/85 dark:bg-ink-950/80 border border-paper-300 dark:border-ink-800">
-              <p className="text-sm font-serif font-semibold text-ink-950 dark:text-paper-50 leading-relaxed">
+          <div className="lg:col-span-5 space-y-3.5">
+            <blockquote className="p-5 rounded-xl bg-paper-50 dark:bg-ink-950 border border-paper-300 dark:border-ink-800 space-y-2">
+              <p className="font-serif italic text-sm sm:text-base text-ink-900 dark:text-paper-100 leading-[1.45] pb-1">
                 {isEn
-                  ? '“Technology will completely reshape how we live — start learning today so you are never left behind.”'
-                  : '“Công nghệ sẽ thay đổi hoàn toàn cách chúng ta sống – hãy bắt đầu tìm hiểu để không bị bỏ lại phía sau.”'}
+                  ? '“Technology reshapes how economies allocate capital and trust. Starting early with open knowledge keeps learners and businesses ahead.”'
+                  : '“Công nghệ định hình lại cách nền kinh tế vận hành và phân bổ niềm tin. Chủ động tiếp cận tri thức mở hôm nay là cách tốt nhất để không bị bỏ lại phía sau.”'}
               </p>
-            </div>
-            <div className="p-4 rounded-xl bg-white/85 dark:bg-ink-950/80 border border-paper-300 dark:border-ink-800">
-              <p className="text-sm font-serif font-semibold text-ink-950 dark:text-paper-50 leading-relaxed">
+              <footer className="text-xs font-medium text-ink-500 dark:text-ink-400">
                 {isEn
-                  ? '“VNECONOMICS prioritizes applied research into Blockchain, AI & Big Data across Economics and Business.”'
-                  : '“VNECONOMICS sẽ đặt trọng tâm nghiên cứu về ứng dụng của Blockchain trong Kinh tế & Kinh doanh.”'}
-              </p>
-            </div>
+                  ? 'VNEconomics Editorial Board · Applied Digital Economy'
+                  : 'Ban Biên tập VNEconomics · Nghiên cứu Kinh tế số Ứng dụng'}
+              </footer>
+            </blockquote>
           </div>
         </div>
       </section>

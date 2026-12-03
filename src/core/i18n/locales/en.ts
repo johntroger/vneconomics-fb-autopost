@@ -55,10 +55,10 @@ export const en: LocaleDictionary = {
     sim: 'Sim & NFT',
   },
   home: {
-    marketTickerLabel: 'Market Data:',
-    heroTitle: 'BLOCKCHAIN, AI, BIG DATA – FOUNDATIONS FOR THE DIGITAL ECONOMY',
+    marketTickerLabel: 'Live Markets',
+    heroTitle: 'Blockchain, AI & Big Data for the Digital Economy',
     heroDesc:
-      'We aim to bring digital economy and technology knowledge to broader communities — especially practical applications of Blockchain, AI, and Big Data in Economics & Business.',
+      'Open academic research, real-time market intelligence, and zero-cost financial & Web3 simulation labs built for learners, researchers, and practitioners.',
     ctaAcademy: 'Academy ({count} Free Courses)',
     ctaLibrary: 'Library ({count}+ Resources)',
     ctaSim: 'VNE Economy Sim & NFT',
@@ -76,7 +76,7 @@ export const en: LocaleDictionary = {
     aboutBadge: 'About VNECONOMICS',
     aboutTitle: 'About VNECONOMICS',
     aboutDesc:
-      'VNECONOMICS is a knowledge-sharing initiative dedicated to the Digital Economy and Technology — especially Blockchain, AI, & Big Data and their real-world applications in Economics & Business.',
+      'VNECONOMICS is a knowledge-sharing initiative dedicated to the Digital Economy and Technology, focusing on Blockchain, AI, and Big Data applications in Economics and Business.',
   },
   practice: {
     badge: 'ACTIVE RECALL TRAINING • SM-2 & MISTAKE VAULT',

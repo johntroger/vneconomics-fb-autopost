@@ -53,10 +53,10 @@ export const vi = {
     sim: 'Sim & NFT',
   },
   home: {
-    marketTickerLabel: 'Dữ liệu Thị trường:',
-    heroTitle: 'BLOCKCHAIN, AI, BIG DATA – NỀN TẢNG CHO KINH TẾ SỐ',
+    marketTickerLabel: 'Thị trường trực tiếp',
+    heroTitle: 'Blockchain, AI & Dữ liệu lớn cho Nền Kinh tế số Việt Nam',
     heroDesc:
-      'Chúng tôi mong muốn đem tri thức về kinh tế số và công nghệ đến với nhiều người Việt Nam. Đặc biệt là kiến thức về ứng dụng của công nghệ Blockchain, AI, Big Data trong Kinh tế & Kinh doanh.',
+      'Nền tảng tri thức mở, dữ liệu thị trường thời gian thực và hệ thống phòng thí nghiệm mô phỏng 0đ tiền thật dành cho sinh viên, nhà nghiên cứu và doanh nghiệp.',
     ctaAcademy: 'Học viện ({count} Khóa miễn phí)',
     ctaLibrary: 'Thư viện {count}+ Tài liệu',
     ctaSim: 'VNE Mô phỏng & NFT',
