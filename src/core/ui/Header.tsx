@@ -195,6 +195,7 @@ export const Header: React.FC = () => {
   const isSimActive =
     location.pathname.startsWith('/learn-and-earn') ||
     location.pathname.startsWith('/mo-phong') ||
+    location.pathname.startsWith('/du-bao') ||
     location.pathname.startsWith('/cardano-hub');
 
   return (
@@ -452,19 +453,6 @@ export const Header: React.FC = () => {
               )}
             </div>
 
-            {/* Mục riêng trên Menu chính: Sàn Dự báo (/du-bao/) */}
-            <NavLink
-              to="/du-bao/"
-              className={({ isActive }) =>
-                `whitespace-nowrap text-xs font-medium px-2 xl:px-2.5 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1 ${
-                  isActive
-                    ? 'bg-[#146EBE]/10 text-[#146EBE] dark:bg-sky-500/15 dark:text-sky-300 font-semibold'
-                    : 'text-ink-700 hover:text-ink-950 dark:text-ink-400 dark:hover:text-paper-100'
-                }`
-              }
-            >
-              <span>{t('nav.predictions')}</span>
-            </NavLink>
             {/* Dropdown Thư viện & Tài nguyên */}
             <div ref={libraryRef} className="relative">
               <button

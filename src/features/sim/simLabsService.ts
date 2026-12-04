@@ -38,6 +38,15 @@ export const SIM_MENU_ITEMS: SimMenuEntry[] = [
     accentColor: '#146EBE',
   },
   {
+    slug: 'du-bao',
+    to: '/du-bao/',
+    titleVi: 'Thị trường Dự báo (Testnet)',
+    titleEn: 'Prediction Market (Testnet)',
+    descVi: 'Dự báo xác suất sự kiện kinh tế, vĩ mô & công nghệ bằng Testnet',
+    descEn: 'Forecast economic, macro & tech probabilities on Testnet',
+    accentColor: '#7C3AED',
+  },
+  {
     slug: 'testnet-swap',
     to: '/mo-phong/testnet-swap/',
     titleVi: 'Đổi Token Testnet → VNE Points',
