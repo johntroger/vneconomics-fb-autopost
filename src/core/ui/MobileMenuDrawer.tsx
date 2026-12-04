@@ -100,6 +100,15 @@ export const MobileMenuDrawer: React.FC<MobileMenuDrawerProps> = ({
       })),
     },
     {
+      id: 'techMall',
+      label: t('nav.techMall'),
+      links: [
+        { to: '/san-cong-nghe/', label: isEn ? 'All Tech Mall Showcase' : 'Toàn cảnh Sàn Công nghệ', color: '#146EBE', end: true },
+        { to: '/san-cong-nghe/?phan-khu=phan-cung', label: isEn ? 'Commercial Hardware' : 'Phần cứng Thương mại', color: '#0284C7' },
+        { to: '/san-cong-nghe/?phan-khu=giai-phap', label: isEn ? 'Tech Solutions & Infra' : 'Công nghệ Giải pháp', color: '#0F766E' },
+      ],
+    },
+    {
       id: 'library',
       label: t('nav.library'),
       links: [

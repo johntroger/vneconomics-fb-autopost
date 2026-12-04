@@ -5,6 +5,7 @@ import {
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
+  Cpu,
   Database,
   ExternalLink,
   FileCheck2,
@@ -53,8 +54,9 @@ import {
   runAiOracleResolutionScan,
 } from '../predictions/predictionOracleService.ts';
 import { AdminLibraryManager } from './AdminLibraryManager.tsx';
+import { AdminTechMallManager } from './AdminTechMallManager.tsx';
 
-type AdminSectionId = 'dashboard' | 'library' | 'oracle' | 'seo' | 'settings';
+type AdminSectionId = 'dashboard' | 'library' | 'tech-mall' | 'oracle' | 'seo' | 'settings';
 
 export const AdminPage: React.FC = () => {
   const { lang, isEn } = useTranslation();
@@ -70,7 +72,7 @@ export const AdminPage: React.FC = () => {
 
   const initialTab = (searchParams.get('tab') as AdminSectionId) || 'dashboard';
   const [activeSection, setActiveSection] = useState<AdminSectionId>(
-    ['dashboard', 'library', 'oracle', 'seo', 'settings'].includes(initialTab)
+    ['dashboard', 'library', 'tech-mall', 'oracle', 'seo', 'settings'].includes(initialTab)
       ? initialTab
       : 'dashboard',
   );
@@ -431,6 +433,11 @@ export const AdminPage: React.FC = () => {
       label: isEn ? 'Books & Library' : 'Thư viện Sách',
       icon: BookOpen,
       badge: stats.products + 2,
+    },
+    {
+      id: 'tech-mall',
+      label: isEn ? 'Tech Mall' : 'Sàn Công nghệ',
+      icon: Cpu,
     },
     {
       id: 'oracle',
@@ -1197,6 +1204,13 @@ export const AdminPage: React.FC = () => {
               isEn={isEn}
               lang={lang}
               getAdminAuthHeaders={getAdminAuthHeaders}
+            />
+          )}
+
+          {activeSection === 'tech-mall' && (
+            <AdminTechMallManager
+              adminToken={adminToken}
+              getAuthHeaders={getAdminAuthHeaders}
             />
           )}
 

@@ -90,6 +90,7 @@ export const Header: React.FC = () => {
   const [searchOpen, setSearchOpen] = useState(false);
   const [topicsOpen, setTopicsOpen] = useState(false);
   const [marketsOpen, setMarketsOpen] = useState(false);
+  const [techOpen, setTechOpen] = useState(false);
   const [libraryOpen, setLibraryOpen] = useState(false);
   const [academyOpen, setAcademyOpen] = useState(false);
   const [simOpen, setSimOpen] = useState(false);
@@ -100,6 +101,7 @@ export const Header: React.FC = () => {
   const searchBoxRef = useRef<HTMLDivElement>(null);
   const topicsRef = useRef<HTMLDivElement>(null);
   const marketsRef = useRef<HTMLDivElement>(null);
+  const techRef = useRef<HTMLDivElement>(null);
   const libraryRef = useRef<HTMLDivElement>(null);
   const academyRef = useRef<HTMLDivElement>(null);
   const simRef = useRef<HTMLDivElement>(null);
@@ -107,6 +109,7 @@ export const Header: React.FC = () => {
   useEffect(() => {
     setTopicsOpen(false);
     setMarketsOpen(false);
+    setTechOpen(false);
     setLibraryOpen(false);
     setAcademyOpen(false);
     setSimOpen(false);
@@ -146,6 +149,9 @@ export const Header: React.FC = () => {
       if (marketsRef.current && !marketsRef.current.contains(e.target as Node)) {
         setMarketsOpen(false);
       }
+      if (techRef.current && !techRef.current.contains(e.target as Node)) {
+        setTechOpen(false);
+      }
       if (libraryRef.current && !libraryRef.current.contains(e.target as Node)) {
         setLibraryOpen(false);
       }
@@ -183,6 +189,7 @@ export const Header: React.FC = () => {
     location.pathname.startsWith('/ty-gia-ngoai-te') ||
     location.pathname.startsWith('/lai-suat') ||
     location.pathname.startsWith('/gia-chung-khoan');
+  const isTechActive = location.pathname.startsWith('/san-cong-nghe');
   const isLibraryActive =
     location.pathname.startsWith('/thu-vien-sach') ||
     location.pathname.startsWith('/tu-sach-cong-cong') ||
@@ -447,6 +454,62 @@ export const Header: React.FC = () => {
                         style={{ backgroundColor: item.accentColor }}
                       />
                       <span className="font-semibold">{isEn ? item.titleEn : item.titleVi}</span>
+                    </NavLink>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Dropdown Sàn công nghệ */}
+            <div ref={techRef} className="relative">
+              <button
+                type="button"
+                onClick={() => setTechOpen((v) => !v)}
+                aria-expanded={techOpen}
+                aria-haspopup="menu"
+                className={`whitespace-nowrap text-xs font-medium px-1.5 xl:px-2 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1 ${
+                  isTechActive
+                    ? 'bg-[#146EBE]/10 text-[#146EBE] dark:bg-sky-500/15 dark:text-sky-300 font-semibold'
+                    : 'text-ink-700 hover:text-ink-950 dark:text-ink-400 dark:hover:text-paper-100'
+                }`}
+              >
+                <span>{t('nav.techMall')}</span>
+                <ChevronDown className={`w-3.5 h-3.5 transition-transform ${techOpen ? 'rotate-180' : ''}`} />
+              </button>
+
+              {techOpen && (
+                <div
+                  role="menu"
+                  className="absolute left-0 mt-2 w-72 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 shadow-xl py-1.5 z-50"
+                >
+                  {[
+                    {
+                      to: '/san-cong-nghe/',
+                      label: isEn ? 'All Tech Mall Showcase' : 'Toàn cảnh Sàn Công nghệ',
+                      color: '#146EBE',
+                      end: true,
+                    },
+                    {
+                      to: '/san-cong-nghe/?phan-khu=phan-cung',
+                      label: isEn ? 'Commercial Hardware (Drone, Robot, 3D...)' : 'Phần cứng Thương mại (Flycam, Robot, 3D...)',
+                      color: '#0284C7',
+                      end: false,
+                    },
+                    {
+                      to: '/san-cong-nghe/?phan-khu=giai-phap',
+                      label: isEn ? 'Enterprise Solutions (DLT, Quantum, Zero Trust)' : 'Công nghệ Giải pháp (DLT, Lượng tử, Zero Trust)',
+                      color: '#0F766E',
+                      end: false,
+                    },
+                  ].map((item) => (
+                    <NavLink
+                      key={item.to}
+                      to={item.to}
+                      end={item.end}
+                      className="flex items-center gap-2.5 px-3.5 py-2 text-xs text-ink-800 dark:text-paper-200 hover:bg-paper-100 dark:hover:bg-ink-800 transition-colors"
+                    >
+                      <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: item.color }} />
+                      <span className="font-semibold">{item.label}</span>
                     </NavLink>
                   ))}
                 </div>

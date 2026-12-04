@@ -15,6 +15,7 @@ export const vi = {
   nav: {
     topics: 'Chuyên mục',
     market: 'Thị trường',
+    techMall: 'Sàn công nghệ',
     predictions: 'Dự báo',
     library: 'Thư viện',
     myBookshelf: 'Tủ sách',
@@ -34,6 +35,7 @@ export const vi = {
     ecosystemHeading: 'Hệ sinh thái & Dữ liệu',
     complianceHeading: 'Minh bạch & Chuẩn hóa',
     marketData: 'Dữ liệu Thị trường Live',
+    techMallLink: 'Sàn Công nghệ (Hardware & Tech)',
     libraryLink: 'Thư viện 59 Sách & AI Skills',
     academyLink: 'Học viện 10 Khóa học',
     glossaryLink: 'Từ điển Thuật ngữ AEO',

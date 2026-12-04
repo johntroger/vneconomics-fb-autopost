@@ -26,6 +26,7 @@ const AIDataLabPage = lazy(() => import('./features/sim/AIDataLabPage.tsx').then
 const AcademicCouncilPage = lazy(() => import('./features/sim/AcademicCouncilPage.tsx').then((m) => ({ default: m.AcademicCouncilPage })));
 const SimLabsPage = lazy(() => import('./features/sim/SimLabsPage.tsx').then((m) => ({ default: m.SimLabsPage })));
 const SkillsMarketplacePage = lazy(() => import('./features/skills/SkillsMarketplacePage.tsx').then((m) => ({ default: m.SkillsMarketplacePage })));
+const TechMallPage = lazy(() => import('./features/tech-mall/TechMallPage.tsx').then((m) => ({ default: m.TechMallPage })));
 const PracticeArenaPage = lazy(() => import('./features/practice/PracticeArenaPage.tsx').then((m) => ({ default: m.PracticeArenaPage })));
 const AILabPage = lazy(() => import('./features/ai/AILabPage.tsx').then((m) => ({ default: m.AILabPage })));
 const AdminPage = lazy(() => import('./features/admin/AdminPage.tsx').then((m) => ({ default: m.AdminPage })));
@@ -123,6 +124,9 @@ export default function App() {
             <Route path="/tu-dien/:slug/*" element={<GlossaryPage />} />
             <Route path="/ai-skills" element={<SkillsMarketplacePage />} />
             <Route path="/ai-skills/*" element={<SkillsMarketplacePage />} />
+            <Route path="/san-cong-nghe" element={<TechMallPage />} />
+            <Route path="/san-cong-nghe/:slug/*" element={<TechMallPage />} />
+            <Route path="/san-cong-nghe/*" element={<TechMallPage />} />
 
             {/* Market Data Hub (Overview + 7 dedicated realtime data pages) & International News */}
             <Route path="/tin-quoc-te/*" element={<InternationalNewsPage />} />

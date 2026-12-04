@@ -51,6 +51,7 @@ if ($type === 'market') {
         '/digital-marketing/',
         '/nghien-cuu-khoa-hoc/',
         '/thu-vien-sach/',
+        '/san-cong-nghe/',
         '/ai-skills/',
         '/hoc-vien/',
         '/luyen-tap/',

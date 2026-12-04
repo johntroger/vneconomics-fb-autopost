@@ -17,6 +17,7 @@ export const en: LocaleDictionary = {
   nav: {
     topics: 'Topics',
     market: 'Markets',
+    techMall: 'Tech Mall',
     predictions: 'Predictions',
     library: 'Library',
     myBookshelf: 'My Shelf',
@@ -36,6 +37,7 @@ export const en: LocaleDictionary = {
     ecosystemHeading: 'Ecosystem & Data',
     complianceHeading: 'Standards & Transparency',
     marketData: 'Live Market Data Hub',
+    techMallLink: 'Tech Mall (Hardware & Solutions)',
     libraryLink: '59 Books & AI Skills Library',
     academyLink: '10 Free Academy Courses',
     glossaryLink: 'AEO Terminology Lexicon',

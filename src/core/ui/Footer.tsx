@@ -45,6 +45,7 @@ export const Footer: React.FC = () => {
           <h3 className="font-semibold text-ink-900 dark:text-paper-100 mb-3">{t('footer.ecosystemHeading')}</h3>
           <ul className="space-y-2 text-xs text-ink-700 dark:text-ink-400">
             <li><Link to="/thi-truong/" className="hover:text-editorial-teal">{t('footer.marketData')}</Link></li>
+            <li><Link to="/san-cong-nghe/" className="hover:text-editorial-teal">{t('footer.techMallLink')}</Link></li>
             <li><Link to="/tin-quoc-te/" className="hover:text-editorial-teal">{isEn ? 'International News Wire' : 'Tin Quốc tế (PR Newswire)'}</Link></li>
             <li><Link to="/thu-vien-sach/" className="hover:text-editorial-teal">{t('footer.libraryLink')}</Link></li>
             <li><Link to="/hoc-vien/" className="hover:text-editorial-teal">{t('footer.academyLink')}</Link></li>

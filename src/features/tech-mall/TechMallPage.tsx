@@ -1,0 +1,1478 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
+import {
+  Atom,
+  Award,
+  Blocks,
+  Bookmark,
+  Bot,
+  Box,
+  Check,
+  CheckCircle2,
+  Cloud,
+  Cpu,
+  Database,
+  ExternalLink,
+  FileText,
+  Filter,
+  GitCompareArrows,
+  Info,
+  KeyRound,
+  Layers,
+  LayoutGrid,
+  List,
+  Plane,
+  Search,
+  ShieldAlert,
+  ShieldCheck,
+  Sparkles,
+  Star,
+  Trash2,
+  X,
+} from 'lucide-react';
+import { useTranslation } from '../../core/i18n/index.ts';
+import { useSEO } from '../../core/seo/useSEO.ts';
+import {
+  getTechCategoryBySlug,
+  TECH_CATEGORIES,
+  TECH_COST_LABELS,
+  TECH_MATURITY_LABELS,
+  TECH_PRODUCTS,
+  type TechCategorySlug,
+  type TechCostModel,
+  type TechDivision,
+  type TechMaturity,
+  type TechProductItem,
+} from './techCatalogData.ts';
+
+type SortMode = 'featured' | 'score_desc' | 'newest' | 'title_az';
+type PdpTab = 'overview' | 'specs' | 'economy' | 'pros_cons';
+
+const SAVED_STORAGE_KEY = 'vne_tech_mall_saved_v1';
+const COMPARE_STORAGE_KEY = 'vne_tech_mall_compare_v1';
+
+function readStoredSlugs(key: string): string[] {
+  try {
+    const raw = localStorage.getItem(key);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed.filter((x): x is string => typeof x === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeStoredSlugs(key: string, slugs: string[]): void {
+  try {
+    localStorage.setItem(key, JSON.stringify(slugs));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+function renderCategoryIcon(iconKey: string, className = 'w-4 h-4'): React.ReactNode {
+  switch (iconKey) {
+    case 'plane':
+      return <Plane className={className} />;
+    case 'bot':
+      return <Bot className={className} />;
+    case 'key':
+      return <KeyRound className={className} />;
+    case 'box':
+      return <Box className={className} />;
+    case 'cpu':
+      return <Cpu className={className} />;
+    case 'blocks':
+      return <Blocks className={className} />;
+    case 'atom':
+      return <Atom className={className} />;
+    case 'cloud':
+      return <Cloud className={className} />;
+    case 'shield':
+      return <ShieldCheck className={className} />;
+    case 'database':
+      return <Database className={className} />;
+    default:
+      return <Layers className={className} />;
+  }
+}
+
+function getAverageScore(item: TechProductItem): string {
+  const s = item.scores;
+  const avg = (s.maturity + s.deployEase + s.costEfficiency + s.security + s.economicImpact) / 5;
+  return avg.toFixed(1);
+}
+
+const TechVisualCover: React.FC<{
+  item: TechProductItem;
+  isEn: boolean;
+  compact?: boolean;
+}> = ({ item, isEn, compact = true }) => {
+  const cat = getTechCategoryBySlug(item.categorySlug);
+  const isHardware = item.division === 'hardware';
+  const maturityLabel = TECH_MATURITY_LABELS[isEn ? 'en' : 'vi'][item.maturity];
+
+  if (item.coverImage) {
+    return (
+      <div className="relative aspect-[4/3] bg-paper-100 dark:bg-ink-950 overflow-hidden flex items-center justify-center">
+        <img
+          src={item.coverImage}
+          alt={isEn ? item.titleEn : item.titleVi}
+          loading="lazy"
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+        />
+        <div className="absolute top-2.5 inset-x-2.5 flex items-center justify-between gap-1.5 pointer-events-none">
+          <span
+            className={`px-2 py-0.5 rounded-md text-[10px] font-bold uppercase shadow-sm text-white ${
+              isHardware ? 'bg-[#146EBE]' : 'bg-[#0F766E]'
+            }`}
+          >
+            {isHardware ? (isEn ? 'Hardware' : 'Phần cứng') : isEn ? 'Solution' : 'Giải pháp'}
+          </span>
+          <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-ink-950/80 text-white backdrop-blur-xs">
+            {maturityLabel}
+          </span>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div
+      className={`relative aspect-[4/3] overflow-hidden select-none flex flex-col justify-between p-3.5 ${
+        isHardware
+          ? 'bg-gradient-to-br from-[#0B1F3A] via-[#14437A] to-[#146EBE]'
+          : 'bg-gradient-to-br from-[#062C29] via-[#0B524C] to-[#0F766E]'
+      }`}
+    >
+      {/* Technical Grid Background */}
+      <div
+        className="absolute inset-0 opacity-15"
+        style={{
+          backgroundImage:
+            'linear-gradient(to right, rgba(255,255,255,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.22) 1px, transparent 1px)',
+          backgroundSize: '20px 20px',
+        }}
+      />
+
+      {/* Top Badges */}
+      <div className="relative z-10 flex items-center justify-between gap-1.5">
+        <span
+          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold uppercase border border-white/20 text-white ${
+            isHardware ? 'bg-sky-500/30' : 'bg-emerald-500/30'
+          }`}
+        >
+          {renderCategoryIcon(cat?.iconKey || 'layers', 'w-3 h-3 text-amber-300')}
+          {isHardware ? (isEn ? 'Hardware' : 'Phần cứng') : isEn ? 'Solution' : 'Giải pháp'}
+        </span>
+        <span className="px-2 py-0.5 rounded-md bg-black/40 text-[10px] font-semibold text-white/90 border border-white/15 truncate max-w-[130px]">
+          {maturityLabel}
+        </span>
+      </div>
+
+      {/* Center Emblem & Title */}
+      <div className="relative z-10 my-auto py-2 flex items-center gap-3">
+        <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-white/12 border border-white/20 flex items-center justify-center shrink-0 backdrop-blur-xs shadow-inner">
+          {renderCategoryIcon(cat?.iconKey || 'layers', 'w-6 h-6 text-amber-300')}
+        </div>
+        <div className="min-w-0">
+          <div className="text-[10px] font-bold uppercase tracking-wider text-sky-200/90 truncate">
+            {item.vendor} • {item.releaseYear}
+          </div>
+          <div
+            className={`font-bold text-white leading-snug drop-shadow-xs ${
+              compact ? 'text-xs sm:text-sm line-clamp-2' : 'text-base sm:text-xl'
+            }`}
+          >
+            {isEn ? item.titleEn : item.titleVi}
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom Reference Domain */}
+      <div className="relative z-10 flex items-center justify-between gap-2 text-[10px] text-white/75 border-t border-white/15 pt-2">
+        <span className="truncate font-medium">
+          {cat ? (isEn ? cat.nameEn : cat.nameVi) : item.categorySlug}
+        </span>
+        <span className="font-mono text-amber-200 shrink-0">{item.referenceDomain}</span>
+      </div>
+    </div>
+  );
+};
+
+export const TechMallPage: React.FC = () => {
+  const { slug } = useParams<{ slug?: string }>();
+  const { isEn } = useTranslation();
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const [dynamicItems, setDynamicItems] = useState<TechProductItem[]>([]);
+  useEffect(() => {
+    let cancelled = false;
+    fetch('/api/tech_products.php')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((json: { ok?: boolean; data?: TechProductItem[] } | null) => {
+        if (!cancelled && json?.ok && Array.isArray(json.data) && json.data.length > 0) {
+          setDynamicItems(json.data);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const products = useMemo(() => {
+    if (dynamicItems.length === 0) return TECH_PRODUCTS;
+    const bySlug = new Map(dynamicItems.filter((p) => p.slug).map((p) => [p.slug, p]));
+    const merged = TECH_PRODUCTS.map((base) => {
+      const ov = bySlug.get(base.slug);
+      return ov ? { ...base, ...ov } : base;
+    });
+    const seen = new Set(TECH_PRODUCTS.map((p) => p.slug));
+    const extras = dynamicItems.filter((p) => p.slug && !seen.has(p.slug));
+    return extras.length > 0 ? [...extras, ...merged] : merged;
+  }, [dynamicItems]);
+
+  const activeProduct = useMemo(
+    () => (slug ? products.find((p) => p.slug === slug) : undefined),
+    [slug, products],
+  );
+
+  const paramDivision = searchParams.get('phan-khu');
+  const initialDivision: 'all' | TechDivision =
+    paramDivision === 'phan-cung' || paramDivision === 'hardware'
+      ? 'hardware'
+      : paramDivision === 'giai-phap' || paramDivision === 'solution'
+        ? 'solution'
+        : 'all';
+
+  const [division, setDivision] = useState<'all' | TechDivision>(initialDivision);
+  const [category, setCategory] = useState<'all' | TechCategorySlug>('all');
+  const [maturityFilter, setMaturityFilter] = useState<'all' | TechMaturity>('all');
+  const [costFilter, setCostFilter] = useState<'all' | TechCostModel>('all');
+  const [sortBy, setSortBy] = useState<SortMode>('featured');
+  const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
+  const [query, setQuery] = useState('');
+  const [pdpTab, setPdpTab] = useState<PdpTab>('overview');
+
+  const [savedSlugs, setSavedSlugs] = useState<string[]>(() => readStoredSlugs(SAVED_STORAGE_KEY));
+  const [compareSlugs, setCompareSlugs] = useState<string[]>(() => readStoredSlugs(COMPARE_STORAGE_KEY));
+  const [compareOpen, setCompareOpen] = useState(false);
+  const [savedOpen, setSavedOpen] = useState(false);
+
+  // Sync URL ?phan-khu=... when navigating from Header dropdown
+  useEffect(() => {
+    const p = searchParams.get('phan-khu');
+    if (p === 'phan-cung' || p === 'hardware') {
+      setDivision('hardware');
+      setCategory('all');
+    } else if (p === 'giai-phap' || p === 'solution') {
+      setDivision('solution');
+      setCategory('all');
+    } else if (!p) {
+      setDivision('all');
+    }
+  }, [searchParams]);
+
+  const toggleSaved = (itemSlug: string) => {
+    setSavedSlugs((prev) => {
+      const next = prev.includes(itemSlug) ? prev.filter((s) => s !== itemSlug) : [...prev, itemSlug];
+      writeStoredSlugs(SAVED_STORAGE_KEY, next);
+      return next;
+    });
+  };
+
+  const toggleCompare = (itemSlug: string) => {
+    setCompareSlugs((prev) => {
+      let next: string[];
+      if (prev.includes(itemSlug)) {
+        next = prev.filter((s) => s !== itemSlug);
+      } else {
+        if (prev.length >= 3) {
+          next = [...prev.slice(1), itemSlug];
+        } else {
+          next = [...prev, itemSlug];
+        }
+      }
+      writeStoredSlugs(COMPARE_STORAGE_KEY, next);
+      return next;
+    });
+  };
+
+  const visibleCategories = useMemo(() => {
+    if (division === 'all') return TECH_CATEGORIES;
+    return TECH_CATEGORIES.filter((c) => c.division === division);
+  }, [division]);
+
+  const categoryCounts = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const p of products) {
+      map.set(p.categorySlug, (map.get(p.categorySlug) || 0) + 1);
+    }
+    return map;
+  }, [products]);
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const list = products.filter((p) => {
+      if (division !== 'all' && p.division !== division) return false;
+      if (category !== 'all' && p.categorySlug !== category) return false;
+      if (maturityFilter !== 'all' && p.maturity !== maturityFilter) return false;
+      if (costFilter !== 'all' && p.costModel !== costFilter) return false;
+      if (!q) return true;
+      const hay = `${p.titleVi} ${p.titleEn} ${p.vendor} ${p.shortDescVi} ${p.shortDescEn} ${p.highlightsVi.join(' ')} ${p.highlightsEn.join(' ')}`.toLowerCase();
+      return hay.includes(q);
+    });
+
+    return [...list].sort((a, b) => {
+      if (sortBy === 'score_desc') {
+        return Number(getAverageScore(b)) - Number(getAverageScore(a));
+      }
+      if (sortBy === 'newest') {
+        return b.releaseYear.localeCompare(a.releaseYear);
+      }
+      if (sortBy === 'title_az') {
+        return (isEn ? a.titleEn : a.titleVi).localeCompare(isEn ? b.titleEn : b.titleVi, isEn ? 'en' : 'vi');
+      }
+      return 0;
+    });
+  }, [products, division, category, maturityFilter, costFilter, query, sortBy, isEn]);
+
+  const compareItems = useMemo(
+    () => compareSlugs.map((s) => products.find((p) => p.slug === s)).filter((x): x is TechProductItem => Boolean(x)),
+    [compareSlugs, products],
+  );
+
+  const savedItems = useMemo(
+    () => savedSlugs.map((s) => products.find((p) => p.slug === s)).filter((x): x is TechProductItem => Boolean(x)),
+    [savedSlugs, products],
+  );
+
+  useSEO({
+    title: activeProduct
+      ? isEn
+        ? `${activeProduct.titleEn} | VNE Tech Mall`
+        : `${activeProduct.titleVi} | Sàn Công nghệ VNEconomics`
+      : isEn
+        ? `Tech Mall — Commercial Hardware & Enterprise Solutions (${products.length} Items) | VNEconomics`
+        : `Sàn Công nghệ — Phần cứng Thương mại & Giải pháp Công nghệ (${products.length} Công nghệ) | VNEconomics`,
+    description: activeProduct
+      ? isEn
+        ? activeProduct.shortDescEn
+        : activeProduct.shortDescVi
+      : isEn
+        ? 'E-commerce-style Tech Discovery Mall showcasing commercialized hardware (Drones, Robotics, Hardware Wallets, 3D Printers) and enterprise solutions (DLT, Quantum, Cloud, Zero Trust) with direct official reference links.'
+        : 'Sàn công nghệ tra cứu theo trải nghiệm TMĐT: Phần cứng thương mại hóa (Flycam, Robot, Ví cứng, Máy in 3D) và Công nghệ giải pháp (Sổ cái phân tán, Lượng tử, Đám mây, Zero Trust) kèm link tham khảo chính thức.',
+    canonicalPath: activeProduct ? `/san-cong-nghe/${activeProduct.slug}/` : '/san-cong-nghe/',
+  });
+
+  // ============================================================================
+  // PRODUCT DETAIL PAGE (PDP) — /san-cong-nghe/:slug/
+  // ============================================================================
+  if (slug && activeProduct) {
+    const cat = getTechCategoryBySlug(activeProduct.categorySlug);
+    const avgScore = getAverageScore(activeProduct);
+    const isSaved = savedSlugs.includes(activeProduct.slug);
+    const isComparing = compareSlugs.includes(activeProduct.slug);
+    const relatedItems = products
+      .filter((p) => p.categorySlug === activeProduct.categorySlug && p.slug !== activeProduct.slug)
+      .slice(0, 4);
+
+    const scoreRows = [
+      { label: isEn ? 'Commercial Maturity' : 'Độ chín thương mại', val: activeProduct.scores.maturity },
+      { label: isEn ? 'Ease of Deployment' : 'Dễ triển khai', val: activeProduct.scores.deployEase },
+      { label: isEn ? 'Cost Efficiency' : 'Hiệu quả chi phí', val: activeProduct.scores.costEfficiency },
+      { label: isEn ? 'Security & Reliability' : 'Bảo mật & Tin cậy', val: activeProduct.scores.security },
+      { label: isEn ? 'Digital Economy Impact' : 'Tác động Kinh tế số', val: activeProduct.scores.economicImpact },
+    ];
+
+    return (
+      <div className="w-full px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+        {/* Breadcrumb & Quick Actions */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <nav className="flex items-center gap-2 text-xs text-ink-500 flex-wrap">
+            <Link to="/" className="hover:text-[#146EBE]">
+              {isEn ? 'Home' : 'Trang chủ'}
+            </Link>
+            <span>/</span>
+            <Link to="/san-cong-nghe/" className="hover:text-[#146EBE]">
+              {isEn ? 'Tech Mall' : 'Sàn Công nghệ'}
+            </Link>
+            {cat && (
+              <>
+                <span>/</span>
+                <span className="text-ink-600 dark:text-ink-300">{isEn ? cat.nameEn : cat.nameVi}</span>
+              </>
+            )}
+            <span>/</span>
+            <span className="text-ink-900 dark:text-paper-100 font-semibold line-clamp-1">
+              {isEn ? activeProduct.titleEn : activeProduct.titleVi}
+            </span>
+          </nav>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => toggleSaved(activeProduct.slug)}
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-xs font-semibold transition-colors ${
+                isSaved
+                  ? 'border-amber-500 bg-amber-500/10 text-amber-700 dark:text-amber-300'
+                  : 'border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 hover:border-[#146EBE]'
+              }`}
+            >
+              <Bookmark className={`w-4 h-4 ${isSaved ? 'fill-amber-500 text-amber-500' : 'text-[#146EBE]'}`} />
+              {isSaved ? (isEn ? 'Saved' : 'Đã lưu') : isEn ? 'Save' : 'Quan tâm'}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                toggleCompare(activeProduct.slug);
+                setCompareOpen(true);
+              }}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 text-xs font-semibold hover:border-[#146EBE]"
+            >
+              <GitCompareArrows className="w-4 h-4 text-[#146EBE]" />
+              {isComparing
+                ? isEn
+                  ? `Comparing (${compareSlugs.length}/3)`
+                  : `Đang so sánh (${compareSlugs.length}/3)`
+                : isEn
+                  ? '+ Compare'
+                  : '+ So sánh'}
+            </button>
+          </div>
+        </div>
+
+        {/* Main 12-Col Product Detail Box */}
+        <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+          {/* Left: Visual Box & Verification Badges */}
+          <div className="lg:col-span-5 space-y-4">
+            <div className="rounded-xl overflow-hidden border border-paper-300 dark:border-ink-800 shadow-sm">
+              <TechVisualCover item={activeProduct} isEn={isEn} compact={false} />
+            </div>
+
+            <div className="grid grid-cols-2 gap-2.5 text-[11px]">
+              <div className="p-3 rounded-xl bg-paper-100 dark:bg-ink-950 border border-paper-200 dark:border-ink-800 flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+                <span>{isEn ? 'Curated Tech Reference' : 'Thông tin Tham khảo Kiểm chứng'}</span>
+              </div>
+              <div className="p-3 rounded-xl bg-paper-100 dark:bg-ink-950 border border-paper-200 dark:border-ink-800 flex items-center gap-2">
+                <Award className="w-4 h-4 text-[#146EBE] shrink-0" />
+                <span>
+                  {activeProduct.division === 'hardware'
+                    ? isEn
+                      ? 'Commercial Hardware'
+                      : 'Phần cứng Thương mại'
+                    : isEn
+                      ? 'Enterprise Solution'
+                      : 'Công nghệ Giải pháp'}
+                </span>
+              </div>
+            </div>
+
+            {/* 5-Axis Editorial Evaluation Card */}
+            <div className="p-4 rounded-xl bg-paper-100 dark:bg-ink-950 border border-paper-200 dark:border-ink-800 space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-bold uppercase tracking-wider text-ink-600 dark:text-ink-300">
+                  {isEn ? 'VNE Editorial Benchmark' : 'Đánh giá Biên tập VNEconomics'}
+                </span>
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-400/20 text-amber-700 dark:text-amber-300 text-xs font-extrabold tabular-nums">
+                  <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                  {avgScore} / 10
+                </span>
+              </div>
+              <div className="space-y-2">
+                {scoreRows.map((row) => (
+                  <div key={row.label} className="space-y-1">
+                    <div className="flex justify-between text-[11px]">
+                      <span className="text-ink-600 dark:text-ink-400">{row.label}</span>
+                      <span className="font-mono font-bold tabular-nums">{row.val.toFixed(1)}</span>
+                    </div>
+                    <div className="h-1.5 rounded-full bg-paper-300 dark:bg-ink-800 overflow-hidden">
+                      <div
+                        className="h-full rounded-full bg-gradient-to-r from-[#146EBE] to-[#0F766E]"
+                        style={{ width: `${Math.min(100, row.val * 10)}%` }}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Right: Specifications, Commercial Positioning & Reference Links */}
+          <div className="lg:col-span-7 space-y-5">
+            <div className="flex flex-wrap items-center gap-2">
+              <span
+                className={`text-xs font-bold uppercase px-2.5 py-1 rounded ${
+                  activeProduct.division === 'hardware'
+                    ? 'bg-[#146EBE]/10 text-[#146EBE] dark:bg-sky-500/15 dark:text-sky-300'
+                    : 'bg-[#0F766E]/10 text-[#0F766E] dark:bg-emerald-500/15 dark:text-emerald-300'
+                }`}
+              >
+                {activeProduct.vendor} • {isEn ? activeProduct.originCountryEn : activeProduct.originCountryVi}
+              </span>
+              <span className="text-xs font-semibold px-2.5 py-1 rounded bg-paper-200 dark:bg-ink-800 text-ink-700 dark:text-ink-300">
+                {TECH_MATURITY_LABELS[isEn ? 'en' : 'vi'][activeProduct.maturity]}
+              </span>
+              <span className="text-xs font-semibold px-2.5 py-1 rounded bg-paper-200 dark:bg-ink-800 text-ink-700 dark:text-ink-300">
+                {isEn ? `Released: ${activeProduct.releaseYear}` : `Thương mại: ${activeProduct.releaseYear}`}
+              </span>
+            </div>
+
+            <h1 className="font-serif text-2xl sm:text-3xl font-bold text-ink-950 dark:text-paper-50 leading-snug">
+              {isEn ? activeProduct.titleEn : activeProduct.titleVi}
+            </h1>
+
+            <p className="text-sm text-ink-700 dark:text-ink-300 leading-relaxed">
+              {isEn ? activeProduct.shortDescEn : activeProduct.shortDescVi}
+            </p>
+
+            {/* Highlights Chips */}
+            <div className="flex flex-wrap gap-2">
+              {(isEn ? activeProduct.highlightsEn : activeProduct.highlightsVi).map((hl) => (
+                <span
+                  key={hl}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-paper-100 dark:bg-ink-950 border border-paper-300 dark:border-ink-800 text-xs font-semibold text-ink-800 dark:text-paper-200"
+                >
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                  {hl}
+                </span>
+              ))}
+            </div>
+
+            {/* Price / Commercial Model & Reference Action Box */}
+            <div className="p-5 rounded-xl bg-paper-100 dark:bg-ink-950 border border-paper-300 dark:border-ink-800 space-y-4">
+              <div className="space-y-1">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-ink-500">
+                  {activeProduct.division === 'hardware'
+                    ? isEn
+                      ? 'Reference Market Price'
+                      : 'Giá tham khảo trên thị trường'
+                    : isEn
+                      ? 'Commercial & Licensing Model'
+                      : 'Mô hình Thương mại & Cấp phép'}
+                </div>
+                <div className="text-lg sm:text-xl font-extrabold text-[#146EBE] dark:text-sky-400">
+                  {isEn ? activeProduct.priceNoteEn : activeProduct.priceNoteVi}
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href={activeProduct.referenceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-6 py-3 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-sm font-bold inline-flex items-center gap-2 shadow-sm transition-colors"
+                >
+                  <span>
+                    {isEn
+                      ? `Visit Official Reference (${activeProduct.referenceDomain})`
+                      : `Xem thêm tại Trang chính thức (${activeProduct.referenceDomain})`}
+                  </span>
+                  <ExternalLink className="w-4 h-4 shrink-0" />
+                </a>
+
+                {activeProduct.docsUrl && (
+                  <a
+                    href={activeProduct.docsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-4 py-3 rounded-xl border-2 border-[#146EBE] text-[#146EBE] dark:text-sky-300 dark:border-sky-400 text-sm font-bold inline-flex items-center gap-2 hover:bg-[#146EBE]/5 transition-colors"
+                  >
+                    <FileText className="w-4 h-4 shrink-0" />
+                    <span>{isEn ? 'Technical Docs / Specs' : 'Tài liệu Kỹ thuật'}</span>
+                    <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                  </a>
+                )}
+              </div>
+
+              <div className="flex items-start gap-2 text-[11px] text-ink-500 dark:text-ink-400 pt-1 border-t border-paper-200 dark:border-ink-800">
+                <Info className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#146EBE]" />
+                <span>
+                  {isEn
+                    ? 'VNEconomics curates this technology catalog for Digital Economy research and discovery—no direct checkout or intermediary fees. Hardware prices (if shown) reflect reference estimates at publication.'
+                    : 'VNEconomics giới thiệu công nghệ phục vụ tra cứu & nghiên cứu Kinh tế số, không trực tiếp bán hàng. Mức giá phần cứng (nếu có) chỉ mang tính tham khảo tại thời điểm đăng bài.'}
+                </span>
+              </div>
+            </div>
+
+            {/* Cross-link to VNE Ecosystem if available */}
+            {activeProduct.relatedVnePath && (
+              <Link
+                to={activeProduct.relatedVnePath}
+                className="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 hover:bg-emerald-500/15 transition-colors text-xs font-bold text-emerald-800 dark:text-emerald-300"
+              >
+                <span className="flex items-center gap-2">
+                  <Sparkles className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                  {isEn ? activeProduct.relatedVneLabelEn : activeProduct.relatedVneLabelVi}
+                </span>
+                <span>→</span>
+              </Link>
+            )}
+
+            {/* 4 Detailed Content Tabs */}
+            <div className="pt-2 space-y-4">
+              <div className="flex flex-wrap gap-4 border-b border-paper-300 dark:border-ink-800">
+                {[
+                  { id: 'overview', label: isEn ? 'Overview & TL;DR' : 'Tổng quan & Nguyên lý' },
+                  { id: 'specs', label: isEn ? 'Specifications' : 'Thông số Kỹ thuật' },
+                  { id: 'economy', label: isEn ? 'Economic Impact' : 'Ứng dụng Kinh tế' },
+                  { id: 'pros_cons', label: isEn ? 'Pros & Considerations' : 'Ưu điểm & Lưu ý' },
+                ].map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => setPdpTab(t.id as PdpTab)}
+                    className={`pb-2.5 text-xs sm:text-sm font-bold border-b-2 transition-colors ${
+                      pdpTab === t.id
+                        ? 'border-[#146EBE] text-[#146EBE] dark:text-sky-400'
+                        : 'border-transparent text-ink-500 hover:text-ink-800'
+                    }`}
+                  >
+                    {t.label}
+                  </button>
+                ))}
+              </div>
+
+              {pdpTab === 'overview' && (
+                <div className="space-y-4 text-sm text-ink-700 dark:text-ink-300 leading-relaxed">
+                  <div className="p-4 rounded-xl bg-sky-50/70 dark:bg-sky-950/25 border border-[#146EBE]/25">
+                    <div className="text-[11px] font-bold uppercase tracking-wider text-[#146EBE] dark:text-sky-400 mb-1">
+                      TL;DR (AEO Quick Summary)
+                    </div>
+                    <p className="font-medium text-ink-900 dark:text-paper-100">
+                      {isEn ? activeProduct.tldrEn : activeProduct.tldrVi}
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap gap-2 pt-1">
+                    <span className="text-xs font-semibold text-ink-500">
+                      {isEn ? 'Target Industries:' : 'Ngành ứng dụng chính:'}
+                    </span>
+                    {(isEn ? activeProduct.industriesEn : activeProduct.industriesVi).map((ind) => (
+                      <span
+                        key={ind}
+                        className="px-2.5 py-0.5 rounded-full bg-paper-200 dark:bg-ink-800 text-xs font-medium"
+                      >
+                        {ind}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {pdpTab === 'specs' && (
+                <div className="rounded-xl border border-paper-300 dark:border-ink-800 overflow-hidden">
+                  <table className="w-full text-xs sm:text-sm">
+                    <tbody className="divide-y divide-paper-200 dark:divide-ink-800">
+                      {activeProduct.specs.map((row) => (
+                        <tr key={row.labelEn} className="bg-paper-50 dark:bg-ink-900 odd:bg-paper-100/60 dark:odd:bg-ink-950/50">
+                          <th className="text-left font-semibold text-ink-600 dark:text-ink-400 px-4 py-3 w-2/5">
+                            {isEn ? row.labelEn : row.labelVi}
+                          </th>
+                          <td className="px-4 py-3 font-medium text-ink-950 dark:text-paper-100">
+                            {isEn ? row.valueEn : row.valueVi}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+
+              {pdpTab === 'economy' && (
+                <div className="p-4 rounded-xl bg-paper-100 dark:bg-ink-950 border border-paper-200 dark:border-ink-800 text-sm text-ink-800 dark:text-paper-200 leading-relaxed">
+                  {isEn ? activeProduct.economicImpactEn : activeProduct.economicImpactVi}
+                </div>
+              )}
+
+              {pdpTab === 'pros_cons' && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
+                  <div className="p-4 rounded-xl border border-emerald-500/30 bg-emerald-50/50 dark:bg-emerald-950/20 space-y-2">
+                    <div className="font-bold text-emerald-800 dark:text-emerald-300 flex items-center gap-1.5">
+                      <CheckCircle2 className="w-4 h-4" />
+                      {isEn ? 'Key Strengths' : 'Ưu điểm Nổi bật'}
+                    </div>
+                    <ul className="space-y-1.5 text-ink-700 dark:text-ink-300">
+                      {(isEn ? activeProduct.prosEn : activeProduct.prosVi).map((item) => (
+                        <li key={item} className="flex items-start gap-2">
+                          <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-1" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="p-4 rounded-xl border border-amber-500/30 bg-amber-50/50 dark:bg-amber-950/20 space-y-2">
+                    <div className="font-bold text-amber-800 dark:text-amber-300 flex items-center gap-1.5">
+                      <ShieldAlert className="w-4 h-4" />
+                      {isEn ? 'Deployment Considerations' : 'Rào cản & Lưu ý'}
+                    </div>
+                    <ul className="space-y-1.5 text-ink-700 dark:text-ink-300">
+                      {(isEn ? activeProduct.considerationsEn : activeProduct.considerationsVi).map((item) => (
+                        <li key={item} className="flex items-start gap-2">
+                          <span className="text-amber-600 font-bold">•</span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Related Technologies Shelf */}
+        {relatedItems.length > 0 && (
+          <section className="space-y-4">
+            <h2 className="font-serif text-xl font-bold">
+              {isEn ? 'Related Technologies in This Category' : 'Công nghệ cùng Ngành hàng'}
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {relatedItems.map((rel) => (
+                <Link
+                  key={rel.slug}
+                  to={`/san-cong-nghe/${rel.slug}/`}
+                  className="group rounded-xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 overflow-hidden hover:shadow-md hover:border-[#146EBE] transition-all flex flex-col justify-between"
+                >
+                  <TechVisualCover item={rel} isEn={isEn} />
+                  <div className="p-3.5 space-y-1.5">
+                    <div className="text-xs font-bold text-ink-950 dark:text-paper-50 group-hover:text-[#146EBE] line-clamp-2">
+                      {isEn ? rel.titleEn : rel.titleVi}
+                    </div>
+                    <div className="text-[11px] font-semibold text-[#146EBE] truncate">
+                      {rel.referenceDomain} ↗
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
+    );
+  }
+
+  // ============================================================================
+  // MAIN TECH MALL MARKETPLACE LISTING VIEW (/san-cong-nghe/)
+  // ============================================================================
+  const activeCategoryMeta = category !== 'all' ? getTechCategoryBySlug(category) : undefined;
+
+  return (
+    <div className="w-full px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+      {/* Top Marketplace Hero Banner + Search + Saved & Compare Buttons */}
+      <div className="rounded-2xl bg-gradient-to-r from-[#0B1F3A] via-[#146EBE] to-[#0F766E] text-white p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-5 shadow-sm">
+        <div className="space-y-2">
+          <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full">
+            <Cpu className="w-3.5 h-3.5 text-amber-300" />
+            {isEn ? 'VNE Tech Mall • Discovery & Reference' : 'VNE Tech Mall • Tra cứu Công nghệ 0đ'}
+          </div>
+          <h1 className="font-serif text-2xl sm:text-3xl font-bold">
+            {isEn
+              ? `Technology Marketplace: Commercial Hardware & Enterprise Solutions (${products.length})`
+              : `Sàn Công nghệ: Phần cứng Thương mại & Giải pháp Hạ tầng (${products.length})`}
+          </h1>
+          <p className="text-xs sm:text-sm text-white/85 max-w-2xl leading-relaxed">
+            {isEn
+              ? 'Browse commercialized hardware (Drones, Robotics, Hardware Wallets, 3D Printers) and core digital solutions (DLT, Quantum, Cloud, Zero Trust) in an e-commerce catalog — click "Explore Reference" to visit official vendor documentation.'
+              : 'Khám phá các thiết bị phần cứng đã thương mại hóa (Flycam, Robot, Ví cứng Blockchain, Máy in 3D...) và công nghệ giải pháp (Sổ cái phân tán, Lượng tử, Đám mây, Zero Trust...) theo trải nghiệm sàn TMĐT — bấm "Xem thêm" để truy cập nguồn tham khảo chính thức.'}
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2.5 w-full lg:w-auto">
+          <div className="relative flex-1 lg:w-72">
+            <Search className="w-4 h-4 text-ink-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={isEn ? 'Search Flycam, Robot, Zero Trust...' : 'Tìm Flycam, Robot, Ví cứng, Lượng tử...'}
+              className="w-full pl-10 pr-3 py-2.5 rounded-xl bg-white text-ink-900 text-xs sm:text-sm focus:outline-none"
+            />
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setSavedOpen(true)}
+            className="px-3.5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold text-xs sm:text-sm inline-flex items-center gap-2 shrink-0"
+          >
+            <Bookmark className="w-4 h-4 text-amber-300" />
+            <span>{isEn ? `Saved (${savedSlugs.length})` : `Quan tâm (${savedSlugs.length})`}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setCompareOpen(true)}
+            className="px-4 py-2.5 rounded-xl bg-amber-400 text-ink-950 font-bold text-xs sm:text-sm inline-flex items-center gap-2 hover:bg-amber-300 shrink-0 shadow-sm"
+          >
+            <GitCompareArrows className="w-4 h-4" />
+            <span>{isEn ? `Compare (${compareSlugs.length}/3)` : `So sánh (${compareSlugs.length}/3)`}</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Quick Category Icon Strip (Shopee/Amazon-style) */}
+      <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-3 sm:p-4">
+        <div className="flex items-center gap-2 overflow-x-auto pb-1">
+          <button
+            type="button"
+            onClick={() => {
+              setDivision('all');
+              setCategory('all');
+              setSearchParams({}, { replace: true });
+            }}
+            className={`shrink-0 px-3.5 py-2 rounded-xl border text-xs font-bold transition-all inline-flex items-center gap-2 ${
+              category === 'all' && division === 'all'
+                ? 'border-[#146EBE] bg-[#146EBE] text-white shadow-xs'
+                : 'border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950 text-ink-800 dark:text-paper-200 hover:border-[#146EBE]'
+            }`}
+          >
+            <Layers className="w-4 h-4" />
+            <span>{isEn ? 'All Tech' : 'Tất cả'}</span>
+          </button>
+
+          {TECH_CATEGORIES.map((cat) => {
+            const active = category === cat.slug;
+            return (
+              <button
+                key={cat.slug}
+                type="button"
+                onClick={() => {
+                  setDivision(cat.division);
+                  setCategory(cat.slug);
+                }}
+                className={`shrink-0 px-3.5 py-2 rounded-xl border text-xs font-semibold transition-all inline-flex items-center gap-2 ${
+                  active
+                    ? 'border-[#146EBE] bg-[#146EBE]/10 text-[#146EBE] dark:bg-sky-500/20 dark:text-sky-300 font-bold'
+                    : 'border-paper-300 dark:border-ink-700 bg-paper-100/70 dark:bg-ink-950 text-ink-700 dark:text-ink-300 hover:border-[#146EBE]'
+                }`}
+              >
+                <span style={{ color: cat.accentColor }}>{renderCategoryIcon(cat.iconKey, 'w-4 h-4')}</span>
+                <span className="whitespace-nowrap">{isEn ? cat.nameEn : cat.nameVi}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Main 12-Col E-Commerce Grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* Left Sticky Sidebar Filter (3 cols) */}
+        <aside className="lg:col-span-3 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-5 lg:sticky lg:top-20">
+          <div className="flex items-center justify-between border-b border-paper-200 dark:border-ink-800 pb-3">
+            <span className="font-bold text-sm flex items-center gap-2">
+              <Filter className="w-4 h-4 text-[#146EBE]" />
+              {isEn ? 'Tech Mall Filters' : 'Bộ lọc Sàn Công nghệ'}
+            </span>
+            {(division !== 'all' || category !== 'all' || maturityFilter !== 'all' || costFilter !== 'all') && (
+              <button
+                type="button"
+                onClick={() => {
+                  setDivision('all');
+                  setCategory('all');
+                  setMaturityFilter('all');
+                  setCostFilter('all');
+                  setSearchParams({}, { replace: true });
+                }}
+                className="text-[11px] font-bold text-[#146EBE] hover:underline"
+              >
+                {isEn ? 'Reset' : 'Đặt lại'}
+              </button>
+            )}
+          </div>
+
+          {/* Division Filter */}
+          <div className="space-y-2">
+            <div className="text-xs font-bold uppercase tracking-wider text-ink-500">
+              {isEn ? 'Division' : 'Phân khu'}
+            </div>
+            <div className="space-y-1">
+              {[
+                { id: 'all', label: isEn ? 'All Divisions' : 'Tất cả Phân khu' },
+                { id: 'hardware', label: isEn ? 'Commercial Hardware' : 'Phần cứng Thương mại hóa' },
+                { id: 'solution', label: isEn ? 'Tech Solutions & Infra' : 'Công nghệ Giải pháp & Hạ tầng' },
+              ].map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => {
+                    const nextDiv = opt.id as 'all' | TechDivision;
+                    setDivision(nextDiv);
+                    setCategory('all');
+                    if (nextDiv === 'hardware') setSearchParams({ 'phan-khu': 'phan-cung' }, { replace: true });
+                    else if (nextDiv === 'solution') setSearchParams({ 'phan-khu': 'giai-phap' }, { replace: true });
+                    else setSearchParams({}, { replace: true });
+                  }}
+                  className={`w-full text-left px-3 py-2 rounded-lg text-xs font-medium transition-colors ${
+                    division === opt.id
+                      ? 'bg-[#146EBE]/10 text-[#146EBE] dark:bg-sky-500/15 dark:text-sky-300 font-bold'
+                      : 'hover:bg-paper-100 dark:hover:bg-ink-800 text-ink-700 dark:text-ink-300'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Category Filter */}
+          <div className="space-y-2 pt-2 border-t border-paper-200 dark:border-ink-800">
+            <div className="text-xs font-bold uppercase tracking-wider text-ink-500">
+              {isEn ? 'Categories' : 'Ngành hàng Công nghệ'}
+            </div>
+            <div className="space-y-1">
+              <button
+                type="button"
+                onClick={() => setCategory('all')}
+                className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs transition-colors ${
+                  category === 'all' ? 'bg-[#146EBE] text-white font-bold' : 'hover:bg-paper-100 dark:hover:bg-ink-800'
+                }`}
+              >
+                <span>{isEn ? 'All Categories' : 'Tất cả ngành hàng'}</span>
+                <span className="tabular-nums opacity-75">{products.length}</span>
+              </button>
+              {visibleCategories.map((cat) => (
+                <button
+                  key={cat.slug}
+                  type="button"
+                  onClick={() => setCategory(cat.slug)}
+                  className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs transition-colors text-left gap-2 ${
+                    category === cat.slug
+                      ? 'bg-[#146EBE] text-white font-bold'
+                      : 'hover:bg-paper-100 dark:hover:bg-ink-800'
+                  }`}
+                >
+                  <span className="truncate">{isEn ? cat.nameEn : cat.nameVi}</span>
+                  <span className="tabular-nums opacity-75 shrink-0">{categoryCounts.get(cat.slug) || 0}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Maturity Filter */}
+          <div className="space-y-2 pt-2 border-t border-paper-200 dark:border-ink-800">
+            <div className="text-xs font-bold uppercase tracking-wider text-ink-500">
+              {isEn ? 'Commercial Readiness' : 'Mức độ Phổ cập'}
+            </div>
+            <div className="space-y-1">
+              <button
+                type="button"
+                onClick={() => setMaturityFilter('all')}
+                className={`w-full text-left px-3 py-1.5 rounded-lg text-xs ${
+                  maturityFilter === 'all' ? 'bg-[#146EBE]/10 text-[#146EBE] font-bold' : 'hover:bg-paper-100 dark:hover:bg-ink-800'
+                }`}
+              >
+                {isEn ? 'All Levels' : 'Tất cả mức độ'}
+              </button>
+              {(['mass', 'enterprise', 'frontier'] as TechMaturity[]).map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  onClick={() => setMaturityFilter(m)}
+                  className={`w-full text-left px-3 py-1.5 rounded-lg text-xs ${
+                    maturityFilter === m ? 'bg-[#146EBE]/10 text-[#146EBE] font-bold' : 'hover:bg-paper-100 dark:hover:bg-ink-800'
+                  }`}
+                >
+                  {TECH_MATURITY_LABELS[isEn ? 'en' : 'vi'][m]}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Cost Model Filter */}
+          <div className="space-y-2 pt-2 border-t border-paper-200 dark:border-ink-800">
+            <div className="text-xs font-bold uppercase tracking-wider text-ink-500">
+              {isEn ? 'Commercial Model' : 'Mô hình Chi phí'}
+            </div>
+            <div className="space-y-1">
+              <button
+                type="button"
+                onClick={() => setCostFilter('all')}
+                className={`w-full text-left px-3 py-1.5 rounded-lg text-xs ${
+                  costFilter === 'all' ? 'bg-[#146EBE]/10 text-[#146EBE] font-bold' : 'hover:bg-paper-100 dark:hover:bg-ink-800'
+                }`}
+              >
+                {isEn ? 'All Models' : 'Tất cả mô hình'}
+              </button>
+              {(['consumer_hardware', 'open_source', 'cloud_payg', 'enterprise_saas'] as TechCostModel[]).map((c) => (
+                <button
+                  key={c}
+                  type="button"
+                  onClick={() => setCostFilter(c)}
+                  className={`w-full text-left px-3 py-1.5 rounded-lg text-xs ${
+                    costFilter === c ? 'bg-[#146EBE]/10 text-[#146EBE] font-bold' : 'hover:bg-paper-100 dark:hover:bg-ink-800'
+                  }`}
+                >
+                  {TECH_COST_LABELS[isEn ? 'en' : 'vi'][c]}
+                </button>
+              ))}
+            </div>
+          </div>
+        </aside>
+
+        {/* Right Product Shelf (9 cols) */}
+        <div className="lg:col-span-9 space-y-4">
+          {/* Category Concept Intro Banner (when filtering a specific category) */}
+          {activeCategoryMeta && (
+            <div className="rounded-xl border border-[#146EBE]/30 bg-sky-50/70 dark:bg-sky-950/25 p-4 flex items-start gap-3">
+              <div
+                className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 text-white"
+                style={{ backgroundColor: activeCategoryMeta.accentColor }}
+              >
+                {renderCategoryIcon(activeCategoryMeta.iconKey, 'w-5 h-5')}
+              </div>
+              <div className="space-y-1">
+                <h2 className="text-sm font-bold text-ink-950 dark:text-paper-50">
+                  {isEn ? activeCategoryMeta.nameEn : activeCategoryMeta.nameVi}
+                </h2>
+                <p className="text-xs text-ink-700 dark:text-ink-300 leading-relaxed">
+                  {isEn ? activeCategoryMeta.conceptSummaryEn : activeCategoryMeta.conceptSummaryVi}
+                </p>
+              </div>
+            </div>
+          )}
+
+          {/* Sort & View Mode Toolbar */}
+          <div className="rounded-xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div className="font-semibold text-ink-700 dark:text-ink-300 tabular-nums">
+              {isEn ? (
+                <>
+                  Showing <strong>{filtered.length}</strong> technologies
+                </>
+              ) : (
+                <>
+                  Hiển thị <strong>{filtered.length}</strong> sản phẩm &amp; giải pháp
+                </>
+              )}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="text-ink-500 mr-1">{isEn ? 'Sort:' : 'Sắp xếp:'}</span>
+                {[
+                  { id: 'featured', label: isEn ? 'Featured' : 'Nổi bật' },
+                  { id: 'score_desc', label: isEn ? 'Top Rated' : 'Điểm cao nhất' },
+                  { id: 'newest', label: isEn ? 'Newest' : 'Mới nhất' },
+                  { id: 'title_az', label: isEn ? 'Name A–Z' : 'Tên A–Z' },
+                ].map((s) => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    onClick={() => setSortBy(s.id as SortMode)}
+                    className={`px-2.5 py-1.5 rounded-lg font-semibold transition-colors ${
+                      sortBy === s.id
+                        ? 'bg-[#146EBE] text-white'
+                        : 'bg-paper-100 dark:bg-ink-800 text-ink-700 dark:text-ink-300 hover:bg-paper-200'
+                    }`}
+                  >
+                    {s.label}
+                  </button>
+                ))}
+              </div>
+
+              <div className="flex items-center border border-paper-300 dark:border-ink-700 rounded-lg overflow-hidden">
+                <button
+                  type="button"
+                  onClick={() => setViewMode('grid')}
+                  aria-label="Grid view"
+                  className={`p-1.5 ${viewMode === 'grid' ? 'bg-[#146EBE] text-white' : 'text-ink-500'}`}
+                >
+                  <LayoutGrid className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setViewMode('list')}
+                  aria-label="List view"
+                  className={`p-1.5 ${viewMode === 'list' ? 'bg-[#146EBE] text-white' : 'text-ink-500'}`}
+                >
+                  <List className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Product Shelf Grid / List */}
+          {filtered.length === 0 ? (
+            <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-12 text-center space-y-2">
+              <Search className="w-10 h-10 mx-auto text-ink-400" />
+              <div className="text-sm font-bold text-ink-800 dark:text-paper-100">
+                {isEn ? 'No matching technology found' : 'Không tìm thấy công nghệ phù hợp'}
+              </div>
+              <p className="text-xs text-ink-500">
+                {isEn ? 'Try clearing filters or using another keyword.' : 'Hãy thử bỏ bộ lọc hoặc tìm bằng từ khóa khác.'}
+              </p>
+            </div>
+          ) : viewMode === 'grid' ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+              {filtered.map((item) => {
+                const isComparing = compareSlugs.includes(item.slug);
+                const isSaved = savedSlugs.includes(item.slug);
+                const avgScore = getAverageScore(item);
+                const highlights = isEn ? item.highlightsEn : item.highlightsVi;
+
+                return (
+                  <div
+                    key={item.slug}
+                    className="group rounded-xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 overflow-hidden hover:shadow-lg hover:border-[#146EBE] transition-all flex flex-col justify-between"
+                  >
+                    <div>
+                      <Link to={`/san-cong-nghe/${item.slug}/`} className="block">
+                        <TechVisualCover item={item} isEn={isEn} />
+                      </Link>
+
+                      <div className="p-4 space-y-2.5">
+                        <div className="flex items-center justify-between gap-2 text-[11px]">
+                          <span className="font-bold uppercase tracking-wide text-[#0F766E] dark:text-emerald-400 truncate">
+                            {item.vendor} • {isEn ? item.originCountryEn : item.originCountryVi}
+                          </span>
+                          <span className="inline-flex items-center gap-0.5 font-bold text-amber-500 shrink-0 tabular-nums">
+                            <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                            {avgScore}
+                          </span>
+                        </div>
+
+                        <Link to={`/san-cong-nghe/${item.slug}/`} className="block">
+                          <h2 className="text-sm font-bold text-ink-950 dark:text-paper-50 group-hover:text-[#146EBE] line-clamp-2 min-h-[2.5rem]">
+                            {isEn ? item.titleEn : item.titleVi}
+                          </h2>
+                        </Link>
+
+                        <p className="text-xs text-ink-600 dark:text-ink-400 line-clamp-2 min-h-[2rem]">
+                          {isEn ? item.shortDescEn : item.shortDescVi}
+                        </p>
+
+                        {/* 3 Key Highlights */}
+                        <div className="flex flex-wrap gap-1">
+                          {highlights.slice(0, 3).map((hl) => (
+                            <span
+                              key={hl}
+                              className="px-2 py-0.5 rounded bg-paper-100 dark:bg-ink-800 text-[10px] font-semibold text-ink-700 dark:text-ink-300 border border-paper-200 dark:border-ink-700"
+                            >
+                              {hl}
+                            </span>
+                          ))}
+                        </div>
+
+                        {/* Price / Commercial Positioning */}
+                        <div className="pt-1 text-xs font-bold text-[#146EBE] dark:text-sky-400 line-clamp-1">
+                          {isEn ? item.priceNoteEn : item.priceNoteVi}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Footer Action Bar (Compare + Save + Xem thêm Reference Link) */}
+                    <div className="px-4 py-3 border-t border-paper-200 dark:border-ink-800 bg-paper-100/50 dark:bg-ink-950/40 flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => toggleCompare(item.slug)}
+                          title={isEn ? 'Compare up to 3' : 'So sánh tối đa 3'}
+                          className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold inline-flex items-center gap-1 border transition-colors ${
+                            isComparing
+                              ? 'border-[#146EBE] bg-[#146EBE]/10 text-[#146EBE]'
+                              : 'border-paper-300 dark:border-ink-700 text-ink-600 dark:text-ink-300 hover:border-[#146EBE]'
+                          }`}
+                        >
+                          <GitCompareArrows className="w-3 h-3" />
+                          {isComparing ? (isEn ? 'Added' : 'Đã chọn') : isEn ? 'Compare' : 'So sánh'}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => toggleSaved(item.slug)}
+                          aria-label={isEn ? 'Save' : 'Lưu quan tâm'}
+                          className={`p-1.5 rounded-lg border transition-colors ${
+                            isSaved
+                              ? 'border-amber-500 bg-amber-500/10 text-amber-600'
+                              : 'border-paper-300 dark:border-ink-700 text-ink-500 hover:border-[#146EBE]'
+                          }`}
+                        >
+                          <Bookmark className={`w-3.5 h-3.5 ${isSaved ? 'fill-amber-500' : ''}`} />
+                        </button>
+                      </div>
+
+                      <div className="flex items-center gap-1.5">
+                        <Link
+                          to={`/san-cong-nghe/${item.slug}/`}
+                          className="px-2.5 py-1.5 rounded-lg border border-[#146EBE]/40 text-[#146EBE] dark:text-sky-300 text-[11px] font-bold hover:bg-[#146EBE]/5"
+                        >
+                          {isEn ? 'Details' : 'Chi tiết'}
+                        </Link>
+                        <a
+                          href={item.referenceUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="px-3 py-1.5 rounded-lg bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-[11px] font-bold inline-flex items-center gap-1 shadow-xs transition-colors"
+                        >
+                          <span>{isEn ? 'Explore' : 'Xem thêm'}</span>
+                          <ExternalLink className="w-3 h-3" />
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            /* List View */
+            <div className="space-y-3">
+              {filtered.map((item) => (
+                <div
+                  key={item.slug}
+                  className="rounded-xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-[#146EBE] transition-colors"
+                >
+                  <div className="space-y-1.5 min-w-0">
+                    <div className="flex flex-wrap items-center gap-2 text-[11px]">
+                      <span
+                        className={`px-2 py-0.5 rounded font-bold text-white ${
+                          item.division === 'hardware' ? 'bg-[#146EBE]' : 'bg-[#0F766E]'
+                        }`}
+                      >
+                        {item.division === 'hardware'
+                          ? isEn
+                            ? 'Hardware'
+                            : 'Phần cứng'
+                          : isEn
+                            ? 'Solution'
+                            : 'Giải pháp'}
+                      </span>
+                      <span className="font-bold text-ink-500">{item.vendor}</span>
+                      <span className="text-amber-500 font-bold inline-flex items-center gap-0.5">
+                        <Star className="w-3 h-3 fill-amber-400 text-amber-400" /> {getAverageScore(item)}
+                      </span>
+                    </div>
+                    <Link
+                      to={`/san-cong-nghe/${item.slug}/`}
+                      className="block text-sm sm:text-base font-bold text-ink-950 dark:text-paper-50 hover:text-[#146EBE]"
+                    >
+                      {isEn ? item.titleEn : item.titleVi}
+                    </Link>
+                    <p className="text-xs text-ink-600 dark:text-ink-400 line-clamp-1">
+                      {isEn ? item.shortDescEn : item.shortDescVi}
+                    </p>
+                    <div className="text-xs font-bold text-[#146EBE] dark:text-sky-400">
+                      {isEn ? item.priceNoteEn : item.priceNoteVi}
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-2 shrink-0">
+                    <Link
+                      to={`/san-cong-nghe/${item.slug}/`}
+                      className="px-3.5 py-2 rounded-xl border border-paper-300 dark:border-ink-700 text-xs font-bold hover:border-[#146EBE]"
+                    >
+                      {isEn ? 'Details' : 'Chi tiết'}
+                    </Link>
+                    <a
+                      href={item.referenceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-4 py-2 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-bold inline-flex items-center gap-1.5"
+                    >
+                      <span>{isEn ? 'Explore Reference' : 'Xem thêm'}</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Compare Drawer (Up to 3 items) */}
+      {compareOpen && (
+        <div className="fixed inset-0 z-50 flex justify-end bg-black/45 backdrop-blur-xs">
+          <div className="w-full max-w-3xl bg-paper-50 dark:bg-ink-900 h-full shadow-2xl border-l border-paper-300 dark:border-ink-800 flex flex-col">
+            <div className="p-5 border-b border-paper-200 dark:border-ink-800 flex items-center justify-between">
+              <div className="font-serif text-lg font-bold flex items-center gap-2">
+                <GitCompareArrows className="w-5 h-5 text-[#146EBE]" />
+                {isEn ? `Technology Comparison (${compareItems.length}/3)` : `So sánh Công nghệ (${compareItems.length}/3)`}
+              </div>
+              <button
+                type="button"
+                onClick={() => setCompareOpen(false)}
+                className="p-1.5 rounded-lg hover:bg-paper-200 dark:hover:bg-ink-800"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="flex-1 overflow-y-auto p-5">
+              {compareItems.length === 0 ? (
+                <div className="text-center py-16 text-xs text-ink-500 space-y-2">
+                  <GitCompareArrows className="w-10 h-10 mx-auto text-ink-400" />
+                  <p>
+                    {isEn
+                      ? 'Click "+ Compare" on any hardware or solution card to compare up to 3 technologies side by side.'
+                      : 'Hãy bấm "So sánh" trên thẻ sản phẩm hoặc giải pháp để đối chiếu tối đa 3 công nghệ cạnh nhau.'}
+                  </p>
+                </div>
+              ) : (
+                <div className="overflow-x-auto">
+                  <table className="w-full text-xs border-collapse">
+                    <thead>
+                      <tr className="border-b border-paper-300 dark:border-ink-800">
+                        <th className="text-left p-3 w-36 text-ink-500 font-bold uppercase">
+                          {isEn ? 'Criteria' : 'Tiêu chí'}
+                        </th>
+                        {compareItems.map((item) => (
+                          <th key={item.slug} className="text-left p-3 align-top min-w-[180px]">
+                            <div className="flex items-start justify-between gap-2">
+                              <Link
+                                to={`/san-cong-nghe/${item.slug}/`}
+                                className="font-bold text-sm text-ink-950 dark:text-paper-50 hover:text-[#146EBE]"
+                              >
+                                {isEn ? item.titleEn : item.titleVi}
+                              </Link>
+                              <button
+                                type="button"
+                                onClick={() => toggleCompare(item.slug)}
+                                className="text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950 p-1 rounded"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-paper-200 dark:divide-ink-800">
+                      <tr>
+                        <td className="p-3 font-semibold text-ink-500">{isEn ? 'Vendor' : 'Hãng / Tổ chức'}</td>
+                        {compareItems.map((item) => (
+                          <td key={item.slug} className="p-3 font-bold">
+                            {item.vendor}
+                          </td>
+                        ))}
+                      </tr>
+                      <tr>
+                        <td className="p-3 font-semibold text-ink-500">{isEn ? 'Readiness' : 'Mức độ phổ cập'}</td>
+                        {compareItems.map((item) => (
+                          <td key={item.slug} className="p-3">
+                            {TECH_MATURITY_LABELS[isEn ? 'en' : 'vi'][item.maturity]}
+                          </td>
+                        ))}
+                      </tr>
+                      <tr>
+                        <td className="p-3 font-semibold text-ink-500">{isEn ? 'VNE Score' : 'Điểm VNE'}</td>
+                        {compareItems.map((item) => (
+                          <td key={item.slug} className="p-3 font-bold text-amber-600 tabular-nums">
+                            {getAverageScore(item)} / 10
+                          </td>
+                        ))}
+                      </tr>
+                      <tr>
+                        <td className="p-3 font-semibold text-ink-500">{isEn ? 'Price / Model' : 'Giá / Mô hình'}</td>
+                        {compareItems.map((item) => (
+                          <td key={item.slug} className="p-3 font-semibold text-[#146EBE]">
+                            {isEn ? item.priceNoteEn : item.priceNoteVi}
+                          </td>
+                        ))}
+                      </tr>
+                      <tr>
+                        <td className="p-3 font-semibold text-ink-500">{isEn ? 'Key Specs' : 'Thông số nổi bật'}</td>
+                        {compareItems.map((item) => (
+                          <td key={item.slug} className="p-3">
+                            <ul className="space-y-1">
+                              {item.specs.slice(0, 3).map((sp) => (
+                                <li key={sp.labelEn}>
+                                  <span className="text-ink-500">{isEn ? sp.labelEn : sp.labelVi}: </span>
+                                  <span className="font-medium">{isEn ? sp.valueEn : sp.valueVi}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </td>
+                        ))}
+                      </tr>
+                      <tr>
+                        <td className="p-3 font-semibold text-ink-500">{isEn ? 'Reference' : 'Nguồn tham khảo'}</td>
+                        {compareItems.map((item) => (
+                          <td key={item.slug} className="p-3">
+                            <a
+                              href={item.referenceUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#146EBE] text-white font-bold"
+                            >
+                              {isEn ? 'Explore' : 'Xem thêm'} <ExternalLink className="w-3 h-3" />
+                            </a>
+                          </td>
+                        ))}
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Saved / Watchlist Drawer */}
+      {savedOpen && (
+        <div className="fixed inset-0 z-50 flex justify-end bg-black/45 backdrop-blur-xs">
+          <div className="w-full max-w-md bg-paper-50 dark:bg-ink-900 h-full shadow-2xl border-l border-paper-300 dark:border-ink-800 flex flex-col">
+            <div className="p-5 border-b border-paper-200 dark:border-ink-800 flex items-center justify-between">
+              <div className="font-serif text-lg font-bold flex items-center gap-2">
+                <Bookmark className="w-5 h-5 text-amber-500" />
+                {isEn ? `Saved Technologies (${savedItems.length})` : `Danh sách Quan tâm (${savedItems.length})`}
+              </div>
+              <button
+                type="button"
+                onClick={() => setSavedOpen(false)}
+                className="p-1.5 rounded-lg hover:bg-paper-200 dark:hover:bg-ink-800"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="flex-1 overflow-y-auto p-5 space-y-3">
+              {savedItems.length === 0 ? (
+                <div className="text-center py-12 text-xs text-ink-500 space-y-2">
+                  <Bookmark className="w-10 h-10 mx-auto text-ink-400" />
+                  <p>
+                    {isEn
+                      ? 'Your saved list is empty. Bookmark any hardware or solution to revisit later.'
+                      : 'Danh sách quan tâm đang trống. Hãy lưu lại các công nghệ bạn muốn nghiên cứu sau.'}
+                  </p>
+                </div>
+              ) : (
+                savedItems.map((item) => (
+                  <div
+                    key={item.slug}
+                    className="p-3.5 rounded-xl border border-paper-300 dark:border-ink-800 bg-paper-100 dark:bg-ink-950 flex items-center justify-between gap-3"
+                  >
+                    <div className="min-w-0 space-y-1">
+                      <Link
+                        to={`/san-cong-nghe/${item.slug}/`}
+                        onClick={() => setSavedOpen(false)}
+                        className="text-xs font-bold block line-clamp-1 hover:text-[#146EBE]"
+                      >
+                        {isEn ? item.titleEn : item.titleVi}
+                      </Link>
+                      <a
+                        href={item.referenceUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[11px] font-semibold text-[#146EBE] inline-flex items-center gap-1"
+                      >
+                        {item.referenceDomain} <ExternalLink className="w-3 h-3" />
+                      </a>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => toggleSaved(item.slug)}
+                      className="p-1.5 text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950 rounded-lg shrink-0"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </div>
+                ))
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};

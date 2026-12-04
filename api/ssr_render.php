@@ -245,6 +245,49 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             }
         }
     }
+    // 4b2. Sàn Công nghệ (/san-cong-nghe/ và /san-cong-nghe/<slug>/)
+    elseif (count($segments) >= 1 && $segments[0] === 'san-cong-nghe') {
+        $techSlug = count($segments) >= 2 ? vneSanitizeSlug($segments[1]) : '';
+        if ($techSlug !== '') {
+            $techItem = null;
+            if ($pdo) {
+                try {
+                    $stmt = $pdo->prepare("SELECT * FROM tech_products WHERE slug = :s AND status = 'published' LIMIT 1");
+                    $stmt->execute([':s' => $techSlug]);
+                    $techItem = $stmt->fetch() ?: null;
+                } catch (\Throwable $e) {}
+            }
+            if ($techItem) {
+                $title = $techItem['title_vi'] . ' | Sàn Công nghệ VNEconomics';
+                $desc = $techItem['short_desc_vi'] ?: $desc;
+                $h = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
+                $bodyHtml = '<article><h1>' . $h((string)$techItem['title_vi']) . '</h1>'
+                    . '<p><strong>Hãng / Tổ chức:</strong> ' . $h((string)$techItem['vendor']) . '</p>'
+                    . '<p>' . $h($desc) . '</p>'
+                    . '<p><a href="' . $h((string)$techItem['reference_url']) . '" rel="noopener noreferrer">Xem thêm tại nguồn tham khảo chính thức</a></p></article>';
+                $schemas[] = [
+                    '@context'    => 'https://schema.org',
+                    '@type'       => 'TechArticle',
+                    'headline'    => $techItem['title_vi'],
+                    'description' => $desc,
+                    'url'         => $canonical,
+                ];
+            } else {
+                $title = ucwords(str_replace('-', ' ', $techSlug)) . ' | Sàn Công nghệ VNEconomics';
+                $desc = 'Thông số kỹ thuật, ứng dụng kinh tế số và link tham khảo chính thức tại Sàn Công nghệ VNEconomics.';
+            }
+        } else {
+            $title = 'Sàn Công nghệ — Phần cứng Thương mại & Giải pháp Công nghệ | VNEconomics';
+            $desc = 'Khám phá các thiết bị phần cứng đã thương mại hóa (Flycam, Robot, Ví cứng, Máy in 3D) và công nghệ giải pháp (DLT, Lượng tử, Đám mây, Zero Trust) kèm nguồn tham khảo chính thức.';
+            $schemas[] = [
+                '@context'    => 'https://schema.org',
+                '@type'       => 'CollectionPage',
+                'name'        => $title,
+                'description' => $desc,
+                'url'         => $baseUrl . '/san-cong-nghe/',
+            ];
+        }
+    }
     // 4c. Hồ sơ Công khai cá nhân (/u/<handle>)
     elseif (count($segments) >= 2 && $segments[0] === 'u') {
         $handle = strtolower(preg_replace('/[^a-z0-9_-]/i', '', $segments[1]));
