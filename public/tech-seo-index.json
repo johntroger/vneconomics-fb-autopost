@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-04T05:42:43.778Z",
-  "count": 114,
+  "generatedAt": "2026-12-04T05:50:09.828Z",
+  "count": 140,
   "marketplace_faqs": [
     {
       "q": "Sàn Công nghệ VNEconomics có bán hàng trực tiếp hay thu phí trung gian không?",
@@ -4101,6 +4101,890 @@
         {
           "label": "Phạm vi",
           "value": "40+ quốc gia (Bắc Mỹ, EU, UK, Úc, Singapore)"
+        }
+      ]
+    },
+    {
+      "slug": "nvidia-omniverse-digital-twin",
+      "division": "solution",
+      "categorySlug": "digital-twin-rpa-erp",
+      "titleVi": "NVIDIA Omniverse (Nền tảng Bản sao số 3D & Mô phỏng Nhà máy Vật lý AI)",
+      "titleEn": "NVIDIA Omniverse (OpenUSD 3D Digital Twin & Physical AI)",
+      "vendor": "NVIDIA",
+      "releaseYear": "2021–2026",
+      "priceNoteVi": "Omniverse Enterprise từ $4,500/GPU/năm (Tham khảo T12/2026)",
+      "shortDescVi": "Nền tảng đồ họa và mô phỏng vật lý thời gian thực trên chuẩn mở OpenUSD, giúp doanh nghiệp dựng bản sao số nhà máy và huấn luyện robot trước khi thi công.",
+      "tldrVi": "NVIDIA Omniverse cho phép các kỹ sư CAD, nhà máy và đội robot cùng làm việc trên một mô hình 3D chuẩn vật lý duy nhất để phát hiện lỗi thiết kế sớm.",
+      "economicImpactVi": "Giúp tập đoàn sản xuất giảm 30–50% sai sót khi lắp đặt dây chuyền mới và tối ưu lộ trình robot tự hành trong kho.",
+      "prosVi": [
+        "Kết nối trực tiếp dữ liệu từ AutoCAD, Revit, Siemens NX, Blender qua chuẩn OpenUSD",
+        "Mô phỏng ánh sáng, va chạm và vật lý cực kỳ chân thực phục vụ AI tổng hợp"
+      ],
+      "considerationsVi": [
+        "Đòi hỏi phần cứng GPU NVIDIA RTX dòng chuyên nghiệp mạnh",
+        "Chi phí bản quyền Enterprise và nhân lực 3D/OpenUSD chuyên sâu"
+      ],
+      "referenceUrl": "https://www.nvidia.com/en-us/omniverse/",
+      "referenceDomain": "nvidia.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nghệ lõi",
+          "value": "OpenUSD, RTX Ray Tracing, PhysX 5, Isaac Sim"
+        },
+        {
+          "label": "Đối tác ứng dụng",
+          "value": "BMW, Foxconn, Pegatron, Siemens, Amazon Robotics"
+        }
+      ]
+    },
+    {
+      "slug": "siemens-xcelerator",
+      "division": "solution",
+      "categorySlug": "digital-twin-rpa-erp",
+      "titleVi": "Siemens Xcelerator (Hệ sinh thái Bản sao số Công nghiệp & PLM Toàn diện)",
+      "titleEn": "Siemens Xcelerator (Industrial Digital Twin & PLM Platform)",
+      "vendor": "Siemens Digital Industries",
+      "releaseYear": "2022–2026",
+      "priceNoteVi": "Gói Enterprise SaaS theo mô-đun NX / Teamcenter / Mendix (T12/2026)",
+      "shortDescVi": "Nền tảng kinh doanh số mở hợp nhất phần mềm thiết kế cơ khí (NX), quản trị vòng đời sản phẩm (Teamcenter), mô phỏng nhà máy và nền tảng Low-code Mendix.",
+      "tldrVi": "Siemens Xcelerator số hóa toàn bộ vòng đời sản phẩm công nghiệp từ bản vẽ 3D đầu tiên đến dây chuyền sản xuất thực tế và bảo trì tại hiện trường.",
+      "economicImpactVi": "Rút ngắn 25–40% thời gian đưa sản phẩm công nghiệp mới (xe điện, máy móc, bán dẫn) từ phòng thiết kế ra dây chuyền thương mại.",
+      "prosVi": [
+        "Bộ giải pháp khép kín mạnh nhất thế giới cho ngành chế tạo máy và ô tô",
+        "Tích hợp mượt giữa phần mềm thiết kế và bộ điều khiển PLC Siemens dưới xưởng"
+      ],
+      "considerationsVi": [
+        "Thời gian triển khai dài và chi phí bản quyền cao cho doanh nghiệp nhỏ",
+        "Cần đối tác tư vấn triển khai PLM có kinh nghiệm"
+      ],
+      "referenceUrl": "https://www.siemens.com/global/en/company/digital-transformation/xcelerator.html",
+      "referenceDomain": "siemens.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Thành phần chính",
+          "value": "Siemens NX, Simcenter, Teamcenter, Opcenter MES, Mendix"
+        },
+        {
+          "label": "Khả năng mở",
+          "value": "API chuẩn công nghiệp, kết nối trực tiếp với NVIDIA Omniverse"
+        }
+      ]
+    },
+    {
+      "slug": "dassault-3dexperience",
+      "division": "solution",
+      "categorySlug": "digital-twin-rpa-erp",
+      "titleVi": "Dassault Systèmes 3DEXPERIENCE (Nền tảng Bản sao số Ảo CATIA & SolidWorks)",
+      "titleEn": "Dassault Systemes 3DEXPERIENCE (Virtual Twin Platform)",
+      "vendor": "Dassault Systèmes",
+      "releaseYear": "2014–2026",
+      "priceNoteVi": "Thuê bao Đám mây hoặc On-Premises theo vai trò kỹ sư (T12/2026)",
+      "shortDescVi": "Nền tảng cộng tác hợp nhất bộ công cụ thiết kế 3D huyền thoại CATIA, SolidWorks, mô phỏng SIMULIA và quản trị sản xuất DELMIA trên 1 kho dữ liệu.",
+      "tldrVi": "3DEXPERIENCE cho phép hàng nghìn kỹ sư cơ khí, vật liệu và sản xuất cùng cộng tác thời gian thực trên bản sao số 3D của sản phẩm.",
+      "economicImpactVi": "Giảm số lượng mẫu thử vật lý tốn kém (như thử va chạm ô tô, khí động học) nhờ mô phỏng chính xác bằng SIMULIA.",
+      "prosVi": [
+        "SolidWorks và CATIA chiếm thị phần kỹ sư cơ khí đông đảo nhất thế giới",
+        "Quản lý phiên bản bản vẽ tập trung tránh nhầm lẫn file CAD"
+      ],
+      "considerationsVi": [
+        "Chuyển đổi từ bản SolidWorks cài máy lẻ sang 3DEXPERIENCE Cloud cần thay đổi thói quen kỹ sư",
+        "Chi phí nâng cấp gói mô phỏng chuyên sâu cao"
+      ],
+      "referenceUrl": "https://www.3ds.com/3dexperience",
+      "referenceDomain": "3ds.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Thương hiệu lõi",
+          "value": "CATIA, SOLIDWORKS, ENOVIA, SIMULIA, DELMIA"
+        },
+        {
+          "label": "Mô hình",
+          "value": "Public Cloud, Private Cloud hoặc On-Premises"
+        }
+      ]
+    },
+    {
+      "slug": "uipath-business-automation",
+      "division": "solution",
+      "categorySlug": "digital-twin-rpa-erp",
+      "titleVi": "UiPath Business Automation Platform (Nền tảng Robot Phần mềm RPA & AI)",
+      "titleEn": "UiPath Business Automation Platform (Enterprise RPA & Agentic AI)",
+      "vendor": "UiPath",
+      "releaseYear": "2015–2026",
+      "priceNoteVi": "Miễn phí Community Edition & Gói Pro từ $420/tháng (T12/2026)",
+      "shortDescVi": "Nền tảng tự động hóa quy trình bằng robot phần mềm (RPA) hàng đầu thế giới kết hợp Document Understanding AI đọc hóa đơn và Agentic Automation.",
+      "tldrVi": "UiPath triển khai các \"nhân viên số\" tự động nhập liệu giữa phần mềm kế toán cũ, ERP, Excel và cổng thuế mà không cần sửa mã nguồn hệ thống cũ.",
+      "economicImpactVi": "Giúp ngân hàng, bảo hiểm và kế toán doanh nghiệp xử lý hàng triệu chứng từ mỗi năm nhanh gấp 10 lần và giảm sai sót nhập tay về 0%.",
+      "prosVi": [
+        "Tự động hóa được cả phần mềm Windows/SAP cũ kỹ không có API hiện đại",
+        "Có bản Community miễn phí cho sinh viên và nhóm nhỏ học tập"
+      ],
+      "considerationsVi": [
+        "Chi phí bản quyền Unattended Robot cho doanh nghiệp lớn khá cao",
+        "Bot thao tác theo giao diện UI có thể cần chỉnh sửa khi phần mềm đích đổi giao diện"
+      ],
+      "referenceUrl": "https://www.uipath.com/",
+      "referenceDomain": "uipath.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Thành phần",
+          "value": "UiPath Studio, Attended/Unattended Robots, Orchestrator, Document Understanding"
+        },
+        {
+          "label": "Bảo mật",
+          "value": "SOC 2, ISO 27001, HIPAA, lưu trữ mật khẩu CyberArk/Azure Vault"
+        }
+      ]
+    },
+    {
+      "slug": "microsoft-power-automate",
+      "division": "solution",
+      "categorySlug": "digital-twin-rpa-erp",
+      "titleVi": "Microsoft Power Automate (Tự động hóa Quy trình & RPA Tích hợp Windows)",
+      "titleEn": "Microsoft Power Automate (Cloud Flows & Windows Desktop RPA)",
+      "vendor": "Microsoft",
+      "releaseYear": "2016–2026",
+      "priceNoteVi": "Từ $15/người dùng/tháng (hoặc $150/bot/tháng — T12/2026)",
+      "shortDescVi": "Nền tảng tự động hóa tích hợp sẵn trên Windows 11 và Microsoft 365, kết hợp hàng nghìn connector đám mây, RPA máy tính và AI Builder.",
+      "tldrVi": "Power Automate là lựa chọn chi phí hợp lý nhất cho doanh nghiệp đang dùng Office 365 để tự động duyệt chi, tổng hợp Excel và thao tác ứng dụng Windows.",
+      "economicImpactVi": "Giúp nhân viên văn phòng (Citizen Developers) tự tạo quy trình tự động hóa công việc lặp lại với chi phí chỉ $15/tháng.",
+      "prosVi": [
+        "Rẻ hơn đáng kể so với UiPath cho các doanh nghiệp đã có sẵn Microsoft 365",
+        "Tạo luồng tự động bằng ngôn ngữ tự nhiên qua Copilot"
+      ],
+      "considerationsVi": [
+        "Các connector cao cấp (SQL, SAP, HTTP tùy biến) yêu cầu nâng lên gói trả phí Premium",
+        "Quản trị hàng trăm bot quy mô lớn kém chuyên sâu hơn UiPath Orchestrator"
+      ],
+      "referenceUrl": "https://www.microsoft.com/en-us/power-platform/products/power-automate",
+      "referenceDomain": "microsoft.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Khả năng",
+          "value": "Cloud Flows (API), Desktop Flows (RPA), Process Mining, AI Builder"
+        },
+        {
+          "label": "Hệ sinh thái",
+          "value": "Excel, Teams, SharePoint, Outlook, Dynamics 365, SAP"
+        }
+      ]
+    },
+    {
+      "slug": "automation-anywhere-enterprise",
+      "division": "solution",
+      "categorySlug": "digital-twin-rpa-erp",
+      "titleVi": "Automation Anywhere (Nền tảng RPA Đám mây & AI Tự động hóa Quy trình)",
+      "titleEn": "Automation Anywhere (Cloud-Native Intelligent Automation)",
+      "vendor": "Automation Anywhere",
+      "releaseYear": "2003–2026",
+      "priceNoteVi": "Gói Doanh nghiệp Enterprise SaaS (Tham khảo T12/2026)",
+      "shortDescVi": "Nền tảng tự động hóa thông minh thuần đám mây (Automation 360) tích hợp AI tạo sinh, xử lý tài liệu thông minh và điều phối bot trên trình duyệt.",
+      "tldrVi": "Automation Anywhere chạy hoàn toàn trên nền tảng web đám mây, giúp tập đoàn triển khai hàng nghìn bot tự động hóa vận hành đa chi nhánh nhanh chóng.",
+      "economicImpactVi": "Tối ưu chi phí trung tâm dịch vụ dùng chung (Shared Services) trong tài chính, viễn thông và chăm sóc sức khỏe.",
+      "prosVi": [
+        "Không cần cài đặt máy chủ quản trị phức tạp nhờ kiến trúc web cloud thuần túy",
+        "Hỗ trợ tốt tự động hóa trích xuất dữ liệu chứng từ đa định dạng"
+      ],
+      "considerationsVi": [
+        "Chi phí triển khai doanh nghiệp cao",
+        "Cộng đồng lập trình viên tự do nhỏ hơn UiPath"
+      ],
+      "referenceUrl": "https://www.automationanywhere.com/",
+      "referenceDomain": "automationanywhere.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Kiến trúc",
+          "value": "Automation 360 Cloud-native trên AWS/Google Cloud"
+        },
+        {
+          "label": "Bảo mật",
+          "value": "ISO 27001, SOC 2, Veracode Verified, mã hóa AES-256"
+        }
+      ]
+    },
+    {
+      "slug": "sap-s4hana-cloud",
+      "division": "solution",
+      "categorySlug": "digital-twin-rpa-erp",
+      "titleVi": "SAP S/4HANA Cloud (Hệ thống ERP Lõi Tập đoàn & AI Joule)",
+      "titleEn": "SAP S/4HANA Cloud (Enterprise ERP Suite with Joule AI)",
+      "vendor": "SAP",
+      "releaseYear": "2015–2026",
+      "priceNoteVi": "Gói GROW / RISE with SAP theo quy mô người dùng (T12/2026)",
+      "shortDescVi": "Hệ thống hoạch định nguồn lực doanh nghiệp (ERP) hàng đầu của các tập đoàn toàn cầu trên cơ sở dữ liệu bộ nhớ trong HANA và trợ lý AI Joule.",
+      "tldrVi": "SAP S/4HANA Cloud là chuẩn mực quản trị tài chính, kế toán IFRS, sản xuất và chuỗi cung ứng của phần lớn tập đoàn trong danh sách Fortune 500.",
+      "economicImpactVi": "Hợp nhất dữ liệu tài chính và tồn kho thời gian thực của hàng trăm công ty con đa quốc gia phục vụ kiểm toán và lên sàn chứng khoán.",
+      "prosVi": [
+        "Độ sâu nghiệp vụ tài chính, thuế và sản xuất công nghiệp vượt trội mọi đối thủ",
+        "Chuẩn hóa quy trình quản trị quốc tế (Best Practices) sẵn có"
+      ],
+      "considerationsVi": [
+        "Chi phí bản quyền và tư vấn triển khai rất cao (thường tính bằng nhiều tỷ đồng)",
+        "Thời gian triển khai kéo dài 6–18 tháng đòi hỏi thay đổi kỷ luật vận hành"
+      ],
+      "referenceUrl": "https://www.sap.com/products/erp/s4hana.html",
+      "referenceDomain": "sap.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Phân hệ chính",
+          "value": "Tài chính (FI/CO), Chuỗi cung ứng (SCM), Sản xuất (PP), Mua hàng (MM)"
+        },
+        {
+          "label": "Triển khai",
+          "value": "Public Edition (GROW) & Private Edition (RISE)"
+        }
+      ]
+    },
+    {
+      "slug": "oracle-netsuite-erp",
+      "division": "solution",
+      "categorySlug": "digital-twin-rpa-erp",
+      "titleVi": "Oracle NetSuite (Hệ thống Cloud ERP Số 1 cho Doanh nghiệp Tăng trưởng)",
+      "titleEn": "Oracle NetSuite (Cloud ERP for Scaling & Multi-Entity Businesses)",
+      "vendor": "Oracle",
+      "releaseYear": "1998–2026",
+      "priceNoteVi": "Phí nền tảng từ ~$999/tháng + ~$99/user/tháng (Tham khảo T12/2026)",
+      "shortDescVi": "Nền tảng ERP thuần đám mây đầu tiên thế giới hợp nhất Tài chính Kế toán, CRM, Thương mại điện tử và quản lý đa công ty con (OneWorld).",
+      "tldrVi": "Oracle NetSuite là bước nâng cấp tiêu chuẩn cho các startup và doanh nghiệp SME tăng trưởng nhanh khi phần mềm kế toán nhỏ không còn đáp ứng nổi.",
+      "economicImpactVi": "Giúp doanh nghiệp mở rộng chi nhánh ra nhiều quốc gia hợp nhất báo cáo tài chính tự động mà không cần nâng cấp máy chủ.",
+      "prosVi": [
+        "Triển khai nhanh hơn SAP (thường 3–6 tháng) với tính năng đa tiền tệ OneWorld rất mạnh",
+        "Tự động nâng cấp phiên bản đám mây 2 lần/năm không mất tùy biến"
+      ],
+      "considerationsVi": [
+        "Chi phí gia hạn hợp đồng năm sau thường tăng nếu thêm nhiều user và module",
+        "Khả năng tùy biến quy trình sản xuất nặng không sâu bằng SAP S/4HANA"
+      ],
+      "referenceUrl": "https://www.netsuite.com/",
+      "referenceDomain": "netsuite.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Phân hệ",
+          "value": "Financials, OneWorld (đa tiền tệ/thuế), WMS, CRM, SuiteCommerce"
+        },
+        {
+          "label": "Tùy biến",
+          "value": "SuiteScript (JavaScript), SuiteTalk REST/SOAP APIs"
+        }
+      ]
+    },
+    {
+      "slug": "odoo-enterprise-erp",
+      "division": "solution",
+      "categorySlug": "digital-twin-rpa-erp",
+      "titleVi": "Odoo Enterprise & Community (Hệ thống ERP Mở Mô-đun Linh hoạt)",
+      "titleEn": "Odoo (Modular Open-Source & Enterprise Business Suite)",
+      "vendor": "Odoo S.A.",
+      "releaseYear": "2005–2026",
+      "priceNoteVi": "Community Miễn phí & Enterprise từ ~$24.90/user/tháng (T12/2026)",
+      "shortDescVi": "Bộ ứng dụng quản trị doanh nghiệp \"tất cả trong một\" gồm hơn 40 module chính thức (CRM, Bán hàng, Kho, Sản xuất MRP, Kế toán, Website) viết bằng Python.",
+      "tldrVi": "Odoo phá vỡ thế độc quyền ERP đắt đỏ nhờ mô hình lõi mở, chi phí mỗi người dùng rất hợp lý và kho ứng dụng cộng đồng khổng lồ.",
+      "economicImpactVi": "Là giải pháp ERP quốc tế có tỷ lệ hiệu quả/chi phí tốt nhất cho doanh nghiệp SME sản xuất, phân phối và bán lẻ tại Việt Nam.",
+      "prosVi": [
+        "Một mức giá duy nhất mở khóa toàn bộ hơn 40 ứng dụng thay vì mua lẻ từng module đắt đỏ",
+        "Có nhiều đối tác bản địa hóa hóa đơn điện tử và kế toán Thông tư 200/133 tại Việt Nam"
+      ],
+      "considerationsVi": [
+        "Chức năng kế toán bản gốc cần cài thêm gói bản địa hóa chuẩn mực kế toán từng quốc gia",
+        "Tùy biến code quá sâu có thể gây khó khăn khi nâng cấp phiên bản lớn hàng năm"
+      ],
+      "referenceUrl": "https://www.odoo.com/",
+      "referenceDomain": "odoo.com",
+      "docsUrl": "https://www.odoo.com/documentation",
+      "specs": [
+        {
+          "label": "Công nghệ",
+          "value": "Python + PostgreSQL (hỗ trợ tự host hoặc Odoo.sh Cloud)"
+        },
+        {
+          "label": "Phân hệ",
+          "value": "CRM, POS, Kho vận, Sản xuất MRP, Kế toán, Nhân sự, Dự án"
+        }
+      ]
+    },
+    {
+      "slug": "misa-amis-enterprise",
+      "division": "solution",
+      "categorySlug": "digital-twin-rpa-erp",
+      "titleVi": "MISA AMIS (Nền tảng Quản trị Doanh nghiệp Hợp nhất Make-in-Vietnam)",
+      "titleEn": "MISA AMIS (Unified Vietnamese Cloud ERP & Financial Platform)",
+      "vendor": "MISA",
+      "releaseYear": "2016–2026",
+      "priceNoteVi": "Gói SaaS theo phân hệ (Kế toán, HRM, CRM, Văn phòng số — T12/2026)",
+      "shortDescVi": "Nền tảng chuyển đổi số doanh nghiệp phổ biến hàng đầu Việt Nam tích hợp Tài chính – Kế toán chuẩn Thông tư, Hóa đơn điện tử, Thuế, BHXH, HRM và Trợ lý AI AVA.",
+      "tldrVi": "MISA AMIS giải quyết triệt để bài toán tuân thủ chuẩn mực kế toán, hóa đơn điện tử và khai thuế Việt Nam cho hơn 250.000 doanh nghiệp.",
+      "economicImpactVi": "Giúp doanh nghiệp SME Việt Nam số hóa vận hành nhanh với chi phí phù hợp nội địa và loại bỏ rủi ro sai sót kê khai thuế/BHXH.",
+      "prosVi": [
+        "Đáp ứng 100% quy định kế toán, hóa đơn điện tử và bảo hiểm xã hội Việt Nam không cần chỉnh sửa",
+        "Kết nối trực tiếp chuyển tiền và đối soát sao kê với nhiều ngân hàng Việt Nam"
+      ],
+      "considerationsVi": [
+        "Chuyên biệt cho thị trường Việt Nam, chưa phù hợp doanh nghiệp vận hành đa quốc gia phức tạp chuẩn IFRS",
+        "Phân hệ sản xuất chuyên sâu chưa mạnh bằng SAP hoặc Odoo MRP"
+      ],
+      "referenceUrl": "https://amis.misa.vn/",
+      "referenceDomain": "amis.misa.vn",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "4 Trụ cột ứng dụng",
+          "value": "Tài chính Kế toán • Marketing & Bán hàng • Quản trị Nhân sự • Văn phòng số"
+        },
+        {
+          "label": "Kết nối đặc thù VN",
+          "value": "Tổng cục Thuế, Ngân hàng nội địa, Bảo hiểm xã hội, Chữ ký số từ xa"
+        }
+      ]
+    },
+    {
+      "slug": "salesforce-agentforce-crm",
+      "division": "solution",
+      "categorySlug": "digital-twin-rpa-erp",
+      "titleVi": "Salesforce & Agentforce (Nền tảng CRM & Tác tử AI Tự hành Doanh nghiệp)",
+      "titleEn": "Salesforce & Agentforce (Enterprise CRM & Autonomous AI Agents)",
+      "vendor": "Salesforce",
+      "releaseYear": "1999–2026",
+      "priceNoteVi": "Từ $25–$330/user/tháng & Agentforce theo hội thoại (T12/2026)",
+      "shortDescVi": "Nền tảng quản trị quan hệ khách hàng (CRM) số 1 thế giới kết hợp Data Cloud và Agentforce tự động xử lý ticket CSKH, tư vấn bán hàng và đặt lịch 24/7.",
+      "tldrVi": "Salesforce Agentforce biến dữ liệu khách hàng 360 độ thành các tác tử AI có thể tự tra đơn hàng, hoàn tiền và chốt lịch hẹn bán hàng.",
+      "economicImpactVi": "Nâng tỷ lệ chuyển đổi bán hàng B2B và giải quyết tự động tới 70% yêu cầu chăm sóc khách hàng lặp lại.",
+      "prosVi": [
+        "Hệ sinh thái AppExchange có hàng nghìn ứng dụng mở rộng cho mọi ngành nghề",
+        "Einstein Trust Layer đảm bảo an toàn dữ liệu khách hàng chuẩn tập đoàn"
+      ],
+      "considerationsVi": [
+        "Chi phí bản quyền và tư vấn triển khai đắt đỏ đối với doanh nghiệp nhỏ",
+        "Cần đội ngũ Admin/Developer Salesforce chuyên trách để bảo trì"
+      ],
+      "referenceUrl": "https://www.salesforce.com/agentforce/",
+      "referenceDomain": "salesforce.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Nền tảng",
+          "value": "Sales Cloud, Service Cloud, Marketing Cloud, Slack, MuleSoft, Tableau"
+        },
+        {
+          "label": "Lớp tin cậy AI",
+          "value": "Einstein Trust Layer (che dữ liệu nhạy cảm PII trước khi gọi LLM)"
+        }
+      ]
+    },
+    {
+      "slug": "servicenow-now-platform",
+      "division": "solution",
+      "categorySlug": "digital-twin-rpa-erp",
+      "titleVi": "ServiceNow Now Platform (Tự động hóa Quy trình IT, Nhân sự & Vận hành)",
+      "titleEn": "ServiceNow Now Platform (Enterprise Workflow & ITSM Automation)",
+      "vendor": "ServiceNow",
+      "releaseYear": "2004–2026",
+      "priceNoteVi": "Hợp đồng Doanh nghiệp theo vai trò Fulfiller (T12/2026)",
+      "shortDescVi": "Nền tảng điều phối quy trình doanh nghiệp kết nối IT Service Management (ITSM), quản trị tài sản số, nhân sự và bảo mật trên một hệ thống duy nhất.",
+      "tldrVi": "ServiceNow đóng vai trò \"xương sống điều phối\" cho bộ phận IT và vận hành của hơn 85% tập đoàn Fortune 500.",
+      "economicImpactVi": "Giảm mạnh thời gian khắc phục sự cố hệ thống (MTTR) và tự động hóa quy trình cấp phát tài sản/tài khoản nhân sự quy mô hàng chục nghìn người.",
+      "prosVi": [
+        "Cơ sở dữ liệu cấu hình CMDB cực mạnh để kiểm soát toàn bộ hạ tầng CNTT tập đoàn",
+        "Tích hợp sẵn AI Now Assist tóm tắt sự cố và gợi ý cách xử lý cho kỹ sư"
+      ],
+      "considerationsVi": [
+        "Quá cồng kềnh và đắt đỏ cho doanh nghiệp dưới 500 nhân sự",
+        "Cần đối tác triển khai chuyên nghiệp để tránh tùy biến sai chuẩn"
+      ],
+      "referenceUrl": "https://www.servicenow.com/platform.html",
+      "referenceDomain": "servicenow.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Phân hệ chính",
+          "value": "ITSM, ITOM, SecOps, HRSD, Customer Service Management"
+        },
+        {
+          "label": "AI tích hợp",
+          "value": "Now Assist (tóm tắt sự cố, tự sinh quy trình & code)"
+        }
+      ]
+    },
+    {
+      "slug": "bentley-itwin-infrastructure",
+      "division": "solution",
+      "categorySlug": "digital-twin-rpa-erp",
+      "titleVi": "Bentley iTwin (Nền tảng Bản sao số Hạ tầng Cầu đường, Thủy điện & Đô thị)",
+      "titleEn": "Bentley iTwin (Open Infrastructure Digital Twin Platform)",
+      "vendor": "Bentley Systems",
+      "releaseYear": "2019–2026",
+      "priceNoteVi": "Gói Dự án Hạ tầng & API iTwin.js Open-Source (T12/2026)",
+      "shortDescVi": "Nền tảng bản sao số chuyên biệt cho kỹ thuật dân dụng, cầu cống, đường sắt, lưới điện và nhà máy nước, kết hợp dữ liệu BIM, GIS và cảm biến IoT.",
+      "tldrVi": "Bentley iTwin giúp chủ đầu tư hạ tầng theo dõi tiến độ thi công, vết nứt kết cấu cầu đường và lưu lượng nước trên mô hình 3D sống động.",
+      "economicImpactVi": "Giảm 20–30% chi phí phát sinh do xung đột thiết kế khi thi công metro, cao tốc, cảng biển và kéo dài tuổi thọ công trình.",
+      "prosVi": [
+        "Xử lý xuất sắc dữ liệu địa không gian (Geospatial) quy mô cả thành phố/tuyến cao tốc",
+        "Thư viện iTwin.js mã nguồn mở cho phép lập trình viên tự xây web app"
+      ],
+      "considerationsVi": [
+        "Chuyên biệt cho ngành xây dựng hạ tầng (AEC) và tiện ích công cộng",
+        "Đòi hỏi dữ liệu đầu vào BIM/GIS được chuẩn hóa tốt"
+      ],
+      "referenceUrl": "https://www.bentley.com/software/itwin-platform/",
+      "referenceDomain": "bentley.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Dữ liệu hỗ trợ",
+          "value": "Revit, MicroStation, AutoCAD, Cesium 3D Tiles, Drone Reality Mesh"
+        },
+        {
+          "label": "Tích hợp cảm biến",
+          "value": "Cảm biến lún nứt, rung động cầu, SCADA lưới điện"
+        }
+      ]
+    },
+    {
+      "slug": "watershed-enterprise-climate",
+      "division": "solution",
+      "categorySlug": "esg-carbon-tech",
+      "titleVi": "Watershed (Nền tảng Đo lường Carbon & Báo cáo ESG Chuẩn Kiểm toán)",
+      "titleEn": "Watershed (Enterprise Climate & Audit-Ready ESG Platform)",
+      "vendor": "Watershed",
+      "releaseYear": "2019–2026",
+      "priceNoteVi": "Gói Doanh nghiệp Enterprise SaaS (Tham khảo T12/2026)",
+      "shortDescVi": "Nền tảng phần mềm khí hậu hàng đầu giúp các tập đoàn đo lường phát thải Scope 1-2-3, lập báo cáo chuẩn CSRD/ISSB và mua điện sạch PPA/tín chỉ carbon chất lượng cao.",
+      "tldrVi": "Watershed được Airbnb, Stripe, Walmart và FedEx sử dụng để biến dữ liệu hóa đơn tài chính thành báo cáo phát thải carbon chuẩn kiểm toán.",
+      "economicImpactVi": "Giúp doanh nghiệp xuất khẩu sang EU và Mỹ đáp ứng hàng rào thuế carbon (CBAM) và quy định công bố phát thải bắt buộc.",
+      "prosVi": [
+        "Cơ sở dữ liệu hệ số phát thải CEDA được giới kiểm toán Big Four tin cậy cao",
+        "Tích hợp sẵn lộ trình giảm phát thải và mua chứng chỉ năng lượng tái tạo (EACs)"
+      ],
+      "considerationsVi": [
+        "Chi phí gói Enterprise cao, phù hợp doanh nghiệp vừa và lớn",
+        "Vẫn cần doanh nghiệp phối hợp thu thập dữ liệu hóa đơn điện/vận tải từ nhà cung cấp"
+      ],
+      "referenceUrl": "https://watershed.com/",
+      "referenceDomain": "watershed.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Chuẩn báo cáo",
+          "value": "GHG Protocol, EU CSRD, ISSB (IFRS S2), SEC, CDP"
+        },
+        {
+          "label": "Cơ sở hệ số phát thải",
+          "value": "CEDA Global Database (hơn 60.000 hệ số phát thải)"
+        }
+      ]
+    },
+    {
+      "slug": "persefoni-carbon-accounting",
+      "division": "solution",
+      "categorySlug": "esg-carbon-tech",
+      "titleVi": "Persefoni (Nền tảng Kế toán Carbon AI cho Định chế Tài chính & Doanh nghiệp)",
+      "titleEn": "Persefoni (AI Carbon Management & PCAF Financed Emissions)",
+      "vendor": "Persefoni",
+      "releaseYear": "2020–2026",
+      "priceNoteVi": "Persefoni Pro (Miễn phí cho SME) & Enterprise SaaS (T12/2026)",
+      "shortDescVi": "Nền tảng kế toán carbon mạnh nhất về chuẩn PCAF (tính phát thải gián tiếp từ danh mục cho vay/đầu tư của ngân hàng và quỹ) kèm trợ lý PersefoniGPT.",
+      "tldrVi": "Persefoni cung cấp bản Pro miễn phí giúp doanh nghiệp nhỏ tính toán dấu chân carbon và bản Enterprise giúp ngân hàng tính phát thải danh mục tín dụng xanh.",
+      "economicImpactVi": "Giúp ngân hàng thương mại triển khai danh mục Tín dụng Xanh (Green Loans) và doanh nghiệp SME đo lường phát thải miễn phí để gia nhập chuỗi cung ứng.",
+      "prosVi": [
+        "Có gói Persefoni Pro miễn phí rất hữu ích cho doanh nghiệp mới bắt đầu",
+        "Chuyên sâu số 1 về chuẩn PCAF cho ngành ngân hàng, bảo hiểm và quỹ đầu tư"
+      ],
+      "considerationsVi": [
+        "Các tính năng nâng cao cho chuỗi cung ứng đa tầng cần nâng lên gói Enterprise",
+        "Ngân hàng cần chuẩn hóa dữ liệu ngành nghề của khách hàng vay"
+      ],
+      "referenceUrl": "https://www.persefoni.com/",
+      "referenceDomain": "persefoni.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Chuẩn chuyên biệt",
+          "value": "PCAF (Financed Emissions), GHG Protocol, CSRD, ISSB"
+        },
+        {
+          "label": "Kiểm toán",
+          "value": "Nhật ký truy vết dữ liệu (Audit Trail) đạt chuẩn kiểm toán độc lập"
+        }
+      ]
+    },
+    {
+      "slug": "ibm-envizi-esg-suite",
+      "division": "solution",
+      "categorySlug": "esg-carbon-tech",
+      "titleVi": "IBM Envizi ESG Suite (Quản trị Dữ liệu ESG & Năng lượng Tập đoàn)",
+      "titleEn": "IBM Envizi ESG Suite (Enterprise ESG Data & Energy Analytics)",
+      "vendor": "IBM",
+      "releaseYear": "2010–2026",
+      "priceNoteVi": "Gói Doanh nghiệp theo số lượng cơ sở/tòa nhà (T12/2026)",
+      "shortDescVi": "Phần mềm ESG lâu đời tích hợp hơn 500 bộ thu thập dữ liệu tự động từ đồng hồ điện, nước, hóa đơn năng lượng của hàng nghìn nhà máy và tòa nhà toàn cầu.",
+      "tldrVi": "IBM Envizi tự động thu thập hóa đơn điện/nước/nhiên liệu từ hàng nghìn điểm vận hành để vừa giảm phát thải vừa cắt giảm chi phí năng lượng thực tế.",
+      "economicImpactVi": "Giúp chuỗi bán lẻ, bất động sản thương mại và nhà máy phát hiện bất thường tiêu thụ điện nước, tiết kiệm 5–15% hóa đơn vận hành.",
+      "prosVi": [
+        "Độ chín sản phẩm rất cao với hơn 15 năm triển khai tại các tập đoàn lớn",
+        "Mạnh đặc biệt về quản lý năng lượng tòa nhà (GRESB) và tài sản công nghiệp"
+      ],
+      "considerationsVi": [
+        "Giao diện mang tính kỹ thuật dữ liệu doanh nghiệp, cần thời gian cấu hình ban đầu",
+        "Chi phí phù hợp tập đoàn có nhiều chi nhánh/nhà máy"
+      ],
+      "referenceUrl": "https://www.ibm.com/products/envizi",
+      "referenceDomain": "ibm.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Thu thập dữ liệu",
+          "value": "Tự động đọc hóa đơn tiện ích, IoT meter, ERP và du lịch công tác"
+        },
+        {
+          "label": "Khung báo cáo",
+          "value": "GRI, SASB, TCFD, CSRD, GRESB (Bất động sản)"
+        }
+      ]
+    },
+    {
+      "slug": "microsoft-sustainability-manager",
+      "division": "solution",
+      "categorySlug": "esg-carbon-tech",
+      "titleVi": "Microsoft Cloud for Sustainability (Quản trị Phát thải Carbon & Nước/Rác thải)",
+      "titleEn": "Microsoft Sustainability Manager (ESG Carbon, Water & Waste Cloud)",
+      "vendor": "Microsoft",
+      "releaseYear": "2022–2026",
+      "priceNoteVi": "Từ ~$4,000/tenant/tháng (Gói Microsoft Sustainability — T12/2026)",
+      "shortDescVi": "Giải pháp thuộc hệ sinh thái Microsoft Fabric giúp doanh nghiệp hợp nhất dữ liệu Carbon, Nước và Rác thải vào chung mô hình dữ liệu chuẩn ESG.",
+      "tldrVi": "Microsoft Sustainability Manager giúp doanh nghiệp đang dùng Azure và Power BI nhanh chóng xây dựng trung tâm điều hành ESG không bị phân mảnh.",
+      "economicImpactVi": "Giảm chi phí tích hợp hệ thống khi kết nối thẳng dữ liệu ERP/Dynamics/SAP vào báo cáo Power BI sẵn có của ban lãnh đạo.",
+      "prosVi": [
+        "Quản lý cả Nước và Chất thải chứ không chỉ riêng Carbon",
+        "Tích hợp liền mạch với Microsoft 365, Teams và Copilot"
+      ],
+      "considerationsVi": [
+        "Chi phí bản quyền nền tảng theo tháng cao cho doanh nghiệp nhỏ",
+        "Cần đối tác triển khai Power Platform/Dataverse để tùy chỉnh sâu"
+      ],
+      "referenceUrl": "https://www.microsoft.com/en-us/sustainability/cloud",
+      "referenceDomain": "microsoft.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Phạm vi đo lường",
+          "value": "Carbon (Scope 1-2-3), Lượng nước tiêu thụ, Chất thải & Tuần hoàn"
+        },
+        {
+          "label": "Nền tảng dữ liệu",
+          "value": "Microsoft Dataverse + Microsoft Fabric + Power BI"
+        }
+      ]
+    },
+    {
+      "slug": "salesforce-net-zero-cloud",
+      "division": "solution",
+      "categorySlug": "esg-carbon-tech",
+      "titleVi": "Salesforce Net Zero Cloud (Quản trị ESG & Chuỗi Cung ứng Nhà cung cấp)",
+      "titleEn": "Salesforce Net Zero Cloud (ESG Reporting & Supplier Hub)",
+      "vendor": "Salesforce",
+      "releaseYear": "2020–2026",
+      "priceNoteVi": "Gói Starter/Growth theo quy mô Doanh nghiệp (T12/2026)",
+      "shortDescVi": "Giải pháp quản trị Net Zero xây dựng trên nền tảng Salesforce giúp theo dõi phát thải Scope 1-2-3 và cổng kết nối trực tiếp để hàng nghìn nhà cung cấp tự khai báo dữ liệu.",
+      "tldrVi": "Salesforce Net Zero Cloud nổi bật ở tính năng cổng nhà cung cấp (Supplier Portal) giúp thu thập số liệu phát thải thực tế thay vì chỉ ước tính theo chi tiêu.",
+      "economicImpactVi": "Giúp các thương hiệu lớn thu thập dữ liệu ESG từ mạng lưới nhà máy gia công (bao gồm tại Việt Nam/Châu Á) để giữ vững đơn hàng xuất khẩu.",
+      "prosVi": [
+        "Tích hợp tự nhiên với Salesforce CRM và Tableau",
+        "Cổng nhà cung cấp giúp thu thập dữ liệu Scope 3 chính xác hơn"
+      ],
+      "considerationsVi": [
+        "Chi phí bản quyền cao nếu doanh nghiệp chưa sử dụng hệ sinh thái Salesforce",
+        "Cần cấu hình quy trình nhập liệu phù hợp với nhà cung cấp nhỏ"
+      ],
+      "referenceUrl": "https://www.salesforce.com/net-zero-cloud/",
+      "referenceDomain": "salesforce.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Tính năng nổi bật",
+          "value": "Carbon Accounting, Waste/Water, Supplier Portal, Einstein AI Disclosure"
+        },
+        {
+          "label": "Trực quan hóa",
+          "value": "CRM Analytics & Tableau tích hợp sẵn"
+        }
+      ]
+    },
+    {
+      "slug": "circularise-digital-product-passport",
+      "division": "solution",
+      "categorySlug": "esg-carbon-tech",
+      "titleVi": "Circularise (Hộ chiếu Sản phẩm Số DPP & Truy xuất Chuỗi cung ứng Bảo mật ZK)",
+      "titleEn": "Circularise (Digital Product Passport & ZK Supply-Chain Traceability)",
+      "vendor": "Circularise",
+      "releaseYear": "2016–2026",
+      "priceNoteVi": "Gói Doanh nghiệp Chuỗi cung ứng B2B (Tham khảo T12/2026)",
+      "shortDescVi": "Nền tảng phát hành Hộ chiếu Sản phẩm Số (EU Digital Product Passport) dùng công nghệ Smart Questioning (Zero-Knowledge) chứng minh nguồn gốc xanh mà không lộ công thức bí mật.",
+      "tldrVi": "Circularise giúp doanh nghiệp hóa chất, pin xe điện, dệt may và nhựa đáp ứng luật Hộ chiếu Sản phẩm Số của EU mà vẫn giữ kín danh sách nhà cung cấp và công thức.",
+      "economicImpactVi": "Giúp nhà sản xuất nguyên liệu, pin, nhựa và dệt may xuất khẩu vào châu Âu chứng minh tỷ lệ tái chế và dấu chân carbon hợp pháp.",
+      "prosVi": [
+        "Giải quyết xung đột lớn nhất của chuỗi cung ứng: Minh bạch ESG nhưng không lộ bí mật thương mại",
+        "Đáp ứng sớm chuẩn Hộ chiếu Pin & Sản phẩm Số EU (2026–2027)"
+      ],
+      "considerationsVi": [
+        "Chuyên sâu cho chuỗi cung ứng vật liệu (pin, hóa chất, nhựa, dệt may)",
+        "Cần sự tham gia của nhiều mắt xích nhà cung cấp cấp 1–2–3"
+      ],
+      "referenceUrl": "https://www.circularise.com/",
+      "referenceDomain": "circularise.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nghệ lõi",
+          "value": "Smart Questioning (Zero-Knowledge Proofs + Blockchain Audit)"
+        },
+        {
+          "label": "Tuân thủ EU",
+          "value": "EU Battery Passport, ESPR Digital Product Passport, ISCC+"
+        }
+      ]
+    },
+    {
+      "slug": "verra-digital-mrv-registry",
+      "division": "solution",
+      "categorySlug": "esg-carbon-tech",
+      "titleVi": "Verra Digital MRV & VCS Registry (Hạ tầng Chứng nhận Tín chỉ Carbon Quốc tế)",
+      "titleEn": "Verra VCS & Digital MRV (Global Carbon Credit Standard & Registry)",
+      "vendor": "Verra",
+      "releaseYear": "2007–2026",
+      "priceNoteVi": "Tra cứu sổ cái công khai miễn phí & Phí phát hành/lưu ký theo tấn CO2",
+      "shortDescVi": "Tiêu chuẩn Verified Carbon Standard (VCS) lớn nhất thế giới cho thị trường tín chỉ carbon tự nguyện, chuyển đổi sang quy trình đo lường số hóa (Digital MRV).",
+      "tldrVi": "Verra VCS chiếm thị phần lớn nhất toàn cầu về cấp chứng chỉ tín chỉ carbon từ dự án trồng rừng, năng lượng sạch và nông nghiệp bền vững.",
+      "economicImpactVi": "Giúp các dự án trồng rừng ngập mặn, canh tác lúa giảm phát thải tại Việt Nam tạo ra tín chỉ carbon bán cho tập đoàn quốc tế.",
+      "prosVi": [
+        "Tính thanh khoản và mức độ công nhận quốc tế cao nhất thị trường carbon tự nguyện",
+        "Digital MRV giúp rút ngắn thời gian thẩm định dự án từ hàng năm xuống vài tháng"
+      ],
+      "considerationsVi": [
+        "Quy trình kiểm định phương pháp luận ngày càng khắt khe để đảm bảo chất lượng tín chỉ",
+        "Chi phí thuê đơn vị kiểm định độc lập (VVB) ban đầu không nhỏ"
+      ],
+      "referenceUrl": "https://verra.org/programs/verified-carbon-standard/",
+      "referenceDomain": "verra.org",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Phương pháp luận",
+          "value": "VM0047 (Trồng rừng), AWD (Lúa ít phát thải), Năng lượng tái tạo"
+        },
+        {
+          "label": "Số hóa MRV",
+          "value": "API dữ liệu vệ tinh, cảm biến IoT & Quy trình kiểm định số"
+        }
+      ]
+    },
+    {
+      "slug": "sylvera-carbon-ratings",
+      "division": "solution",
+      "categorySlug": "esg-carbon-tech",
+      "titleVi": "Sylvera (Nền tảng Xếp hạng Chất lượng Tín chỉ Carbon bằng Vệ tinh & LiDAR)",
+      "titleEn": "Sylvera (AI & LiDAR Carbon Credit Ratings Platform)",
+      "vendor": "Sylvera",
+      "releaseYear": "2020–2026",
+      "priceNoteVi": "Thuê bao Dữ liệu Doanh nghiệp & Ngân hàng (T12/2026)",
+      "shortDescVi": "Công ty xếp hạng tín nhiệm cho thị trường carbon (như Moody’s/S&P của tín chỉ carbon), dùng ảnh vệ tinh đa phổ và quét LiDAR 3D để kiểm chứng dự án rừng.",
+      "tldrVi": "Sylvera giúp doanh nghiệp mua tín chỉ carbon tránh rủi ro truyền thông \"tẩy xanh\" (Greenwashing) bằng điểm xếp hạng độc lập từ AAA đến D.",
+      "economicImpactVi": "Tạo lập niềm tin và minh bạch giá cho thị trường tín chỉ carbon toàn cầu, phân biệt rõ dự án chất lượng cao và dự án kém chất lượng.",
+      "prosVi": [
+        "Đo sinh khối rừng thực tế bằng LiDAR chính xác hơn nhiều so với ước tính trên giấy",
+        "Cảnh báo sớm rủi ro cháy rừng hoặc phá rừng tại khu vực dự án"
+      ],
+      "considerationsVi": [
+        "Dịch vụ dữ liệu chuyên biệt hướng tới quỹ đầu tư, ngân hàng và tập đoàn mua tín chỉ lớn",
+        "Không trực tiếp phát hành tín chỉ mà đóng vai trò cơ quan xếp hạng độc lập"
+      ],
+      "referenceUrl": "https://www.sylvera.com/",
+      "referenceDomain": "sylvera.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nghệ đo lường",
+          "value": "UAV/Airborne LiDAR, Ảnh vệ tinh Radar/Quang học, Machine Learning"
+        },
+        {
+          "label": "Tiêu chí chấm điểm",
+          "value": "Carbon Accounting, Additionality, Permanence, Co-Benefits"
+        }
+      ]
+    },
+    {
+      "slug": "sweep-esg-management",
+      "division": "solution",
+      "categorySlug": "esg-carbon-tech",
+      "titleVi": "Sweep (Nền tảng Quản trị Bền vững ESG & Lộ trình Net Zero Chuỗi giá trị)",
+      "titleEn": "Sweep (Enterprise Sustainability & Value-Chain Net Zero Platform)",
+      "vendor": "Sweep",
+      "releaseYear": "2020–2026",
+      "priceNoteVi": "Gói Doanh nghiệp SaaS theo quy mô (Tham khảo T12/2026)",
+      "shortDescVi": "Nền tảng quản trị dữ liệu ESG mạnh mẽ tại châu Âu giúp doanh nghiệp lập bản đồ phát thải theo sơ đồ tổ chức cây (Tree-mapping) và đáp ứng chuẩn CSRD.",
+      "tldrVi": "Sweep trực quan hóa phát thải carbon của từng phòng ban, công ty con và nhà cung cấp thành sơ đồ cây dễ theo dõi và giao KPI giảm phát thải.",
+      "economicImpactVi": "Giúp các tập đoàn và chuỗi cung ứng đáp ứng chuẩn mực kiểm toán kép (Double Materiality) bắt buộc tại thị trường châu Âu.",
+      "prosVi": [
+        "Giao diện trực quan dễ phân quyền cho từng giám đốc chi nhánh nhập liệu",
+        "Chuyên sâu rất mạnh về bộ tiêu chuẩn châu Âu CSRD / ESRS"
+      ],
+      "considerationsVi": [
+        "Chủ yếu thiết kế cho quy mô doanh nghiệp vừa và lớn",
+        "Thị trường trọng tâm tại châu Âu và Bắc Mỹ"
+      ],
+      "referenceUrl": "https://www.sweep.net/",
+      "referenceDomain": "sweep.net",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Tính năng lõi",
+          "value": "Carbon & ESG Data Hub, CSRD Double Materiality, Scenario Modeling"
+        },
+        {
+          "label": "Khách hàng",
+          "value": "L’Oréal, Orange, Saint-Gobain, Qonto"
+        }
+      ]
+    },
+    {
+      "slug": "pachama-forest-carbon-ai",
+      "division": "solution",
+      "categorySlug": "esg-carbon-tech",
+      "titleVi": "Pachama (Công nghệ AI & Vệ tinh Giám sát Tín chỉ Carbon Rừng Tự nhiên)",
+      "titleEn": "Pachama (AI & Satellite Monitoring for Nature-Based Carbon)",
+      "vendor": "Pachama",
+      "releaseYear": "2018–2026",
+      "priceNoteVi": "Thị trường mua tín chỉ rừng kiểm chứng & Gói dự án (T12/2026)",
+      "shortDescVi": "Nền tảng kết hợp ảnh vệ tinh độ phân giải cao và AI để đo lường lượng CO2 hấp thụ của các dự án trồng rừng, phục hồi sinh thái và kết nối người mua.",
+      "tldrVi": "Pachama kiểm chứng động từng dự án trồng rừng bằng ảnh vệ tinh thay vì chỉ kiểm tra thực địa 5 năm/lần, nâng cao độ tin cậy cho tín chỉ carbon thiên nhiên.",
+      "economicImpactVi": "Dẫn vốn tài trợ khí hậu từ các tập đoàn công nghệ lớn chảy trực tiếp về các dự án phục hồi rừng và bảo vệ đa dạng sinh học.",
+      "prosVi": [
+        "Bản đồ 3D minh bạch ranh giới từng lô rừng và tiến độ cây phát triển theo năm",
+        "Mô hình Dynamic Baseline so sánh vùng dự án với vùng đối chứng sát thực tế"
+      ],
+      "considerationsVi": [
+        "Chuyên biệt cho nhóm tín chỉ dựa vào thiên nhiên (Nature-based Solutions), không làm tín chỉ công nghệ thu giữ khí DAC",
+        "Nguồn cung tín chỉ rừng chất lượng cao thường khan hiếm"
+      ],
+      "referenceUrl": "https://pachama.com/",
+      "referenceDomain": "pachama.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nghệ",
+          "value": "Remote Sensing (LiDAR + Radar + Optical) + Deep Learning"
+        },
+        {
+          "label": "Đối tác mua",
+          "value": "Salesforce, Amazon, Shopify, Boston Consulting Group"
+        }
+      ]
+    },
+    {
+      "slug": "normative-carbon-engine",
+      "division": "solution",
+      "categorySlug": "esg-carbon-tech",
+      "titleVi": "Normative (Động cơ Tính toán Carbon Khoa học từ Dữ liệu Kế toán)",
+      "titleEn": "Normative (Science-Based Carbon Accounting Engine)",
+      "vendor": "Normative",
+      "releaseYear": "2014–2026",
+      "priceNoteVi": "Công cụ tính miễn phí SME (Business Carbon Calculator) & Gói Pro (T12/2026)",
+      "shortDescVi": "Nền tảng tính toán phát thải dựa trên cơ sở dữ liệu giao dịch tài chính và khoa học khí hậu, hỗ trợ doanh nghiệp thiết lập mục tiêu SBTi chuẩn quốc tế.",
+      "tldrVi": "Normative hợp tác với Google.org và Liên Hợp Quốc cung cấp công cụ miễn phí cho SME toàn cầu bước đầu tính toán phát thải Scope 1-2-3.",
+      "economicImpactVi": "Giúp hàng chục nghìn doanh nghiệp vừa và nhỏ gia nhập lộ trình Net Zero với chi phí khởi đầu bằng 0.",
+      "prosVi": [
+        "Có bộ công cụ miễn phí được Liên Hợp Quốc bảo trợ cho doanh nghiệp nhỏ",
+        "Tự động ánh xạ chi phí mua hàng/hóa đơn thành ước lượng phát thải nhanh chóng"
+      ],
+      "considerationsVi": [
+        "Tính toán dựa trên chi tiêu (Spend-based) chỉ là bước khởi đầu, cần bổ sung dữ liệu định lượng thực tế để kiểm toán sâu",
+        "Ít tính năng quản trị rác thải/nước chuyên sâu như Envizi"
+      ],
+      "referenceUrl": "https://normative.io/",
+      "referenceDomain": "normative.io",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Phương pháp tính",
+          "value": "Hybrid (Spend-based + Activity-based) theo chuẩn GHG Protocol"
+        },
+        {
+          "label": "Đối tác",
+          "value": "UN SME Climate Hub, Google.org, Nordea"
+        }
+      ]
+    },
+    {
+      "slug": "ecovadis-supply-chain-esg",
+      "division": "solution",
+      "categorySlug": "esg-carbon-tech",
+      "titleVi": "EcoVadis (Hệ thống Đánh giá & Xếp hạng Bền vững Chuỗi Cung ứng Toàn cầu)",
+      "titleEn": "EcoVadis (Global Supply Chain ESG Ratings & Scorecards)",
+      "vendor": "EcoVadis",
+      "releaseYear": "2007–2026",
+      "priceNoteVi": "Phí đánh giá doanh nghiệp từ ~$599–$1,999/năm (Tham khảo T12/2026)",
+      "shortDescVi": "Nền tảng đánh giá tính bền vững uy tín nhất cho quan hệ mua hàng B2B toàn cầu (hơn 130.000 công ty), chấm điểm trên 4 trụ cột: Môi trường, Lao động, Đạo đức và Mua sắm bền vững.",
+      "tldrVi": "Huy chương EcoVadis (Đồng, Bạc, Vàng, Bạch kim) gần như là \"tấm vé thông hành\" bắt buộc để doanh nghiệp sản xuất Việt Nam thắng thầu các tập đoàn Âu-Mỹ.",
+      "economicImpactVi": "Giúp doanh nghiệp xuất khẩu Việt Nam nâng tầm uy tín quốc tế, đáp ứng yêu cầu thẩm định ESG từ đối tác mua hàng châu Âu, Mỹ, Nhật.",
+      "prosVi": [
+        "Chứng nhận được công nhận rộng rãi nhất bởi bộ phận thu mua (Procurement) toàn cầu",
+        "Cung cấp lộ trình khắc phục điểm yếu cụ thể sau mỗi kỳ chấm điểm"
+      ],
+      "considerationsVi": [
+        "Quy trình chuẩn bị bằng chứng tài liệu chính sách mất nhiều công sức lần đầu",
+        "Điểm chuẩn để đạt huy chương Vàng/Bạc ngày càng cạnh tranh khắt khe"
+      ],
+      "referenceUrl": "https://ecovadis.com/",
+      "referenceDomain": "ecovadis.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "4 Trụ cột chấm điểm",
+          "value": "Môi trường • Lao động & Nhân quyền • Đạo đức Kinh doanh • Mua sắm Bền vững"
+        },
+        {
+          "label": "Chuẩn tham chiếu",
+          "value": "ISO 26000, GRI, UN Global Compact"
+        }
+      ]
+    },
+    {
+      "slug": "greenly-sme-carbon-suite",
+      "division": "solution",
+      "categorySlug": "esg-carbon-tech",
+      "titleVi": "Greenly (Nền tảng Đo lường & Giảm Phát thải Carbon Dành riêng cho SME)",
+      "titleEn": "Greenly (Automated Carbon Accounting Platform for SMEs)",
+      "vendor": "Greenly",
+      "releaseYear": "2019–2026",
+      "priceNoteVi": "Từ ~$3,500/năm cho SME (Tham khảo tại T12/2026)",
+      "shortDescVi": "Phần mềm kế toán carbon thân thiện giúp doanh nghiệp vừa và nhỏ tự động đồng bộ phần mềm kế toán/ngân hàng để lập báo cáo GHG, CBAM và EcoVadis nhanh chóng.",
+      "tldrVi": "Greenly kết hợp phần mềm tự động hóa với chuyên gia tư vấn khí hậu đồng hành, giúp doanh nghiệp nhỏ hoàn thành kiểm kê khí nhà kính đầu tiên chỉ trong vài tuần.",
+      "economicImpactVi": "Giúp doanh nghiệp vừa và nhỏ không có phòng ESG chuyên trách vẫn đạt chuẩn xanh để giữ chân khách hàng lớn và vay vốn ưu đãi.",
+      "prosVi": [
+        "Chi phí hợp lý hơn nhiều so với Watershed hay IBM Envizi",
+        "Có chuyên gia đồng hành rà soát số liệu và hướng dẫn nộp hồ sơ EcoVadis/SBTi"
+      ],
+      "considerationsVi": [
+        "Khả năng tùy biến quy trình phức tạp cho tập đoàn đa quốc gia ít sâu hơn Watershed/Persefoni",
+        "Giao diện chủ yếu hỗ trợ tiếng Anh và tiếng Pháp"
+      ],
+      "referenceUrl": "https://greenly.earth/en-us",
+      "referenceDomain": "greenly.earth",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Tích hợp sẵn",
+          "value": "100+ phần mềm kế toán, hóa đơn, đám mây AWS/GCP/Azure"
+        },
+        {
+          "label": "Chuẩn hỗ trợ",
+          "value": "GHG Protocol, ISO 14064, Bilan Carbone, SBTi"
         }
       ]
     }
