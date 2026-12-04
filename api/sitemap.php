@@ -83,6 +83,15 @@ if ($type === 'market') {
             }
         }
     }
+    $techJsonPath = dirname(__DIR__) . '/tech-seo-index.json';
+    if (file_exists($techJsonPath)) {
+        $techData = json_decode((string)@file_get_contents($techJsonPath), true);
+        foreach (($techData['items'] ?? []) as $it) {
+            if (!empty($it['slug'])) {
+                echo "  <url><loc>{$baseUrl}/san-cong-nghe/{$it['slug']}/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>\n";
+            }
+        }
+    }
 } elseif ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
     $seoJson = null;
     $loadSeoJson = static function () use (&$seoJson): array {

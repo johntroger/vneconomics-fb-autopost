@@ -1,0 +1,1000 @@
+{
+  "generatedAt": "2026-12-04T04:58:39.289Z",
+  "count": 24,
+  "marketplace_faqs": [
+    {
+      "q": "Sàn Công nghệ VNEconomics có bán hàng trực tiếp hay thu phí trung gian không?",
+      "a": "Không. Sàn Công nghệ VNEconomics là danh mục tra cứu phi giao dịch (0đ), được thiết kế theo trải nghiệm sàn TMĐT để bạn dễ lọc, so sánh thông số phần cứng và giải pháp công nghệ, sau đó bấm nút \"Xem thêm\" để truy cập trực tiếp website chính hãng hoặc tài liệu kỹ thuật gốc."
+    },
+    {
+      "q": "Mức giá phần cứng hiển thị trên Sàn Công nghệ được tính như thế nào?",
+      "a": "Mức giá phần cứng (nếu có) chỉ là giá bán lẻ tham khảo trên thị trường tại thời điểm đăng bài, không phải báo giá cố định hay cam kết bán hàng. Với nhóm Công nghệ Giải pháp, sàn hiển thị mô hình thương mại như Mã nguồn mở, Pay-as-you-go hoặc Enterprise SaaS."
+    },
+    {
+      "q": "Thang điểm đánh giá 5 tiêu chí (/10) trên mỗi công nghệ được xác định ra sao?",
+      "a": "Điểm số do VNEconomics Tech Research Desk tổng hợp đánh giá biên tập dựa trên 5 trục: Độ chín thương mại, Dễ triển khai, Hiệu quả chi phí, Bảo mật & Tin cậy, và Tác động Kinh tế số từ tài liệu kỹ thuật chính thức và mức độ ứng dụng thực tiễn."
+    }
+  ],
+  "items": [
+    {
+      "slug": "dji-mavic-3-pro",
+      "division": "hardware",
+      "categorySlug": "flycam-uav",
+      "titleVi": "DJI Mavic 3 Pro (Hệ thống 3 Camera Hasselblad)",
+      "titleEn": "DJI Mavic 3 Pro (Triple-Camera Hasselblad)",
+      "vendor": "DJI",
+      "releaseYear": "2023",
+      "priceNoteVi": "~52.000.000₫ (Giá tham khảo tại thời điểm đăng bài T12/2026)",
+      "shortDescVi": "Flycam thương mại 3 ống kính tiêu cự kép với cảm biến CMOS 4/3 Hasselblad và thời gian bay tới 43 phút.",
+      "tldrVi": "DJI Mavic 3 Pro là chuẩn mực flycam thương mại phổ thông-chuyên nghiệp với 3 tiêu cự (24mm/70mm/166mm), truyền hình ảnh O3+ xa 15km và cảm biến tránh vật cản đa hướng.",
+      "economicImpactVi": "Giảm 60–75% chi phí sản xuất hình ảnh bất động sản, du lịch, truyền thông doanh nghiệp và khảo sát sơ bộ công trình so với thuê trực thăng hoặc giàn cẩu truyền thống.",
+      "prosVi": [
+        "Hệ sinh thái phụ kiện, pin và phần mềm hậu kỳ hoàn thiện",
+        "Chất lượng màu D-Log M 10-bit đạt chuẩn phát sóng thương mại"
+      ],
+      "considerationsVi": [
+        "Cần xin phép bay theo quy định hàng không địa phương (Nghị định quản lý tàu bay không người lái)",
+        "Trọng lượng gần 1kg đòi hỏi người điều khiển có chứng chỉ ở một số quốc gia"
+      ],
+      "referenceUrl": "https://www.dji.com/mavic-3-pro",
+      "referenceDomain": "dji.com",
+      "docsUrl": "https://www.dji.com/mavic-3-pro/specs",
+      "specs": [
+        {
+          "label": "Cảm biến chính",
+          "value": "4/3 CMOS Hasselblad 20MP, Apple ProRes"
+        },
+        {
+          "label": "Thời gian bay tối đa",
+          "value": "43 phút (không gió)"
+        },
+        {
+          "label": "Truyền dẫn tín hiệu",
+          "value": "DJI O3+ (1080p/60fps, tối đa 15km FCC)"
+        },
+        {
+          "label": "Trọng lượng cất cánh",
+          "value": "958g"
+        },
+        {
+          "label": "An toàn bay",
+          "value": "APAS 5.0 tránh vật cản đa hướng"
+        }
+      ]
+    },
+    {
+      "slug": "dji-agras-t50",
+      "division": "hardware",
+      "categorySlug": "flycam-uav",
+      "titleVi": "DJI Agras T50 (UAV Nông nghiệp Chính xác)",
+      "titleEn": "DJI Agras T50 (Precision Agriculture Drone)",
+      "vendor": "DJI Agriculture",
+      "releaseYear": "2024",
+      "priceNoteVi": "~380.000.000₫ (Giá tham khảo trọn bộ tại thời điểm đăng bài T12/2026)",
+      "shortDescVi": "Máy bay không người lái nông nghiệp tải trọng phun 40kg / rải 50kg, radar mảng pha kép phục vụ cánh đồng lớn và đồi dốc.",
+      "tldrVi": "DJI Agras T50 tự động lập bản đồ vườn cây ăn quả, phun thuốc và rải phân bón với công suất lên tới 21 hecta/giờ, giúp tối ưu hóa nông nghiệp quy mô lớn.",
+      "economicImpactVi": "Tiết kiệm tới 30% lượng thuốc bảo vệ thực vật, 90% nước và giải quyết bài toán thiếu hụt nhân công nông nghiệp tại ĐBSCL và Tây Nguyên.",
+      "prosVi": [
+        "Hoạt động ổn định trên địa hình đồi chè, cà phê có độ dốc cao",
+        "Giảm phơi nhiễm hóa chất độc hại cho nông dân"
+      ],
+      "considerationsVi": [
+        "Chi phí đầu tư ban đầu kèm máy phát điện sạc pin khá cao",
+        "Cần đào tạo phi công vận hành và bảo trì định kỳ"
+      ],
+      "referenceUrl": "https://ag.dji.com/t50",
+      "referenceDomain": "ag.dji.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Tải trọng phun / rải",
+          "value": "40 lít phun / 50 kg rải hạt"
+        },
+        {
+          "label": "Lưu lượng phun",
+          "value": "Tối đa 24 lít/phút (4 vòi ly tâm)"
+        },
+        {
+          "label": "Cảm biến địa hình",
+          "value": "Radar mảng pha kép + Camera kép bám dốc 50°"
+        },
+        {
+          "label": "Sạc nhanh",
+          "value": "Pin DB1560 sạc đầy trong ~9–12 phút"
+        }
+      ]
+    },
+    {
+      "slug": "skydio-x10",
+      "division": "hardware",
+      "categorySlug": "flycam-uav",
+      "titleVi": "Skydio X10 (UAV Tự hành AI Kiểm tra Hạ tầng)",
+      "titleEn": "Skydio X10 (AI Autonomous Inspection Drone)",
+      "vendor": "Skydio",
+      "releaseYear": "2024",
+      "priceNoteVi": "Liên hệ hãng / Doanh nghiệp (Tham khảo T12/2026)",
+      "shortDescVi": "UAV tự hành tích hợp 6 mắt cá AI điều hướng không cần GPS, chuyên kiểm tra lưới điện, cầu cống và an ninh công nghiệp.",
+      "tldrVi": "Skydio X10 sử dụng chip NVIDIA Jetson Orin tích hợp trên thân máy để tự né vật cản trong môi trường phức tạp, kết hợp cảm biến nhiệt FLIR.",
+      "economicImpactVi": "Cho phép lập bản sao số (Digital Twin) 3D tự động cho nhà máy điện, trạm biến áp mà không cần cắt điện bảo trì.",
+      "prosVi": [
+        "Bay tự động an toàn dưới gầm cầu hoặc trong nhà xưởng không có sóng GPS",
+        "Đáp ứng tiêu chuẩn bảo mật dữ liệu khắt khe của doanh nghiệp"
+      ],
+      "considerationsVi": [
+        "Giá thành cao hơn nhiều lần so với flycam phổ thông",
+        "Thường đi kèm gói phần mềm quản lý đội bay doanh nghiệp"
+      ],
+      "referenceUrl": "https://www.skydio.com/x10",
+      "referenceDomain": "skydio.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Bộ xử lý AI trên máy",
+          "value": "NVIDIA Jetson Orin"
+        },
+        {
+          "label": "Độ bền môi trường",
+          "value": "Chuẩn IP55 (bay được dưới mưa nhẹ)"
+        },
+        {
+          "label": "Cảm biến nhiệt",
+          "value": "Teledyne FLIR Boson+ 640×512"
+        },
+        {
+          "label": "Bảo mật dữ liệu",
+          "value": "NDAA-compliant, mã hóa AES-256"
+        }
+      ]
+    },
+    {
+      "slug": "unitree-go2",
+      "division": "hardware",
+      "categorySlug": "robot-automation",
+      "titleVi": "Unitree Go2 (Robot Bốn chân AI Thương mại)",
+      "titleEn": "Unitree Go2 (AI Quadruped Robot)",
+      "vendor": "Unitree Robotics",
+      "releaseYear": "2023",
+      "priceNoteVi": "~42.000.000₫ – 75.000.000₫ (Giá tham khảo bản Air/Pro tại T12/2026)",
+      "shortDescVi": "Robot bốn chân trang bị LiDAR 4D góc rộng 360°, mô-đun AI ra lệnh giọng nói và khả năng leo cầu thang linh hoạt.",
+      "tldrVi": "Unitree Go2 đưa robot bốn chân từ phòng thí nghiệm ra thị trường đại trà với mức giá tương đương một chiếc laptop cao cấp, phục vụ nghiên cứu AI, tuần tra và trình diễn.",
+      "economicImpactVi": "Giảm 90% rào cản chi phí cho các trường đại học, viện nghiên cứu và doanh nghiệp tiếp cận nền tảng robot di động tích hợp Embodied AI.",
+      "prosVi": [
+        "Giá thành cực kỳ cạnh tranh so với Boston Dynamics Spot",
+        "Hỗ trợ ROS2 và Python SDK cho sinh viên, kỹ sư tùy biến"
+      ],
+      "considerationsVi": [
+        "Bản thương mại phổ thông (Air/Pro) không có cổng mở rộng tính toán như bản EDU",
+        "Không thiết kế cho môi trường công nghiệp nặng khắc nghiệt"
+      ],
+      "referenceUrl": "https://www.unitree.com/go2",
+      "referenceDomain": "unitree.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Cảm biến không gian",
+          "value": "Unitree 4D LiDAR L1 (360° × 90°)"
+        },
+        {
+          "label": "Trọng lượng",
+          "value": "~15 kg (tính cả pin)"
+        },
+        {
+          "label": "Tải trọng mang theo",
+          "value": "7–10 kg"
+        },
+        {
+          "label": "Thời lượng pin",
+          "value": "1 – 2 giờ vận hành liên tục"
+        },
+        {
+          "label": "Kết nối & Lập trình",
+          "value": "Wi-Fi 6, Bluetooth, 4G (Pro/EDU), ROS2 SDK"
+        }
+      ]
+    },
+    {
+      "slug": "universal-robots-ur5e",
+      "division": "hardware",
+      "categorySlug": "robot-automation",
+      "titleVi": "Universal Robots UR5e (Cánh tay Robot Cộng tác Cobot)",
+      "titleEn": "Universal Robots UR5e (Collaborative Robot Arm)",
+      "vendor": "Universal Robots",
+      "releaseYear": "2018–2025",
+      "priceNoteVi": "~700.000.000₫ – 950.000.000₫ (Tham khảo tại thời điểm đăng bài T12/2026)",
+      "shortDescVi": "Cánh tay robot 6 trục làm việc an toàn cạnh con người không cần lồng bảo vệ, tải trọng 5kg với độ lặp lại ±0.03mm.",
+      "tldrVi": "UR5e là dòng Cobot phổ biến nhất thế giới trong các nhà máy điện tử, cơ khí chính xác và đóng gói SME nhờ lập trình kéo-thả trực quan.",
+      "economicImpactVi": "Giúp doanh nghiệp sản xuất vừa và nhỏ (SME) tự động hóa dây chuyền lắp ráp, hàn, gắp-đặt với thời gian hoàn vốn (ROI) trung bình 12–18 tháng.",
+      "prosVi": [
+        "Không cần rào chắn an toàn cồng kềnh, tiết kiệm diện tích xưởng",
+        "Hệ sinh thái UR+ có hàng trăm đầu kẹp, camera thị giác cắm-là-chạy"
+      ],
+      "considerationsVi": [
+        "Tốc độ chu kỳ thấp hơn robot công nghiệp truyền thống khi chạy ở chế độ cộng tác",
+        "Cần kỹ sư tích hợp đầu kẹp phù hợp từng sản phẩm"
+      ],
+      "referenceUrl": "https://www.universal-robots.com/products/ur5-robot/",
+      "referenceDomain": "universal-robots.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Số bậc tự do",
+          "value": "6 trục xoay linh hoạt"
+        },
+        {
+          "label": "Tải trọng / Tầm với",
+          "value": "5 kg / 850 mm"
+        },
+        {
+          "label": "Độ chính xác lặp lại",
+          "value": "± 0.03 mm"
+        },
+        {
+          "label": "Tiêu chuẩn an toàn",
+          "value": "TÜV NORD chứng nhận EN ISO 13849-1"
+        }
+      ]
+    },
+    {
+      "slug": "ledger-flex",
+      "division": "hardware",
+      "categorySlug": "hardware-wallet-security",
+      "titleVi": "Ledger Flex (Ví cứng Màn hình E-Ink Bảo mật CC EAL6+)",
+      "titleEn": "Ledger Flex (E-Ink Secure Element Hardware Wallet)",
+      "vendor": "Ledger",
+      "releaseYear": "2024",
+      "priceNoteVi": "~6.500.000₫ (Giá tham khảo tại thời điểm đăng bài T12/2026)",
+      "shortDescVi": "Ví lạnh thế hệ mới với màn hình cảm ứng E-Ink 2.84 inch, chip bảo mật ST33K1M5 chuẩn CC EAL6+, hỗ trợ NFC, Bluetooth & USB-C.",
+      "tldrVi": "Ledger Flex giúp người dùng ký duyệt giao dịch Web3 minh bạch (Clear Signing) trên màn hình E-Ink tiết kiệm pin, bảo vệ tài sản số khỏi mã độc trên máy tính.",
+      "economicImpactVi": "Là lớp phòng vệ cốt lõi giúp cá nhân, quỹ đầu tư và kho bạc doanh nghiệp Web3 tự lưu ký (Self-Custody) an toàn, tránh rủi ro sụp đổ sàn tập trung.",
+      "prosVi": [
+        "Màn hình lớn dễ kiểm tra địa chỉ ví và thông số Smart Contract trước khi ký",
+        "Pin dùng nhiều tuần nhờ công nghệ màn hình giấy điện tử E-Ink"
+      ],
+      "considerationsVi": [
+        "Firmware không hoàn toàn mã nguồn mở như một số đối thủ",
+        "Người dùng vẫn phải tự bảo quản cụm từ khôi phục 24 từ vật lý"
+      ],
+      "referenceUrl": "https://www.ledger.com/pages/ledger-flex",
+      "referenceDomain": "ledger.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Chip bảo mật",
+          "value": "ST33K1M5 (Chứng chỉ CC EAL6+)"
+        },
+        {
+          "label": "Màn hình",
+          "value": "E-Ink cảm ứng 2.84 inch (16 sắc thái xám)"
+        },
+        {
+          "label": "Kết nối",
+          "value": "USB-C, Bluetooth 5.2, NFC"
+        },
+        {
+          "label": "Tương thích chuỗi",
+          "value": "Bitcoin, Ethereum, Cardano, Solana & 5.500+ token"
+        }
+      ]
+    },
+    {
+      "slug": "trezor-safe-5",
+      "division": "hardware",
+      "categorySlug": "hardware-wallet-security",
+      "titleVi": "Trezor Safe 5 (Ví cứng Mã nguồn mở & Chip NDA-Free)",
+      "titleEn": "Trezor Safe 5 (Open-Source Hardware Wallet)",
+      "vendor": "SatoshiLabs (Trezor)",
+      "releaseYear": "2024",
+      "priceNoteVi": "~4.400.000₫ (Giá tham khảo tại thời điểm đăng bài T12/2026)",
+      "shortDescVi": "Ví lạnh 100% mã nguồn mở trang bị chip bảo mật EAL6+ không thỏa thuận bảo mật NDA, màn hình cảm ứng màu Gorilla Glass và phản hồi rung.",
+      "tldrVi": "Trezor Safe 5 kết hợp tính minh bạch tuyệt đối của phần mềm mã nguồn mở với phần cứng chống tấn công vật lý, hỗ trợ sao lưu đa phần SLIP39.",
+      "economicImpactVi": "Chuẩn hóa quy trình quản trị tài sản số đa chữ ký/đa phần cho nhóm sáng lập và cộng đồng ưu tiên tính minh bạch mã nguồn.",
+      "prosVi": [
+        "Mã nguồn mở hoàn toàn giúp giới chuyên gia an ninh mạng kiểm chứng độc lập",
+        "Hỗ trợ chia nhỏ cụm từ khôi phục (Shamir Backup) chống mất/lộ tại 1 điểm"
+      ],
+      "considerationsVi": [
+        "Không có kết nối Bluetooth không dây (chỉ dùng cáp USB-C)",
+        "Hỗ trợ ít chuỗi ngách hơn so với một số ví đa năng"
+      ],
+      "referenceUrl": "https://trezor.io/trezor-safe-5",
+      "referenceDomain": "trezor.io",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Kiến trúc phần mềm",
+          "value": "100% Open-Source (kiểm toán cộng đồng)"
+        },
+        {
+          "label": "Chip bảo mật",
+          "value": "OPTIGA Trust M (CC EAL6+ NDA-Free)"
+        },
+        {
+          "label": "Sao lưu nâng cao",
+          "value": "Single-share & Multi-share Shamir (SLIP39)"
+        },
+        {
+          "label": "Màn hình & Giao tiếp",
+          "value": "Cảm ứng màu 1.54\" Gorilla Glass 3, USB-C"
+        }
+      ]
+    },
+    {
+      "slug": "yubikey-5c-nfc",
+      "division": "hardware",
+      "categorySlug": "hardware-wallet-security",
+      "titleVi": "YubiKey 5C NFC (Khóa Bảo mật Phần cứng FIDO2)",
+      "titleEn": "YubiKey 5C NFC (FIDO2 Hardware Security Key)",
+      "vendor": "Yubico",
+      "releaseYear": "2020–2025",
+      "priceNoteVi": "~1.600.000₫ (Giá tham khảo tại thời điểm đăng bài T12/2026)",
+      "shortDescVi": "Khóa bảo mật vật lý USB-C + NFC chống 100% tấn công giả mạo (Phishing) cho Google, Microsoft, GitHub, AWS và doanh nghiệp Zero Trust.",
+      "tldrVi": "YubiKey 5C NFC thay thế mã OTP SMS kém an toàn bằng xác thực mật mã phần cứng, là thiết bị bắt buộc tại các tập đoàn công nghệ lớn.",
+      "economicImpactVi": "Giảm gần như bằng 0 rủi ro chiếm đoạt tài khoản quản trị (Account Takeover) gây thiệt hại hàng tỷ đồng cho doanh nghiệp và sàn giao dịch.",
+      "prosVi": [
+        "Không cần pin, bền bỉ gần như vĩnh viễn",
+        "Dùng được trên cả laptop (USB-C) và điện thoại (chạm NFC)"
+      ],
+      "considerationsVi": [
+        "Luôn cần mua tối thiểu 2 khóa (1 chính + 1 dự phòng) để tránh mất quyền truy cập",
+        "Một số dịch vụ nội địa cũ chưa hỗ trợ chuẩn WebAuthn/FIDO2"
+      ],
+      "referenceUrl": "https://www.yubico.com/product/yubikey-5c-nfc/",
+      "referenceDomain": "yubico.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Giao thức hỗ trợ",
+          "value": "FIDO2/WebAuthn, FIDO U2F, PIV (Smart Card), OpenPGP, OATH-TOTP"
+        },
+        {
+          "label": "Chuẩn độ bền",
+          "value": "IP68 chống nước/bụi, nguyên khối không cần pin"
+        },
+        {
+          "label": "Chứng nhận",
+          "value": "FIPS 140-3 (bản FIPS) / FIDO Alliance"
+        }
+      ]
+    },
+    {
+      "slug": "bambu-lab-x1-carbon",
+      "division": "hardware",
+      "categorySlug": "3d-printing-fab",
+      "titleVi": "Bambu Lab X1-Carbon (Máy in 3D CoreXY Tốc độ cao AI)",
+      "titleEn": "Bambu Lab X1-Carbon (AI High-Speed CoreXY 3D Printer)",
+      "vendor": "Bambu Lab",
+      "releaseYear": "2022–2025",
+      "priceNoteVi": "~31.000.000₫ (Giá tham khảo bản đơn tại thời điểm đăng bài T12/2026)",
+      "shortDescVi": "Máy in 3D CoreXY tốc độ 500mm/s, tích hợp Micro-LiDAR cân bàn tự động và camera AI phát hiện lỗi in, hỗ trợ in sợi carbon công nghiệp.",
+      "tldrVi": "Bambu Lab X1-Carbon tạo cuộc cách mạng biến máy in 3D từ thiết bị tinh chỉnh thủ công thành máy sản xuất để bàn cắm-là-chạy nhanh gấp 4 lần thế hệ cũ.",
+      "economicImpactVi": "Giúp các studio thiết kế, xưởng cơ khí và công ty khởi nghiệp phần cứng tạo mẫu sản phẩm (Rapid Prototyping) ngay trong ngày với chi phí chỉ vài chục nghìn đồng/mẫu.",
+      "prosVi": [
+        "Tốc độ và độ ổn định vượt trội, gần như không cần tinh chỉnh cơ khí thủ công",
+        "Hỗ trợ hệ thống AMS in tối đa 16 màu/vật liệu khác nhau"
+      ],
+      "considerationsVi": [
+        "Hệ sinh thái phần mềm và linh kiện đóng hơn so với máy mã nguồn mở (Prusa/Voron)",
+        "Khi in nhựa kỹ thuật (ABS/ASA) vẫn cần đặt ở nơi thông gió tốt"
+      ],
+      "referenceUrl": "https://bambulab.com/en/x1",
+      "referenceDomain": "bambulab.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Khổ in (Build Volume)",
+          "value": "256 × 256 × 256 mm"
+        },
+        {
+          "label": "Tốc độ đầu in tối đa",
+          "value": "500 mm/s (gia tốc 20.000 mm/s²)"
+        },
+        {
+          "label": "Vật liệu hỗ trợ",
+          "value": "PLA, PETG, TPU, ABS, ASA, PA-CF (Sợi Carbon)"
+        },
+        {
+          "label": "Cảm biến thông minh",
+          "value": "Micro-LiDAR 7μm + Camera AI giám sát lỗi"
+        }
+      ]
+    },
+    {
+      "slug": "formlabs-form-4",
+      "division": "hardware",
+      "categorySlug": "3d-printing-fab",
+      "titleVi": "Formlabs Form 4 (Máy in 3D Resin Công nghiệp Chính xác cao)",
+      "titleEn": "Formlabs Form 4 (Industrial Masked SLA 3D Printer)",
+      "vendor": "Formlabs",
+      "releaseYear": "2024",
+      "priceNoteVi": "~115.000.000₫ (Giá tham khảo tại thời điểm đăng bài T12/2026)",
+      "shortDescVi": "Máy in 3D công nghệ Low Force Display (LFD) cho bề mặt mịn như đúc khuôn, độ chính xác ±0.15% dùng trong nha khoa, y tế và chế tạo khuôn.",
+      "tldrVi": "Formlabs Form 4 hoàn thành hầu hết bản in kỹ thuật dưới 2 giờ với hơn 23 loại nhựa resin chuyên dụng đạt chuẩn tương thích sinh học và chịu nhiệt.",
+      "economicImpactVi": "Ứng dụng rộng rãi tại phòng lab nha khoa (in khay niềng răng, mẫu hàm), trang sức và sản xuất chi tiết vi cơ khí chính xác.",
+      "prosVi": [
+        "Chi tiết sắc nét, bề mặt láng mịn vượt xa công nghệ in sợi nhựa FDM",
+        "Hệ sinh thái rửa/sấy UV đồng bộ quy trình khép kín"
+      ],
+      "considerationsVi": [
+        "Chi phí vật tư nhựa Resin và bể in (Tank) cao hơn máy FDM",
+        "Cần quy trình xử lý hóa chất nhựa lỏng và cồn IPA an toàn"
+      ],
+      "referenceUrl": "https://formlabs.com/3d-printers/form-4/",
+      "referenceDomain": "formlabs.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nghệ in",
+          "value": "Low Force Display (Masked SLA thế hệ mới)"
+        },
+        {
+          "label": "Khổ in",
+          "value": "200 × 125 × 210 mm"
+        },
+        {
+          "label": "Độ phân giải XY",
+          "value": "50 µm (dung sai ±0.15%)"
+        },
+        {
+          "label": "Tốc độ in đứng",
+          "value": "Lên tới 100 mm/giờ"
+        }
+      ]
+    },
+    {
+      "slug": "nvidia-jetson-orin-nano-super",
+      "division": "hardware",
+      "categorySlug": "edge-ai-xr",
+      "titleVi": "NVIDIA Jetson Orin Nano Super (Bộ tính toán AI Biên)",
+      "titleEn": "NVIDIA Jetson Orin Nano Super (Edge AI Developer Kit)",
+      "vendor": "NVIDIA",
+      "releaseYear": "2024",
+      "priceNoteVi": "~6.800.000₫ (Giá tham khảo $249 tại thời điểm đăng bài T12/2026)",
+      "shortDescVi": "Máy tính nhúng AI kích thước lòng bàn tay đạt hiệu năng 67 INT8 TOPS, chạy trực tiếp các mô hình LLM/VLM cục bộ không cần internet.",
+      "tldrVi": "Jetson Orin Nano Super giảm giá xuống $249 nhưng tăng 1.7x hiệu năng Generative AI, trở thành \"bộ não\" tiêu chuẩn cho robot, camera thông minh và thiết bị IoT.",
+      "economicImpactVi": "Giúp nhà máy, cửa hàng bán lẻ và hệ thống giao thông xử lý AI ngay tại chỗ, tiết kiệm băng thông cloud và bảo vệ tuyệt đối dữ liệu hình ảnh nội bộ.",
+      "prosVi": [
+        "Tỷ lệ hiệu năng AI / chi phí tốt nhất phân khúc thiết bị nhúng",
+        "Hệ sinh thái CUDA và TensorRT chuẩn công nghiệp"
+      ],
+      "considerationsVi": [
+        "RAM 8GB giới hạn kích thước mô hình ngôn ngữ cục bộ ở mức 7B–8B lượng tử hóa",
+        "Đòi hỏi kỹ năng Linux/nhúng để đóng gói sản phẩm thương mại"
+      ],
+      "referenceUrl": "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/nano-super-developer-kit/",
+      "referenceDomain": "nvidia.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Hiệu năng AI",
+          "value": "67 INT8 TOPS"
+        },
+        {
+          "label": "GPU & Bộ nhớ",
+          "value": "1024-core Ampere GPU + 8GB LPDDR5 (102 GB/s)"
+        },
+        {
+          "label": "Công suất tiêu thụ",
+          "value": "7W – 25W"
+        },
+        {
+          "label": "Phần mềm hỗ trợ",
+          "value": "NVIDIA JetPack SDK, TensorRT, Ollama, ROS2"
+        }
+      ]
+    },
+    {
+      "slug": "apple-vision-pro",
+      "division": "hardware",
+      "categorySlug": "edge-ai-xr",
+      "titleVi": "Apple Vision Pro (Kính Tính toán Không gian Spatial XR)",
+      "titleEn": "Apple Vision Pro (Spatial Computing Headset)",
+      "vendor": "Apple",
+      "releaseYear": "2024",
+      "priceNoteVi": "~89.000.000₫ (Giá tham khảo $3,499 tại thời điểm đăng bài T12/2026)",
+      "shortDescVi": "Thiết bị tính toán không gian kết hợp 23 triệu điểm ảnh micro-OLED, chip M2 + R1 điều khiển bằng ánh mắt và cử chỉ tay tự nhiên.",
+      "tldrVi": "Apple Vision Pro mở ra chuẩn mực giao diện 3D hỗn hợp (Mixed Reality) phục vụ mô phỏng phẫu thuật, thiết kế CAD kiến trúc và đào tạo kỹ thuật không rủi ro.",
+      "economicImpactVi": "Thay thế mô hình vật lý tốn kém trong đào tạo hàng không, y khoa và trình diễn bất động sản cao cấp từ xa.",
+      "prosVi": [
+        "Độ sắc nét văn bản và mô hình 3D cao nhất thị trường thương mại",
+        "Điều khiển bằng mắt + ngón tay trực quan không cần tay cầm"
+      ],
+      "considerationsVi": [
+        "Giá bán và trọng lượng (~600–650g) vẫn là rào cản cho đeo liên tục nhiều giờ",
+        "Pin rời dùng khoảng 2–2.5 giờ mỗi lần sạc"
+      ],
+      "referenceUrl": "https://www.apple.com/apple-vision-pro/",
+      "referenceDomain": "apple.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Hiển thị",
+          "value": "Dual micro-OLED 23 triệu pixel, 90/96/100Hz"
+        },
+        {
+          "label": "Vi xử lý",
+          "value": "Apple M2 + Chip đồng xử lý cảm biến R1 (12ms)"
+        },
+        {
+          "label": "Xác thực sinh trắc",
+          "value": "Optic ID (Quét mống mắt)"
+        },
+        {
+          "label": "Hệ điều hành",
+          "value": "visionOS (hỗ trợ hàng nghìn app iOS & Spatial)"
+        }
+      ]
+    },
+    {
+      "slug": "hyperledger-fabric",
+      "division": "solution",
+      "categorySlug": "distributed-ledger",
+      "titleVi": "Hyperledger Fabric (Sổ cái Phân tán Cấp Doanh nghiệp)",
+      "titleEn": "Hyperledger Fabric (Enterprise Permissioned DLT)",
+      "vendor": "Linux Foundation Decentralized Trust",
+      "releaseYear": "2017–2025",
+      "priceNoteVi": "Mã nguồn mở Apache 2.0 (Chi phí vận hành hạ tầng server/cloud)",
+      "shortDescVi": "Nền tảng sổ cái phân tán có cấp phép (Permissioned DLT) hàng đầu cho ngân hàng, truy xuất nguồn gốc chuỗi cung ứng và liên minh doanh nghiệp.",
+      "tldrVi": "Hyperledger Fabric cho phép các doanh nghiệp chia sẻ sổ cái chung nhưng vẫn giữ kín dữ liệu nhạy cảm qua cơ chế Channels và Private Data Collections.",
+      "economicImpactVi": "Được nhiều tập đoàn tài chính, cảng biển và nông nghiệp lớn triển khai để giảm thời gian đối soát hóa đơn xuyên biên giới từ vài ngày xuống vài giây.",
+      "prosVi": [
+        "Không phụ thuộc biến động giá tiền mã hóa hay phí gas công khai",
+        "Kiến trúc module dễ tích hợp vào hệ thống ERP/Core Banking sẵn có"
+      ],
+      "considerationsVi": [
+        "Đòi hỏi đội ngũ DevOps/Kubernetes có kinh nghiệm vận hành node liên minh",
+        "Tính phi tập trung giới hạn trong nhóm thành viên được cấp phép"
+      ],
+      "referenceUrl": "https://www.lfdecentralizedtrust.org/projects/fabric",
+      "referenceDomain": "lfdecentralizedtrust.org",
+      "docsUrl": "https://hyperledger-fabric.readthedocs.io/",
+      "specs": [
+        {
+          "label": "Mô hình mạng",
+          "value": "Có cấp phép (Permissioned Consortium)"
+        },
+        {
+          "label": "Ngôn ngữ Smart Contract",
+          "value": "Go, Node.js (TypeScript), Java"
+        },
+        {
+          "label": "Cơ chế đồng thuận",
+          "value": "Raft / SmartBFT (tùy biến dạng module)"
+        },
+        {
+          "label": "Quyền riêng tư",
+          "value": "Channels riêng tư & Private Data Collections"
+        }
+      ]
+    },
+    {
+      "slug": "cardano-midnight-enterprise",
+      "division": "solution",
+      "categorySlug": "distributed-ledger",
+      "titleVi": "Cardano & Midnight (Sổ cái Xác minh Hình thức & Bảo mật ZK)",
+      "titleEn": "Cardano & Midnight (Formal Verification & ZK DLT)",
+      "vendor": "Input Output / Cardano Ecosystem",
+      "releaseYear": "2017–2026",
+      "priceNoteVi": "Giao thức công khai mã nguồn mở (Phí giao dịch on-chain cực thấp)",
+      "shortDescVi": "Nền tảng sổ cái nghiên cứu bình duyệt học thuật với mô hình EUTXO xác định, kết hợp chuỗi đối tác Midnight ứng dụng Zero-Knowledge bảo vệ dữ liệu.",
+      "tldrVi": "Cardano giải quyết bài toán phí ổn định, quản trị phi tập trung on-chain (CIP-1694) và mở rộng sang bảo mật dữ liệu doanh nghiệp thông qua Midnight.",
+      "economicImpactVi": "Phù hợp cho bài toán định danh số (DID), phát hành chứng chỉ giáo dục chống giả mạo và tài chính bao trùm với chi phí giao dịch dự đoán trước được.",
+      "prosVi": [
+        "Độ an toàn toán học cao nhờ phương pháp xác minh hình thức (Formal Verification)",
+        "Chưa từng bị gián đoạn mạng (Zero Downtime) từ khi khởi chạy"
+      ],
+      "considerationsVi": [
+        "Mô hình EUTXO đòi hỏi lập trình viên làm quen tư duy khác với EVM (Ethereum)",
+        "Tốc độ phổ cập DeFi chậm hơn các chuỗi EVM thuần túy"
+      ],
+      "referenceUrl": "https://cardano.org/",
+      "referenceDomain": "cardano.org",
+      "docsUrl": "https://docs.cardano.org/",
+      "specs": [
+        {
+          "label": "Cơ chế đồng thuận",
+          "value": "Ouroboros Proof-of-Stake (tiết kiệm năng lượng)"
+        },
+        {
+          "label": "Ngôn ngữ Hợp đồng",
+          "value": "Aiken, Plutus, Marlowe (tài chính), Compact (Midnight)"
+        },
+        {
+          "label": "Quản trị hệ thống",
+          "value": "CIP-1694 (dRep, SPO, Ủy ban Hiến pháp)"
+        },
+        {
+          "label": "Ứng dụng nổi bật",
+          "value": "Định danh số DID, Tài sản thực RWA, Chứng chỉ học thuật"
+        }
+      ]
+    },
+    {
+      "slug": "hedera-hashgraph",
+      "division": "solution",
+      "categorySlug": "distributed-ledger",
+      "titleVi": "Hedera Hashgraph (Mạng Sổ cái aBFT Tốc độ cao)",
+      "titleEn": "Hedera Hashgraph (Enterprise aBFT Ledger)",
+      "vendor": "Hedera Council",
+      "releaseYear": "2019–2025",
+      "priceNoteVi": "Phí giao dịch cố định theo USD (từ $0.0001 / giao dịch)",
+      "shortDescVi": "Mạng sổ cái công khai sử dụng đồ thị Hashgraph đạt đồng thuận aBFT tốc độ >10.000 TPS, xác nhận cuối cùng trong 3–5 giây và trung hòa carbon.",
+      "tldrVi": "Hedera được quản trị bởi hội đồng các tập đoàn lớn (Google, IBM, Dell, Boeing...), tối ưu cho thanh toán vi mô, tín chỉ carbon và nhật ký kiểm toán doanh nghiệp.",
+      "economicImpactVi": "Phí neo theo USD giúp phòng tài chính doanh nghiệp lập dự toán ngân sách công nghệ chính xác mà không sợ giá token tăng đột biến.",
+      "prosVi": [
+        "Tốc độ cực nhanh và phí giao dịch siêu rẻ cố định",
+        "Giảm rủi ro pháp lý nhờ cấu trúc Hội đồng tập đoàn uy tín"
+      ],
+      "considerationsVi": [
+        "Chưa mở rộng hoàn toàn quyền chạy node đồng thuận cho cộng đồng vô danh",
+        "Hệ sinh thái người dùng bán lẻ nhỏ hơn Ethereum/Solana"
+      ],
+      "referenceUrl": "https://hedera.com/",
+      "referenceDomain": "hedera.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Thuật toán đồng thuận",
+          "value": "Hashgraph aBFT (Asynchronous Byzantine Fault Tolerant)"
+        },
+        {
+          "label": "Thông lượng & Độ trễ",
+          "value": "10.000+ TPS, Finality 3–5 giây"
+        },
+        {
+          "label": "Mức tiêu thụ năng lượng",
+          "value": "Carbon-negative (mua bù trừ định kỳ)"
+        },
+        {
+          "label": "Tương thích EVM",
+          "value": "Hỗ trợ Solidity Smart Contracts & Hedera Token Service"
+        }
+      ]
+    },
+    {
+      "slug": "ibm-quantum-platform",
+      "division": "solution",
+      "categorySlug": "quantum-computing",
+      "titleVi": "IBM Quantum Platform (Nền tảng Máy tính Lượng tử Đám mây)",
+      "titleEn": "IBM Quantum Platform (Cloud QPU & Qiskit)",
+      "vendor": "IBM",
+      "releaseYear": "2016–2026",
+      "priceNoteVi": "Gói Open Miễn phí (10 phút QPU/tháng) & Gói Premium Doanh nghiệp",
+      "shortDescVi": "Hệ thống máy tính lượng tử siêu dẫn truy cập qua đám mây (chip Heron 133+ qubit) đi kèm bộ công cụ lập trình Qiskit mã nguồn mở phổ biến nhất thế giới.",
+      "tldrVi": "IBM Quantum cho phép nhà nghiên cứu, sinh viên và doanh nghiệp chạy mạch lượng tử thực tế trên phần cứng QPU thật qua trình duyệt hoặc Python Qiskit.",
+      "economicImpactVi": "Thử nghiệm các bài toán tối ưu hóa danh mục đầu tư tài chính, định tuyến logistics phức tạp và mô phỏng vật liệu pin thế hệ mới.",
+      "prosVi": [
+        "Có gói miễn phí cho học thuật và nhà phát triển tiếp cận QPU thật",
+        "Cộng đồng Qiskit và tài liệu giảng dạy phong phú nhất thế giới"
+      ],
+      "considerationsVi": [
+        "Phần cứng lượng tử hiện tại (NISQ) vẫn có nhiễu, chưa thay thế máy tính cổ điển cho tác vụ thường",
+        "Thời gian chờ hàng đợi (queue) ở gói miễn phí có thể lâu"
+      ],
+      "referenceUrl": "https://quantum.ibm.com/",
+      "referenceDomain": "quantum.ibm.com",
+      "docsUrl": "https://docs.quantum.ibm.com/",
+      "specs": [
+        {
+          "label": "Công nghệ Qubit",
+          "value": "Siêu dẫn (Superconducting Transmon)"
+        },
+        {
+          "label": "Bộ xử lý tiêu biểu",
+          "value": "IBM Heron (133–156 qubits), Condor"
+        },
+        {
+          "label": "Bộ công cụ lập trình",
+          "value": "Qiskit (Python Open Source)"
+        },
+        {
+          "label": "Hình thức truy cập",
+          "value": "IBM Cloud Qiskit Runtime API"
+        }
+      ]
+    },
+    {
+      "slug": "google-quantum-ai",
+      "division": "solution",
+      "categorySlug": "quantum-computing",
+      "titleVi": "Google Quantum AI — Bộ xử lý Willow (Sửa lỗi Lượng tử)",
+      "titleEn": "Google Quantum AI — Willow Processor",
+      "vendor": "Google",
+      "releaseYear": "2024–2025",
+      "priceNoteVi": "Nghiên cứu & Cirq Open-Source (Truy cập phần cứng theo đối tác)",
+      "shortDescVi": "Nền tảng nghiên cứu lượng tử tiên phong đạt cột mốc giảm lỗi theo cấp số nhân khi mở rộng số lượng qubit trên chip Willow 105 qubit.",
+      "tldrVi": "Chip lượng tử Willow của Google chứng minh lần đầu tiên khả năng mở rộng qubit càng lớn thì tỷ lệ lỗi càng giảm, mở đường cho máy tính lượng tử chịu lỗi thương mại.",
+      "economicImpactVi": "Định hình lộ trình trung-dài hạn cho ngành mật mã học hậu lượng tử (PQC) và thiết kế thuốc phân tử ở quy mô nguyên tử.",
+      "prosVi": [
+        "Đạt bước tiến khoa học mang tính cột mốc về sửa lỗi lượng tử (Nature 2024)",
+        "Hệ sinh thái mã nguồn mở Cirq tích hợp tốt với AI/TensorFlow"
+      ],
+      "considerationsVi": [
+        "Chưa mở bán truy cập đám mây đại trà như IBM Quantum hay AWS Braket",
+        "Ứng dụng thương mại rộng rãi vẫn cần lộ trình 5–10 năm tới"
+      ],
+      "referenceUrl": "https://quantumai.google/",
+      "referenceDomain": "quantumai.google",
+      "docsUrl": "https://quantumai.google/cirq",
+      "specs": [
+        {
+          "label": "Bộ xử lý mới nhất",
+          "value": "Google Willow (105 physical qubits)"
+        },
+        {
+          "label": "Đột phá kỹ thuật",
+          "value": "Giảm lỗi theo cấp số nhân (Surface Code)"
+        },
+        {
+          "label": "Phần mềm mô phỏng",
+          "value": "Cirq, OpenFermion, TensorFlow Quantum"
+        }
+      ]
+    },
+    {
+      "slug": "dwave-leap-quantum",
+      "division": "solution",
+      "categorySlug": "quantum-computing",
+      "titleVi": "D-Wave Leap (Đám mây Lượng tử Tối ưu hóa 5.000+ Qubit)",
+      "titleEn": "D-Wave Leap (Quantum Annealing Cloud)",
+      "vendor": "D-Wave Quantum",
+      "releaseYear": "2020–2025",
+      "priceNoteVi": "Gói Developer miễn phí (1 phút QPU) & Gói Doanh nghiệp",
+      "shortDescVi": "Dịch vụ đám mây lượng tử chuyên biệt cho bài toán tối ưu hóa tổ hợp (Quantum Annealing) với hơn 5.000 qubit, đã ứng dụng thực tế tại các tập đoàn logistics.",
+      "tldrVi": "Khác với máy tính lượng tử cổng vạn năng, D-Wave Leap tập trung giải quyết ngay lập tức bài toán sắp lịch ca làm, định tuyến xe tải và tối ưu mạng viễn thông.",
+      "economicImpactVi": "Đã được các hãng bán lẻ, cảng biển và nhà mạng sử dụng thực tế để rút ngắn thời gian xếp lịch vận tải từ hàng giờ xuống vài giây.",
+      "prosVi": [
+        "Mang lại giá trị tối ưu hóa thực tiễn ngay hiện tại mà không cần đợi sửa lỗi toàn phần",
+        "Hybrid Solver xử lý được bài toán doanh nghiệp kích thước lớn"
+      ],
+      "considerationsVi": [
+        "Không phải máy tính lượng tử đa năng (Gate-based), không chạy thuật toán Shor",
+        "Chi phí gói doanh nghiệp cần đánh giá ROI theo quy mô bài toán"
+      ],
+      "referenceUrl": "https://www.dwavesys.com/solutions-and-products/cloud-platform/",
+      "referenceDomain": "dwavesys.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Kiến trúc lượng tử",
+          "value": "Quantum Annealing (Ủ lượng tử)"
+        },
+        {
+          "label": "Quy mô Qubit",
+          "value": "5.000+ Qubits (Hệ thống Advantage)"
+        },
+        {
+          "label": "Bộ giải kết hợp",
+          "value": "Quantum-Classical Hybrid lên tới 1 triệu biến"
+        }
+      ]
+    },
+    {
+      "slug": "aws-cloud-bedrock",
+      "division": "solution",
+      "categorySlug": "cloud-ai-infra",
+      "titleVi": "Amazon Web Services (AWS Cloud & Amazon Bedrock AI)",
+      "titleEn": "Amazon Web Services (AWS Cloud & Bedrock)",
+      "vendor": "Amazon",
+      "releaseYear": "2006–2026",
+      "priceNoteVi": "Trả phí theo mức sử dụng (Free Tier 12 tháng cho tài khoản mới)",
+      "shortDescVi": "Nền tảng điện toán đám mây lớn nhất thế giới với hơn 200 dịch vụ từ máy chủ EC2, lưu trữ S3 đến hạ tầng AI tạo sinh Amazon Bedrock.",
+      "tldrVi": "AWS là xương sống hạ tầng cho hàng triệu startup và tập đoàn toàn cầu nhờ độ phủ vùng máy chủ rộng, chứng chỉ tuân thủ dày đặc và khả năng mở rộng tức thì.",
+      "economicImpactVi": "Biến chi phí đầu tư phòng máy chủ cố định (CAPEX) hàng tỷ đồng thành chi phí vận hành linh hoạt (OPEX) theo lưu lượng người dùng thực tế.",
+      "prosVi": [
+        "Hệ sinh thái dịch vụ và đội ngũ kỹ sư am hiểu AWS đông đảo nhất",
+        "Amazon Bedrock đảm bảo dữ liệu doanh nghiệp không bị dùng để huấn luyện lại model công khai"
+      ],
+      "considerationsVi": [
+        "Cấu trúc tính phí phức tạp, dễ phát sinh hóa đơn cao nếu không đặt cảnh báo ngân sách",
+        "Phí truyền dữ liệu ra ngoài (Egress) cao hơn các nhà cung cấp mới"
+      ],
+      "referenceUrl": "https://aws.amazon.com/",
+      "referenceDomain": "aws.amazon.com",
+      "docsUrl": "https://docs.aws.amazon.com/",
+      "specs": [
+        {
+          "label": "Dịch vụ cốt lõi",
+          "value": "EC2, S3, Lambda, RDS, EKS, SageMaker, Bedrock"
+        },
+        {
+          "label": "Mô hình AI hỗ trợ",
+          "value": "Claude, Llama, Titan, Mistral qua API riêng tư"
+        },
+        {
+          "label": "Chứng chỉ bảo mật",
+          "value": "ISO 27001, SOC 1/2/3, PCI-DSS, HIPAA"
+        }
+      ]
+    },
+    {
+      "slug": "cloudflare-workers-r2",
+      "division": "solution",
+      "categorySlug": "cloud-ai-infra",
+      "titleVi": "Cloudflare Developer Platform (Edge Cloud, Workers & R2)",
+      "titleEn": "Cloudflare Developer Platform (Workers, R2 & AI)",
+      "vendor": "Cloudflare",
+      "releaseYear": "2017–2026",
+      "priceNoteVi": "Gói Free hào phóng & Trả phí không tính phí băng thông ra (Zero Egress)",
+      "shortDescVi": "Nền tảng đám mây biên (Edge Cloud) chạy code gần người dùng nhất tại 330+ thành phố, nổi bật với kho lưu trữ R2 miễn phí băng thông egress.",
+      "tldrVi": "Cloudflare giúp ứng dụng web và API đạt độ trễ cực thấp trên toàn cầu đồng thời cắt giảm mạnh hóa đơn băng thông đám mây nhờ R2 và Workers.",
+      "economicImpactVi": "Giúp doanh nghiệp vừa và nhỏ vận hành nền tảng nội dung, video, AI API toàn cầu với chi phí chỉ bằng 1/5 so với mô hình cloud truyền thống.",
+      "prosVi": [
+        "Chống DDoS tự động đi kèm ngay ở lớp mạng",
+        "Triển khai nhanh gọn, không phải quản trị máy chủ vật lý hay container"
+      ],
+      "considerationsVi": [
+        "Giới hạn thời gian chạy CPU mỗi request trên Workers (không hợp tác vụ nặng hàng giờ)",
+        "Cơ sở dữ liệu D1 phù hợp quy mô vừa, chưa thay thế cụm cluster lớn"
+      ],
+      "referenceUrl": "https://www.cloudflare.com/developer-platform/",
+      "referenceDomain": "cloudflare.com",
+      "docsUrl": "https://developers.cloudflare.com/",
+      "specs": [
+        {
+          "label": "Hạ tầng phân tán",
+          "value": "330+ thành phố trên hơn 120 quốc gia"
+        },
+        {
+          "label": "Tính toán Serverless",
+          "value": "Cloudflare Workers (0ms cold start V8 Isolates)"
+        },
+        {
+          "label": "Lưu trữ dữ liệu",
+          "value": "R2 Object Storage (tương thích S3, 0đ phí egress), D1 SQL"
+        }
+      ]
+    },
+    {
+      "slug": "cloudflare-zero-trust",
+      "division": "solution",
+      "categorySlug": "zero-trust-security",
+      "titleVi": "Cloudflare One (Giải pháp Bảo mật Không tin cậy Zero Trust)",
+      "titleEn": "Cloudflare One (Zero Trust Network Access & SASE)",
+      "vendor": "Cloudflare",
+      "releaseYear": "2020–2026",
+      "priceNoteVi": "Miễn phí cho tối đa 50 người dùng (Free Tier) & Gói Enterprise",
+      "shortDescVi": "Nền tảng Zero Trust thay thế VPN truyền thống, xác thực từng phiên truy cập vào ứng dụng nội bộ dựa trên danh tính và trạng thái bảo mật thiết bị.",
+      "tldrVi": "Cloudflare Zero Trust cho phép nhân viên từ xa truy cập an toàn vào hệ thống nội bộ qua trình duyệt mà không cần mở cổng IP hay cài đặt VPN dễ bị tấn công.",
+      "economicImpactVi": "Loại bỏ điểm yếu chí mạng của VPN truyền thống khi làm việc từ xa, bảo vệ dữ liệu khách hàng và trang quản trị CMS khỏi bị xâm nhập.",
+      "prosVi": [
+        "Gói miễn phí tới 50 nhân sự giúp startup áp dụng chuẩn Zero Trust ngay từ ngày đầu",
+        "Triển khai Cloudflare Tunnel trong 5 phút không cần mở port firewall"
+      ],
+      "considerationsVi": [
+        "Các tính năng nâng cao như DLP chuyên sâu cần nâng lên gói trả phí Enterprise",
+        "Phụ thuộc kết nối qua mạng Cloudflare (cần cấu hình dự phòng hợp lý)"
+      ],
+      "referenceUrl": "https://www.cloudflare.com/zero-trust/",
+      "referenceDomain": "cloudflare.com",
+      "docsUrl": "https://developers.cloudflare.com/cloudflare-one/",
+      "specs": [
+        {
+          "label": "Thành phần cốt lõi",
+          "value": "ZTNA (Access), Secure Web Gateway, Cloudflare Tunnel, DLP"
+        },
+        {
+          "label": "Tích hợp danh tính",
+          "value": "Google Workspace, Microsoft Entra ID, Okta, YubiKey"
+        },
+        {
+          "label": "Bảo vệ trình duyệt",
+          "value": "Remote Browser Isolation (chống mã độc web)"
+        }
+      ]
+    },
+    {
+      "slug": "zscaler-zero-trust-exchange",
+      "division": "solution",
+      "categorySlug": "zero-trust-security",
+      "titleVi": "Zscaler Zero Trust Exchange (Bảo mật Tập đoàn Đa quốc gia)",
+      "titleEn": "Zscaler Zero Trust Exchange (Enterprise SASE)",
+      "vendor": "Zscaler",
+      "releaseYear": "2008–2026",
+      "priceNoteVi": "Báo giá theo quy mô nhân sự Doanh nghiệp (Enterprise SaaS)",
+      "shortDescVi": "Nền tảng bảo mật Zero Trust đám mây hàng đầu thế giới (Gartner Leader) kết nối trực tiếp người dùng – ứng dụng – AI mà không đưa lên mạng nội bộ.",
+      "tldrVi": "Zscaler giúp các tập đoàn hàng chục nghìn nhân sự ẩn hoàn toàn hạ tầng khỏi internet, ngăn chặn phần mềm tống tiền (Ransomware) lây lan ngang trong mạng.",
+      "economicImpactVi": "Giảm thiểu thiệt hại trung bình hàng triệu USD do sự cố rò rỉ dữ liệu và ngừng hoạt động vì Ransomware tại các ngân hàng, tập đoàn sản xuất.",
+      "prosVi": [
+        "Khả năng kiểm soát rò rỉ dữ liệu (DLP) và kiểm duyệt nhân viên dùng AI công cộng cực mạnh",
+        "Loại bỏ hoàn toàn chi phí mua sắm thiết bị tường lửa phần cứng tại các chi nhánh"
+      ],
+      "considerationsVi": [
+        "Chi phí cao, hướng tới doanh nghiệp vừa và lớn (từ vài trăm nhân sự trở lên)",
+        "Cần đội ngũ IT Security chuyên trách để tinh chỉnh chính sách"
+      ],
+      "referenceUrl": "https://www.zscaler.com/platform/zero-trust-exchange",
+      "referenceDomain": "zscaler.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Kiến trúc",
+          "value": "Proxy-based Zero Trust Exchange (ZIA + ZPA + ZDX)"
+        },
+        {
+          "label": "Kiểm tra lưu lượng",
+          "value": "Giải mã & quét TLS/SSL ở tốc độ đường truyền"
+        },
+        {
+          "label": "Chứng nhận",
+          "value": "FedRAMP High, ISO 27001, SOC 2 Type II"
+        }
+      ]
+    },
+    {
+      "slug": "databricks-data-intelligence",
+      "division": "solution",
+      "categorySlug": "big-data-ai-platforms",
+      "titleVi": "Databricks Data Intelligence Platform (Lakehouse & Mosaic AI)",
+      "titleEn": "Databricks Data Intelligence Platform (Lakehouse & AI)",
+      "vendor": "Databricks",
+      "releaseYear": "2013–2026",
+      "priceNoteVi": "Trả phí theo DBU (Databricks Unit) trên AWS / Azure / GCP",
+      "shortDescVi": "Nền tảng hợp nhất Kho dữ liệu (Data Warehouse) và Hồ dữ liệu (Data Lake) với công cụ huấn luyện, tinh chỉnh AI doanh nghiệp Mosaic AI.",
+      "tldrVi": "Databricks giải quyết tình trạng dữ liệu phân mảnh ở các tập đoàn, cho phép đội ngũ Data Engineer và AI dùng chung một nguồn dữ liệu sạch được quản trị bởi Unity Catalog.",
+      "economicImpactVi": "Giúp ngân hàng, chuỗi bán lẻ và sàn TMĐT xây dựng hệ thống gợi ý sản phẩm, chấm điểm tín dụng và phát hiện gian lận theo thời gian thực.",
+      "prosVi": [
+        "Không khóa chặt dữ liệu vào định dạng độc quyền nhờ chuẩn mở Delta Lake / Iceberg",
+        "Hỗ trợ trọn vẹn từ xử lý dữ liệu thô tới triển khai AI Agent"
+      ],
+      "considerationsVi": [
+        "Chi phí tính toán (DBU + Cloud VM) cần tối ưu cấu hình cluster cẩn thận",
+        "Đòi hỏi kỹ sư dữ liệu nắm vững Spark / SQL"
+      ],
+      "referenceUrl": "https://www.databricks.com/product/data-intelligence-platform",
+      "referenceDomain": "databricks.com",
+      "docsUrl": "https://docs.databricks.com/",
+      "specs": [
+        {
+          "label": "Công nghệ lõi mở",
+          "value": "Delta Lake, Apache Spark, MLflow, Unity Catalog"
+        },
+        {
+          "label": "Đa đám mây",
+          "value": "Chạy trên AWS, Microsoft Azure và Google Cloud"
+        },
+        {
+          "label": "Quản trị AI",
+          "value": "Phân quyền chi tiết tới từng dòng/cột dữ liệu & RAG"
+        }
+      ]
+    },
+    {
+      "slug": "snowflake-ai-data-cloud",
+      "division": "solution",
+      "categorySlug": "big-data-ai-platforms",
+      "titleVi": "Snowflake AI Data Cloud (Kho Dữ liệu Đám mây Đàn hồi)",
+      "titleEn": "Snowflake AI Data Cloud",
+      "vendor": "Snowflake",
+      "releaseYear": "2014–2026",
+      "priceNoteVi": "Dùng thử 30 ngày ($400 credit) & Trả phí theo giây sử dụng",
+      "shortDescVi": "Nền tảng kho dữ liệu đám mây tách rời lưu trữ và tính toán, tích hợp Snowflake Cortex AI giúp truy vấn dữ liệu lớn bằng ngôn ngữ tự nhiên.",
+      "tldrVi": "Snowflake nổi tiếng với trải nghiệm SQL đơn giản gần như không cần bảo trì hạ tầng, cho phép chia sẻ dữ liệu tức thì giữa các đối tác kinh doanh mà không cần copy file.",
+      "economicImpactVi": "Rút ngắn thời gian tổng hợp báo cáo tài chính, chuỗi cung ứng toàn cầu từ nhiều ngày xuống vài phút với độ ổn định cao.",
+      "prosVi": [
+        "Vận hành cực kỳ nhàn hạ, tự động bật/tắt tài nguyên tính toán khi có truy vấn",
+        "Tính năng Data Marketplace giúp mua/chia sẻ bộ dữ liệu sạch rất tiện lợi"
+      ],
+      "considerationsVi": [
+        "Chi phí có thể tăng nhanh nếu đội phân tích chạy truy vấn nặng chưa tối ưu",
+        "Khởi đầu vốn mạnh về dữ liệu có cấu trúc (SQL) hơn dữ liệu phi cấu trúc"
+      ],
+      "referenceUrl": "https://www.snowflake.com/en/product/features/ai-data-cloud/",
+      "referenceDomain": "snowflake.com",
+      "docsUrl": "https://docs.snowflake.com/",
+      "specs": [
+        {
+          "label": "Kiến trúc xử lý",
+          "value": "Multi-cluster Shared Data (tính phí theo giây)"
+        },
+        {
+          "label": "AI tích hợp sẵn",
+          "value": "Snowflake Cortex (LLM SQL functions, Document AI)"
+        },
+        {
+          "label": "Hỗ trợ định dạng mở",
+          "value": "Apache Iceberg Tables, Snowpark Python"
+        }
+      ]
+    }
+  ]
+}

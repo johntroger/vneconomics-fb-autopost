@@ -248,29 +248,92 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
     // 4b2. Sàn Công nghệ (/san-cong-nghe/ và /san-cong-nghe/<slug>/)
     elseif (count($segments) >= 1 && $segments[0] === 'san-cong-nghe') {
         $techSlug = count($segments) >= 2 ? vneSanitizeSlug($segments[1]) : '';
+        $techJsonPath = dirname(__DIR__) . '/tech-seo-index.json';
+        $techIndex = file_exists($techJsonPath) ? json_decode((string)@file_get_contents($techJsonPath), true) : null;
+        $techList = is_array($techIndex['items'] ?? null) ? $techIndex['items'] : [];
+        $h = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
+
         if ($techSlug !== '') {
             $techItem = null;
             if ($pdo) {
                 try {
                     $stmt = $pdo->prepare("SELECT * FROM tech_products WHERE slug = :s AND status = 'published' LIMIT 1");
                     $stmt->execute([':s' => $techSlug]);
-                    $techItem = $stmt->fetch() ?: null;
+                    $dbRow = $stmt->fetch() ?: null;
+                    if ($dbRow) {
+                        $payload = json_decode((string)($dbRow['payload_json'] ?? '{}'), true) ?: [];
+                        $techItem = [
+                            'slug' => $dbRow['slug'],
+                            'titleVi' => $dbRow['title_vi'],
+                            'vendor' => $dbRow['vendor'],
+                            'priceNoteVi' => $dbRow['price_note_vi'],
+                            'shortDescVi' => $dbRow['short_desc_vi'],
+                            'tldrVi' => $dbRow['tldr_vi'],
+                            'economicImpactVi' => $payload['economicImpactVi'] ?? '',
+                            'referenceUrl' => $dbRow['reference_url'],
+                            'referenceDomain' => $dbRow['reference_domain'],
+                            'specs' => array_map(static fn($s) => [
+                                'label' => $s['labelVi'] ?? ($s['label'] ?? ''),
+                                'value' => $s['valueVi'] ?? ($s['value'] ?? ''),
+                            ], $payload['specs'] ?? []),
+                        ];
+                    }
                 } catch (\Throwable $e) {}
             }
+            if (!$techItem) {
+                foreach ($techList as $it) {
+                    if (($it['slug'] ?? '') === $techSlug) {
+                        $techItem = $it;
+                        break;
+                    }
+                }
+            }
             if ($techItem) {
-                $title = $techItem['title_vi'] . ' | Sàn Công nghệ VNEconomics';
-                $desc = $techItem['short_desc_vi'] ?: $desc;
-                $h = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
-                $bodyHtml = '<article><h1>' . $h((string)$techItem['title_vi']) . '</h1>'
-                    . '<p><strong>Hãng / Tổ chức:</strong> ' . $h((string)$techItem['vendor']) . '</p>'
+                $itemTitle = (string)($techItem['titleVi'] ?? $techSlug);
+                $title = $itemTitle . ' | Sàn Công nghệ VNEconomics';
+                $desc = (string)($techItem['shortDescVi'] ?: $desc);
+                $tldr = (string)($techItem['tldrVi'] ?? $desc);
+                $specsHtml = '';
+                foreach (($techItem['specs'] ?? []) as $sp) {
+                    if (!empty($sp['label']) && !empty($sp['value'])) {
+                        $specsHtml .= '<li><strong>' . $h((string)$sp['label']) . ':</strong> ' . $h((string)$sp['value']) . '</li>';
+                    }
+                }
+                $bodyHtml = '<article>'
+                    . '<h1>' . $h($itemTitle) . '</h1>'
+                    . '<p><strong>Hãng / Tổ chức:</strong> ' . $h((string)($techItem['vendor'] ?? '')) . ' | <strong>Giá / Mô hình:</strong> ' . $h((string)($techItem['priceNoteVi'] ?? '')) . '</p>'
+                    . '<section><h2>Tóm tắt nhanh (TL;DR)</h2><p><strong>' . $h($tldr) . '</strong></p></section>'
                     . '<p>' . $h($desc) . '</p>'
-                    . '<p><a href="' . $h((string)$techItem['reference_url']) . '" rel="noopener noreferrer">Xem thêm tại nguồn tham khảo chính thức</a></p></article>';
+                    . ($specsHtml !== '' ? '<h2>Thông số Kỹ thuật</h2><ul>' . $specsHtml . '</ul>' : '')
+                    . (!empty($techItem['economicImpactVi']) ? '<h2>Ứng dụng Kinh tế số</h2><p>' . $h((string)$techItem['economicImpactVi']) . '</p>' : '')
+                    . '<p><a href="' . $h((string)($techItem['referenceUrl'] ?? '')) . '" rel="noopener noreferrer">Xem thêm tại trang chính thức (' . $h((string)($techItem['referenceDomain'] ?? '')) . ')</a></p>'
+                    . '<p><small>Biên tập &amp; Kiểm chứng: VNEconomics Tech Research Desk • Cập nhật: T12/2026 (Không bán hàng trực tiếp).</small></p>'
+                    . '</article>';
+
                 $schemas[] = [
                     '@context'    => 'https://schema.org',
                     '@type'       => 'TechArticle',
-                    'headline'    => $techItem['title_vi'],
+                    'headline'    => $itemTitle,
                     'description' => $desc,
                     'url'         => $canonical,
+                    'author'      => ['@type' => 'Organization', 'name' => 'VNEconomics Tech Research Desk'],
+                    'publisher'   => ['@type' => 'Organization', 'name' => 'VNEconomics'],
+                ];
+                $schemas[] = [
+                    '@context'   => 'https://schema.org',
+                    '@type'      => 'FAQPage',
+                    'mainEntity' => [
+                        [
+                            '@type' => 'Question',
+                            'name' => $itemTitle . ' là gì và dùng để làm gì?',
+                            'acceptedAnswer' => ['@type' => 'Answer', 'text' => $tldr],
+                        ],
+                        [
+                            '@type' => 'Question',
+                            'name' => 'Chi phí tham khảo hoặc mô hình thương mại của ' . $itemTitle . ' là gì?',
+                            'acceptedAnswer' => ['@type' => 'Answer', 'text' => (string)($techItem['priceNoteVi'] ?? '')],
+                        ],
+                    ],
                 ];
             } else {
                 $title = ucwords(str_replace('-', ' ', $techSlug)) . ' | Sàn Công nghệ VNEconomics';
@@ -279,13 +342,34 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
         } else {
             $title = 'Sàn Công nghệ — Phần cứng Thương mại & Giải pháp Công nghệ | VNEconomics';
             $desc = 'Khám phá các thiết bị phần cứng đã thương mại hóa (Flycam, Robot, Ví cứng, Máy in 3D) và công nghệ giải pháp (DLT, Lượng tử, Đám mây, Zero Trust) kèm nguồn tham khảo chính thức.';
+            $listItems = [];
+            $linksHtml = '';
+            foreach ($techList as $idx => $it) {
+                $itUrl = $baseUrl . '/san-cong-nghe/' . ($it['slug'] ?? '') . '/';
+                $listItems[] = ['@type' => 'ListItem', 'position' => $idx + 1, 'name' => $it['titleVi'] ?? '', 'url' => $itUrl];
+                $linksHtml .= '<li><a href="' . $h($itUrl) . '">' . $h((string)($it['titleVi'] ?? '')) . '</a> — ' . $h((string)($it['shortDescVi'] ?? '')) . '</li>';
+            }
+            $bodyHtml = '<main><h1>Sàn Công nghệ VNEconomics — Phần cứng Thương mại &amp; Giải pháp</h1><p>' . $h($desc) . '</p><ul>' . $linksHtml . '</ul></main>';
             $schemas[] = [
                 '@context'    => 'https://schema.org',
                 '@type'       => 'CollectionPage',
                 'name'        => $title,
                 'description' => $desc,
                 'url'         => $baseUrl . '/san-cong-nghe/',
+                'mainEntity'  => ['@type' => 'ItemList', 'numberOfItems' => count($listItems), 'itemListElement' => $listItems],
             ];
+            $mFaqs = $techIndex['marketplace_faqs'] ?? [];
+            if (is_array($mFaqs) && !empty($mFaqs)) {
+                $schemas[] = [
+                    '@context' => 'https://schema.org',
+                    '@type' => 'FAQPage',
+                    'mainEntity' => array_map(static fn($f) => [
+                        '@type' => 'Question',
+                        'name' => $f['q'] ?? '',
+                        'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f['a'] ?? ''],
+                    ], $mFaqs),
+                ];
+            }
         }
     }
     // 4c. Hồ sơ Công khai cá nhân (/u/<handle>)

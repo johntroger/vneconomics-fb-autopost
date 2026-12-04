@@ -22,6 +22,7 @@ echo "- [Nghiên cứu Khoa học & Học thuật](https://vneconomics.com/nghie
 echo "## Phân hệ Dữ liệu & Học liệu Mở\n";
 echo "- [Trung tâm Dữ liệu Thị trường](https://vneconomics.com/thi-truong/) (Giá vàng, Crypto, Tỷ giá, Lãi suất, Chứng khoán)\n";
 echo "- [Thư viện 59+ Sách & AI Skills](https://vneconomics.com/thu-vien-sach/)\n";
+echo "- [Sàn Công nghệ — Phần cứng Thương mại & Giải pháp](https://vneconomics.com/san-cong-nghe/) (Flycam, Robot, Ví cứng, Máy in 3D, DLT, Lượng tử, Cloud, Zero Trust)\n";
 echo "- [Sàn AI Skills cho AI Agents](https://vneconomics.com/ai-skills/) (Kho SKILL.md Make-in-VNE & Top GitHub Repos)\n";
 echo "- [Phòng Thí nghiệm AI, Học máy Kinh tế & Pipeline Dữ liệu](https://vneconomics.com/mo-phong/ai-data-lab/) (Scaling Laws, ROC/AUC, RAG Tokenomics & Drift PSI)\n";
 echo "- [Hội đồng Phản biện Khoa học & Liêm chính Q1](https://vneconomics.com/mo-phong/hoi-dong-khoa-hoc/) (Research Gap, Tâm trắc CR/AVE/HTMT, APA 7 + Crossref DOI & Bình duyệt 4 vòng)\n";
@@ -38,6 +39,21 @@ if (file_exists($skillsJsonPath)) {
         foreach ($skillSlice as $sk) {
             $tldr = $full && !empty($sk['tldrAnswer']) ? ': ' . str_replace(["\r", "\n"], ' ', $sk['tldrAnswer']) : '';
             echo "- [{$sk['title']}](https://vneconomics.com/ai-skills/{$sk['slug']}/){$tldr}\n";
+        }
+        echo "\n";
+    }
+}
+
+$techJsonPath = dirname(__DIR__) . '/tech-seo-index.json';
+if (file_exists($techJsonPath)) {
+    $techData = json_decode((string)@file_get_contents($techJsonPath), true);
+    $techList = $techData['items'] ?? [];
+    if (!empty($techList)) {
+        echo "## Sàn Công nghệ (Hardware & Enterprise Solutions)\n";
+        $techSlice = $full ? $techList : array_slice($techList, 0, 12);
+        foreach ($techSlice as $it) {
+            $tldr = $full && !empty($it['tldrVi']) ? ': ' . str_replace(["\r", "\n"], ' ', $it['tldrVi']) : '';
+            echo "- [{$it['titleVi']}](https://vneconomics.com/san-cong-nghe/{$it['slug']}/){$tldr}\n";
         }
         echo "\n";
     }

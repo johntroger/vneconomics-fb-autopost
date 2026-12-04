@@ -16,6 +16,7 @@ import {
   FileText,
   Filter,
   GitCompareArrows,
+  HelpCircle,
   Info,
   KeyRound,
   Layers,
@@ -36,6 +37,7 @@ import {
   getTechCategoryBySlug,
   TECH_CATEGORIES,
   TECH_COST_LABELS,
+  TECH_MALL_FAQS,
   TECH_MATURITY_LABELS,
   TECH_PRODUCTS,
   type TechCategorySlug,
@@ -100,6 +102,31 @@ function getAverageScore(item: TechProductItem): string {
   const s = item.scores;
   const avg = (s.maturity + s.deployEase + s.costEfficiency + s.security + s.economicImpact) / 5;
   return avg.toFixed(1);
+}
+
+function buildProductFaqs(item: TechProductItem, isEn: boolean): Array<{ q: string; a: string }> {
+  const title = isEn ? item.titleEn : item.titleVi;
+  const tldr = isEn ? item.tldrEn : item.tldrVi;
+  const price = isEn ? item.priceNoteEn : item.priceNoteVi;
+  const cons = (isEn ? item.considerationsEn : item.considerationsVi).join('; ');
+  if (isEn) {
+    return [
+      { q: `What is ${title} used for?`, a: tldr },
+      { q: `What is the reference cost or licensing model for ${title}?`, a: price },
+      {
+        q: `What should organizations consider before adopting ${title}?`,
+        a: cons || 'Review official vendor documentation and compliance requirements prior to deployment.',
+      },
+    ];
+  }
+  return [
+    { q: `${title} là gì và dùng để làm gì?`, a: tldr },
+    { q: `Chi phí tham khảo hoặc mô hình thương mại của ${title} là gì?`, a: price },
+    {
+      q: `Cần lưu ý gì trước khi đầu tư hoặc triển khai ${title}?`,
+      a: cons || 'Cần đối chiếu tài liệu kỹ thuật chính thức từ nhà cung cấp trước khi triển khai thực tế.',
+    },
+  ];
 }
 
 const TechVisualCover: React.FC<{
@@ -347,6 +374,60 @@ export const TechMallPage: React.FC = () => {
     [savedSlugs, products],
   );
 
+  const seoJsonLd = useMemo(() => {
+    const siteUrl = 'https://vneconomics.com';
+    if (activeProduct) {
+      const pFaqs = buildProductFaqs(activeProduct, isEn);
+      return [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'TechArticle',
+          headline: isEn ? activeProduct.titleEn : activeProduct.titleVi,
+          description: isEn ? activeProduct.shortDescEn : activeProduct.shortDescVi,
+          url: `${siteUrl}/san-cong-nghe/${activeProduct.slug}/`,
+          author: { '@type': 'Organization', name: 'VNEconomics Tech Research Desk', url: siteUrl },
+          publisher: { '@type': 'Organization', name: 'VNEconomics', url: siteUrl },
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: pFaqs.map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: { '@type': 'Answer', text: f.a },
+          })),
+        },
+      ];
+    }
+    return [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: isEn ? 'VNEconomics Tech Mall' : 'Sàn Công nghệ VNEconomics',
+        url: `${siteUrl}/san-cong-nghe/`,
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: products.length,
+          itemListElement: products.slice(0, 30).map((p, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            name: isEn ? p.titleEn : p.titleVi,
+            url: `${siteUrl}/san-cong-nghe/${p.slug}/`,
+          })),
+        },
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: TECH_MALL_FAQS.map((f) => ({
+          '@type': 'Question',
+          name: isEn ? f.qEn : f.qVi,
+          acceptedAnswer: { '@type': 'Answer', text: isEn ? f.aEn : f.aVi },
+        })),
+      },
+    ];
+  }, [activeProduct, products, isEn]);
+
   useSEO({
     title: activeProduct
       ? isEn
@@ -363,6 +444,7 @@ export const TechMallPage: React.FC = () => {
         ? 'E-commerce-style Tech Discovery Mall showcasing commercialized hardware (Drones, Robotics, Hardware Wallets, 3D Printers) and enterprise solutions (DLT, Quantum, Cloud, Zero Trust) with direct official reference links.'
         : 'Sàn công nghệ tra cứu theo trải nghiệm TMĐT: Phần cứng thương mại hóa (Flycam, Robot, Ví cứng, Máy in 3D) và Công nghệ giải pháp (Sổ cái phân tán, Lượng tử, Đám mây, Zero Trust) kèm link tham khảo chính thức.',
     canonicalPath: activeProduct ? `/san-cong-nghe/${activeProduct.slug}/` : '/san-cong-nghe/',
+    jsonLd: seoJsonLd,
   });
 
   // ============================================================================
@@ -497,6 +579,11 @@ export const TechMallPage: React.FC = () => {
                   </div>
                 ))}
               </div>
+              <p className="text-[10px] text-ink-500 dark:text-ink-400 leading-relaxed pt-1 border-t border-paper-200 dark:border-ink-800">
+                {isEn
+                  ? 'Editorial methodology: Synthesized by VNEconomics Tech Research Desk from official vendor specs, industry benchmarks, and commercial adoption. Last verified: Dec 2026.'
+                  : 'Phương pháp đánh giá: Ban biên tập VNEconomics Tech Research Desk tổng hợp từ tài liệu kỹ thuật chính hãng, chuẩn công nghiệp và mức độ phổ cập thị trường. Kiểm chứng: T12/2026.'}
+              </p>
             </div>
           </div>
 
@@ -750,6 +837,25 @@ export const TechMallPage: React.FC = () => {
             </div>
           </section>
         )}
+
+        {/* Product AEO FAQ Section */}
+        <section className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-6 space-y-4">
+          <h2 className="font-serif text-lg font-bold flex items-center gap-2">
+            <HelpCircle className="w-5 h-5 text-[#146EBE]" />
+            {isEn ? 'Frequently Asked Questions (AEO)' : 'Câu hỏi thường gặp (AEO)'}
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {buildProductFaqs(activeProduct, isEn).map((faq) => (
+              <div
+                key={faq.q}
+                className="p-4 rounded-xl bg-paper-100 dark:bg-ink-950 border border-paper-200 dark:border-ink-800 space-y-1.5"
+              >
+                <h3 className="text-xs font-bold text-ink-950 dark:text-paper-50">{faq.q}</h3>
+                <p className="text-xs text-ink-600 dark:text-ink-400 leading-relaxed">{faq.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
       </div>
     );
   }
@@ -1278,6 +1384,30 @@ export const TechMallPage: React.FC = () => {
           )}
         </div>
       </div>
+
+      {/* Marketplace AEO FAQ & E-E-A-T Verification Footer */}
+      <section className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="font-serif text-lg font-bold flex items-center gap-2">
+            <HelpCircle className="w-5 h-5 text-[#146EBE]" />
+            {isEn ? 'Frequently Asked Questions — VNE Tech Mall' : 'Câu hỏi thường gặp về Sàn Công nghệ'}
+          </h2>
+          <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
+            {isEn ? 'Curated by VNEconomics Tech Research Desk • T12/2026' : 'Biên tập: VNEconomics Tech Research Desk • Kiểm chứng: T12/2026'}
+          </span>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {TECH_MALL_FAQS.map((faq) => (
+            <div
+              key={faq.qEn}
+              className="p-4 rounded-xl bg-paper-100 dark:bg-ink-950 border border-paper-200 dark:border-ink-800 space-y-1.5"
+            >
+              <h3 className="text-xs font-bold text-ink-950 dark:text-paper-50">{isEn ? faq.qEn : faq.qVi}</h3>
+              <p className="text-xs text-ink-600 dark:text-ink-400 leading-relaxed">{isEn ? faq.aEn : faq.aVi}</p>
+            </div>
+          ))}
+        </div>
+      </section>
 
       {/* Compare Drawer (Up to 3 items) */}
       {compareOpen && (

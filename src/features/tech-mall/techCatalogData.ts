@@ -1182,6 +1182,27 @@ export const TECH_COST_LABELS: Record<'vi' | 'en', Record<TechCostModel, string>
   },
 };
 
+export const TECH_MALL_FAQS: Array<{ qVi: string; aVi: string; qEn: string; aEn: string }> = [
+  {
+    qVi: 'Sàn Công nghệ VNEconomics có bán hàng trực tiếp hay thu phí trung gian không?',
+    aVi: 'Không. Sàn Công nghệ VNEconomics là danh mục tra cứu phi giao dịch (0đ), được thiết kế theo trải nghiệm sàn TMĐT để bạn dễ lọc, so sánh thông số phần cứng và giải pháp công nghệ, sau đó bấm nút "Xem thêm" để truy cập trực tiếp website chính hãng hoặc tài liệu kỹ thuật gốc.',
+    qEn: 'Does VNEconomics Tech Mall sell hardware or charge intermediary fees?',
+    aEn: 'No. VNEconomics Tech Mall is a zero-checkout discovery catalog modeled after e-commerce UX for filtering and comparing specs, linking directly to official vendor websites and documentation via the Explore button.',
+  },
+  {
+    qVi: 'Mức giá phần cứng hiển thị trên Sàn Công nghệ được tính như thế nào?',
+    aVi: 'Mức giá phần cứng (nếu có) chỉ là giá bán lẻ tham khảo trên thị trường tại thời điểm đăng bài, không phải báo giá cố định hay cam kết bán hàng. Với nhóm Công nghệ Giải pháp, sàn hiển thị mô hình thương mại như Mã nguồn mở, Pay-as-you-go hoặc Enterprise SaaS.',
+    qEn: 'How are hardware prices displayed on the Tech Mall?',
+    aEn: 'Listed hardware prices are market reference estimates at the time of publication, not binding retail quotes. For Enterprise Solutions, the catalog displays licensing models such as Open Source, Cloud Pay-as-you-go, or Enterprise SaaS.',
+  },
+  {
+    qVi: 'Thang điểm đánh giá 5 tiêu chí (/10) trên mỗi công nghệ được xác định ra sao?',
+    aVi: 'Điểm số do VNEconomics Tech Research Desk tổng hợp đánh giá biên tập dựa trên 5 trục: Độ chín thương mại, Dễ triển khai, Hiệu quả chi phí, Bảo mật & Tin cậy, và Tác động Kinh tế số từ tài liệu kỹ thuật chính thức và mức độ ứng dụng thực tiễn.',
+    qEn: 'How is the 5-axis editorial benchmark score (/10) calculated?',
+    aEn: 'Scores are curated by the VNEconomics Tech Research Desk across five axes: Commercial Maturity, Ease of Deployment, Cost Efficiency, Security & Reliability, and Digital Economy Impact based on official specs and real-world adoption.',
+  },
+];
+
 export function getTechCategoryBySlug(slug: TechCategorySlug): TechCategoryMeta | undefined {
   return TECH_CATEGORIES.find((c) => c.slug === slug);
 }
