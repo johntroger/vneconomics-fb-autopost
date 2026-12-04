@@ -3,6 +3,7 @@ import { BATCH_1_CORE_EXPANSION } from './data/batch1CoreExpansion.ts';
 import { BATCH_2_NEW_CATEGORIES } from './data/batch2NewCategories.ts';
 import { BATCH_3_MED_AI_FINTECH } from './data/batch3MedAiFintech.ts';
 import { BATCH_4_DIGITAL_TWIN_ESG } from './data/batch4DigitalTwinEsg.ts';
+import { BATCH_5_VIETNAM_AND_DEPTH } from './data/batch5VietnamAndDepth.ts';
 import type { TechProductItem } from './techTypes.ts';
 
 export * from './techTypes.ts';
@@ -13,6 +14,7 @@ export const TECH_PRODUCTS: TechProductItem[] = [
   ...BATCH_2_NEW_CATEGORIES,
   ...BATCH_3_MED_AI_FINTECH,
   ...BATCH_4_DIGITAL_TWIN_ESG,
+  ...BATCH_5_VIETNAM_AND_DEPTH,
 ];
 
 export function getTechProductBySlug(slug: string): TechProductItem | undefined {
