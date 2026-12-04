@@ -59,7 +59,7 @@ type PdpTab = 'overview' | 'specs' | 'economy' | 'pros_cons';
 
 const SAVED_STORAGE_KEY = 'vne_tech_mall_saved_v1';
 const COMPARE_STORAGE_KEY = 'vne_tech_mall_compare_v1';
-const PAGE_SIZE = 18;
+const PAGE_SIZE = 20;
 
 function readStoredSlugs(key: string): string[] {
   try {
@@ -1246,7 +1246,7 @@ export const TechMallPage: React.FC = () => {
               </p>
             </div>
           ) : viewMode === 'grid' ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
               {paginatedItems.map((item) => {
                 const isComparing = compareSlugs.includes(item.slug);
                 const isSaved = savedSlugs.includes(item.slug);
@@ -1263,33 +1263,33 @@ export const TechMallPage: React.FC = () => {
                         <TechVisualCover item={item} isEn={isEn} />
                       </Link>
 
-                      <div className="p-4 space-y-2.5">
-                        <div className="flex items-center justify-between gap-2 text-[11px]">
+                      <div className="p-3 space-y-2">
+                        <div className="flex items-center justify-between gap-1.5 text-[10px]">
                           <span className="font-bold uppercase tracking-wide text-[#0F766E] dark:text-emerald-400 truncate">
-                            {item.vendor} • {isEn ? item.originCountryEn : item.originCountryVi}
+                            {item.vendor}
                           </span>
                           <span className="inline-flex items-center gap-0.5 font-bold text-amber-500 shrink-0 tabular-nums">
-                            <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                            <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
                             {avgScore}
                           </span>
                         </div>
 
                         <Link to={`/san-cong-nghe/${item.slug}/`} className="block">
-                          <h2 className="text-sm font-bold text-ink-950 dark:text-paper-50 group-hover:text-[#146EBE] line-clamp-2 min-h-[2.5rem]">
+                          <h2 className="text-xs sm:text-[13px] font-bold text-ink-950 dark:text-paper-50 group-hover:text-[#146EBE] line-clamp-2 min-h-[2.25rem] leading-snug">
                             {isEn ? item.titleEn : item.titleVi}
                           </h2>
                         </Link>
 
-                        <p className="text-xs text-ink-600 dark:text-ink-400 line-clamp-2 min-h-[2rem]">
+                        <p className="text-[11px] text-ink-600 dark:text-ink-400 line-clamp-2 min-h-[2rem]">
                           {isEn ? item.shortDescEn : item.shortDescVi}
                         </p>
 
-                        {/* 3 Key Highlights */}
+                        {/* 2-3 Key Highlights */}
                         <div className="flex flex-wrap gap-1">
-                          {highlights.slice(0, 3).map((hl) => (
+                          {highlights.slice(0, 2).map((hl) => (
                             <span
                               key={hl}
-                              className="px-2 py-0.5 rounded bg-paper-100 dark:bg-ink-800 text-[10px] font-semibold text-ink-700 dark:text-ink-300 border border-paper-200 dark:border-ink-700"
+                              className="px-1.5 py-0.5 rounded bg-paper-100 dark:bg-ink-800 text-[9px] font-semibold text-ink-700 dark:text-ink-300 border border-paper-200 dark:border-ink-700 truncate max-w-full"
                             >
                               {hl}
                             </span>
@@ -1297,31 +1297,32 @@ export const TechMallPage: React.FC = () => {
                         </div>
 
                         {/* Price / Commercial Positioning */}
-                        <div className="pt-1 text-xs font-bold text-[#146EBE] dark:text-sky-400 line-clamp-1">
+                        <div className="pt-0.5 text-[11px] font-bold text-[#146EBE] dark:text-sky-400 line-clamp-1">
                           {isEn ? item.priceNoteEn : item.priceNoteVi}
                         </div>
                       </div>
                     </div>
 
                     {/* Footer Action Bar (Compare + Save + Xem thêm Reference Link) */}
-                    <div className="px-4 py-3 border-t border-paper-200 dark:border-ink-800 bg-paper-100/50 dark:bg-ink-950/40 flex items-center justify-between gap-2">
-                      <div className="flex items-center gap-1.5">
+                    <div className="px-3 py-2.5 border-t border-paper-200 dark:border-ink-800 bg-paper-100/50 dark:bg-ink-950/40 flex items-center justify-between gap-1.5">
+                      <div className="flex items-center gap-1">
                         <button
                           type="button"
                           onClick={() => toggleCompare(item.slug)}
                           title={isEn ? 'Compare up to 3' : 'So sánh tối đa 3'}
-                          className={`px-2.5 py-1.5 rounded-lg text-[11px] font-bold inline-flex items-center gap-1 border transition-colors ${
+                          aria-label={isEn ? 'Compare' : 'So sánh'}
+                          className={`p-1.5 rounded-lg text-[10px] font-bold inline-flex items-center gap-1 border transition-colors ${
                             isComparing
                               ? 'border-[#146EBE] bg-[#146EBE]/10 text-[#146EBE]'
                               : 'border-paper-300 dark:border-ink-700 text-ink-600 dark:text-ink-300 hover:border-[#146EBE]'
                           }`}
                         >
-                          <GitCompareArrows className="w-3 h-3" />
-                          {isComparing ? (isEn ? 'Added' : 'Đã chọn') : isEn ? 'Compare' : 'So sánh'}
+                          <GitCompareArrows className="w-3.5 h-3.5" />
                         </button>
                         <button
                           type="button"
                           onClick={() => toggleSaved(item.slug)}
+                          title={isEn ? 'Save' : 'Lưu quan tâm'}
                           aria-label={isEn ? 'Save' : 'Lưu quan tâm'}
                           className={`p-1.5 rounded-lg border transition-colors ${
                             isSaved
@@ -1333,10 +1334,10 @@ export const TechMallPage: React.FC = () => {
                         </button>
                       </div>
 
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex items-center gap-1">
                         <Link
                           to={`/san-cong-nghe/${item.slug}/`}
-                          className="px-2.5 py-1.5 rounded-lg border border-[#146EBE]/40 text-[#146EBE] dark:text-sky-300 text-[11px] font-bold hover:bg-[#146EBE]/5"
+                          className="px-2 py-1 rounded-lg border border-[#146EBE]/40 text-[#146EBE] dark:text-sky-300 text-[10px] font-bold hover:bg-[#146EBE]/5 whitespace-nowrap"
                         >
                           {isEn ? 'Details' : 'Chi tiết'}
                         </Link>
@@ -1344,10 +1345,10 @@ export const TechMallPage: React.FC = () => {
                           href={item.referenceUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="px-3 py-1.5 rounded-lg bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-[11px] font-bold inline-flex items-center gap-1 shadow-xs transition-colors"
+                          className="px-2.5 py-1 rounded-lg bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-[10px] font-bold inline-flex items-center gap-1 shadow-xs transition-colors whitespace-nowrap"
                         >
                           <span>{isEn ? 'Explore' : 'Xem thêm'}</span>
-                          <ExternalLink className="w-3 h-3" />
+                          <ExternalLink className="w-2.5 h-2.5" />
                         </a>
                       </div>
                     </div>
