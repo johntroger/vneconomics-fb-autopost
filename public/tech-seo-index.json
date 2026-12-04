@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-04T05:38:57.208Z",
-  "count": 84,
+  "generatedAt": "2026-12-04T05:42:43.778Z",
+  "count": 114,
   "marketplace_faqs": [
     {
       "q": "Sàn Công nghệ VNEconomics có bán hàng trực tiếp hay thu phí trung gian không?",
@@ -3081,6 +3081,1026 @@
         {
           "label": "Ngôn ngữ",
           "value": "Python (độc lập, không phụ thuộc nặng thư viện ngoài)"
+        }
+      ]
+    },
+    {
+      "slug": "oura-ring-gen4",
+      "division": "hardware",
+      "categorySlug": "medtech-wearables",
+      "titleVi": "Oura Ring 4 (Nhẫn Thông minh Theo dõi Giấc ngủ & Sinh trắc học)",
+      "titleEn": "Oura Ring 4 (Smart Biometric & Sleep Tracking Ring)",
+      "vendor": "ŌURA",
+      "releaseYear": "2024–2026",
+      "priceNoteVi": "~8.800.000₫ (Giá tham khảo bản Titanium tại thời điểm đăng bài T12/2026)",
+      "shortDescVi": "Nhẫn titan tích hợp cảm biến PPG đa bước sóng chìm hoàn toàn bên trong, theo dõi nhịp tim, HRV, nhiệt độ da, SpO2 và chất lượng giấc ngủ 24/7.",
+      "tldrVi": "Oura Ring 4 đo lường chỉ số phục hồi cơ thể (Readiness) và phát hiện sớm dấu hiệu căng thẳng/ốm sốt trước khi có triệu chứng rõ ràng với pin tới 8 ngày.",
+      "economicImpactVi": "Được nhiều doanh nghiệp và tổ chức y tế sử dụng trong các chương trình chăm sóc sức khỏe nhân sự và nghiên cứu dịch tễ học từ xa.",
+      "prosVi": [
+        "Nhẹ và kín đáo, không gây vướng víu khi ngủ như đồng hồ thông minh",
+        "Độ chính xác đo nhịp tim nghỉ và HRV ban đêm thuộc top đầu thị trường"
+      ],
+      "considerationsVi": [
+        "Yêu cầu thuê bao ứng dụng Oura Membership ~$5.99/tháng để xem phân tích sâu",
+        "Không có màn hình hiển thị thông báo hoặc GPS độc lập"
+      ],
+      "referenceUrl": "https://ouraring.com/product/rings/oura-ring-4",
+      "referenceDomain": "ouraring.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Cảm biến",
+          "value": "Đỏ & Hồng ngoại SpO2, PPG xanh/hồng ngoại, Nhiệt kế, Gia tốc"
+        },
+        {
+          "label": "Độ bền & Pin",
+          "value": "Chống nước 100m, Pin 5–8 ngày"
+        }
+      ]
+    },
+    {
+      "slug": "dexcom-g7-cgm",
+      "division": "hardware",
+      "categorySlug": "medtech-wearables",
+      "titleVi": "Dexcom G7 (Cảm biến Đo Đường huyết Liên tục CGM Thời gian thực)",
+      "titleEn": "Dexcom G7 (Real-Time Continuous Glucose Monitor)",
+      "vendor": "Dexcom",
+      "releaseYear": "2023–2026",
+      "priceNoteVi": "~2.200.000₫ / Cảm biến 10 ngày (Tham khảo tại T12/2026)",
+      "shortDescVi": "Thiết bị dán da siêu nhỏ tự động đo nồng độ đường huyết mỗi 5 phút không cần chích máu ngón tay, đồng bộ trực tiếp lên điện thoại và Apple Watch.",
+      "tldrVi": "Dexcom G7 giúp bệnh nhân tiểu đường và bác sĩ theo dõi biến động đường huyết liên tục 24/7, cảnh báo hạ/tăng đường huyết nguy hiểm tức thì.",
+      "economicImpactVi": "Giảm mạnh tỷ lệ nhập viện cấp cứu do biến chứng tiểu đường và tối ưu hóa phác đồ dinh dưỡng cá nhân hóa.",
+      "prosVi": [
+        "Kích thước nhỏ hơn 60% so với thế hệ G6, tích hợp cả bộ phát vào miếng dán",
+        "Kết nối trực tiếp với bơm insulin tự động và Apple Watch"
+      ],
+      "considerationsVi": [
+        "Là vật tư tiêu hao thay mới mỗi 10 ngày nên chi phí hàng tháng cao nếu không có bảo hiểm y tế",
+        "Cần tham khảo ý kiến bác sĩ chuyên khoa khi điều chỉnh thuốc"
+      ],
+      "referenceUrl": "https://www.dexcom.com/en-us/g7-cgm-system",
+      "referenceDomain": "dexcom.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Thời gian khởi động",
+          "value": "30 phút (nhanh nhất phân khúc CGM)"
+        },
+        {
+          "label": "Chống nước & Dùng",
+          "value": "10 ngày + 12 giờ gia hạn, chống nước IP28 (2.4m)"
+        }
+      ]
+    },
+    {
+      "slug": "butterfly-iq3-ultrasound",
+      "division": "hardware",
+      "categorySlug": "medtech-wearables",
+      "titleVi": "Butterfly iQ3 (Máy Siêu âm Cầm tay Toàn thân Trên một Chip Bán dẫn)",
+      "titleEn": "Butterfly iQ3 (Single-Probe Semiconductor Handheld Ultrasound)",
+      "vendor": "Butterfly Network",
+      "releaseYear": "2024–2026",
+      "priceNoteVi": "~98.000.000₫ + Thuê bao Phần mềm Y tế (Tham khảo T12/2026)",
+      "shortDescVi": "Đầu dò siêu âm bỏ túi thay thế tinh thể áp điện bằng chip bán dẫn Ultrasound-on-Chip thế hệ 3, cắm vào iPad/iPhone để siêu âm toàn thân.",
+      "tldrVi": "Butterfly iQ3 biến chiếc máy siêu âm xe đẩy hàng trăm triệu đồng thành thiết bị cầm tay có AI hỗ trợ định hướng lát cắt cho bác sĩ tuyến cơ sở.",
+      "economicImpactVi": "Phổ cập chẩn đoán hình ảnh tới trạm y tế xã, xe cứu thương và phòng khám vùng sâu nơi không đủ ngân sách mua máy siêu âm lớn.",
+      "prosVi": [
+        "Một đầu dò duy nhất làm được cả siêu âm tim, bụng, phổi, mạch máu",
+        "Tích hợp Tele-guidance cho phép bác sĩ tuyến trên hướng dẫn trực tiếp từ xa"
+      ],
+      "considerationsVi": [
+        "Yêu cầu gói thuê bao phần mềm hàng năm để mở khóa công cụ AI và lưu trữ đám mây",
+        "Thiết bị y tế chuyên dụng dành cho bác sĩ/nhân viên y tế được cấp phép"
+      ],
+      "referenceUrl": "https://www.butterflynetwork.com/iq3",
+      "referenceDomain": "butterflynetwork.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nghệ lõi",
+          "value": "Chip CMUT thế hệ 3 (dải tần 1–12 MHz trên 1 đầu dò)"
+        },
+        {
+          "label": "Chế độ AI",
+          "value": "Tự động tính thể tích bàng quang, phân suất tống máu tim"
+        }
+      ]
+    },
+    {
+      "slug": "withings-body-scan",
+      "division": "hardware",
+      "categorySlug": "medtech-wearables",
+      "titleVi": "Withings Body Scan (Trạm Theo dõi Sức khỏe Đo ECG & Thần kinh)",
+      "titleEn": "Withings Body Scan (Connected Health Station with 6-Lead ECG)",
+      "vendor": "Withings",
+      "releaseYear": "2023–2026",
+      "priceNoteVi": "~10.200.000₫ (Giá tham khảo tại thời điểm đăng bài T12/2026)",
+      "shortDescVi": "Cân sức khỏe thông minh có tay cầm kéo lên tích hợp điện tâm đồ 6 chuyển đạo (ECG), phân tích thành phần cơ-mỡ từng vùng và đo tuổi mạch máu.",
+      "tldrVi": "Withings Body Scan phát hiện sớm rung nhĩ (AFib), rối loạn thần kinh ngoại biên và mất cân bằng cơ-mỡ chỉ trong 90 giây đứng cân mỗi sáng.",
+      "economicImpactVi": "Giúp người cao tuổi và người có nguy cơ tim mạch theo dõi chỉ số lâm sàng tại nhà, xuất báo cáo PDF gửi bác sĩ gia đình.",
+      "prosVi": [
+        "Đo phân tách mỡ nội tạng và cơ bắp riêng từng tay, chân, thân mình",
+        "Pin sạc USB-C dùng tới 12 tháng mới cần sạc lại"
+      ],
+      "considerationsVi": [
+        "Giá cao hơn nhiều so với cân điện tử BIA thông thường",
+        "Không dùng cho người đang cấy máy tạo nhịp tim (Pacemaker)"
+      ],
+      "referenceUrl": "https://www.withings.com/us/en/body-scan",
+      "referenceDomain": "withings.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Chỉ số đo lường",
+          "value": "Cân nặng (±50g), ECG 6-lead, Tuổi mạch máu, Sức khỏe thần kinh, Cơ/Mỡ từng chi"
+        },
+        {
+          "label": "Kết nối",
+          "value": "Wi-Fi & Bluetooth tự động đồng bộ Apple Health / Google Health"
+        }
+      ]
+    },
+    {
+      "slug": "apple-watch-ultra-2",
+      "division": "hardware",
+      "categorySlug": "medtech-wearables",
+      "titleVi": "Apple Watch Ultra 2 (Đồng hồ Sinh trắc học ECG & Phát hiện Ngưng thở khi ngủ)",
+      "titleEn": "Apple Watch Ultra 2 (Rugged Biometric & Sleep Apnea Smartwatch)",
+      "vendor": "Apple",
+      "releaseYear": "2023–2026",
+      "priceNoteVi": "~21.500.000₫ (Giá tham khảo tại thời điểm đăng bài T12/2026)",
+      "shortDescVi": "Đồng hồ vỏ Titan chuẩn quân đội tích hợp cảm biến ECG, cảnh báo nhịp tim bất thường, phát hiện ngã/va chạm xe và theo dõi ngưng thở khi ngủ.",
+      "tldrVi": "Apple Watch Ultra 2 kết hợp hệ sinh thái HealthKit lớn nhất thế giới với khả năng cảnh báo cấp cứu y tế tự động và pin 36–72 giờ.",
+      "economicImpactVi": "Là thiết bị thu thập dữ liệu phổ biến nhất trong các thử nghiệm lâm sàng phi tập trung và chương trình bảo hiểm sức khỏe chủ động.",
+      "prosVi": [
+        "Tính năng phát hiện té ngã và gọi cấp cứu SOS thực sự cứu nhiều mạng người",
+        "Hệ sinh thái ứng dụng y tế HealthKit phong phú"
+      ],
+      "considerationsVi": [
+        "Chỉ hoạt động với iPhone (không hỗ trợ Android)",
+        "Pin 2–3 ngày vẫn ngắn hơn đồng hồ thể thao chuyên dụng Garmin"
+      ],
+      "referenceUrl": "https://www.apple.com/apple-watch-ultra-2/",
+      "referenceDomain": "apple.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Tính năng y tế",
+          "value": "ECG, Cảnh báo nhịp tim, Ngưng thở khi ngủ, Nhiệt độ cổ tay"
+        },
+        {
+          "label": "Độ bền",
+          "value": "EN13319 lặn 40m, chống nước 100m, MIL-STD 810H"
+        }
+      ]
+    },
+    {
+      "slug": "abbott-freestyle-libre-3",
+      "division": "hardware",
+      "categorySlug": "medtech-wearables",
+      "titleVi": "Abbott FreeStyle Libre 3 (Cảm biến Đường huyết Nhỏ nhất Thế giới)",
+      "titleEn": "Abbott FreeStyle Libre 3 (World’s Smallest 14-Day CGM Sensor)",
+      "vendor": "Abbott",
+      "releaseYear": "2022–2026",
+      "priceNoteVi": "~1.800.000₫ / Cảm biến 14 ngày (Tham khảo tại T12/2026)",
+      "shortDescVi": "Cảm biến đường huyết liên tục kích thước chỉ bằng 2 đồng xu xếp chồng, truyền dữ liệu từng phút qua Bluetooth trong suốt 14 ngày liên tiếp.",
+      "tldrVi": "FreeStyle Libre 3 giữ thị phần CGM lớn nhất toàn cầu nhờ kích thước siêu mỏng, thời gian sử dụng 14 ngày và chi phí hợp lý.",
+      "economicImpactVi": "Giúp hàng triệu bệnh nhân tiểu đường kiểm soát chỉ số HbA1c hiệu quả với chi phí hàng tháng thấp hơn các đối thủ.",
+      "prosVi": [
+        "Siêu mỏng 2.9mm gần như không cảm thấy khi dán trên bắp tay",
+        "Chu kỳ 14–15 ngày giảm số lần phải thay cảm biến mỗi tháng"
+      ],
+      "considerationsVi": [
+        "Thời gian khởi động ban đầu mất 60 phút (lâu hơn Dexcom G7 30 phút)",
+        "Không hỗ trợ hiệu chuẩn thủ công bằng máy đo máu đầu ngón tay"
+      ],
+      "referenceUrl": "https://www.freestyle.abbott/us-en/products/freestyle-libre-3.html",
+      "referenceDomain": "freestyle.abbott",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Chu kỳ đo",
+          "value": "Mỗi 1 phút tự động qua Bluetooth (phạm vi 10m)"
+        },
+        {
+          "label": "Thời hạn cảm biến",
+          "value": "14 ngày (bản Libre 3 Plus lên tới 15 ngày)"
+        }
+      ]
+    },
+    {
+      "slug": "alivecor-kardiamobile-6l",
+      "division": "hardware",
+      "categorySlug": "medtech-wearables",
+      "titleVi": "AliveCor KardiaMobile 6L (Máy Điện tâm đồ 6 Chuyển đạo Bỏ túi)",
+      "titleEn": "AliveCor KardiaMobile 6L (Pocket 6-Lead Personal ECG)",
+      "vendor": "AliveCor",
+      "releaseYear": "2020–2026",
+      "priceNoteVi": "~3.300.000₫ (Giá tham khảo tại thời điểm đăng bài T12/2026)",
+      "shortDescVi": "Thanh cảm biến nhỏ bằng chiếc bật lửa ghi lại điện tâm đồ 6 chuyển đạo chuẩn y khoa trong 30 giây bằng cách chạm hai ngón tay và đặt lên đầu gối/mắt cá.",
+      "tldrVi": "KardiaMobile 6L là thiết bị điện tâm đồ cá nhân được bác sĩ tim mạch khuyên dùng nhiều nhất để phát hiện rung nhĩ, nhịp nhanh và nhịp chậm tức thì.",
+      "economicImpactVi": "Giảm số lần bệnh nhân tim mạch phải đi lại phòng khám chỉ để đo ECG kiểm tra khi thấy hồi hộp trống ngực thoáng qua.",
+      "prosVi": [
+        "Rẻ hơn nhiều so với đồng hồ thông minh nhưng cho ra 6 chuyển đạo thay vì 1 chuyển đạo",
+        "Dùng được với cả điện thoại Android và iOS"
+      ],
+      "considerationsVi": [
+        "Là thiết bị đo chủ động (phải lấy ra chạm tay), không theo dõi liên tục khi ngủ",
+        "Một số tính năng phân tích nâng cao cần gói KardiaCare"
+      ],
+      "referenceUrl": "https://www.kardia.com/kardiamobile6l",
+      "referenceDomain": "kardia.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Chuyển đạo ECG",
+          "value": "I, II, III, aVL, aVR, aVF"
+        },
+        {
+          "label": "Pin & Kết nối",
+          "value": "Pin cúc áo CR2016 dùng ~12 tháng, Bluetooth"
+        }
+      ]
+    },
+    {
+      "slug": "whoop-4-biometric",
+      "division": "hardware",
+      "categorySlug": "medtech-wearables",
+      "titleVi": "WHOOP 4.0 (Dây đeo Tối ưu Phục hồi & Huấn luyện Thể chất AI)",
+      "titleEn": "WHOOP 4.0 (Screenless 24/7 Recovery & Strain Wearable)",
+      "vendor": "WHOOP",
+      "releaseYear": "2021–2026",
+      "priceNoteVi": "~6.000.000₫/năm (Mô hình Thuê bao bao gồm phần cứng — T12/2026)",
+      "shortDescVi": "Dây đeo không màn hình đo liên tục 5 chỉ số sinh trắc học để tính điểm Tải vận động (Strain) và Phục hồi (Recovery) kèm trợ lý WHOOP Coach AI.",
+      "tldrVi": "WHOOP 4.0 tiên phong mô hình thuê bao phần cứng (Hardware-as-a-Service), có bộ sạc trượt chống nước gắn trực tiếp lên tay mà không cần tháo dây.",
+      "economicImpactVi": "Được nhiều CLB thể thao chuyên nghiệp và doanh nghiệp công nghệ dùng để phòng ngừa kiệt sức (Burnout) và chấn thương.",
+      "prosVi": [
+        "Sạc pin ngay khi đang đeo giúp dữ liệu không bao giờ bị ngắt quãng",
+        "Không màn hình nên không gây xao nhãng bởi thông báo điện thoại"
+      ],
+      "considerationsVi": [
+        "Ngừng đóng thuê bao thì dây đeo không còn sử dụng được",
+        "Chi phí duy trì hàng năm cao hơn mua đứt vòng đeo phổ thông"
+      ],
+      "referenceUrl": "https://www.whoop.com/",
+      "referenceDomain": "whoop.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Cảm biến",
+          "value": "5 LED PPG, Nhiệt độ da, SpO2, Gia tốc kế 3 trục"
+        },
+        {
+          "label": "Quản trị đội nhóm",
+          "value": "WHOOP Unite theo dõi sức khỏe đội ngũ/vận động viên"
+        }
+      ]
+    },
+    {
+      "slug": "garmin-fenix-8-pro",
+      "division": "hardware",
+      "categorySlug": "medtech-wearables",
+      "titleVi": "Garmin fēnix 8 (Đồng hồ GPS Sinh trắc học Đa môn Pin nhiều tuần)",
+      "titleEn": "Garmin fēnix 8 (Multi-Week GPS & Biometric Multisport Watch)",
+      "vendor": "Garmin",
+      "releaseYear": "2024–2026",
+      "priceNoteVi": "~26.000.000₫ (Giá tham khảo tại thời điểm đăng bài T12/2026)",
+      "shortDescVi": "Đồng hồ thể thao và sinh trắc học cao cấp với ECG, Body Battery, bản đồ địa hình ngoại tuyến và thời lượng pin lên tới 16–48 ngày.",
+      "tldrVi": "Garmin fēnix 8 là chuẩn mực phần cứng theo dõi sinh trắc học và định vị ngoài trời cho vận động viên, kỹ sư thực địa và hàng không.",
+      "economicImpactVi": "Phục vụ đội ngũ khảo sát địa chất, kiểm lâm, hàng hải và các dự án nghiên cứu sức khỏe dài ngày không có nguồn sạc.",
+      "prosVi": [
+        "Pin vượt trội nhiều tuần giúp đeo liên tục không lo hết pin giữa chuyến công tác",
+        "Không thu phí thuê bao hàng tháng cho các chỉ số sức khỏe"
+      ],
+      "considerationsVi": [
+        "Kích thước dày và nặng hơn đồng hồ thời trang văn phòng",
+        "Giá bán khởi điểm cao"
+      ],
+      "referenceUrl": "https://www.garmin.com/en-US/p/1228429",
+      "referenceDomain": "garmin.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Định vị",
+          "value": "Multi-band GPS + GLONASS + Galileo (SatIQ)"
+        },
+        {
+          "label": "Chống nước & Lặn",
+          "value": "10 ATM + nút bấm chống rò rỉ lặn sâu 40m"
+        }
+      ]
+    },
+    {
+      "slug": "eight-sleep-pod-4",
+      "division": "hardware",
+      "categorySlug": "medtech-wearables",
+      "titleVi": "Eight Sleep Pod 4 (Hệ thống Đệm Điều nhiệt AI Theo dõi Giấc ngủ)",
+      "titleEn": "Eight Sleep Pod 4 (AI Thermoregulating Smart Mattress Cover)",
+      "vendor": "Eight Sleep",
+      "releaseYear": "2024–2026",
+      "priceNoteVi": "~65.000.000₫ (Giá tham khảo bản Pod 4 tại T12/2026)",
+      "shortDescVi": "Tấm phủ đệm thông minh điều chỉnh nhiệt độ nước từ 13°C đến 43°C độc lập hai bên giường theo từng giai đoạn giấc ngủ và tự động nâng đầu chống ngáy.",
+      "tldrVi": "Eight Sleep Pod 4 theo dõi sinh trắc học hoàn toàn không cần đeo thiết bị lên người, tối ưu giấc ngủ sâu bằng AI điều nhiệt tự động.",
+      "economicImpactVi": "Cải thiện chất lượng phục hồi giấc ngủ và năng suất làm việc cho lãnh đạo doanh nghiệp, vận động viên và khách sạn cao cấp.",
+      "prosVi": [
+        "Đo sinh trắc học thụ động hoàn toàn — chỉ cần nằm ngủ bình thường",
+        "Hai vợ chồng cài đặt được hai mức nhiệt độ hoàn toàn khác nhau"
+      ],
+      "considerationsVi": [
+        "Chi phí cao và yêu cầu thuê bao Autopilot hàng năm",
+        "Thiết bị tuần hoàn nước cần đặt thêm bộ Hub cạnh giường"
+      ],
+      "referenceUrl": "https://www.eightsleep.com/pod-4/",
+      "referenceDomain": "eightsleep.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nghệ điều nhiệt",
+          "value": "Tuần hoàn nước êm <26 dB, điều chỉnh 2 bên giường riêng biệt"
+        },
+        {
+          "label": "Cảm biến không tiếp xúc",
+          "value": "Nhịp tim, Nhịp thở, HRV, Chu kỳ ngủ & Phát hiện ngáy"
+        }
+      ]
+    },
+    {
+      "slug": "nvidia-dgx-spark",
+      "division": "hardware",
+      "categorySlug": "ai-workstations-servers",
+      "titleVi": "NVIDIA DGX Spark (Siêu máy tính AI Để bàn 1 PFLOPs Bộ nhớ 128GB)",
+      "titleEn": "NVIDIA DGX Spark (Personal 1 PFLOPs AI Supercomputer)",
+      "vendor": "NVIDIA",
+      "releaseYear": "2025–2026",
+      "priceNoteVi": "~100.000.000₫ (Giá tham khảo ~$3,999 tại thời điểm đăng bài T12/2026)",
+      "shortDescVi": "Máy tính AI mini dùng siêu chip Grace Blackwell GB10 với 128GB bộ nhớ hợp nhất, chạy và tinh chỉnh mô hình AI tới 200 tỷ tham số ngay trên bàn làm việc.",
+      "tldrVi": "NVIDIA DGX Spark đưa sức mạnh siêu máy tính 1.000 TOPS AI vào hộp máy nhỏ gọn cắm điện bàn làm việc, chạy Private LLM không cần cloud.",
+      "economicImpactVi": "Giúp công ty luật, tài chính, y tế và nhóm R&D chạy mô hình AI cỡ lớn hoàn toàn ngoại tuyến, bảo mật dữ liệu tuyệt đối và không tốn phí API.",
+      "prosVi": [
+        "128GB bộ nhớ hợp nhất giúp nạp trọn mô hình AI lớn mà card GPU phổ thông không chứa nổi",
+        "Tích hợp sẵn ConnectX-7 ghép 2 máy để chạy mô hình tới 405B tham số"
+      ],
+      "considerationsVi": [
+        "Chạy hệ điều hành NVIDIA DGX OS (Linux ARM), không dùng để chơi game Windows",
+        "Băng thông bộ nhớ LPDDR5x thấp hơn GPU trung tâm dữ liệu HBM3e"
+      ],
+      "referenceUrl": "https://www.nvidia.com/en-us/products/workstations/dgx-spark/",
+      "referenceDomain": "nvidia.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Siêu chip",
+          "value": "NVIDIA GB10 Grace Blackwell (CPU 20-core ARM + Blackwell GPU)"
+        },
+        {
+          "label": "Bộ nhớ & Kết nối",
+          "value": "128GB LPDDR5x hợp nhất + ConnectX-7 ghép đôi 2 máy"
+        }
+      ]
+    },
+    {
+      "slug": "apple-mac-studio-m3-ultra",
+      "division": "hardware",
+      "categorySlug": "ai-workstations-servers",
+      "titleVi": "Apple Mac Studio (M3 Ultra / M4 Max — Máy trạm AI Bộ nhớ tới 512GB)",
+      "titleEn": "Apple Mac Studio (Unified Memory Local LLM Workstation)",
+      "vendor": "Apple",
+      "releaseYear": "2025–2026",
+      "priceNoteVi": "~55.000.000₫ – 250.000.000₫ (Tùy cấu hình RAM 36GB–512GB, T12/2026)",
+      "shortDescVi": "Máy trạm nhỏ gọn siêu êm với kiến trúc bộ nhớ hợp nhất băng thông >800 GB/s lên tới 512GB RAM, chạy mượt các mô hình DeepSeek/Llama khổng lồ bằng MLX.",
+      "tldrVi": "Apple Mac Studio bản Ultra là máy trạm để bàn duy nhất hỗ trợ tới 512GB VRAM hợp nhất mà chỉ tiêu thụ điện ngang bóng đèn khi nhàn rỗi.",
+      "economicImpactVi": "Là lựa chọn yêu thích của các studio sáng tạo, lập trình viên và doanh nghiệp vừa muốn máy trạm dựng phim 8K vừa chạy AI nội bộ.",
+      "prosVi": [
+        "Chạy êm gần như không tiếng động và tiết kiệm điện vượt trội server GPU rời",
+        "Thư viện Apple MLX tối ưu chạy Llama/Qwen/DeepSeek rất nhanh"
+      ],
+      "considerationsVi": [
+        "Không hỗ trợ CUDA của NVIDIA cho các pipeline huấn luyện PyTorch truyền thống",
+        "RAM hàn chết không nâng cấp sau khi mua"
+      ],
+      "referenceUrl": "https://www.apple.com/mac-studio/",
+      "referenceDomain": "apple.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Kiến trúc bộ nhớ",
+          "value": "Unified Memory chia sẻ trực tiếp cho GPU (tới 512GB)"
+        },
+        {
+          "label": "Cổng kết nối",
+          "value": "Thunderbolt 5 (120 Gbps), 10Gb Ethernet, HDMI 2.1"
+        }
+      ]
+    },
+    {
+      "slug": "supermicro-hgx-h200-server",
+      "division": "hardware",
+      "categorySlug": "ai-workstations-servers",
+      "titleVi": "Supermicro SYS-821GE-TNHR (Máy chủ AI 8× NVIDIA H200 / Blackwell)",
+      "titleEn": "Supermicro 8-GPU NVIDIA HGX H200 AI Server",
+      "vendor": "Supermicro",
+      "releaseYear": "2024–2026",
+      "priceNoteVi": "Báo giá Trung tâm Dữ liệu (~8–10 tỷ₫+, Tham khảo T12/2026)",
+      "shortDescVi": "Máy chủ 8U chuẩn trung tâm dữ liệu trang bị 8 GPU NVIDIA HGX H200 (tổng 1.128 GB HBM3e VRAM) kết nối NVLink 900 GB/s cho AI Factory.",
+      "tldrVi": "Supermicro 8-GPU HGX là khối xây dựng phần cứng tiêu chuẩn của các cụm AI Cloud, nhà mạng viễn thông và tập đoàn huấn luyện LLM.",
+      "economicImpactVi": "Giúp tập đoàn viễn thông, ngân hàng và trung tâm dữ liệu quốc gia xây dựng hạ tầng chủ quyền AI (Sovereign AI) tại chỗ.",
+      "prosVi": [
+        "Tốc độ bộ nhớ HBM3e 4.8 TB/s mỗi GPU giúp phục vụ hàng nghìn người dùng đồng thời",
+        "Tùy chọn làm mát bằng khí hoặc chất lỏng (Direct Liquid Cooling)"
+      ],
+      "considerationsVi": [
+        "Tiêu thụ điện ~10 kW/máy, đòi hỏi hạ tầng tủ rack nguồn 3 pha và làm mát chuyên dụng",
+        "Chi phí đầu tư nhiều tỷ đồng cho mỗi node"
+      ],
+      "referenceUrl": "https://www.supermicro.com/en/products/system/gpu/8u/sys-821ge-tnhr",
+      "referenceDomain": "supermicro.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Cấu hình GPU",
+          "value": "8× NVIDIA H200 SXM 141GB HBM3e + NVSwitch"
+        },
+        {
+          "label": "Mạng tốc độ cao",
+          "value": "Lên tới 8× 400Gb/s InfiniBand / RoCEv2 Ethernet"
+        }
+      ]
+    },
+    {
+      "slug": "dell-poweredge-xe9680",
+      "division": "hardware",
+      "categorySlug": "ai-workstations-servers",
+      "titleVi": "Dell PowerEdge XE9680 (Máy chủ AI Doanh nghiệp Chuẩn Quản trị iDRAC)",
+      "titleEn": "Dell PowerEdge XE9680 (Enterprise 8-Way GPU AI Server)",
+      "vendor": "Dell Technologies",
+      "releaseYear": "2023–2026",
+      "priceNoteVi": "Báo giá Doanh nghiệp Dell Technologies (Tham khảo T12/2026)",
+      "shortDescVi": "Máy chủ 6U bán chạy nhất lịch sử Dell với 8 GPU NVIDIA H100/H200/B200 hoặc AMD MI300X, tích hợp bảo mật phần cứng Cyber Resilient iDRAC9.",
+      "tldrVi": "Dell PowerEdge XE9680 kết hợp hiệu năng AI cực đại với quy trình bảo hành, thay thế linh kiện toàn cầu và bảo mật phần cứng chuẩn ngân hàng.",
+      "economicImpactVi": "Giảm rủi ro vận hành cho ngân hàng và tập đoàn lớn nhờ dịch vụ hỗ trợ phần cứng tại chỗ 24/7 của Dell.",
+      "prosVi": [
+        "Linh hoạt chọn GPU NVIDIA hoặc AMD Instinct MI300X trên cùng nền tảng",
+        "Công cụ quản trị từ xa OpenManage/iDRAC thân thiện với đội IT truyền thống"
+      ],
+      "considerationsVi": [
+        "Chi phí cao hơn các hãng ODM thuần túy",
+        "Yêu cầu tủ rack chiều sâu lớn và nguồn điện công nghiệp"
+      ],
+      "referenceUrl": "https://www.dell.com/en-us/shop/ipovw/poweredge-xe9680",
+      "referenceDomain": "dell.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Khung máy & CPU",
+          "value": "6U, Dual Intel Xeon Scalable Gen 4/5"
+        },
+        {
+          "label": "Bảo mật phần cứng",
+          "value": "Silicon Root of Trust, Cryptographic Verification, iDRAC9"
+        }
+      ]
+    },
+    {
+      "slug": "synology-ds1823xs-plus",
+      "division": "hardware",
+      "categorySlug": "ai-workstations-servers",
+      "titleVi": "Synology DiskStation DS1823xs+ (Máy chủ Lưu trữ NAS Doanh nghiệp 8 Khay)",
+      "titleEn": "Synology DS1823xs+ (8-Bay Enterprise Desktop NAS Server)",
+      "vendor": "Synology",
+      "releaseYear": "2023–2026",
+      "priceNoteVi": "~49.000.000₫ (Chưa gồm ổ cứng — Tham khảo tại T12/2026)",
+      "shortDescVi": "Thiết bị lưu trữ mạng 8 khay ổ cứng, cổng mạng 10GbE tích hợp, chạy hệ điều hành DSM bảo vệ dữ liệu Snapshot chống mã hóa tống tiền (Immutable Backups).",
+      "tldrVi": "Synology DS1823xs+ giúp văn phòng, studio và doanh nghiệp SME tự tạo đám mây lưu trữ riêng (Private Cloud) không tốn phí thuê bao hàng tháng.",
+      "economicImpactVi": "Tiết kiệm hàng trăm triệu đồng chi phí lưu trữ Google Drive/Dropbox doanh nghiệp trong 5 năm và kiểm soát dữ liệu tại chỗ.",
+      "prosVi": [
+        "Hệ điều hành DSM cực kỳ dễ dùng, sao lưu tự động cả Microsoft 365 & Google Workspace",
+        "Tính năng WriteOnce chống xóa sửa bảo vệ bản sao lưu khỏi Ransomware"
+      ],
+      "considerationsVi": [
+        "Dòng xs+ ưu tiên ổ cứng Synology Enterprise để đảm bảo tương thích tối đa",
+        "Chưa bao gồm giá ổ cứng HDD/SSD"
+      ],
+      "referenceUrl": "https://www.synology.com/en-global/products/DS1823xs+",
+      "referenceDomain": "synology.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "CPU & RAM",
+          "value": "AMD Ryzen V1780B 4-core, 8GB ECC (nâng tới 32GB)"
+        },
+        {
+          "label": "Phần mềm miễn phí",
+          "value": "Synology Drive, Active Backup (M365/Google/PC), Docker"
+        }
+      ]
+    },
+    {
+      "slug": "lenovo-thinkstation-px",
+      "division": "hardware",
+      "categorySlug": "ai-workstations-servers",
+      "titleVi": "Lenovo ThinkStation PX (Máy trạm Đua 2 CPU + 4 GPU Chuyên sâu)",
+      "titleEn": "Lenovo ThinkStation PX (Dual-CPU 4-GPU AI Workstation)",
+      "vendor": "Lenovo",
+      "releaseYear": "2023–2026",
+      "priceNoteVi": "Từ ~180.000.000₫+ (Tùy cấu hình GPU — Tham khảo T12/2026)",
+      "shortDescVi": "Máy trạm cao cấp hợp tác thiết kế cùng Aston Martin, hỗ trợ tới 2 CPU Xeon 120 nhân, 4TB RAM và tối đa 4 card đồ họa NVIDIA RTX 6000 Ada.",
+      "tldrVi": "Lenovo ThinkStation PX là lựa chọn đầu bảng cho kỹ sư AI, mô phỏng vật lý CAE, dựng phim 3D và gắn rack 4U khi cần mở rộng.",
+      "economicImpactVi": "Cho phép đội ngũ R&D tinh chỉnh mô hình AI và mô phỏng kỹ thuật phức tạp ngay tại văn phòng mà không cần thuê cloud GPU liên tục.",
+      "prosVi": [
+        "Thiết kế tản nhiệt khí động học cực tốt khi chạy 4 GPU đầy tải",
+        "Khay ổ cứng tháo lắp mặt trước không cần dụng cụ"
+      ],
+      "considerationsVi": [
+        "Trọng lượng nặng (~30+ kg) và giá rất cao khi lắp đủ 4 GPU Ada",
+        "Độ ồn quạt lớn hơn máy trạm 1 GPU khi chạy full tải"
+      ],
+      "referenceUrl": "https://www.lenovo.com/us/en/p/workstations/thinkstation-p-series/thinkstation-px-workstation/len102s0013",
+      "referenceDomain": "lenovo.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Khả năng mở rộng",
+          "value": "4× GPU double-wide + 9× PCIe slots + nguồn dự phòng 1850W"
+        },
+        {
+          "label": "Chứng nhận ISV",
+          "value": "Autodesk, Dassault, Ansys, Siemens NX, NVIDIA AI"
+        }
+      ]
+    },
+    {
+      "slug": "hp-z8-fury-g5",
+      "division": "hardware",
+      "categorySlug": "ai-workstations-servers",
+      "titleVi": "HP Z8 Fury G5 (Máy trạm 1 Socket 56 Nhân + 4 GPU Độ ổn định cao)",
+      "titleEn": "HP Z8 Fury G5 (56-Core 4-GPU Enterprise AI Workstation)",
+      "vendor": "HP",
+      "releaseYear": "2023–2026",
+      "priceNoteVi": "Từ ~150.000.000₫+ (Tùy cấu hình — Tham khảo T12/2026)",
+      "shortDescVi": "Máy trạm 1 CPU Intel Xeon W-3400/W-3500 lên tới 60 nhân, hỗ trợ 4 GPU RTX 6000 Ada, 2TB DDR5 ECC và bảo mật BIOS tự phục hồi HP Sure Start.",
+      "tldrVi": "HP Z8 Fury G5 tối ưu độ trễ bộ nhớ đơn socket cho các bài toán khoa học dữ liệu, đồ họa 3D và suy luận AI tại chỗ.",
+      "economicImpactVi": "Phù hợp cho viện nghiên cứu, công ty dầu khí phân tích địa chấn và phòng AI doanh nghiệp cần độ ổn định 24/7.",
+      "prosVi": [
+        "Kiến trúc 1 CPU tránh độ trễ NUMA giữa 2 socket trong nhiều phần mềm kỹ thuật",
+        "Tính năng bảo mật phần cứng HP Wolf Security hàng đầu"
+      ],
+      "considerationsVi": [
+        "Chi phí cấu hình đầy đủ rất cao",
+        "Cần nguồn điện ổn định với công suất nguồn kép tới 2250W"
+      ],
+      "referenceUrl": "https://www.hp.com/us-en/workstations/z8-fury.html",
+      "referenceDomain": "hp.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Bộ nhớ RAM",
+          "value": "16 khe DDR5 ECC (lên tới 2TB)"
+        },
+        {
+          "label": "Lưu trữ NVMe",
+          "value": "4 khay NVMe tháo nóng mặt trước + RAID"
+        }
+      ]
+    },
+    {
+      "slug": "amd-instinct-mi300x-platform",
+      "division": "hardware",
+      "categorySlug": "ai-workstations-servers",
+      "titleVi": "AMD Instinct MI300X (Bộ tăng tốc AI 192GB HBM3 Băng thông 5.3 TB/s)",
+      "titleEn": "AMD Instinct MI300X (192GB HBM3 Data Center AI Accelerator)",
+      "vendor": "AMD",
+      "releaseYear": "2024–2026",
+      "priceNoteVi": "Phần cứng Server OEM & Thuê Cloud GPU (~$2–$3/giờ/GPU, T12/2026)",
+      "shortDescVi": "Chip tăng tốc AI trang bị 192GB bộ nhớ HBM3 trên mỗi GPU, cho phép chạy trọn vẹn mô hình Llama 70B hoặc 405B chỉ trên một số ít GPU qua ROCm.",
+      "tldrVi": "AMD Instinct MI300X là đối trọng cạnh tranh trực tiếp với NVIDIA H100/H200 trong mảng suy luận LLM nhờ dung lượng VRAM khổng lồ 192GB/chip.",
+      "economicImpactVi": "Tạo cạnh tranh giá lành mạnh cho thị trường Cloud GPU toàn cầu, giúp doanh nghiệp AI giảm 20–40% chi phí phục vụ mô hình LLM.",
+      "prosVi": [
+        "Dung lượng VRAM lớn nhất phân khúc giúp chứa mô hình lớn ít phải chia nhỏ (Tensor Parallelism)",
+        "Được Microsoft Azure, Meta và Oracle triển khai ở quy mô lớn"
+      ],
+      "considerationsVi": [
+        "Hệ sinh thái phần mềm ROCm vẫn đang tiếp tục thu hẹp khoảng cách tối ưu hóa so với NVIDIA CUDA",
+        "Chủ yếu tiếp cận qua máy chủ OEM hoặc thuê Cloud GPU"
+      ],
+      "referenceUrl": "https://www.amd.com/en/products/accelerators/instinct/mi300/mi300x.html",
+      "referenceDomain": "amd.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Bộ nhớ GPU",
+          "value": "192GB HBM3 (tổng 1.536 GB trên hệ thống 8-GPU OAM)"
+        },
+        {
+          "label": "Tương thích AI",
+          "value": "PyTorch, vLLM, TensorFlow qua AMD ROCm 6+"
+        }
+      ]
+    },
+    {
+      "slug": "qnap-tvs-h1688x-nas",
+      "division": "hardware",
+      "categorySlug": "ai-workstations-servers",
+      "titleVi": "QNAP TVS-h1688X (NAS Doanh nghiệp 16 Khay ZFS & Khe cắm GPU AI)",
+      "titleEn": "QNAP TVS-h1688X (16-Bay QuTS hero ZFS NAS with GPU Expansion)",
+      "vendor": "QNAP",
+      "releaseYear": "2021–2026",
+      "priceNoteVi": "~78.000.000₫ (Chưa gồm ổ cứng — Tham khảo tại T12/2026)",
+      "shortDescVi": "Máy chủ lưu trữ 16 khay dùng hệ thống tệp ZFS tự sửa lỗi dữ liệu (Bit-rot protection), tích hợp 2 cổng 10GbE và 2 khe PCIe lắp thêm GPU/25GbE.",
+      "tldrVi": "QNAP TVS-h1688X kết hợp lưu trữ dung lượng lớn chuẩn ZFS với khả năng chạy máy ảo và nhận diện hình ảnh AI trực tiếp trên NAS.",
+      "economicImpactVi": "Tối ưu chi phí phần cứng khi gộp máy chủ lưu trữ dữ liệu thô, máy chủ ảo hóa nhẹ và trạm nén video vào một thiết bị duy nhất.",
+      "prosVi": [
+        "Hệ thống tệp ZFS bảo vệ toàn vẹn dữ liệu chống lỗi âm thầm (Silent Corruption)",
+        "Hỗ trợ gắn thêm card mạng 25GbE/100GbE hoặc card đồ họa"
+      ],
+      "considerationsVi": [
+        "Tính năng ZFS Deduplication yêu cầu nâng cấp RAM ECC cao (64–128GB)",
+        "Cần cấu hình tường lửa và VPN bảo mật cẩn thận khi mở truy cập từ xa"
+      ],
+      "referenceUrl": "https://www.qnap.com/en/product/tvs-h1688x",
+      "referenceDomain": "qnap.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "CPU & RAM",
+          "value": "Intel Xeon W-1250 6-core, 32GB ECC (tối đa 128GB)"
+        },
+        {
+          "label": "Hệ thống tệp",
+          "value": "QuTS hero (ZFS với chống trùng lặp Deduplication)"
+        }
+      ]
+    },
+    {
+      "slug": "framework-desktop-ai",
+      "division": "hardware",
+      "categorySlug": "ai-workstations-servers",
+      "titleVi": "Framework Desktop (Máy tính Mini AI Mô-đun 128GB RAM Dễ sửa chữa)",
+      "titleEn": "Framework Desktop (Modular 128GB Unified AI Mini-PC)",
+      "vendor": "Framework",
+      "releaseYear": "2025–2026",
+      "priceNoteVi": "~50.000.000₫ (Tham khảo bản Ryzen AI Max+ 395 128GB tại T12/2026)",
+      "shortDescVi": "Máy tính để bàn Mini-ITX 4.5 lít dùng chip AMD Ryzen AI Max+ 395 với 128GB bộ nhớ hợp nhất chia sẻ tới 96GB cho GPU chạy AI cục bộ và dễ thay thế linh kiện.",
+      "tldrVi": "Framework Desktop kết hợp triết lý phần cứng bền vững dễ tự nâng cấp với khả năng chạy mô hình AI 70B cục bộ ở mức giá ~$1,999.",
+      "economicImpactVi": "Mang lại lựa chọn chạy Local LLM 70B giá rẻ hơn một nửa so với Mac Studio bản cao cấp và chạy được cả Windows lẫn Linux.",
+      "prosVi": [
+        "Chạy Linux/Windows x86 phổ thông với chi phí/GB VRAM cực kỳ hấp dẫn",
+        "Dùng chuẩn linh kiện PC phổ thông dễ thay thế quạt, nguồn, ổ cứng"
+      ],
+      "considerationsVi": [
+        "Băng thông bộ nhớ (~256 GB/s) chậm hơn Apple M3 Ultra nên tốc độ sinh token chậm hơn",
+        "RAM LPDDR5x hàn trên mainboard để đạt băng thông 256-bit"
+      ],
+      "referenceUrl": "https://frame.work/desktop",
+      "referenceDomain": "frame.work",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "APU & AI",
+          "value": "AMD Ryzen AI Max+ 395 (16 nhân Zen 5 + 40 CU RDNA 3.5 + NPU 50 TOPS)"
+        },
+        {
+          "label": "Khả năng mở rộng",
+          "value": "Chuẩn Mini-ITX, PSU SFX, 2× M.2 NVMe, 5Gb Ethernet"
+        }
+      ]
+    },
+    {
+      "slug": "stripe-financial-infrastructure",
+      "division": "solution",
+      "categorySlug": "fintech-payments-regtech",
+      "titleVi": "Stripe (Hạ tầng API Thanh toán Toàn cầu & Billing Doanh nghiệp)",
+      "titleEn": "Stripe (Global Financial Infrastructure & Payment APIs)",
+      "vendor": "Stripe",
+      "releaseYear": "2011–2026",
+      "priceNoteVi": "Phí theo giao dịch (từ 2.9% + $0.30/giao dịch thẻ quốc tế — T12/2026)",
+      "shortDescVi": "Bộ API tài chính chuẩn mực cho Internet: nhận thanh toán thẻ/ví/stablecoin toàn cầu tại 135+ loại tiền tệ, quản lý thuê bao SaaS, chia doanh thu sàn TMĐT (Connect) và chống gian lận Radar AI.",
+      "tldrVi": "Stripe là xương sống thanh toán của hàng triệu công ty SaaS, AI và sàn thương mại điện tử xuyên biên giới nhờ API tinh gọn và độ ổn định 99.999%.",
+      "economicImpactVi": "Giúp startup công nghệ và AI toàn cầu hóa doanh thu từ ngày đầu tiên mà không cần tự xây hệ thống đối soát thuế và cổng ngân hàng tại từng nước.",
+      "prosVi": [
+        "Tài liệu lập trình API tốt nhất ngành FinTech, tích hợp trong vài giờ",
+        "Tự động tính thuế VAT/Sales Tax toàn cầu và hỗ trợ thu tiền bằng USDC/USDP"
+      ],
+      "considerationsVi": [
+        "Chưa hỗ trợ mở tài khoản thương nhân trực tiếp với pháp nhân thuần nội địa tại một số nước Đông Nam Á (thường mở qua pháp nhân Singapore/Mỹ)",
+        "Phí giao dịch quốc tế và chuyển đổi ngoại tệ cần tính kỹ vào biên lợi nhuận"
+      ],
+      "referenceUrl": "https://stripe.com/",
+      "referenceDomain": "stripe.com",
+      "docsUrl": "https://docs.stripe.com/",
+      "specs": [
+        {
+          "label": "Sản phẩm lõi",
+          "value": "Payments, Billing, Connect (Marketplace), Tax, Radar, Sigma"
+        },
+        {
+          "label": "Chứng chỉ bảo mật",
+          "value": "PCI-DSS Level 1, SOC 1/2, PSD2 SCA"
+        }
+      ]
+    },
+    {
+      "slug": "fireblocks-mpc-custody",
+      "division": "solution",
+      "categorySlug": "fintech-payments-regtech",
+      "titleVi": "Fireblocks (Hạ tầng Lưu ký Tài sản số MPC-CMP Cấp Ngân hàng)",
+      "titleEn": "Fireblocks (Institutional MPC-CMP Digital Asset Custody)",
+      "vendor": "Fireblocks",
+      "releaseYear": "2018–2026",
+      "priceNoteVi": "Hợp đồng Doanh nghiệp / Định chế Tài chính (T12/2026)",
+      "shortDescVi": "Nền tảng bảo mật tài sản số hàng đầu của các ngân hàng và sàn giao dịch, dùng công nghệ tính toán đa bên (MPC-CMP) loại bỏ rủi ro lộ khóa tại 1 điểm.",
+      "tldrVi": "Fireblocks bảo vệ hàng nghìn tỷ USD giao dịch tài sản số cho các ngân hàng (BNY, Revolut, ANZ...), kết hợp bộ quy tắc duyệt lệnh (Policy Engine) và bảo hiểm.",
+      "economicImpactVi": "Là cầu nối giúp ngân hàng truyền thống và quỹ đầu tư bước vào thị trường lưu ký tài sản số và phát hành tài sản thực (RWA) hợp pháp.",
+      "prosVi": [
+        "Tốc độ ký MPC nhanh gấp nhiều lần đa chữ ký truyền thống và hỗ trợ hơn 80 blockchain",
+        "Tích hợp sẵn kiểm tra AML/KYT trước khi ký lệnh chuyển tiền"
+      ],
+      "considerationsVi": [
+        "Chi phí thuê bao hàng năm cao, hướng tới định chế tài chính, sàn giao dịch và quỹ lớn",
+        "Không dành cho người dùng cá nhân"
+      ],
+      "referenceUrl": "https://www.fireblocks.com/",
+      "referenceDomain": "fireblocks.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Bảo mật mật mã",
+          "value": "MPC-CMP kết hợp phần cứng cô lập Intel SGX / AWS Nitro"
+        },
+        {
+          "label": "Chứng nhận",
+          "value": "SOC 2 Type II, ISO 27001, ISO 27017, ISO 27018"
+        }
+      ]
+    },
+    {
+      "slug": "chainalysis-kya-compliance",
+      "division": "solution",
+      "categorySlug": "fintech-payments-regtech",
+      "titleVi": "Chainalysis (Nền tảng Phân tích Dữ liệu Blockchain & Chống Rửa tiền KYT)",
+      "titleEn": "Chainalysis (Blockchain Analytics & KYT RegTech Platform)",
+      "vendor": "Chainalysis",
+      "releaseYear": "2014–2026",
+      "priceNoteVi": "Gói Doanh nghiệp / Cơ quan Quản lý (Tham khảo T12/2026)",
+      "shortDescVi": "Phần mềm phân tích rủi ro giao dịch on-chain (Know Your Transaction - KYT) và điều tra truy vết dòng tiền (Reactor) phục vụ tuân thủ AML/CFT toàn cầu.",
+      "tldrVi": "Chainalysis giúp sàn giao dịch, ngân hàng và cơ quan thực thi pháp luật phát hiện ví liên quan tới hack, lừa đảo, rửa tiền và lệnh trừng phạt quốc tế.",
+      "economicImpactVi": "Là điều kiện tiên quyết để các sàn giao dịch tài sản số và ngân hàng đối tác đáp ứng chuẩn tuân thủ chống rửa tiền (AML) của cơ quan quản lý.",
+      "prosVi": [
+        "Kho dữ liệu gắn nhãn thực thể (Attribution) lớn và được tòa án quốc tế công nhận rộng rãi",
+        "API KYT tự động chặn nạp/rút từ nguồn rủi ro cao theo thời gian thực"
+      ],
+      "considerationsVi": [
+        "Chi phí bản quyền doanh nghiệp rất cao",
+        "Một số chuỗi riêng tư (Privacy Chains) hạn chế khả năng truy vết trực tiếp"
+      ],
+      "referenceUrl": "https://www.chainalysis.com/",
+      "referenceDomain": "chainalysis.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Sản phẩm chính",
+          "value": "Chainalysis KYT, Reactor (điều tra), Hexagate (bảo mật Smart Contract)"
+        },
+        {
+          "label": "Độ phủ dữ liệu",
+          "value": "Hàng tỷ địa chỉ ví được gắn nhãn thực thể trên đa chuỗi"
+        }
+      ]
+    },
+    {
+      "slug": "circle-usdc-enterprise",
+      "division": "solution",
+      "categorySlug": "fintech-payments-regtech",
+      "titleVi": "Circle Web3 Services & USDC (Hạ tầng Thanh toán Stablecoin Tuân thủ)",
+      "titleEn": "Circle Web3 Services & USDC (Regulated Stablecoin Rails)",
+      "vendor": "Circle",
+      "releaseYear": "2018–2026",
+      "priceNoteVi": "Chuyển đổi USDC/EURC 1:1 với USD/EUR & API Programmable Wallets (T12/2026)",
+      "shortDescVi": "Hạ tầng đồng tiền ổn định USDC/EURC bảo chứng 100% bằng tiền mặt và trái phiếu Kho bạc Mỹ ngắn hạn, kèm giao thức chuyển liên chuỗi CCTP và API ví doanh nghiệp.",
+      "tldrVi": "Circle giúp doanh nghiệp và ứng dụng FinTech thanh toán xuyên biên giới 24/7 chỉ trong vài giây với chi phí gần như bằng 0 và báo cáo kiểm toán minh bạch.",
+      "economicImpactVi": "Giảm thời gian thanh toán thương mại quốc tế từ 2–5 ngày qua mạng SWIFT xuống vài giây với chi phí chỉ vài xu.",
+      "prosVi": [
+        "Đạt chuẩn pháp lý MiCA tại châu Âu, được các định chế tài chính lớn tin dùng",
+        "Giao thức CCTP đốt-và-đúc (Burn & Mint) giúp chuyển USDC giữa các chuỗi không qua cầu nối rủi ro"
+      ],
+      "considerationsVi": [
+        "Chịu sự quản lý pháp lý chặt chẽ (có khả năng đóng băng địa chỉ theo lệnh tòa án)",
+        "Doanh nghiệp cần tích hợp quy trình KYC/KYB khi mở tài khoản Circle Mint trực tiếp"
+      ],
+      "referenceUrl": "https://www.circle.com/en/usdc",
+      "referenceDomain": "circle.com",
+      "docsUrl": "https://developers.circle.com/",
+      "specs": [
+        {
+          "label": "Chuỗi hỗ trợ",
+          "value": "15+ Blockchain (Ethereum, Solana, Base, Arbitrum, Sui, Aptos...)"
+        },
+        {
+          "label": "Minh bạch dự trữ",
+          "value": "Kiểm toán dự trữ hàng tháng bởi hãng Big Four"
+        }
+      ]
+    },
+    {
+      "slug": "plaid-open-banking",
+      "division": "solution",
+      "categorySlug": "fintech-payments-regtech",
+      "titleVi": "Plaid (Nền tảng API Kết nối Ngân hàng Mở — Open Banking)",
+      "titleEn": "Plaid (Open Banking Data & Account Connectivity API)",
+      "vendor": "Plaid",
+      "releaseYear": "2013–2026",
+      "priceNoteVi": "Miễn phí Sandbox & Trả phí theo kết nối tài khoản (T12/2026)",
+      "shortDescVi": "Mạng lưới API kết nối an toàn ứng dụng FinTech với hơn 12.000 ngân hàng và tổ chức tài chính để xác minh tài khoản, thu nhập và lịch sử dòng tiền.",
+      "tldrVi": "Plaid cho phép người dùng liên kết tài khoản ngân hàng vào ứng dụng đầu tư, cho vay, kế toán chỉ trong vài giây thay vì nhập số tài khoản thủ công.",
+      "economicImpactVi": "Giúp các tổ chức cho vay đánh giá năng lực trả nợ dựa trên dòng tiền thực tế (Cash-flow Underwriting) thay vì chỉ dựa vào điểm tín dụng cũ.",
+      "prosVi": [
+        "Trải nghiệm Plaid Link thân thiện, tỷ lệ người dùng hoàn thành kết nối cao",
+        "Giảm mạnh gian lận giả mạo sao kê PDF"
+      ],
+      "considerationsVi": [
+        "Phạm vi phủ sóng chủ yếu tại Mỹ, Canada, Anh và EU (chưa phủ ngân hàng nội địa Việt Nam)",
+        "Cần tuân thủ chặt chẽ quyền riêng tư dữ liệu tài chính người dùng"
+      ],
+      "referenceUrl": "https://plaid.com/",
+      "referenceDomain": "plaid.com",
+      "docsUrl": "https://plaid.com/docs/",
+      "specs": [
+        {
+          "label": "API cốt lõi",
+          "value": "Auth, Transactions, Identity, Assets, Income, Signal"
+        },
+        {
+          "label": "Bảo mật",
+          "value": "OAuth 2.0 Tokenization, ISO 27001, SOC 2 Type II"
+        }
+      ]
+    },
+    {
+      "slug": "adyen-unified-commerce",
+      "division": "solution",
+      "categorySlug": "fintech-payments-regtech",
+      "titleVi": "Adyen (Nền tảng Thanh toán Hợp kênh cho Tập đoàn Bán lẻ Toàn cầu)",
+      "titleEn": "Adyen (Enterprise Unified Commerce & Acquiring Platform)",
+      "vendor": "Adyen",
+      "releaseYear": "2006–2026",
+      "priceNoteVi": "Interchange++ minh bạch theo khối lượng giao dịch lớn (T12/2026)",
+      "shortDescVi": "Nền tảng thanh toán duy nhất kết nối trực tiếp tới mạng thẻ và ngân hàng toàn cầu, hợp nhất dữ liệu mua sắm tại cửa hàng vật lý (POS) và trực tuyến.",
+      "tldrVi": "Adyen được Uber, Spotify, H&M và các chuỗi bán lẻ đa quốc gia chọn vì sở hữu giấy phép ngân hàng thu hộ trực tiếp giúp tăng tỷ lệ thanh toán thành công.",
+      "economicImpactVi": "Tăng 1–3% tỷ lệ giao dịch thẻ thành công (Authorization Rate) — mang lại hàng triệu USD doanh thu giữ lại cho doanh nghiệp lớn.",
+      "prosVi": [
+        "Không qua nhiều lớp trung gian nên tối ưu tỷ lệ duyệt thẻ và phí Interchange++",
+        "Cho phép khách mua online và trả hàng tại quầy POS mượt mà"
+      ],
+      "considerationsVi": [
+        "Yêu cầu doanh số xử lý tối thiểu khá cao, không dành cho cửa hàng siêu nhỏ",
+        "Quy trình tích hợp kỹ thuật và thẩm định doanh nghiệp (KYB) kỹ lưỡng"
+      ],
+      "referenceUrl": "https://www.adyen.com/",
+      "referenceDomain": "adyen.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Kiến trúc",
+          "value": "Single Platform (Gateway + Risk + Direct Card Acquiring)"
+        },
+        {
+          "label": "Mô hình giá",
+          "value": "Interchange++ minh bạch chi phí gốc ngân hàng phát hành"
+        }
+      ]
+    },
+    {
+      "slug": "sumsub-kyc-aml-verification",
+      "division": "solution",
+      "categorySlug": "fintech-payments-regtech",
+      "titleVi": "Sumsub (Nền tảng Xác minh Danh tính eKYC, Chống Deepfake & AML)",
+      "titleEn": "Sumsub (All-in-One eKYC, KYB & Anti-Deepfake Verification)",
+      "vendor": "Sumsub",
+      "releaseYear": "2015–2026",
+      "priceNoteVi": "Từ $1.35 / lượt xác minh KYC (Gói Start từ $149/tháng — T12/2026)",
+      "shortDescVi": "Giải pháp RegTech xác minh danh tính người dùng (eKYC) hỗ trợ 14.000+ loại giấy tờ tại 220+ quốc gia, kèm AI phát hiện khuôn mặt giả mạo Deepfake.",
+      "tldrVi": "Sumsub giúp sàn tài sản số, ví điện tử và ngân hàng số tự động hóa duyệt hồ sơ khách hàng (eKYC) và doanh nghiệp (KYB) dưới 30 giây.",
+      "economicImpactVi": "Nâng tỷ lệ khách hàng đăng ký thành công (Onboarding Conversion) lên >90% đồng thời chặn đứng gian lận tạo tài khoản ảo bằng AI.",
+      "prosVi": [
+        "Hỗ trợ tốt cả CCCD/Hộ chiếu Việt Nam lẫn 220+ quốc gia/vùng lãnh thổ",
+        "Tích hợp sẵn cả quy trình KYC cá nhân, KYB doanh nghiệp và giám sát giao dịch"
+      ],
+      "considerationsVi": [
+        "Chi phí cộng thêm khi bật nhiều lớp kiểm tra nâng cao (Video/Address/KYB)",
+        "Cần cấu hình ngưỡng rủi ro hợp lý để tránh từ chối nhầm người dùng thật"
+      ],
+      "referenceUrl": "https://sumsub.com/",
+      "referenceDomain": "sumsub.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Kiểm tra sinh trắc",
+          "value": "3D Liveness Check (iBeta Level 2) chống ảnh/video Deepfake"
+        },
+        {
+          "label": "Sàng lọc AML",
+          "value": "Quét danh sách trừng phạt PEP/Sanctions & Travel Rule"
+        }
+      ]
+    },
+    {
+      "slug": "wise-platform-crossborder",
+      "division": "solution",
+      "categorySlug": "fintech-payments-regtech",
+      "titleVi": "Wise Platform (API Thanh toán Ngoại hối Liên ngân hàng Tỷ giá Thực)",
+      "titleEn": "Wise Platform (Cross-Border FX & Treasury Payment API)",
+      "vendor": "Wise",
+      "releaseYear": "2011–2026",
+      "priceNoteVi": "Tỷ giá trung tâm thị trường + Phí minh bạch từ 0.33% (T12/2026)",
+      "shortDescVi": "Hạ tầng API cho phép ngân hàng và phần mềm doanh nghiệp nhúng tính năng chuyển tiền quốc tế tức thì tại 160+ quốc gia theo tỷ giá thực (Mid-market).",
+      "tldrVi": "Wise Platform thay thế mạng lưới ngân hàng đại lý (Correspondent Banking) chậm chạp bằng kết nối trực tiếp tới hệ thống thanh toán nội địa toàn cầu.",
+      "economicImpactVi": "Giảm 50–80% chi phí ẩn chênh lệch tỷ giá cho doanh nghiệp xuất nhập khẩu, thanh toán lương nhân sự từ xa (Remote Payroll).",
+      "prosVi": [
+        "Tỷ giá minh bạch không đội giá chênh lệch ẩn như chuyển tiền SWIFT truyền thống",
+        "Kết nối trực tiếp tới các hệ thống chuyển khoản nhanh nội địa (FPS, SEPA, FedNow, VietQR/Napas qua đối tác)"
+      ],
+      "considerationsVi": [
+        "Chủ yếu mạnh ở các hành lang tiền tệ chính và doanh nghiệp có pháp nhân tại các khu vực Wise cấp phép",
+        "Hạn mức một số đồng tiền bị kiểm soát vốn tại nước sở tại"
+      ],
+      "referenceUrl": "https://wise.com/platform/",
+      "referenceDomain": "wise.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Tốc độ thanh toán",
+          "value": "Hơn 60% giao dịch hoàn tất dưới 20 giây"
+        },
+        {
+          "label": "Đối tác tiêu biểu",
+          "value": "N26, Monzo, Shinhan, Standard Chartered, Google Pay"
+        }
+      ]
+    },
+    {
+      "slug": "trm-labs-blockchain-intel",
+      "division": "solution",
+      "categorySlug": "fintech-payments-regtech",
+      "titleVi": "TRM Labs (Trí tuệ An ninh Chuỗi khối & Giám sát Rủi ro Đa chuỗi)",
+      "titleEn": "TRM Labs (Cross-Chain Blockchain Intelligence & RegTech)",
+      "vendor": "TRM Labs",
+      "releaseYear": "2018–2026",
+      "priceNoteVi": "Gói Doanh nghiệp & Định chế Tài chính (T12/2026)",
+      "shortDescVi": "Nền tảng giám sát giao dịch và điều tra xuyên chuỗi (Cross-chain) hỗ trợ hơn 30 blockchain và hàng triệu tài sản số phục vụ phòng chống tội phạm tài chính.",
+      "tldrVi": "TRM Labs nổi bật với khả năng tự động truy vết dòng tiền nhảy qua các cầu nối liên chuỗi (Cross-chain Bridges) và sàn phi tập trung (DEX).",
+      "economicImpactVi": "Giúp các công ty thanh toán Web2 tích hợp tiền mã hóa/stablecoin an toàn mà không vi phạm quy định phòng chống rửa tiền.",
+      "prosVi": [
+        "Theo dấu tự động qua cầu nối cross-chain và DEX rất mượt",
+        "Giao diện trực quan dễ đào tạo cho chuyên viên tuân thủ (Compliance Officer)"
+      ],
+      "considerationsVi": [
+        "Chi phí bản quyền doanh nghiệp cao",
+        "Tập trung cho tổ chức tài chính và cơ quan quản lý"
+      ],
+      "referenceUrl": "https://www.trmlabs.com/",
+      "referenceDomain": "trmlabs.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công cụ chính",
+          "value": "TRM Transaction Monitoring, Forensics, Wallet Screening, Know-Your-VASP"
+        },
+        {
+          "label": "Đối tác tin dùng",
+          "value": "Stripe, PayPal, Circle, Visa, các cơ quan tài chính quốc tế"
+        }
+      ]
+    },
+    {
+      "slug": "marqeta-modern-card-issuing",
+      "division": "solution",
+      "categorySlug": "fintech-payments-regtech",
+      "titleVi": "Marqeta (Nền tảng API Phát hành Thẻ Ảo & Thẻ Vật lý Lập trình được)",
+      "titleEn": "Marqeta (Modern Programmable Card Issuing & Processing API)",
+      "vendor": "Marqeta",
+      "releaseYear": "2010–2026",
+      "priceNoteVi": "Mô hình Chia sẻ Phí giao dịch & Hợp đồng Doanh nghiệp (T12/2026)",
+      "shortDescVi": "Nền tảng phát hành thẻ hiện đại cho phép doanh nghiệp tự tạo thẻ Visa/Mastercard ảo hoặc vật lý qua API và kiểm soát phê duyệt từng giao dịch theo thời gian thực (JIT Funding).",
+      "tldrVi": "Marqeta đứng sau các thẻ thanh toán của Square, DoorDash, Klarna, giúp doanh nghiệp kiểm soát chính xác thẻ được quẹt ở đâu, lúc nào và bao nhiêu tiền.",
+      "economicImpactVi": "Tạo ra mô hình quản trị chi phí doanh nghiệp (Expense Cards), thẻ giao hàng BNPL và thẻ tài xế công nghệ chống gian lận tuyệt đối.",
+      "prosVi": [
+        "Kiểm soát giao dịch tới từng mã MCC của cửa hàng bằng webhook lập trình được",
+        "Hỗ trợ đẩy thẻ ảo vào Apple Pay / Google Pay ngay lập tức"
+      ],
+      "considerationsVi": [
+        "Thời gian cấp phép chương trình thẻ với Visa/Mastercard và ngân hàng bảo trợ mất vài tháng",
+        "Hợp đồng doanh nghiệp quy mô trung bình đến lớn"
+      ],
+      "referenceUrl": "https://www.marqeta.com/",
+      "referenceDomain": "marqeta.com",
+      "docsUrl": "https://www.marqeta.com/docs/developer-guides",
+      "specs": [
+        {
+          "label": "Công nghệ cốt lõi",
+          "value": "JIT Funding (nạp tiền đúng lúc quẹt thẻ) & Dynamic Spend Controls"
+        },
+        {
+          "label": "Phạm vi",
+          "value": "40+ quốc gia (Bắc Mỹ, EU, UK, Úc, Singapore)"
         }
       ]
     }
