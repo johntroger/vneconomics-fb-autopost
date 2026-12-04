@@ -160,7 +160,19 @@ const TechVisualCover: React.FC<{
 }> = ({ item, isEn, compact = true }) => {
   const cat = getTechCategoryBySlug(item.categorySlug);
   const isHardware = item.division === 'hardware';
-  const maturityLabel = TECH_MATURITY_LABELS[isEn ? 'en' : 'vi'][item.maturity];
+  const maturityLabel = compact
+    ? isEn
+      ? item.maturity === 'mass'
+        ? 'Commercial'
+        : item.maturity === 'enterprise'
+          ? 'Enterprise'
+          : 'Frontier'
+      : item.maturity === 'mass'
+        ? 'Phổ thông'
+        : item.maturity === 'enterprise'
+          ? 'Doanh nghiệp'
+          : 'Tiên phong'
+    : TECH_MATURITY_LABELS[isEn ? 'en' : 'vi'][item.maturity];
 
   if (item.coverImage) {
     return (
@@ -171,15 +183,15 @@ const TechVisualCover: React.FC<{
           loading="lazy"
           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
         />
-        <div className="absolute top-2.5 inset-x-2.5 flex items-center justify-between gap-1.5 pointer-events-none">
+        <div className="absolute top-2 inset-x-2 flex items-center justify-between gap-1 pointer-events-none">
           <span
-            className={`px-2 py-0.5 rounded-md text-[10px] font-bold uppercase shadow-sm text-white ${
+            className={`px-1.5 py-0.5 rounded text-[9px] font-bold uppercase shadow-sm text-white whitespace-nowrap shrink-0 ${
               isHardware ? 'bg-[#146EBE]' : 'bg-[#0F766E]'
             }`}
           >
             {isHardware ? (isEn ? 'Hardware' : 'Phần cứng') : isEn ? 'Solution' : 'Giải pháp'}
           </span>
-          <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-ink-950/80 text-white backdrop-blur-xs">
+          <span className="px-1.5 py-0.5 rounded text-[9px] font-semibold bg-ink-950/80 text-white backdrop-blur-xs whitespace-nowrap shrink-0">
             {maturityLabel}
           </span>
         </div>
@@ -189,7 +201,9 @@ const TechVisualCover: React.FC<{
 
   return (
     <div
-      className={`relative aspect-[4/3] overflow-hidden select-none flex flex-col justify-between p-3.5 ${
+      className={`relative aspect-[4/3] overflow-hidden select-none flex flex-col justify-between ${
+        compact ? 'p-2.5' : 'p-4'
+      } ${
         isHardware
           ? 'bg-gradient-to-br from-[#0B1F3A] via-[#14437A] to-[#146EBE]'
           : 'bg-gradient-to-br from-[#062C29] via-[#0B524C] to-[#0F766E]'
@@ -206,32 +220,36 @@ const TechVisualCover: React.FC<{
       />
 
       {/* Top Badges */}
-      <div className="relative z-10 flex items-center justify-between gap-1.5">
+      <div className="relative z-10 flex items-center justify-between gap-1">
         <span
-          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold uppercase border border-white/20 text-white ${
+          className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-bold uppercase border border-white/20 text-white whitespace-nowrap shrink-0 ${
             isHardware ? 'bg-sky-500/30' : 'bg-emerald-500/30'
           }`}
         >
-          {renderCategoryIcon(cat?.iconKey || 'layers', 'w-3 h-3 text-amber-300')}
+          {renderCategoryIcon(cat?.iconKey || 'layers', 'w-2.5 h-2.5 text-amber-300 shrink-0')}
           {isHardware ? (isEn ? 'Hardware' : 'Phần cứng') : isEn ? 'Solution' : 'Giải pháp'}
         </span>
-        <span className="px-2 py-0.5 rounded-md bg-black/40 text-[10px] font-semibold text-white/90 border border-white/15 truncate max-w-[130px]">
+        <span className="px-1.5 py-0.5 rounded bg-black/40 text-[9px] font-semibold text-white/90 border border-white/15 whitespace-nowrap shrink-0">
           {maturityLabel}
         </span>
       </div>
 
       {/* Center Emblem & Title */}
-      <div className="relative z-10 my-auto py-2 flex items-center gap-3">
-        <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-white/12 border border-white/20 flex items-center justify-center shrink-0 backdrop-blur-xs shadow-inner">
-          {renderCategoryIcon(cat?.iconKey || 'layers', 'w-6 h-6 text-amber-300')}
+      <div className={`relative z-10 my-auto flex items-center ${compact ? 'gap-2 py-1' : 'gap-3 py-2'}`}>
+        <div
+          className={`rounded-xl bg-white/12 border border-white/20 flex items-center justify-center shrink-0 backdrop-blur-xs shadow-inner ${
+            compact ? 'w-9 h-9' : 'w-12 h-12'
+          }`}
+        >
+          {renderCategoryIcon(cat?.iconKey || 'layers', compact ? 'w-5 h-5 text-amber-300' : 'w-6 h-6 text-amber-300')}
         </div>
         <div className="min-w-0">
-          <div className="text-[10px] font-bold uppercase tracking-wider text-sky-200/90 truncate">
+          <div className="text-[9px] font-bold uppercase tracking-wider text-sky-200/90 truncate">
             {item.vendor} • {item.releaseYear}
           </div>
           <div
             className={`font-bold text-white leading-snug drop-shadow-xs ${
-              compact ? 'text-xs sm:text-sm line-clamp-2' : 'text-base sm:text-xl'
+              compact ? 'text-[11px] line-clamp-2' : 'text-base sm:text-xl'
             }`}
           >
             {isEn ? item.titleEn : item.titleVi}
@@ -240,11 +258,11 @@ const TechVisualCover: React.FC<{
       </div>
 
       {/* Bottom Reference Domain */}
-      <div className="relative z-10 flex items-center justify-between gap-2 text-[10px] text-white/75 border-t border-white/15 pt-2">
-        <span className="truncate font-medium">
+      <div className="relative z-10 flex items-center justify-between gap-2 text-[9px] text-white/80 border-t border-white/15 pt-1.5">
+        <span className="truncate font-medium min-w-0">
           {cat ? (isEn ? cat.nameEn : cat.nameVi) : item.categorySlug}
         </span>
-        <span className="font-mono text-amber-200 shrink-0">{item.referenceDomain}</span>
+        <span className="font-mono text-amber-200 truncate max-w-[52%] text-right">{item.referenceDomain}</span>
       </div>
     </div>
   );
@@ -1256,99 +1274,98 @@ export const TechMallPage: React.FC = () => {
                 return (
                   <div
                     key={item.slug}
-                    className="group rounded-xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 overflow-hidden hover:shadow-lg hover:border-[#146EBE] transition-all flex flex-col justify-between"
+                    className="group rounded-xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 overflow-hidden hover:shadow-lg hover:border-[#146EBE] transition-all flex flex-col"
                   >
-                    <div>
+                    <Link to={`/san-cong-nghe/${item.slug}/`} className="block shrink-0">
+                      <TechVisualCover item={item} isEn={isEn} />
+                    </Link>
+
+                    <div className="p-2.5 flex-1 flex flex-col gap-1.5">
+                      <div className="flex items-center justify-between gap-1.5 text-[10px]">
+                        <span className="font-bold uppercase tracking-wide text-[#0F766E] dark:text-emerald-400 truncate">
+                          {item.vendor}
+                        </span>
+                        <span className="inline-flex items-center gap-0.5 font-bold text-amber-500 shrink-0 tabular-nums">
+                          <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
+                          {avgScore}
+                        </span>
+                      </div>
+
                       <Link to={`/san-cong-nghe/${item.slug}/`} className="block">
-                        <TechVisualCover item={item} isEn={isEn} />
+                        <h2 className="text-xs font-bold text-ink-950 dark:text-paper-50 group-hover:text-[#146EBE] line-clamp-2 min-h-[2rem] leading-snug">
+                          {isEn ? item.titleEn : item.titleVi}
+                        </h2>
                       </Link>
 
-                      <div className="p-3 space-y-2">
-                        <div className="flex items-center justify-between gap-1.5 text-[10px]">
-                          <span className="font-bold uppercase tracking-wide text-[#0F766E] dark:text-emerald-400 truncate">
-                            {item.vendor}
+                      <p className="text-[11px] text-ink-600 dark:text-ink-400 line-clamp-2 min-h-[2rem] leading-snug">
+                        {isEn ? item.shortDescEn : item.shortDescVi}
+                      </p>
+
+                      {/* 2 Key Highlights locked to 1 horizontal row */}
+                      <div className="grid grid-cols-2 gap-1 pt-0.5">
+                        {highlights.slice(0, 2).map((hl) => (
+                          <span
+                            key={hl}
+                            title={hl}
+                            className="px-1.5 py-0.5 rounded bg-paper-100 dark:bg-ink-800 text-[9px] font-semibold text-ink-700 dark:text-ink-300 border border-paper-200 dark:border-ink-700 truncate text-center"
+                          >
+                            {hl}
                           </span>
-                          <span className="inline-flex items-center gap-0.5 font-bold text-amber-500 shrink-0 tabular-nums">
-                            <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
-                            {avgScore}
-                          </span>
-                        </div>
+                        ))}
+                      </div>
 
-                        <Link to={`/san-cong-nghe/${item.slug}/`} className="block">
-                          <h2 className="text-xs sm:text-[13px] font-bold text-ink-950 dark:text-paper-50 group-hover:text-[#146EBE] line-clamp-2 min-h-[2.25rem] leading-snug">
-                            {isEn ? item.titleEn : item.titleVi}
-                          </h2>
-                        </Link>
-
-                        <p className="text-[11px] text-ink-600 dark:text-ink-400 line-clamp-2 min-h-[2rem]">
-                          {isEn ? item.shortDescEn : item.shortDescVi}
-                        </p>
-
-                        {/* 2-3 Key Highlights */}
-                        <div className="flex flex-wrap gap-1">
-                          {highlights.slice(0, 2).map((hl) => (
-                            <span
-                              key={hl}
-                              className="px-1.5 py-0.5 rounded bg-paper-100 dark:bg-ink-800 text-[9px] font-semibold text-ink-700 dark:text-ink-300 border border-paper-200 dark:border-ink-700 truncate max-w-full"
-                            >
-                              {hl}
-                            </span>
-                          ))}
-                        </div>
-
-                        {/* Price / Commercial Positioning */}
-                        <div className="pt-0.5 text-[11px] font-bold text-[#146EBE] dark:text-sky-400 line-clamp-1">
-                          {isEn ? item.priceNoteEn : item.priceNoteVi}
-                        </div>
+                      {/* Price / Commercial Positioning pinned to bottom of body */}
+                      <div className="mt-auto pt-1 text-[10px] font-bold text-[#146EBE] dark:text-sky-400 truncate">
+                        {isEn ? item.priceNoteEn : item.priceNoteVi}
                       </div>
                     </div>
 
-                    {/* Footer Action Bar (Compare + Save + Xem thêm Reference Link) */}
-                    <div className="px-3 py-2.5 border-t border-paper-200 dark:border-ink-800 bg-paper-100/50 dark:bg-ink-950/40 flex items-center justify-between gap-1.5">
-                      <div className="flex items-center gap-1">
+                    {/* Footer Action Bar (Compare + Save + Chi tiết + Xem thêm) */}
+                    <div className="px-2 py-2 border-t border-paper-200 dark:border-ink-800 bg-paper-100/50 dark:bg-ink-950/40 flex items-center justify-between gap-1 shrink-0">
+                      <div className="flex items-center gap-1 shrink-0">
                         <button
                           type="button"
                           onClick={() => toggleCompare(item.slug)}
                           title={isEn ? 'Compare up to 3' : 'So sánh tối đa 3'}
                           aria-label={isEn ? 'Compare' : 'So sánh'}
-                          className={`p-1.5 rounded-lg text-[10px] font-bold inline-flex items-center gap-1 border transition-colors ${
+                          className={`p-1 rounded-md inline-flex items-center border transition-colors ${
                             isComparing
                               ? 'border-[#146EBE] bg-[#146EBE]/10 text-[#146EBE]'
                               : 'border-paper-300 dark:border-ink-700 text-ink-600 dark:text-ink-300 hover:border-[#146EBE]'
                           }`}
                         >
-                          <GitCompareArrows className="w-3.5 h-3.5" />
+                          <GitCompareArrows className="w-3 h-3" />
                         </button>
                         <button
                           type="button"
                           onClick={() => toggleSaved(item.slug)}
                           title={isEn ? 'Save' : 'Lưu quan tâm'}
                           aria-label={isEn ? 'Save' : 'Lưu quan tâm'}
-                          className={`p-1.5 rounded-lg border transition-colors ${
+                          className={`p-1 rounded-md border transition-colors ${
                             isSaved
                               ? 'border-amber-500 bg-amber-500/10 text-amber-600'
                               : 'border-paper-300 dark:border-ink-700 text-ink-500 hover:border-[#146EBE]'
                           }`}
                         >
-                          <Bookmark className={`w-3.5 h-3.5 ${isSaved ? 'fill-amber-500' : ''}`} />
+                          <Bookmark className={`w-3 h-3 ${isSaved ? 'fill-amber-500' : ''}`} />
                         </button>
                       </div>
 
-                      <div className="flex items-center gap-1">
+                      <div className="flex items-center gap-1 shrink-0">
                         <Link
                           to={`/san-cong-nghe/${item.slug}/`}
-                          className="px-2 py-1 rounded-lg border border-[#146EBE]/40 text-[#146EBE] dark:text-sky-300 text-[10px] font-bold hover:bg-[#146EBE]/5 whitespace-nowrap"
+                          className="px-1.5 py-1 rounded-md border border-[#146EBE]/40 text-[#146EBE] dark:text-sky-300 text-[10px] font-bold hover:bg-[#146EBE]/5 whitespace-nowrap"
                         >
-                          {isEn ? 'Details' : 'Chi tiết'}
+                          {isEn ? 'Info' : 'Chi tiết'}
                         </Link>
                         <a
                           href={item.referenceUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="px-2.5 py-1 rounded-lg bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-[10px] font-bold inline-flex items-center gap-1 shadow-xs transition-colors whitespace-nowrap"
+                          className="px-2 py-1 rounded-md bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-[10px] font-bold inline-flex items-center gap-0.5 shadow-xs transition-colors whitespace-nowrap"
                         >
-                          <span>{isEn ? 'Explore' : 'Xem thêm'}</span>
-                          <ExternalLink className="w-2.5 h-2.5" />
+                          <span>{isEn ? 'Visit' : 'Xem thêm'}</span>
+                          <ExternalLink className="w-2.5 h-2.5 shrink-0" />
                         </a>
                       </div>
                     </div>
