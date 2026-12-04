@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-04T05:14:58.595Z",
-  "count": 54,
+  "generatedAt": "2026-12-04T05:38:57.208Z",
+  "count": 84,
   "marketplace_faqs": [
     {
       "q": "Sàn Công nghệ VNEconomics có bán hàng trực tiếp hay thu phí trung gian không?",
@@ -2057,6 +2057,1030 @@
         {
           "label": "Triển khai",
           "value": "Self-hosted On-Premises hoặc Elastic Cloud"
+        }
+      ]
+    },
+    {
+      "slug": "tesla-powerwall-3",
+      "division": "hardware",
+      "categorySlug": "clean-energy-storage",
+      "titleVi": "Tesla Powerwall 3 (Pin Lưu trữ Điện Gia đình & Văn phòng 13.5 kWh)",
+      "titleEn": "Tesla Powerwall 3 (Home & Office Battery Storage 13.5 kWh)",
+      "vendor": "Tesla Energy",
+      "releaseYear": "2024–2026",
+      "priceNoteVi": "~230.000.000₫ (Giá tham khảo thiết bị tại thời điểm đăng bài T12/2026)",
+      "shortDescVi": "Hệ thống pin lưu trữ LFP tích hợp sẵn biến tần năng lượng mặt trời công suất 11.5 kW liên tục, tự động chuyển mạch dự phòng khi mất điện.",
+      "tldrVi": "Tesla Powerwall 3 kết hợp pin lưu trữ 13.5 kWh và biến tần Hybrid trong 1 khối chống nước, giúp hộ gia đình và văn phòng tự chủ điện mặt trời.",
+      "economicImpactVi": "Giúp doanh nghiệp nhỏ và hộ gia đình tránh gián đoạn làm việc do cắt điện, đồng thời tối ưu hóa giá điện giờ cao điểm (Time-of-Use).",
+      "prosVi": [
+        "Tích hợp sẵn 6 đầu vào MPPT mặt trời giúp giảm chi phí lắp biến tần rời",
+        "Công suất khởi động cao đủ chạy điều hòa trung tâm và máy bơm"
+      ],
+      "considerationsVi": [
+        "Trọng lượng ~130 kg đòi hỏi đội kỹ thuật chuyên nghiệp lắp đặt cố định",
+        "Cần hệ thống phân phối chính hãng tại từng quốc gia để bảo hành 10 năm"
+      ],
+      "referenceUrl": "https://www.tesla.com/powerwall",
+      "referenceDomain": "tesla.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Dung lượng hữu dụng",
+          "value": "13.5 kWh (mở rộng tối đa 4 khối = 54 kWh)"
+        },
+        {
+          "label": "Công suất đầu ra",
+          "value": "11.5 kW liên tục (khởi động tải nặng 185A LRA)"
+        },
+        {
+          "label": "Độ bền môi trường",
+          "value": "NEMA 3R / IP67 lắp đặt trong nhà hoặc ngoài trời"
+        }
+      ]
+    },
+    {
+      "slug": "ecoflow-delta-pro-ultra",
+      "division": "hardware",
+      "categorySlug": "clean-energy-storage",
+      "titleVi": "EcoFlow DELTA Pro Ultra (Trạm Lưu trữ Điện Di động Công suất lớn)",
+      "titleEn": "EcoFlow DELTA Pro Ultra (Modular Whole-Home Backup Power)",
+      "vendor": "EcoFlow",
+      "releaseYear": "2024–2026",
+      "priceNoteVi": "~145.000.000₫ (Giá tham khảo 1 Inverter + 1 Pin 6kWh tại T12/2026)",
+      "shortDescVi": "Hệ thống pin lưu trữ xếp chồng di động từ 6 kWh lên 90 kWh, công suất đầu ra tới 7.2 kW/khối, sạc từ điện lưới, pin mặt trời hoặc trạm sạc xe điện.",
+      "tldrVi": "EcoFlow DELTA Pro Ultra mang lại nguồn điện dự phòng công suất công nghiệp nhưng có bánh xe di chuyển linh hoạt, không cần khoan đục lắp cố định.",
+      "economicImpactVi": "Phù hợp cho đội quay phim ngoại cảnh, trạm y tế dã chiến, sự kiện ngoài trời và nhà thuê không thể lắp pin gắn tường.",
+      "prosVi": [
+        "Không tiếng ồn, không khí thải như máy phát điện chạy xăng/dầu",
+        "Lắp ghép dạng module, cần thêm dung lượng chỉ việc xếp thêm khối pin"
+      ],
+      "considerationsVi": [
+        "Giá đầu tư cao hơn máy phát điện truyền thống cùng công suất",
+        "Mỗi khối pin nặng ~50 kg khi vận chuyển lên tầng cao"
+      ],
+      "referenceUrl": "https://www.ecoflow.com/us/delta-pro-ultra",
+      "referenceDomain": "ecoflow.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Dung lượng mỗi pin",
+          "value": "6.144 Wh (LFP 3.500+ chu kỳ sạc)"
+        },
+        {
+          "label": "Chuyển mạch UPS",
+          "value": "Dưới 20ms bảo vệ máy chủ và thiết bị y tế"
+        }
+      ]
+    },
+    {
+      "slug": "enphase-iq8-microinverter",
+      "division": "hardware",
+      "categorySlug": "clean-energy-storage",
+      "titleVi": "Enphase IQ8 Microinverter (Biến tần Vi mô An toàn Điện Mặt trời)",
+      "titleEn": "Enphase IQ8 Series (Grid-Forming Solar Microinverter)",
+      "vendor": "Enphase Energy",
+      "releaseYear": "2022–2026",
+      "priceNoteVi": "~4.500.000₫ / Bộ (Giá tham khảo tại thời điểm đăng bài T12/2026)",
+      "shortDescVi": "Biến tần vi mô gắn riêng dưới từng tấm pin mặt trời giúp loại bỏ dòng điện một chiều áp cao trên mái nhà và vẫn cấp điện ban ngày khi mất lưới.",
+      "tldrVi": "Enphase IQ8 chuyển đổi điện DC sang AC ngay tại từng tấm pin, tăng 10–15% sản lượng khi bị bóng râm che khuất một phần và an toàn PCCC tối đa.",
+      "economicImpactVi": "Giảm rủi ro cháy nổ điện áp cao (DC Arc Fault) trên mái nhà xưởng và biệt thự, kéo dài tuổi thọ khai thác hệ thống điện mặt trời lên 25 năm.",
+      "prosVi": [
+        "Một tấm pin bị che nắng hoặc hỏng không kéo sụt công suất cả giàn pin",
+        "Giám sát sản lượng chi tiết tới từng tấm pin qua ứng dụng"
+      ],
+      "considerationsVi": [
+        "Chi phí đầu tư ban đầu cao hơn biến tần chuỗi (String Inverter) khoảng 15–25%",
+        "Cần kỹ thuật viên lắp đặt theo đúng sơ đồ dây AC của Enphase"
+      ],
+      "referenceUrl": "https://enphase.com/homeowners/microinverters-solar",
+      "referenceDomain": "enphase.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Hiệu suất CEC",
+          "value": "97.0% – 97.5%"
+        },
+        {
+          "label": "Chuẩn bảo vệ",
+          "value": "NEMA 6P / IP67 (chịu ngập nước tạm thời)"
+        }
+      ]
+    },
+    {
+      "slug": "abb-terra-360-ev-charger",
+      "division": "hardware",
+      "categorySlug": "clean-energy-storage",
+      "titleVi": "ABB Terra 360 (Trụ Sạc nhanh Xe điện Công suất 360 kW)",
+      "titleEn": "ABB E-mobility Terra 360 (360 kW All-in-One EV Fast Charger)",
+      "vendor": "ABB E-mobility",
+      "releaseYear": "2022–2026",
+      "priceNoteVi": "Báo giá Hạ tầng B2B (Tham khảo tại T12/2026)",
+      "shortDescVi": "Trụ sạc nhanh DC công suất tối đa 360 kW có khả năng sạc đồng thời tối đa 4 xe điện và nạp 100 km quãng đường chỉ trong dưới 3 phút.",
+      "tldrVi": "ABB Terra 360 là chuẩn mực hạ tầng trạm sạc công cộng tại cao tốc, trung tâm thương mại và đội xe logistics điện hóa.",
+      "economicImpactVi": "Tăng vòng quay phục vụ xe tại trạm sạc thương mại gấp 3 lần so với trụ 60–120 kW, tối ưu doanh thu trên mỗi vị trí đỗ xe.",
+      "prosVi": [
+        "Thiết kế nhỏ gọn tích hợp tủ điện, dễ bố trí tại bãi xe đô thị",
+        "Hỗ trợ chuẩn giao tiếp mở OCPP 1.6/2.0.1 kết nối phần mềm thanh toán"
+      ],
+      "considerationsVi": [
+        "Đòi hỏi trạm biến áp lưới điện trung thế đủ công suất 360 kW",
+        "Chi phí đầu tư trụ sạc và hạ tầng cáp ngầm lớn"
+      ],
+      "referenceUrl": "https://e-mobility.abb.com/products/terra-360/",
+      "referenceDomain": "e-mobility.abb.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công suất tối đa",
+          "value": "360 kW DC (chia tải động 90 kW × 4)"
+        },
+        {
+          "label": "Chuẩn kết nối",
+          "value": "CCS1, CCS2, CHAdeMO, NACS"
+        }
+      ]
+    },
+    {
+      "slug": "tesla-megapack-2xl",
+      "division": "hardware",
+      "categorySlug": "clean-energy-storage",
+      "titleVi": "Tesla Megapack 2 XL (Trạm Lưu trữ Điện Công nghiệp 3.9 MWh)",
+      "titleEn": "Tesla Megapack 2 XL (Utility-Scale 3.9 MWh BESS)",
+      "vendor": "Tesla Energy",
+      "releaseYear": "2022–2026",
+      "priceNoteVi": "~28.000.000.000₫+ / Khối (Tham khảo dự án T12/2026)",
+      "shortDescVi": "Container lưu trữ điện năng lượng tái tạo quy mô lưới điện dung lượng 3.9 MWh tích hợp biến tần, làm mát chất lỏng và phần mềm giao dịch điện Autobidder.",
+      "tldrVi": "Tesla Megapack ổn định tần số lưới điện quốc gia, lưu trữ điện mặt trời/gió dư thừa ban ngày để phát vào giờ cao điểm buổi tối.",
+      "economicImpactVi": "Giải quyết nút thắt cắt giảm công suất (Curtailment) của các nhà máy điện mặt trời/gió và thay thế nhà máy điện khí dự phòng đắt đỏ.",
+      "prosVi": [
+        "Đóng gói sẵn toàn bộ biến tần và làm mát tại nhà máy, lắp đặt rất nhanh tại công trường",
+        "Phần mềm Autobidder tối ưu doanh thu chênh lệch giá điện"
+      ],
+      "considerationsVi": [
+        "Thời gian đặt hàng chờ sản xuất (Lead time) thường kéo dài 6–12 tháng",
+        "Dành riêng cho khu công nghiệp, nhà máy điện và hạ tầng lưới"
+      ],
+      "referenceUrl": "https://www.tesla.com/megapack",
+      "referenceDomain": "tesla.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Dung lượng lưu trữ",
+          "value": "3.916 kWh (hệ thống 4 giờ / 2 giờ)"
+        },
+        {
+          "label": "Phần mềm tối ưu",
+          "value": "Autobidder (đấu giá điện tự động theo thời gian thực)"
+        }
+      ]
+    },
+    {
+      "slug": "byd-battery-box-premium",
+      "division": "hardware",
+      "categorySlug": "clean-energy-storage",
+      "titleVi": "BYD Battery-Box Premium HVM/HVS (Pin LFP Mô-đun Linh hoạt)",
+      "titleEn": "BYD Battery-Box Premium (Modular Cobalt-Free LFP Storage)",
+      "vendor": "BYD Energy",
+      "releaseYear": "2020–2026",
+      "priceNoteVi": "~110.000.000₫ – 260.000.000₫ (Tùy cấu hình 10–22 kWh, T12/2026)",
+      "shortDescVi": "Hệ thống pin lưu trữ điện áp cao không chứa Coban (LFP), thiết kế xếp khối không dây cáp nội bộ, tương thích đa dạng biến tần SMA, Fronius, GoodWe.",
+      "tldrVi": "BYD Battery-Box là dòng pin lưu trữ bán chạy hàng đầu châu Âu và châu Á nhờ độ an toàn hóa học LFP và khả năng ghép nối đa hãng biến tần.",
+      "economicImpactVi": "Giúp chủ đầu tư tự do chọn biến tần phù hợp ngân sách mà không bị khóa chặt vào một hệ sinh thái đóng.",
+      "prosVi": [
+        "Lắp đặt xếp chồng như gạch Lego, không cần đấu dây giữa các cell",
+        "Tương thích rộng rãi với hầu hết biến tần Hybrid phổ biến tại Việt Nam"
+      ],
+      "considerationsVi": [
+        "Phải mua kèm biến tần Hybrid tương thích riêng biệt",
+        "Cần cấu hình chuẩn thông số giao tiếp CAN/RS485 khi lắp"
+      ],
+      "referenceUrl": "https://www.bydbatterybox.com/",
+      "referenceDomain": "bydbatterybox.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Dải dung lượng",
+          "value": "5.1 kWh – 66.2 kWh (ghép song song 3 tháp)"
+        },
+        {
+          "label": "Hóa học pin",
+          "value": "Lithium Iron Phosphate (LiFePO4)"
+        }
+      ]
+    },
+    {
+      "slug": "huawei-fusionsolar-luna",
+      "division": "hardware",
+      "categorySlug": "clean-energy-storage",
+      "titleVi": "Huawei FusionSolar LUNA2000 (Pin Lưu trữ Tối ưu hóa Từng Khối)",
+      "titleEn": "Huawei FusionSolar LUNA2000 (Smart String Energy Storage)",
+      "vendor": "Huawei Digital Power",
+      "releaseYear": "2021–2026",
+      "priceNoteVi": "~120.000.000₫ – 250.000.000₫ (Tham khảo bản 10–15 kWh T12/2026)",
+      "shortDescVi": "Hệ thống lưu trữ thông minh tích hợp bộ tối ưu năng lượng độc lập trên từng module pin, cho phép ghép pin mới và pin cũ chung 1 tháp mà không giảm hiệu suất.",
+      "tldrVi": "Huawei LUNA2000 giải quyết nhược điểm \"hiệu ứng thùng gỗ\" của pin truyền thống nhờ tối ưu hóa từng khối 5 kWh độc lập và bảo vệ PCCC 5 lớp.",
+      "economicImpactVi": "Giúp doanh nghiệp và hộ gia đình đầu tư nhỏ giọt (mua trước 5–7 kWh, sau 3 năm mua thêm) mà không làm chai các module mới.",
+      "prosVi": [
+        "Phá bỏ giới hạn đồng bộ tuổi thọ khi nâng cấp thêm pin về sau",
+        "Ứng dụng FusionSolar quản lý đồng nhất cả điện mặt trời, pin và sạc xe"
+      ],
+      "considerationsVi": [
+        "Yêu cầu dùng chung hệ sinh thái biến tần Huawei SUN2000",
+        "Một số thị trường có quy định riêng về thiết bị viễn thông/năng lượng"
+      ],
+      "referenceUrl": "https://solar.huawei.com/en/products/luna2000-5-10-15-s0",
+      "referenceDomain": "solar.huawei.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Dung lượng tháp",
+          "value": "5 / 10 / 15 kWh (bản S1 lên tới 21 kWh/tháp)"
+        },
+        {
+          "label": "An toàn cháy nổ",
+          "value": "Cảm biến nhiệt cell + túi dập cháy tích hợp (S1)"
+        }
+      ]
+    },
+    {
+      "slug": "sma-sunny-tripower-x",
+      "division": "hardware",
+      "categorySlug": "clean-energy-storage",
+      "titleVi": "SMA Sunny Tripower X (Biến tần Công nghiệp Chuẩn Đức + Quản lý Năng lượng)",
+      "titleEn": "SMA Sunny Tripower X (Commercial Solar & Energy Manager)",
+      "vendor": "SMA Solar Technology",
+      "releaseYear": "2022–2026",
+      "priceNoteVi": "~65.000.000₫ – 95.000.000₫ (Tham khảo bản 12–25 kW tại T12/2026)",
+      "shortDescVi": "Biến tần 3 pha tích hợp sẵn bộ điều khiển System Manager giám sát tới 5 biến tần và 1 bộ lưu trữ, có AI phát hiện hồ quang điện SMA ArcFix.",
+      "tldrVi": "SMA Sunny Tripower X là chuẩn mực biến tần công nghiệp châu Âu cho nhà máy, tòa nhà văn phòng muốn quản lý tải thông minh và an toàn điện tuyệt đối.",
+      "economicImpactVi": "Giảm chi phí mua bộ điều khiển giám sát ngoài và đáp ứng chuẩn an toàn PCCC khắt khe của các khu công nghiệp châu Âu/Nhật tại Việt Nam.",
+      "prosVi": [
+        "Độ bền linh kiện công nghiệp Đức vận hành ổn định 15–20 năm",
+        "Tích hợp sẵn tính năng tự động điều tiết công suất chống phát ngược lưới"
+      ],
+      "considerationsVi": [
+        "Giá cao hơn biến tần xuất xứ Trung Quốc cùng công suất",
+        "Cần kỹ sư có kinh nghiệm cài đặt hệ sinh thái SMA Sunny Portal"
+      ],
+      "referenceUrl": "https://www.sma.de/en/products/solarinverters/sunny-tripower-x",
+      "referenceDomain": "sma.de",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Dải công suất",
+          "value": "12 kW / 15 kW / 20 kW / 25 kW (3 pha)"
+        },
+        {
+          "label": "Hiệu suất tối đa",
+          "value": "98.2%"
+        }
+      ]
+    },
+    {
+      "slug": "anker-solix-f3800",
+      "division": "hardware",
+      "categorySlug": "clean-energy-storage",
+      "titleVi": "Anker SOLIX F3800 (Trạm Điện Di động 3.84 kWh + Sạc Xe điện trực tiếp)",
+      "titleEn": "Anker SOLIX F3800 (Portable Backup + Direct EV Charging)",
+      "vendor": "Anker Innovations",
+      "releaseYear": "2024–2026",
+      "priceNoteVi": "~85.000.000₫ (Giá tham khảo tại thời điểm đăng bài T12/2026)",
+      "shortDescVi": "Trạm điện LFP di động có tay kéo vali, công suất 6.000W (120V/240V) với cổng NEMA 14-50 sạc trực tiếp được cho xe ô tô điện hoặc cấp điện cho cả nhà.",
+      "tldrVi": "Anker SOLIX F3800 là giải pháp điện dự phòng cắm-là-chạy nhỏ gọn nhất có khả năng cấp điện 240V và cứu hộ sạc khẩn cấp cho xe điện.",
+      "economicImpactVi": "Phù hợp cho hộ gia đình, xe dịch vụ cứu hộ lưu động và cửa hàng nhỏ cần nguồn điện dự phòng sạch sẽ, kéo đi dễ dàng.",
+      "prosVi": [
+        "Thiết kế dạng vali kéo gọn gàng nhất phân khúc 6 kW",
+        "Tích hợp cổng công suất lớn cắm thẳng vào tủ chuyển nguồn nhà ở"
+      ],
+      "considerationsVi": [
+        "Trọng lượng ~60 kg khá nặng khi bê qua bậc thang",
+        "Bản Mỹ mặc định chuẩn 120V/240V, cần chọn đúng bản 230V cho thị trường Việt Nam/EU"
+      ],
+      "referenceUrl": "https://www.ankersolix.com/products/f3800",
+      "referenceDomain": "ankersolix.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Dung lượng",
+          "value": "3.84 kWh (mở rộng tối đa 26.9 kWh)"
+        },
+        {
+          "label": "Sạc mặt trời",
+          "value": "2.400W MPPT kép"
+        }
+      ]
+    },
+    {
+      "slug": "chargepoint-express-plus",
+      "division": "hardware",
+      "categorySlug": "clean-energy-storage",
+      "titleVi": "ChargePoint Express Plus (Hệ thống Sạc Siêu nhanh Mô-đun Mở rộng)",
+      "titleEn": "ChargePoint Express Plus (Modular DC Fast Charging Platform)",
+      "vendor": "ChargePoint",
+      "releaseYear": "2020–2026",
+      "priceNoteVi": "Báo giá Hạ tầng B2B + Phần mềm Quản lý Cloud (T12/2026)",
+      "shortDescVi": "Kiến trúc trạm sạc DC mô-đun chia tách khối nguồn (Power Block) và trụ cắm (Power Link), mở rộng công suất từ 160 kW lên 500+ kW không cần thay trụ.",
+      "tldrVi": "ChargePoint Express Plus giúp chủ đầu tư bãi xe không bị lỗi thời công suất sạc khi xe điện thế hệ mới nâng điện áp lên 800V–1000V.",
+      "economicImpactVi": "Giúp doanh nghiệp vận hành trạm sạc đầu tư theo lộ trình tăng trưởng xe điện thực tế thay vì bỏ vốn lớn một lần.",
+      "prosVi": [
+        "Hỏng 1 module nguồn 40 kW thì trạm vẫn chạy các module còn lại (High Availability)",
+        "Hệ thống phần mềm quản lý thanh toán và bảo trì từ xa rất mạnh"
+      ],
+      "considerationsVi": [
+        "Chi phí thuê bao phần mềm quản lý trạm hàng năm đi kèm phần cứng",
+        "Chủ yếu phổ biến tại Bắc Mỹ và châu Âu"
+      ],
+      "referenceUrl": "https://www.chargepoint.com/businesses/stations/express-plus",
+      "referenceDomain": "chargepoint.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Kiến trúc công suất",
+          "value": "Power Module 40 kW ghép khối lên 500+ kW"
+        },
+        {
+          "label": "Phần mềm",
+          "value": "ChargePoint Cloud (định giá linh hoạt & roaming)"
+        }
+      ]
+    },
+    {
+      "slug": "starlink-business-flat-hp",
+      "division": "hardware",
+      "categorySlug": "iot-satellite-connectivity",
+      "titleVi": "Starlink Flat High Performance (Internet Vệ tinh Doanh nghiệp & Di động)",
+      "titleEn": "Starlink Flat High Performance (Enterprise LEO Satellite Terminal)",
+      "vendor": "SpaceX Starlink",
+      "releaseYear": "2023–2026",
+      "priceNoteVi": "~37.000.000₫ phần cứng + Cước doanh nghiệp (Tham khảo T12/2026)",
+      "shortDescVi": "Ăng-ten mảng pha phẳng gắn cố định trên xe, tàu biển hoặc mái công trường, kết nối chùm vệ tinh quỹ đạo thấp LEO với độ trễ chỉ 25–50ms.",
+      "tldrVi": "Starlink Flat High Performance xóa bỏ hoàn toàn \"vùng lõm sóng\" cho tàu vận tải, giàn khoan, công trường miền núi và xe lưu động khẩn cấp.",
+      "economicImpactVi": "Giúp doanh nghiệp vận tải biển, khai khoáng và nông trại vùng sâu vận hành ERP đám mây, camera AI và hội nghị truyền hình mượt mà.",
+      "prosVi": [
+        "Độ trễ thấp gấp 10 lần vệ tinh địa tĩnh truyền thống (GEO)",
+        "Tự động bắt sóng vệ tinh khi xe hoặc tàu đang di chuyển"
+      ],
+      "considerationsVi": [
+        "Cần bầu trời thoáng ít bị tán cây/tòa nhà cao che khuất",
+        "Cước dữ liệu Priority hàng tháng cao hơn cáp quang đô thị"
+      ],
+      "referenceUrl": "https://www.starlink.com/business",
+      "referenceDomain": "starlink.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Tốc độ tải xuống",
+          "value": "100 – 250+ Mbps (ưu tiên băng thông Priority)"
+        },
+        {
+          "label": "Góc quét & Độ bền",
+          "value": "140° rộng, IP56, hoạt động -30°C đến 50°C"
+        }
+      ]
+    },
+    {
+      "slug": "starlink-mini",
+      "division": "hardware",
+      "categorySlug": "iot-satellite-connectivity",
+      "titleVi": "Starlink Mini (Thiết bị Internet Vệ tinh Cỡ Balo Tích hợp Wi-Fi)",
+      "titleEn": "Starlink Mini (Backpack-Sized Satellite Kit with Built-in Wi-Fi)",
+      "vendor": "SpaceX Starlink",
+      "releaseYear": "2024–2026",
+      "priceNoteVi": "~12.500.000₫ (Giá tham khảo tại thời điểm đăng bài T12/2026)",
+      "shortDescVi": "Ăng-ten vệ tinh nhỏ gọn chỉ bằng chiếc laptop 13 inch (nặng 1.1 kg), tích hợp sẵn bộ phát Wi-Fi và chạy trực tiếp bằng pin sạc dự phòng USB-C PD 100W.",
+      "tldrVi": "Starlink Mini cho phép phóng viên, kỹ sư khảo sát thực địa và đội cứu hộ mang Internet tốc độ 100+ Mbps theo trong balo tới bất kỳ đâu.",
+      "economicImpactVi": "Thay đổi hoàn toàn năng suất làm việc thực địa cho ngành địa chất, truyền hình trực tiếp, du lịch thám hiểm và cứu trợ thiên tai.",
+      "prosVi": [
+        "Siêu gọn nhẹ, không cần mang theo bộ router rời hay máy phát điện lớn",
+        "Cài đặt kết nối trong chưa đầy 3 phút"
+      ],
+      "considerationsVi": [
+        "Tốc độ và tầm phủ sóng Wi-Fi ngắn hơn bản Standard cỡ lớn",
+        "Cần kiểm tra quy định cấp phép tần số vệ tinh tại từng quốc gia"
+      ],
+      "referenceUrl": "https://www.starlink.com/roam",
+      "referenceDomain": "starlink.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Kích thước & Trọng lượng",
+          "value": "298 × 259 × 38.5 mm / 1.1 kg"
+        },
+        {
+          "label": "Tiêu thụ điện",
+          "value": "Trung bình 25–40W (nguồn DC 12V–48V)"
+        }
+      ]
+    },
+    {
+      "slug": "siemens-simatic-iot2050",
+      "division": "hardware",
+      "categorySlug": "iot-satellite-connectivity",
+      "titleVi": "Siemens SIMATIC IOT2050 (Cổng Kết nối Công nghiệp Linux Edge)",
+      "titleEn": "Siemens SIMATIC IOT2050 (Industrial Edge IoT Gateway)",
+      "vendor": "Siemens",
+      "releaseYear": "2020–2026",
+      "priceNoteVi": "~8.500.000₫ – 12.000.000₫ (Tham khảo tại thời điểm đăng bài T12/2026)",
+      "shortDescVi": "Gateway IoT gắn thanh ray DIN trong tủ điện nhà máy, thu thập dữ liệu PLC (Modbus, OPC UA, PROFINET) gửi lên đám mây hoặc chạy Node-RED/Docker.",
+      "tldrVi": "Siemens IOT2050 giúp các nhà máy cũ số hóa dữ liệu máy móc (OEE, điện năng, rung động) mà không cần thay thế dây chuyền PLC đang chạy.",
+      "economicImpactVi": "Là cầu nối chi phí thấp nhất để chuyển đổi nhà máy sản xuất truyền thống sang nhà máy thông minh (Industry 4.0).",
+      "prosVi": [
+        "Hoạt động không quạt tản nhiệt (Fanless), bền bỉ 24/7 trong tủ điện nóng bụi",
+        "Chạy hệ điều hành Debian Linux mở, lập trình dễ bằng Python/Node-RED"
+      ],
+      "considerationsVi": [
+        "Hiệu năng ARM chỉ phù hợp thu thập/lọc dữ liệu biên, không dùng huấn luyện AI nặng",
+        "Cần kỹ sư tự động hóa cấu hình giao thức PLC"
+      ],
+      "referenceUrl": "https://www.siemens.com/global/en/products/automation/pc-based/iot-gateways/simatic-iot2050.html",
+      "referenceDomain": "siemens.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Vi xử lý",
+          "value": "TI Sitara AM6548 Quad-Core ARM Cortex-A53"
+        },
+        {
+          "label": "Cổng công nghiệp",
+          "value": "2× Gigabit Ethernet, RS232/485/422, khe Arduino/mPCIe"
+        }
+      ]
+    },
+    {
+      "slug": "zebra-fx9600-rfid",
+      "division": "hardware",
+      "categorySlug": "iot-satellite-connectivity",
+      "titleVi": "Zebra FX9600 (Đầu đọc RFID Cố định Cổng Kho Logistics)",
+      "titleEn": "Zebra FX9600 (Fixed UHF RFID Warehouse Portal Reader)",
+      "vendor": "Zebra Technologies",
+      "releaseYear": "2019–2026",
+      "priceNoteVi": "~48.000.000₫ (Giá tham khảo bản 8 cổng ăng-ten tại T12/2026)",
+      "shortDescVi": "Đầu đọc RFID UHF công nghiệp chuẩn IP53 đọc hàng trăm thẻ hàng hóa cùng lúc khi xe nâng đi qua cửa kho với tốc độ >1.200 thẻ/giây.",
+      "tldrVi": "Zebra FX9600 tự động hóa 100% khâu kiểm đếm xuất-nhập kho và chống thất thoát hàng hóa thời trang, dược phẩm, phụ tùng.",
+      "economicImpactVi": "Giảm 90% thời gian kiểm kho và nâng độ chính xác tồn kho lên >99% cho chuỗi bán lẻ, may mặc xuất khẩu và kho vận 3PL.",
+      "prosVi": [
+        "Đọc xuyên thùng carton mà không cần nhìn thẳng như mã vạch QR",
+        "Tích hợp trực tiếp với SAP, Oracle WMS và phần mềm quản lý kho"
+      ],
+      "considerationsVi": [
+        "Cần mua thêm ăng-ten RFID rời, cáp đồng trục và tem nhãn RFID tiêu hao",
+        "Sóng UHF dễ bị nhiễu bởi chất lỏng và kim loại nếu không bố trí ăng-ten đúng"
+      ],
+      "referenceUrl": "https://www.zebra.com/us/en/products/rfid/rfid-readers/fx9600.html",
+      "referenceDomain": "zebra.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Chuẩn vô tuyến",
+          "value": "EPC Class 1 Gen 2 / ISO 18000-63 (UHF)"
+        },
+        {
+          "label": "Độ bền",
+          "value": "Vỏ nhôm đúc IP53, cấp nguồn PoE+"
+        }
+      ]
+    },
+    {
+      "slug": "rakwireless-wisgate-edge-pro",
+      "division": "hardware",
+      "categorySlug": "iot-satellite-connectivity",
+      "titleVi": "RAKwireless WisGate Edge Pro (Gateway LoRaWAN Ngoài trời Tầm xa)",
+      "titleEn": "RAKwireless WisGate Edge Pro (Outdoor LoRaWAN Gateway)",
+      "vendor": "RAKwireless",
+      "releaseYear": "2022–2026",
+      "priceNoteVi": "~12.000.000₫ (Giá tham khảo bản 16 kênh tại T12/2026)",
+      "shortDescVi": "Trạm thu phát sóng LoRaWAN chuẩn IP67 tầm phủ sóng 5–15 km ngoài trời, hỗ trợ 4G/LTE dự phòng và kết nối hàng nghìn cảm biến dùng pin nhiều năm.",
+      "tldrVi": "RAK WisGate Edge Pro là trạm gốc IoT tiết kiệm năng lượng cho nông trại thông minh, quan trắc môi trường, đồng hồ nước/điện tự động và bãi đỗ xe.",
+      "economicImpactVi": "Chỉ cần 1 trạm gateway giá ~12 triệu đồng để phủ sóng cả một khu nông nghiệp công nghệ cao hoặc khu công nghiệp hàng trăm hecta.",
+      "prosVi": [
+        "Tương thích hoàn toàn với ChirpStack mã nguồn mở và The Things Network",
+        "Vận hành ngoài trời bền bỉ nắng mưa IP67 kèm chống sét cơ bản"
+      ],
+      "considerationsVi": [
+        "Băng thông LoRa rất nhỏ (chỉ gửi gói tin cảm biến ngắn, không truyền video)",
+        "Cần chọn đúng phiên bản băng tần AS923 theo quy định Việt Nam"
+      ],
+      "referenceUrl": "https://store.rakwireless.com/products/rak7289-wisgate-edge-pro",
+      "referenceDomain": "rakwireless.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Băng tần hỗ trợ",
+          "value": "AS923 (Việt Nam/Châu Á), EU868, US915"
+        },
+        {
+          "label": "Kết nối Backhaul",
+          "value": "Ethernet PoE, Wi-Fi, 4G LTE dự phòng"
+        }
+      ]
+    },
+    {
+      "slug": "teltonika-rutx50-5g",
+      "division": "hardware",
+      "categorySlug": "iot-satellite-connectivity",
+      "titleVi": "Teltonika RUTX50 (Router Công nghiệp 5G Hai SIM Dự phòng)",
+      "titleEn": "Teltonika RUTX50 (Industrial 5G Dual-SIM Router)",
+      "vendor": "Teltonika Networks",
+      "releaseYear": "2022–2026",
+      "priceNoteVi": "~16.500.000₫ (Giá tham khảo tại thời điểm đăng bài T12/2026)",
+      "shortDescVi": "Bộ định tuyến công nghiệp 5G Sub-6GHz tốc độ tới 3.3 Gbps, tích hợp 2 khe SIM tự động chuyển mạng, 5 cổng Gigabit và GNSS định vị GPS.",
+      "tldrVi": "Teltonika RUTX50 đảm bảo kết nối Internet không bao giờ gián đoạn cho cây ATM, trạm sạc xe điện, xe buýt thông minh và văn phòng chi nhánh.",
+      "economicImpactVi": "Giảm thiểu thiệt hại mất doanh thu khi đứt cáp quang tại chuỗi cửa hàng bán lẻ, phòng giao dịch ngân hàng và trạm POS.",
+      "prosVi": [
+        "Chuyển mạch tự động giữa 2 nhà mạng khi mất sóng chỉ trong vài giây",
+        "Hệ thống quản trị đám mây RMS quản lý hàng nghìn router từ xa"
+      ],
+      "considerationsVi": [
+        "Giá cao hơn router 4G/5G gia đình thông thường",
+        "Chỉ trang bị Wi-Fi 5 (ưu tiên kết nối dây Ethernet công nghiệp)"
+      ],
+      "referenceUrl": "https://teltonika-networks.com/products/routers/rutx50",
+      "referenceDomain": "teltonika-networks.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Di động & Wi-Fi",
+          "value": "5G SA/NSA, 4G LTE Cat 20, Wi-Fi 5 băng tần kép"
+        },
+        {
+          "label": "Bảo mật & VPN",
+          "value": "WireGuard, OpenVPN, IPsec, Firewall RutOS"
+        }
+      ]
+    },
+    {
+      "slug": "samsara-vg54-telematics",
+      "division": "hardware",
+      "categorySlug": "iot-satellite-connectivity",
+      "titleVi": "Samsara VG54 (Thiết bị IoT Giám sát Đội xe & Chuỗi lạnh AI)",
+      "titleEn": "Samsara VG54 (Connected Fleet & Cold-Chain IoT Gateway)",
+      "vendor": "Samsara",
+      "releaseYear": "2020–2026",
+      "priceNoteVi": "Phần cứng + Thuê bao SaaS theo đầu xe (Tham khảo T12/2026)",
+      "shortDescVi": "Gateway IoT gắn cổng OBD-II/J1939 trên xe tải thu thập dữ liệu GPS thời gian thực, chẩn đoán động cơ, mức tiêu hao nhiên liệu và cảm biến nhiệt độ thùng lạnh.",
+      "tldrVi": "Samsara VG54 kết hợp phần cứng gắn xe với nền tảng đám mây giúp doanh nghiệp vận tải cắt giảm nhiên liệu, bảo trì dự đoán và chống thất thoát.",
+      "economicImpactVi": "Giúp công ty logistics tiết kiệm 10–15% chi phí nhiên liệu, giảm tai nạn nhờ cảnh báo hành vi lái xe và bảo vệ hàng đông lạnh.",
+      "prosVi": [
+        "Lắp đặt trong 10 phút, dữ liệu tự động đồng bộ về trung tâm điều hành",
+        "Hệ sinh thái tích hợp camera AI hành trình và cảm biến cửa thùng xe"
+      ],
+      "considerationsVi": [
+        "Yêu cầu hợp đồng thuê bao phần mềm hàng tháng/năm theo số lượng xe",
+        "Thị trường hỗ trợ chính ở Bắc Mỹ và châu Âu"
+      ],
+      "referenceUrl": "https://www.samsara.com/products/platform/vehicle-telematics/",
+      "referenceDomain": "samsara.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Giao tiếp xe",
+          "value": "OBD-II, J1939, J1708, Bluetooth cảm biến không dây"
+        },
+        {
+          "label": "Kết nối",
+          "value": "4G LTE + GPS độ chính xác cao + Wi-Fi Hotspot"
+        }
+      ]
+    },
+    {
+      "slug": "advantech-wise-iot-gateway",
+      "division": "hardware",
+      "categorySlug": "iot-satellite-connectivity",
+      "titleVi": "Advantech ECU-1251 (Gateway IoT Biên Tự động hóa Năng lượng & Nhà máy)",
+      "titleEn": "Advantech ECU-1251 (Industrial Edge IoT Communication Unit)",
+      "vendor": "Advantech",
+      "releaseYear": "2020–2026",
+      "priceNoteVi": "~11.000.000₫ (Giá tham khảo tại thời điểm đăng bài T12/2026)",
+      "shortDescVi": "Thiết bị truyền thông công nghiệp chạy dải nhiệt cực rộng -40°C đến 70°C, hỗ trợ sẵn giao thức trạm biến áp điện IEC-61850, DNP3 và MQTT.",
+      "tldrVi": "Advantech ECU-1251 chuyên dụng cho ngành điện lực, năng lượng mặt trời và trạm xử lý nước thải nhờ khả năng chịu môi trường khắc nghiệt.",
+      "economicImpactVi": "Giảm chi phí tích hợp hệ thống SCADA cho các nhà máy điện mặt trời và trạm bơm nông nghiệp.",
+      "prosVi": [
+        "Tích hợp sẵn hơn 200 giao thức máy móc công nghiệp qua EdgeLink không cần viết nhiều code",
+        "Cách ly quang điện bảo vệ cổng nối tiếp khỏi nhiễu công nghiệp"
+      ],
+      "considerationsVi": [
+        "Thiết kế cho kỹ sư tự động hóa SCADA/OT, không phải thiết bị tiêu dùng",
+        "Cần mua riêng card 4G/LTE nếu đặt ở nơi không có dây mạng"
+      ],
+      "referenceUrl": "https://www.advantech.com/en/products/industrial-iot-gateways/ecu-1251/mod_956c6fb6-d9d1-4a76-8297-9499e1b306e9",
+      "referenceDomain": "advantech.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Cổng nối tiếp",
+          "value": "4× RS-232/485 cách ly chống xung sét"
+        },
+        {
+          "label": "Giao thức hỗ trợ",
+          "value": "200+ driver PLC (Modbus, IEC-60870-5-104, DNP3, MQTT)"
+        }
+      ]
+    },
+    {
+      "slug": "bosch-xdk110-sensor",
+      "division": "hardware",
+      "categorySlug": "iot-satellite-connectivity",
+      "titleVi": "Bosch XDK110 (Bộ Cảm biến Công nghiệp Đa năng 8-trong-1 Lập trình được)",
+      "titleEn": "Bosch XDK110 (Programmable 8-in-1 Industrial IoT Sensor Kit)",
+      "vendor": "Bosch Connected Devices",
+      "releaseYear": "2018–2025",
+      "priceNoteVi": "~5.800.000₫ (Giá tham khảo tại thời điểm đăng bài T12/2026)",
+      "shortDescVi": "Hộp cảm biến cỡ lòng bàn tay tích hợp sẵn gia tốc kế, con quay hồi chuyển, từ kế, nhiệt độ, độ ẩm, áp suất, ánh sáng và micro kèm Wi-Fi/BLE.",
+      "tldrVi": "Bosch XDK110 giúp kỹ sư và doanh nghiệp triển khai nhanh mô hình bảo trì dự đoán (Predictive Maintenance) bằng cách gắn trực tiếp lên động cơ máy.",
+      "economicImpactVi": "Rút ngắn giai đoạn thử nghiệm PoC (Proof of Concept) IoT nhà máy từ 6 tháng xuống còn 2 tuần.",
+      "prosVi": [
+        "Chất lượng cảm biến MEMS chuẩn công nghiệp của Bosch",
+        "Hỗ trợ Mita/C SDK và gửi dữ liệu thẳng qua MQTT"
+      ],
+      "considerationsVi": [
+        "Chủ yếu dùng cho giai đoạn R&D/PoC hoặc giám sát cục bộ, không chống nước IP67 cho ngoài trời",
+        "Pin nhỏ nên cần cấp nguồn USB nếu chạy liên tục 24/7"
+      ],
+      "referenceUrl": "https://www.bosch-connectivity.com/products/cross-domain-development-kit/",
+      "referenceDomain": "bosch-connectivity.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Cảm biến tích hợp",
+          "value": "Gia tốc, Gyro, Từ trường, Áp suất, Nhiệt độ, Độ ẩm, Ánh sáng, Âm thanh"
+        },
+        {
+          "label": "Vỏ bảo vệ",
+          "value": "Nhỏ gọn 60 × 40 × 22 mm, pin sạc 560 mAh"
+        }
+      ]
+    },
+    {
+      "slug": "iridium-certus-maritime",
+      "division": "hardware",
+      "categorySlug": "iot-satellite-connectivity",
+      "titleVi": "Iridium Certus (Thiết bị Liên lạc Vệ tinh Toàn cầu Phủ cả Hai Cực)",
+      "titleEn": "Iridium Certus (Pole-to-Pole L-Band Satellite Terminal)",
+      "vendor": "Iridium Communications",
+      "releaseYear": "2019–2026",
+      "priceNoteVi": "Thiết bị Hàng hải/Hàng không + Gói cước Vệ tinh (T12/2026)",
+      "shortDescVi": "Hệ thống kết nối vệ tinh băng tần L-Band duy nhất phủ sóng 100% bề mặt Trái Đất kể cả Bắc/Nam Cực, hoạt động xuyên bão mưa dày đặc.",
+      "tldrVi": "Iridium Certus là đường truyền sinh mạng dự phòng tối hậu cho tàu viễn dương, máy bay và thám hiểm ở những vùng vĩ độ cao hoặc bão lớn.",
+      "economicImpactVi": "Đảm bảo liên lạc khẩn cấp và truyền dữ liệu định vị không thể gián đoạn cho đội tàu đánh bắt xa bờ, vận tải biển và hàng không.",
+      "prosVi": [
+        "Không bị mất sóng khi gặp mưa lớn như băng tần Ku/Ka",
+        "Phủ sóng cả vùng cực nơi vệ tinh địa tĩnh không tới được"
+      ],
+      "considerationsVi": [
+        "Tốc độ dữ liệu (tối đa ~704 kbps) chỉ dành cho thoại, email, IoT và điều hành, không xem video 4K",
+        "Chi phí trên mỗi MB dữ liệu cao hơn Starlink"
+      ],
+      "referenceUrl": "https://www.iridium.com/services/iridium-certus/",
+      "referenceDomain": "iridium.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Băng tần & Độ tin cậy",
+          "value": "L-Band chống suy hao do mưa bão (Rain-fade immune)"
+        },
+        {
+          "label": "Tốc độ dữ liệu",
+          "value": "Certus 100/200/700 (tối đa 704 kbps) + Thoại HD"
+        }
+      ]
+    },
+    {
+      "slug": "google-gemini-enterprise",
+      "division": "solution",
+      "categorySlug": "generative-ai-agents",
+      "titleVi": "Google Gemini & Google Workspace AI (Trợ lý Đa phương thức Doanh nghiệp)",
+      "titleEn": "Google Gemini Enterprise & Workspace AI",
+      "vendor": "Google",
+      "releaseYear": "2023–2026",
+      "priceNoteVi": "Từ $20/user/tháng (Workspace AI) & API Pay-as-you-go (T12/2026)",
+      "shortDescVi": "Hệ sinh thái mô hình AI đa phương thức (Văn bản, Hình ảnh, Âm thanh, Video) với cửa sổ ngữ cảnh tới 2 triệu token và tích hợp sâu Gmail, Docs, Sheets.",
+      "tldrVi": "Google Gemini cho phép xử lý trực tiếp hàng giờ video, hàng nghìn trang PDF tài chính trong một lần hỏi và tự động hóa công việc văn phòng trên Workspace.",
+      "economicImpactVi": "Tiết kiệm hàng giờ mỗi ngày cho nhân viên văn phòng trong việc tóm tắt họp Google Meet, phân tích bảng tính Sheets và soạn thảo báo cáo.",
+      "prosVi": [
+        "Cửa sổ ngữ cảnh lớn nhất phân khúc giúp đọc trọn bộ hồ sơ dự án/luận án mà không cắt nhỏ",
+        "Chi phí API dòng Flash cực kỳ tối ưu cho sản phẩm có lưu lượng lớn"
+      ],
+      "considerationsVi": [
+        "Hiệu quả tối đa khi doanh nghiệp sử dụng bộ Google Workspace / Google Cloud",
+        "Vẫn cần con người kiểm chứng số liệu tài chính quan trọng (Human-in-the-loop)"
+      ],
+      "referenceUrl": "https://workspace.google.com/solutions/ai/",
+      "referenceDomain": "workspace.google.com",
+      "docsUrl": "https://ai.google.dev/",
+      "specs": [
+        {
+          "label": "Khả năng xử lý",
+          "value": "Text, Code, PDF, Audio, Video dài trong 1 Prompt"
+        },
+        {
+          "label": "Cam kết dữ liệu",
+          "value": "Dữ liệu Workspace/Vertex AI không dùng để train model công khai"
+        }
+      ]
+    },
+    {
+      "slug": "anthropic-claude-enterprise",
+      "division": "solution",
+      "categorySlug": "generative-ai-agents",
+      "titleVi": "Anthropic Claude Enterprise (AI Suy luận Sâu, Coding & Computer Use)",
+      "titleEn": "Anthropic Claude Enterprise (Deep Reasoning & Agentic Coding)",
+      "vendor": "Anthropic",
+      "releaseYear": "2023–2026",
+      "priceNoteVi": "Claude Team $25–$30/user/tháng & API / Bedrock / Vertex (T12/2026)",
+      "shortDescVi": "Mô hình AI nổi tiếng với khả năng viết mã nguồn, phân tích văn bản học thuật/pháp lý chuẩn xác, hỗ trợ chuẩn mở MCP (Model Context Protocol) và Skills.",
+      "tldrVi": "Anthropic Claude là lựa chọn hàng đầu của kỹ sư phần mềm, nhà nghiên cứu và doanh nghiệp cần độ chính xác văn phong, an toàn dữ liệu và tác tử tự động.",
+      "economicImpactVi": "Tăng 2–4 lần tốc độ phát triển phần mềm (với Claude Code) và rút ngắn thời gian rà soát hợp đồng, nghiên cứu thị trường.",
+      "prosVi": [
+        "Văn phong tự nhiên, ít bị \"sáo rỗng\" và tuân thủ hướng dẫn phức tạp rất tốt",
+        "Kiến trúc mở MCP giúp kết nối an toàn với GitHub, Slack, Postgres nội bộ"
+      ],
+      "considerationsVi": [
+        "Không tự tạo ảnh/video gốc trực tiếp như một số hệ sinh thái đa phương thức khác",
+        "Giới hạn hạn mức tin nhắn trên gói cá nhân khi xử lý dự án rất dài"
+      ],
+      "referenceUrl": "https://www.anthropic.com/enterprise",
+      "referenceDomain": "anthropic.com",
+      "docsUrl": "https://docs.anthropic.com/",
+      "specs": [
+        {
+          "label": "Giao thức mở rộng",
+          "value": "Model Context Protocol (MCP), Computer Use, SKILL.md"
+        },
+        {
+          "label": "Bảo mật doanh nghiệp",
+          "value": "SOC 2 Type II, HIPAA, SSO/SCIM, Audit Logs"
+        }
+      ]
+    },
+    {
+      "slug": "openai-chatgpt-enterprise",
+      "division": "solution",
+      "categorySlug": "generative-ai-agents",
+      "titleVi": "OpenAI ChatGPT Enterprise (Nền tảng AI Toàn diện & Mô hình Suy luận)",
+      "titleEn": "OpenAI ChatGPT Enterprise (Reasoning Models & Voice/Data)",
+      "vendor": "OpenAI",
+      "releaseYear": "2022–2026",
+      "priceNoteVi": "ChatGPT Team $25/user/tháng & Enterprise Báo giá riêng (T12/2026)",
+      "shortDescVi": "Nền tảng AI phổ biến nhất thế giới phiên bản doanh nghiệp: không giới hạn truy cập, mã hóa dữ liệu SOC 2, phân tích dữ liệu Python và Deep Research.",
+      "tldrVi": "ChatGPT Enterprise giúp toàn bộ nhân viên không chuyên kỹ thuật nhanh chóng sử dụng AI để phân tích Excel, tạo slide, nghiên cứu thị trường và viết nội dung.",
+      "economicImpactVi": "Là công cụ AI có tỷ lệ nhân viên tự nguyện sử dụng cao nhất, giúp nâng mặt bằng năng suất văn phòng đồng đều.",
+      "prosVi": [
+        "Trải nghiệm đa năng từ suy luận toán học, phân tích CSV tới tạo hình ảnh",
+        "Hầu hết nhân sự mới tuyển dụng đều đã quen thao tác ChatGPT"
+      ],
+      "considerationsVi": [
+        "Gói Enterprise yêu cầu số lượng ghế (Seats) tối thiểu nhất định",
+        "Cần thiết lập quy chế nội bộ tránh nhân viên dùng nhầm tài khoản cá nhân miễn phí cho dữ liệu mật"
+      ],
+      "referenceUrl": "https://openai.com/chatgpt/enterprise/",
+      "referenceDomain": "openai.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Tính năng nổi bật",
+          "value": "Reasoning models, Deep Research, Canvas, Voice Mode, Image Gen"
+        },
+        {
+          "label": "Quản trị IT",
+          "value": "SAML SSO, SCIM, Domain Verification, Analytics Dashboard"
+        }
+      ]
+    },
+    {
+      "slug": "n8n-ai-workflow-automation",
+      "division": "solution",
+      "categorySlug": "generative-ai-agents",
+      "titleVi": "n8n (Nền tảng Tự động hóa Quy trình & AI Agents Kéo-Thả Tự chủ)",
+      "titleEn": "n8n (Source-Available AI Workflow & Agent Automation)",
+      "vendor": "n8n",
+      "releaseYear": "2019–2026",
+      "priceNoteVi": "Tự host miễn phí (Community) & n8n Cloud từ €20/tháng (T12/2026)",
+      "shortDescVi": "Công cụ tự động hóa quy trình mã nguồn mở (Fair-code) kết nối 400+ ứng dụng với AI Agent nodes (LangChain) cho phép tự chạy trên máy chủ riêng.",
+      "tldrVi": "n8n thay thế Zapier đắt đỏ bằng giải pháp kéo-thả tự chủ dữ liệu, giúp xây dựng trợ lý AI đọc email, cập nhật CRM và đăng bài tự động.",
+      "economicImpactVi": "Giúp doanh nghiệp SME tự động hóa 80% tác vụ nhập liệu, chăm sóc khách hàng và đồng bộ báo cáo với chi phí server chỉ vài trăm nghìn/tháng.",
+      "prosVi": [
+        "Tự chạy bằng Docker trên VPS riêng, không bị giới hạn số bước chạy như Zapier",
+        "Kết hợp mượt mà giữa logic điều kiện chặt chẽ và AI Agent"
+      ],
+      "considerationsVi": [
+        "Bản tự host đòi hỏi kiến thức cơ bản về Docker, SSL và sao lưu dữ liệu",
+        "Một số tính năng phân quyền doanh nghiệp (SSO/Log) nằm ở bản trả phí"
+      ],
+      "referenceUrl": "https://n8n.io/",
+      "referenceDomain": "n8n.io",
+      "docsUrl": "https://docs.n8n.io/",
+      "specs": [
+        {
+          "label": "Khả năng tùy biến",
+          "value": "Kéo-thả Node + Viết trực tiếp JavaScript / Python"
+        },
+        {
+          "label": "Triển khai",
+          "value": "Docker Self-host (VPS/On-Prem) hoặc n8n Cloud"
+        }
+      ]
+    },
+    {
+      "slug": "langchain-langgraph-platform",
+      "division": "solution",
+      "categorySlug": "generative-ai-agents",
+      "titleVi": "LangChain & LangGraph (Khung Kỹ thuật Xây dựng Multi-Agent Bền vững)",
+      "titleEn": "LangChain & LangGraph (Stateful Multi-Agent Framework)",
+      "vendor": "LangChain",
+      "releaseYear": "2022–2026",
+      "priceNoteVi": "Thư viện MIT Open-Source & LangSmith Observability (Free/Paid)",
+      "shortDescVi": "Hệ sinh thái mã nguồn mở chuẩn mực để lập trình các tác tử AI có trạng thái (Stateful Agents), hỗ trợ vòng lặp, bộ nhớ dài hạn và Human-in-the-loop.",
+      "tldrVi": "LangGraph cho phép kỹ sư kiểm soát chính xác luồng suy luận phân nhánh của nhiều AI Agent phối hợp làm việc trên quy trình phức tạp.",
+      "economicImpactVi": "Là nền tảng kỹ thuật đứng sau hàng nghìn ứng dụng trợ lý tài chính, pháp lý và chăm sóc khách hàng tự động cấp độ production.",
+      "prosVi": [
+        "Không khóa nhà cung cấp LLM (chuyển đổi linh hoạt giữa Gemini, Claude, OpenAI, Llama)",
+        "LangSmith giúp debug từng bước gọi công cụ của Agent rất trực quan"
+      ],
+      "considerationsVi": [
+        "Dành cho lập trình viên Python/TS, không phải công cụ kéo-thả cho người không biết code",
+        "Hệ sinh thái cập nhật API nhanh đòi hỏi theo sát phiên bản"
+      ],
+      "referenceUrl": "https://www.langchain.com/langgraph",
+      "referenceDomain": "langchain.com",
+      "docsUrl": "https://langchain-ai.github.io/langgraph/",
+      "specs": [
+        {
+          "label": "Ngôn ngữ SDK",
+          "value": "Python & TypeScript/JavaScript (MIT License)"
+        },
+        {
+          "label": "Công cụ kiểm thử",
+          "value": "LangSmith (đo độ trễ, chi phí token & đánh giá độ chính xác)"
+        }
+      ]
+    },
+    {
+      "slug": "cursor-ai-code-editor",
+      "division": "solution",
+      "categorySlug": "generative-ai-agents",
+      "titleVi": "Cursor (Trình soạn thảo Mã nguồn AI-First Tăng tốc Lập trình)",
+      "titleEn": "Cursor (AI-First Code Editor & Agentic IDE)",
+      "vendor": "Anysphere",
+      "releaseYear": "2023–2026",
+      "priceNoteVi": "Miễn phí cơ bản, Pro $20/tháng & Business $40/user/tháng (T12/2026)",
+      "shortDescVi": "IDE xây dựng trên nền VS Code tích hợp AI hiểu toàn bộ dự án (Codebase Indexing), tự động sửa nhiều file, chạy terminal và kiểm thử lỗi.",
+      "tldrVi": "Cursor thay đổi phương thức viết phần mềm truyền thống, giúp lập trình viên điều phối AI sửa lỗi và xây tính năng trên hàng chục file cùng lúc.",
+      "economicImpactVi": "Giúp công ty phần mềm và startup rút ngắn 40–60% thời gian xây dựng sản phẩm MVP và bảo trì mã nguồn kế thừa.",
+      "prosVi": [
+        "Giữ nguyên toàn bộ extension và phím tắt quen thuộc của VS Code",
+        "Tính năng dự đoán Tab thông minh vượt trội hoàn toàn autocomplete cũ"
+      ],
+      "considerationsVi": [
+        "Chi phí thuê bao hàng tháng theo từng lập trình viên",
+        "Kỹ sư vẫn cần review kỹ code AI sinh ra để tránh lỗ hổng bảo mật"
+      ],
+      "referenceUrl": "https://www.cursor.com/",
+      "referenceDomain": "cursor.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Mô hình hỗ trợ",
+          "value": "Claude, GPT, Gemini, Cursor Tab custom model"
+        },
+        {
+          "label": "Bảo mật mã nguồn",
+          "value": "Privacy Mode (Zero Data Retention) & SOC 2 Type II"
+        }
+      ]
+    },
+    {
+      "slug": "dify-llmops-platform",
+      "division": "solution",
+      "categorySlug": "generative-ai-agents",
+      "titleVi": "Dify.AI (Nền tảng Xây dựng Ứng dụng AI & RAG Mã nguồn mở)",
+      "titleEn": "Dify.AI (Open-Source LLMOps & Visual RAG Builder)",
+      "vendor": "LangGenius (Dify)",
+      "releaseYear": "2023–2026",
+      "priceNoteVi": "Mã nguồn mở Self-host Miễn phí & Dify Cloud (T12/2026)",
+      "shortDescVi": "Nền tảng LLMOps kéo-thả trực quan giúp doanh nghiệp tự tạo Chatbot nội bộ, đường ống RAG đọc tài liệu PDF/Word và xuất bản API chỉ trong vài phút.",
+      "tldrVi": "Dify.AI đóng gói sẵn kho tri thức Vector, giao diện chat và quản lý prompt, giúp doanh nghiệp tự chủ hạ tầng trợ lý AI nội bộ.",
+      "economicImpactVi": "Giảm thời gian xây dựng cổng hỏi-đáp quy trình nhân sự, kỹ thuật và CSKH nội bộ từ vài tháng xuống còn vài ngày.",
+      "prosVi": [
+        "Tích hợp sẵn bộ tách văn bản RAG và trích dẫn nguồn tài liệu rõ ràng",
+        "Kết nối được cả mô hình AI đám mây lẫn mô hình Ollama chạy offline tại công ty"
+      ],
+      "considerationsVi": [
+        "Chuyên sâu về AI App/RAG hơn là tự động hóa 400+ phần mềm kế toán/CRM như n8n",
+        "Cần máy chủ có RAM đủ lớn khi chạy kèm Vector DB (Qdrant/Weaviate)"
+      ],
+      "referenceUrl": "https://dify.ai/",
+      "referenceDomain": "dify.ai",
+      "docsUrl": "https://docs.dify.ai/",
+      "specs": [
+        {
+          "label": "Tính năng lõi",
+          "value": "Visual Workflow, RAG Indexing (PDF/DOCX/Notion), Model Gateway"
+        },
+        {
+          "label": "Tương thích LLM",
+          "value": "OpenAI, Gemini, Claude, Ollama, vLLM cục bộ"
+        }
+      ]
+    },
+    {
+      "slug": "perplexity-enterprise-pro",
+      "division": "solution",
+      "categorySlug": "generative-ai-agents",
+      "titleVi": "Perplexity Enterprise Pro (Công cụ Tìm kiếm & Tổng hợp Nghiên cứu AI)",
+      "titleEn": "Perplexity Enterprise Pro (AI Answer Engine & Research)",
+      "vendor": "Perplexity AI",
+      "releaseYear": "2023–2026",
+      "priceNoteVi": "$40/người dùng/tháng (Gói Enterprise Pro — T12/2026)",
+      "shortDescVi": "Công cụ tìm kiếm thế hệ mới kết hợp tra cứu web thời gian thực với trích dẫn nguồn học thuật/báo chí minh bạch và tìm kiếm trên tài liệu nội bộ.",
+      "tldrVi": "Perplexity Enterprise Pro rút ngắn 80% thời gian tra cứu thị trường, đối thủ và tài liệu khoa học nhờ câu trả lời luôn kèm link trích dẫn gốc.",
+      "economicImpactVi": "Nâng cao chất lượng và tốc độ nghiên cứu thị trường, thẩm định đầu tư (Due Diligence) và biên tập nội dung chuẩn xác.",
+      "prosVi": [
+        "Mọi khẳng định đều gắn số trích dẫn click kiểm chứng được ngay, giảm ảo giác AI",
+        "Cho phép chọn linh hoạt mô hình nền (Claude, GPT, Sonar) cho từng truy vấn"
+      ],
+      "considerationsVi": [
+        "Chi phí $40/user/tháng khá cao so với gói cá nhân $20",
+        "Không thay thế IDE lập trình hay bộ công cụ văn phòng như Workspace/M365"
+      ],
+      "referenceUrl": "https://www.perplexity.ai/enterprise",
+      "referenceDomain": "perplexity.ai",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Chế độ tìm kiếm",
+          "value": "Pro Search, Deep Research, Academic/SEC Filings, Internal Files"
+        },
+        {
+          "label": "Bảo mật",
+          "value": "SOC 2 Type II, SSO, tự động xóa truy vấn sau 7 ngày"
+        }
+      ]
+    },
+    {
+      "slug": "elevenlabs-voice-ai",
+      "division": "solution",
+      "categorySlug": "generative-ai-agents",
+      "titleVi": "ElevenLabs (Nền tảng Giọng nói AI, Lồng tiếng Đa ngôn ngữ & Voice Agents)",
+      "titleEn": "ElevenLabs (AI Voice Synthesis, Dubbing & Conversational Agents)",
+      "vendor": "ElevenLabs",
+      "releaseYear": "2022–2026",
+      "priceNoteVi": "Miễn phí 10.000 ký tự/tháng & Gói Doanh nghiệp theo phút (T12/2026)",
+      "shortDescVi": "Công nghệ tổng hợp giọng nói truyền cảm hàng đầu hỗ trợ hơn 30 ngôn ngữ (bao gồm tiếng Việt), lồng tiếng video tự động và tổng đài Voice AI độ trễ thấp.",
+      "tldrVi": "ElevenLabs giúp doanh nghiệp sản xuất sách nói, bài giảng e-learning đa ngôn ngữ và tổng đài viên AI trò chuyện tự nhiên như người thật.",
+      "economicImpactVi": "Giảm 85% chi phí phòng thu lồng tiếng khi bản địa hóa khóa học trực tuyến, video marketing và game ra thị trường quốc tế.",
+      "prosVi": [
+        "Ngữ điệu cảm xúc tự nhiên nhất thị trường, hỗ trợ tiếng Việt mượt mà",
+        "Có nền tảng Conversational AI tích hợp Twilio làm tổng đài CSKH"
+      ],
+      "considerationsVi": [
+        "Chi phí ký tự tăng nhanh nếu tạo hàng trăm giờ audio mỗi tháng",
+        "Cần tuân thủ nghiêm ngặt quy định bản quyền giọng nói cá nhân"
+      ],
+      "referenceUrl": "https://elevenlabs.io/",
+      "referenceDomain": "elevenlabs.io",
+      "docsUrl": "https://elevenlabs.io/docs",
+      "specs": [
+        {
+          "label": "Độ trễ hội thoại",
+          "value": "Mô hình Flash v2.5 đạt ~75ms sinh âm thanh"
+        },
+        {
+          "label": "An toàn & Bản quyền",
+          "value": "AI Speech Classifier & Quy tắc đồng thuận nhân bản giọng"
+        }
+      ]
+    },
+    {
+      "slug": "crewai-multi-agent",
+      "division": "solution",
+      "categorySlug": "generative-ai-agents",
+      "titleVi": "CrewAI (Nền tảng Điều phối Đội ngũ AI Agents Chuyên vai trò)",
+      "titleEn": "CrewAI (Role-Playing Multi-Agent Orchestration Platform)",
+      "vendor": "CrewAI",
+      "releaseYear": "2024–2026",
+      "priceNoteVi": "Mã nguồn mở MIT & CrewAI Enterprise Cloud (T12/2026)",
+      "shortDescVi": "Framework giúp thiết kế một \"đội nhóm AI\" phân vai rõ ràng (Nhà nghiên cứu, Biên tập viên, Kiểm toán viên) tự động giao việc và phản biện chéo cho nhau.",
+      "tldrVi": "CrewAI đơn giản hóa việc xây dựng hệ thống đa tác tử (Multi-Agent) bằng tư duy quản trị đội nhóm trực quan và triển khai nhanh sang Enterprise.",
+      "economicImpactVi": "Phù hợp tự động hóa các quy trình nhiều bước cần kiểm tra chéo như viết báo cáo phân tích đầu tư, rà soát hồ sơ thầu.",
+      "prosVi": [
+        "Cú pháp Python trực quan, dễ tiếp cận hơn các framework đồ thị phức tạp",
+        "Chạy được với mọi LLM qua LiteLLM (Gemini, Claude, GPT, Ollama)"
+      ],
+      "considerationsVi": [
+        "Các Agent tự trao đổi nhiều vòng có thể tốn nhiều token nếu không giới hạn `max_iter`",
+        "Cần thiết kế prompt vai trò và công cụ rõ ràng để tránh lặp vô hạn"
+      ],
+      "referenceUrl": "https://www.crewai.com/",
+      "referenceDomain": "crewai.com",
+      "docsUrl": "https://docs.crewai.com/",
+      "specs": [
+        {
+          "label": "Kiến trúc",
+          "value": "Crews (Cộng tác tự chủ) + Flows (Luồng sự kiện kiểm soát)"
+        },
+        {
+          "label": "Ngôn ngữ",
+          "value": "Python (độc lập, không phụ thuộc nặng thư viện ngoài)"
         }
       ]
     }
