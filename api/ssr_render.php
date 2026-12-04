@@ -647,10 +647,28 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
                 'thu-vien-sach', 'tu-sach-cong-cong', 'tu-sach-cua-toi', 'hoc-vien', 'tu-dien', 'thi-truong', 'du-bao', 'mo-phong', 'tin-quoc-te',
                 'gia-vang', 'gia-crypto', 'ty-gia-ngoai-te', 'lai-suat-ngan-hang', 'lai-suat-vay-ngan-hang', 'gia-chung-khoan',
                 'learn-and-earn', 'luyen-tap', 'tai-khoan', 'cardano-hub', 'ai-lab', 'ai-skills',
-                've-chung-toi', 'contact', 'hop-tac-dang-bai', 'bao-gia-quang-cao', 'terms-of-use', 'privacy-and-cookie-policy',
+                've-chung-toi', 'contact', 'hop-tac-dang-bai', 'bao-gia-quang-cao', 'terms-of-use', 'privacy-and-cookie-policy', 'founder',
             ];
 
-            if ($profileRow) {
+            if ($slug === 'founder') {
+                $title = 'ThS. Trần Thanh Tùng (MBA) — Nhà sáng lập & Quản trị | VNEconomics';
+                $desc = 'Hồ sơ học thuật & chuyên môn của ThS. Trần Thanh Tùng — Phó Trưởng Bộ môn Kinh tế số (ĐH Nguyễn Tất Thành) và Nhà sáng lập nền tảng VNEconomics (ORCID: 0009-0003-9206-916X).';
+                $ogImage = $baseUrl . '/founder-tran-thanh-tung.jpg';
+                $schemas[] = [
+                    '@context'    => 'https://schema.org',
+                    '@type'       => 'Person',
+                    'name'        => 'Tran Thanh Tung',
+                    'alternateName' => 'Trần Thanh Tùng',
+                    'jobTitle'    => 'Deputy Head of Digital Economics Department & Founder of VNEconomics',
+                    'url'         => $baseUrl . '/founder/',
+                    'image'       => $ogImage,
+                    'sameAs'      => [
+                        'https://orcid.org/0009-0003-9206-916X',
+                        'https://scholar.google.com/citations?user=e-69HSYAAAAJ&hl=en',
+                        'https://www.linkedin.com/in/tranthanhtung37/',
+                    ],
+                ];
+            } elseif ($profileRow) {
                 $title = 'Hồ sơ ' . $profileRow['display_name'] . ' (@' . $profileRow['custom_handle'] . ') | VNEconomics';
                 $desc = $profileRow['bio'] ?: $desc;
                 if (!empty($profileRow['avatar_url'])) {

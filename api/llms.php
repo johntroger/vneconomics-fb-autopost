@@ -27,7 +27,8 @@ echo "- [Sàn AI Skills cho AI Agents](https://vneconomics.com/ai-skills/) (Kho 
 echo "- [Phòng Thí nghiệm AI, Học máy Kinh tế & Pipeline Dữ liệu](https://vneconomics.com/mo-phong/ai-data-lab/) (Scaling Laws, ROC/AUC, RAG Tokenomics & Drift PSI)\n";
 echo "- [Hội đồng Phản biện Khoa học & Liêm chính Q1](https://vneconomics.com/mo-phong/hoi-dong-khoa-hoc/) (Research Gap, Tâm trắc CR/AVE/HTMT, APA 7 + Crossref DOI & Bình duyệt 4 vòng)\n";
 echo "- [Học viện 10 Khóa học](https://vneconomics.com/hoc-vien/)\n";
-echo "- [Từ điển Thuật ngữ AEO](https://vneconomics.com/tu-dien/)\n\n";
+echo "- [Từ điển Thuật ngữ AEO](https://vneconomics.com/tu-dien/)\n";
+echo "- [Nhà sáng lập & Quản trị viên: ThS. Trần Thanh Tùng (ORCID: 0009-0003-9206-916X)](https://vneconomics.com/founder/)\n\n";
 
 $skillsJsonPath = dirname(__DIR__) . '/skills-seo-index.json';
 if (file_exists($skillsJsonPath)) {

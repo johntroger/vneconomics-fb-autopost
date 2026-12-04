@@ -23,6 +23,14 @@ export const Footer: React.FC = () => {
           <p className="text-ink-600 dark:text-ink-400 leading-relaxed text-xs">
             {t('footer.brandDesc')}
           </p>
+          <div className="pt-1">
+            <Link
+              to="/founder/"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-editorial-teal hover:underline"
+            >
+              <span>{isEn ? 'Founder & Admin: Tran Thanh Tung, MBA' : 'Nhà sáng lập & Admin: ThS. Trần Thanh Tùng'}</span>
+            </Link>
+          </div>
         </div>
 
         <div>

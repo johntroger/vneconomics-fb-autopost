@@ -34,6 +34,7 @@ const MarketHubPage = lazy(() => import('./features/market/MarketHubPage.tsx').t
 const PredictionMarketPage = lazy(() => import('./features/predictions/PredictionMarketPage.tsx').then((m) => ({ default: m.PredictionMarketPage })));
 const InternationalNewsPage = lazy(() => import('./features/news/InternationalNewsPage.tsx').then((m) => ({ default: m.InternationalNewsPage })));
 const StaticContentPage = lazy(() => import('./features/pages/StaticContentPage.tsx').then((m) => ({ default: m.StaticContentPage })));
+const FounderPage = lazy(() => import('./features/pages/FounderPage.tsx').then((m) => ({ default: m.FounderPage })));
 const CardanoHubPage = lazy(() => import('./features/web3/CardanoHubPage.tsx').then((m) => ({ default: m.CardanoHubPage })));
 const VerifyNftPage = lazy(() => import('./features/web3/VerifyNftPage.tsx').then((m) => ({ default: m.VerifyNftPage })));
 const AccountPage = lazy(() => import('./features/account/AccountPage.tsx').then((m) => ({ default: m.AccountPage })));
@@ -162,6 +163,7 @@ export default function App() {
             <Route path="/verify/:id" element={<VerifyNftPage />} />
             <Route path="/ai-lab/*" element={<AILabPage />} />
             <Route path="/admin/*" element={<AdminPage />} />
+            <Route path="/founder/*" element={<FounderPage />} />
 
             {/* 20 Redesigned Standalone Content Pages */}
             {STATIC_PAGE_SLUGS.map((slug) => (

@@ -70,6 +70,7 @@ if ($type === 'market') {
         '/mo-phong/hoi-dong-khoa-hoc/',
         '/mo-phong/dao-drep/',
         '/cardano-hub/',
+        '/founder/',
     ];
     foreach ($corePaths as $p) {
         echo "  <url><loc>{$baseUrl}{$p}</loc><changefreq>daily</changefreq><priority>0.8</priority></url>\n";
