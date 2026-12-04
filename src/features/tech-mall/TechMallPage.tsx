@@ -16,20 +16,27 @@ import {
   FileText,
   Filter,
   GitCompareArrows,
+  HeartPulse,
   HelpCircle,
   Info,
   KeyRound,
+  Landmark,
   Layers,
   LayoutGrid,
+  Leaf,
   List,
   Plane,
+  Radio,
   Search,
+  Server,
   ShieldAlert,
   ShieldCheck,
   Sparkles,
   Star,
   Trash2,
+  Workflow,
   X,
+  Zap,
 } from 'lucide-react';
 import { useTranslation } from '../../core/i18n/index.ts';
 import { useSEO } from '../../core/seo/useSEO.ts';
@@ -52,6 +59,7 @@ type PdpTab = 'overview' | 'specs' | 'economy' | 'pros_cons';
 
 const SAVED_STORAGE_KEY = 'vne_tech_mall_saved_v1';
 const COMPARE_STORAGE_KEY = 'vne_tech_mall_compare_v1';
+const PAGE_SIZE = 18;
 
 function readStoredSlugs(key: string): string[] {
   try {
@@ -93,6 +101,22 @@ function renderCategoryIcon(iconKey: string, className = 'w-4 h-4'): React.React
       return <ShieldCheck className={className} />;
     case 'database':
       return <Database className={className} />;
+    case 'zap':
+      return <Zap className={className} />;
+    case 'radio':
+      return <Radio className={className} />;
+    case 'heart':
+      return <HeartPulse className={className} />;
+    case 'server':
+      return <Server className={className} />;
+    case 'sparkles':
+      return <Sparkles className={className} />;
+    case 'workflow':
+      return <Workflow className={className} />;
+    case 'landmark':
+      return <Landmark className={className} />;
+    case 'leaf':
+      return <Leaf className={className} />;
     default:
       return <Layers className={className} />;
   }
@@ -279,6 +303,7 @@ export const TechMallPage: React.FC = () => {
   const [sortBy, setSortBy] = useState<SortMode>('featured');
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [query, setQuery] = useState('');
+  const [currentPage, setCurrentPage] = useState(1);
   const [pdpTab, setPdpTab] = useState<PdpTab>('overview');
 
   const [savedSlugs, setSavedSlugs] = useState<string[]>(() => readStoredSlugs(SAVED_STORAGE_KEY));
@@ -363,6 +388,17 @@ export const TechMallPage: React.FC = () => {
       return 0;
     });
   }, [products, division, category, maturityFilter, costFilter, query, sortBy, isEn]);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [division, category, maturityFilter, costFilter, query, sortBy]);
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const safePage = Math.min(currentPage, totalPages);
+  const paginatedItems = useMemo(() => {
+    const start = (safePage - 1) * PAGE_SIZE;
+    return filtered.slice(start, start + PAGE_SIZE);
+  }, [filtered, safePage]);
 
   const compareItems = useMemo(
     () => compareSlugs.map((s) => products.find((p) => p.slug === s)).filter((x): x is TechProductItem => Boolean(x)),
@@ -1211,7 +1247,7 @@ export const TechMallPage: React.FC = () => {
             </div>
           ) : viewMode === 'grid' ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
-              {filtered.map((item) => {
+              {paginatedItems.map((item) => {
                 const isComparing = compareSlugs.includes(item.slug);
                 const isSaved = savedSlugs.includes(item.slug);
                 const avgScore = getAverageScore(item);
@@ -1322,7 +1358,7 @@ export const TechMallPage: React.FC = () => {
           ) : (
             /* List View */
             <div className="space-y-3">
-              {filtered.map((item) => (
+              {paginatedItems.map((item) => (
                 <div
                   key={item.slug}
                   className="rounded-xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-[#146EBE] transition-colors"
@@ -1380,6 +1416,49 @@ export const TechMallPage: React.FC = () => {
                   </div>
                 </div>
               ))}
+            </div>
+          )}
+
+          {/* Pagination Controls */}
+          {totalPages > 1 && (
+            <div className="pt-2 flex flex-wrap items-center justify-between gap-3 text-xs">
+              <span className="text-ink-500 tabular-nums">
+                {isEn
+                  ? `Page ${safePage} of ${totalPages} (${filtered.length} items)`
+                  : `Trang ${safePage} / ${totalPages} (${filtered.length} mục)`}
+              </span>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  disabled={safePage <= 1}
+                  onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                  className="px-3 py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 font-semibold disabled:opacity-40 hover:border-[#146EBE]"
+                >
+                  {isEn ? '← Prev' : '← Trước'}
+                </button>
+                {Array.from({ length: totalPages }, (_, idx) => idx + 1).map((pageNum) => (
+                  <button
+                    key={pageNum}
+                    type="button"
+                    onClick={() => setCurrentPage(pageNum)}
+                    className={`w-8 h-8 rounded-lg font-bold tabular-nums transition-colors ${
+                      pageNum === safePage
+                        ? 'bg-[#146EBE] text-white'
+                        : 'border border-paper-300 dark:border-ink-700 hover:border-[#146EBE]'
+                    }`}
+                  >
+                    {pageNum}
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  disabled={safePage >= totalPages}
+                  onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+                  className="px-3 py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 font-semibold disabled:opacity-40 hover:border-[#146EBE]"
+                >
+                  {isEn ? 'Next →' : 'Sau →'}
+                </button>
+              </div>
             </div>
           )}
         </div>

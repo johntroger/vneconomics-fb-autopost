@@ -1,5 +1,5 @@
 import rawSearchIndex from '../../data/search-index.json';
-import { TECH_PRODUCTS } from '../../features/tech-mall/techCatalogData.ts';
+import techSearchIndex from '../../data/tech-search-index.json';
 import type { SupportedLanguage } from '../i18n/i18nService.ts';
 
 interface CompactSearchRow {
@@ -25,14 +25,10 @@ function normalizeVi(input: string): string {
     .toLowerCase();
 }
 
-const TECH_ROWS: CompactSearchRow[] = TECH_PRODUCTS.map((item) => ({
-  k: 'tech',
-  t: `${item.titleVi} — ${item.vendor}`,
-  te: `${item.titleEn} — ${item.vendor}`,
-  u: `/san-cong-nghe/${item.slug}/`,
-}));
-
-const INDEX_WITH_NORM = [...(rawSearchIndex as CompactSearchRow[]), ...TECH_ROWS].map((row) => ({
+const INDEX_WITH_NORM = [
+  ...(rawSearchIndex as CompactSearchRow[]),
+  ...(techSearchIndex as CompactSearchRow[]),
+].map((row) => ({
   ...row,
   normVi: normalizeVi(row.t),
   normEn: row.te.toLowerCase(),

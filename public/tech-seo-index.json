@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-04T04:58:39.289Z",
-  "count": 24,
+  "generatedAt": "2026-12-04T05:14:58.595Z",
+  "count": 54,
   "marketplace_faqs": [
     {
       "q": "Sàn Công nghệ VNEconomics có bán hàng trực tiếp hay thu phí trung gian không?",
@@ -993,6 +993,1070 @@
         {
           "label": "Hỗ trợ định dạng mở",
           "value": "Apache Iceberg Tables, Snowpark Python"
+        }
+      ]
+    },
+    {
+      "slug": "autel-evo-max-4t",
+      "division": "hardware",
+      "categorySlug": "flycam-uav",
+      "titleVi": "Autel EVO Max 4T (UAV Doanh nghiệp Chống nhiễu & Nhiệt)",
+      "titleEn": "Autel EVO Max 4T (Enterprise Anti-Jamming Thermal Drone)",
+      "vendor": "Autel Robotics",
+      "releaseYear": "2023–2025",
+      "priceNoteVi": "~215.000.000₫ (Giá tham khảo tại thời điểm đăng bài T12/2026)",
+      "shortDescVi": "UAV công nghiệp tích hợp radar sóng milimet + thị giác kép tránh vật cản 720° và cụm camera zoom quang 10x + đo khoảng cách laser.",
+      "tldrVi": "Autel EVO Max 4T nổi bật với khả năng điều hướng tự chủ không cần GPS và chống nhiễu sóng RF trong nhiệm vụ cứu hộ, kiểm tra lưới điện và an ninh.",
+      "economicImpactVi": "Giảm rủi ro tai nạn lao động cho kỹ sư kiểm tra cột điện cao thế, tuabin gió và hỗ trợ tìm kiếm cứu nạn ban đêm.",
+      "prosVi": [
+        "Chống nhiễu RF/GPS tốt hơn các dòng flycam dân dụng",
+        "Không khóa vùng bay (No-Fly-Zone) cứng nhắc khi làm nhiệm vụ khẩn cấp được cấp phép"
+      ],
+      "considerationsVi": [
+        "Chi phí đầu tư thân máy và pin dự phòng cao",
+        "Cần đào tạo vận hành cảm biến nhiệt và đo đạc chuyên sâu"
+      ],
+      "referenceUrl": "https://www.autelrobotics.com/productdetail/evo-max-4t/",
+      "referenceDomain": "autelrobotics.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Cụm cảm biến",
+          "value": "Wide + Zoom 10x + Thermal 640×512 + Laser 1.200m"
+        },
+        {
+          "label": "Thời gian bay",
+          "value": "42 phút"
+        },
+        {
+          "label": "Kháng thời tiết",
+          "value": "IP43, bay gió tới 12 m/s"
+        }
+      ]
+    },
+    {
+      "slug": "parrot-anafi-usa",
+      "division": "hardware",
+      "categorySlug": "flycam-uav",
+      "titleVi": "Parrot ANAFI USA (UAV Siêu nhẹ Bảo mật Chuẩn Âu-Mỹ)",
+      "titleEn": "Parrot ANAFI USA (Lightweight Secure Enterprise UAV)",
+      "vendor": "Parrot",
+      "releaseYear": "2020–2025",
+      "priceNoteVi": "~175.000.000₫ (Giá tham khảo tại thời điểm đăng bài T12/2026)",
+      "shortDescVi": "UAV gấp gọn nặng chỉ 500g sản xuất tại Mỹ, đạt chuẩn bảo mật NDAA & TAA với mã hóa thẻ nhớ AES-XTS 512-bit.",
+      "tldrVi": "Parrot ANAFI USA triển khai bay chỉ trong 55 giây, chuyên dụng cho cơ quan nhà nước, kiểm tra cầu đường và hạ tầng yêu cầu bảo mật dữ liệu tuyệt đối.",
+      "economicImpactVi": "Đáp ứng tiêu chuẩn đấu thầu các dự án hạ tầng công, dầu khí và viễn thông có yêu cầu khắt khe về chủ quyền dữ liệu.",
+      "prosVi": [
+        "Cất cánh trên tay chỉ trong 55 giây, cực kỳ cơ động",
+        "Chống bụi nước IP53 và bảo mật thẻ nhớ cấp quân sự"
+      ],
+      "considerationsVi": [
+        "Không có cảm biến tránh vật cản 360° toàn hướng như DJI/Skydio",
+        "Thời lượng pin 32 phút ngắn hơn các dòng máy nặng"
+      ],
+      "referenceUrl": "https://www.parrot.com/en/drones/anafi-usa",
+      "referenceDomain": "parrot.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Trọng lượng",
+          "value": "500g (gấp gọn trong balo)"
+        },
+        {
+          "label": "Bảo mật dữ liệu",
+          "value": "NDAA-compliant, không gửi dữ liệu về server hãng"
+        },
+        {
+          "label": "Thời gian bay",
+          "value": "32 phút"
+        }
+      ]
+    },
+    {
+      "slug": "zipline-p2-delivery",
+      "division": "hardware",
+      "categorySlug": "flycam-uav",
+      "titleVi": "Zipline Platform 2 (Hệ thống Giao hàng Drone Tự động Đô thị)",
+      "titleEn": "Zipline Platform 2 (Autonomous Urban Drone Delivery)",
+      "vendor": "Zipline",
+      "releaseYear": "2024–2026",
+      "priceNoteVi": "Dịch vụ Logistics B2B theo đơn hàng (Tham khảo T12/2026)",
+      "shortDescVi": "Hệ thống drone cánh cố định kết hợp robot thả hàng bằng dây tời êm ái, giao đơn hàng y tế và bán lẻ chính xác tới từng mét vuông sân nhà.",
+      "tldrVi": "Zipline Platform 2 đã thực hiện hơn 1 triệu chuyến giao hàng thương mại, giải quyết bài toán giao vận chặng cuối (Last-mile) trong 10 phút.",
+      "economicImpactVi": "Cắt giảm 97% phát thải carbon so với xe máy/ô tô giao hàng cá nhân và cứu sống bệnh nhân nhờ giao máu/thuốc khẩn cấp.",
+      "prosVi": [
+        "Tự động sạc và nạp hàng tại dock gắn tường của cửa hàng",
+        "Robot thả hàng né gió và vật cản đảm bảo an toàn khu dân cư"
+      ],
+      "considerationsVi": [
+        "Phụ thuộc hành lang pháp lý hàng không dân dụng tại từng quốc gia",
+        "Giới hạn trọng lượng đơn hàng dưới 3.6 kg"
+      ],
+      "referenceUrl": "https://www.flyzipline.com/",
+      "referenceDomain": "flyzipline.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Bán kính phục vụ",
+          "value": "16 km (đô thị) / 100+ km (liên vùng P1)"
+        },
+        {
+          "label": "Tải trọng gói hàng",
+          "value": "Tối đa 3.6 kg"
+        },
+        {
+          "label": "Độ chính xác thả hàng",
+          "value": "Vùng đáp đường kính ~1 mét"
+        }
+      ]
+    },
+    {
+      "slug": "boston-dynamics-spot",
+      "division": "hardware",
+      "categorySlug": "robot-automation",
+      "titleVi": "Boston Dynamics Spot (Robot Công nghiệp Kiểm tra Tự động)",
+      "titleEn": "Boston Dynamics Spot (Industrial Inspection Quadruped)",
+      "vendor": "Boston Dynamics",
+      "releaseYear": "2020–2026",
+      "priceNoteVi": "~1.800.000.000₫+ (Giá tham khảo thân máy tại thời điểm đăng bài T12/2026)",
+      "shortDescVi": "Robot bốn chân chuẩn công nghiệp hàng đầu thế giới, tự động đi tuần tra đọc đồng hồ đo, phát hiện rò rỉ khí/nhiệt trong nhà máy nguy hiểm.",
+      "tldrVi": "Boston Dynamics Spot giúp nhà máy điện, hóa chất và khai khoáng thực hiện kiểm tra định kỳ tự động 24/7 ở những khu vực con người khó tiếp cận.",
+      "economicImpactVi": "Giảm 50% thời gian ngừng máy ngoài kế hoạch (Unplanned Downtime) nhờ phát hiện sớm điểm nóng thiết bị và rò rỉ khí nén.",
+      "prosVi": [
+        "Độ tin cậy vận hành tự động (Autonomy) cao nhất phân khúc robot chân",
+        "Tích hợp sẵn phần mềm quản lý đội robot Orbit"
+      ],
+      "considerationsVi": [
+        "Chi phí đầu tư ban đầu lớn, phù hợp tập đoàn sản xuất/năng lượng",
+        "Cần thiết lập tuyến đường tuần tra mẫu ban đầu"
+      ],
+      "referenceUrl": "https://bostondynamics.com/products/spot/",
+      "referenceDomain": "bostondynamics.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Tải trọng tối đa",
+          "value": "14 kg (gắn camera nhiệt, LiDAR, cánh tay Spot Arm)"
+        },
+        {
+          "label": "Thời lượng pin",
+          "value": "~90 phút (tự động quay về trạm sạc)"
+        },
+        {
+          "label": "Kháng môi trường",
+          "value": "IP54, nhiệt độ -20°C đến 55°C"
+        }
+      ]
+    },
+    {
+      "slug": "unitree-g1-humanoid",
+      "division": "hardware",
+      "categorySlug": "robot-automation",
+      "titleVi": "Unitree G1 (Robot Hình người AI Thương mại Giá phổ thông)",
+      "titleEn": "Unitree G1 (Commercial AI Humanoid Robot)",
+      "vendor": "Unitree Robotics",
+      "releaseYear": "2024–2025",
+      "priceNoteVi": "~400.000.000₫ (Giá tham khảo $16,000 tại thời điểm đăng bài T12/2026)",
+      "shortDescVi": "Robot hình người cao 1.32m, 23–43 bậc tự do, gập gọn được và huấn luyện thao tác bàn tay khéo léo bằng học tăng cường (RL).",
+      "tldrVi": "Unitree G1 phá vỡ rào cản giá trăm nghìn USD của robot hình người, mở cửa cho các phòng lab AI và doanh nghiệp thử nghiệm Embodied AI.",
+      "economicImpactVi": "Là nền tảng phần cứng phổ biến nhất hiện nay để đào tạo kỹ sư AI vật lý (Embodied AI) và thử nghiệm tự động hóa thao tác linh hoạt.",
+      "prosVi": [
+        "Mức giá $16,000 thấp hơn nhiều lần các đối thủ hình người khác",
+        "Khả năng giữ thăng bằng động và đứng dậy sau va chạm ấn tượng"
+      ],
+      "considerationsVi": [
+        "Chủ yếu phục vụ R&D, trình diễn và thử nghiệm tiền thương mại; chưa thay thế công nhân dây chuyền 8 tiếng/ngày",
+        "Bàn tay 3 ngón có lực kẹp giới hạn"
+      ],
+      "referenceUrl": "https://www.unitree.com/g1",
+      "referenceDomain": "unitree.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Chiều cao / Trọng lượng",
+          "value": "1.32 m / ~35 kg"
+        },
+        {
+          "label": "Cảm biến thị giác",
+          "value": "Intel RealSense Depth Camera + 3D LiDAR"
+        },
+        {
+          "label": "Thời lượng pin",
+          "value": "~2 giờ (pin thay nhanh)"
+        }
+      ]
+    },
+    {
+      "slug": "agility-digit",
+      "division": "hardware",
+      "categorySlug": "robot-automation",
+      "titleVi": "Agility Robotics Digit (Robot Hình người Kho vận Thương mại)",
+      "titleEn": "Agility Robotics Digit (Warehouse Humanoid Robot)",
+      "vendor": "Agility Robotics",
+      "releaseYear": "2024–2026",
+      "priceNoteVi": "Mô hình Thuê Robot theo giờ/tháng (RaaS — Tham khảo T12/2026)",
+      "shortDescVi": "Robot hai chân đầu tiên được triển khai thương mại trả phí thực tế trong kho hàng Amazon & GXO để bốc xếp thùng nhựa (totes).",
+      "tldrVi": "Agility Digit được thiết kế tối ưu riêng cho không gian kho hàng của con người, tự động chuyển thùng hàng lên băng chuyền mà không cần sửa lại nhà xưởng.",
+      "economicImpactVi": "Giải quyết tình trạng thiếu hụt nhân sự bốc xếp lặp đi lặp lại trong ngành logistics và thương mại điện tử quy mô lớn.",
+      "prosVi": [
+        "Chạy trong hạ tầng nhà kho sẵn có mà không cần lắp đường ray hay băng chuyền mới",
+        "Đã chứng minh hiệu quả trong hợp đồng thương mại thật với GXO Logistics"
+      ],
+      "considerationsVi": [
+        "Chuyên biệt cho tác vụ bốc xếp thùng hàng chuẩn kích thước",
+        "Cần vùng an toàn cộng tác và tích hợp phần mềm WMS"
+      ],
+      "referenceUrl": "https://agilityrobotics.com/products/digit",
+      "referenceDomain": "agilityrobotics.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Chiều cao / Tải trọng",
+          "value": "1.75 m / 16 kg (35 lbs)"
+        },
+        {
+          "label": "Phần mềm điều phối",
+          "value": "Agility Arc (tích hợp WMS kho hàng)"
+        },
+        {
+          "label": "Mô hình thương mại",
+          "value": "Robots-as-a-Service (RaaS)"
+        }
+      ]
+    },
+    {
+      "slug": "keystone-3-pro",
+      "division": "hardware",
+      "categorySlug": "hardware-wallet-security",
+      "titleVi": "Keystone 3 Pro (Ví cứng Air-Gapped QR & 3 Chip Bảo mật)",
+      "titleEn": "Keystone 3 Pro (Air-Gapped QR Hardware Wallet)",
+      "vendor": "Keystone",
+      "releaseYear": "2023–2025",
+      "priceNoteVi": "~3.800.000₫ (Giá tham khảo $149 tại thời điểm đăng bài T12/2026)",
+      "shortDescVi": "Ví lạnh cách ly hoàn toàn (Air-Gapped) giao tiếp bằng mã QR động qua màn hình cảm ứng 4 inch, trang bị 3 chip Secure Element độc lập.",
+      "tldrVi": "Keystone 3 Pro loại bỏ hoàn toàn rủi ro từ cáp USB hay Bluetooth khi ký giao dịch, hỗ trợ MetaMask, OKX Wallet, BlueWallet và đa chữ ký.",
+      "economicImpactVi": "Cung cấp giải pháp lưu ký đa chữ ký (Multisig) chi phí thấp nhưng độ an toàn cao cho các quỹ Web3 và DAO.",
+      "prosVi": [
+        "Màn hình 4 inch hiển thị đầy đủ dữ liệu giao dịch dễ đọc",
+        "Lưu trữ được tới 3 bộ cụm từ khôi phục (Seed Phrases) độc lập"
+      ],
+      "considerationsVi": [
+        "Thao tác quét mã QR qua webcam/điện thoại chậm hơn cắm cáp USB",
+        "Kích thước lớn hơn các ví dạng USB nhỏ gọn"
+      ],
+      "referenceUrl": "https://keyst.one/shop/products/keystone-3-pro",
+      "referenceDomain": "keyst.one",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Kiến trúc bảo mật",
+          "value": "3 chip PCI Secure Elements + Cảm biến vân tay"
+        },
+        {
+          "label": "Giao thức ký",
+          "value": "QR Code hoàn toàn cách ly (hỗ trợ Open-Source firmware)"
+        },
+        {
+          "label": "Tương thích ví",
+          "value": "MetaMask, OKX, Sparrow, Rabby, BlueWallet"
+        }
+      ]
+    },
+    {
+      "slug": "tangem-wallet-cards",
+      "division": "hardware",
+      "categorySlug": "hardware-wallet-security",
+      "titleVi": "Tangem Wallet (Ví cứng Dạng thẻ NFC EAL6+ Không pin)",
+      "titleEn": "Tangem Wallet (Seedless NFC Smartcard Hardware Wallet)",
+      "vendor": "Tangem",
+      "releaseYear": "2023–2025",
+      "priceNoteVi": "~1.450.000₫ / Bộ 2–3 thẻ (Tham khảo tại thời điểm đăng bài T12/2026)",
+      "shortDescVi": "Ví lạnh mỏng như thẻ ATM dùng chip Samsung EAL6+ chịu nước IP68, chạm NFC vào điện thoại để ký giao dịch mà không cần pin hay cáp.",
+      "tldrVi": "Tangem biến trải nghiệm ví lạnh trở nên đơn giản như chạm thẻ thanh toán NFC, bảo hành chip lên tới 25 năm với bộ 2–3 thẻ dự phòng.",
+      "economicImpactVi": "Giảm rào cản tiếp cận tự lưu ký (Self-custody) cho người dùng phổ thông nhờ loại bỏ nỗi lo hỏng pin hay quên dây cáp.",
+      "prosVi": [
+        "Giá rất dễ tiếp cận (~1.4 triệu đồng cho cả bộ dự phòng)",
+        "Không có màn hình dễ vỡ hay pin chai theo thời gian"
+      ],
+      "considerationsVi": [
+        "Không có màn hình vật lý trên thẻ nên người dùng phải tin vào màn hình ứng dụng điện thoại",
+        "Chỉ dùng được với điện thoại có NFC"
+      ],
+      "referenceUrl": "https://tangem.com/en/",
+      "referenceDomain": "tangem.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Chip bảo mật",
+          "value": "Samsung S3D232A (CC EAL6+)"
+        },
+        {
+          "label": "Độ bền",
+          "value": "IP68 chống nước, bụi, nhiệt độ -25°C đến 50°C"
+        },
+        {
+          "label": "Sao lưu",
+          "value": "Bộ 2 hoặc 3 thẻ liên kết trực tiếp (tùy chọn có/không Seed)"
+        }
+      ]
+    },
+    {
+      "slug": "feitian-iepass-fido2",
+      "division": "hardware",
+      "categorySlug": "hardware-wallet-security",
+      "titleVi": "FEITIAN ePass FIDO2-NFC (Khóa Bảo mật Đa giao diện Chuẩn FIDO)",
+      "titleEn": "FEITIAN ePass FIDO2-NFC (Enterprise Security Key)",
+      "vendor": "FEITIAN Technologies",
+      "releaseYear": "2022–2025",
+      "priceNoteVi": "~850.000₫ (Giá tham khảo tại thời điểm đăng bài T12/2026)",
+      "shortDescVi": "Khóa bảo mật phần cứng FIDO2/WebAuthn chi phí tối ưu cho doanh nghiệp triển khai xác thực không mật khẩu (Passwordless) số lượng lớn.",
+      "tldrVi": "FEITIAN ePass FIDO2 giúp doanh nghiệp vừa và nhỏ trang bị khóa chống Phishing cho toàn bộ nhân sự với chi phí chỉ bằng một nửa khóa cao cấp.",
+      "economicImpactVi": "Giúp các tổ chức giáo dục, SME và cơ quan hành chính chuyển đổi sang đăng nhập không mật khẩu với ngân sách tiết kiệm.",
+      "prosVi": [
+        "Chi phí trên mỗi nhân sự thấp, dễ mua số lượng lớn làm khóa chính + dự phòng",
+        "Được chứng nhận chính thức bởi FIDO Alliance"
+      ],
+      "considerationsVi": [
+        "Ít tính năng mở rộng như PIV Smart Card hoặc OpenPGP so với YubiKey 5 Series",
+        "Vỏ nhựa nhẹ hơn các dòng đúc nguyên khối cao cấp"
+      ],
+      "referenceUrl": "https://www.ftsafe.com/products/FIDO",
+      "referenceDomain": "ftsafe.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Chuẩn xác thực",
+          "value": "FIDO2, WebAuthn, FIDO U2F, HOTP"
+        },
+        {
+          "label": "Hệ điều hành",
+          "value": "Windows, macOS, Linux, iOS, Android"
+        }
+      ]
+    },
+    {
+      "slug": "prusa-xl-multitool",
+      "division": "hardware",
+      "categorySlug": "3d-printing-fab",
+      "titleVi": "Original Prusa XL (Máy in 3D Khổ lớn 5 Đầu phun Độc lập)",
+      "titleEn": "Original Prusa XL (5-Toolhead Multi-Material 3D Printer)",
+      "vendor": "Prusa Research",
+      "releaseYear": "2023–2025",
+      "priceNoteVi": "~55.000.000₫ – 95.000.000₫ (Tham khảo bản 1–5 đầu tại T12/2026)",
+      "shortDescVi": "Máy in 3D CoreXY khổ lớn 360×360×360mm với cơ chế thay đầu phun vật lý (Toolchanger) lên tới 5 vật liệu khác nhau hầu như không tạo rác nhựa.",
+      "tldrVi": "Prusa XL kết hợp được nhiều loại vật liệu khó (nhựa cứng + cao su TPU + vật liệu đỡ tan trong nước) trong cùng 1 chi tiết kỹ thuật.",
+      "economicImpactVi": "Giảm 80% phế thải nhựa khi in đa vật liệu so với máy dùng 1 đầu phun, tối ưu cho xưởng tạo mẫu cơ khí và y sinh.",
+      "prosVi": [
+        "Phần mềm PrusaSlicer và phần cứng mã nguồn mở, dễ sửa chữa bảo trì lâu dài",
+        "Kết hợp được TPU dẻo và PETG/PLA cứng trong 1 lần in"
+      ],
+      "considerationsVi": [
+        "Giá bản 5 đầu phun cao và kích thước máy chiếm diện tích lớn",
+        "Mặc định là khung hở (cần mua thêm lồng che nếu in ABS/ASA nhiều)"
+      ],
+      "referenceUrl": "https://www.prusa3d.com/category/original-prusa-xl/",
+      "referenceDomain": "prusa3d.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Khổ in",
+          "value": "360 × 360 × 360 mm"
+        },
+        {
+          "label": "Hệ thống đầu in",
+          "value": "1, 2 hoặc 5 đầu Nextruder thay thế tự động"
+        },
+        {
+          "label": "Bàn nhiệt phân vùng",
+          "value": "16 vùng gia nhiệt độc lập tiết kiệm điện"
+        }
+      ]
+    },
+    {
+      "slug": "markforged-mark-two",
+      "division": "hardware",
+      "categorySlug": "3d-printing-fab",
+      "titleVi": "Markforged Mark Two (Máy in 3D Sợi Carbon Liên tục Thay thế Nhôm)",
+      "titleEn": "Markforged Mark Two (Continuous Carbon Fiber 3D Printer)",
+      "vendor": "Markforged",
+      "releaseYear": "2020–2025",
+      "priceNoteVi": "~450.000.000₫ (Giá tham khảo tại thời điểm đăng bài T12/2026)",
+      "shortDescVi": "Máy in 3D công nghiệp đan sợi Carbon, Kevlar hoặc sợi thủy tinh liên tục bên trong nhựa Onyx, tạo chi tiết chịu lực tương đương nhôm CNC 6061.",
+      "tldrVi": "Markforged Mark Two giúp nhà máy tự in đồ gá (Jigs & Fixtures), tay gắp robot và phụ tùng chịu lực thay thế nhôm phay CNC.",
+      "economicImpactVi": "Tiết kiệm tới 70% chi phí và 90% thời gian chờ gia công đồ gá/tay kẹp CNC cho dây chuyền lắp ráp ô tô và điện tử.",
+      "prosVi": [
+        "Độ cứng và chịu kéo vượt trội hoàn toàn máy in 3D nhựa thông thường",
+        "Phần mềm đám mây Eiger tính toán tự động lớp đan sợi chịu lực"
+      ],
+      "considerationsVi": [
+        "Vật tư sợi Carbon và nhựa Onyx chính hãng có giá thành cao",
+        "Khổ in vừa phải, tập trung vào chi tiết cơ khí chính xác"
+      ],
+      "referenceUrl": "https://markforged.com/3d-printers/mark-two",
+      "referenceDomain": "markforged.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Vật liệu nền",
+          "value": "Onyx (Nylon gia cường vi sợi carbon)"
+        },
+        {
+          "label": "Sợi gia cường liên tục",
+          "value": "Carbon Fiber, Kevlar, Fiberglass, HSHT"
+        },
+        {
+          "label": "Khổ in",
+          "value": "320 × 132 × 154 mm"
+        }
+      ]
+    },
+    {
+      "slug": "stratasys-f370",
+      "division": "hardware",
+      "categorySlug": "3d-printing-fab",
+      "titleVi": "Stratasys F370 (Máy in 3D Công nghiệp Chuẩn Sản xuất)",
+      "titleEn": "Stratasys F370 (Industrial FDM Manufacturing System)",
+      "vendor": "Stratasys",
+      "releaseYear": "2018–2025",
+      "priceNoteVi": "Liên hệ đại lý công nghiệp (Tham khảo T12/2026)",
+      "shortDescVi": "Hệ thống in 3D FDM công nghiệp buồng gia nhiệt ổn định cao, in vật liệu kỹ thuật PC-ABS, ASA, TPU với vật liệu đỡ hòa tan tự động.",
+      "tldrVi": "Stratasys F370 được thiết kế cho văn phòng kỹ thuật và xưởng sản xuất chạy liên tục nhiều ngày với độ chính xác hình học đồng nhất.",
+      "economicImpactVi": "Đảm bảo chuỗi cung ứng phụ tùng kỹ thuật không bị gián đoạn tại các nhà máy FDI và trung tâm R&D lớn.",
+      "prosVi": [
+        "Độ ổn định buồng nhiệt giúp chi tiết PC-ABS lớn không bị cong vênh",
+        "GrabCAD Print dễ vận hành cho đội ngũ kỹ sư cơ khí"
+      ],
+      "considerationsVi": [
+        "Chi phí đầu tư và hợp đồng bảo trì cao",
+        "Chỉ sử dụng vật tư cuộn nhựa định danh của Stratasys"
+      ],
+      "referenceUrl": "https://www.stratasys.com/en/3d-printers/printer-catalog/fdm-printers/f123-series/",
+      "referenceDomain": "stratasys.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Khổ in",
+          "value": "355 × 254 × 355 mm"
+        },
+        {
+          "label": "Vật liệu kỹ thuật",
+          "value": "PLA, ABS-M30, ASA, PC-ABS, TPU 92A, Diran"
+        }
+      ]
+    },
+    {
+      "slug": "meta-quest-3",
+      "division": "hardware",
+      "categorySlug": "edge-ai-xr",
+      "titleVi": "Meta Quest 3 (Kính Thực tế Hỗn hợp Phổ cập Toàn cầu)",
+      "titleEn": "Meta Quest 3 (Mainstream Mixed Reality Headset)",
+      "vendor": "Meta",
+      "releaseYear": "2023–2025",
+      "priceNoteVi": "~13.500.000₫ (Giá tham khảo bản 512GB tại thời điểm đăng bài T12/2026)",
+      "shortDescVi": "Kính thực tế hỗn hợp (Mixed Reality) chạy chip Snapdragon XR2 Gen 2, ống kính Pancake mỏng nhẹ và passthrough màu độ nét cao.",
+      "tldrVi": "Meta Quest 3 là thiết bị XR có tỷ lệ hiệu năng/giá tốt nhất để doanh nghiệp, trường học triển khai đào tạo mô phỏng 3D hàng loạt.",
+      "economicImpactVi": "Giúp doanh nghiệp đào tạo an toàn lao động, sửa chữa máy móc và ngoại ngữ cho hàng nghìn nhân sự với chi phí phần cứng rất thấp.",
+      "prosVi": [
+        "Giá chỉ bằng 1/7 Apple Vision Pro nhưng đáp ứng tốt đa số bài toán đào tạo XR",
+        "Thư viện ứng dụng và công cụ phát triển Unity/Unreal phong phú"
+      ],
+      "considerationsVi": [
+        "Thời lượng pin tích hợp khoảng 2 giờ",
+        "Độ phân giải văn bản nhỏ chưa sắc nét bằng màn micro-OLED cao cấp"
+      ],
+      "referenceUrl": "https://www.meta.com/quest/quest-3/",
+      "referenceDomain": "meta.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Vi xử lý",
+          "value": "Qualcomm Snapdragon XR2 Gen 2 + 8GB RAM"
+        },
+        {
+          "label": "Màn hình",
+          "value": "2064 × 2208 mỗi mắt, 90/120Hz Pancake Lens"
+        },
+        {
+          "label": "Quản trị doanh nghiệp",
+          "value": "Hỗ trợ Meta Horizon Managed Services"
+        }
+      ]
+    },
+    {
+      "slug": "raspberry-pi-ai-kit-hailo8l",
+      "division": "hardware",
+      "categorySlug": "edge-ai-xr",
+      "titleVi": "Raspberry Pi AI Kit (Mô-đun tăng tốc Hailo-8L 13 TOPS)",
+      "titleEn": "Raspberry Pi AI Kit (Hailo-8L 13 TOPS Accelerator)",
+      "vendor": "Raspberry Pi / Hailo",
+      "releaseYear": "2024–2025",
+      "priceNoteVi": "~2.100.000₫ (Giá tham khảo kit AI tại thời điểm đăng bài T12/2026)",
+      "shortDescVi": "Bo mạch mở rộng M.2 tích hợp chip NPU Hailo-8L (13 TOPS) gắn trực tiếp lên Raspberry Pi 5 để xử lý thị giác máy tính thời gian thực.",
+      "tldrVi": "Raspberry Pi AI Kit biến chiếc máy tính $80 thành trạm nhận diện vật thể, đếm lưu lượng và kiểm lỗi sản phẩm (AOI) tiêu thụ dưới 10W điện.",
+      "economicImpactVi": "Phổ cập hóa AI thị giác tại các cửa hàng bán lẻ, bãi đỗ xe thông minh và xưởng gia công SME với chi phí chỉ vài triệu đồng.",
+      "prosVi": [
+        "Chi phí thấp nhất trong phân khúc NPU biên chính hãng",
+        "Tích hợp sẵn vào Raspberry Pi OS và thư viện rpicam-apps"
+      ],
+      "considerationsVi": [
+        "Chuyên về thị giác máy tính (YOLO, Pose, Segmentation), không chạy LLM lớn",
+        "Cần thêm Raspberry Pi 5 và vỏ tản nhiệt"
+      ],
+      "referenceUrl": "https://www.raspberrypi.com/products/ai-kit/",
+      "referenceDomain": "raspberrypi.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Bộ tăng tốc NPU",
+          "value": "Hailo-8L M.2 (13 TOPS INT8)"
+        },
+        {
+          "label": "Giao tiếp",
+          "value": "PCIe 2.0/3.0 trên Raspberry Pi 5"
+        }
+      ]
+    },
+    {
+      "slug": "qualcomm-rb3-gen2",
+      "division": "hardware",
+      "categorySlug": "edge-ai-xr",
+      "titleVi": "Qualcomm Robotics RB3 Gen 2 (Nền tảng Edge AI Công nghiệp)",
+      "titleEn": "Qualcomm Robotics RB3 Gen 2 (Industrial Edge AI Kit)",
+      "vendor": "Qualcomm",
+      "releaseYear": "2024–2025",
+      "priceNoteVi": "~12.500.000₫ (Giá tham khảo bản Dev Kit tại thời điểm đăng bài T12/2026)",
+      "shortDescVi": "Bộ phát triển Edge AI đạt 12 TOPS với kết nối Wi-Fi 6E tích hợp, hỗ trợ đa camera độ phân giải cao cho robot và máy bán hàng tự động.",
+      "tldrVi": "Qualcomm RB3 Gen 2 tối ưu cho các nhà sản xuất thiết bị IoT, drone và robot công nghiệp cần độ ổn định lâu dài và tiêu thụ điện thấp.",
+      "economicImpactVi": "Giúp doanh nghiệp sản xuất phần cứng IoT rút ngắn thời gian đưa sản phẩm AI biên ra thị trường thương mại.",
+      "prosVi": [
+        "Hỗ trợ vòng đời linh kiện công nghiệp dài hạn",
+        "Tích hợp sẵn kết nối không dây hiệu năng cao trên bo mạch"
+      ],
+      "considerationsVi": [
+        "Cộng đồng tài liệu mở nhỏ hơn so với NVIDIA Jetson",
+        "Hướng tới kỹ sư OEM hơn người học phổ thông"
+      ],
+      "referenceUrl": "https://www.qualcomm.com/products/internet-of-things/industrial/industrial-robotics/qualcomm-rb3-gen-2-platform",
+      "referenceDomain": "qualcomm.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "SoC cốt lõi",
+          "value": "Qualcomm QCS6490 (12 TOPS AI)"
+        },
+        {
+          "label": "Hỗ trợ OS",
+          "value": "Qualcomm Linux, Ubuntu, ROS 2"
+        }
+      ]
+    },
+    {
+      "slug": "ethereum-arbitrum-nitro",
+      "division": "solution",
+      "categorySlug": "distributed-ledger",
+      "titleVi": "Arbitrum Nitro & Orbit (Giải pháp Rollup Layer-2 Ethereum)",
+      "titleEn": "Arbitrum Nitro & Orbit (Ethereum Layer-2 Scaling)",
+      "vendor": "Offchain Labs",
+      "releaseYear": "2021–2026",
+      "priceNoteVi": "Mã nguồn mở (Phí giao dịch L2 chỉ từ ~$0.01)",
+      "shortDescVi": "Hệ sinh thái Layer-2 Optimistic Rollup lớn nhất trên Ethereum, cho phép doanh nghiệp tự khởi tạo chuỗi riêng Arbitrum Orbit tùy biến phí và quyền truy cập.",
+      "tldrVi": "Arbitrum kế thừa bảo mật của mạng chính Ethereum nhưng tăng tốc độ gấp hàng chục lần, phù hợp cho tài chính DeFi và token hóa tài sản (RWA).",
+      "economicImpactVi": "Giúp các ứng dụng tài chính phi tập trung và doanh nghiệp Web3 giảm 95% chi phí giao dịch mà vẫn kết nối trực tiếp thanh khoản Ethereum.",
+      "prosVi": [
+        "Thanh khoản và hệ sinh thái lập trình viên Solidity/Rust lớn nhất phân khúc L2",
+        "Stylus cho phép chạy hợp đồng thông minh viết bằng Rust/C++ nhanh hơn 10x"
+      ],
+      "considerationsVi": [
+        "Thời gian rút tài sản chuẩn qua cầu gốc (Native Bridge) mất 7 ngày thử thách gian lận",
+        "Doanh nghiệp cần thiết kế quy trình quản trị Sequencer an toàn"
+      ],
+      "referenceUrl": "https://arbitrum.io/",
+      "referenceDomain": "arbitrum.io",
+      "docsUrl": "https://docs.arbitrum.io/",
+      "specs": [
+        {
+          "label": "Kiến trúc mở rộng",
+          "value": "Optimistic Rollup + EIP-4844 Blobs"
+        },
+        {
+          "label": "Ngôn ngữ lập trình",
+          "value": "Solidity (EVM) + Rust, C, C++ (Stylus)"
+        }
+      ]
+    },
+    {
+      "slug": "polygon-cdk-agglayer",
+      "division": "solution",
+      "categorySlug": "distributed-ledger",
+      "titleVi": "Polygon CDK & AggLayer (Khung Kiến trúc Chuỗi ZK Doanh nghiệp)",
+      "titleEn": "Polygon CDK & AggLayer (Enterprise ZK Chain Stack)",
+      "vendor": "Polygon Labs",
+      "releaseYear": "2023–2026",
+      "priceNoteVi": "Mã nguồn mở (Tự triển khai chuỗi riêng chuẩn Zero-Knowledge)",
+      "shortDescVi": "Bộ công cụ giúp ngân hàng và thương hiệu lớn tự xây dựng chuỗi blockchain Layer-2 sử dụng bằng chứng Zero-Knowledge kết nối thanh khoản qua AggLayer.",
+      "tldrVi": "Polygon CDK đã được nhiều tập đoàn bán lẻ, ngân hàng và tổ chức quốc tế lựa chọn để xây dựng chương trình khách hàng thân thiết và thanh toán số.",
+      "economicImpactVi": "Cho phép doanh nghiệp sở hữu chuỗi riêng tuân thủ quy định nội bộ nhưng vẫn giao tiếp an toàn với mạng lưới Ethereum toàn cầu.",
+      "prosVi": [
+        "Xác nhận giao dịch cuối cùng nhanh hơn Optimistic Rollup nhờ bằng chứng toán học ZK",
+        "Chế độ Validium giữ dữ liệu giao dịch off-chain giúp tăng tốc và giảm chi phí"
+      ],
+      "considerationsVi": [
+        "Hạ tầng sinh bằng chứng (ZK Prover) đòi hỏi tài nguyên GPU tính toán cao",
+        "Kiến trúc đa chuỗi đang tiếp tục hoàn thiện chuẩn hóa"
+      ],
+      "referenceUrl": "https://polygon.technology/polygon-cdk",
+      "referenceDomain": "polygon.technology",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nghệ lõi",
+          "value": "zkEVM + AggLayer (chứng minh mật mã thống nhất)"
+        },
+        {
+          "label": "Tính tùy biến",
+          "value": "Chọn lớp dữ liệu (Validium / Rollup) & token phí gas riêng"
+        }
+      ]
+    },
+    {
+      "slug": "r3-corda-enterprise",
+      "division": "solution",
+      "categorySlug": "distributed-ledger",
+      "titleVi": "R3 Corda (Sổ cái Phân tán Chuyên biệt cho Ngân hàng & Tài chính)",
+      "titleEn": "R3 Corda (Regulated Financial DLT Platform)",
+      "vendor": "R3",
+      "releaseYear": "2016–2025",
+      "priceNoteVi": "Corda Open-Source & Bản Enterprise Cấp phép Ngân hàng",
+      "shortDescVi": "Nền tảng sổ cái phân tán thiết kế từ đầu cho thị trường tài chính được quản lý, chỉ chia sẻ dữ liệu giao dịch theo nguyên tắc \"Need-to-Know\".",
+      "tldrVi": "R3 Corda không phát tán dữ liệu lên toàn mạng lưới mà đồng bộ trực tiếp giữa các bên liên quan giao dịch, đáp ứng chuẩn bảo mật ngân hàng trung ương.",
+      "economicImpactVi": "Được sử dụng trong các dự án thí điểm Tiền kỹ thuật số Ngân hàng Trung ương (CBDC), bảo hiểm hàng hải và phát hành trái phiếu số.",
+      "prosVi": [
+        "Đội ngũ kỹ sư Java/Kotlin ngân hàng có thể lập trình ngay không cần học ngôn ngữ mới",
+        "Quyền riêng tư dữ liệu giao dịch ở mức cao nhất"
+      ],
+      "considerationsVi": [
+        "Không tương thích EVM / hệ sinh thái DeFi công khai",
+        "Chi phí triển khai và bản quyền bản Enterprise cao"
+      ],
+      "referenceUrl": "https://www.r3.com/products/corda/",
+      "referenceDomain": "r3.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Ngôn ngữ hợp đồng",
+          "value": "Kotlin / Java (JVM chuẩn ngân hàng)"
+        },
+        {
+          "label": "Mô hình đồng thuận",
+          "value": "Point-to-Point + Notary Services"
+        }
+      ]
+    },
+    {
+      "slug": "amazon-braket-quantum",
+      "division": "solution",
+      "categorySlug": "quantum-computing",
+      "titleVi": "Amazon Braket (Dịch vụ Tính toán Lượng tử Đa phần cứng trên AWS)",
+      "titleEn": "Amazon Braket (Multi-Hardware Cloud Quantum Service)",
+      "vendor": "Amazon Web Services",
+      "releaseYear": "2020–2026",
+      "priceNoteVi": "Trả phí theo tác vụ + phút chạy QPU trên AWS",
+      "shortDescVi": "Dịch vụ đám mây duy nhất cho phép lập trình viên thử nghiệm thuật toán trên nhiều kiến trúc QPU khác nhau (IonQ, Rigetti, QuEra) qua 1 API.",
+      "tldrVi": "Amazon Braket giúp doanh nghiệp không bị khóa chặt vào 1 hãng phần cứng lượng tử, dễ dàng so sánh hiệu năng bẫy ion, siêu dẫn và nguyên tử trung hòa.",
+      "economicImpactVi": "Cho phép ngân hàng và viện nghiên cứu tiếp cận đa công nghệ lượng tử trên hóa đơn AWS sẵn có mà không cần ký hợp đồng riêng lẻ.",
+      "prosVi": [
+        "Chuyển đổi giữa trình giả lập (Simulator) và QPU thật chỉ bằng 1 dòng code",
+        "Bảo mật dữ liệu và phân quyền theo chuẩn AWS IAM"
+      ],
+      "considerationsVi": [
+        "Chi phí chạy QPU thật theo từng shot có thể tăng nhanh nếu chạy vòng lặp tối ưu lớn",
+        "Vẫn giới hạn bởi năng lực phần cứng NISQ hiện tại"
+      ],
+      "referenceUrl": "https://aws.amazon.com/braket/",
+      "referenceDomain": "aws.amazon.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Phần cứng kết nối",
+          "value": "IonQ (Trapped Ion), Rigetti (Superconducting), QuEra (Neutral Atom)"
+        },
+        {
+          "label": "Tích hợp hệ sinh thái",
+          "value": "Amazon S3, IAM, PennyLane, CUDA-Q"
+        }
+      ]
+    },
+    {
+      "slug": "quantinuum-h2",
+      "division": "solution",
+      "categorySlug": "quantum-computing",
+      "titleVi": "Quantinuum System Model H2 (Máy tính Lượng tử Bẫy Ion Độ chính xác cao)",
+      "titleEn": "Quantinuum H2 (High-Fidelity Trapped-Ion Quantum Computer)",
+      "vendor": "Quantinuum",
+      "releaseYear": "2023–2026",
+      "priceNoteVi": "Truy cập Doanh nghiệp qua Quantinuum Nexus / Azure Quantum",
+      "shortDescVi": "Hệ thống lượng tử bẫy ion giữ kỷ lục thế giới về Thể tích Lượng tử (Quantum Volume > 2^20) với độ chính xác cổng 2-qubit cao nhất thị trường.",
+      "tldrVi": "Quantinuum H2 chứng minh chất lượng qubit vượt trội giúp chạy được các mạch lượng tử sâu phục vụ hóa học vật liệu và mật mã học.",
+      "economicImpactVi": "Dẫn đầu trong các nghiên cứu ứng dụng lượng tử vào tổng hợp xúc tác công nghiệp, pin xe điện và tạo số ngẫu nhiên lượng tử (QRNG).",
+      "prosVi": [
+        "Tỷ lệ lỗi cực thấp và mọi qubit đều kết nối được với nhau",
+        "Hỗ trợ bộ công cụ biên dịch mạch TKET tối ưu mạnh"
+      ],
+      "considerationsVi": [
+        "Tốc độ thực thi cổng của bẫy ion chậm hơn công nghệ siêu dẫn",
+        "Chi phí truy cập cao, chủ yếu dành cho tập đoàn và phòng lab lớn"
+      ],
+      "referenceUrl": "https://www.quantinuum.com/hardware/h2",
+      "referenceDomain": "quantinuum.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nghệ Qubit",
+          "value": "QCCD Trapped-Ion (56+ Qubits vật lý)"
+        },
+        {
+          "label": "Thế mạnh nổi bật",
+          "value": "Độ chính xác cổng 2-qubit ~99.8%+, ít lỗi"
+        }
+      ]
+    },
+    {
+      "slug": "azure-quantum-elements",
+      "division": "solution",
+      "categorySlug": "quantum-computing",
+      "titleVi": "Microsoft Azure Quantum Elements (AI + Siêu máy tính + Lượng tử)",
+      "titleEn": "Azure Quantum Elements (AI & Quantum Chemistry Cloud)",
+      "vendor": "Microsoft",
+      "releaseYear": "2023–2026",
+      "priceNoteVi": "Gói Cloud Azure Quantum & Azure HPC",
+      "shortDescVi": "Nền tảng kết hợp AI tạo sinh, cụm siêu máy tính HPC và QPU lượng tử giúp rút ngắn chu kỳ nghiên cứu vật liệu hóa học từ hàng năm xuống vài tuần.",
+      "tldrVi": "Azure Quantum Elements giúp các tập đoàn hóa chất và pin sàng lọc hàng triệu hợp chất tiềm năng bằng AI trước khi mô phỏng chính xác bằng lượng tử.",
+      "economicImpactVi": "Giúp doanh nghiệp hóa chất, dược phẩm và vật liệu bán dẫn giảm hàng triệu USD chi phí thử nghiệm phòng lab thất bại.",
+      "prosVi": [
+        "Kết hợp thực tế AI + HPC hiện có ngay hôm nay với lộ trình lượng tử tương lai",
+        "Công cụ ước lượng tài nguyên lượng tử (Resource Estimator) rất hữu ích"
+      ],
+      "considerationsVi": [
+        "Gắn chặt với hệ sinh thái đám mây Microsoft Azure",
+        "Đòi hỏi đội ngũ R&D có chuyên môn hóa học tính toán hoặc vật lý"
+      ],
+      "referenceUrl": "https://quantum.microsoft.com/",
+      "referenceDomain": "quantum.microsoft.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Thành phần",
+          "value": "AI Molecular Screening, Azure HPC, Q# & Resource Estimator"
+        },
+        {
+          "label": "Đối tác phần cứng",
+          "value": "Quantinuum, IonQ, PASQAL, Atom Computing"
+        }
+      ]
+    },
+    {
+      "slug": "google-cloud-vertex-ai",
+      "division": "solution",
+      "categorySlug": "cloud-ai-infra",
+      "titleVi": "Google Cloud & Vertex AI (Hạ tầng TPU/GPU & Gemini Doanh nghiệp)",
+      "titleEn": "Google Cloud & Vertex AI (TPU/GPU & Enterprise Gemini)",
+      "vendor": "Google Cloud",
+      "releaseYear": "2008–2026",
+      "priceNoteVi": "Credit dùng thử $300 & Trả phí theo mức sử dụng",
+      "shortDescVi": "Nền tảng đám mây nổi bật với bộ xử lý AI chuyên dụng Cloud TPU, kho dữ liệu BigQuery và Vertex AI triển khai mô hình Gemini bảo mật doanh nghiệp.",
+      "tldrVi": "Google Cloud & Vertex AI kết hợp sức mạnh dữ liệu BigQuery với hệ sinh thái AI đa phương thức Gemini cùng cam kết bảo mật dữ liệu nội bộ.",
+      "economicImpactVi": "Tối ưu chi phí huấn luyện và suy luận AI quy mô lớn nhờ chip TPU tự thiết kế và công nghệ Kubernetes (GKE) chuẩn mực.",
+      "prosVi": [
+        "BigQuery và Google Kubernetes Engine (GKE) thuộc top dễ dùng và mạnh nhất thị trường",
+        "Hỗ trợ Grounding với Google Search để giảm ảo giác AI"
+      ],
+      "considerationsVi": [
+        "Thị phần doanh nghiệp truyền thống nhỏ hơn AWS/Azure tại một số thị trường",
+        "Cần quản lý hạn mức quota GPU/TPU khi chạy tác vụ lớn"
+      ],
+      "referenceUrl": "https://cloud.google.com/vertex-ai",
+      "referenceDomain": "cloud.google.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Phần cứng AI",
+          "value": "Google Cloud TPU (v5e, v5p, Trillium) & NVIDIA H100/B200"
+        },
+        {
+          "label": "Nền tảng MLOps",
+          "value": "Vertex AI Model Garden (Gemini, Claude, Llama), Agent Builder"
+        }
+      ]
+    },
+    {
+      "slug": "microsoft-azure-ai",
+      "division": "solution",
+      "categorySlug": "cloud-ai-infra",
+      "titleVi": "Microsoft Azure & Azure OpenAI Service (Đám mây Doanh nghiệp)",
+      "titleEn": "Microsoft Azure & Azure OpenAI Service",
+      "vendor": "Microsoft",
+      "releaseYear": "2010–2026",
+      "priceNoteVi": "Trả phí theo tài nguyên & Thỏa thuận Doanh nghiệp EA",
+      "shortDescVi": "Nền tảng đám mây tích hợp sâu nhất với hệ sinh thái Microsoft 365, Active Directory và cung cấp độc quyền mô hình OpenAI chuẩn bảo mật doanh nghiệp.",
+      "tldrVi": "Azure là lựa chọn mặc định của đa số ngân hàng và tập đoàn lớn đang dùng Windows/Office 365 muốn đưa AI tạo sinh vào mạng nội bộ an toàn.",
+      "economicImpactVi": "Giúp doanh nghiệp tận dụng lại bản quyền phần mềm Microsoft sẵn có và triển khai Copilot nội bộ mà không làm lộ dữ liệu ra bản công cộng.",
+      "prosVi": [
+        "Tích hợp đồng bộ danh tính nhân viên qua Entra ID (Active Directory)",
+        "Mạng lưới vùng máy chủ (Regions) phủ rộng toàn cầu"
+      ],
+      "considerationsVi": [
+        "Giao diện quản trị Azure Portal có nhiều lớp cấu hình phức tạp",
+        "Chi phí hợp đồng doanh nghiệp cần tối ưu hóa qua FinOps"
+      ],
+      "referenceUrl": "https://azure.microsoft.com/en-us/products/ai-services/openai-service",
+      "referenceDomain": "azure.microsoft.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Bảo mật mạng",
+          "value": "Azure Private Link, VNet, Entra ID RBAC"
+        },
+        {
+          "label": "Hạ tầng lai",
+          "value": "Azure Arc quản lý cả server tại chỗ & đa đám mây"
+        }
+      ]
+    },
+    {
+      "slug": "nvidia-dgx-cloud",
+      "division": "solution",
+      "categorySlug": "cloud-ai-infra",
+      "titleVi": "NVIDIA DGX Cloud (Siêu máy tính AI Đa đám mây Cho thuê)",
+      "titleEn": "NVIDIA DGX Cloud (Dedicated AI Supercomputing Cloud)",
+      "vendor": "NVIDIA",
+      "releaseYear": "2023–2026",
+      "priceNoteVi": "Thuê cụm GPU chuyên dụng theo tháng (Enterprise — T12/2026)",
+      "shortDescVi": "Dịch vụ siêu máy tính AI đóng gói sẵn cụm GPU H100/B200 kết nối InfiniBand kèm toàn bộ phần mềm NVIDIA AI Enterprise trên AWS, Azure, GCP và Oracle.",
+      "tldrVi": "NVIDIA DGX Cloud giúp doanh nghiệp huấn luyện mô hình AI nền tảng (Foundation Models) ngay lập tức mà không phải đợi 6–12 tháng mua và lắp đặt phần cứng.",
+      "economicImpactVi": "Rút ngắn thời gian huấn luyện mô hình ngôn ngữ lớn chuyên ngành (Domain LLM) cho tài chính, y sinh và viễn thông.",
+      "prosVi": [
+        "Hiệu năng tối ưu sẵn bởi chính kỹ sư NVIDIA, tránh nghẽn cổ chai mạng",
+        "Di chuyển linh hoạt giữa các nhà cung cấp cloud lớn"
+      ],
+      "considerationsVi": [
+        "Chi phí thuê cụm chuyên dụng hàng tháng rất cao",
+        "Chỉ phù hợp bài toán huấn luyện AI nặng hoặc suy luận quy mô cực lớn"
+      ],
+      "referenceUrl": "https://www.nvidia.com/en-us/data-center/dgx-cloud/",
+      "referenceDomain": "nvidia.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Kiến trúc cụm",
+          "value": "Multi-node NVIDIA HGX + Quantum-2 InfiniBand"
+        },
+        {
+          "label": "Phần mềm đi kèm",
+          "value": "NVIDIA AI Enterprise, NeMo, BioNeMo, NIM Microservices"
+        }
+      ]
+    },
+    {
+      "slug": "crowdstrike-falcon-platform",
+      "division": "solution",
+      "categorySlug": "zero-trust-security",
+      "titleVi": "CrowdStrike Falcon (Nền tảng Bảo mật Điểm cuối & Zero Trust AI)",
+      "titleEn": "CrowdStrike Falcon (AI-Native XDR & Zero Trust)",
+      "vendor": "CrowdStrike",
+      "releaseYear": "2011–2026",
+      "priceNoteVi": "Thuê bao theo số lượng thiết bị (từ ~$59/thiết bị/năm — T12/2026)",
+      "shortDescVi": "Nền tảng bảo vệ điểm cuối (EDR/XDR) và bảo mật danh tính Zero Trust sử dụng một tác nhân siêu nhẹ trên đám mây để ngăn chặn Ransomware thời gian thực.",
+      "tldrVi": "CrowdStrike Falcon kết hợp bảo vệ máy tính/máy chủ với phân tích hành vi danh tính Zero Trust, tự động cô lập thiết bị nhiễm mã độc trong vài giây.",
+      "economicImpactVi": "Bảo vệ tính liên tục kinh doanh cho doanh nghiệp, tránh thiệt hại hàng chục tỷ đồng khi bị mã hóa dữ liệu tống tiền.",
+      "prosVi": [
+        "Tác nhân (Sensor) chiếm rất ít RAM/CPU so với phần mềm diệt virus truyền thống",
+        "Phát hiện hành vi bất thường (Behavioral AI) không chỉ dựa vào chữ ký virus cũ"
+      ],
+      "considerationsVi": [
+        "Chi phí bản đầy đủ XDR + Identity khá cao cho doanh nghiệp siêu nhỏ",
+        "Cần quy trình kiểm thử cập nhật (Ring Deployment) chặt chẽ cho máy chủ trọng yếu"
+      ],
+      "referenceUrl": "https://www.crowdstrike.com/platform/",
+      "referenceDomain": "crowdstrike.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Mô-đun chính",
+          "value": "Falcon Insight XDR, Identity Protection, Cloud Security, Charlotte AI"
+        },
+        {
+          "label": "Kiến trúc",
+          "value": "Cloud-native Threat Graph xử lý hàng nghìn tỷ sự kiện/ngày"
+        }
+      ]
+    },
+    {
+      "slug": "okta-workforce-identity",
+      "division": "solution",
+      "categorySlug": "zero-trust-security",
+      "titleVi": "Okta Workforce Identity Cloud (Quản trị Danh tính & SSO Zero Trust)",
+      "titleEn": "Okta Workforce Identity Cloud (Zero Trust SSO & IAM)",
+      "vendor": "Okta",
+      "releaseYear": "2009–2026",
+      "priceNoteVi": "Từ $2–$6/người dùng/tháng (Tham khảo tại T12/2026)",
+      "shortDescVi": "Nền tảng quản trị danh tính độc lập hàng đầu kết nối Đăng nhập một lần (SSO) và xác thực đa yếu tố thích ứng (Adaptive MFA) tới 7.000+ ứng dụng SaaS.",
+      "tldrVi": "Okta đóng vai trò \"người gác cổng danh tính\" trong kiến trúc Zero Trust, tự động cấp/thu hồi quyền truy cập toàn bộ phần mềm khi nhân viên vào/nghỉ việc.",
+      "economicImpactVi": "Giảm 75% khối lượng xử lý ticket quên mật khẩu của bộ phận IT và ngăn chặn rủi ro nhân viên cũ vẫn còn quyền truy cập tài liệu công ty.",
+      "prosVi": [
+        "Độc lập với nhà cung cấp cloud (chơi đẹp với cả Google, AWS, Microsoft, Slack...)",
+        "Kho kết nối 7.000+ ứng dụng dựng sẵn cài đặt cực nhanh"
+      ],
+      "considerationsVi": [
+        "Chi phí tính theo từng người dùng/tháng cộng dồn nhiều mô-đun",
+        "Là điểm tập trung danh tính nên phải cấu hình MFA phần cứng cực kỳ nghiêm ngặt"
+      ],
+      "referenceUrl": "https://www.okta.com/workforce-identity/",
+      "referenceDomain": "okta.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Chuẩn hỗ trợ",
+          "value": "SAML 2.0, OIDC, OAuth 2.0, SCIM, WebAuthn/FIDO2"
+        },
+        {
+          "label": "Khả năng thích ứng",
+          "value": "Đánh giá rủi ro theo IP, vị trí, thiết bị mỗi lần đăng nhập"
+        }
+      ]
+    },
+    {
+      "slug": "tailscale-mesh-vpn",
+      "division": "solution",
+      "categorySlug": "zero-trust-security",
+      "titleVi": "Tailscale (Mạng Riêng ảo Mesh Zero Trust trên WireGuard)",
+      "titleEn": "Tailscale (Zero Trust Mesh VPN on WireGuard)",
+      "vendor": "Tailscale",
+      "releaseYear": "2019–2026",
+      "priceNoteVi": "Miễn phí cá nhân (tối đa 100 thiết bị) & Gói Team $6/user/tháng",
+      "shortDescVi": "Giải pháp mạng lưới ngang hàng (Mesh) mã hóa đầu cuối WireGuard kết hợp kiểm soát truy cập ACL theo danh tính mà không cần mở cổng tường lửa.",
+      "tldrVi": "Tailscale cho phép đội ngũ kỹ thuật và doanh nghiệp tạo mạng nội bộ riêng tư kết nối laptop, server cloud và thiết bị tại nhà chỉ trong 2 phút.",
+      "economicImpactVi": "Thay thế máy chủ VPN tập trung chậm chạp, giúp lập trình viên và kỹ sư hệ thống truy cập server bảo mật với tốc độ đường truyền trực tiếp.",
+      "prosVi": [
+        "Cài đặt cực nhanh, xuyên NAT qua hầu hết mạng Wi-Fi/4G",
+        "Gói miễn phí tới 100 thiết bị rất hào phóng cho cá nhân và nhóm nhỏ"
+      ],
+      "considerationsVi": [
+        "Là VPN cấp mạng lưới (Network-level), không thay thế hoàn toàn Secure Web Gateway lọc web nhân sự",
+        "Phụ thuộc mặt phẳng điều phối (Control Plane) của Tailscale (hoặc tự host Headscale)"
+      ],
+      "referenceUrl": "https://tailscale.com/",
+      "referenceDomain": "tailscale.com",
+      "docsUrl": "https://tailscale.com/kb",
+      "specs": [
+        {
+          "label": "Giao thức mã hóa",
+          "value": "WireGuard (ChaCha20-Poly1305) đầu-cuối"
+        },
+        {
+          "label": "Phân quyền",
+          "value": "ACL dạng JSON/GitOps gắn với Google/GitHub/Okta SSO"
+        }
+      ]
+    },
+    {
+      "slug": "palantir-foundry-aip",
+      "division": "solution",
+      "categorySlug": "big-data-ai-platforms",
+      "titleVi": "Palantir Foundry & AIP (Nền tảng Ontology Dữ liệu & AI Quyết định)",
+      "titleEn": "Palantir Foundry & AIP (Enterprise Ontology & AI Platform)",
+      "vendor": "Palantir Technologies",
+      "releaseYear": "2016–2026",
+      "priceNoteVi": "Hợp đồng Doanh nghiệp / Dùng thử AIP Bootcamp (T12/2026)",
+      "shortDescVi": "Nền tảng kết nối dữ liệu rời rạc (ERP, IoT, tài liệu) thành mô hình thực thể (Ontology) để AI Agents đưa ra quyết định vận hành có kiểm soát.",
+      "tldrVi": "Palantir AIP giải quyết nút thắt lớn nhất của AI doanh nghiệp: gắn mô hình LLM vào đúng ngữ cảnh vận hành và phân quyền chặt chẽ của tổ chức.",
+      "economicImpactVi": "Được các hãng hàng không, sản xuất công nghiệp và y tế dùng để tối ưu chuỗi cung ứng, lịch bảo dưỡng máy bay và điều phối bệnh viện.",
+      "prosVi": [
+        "Biến dữ liệu phức tạp thành hành động trực tiếp trên quy trình vận hành (Write-back)",
+        "Bảo mật và truy vết nguồn gốc dữ liệu ở cấp độ khắt khe nhất"
+      ],
+      "considerationsVi": [
+        "Chi phí triển khai rất cao, hướng tới tập đoàn lớn và tổ chức quy mô quốc gia",
+        "Cần kỹ sư triển khai (Forward Deployed Engineers) đồng hành giai đoạn đầu"
+      ],
+      "referenceUrl": "https://www.palantir.com/platforms/aip/",
+      "referenceDomain": "palantir.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Kiến trúc cốt lõi",
+          "value": "Foundry Ontology + Data Lineage + AIP Logic"
+        },
+        {
+          "label": "Bảo mật",
+          "value": "Phân quyền tới từng thuộc tính dữ liệu & nhật ký kiểm toán LLM"
+        }
+      ]
+    },
+    {
+      "slug": "confluent-kafka-cloud",
+      "division": "solution",
+      "categorySlug": "big-data-ai-platforms",
+      "titleVi": "Confluent Cloud (Nền tảng Truyền Dữ liệu Thời gian thực Apache Kafka)",
+      "titleEn": "Confluent Cloud (Serverless Apache Kafka Data Streaming)",
+      "vendor": "Confluent",
+      "releaseYear": "2014–2026",
+      "priceNoteVi": "Credit dùng thử $400 & Trả phí theo lưu lượng streaming",
+      "shortDescVi": "Dịch vụ đám mây hoàn chỉnh cho Apache Kafka và Apache Flink, giúp doanh nghiệp truyền dẫn và xử lý dữ liệu sự kiện theo thời gian thực (mili-giây).",
+      "tldrVi": "Confluent Cloud là \"hệ thần kinh trung ương\" kết nối luồng giao dịch thanh toán, dữ liệu IoT và cập nhật tri thức thời gian thực cho AI RAG.",
+      "economicImpactVi": "Cho phép ngân hàng phát hiện giao dịch gian lận ngay tại thời điểm quẹt thẻ và sàn TMĐT cập nhật tồn kho tức thì.",
+      "prosVi": [
+        "Loại bỏ hoàn toàn gánh nặng vận hành cụm ZooKeeper/Kafka thủ công",
+        "Tích hợp sẵn hàng trăm connector tới cơ sở dữ liệu và kho lưu trữ"
+      ],
+      "considerationsVi": [
+        "Chi phí có thể cao khi lưu lượng dữ liệu streaming (GB/s) lớn liên tục",
+        "Cần tư duy kiến trúc hướng sự kiện (Event-Driven Architecture)"
+      ],
+      "referenceUrl": "https://www.confluent.io/confluent-cloud/",
+      "referenceDomain": "confluent.io",
+      "docsUrl": "https://docs.confluent.io/",
+      "specs": [
+        {
+          "label": "Động cơ xử lý",
+          "value": "Kora (Cloud-native Kafka) + Managed Apache Flink"
+        },
+        {
+          "label": "Độ tin cậy",
+          "value": "99.99% Uptime SLA đa vùng đám mây"
+        }
+      ]
+    },
+    {
+      "slug": "elastic-search-ai-platform",
+      "division": "solution",
+      "categorySlug": "big-data-ai-platforms",
+      "titleVi": "Elastic Search AI Platform (Tìm kiếm Vector, RAG & Giám sát Log)",
+      "titleEn": "Elastic Search AI Platform (Vector Search & Observability)",
+      "vendor": "Elastic",
+      "releaseYear": "2012–2026",
+      "priceNoteVi": "Mã nguồn mở Elasticsearch & Dịch vụ Elastic Cloud (từ $95/tháng)",
+      "shortDescVi": "Nền tảng tìm kiếm lai (Hybrid Search: Từ khóa + Vector ngữ nghĩa) hàng đầu cho ứng dụng AI RAG doanh nghiệp, giám sát hệ thống và an ninh mạng.",
+      "tldrVi": "Elastic kết hợp tốc độ tìm kiếm truyền thống với cơ sở dữ liệu Vector (ESRE), giúp hệ thống AI nội bộ truy xuất đúng tài liệu chính xác hơn.",
+      "economicImpactVi": "Nâng cao độ chính xác của công cụ tìm kiếm sản phẩm trên sàn TMĐT và hệ thống hỏi-đáp tri thức nội bộ doanh nghiệp.",
+      "prosVi": [
+        "Tự chủ triển khai tại chỗ (Self-host) miễn phí hoặc dùng Cloud linh hoạt",
+        "Xử lý xuất sắc cả 3 mảng: Tìm kiếm sản phẩm, Log giám sát và Bảo mật SIEM"
+      ],
+      "considerationsVi": [
+        "Tiêu tốn RAM khá lớn khi lập chỉ mục Vector quy mô hàng chục triệu bản ghi",
+        "Cần kỹ sư tối ưu mapping và shard để đạt hiệu năng cao"
+      ],
+      "referenceUrl": "https://www.elastic.co/search-ai-platform",
+      "referenceDomain": "elastic.co",
+      "docsUrl": "https://www.elastic.co/guide/index.html",
+      "specs": [
+        {
+          "label": "Khả năng tìm kiếm",
+          "value": "BM25 + Dense Vector (HNSW) + ELSER Sparse"
+        },
+        {
+          "label": "Triển khai",
+          "value": "Self-hosted On-Premises hoặc Elastic Cloud"
         }
       ]
     }

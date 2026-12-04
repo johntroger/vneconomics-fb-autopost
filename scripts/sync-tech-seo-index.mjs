@@ -1,32 +1,32 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import ts from 'typescript';
+import { build } from 'esbuild';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 
 const sourcePath = path.join(ROOT, 'src', 'features', 'tech-mall', 'techCatalogData.ts');
-const outputPath = path.join(ROOT, 'public', 'tech-seo-index.json');
-
-const tsCode = fs.readFileSync(sourcePath, 'utf8');
-const transpiled = ts.transpileModule(tsCode, {
-  compilerOptions: {
-    module: ts.ModuleKind.ESNext,
-    target: ts.ScriptTarget.ES2022,
-  },
-});
-
-const tempFile = path.join(ROOT, 'scripts', '.tmp-tech-catalog.mjs');
-fs.writeFileSync(tempFile, transpiled.outputText, 'utf8');
+const seoOutputPath = path.join(ROOT, 'public', 'tech-seo-index.json');
+const searchOutputPath = path.join(ROOT, 'src', 'data', 'tech-search-index.json');
+const tempFile = path.join(ROOT, 'scripts', '.tmp-tech-bundle.mjs');
 
 try {
+  await build({
+    entryPoints: [sourcePath],
+    bundle: true,
+    format: 'esm',
+    platform: 'node',
+    outfile: tempFile,
+    logLevel: 'silent',
+  });
+
   const mod = await import(`file://${tempFile}?t=${Date.now()}`);
   const products = Array.isArray(mod.TECH_PRODUCTS) ? mod.TECH_PRODUCTS : [];
   const faqs = Array.isArray(mod.TECH_MALL_FAQS) ? mod.TECH_MALL_FAQS : [];
 
-  const payload = {
+  const seoPayload = {
     generatedAt: new Date().toISOString(),
     count: products.length,
     marketplace_faqs: faqs.map((f) => ({ q: f.qVi, a: f.aVi })),
@@ -54,9 +54,20 @@ try {
     })),
   };
 
-  fs.mkdirSync(path.dirname(outputPath), { recursive: true });
-  fs.writeFileSync(outputPath, JSON.stringify(payload, null, 2) + '\n', 'utf8');
-  console.log(`Synced ${products.length} Tech Mall items to public/tech-seo-index.json`);
+  const searchPayload = products.map((p) => ({
+    k: 'tech',
+    t: `${p.titleVi} — ${p.vendor}`,
+    te: `${p.titleEn} — ${p.vendor}`,
+    u: `/san-cong-nghe/${p.slug}/`,
+  }));
+
+  fs.mkdirSync(path.dirname(seoOutputPath), { recursive: true });
+  fs.writeFileSync(seoOutputPath, JSON.stringify(seoPayload, null, 2) + '\n', 'utf8');
+
+  fs.mkdirSync(path.dirname(searchOutputPath), { recursive: true });
+  fs.writeFileSync(searchOutputPath, JSON.stringify(searchPayload) + '\n', 'utf8');
+
+  console.log(`Synced ${products.length} Tech Mall items -> public/tech-seo-index.json & src/data/tech-search-index.json`);
 } finally {
   if (fs.existsSync(tempFile)) {
     fs.unlinkSync(tempFile);

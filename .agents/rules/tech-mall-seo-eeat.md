@@ -1,6 +1,6 @@
 # Quy tắc Chuẩn hóa SEO • AEO • GEO • E-E-A-T cho Sàn Công nghệ (`/san-cong-nghe/`)
 
-Mỗi khi thêm mới hoặc cập nhật một lô sản phẩm Phần cứng thương mại hóa / Công nghệ giải pháp vào `src/features/tech-mall/techCatalogData.ts` (hoặc qua Admin CMS `/admin/?tab=tech-mall`), **BẮT BUỘC** tuân thủ đầy đủ 5 nhóm chuẩn dưới đây:
+Mỗi khi thêm mới hoặc cập nhật một lô sản phẩm Phần cứng thương mại hóa / Công nghệ giải pháp vào thư mục `src/features/tech-mall/data/` (nối vào `src/features/tech-mall/techCatalogData.ts`, hoặc qua Admin CMS `/admin/?tab=tech-mall`), **BẮT BUỘC** tuân thủ đầy đủ 5 nhóm chuẩn dưới đây:
 
 ## 1. Chuẩn E-E-A-T (Tin cậy, Minh bạch & Khách quan)
 - **Giá tham khảo tại thời điểm đăng**: Với phần cứng thương mại hóa, `priceNoteVi` / `priceNoteEn` phải ghi rõ *"Giá tham khảo tại thời điểm đăng bài T<tháng>/<năm>"* (không ghi giá như báo giá cố định). Với công nghệ giải pháp, ghi rõ mô hình cấp phép (`Mã nguồn mở`, `Cloud Pay-as-you-go`, `Enterprise SaaS`).
