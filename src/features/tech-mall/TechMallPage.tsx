@@ -487,7 +487,9 @@ export const TechMallPage: React.FC = () => {
       ? isEn
         ? `${activeProduct.titleEn} | VNE Tech Mall`
         : `${activeProduct.titleVi} | Sàn Công nghệ VNEconomics`
-      : isEn
+      : slug
+        ? `${slug.replace(/-/g, ' ')} | ${isEn ? 'VNE Tech Mall' : 'Sàn Công nghệ VNEconomics'}`
+        : isEn
         ? `Tech Mall — Commercial Hardware & Enterprise Solutions (${products.length} Items) | VNEconomics`
         : `Sàn Công nghệ — Phần cứng Thương mại & Giải pháp Công nghệ (${products.length} Công nghệ) | VNEconomics`,
     description: activeProduct

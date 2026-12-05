@@ -236,7 +236,9 @@ export const LibraryPage: React.FC = () => {
       ? isEn
         ? `${activeProduct.title} | VNEconomics Knowledge Mall`
         : `${activeProduct.title} | Sàn Tri thức VNEconomics`
-      : isEn
+      : slug
+        ? `${slug.replace(/-/g, ' ')} | ${isEn ? 'VNEconomics Knowledge Mall' : 'Sàn Tri thức VNEconomics'}`
+        : isEn
         ? `Books, Curricula & AI Skills Marketplace (${products.length} Free Items) | VNEconomics`
         : `Sàn Sách, Giáo trình & AI Skills (${products.length} tài liệu 0đ) | VNEconomics`,
     description:
