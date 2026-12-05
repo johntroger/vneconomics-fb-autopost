@@ -1018,6 +1018,7 @@ export const SkillsMarketplacePage: React.FC = () => {
       : 'Kho tuyển chọn bộ kỹ năng SKILL.md độc quyền Make-in-VNE và Top GitHub Stars cho Claude Code, Antigravity, Gemini CLI & Cursor về Nghiên cứu Q1, Khóa luận, Tài chính, Web3 & Vibe Coding.',
     canonicalPath: '/ai-skills/',
     jsonLd: activeSlug ? undefined : directoryJsonLd,
+    enabled: !activeSlug,
   });
 
   const categoryCounts = useMemo(() => {

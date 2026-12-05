@@ -5,12 +5,15 @@ interface SEOOptions {
   description: string;
   canonicalPath?: string;
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+  /** false = bỏ qua (dùng khi component con đã tự đặt SEO, tránh effect của cha ghi đè title con). */
+  enabled?: boolean;
 }
 
 const SITE_ORIGIN = 'https://vneconomics.com';
 
-export function useSEO({ title, description, canonicalPath, jsonLd }: SEOOptions) {
+export function useSEO({ title, description, canonicalPath, jsonLd, enabled = true }: SEOOptions) {
   useEffect(() => {
+    if (!enabled) return;
     document.title = title;
 
     let metaDesc = document.querySelector<HTMLMetaElement>('meta[name="description"]');
@@ -41,5 +44,5 @@ export function useSEO({ title, description, canonicalPath, jsonLd }: SEOOptions
       script.text = JSON.stringify(jsonLd);
       document.head.appendChild(script);
     }
-  }, [title, description, canonicalPath, jsonLd]);
+  }, [title, description, canonicalPath, jsonLd, enabled]);
 }
