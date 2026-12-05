@@ -1,0 +1,176 @@
+<?php
+/**
+ * DYNAMIC XML SITEMAP INDEX & SUB-SITEMAPS (YOAST COMPATIBLE)
+ */
+
+require_once __DIR__ . '/core/bootstrap.php';
+
+header('Content-Type: application/xml; charset=utf-8');
+header('Cache-Control: public, max-age=1800');
+
+$baseUrl = 'https://vneconomics.com';
+$type = $_GET['type'] ?? '';
+$pdo = getDbConnection();
+
+echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+
+if ($type === '') {
+    $types = ['post', 'product', 'course', 'glossary', 'market', 'pages'];
+    echo '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+    foreach ($types as $t) {
+        echo "  <sitemap><loc>{$baseUrl}/{$t}-sitemap.xml</loc><lastmod>" . gmdate('c') . "</lastmod></sitemap>\n";
+    }
+    echo '</sitemapindex>';
+    exit;
+}
+
+echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+
+if ($type === 'market') {
+    $marketPaths = [
+        '/thi-truong/',
+        '/du-bao/',
+        '/gia-vang/',
+        '/gia-crypto/',
+        '/ty-gia-ngoai-te/',
+        '/lai-suat-ngan-hang/',
+        '/lai-suat-vay-ngan-hang/',
+        '/gia-chung-khoan/',
+        '/thi-truong/vi-mo-hang-hoa/',
+        '/thi-truong/defi-onchain/',
+    ];
+    foreach ($marketPaths as $p) {
+        echo "  <url><loc>{$baseUrl}{$p}</loc><changefreq>hourly</changefreq><priority>0.9</priority></url>\n";
+    }
+} elseif ($type === 'pages') {
+    $corePaths = [
+        '/',
+        '/kinh-te-so/',
+        '/blockchain-tai-san-so/',
+        '/ai-cong-nghe/',
+        '/digital-marketing/',
+        '/nghien-cuu-khoa-hoc/',
+        '/thu-vien-sach/',
+        '/san-cong-nghe/',
+        '/ai-skills/',
+        '/hoc-vien/',
+        '/luyen-tap/',
+        '/tu-dien/',
+        '/ai-lab/',
+        '/tin-quoc-te/',
+        '/learn-and-earn/',
+        '/mo-phong/san-crypto/',
+        '/mo-phong/san-chung-khoan/',
+        '/mo-phong/san-hang-hoa/',
+        '/mo-phong/san-ngoai-hoi/',
+        '/mo-phong/san-tin-chi-carbon/',
+        '/mo-phong/defi-lab/',
+        '/mo-phong/marketing-sim/',
+        '/mo-phong/ai-data-lab/',
+        '/mo-phong/hoi-dong-khoa-hoc/',
+        '/mo-phong/dao-drep/',
+        '/cardano-hub/',
+        '/founder/',
+    ];
+    foreach ($corePaths as $p) {
+        echo "  <url><loc>{$baseUrl}{$p}</loc><changefreq>daily</changefreq><priority>0.8</priority></url>\n";
+    }
+    $skillsJsonPath = dirname(__DIR__) . '/skills-seo-index.json';
+    if (file_exists($skillsJsonPath)) {
+        $skillsData = json_decode((string)@file_get_contents($skillsJsonPath), true);
+        foreach (($skillsData['skills'] ?? []) as $sk) {
+            if (!empty($sk['slug'])) {
+                echo "  <url><loc>{$baseUrl}/ai-skills/{$sk['slug']}/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>\n";
+            }
+        }
+    }
+    $techJsonPath = dirname(__DIR__) . '/tech-seo-index.json';
+    if (file_exists($techJsonPath)) {
+        $techData = json_decode((string)@file_get_contents($techJsonPath), true);
+        foreach (($techData['items'] ?? []) as $it) {
+            if (!empty($it['slug'])) {
+                echo "  <url><loc>{$baseUrl}/san-cong-nghe/{$it['slug']}/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>\n";
+            }
+        }
+    }
+} elseif ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
+    $seoJson = null;
+    $loadSeoJson = static function () use (&$seoJson): array {
+        if ($seoJson !== null) return $seoJson;
+        $path = dirname(__DIR__) . '/seo-index.json';
+        if (file_exists($path)) {
+            $decoded = json_decode((string)@file_get_contents($path), true);
+            if (is_array($decoded)) {
+                $seoJson = $decoded;
+                return $seoJson;
+            }
+        }
+        $seoJson = [];
+        return $seoJson;
+    };
+
+    if ($type === 'post') {
+        $seen = [];
+        $rows = $pdo ? $pdo->query("SELECT slug, updated_at FROM posts WHERE status = 'published' ORDER BY published_at DESC")->fetchAll() : [];
+        foreach ($rows as $r) {
+            $slug = (string)($r['slug'] ?? '');
+            if ($slug === '' || isset($seen[$slug])) continue;
+            $seen[$slug] = true;
+            echo "  <url><loc>{$baseUrl}/{$slug}/</loc><lastmod>" . gmdate('c', strtotime($r['updated_at'])) . "</lastmod></url>\n";
+        }
+        foreach (($loadSeoJson()['posts'] ?? []) as $p) {
+            $slug = (string)($p['slug'] ?? '');
+            if ($slug === '' || isset($seen[$slug])) continue;
+            $seen[$slug] = true;
+            $ts = !empty($p['published_at']) ? strtotime((string)$p['published_at']) : time();
+            echo "  <url><loc>{$baseUrl}/{$slug}/</loc><lastmod>" . gmdate('c', $ts ?: time()) . "</lastmod></url>\n";
+        }
+    } elseif ($type === 'product') {
+        $seen = [];
+        $rows = $pdo ? $pdo->query("SELECT slug, updated_at FROM products WHERE status = 'published' ORDER BY id DESC")->fetchAll() : [];
+        foreach ($rows as $r) {
+            $slug = (string)($r['slug'] ?? '');
+            if ($slug === '' || isset($seen[$slug])) continue;
+            $seen[$slug] = true;
+            echo "  <url><loc>{$baseUrl}/product/{$slug}/</loc><lastmod>" . gmdate('c', strtotime($r['updated_at'])) . "</lastmod></url>\n";
+        }
+        foreach (($loadSeoJson()['products'] ?? []) as $p) {
+            $slug = (string)($p['slug'] ?? '');
+            if ($slug === '' || isset($seen[$slug])) continue;
+            $seen[$slug] = true;
+            echo "  <url><loc>{$baseUrl}/product/{$slug}/</loc></url>\n";
+        }
+    } elseif ($type === 'course') {
+        $seen = [];
+        $rows = $pdo ? $pdo->query("SELECT slug, updated_at FROM courses WHERE status = 'published' ORDER BY id DESC")->fetchAll() : [];
+        foreach ($rows as $r) {
+            $slug = (string)($r['slug'] ?? '');
+            if ($slug === '' || isset($seen[$slug])) continue;
+            $seen[$slug] = true;
+            echo "  <url><loc>{$baseUrl}/course/{$slug}/</loc><lastmod>" . gmdate('c', strtotime($r['updated_at'])) . "</lastmod></url>\n";
+        }
+        foreach (($loadSeoJson()['courses'] ?? []) as $cItem) {
+            $slug = (string)($cItem['slug'] ?? '');
+            if ($slug === '' || isset($seen[$slug])) continue;
+            $seen[$slug] = true;
+            echo "  <url><loc>{$baseUrl}/course/{$slug}/</loc></url>\n";
+        }
+    } elseif ($type === 'glossary') {
+        $seen = [];
+        $rows = $pdo ? $pdo->query("SELECT slug, updated_at FROM glossary_terms ORDER BY id ASC")->fetchAll() : [];
+        foreach ($rows as $r) {
+            $slug = (string)($r['slug'] ?? '');
+            if ($slug === '' || isset($seen[$slug])) continue;
+            $seen[$slug] = true;
+            echo "  <url><loc>{$baseUrl}/tu-dien/{$slug}/</loc><lastmod>" . gmdate('c', strtotime($r['updated_at'])) . "</lastmod></url>\n";
+        }
+        foreach (($loadSeoJson()['glossary'] ?? []) as $g) {
+            $slug = (string)($g['slug'] ?? '');
+            if ($slug === '' || isset($seen[$slug])) continue;
+            $seen[$slug] = true;
+            echo "  <url><loc>{$baseUrl}/tu-dien/{$slug}/</loc></url>\n";
+        }
+    }
+}
+
+echo '</urlset>';

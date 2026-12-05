@@ -1,0 +1,723 @@
+<?php
+/**
+ * FULL PHP SSR / PRERENDER ENGINE CHO SEARCH BOT & AI CRAWLERS
+ * Phục vụ Googlebot, Bingbot, GPTBot, OAI-SearchBot, PerplexityBot, ClaudeBot, Facebook/Zalo.
+ * Bắt buộc gửi Vary: User-Agent để không cache nhầm với bản SPA của người dùng.
+ */
+
+require_once __DIR__ . '/core/bootstrap.php';
+
+$baseUrl = 'https://vneconomics.com';
+$rawRoute = trim((string)($_GET['route'] ?? ''), '/');
+$cleanPath = '/' . ($rawRoute !== '' ? $rawRoute . '/' : '');
+
+header('Content-Type: text/html; charset=utf-8');
+header('Vary: User-Agent');
+header('X-LiteSpeed-Cache-Control: no-cache');
+header('Cache-Control: public, max-age=1800');
+
+$pdo = getDbConnection();
+
+// 1. Kiểm tra bảng 301 Redirects trước
+if ($pdo && $rawRoute !== '') {
+    try {
+        $rStmt = $pdo->prepare("SELECT id, target_url, http_code FROM redirects WHERE source_path = :p AND is_active = 1 LIMIT 1");
+        $rStmt->execute([':p' => $cleanPath]);
+        $redir = $rStmt->fetch();
+        if ($redir) {
+            $pdo->prepare("UPDATE redirects SET hit_count = hit_count + 1 WHERE id = :id")->execute([':id' => $redir['id']]);
+            $target = str_starts_with($redir['target_url'], 'http') ? $redir['target_url'] : ($baseUrl . $redir['target_url']);
+            header("Location: {$target}", true, (int)$redir['http_code'] ?: 301);
+            exit;
+        }
+    } catch (\Throwable $e) {}
+}
+
+$title = 'VNEconomics — Kinh tế số, Tài sản số, AI & Chuyển đổi số';
+$desc = 'Chuyên trang Kinh tế số, Tài sản số, Trí tuệ nhân tạo, Digital Marketing & Nghiên cứu khoa học tại Việt Nam.';
+$canonical = $baseUrl . $cleanPath;
+$ogImage = $baseUrl . '/logo-vneconomics.png';
+$bodyHtml = '';
+$schemas = [];
+
+function vneSsrFindInSeoIndex(string $bucket, string $slug): ?array {
+    static $seoData = null;
+    if ($seoData === null) {
+        $path = dirname(__DIR__) . '/seo-index.json';
+        $raw = file_exists($path) ? @file_get_contents($path) : '';
+        $decoded = $raw ? json_decode($raw, true) : null;
+        $seoData = is_array($decoded) ? $decoded : [];
+    }
+    foreach (($seoData[$bucket] ?? []) as $entry) {
+        if (($entry['slug'] ?? '') === $slug) {
+            return $entry;
+        }
+    }
+    return null;
+}
+
+if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
+    $segments = $rawRoute === '' ? [] : explode('/', $rawRoute);
+
+    // 2. Chi tiết Sản phẩm (/product/<slug>/)
+    if (count($segments) >= 2 && $segments[0] === 'product') {
+        $slug = vneSanitizeSlug($segments[1]);
+        $item = null;
+        if ($pdo) {
+            $stmt = $pdo->prepare("SELECT * FROM products WHERE slug = :s AND status = 'published' LIMIT 1");
+            $stmt->execute([':s' => $slug]);
+            $item = $stmt->fetch() ?: null;
+        }
+        if (!$item) {
+            $item = vneSsrFindInSeoIndex('products', $slug);
+        }
+        if ($item) {
+            $title = $item['title'] . ' | Thư viện VNEconomics';
+            $desc = $item['short_description'] ?: $desc;
+            if (!empty($item['cover_image'])) {
+                $ogImage = str_starts_with($item['cover_image'], 'http') ? $item['cover_image'] : $baseUrl . $item['cover_image'];
+            }
+            $bodyHtml = '<article><h1>' . htmlspecialchars($item['title'], ENT_QUOTES, 'UTF-8') . '</h1>'
+                . '<p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p>'
+                . vneSanitizeHtml((string)$item['description_html']) . '</article>';
+            $schemas[] = [
+                '@context'    => 'https://schema.org',
+                '@type'       => 'Book',
+                'name'        => $item['title'],
+                'description' => $desc,
+                'url'         => $canonical,
+                'offers'      => ['@type' => 'Offer', 'price' => '0', 'priceCurrency' => 'VND'],
+            ];
+        }
+    }
+    // 3. Chi tiết Khóa học (/course/<slug>/)
+    elseif (count($segments) >= 2 && $segments[0] === 'course') {
+        $slug = vneSanitizeSlug($segments[1]);
+        $course = null;
+        if ($pdo) {
+            $stmt = $pdo->prepare("SELECT * FROM courses WHERE slug = :s AND status = 'published' LIMIT 1");
+            $stmt->execute([':s' => $slug]);
+            $course = $stmt->fetch() ?: null;
+        }
+        if (!$course) {
+            $course = vneSsrFindInSeoIndex('courses', $slug);
+        }
+        if ($course) {
+            $title = $course['title'] . ' | Học viện VNEconomics';
+            $bodyHtml = '<article><h1>' . htmlspecialchars($course['title'], ENT_QUOTES, 'UTF-8') . '</h1>'
+                . vneSanitizeHtml((string)($course['description_html'] ?? '')) . '</article>';
+            $schemas[] = [
+                '@context' => 'https://schema.org',
+                '@type'    => 'Course',
+                'name'     => $course['title'],
+                'provider' => ['@type' => 'Organization', 'name' => 'VNEconomics'],
+            ];
+        }
+    }
+    // 4. Chi tiết Từ điển AEO (/tu-dien/<slug>/)
+    elseif (count($segments) >= 2 && $segments[0] === 'tu-dien') {
+        $slug = vneSanitizeSlug($segments[1]);
+        $term = null;
+        if ($pdo) {
+            $stmt = $pdo->prepare("SELECT * FROM glossary_terms WHERE slug = :s LIMIT 1");
+            $stmt->execute([':s' => $slug]);
+            $term = $stmt->fetch() ?: null;
+        }
+        if (!$term) {
+            $term = vneSsrFindInSeoIndex('glossary', $slug);
+        }
+        if ($term) {
+            $title = $term['term'] . ' là gì? | Từ điển VNEconomics';
+            $desc = $term['short_definition'];
+            $bodyHtml = '<article><h1>' . htmlspecialchars($term['term'], ENT_QUOTES, 'UTF-8') . ' là gì?</h1>'
+                . '<p><strong>' . htmlspecialchars($term['short_definition'], ENT_QUOTES, 'UTF-8') . '</strong></p>'
+                . vneSanitizeHtml((string)($term['full_explanation'] ?? '')) . '</article>';
+            $schemas[] = [
+                '@context'         => 'https://schema.org',
+                '@type'            => 'DefinedTerm',
+                'name'             => $term['term'],
+                'description'      => $term['short_definition'],
+                'inDefinedTermSet' => $baseUrl . '/tu-dien/',
+            ];
+        }
+    }
+    // 4b. Sàn AI Skills (/ai-skills/ và /ai-skills/<slug>/)
+    elseif (count($segments) >= 1 && $segments[0] === 'ai-skills') {
+        $skillSlug = count($segments) >= 2 ? vneSanitizeSlug($segments[1]) : '';
+        $skillsJsonPath = dirname(__DIR__) . '/skills-seo-index.json';
+        $skillsIndex = file_exists($skillsJsonPath) ? json_decode((string)@file_get_contents($skillsJsonPath), true) : null;
+        $skillsList = is_array($skillsIndex['skills'] ?? null) ? $skillsIndex['skills'] : [];
+
+        if ($skillSlug !== '') {
+            $matchedSkill = null;
+            foreach ($skillsList as $sk) {
+                if (($sk['slug'] ?? '') === $skillSlug) {
+                    $matchedSkill = $sk;
+                    break;
+                }
+            }
+            if ($matchedSkill) {
+                $title = $matchedSkill['title'] . ' | Sàn AI Skills VNEconomics';
+                $desc = $matchedSkill['tldrAnswer'] ?: $matchedSkill['shortDesc'];
+                $h = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
+                $useCasesHtml = '';
+                foreach (($matchedSkill['useCases'] ?? []) as $uc) {
+                    $useCasesHtml .= '<li>' . $h((string)$uc) . '</li>';
+                }
+                $faqHtml = '';
+                $faqEntities = [];
+                foreach (($matchedSkill['faqs'] ?? []) as $fq) {
+                    $q = (string)($fq['q'] ?? '');
+                    $a = (string)($fq['a'] ?? '');
+                    if ($q !== '' && $a !== '') {
+                        $faqHtml .= '<h3>' . $h($q) . '</h3><p>' . $h($a) . '</p>';
+                        $faqEntities[] = [
+                            '@type' => 'Question',
+                            'name' => $q,
+                            'acceptedAnswer' => ['@type' => 'Answer', 'text' => $a],
+                        ];
+                    }
+                }
+                $sourceLine = !empty($matchedSkill['sourceUrl'])
+                    ? '<p><strong>Nguồn gốc chính thức:</strong> <a href="' . $h((string)$matchedSkill['sourceUrl']) . '" rel="noopener noreferrer">' . $h((string)$matchedSkill['sourceRepo']) . '</a>' . (!empty($matchedSkill['githubStars']) ? ' (GitHub Stars: ' . $h((string)$matchedSkill['githubStars']) . ')' : '') . '</p>'
+                    : '';
+                $bodyHtml = '<article>'
+                    . '<h1>' . $h((string)$matchedSkill['title']) . '</h1>'
+                    . '<section aria-label="Tóm tắt nhanh TL;DR"><h2>Tóm tắt nhanh (TL;DR)</h2><p><strong>' . $h((string)$matchedSkill['tldrAnswer']) . '</strong></p></section>'
+                    . '<p>' . $h((string)$matchedSkill['summary']) . '</p>'
+                    . '<p><strong>Tác giả / Tổ chức:</strong> ' . $h((string)$matchedSkill['authorOrg']) . ' | <strong>Giấy phép:</strong> ' . $h((string)$matchedSkill['license']) . '</p>'
+                    . $sourceLine
+                    . ($useCasesHtml !== '' ? '<h2>Ứng dụng thực tế</h2><ul>' . $useCasesHtml . '</ul>' : '')
+                    . ($faqHtml !== '' ? '<section><h2>Câu hỏi thường gặp (FAQ)</h2>' . $faqHtml . '</section>' : '')
+                    . '</article>';
+
+                $skillSchema = [
+                    '@context'            => 'https://schema.org',
+                    '@type'               => 'SoftwareSourceCode',
+                    'name'                => $matchedSkill['title'],
+                    'description'         => $desc,
+                    'url'                 => $baseUrl . '/ai-skills/' . $skillSlug . '/',
+                    'license'             => $matchedSkill['license'],
+                    'author'              => ['@type' => 'Organization', 'name' => $matchedSkill['authorOrg']],
+                    'offers'              => ['@type' => 'Offer', 'price' => '0', 'priceCurrency' => 'VND'],
+                ];
+                if (!empty($matchedSkill['sourceUrl'])) {
+                    $skillSchema['codeRepository'] = $matchedSkill['sourceUrl'];
+                }
+                $schemas[] = $skillSchema;
+                if (!empty($faqEntities)) {
+                    $schemas[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faqEntities];
+                }
+            } else {
+                $title = ucwords(str_replace('-', ' ', $skillSlug)) . ' | Sàn AI Skills VNEconomics';
+                $desc = 'Kho AI Skills chuẩn học thuật & thực chiến dành cho Claude, Gemini, Cursor & AI Agents tại VNEconomics (mở khóa bằng 10 VNE Points, 0đ tiền thật).';
+            }
+        } else {
+            $title = 'Sàn AI Skills cho AI Agents — Kho SKILL.md Độc quyền & Top GitHub Uy tín | VNEconomics';
+            $desc = 'Kho tuyển chọn bộ kỹ năng SKILL.md độc quyền Make-in-VNE và 18 bộ mã nguồn mở uy tín nhất thị trường (Anthropic, Trail of Bits, Cardano Foundation, Vercel, obra/superpowers).';
+            $listItems = [];
+            $linksHtml = '';
+            foreach ($skillsList as $idx => $sk) {
+                $skUrl = $baseUrl . '/ai-skills/' . ($sk['slug'] ?? '') . '/';
+                $listItems[] = ['@type' => 'ListItem', 'position' => $idx + 1, 'name' => $sk['title'] ?? '', 'url' => $skUrl];
+                $linksHtml .= '<li><a href="' . htmlspecialchars($skUrl, ENT_QUOTES, 'UTF-8') . '">' . htmlspecialchars((string)($sk['title'] ?? ''), ENT_QUOTES, 'UTF-8') . '</a> — ' . htmlspecialchars((string)($sk['shortDesc'] ?? ''), ENT_QUOTES, 'UTF-8') . '</li>';
+            }
+            $bodyHtml = '<main><h1>Sàn AI Skills cho AI Agents — VNEconomics Marketplace</h1><p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p><ul>' . $linksHtml . '</ul></main>';
+            $schemas[] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'CollectionPage',
+                'name' => $title,
+                'description' => $desc,
+                'url' => $baseUrl . '/ai-skills/',
+                'mainEntity' => ['@type' => 'ItemList', 'numberOfItems' => count($listItems), 'itemListElement' => $listItems],
+            ];
+            $mFaqs = $skillsIndex['marketplace_faqs'] ?? [];
+            if (is_array($mFaqs) && !empty($mFaqs)) {
+                $schemas[] = [
+                    '@context' => 'https://schema.org',
+                    '@type' => 'FAQPage',
+                    'mainEntity' => array_map(static fn($f) => [
+                        '@type' => 'Question',
+                        'name' => $f['q'] ?? '',
+                        'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f['a'] ?? ''],
+                    ], $mFaqs),
+                ];
+            }
+        }
+    }
+    // 4b2. Sàn Công nghệ (/san-cong-nghe/ và /san-cong-nghe/<slug>/)
+    elseif (count($segments) >= 1 && $segments[0] === 'san-cong-nghe') {
+        $techSlug = count($segments) >= 2 ? vneSanitizeSlug($segments[1]) : '';
+        $techJsonPath = dirname(__DIR__) . '/tech-seo-index.json';
+        $techIndex = file_exists($techJsonPath) ? json_decode((string)@file_get_contents($techJsonPath), true) : null;
+        $techList = is_array($techIndex['items'] ?? null) ? $techIndex['items'] : [];
+        $h = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
+
+        if ($techSlug !== '') {
+            $techItem = null;
+            if ($pdo) {
+                try {
+                    $stmt = $pdo->prepare("SELECT * FROM tech_products WHERE slug = :s AND status = 'published' LIMIT 1");
+                    $stmt->execute([':s' => $techSlug]);
+                    $dbRow = $stmt->fetch() ?: null;
+                    if ($dbRow) {
+                        $payload = json_decode((string)($dbRow['payload_json'] ?? '{}'), true) ?: [];
+                        $techItem = [
+                            'slug' => $dbRow['slug'],
+                            'titleVi' => $dbRow['title_vi'],
+                            'vendor' => $dbRow['vendor'],
+                            'priceNoteVi' => $dbRow['price_note_vi'],
+                            'shortDescVi' => $dbRow['short_desc_vi'],
+                            'tldrVi' => $dbRow['tldr_vi'],
+                            'economicImpactVi' => $payload['economicImpactVi'] ?? '',
+                            'referenceUrl' => $dbRow['reference_url'],
+                            'referenceDomain' => $dbRow['reference_domain'],
+                            'specs' => array_map(static fn($s) => [
+                                'label' => $s['labelVi'] ?? ($s['label'] ?? ''),
+                                'value' => $s['valueVi'] ?? ($s['value'] ?? ''),
+                            ], $payload['specs'] ?? []),
+                        ];
+                    }
+                } catch (\Throwable $e) {}
+            }
+            if (!$techItem) {
+                foreach ($techList as $it) {
+                    if (($it['slug'] ?? '') === $techSlug) {
+                        $techItem = $it;
+                        break;
+                    }
+                }
+            }
+            if ($techItem) {
+                $itemTitle = (string)($techItem['titleVi'] ?? $techSlug);
+                $title = $itemTitle . ' | Sàn Công nghệ VNEconomics';
+                $desc = (string)($techItem['shortDescVi'] ?: $desc);
+                $tldr = (string)($techItem['tldrVi'] ?? $desc);
+                $specsHtml = '';
+                foreach (($techItem['specs'] ?? []) as $sp) {
+                    if (!empty($sp['label']) && !empty($sp['value'])) {
+                        $specsHtml .= '<li><strong>' . $h((string)$sp['label']) . ':</strong> ' . $h((string)$sp['value']) . '</li>';
+                    }
+                }
+                $bodyHtml = '<article>'
+                    . '<h1>' . $h($itemTitle) . '</h1>'
+                    . '<p><strong>Hãng / Tổ chức:</strong> ' . $h((string)($techItem['vendor'] ?? '')) . ' | <strong>Giá / Mô hình:</strong> ' . $h((string)($techItem['priceNoteVi'] ?? '')) . '</p>'
+                    . '<section><h2>Tóm tắt nhanh (TL;DR)</h2><p><strong>' . $h($tldr) . '</strong></p></section>'
+                    . '<p>' . $h($desc) . '</p>'
+                    . ($specsHtml !== '' ? '<h2>Thông số Kỹ thuật</h2><ul>' . $specsHtml . '</ul>' : '')
+                    . (!empty($techItem['economicImpactVi']) ? '<h2>Ứng dụng Kinh tế số</h2><p>' . $h((string)$techItem['economicImpactVi']) . '</p>' : '')
+                    . '<p><a href="' . $h((string)($techItem['referenceUrl'] ?? '')) . '" rel="noopener noreferrer">Xem thêm tại trang chính thức (' . $h((string)($techItem['referenceDomain'] ?? '')) . ')</a></p>'
+                    . '<p><small>Biên tập &amp; Kiểm chứng: VNEconomics Tech Research Desk • Cập nhật: T12/2026 (Không bán hàng trực tiếp).</small></p>'
+                    . '</article>';
+
+                $schemas[] = [
+                    '@context'    => 'https://schema.org',
+                    '@type'       => 'TechArticle',
+                    'headline'    => $itemTitle,
+                    'description' => $desc,
+                    'url'         => $canonical,
+                    'author'      => ['@type' => 'Organization', 'name' => 'VNEconomics Tech Research Desk'],
+                    'publisher'   => ['@type' => 'Organization', 'name' => 'VNEconomics'],
+                ];
+                $schemas[] = [
+                    '@context'   => 'https://schema.org',
+                    '@type'      => 'FAQPage',
+                    'mainEntity' => [
+                        [
+                            '@type' => 'Question',
+                            'name' => $itemTitle . ' là gì và dùng để làm gì?',
+                            'acceptedAnswer' => ['@type' => 'Answer', 'text' => $tldr],
+                        ],
+                        [
+                            '@type' => 'Question',
+                            'name' => 'Chi phí tham khảo hoặc mô hình thương mại của ' . $itemTitle . ' là gì?',
+                            'acceptedAnswer' => ['@type' => 'Answer', 'text' => (string)($techItem['priceNoteVi'] ?? '')],
+                        ],
+                    ],
+                ];
+            } else {
+                $title = ucwords(str_replace('-', ' ', $techSlug)) . ' | Sàn Công nghệ VNEconomics';
+                $desc = 'Thông số kỹ thuật, ứng dụng kinh tế số và link tham khảo chính thức tại Sàn Công nghệ VNEconomics.';
+            }
+        } else {
+            $title = 'Sàn Công nghệ — Phần cứng Thương mại & Giải pháp Công nghệ | VNEconomics';
+            $desc = 'Khám phá các thiết bị phần cứng đã thương mại hóa (Flycam, Robot, Ví cứng, Máy in 3D) và công nghệ giải pháp (DLT, Lượng tử, Đám mây, Zero Trust) kèm nguồn tham khảo chính thức.';
+            $listItems = [];
+            $linksHtml = '';
+            foreach ($techList as $idx => $it) {
+                $itUrl = $baseUrl . '/san-cong-nghe/' . ($it['slug'] ?? '') . '/';
+                $listItems[] = ['@type' => 'ListItem', 'position' => $idx + 1, 'name' => $it['titleVi'] ?? '', 'url' => $itUrl];
+                $linksHtml .= '<li><a href="' . $h($itUrl) . '">' . $h((string)($it['titleVi'] ?? '')) . '</a> — ' . $h((string)($it['shortDescVi'] ?? '')) . '</li>';
+            }
+            $bodyHtml = '<main><h1>Sàn Công nghệ VNEconomics — Phần cứng Thương mại &amp; Giải pháp</h1><p>' . $h($desc) . '</p><ul>' . $linksHtml . '</ul></main>';
+            $schemas[] = [
+                '@context'    => 'https://schema.org',
+                '@type'       => 'CollectionPage',
+                'name'        => $title,
+                'description' => $desc,
+                'url'         => $baseUrl . '/san-cong-nghe/',
+                'mainEntity'  => ['@type' => 'ItemList', 'numberOfItems' => count($listItems), 'itemListElement' => $listItems],
+            ];
+            $mFaqs = $techIndex['marketplace_faqs'] ?? [];
+            if (is_array($mFaqs) && !empty($mFaqs)) {
+                $schemas[] = [
+                    '@context' => 'https://schema.org',
+                    '@type' => 'FAQPage',
+                    'mainEntity' => array_map(static fn($f) => [
+                        '@type' => 'Question',
+                        'name' => $f['q'] ?? '',
+                        'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f['a'] ?? ''],
+                    ], $mFaqs),
+                ];
+            }
+        }
+    }
+    // 4c. Hồ sơ Công khai cá nhân (/u/<handle>)
+    elseif (count($segments) >= 2 && $segments[0] === 'u') {
+        $handle = strtolower(preg_replace('/[^a-z0-9_-]/i', '', $segments[1]));
+        $profileRow = null;
+        try {
+            $pStmt = $pdo->prepare("SELECT * FROM vne_public_profiles WHERE original_handle = :h1 OR custom_handle = :h2 LIMIT 1");
+            $pStmt->execute([':h1' => $handle, ':h2' => $handle]);
+            $profileRow = $pStmt->fetch() ?: null;
+        } catch (\Throwable $e) {}
+        if ($profileRow) {
+            $title = 'Hồ sơ ' . $profileRow['display_name'] . ' (@' . $profileRow['custom_handle'] . ') | VNEconomics';
+            $desc = $profileRow['bio'] ?: $desc;
+            if (!empty($profileRow['avatar_url'])) {
+                $ogImage = str_starts_with($profileRow['avatar_url'], 'http') ? $profileRow['avatar_url'] : $baseUrl . $profileRow['avatar_url'];
+            }
+            $schemas[] = [
+                '@context' => 'https://schema.org',
+                '@type'    => 'Person',
+                'name'     => $profileRow['display_name'],
+                'url'      => $baseUrl . '/' . $profileRow['custom_handle'],
+                'description' => $desc,
+            ];
+        }
+    }
+    // 4d. Phòng Thí nghiệm DeFi (/mo-phong/defi-lab/)
+    elseif (count($segments) >= 2 && $segments[0] === 'mo-phong' && $segments[1] === 'defi-lab') {
+        $title = 'Phòng Thí nghiệm DeFi Định lượng & On-chain Testnet | VNEconomics';
+        $desc = 'Mô phỏng AMM DEX (Uniswap v2/v3), Tổn thất Tạm thời (IL), Lãi suất Đường gấp khúc & Thanh lý Lending, Staking Kép (Sandbox + Testnet), MEV Sandwich và Flash Loan trên dữ liệu thực.';
+        $bodyHtml = '<section><h1>' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . '</h1><p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p></section>';
+        $schemas[] = [
+            '@context' => 'https://schema.org',
+            '@type' => 'WebApplication',
+            'name' => 'VNEconomics DeFi Protocol & Quantitative Lab',
+            'applicationCategory' => 'EducationalApplication',
+            'operatingSystem' => 'Web',
+            'url' => $baseUrl . '/mo-phong/defi-lab/',
+            'description' => $desc,
+        ];
+    }
+    // 4e. Phòng Thí nghiệm Kinh tế lượng Digital Marketing (/mo-phong/marketing-sim/)
+    elseif (count($segments) >= 2 && $segments[0] === 'mo-phong' && $segments[1] === 'marketing-sim') {
+        $title = 'Phòng Thí nghiệm Kinh tế lượng Digital Marketing & Đấu trường CMO | VNEconomics';
+        $desc = 'Mô phỏng đường cong bão hòa Hill & Adstock MMM trên 6 kênh, bẫy lợi nhuận ROAS vs. POAS, Cohort LTV:CAC, Kiểm định A/B thống kê, Phân bổ Shapley và 6 cú sốc thị trường Việt Nam.';
+        $bodyHtml = '<section><h1>' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . '</h1><p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p></section>';
+        $schemas[] = [
+            '@context' => 'https://schema.org',
+            '@type' => 'WebApplication',
+            'name' => 'VNEconomics Digital Marketing Econometrics & CMO Arena',
+            'applicationCategory' => 'EducationalApplication',
+            'operatingSystem' => 'Web',
+            'url' => $baseUrl . '/mo-phong/marketing-sim/',
+            'description' => $desc,
+        ];
+    }
+    // 4f. Phòng Thí nghiệm AI, Học máy Kinh tế & Pipeline Dữ liệu lớn (/mo-phong/ai-data-lab/)
+    elseif (count($segments) >= 2 && $segments[0] === 'mo-phong' && $segments[1] === 'ai-data-lab') {
+        $title = 'Phòng Thí nghiệm AI, Học máy Kinh tế & Pipeline Dữ liệu lớn | VNEconomics';
+        $desc = 'Mô phỏng Quy luật Mở rộng dữ liệu sạch (Scaling Laws), bẫy rò rỉ dữ liệu, ROC/AUC tối ưu ngưỡng lợi nhuận, ghép SKILL.md + RAG Tokenomics và kiểm định trôi dạt PSI.';
+        $bodyHtml = '<section><h1>' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . '</h1><p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p></section>';
+        $schemas[] = [
+            '@context' => 'https://schema.org',
+            '@type' => 'WebApplication',
+            'name' => 'VNEconomics AI, Econometric ML & Agentic Data Pipeline Lab',
+            'applicationCategory' => 'EducationalApplication',
+            'operatingSystem' => 'Web',
+            'url' => $baseUrl . '/mo-phong/ai-data-lab/',
+            'description' => $desc,
+        ];
+    }
+    // 4g. Hội đồng Phản biện Khoa học, Tâm trắc học & Liêm chính Q1 (/mo-phong/hoi-dong-khoa-hoc/)
+    elseif (count($segments) >= 2 && $segments[0] === 'mo-phong' && $segments[1] === 'hoi-dong-khoa-hoc') {
+        $title = 'Hội đồng Phản biện Khoa học, Tâm trắc học & Liêm chính Q1 | VNEconomics';
+        $desc = 'Thẩm định Research Gap trước bẫy Desk-Reject, mô phỏng Lực thống kê (1-Beta), CR/AVE/HTMT, kiểm toán trích dẫn APA 7 + Crossref DOI thật và đấu trường bình duyệt 4 vòng chuẩn Q1.';
+        $bodyHtml = '<section><h1>' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . '</h1><p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p></section>';
+        $schemas[] = [
+            '@context' => 'https://schema.org',
+            '@type' => 'WebApplication',
+            'name' => 'VNEconomics Academic Peer-Review Council & Research Integrity Lab',
+            'applicationCategory' => 'EducationalApplication',
+            'operatingSystem' => 'Web',
+            'url' => $baseUrl . '/mo-phong/hoi-dong-khoa-hoc/',
+            'description' => $desc,
+        ];
+    }
+    // 4h. Trung tâm Dữ liệu Thị trường (/thi-truong/) & 7 Chuyên trang Dữ liệu Con
+    elseif (in_array($cleanPath, [
+        '/thi-truong/',
+        '/gia-vang/',
+        '/gia-crypto/',
+        '/ty-gia-ngoai-te/',
+        '/gia-chung-khoan/',
+        '/lai-suat-ngan-hang/',
+        '/lai-suat-vay-ngan-hang/',
+        '/thi-truong/vi-mo-hang-hoa/',
+        '/thi-truong/defi-onchain/',
+    ], true)) {
+        $marketSubpages = [
+            '/gia-vang/' => [
+                'name' => 'Giá Vàng & Chênh lệch SJC',
+                'desc' => 'Biểu đồ giá vàng SJC 7–365 ngày, bảng giá SJC/PNJ/DOJI/BTMC trực tuyến, XAU/USD quy đổi và máy tính hòa vốn mua vàng.',
+            ],
+            '/gia-crypto/' => [
+                'name' => 'Giá Crypto & Tài sản số Realtime',
+                'desc' => 'Bảng giá BTC, ETH, ADA, SOL, BNB, XRP realtime qua Binance WebSocket, vốn hóa toàn cầu, Fear & Greed Index và bộ tính cắt lỗ R:R.',
+            ],
+            '/ty-gia-ngoai-te/' => [
+                'name' => 'Tỷ giá Ngoại tệ Vietcombank & Máy tính Quy đổi',
+                'desc' => 'Bảng tỷ giá niêm yết chính thức Vietcombank, máy tính quy đổi 150+ ngoại tệ tức thì và ước tính phí thanh toán thẻ quốc tế.',
+            ],
+            '/gia-chung-khoan/' => [
+                'name' => 'Chứng khoán Việt Nam & Quốc tế (VN-Index • VN30 • S&P 500)',
+                'desc' => 'Biểu đồ VN-Index, VN30, HNX, chỉ số tài chính P/E, P/B, EPS nhóm cổ phiếu đầu ngành, S&P 500 và kế hoạch tích sản DCA.',
+            ],
+            '/lai-suat-ngan-hang/' => [
+                'name' => 'Lãi suất Ngân hàng & Mô phỏng Quyết định Vay',
+                'desc' => 'So sánh lãi suất tiết kiệm Online & Tại quầy hơn 30 ngân hàng Việt Nam, tính lãi thực dương và mô phỏng Stress-Test vay mua nhà.',
+            ],
+            '/thi-truong/vi-mo-hang-hoa/' => [
+                'name' => 'Hàng hóa Quốc tế & Vĩ mô Việt Nam (World Bank)',
+                'desc' => 'Số liệu tăng trưởng GDP, lạm phát CPI, GDP bình quân, FDI, Xuất khẩu Việt Nam chuẩn World Bank, biểu đồ Dầu Brent và sức mua thực.',
+            ],
+            '/thi-truong/defi-onchain/' => [
+                'name' => 'On-chain DeFi Toàn cầu (TVL Đa chuỗi)',
+                'desc' => 'Tổng giá trị khóa (TVL) trên Ethereum, Solana, Base, Arbitrum, Cardano, xếp hạng giao thức DeFi hàng đầu và tính Impermanent Loss.',
+            ],
+        ];
+
+        if ($cleanPath === '/thi-truong/') {
+            $title = 'Tổng quan Thị trường Đa Tài sản Realtime | Dữ liệu Thị trường VNEconomics';
+            $desc = 'Trung tâm dữ liệu thị trường realtime của VNEconomics: tổng hợp tiêu điểm Giá Vàng SJC, Crypto WebSocket, Tỷ giá Vietcombank, Chứng khoán VN30, Lãi suất 30+ ngân hàng, Vĩ mô World Bank và On-chain DeFi.';
+            $listItems = [];
+            $linksHtml = '';
+            $pos = 1;
+            foreach ($marketSubpages as $subPath => $meta) {
+                $subUrl = $baseUrl . $subPath;
+                $listItems[] = [
+                    '@type' => 'ListItem',
+                    'position' => $pos++,
+                    'name' => $meta['name'],
+                    'url' => $subUrl,
+                ];
+                $linksHtml .= '<li><a href="' . htmlspecialchars($subUrl, ENT_QUOTES, 'UTF-8') . '">'
+                    . htmlspecialchars($meta['name'], ENT_QUOTES, 'UTF-8') . '</a> — '
+                    . htmlspecialchars($meta['desc'], ENT_QUOTES, 'UTF-8') . '</li>';
+            }
+            $bodyHtml = '<section><h1>' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . '</h1>'
+                . '<p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p>'
+                . '<h2>7 Chuyên trang Dữ liệu Thị trường Chuyên sâu</h2><ul>' . $linksHtml . '</ul></section>';
+            $schemas[] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'CollectionPage',
+                'name' => $title,
+                'description' => $desc,
+                'url' => $canonical,
+                'mainEntity' => [
+                    '@type' => 'ItemList',
+                    'numberOfItems' => count($listItems),
+                    'itemListElement' => $listItems,
+                ],
+            ];
+            $schemas[] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'Dataset',
+                'name' => 'VNEconomics Cross-Asset Realtime Market Hub',
+                'description' => $desc,
+                'creator' => ['@type' => 'Organization', 'name' => 'VNEconomics'],
+                'url' => $canonical,
+            ];
+        } else {
+            $lookupPath = $cleanPath === '/lai-suat-vay-ngan-hang/' ? '/lai-suat-ngan-hang/' : $cleanPath;
+            $subMeta = $marketSubpages[$lookupPath] ?? [
+                'name' => 'Dữ liệu Thị trường Realtime',
+                'desc' => $desc,
+            ];
+            $title = $subMeta['name'] . ' | Dữ liệu Thị trường VNEconomics';
+            $desc = $subMeta['desc'];
+            $bodyHtml = '<section><h1>' . htmlspecialchars($subMeta['name'], ENT_QUOTES, 'UTF-8') . '</h1>'
+                . '<p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p>'
+                . '<p><a href="' . htmlspecialchars($baseUrl . '/thi-truong/', ENT_QUOTES, 'UTF-8') . '">← Quay về Tổng quan Thị trường VNEconomics</a></p></section>';
+            $schemas[] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'Dataset',
+                'name' => $subMeta['name'],
+                'description' => $desc,
+                'creator' => ['@type' => 'Organization', 'name' => 'VNEconomics'],
+                'url' => $canonical,
+            ];
+        }
+    }
+    // 5. Bài viết / Trang tĩnh / Hồ sơ Công khai (/<slug>/)
+    elseif (count($segments) === 1) {
+        $slug = vneSanitizeSlug($segments[0]);
+        $post = null;
+        if ($pdo) {
+            $stmt = $pdo->prepare(
+                "SELECT p.*, u.display_name AS author_name FROM posts p LEFT JOIN users u ON p.author_id = u.id WHERE p.slug = :s AND p.status = 'published' LIMIT 1"
+            );
+            $stmt->execute([':s' => $slug]);
+            $post = $stmt->fetch() ?: null;
+        }
+        if (!$post) {
+            $fallbackPost = vneSsrFindInSeoIndex('posts', $slug);
+            if ($fallbackPost) {
+                $postFile = dirname(__DIR__) . '/posts-content/' . $slug . '.json';
+                $postContent = '';
+                if (file_exists($postFile)) {
+                    $pJson = json_decode((string)@file_get_contents($postFile), true);
+                    if (is_array($pJson)) {
+                        $postContent = (string)($pJson['content_html'] ?? '');
+                    }
+                }
+                $post = [
+                    'title' => $fallbackPost['title'] ?? $slug,
+                    'seo_title' => $fallbackPost['seo_title'] ?? '',
+                    'seo_desc' => $fallbackPost['seo_desc'] ?? '',
+                    'tldr_summary' => $fallbackPost['tldr_summary'] ?? ($fallbackPost['excerpt'] ?? ''),
+                    'featured_image' => $fallbackPost['featured_image'] ?? '',
+                    'author_name' => $fallbackPost['author_name'] ?? 'Ban Biên Tập VNEconomics',
+                    'published_at' => $fallbackPost['published_at'] ?? '2026-01-01T00:00:00Z',
+                    'updated_at' => $fallbackPost['published_at'] ?? '2026-01-01T00:00:00Z',
+                    'content_html' => $postContent,
+                ];
+            }
+        }
+        if ($post) {
+            $title = $post['seo_title'] ?: ($post['title'] . ' | VNEconomics');
+            $desc = $post['seo_desc'] ?: ($post['tldr_summary'] ?: $desc);
+            if (!empty($post['featured_image'])) {
+                $ogImage = str_starts_with($post['featured_image'], 'http') ? $post['featured_image'] : $baseUrl . $post['featured_image'];
+            }
+            $tldr = !empty($post['tldr_summary'])
+                ? '<section aria-label="Tóm tắt cốt lõi"><h2>Tóm tắt cốt lõi</h2><p>' . htmlspecialchars($post['tldr_summary'], ENT_QUOTES, 'UTF-8') . '</p></section>'
+                : '';
+            $bodyHtml = '<article><h1>' . htmlspecialchars($post['title'], ENT_QUOTES, 'UTF-8') . '</h1>'
+                . $tldr . vneSanitizeHtml((string)$post['content_html']) . '</article>';
+
+            $schemas[] = [
+                '@context'      => 'https://schema.org',
+                '@type'         => 'Article',
+                'headline'      => $post['title'],
+                'description'   => $desc,
+                'datePublished' => $post['published_at'],
+                'dateModified'  => $post['updated_at'],
+                'author'        => ['@type' => 'Person', 'name' => $post['author_name'] ?: 'Ban Biên Tập VNEconomics'],
+                'publisher'     => ['@type' => 'Organization', 'name' => 'VNEconomics'],
+            ];
+
+            if (!empty($post['faq_json'])) {
+                $faqs = json_decode((string)$post['faq_json'], true);
+                if (is_array($faqs) && !empty($faqs)) {
+                    $mainEntity = array_map(static fn($f) => [
+                        '@type'          => 'Question',
+                        'name'           => $f['q'] ?? '',
+                        'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f['a'] ?? ''],
+                    ], $faqs);
+                    $schemas[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $mainEntity];
+                }
+            }
+        } else {
+            // Kiểm tra Hồ sơ công khai cá nhân ở root (/<custom_handle>)
+            $profileRow = null;
+            $cleanHandle = strtolower(preg_replace('/[^a-z0-9_-]/i', '', ltrim($segments[0], '@')));
+            if ($cleanHandle !== '') {
+                try {
+                    $pStmt = $pdo->prepare("SELECT * FROM vne_public_profiles WHERE original_handle = :h1 OR custom_handle = :h2 LIMIT 1");
+                    $pStmt->execute([':h1' => $cleanHandle, ':h2' => $cleanHandle]);
+                    $profileRow = $pStmt->fetch() ?: null;
+                } catch (\Throwable $e) {}
+            }
+
+            $knownRoutes = [
+                'kinh-te-so', 'blockchain-tai-san-so', 'ai-cong-nghe', 'digital-marketing', 'nghien-cuu-khoa-hoc',
+                'thu-vien-sach', 'tu-sach-cong-cong', 'tu-sach-cua-toi', 'hoc-vien', 'tu-dien', 'thi-truong', 'du-bao', 'mo-phong', 'tin-quoc-te',
+                'gia-vang', 'gia-crypto', 'ty-gia-ngoai-te', 'lai-suat-ngan-hang', 'lai-suat-vay-ngan-hang', 'gia-chung-khoan',
+                'learn-and-earn', 'luyen-tap', 'tai-khoan', 'cardano-hub', 'ai-lab', 'ai-skills',
+                've-chung-toi', 'contact', 'hop-tac-dang-bai', 'bao-gia-quang-cao', 'terms-of-use', 'privacy-and-cookie-policy', 'founder',
+            ];
+
+            if ($slug === 'founder') {
+                $title = 'ThS. Trần Thanh Tùng (MBA) — Nhà sáng lập & Quản trị | VNEconomics';
+                $desc = 'Hồ sơ học thuật & chuyên môn của ThS. Trần Thanh Tùng — Phó Trưởng Bộ môn Kinh tế số (ĐH Nguyễn Tất Thành) và Nhà sáng lập nền tảng VNEconomics (ORCID: 0009-0003-9206-916X).';
+                $ogImage = $baseUrl . '/founder-tran-thanh-tung.jpg';
+                $schemas[] = [
+                    '@context'    => 'https://schema.org',
+                    '@type'       => 'Person',
+                    'name'        => 'Tran Thanh Tung',
+                    'alternateName' => 'Trần Thanh Tùng',
+                    'jobTitle'    => 'Deputy Head of Digital Economics Department & Founder of VNEconomics',
+                    'url'         => $baseUrl . '/founder/',
+                    'image'       => $ogImage,
+                    'sameAs'      => [
+                        'https://orcid.org/0009-0003-9206-916X',
+                        'https://scholar.google.com/citations?user=e-69HSYAAAAJ&hl=en',
+                        'https://www.linkedin.com/in/tranthanhtung37/',
+                    ],
+                ];
+            } elseif ($profileRow) {
+                $title = 'Hồ sơ ' . $profileRow['display_name'] . ' (@' . $profileRow['custom_handle'] . ') | VNEconomics';
+                $desc = $profileRow['bio'] ?: $desc;
+                if (!empty($profileRow['avatar_url'])) {
+                    $ogImage = str_starts_with($profileRow['avatar_url'], 'http') ? $profileRow['avatar_url'] : $baseUrl . $profileRow['avatar_url'];
+                }
+                $schemas[] = [
+                    '@context'    => 'https://schema.org',
+                    '@type'       => 'Person',
+                    'name'        => $profileRow['display_name'],
+                    'url'         => $baseUrl . '/' . $profileRow['custom_handle'],
+                    'description' => $desc,
+                ];
+            } elseif (!in_array($slug, $knownRoutes, true)) {
+                try {
+                    $pdo->prepare("INSERT INTO not_found_logs (request_path, user_agent) VALUES (:p, :ua) ON DUPLICATE KEY UPDATE hit_count = hit_count + 1")
+                        ->execute([':p' => $cleanPath, ':ua' => substr((string)($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 250)]);
+                } catch (\Throwable $e) {}
+                http_response_code(404);
+            }
+        }
+    }
+}
+
+$safeTitle = htmlspecialchars($title, ENT_QUOTES, 'UTF-8');
+$safeDesc = htmlspecialchars(mb_substr(strip_tags($desc), 0, 300, 'UTF-8'), ENT_QUOTES, 'UTF-8');
+$safeCanonical = htmlspecialchars($canonical, ENT_QUOTES, 'UTF-8');
+$safeOgImg = htmlspecialchars($ogImage, ENT_QUOTES, 'UTF-8');
+?>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title><?php echo $safeTitle; ?></title>
+  <meta name="description" content="<?php echo $safeDesc; ?>">
+  <link rel="canonical" href="<?php echo $safeCanonical; ?>">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="VNEconomics">
+  <meta property="og:url" content="<?php echo $safeCanonical; ?>">
+  <meta property="og:title" content="<?php echo $safeTitle; ?>">
+  <meta property="og:description" content="<?php echo $safeDesc; ?>">
+  <meta property="og:image" content="<?php echo $safeOgImg; ?>">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <?php foreach ($schemas as $sc): ?>
+  <script type="application/ld+json"><?php echo json_encode($sc, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?></script>
+  <?php endforeach; ?>
+</head>
+<body>
+  <main><?php echo $bodyHtml ?: "<h1>{$safeTitle}</h1><p>{$safeDesc}</p>"; ?></main>
+</body>
+</html>

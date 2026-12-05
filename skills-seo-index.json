@@ -1,0 +1,2167 @@
+{
+  "generated_at": "2026-12-01T05:31:29.927Z",
+  "marketplace_faqs": [
+    {
+      "q": "AI Agent Skill (SKILL.md) là gì và khác gì prompt thông thường?",
+      "a": "AI Agent Skill là gói hướng dẫn chuyên môn có cấu trúc (gồm tệp SKILL.md, tài liệu tham chiếu và script kiểm thử) giúp AI Agent như Claude Code, Antigravity, Cursor hay Gemini CLI nạp đúng quy trình chuẩn mà không làm phình bộ nhớ hội thoại."
+    },
+    {
+      "q": "Mở khóa AI Skills trên VNEconomics có mất tiền thật không?",
+      "a": "Không. Toàn bộ Sàn AI Skills sử dụng 10 VNE Points ($0 tiền thật). Hệ thống cấp sẵn 10 VNE Points mặc định, tự động làm mới tối thiểu 100 VNE Points mỗi ngày và thưởng thêm khi bạn đọc bài hoặc luyện tập."
+    },
+    {
+      "q": "Các bộ Skills quốc tế trên sàn có đảm bảo nguồn gốc uy tín không?",
+      "a": "Có. Tất cả 18 bộ Skills quốc tế đều được tuyển chọn từ các hãng công nghệ chính chủ (Anthropic, Vercel, Google Gemini, Cloudflare, Cardano Foundation, OpenZeppelin, Trail of Bits) hoặc các kho mã nguồn mở đạt hàng chục nghìn đến hơn 329.000 sao trên GitHub, kèm link truy cập trực tiếp kho gốc."
+    }
+  ],
+  "skills": [
+    {
+      "slug": "nhan-xet-khoa-luan-ung-dung",
+      "title": "Nhận xét Khóa luận Ứng dụng (Gemini Skill)",
+      "categoryName": "Khóa luận & Giảng dạy ĐH",
+      "shortDesc": "Bộ quy tắc & prompt chấm nhận xét khóa luận hướng ứng dụng tại doanh nghiệp (Cơ sở lý luận – Thực trạng – Giải pháp).",
+      "tldrAnswer": "Skill Nhận xét Khóa luận Ứng dụng do VNEconomics phát triển giúp giảng viên và sinh viên kiểm tra tính gắn kết giữa Thực trạng doanh nghiệp và Giải pháp đề xuất theo chuẩn đại học Việt Nam, phân loại lỗi Nghiêm trọng – Trung bình – Nhỏ và xuất bảng góp ý chi tiết chỉ trong vài phút.",
+      "summary": "Gói AI Skill đóng gói chuẩn giảng viên hướng dẫn và hội đồng chấm khóa luận đại học theo hướng ứng dụng thực tiễn tại doanh nghiệp.",
+      "authorOrg": "VNEconomics Research Lab",
+      "sourceRepo": null,
+      "sourceUrl": null,
+      "githubStars": null,
+      "license": "VNEconomics Academic",
+      "compatibleAgents": [
+        "Gemini Gem",
+        "Claude",
+        "Antigravity",
+        "ChatGPT"
+      ],
+      "useCases": [
+        "Rà soát tính logic giữa phần Thực trạng tại Công ty X và Giải pháp đề xuất.",
+        "Chấm mức độ nghiêm trọng từng lỗi trình bày, số liệu và trích dẫn.",
+        "Sinh bảng góp ý chi tiết để giảng viên hoặc sinh viên sửa ngay."
+      ],
+      "steps": [
+        "Mở khóa gói Skill bằng 10 VNE Points và tải file .zip về máy.",
+        "Giải nén lấy file SKILL.md hoặc hướng dẫn cấu hình Gemini Gem.",
+        "Đính kèm file Word/PDF khóa luận của sinh viên vào phiên chat Agent.",
+        "Chạy lệnh nhận xét và nhận bảng lỗi phân theo mức độ ưu tiên."
+      ],
+      "faqs": [
+        {
+          "q": "Skill Nhận xét Khóa luận Ứng dụng phù hợp với ngành nào?",
+          "a": "Skill được tối ưu cho các ngành Kinh tế, Quản trị kinh doanh, Marketing, Tài chính – Ngân hàng, Kế toán và Thương mại điện tử làm khóa luận theo cấu trúc Lý luận – Thực trạng – Giải pháp."
+        },
+        {
+          "q": "Tôi có thể dùng gói này trên Gemini hoặc ChatGPT không?",
+          "a": "Có. File giải nén chứa hướng dẫn cấu hình sẵn cho Gemini Gem, Claude Project, Antigravity và Custom GPT."
+        },
+        {
+          "q": "Làm sao để có 10 VNE Points mở khóa?",
+          "a": "Hệ thống tặng mặc định 10 VNE Points khi truy cập và tự động làm mới tối thiểu 100 VNE Points mỗi ngày, hoàn toàn không tốn tiền thật."
+        }
+      ],
+      "isMakeInVNE": true,
+      "isAcademicEEAT": true
+    },
+    {
+      "slug": "nhan-xet-khoa-luan-nghien-cuu",
+      "title": "Nhận xét Khóa luận Nghiên cứu Định lượng",
+      "categoryName": "Khóa luận & Giảng dạy ĐH",
+      "shortDesc": "Đánh giá mô hình nghiên cứu, giả thuyết, thang đo, Cronbach Alpha, EFA, hồi quy & SEM cho khóa luận đại học.",
+      "tldrAnswer": "Skill Nhận xét Khóa luận Nghiên cứu Định lượng kiểm tra độ khớp từ mục tiêu, giả thuyết đến mô hình và bảng kết quả SPSS/SmartPLS (Cronbach Alpha, EFA, VIF, hồi quy, SEM), giúp sinh viên phát hiện lỗi diễn giải số liệu trước khi bảo vệ hội đồng.",
+      "summary": "Skill chuyên biệt cho khóa luận tốt nghiệp theo hướng nghiên cứu khoa học định lượng trong Kinh tế, Quản trị & Marketing.",
+      "authorOrg": "VNEconomics Research Lab",
+      "sourceRepo": null,
+      "sourceUrl": null,
+      "githubStars": null,
+      "license": "VNEconomics Academic",
+      "compatibleAgents": [
+        "Claude",
+        "Antigravity",
+        "Gemini",
+        "ChatGPT"
+      ],
+      "useCases": [
+        "Kiểm tra sự nhất quán giữa Mục tiêu, Câu hỏi nghiên cứu, Giả thuyết và Mô hình.",
+        "Soi lỗi diễn giải Cronbach’s Alpha, EFA, VIF và mức ý nghĩa thống kê.",
+        "Gợi ý câu hỏi phản biện hội đồng bảo vệ khóa luận."
+      ],
+      "steps": [
+        "Mở khóa Skill bằng 10 VNE Points và tải gói tài nguyên .zip.",
+        "Nạp nội dung SKILL.md vào Agent hoặc System Prompt.",
+        "Dán chương 1–4 hoặc tải file PDF khóa luận định lượng.",
+        "Yêu cầu rà soát mô hình, giả thuyết và bảng kết quả kiểm định."
+      ],
+      "faqs": [
+        {
+          "q": "Skill này hỗ trợ SPSS hay SmartPLS?",
+          "a": "Hỗ trợ cả hai: kiểm tra các chỉ số độ tin cậy Cronbach Alpha, KMO/Bartlett, EFA, hồi quy đa biến (SPSS) cũng như Outer Loadings, AVE, HTMT và Bootstrapping (PLS-SEM)."
+        },
+        {
+          "q": "Khác gì so với Skill Khóa luận Ứng dụng?",
+          "a": "Skill Ứng dụng tập trung vào phân tích doanh nghiệp và giải pháp quản trị, còn Skill Nghiên cứu Định lượng kiểm tra giả thuyết khoa học, thang đo kế thừa và suy diễn thống kê."
+        }
+      ],
+      "isMakeInVNE": true,
+      "isAcademicEEAT": true
+    },
+    {
+      "slug": "q1-doctoral-dissertation",
+      "title": "Q1 Doctoral Dissertation & Reviewer Critique",
+      "categoryName": "NCKH & Luận án Tiến sĩ (Q1)",
+      "shortDesc": "Phát triển, phản biện và nâng cấp đề cương/luận án tiến sĩ theo chuẩn tạp chí quốc tế Scopus Q1 trong Kinh tế & Quản trị.",
+      "tldrAnswer": "Q1 Doctoral Dissertation & Reviewer Critique là gói SKILL.md chuẩn quốc tế giúp nghiên cứu sinh và giảng viên thẩm định đề cương tiến sĩ, kiểm soát nội sinh (Endogeneity), Robustness Check và soạn thư phản hồi Reviewer theo tiêu chuẩn tạp chí Scopus Q1.",
+      "summary": "Gói SKILL.md đóng vai Giáo sư phản biện quốc tế (Reviewer #2) giúp stress-test đóng góp lý thuyết, thiết kế nghiên cứu và cấu trúc bài báo Q1.",
+      "authorOrg": "VNEconomics Research Lab",
+      "sourceRepo": null,
+      "sourceUrl": null,
+      "githubStars": null,
+      "license": "VNEconomics Academic",
+      "compatibleAgents": [
+        "Antigravity",
+        "Claude Code",
+        "Cursor",
+        "ChatGPT"
+      ],
+      "useCases": [
+        "Thẩm định đóng góp lý thuyết (Theoretical Contribution) và khoảng trống tri thức.",
+        "Kiểm tra tính chặt chẽ của Endogeneity, Robustness Check và cơ chế trung gian/điều tiết.",
+        "Viết thư phản hồi Reviewer (Response to Reviewers) lịch sự và thuyết phục."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points và tải gói q1-doctoral-dissertation.zip.",
+        "Giải nén lấy file SKILL.md đặt vào thư mục skills của Claude Code / Antigravity.",
+        "Cung cấp đề cương hoặc bản thảo chương luận án.",
+        "Nhận báo cáo phản biện theo từng tiêu chí Q1."
+      ],
+      "faqs": [
+        {
+          "q": "Gói này có dùng được cho bài báo gửi tạp chí quốc tế không?",
+          "a": "Có. Quy chuẩn đánh giá trong SKILL.md được thiết kế đồng bộ theo cả chuẩn đề cương luận án tiến sĩ và tiêu chí bình duyệt (peer-review) của tạp chí Scopus Q1."
+        },
+        {
+          "q": "Skill có tự bịa tài liệu tham khảo không?",
+          "a": "Không. Skill ép buộc quy tắc chỉ đánh giá trên dữ liệu và trích dẫn được cung cấp, đồng thời cảnh báo những khẳng định thiếu căn cứ lý thuyết."
+        }
+      ],
+      "isMakeInVNE": true,
+      "isAcademicEEAT": true
+    },
+    {
+      "slug": "research-gap-finder",
+      "title": "Research Gap Finder & Stress-Test Q1",
+      "categoryName": "NCKH & Luận án Tiến sĩ (Q1)",
+      "shortDesc": "Phát hiện, phân loại và tự động kiểm định khoảng trống nghiên cứu qua 3 bài test (So What, Jargon Overlap, Feasibility).",
+      "tldrAnswer": "Research Gap Finder tự động tìm và sàng lọc khoảng trống nghiên cứu (Research Gap) qua 3 bài kiểm định khắt khe: So What? (ý nghĩa lý thuyết), Jargon Overlap (trùng lặp khái niệm) và Feasibility (tính khả thi dữ liệu), kèm gợi ý thang đo và đoạn văn tiếng Anh học thuật.",
+      "summary": "Gói SKILL.md giúp nhà nghiên cứu tránh bẫy “chưa ai làm ở Việt Nam” để xây dựng khoảng trống lý thuyết thuyết phục và đề xuất mô hình khái niệm.",
+      "authorOrg": "VNEconomics Research Lab",
+      "sourceRepo": null,
+      "sourceUrl": null,
+      "githubStars": null,
+      "license": "VNEconomics Academic",
+      "compatibleAgents": [
+        "Antigravity",
+        "Claude Code",
+        "Gemini",
+        "Perplexity"
+      ],
+      "useCases": [
+        "Tìm 3–5 hướng khoảng trống nghiên cứu có cơ sở từ tổng quan tài liệu.",
+        "Loại bỏ các gap trùng lặp khái niệm (Jargon Overlap).",
+        "Gợi ý thang đo chuẩn quốc tế và đoạn văn đặt vấn đề bằng tiếng Anh học thuật."
+      ],
+      "steps": [
+        "Mở khóa và tải research-gap-finder.zip.",
+        "Nạp SKILL.md vào Agent có kết nối tìm kiếm web.",
+        "Nhập chủ đề nghiên cứu và từ khóa chính (ví dụ: AI Trust in FinTech).",
+        "Chọn 1 mô hình khái niệm vượt qua cả 3 bài test để phát triển đề cương."
+      ],
+      "faqs": [
+        {
+          "q": "Tại sao không nên lấy lý do \"chưa có nghiên cứu tại Việt Nam\" làm Research Gap?",
+          "a": "Các tạp chí Q1 và hội đồng tiến sĩ thường bác bỏ \"context-only gap\". Skill này hướng dẫn bạn chuyển hóa bối cảnh Việt Nam thành cơ chế điều tiết hoặc mâu thuẫn lý thuyết có giá trị phổ quát."
+        },
+        {
+          "q": "Bài test Jargon Overlap kiểm tra điều gì?",
+          "a": "Kiểm tra xem biến mới bạn đề xuất có thực chất trùng nghĩa với một khái niệm đã có thang đo chuẩn từ lâu hay không (ví dụ: Digital Trust vs Perceived Security)."
+        }
+      ],
+      "isMakeInVNE": true,
+      "isAcademicEEAT": true
+    },
+    {
+      "slug": "citation-integrity-check",
+      "title": "Citation Integrity & Anti-Hallucination Audit",
+      "categoryName": "NCKH & Luận án Tiến sĩ (Q1)",
+      "shortDesc": "Kiểm tra từng trích dẫn trong bản thảo có thật không, đúng tác giả/năm không và có thực sự chứng minh cho nhận định đi kèm không.",
+      "tldrAnswer": "Citation Integrity Audit là quy trình kiểm chứng 2 lớp: xác minh bài báo/DOI có tồn tại thật qua Crossref/Semantic Scholar và đối chiếu xem tác giả gốc có thực sự phát biểu luận điểm đang được gán trong bản thảo hay không.",
+      "summary": "Công cụ thiết yếu để phát hiện tài liệu tham khảo bị AI “bịa” (hallucination) hoặc trích dẫn sai ngữ cảnh trước khi nộp hội đồng.",
+      "authorOrg": "VNEconomics Research Lab",
+      "sourceRepo": null,
+      "sourceUrl": null,
+      "githubStars": null,
+      "license": "VNEconomics Academic",
+      "compatibleAgents": [
+        "Antigravity",
+        "Claude Code",
+        "Gemini + Search"
+      ],
+      "useCases": [
+        "Đối chiếu tên bài báo, tác giả, năm, tạp chí với Crossref/DOI.",
+        "Kiểm tra lỗi gán nhầm luận điểm cho một tác giả khác.",
+        "Phát hiện trích dẫn thứ cấp chưa đọc tài liệu gốc."
+      ],
+      "steps": [
+        "Mở khóa và tải citation-integrity-check.zip.",
+        "Nạp SKILL.md vào Agent có kết nối tìm kiếm.",
+        "Trích danh sách câu có trích dẫn và mục Tài liệu tham khảo.",
+        "Rà lại các mục bị gắn cờ Nghi vấn hoặc Sai lệch và thay bằng nguồn đã xác minh DOI."
+      ],
+      "faqs": [
+        {
+          "q": "Tại sao bài viết dùng AI thường bị lỗi \"trích dẫn có thật nhưng sai nội dung\"?",
+          "a": "Nhiều mô hình ngôn ngữ nhớ đúng tên tác giả nổi tiếng nhưng gán nhầm kết quả của nghiên cứu khác cho họ. Skill này đối chiếu trực tiếp abstract và kết luận gốc để bắt lỗi đó."
+        },
+        {
+          "q": "Có kiểm tra được tài liệu tiếng Việt không?",
+          "a": "Có. Với các tạp chí Việt Nam có DOI/ISSN hoặc văn bản pháp quy, Skill sẽ kiểm tra tên cơ quan ban hành, số hiệu và năm công bố."
+        }
+      ],
+      "isMakeInVNE": true,
+      "isAcademicEEAT": true
+    },
+    {
+      "slug": "ra-soat-trich-dan-apa",
+      "title": "Rà soát Trích dẫn Chuẩn APA 7 (Việt & Anh)",
+      "categoryName": "Khóa luận & Giảng dạy ĐH",
+      "shortDesc": "Chuẩn hóa hình thức APA 7th cho cả nguồn tiếng Việt & tiếng Anh, đối chiếu khớp 100% giữa trích dẫn trong bài và danh mục cuối bài.",
+      "tldrAnswer": "Rà soát Trích dẫn Chuẩn APA 7 là bộ quy tắc toàn diện xử lý song song tài liệu quốc tế và tài liệu tiếng Việt (báo cáo Bộ ngành, Luật/Nghị định, tên tác giả Việt), đảm bảo khớp 1-1 giữa trích dẫn trong bài và danh mục cuối bài.",
+      "summary": "Gói SKILL.md chuyên sâu 30KB tự động bắt lỗi dấu phẩy, & vs và, et al., in nghiêng tên tạp chí, thiếu năm xuất bản và lệch danh mục tham khảo.",
+      "authorOrg": "VNEconomics Research Lab",
+      "sourceRepo": null,
+      "sourceUrl": null,
+      "githubStars": null,
+      "license": "VNEconomics Academic",
+      "compatibleAgents": [
+        "Claude",
+        "Gemini",
+        "ChatGPT",
+        "Antigravity"
+      ],
+      "useCases": [
+        "Kiểm tra độ khớp 1-1 giữa in-text citation và Reference list.",
+        "Chuẩn hóa cách viết tên tác giả Việt Nam và nguồn cơ quan nhà nước theo APA 7.",
+        "Sắp xếp lại danh mục theo thứ tự bảng chữ cái và gợi ý hanging indent."
+      ],
+      "steps": [
+        "Mở khóa và tải ra-soat-trich-dan-apa.zip.",
+        "Nạp SKILL.md vào Agent hoặc dán danh mục tài liệu tham khảo.",
+        "Nhận bảng sửa chi tiết từng dòng bị sai định dạng và thiếu khớp.",
+        "Áp dụng bản danh mục đã chuẩn hóa vào Word."
+      ],
+      "faqs": [
+        {
+          "q": "Tên tác giả tiếng Việt trong APA 7 viết nguyên họ tên hay đảo họ?",
+          "a": "Skill áp dụng linh hoạt theo quy định trường ĐH Việt Nam: giữ nguyên trật tự họ tên đầy đủ khi trích nguồn tiếng Việt hoặc chuẩn hóa thống nhất 100% toàn bài nếu viết tiếng Anh."
+        },
+        {
+          "q": "Skill có phát hiện được trích dẫn \"mồ côi\" (có trong bài nhưng thiếu ở danh mục) không?",
+          "a": "Có. Bước đối chiếu chéo 2 chiều sẽ liệt kê riêng 2 danh sách: thiếu ở cuối bài và thừa ở cuối bài."
+        }
+      ],
+      "isMakeInVNE": true,
+      "isAcademicEEAT": true
+    },
+    {
+      "slug": "academic-english-check",
+      "title": "Academic English Register & Tone Polisher",
+      "categoryName": "NCKH & Luận án Tiến sĩ (Q1)",
+      "shortDesc": "Kiểm tra văn phong học thuật tiếng Anh cho bài báo khoa học & luận án, khử giọng văn nói hoặc văn phong “sặc mùi AI”.",
+      "tldrAnswer": "Academic English Register Polisher rà soát bản thảo tiếng Anh (đề cương, luận án, bài báo Q1) để loại bỏ văn nói và cụm từ sáo rỗng đặc trưng của AI, hiệu chỉnh mức độ khẳng định (hedging) và đề xuất 2 phương án viết lại sắc nét.",
+      "summary": "Nâng cấp câu văn tiếng Anh lên đúng chuẩn học thuật tự nhiên, tránh từ sáo rỗng (delve, tapestry, landscape) và giữ nguyên ý nghĩa khoa học.",
+      "authorOrg": "VNEconomics Research Lab",
+      "sourceRepo": null,
+      "sourceUrl": null,
+      "githubStars": null,
+      "license": "VNEconomics Academic",
+      "compatibleAgents": [
+        "Claude",
+        "Gemini",
+        "ChatGPT",
+        "Antigravity"
+      ],
+      "useCases": [
+        "Biên tập lại Abstract, Introduction và Discussion trước khi nộp tạp chí.",
+        "Thay thế các cụm văn nói (a lot of, very big) bằng cấu trúc học thuật.",
+        "Kiểm soát mức độ khẳng định (hedging: suggests, indicates thay vì proves)."
+      ],
+      "steps": [
+        "Mở khóa và tải academic-english-check.zip.",
+        "Dán từng mục (Abstract / Intro / Results) bằng tiếng Anh.",
+        "Chạy Skill kiểm tra Academic Register và chọn câu sát ý nhất."
+      ],
+      "faqs": [
+        {
+          "q": "Skill có làm thay đổi kết quả hoặc số liệu khoa học khi viết lại không?",
+          "a": "Không. Quy tắc bắt buộc của Skill là bảo toàn tuyệt đối biến số, hệ số thống kê và nghĩa gốc, chỉ tinh chỉnh cấu trúc ngữ pháp và từ vựng học thuật."
+        }
+      ],
+      "isMakeInVNE": true,
+      "isAcademicEEAT": true
+    },
+    {
+      "slug": "phan-bien-de-tai-nckh",
+      "title": "Phản biện Đề tài NCKH Cấp Cơ sở (5 Chương)",
+      "categoryName": "Khóa luận & Giảng dạy ĐH",
+      "shortDesc": "Xuất bảng sửa lỗi theo từng trang (vị trí, lỗi, nguyên nhân, cách sửa) kèm script quét cấu trúc Python & ngân hàng đoạn văn mẫu.",
+      "tldrAnswer": "Phản biện Đề tài NCKH Cấp Cơ sở (kèm script Python quet_cau_truc.py) rà soát báo cáo 5 chương, xuất bảng sửa lỗi chi tiết theo từng trang (Vị trí | Lỗi | Nguyên nhân | Cách sửa) và dự đoán câu hỏi hội đồng nghiệm thu.",
+      "summary": "Gói SKILL.md kèm script Python quét cấu trúc, thiết kế riêng cho giảng viên và nhóm nghiên cứu làm đề tài NCKH cấp trường/khoa.",
+      "authorOrg": "VNEconomics Research Lab",
+      "sourceRepo": null,
+      "sourceUrl": null,
+      "githubStars": null,
+      "license": "VNEconomics Academic",
+      "compatibleAgents": [
+        "Antigravity",
+        "Claude Code",
+        "Gemini"
+      ],
+      "useCases": [
+        "Tạo bảng tổng hợp lỗi theo số trang để nhóm nghiên cứu phân công sửa.",
+        "Chạy script Python tự động kiểm tra cấu trúc mục lục và trích dẫn.",
+        "Dự đoán 5–7 câu hỏi phản biện của hội đồng nghiệm thu."
+      ],
+      "steps": [
+        "Mở khóa và tải phan-bien-de-tai-nckh.zip.",
+        "Tải lên file báo cáo đề tài NCKH (.docx hoặc .pdf).",
+        "Kích hoạt Skill phản biện để xuất bảng lỗi theo trang và sửa lần lượt."
+      ],
+      "faqs": [
+        {
+          "q": "Script quet_cau_truc.py trong gói dùng để làm gì?",
+          "a": "Script hỗ trợ quét nhanh cây đề mục, phát hiện lỗi đánh số chương mục bị nhảy cóc và đếm mật độ trích dẫn trong file bản thảo trước khi AI phản biện sâu."
+        }
+      ],
+      "isMakeInVNE": true,
+      "isAcademicEEAT": true
+    },
+    {
+      "slug": "doi-chieu-tai-lieu-paper",
+      "title": "Đối chiếu Bài báo Khoa học với Đề cương",
+      "categoryName": "NCKH & Luận án Tiến sĩ (Q1)",
+      "shortDesc": "Đọc nhanh bài báo PDF, tóm tắt cốt lõi và đối chiếu xem kế thừa được biến số, thang đo hay phát hiện mâu thuẫn nào với đề cương.",
+      "tldrAnswer": "Skill Đối chiếu Bài báo Khoa học đọc file PDF paper và so sánh trực tiếp với đề cương nghiên cứu của bạn để chỉ rõ 3 phần: Kế thừa được gì (biến, thang đo, lập luận), Không kế thừa được gì và Có mâu thuẫn giả thuyết nào không.",
+      "summary": "Rút ngắn 70% thời gian sàng lọc tài liệu khi làm Literature Review bằng bảng đối chiếu trực tiếp với đề tài của bạn.",
+      "authorOrg": "VNEconomics Research Lab",
+      "sourceRepo": null,
+      "sourceUrl": null,
+      "githubStars": null,
+      "license": "VNEconomics Academic",
+      "compatibleAgents": [
+        "NotebookLM",
+        "Claude",
+        "Gemini",
+        "Antigravity"
+      ],
+      "useCases": [
+        "Tóm tắt mục tiêu, mẫu dữ liệu, phương pháp và kết quả chính của paper.",
+        "Xác định rõ: Kế thừa được gì (biến, thang đo, lập luận) và Không kế thừa được gì.",
+        "Phát hiện mâu thuẫn giả thuyết để làm điểm nhấn cho phần bàn luận."
+      ],
+      "steps": [
+        "Mở khóa và tải doi-chieu-tai-lieu-paper.zip.",
+        "Dán tóm tắt đề cương của bạn kèm PDF hoặc toàn văn bài báo.",
+        "Chạy lệnh đối chiếu và lưu kết quả vào ma trận tổng quan."
+      ],
+      "faqs": [
+        {
+          "q": "Nên dùng Skill này ở giai đoạn nào của luận văn/luận án?",
+          "a": "Phù hợp nhất ở giai đoạn lập Ma trận Tổng quan Tài liệu (Literature Matrix) và chọn thang đo kế thừa cho Chương 2 & Chương 3."
+        }
+      ],
+      "isMakeInVNE": true,
+      "isAcademicEEAT": true
+    },
+    {
+      "slug": "find-citation-support",
+      "title": "Tìm Nguồn Học thuật Chống lưng Luận điểm",
+      "categoryName": "NCKH & Luận án Tiến sĩ (Q1)",
+      "shortDesc": "Tìm bài báo Q1, tổng quan hệ thống hoặc báo cáo tổ chức quốc tế (WB, IMF, OECD) làm cơ sở khoa học cho khẳng định trong bài.",
+      "tldrAnswer": "Find Citation Support giúp tìm kiếm các bài báo tạp chí Q1, tổng quan hệ thống (Systematic Review) hoặc báo cáo World Bank/IMF/OECD có thật để củng cố lập luận khoa học cho từng câu khẳng định trong đề cương và bài báo.",
+      "summary": "Biến các câu viết mang tính cảm tính chủ quan thành lập luận có dẫn chứng học thuật vững chắc.",
+      "authorOrg": "VNEconomics Research Lab",
+      "sourceRepo": null,
+      "sourceUrl": null,
+      "githubStars": null,
+      "license": "VNEconomics Academic",
+      "compatibleAgents": [
+        "Perplexity",
+        "Gemini + Search",
+        "Antigravity"
+      ],
+      "useCases": [
+        "Tìm nguồn số liệu vĩ mô từ World Bank, IMF, UNCTAD, Tổng cục Thống kê.",
+        "Tìm bài báo nền tảng chứng minh mối quan hệ giữa hai biến số kinh tế."
+      ],
+      "steps": [
+        "Mở khóa và tải find-citation-support.zip.",
+        "Đánh dấu các câu khẳng định chưa có nguồn trong bản thảo.",
+        "Gửi câu văn cho Agent cùng yêu cầu tìm nguồn uy tín và kiểm tra DOI gốc."
+      ],
+      "faqs": [
+        {
+          "q": "Skill này khác gì với Citation Integrity Check?",
+          "a": "Find Citation Support tìm nguồn mới cho câu chưa có trích dẫn, còn Citation Integrity Check kiểm chứng các trích dẫn đã có sẵn trong bản thảo xem có bị bịa hay sai lệch không."
+        }
+      ],
+      "isMakeInVNE": true,
+      "isAcademicEEAT": true
+    },
+    {
+      "slug": "create-word-academic-doc",
+      "title": "Xuất Tài liệu Word (.docx) Chuẩn Học thuật",
+      "categoryName": "Khóa luận & Giảng dạy ĐH",
+      "shortDesc": "Tạo và định dạng file Microsoft Word (.docx) có trang bìa, bảng chuẩn APA (chỉ kẻ ngang), callout box và danh mục hanging indent.",
+      "tldrAnswer": "Gói Xuất Tài liệu Word (.docx) Chuẩn Học thuật (kèm script Python build_docx.py và hướng dẫn định dạng APA) tự động dựng file Word hoàn chỉnh với trang bìa, phân cấp Heading, bảng số liệu chuẩn APA và tài liệu tham khảo thụt lề hanging indent.",
+      "summary": "Gói SKILL.md kèm script Python build_docx.py giúp chuyển trực tiếp đề cương, luận văn hoặc báo cáo sang file Word chuyên nghiệp.",
+      "authorOrg": "VNEconomics Research Lab",
+      "sourceRepo": null,
+      "sourceUrl": null,
+      "githubStars": null,
+      "license": "VNEconomics Academic",
+      "compatibleAgents": [
+        "Antigravity",
+        "Claude Code",
+        "Python Agent"
+      ],
+      "useCases": [
+        "Xuất đề cương luận văn/luận án ra file .docx hoàn chỉnh.",
+        "Định dạng báo cáo quản trị có mục lục và bảng số liệu sạch đẹp."
+      ],
+      "steps": [
+        "Mở khóa và tải create-word-academic-doc.zip.",
+        "Chuẩn bị nội dung báo cáo dưới dạng văn bản hoặc Markdown.",
+        "Kích hoạt Skill để AI gọi `build_docx.py` xuất file .docx hoàn chỉnh."
+      ],
+      "faqs": [
+        {
+          "q": "File .docx xuất ra có đúng chuẩn bảng APA 7 không kẻ đường dọc không?",
+          "a": "Có. Script `build_docx.py` mặc định thiết lập bảng chuẩn APA (chỉ giữ đường kẻ ngang trên/dưới tiêu đề và đáy bảng, căn phải cột số liệu)."
+        }
+      ],
+      "isMakeInVNE": true,
+      "isAcademicEEAT": true
+    },
+    {
+      "slug": "k-dense-scientific-agent-skills",
+      "title": "Scientific Agent Skills (177+ Research Skills)",
+      "categoryName": "NCKH & Luận án Tiến sĩ (Q1)",
+      "shortDesc": "Thư viện Agent Skills khoa học #1 GitHub (~58.9K Stars) với 177+ kỹ năng nghiên cứu, tổng quan tài liệu, thống kê và viết bài báo chuẩn mực.",
+      "tldrAnswer": "Scientific Agent Skills (K-Dense-AI/scientific-agent-skills) là kho kỹ năng nghiên cứu khoa học mã nguồn mở hàng đầu trên GitHub với ~58.900+ sao (giấy phép MIT), cung cấp 177+ SKILL.md chuyên sâu về tổng quan tài liệu, phân tích định lượng và viết bản thảo khoa học.",
+      "summary": "Bộ sưu tập mã nguồn mở nổi tiếng của K-Dense AI, biến Claude Code, Cursor, Codex và Antigravity thành trợ lý nghiên cứu khoa học toàn diện.",
+      "authorOrg": "K-Dense AI",
+      "sourceRepo": "K-Dense-AI/scientific-agent-skills",
+      "sourceUrl": "https://github.com/K-Dense-AI/scientific-agent-skills",
+      "githubStars": "58,900+",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Cursor",
+        "Antigravity",
+        "Codex",
+        "Gemini CLI"
+      ],
+      "useCases": [
+        "Tổng hợp tài liệu đa nguồn và lập ma trận tổng quan nghiên cứu.",
+        "Hỗ trợ kiểm định thống kê, trực quan hóa dữ liệu khoa học bằng Python/R.",
+        "Chuẩn hóa quy trình viết và rà soát bản thảo bài báo quốc tế."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức và lệnh cài.",
+        "Chạy lệnh `npx skills add K-Dense-AI/scientific-agent-skills` hoặc clone repo.",
+        "Chọn các thư mục skill phù hợp đưa vào `.claude/skills/` hoặc `.gemini/skills/`.",
+        "Kích hoạt trực tiếp khi phân tích dữ liệu hoặc viết bản thảo."
+      ],
+      "faqs": [
+        {
+          "q": "K-Dense Scientific Agent Skills có miễn phí và hợp pháp để dùng cho nghiên cứu không?",
+          "a": "Có. Dự án phát hành công khai trên GitHub theo giấy phép mã nguồn mở MIT, cho phép sử dụng tự do trong nghiên cứu học thuật và thương mại."
+        },
+        {
+          "q": "Skill này hỗ trợ những AI Agent nào?",
+          "a": "Tương thích chuẩn Agent Skills mở cho Claude Code, Cursor, Antigravity, OpenAI Codex và Gemini CLI."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": true
+    },
+    {
+      "slug": "orchestra-ai-research-skills",
+      "title": "AI Research Skills (Orchestra Research)",
+      "categoryName": "NCKH & Luận án Tiến sĩ (Q1)",
+      "shortDesc": "Kho kỹ năng nghiên cứu & kỹ thuật AI mã nguồn mở (~14.9K Stars, MIT) giúp Agent thực hiện quy trình nghiên cứu học thuật có hệ thống.",
+      "tldrAnswer": "AI Research Skills của Orchestra Research (~14.900+ GitHub Stars, giấy phép MIT) là bộ khung chuẩn mực cho nhà nghiên cứu AI và khoa học dữ liệu, hỗ trợ từ thiết kế thực nghiệm, đánh giá mô hình đến viết tài liệu nghiên cứu trên Claude Code, Codex và Gemini.",
+      "summary": "Được duy trì bởi Orchestra Research, cung cấp bộ quy trình chuẩn cho Agent khi đọc hiểu mô hình, chạy thực nghiệm và viết báo cáo khoa học.",
+      "authorOrg": "Orchestra Research",
+      "sourceRepo": "Orchestra-Research/AI-Research-SKILLs",
+      "sourceUrl": "https://github.com/Orchestra-Research/AI-Research-SKILLs",
+      "githubStars": "14,900+",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Codex",
+        "Gemini CLI",
+        "Antigravity"
+      ],
+      "useCases": [
+        "Thiết kế thực nghiệm so sánh các mô hình dự báo kinh tế – tài chính.",
+        "Chuẩn hóa pipeline huấn luyện, đánh giá và ghi chép kết quả khoa học."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để lấy link nguồn gốc GitHub.",
+        "Cài đặt qua CLI hoặc copy thư mục SKILL.md cần dùng.",
+        "Gọi skill khi thiết kế pipeline thực nghiệm hoặc viết phần Methodology."
+      ],
+      "faqs": [
+        {
+          "q": "Orchestra AI Research Skills phù hợp cho đối tượng nào?",
+          "a": "Phù hợp cho nghiên cứu sinh, giảng viên và kỹ sư dữ liệu làm đề tài liên quan đến AI, Machine Learning, NLP hoặc Tài chính định lượng."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": true
+    },
+    {
+      "slug": "research-paper-writing-skills",
+      "title": "Research Paper Writing Skills (Prof. Peng Sida)",
+      "categoryName": "NCKH & Luận án Tiến sĩ (Q1)",
+      "shortDesc": "Bộ Skill viết bài báo khoa học (~8.6K Stars) chắt lọc từ ghi chú giảng dạy của GS. Peng Sida, tối ưu cho Claude Code, Codex & Gemini.",
+      "tldrAnswer": "Research Paper Writing Skills (Master-cai/Research-Paper-Writing-Skills, ~8.600+ Stars) chuyển hóa phương pháp viết bài báo khoa học chuẩn mực của GS. Peng Sida thành các SKILL.md thực chiến cho Claude Code, Codex và Gemini.",
+      "summary": "Hướng dẫn Agent viết từng cấu phần bài báo chuẩn hội nghị/tạp chí hàng đầu: đặt vấn đề, dẫn chứng logic, trình bày kết quả và trả lời phản biện.",
+      "authorOrg": "Master-cai / Prof. Peng Sida Notes",
+      "sourceRepo": "Master-cai/Research-Paper-Writing-Skills",
+      "sourceUrl": "https://github.com/Master-cai/Research-Paper-Writing-Skills",
+      "githubStars": "8,600+",
+      "license": "Open Source",
+      "compatibleAgents": [
+        "Claude Code",
+        "Codex",
+        "Gemini CLI",
+        "Antigravity"
+      ],
+      "useCases": [
+        "Xây dựng dàn ý Abstract và Introduction thuyết phục ngay từ đoạn đầu.",
+        "Chuẩn hóa cách trình bày bảng thực nghiệm và thảo luận kết quả."
+      ],
+      "steps": [
+        "Mở khóa để xem link GitHub và tải bộ SKILL.md.",
+        "Nạp quy tắc viết bài vào Agent.",
+        "Cung cấp ý tưởng cốt lõi và bảng kết quả để dựng khung bản thảo."
+      ],
+      "faqs": [
+        {
+          "q": "Bộ Skill này giải quyết vấn đề gì lớn nhất khi viết bài báo quốc tế?",
+          "a": "Giải quyết lỗi viết lan man, thiếu điểm nhấn đóng góp ở phần Introduction và lỗi trình bày kết quả chỉ liệt kê số mà không giải thích ý nghĩa."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": true
+    },
+    {
+      "slug": "economics-research-claude-skills",
+      "title": "Economics & Finance Research Skills (GS. Adrien Matray)",
+      "categoryName": "NCKH & Luận án Tiến sĩ (Q1)",
+      "shortDesc": "Bộ Skill hiếm hoi thiết kế riêng cho Kinh tế học thực nghiệm: kiểm toán Stata (/audit-code), mô phỏng phản biện (/simulate-referee), giải mô hình.",
+      "tldrAnswer": "Economics Research Skills (amatray/claude-skills-public) do GS. Adrien Matray phát triển cung cấp các lệnh chuyên biệt cho nghiên cứu Kinh tế học và Tài chính: kiểm toán file Stata .do, mô phỏng hội đồng phản biện tạp chí kinh tế, kiểm tra trích dẫn LaTeX và đồng bộ Overleaf.",
+      "summary": "Phát triển bởi nhà kinh tế học Adrien Matray cho quy trình nghiên cứu kinh tế – tài chính thực nghiệm trên LaTeX, Overleaf và Stata.",
+      "authorOrg": "Adrien Matray (Academic Economist)",
+      "sourceRepo": "amatray/claude-skills-public",
+      "sourceUrl": "https://github.com/amatray/claude-skills-public",
+      "githubStars": "Verified Academic",
+      "license": "Open Source",
+      "compatibleAgents": [
+        "Claude Code",
+        "Antigravity",
+        "Cursor"
+      ],
+      "useCases": [
+        "Kiểm toán file Stata `.do` tìm lỗi macro, đường dẫn và biến thừa (`/audit-code`).",
+        "Mô phỏng Editor + 2 Referees bình duyệt bản thảo kinh tế (`/simulate-referee`).",
+        "Kiểm chứng cặp câu khẳng định – trích dẫn trong file `.tex` (`/lit-review-verify`)."
+      ],
+      "steps": [
+        "Mở khóa để truy cập repo GitHub của GS. Adrien Matray.",
+        "Clone repo và copy các thư mục skill vào `~/.claude/skills/`.",
+        "Chạy lệnh `/audit-code` hoặc `/simulate-referee` ngay trong dự án nghiên cứu."
+      ],
+      "faqs": [
+        {
+          "q": "Bộ Skill này có kiểm tra được code Stata không?",
+          "a": "Có. Lệnh `/audit-code` rà soát có hệ thống các file Stata `.do` để phát hiện lỗi định nghĩa macro, đường dẫn cứng và biến chưa sử dụng."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": true
+    },
+    {
+      "slug": "anthropic-docx-coauthoring",
+      "title": "Anthropic Official DOCX & Doc Co-Authoring",
+      "categoryName": "Khóa luận & Giảng dạy ĐH",
+      "shortDesc": "Skill chính chủ từ Anthropic (~202K Stars) giúp tạo, chỉnh sửa file Word (.docx) và dẫn dắt viết tài liệu học thuật/đề xuất có cấu trúc.",
+      "tldrAnswer": "Anthropic Official DOCX & Doc Co-Authoring thuộc kho anthropics/skills (~202.300+ GitHub Stars) là bộ kỹ năng chuẩn mực từ đội ngũ Anthropic để khởi tạo, biên tập file Word (.docx) chuyên nghiệp và đồng soạn thảo tài liệu, đề cương có kiểm chứng.",
+      "summary": "Kết hợp 2 skill gốc nổi tiếng nhất của Anthropic (`docx` và `doc-coauthoring`) cho sinh viên, giảng viên và chuyên viên soạn thảo.",
+      "authorOrg": "Anthropic Official",
+      "sourceRepo": "anthropics/skills",
+      "sourceUrl": "https://github.com/anthropics/skills",
+      "githubStars": "202,300+",
+      "license": "Anthropic License",
+      "compatibleAgents": [
+        "Claude Code",
+        "Antigravity",
+        "Cursor",
+        "Claude Desktop"
+      ],
+      "useCases": [
+        "Đọc, chỉnh sửa, thêm bảng biểu và định dạng lại file `.docx` phức tạp.",
+        "Quy trình 3 giai đoạn đồng soạn thảo đề cương nghiên cứu và báo cáo."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để lấy link repo chính chủ `anthropics/skills`.",
+        "Cài đặt skill `docx` và `doc-coauthoring`.",
+        "Gọi skill để biên tập hoặc xuất file `.docx`."
+      ],
+      "faqs": [
+        {
+          "q": "Vì sao bộ Skill của Anthropic đạt hơn 200.000 sao trên GitHub?",
+          "a": "Đây là kho tham chiếu chính thức đầu tiên định nghĩa chuẩn SKILL.md cho toàn ngành AI Agent, với chất lượng kiểm thử rất cao cho các định dạng văn phòng."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": true
+    },
+    {
+      "slug": "anthropic-pptx-pdf-academic",
+      "title": "Anthropic Official Slides (PPTX) & PDF Toolkit",
+      "categoryName": "Thiết kế PowerPoint & Slide",
+      "shortDesc": "Skill chính chủ Anthropic (~202K Stars) xử lý PDF giáo trình/bài báo và tạo bộ slide PowerPoint (.pptx) bảo vệ khóa luận, bài giảng ĐH.",
+      "tldrAnswer": "Anthropic Official PPTX & PDF Toolkit (trong kho anthropics/skills, ~202.300+ Stars) trang bị cho AI Agent khả năng đọc/trích xuất bảng biểu từ tài liệu PDF phức tạp và tạo file PowerPoint (.pptx) chuẩn bố cục cho giảng dạy và bảo vệ khóa luận.",
+      "summary": "Giải quyết trọn vẹn 2 nhu cầu phổ biến nhất của giảng viên & sinh viên: bóc tách bảng dữ liệu từ PDF và dựng slide thuyết trình sắc nét.",
+      "authorOrg": "Anthropic Official",
+      "sourceRepo": "anthropics/skills",
+      "sourceUrl": "https://github.com/anthropics/skills",
+      "githubStars": "202,300+",
+      "license": "Anthropic License",
+      "compatibleAgents": [
+        "Claude Code",
+        "Antigravity",
+        "Cursor"
+      ],
+      "useCases": [
+        "Tạo slide PowerPoint bảo vệ khóa luận, luận văn hoặc bài giảng môn học.",
+        "Trích xuất bảng số liệu từ báo cáo thường niên hoặc giáo trình PDF."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link repo `anthropics/skills`.",
+        "Cài đặt 2 thư mục `pptx` và `pdf`.",
+        "Cung cấp nội dung khóa luận và yêu cầu xuất deck 15 slide."
+      ],
+      "faqs": [
+        {
+          "q": "Skill có hỗ trợ đọc file PDF nhiều cột của tạp chí khoa học không?",
+          "a": "Có. Bộ hướng dẫn trong `pdf` chỉ định công cụ bóc tách giữ nguyên thứ tự cột và cấu trúc bảng biểu."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": true
+    },
+    {
+      "slug": "anthropic-financial-services",
+      "title": "Anthropic Financial Services Suite (DCF, Comps, Equity)",
+      "categoryName": "Kinh tế số & Phân tích Tài chính",
+      "shortDesc": "Bộ Skill tài chính chính chủ Anthropic (~41.5K Stars, Apache-2.0) hỗ trợ dựng 3-Statement Model, định giá DCF, Comps & báo cáo Equity Research.",
+      "tldrAnswer": "Anthropic Financial Services (anthropics/financial-services, ~41.500+ GitHub Stars, giấy phép Apache-2.0) là bộ kỹ năng tài chính chính chủ với các lệnh chuyên sâu như /dcf, /comps, /earnings giúp xây dựng mô hình 3 báo cáo tài chính và phân tích cổ phiếu chuyên nghiệp.",
+      "summary": "Chuẩn phân tích tài chính doanh nghiệp cấp độ Investment Banking & Equity Research do chính Anthropic phát hành mã nguồn mở.",
+      "authorOrg": "Anthropic Official",
+      "sourceRepo": "anthropics/financial-services",
+      "sourceUrl": "https://github.com/anthropics/financial-services",
+      "githubStars": "41,500+",
+      "license": "Apache-2.0",
+      "compatibleAgents": [
+        "Claude Code",
+        "Claude Cowork",
+        "Antigravity",
+        "Cursor"
+      ],
+      "useCases": [
+        "Xây dựng mô hình 3 báo cáo tài chính (Income, Balance Sheet, Cash Flow).",
+        "Định giá dòng tiền chiết khấu (`/dcf`) và so sánh bội số (`/comps`).",
+        "Phân tích kết quả kinh doanh quý (`/earnings`) và viết báo cáo Equity Research."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để truy cập repo `anthropics/financial-services`.",
+        "Cài đặt plugin `financial-analysis` vào Claude Code hoặc Antigravity.",
+        "Chạy lệnh `/dcf` hoặc `/comps` trên dữ liệu tài chính doanh nghiệp."
+      ],
+      "faqs": [
+        {
+          "q": "Bộ Skill này có áp dụng được cho doanh nghiệp niêm yết trên sàn HOSE/HNX Việt Nam không?",
+          "a": "Hoàn toàn được. Nguyên lý định giá DCF, WACC và so sánh bội số P/E, EV/EBITDA là chuẩn chung quốc tế; bạn chỉ cần cung cấp số liệu báo cáo tài chính của doanh nghiệp Việt Nam."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": true
+    },
+    {
+      "slug": "anthropic-xlsx-financial-modeler",
+      "title": "Anthropic Official Spreadsheet & XLSX Modeler",
+      "categoryName": "Kinh tế số & Phân tích Tài chính",
+      "shortDesc": "Skill xử lý Excel chính chủ Anthropic (~202K Stars) ép buộc dùng công thức động (=SUM, =NPV, =IRR), chống lỗi #REF! và chuẩn hóa bảng tính.",
+      "tldrAnswer": "Anthropic Official XLSX Skill (thuộc kho anthropics/skills, ~202.300+ Stars) dạy AI Agent tạo, làm sạch và kiểm toán bảng tính Excel bằng công thức động chuẩn tài chính, loại bỏ lỗi tính tay và lỗi tham chiếu công thức.",
+      "summary": "Quy tắc vàng cho AI Agent khi làm việc với file `.xlsx`/`.csv`: không điền số cứng, kiểm tra lại mọi công thức và định dạng bảng chuyên nghiệp.",
+      "authorOrg": "Anthropic Official",
+      "sourceRepo": "anthropics/skills",
+      "sourceUrl": "https://github.com/anthropics/skills/tree/main/skills/xlsx",
+      "githubStars": "202,300+",
+      "license": "Anthropic License",
+      "compatibleAgents": [
+        "Claude Code",
+        "Antigravity",
+        "Cursor"
+      ],
+      "useCases": [
+        "Làm sạch dữ liệu khảo sát hoặc sổ kế toán xuất từ file CSV/XLSX.",
+        "Lập bảng dòng tiền dự án đầu tư tính NPV, IRR và phân tích độ nhạy."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để lấy link thư mục `skills/xlsx` trên GitHub.",
+        "Thêm `SKILL.md` vào workspace dự án dữ liệu.",
+        "Yêu cầu Agent xử lý file `.xlsx` và kiểm toán công thức."
+      ],
+      "faqs": [
+        {
+          "q": "Skill này giúp tránh lỗi gì phổ biến nhất khi nhờ AI làm Excel?",
+          "a": "Tránh việc AI tính nhẩm rồi ghi chết con số (hardcode) vào ô thay vì viết công thức Excel `=SUM()`, `=NPV()`, khiến bảng tính không tự cập nhật khi đổi giả định."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "business-cfo-commercial-skills",
+      "title": "Business, CFO & Commercial Advisory Skills",
+      "categoryName": "Kinh tế số & Phân tích Tài chính",
+      "shortDesc": "Kho 410+ Agent Skills (~30.6K Stars, MIT) về quản trị doanh nghiệp, tư vấn CFO, phân tích thương mại, vận hành và tuân thủ.",
+      "tldrAnswer": "Business, CFO & Commercial Advisory Skills (alirezarezvani/claude-skills, ~30.600+ Stars, giấy phép MIT) cung cấp hơn 410 kỹ năng và 120+ vai trò chuyên gia về quản trị kinh doanh, tài chính CFO, phân tích vận hành và hoạch định chiến lược.",
+      "summary": "Thư viện đa năng của Alireza Rezvani được cộng đồng đánh giá cao cho các bài toán quản trị kinh doanh, tài chính doanh nghiệp và chiến lược.",
+      "authorOrg": "Alireza Rezvani",
+      "sourceRepo": "alirezarezvani/claude-skills",
+      "sourceUrl": "https://github.com/alirezarezvani/claude-skills",
+      "githubStars": "30,600+",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Codex",
+        "Gemini CLI",
+        "Cursor",
+        "Antigravity"
+      ],
+      "useCases": [
+        "Phân tích sức khỏe tài chính doanh nghiệp theo góc nhìn CFO.",
+        "Lập kế hoạch vận hành, KPI thương mại và đánh giá rủi ro kinh doanh."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link repo và lệnh cài.",
+        "Duyệt danh mục Finance / C-Level Advisory trong repo.",
+        "Nạp các file `SKILL.md` phù hợp vào Agent."
+      ],
+      "faqs": [
+        {
+          "q": "Kho này có dùng được cho Gemini CLI và Cursor không?",
+          "a": "Có. Tác giả hỗ trợ chuẩn tương thích cho hơn 10 công cụ gồm Claude Code, Cursor, Gemini CLI, Codex và Antigravity."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "trailofbits-web3-security",
+      "title": "Trail of Bits Security & Smart Contract Audit",
+      "categoryName": "Blockchain, Cardano & Web3",
+      "shortDesc": "Bộ 85+ Skill kiểm toán bảo mật (~8.5K Stars) do hãng an ninh mạng Web3 hàng đầu thế giới Trail of Bits phát triển.",
+      "tldrAnswer": "Trail of Bits Skills (trailofbits/skills, ~8.500+ GitHub Stars, CC-BY-SA-4.0) là bộ sưu tập 85+ kỹ năng an ninh mạng và kiểm toán Smart Contract chuẩn công nghiệp từ hãng bảo mật Trail of Bits, giúp phát hiện lỗ hổng logic, mật mã và phân quyền trước khi triển khai.",
+      "summary": "Giúp AI Agent tư duy như chuyên gia kiểm toán bảo mật: lập mô hình đe dọa (Threat Modeling), dò lỗ hổng hợp đồng thông minh và review code an toàn.",
+      "authorOrg": "Trail of Bits",
+      "sourceRepo": "trailofbits/skills",
+      "sourceUrl": "https://github.com/trailofbits/skills",
+      "githubStars": "8,500+",
+      "license": "CC-BY-SA-4.0",
+      "compatibleAgents": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Antigravity"
+      ],
+      "useCases": [
+        "Lập Threat Model và rà soát lỗ hổng Reentrancy, Access Control, Integer/Casting.",
+        "Tích hợp phân tích tĩnh (Slither) và viết test bảo mật."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để lấy link repo `trailofbits/skills`.",
+        "Cài đặt plugin hoặc copy các skill kiểm toán vào dự án.",
+        "Chạy review trên mã nguồn Smart Contract ở môi trường Testnet."
+      ],
+      "faqs": [
+        {
+          "q": "Trail of Bits là đơn vị nào?",
+          "a": "Trail of Bits là một trong những công ty kiểm toán bảo mật blockchain và an ninh mạng uy tín nhất thế giới, từng kiểm toán cho nhiều giao thức DeFi và hạ tầng lõi lớn."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": true
+    },
+    {
+      "slug": "cardano-foundation-dev-skills",
+      "title": "Cardano Foundation & MeshJS Dev Skills (Aiken / CIP-1694)",
+      "categoryName": "Blockchain, Cardano & Web3",
+      "shortDesc": "Bộ Skill chính chủ Cardano Foundation & MeshJS giúp AI viết validator Aiken / Plutus V3, giao dịch eUTxO và quản trị CIP-1694 chuẩn xác.",
+      "tldrAnswer": "Cardano Foundation Dev Skills (cardano-foundation/cardano-dev-skills, Apache-2.0) kết hợp MeshJS/skills trang bị cho AI Agent kiến thức chuẩn xác về mô hình eUTxO, viết smart contract Aiken / Plutus V3, kết nối ví CIP-30 và quản trị phi tập trung CIP-1694 (Voltaire).",
+      "summary": "Khắc phục triệt để tình trạng AI viết nhầm cú pháp Cardano cũ bằng tài liệu và quy chuẩn chính chủ từ Cardano Foundation & Mesh SDK.",
+      "authorOrg": "Cardano Foundation & MeshJS",
+      "sourceRepo": "cardano-foundation/cardano-dev-skills",
+      "sourceUrl": "https://github.com/cardano-foundation/cardano-dev-skills",
+      "githubStars": "Official Foundation",
+      "license": "Apache-2.0",
+      "compatibleAgents": [
+        "Claude Code",
+        "Cursor",
+        "Antigravity",
+        "Codex"
+      ],
+      "useCases": [
+        "Khởi tạo dự án Aiken validator + off-chain TypeScript với MeshTxBuilder.",
+        "Kiểm tra giao dịch eUTxO, minting policy và ví trình duyệt CIP-30 trên Preprod Testnet."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link nguồn gốc Cardano Foundation & MeshJS.",
+        "Cài đặt qua `npx skills add MeshJS/skills` hoặc clone `cardano-dev-skills`.",
+        "Thử nghiệm viết validator Aiken và giao dịch trên mạng Preprod Testnet."
+      ],
+      "faqs": [
+        {
+          "q": "Tại sao lập trình Cardano cần Skill chuyên biệt thay vì hỏi AI thông thường?",
+          "a": "Cardano nâng cấp nhanh qua kỷ nguyên Conway (Plutus V3, CIP-1694) và thư viện Aiken/MeshJS thay đổi API thường xuyên, AI mặc định rất dễ bịa cú pháp cũ nếu không có Skill cập nhật."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": true
+    },
+    {
+      "slug": "openzeppelin-pashov-solidity-audit",
+      "title": "OpenZeppelin & Pashov Solidity Security Suite",
+      "categoryName": "Blockchain, Cardano & Web3",
+      "shortDesc": "Bộ đôi chuẩn mực từ OpenZeppelin chính chủ & Pashov Audit Group (~1.3K Stars) về kiến trúc hợp đồng ERC-20/ERC-721 an toàn và kiểm toán Solidity.",
+      "tldrAnswer": "OpenZeppelin & Pashov Solidity Security Suite kết hợp hai kho kỹ năng uy tín (OpenZeppelin/openzeppelin-skills và pashov/skills) giúp AI Agent áp dụng chuẩn Proxy ERC-7201, phân quyền AccessControl an toàn và quét lỗ hổng Solidity chuyên sâu.",
+      "summary": "Kết hợp tiêu chuẩn phát triển hợp đồng an toàn của OpenZeppelin với quy trình kiểm toán song song của Pashov Audit Group.",
+      "authorOrg": "OpenZeppelin & Pashov Audit Group",
+      "sourceRepo": "OpenZeppelin/openzeppelin-skills",
+      "sourceUrl": "https://github.com/OpenZeppelin/openzeppelin-skills",
+      "githubStars": "1,300+ (Pashov)",
+      "license": "MIT / AGPL-3.0",
+      "compatibleAgents": [
+        "Claude Code",
+        "Cursor",
+        "Antigravity",
+        "Codex"
+      ],
+      "useCases": [
+        "Thiết kế hợp đồng ERC-20/ERC-721 dùng thư viện OpenZeppelin chuẩn.",
+        "Audit nhanh lỗ hổng nâng cấp proxy, chữ ký nonce và kiểm soát quyền."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để nhận link GitHub OpenZeppelin & Pashov.",
+        "Cài đặt `npx skills add OpenZeppelin/openzeppelin-skills`.",
+        "Chạy kiểm tra hợp đồng Solidity trong IDE."
+      ],
+      "faqs": [
+        {
+          "q": "Skill của OpenZeppelin hỗ trợ những chuẩn nào?",
+          "a": "Hỗ trợ chuẩn ERC-20, ERC-721, AccessControl, Proxy Upgradeability (ERC-7201 namespaced storage) và các mẫu bảo mật khởi tạo."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "coreyhaines-marketing-skills",
+      "title": "Marketing & Growth Engineering Skills (CRO, Copy, Funnel)",
+      "categoryName": "Digital Marketing & SEO/GEO",
+      "shortDesc": "Kho Marketing Agent Skills lớn nhất GitHub (~63.4K Stars, MIT) gồm CRO, Copywriting, tâm lý học định giá, Email & chiến lược phễu tăng trưởng.",
+      "tldrAnswer": "Marketing Skills (coreyhaines31/marketingskills, ~63.400+ GitHub Stars, giấy phép MIT) là bộ kỹ năng Digital Marketing được ưa chuộng nhất trên GitHub, bao phủ tối ưu chuyển đổi (CRO), viết bài bán hàng (Copywriting), phễu email, định giá sản phẩm và phân tích tăng trưởng.",
+      "summary": "Xây dựng bởi Corey Haines dành cho Marketer và Founder để biến AI thành chuyên gia tăng trưởng thực thụ thay vì viết content sáo rỗng.",
+      "authorOrg": "Corey Haines",
+      "sourceRepo": "coreyhaines31/marketingskills",
+      "sourceUrl": "https://github.com/coreyhaines31/marketingskills",
+      "githubStars": "63,400+",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Cursor",
+        "Antigravity",
+        "Gemini",
+        "ChatGPT"
+      ],
+      "useCases": [
+        "Kiểm toán Landing Page theo khung tối ưu chuyển đổi (CRO).",
+        "Viết nội dung thuyết phục theo tâm lý hành vi và định giá sản phẩm.",
+        "Thiết kế chuỗi Email Onboarding và phễu nuôi dưỡng khách hàng."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để lấy link GitHub `coreyhaines31/marketingskills`.",
+        "Cài đặt qua `npx skills add coreyhaines31/marketingskills`.",
+        "Kích hoạt skill theo mục tiêu: Copywriting, CRO hoặc Launch Strategy."
+      ],
+      "faqs": [
+        {
+          "q": "Bộ Skill này có phù hợp cho người làm Marketing không biết lập trình không?",
+          "a": "Hoàn toàn phù hợp. Bạn có thể copy trực tiếp nội dung file `SKILL.md` vào Claude Project, Gemini Gem hoặc Custom GPT để sử dụng bằng ngôn ngữ tự nhiên."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "claude-universal-seo-geo-aeo",
+      "title": "Universal SEO + GEO/AEO Audit Suite (26 Sub-Skills)",
+      "categoryName": "Digital Marketing & SEO/GEO",
+      "shortDesc": "Bộ kiểm toán SEO toàn diện (~33.3K Stars, MIT) với 26 sub-skills: Technical SEO, E-E-A-T, Schema JSON-LD, GEO/AEO và llms.txt.",
+      "tldrAnswer": "Universal SEO Audit Suite (AgriciDaniel/claude-seo, ~33.300+ GitHub Stars, giấy phép MIT) tích hợp 26 sub-skills và 19 sub-agents để kiểm toán Technical SEO, cấu trúc E-E-A-T, dữ liệu có cấu trúc Schema JSON-LD, chuẩn llms.txt và mức độ sẵn sàng cho AI Agents.",
+      "summary": "Kho kỹ năng SEO nổi tiếng của AgriciDaniel giúp kiểm tra toàn bộ sức khỏe website trên cả Google Search truyền thống lẫn AI Search.",
+      "authorOrg": "AgriciDaniel",
+      "sourceRepo": "AgriciDaniel/claude-seo",
+      "sourceUrl": "https://github.com/AgriciDaniel/claude-seo",
+      "githubStars": "33,300+",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Antigravity",
+        "Cursor"
+      ],
+      "useCases": [
+        "Kiểm toán Technical SEO, liên kết nội bộ và tín hiệu E-E-A-T.",
+        "Sinh và kiểm tra mã JSON-LD (`Article`, `FAQPage`, `Product`, `SoftwareApplication`).",
+        "Đánh giá chuẩn `llms.txt` và khả năng trích dẫn trên công cụ tìm kiếm AI."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub `AgriciDaniel/claude-seo`.",
+        "Cài đặt vào Claude Code hoặc Antigravity.",
+        "Chạy lệnh audit trên URL hoặc mã nguồn trang web của bạn."
+      ],
+      "faqs": [
+        {
+          "q": "GEO và AEO khác gì SEO truyền thống?",
+          "a": "SEO tối ưu thứ hạng link trên Google; AEO (Answer Engine Optimization) tối ưu đoạn trả lời trực diện & FAQ Schema; còn GEO (Generative Engine Optimization) tối ưu độ uy tín thực thể và dữ liệu thực tế để ChatGPT, Perplexity, Google AI Overview trích dẫn."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": true
+    },
+    {
+      "slug": "geo-seo-ai-search-optimizer",
+      "title": "GEO-First AI Search Optimization (ChatGPT & Perplexity)",
+      "categoryName": "Digital Marketing & SEO/GEO",
+      "shortDesc": "Skill chuyên sâu về GEO (~12K Stars, MIT): chấm điểm Citability, kiểm tra AI Crawlers (GPTBot, PerplexityBot) và tối ưu trích dẫn AI.",
+      "tldrAnswer": "GEO-First AI Search Optimization (zubair-trabzada/geo-seo-claude, ~12.000+ GitHub Stars, MIT) chuyên đánh giá khả năng được trích dẫn (Citability Score), kiểm tra cấu hình cho AI Crawlers và tối ưu mật độ dữ liệu thực tế cho ChatGPT Search, Perplexity và Google AI Overviews.",
+      "summary": "Tập trung 100% vào bài toán làm sao để thương hiệu và bài viết của bạn được các công cụ AI Search nhắc tên và dẫn nguồn.",
+      "authorOrg": "Zubair Trabzada",
+      "sourceRepo": "zubair-trabzada/geo-seo-claude",
+      "sourceUrl": "https://github.com/zubair-trabzada/geo-seo-claude",
+      "githubStars": "12,000+",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Antigravity",
+        "Cursor"
+      ],
+      "useCases": [
+        "Chấm điểm Citability và mật độ thông tin xác thực của bài viết.",
+        "Kiểm tra `robots.txt` xem có đang chặn nhầm GPTBot, ClaudeBot hay PerplexityBot không."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để lấy link GitHub `zubair-trabzada/geo-seo-claude`.",
+        "Clone repo và chạy script cài đặt.",
+        "Chạy audit GEO cho domain hoặc bài viết mục tiêu."
+      ],
+      "faqs": [
+        {
+          "q": "AI Crawlers nào cần kiểm tra trong robots.txt khi làm GEO?",
+          "a": "Quan trọng nhất gồm Google-Extended, GPTBot, OAI-SearchBot, ChatGPT-User, PerplexityBot và ClaudeBot."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": true
+    },
+    {
+      "slug": "obra-superpowers-workflow",
+      "title": "Superpowers Agentic Coding Methodology (TDD + Plan)",
+      "categoryName": "Vibe Coding & Tự động hóa",
+      "shortDesc": "Bộ Skill lập trình #1 thế giới (~329.9K Stars, >1 triệu lượt cài, MIT): ép AI Brainstorm → Lập Spec → Viết Test (TDD) → Review code.",
+      "tldrAnswer": "Superpowers (obra/superpowers, ~329.900+ GitHub Stars, giấy phép MIT) là bộ khung phương pháp kỹ thuật phần mềm cho AI Agent phổ biến nhất thế giới, buộc Agent phải brainstorm giải pháp, viết kế hoạch chi tiết, lập trình hướng kiểm thử (TDD) và tự review trước khi hoàn tất.",
+      "summary": "Phát triển bởi Jesse Vincent (obra), giải quyết triệt để bệnh “AI nhảy vào sửa code bừa bãi làm hỏng tính năng cũ”.",
+      "authorOrg": "Jesse Vincent (obra)",
+      "sourceRepo": "obra/superpowers",
+      "sourceUrl": "https://github.com/obra/superpowers",
+      "githubStars": "329,900+",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Antigravity",
+        "Cursor",
+        "Codex"
+      ],
+      "useCases": [
+        "Xây dựng tính năng phức tạp theo quy trình Brainstorm → Spec → TDD → Code Review.",
+        "Điều phối subagent xử lý từng module độc lập mà không làm vỡ codebase."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub `obra/superpowers`.",
+        "Cài đặt qua marketplace hoặc `npx skills add obra/superpowers`.",
+        "Bắt đầu mỗi tính năng mới bằng bước brainstorm & viết plan."
+      ],
+      "faqs": [
+        {
+          "q": "Tại sao người mới làm Vibe Coding nên dùng Superpowers?",
+          "a": "Vì AI mặc định hay viết code vội vàng không có kiểm thử. Superpowers ép AI thiết kế rõ ràng và viết test kiểm chứng ngay từ đầu."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "ui-ux-pro-max-design",
+      "title": "UI/UX Pro Max Design Intelligence",
+      "categoryName": "Vibe Coding & Tự động hóa",
+      "shortDesc": "Hệ thống tri thức thiết kế giao diện (~155.9K Stars, MIT) giúp AI chọn font, phối màu, layout chuẩn agency, triệt tiêu giao diện AI đại trà.",
+      "tldrAnswer": "UI/UX Pro Max (nextlevelbuilder/ui-ux-pro-max-skill, ~155.900+ GitHub Stars, giấy phép MIT) cung cấp bộ quy tắc thiết kế chuyên sâu về typography, bảng màu, khoảng trắng và bố cục theo từng ngành hàng, giúp loại bỏ hoàn toàn kiểu giao diện AI rập khuôn.",
+      "summary": "Kho quy tắc UI/UX hàng đầu giúp website React, Tailwind, Next.js do AI tạo ra trông sắc nét, có phân cấp thị giác và thân thiện di động.",
+      "authorOrg": "NextLevelBuilder",
+      "sourceRepo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "sourceUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "githubStars": "155,900+",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Cursor",
+        "Antigravity",
+        "Windsurf"
+      ],
+      "useCases": [
+        "Thiết kế Landing Page, Dashboard dữ liệu tài chính và sàn thương mại điện tử.",
+        "Chuẩn hóa độ tương phản Light/Dark Mode và responsive trên mobile."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để lấy link GitHub `nextlevelbuilder/ui-ux-pro-max-skill`.",
+        "Cài đặt skill vào IDE/Agent.",
+        "Mô tả ngành hàng và yêu cầu Agent áp dụng design system trước khi code."
+      ],
+      "faqs": [
+        {
+          "q": "Skill này hỗ trợ những framework CSS nào?",
+          "a": "Tối ưu tốt nhất cho Tailwind CSS, React, Next.js và HTML/CSS thuần."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "vercel-gemini-cloudflare-skills",
+      "title": "Official Cloud & AI SDK Pack (Vercel + Gemini + Cloudflare)",
+      "categoryName": "Vibe Coding & Tự động hóa",
+      "shortDesc": "Bộ 3 kho Skill chính chủ từ Vercel (~35K Stars), Google Gemini (~4.9K Stars) và Cloudflare (~3.5K Stars) để build app & deploy Edge chuẩn xác.",
+      "tldrAnswer": "Official Cloud & AI SDK Pack tổng hợp 3 kho kỹ năng chính chủ từ Vercel Labs (vercel-labs/agent-skills, ~35.100+ Stars), Google Gemini (google-gemini/gemini-skills, ~4.900+ Stars) và Cloudflare (cloudflare/skills, ~3.500+ Stars) giúp lập trình viên xây dựng và triển khai ứng dụng web hiện đại chuẩn xác.",
+      "summary": "Giúp AI Agent viết code React/Next.js, tích hợp Google Gemini API mới nhất và cấu hình Cloudflare Workers/Wrangler không bị lỗi cú pháp cũ.",
+      "authorOrg": "Vercel Labs • Google Gemini • Cloudflare",
+      "sourceRepo": "vercel-labs/agent-skills",
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills",
+      "githubStars": "35,100+ / 4,900+ / 3,500+",
+      "license": "MIT / Apache-2.0",
+      "compatibleAgents": [
+        "Antigravity",
+        "Claude Code",
+        "Cursor",
+        "Gemini CLI"
+      ],
+      "useCases": [
+        "Tối ưu hiệu năng React/Next.js và triển khai trên Vercel.",
+        "Gọi Gemini API (`@google/genai` / `google-genai`) theo SDK mới nhất.",
+        "Cấu hình Cloudflare Workers, R2, D1 và DNS qua Wrangler."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link cả 3 repo chính chủ.",
+        "Cài đặt repo phù hợp qua `npx skills add <owner/repo>`.",
+        "Yêu cầu Agent tích hợp SDK hoặc cấu hình deploy theo chuẩn mới."
+      ],
+      "faqs": [
+        {
+          "q": "Bộ Skill của Google Gemini và Cloudflare có link nguồn gốc riêng không?",
+          "a": "Có. Ngoài `vercel-labs/agent-skills`, bạn có thể truy cập trực tiếp `github.com/google-gemini/gemini-skills` và `github.com/cloudflare/skills` trong phần tài nguyên đã mở khóa."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "phd-proposal-review",
+      "title": "Stress-Test Đề cương Luận án Tiến sĩ (Chuẩn Q1)",
+      "categoryName": "NCKH & Luận án Tiến sĩ (Q1)",
+      "shortDesc": "Đóng vai Giáo sư phản biện quốc tế thẩm định đề cương luận án tiến sĩ: Research Gap, Câu hỏi nghiên cứu, Mô hình & Phương pháp luận.",
+      "tldrAnswer": "Stress-Test Đề cương Luận án Tiến sĩ (phd-proposal-review.zip) là gói SKILL.md do VNEconomics biên soạn theo chuẩn tạp chí Scopus Q1, giúp nghiên cứu sinh và giảng viên kiểm tra độ khớp giữa khoảng trống tri thức, giả thuyết, mô hình khái niệm và tính khả thi dữ liệu trước ngày bảo vệ đề cương.",
+      "summary": "Gói SKILL.md độc quyền Make-in-VNE chuyên dùng để stress-test đề cương nghiên cứu sinh (Quản trị, Kinh tế, Marketing) trước hội đồng xét duyệt.",
+      "authorOrg": "VNEconomics Research Lab",
+      "sourceRepo": null,
+      "sourceUrl": null,
+      "githubStars": null,
+      "license": "VNEconomics Academic",
+      "compatibleAgents": [
+        "Antigravity",
+        "Claude Code",
+        "Gemini Skills",
+        "ChatGPT Projects"
+      ],
+      "useCases": [
+        "Kiểm tra tính nhất quán giữa Research Gap, Research Questions và Conceptual Model.",
+        "Phát hiện nguy cơ bị hội đồng hỏi khó về Endogeneity hoặc Common Method Bias.",
+        "Đề xuất bảng câu hỏi phản biện giả định và hướng trả lời thuyết phục."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points và tải gói phd-proposal-review.zip.",
+        "Giải nén lấy file SKILL.md nạp vào Claude Skills, Gemini Skills hoặc ChatGPT Projects.",
+        "Đính kèm file đề cương luận án và chạy lệnh thẩm định."
+      ],
+      "faqs": [
+        {
+          "q": "Skill này khác gì với Q1 Doctoral Dissertation?",
+          "a": "PhD Proposal Review tập trung chuyên sâu vào giai đoạn Đề cương (Research Gap, tính khả thi, thiết kế mô hình & thang đo), còn Q1 Doctoral Dissertation hỗ trợ toàn bộ bản thảo luận án và phản hồi Reviewer tạp chí."
+        }
+      ],
+      "isMakeInVNE": true,
+      "isAcademicEEAT": true
+    },
+    {
+      "slug": "imbad-academic-research-skills",
+      "title": "Academic Research Pipeline (Research → Write → Review)",
+      "categoryName": "NCKH & Luận án Tiến sĩ (Q1)",
+      "shortDesc": "Kho kỹ năng nghiên cứu đạt ~59.1K Stars trên GitHub: lập kế hoạch Socratic (/ars-plan), giữ giọng văn tác giả và cổng kiểm soát chống bịa nguồn.",
+      "tldrAnswer": "Academic Research Pipeline (Imbad0202/academic-research-skills, ~59.100+ GitHub Stars) là bộ quy trình nghiên cứu khoa học toàn diện cho AI Agent, nổi bật với lệnh đối thoại Socratic (/ars-plan), chuẩn hóa văn phong cá nhân và cơ chế chặn AI tự bịa tài liệu tham khảo.",
+      "summary": "Quy trình khép kín 5 giai đoạn cho nhà nghiên cứu: Tìm hiểu (Research) → Viết (Write) → Phản biện (Review) → Sửa (Revise) → Hoàn thiện (Finalize).",
+      "authorOrg": "Imbad0202 / Open Academic",
+      "sourceRepo": "Imbad0202/academic-research-skills",
+      "sourceUrl": "https://github.com/Imbad0202/academic-research-skills",
+      "githubStars": "59,100+",
+      "license": "Open Source",
+      "compatibleAgents": [
+        "Claude Code",
+        "Antigravity",
+        "Cursor",
+        "Gemini CLI"
+      ],
+      "useCases": [
+        "Lập kế hoạch viết bài báo khoa học qua đối thoại Socratic.",
+        "Kiểm soát tính xác thực của trích dẫn và giữ nguyên giọng văn học thuật của tác giả."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub `Imbad0202/academic-research-skills`.",
+        "Cài đặt qua `npx skills add Imbad0202/academic-research-skills` hoặc copy `SKILL.md` vào Gemini/Claude.",
+        "Bắt đầu bằng bước lập kế hoạch nghiên cứu trước khi sinh bản thảo."
+      ],
+      "faqs": [
+        {
+          "q": "Bộ Skill này có dùng được cho sinh viên viết khóa luận tốt nghiệp không?",
+          "a": "Có. Sinh viên có thể dùng riêng phần lập dàn ý Socratic và kiểm tra tính nhất quán lập luận cho chương Tổng quan tài liệu."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": true
+    },
+    {
+      "slug": "k-dense-scientific-writer",
+      "title": "Scientific Writer & LaTeX Citation Pipeline (K-Dense AI)",
+      "categoryName": "NCKH & Luận án Tiến sĩ (Q1)",
+      "shortDesc": "Trình viết bài báo khoa học (~2.6K Stars, MIT) từ K-Dense AI kết hợp tra cứu tài liệu thực tế, xác minh trích dẫn và xuất LaTeX.",
+      "tldrAnswer": "Scientific Writer (K-Dense-AI/claude-scientific-writer, ~2.600+ GitHub Stars, MIT) là trợ lý viết bài báo khoa học kết nối tra cứu tài liệu thời gian thực, quản lý trích dẫn xác thực và xuất bản thảo LaTeX hoàn chỉnh.",
+      "summary": "Công cụ viết học thuật chuyên sâu giúp giảng viên và nghiên cứu sinh soạn thảo bản thảo bài báo, báo cáo tổng hợp có trích dẫn kiểm chứng.",
+      "authorOrg": "K-Dense AI",
+      "sourceRepo": "K-Dense-AI/claude-scientific-writer",
+      "sourceUrl": "https://github.com/K-Dense-AI/claude-scientific-writer",
+      "githubStars": "2,600+",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Antigravity",
+        "Cursor",
+        "Gemini CLI"
+      ],
+      "useCases": [
+        "Soạn thảo bản thảo bài báo khoa học theo chuẩn IMRAD trên LaTeX.",
+        "Quản lý và kiểm tra tính xác thực của danh mục tài liệu tham khảo."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để lấy link GitHub `K-Dense-AI/claude-scientific-writer`.",
+        "Cài đặt plugin hoặc nạp hướng dẫn viết vào dự án nghiên cứu.",
+        "Cung cấp dàn ý và dữ liệu để xuất bản thảo khoa học."
+      ],
+      "faqs": [
+        {
+          "q": "Scientific Writer khác gì với kho 177 Scientific Agent Skills?",
+          "a": "Kho 177 skills thiên về phân tích dữ liệu và công cụ từng ngành, còn Scientific Writer tập trung chuyên sâu vào quy trình viết, trích dẫn và biên tập bản thảo khoa học."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": true
+    },
+    {
+      "slug": "claude-prism-latex-workspace",
+      "title": "Claude Prism: Offline LaTeX + Python Scientific Workspace",
+      "categoryName": "NCKH & Luận án Tiến sĩ (Q1)",
+      "shortDesc": "Không gian viết khoa học chạy offline (~1.8K Stars, MIT) kết hợp LaTeX + Python + 100+ kỹ năng nghiên cứu cho giảng viên & NCS.",
+      "tldrAnswer": "Claude Prism (delibae/claude-prism, ~1.860+ GitHub Stars, giấy phép MIT) là môi trường viết khoa học offline-first kết hợp LaTeX, Python và hơn 100 kỹ năng nghiên cứu chạy trực tiếp trên máy cá nhân, đảm bảo an toàn dữ liệu chưa công bố.",
+      "summary": "Giải pháp viết bài báo, tính toán định lượng bằng Python và biên dịch LaTeX hoàn toàn trên máy cá nhân, bảo mật dữ liệu nghiên cứu.",
+      "authorOrg": "delibae (Open Source)",
+      "sourceRepo": "delibae/claude-prism",
+      "sourceUrl": "https://github.com/delibae/claude-prism",
+      "githubStars": "1,860+",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Antigravity",
+        "Cursor"
+      ],
+      "useCases": [
+        "Chạy script Python phân tích thống kê và tự động nhúng bảng kết quả vào LaTeX.",
+        "Quản lý bản thảo luận án hoặc bài báo dài nhiều chương trên máy cá nhân."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub `delibae/claude-prism`.",
+        "Clone repo về máy và cài đặt theo hướng dẫn README.",
+        "Mở workspace nghiên cứu bằng Claude Code hoặc Antigravity."
+      ],
+      "faqs": [
+        {
+          "q": "Người không rành LaTeX có dùng được không?",
+          "a": "Bạn vẫn có thể đọc phần cấu trúc 100+ scientific skills bên trong repo để nạp vào Gemini/ChatGPT, nhưng chạy full workspace sẽ tối ưu nhất nếu biết cơ bản về LaTeX."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": true
+    },
+    {
+      "slug": "paper-skill-sci-ieee-nature",
+      "title": "SCI / IEEE / Nature Manuscript Writing & Rebuttal Pack",
+      "categoryName": "NCKH & Luận án Tiến sĩ (Q1)",
+      "shortDesc": "Bộ kỹ năng viết, biên tập, dịch thuật và trả lời phản biện (Rebuttal) chuẩn tạp chí quốc tế SCI, IEEE và Nature-family.",
+      "tldrAnswer": "SCI / IEEE / Nature Manuscript Pack kết hợp cLin-c/paper-skill (MIT) và SyntaxSmith/nature-writing-skill để hướng dẫn AI Agent viết Abstract, chuỗi lập luận Introduction, trình bày bằng chứng kết quả và soạn thư phản hồi phản biện chuẩn tạp chí hàng đầu.",
+      "summary": "Kết hợp kho `cLin-c/paper-skill` (MIT) và `SyntaxSmith/nature-writing-skill` (đúc kết từ 44 bài báo Nature Open Access).",
+      "authorOrg": "cLin-c & SyntaxSmith",
+      "sourceRepo": "cLin-c/paper-skill",
+      "sourceUrl": "https://github.com/cLin-c/paper-skill",
+      "githubStars": "350+ (Combined)",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Antigravity",
+        "Codex",
+        "Gemini Skills",
+        "ChatGPT"
+      ],
+      "useCases": [
+        "Xây dựng chuỗi lập luận khoảng trống (gap-chain) cho phần Introduction.",
+        "Biên tập và rút gọn Abstract đúng giới hạn từ của IEEE/Nature.",
+        "Soạn thư trả lời từng điểm góp ý của Reviewer (Point-by-point Response)."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub `cLin-c/paper-skill` và `SyntaxSmith/nature-writing-skill`.",
+        "Cài qua CLI hoặc copy file `SKILL.md` vào Gemini Skills / ChatGPT Projects.",
+        "Gửi từng mục bản thảo để AI đánh giá và biên tập lại."
+      ],
+      "faqs": [
+        {
+          "q": "Bộ Skill này có hỗ trợ viết thư phản hồi Reviewer (Rebuttal) không?",
+          "a": "Có. Bao gồm mẫu phản hồi lịch sự, dẫn chứng trực tiếp từng thay đổi theo số dòng và trang trong bản thảo sửa đổi."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": true
+    },
+    {
+      "slug": "ngtiendong-research-agent-skill",
+      "title": "Master & PhD Research Mentor (Novelty Gate & Review)",
+      "categoryName": "NCKH & Luận án Tiến sĩ (Q1)",
+      "shortDesc": "Skill do tác giả Việt phát triển (MIT) dành cho học viên Cao học & NCS: kiểm soát tính mới (Novelty Gate), toán học và mô phỏng phản biện.",
+      "tldrAnswer": "Master & PhD Research Mentor (ngtiendong/Academic-Research-Agent-Skill, giấy phép MIT) trang bị các cổng kiểm định nghiêm ngặt về tổng quan tài liệu, tính mới (Novelty Gate), lập kế hoạch rủi ro thực nghiệm và mô phỏng hội đồng phản biện cho học viên sau đại học.",
+      "summary": "Thiết kế quy trình nghiên cứu có con người kiểm soát (Human-guided), giúp học viên thạc sĩ và nghiên cứu sinh tránh bẫy nghiên cứu trùng lặp.",
+      "authorOrg": "Nguyen Tien Dong (MIT)",
+      "sourceRepo": "ngtiendong/Academic-Research-Agent-Skill",
+      "sourceUrl": "https://github.com/ngtiendong/Academic-Research-Agent-Skill",
+      "githubStars": "80+",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Antigravity",
+        "Cursor",
+        "Gemini CLI"
+      ],
+      "useCases": [
+        "Thẩm định tính mới của ý tưởng nghiên cứu qua Novelty Gate.",
+        "Lập kế hoạch rủi ro thực nghiệm và kiểm chứng mọi nhận định bằng nguồn gốc."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub `ngtiendong/Academic-Research-Agent-Skill`.",
+        "Cài đặt qua `npx skills add` hoặc copy `SKILL.md` vào AI Agent web.",
+        "Chạy từng cổng kiểm định từ Literature Grounding đến Reviewer Simulation."
+      ],
+      "faqs": [
+        {
+          "q": "Cổng Novelty Gate hoạt động như thế nào?",
+          "a": "AI sẽ đối chiếu ý tưởng của bạn với các nghiên cứu gần nhất, chỉ ra điểm trùng lặp và yêu cầu bạn chứng minh rõ đóng góp khác biệt trước khi cho phép viết tiếp."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": true
+    },
+    {
+      "slug": "kalaris-research-co-scientist",
+      "title": "Research Co-Scientist (280+ Skills Tổng hợp & Nghiên cứu)",
+      "categoryName": "NCKH & Luận án Tiến sĩ (Q1)",
+      "shortDesc": "Kho 280+ Agent Skills mã nguồn mở giúp sinh viên NCKH & giảng viên tổng hợp tài liệu, đặt giả thuyết, phân tích dữ liệu và phản biện.",
+      "tldrAnswer": "Research Co-Scientist (KalarisLabs/research-agent-skills & WenyuChiou/ai-research-skills) cung cấp hơn 280 kỹ năng nghiên cứu chuẩn SKILL.md bao phủ từ tổng quan tài liệu, hình thành giả thuyết, thiết kế thực nghiệm, kiểm chứng trích dẫn đến viết bài báo.",
+      "summary": "Kết hợp kho `KalarisLabs/research-agent-skills` (280+ skills) và `WenyuChiou/ai-research-skills` (~710 Stars, MIT) cho quy trình nghiên cứu đa nền tảng.",
+      "authorOrg": "KalarisLabs & WenyuChiou",
+      "sourceRepo": "KalarisLabs/research-agent-skills",
+      "sourceUrl": "https://github.com/KalarisLabs/research-agent-skills",
+      "githubStars": "710+ (WenyuChiou)",
+      "license": "MIT / Open Source",
+      "compatibleAgents": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Gemini CLI",
+        "Antigravity"
+      ],
+      "useCases": [
+        "Hình thành giả thuyết nghiên cứu có cơ sở lý thuyết.",
+        "Quản lý bộ nhớ dự án nghiên cứu dài ngày và kiểm chứng trích dẫn."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub và lệnh cài.",
+        "Chạy `npx skills add KalarisLabs/research-agent-skills` hoặc chọn module cần dùng.",
+        "Áp dụng vào từng giai đoạn từ đặt giả thuyết đến phân tích dữ liệu."
+      ],
+      "faqs": [
+        {
+          "q": "Skill này có hỗ trợ ghi nhớ bối cảnh dự án dài ngày không?",
+          "a": "Có. Kết hợp cùng cấu trúc project memory giúp AI không quên các giả thuyết và biến số đã chốt ở các phiên làm việc trước."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": true
+    },
+    {
+      "slug": "obsidian-academic-second-brain",
+      "title": "Obsidian Official Skills (Second Brain & Study Vault)",
+      "categoryName": "Khóa luận & Giảng dạy ĐH",
+      "shortDesc": "Skill chính chủ từ Obsidian (~55.3K Stars, MIT) giúp sinh viên, giảng viên & nhà nghiên cứu xây dựng kho tri thức, giáo án và ghi chú liên kết.",
+      "tldrAnswer": "Obsidian Official Skills (obsidianmd/obsidian-skills, ~55.300+ GitHub Stars, giấy phép MIT) là bộ kỹ năng chính chủ từ đội ngũ Obsidian, giúp AI Agent tạo ghi chú học tập Markdown có liên kết hai chiều, bảng cơ sở dữ liệu (Bases) và sơ đồ tư duy JSON Canvas.",
+      "summary": "Dạy AI Agent thao tác chuẩn mực với Markdown, Obsidian Bases và JSON Canvas để biến tài liệu học tập rời rạc thành \"Bộ não thứ hai\".",
+      "authorOrg": "Obsidian Official",
+      "sourceRepo": "obsidianmd/obsidian-skills",
+      "sourceUrl": "https://github.com/obsidianmd/obsidian-skills",
+      "githubStars": "55,300+",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Antigravity",
+        "Cursor",
+        "Gemini Skills"
+      ],
+      "useCases": [
+        "Chuyển slide bài giảng và PDF môn học thành ghi chú ôn tập có backlinks.",
+        "Xây dựng cơ sở dữ liệu tài liệu tham khảo bằng Obsidian Bases cho luận văn.",
+        "Vẽ sơ đồ tư duy môn học và khung lý thuyết bằng JSON Canvas."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để lấy link GitHub `obsidianmd/obsidian-skills`.",
+        "Cài đặt qua `npx skills add obsidianmd/obsidian-skills` vào thư mục Obsidian Vault của bạn.",
+        "Yêu cầu AI tóm tắt bài giảng hoặc tạo sơ đồ Canvas ngay trong Vault."
+      ],
+      "faqs": [
+        {
+          "q": "Sinh viên không biết lập trình có dùng Obsidian Skills được không?",
+          "a": "Hoàn toàn được. Bạn chỉ cần copy file SKILL.md từ GitHub vào Gemini Skills hoặc Claude Projects để AI xuất ra ghi chú Markdown và file `.canvas` chuẩn cho Obsidian."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": true
+    },
+    {
+      "slug": "deep-paper-note-obsidian",
+      "title": "DeepPaperNote: Đọc sâu Bài báo & Liên kết Vault Nghiên cứu",
+      "categoryName": "Khóa luận & Giảng dạy ĐH",
+      "shortDesc": "Biến bài báo khoa học phức tạp thành ghi chú đọc sâu (~1.46K Stars, MIT), tự liên kết với các bài báo đã đọc và đề tài nghiên cứu của bạn.",
+      "tldrAnswer": "DeepPaperNote (917Dhj/DeepPaperNote, ~1.460+ GitHub Stars, giấy phép MIT) giúp AI Agent đọc sâu từng bài báo khoa học, bóc tách phương pháp và đóng góp cốt lõi, đồng thời liên kết trực tiếp với các bài báo sẵn có trong kho ghi chú nghiên cứu của bạn.",
+      "summary": "Giúp sinh viên làm khóa luận, học viên cao học và giảng viên đọc hiểu sâu paper theo đúng tư duy chuyên ngành thay vì tóm tắt hời hợt.",
+      "authorOrg": "917Dhj (Open Source)",
+      "sourceRepo": "917Dhj/DeepPaperNote",
+      "sourceUrl": "https://github.com/917Dhj/DeepPaperNote",
+      "githubStars": "1,460+",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Antigravity",
+        "Gemini Skills"
+      ],
+      "useCases": [
+        "Tạo phiếu đọc bài báo (Reading Note) chuẩn học thuật: Câu hỏi, Dữ liệu, Phương pháp, Hạn chế.",
+        "So sánh và nối link chéo giữa các bài báo cùng chủ đề trong Obsidian."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub `917Dhj/DeepPaperNote`.",
+        "Cài đặt via `npx skills add 917Dhj/DeepPaperNote` hoặc nạp `SKILL.md` vào Claude/Gemini.",
+        "Đính kèm file PDF bài báo kèm 2 dòng mô tả đề tài của bạn để tạo ghi chú."
+      ],
+      "faqs": [
+        {
+          "q": "Skill này khác gì với việc nhờ AI tóm tắt PDF thông thường?",
+          "a": "Tóm tắt thông thường chỉ gạch đầu dòng chung chung; DeepPaperNote đọc bài báo theo góc nhìn chuyên ngành của bạn và tạo liên kết chéo với các bài báo khác bạn đã đọc."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": true
+    },
+    {
+      "slug": "full-stack-teaching-skills",
+      "title": "Giáo viên & Giảng viên ĐH: Thiết kế Đề cương, Rubric & Đề thi",
+      "categoryName": "Khóa luận & Giảng dạy ĐH",
+      "shortDesc": "Bộ 3 Skill thiết kế dạy học chuẩn sư phạm (Apache-2.0): course-designer (đề cương theo thang Bloom), learning-assessor (đề thi/rubric) & giáo án.",
+      "tldrAnswer": "Teaching Skills (full-stack-skills/teaching-skills, giấy phép Apache-2.0) là bộ 3 kỹ năng sư phạm dành cho giáo viên và giảng viên đại học: thiết kế đề cương môn học chuẩn đầu ra Bloom (course-designer), xây dựng ma trận đề thi & rubric chấm điểm (learning-assessor) và soạn giáo án/case study.",
+      "summary": "Xây dựng chuyên biệt cho giáo viên phổ thông và giảng viên đại học áp dụng phương pháp Thiết kế ngược (Backward Design) và Học tập chủ động.",
+      "authorOrg": "Full-Stack Teaching Skills",
+      "sourceRepo": "full-stack-skills/teaching-skills",
+      "sourceUrl": "https://github.com/full-stack-skills/teaching-skills",
+      "githubStars": "Apache-2.0 Verified",
+      "license": "Apache-2.0",
+      "compatibleAgents": [
+        "Claude Code",
+        "Antigravity",
+        "Gemini Skills",
+        "ChatGPT Projects"
+      ],
+      "useCases": [
+        "Thiết kế đề cương chi tiết học phần (Syllabus) gắn chuẩn đầu ra CLO theo thang Bloom.",
+        "Lập ma trận đề thi trắc nghiệm/tự luận và bảng tiêu chí chấm điểm (Rubric) công bằng.",
+        "Soạn kịch bản thảo luận nhóm, bài tập tình huống (Case Study) và ghi chú bài giảng."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub `full-stack-skills/teaching-skills`.",
+        "Mở 3 thư mục `course-designer`, `learning-assessor`, `teaching-resource-generator`.",
+        "Nạp vào Gemini Skills, ChatGPT Projects hoặc Claude để thiết kế môn học mới."
+      ],
+      "faqs": [
+        {
+          "q": "Giáo viên THPT hoặc THCS có dùng bộ Skill này được không?",
+          "a": "Được. Nguyên lý thang đo nhận thức Bloom, thiết kế rubric chấm điểm và ma trận đề kiểm tra áp dụng tốt cho cả giáo dục phổ thông lẫn đại học."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": true
+    },
+    {
+      "slug": "harness-zotero-office-academic",
+      "title": "Zotero + Office + 27 Academic Skills Hub",
+      "categoryName": "Khóa luận & Giảng dạy ĐH",
+      "shortDesc": "Trung tâm điều phối AI Agent (~3.29K Stars, MIT) kết nối Zotero, MS Office/WPS, chuyển sơ đồ SVG sang PowerPoint và 27 kỹ năng học thuật.",
+      "tldrAnswer": "Harness Anything (yb2460/harness-anything, ~3.290+ GitHub Stars, giấy phép MIT) tích hợp Zotero, MS Office/WPS, công cụ chuyển đổi sơ đồ SVG sang PowerPoint (.pptx) và 27 kỹ năng học thuật giúp giảng viên và sinh viên tự động hóa toàn bộ quy trình tài liệu.",
+      "summary": "Giải quyết bài toán thực tế của giảng viên và nghiên cứu sinh: kết nối phần mềm quản lý tài liệu Zotero với Word/PowerPoint tự động.",
+      "authorOrg": "yb2460 (Open Source)",
+      "sourceRepo": "yb2460/harness-anything",
+      "sourceUrl": "https://github.com/yb2460/harness-anything",
+      "githubStars": "3,290+",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Antigravity",
+        "Cursor"
+      ],
+      "useCases": [
+        "Kết nối AI Agent tra cứu và trích xuất tài liệu từ thư viện Zotero.",
+        "Chuyển đổi sơ đồ kiến trúc/mô hình dạng SVG thành slide PowerPoint chỉnh sửa được.",
+        "Tự động hóa thao tác trên Word, Excel, PowerPoint với 27 academic skills."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub `yb2460/harness-anything`.",
+        "Clone repo hoặc trích xuất các thư mục trong 27 academic skills.",
+        "Kết nối Zotero hoặc chạy chuyển đổi SVG-to-PPTX cho bài giảng/bảo vệ."
+      ],
+      "faqs": [
+        {
+          "q": "Skill này có giúp sửa chữ trong sơ đồ khi xuất sang PowerPoint không?",
+          "a": "Có. Nhờ chuyển đổi SVG sang đối tượng vector gốc của PowerPoint, giảng viên và sinh viên có thể click sửa trực tiếp chữ và màu sắc trên slide."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": true
+    },
+    {
+      "slug": "letitbk-academic-starter-kit",
+      "title": "Academic AI Starter Kit cho Giảng viên & Nghiên cứu sinh",
+      "categoryName": "Khóa luận & Giảng dạy ĐH",
+      "shortDesc": "Bộ khởi đầu chuẩn mực cho nhà nghiên cứu mới dùng AI Agent (~220+ Stars, MIT): thiết lập an toàn, rà soát chéo đa mô hình & quản lý nhiều đề tài.",
+      "tldrAnswer": "Academic AI Starter Kit (letitbk/claude-academic-setup, ~220+ GitHub Stars, giấy phép MIT) cung cấp bộ kỹ năng nền tảng, cấu hình bảo vệ tệp nghiên cứu an toàn và quy trình đối chiếu chéo đa mô hình (Claude + Codex/Gemini) dành cho giảng viên và nghiên cứu sinh.",
+      "summary": "Hướng dẫn từng bước cho giảng viên và nghiên cứu sinh thiết lập môi trường AI Agent an toàn, không mất dữ liệu và kiểm chứng chéo kết quả.",
+      "authorOrg": "letitbk (Open Source)",
+      "sourceRepo": "letitbk/claude-academic-setup",
+      "sourceUrl": "https://github.com/letitbk/claude-academic-setup",
+      "githubStars": "220+",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Codex",
+        "Antigravity"
+      ],
+      "useCases": [
+        "Thiết lập quy tắc bảo vệ thư mục dữ liệu gốc (Read-only data guardrails).",
+        "Quy trình dùng mô hình AI thứ hai phản biện lại bản nháp do mô hình thứ nhất viết."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub `letitbk/claude-academic-setup`.",
+        "Tham khảo cấu hình an toàn và bộ core skills đi kèm.",
+        "Áp dụng vào thư mục chứa các bài báo hoặc giáo trình đang biên soạn."
+      ],
+      "faqs": [
+        {
+          "q": "Cross-model review là gì và tại sao hữu ích trong NCKH?",
+          "a": "Là kỹ thuật dùng một AI (ví dụ Gemini hoặc Codex) kiểm tra chéo lập luận và code thống kê do một AI khác (ví dụ Claude) tạo ra, giúp phát hiện điểm mù và lỗi sai sớm."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": true
+    },
+    {
+      "slug": "huggingface-official-skills",
+      "title": "Hugging Face Official AI & ML Skills",
+      "categoryName": "Khoa học Dữ liệu, AI & Trực quan hóa",
+      "shortDesc": "Bộ Skill chính chủ từ Hugging Face (~11.4K Stars, Apache-2.0) giúp AI Agent khai thác kho mô hình mở, dataset và thực nghiệm Machine Learning.",
+      "tldrAnswer": "Hugging Face Official Skills (huggingface/skills, ~11.400+ GitHub Stars, giấy phép Apache-2.0) là bộ kỹ năng chính chủ từ Hugging Face giúp AI Agent tra cứu dataset học thuật, thử nghiệm mô hình ngôn ngữ mở và thiết lập pipeline Machine Learning chuẩn xác.",
+      "summary": "Kết nối AI Agent trực tiếp với hệ sinh thái Hugging Face Hub để tìm tập dữ liệu, đánh giá mô hình và chạy fine-tuning chuẩn xác.",
+      "authorOrg": "Hugging Face Official",
+      "sourceRepo": "huggingface/skills",
+      "sourceUrl": "https://github.com/huggingface/skills",
+      "githubStars": "11,400+",
+      "license": "Apache-2.0",
+      "compatibleAgents": [
+        "Claude Code",
+        "Antigravity",
+        "Cursor",
+        "Gemini CLI"
+      ],
+      "useCases": [
+        "Tìm kiếm và tiền xử lý tập dữ liệu công khai trên Hugging Face Datasets.",
+        "Viết script huấn luyện và đánh giá mô hình NLP / FinBERT bằng chuẩn mới nhất."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub `huggingface/skills`.",
+        "Cài đặt qua `npx skills add huggingface/skills`.",
+        "Yêu cầu Agent tra cứu dataset hoặc dựng pipeline thử nghiệm mô hình."
+      ],
+      "faqs": [
+        {
+          "q": "Skill này có giúp tìm dataset kinh tế/tài chính mở trên Hugging Face không?",
+          "a": "Có. Agent có thể lọc và đọc thẻ dữ liệu (dataset card) để chọn bộ dữ liệu phù hợp với bài toán phân tích cảm xúc tài chính hoặc dự báo chuỗi thời gian."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": true
+    },
+    {
+      "slug": "excalidraw-diagram-skill",
+      "title": "Excalidraw Diagram & Architecture Sketcher",
+      "categoryName": "Khoa học Dữ liệu, AI & Trực quan hóa",
+      "shortDesc": "Vẽ sơ đồ kiến trúc, khung khái niệm nghiên cứu và lưu đồ bài giảng phong cách Excalidraw (~5.37K Stars) có vòng tự sửa lỗi hiển thị.",
+      "tldrAnswer": "Excalidraw Diagram Skill (coleam00/excalidraw-diagram-skill, ~5.370+ GitHub Stars) dạy AI Agent tạo sơ đồ tư duy, khung mô hình nghiên cứu và lưu đồ giảng dạy chuẩn Excalidraw từ mô tả tự nhiên, tự động kiểm tra bố cục tránh chồng chéo chữ.",
+      "summary": "Biến mô tả văn bản thành file sơ đồ Excalidraw đẹp mắt, không bị đè chữ hay lệch mũi tên nhờ vòng kiểm tra hình ảnh.",
+      "authorOrg": "Cole Medin (coleam00)",
+      "sourceRepo": "coleam00/excalidraw-diagram-skill",
+      "sourceUrl": "https://github.com/coleam00/excalidraw-diagram-skill",
+      "githubStars": "5,370+",
+      "license": "Open Source",
+      "compatibleAgents": [
+        "Claude Code",
+        "Antigravity",
+        "Cursor",
+        "Gemini Skills"
+      ],
+      "useCases": [
+        "Vẽ sơ đồ khung khái niệm (Conceptual Framework) và quy trình nghiên cứu.",
+        "Minh họa kiến trúc hệ thống, luồng dữ liệu cho bài giảng và đồ án CNTT/Kinh tế số."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub `coleam00/excalidraw-diagram-skill`.",
+        "Cài đặt vào dự án hoặc copy quy tắc tạo JSON Excalidraw.",
+        "Mở file `.excalidraw` xuất ra trực tiếp trên excalidraw.com để chỉnh sửa hoặc xuất PNG/SVG."
+      ],
+      "faqs": [
+        {
+          "q": "File xuất ra có mở chỉnh sửa lại được trên web Excalidraw không?",
+          "a": "Có. Chỉ cần kéo thả file `.excalidraw` vào `excalidraw.com` là bạn có thể chỉnh màu, di chuyển khối và xuất ảnh độ nét cao."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "anthropic-claude-cookbooks-skills",
+      "title": "Anthropic Claude Cookbooks (RAG, Data & Multimodal)",
+      "categoryName": "Khoa học Dữ liệu, AI & Trực quan hóa",
+      "shortDesc": "Kho mẫu thực hành chính chủ Anthropic (~55.4K Stars, MIT) về RAG, trích xuất bảng biểu PDF/ảnh, đánh giá LLM và phân tích dữ liệu.",
+      "tldrAnswer": "Anthropic Claude Cookbooks (anthropics/claude-cookbooks, ~55.400+ GitHub Stars, giấy phép MIT) cung cấp bộ công thức thực chiến chính chủ về trích xuất dữ liệu có cấu trúc từ PDF/biểu đồ, xây dựng hệ thống RAG chính xác và đánh giá chất lượng mô hình (Evals).",
+      "summary": "Tập hợp các notebook và công thức chuẩn mực nhất từ đội ngũ kỹ sư Anthropic để xây dựng ứng dụng AI xử lý dữ liệu và tài liệu thực tế.",
+      "authorOrg": "Anthropic Official",
+      "sourceRepo": "anthropics/claude-cookbooks",
+      "sourceUrl": "https://github.com/anthropics/claude-cookbooks",
+      "githubStars": "55,400+",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Antigravity",
+        "Cursor",
+        "Jupyter"
+      ],
+      "useCases": [
+        "Xây dựng chatbot tra cứu tài liệu nội bộ (RAG) có trích dẫn nguồn chính xác.",
+        "Đọc hiểu biểu đồ tài chính dạng ảnh/PDF và xuất ra JSON/CSV."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub `anthropics/claude-cookbooks`.",
+        "Chọn thư mục bài toán tương ứng (RAG, Classification, Summarization, Multimodal).",
+        "Áp dụng kiến trúc mẫu vào đồ án hoặc sản phẩm AI của bạn."
+      ],
+      "faqs": [
+        {
+          "q": "Người dùng Gemini hoặc OpenAI có học theo kiến trúc trong Cookbooks được không?",
+          "a": "Có. Tư duy thiết kế Prompt Caching, Contextual Retrieval (RAG) và LLM-as-a-Judge trong repo này áp dụng hiệu quả cho mọi mô hình AI hiện đại."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": true
+    },
+    {
+      "slug": "voltagent-awesome-agent-skills",
+      "title": "VoltAgent Awesome Agent Skills (1,000+ Official & Community)",
+      "categoryName": "Khoa học Dữ liệu, AI & Trực quan hóa",
+      "shortDesc": "Thư viện tuyển chọn hơn 1,000 Agent Skills (~37.6K Stars, MIT) từ các đội ngũ kỹ thuật uy tín cho Python, SQL, Data Visualization & AI.",
+      "tldrAnswer": "VoltAgent Awesome Agent Skills (VoltAgent/awesome-agent-skills, ~37.600+ GitHub Stars, giấy phép MIT) tổng hợp hơn 1.000 kỹ năng SKILL.md chất lượng cao từ các đội phát triển chính thức và cộng đồng, phủ rộng phân tích dữ liệu Python/SQL, trực quan hóa và tự động hóa.",
+      "summary": "Danh mục chuẩn hóa giúp lập trình viên, nhà phân tích dữ liệu và giảng viên tìm nhanh skill sạch từ các nguồn đã kiểm duyệt.",
+      "authorOrg": "VoltAgent",
+      "sourceRepo": "VoltAgent/awesome-agent-skills",
+      "sourceUrl": "https://github.com/VoltAgent/awesome-agent-skills",
+      "githubStars": "37,600+",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Codex",
+        "Gemini CLI",
+        "Cursor",
+        "Antigravity"
+      ],
+      "useCases": [
+        "Tra cứu các skill phân tích dữ liệu Pandas, SQL và trực quan hóa biểu đồ.",
+        "Tìm bộ skill chính chủ theo từng framework công nghệ đang học."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub `VoltAgent/awesome-agent-skills`.",
+        "Tìm đúng danh mục công nghệ hoặc dữ liệu bạn đang cần.",
+        "Cài đặt skill con tương ứng vào AI Agent."
+      ],
+      "faqs": [
+        {
+          "q": "Kho VoltAgent khác gì với các skill đơn lẻ?",
+          "a": "Đây là bản đồ tập hợp hơn 1.000 skill đã được phân nhóm theo lĩnh vực, giúp bạn tiết kiệm thời gian tự tìm kiếm rời rạc trên GitHub."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "sickn33-agentic-awesome-skills",
+      "title": "Agentic Awesome Skills (3,000+ Skills & Local Discovery)",
+      "categoryName": "Khoa học Dữ liệu, AI & Trực quan hóa",
+      "shortDesc": "Kho 3,000+ Agent Skills tái sử dụng (~50.6K Stars, MIT) kèm công cụ tìm kiếm danh mục cục bộ và xem trước kế hoạch (plan preview).",
+      "tldrAnswer": "Agentic Awesome Skills (sickn33/agentic-awesome-skills, ~50.600+ GitHub Stars, giấy phép MIT) cung cấp hơn 3.000 kỹ năng tái sử dụng cùng trình quản lý danh mục cục bộ AAS Core, cho phép tìm kiếm và xem trước kế hoạch trước khi chạy trên Claude, Cursor và Gemini CLI.",
+      "summary": "Hệ thống AAS Core giúp bạn quản lý, tìm kiếm và kích hoạt chọn lọc hàng nghìn kỹ năng trên Claude Code, Codex, Cursor và Gemini CLI.",
+      "authorOrg": "sickn33 (Open Source)",
+      "sourceRepo": "sickn33/agentic-awesome-skills",
+      "sourceUrl": "https://github.com/sickn33/agentic-awesome-skills",
+      "githubStars": "50,600+",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Gemini CLI",
+        "Antigravity"
+      ],
+      "useCases": [
+        "Tìm nhanh kỹ năng phù hợp cho bài toán dữ liệu, tự động hóa hoặc lập trình.",
+        "Xem trước kế hoạch thực thi (plan preview) trước khi Agent sửa tệp."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub `sickn33/agentic-awesome-skills`.",
+        "Cài đặt qua `npx skills add sickn33/agentic-awesome-skills`.",
+        "Dùng lệnh tìm kiếm để nạp đúng 2–3 skill cần thiết cho phiên làm việc."
+      ],
+      "faqs": [
+        {
+          "q": "Cài kho 3,000+ skill có làm chậm AI Agent không?",
+          "a": "Không nếu bạn dùng trình tìm kiếm danh mục cục bộ (AAS Core) để chỉ nạp đúng các skill khớp với yêu cầu hiện tại."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "phuryn-pm-skills",
+      "title": "PM Skills Marketplace (100+ Product Strategy & Growth)",
+      "categoryName": "Nghề nghiệp, Sáng tạo & Năng suất",
+      "shortDesc": "Kho Product Management Skills nổi tiếng nhất GitHub (~28.4K Stars, MIT): Discovery, viết PRD, User Stories, Định vị & Tăng trưởng.",
+      "tldrAnswer": "PM Skills Marketplace (phuryn/pm-skills, ~28.400+ GitHub Stars, giấy phép MIT) cung cấp hơn 100 kỹ năng Quản trị Sản phẩm (Product Management) từ nghiên cứu người dùng (Discovery), viết tài liệu PRD, ưu tiên tính năng đến chiến lược ra mắt sản phẩm.",
+      "summary": "Trang bị cho sinh viên Quản trị/Kinh tế số, Product Manager và Founder hơn 100 kỹ năng thực chiến từ ý tưởng đến ra mắt sản phẩm.",
+      "authorOrg": "Paweł Huryn (phuryn)",
+      "sourceRepo": "phuryn/pm-skills",
+      "sourceUrl": "https://github.com/phuryn/pm-skills",
+      "githubStars": "28,400+",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Antigravity",
+        "Cursor",
+        "Gemini Skills",
+        "ChatGPT Projects"
+      ],
+      "useCases": [
+        "Nghiên cứu nhu cầu khách hàng (Customer Discovery) và xây dựng Value Proposition.",
+        "Viết tài liệu đặc tả sản phẩm (PRD), User Stories và bảng ưu tiên RICE/ICE.",
+        "Lập chiến lược Go-to-Market cho sản phẩm số mới."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub `phuryn/pm-skills`.",
+        "Cài qua CLI hoặc copy `SKILL.md` vào ChatGPT Projects / Gemini Skills.",
+        "Chạy quy trình từ Discovery đến viết PRD cho dự án của bạn."
+      ],
+      "faqs": [
+        {
+          "q": "Người không học IT có dùng PM Skills để làm đồ án kinh doanh được không?",
+          "a": "Hoàn toàn được. Hơn 70% kỹ năng trong kho tập trung vào tư duy kinh doanh, phân tích thị trường, chiến lược sản phẩm và trải nghiệm người dùng."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "remotion-video-skills",
+      "title": "Remotion Official Video Skills (Video Bài giảng & Biểu đồ động)",
+      "categoryName": "Nghề nghiệp, Sáng tạo & Năng suất",
+      "shortDesc": "Skill chính chủ từ Remotion (~8.48K Stars) giúp AI Agent lập trình video bài giảng, biểu đồ chuyển động và phụ đề tự động bằng React.",
+      "tldrAnswer": "Remotion Official Video Skills (remotion-dev/skills, ~8.480+ GitHub Stars) là bộ kỹ năng chính chủ dạy AI Agent dựng video bài giảng, hoạt họa biểu đồ số liệu và phụ đề đồng bộ bằng React + TypeScript rồi render ra file MP4 chuyên nghiệp.",
+      "summary": "Giải pháp đột phá cho giảng viên, nhà sáng tạo nội dung giáo dục và kỹ sư muốn xuất video MP4 sắc nét trực tiếp từ code React.",
+      "authorOrg": "Remotion Official",
+      "sourceRepo": "remotion-dev/skills",
+      "sourceUrl": "https://github.com/remotion-dev/skills",
+      "githubStars": "8,480+",
+      "license": "Open Source",
+      "compatibleAgents": [
+        "Claude Code",
+        "Antigravity",
+        "Cursor"
+      ],
+      "useCases": [
+        "Tạo video hoạt họa giải thích khái niệm kinh tế, tài chính và công nghệ.",
+        "Tự động đồng bộ phụ đề (Captions) và biểu đồ chuyển động theo dữ liệu thật."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub `remotion-dev/skills`.",
+        "Cài đặt `npx skills add remotion-dev/skills` trong dự án Remotion.",
+        "Mô tả kịch bản video bài giảng để AI dựng từng scene React."
+      ],
+      "faqs": [
+        {
+          "q": "Skill này có tạo được phụ đề tự động cho video bài giảng không?",
+          "a": "Có. Bộ skill tích hợp sẵn hướng dẫn render và tạo hiệu ứng hoạt họa phụ đề (captions) chuẩn xác."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "proficiently-resume-career-skills",
+      "title": "ATS Resume Tailoring & Career Interview Prep",
+      "categoryName": "Nghề nghiệp, Sáng tạo & Năng suất",
+      "shortDesc": "Tối ưu CV theo từng mô tả công việc (JD) chuẩn hệ thống lọc ATS, viết Cover Letter và luyện phỏng vấn STAR không bịa đặt số liệu.",
+      "tldrAnswer": "ATS Resume Tailoring & Career Prep kết hợp hai kho kỹ năng uy tín (proficiently-claude-skills và resume-tailoring-skill, MIT) giúp sinh viên và ứng viên đối chiếu CV gốc với tin tuyển dụng (JD), tối ưu từ khóa vượt lọc ATS và luyện trả lời phỏng vấn STAR trung thực.",
+      "summary": "Kết hợp `proficientlyjobs/proficiently-claude-skills` (~477 Stars) và `amanattar/resume-tailoring-skill` (MIT) dành cho sinh viên sắp tốt nghiệp & người đi làm.",
+      "authorOrg": "Proficiently & Aman Attar",
+      "sourceRepo": "proficientlyjobs/proficiently-claude-skills",
+      "sourceUrl": "https://github.com/proficientlyjobs/proficiently-claude-skills",
+      "githubStars": "477+ & 136+",
+      "license": "MIT / Open Source",
+      "compatibleAgents": [
+        "Claude Code",
+        "Antigravity",
+        "Gemini Skills",
+        "ChatGPT Projects"
+      ],
+      "useCases": [
+        "Chấm điểm mức độ khớp giữa CV hiện tại và Job Description (JD) mục tiêu.",
+        "Viết lại các gạch đầu dòng kinh nghiệm theo công thức Action – Metric – Result.",
+        "Mô phỏng phỏng vấn hành vi theo phương pháp STAR và viết Cover Letter."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub `proficiently-claude-skills` và `resume-tailoring-skill`.",
+        "Nạp `SKILL.md` vào Gemini Skills, ChatGPT Projects hoặc Claude.",
+        "Gửi kèm CV gốc và link/nội dung JD vị trí muốn ứng tuyển."
+      ],
+      "faqs": [
+        {
+          "q": "Chuẩn ATS khi viết CV nghĩa là gì?",
+          "a": "ATS (Applicant Tracking System) là phần mềm lọc hồ sơ tự động của nhà tuyển dụng. Skill giúp trình bày CV 1 cột sạch sẽ, đúng từ khóa chuyên môn để không bị máy đọc lỗi."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "composio-awesome-claude-skills",
+      "title": "Composio Awesome Claude Skills (80.7K Stars Mega Directory)",
+      "categoryName": "Nghề nghiệp, Sáng tạo & Năng suất",
+      "shortDesc": "Danh mục Claude Skills lớn bậc nhất GitHub (~80.7K Stars) tổng hợp công cụ tự động hóa văn phòng, Notion, Workspace, nghiên cứu & năng suất.",
+      "tldrAnswer": "Composio Awesome Claude Skills (ComposioHQ/awesome-claude-skills, ~80.700+ GitHub Stars) là một trong những thư mục tuyển chọn Agent Skills lớn nhất trên GitHub, tổng hợp các kỹ năng và công cụ kết nối Notion, Google Workspace, Slack, nghiên cứu và năng suất cá nhân.",
+      "summary": "Kho tuyển chọn hàng đầu của ComposioHQ giúp cá nhân, giảng viên và đội nhóm tìm đúng kỹ năng tự động hóa công việc hằng ngày.",
+      "authorOrg": "ComposioHQ",
+      "sourceRepo": "ComposioHQ/awesome-claude-skills",
+      "sourceUrl": "https://github.com/ComposioHQ/awesome-claude-skills",
+      "githubStars": "80,700+",
+      "license": "Open Source",
+      "compatibleAgents": [
+        "Claude Code",
+        "Claude Web",
+        "Antigravity",
+        "Cursor",
+        "Gemini Skills"
+      ],
+      "useCases": [
+        "Tìm nhanh các skill tự động hóa Google Workspace, Notion và ghi chú công việc.",
+        "Khám phá các bộ workflow cộng đồng đã được kiểm duyệt độ phổ biến."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để truy cập `ComposioHQ/awesome-claude-skills`.",
+        "Chọn nhóm công việc (Productivity, Writing, Research, Office).",
+        "Copy file `SKILL.md` của công cụ bạn thích vào Gemini, ChatGPT hoặc Claude."
+      ],
+      "faqs": [
+        {
+          "q": "Người không biết lập trình có khai thác được kho 80.7K Stars này không?",
+          "a": "Có. Rất nhiều skill trong danh mục chỉ là file hướng dẫn Markdown (`SKILL.md`) dùng trực tiếp trên Gemini Skills, ChatGPT Projects và Claude Web."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "zarazhangrui-frontend-slides",
+      "title": "Frontend Slides (Slide Trình chiếu Web Sắc nét)",
+      "categoryName": "Thiết kế PowerPoint & Slide",
+      "shortDesc": "Kho Skill làm slide nổi tiếng nhất GitHub (~33.3K Stars, MIT): biến AI Agent thành nhà thiết kế slide tương tác đẹp chuẩn tạp chí ngay trên trình duyệt.",
+      "tldrAnswer": "Frontend Slides (zarazhangrui/frontend-slides, ~33.300+ GitHub Stars, giấy phép MIT) là bộ kỹ năng thiết kế slide phổ biến nhất trên GitHub, giúp AI Agent tạo ra các bài thuyết trình HTML/CSS chuẩn thẩm mỹ tạp chí, mượt mà trên mọi màn hình mà không cần cài phần mềm phức tạp.",
+      "summary": "Khai thác sức mạnh HTML/CSS của AI Agent để tạo bộ slide thuyết trình có hoạt họa mượt, responsive và xuất ra file tự chạy độc lập.",
+      "authorOrg": "Zara Zhang (zarazhangrui)",
+      "sourceRepo": "zarazhangrui/frontend-slides",
+      "sourceUrl": "https://github.com/zarazhangrui/frontend-slides",
+      "githubStars": "33,300+",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Antigravity",
+        "Cursor",
+        "Codex",
+        "Gemini Skills"
+      ],
+      "useCases": [
+        "Thiết kế Pitch Deck khởi nghiệp, slide giới thiệu dự án hoặc bài giảng tương tác.",
+        "Chuyển đổi nội dung báo cáo dài thành slide cô đọng, giàu phân cấp thị giác."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub `zarazhangrui/frontend-slides`.",
+        "Cài qua `npx skills add zarazhangrui/frontend-slides` hoặc nạp `SKILL.md` vào Gemini/Claude.",
+        "Nhập chủ đề, số lượng slide và phong cách màu sắc để AI tạo deck."
+      ],
+      "faqs": [
+        {
+          "q": "Làm sao để chia sẻ slide HTML tạo bởi Frontend Slides cho người khác xem?",
+          "a": "File đầu ra thường là một tệp HTML duy nhất tự chứa (self-contained), bạn có thể gửi qua Zalo/Email để mở thẳng bằng trình duyệt hoặc xuất sang PDF."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "huashu-design-pptx",
+      "title": "Huashu Design: Thiết kế PPTX Chỉnh sửa được & 92 Style",
+      "categoryName": "Thiết kế PowerPoint & Slide",
+      "shortDesc": "Skill thiết kế đa năng (~31.3K Stars, MIT) với thư viện 92 phong cách có ảnh mẫu, hỗ trợ xuất PowerPoint (.pptx) chỉnh sửa trực tiếp & Infographic.",
+      "tldrAnswer": "Huashu Design (alchaincyf/huashu-design, ~31.300+ GitHub Stars, giấy phép MIT) cung cấp thư viện 92 phong cách thị giác cùng quy trình tạo bài thuyết trình PowerPoint (.pptx) chỉnh sửa được hoàn toàn, kèm Infographic và sơ đồ minh họa.",
+      "summary": "Cho phép người dùng chọn 3 trong 6 hướng thiết kế trước khi xuất ra file PowerPoint `.pptx` có thể chỉnh sửa từng khung chữ và hình ảnh.",
+      "authorOrg": "alchaincyf (Open Source)",
+      "sourceRepo": "alchaincyf/huashu-design",
+      "sourceUrl": "https://github.com/alchaincyf/huashu-design",
+      "githubStars": "31,300+",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Antigravity"
+      ],
+      "useCases": [
+        "Thiết kế PowerPoint thuyết trình doanh nghiệp, Infographic và slide báo cáo.",
+        "Chọn nhanh tông màu và bố cục từ 92 phong cách có sẵn."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub `alchaincyf/huashu-design`.",
+        "Cài đặt qua `npx skills add alchaincyf/huashu-design`.",
+        "Chọn phong cách từ thư viện 92 mẫu và yêu cầu xuất file `.pptx`."
+      ],
+      "faqs": [
+        {
+          "q": "File .pptx xuất ra có sửa lại được chữ trên PowerPoint không?",
+          "a": "Có. Bộ skill được thiết kế để tạo ra các đối tượng chữ và khối hình gốc có thể chỉnh sửa trực tiếp trong Microsoft PowerPoint."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "genspark-genoffice-pptx",
+      "title": "GenOffice AI Suite (Tạo & Sửa File .PPTX / .DOCX Local)",
+      "categoryName": "Thiết kế PowerPoint & Slide",
+      "shortDesc": "Bộ Office mã nguồn mở (~13.2K Stars, Apache-2.0) kèm CLI & Agent Skill giúp AI tạo và chỉnh sửa trực tiếp file PowerPoint (.pptx), Word & Excel.",
+      "tldrAnswer": "GenOffice (genspark-ai/genoffice, ~13.200+ GitHub Stars, giấy phép Apache-2.0) là bộ ứng dụng văn phòng mã nguồn mở tích hợp CLI và Agent Skill, giúp AI Agent tạo mới và chỉnh sửa trực tiếp các file PowerPoint (.pptx), Word và Excel chạy cục bộ với API Key cá nhân.",
+      "summary": "Giải pháp trọn gói của Genspark AI cho phép Claude Code, Cursor và Codex thao tác trực tiếp trên file `.pptx` thật ngay trên máy tính.",
+      "authorOrg": "Genspark AI",
+      "sourceRepo": "genspark-ai/genoffice",
+      "sourceUrl": "https://github.com/genspark-ai/genoffice",
+      "githubStars": "13,200+",
+      "license": "Apache-2.0",
+      "compatibleAgents": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Antigravity"
+      ],
+      "useCases": [
+        "Tạo mới và chỉnh sửa trực tiếp file `.pptx`, `.docx`, `.xlsx` trên máy Windows/macOS/Linux.",
+        "Dùng API Key cá nhân (BYOK) để AI thiết kế lại slide cũ."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub `genspark-ai/genoffice`.",
+        "Cài đặt GenOffice hoặc CLI theo hướng dẫn trong README.",
+        "Kết nối API Key cá nhân để tạo/sửa file `.pptx`."
+      ],
+      "faqs": [
+        {
+          "q": "GenOffice có miễn phí không?",
+          "a": "Có. Phần mềm và Agent Skill đi kèm được phát hành miễn phí theo giấy phép Apache-2.0, bạn tự dùng API Key cá nhân (BYOK)."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "dashi-ppt-skill",
+      "title": "Dashi PPT Skill (Chỉnh sửa Trực tiếp & Xuất PPTX / PDF)",
+      "categoryName": "Thiết kế PowerPoint & Slide",
+      "shortDesc": "Skill tạo bài thuyết trình (~11.4K Stars, AGPL-3.0) cho phép chỉnh sửa trực quan ngay trên trình duyệt rồi xuất ra PPTX, PDF hoặc HTML.",
+      "tldrAnswer": "Dashi PPT Skill (chuspeeism/dashi-ppt-skill, ~11.400+ GitHub Stars, giấy phép AGPL-3.0) giúp AI Agent sinh bộ slide theo nhiều chủ đề thẩm mỹ, cho phép bạn tinh chỉnh trực tiếp trên trình duyệt và xuất ra định dạng PowerPoint (.pptx), PDF hoặc HTML.",
+      "summary": "Giải quyết bài toán khó chịu nhất khi làm slide bằng AI: chỉnh sửa lại từng chi tiết trực tiếp trên trình duyệt trước khi tải file PowerPoint `.pptx`.",
+      "authorOrg": "chuspeeism (Open Source)",
+      "sourceRepo": "chuspeeism/dashi-ppt-skill",
+      "sourceUrl": "https://github.com/chuspeeism/dashi-ppt-skill",
+      "githubStars": "11,400+",
+      "license": "AGPL-3.0",
+      "compatibleAgents": [
+        "Claude Code",
+        "Antigravity",
+        "Cursor",
+        "Codex"
+      ],
+      "useCases": [
+        "Sinh nhanh slide thuyết trình nhiều chủ đề màu sắc và xuất sang `.pptx` / `.pdf`.",
+        "Chỉnh sửa trực tiếp nội dung và bố cục trên trình duyệt không cần biết code."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub `chuspeeism/dashi-ppt-skill`.",
+        "Cài đặt skill via `npx skills add chuspeeism/dashi-ppt-skill`.",
+        "Sinh slide, chỉnh sửa trực quan trên trình duyệt và bấm Export PPTX."
+      ],
+      "faqs": [
+        {
+          "q": "Dashi PPT Skill có xuất được sang PDF để gửi email không?",
+          "a": "Có. Ngoài PowerPoint (.pptx) và HTML, bạn có thể xuất trực tiếp sang PDF chuẩn tỷ lệ 16:9."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "academic-pptx-defense",
+      "title": "Academic PPTX (Slide Bảo vệ Khóa luận, Luận án & Hội thảo)",
+      "categoryName": "Thiết kế PowerPoint & Slide",
+      "shortDesc": "Skill chuyên biệt cho Slide Học thuật (~1.74K Stars, MIT): bảo vệ khóa luận/luận án, báo cáo hội nghị khoa học với Action Titles & chuẩn trích dẫn.",
+      "tldrAnswer": "Academic PPTX Skill (Gabberflast/academic-pptx-skill, ~1.740+ GitHub Stars, giấy phép MIT) chuyên tạo slide bảo vệ khóa luận, luận án tiến sĩ và báo cáo hội thảo khoa học, bắt buộc dùng tiêu đề hành động (Action Titles), kỷ luật trình bày biểu đồ và trích dẫn nguồn chuẩn.",
+      "summary": "Hoạt động song hành cùng `pptx` của Anthropic, áp đặt kỷ luật lập luận học thuật, trình bày bảng biểu và trích dẫn nguồn rõ ràng trên từng slide.",
+      "authorOrg": "Gabberflast (Open Source)",
+      "sourceRepo": "Gabberflast/academic-pptx-skill",
+      "sourceUrl": "https://github.com/Gabberflast/academic-pptx-skill",
+      "githubStars": "1,740+",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Antigravity",
+        "Cursor",
+        "Gemini Skills",
+        "ChatGPT Projects"
+      ],
+      "useCases": [
+        "Chuyển bản thảo khóa luận, luận văn, luận án thành deck 12–15 slide bảo vệ trước hội đồng.",
+        "Thiết kế slide báo cáo hội thảo khoa học quốc tế (Conference Talk) đúng chuẩn trích dẫn."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub `Gabberflast/academic-pptx-skill`.",
+        "Cài đặt cùng với `anthropics/skills` (pptx) hoặc copy `SKILL.md` vào Gemini/Claude.",
+        "Đính kèm tóm tắt khóa luận/bài báo và yêu cầu dựng bộ slide bảo vệ."
+      ],
+      "faqs": [
+        {
+          "q": "Action Title trên slide học thuật là gì?",
+          "a": "Thay vì đặt tiêu đề slide là \"Kết quả hồi quy\", Action Title viết thẳng thông điệp chính: \"Niềm tin số làm tăng ý định sử dụng FinTech thêm 34% (p < 0.01)\" — giúp hội đồng nắm ý ngay lập tức."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": true
+    },
+    {
+      "slug": "slides-maker-editable-pptx",
+      "title": "Slides Maker: Bài báo → PPTX Native Charts & Animations",
+      "categoryName": "Thiết kế PowerPoint & Slide",
+      "shortDesc": "Chuyển bài báo, code và tài liệu thành file PPTX chỉnh sửa gốc (~715 Stars, MIT): có biểu đồ Native, công thức toán, Speaker Notes & Animation.",
+      "tldrAnswer": "Slides Maker (addsumtech/slides_maker, ~715+ GitHub Stars, giấy phép MIT) biến bài báo khoa học, mã nguồn hoặc tài liệu kỹ thuật thành file PowerPoint (.pptx) chỉnh sửa gốc hoàn toàn, bao gồm biểu đồ native, công thức toán học, ghi chú diễn giả (Speaker Notes) và hiệu ứng click-build.",
+      "summary": "Tích hợp quy trình tự kiểm duyệt (critic review) trước khi xuất file PowerPoint, hỗ trợ cả hiệu ứng bấm chuột và ghi chú diễn giả.",
+      "authorOrg": "addsumtech (Open Source)",
+      "sourceRepo": "addsumtech/slides_maker",
+      "sourceUrl": "https://github.com/addsumtech/slides_maker",
+      "githubStars": "715+",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Codex",
+        "Antigravity",
+        "Cursor"
+      ],
+      "useCases": [
+        "Chuyển bài báo PDF hoặc tài liệu kỹ thuật thành slide bài giảng có Speaker Notes.",
+        "Tạo biểu đồ PowerPoint native (sửa được số liệu trong Excel nhúng) và công thức toán."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub `addsumtech/slides_maker`.",
+        "Cài đặt qua `npx skills add addsumtech/slides_maker`.",
+        "Cung cấp file bài báo hoặc tài liệu nguồn để xuất deck `.pptx`."
+      ],
+      "faqs": [
+        {
+          "q": "Skill này có tạo sẵn ghi chú thuyết trình (Speaker Notes) cho từng slide không?",
+          "a": "Có. Mỗi slide xuất ra đều có thể kèm phần Speaker Notes chi tiết để giảng viên hoặc sinh viên luyện tập trước khi trình bày."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": true
+    },
+    {
+      "slug": "consulting-mck-ppt-design",
+      "title": "Consulting PPT Design System (70 Layouts chuẩn McKinsey / BCG)",
+      "categoryName": "Thiết kế PowerPoint & Slide",
+      "shortDesc": "Hệ thống thiết kế PowerPoint chuẩn công ty tư vấn (~356+ Stars, Apache-2.0 & MIT): 70 mẫu layout, nguyên lý Kim tự tháp & Storyline.",
+      "tldrAnswer": "Consulting PPT Design System kết hợp hai kho kỹ năng (likaku/Mck-ppt-design-skill và andreworia/claude-powerpoint-skills) cung cấp 70 mẫu layout PowerPoint chuẩn McKinsey/BCG cùng 12 quy tắc xây dựng Storyline, chọn biểu đồ và Action Titles thuyết phục ban lãnh đạo.",
+      "summary": "Kết hợp `likaku/Mck-ppt-design-skill` (70 layout `python-pptx`) và `andreworia/claude-powerpoint-skills` (12 skill tư vấn chiến lược).",
+      "authorOrg": "likaku & Andrew Oria",
+      "sourceRepo": "likaku/Mck-ppt-design-skill",
+      "sourceUrl": "https://github.com/likaku/Mck-ppt-design-skill",
+      "githubStars": "356+ & 28+",
+      "license": "Apache-2.0 / MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Antigravity",
+        "Cursor",
+        "Gemini Skills"
+      ],
+      "useCases": [
+        "Thiết kế slide báo cáo chiến lược kinh doanh, phân tích thị trường và đề xuất giải pháp.",
+        "Áp dụng cấu trúc Kim tự tháp (Pyramid Principle) và chọn đúng loại biểu đồ (Waterfall, Mekko, Matrix)."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub `likaku/Mck-ppt-design-skill` và `andreworia/claude-powerpoint-skills`.",
+        "Cài đặt skill vào Claude Code/Antigravity hoặc nạp `SKILL.md` vào Gemini/ChatGPT.",
+        "Chọn các layout phù hợp (2x2 Matrix, Waterfall, Timeline) và xuất `.pptx`."
+      ],
+      "faqs": [
+        {
+          "q": "Bộ 70 layout này có phù hợp cho báo cáo doanh nghiệp Việt Nam không?",
+          "a": "Rất phù hợp. Phong cách Flat Design, bảng so sánh 2x2 và biểu đồ dữ liệu chuẩn McKinsey/BCG là ngôn ngữ trình bày phổ biến nhất tại các tập đoàn và công ty tư vấn."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "brand-docs-pptx-templates",
+      "title": "BrandDocs & Marp Slides (Giữ nguyên Template PPTX Trường/Công ty)",
+      "categoryName": "Thiết kế PowerPoint & Slide",
+      "shortDesc": "Học đúng file Template PowerPoint (.pptx) có sẵn của trường/công ty để sinh slide đúng nhận diện (~307+ Stars, MIT) + Marp Markdown Slides.",
+      "tldrAnswer": "BrandDocs & Marp Slides kết hợp ferdinandobons/brand-docs (~307 Stars, MIT) và robonuggets/marp-slides (~336 Stars), giúp AI Agent học cấu trúc file PowerPoint mẫu của trường đại học hoặc doanh nghiệp để xuất slide mới giữ nguyên logo, font chữ và màu sắc nhận diện.",
+      "summary": "Kết hợp `ferdinandobons/brand-docs` (học template `.pptx/.docx/.xlsx` sẵn có) và `robonuggets/marp-slides` (22 mẫu Marp deck).",
+      "authorOrg": "Ferdinandobons & RoboNuggets",
+      "sourceRepo": "ferdinandobons/brand-docs",
+      "sourceUrl": "https://github.com/ferdinandobons/brand-docs",
+      "githubStars": "307+ & 336+",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Codex",
+        "Antigravity",
+        "Cursor"
+      ],
+      "useCases": [
+        "Điền nội dung mới vào file template `.pptx` có sẵn logo và font chuẩn của cơ quan/trường học.",
+        "Chuyển nhanh ghi chú Markdown thành slide thuyết trình bằng Marp CLI."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub `ferdinandobons/brand-docs` và `robonuggets/marp-slides`.",
+        "Cài đặt `npx skills add ferdinandobons/brand-docs` vào dự án.",
+        "Đưa file `template.pptx` vào thư mục và yêu cầu AI sinh bộ slide mới theo đúng mẫu đó."
+      ],
+      "faqs": [
+        {
+          "q": "BrandDocs có giữ được logo và chân trang (footer) trong Slide Master cũ không?",
+          "a": "Có. Skill phân tích cấu trúc XML của file `.pptx` mẫu trước khi điền nội dung mới, giúp giữ nguyên Slide Master, logo và bảng màu."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+import{b6 as t}from"./vendor-ui-Bn-D6mjB.js";function r(o){return t.sanitize(o,{USE_PROFILES:{html:!0},FORBID_TAGS:["script","style","object","embed","form"],FORBID_ATTR:["onerror","onload","onclick","onmouseover"]})}export{r as s};
