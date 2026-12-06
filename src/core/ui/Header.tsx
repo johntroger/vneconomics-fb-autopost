@@ -465,7 +465,9 @@ export const Header: React.FC = () => {
                         className="w-2 h-2 rounded-full shrink-0"
                         style={{ backgroundColor: item.accentColor }}
                       />
-                      <span className="font-semibold">{isEn ? item.titleEn : item.titleVi}</span>
+                      <span className="font-semibold">
+                        {lang === 'zh' ? item.titleZh : isEn ? item.titleEn : item.titleVi}
+                      </span>
                     </NavLink>
                   ))}
                 </div>
@@ -658,7 +660,9 @@ export const Header: React.FC = () => {
                         className="w-2 h-2 rounded-full shrink-0"
                         style={{ backgroundColor: item.accentColor }}
                       />
-                      <span className="font-semibold">{isEn ? item.titleEn : item.titleVi}</span>
+                      <span className="font-semibold">
+                        {lang === 'zh' ? item.titleZh : isEn ? item.titleEn : item.titleVi}
+                      </span>
                     </NavLink>
                   ))}
                 </div>

@@ -23,8 +23,10 @@ export interface SimMenuEntry {
   to: string;
   titleVi: string;
   titleEn: string;
+  titleZh: string;
   descVi: string;
   descEn: string;
+  descZh: string;
   accentColor: string;
 }
 
@@ -34,8 +36,10 @@ export const SIM_MENU_ITEMS: SimMenuEntry[] = [
     to: '/learn-and-earn/',
     titleVi: 'Trung tâm VNE Mô phỏng (Tổng quan)',
     titleEn: 'VNE Economy Sim Hub (Overview)',
+    titleZh: 'VNE 经济模拟中心（概览）',
     descVi: 'Điểm danh, tài sản số mô phỏng & nhật ký VNE Points',
     descEn: 'Daily check-in, simulated assets & VNE Points ledger',
+    descZh: '每日签到、模拟数字资产与 VNE 积分账本',
     accentColor: '#146EBE',
   },
   {
@@ -43,8 +47,10 @@ export const SIM_MENU_ITEMS: SimMenuEntry[] = [
     to: '/du-bao/',
     titleVi: 'Thị trường Dự báo (Testnet)',
     titleEn: 'Prediction Market (Testnet)',
+    titleZh: '预测市场 (Testnet)',
     descVi: 'Dự báo xác suất sự kiện kinh tế, vĩ mô & công nghệ bằng Testnet',
     descEn: 'Forecast economic, macro & tech probabilities on Testnet',
+    descZh: '在测试网上预测经济、宏观与科技事件概率',
     accentColor: '#7C3AED',
   },
   {
@@ -52,8 +58,10 @@ export const SIM_MENU_ITEMS: SimMenuEntry[] = [
     to: '/mo-phong/testnet-swap/',
     titleVi: 'Đổi Token Testnet → VNE Points',
     titleEn: 'Swap Testnet Tokens → VNE Points',
+    titleZh: '测试网代币兑换 → VNE 积分',
     descVi: 'Chuyển Testnet ETH / tADA vào ví VNEconomics nhận điểm',
     descEn: 'Send Testnet ETH / tADA to VNEconomics treasury for points',
+    descZh: '将测试网 ETH / tADA 转入 VNEconomics 金库获取积分',
     accentColor: '#0EA5E9',
   },
   {
@@ -61,8 +69,10 @@ export const SIM_MENU_ITEMS: SimMenuEntry[] = [
     to: '/mo-phong/san-crypto/',
     titleVi: 'Sàn Giao dịch Crypto (*/VNE)',
     titleEn: 'Crypto Exchange (*/VNE)',
+    titleZh: '加密货币模拟交易所 (*/VNE)',
     descVi: 'Giao dịch ADA/VNE, BTC/VNE realtime • 1 VNE = 1.000 VNĐ',
     descEn: 'Trade ADA/VNE, BTC/VNE live via Binance WS • 1 VNE = 1,000 VND',
+    descZh: '通过 Binance 实时行情交易 ADA/VNE、BTC/VNE • 1 VNE = 1,000 VND',
     accentColor: '#F59E0B',
   },
   {
@@ -70,8 +80,10 @@ export const SIM_MENU_ITEMS: SimMenuEntry[] = [
     to: '/mo-phong/san-chung-khoan/',
     titleVi: 'Sàn Chứng khoán Mô phỏng (*/VNE)',
     titleEn: 'Stock Exchange Simulator (*/VNE)',
+    titleZh: '股票模拟交易所 (*/VNE)',
     descVi: 'Bảng điện 5 màu VN30 & NASDAQ • 1 VNE = 1.000 VNĐ & Cổ tức',
     descEn: '5-color HOSE VN30 & NASDAQ board • 1 VNE = 1,000 VND & Dividends',
+    descZh: 'VN30 与纳斯达克行情看板 • 1 VNE = 1,000 VND 及分红模拟',
     accentColor: '#059669',
   },
   {
@@ -79,8 +91,10 @@ export const SIM_MENU_ITEMS: SimMenuEntry[] = [
     to: '/mo-phong/san-hang-hoa/',
     titleVi: 'Sàn Giao dịch Hàng hóa (*/VNE)',
     titleEn: 'Commodities Exchange (*/VNE)',
+    titleZh: '大宗商品交易所 (*/VNE)',
     descVi: 'Vàng, Bạc, Dầu Brent/WTI, Cà phê & Lúa mì • Market Maker 1x–5x',
     descEn: 'Gold, Silver, Brent/WTI Oil, Coffee & Wheat • Market Maker 1x–5x',
+    descZh: '黄金、白银、布伦特原油、咖啡与小麦 • 1x–5x 做市商杠杆',
     accentColor: '#D97706',
   },
   {
@@ -88,8 +102,10 @@ export const SIM_MENU_ITEMS: SimMenuEntry[] = [
     to: '/mo-phong/san-ngoai-hoi/',
     titleVi: 'Sàn Giao dịch Ngoại hối (*/VNE)',
     titleEn: 'Forex Exchange (*/VNE)',
+    titleZh: '外汇模拟交易所 (*/VNE)',
     descVi: 'USD/VNE, EUR/VNE, GBP/VNE, JPY/VNE • Spread FX 0.05% & Market Maker',
     descEn: 'USD/VNE, EUR/VNE, GBP/VNE, JPY/VNE • 0.05% FX fee & Market Maker',
+    descZh: 'USD/VNE、EUR/VNE、GBP/VNE、JPY/VNE • 0.05% 点差与做市商',
     accentColor: '#0D9488',
   },
   {
@@ -97,8 +113,10 @@ export const SIM_MENU_ITEMS: SimMenuEntry[] = [
     to: '/mo-phong/san-tin-chi-carbon/',
     titleVi: 'Sàn Tín chỉ Carbon (Yêu Trồng Cây)',
     titleEn: 'Carbon Credit Exchange (Tree Project)',
+    titleZh: '碳信用交易所 (YeuTrongCay 植树)',
     descVi: 'VNE-TREE/VNE, Verra VCS, EU-ETS • Khử Carbon trồng cây',
     descEn: 'VNE-TREE/VNE, Verra VCS, EU-ETS • Retire tCO2e for trees',
+    descZh: '交易 VNE-TREE/VNE、Verra VCS、EU-ETS • 注销碳信用助力植树',
     accentColor: '#16A34A',
   },
   {
@@ -106,8 +124,10 @@ export const SIM_MENU_ITEMS: SimMenuEntry[] = [
     to: '/mo-phong/san-vi-mo/',
     titleVi: 'Phòng Định lượng & Danh mục Vĩ mô',
     titleEn: 'Quantitative Macro Portfolio Lab',
+    titleZh: '量化宏观投资组合实验室',
     descVi: 'Stress-test cú sốc vĩ mô với 6 mô hình chuẩn quốc tế (MPT, VaR, Monte Carlo, Risk Parity)',
     descEn: 'Stress-test portfolios with 6 global quant models (MPT, VaR, Monte Carlo, Risk Parity)',
+    descZh: '运用 6 种国际量化模型（MPT、VaR、蒙特卡洛、风险平价）进行压力测试',
     accentColor: '#10B981',
   },
   {
@@ -115,8 +135,10 @@ export const SIM_MENU_ITEMS: SimMenuEntry[] = [
     to: '/mo-phong/defi-lab/',
     titleVi: 'Phòng Thí nghiệm DeFi (On-chain Testnet)',
     titleEn: 'DeFi Staking & Liquidity (On-chain Testnet)',
+    titleZh: 'DeFi 质押与流动性实验室 (链上测试网)',
     descVi: 'Staking & Harvest trực tiếp trên Testnet • Nhận thưởng bonus VNE Points',
     descEn: 'Stake & Harvest directly on Testnet • Earn bonus VNE Points',
+    descZh: '直接在测试网上进行质押与收益收割，赚取额外 VNE 积分',
     accentColor: '#8B5CF6',
   },
   {
@@ -124,8 +146,10 @@ export const SIM_MENU_ITEMS: SimMenuEntry[] = [
     to: '/mo-phong/dao-drep/',
     titleVi: 'Nghị trường Quản trị DAO (On-chain)',
     titleEn: 'DAO Governance & Voting (On-chain)',
+    titleZh: 'DAO 链上治理与投票议会',
     descVi: 'Biểu quyết đề xuất Kinh tế, Blockchain, Xã hội & Môi trường trên Testnet',
     descEn: 'Vote on Economy, Blockchain, Society & Environment proposals on Testnet',
+    descZh: '在测试网上对经济、区块链、社会与环境治理提案进行投票',
     accentColor: '#2563EB',
   },
   {
@@ -133,8 +157,10 @@ export const SIM_MENU_ITEMS: SimMenuEntry[] = [
     to: '/mo-phong/marketing-sim/',
     titleVi: 'Kinh tế lượng Digital Marketing & Đấu trường CMO',
     titleEn: 'Digital Marketing Econometrics & CMO Arena',
+    titleZh: '数字营销计量经济学与 CMO 竞技场',
     descVi: 'Mô phỏng MMM (Hill & Adstock), Cohort LTV:CAC vs. POAS, Kiểm định A/B, Shapley & 6 cú sốc thị trường',
     descEn: 'Simulate Hill & Adstock MMM, Cohort LTV:CAC vs. POAS, Statistical A/B, Shapley MTA & 6 market shocks',
+    descZh: '模拟 Hill & Adstock 营销归因、LTV:CAC 与 POAS、A/B 检验、Shapley 值与市场冲击',
     accentColor: '#F59E0B',
   },
   {
@@ -142,8 +168,10 @@ export const SIM_MENU_ITEMS: SimMenuEntry[] = [
     to: '/mo-phong/ai-data-lab/',
     titleVi: 'Phòng Thí nghiệm AI, Học máy & Big Data',
     titleEn: 'AI, Econometric ML & Data Lab',
+    titleZh: 'AI、计量机器学习与大数据实验室',
     descVi: 'Scaling Laws, ROC/AUC tối ưu lợi nhuận, ghép SKILL.md + RAG Tokenomics & Drift PSI',
     descEn: 'Scaling Laws, Cost-Matrix ROC/AUC, SKILL.md + RAG Tokenomics & PSI Drift Arena',
+    descZh: '数据缩放定律、成本矩阵 ROC/AUC、SKILL.md + RAG 代币经济与 PSI 漂移测试',
     accentColor: '#0D9488',
   },
   {
@@ -151,8 +179,10 @@ export const SIM_MENU_ITEMS: SimMenuEntry[] = [
     to: '/mo-phong/hoi-dong-khoa-hoc/',
     titleVi: 'Hội đồng Phản biện Khoa học & Liêm chính Q1',
     titleEn: 'Academic Peer-Review Council & APA 7 Lab',
+    titleZh: 'Q1 学术同行评审委员会与 APA 7 实验室',
     descVi: 'Thẩm định Research Gap, Lực thống kê (1-β), CR/AVE/HTMT, Kiểm toán APA 7 + Crossref DOI & Đấu trường Bình duyệt',
     descEn: 'Stress-test Research Gaps, Statistical Power (1-β), CR/AVE/HTMT, APA 7 + Crossref DOI & 4-Round Peer Review',
+    descZh: '压力测试研究空白、统计检验力 (1-β)、CR/AVE/HTMT、APA 7 + Crossref DOI 审计与 4 轮同行评审',
     accentColor: '#14B8A6',
   },
   {
@@ -160,8 +190,10 @@ export const SIM_MENU_ITEMS: SimMenuEntry[] = [
     to: '/cardano-hub/',
     titleVi: 'Xưởng Đúc & Ví Web3 Testnet',
     titleEn: 'NFT Mint Studio & Testnet Wallet',
+    titleZh: 'NFT 铸造工坊与测试网钱包',
     descVi: 'Kết nối EVM/Cardano Preprod & đúc Hộ chiếu/Chứng chỉ 0đ',
     descEn: 'Connect EVM/Cardano Preprod & mint $0 Passport/Cert NFTs',
+    descZh: '连接 EVM / Cardano Preprod 钱包并免费铸造通行证与学术证书 NFT',
     accentColor: '#6366F1',
   },
 ];

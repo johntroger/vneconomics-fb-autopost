@@ -95,7 +95,7 @@ export const MobileMenuDrawer: React.FC<MobileMenuDrawerProps> = ({
       label: t('nav.market'),
       links: MARKET_MENU_ITEMS.map((item) => ({
         to: item.path,
-        label: isEn ? item.titleEn : item.titleVi,
+        label: lang === 'zh' ? item.titleZh : isEn ? item.titleEn : item.titleVi,
         color: item.accentColor,
         end: item.type === 'overview',
       })),
@@ -133,7 +133,7 @@ export const MobileMenuDrawer: React.FC<MobileMenuDrawerProps> = ({
       label: t('nav.simNft'),
       links: SIM_MENU_ITEMS.map((item) => ({
         to: item.to,
-        label: isEn ? item.titleEn : item.titleVi,
+        label: lang === 'zh' ? item.titleZh : isEn ? item.titleEn : item.titleVi,
         color: item.accentColor,
       })),
     },

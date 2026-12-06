@@ -5,8 +5,10 @@ export interface MarketMenuItem {
   path: string;
   titleVi: string;
   titleEn: string;
+  titleZh: string;
   descVi: string;
   descEn: string;
+  descZh: string;
   sourceLabel: string;
   accentColor: string;
 }
@@ -17,8 +19,10 @@ export const MARKET_MENU_ITEMS: MarketMenuItem[] = [
     path: '/thi-truong/',
     titleVi: 'Tổng quan Thị trường',
     titleEn: 'Market Overview',
+    titleZh: '市场全景概览',
     descVi: 'Bảng điều khiển đa tài sản realtime: Crypto, Vàng, Tỷ giá & Chứng khoán',
     descEn: 'Real-time cross-asset dashboard: Crypto, Gold, FX & Equities',
+    descZh: '实时跨资产仪表盘：加密货币、黄金、外汇与股票市场',
     sourceLabel: 'Binance WS • Vietcombank • DeFiLlama • World Bank',
     accentColor: '#146EBE',
   },
@@ -27,8 +31,10 @@ export const MARKET_MENU_ITEMS: MarketMenuItem[] = [
     path: '/gia-vang/',
     titleVi: 'Giá Vàng & Chênh lệch SJC',
     titleEn: 'Gold Prices & SJC Spread',
+    titleZh: '黄金价格与 SJC 价差',
     descVi: 'Biểu đồ giá vàng SJC tuần qua, bảng giá SJC/PNJ/DOJI/BTMC từ giavangvietnam.com & XAU/USD realtime',
     descEn: '7-day SJC gold chart, SJC/PNJ/DOJI/BTMC boards via giavangvietnam.com & live XAU/USD spread',
+    descZh: '7 日 SJC 金价走势、SJC/PNJ/DOJI/BTMC 报价表及实时 XAU/USD 价差',
     sourceLabel: 'giavangvietnam.com • Binance PAXG/XAU • Vietcombank FX',
     accentColor: '#D97706',
   },
@@ -37,8 +43,10 @@ export const MARKET_MENU_ITEMS: MarketMenuItem[] = [
     path: '/gia-crypto/',
     titleVi: 'Giá Crypto & Tài sản số',
     titleEn: 'Crypto & Digital Assets',
+    titleZh: '加密货币与数字资产',
     descVi: 'BTC, ETH, ADA, SOL realtime từng giây + Chỉ số Tham lam & Sợ hãi',
     descEn: 'Real-time BTC, ETH, ADA, SOL tickers + Fear & Greed Sentiment Index',
+    descZh: 'BTC、ETH、ADA、SOL 秒级实时行情与市场恐慌贪婪指数',
     sourceLabel: 'Binance WebSocket • Alternative.me • CoinGecko',
     accentColor: '#F59E0B',
   },
@@ -47,8 +55,10 @@ export const MARKET_MENU_ITEMS: MarketMenuItem[] = [
     path: '/ty-gia-ngoai-te/',
     titleVi: 'Tỷ giá Ngoại tệ & Quy đổi',
     titleEn: 'FX Rates & Converter',
+    titleZh: '外汇汇率与实时换算',
     descVi: 'Tỷ giá Vietcombank mua/bán thực tế + Máy tính quy đổi 150+ ngoại tệ',
     descEn: 'Official Vietcombank FX table + instant 150+ currency converter',
+    descZh: 'Vietcombank 官方买卖牌价与 150+ 货币即时换算器',
     sourceLabel: 'Vietcombank XML • Open ExchangeRate API',
     accentColor: '#0D9488',
   },
@@ -57,8 +67,10 @@ export const MARKET_MENU_ITEMS: MarketMenuItem[] = [
     path: '/gia-chung-khoan/',
     titleVi: 'Chứng khoán VN & Quốc tế',
     titleEn: 'Vietnam & Global Equities',
+    titleZh: '越南与全球股市行情',
     descVi: 'Biểu đồ VN-Index, VN30, S&P 500, DXY & Lịch sự kiện kinh tế',
     descEn: 'VN-Index, VN30, S&P 500, DXY live widgets & Economic Calendar',
+    descZh: 'VN-Index、VN30、S&P 500、美元指数 DXY 实时图表与财经日历',
     sourceLabel: 'TradingView Live Market & Economic Calendar',
     accentColor: '#2563EB',
   },
@@ -67,8 +79,10 @@ export const MARKET_MENU_ITEMS: MarketMenuItem[] = [
     path: '/lai-suat-ngan-hang/',
     titleVi: 'Lãi suất Ngân hàng & Quyết định Vay',
     titleEn: 'Bank Deposit Rates & Loan Decision Advisor',
+    titleZh: '银行利率与贷款决策顾问',
     descVi: 'Lãi suất tiết kiệm 30+ ngân hàng VN + Mô phỏng khoản vay ưu đãi/thả nổi, đánh giá DTI & Stress Test lãi suất',
     descEn: 'Compare 30+ Vietnam bank deposit rates + Promo/floating loan simulator, DTI health & rate-shock stress test',
+    descZh: '对比 30+ 银行存款利率，模拟优惠/浮动利率贷款、DTI 负债率与利率压力测试',
     sourceLabel: 'Techcombank Market Aggregator (30+ Banks) • VNE Credit Engine',
     accentColor: '#059669',
   },
@@ -77,8 +91,10 @@ export const MARKET_MENU_ITEMS: MarketMenuItem[] = [
     path: '/thi-truong/vi-mo-hang-hoa/',
     titleVi: 'Hàng hóa & Vĩ mô Việt Nam',
     titleEn: 'Commodities & Vietnam Macro',
+    titleZh: '大宗商品与越南宏观经济',
     descVi: 'Dầu Brent/WTI + Số liệu GDP, CPI, FDI Việt Nam chuẩn World Bank',
     descEn: 'Brent/WTI oil + World Bank official Vietnam GDP, CPI & FDI datasets',
+    descZh: '布伦特/WTI 原油行情及世界银行官方越南 GDP、CPI 与 FDI 数据',
     sourceLabel: 'World Bank Open Data API • TradingView',
     accentColor: '#7C3AED',
   },
@@ -87,8 +103,10 @@ export const MARKET_MENU_ITEMS: MarketMenuItem[] = [
     path: '/thi-truong/defi-onchain/',
     titleVi: 'On-chain DeFi Toàn cầu (TVL)',
     titleEn: 'Global On-chain DeFi (TVL)',
+    titleZh: '全球链上 DeFi 与锁仓量 (TVL)',
     descVi: 'Tổng giá trị khóa (TVL) toàn thị trường DeFi, xếp hạng Blockchain & giao thức hàng đầu',
     descEn: 'Global DeFi TVL rankings across Ethereum, Solana, Base, Arbitrum, Cardano & top protocols',
+    descZh: 'Ethereum、Solana、Base、Arbitrum、Cardano 与主流协议的全球 DeFi TVL 排名',
     sourceLabel: 'DeFiLlama Open API (v2)',
     accentColor: '#0284C7',
   },
