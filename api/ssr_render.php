@@ -6,6 +6,7 @@
  */
 
 require_once __DIR__ . '/core/bootstrap.php';
+require_once __DIR__ . '/ssr/helpers.php';
 
 $baseUrl = 'https://vneconomics.com';
 $rawRoute = trim((string)($_GET['route'] ?? ''), '/');
@@ -60,105 +61,37 @@ $ogImage = $baseUrl . '/logo-vneconomics.png';
 $bodyHtml = '';
 $schemas = [];
 
-function vneSsrFindInSeoIndex(string $bucket, string $slug): ?array {
-    static $seoData = null;
-    if ($seoData === null) {
-        $path = dirname(__DIR__) . '/seo-index.json';
-        $raw = file_exists($path) ? @file_get_contents($path) : '';
-        $decoded = $raw ? json_decode($raw, true) : null;
-        $seoData = is_array($decoded) ? $decoded : [];
-    }
-    foreach (($seoData[$bucket] ?? []) as $entry) {
-        if (($entry['slug'] ?? '') === $slug) {
-            return $entry;
-        }
-    }
-    return null;
-}
-
 if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
     $segments = $rawRoute === '' ? [] : explode('/', $rawRoute);
 
     // 2. Chi tiết Sản phẩm (/product/<slug>/)
     if (count($segments) >= 2 && $segments[0] === 'product') {
-        $slug = vneSanitizeSlug($segments[1]);
-        $item = null;
-        if ($pdo) {
-            $stmt = $pdo->prepare("SELECT * FROM products WHERE slug = :s AND status = 'published' LIMIT 1");
-            $stmt->execute([':s' => $slug]);
-            $item = $stmt->fetch() ?: null;
-        }
-        if (!$item) {
-            $item = vneSsrFindInSeoIndex('products', $slug);
-        }
-        if ($item) {
-            $title = $item['title'] . ' | Thư viện VNEconomics';
-            $desc = $item['short_description'] ?: $desc;
-            if (!empty($item['cover_image'])) {
-                $ogImage = str_starts_with($item['cover_image'], 'http') ? $item['cover_image'] : $baseUrl . $item['cover_image'];
-            }
-            $bodyHtml = '<article><h1>' . htmlspecialchars($item['title'], ENT_QUOTES, 'UTF-8') . '</h1>'
-                . '<p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p>'
-                . vneSanitizeHtml((string)$item['description_html']) . '</article>';
-            $schemas[] = [
-                '@context'    => 'https://schema.org',
-                '@type'       => 'Book',
-                'name'        => $item['title'],
-                'description' => $desc,
-                'url'         => $canonical,
-                'offers'      => ['@type' => 'Offer', 'price' => '0', 'priceCurrency' => 'VND'],
-            ];
+        $resolved = vneSsrResolveProduct($pdo, vneSanitizeSlug($segments[1]), $baseUrl, $canonical, $desc);
+        if ($resolved) {
+            $title = $resolved['title'];
+            $desc = $resolved['desc'];
+            if (!empty($resolved['ogImage'])) $ogImage = $resolved['ogImage'];
+            $bodyHtml = $resolved['bodyHtml'];
+            $schemas[] = $resolved['schema'];
         }
     }
     // 3. Chi tiết Khóa học (/course/<slug>/)
     elseif (count($segments) >= 2 && $segments[0] === 'course') {
-        $slug = vneSanitizeSlug($segments[1]);
-        $course = null;
-        if ($pdo) {
-            $stmt = $pdo->prepare("SELECT * FROM courses WHERE slug = :s AND status = 'published' LIMIT 1");
-            $stmt->execute([':s' => $slug]);
-            $course = $stmt->fetch() ?: null;
-        }
-        if (!$course) {
-            $course = vneSsrFindInSeoIndex('courses', $slug);
-        }
-        if ($course) {
-            $title = $course['title'] . ' | Học viện VNEconomics';
-            $bodyHtml = '<article><h1>' . htmlspecialchars($course['title'], ENT_QUOTES, 'UTF-8') . '</h1>'
-                . vneSanitizeHtml((string)($course['description_html'] ?? '')) . '</article>';
-            $schemas[] = [
-                '@context' => 'https://schema.org',
-                '@type'    => 'Course',
-                'name'     => $course['title'],
-                'provider' => ['@type' => 'Organization', 'name' => 'VNEconomics'],
-            ];
+        $resolved = vneSsrResolveCourse($pdo, vneSanitizeSlug($segments[1]));
+        if ($resolved) {
+            $title = $resolved['title'];
+            $bodyHtml = $resolved['bodyHtml'];
+            $schemas[] = $resolved['schema'];
         }
     }
     // 4. Chi tiết Từ điển AEO (/tu-dien/<slug>/)
     elseif (count($segments) >= 2 && $segments[0] === 'tu-dien') {
-        $slug = vneSanitizeSlug($segments[1]);
-        $term = null;
-        if ($pdo) {
-            $stmt = $pdo->prepare("SELECT * FROM glossary_terms WHERE slug = :s LIMIT 1");
-            $stmt->execute([':s' => $slug]);
-            $term = $stmt->fetch() ?: null;
-        }
-        if (!$term) {
-            $term = vneSsrFindInSeoIndex('glossary', $slug);
-        }
-        if ($term) {
-            $title = $term['term'] . ' là gì? | Từ điển VNEconomics';
-            $desc = $term['short_definition'];
-            $bodyHtml = '<article><h1>' . htmlspecialchars($term['term'], ENT_QUOTES, 'UTF-8') . ' là gì?</h1>'
-                . '<p><strong>' . htmlspecialchars($term['short_definition'], ENT_QUOTES, 'UTF-8') . '</strong></p>'
-                . vneSanitizeHtml((string)($term['full_explanation'] ?? '')) . '</article>';
-            $schemas[] = [
-                '@context'         => 'https://schema.org',
-                '@type'            => 'DefinedTerm',
-                'name'             => $term['term'],
-                'description'      => $term['short_definition'],
-                'inDefinedTermSet' => $baseUrl . '/tu-dien/',
-            ];
+        $resolved = vneSsrResolveGlossary($pdo, vneSanitizeSlug($segments[1]), $baseUrl);
+        if ($resolved) {
+            $title = $resolved['title'];
+            $desc = $resolved['desc'];
+            $bodyHtml = $resolved['bodyHtml'];
+            $schemas[] = $resolved['schema'];
         }
     }
     // 4b. Sàn AI Skills (/ai-skills/ và /ai-skills/<slug>/)

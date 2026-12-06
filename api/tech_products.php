@@ -80,14 +80,15 @@ if ($method === 'GET') {
         }
     }
 
-    try {
-        $stmt = $pdo->query("SELECT * FROM tech_products WHERE status = 'published' ORDER BY id DESC");
-        $rows = array_map('vneFormatTechRow', $stmt->fetchAll());
-        vneJsonSuccess($rows);
-    } catch (\Throwable $e) {
-        // Nếu bảng tech_products chưa chạy migration vẫn trả rỗng an toàn để dùng static seed
-        vneJsonSuccess([]);
-    }
+    $rows = vneCacheGetOrBuild('tech_products_published_v1', 300, static function () use ($pdo): array {
+        try {
+            $stmt = $pdo->query("SELECT * FROM tech_products WHERE status = 'published' ORDER BY id DESC");
+            return array_map('vneFormatTechRow', $stmt->fetchAll());
+        } catch (\Throwable $e) {
+            return [];
+        }
+    });
+    vneJsonSuccess($rows);
 }
 
 vneVerifyAdminAccess();
@@ -192,6 +193,7 @@ if ($method === 'POST' || $method === 'PUT') {
         ':status' => (string)($body['status'] ?? 'published'),
     ]);
 
+    vneCacheInvalidatePrefix('tech_products_');
     vneJsonSuccess(['slug' => $slug, 'saved' => true]);
 }
 
@@ -202,6 +204,7 @@ if ($method === 'DELETE') {
     }
     $stmt = $pdo->prepare("DELETE FROM tech_products WHERE slug = :s LIMIT 1");
     $stmt->execute([':s' => $slug]);
+    vneCacheInvalidatePrefix('tech_products_');
     vneJsonSuccess(['deleted' => true, 'slug' => $slug]);
 }
 
