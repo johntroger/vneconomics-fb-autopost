@@ -98,8 +98,8 @@ function extractViteBundleArticles(string $baseUrl, array $siteConf = []): array
         return ['ok' => false, 'error' => 'Không tải được trang chủ: ' . $home['error'], 'articles' => []];
     }
 
-    if (!preg_match('/(\/assets\/(?:marketing|library)-database-[a-zA-Z0-9_-]+\.js)/', $home['body'], $m)) {
-        return ['ok' => false, 'error' => 'Không tìm thấy bundle *-database-*.js trong HTML', 'articles' => []];
+    if (!preg_match('/(\/assets\/(?:(?:marketing|library)-database|data-blog)-[a-zA-Z0-9_-]+\.js)/', $home['body'], $m)) {
+        return ['ok' => false, 'error' => 'Không tìm thấy bundle dữ liệu bài viết trong HTML', 'articles' => []];
     }
 
     $bundlePath = $m[1];
