@@ -206,14 +206,34 @@ export const Header: React.FC = () => {
     <>
       {/* Signature Blue Top Bar */}
       <div className="w-full bg-[#146EBE] text-white relative z-50">
-        <div className="w-full px-3 sm:px-6 lg:px-8 py-1.5 flex items-center justify-between gap-2 sm:gap-3">
-          {/* Official Tagline */}
-          <div className="hidden sm:block text-xs sm:text-sm font-bold tracking-tight truncate">
+        <div className="w-full px-3 sm:px-6 lg:px-8 py-1.5 grid grid-cols-1 lg:grid-cols-[auto_1fr_auto] items-center gap-2 sm:gap-3">
+          {/* Social Icons */}
+          <div className="hidden lg:flex items-center justify-start gap-1.5 shrink-0">
+            {SOCIAL_LINKS.map((soc) => (
+              <a
+                key={soc.name}
+                href={soc.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={soc.name}
+                title={soc.name}
+                style={{ backgroundColor: soc.bg }}
+                className="w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center text-white hover:scale-110 transition-transform shadow-sm"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" className="w-3 h-3 sm:w-3.5 sm:h-3.5" aria-hidden="true">
+                  <path d={soc.path} />
+                </svg>
+              </a>
+            ))}
+          </div>
+
+          {/* Centered Official Tagline */}
+          <div className="hidden sm:block text-center text-xs sm:text-sm font-bold tracking-tight truncate px-2">
             {t('topBar.tagline')}
           </div>
 
           {/* Right: VI | EN | 中文 Switcher + Quick Search Trigger (Ctrl+K) */}
-          <div className="flex items-center justify-end gap-2 w-full sm:w-auto shrink-0">
+          <div className="flex items-center justify-end gap-2 w-full lg:w-auto shrink-0">
             <div
               role="group"
               aria-label={tx({
