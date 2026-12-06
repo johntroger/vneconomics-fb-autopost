@@ -472,8 +472,8 @@ if (realpath(__FILE__) === realpath($_SERVER['SCRIPT_FILENAME'] ?? '')) {
     if (!$isCli) {
         header('Content-Type: application/json; charset=utf-8');
         $cronSecret = trim($config['security']['cron_secret'] ?? '');
-        $provided   = $_GET['token'] ?? $_POST['token'] ?? '';
-        if (empty($cronSecret) || $provided !== $cronSecret) {
+        $provided   = (string)($_SERVER['HTTP_X_CRON_SECRET'] ?? $_GET['token'] ?? $_POST['token'] ?? '');
+        if ($cronSecret === '' || $provided === '' || !hash_equals($cronSecret, $provided)) {
             http_response_code(403);
             echo json_encode(['success' => false, 'message' => 'Sai hoặc thiếu token'], JSON_UNESCAPED_UNICODE);
             exit;

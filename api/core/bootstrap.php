@@ -56,12 +56,60 @@ function vneBootstrapApi(): array {
     return $config;
 }
 
+function vneIpInCidr(string $ip, string $cidr): bool {
+    if (!str_contains($cidr, '/')) {
+        return $ip === $cidr;
+    }
+    [$subnet, $bits] = explode('/', $cidr, 2);
+    $ipBin = @inet_pton($ip);
+    $subBin = @inet_pton($subnet);
+    if ($ipBin === false || $subBin === false || strlen($ipBin) !== strlen($subBin)) {
+        return false;
+    }
+    $maxBits = strlen($ipBin) * 8;
+    $maskBits = max(0, min($maxBits, (int)$bits));
+    $fullBytes = intdiv($maskBits, 8);
+    $remBits = $maskBits % 8;
+    if ($fullBytes > 0 && substr($ipBin, 0, $fullBytes) !== substr($subBin, 0, $fullBytes)) {
+        return false;
+    }
+    if ($remBits > 0) {
+        $mask = (0xFF << (8 - $remBits)) & 0xFF;
+        if ((ord($ipBin[$fullBytes]) & $mask) !== (ord($subBin[$fullBytes]) & $mask)) {
+            return false;
+        }
+    }
+    return true;
+}
+
+function vneIsTrustedProxyIp(string $ip): bool {
+    if ($ip === '127.0.0.1' || $ip === '::1') {
+        return true;
+    }
+    // Private / loopback reverse-proxy ranges or Cloudflare IPv4/IPv6 ranges
+    $trustedCidrs = [
+        '10.0.0.0/8', '172.16.0.0/12', '192.168.0.0/16', 'fc00::/7',
+        '173.245.48.0/20', '103.21.244.0/22', '103.22.200.0/22', '103.31.4.0/22',
+        '141.101.64.0/18', '108.162.192.0/18', '190.93.240.0/20', '188.114.96.0/20',
+        '197.234.240.0/22', '198.41.128.0/17', '162.158.0.0/15', '104.16.0.0/13',
+        '104.24.0.0/14', '172.64.0.0/13', '131.0.72.0/22',
+        '2400:cb00::/32', '2606:4700::/32', '2803:f800::/32', '2405:b500::/32',
+        '2405:8100::/32', '2a06:98c0::/29', '2c0f:f248::/32',
+    ];
+    foreach ($trustedCidrs as $cidr) {
+        if (vneIpInCidr($ip, $cidr)) {
+            return true;
+        }
+    }
+    return false;
+}
+
 function vneGetClientIp(): string {
     $remoteAddr = $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0';
     $config = function_exists('getVneConfig') ? getVneConfig() : [];
     $trustProxy = !empty($config['security']['trust_proxy_headers']);
 
-    if ($trustProxy) {
+    if ($trustProxy && vneIsTrustedProxyIp($remoteAddr)) {
         if (!empty($_SERVER['HTTP_CF_CONNECTING_IP'])) {
             $cfIp = trim((string)$_SERVER['HTTP_CF_CONNECTING_IP']);
             if (filter_var($cfIp, FILTER_VALIDATE_IP)) {

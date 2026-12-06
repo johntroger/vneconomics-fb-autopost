@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { Wallet, Sun, Moon, Sparkles, Coins, Search, User, ChevronDown, Menu } from 'lucide-react';
 import { MobileMenuDrawer } from './MobileMenuDrawer.tsx';
@@ -15,8 +15,12 @@ import {
   subscribeAccountAuth,
   type UserAccountProfile,
 } from '../../features/account/accountService.ts';
-import { AuthModal } from '../../features/account/AuthModal.tsx';
-import { UserProfileModal } from '../../features/account/UserProfileModal.tsx';
+const AuthModal = lazy(() =>
+  import('../../features/account/AuthModal.tsx').then((m) => ({ default: m.AuthModal })),
+);
+const UserProfileModal = lazy(() =>
+  import('../../features/account/UserProfileModal.tsx').then((m) => ({ default: m.UserProfileModal })),
+);
 import { SIM_MENU_ITEMS } from '../../features/sim/simLabsService.ts';
 import { MARKET_MENU_ITEMS } from '../../features/market/marketFeedService.ts';
 import { useWalletSession } from '../../features/web3/useWalletSession.ts';
@@ -789,18 +793,26 @@ export const Header: React.FC = () => {
         walletLabel={walletShortLabel}
       />
 
-      <AuthModal
-        isOpen={authModalOpen}
-        onClose={() => setAuthModalOpen(false)}
-        onSuccess={(p) => setProfile(p)}
-      />
-      <UserProfileModal
-        isOpen={profileModalOpen}
-        onClose={() => setProfileModalOpen(false)}
-        profile={profile}
-        onOpenAuth={() => setAuthModalOpen(true)}
-        onProfileChange={(p) => setProfile(p)}
-      />
+      {(authModalOpen || profileModalOpen) && (
+        <Suspense fallback={null}>
+          {authModalOpen && (
+            <AuthModal
+              isOpen={authModalOpen}
+              onClose={() => setAuthModalOpen(false)}
+              onSuccess={(p) => setProfile(p)}
+            />
+          )}
+          {profileModalOpen && (
+            <UserProfileModal
+              isOpen={profileModalOpen}
+              onClose={() => setProfileModalOpen(false)}
+              profile={profile}
+              onOpenAuth={() => setAuthModalOpen(true)}
+              onProfileChange={(p) => setProfile(p)}
+            />
+          )}
+        </Suspense>
+      )}
     </>
   );
 };

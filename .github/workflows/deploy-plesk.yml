@@ -76,7 +76,7 @@ jobs:
           rm -f dist/api/config.php
           cp public/.htaccess dist/.htaccess 2>/dev/null || true
           cp -r migrations/* dist/migrations/ 2>/dev/null || true
-          printf "Options -Indexes\n<FilesMatch \"\\.(php|phtml|phar|sh|pl|py|cgi)$\">\n  Order allow,deny\n  Deny from all\n</FilesMatch>\n" > dist/uploads/.htaccess
+          printf "Options -Indexes\n<FilesMatch \"\\.(php|phtml|phar|sh|pl|py|cgi)$\">\n  <IfModule mod_authz_core.c>\n    Require all denied\n  </IfModule>\n  <IfModule !mod_authz_core.c>\n    Order allow,deny\n    Deny from all\n  </IfModule>\n</FilesMatch>\n" > dist/uploads/.htaccess
           touch dist/uploads/index.html
           echo "<?php header('HTTP/1.0 403 Forbidden'); exit; ?>" > dist/uploads/index.php
           echo "vneconomics.com build completed at $(date -u) (${GITHUB_SHA::7})" > dist/build-info.txt

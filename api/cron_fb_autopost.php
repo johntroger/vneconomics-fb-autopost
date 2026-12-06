@@ -52,8 +52,8 @@ if (!$isCli && empty($VNE_INTERNAL_CALL)) {
         echo json_encode(['success' => false, 'message' => 'Chưa cấu hình security.cron_secret trong config.php'], JSON_UNESCAPED_UNICODE);
         exit;
     }
-    $providedToken = $_GET['token'] ?? $_POST['token'] ?? '';
-    if (empty($providedToken) || $providedToken !== $cronSecret) {
+    $providedToken = (string)($_SERVER['HTTP_X_CRON_SECRET'] ?? $_GET['token'] ?? $_POST['token'] ?? '');
+    if ($providedToken === '' || !hash_equals($cronSecret, $providedToken)) {
         http_response_code(403);
         echo json_encode(['success' => false, 'message' => 'Truy cập bị từ chối: Sai cron_secret'], JSON_UNESCAPED_UNICODE);
         exit;
