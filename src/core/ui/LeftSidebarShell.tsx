@@ -4,10 +4,12 @@ import { ChevronDown, LayoutGrid } from 'lucide-react';
 
 export interface SidebarNavItem {
   id: string;
-  to: string;
+  to?: string;
+  onClick?: () => void;
   title: string;
   accentColor: string;
   active?: boolean;
+  count?: number;
 }
 
 export interface SidebarNavGroup {
@@ -57,24 +59,56 @@ export const LeftSidebarShell: React.FC<LeftSidebarShellProps> = ({
                   {group.label}
                 </div>
                 <div className="space-y-0.5">
-                  {group.items.map((item) => (
-                    <Link
-                      key={item.id}
-                      to={item.to}
-                      onClick={() => setMobileOpen(false)}
-                      className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs transition-colors ${
-                        item.active
-                          ? 'bg-[#146EBE]/12 text-[#146EBE] dark:bg-sky-500/15 dark:text-sky-300 font-bold border-l-4 border-[#146EBE]'
-                          : 'text-ink-800 dark:text-paper-200 hover:bg-paper-100 dark:hover:bg-ink-800 font-medium'
-                      }`}
-                    >
-                      <span
-                        className="w-2 h-2 rounded-full shrink-0"
-                        style={{ backgroundColor: item.accentColor }}
-                      />
-                      <span className="truncate">{item.title}</span>
-                    </Link>
-                  ))}
+                  {group.items.map((item) => {
+                    const cls = `w-full text-left flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-xs transition-colors ${
+                      item.active
+                        ? 'bg-[#146EBE]/12 text-[#146EBE] dark:bg-sky-500/15 dark:text-sky-300 font-bold border-l-4 border-[#146EBE]'
+                        : 'text-ink-800 dark:text-paper-200 hover:bg-paper-100 dark:hover:bg-ink-800 font-medium'
+                    }`;
+                    const inner = (
+                      <>
+                        <span className="flex items-center gap-2.5 min-w-0">
+                          <span
+                            className="w-2 h-2 rounded-full shrink-0"
+                            style={{ backgroundColor: item.accentColor }}
+                          />
+                          <span className="truncate">{item.title}</span>
+                        </span>
+                        {typeof item.count === 'number' && (
+                          <span className="text-[10px] font-mono tabular-nums text-ink-500 dark:text-ink-400 shrink-0">
+                            {item.count}
+                          </span>
+                        )}
+                      </>
+                    );
+
+                    if (item.onClick) {
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => {
+                            item.onClick?.();
+                            setMobileOpen(false);
+                          }}
+                          className={cls}
+                        >
+                          {inner}
+                        </button>
+                      );
+                    }
+
+                    return (
+                      <Link
+                        key={item.id}
+                        to={item.to || '#'}
+                        onClick={() => setMobileOpen(false)}
+                        className={cls}
+                      >
+                        {inner}
+                      </Link>
+                    );
+                  })}
                 </div>
               </div>
             ))}

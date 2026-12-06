@@ -6,6 +6,7 @@ import { useTranslation } from '../../core/i18n/index.ts';
 import { tx } from '../../core/i18n/i18nService.ts';
 import { useSEO } from '../../core/seo/useSEO.ts';
 import type { NewsCadence, NewsFocusTag } from '../../core/types/index.ts';
+import { LeftSidebarShell, type SidebarNavGroup } from '../../core/ui/LeftSidebarShell.tsx';
 
 const CADENCE_META: Record<
   NewsCadence,
@@ -53,14 +54,14 @@ const CADENCE_META: Record<
   },
 };
 
-const FOCUS_TAG_LABELS: Record<NewsFocusTag, { vi: string; en: string; zh: string }> = {
-  'vi-mo-gdp': { vi: 'Tăng trưởng & GDP', en: 'GDP & Growth', zh: '增长与 GDP' },
-  'tien-te-ngan-hang': { vi: 'Tiền tệ & Ngân hàng', en: 'Monetary & Banking', zh: '货币与银行' },
-  'lam-phat-gia-ca': { vi: 'Lạm phát & Giá cả', en: 'Inflation & Prices', zh: '通胀与物价' },
-  'thuong-mai-fdi': { vi: 'Thương mại & FDI', en: 'Trade & FDI', zh: '贸易与外资' },
-  'tai-khoa-dau-tu-cong': { vi: 'Tài khóa & Đầu tư công', en: 'Fiscal & Public Inv.', zh: '财政与公共投资' },
-  'chung-khoan-bds': { vi: 'Chứng khoán & BĐS', en: 'Equities & Real Estate', zh: '股市与房地产' },
-  'doanh-nghiep-chinh-sach': { vi: 'Doanh nghiệp & Chính sách', en: 'Corporate & Policy', zh: '企业与政策' },
+const FOCUS_TAG_LABELS: Record<NewsFocusTag, { color: string; vi: string; en: string; zh: string }> = {
+  'vi-mo-gdp': { color: '#146EBE', vi: 'Tăng trưởng & GDP', en: 'GDP & Growth', zh: '增长与 GDP' },
+  'tien-te-ngan-hang': { color: '#0F766E', vi: 'Tiền tệ & Ngân hàng', en: 'Monetary & Banking', zh: '货币与银行' },
+  'lam-phat-gia-ca': { color: '#DC2626', vi: 'Lạm phát & Giá cả', en: 'Inflation & Prices', zh: '通胀与物价' },
+  'thuong-mai-fdi': { color: '#0284C7', vi: 'Thương mại & FDI', en: 'Trade & FDI', zh: '贸易与外资' },
+  'tai-khoa-dau-tu-cong': { color: '#7C3AED', vi: 'Tài khóa & Đầu tư công', en: 'Fiscal & Public Inv.', zh: '财政与公共投资' },
+  'chung-khoan-bds': { color: '#D97706', vi: 'Chứng khoán & BĐS', en: 'Equities & Real Estate', zh: '股市与房地产' },
+  'doanh-nghiep-chinh-sach': { color: '#047857', vi: 'Doanh nghiệp & Chính sách', en: 'Corporate & Policy', zh: '企业与政策' },
 };
 
 function getCadenceLabel(cadence: NewsCadence, short = false): string {
@@ -144,8 +145,99 @@ export const VietnamEconomicNewsPage: React.FC<{ cadenceFilter?: NewsCadence }> 
   const heroLead = latestByCadence.daily || allNewsPosts[0];
   const pinnedCadences: NewsCadence[] = ['weekly', 'monthly', 'yearly'];
 
+  const cadenceCounts = useMemo(() => {
+    const counts: Record<NewsCadence, number> = { daily: 0, weekly: 0, monthly: 0, yearly: 0 };
+    for (const p of allNewsPosts) {
+      const c = p.news_meta?.cadence;
+      if (c && c in counts) counts[c] += 1;
+    }
+    return counts;
+  }, [allNewsPosts]);
+
+  const tagCounts = useMemo(() => {
+    const counts: Partial<Record<NewsFocusTag, number>> = {};
+    for (const p of allNewsPosts) {
+      if (cadenceFilter && p.news_meta?.cadence !== cadenceFilter) continue;
+      for (const t of p.news_meta?.focus_tags || []) {
+        counts[t] = (counts[t] || 0) + 1;
+      }
+    }
+    return counts;
+  }, [allNewsPosts, cadenceFilter]);
+
+  const sidebarGroups: SidebarNavGroup[] = [
+    {
+      label: tx({ vi: 'Chu kỳ tổng hợp', en: 'Reporting Cadence', zh: '报告周期' }),
+      items: [
+        {
+          id: 'all-cadences',
+          to: '/tin-kinh-te-viet-nam/',
+          title: tx({ vi: 'Tất cả chu kỳ', en: 'All Cadences', zh: '全部周期' }),
+          accentColor: '#146EBE',
+          active: !cadenceFilter,
+          count: allNewsPosts.length,
+        },
+        {
+          id: 'daily',
+          to: CADENCE_META.daily.path,
+          title: getCadenceLabel('daily'),
+          accentColor: '#0284C7',
+          active: cadenceFilter === 'daily',
+          count: cadenceCounts.daily,
+        },
+        {
+          id: 'weekly',
+          to: CADENCE_META.weekly.path,
+          title: getCadenceLabel('weekly'),
+          accentColor: '#0F766E',
+          active: cadenceFilter === 'weekly',
+          count: cadenceCounts.weekly,
+        },
+        {
+          id: 'monthly',
+          to: CADENCE_META.monthly.path,
+          title: getCadenceLabel('monthly'),
+          accentColor: '#7C3AED',
+          active: cadenceFilter === 'monthly',
+          count: cadenceCounts.monthly,
+        },
+        {
+          id: 'yearly',
+          to: CADENCE_META.yearly.path,
+          title: getCadenceLabel('yearly'),
+          accentColor: '#D97706',
+          active: cadenceFilter === 'yearly',
+          count: cadenceCounts.yearly,
+        },
+      ],
+    },
+    {
+      label: tx({ vi: 'Chủ đề vĩ mô', en: 'Macro Focus Topics', zh: '宏观主题' }),
+      items: [
+        {
+          id: 'tag-all',
+          onClick: () => setSelectedTag('all'),
+          title: tx({ vi: 'Mọi chủ đề vĩ mô', en: 'All Macro Topics', zh: '全部宏观主题' }),
+          accentColor: '#64748B',
+          active: selectedTag === 'all',
+        },
+        ...(Object.keys(FOCUS_TAG_LABELS) as NewsFocusTag[]).map((tag) => ({
+          id: `tag-${tag}`,
+          onClick: () => setSelectedTag(tag),
+          title: tx(FOCUS_TAG_LABELS[tag]),
+          accentColor: FOCUS_TAG_LABELS[tag].color,
+          active: selectedTag === tag,
+          count: tagCounts[tag] || 0,
+        })),
+      ],
+    },
+  ];
+
   return (
-    <div className="w-full px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <LeftSidebarShell
+      sidebarTitle={tx({ vi: 'Tin Kinh tế Việt Nam', en: 'Vietnam Economic News', zh: '越南经济新闻' })}
+      groups={sidebarGroups}
+    >
       {/* Hero Banner */}
       <section className="rounded-2xl bg-gradient-to-r from-[#1c244b] via-[#1e3a8a] to-[#0F766E] text-white p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-sm">
         <div className="space-y-2.5 max-w-3xl">
@@ -289,90 +381,59 @@ export const VietnamEconomicNewsPage: React.FC<{ cadenceFilter?: NewsCadence }> 
         </section>
       )}
 
-      {/* Tier 2: Cadence Navigation Tabs & Filters */}
-      <section className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-4 sm:p-5 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2 text-xs">
-            <Link
-              to="/tin-kinh-te-viet-nam/"
-              className={`px-3.5 py-1.5 rounded-lg font-semibold transition-colors ${
-                !cadenceFilter
-                  ? 'bg-[#146EBE] text-white'
-                  : 'bg-paper-100 dark:bg-ink-800 text-ink-700 dark:text-ink-300 hover:text-[#146EBE]'
-              }`}
-            >
-              {tx({ vi: 'Tất cả chu kỳ', en: 'All Cadences', zh: '全部周期' })}
-            </Link>
-            {(['daily', 'weekly', 'monthly', 'yearly'] as NewsCadence[]).map((cad) => (
-              <Link
-                key={cad}
-                to={CADENCE_META[cad].path}
-                className={`px-3.5 py-1.5 rounded-lg font-semibold transition-colors ${
-                  cadenceFilter === cad
-                    ? 'bg-[#146EBE] text-white'
-                    : 'bg-paper-100 dark:bg-ink-800 text-ink-700 dark:text-ink-300 hover:text-[#146EBE]'
-                }`}
-              >
-                {getCadenceLabel(cad)}
-              </Link>
-            ))}
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
-            {availableYears.length > 0 && (
-              <select
-                value={selectedYear}
-                onChange={(e) => setSelectedYear(e.target.value)}
-                aria-label={tx({ vi: 'Lọc theo năm', en: 'Filter by year', zh: '按年份筛选' })}
-                className="px-3 py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950 text-xs font-medium"
-              >
-                <option value="all">{tx({ vi: 'Mọi năm', en: 'All years', zh: '全部年份' })}</option>
-                {availableYears.map((y) => (
-                  <option key={y} value={y}>{y}</option>
-                ))}
-              </select>
-            )}
-
-            <div className="relative flex-1 sm:w-64">
-              <Search className="w-3.5 h-3.5 text-ink-400 absolute left-3 top-1/2 -translate-y-1/2" />
-              <input
-                type="search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder={tx({ vi: 'Tìm theo kỳ hoặc từ khóa...', en: 'Search period or keyword...', zh: '搜索期号或关键词...' })}
-                className="w-full pl-8 pr-3 py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950 text-xs"
-              />
-            </div>
-          </div>
+      {/* Tier 2: Compact Search & Year Filter Bar */}
+      <section className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-4 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-2 text-xs text-ink-600 dark:text-ink-400">
+          <span className="font-semibold text-ink-950 dark:text-paper-50">
+            {cadenceFilter ? getCadenceLabel(cadenceFilter) : tx({ vi: 'Tất cả chu kỳ', en: 'All Cadences', zh: '全部周期' })}
+          </span>
+          {selectedTag !== 'all' && (
+            <>
+              <span>•</span>
+              <span className="px-2.5 py-0.5 rounded-full bg-[#146EBE]/10 text-[#146EBE] dark:text-sky-300 font-semibold inline-flex items-center gap-1.5">
+                {tx(FOCUS_TAG_LABELS[selectedTag])}
+                <button
+                  type="button"
+                  onClick={() => setSelectedTag('all')}
+                  aria-label={tx({ vi: 'Bỏ lọc chủ đề', en: 'Clear topic filter', zh: '清除主题筛选' })}
+                  className="hover:text-rose-500 font-bold"
+                >
+                  ×
+                </button>
+              </span>
+            </>
+          )}
+          <span>•</span>
+          <span className="font-mono tabular-nums">
+            {filteredPosts.length} {tx({ vi: 'bản tin', en: 'briefings', zh: '篇简报' })}
+          </span>
         </div>
 
-        {/* Focus Tags */}
-        <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-          <button
-            type="button"
-            onClick={() => setSelectedTag('all')}
-            className={`px-2.5 py-1 rounded-full border font-medium transition-colors ${
-              selectedTag === 'all'
-                ? 'border-[#146EBE] bg-[#146EBE]/10 text-[#146EBE] dark:text-sky-300 font-bold'
-                : 'border-paper-300 dark:border-ink-700 text-ink-600 dark:text-ink-400'
-            }`}
-          >
-            {tx({ vi: 'Mọi chủ đề vĩ mô', en: 'All Macro Topics', zh: '全部宏观主题' })}
-          </button>
-          {(Object.keys(FOCUS_TAG_LABELS) as NewsFocusTag[]).map((tag) => (
-            <button
-              key={tag}
-              type="button"
-              onClick={() => setSelectedTag(tag)}
-              className={`px-2.5 py-1 rounded-full border font-medium transition-colors ${
-                selectedTag === tag
-                  ? 'border-[#146EBE] bg-[#146EBE]/10 text-[#146EBE] dark:text-sky-300 font-bold'
-                  : 'border-paper-300 dark:border-ink-700 text-ink-600 dark:text-ink-400 hover:border-[#146EBE]/50'
-              }`}
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+          {availableYears.length > 0 && (
+            <select
+              value={selectedYear}
+              onChange={(e) => setSelectedYear(e.target.value)}
+              aria-label={tx({ vi: 'Lọc theo năm', en: 'Filter by year', zh: '按年份筛选' })}
+              className="px-3 py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950 text-xs font-medium"
             >
-              {tx(FOCUS_TAG_LABELS[tag])}
-            </button>
-          ))}
+              <option value="all">{tx({ vi: 'Mọi năm', en: 'All years', zh: '全部年份' })}</option>
+              {availableYears.map((y) => (
+                <option key={y} value={y}>{y}</option>
+              ))}
+            </select>
+          )}
+
+          <div className="relative flex-1 sm:w-64">
+            <Search className="w-3.5 h-3.5 text-ink-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={tx({ vi: 'Tìm theo kỳ hoặc từ khóa...', en: 'Search period or keyword...', zh: '搜索期号或关键词...' })}
+              className="w-full pl-8 pr-3 py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950 text-xs"
+            />
+          </div>
         </div>
       </section>
 
@@ -464,6 +525,6 @@ export const VietnamEconomicNewsPage: React.FC<{ cadenceFilter?: NewsCadence }> 
           })}
         </div>
       )}
-    </div>
+    </LeftSidebarShell>
   );
 };
