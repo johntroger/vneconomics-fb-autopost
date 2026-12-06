@@ -20,18 +20,21 @@ export interface SidebarNavGroup {
 interface LeftSidebarShellProps {
   sidebarTitle: string;
   groups: SidebarNavGroup[];
+  topBanner?: React.ReactNode;
   children: React.ReactNode;
 }
 
 export const LeftSidebarShell: React.FC<LeftSidebarShellProps> = ({
   sidebarTitle,
   groups,
+  topBanner,
   children,
 }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <div className="w-full px-4 sm:px-6 lg:px-8 py-6">
+    <div className="w-full px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+      {topBanner}
       <div className="flex flex-col lg:flex-row gap-6 items-start">
         {/* Left E-Commerce-Style Category Sidebar */}
         <aside className="w-full lg:w-64 xl:w-72 shrink-0 lg:sticky lg:top-20 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 overflow-hidden shadow-xs">

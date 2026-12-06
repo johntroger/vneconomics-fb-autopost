@@ -233,69 +233,72 @@ export const VietnamEconomicNewsPage: React.FC<{ cadenceFilter?: NewsCadence }> 
     },
   ];
 
+  const heroBanner = (
+    <section className="rounded-2xl bg-gradient-to-r from-[#1c244b] via-[#1e3a8a] to-[#0F766E] text-white p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-sm">
+      <div className="space-y-2.5 max-w-3xl">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-slate-200">
+          <Link to="/" className="hover:underline">
+            {tx({ vi: 'Trang chủ', en: 'Home', zh: '首页' })}
+          </Link>
+          <ChevronRight className="w-3.5 h-3.5" />
+          <Link to="/tin-kinh-te-viet-nam/" className="hover:underline">
+            {tx({ vi: 'Tin Kinh tế Việt Nam', en: 'Vietnam Economic News', zh: '越南经济新闻' })}
+          </Link>
+          {cadenceFilter && (
+            <>
+              <ChevronRight className="w-3.5 h-3.5" />
+              <span className="font-semibold text-white">{getCadenceLabel(cadenceFilter)}</span>
+            </>
+          )}
+        </nav>
+
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-[11px] font-bold uppercase tracking-wider">
+          <BarChart3 className="w-3.5 h-3.5 text-amber-300" />
+          {tx({
+            vi: 'Dữ liệu chuẩn hóa • Biểu đồ tương tác • 4 Chu kỳ',
+            en: 'Standardized Data • Interactive Charts • 4 Cadences',
+            zh: '标准化数据 • 交互式图表 • 四维周期',
+          })}
+        </div>
+
+        <h1 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-snug">
+          {pageTitle}
+        </h1>
+
+        <p className="text-xs sm:text-sm text-slate-200 leading-relaxed max-w-2xl">
+          {tx({
+            vi: 'Hệ thống bản tin tổng hợp vĩ mô Việt Nam theo cấu trúc Ngày – Tuần – Tháng – Năm, đối chiếu trực tiếp số liệu từ Cục Thống kê, Ngân hàng Nhà nước, Bộ Tài chính và Cục Hải quan.',
+            en: 'Structured synthesis of Vietnam’s macroeconomy across Daily, Weekly, Monthly, and Annual cadences, benchmarked against GSO, SBV, MOF, and Vietnam Customs data.',
+            zh: '按日、周、月、年四维结构系统汇总越南宏观经济动态，直接对标越南统计总局、国家银行、财政部与海关数据。',
+          })}
+        </p>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+        <Link
+          to="/thi-truong/vi-mo-hang-hoa/"
+          className="px-4 py-2.5 rounded-xl bg-white text-[#1c244b] hover:bg-sky-50 text-xs font-bold inline-flex items-center gap-1.5 transition-colors shadow-xs"
+        >
+          {tx({ vi: 'Số liệu Vĩ mô World Bank', en: 'World Bank Macro Data', zh: '世界银行宏观数据' })}
+          <ArrowRight className="w-3.5 h-3.5" />
+        </Link>
+        <Link
+          to="/tin-quoc-te/"
+          className="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors"
+        >
+          {tx({ vi: 'Tin Quốc tế', en: 'International News', zh: '国际新闻' })}
+          <ArrowRight className="w-3.5 h-3.5" />
+        </Link>
+      </div>
+    </section>
+  );
+
   return (
     <LeftSidebarShell
       sidebarTitle={tx({ vi: 'Tin Kinh tế Việt Nam', en: 'Vietnam Economic News', zh: '越南经济新闻' })}
       groups={sidebarGroups}
+      topBanner={heroBanner}
     >
-      {/* Hero Banner */}
-      <section className="rounded-2xl bg-gradient-to-r from-[#1c244b] via-[#1e3a8a] to-[#0F766E] text-white p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-sm">
-        <div className="space-y-2.5 max-w-3xl">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-slate-200">
-            <Link to="/" className="hover:underline">
-              {tx({ vi: 'Trang chủ', en: 'Home', zh: '首页' })}
-            </Link>
-            <ChevronRight className="w-3.5 h-3.5" />
-            <Link to="/tin-kinh-te-viet-nam/" className="hover:underline">
-              {tx({ vi: 'Tin Kinh tế Việt Nam', en: 'Vietnam Economic News', zh: '越南经济新闻' })}
-            </Link>
-            {cadenceFilter && (
-              <>
-                <ChevronRight className="w-3.5 h-3.5" />
-                <span className="font-semibold text-white">{getCadenceLabel(cadenceFilter)}</span>
-              </>
-            )}
-          </nav>
-
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-[11px] font-bold uppercase tracking-wider">
-            <BarChart3 className="w-3.5 h-3.5 text-amber-300" />
-            {tx({
-              vi: 'Dữ liệu chuẩn hóa • Biểu đồ tương tác • 4 Chu kỳ',
-              en: 'Standardized Data • Interactive Charts • 4 Cadences',
-              zh: '标准化数据 • 交互式图表 • 四维周期',
-            })}
-          </div>
-
-          <h1 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-snug">
-            {pageTitle}
-          </h1>
-
-          <p className="text-xs sm:text-sm text-slate-200 leading-relaxed max-w-2xl">
-            {tx({
-              vi: 'Hệ thống bản tin tổng hợp vĩ mô Việt Nam theo cấu trúc Ngày – Tuần – Tháng – Năm, đối chiếu trực tiếp số liệu từ Cục Thống kê, Ngân hàng Nhà nước, Bộ Tài chính và Cục Hải quan.',
-              en: 'Structured synthesis of Vietnam’s macroeconomy across Daily, Weekly, Monthly, and Annual cadences, benchmarked against GSO, SBV, MOF, and Vietnam Customs data.',
-              zh: '按日、周、月、年四维结构系统汇总越南宏观经济动态，直接对标越南统计总局、国家银行、财政部与海关数据。',
-            })}
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-          <Link
-            to="/thi-truong/vi-mo-hang-hoa/"
-            className="px-4 py-2.5 rounded-xl bg-white text-[#1c244b] hover:bg-sky-50 text-xs font-bold inline-flex items-center gap-1.5 transition-colors shadow-xs"
-          >
-            {tx({ vi: 'Số liệu Vĩ mô World Bank', en: 'World Bank Macro Data', zh: '世界银行宏观数据' })}
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
-          <Link
-            to="/tin-quoc-te/"
-            className="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors"
-          >
-            {tx({ vi: 'Tin Quốc tế', en: 'International News', zh: '国际新闻' })}
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
-        </div>
-      </section>
 
       {/* Tier 1: Multi-Cadence Spotlight Bento (when on main hub and posts exist) */}
       {!cadenceFilter && allNewsPosts.length > 0 && (
