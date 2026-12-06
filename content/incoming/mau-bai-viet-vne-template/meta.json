@@ -11,9 +11,9 @@
     "zh": "示例文章：小型企业在采用 AI 前应检查哪些事项？"
   },
   "excerpt": {
-    "vi": "Bài mẫu minh hoạ cấu trúc gói nội dung Việt–Anh: metadata, ảnh, FAQ và nguồn trích dẫn theo từng ngôn ngữ.",
-    "en": "A sample article showing the bilingual content package: metadata, images, FAQ and citations for each language.",
-    "zh": "这是一篇展示双语内容包的示例文章，包含元数据、图片、常见问题解答及引用来源。"
+    "vi": "Bài mẫu minh hoạ cấu trúc gói nội dung 3 ngôn ngữ Việt–Anh–Trung (VI / EN / ZH): metadata, ảnh, FAQ và nguồn trích dẫn theo từng ngôn ngữ.",
+    "en": "A sample article showing the trilingual (VI / EN / ZH) content package: metadata, images, FAQ and citations for each language.",
+    "zh": "这是一篇展示越—英—中三语（VI / EN / ZH）内容包的示例文章，包含各语言的元数据、图片、常见问题解答及引用来源。"
   },
   "tldr": {
     "vi": "Trước khi triển khai AI, doanh nghiệp nhỏ nên xác định bài toán, kiểm tra chất lượng dữ liệu, đo chi phí sai sót và giữ người chịu trách nhiệm cuối cùng.",
