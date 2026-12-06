@@ -23,6 +23,31 @@ function getVneConfig(): array {
         if (file_exists($path)) {
             $loaded = require $path;
             if (is_array($loaded)) {
+                // Tự động bổ sung nguồn store_vneconomics & lịch 3 khung giờ chuẩn (08:00, 13:00, 20:00)
+                if (!isset($loaded['sites']['store_vneconomics'])) {
+                    $loaded['sites']['store_vneconomics'] = [
+                        'name'           => 'VNEconomics Store',
+                        'base_url'       => 'https://store.vneconomics.com',
+                        'wp_api_url'     => 'https://store.vneconomics.com/wp-json/wp/v2/posts',
+                        'sync_mode'      => 'library_bundle',
+                        'default_image'  => 'https://store.vneconomics.com/logo.png',
+                        'fallback_image' => __DIR__ . '/../assets/fallback-store.jpg'
+                    ];
+                }
+                $loaded['schedule_slots'] = [
+                    '08:00' => [
+                        'source_site' => 'vneconomics',
+                        'label'       => '08:00 Sáng (VNEconomics)'
+                    ],
+                    '13:00' => [
+                        'source_site' => 'marketing2student',
+                        'label'       => '13:00 Chiều (Marketing2Student)'
+                    ],
+                    '20:00' => [
+                        'source_site' => 'store_vneconomics',
+                        'label'       => '20:00 Tối (VNEconomics Store)'
+                    ]
+                ];
                 $cachedConfig = $loaded;
                 return $cachedConfig;
             }

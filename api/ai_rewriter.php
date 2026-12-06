@@ -33,6 +33,10 @@ function resolveCategoryBadge(string $sourceSite, string $categorySlug, string $
         return '🎯 [MARKETING THỰC CHIẾN]';
     }
 
+    if ($sourceSite === 'store_vneconomics') {
+        return '🛠️ [KHO TÀI NGUYÊN & CÔNG CỤ]';
+    }
+
     // Mặc định cho vneconomics
     if (strpos($slug, 'blockchain') !== false || strpos($slug, 'ai') !== false || strpos($slug, 'data') !== false || strpos($slug, 'cong-nghe') !== false) {
         return '⚙️ [CÔNG NGHỆ & VẬN HÀNH]';
@@ -50,11 +54,13 @@ function normalizeSocialHashtags(string $sourceSite, $hashtags, int $limit = 5):
     $cleanTags = ['#VNEconomics'];
     if ($sourceSite === 'marketing2student') {
         $cleanTags[] = '#Marketing2Student';
+    } elseif ($sourceSite === 'store_vneconomics') {
+        $cleanTags[] = '#VNEconomicsStore';
     }
     if (is_array($hashtags)) {
         foreach ($hashtags as $tag) {
             $tag = preg_replace('/[^a-zA-Z0-9_]/', '', (string)$tag);
-            if (!empty($tag) && strcasecmp($tag, 'VNEconomics') !== 0 && strcasecmp($tag, 'Marketing2Student') !== 0) {
+            if (!empty($tag) && strcasecmp($tag, 'VNEconomics') !== 0 && strcasecmp($tag, 'Marketing2Student') !== 0 && strcasecmp($tag, 'VNEconomicsStore') !== 0) {
                 $cleanTags[] = '#' . $tag;
             }
         }
@@ -264,9 +270,13 @@ function rewritePostWithGemini(array $post, int $angle, array $config): array {
     }
 
     $sourceSite = $post['source_site'] ?? 'vneconomics';
-    $siteTone = ($sourceSite === 'marketing2student')
-        ? 'Giọng văn thực chiến, gần gũi, súc tích cho sinh viên và marketer trẻ; nhấn mạnh tình huống thực tế và bài học áp dụng.'
-        : 'Giọng văn sắc bén, chuyên nghiệp, tư duy phân tích kinh tế số, công nghệ (Blockchain, AI, Big Data) và quản trị doanh nghiệp.';
+    if ($sourceSite === 'marketing2student') {
+        $siteTone = 'Giọng văn thực chiến, gần gũi, súc tích cho sinh viên và marketer trẻ; nhấn mạnh tình huống thực tế và bài học áp dụng.';
+    } elseif ($sourceSite === 'store_vneconomics') {
+        $siteTone = 'Giọng văn thực dụng, súc tích, hướng dẫn ứng dụng công cụ/tài nguyên số vào công việc thực tế; nêu bật lợi ích (mã nguồn mở/miễn phí, tiết kiệm thời gian, yêu cầu cài đặt nếu có).';
+    } else {
+        $siteTone = 'Giọng văn sắc bén, chuyên nghiệp, tư duy phân tích kinh tế số, công nghệ (Blockchain, AI, Big Data) và quản trị doanh nghiệp.';
+    }
 
     $angleInstruction = match ($angle) {
         2       => 'Góc độ 2 (Bài học thực chiến & Ứng dụng): Tập trung vào việc doanh nghiệp/người làm nghề rút ra được bài học gì và áp dụng thực tế ra sao từ câu chuyện này.',

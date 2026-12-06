@@ -71,20 +71,40 @@ function extractJsQuotedValue(string $js, int $quotePos, string $quoteChar): arr
 }
 
 /**
- * Đồng bộ bài viết từ React/Vite bundle (khi site không còn dùng WordPress REST API)
+ * Chuyển chuỗi tiếng Việt có dấu thành slug ASCII
  */
-function extractViteBundleArticles(string $baseUrl): array {
+function slugifyVietnamese(string $str): string {
+    $str = mb_strtolower(trim($str), 'UTF-8');
+    $map = [
+        'à'=>'a','á'=>'a','ạ'=>'a','ả'=>'a','ã'=>'a','â'=>'a','ầ'=>'a','ấ'=>'a','ậ'=>'a','ẩ'=>'a','ẫ'=>'a','ă'=>'a','ằ'=>'a','ắ'=>'a','ặ'=>'a','ẳ'=>'a','ẵ'=>'a',
+        'è'=>'e','é'=>'e','ẹ'=>'e','ẻ'=>'e','ẽ'=>'e','ê'=>'e','ề'=>'e','ế'=>'e','ệ'=>'e','ể'=>'e','ễ'=>'e',
+        'ì'=>'i','í'=>'i','ị'=>'i','ỉ'=>'i','ĩ'=>'i',
+        'ò'=>'o','ó'=>'o','ọ'=>'o','ỏ'=>'o','õ'=>'o','ô'=>'o','ồ'=>'o','ố'=>'o','ộ'=>'o','ổ'=>'o','ỗ'=>'o','ơ'=>'o','ờ'=>'o','ớ'=>'o','ợ'=>'o','ở'=>'o','ỡ'=>'o',
+        'ù'=>'u','ú'=>'u','ụ'=>'u','ủ'=>'u','ũ'=>'u','ư'=>'u','ừ'=>'u','ứ'=>'u','ự'=>'u','ử'=>'u','ữ'=>'u',
+        'ỳ'=>'y','ý'=>'y','ỵ'=>'y','ỷ'=>'y','ỹ'=>'y','đ'=>'d'
+    ];
+    $str = strtr($str, $map);
+    $str = preg_replace('/[^a-z0-9]+/', '-', $str);
+    return trim((string)$str, '-') ?: 'general';
+}
+
+/**
+ * Đồng bộ bài viết / tài nguyên từ React/Vite bundle (marketing-database-*.js hoặc library-database-*.js)
+ */
+function extractViteBundleArticles(string $baseUrl, array $siteConf = []): array {
     $baseUrl = rtrim($baseUrl, '/');
     $home = httpGetRaw($baseUrl . '/', 15);
     if (!$home['ok']) {
         return ['ok' => false, 'error' => 'Không tải được trang chủ: ' . $home['error'], 'articles' => []];
     }
 
-    if (!preg_match('/(\/assets\/marketing-database-[a-zA-Z0-9_-]+\.js)/', $home['body'], $m)) {
-        return ['ok' => false, 'error' => 'Không tìm thấy bundle marketing-database-*.js trong HTML', 'articles' => []];
+    if (!preg_match('/(\/assets\/(?:marketing|library)-database-[a-zA-Z0-9_-]+\.js)/', $home['body'], $m)) {
+        return ['ok' => false, 'error' => 'Không tìm thấy bundle *-database-*.js trong HTML', 'articles' => []];
     }
 
-    $bundleUrl = $baseUrl . $m[1];
+    $bundlePath = $m[1];
+    $isLibraryBundle = (strpos($bundlePath, 'library-database-') !== false);
+    $bundleUrl = $baseUrl . $bundlePath;
     $bundle = httpGetRaw($bundleUrl, 30);
     if (!$bundle['ok']) {
         return ['ok' => false, 'error' => 'Không tải được JS bundle: ' . $bundle['error'], 'articles' => []];
@@ -94,16 +114,22 @@ function extractViteBundleArticles(string $baseUrl): array {
     $articles = [];
     $offset = 0;
 
-    // Quét tuần tự từng bài viết có dạng {id:...,wpId:...,slug:"..."
-    while (preg_match('/\{id:(\d+),wpId:(\d+),slug:"([^"]+)"/', $js, $hdr, PREG_OFFSET_CAPTURE, $offset)) {
+    // Quét tuần tự từng item có dạng {id:...,[wpId:...,]slug:"..."
+    while (preg_match('/\{id:(\d+),(?:wpId:(\d+),)?slug:"([^"]+)"/', $js, $hdr, PREG_OFFSET_CAPTURE, $offset)) {
         $itemStart = $hdr[0][1];
-        $wpId = (int)$hdr[2][0];
+        $wpId = !empty($hdr[2][0]) ? (int)$hdr[2][0] : (int)$hdr[1][0];
         $slug = trim($hdr[3][0]);
         $cursor = $hdr[0][1] + strlen($hdr[0][0]);
 
-        // Tìm vị trí content: của bài viết này
+        // Tìm vị trí content: của item này
         $contentPos = strpos($js, 'content:', $cursor);
         if ($contentPos === false) break;
+
+        // Nếu khoảng cách quá xa (> 5000 ký tự), có thể là object thuộc mảng khác (như category/nav) không có content
+        if ($contentPos - $itemStart > 5000) {
+            $offset = $cursor;
+            continue;
+        }
 
         $metaSlice = substr($js, $itemStart, $contentPos - $itemStart);
 
@@ -124,7 +150,16 @@ function extractViteBundleArticles(string $baseUrl): array {
         $catLabel     = $extractStrField('category');
         $catSlug      = $extractStrField('categorySlug');
         $featuredImg  = $extractStrField('featuredImage');
-        $publishedAt  = $extractStrField('publishedAt');
+        $publishedAt  = $extractStrField('publishedAt') ?: $extractStrField('observed_at');
+        $license      = $extractStrField('license');
+        $requirements = $extractStrField('requirements');
+
+        if (empty($catSlug) && !empty($catLabel)) {
+            $catSlug = slugifyVietnamese($catLabel);
+        }
+        if (empty($featuredImg) && !empty($siteConf['default_image'])) {
+            $featuredImg = trim($siteConf['default_image']);
+        }
 
         // Đọc content:`...` hoặc content:"..."
         $cQuotePos = $contentPos + 8; // strlen('content:')
@@ -135,12 +170,22 @@ function extractViteBundleArticles(string $baseUrl): array {
             [$contentHtml, $nextOffset] = extractJsQuotedValue($js, $cQuotePos, $cQuoteChar);
         }
 
+        if ($isLibraryBundle) {
+            $extraMeta = [];
+            if (!empty($license)) $extraMeta[] = "<p><strong>Giấy phép:</strong> {$license}</p>";
+            if (!empty($requirements)) $extraMeta[] = "<p><strong>Yêu cầu:</strong> {$requirements}</p>";
+            if (!empty($extraMeta)) {
+                $contentHtml .= "\n" . implode("\n", $extraMeta);
+            }
+        }
+
         if (!empty($slug) && !empty($title)) {
+            $itemPath = $isLibraryBundle ? ('san-pham/' . ltrim($slug, '/')) : ltrim($slug, '/');
             $articles[] = [
                 'wp_id'          => $wpId,
                 'slug'           => $slug,
                 'title'          => html_entity_decode(strip_tags($title), ENT_QUOTES | ENT_HTML5, 'UTF-8'),
-                'link'           => $baseUrl . '/' . ltrim($slug, '/'),
+                'link'           => $baseUrl . '/' . $itemPath,
                 'category_slug'  => $catSlug ?: 'general',
                 'category_label' => $catLabel ?: 'Tổng Hợp',
                 'image_url'      => $featuredImg,
@@ -268,7 +313,7 @@ function syncWordPressSites(?PDO $pdo, array $config, bool $quickSyncOnly = fals
                     if (!empty($baseUrl)) {
                         $vneRes = fetchVneApiArticles($baseUrl, $perPage);
                         if (!$vneRes['ok']) {
-                            $vneRes = extractViteBundleArticles($baseUrl);
+                            $vneRes = extractViteBundleArticles($baseUrl, $siteConf);
                         }
                         if ($vneRes['ok']) {
                             $items = $quickSyncOnly ? array_slice($vneRes['articles'], 0, 20) : $vneRes['articles'];

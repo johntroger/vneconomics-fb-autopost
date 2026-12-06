@@ -80,10 +80,18 @@ return [
             'sync_pages'     => 3,
             'per_page'       => 50,
             'fallback_image' => __DIR__ . '/../assets/fallback-marketing2student.jpg'
+        ],
+        'store_vneconomics' => [
+            'name'           => 'VNEconomics Store',
+            'base_url'       => 'https://store.vneconomics.com',
+            'wp_api_url'     => 'https://store.vneconomics.com/wp-json/wp/v2/posts',
+            'sync_mode'      => 'library_bundle',
+            'default_image'  => 'https://store.vneconomics.com/logo.png',
+            'fallback_image' => __DIR__ . '/../assets/fallback-store.jpg'
         ]
     ],
-    // Lịch đăng cố định 4 khung giờ/ngày (Asia/Ho_Chi_Minh):
-    // 2 bài vneconomics (08:00, 17:00) + 2 bài marketing2student (13:00, 21:00)
+    // Lịch đăng cố định 3 khung giờ/ngày (Asia/Ho_Chi_Minh):
+    // 08:00 vneconomics.com | 13:00 marketing2student.com | 20:00 store.vneconomics.com
     'schedule_slots' => [
         '08:00' => [
             'source_site' => 'vneconomics',
@@ -93,13 +101,9 @@ return [
             'source_site' => 'marketing2student',
             'label'       => '13:00 Chiều (Marketing2Student)'
         ],
-        '17:00' => [
-            'source_site' => 'vneconomics',
-            'label'       => '17:00 Chiều (VNEconomics)'
-        ],
-        '21:00' => [
-            'source_site' => 'marketing2student',
-            'label'       => '21:00 Tối (Marketing2Student)'
+        '20:00' => [
+            'source_site' => 'store_vneconomics',
+            'label'       => '20:00 Tối (VNEconomics Store)'
         ]
     ]
 ];

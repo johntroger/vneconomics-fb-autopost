@@ -64,14 +64,13 @@ if (!$isCli && empty($VNE_INTERNAL_CALL)) {
  * Xác định khung giờ (slot_key) hiện tại nếu không truyền tường minh
  */
 function detectCurrentSlot(array $slotsConf, string $requestedSlot): string {
-    if (!empty($requestedSlot) && isset($slotsConf[$requestedSlot])) {
+    if (!empty($requestedSlot)) {
         return $requestedSlot;
     }
     $hour = (int)date('G');
     if ($hour >= 6 && $hour <= 10 && isset($slotsConf['08:00'])) return '08:00';
-    if ($hour >= 11 && $hour <= 14 && isset($slotsConf['13:00'])) return '13:00';
-    if ($hour >= 15 && $hour <= 18 && isset($slotsConf['17:00'])) return '17:00';
-    if ($hour >= 19 && $hour <= 23 && isset($slotsConf['21:00'])) return '21:00';
+    if ($hour >= 11 && $hour <= 16 && isset($slotsConf['13:00'])) return '13:00';
+    if ($hour >= 17 && $hour <= 23 && isset($slotsConf['20:00'])) return '20:00';
 
     $keys = array_keys($slotsConf);
     return $keys[0] ?? '08:00';
@@ -79,7 +78,18 @@ function detectCurrentSlot(array $slotsConf, string $requestedSlot): string {
 
 $requestedSlot = trim($cliArgs['slot'] ?? $_GET['slot'] ?? $_POST['slot'] ?? '');
 $slotKey       = detectCurrentSlot($slotsConf, $requestedSlot);
-$slotInfo      = $slotsConf[$slotKey] ?? ['source_site' => 'vneconomics', 'label' => $slotKey];
+
+if (!isset($slotsConf[$slotKey])) {
+    echo json_encode([
+        'success' => true,
+        'status'  => 'skipped',
+        'slot'    => $slotKey,
+        'message' => "Khung giờ {$slotKey} đã ngừng hoạt động theo lịch mới (08:00, 13:00, 20:00)."
+    ], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
+    exit;
+}
+
+$slotInfo      = $slotsConf[$slotKey];
 $sourceSite    = $slotInfo['source_site'];
 
 $todayStr = date('Y-m-d');
