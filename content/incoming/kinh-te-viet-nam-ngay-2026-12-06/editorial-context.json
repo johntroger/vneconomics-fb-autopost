@@ -1,0 +1,55 @@
+{
+  "updated_at": "2026-12-06T12:00:00+07:00",
+  "coverage_window": {
+    "from": "2026-12-05T12:00:00+07:00",
+    "to": "2026-12-06T12:00:00+07:00"
+  },
+  "editorial_structure": [
+    "Lead with the most useful economic and market developments",
+    "Dated market snapshot: stocks, gold, foreign exchange, domestic fuel and international oil",
+    "Explain market drivers and their connection to businesses and household costs",
+    "Include company or industry reporting and material policy news",
+    "Use macro releases as context with explicit observation periods",
+    "Finish with concrete developments to monitor"
+  ],
+  "audience": "Readers inside and outside Vietnam; publish equivalent VI, EN and Simplified Chinese editions",
+  "style_rules": [
+    "Write natural connected prose; avoid repeating an editorial commentary label",
+    "Explain local units and abbreviations briefly at first use",
+    "Separate trading date, quote time, publication date and policy effective date",
+    "Identify buy/sell direction, benchmark, product, currency and units",
+    "Never fill missing quotes or invent market drivers",
+    "Use current-period primary data where available; attribute secondary reporting clearly"
+  ],
+  "source_observations": {
+    "usd_vcb": {
+      "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+      "xml_timestamp": "12/6/2026 11:59:35 AM",
+      "currency": "USD",
+      "cash_buy": 25870,
+      "transfer_buy": 25900,
+      "sell": 26280,
+      "unit": "VND per USD"
+    },
+    "stocks": {
+      "date": "2026-12-04",
+      "url": "https://www.tvcinvest.vn/bai-viet/tong-ket-phien-04-12-2026",
+      "vnindex": 1659.55,
+      "hnxindex": 225.67,
+      "change_percent": {
+        "vnindex": 0.59,
+        "vn30": 0.78,
+        "hnxindex": 0.37
+      }
+    },
+    "fuel": {
+      "effective_from": "2026-12-03T15:00:00+07:00",
+      "url": "https://baochinhphu.vn/gia-xang-tiep-tuc-giam-102261203144649191.htm",
+      "basis": "regulated maximum retail prices",
+      "unit": "VND/litre",
+      "e5ron92": 17844,
+      "e10ron95_iii": 18582,
+      "diesel_005s": 24787
+    }
+  }
+}

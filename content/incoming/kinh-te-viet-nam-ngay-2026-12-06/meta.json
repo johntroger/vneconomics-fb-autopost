@@ -4,7 +4,7 @@
   "slug": "kinh-te-viet-nam-ngay-2026-12-06",
   "pillar_slug": "tin-kinh-te-viet-nam",
   "published_at": "2026-12-06T11:47:31+07:00",
-  "reading_minutes": 5,
+  "reading_minutes": 6,
   "news_meta": {
     "cadence": "daily",
     "period_key": "2026-12-06",
@@ -13,123 +13,211 @@
       "to": "2026-12-06"
     },
     "focus_tags": [
-      "tai-khoa-dau-tu-cong",
-      "thuong-mai-fdi",
-      "doanh-nghiep-chinh-sach",
-      "lam-phat-gia-ca"
+      "chung-khoan-bds",
+      "tien-te-ngan-hang",
+      "lam-phat-gia-ca",
+      "doanh-nghiep-chinh-sach"
     ],
     "kpi_strip": [
       {
         "label": {
-          "vi": "CPI bình quân 11 tháng 2026",
-          "en": "Average CPI, Jan–Nov 2026",
-          "zh": "2026年1至11月平均CPI"
+          "vi": "VN-Index, đóng cửa 04/12",
+          "en": "VN-Index, 4 Dec close",
+          "zh": "VN指数，12月4日收盘"
         },
-        "value": "+4.44%",
+        "value": "1,659.55",
         "change": {
-          "vi": "So với cùng kỳ 2025",
-          "en": "Year-on-year change",
-          "zh": "同比变化"
+          "vi": "+0,59% so với phiên trước",
+          "en": "+0.59% vs previous session",
+          "zh": "较前一交易日上涨0.59%"
         },
         "trend": "up"
       },
       {
         "label": {
-          "vi": "FDI thực hiện 11 tháng 2026",
-          "en": "Realized FDI, Jan–Nov 2026",
-          "zh": "2026年1至11月实际到位外资"
+          "vi": "Vàng SJC, giá bán 06/12",
+          "en": "SJC gold, 6 Dec sell quote",
+          "zh": "SJC黄金，12月6日卖出价"
         },
-        "value": "26.80B USD",
+        "value": "138M VND",
         "change": {
-          "vi": "+13,6% so với cùng kỳ",
-          "en": "+13.6% year on year",
-          "zh": "同比增长13.6%"
+          "vi": "Mỗi lượng; ghi nhận 05:10",
+          "en": "Per tael; reported 05:10",
+          "zh": "每越南两；05:10报道"
+        }
+      },
+      {
+        "label": {
+          "vi": "USD Vietcombank, bán ra",
+          "en": "USD, Vietcombank sell",
+          "zh": "美元，越南外贸银行卖出价"
         },
-        "trend": "up"
+        "value": "26,280 VND",
+        "change": {
+          "vi": "XML 11:59 ngày 06/12",
+          "en": "XML, 11:59 on 6 Dec",
+          "zh": "12月6日11:59的XML数据"
+        }
+      },
+      {
+        "label": {
+          "vi": "E10 RON95-III, giá tối đa",
+          "en": "E10 RON95-III, maximum price",
+          "zh": "E10 RON95-III最高售价"
+        },
+        "value": "18,582 VND/L",
+        "change": {
+          "vi": "-474 đồng/lít từ 03/12",
+          "en": "-474 VND/litre from 3 Dec",
+          "zh": "12月3日起每升下调474越南盾"
+        },
+        "trend": "down"
       }
     ]
   },
   "charts": [
     {
-      "id": "lam-phat-binh-quan-11-thang-2026",
+      "id": "bien-dong-chi-so-phien-04-12-2026",
       "type": "bar",
       "title": {
-        "vi": "Bối cảnh: Lạm phát bình quân 11 tháng 2026",
-        "en": "Context: Average Inflation, January–November 2026",
-        "zh": "背景：2026年1至11月平均通胀"
+        "vi": "Phiên 04/12: Các chỉ số chứng khoán cùng tăng",
+        "en": "4 December: Stock Indices Advance",
+        "zh": "12月4日：主要股指上涨"
       },
       "subtitle": {
-        "vi": "So với cùng kỳ 2025; công bố 03/12. Không phải biến động trong 24 giờ.",
-        "en": "Versus January–November 2025; released 3 December. Not a 24-hour change.",
-        "zh": "与2025年同期相比；12月3日公布。并非24小时内的变化。"
+        "vi": "So với phiên trước; giá đóng cửa gần nhất trước kỳ nghỉ cuối tuần.",
+        "en": "Versus the previous session; latest close before the weekend.",
+        "zh": "较前一交易日；周末前最近收盘数据。"
       },
       "unit": {
-        "vi": "% so với cùng kỳ",
-        "en": "% year on year",
-        "zh": "同比（%）"
+        "vi": "% thay đổi",
+        "en": "% change",
+        "zh": "涨幅（%）"
       },
       "x_labels": {
         "vi": [
-          "CPI bình quân",
-          "Lạm phát cơ bản"
+          "VN-Index",
+          "VN30-Index",
+          "HNX-Index"
         ],
         "en": [
-          "Average CPI",
-          "Core inflation"
+          "VN-Index",
+          "VN30-Index",
+          "HNX-Index"
         ],
         "zh": [
-          "平均CPI",
-          "核心通胀"
+          "VN指数",
+          "VN30指数",
+          "HNX指数"
         ]
       },
       "series": [
         {
           "name": {
-            "vi": "Mức tăng bình quân 11 tháng",
-            "en": "Average increase, Jan–Nov",
-            "zh": "1至11月平均涨幅"
+            "vi": "Thay đổi so với phiên trước",
+            "en": "Change vs previous session",
+            "zh": "较前一交易日变化"
           },
           "style": "bar",
           "axis": "left",
           "values": [
-            4.44,
-            4.19
+            0.59,
+            0.78,
+            0.37
           ]
         }
       ],
       "source": {
-        "vi": "Cục Thống kê, bản tin chỉ số giá tháng 11 và 11 tháng 2026, công bố 03/12/2026",
-        "en": "National Statistics Office, November and January–November 2026 price indices, released 3 December 2026",
-        "zh": "统计局：2026年11月及1至11月价格指数，2026年12月3日公布"
+        "vi": "TVC Invest, tổng kết phiên 04/12/2026; đối chiếu bản tin VNDIRECT cùng ngày.",
+        "en": "TVC Invest, 4 December 2026 session recap; cross-checked against VNDIRECT.",
+        "zh": "TVC Invest于2026年12月4日的收盘综述，并与VNDIRECT同日报告核对。"
+      },
+      "as_of": "2026-12-06"
+    },
+    {
+      "id": "gia-ban-toi-da-nhien-lieu-03-12-2026",
+      "type": "bar",
+      "title": {
+        "vi": "Giá bán lẻ tối đa nhiên liệu đang áp dụng",
+        "en": "Current Maximum Retail Fuel Prices",
+        "zh": "现行成品油最高零售价格"
+      },
+      "subtitle": {
+        "vi": "Kỳ điều hành từ 15:00 ngày 03/12/2026; đơn vị đồng/lít.",
+        "en": "Adjustment effective from 15:00 on 3 December 2026; VND per litre.",
+        "zh": "2026年12月3日15:00起执行；单位为越南盾每升。"
+      },
+      "unit": {
+        "vi": "Đồng/lít",
+        "en": "VND/litre",
+        "zh": "越南盾／升"
+      },
+      "x_labels": {
+        "vi": [
+          "E5 RON92",
+          "E10 RON95-III",
+          "Diesel 0,05S"
+        ],
+        "en": [
+          "E5 RON92",
+          "E10 RON95-III",
+          "Diesel 0.05S"
+        ],
+        "zh": [
+          "E5 RON92汽油",
+          "E10 RON95-III汽油",
+          "0.05S柴油"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Giá bán tối đa",
+            "en": "Maximum selling price",
+            "zh": "最高售价"
+          },
+          "style": "bar",
+          "axis": "left",
+          "values": [
+            17844,
+            18582,
+            24787
+          ]
+        }
+      ],
+      "source": {
+        "vi": "Thông tin điều hành của liên Bộ Công Thương – Tài chính, Báo Điện tử Chính phủ ngày 03/12/2026.",
+        "en": "Industry–Finance fuel price announcement, Government News, 3 December 2026.",
+        "zh": "工贸部与财政部成品油调价信息，政府电子报2026年12月3日报道。"
       },
       "as_of": "2026-12-06"
     }
   ],
   "title": {
-    "vi": "Kinh tế Việt Nam 06/12: Hạ tầng, đầu tư và chính sách 2027",
-    "en": "Vietnam Economy, 6 December: Infrastructure, Investment and 2027 Policy",
-    "zh": "越南经济12月6日：基础设施、投资与2027年政策"
+    "vi": "Kinh tế Việt Nam 06/12: Vàng 138 triệu, chứng khoán chờ phiên mới",
+    "en": "Vietnam, 6 December: Gold at VND 138 Million, Stocks Await a New Week",
+    "zh": "越南经济12月6日：金价达1.38亿越南盾，股市静待新一周"
   },
   "excerpt": {
-    "vi": "Bản tin 24 giờ chốt lúc 11:42 ngày 06/12/2026: tiến độ hạ tầng APEC, đầu tư sang Hoa Kỳ, mục tiêu Đà Nẵng và chính sách cao tốc; kèm biểu đồ lạm phát làm bối cảnh.",
-    "en": "A 24-hour briefing ending at 11:42 Vietnam time on 6 December 2026: APEC infrastructure, US investment, Da Nang targets and expressway policy, with inflation context.",
-    "zh": "截至越南时间2026年12月6日11:42的24小时简报：APEC基础设施、对美投资、岘港目标与高速公路政策，附通胀背景图表。"
+    "vi": "Bức tranh kinh tế và thị trường cuối tuần: chứng khoán, vàng SJC, USD, xăng dầu; nối diễn biến giá với công trường APEC, ngành tôm và chi phí doanh nghiệp.",
+    "en": "A weekend view of Vietnam: stocks, SJC gold, USD and fuel prices, connecting market moves with APEC construction, shrimp exports and business costs.",
+    "zh": "越南周末经济与市场速览：股市、SJC黄金、美元和成品油，并联系APEC建设、虾业出口与企业成本。"
   },
   "tldr": {
-    "vi": "Tin đăng trong 24 giờ tập trung vào hạ tầng APEC, đầu tư ra nước ngoài và chuẩn bị chính sách 2027. Cần phân biệt tổng mức đầu tư với giải ngân, mục tiêu với kết quả và ngày đăng tin với ngày hiệu lực. Biểu đồ dùng dữ liệu 11 tháng đã công bố ngày 03/12, không phải biến động ngày 06/12.",
-    "en": "Reports published in the past 24 hours focus on APEC infrastructure, outward investment and 2027 policy preparation. Distinguish budgets from disbursements, targets from outcomes, and publication from effective dates. The chart uses January–November data released on 3 December, not a daily change.",
-    "zh": "过去24小时发布的消息聚焦APEC基础设施、对外投资和2027年政策准备。应区分预算与拨付、目标与结果、报道日期与生效日期。图表采用12月3日公布的1至11月数据，并非12月6日单日变化。"
+    "vi": "SJC bán 138 triệu đồng/lượng; USD Vietcombank bán 26.280 đồng. VN-Index chốt phiên 04/12 ở 1.659,55 điểm, tăng 0,59%, nhưng khớp lệnh còn thấp. Xăng dầu tiếp tục áp dụng mức giảm từ 03/12. Bản tin kết nối các mức giá này với chi phí vận tải, hoạt động doanh nghiệp và nền vĩ mô, cập nhật đến 12:00 ngày 06/12.",
+    "en": "SJC sells at VND 138 million per tael; Vietcombank sells USD at VND 26,280. The VN-Index closed on 4 December at 1,659.55, up 0.59%, with subdued matched trading. Fuel prices retain the 3 December reduction. Updated to 12:00 Vietnam time on 6 December, the briefing connects markets with transport costs, businesses and the macro backdrop.",
+    "zh": "SJC金条卖出价为每越南两1.38亿越南盾，越南外贸银行美元卖出价为26,280越南盾。VN指数12月4日收于1,659.55点，上涨0.59%，撮合成交仍较低。成品油继续执行12月3日下调后的价格。简报更新至越南时间12月6日12:00，连接市场、运输成本、企业与宏观背景。"
   },
   "seo": {
     "title": {
-      "vi": "Kinh tế Việt Nam 06/12/2026: Tổng hợp tin 24 giờ",
-      "en": "Vietnam Economy, 6 December 2026: 24-Hour Briefing",
-      "zh": "2026年12月6日越南经济：24小时新闻简报"
+      "vi": "Kinh tế Việt Nam 06/12: Chứng khoán, vàng, tỷ giá, xăng dầu",
+      "en": "Vietnam, 6 December: Stocks, Gold, FX and Fuel Prices",
+      "zh": "12月6日越南经济：股市、黄金、汇率与成品油"
     },
     "description": {
-      "vi": "Tin kinh tế Việt Nam 24 giờ chốt 11:42 ngày 06/12/2026: hạ tầng APEC, đầu tư, chính sách 2027 và biểu đồ lạm phát từ nguồn thống kê chính thức.",
-      "en": "Vietnam economic news for the 24 hours ending at 11:42 on 6 December 2026: APEC projects, investment, 2027 policy and official inflation context.",
-      "zh": "截至2026年12月6日越南时间11:42的24小时经济简报：APEC项目、投资、2027年政策及官方通胀数据背景。"
+      "vi": "Kinh tế và thị trường Việt Nam ngày 06/12/2026: chứng khoán, vàng SJC, USD, xăng dầu, tin doanh nghiệp và vĩ mô, kèm bảng giá và biểu đồ.",
+      "en": "Vietnam economy on 6 December 2026: stocks, SJC gold, USD, fuel prices, business news and macro context, with a market snapshot and interactive charts.",
+      "zh": "2026年12月6日越南经济与市场：股市、SJC黄金、美元、成品油、企业新闻及宏观背景，附报价速览与交互图表。"
     }
   },
   "featured_image": {
@@ -149,135 +237,192 @@
   "faq": {
     "vi": [
       {
-        "q": "Bản tin 24 giờ dùng khoảng thời gian nào?",
-        "a": "Từ 11:42 ngày 05/12 đến 11:42 ngày 06/12/2026, giờ Việt Nam. Tiêu chí là thời điểm đăng nguồn; sự kiện gốc có thể diễn ra sớm hơn."
+        "q": "Vì sao bản tin Chủ nhật vẫn ghi chỉ số chứng khoán ngày 04/12?",
+        "a": "Đó là phiên đóng cửa gần nhất trước kỳ nghỉ cuối tuần. Bản tin ghi riêng ngày giao dịch và giờ cập nhật của từng thị trường."
       },
       {
-        "q": "Biểu đồ có phản ánh lạm phát trong ngày 06/12 không?",
-        "a": "Không. Biểu đồ dùng mức tăng bình quân 11 tháng so với cùng kỳ năm trước, do Cục Thống kê công bố ngày 03/12. Ngày 06/12 là ngày chốt xác minh của bản tin."
+        "q": "Giá vàng và tỷ giá được đọc theo chiều nào?",
+        "a": "Mua vào là doanh nghiệp hoặc ngân hàng mua từ khách hàng; bán ra là họ bán cho khách hàng. Một lượng vàng Việt Nam tương đương 37,5 gram."
+      },
+      {
+        "q": "Giá xăng dầu trong bảng có phải giá tại mọi cửa hàng không?",
+        "a": "Đây là mức bán tối đa theo kỳ điều hành từ 15:00 ngày 03/12. Cửa hàng có thể niêm yết mức giá thực tế khác trong phạm vi quy định."
       }
     ],
     "en": [
       {
-        "q": "What is the 24-hour coverage window?",
-        "a": "From 11:42 on 5 December to 11:42 on 6 December 2026, Vietnam time. Selection follows source publication time; underlying events may be earlier."
+        "q": "Why does a Sunday briefing show stock indices dated 4 December?",
+        "a": "That is the latest closing session before the weekend. Each market has its own trading date or quote timestamp."
       },
       {
-        "q": "Does the chart measure inflation on 6 December?",
-        "a": "No. It shows January–November average year-on-year increases released by the National Statistics Office on 3 December. The briefing verification cutoff is 6 December."
+        "q": "Whose perspective do buying and selling quotes use?",
+        "a": "Buying means the dealer or bank buys from the customer; selling means it sells to the customer. One Vietnamese gold tael equals 37.5 grams."
+      },
+      {
+        "q": "Are the fuel figures identical at every station?",
+        "a": "They are maximum prices under the adjustment effective from 15:00 on 3 December. Actual station quotes may differ within applicable rules."
       }
     ],
     "zh": [
       {
-        "q": "24小时简报采用哪个时间窗口？",
-        "a": "越南时间2026年12月5日11:42至12月6日11:42。选取依据是来源发布时间，相关事件可能更早发生。"
+        "q": "为什么周日简报仍列出12月4日的股指？",
+        "a": "这是周末休市前最近的收盘交易日。每个市场分别标注交易日或报价时间。"
       },
       {
-        "q": "图表是否反映12月6日当天的通胀？",
-        "a": "不是。图表展示统计局12月3日公布的1至11月平均同比涨幅。12月6日是本简报的核验截止日期。"
+        "q": "买入价和卖出价采用谁的视角？",
+        "a": "买入是商家或银行向客户买入；卖出是向客户出售。一越南两黄金等于37.5克。"
+      },
+      {
+        "q": "表内成品油价格是否与每个加油站一致？",
+        "a": "这是12月3日15:00起执行的最高售价。具体加油站可在适用规定范围内采用不同实际标价。"
       }
     ]
   },
   "citations": {
     "vi": [
       {
-        "title": "An Giang đẩy nhanh tiến độ công trình trọng điểm phục vụ Hội nghị APEC 2027",
-        "publisher": "VietnamPlus / TTXVN",
-        "url": "https://www.vietnamplus.vn/an-giang-day-nhanh-tien-do-cong-trinh-trong-diem-phuc-vu-hoi-nghi-apec-2027-post1152580.vnp",
+        "title": "Tổng kết phiên 04/12/2026",
+        "publisher": "TVC Invest",
+        "url": "https://www.tvcinvest.vn/bai-viet/tong-ket-phien-04-12-2026",
+        "published_at": "2026-12-04",
+        "accessed_at": "2026-12-06"
+      },
+      {
+        "title": "La bàn thị trường 04/12/2026",
+        "publisher": "VNDIRECT",
+        "url": "https://www.vndirect.com.vn/la-ban-thi-truong-4-12-2026-vn-index-tang-06-nho-nhom-blue-chip-phuc-hoi/",
+        "published_at": "2026-12-04",
+        "accessed_at": "2026-12-06"
+      },
+      {
+        "title": "Giá vàng 06/12: Vàng SJC giao dịch ở mức 138 triệu đồng/lượng",
+        "publisher": "VOV",
+        "url": "https://vov.vn/thi-truong/gia-vang-hom-nay-612-vang-sjc-giao-dich-o-muc-138-trieu-dongluong-post1355849.vov",
+        "published_at": "2026-12-06",
+        "accessed_at": "2026-12-06"
+      },
+      {
+        "title": "Bảng tỷ giá ngoại tệ XML; kiểm tra lúc 11:59 ngày 06/12/2026",
+        "publisher": "Vietcombank",
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "accessed_at": "2026-12-06"
+      },
+      {
+        "title": "Giá xăng tiếp tục giảm",
+        "publisher": "Báo Điện tử Chính phủ",
+        "url": "https://baochinhphu.vn/gia-xang-tiep-tuc-giam-102261203144649191.htm",
+        "published_at": "2026-12-03",
+        "accessed_at": "2026-12-06"
+      },
+      {
+        "title": "Giá dầu giằng co giữa nhu cầu yếu và rủi ro nguồn cung",
+        "publisher": "TTXVN / VietnamPlus",
+        "url": "https://www.vietnamplus.vn/gia-dau-giang-co-giua-trien-vong-nhu-cau-yeu-va-rui-ro-nguon-cung-post1152560.vnp",
         "published_at": "2026-12-05",
         "accessed_at": "2026-12-06"
       },
       {
-        "title": "Việt Nam hiện có 281 dự án đầu tư sang Hoa Kỳ với tổng vốn là 1,5 tỷ USD",
-        "publisher": "VietnamPlus / TTXVN",
-        "url": "https://www.vietnamplus.vn/viet-nam-hien-co-281-du-an-dau-tu-sang-hoa-ky-voi-tong-von-la-15-ty-usd-post1152579.vnp",
+        "title": "Văn bản hợp nhất 24/VBHN-NHNN: quy đổi lượng vàng sang gram",
+        "publisher": "Công báo Chính phủ",
+        "url": "https://congbao.chinhphu.vn/tai-ve-van-ban-so-24-vbhn-nhnn-40500-47213",
+        "accessed_at": "2026-12-06"
+      },
+      {
+        "title": "An Giang đẩy nhanh các công trình phục vụ APEC 2027",
+        "publisher": "TTXVN – Chính sách và Cuộc sống",
+        "url": "https://chinhsachcuocsong.vnanet.vn/an-giang-day-nhanh-tien-do-cong-trinh-trong-diem-phuc-vu-hoi-nghi-cap-cao-apec-2027/103680.html",
         "published_at": "2026-12-05",
         "accessed_at": "2026-12-06"
       },
       {
-        "title": "Đà Nẵng đặt mục tiêu tăng trưởng 11,5–12% trong năm 2027",
-        "publisher": "VietnamPlus / TTXVN",
-        "url": "https://www.vietnamplus.vn/da-nang-dat-muc-tieu-tang-truong-115-12-trong-nam-2027-post1152583.vnp",
-        "published_at": "2026-12-05",
+        "title": "Ngành tôm Việt Nam trước yêu cầu chuyển đổi để nâng sức cạnh tranh",
+        "publisher": "TTXVN / VietnamPlus",
+        "url": "https://www.vietnamplus.vn/nganh-tom-viet-nam-truoc-yeu-cau-chuyen-doi-de-nang-suc-canh-tranh-post1152693.vnp",
+        "published_at": "2026-12-06",
         "accessed_at": "2026-12-06"
       },
       {
-        "title": "Sửa đổi điều kiện thực hiện việc thu phí sử dụng đường bộ cao tốc",
+        "title": "Sửa đổi điều kiện thu phí sử dụng cao tốc",
         "publisher": "Báo Điện tử Chính phủ",
         "url": "https://baochinhphu.vn/sua-doi-dieu-kien-thuc-hien-viec-thu-phi-su-dung-duong-bo-cao-toc-102261205181928643.htm",
         "published_at": "2026-12-05",
         "accessed_at": "2026-12-06"
       },
       {
-        "title": "Chính phủ tăng tốc hoàn thiện thể chế, bảo đảm chính sách mới sớm đi vào cuộc sống",
-        "publisher": "Trang thông tin điện tử Báo cáo viên",
-        "url": "https://baocaovien.vn/tin-tuc/chinh-phu-tang-toc-hoan-thien-the-che-bao-dam-chinh-sach-moi-som-di-vao-cuoc-song/436208.html",
-        "published_at": "2026-12-06",
-        "accessed_at": "2026-12-06"
-      },
-      {
-        "title": "Thủ tướng Chính phủ chủ trì Phiên họp Chính phủ thường kỳ tháng 11/2026",
-        "publisher": "Báo Điện tử Chính phủ",
-        "url": "https://baochinhphu.vn/thu-tuong-chinh-phu-chu-tri-phien-hop-chinh-phu-thuong-ky-thang-11-2026-1022612021807412.htm",
-        "published_at": "2026-12-02",
-        "accessed_at": "2026-12-06"
-      },
-      {
-        "title": "Báo cáo tình hình kinh tế – xã hội tháng Mười Một và 11 tháng năm 2026",
+        "title": "Tình hình kinh tế – xã hội tháng 11 và 11 tháng năm 2026",
         "publisher": "Cục Thống kê – Bộ Tài chính",
         "url": "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/",
-        "published_at": "2026-12-03",
-        "accessed_at": "2026-12-06"
-      },
-      {
-        "title": "Chỉ số giá tiêu dùng, vàng và đô la Mỹ tháng 11 và 11 tháng năm 2026",
-        "publisher": "Cục Thống kê – Bộ Tài chính",
-        "url": "https://www.nso.gov.vn/tin-tuc-thong-ke/2026/12/chi-so-gia-tieu-dung-chi-so-gia-vang-va-chi-so-gia-do-la-my-thang-muoi-mot-va-muoi-mot-thang-nam-2026/",
         "published_at": "2026-12-03",
         "accessed_at": "2026-12-06"
       }
     ],
     "en": [
       {
-        "title": "An Giang accelerates major projects serving APEC 2027",
-        "publisher": "VietnamPlus / Vietnam News Agency",
-        "url": "https://www.vietnamplus.vn/an-giang-day-nhanh-tien-do-cong-trinh-trong-diem-phuc-vu-hoi-nghi-apec-2027-post1152580.vnp",
-        "published_at": "2026-12-05",
+        "title": "Market close recap, 4 December 2026",
+        "publisher": "TVC Invest",
+        "url": "https://www.tvcinvest.vn/bai-viet/tong-ket-phien-04-12-2026",
+        "published_at": "2026-12-04",
         "accessed_at": "2026-12-06"
       },
       {
-        "title": "Vietnam has 281 investment projects in the United States totaling USD 1.5 billion",
-        "publisher": "VietnamPlus / Vietnam News Agency",
-        "url": "https://www.vietnamplus.vn/viet-nam-hien-co-281-du-an-dau-tu-sang-hoa-ky-voi-tong-von-la-15-ty-usd-post1152579.vnp",
-        "published_at": "2026-12-05",
+        "title": "Market Compass, 4 December 2026",
+        "publisher": "VNDIRECT",
+        "url": "https://www.vndirect.com.vn/la-ban-thi-truong-4-12-2026-vn-index-tang-06-nho-nhom-blue-chip-phuc-hoi/",
+        "published_at": "2026-12-04",
         "accessed_at": "2026-12-06"
       },
       {
-        "title": "Da Nang targets growth of 11.5–12% in 2027",
-        "publisher": "VietnamPlus / Vietnam News Agency",
-        "url": "https://www.vietnamplus.vn/da-nang-dat-muc-tieu-tang-truong-115-12-trong-nam-2027-post1152583.vnp",
-        "published_at": "2026-12-05",
-        "accessed_at": "2026-12-06"
-      },
-      {
-        "title": "Changes to expressway toll collection conditions",
-        "publisher": "Vietnam Government News",
-        "url": "https://baochinhphu.vn/sua-doi-dieu-kien-thuc-hien-viec-thu-phi-su-dung-duong-bo-cao-toc-102261205181928643.htm",
-        "published_at": "2026-12-05",
-        "accessed_at": "2026-12-06"
-      },
-      {
-        "title": "Government accelerates institutional reform and policy implementation",
-        "publisher": "Baocaovien Information Portal",
-        "url": "https://baocaovien.vn/tin-tuc/chinh-phu-tang-toc-hoan-thien-the-che-bao-dam-chinh-sach-moi-som-di-vao-cuoc-song/436208.html",
+        "title": "Gold on 6 December: SJC selling at VND 138 million per tael",
+        "publisher": "Voice of Vietnam",
+        "url": "https://vov.vn/thi-truong/gia-vang-hom-nay-612-vang-sjc-giao-dich-o-muc-138-trieu-dongluong-post1355849.vov",
         "published_at": "2026-12-06",
         "accessed_at": "2026-12-06"
       },
       {
-        "title": "Prime Minister chairs the regular government meeting for November 2026",
+        "title": "XML exchange rates; checked at 11:59 on 6 December 2026",
+        "publisher": "Vietcombank",
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "accessed_at": "2026-12-06"
+      },
+      {
+        "title": "Petrol prices continue to fall",
         "publisher": "Vietnam Government News",
-        "url": "https://baochinhphu.vn/thu-tuong-chinh-phu-chu-tri-phien-hop-chinh-phu-thuong-ky-thang-11-2026-1022612021807412.htm",
-        "published_at": "2026-12-02",
+        "url": "https://baochinhphu.vn/gia-xang-tiep-tuc-giam-102261203144649191.htm",
+        "published_at": "2026-12-03",
+        "accessed_at": "2026-12-06"
+      },
+      {
+        "title": "Oil prices between weak demand and supply risks",
+        "publisher": "Vietnam News Agency / VietnamPlus",
+        "url": "https://www.vietnamplus.vn/gia-dau-giang-co-giua-trien-vong-nhu-cau-yeu-va-rui-ro-nguon-cung-post1152560.vnp",
+        "published_at": "2026-12-05",
+        "accessed_at": "2026-12-06"
+      },
+      {
+        "title": "Consolidated SBV document 24/VBHN-NHNN: gold tael conversion",
+        "publisher": "Government Gazette",
+        "url": "https://congbao.chinhphu.vn/tai-ve-van-ban-so-24-vbhn-nhnn-40500-47213",
+        "accessed_at": "2026-12-06"
+      },
+      {
+        "title": "An Giang accelerates projects for APEC 2027",
+        "publisher": "VNA – Policy and Life",
+        "url": "https://chinhsachcuocsong.vnanet.vn/an-giang-day-nhanh-tien-do-cong-trinh-trong-diem-phuc-vu-hoi-nghi-cap-cao-apec-2027/103680.html",
+        "published_at": "2026-12-05",
+        "accessed_at": "2026-12-06"
+      },
+      {
+        "title": "Vietnam shrimp industry faces a competitiveness transition",
+        "publisher": "Vietnam News Agency / VietnamPlus",
+        "url": "https://www.vietnamplus.vn/nganh-tom-viet-nam-truoc-yeu-cau-chuyen-doi-de-nang-suc-canh-tranh-post1152693.vnp",
+        "published_at": "2026-12-06",
+        "accessed_at": "2026-12-06"
+      },
+      {
+        "title": "Amended expressway toll collection conditions",
+        "publisher": "Vietnam Government News",
+        "url": "https://baochinhphu.vn/sua-doi-dieu-kien-thuc-hien-viec-thu-phi-su-dung-duong-bo-cao-toc-102261205181928643.htm",
+        "published_at": "2026-12-05",
         "accessed_at": "2026-12-06"
       },
       {
@@ -286,69 +431,81 @@
         "url": "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/",
         "published_at": "2026-12-03",
         "accessed_at": "2026-12-06"
-      },
-      {
-        "title": "Consumer, gold and US dollar price indices in November and January–November 2026",
-        "publisher": "National Statistics Office – Ministry of Finance",
-        "url": "https://www.nso.gov.vn/tin-tuc-thong-ke/2026/12/chi-so-gia-tieu-dung-chi-so-gia-vang-va-chi-so-gia-do-la-my-thang-muoi-mot-va-muoi-mot-thang-nam-2026/",
-        "published_at": "2026-12-03",
-        "accessed_at": "2026-12-06"
       }
     ],
     "zh": [
       {
-        "title": "安江省加快推进服务2027年APEC会议的重点项目",
-        "publisher": "VietnamPlus / 越通社",
-        "url": "https://www.vietnamplus.vn/an-giang-day-nhanh-tien-do-cong-trinh-trong-diem-phuc-vu-hoi-nghi-apec-2027-post1152580.vnp",
+        "title": "2026年12月4日收盘综述",
+        "publisher": "TVC Invest市场数据",
+        "url": "https://www.tvcinvest.vn/bai-viet/tong-ket-phien-04-12-2026",
+        "published_at": "2026-12-04",
+        "accessed_at": "2026-12-06"
+      },
+      {
+        "title": "2026年12月4日市场指南",
+        "publisher": "VNDIRECT证券",
+        "url": "https://www.vndirect.com.vn/la-ban-thi-truong-4-12-2026-vn-index-tang-06-nho-nhom-blue-chip-phuc-hoi/",
+        "published_at": "2026-12-04",
+        "accessed_at": "2026-12-06"
+      },
+      {
+        "title": "12月6日金价：SJC卖出价每越南两1.38亿越南盾",
+        "publisher": "越南之声",
+        "url": "https://vov.vn/thi-truong/gia-vang-hom-nay-612-vang-sjc-giao-dich-o-muc-138-trieu-dongluong-post1355849.vov",
+        "published_at": "2026-12-06",
+        "accessed_at": "2026-12-06"
+      },
+      {
+        "title": "XML外汇报价；2026年12月6日11:59核验",
+        "publisher": "越南外贸银行",
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "accessed_at": "2026-12-06"
+      },
+      {
+        "title": "汽油价格继续下调",
+        "publisher": "越南政府电子报",
+        "url": "https://baochinhphu.vn/gia-xang-tiep-tuc-giam-102261203144649191.htm",
+        "published_at": "2026-12-03",
+        "accessed_at": "2026-12-06"
+      },
+      {
+        "title": "油价在需求疲软与供应风险之间波动",
+        "publisher": "越通社／VietnamPlus",
+        "url": "https://www.vietnamplus.vn/gia-dau-giang-co-giua-trien-vong-nhu-cau-yeu-va-rui-ro-nguon-cung-post1152560.vnp",
         "published_at": "2026-12-05",
         "accessed_at": "2026-12-06"
       },
       {
-        "title": "越南在美国拥有281个投资项目，总额15亿美元",
-        "publisher": "VietnamPlus / 越通社",
-        "url": "https://www.vietnamplus.vn/viet-nam-hien-co-281-du-an-dau-tu-sang-hoa-ky-voi-tong-von-la-15-ty-usd-post1152579.vnp",
+        "title": "越南国家银行第24/VBHN-NHNN号合并文本：黄金单位换算",
+        "publisher": "政府公报",
+        "url": "https://congbao.chinhphu.vn/tai-ve-van-ban-so-24-vbhn-nhnn-40500-47213",
+        "accessed_at": "2026-12-06"
+      },
+      {
+        "title": "安江省加快推进2027年APEC项目",
+        "publisher": "越通社政策与生活",
+        "url": "https://chinhsachcuocsong.vnanet.vn/an-giang-day-nhanh-tien-do-cong-trinh-trong-diem-phuc-vu-hoi-nghi-cap-cao-apec-2027/103680.html",
         "published_at": "2026-12-05",
         "accessed_at": "2026-12-06"
       },
       {
-        "title": "岘港2027年经济增长目标为11.5%至12%",
-        "publisher": "VietnamPlus / 越通社",
-        "url": "https://www.vietnamplus.vn/da-nang-dat-muc-tieu-tang-truong-115-12-trong-nam-2027-post1152583.vnp",
-        "published_at": "2026-12-05",
+        "title": "越南虾业面临提高竞争力的转型要求",
+        "publisher": "越通社／VietnamPlus",
+        "url": "https://www.vietnamplus.vn/nganh-tom-viet-nam-truoc-yeu-cau-chuyen-doi-de-nang-suc-canh-tranh-post1152693.vnp",
+        "published_at": "2026-12-06",
         "accessed_at": "2026-12-06"
       },
       {
-        "title": "修订高速公路收费实施条件",
+        "title": "修订高速公路收费条件",
         "publisher": "越南政府电子报",
         "url": "https://baochinhphu.vn/sua-doi-dieu-kien-thuc-hien-viec-thu-phi-su-dung-duong-bo-cao-toc-102261205181928643.htm",
         "published_at": "2026-12-05",
         "accessed_at": "2026-12-06"
       },
       {
-        "title": "政府加快完善制度并推动新政策实施",
-        "publisher": "越南报告员信息网",
-        "url": "https://baocaovien.vn/tin-tuc/chinh-phu-tang-toc-hoan-thien-the-che-bao-dam-chinh-sach-moi-som-di-vao-cuoc-song/436208.html",
-        "published_at": "2026-12-06",
-        "accessed_at": "2026-12-06"
-      },
-      {
-        "title": "总理主持2026年11月政府例行会议",
-        "publisher": "越南政府电子报",
-        "url": "https://baochinhphu.vn/thu-tuong-chinh-phu-chu-tri-phien-hop-chinh-phu-thuong-ky-thang-11-2026-1022612021807412.htm",
-        "published_at": "2026-12-02",
-        "accessed_at": "2026-12-06"
-      },
-      {
-        "title": "2026年11月及1至11月经济社会形势报告",
+        "title": "2026年11月及1至11月经济社会形势",
         "publisher": "财政部统计局",
         "url": "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/",
-        "published_at": "2026-12-03",
-        "accessed_at": "2026-12-06"
-      },
-      {
-        "title": "2026年11月及1至11月消费价格、黄金与美元价格指数",
-        "publisher": "财政部统计局",
-        "url": "https://www.nso.gov.vn/tin-tuc-thong-ke/2026/12/chi-so-gia-tieu-dung-chi-so-gia-vang-va-chi-so-gia-do-la-my-thang-muoi-mot-va-muoi-mot-thang-nam-2026/",
         "published_at": "2026-12-03",
         "accessed_at": "2026-12-06"
       }
@@ -356,39 +513,39 @@
   },
   "quiz": {
     "vi": {
-      "prompt": "CPI +4,44% trên biểu đồ của bản tin ngày 06/12/2026 thể hiện điều gì?",
+      "prompt": "Bản tin Chủ nhật 06/12 ghi VN-Index tăng 0,59%. Cách hiểu nào đúng?",
       "options": [
-        "Giá cả tăng 4,44% trong 24 giờ qua",
-        "CPI bình quân 11 tháng 2026 tăng so với cùng kỳ 2025",
-        "Mục tiêu lạm phát được ấn định cho năm 2027",
-        "Mức tăng tỷ giá trong ngày 06/12"
+        "Chỉ số vừa tăng trong sáng Chủ nhật",
+        "Đây là thay đổi của phiên đóng cửa 04/12 so với phiên trước",
+        "Mọi cổ phiếu đều tăng 0,59%",
+        "Chỉ số chắc chắn tiếp tục tăng vào thứ Hai"
       ],
       "correctIndex": 1,
-      "explanation": "Đây là dữ liệu bình quân 11 tháng so với cùng kỳ, công bố ngày 03/12; ngày 06/12 là mốc chốt xác minh, không phải kỳ tính CPI.",
+      "explanation": "Bảng ghi rõ ngày giao dịch 04/12. Ngày cập nhật bản tin và phiên phát sinh biến động của từng thị trường có thể khác nhau.",
       "diagnosticTag": "ngu-canh-vi-mo"
     },
     "en": {
-      "prompt": "What does CPI +4.44% in the 6 December 2026 briefing chart represent?",
+      "prompt": "A Sunday, 6 December briefing lists the VN-Index up 0.59%. What does this mean?",
       "options": [
-        "Prices rose 4.44% in the past 24 hours",
-        "Average January–November 2026 CPI increased against the same period of 2025",
-        "An inflation target set for 2027",
-        "The exchange rate increase on 6 December"
+        "The index rose on Sunday morning",
+        "It is the change at the 4 December close versus the previous session",
+        "Every stock rose 0.59%",
+        "The index will certainly rise again on Monday"
       ],
       "correctIndex": 1,
-      "explanation": "It is an average year-on-year figure for January–November, released on 3 December. The 6 December date is the verification cutoff, not the CPI observation period.",
+      "explanation": "The snapshot identifies 4 December as the trading date. A briefing update date can differ from the session in which a market move occurred.",
       "diagnosticTag": "ngu-canh-vi-mo"
     },
     "zh": {
-      "prompt": "2026年12月6日简报图表中的CPI上涨4.44%代表什么？",
+      "prompt": "12月6日周日简报列示VN指数上涨0.59%，应如何理解？",
       "options": [
-        "过去24小时价格上涨4.44%",
-        "2026年1至11月平均CPI相对2025年同期的涨幅",
-        "已确定的2027年通胀目标",
-        "12月6日当天的汇率涨幅"
+        "指数在周日上午上涨",
+        "这是12月4日收盘相对前一交易日的涨幅",
+        "每只股票均上涨0.59%",
+        "指数周一必然继续上涨"
       ],
       "correctIndex": 1,
-      "explanation": "这是12月3日公布的1至11月平均同比数据。12月6日是核验截止日期，不是CPI观察期。",
+      "explanation": "速览明确标注交易日为12月4日。简报更新日期与各市场发生变动的交易时间可能不同。",
       "diagnosticTag": "ngu-canh-vi-mo"
     }
   }
