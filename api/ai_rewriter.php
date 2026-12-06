@@ -38,6 +38,9 @@ function resolveCategoryBadge(string $sourceSite, string $categorySlug, string $
     }
 
     // Mặc định cho vneconomics
+    if ($slug === 'tin-kinh-te-viet-nam') {
+        return '🇻🇳 [TIN KINH TẾ VIỆT NAM]';
+    }
     if (strpos($slug, 'blockchain') !== false || strpos($slug, 'ai') !== false || strpos($slug, 'data') !== false || strpos($slug, 'cong-nghe') !== false) {
         return '⚙️ [CÔNG NGHỆ & VẬN HÀNH]';
     }

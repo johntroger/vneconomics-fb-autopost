@@ -36,8 +36,14 @@ function getVneConfig(): array {
                 }
                 $loaded['schedule_slots'] = [
                     '08:00' => [
-                        'source_site' => 'vneconomics',
-                        'label'       => '08:00 Sáng (VNEconomics)'
+                        'source_site'      => 'vneconomics',
+                        'exclude_category' => 'tin-kinh-te-viet-nam',
+                        'label'            => '08:00 Sáng (VNEconomics)'
+                    ],
+                    '10:00' => [
+                        'source_site'     => 'vneconomics',
+                        'filter_category' => 'tin-kinh-te-viet-nam',
+                        'label'           => '10:00 Sáng (Tin Kinh tế Việt Nam)'
                     ],
                     '13:00' => [
                         'source_site' => 'marketing2student',

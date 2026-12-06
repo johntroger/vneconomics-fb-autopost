@@ -237,6 +237,7 @@ function fetchVneApiArticles(string $baseUrl, int $perPage = 30): array {
     }
 
     $articles = [];
+    $seenSlugs = [];
     foreach ($decoded['data'] as $row) {
         $slug = trim((string)($row['slug'] ?? ''));
         $title = trim((string)($row['title'] ?? ''));
@@ -245,6 +246,7 @@ function fetchVneApiArticles(string $baseUrl, int $perPage = 30): array {
         if ($img !== '' && str_starts_with($img, '/')) {
             $img = $baseUrl . $img;
         }
+        $seenSlugs[$slug] = true;
         $articles[] = [
             'wp_id'          => (int)($row['wp_id'] ?? $row['id'] ?? crc32($slug)),
             'category_slug'  => trim((string)($row['pillar_slug'] ?? 'kinh-te-so')),
@@ -257,6 +259,59 @@ function fetchVneApiArticles(string $baseUrl, int $perPage = 30): array {
             'content_html'   => (string)($row['content_html'] ?? $row['tldr_summary'] ?? ''),
             'published_at'   => !empty($row['published_at']) ? date('Y-m-d H:i:s', strtotime((string)$row['published_at'])) : date('Y-m-d H:i:s'),
         ];
+    }
+
+    // Bổ sung các bài từ vne-catalog-vi-*.js (bao gồm chuyên mục tin-kinh-te-viet-nam)
+    $home = httpGetRaw($baseUrl . '/', 15);
+    if ($home['ok'] && preg_match('/(\/assets\/vne-catalog-vi-[a-zA-Z0-9_-]+\.js)/', $home['body'], $cm)) {
+        $catBundle = httpGetRaw($baseUrl . $cm[1], 25);
+        if ($catBundle['ok'] && preg_match('/i=JSON\.parse\(\'([^\']+)\'\)/', $catBundle['body'], $jm)) {
+            $jsonStr = stripcslashes($jm[1]);
+            $catPosts = json_decode($jsonStr, true);
+            if (is_array($catPosts)) {
+                foreach ($catPosts as $row) {
+                    $slug = trim((string)($row['slug'] ?? ''));
+                    $title = trim((string)($row['title'] ?? ''));
+                    $pillarSlug = trim((string)($row['pillar_slug'] ?? 'kinh-te-so'));
+                    if ($slug === '' || $title === '' || isset($seenSlugs[$slug])) continue;
+                    // Ưu tiên kéo toàn bộ tin-kinh-te-viet-nam + các bài mới chưa có trong /api/posts.php
+                    $img = trim((string)($row['featured_image'] ?? ''));
+                    if ($img !== '' && str_starts_with($img, '/')) {
+                        $img = $baseUrl . $img;
+                    }
+                    $tldr = trim((string)($row['tldr_summary'] ?? ''));
+                    $excerpt = trim((string)($row['excerpt'] ?? ''));
+                    $seoDesc = trim((string)($row['seo_desc'] ?? ''));
+                    $kpiLines = [];
+                    if (!empty($row['news_meta']['kpi_strip']) && is_array($row['news_meta']['kpi_strip'])) {
+                        foreach ($row['news_meta']['kpi_strip'] as $kpi) {
+                            $lbl = trim((string)($kpi['label'] ?? ''));
+                            $val = trim((string)($kpi['value'] ?? ''));
+                            $chg = trim((string)($kpi['change'] ?? ''));
+                            if ($lbl !== '' && $val !== '') {
+                                $kpiLines[] = "- {$lbl}: {$val}" . ($chg !== '' ? " ({$chg})" : '');
+                            }
+                        }
+                    }
+                    $contentParts = array_filter([$tldr, $excerpt, $seoDesc, !empty($kpiLines) ? "Chỉ số nổi bật:\n" . implode("\n", $kpiLines) : '']);
+                    $catLabel = ($pillarSlug === 'tin-kinh-te-viet-nam') ? 'Tin Kinh tế Việt Nam' : ucwords(str_replace('-', ' ', $pillarSlug));
+
+                    $seenSlugs[$slug] = true;
+                    $articles[] = [
+                        'wp_id'          => (int)($row['wp_id'] ?? $row['id'] ?? crc32($slug)),
+                        'category_slug'  => $pillarSlug,
+                        'category_label' => $catLabel,
+                        'slug'           => $slug,
+                        'title'          => $title,
+                        'link'           => "{$baseUrl}/{$slug}/",
+                        'image_url'      => $img,
+                        'excerpt_html'   => $excerpt ?: $tldr,
+                        'content_html'   => implode("\n\n", $contentParts),
+                        'published_at'   => !empty($row['published_at']) ? date('Y-m-d H:i:s', strtotime((string)$row['published_at'])) : date('Y-m-d H:i:s'),
+                    ];
+                }
+            }
+        }
     }
 
     return ['ok' => !empty($articles), 'error' => empty($articles) ? 'No posts returned' : '', 'articles' => $articles];

@@ -68,8 +68,9 @@ function detectCurrentSlot(array $slotsConf, string $requestedSlot): string {
         return $requestedSlot;
     }
     $hour = (int)date('G');
-    if ($hour >= 6 && $hour <= 10 && isset($slotsConf['08:00'])) return '08:00';
-    if ($hour >= 11 && $hour <= 16 && isset($slotsConf['13:00'])) return '13:00';
+    if ($hour >= 6 && $hour <= 9 && isset($slotsConf['08:00'])) return '08:00';
+    if ($hour >= 10 && $hour <= 11 && isset($slotsConf['10:00'])) return '10:00';
+    if ($hour >= 12 && $hour <= 16 && isset($slotsConf['13:00'])) return '13:00';
     if ($hour >= 17 && $hour <= 23 && isset($slotsConf['20:00'])) return '20:00';
 
     $keys = array_keys($slotsConf);
@@ -89,8 +90,10 @@ if (!isset($slotsConf[$slotKey])) {
     exit;
 }
 
-$slotInfo      = $slotsConf[$slotKey];
-$sourceSite    = $slotInfo['source_site'];
+$slotInfo        = $slotsConf[$slotKey];
+$sourceSite      = $slotInfo['source_site'];
+$filterCategory  = trim((string)($slotInfo['filter_category'] ?? ''));
+$excludeCategory = trim((string)($slotInfo['exclude_category'] ?? ''));
 
 $todayStr = date('Y-m-d');
 $isForce  = !empty($cliArgs['force']) || !empty($_GET['force']) || !empty($_POST['force']);
@@ -153,18 +156,28 @@ if (!$isForce) {
 // 2. ĐỒNG BỘ NHANH BÀI MỚI TỪ WORDPRESS REST API
 syncWordPressSites($pdo, $config, true);
 
-// 3. THUẬT TOÁN CHỌN BÀI: LUÂN PHIÊN CATEGORY + LRU (PHỦ ĐỀU HẾT NỘI DUNG RỒI QUAY VÒNG)
+// 3. THUẬT TOÁN CHỌN BÀI: LUÂN PHIÊN CATEGORY + LRU (HỖ TRỢ LỌC CHUYÊN MỤC RIÊNG CHO TỪNG SLOT)
 $lastCatStmt = $pdo->prepare("SELECT category_slug FROM social_post_logs WHERE source_site = :site AND status = 'success' ORDER BY id DESC LIMIT 1");
 $lastCatStmt->execute([':site' => $sourceSite]);
 $lastCatRow = $lastCatStmt->fetch();
 $lastCategory = $lastCatRow['category_slug'] ?? '';
 
+$catFilterSql = '';
+$catFilterParams = [];
+if ($filterCategory !== '') {
+    $catFilterSql = ' AND category_slug = :filter_cat';
+    $catFilterParams[':filter_cat'] = $filterCategory;
+} elseif ($excludeCategory !== '') {
+    $catFilterSql = ' AND category_slug != :exclude_cat';
+    $catFilterParams[':exclude_cat'] = $excludeCategory;
+}
+
 $chosenItem = null;
 
-// Ưu tiên 1: Bài chưa từng đăng (post_count = 0), khác category lần gần nhất của site này
-$sql1 = "SELECT * FROM social_post_queue WHERE is_active = 1 AND source_site = :site AND post_count = 0";
-$params1 = [':site' => $sourceSite];
-if (!empty($lastCategory)) {
+// Ưu tiên 1: Bài chưa từng đăng (post_count = 0), khác category lần gần nhất (trừ khi slot khóa 1 category)
+$sql1 = "SELECT * FROM social_post_queue WHERE is_active = 1 AND source_site = :site AND post_count = 0{$catFilterSql}";
+$params1 = array_merge([':site' => $sourceSite], $catFilterParams);
+if ($filterCategory === '' && !empty($lastCategory)) {
     $sql1 .= " AND category_slug != :last_cat";
     $params1[':last_cat'] = $lastCategory;
 }
@@ -173,11 +186,11 @@ $stmt1 = $pdo->prepare($sql1);
 $stmt1->execute($params1);
 $chosenItem = $stmt1->fetch();
 
-// Ưu tiên 2: Nếu hết bài mới khác category -> chọn bài có post_count thấp nhất & lâu chưa đăng nhất (LRU), khác category lần gần nhất
+// Ưu tiên 2: Nếu hết bài mới khác category -> chọn bài có post_count thấp nhất & lâu chưa đăng nhất (LRU)
 if (!$chosenItem) {
-    $sql2 = "SELECT * FROM social_post_queue WHERE is_active = 1 AND source_site = :site";
-    $params2 = [':site' => $sourceSite];
-    if (!empty($lastCategory)) {
+    $sql2 = "SELECT * FROM social_post_queue WHERE is_active = 1 AND source_site = :site{$catFilterSql}";
+    $params2 = array_merge([':site' => $sourceSite], $catFilterParams);
+    if ($filterCategory === '' && !empty($lastCategory)) {
         $sql2 .= " AND category_slug != :last_cat";
         $params2[':last_cat'] = $lastCategory;
     }
@@ -187,10 +200,11 @@ if (!$chosenItem) {
     $chosenItem = $stmt2->fetch();
 }
 
-// Ưu tiên 3: Fallback (trường hợp site chỉ có 1 category)
+// Ưu tiên 3: Fallback
 if (!$chosenItem) {
-    $stmt3 = $pdo->prepare("SELECT * FROM social_post_queue WHERE is_active = 1 AND source_site = :site ORDER BY post_count ASC, last_posted_at ASC, id ASC LIMIT 1");
-    $stmt3->execute([':site' => $sourceSite]);
+    $sql3 = "SELECT * FROM social_post_queue WHERE is_active = 1 AND source_site = :site{$catFilterSql} ORDER BY post_count ASC, last_posted_at ASC, id ASC LIMIT 1";
+    $stmt3 = $pdo->prepare($sql3);
+    $stmt3->execute(array_merge([':site' => $sourceSite], $catFilterParams));
     $chosenItem = $stmt3->fetch();
 }
 
