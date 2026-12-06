@@ -7,35 +7,42 @@
   "reading_minutes": 6,
   "title": {
     "vi": "Spotify: Gợi ý đúng sở thích có làm người nghe khám phá ít đi?",
-    "en": "Spotify: Can Relevant Recommendations Narrow Listening Discovery?"
+    "en": "Spotify: Can Relevant Recommendations Narrow Listening Discovery?",
+    "zh": "Spotify：相关性推荐是否会限制听众的探索范围？"
   },
   "excerpt": {
     "vi": "Nghiên cứu Spotify tách mối liên hệ dài hạn với thử nghiệm xếp hạng ngắn hạn, giúp thiết kế gợi ý nội dung mà không chỉ chạy theo lượt nhấp.",
-    "en": "Spotify research separates long-term associations from a short-term ranking experiment and helps frame recommendation goals beyond clicks."
+    "en": "Spotify research separates long-term associations from a short-term ranking experiment and helps frame recommendation goals beyond clicks.",
+    "zh": "Spotify的研究将长期关联与短期排名实验区分开来，并有助于构建超越点击率的推荐目标。"
   },
   "tldr": {
     "vi": "Độ phù hợp đo khả năng nội dung đáp ứng sở thích; đa dạng đo độ rộng theo một định nghĩa cụ thể. Case Spotify cho thấy cần đọc riêng tương quan và kết quả thực nghiệm. Một hệ gợi ý nên đo cả sử dụng, khám phá và trải nghiệm, với quyền bỏ qua gợi ý của người dùng.",
-    "en": "Relevance concerns matching preferences; diversity concerns breadth under a chosen definition. Spotify illustrates the need to separate correlations from experiments. Recommendation evaluation should include use, discovery and experience, with user control."
+    "en": "Relevance concerns matching preferences; diversity concerns breadth under a chosen definition. Spotify illustrates the need to separate correlations from experiments. Recommendation evaluation should include use, discovery and experience, with user control.",
+    "zh": "相关性关注的是偏好匹配；多样性关注的是在特定定义下的广度。Spotify的案例说明了将相关性与实验区分开来的必要性。推荐评估应包含使用情况、发现过程和用户体验，并赋予用户控制权。"
   },
   "seo": {
     "title": {
       "vi": "Spotify: Đo độ phù hợp và đa dạng của gợi ý nội dung",
-      "en": "Spotify: Measuring Relevance and Recommendation Diversity"
+      "en": "Spotify: Measuring Relevance and Recommendation Diversity",
+      "zh": "Spotify：衡量相关性与推荐多样性"
     },
     "description": {
       "vi": "Phân tích nghiên cứu Spotify: gợi ý phù hợp, đa dạng nghe nhạc, giới hạn suy luận nhân quả và KPI cho thử nghiệm hệ thống gợi ý.",
-      "en": "Explore Spotify research on relevance and listening diversity, causal limits and practical metrics for recommendation experiments."
+      "en": "Explore Spotify research on relevance and listening diversity, causal limits and practical metrics for recommendation experiments.",
+      "zh": "探索Spotify关于相关性和收听多样性的研究，了解因果关系的局限性以及推荐实验的实用指标。"
     }
   },
   "featured_image": {
     "file": "spotify-goi-y-da-dang-noi-dung-cover.webp",
     "alt": {
       "vi": "Các dải âm thanh trừu tượng màu tím, hồng và xanh phân nhánh biểu trưng cho khám phá nội dung.",
-      "en": "Abstract violet, pink and lime sound ribbons branching outward to represent content discovery."
+      "en": "Abstract violet, pink and lime sound ribbons branching outward to represent content discovery.",
+      "zh": "抽象的紫色、粉色和青柠色声带向外延伸，代表内容发现。"
     },
     "caption": {
       "vi": "Minh họa khái niệm tạo bằng AI cho VNEconomics; không phải ảnh chụp triển khai thực tế.",
-      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment."
+      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment.",
+      "zh": "VNEconomics的AI生成概念图；并非实际部署的照片。"
     }
   },
   "images": [],
@@ -59,6 +66,16 @@
         "q": "Does the study prove recommendations reduce retention?",
         "a": "No. Diversity-retention relationships are partly observational, while the ranking experiment answers a narrower short-term question."
       }
+    ],
+    "zh": [
+      {
+        "q": "更多的流派多样性总是更好吗？",
+        "a": "不是。应根据产品定义多样性并检查用户体验；不相关的新奇内容可能会让用户感到沮丧。"
+      },
+      {
+        "q": "这项研究是否证明推荐会降低留存率？",
+        "a": "没有。多样性与留存率之间的关系部分是观察性的，而排名实验回答的是一个更狭窄的短期问题。"
+      }
     ]
   },
   "citations": {
@@ -72,6 +89,15 @@
       }
     ],
     "en": [
+      {
+        "title": "Anderson, A., Maystre, L., Mehrotra, R., Anderson, I., & Lalmas, M. Algorithmic Effects on the Diversity of Consumption on Spotify",
+        "publisher": "Proceedings of The Web Conference 2020 / ACM",
+        "url": "https://doi.org/10.1145/3366423.3380281",
+        "published_at": "2020",
+        "accessed_at": "2026-12-03"
+      }
+    ],
+    "zh": [
       {
         "title": "Anderson, A., Maystre, L., Mehrotra, R., Anderson, I., & Lalmas, M. Algorithmic Effects on the Diversity of Consumption on Spotify",
         "publisher": "Proceedings of The Web Conference 2020 / ACM",
@@ -104,6 +130,18 @@
       ],
       "correctIndex": 1,
       "explanation": "Preferences, engagement and other factors can influence both diversity and retention.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "在观察数据中，多样化听众的留存率更高。由此可以得出什么结论？",
+      "options": [
+        "强制增加更多流派会提高留存率",
+        "这是一种需要调查的关联，而非自动的因果证明",
+        "所有的个性化都是有害的",
+        "实验是不必要的"
+      ],
+      "correctIndex": 1,
+      "explanation": "偏好、参与度和其他因素都可能同时影响多样性和留存率。",
       "diagnosticTag": "nham-lan-khai-niem"
     }
   }

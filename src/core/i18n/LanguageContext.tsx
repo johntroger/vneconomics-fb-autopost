@@ -56,7 +56,9 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     () => ({
       lang,
       isVi: lang === 'vi',
-      isEn: lang === 'en',
+      // True for non-Vietnamese editions (/en and /zh) so 2-branch `isEn ? EN : VI` expressions
+      // render English rather than leaking Vietnamese; use `lang === 'en'` for strict EN checks.
+      isEn: lang !== 'vi',
       isZh: lang === 'zh',
       setLanguage: (next) => {
         if (next === 'en') void ensureEnglishCatalogLoaded();
@@ -92,7 +94,7 @@ export function useTranslation(): LanguageContextValue {
   return {
     lang: standaloneLang,
     isVi: standaloneLang === 'vi',
-    isEn: standaloneLang === 'en',
+    isEn: standaloneLang !== 'vi',
     isZh: standaloneLang === 'zh',
     setLanguage: (next) => setStandaloneLang(setLangService(next)),
     toggleLanguage: () => setStandaloneLang(toggleLangService()),

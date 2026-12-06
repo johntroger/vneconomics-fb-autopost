@@ -11,11 +11,17 @@
     />
     <script>
       (function () {
-        var isZh = /^\/zh(\/|$)/i.test(window.location.pathname || '');
+        var p = window.location.pathname || '';
+        var isZh = /^\/zh(\/|$)/i.test(p);
+        var isEn = /^\/en(\/|$)/i.test(p);
         if (isZh) {
           document.documentElement.lang = 'zh-CN';
           document.title = 'VNEconomics — 数字经济、区块链、人工智能与商业研究';
           return;
+        }
+        if (isEn) {
+          document.documentElement.lang = 'en';
+          document.title = 'VNEconomics — Digital Economy, Blockchain, AI & Quantitative Research';
         }
         var pre1 = document.createElement('link');
         pre1.rel = 'preconnect';

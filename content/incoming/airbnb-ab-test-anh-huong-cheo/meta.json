@@ -7,35 +7,42 @@
   "reading_minutes": 6,
   "title": {
     "vi": "Airbnb: Khi nhóm thử nghiệm lấy khách của nhóm đối chứng",
-    "en": "Airbnb: When Treated Listings Take Demand from the Control Group"
+    "en": "Airbnb: When Treated Listings Take Demand from the Control Group",
+    "zh": "Airbnb：当受处理列表抢占对照组需求时"
   },
   "excerpt": {
     "vi": "Nghiên cứu thử nghiệm giá trên Airbnb cho thấy các nhóm A/B có thể tác động lẫn nhau. Chia theo cụm giúp giảm một dạng sai lệch nhưng cũng làm phép đo kém chính xác hơn.",
-    "en": "An Airbnb pricing meta-experiment shows that A/B groups can affect each other. Clustering may reduce interference while sacrificing precision."
+    "en": "An Airbnb pricing meta-experiment shows that A/B groups can affect each other. Clustering may reduce interference while sacrificing precision.",
+    "zh": "一项关于Airbnb定价的元实验表明，A/B测试组之间会产生相互影响。聚类分析或许能减少干扰，但往往以牺牲精确度为代价。"
   },
   "tldr": {
     "vi": "Trên sàn hai phía, thay đổi ở một gian hàng có thể dịch chuyển khách khỏi gian hàng khác. Vì vậy, chênh lệch trong A/B test chưa chắc bằng tác động khi áp dụng cho toàn sàn. Case Airbnb gợi ý thiết kế cụm theo quan hệ cạnh tranh và tính trước ảnh hưởng tới độ chính xác.",
-    "en": "On a marketplace, changing one listing can move demand away from another. An A/B contrast may differ from the effect of a platform-wide rollout. The Airbnb case motivates competition-based clusters and explicit attention to precision."
+    "en": "On a marketplace, changing one listing can move demand away from another. An A/B contrast may differ from the effect of a platform-wide rollout. The Airbnb case motivates competition-based clusters and explicit attention to precision.",
+    "zh": "在市场平台中，改变一个列表可能会导致需求从另一个列表流失。A/B测试的对比结果可能与平台全面推广的效果存在差异。Airbnb的案例强调了基于竞争关系的聚类设计以及对实验精确度的明确关注。"
   },
   "seo": {
     "title": {
       "vi": "Airbnb: Thiết kế A/B test khi có ảnh hưởng chéo",
-      "en": "Airbnb: Designing Experiments with Marketplace Interference"
+      "en": "Airbnb: Designing Experiments with Marketplace Interference",
+      "zh": "Airbnb：如何设计存在市场干扰的实验"
     },
     "description": {
       "vi": "Hiểu ảnh hưởng chéo trong A/B test qua case Airbnb: nhóm đối chứng, phân cụm theo cạnh tranh và đánh đổi giữa sai lệch với độ chính xác.",
-      "en": "Learn about marketplace interference through Airbnb: control groups, competition-based clustering and the tradeoff between bias and precision."
+      "en": "Learn about marketplace interference through Airbnb: control groups, competition-based clustering and the tradeoff between bias and precision.",
+      "zh": "通过Airbnb案例了解市场干扰：对照组、基于竞争的聚类以及偏差与精确度之间的权衡。"
     }
   },
   "featured_image": {
     "file": "airbnb-ab-test-anh-huong-cheo-cover.webp",
     "alt": {
       "vi": "Bản đồ cắt giấy với các cụm nhà và đường nối chéo biểu trưng cho cạnh tranh giữa nhóm thử nghiệm.",
-      "en": "Paper-cut map of housing clusters with crossing paths representing interference between experimental groups."
+      "en": "Paper-cut map of housing clusters with crossing paths representing interference between experimental groups.",
+      "zh": "房屋聚类的剪纸地图，交叉路径代表实验组之间的干扰。"
     },
     "caption": {
       "vi": "Minh họa khái niệm tạo bằng AI cho VNEconomics; không phải ảnh chụp triển khai thực tế.",
-      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment."
+      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment.",
+      "zh": "由AI生成的概念插图，并非实际部署的照片。"
     }
   },
   "images": [],
@@ -59,6 +66,16 @@
         "q": "Are administrative regions automatically good clusters?",
         "a": "No. Clusters should reflect actual competition; boundaries may not match how customers compare alternatives."
       }
+    ],
+    "zh": [
+      {
+        "q": "随机分配能否消除所有干扰？",
+        "a": "不能。随机化无法阻止处于不同条件下的参与者之间产生竞争或相互影响。"
+      },
+      {
+        "q": "行政区域是否自动成为理想的聚类单位？",
+        "a": "不是。聚类应反映真实的竞争关系；行政边界可能并不符合客户比较替代方案的实际逻辑。"
+      }
     ]
   },
   "citations": {
@@ -72,6 +89,15 @@
       }
     ],
     "en": [
+      {
+        "title": "Holtz, D., Lobel, F., Lobel, R., Liskovich, I., & Aral, S. Reducing Interference Bias in Online Marketplace Experiments Using Cluster Randomization: Evidence from a Pricing Meta-experiment on Airbnb",
+        "publisher": "Management Science",
+        "url": "https://doi.org/10.1287/mnsc.2020.01157",
+        "published_at": "2025",
+        "accessed_at": "2026-12-03"
+      }
+    ],
+    "zh": [
       {
         "title": "Holtz, D., Lobel, F., Lobel, R., Liskovich, I., & Aral, S. Reducing Interference Bias in Online Marketplace Experiments Using Cluster Randomization: Evidence from a Pricing Meta-experiment on Airbnb",
         "publisher": "Management Science",
@@ -104,6 +130,18 @@
       ],
       "correctIndex": 2,
       "explanation": "A group contrast can include displaced demand. Rollout effects require a design suited to market connections.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "受处理的列表获得了预订量，而竞争的对照组却流失了预订量。此时需要检查什么？",
+      "options": [
+        "宣布平台整体销售额增长",
+        "从样本中剔除预订量下降的列表",
+        "各组之间的需求置换与干扰",
+        "增加更多的小数位数"
+      ],
+      "correctIndex": 2,
+      "explanation": "组间对比可能包含了被置换的需求。推广效果的评估需要采用适合市场关联性的设计。",
       "diagnosticTag": "nham-lan-khai-niem"
     }
   }

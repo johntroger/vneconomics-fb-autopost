@@ -7,35 +7,42 @@
   "reading_minutes": 6,
   "title": {
     "vi": "Thẻ sinh trắc tại Ấn Độ: Số hóa chi trả phải đo cả quyền tiếp cận",
-    "en": "Biometric Smartcards in India: Digital Payments Must Preserve Access"
+    "en": "Biometric Smartcards in India: Digital Payments Must Preserve Access",
+    "zh": "印度的生物识别智能卡：数字支付必须保障服务可及性"
   },
   "excerpt": {
     "vi": "Thử nghiệm chi trả công tại Andhra Pradesh cho thấy cần xem công nghệ cùng tổ chức phục vụ, thời gian chờ, khoản thực nhận và khả năng tiếp cận.",
-    "en": "An Andhra Pradesh public-payment experiment examines technology together with service organization, delays, receipts and access."
+    "en": "An Andhra Pradesh public-payment experiment examines technology together with service organization, delays, receipts and access.",
+    "zh": "安得拉邦的一项公共支付实验考察了技术与服务组织、延迟、收款及可及性之间的关系。"
   },
   "tldr": {
     "vi": "Thẻ sinh trắc là một phần của hệ thống chi trả, không tự xác định quyền hưởng. Nghiên cứu Ấn Độ đánh giá cả gói thay đổi kỹ thuật và tổ chức. Bài học là đo khoản thực nhận, thời gian và người bị bỏ lỡ, đồng thời có đường xử lý khi xác thực không thành công.",
-    "en": "A biometric card is part of payment delivery, not the entitlement decision itself. The Indian study evaluates a bundle of technical and organizational changes. Measure receipts, time and exclusion, with a review path when authentication fails."
+    "en": "A biometric card is part of payment delivery, not the entitlement decision itself. The Indian study evaluates a bundle of technical and organizational changes. Measure receipts, time and exclusion, with a review path when authentication fails.",
+    "zh": "生物识别卡是支付交付的一部分，而非决定福利资格本身。这项印度研究评估了一系列技术和组织变革。评估重点包括收款情况、时间成本和排斥风险，并强调了在身份验证失败时应建立审查机制。"
   },
   "seo": {
     "title": {
       "vi": "Ấn Độ: Đo hiệu quả thẻ sinh trắc trong chi trả công",
-      "en": "India: Evaluating Biometric Smartcards in Public Payments"
+      "en": "India: Evaluating Biometric Smartcards in Public Payments",
+      "zh": "印度：评估公共支付中的生物识别智能卡"
     },
     "description": {
       "vi": "Phân tích thử nghiệm thẻ sinh trắc Andhra Pradesh: chi trả nhanh, khoản thực nhận, vai trò tổ chức và cách tránh loại nhầm người hưởng.",
-      "en": "Examine the Andhra Pradesh smartcard experiment: payment delays, actual receipts, organizational change and preventing mistaken exclusion."
+      "en": "Examine the Andhra Pradesh smartcard experiment: payment delays, actual receipts, organizational change and preventing mistaken exclusion.",
+      "zh": "考察安得拉邦的智能卡实验：支付延迟、实际收款、组织变革以及如何防止错误的排斥。"
     }
   },
   "featured_image": {
     "file": "an-do-the-sinh-trac-chi-tra-cong-cover.webp",
     "alt": {
       "vi": "Minh họa khắc gỗ bàn tay đưa thẻ vào thiết bị và đường phục vụ thay thế cho người dùng.",
-      "en": "Woodcut-style illustration of a card terminal and an alternate accessible service path."
+      "en": "Woodcut-style illustration of a card terminal and an alternate accessible service path.",
+      "zh": "木刻风格的卡片终端及辅助服务路径插图。"
     },
     "caption": {
       "vi": "Minh họa khái niệm tạo bằng AI cho VNEconomics; không phải ảnh chụp triển khai thực tế.",
-      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment."
+      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment.",
+      "zh": "VNEconomics AI 生成的概念插图；并非实际部署的照片。"
     }
   },
   "images": [],
@@ -59,6 +66,16 @@
         "q": "Does the study isolate a fingerprint scanner effect?",
         "a": "No. The intervention bundles technological and organizational changes in payment delivery."
       }
+    ],
+    "zh": [
+      {
+        "q": "身份验证失败是否意味着不具备资格？",
+        "a": "不是。身份验证失败与福利资格是两码事；需要适当的证据和审查流程。"
+      },
+      {
+        "q": "该研究是否孤立地评估了指纹扫描仪的效果？",
+        "a": "不是。该干预措施将支付交付中的技术变革与组织改革捆绑在一起。"
+      }
     ]
   },
   "citations": {
@@ -72,6 +89,15 @@
       }
     ],
     "en": [
+      {
+        "title": "Muralidharan, K., Niehaus, P., & Sukhtankar, S. Building State Capacity: Evidence from Biometric Smartcards in India",
+        "publisher": "American Economic Review",
+        "url": "https://doi.org/10.1257/aer.20141346",
+        "published_at": "2016",
+        "accessed_at": "2026-12-03"
+      }
+    ],
+    "zh": [
       {
         "title": "Muralidharan, K., Niehaus, P., & Sukhtankar, S. Building State Capacity: Evidence from Biometric Smartcards in India",
         "publisher": "American Economic Review",
@@ -104,6 +130,18 @@
       ],
       "correctIndex": 2,
       "explanation": "Successful cases alone hide exclusion. Evaluate people who do not complete the process too.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "数字支付虽然更快，但身份验证失败的用户往往会从报告中消失。缺失了什么？",
+      "options": [
+        "仪表板颜色",
+        "只应衡量成功的用户",
+        "完整的合格人口、失败案例及可及性",
+        "每一次失败都应被视为欺诈"
+      ],
+      "correctIndex": 2,
+      "explanation": "仅关注成功案例会掩盖排斥现象。必须同时评估那些未能完成流程的人群。",
       "diagnosticTag": "nham-lan-khai-niem"
     }
   }

@@ -28,6 +28,7 @@ interface ArticleQuizLocale {
 interface ArticleQuizBundle {
   vi?: ArticleQuizLocale;
   en?: ArticleQuizLocale;
+  zh?: ArticleQuizLocale;
 }
 
 interface ArticleQuizBankFile {
@@ -87,7 +88,8 @@ function stripDuplicateLeadingCover(html: string, featuredImage?: string | null)
 
 export const PostDetailPage: React.FC = () => {
   const { slug = '' } = useParams<{ slug: string }>();
-  const { lang, isEn, setLanguage } = useTranslation();
+  const { lang, isEn, isZh, setLanguage } = useTranslation();
+  const isNonVi = isEn || isZh;
   const catalogPost = getPostBySlug(slug, lang);
   const [serverPost, setServerPost] = useState<typeof catalogPost>(undefined);
   const post = catalogPost || serverPost;
@@ -181,13 +183,14 @@ export const PostDetailPage: React.FC = () => {
     void loadQuizFallback();
 
     async function loadContent() {
-      // 1. Check cached browser-translated English edition when in EN mode
-      if (isEn) {
+      // 1. Check cached browser-translated EN / ZH edition
+      if (isNonVi) {
+        const cacheKey = isZh ? `vne_post_html_zh_${slug}` : `vne_post_html_en_${slug}`;
         try {
-          const cachedEn = localStorage.getItem(`vne_post_html_en_${slug}`);
-          if (cachedEn && !VN_CHAR_RE.test(cachedEn)) {
+          const cached = localStorage.getItem(cacheKey);
+          if (cached && !VN_CHAR_RE.test(cached)) {
             if (!cancelled) {
-              setBodyHtml(sanitizeHtmlContent(cachedEn));
+              setBodyHtml(sanitizeHtmlContent(cached));
               setHasFullEnglishBody(true);
             }
             return;
@@ -197,17 +200,18 @@ export const PostDetailPage: React.FC = () => {
         }
       }
 
-      // 1b. Static English edition shipped by content/incoming pipeline (/posts-content/<slug>.en.json)
-      if (isEn) {
+      // 1b. Static EN / ZH edition shipped by content/incoming pipeline (/posts-content/<slug>.(en|zh).json)
+      if (isNonVi) {
+        const ext = isZh ? 'zh' : 'en';
         try {
-          const enRes = await fetch(`/posts-content/${encodeURIComponent(slug)}.en.json`);
-          if (enRes.ok) {
-            const enJson = await enRes.json();
-            const parsedQuiz = parseQuizPayload(enJson?.quiz_json);
+          const locRes = await fetch(`/posts-content/${encodeURIComponent(slug)}.${ext}.json`);
+          if (locRes.ok) {
+            const locJson = await locRes.json();
+            const parsedQuiz = parseQuizPayload(locJson?.quiz_json);
             if (parsedQuiz && !cancelled) setArticleQuiz(parsedQuiz);
-            if (enJson?.content_html && !VN_CHAR_RE.test(enJson.content_html)) {
+            if (locJson?.content_html && !VN_CHAR_RE.test(locJson.content_html)) {
               if (!cancelled) {
-                setBodyHtml(sanitizeHtmlContent(enJson.content_html));
+                setBodyHtml(sanitizeHtmlContent(locJson.content_html));
                 setHasFullEnglishBody(true);
               }
               return;
@@ -226,9 +230,10 @@ export const PostDetailPage: React.FC = () => {
           const json = await res.json();
           const apiQuiz = parseQuizPayload(json?.data?.quiz_json);
           if (apiQuiz && !cancelled) setArticleQuiz(apiQuiz);
-          if (isEn && json?.data?.content_html_en && !VN_CHAR_RE.test(json.data.content_html_en)) {
+          const apiLocHtml = isZh ? json?.data?.content_html_zh : lang === 'en' ? json?.data?.content_html_en : null;
+          if (isNonVi && apiLocHtml && !VN_CHAR_RE.test(apiLocHtml)) {
             if (!cancelled) {
-              setBodyHtml(sanitizeHtmlContent(json.data.content_html_en));
+              setBodyHtml(sanitizeHtmlContent(apiLocHtml));
               setHasFullEnglishBody(true);
             }
             return;
@@ -278,15 +283,16 @@ export const PostDetailPage: React.FC = () => {
 
       if (!cancelled) {
         setRawSourceHtml(fetchedHtml);
-        if (isEn) {
-          // STRICT POLICY: Never leak raw Vietnamese HTML when lang === 'en'
-          const enSummary = post?.tldr_summary || post?.excerpt || '';
-          const safeIsEnglish = !VN_CHAR_RE.test(fetchedHtml);
-          if (fetchedHtml && safeIsEnglish) {
+        if (isNonVi) {
+          // STRICT POLICY: Never leak raw Vietnamese HTML when lang is 'en' or 'zh'
+          const locSummary = post?.tldr_summary || post?.excerpt || '';
+          const safeNoVi = !VN_CHAR_RE.test(fetchedHtml);
+          const safeForLang = lang === 'en' ? safeNoVi && !/[\u4e00-\u9fff]/.test(fetchedHtml) : safeNoVi;
+          if (fetchedHtml && safeForLang && (!isZh || /[\u4e00-\u9fff]/.test(fetchedHtml))) {
             setBodyHtml(sanitizeHtmlContent(fetchedHtml));
             setHasFullEnglishBody(true);
           } else {
-            setBodyHtml(`<p>${enSummary}</p>`);
+            setBodyHtml(`<p>${locSummary}</p>`);
             setHasFullEnglishBody(false);
           }
         } else {
@@ -305,7 +311,7 @@ export const PostDetailPage: React.FC = () => {
     return () => {
       cancelled = true;
     };
-  }, [slug, post, isEn]);
+  }, [slug, post, isEn, isZh, isNonVi]);
 
   if (!post) {
     const cleanHandle = normalizeHandle(slug);
@@ -326,7 +332,11 @@ export const PostDetailPage: React.FC = () => {
           {tx({ vi: "Không tìm thấy bài viết", en: "Article Not Found", zh: "未找到文章" })}
         </h1>
         <p className="text-sm text-ink-500">
-          {isEn ? `The route /${slug}/ does not exist in the current catalog.` : `Đường dẫn /${slug}/ chưa có trong dữ liệu hiện tại.`}
+          {tx({
+            vi: `Đường dẫn /${slug}/ chưa có trong dữ liệu hiện tại.`,
+            en: `The route /${slug}/ does not exist in the current catalog.`,
+            zh: `当前目录中不存在路径 /${slug}/。`,
+          })}
         </p>
         <Link to="/" className="inline-flex items-center gap-1.5 text-sm font-semibold text-editorial-teal">
           <ArrowLeft className="w-4 h-4" /> {tx({ vi: "Về Trang chủ", en: "Back to Home", zh: "返回首页" })}
@@ -342,17 +352,22 @@ export const PostDetailPage: React.FC = () => {
       const sourceText = rawSourceHtml
         ? rawSourceHtml.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 9000)
         : post.tldr_summary;
-      const translated = await callUserAI({
-        prompt: `Translate the following article faithfully into clean, academic English HTML (<p>, <h2>, <h3>, <ul>, <li>). Output ONLY pure English HTML with ZERO Vietnamese words:\n\nTitle: ${post.title}\n\nSource:\n${sourceText}`,
-      });
+      const prompt = isZh
+        ? `请将以下文章忠实翻译为流畅、学术级的简体中文 HTML（仅使用 <p>, <h2>, <h3>, <ul>, <li> 标签）。严禁输出任何越南语词汇：\n\n标题: ${post.title}\n\n原文:\n${sourceText}`
+        : `Translate the following article faithfully into clean, academic English HTML (<p>, <h2>, <h3>, <ul>, <li>). Output ONLY pure English HTML with ZERO Vietnamese words:\n\nTitle: ${post.title}\n\nSource:\n${sourceText}`;
+      const translated = await callUserAI({ prompt });
       const sanitized = sanitizeHtmlContent(translated);
       if (VN_CHAR_RE.test(sanitized)) {
-        throw new Error('Translation output contained non-English characters. Please retry.');
+        throw new Error(
+          isZh
+            ? '翻译结果仍包含越南语字符，请重试。'
+            : 'Translation output contained non-English characters. Please retry.',
+        );
       }
       setBodyHtml(sanitized);
       setHasFullEnglishBody(true);
       try {
-        localStorage.setItem(`vne_post_html_en_${slug}`, sanitized);
+        localStorage.setItem(isZh ? `vne_post_html_zh_${slug}` : `vne_post_html_en_${slug}`, sanitized);
       } catch {
         // Ignore storage quota
       }
@@ -360,7 +375,11 @@ export const PostDetailPage: React.FC = () => {
       setAiError(
         err instanceof Error
           ? err.message
-          : 'Please configure your personal AI API Key in AI Lab first.',
+          : tx({
+              vi: 'Vui lòng cấu hình API Key cá nhân trong AI Lab trước.',
+              en: 'Please configure your personal AI API Key in AI Lab first.',
+              zh: '请先在 AI 实验室中配置您的个人 AI API 密钥。',
+            }),
       );
     } finally {
       setTranslatingFull(false);
@@ -371,7 +390,11 @@ export const PostDetailPage: React.FC = () => {
     setAiBusy(true);
     setAiError('');
     const plain = bodyHtml.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 7000);
-    const langConstraint = tx({ vi: "Trả lời bằng tiếng Việt học thuật rõ ràng.", en: "Respond strictly in pure English with zero Vietnamese words.", zh: "请严格使用纯英文回答，不包含任何越南语词汇。" });
+    const langConstraint = tx({
+      vi: 'Trả lời bằng tiếng Việt học thuật rõ ràng.',
+      en: 'Respond strictly in pure English with zero Vietnamese words.',
+      zh: '请严格使用规范简体中文学术表达回答，不得包含任何越南语词汇。',
+    });
     try {
       const reply = await callUserAI({
         prompt: `${instruction}\n${langConstraint}\n\nTitle: ${post.title}\nContent:\n${plain || post.tldr_summary}`,
@@ -391,9 +414,11 @@ export const PostDetailPage: React.FC = () => {
   const apaCitation = `${post.author_name} (${post.published_at.slice(0, 4)}). ${post.title}. VNEconomics. https://vneconomics.com/${post.slug}/`;
   const related = getPosts(post.pillar_slug, lang).filter((p) => p.slug !== post.slug).slice(0, 3);
   const coverUrl = resolveMediaUrl(post.featured_image);
-  const activeQuiz: ArticleQuizLocale | undefined = isEn
-    ? articleQuiz?.en
-    : articleQuiz?.vi || articleQuiz?.en;
+  const activeQuiz: ArticleQuizLocale | undefined = isZh
+    ? articleQuiz?.zh || articleQuiz?.en
+    : isEn
+      ? articleQuiz?.en
+      : articleQuiz?.vi || articleQuiz?.en;
 
   const handleSelectQuizOption = (idx: number) => {
     if (!activeQuiz || quizSelected !== null || quizCooldownSec > 0) return;
@@ -477,13 +502,16 @@ export const PostDetailPage: React.FC = () => {
                 dangerouslySetInnerHTML={{ __html: bodyHtml }}
               />
 
-              {isEn && !hasFullEnglishBody && (
+              {isNonVi && !hasFullEnglishBody && (
                 <div className="rounded-xl border border-sky-200 dark:border-sky-900 bg-sky-50/70 dark:bg-sky-950/30 p-5 space-y-3">
                   <div className="flex items-center gap-2 text-xs font-bold text-[#146EBE] dark:text-sky-300 uppercase tracking-wider">
-                    <Globe className="w-4 h-4" /> Full English Translation
+                    <Globe className="w-4 h-4" />{' '}
+                    {isZh ? '完整简体中文版（AI 即时精译）' : 'Full English Translation'}
                   </div>
                   <p className="text-xs text-ink-700 dark:text-ink-300 leading-relaxed">
-                    Under the strict English-only policy, the untranslated archival HTML body is omitted in English mode. Generate the full English article instantaneously using your personal AI key, or switch to the original Vietnamese edition below.
+                    {isZh
+                      ? '根据多语言纯净规范，简体中文模式下不直接展示未翻译的越南语历史归档 HTML。您可以使用个人 AI 密钥即时生成全文精译，或切换至越南语原版阅读。'
+                      : 'Under the strict English-only policy, the untranslated archival HTML body is omitted in English mode. Generate the full English article instantaneously using your personal AI key, or switch to the original Vietnamese edition below.'}
                   </p>
                   <div className="flex flex-wrap gap-2.5">
                     <button
@@ -493,14 +521,20 @@ export const PostDetailPage: React.FC = () => {
                       className="px-4 py-2 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-bold inline-flex items-center gap-1.5 disabled:opacity-50"
                     >
                       <Sparkles className="w-3.5 h-3.5" />
-                      {translatingFull ? 'Translating full article...' : 'Translate Full Article with Personal AI'}
+                      {translatingFull
+                        ? isZh
+                          ? '正在翻译全文...'
+                          : 'Translating full article...'
+                        : isZh
+                          ? '使用个人 AI 翻译全文'
+                          : 'Translate Full Article with Personal AI'}
                     </button>
                     <button
                       type="button"
                       onClick={() => setLanguage('vi')}
                       className="px-4 py-2 rounded-xl border border-slate-300 dark:border-ink-700 text-xs font-semibold hover:border-[#146EBE]"
                     >
-                      Read Vietnamese Edition
+                      {isZh ? '阅读越南语原版' : 'Read Vietnamese Edition'}
                     </button>
                   </div>
                 </div>

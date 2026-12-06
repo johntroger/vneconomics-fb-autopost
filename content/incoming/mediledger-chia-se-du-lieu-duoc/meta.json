@@ -7,35 +7,42 @@
   "reading_minutes": 7,
   "title": {
     "vi": "MediLedger: Chia sẻ dữ liệu ngành dược mà vẫn giữ bí mật thương mại",
-    "en": "MediLedger: Sharing Pharmaceutical Data While Protecting Commercial Secrets"
+    "en": "MediLedger: Sharing Pharmaceutical Data While Protecting Commercial Secrets",
+    "zh": "MediLedger：在保护商业机密的同时共享医药数据"
   },
   "excerpt": {
     "vi": "Case MediLedger cho thấy niềm tin trong chuỗi cung ứng dược nằm ở dữ liệu, quy tắc quản trị và đối tác, chứ không chỉ ở việc có một sổ cái chung.",
-    "en": "The MediLedger case connects pharmaceutical supply-chain trust with data, governance and trading partners, going beyond the presence of a shared ledger."
+    "en": "The MediLedger case connects pharmaceutical supply-chain trust with data, governance and trading partners, going beyond the presence of a shared ledger.",
+    "zh": "MediLedger案例将医药供应链的信任与数据、治理及贸易伙伴联系起来，其意义远不止于共享账本的存在。"
   },
   "tldr": {
     "vi": "MediLedger giúp xem xét cách các doanh nghiệp thống nhất dữ liệu và quy tắc khi xử lý hợp đồng, điều kiện giá và khoản bù chênh lệch. Chia sẻ có chọn lọc cần đi cùng quyền truy cập, xác minh nguồn dữ liệu và cơ chế giải quyết tranh chấp; blockchain không tự bảo đảm thuốc thật.",
-    "en": "MediLedger illustrates shared data and rules for contracts, price eligibility and chargebacks. Selective sharing needs access controls, source verification and dispute resolution. A ledger does not by itself establish a medicine's authenticity."
+    "en": "MediLedger illustrates shared data and rules for contracts, price eligibility and chargebacks. Selective sharing needs access controls, source verification and dispute resolution. A ledger does not by itself establish a medicine's authenticity.",
+    "zh": "MediLedger展示了针对合同、价格资格和退单（chargebacks）的共享数据与规则。选择性共享需要访问控制、来源验证和争议解决机制。账本本身并不能确立药品的真实性。"
   },
   "seo": {
     "title": {
       "vi": "MediLedger: Chia sẻ dữ liệu và niềm tin trong ngành dược",
-      "en": "MediLedger: Data Sharing and Trust in Pharma"
+      "en": "MediLedger: Data Sharing and Trust in Pharma",
+      "zh": "MediLedger：医药行业的数据共享与信任机制"
     },
     "description": {
       "vi": "Phân tích nghiên cứu MediLedger: niềm tin, dữ liệu giá, chargeback và cách thiết kế chia sẻ có chọn lọc trong chuỗi cung ứng dược.",
-      "en": "Explore MediLedger research on trust, price eligibility and chargebacks, with practical guidance for selective pharmaceutical data sharing."
+      "en": "Explore MediLedger research on trust, price eligibility and chargebacks, with practical guidance for selective pharmaceutical data sharing.",
+      "zh": "探索关于MediLedger在信任、价格资格和退单方面的研究，并获取医药行业选择性数据共享的实践指南。"
     }
   },
   "featured_image": {
     "file": "mediledger-chia-se-du-lieu-duoc-cover.webp",
     "alt": {
       "vi": "Minh họa các bên trong chuỗi cung ứng dược đối chiếu dữ liệu có phân quyền qua một mạng phối hợp.",
-      "en": "Illustration of pharmaceutical supply-chain partners comparing permissioned records through a shared network."
+      "en": "Illustration of pharmaceutical supply-chain partners comparing permissioned records through a shared network.",
+      "zh": "医药供应链合作伙伴通过共享网络比对许可记录的概念图。"
     },
     "caption": {
       "vi": "Minh họa khái niệm tạo bằng AI cho VNEconomics; không phải ảnh chụp triển khai thực tế.",
-      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment."
+      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment.",
+      "zh": "VNEconomics人工智能生成的概念插图；并非实际部署的照片。"
     }
   },
   "images": [],
@@ -59,6 +66,16 @@
         "q": "Does transparency require every member to see all contracts?",
         "a": "No. Share the evidence or fields needed for a particular transaction, with explicit access rights and accountability."
       }
+    ],
+    "zh": [
+      {
+        "q": "这篇文章仅涉及假药检测吗？",
+        "a": "不是。该研究探讨了医药网络中的信任与信息共享，包括合同、价格资格和退单处理。"
+      },
+      {
+        "q": "透明度是否要求每个成员都能看到所有合同？",
+        "a": "不需要。只需共享特定交易所需的证据或字段，并明确访问权限和问责机制。"
+      }
     ]
   },
   "citations": {
@@ -74,6 +91,15 @@
     "en": [
       {
         "title": "Dehe, B., Wang, J. X., & Heath, S. The impact of blockchain technology on supply chain trust formation and development: The case of the pharmaceutical network",
+        "publisher": "Journal of Business Research",
+        "url": "https://doi.org/10.1016/j.jbusres.2026.116473",
+        "published_at": "2026",
+        "accessed_at": "2026-12-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "Dehe, B., Wang, J. X., & Heath, S. 区块链技术对供应链信任形成与发展的影响：以医药网络为例",
         "publisher": "Journal of Business Research",
         "url": "https://doi.org/10.1016/j.jbusres.2026.116473",
         "published_at": "2026",
@@ -104,6 +130,18 @@
       ],
       "correctIndex": 3,
       "explanation": "Shared records do not replace business rules and dispute handling. Eligibility must refer to the rules effective at the transaction time.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "合作伙伴共享同一记录但在价格资格上存在分歧。需要明确的是什么？",
+      "options": [
+        "向网络发布每一份合同",
+        "仅增加区块链节点的数量",
+        "停止记录有争议的索赔",
+        "规则版本、支持证据和异常处理权限"
+      ],
+      "correctIndex": 3,
+      "explanation": "共享记录不能取代业务规则和争议处理。资格认定必须参考交易时有效的规则。",
       "diagnosticTag": "nham-lan-khai-niem"
     }
   }

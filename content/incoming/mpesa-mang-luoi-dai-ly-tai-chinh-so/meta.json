@@ -7,35 +7,42 @@
   "reading_minutes": 6,
   "title": {
     "vi": "M‑PESA: Vì sao tài chính số vẫn cần một mạng lưới đại lý ngoài đời?",
-    "en": "M-PESA: Why Digital Finance Still Needs a Physical Agent Network"
+    "en": "M-PESA: Why Digital Finance Still Needs a Physical Agent Network",
+    "zh": "M-PESA：为什么数字金融依然需要实体代理网络"
   },
   "excerpt": {
     "vi": "Nghiên cứu dài hạn ở Kenya giúp nhìn M-PESA như một dịch vụ gồm cả chuyển tiền số và điểm nạp rút ngoài đời, thay vì chỉ là một ứng dụng trên điện thoại.",
-    "en": "Long-run Kenyan research frames M-PESA as a service combining digital transfers with physical cash access, rather than just a phone interface."
+    "en": "Long-run Kenyan research frames M-PESA as a service combining digital transfers with physical cash access, rather than just a phone interface.",
+    "zh": "肯尼亚的长期研究表明，M-PESA 是一项将数字转账与实体现金获取相结合的服务，而不仅仅是一个手机界面。"
   },
   "tldr": {
     "vi": "Tài khoản số có ích khi người dùng thực hiện được giao dịch cần thiết. Case M-PESA cho thấy vai trò của khả năng tiếp cận đại lý và thay đổi đời sống kinh tế. Khi thiết kế dịch vụ tương tự, cần đo thanh khoản, thời gian, chi phí và khả năng xử lý sự cố, không chỉ số tài khoản mở.",
-    "en": "A digital account is useful when people can complete needed transactions. M-PESA highlights agent access and economic outcomes. Comparable service design should assess liquidity, time, cost and recovery from failures, not registration counts alone."
+    "en": "A digital account is useful when people can complete needed transactions. M-PESA highlights agent access and economic outcomes. Comparable service design should assess liquidity, time, cost and recovery from failures, not registration counts alone.",
+    "zh": "当人们能够完成必要的交易时，数字账户才具有实用价值。M-PESA 凸显了代理网点接入和经济成果的重要性。类似的服务设计应评估流动性、时间、成本和故障恢复能力，而非仅仅关注注册数量。"
   },
   "seo": {
     "title": {
       "vi": "M-PESA: Mạng lưới đại lý và khả năng tiếp cận tài chính số",
-      "en": "M-PESA: Agent Networks and Access to Digital Finance"
+      "en": "M-PESA: Agent Networks and Access to Digital Finance",
+      "zh": "M-PESA：代理网络与数字金融的获取"
     },
     "description": {
       "vi": "Học từ M-PESA và nghiên cứu Kenya: vai trò đại lý nạp rút, giảm chi phí giao dịch và cách đo khả năng tiếp cận tài chính số thực chất.",
-      "en": "Learn from M-PESA research in Kenya: cash agents, transaction frictions and measuring meaningful access rather than account registrations."
+      "en": "Learn from M-PESA research in Kenya: cash agents, transaction frictions and measuring meaningful access rather than account registrations.",
+      "zh": "从肯尼亚的 M-PESA 研究中学习：现金代理、交易摩擦以及衡量有意义的接入，而非仅仅关注账户注册量。"
     }
   },
   "featured_image": {
     "file": "mpesa-mang-luoi-dai-ly-tai-chinh-so-cover.webp",
     "alt": {
       "vi": "Ảnh mô phỏng người bán hàng và khách kiểm tra giao dịch điện thoại tại một cửa hàng Kenya.",
-      "en": "AI-generated photographic illustration of a Kenyan shopkeeper and customer checking a mobile transaction."
+      "en": "AI-generated photographic illustration of a Kenyan shopkeeper and customer checking a mobile transaction.",
+      "zh": "AI 生成的摄影风格插图，展示了一名肯尼亚店主和顾客正在查看移动交易。"
     },
     "caption": {
       "vi": "Minh họa khái niệm tạo bằng AI cho VNEconomics; không phải ảnh chụp triển khai thực tế.",
-      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment."
+      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment.",
+      "zh": "VNEconomics 的 AI 生成概念插图；并非实际部署的照片。"
     }
   },
   "images": [],
@@ -59,6 +66,16 @@
         "q": "Was M-PESA randomly assigned to households?",
         "a": "No. The longitudinal study uses changes in agent access and identification checks rather than random assignment of individual adoption."
       }
+    ],
+    "zh": [
+      {
+        "q": "注册量能代表金融普惠吗？",
+        "a": "不能仅凭注册量。应考察实际使用情况、现金获取便利性、成本以及交易失败时的恢复能力。"
+      },
+      {
+        "q": "M-PESA 是随机分配给家庭的吗？",
+        "a": "不是。这项纵向研究利用了代理接入的变化和身份验证检查，而非对个人采用情况进行随机分配。"
+      }
     ]
   },
   "citations": {
@@ -72,6 +89,15 @@
       }
     ],
     "en": [
+      {
+        "title": "Suri, T., & Jack, W. The long-run poverty and gender impacts of mobile money",
+        "publisher": "Science",
+        "url": "https://doi.org/10.1126/science.aah5309",
+        "published_at": "2016",
+        "accessed_at": "2026-12-03"
+      }
+    ],
+    "zh": [
       {
         "title": "Suri, T., & Jack, W. The long-run poverty and gender impacts of mobile money",
         "publisher": "Science",
@@ -104,6 +130,18 @@
       ],
       "correctIndex": 1,
       "explanation": "Service value depends on actual usability, including cash access and exceptions.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "一个应用程序拥有大量账户，但代理网点的现金提取经常失败。接下来最重要的是什么？",
+      "options": [
+        "仅将下载量作为关键绩效指标 (KPI)",
+        "审查流动性、服务可用性和交易体验",
+        "仅添加视觉特效",
+        "将注册视为已完成的交易"
+      ],
+      "correctIndex": 1,
+      "explanation": "服务的价值取决于其实际可用性，包括现金获取和异常处理。",
       "diagnosticTag": "nham-lan-khai-niem"
     }
   }

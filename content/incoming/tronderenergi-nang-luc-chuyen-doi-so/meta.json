@@ -7,35 +7,42 @@
   "reading_minutes": 7,
   "title": {
     "vi": "TrønderEnergi: Chuyển đổi số bắt đầu từ năng lực nào?",
-    "en": "TronderEnergi: Which Capabilities Enable Digital Transformation?"
+    "en": "TronderEnergi: Which Capabilities Enable Digital Transformation?",
+    "zh": "TronderEnergi：哪些能力能推动数字化转型？"
   },
   "excerpt": {
     "vi": "Case doanh nghiệp năng lượng Na Uy giúp biến lý thuyết năng lực động thành câu hỏi cụ thể về cơ hội, nguồn lực, đối tác và cách thay đổi quy trình.",
-    "en": "A Norwegian energy case turns dynamic capabilities theory into practical questions about opportunities, resources, partners and process changes."
+    "en": "A Norwegian energy case turns dynamic capabilities theory into practical questions about opportunities, resources, partners and process changes.",
+    "zh": "一个挪威能源行业的案例将动态能力理论转化为关于机遇、资源、合作伙伴和流程变革的实践性问题。"
   },
   "tldr": {
     "vi": "Năng lực động gồm nhận diện cơ hội, huy động nguồn lực và tái cấu hình tổ chức. Case TrønderEnergi giúp nhìn chuyển đổi số như chuỗi quyết định và phối hợp. Đầu tư nền tảng chỉ có ý nghĩa khi doanh nghiệp biết dữ liệu phục vụ quyết định nào và ai chịu trách nhiệm thực hiện.",
-    "en": "Dynamic capabilities involve sensing opportunities, seizing them and transforming the organization. The TronderEnergi case frames digitalization as coordinated decisions. Platform investment needs a defined use for data and ownership of the resulting actions."
+    "en": "Dynamic capabilities involve sensing opportunities, seizing them and transforming the organization. The TronderEnergi case frames digitalization as coordinated decisions. Platform investment needs a defined use for data and ownership of the resulting actions.",
+    "zh": "动态能力包括感知机遇、把握机遇以及变革组织。TronderEnergi案例将数字化定义为一系列协调决策。平台投资需要明确的数据用途以及对最终行动结果的所有权。"
   },
   "seo": {
     "title": {
       "vi": "TrønderEnergi: Năng lực chuyển đổi số trong ngành điện",
-      "en": "TronderEnergi: Digital Capabilities in the Energy Sector"
+      "en": "TronderEnergi: Digital Capabilities in the Energy Sector",
+      "zh": "TronderEnergi：能源行业的数字化能力"
     },
     "description": {
       "vi": "Học lý thuyết năng lực động qua case TrønderEnergi: nhận diện cơ hội, huy động nguồn lực và thiết kế pilot chuyển đổi số có trách nhiệm.",
-      "en": "Apply dynamic capabilities theory through the TronderEnergi case: sensing opportunities, committing resources and designing an accountable digital pilot."
+      "en": "Apply dynamic capabilities theory through the TronderEnergi case: sensing opportunities, committing resources and designing an accountable digital pilot.",
+      "zh": "通过TronderEnergi案例应用动态能力理论：感知机遇、投入资源并设计负责任的数字化试点项目。"
     }
   },
   "featured_image": {
     "file": "tronderenergi-nang-luc-chuyen-doi-so-cover.webp",
     "alt": {
       "vi": "Minh họa đội vận hành năng lượng đối chiếu dữ liệu turbine, dự báo và kế hoạch hành động.",
-      "en": "Illustration of an energy operations team connecting turbine data, forecasts and operational decisions."
+      "en": "Illustration of an energy operations team connecting turbine data, forecasts and operational decisions.",
+      "zh": "展示能源运营团队连接涡轮机数据、预测和运营决策的插图。"
     },
     "caption": {
       "vi": "Minh họa khái niệm tạo bằng AI cho VNEconomics; không phải ảnh chụp triển khai thực tế.",
-      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment."
+      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment.",
+      "zh": "由AI生成的VNEconomics概念插图；并非实际部署的照片。"
     }
   },
   "images": [],
@@ -59,6 +66,16 @@
         "q": "Does the TronderEnergi study prove a causal profit increase?",
         "a": "The case design explains mechanisms and context. It does not isolate a causal profit effect that can be transferred to every organization."
       }
+    ],
+    "zh": [
+      {
+        "q": "动态能力仅仅是软件技能吗？",
+        "a": "不是。它们包括识别机遇、选择和调动资源，以及改变结构、流程和协作方式。"
+      },
+      {
+        "q": "TronderEnergi的研究是否证明了利润的因果增长？",
+        "a": "该案例设计旨在解释机制和背景，并未孤立出一个可推广至所有组织的因果利润效应。"
+      }
     ]
   },
   "citations": {
@@ -72,6 +89,15 @@
       }
     ],
     "en": [
+      {
+        "title": "Idries, A., Krogstie, J., & Rajasekharan, J. Dynamic Capabilities in Electrical Energy Digitalization: A Case from the Norwegian Ecosystem",
+        "publisher": "Energies",
+        "url": "https://doi.org/10.3390/en15228342",
+        "published_at": "2022",
+        "accessed_at": "2026-12-01"
+      }
+    ],
+    "zh": [
       {
         "title": "Idries, A., Krogstie, J., & Rajasekharan, J. Dynamic Capabilities in Electrical Energy Digitalization: A Case from the Norwegian Ecosystem",
         "publisher": "Energies",
@@ -104,6 +130,18 @@
       ],
       "correctIndex": 2,
       "explanation": "Value requires an accountable action. Changing decision rights and processes is part of transformation capability.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "一家企业拥有有效的预测数据，但没有人能利用这些数据改变计划。主要的瓶颈是什么？",
+      "options": [
+        "它需要另一个仪表板",
+        "无论质量如何，它都需要更多数据",
+        "分析与决策权限及流程脱节",
+        "预测必须是无用的"
+      ],
+      "correctIndex": 2,
+      "explanation": "价值需要可问责的行动。改变决策权限和流程是转型能力的一部分。",
       "diagnosticTag": "nham-lan-khai-niem"
     }
   }

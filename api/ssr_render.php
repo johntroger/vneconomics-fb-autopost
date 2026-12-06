@@ -10,11 +10,13 @@ require_once __DIR__ . '/core/bootstrap.php';
 $baseUrl = 'https://vneconomics.com';
 $rawRoute = trim((string)($_GET['route'] ?? ''), '/');
 $isZh = ($rawRoute === 'zh' || str_starts_with($rawRoute, 'zh/'));
-if ($isZh) {
+$isEn = !$isZh && ($rawRoute === 'en' || str_starts_with($rawRoute, 'en/'));
+$localePrefix = $isZh ? '/zh' : ($isEn ? '/en' : '');
+if ($isZh || $isEn) {
     $rawRoute = trim(substr($rawRoute, 2), '/');
 }
 $baseCleanPath = '/' . ($rawRoute !== '' ? $rawRoute . '/' : '');
-$cleanPath = $isZh ? ('/zh' . $baseCleanPath) : $baseCleanPath;
+$cleanPath = $localePrefix . $baseCleanPath;
 
 header('Content-Type: text/html; charset=utf-8');
 header('Vary: User-Agent');
@@ -33,7 +35,7 @@ if ($pdo && $rawRoute !== '') {
             $pdo->prepare("UPDATE redirects SET hit_count = hit_count + 1 WHERE id = :id")->execute([':id' => $redir['id']]);
             $target = str_starts_with($redir['target_url'], 'http')
                 ? $redir['target_url']
-                : ($baseUrl . ($isZh ? '/zh' : '') . $redir['target_url']);
+                : ($baseUrl . $localePrefix . $redir['target_url']);
             header("Location: {$target}", true, (int)$redir['http_code'] ?: 301);
             exit;
         }
@@ -42,12 +44,17 @@ if ($pdo && $rawRoute !== '') {
 
 $title = $isZh
     ? 'VNEconomics — 数字经济、区块链、人工智能与商业研究'
-    : 'VNEconomics — Kinh tế số, Tài sản số, AI & Chuyển đổi số';
+    : ($isEn
+        ? 'VNEconomics — Digital Economy, Blockchain, AI & Quantitative Research'
+        : 'VNEconomics — Kinh tế số, Tài sản số, AI & Chuyển đổi số');
 $desc = $isZh
     ? '聚焦数字经济、数字资产、人工智能、数字营销与定量科研的开放知识平台。'
-    : 'Chuyên trang Kinh tế số, Tài sản số, Trí tuệ nhân tạo, Digital Marketing & Nghiên cứu khoa học tại Việt Nam.';
+    : ($isEn
+        ? 'Open knowledge & simulation platform for Digital Economy, Digital Assets, Applied AI, Digital Marketing & Quantitative Research.'
+        : 'Chuyên trang Kinh tế số, Tài sản số, Trí tuệ nhân tạo, Digital Marketing & Nghiên cứu khoa học tại Việt Nam.');
 $canonical = $baseUrl . $cleanPath;
 $hrefVi = $baseUrl . $baseCleanPath;
+$hrefEn = $baseUrl . '/en' . $baseCleanPath;
 $hrefZh = $baseUrl . '/zh' . $baseCleanPath;
 $ogImage = $baseUrl . '/logo-vneconomics.png';
 $bodyHtml = '';
@@ -470,7 +477,7 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
         ];
     }
     // 4h. Trung tâm Dữ liệu Thị trường (/thi-truong/) & 7 Chuyên trang Dữ liệu Con
-    elseif (in_array($cleanPath, [
+    elseif (in_array($baseCleanPath, [
         '/thi-truong/',
         '/gia-vang/',
         '/gia-crypto/',
@@ -512,7 +519,7 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             ],
         ];
 
-        if ($cleanPath === '/thi-truong/') {
+        if ($baseCleanPath === '/thi-truong/') {
             $title = 'Tổng quan Thị trường Đa Tài sản Realtime | Dữ liệu Thị trường VNEconomics';
             $desc = 'Trung tâm dữ liệu thị trường realtime của VNEconomics: tổng hợp tiêu điểm Giá Vàng SJC, Crypto WebSocket, Tỷ giá Vietcombank, Chứng khoán VN30, Lãi suất 30+ ngân hàng, Vĩ mô World Bank và On-chain DeFi.';
             $listItems = [];
@@ -554,7 +561,7 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
                 'url' => $canonical,
             ];
         } else {
-            $lookupPath = $cleanPath === '/lai-suat-vay-ngan-hang/' ? '/lai-suat-ngan-hang/' : $cleanPath;
+            $lookupPath = $baseCleanPath === '/lai-suat-vay-ngan-hang/' ? '/lai-suat-ngan-hang/' : $baseCleanPath;
             $subMeta = $marketSubpages[$lookupPath] ?? [
                 'name' => 'Dữ liệu Thị trường Realtime',
                 'desc' => $desc,
@@ -610,21 +617,50 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             }
         }
         if ($post) {
-            $title = $post['seo_title'] ?: ($post['title'] . ' | VNEconomics');
-            $desc = $post['seo_desc'] ?: ($post['tldr_summary'] ?: $desc);
+            $postSuffix = $isZh ? '.zh.json' : ($isEn ? '.en.json' : '.json');
+            $localizedPostFile = dirname(__DIR__) . '/posts-content/' . $slug . $postSuffix;
+            $localizedFileJson = file_exists($localizedPostFile)
+                ? json_decode((string)@file_get_contents($localizedPostFile), true)
+                : null;
+
+            if ($isZh) {
+                $pTitle = !empty($post['title_zh']) ? (string)$post['title_zh'] : (string)($localizedFileJson['title'] ?? $post['title_en'] ?? $post['title']);
+                $pSeoTitle = !empty($post['seo_title_zh']) ? (string)$post['seo_title_zh'] : ($pTitle . ' | VNEconomics');
+                $pTldr = !empty($post['tldr_summary_zh']) ? (string)$post['tldr_summary_zh'] : (string)($localizedFileJson['tldr_summary'] ?? $post['tldr_summary_en'] ?? '');
+                $pSeoDesc = !empty($post['seo_desc_zh']) ? (string)$post['seo_desc_zh'] : ($pTldr ?: $desc);
+                $pBody = !empty($post['content_html_zh']) ? (string)$post['content_html_zh'] : (string)($localizedFileJson['content_html'] ?? '');
+                $tldrHeading = '核心摘要';
+            } elseif ($isEn) {
+                $pTitle = !empty($post['title_en']) ? (string)$post['title_en'] : (string)($localizedFileJson['title'] ?? $post['title']);
+                $pSeoTitle = !empty($post['seo_title_en']) ? (string)$post['seo_title_en'] : ($pTitle . ' | VNEconomics');
+                $pTldr = !empty($post['tldr_summary_en']) ? (string)$post['tldr_summary_en'] : (string)($localizedFileJson['tldr_summary'] ?? '');
+                $pSeoDesc = !empty($post['seo_desc_en']) ? (string)$post['seo_desc_en'] : ($pTldr ?: $desc);
+                $pBody = !empty($post['content_html_en']) ? (string)$post['content_html_en'] : (string)($localizedFileJson['content_html'] ?? '');
+                $tldrHeading = 'Executive Summary (TL;DR)';
+            } else {
+                $pTitle = (string)$post['title'];
+                $pSeoTitle = !empty($post['seo_title']) ? (string)$post['seo_title'] : ($pTitle . ' | VNEconomics');
+                $pTldr = (string)($post['tldr_summary'] ?? '');
+                $pSeoDesc = !empty($post['seo_desc']) ? (string)$post['seo_desc'] : ($pTldr ?: $desc);
+                $pBody = (string)($post['content_html'] ?? '');
+                $tldrHeading = 'Tóm tắt cốt lõi';
+            }
+
+            $title = $pSeoTitle;
+            $desc = $pSeoDesc;
             if (!empty($post['featured_image'])) {
                 $ogImage = str_starts_with($post['featured_image'], 'http') ? $post['featured_image'] : $baseUrl . $post['featured_image'];
             }
-            $tldr = !empty($post['tldr_summary'])
-                ? '<section aria-label="Tóm tắt cốt lõi"><h2>Tóm tắt cốt lõi</h2><p>' . htmlspecialchars($post['tldr_summary'], ENT_QUOTES, 'UTF-8') . '</p></section>'
+            $tldr = $pTldr !== ''
+                ? '<section aria-label="' . $tldrHeading . '"><h2>' . $tldrHeading . '</h2><p>' . htmlspecialchars($pTldr, ENT_QUOTES, 'UTF-8') . '</p></section>'
                 : '';
-            $bodyHtml = '<article><h1>' . htmlspecialchars($post['title'], ENT_QUOTES, 'UTF-8') . '</h1>'
-                . $tldr . vneSanitizeHtml((string)$post['content_html']) . '</article>';
+            $bodyHtml = '<article><h1>' . htmlspecialchars($pTitle, ENT_QUOTES, 'UTF-8') . '</h1>'
+                . $tldr . vneSanitizeHtml($pBody) . '</article>';
 
             $schemas[] = [
                 '@context'      => 'https://schema.org',
                 '@type'         => 'Article',
-                'headline'      => $post['title'],
+                'headline'      => $pTitle,
                 'description'   => $desc,
                 'datePublished' => $post['published_at'],
                 'dateModified'  => $post['updated_at'],
@@ -711,14 +747,14 @@ $safeCanonical = htmlspecialchars($canonical, ENT_QUOTES, 'UTF-8');
 $safeOgImg = htmlspecialchars($ogImage, ENT_QUOTES, 'UTF-8');
 ?>
 <!DOCTYPE html>
-<html lang="<?php echo $isZh ? 'zh-CN' : 'vi'; ?>">
+<html lang="<?php echo $isZh ? 'zh-CN' : ($isEn ? 'en' : 'vi'); ?>">
 <head>
   <meta charset="UTF-8">
   <title><?php echo $safeTitle; ?></title>
   <meta name="description" content="<?php echo $safeDesc; ?>">
   <link rel="canonical" href="<?php echo $safeCanonical; ?>">
   <link rel="alternate" hreflang="vi" href="<?php echo htmlspecialchars($hrefVi, ENT_QUOTES, 'UTF-8'); ?>">
-  <link rel="alternate" hreflang="en" href="<?php echo htmlspecialchars($hrefVi, ENT_QUOTES, 'UTF-8'); ?>">
+  <link rel="alternate" hreflang="en" href="<?php echo htmlspecialchars($hrefEn, ENT_QUOTES, 'UTF-8'); ?>">
   <link rel="alternate" hreflang="zh-Hans" href="<?php echo htmlspecialchars($hrefZh, ENT_QUOTES, 'UTF-8'); ?>">
   <link rel="alternate" hreflang="x-default" href="<?php echo htmlspecialchars($hrefVi, ENT_QUOTES, 'UTF-8'); ?>">
   <meta property="og:type" content="article">

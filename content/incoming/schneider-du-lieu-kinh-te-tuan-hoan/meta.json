@@ -7,35 +7,42 @@
   "reading_minutes": 7,
   "title": {
     "vi": "Schneider Electric: Dữ liệu vận hành hỗ trợ kinh tế tuần hoàn ra sao?",
-    "en": "Schneider Electric: Using Operating Data for Circular Decisions"
+    "en": "Schneider Electric: Using Operating Data for Circular Decisions",
+    "zh": "施耐德电气：利用运营数据实现循环经济决策"
   },
   "excerpt": {
     "vi": "Một nghiên cứu tại đơn vị thuộc Schneider Electric cho thấy chuyển đổi số và mục tiêu tuần hoàn cần năng lực địa phương, dữ liệu vận hành và cơ chế phối hợp.",
-    "en": "A Schneider Electric subsidiary study connects digital transformation and circularity with local capabilities, operational data and coordination."
+    "en": "A Schneider Electric subsidiary study connects digital transformation and circularity with local capabilities, operational data and coordination.",
+    "zh": "施耐德电气的一项子公司研究将数字化转型与循环经济联系起来，重点探讨了本地能力、运营数据与协调机制的作用。"
   },
   "tldr": {
     "vi": "Dữ liệu cảm biến chỉ hữu ích cho kinh tế tuần hoàn khi nối được tài sản, mức sử dụng tài nguyên và một quyết định có người chịu trách nhiệm. Case Schneider giúp xem xét quan hệ giữa công nghệ, năng lực chi nhánh và yêu cầu từ các bên liên quan; không chứng minh một mức tiết kiệm chung.",
-    "en": "Sensor data supports circularity when it connects assets and resource use to an accountable decision. The Schneider case highlights technology, subsidiary capabilities and stakeholder demands, rather than proving a universal savings rate."
+    "en": "Sensor data supports circularity when it connects assets and resource use to an accountable decision. The Schneider case highlights technology, subsidiary capabilities and stakeholder demands, rather than proving a universal savings rate.",
+    "zh": "传感器数据只有在将资产和资源使用与负责任的决策挂钩时，才能支持循环经济。施耐德案例强调了技术、子公司能力和利益相关者需求的重要性，而非证明某种通用的节约率。"
   },
   "seo": {
     "title": {
       "vi": "Schneider Electric: Dữ liệu cho kinh tế tuần hoàn",
-      "en": "Schneider Electric: Data for Circular Economy Decisions"
+      "en": "Schneider Electric: Data for Circular Economy Decisions",
+      "zh": "施耐德电气：利用数据驱动循环经济决策"
     },
     "description": {
       "vi": "Phân tích case Schneider Electric: nối dữ liệu IoT với quyết định về tài nguyên, năng lực chi nhánh và cách đo một pilot kinh tế tuần hoàn.",
-      "en": "Explore how IoT data, local capabilities and stakeholder demands shape circular decisions through a Schneider Electric subsidiary case."
+      "en": "Explore how IoT data, local capabilities and stakeholder demands shape circular decisions through a Schneider Electric subsidiary case.",
+      "zh": "通过施耐德电气子公司的案例，探讨物联网数据、本地能力和利益相关者需求如何共同塑造循环经济决策。"
     }
   },
   "featured_image": {
     "file": "schneider-du-lieu-kinh-te-tuan-hoan-cover.webp",
     "alt": {
       "vi": "Minh họa kỹ thuật viên đối chiếu tình trạng thiết bị, dữ liệu cảm biến và phương án sửa chữa tái sử dụng.",
-      "en": "Illustration of technicians reviewing asset condition, sensor data and repair or reuse options."
+      "en": "Illustration of technicians reviewing asset condition, sensor data and repair or reuse options.",
+      "zh": "技术人员查看资产状况、传感器数据以及维修或再利用选项的插图。"
     },
     "caption": {
       "vi": "Minh họa khái niệm tạo bằng AI cho VNEconomics; không phải ảnh chụp triển khai thực tế.",
-      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment."
+      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment.",
+      "zh": "由AI生成的概念插图，供VNEconomics使用；并非实际部署的照片。"
     }
   },
   "images": [],
@@ -59,6 +66,16 @@
         "q": "Can every subsidiary use the same KPI?",
         "a": "Definitions and units should be consistent, but comparisons must account for output, product mix, equipment age and operating conditions."
       }
+    ],
+    "zh": [
+      {
+        "q": "安装传感器就能实现循环经济吗？",
+        "a": "不能。数据必须能够引导关于使用寿命、废物处理或价值回收的决策。此外，还必须衡量该解决方案所带来的资源成本。"
+      },
+      {
+        "q": "所有子公司都能使用相同的KPI吗？",
+        "a": "定义和单位应保持一致，但进行比较时必须考虑产量、产品组合、设备使用年限和运营条件等因素。"
+      }
     ]
   },
   "citations": {
@@ -72,6 +89,15 @@
       }
     ],
     "en": [
+      {
+        "title": "Pozzoli, M., Nastari, R., Pisano, S., & Schiavone, F. Do local subsidiaries have unique characteristics in strategies, knowledge, and digital transformation efforts to achieve circular economy goals?",
+        "publisher": "Journal of Innovation & Knowledge",
+        "url": "https://doi.org/10.1016/j.jik.2025.100802",
+        "published_at": "2025",
+        "accessed_at": "2026-12-01"
+      }
+    ],
+    "zh": [
       {
         "title": "Pozzoli, M., Nastari, R., Pisano, S., & Schiavone, F. Do local subsidiaries have unique characteristics in strategies, knowledge, and digital transformation efforts to achieve circular economy goals?",
         "publisher": "Journal of Innovation & Knowledge",
@@ -104,6 +130,18 @@
       ],
       "correctIndex": 2,
       "explanation": "Output and operating conditions affect total consumption. Comparable conditions are needed before attributing an improvement.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "某子公司在产量下降后用电量减少。这是否证明了数字化带来了更好的资源效率？",
+      "options": [
+        "是的，因为总消耗量下降了",
+        "是的，如果仪表盘能实时更新",
+        "尚不能确定；需要根据活动水平进行标准化并检查其他变化",
+        "传感器使得进一步的测量变得不再必要"
+      ],
+      "correctIndex": 2,
+      "explanation": "产量和运营条件会影响总消耗量。在将改进归因于数字化之前，需要确保在可比条件下进行评估。",
       "diagnosticTag": "nham-lan-khai-niem"
     }
   }

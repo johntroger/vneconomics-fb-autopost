@@ -7,35 +7,42 @@
   "reading_minutes": 6,
   "title": {
     "vi": "GraphCast: Dự báo thời tiết tốt hơn đã đủ để đổi kế hoạch vận hành?",
-    "en": "GraphCast: When Better Weather Forecasts Should Change Operating Plans"
+    "en": "GraphCast: When Better Weather Forecasts Should Change Operating Plans",
+    "zh": "GraphCast：更好的天气预报应如何改变运营计划"
   },
   "excerpt": {
     "vi": "Nghiên cứu GraphCast trên Science giúp giải thích mô hình dự báo toàn cầu và cách kiểm tra giá trị ở một quyết định địa phương, thay vì chỉ nhìn điểm chuẩn.",
-    "en": "GraphCast research in Science explains global forecasting and motivates testing value for a local decision rather than relying on benchmark scores alone."
+    "en": "GraphCast research in Science explains global forecasting and motivates testing value for a local decision rather than relying on benchmark scores alone.",
+    "zh": "发表在《Science》上的GraphCast研究阐述了全球预报能力，并强调在评估时应关注本地决策价值，而非仅仅依赖基准测试分数。"
   },
   "tldr": {
     "vi": "GraphCast học từ dữ liệu tái phân tích để dự báo trạng thái thời tiết. Điểm tốt ở bài kiểm tra toàn cầu chưa bảo đảm đúng ngưỡng cần cho từng kho hàng hay tuyến vận tải. Cần xác nhận vùng, hạn dự báo, dữ liệu sẵn có và chi phí của hành động sai trước khi tích hợp.",
-    "en": "GraphCast learns from reanalysis data to forecast weather states. Global benchmark skill does not guarantee performance at a local operational threshold. Validate location, lead time, available inputs and the costs of wrong actions before integration."
+    "en": "GraphCast learns from reanalysis data to forecast weather states. Global benchmark skill does not guarantee performance at a local operational threshold. Validate location, lead time, available inputs and the costs of wrong actions before integration.",
+    "zh": "GraphCast通过学习再分析数据来预测天气状态。全球基准测试的准确性并不能保证在本地运营阈值下的表现。在集成前，必须验证具体地点、提前期、可用输入数据以及错误决策带来的成本。"
   },
   "seo": {
     "title": {
       "vi": "GraphCast: Từ dự báo thời tiết AI đến quyết định vận hành",
-      "en": "GraphCast: From AI Weather Forecasts to Operating Decisions"
+      "en": "GraphCast: From AI Weather Forecasts to Operating Decisions",
+      "zh": "GraphCast：从AI天气预报到运营决策的转化"
     },
     "description": {
       "vi": "Hiểu GraphCast qua nghiên cứu Science: dữ liệu tái phân tích, dự báo nhiều bước và cách kiểm tra giá trị cho một quyết định vận hành.",
-      "en": "Understand GraphCast research: reanalysis data, multi-step forecasting and testing whether forecast skill improves a local operating decision."
+      "en": "Understand GraphCast research: reanalysis data, multi-step forecasting and testing whether forecast skill improves a local operating decision.",
+      "zh": "深入了解GraphCast研究：涵盖再分析数据、多步预报，以及如何测试预报准确性是否能真正提升本地运营决策的质量。"
     }
   },
   "featured_image": {
     "file": "graphcast-du-bao-thoi-tiet-quyet-dinh-cover.webp",
     "alt": {
       "vi": "Minh họa Trái Đất với hệ mây và lưới đồ thị, gợi cơ chế dự báo toàn cầu bằng AI.",
-      "en": "Conceptual Earth visualization with cloud systems and graph-mesh lines representing global AI forecasting."
+      "en": "Conceptual Earth visualization with cloud systems and graph-mesh lines representing global AI forecasting.",
+      "zh": "概念性地球可视化图像，展示了云系和代表全球AI预报的网格线。"
     },
     "caption": {
       "vi": "Minh họa khái niệm tạo bằng AI cho VNEconomics; không phải ảnh chụp triển khai thực tế.",
-      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment."
+      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment.",
+      "zh": "VNEconomics AI生成的概念插图；非实际部署的照片。"
     }
   },
   "images": [],
@@ -59,6 +66,16 @@
         "q": "Does fast inference establish a cheaper operating system?",
         "a": "Not by itself. Include input data, infrastructure, integration, verification and monitoring."
       }
+    ],
+    "zh": [
+      {
+        "q": "全球预报分数能否保证本地预报的准确性？",
+        "a": "不能。必须针对具体的应用场景，验证地点、变量、提前期和决策阈值。"
+      },
+      {
+        "q": "快速推理是否意味着更低成本的操作系统？",
+        "a": "并非如此。必须综合考虑输入数据、基础设施、系统集成、验证和监控等成本。"
+      }
     ]
   },
   "citations": {
@@ -79,6 +96,22 @@
       }
     ],
     "en": [
+      {
+        "title": "Lam, R., et al. Learning skillful medium-range global weather forecasting",
+        "publisher": "Science",
+        "url": "https://doi.org/10.1126/science.adi2336",
+        "published_at": "2023",
+        "accessed_at": "2026-12-03"
+      },
+      {
+        "title": "GraphCast: AI model for faster and more accurate global weather forecasting",
+        "publisher": "Google DeepMind",
+        "url": "https://deepmind.google/blog/graphcast-ai-model-for-faster-and-more-accurate-global-weather-forecasting/",
+        "published_at": "2023-11-14",
+        "accessed_at": "2026-12-03"
+      }
+    ],
+    "zh": [
       {
         "title": "Lam, R., et al. Learning skillful medium-range global weather forecasting",
         "publisher": "Science",
@@ -118,6 +151,18 @@
       ],
       "correctIndex": 3,
       "explanation": "Average skill cannot replace threshold-specific validation for the application.",
+      "diagnosticTag": "ao-giac-ai"
+    },
+    "zh": {
+      "prompt": "运营商需要针对本地风力阈值做出决策，以下哪项证据最相关？",
+      "options": [
+        "仅参考全球模型排名",
+        "仅参考推理速度",
+        "仅参考视觉上详细的预报图像",
+        "针对该区域、提前期和阈值进行决策成本验证"
+      ],
+      "correctIndex": 3,
+      "explanation": "平均准确性无法替代针对特定应用场景的阈值验证。",
       "diagnosticTag": "ao-giac-ai"
     }
   }

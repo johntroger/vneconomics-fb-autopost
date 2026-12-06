@@ -804,7 +804,7 @@ export const BATCH_4_DIGITAL_TWIN_ESG: TechProductItem[] = [
     highlightsEn: ['EU CSRD Specialist', 'Visual Tree Mapping', 'Reduction Target KPIs'],
     specs: [
       { labelVi: 'Tính năng lõi', labelEn: 'Core Features', valueVi: 'Carbon & ESG Data Hub, CSRD Double Materiality, Scenario Modeling', valueEn: 'Data Hub, CSRD Double Materiality, Scenarios' },
-      { labelVi: 'Khách hàng', labelEn: 'Adopters', valueVi: 'L’Oréal, Orange, Saint-Gobain, Qonto', valueEn: 'L’Oréal, Orange, Saint-Gobain, Qonto' },
+      { labelVi: 'Khách hàng', labelEn: 'Adopters', valueVi: 'L’Oréal, Orange, Saint-Gobain, Qonto', valueEn: "L'Oreal, Orange, Saint-Gobain, Qonto" },
     ],
     economicImpactVi: 'Giúp các tập đoàn và chuỗi cung ứng đáp ứng chuẩn mực kiểm toán kép (Double Materiality) bắt buộc tại thị trường châu Âu.',
     economicImpactEn: 'Streamlines mandatory EU CSRD Double Materiality audits across complex multi-subsidiary structures.',

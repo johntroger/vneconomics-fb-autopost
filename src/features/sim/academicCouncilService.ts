@@ -837,7 +837,7 @@ export function auditAcademicManuscript(params: {
       severity: 'major',
       category: 'apa_format',
       titleVi: 'Dùng "và"/"and" bên trong ngoặc đơn thay vì dấu "&"',
-      titleEn: 'Used "and"/"và" inside parentheses instead of "&"',
+      titleEn: 'Used "and" inside parentheses instead of "&"',
       detailVi: 'Chuẩn APA 7: dùng "&" bên trong ngoặc đơn (Le & Pham, 2023), chỉ dùng "và/and" ngoài ngoặc.',
       detailEn: 'APA 7 rule: use "&" inside parenthetical citations and "and" in narrative citations.',
     });
@@ -877,7 +877,7 @@ export function auditAcademicManuscript(params: {
         titleVi: 'Chưa đảo họ tên tác giả Việt sang chuẩn quốc tế',
         titleEn: 'Vietnamese author name not inverted to APA international style',
         detailVi: 'Bạn đang chọn quy ước quốc tế: cần chuyển "Nguyễn Văn An" thành "Nguyen, V. A.".',
-        detailEn: 'International mode selected: invert "Nguyễn Văn An" to "Nguyen, V. A.".',
+        detailEn: 'International mode selected: invert "Nguyen Van An" to "Nguyen, V. A.".',
       });
     }
   }

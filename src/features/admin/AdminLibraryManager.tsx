@@ -609,7 +609,7 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                         </span>
                       ) : (
                         <span className="text-emerald-700 dark:text-emerald-400">
-                          {tx({ vi: "Miễn phí 0đ", en: "Free (0đ)", zh: "免费 (¥0)" })}
+                          {tx({ vi: "Miễn phí 0đ", en: "Free ($0)", zh: "免费 (¥0)" })}
                         </span>
                       )}
                     </td>

@@ -7,35 +7,42 @@
   "reading_minutes": 6,
   "title": {
     "vi": "Facebook: Vì sao dữ liệu quảng cáo rất nhiều vẫn có thể đo sai hiệu quả?",
-    "en": "Facebook: Why Rich Advertising Data Can Still Misstate Impact"
+    "en": "Facebook: Why Rich Advertising Data Can Still Misstate Impact",
+    "zh": "Facebook：为何丰富的广告数据仍可能误导效果评估"
   },
   "excerpt": {
     "vi": "Nghiên cứu trên 15 thử nghiệm Facebook đối chiếu mô hình quan sát với kết quả thực nghiệm, giúp người làm marketing nhận ra giới hạn của quy gán và ghép nhóm.",
-    "en": "A study of 15 Facebook experiments compares observational models with randomized results and highlights limits of attribution and matching."
+    "en": "A study of 15 Facebook experiments compares observational models with randomized results and highlights limits of attribution and matching.",
+    "zh": "一项针对Facebook实验的研究对比了观察模型与随机实验结果，强调了归因分析与匹配方法的局限性。"
   },
   "tldr": {
     "vi": "Người nhìn thấy quảng cáo có thể đã khác người không thấy về ý định mua. Nghiên cứu Facebook cho thấy nhiều biến kiểm soát chưa chắc loại được sai lệch này. Muốn đánh giá hiệu quả nhân quả, cần thiết kế nhóm đối chứng đáng tin và giữ phép đo kết quả nhất quán.",
-    "en": "Ad exposure can reflect pre-existing purchase intent. Facebook research shows that many controls do not reliably remove this selection. Causal evaluation needs credible assignment and consistent outcome measurement."
+    "en": "Ad exposure can reflect pre-existing purchase intent. Facebook research shows that many controls do not reliably remove this selection. Causal evaluation needs credible assignment and consistent outcome measurement.",
+    "zh": "广告曝光可能反映了用户预先存在的购买意向。Facebook的研究表明，许多控制手段无法可靠地消除这种选择偏差。因果评估需要可靠的分配机制和一致的结果衡量标准。"
   },
   "seo": {
     "title": {
       "vi": "Facebook: Đo hiệu quả quảng cáo bằng thử nghiệm đối chứng",
-      "en": "Facebook: Advertising Measurement Versus Experiments"
+      "en": "Facebook: Advertising Measurement Versus Experiments",
+      "zh": "Facebook：广告效果衡量与实验方法对比"
     },
     "description": {
       "vi": "Vì sao nhiều dữ liệu vẫn đo sai quảng cáo? Phân tích nghiên cứu Facebook, sai lệch chọn mẫu và cách dùng holdout để kiểm tra hiệu quả.",
-      "en": "Why can rich data mismeasure ads? Examine Facebook research on selection bias, observational models and credible holdout comparisons."
+      "en": "Why can rich data mismeasure ads? Examine Facebook research on selection bias, observational models and credible holdout comparisons.",
+      "zh": "为何丰富的数据会导致广告效果误判？深入了解Facebook关于选择偏差、观察模型及可靠对照组对比的研究。"
     }
   },
   "featured_image": {
     "file": "facebook-do-luong-quang-cao-thuc-nghiem-cover.webp",
     "alt": {
       "vi": "Banner typography A và B với hai nhóm chấm biểu trưng cho phép so sánh thực nghiệm.",
-      "en": "Typographic A and B banner with conceptual dot groups representing an experimental comparison."
+      "en": "Typographic A and B banner with conceptual dot groups representing an experimental comparison.",
+      "zh": "带有概念性点群的排版A和B横幅，代表实验对比。"
     },
     "caption": {
       "vi": "Minh họa khái niệm tạo bằng AI cho VNEconomics; không phải ảnh chụp triển khai thực tế.",
-      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment."
+      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment.",
+      "zh": "由AI生成的概念插图，并非实际部署的照片。"
     }
   },
   "images": [],
@@ -59,6 +66,16 @@
         "q": "Is every randomized experiment trustworthy?",
         "a": "Check assignment, contamination, missing outcomes, conversion measurement and precision. The label does not replace these checks."
       }
+    ],
+    "zh": [
+      {
+        "q": "人口统计学和行为匹配能否取代实验？",
+        "a": "不能自动取代。匹配是在假设前提下处理已测量的变量，但未观察到的差异依然可能存在。"
+      },
+      {
+        "q": "所有的随机实验都值得信赖吗？",
+        "a": "需要检查分配机制、干扰因素、缺失结果、转化衡量标准及精确度。实验标签并不能取代这些必要的检查。"
+      }
     ]
   },
   "citations": {
@@ -72,6 +89,15 @@
       }
     ],
     "en": [
+      {
+        "title": "Gordon, B. R., Zettelmeyer, F., Bhargava, N., & Chapsky, D. A Comparison of Approaches to Advertising Measurement: Evidence from Big Field Experiments at Facebook",
+        "publisher": "Marketing Science",
+        "url": "https://doi.org/10.1287/mksc.2018.1135",
+        "published_at": "2019",
+        "accessed_at": "2026-12-03"
+      }
+    ],
+    "zh": [
       {
         "title": "Gordon, B. R., Zettelmeyer, F., Bhargava, N., & Chapsky, D. A Comparison of Approaches to Advertising Measurement: Evidence from Big Field Experiments at Facebook",
         "publisher": "Marketing Science",
@@ -104,6 +130,18 @@
       ],
       "correctIndex": 0,
       "explanation": "Exposure can depend on users and delivery systems. A credible comparison must address selection.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "曝光用户比未曝光用户的购买量更多。为什么这并不一定完全是由广告引起的？",
+      "options": [
+        "群体在先前的购买意向上可能存在差异",
+        "更多的数据总是无用的",
+        "广告从来没有任何效果",
+        "将模型称为AI就能解决这个问题"
+      ],
+      "correctIndex": 0,
+      "explanation": "曝光可能取决于用户行为和投放系统。可靠的对比必须解决选择偏差问题。",
       "diagnosticTag": "nham-lan-khai-niem"
     }
   }

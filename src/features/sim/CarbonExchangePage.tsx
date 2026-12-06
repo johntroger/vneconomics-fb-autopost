@@ -47,7 +47,7 @@ export const CarbonExchangePage: React.FC = () => {
   const { isEn } = useTranslation();
 
   useSEO({
-    title: tx({ vi: "Sàn Giao dịch Tín chỉ Carbon (Kết nối Yêu Trồng Cây • 1 VNE = 1.000 VNĐ) | VNEconomics", en: "Carbon Credit Exchange (Yêu Trồng Cây Bridge • 1 VNE = 1,000 VND) | VNEconomics", zh: "碳信用交易所 (Yêu Trồng Cây 桥接 • 1 VNE = 1,000 VND) | VNEconomics" }),
+    title: tx({ vi: "Sàn Giao dịch Tín chỉ Carbon (Kết nối Yêu Trồng Cây • 1 VNE = 1.000 VNĐ) | VNEconomics", en: "Carbon Credit Exchange (YeuTrongCay Bridge • 1 VNE = 1,000 VND) | VNEconomics", zh: "碳信用交易所 (YeuTrongCay 桥接 • 1 VNE = 1,000 VND) | VNEconomics" }),
     description: tx({ vi: "Giao dịch tín chỉ Carbon VNE-TREE/VNE, MANGROVE-VN/VNE, Verra VCS, Gold Standard & EU-ETS với Market Maker và khử Carbon (Retire) cho dự án Yêu Trồng Cây.", en: "Trade VNE-TREE/VNE, MANGROVE-VN/VNE, Verra VCS, Gold Standard & EU-ETS Carbon Credits with Market Maker Order Book and Retire tCO2e for tree planting.", zh: "使用做市商订单簿交易 VNE-TREE/VNE、MANGROVE-VN/VNE、Verra VCS、Gold Standard 与 EU-ETS 碳信用，并注销 tCO2e 以用于植树。" }),
     canonicalPath: '/mo-phong/san-tin-chi-carbon/',
   });
@@ -186,7 +186,7 @@ export const CarbonExchangePage: React.FC = () => {
             </Link>
             <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/15 text-emerald-100 text-[11px] font-bold">
               <Trees className="w-3.5 h-3.5" />
-              {tx({ vi: "Sẵn sàng kết nối Dự án Yêu Trồng Cây", en: "Yêu Trồng Cây Bridge Ready", zh: "Yêu Trồng Cây 桥接已就绪" })}
+              {tx({ vi: "Sẵn sàng kết nối Dự án Yêu Trồng Cây", en: "YeuTrongCay Bridge Ready", zh: "YeuTrongCay 桥接已就绪" })}
             </span>
             <span className="px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-200 text-[11px] font-bold">
               1 VNE = {VNE_PEG_VND.toLocaleString('en-US')} {tx({ vi: "VNĐ", en: "VND", zh: "VND" })}
@@ -196,7 +196,7 @@ export const CarbonExchangePage: React.FC = () => {
             {tx({ vi: "Sàn Giao dịch Tín chỉ Carbon (*/VNE)", en: "Carbon Credit Exchange (*/VNE)", zh: "碳信用交易所 (*/VNE)" })}
           </h1>
           <p className="text-xs text-emerald-100">
-            {tx({ vi: "Giao dịch tín chỉ VNE-TREE, Rừng ngập mặn ĐBSCL, Verra VCS & EU-ETS (tCO2e) • Khử Carbon (Retire) cho dự án Yêu Trồng Cây nhận +15 VNE ESG.", en: "Trade VNE-TREE, Mekong Mangrove, Verra VCS & EU-ETS (tCO2e) • Retire credits for Yêu Trồng Cây to earn +15 VNE ESG Bonus.", zh: "交易 VNE-TREE、湄公河红树林、Verra VCS 与 EU-ETS (tCO2e) • 为 Yêu Trồng Cây 注销碳信用以获得 +15 VNE ESG 奖励。" })}
+            {tx({ vi: "Giao dịch tín chỉ VNE-TREE, Rừng ngập mặn ĐBSCL, Verra VCS & EU-ETS (tCO2e) • Khử Carbon (Retire) cho dự án Yêu Trồng Cây nhận +15 VNE ESG.", en: "Trade VNE-TREE, Mekong Mangrove, Verra VCS & EU-ETS (tCO2e) • Retire credits for YeuTrongCay to earn +15 VNE ESG Bonus.", zh: "交易 VNE-TREE、湄公河红树林、Verra VCS 与 EU-ETS (tCO2e) • 为 YeuTrongCay 注销碳信用以获得 +15 VNE ESG 奖励。" })}
           </p>
         </div>
 
@@ -539,7 +539,7 @@ export const CarbonExchangePage: React.FC = () => {
         {activeTab === 'positions' && (
           positions.length === 0 ? (
             <div className="text-xs text-ink-500 py-4 text-center">
-              {tx({ vi: "Chưa có tín chỉ Carbon nào. Hãy mua VNE-TREE/VNE ở trên để giao dịch hoặc khử Carbon trồng cây!", en: "No Carbon Credit positions yet. Buy VNE-TREE/VNE above to trade or retire credits for Yêu Trồng Cây!", zh: "暂无碳信用持仓。在上方购买 VNE-TREE/VNE 以进行交易或为 Yêu Trồng Cây 注销碳信用！" })}
+              {tx({ vi: "Chưa có tín chỉ Carbon nào. Hãy mua VNE-TREE/VNE ở trên để giao dịch hoặc khử Carbon trồng cây!", en: "No Carbon Credit positions yet. Buy VNE-TREE/VNE above to trade or retire credits for YeuTrongCay!", zh: "暂无碳信用持仓。在上方购买 VNE-TREE/VNE 以进行交易或为 YeuTrongCay 注销碳信用！" })}
             </div>
           ) : (
             <div className="overflow-x-auto">

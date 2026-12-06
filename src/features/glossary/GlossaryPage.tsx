@@ -97,7 +97,8 @@ export const GlossaryPage: React.FC = () => {
     }
     let cancelled = false;
     setLazyMechanism('');
-    fetch(`/glossary-content/${encodeURIComponent(selectedSlug)}.${languageMode}.json`)
+    const primaryLang = languageMode === 'zh' ? 'en' : languageMode;
+    fetch(`/glossary-content/${encodeURIComponent(selectedSlug)}.${primaryLang}.json`)
       .then((r) => (r.ok ? r.json() : null))
       .then((d: { full_explanation?: string } | null) => {
         if (!cancelled && d?.full_explanation) setLazyMechanism(d.full_explanation);
@@ -275,15 +276,15 @@ export const GlossaryPage: React.FC = () => {
 
   useSEO({
     title: slug && activeEntry
-      ? languageMode === 'en'
+      ? languageMode !== 'vi'
         ? `What is ${activeEntry.term}? | Digital Economy, Blockchain & AI Lexicon`
         : `${activeEntry.term} là gì? | Từ điển Kinh tế số, Blockchain & AI`
-      : languageMode === 'en'
+      : languageMode !== 'vi'
         ? `Digital Economy, Blockchain & AI Lexicon (${allEntries.length}+ terms)`
         : `Từ điển Chuyên sâu Kinh tế số, Blockchain & AI (${allEntries.length}+ thuật ngữ)`,
     description:
       activeEntry?.coreDefinition ||
-      (languageMode === 'en'
+      (languageMode !== 'vi'
         ? 'Specialized Digital Economy, Blockchain & AI Lexicon following AEO standards.'
         : 'Từ điển thuật ngữ chuyên sâu Kinh tế số, Blockchain & AI chuẩn AEO.'),
     canonicalPath: slug && activeEntry ? `/tu-dien/${activeEntry.slug}/` : '/tu-dien/',
@@ -299,7 +300,7 @@ export const GlossaryPage: React.FC = () => {
           '@context': 'https://schema.org',
           '@type': 'DefinedTermSet',
           name:
-            languageMode === 'en'
+            languageMode !== 'vi'
               ? 'VNEconomics Digital Economy, Blockchain & AI Lexicon'
               : 'Từ điển Chuyên sâu Kinh tế số, Blockchain & AI VNEconomics',
           url: 'https://vneconomics.com/tu-dien/',
@@ -323,12 +324,12 @@ export const GlossaryPage: React.FC = () => {
           <div className="min-w-0">
             <div className="flex items-center gap-2">
               <span className="font-bold text-xs sm:text-sm text-ink-950 dark:text-paper-50 truncate">
-                {languageMode === 'en'
+                {languageMode !== 'vi'
                   ? 'Digital Economy, Blockchain & AI Lexicon'
                   : 'Từ điển Kinh tế số, Blockchain & AI'}
               </span>
               <span className="hidden sm:inline-block px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/50 text-[#046bd2] dark:text-sky-400 text-[10px] font-bold tabular-nums border border-blue-200 dark:border-blue-800">
-                {allEntries.length} {languageMode === 'en' ? 'entries' : 'mục từ'}
+                {allEntries.length} {languageMode !== 'vi' ? 'entries' : 'mục từ'}
               </span>
             </div>
           </div>
@@ -347,7 +348,7 @@ export const GlossaryPage: React.FC = () => {
                   : 'bg-slate-100 dark:bg-ink-800 text-ink-700 dark:text-ink-300 hover:bg-slate-200 dark:hover:bg-ink-700'
               }`}
             >
-              {languageMode === 'en' ? dom.labelEn : dom.label}
+              {languageMode !== 'vi' ? dom.labelEn : dom.label}
             </button>
           ))}
         </div>
@@ -365,7 +366,7 @@ export const GlossaryPage: React.FC = () => {
               }`}
             >
               <span>🇻🇳</span>
-              <span className="hidden xl:inline">{languageMode === 'en' ? 'VI' : 'Anh - Việt'}</span>
+              <span className="hidden xl:inline">{languageMode !== 'vi' ? 'VI' : 'Anh - Việt'}</span>
             </button>
             <button
               type="button"
@@ -377,14 +378,26 @@ export const GlossaryPage: React.FC = () => {
               }`}
             >
               <Globe className="w-3 h-3" />
-              <span className="hidden xl:inline">English</span>
+              <span className="hidden xl:inline">EN</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setLanguageMode('zh')}
+              className={`px-2 py-1 rounded-md transition flex items-center gap-1 ${
+                languageMode === 'zh'
+                  ? 'bg-[#046bd2] text-white shadow-xs font-bold'
+                  : 'text-ink-500 hover:text-ink-800 dark:hover:text-paper-200'
+              }`}
+            >
+              <span>🇨🇳</span>
+              <span className="hidden xl:inline">中文</span>
             </button>
           </div>
 
           <button
             type="button"
             onClick={() => setFontSizeLevel((v) => (v >= 2 ? -1 : v + 1))}
-            title={languageMode === 'en' ? 'Change reading font size (A- / A / A+)' : 'Đổi cỡ chữ đọc (A- / A / A+)'}
+            title={languageMode !== 'vi' ? 'Change reading font size (A- / A / A+)' : 'Đổi cỡ chữ đọc (A- / A / A+)'}
             className="hidden sm:inline-flex items-center gap-1 px-2 py-1.5 rounded-lg border border-slate-200 dark:border-ink-700 text-xs font-semibold text-ink-700 dark:text-ink-300 hover:bg-slate-100 dark:hover:bg-ink-800"
           >
             <Type className="w-3.5 h-3.5" />
@@ -395,10 +408,10 @@ export const GlossaryPage: React.FC = () => {
             onClick={() => setIsZenMode((v) => !v)}
             title={
               isZenMode
-                ? languageMode === 'en'
+                ? languageMode !== 'vi'
                   ? 'Exit Zen Mode (Esc)'
                   : 'Thoát chế độ tập trung (Esc)'
-                : languageMode === 'en'
+                : languageMode !== 'vi'
                   ? 'Enter Zen Reading Mode (F)'
                   : 'Chế độ đọc tập trung Zen Mode (F)'
             }
@@ -410,7 +423,7 @@ export const GlossaryPage: React.FC = () => {
           <button
             type="button"
             onClick={() => window.print()}
-            title={languageMode === 'en' ? 'Print entry (Ctrl + P)' : 'In mục từ (Ctrl + P)'}
+            title={languageMode !== 'vi' ? 'Print entry (Ctrl + P)' : 'In mục từ (Ctrl + P)'}
             className="hidden md:inline-flex p-1.5 rounded-lg border border-slate-200 dark:border-ink-700 text-ink-700 dark:text-ink-300 hover:bg-slate-100 dark:hover:bg-ink-800"
           >
             <Printer className="w-4 h-4" />
@@ -420,7 +433,7 @@ export const GlossaryPage: React.FC = () => {
             to="/luyen-tap/"
             className="hidden xl:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-bold transition-colors"
           >
-            <Sparkles className="w-3.5 h-3.5" /> {languageMode === 'en' ? 'SM-2 Practice' : 'Luyện tập SM-2'}
+            <Sparkles className="w-3.5 h-3.5" /> {languageMode !== 'vi' ? 'SM-2 Practice' : 'Luyện tập SM-2'}
           </Link>
         </div>
       </div>
@@ -433,7 +446,7 @@ export const GlossaryPage: React.FC = () => {
             mobileTab === 'list' ? 'border-[#046bd2] text-[#046bd2]' : 'border-transparent text-ink-500'
           }`}
         >
-          {languageMode === 'en' ? `Directory (${filteredEntries.length})` : `Danh mục (${filteredEntries.length})`}
+          {languageMode !== 'vi' ? `Directory (${filteredEntries.length})` : `Danh mục (${filteredEntries.length})`}
         </button>
         <button
           type="button"
@@ -442,7 +455,7 @@ export const GlossaryPage: React.FC = () => {
             mobileTab === 'detail' ? 'border-[#046bd2] text-[#046bd2]' : 'border-transparent text-ink-500'
           }`}
         >
-          {languageMode === 'en' ? 'Entry Detail' : 'Chi tiết mục từ'}
+          {languageMode !== 'vi' ? 'Entry Detail' : 'Chi tiết mục từ'}
         </button>
       </div>
 
@@ -464,7 +477,7 @@ export const GlossaryPage: React.FC = () => {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={
-                  languageMode === 'en'
+                  languageMode !== 'vi'
                     ? 'Search terms (press / to focus)...'
                     : 'Tra cứu thuật ngữ (nhấn / để gõ)...'
                 }
@@ -485,7 +498,7 @@ export const GlossaryPage: React.FC = () => {
             {recentSlugs.length > 0 && !searchQuery && (
               <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar text-[11px]">
                 <span className="text-ink-400 shrink-0 font-medium">
-                  {languageMode === 'en' ? 'Recent:' : 'Gần đây:'}
+                  {languageMode !== 'vi' ? 'Recent:' : 'Gần đây:'}
                 </span>
                 {recentSlugs.map((rs) => {
                   const ent = entriesMap.get(rs);
@@ -513,8 +526,8 @@ export const GlossaryPage: React.FC = () => {
               <div className="flex items-center gap-0.5 bg-slate-200/70 dark:bg-ink-800 p-0.5 rounded-lg">
                 {(
                   [
-                    ['all', languageMode === 'en' ? 'All' : 'Tất cả'],
-                    ['term', languageMode === 'en' ? 'Terms' : 'Thuật ngữ'],
+                    ['all', languageMode !== 'vi' ? 'All' : 'Tất cả'],
+                    ['term', languageMode !== 'vi' ? 'Terms' : 'Thuật ngữ'],
                     ['acronym', 'ACR'],
                   ] as const
                 ).map(([k, lbl]) => (
@@ -545,7 +558,7 @@ export const GlossaryPage: React.FC = () => {
                 </button>
               </div>
               <span className="text-ink-400 font-mono tabular-nums">
-                {filteredEntries.length} {languageMode === 'en' ? 'terms' : 'mục'}
+                {filteredEntries.length} {languageMode !== 'vi' ? 'terms' : 'mục'}
               </span>
             </div>
           </div>
@@ -574,7 +587,7 @@ export const GlossaryPage: React.FC = () => {
               <div className="p-8 text-center text-ink-400 space-y-2">
                 <BookOpen className="w-7 h-7 mx-auto opacity-60" />
                 <p className="text-xs font-medium">
-                  {languageMode === 'en' ? 'No matching terminology found.' : 'Không tìm thấy thuật ngữ phù hợp.'}
+                  {languageMode !== 'vi' ? 'No matching terminology found.' : 'Không tìm thấy thuật ngữ phù hợp.'}
                 </p>
               </div>
             ) : (
@@ -621,7 +634,7 @@ export const GlossaryPage: React.FC = () => {
                       <span>{item.domainLabel}</span>
                       {item.isFlagship && (
                         <span className="text-amber-600 dark:text-amber-400 font-bold">
-                          ★ {languageMode === 'en' ? 'Core' : 'Cốt lõi'}
+                          ★ {languageMode !== 'vi' ? 'Core' : 'Cốt lõi'}
                         </span>
                       )}
                     </div>
@@ -639,10 +652,10 @@ export const GlossaryPage: React.FC = () => {
             onClick={() => setIsSidebarCollapsed((v) => !v)}
             title={
               isSidebarCollapsed
-                ? languageMode === 'en'
+                ? languageMode !== 'vi'
                   ? 'Expand sidebar (Ctrl+B)'
                   : 'Mở danh mục (Ctrl+B)'
-                : languageMode === 'en'
+                : languageMode !== 'vi'
                   ? 'Collapse sidebar (Ctrl+B)'
                   : 'Thu gọn danh mục (Ctrl+B)'
             }
@@ -682,7 +695,7 @@ export const GlossaryPage: React.FC = () => {
                       </span>
                       {activeEntry.isFlagship && (
                         <span className="text-xs px-2.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-300 dark:border-amber-800 font-bold">
-                          ★ {languageMode === 'en' ? 'Core Term' : 'Thuật ngữ Cốt lõi'}
+                          ★ {languageMode !== 'vi' ? 'Core Term' : 'Thuật ngữ Cốt lõi'}
                         </span>
                       )}
                       <span className="text-xs px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800 font-semibold inline-flex items-center gap-1">
@@ -709,7 +722,7 @@ export const GlossaryPage: React.FC = () => {
                         }`}
                       >
                         <Volume2 className="w-4 h-4" />
-                        <span>{languageMode === 'en' ? 'Pronounce' : 'Phát âm'}</span>
+                        <span>{languageMode !== 'vi' ? 'Pronounce' : 'Phát âm'}</span>
                       </button>
                     </div>
                   </div>
@@ -730,10 +743,10 @@ export const GlossaryPage: React.FC = () => {
                       />
                       <span>
                         {bookmarks.includes(activeEntry.slug)
-                          ? languageMode === 'en'
+                          ? languageMode !== 'vi'
                             ? 'Saved'
                             : 'Đã lưu'
-                          : languageMode === 'en'
+                          : languageMode !== 'vi'
                             ? 'Save'
                             : 'Lưu lại'}
                       </span>
@@ -747,10 +760,10 @@ export const GlossaryPage: React.FC = () => {
                       {copiedKey === 'share' ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <LinkIcon className="w-3.5 h-3.5" />}
                       <span>
                         {copiedKey === 'share'
-                          ? languageMode === 'en'
+                          ? languageMode !== 'vi'
                             ? 'Link copied'
                             : 'Đã chép link'
-                          : languageMode === 'en'
+                          : languageMode !== 'vi'
                             ? 'Share'
                             : 'Chia sẻ'}
                       </span>
@@ -779,14 +792,14 @@ export const GlossaryPage: React.FC = () => {
               {/* Sticky In-Flow TOC */}
               <nav className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-1">
                 <span className="text-[11px] font-semibold text-ink-400 uppercase tracking-wider shrink-0 mr-1">
-                  {languageMode === 'en' ? 'Jump to:' : 'Chuyển nhanh:'}
+                  {languageMode !== 'vi' ? 'Jump to:' : 'Chuyển nhanh:'}
                 </span>
                 <button
                   type="button"
                   onClick={() => scrollToSection('section-definition')}
                   className="shrink-0 px-2.5 py-1 rounded-lg text-xs bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800 text-[#046bd2] dark:text-sky-300 font-semibold inline-flex items-center gap-1"
                 >
-                  <BookOpen className="w-3 h-3" /> {languageMode === 'en' ? 'Definition' : 'Định nghĩa'}
+                  <BookOpen className="w-3 h-3" /> {languageMode !== 'vi' ? 'Definition' : 'Định nghĩa'}
                 </button>
                 {activeMechanism && (
                   <button

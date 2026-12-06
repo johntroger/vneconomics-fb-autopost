@@ -12,7 +12,9 @@ function sandbox(status) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'vne-pub-'));
   fs.cpSync(path.join(ROOT, 'content', 'incoming', SAMPLE), path.join(tmp, 'content', 'incoming', SAMPLE), { recursive: true });
   fs.mkdirSync(path.join(tmp, 'src', 'data'), { recursive: true });
-  for (const f of ['catalog.json', 'catalog.en.json']) fs.writeFileSync(path.join(tmp, 'src', 'data', f), JSON.stringify({ posts: [{ slug: 'old', wp_id: 1 }] }));
+  for (const f of ['catalog.json', 'catalog.en.json', 'catalog.zh.json']) {
+    fs.writeFileSync(path.join(tmp, 'src', 'data', f), JSON.stringify({ posts: [{ slug: 'old', wp_id: 1 }] }));
+  }
   const mp = path.join(tmp, 'content', 'incoming', SAMPLE, 'meta.json');
   const meta = JSON.parse(fs.readFileSync(mp, 'utf8'));
   meta.status = status;
@@ -29,9 +31,10 @@ test('five pillar slugs match migrations', () => {
   assert.deepEqual(Object.keys(PILLARS), ['kinh-te-so', 'blockchain-tai-san-so', 'ai-cong-nghe', 'digital-marketing', 'nghien-cuu-khoa-hoc']);
 });
 
-test('sample package is valid', () => {
+test('sample package is valid across all 3 languages (vi, en, zh)', () => {
   const r = loadPackage(path.join(ROOT, 'content', 'incoming', SAMPLE), SAMPLE);
   assert.deepEqual(r.errors, []);
+  assert.equal(quiet(() => main(['--check', '--include-drafts'])), 0, 'All content/incoming packages must pass trilingual validation');
 });
 
 test('draft is never published by --apply', () => {
@@ -42,27 +45,45 @@ test('draft is never published by --apply', () => {
   assert.ok(!fs.existsSync(path.join(tmp, 'public/posts-content', `${SAMPLE}.json`)));
 });
 
-test('ready is applied once; re-run does not duplicate', () => {
+test('ready is applied once across vi, en, and zh; re-run does not duplicate', () => {
   const tmp = sandbox('ready');
   const emit = path.join(tmp, 'import.json');
   for (let i = 0; i < 2; i++) assert.equal(quiet(() => main([`--root=${tmp}`, '--apply', `--emit-import=${emit}`])), 0);
-  for (const f of ['catalog.json', 'catalog.en.json']) {
+  for (const f of ['catalog.json', 'catalog.en.json', 'catalog.zh.json']) {
     const c = JSON.parse(fs.readFileSync(path.join(tmp, 'src/data', f), 'utf8'));
     assert.equal(c.posts.filter((p) => p.slug === SAMPLE).length, 1);
     assert.equal(c.posts.length, 2);
   }
   assert.ok(fs.existsSync(path.join(tmp, 'public/posts-content', `${SAMPLE}.en.json`)));
+  assert.ok(fs.existsSync(path.join(tmp, 'public/posts-content', `${SAMPLE}.zh.json`)));
   assert.ok(fs.existsSync(path.join(tmp, 'public/wp-content/uploads/2026/11', `${SAMPLE}-cover.png`)));
   const en = JSON.parse(fs.readFileSync(path.join(tmp, 'public/posts-content', `${SAMPLE}.en.json`), 'utf8'));
+  const zh = JSON.parse(fs.readFileSync(path.join(tmp, 'public/posts-content', `${SAMPLE}.zh.json`), 'utf8'));
   assert.match(en.content_html, /src="\/wp-content\/uploads\/2026\/11\//);
+  assert.match(zh.content_html, /src="\/wp-content\/uploads\/2026\/11\//);
   assert.equal(JSON.parse(fs.readFileSync(emit, 'utf8')).posts.length, 1);
 });
 
-test('Vietnamese in English body fails validation', () => {
-  const tmp = sandbox('ready');
-  const p = path.join(tmp, 'content/incoming', SAMPLE, 'body.en.html');
-  fs.appendFileSync(p, '<p>Đây là tiếng Việt.</p>');
-  assert.equal(quiet(() => main([`--root=${tmp}`, '--check'])), 1);
+test('Vietnamese or Chinese in English body, Vietnamese in Chinese body, or missing Chinese fails validation', () => {
+  // 1. Vietnamese in English body fails
+  const tmp1 = sandbox('ready');
+  fs.appendFileSync(path.join(tmp1, 'content/incoming', SAMPLE, 'body.en.html'), '<p>Đây là tiếng Việt.</p>');
+  assert.equal(quiet(() => main([`--root=${tmp1}`, '--check'])), 1);
+
+  // 2. Chinese in English body fails
+  const tmp2 = sandbox('ready');
+  fs.appendFileSync(path.join(tmp2, 'content/incoming', SAMPLE, 'body.en.html'), '<p>这是中文。</p>');
+  assert.equal(quiet(() => main([`--root=${tmp2}`, '--check'])), 1);
+
+  // 3. Vietnamese in Chinese body fails
+  const tmp3 = sandbox('ready');
+  fs.appendFileSync(path.join(tmp3, 'content/incoming', SAMPLE, 'body.zh.html'), '<p>Đây là tiếng Việt.</p>');
+  assert.equal(quiet(() => main([`--root=${tmp3}`, '--check'])), 1);
+
+  // 4. Missing Chinese body fails
+  const tmp4 = sandbox('ready');
+  fs.unlinkSync(path.join(tmp4, 'content/incoming', SAMPLE, 'body.zh.html'));
+  assert.equal(quiet(() => main([`--root=${tmp4}`, '--check'])), 1);
 });
 
 test('missing quiz in meta.json fails validation', () => {

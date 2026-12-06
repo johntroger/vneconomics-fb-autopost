@@ -281,7 +281,9 @@ export const PredictionMarketPage: React.FC = () => {
   const [newSourceLabel, setNewSourceLabel] = useState('');
   const [newSourceUrl, setNewSourceUrl] = useState('');
   const [newEndDate, setNewEndDate] = useState('2027-06-30');
-  const [newOutcomesText, setNewOutcomesText] = useState('Phương án A\nPhương án B');
+  const [newOutcomesText, setNewOutcomesText] = useState(() =>
+    tx({ vi: 'Phương án A\nPhương án B', en: 'Option A\nOption B', zh: '选项 A\n选项 B' }),
+  );
   const [createTxMode, setCreateTxMode] = useState<PredictionTxMode>('zero-gas');
   const [createBusy, setCreateBusy] = useState(false);
 

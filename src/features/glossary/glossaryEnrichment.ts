@@ -632,15 +632,19 @@ function mapLegacyTerm(raw: CatalogGlossaryTerm, lang: SupportedLanguage): Lexic
     slug: raw.slug,
     term: raw.term,
     partOfSpeech:
-      lang === 'en'
+      lang === 'zh'
         ? isAcronym
-          ? 'Acronym / Term'
-          : 'Specialized Term'
-        : isAcronym
-          ? 'Từ viết tắt / Thuật ngữ'
-          : 'Thuật ngữ chuyên ngành',
+          ? '缩写 / 术语'
+          : '专业术语'
+        : lang === 'en'
+          ? isAcronym
+            ? 'Acronym / Term'
+            : 'Specialized Term'
+          : isAcronym
+            ? 'Từ viết tắt / Thuật ngữ'
+            : 'Thuật ngữ chuyên ngành',
     vietnamese:
-      lang === 'en'
+      lang !== 'vi'
         ? domainLabel
         : raw.source_label === 'Từ điển Cardano & Web3'
           ? `Thuật ngữ ${domainLabel}`
@@ -654,18 +658,18 @@ function mapLegacyTerm(raw: CatalogGlossaryTerm, lang: SupportedLanguage): Lexic
     coreDefinitionEn: raw.short_definition,
     mechanism: raw.full_explanation,
     mechanismEn: raw.full_explanation,
-    sourceLabel: lang === 'en' ? 'Cardano & Web3 Lexicon' : raw.source_label,
+    sourceLabel: lang === 'zh' ? 'Cardano 与 Web3 词典' : lang === 'en' ? 'Cardano & Web3 Lexicon' : raw.source_label,
   };
 }
 
 export function getLexiconEntries(explicitLang?: SupportedLanguage): LexiconEntry[] {
   const lang = explicitLang || getLanguage();
   const flagshipLocalized: LexiconEntry[] = FLAGSHIP_LEXICON.map((item) => {
-    if (lang !== 'en') return item;
+    if (lang === 'vi') return item;
     const enOverride = EN_FLAGSHIP_DETAILS[item.slug];
     return {
       ...item,
-      partOfSpeech: enOverride?.partOfSpeech || 'Noun (n.)',
+      partOfSpeech: lang === 'zh' ? '名词 (n.)' : enOverride?.partOfSpeech || 'Noun (n.)',
       vietnamese: item.term,
       domainLabel: EN_DOMAIN_LABELS[item.domain],
       tags: enOverride?.tagsEn || item.tags,
@@ -673,7 +677,7 @@ export function getLexiconEntries(explicitLang?: SupportedLanguage): LexiconEntr
       mechanism: enOverride?.mechanismEn || item.coreDefinitionEn,
       pitfalls: enOverride?.pitfallsEn,
       benchmarks: enOverride?.benchmarksEn,
-      sourceLabel: 'VNEconomics Editorial • Research Lexicon',
+      sourceLabel: lang === 'zh' ? 'VNEconomics 编辑部 • 学术词典' : 'VNEconomics Editorial • Research Lexicon',
     };
   });
 

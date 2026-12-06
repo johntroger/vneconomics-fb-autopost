@@ -539,14 +539,18 @@ export const TechMallPage: React.FC = () => {
 
   useSEO({
     title: activeProduct
-      ? isEn
-        ? `${activeProduct.titleEn} | VNE Tech Mall`
-        : `${activeProduct.titleVi} | Sàn Công nghệ VNEconomics`
+      ? isZh
+        ? `${activeProduct.titleEn} | VNE 科技商城`
+        : isEn
+          ? `${activeProduct.titleEn} | VNE Tech Mall`
+          : `${activeProduct.titleVi} | Sàn Công nghệ VNEconomics`
       : slug
         ? `${slug.replace(/-/g, ' ')} | ${tx({ vi: "Sàn Công nghệ VNEconomics", en: "VNE Tech Mall", zh: "VNE 科技商城" })}`
-        : isEn
-        ? `Tech Mall — Commercial Hardware & Enterprise Solutions (${products.length} Items) | VNEconomics`
-        : `Sàn Công nghệ — Phần cứng Thương mại & Giải pháp Công nghệ (${products.length} Công nghệ) | VNEconomics`,
+        : isZh
+          ? `科技商城 — 商业硬件与企业级科技解决方案 (${products.length} 项技术) | VNEconomics`
+          : isEn
+            ? `Tech Mall — Commercial Hardware & Enterprise Solutions (${products.length} Items) | VNEconomics`
+            : `Sàn Công nghệ — Phần cứng Thương mại & Giải pháp Công nghệ (${products.length} Công nghệ) | VNEconomics`,
     description: activeProduct
       ? isEn
         ? activeProduct.shortDescEn

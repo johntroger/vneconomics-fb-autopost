@@ -7,35 +7,42 @@
   "reading_minutes": 6,
   "title": {
     "vi": "UPS ORION: Tuyến đường ngắn nhất có phải tuyến giao hàng tốt nhất?",
-    "en": "UPS ORION: Is the Shortest Route the Best Delivery Route?"
+    "en": "UPS ORION: Is the Shortest Route the Best Delivery Route?",
+    "zh": "UPS ORION：最短路线就是最佳配送路线吗？"
   },
   "excerpt": {
     "vi": "Case ORION của UPS cho thấy tối ưu định tuyến cần bản đồ đúng, giờ giao nhận, cách xếp hàng và sự phối hợp của tài xế, bên cạnh thuật toán.",
-    "en": "The UPS ORION case connects routing algorithms with accurate maps, service windows, loading patterns and driver coordination."
+    "en": "The UPS ORION case connects routing algorithms with accurate maps, service windows, loading patterns and driver coordination.",
+    "zh": "UPS ORION案例将路径规划算法与精确地图、服务窗口、装载模式及司机协同工作紧密结合。"
   },
   "tldr": {
     "vi": "Định tuyến tốt tối ưu mục tiêu trong tập ràng buộc vận hành, không chỉ giảm quãng đường. Case ORION mô tả cách UPS sửa dữ liệu và bổ sung điều kiện thực để tạo tuyến dùng được. Pilot cần đo đúng giờ, thời gian phục vụ, ngoại lệ và tổng chi phí trên cùng khối lượng công việc.",
-    "en": "Useful routing optimizes an objective within operating constraints rather than distance alone. ORION describes how UPS improved data and practical conditions. Evaluate punctuality, service time, exceptions and total cost for comparable workloads."
+    "en": "Useful routing optimizes an objective within operating constraints rather than distance alone. ORION describes how UPS improved data and practical conditions. Evaluate punctuality, service time, exceptions and total cost for comparable workloads.",
+    "zh": "有效的路径规划是在运营约束条件下优化目标，而非仅仅追求距离最短。ORION展示了UPS如何改进数据质量与实际作业条件。评估时应综合考量准时率、服务时间、异常情况及总成本。"
   },
   "seo": {
     "title": {
       "vi": "UPS ORION: Tối ưu giao hàng theo ràng buộc thực tế",
-      "en": "UPS ORION: Delivery Routing with Real-World Constraints"
+      "en": "UPS ORION: Delivery Routing with Real-World Constraints",
+      "zh": "UPS ORION：基于现实约束的配送路径优化"
     },
     "description": {
       "vi": "Bài học UPS ORION: tối ưu tuyến cần dữ liệu bản đồ, giờ phục vụ, cách xếp hàng và KPI vận hành, không chỉ số kilomet giảm.",
-      "en": "Learn from UPS ORION: route optimization needs map data, service windows, loading and operating metrics beyond distance reduction."
+      "en": "Learn from UPS ORION: route optimization needs map data, service windows, loading and operating metrics beyond distance reduction.",
+      "zh": "通过UPS ORION学习：路径优化不仅是缩短距离，更需整合地图数据、服务窗口、装载要求及运营指标。"
     }
   },
   "featured_image": {
     "file": "ups-orion-toi-uu-tuyen-giao-hang-cover.webp",
     "alt": {
       "vi": "Mô hình thành phố thu nhỏ bằng giấy với xe giao hàng, tuyến đường uốn quanh và điểm hẹn thời gian.",
-      "en": "Handcrafted miniature city with a delivery van, winding route and a time-window marker."
+      "en": "Handcrafted miniature city with a delivery van, winding route and a time-window marker.",
+      "zh": "手工制作的微缩城市模型，配有配送车、蜿蜒的路线和时间窗口标记。"
     },
     "caption": {
       "vi": "Minh họa khái niệm tạo bằng AI cho VNEconomics; không phải ảnh chụp triển khai thực tế.",
-      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment."
+      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment.",
+      "zh": "VNEconomics AI生成的概念插图；并非实际部署的照片。"
     }
   },
   "images": [],
@@ -59,6 +66,16 @@
         "q": "Is every route deviation noncompliance?",
         "a": "No. Record reasons such as changed conditions, access problems or incorrect data before classifying the deviation."
       }
+    ],
+    "zh": [
+      {
+        "q": "ORION是否仅寻找地址之间的最短路径？",
+        "a": "不是。该案例描述了在多重约束和可执行路径要求下的取件与配送过程。"
+      },
+      {
+        "q": "每一项路线偏差都属于违规吗？",
+        "a": "不是。在将偏差归类为违规之前，应记录如条件变更、访问受阻或数据错误等原因。"
+      }
     ]
   },
   "citations": {
@@ -72,6 +89,15 @@
       }
     ],
     "en": [
+      {
+        "title": "Holland, C., Levis, J., Nuggehalli, R., Santilli, B., & Winters, J. UPS Optimizes Delivery Routes",
+        "publisher": "Interfaces",
+        "url": "https://doi.org/10.1287/inte.2016.0875",
+        "published_at": "2017",
+        "accessed_at": "2026-12-03"
+      }
+    ],
+    "zh": [
       {
         "title": "Holland, C., Levis, J., Nuggehalli, R., Santilli, B., & Winters, J. UPS Optimizes Delivery Routes",
         "publisher": "Interfaces",
@@ -104,6 +130,18 @@
       ],
       "correctIndex": 2,
       "explanation": "A route must work across the delivery process. Distance is only part of the objective.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "更短的路线有时会增加包裹查找时间和延迟交付。需要调整什么？",
+      "options": [
+        "保持距离作为唯一的KPI",
+        "从数据中删除现场解释",
+        "目标、约束条件、装载数据和服务窗口",
+        "在检查数据前增加算法复杂度"
+      ],
+      "correctIndex": 2,
+      "explanation": "路线必须服务于整个配送流程。距离只是目标的一部分。",
       "diagnosticTag": "bay-ky-thuat"
     }
   }

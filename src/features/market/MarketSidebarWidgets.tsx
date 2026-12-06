@@ -465,8 +465,8 @@ export const MarketSidebarWidgets: React.FC<MarketSidebarWidgetsProps> = ({
                     onChange={(e) => setGoldUnit(e.target.value as 'luong' | 'chi')}
                     className={inputClass}
                   >
-                    <option value="luong">{tx({ vi: "Lượng (Cây)", en: "Tael (Lượng)", zh: "两 (Tael)" })}</option>
-                    <option value="chi">{tx({ vi: "Chỉ (1/10 lượng)", en: "Mace (Chỉ)", zh: "钱 (Mace)" })}</option>
+                    <option value="luong">{tx({ vi: "Lượng (Cây)", en: "Tael (37.5g)", zh: "两 (Tael)" })}</option>
+                    <option value="chi">{tx({ vi: "Chỉ (1/10 lượng)", en: "Mace (3.75g)", zh: "钱 (Mace)" })}</option>
                   </select>
                 </div>
               </div>

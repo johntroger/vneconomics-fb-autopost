@@ -7,35 +7,42 @@
   "reading_minutes": 6,
   "title": {
     "vi": "Tái lập nghiên cứu: Khi nào nên thử lại một kết quả trước khi áp dụng?",
-    "en": "Research Replication: When Should a Finding Be Tested Again Before Use?"
+    "en": "Research Replication: When Should a Finding Be Tested Again Before Use?",
+    "zh": "研究复现：在应用研究发现前，何时应进行再次测试？"
   },
   "excerpt": {
     "vi": "Reproducibility Project: Psychology giúp phân biệt chạy lại phân tích với lặp nghiên cứu bằng dữ liệu mới và cách đánh giá một kết quả không lặp lại.",
-    "en": "The psychology reproducibility project distinguishes rerunning analyses from collecting new evidence and helps interpret a nonreplication."
+    "en": "The psychology reproducibility project distinguishes rerunning analyses from collecting new evidence and helps interpret a nonreplication.",
+    "zh": "心理学复现项目区分了“重新运行分析”与“收集新证据”，并为解读非复现结果提供了参考。"
   },
   "tldr": {
     "vi": "Chạy lại cùng mã trên cùng dữ liệu kiểm tra một việc; thử lại với dữ liệu mới kiểm tra việc khác. Case tái lập tâm lý học cho thấy cần đọc độ lớn tác động, bất định và khác biệt bối cảnh. Kết quả không lặp lại cần được điều tra, không tự chứng minh gian lận hay phủ định toàn ngành.",
-    "en": "Rerunning code on existing data and testing a finding with new data address different questions. The psychology project motivates examining effect sizes, uncertainty and context. A nonreplication warrants investigation, not an automatic accusation or a verdict on an entire field."
+    "en": "Rerunning code on existing data and testing a finding with new data address different questions. The psychology project motivates examining effect sizes, uncertainty and context. A nonreplication warrants investigation, not an automatic accusation or a verdict on an entire field.",
+    "zh": "在现有数据上重新运行代码与使用新数据测试发现，解决的是不同的问题。心理学复现项目促使我们审视效应量、不确定性和研究背景。非复现结果应引发调查，而非自动导致指责或对整个学科的定论。"
   },
   "seo": {
     "title": {
       "vi": "Tái lập nghiên cứu: Kiểm tra bằng chứng trước khi áp dụng",
-      "en": "Research Replication: Check Evidence Before Applying It"
+      "en": "Research Replication: Check Evidence Before Applying It",
+      "zh": "研究复现：在应用研究发现前先核实证据"
     },
     "description": {
       "vi": "Phân biệt chạy lại và tái lập bằng dữ liệu mới qua dự án tâm lý học; học cách đọc bất định và kiểm tra kết quả trước khi áp dụng.",
-      "en": "Distinguish analytical reruns from new-data replication through the psychology project, with guidance on uncertainty and applying findings."
+      "en": "Distinguish analytical reruns from new-data replication through the psychology project, with guidance on uncertainty and applying findings.",
+      "zh": "通过心理学复现项目区分分析重现与新数据复现，并获取关于处理不确定性及应用研究发现的指导建议。"
     }
   },
   "featured_image": {
     "file": "tai-lap-nghien-cuu-kiem-tra-ket-qua-cover.webp",
     "alt": {
       "vi": "Ảnh ý niệm đơn sắc hai tờ dữ liệu trong suốt hơi lệch nhau và vật thể mũi tên lặp lại.",
-      "en": "Monochrome conceptual still life of imperfectly aligned transparent traces and a repeat-arrow object."
+      "en": "Monochrome conceptual still life of imperfectly aligned transparent traces and a repeat-arrow object.",
+      "zh": "单色概念静物，展示了不完美对齐的透明轨迹和一个重复箭头对象。"
     },
     "caption": {
       "vi": "Minh họa khái niệm tạo bằng AI cho VNEconomics; không phải ảnh chụp triển khai thực tế.",
-      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment."
+      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment.",
+      "zh": "VNEconomics AI生成概念插图；非实际部署的照片。"
     }
   },
   "images": [],
@@ -59,6 +66,16 @@
         "q": "Does rerunning the same file establish transferability?",
         "a": "No. It checks computation. Another context requires suitable new evidence."
       }
+    ],
+    "zh": [
+      {
+        "q": "非复现结果是否等同于欺诈？",
+        "a": "不是。在归因之前，需要检查抽样误差、实验条件、测量方法以及新研究中可能存在的问题。"
+      },
+      {
+        "q": "重新运行同一个文件是否能证明可迁移性？",
+        "a": "不能。这仅是对计算过程的核查。不同的应用场景需要合适的新证据支持。"
+      }
     ]
   },
   "citations": {
@@ -72,6 +89,15 @@
       }
     ],
     "en": [
+      {
+        "title": "Open Science Collaboration. Estimating the reproducibility of psychological science",
+        "publisher": "Science",
+        "url": "https://doi.org/10.1126/science.aac4716",
+        "published_at": "2015",
+        "accessed_at": "2026-12-03"
+      }
+    ],
+    "zh": [
       {
         "title": "Open Science Collaboration. Estimating the reproducibility of psychological science",
         "publisher": "Science",
@@ -104,6 +130,18 @@
       ],
       "correctIndex": 2,
       "explanation": "Repeating computation does not test every hypothesis, measurement assumption or generalization.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "使用相同的代码和数据产生相同的结果，这直接证明了什么？",
+      "options": [
+        "普遍有效性",
+        "无需新数据",
+        "在特定条件下的计算可重复性",
+        "所有选择偏差已消除"
+      ],
+      "correctIndex": 2,
+      "explanation": "重复计算过程并不能测试所有的假设、测量假设或推广性。",
       "diagnosticTag": "nham-lan-khai-niem"
     }
   }

@@ -399,7 +399,7 @@ export function placeExchangeOrder(params: {
   takeProfitVne?: number;
   stopLossVne?: number;
 }): { ok: boolean; message: string } {
-  const isEn = getLanguage() === 'en';
+  const isEn = getLanguage() !== 'vi';
   if (!hasRegisteredAccount()) {
     return {
       ok: false,
@@ -503,7 +503,7 @@ export function closeExchangePosition(params: {
   exitPriceVne: number;
   reason?: SimTradeSettlement['reason'];
 }): { ok: boolean; message: string } {
-  const isEn = getLanguage() === 'en';
+  const isEn = getLanguage() !== 'vi';
   const allPos = readJson<SimExchangePosition[]>(KEY_OPEN_POS, []);
   const target = allPos.find((p) => p.id === params.positionId);
   if (!target) {
@@ -597,7 +597,7 @@ export function closeExchangePosition(params: {
 }
 
 export function cancelLimitOrder(orderId: string): { ok: boolean; message: string } {
-  const isEn = getLanguage() === 'en';
+  const isEn = getLanguage() !== 'vi';
   const limits = readJson<SimLimitOrder[]>(KEY_LIMIT_ORDERS, []);
   const target = limits.find((o) => o.id === orderId);
   if (!target) return { ok: false, message: 'Order not found.' };
@@ -624,7 +624,7 @@ export function processAutomatedTriggers(
   marketKind: ExchangeKind,
   livePriceMap: Record<string, number>,
 ): string | null {
-  const isEn = getLanguage() === 'en';
+  const isEn = getLanguage() !== 'vi';
   let notice: string | null = null;
 
   // 1. Check Limit Orders
@@ -714,7 +714,7 @@ export function processAutomatedTriggers(
 }
 
 export function claimStockDividends(): { ok: boolean; message: string } {
-  const isEn = getLanguage() === 'en';
+  const isEn = getLanguage() !== 'vi';
   if (!hasRegisteredAccount()) {
     return {
       ok: false,
@@ -785,7 +785,7 @@ export function retireCarbonPosition(positionId: string): {
   message: string;
   stats: CarbonRetirementStats;
 } {
-  const isEn = getLanguage() === 'en';
+  const isEn = getLanguage() !== 'vi';
   const allPos = readJson<SimExchangePosition[]>(KEY_OPEN_POS, []);
   const target = allPos.find((p) => p.id === positionId && p.marketKind === 'carbon');
   const currentStats = getCarbonRetirementStats();

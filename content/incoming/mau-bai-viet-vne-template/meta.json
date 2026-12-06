@@ -7,52 +7,92 @@
   "reading_minutes": 4,
   "title": {
     "vi": "Bài mẫu: Doanh nghiệp nhỏ nên kiểm tra gì trước khi dùng AI?",
-    "en": "Sample Article: What Should Small Businesses Check Before Adopting AI?"
+    "en": "Sample Article: What Should Small Businesses Check Before Adopting AI?",
+    "zh": "示例文章：小型企业在采用 AI 前应检查哪些事项？"
   },
   "excerpt": {
     "vi": "Bài mẫu minh hoạ cấu trúc gói nội dung Việt–Anh: metadata, ảnh, FAQ và nguồn trích dẫn theo từng ngôn ngữ.",
-    "en": "A sample article showing the bilingual content package: metadata, images, FAQ and citations for each language."
+    "en": "A sample article showing the bilingual content package: metadata, images, FAQ and citations for each language.",
+    "zh": "这是一篇展示双语内容包的示例文章，包含元数据、图片、常见问题解答及引用来源。"
   },
   "tldr": {
     "vi": "Trước khi triển khai AI, doanh nghiệp nhỏ nên xác định bài toán, kiểm tra chất lượng dữ liệu, đo chi phí sai sót và giữ người chịu trách nhiệm cuối cùng.",
-    "en": "Before deploying AI, small businesses should define the problem, check data quality, measure the cost of errors and keep a person accountable for the final decision."
+    "en": "Before deploying AI, small businesses should define the problem, check data quality, measure the cost of errors and keep a person accountable for the final decision.",
+    "zh": "在部署 AI 之前，小型企业应明确业务问题、检查数据质量、评估错误成本，并确保有专人负责最终决策。"
   },
   "seo": {
     "title": {
       "vi": "Doanh nghiệp nhỏ cần kiểm tra gì trước khi dùng AI?",
-      "en": "What Small Businesses Should Check Before Using AI"
+      "en": "What Small Businesses Should Check Before Using AI",
+      "zh": "小型企业在应用 AI 前应检查的要点"
     },
     "description": {
       "vi": "Danh sách kiểm tra ngắn giúp doanh nghiệp nhỏ đánh giá bài toán, dữ liệu, chi phí sai sót và trách nhiệm trước khi dùng AI.",
-      "en": "A short checklist for small businesses to review the problem, data, cost of errors and accountability before using AI."
+      "en": "A short checklist for small businesses to review the problem, data, cost of errors and accountability before using AI.",
+      "zh": "为小型企业提供的一份简要清单，涵盖在应用 AI 前需审查的问题定义、数据质量、错误成本及责任归属。"
     }
   },
   "featured_image": {
     "file": "mau-bai-viet-vne-template-cover.png",
     "alt": {
       "vi": "Ảnh minh hoạ nhân viên xem bảng kiểm tra triển khai AI.",
-      "en": "Illustration of a staff member reviewing an AI adoption checklist."
+      "en": "Illustration of a staff member reviewing an AI adoption checklist.",
+      "zh": "员工正在审查 AI 采用清单的插图。"
     },
     "caption": {
       "vi": "Ảnh minh hoạ. Nguồn: VNEconomics.",
-      "en": "Illustrative image. Source: VNEconomics."
+      "en": "Illustrative image. Source: VNEconomics.",
+      "zh": "示意图。来源：VNEconomics。"
     }
   },
   "images": [],
   "faq": {
     "vi": [
-      { "q": "Doanh nghiệp nhỏ có cần dữ liệu lớn để dùng AI không?", "a": "Không nhất thiết. Nhiều tác vụ chỉ cần dữ liệu sạch, đúng bối cảnh và đủ để kiểm tra kết quả." }
+      {
+        "q": "Doanh nghiệp nhỏ có cần dữ liệu lớn để dùng AI không?",
+        "a": "Không nhất thiết. Nhiều tác vụ chỉ cần dữ liệu sạch, đúng bối cảnh và đủ để kiểm tra kết quả."
+      }
     ],
     "en": [
-      { "q": "Do small businesses need big data to use AI?", "a": "Not necessarily. Many tasks only need clean, relevant data that is sufficient to verify the results." }
+      {
+        "q": "Do small businesses need big data to use AI?",
+        "a": "Not necessarily. Many tasks only need clean, relevant data that is sufficient to verify the results."
+      }
+    ],
+    "zh": [
+      {
+        "q": "小型企业使用 AI 是否需要大数据？",
+        "a": "不一定。许多任务只需要干净、相关且足以验证结果的数据即可。"
+      }
     ]
   },
   "citations": {
     "vi": [
-      { "title": "Khung quản lý rủi ro AI (AI RMF 1.0)", "publisher": "NIST", "url": "https://www.nist.gov/itl/ai-risk-management-framework", "published_at": "2023-01", "accessed_at": "2026-11-28" }
+      {
+        "title": "Khung quản lý rủi ro AI (AI RMF 1.0)",
+        "publisher": "NIST",
+        "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+        "published_at": "2023-01",
+        "accessed_at": "2026-11-28"
+      }
     ],
     "en": [
-      { "title": "AI Risk Management Framework (AI RMF 1.0)", "publisher": "NIST", "url": "https://www.nist.gov/itl/ai-risk-management-framework", "published_at": "2023-01", "accessed_at": "2026-11-28" }
+      {
+        "title": "AI Risk Management Framework (AI RMF 1.0)",
+        "publisher": "NIST",
+        "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+        "published_at": "2023-01",
+        "accessed_at": "2026-11-28"
+      }
+    ],
+    "zh": [
+      {
+        "title": "AI 风险管理框架 (AI RMF 1.0)",
+        "publisher": "NIST",
+        "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+        "published_at": "2023-01",
+        "accessed_at": "2026-11-28"
+      }
     ]
   },
   "quiz": {
@@ -78,6 +118,18 @@
       ],
       "correctIndex": 1,
       "explanation": "Small businesses should start with a clear problem, clean relevant data, and human accountability for final decisions.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "小型企业在部署 AI 前应优先考虑什么？",
+      "options": [
+        "立即购买最昂贵的 AI 软件套件",
+        "明确定义问题、检查数据质量并确保有专人负责",
+        "立即替换所有运营人员",
+        "仅将 AI 用于社交媒体发帖"
+      ],
+      "correctIndex": 1,
+      "explanation": "小型企业应从明确的问题、干净的相关数据以及对最终决策的人工负责制开始。",
       "diagnosticTag": "nham-lan-khai-niem"
     }
   }

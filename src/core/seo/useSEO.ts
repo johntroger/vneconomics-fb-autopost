@@ -1,5 +1,11 @@
 import { useEffect } from 'react';
-import { getLanguage, stripZhPrefix, withZhPrefix } from '../i18n/i18nService.ts';
+import {
+  getLanguage,
+  stripLocalePrefix,
+  withEnPrefix,
+  withLocalePrefix,
+  withZhPrefix,
+} from '../i18n/i18nService.ts';
 
 interface SEOOptions {
   title: string;
@@ -39,8 +45,8 @@ export function useSEO({ title, description, canonicalPath, jsonLd, enabled = tr
     metaDesc.content = description;
 
     if (canonicalPath) {
-      const baseRoute = stripZhPrefix(canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`);
-      const localizedPath = activeLang === 'zh' ? withZhPrefix(baseRoute) : baseRoute;
+      const baseRoute = stripLocalePrefix(canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`);
+      const localizedPath = withLocalePrefix(baseRoute, activeLang);
 
       let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
       if (!canonical) {
@@ -51,7 +57,7 @@ export function useSEO({ title, description, canonicalPath, jsonLd, enabled = tr
       canonical.href = `${SITE_ORIGIN}${localizedPath}`;
 
       upsertHreflang('vi', `${SITE_ORIGIN}${baseRoute}`);
-      upsertHreflang('en', `${SITE_ORIGIN}${baseRoute}`);
+      upsertHreflang('en', `${SITE_ORIGIN}${withEnPrefix(baseRoute)}`);
       upsertHreflang('zh-Hans', `${SITE_ORIGIN}${withZhPrefix(baseRoute)}`);
       upsertHreflang('x-default', `${SITE_ORIGIN}${baseRoute}`);
     }

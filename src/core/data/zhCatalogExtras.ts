@@ -164,27 +164,49 @@ export function applyZhTechOverlay(products: TechProductItem[], zh: ZhTechData |
     const ov = zh.products[p.slug];
     if (!ov) return p;
     const mappedSpecs: TechSpecRow[] = ov.specs?.length
-      ? ov.specs.map((sp, idx) => ({
+      ? ov.specs.map((sp) => ({
           labelVi: sp.label,
-          labelEn: p.specs[idx]?.labelEn || sp.label,
+          labelEn: sp.label,
           valueVi: sp.value,
-          valueEn: p.specs[idx]?.valueEn || sp.value,
+          valueEn: sp.value,
         }))
       : p.specs;
+    const title = ov.title || p.titleEn;
+    const originCountry = ov.originCountry || p.originCountryEn;
+    const priceNote = ov.priceNote || p.priceNoteEn;
+    const shortDesc = ov.shortDesc || p.shortDescEn;
+    const tldr = ov.tldr || p.tldrEn;
+    const highlights = ov.highlights?.length ? ov.highlights : p.highlightsEn;
+    const economicImpact = ov.economicImpact || p.economicImpactEn;
+    const pros = ov.pros?.length ? ov.pros : p.prosEn;
+    const considerations = ov.considerations?.length ? ov.considerations : p.considerationsEn;
+    const industries = ov.industries?.length ? ov.industries : p.industriesEn;
+    const relatedVneLabel = ov.relatedVneLabel || p.relatedVneLabelEn;
     return {
       ...p,
-      titleVi: ov.title || p.titleVi,
-      originCountryVi: ov.originCountry || p.originCountryVi,
-      priceNoteVi: ov.priceNote || p.priceNoteVi,
-      shortDescVi: ov.shortDesc || p.shortDescVi,
-      tldrVi: ov.tldr || p.tldrVi,
-      highlightsVi: ov.highlights?.length ? ov.highlights : p.highlightsVi,
+      titleVi: title,
+      titleEn: title,
+      originCountryVi: originCountry,
+      originCountryEn: originCountry,
+      priceNoteVi: priceNote,
+      priceNoteEn: priceNote,
+      shortDescVi: shortDesc,
+      shortDescEn: shortDesc,
+      tldrVi: tldr,
+      tldrEn: tldr,
+      highlightsVi: highlights,
+      highlightsEn: highlights,
       specs: mappedSpecs,
-      economicImpactVi: ov.economicImpact || p.economicImpactVi,
-      prosVi: ov.pros?.length ? ov.pros : p.prosVi,
-      considerationsVi: ov.considerations?.length ? ov.considerations : p.considerationsVi,
-      industriesVi: ov.industries?.length ? ov.industries : p.industriesVi,
-      relatedVneLabelVi: ov.relatedVneLabel || p.relatedVneLabelVi,
+      economicImpactVi: economicImpact,
+      economicImpactEn: economicImpact,
+      prosVi: pros,
+      prosEn: pros,
+      considerationsVi: considerations,
+      considerationsEn: considerations,
+      industriesVi: industries,
+      industriesEn: industries,
+      relatedVneLabelVi: relatedVneLabel,
+      relatedVneLabelEn: relatedVneLabel,
     };
   });
 }
@@ -197,10 +219,14 @@ export function applyZhTechCategoriesOverlay(
   return categories.map((cat) => {
     const ov = zh.categories[cat.slug];
     if (!ov) return cat;
+    const name = ov.name || cat.nameEn;
+    const conceptSummary = ov.conceptSummary || cat.conceptSummaryEn;
     return {
       ...cat,
-      nameVi: ov.name || cat.nameVi,
-      conceptSummaryVi: ov.conceptSummary || cat.conceptSummaryVi,
+      nameVi: name,
+      nameEn: name,
+      conceptSummaryVi: conceptSummary,
+      conceptSummaryEn: conceptSummary,
     };
   });
 }

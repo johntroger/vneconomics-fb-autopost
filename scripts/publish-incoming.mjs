@@ -1,16 +1,18 @@
 #!/usr/bin/env node
 /**
- * Pipeline nhập bài từ content/incoming/<slug>/ (Việt–Anh).
+ * Pipeline nhập bài từ content/incoming/<slug>/ (Ba ngôn ngữ bắt buộc: Việt – Anh – Trung Giản thể).
  *
  *   node scripts/publish-incoming.mjs --check                 Kiểm tra gói "ready" (mặc định)
  *   node scripts/publish-incoming.mjs --check --include-drafts  Kiểm tra cả bản nháp (để thử mẫu)
  *   node scripts/publish-incoming.mjs --apply [--emit-import=file.json]
- *        Ghi: public/posts-content/<slug>(.en).json, public/wp-content/uploads/YYYY/MM/*,
- *        cập nhật src/data/catalog(.en).json (upsert theo slug) và xuất payload nhập MySQL.
+ *        Ghi: public/posts-content/<slug>(.en|.zh).json, public/wp-content/uploads/YYYY/MM/*,
+ *        cập nhật src/data/catalog(.en|.zh).json (upsert theo slug) và xuất payload nhập MySQL.
  *   Tuỳ chọn: --root=<thư mục gốc>  --slug=<chỉ một bài>
  *
- * Chỉ bài có meta.status === "ready" được xử lý. "draft"/"archived" luôn bị bỏ qua khi --apply.
- * Chạy lại nhiều lần cho kết quả giống nhau (upsert theo slug, ghi đè file cùng tên).
+ * Nguyên tắc tinh khiết ngôn ngữ:
+ *   - vi: Tiếng Việt + được phép có thuật ngữ Tiếng Anh (cấm chữ Hán CJK)
+ *   - en: Chỉ Tiếng Anh 100% (cấm tiếng Việt có dấu / đ, cấm chữ Hán CJK)
+ *   - zh: Tiếng Trung Giản thể + được phép có thuật ngữ Tiếng Anh (cấm tiếng Việt có dấu / đ)
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -24,27 +26,38 @@ export const PILLARS = {
   'digital-marketing': 4,
   'nghien-cuu-khoa-hoc': 5,
 };
+export const REQUIRED_LANGS = ['vi', 'en', 'zh'];
 const STATUSES = ['draft', 'ready', 'archived'];
 const IMG_EXT = /\.(webp|jpe?g|png)$/i;
 const MAX_IMG_BYTES = 600 * 1024;
 const VN_RE = /[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]/i;
+const CJK_RE = /[\u4e00-\u9fff]/;
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})$/;
 
 const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
 const str = (v) => typeof v === 'string' && v.trim() !== '';
 
-function bilingual(errors, obj, label, { max = 0, min = 1 } = {}) {
-  if (!isObj(obj)) return void errors.push(`${label} phải là object {vi, en}`);
-  for (const l of ['vi', 'en']) {
+function trilingual(errors, obj, label, { max = 0, min = 1 } = {}) {
+  if (!isObj(obj)) return void errors.push(`${label} phải là object {vi, en, zh}`);
+  for (const l of REQUIRED_LANGS) {
     const v = obj[l];
+    const effMin = l === 'zh' ? Math.max(3, Math.floor(min * 0.35)) : min;
     if (!str(v)) errors.push(`${label}.${l} bắt buộc (chuỗi không rỗng)`);
     else {
-      if (v.length < min) errors.push(`${label}.${l} quá ngắn (< ${min} ký tự)`);
+      if (v.length < effMin) errors.push(`${label}.${l} quá ngắn (< ${effMin} ký tự)`);
       if (max && v.length > max) errors.push(`${label}.${l} quá dài (${v.length} > ${max} ký tự)`);
     }
   }
-  if (str(obj.en) && VN_RE.test(obj.en)) errors.push(`${label}.en chứa ký tự tiếng Việt`);
+  if (str(obj.vi) && CJK_RE.test(obj.vi)) errors.push(`${label}.vi chứa ký tự tiếng Trung (CJK)`);
+  if (str(obj.en)) {
+    if (VN_RE.test(obj.en)) errors.push(`${label}.en chứa ký tự tiếng Việt`);
+    if (CJK_RE.test(obj.en)) errors.push(`${label}.en chứa ký tự tiếng Trung (CJK)`);
+  }
+  if (str(obj.zh)) {
+    if (VN_RE.test(obj.zh)) errors.push(`${label}.zh chứa ký tự tiếng Việt`);
+    if (!CJK_RE.test(obj.zh)) errors.push(`${label}.zh phải có chữ Hán Giản thể`);
+  }
 }
 
 function validateHtml(html, label, errors) {
@@ -102,20 +115,20 @@ export function loadPackage(dir, folderName) {
   if (!Number.isInteger(meta.reading_minutes) || meta.reading_minutes < 1 || meta.reading_minutes > 60) errors.push('reading_minutes phải là số nguyên 1–60');
   if (meta.allow_overwrite_legacy !== undefined && typeof meta.allow_overwrite_legacy !== 'boolean') errors.push('allow_overwrite_legacy phải là boolean');
 
-  bilingual(errors, meta.title, 'title', { max: 110, min: 10 });
-  bilingual(errors, meta.excerpt, 'excerpt', { max: 320, min: 40 });
-  bilingual(errors, meta.tldr, 'tldr', { max: 500, min: 40 });
-  if (!isObj(meta.seo)) errors.push('seo phải là object {title:{vi,en}, description:{vi,en}}');
+  trilingual(errors, meta.title, 'title', { max: 110, min: 10 });
+  trilingual(errors, meta.excerpt, 'excerpt', { max: 320, min: 40 });
+  trilingual(errors, meta.tldr, 'tldr', { max: 500, min: 40 });
+  if (!isObj(meta.seo)) errors.push('seo phải là object {title:{vi,en,zh}, description:{vi,en,zh}}');
   else {
-    bilingual(errors, meta.seo.title, 'seo.title', { max: 70, min: 10 });
-    bilingual(errors, meta.seo.description, 'seo.description', { max: 170, min: 50 });
+    trilingual(errors, meta.seo.title, 'seo.title', { max: 70, min: 10 });
+    trilingual(errors, meta.seo.description, 'seo.description', { max: 170, min: 50 });
   }
 
   // Ảnh
   const slug = str(meta.slug) ? meta.slug : folderName;
   const nameRe = new RegExp(`^${slug.replace(/[-]/g, '\\-')}-[a-z0-9][a-z0-9-]*\\.(webp|jpe?g|png)$`);
   const imgs = [];
-  if (!isObj(meta.featured_image)) errors.push('featured_image phải là object {file, alt:{vi,en}, caption:{vi,en}}');
+  if (!isObj(meta.featured_image)) errors.push('featured_image phải là object {file, alt:{vi,en,zh}, caption:{vi,en,zh}}');
   else imgs.push({ ...meta.featured_image, _label: 'featured_image', featured: true });
   if (meta.images !== undefined && !Array.isArray(meta.images)) errors.push('images phải là mảng');
   (meta.images || []).forEach((im, i) => imgs.push({ ...im, _label: `images[${i}]` }));
@@ -132,8 +145,8 @@ export function loadPackage(dir, folderName) {
     const fp = path.join(dir, 'images', im.file);
     if (!fs.existsSync(fp)) errors.push(`${l}: không thấy images/${im.file}`);
     else if (fs.statSync(fp).size > MAX_IMG_BYTES) errors.push(`${l}: images/${im.file} > ${MAX_IMG_BYTES / 1024} KB`);
-    bilingual(errors, im.alt, `${l}.alt`, { max: 200, min: 8 });
-    bilingual(errors, im.caption, `${l}.caption`, { max: 240, min: 5 });
+    trilingual(errors, im.alt, `${l}.alt`, { max: 200, min: 8 });
+    trilingual(errors, im.caption, `${l}.caption`, { max: 240, min: 5 });
   }
   const imagesDir = path.join(dir, 'images');
   if (fs.existsSync(imagesDir)) {
@@ -145,42 +158,49 @@ export function loadPackage(dir, folderName) {
   // FAQ & citations
   const fq = meta.faq;
   if (fq !== undefined) {
-    if (!isObj(fq)) errors.push('faq phải là {vi:[{q,a}], en:[{q,a}]}');
+    if (!isObj(fq)) errors.push('faq phải là {vi:[{q,a}], en:[{q,a}], zh:[{q,a}]}');
     else {
-      for (const l of ['vi', 'en']) {
+      for (const l of REQUIRED_LANGS) {
         if (!Array.isArray(fq[l])) errors.push(`faq.${l} phải là mảng`);
         else fq[l].forEach((it, i) => {
+          const text = `${it?.q ?? ''} ${it?.a ?? ''}`;
           if (!str(it?.q) || !str(it?.a)) errors.push(`faq.${l}[${i}] cần q và a`);
-          else if (l === 'en' && VN_RE.test(it.q + it.a)) errors.push(`faq.en[${i}] chứa ký tự tiếng Việt`);
+          else if (l === 'vi' && CJK_RE.test(text)) errors.push(`faq.vi[${i}] chứa ký tự tiếng Trung (CJK)`);
+          else if (l === 'en' && (VN_RE.test(text) || CJK_RE.test(text))) errors.push(`faq.en[${i}] vi phạm nguyên tắc chỉ Tiếng Anh`);
+          else if (l === 'zh' && VN_RE.test(text)) errors.push(`faq.zh[${i}] chứa ký tự tiếng Việt`);
         });
       }
       if (Array.isArray(fq.vi) && Array.isArray(fq.en) && fq.vi.length !== fq.en.length) errors.push('faq.vi và faq.en phải cùng số câu');
+      if (Array.isArray(fq.vi) && Array.isArray(fq.zh) && fq.vi.length !== fq.zh.length) errors.push('faq.vi và faq.zh phải cùng số câu');
     }
   }
   const ci = meta.citations;
-  if (!isObj(ci)) errors.push('citations phải là {vi:[...], en:[...]} (ít nhất 1 nguồn mỗi ngôn ngữ)');
+  if (!isObj(ci)) errors.push('citations phải là {vi:[...], en:[...], zh:[...]} (ít nhất 1 nguồn mỗi ngôn ngữ)');
   else {
-    for (const l of ['vi', 'en']) {
+    for (const l of REQUIRED_LANGS) {
       if (!Array.isArray(ci[l]) || ci[l].length < 1) errors.push(`citations.${l} cần ≥ 1 nguồn`);
       else ci[l].forEach((c, i) => {
         const lb = `citations.${l}[${i}]`;
+        const text = `${c?.title ?? ''}${c?.publisher ?? ''}`;
         if (!str(c?.title)) errors.push(`${lb}.title bắt buộc`);
         if (!str(c?.publisher)) errors.push(`${lb}.publisher bắt buộc`);
         if (!str(c?.url) || !/^https:\/\/\S+$/.test(c.url)) errors.push(`${lb}.url phải là https://...`);
         if (!str(c?.accessed_at) || !/^\d{4}-\d{2}-\d{2}$/.test(c.accessed_at)) errors.push(`${lb}.accessed_at phải YYYY-MM-DD`);
         if (c?.published_at !== undefined && !/^\d{4}(-\d{2}(-\d{2})?)?$/.test(c.published_at)) errors.push(`${lb}.published_at phải YYYY[-MM[-DD]]`);
-        if (l === 'en' && VN_RE.test(`${c?.title ?? ''}${c?.publisher ?? ''}`)) warnings.push(`${lb} chứa ký tự tiếng Việt (nguồn gốc tiếng Việt thì thêm dịch tên)`);
+        if (l === 'en' && (VN_RE.test(text) || CJK_RE.test(text))) warnings.push(`${lb} chứa ký tự ngoài Tiếng Anh`);
+        if (l === 'zh' && VN_RE.test(text)) errors.push(`${lb} chứa ký tự tiếng Việt`);
       });
     }
-    if (Array.isArray(ci.vi) && Array.isArray(ci.en) && ci.vi.length !== ci.en.length) errors.push('citations.vi và citations.en phải cùng số nguồn (cùng thứ tự)');
+    if (Array.isArray(ci.vi) && Array.isArray(ci.en) && ci.vi.length !== ci.en.length) errors.push('citations.vi và citations.en phải cùng số nguồn');
+    if (Array.isArray(ci.vi) && Array.isArray(ci.zh) && ci.vi.length !== ci.zh.length) errors.push('citations.vi và citations.zh phải cùng số nguồn');
   }
 
-  // Quiz (bắt buộc trong meta.json để dùng cho Read-to-Earn & Arena)
+  // Quiz (bắt buộc trong meta.json cho cả 3 ngôn ngữ để dùng cho Read-to-Earn & Arena)
   const qz = meta.quiz;
   const VALID_QUIZ_TAGS = ['nham-lan-khai-niem', 'bay-ky-thuat', 'ngu-canh-vi-mo', 'ao-giac-ai'];
-  if (!isObj(qz)) errors.push('quiz bắt buộc và phải là object {vi:{...}, en:{...}}');
+  if (!isObj(qz)) errors.push('quiz bắt buộc và phải là object {vi:{...}, en:{...}, zh:{...}}');
   else {
-    for (const l of ['vi', 'en']) {
+    for (const l of REQUIRED_LANGS) {
       const ql = qz[l];
       const lb = `quiz.${l}`;
       if (!isObj(ql)) {
@@ -198,28 +218,50 @@ export function loadPackage(dir, folderName) {
       if (ql.diagnosticTag !== undefined && !VALID_QUIZ_TAGS.includes(ql.diagnosticTag)) {
         errors.push(`${lb}.diagnosticTag phải thuộc: ${VALID_QUIZ_TAGS.join(', ')}`);
       }
+      const allQuizText = `${ql.prompt ?? ''} ${(ql.options || []).join(' ')} ${ql.explanation ?? ''}`;
+      if (l === 'vi' && CJK_RE.test(allQuizText)) errors.push('quiz.vi chứa ký tự tiếng Trung (CJK)');
       if (l === 'en') {
-        const allEnText = `${ql.prompt ?? ''} ${(ql.options || []).join(' ')} ${ql.explanation ?? ''}`;
-        if (VN_RE.test(allEnText)) errors.push('quiz.en chứa ký tự tiếng Việt');
+        if (VN_RE.test(allQuizText)) errors.push('quiz.en chứa ký tự tiếng Việt');
+        if (CJK_RE.test(allQuizText)) errors.push('quiz.en chứa ký tự tiếng Trung (CJK)');
+      }
+      if (l === 'zh') {
+        if (VN_RE.test(allQuizText)) errors.push('quiz.zh chứa ký tự tiếng Việt');
+        if (!CJK_RE.test(allQuizText)) errors.push('quiz.zh phải có chữ Hán Giản thể');
       }
     }
   }
 
-  // Thân bài
+  // Thân bài (bắt buộc đủ 3 bản: body.vi.html, body.en.html, body.zh.html)
   const bodyVi = read('body.vi.html');
   const bodyEn = read('body.en.html');
+  const bodyZh = read('body.zh.html');
   if (bodyVi === null) errors.push('thiếu body.vi.html');
   if (bodyEn === null) errors.push('thiếu body.en.html');
-  for (const [l, b] of [['vi', bodyVi], ['en', bodyEn]]) {
+  if (bodyZh === null) errors.push('thiếu body.zh.html');
+  for (const [l, b] of [['vi', bodyVi], ['en', bodyEn], ['zh', bodyZh]]) {
     if (b === null) continue;
     validateHtml(b, `body.${l}.html`, errors);
-    if (b.replace(/<[^>]+>/g, ' ').trim().split(/\s+/).length < 150) warnings.push(`body.${l}.html dưới 150 từ`);
+    const plain = b.replace(/<[^>]+>/g, ' ').trim();
+    if (l === 'zh') {
+      if (plain.length < 180) warnings.push('body.zh.html dưới 180 ký tự');
+    } else if (plain.split(/\s+/).length < 150) {
+      warnings.push(`body.${l}.html dưới 150 từ`);
+    }
     for (const f of imageRefs(b)) if (!seen.has(f)) errors.push(`body.${l}.html tham chiếu images/${f} chưa khai báo trong meta`);
   }
-  if (bodyEn !== null && VN_RE.test(bodyEn)) errors.push('body.en.html chứa ký tự tiếng Việt');
+  if (bodyVi !== null && CJK_RE.test(bodyVi)) errors.push('body.vi.html chứa ký tự tiếng Trung (CJK)');
+  if (bodyEn !== null) {
+    if (VN_RE.test(bodyEn)) errors.push('body.en.html chứa ký tự tiếng Việt');
+    if (CJK_RE.test(bodyEn)) errors.push('body.en.html chứa ký tự tiếng Trung (CJK)');
+  }
+  if (bodyZh !== null) {
+    if (VN_RE.test(bodyZh)) errors.push('body.zh.html chứa ký tự tiếng Việt');
+    if (!CJK_RE.test(bodyZh)) errors.push('body.zh.html phải có chữ Hán Giản thể');
+  }
   if (bodyVi && bodyEn && imageRefs(bodyVi).sort().join() !== imageRefs(bodyEn).sort().join()) warnings.push('body.vi và body.en dùng bộ ảnh khác nhau');
+  if (bodyVi && bodyZh && imageRefs(bodyVi).sort().join() !== imageRefs(bodyZh).sort().join()) warnings.push('body.vi và body.zh dùng bộ ảnh khác nhau');
 
-  return { errors, warnings, pkg: errors.length ? null : { meta, bodyVi, bodyEn, dir } };
+  return { errors, warnings, pkg: errors.length ? null : { meta, bodyVi, bodyEn, bodyZh, dir } };
 }
 
 function rewriteImages(html, prefix) {
@@ -247,8 +289,10 @@ export function main(argv) {
 
   const catPath = path.join(ROOT, 'src', 'data', 'catalog.json');
   const catEnPath = path.join(ROOT, 'src', 'data', 'catalog.en.json');
+  const catZhPath = path.join(ROOT, 'src', 'data', 'catalog.zh.json');
   const cat = fs.existsSync(catPath) ? JSON.parse(fs.readFileSync(catPath, 'utf8')) : { posts: [] };
   const catEn = fs.existsSync(catEnPath) ? JSON.parse(fs.readFileSync(catEnPath, 'utf8')) : { posts: [] };
+  const catZh = fs.existsSync(catZhPath) ? JSON.parse(fs.readFileSync(catZhPath, 'utf8')) : { posts: [] };
 
   const ready = [];
   const slugs = new Set();
@@ -290,7 +334,7 @@ export function main(argv) {
   const importPosts = [];
   const pc = path.join(ROOT, 'public', 'posts-content');
   fs.mkdirSync(pc, { recursive: true });
-  for (const { meta, bodyVi, bodyEn, dir } of ready) {
+  for (const { meta, bodyVi, bodyEn, bodyZh, dir } of ready) {
     const prefix = `/wp-content/uploads/${ym(meta.published_at)}`;
     const upDir = path.join(ROOT, 'public', prefix);
     fs.mkdirSync(upDir, { recursive: true });
@@ -299,9 +343,11 @@ export function main(argv) {
 
     const htmlVi = rewriteImages(bodyVi, prefix);
     const htmlEn = rewriteImages(bodyEn, prefix);
+    const htmlZh = rewriteImages(bodyZh, prefix);
     const feat = `${prefix}/${meta.featured_image.file}`;
-    fs.writeFileSync(path.join(pc, `${meta.slug}.json`), JSON.stringify({ slug: meta.slug, content_html: htmlVi, faq_json: meta.faq?.vi ?? null, citations_json: meta.citations.vi, quiz_json: meta.quiz ?? null }));
-    fs.writeFileSync(path.join(pc, `${meta.slug}.en.json`), JSON.stringify({ slug: meta.slug, content_html: htmlEn, faq_json: meta.faq?.en ?? null, citations_json: meta.citations.en, quiz_json: meta.quiz ?? null }));
+    fs.writeFileSync(path.join(pc, `${meta.slug}.json`), JSON.stringify({ slug: meta.slug, title: meta.title.vi, tldr_summary: meta.tldr.vi, content_html: htmlVi, faq_json: meta.faq?.vi ?? null, citations_json: meta.citations.vi, quiz_json: meta.quiz ?? null }));
+    fs.writeFileSync(path.join(pc, `${meta.slug}.en.json`), JSON.stringify({ slug: meta.slug, title: meta.title.en, tldr_summary: meta.tldr.en, content_html: htmlEn, faq_json: meta.faq?.en ?? null, citations_json: meta.citations.en, quiz_json: meta.quiz ?? null }));
+    fs.writeFileSync(path.join(pc, `${meta.slug}.zh.json`), JSON.stringify({ slug: meta.slug, title: meta.title.zh, tldr_summary: meta.tldr.zh, content_html: htmlZh, faq_json: meta.faq?.zh ?? null, citations_json: meta.citations.zh, quiz_json: meta.quiz ?? null }));
 
     // Đồng bộ câu hỏi vào public/posts-content/article-quizzes.json nếu bài có quiz
     if (meta.quiz) {
@@ -339,7 +385,8 @@ export function main(argv) {
     };
     const entryVi = { ...base, title: meta.title.vi, tldr_summary: meta.tldr.vi, excerpt: meta.excerpt.vi, author_name: 'Ban Biên Tập VNEconomics', seo_title: meta.seo.title.vi, seo_desc: meta.seo.description.vi };
     const entryEn = { ...base, title: meta.title.en, tldr_summary: meta.tldr.en, excerpt: meta.excerpt.en, author_name: 'VNEconomics Editorial', seo_title: meta.seo.title.en, seo_desc: meta.seo.description.en };
-    for (const [c, e] of [[cat, entryVi], [catEn, entryEn]]) {
+    const entryZh = { ...base, title: meta.title.zh, tldr_summary: meta.tldr.zh, excerpt: meta.excerpt.zh, author_name: 'VNEconomics 编辑部', seo_title: meta.seo.title.zh, seo_desc: meta.seo.description.zh };
+    for (const [c, e] of [[cat, entryVi], [catEn, entryEn], [catZh, entryZh]]) {
       const i = c.posts.findIndex((p) => p.slug === meta.slug);
       if (i >= 0) c.posts[i] = { ...c.posts[i], ...e, wp_id: c.posts[i].wp_id ?? e.wp_id };
       else c.posts.unshift(e);
@@ -347,13 +394,25 @@ export function main(argv) {
     importPosts.push({
       slug: meta.slug,
       title: meta.title.vi,
+      title_en: meta.title.en,
+      title_zh: meta.title.zh,
       tldr_summary: meta.tldr.vi,
+      tldr_summary_en: meta.tldr.en,
+      tldr_summary_zh: meta.tldr.zh,
       excerpt: meta.excerpt.vi,
+      excerpt_en: meta.excerpt.en,
+      excerpt_zh: meta.excerpt.zh,
       content_html: htmlVi,
+      content_html_en: htmlEn,
+      content_html_zh: htmlZh,
       pillar_slug: meta.pillar_slug,
       featured_image: feat,
       seo_title: meta.seo.title.vi,
+      seo_title_en: meta.seo.title.en,
+      seo_title_zh: meta.seo.title.zh,
       seo_desc: meta.seo.description.vi,
+      seo_desc_en: meta.seo.description.en,
+      seo_desc_zh: meta.seo.description.zh,
       reading_minutes: meta.reading_minutes,
       published_at: dbDate(meta.published_at),
       faq_json: meta.faq?.vi ?? null,
@@ -363,13 +422,14 @@ export function main(argv) {
     log(`→ đã áp dụng ${meta.slug}`);
   }
 
-  const dump = (p, o, ref) => {
-    const raw = fs.readFileSync(p, 'utf8');
+  const dump = (p, o) => {
+    const raw = fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : '{}';
     fs.writeFileSync(p, JSON.stringify(o, null, /^\{\s*\n/.test(raw) ? 2 : 0));
   };
   if (ready.length) {
     dump(catPath, cat);
     dump(catEnPath, catEn);
+    if (fs.existsSync(catZhPath)) dump(catZhPath, catZh);
     syncAllIndexes(ROOT);
   }
   const emit = arg('emit-import');

@@ -164,7 +164,7 @@ const SELECTED_WORKS: WorkEntry[] = [
     typeEn: 'Book Chapter',
     title: 'Chapter 9: Digital Marketing',
     venueVi: 'Principles of Marketing (Giáo trình Nguyên lý Marketing)',
-    venueEn: 'Principles of Marketing (Giáo trình Nguyên lý Marketing)',
+    venueEn: 'Principles of Marketing (University Textbook)',
   },
   {
     year: '2022',
@@ -257,7 +257,11 @@ export const FounderPage: React.FC = () => {
             <div className="w-48 h-48 sm:w-56 sm:h-56 rounded-2xl overflow-hidden border-2 border-white dark:border-ink-800 shadow-lg bg-paper-100 dark:bg-ink-800">
               <img
                 src="/founder-tran-thanh-tung.jpg"
-                alt="ThS. Trần Thanh Tùng (Tran Thanh Tung, MBA)"
+                alt={tx({
+                  vi: 'ThS. Trần Thanh Tùng (Tran Thanh Tung, MBA)',
+                  en: 'Tran Thanh Tung, MBA — Founder of VNEconomics',
+                  zh: '陈青松硕士 (Tran Thanh Tung, MBA) — VNEconomics 创始人',
+                })}
                 className="w-full h-full object-cover object-top"
               />
             </div>

@@ -7,35 +7,42 @@
   "reading_minutes": 7,
   "title": {
     "vi": "Alipay: AI phát hiện gian lận mà không chặn nhầm khách hàng ra sao?",
-    "en": "Alipay: Detecting Fraud Without Blocking Legitimate Customers"
+    "en": "Alipay: Detecting Fraud Without Blocking Legitimate Customers",
+    "zh": "支付宝：在不拦截合法客户的情况下检测欺诈"
   },
   "excerpt": {
     "vi": "Từ nghiên cứu về Alibaba và Alipay năm 2015, phân tích cách kết hợp dữ liệu, mô hình và kiểm tra thủ công để kiểm soát gian lận mà vẫn giữ trải nghiệm thanh toán.",
-    "en": "A historical Alibaba and Alipay study shows how data, models and manual review can support fraud control while protecting legitimate payment journeys."
+    "en": "A historical Alibaba and Alipay study shows how data, models and manual review can support fraud control while protecting legitimate payment journeys.",
+    "zh": "一项关于阿里巴巴和支付宝的历史研究表明，数据、模型和人工审核如何能够在支持欺诈控制的同时，保护合法支付流程。"
   },
   "tldr": {
     "vi": "AI chống gian lận nên tạo tín hiệu để chọn hành động phù hợp: cho qua, xác minh thêm hoặc chuyển chuyên viên. Case Alipay cho thấy cần nhiều lớp kiểm soát. Khi áp dụng, phải đo cả gian lận bỏ sót, khách bị chặn nhầm và chi phí vận hành trên dữ liệu có thứ tự thời gian.",
-    "en": "Fraud AI should inform an action: approve, request verification or send to a reviewer. The Alipay case illustrates layered controls. A pilot should measure missed fraud, legitimate customers blocked and operating costs using time-ordered data."
+    "en": "Fraud AI should inform an action: approve, request verification or send to a reviewer. The Alipay case illustrates layered controls. A pilot should measure missed fraud, legitimate customers blocked and operating costs using time-ordered data.",
+    "zh": "欺诈 AI 应为决策提供依据：批准、请求验证或发送给审核员。支付宝案例展示了分层控制的重要性。试点项目应使用按时间排序的数据来衡量漏报欺诈、合法客户拦截率和运营成本。"
   },
   "seo": {
     "title": {
       "vi": "Alipay: AI phát hiện gian lận và bài toán chặn nhầm",
-      "en": "Alipay Fraud Detection: Managing False Positives"
+      "en": "Alipay Fraud Detection: Managing False Positives",
+      "zh": "支付宝欺诈检测：如何管理误报"
     },
     "description": {
       "vi": "Phân tích AI chống gian lận qua case Alipay: kiểm soát nhiều lớp, chi phí chặn nhầm và cách thử mô hình trên dữ liệu theo thời gian.",
-      "en": "Explore layered fraud controls through the Alipay case, with practical guidance on false positives, delayed labels and time-based model evaluation."
+      "en": "Explore layered fraud controls through the Alipay case, with practical guidance on false positives, delayed labels and time-based model evaluation.",
+      "zh": "通过支付宝案例探索分层欺诈控制，获取关于误报、延迟标签和基于时间的模型评估的实用指南。"
     }
   },
   "featured_image": {
     "file": "alipay-ai-phat-hien-gian-lan-cover.webp",
     "alt": {
       "vi": "Minh họa chuyên viên xem tín hiệu rủi ro thanh toán và phân luồng giao dịch cần xác minh.",
-      "en": "Illustration of an analyst reviewing payment risk signals and routing transactions for verification."
+      "en": "Illustration of an analyst reviewing payment risk signals and routing transactions for verification.",
+      "zh": "分析师审查支付风险信号并将交易路由至验证流程的示意图。"
     },
     "caption": {
       "vi": "Minh họa khái niệm tạo bằng AI cho VNEconomics; không phải ảnh chụp triển khai thực tế.",
-      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment."
+      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment.",
+      "zh": "由 AI 生成的 VNEconomics 概念插图；并非实际部署的照片。"
     }
   },
   "images": [],
@@ -59,6 +66,16 @@
         "q": "Should every flagged payment be blocked?",
         "a": "Choose actions according to risk, transaction value and signal reliability. Additional verification or manual review may be more appropriate than an immediate rejection."
       }
+    ],
+    "zh": [
+      {
+        "q": "高准确率足以作为选择欺诈模型的标准吗？",
+        "a": "不足以。由于欺诈行为较为罕见，即使模型总是预测为“合法”，其准确率也可能看起来很高。应评估精确率、召回率、损失以及对合法客户的影响。"
+      },
+      {
+        "q": "每一个被标记的支付都应该被拦截吗？",
+        "a": "应根据风险、交易金额和信号可靠性来选择操作。相比直接拒绝，额外的验证或人工审核可能更为合适。"
+      }
     ]
   },
   "citations": {
@@ -72,6 +89,15 @@
       }
     ],
     "en": [
+      {
+        "title": "Chen, J., Tao, Y., Wang, H., & Chen, T. Big data based fraud risk management at Alibaba",
+        "publisher": "The Journal of Finance and Data Science",
+        "url": "https://doi.org/10.1016/j.jfds.2015.03.001",
+        "published_at": "2015",
+        "accessed_at": "2026-12-01"
+      }
+    ],
+    "zh": [
       {
         "title": "Chen, J., Tao, Y., Wang, H., & Chen, T. Big data based fraud risk management at Alibaba",
         "publisher": "The Journal of Finance and Data Science",
@@ -104,6 +130,18 @@
       ],
       "correctIndex": 2,
       "explanation": "Detection informs a decision. Fraud losses must be balanced against false positives and handling costs.",
+      "diagnosticTag": "ao-giac-ai"
+    },
+    "zh": {
+      "prompt": "如果一个模型捕捉到了欺诈行为，但导致许多合法客户放弃支付，应该重新评估什么？",
+      "options": [
+        "仅评估模型的复杂性",
+        "重新命名风险评分",
+        "使用漏报欺诈、误报和验证成本来重新评估阈值和操作",
+        "从评估中删除所有有争议的交易"
+      ],
+      "correctIndex": 2,
+      "explanation": "检测是为了辅助决策。必须在欺诈损失与误报及处理成本之间取得平衡。",
       "diagnosticTag": "ao-giac-ai"
     }
   }

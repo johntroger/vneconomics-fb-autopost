@@ -7,35 +7,42 @@
   "reading_minutes": 7,
   "title": {
     "vi": "Smart contract xây dựng: Ai xác nhận công việc đã đủ điều kiện thanh toán?",
-    "en": "Construction Smart Contracts: Who Confirms Work Is Ready for Payment?"
+    "en": "Construction Smart Contracts: Who Confirms Work Is Ready for Payment?",
+    "zh": "建筑智能合约：谁来确认工程已达到付款条件？"
   },
   "excerpt": {
     "vi": "Nghiên cứu BIM và Ethereum trên dữ liệu dự án bệnh viện giúp phân biệt tự động hóa hồ sơ thanh toán với việc xác nhận chất lượng và xử lý tranh chấp.",
-    "en": "Research using BIM, Ethereum and hospital-project data distinguishes payment workflow automation from quality acceptance and dispute resolution."
+    "en": "Research using BIM, Ethereum and hospital-project data distinguishes payment workflow automation from quality acceptance and dispute resolution.",
+    "zh": "这项利用BIM、Ethereum和医院项目数据的研究，区分了付款流程自动化与质量验收及争议解决之间的差异。"
   },
   "tldr": {
     "vi": "Smart contract có thể tự động xử lý điều kiện đã được mã hóa, nhưng phải nhận bằng chứng nghiệm thu đáng tin từ ngoài hệ thống. Nghiên cứu được phân tích mô phỏng thanh toán trên dữ liệu dự án thực, chưa chứng minh một triển khai thanh toán thương mại tự động ngoài công trường.",
-    "en": "A smart contract can execute encoded conditions but needs reliable acceptance evidence from outside the system. The study simulates payments using real project data; it does not establish a live commercial payment deployment on a construction site."
+    "en": "A smart contract can execute encoded conditions but needs reliable acceptance evidence from outside the system. The study simulates payments using real project data; it does not establish a live commercial payment deployment on a construction site.",
+    "zh": "智能合约可以执行编码后的条件，但需要来自系统外部的可靠验收证据。本研究利用真实项目数据进行模拟，并未在施工现场建立实际的商业支付部署。"
   },
   "seo": {
     "title": {
       "vi": "Smart contract xây dựng: Nghiệm thu trước khi thanh toán",
-      "en": "Construction Smart Contracts: Acceptance Before Payment"
+      "en": "Construction Smart Contracts: Acceptance Before Payment",
+      "zh": "建筑智能合约：付款前的验收机制"
     },
     "description": {
       "vi": "Tìm hiểu BIM và smart contract trong xây dựng: bằng chứng nghiệm thu, dữ liệu ngoài chuỗi, tranh chấp và pilot không chuyển tiền thật.",
-      "en": "Explore BIM and construction smart contracts: acceptance evidence, off-chain inputs, disputed work and a pilot that starts without real payments."
+      "en": "Explore BIM and construction smart contracts: acceptance evidence, off-chain inputs, disputed work and a pilot that starts without real payments.",
+      "zh": "探索BIM与建筑智能合约：验收证据、链下输入、争议工程处理及无需真实支付的试点方案。"
     }
   },
   "featured_image": {
     "file": "smart-contract-nghiem-thu-nha-thau-cover.webp",
     "alt": {
       "vi": "Minh họa kỹ sư kiểm tra hạng mục xây dựng bên cạnh mô hình BIM và các trạng thái phê duyệt.",
-      "en": "Illustration of an engineer inspecting construction work alongside a BIM model and approval states."
+      "en": "Illustration of an engineer inspecting construction work alongside a BIM model and approval states.",
+      "zh": "工程师检查施工现场、BIM模型及审批状态的示意图。"
     },
     "caption": {
       "vi": "Minh họa khái niệm tạo bằng AI cho VNEconomics; không phải ảnh chụp triển khai thực tế.",
-      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment."
+      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment.",
+      "zh": "由AI生成的概念插图，仅供参考，并非实际部署的照片。"
     }
   },
   "images": [],
@@ -59,6 +66,16 @@
         "q": "Did the hospital study establish real commercial payments?",
         "a": "It uses real project data to develop and simulate a BIM-blockchain framework. Simulation should not be presented as completed commercial deployment."
       }
+    ],
+    "zh": [
+      {
+        "q": "现场照片足以触发付款吗？",
+        "a": "默认情况下是不够的。证据必须满足工程项目的验收条件，并经过授权确认，同时需处理存在争议的部分。"
+      },
+      {
+        "q": "该医院研究是否建立了真实的商业支付？",
+        "a": "该研究利用真实项目数据开发并模拟了一个BIM-区块链框架。模拟结果不应被视为已完成的商业部署。"
+      }
     ]
   },
   "citations": {
@@ -72,6 +89,15 @@
       }
     ],
     "en": [
+      {
+        "title": "Kamel, M. A., Bakhoum, E. S., & Marzouk, M. M. A framework for smart construction contracts using BIM and blockchain",
+        "publisher": "Scientific Reports",
+        "url": "https://doi.org/10.1038/s41598-023-37353-0",
+        "published_at": "2023",
+        "accessed_at": "2026-12-01"
+      }
+    ],
+    "zh": [
       {
         "title": "Kamel, M. A., Bakhoum, E. S., & Marzouk, M. M. A framework for smart construction contracts using BIM and blockchain",
         "publisher": "Scientific Reports",
@@ -104,6 +130,18 @@
       ],
       "correctIndex": 1,
       "explanation": "Execution depends on its inputs. Reported progress does not establish that every acceptance condition has been met.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "如果系统收到一份未经过质量验收的完工通知，应该怎么做？",
+      "options": [
+        "因为记录已上链，应立即付款",
+        "等待必要的证据和授权审批",
+        "从合同中删除质量条件",
+        "将照片视为所有情况下的充分证据"
+      ],
+      "correctIndex": 1,
+      "explanation": "执行取决于其输入条件。报告的进度并不代表所有验收条件均已满足。",
       "diagnosticTag": "bay-ky-thuat"
     }
   }

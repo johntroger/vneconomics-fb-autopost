@@ -7,35 +7,42 @@
   "reading_minutes": 6,
   "title": {
     "vi": "Cùng dữ liệu, nhiều kết luận: Bài học từ 29 nhóm phân tích",
-    "en": "Same Data, Different Conclusions: Lessons from 29 Analyst Teams"
+    "en": "Same Data, Different Conclusions: Lessons from 29 Analyst Teams",
+    "zh": "相同数据，不同结论：来自29个分析团队的启示"
   },
   "excerpt": {
     "vi": "Dự án Many Analysts, One Data Set cho thấy lựa chọn mô hình và cách xử lý dữ liệu ảnh hưởng kết quả, gợi cách kiểm tra độ nhạy cho báo cáo nghiên cứu và doanh nghiệp.",
-    "en": "Many Analysts, One Data Set shows how modeling and data choices affect results and motivates sensitivity analysis for research and business reporting."
+    "en": "Many Analysts, One Data Set shows how modeling and data choices affect results and motivates sensitivity analysis for research and business reporting.",
+    "zh": "“多位分析师，同一数据集”项目展示了建模和数据选择如何影响结果，并强调了研究与商业报告中敏感性分析的重要性。"
   },
   "tldr": {
     "vi": "Cùng dữ liệu không bảo đảm cùng ước lượng, vì đơn vị phân tích, biến kiểm soát và mô hình có thể khác. Case 29 nhóm gợi ý ghi trước lựa chọn chính, kiểm tra phương án hợp lý khác và báo cáo phần kết luận nhạy với giả định, thay vì chỉ chọn kết quả thuận ý.",
-    "en": "Identical data does not guarantee identical estimates: units, controls and models can differ. The 29-team case motivates prespecified choices, defensible alternatives and transparent sensitivity reporting rather than selecting a preferred result."
+    "en": "Identical data does not guarantee identical estimates: units, controls and models can differ. The 29-team case motivates prespecified choices, defensible alternatives and transparent sensitivity reporting rather than selecting a preferred result.",
+    "zh": "相同的数据并不保证产生相同的估计值：单位、控制变量和模型选择可能存在差异。29个团队的案例研究表明，应预先设定分析选择、提供合理的替代方案并透明地报告敏感性，而不是事后挑选偏好的结果。"
   },
   "seo": {
     "title": {
       "vi": "Cùng dữ liệu, vì sao nhiều nhóm cho kết quả khác nhau?",
-      "en": "Why Different Analysts Obtain Different Results"
+      "en": "Why Different Analysts Obtain Different Results",
+      "zh": "为什么不同的分析师会得出不同的结果"
     },
     "description": {
       "vi": "Tìm hiểu Many Analysts, One Data Set: lựa chọn phân tích, kiểm tra độ nhạy và cách báo cáo kết quả mà không chọn mô hình theo ý muốn.",
-      "en": "Explore Many Analysts, One Data Set: analytical choices, sensitivity checks and reporting results without selecting a preferred model after the fact."
+      "en": "Explore Many Analysts, One Data Set: analytical choices, sensitivity checks and reporting results without selecting a preferred model after the fact.",
+      "zh": "探索“多位分析师，同一数据集”：了解分析选择、敏感性检查，以及如何在不事后挑选模型的情况下报告研究结果。"
     }
   },
   "featured_image": {
     "file": "nhieu-nhom-phan-tich-cung-du-lieu-cover.webp",
     "alt": {
       "vi": "Minh họa màu nước một bộ thẻ dữ liệu đi qua nhiều kính lúp rồi tạo ra các dạng kết quả khác nhau.",
-      "en": "Watercolor illustration of one dataset passing through different lenses to produce varied analytical shapes."
+      "en": "Watercolor illustration of one dataset passing through different lenses to produce varied analytical shapes.",
+      "zh": "水彩插图，展示了一个数据集通过不同的透镜产生多样的分析形状。"
     },
     "caption": {
       "vi": "Minh họa khái niệm tạo bằng AI cho VNEconomics; không phải ảnh chụp triển khai thực tế.",
-      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment."
+      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment.",
+      "zh": "由AI生成的概念插图，并非实际部署的照片。"
     }
   },
   "images": [],
@@ -59,6 +66,16 @@
         "q": "Should every possible model be averaged?",
         "a": "Not automatically. Exclude inappropriate specifications and justify the defensible set and any aggregation."
       }
+    ],
+    "zh": [
+      {
+        "q": "不同的结果是否证明存在不当行为？",
+        "a": "并非如此。合理的模型、样本和变量选择可能会产生不同的估计值；关键在于评估其适用性和敏感性。"
+      },
+      {
+        "q": "是否应该对所有可能的模型进行平均？",
+        "a": "不应自动进行。应排除不恰当的设定，并对合理的模型集合及任何聚合方式进行论证。"
+      }
     ]
   },
   "citations": {
@@ -79,6 +96,22 @@
       }
     ],
     "en": [
+      {
+        "title": "Silberzahn, R., et al. Many Analysts, One Data Set: Making Transparent How Variations in Analytic Choices Affect Results",
+        "publisher": "Advances in Methods and Practices in Psychological Science",
+        "url": "https://doi.org/10.1177/2515245917747646",
+        "published_at": "2018",
+        "accessed_at": "2026-12-03"
+      },
+      {
+        "title": "Silberzahn, R., et al. Corrigendum: Many Analysts, One Data Set",
+        "publisher": "Advances in Methods and Practices in Psychological Science",
+        "url": "https://doi.org/10.1177/2515245918810511",
+        "published_at": "2018",
+        "accessed_at": "2026-12-03"
+      }
+    ],
+    "zh": [
       {
         "title": "Silberzahn, R., et al. Many Analysts, One Data Set: Making Transparent How Variations in Analytic Choices Affect Results",
         "publisher": "Advances in Methods and Practices in Psychological Science",
@@ -118,6 +151,18 @@
       ],
       "correctIndex": 1,
       "explanation": "Sensitivity to assumptions helps readers assess evidence and should remain visible.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "如果一个结论仅在多种合理分析中的一种下具有显著性，应该如何报告？",
+      "options": [
+        "仅报告最小的p-value",
+        "报告分析选择、敏感性结果及结论的局限性",
+        "重命名变量以增强结论的说服力",
+        "声明所有其他方法都是错误的"
+      ],
+      "correctIndex": 1,
+      "explanation": "对假设的敏感性分析有助于读者评估证据，并应保持透明可见。",
       "diagnosticTag": "nham-lan-khai-niem"
     }
   }

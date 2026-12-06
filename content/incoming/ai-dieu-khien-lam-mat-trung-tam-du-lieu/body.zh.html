@@ -1,0 +1,26 @@
+<h2>这是一个物理控制问题</h2>
+<p>降低冷却功率可能会立即节省电力，但同时也可能在其他地方产生热点。一个有效的控制器需要在能源效率与热力学限制及服务可用性之间取得平衡。它参与了测量、动作和后续系统状态之间的反馈循环。</p>
+<h2>将综述证据与部署案例相结合</h2>
+<p><a href="https://doi.org/10.1016/j.apenergy.2025.125734">Kahil及其同事（2025）</a>系统地综述了用于数据中心能效优化的强化学习方法。由于环境和评估方法各异，单一的节能百分比无法成为通用基准。<a href="https://research.google/pubs/data-center-cooling-using-model-predictive-control/">Lazic及其同事（2018）</a>描述了Google利用学习模型进行冷却控制的工作。综述梳理了方法论，而部署研究则关注特定的物理环境。</p>
+<h2>将学习转化为受限的动作</h2>
+<p>一个可比的设计可以将温度、气流、设备状态、IT负载和环境条件作为输入。动作会调整批准的设定点。反馈机制则评估能源消耗和约束违规情况。如果在没有考虑热点或响应延迟的情况下奖励节能，可能会导致不当行为。</p>
+<p>传感器会漂移，设备会更换，工作负载也会迁移。从历史条件中学习到的策略可能会变得不可靠。操作员需要知道建议何时缺乏支持，以及谁有权覆盖这些建议。特定站点的限制需要工程审批，而不是简单地从论文中推断。</p>
+<h2>建立可比的基准</h2>
+<p>假设试点周比前一周更凉爽。仅凭用电量下降并不能证明是AI的作用。应保持测量边界和时间间隔的一致性，并记录负载、环境条件和运行模式。披露无法进行比较的条件。PUE很有用，但不能替代绝对能耗和服务指标。</p>
+<h2>为试点设定明确的停止规则</h2>
+<p>首先验证传感器和时间同步。在观察模式下生成建议，并将其与操作员的决策进行比较。只有在测试了动作边界、干预权限和回退控制器后，才能进入有限的控制范围。对于在线设施，不受限制的探索是不合适的。</p>
+<p>跟踪冷却和总用电量、IT负载、不利的热工条件、干预措施及恢复时间。包括传感、集成、模型监控和工程劳动。评估不同的负载状态，而不是将困难时段隐藏在平均值中。这些是建议的试点衡量标准，而非对Google确切仪表板的声明。</p>
+<h2>与强有力的简单替代方案进行比较</h2>
+<p>如果气流管理或传感器可靠性较差，应先改善这些基础。将AI与经过适当调整的现有控制器进行比较。只有当效益在公平比较中胜出，且操作员能够监控、解释并停止系统时，才进行扩展。</p>
+<h2>常见问题解答</h2>
+<h3>PUE降低是否证明AI实现了节能？</h3>
+<p>仅凭PUE不足以证明。需综合考量绝对能耗、IT负载、天气条件、测量边界及服务质量。分母的变化可能会影响该比率。</p>
+<h3>AI是否应该自由探索控制动作？</h3>
+<p>不应该。工程师应定义允许的操作范围和检查机制，并在信号或结果异常时提供回退至已验证控制器的路径。</p>
+<h2>相关阅读</h2>
+<ul><li><a href="https://vneconomics.com/ai-camera-phat-hien-loi-day-chuyen/">生产中的AI与人工干预</a></li>
+<li><a href="https://vneconomics.com/bmw-digital-twin-thu-thay-doi-nha-may/">Digital Twin与物理验证</a></li></ul>
+<h2>参考文献</h2>
+<ol><li>Kahil, H., Sharma, S., Valisuo, P., &amp; Elmusrati, M. Reinforcement learning for data center energy efficiency optimization: A systematic literature review and research roadmap (2025). Applied Energy. <a href="https://doi.org/10.1016/j.apenergy.2025.125734">DOI / 原始来源</a> · <a href="https://www.theseus.fi/server/api/core/bitstreams/ca64f006-4788-469c-a27e-043153959ab6/content">阅读全文</a>.</li>
+<li>Lazic, N., et al. Data Center Cooling using Model-predictive Control (2018). NeurIPS / Google Research. <a href="https://research.google/pubs/data-center-cooling-using-model-predictive-control/">DOI / 原始来源</a> · <a href="https://storage.googleapis.com/gweb-research2023-media/pubtools/4715.pdf">阅读全文</a>.</li></ol>
+<p><em>封面为AI生成的概念插图，并非实际系统的照片。试点步骤为VNEconomics的分析建议，而非上述研究确立的结果。</em></p>

@@ -238,14 +238,18 @@ export const Header: React.FC = () => {
           <div className="flex items-center justify-end gap-2 w-full lg:w-auto shrink-0">
             <div
               role="group"
-              aria-label="Chuyển đổi ngôn ngữ Việt / Anh / Trung"
+              aria-label={tx({
+                vi: 'Chuyển đổi ngôn ngữ Việt / Anh / Trung',
+                en: 'Switch language: Vietnamese / English / Chinese',
+                zh: '切换语言：越南语 / 英语 / 简体中文',
+              })}
               className="flex items-center rounded-full bg-white/15 border border-white/25 p-0.5 text-[11px] font-bold shrink-0"
             >
               <button
                 type="button"
                 onClick={() => setLanguage('vi')}
                 className={`px-2 py-1 rounded-full transition-colors ${
-                  tx({ vi: "bg-white text-[#146EBE] shadow-xs", en: "text-white/85 hover:text-white", zh: "text-white/85 hover:text-white" })
+                  lang === 'vi' ? 'bg-white text-[#146EBE] shadow-xs' : 'text-white/85 hover:text-white'
                 }`}
               >
                 🇻🇳 VI
@@ -254,7 +258,7 @@ export const Header: React.FC = () => {
                 type="button"
                 onClick={() => setLanguage('en')}
                 className={`px-2 py-1 rounded-full transition-colors ${
-                  tx({ vi: "text-white/85 hover:text-white", en: "bg-white text-[#146EBE] shadow-xs", zh: "bg-white text-[#146EBE] shadow-xs" })
+                  lang === 'en' ? 'bg-white text-[#146EBE] shadow-xs' : 'text-white/85 hover:text-white'
                 }`}
               >
                 🌐 EN
@@ -284,12 +288,12 @@ export const Header: React.FC = () => {
                   setSearchOpen(true);
                 }}
                 placeholder={t('common.searchPlaceholder')}
-                aria-label="Tìm kiếm toàn trang"
+                aria-label={tx({ vi: 'Tìm kiếm toàn trang', en: 'Site-wide search', zh: '全站搜索' })}
                 className="w-full bg-transparent text-xs sm:text-sm text-ink-900 placeholder:text-ink-400 focus:outline-none"
               />
               <button
                 type="submit"
-                aria-label="Tìm kiếm"
+                aria-label={tx({ vi: 'Tìm kiếm', en: 'Search', zh: '搜索' })}
                 className="text-ink-700 hover:text-[#146EBE] pl-1.5 shrink-0"
               >
                 <Search className="w-4 h-4" />

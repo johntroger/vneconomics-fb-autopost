@@ -7,35 +7,42 @@
   "reading_minutes": 7,
   "title": {
     "vi": "BMW Virtual Factory: Thử thay đổi nhà máy trên digital twin như thế nào?",
-    "en": "BMW Virtual Factory: Testing Factory Changes with Digital Twins"
+    "en": "BMW Virtual Factory: Testing Factory Changes with Digital Twins",
+    "zh": "宝马虚拟工厂：利用 Digital Twin 测试工厂变更"
   },
   "excerpt": {
     "vi": "Case BMW giúp phân biệt mô hình 3D với digital twin phục vụ quyết định: dữ liệu phải đúng phiên bản, mô phỏng cần kiểm chứng và lợi ích phải được đo.",
-    "en": "The BMW case distinguishes a 3D model from a decision-supporting digital twin: data versions, physical validation and measured benefits all matter."
+    "en": "The BMW case distinguishes a 3D model from a decision-supporting digital twin: data versions, physical validation and measured benefits all matter.",
+    "zh": "宝马案例区分了 3D 模型与决策支持型 Digital Twin：数据版本、物理验证和可衡量的收益至关重要。"
   },
   "tldr": {
     "vi": "Digital twin kết nối mô hình với dữ liệu của hệ thống vật lý để hỗ trợ kiểm tra và quyết định. BMW dùng nhà máy ảo cho quy hoạch và mô phỏng. Khi áp dụng, cần xác định thay đổi muốn thử, kiểm chứng mô hình bằng thực tế và phân biệt lợi ích dự kiến với kết quả đã đo.",
-    "en": "A digital twin connects models with physical-system data to support analysis and decisions. BMW uses virtual factories for planning and simulation. Applications need a defined change to test, physical validation and a distinction between projected and measured benefits."
+    "en": "A digital twin connects models with physical-system data to support analysis and decisions. BMW uses virtual factories for planning and simulation. Applications need a defined change to test, physical validation and a distinction between projected and measured benefits.",
+    "zh": "Digital Twin 将模型与物理系统数据连接起来，以支持分析和决策。宝马利用虚拟工厂进行规划和仿真。应用场景需要明确的测试变更、物理验证，并区分预测收益与实际测量收益。"
   },
   "seo": {
     "title": {
       "vi": "BMW Virtual Factory: Digital twin để thử thay đổi nhà máy",
-      "en": "BMW Virtual Factory: Testing Changes with Digital Twins"
+      "en": "BMW Virtual Factory: Testing Changes with Digital Twins",
+      "zh": "宝马虚拟工厂：利用 Digital Twin 测试变更"
     },
     "description": {
       "vi": "Phân tích BMW Virtual Factory: digital twin, kiểm tra va chạm, dữ liệu đúng phiên bản và cách đo pilot mô phỏng thay đổi nhà máy.",
-      "en": "Explore BMW Virtual Factory, digital twins and collision checks, with guidance on model versions, physical validation and pilot evaluation."
+      "en": "Explore BMW Virtual Factory, digital twins and collision checks, with guidance on model versions, physical validation and pilot evaluation.",
+      "zh": "探索宝马虚拟工厂、Digital Twin 和碰撞检查，获取关于模型版本、物理验证和试点评估的指导。"
     }
   },
   "featured_image": {
     "file": "bmw-digital-twin-thu-thay-doi-nha-may-cover.webp",
     "alt": {
       "vi": "Minh họa kỹ sư so sánh bố trí dây chuyền thực với mô hình nhà máy ảo để kiểm tra một thay đổi.",
-      "en": "Illustration of engineers comparing a physical production layout with a virtual factory model to test a change."
+      "en": "Illustration of engineers comparing a physical production layout with a virtual factory model to test a change.",
+      "zh": "工程师对比物理生产布局与虚拟工厂模型以测试变更的示意图。"
     },
     "caption": {
       "vi": "Minh họa khái niệm tạo bằng AI cho VNEconomics; không phải ảnh chụp triển khai thực tế.",
-      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment."
+      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment.",
+      "zh": "AI 生成的概念插图，并非实际部署的照片。"
     }
   },
   "images": [],
@@ -59,6 +66,16 @@
         "q": "Does the BMW release establish its projected savings as achieved?",
         "a": "The June 2025 release describes planning-cost reductions as projected. That forecast should not be presented as independently verified realized savings."
       }
+    ],
+    "zh": [
+      {
+        "q": "3D 图纸自动等同于 Digital Twin 吗？",
+        "a": "几何图形固然有用，但决策支持还需要明确的数据连接、仿真范围、更新机制以及针对物理系统的验证。"
+      },
+      {
+        "q": "宝马的发布是否确认了其预期的节省成本已实现？",
+        "a": "2025 年 6 月的发布将规划成本的降低描述为“预期”。该预测不应被视为经独立验证的已实现收益。"
+      }
     ]
   },
   "citations": {
@@ -79,6 +96,22 @@
       }
     ],
     "en": [
+      {
+        "title": "Lu, Y., Liu, C., Wang, K. I.-K., Huang, H., & Xu, X. Digital Twin-driven smart manufacturing: Connotation, reference model, applications and research issues",
+        "publisher": "Robotics and Computer-Integrated Manufacturing",
+        "url": "https://doi.org/10.1016/j.rcim.2019.101837",
+        "published_at": "2020",
+        "accessed_at": "2026-12-01"
+      },
+      {
+        "title": "BMW Group scales Virtual Factory",
+        "publisher": "BMW Group",
+        "url": "https://newsroom.bmwgroup.com/global/bmw-group-scales-virtual-factory",
+        "published_at": "2025-06-11",
+        "accessed_at": "2026-12-01"
+      }
+    ],
+    "zh": [
       {
         "title": "Lu, Y., Liu, C., Wang, K. I.-K., Huang, H., & Xu, X. Digital Twin-driven smart manufacturing: Connotation, reference model, applications and research issues",
         "publisher": "Robotics and Computer-Integrated Manufacturing",
@@ -118,6 +151,18 @@
       ],
       "correctIndex": 0,
       "explanation": "Simulation results depend on inputs and assumptions. Physical suitability and engineering checks remain necessary.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "仿真显示车辆可以通过一条新路线。在物理部署之前需要做什么？",
+      "options": [
+        "验证尺寸、公差、版本和实际运行条件",
+        "仅提高视觉质量",
+        "将仿真视为完整的安全证据",
+        "因为模型使用了 3D 数据，所以跳过检查"
+      ],
+      "correctIndex": 0,
+      "explanation": "仿真结果取决于输入和假设。物理适用性和工程检查仍然是必要的。",
       "diagnosticTag": "bay-ky-thuat"
     }
   }

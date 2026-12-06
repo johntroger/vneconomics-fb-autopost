@@ -28,12 +28,17 @@ export interface StaticPageRecord {
   category: StaticPageCategory;
   categoryLabelVi: string;
   categoryLabelEn: string;
+  categoryLabelZh?: string;
   titleVi: string;
   subtitleVi: string;
   titleEn: string;
   subtitleEn: string;
   summaryEn: string;
   keyHighlightsEn: string[];
+  titleZh?: string;
+  subtitleZh?: string;
+  summaryZh?: string;
+  keyHighlightsZh?: string[];
   contentHtmlVi: string;
   wordCount: number;
   readingMinutes: number;
@@ -61,7 +66,8 @@ const PROSE_CLASSES =
 export const StaticContentPage: React.FC<{ forcedSlug?: string }> = ({ forcedSlug }) => {
   const { slug: paramSlug } = useParams<{ slug?: string }>();
   const location = useLocation();
-  const { isEn } = useTranslation();
+  const { isEn, isZh } = useTranslation();
+  const isNonVi = isEn || isZh;
 
   const resolvedSlug = useMemo(() => {
     if (forcedSlug) return forcedSlug;
@@ -96,11 +102,19 @@ export const StaticContentPage: React.FC<{ forcedSlug?: string }> = ({ forcedSlu
     };
   }, [resolvedSlug, page?.slug, page?.contentHtmlVi]);
 
-  const pageTitle = page ? (isEn ? page.titleEn : page.titleVi) : tx({ vi: "Không tìm thấy trang", en: "Page Not Found", zh: "未找到页面" });
+  const pageTitle = page
+    ? isZh
+      ? page.titleZh || page.titleEn
+      : isEn
+        ? page.titleEn
+        : page.titleVi
+    : tx({ vi: "Không tìm thấy trang", en: "Page Not Found", zh: "未找到页面" });
   const pageDesc = page
-    ? isEn
-      ? page.summaryEn
-      : page.subtitleVi
+    ? isZh
+      ? page.summaryZh || page.summaryEn
+      : isEn
+        ? page.summaryEn
+        : page.subtitleVi
     : tx({ vi: "Không tìm thấy nội dung trang được yêu cầu trên VNEconomics.", en: "The requested resource could not be located on VNEconomics.", zh: "在 VNEconomics 上找不到所请求的资源。" });
 
   useSEO({
@@ -163,9 +177,10 @@ export const StaticContentPage: React.FC<{ forcedSlug?: string }> = ({ forcedSlu
         .trim()
         .slice(0, 9000);
       const reply = await callUserAI({
-        systemPrompt:
-          'You are a bilingual Economics, Blockchain & AI editor. Translate the following webpage content accurately into clear, publication-grade English with Markdown headings and bullet lists. Output pure English only.',
-        prompt: `Page Title: ${page.titleEn}\n\nSource Vietnamese Content:\n${plainVi}`,
+        systemPrompt: isZh
+          ? '你是一位精通数字经济、区块链与人工智能的学术编辑。请将以下网页内容准确翻译为专业简体中文（使用 Markdown 标题与列表），不得包含任何越南语词汇。'
+          : 'You are a bilingual Economics, Blockchain & AI editor. Translate the following webpage content accurately into clear, publication-grade English with Markdown headings and bullet lists. Output pure English only.',
+        prompt: `Page Title: ${isZh ? page.titleZh || page.titleEn : page.titleEn}\n\nSource Content:\n${plainVi}`,
         maxTokens: 2000,
       });
       setAiTranslation(reply);
@@ -180,38 +195,73 @@ export const StaticContentPage: React.FC<{ forcedSlug?: string }> = ({ forcedSlu
     }
   };
 
-  const categoryLabel = isEn ? page.categoryLabelEn : page.categoryLabelVi;
-  const subtitle = isEn ? page.subtitleEn : page.subtitleVi;
+  const categoryLabel = isZh
+    ? page.categoryLabelZh || page.categoryLabelEn
+    : isEn
+      ? page.categoryLabelEn
+      : page.categoryLabelVi;
+  const subtitle = isZh
+    ? page.subtitleZh || page.subtitleEn
+    : isEn
+      ? page.subtitleEn
+      : page.subtitleVi;
 
   const sidebarCta =
     page.category === 'cardano-web3' || page.category === 'crypto-guides'
       ? {
           to: '/cardano-hub/',
-          titleVi: 'Thực hành Ví Cardano CIP-30 & Đúc NFT Testnet',
-          titleEn: 'Try Cardano CIP-30 Wallet & Testnet NFT Studio',
-          descVi: 'Kết nối ví Eternl / Lace / MetaMask trên Testnet 0đ và xem bản đồ sinh thái Web3.',
-          descEn: 'Connect Eternl, Lace, or MetaMask wallets in our $0 Testnet playground.',
-          btnVi: 'Mở Cardano & Web3 Hub →',
-          btnEn: 'Open Cardano & Web3 Hub →',
+          title: tx({
+            vi: 'Thực hành Ví Cardano CIP-30 & Đúc NFT Testnet',
+            en: 'Try Cardano CIP-30 Wallet & Testnet NFT Studio',
+            zh: '体验 Cardano CIP-30 钱包与测试网 NFT 工坊',
+          }),
+          desc: tx({
+            vi: 'Kết nối ví Eternl / Lace / MetaMask trên Testnet 0đ và xem bản đồ sinh thái Web3.',
+            en: 'Connect Eternl, Lace, or MetaMask wallets in our $0 Testnet playground.',
+            zh: '在免费测试网沙盒中连接 Eternl、Lace 或 MetaMask 钱包并探索 Web3 生态。',
+          }),
+          btn: tx({
+            vi: 'Mở Cardano & Web3 Hub →',
+            en: 'Open Cardano & Web3 Hub →',
+            zh: '打开 Cardano 与 Web3 中心 →',
+          }),
         }
       : page.category === 'open-education'
         ? {
             to: '/hoc-vien/',
-            titleVi: 'Khám phá Học viện & Thư viện OER 0đ',
-            titleEn: 'Explore Free Courses & Open Ebook Library',
-            descVi: 'Học miễn phí 10 khóa học chuyên sâu kèm slide PPT/PDF và chứng chỉ NFT Testnet.',
-            descEn: 'Access 10 structured courses with PPT/PDF decks and 59+ free digital resources.',
-            btnVi: 'Vào Học viện VNEconomics →',
-            btnEn: 'Visit VNE Academy →',
+            title: tx({
+              vi: 'Khám phá Học viện & Thư viện OER 0đ',
+              en: 'Explore Free Courses & Open Ebook Library',
+              zh: '探索免费课程与开放电子书库',
+            }),
+            desc: tx({
+              vi: 'Học miễn phí 10 khóa học chuyên sâu kèm slide PPT/PDF và chứng chỉ NFT Testnet.',
+              en: 'Access 10 structured courses with PPT/PDF decks and 59+ free digital resources.',
+              zh: '畅学 10 门结构化专业课程（含 PPT/PDF 讲义）与 59+ 开放数字馆藏。',
+            }),
+            btn: tx({
+              vi: 'Vào Học viện VNEconomics →',
+              en: 'Visit VNE Academy →',
+              zh: '进入 VNE 学院 →',
+            }),
           }
         : {
             to: '/ai-lab/',
-            titleVi: 'Trợ lý AI cá nhân & Không gian Học tập',
-            titleEn: 'Personal AI Assistant & Digital Learning Workspace',
-            descVi: 'Kết nối API Key cá nhân ngay trên trình duyệt để tra cứu tri thức và luyện tập SM-2.',
-            descEn: 'Connect your personal Gemini/OpenAI key in-browser for RAG search and research reviews.',
-            btnVi: 'Mở AI Lab Ngay →',
-            btnEn: 'Open Personal AI Assistant →',
+            title: tx({
+              vi: 'Trợ lý AI cá nhân & Không gian Học tập',
+              en: 'Personal AI Assistant & Digital Learning Workspace',
+              zh: '个人 AI 助手与数字学习空间',
+            }),
+            desc: tx({
+              vi: 'Kết nối API Key cá nhân ngay trên trình duyệt để tra cứu tri thức và luyện tập SM-2.',
+              en: 'Connect your personal Gemini/OpenAI key in-browser for RAG search and research reviews.',
+              zh: '在浏览器本地连接个人 Gemini/OpenAI 密钥，进行知识检索与学术审阅。',
+            }),
+            btn: tx({
+              vi: 'Mở AI Lab Ngay →',
+              en: 'Open Personal AI Assistant →',
+              zh: '打开个人 AI 实验室 →',
+            }),
           };
 
   return (
@@ -235,9 +285,11 @@ export const StaticContentPage: React.FC<{ forcedSlug?: string }> = ({ forcedSlu
           </span>
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-[11px] font-semibold text-sky-100 tabular-nums">
             <Clock className="w-3.5 h-3.5" />
-            {isEn
-              ? `${page.wordCount} words • ${page.readingMinutes} min read`
-              : `${page.wordCount} từ • ~${page.readingMinutes} phút đọc`}
+            {tx({
+              vi: `${page.wordCount} từ • ~${page.readingMinutes} phút đọc`,
+              en: `${page.wordCount} words • ${page.readingMinutes} min read`,
+              zh: `${page.wordCount} 词 • 约 ${page.readingMinutes} 分钟阅读`,
+            })}
           </span>
         </div>
 
@@ -251,22 +303,24 @@ export const StaticContentPage: React.FC<{ forcedSlug?: string }> = ({ forcedSlu
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left 8 Cols: Redesigned Content Card */}
         <article className="lg:col-span-8 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-6 sm:p-8 space-y-6">
-          {isEn ? (
+          {isNonVi ? (
             <div className="space-y-6">
               <div className="p-5 rounded-xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-900 space-y-2">
                 <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#146EBE] dark:text-sky-400">
                   <BookOpen className="w-4 h-4" />
-                  Executive Overview
+                  {isZh ? '核心概览' : 'Executive Overview'}
                 </div>
-                <p className="text-sm text-ink-800 dark:text-paper-200 leading-relaxed">{page.summaryEn}</p>
+                <p className="text-sm text-ink-800 dark:text-paper-200 leading-relaxed">
+                  {isZh ? page.summaryZh || page.summaryEn : page.summaryEn}
+                </p>
               </div>
 
               <div className="space-y-3">
                 <h2 className="font-serif text-xl font-bold text-ink-950 dark:text-paper-50">
-                  Key Takeaways &amp; Scope
+                  {isZh ? '核心要点与涵盖范围' : 'Key Takeaways & Scope'}
                 </h2>
                 <div className="grid grid-cols-1 gap-3">
-                  {page.keyHighlightsEn.map((point, idx) => (
+                  {(isZh && page.keyHighlightsZh?.length ? page.keyHighlightsZh : page.keyHighlightsEn).map((point, idx) => (
                     <div
                       key={point}
                       className="p-4 rounded-xl border border-paper-200 dark:border-ink-800 bg-paper-100/70 dark:bg-ink-950/60 flex items-start gap-3"
@@ -286,10 +340,12 @@ export const StaticContentPage: React.FC<{ forcedSlug?: string }> = ({ forcedSlu
                   <div className="space-y-0.5">
                     <div className="text-xs font-bold text-ink-950 dark:text-paper-50 flex items-center gap-1.5">
                       <Sparkles className="w-4 h-4 text-[#146EBE]" />
-                      Full-Length Edition Available via On-Demand AI Translation
+                      {isZh ? '支持个人 AI 密钥按需翻译完整长文' : 'Full-Length Edition Available via On-Demand AI Translation'}
                     </div>
                     <p className="text-xs text-ink-600 dark:text-ink-400">
-                      Original archival document ({page.wordCount} words) is stored in Vietnamese. Translate cleanly using your personal AI key.
+                      {isZh
+                        ? `原始归档文档（约 ${page.wordCount} 词）以越南语存储。您可以使用个人 AI 密钥即时生成完整简体中文版。`
+                        : `Original archival document (${page.wordCount} words) is stored in Vietnamese. Translate cleanly using your personal AI key.`}
                     </p>
                   </div>
                   <button
@@ -299,7 +355,13 @@ export const StaticContentPage: React.FC<{ forcedSlug?: string }> = ({ forcedSlu
                     className="px-4 py-2 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors disabled:opacity-50"
                   >
                     {aiLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <KeyRound className="w-3.5 h-3.5" />}
-                    {aiLoading ? 'Translating...' : 'Translate Full Page with Personal AI'}
+                    {aiLoading
+                      ? isZh
+                        ? '正在翻译...'
+                        : 'Translating...'
+                      : isZh
+                        ? '使用个人 AI 翻译完整页面'
+                        : 'Translate Full Page with Personal AI'}
                   </button>
                 </div>
 
@@ -307,7 +369,7 @@ export const StaticContentPage: React.FC<{ forcedSlug?: string }> = ({ forcedSlu
                   <div className="p-3 rounded-lg bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 text-xs text-rose-700 dark:text-rose-300 flex items-center justify-between gap-2">
                     <span>{aiError}</span>
                     <Link to="/ai-lab/" className="font-bold underline shrink-0">
-                      Configure AI Key →
+                      {isZh ? '配置 AI 密钥 →' : 'Configure AI Key →'}
                     </Link>
                   </div>
                 )}
@@ -347,7 +409,7 @@ export const StaticContentPage: React.FC<{ forcedSlug?: string }> = ({ forcedSlu
                     className="group block p-3 rounded-xl border border-paper-200 dark:border-ink-800 bg-paper-100/70 dark:bg-ink-950/60 hover:border-[#146EBE] transition-colors"
                   >
                     <div className="text-xs font-bold text-ink-950 dark:text-paper-50 group-hover:text-[#146EBE] dark:group-hover:text-sky-400 line-clamp-2 leading-snug">
-                      {isEn ? rel.titleEn : rel.titleVi}
+                      {isZh ? rel.titleZh || rel.titleEn : isEn ? rel.titleEn : rel.titleVi}
                     </div>
                     <div className="text-[11px] text-ink-500 dark:text-ink-400 mt-1 flex items-center justify-between">
                       <span>/{rel.slug}/</span>
@@ -365,16 +427,16 @@ export const StaticContentPage: React.FC<{ forcedSlug?: string }> = ({ forcedSlu
               {tx({ vi: "Công cụ & Hệ sinh thái 0đ", en: "VNEconomics Platform Tools", zh: "VNEconomics 平台工具" })}
             </div>
             <h2 className="font-serif text-lg font-bold text-ink-950 dark:text-paper-50">
-              {isEn ? sidebarCta.titleEn : sidebarCta.titleVi}
+              {sidebarCta.title}
             </h2>
             <p className="text-xs text-ink-700 dark:text-ink-300 leading-relaxed">
-              {isEn ? sidebarCta.descEn : sidebarCta.descVi}
+              {sidebarCta.desc}
             </p>
             <Link
               to={sidebarCta.to}
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-bold transition-colors"
             >
-              {isEn ? sidebarCta.btnEn : sidebarCta.btnVi}
+              {sidebarCta.btn}
             </Link>
           </div>
         </aside>

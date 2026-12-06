@@ -484,10 +484,11 @@ interface RawArticleQuizLocale {
 interface RawArticleQuizItem {
   slug: string;
   pillar_slug: PracticeDomain;
-  title: { vi?: string; en?: string } | string;
+  title: { vi?: string; en?: string; zh?: string } | string;
   quiz?: {
     vi?: RawArticleQuizLocale;
     en?: RawArticleQuizLocale;
+    zh?: RawArticleQuizLocale;
   };
 }
 
@@ -505,7 +506,12 @@ export function mapArticleQuizItemsToQuestions(
   const out: PracticeQuestion[] = [];
   for (const item of items) {
     if (!item?.slug || !item?.quiz) continue;
-    const localized = lang === 'en' ? item.quiz.en : item.quiz.vi || item.quiz.en;
+    const localized =
+      lang === 'zh'
+        ? item.quiz.zh || item.quiz.en
+        : lang === 'en'
+          ? item.quiz.en
+          : item.quiz.vi || item.quiz.en;
     if (
       !localized ||
       !localized.prompt ||
@@ -522,7 +528,11 @@ export function mapArticleQuizItemsToQuestions(
     const title =
       typeof item.title === 'string'
         ? item.title
-        : (lang === 'en' ? item.title?.en : item.title?.vi) || item.title?.vi || item.slug;
+        : (lang === 'zh'
+            ? item.title?.zh || item.title?.en
+            : lang === 'en'
+              ? item.title?.en
+              : item.title?.vi) || item.title?.en || item.slug;
 
     out.push({
       id: `art_${item.slug}`,
@@ -624,7 +634,7 @@ export const DIAGNOSTIC_TAG_LABELS_EN: Record<DiagnosticTag, string> = {
 };
 
 export function getDiagnosticTagLabel(tag: DiagnosticTag, lang: SupportedLanguage): string {
-  return lang === 'en' ? DIAGNOSTIC_TAG_LABELS_EN[tag] : DIAGNOSTIC_TAG_LABELS[tag];
+  return lang !== 'vi' ? DIAGNOSTIC_TAG_LABELS_EN[tag] : DIAGNOSTIC_TAG_LABELS[tag];
 }
 
 // === SM-2 SPACED REPETITION ===
@@ -651,6 +661,9 @@ export function previewSrsInterval(
   else if (rep === 1) days = 3;
   else days = Math.max(1, Math.round(interval * ef));
 
+  if (lang === 'zh') {
+    return days < 30 ? `${days} 天` : `${Math.round(days / 30)} 个月`;
+  }
   if (lang === 'en') {
     if (days < 30) return `${days} ${days === 1 ? 'day' : 'days'}`;
     const months = Math.round(days / 30);
@@ -861,7 +874,7 @@ export function getDailyQuests(lang: SupportedLanguage = 'vi'): DailyQuestState 
     }
   }
 
-  if (lang === 'en') {
+  if (lang !== 'vi') {
     return {
       ...base,
       quests: base.quests.map((q) => ({

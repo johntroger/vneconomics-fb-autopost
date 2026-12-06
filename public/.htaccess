@@ -24,7 +24,7 @@
   # 2. DYNAMIC SITEMAP & GEO LLMS.TXT ENDPOINTS
   # ========================================================================
   RewriteRule ^sitemap_index\.xml$ api/sitemap.php [L]
-  RewriteRule ^(post|product|course|glossary|market|pages)-sitemap\.xml$ api/sitemap.php?type=$1 [L,QSA]
+  RewriteRule ^(post|product|course|glossary|market|pages|en|zh)-sitemap\.xml$ api/sitemap.php?type=$1 [L,QSA]
   RewriteRule ^llms\.txt$ api/llms.php [L]
   RewriteRule ^llms-full\.txt$ api/llms.php?full=1 [L,QSA]
 

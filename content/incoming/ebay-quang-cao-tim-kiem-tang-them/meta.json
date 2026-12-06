@@ -7,35 +7,42 @@
   "reading_minutes": 6,
   "title": {
     "vi": "eBay: Quảng cáo tìm kiếm tạo thêm đơn hàng hay nhận công của lượt mua sẵn có?",
-    "en": "eBay: Does Paid Search Create Sales or Take Credit for Existing Demand?"
+    "en": "eBay: Does Paid Search Create Sales or Take Credit for Existing Demand?",
+    "zh": "eBay：付费搜索究竟是创造了销售额，还是仅仅在为既有需求“领功”？"
   },
   "excerpt": {
     "vi": "Thử nghiệm tại eBay giúp phân biệt đơn hàng được gán cho quảng cáo với đơn hàng thực sự tăng thêm, từ đó đặt lại cách đọc ROAS và ngân sách từ khóa.",
-    "en": "The eBay experiments distinguish attributed purchases from incremental sales and offer a practical way to reassess paid-search ROAS and keyword budgets."
+    "en": "The eBay experiments distinguish attributed purchases from incremental sales and offer a practical way to reassess paid-search ROAS and keyword budgets.",
+    "zh": "eBay的实验将归因购买与增量销售区分开来，为重新评估付费搜索的ROAS和关键词预算提供了一种实用的方法。"
   },
   "tldr": {
     "vi": "Quảng cáo có thể nhận công cho lượt mua vốn sẽ đến qua tìm kiếm tự nhiên. Case eBay cho thấy cần đối chứng và phân biệt nhóm khách, loại từ khóa. Quyết định ngân sách nên dựa vào lợi nhuận tăng thêm trong phạm vi đã đo, không chỉ doanh thu được nền tảng gán cho quảng cáo.",
-    "en": "An ad can receive credit for a purchase that would have arrived organically. The eBay case motivates controls and customer or keyword segmentation. Budget decisions should use incremental contribution within the measured scope, not attributed revenue alone."
+    "en": "An ad can receive credit for a purchase that would have arrived organically. The eBay case motivates controls and customer or keyword segmentation. Budget decisions should use incremental contribution within the measured scope, not attributed revenue alone.",
+    "zh": "广告可能会为本可通过自然搜索获得的购买行为“领功”。eBay的案例强调了设置对照组以及进行客户或关键词细分的重要性。预算决策应基于测量范围内的增量贡献，而非仅仅依赖归因收入。"
   },
   "seo": {
     "title": {
       "vi": "eBay: Đo doanh thu tăng thêm từ quảng cáo tìm kiếm",
-      "en": "eBay: Measuring Incremental Sales from Paid Search"
+      "en": "eBay: Measuring Incremental Sales from Paid Search",
+      "zh": "eBay案例：如何衡量付费搜索带来的增量销售"
     },
     "description": {
       "vi": "Học từ thử nghiệm eBay: phân biệt ROAS và doanh thu tăng thêm, thiết kế nhóm đối chứng và đọc kết quả theo loại từ khóa, nhóm khách.",
-      "en": "Learn from eBay paid-search experiments: distinguish ROAS from incrementality, define controls and assess results by keyword and customer segment."
+      "en": "Learn from eBay paid-search experiments: distinguish ROAS from incrementality, define controls and assess results by keyword and customer segment.",
+      "zh": "通过eBay的付费搜索实验学习：区分ROAS与增量效果，定义对照组，并按关键词和客户细分评估结果。"
     }
   },
   "featured_image": {
     "file": "ebay-quang-cao-tim-kiem-tang-them-cover.webp",
     "alt": {
       "vi": "Minh họa 3D hai đường tìm kiếm trả phí và tự nhiên cùng dẫn đến một giỏ hàng.",
-      "en": "Minimal 3D illustration of paid and organic search paths leading to the same shopping basket."
+      "en": "Minimal 3D illustration of paid and organic search paths leading to the same shopping basket.",
+      "zh": "极简主义3D插图，展示了通往同一个购物篮的付费搜索路径和自然搜索路径。"
     },
     "caption": {
       "vi": "Minh họa khái niệm tạo bằng AI cho VNEconomics; không phải ảnh chụp triển khai thực tế.",
-      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment."
+      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment.",
+      "zh": "VNEconomics AI生成的概念插图；并非实际部署的照片。"
     }
   },
   "images": [],
@@ -59,6 +66,16 @@
         "q": "Does good ROAS establish profitability?",
         "a": "Attributed ROAS does not reveal how much revenue would disappear without the ads, or account for all product and service costs."
       }
+    ],
+    "zh": [
+      {
+        "q": "是否应该停止所有品牌关键词广告？",
+        "a": "eBay的案例并不直接得出这一结论。企业应测试本地自然搜索可见度、竞争环境、客户群体以及评估周期。"
+      },
+      {
+        "q": "良好的ROAS是否等同于盈利？",
+        "a": "归因ROAS无法揭示在没有广告的情况下会损失多少收入，也无法涵盖所有的产品和服务成本。"
+      }
     ]
   },
   "citations": {
@@ -72,6 +89,15 @@
       }
     ],
     "en": [
+      {
+        "title": "Blake, T., Nosko, C., & Tadelis, S. Consumer Heterogeneity and Paid Search Effectiveness: A Large-Scale Field Experiment",
+        "publisher": "Econometrica",
+        "url": "https://doi.org/10.3982/ECTA12423",
+        "published_at": "2015",
+        "accessed_at": "2026-12-03"
+      }
+    ],
+    "zh": [
       {
         "title": "Blake, T., Nosko, C., & Tadelis, S. Consumer Heterogeneity and Paid Search Effectiveness: A Large-Scale Field Experiment",
         "publisher": "Econometrica",
@@ -104,6 +130,18 @@
       ],
       "correctIndex": 2,
       "explanation": "Compare total outcomes across conditions. Paid clicks alone do not establish additional sales.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "如果一个对照组在广告停止后仍通过自然搜索继续购买，这说明了什么？",
+      "options": [
+        "所有广告都是无效的",
+        "必须提高出价以挽回每一次点击",
+        "部分归因收入可能反映的是既有需求",
+        "对照组已不再需要"
+      ],
+      "correctIndex": 2,
+      "explanation": "应比较不同条件下的总结果。仅凭付费点击无法确定是否产生了额外销售。",
       "diagnosticTag": "nham-lan-khai-niem"
     }
   }

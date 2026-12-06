@@ -7,35 +7,42 @@
   "reading_minutes": 7,
   "title": {
     "vi": "Volvo và Circulor: Hộ chiếu pin nối dữ liệu với vật liệu thế nào?",
-    "en": "Volvo and Circulor: Connecting Battery Data to Physical Materials"
+    "en": "Volvo and Circulor: Connecting Battery Data to Physical Materials",
+    "zh": "沃尔沃与 Circulor：将电池数据与物理材料关联"
   },
   "excerpt": {
     "vi": "Hộ chiếu pin cần theo dõi cả nguồn gốc lẫn biến đổi vật liệu. Case Volvo và Circulor giúp phân biệt lịch sử dữ liệu với bằng chứng xác thực ngoài đời.",
-    "en": "Battery passports need to follow material provenance and transformation. The Volvo and Circulor case separates a data history from evidence about physical materials."
+    "en": "Battery passports need to follow material provenance and transformation. The Volvo and Circulor case separates a data history from evidence about physical materials.",
+    "zh": "电池护照需要追踪材料的来源与转化过程。沃尔沃与 Circulor 的案例将数据历史与物理材料的证据区分开来。"
   },
   "tldr": {
     "vi": "Hộ chiếu pin liên kết định danh với dữ liệu vòng đời để các bên đánh giá nguồn gốc, sử dụng và thu hồi. Blockchain có thể hỗ trợ chia sẻ lịch sử nhưng không xác nhận dữ liệu đầu vào. Cần kiểm tra vật lý, quy tắc tách/gộp lô và trách nhiệm sửa sai.",
-    "en": "A battery passport connects identifiers to lifecycle data for provenance, use and recovery decisions. Blockchain can support a shared history but cannot validate physical inputs. Lot transformations, physical checks and correction ownership remain essential."
+    "en": "A battery passport connects identifiers to lifecycle data for provenance, use and recovery decisions. Blockchain can support a shared history but cannot validate physical inputs. Lot transformations, physical checks and correction ownership remain essential.",
+    "zh": "电池护照通过将标识符与生命周期数据连接，以支持来源追溯、使用及回收决策。区块链可以支持共享历史，但无法验证物理输入。批次转化、物理核查和修正权责依然至关重要。"
   },
   "seo": {
     "title": {
       "vi": "Hộ chiếu pin: Bài học truy xuất từ Volvo và Circulor",
-      "en": "Battery Passports: Lessons from Volvo and Circulor"
+      "en": "Battery Passports: Lessons from Volvo and Circulor",
+      "zh": "电池护照：来自沃尔沃与 Circulor 的经验教训"
     },
     "description": {
       "vi": "Từ case Volvo–Circulor và nghiên cứu hộ chiếu pin, tìm hiểu định danh, tách gộp lô, quyền dữ liệu và cách kiểm tra truy xuất vật liệu.",
-      "en": "Learn how battery passports connect identifiers, lot transformations and lifecycle data, using research and the Volvo-Circulor traceability case."
+      "en": "Learn how battery passports connect identifiers, lot transformations and lifecycle data, using research and the Volvo-Circulor traceability case.",
+      "zh": "了解电池护照如何通过研究及沃尔沃-Circulor 可追溯性案例，将标识符、批次转化和生命周期数据连接起来。"
     }
   },
   "featured_image": {
     "file": "volvo-circulor-ho-chieu-pin-cover.webp",
     "alt": {
       "vi": "Minh họa kỹ sư đối chiếu mô-đun pin với dữ liệu nguồn gốc và các chặng biến đổi vật liệu.",
-      "en": "Illustration of an engineer matching a battery module to provenance records and material transformation stages."
+      "en": "Illustration of an engineer matching a battery module to provenance records and material transformation stages.",
+      "zh": "工程师将电池模块与来源记录及材料转化阶段进行匹配的示意图。"
     },
     "caption": {
       "vi": "Minh họa khái niệm tạo bằng AI cho VNEconomics; không phải ảnh chụp triển khai thực tế.",
-      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment."
+      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment.",
+      "zh": "VNEconomics 的 AI 生成概念图；并非实际部署的照片。"
     }
   },
   "images": [],
@@ -59,6 +66,16 @@
         "q": "Does a blockchain history prove responsible material sourcing?",
         "a": "No. Supplier checks, external evidence and a reliable link between physical lots and digital records remain necessary. Incorrect inputs can still be recorded."
       }
+    ],
+    "zh": [
+      {
+        "q": "电池护照必须使用区块链吗？",
+        "a": "从概念上讲，它需要可靠的标识符和生命周期数据。架构应遵循协作、控制和成本要求；区块链只是一种可能的选择。"
+      },
+      {
+        "q": "区块链历史能否证明材料采购是负责任的？",
+        "a": "不能。供应商核查、外部证据以及物理批次与数字记录之间的可靠链接仍然是必要的。错误的输入信息依然可能被记录在案。"
+      }
     ]
   },
   "citations": {
@@ -79,6 +96,22 @@
       }
     ],
     "en": [
+      {
+        "title": "Berger, K., Schoggl, J.-P., & Baumgartner, R. J. Digital battery passports to enable circular and sustainable value chains: Conceptualization and use cases",
+        "publisher": "Journal of Cleaner Production",
+        "url": "https://doi.org/10.1016/j.jclepro.2022.131492",
+        "published_at": "2022",
+        "accessed_at": "2026-12-01"
+      },
+      {
+        "title": "Volvo Cars invests in blockchain technology firm Circulor",
+        "publisher": "Volvo Cars",
+        "url": "https://www.volvocars.com/intl/media/press-releases/694015D900D5CAE4/",
+        "published_at": "2020",
+        "accessed_at": "2026-12-01"
+      }
+    ],
+    "zh": [
       {
         "title": "Berger, K., Schoggl, J.-P., & Baumgartner, R. J. Digital battery passports to enable circular and sustainable value chains: Conceptualization and use cases",
         "publisher": "Journal of Cleaner Production",
@@ -118,6 +151,18 @@
       ],
       "correctIndex": 1,
       "explanation": "Traceability must follow transformations and the physical link, rather than merely retain an identifier.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "一个材料批次在两个工厂之间进行了拆分，什么能保持可追溯性？",
+      "options": [
+        "将旧标识符复制到每个产品上",
+        "父子批次链接、分配数量和验证证据",
+        "删除原始记录以防止重复",
+        "仅发布供应商照片"
+      ],
+      "correctIndex": 1,
+      "explanation": "可追溯性必须追踪转化过程和物理链接，而不仅仅是保留一个标识符。",
       "diagnosticTag": "bay-ky-thuat"
     }
   }

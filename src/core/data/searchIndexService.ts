@@ -47,8 +47,9 @@ export function searchHeaderIndex(
   if (tokens.length === 0) return [];
 
   const results: HeaderSearchItem[] = [];
+  const useNonVi = lang !== 'vi';
   for (const item of INDEX_WITH_NORM) {
-    const hay = lang === 'en' ? item.normEn : item.normVi;
+    const hay = useNonVi ? item.normEn : item.normVi;
     let score = 0;
     for (const tk of tokens) {
       if (hay.includes(tk)) score += 3;
@@ -56,7 +57,7 @@ export function searchHeaderIndex(
     if (score > 0) {
       results.push({
         kind: item.k,
-        title: lang === 'en' ? item.te : item.t,
+        title: useNonVi ? item.te : item.t,
         url: item.u,
         score,
       });

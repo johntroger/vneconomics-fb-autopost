@@ -7,35 +7,42 @@
   "reading_minutes": 7,
   "title": {
     "vi": "AI làm mát trung tâm dữ liệu: Tiết kiệm điện trong giới hạn an toàn",
-    "en": "AI for Data Center Cooling: Energy Savings Within Safety Limits"
+    "en": "AI for Data Center Cooling: Energy Savings Within Safety Limits",
+    "zh": "AI助力数据中心冷却：在安全限度内实现节能"
   },
   "excerpt": {
     "vi": "Kết hợp tổng quan Applied Energy với nghiên cứu triển khai của Google để xem AI học điều khiển làm mát, cách đo điện năng và lý do phải có cơ chế can thiệp.",
-    "en": "Combine an Applied Energy review with Google deployment research to examine learning-based cooling, energy measurement and operator intervention."
+    "en": "Combine an Applied Energy review with Google deployment research to examine learning-based cooling, energy measurement and operator intervention.",
+    "zh": "结合《Applied Energy》的综述与Google的部署研究，探讨基于学习的冷却控制、能源计量及人工干预。"
   },
   "tldr": {
     "vi": "AI điều khiển làm mát chọn hành động dựa trên trạng thái hệ thống và phản hồi. Mục tiêu tiết kiệm phải nằm trong giới hạn nhiệt độ, thiết bị và độ sẵn sàng. Trước khi tự động hóa, cần kiểm tra cảm biến, thử ở chế độ quan sát và so điện năng trong điều kiện tải, thời tiết tương đương.",
-    "en": "Learning-based cooling selects actions from system state and feedback. Energy objectives must respect thermal, equipment and availability limits. Validate sensors, observe recommendations first and compare energy under similar IT load and weather conditions."
+    "en": "Learning-based cooling selects actions from system state and feedback. Energy objectives must respect thermal, equipment and availability limits. Validate sensors, observe recommendations first and compare energy under similar IT load and weather conditions.",
+    "zh": "基于学习的冷却系统根据系统状态和反馈选择操作。能源目标必须遵循热力学、设备及可用性限制。应先验证传感器，观察建议后再进行对比，并在相似的IT负载和天气条件下评估能耗。"
   },
   "seo": {
     "title": {
       "vi": "AI làm mát trung tâm dữ liệu: Cách thử và đo hiệu quả",
-      "en": "AI Data Center Cooling: Testing Performance and Safety"
+      "en": "AI Data Center Cooling: Testing Performance and Safety",
+      "zh": "AI数据中心冷却：性能测试与安全保障"
     },
     "description": {
       "vi": "AI và học tăng cường cho làm mát trung tâm dữ liệu: hiểu cơ chế, đối chiếu case Google và thiết kế pilot có giới hạn an toàn.",
-      "en": "Understand AI cooling and reinforcement learning through research and the Google case, with practical guidance on baselines, constraints and pilot design."
+      "en": "Understand AI cooling and reinforcement learning through research and the Google case, with practical guidance on baselines, constraints and pilot design.",
+      "zh": "深入了解AI冷却与强化学习，通过研究与Google案例，掌握基准设定、约束条件及试点设计的实践指南。"
     }
   },
   "featured_image": {
     "file": "ai-dieu-khien-lam-mat-trung-tam-du-lieu-cover.webp",
     "alt": {
       "vi": "Minh họa kỹ sư giám sát nhiệt độ, luồng khí và đề xuất điều khiển tại trung tâm dữ liệu.",
-      "en": "Illustration of an engineer monitoring temperature, airflow and control recommendations in a data center."
+      "en": "Illustration of an engineer monitoring temperature, airflow and control recommendations in a data center.",
+      "zh": "工程师监控数据中心温度、气流和控制建议的示意图。"
     },
     "caption": {
       "vi": "Minh họa khái niệm tạo bằng AI cho VNEconomics; không phải ảnh chụp triển khai thực tế.",
-      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment."
+      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment.",
+      "zh": "由AI生成的概念插图，并非实际部署的照片。"
     }
   },
   "images": [],
@@ -59,6 +66,16 @@
         "q": "Should AI freely explore control actions?",
         "a": "No. Engineers should define the permitted actions and checks, with a route back to a validated controller when signals or outcomes become abnormal."
       }
+    ],
+    "zh": [
+      {
+        "q": "PUE降低是否证明AI实现了节能？",
+        "a": "仅凭PUE不足以证明。需综合考量绝对能耗、IT负载、天气条件、测量边界及服务质量。分母的变化可能会影响该比率。"
+      },
+      {
+        "q": "AI是否应该自由探索控制动作？",
+        "a": "不应该。工程师应定义允许的操作范围和检查机制，并在信号或结果异常时提供回退至已验证控制器的路径。"
+      }
     ]
   },
   "citations": {
@@ -79,6 +96,22 @@
       }
     ],
     "en": [
+      {
+        "title": "Kahil, H., Sharma, S., Valisuo, P., & Elmusrati, M. Reinforcement learning for data center energy efficiency optimization: A systematic literature review and research roadmap",
+        "publisher": "Applied Energy",
+        "url": "https://doi.org/10.1016/j.apenergy.2025.125734",
+        "published_at": "2025",
+        "accessed_at": "2026-12-01"
+      },
+      {
+        "title": "Lazic, N., et al. Data Center Cooling using Model-predictive Control",
+        "publisher": "NeurIPS / Google Research",
+        "url": "https://research.google/pubs/data-center-cooling-using-model-predictive-control/",
+        "published_at": "2018",
+        "accessed_at": "2026-12-01"
+      }
+    ],
+    "zh": [
       {
         "title": "Kahil, H., Sharma, S., Valisuo, P., & Elmusrati, M. Reinforcement learning for data center energy efficiency optimization: A systematic literature review and research roadmap",
         "publisher": "Applied Energy",
@@ -118,6 +151,18 @@
       ],
       "correctIndex": 1,
       "explanation": "Load and weather may explain the energy change. Compare similar conditions while maintaining operating constraints.",
+      "diagnosticTag": "ao-giac-ai"
+    },
+    "zh": {
+      "prompt": "在一个较凉爽且IT负载较低的周次中，冷却试点项目的用电量减少了。接下来应该怎么做？",
+      "options": [
+        "AI绝对更高效",
+        "归一化负载和天气条件，并在归因前检查安全性",
+        "仅发布节能百分比",
+        "取消热力学限制以进一步节能"
+      ],
+      "correctIndex": 1,
+      "explanation": "负载和天气可能是能耗变化的原因。应在保持运行约束的同时，对比相似条件下的数据。",
       "diagnosticTag": "ao-giac-ai"
     }
   }

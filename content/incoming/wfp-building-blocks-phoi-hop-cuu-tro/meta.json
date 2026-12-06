@@ -7,35 +7,42 @@
   "reading_minutes": 7,
   "title": {
     "vi": "WFP Building Blocks: Phối hợp cứu trợ mà không đánh đổi quyền riêng tư",
-    "en": "WFP Building Blocks: Coordinating Aid While Protecting Privacy"
+    "en": "WFP Building Blocks: Coordinating Aid While Protecting Privacy",
+    "zh": "WFP Building Blocks：在保护隐私的同时协调援助"
   },
   "excerpt": {
     "vi": "Building Blocks đặt ra bài toán phối hợp giữa nhiều tổ chức cứu trợ. Phân tích nghiên cứu và case WFP để thiết kế chia sẻ tối thiểu, xử lý trùng và cơ chế khiếu nại.",
-    "en": "Building Blocks addresses coordination among aid organizations. Research and the WFP case inform minimal disclosure, overlap checks and appeal mechanisms."
+    "en": "Building Blocks addresses coordination among aid organizations. Research and the WFP case inform minimal disclosure, overlap checks and appeal mechanisms.",
+    "zh": "Building Blocks 旨在解决援助组织之间的协调问题。相关研究与 WFP 的案例为最小化披露、重叠检查及申诉机制提供了参考。"
   },
   "tldr": {
     "vi": "Mạng phối hợp cứu trợ có thể hỗ trợ đối chiếu quyền lợi và giao dịch giữa tổ chức. Tuy nhiên, hai khoản hỗ trợ cho cùng một hộ chưa chắc là trùng sai. Phải xác định mục đích, thời gian và điều kiện chương trình, đồng thời bảo vệ dữ liệu và duy trì quyền xem xét thủ công.",
-    "en": "An aid network can help organizations reconcile entitlements and transactions. Two payments to one household are not automatically an error. Program purpose, timing and eligibility must be explicit, with data protection and manual review available."
+    "en": "An aid network can help organizations reconcile entitlements and transactions. Two payments to one household are not automatically an error. Program purpose, timing and eligibility must be explicit, with data protection and manual review available.",
+    "zh": "援助网络可以帮助各组织核对受助资格与交易记录。向同一家庭发放两笔款项并不一定意味着错误。必须明确项目的目的、时间周期和资格要求，并提供数据保护与人工审核机制。"
   },
   "seo": {
     "title": {
       "vi": "WFP Building Blocks: Blockchain phối hợp cứu trợ ra sao?",
-      "en": "WFP Building Blocks: Blockchain for Aid Coordination"
+      "en": "WFP Building Blocks: Blockchain for Aid Coordination",
+      "zh": "WFP Building Blocks：用于援助协调的区块链技术"
     },
     "description": {
       "vi": "Tìm hiểu WFP Building Blocks qua nghiên cứu blockchain nhân đạo: phối hợp dữ liệu, quyền riêng tư, phát hiện trùng và xử lý ngoại lệ.",
-      "en": "Examine WFP Building Blocks through humanitarian blockchain research, focusing on coordination, privacy, overlap checks and exception handling."
+      "en": "Examine WFP Building Blocks through humanitarian blockchain research, focusing on coordination, privacy, overlap checks and exception handling.",
+      "zh": "通过人道主义区块链研究审视 WFP Building Blocks，重点关注协调、隐私保护、重叠检查及异常处理机制。"
     }
   },
   "featured_image": {
     "file": "wfp-building-blocks-phoi-hop-cuu-tro-cover.webp",
     "alt": {
       "vi": "Minh họa nhân viên cứu trợ phối hợp thông tin hỗ trợ với các tổ chức qua mạng có phân quyền.",
-      "en": "Illustration of aid staff coordinating assistance information across organizations through a permissioned network."
+      "en": "Illustration of aid staff coordinating assistance information across organizations through a permissioned network.",
+      "zh": "援助人员通过许可网络协调各组织间援助信息的概念图。"
     },
     "caption": {
       "vi": "Minh họa khái niệm tạo bằng AI cho VNEconomics; không phải ảnh chụp triển khai thực tế.",
-      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment."
+      "en": "AI-generated conceptual illustration for VNEconomics; not a photograph of the actual deployment.",
+      "zh": "由 AI 生成的 VNEconomics 概念插图；并非实际部署的照片。"
     }
   },
   "images": [],
@@ -59,6 +66,16 @@
         "q": "Should a shared ledger contain full personal details?",
         "a": "Do not assume it should. Minimize data, restrict access and assess identification risks. A shared history does not require public identities."
       }
+    ],
+    "zh": [
+      {
+        "q": "向同一家庭发放两笔款项总是错误的吗？",
+        "a": "不是。不同项目可能支持不同的需求或时间段。应根据项目规则和相关证据来评估是否存在重叠。"
+      },
+      {
+        "q": "共享账本是否应该包含完整的个人详细信息？",
+        "a": "不要默认应该包含。应最小化数据量、限制访问权限并评估身份识别风险。共享历史记录并不需要公开身份信息。"
+      }
     ]
   },
   "citations": {
@@ -79,6 +96,22 @@
       }
     ],
     "en": [
+      {
+        "title": "Baharmand, H., Saeed, N., Comes, T., & Lauras, M. Developing a framework for designing humanitarian blockchain projects",
+        "publisher": "Computers in Industry",
+        "url": "https://doi.org/10.1016/j.compind.2021.103487",
+        "published_at": "2021",
+        "accessed_at": "2026-12-01"
+      },
+      {
+        "title": "How the Building Blocks blockchain network is transforming humanitarian aid",
+        "publisher": "WFP / UN Innovation Network",
+        "url": "https://www.uninnovation.network/blog/how-the-building-blocks-blockchain-network-is-transforming-humanitarian-aid",
+        "published_at": "2026-02-28",
+        "accessed_at": "2026-12-01"
+      }
+    ],
+    "zh": [
       {
         "title": "Baharmand, H., Saeed, N., Comes, T., & Lauras, M. Developing a framework for designing humanitarian blockchain projects",
         "publisher": "Computers in Industry",
@@ -118,6 +151,18 @@
       ],
       "correctIndex": 3,
       "explanation": "An identity match does not establish an improper duplicate. Program rules and exception handling must guide decisions.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "如果系统发现某个家庭从另一个组织获得了援助，最佳应对措施是什么？",
+      "options": [
+        "自动拒绝所有新的援助申请",
+        "公开身份信息以供公开核查",
+        "删除之前的付款记录",
+        "核实目的、周期和规则，并在必要时进行人工审核"
+      ],
+      "correctIndex": 3,
+      "explanation": "身份匹配并不代表存在不正当的重复领取。决策必须以项目规则和异常处理流程为指导。",
       "diagnosticTag": "nham-lan-khai-niem"
     }
   }

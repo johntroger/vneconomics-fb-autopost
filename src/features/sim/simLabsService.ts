@@ -260,7 +260,7 @@ export function executeTestnetSwap(params: {
   fromAddress: string;
   txHash: string;
 }): { ok: boolean; message: string; record?: TestnetSwapRecord } {
-  const isEn = getLanguage() === 'en';
+  const isEn = getLanguage() !== 'vi';
   if (!hasRegisteredAccount()) {
     return {
       ok: false,
@@ -491,7 +491,7 @@ export function stakeSandboxDefiPool(params: {
   message: string;
   stakes: DefiStakePosition[];
 } {
-  const isEn = getLanguage() === 'en';
+  const isEn = getLanguage() !== 'vi';
   const amount = Math.round(params.amountVne);
   const current = getDefiStakes();
   if (amount < 10 || amount > 500) {
@@ -541,7 +541,7 @@ export function harvestSandboxDefiStake(stakeId: string): {
   message: string;
   stakes: DefiStakePosition[];
 } {
-  const isEn = getLanguage() === 'en';
+  const isEn = getLanguage() !== 'vi';
   const stakes = getDefiStakes();
   const target = stakes.find((s) => s.id === stakeId && s.mode === 'sandbox');
   if (!target) {
@@ -584,7 +584,7 @@ export function recordOnChainDefiStake(params: {
   message: string;
   stakes: DefiStakePosition[];
 } {
-  const isEn = getLanguage() === 'en';
+  const isEn = getLanguage() !== 'vi';
   const cleanTx = params.txHash.trim();
   const current = getDefiStakes();
   if (cleanTx.length < 16) {
@@ -645,7 +645,7 @@ export function harvestOnChainDefiStake(params: {
   message: string;
   stakes: DefiStakePosition[];
 } {
-  const isEn = getLanguage() === 'en';
+  const isEn = getLanguage() !== 'vi';
   const stakes = getDefiStakes();
   const target = stakes.find((s) => s.id === params.stakeId);
   if (!target) return { ok: false, message: 'Stake not found.', stakes };
@@ -845,7 +845,7 @@ export function recordOnChainDaoVote(params: {
   message: string;
   proposals: DaoProposalItem[];
 } {
-  const isEn = getLanguage() === 'en';
+  const isEn = getLanguage() !== 'vi';
   const proposals = getDaoProposals();
   const target = proposals.find((p) => p.id === params.proposalId);
   if (!target) return { ok: false, message: 'Proposal not found.', proposals };
@@ -907,7 +907,7 @@ export function recordOnChainDaoProposal(params: {
   message: string;
   proposals: DaoProposalItem[];
 } {
-  const isEn = getLanguage() === 'en';
+  const isEn = getLanguage() !== 'vi';
   const cleanTx = params.txHash.trim();
   if (cleanTx.length < 16) {
     return {
