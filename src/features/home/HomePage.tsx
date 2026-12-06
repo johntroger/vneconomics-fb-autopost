@@ -46,9 +46,10 @@ const INVESTING_RATES_IFRAME_VI =
 
 const QUICK_SEARCH_TOPICS_VI = ['Cardano', 'Lãi suất', 'AI Agent', 'Kinh tế lượng', 'DeFi'];
 const QUICK_SEARCH_TOPICS_EN = ['Cardano', 'Interest Rates', 'AI Agent', 'Econometrics', 'DeFi'];
+const QUICK_SEARCH_TOPICS_ZH = ['Cardano', '银行利率', 'AI 智能体', '计量经济学', 'DeFi'];
 
 export const HomePage: React.FC = () => {
-  const { lang, isEn, t } = useTranslation();
+  const { lang, isEn, isZh, t } = useTranslation();
   const [globalQuery, setGlobalQuery] = useState('');
   const [selectedPillarFilter, setSelectedPillarFilter] = useState<string>('all');
 
@@ -112,7 +113,46 @@ export const HomePage: React.FC = () => {
           ).toFixed(2)
         : '6.65';
 
-    return isEn
+    return isZh
+      ? [
+          {
+            title: '黄金价格与 SJC 价差',
+            desc: '实时 SJC、9999、DOJI、PNJ 金价与国际 XAU/USD 溢价追踪。',
+            path: '/gia-vang/',
+            metric: `${sjcM}M VND`,
+          },
+          {
+            title: '越南与全球股市',
+            desc: '追踪 VN-Index、VN30、S&P 500 指数与定投复利计算。',
+            path: '/gia-chung-khoan/',
+            metric: 'HOSE · SPX',
+          },
+          {
+            title: '外汇汇率与实时换算',
+            desc: 'Vietcombank 官方外汇牌价与跨境支付手续费估算。',
+            path: '/ty-gia-ngoai-te/',
+            metric: `${usdVnd} VND`,
+          },
+          {
+            title: '30+ 银行存款利率',
+            desc: '对比 30+ 商业银行定期存款利率与实际通胀后收益。',
+            path: '/lai-suat-ngan-hang/',
+            metric: `最高 ${top12m}%`,
+          },
+          {
+            title: '房贷利率与压力测试',
+            desc: '模拟优惠期与浮动利率还款、DTI 负债率与加息冲击测试。',
+            path: '/lai-suat-vay-ngan-hang/',
+            metric: `均值 ${big4Loan}%`,
+          },
+          {
+            title: '加密货币与 Cardano 行情',
+            desc: 'BTC、ETH、ADA 实时 WebSocket 行情与恐慌贪婪情绪指数。',
+            path: '/gia-crypto/',
+            metric: `BTC $${btcPrice}`,
+          },
+        ]
+      : isEn
       ? [
           {
             title: 'Gold Price & SJC Spread',
@@ -189,11 +229,50 @@ export const HomePage: React.FC = () => {
             metric: `BTC $${btcPrice}`,
           },
         ];
-  }, [bundle, isEn]);
+  }, [bundle, isEn, isZh]);
 
   const youtubePlaylists = useMemo(
     () =>
-      isEn
+      isZh
+        ? [
+            {
+              videoId: 'r1zDigw12Pc',
+              title: '区块链与数字资产深度研讨',
+              url: 'https://www.youtube.com/watch?v=r1zDigw12Pc&list=PLKmW2URrf3HiMYN-14KxN2DD0kbZvHW8K',
+              tag: '区块链与 Web3',
+            },
+            {
+              videoId: '-FFQdJ3918M',
+              title: '数字营销免费系统课程系列',
+              url: 'https://www.youtube.com/watch?v=-FFQdJ3918M&list=PLKmW2URrf3HjXe1Xv5nUlyBtuPmyE8lSt',
+              tag: '数字营销',
+            },
+            {
+              videoId: 'RlKSfx5OcQ0',
+              title: '人工智能 (AI) 商业应用简报',
+              url: 'https://www.youtube.com/watch?v=RlKSfx5OcQ0&list=PLKmW2URrf3Hh4o8hGOb9Z9M04Vg7nov4T',
+              tag: '人工智能',
+            },
+            {
+              videoId: 'VwcCdML5-5w',
+              title: '大数据分析与商业建模实战',
+              url: 'https://www.youtube.com/watch?v=VwcCdML5-5w&list=PLKmW2URrf3HitmfhJco6YyVL9eesLBx51',
+              tag: '大数据与分析',
+            },
+            {
+              videoId: 'M5lbUYuPHJI',
+              title: '企业数字化转型战略',
+              url: 'https://www.youtube.com/watch?v=M5lbUYuPHJI&list=PLKmW2URrf3HgLlHjocd0vZCdCaXl9v_7B',
+              tag: '数字化转型',
+            },
+            {
+              videoId: 'BTZ_ZRHwLI8',
+              title: '数字经济理论与宏观经济探讨',
+              url: 'https://www.youtube.com/watch?v=BTZ_ZRHwLI8&list=PLKmW2URrf3HidKwSgbUfdqp0mJkGN5SgG',
+              tag: '数字经济与宏观',
+            },
+          ]
+        : isEn
         ? [
             {
               videoId: 'r1zDigw12Pc',
@@ -270,12 +349,69 @@ export const HomePage: React.FC = () => {
               tag: 'Kinh tế số & Vĩ mô',
             },
           ],
-    [isEn],
+    [isEn, isZh],
   );
 
   const vibecodeProjects = useMemo(
     () =>
-      isEn
+      isZh
+        ? [
+            {
+              title: 'VNEconomics 商店与 AI VibeCode 实验室',
+              desc: 'AI 软件工程实战枢纽，分享生产级模板、数字产品与开源代码库。',
+              url: 'https://store.vneconomics.com/',
+              domain: 'store.vneconomics.com',
+              image: 'https://vneconomics.com/wp-content/uploads/2026/10/vibelab-banner-square-qr-800x800.png',
+              monogram: 'VS',
+              badge: 'Store & VibeCode',
+            },
+            {
+              title: '在线考试与能力测评平台',
+              desc: '面向数字经济、金融与区块链课程的标准化在线题库与能力测评门户。',
+              url: 'https://staging-store.vneconomics.com/',
+              domain: 'staging-store.vneconomics.com',
+              image: '',
+              monogram: 'EX',
+              badge: '在线测评平台',
+            },
+            {
+              title: '经管学生数字营销实战站',
+              desc: '专为经济与商科学生打造的数字营销、SEO、内容策略与增长案例库。',
+              url: 'https://marketing2student.com/',
+              domain: 'marketing2student.com',
+              image: '',
+              monogram: 'M2S',
+              badge: 'Marketing Edu',
+            },
+            {
+              title: 'AI 与区块链智慧农业平台',
+              desc: '融合物联网遥测、AI 作物诊断与区块链溯源的现代智慧农业知识平台。',
+              url: 'https://yeutrongcay.com/',
+              domain: 'yeutrongcay.com',
+              image: 'https://vneconomics.com/wp-content/uploads/2026/11/yeutrongcay-nong-nghiep-so-1.jpg',
+              monogram: 'YTC',
+              badge: 'AgriTech & Web3',
+            },
+            {
+              title: '免费 AI 雅思 (IELTS) 智能备考平台',
+              desc: '覆盖雅思听说读写 4 项技能，提供即时 AI 批改与个性化提分诊断。',
+              url: 'https://ielts-practice-vietnamese.vercel.app/',
+              domain: 'ielts-practice-vietnamese.vercel.app',
+              image: 'https://vneconomics.com/wp-content/uploads/2026/10/ielts-practice-vietnamese.vercel.app_-800x800.jpg',
+              monogram: 'IE',
+              badge: 'EdTech AI',
+            },
+            {
+              title: '科研术语词典与期刊核验工具',
+              desc: '快速查询定量研究方法论核心概念，并核验 Q1/Scopus 学术期刊诚信度。',
+              url: 'https://vnresearch-dictionary.vercel.app/',
+              domain: 'vnresearch-dictionary.vercel.app',
+              image: 'https://vneconomics.com/wp-content/uploads/2026/10/academic-modern-1080x1080-1-800x800.png',
+              monogram: 'VR',
+              badge: 'Academic Tool',
+            },
+          ]
+        : isEn
         ? [
             {
               title: 'VNEconomics Store & AI VibeCode Lab',
@@ -388,12 +524,33 @@ export const HomePage: React.FC = () => {
               badge: 'Academic Tool',
             },
           ],
-    [isEn],
+    [isEn, isZh],
   );
 
   const intlFeeds = useMemo(
     () =>
-      isEn
+      isZh
+        ? [
+            {
+              title: '大宗商品与越南宏观数据 (World Bank)',
+              desc: '世界银行官方越南 GDP、CPI 通胀、FDI 流入及布伦特原油基准行情。',
+              href: '/thi-truong/vi-mo-hang-hoa/',
+              internal: true,
+            },
+            {
+              title: 'Investing.com 全球财经快讯',
+              desc: '全球宏观经济日历、主权债券收益率与各国央行货币政策动向。',
+              href: 'https://www.investing.com/',
+              internal: false,
+            },
+            {
+              title: '全球链上 DeFi 锁仓量 (TVL) 排名',
+              desc: '实时追踪 Ethereum、Solana、Base 与 Cardano 等多链流动性资金流向。',
+              href: '/thi-truong/defi-onchain/',
+              internal: true,
+            },
+          ]
+        : isEn
         ? [
             {
               title: 'Commodities & Vietnam Macro (World Bank)',
@@ -434,7 +591,7 @@ export const HomePage: React.FC = () => {
               internal: true,
             },
           ],
-    [isEn],
+    [isEn, isZh],
   );
 
   const unifiedSearch = useMemo(() => {
@@ -470,7 +627,11 @@ export const HomePage: React.FC = () => {
   }, [globalQuery, allPosts, allCourses, allProducts, allGlossary]);
 
   const ratesIframeUrl = isEn ? INVESTING_RATES_IFRAME_EN : INVESTING_RATES_IFRAME_VI;
-  const quickSearchTopics = isEn ? QUICK_SEARCH_TOPICS_EN : QUICK_SEARCH_TOPICS_VI;
+  const quickSearchTopics = isZh
+    ? QUICK_SEARCH_TOPICS_ZH
+    : isEn
+      ? QUICK_SEARCH_TOPICS_EN
+      : QUICK_SEARCH_TOPICS_VI;
 
   useSEO({
     title: tx({ vi: "VNEconomics · Tri thức Kinh tế số, Blockchain, AI & Dữ liệu lớn", en: "VNEconomics · Digital Economy, Blockchain, AI & Big Data Research", zh: "VNEconomics · 数字经济、区块链、AI 与大数据研究" }),
@@ -677,9 +838,11 @@ export const HomePage: React.FC = () => {
           <div className="rounded-2xl border border-editorial-teal/40 bg-paper-50 dark:bg-ink-900 p-5 sm:p-6 shadow-sm space-y-4">
             <div className="flex items-center justify-between border-b border-paper-200 dark:border-ink-800 pb-3">
               <span className="text-xs font-semibold text-ink-700 dark:text-ink-300">
-                {isEn
-                  ? `Found ${unifiedSearch.total} results for "${globalQuery}"`
-                  : `Tìm thấy ${unifiedSearch.total} kết quả cho “${globalQuery}”`}
+                {tx({
+                  vi: `Tìm thấy ${unifiedSearch.total} kết quả cho “${globalQuery}”`,
+                  en: `Found ${unifiedSearch.total} results for "${globalQuery}"`,
+                  zh: `找到 ${unifiedSearch.total} 条与 “${globalQuery}” 相关的结果`,
+                })}
               </span>
               <button
                 type="button"
@@ -692,9 +855,11 @@ export const HomePage: React.FC = () => {
 
             {unifiedSearch.total === 0 ? (
               <p className="text-xs text-ink-600 dark:text-ink-400">
-                {isEn
-                  ? `No exact match for "${globalQuery}". Ask directly in `
-                  : `Chưa có tài liệu khớp chính xác với “${globalQuery}”. Bạn có thể đặt câu hỏi trực tiếp tại `}
+                {tx({
+                  vi: `Chưa có tài liệu khớp chính xác với “${globalQuery}”. Bạn có thể đặt câu hỏi trực tiếp tại `,
+                  en: `No exact match for "${globalQuery}". Ask directly in `,
+                  zh: `未找到与 “${globalQuery}” 精确匹配的资料。您可以直接前往询问 `,
+                })}
                 <Link to="/ai-lab/" className="text-editorial-teal font-semibold hover:underline">
                   {tx({ vi: "Trợ lý AI cá nhân", en: "Personal AI Assistant", zh: "个人 AI 助手" })}
                 </Link>
@@ -971,9 +1136,11 @@ export const HomePage: React.FC = () => {
                 to="/hoc-vien/"
                 className="text-xs sm:text-sm font-semibold text-editorial-teal hover:underline"
               >
-                {isEn
-                  ? `View all ${stats.courses} courses →`
-                  : `Xem tất cả ${stats.courses} khóa học →`}
+                {tx({
+                  vi: `Xem tất cả ${stats.courses} khóa học →`,
+                  en: `View all ${stats.courses} courses →`,
+                  zh: `查看全部 ${stats.courses} 门课程 →`,
+                })}
               </Link>
             </div>
 
@@ -1055,9 +1222,11 @@ export const HomePage: React.FC = () => {
                 to="/thu-vien-sach/"
                 className="text-xs sm:text-sm font-semibold text-editorial-teal hover:underline"
               >
-                {isEn
-                  ? `Explore all ${allProducts.length} publications →`
-                  : `Khám phá ${allProducts.length} tài liệu →`}
+                {tx({
+                  vi: `Khám phá ${allProducts.length} tài liệu →`,
+                  en: `Explore all ${allProducts.length} publications →`,
+                  zh: `探索全部 ${allProducts.length} 本数字出版物 →`,
+                })}
               </Link>
             </div>
 
@@ -1253,9 +1422,11 @@ export const HomePage: React.FC = () => {
             to="/tu-dien/"
             className="text-xs sm:text-sm font-semibold text-editorial-teal hover:underline shrink-0"
           >
-            {isEn
-              ? `${stats.glossary_terms} Defined Terms →`
-              : `Từ điển ${stats.glossary_terms} thuật ngữ →`}
+            {tx({
+              vi: `Từ điển ${stats.glossary_terms} thuật ngữ →`,
+              en: `${stats.glossary_terms} Defined Terms →`,
+              zh: `词典收录 ${stats.glossary_terms} 条专业术语 →`,
+            })}
           </Link>
         </div>
 

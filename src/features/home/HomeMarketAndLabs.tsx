@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from '../../core/i18n/index.ts';
 import {
   Activity,
   ArrowUpRight,
@@ -94,6 +95,8 @@ export const HomeLiveMarketBar: React.FC<{
   isEn: boolean;
   label: string;
 }> = ({ bundle, wsConnected, isEn, label }) => {
+  const { lang } = useTranslation();
+  const isZh = lang === 'zh';
   const items = useMemo(() => {
     const btc = bundle.crypto.tickers.BTCUSDT;
     const ada = bundle.crypto.tickers.ADAUSDT;
@@ -108,7 +111,7 @@ export const HomeLiveMarketBar: React.FC<{
       {
         path: '/gia-vang/',
         name: tx({ vi: "Vàng SJC", en: "SJC Gold", zh: "SJC 金条" }),
-        value: isEn ? `${sjcMillion.toFixed(1)}M VND` : `${sjcMillion.toFixed(2)} tr/lượng`,
+        value: isZh ? `${sjcMillion.toFixed(1)}M VND` : isEn ? `${sjcMillion.toFixed(1)}M VND` : `${sjcMillion.toFixed(2)} tr/lượng`,
         delta: bundle.gold.xauChange24h,
       },
       {
@@ -142,7 +145,7 @@ export const HomeLiveMarketBar: React.FC<{
         delta: null as number | null,
       },
     ];
-  }, [bundle, isEn]);
+  }, [bundle, isEn, isZh]);
 
   return (
     <section
@@ -210,9 +213,56 @@ export const HomeLiveMarketBar: React.FC<{
 };
 
 export const HomeInteractiveLabsBento: React.FC<{ isEn: boolean }> = ({ isEn }) => {
+  const { lang } = useTranslation();
+  const isZh = lang === 'zh';
   const sixSpecializedLabs = useMemo(
     () =>
-      isEn
+      isZh
+        ? [
+            {
+              to: '/mo-phong/san-vi-mo/',
+              icon: BarChart3,
+              tag: '6 大机构量化模型',
+              title: '量化宏观与投资组合实验室',
+              desc: '运用马科维茨 MPT、参数法 VaR/CVaR、蒙特卡洛 GBM 与凯利公式进行资产压力测试。',
+            },
+            {
+              to: '/mo-phong/hoi-dong-khoa-hoc/',
+              icon: Scale,
+              tag: 'Q1 同行评审 · APA 7',
+              title: '学术同行评审委员会',
+              desc: '审计参考文献、检验心理测量效度 (CR、AVE、HTMT)，并模拟 4 轮国际期刊审稿。',
+            },
+            {
+              to: '/mo-phong/ai-data-lab/',
+              icon: BrainCircuit,
+              tag: 'MLOps · Agentic RAG',
+              title: 'AI 智能体与计量数据实验室',
+              desc: '识别时间序列前视泄漏、优化 ROC/AUC 利润阈值并落地 AI 技能包。',
+            },
+            {
+              to: '/mo-phong/marketing-sim/',
+              icon: Layers,
+              tag: 'MMM · Shapley 归因',
+              title: '数字营销 ROI 竞技场',
+              desc: '按饱和曲线分配 5000 万虚拟广告预算、运行 A/B 测试并规避 POAS 利润陷阱。',
+            },
+            {
+              to: '/du-bao/',
+              icon: Target,
+              tag: '测试网预言机',
+              title: '概率预测市场',
+              desc: '使用零成本测试网签名预测宏观经济、加密货币与央行政策走向。',
+            },
+            {
+              to: '/luyen-tap/',
+              icon: Sparkles,
+              tag: 'SM-2 主动回忆',
+              title: '实战练习场与错题库',
+              desc: '通过间隔重复闪卡 (SM-2) 与诊断型理解测验掌握核心经济与技术概念。',
+            },
+          ]
+        : isEn
         ? [
             {
               to: '/mo-phong/san-vi-mo/',
@@ -301,10 +351,19 @@ export const HomeInteractiveLabsBento: React.FC<{ isEn: boolean }> = ({ isEn }) 
               desc: 'Ôn luyện kiến thức qua Flashcard lặp lại ngắt quãng (SM-2) và trắc nghiệm phân tích chuyên sâu.',
             },
           ],
-    [isEn],
+    [isEn, isZh],
   );
 
-  const exchangePills = isEn
+  const exchangePills = isZh
+    ? [
+        { label: 'VN30 与纳斯达克股票', to: '/mo-phong/san-chung-khoan/' },
+        { label: '实时加密货币 (BTC/ADA)', to: '/mo-phong/san-crypto/' },
+        { label: '黄金与大宗商品', to: '/mo-phong/san-hang-hoa/' },
+        { label: '银行间外汇交易台', to: '/mo-phong/san-ngoai-hoi/' },
+        { label: '碳信用交易所 (ESG)', to: '/mo-phong/san-tin-chi-carbon/' },
+        { label: '链上 DeFi 与 DAO 治理', to: '/mo-phong/defi-lab/' },
+      ]
+    : isEn
     ? [
         { label: 'VN30 & NASDAQ Equities', to: '/mo-phong/san-chung-khoan/' },
         { label: 'Live Crypto (BTC/ADA)', to: '/mo-phong/san-crypto/' },
