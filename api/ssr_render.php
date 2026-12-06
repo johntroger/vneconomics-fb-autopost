@@ -747,8 +747,16 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             ];
 
             if ($slug === 'founder') {
-                $title = 'ThS. Trần Thanh Tùng (MBA) — Nhà sáng lập & Quản trị | VNEconomics';
-                $desc = 'Hồ sơ học thuật & chuyên môn của ThS. Trần Thanh Tùng — Phó Trưởng Bộ môn Kinh tế số (ĐH Nguyễn Tất Thành) và Nhà sáng lập nền tảng VNEconomics (ORCID: 0009-0003-9206-916X).';
+                if ($isZh) {
+                    $title = '陈青松硕士 (MBA) — 创始人兼管理员 | VNEconomics';
+                    $desc = '陈青松硕士 (Tran Thanh Tung, MBA) 的学术与行业履历 — 阮必成大学 (NTTU) 数字经济系副主任兼 VNEconomics 创始人 (ORCID: 0009-0003-9206-916X)。';
+                } elseif ($isEn) {
+                    $title = 'Tran Thanh Tung, MBA — Founder & Admin | VNEconomics';
+                    $desc = 'Academic & industry profile of Tran Thanh Tung, MBA — Deputy Head of Digital Economics Department at NTTU and Founder of VNEconomics (ORCID: 0009-0003-9206-916X).';
+                } else {
+                    $title = 'ThS. Trần Thanh Tùng (MBA) — Nhà sáng lập & Quản trị | VNEconomics';
+                    $desc = 'Hồ sơ học thuật & chuyên môn của ThS. Trần Thanh Tùng — Phó Trưởng Bộ môn Kinh tế số (ĐH Nguyễn Tất Thành) và Nhà sáng lập nền tảng VNEconomics (ORCID: 0009-0003-9206-916X).';
+                }
                 $ogImage = $baseUrl . '/founder-tran-thanh-tung.jpg';
                 $schemas[] = [
                     '@context'    => 'https://schema.org',

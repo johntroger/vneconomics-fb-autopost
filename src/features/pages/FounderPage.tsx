@@ -21,12 +21,19 @@ import { tx } from '../../core/i18n/i18nService.ts';
 
 interface TimelineEntry {
   period: string;
+  periodZh?: string;
   roleVi: string;
   roleEn: string;
+  roleZh: string;
   org: string;
+  orgEn?: string;
+  orgZh?: string;
   deptVi: string;
   deptEn: string;
+  deptZh: string;
   location: string;
+  locationEn?: string;
+  locationZh?: string;
   url?: string;
   current?: boolean;
 }
@@ -35,10 +42,13 @@ interface EducationEntry {
   period: string;
   degreeVi: string;
   degreeEn: string;
+  degreeZh: string;
   schoolVi: string;
   schoolEn: string;
+  schoolZh: string;
   facultyVi: string;
   facultyEn: string;
+  facultyZh: string;
   ror: string;
 }
 
@@ -46,9 +56,13 @@ interface WorkEntry {
   year: string;
   typeVi: string;
   typeEn: string;
+  typeZh: string;
   title: string;
+  titleEn?: string;
+  titleZh?: string;
   venueVi: string;
   venueEn: string;
+  venueZh: string;
   doi?: string;
   issn?: string;
   url?: string;
@@ -57,33 +71,52 @@ interface WorkEntry {
 const CAREER_TIMELINE: TimelineEntry[] = [
   {
     period: '10/2025 – Nay',
+    periodZh: '2025年10月 – 至今',
     roleVi: 'Phó Trưởng Bộ môn Kinh tế số',
     roleEn: 'Deputy Head of Digital Economics Department',
+    roleZh: '数字经济系副主任',
     org: 'Trường Đại học Nguyễn Tất Thành (NTTU)',
+    orgEn: 'Nguyen Tat Thanh University (NTTU)',
+    orgZh: '阮必成大学 (NTTU)',
     deptVi: 'Bộ môn Kinh tế số, Khoa Quản trị Kinh doanh',
     deptEn: 'Digital Economics Department, Faculty of Business Administration',
+    deptZh: '工商管理学院数字经济系',
     location: 'TP. Hồ Chí Minh, Việt Nam',
+    locationEn: 'Ho Chi Minh City, Vietnam',
+    locationZh: '越南胡志明市',
     url: 'https://fba.ntt.edu.vn/kinh-te-so/',
     current: true,
   },
   {
     period: '08/2022 – Nay',
+    periodZh: '2022年08月 – 至今',
     roleVi: 'Giảng viên cơ hữu ngành Digital Marketing',
     roleEn: 'Full-time Lecturer in Digital Marketing',
+    roleZh: '数字营销专业全职讲师',
     org: 'Trường Đại học Nguyễn Tất Thành (NTTU)',
+    orgEn: 'Nguyen Tat Thanh University (NTTU)',
+    orgZh: '阮必成大学 (NTTU)',
     deptVi: 'Khoa Quản trị Kinh doanh',
     deptEn: 'Faculty of Business Administration',
+    deptZh: '工商管理学院',
     location: 'TP. Hồ Chí Minh, Việt Nam',
+    locationEn: 'Ho Chi Minh City, Vietnam',
+    locationZh: '越南胡志明市',
     current: true,
   },
   {
     period: '02/2021 – Nay',
+    periodZh: '2021年02月 – 至今',
     roleVi: 'Nhà sáng lập & Biên tập viên (Founder & Editor)',
     roleEn: 'Founder & Editor',
+    roleZh: '创始人兼主编 (Founder & Editor)',
     org: 'VNEconomics',
     deptVi: 'Nền tảng Nghiên cứu & Giáo dục Mở về Kinh tế số',
     deptEn: 'Research & Educational Platform',
+    deptZh: '数字经济开放研究与教育平台',
     location: 'TP. Hồ Chí Minh, Việt Nam',
+    locationEn: 'Ho Chi Minh City, Vietnam',
+    locationZh: '越南胡志明市',
     url: 'https://vneconomics.com',
     current: true,
   },
@@ -91,37 +124,57 @@ const CAREER_TIMELINE: TimelineEntry[] = [
     period: '11/2021 – 06/2022',
     roleVi: 'Chuyên viên Cao cấp Digital Marketing',
     roleEn: 'Senior Digital Marketing Specialist',
+    roleZh: '高级数字营销专员',
     org: 'KPMG Vietnam',
     deptVi: 'Phòng Marketing & Truyền thông',
     deptEn: 'Marketing & Communications',
+    deptZh: '市场与传播部',
     location: 'TP. Hồ Chí Minh, Việt Nam',
+    locationEn: 'Ho Chi Minh City, Vietnam',
+    locationZh: '越南胡志明市',
   },
   {
     period: '11/2020 – 11/2021',
     roleVi: 'Chuyên viên Digital Marketing & Đối tác',
     roleEn: 'Digital Marketing & Association Specialist',
+    roleZh: '数字营销与合作伙伴专员',
     org: 'Công ty Cổ phần VeXeRe',
+    orgEn: 'VeXeRe JSC',
+    orgZh: 'VeXeRe 股份公司',
     deptVi: 'Phòng Marketing (SaaS & Platform)',
     deptEn: 'Marketing Department (SaaS & Platform)',
+    deptZh: '市场部 (SaaS 与平台业务)',
     location: 'TP. Hồ Chí Minh, Việt Nam',
+    locationEn: 'Ho Chi Minh City, Vietnam',
+    locationZh: '越南胡志明市',
   },
   {
     period: '10/2017 – 04/2020',
     roleVi: 'Chuyên viên Hoạch định Digital Cao cấp',
     roleEn: 'Senior Digital Planning Officer',
+    roleZh: '高级数字策划专员',
     org: 'Công ty Cho thuê Tài chính Quốc tế Chailease',
+    orgEn: 'Chailease International Leasing',
+    orgZh: '中租迪和国际融资租赁公司 (Chailease)',
     deptVi: 'Phòng Marketing & Hoạch định',
     deptEn: 'Marketing & Planning Department',
+    deptZh: '市场与策划部',
     location: 'TP. Hồ Chí Minh, Việt Nam',
+    locationEn: 'Ho Chi Minh City, Vietnam',
+    locationZh: '越南胡志明市',
   },
   {
     period: '12/2016 – 09/2017',
     roleVi: 'Chuyên viên Marketing',
     roleEn: 'Marketing Executive',
+    roleZh: '市场营销专员',
     org: 'Prime Group',
     deptVi: 'Phòng Marketing',
     deptEn: 'Marketing Department',
+    deptZh: '市场部',
     location: 'TP. Hồ Chí Minh, Việt Nam',
+    locationEn: 'Ho Chi Minh City, Vietnam',
+    locationZh: '越南胡志明市',
   },
 ];
 
@@ -130,20 +183,26 @@ const EDUCATION_LIST: EducationEntry[] = [
     period: '2014 – 2017',
     degreeVi: 'Thạc sĩ Quản trị Kinh doanh (MBA)',
     degreeEn: 'Master of Business Administration (MBA) in Business Administration & Management',
+    degreeZh: '工商管理硕士 (MBA)',
     schoolVi: 'Đại học Kinh tế TP. Hồ Chí Minh (UEH)',
     schoolEn: 'University of Economics Ho Chi Minh City (UEH)',
+    schoolZh: '胡志明市经济大学 (UEH)',
     facultyVi: 'Khoa Quản trị',
     facultyEn: 'School of Business Administration',
+    facultyZh: '管理学院',
     ror: 'https://ror.org/010yce376',
   },
   {
     period: '2010 – 2014',
     degreeVi: 'Cử nhân Quản trị Kinh doanh (BBA)',
     degreeEn: 'Bachelor of Business Administration & Management',
+    degreeZh: '工商管理学士 (BBA)',
     schoolVi: 'Đại học Kinh tế TP. Hồ Chí Minh (UEH)',
     schoolEn: 'University of Economics Ho Chi Minh City (UEH)',
+    schoolZh: '胡志明市经济大学 (UEH)',
     facultyVi: 'Khoa Quản trị',
     facultyEn: 'School of Business Administration',
+    facultyZh: '管理学院',
     ror: 'https://ror.org/010yce376',
   },
 ];
@@ -153,26 +212,38 @@ const SELECTED_WORKS: WorkEntry[] = [
     year: '2026',
     typeVi: 'Sách chuyên khảo',
     typeEn: 'Book',
+    typeZh: '学术专著',
     title: 'Thập kỷ Tài sản số Việt Nam: Pháp lý, Quản trị, Giáo dục, Marketing',
+    titleEn: 'Vietnam Digital Asset Decade: Legal, Governance, Education & Marketing',
+    titleZh: '越南数字资产十年：法律、治理、教育与营销',
     venueVi: 'Thư viện Tri thức VNEconomics',
     venueEn: 'VNEconomics Digital Library',
+    venueZh: 'VNEconomics 数字知识库',
     url: 'https://vneconomics.com/product/thap-ky-tai-san-so-viet-nam-phap-ly-quan-tri-giao-duc-marketing/',
   },
   {
     year: '2023',
     typeVi: 'Chương sách giáo trình',
     typeEn: 'Book Chapter',
+    typeZh: '教材章节',
     title: 'Chapter 9: Digital Marketing',
+    titleEn: 'Chapter 9: Digital Marketing',
+    titleZh: '第 9 章：数字营销 (Digital Marketing)',
     venueVi: 'Principles of Marketing (Giáo trình Nguyên lý Marketing)',
     venueEn: 'Principles of Marketing (University Textbook)',
+    venueZh: '《营销学原理》（高校教材）',
   },
   {
     year: '2022',
     typeVi: 'Bài báo khoa học',
     typeEn: 'Journal Article',
+    typeZh: '期刊论文',
     title: 'Ứng dụng mạng xã hội trong việc định hướng dư luận sinh viên tại các trường đại học ở Việt Nam',
+    titleEn: 'Applying Social Media in Shaping Student Public Opinion at Universities in Vietnam',
+    titleZh: '社交媒体在引导越南高校学生舆论中的应用研究',
     venueVi: 'Tạp chí Khoa học và Công nghệ - Trường Đại học Nguyễn Tất Thành',
     venueEn: 'Journal of Science and Technology - Nguyen Tat Thanh University',
+    venueZh: '《阮必成大学科学与技术期刊》',
     doi: '10.55401/75z0j675',
     issn: '2615-9015',
     url: 'https://jst.ntt.edu.vn/index.php/jst/article/view/80',
@@ -191,8 +262,20 @@ const RESEARCH_KEYWORDS = [
   'Higher Education Accreditation',
 ];
 
+const RESEARCH_KEYWORDS_ZH = [
+  '数字营销 (Digital Marketing)',
+  '数字经济 (Digital Economy)',
+  '电子商务 (E-Commerce)',
+  '消费者行为学 (Consumer Behavior)',
+  '社交媒体营销 (Social Media Marketing)',
+  '搜索引擎优化 (SEO/GEO)',
+  '区块链与数字资产 (Blockchain)',
+  'AI 与营销自动化 (Marketing Automation)',
+  '高等教育质量认证',
+];
+
 export const FounderPage: React.FC = () => {
-  const { isEn } = useTranslation();
+  const { isEn, isZh } = useTranslation();
 
   const jsonLd = useMemo(
     () => ({
@@ -305,7 +388,16 @@ export const FounderPage: React.FC = () => {
             </div>
 
             <div className="text-sm sm:text-base text-ink-700 dark:text-ink-300 leading-relaxed space-y-3">
-              {isEn ? (
+              {isZh ? (
+                <>
+                  <p>
+                    陈青松硕士（Tran Thanh Tung, MBA）现任越南胡志明市阮必成大学（NTTU）工商管理学院<strong>数字经济系副主任</strong>兼全职讲师。他本科与工商管理硕士（MBA）均毕业于胡志明市经济大学（UEH）。在全职投身高等教育与学术研究之前，他曾在 <strong>KPMG Vietnam、中租迪和国际融资租赁（Chailease）、VeXeRe</strong> 与 <strong>Prime Group</strong> 等跨国企业及科技公司担任数字营销与数据分析高管，拥有超过 10 年一线实战经验。
+                  </p>
+                  <p>
+                    在 NTTU 任职期间，他负责主持数字经济本科专业培养方案设计，并深度参与高等教育质量保障与专业认证工作（依据越南教育与培训部第 04 与 17 号通知及 UPM 国际对标标准）。同时，他也是 <strong>VNEconomics 创始人兼主编</strong> — 致力于构建面向数字经济、区块链、人工智能与定量科学研究的开放知识与模拟平台。
+                  </p>
+                </>
+              ) : isEn ? (
                 <>
                   <p>
                     Tran Thanh Tung, MBA, is the Deputy Head of the Digital Economics Department and a full-time Lecturer
@@ -398,7 +490,7 @@ export const FounderPage: React.FC = () => {
           </h2>
         </div>
         <div className="flex flex-wrap gap-2">
-          {RESEARCH_KEYWORDS.map((kw) => (
+          {(isZh ? RESEARCH_KEYWORDS_ZH : RESEARCH_KEYWORDS).map((kw) => (
             <span
               key={kw}
               className="px-3 py-1.5 rounded-full text-xs font-medium bg-paper-100 dark:bg-ink-800 text-ink-800 dark:text-paper-200 border border-paper-300/80 dark:border-ink-700"
@@ -430,7 +522,11 @@ export const FounderPage: React.FC = () => {
                 />
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs font-mono font-semibold text-editorial-teal">
-                    {isEn ? item.period.replace('Nay', 'Present') : item.period}
+                    {isZh
+                      ? item.periodZh || item.period.replace('Nay', '至今')
+                      : isEn
+                        ? item.period.replace('Nay', 'Present')
+                        : item.period}
                   </span>
                   {item.current && (
                     <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
@@ -439,7 +535,7 @@ export const FounderPage: React.FC = () => {
                   )}
                 </div>
                 <h3 className="mt-1 font-semibold text-base text-ink-950 dark:text-paper-50">
-                  {isEn ? item.roleEn : item.roleVi}
+                  {isZh ? item.roleZh : isEn ? item.roleEn : item.roleVi}
                 </h3>
                 <p className="text-sm font-medium text-ink-700 dark:text-ink-300">
                   {item.url ? (
@@ -449,15 +545,16 @@ export const FounderPage: React.FC = () => {
                       rel="noopener noreferrer"
                       className="hover:text-editorial-teal inline-flex items-center gap-1"
                     >
-                      {item.org}
+                      {isZh ? item.orgZh || item.org : isEn ? item.orgEn || item.org : item.org}
                       <ExternalLink className="w-3 h-3 opacity-60" />
                     </a>
                   ) : (
-                    item.org
+                    isZh ? item.orgZh || item.org : isEn ? item.orgEn || item.org : item.org
                   )}
                 </p>
                 <p className="text-xs text-ink-500 dark:text-ink-400 mt-0.5">
-                  {isEn ? item.deptEn : item.deptVi} · {item.location}
+                  {isZh ? item.deptZh : isEn ? item.deptEn : item.deptVi} ·{' '}
+                  {isZh ? item.locationZh || item.location : isEn ? item.locationEn || item.location : item.location}
                 </p>
               </div>
             ))}
@@ -482,13 +579,13 @@ export const FounderPage: React.FC = () => {
                 >
                   <span className="text-xs font-mono font-semibold text-editorial-teal">{edu.period}</span>
                   <h3 className="text-sm font-bold text-ink-950 dark:text-paper-50">
-                    {isEn ? edu.degreeEn : edu.degreeVi}
+                    {isZh ? edu.degreeZh : isEn ? edu.degreeEn : edu.degreeVi}
                   </h3>
                   <p className="text-xs font-medium text-ink-700 dark:text-ink-300">
-                    {isEn ? edu.schoolEn : edu.schoolVi}
+                    {isZh ? edu.schoolZh : isEn ? edu.schoolEn : edu.schoolVi}
                   </p>
                   <p className="text-xs text-ink-500 dark:text-ink-400">
-                    {isEn ? edu.facultyEn : edu.facultyVi}
+                    {isZh ? edu.facultyZh : isEn ? edu.facultyEn : edu.facultyVi}
                   </p>
                 </div>
               ))}
@@ -546,15 +643,15 @@ export const FounderPage: React.FC = () => {
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-xs">
                   <span className="px-2 py-0.5 rounded bg-editorial-teal/10 text-editorial-teal font-semibold">
-                    {isEn ? work.typeEn : work.typeVi}
+                    {isZh ? work.typeZh : isEn ? work.typeEn : work.typeVi}
                   </span>
                   <span className="font-mono text-ink-500 dark:text-ink-400">{work.year}</span>
                 </div>
                 <h3 className="font-semibold text-sm text-ink-950 dark:text-paper-50 leading-snug">
-                  {work.title}
+                  {isZh ? work.titleZh || work.title : isEn ? work.titleEn || work.title : work.title}
                 </h3>
                 <p className="text-xs text-ink-600 dark:text-ink-400">
-                  {isEn ? work.venueEn : work.venueVi}
+                  {isZh ? work.venueZh : isEn ? work.venueEn : work.venueVi}
                 </p>
                 {work.doi && (
                   <p className="text-[11px] font-mono text-ink-500 dark:text-ink-400">
