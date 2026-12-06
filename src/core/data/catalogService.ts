@@ -1,6 +1,6 @@
 import rawCatalog from '../../data/catalog.json';
 import { getLanguage, type SupportedLanguage } from '../i18n/i18nService.ts';
-import type { PillarSlug } from '../types/index.ts';
+import type { LocalizedNewsMeta, PillarSlug } from '../types/index.ts';
 
 export const CATALOG_EN_LOADED_EVENT = 'vne:catalog-en-loaded';
 export const CATALOG_ZH_LOADED_EVENT = 'vne:catalog-zh-loaded';
@@ -59,6 +59,7 @@ export interface CatalogPost {
   reading_minutes: number;
   published_at: string;
   legacy_categories?: string[];
+  news_meta?: LocalizedNewsMeta;
 }
 
 export interface CatalogProduct {

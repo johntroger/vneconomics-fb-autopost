@@ -32,6 +32,7 @@ export const RESERVED_VNE_ROUTES = [
   'course',
   'tu-dien',
   'ai-skills',
+  'tin-kinh-te-viet-nam',
   'tin-quoc-te',
   'thi-truong',
   'gia-vang',

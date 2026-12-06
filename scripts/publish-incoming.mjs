@@ -25,7 +25,35 @@ export const PILLARS = {
   'ai-cong-nghe': 3,
   'digital-marketing': 4,
   'nghien-cuu-khoa-hoc': 5,
+  'tin-kinh-te-viet-nam': 6,
 };
+export const NEWS_CADENCES = ['daily', 'weekly', 'monthly', 'yearly'];
+export const NEWS_FOCUS_TAGS = [
+  'vi-mo-gdp',
+  'tien-te-ngan-hang',
+  'lam-phat-gia-ca',
+  'thuong-mai-fdi',
+  'tai-khoa-dau-tu-cong',
+  'chung-khoan-bds',
+  'doanh-nghiep-chinh-sach',
+];
+export const CHART_TYPES = [
+  'line',
+  'area',
+  'bar',
+  'grouped_bar',
+  'stacked_bar',
+  'combo',
+  'horizontal_bar',
+  'donut',
+];
+const PERIOD_KEY_RE = {
+  daily: /^\d{4}-\d{2}-\d{2}$/,
+  weekly: /^\d{4}-W(?:0[1-9]|[1-4]\d|5[0-3])$/,
+  monthly: /^\d{4}-(?:0[1-9]|1[0-2])$/,
+  yearly: /^\d{4}$/,
+};
+const MIN_CHARTS_BY_CADENCE = { daily: 1, weekly: 2, monthly: 3, yearly: 4 };
 export const REQUIRED_LANGS = ['vi', 'en', 'zh'];
 const STATUSES = ['draft', 'ready', 'archived'];
 const IMG_EXT = /\.(webp|jpe?g|png)$/i;
@@ -79,6 +107,93 @@ function validateHtml(html, label, errors) {
 
 function imageRefs(html) {
   return [...html.matchAll(/<img\b[^>]*\ssrc\s*=\s*"images\/([^"/]+)"/gi)].map((m) => m[1]);
+}
+
+function chartRefs(html) {
+  return [...html.matchAll(/<figure\b[^>]*\bdata-vne-chart\s*=\s*"([^"]+)"[^>]*>/gi)].map((m) => m[1]);
+}
+
+function escapeHtml(s) {
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function localizeChart(chart, lang) {
+  return {
+    id: chart.id,
+    type: chart.type,
+    title: chart.title[lang],
+    subtitle: chart.subtitle ? chart.subtitle[lang] : undefined,
+    unit: chart.unit[lang],
+    x_labels: chart.x_labels[lang],
+    series: chart.series.map((s) => ({
+      name: s.name[lang],
+      style: s.style,
+      axis: s.axis,
+      values: s.values,
+    })),
+    reference_line: chart.reference_line
+      ? { value: chart.reference_line.value, label: chart.reference_line.label[lang] }
+      : undefined,
+    source: chart.source[lang],
+    as_of: chart.as_of,
+  };
+}
+
+function localizeNewsMeta(nm, lang) {
+  if (!nm) return undefined;
+  return {
+    cadence: nm.cadence,
+    period_key: nm.period_key,
+    period_range: nm.period_range,
+    focus_tags: nm.focus_tags,
+    kpi_strip: (nm.kpi_strip || []).map((k) => ({
+      label: k.label[lang],
+      value: k.value,
+      change: typeof k.change === 'object' && k.change ? k.change[lang] : k.change,
+      trend: k.trend || 'neutral',
+    })),
+  };
+}
+
+function buildChartFallbackInnerHtml(chart) {
+  const headers = ['<th>' + escapeHtml(chart.unit || '') + '</th>', ...chart.x_labels.map((l) => `<th>${escapeHtml(l)}</th>`)].join('');
+  const rows = chart.series
+    .map((s) => {
+      const cells = s.values.map((v) => `<td>${v === null || v === undefined ? '—' : escapeHtml(v)}</td>`).join('');
+      return `<tr><th scope="row">${escapeHtml(s.name)}</th>${cells}</tr>`;
+    })
+    .join('');
+  const srcLabel = escapeHtml(chart.source || '');
+  return `<figcaption><strong>${escapeHtml(chart.title)}</strong>${srcLabel ? ` (${srcLabel})` : ''}</figcaption><table class="vne-chart-data"><thead><tr>${headers}</tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+function injectChartFallbacks(html, charts, lang) {
+  if (!Array.isArray(charts) || charts.length === 0) return html;
+  const byId = new Map(charts.map((c) => [c.id, localizeChart(c, lang)]));
+  return html.replace(
+    /<figure\b([^>]*\bdata-vne-chart\s*=\s*"([^"]+)"[^>]*)>([\s\S]*?)<\/figure>/gi,
+    (full, attrs, id) => {
+      const c = byId.get(id);
+      if (!c) return full;
+      return `<figure${attrs}>${buildChartFallbackInnerHtml(c)}</figure>`;
+    },
+  );
+}
+
+function checkPurity(errors, text, lang, label) {
+  if (lang === 'vi' && CJK_RE.test(text)) errors.push(`${label} chứa ký tự tiếng Trung (CJK)`);
+  if (lang === 'en') {
+    if (VN_RE.test(text)) errors.push(`${label} chứa ký tự tiếng Việt`);
+    if (CJK_RE.test(text)) errors.push(`${label} chứa ký tự tiếng Trung (CJK)`);
+  }
+  if (lang === 'zh') {
+    if (VN_RE.test(text)) errors.push(`${label} chứa ký tự tiếng Việt`);
+    if (!CJK_RE.test(text)) errors.push(`${label} phải có chữ Hán Giản thể`);
+  }
 }
 
 function ym(publishedAt) {
@@ -261,6 +376,132 @@ export function loadPackage(dir, folderName) {
   if (bodyVi && bodyEn && imageRefs(bodyVi).sort().join() !== imageRefs(bodyEn).sort().join()) warnings.push('body.vi và body.en dùng bộ ảnh khác nhau');
   if (bodyVi && bodyZh && imageRefs(bodyVi).sort().join() !== imageRefs(bodyZh).sort().join()) warnings.push('body.vi và body.zh dùng bộ ảnh khác nhau');
 
+  // Kiểm tra chuyên mục Tin tức Kinh tế Việt Nam (news_meta & charts[])
+  const isVnNews = meta.pillar_slug === 'tin-kinh-te-viet-nam';
+  if (isVnNews) {
+    const nm = meta.news_meta;
+    if (!isObj(nm)) {
+      errors.push('tin-kinh-te-viet-nam bắt buộc có object news_meta');
+    } else {
+      if (!NEWS_CADENCES.includes(nm.cadence)) {
+        errors.push(`news_meta.cadence phải thuộc: ${NEWS_CADENCES.join(', ')}`);
+      } else if (!str(nm.period_key) || !PERIOD_KEY_RE[nm.cadence].test(nm.period_key)) {
+        errors.push(`news_meta.period_key "${nm.period_key ?? ''}" không khớp định dạng của chu kỳ ${nm.cadence}`);
+      }
+      if (!isObj(nm.period_range) || !/^\d{4}-\d{2}-\d{2}$/.test(nm.period_range.from || '') || !/^\d{4}-\d{2}-\d{2}$/.test(nm.period_range.to || '')) {
+        errors.push('news_meta.period_range phải có from và to dạng YYYY-MM-DD');
+      } else if (nm.period_range.from > nm.period_range.to) {
+        errors.push('news_meta.period_range.from không được lớn hơn to');
+      }
+      if (!Array.isArray(nm.focus_tags) || nm.focus_tags.length < 1 || nm.focus_tags.length > 4) {
+        errors.push('news_meta.focus_tags phải là mảng 1–4 nhãn vĩ mô');
+      } else {
+        for (const t of nm.focus_tags) {
+          if (!NEWS_FOCUS_TAGS.includes(t)) errors.push(`news_meta.focus_tags chứa nhãn không hợp lệ: "${t}"`);
+        }
+      }
+      if (!Array.isArray(nm.kpi_strip) || nm.kpi_strip.length < 2 || nm.kpi_strip.length > 6) {
+        errors.push('news_meta.kpi_strip phải có 2–6 chỉ số KPI');
+      } else {
+        nm.kpi_strip.forEach((k, idx) => {
+          const lb = `news_meta.kpi_strip[${idx}]`;
+          if (!isObj(k)) return void errors.push(`${lb} phải là object`);
+          trilingual(errors, k.label, `${lb}.label`, { max: 50, min: 2 });
+          if (!str(k.value)) errors.push(`${lb}.value bắt buộc`);
+          if (k.change !== undefined) {
+            if (isObj(k.change)) trilingual(errors, k.change, `${lb}.change`, { max: 40, min: 1 });
+            else if (!str(k.change)) errors.push(`${lb}.change phải là chuỗi hoặc {vi,en,zh}`);
+          }
+          if (k.trend !== undefined && !['up', 'down', 'neutral'].includes(k.trend)) {
+            errors.push(`${lb}.trend phải là up|down|neutral`);
+          }
+        });
+      }
+    }
+
+    const charts = meta.charts;
+    const minCharts = MIN_CHARTS_BY_CADENCE[nm?.cadence] ?? 1;
+    if (!Array.isArray(charts) || charts.length < minCharts) {
+      errors.push(`charts phải là mảng tối thiểu ${minCharts} biểu đồ cho chu kỳ ${nm?.cadence ?? 'tin-kinh-te-viet-nam'}`);
+    } else {
+      const chartIds = new Set();
+      charts.forEach((ch, ciIdx) => {
+        const lb = `charts[${ciIdx}]`;
+        if (!isObj(ch)) return void errors.push(`${lb} phải là object`);
+        if (!str(ch.id) || !SLUG_RE.test(ch.id)) errors.push(`${lb}.id phải là chữ thường, số, gạch ngang`);
+        else if (chartIds.has(ch.id)) errors.push(`${lb}.id bị trùng "${ch.id}"`);
+        else chartIds.add(ch.id);
+
+        if (!CHART_TYPES.includes(ch.type)) errors.push(`${lb}.type phải thuộc: ${CHART_TYPES.join(', ')}`);
+        trilingual(errors, ch.title, `${lb}.title`, { max: 140, min: 6 });
+        if (ch.subtitle !== undefined) trilingual(errors, ch.subtitle, `${lb}.subtitle`, { max: 220, min: 4 });
+        trilingual(errors, ch.unit, `${lb}.unit`, { max: 30, min: 1 });
+        trilingual(errors, ch.source, `${lb}.source`, { max: 160, min: 3 });
+        if (!str(ch.as_of) || !/^\d{4}-\d{2}-\d{2}$/.test(ch.as_of)) errors.push(`${lb}.as_of phải dạng YYYY-MM-DD`);
+
+        let xLen = 0;
+        if (!isObj(ch.x_labels)) {
+          errors.push(`${lb}.x_labels phải là {vi:[], en:[], zh:[]}`);
+        } else {
+          for (const l of REQUIRED_LANGS) {
+            if (!Array.isArray(ch.x_labels[l]) || ch.x_labels[l].length < 2) {
+              errors.push(`${lb}.x_labels.${l} phải có ít nhất 2 nhãn`);
+            } else {
+              ch.x_labels[l].forEach((lbl, li) => {
+                if (!str(lbl)) errors.push(`${lb}.x_labels.${l}[${li}] không được rỗng`);
+                else checkPurity(errors, lbl, l, `${lb}.x_labels.${l}[${li}]`);
+              });
+            }
+          }
+          if (Array.isArray(ch.x_labels.vi)) {
+            xLen = ch.x_labels.vi.length;
+            if (Array.isArray(ch.x_labels.en) && ch.x_labels.en.length !== xLen) errors.push(`${lb}.x_labels.en phải cùng số lượng nhãn với vi`);
+            if (Array.isArray(ch.x_labels.zh) && ch.x_labels.zh.length !== xLen) errors.push(`${lb}.x_labels.zh phải cùng số lượng nhãn với vi`);
+          }
+        }
+
+        if (!Array.isArray(ch.series) || ch.series.length < 1) {
+          errors.push(`${lb}.series phải có ít nhất 1 chuỗi dữ liệu`);
+        } else {
+          ch.series.forEach((sr, si) => {
+            const slb = `${lb}.series[${si}]`;
+            if (!isObj(sr)) return void errors.push(`${slb} phải là object`);
+            trilingual(errors, sr.name, `${slb}.name`, { max: 60, min: 1 });
+            if (sr.style !== undefined && !['bar', 'line'].includes(sr.style)) errors.push(`${slb}.style phải là bar|line`);
+            if (sr.axis !== undefined && !['left', 'right'].includes(sr.axis)) errors.push(`${slb}.axis phải là left|right`);
+            if (!Array.isArray(sr.values) || (xLen > 0 && sr.values.length !== xLen)) {
+              errors.push(`${slb}.values phải có độ dài khớp x_labels (${xLen})`);
+            } else {
+              sr.values.forEach((v, vi) => {
+                if (v !== null && (typeof v !== 'number' || !Number.isFinite(v))) {
+                  errors.push(`${slb}.values[${vi}] phải là number hợp lệ hoặc null`);
+                }
+              });
+            }
+          });
+        }
+
+        if (ch.reference_line !== undefined) {
+          if (!isObj(ch.reference_line) || typeof ch.reference_line.value !== 'number' || !Number.isFinite(ch.reference_line.value)) {
+            errors.push(`${lb}.reference_line.value phải là number hợp lệ`);
+          }
+          trilingual(errors, ch.reference_line?.label, `${lb}.reference_line.label`, { max: 60, min: 2 });
+        }
+      });
+
+      for (const [l, b] of [['vi', bodyVi], ['en', bodyEn], ['zh', bodyZh]]) {
+        if (!b) continue;
+        const refs = chartRefs(b);
+        for (const r of refs) {
+          if (!chartIds.has(r)) errors.push(`body.${l}.html tham chiếu data-vne-chart="${r}" chưa khai báo trong meta.charts`);
+        }
+        for (const id of chartIds) {
+          if (!refs.includes(id)) errors.push(`body.${l}.html thiếu thẻ <figure data-vne-chart="${id}"></figure>`);
+        }
+      }
+    }
+  }
+
   return { errors, warnings, pkg: errors.length ? null : { meta, bodyVi, bodyEn, bodyZh, dir } };
 }
 
@@ -296,6 +537,7 @@ export function main(argv) {
 
   const ready = [];
   const slugs = new Set();
+  const seenPeriods = new Map();
   for (const f of folders) {
     const dir = path.join(incoming, f);
     const { errors, warnings, pkg } = loadPackage(dir, f);
@@ -307,6 +549,14 @@ export function main(argv) {
     }
     if (slugs.has(f)) errors.push('slug trùng');
     slugs.add(f);
+    if (pkg?.meta?.pillar_slug === 'tin-kinh-te-viet-nam' && pkg.meta.news_meta && status === 'ready') {
+      const pKey = `${pkg.meta.news_meta.cadence}:${pkg.meta.news_meta.period_key}`;
+      if (seenPeriods.has(pKey)) {
+        errors.push(`kỳ ${pKey} bị trùng với gói ${seenPeriods.get(pKey)} (quy tắc 1 kỳ – 1 bài chuẩn)`);
+      } else {
+        seenPeriods.set(pKey, f);
+      }
+    }
     const existing = cat.posts.find((p) => p.slug === f);
     if (pkg && existing && existing.source !== 'incoming' && !pkg.meta.allow_overwrite_legacy) {
       errors.push('slug trùng bài cũ trong catalog; đặt allow_overwrite_legacy:true nếu thực sự muốn ghi đè');
@@ -341,13 +591,19 @@ export function main(argv) {
     const all = [meta.featured_image, ...(meta.images || [])];
     for (const im of all) fs.copyFileSync(path.join(dir, 'images', im.file), path.join(upDir, im.file));
 
-    const htmlVi = rewriteImages(bodyVi, prefix);
-    const htmlEn = rewriteImages(bodyEn, prefix);
-    const htmlZh = rewriteImages(bodyZh, prefix);
+    const htmlVi = injectChartFallbacks(rewriteImages(bodyVi, prefix), meta.charts, 'vi');
+    const htmlEn = injectChartFallbacks(rewriteImages(bodyEn, prefix), meta.charts, 'en');
+    const htmlZh = injectChartFallbacks(rewriteImages(bodyZh, prefix), meta.charts, 'zh');
     const feat = `${prefix}/${meta.featured_image.file}`;
-    fs.writeFileSync(path.join(pc, `${meta.slug}.json`), JSON.stringify({ slug: meta.slug, title: meta.title.vi, tldr_summary: meta.tldr.vi, content_html: htmlVi, faq_json: meta.faq?.vi ?? null, citations_json: meta.citations.vi, quiz_json: meta.quiz ?? null }));
-    fs.writeFileSync(path.join(pc, `${meta.slug}.en.json`), JSON.stringify({ slug: meta.slug, title: meta.title.en, tldr_summary: meta.tldr.en, content_html: htmlEn, faq_json: meta.faq?.en ?? null, citations_json: meta.citations.en, quiz_json: meta.quiz ?? null }));
-    fs.writeFileSync(path.join(pc, `${meta.slug}.zh.json`), JSON.stringify({ slug: meta.slug, title: meta.title.zh, tldr_summary: meta.tldr.zh, content_html: htmlZh, faq_json: meta.faq?.zh ?? null, citations_json: meta.citations.zh, quiz_json: meta.quiz ?? null }));
+    const chartsVi = Array.isArray(meta.charts) ? meta.charts.map((c) => localizeChart(c, 'vi')) : null;
+    const chartsEn = Array.isArray(meta.charts) ? meta.charts.map((c) => localizeChart(c, 'en')) : null;
+    const chartsZh = Array.isArray(meta.charts) ? meta.charts.map((c) => localizeChart(c, 'zh')) : null;
+    const newsMetaVi = localizeNewsMeta(meta.news_meta, 'vi');
+    const newsMetaEn = localizeNewsMeta(meta.news_meta, 'en');
+    const newsMetaZh = localizeNewsMeta(meta.news_meta, 'zh');
+    fs.writeFileSync(path.join(pc, `${meta.slug}.json`), JSON.stringify({ slug: meta.slug, title: meta.title.vi, tldr_summary: meta.tldr.vi, content_html: htmlVi, faq_json: meta.faq?.vi ?? null, citations_json: meta.citations.vi, quiz_json: meta.quiz ?? null, news_meta: newsMetaVi ?? null, charts: chartsVi }));
+    fs.writeFileSync(path.join(pc, `${meta.slug}.en.json`), JSON.stringify({ slug: meta.slug, title: meta.title.en, tldr_summary: meta.tldr.en, content_html: htmlEn, faq_json: meta.faq?.en ?? null, citations_json: meta.citations.en, quiz_json: meta.quiz ?? null, news_meta: newsMetaEn ?? null, charts: chartsEn }));
+    fs.writeFileSync(path.join(pc, `${meta.slug}.zh.json`), JSON.stringify({ slug: meta.slug, title: meta.title.zh, tldr_summary: meta.tldr.zh, content_html: htmlZh, faq_json: meta.faq?.zh ?? null, citations_json: meta.citations.zh, quiz_json: meta.quiz ?? null, news_meta: newsMetaZh ?? null, charts: chartsZh }));
 
     // Đồng bộ câu hỏi vào public/posts-content/article-quizzes.json nếu bài có quiz
     if (meta.quiz) {
@@ -383,9 +639,10 @@ export function main(argv) {
       legacy_categories: [],
       source: 'incoming',
     };
-    const entryVi = { ...base, title: meta.title.vi, tldr_summary: meta.tldr.vi, excerpt: meta.excerpt.vi, author_name: 'Ban Biên Tập VNEconomics', seo_title: meta.seo.title.vi, seo_desc: meta.seo.description.vi };
-    const entryEn = { ...base, title: meta.title.en, tldr_summary: meta.tldr.en, excerpt: meta.excerpt.en, author_name: 'VNEconomics Editorial', seo_title: meta.seo.title.en, seo_desc: meta.seo.description.en };
-    const entryZh = { ...base, title: meta.title.zh, tldr_summary: meta.tldr.zh, excerpt: meta.excerpt.zh, author_name: 'VNEconomics 编辑部', seo_title: meta.seo.title.zh, seo_desc: meta.seo.description.zh };
+    const chartCount = Array.isArray(meta.charts) ? meta.charts.length : 0;
+    const entryVi = { ...base, title: meta.title.vi, tldr_summary: meta.tldr.vi, excerpt: meta.excerpt.vi, author_name: 'Ban Biên Tập VNEconomics', seo_title: meta.seo.title.vi, seo_desc: meta.seo.description.vi, ...(newsMetaVi ? { news_meta: { ...newsMetaVi, chart_count: chartCount } } : {}) };
+    const entryEn = { ...base, title: meta.title.en, tldr_summary: meta.tldr.en, excerpt: meta.excerpt.en, author_name: 'VNEconomics Editorial', seo_title: meta.seo.title.en, seo_desc: meta.seo.description.en, ...(newsMetaEn ? { news_meta: { ...newsMetaEn, chart_count: chartCount } } : {}) };
+    const entryZh = { ...base, title: meta.title.zh, tldr_summary: meta.tldr.zh, excerpt: meta.excerpt.zh, author_name: 'VNEconomics 编辑部', seo_title: meta.seo.title.zh, seo_desc: meta.seo.description.zh, ...(newsMetaZh ? { news_meta: { ...newsMetaZh, chart_count: chartCount } } : {}) };
     for (const [c, e] of [[cat, entryVi], [catEn, entryEn], [catZh, entryZh]]) {
       const i = c.posts.findIndex((p) => p.slug === meta.slug);
       if (i >= 0) c.posts[i] = { ...c.posts[i], ...e, wp_id: c.posts[i].wp_id ?? e.wp_id };
@@ -418,6 +675,8 @@ export function main(argv) {
       faq_json: meta.faq?.vi ?? null,
       citations_json: meta.citations.vi,
       quiz_json: meta.quiz ?? null,
+      news_meta_json: newsMetaVi ?? null,
+      charts_json: chartsVi ?? null,
     });
     log(`→ đã áp dụng ${meta.slug}`);
   }

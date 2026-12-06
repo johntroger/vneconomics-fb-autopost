@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "slug": "mau-tin-kinh-te-vn-template",
+  "pillar_slug": "tin-kinh-te-viet-nam",
+  "published_at": "2026-12-06T08:30:00+07:00",
+  "reading_minutes": 4,
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-06",
+    "period_range": {
+      "from": "2026-12-06",
+      "to": "2026-12-06"
+    },
+    "focus_tags": ["vi-mo-gdp", "tien-te-ngan-hang"],
+    "kpi_strip": [
+      {
+        "label": { "vi": "Tỷ giá trung tâm", "en": "SBV Central Rate", "zh": "越南央行中间价" },
+        "value": "24,260",
+        "change": { "vi": "+5 VND", "en": "+5 VND", "zh": "+5 越南盾" },
+        "trend": "up"
+      },
+      {
+        "label": { "vi": "Lãi suất OMO 7 ngày", "en": "7-Day OMO Rate", "zh": "7天 OMO 利率" },
+        "value": "4.00%",
+        "change": { "vi": "Ổn định", "en": "Unchanged", "zh": "维持不变" },
+        "trend": "neutral"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "mau-ty-gia-va-lai-suat-lien-ngan-hang",
+      "type": "combo",
+      "title": {
+        "vi": "Biểu đồ mẫu: Tỷ giá trung tâm và Lãi suất liên ngân hàng qua đêm",
+        "en": "Sample Chart: SBV Central FX Rate and Overnight Interbank Rate",
+        "zh": "示例图表：越南央行中间汇率与隔夜银行间拆借利率"
+      },
+      "subtitle": {
+        "vi": "Dữ liệu minh họa cấu trúc JSON 2 trục Y cho Codex",
+        "en": "Illustrative dual-axis JSON chart specification for Codex",
+        "zh": "面向 Codex 的双 Y 轴 JSON 图表规范示例"
+      },
+      "unit": { "vi": "VND / %", "en": "VND / %", "zh": "越南盾 / %" },
+      "x_labels": {
+        "vi": ["T2", "T3", "T4", "T5", "T6"],
+        "en": ["Mon", "Tue", "Wed", "Thu", "Fri"],
+        "zh": ["周一", "周二", "周三", "周四", "周五"]
+      },
+      "series": [
+        {
+          "name": { "vi": "Tỷ giá trung tâm (VND)", "en": "Central FX Rate (VND)", "zh": "中间汇率（越南盾）" },
+          "style": "bar",
+          "axis": "left",
+          "values": [24245, 24250, 24252, 24255, 24260]
+        },
+        {
+          "name": { "vi": "Liên ngân hàng O/N (%)", "en": "Interbank O/N (%)", "zh": "隔夜拆借利率（%）" },
+          "style": "line",
+          "axis": "right",
+          "values": [4.15, 4.10, 4.05, 4.02, 4.00]
+        }
+      ],
+      "source": {
+        "vi": "Ngân hàng Nhà nước Việt Nam (dữ liệu mẫu)",
+        "en": "State Bank of Vietnam (sample data)",
+        "zh": "越南国家银行（示例数据）"
+      },
+      "as_of": "2026-12-06"
+    }
+  ],
+  "title": {
+    "vi": "Bài mẫu Tin Kinh tế Việt Nam: Khung chuẩn biểu đồ và KPI vĩ mô",
+    "en": "Vietnam Economic News Sample: Standardized Chart and Macro KPI Framework",
+    "zh": "越南经济新闻示例：标准化图表与宏观 KPI 框架"
+  },
+  "excerpt": {
+    "vi": "Gói bài mẫu minh họa cấu trúc news_meta, dải chỉ số KPI và biểu đồ khai báo JSON dành cho chuyên mục Tin tức Kinh tế Việt Nam.",
+    "en": "Sample content package demonstrating news_meta, macro KPI strip, and declarative JSON charts for Vietnam Economic News.",
+    "zh": "展示越南经济新闻栏目 news_meta、宏观 KPI 指标带及声明式 JSON 图表结构的示例数据包。"
+  },
+  "tldr": {
+    "vi": "Mỗi bản tin Kinh tế Việt Nam gồm khối news_meta định danh chu kỳ (Ngày/Tuần/Tháng/Năm), dải KPI nổi bật và thẻ neo biểu đồ JSON đa ngôn ngữ.",
+    "en": "Each Vietnam Economic News briefing combines a cadence-tagged news_meta block, headline KPI strip, and multilingual declarative JSON charts.",
+    "zh": "每期越南经济新闻简报均包含周期标识 news_meta、核心 KPI 指标带及多语言声明式 JSON 图表。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Bài mẫu Tin tức Kinh tế Việt Nam | VNEconomics",
+      "en": "Vietnam Economic News Template | VNEconomics",
+      "zh": "越南经济新闻标准模板 | VNEconomics"
+    },
+    "description": {
+      "vi": "Tài liệu mẫu hướng dẫn cấu trúc bài tổng hợp Tin tức Kinh tế Việt Nam theo Ngày, Tuần, Tháng, Năm kèm biểu đồ tương tác.",
+      "en": "Reference template for Daily, Weekly, Monthly, and Annual Vietnam Economic News briefings with interactive charts.",
+      "zh": "附带交互式图表的越南经济新闻日、周、月、年汇总报告标准模板。"
+    }
+  },
+  "featured_image": {
+    "file": "mau-tin-kinh-te-vn-template-cover.png",
+    "alt": {
+      "vi": "Ảnh minh họa bản tin kinh tế Việt Nam chuẩn VNEconomics.",
+      "en": "Illustration for standardized Vietnam Economic News briefing.",
+      "zh": "标准化越南经济新闻简报插图。"
+    },
+    "caption": {
+      "vi": "Ảnh minh họa mẫu. Nguồn: VNEconomics.",
+      "en": "Sample illustration. Source: VNEconomics.",
+      "zh": "示例插图。来源：VNEconomics。"
+    }
+  },
+  "images": [],
+  "citations": {
+    "vi": [
+      {
+        "title": "Thông tin điều hành chính sách tiền tệ và tỷ giá",
+        "publisher": "Ngân hàng Nhà nước Việt Nam",
+        "url": "https://www.sbv.gov.vn/",
+        "published_at": "2026-12-06",
+        "accessed_at": "2026-12-06"
+      }
+    ],
+    "en": [
+      {
+        "title": "Monetary Policy and Exchange Rate Operations",
+        "publisher": "State Bank of Vietnam",
+        "url": "https://www.sbv.gov.vn/",
+        "published_at": "2026-12-06",
+        "accessed_at": "2026-12-06"
+      }
+    ],
+    "zh": [
+      {
+        "title": "货币政策与汇率调控信息",
+        "publisher": "越南国家银行",
+        "url": "https://www.sbv.gov.vn/",
+        "published_at": "2026-12-06",
+        "accessed_at": "2026-12-06"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Trong quy chuẩn Tin tức Kinh tế Việt Nam, biểu đồ số liệu được Codex cung cấp dưới dạng nào?",
+      "options": [
+        "Nhúng thẻ <script> trực tiếp vào HTML",
+        "Khai báo số liệu JSON trong meta.charts[] kèm thẻ neo <figure data-vne-chart>",
+        "Xuất ảnh tĩnh có chữ tiếng Việt dùng chung cho cả 3 ngôn ngữ",
+        "Không sử dụng biểu đồ trong bài phân tích"
+      ],
+      "correctIndex": 1,
+      "explanation": "Khai báo JSON giúp giao diện tự vẽ biểu đồ SVG tương tác đa ngôn ngữ và tự sinh bảng HTML cho SEO/SSR.",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    },
+    "en": {
+      "prompt": "Under the Vietnam Economic News specification, how should Codex provide statistical charts?",
+      "options": [
+        "Embed inline <script> tags directly inside HTML",
+        "Declare structured data in meta.charts[] with a <figure data-vne-chart> anchor",
+        "Export static Vietnamese-labeled PNG charts for all three languages",
+        "Omit statistical charts from macro briefings"
+      ],
+      "correctIndex": 1,
+      "explanation": "Declarative JSON charts allow the platform to render interactive SVG visuals in VI/EN/ZH and emit semantic HTML tables for SEO.",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    },
+    "zh": {
+      "prompt": "根据越南经济新闻规范，Codex 应以何种方式提供统计图表？",
+      "options": [
+        "直接在 HTML 中嵌入 <script> 标签",
+        "在 meta.charts[] 中声明结构化数据并配合 <figure data-vne-chart> 锚点",
+        "导出带越南语文字的静态图片供三种语言共用",
+        "不在宏观简报中使用图表"
+      ],
+      "correctIndex": 1,
+      "explanation": "声明式 JSON 图表支持三语交互式 SVG 渲染，并自动生成供搜索引擎读取的语义化数据表。",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    }
+  }
+}

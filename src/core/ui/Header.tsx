@@ -180,7 +180,10 @@ export const Header: React.FC = () => {
     }
   };
 
-  const isTopicActive = TOPIC_PILLARS.some((p) => location.pathname.startsWith(`/${p.slug}`));
+  const isTopicActive =
+    TOPIC_PILLARS.some((p) => location.pathname.startsWith(`/${p.slug}`)) ||
+    location.pathname.startsWith('/tin-kinh-te-viet-nam') ||
+    location.pathname.startsWith('/tin-quoc-te');
   const isMarketActive =
     location.pathname.startsWith('/thi-truong') ||
     location.pathname.startsWith('/gia-vang') ||
@@ -409,6 +412,19 @@ export const Header: React.FC = () => {
                     );
                   })}
                   <div className="my-1 border-t border-paper-200 dark:border-ink-800" />
+                  <NavLink
+                    to="/tin-kinh-te-viet-nam/"
+                    className={({ isActive }) =>
+                      `flex items-center gap-2.5 px-3.5 py-2 text-xs transition-colors ${
+                        isActive
+                          ? 'bg-[#146EBE]/10 text-[#146EBE] dark:text-sky-300 font-bold'
+                          : 'text-ink-800 dark:text-paper-200 hover:bg-paper-100 dark:hover:bg-ink-800'
+                      }`
+                    }
+                  >
+                    <span className="w-2 h-2 rounded-full shrink-0 bg-[#DC2626]" />
+                    <span className="font-semibold">{tx({ vi: "Tin tức Kinh tế Việt Nam", en: "Vietnam Economic News", zh: "越南经济新闻" })}</span>
+                  </NavLink>
                   <NavLink
                     to="/tin-quoc-te/"
                     className={({ isActive }) =>

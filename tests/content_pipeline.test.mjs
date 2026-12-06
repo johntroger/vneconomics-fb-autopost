@@ -27,8 +27,8 @@ const quiet = (fn) => {
   try { return fn(); } finally { console.log = l; }
 };
 
-test('five pillar slugs match migrations', () => {
-  assert.deepEqual(Object.keys(PILLARS), ['kinh-te-so', 'blockchain-tai-san-so', 'ai-cong-nghe', 'digital-marketing', 'nghien-cuu-khoa-hoc']);
+test('six pillar slugs match migrations', () => {
+  assert.deepEqual(Object.keys(PILLARS), ['kinh-te-so', 'blockchain-tai-san-so', 'ai-cong-nghe', 'digital-marketing', 'nghien-cuu-khoa-hoc', 'tin-kinh-te-viet-nam']);
 });
 
 test('sample package is valid across all 3 languages (vi, en, zh)', () => {
@@ -93,4 +93,49 @@ test('missing quiz in meta.json fails validation', () => {
   delete meta.quiz;
   fs.writeFileSync(mp, JSON.stringify(meta));
   assert.equal(quiet(() => main([`--root=${tmp}`, '--check'])), 1);
+});
+
+const VN_NEWS_SAMPLE = 'mau-tin-kinh-te-vn-template';
+
+function sandboxVnNews(status) {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'vne-vnnews-'));
+  fs.cpSync(path.join(ROOT, 'content', 'incoming', VN_NEWS_SAMPLE), path.join(tmp, 'content', 'incoming', VN_NEWS_SAMPLE), { recursive: true });
+  fs.mkdirSync(path.join(tmp, 'src', 'data'), { recursive: true });
+  for (const f of ['catalog.json', 'catalog.en.json', 'catalog.zh.json']) {
+    fs.writeFileSync(path.join(tmp, 'src', 'data', f), JSON.stringify({ posts: [] }));
+  }
+  const mp = path.join(tmp, 'content', 'incoming', VN_NEWS_SAMPLE, 'meta.json');
+  const meta = JSON.parse(fs.readFileSync(mp, 'utf8'));
+  meta.status = status;
+  fs.writeFileSync(mp, JSON.stringify(meta));
+  return tmp;
+}
+
+test('Vietnam Economic News template validates news_meta, charts and emits chart fallback tables', () => {
+  const r = loadPackage(path.join(ROOT, 'content', 'incoming', VN_NEWS_SAMPLE), VN_NEWS_SAMPLE);
+  assert.deepEqual(r.errors, []);
+
+  const tmp = sandboxVnNews('ready');
+  const emit = path.join(tmp, 'import.json');
+  assert.equal(quiet(() => main([`--root=${tmp}`, '--apply', `--emit-import=${emit}`])), 0);
+  const viJson = JSON.parse(fs.readFileSync(path.join(tmp, 'public/posts-content', `${VN_NEWS_SAMPLE}.json`), 'utf8'));
+  assert.equal(viJson.news_meta.cadence, 'daily');
+  assert.equal(viJson.charts.length, 1);
+  assert.match(viJson.content_html, /<table class="vne-chart-data">/);
+  const catEn = JSON.parse(fs.readFileSync(path.join(tmp, 'src/data/catalog.en.json'), 'utf8'));
+  assert.equal(catEn.posts[0].news_meta.chart_count, 1);
+});
+
+test('Vietnam Economic News rejects missing chart anchor or mismatched values length', () => {
+  const tmp1 = sandboxVnNews('ready');
+  const bodyPath = path.join(tmp1, 'content/incoming', VN_NEWS_SAMPLE, 'body.en.html');
+  fs.writeFileSync(bodyPath, '<p>Missing chart anchor here.</p>');
+  assert.equal(quiet(() => main([`--root=${tmp1}`, '--check'])), 1);
+
+  const tmp2 = sandboxVnNews('ready');
+  const mp = path.join(tmp2, 'content/incoming', VN_NEWS_SAMPLE, 'meta.json');
+  const meta = JSON.parse(fs.readFileSync(mp, 'utf8'));
+  meta.charts[0].series[0].values.pop();
+  fs.writeFileSync(mp, JSON.stringify(meta));
+  assert.equal(quiet(() => main([`--root=${tmp2}`, '--check'])), 1);
 });

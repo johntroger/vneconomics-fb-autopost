@@ -81,6 +81,23 @@ export const TOPIC_PILLARS: Pillar[] = [
   },
 ];
 
+export const VN_ECONOMIC_NEWS_PILLAR: Pillar = {
+  slug: 'tin-kinh-te-viet-nam',
+  name: 'Tin tức Kinh tế Việt Nam',
+  nameEn: 'Vietnam Economic News',
+  nameZh: '越南经济新闻',
+  shortLabel: 'Kinh tế VN',
+  shortLabelEn: 'VN Economy',
+  shortLabelZh: '越南经济',
+  description: 'Tổng hợp và phân tích kinh tế vĩ mô Việt Nam theo Ngày, Tuần, Tháng, Năm kèm biểu đồ số liệu chuẩn hóa.',
+  descriptionEn: 'Structured synthesis and macro analysis of Vietnam’s economy across daily, weekly, monthly, and annual cadences.',
+  descriptionZh: '按日、周、月、年系统汇总与深度解析越南宏观经济、金融货币与政策动态。',
+  accentColor: '#DC2626',
+  legacyCategories: ['tin-kinh-te-vn', 'kinh-te-viet-nam'],
+};
+
+export const ALL_PILLARS: Pillar[] = [...TOPIC_PILLARS, VN_ECONOMIC_NEWS_PILLAR];
+
 export function getLocalizedPillar(pillar: Pillar, lang: SupportedLanguage) {
   if (lang === 'zh') {
     return {
@@ -101,7 +118,7 @@ export function getLocalizedPillar(pillar: Pillar, lang: SupportedLanguage) {
   return pillar;
 }
 
-export const LEGACY_CATEGORY_TO_PILLAR: Record<string, PillarSlug> = TOPIC_PILLARS.reduce(
+export const LEGACY_CATEGORY_TO_PILLAR: Record<string, PillarSlug> = ALL_PILLARS.reduce(
   (acc, pillar) => {
     acc[pillar.slug] = pillar.slug;
     for (const oldSlug of pillar.legacyCategories) {
@@ -116,5 +133,5 @@ export function resolvePillarBySlug(slug?: string): Pillar | undefined {
   if (!slug) return undefined;
   const normalized = slug.toLowerCase().trim();
   const mapped = LEGACY_CATEGORY_TO_PILLAR[normalized];
-  return TOPIC_PILLARS.find((p) => p.slug === (mapped ?? normalized));
+  return ALL_PILLARS.find((p) => p.slug === (mapped ?? normalized));
 }

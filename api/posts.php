@@ -173,7 +173,7 @@ if ($slug !== '') {
     $post = vneCacheGetOrBuild($cacheKey, 300, static function () use ($pdo, $slug) {
         $stmt = $pdo->prepare(
             "SELECT p.id, p.wp_id, p.post_type, p.slug, p.title, p.tldr_summary, p.excerpt, p.content_html,
-                    p.faq_json, p.citations_json, p.quiz_json, p.featured_image, p.seo_title, p.seo_desc,
+                    p.faq_json, p.citations_json, p.quiz_json, p.news_meta_json, p.charts_json, p.featured_image, p.seo_title, p.seo_desc,
                     p.reading_minutes, p.views, p.published_at, p.updated_at,
                     pl.slug AS pillar_slug, pl.name AS pillar_name,
                     u.display_name AS author_name, u.slug AS author_slug

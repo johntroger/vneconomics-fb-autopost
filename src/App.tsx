@@ -33,6 +33,7 @@ const AdminPage = lazy(() => import('./features/admin/AdminPage.tsx').then((m) =
 const MarketHubPage = lazy(() => import('./features/market/MarketHubPage.tsx').then((m) => ({ default: m.MarketHubPage })));
 const PredictionMarketPage = lazy(() => import('./features/predictions/PredictionMarketPage.tsx').then((m) => ({ default: m.PredictionMarketPage })));
 const InternationalNewsPage = lazy(() => import('./features/news/InternationalNewsPage.tsx').then((m) => ({ default: m.InternationalNewsPage })));
+const VietnamEconomicNewsPage = lazy(() => import('./features/news/VietnamEconomicNewsPage.tsx').then((m) => ({ default: m.VietnamEconomicNewsPage })));
 const StaticContentPage = lazy(() => import('./features/pages/StaticContentPage.tsx').then((m) => ({ default: m.StaticContentPage })));
 const FounderPage = lazy(() => import('./features/pages/FounderPage.tsx').then((m) => ({ default: m.FounderPage })));
 const CardanoHubPage = lazy(() => import('./features/web3/CardanoHubPage.tsx').then((m) => ({ default: m.CardanoHubPage })));
@@ -129,7 +130,12 @@ export default function App() {
             <Route path="/san-cong-nghe/:slug/*" element={<TechMallPage />} />
             <Route path="/san-cong-nghe/*" element={<TechMallPage />} />
 
-            {/* Market Data Hub (Overview + 7 dedicated realtime data pages) & International News */}
+            {/* Market Data Hub (Overview + 7 dedicated realtime data pages) & Economic News */}
+            <Route path="/tin-kinh-te-viet-nam/theo-ngay/*" element={<VietnamEconomicNewsPage cadenceFilter="daily" />} />
+            <Route path="/tin-kinh-te-viet-nam/theo-tuan/*" element={<VietnamEconomicNewsPage cadenceFilter="weekly" />} />
+            <Route path="/tin-kinh-te-viet-nam/theo-thang/*" element={<VietnamEconomicNewsPage cadenceFilter="monthly" />} />
+            <Route path="/tin-kinh-te-viet-nam/theo-nam/*" element={<VietnamEconomicNewsPage cadenceFilter="yearly" />} />
+            <Route path="/tin-kinh-te-viet-nam/*" element={<VietnamEconomicNewsPage />} />
             <Route path="/tin-quoc-te/*" element={<InternationalNewsPage />} />
             <Route path="/thi-truong/vi-mo-hang-hoa/*" element={<MarketHubPage marketType="macro" />} />
             <Route path="/thi-truong/defi-onchain/*" element={<MarketHubPage marketType="defi" />} />

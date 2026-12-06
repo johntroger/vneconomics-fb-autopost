@@ -84,6 +84,11 @@ export const MobileMenuDrawer: React.FC<MobileMenuDrawerProps> = ({
           color: p.accentColor,
         })),
         {
+          to: '/tin-kinh-te-viet-nam/',
+          label: tx({ vi: "Tin tức Kinh tế Việt Nam", en: "Vietnam Economic News", zh: "越南经济新闻" }),
+          color: '#DC2626',
+        },
+        {
           to: '/tin-quoc-te/',
           label: tx({ vi: "Tin Quốc tế (PR Newswire)", en: "International News (Live Wire)", zh: "国际新闻（实时快讯）" }),
           color: '#146EBE',

@@ -3,7 +3,65 @@ export type PillarSlug =
   | 'blockchain-tai-san-so'
   | 'ai-cong-nghe'
   | 'digital-marketing'
-  | 'nghien-cuu-khoa-hoc';
+  | 'nghien-cuu-khoa-hoc'
+  | 'tin-kinh-te-viet-nam';
+
+export type NewsCadence = 'daily' | 'weekly' | 'monthly' | 'yearly';
+
+export type NewsFocusTag =
+  | 'vi-mo-gdp'
+  | 'tien-te-ngan-hang'
+  | 'lam-phat-gia-ca'
+  | 'thuong-mai-fdi'
+  | 'tai-khoa-dau-tu-cong'
+  | 'chung-khoan-bds'
+  | 'doanh-nghiep-chinh-sach';
+
+export interface LocalizedNewsKpi {
+  label: string;
+  value: string;
+  change?: string;
+  trend?: 'up' | 'down' | 'neutral';
+}
+
+export interface LocalizedNewsMeta {
+  cadence: NewsCadence;
+  period_key: string;
+  period_range: { from: string; to: string };
+  focus_tags: NewsFocusTag[];
+  kpi_strip: LocalizedNewsKpi[];
+  chart_count?: number;
+}
+
+export type ArticleChartType =
+  | 'line'
+  | 'area'
+  | 'bar'
+  | 'grouped_bar'
+  | 'stacked_bar'
+  | 'combo'
+  | 'horizontal_bar'
+  | 'donut';
+
+export interface LocalizedChartSeries {
+  name: string;
+  style?: 'bar' | 'line';
+  axis?: 'left' | 'right';
+  values: Array<number | null>;
+}
+
+export interface LocalizedArticleChartSpec {
+  id: string;
+  type: ArticleChartType;
+  title: string;
+  subtitle?: string;
+  unit: string;
+  x_labels: string[];
+  series: LocalizedChartSeries[];
+  reference_line?: { value: number; label: string };
+  source: string;
+  as_of: string;
+}
 
 export interface Pillar {
   slug: PillarSlug;

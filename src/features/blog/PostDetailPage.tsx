@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, BookOpen, Check, CheckCircle2, Clock, Coins, Copy, Globe, HelpCircle, Sparkles, XCircle } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, Check, CheckCircle2, Clock, Coins, Copy, Globe, HelpCircle, Sparkles, TrendingDown, TrendingUp, XCircle } from 'lucide-react';
 import { getLocalizedPillar, resolvePillarBySlug } from '../../core/config/pillars.ts';
 import { getPostBySlug, getPosts, resolveMediaUrl } from '../../core/data/catalogService.ts';
 import { useTranslation } from '../../core/i18n/index.ts';
 import { useSEO } from '../../core/seo/useSEO.ts';
+import type { LocalizedArticleChartSpec, LocalizedNewsMeta } from '../../core/types/index.ts';
 import { sanitizeHtmlContent } from '../../core/utils/sanitize.ts';
+import { VneArticleChart } from './VneArticleChart.tsx';
 import { callUserAI } from '../ai/userAIService.ts';
 import { claimArticleReadReward, hasClaimedArticleRead } from '../game/vneGameService.ts';
 import { PublicProfilePage } from '../account/PublicProfilePage.tsx';
@@ -70,6 +72,76 @@ function parseQuizPayload(raw: unknown): ArticleQuizBundle | null {
   return null;
 }
 
+function parseJsonField<T>(raw: unknown): T | null {
+  if (!raw) return null;
+  if (typeof raw === 'string') {
+    try {
+      return JSON.parse(raw) as T;
+    } catch {
+      return null;
+    }
+  }
+  if (typeof raw === 'object') {
+    return raw as T;
+  }
+  return null;
+}
+
+function renderHtmlWithCharts(html: string, charts: LocalizedArticleChartSpec[]): React.ReactNode {
+  if (!charts || charts.length === 0) {
+    return (
+      <div
+        className="prose prose-slate dark:prose-invert max-w-none text-base leading-relaxed space-y-4 [&_h2]:font-serif [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:pt-4 [&_h3]:font-serif [&_h3]:text-xl [&_h3]:font-bold [&_a]:text-editorial-teal [&_a]:underline [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5"
+        dangerouslySetInnerHTML={{ __html: html }}
+      />
+    );
+  }
+
+  const byId = new Map(charts.map((c) => [c.id, c]));
+  const figureRe = /<figure\b[^>]*\bdata-vne-chart\s*=\s*"([^"]+)"[^>]*>[\s\S]*?<\/figure>/gi;
+  const parts: Array<{ kind: 'html'; content: string } | { kind: 'chart'; chart: LocalizedArticleChartSpec; key: string }> = [];
+  let lastIdx = 0;
+  let match: RegExpExecArray | null;
+  let seq = 0;
+  while ((match = figureRe.exec(html)) !== null) {
+    const chartSpec = byId.get(match[1]);
+    if (!chartSpec) continue;
+    if (match.index > lastIdx) {
+      parts.push({ kind: 'html', content: html.slice(lastIdx, match.index) });
+    }
+    parts.push({ kind: 'chart', chart: chartSpec, key: `${chartSpec.id}-${seq++}` });
+    lastIdx = match.index + match[0].length;
+  }
+  if (lastIdx < html.length) {
+    parts.push({ kind: 'html', content: html.slice(lastIdx) });
+  }
+
+  if (parts.length === 0) {
+    return (
+      <div
+        className="prose prose-slate dark:prose-invert max-w-none text-base leading-relaxed space-y-4 [&_h2]:font-serif [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:pt-4 [&_h3]:font-serif [&_h3]:text-xl [&_h3]:font-bold [&_a]:text-editorial-teal [&_a]:underline [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5"
+        dangerouslySetInnerHTML={{ __html: html }}
+      />
+    );
+  }
+
+  return (
+    <div className="space-y-4">
+      {parts.map((p, idx) =>
+        p.kind === 'chart' ? (
+          <VneArticleChart key={p.key} chart={p.chart} />
+        ) : (
+          <div
+            key={`html-${idx}`}
+            className="prose prose-slate dark:prose-invert max-w-none text-base leading-relaxed space-y-4 [&_h2]:font-serif [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:pt-4 [&_h3]:font-serif [&_h3]:text-xl [&_h3]:font-bold [&_a]:text-editorial-teal [&_a]:underline [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5"
+            dangerouslySetInnerHTML={{ __html: p.content }}
+          />
+        ),
+      )}
+    </div>
+  );
+}
+
 const VN_CHAR_RE =
   /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđÀÁẠẢÃÂẦẤẬẨẪĂẰẮẶẲẴÈÉẸẺẼÊỀẾỆỂỄÌÍỊỈĨÒÓỌỎÕÔỒỐỘỔỖƠỜỚỢỞỠÙÚỤỦŨƯỪỨỰỬỮỲÝỴỶỸĐ]/;
 
@@ -110,6 +182,8 @@ export const PostDetailPage: React.FC = () => {
   const [copiedCite, setCopiedCite] = useState(false);
 
   const [articleQuiz, setArticleQuiz] = useState<ArticleQuizBundle | null>(null);
+  const [articleCharts, setArticleCharts] = useState<LocalizedArticleChartSpec[]>([]);
+  const [articleNewsMeta, setArticleNewsMeta] = useState<LocalizedNewsMeta | null>(null);
   const [quizSelected, setQuizSelected] = useState<number | null>(null);
   const [quizCooldownSec, setQuizCooldownSec] = useState(0);
   const [quizClaimed, setQuizClaimed] = useState(() => hasClaimedArticleRead(slug));
@@ -172,6 +246,8 @@ export const PostDetailPage: React.FC = () => {
     setRewardMsg('');
     setHasFullEnglishBody(false);
     setArticleQuiz(null);
+    setArticleCharts([]);
+    setArticleNewsMeta(post?.news_meta || null);
 
     async function loadQuizFallback() {
       const bank = await loadArticleQuizBank();
@@ -209,6 +285,10 @@ export const PostDetailPage: React.FC = () => {
             const locJson = await locRes.json();
             const parsedQuiz = parseQuizPayload(locJson?.quiz_json);
             if (parsedQuiz && !cancelled) setArticleQuiz(parsedQuiz);
+            const parsedCharts = parseJsonField<LocalizedArticleChartSpec[]>(locJson?.charts);
+            if (Array.isArray(parsedCharts) && !cancelled) setArticleCharts(parsedCharts);
+            const parsedNm = parseJsonField<LocalizedNewsMeta>(locJson?.news_meta);
+            if (parsedNm && !cancelled) setArticleNewsMeta(parsedNm);
             if (locJson?.content_html && !VN_CHAR_RE.test(locJson.content_html)) {
               if (!cancelled) {
                 setBodyHtml(sanitizeHtmlContent(locJson.content_html));
@@ -230,6 +310,10 @@ export const PostDetailPage: React.FC = () => {
           const json = await res.json();
           const apiQuiz = parseQuizPayload(json?.data?.quiz_json);
           if (apiQuiz && !cancelled) setArticleQuiz(apiQuiz);
+          const apiCharts = parseJsonField<LocalizedArticleChartSpec[]>(json?.data?.charts_json);
+          if (Array.isArray(apiCharts) && !cancelled) setArticleCharts(apiCharts);
+          const apiNm = parseJsonField<LocalizedNewsMeta>(json?.data?.news_meta_json);
+          if (apiNm && !cancelled) setArticleNewsMeta(apiNm);
           const apiLocHtml = isZh ? json?.data?.content_html_zh : lang === 'en' ? json?.data?.content_html_en : null;
           if (isNonVi && apiLocHtml && !VN_CHAR_RE.test(apiLocHtml)) {
             if (!cancelled) {
@@ -272,6 +356,10 @@ export const PostDetailPage: React.FC = () => {
             const staticJson = await staticRes.json();
             const staticQuiz = parseQuizPayload(staticJson?.quiz_json);
             if (staticQuiz && !cancelled) setArticleQuiz(staticQuiz);
+            const staticCharts = parseJsonField<LocalizedArticleChartSpec[]>(staticJson?.charts);
+            if (Array.isArray(staticCharts) && !cancelled) setArticleCharts(staticCharts);
+            const staticNm = parseJsonField<LocalizedNewsMeta>(staticJson?.news_meta);
+            if (staticNm && !cancelled) setArticleNewsMeta(staticNm);
             if (staticJson?.content_html) {
               fetchedHtml = staticJson.content_html;
             }
@@ -413,6 +501,15 @@ export const PostDetailPage: React.FC = () => {
 
   const apaCitation = `${post.author_name} (${post.published_at.slice(0, 4)}). ${post.title}. VNEconomics. https://vneconomics.com/${post.slug}/`;
   const related = getPosts(post.pillar_slug, lang).filter((p) => p.slug !== post.slug).slice(0, 3);
+  const periodSiblings = (() => {
+    if (post.pillar_slug !== 'tin-kinh-te-viet-nam' || !articleNewsMeta?.cadence) return { prev: undefined, next: undefined };
+    const sameCadence = getPosts('tin-kinh-te-viet-nam', lang)
+      .filter((p) => p.news_meta?.cadence === articleNewsMeta.cadence)
+      .sort((a, b) => (a.news_meta?.period_key || a.published_at).localeCompare(b.news_meta?.period_key || b.published_at));
+    const idx = sameCadence.findIndex((p) => p.slug === post.slug);
+    if (idx < 0) return { prev: undefined, next: undefined };
+    return { prev: sameCadence[idx - 1], next: sameCadence[idx + 1] };
+  })();
   const coverUrl = resolveMediaUrl(post.featured_image);
   const activeQuiz: ArticleQuizLocale | undefined = isZh
     ? articleQuiz?.zh || articleQuiz?.en
@@ -484,6 +581,24 @@ export const PostDetailPage: React.FC = () => {
             <p className="text-sm text-ink-800 dark:text-paper-200 leading-relaxed">{post.tldr_summary || post.excerpt}</p>
           </section>
 
+          {articleNewsMeta?.kpi_strip && articleNewsMeta.kpi_strip.length > 0 && (
+            <section className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              {articleNewsMeta.kpi_strip.map((kpi) => (
+                <div key={kpi.label} className="p-3.5 rounded-xl border border-paper-300 dark:border-ink-800 bg-paper-100/70 dark:bg-ink-950/60 space-y-1">
+                  <div className="text-[11px] font-medium text-ink-500 truncate">{kpi.label}</div>
+                  <div className="font-mono text-lg font-bold text-ink-950 dark:text-paper-50 tabular-nums">{kpi.value}</div>
+                  {kpi.change && (
+                    <div className={`text-[11px] font-semibold inline-flex items-center gap-1 ${kpi.trend === 'down' ? 'text-rose-600' : kpi.trend === 'up' ? 'text-emerald-600' : 'text-ink-500'}`}>
+                      {kpi.trend === 'up' && <TrendingUp className="w-3 h-3" />}
+                      {kpi.trend === 'down' && <TrendingDown className="w-3 h-3" />}
+                      {kpi.change}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </section>
+          )}
+
           {coverUrl && (
             <img src={coverUrl} alt={post.title} className="w-full rounded-xl border border-paper-300 dark:border-ink-800" />
           )}
@@ -497,10 +612,40 @@ export const PostDetailPage: React.FC = () => {
             </div>
           ) : (
             <div className="space-y-5">
-              <div
-                className="prose prose-slate dark:prose-invert max-w-none text-base leading-relaxed space-y-4 [&_h2]:font-serif [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:pt-4 [&_h3]:font-serif [&_h3]:text-xl [&_h3]:font-bold [&_a]:text-editorial-teal [&_a]:underline [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5"
-                dangerouslySetInnerHTML={{ __html: bodyHtml }}
-              />
+              {renderHtmlWithCharts(bodyHtml, articleCharts)}
+
+              {(periodSiblings.prev || periodSiblings.next) && (
+                <nav className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4 border-t border-paper-200 dark:border-ink-800">
+                  {periodSiblings.prev ? (
+                    <Link
+                      to={`/${periodSiblings.prev.slug}/`}
+                      className="p-3.5 rounded-xl border border-paper-300 dark:border-ink-800 hover:border-[#146EBE] transition-colors flex items-center gap-2.5 text-xs"
+                    >
+                      <ArrowLeft className="w-4 h-4 text-[#146EBE] shrink-0" />
+                      <div className="min-w-0">
+                        <div className="text-[10px] font-bold uppercase text-ink-500">
+                          {tx({ vi: 'Kỳ trước', en: 'Previous Period', zh: '上一期' })}
+                        </div>
+                        <div className="font-semibold text-ink-900 dark:text-paper-100 truncate">{periodSiblings.prev.title}</div>
+                      </div>
+                    </Link>
+                  ) : <div />}
+                  {periodSiblings.next && (
+                    <Link
+                      to={`/${periodSiblings.next.slug}/`}
+                      className="p-3.5 rounded-xl border border-paper-300 dark:border-ink-800 hover:border-[#146EBE] transition-colors flex items-center justify-end gap-2.5 text-xs text-right"
+                    >
+                      <div className="min-w-0">
+                        <div className="text-[10px] font-bold uppercase text-ink-500">
+                          {tx({ vi: 'Kỳ tiếp theo', en: 'Next Period', zh: '下一期' })}
+                        </div>
+                        <div className="font-semibold text-ink-900 dark:text-paper-100 truncate">{periodSiblings.next.title}</div>
+                      </div>
+                      <ArrowRight className="w-4 h-4 text-[#146EBE] shrink-0" />
+                    </Link>
+                  )}
+                </nav>
+              )}
 
               {isNonVi && !hasFullEnglishBody && (
                 <div className="rounded-xl border border-sky-200 dark:border-sky-900 bg-sky-50/70 dark:bg-sky-950/30 p-5 space-y-3">

@@ -141,6 +141,7 @@ export const PracticeArenaPage: React.FC = () => {
       'ai-cong-nghe': { correct: 0, total: 0 },
       'digital-marketing': { correct: 0, total: 0 },
       'nghien-cuu-khoa-hoc': { correct: 0, total: 0 },
+      'tin-kinh-te-viet-nam': { correct: 0, total: 0 },
     };
     practiceHistory.forEach((h) => {
       if (h.domain !== 'all') {

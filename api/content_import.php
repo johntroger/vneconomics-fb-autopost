@@ -28,16 +28,18 @@ if (!is_array($posts) || count($posts) < 1 || count($posts) > 50) {
     vneJsonError('posts phải là mảng 1–50 bài.', 400, 'INVALID_PAYLOAD');
 }
 
-$allowedPillars = ['kinh-te-so', 'blockchain-tai-san-so', 'ai-cong-nghe', 'digital-marketing', 'nghien-cuu-khoa-hoc'];
+$allowedPillars = ['kinh-te-so', 'blockchain-tai-san-so', 'ai-cong-nghe', 'digital-marketing', 'nghien-cuu-khoa-hoc', 'tin-kinh-te-viet-nam'];
 $pillarStmt = $pdo->prepare('SELECT id FROM pillars WHERE slug = :s LIMIT 1');
 $upsert = $pdo->prepare(
-    "INSERT INTO posts (post_type, slug, title, tldr_summary, excerpt, content_html, faq_json, citations_json, quiz_json,
+    "INSERT INTO posts (post_type, slug, title, tldr_summary, excerpt, content_html, faq_json, citations_json, quiz_json, news_meta_json, charts_json,
                         pillar_id, featured_image, seo_title, seo_desc, status, reading_minutes, published_at)
-     VALUES ('post', :slug, :title, :tldr, :excerpt, :html, :faq, :cit, :quiz, :pid, :img, :seot, :seod, 'published', :mins, :pub)
+     VALUES ('post', :slug, :title, :tldr, :excerpt, :html, :faq, :cit, :quiz, :nmeta, :charts, :pid, :img, :seot, :seod, 'published', :mins, :pub)
      ON DUPLICATE KEY UPDATE
        title = VALUES(title), tldr_summary = VALUES(tldr_summary), excerpt = VALUES(excerpt),
        content_html = VALUES(content_html), faq_json = VALUES(faq_json), citations_json = VALUES(citations_json),
        quiz_json = COALESCE(VALUES(quiz_json), quiz_json),
+       news_meta_json = VALUES(news_meta_json),
+       charts_json = VALUES(charts_json),
        pillar_id = VALUES(pillar_id), featured_image = VALUES(featured_image),
        seo_title = VALUES(seo_title), seo_desc = VALUES(seo_desc),
        reading_minutes = VALUES(reading_minutes), published_at = VALUES(published_at), status = 'published'"
@@ -72,6 +74,8 @@ try {
             ':faq' => isset($p['faq_json']) ? json_encode($p['faq_json'], JSON_UNESCAPED_UNICODE) : null,
             ':cit' => isset($p['citations_json']) ? json_encode($p['citations_json'], JSON_UNESCAPED_UNICODE) : null,
             ':quiz' => isset($p['quiz_json']) ? json_encode($p['quiz_json'], JSON_UNESCAPED_UNICODE) : null,
+            ':nmeta' => isset($p['news_meta_json']) ? json_encode($p['news_meta_json'], JSON_UNESCAPED_UNICODE) : null,
+            ':charts' => isset($p['charts_json']) ? json_encode($p['charts_json'], JSON_UNESCAPED_UNICODE) : null,
             ':pid' => (int)$pid,
             ':img' => mb_substr((string)($p['featured_image'] ?? '/logo-vneconomics.png'), 0, 500, 'UTF-8'),
             ':seot' => mb_substr((string)($p['seo_title'] ?? $title), 0, 255, 'UTF-8'),

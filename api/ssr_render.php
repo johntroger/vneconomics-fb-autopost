@@ -581,6 +581,53 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             ];
         }
     }
+    // 4i. Chuyên mục Tin tức Kinh tế Việt Nam (/tin-kinh-te-viet-nam/ và 4 chu kỳ con)
+    elseif (count($segments) >= 1 && $segments[0] === 'tin-kinh-te-viet-nam') {
+        $subCadence = $segments[1] ?? '';
+        $cadenceMap = [
+            'theo-ngay' => [
+                'vi' => 'Tin Kinh tế Việt Nam theo Ngày',
+                'en' => 'Vietnam Economic News — Daily Briefs',
+                'zh' => '越南经济新闻 — 每日简报',
+            ],
+            'theo-tuan' => [
+                'vi' => 'Tin Kinh tế Việt Nam theo Tuần',
+                'en' => 'Vietnam Economic News — Weekly Digests',
+                'zh' => '越南经济新闻 — 每周综述',
+            ],
+            'theo-thang' => [
+                'vi' => 'Tin Kinh tế Việt Nam theo Tháng',
+                'en' => 'Vietnam Economic News — Monthly Macro Reports',
+                'zh' => '越南经济新闻 — 月度宏观报告',
+            ],
+            'theo-nam' => [
+                'vi' => 'Toàn cảnh Kinh tế Việt Nam theo Năm',
+                'en' => 'Vietnam Economic Outlook — Annual Yearbooks',
+                'zh' => '越南经济全景 — 年度报告',
+            ],
+        ];
+        $subTitle = $cadenceMap[$subCadence] ?? [
+            'vi' => 'Tin tức Kinh tế Việt Nam — Tổng hợp Ngày, Tuần, Tháng, Năm',
+            'en' => 'Vietnam Economic News — Daily, Weekly, Monthly & Annual Reports',
+            'zh' => '越南经济新闻 — 按日、周、月、年汇总分析',
+        ];
+        $pageTitleBase = $isZh ? $subTitle['zh'] : ($isEn ? $subTitle['en'] : $subTitle['vi']);
+        $title = $pageTitleBase . ' | VNEconomics';
+        $desc = $isZh
+            ? '系统化汇总与深度解析越南宏观经济、货币汇率、通胀、进出口、FDI 与政策动态，提供交互式数据图表。'
+            : ($isEn
+                ? 'Structured synthesis and macro analysis of Vietnam’s GDP, inflation, monetary policy, FX, trade, and FDI across daily, weekly, monthly, and annual cadences.'
+                : 'Tổng hợp và phân tích kinh tế vĩ mô Việt Nam theo Ngày, Tuần, Tháng, Năm: GDP, lạm phát, tỷ giá, lãi suất, xuất nhập khẩu và FDI kèm biểu đồ số liệu chuẩn hóa.');
+        $bodyHtml = '<main><h1>' . htmlspecialchars($pageTitleBase, ENT_QUOTES, 'UTF-8') . '</h1><p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p></main>';
+        $schemas[] = [
+            '@context' => 'https://schema.org',
+            '@type' => 'CollectionPage',
+            'name' => $pageTitleBase,
+            'description' => $desc,
+            'url' => $canonical,
+            'publisher' => ['@type' => 'Organization', 'name' => 'VNEconomics'],
+        ];
+    }
     // 5. Bài viết / Trang tĩnh / Hồ sơ Công khai (/<slug>/)
     elseif (count($segments) === 1) {
         $slug = vneSanitizeSlug($segments[0]);
@@ -692,7 +739,7 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             }
 
             $knownRoutes = [
-                'kinh-te-so', 'blockchain-tai-san-so', 'ai-cong-nghe', 'digital-marketing', 'nghien-cuu-khoa-hoc',
+                'kinh-te-so', 'blockchain-tai-san-so', 'ai-cong-nghe', 'digital-marketing', 'nghien-cuu-khoa-hoc', 'tin-kinh-te-viet-nam',
                 'thu-vien-sach', 'tu-sach-cong-cong', 'tu-sach-cua-toi', 'hoc-vien', 'tu-dien', 'thi-truong', 'du-bao', 'mo-phong', 'tin-quoc-te',
                 'gia-vang', 'gia-crypto', 'ty-gia-ngoai-te', 'lai-suat-ngan-hang', 'lai-suat-vay-ngan-hang', 'gia-chung-khoan',
                 'learn-and-earn', 'luyen-tap', 'tai-khoan', 'cardano-hub', 'ai-lab', 'ai-skills',
