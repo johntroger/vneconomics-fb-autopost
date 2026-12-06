@@ -1,0 +1,16 @@
+<p>Một báo cáo ghi: “Phiên bản B đưa tỷ lệ chuyển đổi từ 4% lên 5%”. Có người gọi đó là tăng 1%, người khác nói tăng 25%. Hai con số có thể cùng mô tả một thay đổi, nhưng phải ghi đúng đơn vị. Nhầm giữa phần trăm và điểm phần trăm sẽ khiến người đọc hiểu sai quy mô kết quả.</p>
+<h2>Ví dụ minh họa: cùng 1.000 người mỗi nhóm</h2>
+<p>Giả sử một cửa hàng thử hai phiên bản trang đăng ký. Nhóm A có 1.000 người và 40 người đăng ký; nhóm B có 1.000 người và 50 người đăng ký. Mỗi người chỉ được tính một lần, với cùng cửa sổ ghi nhận chuyển đổi. Đây là số liệu giả định do VNEconomics xây dựng để giải thích cách tính, không phải kết quả của một doanh nghiệp.</p>
+<figure><img src="images/ab-test-tu-4-len-5-phan-tram-cover.png" alt="Sơ đồ so sánh tỷ lệ chuyển đổi 4% của nhóm A và 5% của nhóm B, mỗi nhóm 1.000 người."><figcaption>Số liệu giả định: A có 40 chuyển đổi, B có 50 chuyển đổi trên 1.000 người mỗi nhóm.</figcaption></figure>
+<table><thead><tr><th>Chỉ tiêu</th><th>Nhóm A</th><th>Nhóm B</th></tr></thead><tbody><tr><td>Số người</td><td>1.000</td><td>1.000</td></tr><tr><td>Số người chuyển đổi</td><td>40</td><td>50</td></tr><tr><td>Tỷ lệ chuyển đổi</td><td>4%</td><td>5%</td></tr></tbody></table>
+<h2>Hai phép tính, hai câu hỏi</h2>
+<p><strong>Chênh lệch tuyệt đối:</strong> 5% − 4% = 1 điểm phần trăm. Con số này trả lời tỷ lệ chuyển đổi thay đổi bao nhiêu trên thang đo phần trăm.</p>
+<p><strong>Mức tăng tương đối:</strong> (5% − 4%) / 4% = 25%. Con số này trả lời mức chênh lệch bằng bao nhiêu so với tỷ lệ ban đầu. Vì vậy, cách viết rõ ràng là: “Tỷ lệ chuyển đổi tăng từ 4% lên 5%, tương đương 1 điểm phần trăm, hay tăng tương đối 25%”.</p>
+<p>Trong mẫu giả định, nhóm B có nhiều hơn 10 người chuyển đổi. Tuy nhiên, phép tính này chưa chứng minh thiết kế B sẽ tạo thêm đúng 10 chuyển đổi cho mỗi 1.000 người trong tương lai. Kết quả mẫu còn chịu biến động ngẫu nhiên và điều kiện triển khai.</p>
+<h2>Tính đúng chưa đủ để kết luận thắng</h2>
+<p><a href="https://www.microsoft.com/en-us/research/publication/online-experimentation-at-microsoft/">Nghiên cứu về thử nghiệm tại Microsoft</a> nhấn mạnh vai trò của phân nhóm ngẫu nhiên và thiết kế phù hợp khi đánh giá quan hệ nhân quả. Bảng tỷ lệ riêng lẻ không thể thay thế thiết kế thử nghiệm.</p>
+<p>Với ví dụ này, người duyệt báo cáo nên yêu cầu mô tả cách chia nhóm, thời gian chạy và định nghĩa chuyển đổi. Nếu A chạy tuần trước còn B chạy tuần có khuyến mãi, thay đổi có thể đến từ giá hoặc nguồn khách. Đó chưa phải phép so sánh tương đương.</p>
+<p>Cần báo cáo khoảng tin cậy và phương pháp phân tích phù hợp trước khi quyết định triển khai. Bài viết này chỉ minh họa cách diễn giải tỷ lệ; không thực hiện kiểm định và không khẳng định B thắng về mặt thống kê.</p>
+<h2>Mẫu câu báo cáo có thể dùng ngay</h2>
+<blockquote><p>Trong mẫu thử, A đạt 40/1.000 chuyển đổi (4%), B đạt 50/1.000 (5%). Chênh lệch quan sát là +1 điểm phần trăm, tương đương +25% tương đối. Quyết định triển khai cần xem thêm độ bất định, chất lượng phân nhóm và tác động đến chỉ số kinh doanh.</p></blockquote>
+<p>Cuối cùng, hãy ghi rõ “chuyển đổi” là đăng ký, thanh toán hay một hành động khác. Nếu mục tiêu kinh doanh là đơn hàng có lợi nhuận, số lượt đăng ký tăng chưa đủ để kết luận hiệu quả kinh doanh tăng. Một báo cáo tốt giúp người đọc hiểu cả phép tính lẫn giới hạn của kết quả.</p>

@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ab-test-tu-4-len-5-phan-tram",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2026-12-06T08:00:00+07:00",
+  "reading_minutes": 4,
+  "title": {
+    "vi": "A/B test: Từ 4% lên 5% là tăng bao nhiêu?",
+    "en": "A/B Testing: How Much Is an Increase from 4% to 5%?",
+    "zh": "A/B测试：从4%到5%，究竟增长了多少？"
+  },
+  "excerpt": {
+    "vi": "Phân biệt điểm phần trăm và mức tăng tương đối qua một ví dụ A/B test giả định; hiểu vì sao tính đúng vẫn chưa đủ để kết luận phiên bản nào thắng.",
+    "en": "Use a hypothetical A/B test to distinguish percentage points from relative lift, and understand why correct arithmetic alone cannot establish a winner.",
+    "zh": "通过一个假设的A/B测试，区分百分点与相对增幅，并了解为什么仅有正确的计算还不足以确定获胜版本。"
+  },
+  "tldr": {
+    "vi": "Từ 4% lên 5% là tăng 1 điểm phần trăm, tương đương tăng tương đối 25%. Ví dụ 40 và 50 chuyển đổi trên 1.000 người mỗi nhóm chỉ minh họa phép tính; quyết định triển khai còn cần đánh giá thiết kế thử nghiệm, độ bất định và kết quả kinh doanh.",
+    "en": "Moving from 4% to 5% means a gain of 1 percentage point and a relative increase of 25%. The example of 40 versus 50 conversions per 1,000 people illustrates arithmetic only; rollout also requires assessing experimental design, uncertainty and business outcomes.",
+    "zh": "从4%到5%意味着提高1个百分点，相对增长25%。每组1,000人中分别有40人与50人转化的示例，仅用于说明计算。是否全面上线，还需评估实验设计、不确定性及业务结果。"
+  },
+  "seo": {
+    "title": {
+      "vi": "A/B test: Phân biệt phần trăm và điểm phần trăm",
+      "en": "A/B Testing: Percentage Points vs. Relative Lift",
+      "zh": "A/B测试：区分百分点与相对增幅"
+    },
+    "description": {
+      "vi": "Từ 4% lên 5% là tăng 1 điểm phần trăm hay 25% tương đối. Xem ví dụ A/B test giả định, cách báo cáo và giới hạn khi kết luận.",
+      "en": "A change from 4% to 5% is 1 percentage point or 25% relative lift. Explore a hypothetical A/B test, clear reporting and limits on conclusions.",
+      "zh": "从4%到5%是提高1个百分点，或相对增长25%。通过假设的A/B测试，了解计算方法、报告表述及结论的局限。"
+    }
+  },
+  "featured_image": {
+    "file": "ab-test-tu-4-len-5-phan-tram-cover.png",
+    "alt": {
+      "vi": "Sơ đồ so sánh tỷ lệ chuyển đổi 4% và 5% với cùng 1.000 người mỗi nhóm.",
+      "en": "Diagram comparing conversion rates of 4% and 5% with 1,000 people per group.",
+      "zh": "比较4%与5%转化率的示意图，两组各有1,000人。"
+    },
+    "caption": {
+      "vi": "Đồ họa: VNEconomics. Số liệu giả định để minh họa phép tính, không phải kết quả thực nghiệm.",
+      "en": "Graphic by VNEconomics. Hypothetical data illustrating arithmetic, not actual experimental results.",
+      "zh": "制图：VNEconomics。数据为计算示例而假设，并非实际实验结果。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {"q": "Từ 4% lên 5% có phải tăng 1% không?", "a": "Cần ghi tăng 1 điểm phần trăm. Mức tăng tương đối là (5% − 4%) / 4% = 25%."},
+      {"q": "B có tỷ lệ cao hơn thì có thể triển khai ngay không?", "a": "Chưa đủ căn cứ. Cần xem thiết kế thử nghiệm, độ bất định và tác động đến mục tiêu kinh doanh. Bài này không kiểm định ý nghĩa thống kê."}
+    ],
+    "en": [
+      {"q": "Is a move from 4% to 5% a 1% increase?", "a": "State an increase of 1 percentage point. The relative increase is (5% − 4%) / 4% = 25%."},
+      {"q": "Can B be rolled out immediately because its rate is higher?", "a": "That alone is insufficient. Assess experimental design, uncertainty and business outcomes. This article does not test statistical significance."}
+    ],
+    "zh": [
+      {"q": "从4%到5%是否意味着增长1%？", "a": "应表述为提高1个百分点。相对增幅为（5% − 4%）/ 4% = 25%。"},
+      {"q": "B的转化率较高，是否可以立即全面上线？", "a": "仅凭这一点还不够。需要评估实验设计、不确定性和业务结果。本文没有进行统计显著性检验。"}
+    ]
+  },
+  "citations": {
+    "vi": [{"title": "Thử nghiệm trực tuyến tại Microsoft (Online Experimentation at Microsoft)", "publisher": "Microsoft Research", "url": "https://www.microsoft.com/en-us/research/publication/online-experimentation-at-microsoft/", "published_at": "2009-07", "accessed_at": "2026-12-06"}],
+    "en": [{"title": "Online Experimentation at Microsoft", "publisher": "Microsoft Research", "url": "https://www.microsoft.com/en-us/research/publication/online-experimentation-at-microsoft/", "published_at": "2009-07", "accessed_at": "2026-12-06"}],
+    "zh": [{"title": "微软在线实验（Online Experimentation at Microsoft）", "publisher": "Microsoft Research", "url": "https://www.microsoft.com/en-us/research/publication/online-experimentation-at-microsoft/", "published_at": "2009-07", "accessed_at": "2026-12-06"}]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Tỷ lệ chuyển đổi từ 4% lên 5% được mô tả chính xác bằng cách nào?",
+      "options": ["Tăng 1% tương đối", "Tăng 1 điểm phần trăm, tương đương 25% tương đối", "Tăng 25 điểm phần trăm", "Chắc chắn chứng minh B thắng về thống kê"],
+      "correctIndex": 1,
+      "explanation": "Chênh lệch tuyệt đối là 5% − 4% = 1 điểm phần trăm; chia chênh lệch cho 4% được mức tăng tương đối 25%.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "Which description correctly expresses a conversion change from 4% to 5%?",
+      "options": ["A relative increase of 1%", "A gain of 1 percentage point, equivalent to 25% relative lift", "A gain of 25 percentage points", "Definitive proof that B is statistically superior"],
+      "correctIndex": 1,
+      "explanation": "The absolute difference is 5% − 4% = 1 percentage point. Dividing that difference by the original 4% gives a relative increase of 25%.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "如何准确描述转化率从4%提高到5%的变化？",
+      "options": ["相对增长1%", "提高1个百分点，相当于相对增长25%", "提高25个百分点", "已经确定B在统计上显著优于A"],
+      "correctIndex": 1,
+      "explanation": "绝对差异为5% − 4% = 1个百分点。将差异除以原来的4%，得到相对增幅25%。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}
