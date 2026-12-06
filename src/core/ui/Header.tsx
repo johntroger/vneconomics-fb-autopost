@@ -1,12 +1,10 @@
-import React, { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
-import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Wallet, Sun, Moon, Sparkles, Coins, Search, User, ChevronDown, Menu } from 'lucide-react';
 import { MobileMenuDrawer } from './MobileMenuDrawer.tsx';
 import { useTheme } from '../context/ThemeContext.tsx';
 import { useTranslation } from '../i18n/index.ts';
 import { getLocalizedPillar, TOPIC_PILLARS } from '../config/pillars.ts';
-import { searchHeaderIndex } from '../data/searchIndexService.ts';
-import { useDebouncedValue } from '../utils/storageSchema.ts';
 import { getPointsState, POINTS_UPDATED_EVENT, syncPointsAndUnlocksFromServer } from '../../features/game/vneGameService.ts';
 import { getUserAIConfig, AI_UPDATED_EVENT } from '../../features/ai/userAIService.ts';
 import {
@@ -20,6 +18,9 @@ const AuthModal = lazy(() =>
 );
 const UserProfileModal = lazy(() =>
   import('../../features/account/UserProfileModal.tsx').then((m) => ({ default: m.UserProfileModal })),
+);
+const CommandPalette = lazy(() =>
+  import('./CommandPalette.tsx').then((m) => ({ default: m.CommandPalette })),
 );
 import { SIM_MENU_ITEMS } from '../../features/sim/simLabsService.ts';
 import { MARKET_MENU_ITEMS } from '../../features/market/marketFeedService.ts';
@@ -68,7 +69,6 @@ const SOCIAL_LINKS = [
 export const Header: React.FC = () => {
   const { theme, toggleTheme } = useTheme();
   const { lang, isEn, setLanguage, t } = useTranslation();
-  const navigate = useNavigate();
   const location = useLocation();
   const [points, setPoints] = useState(() => getPointsState().totalPoints);
   const [hasAiKey, setHasAiKey] = useState(() => Boolean(getUserAIConfig().apiKey));
@@ -89,8 +89,6 @@ export const Header: React.FC = () => {
         ? `Connected: Cardano ${cardano.walletId.toUpperCase()} (${cardano.isTestnet ? 'Preprod Testnet' : 'MAINNET BLOCKED'})`
         : `Đã kết nối: Cardano ${cardano.walletId.toUpperCase()} (${cardano.isTestnet ? 'Preprod Testnet' : 'CHẶN MAINNET'})`
       : tx({ vi: "Kết nối Ví Blockchain Testnet 0đ (EVM & Cardano)", en: "Connect 0-Cost Testnet Wallet (EVM & Cardano)", zh: "连接零成本测试网钱包（EVM 与 Cardano）" });
-  const [searchQuery, setSearchQuery] = useState('');
-  const [searchOpen, setSearchOpen] = useState(false);
   const [topicsOpen, setTopicsOpen] = useState(false);
   const [marketsOpen, setMarketsOpen] = useState(false);
   const [techOpen, setTechOpen] = useState(false);
@@ -98,16 +96,27 @@ export const Header: React.FC = () => {
   const [academyOpen, setAcademyOpen] = useState(false);
   const [simOpen, setSimOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
   const [profile, setProfile] = useState<UserAccountProfile | null>(() => getSavedProfile());
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [profileModalOpen, setProfileModalOpen] = useState(false);
-  const searchBoxRef = useRef<HTMLDivElement>(null);
   const topicsRef = useRef<HTMLDivElement>(null);
   const marketsRef = useRef<HTMLDivElement>(null);
   const techRef = useRef<HTMLDivElement>(null);
   const libraryRef = useRef<HTMLDivElement>(null);
   const academyRef = useRef<HTMLDivElement>(null);
   const simRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const onGlobalKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setCommandPaletteOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onGlobalKey);
+    return () => window.removeEventListener('keydown', onGlobalKey);
+  }, []);
 
   useEffect(() => {
     setTopicsOpen(false);
@@ -143,9 +152,6 @@ export const Header: React.FC = () => {
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
-      if (searchBoxRef.current && !searchBoxRef.current.contains(e.target as Node)) {
-        setSearchOpen(false);
-      }
       if (topicsRef.current && !topicsRef.current.contains(e.target as Node)) {
         setTopicsOpen(false);
       }
@@ -168,21 +174,6 @@ export const Header: React.FC = () => {
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
-
-  const debouncedSearch = useDebouncedValue(searchQuery, 180);
-  const searchResults = useMemo(() => {
-    if (debouncedSearch.trim().length < 2) return [];
-    return searchHeaderIndex(debouncedSearch, 8, lang);
-  }, [debouncedSearch, lang]);
-
-  const handleSearchSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (searchResults.length > 0) {
-      navigate(searchResults[0].url);
-      setSearchOpen(false);
-      setSearchQuery('');
-    }
-  };
 
   const isTopicActive =
     TOPIC_PILLARS.some((p) => location.pathname.startsWith(`/${p.slug}`)) ||
@@ -215,34 +206,14 @@ export const Header: React.FC = () => {
     <>
       {/* Signature Blue Top Bar */}
       <div className="w-full bg-[#146EBE] text-white relative z-50">
-        <div className="w-full px-3 sm:px-6 lg:px-8 py-2 grid grid-cols-1 lg:grid-cols-[auto_1fr_auto] items-center gap-2 sm:gap-3">
-          {/* Social Icons */}
-          <div className="hidden lg:flex items-center justify-start gap-1.5 shrink-0">
-            {SOCIAL_LINKS.map((soc) => (
-              <a
-                key={soc.name}
-                href={soc.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={soc.name}
-                title={soc.name}
-                style={{ backgroundColor: soc.bg }}
-                className="w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center text-white hover:scale-110 transition-transform shadow-sm"
-              >
-                <svg viewBox="0 0 24 24" fill="currentColor" className="w-3 h-3 sm:w-3.5 sm:h-3.5" aria-hidden="true">
-                  <path d={soc.path} />
-                </svg>
-              </a>
-            ))}
-          </div>
-
-          {/* Centered Official Tagline */}
-          <div className="hidden sm:block text-center text-xs sm:text-sm font-bold tracking-tight truncate px-2">
+        <div className="w-full px-3 sm:px-6 lg:px-8 py-1.5 flex items-center justify-between gap-2 sm:gap-3">
+          {/* Official Tagline */}
+          <div className="hidden sm:block text-xs sm:text-sm font-bold tracking-tight truncate">
             {t('topBar.tagline')}
           </div>
 
-            {/* Right: VI | EN | 中文 Switcher + Search Pill */}
-          <div className="flex items-center justify-end gap-2 w-full lg:w-auto shrink-0">
+          {/* Right: VI | EN | 中文 Switcher + Quick Search Trigger (Ctrl+K) */}
+          <div className="flex items-center justify-end gap-2 w-full sm:w-auto shrink-0">
             <div
               role="group"
               aria-label={tx({
@@ -281,63 +252,20 @@ export const Header: React.FC = () => {
               </button>
             </div>
 
-          <div ref={searchBoxRef} className="relative flex-1 lg:w-64 lg:flex-none shrink-0">
-            <form
-              onSubmit={handleSearchSubmit}
-              className="flex items-center rounded-full bg-white text-ink-900 border border-ink-950/20 px-3.5 py-1.5 shadow-sm"
-            >
-              <input
-                type="search"
-                value={searchQuery}
-                onFocus={() => setSearchOpen(true)}
-                onChange={(e) => {
-                  setSearchQuery(e.target.value);
-                  setSearchOpen(true);
-                }}
-                placeholder={t('common.searchPlaceholder')}
-                aria-label={tx({ vi: 'Tìm kiếm toàn trang', en: 'Site-wide search', zh: '全站搜索' })}
-                className="w-full bg-transparent text-xs sm:text-sm text-ink-900 placeholder:text-ink-400 focus:outline-none"
-              />
               <button
-                type="submit"
-                aria-label={tx({ vi: 'Tìm kiếm', en: 'Search', zh: '搜索' })}
-                className="text-ink-700 hover:text-[#146EBE] pl-1.5 shrink-0"
+                type="button"
+                onClick={() => setCommandPaletteOpen(true)}
+                aria-label={tx({ vi: 'Tìm kiếm nhanh (Ctrl+K)', en: 'Quick Search (Ctrl+K)', zh: '快速搜索 (Ctrl+K)' })}
+                className="inline-flex items-center justify-between gap-2 rounded-full bg-white/95 hover:bg-white text-ink-700 border border-ink-950/15 px-3 py-1.5 text-xs shadow-sm w-full sm:w-56 transition-colors"
               >
-                <Search className="w-4 h-4" />
+                <span className="inline-flex items-center gap-1.5 truncate text-ink-500">
+                  <Search className="w-3.5 h-3.5 text-[#146EBE] shrink-0" />
+                  <span className="truncate">{t('common.searchPlaceholder')}</span>
+                </span>
+                <kbd className="hidden md:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono rounded bg-paper-200 text-ink-600 shrink-0">
+                  Ctrl+K
+                </kbd>
               </button>
-            </form>
-
-            {searchOpen && searchQuery.trim().length >= 2 && (
-              <div className="absolute right-0 mt-1.5 w-full sm:w-96 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 text-ink-900 dark:text-paper-100 shadow-xl overflow-hidden z-50">
-                {searchResults.length === 0 ? (
-                  <div className="p-3 text-xs text-ink-500">
-                    {isEn
-                      ? `No results found for "${searchQuery}".`
-                      : `Không tìm thấy kết quả phù hợp cho “${searchQuery}”.`}
-                  </div>
-                ) : (
-                  <ul className="max-h-80 overflow-y-auto divide-y divide-paper-200 dark:divide-ink-800">
-                    {searchResults.map((item) => (
-                      <li key={`${item.kind}-${item.url}`}>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            navigate(item.url);
-                            setSearchOpen(false);
-                            setSearchQuery('');
-                          }}
-                          className="w-full text-left px-3.5 py-2.5 hover:bg-paper-100 dark:hover:bg-ink-800 transition-colors"
-                        >
-                          <div className="text-[10px] font-bold uppercase text-editorial-teal">{item.kind}</div>
-                          <div className="text-xs font-semibold line-clamp-1">{item.title}</div>
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            )}
-          </div>
           </div>
         </div>
       </div>
@@ -793,8 +721,14 @@ export const Header: React.FC = () => {
         walletLabel={walletShortLabel}
       />
 
-      {(authModalOpen || profileModalOpen) && (
+      {(authModalOpen || profileModalOpen || commandPaletteOpen) && (
         <Suspense fallback={null}>
+          {commandPaletteOpen && (
+            <CommandPalette
+              open={commandPaletteOpen}
+              onClose={() => setCommandPaletteOpen(false)}
+            />
+          )}
           {authModalOpen && (
             <AuthModal
               isOpen={authModalOpen}

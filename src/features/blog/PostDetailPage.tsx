@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, BookOpen, Check, CheckCircle2, Clock, Coins, Copy, Globe, HelpCircle, Sparkles, TrendingDown, TrendingUp, XCircle } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, Check, CheckCircle2, Clock, Coins, Copy, Globe, HelpCircle, List, Sparkles, TrendingDown, TrendingUp, XCircle } from 'lucide-react';
 import { getLocalizedPillar, resolvePillarBySlug } from '../../core/config/pillars.ts';
 import { getPostBySlug, getPosts, resolveMediaUrl } from '../../core/data/catalogService.ts';
 import { useTranslation } from '../../core/i18n/index.ts';
@@ -223,6 +223,35 @@ export const PostDetailPage: React.FC = () => {
     setQuizCooldownSec(0);
     setQuizClaimed(hasClaimedArticleRead(slug));
   }, [slug]);
+
+  const articleBodyRef = useRef<HTMLDivElement>(null);
+  const [tocItems, setTocItems] = useState<Array<{ id: string; text: string; level: 2 | 3 }>>([]);
+
+  useEffect(() => {
+    const root = articleBodyRef.current;
+    if (!root) {
+      setTocItems([]);
+      return;
+    }
+    const headings = Array.from(root.querySelectorAll('h2, h3'));
+    const items: Array<{ id: string; text: string; level: 2 | 3 }> = [];
+    headings.forEach((h, idx) => {
+      const text = (h.textContent || '').trim();
+      if (!text) return;
+      if (!h.id) {
+        h.id = `vne-sec-${idx + 1}`;
+      }
+      if (!h.classList.contains('scroll-mt-24')) {
+        h.classList.add('scroll-mt-24');
+      }
+      items.push({
+        id: h.id,
+        text,
+        level: h.tagName === 'H3' ? 3 : 2,
+      });
+    });
+    setTocItems(items);
+  }, [slug, bodyHtml, loadingBody]);
 
   useEffect(() => {
     if (quizCooldownSec <= 0) return;
@@ -611,7 +640,7 @@ export const PostDetailPage: React.FC = () => {
               <div className="h-4 bg-paper-300 dark:bg-ink-800 rounded w-4/6" />
             </div>
           ) : (
-            <div className="space-y-5">
+            <div ref={articleBodyRef} className="space-y-5">
               {renderHtmlWithCharts(bodyHtml, articleCharts)}
 
               {(periodSiblings.prev || periodSiblings.next) && (
@@ -774,6 +803,29 @@ export const PostDetailPage: React.FC = () => {
         </article>
 
         <aside className="lg:col-span-4 space-y-5 lg:sticky lg:top-20">
+          {tocItems.length >= 2 && (
+            <nav
+              aria-label={tx({ vi: 'Mục lục bài viết', en: 'Table of Contents', zh: '文章目录' })}
+              className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-2.5"
+            >
+              <div className="flex items-center gap-1.5 text-xs font-bold text-ink-900 dark:text-paper-100">
+                <List className="w-3.5 h-3.5 text-editorial-teal" />
+                <span>{tx({ vi: 'Mục lục bài viết', en: 'Table of Contents', zh: '文章目录' })}</span>
+              </div>
+              <ul className="space-y-1.5 max-h-60 overflow-y-auto pr-1 text-xs">
+                {tocItems.map((item) => (
+                  <li key={item.id} className={item.level === 3 ? 'pl-3' : ''}>
+                    <a
+                      href={`#${item.id}`}
+                      className="block py-0.5 text-ink-600 dark:text-ink-400 hover:text-editorial-teal transition-colors line-clamp-2"
+                    >
+                      {item.text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
           {/* Contextual BYOK AI Companion */}
           <section className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-3">
             <div className="flex items-center justify-between gap-2">

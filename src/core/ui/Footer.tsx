@@ -24,13 +24,35 @@ export const Footer: React.FC = () => {
           <p className="text-ink-600 dark:text-ink-400 leading-relaxed text-xs">
             {t('footer.brandDesc')}
           </p>
-          <div className="pt-1">
+          <div className="pt-1 space-y-2.5">
             <Link
               to="/founder/"
               className="inline-flex items-center gap-1.5 text-xs font-medium text-editorial-teal hover:underline"
             >
               <span>{tx({ vi: "Nhà sáng lập & Admin: ThS. Trần Thanh Tùng", en: "Founder & Admin: Tran Thanh Tung, MBA", zh: "创始人兼管理员：陈青松，工商管理硕士" })}</span>
             </Link>
+            <div className="flex flex-wrap items-center gap-1.5 pt-1">
+              {[
+                { name: 'Facebook', href: 'https://www.facebook.com/vneconomics/', label: 'FB' },
+                { name: 'YouTube', href: 'https://www.youtube.com/@vn-economics', label: 'YT' },
+                { name: 'LinkedIn', href: 'https://www.linkedin.com/company/vneconomics/', label: 'IN' },
+                { name: 'Telegram', href: 'https://t.me/VNEconomic', label: 'TG' },
+                { name: 'TikTok', href: 'https://www.tiktok.com/@vneconomics', label: 'TT' },
+                { name: 'Twitter / X', href: 'https://twitter.com/vneconomics_com', label: 'X' },
+              ].map((s) => (
+                <a
+                  key={s.name}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={s.name}
+                  title={s.name}
+                  className="px-2 py-1 rounded-md border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-800 text-[10px] font-bold text-ink-700 dark:text-paper-200 hover:border-editorial-teal hover:text-editorial-teal transition-colors"
+                >
+                  {s.label}
+                </a>
+              ))}
+            </div>
           </div>
         </div>
 

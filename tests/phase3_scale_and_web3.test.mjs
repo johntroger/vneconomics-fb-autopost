@@ -17,8 +17,8 @@ test('Phase 3 scalability adds paginated courses API, storage schema versioning,
   const mainTsx = fs.readFileSync(path.join(ROOT, 'src/main.tsx'), 'utf8');
   assert.match(mainTsx, /runStorageMigrations\(\)/);
 
-  const headerTsx = fs.readFileSync(path.join(ROOT, 'src/core/ui/Header.tsx'), 'utf8');
-  assert.match(headerTsx, /useDebouncedValue\(/);
+  const paletteTsx = fs.readFileSync(path.join(ROOT, 'src/core/ui/CommandPalette.tsx'), 'utf8');
+  assert.match(paletteTsx, /useDebouncedValue\(/);
 
   assert.ok(fs.existsSync(path.join(ROOT, 'src/features/bookshelf/DailyReadingQuestsHud.tsx')));
   assert.ok(fs.existsSync(path.join(ROOT, 'src/features/bookshelf/BookshelfNftGalleryTab.tsx')));

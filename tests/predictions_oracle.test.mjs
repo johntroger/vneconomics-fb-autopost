@@ -52,6 +52,7 @@ test('High-concurrency scalability optimizations (SWR cache, sharded rate limit,
   const gamePhp = fs.readFileSync(path.join(root, 'api', 'game.php'), 'utf8');
   const postsPhp = fs.readFileSync(path.join(root, 'api', 'posts.php'), 'utf8');
   const headerTsx = fs.readFileSync(path.join(root, 'src', 'core', 'ui', 'Header.tsx'), 'utf8');
+  const paletteTsx = fs.readFileSync(path.join(root, 'src', 'core', 'ui', 'CommandPalette.tsx'), 'utf8');
   const feedTs = fs.readFileSync(path.join(root, 'src', 'features', 'market', 'marketFeedService.ts'), 'utf8');
   const searchJsonPath = path.join(root, 'src', 'data', 'search-index.json');
 
@@ -71,7 +72,7 @@ test('High-concurrency scalability optimizations (SWR cache, sharded rate limit,
 
   assert.ok(fs.existsSync(searchJsonPath), 'Lightweight search-index.json must exist');
   assert.ok(fs.statSync(searchJsonPath).size < 200_000, 'search-index.json must stay lightweight (<200KB)');
-  assert.match(headerTsx, /searchIndexService/);
+  assert.match(paletteTsx, /searchIndexService/);
   assert.doesNotMatch(headerTsx, /catalogService/);
 
   assert.match(feedTs, /setInterval\(flushTicks, 300\)/);

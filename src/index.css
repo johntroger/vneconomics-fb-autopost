@@ -21,6 +21,17 @@
   html[lang="zh-CN"] .italic {
     font-style: normal;
   }
+
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background-color: rgb(11 18 32 / 0.55);
+    backdrop-filter: blur(3px);
+  }
 }
 
 @layer utilities {
