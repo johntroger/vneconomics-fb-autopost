@@ -54,6 +54,11 @@ import {
   type TechProductItem,
 } from './techCatalogData.ts';
 import { tx } from '../../core/i18n/i18nService.ts';
+import {
+  applyZhTechCategoriesOverlay,
+  applyZhTechOverlay,
+  useZhTechData,
+} from '../../core/data/zhCatalogExtras.ts';
 
 type SortMode = 'featured' | 'score_desc' | 'newest' | 'title_az';
 type PdpTab = 'overview' | 'specs' | 'economy' | 'pros_cons';
@@ -129,11 +134,21 @@ function getAverageScore(item: TechProductItem): string {
   return avg.toFixed(1);
 }
 
-function buildProductFaqs(item: TechProductItem, isEn: boolean): Array<{ q: string; a: string }> {
+function buildProductFaqs(item: TechProductItem, isEn: boolean, isZh = false): Array<{ q: string; a: string }> {
   const title = isEn ? item.titleEn : item.titleVi;
   const tldr = isEn ? item.tldrEn : item.tldrVi;
   const price = isEn ? item.priceNoteEn : item.priceNoteVi;
   const cons = (isEn ? item.considerationsEn : item.considerationsVi).join('; ');
+  if (isZh) {
+    return [
+      { q: `${title} 是什么以及用于什么场景？`, a: tldr },
+      { q: `${title} 的参考成本或商业许可模式是什么？`, a: price },
+      {
+        q: `在部署或投资 ${title} 之前需要注意什么？`,
+        a: cons || '建议在实际部署前核对供应商的官方技术文档与合规要求。',
+      },
+    ];
+  }
   if (isEn) {
     return [
       { q: `What is ${title} used for?`, a: tldr },
@@ -157,23 +172,32 @@ function buildProductFaqs(item: TechProductItem, isEn: boolean): Array<{ q: stri
 const TechVisualCover: React.FC<{
   item: TechProductItem;
   isEn: boolean;
+  isZh?: boolean;
   compact?: boolean;
-}> = ({ item, isEn, compact = true }) => {
-  const cat = getTechCategoryBySlug(item.categorySlug);
+  maturityLabels?: Partial<Record<TechMaturity, string>>;
+  categories?: typeof TECH_CATEGORIES;
+}> = ({ item, isEn, isZh = false, compact = true, maturityLabels, categories }) => {
+  const cat = (categories || TECH_CATEGORIES).find((c) => c.slug === item.categorySlug) || getTechCategoryBySlug(item.categorySlug);
   const isHardware = item.division === 'hardware';
   const maturityLabel = compact
-    ? isEn
+    ? isZh
       ? item.maturity === 'mass'
-        ? 'Commercial'
+        ? '商业普及'
         : item.maturity === 'enterprise'
-          ? 'Enterprise'
-          : 'Frontier'
-      : item.maturity === 'mass'
-        ? 'Phổ thông'
-        : item.maturity === 'enterprise'
-          ? 'Doanh nghiệp'
-          : 'Tiên phong'
-    : TECH_MATURITY_LABELS[isEn ? 'en' : 'vi'][item.maturity];
+          ? '企业级'
+          : '前沿探索'
+      : isEn
+        ? item.maturity === 'mass'
+          ? 'Commercial'
+          : item.maturity === 'enterprise'
+            ? 'Enterprise'
+            : 'Frontier'
+        : item.maturity === 'mass'
+          ? 'Phổ thông'
+          : item.maturity === 'enterprise'
+            ? 'Doanh nghiệp'
+            : 'Tiên phong'
+    : maturityLabels?.[item.maturity] || TECH_MATURITY_LABELS[isEn ? 'en' : 'vi'][item.maturity];
 
   if (item.coverImage) {
     return (
@@ -271,7 +295,9 @@ const TechVisualCover: React.FC<{
 
 export const TechMallPage: React.FC = () => {
   const { slug } = useParams<{ slug?: string }>();
-  const { isEn } = useTranslation();
+  const { lang, isEn } = useTranslation();
+  const isZh = lang === 'zh';
+  const zhTech = useZhTechData(isZh);
   const [searchParams, setSearchParams] = useSearchParams();
 
   const [dynamicItems, setDynamicItems] = useState<TechProductItem[]>([]);
@@ -291,16 +317,44 @@ export const TechMallPage: React.FC = () => {
   }, []);
 
   const products = useMemo(() => {
-    if (dynamicItems.length === 0) return TECH_PRODUCTS;
-    const bySlug = new Map(dynamicItems.filter((p) => p.slug).map((p) => [p.slug, p]));
-    const merged = TECH_PRODUCTS.map((base) => {
-      const ov = bySlug.get(base.slug);
-      return ov ? { ...base, ...ov } : base;
-    });
-    const seen = new Set(TECH_PRODUCTS.map((p) => p.slug));
-    const extras = dynamicItems.filter((p) => p.slug && !seen.has(p.slug));
-    return extras.length > 0 ? [...extras, ...merged] : merged;
-  }, [dynamicItems]);
+    const baseList =
+      dynamicItems.length === 0
+        ? TECH_PRODUCTS
+        : (() => {
+            const bySlug = new Map(dynamicItems.filter((p) => p.slug).map((p) => [p.slug, p]));
+            const merged = TECH_PRODUCTS.map((base) => {
+              const ov = bySlug.get(base.slug);
+              return ov ? { ...base, ...ov } : base;
+            });
+            const seen = new Set(TECH_PRODUCTS.map((p) => p.slug));
+            const extras = dynamicItems.filter((p) => p.slug && !seen.has(p.slug));
+            return extras.length > 0 ? [...extras, ...merged] : merged;
+          })();
+    return applyZhTechOverlay(baseList, zhTech);
+  }, [dynamicItems, zhTech]);
+
+  const techCategories = useMemo(
+    () => applyZhTechCategoriesOverlay(TECH_CATEGORIES, zhTech),
+    [zhTech],
+  );
+
+  const maturityLabels = useMemo(
+    () => ({ ...TECH_MATURITY_LABELS[isEn ? 'en' : 'vi'], ...(zhTech?.maturityLabels || {}) }),
+    [isEn, zhTech],
+  );
+
+  const costLabels = useMemo(
+    () => ({ ...TECH_COST_LABELS[isEn ? 'en' : 'vi'], ...(zhTech?.costLabels || {}) }),
+    [isEn, zhTech],
+  );
+
+  const techFaqs = useMemo(
+    () =>
+      isZh && zhTech?.faqs?.length
+        ? zhTech.faqs
+        : TECH_MALL_FAQS.map((f) => ({ q: isEn ? f.qEn : f.qVi, a: isEn ? f.aEn : f.aVi })),
+    [isZh, isEn, zhTech],
+  );
 
   const activeProduct = useMemo(
     () => (slug ? products.find((p) => p.slug === slug) : undefined),
@@ -432,7 +486,7 @@ export const TechMallPage: React.FC = () => {
   const seoJsonLd = useMemo(() => {
     const siteUrl = 'https://vneconomics.com';
     if (activeProduct) {
-      const pFaqs = buildProductFaqs(activeProduct, isEn);
+      const pFaqs = buildProductFaqs(activeProduct, isEn, isZh);
       return [
         {
           '@context': 'https://schema.org',
@@ -474,14 +528,14 @@ export const TechMallPage: React.FC = () => {
       {
         '@context': 'https://schema.org',
         '@type': 'FAQPage',
-        mainEntity: TECH_MALL_FAQS.map((f) => ({
+        mainEntity: techFaqs.map((f) => ({
           '@type': 'Question',
-          name: isEn ? f.qEn : f.qVi,
-          acceptedAnswer: { '@type': 'Answer', text: isEn ? f.aEn : f.aVi },
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
         })),
       },
     ];
-  }, [activeProduct, products, isEn]);
+  }, [activeProduct, products, isEn, isZh, techFaqs]);
 
   useSEO({
     title: activeProduct
@@ -506,7 +560,7 @@ export const TechMallPage: React.FC = () => {
   // PRODUCT DETAIL PAGE (PDP) — /san-cong-nghe/:slug/
   // ============================================================================
   if (slug && activeProduct) {
-    const cat = getTechCategoryBySlug(activeProduct.categorySlug);
+    const cat = techCategories.find((c) => c.slug === activeProduct.categorySlug) || getTechCategoryBySlug(activeProduct.categorySlug);
     const avgScore = getAverageScore(activeProduct);
     const isSaved = savedSlugs.includes(activeProduct.slug);
     const isComparing = compareSlugs.includes(activeProduct.slug);
@@ -583,7 +637,7 @@ export const TechMallPage: React.FC = () => {
           {/* Left: Visual Box & Verification Badges */}
           <div className="lg:col-span-5 space-y-4">
             <div className="rounded-xl overflow-hidden border border-paper-300 dark:border-ink-800 shadow-sm">
-              <TechVisualCover item={activeProduct} isEn={isEn} compact={false} />
+              <TechVisualCover item={activeProduct} isEn={isEn} isZh={isZh} compact={false} maturityLabels={maturityLabels} categories={techCategories} />
             </div>
 
             <div className="grid grid-cols-2 gap-2.5 text-[11px]">
@@ -647,10 +701,10 @@ export const TechMallPage: React.FC = () => {
                 {activeProduct.vendor} • {isEn ? activeProduct.originCountryEn : activeProduct.originCountryVi}
               </span>
               <span className="text-xs font-semibold px-2.5 py-1 rounded bg-paper-200 dark:bg-ink-800 text-ink-700 dark:text-ink-300">
-                {TECH_MATURITY_LABELS[isEn ? 'en' : 'vi'][activeProduct.maturity]}
+                {maturityLabels[activeProduct.maturity]}
               </span>
               <span className="text-xs font-semibold px-2.5 py-1 rounded bg-paper-200 dark:bg-ink-800 text-ink-700 dark:text-ink-300">
-                {isEn ? `Released: ${activeProduct.releaseYear}` : `Thương mại: ${activeProduct.releaseYear}`}
+                {tx({ vi: `Thương mại: ${activeProduct.releaseYear}`, en: `Released: ${activeProduct.releaseYear}`, zh: `发布年份: ${activeProduct.releaseYear}` })}
               </span>
             </div>
 
@@ -864,7 +918,7 @@ export const TechMallPage: React.FC = () => {
                   to={`/san-cong-nghe/${rel.slug}/`}
                   className="group rounded-xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 overflow-hidden hover:shadow-md hover:border-[#146EBE] transition-all flex flex-col justify-between"
                 >
-                  <TechVisualCover item={rel} isEn={isEn} />
+                  <TechVisualCover item={rel} isEn={isEn} isZh={isZh} maturityLabels={maturityLabels} categories={techCategories} />
                   <div className="p-3.5 space-y-1.5">
                     <div className="text-xs font-bold text-ink-950 dark:text-paper-50 group-hover:text-[#146EBE] line-clamp-2">
                       {isEn ? rel.titleEn : rel.titleVi}
@@ -886,7 +940,7 @@ export const TechMallPage: React.FC = () => {
             {tx({ vi: "Câu hỏi thường gặp (AEO)", en: "Frequently Asked Questions (AEO)", zh: "常见问题 (AEO)" })}
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {buildProductFaqs(activeProduct, isEn).map((faq) => (
+            {buildProductFaqs(activeProduct, isEn, isZh).map((faq) => (
               <div
                 key={faq.q}
                 className="p-4 rounded-xl bg-paper-100 dark:bg-ink-950 border border-paper-200 dark:border-ink-800 space-y-1.5"
@@ -904,7 +958,7 @@ export const TechMallPage: React.FC = () => {
   // ============================================================================
   // MAIN TECH MALL MARKETPLACE LISTING VIEW (/san-cong-nghe/)
   // ============================================================================
-  const activeCategoryMeta = category !== 'all' ? getTechCategoryBySlug(category) : undefined;
+  const activeCategoryMeta = category !== 'all' ? techCategories.find((c) => c.slug === category) || getTechCategoryBySlug(category) : undefined;
 
   return (
     <div className="w-full px-4 sm:px-6 lg:px-8 py-6 space-y-6">
@@ -977,7 +1031,7 @@ export const TechMallPage: React.FC = () => {
             <span>{tx({ vi: "Tất cả", en: "All Tech", zh: "全部技术" })}</span>
           </button>
 
-          {TECH_CATEGORIES.map((cat) => {
+          {techCategories.map((cat) => {
             const active = category === cat.slug;
             return (
               <button
@@ -1119,7 +1173,7 @@ export const TechMallPage: React.FC = () => {
                     maturityFilter === m ? 'bg-[#146EBE]/10 text-[#146EBE] font-bold' : 'hover:bg-paper-100 dark:hover:bg-ink-800'
                   }`}
                 >
-                  {TECH_MATURITY_LABELS[isEn ? 'en' : 'vi'][m]}
+                  {maturityLabels[m]}
                 </button>
               ))}
             </div>
@@ -1149,7 +1203,7 @@ export const TechMallPage: React.FC = () => {
                     costFilter === c ? 'bg-[#146EBE]/10 text-[#146EBE] font-bold' : 'hover:bg-paper-100 dark:hover:bg-ink-800'
                   }`}
                 >
-                  {TECH_COST_LABELS[isEn ? 'en' : 'vi'][c]}
+                  {costLabels[c]}
                 </button>
               ))}
             </div>
@@ -1262,7 +1316,7 @@ export const TechMallPage: React.FC = () => {
                     className="group rounded-xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 overflow-hidden hover:shadow-lg hover:border-[#146EBE] transition-all flex flex-col"
                   >
                     <Link to={`/san-cong-nghe/${item.slug}/`} className="block shrink-0">
-                      <TechVisualCover item={item} isEn={isEn} />
+                      <TechVisualCover item={item} isEn={isEn} isZh={isZh} maturityLabels={maturityLabels} categories={techCategories} />
                     </Link>
 
                     <div className="p-2.5 flex-1 flex flex-col gap-1.5">
@@ -1475,13 +1529,13 @@ export const TechMallPage: React.FC = () => {
           </span>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {TECH_MALL_FAQS.map((faq) => (
+          {techFaqs.map((faq) => (
             <div
-              key={faq.qEn}
+              key={faq.q}
               className="p-4 rounded-xl bg-paper-100 dark:bg-ink-950 border border-paper-200 dark:border-ink-800 space-y-1.5"
             >
-              <h3 className="text-xs font-bold text-ink-950 dark:text-paper-50">{isEn ? faq.qEn : faq.qVi}</h3>
-              <p className="text-xs text-ink-600 dark:text-ink-400 leading-relaxed">{isEn ? faq.aEn : faq.aVi}</p>
+              <h3 className="text-xs font-bold text-ink-950 dark:text-paper-50">{faq.q}</h3>
+              <p className="text-xs text-ink-600 dark:text-ink-400 leading-relaxed">{faq.a}</p>
             </div>
           ))}
         </div>
@@ -1555,7 +1609,7 @@ export const TechMallPage: React.FC = () => {
                         <td className="p-3 font-semibold text-ink-500">{tx({ vi: "Mức độ phổ cập", en: "Readiness", zh: "普及程度" })}</td>
                         {compareItems.map((item) => (
                           <td key={item.slug} className="p-3">
-                            {TECH_MATURITY_LABELS[isEn ? 'en' : 'vi'][item.maturity]}
+                            {maturityLabels[item.maturity]}
                           </td>
                         ))}
                       </tr>

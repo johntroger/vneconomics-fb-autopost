@@ -1,0 +1,6457 @@
+{
+  "categories": {
+    "flycam-uav": {
+      "name": "无人机与自动驾驶飞行器",
+      "conceptSummary": "用于影视拍摄、激光雷达测绘、能源基础设施巡检和精准农业的商用无人驾驶航空器（UAV）。"
+    },
+    "robot-automation": {
+      "name": "机器人与自动化",
+      "conceptSummary": "从协作型工厂机械臂、四足巡检机器人到由计算机视觉驱动的新一代人形机器人。"
+    },
+    "hardware-wallet-security": {
+      "name": "硬件钱包与密钥",
+      "conceptSummary": "基于安全芯片构建的离线私钥冷存储设备，以及 FIDO2/Passkey 硬件身份认证密钥。"
+    },
+    "3d-printing-fab": {
+      "name": "3D 打印与数字智造",
+      "conceptSummary": "增材制造系统（高速 FDM、高精度 SLA、工业级 SLS），加速研发原型制作与按需生产。"
+    },
+    "edge-ai-xr": {
+      "name": "边缘 AI 与空间 XR",
+      "conceptSummary": "用于低延迟推理的本地边缘 AI 计算模块，以及用于工业设计和培训的空间计算头显。"
+    },
+    "clean-energy-storage": {
+      "name": "清洁能源与储能",
+      "conceptSummary": "助力清洁能源转型的电池储能系统（BESS）、智能微型逆变器以及商用电动汽车（EV）快充桩。"
+    },
+    "iot-satellite-connectivity": {
+      "name": "工业物联网与卫星通信",
+      "conceptSummary": "赋能远程连接的低轨卫星终端、工业级 LoRaWAN 网关、RFID 读写器及边缘可编程逻辑控制器（PLC）。"
+    },
+    "medtech-wearables": {
+      "name": "医疗科技与生物识别",
+      "conceptSummary": "推动医疗护理转向主动预防的连续健康监测硬件（动态血糖仪 CGMs、生物识别智能戒指、手持超声设备）。"
+    },
+    "ai-workstations-servers": {
+      "name": "AI 工作站与服务器",
+      "conceptSummary": "统一内存 AI 工作站和本地 GPU 服务器，赋能企业运行拥有完全数据主权的私有大模型。"
+    },
+    "distributed-ledger": {
+      "name": "分布式账本（DLT）",
+      "conceptSummary": "不可篡改的去中心化共识基础设施，赋能供应链可溯源性、数字金融、可验证凭证及企业真实世界资产（RWA）。"
+    },
+    "quantum-computing": {
+      "name": "量子计算",
+      "conceptSummary": "支持云端访问的量子处理单元（QPU），用于攻克投资组合优化、分子模拟与后量子密码学难题。"
+    },
+    "cloud-ai-infra": {
+      "name": "云端与 AI 基础设施",
+      "conceptSummary": "弹性超大规模云和专用 GPU 计算集群，支持按需付费模式的全球 SaaS 部署与 AI 模型训练。"
+    },
+    "zero-trust-security": {
+      "name": "零信任安全",
+      "conceptSummary": "基于不区分网络边界、对每个用户、设备和 API 会话实行“始终验证，永不信任”现代网络安全架构。"
+    },
+    "big-data-ai-platforms": {
+      "name": "大数据与企业 AI",
+      "conceptSummary": "统一的数据湖仓平台、实时分析管道以及受治理的企业 AI Agent 编排。"
+    },
+    "generative-ai-agents": {
+      "name": "生成式 AI 与 Agent",
+      "conceptSummary": "多模态基础模型和 AI agent 编排框架，实现编程、客户运营和研究工作流程的自动化。"
+    },
+    "digital-twin-rpa-erp": {
+      "name": "数字孪生、RPA 与 ERP",
+      "conceptSummary": "驱动运营效率的 3D 工业数字孪生、机器人流程自动化（RPA）以及云端 ERP 套件。"
+    },
+    "fintech-payments-regtech": {
+      "name": "金融科技与合规科技基建",
+      "conceptSummary": "跨境支付 API、机构级 MPC 托管、链上合规分析以及自动化金融合规科技（RegTech）。"
+    },
+    "esg-carbon-tech": {
+      "name": "碳中和与 ESG 技术",
+      "conceptSummary": "企业碳核算（范围 1-3）、碳信用的数字 MRV（测量、报告和核查），以及符合绿色贸易合规的数字产品护照。"
+    }
+  },
+  "maturityLabels": {
+    "mass": "大规模商业化",
+    "enterprise": "企业级就绪",
+    "frontier": "前沿 / 云端实验室"
+  },
+  "costLabels": {
+    "consumer_hardware": "商业硬件",
+    "open_source": "开源 / 免费",
+    "cloud_payg": "云端按需付费",
+    "enterprise_saas": "企业级解决方案"
+  },
+  "faqs": [
+    {
+      "q": "Does VNEconomics Tech Mall sell hardware or charge intermediary fees?",
+      "a": "不售卖。VNEconomics Tech Mall 采用类似电商的用户体验（UX）进行零结账的发现目录筛选与规格对比，用户可通过“探索”按钮直接跳转至官方供应商网站和文档。"
+    },
+    {
+      "q": "How are hardware prices displayed on the Tech Mall?",
+      "a": "Tech Mall 上列出的硬件价格为发布时的市场参考预估价，并非具有约束力的零售报价。对于企业级解决方案，目录会显示诸如开源、云端按需付费或企业 SaaS 等许可模式。"
+    },
+    {
+      "q": "How is the 5-axis editorial benchmark score (/10) calculated?",
+      "a": "评分由 VNEconomics Tech Research Desk（技术研究部）基于官方规格和实际应用情况，从商业成熟度、部署简易度、成本效益、安全与可靠性以及数字经济影响这五个维度进行评定。"
+    }
+  ],
+  "products": {
+    "dji-mavic-3-pro": {
+      "title": "大疆 Mavic 3 Pro（哈苏三摄航拍无人机）",
+      "originCountry": "中国",
+      "priceNote": "约 $2,199（2026年12月发布时参考价）",
+      "shortDesc": "旗舰级三摄商业无人机，搭载 4/3 CMOS 哈苏传感器，拥有长达 43 分钟的续航时间。",
+      "tldr": "大疆 Mavic 3 Pro 树立了消费级与商业航拍无人机的新标杆，配备三焦段镜头（24mm/70mm/166mm）、15 公里 O3+ 图传及全向避障功能。",
+      "highlights": [
+        "三主摄 4/3 CMOS",
+        "43分钟续航",
+        "360° 全向避障"
+      ],
+      "specs": [
+        {
+          "label": "主传感器",
+          "value": "4/3 CMOS 哈苏 2000万像素，支持 Apple ProRes"
+        },
+        {
+          "label": "最大飞行时间",
+          "value": "43 分钟（悬停/无风环境）"
+        },
+        {
+          "label": "图传系统",
+          "value": "大疆 O3+（1080p/60fps，FCC 标准下最远 15km）"
+        },
+        {
+          "label": "起飞重量",
+          "value": "958g"
+        },
+        {
+          "label": "安全系统",
+          "value": "APAS 5.0 全向感知"
+        }
+      ],
+      "economicImpact": "相比传统拍摄方案，可将航拍媒体、房地产营销及前期场地勘测成本降低 60% 至 75%。",
+      "pros": [
+        "成熟的电池、配件及后期制作生态系统",
+        "10-bit D-Log M 色彩满足商业广播标准"
+      ],
+      "considerations": [
+        "根据空域法规，可能需要当地的航空飞行许可",
+        "接近 1kg 的重量在多数司法管辖区需要进行运营商注册"
+      ],
+      "industries": [
+        "传媒与电影",
+        "房地产",
+        "旅游与活动"
+      ],
+      "relatedVneLabel": ""
+    },
+    "dji-agras-t50": {
+      "title": "大疆经纬 T50（农业植保无人机）",
+      "originCountry": "中国",
+      "priceNote": "约 $15,000+（2026年12月发布时系统参考价）",
+      "shortDesc": "大载重农业无人机，支持 40 公斤喷洒 / 50 公斤播撒载荷，并配备双相控阵雷达以应对陡峭地形。",
+      "tldr": "大疆经纬 T50 为商业化农业企业实现果园测绘、喷洒和播撒作业的自动化，每小时作业面积可达 21 公顷。",
+      "highlights": [
+        "50kg 载荷",
+        "21 公顷/小时",
+        "双相控阵雷达"
+      ],
+      "specs": [
+        {
+          "label": "喷洒/播撒载荷",
+          "value": "40L 喷洒 / 50kg 播撒"
+        },
+        {
+          "label": "流量",
+          "value": "最高 24 L/min（4个离心喷头）"
+        },
+        {
+          "label": "地形感知",
+          "value": "双相控阵雷达 + 双目视觉（支持 50° 坡度）"
+        },
+        {
+          "label": "快充",
+          "value": "DB1560 电池 9-12 分钟快充"
+        }
+      ],
+      "economicImpact": "可节省高达 30% 的农药和 90% 的水资源，同时缓解大规模农业中农村劳动力短缺的问题。",
+      "pros": [
+        "在陡峭的茶园/咖啡园坡地上具有稳定的仿地飞行能力",
+        "消除了农场工人直接接触化学药剂的风险"
+      ],
+      "considerations": [
+        "初始资本支出（CAPEX）较高，包含用于快充的现场发电机",
+        "需要认证的无人机操作员和定期维护"
+      ],
+      "industries": [
+        "农业企业",
+        "合作社",
+        "偏远物流"
+      ],
+      "relatedVneLabel": ""
+    },
+    "skydio-x10": {
+      "title": "Skydio X10（AI 自主巡检无人机）",
+      "originCountry": "美国",
+      "priceNote": "企业询价（2026年12月参考）",
+      "shortDesc": "具备 AI 自主飞行能力的企业级无人机，配有 6 个导航摄像头，适用于无 GPS 信号的高压输电线路、桥梁及工业巡检。",
+      "tldr": "Skydio X10 搭载 NVIDIA Jetson Orin 运行板载自主系统，可应对障碍物密集的复杂环境，并配有 FLIR 热成像仪。",
+      "highlights": [
+        "板载 AI 自主飞行",
+        "IP55 级防风雨",
+        "FLIR 热成像"
+      ],
+      "specs": [
+        {
+          "label": "板载 AI 算力",
+          "value": "NVIDIA Jetson Orin"
+        },
+        {
+          "label": "防护等级",
+          "value": "IP55 级认证"
+        },
+        {
+          "label": "热成像载荷",
+          "value": "Teledyne FLIR Boson+ 640×512"
+        },
+        {
+          "label": "合规性",
+          "value": "符合 NDAA 标准，支持 AES-256 加密"
+        }
+      ],
+      "economicImpact": "无需中断现场直播或实际运行即可实现电网和桥梁 3D 数字孪生的自动化构建。",
+      "pros": [
+        "在无 GPS 结构的建筑中安全自主飞行",
+        "符合严格的企业和政府数据安全标准"
+      ],
+      "considerations": [
+        "成本显著高于消费级航拍无人机",
+        "通常与企业机队 SaaS 许可证捆绑销售"
+      ],
+      "industries": [
+        "能源与公用事业",
+        "基础设施",
+        "工业安全"
+      ],
+      "relatedVneLabel": ""
+    },
+    "unitree-go2": {
+      "title": "宇树 Go2（AI 四足机器人）",
+      "originCountry": "中国",
+      "priceNote": "约 $1,600 – $2,800（2026年12月发布时参考价）",
+      "shortDesc": "商用四足机器人，配备 4D 激光雷达 L1、语音 AI 交互功能以及敏捷的爬楼梯机动性。",
+      "tldr": "宇树 Go2 将四足机器人带入大众可承受的价格区间，配备 360° 4D 激光雷达，成为研发实验室、巡逻和教育领域的标配设备。",
+      "highlights": [
+        "360° 4D 激光雷达",
+        "爬楼梯",
+        "开放开发 SDK"
+      ],
+      "specs": [
+        {
+          "label": "空间传感器",
+          "value": "宇树 4D 激光雷达 L1（360° × 90°）"
+        },
+        {
+          "label": "重量",
+          "value": "约 15 kg（含电池）"
+        },
+        {
+          "label": "负载",
+          "value": "7–10 kg"
+        },
+        {
+          "label": "续航时间",
+          "value": "连续运行 1 – 2 小时"
+        },
+        {
+          "label": "连接性",
+          "value": "Wi-Fi 6, BLE, 4G (Pro/EDU), ROS2 SDK"
+        }
+      ],
+      "economicImpact": "相比传统工业四足机器人，将具身智能（Embodied AI）机器人研究和自动化场地巡检的入门成本降低了约 90%。",
+      "pros": [
+        "相比工业替代品，价格极具亲和力",
+        "支持 ROS2 及自定义 AI 模型的部署"
+      ],
+      "considerations": [
+        "消费版 Air/Pro 缺乏 EDU 版本的高算力 Orin 扩展",
+        "未针对高危重工业环境进行防护评级"
+      ],
+      "industries": [
+        "教育与研发",
+        "场馆巡逻",
+        "零售与活动"
+      ],
+      "relatedVneLabel": ""
+    },
+    "universal-robots-ur5e": {
+      "title": "优傲 UR5e（协作机器人手臂）",
+      "originCountry": "丹麦",
+      "priceNote": "约 $28,000 – $38,000（2026年12月发布时参考价）",
+      "shortDesc": "6 轴协作机器人手臂，专为无需安全围栏即可与人类安全协作而设计，具备 5kg 负载和 ±0.03mm 重复定位精度。",
+      "tldr": "凭借直观的编程方式，UR5e 成为电子组装、CNC 机床上下料以及中小企业包装领域的行业基准协作机器人。",
+      "highlights": [
+        "5 kg 负载",
+        "850 mm 工作半径",
+        "内置力传感器"
+      ],
+      "specs": [
+        {
+          "label": "自由度",
+          "value": "6 个旋转关节"
+        },
+        {
+          "label": "负载/工作半径",
+          "value": "5 kg / 850 mm"
+        },
+        {
+          "label": "重复定位精度",
+          "value": "± 0.03 mm"
+        },
+        {
+          "label": "安全认证",
+          "value": "TÜV NORD 认证 EN ISO 13849-1"
+        }
+      ],
+      "economicImpact": "助力中小企业实现组装、机床上下料及码垛自动化，通常可在 12–18 个月内收回投资。",
+      "pros": [
+        "占用极小的地面空间，无需安全围栏",
+        "庞大的 UR+ 即插即用夹爪和视觉套件生态系统"
+      ],
+      "considerations": [
+        "在协作模式下的循环速度低于有围栏的工业机器人",
+        "每个任务都需要定制末端执行器集成"
+      ],
+      "industries": [
+        "电子制造",
+        "汽车与 CNC",
+        "食品与包装"
+      ],
+      "relatedVneLabel": ""
+    },
+    "ledger-flex": {
+      "title": "Ledger Flex（墨水屏安全芯片硬件钱包）",
+      "originCountry": "法国",
+      "priceNote": "约 $249（2026年12月发布时参考价）",
+      "shortDesc": "新一代冷钱包，配有 2.84 英寸电子墨水（E-Ink）触控屏、CC EAL6+ 安全芯片、NFC 密钥（Passkey）支持、蓝牙以及 USB-C 接口。",
+      "tldr": "Ledger Flex 借助由 EAL6+ 安全芯片驱动的高清电子墨水触控屏，实现清晰签名（Clear Signing），从而将私钥与网络威胁隔离开来。",
+      "highlights": [
+        "CC EAL6+ 芯片",
+        "E-Ink 墨水屏触控",
+        "支持 5,500+ 数字资产"
+      ],
+      "specs": [
+        {
+          "label": "安全芯片",
+          "value": "ST33K1M5（获得 CC EAL6+ 认证）"
+        },
+        {
+          "label": "显示屏",
+          "value": "2.84 英寸电子墨水触控屏（16 级灰度）"
+        },
+        {
+          "label": "连接性",
+          "value": "USB-C, 蓝牙 5.2, NFC"
+        },
+        {
+          "label": "多链支持",
+          "value": "比特币、以太坊、Cardano、Solana 及 5,500+ 种数字资产"
+        }
+      ],
+      "economicImpact": "为个人和 Web3 国库提供机构级的自主托管保护，降低交易所交易对手风险。",
+      "pros": [
+        "大尺寸触控屏使清晰签名合约验证变得轻而易举",
+        "得益于电子墨水屏，电池可实现长达数周的待机时间"
+      ],
+      "considerations": [
+        "固件并非完全开源",
+        "用户仍需对 24 个单词的物理助记词备份承担全部责任"
+      ],
+      "industries": [
+        "数字资产与 Web3",
+        "加密国库",
+        "个人安全"
+      ],
+      "relatedVneLabel": "Explore Cardano & Web3 Hub"
+    },
+    "trezor-safe-5": {
+      "title": "Trezor Safe 5（开源硬件钱包）",
+      "originCountry": "捷克共和国",
+      "priceNote": "约 $169（2026年12月发布时参考价）",
+      "shortDesc": "完全开源的冷钱包，配备无保密协议限制（NDA-Free）的 EAL6+ 安全芯片、康宁大猩猩玻璃彩色触控屏及触觉反馈。",
+      "tldr": "Trezor Safe 5 将完全可审计的开源固件与 EAL6+ 安全芯片及多重份额备份（SLIP39）完美结合。",
+      "highlights": [
+        "100% 开源",
+        "免 NDA 限制的 EAL6+",
+        "SLIP39 多重份额备份"
+      ],
+      "specs": [
+        {
+          "label": "固件",
+          "value": "100% 开源"
+        },
+        {
+          "label": "安全芯片",
+          "value": "OPTIGA Trust M（CC EAL6+ 免 NDA 限制）"
+        },
+        {
+          "label": "备份标准",
+          "value": "单份额与 Shamir 多重份额（SLIP39）"
+        },
+        {
+          "label": "显示屏与接口",
+          "value": "1.54 英寸彩色康宁大猩猩 3 代玻璃屏，USB-C"
+        }
+      ],
+      "economicImpact": "为优先考虑开源可审计性的创始团队和组织规范了多重份额托管治理。",
+      "pros": [
+        "完全开源的固件允许独立的安全性审计",
+        "原生的 Shamir 多重份额备份消除了单点助记词失效的风险"
+      ],
+      "considerations": [
+        "仅支持有线 USB-C（无蓝牙移动无线功能）",
+        "对山寨币的支持略窄于某些竞争对手"
+      ],
+      "industries": [
+        "区块链与数字资产",
+        "DAO 与国库",
+        "安全研究"
+      ],
+      "relatedVneLabel": ""
+    },
+    "yubikey-5c-nfc": {
+      "title": "YubiKey 5C NFC（FIDO2 硬件安全密钥）",
+      "originCountry": "瑞典 / 美国",
+      "priceNote": "约 $55（2026年12月发布时参考价）",
+      "shortDesc": "USB-C 与 NFC 硬件安全密钥，为企业云端和开发者账号提供抗钓鱼攻击的 FIDO2/WebAuthn 多因素身份验证（MFA）。",
+      "tldr": "YubiKey 5C NFC 用硬件绑定的 FIDO2 密码学取代了脆弱的短信动态验证码（OTP），已成为科技企业的行业标准。",
+      "highlights": [
+        "抗网络钓鱼",
+        "USB-C 与 NFC",
+        "IP68 级防水"
+      ],
+      "specs": [
+        {
+          "label": "协议",
+          "value": "FIDO2/WebAuthn, U2F, PIV, OpenPGP, OATH-TOTP"
+        },
+        {
+          "label": "耐用性",
+          "value": "IP68 级防水、抗压、无电池"
+        },
+        {
+          "label": "认证",
+          "value": "FIDO 联盟认证（提供 FIPS 140-3 变体版本）"
+        }
+      ],
+      "economicImpact": "几乎消除了云控制台、代码仓库和财务门户中基于网络钓鱼的账号劫持事件。",
+      "pros": [
+        "无需电池的固态耐用设计",
+        "在笔记本电脑（USB-C）和智能手机（NFC）之间无缝工作"
+      ],
+      "considerations": [
+        "需要购买备份密钥以防被锁死账号",
+        "旧版本地应用程序可能尚未支持 WebAuthn/FIDO2"
+      ],
+      "industries": [
+        "企业安全",
+        "银行与金融科技",
+        "软件工程"
+      ],
+      "relatedVneLabel": ""
+    },
+    "bambu-lab-x1-carbon": {
+      "title": "Bambu Lab X1-Carbon (AI 高速 CoreXY 3D 打印机)",
+      "originCountry": "中国 / 全球",
+      "priceNote": "约 $1,199（截至 2026 年 12 月发布时的参考价）",
+      "shortDesc": "CoreXY 3D 打印机，打印速度高达 500mm/s，配备 Micro-LiDAR 自动调平、AI 乱丝故障检测以及碳纤维耗材支持。",
+      "tldr": "Bambu Lab X1-Carbon 将桌面级 3D 打印转变为即插即用的生产工具，具备快 4 倍的 CoreXY 运动学和 AI 质量保证。",
+      "highlights": [
+        "500 mm/s 速度",
+        "Micro-LiDAR + AI",
+        "多色 AMS"
+      ],
+      "specs": [
+        {
+          "label": "成型尺寸",
+          "value": "256 × 256 × 256 mm"
+        },
+        {
+          "label": "工具头最大速度",
+          "value": "500 mm/s (加速度 20,000 mm/s²)"
+        },
+        {
+          "label": "支持的耗材",
+          "value": "PLA, PETG, TPU, ABS, ASA, PA-CF (碳纤维)"
+        },
+        {
+          "label": "智能传感器",
+          "value": "7μm Micro-LiDAR + AI 故障检测摄像头"
+        }
+      ],
+      "economicImpact": "赋能产品工作室和硬件初创公司，在数小时（而非数周）内迭代出具备功能性的碳增强原型。",
+      "pros": [
+        "出箱即用的打印速度与卓越可靠性",
+        "支持 AMS 多材料及多达 16 色打印"
+      ],
+      "considerations": [
+        "比开源的 Prusa/Voron 构建更具专有生态属性",
+        "工程耗材（ABS/ASA）仍需良好的室内通风"
+      ],
+      "industries": [
+        "工业设计",
+        "STEM 教育",
+        "按需工装"
+      ],
+      "relatedVneLabel": ""
+    },
+    "formlabs-form-4": {
+      "title": "Formlabs Form 4 (工业级掩膜 SLA 3D 打印机)",
+      "originCountry": "美国",
+      "priceNote": "约 $4,499（截至 2026 年 12 月发布时的参考价）",
+      "shortDesc": "低力剥离显示（LFD）树脂打印机，可提供注塑级表面光洁度以及 ±0.15% 的公差，适用于牙科、医疗和工程领域。",
+      "tldr": "Formlabs Form 4 可在 2 小时内完成大多数工程零件的打印，支持 23 种以上的功能性、生物相容性和耐高温树脂。",
+      "highlights": [
+        "模具级表面",
+        "5 倍速 MSLA",
+        "生物相容树脂"
+      ],
+      "specs": [
+        {
+          "label": "打印技术",
+          "value": "低力剥离显示 (MSLA)"
+        },
+        {
+          "label": "成型尺寸",
+          "value": "200 × 125 × 210 mm"
+        },
+        {
+          "label": "XY 分辨率",
+          "value": "50 µm (±0.15% 尺寸公差)"
+        },
+        {
+          "label": "最大打印速度",
+          "value": "高达 100 mm/小时"
+        }
+      ],
+      "economicImpact": "广泛部署于牙科实验室、医疗器械原型制作和微型机械制造领域。",
+      "pros": [
+        "各向同性、类似注塑件的表面光洁度",
+        "全套自动清洗和紫外线后固化工作流程"
+      ],
+      "considerations": [
+        "树脂和耗材槽的成本高于 FDM",
+        "需要安全处理液态光敏树脂和异丙醇 (IPA)"
+      ],
+      "industries": [
+        "医疗与牙科",
+        "珠宝铸造",
+        "精密工程"
+      ],
+      "relatedVneLabel": ""
+    },
+    "nvidia-jetson-orin-nano-super": {
+      "title": "NVIDIA Jetson Orin Nano Super (边缘 AI 开发者套件)",
+      "originCountry": "美国",
+      "priceNote": "约 $249（截至 2026 年 12 月发布时的参考价）",
+      "shortDesc": "巴掌大小的边缘 AI 计算机，提供 67 INT8 TOPS 算力，可完全离线运行本地大语言模型（LLM）、多模态大模型（VLM）和计算机视觉模型。",
+      "tldr": "Jetson Orin Nano Super 以 249 美元的价格带来 1.7 倍的生成式 AI 提升，成为机器人和智能视觉的得力边缘大脑。",
+      "highlights": [
+        "67 TOPS AI 算力",
+        "离线 LLM",
+        "7W–25W 功耗"
+      ],
+      "specs": [
+        {
+          "label": "AI 性能",
+          "value": "67 INT8 TOPS"
+        },
+        {
+          "label": "GPU 与内存",
+          "value": "1024 核 Ampere GPU + 8GB LPDDR5 (102 GB/s)"
+        },
+        {
+          "label": "功耗范围",
+          "value": "7W – 25W"
+        },
+        {
+          "label": "软件栈",
+          "value": "NVIDIA JetPack SDK, TensorRT, Ollama, ROS2"
+        }
+      ],
+      "economicImpact": "使工厂和智慧城市摄像头能够在本地实时运行 AI，大幅削减云端带宽成本并保护数据隐私。",
+      "pros": [
+        "嵌入式计算中无与伦比的“性能-价格”比",
+        "行业标准的 CUDA 和 TensorRT 生态系统"
+      ],
+      "considerations": [
+        "8GB 统一内存限制了本地 LLM 只能运行量化后的 7B–8B 模型",
+        "产品化需要 Linux/嵌入式工程技能"
+      ],
+      "industries": [
+        "智能制造",
+        "机器人与物联网",
+        "智慧零售与城市"
+      ],
+      "relatedVneLabel": ""
+    },
+    "apple-vision-pro": {
+      "title": "Apple Vision Pro (空间计算头显)",
+      "originCountry": "美国",
+      "priceNote": "约 $3,499（截至 2026 年 12 月发布时的参考价）",
+      "shortDesc": "空间计算头显，将 2300 万像素微型 OLED 显示屏与 M2 + R1 芯片以及自然的眼动/手势追踪相结合。",
+      "tldr": "Apple Vision Pro 为外科模拟、建筑 CAD 审查和工业培训树立了高分辨率的混合现实标准。",
+      "highlights": [
+        "2300 万像素 Micro-OLED",
+        "M2 + R1 芯片",
+        "眼动与手势追踪"
+      ],
+      "specs": [
+        {
+          "label": "显示屏",
+          "value": "双微型 OLED 2300 万像素，90/96/100Hz"
+        },
+        {
+          "label": "芯片",
+          "value": "Apple M2 + R1 传感器处理器 (12ms 延迟)"
+        },
+        {
+          "label": "生物识别",
+          "value": "Optic ID (虹膜认证)"
+        },
+        {
+          "label": "操作系统",
+          "value": "visionOS"
+        }
+      ],
+      "economicImpact": "在航空、医疗培训和高端建筑漫游中替代了昂贵的物理实体模型。",
+      "pros": [
+        "商用 XR 中最清晰的文字和 3D CAD 渲染",
+        "无需控制器的眼动与捏合空间交互"
+      ],
+      "considerations": [
+        "高昂的价格和约 600–650 克的重量限制了全天佩戴的舒适度",
+        "外接电池可持续约 2–2.5 小时"
+      ],
+      "industries": [
+        "医疗培训",
+        "建筑与 CAD",
+        "奢侈品零售"
+      ],
+      "relatedVneLabel": ""
+    },
+    "hyperledger-fabric": {
+      "title": "Hyperledger Fabric (企业级许可型分布式账本)",
+      "originCountry": "全球开源",
+      "priceNote": "开源 Apache 2.0（仅需基础设施托管成本）",
+      "shortDesc": "领先的许可型企业分布式账本框架，用于银行结算、供应链溯源和多方联盟。",
+      "tldr": "Hyperledger Fabric 能够实现共享的企业账本，同时通过通道（Channels）确保敏感的 B2B 定价和合同保密。",
+      "highlights": [
+        "许可型分布式账本",
+        "私有通道",
+        "无原生 Gas 代币"
+      ],
+      "specs": [
+        {
+          "label": "网络模型",
+          "value": "许可型联盟"
+        },
+        {
+          "label": "链码语言",
+          "value": "Go, Node.js (TypeScript), Java"
+        },
+        {
+          "label": "共识机制",
+          "value": "可插拔 Raft / SmartBFT"
+        },
+        {
+          "label": "隐私保护",
+          "value": "通道与私有数据集合"
+        }
+      ],
+      "economicImpact": "被银行、港口和农业综合企业联盟广泛部署，将多方对账时间从几天缩短至几秒。",
+      "pros": [
+        "无加密货币波动性或公共 Gas 费用敞口",
+        "模块化架构可与传统 ERP 无缝集成"
+      ],
+      "considerations": [
+        "需要有经验的 DevOps 团队来编排多组织节点",
+        "去中心化程度受限于联盟成员资格"
+      ],
+      "industries": [
+        "银行与结算",
+        "物流与港口",
+        "供应链"
+      ],
+      "relatedVneLabel": "Read Blockchain & Digital Assets Pillar"
+    },
+    "cardano-midnight-enterprise": {
+      "title": "Cardano & Midnight (形式化验证与 ZK 分布式账本)",
+      "originCountry": "全球（瑞士 / 美国）",
+      "priceNote": "公共开源协议（链上确定性费用极低）",
+      "shortDesc": "经过同行评审的 EUTXO 分布式账本，搭配 Midnight ZK 数据保护侧链，适用于合规的企业和真实世界资产（RWA）应用。",
+      "tldr": "Cardano 将确定性的 EUTXO 执行、链上治理（CIP-1694）与用于监管工作流的 Midnight ZK 隐私保护相结合。",
+      "highlights": [
+        "EUTXO 记账",
+        "Ouroboros PoS",
+        "ZK 隐私 (Midnight)"
+      ],
+      "specs": [
+        {
+          "label": "共识机制",
+          "value": "Ouroboros 权益证明 (PoS)"
+        },
+        {
+          "label": "智能合约",
+          "value": "Aiken, Plutus, Marlowe, Compact (Midnight)"
+        },
+        {
+          "label": "治理机制",
+          "value": "CIP-1694 链上治理"
+        },
+        {
+          "label": "核心用例",
+          "value": "去中心化身份 (DID)、RWA 代币化、可验证凭证"
+        }
+      ],
+      "economicImpact": "非常适合可验证的学术凭证、数字身份（DID）以及费用可预测的 RWA 代币化。",
+      "pros": [
+        "通过同行评审的形式化验证实现高安全性",
+        "自上线以来保持持续的网络正常运行时间"
+      ],
+      "considerations": [
+        "EUTXO 并发模型对 EVM 开发者而言具有一定学习曲线",
+        "相比以太坊 L1/L2，其 DeFi TVL 规模较小"
+      ],
+      "industries": [
+        "金融与 RWA",
+        "教育凭证",
+        "公共部门与 DID"
+      ],
+      "relatedVneLabel": "Try Cardano Testnet at VNE Hub"
+    },
+    "hedera-hashgraph": {
+      "title": "Hedera Hashgraph (企业级 aBFT 账本)",
+      "originCountry": "美国 / 全球理事会",
+      "priceNote": "与美元挂钩的固定网络费用（最低 $0.0001 / 笔交易）",
+      "shortDesc": "公共 aBFT Hashgraph 账本，提供超过 10,000 TPS、3–5 秒最终确定性，以及与美元挂钩的、可预测的微额费用。",
+      "tldr": "Hedera 由全球企业理事会治理，在微额支付、碳信用追踪和高吞吐量审计日志方面表现卓越。",
+      "highlights": [
+        "超过 10,000 TPS",
+        "固定费用 $0.0001",
+        "企业理事会"
+      ],
+      "specs": [
+        {
+          "label": "共识机制",
+          "value": "Hashgraph aBFT"
+        },
+        {
+          "label": "吞吐量与终局性",
+          "value": "10,000+ TPS，3–5 秒终局性"
+        },
+        {
+          "label": "碳足迹",
+          "value": "经认证的负碳排放"
+        },
+        {
+          "label": "EVM 兼容性",
+          "value": "EVM Solidity + 原生代币服务"
+        }
+      ],
+      "economicImpact": "以美元计价的可预测费用使企业财务主管能够精准预测账本运营预算。",
+      "pros": [
+        "高吞吐量且费用可预测（低于美分）",
+        "强大的企业治理公信力"
+      ],
+      "considerations": [
+        "共识节点目前仅对理事会成员开放许可",
+        "零售 DeFi 社区规模小于以太坊"
+      ],
+      "industries": [
+        "碳信用与 ESG",
+        "微额支付",
+        "企业审计"
+      ],
+      "relatedVneLabel": "Try VNE Carbon Exchange Sim"
+    },
+    "ibm-quantum-platform": {
+      "title": "IBM Quantum Platform (云端 QPU 与 Qiskit)",
+      "originCountry": "美国",
+      "priceNote": "免费开源计划（每月 10 分钟 QPU 时间）及企业按需付费",
+      "shortDesc": "可通过云端访问的超导量子计算机（Heron 133+ 量子比特处理器），搭配行业标准的 Qiskit SDK。",
+      "tldr": "IBM Quantum 允许研究人员和企业通过浏览器或 Python Qiskit 在超导 QPU 上执行真实的量子电路。",
+      "highlights": [
+        "133+ 量子比特 Heron",
+        "Qiskit Python SDK",
+        "免费开源层"
+      ],
+      "specs": [
+        {
+          "label": "量子比特模态",
+          "value": "超导跨子 (Superconducting Transmon)"
+        },
+        {
+          "label": "处理器",
+          "value": "IBM Heron (133–156 量子比特)"
+        },
+        {
+          "label": "SDK",
+          "value": "Qiskit (开源 Python)"
+        },
+        {
+          "label": "访问模式",
+          "value": "IBM Cloud Qiskit Runtime API"
+        }
+      ],
+      "economicImpact": "在金融投资组合优化、物流路径规划和电池材料发现等领域带来早期的研发优势。",
+      "pros": [
+        "提供免费层级以在真实量子硬件上运行量子电路",
+        "拥有最大的量子开发者社区和 Qiskit 学习库"
+      ],
+      "considerations": [
+        "当前的 NISQ 硬件仍需进行误差缓解",
+        "免费层级的任务可能会遇到较长的云端排队时间"
+      ],
+      "industries": [
+        "量化金融",
+        "制药与材料",
+        "学术研究"
+      ],
+      "relatedVneLabel": ""
+    },
+    "google-quantum-ai": {
+      "title": "Google Quantum AI — Willow Processor",
+      "originCountry": "USA",
+      "priceNote": "开源 Cirq SDK（硬件通过研究合作伙伴关系提供）",
+      "shortDesc": "前沿量子计算平台，在 105 量子比特的 Willow 处理器上实现了阈值以下的指数级错误抑制。",
+      "tldr": "Google Willow 首次演示了阈值以下量子纠错，为实现容错量子计算铺平了道路。",
+      "highlights": [
+        "105 量子比特 Willow",
+        "错误抑制",
+        "Cirq 框架"
+      ],
+      "specs": [
+        {
+          "label": "最新处理器",
+          "value": "Google Willow（105 个物理量子比特）"
+        },
+        {
+          "label": "核心突破",
+          "value": "通过表面代码实现指数级错误减少"
+        },
+        {
+          "label": "软件栈",
+          "value": "Cirq、OpenFermion、TensorFlow Quantum"
+        }
+      ],
+      "economicImpact": "为后量子密码学准备和原子级药物研发塑造了长远路线图。",
+      "pros": [
+        "量子纠错领域的里程碑式同行评审成果",
+        "Cirq 与 Python 和 AI 工作流无缝集成"
+      ],
+      "considerations": [
+        "直接访问 Willow 硬件仅限于研究合作伙伴",
+        "广泛的商业容错应用仍需多年时间"
+      ],
+      "industries": [
+        "后量子密码学",
+        "生物与化学",
+        "下一代 AI"
+      ],
+      "relatedVneLabel": ""
+    },
+    "dwave-leap-quantum": {
+      "title": "D-Wave Leap（量子退火云）",
+      "originCountry": "加拿大",
+      "priceNote": "免费开发者访问权限及企业云订阅",
+      "shortDesc": "专为物流、排程和路径规划中的组合优化而构建的商业量子退火云（拥有 5,000 多个量子比特）。",
+      "tldr": "D-Wave Leap 专注于即时商业组合优化——员工排班、车队路径规划和电信资源分配。",
+      "highlights": [
+        "5,000+ 量子比特",
+        "生产级优化",
+        "混合求解器"
+      ],
+      "specs": [
+        {
+          "label": "架构",
+          "value": "量子退火"
+        },
+        {
+          "label": "量子比特数量",
+          "value": "5,000+ 量子比特（Advantage 系统）"
+        },
+        {
+          "label": "混合求解器",
+          "value": "量子-经典混合（支持高达 100 万个变量）"
+        }
+      ],
+      "economicImpact": "已被物流和零售企业用于生产环境，将复杂的排班运算时间从数小时缩短至数秒。",
+      "pros": [
+        "现今即可提供切实的优化加速效果",
+        "混合求解器可处理现实世界中百万变量的企业级问题"
+      ],
+      "considerations": [
+        "专注于优化领域；并非通用的门模型量子计算机",
+        "企业级许可需要明确的优化投资回报率 (ROI)"
+      ],
+      "industries": [
+        "物流与供应链",
+        "电信",
+        "生产排程"
+      ],
+      "relatedVneLabel": ""
+    },
+    "aws-cloud-bedrock": {
+      "title": "Amazon Web Services (AWS Cloud & Bedrock)",
+      "originCountry": "USA",
+      "priceNote": "按需付费（提供 12 个月免费套餐）",
+      "shortDesc": "全球最广泛超大规模云平台，提供从 EC2/S3 计算到 Amazon Bedrock 企业级生成式 AI 的 200 多项服务。",
+      "tldr": "AWS 凭借全球可用区、深度的合规认证以及弹性的 AI 计算，为数百万初创公司和企业提供强劲动力。",
+      "highlights": [
+        "200+ 项云服务",
+        "Amazon Bedrock AI",
+        "99.99% SLA"
+      ],
+      "specs": [
+        {
+          "label": "核心服务",
+          "value": "EC2、S3、Lambda、RDS、EKS、SageMaker、Bedrock"
+        },
+        {
+          "label": "基础模型",
+          "value": "通过私有 VPC 访问 Claude、Llama、Titan、Mistral"
+        },
+        {
+          "label": "合规认证",
+          "value": "ISO 27001、SOC 1/2/3、PCI-DSS、HIPAA"
+        }
+      ],
+      "economicImpact": "将沉重的前期服务器资本支出 (CAPEX) 转化为符合实际客户需求的弹性运营支出 (OPEX)。",
+      "pros": [
+        "拥有全球最大的生态系统和人才库",
+        "Amazon Bedrock 确保企业提示词和数据绝对私密"
+      ],
+      "considerations": [
+        "复杂的账单需要进行主动的 FinOps 成本监控",
+        "数据出网费用高于新兴的云竞争对手"
+      ],
+      "industries": [
+        "电子商务",
+        "金融科技与银行",
+        "SaaS 与 AI 初创公司"
+      ],
+      "relatedVneLabel": ""
+    },
+    "cloudflare-workers-r2": {
+      "title": "Cloudflare 开发者平台 (Workers, R2 & AI)",
+      "originCountry": "USA",
+      "priceNote": "丰厚的免费套餐及零出网费按需付费模式",
+      "shortDesc": "在全球 330 多个城市运行无服务器计算的全球边缘云，配备不收取带宽出网费的 R2 对象存储。",
+      "tldr": "Cloudflare 提供超低延迟的全球边缘应用，同时通过 R2 和 Workers 消除了云出网账单。",
+      "highlights": [
+        "330+ 边缘 PoP 节点",
+        "R2 零出网费",
+        "Workers AI"
+      ],
+      "specs": [
+        {
+          "label": "全球网络",
+          "value": "覆盖 120 多个国家的 330 多个城市"
+        },
+        {
+          "label": "边缘计算",
+          "value": "Cloudflare Workers（0ms 冷启动）"
+        },
+        {
+          "label": "存储",
+          "value": "R2 对象存储（零出网费）、D1 SQL"
+        }
+      ],
+      "economicImpact": "使数字媒体和 SaaS 企业能够以极低的传统云出网成本实现全球规模化扩展。",
+      "pros": [
+        "在网络边缘内置企业级 DDoS 防护",
+        "零服务器管理，实现即时全球部署"
+      ],
+      "considerations": [
+        "Workers 针对短生命周期的边缘请求进行了优化，而非长时间的批处理作业",
+        "D1 SQLite 针对轻量级/区域性工作负载"
+      ],
+      "industries": [
+        "SaaS 与网页应用",
+        "媒体与 CDN",
+        "实时 AI API"
+      ],
+      "relatedVneLabel": ""
+    },
+    "cloudflare-zero-trust": {
+      "title": "Cloudflare One（零信任网络访问与 SASE）",
+      "originCountry": "USA",
+      "priceNote": "多达 50 个用户免费，企业版按席位授权",
+      "shortDesc": "云原生零信任 SASE 平台，通过身份和设备状态验证访问，取代传统 VPN。",
+      "tldr": "Cloudflare One 在不暴露公网 IP 或维护易受攻击的 VPN 设备的情况下，保障远程员工对内部应用的访问安全。",
+      "highlights": [
+        "VPN 替代方案",
+        "50 用户免费",
+        "防钓鱼与 DLP"
+      ],
+      "specs": [
+        {
+          "label": "核心模块",
+          "value": "ZTNA (Access)、SWG、Cloudflare Tunnel、DLP"
+        },
+        {
+          "label": "身份提供商",
+          "value": "Google Workspace、Entra ID、Okta、YubiKey"
+        },
+        {
+          "label": "浏览器隔离",
+          "value": "远程浏览器隔离 (RBI)"
+        }
+      ],
+      "economicImpact": "消除了混合团队的 VPN 攻击面，并以低成本保护内部管理/CMS 门户。",
+      "pros": [
+        "50 用户免费套餐使初创公司能够立即使用零信任",
+        "Cloudflare Tunnel 可在几分钟内部署，无需开放防火墙端口"
+      ],
+      "considerations": [
+        "高级 DLP 和 CASB 功能需要付费企业版",
+        "流量会通过 Cloudflare 的边缘网络路由"
+      ],
+      "industries": [
+        "数字企业",
+        "金融与会计",
+        "混合办公团队"
+      ],
+      "relatedVneLabel": ""
+    },
+    "zscaler-zero-trust-exchange": {
+      "title": "Zscaler Zero Trust Exchange（企业级 SASE）",
+      "originCountry": "USA",
+      "priceNote": "企业每用户年度订阅",
+      "shortDesc": "全球云原生零信任安全平台，将用户、工作负载和 AI 应用直接连接，而不会产生横向网络暴露。",
+      "tldr": "Zscaler 使企业应用程序对公共互联网隐形，从而阻止勒索软件在全球分支机构之间的横向移动。",
+      "highlights": [
+        "阻止横向移动",
+        "150+ 数据中心",
+        "影子 AI 控制"
+      ],
+      "specs": [
+        {
+          "label": "架构",
+          "value": "基于代理的 Zero Trust Exchange (ZIA + ZPA + ZDX)"
+        },
+        {
+          "label": "流量检查",
+          "value": "大规模全内联 TLS/SSL 检查"
+        },
+        {
+          "label": "合规认证",
+          "value": "FedRAMP High、ISO 27001、SOC 2 Type II"
+        }
+      ],
+      "economicImpact": "降低大型企业因勒索软件导致的多百万美元停机风险及数据泄露风险。",
+      "pros": [
+        "深度内联 DLP 和生成式 AI 治理控制",
+        "省去了分支机构防火墙硬件设备"
+      ],
+      "considerations": [
+        "针对中大型企业定价",
+        "需要专门的 IT 安全管理人员进行策略调优"
+      ],
+      "industries": [
+        "银行与金融",
+        "全球企业",
+        "医疗与政府"
+      ],
+      "relatedVneLabel": ""
+    },
+    "databricks-data-intelligence": {
+      "title": "Databricks 数据智能平台（数据湖屋与 AI）",
+      "originCountry": "USA",
+      "priceNote": "在 AWS / Azure / GCP 上按 DBU 消耗量付费",
+      "shortDesc": "统一的数据湖屋平台，结合了 SQL 分析、Apache Spark 数据工程以及 Mosaic AI 智能体构建功能。",
+      "tldr": "Databricks 消除了企业数据孤岛，在 Unity Catalog 治理下将 BI 分析与自定义 AI 模型训练融为一体。",
+      "highlights": [
+        "湖屋架构",
+        "Unity Catalog 治理",
+        "Mosaic AI 智能体"
+      ],
+      "specs": [
+        {
+          "label": "开源核心",
+          "value": "Delta Lake、Apache Spark、MLflow、Unity Catalog"
+        },
+        {
+          "label": "多云支持",
+          "value": "运行于 AWS、Azure 和 Google Cloud"
+        },
+        {
+          "label": "AI 治理",
+          "value": "行/列级权限治理及企业级 RAG"
+        }
+      ],
+      "economicImpact": "赋能实时欺诈检测、信用评分和超个性化零售推荐。",
+      "pros": [
+        "开放的 Delta Lake / Iceberg 格式避免了厂商数据锁定",
+        "从 ETL 到生产级 AI 智能体的端到端管道"
+      ],
+      "considerations": [
+        "集群自动扩缩容需要 FinOps 调优以控制 DBU 开销",
+        "需要 Spark/SQL 数据工程专业知识"
+      ],
+      "industries": [
+        "银行与保险",
+        "零售与电子商务",
+        "电信"
+      ],
+      "relatedVneLabel": "探索 VNE AI 与数据实验室"
+    },
+    "snowflake-ai-data-cloud": {
+      "title": "Snowflake AI 数据云",
+      "originCountry": "USA",
+      "priceNote": "30 天免费试用（400 美元积分）与按秒计费的云定价",
+      "shortDesc": "存储与计算分离的云数据平台，具备用于自然语言分析的 Cortex AI 以及安全的数据共享功能。",
+      "tldr": "Snowflake 提供近乎零维护的 SQL 分析，并在不复制数据集的情况下实现跨组织即时数据共享。",
+      "highlights": [
+        "计算存储分离",
+        "内置 Cortex AI",
+        "零拷贝共享"
+      ],
+      "specs": [
+        {
+          "label": "架构",
+          "value": "多集群共享数据（按秒计费）"
+        },
+        {
+          "label": "嵌入式 AI",
+          "value": "Snowflake Cortex（LLM SQL、文档 AI）"
+        },
+        {
+          "label": "开放格式",
+          "value": "Apache Iceberg 表、Snowpark Python"
+        }
+      ],
+      "economicImpact": "将全球财务与供应链 BI 报告生成时间从几天压缩到几分钟。",
+      "pros": [
+        "近乎零基础设施管理，支持即时自动暂停/恢复",
+        "内置数据市场，实现安全的跨公司数据交换"
+      ],
+      "considerations": [
+        "未经优化的分析查询可能会推高积分消耗",
+        "在结构化 SQL BI 方面的历史积累强于原始非结构化媒体"
+      ],
+      "industries": [
+        "金融与审计",
+        "零售与供应链",
+        "B2B SaaS"
+      ],
+      "relatedVneLabel": ""
+    },
+    "autel-evo-max-4t": {
+      "title": "Autel EVO Max 4T (企业级抗干扰热成像无人机)",
+      "originCountry": "美国 / 中国",
+      "priceNote": "约 $8,999（截至 2026 年 12 月发布时的参考价格）",
+      "shortDesc": "结合了毫米波雷达与 720° 视觉避障、10 倍光学变焦及激光测距仪的企业级无人机。",
+      "tldr": "Autel EVO Max 4T 提供无 GPS 自主飞行、射频抗干扰以及用于搜救和电网巡检的热成像与光学有效载荷。",
+      "highlights": [
+        "720° 雷达",
+        "10倍变焦 + 热成像",
+        "IP43 防护等级"
+      ],
+      "specs": [
+        {
+          "label": "有效载荷",
+          "value": "广角 + 10倍光学 + 640×512 热成像 + 1,200米激光测距仪"
+        },
+        {
+          "label": "续航时间",
+          "value": "42 分钟"
+        },
+        {
+          "label": "气象防护",
+          "value": "IP43，抗风速 12 m/s"
+        }
+      ],
+      "economicImpact": "在高压线和风力涡轮机巡检过程中降低工人作业风险，同时加速夜间搜救任务。",
+      "pros": [
+        "强大的射频抗干扰和无 GPS 导航能力",
+        "为持证应急响应人员提供灵活的任务授权"
+      ],
+      "considerations": [
+        "硬件和备用电池的资本支出（CAPEX）较高",
+        "热成像分析需要专业的操作员培训"
+      ],
+      "industries": [
+        "能源与公用事业",
+        "公共安全",
+        "建筑"
+      ],
+      "relatedVneLabel": ""
+    },
+    "parrot-anafi-usa": {
+      "title": "Parrot ANAFI USA (轻量化安全企业级无人机)",
+      "originCountry": "法国 / 美国",
+      "priceNote": "约 $7,000（截至 2026 年 12 月发布时的参考价格）",
+      "shortDesc": "一款 500 克的可折叠美制企业级无人机，符合 NDAA/TAA 标准，并具备 AES-XTS 512 位 SD 卡加密功能。",
+      "tldr": "Parrot ANAFI USA 可在 55 秒内部署完毕，满足公共机构和关键基础设施的严格 NDAA/GDPR 数据主权规则。",
+      "highlights": [
+        "500g 重量",
+        "AES-512 加密",
+        "32倍变焦 + FLIR"
+      ],
+      "specs": [
+        {
+          "label": "重量",
+          "value": "500g（双肩包便携设计）"
+        },
+        {
+          "label": "数据安全",
+          "value": "符合 NDAA 标准，无强制云端同步"
+        },
+        {
+          "label": "续航时间",
+          "value": "32 分钟"
+        }
+      ],
+      "economicImpact": "开拓了强制要求数据主权的公共部门和受监管能源巡检合同市场。",
+      "pros": [
+        "55秒快速部署并支持手抛起飞",
+        "IP53 级防风雨密封与军用级存储加密"
+      ],
+      "considerations": [
+        "缺乏全向 360° 避障功能",
+        "32分钟的续航时间比更重的机身略短"
+      ],
+      "industries": [
+        "公共基础设施",
+        "石油与天然气",
+        "安防"
+      ],
+      "relatedVneLabel": ""
+    },
+    "zipline-p2-delivery": {
+      "title": "Zipline Platform 2 (城市自主无人机配送系统)",
+      "originCountry": "美国",
+      "priceNote": "B2B 物流即服务（参考 2026 年 12 月）",
+      "shortDesc": "安静的自主配送无人机系统，通过系留机器人将医疗和零售包裹精确降落至门前。",
+      "tldr": "Zipline Platform 2 为医院、药店和零售连锁店实现 10 分钟零排放的最后一公里配送。",
+      "highlights": [
+        "10分钟送达",
+        "静音降噪",
+        "精准机器人投放"
+      ],
+      "specs": [
+        {
+          "label": "服务半径",
+          "value": "城市 10 英里 / 区域 60+ 英里"
+        },
+        {
+          "label": "有效载荷",
+          "value": "最高 8 磅（3.6 公斤）"
+        },
+        {
+          "label": "投放精度",
+          "value": "庭院餐桌级精度（约 1 米）"
+        }
+      ],
+      "economicImpact": "与燃油车相比，将最后一公里配送的碳排放量削减高达 97%，同时建立快速的医疗供应链。",
+      "pros": [
+        "针对零售店面的自动化停机坪充电与装载",
+        "系留机器人可避开障碍物并将螺旋桨保持在头顶高处"
+      ],
+      "considerations": [
+        "部署取决于国家 BVLOS（视距外飞行）航空审批",
+        "包裹重量上限约为 3.6 公斤"
+      ],
+      "industries": [
+        "医疗与制药",
+        "电子商务",
+        "城市物流"
+      ],
+      "relatedVneLabel": ""
+    },
+    "boston-dynamics-spot": {
+      "title": "Boston Dynamics Spot (工业巡检四足机器人)",
+      "originCountry": "美国",
+      "priceNote": "约 $74,500+（截至 2026 年 12 月发布的参考起售价）",
+      "shortDesc": "行业领先的移动巡检机器人，可跨危险工业厂房自动执行热成像、声学和仪表读数巡检。",
+      "tldr": "波士顿动力 Spot 执行全天候自主工厂巡检——检测热异常、气体泄漏和声学故障。",
+      "highlights": [
+        "IP54 工业级",
+        "自动回充",
+        "14 公斤负载"
+      ],
+      "specs": [
+        {
+          "label": "最大负载",
+          "value": "14 kg（热成像、激光雷达、Spot 机械臂）"
+        },
+        {
+          "label": "运行时间",
+          "value": "约 90 分钟（自主自动充电）"
+        },
+        {
+          "label": "防护等级",
+          "value": "IP54，-20°C 至 55°C"
+        }
+      ],
+      "economicImpact": "通过持续的预测性维护巡检，将非计划工业停机时间减少约 50%。",
+      "pros": [
+        "同类最佳的自主爬楼梯和障碍物恢复能力",
+        "通过 Orbit 软件实现一站式车队管理"
+      ],
+      "considerations": [
+        "高额的前期资本支出（CAPEX），适合大型企业工厂",
+        "需要初始路线建图设置"
+      ],
+      "industries": [
+        "能源与石油",
+        "采矿",
+        "重工业制造"
+      ],
+      "relatedVneLabel": ""
+    },
+    "unitree-g1-humanoid": {
+      "title": "宇树科技 G1 (商业 AI 人形机器人)",
+      "originCountry": "中国",
+      "priceNote": "约 $16,000（截至 2026 年 12 月发布时的参考价格）",
+      "shortDesc": "1.32米高的可折叠人形机器人，拥有 23–43 个自由度关节，通过强化学习训练以实现灵巧操作。",
+      "tldr": "宇树科技 G1 以 16,000 美元的价格打破了人形机器人 10 万美元的壁垒，加速了现实世界具身智能的研究与商业试点。",
+      "highlights": [
+        "23–43 自由度",
+        "可折叠机身",
+        "强化学习运动控制"
+      ],
+      "specs": [
+        {
+          "label": "身高 / 体重",
+          "value": "1.32 m / 约 35 kg"
+        },
+        {
+          "label": "视觉系统",
+          "value": "深度相机 + 3D 激光雷达"
+        },
+        {
+          "label": "电池续航",
+          "value": "约 2 小时（支持快换）"
+        }
+      ],
+      "economicImpact": "作为最具普惠性的具身智能训练和灵巧操作研发硬件基准。",
+      "pros": [
+        "全尺寸人形机器人硬件突破性的 16,000 美元入门价格",
+        "令人印象深刻的动态平衡与受冲击恢复能力"
+      ],
+      "considerations": [
+        "主要适用于研发和自动化试点，而非连续 8 小时的工厂轮班",
+        "三指灵巧手负载有限"
+      ],
+      "industries": [
+        "AI 研究",
+        "零售与展示",
+        "自动化试点"
+      ],
+      "relatedVneLabel": ""
+    },
+    "agility-digit": {
+      "title": "Agility Robotics Digit (仓库人形机器人)",
+      "originCountry": "美国",
+      "priceNote": "机器人即服务（RaaS — 参考 2026 年 12 月）",
+      "shortDesc": "首款部署在付费商业仓库运营（GXO、亚马逊）中用于自动化周转箱搬运的双足人形机器人。",
+      "tldr": "Agility Digit 在现有人类仓库通道内作业，无需改造设施即可将 16 公斤的周转箱移动到传送带上。",
+      "highlights": [
+        "现场 RaaS 部署",
+        "16 公斤周转箱负载",
+        "仓库自动化"
+      ],
+      "specs": [
+        {
+          "label": "身高 / 负载",
+          "value": "1.75 m / 16 kg (35 lbs)"
+        },
+        {
+          "label": "车队云端",
+          "value": "Agility Arc（WMS 仓储管理系统集成）"
+        },
+        {
+          "label": "商业模式",
+          "value": "机器人即服务（RaaS）"
+        }
+      ],
+      "economicImpact": "解决重复性电商订单履约和物流周转箱搬运工作流中的长期劳动力流失问题。",
+      "pros": [
+        "契合现有人类中心仓库布局",
+        "在付费多年商业部署中得到验证"
+      ],
+      "considerations": [
+        "专为标准化周转箱/货箱处理而设计",
+        "需要协作安全分区和 WMS 系统集成"
+      ],
+      "industries": [
+        "物流与仓储",
+        "电子商务",
+        "制造业"
+      ],
+      "relatedVneLabel": ""
+    },
+    "keystone-3-pro": {
+      "title": "Keystone 3 Pro (物理隔离二维码硬件钱包)",
+      "originCountry": "中国香港 / 全球",
+      "priceNote": "约 $149（截至 2026 年 12 月发布时的参考价格）",
+      "shortDesc": "完全物理隔离的冷钱包，通过 4 英寸触控屏上的动态二维码签名交易，内置 3 枚安全芯片。",
+      "tldr": "Keystone 3 Pro 通过纯二维码物理隔离签名消除了 USB/蓝牙攻击向量，支持 MetaMask 和多签设置。",
+      "highlights": [
+        "100% 物理隔离二维码",
+        "3枚安全芯片",
+        "4英寸触控屏"
+      ],
+      "specs": [
+        {
+          "label": "安全性",
+          "value": "三重 PCI 安全芯片 + 指纹识别"
+        },
+        {
+          "label": "签名方式",
+          "value": "物理隔离二维码（开源固件）"
+        },
+        {
+          "label": "支持应用",
+          "value": "MetaMask, OKX, Sparrow, Rabby, BlueWallet"
+        }
+      ],
+      "economicImpact": "为 DAO、Web3 初创公司和国库运营商提供经济实惠的物理隔离多签签名安全性。",
+      "pros": [
+        "4 英寸大屏让交易检查轻而易举",
+        "单台设备最多可存储 3 组独立的助记词"
+      ],
+      "considerations": [
+        "二维码相机扫描速度比直接 USB 签名略慢",
+        "采用类似智能手机的较大外形尺寸"
+      ],
+      "industries": [
+        "数字资产与 Web3",
+        "DAO 金库",
+        "个人安全"
+      ],
+      "relatedVneLabel": ""
+    },
+    "tangem-wallet-cards": {
+      "title": "Tangem Wallet (无助记词 NFC 智能卡硬件钱包)",
+      "originCountry": "瑞士",
+      "priceNote": "约 $54.90 / 双卡套装（截至 2026 年 12 月发布时的参考价格）",
+      "shortDesc": "信用卡厚度的 NFC 冷钱包，搭载三星 EAL6+ 芯片，具备 IP68 防水能力，零电池、零线缆。",
+      "tldr": "Tangem 凭借 25 年芯片质保和多卡备份，将触碰即签名的 NFC 极简体验带入冷存储领域。",
+      "highlights": [
+        "信用卡尺寸",
+        "无电池 NFC",
+        "25 年质保"
+      ],
+      "specs": [
+        {
+          "label": "芯片组",
+          "value": "三星 S3D232A (CC EAL6+)"
+        },
+        {
+          "label": "耐用性",
+          "value": "IP68 防水防尘"
+        },
+        {
+          "label": "备份方式",
+          "value": "2 或 3 张关联备份卡（可选无助记词）"
+        }
+      ],
+      "economicImpact": "通过移除电池、线缆和脆弱的屏幕，降低了主流用户进行自我托管的门槛。",
+      "pros": [
+        "经济实惠的多卡备份定价",
+        "无电池老化或脆弱屏幕问题"
+      ],
+      "considerations": [
+        "没有用于盲签验证的设备端屏幕",
+        "需要配备 NFC 功能的智能手机"
+      ],
+      "industries": [
+        "个人金融",
+        "数字资产",
+        "零售 Web3"
+      ],
+      "relatedVneLabel": ""
+    },
+    "feitian-iepass-fido2": {
+      "title": "飞天诚信 ePass FIDO2-NFC（企业级安全密钥）",
+      "originCountry": "全球",
+      "priceNote": "约 30 美元（截至 2026 年 12 月发布时的参考价格）",
+      "shortDesc": "专为大规模企业无密码推广而设计的极具性价比的 FIDO2/WebAuthn 硬件安全密钥。",
+      "tldr": "飞天诚信 ePass FIDO2 使得中小企业能够以传统成本的一半，在整个团队中部署抗钓鱼的硬件多因素认证（MFA）。",
+      "highlights": [
+        "FIDO2 / U2F",
+        "中小企业高性价比",
+        "USB-C 和 NFC"
+      ],
+      "specs": [
+        {
+          "label": "标准",
+          "value": "FIDO2, WebAuthn, FIDO U2F, HOTP"
+        },
+        {
+          "label": "操作系统支持",
+          "value": "Windows, macOS, Linux, iOS, Android"
+        }
+      ],
+      "economicImpact": "使学校、中小企业和公共机构全员部署抗钓鱼硬件多因素认证（MFA）在财务上切实可行。",
+      "pros": [
+        "批量部署的单用户硬件成本低",
+        "官方通过 FIDO 联盟认证"
+      ],
+      "considerations": [
+        "相比 YubiKey 5，传统企业协议（PIV/OpenPGP）支持较少",
+        "标准聚碳酸酯外壳"
+      ],
+      "industries": [
+        "中小企业与教育",
+        "网络安全",
+        "数字政府"
+      ],
+      "relatedVneLabel": ""
+    },
+    "prusa-xl-multitool": {
+      "title": "Original Prusa XL（5 喷头多材质 3D 打印机）",
+      "originCountry": "捷克",
+      "priceNote": "约 2,499 – 3,999 美元（截至 2026 年 12 月发布时的参考价格）",
+      "shortDesc": "大尺寸 360mm³ CoreXY 打印机，配备物理 5 喷头切换器，用于多材质打印，几乎实现零清洗废料。",
+      "tldr": "Prusa XL 将刚性工程塑料、柔性 TPU 和可溶性支撑无缝结合在单个部件中，且不产生清洗废料。",
+      "highlights": [
+        "360mm³ 打印体积",
+        "5 个喷头",
+        "零清洗废料"
+      ],
+      "specs": [
+        {
+          "label": "打印体积",
+          "value": "360 × 360 × 360 毫米"
+        },
+        {
+          "label": "换头器",
+          "value": "1、2 或 5 个独立的 Nextruder 喷头"
+        },
+        {
+          "label": "热床",
+          "value": "16 块分段式热床"
+        }
+      ],
+      "economicImpact": "与单喷头换色器相比，多材质耗材浪费减少了约 80%。",
+      "pros": [
+        "开源可修复性与 PrusaSlicer 生态系统",
+        "真正的多材质打印（刚性 + 柔性 TPU）"
+      ],
+      "considerations": [
+        "5 喷头配置价格较高且占用空间大",
+        "高翘曲工程耗材需要选配外壳"
+      ],
+      "industries": [
+        "研发原型设计",
+        "机器人与机械",
+        "高校"
+      ],
+      "relatedVneLabel": ""
+    },
+    "markforged-mark-two": {
+      "title": "Markforged Mark Two（连续碳纤维 3D 打印机）",
+      "originCountry": "美国",
+      "priceNote": "约 18,000 美元起（截至 2026 年 12 月发布时的参考价格）",
+      "shortDesc": "工业级复合材料打印机，用连续碳纤维或凯夫拉增强 Onyx 尼龙，以达到铝合金级别的强度。",
+      "tldr": "Markforged Mark Two 能够打印出具备连续纤维强度、可媲美 6061 铝合金的终端工厂夹具、机器人抓手和工装。",
+      "highlights": [
+        "连续碳纤维",
+        "铝合金强度",
+        "工厂工装"
+      ],
+      "specs": [
+        {
+          "label": "基体材料",
+          "value": "Onyx（填充微碳纤维的尼龙）"
+        },
+        {
+          "label": "连续纤维",
+          "value": "碳纤维, 凯夫拉, 玻璃纤维, HSHT"
+        },
+        {
+          "label": "打印体积",
+          "value": "320 × 132 × 154 毫米"
+        }
+      ],
+      "economicImpact": "与外包 CNC 铝件相比，定制夹具和末端执行器工装的交付周期缩短了 90%，成本降低了 70%。",
+      "pros": [
+        "真正的结构强度，远超标准 FFF 热塑性塑料",
+        "Eiger 云软件可自动规划纤维走向"
+      ],
+      "considerations": [
+        "专有材料和喷嘴等耗材成本较高",
+        "中等尺寸打印空间，专注于精密工装"
+      ],
+      "industries": [
+        "汽车制造",
+        "航空航天",
+        "工厂自动化"
+      ],
+      "relatedVneLabel": ""
+    },
+    "stratasys-f370": {
+      "title": "Stratasys F370（工业级 FDM 制造系统）",
+      "originCountry": "美国 / 以色列",
+      "priceNote": "企业询价（参考 2026 年 12 月）",
+      "shortDesc": "工业级加热腔 FDM 打印机，支持 ABS-M30、PC-ABS、ASA 和可溶性支撑，可用于生产可重复的量产部件。",
+      "tldr": "Stratasys F370 在多日工程构建中实现可重复的工业公差，并配备免手动的可溶性支撑。",
+      "highlights": [
+        "加热打印腔",
+        "可溶性支撑",
+        "工业级可重复性"
+      ],
+      "specs": [
+        {
+          "label": "打印尺寸",
+          "value": "355 × 254 × 355 毫米"
+        },
+        {
+          "label": "材料",
+          "value": "PLA, ABS-M30, ASA, PC-ABS, TPU 92A, Diran"
+        }
+      ],
+      "economicImpact": "确保认证工业原型和低产量终端使用组件的零缺陷可重复性。",
+      "pros": [
+        "主动加热腔可防止大型 PC-ABS 部件翘曲",
+        "企业级 GrabCAD Print 工作流"
+      ],
+      "considerations": [
+        "高额的初始资本支出（CAPEX）和年度维护合同",
+        "锁定 Stratasys 专有材料料筒"
+      ],
+      "industries": [
+        "工业制造",
+        "航空航天",
+        "生物医学工程"
+      ],
+      "relatedVneLabel": ""
+    },
+    "meta-quest-3": {
+      "title": "Meta Quest 3（主流混合现实头显）",
+      "originCountry": "美国",
+      "priceNote": "约 499 美元（截至 2026 年 12 月发布时的参考价格）",
+      "shortDesc": "由第二代骁龙 XR2（Snapdragon XR2 Gen 2）驱动的独立混合现实头显，配备薄饼（Pancake）透镜和全彩透视功能。",
+      "tldr": "Meta Quest 3 是用于企业培训、虚拟课堂和 3D 协作最具性价比的独立 XR 头显。",
+      "highlights": [
+        "XR2 Gen 2",
+        "彩色透视",
+        "平易近人的约 499 美元售价"
+      ],
+      "specs": [
+        {
+          "label": "芯片组",
+          "value": "第二代骁龙 XR2 + 8GB RAM"
+        },
+        {
+          "label": "显示屏",
+          "value": "单眼 2064 × 2208，90/120Hz Pancake 透镜"
+        },
+        {
+          "label": "企业 MDM",
+          "value": "Meta Horizon 托管服务"
+        }
+      ],
+      "economicImpact": "以远低于 Vision Pro 的成本，在各大团队中规模化推广沉浸式安全培训和职业教育。",
+      "pros": [
+        "仅需 Vision Pro 七分之一的成本，且拥有强大的企业 MDM 支持",
+        "庞大的 Unity/Unreal/WebXR 开发者生态系统"
+      ],
+      "considerations": [
+        "内置电池续航约 2 小时",
+        "文本清晰度低于高端 Micro-OLED 头显"
+      ],
+      "industries": [
+        "企业培训",
+        "教育",
+        "建筑"
+      ],
+      "relatedVneLabel": ""
+    },
+    "raspberry-pi-ai-kit-hailo8l": {
+      "title": "树莓派 AI 套件（Hailo-8L 13 TOPS 加速器）",
+      "originCountry": "英国 / 以色列",
+      "priceNote": "约 70 美元（截至 2026 年 12 月 AI 套件发布时的参考价格）",
+      "shortDesc": "官方 M.2 HAT+ 捆绑包，搭载 13 TOPS Hailo-8L NPU，用于树莓派 5 上的实时计算机视觉。",
+      "tldr": "树莓派 AI 套件将 13 TOPS 的实时视觉推理带入了功耗低于 10W 的 80 美元单板计算机（SBC），适用于智能零售和工厂质量保证（QA）。",
+      "highlights": [
+        "13 TOPS NPU",
+        "低成本约 70 美元",
+        "<10W 功耗"
+      ],
+      "specs": [
+        {
+          "label": "加速器",
+          "value": "Hailo-8L M.2 (13 TOPS INT8)"
+        },
+        {
+          "label": "接口",
+          "value": "树莓派 5 上的 PCIe 2.0/3.0"
+        }
+      ],
+      "economicImpact": "为中小企业质量检测、智能停车和零售分析普及了边缘计算机视觉。",
+      "pros": [
+        "专用边缘视觉 NPU 的最低入门成本",
+        "与树莓派操作系统相机堆栈原生集成"
+      ],
+      "considerations": [
+        "针对视觉模型优化，而非大型大语言模型（LLM）",
+        "需要树莓派 5 主板"
+      ],
+      "industries": [
+        "智能零售",
+        "物联网教育",
+        "中小企业质量检测"
+      ],
+      "relatedVneLabel": ""
+    },
+    "qualcomm-rb3-gen2": {
+      "title": "高通机器人 RB3 第二代（工业级边缘 AI 套件）",
+      "originCountry": "美国",
+      "priceNote": "约 499 美元（截至 2026 年 12 月开发套件发布时的参考价格）",
+      "shortDesc": "工业级边缘 AI 与机器人套件，提供 12 TOPS 的端侧 AI 算力，集成 Wi-Fi 6E 和多摄像头支持。",
+      "tldr": "高通 RB3 Gen 2 专为需要工业寿命和 Wi-Fi 6E 的商用无人机、AMR 机器人和智能自助终端原始设备制造商（OEM）而打造。",
+      "highlights": [
+        "QCS6490 SoC",
+        "内置 Wi-Fi 6E",
+        "工业级"
+      ],
+      "specs": [
+        {
+          "label": "核心 SoC",
+          "value": "高通 QCS6490（12 TOPS AI 算力）"
+        },
+        {
+          "label": "操作系统支持",
+          "value": "Qualcomm Linux, Ubuntu, ROS 2"
+        }
+      ],
+      "economicImpact": "加速制造自主移动机器人和智能终端的 OEM 厂商的产品上市时间。",
+      "pros": [
+        "长期的工业级硅片生命周期支持",
+        "集成 Wi-Fi 6E 和多传感器输入输出（I/O）"
+      ],
+      "considerations": [
+        "创客社区规模小于 NVIDIA Jetson",
+        "主要面向 OEM 产品工程师"
+      ],
+      "industries": [
+        "OEM 硬件",
+        "仓储 AMR",
+        "智能自助终端"
+      ],
+      "relatedVneLabel": ""
+    },
+    "ethereum-arbitrum-nitro": {
+      "title": "Arbitrum Nitro & Orbit（以太坊 Layer-2 扩容）",
+      "originCountry": "美国 / 全球",
+      "priceNote": "开源（L2 交易费用约 0.01 美元起）",
+      "shortDesc": "领先的以太坊 Optimistic Rollup 生态系统，使企业能够以低于一美分的费用推出自定义的 Arbitrum Orbit 链。",
+      "tldr": "Arbitrum 继承了以太坊的安全性的同时扩展了吞吐量并大幅削减了费用，为机构级 DeFi 和 RWA（真实世界资产）试点提供动力。",
+      "highlights": [
+        "顶级以太坊 L2",
+        "Arbitrum Orbit",
+        "Stylus（Rust/C++）"
+      ],
+      "specs": [
+        {
+          "label": "架构",
+          "value": "Optimistic Rollup + EIP-4844 Blobs"
+        },
+        {
+          "label": "语言",
+          "value": "Solidity + Rust, C, C++ (Stylus)"
+        }
+      ],
+      "economicImpact": "将链上执行成本降低约 95%，同时直接接入以太坊的机构级流动性。",
+      "pros": [
+        "最深厚的 L2 DeFi 流动性与开发者工具",
+        "Stylus 支持高性能的 Rust/C++ 智能合约"
+      ],
+      "considerations": [
+        "原生 L1 提现具有 7 天挑战期",
+        "需要对自定义 Orbit 排序器进行审慎的治理"
+      ],
+      "industries": [
+        "金融科技与 DeFi",
+        "RWA 代币化",
+        "数字媒体"
+      ],
+      "relatedVneLabel": "在 VNE 实验室体验 AMM 与 DeFi 模拟"
+    },
+    "polygon-cdk-agglayer": {
+      "title": "Polygon CDK & AggLayer (Enterprise ZK Chain Stack)",
+      "originCountry": "Global",
+      "priceNote": "开源（自定义零知识证明企业链）",
+      "shortDesc": "面向企业和机构的模块化 ZK 工具包，用于推出由 AggLayer 统一的主权 Layer-2 链。",
+      "tldr": "Polygon CDK 支持企业积分、合规稳定币通道以及具备跨链统一结算的机构级 ZK Rollup。",
+      "highlights": [
+        "ZK-Rollup 证明",
+        "AggLayer 统一",
+        "EVM 等效"
+      ],
+      "specs": [
+        {
+          "label": "核心技术",
+          "value": "zkEVM + AggLayer 密码学聚合"
+        },
+        {
+          "label": "自定义",
+          "value": "可配置的数据可用性与自定义 Gas 代币"
+        }
+      ],
+      "economicImpact": "使企业能够在不牺牲跨链互操作性的前提下运营合规的自定义链。",
+      "pros": [
+        "密码学 ZK 最终性，避免 7 天提现延迟",
+        "Validium 模式以极低成本扩展企业吞吐量"
+      ],
+      "considerations": [
+        "ZK 证明器基础设施需要大量的 GPU 算力",
+        "跨链 AggLayer 标准仍在不断演进"
+      ],
+      "industries": [
+        "零售与忠诚度计划",
+        "银行与支付",
+        "数字凭证"
+      ],
+      "relatedVneLabel": ""
+    },
+    "r3-corda-enterprise": {
+      "title": "R3 Corda (Regulated Financial DLT Platform)",
+      "originCountry": "英国 / 美国",
+      "priceNote": "开源核心与企业级合规授权",
+      "shortDesc": "专为受监管金融设计的 DLT 平台，交易数据仅在点对点“按需知悉”的基础上严格共享。",
+      "tldr": "R3 Corda 确保交易对手之间的金融协议保持私密——为 CBDC 试点、贸易融资和代币化债券提供动力。",
+      "highlights": [
+        "银行标准",
+        "按需知悉隐私",
+        "CBDC 与债券"
+      ],
+      "specs": [
+        {
+          "label": "智能合约",
+          "value": "Kotlin / Java (JVM)"
+        },
+        {
+          "label": "共识机制",
+          "value": "点对点 + 公证服务"
+        }
+      ],
+      "economicImpact": "在全球批发型 CBDC 试验、数字债券发行和跨境贸易融资中广泛使用。",
+      "pros": [
+        "利用现有的银行 Java/Kotlin 工程团队",
+        "严格的仅限交易对手的数据隐私"
+      ],
+      "considerations": [
+        "非 EVM 架构，与公开 DeFi 生态系统隔离",
+        "企业授权成本适合金融机构"
+      ],
+      "industries": [
+        "中央银行",
+        "资本市场",
+        "保险"
+      ],
+      "relatedVneLabel": ""
+    },
+    "amazon-braket-quantum": {
+      "title": "Amazon Braket (Multi-Hardware Cloud Quantum Service)",
+      "originCountry": "美国",
+      "priceNote": "AWS 按任务与 QPU 击发计费",
+      "shortDesc": "托管式 AWS 服务，使研究人员能够在 IonQ、Rigetti 和 QuEra 的 QPU 上构建、模拟和运行量子电路。",
+      "tldr": "Amazon Braket 消除了量子厂商锁定，通过统一的 Python SDK 提供对囚禁离子、超导和中性原子 QPU 的访问。",
+      "highlights": [
+        "多 QPU 访问",
+        "按击发计费",
+        "AWS 原生"
+      ],
+      "specs": [
+        {
+          "label": "支持的 QPU",
+          "value": "IonQ、Rigetti、QuEra、IQM"
+        },
+        {
+          "label": "集成",
+          "value": "Amazon S3、IAM、PennyLane、CUDA-Q"
+        }
+      ],
+      "economicImpact": "使研发团队能够在现有的 AWS 采购框架下对多种量子硬件模式进行基准测试。",
+      "pros": [
+        "在云模拟器和真实 QPU 之间无缝切换",
+        "通过 AWS IAM 和 CloudTrail 实现企业级治理"
+      ],
+      "considerations": [
+        "在大规模变分循环中，按次 QPU 费用会累积",
+        "受限于当前的 NISQ 硬件噪声限制"
+      ],
+      "industries": [
+        "量化金融",
+        "计算化学",
+        "研发实验室"
+      ],
+      "relatedVneLabel": ""
+    },
+    "quantinuum-h2": {
+      "title": "Quantinuum H2 (High-Fidelity Trapped-Ion Quantum Computer)",
+      "originCountry": "美国 / 英国",
+      "priceNote": "通过 Nexus / Azure Quantum 的企业订阅",
+      "shortDesc": "在量子体积（> 2^20）和超高双比特门保真度方面保持世界纪录的囚禁离子量子处理器。",
+      "tldr": "Quantinuum H2 优先考虑量子比特保真度和全连接性，从而为化学和密码学实现更深层次的电路。",
+      "highlights": [
+        "创纪录的量子体积",
+        "囚禁离子技术",
+        "全连接性"
+      ],
+      "specs": [
+        {
+          "label": "模式",
+          "value": "QCCD 囚禁离子（56+ 物理量子比特）"
+        },
+        {
+          "label": "优势",
+          "value": "~99.8%+ 双比特门保真度"
+        }
+      ],
+      "economicImpact": "推动工业催化剂建模、电池化学和可验证量子随机数生成的突破。",
+      "pros": [
+        "行业领先的门保真度和全连接量子比特",
+        "由高效的 TKET 编译器支持"
+      ],
+      "considerations": [
+        "门时钟速度比超导处理器慢",
+        "企业定价限制了个人随性访问"
+      ],
+      "industries": [
+        "化工与能源",
+        "制药",
+        "密码学"
+      ],
+      "relatedVneLabel": ""
+    },
+    "azure-quantum-elements": {
+      "title": "Azure Quantum Elements (AI & Quantum Chemistry Cloud)",
+      "originCountry": "美国",
+      "priceNote": "Azure 云与 HPC 订阅",
+      "shortDesc": "将生成式 AI、Azure HPC 和量子硬件结合在一起的统一云平台，可压缩材料发现周期。",
+      "tldr": "Azure Quantum Elements 在运行高精度量子模拟之前，先用 AI 筛选数百万候选分子。",
+      "highlights": [
+        "AI + HPC + 量子",
+        "材料发现",
+        "Q# 语言"
+      ],
+      "specs": [
+        {
+          "label": "组件",
+          "value": "AI 筛选、Azure HPC、Q# 与估算器"
+        },
+        {
+          "label": "QPU 合作伙伴",
+          "value": "Quantinuum、IonQ、PASQAL、Atom Computing"
+        }
+      ],
+      "economicImpact": "减少电池电解液、制药和半导体研发中物理湿实验室试验的失败率。",
+      "pros": [
+        "通过 AI+HPC 以及量子就绪性提供即时价值",
+        "行业领先的量子资源估算器"
+      ],
+      "considerations": [
+        "绑定到微软 Azure 云基础设施",
+        "需要计算化学或物理学领域专业知识"
+      ],
+      "industries": [
+        "材料与电池",
+        "制药",
+        "科学研发"
+      ],
+      "relatedVneLabel": ""
+    },
+    "google-cloud-vertex-ai": {
+      "title": "Google Cloud & Vertex AI (TPU/GPU & Enterprise Gemini)",
+      "originCountry": "美国",
+      "priceNote": "$300 免费试用额度与按需付费",
+      "shortDesc": "超大规模云平台，具有定制 Cloud TPU、BigQuery 分析以及用于受监管 Gemini 部署的 Vertex AI。",
+      "tldr": "Google Cloud & Vertex AI 在严格的企业数据隐私下，将 BigQuery 分析与多模态 Gemini 模型结合在一起。",
+      "highlights": [
+        "Cloud TPU",
+        "Vertex AI + Gemini",
+        "BigQuery"
+      ],
+      "specs": [
+        {
+          "label": "AI 芯片",
+          "value": "Cloud TPU 与 NVIDIA H100/B200"
+        },
+        {
+          "label": "MLOps",
+          "value": "Vertex AI 模型花园与智能体构建器"
+        }
+      ],
+      "economicImpact": "通过定制 TPU 和行业领先的 GKE Kubernetes，降低大规模 AI 训练和推理的单位成本。",
+      "pros": [
+        "一流的 BigQuery 分析和 GKE Kubernetes 编排",
+        "内置 Google 搜索的检索增强（Grounding）可减少 AI 幻觉"
+      ],
+      "considerations": [
+        "较之 AWS/Azure，传统企业足迹较小",
+        "高需求 GPU/TPU 区域需要配额规划"
+      ],
+      "industries": [
+        "AI 与科技",
+        "电商",
+        "数据分析"
+      ],
+      "relatedVneLabel": ""
+    },
+    "microsoft-azure-ai": {
+      "title": "Microsoft Azure & Azure OpenAI Service",
+      "originCountry": "美国",
+      "priceNote": "按需付费与企业协议（EA）",
+      "shortDesc": "深度集成 Microsoft 365 和 Entra ID 的企业云，提供私有网络 Azure OpenAI 模型托管。",
+      "tldr": "对于寻求私有 VNet OpenAI 访问和统一 Entra ID 治理的 M365 中心化企业而言，Azure 是默认云。",
+      "highlights": [
+        "私有 Azure OpenAI",
+        "M365 集成",
+        "Azure Arc 混合云"
+      ],
+      "specs": [
+        {
+          "label": "网络隔离",
+          "value": "Private Link、VNet、Entra ID RBAC"
+        },
+        {
+          "label": "混合云",
+          "value": "Azure Arc 多云与本地控制"
+        }
+      ],
+      "economicImpact": "在实现合规内部 AI 智能助手的同最大化现有微软企业授权的价值。",
+      "pros": [
+        "通过 Microsoft Entra ID 实现无缝的员工身份同步",
+        "全球云区域数量最多"
+      ],
+      "considerations": [
+        "Azure 门户导航和 RBAC 可能比较复杂",
+        "需要积极的 FinOps 治理以防止资源蔓延"
+      ],
+      "industries": [
+        "银行与金融",
+        "全球企业",
+        "政府与医疗"
+      ],
+      "relatedVneLabel": ""
+    },
+    "nvidia-dgx-cloud": {
+      "title": "NVIDIA DGX Cloud (Dedicated AI Supercomputing Cloud)",
+      "originCountry": "美国",
+      "priceNote": "每月专用 GPU 集群订阅（2026 年 12 月）",
+      "shortDesc": "托管在 AWS、Azure、GCP 和 OCI 内部的交钥匙 AI 超算，配备 InfiniBand 互联 GPU 和 NVIDIA AI Enterprise 软件。",
+      "tldr": "NVIDIA DGX Cloud 让企业无需硬件采购周期，即可即时访问预调优的多节点 GPU 集群。",
+      "highlights": [
+        "H100 / Blackwell",
+        "InfiniBand 架构",
+        "NVIDIA AI Enterprise"
+      ],
+      "specs": [
+        {
+          "label": "集群架构",
+          "value": "多节点 HGX + Quantum-2 InfiniBand"
+        },
+        {
+          "label": "软件",
+          "value": "NVIDIA AI Enterprise、NeMo、NIM"
+        }
+      ],
+      "economicImpact": "加速特定领域的大模型和药物发现模型训练，无需前期数据中心资本支出（CAPEX）。",
+      "pros": [
+        "由 NVIDIA 工程师进行工厂级调优的多节点扩展",
+        "可在主流超大规模云上使用"
+      ],
+      "considerations": [
+        "高额月度承诺适合繁重的 AI 训练",
+        "对于标准网页或小型推理工作负载而言大材小用"
+      ],
+      "industries": [
+        "AI 实验室",
+        "生物与制药",
+        "金融与电信"
+      ],
+      "relatedVneLabel": ""
+    },
+    "crowdstrike-falcon-platform": {
+      "title": "CrowdStrike Falcon (AI 原生 XDR & 零信任)",
+      "originCountry": "美国",
+      "priceNote": "按终端计费的年度 SaaS（约 $59/台设备/年 — 2026年12月）",
+      "shortDesc": "云原生单代理 XDR 与身份威胁保护平台，实时阻止勒索软件和凭据攻击。",
+      "tldr": "CrowdStrike Falcon 在一个轻量级代理中集成了终端 EDR、云工作负载安全和零信任身份保护。",
+      "highlights": [
+        "单个轻量级代理",
+        "AI 反勒索软件",
+        "身份零信任"
+      ],
+      "specs": [
+        {
+          "label": "核心模块",
+          "value": "Insight XDR、身份保护、云安全、Charlotte AI"
+        },
+        {
+          "label": "架构",
+          "value": "云原生威胁图谱 (Threat Graph)"
+        }
+      ],
+      "economicImpact": "保护业务连续性，免受高昂的勒索软件入侵和横向凭据泄露的影响。",
+      "pros": [
+        "极低的终端 CPU/内存开销",
+        "检测无文件和零日行为攻击"
+      ],
+      "considerations": [
+        "完整 XDR + 身份套装采用企业级定价",
+        "关键服务器需要分阶段的环形部署治理"
+      ],
+      "industries": [
+        "银行与金融科技",
+        "电子商务",
+        "所有企业"
+      ],
+      "relatedVneLabel": ""
+    },
+    "okta-workforce-identity": {
+      "title": "Okta Workforce Identity Cloud (零信任 SSO & IAM)",
+      "originCountry": "美国",
+      "priceNote": "每用户每月 $2–$6（参考 2026年12月）",
+      "shortDesc": "独立的身份云，在 7,000 多个应用程序中提供单点登录 (SSO)、自适应多因素认证 (MFA) 和生命周期自动化。",
+      "tldr": "Okta 充当核心零信任身份平面，在数千个 SaaS 工具中自动化员工入职、调岗和离职的访问权限。",
+      "highlights": [
+        "7,000+ 应用集成",
+        "自适应 MFA",
+        "生命周期自动化"
+      ],
+      "specs": [
+        {
+          "label": "标准",
+          "value": "SAML 2.0、OIDC、OAuth 2.0、SCIM、FIDO2"
+        },
+        {
+          "label": "自适应引擎",
+          "value": "基于风险的设备、IP 和行为策略"
+        }
+      ],
+      "economicImpact": "将 IT 密码重置工单减少约 75%，并消除了员工离职后的孤立账户。",
+      "pros": [
+        "跨 AWS、Google、Microsoft 和 SaaS 的厂商中立性",
+        "7,000+ 个预构建的 Okta 集成网络连接器"
+      ],
+      "considerations": [
+        "按用户计费的附加模块增加了总拥有成本 (TCO)",
+        "集中式身份平面需要严格的抗网络钓鱼 MFA"
+      ],
+      "industries": [
+        "SaaS 与科技",
+        "金融",
+        "多应用企业"
+      ],
+      "relatedVneLabel": ""
+    },
+    "tailscale-mesh-vpn": {
+      "title": "Tailscale (基于 WireGuard 的零信任网状 VPN)",
+      "originCountry": "加拿大",
+      "priceNote": "个人免费（最多 100 台设备）及团队版 $6/用户/月",
+      "shortDesc": "点对点 WireGuard 网状网络，结合了基于身份的访问控制列表 (ACL) 和 NAT 穿透功能，无需打开防火墙端口。",
+      "tldr": "Tailscale 在 2 分钟内将开发人员笔记本电脑、云服务器和本地机器连接到加密的零信任网状网络中。",
+      "highlights": [
+        "WireGuard P2P",
+        "免费 100 台设备",
+        "零开放端口"
+      ],
+      "specs": [
+        {
+          "label": "加密",
+          "value": "端到端 WireGuard"
+        },
+        {
+          "label": "访问控制",
+          "value": "绑定身份的 GitOps ACL"
+        }
+      ],
+      "economicImpact": "用直接的点对点加密吞吐量取代了拥堵的 VPN 集中器。",
+      "pros": [
+        "轻松的 NAT 穿透和 2 分钟设置",
+        "慷慨的 100 台设备免费层"
+      ],
+      "considerations": [
+        "侧重于网状连接而非完整的 SWG 网页过滤",
+        "除非自托管 Headscale，否则控制平面由 Tailscale 托管"
+      ],
+      "industries": [
+        "软件工程",
+        "DevOps 与云",
+        "中小企业"
+      ],
+      "relatedVneLabel": ""
+    },
+    "palantir-foundry-aip": {
+      "title": "Palantir Foundry & AIP (企业本体与 AI 平台)",
+      "originCountry": "美国",
+      "priceNote": "企业许可 / AIP 实战训练营（2026年12月）",
+      "shortDesc": "企业级操作系统，将孤立的 ERP/IoT 数据映射到统一的本体（Ontology）中，以便 AI 智能体执行经审计的运营决策。",
+      "tldr": "Palantir AIP 通过受控的数字孪生本体层弥合了大语言模型与现实世界企业运营之间的差距。",
+      "highlights": [
+        "企业本体",
+        "受控的 AI 操作",
+        "完整审计追踪"
+      ],
+      "specs": [
+        {
+          "label": "核心架构",
+          "value": "Foundry Ontology + 数据血缘 + AIP 逻辑"
+        },
+        {
+          "label": "安全",
+          "value": "精细的 RBAC 及完整的 LLM 操作审计"
+        }
+      ],
+      "economicImpact": "为供应链中断响应、航空公司维护调度和医院资源分配提供动力。",
+      "pros": [
+        "直接写入 ERP 的闭环运营写回功能",
+        "军事级数据血缘和安全控制"
+      ],
+      "considerations": [
+        "企业合同价值高",
+        "适合大型复杂组织的陡峭入门曲线"
+      ],
+      "industries": [
+        "航空航天与制造",
+        "医疗与物流",
+        "能源与公共事业"
+      ],
+      "relatedVneLabel": ""
+    },
+    "confluent-kafka-cloud": {
+      "title": "Confluent Cloud (无服务器 Apache Kafka 数据流)",
+      "originCountry": "美国",
+      "priceNote": "$400 免费额度及按需流处理",
+      "shortDesc": "完全托管的云原生 Apache Kafka 和 Apache Flink 平台，用于毫秒级延迟的实时事件流处理。",
+      "tldr": "Confluent Cloud 充当实时神经系统，为 AI 提供实时的支付事件、物联网遥测和最新的 RAG 上下文。",
+      "highlights": [
+        "无服务器 Kafka",
+        "Flink 流 SQL",
+        "毫秒级延迟"
+      ],
+      "specs": [
+        {
+          "label": "引擎",
+          "value": "Kora Kafka 引擎 + 托管 Apache Flink"
+        },
+        {
+          "label": "SLA",
+          "value": "99.99% 多可用区 SLA"
+        }
+      ],
+      "economicImpact": "实现实时支付欺诈评分和实时电子商务库存同步。",
+      "pros": [
+        "省去人工 Kafka 集群运维",
+        "数百个预构建的源和接收器连接器"
+      ],
+      "considerations": [
+        "带宽和保留成本随高容量数据流而扩展",
+        "需要事件驱动架构技能"
+      ],
+      "industries": [
+        "银行与支付",
+        "电子商务",
+        "电信与物联网"
+      ],
+      "relatedVneLabel": ""
+    },
+    "elastic-search-ai-platform": {
+      "title": "Elastic Search AI Platform (向量搜索与可观测性)",
+      "originCountry": "荷兰 / 美国",
+      "priceNote": "开源核心与 Elastic Cloud（起步价 $95/月）",
+      "shortDesc": "领先的搜索 AI 平台，结合了 BM25 关键字和向量语义搜索，用于企业 RAG、可观测性和安全性。",
+      "tldr": "Elastic 将 BM25 词汇搜索与本地向量搜索结合起来，为高准确度的企业 RAG 应用提供动力。",
+      "highlights": [
+        "混合向量搜索",
+        "企业 RAG",
+        "开源核心"
+      ],
+      "specs": [
+        {
+          "label": "搜索技术",
+          "value": "BM25 + HNSW 向量 + ELSER 稀疏"
+        },
+        {
+          "label": "部署",
+          "value": "自托管或 Elastic Cloud"
+        }
+      ],
+      "economicImpact": "通过语义搜索提高电子商务转化率，并以公司文档为内部 AI 助手提供依据。",
+      "pros": [
+        "灵活的自托管或托管云选项",
+        "在单个引擎上统一搜索、可观测性和 SIEM"
+      ],
+      "considerations": [
+        "海量密集向量索引需要较高的内存占用",
+        "需要仔细的索引映射和分片调优"
+      ],
+      "industries": [
+        "电子商务",
+        "企业 AI",
+        "DevOps 与安全"
+      ],
+      "relatedVneLabel": ""
+    },
+    "tesla-powerwall-3": {
+      "title": "Tesla Powerwall 3 (家用及办公室 13.5 kWh 电池储能)",
+      "originCountry": "美国",
+      "priceNote": "~$9,300（2026年12月发布时的参考硬件价格）",
+      "shortDesc": "集成 LFP 电池和太阳能逆变器系统，提供 11.5 kW 持续备用电源，并可无缝切换电网故障。",
+      "tldr": "Tesla Powerwall 3 结合了 13.5 kWh LFP 储能和内置太阳能逆变器，实现无缝停电备用和通过削峰填谷节省开支。",
+      "highlights": [
+        "13.5 kWh LFP",
+        "11.5 kW 持续功率",
+        "内置太阳能逆变器"
+      ],
+      "specs": [
+        {
+          "label": "可用容量",
+          "value": "13.5 kWh（可扩展至 54 kWh）"
+        },
+        {
+          "label": "功率输出",
+          "value": "11.5 kW 持续（185A LRA 电机启动）"
+        },
+        {
+          "label": "外壳",
+          "value": "NEMA 3R 室内/室外防洪"
+        }
+      ],
+      "economicImpact": "消除小型办公室的停电停机时间，并通过自动分时（TOU）电价转换削减高峰期电费。",
+      "pros": [
+        "内置 6-MPPT 太阳能逆变器降低了系统平衡成本",
+        "高浪涌额定值可启动重型 HVAC 和水泵负载"
+      ],
+      "considerations": [
+        "130 公斤的墙壁/地面安装单元需要经过认证的电气安装",
+        "区域可用性取决于授权的 Tesla Energy 安装商"
+      ],
+      "industries": [
+        "太阳能",
+        "绿色地产",
+        "中小企业办公室"
+      ],
+      "relatedVneLabel": ""
+    },
+    "ecoflow-delta-pro-ultra": {
+      "title": "EcoFlow DELTA Pro Ultra (模块化全屋备用电源)",
+      "originCountry": "全球",
+      "priceNote": "~$5,799（2026年12月发布时的参考价格）",
+      "shortDesc": "可堆叠的便携式备用电池，容量从 6 kWh 扩展到 90 kWh，具有 7.2 kW 输出和多源太阳能/电动汽车充电器输入。",
+      "tldr": "EcoFlow DELTA Pro Ultra 在轮子上提供全屋或现场备用电源，无需永久性结构布线。",
+      "highlights": [
+        "6–90 kWh 模块化",
+        "7.2 kW 输出",
+        "5.6 kW 太阳能输入"
+      ],
+      "specs": [
+        {
+          "label": "电池模块",
+          "value": "6,144 Wh LFP（3,500+ 次循环）"
+        },
+        {
+          "label": "UPS 切换",
+          "value": "< 20ms 在线 UPS 切换"
+        }
+      ],
+      "economicImpact": "非常适合无法安装固定墙壁电池的移动制作团队、野外诊所、户外活动和租赁办公室。",
+      "pros": [
+        "与柴油发电机相比，零噪音、零废气",
+        "免工具堆叠扩展最高可达 90 kWh"
+      ],
+      "considerations": [
+        "前期成本高于燃油发电机",
+        "每个 6 kWh 电池模块重约 50 公斤"
+      ],
+      "industries": [
+        "活动与媒体",
+        "办公室与实验室",
+        "现场应急响应"
+      ],
+      "relatedVneLabel": ""
+    },
+    "enphase-iq8-microinverter": {
+      "title": "Enphase IQ8 系列（构网型太阳能微型逆变器）",
+      "originCountry": "美国",
+      "priceNote": "~$180 / 台（2026年12月发布时参考价）",
+      "shortDesc": "组件级太阳能微型逆变器，消除了屋顶高压直流电的安全隐患，并在日间电网断电期间支持 Sunlight Backup（阳光备用）功能。",
+      "tldr": "Enphase IQ8 在每个光伏板处将直流电转换为交流电，消除了单点组串故障，并提高了阴影遮挡屋顶的发电量。",
+      "highlights": [
+        "屋顶消防安全",
+        "抗阴影遮挡",
+        "25年质保"
+      ],
+      "specs": [
+        {
+          "label": "CEC 效率",
+          "value": "97.0% – 97.5%"
+        },
+        {
+          "label": "外壳防护",
+          "value": "NEMA 6P / IP67 户外防护等级"
+        }
+      ],
+      "economicImpact": "消除了工商业屋顶高压直流电弧故障风险，资产寿命长达 25 年。",
+      "pros": [
+        "板级 MPPT 可防止阴影遮挡拖累整个阵列的发电量",
+        "单板诊断功能与 25 年制造商质保"
+      ],
+      "considerations": [
+        "初期成本比集中式组串逆变器高 15–25%",
+        "需要使用兼容 Enphase 的交流主干线缆"
+      ],
+      "industries": [
+        "分布式屋顶光伏",
+        "工业消防安全",
+        "房地产"
+      ],
+      "relatedVneLabel": ""
+    },
+    "abb-terra-360-ev-charger": {
+      "title": "ABB E-mobility Terra 360（360 kW 一体式电动汽车大功率快充桩）",
+      "originCountry": "瑞士",
+      "priceNote": "商业基础设施报价（2026年12月参考）",
+      "shortDesc": "模块化 360 kW 直流快充桩，支持同时为最多四辆电动汽车充电，或在 3 分钟内补充 100 公里续航里程。",
+      "tldr": "ABB Terra 360 为高速公路服务区、零售枢纽和电气化物流车队树立了商业基准。",
+      "highlights": [
+        "360 kW 输出",
+        "四车动态分配",
+        "OCPP 智能计费"
+      ],
+      "specs": [
+        {
+          "label": "最大输出",
+          "value": "360 kW 直流动态功率共享"
+        },
+        {
+          "label": "接口类型",
+          "value": "CCS1, CCS2, CHAdeMO, NACS"
+        }
+      ],
+      "economicImpact": "相比 60–120 kW 充电桩，充电车位周转率提升至三倍，最大化单个停车位的营收。",
+      "pros": [
+        "紧凑的占地面积适应城市商业零售停车场",
+        "与第三方计费应用开放式 OCPP 集成"
+      ],
+      "considerations": [
+        "需要专门的中压变压器容量",
+        "土建和电网接入的资本支出（CAPEX）显著"
+      ],
+      "industries": [
+        "电动汽车充电基础设施",
+        "车队物流",
+        "商业零售"
+      ],
+      "relatedVneLabel": ""
+    },
+    "tesla-megapack-2xl": {
+      "title": "特斯拉 Megapack 2 XL（公用事业级 3.9 MWh BESS）",
+      "originCountry": "美国",
+      "priceNote": "~$110万+ / 台（公用事业项目参考价，2026年12月）",
+      "shortDesc": "3.9 MWh 公用事业级电池储能单元，集成逆变器、热管理系统以及 Autobidder AI 交易软件。",
+      "tldr": "特斯拉 Megapack 能够稳定电网，并通过 Autobidder AI 在晚间用电高峰期存储和调度过剩的可再生能源。",
+      "highlights": [
+        "3.9 MWh / 台",
+        "Autobidder AI",
+        "热失控安全防护"
+      ],
+      "specs": [
+        {
+          "label": "储能容量",
+          "value": "3,916 kWh（2小时或4小时配置）"
+        },
+        {
+          "label": "软件系统",
+          "value": "Autobidder 自主能源交易"
+        }
+      ],
+      "economicImpact": "消除了可再生能源弃电现象，并替代了高昂的化石燃料调峰电厂。",
+      "pros": [
+        "预组装、工厂测试的外壳加速了现场调试",
+        "Autobidder 最大化电力现货套利收益"
+      ],
+      "considerations": [
+        "工厂交货周期通常长达 6–12 个月",
+        "专为公用事业和大型工业园区设计"
+      ],
+      "industries": [
+        "公用事业与电网",
+        "工业园区",
+        "AI 数据中心"
+      ],
+      "relatedVneLabel": ""
+    },
+    "byd-battery-box-premium": {
+      "title": "比亚迪 Battery-Box Premium（模块化无钴磷酸铁锂储能系统）",
+      "originCountry": "中国",
+      "priceNote": "~$4,500 – $10,500（10–22 kWh 配置参考，2026年12月）",
+      "shortDesc": "无钴磷酸铁锂（LFP）模块化高压电池，支持无线缆插拔堆叠，兼容 SMA、古瑞瓦特（GoodWe）和福尼斯（Fronius）等品牌逆变器。",
+      "tldr": "比亚迪 Battery-Box 是畅销欧洲和亚洲的储能系统，以安全的磷酸铁锂（LFP）化学体系和广泛的逆变器兼容性而备受赞誉。",
+      "highlights": [
+        "无钴磷酸铁锂",
+        "无线缆堆叠",
+        "多品牌逆变器兼容"
+      ],
+      "specs": [
+        {
+          "label": "容量范围",
+          "value": "5.1 kWh – 66.2 kWh（3塔并联）"
+        },
+        {
+          "label": "电芯化学",
+          "value": "磷酸铁锂（LiFePO4）"
+        }
+      ],
+      "economicImpact": "通过无缝适配欧洲和亚洲主流太阳能逆变器，避免了供应商锁定风险。",
+      "pros": [
+        "专利内部插拔设计，模块间无需额外配线",
+        "与全球主流混合逆变器广泛兼容"
+      ],
+      "considerations": [
+        "需要另外购买兼容的混合逆变器",
+        "需要进行正确的 CAN/RS485 通讯调试"
+      ],
+      "industries": [
+        "太阳能储能",
+        "中小企业工厂",
+        "度假村与别墅"
+      ],
+      "relatedVneLabel": ""
+    },
+    "huawei-fusionsolar-luna": {
+      "title": "华为智能光伏 LUNA2000（智能组串式储能系统）",
+      "originCountry": "中国",
+      "priceNote": "~$4,800 – $9,800（10–15 kWh 参考价，2026年12月）",
+      "shortDesc": "智能模块化磷酸铁锂电池，配备单包能量优化器，支持新旧电池模块混用且不会导致系统容量衰减。",
+      "tldr": "华为 LUNA2000 通过组件级优化和 5 层热失控消防保护，消除了电池组不匹配造成的容量损失。",
+      "highlights": [
+        "单包优化器",
+        "新旧电池混用",
+        "五层安全防护"
+      ],
+      "specs": [
+        {
+          "label": "单塔容量",
+          "value": "5 / 10 / 15 kWh（S1 系列最高可达 21 kWh）"
+        },
+        {
+          "label": "安全机制",
+          "value": "电芯级热传感器 + 消防抑制"
+        }
+      ],
+      "economicImpact": "支持分阶段资本支出（CAPEX）扩容——在数年后添加全新电池包而不会导致系统总容量衰减。",
+      "pros": [
+        "独立的电池包优化支持未来的无缝扩容",
+        "统一的华为智能光伏（FusionSolar）监控 App"
+      ],
+      "considerations": [
+        "需搭配华为 SUN2000 系列逆变器使用",
+        "受各地采购合规政策约束"
+      ],
+      "industries": [
+        "工商业光伏",
+        "户用光伏",
+        "智慧农业"
+      ],
+      "relatedVneLabel": ""
+    },
+    "sma-sunny-tripower-x": {
+      "title": "SMA Sunny Tripower X（工商业太阳能与能源管理器）",
+      "originCountry": "德国",
+      "priceNote": "~$2,600 – $3,800（12–25 kW 参考价，2026年12月）",
+      "shortDesc": "三相工商业逆变器，内置系统管理器，可控制最多 5 台逆变器，并搭载基于 AI 的 SMA ArcFix 电弧故障保护功能。",
+      "tldr": "SMA Sunny Tripower X 将德国严谨工程设计、集成能源管理以及 AI 电弧故障保护引入了工商业屋顶。",
+      "highlights": [
+        "德国精工",
+        "集成管理器",
+        "AI ArcFix 安全防护"
+      ],
+      "specs": [
+        {
+          "label": "功率等级",
+          "value": "12 / 15 / 20 / 25 kW（三相）"
+        },
+        {
+          "label": "最大效率",
+          "value": "98.2%"
+        }
+      ],
+      "economicImpact": "省去了外部 SCADA 控制器的需求，同时满足跨国工厂严格的消防安全审计标准。",
+      "pros": [
+        "长达 15–20 年的工业级使用寿命",
+        "内置零功率输出（防逆流）与动态负载管理功能"
+      ],
+      "considerations": [
+        "价格较亚洲组串逆变器品牌定位更高",
+        "需要熟悉 SMA Sunny Portal 平台进行调试"
+      ],
+      "industries": [
+        "外资工厂",
+        "商业建筑",
+        "冷链物流"
+      ],
+      "relatedVneLabel": ""
+    },
+    "anker-solix-f3800": {
+      "title": "安克户外储能 SOLIX F3800（便携备用电源 + 直充电动汽车）",
+      "originCountry": "全球",
+      "priceNote": "~$3,499（2026年12月发布时参考价）",
+      "shortDesc": "采用箱体滚轮设计的 3.84 kWh 磷酸铁锂电源，提供 6,000W 双电压输出，并配备 NEMA 14-50 接口可直接为电动汽车充电。",
+      "tldr": "安克 SOLIX F3800 提供带滚轮的即插即用 6,000W 备用电源，具备直接应急为电动汽车充电的能力。",
+      "highlights": [
+        "6,000W 输出",
+        "电动汽车直充端口",
+        "3,000次循环磷酸铁锂"
+      ],
+      "specs": [
+        {
+          "label": "电池容量",
+          "value": "3.84 kWh（可扩展至 26.9 kWh）"
+        },
+        {
+          "label": "光伏输入",
+          "value": "2,400W 双路 MPPT"
+        }
+      ],
+      "economicImpact": "为小型商铺、移动服务车和业主提供免收电工安装费的即时 6,000W 应急电源。",
+      "pros": [
+        "6 kW 级别中最为紧凑的拉杆箱外形设计",
+        "直连 NEMA 14-50 接口，适用于家用转换开关或电动汽车"
+      ],
+      "considerations": [
+        "搬运上下楼梯时约 60 kg 的重量较重",
+        "需选择地区适用的 230V 版本或美版 120/240V 版本"
+      ],
+      "industries": [
+        "户用储能",
+        "移动电动车救援",
+        "小型零售业"
+      ],
+      "relatedVneLabel": ""
+    },
+    "chargepoint-express-plus": {
+      "title": "ChargePoint Express Plus（模块化直流快充平台）",
+      "originCountry": "美国",
+      "priceNote": "商业硬件 + SaaS 云服务报价（2026年12月）",
+      "shortDesc": "模块化直流快充架构，将功率模块（Power Blocks）与充电终端（Dispensers）分离，可将场站功率从 160 kW 轻松扩展至 500+ kW。",
+      "tldr": "ChargePoint Express Plus 通过热插拔功率模块和云端车队计费，为商业充电站提供面向未来的扩展能力。",
+      "highlights": [
+        "高达 500 kW 扩展能力",
+        "热插拔模块",
+        "云端车队运营"
+      ],
+      "specs": [
+        {
+          "label": "功率架构",
+          "value": "40 kW 功率模块，可扩展至 500+ kW"
+        },
+        {
+          "label": "云端平台",
+          "value": "ChargePoint 云服务（动态定价与跨网漫游）"
+        }
+      ],
+      "economicImpact": "通过模块化功率块的增减，使基础设施资本支出（CAPEX）与电动汽车实际普及曲线保持一致。",
+      "pros": [
+        "高可用性——单个 40 kW 模块故障不会导致整个充电终端瘫痪",
+        "成熟的云计费与车队调度 SaaS 系统"
+      ],
+      "considerations": [
+        "需要持续订阅 ChargePoint 云软件服务",
+        "主要服务网络集中于北美和欧洲"
+      ],
+      "industries": [
+        "公共充电场站",
+        "车队停车场",
+        "商业地产"
+      ],
+      "relatedVneLabel": ""
+    },
+    "starlink-business-flat-hp": {
+      "title": "Starlink 扁平高性能版（企业级低轨卫星终端）",
+      "originCountry": "美国",
+      "priceNote": "约 $1,499 硬件 + 优先服务套餐（2026年12月参考价）",
+      "shortDesc": "坚固的扁平相控阵终端，适用于车辆、船舶和偏远站点，提供 25–50ms 的低延迟低轨卫星宽带。",
+      "tldr": "Starlink 扁平高性能版为偏远矿山、海事船舶和移动应急车辆带来高速宽带。",
+      "highlights": [
+        "25–50ms 低轨延迟",
+        "支持移动中使用",
+        "IP56 级坚固耐用"
+      ],
+      "specs": [
+        {
+          "label": "下载速度",
+          "value": "100 – 250+ Mbps（优先数据）"
+        },
+        {
+          "label": "视场角",
+          "value": "140° 宽视场角，IP56，-30°C 至 50°C"
+        }
+      ],
+      "economicImpact": "为偏远农业、海事和采矿作业解锁云端 ERP、远程医疗和实时视频遥测。",
+      "pros": [
+        "延迟比传统地球静止轨道（GEO）卫星低 10 倍",
+        "无机械马达——支持高速移动中使用"
+      ],
+      "considerations": [
+        "需要无遮挡的清晰头顶天空视野",
+        "月度运营成本（OPEX）高于城市光纤宽带"
+      ],
+      "industries": [
+        "海事与物流",
+        "采矿与建筑",
+        "偏远农业"
+      ],
+      "relatedVneLabel": ""
+    },
+    "starlink-mini": {
+      "title": "Starlink Mini（背包大小的内置 Wi-Fi 卫星套件）",
+      "originCountry": "美国",
+      "priceNote": "约 $499（2026年12月发布时硬件参考价）",
+      "shortDesc": "笔记本电脑大小的 1.1 千克低轨卫星终端，集成 Wi-Fi 路由器，可直接由 100W USB-C PD 移动电源供电。",
+      "tldr": "Starlink Mini 将 100+ Mbps 的卫星互联网装入背包，靠标准 USB-C 移动电源为现场工程师供电。",
+      "highlights": [
+        "1.1 千克笔记本尺寸",
+        "USB-C PD 供电",
+        "内置 Wi-Fi"
+      ],
+      "specs": [
+        {
+          "label": "尺寸与重量",
+          "value": "298 × 259 × 38.5 毫米 / 1.1 千克"
+        },
+        {
+          "label": "功耗",
+          "value": "平均 25–40W（12V–48V 直流）"
+        }
+      ],
+      "economicImpact": "彻底改变了记者、地质测绘员和救灾人员的现场生产力。",
+      "pros": [
+        "超便携集成天线 + 路由器，依靠电池组运行",
+        "在任何开阔天空下 3 分钟内即可连接"
+      ],
+      "considerations": [
+        "峰值吞吐量和 Wi-Fi 范围低于全尺寸接收器",
+        "受国家卫星漫游法规约束"
+      ],
+      "industries": [
+        "新闻与传媒",
+        "野外测绘",
+        "灾害救援"
+      ],
+      "relatedVneLabel": ""
+    },
+    "siemens-simatic-iot2050": {
+      "title": "西门子 SIMATIC IOT2050（工业边缘物联网网关）",
+      "originCountry": "德国",
+      "priceNote": "约 $320 – $450（2026年12月发布时参考价）",
+      "shortDesc": "导轨式工业物联网网关，通过 Linux、Node-RED 和 Docker 将工厂 PLC（Modbus、OPC UA、PROFINET）连接至云端分析。",
+      "tldr": "西门子 IOT2050 无需更换 PLC，即可为传统工厂机器加装实时 OEE（设备综合效率）和预测性维护遥测功能。",
+      "highlights": [
+        "导轨式工业设计",
+        "OPC UA / Modbus",
+        "Linux 与 Docker"
+      ],
+      "specs": [
+        {
+          "label": "处理器",
+          "value": "TI Sitara AM6548 四核 ARM"
+        },
+        {
+          "label": "工业 I/O",
+          "value": "双千兆以太网、RS232/485、mPCIe"
+        }
+      ],
+      "economicImpact": "为向工业 4.0 遥测过渡的现有工厂提供最低摩擦的桥梁。",
+      "pros": [
+        "无风扇工业级耐用性，适应严苛的工厂机柜",
+        "开放的 Debian Linux 支持 Node-RED、Python 和 MQTT"
+      ],
+      "considerations": [
+        "ARM 计算能力专为遥测/MQTT 设计，不适合繁重的 AI 计算",
+        "需要 OT/PLC 协议配置"
+      ],
+      "industries": [
+        "工业制造",
+        "能源管理",
+        "楼宇自动化"
+      ],
+      "relatedVneLabel": ""
+    },
+    "zebra-fx9600-rfid": {
+      "title": "斑马 Zebra FX9600（固定式超高频 RFID 仓库门禁读写器）",
+      "originCountry": "美国",
+      "priceNote": "约 $1,900（8 端口 2026年12月发布时参考价）",
+      "shortDesc": "坚固的 IP53 超高频 RFID 读写器，当叉车穿过仓库月台门时，可自动捕捉每秒 1,200 多个标签。",
+      "tldr": "Zebra FX9600 以每秒 1,200+ 个标签的速度自动完成月台门托盘核验，消除了人工条形码扫描的瓶颈。",
+      "highlights": [
+        "每秒 1,200+ 标签",
+        "4 或 8 个天线端口",
+        "PoE+ 供电"
+      ],
+      "specs": [
+        {
+          "label": "射频标准",
+          "value": "EPC Gen 2 / ISO 18000-63"
+        },
+        {
+          "label": "坚固性",
+          "value": "压铸铝 IP53，PoE+"
+        }
+      ],
+      "economicImpact": "将仓库循环盘点时间缩短 90%，并将库存准确率推高至 99% 以上。",
+      "pros": [
+        "无需视线对准即可同时读取批量纸箱",
+        "与 SAP 和 Oracle WMS 实现直接企业级集成"
+      ],
+      "considerations": [
+        "需要单独的外部天线和持续的 RFID 标签耗材",
+        "在液体和金属托盘周围需要进行射频调优"
+      ],
+      "industries": [
+        "物流与第三方物流（3PL）",
+        "服装与零售",
+        "制药"
+      ],
+      "relatedVneLabel": ""
+    },
+    "rakwireless-wisgate-edge-pro": {
+      "title": "瑞科 WisGate Edge Pro（室外 LoRaWAN 网关）",
+      "originCountry": "中国 / 全球",
+      "priceNote": "约 $450（16 通道 2026年12月发布时参考价）",
+      "shortDesc": "IP67 级室外 LoRaWAN 网关，覆盖 5–15 公里半径，具有蜂窝 LTE 回程，支持数千个多年续航的电池物联网传感器。",
+      "tldr": "RAK WisGate Edge Pro 为智慧农业、水务计量和环境传感提供低功耗广域物联网网络。",
+      "highlights": [
+        "5–15 公里覆盖范围",
+        "8/16 个 LoRa 通道",
+        "IP67 级室外防水防尘"
+      ],
+      "specs": [
+        {
+          "label": "频段",
+          "value": "AS923, EU868, US915, AU915"
+        },
+        {
+          "label": "回传链路",
+          "value": "以太网 PoE、Wi-Fi、LTE"
+        }
+      ],
+      "economicImpact": "单个 450 美元的网关可覆盖数百公顷农田或整个工业园区。",
+      "pros": [
+        "原生支持开源的 ChirpStack 和 TTN",
+        "专为铁塔或屋顶安装而构建的坚固 IP67 外壳"
+      ],
+      "considerations": [
+        "超低带宽适合传感器遥测，不适合多媒体传输",
+        "必须订购符合区域规定的射频频段（例如 AS923）"
+      ],
+      "industries": [
+        "智慧农业",
+        "智慧城市",
+        "公用事业"
+      ],
+      "relatedVneLabel": ""
+    },
+    "teltonika-rutx50-5g": {
+      "title": "Teltonika RUTX50（工业级 5G 双卡路由器）",
+      "originCountry": "立陶宛（欧盟）",
+      "priceNote": "约 $650（2026年12月发布时参考价）",
+      "shortDesc": "工业级 5G 路由器，速率高达 3.3 Gbps，具备双卡自动故障转移、5 个千兆以太网端口和内置 GNSS。",
+      "tldr": "Teltonika RUTX50 为自动取款机、电动汽车充电桩、智慧交通和远程分支机构保证常在线的 5G 故障转移连接。",
+      "highlights": [
+        "5G 3.3 Gbps",
+        "双卡故障转移",
+        "铝制坚固机身"
+      ],
+      "specs": [
+        {
+          "label": "蜂窝与 Wi-Fi",
+          "value": "5G SA/NSA、LTE Cat 20、双频 Wi-Fi"
+        },
+        {
+          "label": "安全性",
+          "value": "WireGuard、OpenVPN、IPsec、RutOS"
+        }
+      ],
+      "economicImpact": "防止零售连锁店、银行分支机构和自动售货亭因光纤中断而造成的收入损失。",
+      "pros": [
+        "无缝的多运营商 SIM 卡故障转移",
+        "Teltonika RMS 云端可实现远程车队管理"
+      ],
+      "considerations": [
+        "价格高于消费级蜂窝路由器",
+        "采用 Wi-Fi 5，因为重点在于有线以太网的可靠性"
+      ],
+      "industries": [
+        "银行与 POS",
+        "智慧交通",
+        "零售连锁"
+      ],
+      "relatedVneLabel": ""
+    },
+    "samsara-vg54-telematics": {
+      "title": "Samsara VG54（互联车队与冷链物联网网关）",
+      "originCountry": "美国",
+      "priceNote": "硬件 + 每车 SaaS 订阅（2026年12月）",
+      "shortDesc": "车辆物联网网关，可实时传输 GPS、发动机诊断、燃油效率和无线冷链温度遥测数据。",
+      "tldr": "Samsara VG54 将实时车辆诊断、路线规划和冷链合规性统一在一个云端运营仪表盘中。",
+      "highlights": [
+        "冷链传感器",
+        "发动机诊断",
+        "车内 Wi-Fi"
+      ],
+      "specs": [
+        {
+          "label": "车辆总线",
+          "value": "OBD-II、J1939、BLE 环境传感器"
+        },
+        {
+          "label": "连接性",
+          "value": "4G LTE + 高精度 GPS + Wi-Fi"
+        }
+      ],
+      "economicImpact": "将车队燃油开支降低 10–15%，并防止食品和医药运输中昂贵的冷链变质。",
+      "pros": [
+        "10 分钟安装，即时实现云端遥测",
+        "与 AI 行车记录仪及车门/温度传感器原生集成"
+      ],
+      "considerations": [
+        "需要多年期的单车 SaaS 合同",
+        "主要区域支持在北美和欧洲"
+      ],
+      "industries": [
+        "车队与物流",
+        "冷链食品",
+        "建筑"
+      ],
+      "relatedVneLabel": ""
+    },
+    "advantech-wise-iot-gateway": {
+      "title": "研华 Advantech ECU-1251（工业边缘物联网通信单元）",
+      "originCountry": "中国台湾",
+      "priceNote": "约 $420（2026年12月发布时参考价）",
+      "shortDesc": "宽温（-40°C 至 70°C）工业物联网网关，支持变电站协议 IEC-61850、DNP3、Modbus 和 MQTT。",
+      "tldr": "研华 ECU-1251 专为极端气候下的太阳能发电场、变电站和水务公用事业而设计。",
+      "highlights": [
+        "-40°C 至 70°C 宽温",
+        "IEC-61850 / DNP3",
+        "EdgeLink SDK"
+      ],
+      "specs": [
+        {
+          "label": "串口",
+          "value": "4× 隔离 RS-232/485"
+        },
+        {
+          "label": "协议",
+          "value": "200+ PLC 驱动程序 + IEC-60870/DNP3/MQTT"
+        }
+      ],
+      "economicImpact": "大幅缩短了分布式可再生能源和水处理站点的 SCADA 集成工程工时。",
+      "pros": [
+        "通过 EdgeLink 提供 200 多种预构建的工业协议驱动程序",
+        "浪涌隔离串口可在嘈杂的工业机柜中存活"
+      ],
+      "considerations": [
+        "专为 OT/SCADA 集成商打造，而非通用 IT",
+        "蜂窝 mPCIe 模块需单独购买"
+      ],
+      "industries": [
+        "电力与可再生能源",
+        "水务公用事业",
+        "工厂"
+      ],
+      "relatedVneLabel": ""
+    },
+    "bosch-xdk110-sensor": {
+      "title": "Bosch XDK110 (可编程 8 合 1 工业级物联网传感器套件)",
+      "originCountry": "德国",
+      "priceNote": "约 $225（截至 2026 年 12 月发布时的参考价格）",
+      "shortDesc": "掌上型工业原型开发节点，集成了 8 种 MEMS 传感器（加速度计、陀螺仪、气压、温度、湿度、声学）以及 Wi-Fi/BLE。",
+      "tldr": "Bosch XDK110 让团队无需进行定制 PCB 设计，即可在几天内完成电机和泵的预测性维护原型开发。",
+      "highlights": [
+        "8 种 MEMS 传感器",
+        "Wi-Fi 和 BLE",
+        "预测性维护"
+      ],
+      "specs": [
+        {
+          "label": "传感器",
+          "value": "加速度计、陀螺仪、磁力计、气压计、温度、湿度、光照、麦克风"
+        },
+        {
+          "label": "外壳",
+          "value": "60 × 40 × 22 毫米，配备 560 mAh 锂离子电池"
+        }
+      ],
+      "economicImpact": "将工厂物联网概念验证 (PoC) 的时间周期从 6 个月的硬件设计缩短至 2 周。",
+      "pros": [
+        "高精度的 Bosch MEMS 传感器套件集成在现成的外壳中",
+        "支持 C/Mita SDK 和直接 MQTT 遥测"
+      ],
+      "considerations": [
+        "主要是研发/PoC 套件，不具备 IP67 级室外防尘防水功能",
+        "需要 USB 供电以支持 24/7 全天候的高速率 Wi-Fi 数据流传输"
+      ],
+      "industries": [
+        "预测性维护",
+        "研发与高校",
+        "供应链"
+      ],
+      "relatedVneLabel": ""
+    },
+    "iridium-certus-maritime": {
+      "title": "Iridium Certus (全球极地覆盖 L 波段卫星终端)",
+      "originCountry": "美国",
+      "priceNote": "终端硬件 + L 波段通话套餐（2026 年 12 月）",
+      "shortDesc": "L 波段低轨道 (LEO) 卫星服务，提供 100% 全球极地覆盖，在狂风暴雨和降雨衰减中依然稳定可靠。",
+      "tldr": "Iridium Certus 充当远洋船舶和航空器的关键任务 L 波段安全与遥测链路。",
+      "highlights": [
+        "100% 全球极地覆盖",
+        "抗风暴 L 波段",
+        "GMDSS 海上安全"
+      ],
+      "specs": [
+        {
+          "label": "频段与抗灾能力",
+          "value": "免疫降雨衰减的 L 波段"
+        },
+        {
+          "label": "数据速率",
+          "value": "最高 704 kbps + 多通道高清语音"
+        }
+      ],
+      "economicImpact": "保证了商业航运船队和航空业不可中断的安全通信与追踪。",
+      "pros": [
+        "与 Ku/Ka 波段天线不同，它不受热带强风暴的影响",
+        "实现真正 100% 的地球覆盖，包括极地航线"
+      ],
+      "considerations": [
+        "适度的 kbps 带宽更适合语音/物联网，而非视频流",
+        "每兆字节的空中通话时间成本较高"
+      ],
+      "industries": [
+        "海上航运",
+        "航空",
+        "全球救援"
+      ],
+      "relatedVneLabel": ""
+    },
+    "google-gemini-enterprise": {
+      "title": "Google Gemini Enterprise 与 Workspace AI",
+      "originCountry": "美国",
+      "priceNote": "20 美元/用户/月起（Workspace）及按需付费 API（2026 年 12 月）",
+      "shortDesc": "原生多模态 AI 家族，具有高达 200 万 Token 的上下文窗口，并与 Gmail、Docs、Sheets 和 Meet 深度原生集成。",
+      "tldr": "Google Gemini 能够在单个上下文窗口中分析数小时的视频或海量的财务 PDF，同时自动化 Google Workspace 工作流。",
+      "highlights": [
+        "2M Token 上下文",
+        "原生多模态",
+        "Workspace 原生集成"
+      ],
+      "specs": [
+        {
+          "label": "功能",
+          "value": "原生文本、代码、音频、视频推理"
+        },
+        {
+          "label": "隐私",
+          "value": "企业 Workspace/API 数据零训练"
+        }
+      ],
+      "economicImpact": "在会议纪要、电子表格建模和多文档综合方面，每周为每位员工节省数小时。",
+      "pros": [
+        "庞大的上下文窗口可吞入整个代码库或财务报表",
+        "针对高吞吐量应用的高性价比 Flash 层"
+      ],
+      "considerations": [
+        "对 Google Workspace 组织而言，生产力 ROI 最高",
+        "关键财务输出需要人工核实"
+      ],
+      "industries": [
+        "所有企业",
+        "研究与教育",
+        "软件开发"
+      ],
+      "relatedVneLabel": "在 VNE AI 实验室连接个人 Gemini API"
+    },
+    "anthropic-claude-enterprise": {
+      "title": "Anthropic Claude Enterprise (深度推理与智能体编码)",
+      "originCountry": "美国",
+      "priceNote": "Claude Team 25–30 美元/用户/月及 API/云端（2026 年 12 月）",
+      "shortDesc": "以软件工程、法律/学术严谨性、原生模型上下文协议 (MCP) 和 Skills 闻名的前沿 AI 助手。",
+      "tldr": "Anthropic Claude 在智能体编码、精细化写作以及通过 MCP 进行安全的企业工具连接方面处于领先地位。",
+      "highlights": [
+        "智能体编码",
+        "开放 MCP 与 Skills",
+        "交互式 Artifacts"
+      ],
+      "specs": [
+        {
+          "label": "协议",
+          "value": "MCP, Computer Use, SKILL.md"
+        },
+        {
+          "label": "安全性",
+          "value": "SOC 2 Type II, HIPAA, SSO/SCIM"
+        }
+      ],
+      "economicImpact": "通过 Claude Code 将软件交付速度加快 2–4 倍，并压缩法律/研究审查周期。",
+      "pros": [
+        "高指令遵循保真度和自然流畅的散文生成能力",
+        "开放的 MCP 标准简化了内部数据库/工具集成"
+      ],
+      "considerations": [
+        "专注于文本/代码/视觉分析，而非原生视频生成",
+        "在高强度的 Opus 层会话期间会受到使用额度限制"
+      ],
+      "industries": [
+        "软件工程",
+        "法律与咨询",
+        "科学研究"
+      ],
+      "relatedVneLabel": "探索 VNEconomics AI 技能市场"
+    },
+    "openai-chatgpt-enterprise": {
+      "title": "OpenAI ChatGPT Enterprise (推理模型与语音/数据)",
+      "originCountry": "美国",
+      "priceNote": "Team 25 美元/用户/月及自定义企业版（2026 年 12 月）",
+      "shortDesc": "ChatGPT 企业版，提供无限制的推理模型访问、Python 数据分析、深度研究 (Deep Research) 以及 SOC 2 加密。",
+      "tldr": "ChatGPT Enterprise 为非技术团队配备了数据分析、深度研究和自定义工作区工作流。",
+      "highlights": [
+        "深度研究",
+        "Python 数据沙盒",
+        "零数据训练"
+      ],
+      "specs": [
+        {
+          "label": "功能",
+          "value": "推理、深度研究、Canvas、语音、图像生成"
+        },
+        {
+          "label": "管理",
+          "value": "SAML SSO、SCIM、分析仪表盘"
+        }
+      ],
+      "economicImpact": "在营销、财务和运营团队中实现了最高的首日员工采用率。",
+      "pros": [
+        "涵盖数学、电子表格、语音和图像的多合一通用性",
+        "极低的员工上手门槛"
+      ],
+      "considerations": [
+        "企业计划通常需要最低席位承诺",
+        "IT 部门必须阻止个人免费账户以防止影子 AI 泄漏"
+      ],
+      "industries": [
+        "营销与媒体",
+        "财务与分析",
+        "运营"
+      ],
+      "relatedVneLabel": ""
+    },
+    "n8n-ai-workflow-automation": {
+      "title": "n8n (源码可用 AI 工作流与智能体自动化)",
+      "originCountry": "德国",
+      "priceNote": "免费自托管社区版及云端 20 欧元/月起（2026 年 12 月）",
+      "shortDesc": "可视化公平代码工作流自动化工具，连接 400 多个应用程序并带有原生 AI 智能体节点，可部署在您自己的私有服务器上。",
+      "tldr": "n8n 用可自托管的 AI 智能体管道取代了昂贵的云自动化工具，该管道可将电子邮件、数据库、Slack 和 CRM 连接起来。",
+      "highlights": [
+        "400+ 集成",
+        "可自托管",
+        "原生 AI 智能体"
+      ],
+      "specs": [
+        {
+          "label": "灵活性",
+          "value": "可视化节点 + 自定义 JS / Python 代码"
+        },
+        {
+          "label": "托管",
+          "value": "Docker 自托管或 n8n Cloud"
+        }
+      ],
+      "economicImpact": "将 SaaS 自动化账单削减 70–90%，同时将敏感的客户工作流保留在私有基础设施内部。",
+      "pros": [
+        "自托管的 Docker 部署避免了按任务计费的 Zapier 价格暴涨",
+        "将确定性 API 逻辑与大语言模型 (LLM) 推理完美融合"
+      ],
+      "considerations": [
+        "自托管需要基本的 Docker 和备份维护知识",
+        "企业级 SSO 和环境需要付费计划"
+      ],
+      "industries": [
+        "营销与增长",
+        "中小企业运营",
+        "产品开发"
+      ],
+      "relatedVneLabel": ""
+    },
+    "langchain-langgraph-platform": {
+      "title": "LangChain 与 LangGraph (有状态多智能体框架)",
+      "originCountry": "美国",
+      "priceNote": "MIT 开源 SDK 与 LangSmith 平台（2026 年 12 月）",
+      "shortDesc": "用于构建有状态、循环式多智能体工作流的开源 Python/JS 框架，具有带人工介入检查点的功能和 LangSmith 追踪能力。",
+      "tldr": "LangGraph 为工程师提供了对多智能体循环、内存持久化和人工审批的确定性图结构控制。",
+      "highlights": [
+        "有状态图智能体",
+        "人工介入 (Human-in-the-Loop)",
+        "LangSmith 追踪"
+      ],
+      "specs": [
+        {
+          "label": "SDK",
+          "value": "Python 与 TypeScript (MIT 许可证)"
+        },
+        {
+          "label": "可观测性",
+          "value": "LangSmith 追踪、评估和成本分析"
+        }
+      ],
+      "economicImpact": "赋能生产级企业 AI 助手，具备可审计的追踪和回归测试能力。",
+      "pros": [
+        "模型无关，跨 Gemini、Claude、OpenAI 和本地模型通用",
+        "LangSmith 使调试智能体工具调用失败变得透明直观"
+      ],
+      "considerations": [
+        "面向软件工程师的代码优先框架",
+        "快速迭代的 API 发布需要版本锁定"
+      ],
+      "industries": [
+        "AI 工程",
+        "金融科技与法律科技",
+        "SaaS 产品"
+      ],
+      "relatedVneLabel": ""
+    },
+    "cursor-ai-code-editor": {
+      "title": "Cursor (AI 优先的代码编辑器与智能体 IDE)",
+      "originCountry": "美国",
+      "priceNote": "免费爱好版，Pro 20 美元/月，Business 40 美元/用户/月（2026 年 12 月）",
+      "shortDesc": "基于 VS Code 的 AI IDE，具有全代码库索引、多文件智能体编辑、预测性 Tab 补全和终端调试功能。",
+      "tldr": "Cursor 通过全代码库上下文和自主的多文件智能体编辑改变了软件工程。",
+      "highlights": [
+        "代码库索引",
+        "多文件智能体",
+        "SOC 2 隐私模式"
+      ],
+      "specs": [
+        {
+          "label": "支持的模型",
+          "value": "Claude、GPT、Gemini、自定义 Tab 模型"
+        },
+        {
+          "label": "代码隐私",
+          "value": "零保留隐私模式与 SOC 2 Type II"
+        }
+      ],
+      "economicImpact": "为工程团队将 MVP 交付和遗留代码库重构速度加快 40–60%。",
+      "pros": [
+        "完整保留 VS Code 扩展和快捷键绑定",
+        "一流的多行 Tab 预测和智能体模式"
+      ],
+      "considerations": [
+        "按席位收费的循环 SaaS 成本",
+        "需要严格的人工代码审查和自动化测试套件"
+      ],
+      "industries": [
+        "软件行业",
+        "初创企业",
+        "内部 IT"
+      ],
+      "relatedVneLabel": ""
+    },
+    "dify-llmops-platform": {
+      "title": "Dify.AI（开源 LLMOps 与可视化 RAG 构建工具）",
+      "originCountry": "全球",
+      "priceNote": "提供开源自托管免费版及云端付费档位（2026年12月）",
+      "shortDesc": "集可视化智能体工作流、内置 RAG 文档管道与即时 API 发布于一体的开源 LLMOps 工作室。",
+      "tldr": "Dify.AI 为企业提供了一套开箱即用的开源工作室，可在自有防火墙内轻松部署内部 RAG 聊天机器人与 AI 工作流。",
+      "highlights": [
+        "可视化 AI 工作室",
+        "开箱即用的 RAG 管道",
+        "Docker 自托管"
+      ],
+      "specs": [
+        {
+          "label": "核心功能",
+          "value": "可视化工作流、RAG 索引、模型网关"
+        },
+        {
+          "label": "模型支持",
+          "value": "OpenAI, Gemini, Claude, Ollama, vLLM"
+        }
+      ],
+      "economicImpact": "将构建内部 HR/政策知识库聊天机器人的周期从数月缩短至几天。",
+      "pros": [
+        "内置带有来源引用的文档分块功能",
+        "同时支持云端 API 与本地完全隔离的 Ollama/vLLM 模型"
+      ],
+      "considerations": [
+        "专注于 LLM/RAG 应用，而非像 n8n 那样广泛的 SaaS 连接器",
+        "配套的向量数据库需要充足的服务器内存支持"
+      ],
+      "industries": [
+        "内部知识库",
+        "客户支持",
+        "教育"
+      ],
+      "relatedVneLabel": ""
+    },
+    "perplexity-enterprise-pro": {
+      "title": "Perplexity Enterprise Pro（AI 问答引擎与研究工具）",
+      "originCountry": "美国",
+      "priceNote": "40美元/用户/月（企业专业版 —— 2026年12月）",
+      "shortDesc": "将实时网络研究与可验证的行内引用相结合，并在 SOC 2 合规下提供私密内部文件搜索的 AI 问答引擎。",
+      "tldr": "Perplexity Enterprise Pro 凭借带引用的答案和零数据留存特性，将市场和学术研究时间缩短了 80%。",
+      "highlights": [
+        "行内引用",
+        "实时网络搜索",
+        "SOC 2 零数据留存"
+      ],
+      "specs": [
+        {
+          "label": "搜索模式",
+          "value": "专业搜索、深度研究、学术、内部文件"
+        },
+        {
+          "label": "安全合规",
+          "value": "SOC 2 Type II、单点登录（SSO）、7天自动删除"
+        }
+      ],
+      "economicImpact": "加速了竞争情报分析、投资尽职调查以及经过事实核查的编辑研究。",
+      "pros": [
+        "每个声明均直接链接至可点击的原始来源",
+        "每个查询均可切换底层的最前沿模型"
+      ],
+      "considerations": [
+        "相比消费者专业版，每席位 40 美元的定价更高",
+        "专注于研究领域，而非办公套件编辑或编程"
+      ],
+      "industries": [
+        "研究与咨询",
+        "金融与投资",
+        "媒体与编辑"
+      ],
+      "relatedVneLabel": ""
+    },
+    "elevenlabs-voice-ai": {
+      "title": "ElevenLabs（AI 语音合成、配音与对话智能体）",
+      "originCountry": "英国 / 美国",
+      "priceNote": "免费版每月 1 万字符，企业版按分钟计费（2026年12月）",
+      "shortDesc": "领先的富有表现力的 AI 语音工具，支持 30 多种语言（包括越南语）、自动视频配音及低延迟对话语音智能体。",
+      "tldr": "ElevenLabs 为多语言电子学习配音、有声读物以及类人的低延迟 AI 电话智能体提供核心动力。",
+      "highlights": [
+        "30+ 种语言",
+        "自动视频配音",
+        "低延迟语音智能体"
+      ],
+      "specs": [
+        {
+          "label": "延迟",
+          "value": "Flash v2.5 约 75ms 推理延迟"
+        },
+        {
+          "label": "安全性",
+          "value": "AI 语音分类器与语音授权防护栏"
+        }
+      ],
+      "economicImpact": "为全球电子学习和媒体业务扩张将演播室配音及本地化成本降低了约 85%。",
+      "pros": [
+        "在 30 多种语言中具备行业领先的语音表现力",
+        "提供支持电话集成的开箱即用对话式 AI SDK"
+      ],
+      "considerations": [
+        "对于高频音频场景，字符使用成本上升较快",
+        "语音克隆需要严格遵守合规授权要求"
+      ],
+      "industries": [
+        "教育科技与在线学习",
+        "媒体与游戏",
+        "客户联络中心"
+      ],
+      "relatedVneLabel": ""
+    },
+    "crewai-multi-agent": {
+      "title": "CrewAI（角色扮演多智能体协同编排平台）",
+      "originCountry": "美国",
+      "priceNote": "MIT 开源协议及 CrewAI 企业版（2026年12月）",
+      "shortDesc": "一个通过组织专业 AI 角色（研究员、分析师、审核员）协同合作并委派复杂任务的多智能体框架。",
+      "tldr": "CrewAI 通过将大语言模型结构化为带有同行评审角色的协作团队，并结合 Flows 编排，简化了多智能体系统。",
+      "highlights": [
+        "基于角色的 AI 团队",
+        "MIT 开源",
+        "CrewAI Flows"
+      ],
+      "specs": [
+        {
+          "label": "架构",
+          "value": "自主团队 + 确定性工作流"
+        },
+        {
+          "label": "语言",
+          "value": "独立的 Python 框架"
+        }
+      ],
+      "economicImpact": "借助内置的同行评审角色，自动化多步骤研究、RFP（建议书请求）起草以及投资备忘录的准备工作。",
+      "pros": [
+        "提供针对角色委派的整洁 Python 式抽象",
+        "通过 LiteLLM 适配任意大模型供应商"
+      ],
+      "considerations": [
+        "若不加限制，多智能体之间的对话会增加 Token 消耗",
+        "实现生产环境的可靠性需要定义明确的工具和防护栏"
+      ],
+      "industries": [
+        "研究与分析",
+        "市场营销",
+        "B2B 自动化"
+      ],
+      "relatedVneLabel": ""
+    },
+    "oura-ring-gen4": {
+      "title": "Oura Ring 4（智能生物特征与睡眠追踪戒指）",
+      "originCountry": "芬兰",
+      "priceNote": "约 349 美元（2026年12月发布时的参考钛金属价格）",
+      "shortDesc": "全钛金属智能戒指，采用凹陷式智能传感 PPG 传感器，可追踪 HRV（心率变异性）、静息心率、皮肤温度、血氧饱和度（SpO2）及睡眠阶段。",
+      "tldr": "Oura Ring 4 在不配备干扰性腕部屏幕、续航长达 8 天的戒指形态中，提供了临床级的睡眠与 HRV 恢复洞察。",
+      "highlights": [
+        "全钛金属",
+        "长达 8 天续航",
+        "HRV 与皮肤温度监测"
+      ],
+      "specs": [
+        {
+          "label": "传感器",
+          "value": "红光/红外 SpO2、绿光/红外 PPG、温度、加速度计"
+        },
+        {
+          "label": "耐用性",
+          "value": "100米防水，5至8天续航"
+        }
+      ],
+      "economicImpact": "被广泛应用于企业健康计划以及去中心化的临床睡眠与压力研究项目中。",
+      "pros": [
+        "相较于笨重的手表，夜间佩戴更为轻便无感",
+        "夜间 HRV 和温度趋势的准确度处于顶级水平"
+      ],
+      "considerations": [
+        "完整分析功能需要每月约 5.99 美元的 Oura 会员支持",
+        "无内置显示屏或独立 GPS"
+      ],
+      "industries": [
+        "预防医学",
+        "临床研究",
+        "企业健康"
+      ],
+      "relatedVneLabel": ""
+    },
+    "dexcom-g7-cgm": {
+      "title": "Dexcom G7（实时持续血糖监测仪）",
+      "originCountry": "美国",
+      "priceNote": "约 90 至 170 美元 / 传感器（2026年12月发布时参考价格）",
+      "shortDesc": "微型可穿戴皮肤传感器，无需扎手指即可每 5 分钟向智能手机和手表实时传输组织间液血糖读数。",
+      "tldr": "Dexcom G7 免去了常规的扎手指测血糖流程，可直接向移动应用程序发送 5 分钟间隔的血糖更新以及紧急的高低血糖警报。",
+      "highlights": [
+        "5分钟读数更新",
+        "无需扎手指",
+        "获 FDA 批准"
+      ],
+      "specs": [
+        {
+          "label": "预热时间",
+          "value": "30分钟传感器预热"
+        },
+        {
+          "label": "佩戴寿命",
+          "value": "佩戴 10.5 天，防水深度达 2.4 米"
+        }
+      ],
+      "economicImpact": "减少了糖尿病急诊住院情况，并支持基于数据的代谢营养指导。",
+      "pros": [
+        "一体式抛弃型传感器/发射器体积缩小了 60%",
+        "直接集成 Apple Watch 及自动化胰岛素泵"
+      ],
+      "considerations": [
+        "在没有保险报销的情况下需持续承担 10 天周期的耗材成本",
+        "药物调整应在临床医生的指导下进行"
+      ],
+      "industries": [
+        "医疗保健",
+        "糖尿病护理",
+        "代谢健康"
+      ],
+      "relatedVneLabel": ""
+    },
+    "butterfly-iq3-ultrasound": {
+      "title": "Butterfly iQ3（单探头半导体手持式超声仪）",
+      "originCountry": "美国",
+      "priceNote": "约 3,899 美元 + 临床软件方案（2026年12月参考价）",
+      "shortDesc": "口袋大小的“芯片超声（Ultrasound-on-Chip）”探头，用硅基芯片取代了传统的压电晶体，可连接 iOS/Android 设备进行全身成像。",
+      "tldr": "Butterfly iQ3 以传统推车式系统一小部分的成本，将全身 AI 引导超声检查放进了医生的口袋。",
+      "highlights": [
+        "芯片超声",
+        "AI 扫描引导",
+        "全身探头"
+      ],
+      "specs": [
+        {
+          "label": "核心技术",
+          "value": "第三代 CMUT 硅基芯片（1–12 MHz 单探头）"
+        },
+        {
+          "label": "AI 工具",
+          "value": "自动膀胱容量与自动 B 线 AI 计算"
+        }
+      ],
+      "economicImpact": "将床旁超声诊断扩展至救护车、乡村诊所和急诊科。",
+      "pros": [
+        "单个探头即可覆盖心脏、腹部、肺部和血管检查",
+        "支持用于远程专家监督的实时远程指导"
+      ],
+      "considerations": [
+        "AI 和云端 PACS（影像归档和通信系统）需要年度软件订阅会员",
+        "属于面向持证临床医生的受监管医疗设备"
+      ],
+      "industries": [
+        "医院与紧急医疗服务（EMS）",
+        "远程医疗",
+        "医学教育"
+      ],
+      "relatedVneLabel": ""
+    },
+    "withings-body-scan": {
+      "title": "Withings Body Scan（带 6 导联心电图的联网健康秤）",
+      "originCountry": "法国",
+      "priceNote": "约 399 美元（2026年12月发布时参考价）",
+      "shortDesc": "配备可伸缩手柄的智能健康秤，可测量 6 导联心电图（ECG）、节段性身体成分、血管年龄及神经健康状况。",
+      "tldr": "Withings Body Scan 可在 90 秒内筛查房颤（AFib）、血管年龄以及节段性肌肉/脂肪平衡状况。",
+      "highlights": [
+        "6导联心电图",
+        "节段性身体成分",
+        "房颤（AFib）检测"
+      ],
+      "specs": [
+        {
+          "label": "测量指标",
+          "value": "体重（±50g）、6导联心电图、血管年龄、神经健康"
+        },
+        {
+          "label": "连接性",
+          "value": "Wi-Fi 与低功耗蓝牙（BLE）同步至 Apple/Google Health"
+        }
+      ],
+      "economicImpact": "赋能居家主动心血管筛查，并可生成医生可直接采纳的 PDF 健康报告。",
+      "pros": [
+        "提供详细的躯干/手臂/腿部节段性肌肉与脂肪分析",
+        "每次 USB-C 充电可持续长达 12 个月的电池续航"
+      ],
+      "considerations": [
+        "相比标准生物电阻抗分析（BIA）秤，价格溢价显著",
+        "植入心脏起搏器的用户禁用"
+      ],
+      "industries": [
+        "家庭健康",
+        "健身诊所",
+        "老龄化护理"
+      ],
+      "relatedVneLabel": ""
+    },
+    "apple-watch-ultra-2": {
+      "title": "Apple Watch Ultra 2 (强固型生物识别与睡眠呼吸暂停智能手表)",
+      "originCountry": "美国",
+      "priceNote": "~$799 (2026年12月发布时参考价)",
+      "shortDesc": "钛金属可穿戴设备，具备 FDA 认证的心电图 (ECG)、房颤提示、睡眠呼吸暂停通知、跌倒/车祸检测以及双频 GPS。",
+      "tldr": "Apple Watch Ultra 2 将最大的临床 ResearchKit 生态系统与自动紧急跌倒/车祸 SOS 以及 36–72 小时电池续航完美结合。",
+      "highlights": [
+        "心电图与睡眠呼吸暂停监测",
+        "跌倒与车祸求救 (SOS)",
+        "钛金属 100 米防水"
+      ],
+      "specs": [
+        {
+          "label": "健康功能",
+          "value": "心电图、心律不齐、睡眠呼吸暂停、体温"
+        },
+        {
+          "label": "耐用性",
+          "value": "100米防水、MIL-STD 810H 军规标准"
+        }
+      ],
+      "economicImpact": "去中心化临床试验和主动健康保险项目中部署最广泛的消费级可穿戴设备。",
+      "pros": [
+        "经实战验证的真实跌倒/车祸紧急求救报警",
+        "深度集成 HealthKit 和 ResearchKit 临床系统"
+      ],
+      "considerations": [
+        "需要与 iPhone 配对（不支持 Android）",
+        "电池续航时间短于数周长续航的 Garmin 运动手表"
+      ],
+      "industries": [
+        "数字医疗",
+        "健康保险",
+        "运动与安全"
+      ],
+      "relatedVneLabel": ""
+    },
+    "abbott-freestyle-libre-3": {
+      "title": "Abbott FreeStyle Libre 3 (全球最小的 14 天动态血糖监测传感器)",
+      "originCountry": "美国",
+      "priceNote": "~$75 / 14天传感器 (2026年12月发布时参考价)",
+      "shortDesc": "硬币大小的 14 天持续动态血糖仪，通过蓝牙将每分钟的读数直接实时传输到智能手机。",
+      "tldr": "FreeStyle Libre 3 凭借 14 天的佩戴周期、每分钟蓝牙数据流以及亲民的定价，引领全球动态血糖监测仪 (CGM) 的普及。",
+      "highlights": [
+        "每分钟数据流",
+        "14天佩戴",
+        "硬币大小"
+      ],
+      "specs": [
+        {
+          "label": "读数频率",
+          "value": "通过蓝牙每1分钟一次（33英尺范围）"
+        },
+        {
+          "label": "佩戴时长",
+          "value": "14天（Libre 3 Plus 为 15天）"
+        }
+      ],
+      "economicImpact": "帮助数百万糖尿病患者以更低的每日综合成本降低糖化血红蛋白 (HbA1c)，优于竞争对手的动态血糖仪。",
+      "pros": [
+        "超薄 2.9 毫米外形",
+        "14–15 天的佩戴周期，每月仅需两个传感器"
+      ],
+      "considerations": [
+        "60分钟初始传感器预热",
+        "出厂预校准，无手动指血校准选项"
+      ],
+      "industries": [
+        "糖尿病护理",
+        "运动营养",
+        "诊所"
+      ],
+      "relatedVneLabel": ""
+    },
+    "alivecor-kardiamobile-6l": {
+      "title": "AliveCor KardiaMobile 6L (便携式 6 导联个人心电图仪)",
+      "originCountry": "美国",
+      "priceNote": "~$129 (2026年12月发布时参考价)",
+      "shortDesc": "袖珍型 FDA 认证的 6 导联心电图记录仪，通过手指和膝盖/脚踝在 30 秒内捕捉临床级心律条带。",
+      "tldr": "KardiaMobile 6L 为心脏病患者和远程医疗医生提供随时随地、30 秒内完成的即时 6 导联心电图数据。",
+      "highlights": [
+        "6导联心电图",
+        "30秒采集",
+        "获 FDA 批准"
+      ],
+      "specs": [
+        {
+          "label": "心电导联",
+          "value": "I, II, III, aVL, aVR, aVF"
+        },
+        {
+          "label": "电源与同步",
+          "value": "CR2016纽扣电池（约12个月）、蓝牙"
+        }
+      ],
+      "economicImpact": "可在居家环境中捕捉突发性心律失常发作，减少冗余的急诊室和心内科门诊就诊。",
+      "pros": [
+        "相比智能手表采集 1 导联，可采集 6 导联且价格远低于同类产品",
+        "同时支持 iOS 和 Android 平台"
+      ],
+      "considerations": [
+        "属于抽查测量，而非 24/7 连续监测",
+        "高级心律判定需要订阅 KardiaCare 服务"
+      ],
+      "industries": [
+        "远程心脏病学",
+        "家庭护理",
+        "诊所"
+      ],
+      "relatedVneLabel": ""
+    },
+    "whoop-4-biometric": {
+      "title": "WHOOP 4.0 (无屏幕 24/7 恢复与身体负荷可穿戴设备)",
+      "originCountry": "美国",
+      "priceNote": "$239/年 (含硬件会员服务 — 2026年12月)",
+      "shortDesc": "无屏幕生物识别腕带，可连续追踪身体负荷 (Strain)、恢复情况 (Recovery)、睡眠和皮肤温度，并由个性化的 WHOOP Coach AI 提供深度洞察。",
+      "tldr": "WHOOP 4.0 通过滑入式防水电池包开创了硬件即服务 (HaaS) 的先河，实现不间断的 24/7 生理指标追踪。",
+      "highlights": [
+        "腕上充电",
+        "专注无屏幕",
+        "WHOOP Coach AI"
+      ],
+      "specs": [
+        {
+          "label": "传感器",
+          "value": "5LED PPG、皮肤温度、血氧饱和度 (SpO2)、3轴加速度计"
+        },
+        {
+          "label": "企业版",
+          "value": "WHOOP Unite 团队健康分析"
+        }
+      ],
+      "economicImpact": "被职业运动队和高压企业广泛采用，以防止职业倦怠和过度训练受伤。",
+      "pros": [
+        "凭借滑入式防水电池充电实现零数据断层",
+        "无通知干扰，专注于健康"
+      ],
+      "considerations": [
+        "年度订阅过期后硬件将停止工作",
+        "长期总体拥有成本 (TCO) 高于一次性购买的追踪器"
+      ],
+      "industries": [
+        "职业体育",
+        "员工健康",
+        "生理学研发"
+      ],
+      "relatedVneLabel": ""
+    },
+    "garmin-fenix-8-pro": {
+      "title": "Garmin fēnix 8 (多周续航 GPS 与生物识别多运动手表)",
+      "originCountry": "美国 / 瑞士",
+      "priceNote": "~$999 (2026年12月发布时参考价)",
+      "shortDesc": "旗舰级多运动生物识别手表，具备心电图、Body Battery 身体电量监测、离线地形图、潜水级防水和多周超长续航。",
+      "tldr": "Garmin fēnix 8 为野外工程师、飞行员和耐力运动员提供长达数周的生物识别和 GNSS 续航能力。",
+      "highlights": [
+        "16–48天电池续航",
+        "心电图与身体电量监测",
+        "离线地形图"
+      ],
+      "specs": [
+        {
+          "label": "GNSS卫星定位",
+          "value": "搭载 SatIQ 的多频段 GNSS"
+        },
+        {
+          "label": "防水等级",
+          "value": "10 ATM + 40米休闲潜水级认证"
+        }
+      ],
+      "economicImpact": "支持远程野外作业队、海事人员和数周的健康遥测研究，无需每日充电。",
+      "pros": [
+        "多周续航消除了野外探险时的充电焦虑",
+        "健康指标免收按月重复订阅费"
+      ],
+      "considerations": [
+        "机身比轻薄的生活时尚手表更大更重",
+        "硬件前期价格较高"
+      ],
+      "industries": [
+        "野外探险",
+        "耐力运动",
+        "航空与海事"
+      ],
+      "relatedVneLabel": ""
+    },
+    "eight-sleep-pod-4": {
+      "title": "Eight Sleep Pod 4 (AI 智能温控床垫套)",
+      "originCountry": "美国",
+      "priceNote": "~$2,549 (2026年12月发布时参考价)",
+      "shortDesc": "智能床垫罩，可根据睡眠阶段动态调节双区温度 (55°F–110°F)，同时追踪心率、心率变异性 (HRV) 和打鼾情况。",
+      "tldr": "Eight Sleep Pod 4 提供零穿戴设备的睡眠与 HRV 追踪功能，配合主动 AI 温度调节，显著提升深度睡眠质量。",
+      "highlights": [
+        "零穿戴设备追踪",
+        "55°F–110°F 冷却系统",
+        "双区 AI 调温"
+      ],
+      "specs": [
+        {
+          "label": "热控技术",
+          "value": "超静音水冷/制热系统 (<26 dB)"
+        },
+        {
+          "label": "传感器",
+          "value": "心率、呼吸频率、HRV、打鼾检测"
+        }
+      ],
+      "economicImpact": "改善高管、职业运动员和豪华养生酒店客人的睡眠恢复质量。",
+      "pros": [
+        "完全被动的生物识别感应，无需腕带或智能戒指",
+        "独立双区温度调节方案"
+      ],
+      "considerations": [
+        "价格较高且需要 Autopilot 软件订阅",
+        "需要床头水冷集线器 (Hub) 单元"
+      ],
+      "industries": [
+        "消费级长寿与健康",
+        "养生酒店",
+        "运动康复"
+      ],
+      "relatedVneLabel": ""
+    },
+    "nvidia-dgx-spark": {
+      "title": "NVIDIA DGX Spark (个人级 1 PFLOPs AI 超级计算机)",
+      "originCountry": "美国",
+      "priceNote": "~$3,999 (2026年12月发布时参考价)",
+      "shortDesc": "搭载 GB10 Grace Blackwell 超级芯片的桌面级 AI 超级计算机，拥有 128GB 统一内存，可在本地运行 2000 亿参数模型。",
+      "tldr": "NVIDIA DGX Spark 将 1 PFLOPs 的 FP4 AI 计算能力带到研究人员的桌面上，以便在本地微调和运行 2000 亿参数的模型。",
+      "highlights": [
+        "1 PFLOPs FP4 AI 算力",
+        "128GB 统一内存",
+        "支持 200B 模型"
+      ],
+      "specs": [
+        {
+          "label": "超级芯片",
+          "value": "NVIDIA GB10 Grace Blackwell"
+        },
+        {
+          "label": "内存与互联",
+          "value": "128GB统一内存 + ConnectX-7双节点链路"
+        }
+      ],
+      "economicImpact": "使律所、医院和 AI 实验室能够在本地微调和运行前沿模型，且零 Token API 费用。",
+      "pros": [
+        "128GB 相干内存可处理 24GB 消费级 GPU 无法运行的巨型大模型",
+        "ConnectX-7 链接两个单元即可进行 405B 参数推理"
+      ],
+      "considerations": [
+        "运行 Linux ARM DGX OS 而非 x86 Windows",
+        "LPDDR5x 带宽低于数据中心 HBM3e GPU"
+      ],
+      "industries": [
+        "AI 研发实验室",
+        "金融与法律",
+        "私立医疗"
+      ],
+      "relatedVneLabel": ""
+    },
+    "apple-mac-studio-m3-ultra": {
+      "title": "Apple Mac Studio (统一内存本地大模型工作站)",
+      "originCountry": "美国",
+      "priceNote": "~$1,999 – $9,499 (2026年12月发布时参考价)",
+      "shortDesc": "静音紧凑型工作站，提供高达 512GB 统一内存和超过 800 GB/s 的带宽，可通过 Apple MLX 运行庞大的本地大语言模型。",
+      "tldr": "Mac Studio Ultra 在安静、节能的机身中独特地提供了高达 512GB 且 GPU 可访问的统一内存。",
+      "highlights": [
+        "最高 512GB 内存",
+        "带宽超过 800 GB/s",
+        "静音 Apple MLX"
+      ],
+      "specs": [
+        {
+          "label": "内存",
+          "value": "最高 512GB GPU 共享统一内存"
+        },
+        {
+          "label": "输入输出",
+          "value": "雷电 5 (Thunderbolt 5)、10GbE、HDMI 2.1"
+        }
+      ],
+      "economicImpact": "兼顾创意视频工作室与软件团队运行私有本地编程大模型的双重强劲动力源。",
+      "pros": [
+        "近乎静音的声学表现和极低的待机功耗",
+        "Apple MLX 框架可实现极快的本地大模型推理"
+      ],
+      "considerations": [
+        "缺乏对标准 PyTorch 训练栈的 NVIDIA CUDA 支持",
+        "购买后无法升级统一内存"
+      ],
+      "industries": [
+        "创意工作室",
+        "软件工程",
+        "中小企业"
+      ],
+      "relatedVneLabel": ""
+    },
+    "supermicro-hgx-h200-server": {
+      "title": "Supermicro 8-GPU NVIDIA HGX H200 AI 服务器",
+      "originCountry": "美国",
+      "priceNote": "数据中心报价（约 $350,000+，2026年12月参考）",
+      "shortDesc": "8U 数据中心 AI 服务器，内置 8× NVIDIA H200 SXM GPU（总计 1,128 GB HBM3e），配备 900 GB/s NVLink，专为企业级 AI 工厂打造。",
+      "tldr": "Supermicro 8-GPU HGX 服务器构成了现代主权 AI 云和企业级大语言模型（LLM）训练集群的计算骨干。",
+      "highlights": [
+        "8× H200 (1.1TB VRAM)",
+        "900 GB/s NVLink",
+        "AI 工厂标准"
+      ],
+      "specs": [
+        {
+          "label": "GPU 子系统",
+          "value": "8× H200 SXM 141GB HBM3e + NVSwitch"
+        },
+        {
+          "label": "网络",
+          "value": "最高支持 8× 400Gb/s InfiniBand/以太网"
+        }
+      ],
+      "economicImpact": "赋能本地部署的主权 AI 云和高吞吐量企业推理集群。",
+      "pros": [
+        "每个 GPU 拥有 4.8 TB/s 的内存带宽，支持海量并发推理",
+        "提供风冷和直接液冷（DLC）可选方案"
+      ],
+      "considerations": [
+        "单台服务器约 10 kW 的功耗对数据中心电力和冷却提出了专业要求",
+        "每个节点的资本支出（CAPEX）高达数十万美元"
+      ],
+      "industries": [
+        "数据中心",
+        "电信与云服务",
+        "AI 研究实验室"
+      ],
+      "relatedVneLabel": ""
+    },
+    "dell-poweredge-xe9680": {
+      "title": "Dell PowerEdge XE9680（企业级 8 路 GPU AI 服务器）",
+      "originCountry": "美国",
+      "priceNote": "企业数据中心报价（2026年12月参考）",
+      "shortDesc": "6U 企业级 AI 服务器，支持 8× NVIDIA HGX 或 AMD Instinct MI300X 加速器，搭载 Dell iDRAC9 硅根信任安全机制。",
+      "tldr": "Dell PowerEdge XE9680 将 8 路 GPU 计算能力与全球企业级 SLA 支持及 iDRAC9 硬件安全完美结合。",
+      "highlights": [
+        "支持 H200 与 MI300X",
+        "iDRAC9 安全性",
+        "全球企业级 SLA"
+      ],
+      "specs": [
+        {
+          "label": "机箱与 CPU",
+          "value": "6U，双路英特尔至强可扩展处理器"
+        },
+        {
+          "label": "安全",
+          "value": "硅根信任与 iDRAC9"
+        }
+      ],
+      "economicImpact": "凭借戴尔的全球现场支持和经过验证的设计，降低了企业 AI 基础设施部署的风险。",
+      "pros": [
+        "同时支持 NVIDIA HGX 和 AMD MI300X 模块",
+        "成熟的 OpenManage/iDRAC 机群管理功能"
+      ],
+      "considerations": [
+        "相较于白牌 ODM 服务器存在溢价",
+        "需要深度数据中心机架和大安培 PDU"
+      ],
+      "industries": [
+        "银行与金融",
+        "工业集团",
+        "云服务提供商"
+      ],
+      "relatedVneLabel": ""
+    },
+    "synology-ds1823xs-plus": {
+      "title": "群晖 Synology DS1823xs+（8 盘位企业级桌面 NAS 服务器）",
+      "originCountry": "中国台湾",
+      "priceNote": "约 $1,799（发布时无硬盘参考价，2026年12月）",
+      "shortDesc": "8 盘位 AMD Ryzen 桌面 NAS，内置 10GbE 网口、NVMe 缓存以及 DSM 不可变快照（Immutable Snapshots），保护公司文件免受勒索软件攻击。",
+      "tldr": "群晖 DS1823xs+ 为中小企业和媒体工作室提供了具备 10GbE 的私有云，拥有防勒索软件的不可变备份且零 SaaS 费用。",
+      "highlights": [
+        "8 盘位高扩展性",
+        "内置 10GbE",
+        "不可变快照"
+      ],
+      "specs": [
+        {
+          "label": "CPU 与内存",
+          "value": "AMD Ryzen V1780B，最高 32GB ECC 内存"
+        },
+        {
+          "label": "内置套件",
+          "value": "Synology Drive、Active Backup、Docker"
+        }
+      ],
+      "economicImpact": "每年可节省数千美元的云存储订阅费用，同时将敏感的项目资产保留在本地。",
+      "pros": [
+        "直观的 DSM 操作系统，提供免费的 M365/Google Workspace 备份",
+        "WORM（一次写入多次读取）快照可防御勒索软件"
+      ],
+      "considerations": [
+        "xs+ 系列强烈建议使用群晖验证过的硬盘",
+        "硬盘需单独购买"
+      ],
+      "industries": [
+        "中小企业办公室",
+        "媒体制作",
+        "会计与法律"
+      ],
+      "relatedVneLabel": ""
+    },
+    "lenovo-thinkstation-px": {
+      "title": "联想 ThinkStation PX（双 CPU 4-GPU AI 工作站）",
+      "originCountry": "全球",
+      "priceNote": "约 $6,500+ 起（根据配置浮动，2026年12月参考）",
+      "shortDesc": "与阿斯顿马丁联合设计的旗舰工作站，支持双至强 CPU（120 核）、4TB DDR5 内存以及最多 4× NVIDIA RTX 6000 Ada。",
+      "tldr": "联想 ThinkStation PX 将数据中心级别的 4-GPU 计算能力带入了可转换的桌面/4U 机架工作站中。",
+      "highlights": [
+        "最高 4× RTX 6000",
+        "最高 4TB DDR5",
+        "桌面或 4U 机架形态"
+      ],
+      "specs": [
+        {
+          "label": "扩展性",
+          "value": "4× 双宽 GPU + 冗余 1850W 电源"
+        },
+        {
+          "label": "ISV 认证",
+          "value": "Autodesk、Ansys、Siemens、NVIDIA AI"
+        }
+      ],
+      "economicImpact": "消除了针对 CAD 仿真、VFX 渲染和本地模型微调的持续性云 GPU 租赁成本。",
+      "pros": [
+        "先进的气流机箱设计可在持续高负载下容纳 4× GPU",
+        "免工具前置可热插拔硬盘舱"
+      ],
+      "considerations": [
+        "机箱沉重，满配 4× GPU 时成本高昂",
+        "在 100% 4-GPU 满载情况下风扇噪音明显"
+      ],
+      "industries": [
+        "CAE/CAD 工程",
+        "本地 AI 训练",
+        "电影视觉特效 (VFX)"
+      ],
+      "relatedVneLabel": ""
+    },
+    "hp-z8-fury-g5": {
+      "title": "惠普 HP Z8 Fury G5（56 核 4-GPU 企业级 AI 工作站）",
+      "originCountry": "美国",
+      "priceNote": "约 $5,500+ 起（根据配置浮动，2026年12月参考）",
+      "shortDesc": "单路工作站，支持最多 60 核至强 W 处理器、4× RTX 6000 Ada GPU、2TB ECC 内存以及 HP Sure Start BIOS 保护。",
+      "tldr": "HP Z8 Fury G5 在低延迟的单路架构上提供 4-GPU AI 性能，并配备企业级 BIOS 安全保护。",
+      "highlights": [
+        "最高 60 核",
+        "4× 双宽 GPU",
+        "HP Wolf 安全防护"
+      ],
+      "specs": [
+        {
+          "label": "内存",
+          "value": "16× DDR5 ECC 插槽（最高 2TB）"
+        },
+        {
+          "label": "存储",
+          "value": "4× 前置可热插拔 NVMe 硬盘舱"
+        }
+      ],
+      "economicImpact": "凭借 24/7 的可靠性，深受石油天然气地震勘探团队、科学实验室和企业 AI 团队的信赖。",
+      "pros": [
+        "单路拓扑结构避免了跨 NUMA 延迟损耗",
+        "业界领先的 HP Wolf 硬件 BIOS 安全性"
+      ],
+      "considerations": [
+        "满配价格昂贵",
+        "双 1125W（总计 2250W）电源需要专用电路支持"
+      ],
+      "industries": [
+        "数据科学",
+        "石油与天然气",
+        "制造与 3D"
+      ],
+      "relatedVneLabel": ""
+    },
+    "amd-instinct-mi300x-platform": {
+      "title": "AMD Instinct MI300X（192GB HBM3 数据中心 AI 加速器）",
+      "originCountry": "美国",
+      "priceNote": "OEM 服务器硬件与云 GPU 租赁（约 $2–$3/小时/GPU，2026年12月）",
+      "shortDesc": "数据中心级 AI 加速器，每块 GPU 拥有 192GB HBM3 内存和 5.3 TB/s 带宽，可通过 ROCm 以更少的 GPU 运行超大型大语言模型。",
+      "tldr": "AMD Instinct MI300X 凭借每颗芯片高达 192GB 的 HBM3 容量打破了 NVIDIA 在 AI 硬件领域的垄断，实现了高性价比的大模型服务。",
+      "highlights": [
+        "192GB HBM3 / GPU",
+        "5.3 TB/s 带宽",
+        "开放的 ROCm 软件栈"
+      ],
+      "specs": [
+        {
+          "label": "显存 (VRAM)",
+          "value": "192GB HBM3（每个 8-GPU 节点 1.5TB）"
+        },
+        {
+          "label": "软件",
+          "value": "通过 AMD ROCm 支持 PyTorch、vLLM、SGLang"
+        }
+      ],
+      "economicImpact": "凭借单芯片 192GB 显存，推动了具有竞争力的 GPU 云定价并减少了 LLM 推理服务器的数量。",
+      "pros": [
+        "最大的单芯片显存减少了多 GPU 拆分带来的开销",
+        "已被微软 Azure 和 Meta 大规模部署"
+      ],
+      "considerations": [
+        "ROCm 软件生态在小众自定义内核方面仍落后于 CUDA",
+        "需通过 OEM 服务器或云 GPU 提供商访问"
+      ],
+      "industries": [
+        "云 AI 提供商",
+        "大规模 LLM 服务",
+        "科学高性能计算 (HPC)"
+      ],
+      "relatedVneLabel": ""
+    },
+    "qnap-tvs-h1688x-nas": {
+      "title": "威联通 QNAP TVS-h1688X（16 盘位 QuTS hero ZFS NAS，支持 GPU 扩展）",
+      "originCountry": "中国台湾",
+      "priceNote": "约 $3,099（发布时无硬盘参考价，2026年12月）",
+      "shortDesc": "16 盘位至强 W 系列 ZFS NAS，具备自我修复数据完整性功能、双 10GbE 端口以及用于 GPU 加速或 25GbE 网络的 PCIe 插槽。",
+      "tldr": "威联通 TVS-h1688X 将企业级 ZFS 数据完整性与 PCIe GPU 扩展能力完美融合，适用于媒体工作室和中小企业 IT 机房。",
+      "highlights": [
+        "16 盘位自我修复 ZFS",
+        "支持 PCIe GPU",
+        "双 10GbE"
+      ],
+      "specs": [
+        {
+          "label": "处理器",
+          "value": "英特尔至强 W-1250，最高 128GB ECC 内存"
+        },
+        {
+          "label": "文件系统",
+          "value": "带内联重复数据删除功能的 QuTS hero ZFS"
+        }
+      ],
+      "economicImpact": "将大容量 ZFS 文件存储、轻量级虚拟化和媒体转码整合到一个机箱中。",
+      "pros": [
+        "ZFS 校验和可防止静默数据损坏",
+        "灵活的 PCIe 插槽可用于 25GbE 网卡或 GPU"
+      ],
+      "considerations": [
+        "ZFS 内联重复数据删除需要高 ECC 内存容量",
+        "远程访问需要严格的防火墙/VPN 加固"
+      ],
+      "industries": [
+        "4K/8K 视频工作室",
+        "企业存储",
+        "中小企业虚拟化"
+      ],
+      "relatedVneLabel": ""
+    },
+    "framework-desktop-ai": {
+      "title": "Framework Desktop（模块化 128GB 统一内存 AI 迷你主机）",
+      "originCountry": "美国",
+      "priceNote": "约 $1,999（128GB 配置发布参考价，2026年12月）",
+      "shortDesc": "4.5L 模块化 Mini-ITX 桌面主机，搭载 AMD Ryzen AI Max+ 395 和 128GB 统一内存（高达 96GB 可分配给 GPU），专为本地 AI 打造。",
+      "tldr": "Framework Desktop 将易维修的模块化设计与 128GB 统一内存相结合，以 1,999 美元的亲民价格运行 70B 本地大语言模型。",
+      "highlights": [
+        "4.5L Mini-ITX",
+        "128GB 统一内存",
+        "模块化可维修性"
+      ],
+      "specs": [
+        {
+          "label": "APU 与 AI",
+          "value": "AMD Ryzen AI Max+ 395（16核 Zen 5 + 40CU GPU + 50 TOPS NPU）"
+        },
+        {
+          "label": "模块化",
+          "value": "标准 Mini-ITX、SFX 电源、双 M.2 NVMe、5GbE"
+        }
+      ],
+      "economicImpact": "将运行 70B 本地大模型硬件的门槛降至一半，同时支持标准的 Linux 和 Windows 系统。",
+      "pros": [
+        "标准的 x86 Linux/Windows 兼容性，性价比显存高",
+        "使用标准可替换的 Mini-ITX 和 SFX 组件"
+      ],
+      "considerations": [
+        "约 256 GB/s 的内存带宽导致 Token 生成速度低于苹果 Ultra 芯片",
+        "LPDDR5x 内存为板载焊接以实现 256 位总线宽度"
+      ],
+      "industries": [
+        "AI 开发者",
+        "独立研究员",
+        "可持续 IT"
+      ],
+      "relatedVneLabel": ""
+    },
+    "stripe-financial-infrastructure": {
+      "title": "Stripe (Global Financial Infrastructure & Payment APIs)",
+      "originCountry": "美国 / 爱尔兰",
+      "priceNote": "按实际使用量付费的交易手续费（2.9% + $0.30 起 — 2026年12月）",
+      "shortDesc": "开发者首选的金融基础设施，支持全球 135+ 种货币的银行卡/钱包/稳定币结账、SaaS 计费及 Radar AI 防欺诈系统。",
+      "tldr": "Stripe 在全球范围内支持 135+ 种货币的 SaaS 计费、多边市场 payouts 以及基于 AI 的防欺诈保护。",
+      "highlights": [
+        "支持 135+ 种货币",
+        "计费与 Connect",
+        "Radar AI 防欺诈"
+      ],
+      "specs": [
+        {
+          "label": "核心套件",
+          "value": "Payments, Billing, Connect, Tax, Radar"
+        },
+        {
+          "label": "合规性",
+          "value": "PCI-DSS Level 1, SOC 1/2, PSD2 SCA"
+        }
+      ],
+      "economicImpact": "使数字企业能够在第一天实现全球变现，而无需构建本地银行集成或税务引擎。",
+      "pros": [
+        "黄金标准的开发者 API 文档",
+        "支持自动全球销售税计算和稳定币结算"
+      ],
+      "considerations": [
+        "部分东南亚国家如果没有美国或新加坡实体，则无法直接进行商户入驻",
+        "跨境汇兑费会影响低利润率的商品"
+      ],
+      "industries": [
+        "SaaS 与 AI",
+        "全球电子商务",
+        "市场"
+      ],
+      "relatedVneLabel": ""
+    },
+    "fireblocks-mpc-custody": {
+      "title": "Fireblocks (Institutional MPC-CMP Digital Asset Custody)",
+      "originCountry": "美国 / 以色列",
+      "priceNote": "企业/机构级 SaaS 许可（2026年12月）",
+      "shortDesc": "机构级数字资产托管与结算平台，采用 MPC-CMP 密码学技术，彻底消除私钥单点泄露的风险。",
+      "tldr": "Fireblocks 凭借 MPC-CMP 钱包、可编程策略引擎和代币化 API，保障了数万亿美元的机构数字资产转移安全。",
+      "highlights": [
+        "MPC-CMP 密码学",
+        "策略治理",
+        "RWA 代币化"
+      ],
+      "specs": [
+        {
+          "label": "密码学",
+          "value": "MPC-CMP + 硬件隔离区（SGX / Nitro）"
+        },
+        {
+          "label": "认证",
+          "value": "SOC 2 Type II, ISO 27001/27017/27018"
+        }
+      ],
+      "economicImpact": "使受监管的银行和资产管理公司能够推出合规的加密货币托管和代币化 RWA 产品。",
+      "pros": [
+        "支持跨 80 多个区块链的高速链无关 MPC 签名",
+        "内置交易前 AML/KYT 策略筛查"
+      ],
+      "considerations": [
+        "机构级定价不适合小型零售项目",
+        "需要进行合规和国库治理设置"
+      ],
+      "industries": [
+        "机构托管",
+        "交易所与基金",
+        "RWA 发行商"
+      ],
+      "relatedVneLabel": ""
+    },
+    "chainalysis-kya-compliance": {
+      "title": "Chainalysis (Blockchain Analytics & KYT RegTech Platform)",
+      "originCountry": "美国",
+      "priceNote": "企业与政府监管科技（RegTech）订阅（2026年12月）",
+      "shortDesc": "行业标准的区块链情报平台，提供实时的交易知悉（KYT）反洗钱（AML）筛查和 Reactor 取证功能。",
+      "tldr": "Chainalysis 赋能交易所、银行和监管机构，其实时筛查加密货币流向，防范制裁、黑客攻击和非法金融活动。",
+      "highlights": [
+        "实时 KYT",
+        "Reactor 取证",
+        "FATF AML 合规"
+      ],
+      "specs": [
+        {
+          "label": "套件",
+          "value": "KYT, Reactor 取证, Hexagate Web3 安全"
+        },
+        {
+          "label": "覆盖范围",
+          "value": "跨链数十亿个已归属的实体地址"
+        }
+      ],
+      "economicImpact": "这是必不可少的合规基础设施，使受监管的加密货币交易所和银行能够满足 FATF 旅行规则和 AML 的要求。",
+      "pros": [
+        "拥有经法庭验证的最大区块链实体归属数据集",
+        "自动 API 风险评分可阻止受污染的存款"
+      ],
+      "considerations": [
+        "年度企业许可成本高",
+        "隐私保护协议限制了直接的图谱追踪"
+      ],
+      "industries": [
+        "加密货币交易所",
+        "银行与监管科技",
+        "执法部门"
+      ],
+      "relatedVneLabel": ""
+    },
+    "circle-usdc-enterprise": {
+      "title": "Circle Web3 Services & USDC (Regulated Stablecoin Rails)",
+      "originCountry": "美国",
+      "priceNote": "1:1 美元/欧元铸造/赎回与开发者钱包 API（2026年12月）",
+      "shortDesc": "全额储备的数字美元（USDC）和欧元（EURC）支付通道，支持跨链传输协议（CCTP）和可编程钱包。",
+      "tldr": "Circle 凭借经审计的 100% 现金/国债储备支持，实现 24/7 全天候、秒级全球 B2B 结算以及嵌入式 Web3 钱包。",
+      "highlights": [
+        "100% 储备",
+        "符合欧盟 MiCA 标准",
+        "跨链 CCTP"
+      ],
+      "specs": [
+        {
+          "label": "支持的链",
+          "value": "15+ 个原生支持 CCTP 的区块链"
+        },
+        {
+          "label": "证明",
+          "value": "四大会计师事务所进行的每月储备金证明"
+        }
+      ],
+      "economicImpact": "将 SWIFT 跨境 B2B 国库结算时间从数天缩短至数秒，成本降低至美分以下。",
+      "pros": [
+        "合规且受监管的稳定币发行商（符合 MiCA 标准）",
+        "CCTP 消除了封装代币跨链桥的风险"
+      ],
+      "considerations": [
+        "中心化发行商可以冻结受制裁的地址",
+        "直接的 Circle Mint 账户需要进行机构级 KYB"
+      ],
+      "industries": [
+        "跨境支付",
+        "金融科技国库",
+        "全球贸易"
+      ],
+      "relatedVneLabel": ""
+    },
+    "plaid-open-banking": {
+      "title": "Plaid (Open Banking Data & Account Connectivity API)",
+      "originCountry": "美国",
+      "priceNote": "免费沙盒及按连接计费（2026年12月）",
+      "shortDesc": "开放银行网络，将消费者/企业应用与 12,000 多家金融机构相连，实现即时账户验证、收入和现金流承保。",
+      "tldr": "Plaid 将手动上传银行对账单转变为即时的、经 OAuth 授权的 API 数据，适用于借贷、财富管理和会计应用。",
+      "highlights": [
+        "12,000+ 家金融机构",
+        "现金流承保",
+        "Signal 防欺诈 API"
+      ],
+      "specs": [
+        {
+          "label": "核心 API",
+          "value": "Auth, Transactions, Identity, Assets, Income"
+        },
+        {
+          "label": "安全性",
+          "value": "OAuth 2.0, ISO 27001, SOC 2 Type II"
+        }
+      ],
+      "economicImpact": "通过实时的现金流承保扩大信贷准入，并减少支付退单欺诈。",
+      "pros": [
+        "高转化率的 Plaid Link 用户入驻流程",
+        "消除伪造的 PDF 银行对账单欺诈"
+      ],
+      "considerations": [
+        "覆盖范围主要集中在美、加、英、欧的银行",
+        "需要严格遵守金融数据隐私合规要求"
+      ],
+      "industries": [
+        "开放银行",
+        "数字借贷",
+        "财富科技"
+      ],
+      "relatedVneLabel": ""
+    },
+    "adyen-unified-commerce": {
+      "title": "Adyen (Enterprise Unified Commerce & Acquiring Platform)",
+      "originCountry": "荷兰",
+      "priceNote": "Interchange++ 企业量级定价（2026年12月）",
+      "shortDesc": "单一全球支付平台，集网关、风控引擎和直连收单于一体，统一了店内 POS 机和在线结账。",
+      "tldr": "Adyen 凭借直连收单牌照为 Uber 和 Spotify 等全球巨头提供服务，提高了授权成功率并统一了 POS/在线数据。",
+      "highlights": [
+        "直连收单",
+        "线上线下 POS 一体化",
+        "250+ 种支付方式"
+      ],
+      "specs": [
+        {
+          "label": "架构",
+          "value": "单一平台（网关 + 风控 + 直连收单）"
+        },
+        {
+          "label": "定价",
+          "value": "透明的 Interchange++ 成本加成模式"
+        }
+      ],
+      "economicImpact": "将支付授权成功率提升 1–3%，为高交易量商户挽回数百万美元的收入。",
+      "pros": [
+        "直连收单避免了中间环节，提高了批准率",
+        "无缝的全渠道线上购买、店内退货体验"
+      ],
+      "considerations": [
+        "最低月交易量要求排除了微型商户",
+        "需要进行深入的企业级 KYB 入驻"
+      ],
+      "industries": [
+        "全球零售",
+        "航空与旅游",
+        "企业平台"
+      ],
+      "relatedVneLabel": ""
+    },
+    "sumsub-kyc-aml-verification": {
+      "title": "Sumsub (All-in-One eKYC, KYB & Anti-Deepfake Verification)",
+      "originCountry": "英国 / 全球",
+      "priceNote": "$1.35/次验证起（订阅套餐 $149/月起 — 2026年12月）",
+      "shortDesc": "全周期验证平台，支持全球 220 多个司法管辖区的 14,000 多种身份证件类型，具备 AI 活体检测和深度伪造（Deepfake）欺诈检测功能。",
+      "tldr": "Sumsub 在 30 秒内自动完成用户 eKYC、企业 KYB 和旅行规则合规，同时拦截 AI 深度伪造欺诈。",
+      "highlights": [
+        "14,000+ 种证件类型",
+        "防深度伪造 AI",
+        "KYC + KYB + 旅行规则"
+      ],
+      "specs": [
+        {
+          "label": "生物识别",
+          "value": "3D 活体检测（iBeta 2 级）防深度伪造"
+        },
+        {
+          "label": "筛查",
+          "value": "PEP/制裁名单及加密货币旅行规则"
+        }
+      ],
+      "economicImpact": "将用户入驻通过率提升至 90% 以上，同时拦截合成身份和深度伪造欺诈团伙。",
+      "pros": [
+        "广泛的全球身份证件覆盖范围，包括越南及 220 多个司法管辖区",
+        "统一了 KYC、KYB 和交易监控"
+      ],
+      "considerations": [
+        "单次检查附加项（如 KYB、住址证明 PoA）会增加单位验证成本",
+        "风险规则需要调整以尽量减少误拒率"
+      ],
+      "industries": [
+        "金融科技与钱包",
+        "Web3 交易所",
+        "出行与市场"
+      ],
+      "relatedVneLabel": ""
+    },
+    "wise-platform-crossborder": {
+      "title": "Wise Platform (Cross-Border FX & Treasury Payment API)",
+      "originCountry": "英国",
+      "priceNote": "中间市场汇率 + 0.33% 起的透明费用（2026年12月）",
+      "shortDesc": "银行级 API 基础设施，使银行和平台能够以中间市场汇率提供即时国际打款服务。",
+      "tldr": "Wise Platform 通过集成全球 160 多个国家的本地直连支付网络，取代了缓慢的代理行结算链。",
+      "highlights": [
+        "中间市场汇率",
+        "60%+ 的打款在 20 秒内完成",
+        "160+ 个国家"
+      ],
+      "specs": [
+        {
+          "label": "结算速度",
+          "value": "60% 以上的转账在 20 秒内完成结算"
+        },
+        {
+          "label": "合作伙伴",
+          "value": "N26, Monzo, 新韩银行, 渣打银行"
+        }
+      ],
+      "economicImpact": "为国际薪资发放、SaaS 支出和跨境 B2B 节省 50–80% 的隐藏汇兑加价。",
+      "pros": [
+        "零隐藏汇率加价",
+        "直接连接本国即时支付系统"
+      ],
+      "considerations": [
+        "在实行外汇管制的货币走廊中受制于当地资本管制",
+        "平台 API 入驻需要合规的合作伙伴身份"
+      ],
+      "industries": [
+        "数字银行（Neobanks）",
+        "全球薪资",
+        "跨境中小企业"
+      ],
+      "relatedVneLabel": ""
+    },
+    "trm-labs-blockchain-intel": {
+      "title": "TRM Labs (跨链区块链情报与监管科技)",
+      "originCountry": "美国",
+      "priceNote": "企业与金融机构 SaaS (2026年12月)",
+      "shortDesc": "跨链区块链情报，涵盖 30 多个区块链和数百万个数字资产，用于交易监控和取证。",
+      "tldr": "TRM Labs 擅长为金融机构提供自动化的跨链桥追踪、DeFi 风险评分和制裁筛查。",
+      "highlights": [
+        "跨链桥追踪",
+        "30 多个区块链",
+        "钱包筛查 API"
+      ],
+      "specs": [
+        {
+          "label": "套件",
+          "value": "交易监控、取证、钱包筛查"
+        },
+        {
+          "label": "客户",
+          "value": "Stripe, PayPal, Circle, Visa, 监管机构"
+        }
+      ],
+      "economicImpact": "使 Web2 支付巨头能够在严格的反洗钱（AML）控制下安全推出稳定币和加密货币产品。",
+      "pros": [
+        "跨链桥和 DEX 交换的自动追踪",
+        "专为合规分析师直观设计的调查员图表 UI"
+      ],
+      "considerations": [
+        "企业级定价档位",
+        "专为受监管机构和执法部门打造"
+      ],
+      "industries": [
+        "支付与金融科技",
+        "交易所",
+        "金融取证"
+      ],
+      "relatedVneLabel": ""
+    },
+    "marqeta-modern-card-issuing": {
+      "title": "Marqeta (现代可编程发卡与处理 API)",
+      "originCountry": "美国",
+      "priceNote": "企业用量与发卡行计划 (2026年12月)",
+      "shortDesc": "开放 API 发卡平台，支持即时创建虚拟/实体 Visa 和万事达卡，并带有实时即时（JIT）资金控制功能。",
+      "tldr": "Marqeta 通过可编程的 Webhook 级别交易授权，为 Square、DoorDash 和 Klarna 的卡片项目提供支持。",
+      "highlights": [
+        "即时资金注入 (JIT)",
+        "API 虚拟卡",
+        "Apple/Google Pay"
+      ],
+      "specs": [
+        {
+          "label": "核心技术",
+          "value": "JIT 资金与动态消费控制"
+        },
+        {
+          "label": "覆盖范围",
+          "value": "北美、欧盟、英国、亚太地区的 40 多个国家"
+        }
+      ],
+      "economicImpact": "驱动零浮动企业费用卡、先买后付 (BNPL) 虚拟卡以及零工经济快递员消费控制。",
+      "pros": [
+        "Webhook 级别的商户类别（MCC）和金额授权",
+        "即时配置数字钱包至 Apple/Google Pay"
+      ],
+      "considerations": [
+        "卡组织和赞助银行的项目审批需要数月时间",
+        "面向资金充足的金融科技公司和企业"
+      ],
+      "industries": [
+        "新银行与 BNPL",
+        "企业费用",
+        "按需配送"
+      ],
+      "relatedVneLabel": ""
+    },
+    "nvidia-omniverse-digital-twin": {
+      "title": "NVIDIA Omniverse (OpenUSD 3D 数字孪生与具身智能)",
+      "originCountry": "美国",
+      "priceNote": "Omniverse 企业版 4,500 美元/GPU/年起 (2026年12月)",
+      "shortDesc": "OpenUSD 实时 3D 模拟平台，使工厂能够在实际构建之前构建物理精确的数字孪生并训练机器人。",
+      "tldr": "NVIDIA Omniverse 将 CAD 工具连接到一个物理精确的 OpenUSD 数字孪生中，以优化工厂布局和机器人技术。",
+      "highlights": [
+        "OpenUSD 标准",
+        "具身智能仿真",
+        "多 CAD 同步"
+      ],
+      "specs": [
+        {
+          "label": "核心技术",
+          "value": "OpenUSD, RTX, PhysX 5, Isaac Sim"
+        },
+        {
+          "label": "采用者",
+          "value": "宝马、富士康、西门子、亚马逊机器人"
+        }
+      ],
+      "economicImpact": "通过首先在虚拟空间中验证机器人工作流程，将工厂重新配置错误减少 30–50%。",
+      "pros": [
+        "通过 OpenUSD 统一 Revit、NX 和 Blender 管道",
+        "用于合成 AI 训练的光线追踪物理模拟"
+      ],
+      "considerations": [
+        "需要高端 NVIDIA RTX GPU",
+        "企业许可和专业的 OpenUSD 工程人才"
+      ],
+      "industries": [
+        "汽车与电子制造",
+        "机器人与仓库",
+        "建筑"
+      ],
+      "relatedVneLabel": ""
+    },
+    "siemens-xcelerator": {
+      "title": "西门子 Xcelerator (工业数字孪生与 PLM 平台)",
+      "originCountry": "德国",
+      "priceNote": "模块化企业 SaaS 许可 (2026年12月)",
+      "shortDesc": "开放式工业数字平台，统一了 NX CAD/CAM、Teamcenter PLM、工厂仿真和 Mendix 低代码应用开发。",
+      "tldr": "西门子 Xcelerator 将机械设计、制造执行和物联网遥测连接到闭环工业数字孪生中。",
+      "highlights": [
+        "Teamcenter PLM",
+        "NX CAD/CAM",
+        "Mendix 低代码"
+      ],
+      "specs": [
+        {
+          "label": "套件",
+          "value": "NX, Simcenter, Teamcenter, Opcenter, Mendix"
+        },
+        {
+          "label": "开放性",
+          "value": "开放 API 与原生 NVIDIA Omniverse 桥梁"
+        }
+      ],
+      "economicImpact": "在汽车、航空航天和电子行业中，将新工业产品导入（NPI）周期缩短 25–40%。",
+      "pros": [
+        "最深度的端到端工业 PLM 到 PLC 集成",
+        "汽车和机械 OEM 的全球信赖标准"
+      ],
+      "considerations": [
+        "小型车间的实施周期长且总体拥有成本 (TCO) 高",
+        "需要经过认证的 PLM 系统集成商"
+      ],
+      "industries": [
+        "汽车与机械",
+        "半导体",
+        "航空航天"
+      ],
+      "relatedVneLabel": ""
+    },
+    "dassault-3dexperience": {
+      "title": "达索系统 3DEXPERIENCE (虚拟孪生平台)",
+      "originCountry": "法国",
+      "priceNote": "基于角色的云端或本地订阅 (2026年12月)",
+      "shortDesc": "统一的云平台，在一个协作空间中集成 CATIA、SolidWorks、SIMULIA 物理仿真和 DELMIA 制造孪生。",
+      "tldr": "3DEXPERIENCE 使全球工程团队能够在同一个虚拟孪生上进行协同设计、应力测试和制造模拟。",
+      "highlights": [
+        "CATIA 与 SolidWorks",
+        "SIMULIA 物理",
+        "云端 PLM"
+      ],
+      "specs": [
+        {
+          "label": "核心应用",
+          "value": "CATIA, SOLIDWORKS, ENOVIA, SIMULIA, DELMIA"
+        },
+        {
+          "label": "部署方式",
+          "value": "公有云/私有云或本地部署"
+        }
+      ],
+      "economicImpact": "通过经过验证的虚拟仿真，消除了高昂的物理碰撞和空气动力学原型。",
+      "pros": [
+        "全球最大的 SolidWorks/CATIA CAD 人才池",
+        "消除了分散的本地 CAD 文件版本管理"
+      ],
+      "considerations": [
+        "从桌面端 SolidWorks 过渡到云端 PLM 具有学习曲线",
+        "高级 SIMULIA 模块带有高级许可费用"
+      ],
+      "industries": [
+        "航空航天与汽车",
+        "医疗设备",
+        "工业设计"
+      ],
+      "relatedVneLabel": ""
+    },
+    "uipath-business-automation": {
+      "title": "UiPath 业务自动化平台 (企业 RPA 与智能体 AI)",
+      "originCountry": "美国 / 罗马尼亚",
+      "priceNote": "免费社区版与专业版 420 美元/月起 (2026年12月)",
+      "shortDesc": "领先的企业 RPA 和智能体自动化平台，结合了软件机器人、AI 文档理解和流程挖掘。",
+      "tldr": "UiPath 部署软件机器人来自动化重复的发票录入、ERP 对账和旧版 UI 任务，而无需重写 API。",
+      "highlights": [
+        "RPA + 智能体 AI",
+        "AI 文档 OCR",
+        "流程挖掘"
+      ],
+      "specs": [
+        {
+          "label": "套件",
+          "value": "Studio, Robots, Orchestrator, Document Understanding"
+        },
+        {
+          "label": "安全性",
+          "value": "SOC 2, ISO 27001, 凭据保险库"
+        }
+      ],
+      "economicImpact": "以近乎零的错误率，将数百万笔银行业务、保险和发票对账的后台处理速度提高 10 倍。",
+      "pros": [
+        "自动化缺乏现代 API 的旧版桌面/大型机应用程序",
+        "为开发人员和学生提供免费社区版"
+      ],
+      "considerations": [
+        "企业级无人值守机器人许可费用昂贵",
+        "当目标应用程序布局更改时，UI 抓取机器人需要维护"
+      ],
+      "industries": [
+        "银行与保险",
+        "财务与税务",
+        "供应链"
+      ],
+      "relatedVneLabel": ""
+    },
+    "microsoft-power-automate": {
+      "title": "微软 Power Automate (云端流与 Windows 桌面 RPA)",
+      "originCountry": "美国",
+      "priceNote": "15 美元/用户/月起（或 150 美元/无人值守机器人/月 — 2026年12月）",
+      "shortDesc": "内置于 Windows 11 和 Microsoft 365 中的低代码云端和桌面 RPA 自动化，拥有 1,000 多个连接器和 Copilot AI。",
+      "tldr": "Power Automate 是 Microsoft 365 组织中投资回报率最高的自动化层，可连接 Teams、SharePoint、Excel 和旧版桌面应用程序。",
+      "highlights": [
+        "内置于 Windows 11",
+        "1,000+ 个连接器",
+        "15 美元/月起"
+      ],
+      "specs": [
+        {
+          "label": "模式",
+          "value": "云端流、桌面 RPA、流程挖掘、AI Builder"
+        },
+        {
+          "label": "生态系统",
+          "value": "Excel, Teams, SharePoint, Dynamics, SAP"
+        }
+      ],
+      "economicImpact": "赋能非技术业务分析师以 15 美元/用户/月的成本自动化日常 Office 工作流程。",
+      "pros": [
+        "对于 M365 商店而言，其入门成本明显低于专业 RPA 供应商",
+        "自然语言 Copilot 流创建"
+      ],
+      "considerations": [
+        "高级连接器（SQL/HTTP/SAP）需要付费档位",
+        "大规模机器人编排不如 UiPath 细致"
+      ],
+      "industries": [
+        "企业办公室",
+        "财务与会计",
+        "人力资源与行政"
+      ],
+      "relatedVneLabel": ""
+    },
+    "automation-anywhere-enterprise": {
+      "title": "Automation Anywhere (云原生智能自动化)",
+      "originCountry": "美国",
+      "priceNote": "企业云 SaaS 订阅 (2026年12月)",
+      "shortDesc": "云原生智能自动化平台（Automation 360），集成了 RPA 机器人、生成式 AI 助手和文档处理。",
+      "tldr": "Automation Anywhere 提供基于浏览器的云端 RPA 治理，专为在全球共享服务中心扩展而构建。",
+      "highlights": [
+        "云原生 360",
+        "文档 AI",
+        "流程副驾驶"
+      ],
+      "specs": [
+        {
+          "label": "架构",
+          "value": "云原生 Automation 360"
+        },
+        {
+          "label": "安全性",
+          "value": "ISO 27001, SOC 2, AES-256"
+        }
+      ],
+      "economicImpact": "削减全球金融、电信和医疗保健共享服务中心的运营成本。",
+      "pros": [
+        "零服务器占用网页控制室",
+        "非结构化文档提取准确率高"
+      ],
+      "considerations": [
+        "企业级定价档位",
+        "独立的独立开发者社区比 UiPath 小"
+      ],
+      "industries": [
+        "银行与金融",
+        "电信",
+        "医疗保健"
+      ],
+      "relatedVneLabel": ""
+    },
+    "sap-s4hana-cloud": {
+      "title": "SAP S/4HANA Cloud (集成 Joule AI 的企业级 ERP 套件)",
+      "originCountry": "德国",
+      "priceNote": "GROW / RISE with SAP 企业授权 (2026年12月)",
+      "shortDesc": "基于 SAP HANA 内存数据库构建的旗舰级智能云 ERP，利用 Joule AI 赋能全球财务、供应链与制造业。",
+      "tldr": "SAP S/4HANA Cloud 是跨国财务合并、IFRS 合规以及制造 ERP 的全球黄金标准。",
+      "highlights": [
+        "财富 500 强标准",
+        "HANA 内存计算",
+        "Joule AI 智能助手"
+      ],
+      "specs": [
+        {
+          "label": "核心模块",
+          "value": "财务、供应链、制造、采购"
+        },
+        {
+          "label": "版本",
+          "value": "公有云 (GROW) 与私有云 (RISE)"
+        }
+      ],
+      "economicImpact": "为 IPO 和全球审计统一了多币别、多子公司的财务报告与供应链可见性。",
+      "pros": [
+        "无与伦比的财务合并与复杂制造深度",
+        "内置全球税务与法定合规性"
+      ],
+      "considerations": [
+        "高昂的授权与系统集成商咨询费用",
+        "6–18 个月的实施周期"
+      ],
+      "industries": [
+        "全球制造",
+        "快消与零售",
+        "能源"
+      ],
+      "relatedVneLabel": ""
+    },
+    "oracle-netsuite-erp": {
+      "title": "Oracle NetSuite (面向成长型与多实体企业的云 ERP)",
+      "originCountry": "美国",
+      "priceNote": "基础平台约 $999/月起 + 约 $99/用户/月 (2026年12月)",
+      "shortDesc": "统一的云 ERP，整合了财务、库存、订单管理、CRM 以及多子公司合并功能 (OneWorld)。",
+      "tldr": "Oracle NetSuite 为快速增长的企业在入门级会计软件与重型 SAP 部署之间架起了桥梁。",
+      "highlights": [
+        "真正的云 ERP",
+        "OneWorld 多实体架构",
+        "为 IPO 做准备"
+      ],
+      "specs": [
+        {
+          "label": "模块",
+          "value": "财务、OneWorld、WMS、CRM、电商"
+        },
+        {
+          "label": "可扩展性",
+          "value": "SuiteScript 与 SuiteTalk API"
+        }
+      ],
+      "economicImpact": "在国际子公司之间实现从 50 到 5,000 名员工的平稳扩展，且无需服务器维护。",
+      "pros": [
+        "比传统 ERP 更快（3–6 个月）的上线速度",
+        "无缝的半年期云升级，同时保留自定义配置"
+      ],
+      "considerations": [
+        "总成本随用户和附加模块的增长而急剧上升",
+        "对于复杂的重型离散制造业，深度不及 SAP"
+      ],
+      "industries": [
+        "SaaS 与科技",
+        "电子商务",
+        "多实体中小企业"
+      ],
+      "relatedVneLabel": ""
+    },
+    "odoo-enterprise-erp": {
+      "title": "Odoo (模块化开源与企业商业套件)",
+      "originCountry": "比利时",
+      "priceNote": "社区版免费，企业版约 $24.90/用户/月起 (2026年12月)",
+      "shortDesc": "基于 Python 开发的面向全行业的模块化开放核心 ERP，涵盖 CRM、销售、库存、制造 (MRP)、会计和电商。",
+      "tldr": "Odoo 凭借开放核心的 Python 架构、直观的 UI 以及所有应用程序统一的按用户定价，使中小企业能够轻松使用 ERP。",
+      "highlights": [
+        "40+ 集成应用",
+        "约 $25/用户享受全套应用",
+        "开放核心 Python 架构"
+      ],
+      "specs": [
+        {
+          "label": "技术栈",
+          "value": "Python + PostgreSQL (自托管或 Odoo.sh)"
+        },
+        {
+          "label": "应用",
+          "value": "CRM、POS、库存、MRP、会计、HR"
+        }
+      ],
+      "economicImpact": "为制造、零售和分销领域的成长型中小企业提供最高的 ERP 功能性价比 ROI。",
+      "pros": [
+        "单一按用户计费价格即可解锁全部 40 多个应用程序",
+        "强大的本地合作伙伴生态系统，支持区域税务/电子发票合规"
+      ],
+      "considerations": [
+        "需要区域会计本地化软件包",
+        "大量的自定义代码可能会使年度重大版本升级变得复杂"
+      ],
+      "industries": [
+        "中小企业制造与分销",
+        "零售与 POS",
+        "服务业"
+      ],
+      "relatedVneLabel": ""
+    },
+    "misa-amis-enterprise": {
+      "title": "MISA AMIS (越南统一云 ERP 与财务平台)",
+      "originCountry": "越南",
+      "priceNote": "模块化 SaaS 订阅 (2026年12月)",
+      "shortDesc": "领先的越南云 ERP，统一了法定会计、电子发票、税务/社保申报、HRM、CRM 以及 AVA 个人 AI 助手。",
+      "tldr": "MISA AMIS 为 250,000 多家本地企业提供开箱即用的越南法定会计、电子发票和税务合规服务。",
+      "highlights": [
+        "越南税务合规",
+        "电子发票与银行同步",
+        "AVA 个人 AI 助手"
+      ],
+      "specs": [
+        {
+          "label": "四大支柱",
+          "value": "财务 • 销售/CRM • HRM • 数字工作场所"
+        },
+        {
+          "label": "本地生态",
+          "value": "税务机关、本地银行、社会保险、远程电子签名"
+        }
+      ],
+      "economicImpact": "凭借本土法规合规性和低上手摩擦，加速越南中小企业的数字化转型。",
+      "pros": [
+        "开箱即用，符合越南税务和会计法规",
+        "与越南商业银行直接进行 API 集成"
+      ],
+      "considerations": [
+        "专为越南国内合规而设计，而非多国 IFRS",
+        "制造 MRP 功能比 SAP 或 Odoo 更轻量"
+      ],
+      "industries": [
+        "越南中小企业",
+        "贸易与服务",
+        "财务与人力资源"
+      ],
+      "relatedVneLabel": ""
+    },
+    "salesforce-agentforce-crm": {
+      "title": "Salesforce & Agentforce (企业级 CRM 与自主 AI 智能体)",
+      "originCountry": "美国",
+      "priceNote": "$25–$330/用户/月及 Agentforce 交互计费 (2026年12月)",
+      "shortDesc": "世界领先的企业级 CRM，集成 Data Cloud 和 Agentforce 自主 AI 智能体，赋能销售、服务和营销。",
+      "tldr": "Salesforce Agentforce 将统一的客户 360 记录与用于服务和销售的低代码自主 AI 智能体相结合。",
+      "highlights": [
+        "全球排名第一的 CRM",
+        "自主 Agentforce 智能体",
+        "数据云 360"
+      ],
+      "specs": [
+        {
+          "label": "平台",
+          "value": "Sales、Service、Marketing、Slack、MuleSoft、Tableau"
+        },
+        {
+          "label": "AI 信任",
+          "value": "带有 PII 屏蔽功能的爱因斯坦信任层 (Einstein Trust Layer)"
+        }
+      ],
+      "economicImpact": "提高 B2B 销售漏斗转化速度，并自主解决多达 70% 的日常客户服务咨询。",
+      "pros": [
+        "拥有庞大的企业级集成 AppExchange 生态系统",
+        "强大且具数据治理能力的爱因斯坦信任层"
+      ],
+      "considerations": [
+        "对小型企业而言，授权和实施成本高昂",
+        "需要专业的 Salesforce 管理员/架构师技能"
+      ],
+      "industries": [
+        "B2B 销售与 SaaS",
+        "金融与保险",
+        "全渠道零售"
+      ],
+      "relatedVneLabel": ""
+    },
+    "servicenow-now-platform": {
+      "title": "ServiceNow Now Platform (企业工作流与 ITSM 自动化)",
+      "originCountry": "美国",
+      "priceNote": "企业级按履行者 SaaS 授权 (2026年12月)",
+      "shortDesc": "统一的企业工作流平台，可自动处理 IT 服务管理 (ITSM)、安全运营、HR 入职和资产治理。",
+      "tldr": "ServiceNow 作为财富 500 强中 85% 企业的 IT、HR 和安全运营的企业工作流编排支柱。",
+      "highlights": [
+        "全球排名第一的 ITSM",
+        "Now Assist AI",
+        "统一的 CMDB"
+      ],
+      "specs": [
+        {
+          "label": "工作流",
+          "value": "ITSM、ITOM、SecOps、HRSD、CSM"
+        },
+        {
+          "label": "AI",
+          "value": "Now Assist 生成式 AI 工作流"
+        }
+      ],
+      "economicImpact": "大幅缩短 IT 事件的平均解决时间 (MTTR)，并实现大规模员工入职自动化。",
+      "pros": [
+        "行业领先的 CMDB 资产可见性",
+        "Now Assist AI 加速事件分诊和解决"
+      ],
+      "considerations": [
+        "对于 500 人以下的公司而言过于冗余且成本高昂",
+        "需要严格的平台治理"
+      ],
+      "industries": [
+        "银行与电信",
+        "全球企业",
+        "IT 服务"
+      ],
+      "relatedVneLabel": ""
+    },
+    "bentley-itwin-infrastructure": {
+      "title": "Bentley iTwin (开放式基础设施数字孪生平台)",
+      "originCountry": "美国",
+      "priceNote": "基础设施 SaaS 与开源 iTwin.js SDK (2026年12月)",
+      "shortDesc": "用于基础设施数字孪生的开放平台，结合了 3D BIM 工程模型、4D 施工时间表、GIS 地图和 IoT 结构传感器。",
+      "tldr": "Bentley iTwin 统一了 BIM、无人机摄影测量和 IoT 传感器，以监测桥梁、铁路、电网和水网。",
+      "highlights": [
+        "BIM + GIS + IoT",
+        "开放式 iTwin.js SDK",
+        "土木基础设施"
+      ],
+      "specs": [
+        {
+          "label": "数据类型",
+          "value": "BIM、CAD、Cesium 3D Tiles、无人机实景网格"
+        },
+        {
+          "label": "遥测",
+          "value": "结构 IoT 与公用事业 SCADA 数据流"
+        }
+      ],
+      "economicImpact": "防止公路、地铁和港口的高成本冲突检测返工，同时延长资产寿命。",
+      "pros": [
+        "处理城市级地理空间 + BIM 工程精度",
+        "开源 iTwin.js 查看器 SDK"
+      ],
+      "considerations": [
+        "专为土木 AEC 和公用事业设计，而非离散工厂生产线",
+        "需要严格的 BIM/GIS 数据标准"
+      ],
+      "industries": [
+        "交通与桥梁",
+        "电力与水务",
+        "智慧城市"
+      ],
+      "relatedVneLabel": ""
+    },
+    "watershed-enterprise-climate": {
+      "title": "Watershed (企业气候与审计就绪 ESG 平台)",
+      "originCountry": "美国",
+      "priceNote": "企业气候 SaaS 订阅 (2026年12月)",
+      "shortDesc": "赋能细粒度范围 1-2-3 碳核算、审计就绪的 CSRD/ISSB 信息披露以及清洁能源采购的企业气候平台。",
+      "tldr": "Watershed 将企业的财务和供应链账本转化为审计就绪的范围 1-2-3 气候披露和脱碳计划。",
+      "highlights": [
+        "CSRD / ISSB 就绪",
+        "细粒度范围 1-3",
+        "经过验证的碳信用市场"
+      ],
+      "specs": [
+        {
+          "label": "标准",
+          "value": "温室气体协议 (GHG Protocol)、欧盟 CSRD、ISSB、CDP"
+        },
+        {
+          "label": "排放因子",
+          "value": "CEDA 全球数据库 (60,000+ 因子)"
+        }
+      ],
+      "economicImpact": "使出口商和跨国公司能够满足欧盟 CSRD、CBAM 碳边境调节机制以及机构 ESG 审计的要求。",
+      "pros": [
+        "可审计的 CEDA 排放因子方法论",
+        "集成的脱碳建模和清洁电力采购"
+      ],
+      "considerations": [
+        "企业定价面向中大型公司",
+        "需要供应商数据参与以确保范围 3 的准确性"
+      ],
+      "industries": [
+        "欧美出口商",
+        "金融与科技",
+        "零售与物流"
+      ],
+      "relatedVneLabel": "参与 VNE 模拟交易中心碳信用交易"
+    },
+    "persefoni-carbon-accounting": {
+      "title": "Persefoni (AI 碳管理与 PCAF 金融碳排放)",
+      "originCountry": "美国",
+      "priceNote": "免费版 Persefoni Pro（适用于中小企业）与企业级 SaaS（2026 年 12 月）",
+      "shortDesc": "气候管理与碳核算平台，专注于为银行和资产管理公司提供符合 GHG Protocol 和 PCAF 金融碳排放报告的服务。",
+      "tldr": "Persefoni 通过 Pro 版本为中小企业提供免费碳足迹核算，并为银行和基金提供机构级的 PCAF 投资组合碳排放追踪。",
+      "highlights": [
+        "PCAF 银行标准",
+        "免费 Pro 档位",
+        "PersefoniGPT AI"
+      ],
+      "specs": [
+        {
+          "label": "标准",
+          "value": "PCAF, GHG Protocol, CSRD, ISSB"
+        },
+        {
+          "label": "鉴证",
+          "value": "完整的有限/合理鉴证审计追踪"
+        }
+      ],
+      "economicImpact": "使银行能够推出绿色贷款投资组合，并让中小企业供应商能够免费计算碳足迹。",
+      "pros": [
+        "为初期的中小企业碳核算提供慷慨的免费档位",
+        "PCAF 金融碳排放披露的黄金标准"
+      ],
+      "considerations": [
+        "多层级供应商工作流需要企业级（Enterprise）档位",
+        "银行需要清晰的借款人行业/营收元数据"
+      ],
+      "industries": [
+        "银行业与私募股权基金",
+        "中小企业",
+        "供应链"
+      ],
+      "relatedVneLabel": "探索 VNE 模拟碳交易中心"
+    },
+    "ibm-envizi-esg-suite": {
+      "title": "IBM Envizi ESG Suite (企业 ESG 数据与能源分析)",
+      "originCountry": "美国 / 澳大利亚",
+      "priceNote": "企业设施级 SaaS 订阅（2026 年 12 月）",
+      "shortDesc": "企业级 ESG 平台，可自动化采集全球工厂、零售门店和建筑中 500 多个公用事业和 ERP 来源的数据。",
+      "tldr": "IBM Envizi 摄取数千个地点的公用事业仪表读数和发票，以简化 ESG 报告并削减能源浪费。",
+      "highlights": [
+        "500+ 数据连接器",
+        "能源优化",
+        "IBM Maximo 链接"
+      ],
+      "specs": [
+        {
+          "label": "摄取",
+          "value": "自动化公用事业账单解析、物联网仪表和 ERP 数据馈送"
+        },
+        {
+          "label": "框架",
+          "value": "GRI, SASB, TCFD, CSRD, GRESB"
+        }
+      ],
+      "economicImpact": "标记零售和房地产投资组合中的设施能源异常，将公用事业账单削减 5%–15%。",
+      "pros": [
+        "拥有 15 年以上成熟的企业级 ESG 数据工程经验",
+        "最强的公用事业账单自动化和 GRESB 房地产支持"
+      ],
+      "considerations": [
+        "需要初始公用事业数据馈送映射的企业级繁重设置",
+        "按多站点组织定价"
+      ],
+      "industries": [
+        "商业地产",
+        "零售连锁",
+        "工业制造"
+      ],
+      "relatedVneLabel": ""
+    },
+    "microsoft-sustainability-manager": {
+      "title": "Microsoft Sustainability Manager (ESG 碳、水与废物云)",
+      "originCountry": "美国",
+      "priceNote": "约 4,000 美元/租户/月起（2026 年 12 月参考价）",
+      "shortDesc": "由 Microsoft Fabric 驱动的 ESG 解决方案，在可扩展的可持续发展云数据模型上统一碳、水和废物核算。",
+      "tldr": "Microsoft Sustainability Manager 让 Azure 和 Power BI 企业能够在同一个数据湖中集中化管理碳、水和废物 KPI。",
+      "highlights": [
+        "碳 + 水 + 废物",
+        "Power BI 与 Fabric",
+        "ESG Copilot AI"
+      ],
+      "specs": [
+        {
+          "label": "维度",
+          "value": "碳（范围 1-3）、水、废物"
+        },
+        {
+          "label": "数据层",
+          "value": "Dataverse + Microsoft Fabric + Power BI"
+        }
+      ],
+      "economicImpact": "通过将可持续发展 KPI 直接馈送到现有的 Power BI 高管仪表盘中，最大限度地减少集成开销。",
+      "pros": [
+        "同时追踪水和废物以及碳排放",
+        "原生集成 Power BI、Fabric 和 Copilot"
+      ],
+      "considerations": [
+        "针对小型企业每月的租户基础价格较高",
+        "定制需要 Power Platform/Dataverse 专业知识"
+      ],
+      "industries": [
+        "多元化企业",
+        "食品与饮料",
+        "能源"
+      ],
+      "relatedVneLabel": ""
+    },
+    "salesforce-net-zero-cloud": {
+      "title": "Salesforce Net Zero Cloud (ESG 报告与供应商中心)",
+      "originCountry": "美国",
+      "priceNote": "企业级入门/成长版 SaaS 订阅（2026 年 12 月）",
+      "shortDesc": "企业级可持续发展云，将范围 1-2-3 核算与供应商参与门户（Supplier Engagement Portal）及 Tableau ESG 仪表盘相结合。",
+      "tldr": "Salesforce Net Zero Cloud 擅长直接让上游供应商参与进来，用真实的初级排放数据取代基于支出的估算。",
+      "highlights": [
+        "供应商门户",
+        "Tableau 分析",
+        "AI 披露起草"
+      ],
+      "specs": [
+        {
+          "label": "功能",
+          "value": "碳、水/废物、供应商门户、AI 披露"
+        },
+        {
+          "label": "商业智能 (BI)",
+          "value": "内置 CRM 分析与 Tableau"
+        }
+      ],
+      "economicImpact": "帮助全球品牌在统一门户上从亚洲制造供应商处收集初级 ESG 指标。",
+      "pros": [
+        "与现有的 Salesforce CRM/Tableau 客户无缝契合",
+        "针对范围 3 的强大供应商协作工作流"
+      ],
+      "considerations": [
+        "在现有 Salesforce 账户之外的初始成本较高",
+        "供应商入驻需要变革管理的工作量"
+      ],
+      "industries": [
+        "服装与零售",
+        "出口制造",
+        "金融"
+      ],
+      "relatedVneLabel": ""
+    },
+    "circularise-digital-product-passport": {
+      "title": "Circularise (数字产品护照与 ZK 供应链可追溯性)",
+      "originCountry": "荷兰",
+      "priceNote": "企业供应链 SaaS（2026 年 12 月参考价）",
+      "shortDesc": "供应链可追溯性与欧盟数字产品护照 (DPP) 平台，使用零知识智能质询（Zero-Knowledge Smart Questioning）在不泄漏知识产权的情况下验证可持续性。",
+      "tldr": "Circularise 在保护专有配方的同时，解决了电池、塑料和纺织品的欧盟数字产品护照合规要求。",
+      "highlights": [
+        "欧盟数字护照",
+        "零知识知识产权保护",
+        "质量平衡链"
+      ],
+      "specs": [
+        {
+          "label": "核心技术",
+          "value": "智能质询（零知识证明 + 区块链）"
+        },
+        {
+          "label": "欧盟法规",
+          "value": "欧盟电池护照、ESPR DPP、ISCC+"
+        }
+      ],
+      "economicImpact": "在不暴露敏感供应商商业机密的情况下，为电池、化工和纺织品出口商解锁欧盟市场合规性。",
+      "pros": [
+        "在不揭示专有配方的情况下验证可持续性声明",
+        "专为欧盟 ESPR 和电池护照法规打造"
+      ],
+      "considerations": [
+        "专为工业材料价值链定制",
+        "需要多层级供应商参与"
+      ],
+      "industries": [
+        "电动汽车电池",
+        "化工与塑料",
+        "欧盟纺织品出口商"
+      ],
+      "relatedVneLabel": "在 VNE 学习零知识证明与分布式账本技术 (DLT)"
+    },
+    "verra-digital-mrv-registry": {
+      "title": "Verra VCS & 数字 MRV (全球碳信用标准与注册表)",
+      "originCountry": "美国 / 全球",
+      "priceNote": "公共注册表免费，按每吨信用额度签发/注销收费（2026 年 12 月）",
+      "shortDesc": "全球最大的自愿碳市场标准 (VCS)，正在向自动化的数字 MRV (dMRV) 以及代币化/可互操作的注册表 API 过渡。",
+      "tldr": "Verra VCS 统管着全球自愿碳信用额度的最大份额，通过自动化的数字 MRV 使核查过程现代化。",
+      "highlights": [
+        "领先的 VCS 标准",
+        "数字 MRV",
+        "公共注册表"
+      ],
+      "specs": [
+        {
+          "label": "方法学",
+          "value": "ARR、AWD 水稻甲烷、清洁炉灶、可再生能源"
+        },
+        {
+          "label": "数字化",
+          "value": "卫星/物联网自动化 dMRV 提交"
+        }
+      ],
+      "economicImpact": "使越南的林业、红树林和低碳水稻项目能够在全球范围内将核证减排量（碳信用）变现。",
+      "pros": [
+        "拥有最高的全球买家认可度与流动性",
+        "数字 MRV 压缩了项目核查周期"
+      ],
+      "considerations": [
+        "严格的方法学更新需要严密的额外性（Additionality）证明",
+        "适用第三方独立审定与核查机构 (VVB) 的验证费用"
+      ],
+      "industries": [
+        "碳减排项目",
+        "可持续农业",
+        "气候金融"
+      ],
+      "relatedVneLabel": "在 VNE 交易所模拟碳定价"
+    },
+    "sylvera-carbon-ratings": {
+      "title": "Sylvera (AI 与激光雷达碳信用评级平台)",
+      "originCountry": "英国",
+      "priceNote": "企业与金融数据订阅（2026 年 12 月）",
+      "shortDesc": "独立的碳评级机构，结合多尺度激光雷达 (LiDAR)、卫星影像和机器学习，对真实碳项目的完整性从 AAA 到 D 进行评分。",
+      "tldr": "Sylvera 通过 3D 激光雷达和卫星机器学习审计实际森林生物量，保护企业碳买家免受“绿洗”影响。",
+      "highlights": [
+        "AAA–D 评级",
+        "3D 激光雷达验证",
+        "防绿洗"
+      ],
+      "specs": [
+        {
+          "label": "技术栈",
+          "value": "激光雷达生物量扫描、SAR/光学卫星、机器学习"
+        },
+        {
+          "label": "评级支柱",
+          "value": "碳、额外性、持久性、协同效益"
+        }
+      ],
+      "economicImpact": "为全球自愿碳市场带来机构级的价格发现和质量差异化。",
+      "pros": [
+        "经验证的激光雷达生物量核查优于纸面估算",
+        "近乎实时的持久性与森林砍伐监测"
+      ],
+      "considerations": [
+        "面向机构碳买家和交易员",
+        "充当独立评级机构而非注册表"
+      ],
+      "industries": [
+        "碳交易",
+        "ESG 基金",
+        "净零企业"
+      ],
+      "relatedVneLabel": "探索 VNE 碳交易所"
+    },
+    "sweep-esg-management": {
+      "title": "Sweep (企业可持续发展与价值链净零平台)",
+      "originCountry": "法国 / 英国",
+      "priceNote": "分级企业级 SaaS 订阅（2026 年 12 月）",
+      "shortDesc": "欧洲可持续发展管理平台，围绕互动式组织树状图构建，用于满足 CSRD 合规和范围 3 减排需求。",
+      "tldr": "Sweep 将各子公司和供应商的排放量映射到互动树状图中，将 CSRD 合规转化为可执行的减排 KPI。",
+      "highlights": [
+        "欧盟 CSRD 专家",
+        "可视化的树状映射",
+        "减排目标 KPI"
+      ],
+      "specs": [
+        {
+          "label": "核心功能",
+          "value": "数据中心、CSRD 双重重要性、情景分析"
+        },
+        {
+          "label": "采用者",
+          "value": "欧莱雅、Orange、圣戈班、Qonto"
+        }
+      ],
+      "economicImpact": "简化复杂多子公司结构中的强制性欧盟 CSRD 双重重要性审计。",
+      "pros": [
+        "为去中心化团队提供直观的协作树状 UI",
+        "深度专注于欧洲 CSRD / ESRS 报告"
+      ],
+      "considerations": [
+        "专为中型市场和大型企业设计",
+        "主要侧重于欧洲和北美监管标准"
+      ],
+      "industries": [
+        "消费品",
+        "电信",
+        "欧盟出口商"
+      ],
+      "relatedVneLabel": ""
+    },
+    "pachama-forest-carbon-ai": {
+      "title": "Pachama（用于自然碳汇的 AI 与卫星监测）",
+      "originCountry": "美国",
+      "priceNote": "经过验证的植树造林碳信用市场与监测（2026年12月）",
+      "shortDesc": "结合高分辨率卫星图像和机器学习的自然科技平台，用于核算森林碳汇并资助植树造林项目。",
+      "tldr": "Pachama 以持续的卫星机器学习生物量追踪，取代了为期 5 年的森林人工审计，从而提供高完整性的植树造林碳信用。",
+      "highlights": [
+        "AI 森林生物量",
+        "卫星验证",
+        "植树造林项目"
+      ],
+      "specs": [
+        {
+          "label": "技术",
+          "value": "激光雷达（LiDAR）/合成孔径雷达（SAR）/光学遥感 + 深度学习"
+        },
+        {
+          "label": "买家",
+          "value": "Salesforce、亚马逊、Shopify、BCG"
+        }
+      ],
+      "economicImpact": "将企业的气候资金引导至经过验证的本地植树造林和生物多样性恢复倡议中。",
+      "pros": [
+        "展示项目边界和年度生物量增长的交互式地图",
+        "动态对照组基线提高了额外性（Additionality）的准确性"
+      ],
+      "considerations": [
+        "专注于自然林业碳信用，而非工程直接空气捕集（DAC）",
+        "高质量、经核准的植树造林供应往往超额认购"
+      ],
+      "industries": [
+        "植树造林",
+        "企业气候行动",
+        "ESG"
+      ],
+      "relatedVneLabel": ""
+    },
+    "normative-carbon-engine": {
+      "title": "Normative（基于科学的碳核算引擎）",
+      "originCountry": "瑞典",
+      "priceNote": "免费的中小企业碳计算器与企业级 SaaS（2026年12月）",
+      "shortDesc": "将财务账目交易转化为符合 SBTi 目标的科学温室气体（GHG）清单的碳核算引擎。",
+      "tldr": "Normative 与联合国中小企业气候枢纽（UN SME Climate Hub）合作，使成长型企业能够轻松进行基于科学的 Scope 1-2-3 碳核算。",
+      "highlights": [
+        "SBTi 科学碳目标",
+        "财务账目同步",
+        "免费中小企业计算器"
+      ],
+      "specs": [
+        {
+          "label": "方法论",
+          "value": "混合消费型 + 活动数据温室气体协议（Hybrid Spend + Activity GHG Protocol）"
+        },
+        {
+          "label": "合作伙伴",
+          "value": "联合国中小企业气候枢纽（UN SME Climate Hub）、Google.org"
+        }
+      ],
+      "economicImpact": "降低了全球中小企业衡量 Scope 1-3 排放并加入全球净零（Net-Zero）供应链的门槛。",
+      "pros": [
+        "背靠联合国中小企业气候枢纽，并提供免费计算器",
+        "快速实现从账目到排放的映射"
+      ],
+      "considerations": [
+        "基于消费的估算必须用活动数据进行完善以通过审计",
+        "侧重于碳排放而非水资源或废物管理"
+      ],
+      "industries": [
+        "中小企业",
+        "服务与零售",
+        "供应链"
+      ],
+      "relatedVneLabel": ""
+    },
+    "ecovadis-supply-chain-esg": {
+      "title": "EcoVadis（全球供应链 ESG 评级与记分卡）",
+      "originCountry": "法国",
+      "priceNote": "年度供应商记分卡约 599–1,999 美元/年（2026年12月）",
+      "shortDesc": "全球最受信赖的商业可持续发展评级平台（涵盖 130,000 多家公司），对环境、劳工与人权、道德以及可持续采购进行评分。",
+      "tldr": "EcoVadis 奖牌（从铜牌到铂金牌）已成为参与跨国公司合同竞标的供应商的既定采购要求。",
+      "highlights": [
+        "130,000+ 评级企业",
+        "铜牌至铂金牌",
+        "全球 B2B 采购"
+      ],
+      "specs": [
+        {
+          "label": "四大支柱",
+          "value": "环境、劳工/人权、道德、采购"
+        },
+        {
+          "label": "对标标准",
+          "value": "ISO 26000、GRI、联合国全球契约（UN Global Compact）"
+        }
+      ],
+      "economicImpact": "直接解锁与欧洲、北美和日本跨国采购买家的 B2B 采购准入资格。",
+      "pros": [
+        "受到全球企业采购团队的普遍认可",
+        "每个记分卡均提供可执行的纠正行动计划"
+      ],
+      "considerations": [
+        "初始政策和证据文件准备需要大量工作",
+        "奖牌百分位阈值每年都在变得更加严格"
+      ],
+      "industries": [
+        "出口制造业",
+        "物流与包装",
+        "B2B 服务"
+      ],
+      "relatedVneLabel": ""
+    },
+    "greenly-sme-carbon-suite": {
+      "title": "Greenly（面向中小企业的自动化碳核算平台）",
+      "originCountry": "法国 / 美国",
+      "priceNote": "中小企业版约 3,500 美元/年起（参考 2026年12月）",
+      "shortDesc": "无障碍的碳管理平台，通过自动化会计/云端集成，帮助中小企业通过 EcoVadis、CSRD 和 CBAM 检查。",
+      "tldr": "Greenly 将自动化会计同步与专属气候专家相结合，让中小企业在几周内完成首个温室气体清单编制。",
+      "highlights": [
+        "聚焦中小企业",
+        "支持 EcoVadis 与 CBAM",
+        "专属气候顾问"
+      ],
+      "specs": [
+        {
+          "label": "集成",
+          "value": "100+ 会计、差旅和云服务集成"
+        },
+        {
+          "label": "标准",
+          "value": "GHG Protocol、ISO 14064、SBTi"
+        }
+      ],
+      "economicImpact": "使没有专门可持续发展部门的精益型中小企业能够赢得绿色招标和 ESG 挂钩贷款。",
+      "pros": [
+        "成本远低于企业级气候套件",
+        "包含人工气候专家的入职支持服务"
+      ],
+      "considerations": [
+        "不太适合高度复杂的跨国企业集团",
+        "用户界面（UI）主要提供英语和法语"
+      ],
+      "industries": [
+        "中小企业",
+        "科技与 SaaS",
+        "服务与贸易"
+      ],
+      "relatedVneLabel": ""
+    },
+    "realtime-robotics-hera-uav": {
+      "title": "Realtime Robotics Hera（可折叠 15 公斤重载工业级无人机）",
+      "originCountry": "越南",
+      "priceNote": "企业与出口报价（参考 2026年12月）",
+      "shortDesc": "在越南（西贡高新区 SHTP）设计、可背包折叠的重载工业级无人机，能够搭载高达 15 公斤的多传感器有效载荷。",
+      "tldr": "Hera 是一款在越南设计并出口到美欧的突破性工业级无人机，具备无与伦比的载重与包装尺寸效率。",
+      "highlights": [
+        "越南设计制造",
+        "15 公斤有效载荷",
+        "背包式折叠"
+      ],
+      "specs": [
+        {
+          "label": "最大载荷",
+          "value": "15 公斤（最多可同时搭载 4 个有效载荷）"
+        },
+        {
+          "label": "续航时间",
+          "value": "无负载时最长 56 分钟"
+        }
+      ],
+      "economicImpact": "展示了越南高科技航空航天硬件工程在全球能源和公共安全供应链中的实力。",
+      "pros": [
+        "在背包便携机架中具备同类最佳的载荷能力",
+        "开放式载荷挂载架构"
+      ],
+      "considerations": [
+        "专注于工业 B2B / 政府领域而非消费级零售",
+        "需要持有执照的重载无人机操作员"
+      ],
+      "industries": [
+        "电网巡检",
+        "激光雷达测绘",
+        "公共安全"
+      ],
+      "relatedVneLabel": ""
+    },
+    "phenikaa-x-autonomous-amr": {
+      "title": "Phenikaa-X 自动移动机器人（AMR 与服务机器人）",
+      "originCountry": "越南",
+      "priceNote": "企业工厂与医院报价（参考 2026年12月）",
+      "shortDesc": "由激光雷达 SLAM 导航驱动的越南设计自主移动机器人（工厂 AMR、医院配送和服务机器人）。",
+      "tldr": "Phenikaa-X 提供本地设计的 SLAM 导航和工业 AMR，专为越南工厂、医院和智能园区量身定制。",
+      "highlights": [
+        "自研激光雷达 SLAM",
+        "本地支持",
+        "电梯集成"
+      ],
+      "specs": [
+        {
+          "label": "导航",
+          "value": "激光雷达 SLAM + 计算机视觉避障"
+        },
+        {
+          "label": "产品线",
+          "value": "100–600 公斤工厂 AMR、配送与医疗机器人"
+        }
+      ],
+      "economicImpact": "通过快速的现场工程支持，降低了越南工厂的内部物流自动化成本。",
+      "pros": [
+        "针对本地工厂布局的可定制车队软件",
+        "快速的本地备件和工程支持"
+      ],
+      "considerations": [
+        "需要进行现场平面图测绘和稳定的工厂 Wi-Fi 覆盖",
+        "相比中国主流 AMR OEM 厂商，全球生产规模较小"
+      ],
+      "industries": [
+        "制造业",
+        "医院",
+        "酒店与办公"
+      ],
+      "relatedVneLabel": ""
+    },
+    "fpt-ai-factory": {
+      "title": "FPT AI Factory（越南和日本的主权英伟达 GPU 云）",
+      "originCountry": "越南",
+      "priceNote": "按小时/按月计费的 GPU 云与 AI 工作室方案（2026年12月）",
+      "shortDesc": "由托管在越南和日本的数千张英伟达 H100/H200 GPU 提供支持的主权 AI 工厂，用于企业大模型（LLM）训练和推理。",
+      "tldr": "FPT AI Factory 使区域银行和企业能够在本地数据驻留合规的前提下，在英伟达 Hopper/Blackwell 集群上训练和部署大模型。",
+      "highlights": [
+        "英伟达 H100/H200",
+        "越南数据驻留",
+        "FPT AI Studio"
+      ],
+      "specs": [
+        {
+          "label": "基础设施",
+          "value": "英伟达 H100/H200 + InfiniBand + 英伟达 AI Enterprise"
+        },
+        {
+          "label": "服务",
+          "value": "AI 基础设施、AI 工作室（AI Studio）、AI 智能体（AI Agents）"
+        }
+      ],
+      "economicImpact": "在当地个人数据保护法案下，加速了受监管的越南银行和医院对国内 AI 技术的采用。",
+      "pros": [
+        "越南境内超低延迟，且具备严格的本地数据驻留",
+        "包含经越南语调优的大模型微调与智能体工具"
+      ],
+      "considerations": [
+        "H100/H200 计算需要专门的企业 AI 预算",
+        "相比 AWS/GCP，全球云服务产品目录较小"
+      ],
+      "industries": [
+        "银行与金融",
+        "政府与医疗",
+        "越南 AI 企业"
+      ],
+      "relatedVneLabel": ""
+    },
+    "viettel-cloud-enterprise": {
+      "title": "Viettel Cloud（越南 Tier-3 企业云与网络安全）",
+      "originCountry": "越南",
+      "priceNote": "按需使用的越南盾（VND）云定价（参考 2026年12月）",
+      "shortDesc": "越南最大的本土云服务商，运营 Uptime Tier III 数据中心，并搭配 Viettel 网络安全安全运营中心（SOC）与抗拒绝服务攻击（Anti-DDoS）服务。",
+      "tldr": "Viettel Cloud 为越南银行、部委和企业量身定制了国内 IaaS、Kubernetes、GPU 云和 7x24 小时 SOC 安全服务。",
+      "highlights": [
+        "Tier III 数据中心",
+        "Viettel 网络安全",
+        "7x24 小时本地支持"
+      ],
+      "specs": [
+        {
+          "label": "数据中心",
+          "value": "Uptime Tier III 认证的国内设施"
+        },
+        {
+          "label": "合规性",
+          "value": "ISO 27001/27017、PCI-DSS"
+        }
+      ],
+      "economicImpact": "消除了国内流量的国际海底光缆延迟风险，同时确保了本地监管的数据主权。",
+      "pros": [
+        "国内流量免受国际海底光缆中断的影响",
+        "提供本地越南盾（VND）计费以及 7x24 小时越南本地工程支持"
+      ],
+      "considerations": [
+        "美欧终端用户的全球区域覆盖有限",
+        "相比超大规模云厂商，专有的无服务器 PaaS 原语较少"
+      ],
+      "industries": [
+        "银行与金融",
+        "电子政务",
+        "国内企业"
+      ],
+      "relatedVneLabel": ""
+    },
+    "vng-cloud-vks-greennode": {
+      "title": "VNG Cloud & GreenNode (Kubernetes & Regional AI GPU Cloud)",
+      "originCountry": "越南",
+      "priceNote": "灵活按小时按需付费（2026年12月参考）",
+      "shortDesc": "获得 CNCF 认证的 Kubernetes 云（VKS），并结合 GreenNode（英伟达官方云合作伙伴，在东南亚运营 H100 AI 集群）。",
+      "tldr": "VNG Cloud 与 GreenNode 为东南亚科技团队带来对开发者友好的 Kubernetes、Terraform 以及英伟达 H100 GPU 集群。",
+      "highlights": [
+        "CNCF Kubernetes",
+        "GreenNode H100 GPU",
+        "DevOps 友好"
+      ],
+      "specs": [
+        {
+          "label": "服务",
+          "value": "VKS Kubernetes, vStorage S3, GreenNode GPU"
+        },
+        {
+          "label": "合规性",
+          "value": "ISO 27001, ISO 27017, PCI-DSS"
+        }
+      ],
+      "economicImpact": "使东南亚科技和游戏企业能够以具有竞争力的成本在区域内运行兼容 S3 和 Kubernetes 的工作负载。",
+      "pros": [
+        "采用 Terraform 和 CNCF K8s，具备熟悉的 AWS/GCP 风格 DevOps 用户体验",
+        "通过 GreenNode 提供专用的区域英伟达 GPU 集群"
+      ],
+      "considerations": [
+        "全球边缘网络规模小于美国超大规模云厂商",
+        "托管大数据分析目录仍在扩展中"
+      ],
+      "industries": [
+        "科技初创企业",
+        "游戏与传媒",
+        "AI 与 SaaS"
+      ],
+      "relatedVneLabel": ""
+    },
+    "cmc-cloud-infrastructure": {
+      "title": "CMC Cloud (Enterprise Multi-Cloud & Tier III Infrastructure)",
+      "originCountry": "越南",
+      "priceNote": "按小时/按月云服务定价（2026年12月参考）",
+      "shortDesc": "托管于通过 Uptime Tier III 认证的陈顺（Tan Thuan）数据中心的越南企业云，并拥有直连 AWS、GCP 和 Azure 的专有互联网络。",
+      "tldr": "凭借运营商级光纤和直连超大规模云厂商对等互联，CMC Cloud 在越南的混合云和多云架构中表现卓越。",
+      "highlights": [
+        "陈顺（Tan Thuan）Tier III 数据中心",
+        "直连 AWS/GCP",
+        "运营商级光纤"
+      ],
+      "specs": [
+        {
+          "label": "数据中心等级",
+          "value": "全套 Uptime Tier III 三重认证 + TVRA 安全性"
+        },
+        {
+          "label": "互联",
+          "value": "直连 AWS、Azure、GCP 的私有链路"
+        }
+      ],
+      "economicImpact": "允许越南的外资企业和银行通过超大规模云厂商的私有低延迟链路运行混合云。",
+      "pros": [
+        "获得国际银行信赖的 TVRA 认证物理安全性",
+        "集成运营商级网络连接"
+      ],
+      "considerations": [
+        "用户界面更倾向于企业 IT 管理员而非无服务器（Serverless）开发者",
+        "主要业务足迹集中在越南境内"
+      ],
+      "industries": [
+        "银行与外资企业",
+        "证券",
+        "电子商务"
+      ],
+      "relatedVneLabel": ""
+    },
+    "vnpt-smartca-ekyc": {
+      "title": "VNPT eKYC & SmartCA (Vietnam Digital Identity & Remote eSign)",
+      "originCountry": "越南",
+      "priceNote": "按验证次数计费的 API 及远程签名方案（2026年12月）",
+      "shortDesc": "越南 AI 电子身份验证（eKYC）套件，具备芯片身份证/NFC 验证以及替代物理 USB 令牌的云端远程数字签名（SmartCA）。",
+      "tldr": "VNPT eKYC 与 SmartCA 在越南全境实现具有法律约束力的移动端合同签署和防欺诈公民身份验证。",
+      "highlights": [
+        "芯片身份证 / NFC OCR",
+        "无令牌远程电子签名",
+        "在越南具备法律效力"
+      ],
+      "specs": [
+        {
+          "label": "AI 引擎",
+          "value": "越南语 OCR、3D 活体检测、人脸匹配"
+        },
+        {
+          "label": "合规性",
+          "value": "持牌越南信任服务提供商"
+        }
+      ],
+      "economicImpact": "在银行开户、证券经纪和远程人力资源管理中消除纸质合同和 USB 密码狗。",
+      "pros": [
+        "对越南语变音符号和国民身份证具有高 OCR 识别准确率",
+        "在越南拥有完整的法定法律效力"
+      ],
+      "considerations": [
+        "法律信任范围聚焦于越南司法管辖区",
+        "B2B API 集成需要正式的企业入驻流程"
+      ],
+      "industries": [
+        "银行与经纪",
+        "电子政务",
+        "数字签约"
+      ],
+      "relatedVneLabel": ""
+    },
+    "vnpay-qr-smartpos": {
+      "title": "VNPAY-QR & SmartPOS (Vietnam Interbank QR & Omnichannel Payments)",
+      "originCountry": "越南",
+      "priceNote": "基于交易的处理费及 SmartPOS 方案（2026年12月）",
+      "shortDesc": "通过统一的 VNPAY-QR、在线网关 API 以及安卓 SmartPOS 终端，连接 40 多家越南银行和电子钱包的支付网络。",
+      "tldr": "VNPAY 为越南各大零售连锁、航空公司、医院和电子商务提供统一的二维码和银行卡收单服务。",
+      "highlights": [
+        "40多家银行与钱包",
+        "统一 VNPAY-QR",
+        "多合一 SmartPOS"
+      ],
+      "specs": [
+        {
+          "label": "收单能力",
+          "value": "跨行二维码、NAPAS、Visa/MC、Apple Pay"
+        },
+        {
+          "label": "安全性",
+          "value": "PCI-DSS 1 级、3DS 2.0"
+        }
+      ],
+      "economicImpact": "通过跨 40 多个银行 App 的自动化单一仪表盘结算，加速越南的无现金零售经济。",
+      "pros": [
+        "在几乎所有越南银行 App 中实现无处不在的受理",
+        "安卓 SmartPOS 结合了刷卡、二维码和收据打印功能"
+      ],
+      "considerations": [
+        "要求注册越南商业实体",
+        "标准的商户 KYB 入驻流程"
+      ],
+      "industries": [
+        "零售与超市",
+        "航空与旅游",
+        "医疗与教育"
+      ],
+      "relatedVneLabel": ""
+    },
+    "momo-business-payments": {
+      "title": "MoMo Business & Super-App Payment Gateway",
+      "originCountry": "越南",
+      "priceNote": "商户交易费及微应用平台（2026年12月）",
+      "shortDesc": "越南领先的消费支付超级应用（拥有 3000 万以上用户），提供商户结账 API、先买后付（BNPL）以及嵌入式微应用。",
+      "tldr": "MoMo 通过一键结账、BNPL 先买后付和微应用，将商户与 3000 万+ 移动优先的越南消费者连接起来。",
+      "highlights": [
+        "3000万+ 用户",
+        "应用内微应用",
+        "内置先买后付（BNPL）"
+      ],
+      "specs": [
+        {
+          "label": "B2B 套件",
+          "value": "支付 API、动态二维码、微应用 SDK"
+        },
+        {
+          "label": "安全性",
+          "value": "PCI-DSS 1 级、ISO 27001"
+        }
+      ],
+      "economicImpact": "通过嵌入式微应用提升移动端结账转化率并降低客户获取成本。",
+      "pros": [
+        "越南消费者钱包渗透率最高",
+        "文档齐全的开发者 REST API"
+      ],
+      "considerations": [
+        "聚焦于越南国内消费市场",
+        "先买后付（BNPL）交易适用不同的商户费率档级"
+      ],
+      "industries": [
+        "电子商务",
+        "餐饮与娱乐",
+        "数字服务"
+      ],
+      "relatedVneLabel": ""
+    },
+    "base-vn-enterprise-saas": {
+      "title": "Base.vn (Vietnamese Enterprise Operations & HRM SaaS Suite)",
+      "originCountry": "越南",
+      "priceNote": "模块化 SaaS 方案（Work+ / HRM+ / Finance+ — 2026年12月）",
+      "shortDesc": "包含 50 多个集成企业 SaaS 应用的套件，涵盖专为越南企业量身定制的任务管理、审批工作流、ATS 招聘和薪资管理。",
+      "tldr": "Base.vn 为越南 9,000 多家快速发展的公司实现日常审批、OKRs、项目跟踪和 HR 薪酬的数字化。",
+      "highlights": [
+        "50+ 运营应用",
+        "工作流与 HRM+",
+        "9,000+ 越南企业"
+      ],
+      "specs": [
+        {
+          "label": "三大套件",
+          "value": "Work+、HRM+ 和 Finance+"
+        },
+        {
+          "label": "集成",
+          "value": "连接本地会计和生物识别考勤机的开放 API"
+        }
+      ],
+      "economicImpact": "消除了纸质审批和零散的聊天记录，同时为管理层带来实时的 KPI 可视性。",
+      "pros": [
+        "现代化用户界面，员工上手快",
+        "原生对接本地生物识别考勤机和财务工具"
+      ],
+      "considerations": [
+        "侧重于运营/HR，而非法定税务会计或重型 MRP",
+        "多应用套餐随员工人数规模而扩展"
+      ],
+      "industries": [
+        "成长型公司",
+        "房地产",
+        "零售与服务"
+      ],
+      "relatedVneLabel": ""
+    },
+    "kiotviet-retail-pos": {
+      "title": "KiotViet (Vietnam’s Leading SME Retail POS & Omnichannel SaaS)",
+      "originCountry": "越南",
+      "priceNote": "约合每家门店每月 $8 – $20（2026年12月参考）",
+      "shortDesc": "零售 POS 及库存管理平台，服务于 300,000 多家越南中小企业，提供 Shopee/TikTok Shop 同步、电子发票和二维码结账功能。",
+      "tldr": "KiotViet 以每月 $8–$20 的价格，为 300,000 多家越南商户数字化零售 POS、多仓库库存和电商平台订单。",
+      "highlights": [
+        "300,000+ 门店",
+        "Shopee/TikTok 同步",
+        "低至约 $8/月起"
+      ],
+      "specs": [
+        {
+          "label": "垂直行业",
+          "value": "零售、餐饮、药店、美发沙龙、酒店"
+        },
+        {
+          "label": "集成",
+          "value": "Shopee、TikTok Shop、第三方物流配送、电子发票"
+        }
+      ],
+      "economicImpact": "越南中小企业零售数字化的基石，将手写笔记本转变为全渠道 POS 运营。",
+      "pros": [
+        "零学习曲线的用户体验，适合非技术店主",
+        "预集成所有本地电商平台和快递公司"
+      ],
+      "considerations": [
+        "属于零售 POS 范畴，而非完整的企业级 ERP/财务系统",
+        "深度企业定制能力有限"
+      ],
+      "industries": [
+        "零售与服饰",
+        "餐饮",
+        "药店与健康"
+      ],
+      "relatedVneLabel": ""
+    },
+    "sapo-omnichannel-commerce": {
+      "title": "Sapo (Vietnamese Omnichannel Retail & E-Commerce Platform)",
+      "originCountry": "越南",
+      "priceNote": "约合每人每月 $10 – $36（POS/网店/全渠道方案 — 2026年12月）",
+      "shortDesc": "全渠道商业平台，将实体店 POS、品牌网店、Facebook/Zalo 社交销售以及各大电商平台融为一体。",
+      "tldr": "Sapo 为越南品牌集中管理网店、社交电商、POS 以及各大电商平台的库存、订单和 CRM。",
+      "highlights": [
+        "网店 + POS + 电商平台",
+        "社交电商",
+        "230,000+ 商户"
+      ],
+      "specs": [
+        {
+          "label": "产品",
+          "value": "POS、网店、餐饮、全渠道、企业版"
+        },
+        {
+          "label": "集成",
+          "value": "Shopee、TikTok、Meta、Zalo、电子发票"
+        }
+      ],
+      "economicImpact": "帮助越南 D2C 品牌在发展独立网店的同时对接高流量电商平台，避免超卖。",
+      "pros": [
+        "在 SEO 网店和社交聊天电商领域均表现强劲",
+        "价格实惠且本地支持响应迅速"
+      ],
+      "considerations": [
+        "全球应用市场规模小于 Shopify",
+        "完整法定账目需要外部财务软件配合"
+      ],
+      "industries": [
+        "D2C 电子商务",
+        "全渠道零售",
+        "餐饮"
+      ],
+      "relatedVneLabel": ""
+    },
+    "vinfast-energy-bess": {
+      "title": "V-Green & VinES 能源存储（越南 EV 充电桩与 BESS）",
+      "originCountry": "越南",
+      "priceNote": "加盟式 EV 充电与商业储能项目（2026 年 12 月）",
+      "shortDesc": "越南最大的电动汽车充电网络（V-Green），覆盖 63 个省份，并搭配本土制造的 LFP 电池组及储能系统。",
+      "tldr": "V-Green 和永昂（Vung Ang）电池制造厂支撑起了越南全国的电动汽车充电网络以及特许加盟充电模式。",
+      "highlights": [
+        "全国网络",
+        "60–250kW 直流快充",
+        "特许加盟模式"
+      ],
+      "specs": [
+        {
+          "label": "充电桩等级",
+          "value": "交流 11kW • 直流 30–250kW"
+        },
+        {
+          "label": "应用场景",
+          "value": "电动汽车、电动踏板车、商业车队"
+        }
+      ],
+      "economicImpact": "为停车场运营商创造了新的经常性充电收入流，同时加速了越南的交通电气化进程。",
+      "pros": [
+        "在越南拥有无与伦比的充电桩密度",
+        "为场地主提供即用型的收益分成加盟模式"
+      ],
+      "considerations": [
+        "生态系统主要针对 VinFast 车队量身定制",
+        "高功率直流充电枢纽需要升级电网变压器"
+      ],
+      "industries": [
+        "绿色交通",
+        "房地产与停车场",
+        "能源"
+      ],
+      "relatedVneLabel": ""
+    },
+    "datbike-quantum-ev": {
+      "title": "Dat Bike Quantum（续航 270 公里的越南高性能电动摩托车）",
+      "originCountry": "越南",
+      "priceNote": "约 1,999 美元（含电池参考价，2026 年 12 月发布）",
+      "shortDesc": "越南制造的电动摩托车，单次充电续航里程达 270 公里，峰值电机功率 7,000W，配备 41L 储物空间，支持家用插座 4 小时充满。",
+      "tldr": "Dat Bike Quantum 凭借 270 公里续航和 4 小时家用充电，解决了通勤者和外卖骑手的两轮车里程焦虑问题。",
+      "highlights": [
+        "270 公里续航",
+        "7,000W 电机",
+        "越南制造"
+      ],
+      "specs": [
+        {
+          "label": "电池与续航",
+          "value": "72V 85Ah（约 6.1 kWh），270 公里续航"
+        },
+        {
+          "label": "智能功能",
+          "value": "定速巡航、倒车/推车辅助、App 解锁"
+        }
+      ],
+      "economicImpact": "与燃油踏板车相比，可将日常通勤者和外卖骑手的燃油/维护费用削减约 80%。",
+      "pros": [
+        "同类产品中领先的单次充电实际续航里程",
+        "支持任意标准墙壁插座充电，无换电锁定限制"
+      ],
+      "considerations": [
+        "初始售价（约 2,000 美元）高于入门级燃油踏板车",
+        "服务中心主要集中在越南主要城市"
+      ],
+      "industries": [
+        "绿色交通",
+        "最后一公里配送",
+        "城市通勤"
+      ],
+      "relatedVneLabel": ""
+    },
+    "bkav-ai-camera-edge": {
+      "title": "Bkav AI View（越南制造的边缘 AI 监控摄像机）",
+      "originCountry": "越南",
+      "priceNote": "B2B 与智慧城市项目报价（2026 年 12 月参考）",
+      "shortDesc": "符合 NDAA（国防授权法案）标准的越南产边缘 AI 摄像机，可在设备端直接运行车牌识别、人脸识别和交通分析，无需依赖云端 GPU。",
+      "tldr": "Bkav AI View 通过直接在摄像机的嵌入式 NPU 上运行计算机视觉，大幅降低了中央服务器和带宽成本。",
+      "highlights": [
+        "设备端边缘 AI",
+        "符合 NDAA 标准",
+        "节省 80% 带宽"
+      ],
+      "specs": [
+        {
+          "label": "内置 AI",
+          "value": "车牌识别（LPR）、人数统计、入侵检测、个人防护装备（PPE）检测"
+        },
+        {
+          "label": "安全性",
+          "value": "符合 NDAA 标准的硬件/固件"
+        }
+      ],
+      "economicImpact": "允许工业园区和市政部门部署智能分析，而无需昂贵的中央 GPU 服务器集群。",
+      "pros": [
+        "消除了用于 AI 分析的原始视频流传输瓶颈",
+        "符合 NDAA 供应链合规标准"
+      ],
+      "considerations": [
+        "专注于企业/智慧城市，而非消费级家用摄像头",
+        "警报工作流需要集成 ONVIF/VMS"
+      ],
+      "industries": [
+        "智慧城市",
+        "工业园区",
+        "楼宇安防"
+      ],
+      "relatedVneLabel": ""
+    },
+    "dji-matrice-350-rtk": {
+      "title": "大疆经纬 M350 RTK（大疆 Matrice 350 RTK 企业级激光雷达与测绘无人机）",
+      "originCountry": "中国",
+      "priceNote": "约 10,500 美元起（机身参考价，2026 年 12 月）",
+      "shortDesc": "IP55 级企业无人机平台，载重 2.7 公斤，具备厘米级 RTK 定位，原生支持禅思 L2（Zenmuse L2）激光雷达测绘。",
+      "tldr": "大疆 Matrice 350 RTK 是全球用于厘米级精确激光雷达测绘、摄影测量和电力走廊测绘的主力机型。",
+      "highlights": [
+        "厘米级 RTK",
+        "IP55 防雨防尘",
+        "55 分钟续航"
+      ],
+      "specs": [
+        {
+          "label": "飞行与载重",
+          "value": "最长 55 分钟，2.7 公斤载重（三云台）"
+        },
+        {
+          "label": "图传",
+          "value": "O3 图传企业版 20 公里四天线图传"
+        }
+      ],
+      "economicImpact": "将原本需要数周的地面地形测绘压缩为单日空中激光雷达飞行任务。",
+      "pros": [
+        "支持热插拔双电池，确保飞行间隙航电系统保持在线",
+        "与禅思 L2 激光雷达和 P1 相机无缝集成"
+      ],
+      "considerations": [
+        "搭载激光雷达载荷的完整系统售价超过 25,000 美元",
+        "需要 RTK 基准站或 NTRIP CORS 网络"
+      ],
+      "industries": [
+        "测绘与地理信息系统（GIS）",
+        "民用基础设施",
+        "公用事业"
+      ],
+      "relatedVneLabel": ""
+    },
+    "figure-02-humanoid": {
+      "title": "Figure 02（企业级 AI 人形机器人）",
+      "originCountry": "美国",
+      "priceNote": "企业工厂部署计划（2026 年 12 月）",
+      "shortDesc": "双足 AI 人形机器人，配备 16 自由度灵巧手和视觉-语言-动作（VLA）模型，已在宝马汽车总装线上进行实测。",
+      "tldr": "Figure 02 凭借毫米级精度的金属板件放置能力，弥合了人形机器人研究与汽车制造之间的差距。",
+      "highlights": [
+        "宝马工厂试点",
+        "16 自由度灵巧手",
+        "Helix VLA AI"
+      ],
+      "specs": [
+        {
+          "label": "计算",
+          "value": "3x 车载 AI 计算芯片 + 6 个 RGB 摄像头"
+        },
+        {
+          "label": "操控",
+          "value": "16 自由度双手，可举起重达 25 公斤的物体"
+        }
+      ],
+      "economicImpact": "针对传统固定式机械臂而言结构过于杂乱的柔性汽车制造与物流任务。",
+      "pros": [
+        "视觉-语言-动作（Helix）模型支持实时的抓取错误恢复",
+        "整洁隐蔽的工业级线缆布线"
+      ],
+      "considerations": [
+        "目前仅限于战略企业试点合作伙伴",
+        "作业循环速度仍在不断优化，以接近人类水平"
+      ],
+      "industries": [
+        "汽车制造",
+        "工业物流",
+        "具身智能"
+      ],
+      "relatedVneLabel": ""
+    },
+    "ledger-stax": {
+      "title": "Ledger Stax（曲面电子墨水屏触控硬件钱包）",
+      "originCountry": "法国",
+      "priceNote": "约 399 美元（2026 年 12 月发布时参考价）",
+      "shortDesc": "由托尼·法德尔（Tony Fadell）参与设计的旗舰级冷钱包，采用环绕式曲面电子墨水（E-Ink）触控屏、Qi 无线充电以及磁吸堆叠设计。",
+      "tldr": "Ledger Stax 将 EAL6+ 安全芯片与 3.7 英寸环绕式电子墨水屏及 Qi 无线充电功能完美结合。",
+      "highlights": [
+        "3.7英寸曲面电子墨水屏",
+        "Qi 无线充电",
+        "CC EAL6+ 芯片"
+      ],
+      "specs": [
+        {
+          "label": "显示与电源",
+          "value": "3.7英寸环绕式电子墨水屏 + Qi 无线充电"
+        },
+        {
+          "label": "安全",
+          "value": "ST33K1M5 (CC EAL6+), BLE, USB-C, NFC"
+        }
+      ],
+      "economicImpact": "迎合了高净值自我托管用户以及对最高交易可读性有要求的 Web3 国库需求。",
+      "pros": [
+        "提供最大的电子墨水画布，实现清晰无误的明文签名（Clear Signing）",
+        "常显且可自定义的脊椎标签"
+      ],
+      "considerations": [
+        "相比采用相同安全芯片的 Ledger Flex 贵出 399 美元溢价",
+        "单色灰度电子墨水显示屏"
+      ],
+      "industries": [
+        "高净值自我托管",
+        "Web3 基金",
+        "个人安全"
+      ],
+      "relatedVneLabel": ""
+    },
+    "creality-k2-plus": {
+      "title": "创客空间 K2 Plus 组合版（Creality K2 Plus Combo 350mm³ 多色 CoreXY 3D 打印机）",
+      "originCountry": "中国",
+      "priceNote": "约 1,499 美元（2026 年 12 月发布时组合参考价）",
+      "shortDesc": "350mm³ 封闭式 CoreXY 3D 打印机，打印速度高达 600mm/s，配备主动 60°C 腔体加热以及 16 料盘 CFS 多材料支持。",
+      "tldr": "Creality K2 Plus 将巨大的 350mm³ 加热腔体与 600mm/s 的速度以及 16 色 CFS 自动化系统结合在一起。",
+      "highlights": [
+        "350mm³ 大尺寸打印床",
+        "60°C 加热腔体",
+        "16 色 CFS 系统"
+      ],
+      "specs": [
+        {
+          "label": "打印尺寸与速度",
+          "value": "350mm³ / 600 mm/s (30,000 mm/s²)"
+        },
+        {
+          "label": "材料",
+          "value": "PLA, PETG, ABS, ASA, PA-CF, PPA-CF"
+        }
+      ],
+      "economicImpact": "使打印农场和设计工作室能够一次性整体制造全尺寸外壳和建筑模型。",
+      "pros": [
+        "相比 256mm³ 的同类产品，构建体积显著增大（350mm³）",
+        "主动式腔体加热器减少了工程塑料的翘曲现象"
+      ],
+      "considerations": [
+        "重约 35 公斤，需要稳固的工作台",
+        "固件/软件的打磨略逊于拓竹（Bambu Lab）"
+      ],
+      "industries": [
+        "3D 打印农场",
+        "产品设计",
+        "建筑模型"
+      ],
+      "relatedVneLabel": ""
+    },
+    "solana-firedancer-validator": {
+      "title": "Solana 与 Firedancer（高吞吐量亚秒级账本）",
+      "originCountry": "全球",
+      "priceNote": "开源协议（中位数交易费用约 $0.00025）",
+      "shortDesc": "高性能公共分布式账本技术（DLT），采用并行化海平面（Sealevel）执行引擎和 C/C++ Firedancer 验证节点客户端，实现亚秒级最终确认。",
+      "tldr": "Solana 以亚秒级的确认速度，为高频消费支付、DePIN 传感器网络和机构代币化基金提供强大动力。",
+      "highlights": [
+        "亚秒级最终确认",
+        "Firedancer 客户端",
+        "约 $0.00025 费用"
+      ],
+      "specs": [
+        {
+          "label": "执行",
+          "value": "历史证明（Proof of History） + 并行海平面（Sealevel）"
+        },
+        {
+          "label": "企业级",
+          "value": "SPL Token-2022（机密转账与 KYC）"
+        }
+      ],
+      "economicImpact": "使小额支付和高频 DePIN 物联网遥测技术在公共账本上在经济上具备可行性。",
+      "pros": [
+        "Web2 级别的速度和低于美分的交易成本",
+        "原生支持 Token-2022 合规扩展"
+      ],
+      "considerations": [
+        "对验证节点硬件的内存/CPU 要求较高",
+        "在流量高峰期需要强健的交易优先费重试逻辑"
+      ],
+      "industries": [
+        "支付与 DePIN",
+        "金融科技与稳定币",
+        "数字商业"
+      ],
+      "relatedVneLabel": ""
+    },
+    "ionq-forte-quantum": {
+      "title": "IonQ Forte (Commercial Trapped-Ion Quantum System)",
+      "originCountry": "USA",
+      "priceNote": "Available via AWS Braket, Azure Quantum, & GCP (Dec 2026)",
+      "shortDesc": "Commercial trapped-ion quantum computer (#AQ 36) accessible across AWS, Azure, and Google Cloud for chemistry, ML, and optimization.",
+      "tldr": "IonQ Forte leverages room-temperature trapped-ion qubits with all-to-all connectivity across all three major hyperscale clouds.",
+      "highlights": [
+        "#AQ 36 Commercial",
+        "AWS/Azure/GCP",
+        "All-to-All Qubits"
+      ],
+      "specs": [
+        {
+          "label": "Modality",
+          "value": "Trapped-Ion with Acousto-Optic Deflector"
+        },
+        {
+          "label": "Benchmark",
+          "value": "36 Algorithmic Qubits (#AQ 36)"
+        }
+      ],
+      "economicImpact": "Provides multi-cloud access to high-fidelity quantum optimization and quantum machine learning R&D.",
+      "pros": [
+        "Only quantum hardware available natively on AWS, Azure, and GCP",
+        "All-to-all qubit connectivity reduces SWAP gate overhead"
+      ],
+      "considerations": [
+        "Higher per-shot cloud execution cost than superconducting QPUs",
+        "Still in NISQ scale-up phase"
+      ],
+      "industries": [
+        "Quant Finance",
+        "Chemistry & Auto",
+        "Cloud R&D"
+      ],
+      "relatedVneLabel": ""
+    },
+    "hetzner-cloud-europe": {
+      "title": "Hetzner Cloud (High-Efficiency European Cloud Infrastructure)",
+      "originCountry": "Germany",
+      "priceNote": "From €3.79/month (incl. 20TB traffic — Dec 2026)",
+      "shortDesc": "German cloud and bare-metal provider delivering NVMe compute and 20TB included monthly traffic at roughly one-fifth of hyperscaler prices.",
+      "tldr": "Hetzner Cloud helps SaaS startups and engineering teams cut cloud infrastructure bills by 70–80% with predictable bare-metal and NVMe pricing.",
+      "highlights": [
+        "5x Cost Efficiency",
+        "20TB Traffic Included",
+        "German GDPR"
+      ],
+      "specs": [
+        {
+          "label": "Locations",
+          "value": "Germany, Finland, USA, Singapore"
+        },
+        {
+          "label": "Compute",
+          "value": "AMD EPYC NVMe Cloud & Bare Metal"
+        }
+      ],
+      "economicImpact": "Dramatically improves SaaS gross margins by hosting Docker, Kubernetes, and databases at bare-metal economics.",
+      "pros": [
+        "Unbeatable CPU, NVMe, and egress bandwidth per euro",
+        "Singapore region provides low latency for Southeast Asia"
+      ],
+      "considerations": [
+        "Focused on IaaS rather than hundreds of managed PaaS services",
+        "Strict new-account anti-fraud identity verification"
+      ],
+      "industries": [
+        "SaaS & Startups",
+        "Self-Hosted AI",
+        "Software Engineering"
+      ],
+      "relatedVneLabel": ""
+    },
+    "1password-extended-access": {
+      "title": "1Password Extended Access Management (Zero Trust Device & Credential Security)",
+      "originCountry": "Canada",
+      "priceNote": "From $7.99/user/month (Business Plan — Dec 2026)",
+      "shortDesc": "Enterprise credential, Passkey, and developer secret manager combined with Kolide device posture checks to secure unmanaged Shadow SaaS.",
+      "tldr": "1Password secures the \"access gap\" beyond corporate SSO by governing Passkeys, SSH keys, and device health across every app.",
+      "highlights": [
+        "Passkey & SSH Vault",
+        "Kolide Device Trust",
+        "Shadow SaaS Control"
+      ],
+      "specs": [
+        {
+          "label": "Capabilities",
+          "value": "Passkeys, SSH Agent, CLI Secrets, Device Posture"
+        },
+        {
+          "label": "Encryption",
+          "value": "Zero-Knowledge AES-256 + 128-bit Secret Key"
+        }
+      ],
+      "economicImpact": "Prevents credential stuffing and leaked `.env` API keys across distributed engineering and business teams.",
+      "pros": [
+        "Best-in-class UX drives near-100% employee adoption",
+        "Developer CLI injects secrets into local shells without plaintext `.env`"
+      ],
+      "considerations": [
+        "Per-seat recurring SaaS cost",
+        "Full Kolide device-posture features require higher tiers"
+      ],
+      "industries": [
+        "Software Engineering",
+        "Remote Teams",
+        "All Enterprises"
+      ],
+      "relatedVneLabel": ""
+    },
+    "clickhouse-cloud-analytics": {
+      "title": "ClickHouse Cloud (Real-Time Columnar Analytics & Observability DB)",
+      "originCountry": "USA / Netherlands",
+      "priceNote": "Apache 2.0 Open-Source & Cloud ($300 Free Credits — Dec 2026)",
+      "shortDesc": "Blazing-fast open-source columnar OLAP database querying billions of analytics, telemetry, and financial tick rows in milliseconds.",
+      "tldr": "ClickHouse Cloud powers sub-second user-facing analytics and petabyte-scale log observability at a fraction of legacy warehouse costs.",
+      "highlights": [
+        "Billion-Row <1s SQL",
+        "10x Compression",
+        "Apache 2.0 Core"
+      ],
+      "specs": [
+        {
+          "label": "Architecture",
+          "value": "Columnar OLAP + Vectorized Execution + S3"
+        },
+        {
+          "label": "Integrations",
+          "value": "Kafka, S3, Postgres CDC, Grafana"
+        }
+      ],
+      "economicImpact": "Cuts observability and real-time analytics TCO by 50–80% compared to legacy log platforms and data warehouses.",
+      "pros": [
+        "Unmatched aggregation query speed and storage compression",
+        "Available both as Apache 2.0 self-host and serverless cloud"
+      ],
+      "considerations": [
+        "Not an OLTP transactional database for frequent single-row updates",
+        "Requires thoughtful table sorting-key design"
+      ],
+      "industries": [
+        "Big Data Analytics",
+        "FinTech Telemetry",
+        "Observability & AI"
+      ],
+      "relatedVneLabel": ""
+    },
+    "github-copilot-enterprise": {
+      "title": "GitHub Copilot Enterprise (Multi-Model AI Coding Assistant)",
+      "originCountry": "USA",
+      "priceNote": "Free Tier, Pro $10/mo, Business $19 & Enterprise $39/mo (Dec 2026)",
+      "shortDesc": "Multi-model AI coding assistant integrated across GitHub, VS Code, and JetBrains with autonomous PR reviews, Agent mode, and IP indemnity.",
+      "tldr": "GitHub Copilot leads enterprise engineering adoption with native GitHub PR integration, multi-model choice, and IP indemnity.",
+      "highlights": [
+        "Multi-Model Choice",
+        "Automated PR Review",
+        "IP Indemnity"
+      ],
+      "specs": [
+        {
+          "label": "IDEs",
+          "value": "VS Code, JetBrains, Visual Studio, Xcode"
+        },
+        {
+          "label": "Models",
+          "value": "Claude, OpenAI GPT, Google Gemini"
+        }
+      ],
+      "economicImpact": "Boosts developer task completion by 30–55% while catching security issues automatically in Pull Requests.",
+      "pros": [
+        "Deepest native workflow integration with GitHub PRs and Issues",
+        "Includes Microsoft enterprise IP indemnification"
+      ],
+      "considerations": [
+        "Agentic UX competes closely with Cursor IDE",
+        "Enterprise tier requires GitHub Enterprise Cloud"
+      ],
+      "industries": [
+        "Software Industry",
+        "Banking IT",
+        "Engineering Teams"
+      ],
+      "relatedVneLabel": ""
+    },
+    "vanta-automated-compliance": {
+      "title": "Vanta (Automated Trust Management for SOC 2 & ISO 27001)",
+      "originCountry": "USA",
+      "priceNote": "Startup/Growth Annual SaaS (from ~$7,500/yr — Dec 2026)",
+      "shortDesc": "Automated security compliance platform connecting cloud, GitHub, and HR systems to continuously monitor 1,200+ controls for SOC 2 and ISO 27001.",
+      "tldr": "Vanta cuts SOC 2 and ISO 27001 audit prep from months of spreadsheets to weeks, unlocking enterprise B2B sales.",
+      "highlights": [
+        "Automated SOC 2 / ISO",
+        "Public Trust Center",
+        "24/7 Monitoring"
+      ],
+      "specs": [
+        {
+          "label": "Frameworks",
+          "value": "SOC 2, ISO 27001, HIPAA, GDPR, PCI, NIST AI"
+        },
+        {
+          "label": "Integrations",
+          "value": "350+ automated integrations"
+        }
+      ],
+      "economicImpact": "Eliminates manual compliance spreadsheets and accelerates enterprise B2B security-review deal cycles.",
+      "pros": [
+        "Replaces manual audit screenshots with continuous automated evidence checks",
+        "Includes a customer-facing Trust Center portal"
+      ],
+      "considerations": [
+        "Annual platform cost is separate from external auditor fees",
+        "Best suited for cloud-native SaaS stacks"
+      ],
+      "industries": [
+        "SaaS & IT Outsourcing",
+        "FinTech & AI",
+        "Global B2B Tech"
+      ],
+      "relatedVneLabel": ""
+    }
+  }
+}

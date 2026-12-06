@@ -1,0 +1,1233 @@
+{
+  "categories": {
+    "all": "所有 AI 技能",
+    "nckh-luan-an": "Q1 顶刊研究与博士论文",
+    "khoa-luan-giang-day": "毕业论文与教学",
+    "kinh-te-tai-chinh": "数字经济与金融分析",
+    "blockchain-web3": "区块链、Cardano 与 Web3",
+    "marketing-seo-geo": "数字营销与 SEO/GEO",
+    "vibecode-automation": "氛围编程与自动化",
+    "data-science-ai": "数据科学、AI 与可视化",
+    "career-productivity": "职场发展、演讲汇报与生产力",
+    "powerpoint-slides": "PowerPoint 与幻灯片设计"
+  },
+  "difficultyLabels": {
+    "Cơ bản": "初级",
+    "Trung bình": "中级",
+    "Nâng cao": "高级"
+  },
+  "costLabels": {
+    "free": "免费",
+    "points": "10 VNE 积分",
+    "testnet": "测试网 ¥0"
+  },
+  "faqs": [
+    {
+      "q": "什么是 AI 智能体技能 (SKILL.md)？它与普通提示词有何不同？",
+      "q_vi": "What is an AI Agent Skill (SKILL.md) and how does it differ from a normal prompt?",
+      "a": "AI 智能体技能是一个模块化的能力包（包含 SKILL.md 指令、参考指南和可选脚本），它允许 Claude Code、Antigravity、Cursor 和 Gemini CLI 等智能体按需加载专业工作流，而不会臃肿上下文窗口。",
+      "a_vi": "An AI Agent Skill is a modular capability package (SKILL.md instructions, reference guides, and optional scripts) that lets agents like Claude Code, Antigravity, Cursor, and Gemini CLI load specialized workflows on demand without bloating the context window."
+    },
+    {
+      "q": "在 VNEconomics 上解锁 AI 技能需要花真金白银吗？",
+      "q_vi": "Does unlocking AI Skills on VNEconomics cost real money?",
+      "a": "不需要。每个技能仅需 10 VNE 积分（零真钱成本）。用户注册即赠 10 VNE 积分，每日自动重置恢复至至少 100 VNE 积分，还可以通过阅读和实战练习赚取额外积分。",
+      "a_vi": "No. Every skill costs 10 VNE Points ($0 real money). Users start with 10 VNE Points, receive a daily reset up to at least 100 VNE Points, and earn extra points through reading and practice."
+    },
+    {
+      "q": "这些开源的国际技能是否经过官方来源的验证？",
+      "q_vi": "Are the open-source international skills verified with official sources?",
+      "a": "是的。所有 18 个国际扩展包均来自官方机构（如 Anthropic、Vercel、Google Gemini、Cloudflare、Cardano Foundation、OpenZeppelin、Trail of Bits）或 GitHub 上星标数极高的顶级开源仓库，并附有通往官方源的直接链接。",
+      "a_vi": "Yes. All 18 international packs come from official organizations (Anthropic, Vercel, Google Gemini, Cloudflare, Cardano Foundation, OpenZeppelin, Trail of Bits) or top-starred GitHub repositories, complete with direct links to the official source."
+    }
+  ],
+  "skills": {
+    "nhan-xet-khoa-luan-ung-dung": {
+      "title": "应用型企业毕业论文评审助手 (Gemini Skill)",
+      "categoryName": "本科毕业论文与教学",
+      "shortDesc": "用于评审应用型企业实习毕业论文（理论 - 实践 - 解决方案）的规则手册与提示词包。",
+      "useCases": [
+        "审查公司诊断与提出的商业解决方案之间的契合度。",
+        "对格式、数据和引文问题的严重程度进行评分。",
+        "为学生生成具体的修改对照表。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分解锁该技能包并下载 .zip 文件。",
+        "解压 SKILL.md 或配置 Gemini Gem 指令。",
+        "上传 Word/PDF 毕业论文初稿。",
+        "运行评审提示词以生成按优先级排序的修改对照表。"
+      ],
+      "faqs": [
+        "哪些专业最适合使用应用型企业毕业论文评审助手？",
+        "它专门为经济学、工商管理、市场营销、金融、会计和电子商务专业撰写应用型企业毕业论文的学生量身定制。"
+      ]
+    },
+    "nhan-xet-khoa-luan-nghien-cuu": {
+      "title": "计量经济学与量化研究毕业论文评审助手",
+      "categoryName": "本科毕业论文与教学",
+      "shortDesc": "评估毕业论文中的研究模型、假设、测量量表、克伦巴赫系数（Cronbach's Alpha）、探索性因子分析（EFA）、回归分析及结构方程模型（SEM）。",
+      "useCases": [
+        "检查研究目标、假设和概念框架之间的连贯性。",
+        "发现对克伦巴赫系数、EFA、方差膨胀因子（VIF）和显著性的误读。",
+        "生成模拟答辩委员会提问。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分解锁并下载 .zip 压缩包。",
+        "将 SKILL.md 加载到你的 AI 智能体中。",
+        "提供第 1-4 章或结果表格。",
+        "请求进行模型、假设和统计审查。"
+      ],
+      "faqs": [
+        "它是否同时支持 SPSS 和 SmartPLS 的输出结果？",
+        "是的。它支持检查 Cronbach's Alpha、KMO、EFA 和多元回归（SPSS），以及外层载荷（Outer Loadings）、AVE、HTMT 和自助法（PLS-SEM）。"
+      ]
+    },
+    "q1-doctoral-dissertation": {
+      "title": "Q1 博士论文与评审专家批判性审阅",
+      "categoryName": "Q1 研究与博士论文",
+      "shortDesc": "在商业与经济学领域，按照 Scopus Q1 期刊标准开发、批判和提升博士开题报告与论文。",
+      "useCases": [
+        "评估理论贡献和研究空白的新颖性。",
+        "检查内生性控制、稳健性检验以及中介/调节效应。",
+        "起草结构化的回复审稿人信函（Response to Reviewers）。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分解锁并下载 q1-doctoral-dissertation.zip。",
+        "将 SKILL.md 解压到你的 Claude Code / Antigravity 技能文件夹中。",
+        "附加你的开题报告或论文手稿章节。",
+        "接收逐项标准的 Q1 批判性评审报告。"
+      ],
+      "faqs": [
+        "该技能既能评审 Q1 期刊论文手稿，也能评审博士开题报告吗？",
+        "是的。其评估标准同时契合博士开题答辩委员会和 Scopus Q1 同行评审的评分标准。"
+      ]
+    },
+    "research-gap-finder": {
+      "title": "研究空白发现器与 Q1 压力测试",
+      "categoryName": "Q1 研究与博士论文",
+      "shortDesc": "通过 3 项严格测试（“那又怎样”、行话重叠、可行性）来发现、分类和压力测试研究空白。",
+      "useCases": [
+        "挖掘 3-5 个有文献支撑的研究空白候选。",
+        "消除冗余的构念重叠。",
+        "建议经过验证的量表和学术问题陈述。"
+      ],
+      "steps": [
+        "解锁并下载 research-gap-finder.zip。",
+        "将 SKILL.md 加载到具备搜索功能的智能体中。",
+        "通过 3 项压力测试评估候选空白。",
+        "为你的开题报告选择最强的概念模型。"
+      ],
+      "faqs": [
+        "为什么该技能将“从未在X国研究过”作为单一空白予以驳回？",
+        "Q1 期刊会拒绝纯语境类空白。该技能指导你将区域背景构建为具有理论意义的调节变量或边界条件。"
+      ]
+    },
+    "citation-integrity-check": {
+      "title": "引文完整性与防幻觉审计",
+      "categoryName": "Q1 研究与博士论文",
+      "shortDesc": "审查每条引文是否存在、是否与作者/年份元数据匹配，以及是否真正支持所附论点。",
+      "useCases": [
+        "对照 Crossref/DOI 交叉核对论文标题、作者、年份和出处。",
+        "标记被错误归属于无关研究的论点。",
+        "发现需要进行一手验证的二级引用。"
+      ],
+      "steps": [
+        "解锁并下载 citation-integrity-check.zip。",
+        "粘贴带有内联引文的论点和参考文献列表。",
+        "检查被标记为可疑的项目。",
+        "替换为经 DOI 验证的 Q1 来源。"
+      ],
+      "faqs": [
+        "它是如何捕捉脱离上下文使用的真实引文的？",
+        "它会将你的手稿句子与被引论文的摘要和实证发现进行对比，即使 DOI 是真实的，也能标记出不匹配之处。"
+      ]
+    },
+    "ra-soat-trich-dan-apa": {
+      "title": "APA 7 版引文与参考文献审计工具",
+      "categoryName": "本科毕业论文与教学",
+      "shortDesc": "规范 APA 第 7 版格式，并验证正文内引文与参考文献列表之间 100% 的一一对应关系。",
+      "useCases": [
+        "验证正文引文与参考文献列表之间严格的一一对应关系。",
+        "规范政府报告和期刊 DOI。",
+        "按字母顺序排列参考文献，以便进行悬挂缩进导出。"
+      ],
+      "steps": [
+        "解锁并下载 ra-soat-trich-dan-apa.zip。",
+        "复制正文引文和参考文献。",
+        "应用逐行修正。",
+        "在 Word 中设置悬挂缩进。"
+      ],
+      "faqs": [
+        "它能否检测出在参考文献列表中缺失的孤立引文？",
+        "是的。它会输出两个独立的列表：在参考文献列表中缺失的正文引文，以及未被使用的参考文献条目。"
+      ]
+    },
+    "academic-english-check": {
+      "title": "学术英语语体与语气润色工具",
+      "categoryName": "Q1 期刊研究与博士论文",
+      "shortDesc": "为期刊论文润色学术英语语体，去除对话式语气和 AI 刻板套话。",
+      "useCases": [
+        "润色摘要、引言和讨论部分。",
+        "用正式的学术表达替换非正式习语。",
+        "校准语气（使用 suggest、indicate 而非 prove）。"
+      ],
+      "steps": [
+        "解锁并下载 academic-english-check.zip。",
+        "粘贴论文的一个小节。",
+        "对比建议的重写版本并选择最贴切的一版。"
+      ],
+      "faqs": [
+        {
+          "q": "重写会改变我的统计学结论吗？",
+          "a": "不会。该技能严格强制保留所有变量、统计系数和因果边界。"
+        }
+      ]
+    },
+    "phan-bien-de-tai-nckh": {
+      "title": "机构科研项目评审专家（5章）",
+      "categoryName": "本科毕业论文与教学",
+      "shortDesc": "生成逐页错误表格（位置、缺陷、根本原因、修复方案）及 Python 结构扫描脚本。",
+      "useCases": [
+        "创建结构化的逐页错误追踪表。",
+        "运行 Python 脚本验证标题层级和引用密度。",
+        "预判 5-7 个评审委员会的提问。"
+      ],
+      "steps": [
+        "解锁并下载 phan-bien-de-tai-nckh.zip。",
+        "上传研究报告初稿。",
+        "按顺序解决被标记的问题。"
+      ],
+      "faqs": [
+        {
+          "q": "包含的 Python 脚本有什么作用？",
+          "a": "它在 AI 进行深入定性评审之前，扫描各章节的标题编号一致性和引用分布情况。"
+        }
+      ]
+    },
+    "doi-chieu-tai-lieu-paper": {
+      "title": "论文与开题报告矩阵交叉检查器",
+      "categoryName": "Q1 期刊研究与博士论文",
+      "shortDesc": "快速总结 PDF 论文，并将其中的构念、量表或矛盾点映射到您自己的研究中。",
+      "useCases": [
+        "总结研究背景、样本、方法和关键发现。",
+        "识别可迁移的构念/量表与不可迁移的研究空白。",
+        "突出假设矛盾点以构建讨论框架。"
+      ],
+      "steps": [
+        "解锁并下载 doi-chieu-tai-lieu-paper.zip。",
+        "将您的简短开题摘要与目标 PDF 一起粘贴。",
+        "将结构化对比记录到您的综合矩阵中。"
+      ],
+      "faqs": [
+        {
+          "q": "我应该在毕业论文的哪个阶段使用此技能？",
+          "a": "在构建文献综述矩阵以及为研究方法选择经过验证的测量量表时使用。"
+        }
+      ]
+    },
+    "find-citation-support": {
+      "title": "论点学术来源查找器",
+      "categoryName": "Q1 期刊研究与博士论文",
+      "shortDesc": "查找 Q1 期刊论文、系统评价或世界银行/国际货币基金组织/经合组织报告，以佐证概念性论点。",
+      "useCases": [
+        "从世界银行、国际货币基金组织和联合国贸发会议获取宏观指标来源。",
+        "定位支持假设关系的底层经典论文。"
+      ],
+      "steps": [
+        "解锁并下载 find-citation-support.zip。",
+        "标记初稿中缺乏支撑的论点。",
+        "检查原始 DOI 并插入 APA 7 格式引用。"
+      ],
+      "faqs": [
+        {
+          "q": "这与引用完整性检查（Citation Integrity Check）有什么区别？",
+          "a": "来源查找器为未支撑的论点发现新的权威参考文献，而完整性检查则审计初稿中现有的参考文献。"
+        }
+      ]
+    },
+    "create-word-academic-doc": {
+      "title": "学术 Microsoft Word (.docx) 生成器",
+      "categoryName": "本科毕业论文与教学",
+      "shortDesc": "排版结构化的 .docx 文件，包含学术封面、APA 无边框表格、文本提示框和悬挂缩进。",
+      "useCases": [
+        "将毕业论文开题报告导出为干净的 .docx 文件。",
+        "使用结构化排版格式化执行摘要。"
+      ],
+      "steps": [
+        "解锁并下载 create-word-academic-doc.zip。",
+        "准备 Markdown 或文本初稿。",
+        "调用该技能生成并检查 .docx 输出。"
+      ],
+      "faqs": [
+        {
+          "q": "生成的表格是否遵循 APA 7 仅保留横线边框的规则？",
+          "a": "是的。包含的 build_docx.py 脚本强制使用干净的水平页眉/页脚边框，不带垂直网格线。"
+        }
+      ]
+    },
+    "k-dense-scientific-agent-skills": {
+      "title": "科研智能体技能库（177+ 项研究技能）",
+      "categoryName": "Q1 期刊研究与博士论文",
+      "shortDesc": "顶尖开源科研技能库（约 58.9K Star，MIT 协议），包含 177+ 项经验证的文献综述、统计和科学写作技能。",
+      "useCases": [
+        "综合多源文献并构建结构化证据矩阵。",
+        "在 Python/R 中运行统计分析和科学数据可视化。",
+        "标准化手稿起草和同行评审准备工作。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分解锁，获取官方 GitHub 链接和 CLI 命令。",
+        "运行 `npx skills add K-Dense-AI/scientific-agent-skills` 或克隆仓库。",
+        "将目标技能文件夹复制到 `.claude/skills/` 或 `.gemini/skills/` 中。",
+        "在数据分析或手稿起草过程中直接调用。"
+      ],
+      "faqs": [
+        {
+          "q": "K-Dense 科研智能体技能库对学术研究是免费的吗？",
+          "a": "是的。它在 GitHub 上采用宽松的 MIT 许可证发布，可用于学术和商业用途。"
+        },
+        {
+          "q": "哪些 AI 智能体支持此仓库？",
+          "a": "它原生支持 Claude Code、Cursor、Antigravity、OpenAI Codex 和 Gemini CLI。"
+        }
+      ]
+    },
+    "orchestra-ai-research-skills": {
+      "title": "AI Research Skills (Orchestra Research)",
+      "categoryName": "Q1 研究与博士论文",
+      "shortDesc": "包含约 14.9K Stars（MIT 协议）的开源 AI 研究与工程技能综合库，适用于系统化实验与报告编写。",
+      "useCases": [
+        "为数字经济和金融预测模型设计可复现的基准测试。",
+        "规范训练、评估以及消融实验的日志记录。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分解锁并查看官方 GitHub 源码。",
+        "通过 CLI 安装或复制所需的 SKILL.md 模块。",
+        "在设计实验或起草方法论章节时调用。"
+      ],
+      "faqs": [
+        {
+          "q": "Orchestra AI Research Skills 是为谁设计的？",
+          "q_alt": "Who is Orchestra AI Research Skills built for?",
+          "a": "从事人工智能、机器学习、自然语言处理以及计量经济学研究的研究人员、博士生和数据科学家。"
+        }
+      ]
+    },
+    "research-paper-writing-skills": {
+      "title": "Research Paper Writing Skills (彭思达教授)",
+      "categoryName": "Q1 研究与博士论文",
+      "shortDesc": "改编自彭思达教授（Prof. Peng Sida）笔记、适用于 Codex、Claude Code 和 Gemini 的精选学术论文写作技能包（约 8.6K Stars）。",
+      "useCases": [
+        "从第一段开始构建极具吸引力的摘要和引言。",
+        "清晰地呈现实证表格和讨论要点。"
+      ],
+      "steps": [
+        "解锁以显示 GitHub 源码链接和安装命令。",
+        "将 SKILL.md 写作规则加载到你的智能体中。",
+        "提供核心发现以支撑论文的各个章节。"
+      ],
+      "faqs": [
+        {
+          "q": "这个技能解决了什么核心写作缺陷？",
+          "q_alt": "What core writing flaw does this skill solve?",
+          "a": "它修复了那些焦点模糊的引言以及仅罗列数字却不解释其作用机制的结果部分。"
+        }
+      ]
+    },
+    "economics-research-claude-skills": {
+      "title": "Economics & Finance Research Skills (Adrien Matray 教授)",
+      "categoryName": "Q1 研究与博士论文",
+      "shortDesc": "为实证经济学家量身定制的技能：Stata 代码审计（/audit-code）、同行评审模拟以及 LaTeX 引用核实。",
+      "useCases": [
+        "对 Stata `.do` 脚本进行审计，检查宏错误、硬编码路径和未使用的变量。",
+        "模拟“编辑 + 2 位审稿人”对实证识别过程的同行评审。",
+        "交叉核对 `.tex` 手稿中的论点与引用对。"
+      ],
+      "steps": [
+        "解锁以访问 Adrien Matray 官方 GitHub 仓库。",
+        "克隆仓库并将技能放置在 `~/.claude/skills/` 目录下。",
+        "在你的项目中运行 `/audit-code` 或 `/simulate-referee`。"
+      ],
+      "faqs": [
+        {
+          "q": "这个技能可以审计 Stata .do 文件吗？",
+          "q_alt": "Can this skill audit Stata .do files?",
+          "a": "可以。`/audit-code` 命令会系统性地检查 Stata 脚本中的宏定义、路径一致性和无效变量。"
+        }
+      ]
+    },
+    "anthropic-docx-coauthoring": {
+      "title": "Anthropic 官方 DOCX 与文档协同创作",
+      "categoryName": "本科毕业论文与教学",
+      "shortDesc": "Anthropic 官方技能（约 202K Stars），用于创建/编辑 Word (.docx) 文件和结构化文档协同创作。",
+      "useCases": [
+        "创建、编辑和格式化复杂的 `.docx` 表格与布局。",
+        "遵循针对开题报告和技术规范的三阶段协同创作工作流。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分访问 `anthropics/skills`。",
+        "安装 `docx` 和 `doc-coauthoring` 技能。",
+        "在起草或导出 `.docx` 交付物时调用。"
+      ],
+      "faqs": [
+        {
+          "q": "为什么 anthropics/skills 拥有超过 200,000 个 Star？",
+          "q_alt": "Why does anthropics/skills have over 200,000 stars?",
+          "a": "它是 Anthropic 的官方参考仓库，确立了 SKILL.md 标准，并包含了经过实战检验的办公文档工作流。"
+        }
+      ]
+    },
+    "anthropic-pptx-pdf-academic": {
+      "title": "Anthropic 官方演示文稿 (PPTX) 与 PDF 工具包",
+      "categoryName": "PowerPoint 与幻灯片设计",
+      "shortDesc": "Anthropic 官方技能（约 202K Stars），用于从学术 PDF 中提取表格并生成干净美观的 PowerPoint (.pptx) 毕业答辩幻灯片。",
+      "useCases": [
+        "生成毕业答辩、学术讲座和高管汇报的 PowerPoint 幻灯片。",
+        "从年报和 PDF 论文中提取结构化表格。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分查看 `anthropics/skills`。",
+        "安装 `pptx` 和 `pdf` 技能文件夹。",
+        "提供源文本或 PDF 并请求生成 12 页的演示文稿。"
+      ],
+      "faqs": [
+        {
+          "q": "PDF 技能能否处理多栏排版的学术论文？",
+          "q_alt": "Does the PDF skill handle multi-column academic papers?",
+          "a": "可以。它指定了具备版面感知能力提取工作流，以保持栏目的阅读顺序和表格结构。"
+        }
+      ]
+    },
+    "anthropic-financial-services": {
+      "title": "Anthropic 金融服务套件（DCF、可比公司、权益研究）",
+      "categoryName": "数字经济与金融分析",
+      "shortDesc": "Anthropic 官方金融套件（约 41.5K Stars，Apache-2.0 协议），用于三张报表模型、DCF 估值、可比公司分析和权益研究。",
+      "useCases": [
+        "构建集成的三张报表金融模型。",
+        "运行现金流折现（`/dcf`）和可比公司（`/comps`）估值。",
+        "起草财报更新（`/earnings`）和权益研究备忘录。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分访问 `anthropics/financial-services`。",
+        "在 Claude Code 或 Antigravity 中安装 `financial-analysis` 插件。",
+        "对目标公司财报运行 `/dcf` 或 `/comps`。"
+      ],
+      "faqs": [
+        {
+          "q": "这个套件可以为美国以外的公司建模吗？",
+          "q_alt": "Can this suite model companies outside the US?",
+          "a": "可以。DCF、WACC 和 EV/EBITDA 可比公司框架是通用的——只需提供当地货币的财务报表即可。"
+        }
+      ]
+    },
+    "anthropic-xlsx-financial-modeler": {
+      "title": "Anthropic 官方电子表格与 XLSX 建模工具",
+      "categoryName": "数字经济与财务分析",
+      "shortDesc": "Anthropic 官方 Excel 技能（约 202K 星标），强制执行动态公式（=SUM、=NPV、=IRR），消除 #REF! 错误并保持整洁格式。",
+      "useCases": [
+        "清理原始调研或会计导出的 `.csv`/`.xlsx` 文件。",
+        "构建计算 NPV、IRR 及敏感性分析的 5 年期项目现金流模型。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分即可在 GitHub 上访问 `skills/xlsx`。",
+        "将 `SKILL.md` 添加到您的数据工作区中。",
+        "生成并审核您的 `.xlsx` 工作簿。"
+      ],
+      "faqs": [
+        {
+          "q": "该技能可防止 AI 在电子表格中犯什么常见错误？",
+          "a": "它能阻止智能体在单元格中硬编码计算出的数字，转而编写实时的 `=SUM()` 和 `=NPV()` 公式。"
+        }
+      ]
+    },
+    "business-cfo-commercial-skills": {
+      "title": "商业、CFO 与商业咨询技能",
+      "categoryName": "数字经济与财务分析",
+      "shortDesc": "包含 410 多个智能体技能库（约 30.6K 星标，MIT 协议），涵盖 CFO 财务、业务运营、商业战略与合规性。",
+      "useCases": [
+        "从 CFO 的角度评估 SaaS 和企业单位经济效益。",
+        "构建商业 KPI、运营手册和风险核对清单。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分以查看代码仓库链接和安装命令。",
+        "浏览“财务 / C 级高管咨询”文件夹。",
+        "将选定的 `SKILL.md` 文件加载到您的智能体中。"
+      ],
+      "faqs": [
+        {
+          "q": "该代码仓库是否适用于 Gemini CLI 和 Cursor？",
+          "a": "是的。它针对跨工具兼容性进行了格式化，支持 Claude Code、Cursor、Gemini CLI、Codex 和 Antigravity。"
+        }
+      ]
+    },
+    "trailofbits-web3-security": {
+      "title": "Trail of Bits 安全与智能合约审计",
+      "categoryName": "区块链、Cardano 与 Web3",
+      "shortDesc": "来自顶尖网络安全公司 Trail of Bits 的 85+ 个经过生产环境验证的安全技能（约 8.5K 星标），用于智能合约审计。",
+      "useCases": [
+        "构建威胁模型并检查重入攻击（Reentrancy）、访问控制以及整型转型问题。",
+        "集成静态分析（Slither）和基于属性的安全测试。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分以访问 `trailofbits/skills`。",
+        "通过插件/CLI 安装，或将审计技能复制到您的代码仓库中。",
+        "对测试网智能合约运行安全审查。"
+      ],
+      "faqs": [
+        {
+          "q": "Trail of Bits 是谁？",
+          "a": "Trail of Bits 是一家行业领先的网络安全和区块链审计公司，备受各大主流协议和基础设施团队的信赖。"
+        }
+      ]
+    },
+    "cardano-foundation-dev-skills": {
+      "title": "Cardano 基金会与 MeshJS 开发技能（Aiken / CIP-1694）",
+      "categoryName": "区块链、Cardano 与 Web3",
+      "shortDesc": "Cardano 基金会与 MeshJS 官方技能，适用于 Aiken / Plutus V3 验证器、eUTxO 交易以及 CIP-1694 治理。",
+      "useCases": [
+        "搭建 Aiken 验证器和 MeshTxBuilder TypeScript 链下代码脚手架。",
+        "在预发布测试网（Preprod Testnet）上测试 eUTxO 铸造策略和 CIP-30 签名。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分以查看 Cardano 基金会和 MeshJS 的官方链接。",
+        "通过 `npx skills add MeshJS/skills` 安装或克隆 `cardano-dev-skills`。",
+        "在预发布测试网（Preprod Testnet）上安全地构建和测试 Aiken 合约。"
+      ],
+      "faqs": [
+        {
+          "q": "为什么 Cardano 开发需要专属的智能体技能？",
+          "a": "由于快速的康威时代（Conway-era）升级（Plutus V3、CIP-1694）以及 Aiken/MeshJS API 的更改，通用大语言模型（LLM）在缺乏基础技能支持的情况下，往往会输出过时的语法。"
+        }
+      ]
+    },
+    "openzeppelin-pashov-solidity-audit": {
+      "title": "OpenZeppelin 与 Pashov Solidity 安全套件",
+      "categoryName": "区块链、Cardano 与 Web3",
+      "shortDesc": "结合了官方 OpenZeppelin 合约技能与 Pashov 审计集团（约 1.3K 星标）的 Solidity 审计工作流。",
+      "useCases": [
+        "使用 OpenZeppelin 标准实现安全的 ERC-20/ERC-721 合约。",
+        "审计代理升级（Proxy Upgrades）、签名随机数（Nonces）和访问控制。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分以访问 OpenZeppelin 和 Pashov 代码仓库。",
+        "通过 `npx skills add OpenZeppelin/openzeppelin-skills` 进行安装。",
+        "在您的 IDE 中审计 Solidity 合约。"
+      ],
+      "faqs": [
+        {
+          "q": "OpenZeppelin 技能涵盖哪些标准？",
+          "a": "它涵盖 ERC-20、ERC-721、AccessControl、ERC-7201 命名空间代理存储以及安全的初始化器模式。"
+        }
+      ]
+    },
+    "coreyhaines-marketing-skills": {
+      "title": "营销与增长工程技能（CRO、文案、漏斗）",
+      "categoryName": "数字营销与 SEO/GEO",
+      "shortDesc": "GitHub 上最大的营销智能体技能包（约 63.4K 星标，MIT 协议），涵盖转化率优化（CRO）、文案写作、定价心理学和增长漏斗。",
+      "useCases": [
+        "使用转化率优化（CRO）框架审核着陆页。",
+        "编写高转化率的文案和生命周期邮件序列。",
+        "设计定价阶梯与市场进入（GTM）发布漏斗。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分以访问 `coreyhaines31/marketingskills`。",
+        "通过 `npx skills add coreyhaines31/marketingskills` 进行安装。",
+        "调用文案写作、CRO 或发布战略模块。"
+      ],
+      "faqs": [
+        {
+          "q": "非开发者可以使用 coreyhaines31/marketingskills 吗？",
+          "a": "可以。您可以将任何 `SKILL.md` 文件直接复制到 Claude Projects、Gemini Gems 或自定义 GPT 指令中。"
+        }
+      ]
+    },
+    "claude-universal-seo-geo-aeo": {
+      "title": "通用 SEO + GEO/AEO 审计套件（26 个子技能）",
+      "categoryName": "数字营销与 SEO/GEO",
+      "shortDesc": "全面的 SEO 技能套件（约 33.3K 星标，MIT 协议），包含 26 个子技能，涵盖技术 SEO、E-E-A-T、JSON-LD Schema 和 llms.txt。",
+      "useCases": [
+        "审计技术 SEO、内部链接和 E-E-A-T 权威信号。",
+        "生成并验证 JSON-LD（`Article`、`FAQPage`、`SoftwareApplication`）。",
+        "验证 `llms.txt` 以及 AI 搜索爬虫的就绪状态。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分解锁以访问 `AgriciDaniel/claude-seo`。",
+        "安装到 Claude Code 或 Antigravity 中。",
+        "对目标 URL 运行全站 SEO/GEO/AEO 审计。"
+      ],
+      "faqs": [
+        {
+          "q": "GEO 和 AEO 与传统 SEO 有何不同？",
+          "a": "SEO 在搜索页面上对链接进行排名；AEO 针对直接答案框和 FAQ/HowTo 结构化数据；GEO 则为在 ChatGPT、Perplexity 和 AI 概述（AI Overviews）中的引用优化实体权威性和事实密度。"
+        }
+      ]
+    },
+    "geo-seo-ai-search-optimizer": {
+      "title": "GEO 优先的 AI 搜索优化（ChatGPT 与 Perplexity）",
+      "categoryName": "数字营销与 SEO/GEO",
+      "shortDesc": "专注于 GEO 的技能（约 12K 星标，MIT 协议），用于评估 AI 可引用性、审计 AI 爬虫（GPTBot、PerplexityBot）并提升 AI 搜索可见性。",
+      "useCases": [
+        "为文章的可引用性和事实密度评分。",
+        "检查 `robots.txt` 中对 GPTBot、ClaudeBot 和 PerplexityBot 的访问权限。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分解锁以访问 `zubair-trabzada/geo-seo-claude`。",
+        "克隆仓库并运行安装脚本。",
+        "审计目标域名或支柱文章。"
+      ],
+      "faqs": [
+        {
+          "q": "为了 GEO，应该在 robots.txt 中允许哪些 AI 爬虫？",
+          "a": "主要爬虫包括 Google-Extended、GPTBot、OAI-SearchBot、ChatGPT-User、PerplexityBot 和 ClaudeBot。"
+        }
+      ]
+    },
+    "obra-superpowers-workflow": {
+      "title": "超级力量智能体编码方法论（TDD + 计划）",
+      "categoryName": "氛围编程与自动化",
+      "shortDesc": "全球排名第一的编码智能体方法论（约 329.9K 星标，100 万+ 安装，MIT 协议）：在交付前强制执行头脑风暴、规格说明、TDD 和自我评审。",
+      "useCases": [
+        "通过“头脑风暴 -> 规格说明 -> TDD -> 代码评审”构建复杂功能。",
+        "在各模块之间干净利落地协调子智能体，且不会引入回归问题。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分查看 `obra/superpowers`。",
+        "通过插件市场或 `npx skills add obra/superpowers` 进行安装。",
+        "以头脑风暴和规格规划开启每一个新功能。"
+      ],
+      "faqs": [
+        {
+          "q": "为什么氛围编程（Vibe Coding）初学者应该使用 Superpowers？",
+          "a": "默认的 AI 智能体在没有测试的情况下往往会仓促进行修改。Superpowers 从一开始就强制执行结构化规划和 TDD 验证。"
+        }
+      ]
+    },
+    "ui-ux-pro-max-design": {
+      "title": "UI/UX Pro Max 设计智能",
+      "categoryName": "氛围编程与自动化",
+      "shortDesc": "设计智能技能（约 155.9K 星标，MIT 协议），用于打造清晰的排版、颜色令牌和布局，摆脱通用的 AI 模板模式。",
+      "useCases": [
+        "设计 SaaS 仪表盘、金融数据中心和市场。",
+        "强制执行明/暗模式对比度以及响应式移动端网格。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分以访问 `nextlevelbuilder/ui-ux-pro-max-skill`。",
+        "安装到你的编码智能体中。",
+        "指定你的领域并在编码前应用设计令牌。"
+      ],
+      "faqs": [
+        {
+          "q": "哪些前端技术栈与 UI/UX Pro Max 配合得最好？",
+          "a": "它针对 Tailwind CSS、React、Next.js 和现代 HTML/CSS 进行了优化。"
+        }
+      ]
+    },
+    "vercel-gemini-cloudflare-skills": {
+      "title": "官方云与 AI SDK 套件（Vercel + Gemini + Cloudflare）",
+      "categoryName": "氛围编程与自动化",
+      "shortDesc": "来自 Vercel（约 35K 星标）、Google Gemini（约 4.9K 星标）和 Cloudflare（约 3.5K 星标）的三个官方厂商技能套件。",
+      "useCases": [
+        "优化 React/Next.js 性能和 Vercel 部署。",
+        "集成当前的 Google Gemini API（`@google/genai` / `google-genai`）模式。",
+        "配置 Cloudflare Workers、R2、D1 和边缘缓存。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分查看所有 3 个官方 GitHub 仓库。",
+        "通过 `npx skills add <owner/repo>` 进行安装。",
+        "使用当前 SDK 的最佳实践进行构建和部署。"
+      ],
+      "faqs": [
+        {
+          "q": "Google Gemini 和 Cloudflare 的仓库链接是单独包含的吗？",
+          "a": "是的。除了 `vercel-labs/agent-skills` 之外，解锁后的资源部分还提供了通往 `google-gemini/gemini-skills` 和 `cloudflare/skills` 的直接链接。"
+        }
+      ]
+    },
+    "phd-proposal-review": {
+      "title": "博士研究开题报告压力测试（Q1 标准）",
+      "categoryName": "Q1 研究与博士论文",
+      "shortDesc": "对博士研究开题报告进行评估和压力测试，涵盖研究空白、研究问题、概念模型和方法论。",
+      "useCases": [
+        "审计研究空白、研究问题和概念模型之间的一致性。",
+        "发现委员会对内生性（Endogeneity）或共同方法偏差（Common Method Bias）的质疑漏洞。",
+        "生成带有强有力应对策略的模拟答辩问题。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分并下载 phd-proposal-review.zip。",
+        "将 SKILL.md 解压到 Claude Skills、Gemini Skills 或 ChatGPT Projects 中。",
+        "附加你的博士生开题报告草案并运行压力测试。"
+      ],
+      "faqs": [
+        {
+          "q": "这与 Q1 博士论文（Q1 Doctoral Dissertation）有何不同？",
+          "a": "博士研究开题报告压力测试专门侧重于开题阶段（空白论证、可行性、模型设计），而 Q1 博士论文则涵盖完整章节和期刊同行评审回复。"
+        }
+      ]
+    },
+    "imbad-academic-research-skills": {
+      "title": "学术研究流程（研究 -> 写作 -> 评审）",
+      "categoryName": "Q1 研究与博士论文",
+      "shortDesc": "高星研究套件（~59.1K Stars）：苏格拉底式规划（/ars-plan）、个人语调校准以及防幻觉引用关卡。",
+      "useCases": [
+        "通过苏格拉底式提问来规划学术论文。",
+        "强制执行引用验证并保持你真实的学术语调。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分以访问 `Imbad0202/academic-research-skills`。",
+        "通过 `npx skills add Imbad0202/academic-research-skills` 安装，或者复制 SKILL.md。",
+        "在生成稿件正文之前运行规划步骤。"
+      ],
+      "faqs": [
+        {
+          "q": "本科生可以将其用于毕业论文吗？",
+          "a": "可以。学生可以将苏格拉底式大纲和文献连贯性检查应用于其文献综述章节。"
+        }
+      ]
+    },
+    "k-dense-scientific-writer": {
+      "title": "科学作家与 LaTeX 引用流程（K-Dense AI）",
+      "categoryName": "Q1 研究与博士论文",
+      "shortDesc": "由 K-Dense AI 开发的通用科学写作工具（~2.6K Stars, MIT），结合了文献提取、经核实的引用以及 LaTeX 输出。",
+      "useCases": [
+        "用干净的 LaTeX 起草 IMRAD 科学手稿。",
+        "管理和验证学术书目。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分以访问 `K-Dense-AI/claude-scientific-writer`。",
+        "安装插件或将写作指令加载到你的工作区中。",
+        "提供大纲和实证研究结果以起草手稿。"
+      ],
+      "faqs": [
+        {
+          "q": "Scientific Writer 与 177 个科学智能体技能有何不同？",
+          "a": "177 技能包专注于领域工具和数据分析，而 Scientific Writer 专注于手稿结构、引用依据和 LaTeX 编辑。"
+        }
+      ]
+    },
+    "claude-prism-latex-workspace": {
+      "title": "Claude Prism：离线 LaTeX + Python 科学工作区",
+      "categoryName": "Q1 研究与博士论文",
+      "shortDesc": "离线优先的科学写作工作区（~1.8K Stars, MIT），集成了 LaTeX、Python 和 100 多个本地研究技能。",
+      "useCases": [
+        "运行 Python 统计脚本并将表格直接嵌入 LaTeX 中。",
+        "离线管理多章博士论文。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分以查看 `delibae/claude-prism`。",
+        "克隆仓库并按照本地设置说明（README）操作。",
+        "在 Claude Code 或 Antigravity 中打开你的研究工作区。"
+      ],
+      "faqs": [
+        {
+          "q": "非 LaTeX 用户仍然可以从中受益吗？",
+          "a": "你可以为其提取适用于 Gemini 或 ChatGPT 的模块化研究技能，尽管运行完整的本地工作区最好具备基本的 LaTeX 熟悉度。"
+        }
+      ]
+    },
+    "paper-skill-sci-ieee-nature": {
+      "title": "SCI / IEEE / Nature 手稿写作与回复（Rebuttal）包",
+      "categoryName": "Q1 研究与博士论文",
+      "shortDesc": "适用于 SCI、IEEE 和 Nature 系列期刊的学术写作、润色、翻译和同行评审回复技能包。",
+      "useCases": [
+        "构建严密的缺口链（gap-chain）引言。",
+        "将摘要精简至严格的 IEEE/Nature 字数限制内。",
+        "起草逐条的同行评审回复信（Reviewer Rebuttal letters）。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分以访问 `cLin-c/paper-skill` 和 `SyntaxSmith/nature-writing-skill`。",
+        "通过命令行（CLI）安装或将 SKILL.md 加载到 Gemini Skills / ChatGPT Projects 中。",
+        "按顺序提交各章节以进行结构性质疑和润色。"
+      ],
+      "faqs": [
+        {
+          "q": "它包含回复审稿人的模板吗？",
+          "a": "包含。它包括引用了确切行号和页码修改的结构化逐条回复工作流。"
+        }
+      ]
+    },
+    "ngtiendong-research-agent-skill": {
+      "title": "硕士与博士研究导师（创新性关卡与评审）",
+      "categoryName": "Q1 研究与博士论文",
+      "shortDesc": "面向硕博学生的人机协同研究技能（MIT），具有创新性关卡（Novelty Gates）、数学形式化和审稿人模拟功能。",
+      "useCases": [
+        "通过创新性关卡压力测试选题的原创性。",
+        "规划实验风险并根据一手来源验证每一项声称。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分以访问 `ngtiendong/Academic-Research-Agent-Skill`。",
+        "通过 `npx skills add` 安装或将 SKILL.md 粘贴到你的网页端 AI 中。",
+        "从文献依据到审稿人模拟按顺序推进。"
+      ],
+      "faqs": [
+        {
+          "q": "创新性关卡是如何运作的？",
+          "a": "智能体将你的想法与最近的最密切研究进行对比，标记重叠部分，并要求在推进之前进行清晰的差异化区分。"
+        }
+      ]
+    },
+    "kalaris-research-co-scientist": {
+      "title": "研究联合科学家（280+ 研究与综合技能）",
+      "categoryName": "Q1 研究与博士论文",
+      "shortDesc": "280 多个开源智能体技能，适用于文献综述、假设形成、实验设计、数据分析和同行评审。",
+      "useCases": [
+        "构建有理论依据的可检验假设。",
+        "在长篇研究中维护项目记忆并验证引用。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分以查看 GitHub 链接和命令行（CLI）指令。",
+        "运行 `npx skills add KalarisLabs/research-agent-skills` 或复制目标模块。",
+        "从假设设计到数据分析进行系统化应用。"
+      ],
+      "faqs": [
+        {
+          "q": "它支持长期研究项目记忆吗？",
+          "a": "支持。它包含项目记忆结构，以便智能体在不同会话之间保留已锁定的假设和变量。"
+        }
+      ]
+    },
+    "obsidian-academic-second-brain": {
+      "title": "Obsidian 官方技能包（第二大脑与学习知识库）",
+      "categoryName": "本科毕业论文与教学",
+      "shortDesc": "官方 Obsidian 技能包（约 55.3K 星标，MIT 协议），指导 AI 智能体掌握用于学习与教学知识库的 Markdown、Obsidian Bases 以及 JSON Canvas。",
+      "useCases": [
+        "将课程讲义幻灯片和 PDF 转换为相互关联的 Markdown 学习笔记。",
+        "为毕业论文构建 Obsidian Bases 文献表格。",
+        "为课程和知识框架生成可视化的 JSON Canvas 思维导图。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分即可访问 `obsidianmd/obsidian-skills`。",
+        "在你的知识库中通过 `npx skills add obsidianmd/obsidian-skills` 进行安装。",
+        "让你的智能体综合整理讲座或生成 Canvas 图表。"
+      ],
+      "faqs": [
+        {
+          "q": "非技术专业的学生可以使用 Obsidian 技能吗？",
+          "a": "可以。将 SKILL.md 复制到 Gemini 技能或 Claude Projects 中，即可直接生成整洁的 Markdown 笔记和 `.canvas` 文件。"
+        }
+      ]
+    },
+    "deep-paper-note-obsidian": {
+      "title": "DeepPaperNote：深度论文阅读与知识库链接",
+      "categoryName": "本科毕业论文与教学",
+      "shortDesc": "将密集的学术 PDF 转化为结构化阅读笔记（约 1.46K 星标，MIT 协议），并直接链接到你现有的研究知识库。",
+      "useCases": [
+        "创建结构化的学术阅读笔记（研究问题、数据、方法、局限性）。",
+        "在 Obsidian 研究知识库中交叉链接相关研究。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分即可查看 `917Dhj/DeepPaperNote`。",
+        "通过 `npx skills add 917Dhj/DeepPaperNote` 安装，或在 Claude/Gemini 中加载 SKILL.md。",
+        "附上一篇 PDF 论文以及你研究主题的两行摘要。"
+      ],
+      "faqs": [
+        {
+          "q": "DeepPaperNote 比通用的 PDF 总结好在哪里？",
+          "a": "通用总结仅罗列表面要点；而 DeepPaperNote 从你的学科视角出发进行阅读，并将研究发现与你先前的笔记关联起来。"
+        }
+      ]
+    },
+    "full-stack-teaching-skills": {
+      "title": "教师与讲师：教学大纲、评分标准与考试设计器",
+      "categoryName": "本科毕业论文与教学",
+      "shortDesc": "三大教学法技能（Apache-2.0 协议）：course-designer（布卢姆逆向设计）、learning-assessor（考试与评分标准）以及 lecture-resources。",
+      "useCases": [
+        "设计映射至可衡量布卢姆分类法课程学习成果（CLO）的大学教学大纲。",
+        "构建考试蓝图和透明的四级评分标准。",
+        "起草主动学习课堂活动、讲义以及案例研究。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分即可访问 `full-stack-skills/teaching-skills`。",
+        "打开 `course-designer`、`learning-assessor` 和 `teaching-resource-generator`。",
+        "加载到 Gemini 技能、ChatGPT Projects 或 Claude 中以构建新课程。"
+      ],
+      "faqs": [
+        {
+          "q": "中小学（K-12）教师也可以使用这个技能包吗？",
+          "a": "可以。布卢姆分类法对齐、考试蓝图和评分标准同样适用于基础教育和高等教育。"
+        }
+      ]
+    },
+    "harness-zotero-office-academic": {
+      "title": "Zotero + Office + 27 项学术技能中心",
+      "categoryName": "本科毕业论文与教学",
+      "shortDesc": "AI 智能体控制中心（约 3.29K 星标，MIT 协议），连接 Zotero、MS Office/WPS、SVG 转 PPTX 功能以及 27 项学术技能。",
+      "useCases": [
+        "直接使用 Zotero 查询和管理参考文献引用。",
+        "将 SVG 概念图转换为可编辑的 PowerPoint（.pptx）幻灯片。",
+        "通过 27 项学术技能自动化处理 Word、Excel 和 PowerPoint 工作流。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分即可访问 `yb2460/harness-anything`。",
+        "克隆仓库或从 27 项学术技能中提取特定模块。",
+        "连接 Zotero 或运行 SVG 转 PPTX 功能以用于课程讲授和论文答辩。"
+      ],
+      "faqs": [
+        {
+          "q": "转换成 PowerPoint 的图表内部文字可以编辑吗？",
+          "a": "可以。将 SVG 转换为原生的 PowerPoint 矢量形状后，教师和学生可以直接在幻灯片上编辑标签和颜色。"
+        }
+      ]
+    },
+    "letitbk-academic-starter-kit": {
+      "title": "面向高校教师与博士研究生的学术 AI 入门套件",
+      "categoryName": "本科毕业论文与教学",
+      "shortDesc": "对新手友好的学术配置（约 220+ 星标，MIT 协议），具有安全只读数据设置、核心技能以及跨模型评审工作流。",
+      "useCases": [
+        "通过只读工作区护栏保护原始实证数据集。",
+        "运行跨模型评审，由第二个 AI 对第一个 AI 的输出进行批判性审查。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分即可查看 `letitbk/claude-academic-setup`。",
+        "采用安全的配置规则和核心技能。",
+        "将其应用于进行中的论文或课程文件夹中。"
+      ],
+      "faqs": [
+        {
+          "q": "什么是跨模型评审？为什么它对研究人员有帮助？",
+          "a": "它使用第二个 AI 模型（如 Gemini 或 Codex）来审查由另一个模型起草的逻辑和统计代码，尽早发现盲点。"
+        }
+      ]
+    },
+    "huggingface-official-skills": {
+      "title": "Hugging Face 官方 AI 与机器学习技能包",
+      "categoryName": "数据科学、AI 与可视化",
+      "shortDesc": "Hugging Face 官方技能包（约 11.4K 星标，Apache-2.0 协议），赋能 AI 智能体查询数据集、评估模型并运行机器学习流水线。",
+      "useCases": [
+        "在 Hugging Face Hub 上发现并预处理公开数据集。",
+        "使用当前最新库编写整洁的 NLP / FinBERT 评估脚本。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分即可访问 `huggingface/skills`。",
+        "通过 `npx skills add huggingface/skills` 进行安装。",
+        "让你的智能体搜索数据集或搭建机器学习评估流水线。"
+      ],
+      "faqs": [
+        {
+          "q": "此技能能否在 Hugging Face 上找到公开的金融或经济学数据集？",
+          "a": "可以。智能体可以检查数据集卡片，为金融情感分析或时间序列预测选择合适的语料库。"
+        }
+      ]
+    },
+    "excalidraw-diagram-skill": {
+      "title": "Excalidraw 架构图与草图生成器",
+      "categoryName": "Data Science, AI & Visualization",
+      "shortDesc": "生成干净的 Excalidraw 架构图、概念模型和课程流程图（约 5.37K 星标），并带有视觉布局检查功能。",
+      "useCases": [
+        "绘制概念框架和研究方法流水线。",
+        "为讲座创建系统架构和数据流图。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分解锁并查看 `coleam00/excalidraw-diagram-skill`。",
+        "安装到您的项目中或复制 Excalidraw 生成规则。",
+        "在 excalidraw.com 上打开导出的 `.excalidraw` 文件进行微调或导出 PNG/SVG。"
+      ],
+      "faqs": [
+        {
+          "q": "我可以在浏览器中直观地编辑生成的图表吗？",
+          "a": "可以。将 `.excalidraw` 文件拖放到 `excalidraw.com` 上，即可调整颜色、标签或导出高清 PNG/SVG。"
+        }
+      ]
+    },
+    "anthropic-claude-cookbooks-skills": {
+      "title": "Anthropic Claude Cookbook（RAG、数据与多模态）",
+      "categoryName": "Data Science, AI & Visualization",
+      "shortDesc": "Anthropic 官方食谱（约 55.4K 星标，MIT 协议），适用于 RAG 流水线、PDF/图表数据提取、大模型评估与结构化分析。",
+      "useCases": [
+        "为私有文档库构建基于引用的 RAG 助手。",
+        "从图表和财务 PDF 中提取结构化 JSON/CSV 数据。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分访问 `anthropics/claude-cookbooks`。",
+        "浏览匹配的模式文件夹（RAG、摘要、多模态、评估）。",
+        "将该食谱适配到您的毕业论文或生产应用中。"
+      ],
+      "faqs": [
+        {
+          "q": "这些 Cookbook 模式也适用于 Gemini 或 OpenAI 模型吗？",
+          "a": "是的。诸如上下文检索、混合搜索以及大模型作为裁判（LLM-as-a-Judge）等核心架构可以完美地跨现代大模型迁移。"
+        }
+      ]
+    },
+    "voltagent-awesome-agent-skills": {
+      "title": "VoltAgent Awesome Agent 技能集（1,000+ 官方与社区技能）",
+      "categoryName": "Data Science, AI & Visualization",
+      "shortDesc": "精选 1,000+ 个 Agent 技能（约 37.6K 星标，MIT 协议），涵盖 Python/Pandas 数据分析、SQL、Matplotlib 图表绘制和 AI 开发。",
+      "useCases": [
+        "寻找经过验证的 Pandas EDA、SQL 优化和 Matplotlib 绘图技能。",
+        "按技术栈浏览官方供应商技能。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分访问 `VoltAgent/awesome-agent-skills`。",
+        "定位您的目标数据或工程类别。",
+        "将所选的子技能安装到您的 AI 代理中。"
+      ],
+      "faqs": [
+        {
+          "q": "VoltAgent Awesome Agent Skills 与单个技能相比有什么用？",
+          "a": "它充当一个包含 1,000 多个分类技能的经过验证的目录，省去了您在 GitHub 上盲目搜寻的麻烦。"
+        }
+      ]
+    },
+    "sickn33-agentic-awesome-skills": {
+      "title": "Agentic Awesome 技能集（3,000+ 技能与本地发现）",
+      "categoryName": "Data Science, AI & Visualization",
+      "shortDesc": "包含 3,000+ 个可复用 Agent 技能的海量集合（约 50.6K 星标，MIT 协议），带有本地目录发现和计划预览工具。",
+      "useCases": [
+        "发现用于数据分析、自动化和编码的可复用技能。",
+        "在代理修改文件之前预览执行计划。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分查看 `sickn33/agentic-awesome-skills`。",
+        "通过 `npx skills add sickn33/agentic-awesome-skills` 进行安装。",
+        "查询本地目录，仅激活任务所需的技能。"
+      ],
+      "faqs": [
+        {
+          "q": "安装包含 3,000 个技能的目录会拖慢我的 AI 代理吗？",
+          "a": "不会——使用 AAS Core 本地发现时，只有 2-3 个匹配的技能会被加载到活动上下文中。"
+        }
+      ]
+    },
+    "phuryn-pm-skills": {
+      "title": "PM 技能市场（100+ 产品策略与增长技能）",
+      "categoryName": "Career, Presentation & Productivity",
+      "shortDesc": "GitHub 领先的产品管理技能包（约 28.4K 星标，MIT 协议）：包含需求发现、PRD、用户故事、产品定位和进入市场策略。",
+      "useCases": [
+        "运行结构化的客户发现与价值主张构架。",
+        "起草 PRD、用户故事以及 RICE/ICE 优先级矩阵。",
+        "为新数字产品构建进入市场（Go-to-Market）发布计划。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分访问 `phuryn/pm-skills`。",
+        "通过 CLI 安装，或将 SKILL.md 粘贴到 ChatGPT Projects / Gemini Skills 中。",
+        "从需求发现逐步推进到 PRD 和发布规划。"
+      ],
+      "faqs": [
+        {
+          "q": "非工程专业的商科学生可以使用 PM Skills 吗？",
+          "a": "可以。超过 70% 的技能专注于市场发现、商业策略、产品定位和用户价值。"
+        }
+      ]
+    },
+    "remotion-video-skills": {
+      "title": "Remotion 官方视频技能（解说与讲座视频制作）",
+      "categoryName": "Career, Presentation & Productivity",
+      "shortDesc": "官方 Remotion Agent 技能（约 8.48K 星标），用于在 React 中生成动画讲座视频、数据图表和同步字幕。",
+      "useCases": [
+        "为金融、经济和技术课程创建动画解说剪辑。",
+        "生成同步的逐字字幕和数据驱动的动态图表。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分查看 `remotion-dev/skills`。",
+        "在 Remotion 项目中通过 `npx skills add remotion-dev/skills` 进行安装。",
+        "描述您的讲座故事板以生成 React 视频场景。"
+      ],
+      "faqs": [
+        {
+          "q": "Remotion Skills 支持自动视频字幕吗？",
+          "a": "支持。它包含用于转录、计时和字幕动画的专用规则。"
+        }
+      ]
+    },
+    "proficiently-resume-career-skills": {
+      "title": "ATS 简历优化与求职面试准备",
+      "categoryName": "求职、演示与生产力",
+      "shortDesc": "针对求职意向岗位（JD）真实且合规地优化简历以适配 ATS 系统，撰写求职信，并进行 STAR 结构化面试模拟。",
+      "useCases": [
+        "评估简历与 JD 的匹配度，并呈现相关的真实工作经验。",
+        "使用“行动-指标-结果”（Action-Metric-Result）框架重写简历要点。",
+        "生成量身定制的求职信并进行 STAR 行为面试模拟。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分以访问 `proficiently-claude-skills` 和 `resume-tailoring-skill`。",
+        "将 SKILL.md 加载到 Gemini Skills、ChatGPT Projects 或 Claude 中。",
+        "提供你的主简历和目标岗位招聘启事（JD）。"
+      ],
+      "faqs": [
+        {
+          "q": "什么是符合 ATS 标准的简历格式？",
+          "a": "申请人跟踪系统（ATS）会自动解析简历；此技能强制采用简洁的单栏结构和精准的行业领域关键词。"
+        }
+      ]
+    },
+    "composio-awesome-claude-skills": {
+      "title": "Composio Awesome Claude Skills（8.07 万星超大型目录）",
+      "categoryName": "求职、演示与生产力",
+      "shortDesc": "GitHub 上规模最大的精选 Claude Skills 目录之一（约 8.07 万星），涵盖 Notion、Google Workspace、学术研究和日常生产力工具。",
+      "useCases": [
+        "寻找适用于 Google Workspace、Notion 和笔记整理的生产力技能。",
+        "探索备受社区认可的热门智能体工作流。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分以访问 `ComposioHQ/awesome-claude-skills`。",
+        "选择一个分类（生产力、写作、研究、办公）。",
+        "将选定的 `SKILL.md` 复制到 Gemini、ChatGPT 或 Claude 中。"
+      ],
+      "faqs": [
+        {
+          "q": "非开发人员可以使用这个拥有 8.07 万星目录中的技能吗？",
+          "a": "可以。其中列出的许多技能都是纯 Markdown 格式的 `SKILL.md` 操作指南，可随时粘贴到 Gemini Skills、ChatGPT Projects 和 Claude Web 中使用。"
+        }
+      ]
+    },
+    "zarazhangrui-frontend-slides": {
+      "title": "Frontend Slides（杂志级网页演示文稿）",
+      "categoryName": "PPT 与幻灯片设计",
+      "shortDesc": "GitHub 上最受欢迎的演示文稿技能（约 3.33 万星，MIT 协议）：可在浏览器中创建清晰、带动画且响应式的 HTML 幻灯片。",
+      "useCases": [
+        "设计初创公司路演 PPT、项目演示以及互动讲座幻灯片。",
+        "将冗长的报告浓缩为具有强大视觉冲击力的幻灯片叙事。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分以访问 `zarazhangrui/frontend-slides`。",
+        "通过 `npx skills add zarazhangrui/frontend-slides` 安装或加载 SKILL.md。",
+        "指定主题、幻灯片页数和视觉方向以生成演示文稿。"
+      ],
+      "faqs": [
+        {
+          "q": "如何分享使用 Frontend Slides 创建的 HTML 幻灯片？",
+          "a": "输出通常是一个包含所有内容的独立 HTML 文件，你可以通过电子邮件发送、分享、在任何浏览器中打开或另存为 PDF。"
+        }
+      ]
+    },
+    "huashu-design-pptx": {
+      "title": "华书设计：可编辑 PPTX 与 92 种视觉风格",
+      "categoryName": "PPT 与幻灯片设计",
+      "shortDesc": "功能全面的设计技能（约 3.13 万星，MIT 协议），拥有 92 种视觉风格预设，支持可编辑的 PowerPoint（.pptx）和信息图表。",
+      "useCases": [
+        "设计企业 PowerPoint 演示文稿、信息图表和视觉报告。",
+        "从 92 种记录在案的风格中挑选精选的配色和布局预设。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分以查看 `alchaincyf/huashu-design`。",
+        "通过 `npx skills add alchaincyf/huashu-design` 进行安装。",
+        "选择一种风格预设并导出可编辑的 `.pptx` 文件。"
+      ],
+      "faqs": [
+        {
+          "q": "我可以编辑导出的 .pptx 文件中的文本和形状吗？",
+          "a": "可以。该技能生成的是与 Microsoft PowerPoint 兼容的原生可编辑文本和形状。"
+        }
+      ]
+    },
+    "genspark-genoffice-pptx": {
+      "title": "GenOffice AI 套件（本地 .PPTX / .DOCX 编辑器及 CLI）",
+      "categoryName": "PPT 与幻灯片设计",
+      "shortDesc": "开源 AI 办公套件（约 1.32 万星，Apache-2.0 协议），配备 CLI 和智能体技能，可在本地创建和编辑真实的 .pptx、.docx 和 .xlsx 文件。",
+      "useCases": [
+        "在 Windows、macOS 或 Linux 上本地创建和编辑 `.pptx`、`.docx` 和 `.xlsx` 文件。",
+        "使用你自己的 API 密钥（BYOK）重新设计现有的幻灯片。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分以访问 `genspark-ai/genoffice`。",
+        "按照仓库 README 文档安装 GenOffice 及其 CLI。",
+        "连接你的 API 密钥以生成或编辑 `.pptx` 演示文稿。"
+      ],
+      "faqs": [
+        {
+          "q": "GenOffice 可以免费使用吗？",
+          "a": "可以。办公套件和智能体技能均根据 Apache-2.0 协议开源，只需使用你自己的 API 密钥（BYOK）即可。"
+        }
+      ]
+    },
+    "dashi-ppt-skill": {
+      "title": "大师 PPT 技能（浏览器内可编辑且支持 PPTX/PDF 导出）",
+      "categoryName": "PPT 与幻灯片设计",
+      "shortDesc": "演示文稿技能（约 1.14 万星，AGPL-3.0 协议），可生成在浏览器中即可编辑的幻灯片，并支持直接导出为 PowerPoint（.pptx）、PDF 和 HTML。",
+      "useCases": [
+        "生成可导出为 `.pptx`、`.pdf` 或 HTML 的主题幻灯片。",
+        "无需编写代码，即可在浏览器中视窗化编辑幻灯片文案和布局。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分以查看 `chuspeeism/dashi-ppt-skill`。",
+        "通过 `npx skills add chuspeeism/dashi-ppt-skill` 进行安装。",
+        "生成演示文稿，在浏览器中进行可视化调整，并导出为 `.pptx`。"
+      ],
+      "faqs": [
+        {
+          "q": "Dashi PPT Skill 可以直接导出为 PDF 以便通过邮件发送吗？",
+          "a": "可以。除了可编辑的 PowerPoint（.pptx）和 HTML 之外，它还能导出清晰的 16:9 PDF 文件。"
+        }
+      ]
+    },
+    "academic-pptx-defense": {
+      "title": "学术 PPTX（毕业论文答辩、研讨会与会议）",
+      "categoryName": "PowerPoint 与幻灯片设计",
+      "shortDesc": "专为毕业论文答辩和学术会议打造的演示技能（约 1.74K 星标，MIT 协议），强制要求行动标题与严谨的引用规范。",
+      "useCases": [
+        "将学位论文和毕业论文转换为 12-15 页的答辩委员会幻灯片。",
+        "以严格的引用规范构建学术会议报告和基金项目汇报。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分以访问 `Gabberflast/academic-pptx-skill`。",
+        "与 `anthropics/skills` (pptx) 一同安装，或将 SKILL.md 加载到 Gemini/Claude 中。",
+        "附上你的毕业论文摘要并生成答辩演示文稿。"
+      ],
+      "faqs": [
+        {
+          "q": "学术幻灯片上的“行动标题”（Action Title）是什么？",
+          "a": "行动标题不使用诸如“回归结果”之类的通用标题，而是直接阐明发现——例如：“数字信任使金融科技采纳率提升了 34% (p < 0.01)”。"
+        }
+      ]
+    },
+    "slides-maker-editable-pptx": {
+      "title": "幻灯片制作器：论文转 PPTX 原生图表与动画",
+      "categoryName": "PowerPoint 与幻灯片设计",
+      "shortDesc": "将论文、代码和文档转换为原生可编辑的 PPTX（约 715 星标，MIT 协议），支持原生图表、数学公式、演讲者备注及审阅功能。",
+      "useCases": [
+        "将 PDF 论文或技术文档转换为带有演讲者备注的授课幻灯片。",
+        "生成原生的 PowerPoint 图表和数学公式。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分以查看 `addsumtech/slides_maker`。",
+        "通过 `npx skills add addsumtech/slides_maker` 进行安装。",
+        "提供你的源论文或笔记以构建 `.pptx` 演示文稿。"
+      ],
+      "faqs": [
+        {
+          "q": "幻灯片制作器会自动生成演讲者备注吗？",
+          "a": "是的。每张幻灯片都可以包含结构化的演讲者备注，以帮助讲师和学生排练演讲。"
+        }
+      ]
+    },
+    "consulting-mck-ppt-design": {
+      "title": "咨询顾问 PPT 设计系统（70 种麦肯锡 / BCG 排版布局）",
+      "categoryName": "PowerPoint 与幻灯片设计",
+      "shortDesc": "咨询级别的 PowerPoint 系统（约 356+ 星标，Apache-2.0 & MIT 协议）：包含 70 种扁平化设计的 python-pptx 排版布局、金字塔原理与故事线。",
+      "useCases": [
+        "构建企业战略、市场规模测算和高管建议演示文稿。",
+        "应用金字塔原理故事线和咨询图表模式（如瀑布图、2x2 矩阵）。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分以访问 `likaku/Mck-ppt-design-skill` 和 `andreworia/claude-powerpoint-skills`。",
+        "安装到 Claude Code/Antigravity 中，或将 SKILL.md 粘贴到 Gemini/ChatGPT 中。",
+        "挑选匹配的排版布局（2x2 矩阵、瀑布图、路线图）并导出 `.pptx`。"
+      ],
+      "faqs": [
+        {
+          "q": "这些咨询排版布局适合企业和大学的案例分析大赛吗？",
+          "a": "是的。采用扁平化设计、金字塔原理并配有清晰 2x2 矩阵和数据展示的幻灯片是管理咨询领域的黄金标准。"
+        }
+      ]
+    },
+    "brand-docs-pptx-templates": {
+      "title": "BrandDocs 与 Marp 幻灯片（保留现有 PPTX 模板）",
+      "categoryName": "PowerPoint 与幻灯片设计",
+      "shortDesc": "学习你现有的 PowerPoint (.pptx) 模板以生成符合品牌调性的演示文稿（约 307+ 星标，MIT 协议），并支持 Marp Markdown 幻灯片。",
+      "useCases": [
+        "填充现有的带品牌标识的 `.pptx` 模板，同时保留幻灯片母版和徽标。",
+        "使用 Marp CLI 将 Markdown 授课大纲转换为精美的幻灯片。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分以访问 `ferdinandobons/brand-docs` 和 `robonuggets/marp-slides`。",
+        "通过 `npx skills add ferdinandobons/brand-docs` 进行安装。",
+        "提供你的 `template.pptx` 并提示智能体生成符合品牌风格的新幻灯片。"
+      ],
+      "faqs": [
+        {
+          "q": "BrandDocs 会保留现有幻灯片母版中的徽标和页脚吗？",
+          "a": "是的。它会检查模板 `.pptx` 底层的 XML 结构，以确保徽标、字体和母版布局保持完好。"
+        }
+      ]
+    }
+  }
+}

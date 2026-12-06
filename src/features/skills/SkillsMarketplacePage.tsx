@@ -40,10 +40,11 @@ import {
   type SkillDifficulty,
 } from './aiSkillsData.ts';
 import { tx } from '../../core/i18n/i18nService.ts';
+import { applyZhSkillsOverlay, useZhSkillsData } from '../../core/data/zhCatalogExtras.ts';
 
 type SortMode = 'recommended' | 'az';
 
-const COST_LABELS_MAP: Record<'vi' | 'en', Record<SkillCostType, string>> = {
+const COST_LABELS_MAP: Record<'vi' | 'en' | 'zh', Record<SkillCostType, string>> = {
   vi: {
     points: 'Make-in-VNE (.ZIP • 10 VNE)',
     opensource: 'Mã nguồn mở GitHub (10 VNE)',
@@ -51,6 +52,10 @@ const COST_LABELS_MAP: Record<'vi' | 'en', Record<SkillCostType, string>> = {
   en: {
     points: 'Make-in-VNE (.ZIP • 10 VNE)',
     opensource: 'Open Source GitHub (10 VNE)',
+  },
+  zh: {
+    points: 'Make-in-VNE (.ZIP • 10 VNE)',
+    opensource: 'GitHub 开源 (10 VNE)',
   },
 };
 
@@ -99,8 +104,9 @@ const SkillCoverVisual: React.FC<{
   skill: AISkillItem;
   compact?: boolean;
   lang: 'vi' | 'en';
-}> = ({ skill, compact = true, lang }) => {
-  const diffLabel = SKILL_DIFFICULTY_LABELS[lang === 'vi' ? 'vi' : 'en'][skill.difficulty] || skill.difficulty;
+  difficultyLabels?: Partial<Record<SkillDifficulty, string>>;
+}> = ({ skill, compact = true, lang, difficultyLabels }) => {
+  const diffLabel = difficultyLabels?.[skill.difficulty] || SKILL_DIFFICULTY_LABELS[lang === 'vi' ? 'vi' : 'en'][skill.difficulty] || skill.difficulty;
   return (
     <div className="relative aspect-video bg-gradient-to-br from-[#1c244b] via-[#1e2d67] to-[#046bd2] overflow-hidden select-none">
       {/* Subtle technical grid overlay */}
@@ -406,7 +412,15 @@ const SkillInstallGuideSection: React.FC<{ isEn: boolean; compact?: boolean }> =
 const SkillDetailView: React.FC<{ slug: string }> = ({ slug }) => {
   const { lang, isEn } = useTranslation();
   const biLang: 'vi' | 'en' = lang === 'vi' ? 'vi' : 'en';
-  const skillsCatalog = useMemo(() => getLocalizedSkills(biLang), [lang]);
+  const zhSkills = useZhSkillsData(lang === 'zh');
+  const difficultyLabels = useMemo(
+    () => ({ ...SKILL_DIFFICULTY_LABELS[biLang], ...(zhSkills?.difficultyLabels || {}) }),
+    [biLang, zhSkills],
+  );
+  const skillsCatalog = useMemo(
+    () => applyZhSkillsOverlay(getLocalizedSkills(biLang), zhSkills),
+    [biLang, zhSkills],
+  );
   const skill = skillsCatalog.find((s) => s.slug === slug);
   const [copiedPrompt, setCopiedPrompt] = useState(false);
   const [copiedCli, setCopiedCli] = useState(false);
@@ -454,7 +468,11 @@ const SkillDetailView: React.FC<{ slug: string }> = ({ slug }) => {
       {
         '@context': 'https://schema.org',
         '@type': 'HowTo',
-        name: isEn ? `How to activate ${skill.title}` : `Hướng dẫn kích hoạt ${skill.title}`,
+        name: tx({
+          vi: `Hướng dẫn kích hoạt ${skill.title}`,
+          en: `How to activate ${skill.title}`,
+          zh: `如何激活 ${skill.title}`,
+        }),
         step: skill.steps.map((text, idx) => ({
           '@type': 'HowToStep',
           position: idx + 1,
@@ -553,7 +571,7 @@ const SkillDetailView: React.FC<{ slug: string }> = ({ slug }) => {
       <div className="rounded-2xl border border-slate-200 dark:border-ink-800 bg-white dark:bg-ink-900 p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
         <div className="lg:col-span-5 space-y-4">
           <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-ink-800 shadow-sm">
-            <SkillCoverVisual skill={skill} compact={false} lang={lang === 'vi' ? 'vi' : 'en'} />
+            <SkillCoverVisual skill={skill} compact={false} lang={lang === 'vi' ? 'vi' : 'en'} difficultyLabels={difficultyLabels} />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
@@ -644,7 +662,7 @@ const SkillDetailView: React.FC<{ slug: string }> = ({ slug }) => {
                 {tx({ vi: "Độ khó tiếp cận", en: "Difficulty Level", zh: "难度级别" })}
               </div>
               <div className="col-span-2 p-3 text-ink-900 dark:text-paper-100">
-                {SKILL_DIFFICULTY_LABELS[lang === 'vi' ? 'vi' : 'en'][skill.difficulty] || skill.difficulty}
+                {difficultyLabels[skill.difficulty] || skill.difficulty}
               </div>
             </div>
             <div className="grid grid-cols-3 border-b border-slate-200 dark:border-ink-800">
@@ -931,7 +949,7 @@ const SkillDetailView: React.FC<{ slug: string }> = ({ slug }) => {
                 to={`/ai-skills/${rel.slug}/`}
                 className="group rounded-xl border border-slate-200/90 dark:border-ink-800 bg-white dark:bg-ink-900 overflow-hidden hover:border-[#046bd2] transition-all flex flex-col"
               >
-                <SkillCoverVisual skill={rel} lang={lang === 'vi' ? 'vi' : 'en'} />
+                <SkillCoverVisual skill={rel} lang={lang === 'vi' ? 'vi' : 'en'} difficultyLabels={difficultyLabels} />
                 <div className="p-3.5 space-y-1.5">
                   <div className="text-[10px] font-bold text-[#046bd2] truncate">{rel.categoryName}</div>
                   <h3 className="text-xs sm:text-sm font-extrabold text-ink-950 dark:text-paper-50 group-hover:text-[#046bd2] line-clamp-1">
@@ -951,10 +969,28 @@ const SkillDetailView: React.FC<{ slug: string }> = ({ slug }) => {
 export const SkillsMarketplacePage: React.FC = () => {
   const { lang, isEn } = useTranslation();
   const biLang: 'vi' | 'en' = lang === 'vi' ? 'vi' : 'en';
-  const costLabels = COST_LABELS_MAP[biLang];
-  const skillsCatalog = useMemo(() => getLocalizedSkills(biLang), [lang]);
-  const skillCategories = useMemo(() => getLocalizedSkillCategories(biLang), [lang]);
-  const marketplaceFaqs = MARKETPLACE_FAQS[biLang];
+  const zhSkills = useZhSkillsData(lang === 'zh');
+  const costLabels = COST_LABELS_MAP[lang === 'zh' ? 'zh' : biLang];
+  const difficultyLabels = useMemo(
+    () => ({ ...SKILL_DIFFICULTY_LABELS[biLang], ...(zhSkills?.difficultyLabels || {}) }),
+    [biLang, zhSkills],
+  );
+  const skillsCatalog = useMemo(
+    () => applyZhSkillsOverlay(getLocalizedSkills(biLang), zhSkills),
+    [biLang, zhSkills],
+  );
+  const skillCategories = useMemo(() => {
+    const base = getLocalizedSkillCategories(biLang);
+    if (!zhSkills?.categories) return base;
+    return base.map((cat) => ({
+      ...cat,
+      label: zhSkills.categories[cat.slug] || cat.label,
+    }));
+  }, [biLang, zhSkills]);
+  const marketplaceFaqs = useMemo(
+    () => (zhSkills?.faqs?.length ? zhSkills.faqs : MARKETPLACE_FAQS[biLang]),
+    [biLang, zhSkills],
+  );
 
   const location = useLocation();
   const slugMatch = location.pathname.match(/^\/ai-skills\/([^/]+)\/?$/);
@@ -1213,7 +1249,7 @@ export const SkillsMarketplacePage: React.FC = () => {
                         onChange={() => toggleDifficulty(d)}
                         className="rounded border-slate-300 text-[#046bd2] focus:ring-[#046bd2]"
                       />
-                      <span>{SKILL_DIFFICULTY_LABELS[lang === 'vi' ? 'vi' : 'en'][d]}</span>
+                      <span>{difficultyLabels[d] || d}</span>
                     </label>
                   ))}
                 </div>
@@ -1370,7 +1406,7 @@ export const SkillsMarketplacePage: React.FC = () => {
                     >
                       <Link to={`/ai-skills/${skill.slug}/`} className="block overflow-hidden">
                         <div className="group-hover:scale-[1.03] transition-transform duration-300">
-                          <SkillCoverVisual skill={skill} lang={lang === 'vi' ? 'vi' : 'en'} />
+                          <SkillCoverVisual skill={skill} lang={lang === 'vi' ? 'vi' : 'en'} difficultyLabels={difficultyLabels} />
                         </div>
                       </Link>
 

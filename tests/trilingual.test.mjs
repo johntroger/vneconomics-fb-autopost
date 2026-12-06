@@ -65,3 +65,32 @@ test('Mainland China GFW-safe bootstrap, /zh/ routing, SSR & sitemap are wired',
   assert.ok(sitemapPhp.includes("'zh'") && sitemapPhp.includes("if ($type === 'zh')"), 'sitemap.php must include zh sitemap');
   assert.ok(migSql.includes('title_zh') && migSql.includes('content_html_zh'), '014_trilingual_zh.sql missing zh columns');
 });
+
+test('skills.zh.json translates all 58 AI Skills with CJK and ZERO Vietnamese', () => {
+  const raw = fs.readFileSync(path.join(ROOT, 'src', 'data', 'skills.zh.json'), 'utf8');
+  const data = JSON.parse(raw);
+  const slugs = Object.keys(data.skills || {});
+  assert.equal(slugs.length, 58, `Expected 58 skills in skills.zh.json, got ${slugs.length}`);
+  assert.ok(CJK_RE.test(raw), 'skills.zh.json must contain CJK characters');
+  const collectStrings = (node) =>
+    typeof node === 'string'
+      ? [node]
+      : Array.isArray(node)
+        ? node.flatMap(collectStrings)
+        : node && typeof node === 'object'
+          ? Object.values(node).flatMap(collectStrings)
+          : [];
+  const allValuesText = collectStrings(data).join(' ');
+  const vnMatches = allValuesText.match(VN_DIACRITIC_RE) || [];
+  assert.equal(vnMatches.length, 0, `Found Vietnamese chars in skills.zh.json values: ${vnMatches.slice(0, 5).join(', ')}`);
+});
+
+test('techMall.zh.json translates all 166 Tech Mall products with CJK and ZERO Vietnamese', () => {
+  const raw = fs.readFileSync(path.join(ROOT, 'src', 'data', 'techMall.zh.json'), 'utf8');
+  const data = JSON.parse(raw);
+  const slugs = Object.keys(data.products || {});
+  assert.equal(slugs.length, 166, `Expected 166 products in techMall.zh.json, got ${slugs.length}`);
+  assert.ok(CJK_RE.test(raw), 'techMall.zh.json must contain CJK characters');
+  const vnMatches = raw.match(VN_DIACRITIC_RE) || [];
+  assert.equal(vnMatches.length, 0, `Found Vietnamese chars in techMall.zh.json: ${vnMatches.slice(0, 5).join(', ')}`);
+});

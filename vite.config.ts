@@ -43,6 +43,12 @@ export default defineConfig({
           if (id.includes('src/data/catalog.zh.json')) {
             return 'vne-catalog-zh';
           }
+          if (id.includes('src/data/skills.zh.json')) {
+            return 'vne-skills-zh';
+          }
+          if (id.includes('src/data/techMall.zh.json')) {
+            return 'vne-tech-zh';
+          }
           if (id.includes('src/data/staticPages.json')) {
             return 'vne-static-pages';
           }
