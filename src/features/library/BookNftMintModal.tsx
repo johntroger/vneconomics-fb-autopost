@@ -23,6 +23,7 @@ import {
   mintExclusiveBookNft,
   type BookNftRecord,
 } from './bookNftRegistryService.ts';
+import { tx } from '../../core/i18n/i18nService.ts';
 
 interface BookNftMintModalProps {
   book: CatalogProduct | null;
@@ -97,7 +98,7 @@ export const BookNftMintModal: React.FC<BookNftMintModalProps> = ({
       setErrorMsg(
         formatWalletError(
           err,
-          isEn ? 'Could not mint Book NFT.' : 'Không thể đúc NFT Sách trên ví Testnet.',
+          tx({ vi: "Không thể đúc NFT Sách trên ví Testnet.", en: "Could not mint Book NFT.", zh: "无法铸造图书 NFT。" }),
         ),
       );
     } finally {
@@ -116,12 +117,10 @@ export const BookNftMintModal: React.FC<BookNftMintModalProps> = ({
             </div>
             <div className="min-w-0">
               <h2 className="font-bold text-base sm:text-lg truncate">
-                {isEn ? '1-of-1 Exclusive Book NFT Studio' : 'Studio Đúc NFT Sách Độc bản (1-of-1)'}
+                {tx({ vi: "Studio Đúc NFT Sách Độc bản (1-of-1)", en: "1-of-1 Exclusive Book NFT Studio", zh: "1-of-1 专属图书 NFT 工作室" })}
               </h2>
               <p className="text-xs text-sky-100/85 truncate">
-                {isEn
-                  ? 'First-to-Mint Owns This Book • $0 Testnet'
-                  : 'Ai đúc NFT trước, người đó sở hữu sách trước • 0đ Testnet'}
+                {tx({ vi: "Ai đúc NFT trước, người đó sở hữu sách trước • 0đ Testnet", en: "First-to-Mint Owns This Book • $0 Testnet", zh: "首个铸造者拥有此书 • 零成本（¥0）测试网" })}
               </p>
             </div>
           </div>
@@ -129,7 +128,7 @@ export const BookNftMintModal: React.FC<BookNftMintModalProps> = ({
             type="button"
             onClick={onClose}
             className="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white shrink-0"
-            aria-label={isEn ? 'Close' : 'Đóng'}
+            aria-label={tx({ vi: "Đóng", en: "Close", zh: "关闭" })}
           >
             <X className="w-4 h-4" />
           </button>
@@ -155,7 +154,7 @@ export const BookNftMintModal: React.FC<BookNftMintModalProps> = ({
                 {book.title}
               </h3>
               <div className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
-                {isEn ? '$0 Real Money • +15 VNE Bonus' : '0đ tiền thật • Thưởng +15 VNE Points'}
+                {tx({ vi: "0đ tiền thật • Thưởng +15 VNE Points", en: "$0 Real Money • +15 VNE Bonus", zh: "零成本（¥0） • 奖励 +15 VNE 积分" })}
               </div>
             </div>
           </div>
@@ -164,9 +163,7 @@ export const BookNftMintModal: React.FC<BookNftMintModalProps> = ({
           <div className="p-3.5 rounded-xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 text-xs text-amber-900 dark:text-amber-200 flex items-start gap-2.5">
             <ShieldCheck className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
             <span>
-              {isEn
-                ? '1-of-1 Exclusivity Rule: Every book in VNEconomics has only ONE Master NFT. Whoever mints first holds permanent exclusive ownership in the VNEconomics registry.'
-                : 'Nguyên tắc Độc bản 1-of-1: Mỗi cuốn sách trong thư viện VNEconomics chỉ có DUY NHẤT 1 NFT gốc. Ai đúc NFT trước sẽ trở thành chủ sở hữu đầu tiên và duy nhất trong thế giới VNEconomics.'}
+              {tx({ vi: "Nguyên tắc Độc bản 1-of-1: Mỗi cuốn sách trong thư viện VNEconomics chỉ có DUY NHẤT 1 NFT gốc. Ai đúc NFT trước sẽ trở thành chủ sở hữu đầu tiên và duy nhất trong thế giới VNEconomics.", en: "1-of-1 Exclusivity Rule: Every book in VNEconomics has only ONE Master NFT. Whoever mints first holds permanent exclusive ownership in the VNEconomics registry.", zh: "1-of-1 专属规则：VNEconomics 中的每本书只有 ONE 个主 NFT。谁先铸造，谁就拥有 VNEconomics 注册表中的永久专属所有权。" })}
             </span>
           </div>
 
@@ -182,32 +179,28 @@ export const BookNftMintModal: React.FC<BookNftMintModalProps> = ({
               <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-300 font-bold text-sm">
                 <CheckCircle2 className="w-5 h-5 shrink-0" />
                 {mintedRecord
-                  ? isEn
-                    ? 'You Successfully Claimed This 1-of-1 Book NFT!'
-                    : 'Bạn đã đúc thành công NFT Sách Độc bản!'
-                  : isEn
-                    ? 'Already Claimed — Exclusive Owner Registered'
-                    : 'Sách này đã có Chủ sở hữu NFT Độc bản'}
+                  ? tx({ vi: "Bạn đã đúc thành công NFT Sách Độc bản!", en: "You Successfully Claimed This 1-of-1 Book NFT!", zh: "您已成功认领此 1-of-1 图书 NFT！" })
+                  : tx({ vi: "Sách này đã có Chủ sở hữu NFT Độc bản", en: "Already Claimed — Exclusive Owner Registered", zh: "已被认领 — 已注册专属所有者" })}
               </div>
 
               <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-white/80 dark:bg-ink-950/70 p-3.5 rounded-xl border border-emerald-200/80 dark:border-emerald-900/50">
                 <div>
-                  <dt className="text-ink-500">{isEn ? 'First & Exclusive Owner' : 'Chủ sở hữu đầu tiên'}</dt>
+                  <dt className="text-ink-500">{tx({ vi: "Chủ sở hữu đầu tiên", en: "First & Exclusive Owner", zh: "首位专属所有者" })}</dt>
                   <dd className="font-bold text-ink-950 dark:text-paper-50 mt-0.5 flex items-center gap-1">
                     <UserCheck className="w-3.5 h-3.5 text-[#146EBE]" />
                     {activeRecord.owner_name}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-ink-500">{isEn ? 'Wallet Address' : 'Địa chỉ ví'}</dt>
+                  <dt className="text-ink-500">{tx({ vi: "Địa chỉ ví", en: "Wallet Address", zh: "钱包地址" })}</dt>
                   <dd className="font-mono font-semibold mt-0.5">{formatShortWallet(activeRecord.owner_address)}</dd>
                 </div>
                 <div>
-                  <dt className="text-ink-500">{isEn ? 'Verify Code' : 'Mã xác thực'}</dt>
+                  <dt className="text-ink-500">{tx({ vi: "Mã xác thực", en: "Verify Code", zh: "验证码" })}</dt>
                   <dd className="font-mono font-bold text-[#146EBE] mt-0.5">{activeRecord.verify_code}</dd>
                 </div>
                 <div>
-                  <dt className="text-ink-500">{isEn ? 'Network' : 'Mạng lưới'}</dt>
+                  <dt className="text-ink-500">{tx({ vi: "Mạng lưới", en: "Network", zh: "网络" })}</dt>
                   <dd className="font-semibold mt-0.5">{activeRecord.network}</dd>
                 </div>
               </dl>
@@ -225,7 +218,7 @@ export const BookNftMintModal: React.FC<BookNftMintModalProps> = ({
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors"
                     >
-                      {isEn ? 'View on Blockscout' : 'Xem NFT trên Blockscout'} <ExternalLink className="w-3.5 h-3.5" />
+                      {tx({ vi: "Xem NFT trên Blockscout", en: "View on Blockscout", zh: "在 Blockscout 上查看" })} <ExternalLink className="w-3.5 h-3.5" />
                     </a>
                   )}
                   <Link
@@ -233,7 +226,7 @@ export const BookNftMintModal: React.FC<BookNftMintModalProps> = ({
                     onClick={onClose}
                     className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-bold transition-colors"
                   >
-                    {isEn ? 'View Public Certificate' : 'Xem Chứng nhận Độc bản'} <ExternalLink className="w-3.5 h-3.5" />
+                    {tx({ vi: "Xem Chứng nhận Độc bản", en: "View Public Certificate", zh: "查看公开证书" })} <ExternalLink className="w-3.5 h-3.5" />
                   </Link>
                 </div>
                 <button
@@ -241,7 +234,7 @@ export const BookNftMintModal: React.FC<BookNftMintModalProps> = ({
                   onClick={onClose}
                   className="px-4 py-2 rounded-xl border border-slate-300 dark:border-ink-700 text-xs font-semibold"
                 >
-                  {isEn ? 'Close' : 'Đóng'}
+                  {tx({ vi: "Đóng", en: "Close", zh: "关闭" })}
                 </button>
               </div>
             </div>
@@ -250,7 +243,7 @@ export const BookNftMintModal: React.FC<BookNftMintModalProps> = ({
               <div>
                 <div className="flex items-center justify-between mb-1.5">
                   <label className="block text-xs font-semibold text-ink-700 dark:text-ink-300">
-                    {isEn ? 'Owner Display Name on Certificate' : 'Tên chủ sở hữu ghi trên NFT Sách'}
+                    {tx({ vi: "Tên chủ sở hữu ghi trên NFT Sách", en: "Owner Display Name on Certificate", zh: "证书上的所有者显示名称" })}
                   </label>
                   <span className="text-[11px] tabular-nums text-ink-400">{ownerName.length}/24</span>
                 </div>
@@ -259,7 +252,7 @@ export const BookNftMintModal: React.FC<BookNftMintModalProps> = ({
                   maxLength={24}
                   value={ownerName}
                   onChange={(e) => setOwnerName(e.target.value.slice(0, 24))}
-                  placeholder={isEn ? 'Max 24 characters (optional)' : 'Tối đa 24 ký tự (tùy chọn)'}
+                  placeholder={tx({ vi: "Tối đa 24 ký tự (tùy chọn)", en: "Max 24 characters (optional)", zh: "最多 24 个字符（可选）" })}
                   className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-ink-700 bg-slate-50 dark:bg-ink-950 text-xs sm:text-sm"
                 />
               </div>
@@ -277,12 +270,8 @@ export const BookNftMintModal: React.FC<BookNftMintModalProps> = ({
                     <Wallet className="w-4 h-4 text-amber-300" />
                   )}
                   {mintingMode === 'evm'
-                    ? isEn
-                      ? 'Confirming On-Chain Mint in Wallet...'
-                      : 'Đang xác nhận đúc On-Chain trên ví Testnet...'
-                    : isEn
-                      ? 'Mint 1-of-1 Book NFT via EVM Testnet (Sepolia)'
-                      : 'Đúc NFT Sách On-Chain qua Ví EVM Testnet (Sepolia)'}
+                    ? tx({ vi: "Đang xác nhận đúc On-Chain trên ví Testnet...", en: "Confirming On-Chain Mint in Wallet...", zh: "正在钱包中确认链上铸造..." })
+                    : tx({ vi: "Đúc NFT Sách On-Chain qua Ví EVM Testnet (Sepolia)", en: "Mint 1-of-1 Book NFT via EVM Testnet (Sepolia)", zh: "通过 EVM 测试网 (Sepolia) 铸造 1-of-1 图书 NFT" })}
                 </button>
 
                 {cardanoWallets.length > 0 ? (
@@ -304,14 +293,12 @@ export const BookNftMintModal: React.FC<BookNftMintModalProps> = ({
                     className="w-full py-2.5 px-3 rounded-xl border border-slate-300 dark:border-ink-700 bg-slate-50 dark:bg-ink-800 hover:border-[#146EBE] text-xs font-semibold inline-flex items-center justify-center gap-1.5"
                   >
                     <Wallet className="w-3.5 h-3.5 text-editorial-navy dark:text-sky-400" />
-                    {isEn ? 'Connect EVM / Cardano Testnet Wallet' : 'Kết nối Ví EVM / Cardano Testnet'}
+                    {tx({ vi: "Kết nối Ví EVM / Cardano Testnet", en: "Connect EVM / Cardano Testnet Wallet", zh: "连接 EVM / Cardano 测试网钱包" })}
                   </Link>
                 )}
 
                 <p className="text-[11px] text-ink-500 text-center">
-                  {isEn
-                    ? 'On-chain Testnet minting only ($0 real money). Minted ERC-721 NFTs appear live on Blockscout.'
-                    : 'Bắt buộc đúc thật qua ví Testnet (0đ tiền thật). NFT ERC-721 sau khi đúc sẽ hiển thị trực tiếp ảnh & metadata trên Blockscout.'}
+                  {tx({ vi: "Bắt buộc đúc thật qua ví Testnet (0đ tiền thật). NFT ERC-721 sau khi đúc sẽ hiển thị trực tiếp ảnh & metadata trên Blockscout.", en: "On-chain Testnet minting only ($0 real money). Minted ERC-721 NFTs appear live on Blockscout.", zh: "仅限链上测试网铸造（零成本（¥0））。铸造的 ERC-721 NFT 会直接显示在 Blockscout 上。" })}
                 </p>
               </div>
             </div>

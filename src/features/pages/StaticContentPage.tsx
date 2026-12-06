@@ -19,6 +19,7 @@ import { useTranslation } from '../../core/i18n/index.ts';
 import { useSEO } from '../../core/seo/useSEO.ts';
 import { sanitizeHtmlContent } from '../../core/utils/sanitize.ts';
 import { callUserAI } from '../ai/userAIService.ts';
+import { tx } from '../../core/i18n/i18nService.ts';
 
 export type StaticPageCategory = 'about' | 'legal' | 'open-education' | 'cardano-web3' | 'crypto-guides';
 
@@ -95,14 +96,12 @@ export const StaticContentPage: React.FC<{ forcedSlug?: string }> = ({ forcedSlu
     };
   }, [resolvedSlug, page?.slug, page?.contentHtmlVi]);
 
-  const pageTitle = page ? (isEn ? page.titleEn : page.titleVi) : isEn ? 'Page Not Found' : 'Không tìm thấy trang';
+  const pageTitle = page ? (isEn ? page.titleEn : page.titleVi) : tx({ vi: "Không tìm thấy trang", en: "Page Not Found", zh: "未找到页面" });
   const pageDesc = page
     ? isEn
       ? page.summaryEn
       : page.subtitleVi
-    : isEn
-      ? 'The requested resource could not be located on VNEconomics.'
-      : 'Không tìm thấy nội dung trang được yêu cầu trên VNEconomics.';
+    : tx({ vi: "Không tìm thấy nội dung trang được yêu cầu trên VNEconomics.", en: "The requested resource could not be located on VNEconomics.", zh: "在 VNEconomics 上找不到所请求的资源。" });
 
   useSEO({
     title: `${pageTitle} | VNEconomics`,
@@ -115,7 +114,7 @@ export const StaticContentPage: React.FC<{ forcedSlug?: string }> = ({ forcedSlu
           name: pageTitle,
           description: pageDesc,
           url: `https://vneconomics.com/${page.slug}/`,
-          inLanguage: isEn ? 'en-US' : 'vi-VN',
+          inLanguage: tx({ vi: "vi-VN", en: "en-US", zh: "zh-CN" }),
           publisher: {
             '@type': 'Organization',
             name: 'VNEconomics',
@@ -130,19 +129,17 @@ export const StaticContentPage: React.FC<{ forcedSlug?: string }> = ({ forcedSlu
       <div className="w-full px-4 sm:px-6 lg:px-8 py-14 text-center space-y-4">
         <FileText className="w-12 h-12 text-ink-400 mx-auto" />
         <h1 className="font-serif text-2xl sm:text-3xl font-bold text-ink-950 dark:text-paper-50">
-          {isEn ? 'Page Not Found' : 'Không tìm thấy trang yêu cầu'}
+          {tx({ vi: "Không tìm thấy trang yêu cầu", en: "Page Not Found", zh: "未找到请求的页面" })}
         </h1>
         <p className="text-sm text-ink-600 dark:text-ink-400 max-w-md mx-auto">
-          {isEn
-            ? 'The page you are looking for may have moved into one of our Knowledge Pillars or Library tools.'
-            : 'Nội dung này không tồn tại hoặc đã được chuyển vào chuyên mục mới của VNEconomics.'}
+          {tx({ vi: "Nội dung này không tồn tại hoặc đã được chuyển vào chuyên mục mới của VNEconomics.", en: "The page you are looking for may have moved into one of our Knowledge Pillars or Library tools.", zh: "您正在查找的页面可能已移至我们的知识支柱或图书馆工具中。" })}
         </p>
         <Link
           to="/"
           className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-bold transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
-          {isEn ? 'Back to Home' : 'Quay về Trang chủ'}
+          {tx({ vi: "Quay về Trang chủ", en: "Back to Home", zh: "返回首页" })}
         </Link>
       </div>
     );
@@ -223,7 +220,7 @@ export const StaticContentPage: React.FC<{ forcedSlug?: string }> = ({ forcedSlu
       <section className="rounded-2xl bg-gradient-to-r from-[#1c244b] via-[#1e3a8a] to-[#146EBE] text-white p-6 sm:p-8 space-y-4 shadow-sm">
         <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs text-slate-200">
           <Link to="/" className="hover:underline">
-            {isEn ? 'Home' : 'Trang chủ'}
+            {tx({ vi: "Trang chủ", en: "Home", zh: "首页" })}
           </Link>
           <ChevronRight className="w-3.5 h-3.5" />
           <span className="text-sky-200">{categoryLabel}</span>
@@ -340,7 +337,7 @@ export const StaticContentPage: React.FC<{ forcedSlug?: string }> = ({ forcedSlu
             <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-3.5">
               <div className="text-xs font-bold uppercase tracking-wider text-[#146EBE] dark:text-sky-400 flex items-center gap-1.5">
                 <Layers className="w-3.5 h-3.5" />
-                {isEn ? 'Related Pages in This Hub' : 'Các trang cùng Chuyên đề'}
+                {tx({ vi: "Các trang cùng Chuyên đề", en: "Related Pages in This Hub", zh: "本栏目相关页面" })}
               </div>
               <div className="space-y-2">
                 {relatedPages.map((rel) => (
@@ -365,7 +362,7 @@ export const StaticContentPage: React.FC<{ forcedSlug?: string }> = ({ forcedSlu
           <div className="rounded-2xl border border-[#146EBE]/30 bg-[#CAE5EC]/40 dark:bg-ink-900 p-5 space-y-3">
             <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#146EBE] dark:text-sky-400">
               <ShieldCheck className="w-4 h-4" />
-              {isEn ? 'VNEconomics Platform Tools' : 'Công cụ & Hệ sinh thái 0đ'}
+              {tx({ vi: "Công cụ & Hệ sinh thái 0đ", en: "VNEconomics Platform Tools", zh: "VNEconomics 平台工具" })}
             </div>
             <h2 className="font-serif text-lg font-bold text-ink-950 dark:text-paper-50">
               {isEn ? sidebarCta.titleEn : sidebarCta.titleVi}

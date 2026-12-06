@@ -6,6 +6,7 @@ import {
   hasRegisteredAccount,
   spendVnePoints,
 } from '../game/vneGameService.ts';
+import { tx } from '../../core/i18n/i18nService.ts';
 
 // Fixed Exchange Peg: 1 VNE Point = 1,000 VND (matches Vietnam Stock Board standard 1,000 VND unit)
 export const VNE_PEG_VND = 1000;
@@ -402,9 +403,7 @@ export function placeExchangeOrder(params: {
   if (!hasRegisteredAccount()) {
     return {
       ok: false,
-      message: isEn
-        ? 'Please sign in or register an account to trade with VNE Points.'
-        : 'Vui lòng đăng ký hoặc đăng nhập tài khoản để giao dịch bằng VNE Points.',
+      message: tx({ vi: "Vui lòng đăng ký hoặc đăng nhập tài khoản để giao dịch bằng VNE Points.", en: "Please sign in or register an account to trade with VNE Points.", zh: "请登录或注册账户以使用 VNE 积分进行交易。" }),
     };
   }
 
@@ -412,7 +411,7 @@ export function placeExchangeOrder(params: {
   if (margin < 10) {
     return {
       ok: false,
-      message: isEn ? 'Minimum order size is 10 VNE.' : 'Quy mô lệnh tối thiểu là 10 VNE.',
+      message: tx({ vi: "Quy mô lệnh tối thiểu là 10 VNE.", en: "Minimum order size is 10 VNE.", zh: "最小订单规模为 10 VNE。" }),
     };
   }
 
@@ -508,7 +507,7 @@ export function closeExchangePosition(params: {
   const allPos = readJson<SimExchangePosition[]>(KEY_OPEN_POS, []);
   const target = allPos.find((p) => p.id === params.positionId);
   if (!target) {
-    return { ok: false, message: isEn ? 'Position not found.' : 'Không tìm thấy vị thế.' };
+    return { ok: false, message: tx({ vi: "Không tìm thấy vị thế.", en: "Position not found.", zh: "未找到持仓。" }) };
   }
 
   const feeRate =
@@ -719,7 +718,7 @@ export function claimStockDividends(): { ok: boolean; message: string } {
   if (!hasRegisteredAccount()) {
     return {
       ok: false,
-      message: isEn ? 'Sign in to claim stock dividends.' : 'Vui lòng đăng nhập để nhận cổ tức.',
+      message: tx({ vi: "Vui lòng đăng nhập để nhận cổ tức.", en: "Sign in to claim stock dividends.", zh: "登录以领取股票股息。" }),
     };
   }
   const today = new Date().toLocaleDateString('en-CA');
@@ -727,7 +726,7 @@ export function claimStockDividends(): { ok: boolean; message: string } {
     if (localStorage.getItem(KEY_DIVIDEND_CLAIM) === today) {
       return {
         ok: false,
-        message: isEn ? 'Today’s stock dividends already claimed.' : 'Bạn đã nhận cổ tức hôm nay rồi.',
+        message: tx({ vi: "Bạn đã nhận cổ tức hôm nay rồi.", en: "Today’s stock dividends already claimed.", zh: "今日股票股息已领取。" }),
       };
     }
   } catch {
@@ -738,9 +737,7 @@ export function claimStockDividends(): { ok: boolean; message: string } {
   if (stockPos.length === 0) {
     return {
       ok: false,
-      message: isEn
-        ? 'Hold at least 1 stock position to earn daily dividends.'
-        : 'Hãy nắm giữ ít nhất 1 mã cổ phiếu để nhận cổ tức hàng ngày.',
+      message: tx({ vi: "Hãy nắm giữ ít nhất 1 mã cổ phiếu để nhận cổ tức hàng ngày.", en: "Hold at least 1 stock position to earn daily dividends.", zh: "至少持仓 1 支股票以赚取每日股息。" }),
     };
   }
 
@@ -796,7 +793,7 @@ export function retireCarbonPosition(positionId: string): {
     return {
       ok: false,
       stats: currentStats,
-      message: isEn ? 'Carbon credit position not found.' : 'Không tìm thấy vị thế tín chỉ Carbon.',
+      message: tx({ vi: "Không tìm thấy vị thế tín chỉ Carbon.", en: "Carbon credit position not found.", zh: "未找到碳信用持仓。" }),
     };
   }
 

@@ -22,6 +22,7 @@ import {
   type CatalogProduct,
 } from '../../core/data/catalogService.ts';
 import type { SupportedLanguage } from '../../core/i18n/index.ts';
+import { tx } from '../../core/i18n/i18nService.ts';
 
 interface DbProductRow extends CatalogProduct {
   id?: number;
@@ -265,7 +266,7 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
       setLoadingDesc(true);
       try {
         const res = await fetch(
-          `/products-content/${encodeURIComponent(item.slug)}${isEn ? '.en' : ''}.json`,
+          `/products-content/${encodeURIComponent(item.slug)}${tx({ vi: "", en: ".en", zh: ".en" })}.json`,
         );
         if (res.ok) {
           const data = (await res.json()) as { description_html?: string };
@@ -309,7 +310,7 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
     if (file.size > 5 * 1024 * 1024) {
       setNotice({
         ok: false,
-        text: isEn ? 'Image must be under 5MB.' : 'Ảnh bìa phải nhỏ hơn 5MB.',
+        text: tx({ vi: "Ảnh bìa phải nhỏ hơn 5MB.", en: "Image must be under 5MB.", zh: "图片必须小于 5MB。" }),
       });
       return;
     }
@@ -350,9 +351,7 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
       );
       setNotice({
         ok: true,
-        text: isEn
-          ? 'Cover image uploaded! Click "Save Changes" to apply.'
-          : 'Đã tải ảnh lên máy chủ! Bấm "Lưu thay đổi" để cập nhật vào sách.',
+        text: tx({ vi: "Đã tải ảnh lên máy chủ! Bấm \"Lưu thay đổi\" để cập nhật vào sách.", en: "Cover image uploaded! Click \"Save Changes\" to apply.", zh: "封面已上传！点击“保存更改”以应用。" }),
       });
     } catch (err) {
       setNotice({
@@ -360,9 +359,7 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
         text:
           err instanceof Error
             ? err.message
-            : isEn
-              ? 'Failed to upload cover image.'
-              : 'Lỗi tải ảnh lên máy chủ.',
+            : tx({ vi: "Lỗi tải ảnh lên máy chủ.", en: "Failed to upload cover image.", zh: "封面上传失败。" }),
       });
     } finally {
       setUploadingCover(false);
@@ -376,7 +373,7 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
     if (!finalSlug || !editor.title.trim()) {
       setNotice({
         ok: false,
-        text: isEn ? 'Title and Slug are required.' : 'Vui lòng nhập đầy đủ Tiêu đề và Slug.',
+        text: tx({ vi: "Vui lòng nhập đầy đủ Tiêu đề và Slug.", en: "Title and Slug are required.", zh: "标题和 Slug 为必填项。" }),
       });
       return;
     }
@@ -423,9 +420,7 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
         text:
           err instanceof Error
             ? err.message
-            : isEn
-              ? 'Failed to save book.'
-              : 'Không thể lưu sách (kiểm tra kết nối API/DB và quyền Admin).',
+            : tx({ vi: "Không thể lưu sách (kiểm tra kết nối API/DB và quyền Admin).", en: "Failed to save book.", zh: "保存书籍失败。" }),
       });
     } finally {
       setSaving(false);
@@ -439,7 +434,7 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
         <div>
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#146EBE]">
             <BookOpen className="w-4 h-4" />
-            <span>{isEn ? 'Library & Books CMS' : 'Quản lý Thư viện Sách (/thu-vien-sach/)'}</span>
+            <span>{tx({ vi: "Quản lý Thư viện Sách (/thu-vien-sach/)", en: "Library & Books CMS", zh: "图书馆与书籍 CMS" })}</span>
           </div>
           <h2 className="font-serif text-xl font-bold text-ink-950 dark:text-paper-50 mt-1">
             {isEn
@@ -447,9 +442,7 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
               : `Chỉnh sửa Sách, Ảnh bìa & Tài liệu (${mergedItems.length} mục)`}
           </h2>
           <p className="text-xs text-ink-600 dark:text-ink-400 mt-1">
-            {isEn
-              ? 'Update cover images, descriptions, points cost, or add new books. Changes override the static catalog immediately on /thu-vien-sach/.'
-              : 'Cập nhật thủ công ảnh bìa (dán URL hoặc upload từ máy), mô tả, điểm VNE Points hoặc thêm sách mới. Mọi thay đổi sẽ tự động ghi đè hiển thị trên /thu-vien-sach/.'}
+            {tx({ vi: "Cập nhật thủ công ảnh bìa (dán URL hoặc upload từ máy), mô tả, điểm VNE Points hoặc thêm sách mới. Mọi thay đổi sẽ tự động ghi đè hiển thị trên /thu-vien-sach/.", en: "Update cover images, descriptions, points cost, or add new books. Changes override the static catalog immediately on /thu-vien-sach/.", zh: "更新封面、描述、积分成本或添加新书。更改将立即覆盖 /thu-vien-sach/ 上的静态目录。" })}
           </p>
         </div>
 
@@ -460,7 +453,7 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
             className="px-3 py-2 rounded-lg border border-paper-300 dark:border-ink-700 hover:bg-paper-100 dark:hover:bg-ink-800 text-xs font-semibold inline-flex items-center gap-1.5"
           >
             <ExternalLink className="w-3.5 h-3.5" />
-            <span>{isEn ? 'View Live Library' : 'Mở /thu-vien-sach/'}</span>
+            <span>{tx({ vi: "Mở /thu-vien-sach/", en: "View Live Library", zh: "查看实时图书馆" })}</span>
           </Link>
           <button
             type="button"
@@ -469,7 +462,7 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
             className="px-3 py-2 rounded-lg border border-paper-300 dark:border-ink-700 hover:bg-paper-100 dark:hover:bg-ink-800 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
-            <span>{isEn ? 'Refresh' : 'Làm mới'}</span>
+            <span>{tx({ vi: "Làm mới", en: "Refresh", zh: "刷新" })}</span>
           </button>
           <button
             type="button"
@@ -477,7 +470,7 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
             className="px-3.5 py-2 rounded-lg bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
           >
             <Plus className="w-4 h-4" />
-            <span>{isEn ? 'Add New Book' : 'Thêm sách mới'}</span>
+            <span>{tx({ vi: "Thêm sách mới", en: "Add New Book", zh: "添加新书" })}</span>
           </button>
         </div>
       </div>
@@ -504,7 +497,7 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder={isEn ? 'Search by book title or slug...' : 'Tìm theo tên sách hoặc slug...'}
+              placeholder={tx({ vi: "Tìm theo tên sách hoặc slug...", en: "Search by book title or slug...", zh: "按书名或 slug 搜索..." })}
               className="w-full pl-9 pr-3 py-2 rounded-lg border border-paper-300 dark:border-ink-700 bg-white dark:bg-ink-950 text-xs"
             />
           </div>
@@ -513,7 +506,7 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
             onChange={(e) => setCatFilter(e.target.value)}
             className="px-3 py-2 rounded-lg border border-paper-300 dark:border-ink-700 bg-white dark:bg-ink-950 text-xs min-w-[200px]"
           >
-            <option value="all">{isEn ? 'All Categories' : 'Tất cả danh mục'}</option>
+            <option value="all">{tx({ vi: "Tất cả danh mục", en: "All Categories", zh: "所有分类" })}</option>
             {categories.map((c) => (
               <option key={c.slug} value={c.slug}>
                 {c.name}
@@ -533,7 +526,7 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
               id: 'db_edited' as const,
               label: isEn ? `Edited in DB (${dbRows.length})` : `Đã sửa trong DB (${dbRows.length})`,
             },
-            { id: 'draft' as const, label: isEn ? 'Drafts' : 'Bản nháp (Ẩn)' },
+            { id: 'draft' as const, label: tx({ vi: "Bản nháp (Ẩn)", en: "Drafts", zh: "草稿" }) },
           ].map((pill) => (
             <button
               key={pill.id}
@@ -557,12 +550,12 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
           <table className="w-full text-left text-xs">
             <thead className="bg-paper-100 dark:bg-ink-950 border-b border-paper-200 dark:border-ink-800 text-ink-600 dark:text-ink-400 uppercase tracking-wider text-[11px]">
               <tr>
-                <th className="py-3 px-4 w-16">{isEn ? 'Cover' : 'Ảnh bìa'}</th>
-                <th className="py-3 px-4">{isEn ? 'Title & Slug' : 'Tiêu đề & Đường dẫn'}</th>
-                <th className="py-3 px-4">{isEn ? 'Category' : 'Danh mục'}</th>
-                <th className="py-3 px-4 w-28">{isEn ? 'Points' : 'Mở khóa'}</th>
-                <th className="py-3 px-4 w-32">{isEn ? 'Status' : 'Trạng thái'}</th>
-                <th className="py-3 px-4 w-28 text-right">{isEn ? 'Action' : 'Thao tác'}</th>
+                <th className="py-3 px-4 w-16">{tx({ vi: "Ảnh bìa", en: "Cover", zh: "封面" })}</th>
+                <th className="py-3 px-4">{tx({ vi: "Tiêu đề & Đường dẫn", en: "Title & Slug", zh: "标题与 Slug" })}</th>
+                <th className="py-3 px-4">{tx({ vi: "Danh mục", en: "Category", zh: "分类" })}</th>
+                <th className="py-3 px-4 w-28">{tx({ vi: "Mở khóa", en: "Points", zh: "积分" })}</th>
+                <th className="py-3 px-4 w-32">{tx({ vi: "Trạng thái", en: "Status", zh: "状态" })}</th>
+                <th className="py-3 px-4 w-28 text-right">{tx({ vi: "Thao tác", en: "Action", zh: "操作" })}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-paper-200 dark:divide-ink-800">
@@ -601,7 +594,7 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                           target="_blank"
                           className="text-[#146EBE] hover:underline inline-flex items-center gap-0.5"
                         >
-                          <span>{isEn ? 'Preview' : 'Xem'}</span>
+                          <span>{tx({ vi: "Xem", en: "Preview", zh: "预览" })}</span>
                           <ExternalLink className="w-3 h-3" />
                         </Link>
                       </div>
@@ -616,7 +609,7 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                         </span>
                       ) : (
                         <span className="text-emerald-700 dark:text-emerald-400">
-                          {isEn ? 'Free (0đ)' : 'Miễn phí 0đ'}
+                          {tx({ vi: "Miễn phí 0đ", en: "Free (0đ)", zh: "免费 (¥0)" })}
                         </span>
                       )}
                     </td>
@@ -630,12 +623,8 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                           }`}
                         >
                           {item.status === 'draft'
-                            ? isEn
-                              ? 'Draft'
-                              : 'Bản nháp'
-                            : isEn
-                              ? 'Published'
-                              : 'Hiển thị'}
+                            ? tx({ vi: "Bản nháp", en: "Draft", zh: "草稿" })
+                            : tx({ vi: "Hiển thị", en: "Published", zh: "已发布" })}
                         </span>
                         {item.inDb && (
                           <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sky-500/15 text-sky-700 dark:text-sky-300">
@@ -651,7 +640,7 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                         className="px-3 py-1.5 rounded-lg bg-white dark:bg-ink-950 border border-paper-300 dark:border-ink-700 hover:border-[#146EBE] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
                       >
                         <Pencil className="w-3.5 h-3.5 text-[#146EBE]" />
-                        <span>{isEn ? 'Edit' : 'Chỉnh sửa'}</span>
+                        <span>{tx({ vi: "Chỉnh sửa", en: "Edit", zh: "编辑" })}</span>
                       </button>
                     </td>
                   </tr>
@@ -661,7 +650,7 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
               {filteredItems.length === 0 && (
                 <tr>
                   <td colSpan={6} className="py-10 text-center text-ink-500">
-                    {isEn ? 'No matching books found.' : 'Không tìm thấy sách hoặc tài liệu nào phù hợp.'}
+                    {tx({ vi: "Không tìm thấy sách hoặc tài liệu nào phù hợp.", en: "No matching books found.", zh: "未找到匹配的书籍。" })}
                   </td>
                 </tr>
               )}
@@ -678,15 +667,11 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
               <div className="min-w-0">
                 <div className="text-[11px] font-bold uppercase tracking-wider text-[#146EBE]">
                   {editor.isNew
-                    ? isEn
-                      ? 'Add New Library Item'
-                      : 'Thêm Sách / Tài liệu mới'
-                    : isEn
-                      ? 'Edit Library Item'
-                      : 'Chỉnh sửa Sách / Tài liệu'}
+                    ? tx({ vi: "Thêm Sách / Tài liệu mới", en: "Add New Library Item", zh: "添加新图书馆项目" })
+                    : tx({ vi: "Chỉnh sửa Sách / Tài liệu", en: "Edit Library Item", zh: "编辑图书馆项目" })}
                 </div>
                 <h3 className="font-serif text-lg font-bold text-ink-950 dark:text-paper-50 truncate">
-                  {editor.title || (isEn ? 'Untitled Book' : 'Chưa đặt tiêu đề')}
+                  {editor.title || (tx({ vi: "Chưa đặt tiêu đề", en: "Untitled Book", zh: "未命名书籍" }))}
                 </h3>
               </div>
               <button
@@ -716,7 +701,7 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                 <div className="lg:col-span-2 space-y-4">
                   <div>
                     <label className="block text-xs font-bold mb-1">
-                      {isEn ? 'Book / Resource Title *' : 'Tiêu đề Sách / Tài liệu *'}
+                      {tx({ vi: "Tiêu đề Sách / Tài liệu *", en: "Book / Resource Title *", zh: "书籍 / 资源标题 *" })}
                     </label>
                     <input
                       type="text"
@@ -758,7 +743,7 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                     </div>
                     <div>
                       <label className="block text-xs font-bold mb-1">
-                        {isEn ? 'Unlock Cost (VNE Points)' : 'Điểm mở khóa (0 = Miễn phí 0đ)'}
+                        {tx({ vi: "Điểm mở khóa (0 = Miễn phí 0đ)", en: "Unlock Cost (VNE Points)", zh: "解锁成本 (VNE 积分)" })}
                       </label>
                       <input
                         type="number"
@@ -778,7 +763,7 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                       <label className="block text-xs font-bold mb-1">
-                        {isEn ? 'Category Preset' : 'Chọn danh mục có sẵn'}
+                        {tx({ vi: "Chọn danh mục có sẵn", en: "Category Preset", zh: "预设分类" })}
                       </label>
                       <select
                         value={editor.category_slug}
@@ -805,7 +790,7 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                     </div>
                     <div>
                       <label className="block text-xs font-bold mb-1">
-                        {isEn ? 'Status' : 'Trạng thái hiển thị'}
+                        {tx({ vi: "Trạng thái hiển thị", en: "Status", zh: "状态" })}
                       </label>
                       <select
                         value={editor.status}
@@ -818,15 +803,15 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                         }
                         className="w-full px-3.5 py-2 rounded-lg border border-paper-300 dark:border-ink-700 bg-white dark:bg-ink-950 text-xs"
                       >
-                        <option value="published">{isEn ? 'Published (Visible)' : 'Hiển thị (Published)'}</option>
-                        <option value="draft">{isEn ? 'Draft (Hidden)' : 'Bản nháp (Ẩn)'}</option>
+                        <option value="published">{tx({ vi: "Hiển thị (Published)", en: "Published (Visible)", zh: "已发布 (可见)" })}</option>
+                        <option value="draft">{tx({ vi: "Bản nháp (Ẩn)", en: "Draft (Hidden)", zh: "草稿 (隐藏)" })}</option>
                       </select>
                     </div>
                   </div>
 
                   <div>
                     <label className="block text-xs font-bold mb-1">
-                      {isEn ? 'Download / External URL' : 'Link tải tài liệu / External URL'}
+                      {tx({ vi: "Link tải tài liệu / External URL", en: "Download / External URL", zh: "下载 / 外部链接" })}
                     </label>
                     <input
                       type="text"
@@ -841,7 +826,7 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
 
                   <div>
                     <label className="block text-xs font-bold mb-1">
-                      {isEn ? 'Short Description' : 'Mô tả ngắn'}
+                      {tx({ vi: "Mô tả ngắn", en: "Short Description", zh: "简短描述" })}
                     </label>
                     <textarea
                       rows={3}
@@ -858,12 +843,12 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                   <div>
                     <div className="flex items-center justify-between mb-1">
                       <label className="block text-xs font-bold">
-                        {isEn ? 'Detailed Content (HTML)' : 'Nội dung chi tiết (hỗ trợ HTML)'}
+                        {tx({ vi: "Nội dung chi tiết (hỗ trợ HTML)", en: "Detailed Content (HTML)", zh: "详细内容 (HTML)" })}
                       </label>
                       {loadingDesc && (
                         <span className="text-[11px] text-[#146EBE] inline-flex items-center gap-1">
                           <Loader2 className="w-3 h-3 animate-spin" />
-                          {isEn ? 'Loading content...' : 'Đang tải nội dung cũ...'}
+                          {tx({ vi: "Đang tải nội dung cũ...", en: "Loading content...", zh: "正在加载内容..." })}
                         </span>
                       )}
                     </div>
@@ -886,7 +871,7 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                   <div className="rounded-xl border border-paper-300 dark:border-ink-700 bg-white dark:bg-ink-950 p-4 space-y-3">
                     <div className="text-xs font-bold uppercase tracking-wider text-ink-700 dark:text-ink-300 flex items-center gap-1.5">
                       <ImageIcon className="w-4 h-4 text-[#146EBE]" />
-                      <span>{isEn ? 'Book Cover Image' : 'Ảnh bìa sách (Featured Image)'}</span>
+                      <span>{tx({ vi: "Ảnh bìa sách (Featured Image)", en: "Book Cover Image", zh: "书籍封面图片" })}</span>
                     </div>
 
                     <div className="aspect-[3/4] w-full rounded-lg border border-paper-200 dark:border-ink-800 bg-paper-100 dark:bg-ink-900 overflow-hidden flex items-center justify-center">
@@ -901,7 +886,7 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                         <div className="text-center p-4 text-ink-400 space-y-1">
                           <ImageIcon className="w-8 h-8 mx-auto opacity-60" />
                           <div className="text-xs font-semibold">
-                            {isEn ? 'No cover image' : 'Chưa có ảnh bìa'}
+                            {tx({ vi: "Chưa có ảnh bìa", en: "No cover image", zh: "无封面图片" })}
                           </div>
                         </div>
                       )}
@@ -909,7 +894,7 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
 
                     <div>
                       <label className="block text-[11px] font-semibold text-ink-600 dark:text-ink-400 mb-1">
-                        {isEn ? 'Paste Image URL' : 'Dán link ảnh (URL hoặc /uploads/...)'}
+                        {tx({ vi: "Dán link ảnh (URL hoặc /uploads/...)", en: "Paste Image URL", zh: "粘贴图片链接" })}
                       </label>
                       <input
                         type="text"
@@ -934,7 +919,7 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                       >
                         <ImageIcon className="w-3.5 h-3.5" />
                         <span>
-                          {isEn ? 'Choose from Media Library' : 'Chọn từ Thư viện Media có sẵn'}
+                          {tx({ vi: "Chọn từ Thư viện Media có sẵn", en: "Choose from Media Library", zh: "从媒体库选择" })}
                         </span>
                       </button>
 
@@ -946,12 +931,8 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                         )}
                         <span>
                           {uploadingCover
-                            ? isEn
-                              ? 'Uploading...'
-                              : 'Đang tải lên...'
-                            : isEn
-                              ? 'Upload Image from Computer'
-                              : 'Tải ảnh từ máy tính'}
+                            ? tx({ vi: "Đang tải lên...", en: "Uploading...", zh: "正在上传..." })
+                            : tx({ vi: "Tải ảnh từ máy tính", en: "Upload Image from Computer", zh: "从电脑上传图片" })}
                         </span>
                         <input
                           type="file"
@@ -977,7 +958,7 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                           className="w-full px-3 py-1.5 rounded-lg border border-rose-500/30 text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
-                          <span>{isEn ? 'Remove Cover' : 'Xóa ảnh bìa'}</span>
+                          <span>{tx({ vi: "Xóa ảnh bìa", en: "Remove Cover", zh: "移除封面" })}</span>
                         </button>
                       )}
                     </div>
@@ -991,7 +972,7 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                   onClick={() => setEditor(null)}
                   className="px-4 py-2 rounded-lg border border-paper-300 dark:border-ink-700 hover:bg-paper-100 dark:hover:bg-ink-800 text-xs font-semibold cursor-pointer"
                 >
-                  {isEn ? 'Cancel' : 'Hủy'}
+                  {tx({ vi: "Hủy", en: "Cancel", zh: "取消" })}
                 </button>
                 <button
                   type="submit"
@@ -999,7 +980,7 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                   className="px-5 py-2 rounded-lg bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                 >
                   {saving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
-                  <span>{isEn ? 'Save Changes' : 'Lưu thay đổi'}</span>
+                  <span>{tx({ vi: "Lưu thay đổi", en: "Save Changes", zh: "保存更改" })}</span>
                 </button>
               </div>
             </form>
@@ -1015,7 +996,7 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
               <div>
                 <h3 className="font-serif text-base font-bold text-ink-950 dark:text-paper-50 flex items-center gap-2">
                   <ImageIcon className="w-4 h-4 text-[#146EBE]" />
-                  <span>{isEn ? 'Media Library' : 'Thư viện Media có sẵn trên máy chủ'}</span>
+                  <span>{tx({ vi: "Thư viện Media có sẵn trên máy chủ", en: "Media Library", zh: "媒体库" })}</span>
                 </h3>
                 <p className="text-[11px] text-ink-500">
                   {isEn
@@ -1039,7 +1020,7 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                   type="text"
                   value={mediaQuery}
                   onChange={(e) => setMediaQuery(e.target.value)}
-                  placeholder={isEn ? 'Search filename or URL...' : 'Tìm theo tên file hoặc đường dẫn ảnh...'}
+                  placeholder={tx({ vi: "Tìm theo tên file hoặc đường dẫn ảnh...", en: "Search filename or URL...", zh: "搜索文件名或链接..." })}
                   className="w-full pl-9 pr-3 py-2 rounded-lg border border-paper-300 dark:border-ink-700 bg-white dark:bg-ink-950 text-xs"
                 />
               </div>
@@ -1050,7 +1031,7 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
                 className="px-3 py-2 rounded-lg border border-paper-300 dark:border-ink-700 hover:bg-paper-100 dark:hover:bg-ink-800 text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${mediaLoading ? 'animate-spin' : ''}`} />
-                <span>{isEn ? 'Reload' : 'Tải lại'}</span>
+                <span>{tx({ vi: "Tải lại", en: "Reload", zh: "重新加载" })}</span>
               </button>
             </div>
 
@@ -1058,11 +1039,11 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
               {mediaLoading && allMediaItems.length === 0 ? (
                 <div className="py-16 text-center text-xs text-ink-500 flex flex-col items-center gap-2">
                   <Loader2 className="w-6 h-6 animate-spin text-[#146EBE]" />
-                  <span>{isEn ? 'Loading media...' : 'Đang quét thư viện ảnh...'}</span>
+                  <span>{tx({ vi: "Đang quét thư viện ảnh...", en: "Loading media...", zh: "正在扫描媒体库..." })}</span>
                 </div>
               ) : allMediaItems.length === 0 ? (
                 <div className="py-16 text-center text-xs text-ink-500">
-                  {isEn ? 'No matching images found.' : 'Không tìm thấy ảnh nào phù hợp.'}
+                  {tx({ vi: "Không tìm thấy ảnh nào phù hợp.", en: "No matching images found.", zh: "未找到匹配的图片。" })}
                 </div>
               ) : (
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">

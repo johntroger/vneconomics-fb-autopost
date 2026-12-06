@@ -50,6 +50,7 @@ import {
   type MarketingCrisisId,
 } from './marketingModelsService.ts';
 import { SIM_MENU_ITEMS } from './simLabsService.ts';
+import { tx } from '../../core/i18n/i18nService.ts';
 
 type MarketingTabId = 'mmm' | 'unit' | 'ab_mta' | 'stress';
 
@@ -86,9 +87,7 @@ export const MarketingSimPage: React.FC = () => {
   const meta = SIM_MENU_ITEMS.find((m) => m.slug === 'marketing-sim') || SIM_MENU_ITEMS[10];
 
   useSEO({
-    title: isEn
-      ? 'Digital Marketing Econometrics & CMO Arena (MMM, LTV:CAC, A/B, Shapley) | VNEconomics'
-      : 'Phòng Thí nghiệm Kinh tế lượng Digital Marketing & Đấu trường CMO | VNEconomics',
+    title: tx({ vi: "Phòng Thí nghiệm Kinh tế lượng Digital Marketing & Đấu trường CMO | VNEconomics", en: "Digital Marketing Econometrics & CMO Arena (MMM, LTV:CAC, A/B, Shapley) | VNEconomics", zh: "数字营销计量经济学与 CMO 竞技场 (MMM, LTV:CAC, A/B, Shapley) | VNEconomics" }),
     description: isEn ? meta.descEn : meta.descVi,
     canonicalPath: '/mo-phong/marketing-sim/',
   });
@@ -382,16 +381,14 @@ Give 3 concise, high-impact recommendations to eliminate channel saturation and 
         false,
         err instanceof Error
           ? err.message
-          : isEn
-            ? 'Configure your personal AI key in Personal AI Assistant to use CMO AI Advisor.'
-            : 'Hãy kết nối API Key AI cá nhân tại Trợ lý AI để dùng Cố vấn Chiến lược CMO.',
+          : tx({ vi: "Hãy kết nối API Key AI cá nhân tại Trợ lý AI để dùng Cố vấn Chiến lược CMO.", en: "Configure your personal AI key in Personal AI Assistant to use CMO AI Advisor.", zh: "请在个人 AI 助手配置您的个人 AI 密钥以使用 CMO AI 顾问。" }),
       );
     } finally {
       setAiBusy(false);
     }
   };
 
-  const fmtVnd = (n: number) => `${Math.round(n).toLocaleString(isEn ? 'en-US' : 'vi-VN')} ${isEn ? 'VND' : '₫'}`;
+  const fmtVnd = (n: number) => `${Math.round(n).toLocaleString(tx({ vi: "vi-VN", en: "en-US", zh: "zh-CN" }))} ${tx({ vi: "₫", en: "VND", zh: "CNY" })}`;
 
   const tabs: { id: MarketingTabId; vi: string; en: string; icon: React.ReactNode }[] = [
     { id: 'mmm', vi: '1. Kinh tế lượng MMM & Ngân sách', en: '1. MMM & Channel Budget', icon: <PieChart className="w-4 h-4" /> },
@@ -410,30 +407,26 @@ Give 3 concise, high-impact recommendations to eliminate channel saturation and 
               to="/learn-and-earn/"
               className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] font-bold"
             >
-              <ArrowLeft className="w-3.5 h-3.5" /> {isEn ? 'Sim Hub' : 'Trung tâm Mô phỏng'}
+              <ArrowLeft className="w-3.5 h-3.5" /> {tx({ vi: "Trung tâm Mô phỏng", en: "Sim Hub", zh: "模拟中心" })}
             </Link>
             <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-300/30 text-[10px] font-bold text-emerald-200">
-              <ShieldCheck className="w-3 h-3" /> {isEn ? '$0 Sandbox + CMO Arena' : 'Sandbox 0đ + Đấu trường CMO'}
+              <ShieldCheck className="w-3 h-3" /> {tx({ vi: "Sandbox 0đ + Đấu trường CMO", en: "$0 Sandbox + CMO Arena", zh: "零成本（¥0）沙盒 + CMO 竞技场" })}
             </span>
           </div>
           <h1 className="font-serif text-2xl sm:text-3xl font-bold flex items-center gap-2.5">
             <Megaphone className="w-7 h-7 text-amber-300 shrink-0" />
             <span>
-              {isEn
-                ? 'Digital Marketing Econometrics & CMO Arena'
-                : 'Phòng Thí nghiệm Kinh tế lượng Digital Marketing & Đấu trường CMO'}
+              {tx({ vi: "Phòng Thí nghiệm Kinh tế lượng Digital Marketing & Đấu trường CMO", en: "Digital Marketing Econometrics & CMO Arena", zh: "数字营销计量经济学与 CMO 竞技场" })}
             </span>
           </h1>
           <p className="text-xs sm:text-sm text-amber-50/90">
-            {isEn
-              ? 'Simulate Hill Ad Saturation & Adstock MMM across 6 channels, Cohort LTV:CAC vs. POAS profit traps, Statistical A/B Testing, Shapley Multi-Touch Attribution, and 6 market crisis stress-tests.'
-              : 'Mô phỏng đường cong bão hòa Hill & Adstock trên 6 kênh, bẫy lợi nhuận ROAS vs. POAS, Cohort LTV:CAC, Kiểm định A/B thống kê, Phân bổ Shapley và 6 cú sốc thị trường Việt Nam.'}
+            {tx({ vi: "Mô phỏng đường cong bão hòa Hill & Adstock trên 6 kênh, bẫy lợi nhuận ROAS vs. POAS, Cohort LTV:CAC, Kiểm định A/B thống kê, Phân bổ Shapley và 6 cú sốc thị trường Việt Nam.", en: "Simulate Hill Ad Saturation & Adstock MMM across 6 channels, Cohort LTV:CAC vs. POAS profit traps, Statistical A/B Testing, Shapley Multi-Touch Attribution, and 6 market crisis stress-tests.", zh: "模拟 6 大渠道的希尔广告饱和度与几何广告衰减模型 (Adstock MMM)、同类群组 LTV:CAC 与 POAS 利润陷阱、统计学 A/B 测试、夏普利值多点归因以及 6 项市场危机压力测试。" })}
           </p>
         </div>
 
         <div className="flex items-center gap-3 shrink-0">
           <div className="px-4 py-3 rounded-xl bg-white/10 border border-white/15">
-            <div className="text-[11px] text-amber-100/80">{isEn ? 'Wallet Balance' : 'Số dư Ví VNE'}</div>
+            <div className="text-[11px] text-amber-100/80">{tx({ vi: "Số dư Ví VNE", en: "Wallet Balance", zh: "VNE 钱包余额" })}</div>
             <div className="text-2xl font-extrabold tabular-nums text-amber-300 inline-flex items-center gap-1.5">
               <Coins className="w-5 h-5" /> {points} VNE
             </div>
@@ -442,7 +435,7 @@ Give 3 concise, high-impact recommendations to eliminate channel saturation and 
             to="/mo-phong/testnet-swap/"
             className="px-4 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-ink-950 text-xs font-bold"
           >
-            {isEn ? 'Swap Testnet → VNE' : 'Đổi Testnet → VNE'}
+            {tx({ vi: "Đổi Testnet → VNE", en: "Swap Testnet → VNE", zh: "兑换测试网 → VNE" })}
           </Link>
         </div>
       </section>
@@ -451,19 +444,19 @@ Give 3 concise, high-impact recommendations to eliminate channel saturation and 
       <div className="rounded-xl border border-paper-300 dark:border-ink-800 bg-ink-950 text-paper-50 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs tabular-nums">
         <div className="flex items-center gap-2 font-bold">
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-          <span>{isEn ? 'CMO TELEMETRY' : 'CHỈ SỐ CHIẾN DỊCH'}</span>
+          <span>{tx({ vi: "CHỈ SỐ CHIẾN DỊCH", en: "CMO TELEMETRY", zh: "CMO 遥测看板" })}</span>
         </div>
         <div className="flex flex-wrap items-center gap-4">
           <span>
-            {isEn ? 'Vertical:' : 'Ngành hàng:'}{' '}
+            {tx({ vi: "Ngành hàng:", en: "Vertical:", zh: "垂直行业：" })}{' '}
             <strong className="text-amber-300">{isEn ? activeIndustry.titleEn : activeIndustry.titleVi}</strong>
           </span>
           <span>
-            {isEn ? 'Blended ROAS:' : 'ROAS tổng:'}{' '}
+            {tx({ vi: "ROAS tổng:", en: "Blended ROAS:", zh: "综合 ROAS：" })}{' '}
             <strong className="text-sky-300">{mmmSim.blendedRoas}x</strong>
           </span>
           <span>
-            {isEn ? 'Net POAS:' : 'POAS (Lợi nhuận):'}{' '}
+            {tx({ vi: "POAS (Lợi nhuận):", en: "Net POAS:", zh: "净 POAS：" })}{' '}
             <strong className={mmmSim.blendedPoas >= 1.15 ? 'text-emerald-300' : 'text-rose-400'}>
               {mmmSim.blendedPoas}x
             </strong>
@@ -479,7 +472,7 @@ Give 3 concise, high-impact recommendations to eliminate channel saturation and 
           </span>
         </div>
         <Link to="/digital-marketing/" className="text-sky-300 hover:underline font-semibold">
-          {isEn ? 'Digital Marketing Pillar →' : 'Chuyên mục Digital Marketing →'}
+          {tx({ vi: "Chuyên mục Digital Marketing →", en: "Digital Marketing Pillar →", zh: "数字营销支柱 →" })}
         </Link>
       </div>
 
@@ -494,7 +487,7 @@ Give 3 concise, high-impact recommendations to eliminate channel saturation and 
           <span>{notice.msg}</span>
           {!notice.ok && (
             <Link to="/mo-phong/testnet-swap/" className="underline font-bold text-[#146EBE]">
-              {isEn ? 'Get VNE via Testnet Swap →' : 'Nạp VNE bằng Token Testnet →'}
+              {tx({ vi: "Nạp VNE bằng Token Testnet →", en: "Get VNE via Testnet Swap →", zh: "通过测试网兑换获取 VNE →" })}
             </Link>
           )}
         </div>
@@ -504,7 +497,7 @@ Give 3 concise, high-impact recommendations to eliminate channel saturation and 
       <section className="p-4 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2 text-xs">
           <span className="font-bold text-ink-600 dark:text-ink-300">
-            {isEn ? 'Industry Preset:' : 'Bộ thông số Ngành hàng:'}
+            {tx({ vi: "Bộ thông số Ngành hàng:", en: "Industry Preset:", zh: "行业预设：" })}
           </span>
           {INDUSTRY_PRESETS.map((preset) => (
             <button
@@ -522,7 +515,7 @@ Give 3 concise, high-impact recommendations to eliminate channel saturation and 
           ))}
         </div>
         <div className="text-xs font-semibold text-ink-500 tabular-nums">
-          {isEn ? 'Regime:' : 'Bối cảnh:'}{' '}
+          {tx({ vi: "Bối cảnh:", en: "Regime:", zh: "市场环境：" })}{' '}
           <span className="text-[#146EBE] dark:text-sky-400 font-bold">
             {isEn ? activeCrisis.titleEn : activeCrisis.titleVi}
           </span>
@@ -560,9 +553,7 @@ Give 3 concise, high-impact recommendations to eliminate channel saturation and 
           <div className="p-4 rounded-xl bg-ink-950 text-paper-50 space-y-1">
             <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
               <span className="font-bold text-sky-300">
-                {isEn
-                  ? 'Marketing Mix Modeling (MMM) — Hill Ad Saturation & Geometric Adstock'
-                  : 'Mô hình Kinh tế lượng Hỗn hợp (MMM) — Bão hòa Hill & Độ trễ Adstock'}
+                {tx({ vi: "Mô hình Kinh tế lượng Hỗn hợp (MMM) — Bão hòa Hill & Độ trễ Adstock", en: "Marketing Mix Modeling (MMM) — Hill Ad Saturation & Geometric Adstock", zh: "营销组合建模 (MMM) — 希尔广告饱和度与几何广告衰减" })}
               </span>
               <span className="px-2 py-0.5 rounded-full bg-white/10 text-amber-300 font-semibold">
                 Jin et al., Google Research (2017) • Broadbent (1979)
@@ -579,7 +570,7 @@ Give 3 concise, high-impact recommendations to eliminate channel saturation and 
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="font-serif text-lg font-bold flex items-center gap-2">
                   <PieChart className="w-5 h-5 text-[#146EBE]" />
-                  {isEn ? '6-Channel Budget Allocation' : 'Phân bổ Ngân sách 6 Kênh'}
+                  {tx({ vi: "Phân bổ Ngân sách 6 Kênh", en: "6-Channel Budget Allocation", zh: "六渠道预算分配" })}
                 </h2>
                 <button
                   type="button"
@@ -587,15 +578,15 @@ Give 3 concise, high-impact recommendations to eliminate channel saturation and 
                   className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold inline-flex items-center gap-1"
                 >
                   <Sparkles className="w-3.5 h-3.5" />
-                  {isEn ? 'Equalize mROAS' : 'Tối ưu Cận biên (mROAS)'}
+                  {tx({ vi: "Tối ưu Cận biên (mROAS)", en: "Equalize mROAS", zh: "边际收益平摊 (mROAS)" })}
                 </button>
               </div>
 
               {/* Monthly Budget Slider */}
               <div className="p-3.5 rounded-xl bg-paper-100 dark:bg-ink-950 border border-paper-200 dark:border-ink-800 space-y-1.5 text-xs">
                 <div className="flex justify-between font-bold">
-                  <span>{isEn ? 'Monthly Marketing Budget:' : 'Tổng Ngân sách Tháng:'}</span>
-                  <span className="text-[#146EBE] tabular-nums">{totalBudgetM} {isEn ? 'M VND' : 'Triệu ₫'}</span>
+                  <span>{tx({ vi: "Tổng Ngân sách Tháng:", en: "Monthly Marketing Budget:", zh: "每月营销预算：" })}</span>
+                  <span className="text-[#146EBE] tabular-nums">{totalBudgetM} {tx({ vi: "Triệu ₫", en: "M VND", zh: "百万越南盾" })}</span>
                 </div>
                 <input
                   type="range"
@@ -638,7 +629,7 @@ Give 3 concise, high-impact recommendations to eliminate channel saturation and 
                           <span>{isEn ? spec.shortEn : spec.shortVi}</span>
                           {selectedCurveChannel === spec.id && (
                             <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#146EBE]/15 text-[#146EBE]">
-                              {isEn ? 'Curve' : 'Đồ thị'}
+                              {tx({ vi: "Đồ thị", en: "Curve", zh: "曲线" })}
                             </span>
                           )}
                         </button>
@@ -678,28 +669,28 @@ Give 3 concise, high-impact recommendations to eliminate channel saturation and 
               {/* Top 4 KPIs */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 tabular-nums">
                 <div className="p-3.5 rounded-xl bg-paper-50 dark:bg-ink-900 border border-paper-300 dark:border-ink-800">
-                  <div className="text-[11px] text-ink-500">{isEn ? 'Projected Revenue' : 'Doanh thu Dự phóng'}</div>
+                  <div className="text-[11px] text-ink-500">{tx({ vi: "Doanh thu Dự phóng", en: "Projected Revenue", zh: "预计收入" })}</div>
                   <div className="text-xl font-extrabold text-emerald-600">{mmmSim.totalRevenueM}M ₫</div>
-                  <div className="text-[11px] text-ink-500">{mmmSim.totalOrders.toLocaleString('en-US')} {isEn ? 'orders' : 'đơn hàng'}</div>
+                  <div className="text-[11px] text-ink-500">{mmmSim.totalOrders.toLocaleString('en-US')} {tx({ vi: "đơn hàng", en: "orders", zh: "订单数" })}</div>
                 </div>
                 <div className="p-3.5 rounded-xl bg-paper-50 dark:bg-ink-900 border border-paper-300 dark:border-ink-800">
                   <div className="text-[11px] text-ink-500">Blended ROAS</div>
                   <div className="text-xl font-extrabold text-[#146EBE]">{mmmSim.blendedRoas}x</div>
-                  <div className="text-[11px] text-ink-500">{isEn ? 'Gross Media Return' : 'Doanh thu / Ngân sách'}</div>
+                  <div className="text-[11px] text-ink-500">{tx({ vi: "Doanh thu / Ngân sách", en: "Gross Media Return", zh: "媒体总回报" })}</div>
                 </div>
                 <div className="p-3.5 rounded-xl bg-paper-50 dark:bg-ink-900 border border-paper-300 dark:border-ink-800">
-                  <div className="text-[11px] text-ink-500">POAS ({isEn ? 'Profit' : 'Lợi nhuận'})</div>
+                  <div className="text-[11px] text-ink-500">POAS ({tx({ vi: "Lợi nhuận", en: "Profit", zh: "利润" })})</div>
                   <div className={`text-xl font-extrabold ${mmmSim.blendedPoas >= 1.15 ? 'text-emerald-600' : 'text-rose-600'}`}>
                     {mmmSim.blendedPoas}x
                   </div>
                   <div className="text-[11px] text-ink-500">
-                    {mmmSim.totalGrossProfitM >= 0 ? '+' : ''}{mmmSim.totalGrossProfitM}M ₫ {isEn ? 'net' : 'ròng'}
+                    {mmmSim.totalGrossProfitM >= 0 ? '+' : ''}{mmmSim.totalGrossProfitM}M ₫ {tx({ vi: "ròng", en: "net", zh: "净额" })}
                   </div>
                 </div>
                 <div className="p-3.5 rounded-xl bg-paper-50 dark:bg-ink-900 border border-paper-300 dark:border-ink-800">
                   <div className="text-[11px] text-ink-500">Blended CAC</div>
                   <div className="text-lg font-extrabold text-ink-900 dark:text-paper-50">{fmtVnd(mmmSim.blendedCacVnd)}</div>
-                  <div className="text-[11px] text-ink-500">{isEn ? 'Cost / Customer' : 'Chi phí / Khách hàng'}</div>
+                  <div className="text-[11px] text-ink-500">{tx({ vi: "Chi phí / Khách hàng", en: "Cost / Customer", zh: "获客成本" })}</div>
                 </div>
               </div>
 
@@ -733,7 +724,7 @@ Give 3 concise, high-impact recommendations to eliminate channel saturation and 
                 <div className="p-3 rounded-xl bg-ink-950 text-paper-100 border border-ink-800">
                   <div className="flex flex-wrap items-center justify-between text-[11px] text-sky-300 mb-1">
                     <span>
-                      {isEn ? 'Spend vs. Incremental Revenue (Adstock λ =' : 'Chi tiêu vs. Doanh thu (Adstock λ ='}{' '}
+                      {tx({ vi: "Chi tiêu vs. Doanh thu (Adstock λ =", en: "Spend vs. Incremental Revenue (Adstock λ =", zh: "花费 vs. 增量收入 (Adstock λ =" })}{' '}
                       {saturationSvg.chSpec.adstockDecay})
                     </span>
                     <span className="font-mono">
@@ -786,9 +777,9 @@ Give 3 concise, high-impact recommendations to eliminate channel saturation and 
                     { label: 'Impressions', val: mmmSim.totalImpressions.toLocaleString('en-US') },
                     { label: 'Clicks', val: mmmSim.totalClicks.toLocaleString('en-US') },
                     { label: 'Leads / ATC', val: mmmSim.totalLeads.toLocaleString('en-US') },
-                    { label: isEn ? 'Orders' : 'Đơn hàng', val: mmmSim.totalOrders.toLocaleString('en-US') },
+                    { label: tx({ vi: "Đơn hàng", en: "Orders", zh: "订单" }), val: mmmSim.totalOrders.toLocaleString('en-US') },
                     {
-                      label: isEn ? 'Net Profit' : 'Lợi nhuận',
+                      label: tx({ vi: "Lợi nhuận", en: "Net Profit", zh: "净利润" }),
                       val: `${mmmSim.totalGrossProfitM >= 0 ? '+' : ''}${mmmSim.totalGrossProfitM}M`,
                     },
                   ].map((step) => (
@@ -805,12 +796,12 @@ Give 3 concise, high-impact recommendations to eliminate channel saturation and 
                 <table className="w-full text-xs text-left">
                   <thead>
                     <tr className="border-b border-paper-200 dark:border-ink-800 text-ink-500">
-                      <th className="py-2">{isEn ? 'Channel' : 'Kênh'}</th>
-                      <th className="py-2 text-right">{isEn ? 'Spend' : 'Chi tiêu'}</th>
-                      <th className="py-2 text-right">{isEn ? 'Revenue' : 'Doanh thu'}</th>
+                      <th className="py-2">{tx({ vi: "Kênh", en: "Channel", zh: "渠道" })}</th>
+                      <th className="py-2 text-right">{tx({ vi: "Chi tiêu", en: "Spend", zh: "花费" })}</th>
+                      <th className="py-2 text-right">{tx({ vi: "Doanh thu", en: "Revenue", zh: "收入" })}</th>
                       <th className="py-2 text-right">ROAS</th>
                       <th className="py-2 text-right">mROAS</th>
-                      <th className="py-2 text-right">{isEn ? 'Saturation' : 'Bão hòa'}</th>
+                      <th className="py-2 text-right">{tx({ vi: "Bão hòa", en: "Saturation", zh: "饱和度" })}</th>
                       <th className="py-2 text-right">POAS</th>
                     </tr>
                   </thead>
@@ -862,9 +853,7 @@ Give 3 concise, high-impact recommendations to eliminate channel saturation and 
           <div className="p-4 rounded-xl bg-ink-950 text-paper-50 space-y-1">
             <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
               <span className="font-bold text-sky-300">
-                {isEn
-                  ? 'Cohort Unit Economics: Discounted CLV, Price Elasticity & POAS Margin Trap'
-                  : 'Kinh tế học Đơn vị: CLV Chiết khấu, Độ co giãn Giá & Bẫy Biên Lợi nhuận POAS'}
+                {tx({ vi: "Kinh tế học Đơn vị: CLV Chiết khấu, Độ co giãn Giá & Bẫy Biên Lợi nhuận POAS", en: "Cohort Unit Economics: Discounted CLV, Price Elasticity & POAS Margin Trap", zh: "同类群组单位经济学：折现 CLV、价格弹性与 POAS 利润率陷阱" })}
               </span>
               <span className="px-2 py-0.5 rounded-full bg-white/10 text-amber-300 font-semibold">
                 Fader & Hardie (Customer-Base Valuation)
@@ -880,13 +869,13 @@ Give 3 concise, high-impact recommendations to eliminate channel saturation and 
             <section className="xl:col-span-5 p-5 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-4 text-xs">
               <h2 className="font-serif text-lg font-bold flex items-center gap-2">
                 <BarChart3 className="w-5 h-5 text-[#146EBE]" />
-                {isEn ? 'Pricing, Margin & Retention Controls' : 'Tham số Giá bán, Giá vốn & Giữ chân'}
+                {tx({ vi: "Tham số Giá bán, Giá vốn & Giữ chân", en: "Pricing, Margin & Retention Controls", zh: "定价、利润率与留存控制" })}
               </h2>
 
               <div className="space-y-3">
                 <div className="p-3.5 rounded-xl bg-paper-100 dark:bg-ink-950 space-y-1.5">
                   <div className="flex justify-between font-bold">
-                    <span>{isEn ? 'COGS (Cost of Goods Sold %):' : 'Tỷ lệ Giá vốn (COGS %):'}</span>
+                    <span>{tx({ vi: "Tỷ lệ Giá vốn (COGS %):", en: "COGS (Cost of Goods Sold %):", zh: "销售成本 (COGS %)：" })}</span>
                     <span className="tabular-nums">{cogsPct}%</span>
                   </div>
                   <input type="range" min={5} max={70} value={cogsPct} onChange={(e) => setCogsPct(Number(e.target.value))} className="w-full" />
@@ -894,20 +883,18 @@ Give 3 concise, high-impact recommendations to eliminate channel saturation and 
 
                 <div className="p-3.5 rounded-xl bg-paper-100 dark:bg-ink-950 space-y-1.5">
                   <div className="flex justify-between font-bold">
-                    <span>{isEn ? 'Promo Voucher / Discount %:' : 'Mức tung Voucher Giảm giá %:'}</span>
+                    <span>{tx({ vi: "Mức tung Voucher Giảm giá %:", en: "Promo Voucher / Discount %:", zh: "促销代金券 / 折扣 %：" })}</span>
                     <span className="tabular-nums text-amber-600">{voucherPct}%</span>
                   </div>
                   <input type="range" min={0} max={45} value={voucherPct} onChange={(e) => setVoucherPct(Number(e.target.value))} className="w-full" />
                   <p className="text-[11px] text-ink-500">
-                    {isEn
-                      ? 'Higher vouchers boost conversion volume (Price Elasticity) but compress unit contribution margin & POAS.'
-                      : 'Voucher cao giúp tăng lượng đơn hàng (Co giãn cầu theo giá), nhưng bào mòn lợi nhuận ròng POAS.'}
+                    {tx({ vi: "Voucher cao giúp tăng lượng đơn hàng (Co giãn cầu theo giá), nhưng bào mòn lợi nhuận ròng POAS.", en: "Higher vouchers boost conversion volume (Price Elasticity) but compress unit contribution margin & POAS.", zh: "高额代金券可提升转化量（价格需求弹性），但会压缩单位边际贡献与 POAS。" })}
                   </p>
                 </div>
 
                 <div className="p-3.5 rounded-xl bg-paper-100 dark:bg-ink-950 space-y-1.5">
                   <div className="flex justify-between font-bold">
-                    <span>{isEn ? 'Monthly Repeat Retention (r):' : 'Tỷ lệ Giữ chân Hàng tháng (r):'}</span>
+                    <span>{tx({ vi: "Tỷ lệ Giữ chân Hàng tháng (r):", en: "Monthly Repeat Retention (r):", zh: "月度留存率 (r)：" })}</span>
                     <span className="tabular-nums text-emerald-600">{monthlyRetentionPct}%</span>
                   </div>
                   <input type="range" min={5} max={90} value={monthlyRetentionPct} onChange={(e) => setMonthlyRetentionPct(Number(e.target.value))} className="w-full" />
@@ -927,10 +914,10 @@ Give 3 concise, high-impact recommendations to eliminate channel saturation and 
                 <div className="font-bold flex items-center gap-1.5">
                   <ShieldAlert className="w-4 h-4" />
                   {unitEconomics.healthTier === 'healthy'
-                    ? isEn ? 'Sustainable Unit Economics' : 'Kinh tế học Đơn vị Bền vững'
+                    ? tx({ vi: "Kinh tế học Đơn vị Bền vững", en: "Sustainable Unit Economics", zh: "可持续的单位经济模型" })
                     : unitEconomics.healthTier === 'caution'
-                      ? isEn ? 'Watch Payback & Margin' : 'Cảnh báo Thời gian Hoàn vốn'
-                      : isEn ? 'Profit Trap Detected (POAS < 1 or LTV:CAC < 1.5)' : 'Bẫy Lỗ Vốn Lưu động (POAS < 1 hoặc LTV:CAC < 1.5)'}
+                      ? tx({ vi: "Cảnh báo Thời gian Hoàn vốn", en: "Watch Payback & Margin", zh: "关注回本期与利润率" })
+                      : tx({ vi: "Bẫy Lỗ Vốn Lưu động (POAS < 1 hoặc LTV:CAC < 1.5)", en: "Profit Trap Detected (POAS < 1 or LTV:CAC < 1.5)", zh: "检测到利润陷阱 (POAS < 1 或 LTV:CAC < 1.5)" })}
                 </div>
                 <p className="text-[11px]">
                   {isEn
@@ -944,7 +931,7 @@ Give 3 concise, high-impact recommendations to eliminate channel saturation and 
             <section className="xl:col-span-7 p-5 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-4">
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 tabular-nums">
                 <div className="p-3 rounded-xl bg-paper-100 dark:bg-ink-950 border border-paper-200 dark:border-ink-800">
-                  <div className="text-[11px] text-ink-500">{isEn ? '12M Cohort LTV' : 'LTV (12 tháng)'}</div>
+                  <div className="text-[11px] text-ink-500">{tx({ vi: "LTV (12 tháng)", en: "12M Cohort LTV", zh: "12 个月同类群组 LTV" })}</div>
                   <div className="text-base font-extrabold text-emerald-600">{fmtVnd(unitEconomics.ltvVnd)}</div>
                 </div>
                 <div className="p-3 rounded-xl bg-paper-100 dark:bg-ink-950 border border-paper-200 dark:border-ink-800">
@@ -958,7 +945,7 @@ Give 3 concise, high-impact recommendations to eliminate channel saturation and 
                   </div>
                 </div>
                 <div className="p-3 rounded-xl bg-paper-100 dark:bg-ink-950 border border-paper-200 dark:border-ink-800">
-                  <div className="text-[11px] text-ink-500">{isEn ? 'CAC Payback' : 'Hoàn vốn CAC'}</div>
+                  <div className="text-[11px] text-ink-500">{tx({ vi: "Hoàn vốn CAC", en: "CAC Payback", zh: "CAC 回本期" })}</div>
                   <div className="text-xl font-extrabold text-[#146EBE]">
                     {unitEconomics.paybackMonths !== null ? `${unitEconomics.paybackMonths}m` : '> 12m'}
                   </div>
@@ -968,7 +955,7 @@ Give 3 concise, high-impact recommendations to eliminate channel saturation and 
               {/* SVG J-Curve */}
               <div className="p-3 rounded-xl bg-ink-950 text-paper-100 border border-ink-800">
                 <div className="flex items-center justify-between text-[11px] text-sky-300 mb-1">
-                  <span>{isEn ? 'Cohort Cumulative Net Cashflow per Customer (Month 0 → 12)' : 'Dòng tiền Tích lũy ròng / Khách hàng (Tháng 0 → 12)'}</span>
+                  <span>{tx({ vi: "Dòng tiền Tích lũy ròng / Khách hàng (Tháng 0 → 12)", en: "Cohort Cumulative Net Cashflow per Customer (Month 0 → 12)", zh: "同类群组每客户累计净现金流（第 0 → 12 个月）" })}</span>
                   <span className="font-mono">Gross Margin: {unitEconomics.grossMarginPct}%</span>
                 </div>
                 <svg viewBox={`0 0 ${cohortSvg.w} ${cohortSvg.h}`} className="w-full h-48 overflow-visible">
@@ -1012,13 +999,13 @@ Give 3 concise, high-impact recommendations to eliminate channel saturation and 
           <section className="xl:col-span-6 p-5 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-4">
             <h2 className="font-serif text-lg font-bold flex items-center gap-2">
               <FlaskConical className="w-5 h-5 text-[#146EBE]" />
-              {isEn ? 'Statistical A/B Testing (Z-Test & Bayesian)' : 'Kiểm định Giả thuyết A/B (Z-Test & Bayes)'}
+              {tx({ vi: "Kiểm định Giả thuyết A/B (Z-Test & Bayes)", en: "Statistical A/B Testing (Z-Test & Bayesian)", zh: "统计学 A/B 测试（Z检验与贝叶斯）" })}
             </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div className="p-3 rounded-xl bg-paper-100 dark:bg-ink-950 space-y-1">
                 <div className="flex justify-between font-bold">
-                  <span>{isEn ? 'Visitors / Variant:' : 'Mẫu mỗi nhánh (n):'}</span>
+                  <span>{tx({ vi: "Mẫu mỗi nhánh (n):", en: "Visitors / Variant:", zh: "每组样本量 (n)：" })}</span>
                   <span>{visitorsA.toLocaleString('en-US')}</span>
                 </div>
                 <input
@@ -1037,7 +1024,7 @@ Give 3 concise, high-impact recommendations to eliminate channel saturation and 
               </div>
               <div className="p-3 rounded-xl bg-paper-100 dark:bg-ink-950 space-y-1">
                 <div className="flex justify-between font-bold">
-                  <span>{isEn ? 'Control CVR (pA):' : 'CVR Gốc (pA):'}</span>
+                  <span>{tx({ vi: "CVR Gốc (pA):", en: "Control CVR (pA):", zh: "对照组 CVR (pA)：" })}</span>
                   <span>{baseCvrPct}%</span>
                 </div>
                 <input
@@ -1052,7 +1039,7 @@ Give 3 concise, high-impact recommendations to eliminate channel saturation and 
               </div>
               <div className="sm:col-span-2 p-3 rounded-xl bg-paper-100 dark:bg-ink-950 space-y-1">
                 <div className="flex justify-between font-bold">
-                  <span>{isEn ? 'Variant B Relative Lift:' : 'Mức tăng trưởng Kỳ vọng (Variant B):'}</span>
+                  <span>{tx({ vi: "Mức tăng trưởng Kỳ vọng (Variant B):", en: "Variant B Relative Lift:", zh: "实验组 B 相对提升：" })}</span>
                   <span className="text-emerald-600">+{liftRelativePct}% (CVR {abStats.cvrBPct}%)</span>
                 </div>
                 <input
@@ -1075,11 +1062,11 @@ Give 3 concise, high-impact recommendations to eliminate channel saturation and 
                 </div>
               </div>
               <div className="p-3 rounded-xl bg-paper-100 dark:bg-ink-950">
-                <div className="text-ink-500 text-[11px]">{isEn ? 'Bayes Win Prob' : 'Xác suất Thắng (Bayes)'}</div>
+                <div className="text-ink-500 text-[11px]">{tx({ vi: "Xác suất Thắng (Bayes)", en: "Bayes Win Prob", zh: "贝叶斯胜出概率" })}</div>
                 <div className="text-lg font-extrabold text-[#146EBE]">{abStats.bayesianWinProbPct}%</div>
               </div>
               <div className="p-3 rounded-xl bg-paper-100 dark:bg-ink-950">
-                <div className="text-ink-500 text-[11px]">{isEn ? 'Power (1−β)' : 'Độ mạnh (Power)'}</div>
+                <div className="text-ink-500 text-[11px]">{tx({ vi: "Độ mạnh (Power)", en: "Power (1−β)", zh: "统计功效 (1−β)" })}</div>
                 <div className="text-lg font-extrabold">{abStats.statisticalPowerPct}%</div>
               </div>
             </div>
@@ -1094,7 +1081,7 @@ Give 3 concise, high-impact recommendations to eliminate channel saturation and 
               <strong>{abStats.isSignificant ? 'STATISTICALLY SIGNIFICANT (p < 0.05)' : 'UNDERPOWERED / NOT SIGNIFICANT'}</strong>
               <div className="mt-1">
                 Z = {abStats.zScore} • 95% CI: [{abStats.ci95LowerPct}%, +{abStats.ci95UpperPct}%] •{' '}
-                {isEn ? 'Required sample/variant (80% power):' : 'Cỡ mẫu tối thiểu/nhánh (Power 80%):'}{' '}
+                {tx({ vi: "Cỡ mẫu tối thiểu/nhánh (Power 80%):", en: "Required sample/variant (80% power):", zh: "所需每组样本量（80% 功效）：" })}{' '}
                 <strong>{abStats.requiredSamplePerVariant.toLocaleString('en-US')}</strong>
               </div>
             </div>
@@ -1105,12 +1092,10 @@ Give 3 concise, high-impact recommendations to eliminate channel saturation and 
             <div className="space-y-1">
               <h2 className="font-serif text-lg font-bold flex items-center gap-2">
                 <Layers className="w-5 h-5 text-violet-600" />
-                {isEn ? 'Multi-Touch Attribution: Shapley Value vs. Last-Click' : 'Phân bổ Đa điểm chạm: Giá trị Shapley vs. Last-Click'}
+                {tx({ vi: "Phân bổ Đa điểm chạm: Giá trị Shapley vs. Last-Click", en: "Multi-Touch Attribution: Shapley Value vs. Last-Click", zh: "多触点归因：沙普利值与末次点击" })}
               </h2>
               <p className="text-xs text-ink-500">
-                {isEn
-                  ? 'Lloyd Shapley (1953, Nobel Economics 2012) fairly credits upper-funnel awareness channels (SEO, KOL) alongside bottom-funnel converters.'
-                  : 'Mô hình Trò chơi Hợp tác Shapley (Nobel Kinh tế 2012) đo lường công trạng công bằng giữa kênh mở phễu (SEO, KOL) và kênh chốt đơn (SEM, Sàn).'}
+                {tx({ vi: "Mô hình Trò chơi Hợp tác Shapley (Nobel Kinh tế 2012) đo lường công trạng công bằng giữa kênh mở phễu (SEO, KOL) và kênh chốt đơn (SEM, Sàn).", en: "Lloyd Shapley (1953, Nobel Economics 2012) fairly credits upper-funnel awareness channels (SEO, KOL) alongside bottom-funnel converters.", zh: "劳埃德·沙普利 (1953, 2012年诺贝尔经济学奖) 公平评估了上游漏斗认知渠道（SEO、KOL）与下游转化渠道的贡献。" })}
               </p>
             </div>
 
@@ -1118,12 +1103,12 @@ Give 3 concise, high-impact recommendations to eliminate channel saturation and 
               <table className="w-full text-xs text-left">
                 <thead>
                   <tr className="border-b border-paper-200 dark:border-ink-800 text-ink-500">
-                    <th className="py-2">{isEn ? 'Channel' : 'Kênh'}</th>
+                    <th className="py-2">{tx({ vi: "Kênh", en: "Channel", zh: "渠道" })}</th>
                     <th className="py-2 text-right">Last-Click</th>
                     <th className="py-2 text-right">First-Click</th>
                     <th className="py-2 text-right">Linear</th>
                     <th className="py-2 text-right text-[#146EBE] font-bold">Shapley %</th>
-                    <th className="py-2 text-right">{isEn ? 'Shapley Rev' : 'DT Shapley'}</th>
+                    <th className="py-2 text-right">{tx({ vi: "DT Shapley", en: "Shapley Rev", zh: "沙普利收入" })}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-paper-200 dark:divide-ink-800 tabular-nums">
@@ -1159,14 +1144,14 @@ Give 3 concise, high-impact recommendations to eliminate channel saturation and 
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="font-serif text-lg font-bold flex items-center gap-2">
                 <Flame className="w-5 h-5 text-rose-500" />
-                {isEn ? 'Market Regime & 6 Crisis Stress-Tests' : 'Chọn Bối cảnh & 6 Cú sốc Thị trường Việt Nam'}
+                {tx({ vi: "Chọn Bối cảnh & 6 Cú sốc Thị trường Việt Nam", en: "Market Regime & 6 Crisis Stress-Tests", zh: "市场机制与 6 大危机压力测试" })}
               </h2>
               <button
                 type="button"
                 onClick={() => setCrisisId('baseline')}
                 className="text-xs font-semibold text-[#146EBE] hover:underline inline-flex items-center gap-1"
               >
-                <RefreshCw className="w-3.5 h-3.5" /> {isEn ? 'Reset Baseline' : 'Về Trạng thái Chuẩn'}
+                <RefreshCw className="w-3.5 h-3.5" /> {tx({ vi: "Về Trạng thái Chuẩn", en: "Reset Baseline", zh: "重置基准" })}
               </button>
             </div>
 
@@ -1198,7 +1183,7 @@ Give 3 concise, high-impact recommendations to eliminate channel saturation and 
               <div className="space-y-1">
                 <h2 className="font-serif text-lg font-bold flex items-center gap-2">
                   <Award className="w-5 h-5 text-amber-500" />
-                  {isEn ? '4-Week CMO Campaign Sprint (VNE Points Arena)' : 'Đấu trường Chiến dịch CMO 4 Tuần (Thưởng VNE Points)'}
+                  {tx({ vi: "Đấu trường Chiến dịch CMO 4 Tuần (Thưởng VNE Points)", en: "4-Week CMO Campaign Sprint (VNE Points Arena)", zh: "4 周 CMO 营销战役冲刺（奖励 VNE 积分）" })}
                 </h2>
                 <p className="text-xs text-ink-600 dark:text-ink-300">
                   {isEn
@@ -1236,7 +1221,7 @@ Give 3 concise, high-impact recommendations to eliminate channel saturation and 
             {sprintHistory.length > 0 && (
               <div className="pt-2 space-y-2">
                 <div className="text-xs font-bold flex items-center gap-1.5 text-ink-600 dark:text-ink-300">
-                  <History className="w-3.5 h-3.5" /> {isEn ? 'Recent CMO Campaign Logs' : 'Lịch sử Chiến dịch CMO gần đây'}
+                  <History className="w-3.5 h-3.5" /> {tx({ vi: "Lịch sử Chiến dịch CMO gần đây", en: "Recent CMO Campaign Logs", zh: "近期 CMO 战役日志" })}
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs tabular-nums">
                   {sprintHistory.slice(0, 4).map((h) => (
@@ -1270,12 +1255,10 @@ Give 3 concise, high-impact recommendations to eliminate channel saturation and 
           <div className="space-y-0.5">
             <h2 className="font-serif text-base font-bold flex items-center gap-2">
               <Bot className="w-5 h-5 text-amber-500" />
-              {isEn ? 'Personal AI CMO Strategist' : 'Cố vấn Chiến lược CMO AI Cá nhân'}
+              {tx({ vi: "Cố vấn Chiến lược CMO AI Cá nhân", en: "Personal AI CMO Strategist", zh: "个人 AI CMO 策略师" })}
             </h2>
             <p className="text-xs text-ink-500">
-              {isEn
-                ? 'Audit your 6-channel saturation, POAS profit margin, LTV:CAC and market regime with your personal AI key.'
-                : 'Thẩm định độ bão hòa 6 kênh, biên lợi nhuận POAS, LTV:CAC và kịch bản thị trường bằng khóa AI cá nhân.'}
+              {tx({ vi: "Thẩm định độ bão hòa 6 kênh, biên lợi nhuận POAS, LTV:CAC và kịch bản thị trường bằng khóa AI cá nhân.", en: "Audit your 6-channel saturation, POAS profit margin, LTV:CAC and market regime with your personal AI key.", zh: "使用您的个人 AI 密钥审计 6 渠道饱和度、POAS 利润率、LTV:CAC 及市场机制。" })}
             </p>
           </div>
           <button
@@ -1285,7 +1268,7 @@ Give 3 concise, high-impact recommendations to eliminate channel saturation and 
             className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 disabled:opacity-60 text-ink-950 text-xs font-bold inline-flex items-center gap-1.5"
           >
             {aiBusy ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
-            {isEn ? 'Audit Marketing Mix' : 'Thẩm định Chiến dịch AI'}
+            {tx({ vi: "Thẩm định Chiến dịch AI", en: "Audit Marketing Mix", zh: "审计营销组合" })}
           </button>
         </div>
         {aiAdvice && (
@@ -1303,8 +1286,8 @@ Give 3 concise, high-impact recommendations to eliminate channel saturation and 
         >
           <BookOpen className="w-5 h-5 text-[#146EBE] shrink-0 mt-0.5" />
           <div>
-            <div className="font-bold">{isEn ? 'Digital Marketing Research Pillar' : 'Chuyên mục Digital Marketing'}</div>
-            <div className="text-ink-500 mt-0.5">{isEn ? 'Read empirical studies & strategy articles.' : 'Đọc bài nghiên cứu & chiến lược thực chiến.'}</div>
+            <div className="font-bold">{tx({ vi: "Chuyên mục Digital Marketing", en: "Digital Marketing Research Pillar", zh: "数字营销研究支柱" })}</div>
+            <div className="text-ink-500 mt-0.5">{tx({ vi: "Đọc bài nghiên cứu & chiến lược thực chiến.", en: "Read empirical studies & strategy articles.", zh: "阅读实证研究与策略文章。" })}</div>
           </div>
         </Link>
         <Link
@@ -1313,8 +1296,8 @@ Give 3 concise, high-impact recommendations to eliminate channel saturation and 
         >
           <TrendingDown className="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" />
           <div>
-            <div className="font-bold">{isEn ? 'Free Digital Marketing Video Course' : 'Khóa học Digital Marketing Miễn phí'}</div>
-            <div className="text-ink-500 mt-0.5">{isEn ? '8 structured sessions from SEO to Media Buying.' : '8 buổi học bài bản từ SEO, Content đến Quảng cáo.'}</div>
+            <div className="font-bold">{tx({ vi: "Khóa học Digital Marketing Miễn phí", en: "Free Digital Marketing Video Course", zh: "免费数字营销视频课程" })}</div>
+            <div className="text-ink-500 mt-0.5">{tx({ vi: "8 buổi học bài bản từ SEO, Content đến Quảng cáo.", en: "8 structured sessions from SEO to Media Buying.", zh: "8 节从 SEO 到媒介购买的系统课程。" })}</div>
           </div>
         </Link>
         <Link
@@ -1323,8 +1306,8 @@ Give 3 concise, high-impact recommendations to eliminate channel saturation and 
         >
           <Award className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
           <div>
-            <div className="font-bold">{isEn ? 'Digital Marketing Practice Arena' : 'Đấu trường Trắc nghiệm Marketing'}</div>
-            <div className="text-ink-500 mt-0.5">{isEn ? 'Test knowledge & earn more VNE Points.' : 'Luyện thi kiến thức & tích thêm VNE Points.'}</div>
+            <div className="font-bold">{tx({ vi: "Đấu trường Trắc nghiệm Marketing", en: "Digital Marketing Practice Arena", zh: "数字营销实战竞技场" })}</div>
+            <div className="text-ink-500 mt-0.5">{tx({ vi: "Luyện thi kiến thức & tích thêm VNE Points.", en: "Test knowledge & earn more VNE Points.", zh: "测试知识并赚取更多 VNE 积分。" })}</div>
           </div>
         </Link>
       </section>

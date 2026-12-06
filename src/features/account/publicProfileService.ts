@@ -1,6 +1,7 @@
 import { getPostBySlug } from '../../core/data/catalogService.ts';
 import { getLanguage } from '../../core/i18n/i18nService.ts';
 import { getFirebaseIdToken, getSavedProfile, saveLocalProfile } from './accountService.ts';
+import { tx } from '../../core/i18n/i18nService.ts';
 
 export const PUBLIC_PROFILE_UPDATED_EVENT = 'vne:public-profile-updated';
 const PROFILE_STORAGE_KEY = 'vne_public_profiles_v1';
@@ -128,7 +129,6 @@ export function getPublicProfile(handleOrUsername: string): UserPublicProfileCon
     );
   if (found) return found;
 
-  const isEn = getLanguage() === 'en';
   const saved = getSavedProfile();
   const isMe = saved && (getCurrentUserOriginalHandle() === clean || normalizeHandle(saved.uid) === clean);
 
@@ -136,11 +136,9 @@ export function getPublicProfile(handleOrUsername: string): UserPublicProfileCon
     original_handle: clean || 'vne-member',
     custom_handle: clean || 'vne-member',
     display_name: isMe && saved?.displayName ? saved.displayName : clean || 'VNEconomics Member',
-    bio: isEn
-      ? 'Welcome to my public VNEconomics knowledge profile! Explore my 1-of-1 Exclusive Book NFT collection and digital economy reading journey.'
-      : 'Chào mừng bạn đến với hồ sơ tri thức công khai trên VNEconomics! Khám phá bộ sưu tập NFT Sách Độc bản 1/1 và hành trình đọc sách Kinh tế số của tôi.',
-    location: isEn ? 'Vietnam' : 'Việt Nam',
-    specialty_tag: isEn ? 'Verified VNEconomics Reader' : 'Độc giả & Nhà Sưu tầm Tri thức VNE',
+    bio: tx({ vi: "Chào mừng bạn đến với hồ sơ tri thức công khai trên VNEconomics! Khám phá bộ sưu tập NFT Sách Độc bản 1/1 và hành trình đọc sách Kinh tế số của tôi.", en: "Welcome to my public VNEconomics knowledge profile! Explore my 1-of-1 Exclusive Book NFT collection and digital economy reading journey.", zh: "欢迎来到我的 VNEconomics 公共知识档案！探索我的 1/1 独家图书 NFT 收藏与数字经济阅读之旅。" }),
+    location: tx({ vi: "Việt Nam", en: "Vietnam", zh: "越南" }),
+    specialty_tag: tx({ vi: "Độc giả & Nhà Sưu tầm Tri thức VNE", en: "Verified VNEconomics Reader", zh: "已验证的 VNEconomics 读者" }),
     has_edited_once: false,
   };
 }
@@ -183,15 +181,12 @@ export function saveOneTimeProfileEdit(
   error?: string;
   profile?: UserPublicProfileConfig;
 } {
-  const isEn = getLanguage() === 'en';
   const current = getPublicProfile(handleOrUsername);
 
   if (current.has_edited_once) {
     return {
       success: false,
-      error: isEn
-        ? 'You have already used your 1/1 one-time profile & URL edit. Your identity handle is now permanently locked.'
-        : 'Bạn đã sử dụng 1/1 lượt chỉnh sửa hồ sơ & URL duy nhất! Thông tin định danh hiện đã được khóa vĩnh viễn.',
+      error: tx({ vi: "Bạn đã sử dụng 1/1 lượt chỉnh sửa hồ sơ & URL duy nhất! Thông tin định danh hiện đã được khóa vĩnh viễn.", en: "You have already used your 1/1 one-time profile & URL edit. Your identity handle is now permanently locked.", zh: "您已使用 1/1 次单次档案与 URL 修改机会。您的身份链接现已被永久锁定。" }),
     };
   }
 
@@ -199,18 +194,14 @@ export function saveOneTimeProfileEdit(
   if (cleanCustomHandle.length < 3 || cleanCustomHandle.length > 32) {
     return {
       success: false,
-      error: isEn
-        ? 'Handle (@username) must be 3 to 32 characters (lowercase letters, numbers, hyphens, or underscores).'
-        : 'Mã định danh URL phải từ 3 đến 32 ký tự (chữ thường, số, gạch ngang hoặc gạch dưới).',
+      error: tx({ vi: "Mã định danh URL phải từ 3 đến 32 ký tự (chữ thường, số, gạch ngang hoặc gạch dưới).", en: "Handle (@username) must be 3 to 32 characters (lowercase letters, numbers, hyphens, or underscores).", zh: "链接 (@username) 必须为 3 到 32 个字符（小写字母、数字、连字符或下划线）。" }),
     };
   }
 
   if (RESERVED_VNE_ROUTES.includes(cleanCustomHandle) || Boolean(getPostBySlug(cleanCustomHandle))) {
     return {
       success: false,
-      error: isEn
-        ? 'This URL handle conflicts with an existing system route or article. Please choose another handle.'
-        : 'Đường dẫn này trùng với route hệ thống hoặc bài viết có sẵn. Vui lòng chọn tên khác!',
+      error: tx({ vi: "Đường dẫn này trùng với route hệ thống hoặc bài viết có sẵn. Vui lòng chọn tên khác!", en: "This URL handle conflicts with an existing system route or article. Please choose another handle.", zh: "此 URL 链接与现有的系统路由或文章冲突。请选择其他链接。" }),
     };
   }
 
@@ -224,7 +215,7 @@ export function saveOneTimeProfileEdit(
   if (conflict) {
     return {
       success: false,
-      error: isEn
+      error: (getLanguage() === 'en')
         ? `Handle @${cleanCustomHandle} is already claimed by another member.`
         : `Đường dẫn @${cleanCustomHandle} đã thuộc về thành viên khác!`,
     };
@@ -234,7 +225,7 @@ export function saveOneTimeProfileEdit(
   if (cleanDisplayName.length < 2) {
     return {
       success: false,
-      error: isEn ? 'Display name must be at least 2 characters.' : 'Tên hiển thị phải có ít nhất 2 ký tự.',
+      error: tx({ vi: "Tên hiển thị phải có ít nhất 2 ký tự.", en: "Display name must be at least 2 characters.", zh: "显示名称至少需要 2 个字符。" }),
     };
   }
 
@@ -243,7 +234,7 @@ export function saveOneTimeProfileEdit(
     custom_handle: cleanCustomHandle,
     display_name: cleanDisplayName,
     bio: updates.bio.trim() || current.bio,
-    location: updates.location.trim() || (isEn ? 'Vietnam' : 'Việt Nam'),
+    location: updates.location.trim() || (tx({ vi: "Việt Nam", en: "Vietnam", zh: "越南" })),
     specialty_tag: updates.specialty_tag.trim() || current.specialty_tag,
     avatar_url: updates.avatar_url?.trim() || current.avatar_url,
     has_edited_once: true,

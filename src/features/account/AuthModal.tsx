@@ -10,6 +10,7 @@ import {
   type LearnerRole,
   type UserAccountProfile,
 } from './accountService.ts';
+import { tx } from '../../core/i18n/i18nService.ts';
 
 interface AuthModalProps {
   isOpen: boolean;
@@ -45,11 +46,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onSuccess
     setSuccessMsg('');
 
     if (!email.trim() || (!firebaseReady && !displayName.trim() && mode === 'register')) {
-      setErrorMsg(isEn ? 'Please enter your Email address.' : 'Vui lòng nhập đầy đủ Email.');
+      setErrorMsg(tx({ vi: "Vui lòng nhập đầy đủ Email.", en: "Please enter your Email address.", zh: "请输入您的电子邮箱地址。" }));
       return;
     }
     if (firebaseReady && password.length < 6) {
-      setErrorMsg(isEn ? 'Password must be at least 6 characters.' : 'Mật khẩu cần tối thiểu 6 ký tự.');
+      setErrorMsg(tx({ vi: "Mật khẩu cần tối thiểu 6 ký tự.", en: "Password must be at least 6 characters.", zh: "密码必须至少包含 6 个字符。" }));
       return;
     }
 
@@ -59,10 +60,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onSuccess
       if (mode === 'register') {
         profile = await registerWithEmail(email, password || 'local123', displayName);
         profile = saveLocalProfile({ ...profile, role });
-        setSuccessMsg(isEn ? 'Account created successfully!' : 'Đăng ký tài khoản thành công!');
+        setSuccessMsg(tx({ vi: "Đăng ký tài khoản thành công!", en: "Account created successfully!", zh: "账户创建成功！" }));
       } else {
         profile = await loginWithEmail(email, password || 'local123');
-        setSuccessMsg(isEn ? 'Signed in successfully!' : 'Đăng nhập thành công!');
+        setSuccessMsg(tx({ vi: "Đăng nhập thành công!", en: "Signed in successfully!", zh: "登录成功！" }));
       }
       onSuccess?.(profile);
       setTimeout(() => onClose(), 700);
@@ -70,9 +71,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onSuccess
       setErrorMsg(
         err instanceof Error
           ? err.message
-          : isEn
-            ? 'Unable to authenticate account.'
-            : 'Không thể xác thực tài khoản.',
+          : tx({ vi: "Không thể xác thực tài khoản.", en: "Unable to authenticate account.", zh: "无法验证账户身份。" }),
       );
     } finally {
       setLoading(false);
@@ -90,9 +89,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onSuccess
       setErrorMsg(
         err instanceof Error
           ? err.message
-          : isEn
-            ? 'Unable to connect Google Login.'
-            : 'Chưa thể kết nối Google Login.',
+          : tx({ vi: "Chưa thể kết nối Google Login.", en: "Unable to connect Google Login.", zh: "无法连接 Google 登录。" }),
       );
     } finally {
       setLoading(false);
@@ -101,7 +98,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onSuccess
 
   const handleQuickLocal = () => {
     const profile = saveLocalProfile({
-      displayName: displayName.trim() || (isEn ? 'VNEconomics Learner' : 'Học viên VNEconomics'),
+      displayName: displayName.trim() || (tx({ vi: "Học viên VNEconomics", en: "VNEconomics Learner", zh: "VNEconomics 学员" })),
       email: email.trim() || 'learner@vneconomics.local',
       role,
       provider: 'local',
@@ -122,17 +119,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onSuccess
             <div>
               <h2 className="font-bold text-base sm:text-lg">
                 {mode === 'login'
-                  ? isEn
-                    ? 'Sign In'
-                    : 'Đăng Nhập Tài Khoản'
-                  : isEn
-                    ? 'Create Personal Account'
-                    : 'Tạo Tài Khoản Cá Nhân'}
+                  ? tx({ vi: "Đăng Nhập Tài Khoản", en: "Sign In", zh: "登录" })
+                  : tx({ vi: "Tạo Tài Khoản Cá Nhân", en: "Create Personal Account", zh: "创建个人账户" })}
               </h2>
               <p className="text-xs text-sky-100/80">
-                {isEn
-                  ? 'Save Digital Economy, Blockchain & AI learning progress'
-                  : 'Lưu tiến độ luyện tập Kinh tế số, Blockchain & AI'}
+                {tx({ vi: "Lưu tiến độ luyện tập Kinh tế số, Blockchain & AI", en: "Save Digital Economy, Blockchain & AI learning progress", zh: "保存数字经济、区块链与 AI 学习进度" })}
               </p>
             </div>
           </div>
@@ -140,7 +131,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onSuccess
             type="button"
             onClick={onClose}
             className="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white"
-            aria-label={isEn ? 'Close' : 'Đóng'}
+            aria-label={tx({ vi: "Đóng", en: "Close", zh: "关闭" })}
           >
             <X className="w-4 h-4" />
           </button>
@@ -158,7 +149,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onSuccess
                   : 'text-ink-500'
               }`}
             >
-              {isEn ? 'Sign In' : 'Đăng nhập'}
+              {tx({ vi: "Đăng nhập", en: "Sign In", zh: "登录" })}
             </button>
             <button
               type="button"
@@ -169,7 +160,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onSuccess
                   : 'text-ink-500'
               }`}
             >
-              {isEn ? 'Register' : 'Đăng ký mới'}
+              {tx({ vi: "Đăng ký mới", en: "Register", zh: "注册" })}
             </button>
           </div>
 
@@ -192,7 +183,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onSuccess
               <>
                 <div>
                   <label htmlFor="auth-display-name" className="block text-xs font-semibold text-ink-700 dark:text-ink-300 mb-1">
-                    {isEn ? 'Display Name' : 'Họ và tên hiển thị'}
+                    {tx({ vi: "Họ và tên hiển thị", en: "Display Name", zh: "显示名称" })}
                   </label>
                   <input
                     id="auth-display-name"
@@ -201,13 +192,13 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onSuccess
                     autoComplete="name"
                     value={displayName}
                     onChange={(e) => setDisplayName(e.target.value)}
-                    placeholder={isEn ? 'e.g., Alex Nguyen' : 'VD: Nguyễn Minh Anh'}
+                    placeholder={tx({ vi: "VD: Nguyễn Minh Anh", en: "e.g., Alex Nguyen", zh: "例如：Alex Nguyen" })}
                     className="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-ink-700 bg-slate-50 dark:bg-ink-950 text-xs"
                   />
                 </div>
                 <div>
                   <label className="block text-xs font-semibold text-ink-700 dark:text-ink-300 mb-1">
-                    {isEn ? 'Learning Role' : 'Vai trò học tập'}
+                    {tx({ vi: "Vai trò học tập", en: "Learning Role", zh: "学习角色" })}
                   </label>
                   <select
                     value={role}
@@ -245,7 +236,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onSuccess
 
             <div>
               <label htmlFor="auth-password" className="block text-xs font-semibold text-ink-700 dark:text-ink-300 mb-1">
-                {isEn ? 'Password' : 'Mật khẩu'}
+                {tx({ vi: "Mật khẩu", en: "Password", zh: "密码" })}
               </label>
               <div className="relative">
                 <Lock className="w-4 h-4 text-ink-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -257,7 +248,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onSuccess
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder={isEn ? 'Minimum 6 characters' : 'Tối thiểu 6 ký tự'}
+                  placeholder={tx({ vi: "Tối thiểu 6 ký tự", en: "Minimum 6 characters", zh: "最少 6 个字符" })}
                   className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 dark:border-ink-700 bg-slate-50 dark:bg-ink-950 text-xs"
                 />
               </div>
@@ -270,22 +261,16 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onSuccess
             >
               {mode === 'login' ? <LogIn className="w-4 h-4" /> : <UserPlus className="w-4 h-4" />}
               {loading
-                ? isEn
-                  ? 'Processing...'
-                  : 'Đang xử lý...'
+                ? tx({ vi: "Đang xử lý...", en: "Processing...", zh: "处理中..." })
                 : mode === 'login'
-                  ? isEn
-                    ? 'Sign In Now'
-                    : 'Đăng nhập ngay'
-                  : isEn
-                    ? 'Create Account'
-                    : 'Tạo tài khoản'}
+                  ? tx({ vi: "Đăng nhập ngay", en: "Sign In Now", zh: "立即登录" })
+                  : tx({ vi: "Tạo tài khoản", en: "Create Account", zh: "创建账户" })}
             </button>
           </form>
 
           <div className="relative flex items-center py-1">
             <div className="flex-grow border-t border-slate-200 dark:border-ink-800" />
-            <span className="px-2.5 text-[11px] text-ink-400">{isEn ? 'or' : 'hoặc'}</span>
+            <span className="px-2.5 text-[11px] text-ink-400">{tx({ vi: "hoặc", en: "or", zh: "或" })}</span>
             <div className="flex-grow border-t border-slate-200 dark:border-ink-800" />
           </div>
 
@@ -298,7 +283,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onSuccess
                 className="w-full py-2.5 rounded-xl border border-slate-200 dark:border-ink-700 hover:border-[#146EBE] text-xs font-semibold text-ink-800 dark:text-paper-100 inline-flex items-center justify-center gap-2"
               >
                 <ShieldCheck className="w-4 h-4 text-[#146EBE]" />
-                {isEn ? 'Continue with Google (Firebase Auth)' : 'Tiếp tục với Google (Firebase Auth)'}
+                {tx({ vi: "Tiếp tục với Google (Firebase Auth)", en: "Continue with Google (Firebase Auth)", zh: "使用 Google 继续 (Firebase Auth)" })}
               </button>
             )}
             <button
@@ -306,9 +291,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onSuccess
               onClick={handleQuickLocal}
               className="w-full py-2.5 rounded-xl border border-slate-200 dark:border-ink-700 bg-slate-50 dark:bg-ink-800 hover:border-[#146EBE] text-xs font-semibold text-ink-800 dark:text-paper-100"
             >
-              {isEn
-                ? 'Quick Create Local Learning Profile'
-                : 'Tạo nhanh Hồ sơ Học tập Cá nhân (Local Profile)'}
+              {tx({ vi: "Tạo nhanh Hồ sơ Học tập Cá nhân (Local Profile)", en: "Quick Create Local Learning Profile", zh: "快速创建本地学习档案" })}
             </button>
           </div>
         </div>

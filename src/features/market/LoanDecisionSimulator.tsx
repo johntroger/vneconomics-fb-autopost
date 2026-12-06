@@ -14,19 +14,20 @@ import {
   simulateLoanSchedule,
   type RepaymentMethod,
 } from './loanDecisionEngine.ts';
+import { tx } from '../../core/i18n/i18nService.ts';
 
-function formatVndValue(val: number, isEn: boolean): string {
-  if (!Number.isFinite(val)) return isEn ? '0 VND' : '0 ₫';
-  return `${Math.round(val).toLocaleString(isEn ? 'en-US' : 'vi-VN')} ${isEn ? 'VND' : '₫'}`;
+function formatVndValue(val: number, _isEn: boolean): string {
+  if (!Number.isFinite(val)) return tx({ vi: "0 ₫", en: "0 VND", zh: "0 越南盾" });
+  return `${Math.round(val).toLocaleString(tx({ vi: "vi-VN", en: "en-US", zh: "zh-CN" }))} ${tx({ vi: "₫", en: "VND", zh: "CNY" })}`;
 }
 
 function formatCompactVnd(val: number, isEn: boolean): string {
-  if (!Number.isFinite(val) || val <= 0) return isEn ? '0 VND' : '0 ₫';
+  if (!Number.isFinite(val) || val <= 0) return tx({ vi: "0 ₫", en: "0 VND", zh: "0 越南盾" });
   if (val >= 1_000_000_000) {
-    return `${(val / 1_000_000_000).toFixed(2)} ${isEn ? 'B VND' : 'tỷ ₫'}`;
+    return `${(val / 1_000_000_000).toFixed(2)} ${tx({ vi: "tỷ ₫", en: "B VND", zh: "十亿越南盾" })}`;
   }
   if (val >= 1_000_000) {
-    return `${(val / 1_000_000).toFixed(1)} ${isEn ? 'M VND' : 'tr ₫'}`;
+    return `${(val / 1_000_000).toFixed(1)} ${tx({ vi: "tr ₫", en: "M VND", zh: "百万越南盾" })}`;
   }
   return formatVndValue(val, isEn);
 }
@@ -237,17 +238,13 @@ export const LoanDecisionSimulator: React.FC<LoanDecisionSimulatorProps> = ({
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
             <Sliders className="w-3.5 h-3.5" />
-            {isEn ? 'Interactive Credit Decision Advisor' : 'Bộ Mô phỏng & Ra Quyết định Vay Vốn'}
+            {tx({ vi: "Bộ Mô phỏng & Ra Quyết định Vay Vốn", en: "Interactive Credit Decision Advisor", zh: "交互式信贷决策顾问" })}
           </div>
           <h2 className="font-serif text-lg sm:text-xl font-bold">
-            {isEn
-              ? 'Simulate Real Vietnamese Bank Loan Structure (Promo + Floating Margin)'
-              : 'Mô phỏng Khoản vay Thực tế (Ưu đãi + Thả nổi theo Lãi tiết kiệm 12T)'}
+            {tx({ vi: "Mô phỏng Khoản vay Thực tế (Ưu đãi + Thả nổi theo Lãi tiết kiệm 12T)", en: "Simulate Real Vietnamese Bank Loan Structure (Promo + Floating Margin)", zh: "模拟真实越南银行贷款结构（促销 + 浮动加点）" })}
           </h2>
           <p className="text-xs text-ink-500">
-            {isEn
-              ? 'Automatically links live 12M deposit rates from the table above to estimate post-promotional floating interest, DTI safety, and rate-shock resilience.'
-              : 'Tự động liên kết lãi suất tiết kiệm 12T thực tế của từng ngân hàng ở bảng trên để tính lãi vay thả nổi sau ưu đãi, tỷ lệ an toàn thu nhập (DTI) và sức chịu đựng biến động lãi suất.'}
+            {tx({ vi: "Tự động liên kết lãi suất tiết kiệm 12T thực tế của từng ngân hàng ở bảng trên để tính lãi vay thả nổi sau ưu đãi, tỷ lệ an toàn thu nhập (DTI) và sức chịu đựng biến động lãi suất.", en: "Automatically links live 12M deposit rates from the table above to estimate post-promotional floating interest, DTI safety, and rate-shock resilience.", zh: "自动链接上方表格中的实时 12 个月存款利率，以估算促销后的浮动利率、DTI 安全性及利率冲击韧性。" })}
           </p>
         </div>
 
@@ -257,21 +254,21 @@ export const LoanDecisionSimulator: React.FC<LoanDecisionSimulatorProps> = ({
             onClick={() => applyPreset('home')}
             className="px-3 py-1.5 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-800 hover:border-emerald-600 font-semibold transition-colors"
           >
-            {isEn ? 'Home Loan (1.5B • 20Y)' : 'Mua nhà (1,5 tỷ • 20 năm)'}
+            {tx({ vi: "Mua nhà (1,5 tỷ • 20 năm)", en: "Home Loan (1.5B • 20Y)", zh: "住房贷款（15亿 • 20年）" })}
           </button>
           <button
             type="button"
             onClick={() => applyPreset('car')}
             className="px-3 py-1.5 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-800 hover:border-emerald-600 font-semibold transition-colors"
           >
-            {isEn ? 'Auto Loan (600M • 7Y)' : 'Mua xe (600 tr • 7 năm)'}
+            {tx({ vi: "Mua xe (600 tr • 7 năm)", en: "Auto Loan (600M • 7Y)", zh: "汽车贷款（6亿 • 7年）" })}
           </button>
           <button
             type="button"
             onClick={() => applyPreset('business')}
             className="px-3 py-1.5 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-800 hover:border-emerald-600 font-semibold transition-colors"
           >
-            {isEn ? 'Business (1B • 5Y)' : 'Kinh doanh (1 tỷ • 5 năm)'}
+            {tx({ vi: "Kinh doanh (1 tỷ • 5 năm)", en: "Business (1B • 5Y)", zh: "商业贷款（10亿 • 5年）" })}
           </button>
         </div>
       </div>
@@ -280,7 +277,7 @@ export const LoanDecisionSimulator: React.FC<LoanDecisionSimulatorProps> = ({
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 text-xs">
         <div className="space-y-1">
           <label className="font-semibold text-ink-700 dark:text-ink-300 flex items-center justify-between">
-            <span>{isEn ? 'Reference Bank (12M Base)' : 'Ngân hàng tham chiếu (Cơ sở 12T)'}</span>
+            <span>{tx({ vi: "Ngân hàng tham chiếu (Cơ sở 12T)", en: "Reference Bank (12M Base)", zh: "参考银行（12个月基准）" })}</span>
             <span className="text-emerald-600 font-bold tabular-nums">12M: {baseDeposit12m.toFixed(2)}%</span>
           </label>
           <select
@@ -309,7 +306,7 @@ export const LoanDecisionSimulator: React.FC<LoanDecisionSimulatorProps> = ({
 
         <div className="space-y-1">
           <label className="font-semibold text-ink-700 dark:text-ink-300 flex items-center justify-between">
-            <span>{isEn ? 'Loan Principal (VND)' : 'Số tiền cần vay (VND)'}</span>
+            <span>{tx({ vi: "Số tiền cần vay (VND)", en: "Loan Principal (VND)", zh: "贷款本金（越南盾）" })}</span>
             <span className="text-ink-500 tabular-nums">{formatCompactVnd(loanAmount, isEn)}</span>
           </label>
           <input
@@ -324,7 +321,7 @@ export const LoanDecisionSimulator: React.FC<LoanDecisionSimulatorProps> = ({
 
         <div className="space-y-1">
           <label className="font-semibold text-ink-700 dark:text-ink-300 flex items-center justify-between">
-            <span>{isEn ? 'Monthly Net Income (VND)' : 'Thu nhập ròng/tháng (VND)'}</span>
+            <span>{tx({ vi: "Thu nhập ròng/tháng (VND)", en: "Monthly Net Income (VND)", zh: "每月净收入（越南盾）" })}</span>
             <span className="text-ink-500 tabular-nums">{formatCompactVnd(monthlyIncome, isEn)}</span>
           </label>
           <input
@@ -340,7 +337,7 @@ export const LoanDecisionSimulator: React.FC<LoanDecisionSimulatorProps> = ({
         <div className="grid grid-cols-2 gap-2">
           <div className="space-y-1">
             <label className="font-semibold text-ink-700 dark:text-ink-300 block">
-              {isEn ? 'Loan Tenure (Years)' : 'Thời hạn vay (Năm)'}
+              {tx({ vi: "Thời hạn vay (Năm)", en: "Loan Tenure (Years)", zh: "贷款期限（年）" })}
             </label>
             <input
               type="number"
@@ -353,7 +350,7 @@ export const LoanDecisionSimulator: React.FC<LoanDecisionSimulatorProps> = ({
           </div>
           <div className="space-y-1">
             <label className="font-semibold text-ink-700 dark:text-ink-300 block">
-              {isEn ? 'Promo Period' : 'Thời gian ưu đãi'}
+              {tx({ vi: "Thời gian ưu đãi", en: "Promo Period", zh: "促销期" })}
             </label>
             <select
               value={promoMonths}
@@ -363,9 +360,7 @@ export const LoanDecisionSimulator: React.FC<LoanDecisionSimulatorProps> = ({
               {[0, 6, 12, 18, 24, 36].map((m) => (
                 <option key={m} value={m}>
                   {m === 0
-                    ? isEn
-                      ? 'None (0M)'
-                      : 'Không (0T)'
+                    ? tx({ vi: "Không (0T)", en: "None (0M)", zh: "无（0个月）" })
                     : isEn
                       ? `${m} months`
                       : `${m} tháng`}
@@ -378,7 +373,7 @@ export const LoanDecisionSimulator: React.FC<LoanDecisionSimulatorProps> = ({
         <div className="grid grid-cols-2 gap-2">
           <div className="space-y-1">
             <label className="font-semibold text-ink-700 dark:text-ink-300 block">
-              {isEn ? 'Promo Rate (%/yr)' : 'Lãi ưu đãi (%/năm)'}
+              {tx({ vi: "Lãi ưu đãi (%/năm)", en: "Promo Rate (%/yr)", zh: "促销利率（%/年）" })}
             </label>
             <input
               type="number"
@@ -392,7 +387,7 @@ export const LoanDecisionSimulator: React.FC<LoanDecisionSimulatorProps> = ({
           </div>
           <div className="space-y-1">
             <label className="font-semibold text-ink-700 dark:text-ink-300 flex items-center justify-between">
-              <span>{isEn ? 'Margin (+%)' : 'Biên độ (+%)'}</span>
+              <span>{tx({ vi: "Biên độ (+%)", en: "Margin (+%)", zh: "加点（+%）" })}</span>
               <span className="text-amber-600 font-bold tabular-nums">={floatingRate.toFixed(2)}%</span>
             </label>
             <input
@@ -409,9 +404,9 @@ export const LoanDecisionSimulator: React.FC<LoanDecisionSimulatorProps> = ({
 
         <div className="space-y-1">
           <label className="font-semibold text-ink-700 dark:text-ink-300 flex items-center justify-between">
-            <span>{isEn ? 'Extra Principal / Month' : 'Trả thêm gốc/tháng (Trả trước)'}</span>
+            <span>{tx({ vi: "Trả thêm gốc/tháng (Trả trước)", en: "Extra Principal / Month", zh: "每月额外还本金" })}</span>
             <span className="text-emerald-600 tabular-nums">
-              {extraMonthlyPrincipal > 0 ? `+${formatCompactVnd(extraMonthlyPrincipal, isEn)}` : isEn ? 'Optional' : 'Tùy chọn'}
+              {extraMonthlyPrincipal > 0 ? `+${formatCompactVnd(extraMonthlyPrincipal, isEn)}` : tx({ vi: "Tùy chọn", en: "Optional", zh: "可选" })}
             </span>
           </label>
           <input
@@ -437,7 +432,7 @@ export const LoanDecisionSimulator: React.FC<LoanDecisionSimulatorProps> = ({
                 : 'text-ink-600 dark:text-ink-300 hover:text-ink-900 dark:hover:text-white'
             }`}
           >
-            {isEn ? 'Declining Balance (Standard VN)' : 'Dư nợ giảm dần (Phổ biến)'}
+            {tx({ vi: "Dư nợ giảm dần (Phổ biến)", en: "Declining Balance (Standard VN)", zh: "递减余额（越南标准）" })}
           </button>
           <button
             type="button"
@@ -448,7 +443,7 @@ export const LoanDecisionSimulator: React.FC<LoanDecisionSimulatorProps> = ({
                 : 'text-ink-600 dark:text-ink-300 hover:text-ink-900 dark:hover:text-white'
             }`}
           >
-            {isEn ? 'Equal Installment (Annuity / EMI)' : 'Gốc + Lãi chia đều (Niên kim)'}
+            {tx({ vi: "Gốc + Lãi chia đều (Niên kim)", en: "Equal Installment (Annuity / EMI)", zh: "等额本息（年金/EMI）" })}
           </button>
         </div>
 
@@ -475,7 +470,7 @@ export const LoanDecisionSimulator: React.FC<LoanDecisionSimulatorProps> = ({
             <span>{isEn ? verdict.badgeEn : verdict.badgeVi}</span>
           </div>
           <span className="text-xs font-bold tabular-nums">
-            DTI {isEn ? 'Peak' : 'Đỉnh'}: {dtiPeakPct.toFixed(1)}% ({isEn ? 'Promo' : 'Ưu đãi'}: {dtiPromoPct.toFixed(1)}%)
+            DTI {tx({ vi: "Đỉnh", en: "Peak", zh: "峰值" })}: {dtiPeakPct.toFixed(1)}% ({tx({ vi: "Ưu đãi", en: "Promo", zh: "优惠" })}: {dtiPromoPct.toFixed(1)}%)
           </span>
         </div>
         <p className="text-xs leading-relaxed opacity-90">{isEn ? verdict.descEn : verdict.descVi}</p>
@@ -516,9 +511,7 @@ export const LoanDecisionSimulator: React.FC<LoanDecisionSimulatorProps> = ({
           <div className="text-lg font-bold tabular-nums text-amber-600 dark:text-amber-400">
             {activeSim.firstFloatingPayment > 0
               ? formatVndValue(activeSim.firstFloatingPayment, isEn)
-              : isEn
-                ? 'Paid off in promo'
-                : 'Đã tất toán trong ưu đãi'}
+              : tx({ vi: "Đã tất toán trong ưu đãi", en: "Paid off in promo", zh: "优惠期内结清" })}
           </div>
           <div className="text-[11px] text-ink-500 tabular-nums">
             {activeSim.firstFloatingPayment > activeSim.firstPromoPayment
@@ -533,7 +526,7 @@ export const LoanDecisionSimulator: React.FC<LoanDecisionSimulatorProps> = ({
 
         <div className="p-4 rounded-xl border border-paper-200 dark:border-ink-800 bg-paper-100/70 dark:bg-ink-950 space-y-1">
           <div className="text-[11px] font-semibold text-ink-500">
-            {isEn ? 'Total Lifetime Interest' : 'Tổng tiền lãi toàn kỳ'}
+            {tx({ vi: "Tổng tiền lãi toàn kỳ", en: "Total Lifetime Interest", zh: "全周期总利息" })}
           </div>
           <div className="text-lg font-bold tabular-nums text-[#146EBE] dark:text-sky-400">
             {formatCompactVnd(activeSim.totalInterest, isEn)}
@@ -551,7 +544,7 @@ export const LoanDecisionSimulator: React.FC<LoanDecisionSimulatorProps> = ({
 
         <div className="p-4 rounded-xl border border-paper-200 dark:border-ink-800 bg-paper-100/70 dark:bg-ink-950 space-y-1">
           <div className="text-[11px] font-semibold text-ink-500">
-            {isEn ? 'Safe Borrowing Ceiling (40% DTI)' : 'Hạn mức vay an toàn (40% thu nhập)'}
+            {tx({ vi: "Hạn mức vay an toàn (40% thu nhập)", en: "Safe Borrowing Ceiling (40% DTI)", zh: "安全借贷上限（40% DTI）" })}
           </div>
           <div className="text-lg font-bold tabular-nums">
             {formatCompactVnd(maxSafeLoan, isEn)}
@@ -573,10 +566,10 @@ export const LoanDecisionSimulator: React.FC<LoanDecisionSimulatorProps> = ({
         <div className="lg:col-span-6 space-y-2">
           <div className="flex items-center justify-between font-semibold">
             <span>
-              {isEn ? 'Principal' : 'Gốc vay'}: {principalSharePct.toFixed(1)}% ({formatCompactVnd(loanAmount, isEn)})
+              {tx({ vi: "Gốc vay", en: "Principal", zh: "本金" })}: {principalSharePct.toFixed(1)}% ({formatCompactVnd(loanAmount, isEn)})
             </span>
             <span className="text-amber-600 dark:text-amber-400">
-              {isEn ? 'Interest' : 'Tiền lãi'}: {interestSharePct.toFixed(1)}% ({formatCompactVnd(activeSim.totalInterest, isEn)})
+              {tx({ vi: "Tiền lãi", en: "Interest", zh: "利息" })}: {interestSharePct.toFixed(1)}% ({formatCompactVnd(activeSim.totalInterest, isEn)})
             </span>
           </div>
           <div className="w-full h-3 rounded-full overflow-hidden flex bg-amber-500/80">
@@ -590,7 +583,7 @@ export const LoanDecisionSimulator: React.FC<LoanDecisionSimulatorProps> = ({
         <div className="lg:col-span-6 text-ink-600 dark:text-ink-300 leading-relaxed border-t lg:border-t-0 lg:border-l border-paper-200 dark:border-ink-800 pt-3 lg:pt-0 lg:pl-4">
           <div className="font-bold text-ink-900 dark:text-white mb-0.5 flex items-center gap-1.5">
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-            {isEn ? 'Repayment Method Comparison' : 'Đối chiếu Phương thức Trả nợ'}
+            {tx({ vi: "Đối chiếu Phương thức Trả nợ", en: "Repayment Method Comparison", zh: "还款方式对比" })}
           </div>
           {method === 'declining' ? (
             isEn ? (
@@ -637,14 +630,10 @@ export const LoanDecisionSimulator: React.FC<LoanDecisionSimulatorProps> = ({
         <div className="flex items-center justify-between flex-wrap gap-2">
           <h3 className="font-bold text-xs sm:text-sm flex items-center gap-2">
             <TrendingUp className="w-4 h-4 text-amber-600" />
-            {isEn
-              ? 'Floating Rate Stress Test (Deposit Rate Cycle Scenarios)'
-              : 'Kiểm tra Sức chịu đựng Biến động Lãi suất (Stress Test Chu kỳ Thả nổi)'}
+            {tx({ vi: "Kiểm tra Sức chịu đựng Biến động Lãi suất (Stress Test Chu kỳ Thả nổi)", en: "Floating Rate Stress Test (Deposit Rate Cycle Scenarios)", zh: "浮动利率压力测试（存款利率周期情景）" })}
           </h3>
           <span className="text-[11px] text-ink-500">
-            {isEn
-              ? 'Evaluates cash-flow impact if 12M deposit benchmark shifts'
-              : 'Đánh giá tác động dòng tiền nếu mặt bằng lãi suất huy động 12T biến động'}
+            {tx({ vi: "Đánh giá tác động dòng tiền nếu mặt bằng lãi suất huy động 12T biến động", en: "Evaluates cash-flow impact if 12M deposit benchmark shifts", zh: "评估 12 个月存款基准变化对现金流的影响" })}
           </span>
         </div>
 
@@ -652,22 +641,22 @@ export const LoanDecisionSimulator: React.FC<LoanDecisionSimulatorProps> = ({
           <table className="w-full text-xs text-left">
             <thead>
               <tr className="border-b border-paper-200 dark:border-ink-800 text-ink-500">
-                <th className="py-2 pr-3">{isEn ? 'Scenario' : 'Kịch bản biến động'}</th>
-                <th className="py-2 text-right">{isEn ? 'Floating Rate' : 'Lãi thả nổi'}</th>
-                <th className="py-2 text-right">{isEn ? 'Peak Monthly' : 'Trả cao nhất/tháng'}</th>
-                <th className="py-2 text-right">{isEn ? 'Total Interest' : 'Tổng lãi toàn kỳ'}</th>
+                <th className="py-2 pr-3">{tx({ vi: "Kịch bản biến động", en: "Scenario", zh: "情景" })}</th>
+                <th className="py-2 text-right">{tx({ vi: "Lãi thả nổi", en: "Floating Rate", zh: "浮动利率" })}</th>
+                <th className="py-2 text-right">{tx({ vi: "Trả cao nhất/tháng", en: "Peak Monthly", zh: "月供峰值" })}</th>
+                <th className="py-2 text-right">{tx({ vi: "Tổng lãi toàn kỳ", en: "Total Interest", zh: "总利息" })}</th>
                 <th className="py-2 text-right">DTI (%)</th>
-                <th className="py-2 pl-3 text-right">{isEn ? 'Resilience' : 'Đánh giá'}</th>
+                <th className="py-2 pl-3 text-right">{tx({ vi: "Đánh giá", en: "Resilience", zh: "韧性" })}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-paper-200 dark:divide-ink-800 tabular-nums">
               {stressScenarios.map((sc) => {
                 const statusLabel =
                   sc.dti <= 35
-                    ? { text: isEn ? 'Safe' : 'An toàn', cls: 'text-emerald-600 font-bold' }
+                    ? { text: tx({ vi: "An toàn", en: "Safe", zh: "安全" }), cls: 'text-emerald-600 font-bold' }
                     : sc.dti <= 50
-                      ? { text: isEn ? 'Watch' : 'Chịu được', cls: 'text-amber-600 font-bold' }
-                      : { text: isEn ? 'Overload' : 'Quá tải', cls: 'text-rose-600 font-bold' };
+                      ? { text: tx({ vi: "Chịu được", en: "Watch", zh: "关注" }), cls: 'text-amber-600 font-bold' }
+                      : { text: tx({ vi: "Quá tải", en: "Overload", zh: "过载" }), cls: 'text-rose-600 font-bold' };
                 return (
                   <tr key={sc.delta} className={sc.delta === 0 ? 'bg-paper-100/80 dark:bg-ink-800/40 font-semibold' : ''}>
                     <td className="py-2.5 pr-3">{isEn ? sc.labelEn : sc.labelVi}</td>
@@ -700,9 +689,7 @@ export const LoanDecisionSimulator: React.FC<LoanDecisionSimulatorProps> = ({
               className="text-xs font-semibold text-[#146EBE] dark:text-sky-400 hover:underline"
             >
               {showAllYears
-                ? isEn
-                  ? 'Collapse to first 5 years'
-                  : 'Thu gọn 5 năm đầu'
+                ? tx({ vi: "Thu gọn 5 năm đầu", en: "Collapse to first 5 years", zh: "收起前 5 年" })
                 : isEn
                   ? `Show all ${activeSim.yearlySchedule.length} years`
                   : `Xem toàn bộ ${activeSim.yearlySchedule.length} năm`}
@@ -714,11 +701,11 @@ export const LoanDecisionSimulator: React.FC<LoanDecisionSimulatorProps> = ({
           <table className="w-full text-xs text-left">
             <thead>
               <tr className="border-b border-paper-200 dark:border-ink-800 text-ink-500">
-                <th className="py-2 pr-3">{isEn ? 'Year' : 'Năm thứ'}</th>
-                <th className="py-2 text-right">{isEn ? 'Principal Paid' : 'Gốc trả trong năm'}</th>
-                <th className="py-2 text-right">{isEn ? 'Interest Paid' : 'Lãi trả trong năm'}</th>
-                <th className="py-2 text-right">{isEn ? 'Total Annual Outflow' : 'Tổng trả trong năm'}</th>
-                <th className="py-2 pl-3 text-right">{isEn ? 'Ending Balance' : 'Dư nợ cuối năm'}</th>
+                <th className="py-2 pr-3">{tx({ vi: "Năm thứ", en: "Year", zh: "年份" })}</th>
+                <th className="py-2 text-right">{tx({ vi: "Gốc trả trong năm", en: "Principal Paid", zh: "当年已还本金" })}</th>
+                <th className="py-2 text-right">{tx({ vi: "Lãi trả trong năm", en: "Interest Paid", zh: "当年已付利息" })}</th>
+                <th className="py-2 text-right">{tx({ vi: "Tổng trả trong năm", en: "Total Annual Outflow", zh: "年度总支出" })}</th>
+                <th className="py-2 pl-3 text-right">{tx({ vi: "Dư nợ cuối năm", en: "Ending Balance", zh: "年末余额" })}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-paper-200 dark:divide-ink-800 tabular-nums">

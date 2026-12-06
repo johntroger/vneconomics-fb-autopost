@@ -9,19 +9,40 @@
       name="description"
       content="Chuyên trang Kinh tế số, Tài sản số, Trí tuệ nhân tạo, Digital Marketing &amp; Nghiên cứu khoa học tại Việt Nam. Chuẩn SEO, GEO, AEO với AI BYOK &amp; Web3 Testnet 0đ."
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap"
-      rel="stylesheet"
-    />
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-F65VC9GEPW"></script>
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-F65VC9GEPW', { send_page_view: false });
+      (function () {
+        var isZh = /^\/zh(\/|$)/i.test(window.location.pathname || '');
+        if (isZh) {
+          document.documentElement.lang = 'zh-CN';
+          document.title = 'VNEconomics — 数字经济、区块链、人工智能与商业研究';
+          return;
+        }
+        var pre1 = document.createElement('link');
+        pre1.rel = 'preconnect';
+        pre1.href = 'https://fonts.googleapis.com';
+        var pre2 = document.createElement('link');
+        pre2.rel = 'preconnect';
+        pre2.href = 'https://fonts.gstatic.com';
+        pre2.crossOrigin = 'anonymous';
+        var fontCss = document.createElement('link');
+        fontCss.rel = 'stylesheet';
+        fontCss.href =
+          'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap';
+        document.head.appendChild(pre1);
+        document.head.appendChild(pre2);
+        document.head.appendChild(fontCss);
+
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () {
+          window.dataLayer.push(arguments);
+        };
+        window.gtag('js', new Date());
+        window.gtag('config', 'G-F65VC9GEPW', { send_page_view: false });
+        var ga = document.createElement('script');
+        ga.async = true;
+        ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-F65VC9GEPW';
+        document.head.appendChild(ga);
+      })();
     </script>
   </head>
   <body class="bg-paper-100 text-ink-900 dark:bg-ink-950 dark:text-paper-100 antialiased transition-colors duration-200">

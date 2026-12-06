@@ -1,7 +1,8 @@
 import { en } from './locales/en.ts';
 import { vi, type LocaleDictionary } from './locales/vi.ts';
+import { zh } from './locales/zh.ts';
 
-export type SupportedLanguage = 'vi' | 'en';
+export type SupportedLanguage = 'vi' | 'en' | 'zh';
 
 export const LANGUAGE_STORAGE_KEY = 'vne_language_preference';
 export const DEFAULT_LANGUAGE: SupportedLanguage = 'vi';
@@ -9,13 +10,34 @@ export const DEFAULT_LANGUAGE: SupportedLanguage = 'vi';
 const dictionaries: Record<SupportedLanguage, LocaleDictionary> = {
   vi,
   en,
+  zh,
 };
 
 let currentLanguage: SupportedLanguage = DEFAULT_LANGUAGE;
 const listeners = new Set<(lang: SupportedLanguage) => void>();
 
+export function isZhPathname(pathname?: string): boolean {
+  const path =
+    pathname ?? (typeof window !== 'undefined' ? window.location.pathname || '/' : '/');
+  return /^\/zh(\/|$)/i.test(path);
+}
+
+export function stripZhPrefix(pathname: string): string {
+  const cleaned = pathname.replace(/^\/zh(?=\/|$)/i, '');
+  return cleaned === '' ? '/' : cleaned.startsWith('/') ? cleaned : `/${cleaned}`;
+}
+
+export function withZhPrefix(pathname: string): string {
+  const normalized = pathname.startsWith('/') ? pathname : `/${pathname}`;
+  if (isZhPathname(normalized)) return normalized;
+  return normalized === '/' ? '/zh/' : `/zh${normalized}`;
+}
+
 export function getLanguage(): SupportedLanguage {
   if (typeof window !== 'undefined') {
+    if (isZhPathname(window.location.pathname)) {
+      return 'zh';
+    }
     try {
       const saved = localStorage.getItem(LANGUAGE_STORAGE_KEY);
       if (saved === 'vi' || saved === 'en') {
@@ -25,11 +47,11 @@ export function getLanguage(): SupportedLanguage {
       // Ignore storage access restriction
     }
   }
-  return currentLanguage;
+  return currentLanguage === 'zh' ? DEFAULT_LANGUAGE : currentLanguage;
 }
 
 export function setLanguage(lang: SupportedLanguage): SupportedLanguage {
-  const target: SupportedLanguage = lang === 'en' ? 'en' : 'vi';
+  const target: SupportedLanguage = lang === 'en' ? 'en' : lang === 'zh' ? 'zh' : 'vi';
   currentLanguage = target;
 
   if (typeof window !== 'undefined') {
@@ -39,7 +61,19 @@ export function setLanguage(lang: SupportedLanguage): SupportedLanguage {
       // Ignore
     }
     if (document.documentElement) {
-      document.documentElement.lang = target;
+      document.documentElement.lang = target === 'zh' ? 'zh-CN' : target;
+    }
+
+    const onZhRoute = isZhPathname(window.location.pathname);
+    if (target === 'zh' && !onZhRoute) {
+      const nextUrl = `${withZhPrefix(window.location.pathname)}${window.location.search}${window.location.hash}`;
+      window.location.assign(nextUrl);
+      return target;
+    }
+    if (target !== 'zh' && onZhRoute) {
+      const nextUrl = `${stripZhPrefix(window.location.pathname)}${window.location.search}${window.location.hash}`;
+      window.location.assign(nextUrl);
+      return target;
     }
   }
 
@@ -54,7 +88,9 @@ export function setLanguage(lang: SupportedLanguage): SupportedLanguage {
 }
 
 export function toggleLanguage(): SupportedLanguage {
-  return setLanguage(getLanguage() === 'vi' ? 'en' : 'vi');
+  const cur = getLanguage();
+  const next: SupportedLanguage = cur === 'vi' ? 'en' : cur === 'en' ? 'zh' : 'vi';
+  return setLanguage(next);
 }
 
 export function subscribeLanguage(listener: (lang: SupportedLanguage) => void): () => void {
@@ -93,4 +129,15 @@ export function t(
     text = text.replace(/\{(\w+)\}/g, (match, k) => (k in params ? String(params[k]) : match));
   }
   return text;
+}
+
+/**
+ * Trilingual inline helper for UI components.
+ * Uses active language with clean fallback (zh -> en -> vi).
+ */
+export function tx<T>(variants: { vi: T; en: T; zh?: T }): T {
+  const active = getLanguage();
+  if (active === 'zh') return variants.zh ?? variants.en ?? variants.vi;
+  if (active === 'en') return variants.en ?? variants.vi;
+  return variants.vi;
 }

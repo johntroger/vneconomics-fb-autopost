@@ -40,6 +40,9 @@ export default defineConfig({
           if (id.includes('src/data/catalog.en.json')) {
             return 'vne-catalog-en';
           }
+          if (id.includes('src/data/catalog.zh.json')) {
+            return 'vne-catalog-zh';
+          }
           if (id.includes('src/data/staticPages.json')) {
             return 'vne-static-pages';
           }

@@ -57,6 +57,7 @@ import {
   type VietnameseAuthorStyle,
 } from './academicCouncilService.ts';
 import { SIM_MENU_ITEMS } from './simLabsService.ts';
+import { tx } from '../../core/i18n/i18nService.ts';
 
 type CouncilTabId = 'gap_theory' | 'psychometrics' | 'citation_audit' | 'peer_review_arena';
 
@@ -103,9 +104,7 @@ export const AcademicCouncilPage: React.FC = () => {
   const meta = SIM_MENU_ITEMS.find((m) => m.slug === 'hoi-dong-khoa-hoc') || SIM_MENU_ITEMS[12];
 
   useSEO({
-    title: isEn
-      ? 'Academic Peer-Review Council, Psychometrics & APA 7 Citation Lab | VNEconomics'
-      : 'Hội đồng Phản biện Khoa học, Tâm trắc học & Kiểm toán Trích dẫn Q1 | VNEconomics',
+    title: tx({ vi: "Hội đồng Phản biện Khoa học, Tâm trắc học & Kiểm toán Trích dẫn Q1 | VNEconomics", en: "Academic Peer-Review Council, Psychometrics & APA 7 Citation Lab | VNEconomics", zh: "学术同行评审委员会、心理测计量学与 APA 7 引文实验室 | VNEconomics" }),
     description: isEn ? meta.descEn : meta.descVi,
     canonicalPath: '/mo-phong/hoi-dong-khoa-hoc/',
   });
@@ -277,11 +276,11 @@ export const AcademicCouncilPage: React.FC = () => {
     const cy = 115;
     const maxR = 78;
     const axes = [
-      { label: isEn ? 'Novelty' : 'Tính mới', val: gapEval.noveltyScore },
-      { label: isEn ? 'Theory' : 'Lý thuyết', val: gapEval.theoreticalFitScore },
-      { label: isEn ? 'Methods' : 'Tâm trắc', val: psychEval.psychometricScore },
-      { label: isEn ? 'Rigor' : 'Nội sinh', val: psychEval.rigorScore },
-      { label: isEn ? 'Citations' : 'Trích dẫn', val: auditEval.integrityScore },
+      { label: tx({ vi: "Tính mới", en: "Novelty", zh: "创新性" }), val: gapEval.noveltyScore },
+      { label: tx({ vi: "Lý thuyết", en: "Theory", zh: "理论" }), val: gapEval.theoreticalFitScore },
+      { label: tx({ vi: "Tâm trắc", en: "Methods", zh: "方法" }), val: psychEval.psychometricScore },
+      { label: tx({ vi: "Nội sinh", en: "Rigor", zh: "严谨性" }), val: psychEval.rigorScore },
+      { label: tx({ vi: "Trích dẫn", en: "Citations", zh: "引用" }), val: auditEval.integrityScore },
     ];
     const toPt = (idx: number, pct: number) => {
       const angle = -Math.PI / 2 + (idx * 2 * Math.PI) / axes.length;
@@ -347,7 +346,7 @@ export const AcademicCouncilPage: React.FC = () => {
     } catch {
       setNotice({
         ok: false,
-        msg: isEn ? 'Clipboard access denied.' : 'Trình duyệt không cho phép sao chép tự động.',
+        msg: tx({ vi: "Trình duyệt không cho phép sao chép tự động.", en: "Clipboard access denied.", zh: "剪贴板访问被拒绝。" }),
       });
     }
   };
@@ -356,9 +355,7 @@ export const AcademicCouncilPage: React.FC = () => {
     if (auditEval.detectedDois.length === 0) {
       setNotice({
         ok: false,
-        msg: isEn
-          ? 'No DOI (10.xxxx/...) found in the Reference List.'
-          : 'Không tìm thấy mã DOI (10.xxxx/...) trong Danh mục Tài liệu tham khảo.',
+        msg: tx({ vi: "Không tìm thấy mã DOI (10.xxxx/...) trong Danh mục Tài liệu tham khảo.", en: "No DOI (10.xxxx/...) found in the Reference List.", zh: "参考文献列表中未找到 DOI（10.xxxx/...）。" }),
       });
       return;
     }
@@ -478,9 +475,7 @@ Hãy đưa ra: (a) 2 điểm phản biện sắc bén nhất, (b) 2 hướng s�
         false,
         err instanceof Error
           ? err.message
-          : isEn
-            ? 'Configure your personal AI key in AI Lab to consult the Council Chair.'
-            : 'Hãy cài đặt khóa AI cá nhân tại Trợ lý AI để nhận tư vấn từ Chủ tịch Hội đồng.',
+          : tx({ vi: "Hãy cài đặt khóa AI cá nhân tại Trợ lý AI để nhận tư vấn từ Chủ tịch Hội đồng.", en: "Configure your personal AI key in AI Lab to consult the Council Chair.", zh: "请在个人 AI 助手配置您的 AI 密钥以咨询委员会主席。" }),
       );
     } finally {
       setAiBusy(false);
@@ -524,31 +519,27 @@ Hãy đưa ra: (a) 2 điểm phản biện sắc bén nhất, (b) 2 hướng s�
               to="/learn-and-earn/"
               className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] font-bold"
             >
-              <ArrowLeft className="w-3.5 h-3.5" /> {isEn ? 'Sim Hub' : 'Trung tâm Mô phỏng'}
+              <ArrowLeft className="w-3.5 h-3.5" /> {tx({ vi: "Trung tâm Mô phỏng", en: "Sim Hub", zh: "模拟中心" })}
             </Link>
             <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-300/30 text-[10px] font-bold text-emerald-200">
               <ShieldCheck className="w-3 h-3" />{' '}
-              {isEn ? 'Q1 Peer-Review & APA 7 Lab' : 'Phòng Thí nghiệm Phản biện Q1 & APA 7'}
+              {tx({ vi: "Phòng Thí nghiệm Phản biện Q1 & APA 7", en: "Q1 Peer-Review & APA 7 Lab", zh: "Q1 同行评审与 APA 7 实验室" })}
             </span>
           </div>
           <h1 className="font-serif text-2xl sm:text-3xl font-bold flex items-center gap-2.5">
             <GraduationCap className="w-7 h-7 text-teal-300 shrink-0" />
             <span>
-              {isEn
-                ? 'Academic Peer-Review Council & Research Integrity Lab'
-                : 'Hội đồng Phản biện Khoa học, Tâm trắc học & Liêm chính Q1'}
+              {tx({ vi: "Hội đồng Phản biện Khoa học, Tâm trắc học & Liêm chính Q1", en: "Academic Peer-Review Council & Research Integrity Lab", zh: "学术同行评审委员会与研究诚信实验室" })}
             </span>
           </h1>
           <p className="text-xs sm:text-sm text-teal-100/90">
-            {isEn
-              ? 'Stress-test Research Gaps against Desk-Reject traps, model Statistical Power (1-β) & HTMT/AVE, audit APA 7 + live Crossref DOIs, and survive Reviewer #2.'
-              : 'Thẩm định Khoảng trống nghiên cứu trước bẫy Desk-Reject, mô phỏng Lực thống kê (1-β), CR/AVE/HTMT, kiểm toán APA 7 + DOI thật trên Crossref và đấu trường Reviewer #2.'}
+            {tx({ vi: "Thẩm định Khoảng trống nghiên cứu trước bẫy Desk-Reject, mô phỏng Lực thống kê (1-β), CR/AVE/HTMT, kiểm toán APA 7 + DOI thật trên Crossref và đấu trường Reviewer #2.", en: "Stress-test Research Gaps against Desk-Reject traps, model Statistical Power (1-β) & HTMT/AVE, audit APA 7 + live Crossref DOIs, and survive Reviewer #2.", zh: "压力测试研究空白以防范初审拒稿陷阱，模拟统计功效 (1-β) 与 HTMT/AVE，审计 APA 7 + 实时 Crossref DOI，并通过审稿人 #2 的严苛考验。" })}
           </p>
         </div>
 
         <div className="flex items-center gap-3 shrink-0">
           <div className="px-4 py-3 rounded-xl bg-white/10 border border-white/15">
-            <div className="text-[11px] text-teal-100/80">{isEn ? 'Wallet Balance' : 'Số dư Ví VNE'}</div>
+            <div className="text-[11px] text-teal-100/80">{tx({ vi: "Số dư Ví VNE", en: "Wallet Balance", zh: "VNE 钱包余额" })}</div>
             <div className="text-2xl font-extrabold tabular-nums text-amber-300 inline-flex items-center gap-1.5">
               <Coins className="w-5 h-5" /> {points} VNE
             </div>
@@ -557,7 +548,7 @@ Hãy đưa ra: (a) 2 điểm phản biện sắc bén nhất, (b) 2 hướng s�
             to="/ai-skills/"
             className="px-4 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-ink-950 text-xs font-bold"
           >
-            {isEn ? 'Academic AI Skills' : 'Kho SKILL.md NCKH'}
+            {tx({ vi: "Kho SKILL.md NCKH", en: "Academic AI Skills", zh: "学术 AI 技能" })}
           </Link>
         </div>
       </section>
@@ -573,7 +564,7 @@ Hãy đưa ra: (a) 2 điểm phản biện sắc bén nhất, (b) 2 hướng s�
           <span>{notice.msg}</span>
           {!notice.ok && (
             <Link to="/mo-phong/testnet-swap/" className="underline font-bold text-[#146EBE]">
-              {isEn ? 'Get VNE via Testnet Swap →' : 'Nạp VNE bằng Token Testnet →'}
+              {tx({ vi: "Nạp VNE bằng Token Testnet →", en: "Get VNE via Testnet Swap →", zh: "通过测试网兑换获取 VNE →" })}
             </Link>
           )}
         </div>
@@ -585,7 +576,7 @@ Hãy đưa ra: (a) 2 điểm phản biện sắc bén nhất, (b) 2 hướng s�
           <div className="lg:col-span-5 space-y-2">
             <div className="text-xs font-bold uppercase tracking-wider text-ink-500 flex items-center gap-1.5">
               <Scale className="w-3.5 h-3.5 text-teal-600" />
-              {isEn ? '1. Select Evaluation Standard' : '1. Chọn Cấp độ Hội đồng Thẩm định'}
+              {tx({ vi: "1. Chọn Cấp độ Hội đồng Thẩm định", en: "1. Select Evaluation Standard", zh: "1. 选择评估标准" })}
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               {COUNCIL_TIERS.map((tier) => {
@@ -619,7 +610,7 @@ Hãy đưa ra: (a) 2 điểm phản biện sắc bén nhất, (b) 2 hướng s�
           <div className="lg:col-span-7 space-y-2">
             <div className="text-xs font-bold uppercase tracking-wider text-ink-500 flex items-center gap-1.5">
               <BookCheck className="w-3.5 h-3.5 text-[#0F4C81]" />
-              {isEn ? '2. Select Research Domain Preset' : '2. Chọn Đề tài Kinh tế – Số hóa Mẫu'}
+              {tx({ vi: "2. Chọn Đề tài Kinh tế – Số hóa Mẫu", en: "2. Select Research Domain Preset", zh: "2. 选择研究领域预设" })}
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2">
               {RESEARCH_TOPIC_PRESETS.map((preset) => {
@@ -679,12 +670,12 @@ Hãy đưa ra: (a) 2 điểm phản biện sắc bén nhất, (b) 2 hướng s�
           <section className="xl:col-span-6 p-5 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-4 text-xs">
             <h2 className="font-serif text-lg font-bold flex items-center gap-2">
               <Target className="w-5 h-5 text-teal-600" />
-              {isEn ? 'Research Gap & Desk-Reject Stress-Test' : 'Kiểm định Khoảng trống & Cửa ải Desk-Reject'}
+              {tx({ vi: "Kiểm định Khoảng trống & Cửa ải Desk-Reject", en: "Research Gap & Desk-Reject Stress-Test", zh: "研究空白与初审拒稿压力测试" })}
             </h2>
 
             <div className="space-y-1.5">
               <label className="font-bold block">
-                {isEn ? 'Gap Classification (Miles, 2017):' : 'Phân loại Khoảng trống Nghiên cứu:'}
+                {tx({ vi: "Phân loại Khoảng trống Nghiên cứu:", en: "Gap Classification (Miles, 2017):", zh: "研究空白分类（Miles, 2017）：" })}
               </label>
               <select
                 value={gapType}
@@ -692,19 +683,19 @@ Hãy đưa ra: (a) 2 điểm phản biện sắc bén nhất, (b) 2 hướng s�
                 className="w-full px-3 py-2 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950 font-semibold"
               >
                 <option value="theoretical">
-                  {isEn ? '1. Theoretical Gap (Theory extension / mechanism)' : '1. Theoretical Gap (Mở rộng lý thuyết / cơ chế)'}
+                  {tx({ vi: "1. Theoretical Gap (Mở rộng lý thuyết / cơ chế)", en: "1. Theoretical Gap (Theory extension / mechanism)", zh: "1. 理论空白（理论扩展/机制）" })}
                 </option>
                 <option value="empirical_conflicting">
-                  {isEn ? '2. Empirical Conflicting Gap (+ vs - results)' : '2. Empirical Conflicting Gap (Hóa giải kết quả trái chiều)'}
+                  {tx({ vi: "2. Empirical Conflicting Gap (Hóa giải kết quả trái chiều)", en: "2. Empirical Conflicting Gap (+ vs - results)", zh: "2. 实证冲突空白（正面与负面结果）" })}
                 </option>
                 <option value="contextual_rigorous">
-                  {isEn ? '3. Rigorous Contextual Gap (Institutional moderator)' : '3. Contextual Gap chuẩn Q1 (Có cơ chế điều tiết thể chế)'}
+                  {tx({ vi: "3. Contextual Gap chuẩn Q1 (Có cơ chế điều tiết thể chế)", en: "3. Rigorous Contextual Gap (Institutional moderator)", zh: "3. 严谨的情境空白（制度调节变量）" })}
                 </option>
                 <option value="methodological">
-                  {isEn ? '4. Methodological Gap (Multi-wave / Experiment / Panel)' : '4. Methodological Gap (Đa thời điểm / Thực nghiệm)'}
+                  {tx({ vi: "4. Methodological Gap (Đa thời điểm / Thực nghiệm)", en: "4. Methodological Gap (Multi-wave / Experiment / Panel)", zh: "4. 方法论空白（多波段/实验/面板）" })}
                 </option>
                 <option value="context_only_amateur">
-                  {isEn ? '5. Amateur Trap: "Never studied in Vietnam" only' : '5. Bẫy Nghiệp dư: Chỉ nêu "Chưa ai làm tại Việt Nam"'}
+                  {tx({ vi: "5. Bẫy Nghiệp dư: Chỉ nêu \"Chưa ai làm tại Việt Nam\"", en: "5. Amateur Trap: \"Never studied in Vietnam\" only", zh: "5. 业余陷阱：仅写“从未在本地研究过”" })}
                 </option>
               </select>
             </div>
@@ -712,7 +703,7 @@ Hãy đưa ra: (a) 2 điểm phản biện sắc bén nhất, (b) 2 hướng s�
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="p-3 rounded-xl bg-paper-100 dark:bg-ink-950 space-y-1">
                 <div className="flex justify-between font-bold">
-                  <span>{isEn ? '"So What?" Value:' : 'Độ sâu "So What?":'}</span>
+                  <span>{tx({ vi: "Độ sâu \"So What?\":", en: "\"So What?\" Value:", zh: "“那又怎样？”价值：" })}</span>
                   <span className="font-mono text-teal-600">{soWhatScore}/10</span>
                 </div>
                 <input
@@ -727,7 +718,7 @@ Hãy đưa ra: (a) 2 điểm phản biện sắc bén nhất, (b) 2 hướng s�
 
               <div className="p-3 rounded-xl bg-paper-100 dark:bg-ink-950 space-y-1">
                 <div className="flex justify-between font-bold">
-                  <span>{isEn ? 'Jargon Overlap:' : 'Trùng lặp Khái niệm:'}</span>
+                  <span>{tx({ vi: "Trùng lặp Khái niệm:", en: "Jargon Overlap:", zh: "术语重叠：" })}</span>
                   <span className={`font-mono ${jargonOverlapPct >= 35 ? 'text-rose-600' : 'text-emerald-600'}`}>
                     {jargonOverlapPct}%
                   </span>
@@ -746,7 +737,7 @@ Hãy đưa ra: (a) 2 điểm phản biện sắc bén nhất, (b) 2 hướng s�
 
             <div className="p-3 rounded-xl bg-paper-100 dark:bg-ink-950 space-y-1">
               <div className="flex justify-between font-bold">
-                <span>{isEn ? 'Verified Q1 Anchor Papers:' : 'Số bài báo Q1 Gốc đã Đối chiếu:'}</span>
+                <span>{tx({ vi: "Số bài báo Q1 Gốc đã Đối chiếu:", en: "Verified Q1 Anchor Papers:", zh: "已验证的 Q1 锚定论文：" })}</span>
                 <span className="font-mono">{verifiedPrimarySourcesCount}</span>
               </div>
               <input
@@ -766,7 +757,7 @@ Hãy đưa ra: (a) 2 điểm phản biện sắc bén nhất, (b) 2 hướng s�
                   checked={hasMediatorOrModerator}
                   onChange={(e) => setHasMediatorOrModerator(e.target.checked)}
                 />
-                <span>{isEn ? 'Includes Mediator / Moderator' : 'Có Biến Trung gian / Điều tiết'}</span>
+                <span>{tx({ vi: "Có Biến Trung gian / Điều tiết", en: "Includes Mediator / Moderator", zh: "包含中介/调节变量" })}</span>
               </label>
               <label className="inline-flex items-center gap-2 font-semibold cursor-pointer">
                 <input
@@ -774,7 +765,7 @@ Hãy đưa ra: (a) 2 điểm phản biện sắc bén nhất, (b) 2 hướng s�
                   checked={hasAlignmentChain}
                   onChange={(e) => setHasAlignmentChain(e.target.checked)}
                 />
-                <span>{isEn ? 'Problem → RQ → Theory → Method Aligned' : 'Khớp chuỗi Problem → RQ → Theory → Method'}</span>
+                <span>{tx({ vi: "Khớp chuỗi Problem → RQ → Theory → Method", en: "Problem → RQ → Theory → Method Aligned", zh: "问题 → 研究问题 → 理论 → 方法对齐" })}</span>
               </label>
             </div>
 
@@ -793,22 +784,22 @@ Hãy đưa ra: (a) 2 điểm phản biện sắc bén nhất, (b) 2 hướng s�
           <div className="xl:col-span-6 space-y-5">
             <div className="grid grid-cols-3 gap-3 tabular-nums">
               <div className="p-3.5 rounded-xl bg-paper-50 dark:bg-ink-900 border border-paper-300 dark:border-ink-800">
-                <div className="text-[11px] text-ink-500">{isEn ? 'Novelty Score' : 'Điểm Tính mới'}</div>
+                <div className="text-[11px] text-ink-500">{tx({ vi: "Điểm Tính mới", en: "Novelty Score", zh: "创新性评分" })}</div>
                 <div className="text-xl font-extrabold text-teal-600">{gapEval.noveltyScore}/100</div>
               </div>
               <div className="p-3.5 rounded-xl bg-paper-50 dark:bg-ink-900 border border-paper-300 dark:border-ink-800">
-                <div className="text-[11px] text-ink-500">{isEn ? 'Desk-Reject Risk' : 'Nguy cơ Desk-Reject'}</div>
+                <div className="text-[11px] text-ink-500">{tx({ vi: "Nguy cơ Desk-Reject", en: "Desk-Reject Risk", zh: "初审拒稿风险" })}</div>
                 <div className={`text-xl font-extrabold ${gapEval.deskRejectRiskPct >= 50 ? 'text-rose-600' : 'text-emerald-600'}`}>
                   {gapEval.deskRejectRiskPct}%
                 </div>
               </div>
               <div className="p-3.5 rounded-xl bg-paper-50 dark:bg-ink-900 border border-paper-300 dark:border-ink-800">
-                <div className="text-[11px] text-ink-500">{isEn ? 'Verdict' : 'Sàng lọc'}</div>
+                <div className="text-[11px] text-ink-500">{tx({ vi: "Sàng lọc", en: "Verdict", zh: "裁决" })}</div>
                 <div className="text-sm font-extrabold uppercase mt-1 text-[#0F4C81]">
                   {gapEval.verdict === 'strong_pass'
-                    ? isEn ? 'Strong Pass' : 'Qua Vòng gửi xe'
+                    ? tx({ vi: "Qua Vòng gửi xe", en: "Strong Pass", zh: "直接通过" })
                     : gapEval.verdict === 'major_revision'
-                      ? isEn ? 'Major Revision' : 'Cần Sửa lớn'
+                      ? tx({ vi: "Cần Sửa lớn", en: "Major Revision", zh: "重大修改" })
                       : 'Desk-Reject'}
                 </div>
               </div>
@@ -818,9 +809,7 @@ Hãy đưa ra: (a) 2 điểm phản biện sắc bén nhất, (b) 2 hướng s�
             <section className="p-5 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-2">
               <div className="text-xs font-bold flex items-center justify-between">
                 <span>
-                  {isEn
-                    ? '5-Axis Academic Readiness Radar vs. Council Threshold'
-                    : 'Đa giác 5 Trục Sẵn sàng Học thuật vs. Chuẩn Hội đồng'}
+                  {tx({ vi: "Đa giác 5 Trục Sẵn sàng Học thuật vs. Chuẩn Hội đồng", en: "5-Axis Academic Readiness Radar vs. Council Threshold", zh: "5轴学术就绪度雷达 vs. 委员会标准" })}
                 </span>
                 <span className="text-[11px] text-ink-500">
                   {isEn ? `Target ≥ ${activeTier.passingScore}` : `Ngưỡng ≥ ${activeTier.passingScore}`}
@@ -891,7 +880,7 @@ Hãy đưa ra: (a) 2 điểm phản biện sắc bén nhất, (b) 2 hướng s�
             <section className="p-5 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-3 text-xs">
               <div className="font-serif text-base font-bold flex items-center gap-2">
                 <Search className="w-4 h-4 text-[#0F4C81]" />
-                {isEn ? 'Scopus & Web of Science Boolean Query Builder' : 'Trình Sinh Truy vấn Scopus & Web of Science'}
+                {tx({ vi: "Trình Sinh Truy vấn Scopus & Web of Science", en: "Scopus & Web of Science Boolean Query Builder", zh: "Scopus & Web of Science 布尔检索式生成器" })}
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-4 gap-2">
                 <input
@@ -944,12 +933,12 @@ Hãy đưa ra: (a) 2 điểm phản biện sắc bén nhất, (b) 2 hướng s�
           <section className="xl:col-span-5 p-5 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-3.5 text-xs">
             <h2 className="font-serif text-lg font-bold flex items-center gap-2">
               <BarChart3 className="w-5 h-5 text-[#0F4C81]" />
-              {isEn ? 'Sample Size, Measurement & Identification' : 'Cỡ mẫu, Thang đo & Chiến lược Định danh'}
+              {tx({ vi: "Cỡ mẫu, Thang đo & Chiến lược Định danh", en: "Sample Size, Measurement & Identification", zh: "样本量、测量与识别策略" })}
             </h2>
 
             <div className="p-3 rounded-xl bg-paper-100 dark:bg-ink-950 space-y-1">
               <div className="flex justify-between font-bold">
-                <span>{isEn ? 'Sample Size (N):' : 'Cỡ mẫu khảo sát (N):'}</span>
+                <span>{tx({ vi: "Cỡ mẫu khảo sát (N):", en: "Sample Size (N):", zh: "样本量 (N)：" })}</span>
                 <span className="font-mono text-[#0F4C81]">N = {sampleN}</span>
               </div>
               <input type="range" min={60} max={1200} step={10} value={sampleN} onChange={(e) => setSampleN(Number(e.target.value))} className="w-full" />
@@ -958,14 +947,14 @@ Hãy đưa ra: (a) 2 điểm phản biện sắc bén nhất, (b) 2 hướng s�
             <div className="grid grid-cols-2 gap-2.5">
               <div className="p-3 rounded-xl bg-paper-100 dark:bg-ink-950 space-y-1">
                 <div className="flex justify-between font-bold">
-                  <span>{isEn ? 'Effect Size f²:' : 'Kích thước f²:'}</span>
+                  <span>{tx({ vi: "Kích thước f²:", en: "Effect Size f²:", zh: "效应量 f²：" })}</span>
                   <span className="font-mono">{effectSizeF2.toFixed(2)}</span>
                 </div>
                 <input type="range" min={0.02} max={0.35} step={0.01} value={effectSizeF2} onChange={(e) => setEffectSizeF2(Number(e.target.value))} className="w-full" />
               </div>
               <div className="p-3 rounded-xl bg-paper-100 dark:bg-ink-950 space-y-1">
                 <div className="flex justify-between font-bold">
-                  <span>{isEn ? 'Predictors (k):' : 'Số đường dẫn (k):'}</span>
+                  <span>{tx({ vi: "Số đường dẫn (k):", en: "Predictors (k):", zh: "预测变量 (k)：" })}</span>
                   <span className="font-mono">{arrowsK}</span>
                 </div>
                 <input type="range" min={2} max={10} value={arrowsK} onChange={(e) => setArrowsK(Number(e.target.value))} className="w-full" />
@@ -975,14 +964,14 @@ Hãy đưa ra: (a) 2 điểm phản biện sắc bén nhất, (b) 2 hướng s�
             <div className="grid grid-cols-2 gap-2.5">
               <div className="p-3 rounded-xl bg-paper-100 dark:bg-ink-950 space-y-1">
                 <div className="flex justify-between font-bold">
-                  <span>{isEn ? 'Avg Loading λ:' : 'Hệ số tải TB (λ):'}</span>
+                  <span>{tx({ vi: "Hệ số tải TB (λ):", en: "Avg Loading λ:", zh: "平均载荷 λ：" })}</span>
                   <span className="font-mono">{avgFactorLoading.toFixed(2)}</span>
                 </div>
                 <input type="range" min={0.48} max={0.92} step={0.01} value={avgFactorLoading} onChange={(e) => setAvgFactorLoading(Number(e.target.value))} className="w-full" />
               </div>
               <div className="p-3 rounded-xl bg-paper-100 dark:bg-ink-950 space-y-1">
                 <div className="flex justify-between font-bold">
-                  <span>{isEn ? 'Items / Factor:' : 'Số item / Biến:'}</span>
+                  <span>{tx({ vi: "Số item / Biến:", en: "Items / Factor:", zh: "测项 / 因子：" })}</span>
                   <span className="font-mono">{itemsPerConstruct}</span>
                 </div>
                 <input type="range" min={2} max={7} value={itemsPerConstruct} onChange={(e) => setItemsPerConstruct(Number(e.target.value))} className="w-full" />
@@ -992,7 +981,7 @@ Hãy đưa ra: (a) 2 điểm phản biện sắc bén nhất, (b) 2 hướng s�
             <div className="grid grid-cols-2 gap-2.5">
               <div className="p-3 rounded-xl bg-paper-100 dark:bg-ink-950 space-y-1">
                 <div className="flex justify-between font-bold">
-                  <span>{isEn ? 'Inter-Corr r:' : 'Tương quan r:'}</span>
+                  <span>{tx({ vi: "Tương quan r:", en: "Inter-Corr r:", zh: "内部相关 r：" })}</span>
                   <span className="font-mono">{interConstructCorr.toFixed(2)}</span>
                 </div>
                 <input type="range" min={0.2} max={0.88} step={0.02} value={interConstructCorr} onChange={(e) => setInterConstructCorr(Number(e.target.value))} className="w-full" />
@@ -1012,11 +1001,11 @@ Hãy đưa ra: (a) 2 điểm phản biện sắc bén nhất, (b) 2 hướng s�
                 onChange={(e) => setDataDesign(e.target.value as DataDesignStrategy)}
                 className="px-3 py-2 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950 font-semibold"
               >
-                <option value="cross_sectional_single">{isEn ? 'Cross-Sectional (1 Source)' : 'Cắt ngang (1 nguồn khảo sát)'}</option>
-                <option value="multi_wave_lagged">{isEn ? 'Multi-Wave Time-Lagged' : 'Đa thời điểm (Time-lagged)'}</option>
-                <option value="dyadic_multisource">{isEn ? 'Dyadic Multi-Source' : 'Đa nguồn (Cặp đôi Dyadic)'}</option>
-                <option value="panel_longitudinal">{isEn ? 'Panel Longitudinal' : 'Dữ liệu bảng (Panel Data)'}</option>
-                <option value="randomized_experiment">{isEn ? 'Randomized Experiment' : 'Thực nghiệm Ngẫu nhiên (RCT)'}</option>
+                <option value="cross_sectional_single">{tx({ vi: "Cắt ngang (1 nguồn khảo sát)", en: "Cross-Sectional (1 Source)", zh: "横截面（单源）" })}</option>
+                <option value="multi_wave_lagged">{tx({ vi: "Đa thời điểm (Time-lagged)", en: "Multi-Wave Time-Lagged", zh: "多时点滞后" })}</option>
+                <option value="dyadic_multisource">{tx({ vi: "Đa nguồn (Cặp đôi Dyadic)", en: "Dyadic Multi-Source", zh: "双元多源" })}</option>
+                <option value="panel_longitudinal">{tx({ vi: "Dữ liệu bảng (Panel Data)", en: "Panel Longitudinal", zh: "面板纵向" })}</option>
+                <option value="randomized_experiment">{tx({ vi: "Thực nghiệm Ngẫu nhiên (RCT)", en: "Randomized Experiment", zh: "随机对照实验 (RCT)" })}</option>
               </select>
 
               <select
@@ -1024,10 +1013,10 @@ Hãy đưa ra: (a) 2 điểm phản biện sắc bén nhất, (b) 2 hướng s�
                 onChange={(e) => setCausalStrategy(e.target.value as CausalIdStrategy)}
                 className="px-3 py-2 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950 font-semibold"
               >
-                <option value="ols_pls_basic">{isEn ? 'OLS / PLS-SEM Only' : 'Chỉ dùng OLS / PLS-SEM cơ bản'}</option>
-                <option value="controls_fe">{isEn ? 'Controls + Fixed Effects' : 'Biến kiểm soát + Fixed Effects'}</option>
-                <option value="iv_2sls_gmm">{isEn ? 'IV / 2SLS / System GMM' : 'Biến công cụ IV / 2SLS / GMM'}</option>
-                <option value="did_psm">{isEn ? 'DiD / Propensity Matching' : 'DiD / Propensity Score Matching'}</option>
+                <option value="ols_pls_basic">{tx({ vi: "Chỉ dùng OLS / PLS-SEM cơ bản", en: "OLS / PLS-SEM Only", zh: "仅 OLS / PLS-SEM" })}</option>
+                <option value="controls_fe">{tx({ vi: "Biến kiểm soát + Fixed Effects", en: "Controls + Fixed Effects", zh: "控制变量 + 固定效应" })}</option>
+                <option value="iv_2sls_gmm">{tx({ vi: "Biến công cụ IV / 2SLS / GMM", en: "IV / 2SLS / System GMM", zh: "工具变量 IV / 2SLS / 系统 GMM" })}</option>
+                <option value="did_psm">{tx({ vi: "DiD / Propensity Score Matching", en: "DiD / Propensity Matching", zh: "双重差分 (DiD) / 倾向得分匹配" })}</option>
               </select>
             </div>
 
@@ -1037,14 +1026,14 @@ Hãy đưa ra: (a) 2 điểm phản biện sắc bén nhất, (b) 2 hướng s�
                 checked={claimsCausality}
                 onChange={(e) => setClaimsCausality(e.target.checked)}
               />
-              <span>{isEn ? 'Manuscript claims "X causes / determines Y"' : 'Bản thảo viết khẳng định "X quyết định / gây ra Y"'}</span>
+              <span>{tx({ vi: "Bản thảo viết khẳng định \"X quyết định / gây ra Y\"", en: "Manuscript claims \"X causes / determines Y\"", zh: "手稿声明“X 导致 / 决定了 Y”" })}</span>
             </label>
           </section>
 
           <div className="xl:col-span-7 space-y-5">
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 tabular-nums">
               <div className="p-3.5 rounded-xl bg-paper-50 dark:bg-ink-900 border border-paper-300 dark:border-ink-800">
-                <div className="text-[11px] text-ink-500">{isEn ? 'Power (1-β)' : 'Lực Thống kê (1-β)'}</div>
+                <div className="text-[11px] text-ink-500">{tx({ vi: "Lực Thống kê (1-β)", en: "Power (1-β)", zh: "统计功效 (1-β)" })}</div>
                 <div className={`text-xl font-extrabold ${psychEval.statisticalPowerPct >= activeTier.minPower * 100 ? 'text-emerald-600' : 'text-rose-600'}`}>
                   {psychEval.statisticalPowerPct}%
                 </div>
@@ -1062,7 +1051,7 @@ Hãy đưa ra: (a) 2 điểm phản biện sắc bén nhất, (b) 2 hướng s�
                 </div>
               </div>
               <div className="p-3.5 rounded-xl bg-paper-50 dark:bg-ink-900 border border-paper-300 dark:border-ink-800">
-                <div className="text-[11px] text-ink-500">{isEn ? 'Endogeneity Risk' : 'Rủi ro Nội sinh'}</div>
+                <div className="text-[11px] text-ink-500">{tx({ vi: "Rủi ro Nội sinh", en: "Endogeneity Risk", zh: "内生性风险" })}</div>
                 <div className={`text-xl font-extrabold ${psychEval.endogeneityRiskPct <= 45 ? 'text-emerald-600' : 'text-rose-600'}`}>
                   {psychEval.endogeneityRiskPct}%
                 </div>
@@ -1072,7 +1061,7 @@ Hãy đưa ra: (a) 2 điểm phản biện sắc bén nhất, (b) 2 hướng s�
             {/* SVG 2: Statistical Power Curve */}
             <section className="p-5 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-3">
               <div className="text-xs font-bold flex flex-wrap justify-between gap-2">
-                <span>{isEn ? 'Statistical Power (1 - β) vs. Sample Size N' : 'Đường cong Lực Thống kê (1 - β) theo Cỡ mẫu N'}</span>
+                <span>{tx({ vi: "Đường cong Lực Thống kê (1 - β) theo Cỡ mẫu N", en: "Statistical Power (1 - β) vs. Sample Size N", zh: "统计功效 (1 - β) 与样本量 N" })}</span>
                 <span className="font-mono text-ink-500">
                   10x Rule = {psychEval.tenTimesMinN} | Inverse-Sqrt = {psychEval.inverseSqrtMinN}
                 </span>
@@ -1116,15 +1105,15 @@ Hãy đưa ra: (a) 2 điểm phản biện sắc bén nhất, (b) 2 hướng s�
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="font-serif text-lg font-bold flex items-center gap-2">
                   <FileSearch className="w-5 h-5 text-teal-600" />
-                  {isEn ? 'Live Manuscript & Reference Auditor' : 'Kiểm toán Bản thảo & Danh mục APA 7'}
+                  {tx({ vi: "Kiểm toán Bản thảo & Danh mục APA 7", en: "Live Manuscript & Reference Auditor", zh: "实时手稿与参考文献审核器" })}
                 </h2>
                 <select
                   value={vnAuthorStyle}
                   onChange={(e) => setVnAuthorStyle(e.target.value as VietnameseAuthorStyle)}
                   className="px-2.5 py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950 font-semibold"
                 >
-                  <option value="full_name_vn">{isEn ? 'VN Style (Full Name)' : 'Chuẩn ĐH VN (Giữ nguyên tên Việt)'}</option>
-                  <option value="surname_initial_intl">{isEn ? 'International APA (Nguyen, V. A.)' : 'Chuẩn Quốc tế (Nguyen, V. A.)'}</option>
+                  <option value="full_name_vn">{tx({ vi: "Chuẩn ĐH VN (Giữ nguyên tên Việt)", en: "VN Style (Full Name)", zh: "越南标准（全名）" })}</option>
+                  <option value="surname_initial_intl">{tx({ vi: "Chuẩn Quốc tế (Nguyen, V. A.)", en: "International APA (Nguyen, V. A.)", zh: "国际 APA (Nguyen, V. A.)" })}</option>
                 </select>
               </div>
 
@@ -1147,7 +1136,7 @@ Hãy đưa ra: (a) 2 điểm phản biện sắc bén nhất, (b) 2 hướng s�
 
               <div className="space-y-1">
                 <label className="font-bold block">
-                  {isEn ? 'Body Text Excerpt (In-text Citations & Prose):' : 'Đoạn văn Bản thảo (Trích dẫn trong bài):'}
+                  {tx({ vi: "Đoạn văn Bản thảo (Trích dẫn trong bài):", en: "Body Text Excerpt (In-text Citations & Prose):", zh: "正文摘录（文内引证与散文）：" })}
                 </label>
                 <textarea
                   rows={4}
@@ -1159,7 +1148,7 @@ Hãy đưa ra: (a) 2 điểm phản biện sắc bén nhất, (b) 2 hướng s�
 
               <div className="space-y-1">
                 <label className="font-bold block">
-                  {isEn ? 'Reference List (One entry per line):' : 'Danh mục Tài liệu tham khảo (Mỗi dòng 1 nguồn):'}
+                  {tx({ vi: "Danh mục Tài liệu tham khảo (Mỗi dòng 1 nguồn):", en: "Reference List (One entry per line):", zh: "参考文献列表（每行一条）：" })}
                 </label>
                 <textarea
                   rows={5}
@@ -1185,25 +1174,25 @@ Hãy đưa ra: (a) 2 điểm phản biện sắc bén nhất, (b) 2 hướng s�
             <div className="xl:col-span-6 space-y-4">
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 tabular-nums">
                 <div className="p-3.5 rounded-xl bg-paper-50 dark:bg-ink-900 border border-paper-300 dark:border-ink-800">
-                  <div className="text-[11px] text-ink-500">{isEn ? 'Citation Integrity' : 'Liêm chính Nguồn'}</div>
+                  <div className="text-[11px] text-ink-500">{tx({ vi: "Liêm chính Nguồn", en: "Citation Integrity", zh: "引用完整性" })}</div>
                   <div className={`text-xl font-extrabold ${auditEval.integrityScore >= 80 ? 'text-emerald-600' : 'text-rose-600'}`}>
                     {auditEval.integrityScore}%
                   </div>
                 </div>
                 <div className="p-3.5 rounded-xl bg-paper-50 dark:bg-ink-900 border border-paper-300 dark:border-ink-800">
-                  <div className="text-[11px] text-ink-500">{isEn ? 'Academic Tone' : 'Văn phong Q1'}</div>
+                  <div className="text-[11px] text-ink-500">{tx({ vi: "Văn phong Q1", en: "Academic Tone", zh: "学术语调" })}</div>
                   <div className={`text-xl font-extrabold ${auditEval.academicToneScore >= 80 ? 'text-emerald-600' : 'text-amber-600'}`}>
                     {auditEval.academicToneScore}%
                   </div>
                 </div>
                 <div className="p-3.5 rounded-xl bg-paper-50 dark:bg-ink-900 border border-paper-300 dark:border-ink-800">
-                  <div className="text-[11px] text-ink-500">{isEn ? 'Orphan Citations' : 'Trích dẫn Mồ côi'}</div>
+                  <div className="text-[11px] text-ink-500">{tx({ vi: "Trích dẫn Mồ côi", en: "Orphan Citations", zh: "孤立引用" })}</div>
                   <div className={`text-xl font-extrabold ${auditEval.orphanInText.length === 0 ? 'text-emerald-600' : 'text-rose-600'}`}>
                     {auditEval.orphanInText.length}
                   </div>
                 </div>
                 <div className="p-3.5 rounded-xl bg-paper-50 dark:bg-ink-900 border border-paper-300 dark:border-ink-800">
-                  <div className="text-[11px] text-ink-500">{isEn ? 'APA 7 Errors' : 'Lỗi Định dạng APA'}</div>
+                  <div className="text-[11px] text-ink-500">{tx({ vi: "Lỗi Định dạng APA", en: "APA 7 Errors", zh: "APA 7 错误" })}</div>
                   <div className="text-xl font-extrabold">{auditEval.apaViolationsCount}</div>
                 </div>
               </div>
@@ -1215,9 +1204,7 @@ Hãy đưa ra: (a) 2 điểm phản biện sắc bén nhất, (b) 2 hướng s�
                 </div>
                 {auditEval.findings.length === 0 ? (
                   <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-300 font-semibold">
-                    {isEn
-                      ? 'Clean! 100% matched citations, valid APA 7 format, and zero AI-slop detected.'
-                      : 'Xuất sắc! Trích dẫn khớp 100%, chuẩn APA 7 và không phát hiện văn phong AI sáo rỗng.'}
+                    {tx({ vi: "Xuất sắc! Trích dẫn khớp 100%, chuẩn APA 7 và không phát hiện văn phong AI sáo rỗng.", en: "Clean! 100% matched citations, valid APA 7 format, and zero AI-slop detected.", zh: "完美！100% 匹配引用，符合 APA 7 格式，未检测到 AI 套话。" })}
                   </div>
                 ) : (
                   auditEval.findings.map((f) => (
@@ -1244,7 +1231,7 @@ Hãy đưa ra: (a) 2 điểm phản biện sắc bén nhất, (b) 2 hướng s�
 
               {doiResults.length > 0 && (
                 <section className="p-4 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-2 text-xs">
-                  <div className="font-bold">{isEn ? 'Crossref Live DOI Registry Results' : 'Kết quả Đối chiếu Crossref DOI Thật'}</div>
+                  <div className="font-bold">{tx({ vi: "Kết quả Đối chiếu Crossref DOI Thật", en: "Crossref Live DOI Registry Results", zh: "Crossref 实时 DOI 注册表结果" })}</div>
                   {doiResults.map((d) => (
                     <div key={d.doi} className="p-2.5 rounded-xl bg-paper-100 dark:bg-ink-950 flex flex-col gap-0.5">
                       <div className="flex items-center justify-between gap-2">
@@ -1272,12 +1259,10 @@ Hãy đưa ra: (a) 2 điểm phản biện sắc bén nhất, (b) 2 hướng s�
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="font-serif text-base font-bold flex items-center gap-2">
                 <Layers className="w-5 h-5 text-teal-600" />
-                {isEn
-                  ? '9 Exclusive Make-in-VNE Academic SKILL.md Packs'
-                  : 'Bộ 9 Gói SKILL.md Học thuật Độc quyền từ VNEconomics'}
+                {tx({ vi: "Bộ 9 Gói SKILL.md Học thuật Độc quyền từ VNEconomics", en: "9 Exclusive Make-in-VNE Academic SKILL.md Packs", zh: "9 个 VNE 独家学术 SKILL.md 软件包" })}
               </div>
               <Link to="/ai-skills/" className="text-xs font-bold text-[#0F4C81] hover:underline">
-                {isEn ? 'Browse All AI Skills →' : 'Mở Sàn AI Skills →'}
+                {tx({ vi: "Mở Sàn AI Skills →", en: "Browse All AI Skills →", zh: "浏览 AI 技能市场 →" })}
               </Link>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
@@ -1307,7 +1292,7 @@ Hãy đưa ra: (a) 2 điểm phản biện sắc bén nhất, (b) 2 hướng s�
           <section className="p-5 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 className="font-serif text-lg font-bold">
-                {isEn ? '6 Reviewer #2 & Committee Personas' : '6 Chân dung Phản biện & Hội đồng Thẩm định'}
+                {tx({ vi: "6 Chân dung Phản biện & Hội đồng Thẩm định", en: "6 Reviewer #2 & Committee Personas", zh: "6 位审稿人 #2 与委员会角色" })}
               </h2>
               <select
                 value={revisionStrategy}
@@ -1315,13 +1300,13 @@ Hãy đưa ra: (a) 2 điểm phản biện sắc bén nhất, (b) 2 hướng s�
                 className="px-3 py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950 text-xs font-semibold"
               >
                 <option value="robustness_point_by_point">
-                  {isEn ? 'Strategy: Robustness Checks + Point-by-Point' : 'Chiến lược: Chạy Robustness + Giải trình từng điểm'}
+                  {tx({ vi: "Chiến lược: Chạy Robustness + Giải trình từng điểm", en: "Strategy: Robustness Checks + Point-by-Point", zh: "策略：稳健性检验 + 逐点答复" })}
                 </option>
                 <option value="narrow_claims_limitations">
-                  {isEn ? 'Strategy: Soften Claims + Expand Limitations' : 'Chiến lược: Thu hẹp Khẳng định + Bổ sung Hạn chế'}
+                  {tx({ vi: "Chiến lược: Thu hẹp Khẳng định + Bổ sung Hạn chế", en: "Strategy: Soften Claims + Expand Limitations", zh: "策略：软化主张 + 扩展局限性" })}
                 </option>
                 <option value="defensive_pushback">
-                  {isEn ? 'Strategy: Defensive Pushback (No New Evidence)' : 'Chiến lược: Bảo thủ Bác bỏ Phản biện'}
+                  {tx({ vi: "Chiến lược: Bảo thủ Bác bỏ Phản biện", en: "Strategy: Defensive Pushback (No New Evidence)", zh: "策略：防御性反驳（无新证据）" })}
                 </option>
               </select>
             </div>
@@ -1355,7 +1340,7 @@ Hãy đưa ra: (a) 2 điểm phản biện sắc bén nhất, (b) 2 hướng s�
               <div className="space-y-1">
                 <h2 className="font-serif text-lg font-bold flex items-center gap-2">
                   <Award className="w-5 h-5 text-amber-500" />
-                  {isEn ? '4-Round Peer-Review & Defense Arena' : 'Đấu trường Bình duyệt & Bảo vệ 4 Vòng'}
+                  {tx({ vi: "Đấu trường Bình duyệt & Bảo vệ 4 Vòng", en: "4-Round Peer-Review & Defense Arena", zh: "四轮同行评审与答辩竞技场" })}
                 </h2>
                 <p className="text-xs text-ink-600 dark:text-ink-300">
                   {isEn
@@ -1392,7 +1377,7 @@ Hãy đưa ra: (a) 2 điểm phản biện sắc bén nhất, (b) 2 hướng s�
             {arenaHistory.length > 0 && (
               <div className="pt-2 space-y-2">
                 <div className="text-xs font-bold flex items-center gap-1.5 text-ink-600 dark:text-ink-300">
-                  <History className="w-3.5 h-3.5" /> {isEn ? 'Recent Council Decisions' : 'Nhật ký Phán quyết Hội đồng gần đây'}
+                  <History className="w-3.5 h-3.5" /> {tx({ vi: "Nhật ký Phán quyết Hội đồng gần đây", en: "Recent Council Decisions", zh: "近期委员会决议" })}
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs tabular-nums">
                   {arenaHistory.slice(0, 4).map((h) => (
@@ -1424,12 +1409,10 @@ Hãy đưa ra: (a) 2 điểm phản biện sắc bén nhất, (b) 2 hướng s�
           <div className="space-y-0.5">
             <h2 className="font-serif text-base font-bold flex items-center gap-2">
               <Bot className="w-5 h-5 text-teal-600" />
-              {isEn ? 'Personal AI Associate Editor & Council Chair' : 'Cố vấn Tổng Biên tập Q1 & Chủ tịch Hội đồng AI'}
+              {tx({ vi: "Cố vấn Tổng Biên tập Q1 & Chủ tịch Hội đồng AI", en: "Personal AI Associate Editor & Council Chair", zh: "个人 AI 助理总编辑兼委员会主席" })}
             </h2>
             <p className="text-xs text-ink-500">
-              {isEn
-                ? 'Generate tailored reviewer critiques, methodological fixes, and likely defense questions using your personal AI key.'
-                : 'Nhận báo cáo phản biện chuyên sâu, hướng sửa lỗi nội sinh và 2 câu hỏi hội đồng hóc búa nhất bằng khóa AI cá nhân.'}
+              {tx({ vi: "Nhận báo cáo phản biện chuyên sâu, hướng sửa lỗi nội sinh và 2 câu hỏi hội đồng hóc búa nhất bằng khóa AI cá nhân.", en: "Generate tailored reviewer critiques, methodological fixes, and likely defense questions using your personal AI key.", zh: "使用您的个人 AI 密钥生成量身定制的审稿人批评、方法论修正以及潜在的答辩问题。" })}
             </p>
           </div>
           <button
@@ -1439,7 +1422,7 @@ Hãy đưa ra: (a) 2 điểm phản biện sắc bén nhất, (b) 2 hướng s�
             className="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 disabled:opacity-60 text-white text-xs font-bold inline-flex items-center gap-1.5"
           >
             {aiBusy ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
-            {isEn ? 'Consult Council Chair' : 'Xin Ý kiến Hội đồng AI'}
+            {tx({ vi: "Xin Ý kiến Hội đồng AI", en: "Consult Council Chair", zh: "咨询委员会主席" })}
           </button>
         </div>
         {aiAdvice && (
@@ -1457,8 +1440,8 @@ Hãy đưa ra: (a) 2 điểm phản biện sắc bén nhất, (b) 2 hướng s�
         >
           <BookOpen className="w-5 h-5 text-teal-600 shrink-0 mt-0.5" />
           <div>
-            <div className="font-bold">{isEn ? 'Scientific Research Pillar' : 'Chuyên mục Nghiên cứu Khoa học'}</div>
-            <div className="text-ink-500 mt-0.5">{isEn ? 'Read Q1 research methods & SPSS/PLS guides.' : 'Đọc hướng dẫn viết luận án, SPSS/SmartPLS & Q1.'}</div>
+            <div className="font-bold">{tx({ vi: "Chuyên mục Nghiên cứu Khoa học", en: "Scientific Research Pillar", zh: "科学研究支柱" })}</div>
+            <div className="text-ink-500 mt-0.5">{tx({ vi: "Đọc hướng dẫn viết luận án, SPSS/SmartPLS & Q1.", en: "Read Q1 research methods & SPSS/PLS guides.", zh: "阅读 Q1 研究方法与 SPSS/PLS 指南。" })}</div>
           </div>
         </Link>
         <Link
@@ -1467,8 +1450,8 @@ Hãy đưa ra: (a) 2 điểm phản biện sắc bén nhất, (b) 2 hướng s�
         >
           <FlaskConical className="w-5 h-5 text-[#0F4C81] shrink-0 mt-0.5" />
           <div>
-            <div className="font-bold">{isEn ? 'Academic SKILL.md Marketplace' : 'Sàn AI Agent Skills (SKILL.md)'}</div>
-            <div className="text-ink-500 mt-0.5">{isEn ? 'Download 9 exclusive academic audit skills.' : 'Tải 9 gói SKILL.md kiểm tra trích dẫn & phản biện.'}</div>
+            <div className="font-bold">{tx({ vi: "Sàn AI Agent Skills (SKILL.md)", en: "Academic SKILL.md Marketplace", zh: "学术 AI 技能市场" })}</div>
+            <div className="text-ink-500 mt-0.5">{tx({ vi: "Tải 9 gói SKILL.md kiểm tra trích dẫn & phản biện.", en: "Download 9 exclusive academic audit skills.", zh: "下载 9 个独家学术审计技能。" })}</div>
           </div>
         </Link>
         <Link
@@ -1477,8 +1460,8 @@ Hãy đưa ra: (a) 2 điểm phản biện sắc bén nhất, (b) 2 hướng s�
         >
           <Bot className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
           <div>
-            <div className="font-bold">{isEn ? 'Personal AI Workspace' : 'Trợ lý AI Cá nhân'}</div>
-            <div className="text-ink-500 mt-0.5">{isEn ? 'Configure Gemini/OpenAI key for AI Advisor.' : 'Cài đặt khóa Gemini/OpenAI để dùng Cố vấn AI.'}</div>
+            <div className="font-bold">{tx({ vi: "Trợ lý AI Cá nhân", en: "Personal AI Workspace", zh: "个人 AI 工作区" })}</div>
+            <div className="text-ink-500 mt-0.5">{tx({ vi: "Cài đặt khóa Gemini/OpenAI để dùng Cố vấn AI.", en: "Configure Gemini/OpenAI key for AI Advisor.", zh: "为 AI 顾问配置 Gemini/OpenAI 密钥。" })}</div>
           </div>
         </Link>
       </section>

@@ -50,6 +50,7 @@ import {
   type PracticeQuestion,
   type PracticeSourceType,
 } from './practiceEngine.ts';
+import { tx } from '../../core/i18n/i18nService.ts';
 
 type PracticeTab = 'arena' | 'flashcards' | 'mistakes' | 'quests' | 'analytics';
 type ArenaMode = 'classic' | 'blitz60';
@@ -92,12 +93,8 @@ export const PracticeArenaPage: React.FC = () => {
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
 
   useSEO({
-    title: isEn
-      ? 'Digital Economy, Blockchain & AI Practice Arena | VNEconomics'
-      : 'Đấu trường Luyện tập Kinh tế số, Blockchain & AI | VNEconomics',
-    description: isEn
-      ? 'Master Digital Economy, Blockchain & AI via SM-2 Spaced Repetition flashcards, diagnostic quiz sprints, and Mistake Vault.'
-      : 'Luyện tập kiến thức Kinh tế số, Blockchain & AI bằng Flashcard SM-2, Trắc nghiệm Arena, Kho Lỗi sai (Mistake Vault) và Nhiệm vụ hằng ngày.',
+    title: tx({ vi: "Đấu trường Luyện tập Kinh tế số, Blockchain & AI | VNEconomics", en: "Digital Economy, Blockchain & AI Practice Arena | VNEconomics", zh: "数字经济、区块链与 AI 实战竞技场 | VNEconomics" }),
+    description: tx({ vi: "Luyện tập kiến thức Kinh tế số, Blockchain & AI bằng Flashcard SM-2, Trắc nghiệm Arena, Kho Lỗi sai (Mistake Vault) và Nhiệm vụ hằng ngày.", en: "Master Digital Economy, Blockchain & AI via SM-2 Spaced Repetition flashcards, diagnostic quiz sprints, and Mistake Vault.", zh: "通过 SM-2 间隔重复闪卡、诊断测试冲刺和错题本，精通数字经济、区块链与 AI。" }),
     canonicalPath: '/luyen-tap/',
   });
 
@@ -303,9 +300,7 @@ export const PracticeArenaPage: React.FC = () => {
       const res = claimPracticePoints(10, `Mistake Vault cleared: ${currentMistake.question.domainLabel}`);
       setToastMsg(
         res.ok
-          ? isEn
-            ? '+10 VNE Points credited to your wallet! Cleared 1 item from Mistake Vault.'
-            : '+10 VNE Points đã cộng vào ví! Đã giải quyết 1 lỗi trong Mistake Vault.'
+          ? tx({ vi: "+10 VNE Points đã cộng vào ví! Đã giải quyết 1 lỗi trong Mistake Vault.", en: "+10 VNE Points credited to your wallet! Cleared 1 item from Mistake Vault.", zh: "+10 VNE 积分已存入您的钱包！已从错题本中清除 1 项。" })
           : res.message,
       );
       setQuestVersion((v) => v + 1);
@@ -349,15 +344,13 @@ export const PracticeArenaPage: React.FC = () => {
       {!hasRegisteredAccount() && (
         <div className="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-300 dark:border-amber-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="text-xs sm:text-sm text-amber-900 dark:text-amber-200 font-medium">
-            {isEn
-              ? 'Default balance is 10 VNE Points (resets to 100 VNE daily). Register a free account to earn extra VNE Points from practice into your wallet!'
-              : 'Mặc định bạn có 10 VNE Points (tự động reset 100 VNE mỗi ngày). Hãy đăng ký tài khoản miễn phí để tham gia luyện tập và kiếm thêm VNE Points vào ví!'}
+            {tx({ vi: "Mặc định bạn có 10 VNE Points (tự động reset 100 VNE mỗi ngày). Hãy đăng ký tài khoản miễn phí để tham gia luyện tập và kiếm thêm VNE Points vào ví!", en: "Default balance is 10 VNE Points (resets to 100 VNE daily). Register a free account to earn extra VNE Points from practice into your wallet!", zh: "默认余额为 10 VNE 积分（每日重置为 100 VNE）。注册免费账号，通过练习赚取额外 VNE 积分存入钱包！" })}
           </div>
           <Link
             to="/tai-khoan/"
             className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-bold transition-colors"
           >
-            {isEn ? 'Register Account' : 'Đăng ký tài khoản'} <ArrowRight className="w-3.5 h-3.5" />
+            {tx({ vi: "Đăng ký tài khoản", en: "Register Account", zh: "注册账号" })} <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
       )}
@@ -369,7 +362,7 @@ export const PracticeArenaPage: React.FC = () => {
             {toastMsg}
           </span>
           <button type="button" onClick={() => setToastMsg('')} className="underline">
-            {isEn ? 'Dismiss' : 'Ẩn'}
+            {tx({ vi: "Ẩn", en: "Dismiss", zh: "忽略" })}
           </button>
         </div>
       )}
@@ -377,25 +370,25 @@ export const PracticeArenaPage: React.FC = () => {
       {/* Mastery & Analytics KPI Strip */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs tabular-nums">
         <div className="p-4 rounded-xl border border-slate-200 dark:border-ink-800 bg-white dark:bg-ink-900">
-          <div className="text-ink-500">{isEn ? 'Accuracy & Sessions' : 'Độ chính xác & Phiên'}</div>
+          <div className="text-ink-500">{tx({ vi: "Độ chính xác & Phiên", en: "Accuracy & Sessions", zh: "准确率与场次" })}</div>
           <div className="text-xl font-extrabold text-[#146EBE]">
-            {analyticsStats.accuracyPct}% <span className="text-xs font-semibold text-ink-500">({practiceHistory.length} {isEn ? 'runs' : 'lượt'})</span>
+            {analyticsStats.accuracyPct}% <span className="text-xs font-semibold text-ink-500">({practiceHistory.length} {tx({ vi: "lượt", en: "runs", zh: "次" })})</span>
           </div>
         </div>
         <div className="p-4 rounded-xl border border-slate-200 dark:border-ink-800 bg-white dark:bg-ink-900">
-          <div className="text-ink-500">{isEn ? 'SM-2 Cards Due' : 'Thẻ SM-2 cần ôn'}</div>
+          <div className="text-ink-500">{tx({ vi: "Thẻ SM-2 cần ôn", en: "SM-2 Cards Due", zh: "待复习 SM-2 卡片" })}</div>
           <div className="text-xl font-extrabold text-emerald-600">
             {flashcards.filter((c) => isSrsDue(srsMap[c.slug])).length} / {flashcards.length}
           </div>
         </div>
         <div className="p-4 rounded-xl border border-slate-200 dark:border-ink-800 bg-white dark:bg-ink-900">
-          <div className="text-ink-500">{isEn ? 'Best Streak Combo' : 'Chuỗi Combo Kỷ lục'}</div>
+          <div className="text-ink-500">{tx({ vi: "Chuỗi Combo Kỷ lục", en: "Best Streak Combo", zh: "最高连击组合" })}</div>
           <div className="text-xl font-extrabold text-amber-600 inline-flex items-center gap-1">
             <Flame className="w-4 h-4" /> x{bestCombo}
           </div>
         </div>
         <div className="p-4 rounded-xl border border-slate-200 dark:border-ink-800 bg-white dark:bg-ink-900">
-          <div className="text-ink-500">{isEn ? 'Mistake Vault' : 'Lỗi cần phục thù'}</div>
+          <div className="text-ink-500">{tx({ vi: "Lỗi cần phục thù", en: "Mistake Vault", zh: "错题本" })}</div>
           <div className="text-xl font-extrabold text-rose-600">{mistakes.length}</div>
         </div>
       </div>
@@ -407,18 +400,18 @@ export const PracticeArenaPage: React.FC = () => {
           className="lg:hidden inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-ink-800 bg-white dark:bg-ink-900 text-xs font-bold shadow-xs"
         >
           <Filter className="w-3.5 h-3.5 text-[#146EBE]" />
-          <span>{mobileFilterOpen ? (isEn ? 'Hide Filters' : 'Thu gọn Bộ lọc') : (isEn ? 'Practice Filters' : 'Bộ lọc Luyện tập')}</span>
+          <span>{mobileFilterOpen ? (tx({ vi: "Thu gọn Bộ lọc", en: "Hide Filters", zh: "收起筛选" })) : (tx({ vi: "Bộ lọc Luyện tập", en: "Practice Filters", zh: "练习筛选" }))}</span>
         </button>
 
         <aside className={`${mobileFilterOpen ? 'block' : 'hidden'} lg:block w-full lg:w-64 xl:w-72 shrink-0 lg:sticky lg:top-20 rounded-2xl border border-slate-200 dark:border-ink-800 bg-white dark:bg-ink-900 p-4 space-y-5 text-xs`}>
           <div className="flex items-center gap-2 font-bold uppercase tracking-wider text-ink-900 dark:text-paper-50 pb-2 border-b border-slate-200 dark:border-ink-800">
             <Filter className="w-4 h-4 text-[#146EBE]" />
-            <span>{isEn ? 'Practice Filters' : 'Bộ lọc Luyện tập'}</span>
+            <span>{tx({ vi: "Bộ lọc Luyện tập", en: "Practice Filters", zh: "练习筛选" })}</span>
           </div>
 
           <div className="space-y-1">
             <div className="text-[11px] font-bold uppercase tracking-wider text-ink-500 px-2 pb-1">
-              {isEn ? 'Knowledge Pillars' : 'Chuyên mục Kiến thức'}
+              {tx({ vi: "Chuyên mục Kiến thức", en: "Knowledge Pillars", zh: "知识支柱" })}
             </div>
             {(
               [
@@ -436,9 +429,7 @@ export const PracticeArenaPage: React.FC = () => {
                   : localizedBank.filter((q) => normalizePracticeDomain(q.domain) === dom).length;
               const label =
                 dom === 'all'
-                  ? isEn
-                    ? 'All Pillars'
-                    : 'Tất cả Trụ cột'
+                  ? tx({ vi: "Tất cả Trụ cột", en: "All Pillars", zh: "所有支柱" })
                   : getPracticeDomainLabel(dom, lang);
               return (
                 <button
@@ -460,13 +451,13 @@ export const PracticeArenaPage: React.FC = () => {
 
           <div className="space-y-1 pt-3 border-t border-slate-200 dark:border-ink-800">
             <div className="text-[11px] font-bold uppercase tracking-wider text-ink-500 px-2 pb-1">
-              {isEn ? 'Question Source' : 'Nguồn câu hỏi'}
+              {tx({ vi: "Nguồn câu hỏi", en: "Question Source", zh: "题目来源" })}
             </div>
             {(
               [
-                ['all', isEn ? 'All Questions' : 'Tất cả nguồn'],
-                ['article', isEn ? 'From Articles' : 'Từ Bài viết'],
-                ['glossary', isEn ? 'From Lexicon' : 'Từ Từ điển'],
+                ['all', tx({ vi: "Tất cả nguồn", en: "All Questions", zh: "所有题目" })],
+                ['article', tx({ vi: "Từ Bài viết", en: "From Articles", zh: "来自文章" })],
+                ['glossary', tx({ vi: "Từ Từ điển", en: "From Lexicon", zh: "来自词典" })],
               ] as const
             ).map(([srcKey, srcLabel]) => (
               <button
@@ -486,7 +477,7 @@ export const PracticeArenaPage: React.FC = () => {
 
           <div className="space-y-2 pt-3 border-t border-slate-200 dark:border-ink-800">
             <div className="text-[11px] font-bold uppercase tracking-wider text-ink-500 px-1">
-              {isEn ? 'Arena Mode' : 'Chế độ Đấu trường'}
+              {tx({ vi: "Chế độ Đấu trường", en: "Arena Mode", zh: "竞技场模式" })}
             </div>
             {(['classic', 'blitz60'] as const).map((m) => (
               <label key={m} className="flex items-center gap-2.5 px-1 py-0.5 cursor-pointer text-ink-700 dark:text-ink-300">
@@ -500,7 +491,7 @@ export const PracticeArenaPage: React.FC = () => {
                   className="rounded border-slate-300 text-[#146EBE] focus:ring-[#146EBE]"
                 />
                 <span className="font-medium">
-                  {m === 'classic' ? (isEn ? 'Classic Practice' : 'Luyện tập Tự do') : isEn ? '60s Blitz (+25 VNE)' : 'Tốc độ 60s (+25 VNE)'}
+                  {m === 'classic' ? (tx({ vi: "Luyện tập Tự do", en: "Classic Practice", zh: "自由练习" })) : tx({ vi: "Tốc độ 60s (+25 VNE)", en: "60s Blitz (+25 VNE)", zh: "60秒闪电战 (+25 VNE)" })}
                 </span>
               </label>
             ))}
@@ -515,7 +506,7 @@ export const PracticeArenaPage: React.FC = () => {
             ['flashcards', t('practice.tabFlashcards'), Layers],
             ['mistakes', t('practice.tabMistakes', { count: mistakes.length }), AlertTriangle],
             ['quests', t('practice.tabQuests'), Target],
-            ['analytics', isEn ? 'Analytics & History' : 'Phân tích & Lịch sử', BarChart3],
+            ['analytics', tx({ vi: "Phân tích & Lịch sử", en: "Analytics & History", zh: "分析与历史" }), BarChart3],
           ] as const
         ).map(([id, label, Icon]) => (
           <button
@@ -542,16 +533,14 @@ export const PracticeArenaPage: React.FC = () => {
               <div className="text-center space-y-4 py-6">
                 <Award className="w-12 h-12 text-[#146EBE] mx-auto" />
                 <h2 className="font-serif text-2xl font-bold text-ink-950 dark:text-paper-50">
-                  {isEn ? 'Practice Session Completed!' : 'Hoàn thành phiên luyện tập!'}
+                  {tx({ vi: "Hoàn thành phiên luyện tập!", en: "Practice Session Completed!", zh: "练习会话已完成！" })}
                 </h2>
                 <p className="text-sm text-ink-600 dark:text-ink-400">
-                  {isEn ? 'You scored ' : 'Bạn trả lời đúng '}
+                  {tx({ vi: "Bạn trả lời đúng ", en: "You scored ", zh: "你答对了 " })}
                   <strong className="text-[#146EBE]">
                     {score}/{questions.length}
                   </strong>
-                  {isEn
-                    ? '. Missed questions were automatically logged into your '
-                    : ' câu. Các câu sai đã tự động lưu vào '}
+                  {tx({ vi: " câu. Các câu sai đã tự động lưu vào ", en: ". Missed questions were automatically logged into your ", zh: "。错题已自动收录至你的" })}
                   <button
                     type="button"
                     onClick={() => setActiveTab('mistakes')}
@@ -559,14 +548,14 @@ export const PracticeArenaPage: React.FC = () => {
                   >
                     Mistake Vault
                   </button>
-                  {isEn ? ' for review.' : ' để bạn ôn lại.'}
+                  {tx({ vi: " để bạn ôn lại.", en: " for review.", zh: " 以供复习。" })}
                 </p>
                 <button
                   type="button"
                   onClick={() => resetQuiz()}
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-bold"
                 >
-                  <RotateCcw className="w-4 h-4" /> {isEn ? 'Start New Round' : 'Luyện lại lượt mới'}
+                  <RotateCcw className="w-4 h-4" /> {tx({ vi: "Luyện lại lượt mới", en: "Start New Round", zh: "开始新一轮" })}
                 </button>
               </div>
             ) : currentQuestion ? (
@@ -582,7 +571,7 @@ export const PracticeArenaPage: React.FC = () => {
                           : 'border-slate-200 dark:border-ink-700 text-ink-600 dark:text-ink-300'
                       }`}
                     >
-                      {isEn ? 'Classic Mode' : 'Luyện tập Tự do'}
+                      {tx({ vi: "Luyện tập Tự do", en: "Classic Mode", zh: "经典模式" })}
                     </button>
                     <button
                       type="button"
@@ -594,7 +583,7 @@ export const PracticeArenaPage: React.FC = () => {
                       }`}
                     >
                       <Clock className="w-3.5 h-3.5" />
-                      {isEn ? '60s Blitz (+25 VNE)' : 'Tốc độ 60s (+25 VNE)'}
+                      {tx({ vi: "Tốc độ 60s (+25 VNE)", en: "60s Blitz (+25 VNE)", zh: "60秒闪电战 (+25 VNE)" })}
                     </button>
                     <button
                       type="button"
@@ -604,7 +593,7 @@ export const PracticeArenaPage: React.FC = () => {
                       }}
                       className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-ink-700 font-semibold inline-flex items-center gap-1 hover:border-[#146EBE]"
                     >
-                      <Shuffle className="w-3.5 h-3.5" /> {isEn ? 'Shuffle' : 'Trộn câu'}
+                      <Shuffle className="w-3.5 h-3.5" /> {tx({ vi: "Trộn câu", en: "Shuffle", zh: "乱序" })}
                     </button>
                   </div>
                   {arenaMode === 'blitz60' && (
@@ -616,17 +605,17 @@ export const PracticeArenaPage: React.FC = () => {
 
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                   <span className="px-2.5 py-1 rounded-full bg-blue-50 dark:bg-blue-950/50 text-[#146EBE] dark:text-sky-300 font-bold">
-                    {currentQuestion.domainLabel} • {isEn ? 'Question' : 'Câu'} {quizIndex + 1}/{questions.length}
+                    {currentQuestion.domainLabel} • {tx({ vi: "Câu", en: "Question", zh: "题目" })} {quizIndex + 1}/{questions.length}
                   </span>
                   <div className="flex items-center gap-3 font-bold tabular-nums">
                     <span className="text-ink-400 hidden sm:inline font-normal">
-                      {isEn ? 'Keys 1-4 • Enter' : 'Phím 1-4 • Enter'}
+                      {tx({ vi: "Phím 1-4 • Enter", en: "Keys 1-4 • Enter", zh: "按键 1-4 • 回车" })}
                     </span>
                     <span className="text-amber-600 inline-flex items-center gap-1">
                       <Flame className="w-4 h-4" /> Combo x{combo}
                     </span>
                     <span className="text-emerald-600">
-                      {isEn ? 'Correct:' : 'Đúng:'} {score}
+                      {tx({ vi: "Đúng:", en: "Correct:", zh: "正确：" })} {score}
                     </span>
                   </div>
                 </div>
@@ -638,9 +627,7 @@ export const PracticeArenaPage: React.FC = () => {
                 {currentQuestion.articleSlug && (
                   <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/80 dark:border-amber-900/60 text-xs">
                     <span className="text-amber-900 dark:text-amber-200 font-medium">
-                      {isEn
-                        ? 'Unsure about this topic? Read the source article first:'
-                        : 'Chưa rõ kiến thức này? Đọc bài viết gốc để nắm ý chính:'}
+                      {tx({ vi: "Chưa rõ kiến thức này? Đọc bài viết gốc để nắm ý chính:", en: "Unsure about this topic? Read the source article first:", zh: "对该主题感到疑惑？请先阅读源文章：" })}
                     </span>
                     <Link
                       to={`/${currentQuestion.articleSlug}/`}
@@ -694,9 +681,9 @@ export const PracticeArenaPage: React.FC = () => {
                 {selectedOption !== null && (
                   <div className="p-4 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800 space-y-2">
                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-[#146EBE] dark:text-sky-300">
-                      <span>{isEn ? 'Expert Explanation' : 'Giải thích chuyên sâu'}</span>
+                      <span>{tx({ vi: "Giải thích chuyên sâu", en: "Expert Explanation", zh: "专家解析" })}</span>
                       <span className="px-2 py-0.5 rounded bg-white dark:bg-ink-900 border border-blue-200 dark:border-blue-800 text-[10px]">
-                        {isEn ? 'Diagnosis:' : 'Chẩn đoán:'} {getDiagnosticTagLabel(currentQuestion.diagnosticTag, lang)}
+                        {tx({ vi: "Chẩn đoán:", en: "Diagnosis:", zh: "诊断：" })} {getDiagnosticTagLabel(currentQuestion.diagnosticTag, lang)}
                       </span>
                     </div>
                     <p className="text-xs sm:text-sm text-ink-800 dark:text-ink-200 leading-relaxed">
@@ -711,7 +698,7 @@ export const PracticeArenaPage: React.FC = () => {
                           className="text-xs font-semibold text-[#146EBE] hover:underline inline-flex items-center gap-1"
                         >
                           <BookOpen className="w-3.5 h-3.5" />
-                          {isEn ? 'Read Source Article' : 'Đọc bài viết gốc'}
+                          {tx({ vi: "Đọc bài viết gốc", en: "Read Source Article", zh: "阅读源文章" })}
                           <ExternalLink className="w-3 h-3" />
                         </Link>
                       ) : currentQuestion.relatedSlug ? (
@@ -720,7 +707,7 @@ export const PracticeArenaPage: React.FC = () => {
                           className="text-xs font-semibold text-[#146EBE] hover:underline inline-flex items-center gap-1"
                         >
                           <BookOpen className="w-3.5 h-3.5" />{' '}
-                          {isEn ? 'Inspect in Lexicon' : 'Xem mục từ trong Từ điển'}
+                          {tx({ vi: "Xem mục từ trong Từ điển", en: "Inspect in Lexicon", zh: "在词典中查看" })}
                         </Link>
                       ) : (
                         <span />
@@ -731,12 +718,8 @@ export const PracticeArenaPage: React.FC = () => {
                         className="px-4 py-2 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-bold inline-flex items-center gap-1.5"
                       >
                         {quizIndex + 1 < questions.length
-                          ? isEn
-                            ? 'Next Question'
-                            : 'Câu tiếp theo'
-                          : isEn
-                            ? 'Finish & Claim VNE'
-                            : 'Hoàn thành & Nhận VNE'}
+                          ? tx({ vi: "Câu tiếp theo", en: "Next Question", zh: "下一题" })
+                          : tx({ vi: "Hoàn thành & Nhận VNE", en: "Finish & Claim VNE", zh: "完成并领取 VNE" })}
                         <ArrowRight className="w-3.5 h-3.5" />
                       </button>
                     </div>
@@ -750,26 +733,20 @@ export const PracticeArenaPage: React.FC = () => {
             <div className="rounded-2xl border border-slate-200 dark:border-ink-800 bg-white dark:bg-ink-900 p-5 space-y-3">
               <h3 className="font-bold text-sm text-ink-950 dark:text-paper-50 inline-flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-[#146EBE]" />
-                {isEn ? '3-Loop Mastery Workflow' : 'Quy trình Luyện tập 3 Vòng'}
+                {tx({ vi: "Quy trình Luyện tập 3 Vòng", en: "3-Loop Mastery Workflow", zh: "三轮精通工作流" })}
               </h3>
               <ol className="text-xs text-ink-600 dark:text-ink-400 space-y-2 list-decimal pl-4 leading-relaxed">
                 <li>
-                  <strong>{isEn ? 'Loop 1 (SM-2 Flashcards):' : 'Vòng 1 (Flashcard SM-2):'}</strong>{' '}
-                  {isEn
-                    ? 'Recall core definitions and conceptual traps at spaced intervals.'
-                    : 'Ghi nhớ khái niệm cốt lõi & cạm bẫy theo lịch lặp lại ngắt quãng.'}
+                  <strong>{tx({ vi: "Vòng 1 (Flashcard SM-2):", en: "Loop 1 (SM-2 Flashcards):", zh: "第一轮（SM-2 闪卡）：" })}</strong>{' '}
+                  {tx({ vi: "Ghi nhớ khái niệm cốt lõi & cạm bẫy theo lịch lặp lại ngắt quãng.", en: "Recall core definitions and conceptual traps at spaced intervals.", zh: "在间隔时间点回忆核心定义与概念陷阱。" })}
                 </li>
                 <li>
-                  <strong>{isEn ? 'Loop 2 (Arena Sprint):' : 'Vòng 2 (Arena Sprint):'}</strong>{' '}
-                  {isEn
-                    ? 'Tackle scenario quizzes on macroeconomics, Blockchain architecture & AI.'
-                    : 'Thi đấu trắc nghiệm tình huống vĩ mô, kiến trúc Blockchain & AI.'}
+                  <strong>{tx({ vi: "Vòng 2 (Arena Sprint):", en: "Loop 2 (Arena Sprint):", zh: "第二轮（竞技场冲刺）：" })}</strong>{' '}
+                  {tx({ vi: "Thi đấu trắc nghiệm tình huống vĩ mô, kiến trúc Blockchain & AI.", en: "Tackle scenario quizzes on macroeconomics, Blockchain architecture & AI.", zh: "攻克宏观经济、区块链架构与 AI 的情境测验。" })}
                 </li>
                 <li>
-                  <strong>{isEn ? 'Loop 3 (Mistake Vault):' : 'Vòng 3 (Mistake Vault):'}</strong>{' '}
-                  {isEn
-                    ? 'Missed items are logged with diagnostic tags for targeted Revenge Drills.'
-                    : 'Tự động gom câu sai kèm nhãn chẩn đoán để luyện lại cho tới khi sạch lỗi.'}
+                  <strong>{tx({ vi: "Vòng 3 (Mistake Vault):", en: "Loop 3 (Mistake Vault):", zh: "第三轮（错题库）：" })}</strong>{' '}
+                  {tx({ vi: "Tự động gom câu sai kèm nhãn chẩn đoán để luyện lại cho tới khi sạch lỗi.", en: "Missed items are logged with diagnostic tags for targeted Revenge Drills.", zh: "错题将打上诊断标签并记录，用于针对性复仇特训。" })}
                 </li>
               </ol>
             </div>
@@ -782,16 +759,12 @@ export const PracticeArenaPage: React.FC = () => {
         <div className="max-w-3xl mx-auto space-y-5">
           <div className="flex items-center justify-between text-xs text-ink-500">
             <span>
-              {isEn ? 'Card' : 'Thẻ'} {cardIndex + 1}/{flashcards.length} • {currentCard.domainLabel}
+              {tx({ vi: "Thẻ", en: "Card", zh: "卡片" })} {cardIndex + 1}/{flashcards.length} • {currentCard.domainLabel}
             </span>
             <span className="font-semibold text-[#146EBE]">
               {isSrsDue(srsMap[currentCard.slug])
-                ? isEn
-                  ? 'Due for review today'
-                  : 'Đến hạn ôn tập hôm nay'
-                : isEn
-                  ? 'Scheduled for later'
-                  : 'Đã lên lịch ôn tập'}
+                ? tx({ vi: "Đến hạn ôn tập hôm nay", en: "Due for review today", zh: "今日待复习" })
+                : tx({ vi: "Đã lên lịch ôn tập", en: "Scheduled for later", zh: "已排期后续复习" })}
             </span>
           </div>
 
@@ -809,9 +782,7 @@ export const PracticeArenaPage: React.FC = () => {
                 </h2>
                 {currentCard.ipa && <p className="text-sm font-mono text-ink-400">{currentCard.ipa}</p>}
                 <p className="text-xs text-ink-400 pt-2">
-                  {isEn
-                    ? 'Click card to flip for definition & conceptual traps'
-                    : 'Nhấp vào thẻ để lật xem định nghĩa & cạm bẫy học thuật'}
+                  {tx({ vi: "Nhấp vào thẻ để lật xem định nghĩa & cạm bẫy học thuật", en: "Click card to flip for definition & conceptual traps", zh: "点击卡片翻面查看定义与概念陷阱" })}
                 </p>
               </div>
             ) : (
@@ -823,13 +794,13 @@ export const PracticeArenaPage: React.FC = () => {
                     onClick={(e) => e.stopPropagation()}
                     className="text-xs font-semibold text-[#146EBE] hover:underline"
                   >
-                    {isEn ? 'Open in Lexicon →' : 'Mở từ điển →'}
+                    {tx({ vi: "Mở từ điển →", en: "Open in Lexicon →", zh: "在词典中打开 →" })}
                   </Link>
                 </div>
                 <p className="text-sm text-ink-800 dark:text-ink-200 leading-relaxed">{currentCard.coreDefinition}</p>
                 {currentCard.pitfalls && (
                   <div className="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200">
-                    <strong>{isEn ? 'Pitfall:' : 'Cạm bẫy:'}</strong> {currentCard.pitfalls}
+                    <strong>{tx({ vi: "Cạm bẫy:", en: "Pitfall:", zh: "陷阱：" })}</strong> {currentCard.pitfalls}
                   </div>
                 )}
               </div>
@@ -839,10 +810,10 @@ export const PracticeArenaPage: React.FC = () => {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {(
               [
-                [1, isEn ? 'Again' : 'Quên hẳn', 'bg-rose-50 border-rose-200 text-rose-700 hover:bg-rose-100'],
-                [3, isEn ? 'Hard' : 'Nhớ khó', 'bg-amber-50 border-amber-200 text-amber-700 hover:bg-amber-100'],
-                [4, isEn ? 'Good' : 'Nhớ tốt', 'bg-sky-50 border-sky-200 text-[#146EBE] hover:bg-sky-100'],
-                [5, isEn ? 'Easy' : 'Rất dễ', 'bg-emerald-50 border-emerald-200 text-emerald-700 hover:bg-emerald-100'],
+                [1, tx({ vi: "Quên hẳn", en: "Again", zh: "重来" }), 'bg-rose-50 border-rose-200 text-rose-700 hover:bg-rose-100'],
+                [3, tx({ vi: "Nhớ khó", en: "Hard", zh: "困难" }), 'bg-amber-50 border-amber-200 text-amber-700 hover:bg-amber-100'],
+                [4, tx({ vi: "Nhớ tốt", en: "Good", zh: "良好" }), 'bg-sky-50 border-sky-200 text-[#146EBE] hover:bg-sky-100'],
+                [5, tx({ vi: "Rất dễ", en: "Easy", zh: "简单" }), 'bg-emerald-50 border-emerald-200 text-emerald-700 hover:bg-emerald-100'],
               ] as const
             ).map(([grade, label, style]) => (
               <button
@@ -853,7 +824,7 @@ export const PracticeArenaPage: React.FC = () => {
               >
                 <div className="text-xs font-bold">{label}</div>
                 <div className="text-[11px] opacity-80 mt-0.5">
-                  {isEn ? 'Next: ' : 'Ôn lại sau '}
+                  {tx({ vi: "Ôn lại sau ", en: "Next: ", zh: "下次：" })}
                   {previewSrsInterval(srsMap[currentCard.slug], grade, lang)}
                 </div>
               </button>
@@ -869,26 +840,24 @@ export const PracticeArenaPage: React.FC = () => {
             <div className="rounded-2xl border border-slate-200 dark:border-ink-800 bg-white dark:bg-ink-900 p-10 text-center space-y-3">
               <Sparkles className="w-10 h-10 text-emerald-500 mx-auto" />
               <h2 className="font-serif text-xl font-bold text-ink-950 dark:text-paper-50">
-                {isEn ? 'Mistake Vault Is Empty!' : 'Kho Lỗi sai đang trống!'}
+                {tx({ vi: "Kho Lỗi sai đang trống!", en: "Mistake Vault Is Empty!", zh: "错题库空空如也！" })}
               </h2>
               <p className="text-xs text-ink-600 dark:text-ink-400">
-                {isEn
-                  ? 'Any incorrect answers from Quiz Arena are automatically queued here for targeted practice.'
-                  : 'Mọi câu trả lời sai ở Đấu trường Trắc nghiệm sẽ tự động được lưu tại đây để bạn luyện lại.'}
+                {tx({ vi: "Mọi câu trả lời sai ở Đấu trường Trắc nghiệm sẽ tự động được lưu tại đây để bạn luyện lại.", en: "Any incorrect answers from Quiz Arena are automatically queued here for targeted practice.", zh: "测验竞技场中的所有错题都会自动排队至此，供你针对性练习。" })}
               </p>
               <button
                 type="button"
                 onClick={() => setActiveTab('arena')}
                 className="px-4 py-2 rounded-xl bg-[#146EBE] text-white text-xs font-bold"
               >
-                {isEn ? 'Go to Quiz Arena' : 'Vào Đấu trường Trắc nghiệm'}
+                {tx({ vi: "Vào Đấu trường Trắc nghiệm", en: "Go to Quiz Arena", zh: "前往实战竞技场" })}
               </button>
             </div>
           ) : (
             <div className="rounded-2xl border border-amber-200 dark:border-amber-900 bg-white dark:bg-ink-900 p-6 sm:p-8 space-y-4">
               <div className="flex items-center justify-between text-xs">
                 <span className="px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 font-bold">
-                  Revenge Drill • {mistakes.length} {isEn ? 'remaining' : 'lỗi chưa vá'}
+                  Revenge Drill • {mistakes.length} {tx({ vi: "lỗi chưa vá", en: "remaining", zh: "剩余" })}
                 </span>
                 <span className="text-ink-500 font-semibold">
                   {getDiagnosticTagLabel(currentMistake.question.diagnosticTag, lang)}
@@ -900,7 +869,7 @@ export const PracticeArenaPage: React.FC = () => {
               {currentMistake.question.articleSlug && (
                 <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/60 text-xs">
                   <span className="text-amber-900 dark:text-amber-200 font-medium">
-                    {isEn ? 'Review source article:' : 'Xem lại bài viết gốc:'}
+                    {tx({ vi: "Xem lại bài viết gốc:", en: "Review source article:", zh: "复习源文章：" })}
                   </span>
                   <Link
                     to={`/${currentMistake.question.articleSlug}/`}
@@ -945,7 +914,7 @@ export const PracticeArenaPage: React.FC = () => {
                     onClick={handleNextRevenge}
                     className="shrink-0 ml-3 px-4 py-2 rounded-xl bg-[#146EBE] text-white text-xs font-bold inline-flex items-center gap-1"
                   >
-                    <RefreshCw className="w-3.5 h-3.5" /> {isEn ? 'Continue' : 'Tiếp tục'}
+                    <RefreshCw className="w-3.5 h-3.5" /> {tx({ vi: "Tiếp tục", en: "Continue", zh: "继续" })}
                   </button>
                 </div>
               )}
@@ -980,7 +949,7 @@ export const PracticeArenaPage: React.FC = () => {
 
                 {q.claimed ? (
                   <span className="text-xs font-bold text-emerald-600">
-                    {isEn ? '✓ Claimed today' : '✓ Đã nhận thưởng hôm nay'}
+                    {tx({ vi: "✓ Đã nhận thưởng hôm nay", en: "✓ Claimed today", zh: "✓ 今日已领取" })}
                   </span>
                 ) : q.completed ? (
                   <button
@@ -998,7 +967,7 @@ export const PracticeArenaPage: React.FC = () => {
                     }
                     className="w-full py-2 rounded-xl border border-slate-200 dark:border-ink-700 text-xs font-semibold hover:border-[#146EBE]"
                   >
-                    {isEn ? 'Start Quest →' : 'Thực hiện ngay →'}
+                    {tx({ vi: "Thực hiện ngay →", en: "Start Quest →", zh: "立即开始 →" })}
                   </button>
                 )}
               </div>
@@ -1013,7 +982,7 @@ export const PracticeArenaPage: React.FC = () => {
           <section className="lg:col-span-6 rounded-2xl border border-slate-200 dark:border-ink-800 bg-white dark:bg-ink-900 p-6 space-y-4">
             <h2 className="font-serif text-lg font-bold flex items-center gap-2">
               <BarChart3 className="w-5 h-5 text-[#146EBE]" />
-              {isEn ? 'Diagnostic Error Breakdown' : 'Phân tích Nhóm Lỗi sai (Diagnostic Tags)'}
+              {tx({ vi: "Phân tích Nhóm Lỗi sai (Diagnostic Tags)", en: "Diagnostic Error Breakdown", zh: "错误类型诊断" })}
             </h2>
             <div className="space-y-3 text-xs">
               {(Object.keys(analyticsStats.tagCounts) as DiagnosticTag[]).map((tag) => {
@@ -1024,7 +993,7 @@ export const PracticeArenaPage: React.FC = () => {
                   <div key={tag} className="space-y-1">
                     <div className="flex justify-between font-semibold">
                       <span>{getDiagnosticTagLabel(tag, lang)}</span>
-                      <span className="tabular-nums text-rose-600">{count} {isEn ? 'misses' : 'lỗi'}</span>
+                      <span className="tabular-nums text-rose-600">{count} {tx({ vi: "lỗi", en: "misses", zh: "错误" })}</span>
                     </div>
                     <div className="h-2 rounded-full bg-slate-100 dark:bg-ink-800 overflow-hidden">
                       <div className="h-full bg-rose-500 rounded-full" style={{ width: `${pct}%` }} />
@@ -1038,24 +1007,24 @@ export const PracticeArenaPage: React.FC = () => {
               onClick={() => setActiveTab('mistakes')}
               className="px-4 py-2 rounded-xl bg-[#146EBE] text-white text-xs font-bold"
             >
-              {isEn ? 'Drill Mistakes Now →' : 'Ôn ngay trong Mistake Vault →'}
+              {tx({ vi: "Ôn ngay trong Mistake Vault →", en: "Drill Mistakes Now →", zh: "立即复习错题库 →" })}
             </button>
           </section>
 
           <section className="lg:col-span-6 rounded-2xl border border-slate-200 dark:border-ink-800 bg-white dark:bg-ink-900 p-6 space-y-4">
             <h2 className="font-serif text-lg font-bold">
-              {isEn ? 'Recent Practice Sessions' : 'Lịch sử Phiên Luyện tập Gần nhất'}
+              {tx({ vi: "Lịch sử Phiên Luyện tập Gần nhất", en: "Recent Practice Sessions", zh: "近期练习记录" })}
             </h2>
             {practiceHistory.length === 0 ? (
               <div className="text-xs text-ink-500 py-6 text-center">
-                {isEn ? 'Complete a quiz round in Arena to view your session analytics.' : 'Hãy hoàn thành 1 lượt luyện tập ở tab Arena để xem thống kê chi tiết.'}
+                {tx({ vi: "Hãy hoàn thành 1 lượt luyện tập ở tab Arena để xem thống kê chi tiết.", en: "Complete a quiz round in Arena to view your session analytics.", zh: "请在竞技场完成一轮测验以查看会话分析。" })}
               </div>
             ) : (
               <div className="space-y-2 text-xs tabular-nums">
                 {practiceHistory.slice(0, 8).map((h) => (
                   <div key={h.id} className="p-3 rounded-xl border border-slate-200 dark:border-ink-800 flex items-center justify-between">
                     <div>
-                      <strong className="uppercase">{h.domain}</strong> • {h.score}/{h.total} {isEn ? 'correct' : 'đúng'}
+                      <strong className="uppercase">{h.domain}</strong> • {h.score}/{h.total} {tx({ vi: "đúng", en: "correct", zh: "正确" })}
                     </div>
                     <span className="font-bold text-emerald-600">+{h.pointsEarned} VNE</span>
                   </div>

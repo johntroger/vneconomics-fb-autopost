@@ -48,6 +48,7 @@ import {
   removeFromUnlockCart,
   type UnlockCartItem,
 } from './unlockCartService.ts';
+import { tx } from '../../core/i18n/i18nService.ts';
 
 type UnlockFilter = 'all' | 'free' | 'points' | 'owned' | 'nft_available' | 'nft_owned';
 type SortOption = 'popular' | 'free_first' | 'points_asc' | 'title_az';
@@ -129,7 +130,7 @@ export const LibraryPage: React.FC = () => {
       return;
     }
     let cancelled = false;
-    fetch(`/products-content/${encodeURIComponent(activeProduct.slug)}${isEn ? '.en' : ''}.json`)
+    fetch(`/products-content/${encodeURIComponent(activeProduct.slug)}${tx({ vi: "", en: ".en", zh: ".en" })}.json`)
       .then((r) => (r.ok ? r.json() : null))
       .then((data: { description_html?: string } | null) => {
         if (!cancelled && data?.description_html) {
@@ -237,15 +238,13 @@ export const LibraryPage: React.FC = () => {
         ? `${activeProduct.title} | VNEconomics Knowledge Mall`
         : `${activeProduct.title} | Sàn Tri thức VNEconomics`
       : slug
-        ? `${slug.replace(/-/g, ' ')} | ${isEn ? 'VNEconomics Knowledge Mall' : 'Sàn Tri thức VNEconomics'}`
+        ? `${slug.replace(/-/g, ' ')} | ${tx({ vi: "Sàn Tri thức VNEconomics", en: "VNEconomics Knowledge Mall", zh: "VNEconomics 知识商城" })}`
         : isEn
         ? `Books, Curricula & AI Skills Marketplace (${products.length} Free Items) | VNEconomics`
         : `Sàn Sách, Giáo trình & AI Skills (${products.length} tài liệu 0đ) | VNEconomics`,
     description:
       activeProduct?.short_description ||
-      (isEn
-        ? 'Zero-cost Knowledge Marketplace: 59+ Digital Economy, Blockchain, AI Marketing books and AI Skills unlocked via VNE Points.'
-        : 'Sàn thương mại tri thức 0đ tiền thật: 59+ đầu sách Kinh tế số, Blockchain, AI Marketing và bộ AI Skills mở khóa bằng VNE Points.'),
+      (tx({ vi: "Sàn thương mại tri thức 0đ tiền thật: 59+ đầu sách Kinh tế số, Blockchain, AI Marketing và bộ AI Skills mở khóa bằng VNE Points.", en: "Zero-cost Knowledge Marketplace: 59+ Digital Economy, Blockchain, AI Marketing books and AI Skills unlocked via VNE Points.", zh: "零成本知识市场：通过 VNE 积分解锁 59+ 本数字经济、区块链、AI 营销图书和 AI 技能。" })),
     canonicalPath: activeProduct ? `/product/${activeProduct.slug}/` : '/thu-vien-sach/',
   });
 
@@ -276,10 +275,10 @@ export const LibraryPage: React.FC = () => {
         {/* Breadcrumb */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <nav className="flex items-center gap-2 text-xs text-ink-500">
-            <Link to="/" className="hover:text-editorial-teal">{isEn ? 'Home' : 'Trang chủ'}</Link>
+            <Link to="/" className="hover:text-editorial-teal">{tx({ vi: "Trang chủ", en: "Home", zh: "首页" })}</Link>
             <span>/</span>
             <Link to="/thu-vien-sach/" className="hover:text-editorial-teal">
-              {isEn ? 'Books & Resources' : 'Sàn Sách & Tài liệu'}
+              {tx({ vi: "Sàn Sách & Tài liệu", en: "Books & Resources", zh: "图书与资源" })}
             </Link>
             <span>/</span>
             <span className="text-ink-900 dark:text-paper-100 font-medium line-clamp-1">{activeProduct.title}</span>
@@ -302,18 +301,14 @@ export const LibraryPage: React.FC = () => {
             >
               <Sparkles className="w-4 h-4 text-amber-500" />
               {isBookInShelf(activeProduct.slug)
-                ? isEn
-                  ? 'Saved in My Shelf ✓'
-                  : 'Đã lưu trong Tủ sách ✓'
-                : isEn
-                  ? 'Save to My Shelf'
-                  : 'Lưu vào Tủ sách'}
+                ? tx({ vi: "Đã lưu trong Tủ sách ✓", en: "Saved in My Shelf ✓", zh: "已保存至个人书架 ✓" })
+                : tx({ vi: "Lưu vào Tủ sách", en: "Save to My Shelf", zh: "保存到个人书架" })}
             </button>
             <Link
               to="/tu-sach-cua-toi/"
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 text-xs font-semibold hover:border-[#146EBE]"
             >
-              {isEn ? 'My Bookshelf →' : 'Tủ sách của tôi →'}
+              {tx({ vi: "Tủ sách của tôi →", en: "My Bookshelf →", zh: "个人书架 →" })}
             </Link>
             <button
               type="button"
@@ -342,7 +337,7 @@ export const LibraryPage: React.FC = () => {
             <div className="grid grid-cols-2 gap-2 text-[11px]">
               <div className="p-2.5 rounded-lg bg-paper-100 dark:bg-ink-950 border border-paper-200 dark:border-ink-800 flex items-center gap-1.5">
                 <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>{isEn ? '$0 Real Money' : '0đ tiền thật'}</span>
+                <span>{tx({ vi: "0đ tiền thật", en: "$0 Real Money", zh: "零成本（¥0）" })}</span>
               </div>
               {bookInfoHref ? (
                 <a
@@ -352,7 +347,7 @@ export const LibraryPage: React.FC = () => {
                   className="p-2.5 rounded-lg bg-paper-100 dark:bg-ink-950 border border-paper-200 dark:border-ink-800 hover:border-[#146EBE] flex items-center gap-1.5 text-[#146EBE] dark:text-sky-300 font-semibold transition-colors"
                 >
                   <ExternalLink className="w-4 h-4 shrink-0" />
-                  <span className="truncate">{isEn ? 'More Book Info' : 'Xem thêm thông tin sách'}</span>
+                  <span className="truncate">{tx({ vi: "Xem thêm thông tin sách", en: "More Book Info", zh: "更多图书信息" })}</span>
                 </a>
               ) : (
                 <a
@@ -360,7 +355,7 @@ export const LibraryPage: React.FC = () => {
                   className="p-2.5 rounded-lg bg-paper-100 dark:bg-ink-950 border border-paper-200 dark:border-ink-800 hover:border-[#146EBE] flex items-center gap-1.5 text-ink-700 dark:text-paper-200 font-medium transition-colors"
                 >
                   <ExternalLink className="w-4 h-4 text-[#146EBE] shrink-0" />
-                  <span className="truncate">{isEn ? 'More Book Info' : 'Xem thêm thông tin sách'}</span>
+                  <span className="truncate">{tx({ vi: "Xem thêm thông tin sách", en: "More Book Info", zh: "更多图书信息" })}</span>
                 </a>
               )}
             </div>
@@ -384,14 +379,14 @@ export const LibraryPage: React.FC = () => {
             <div className="flex flex-wrap items-center gap-4 text-xs text-ink-600 dark:text-ink-400">
               <span className="inline-flex items-center gap-1 font-semibold text-amber-500">
                 <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
-                {meta.rating} {isEn ? '(Verified Rating)' : '(Đánh giá xác thực)'}
+                {meta.rating} {tx({ vi: "(Đánh giá xác thực)", en: "(Verified Rating)", zh: "（已验证评分）" })}
               </span>
               <span>•</span>
               <span className="tabular-nums">
-                {meta.downloads} {isEn ? 'downloads & unlocks' : 'lượt tải & mở khóa'}
+                {meta.downloads} {tx({ vi: "lượt tải & mở khóa", en: "downloads & unlocks", zh: "下载与解锁" })}
               </span>
               <span>•</span>
-              <span>{isEn ? 'Format: PDF / E-Book / AI Skill' : 'Định dạng: PDF / E-Book / AI Skill'}</span>
+              <span>{tx({ vi: "Định dạng: PDF / E-Book / AI Skill", en: "Format: PDF / E-Book / AI Skill", zh: "格式：PDF / 电子书 / AI 技能" })}</span>
             </div>
 
             {/* Price / VNE Points Banner */}
@@ -402,11 +397,11 @@ export const LibraryPage: React.FC = () => {
                     {`${bookCost} VNE Points`}
                   </span>
                   <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 tabular-nums">
-                    {isEn ? '$0 real money' : '0đ tiền thật'}
+                    {tx({ vi: "0đ tiền thật", en: "$0 real money", zh: "零成本（¥0）" })}
                   </span>
                 </div>
                 <span className="text-xs text-ink-500 tabular-nums">
-                  {isEn ? 'Your balance: ' : 'Số dư của bạn: '}
+                  {tx({ vi: "Số dư của bạn: ", en: "Your balance: ", zh: "您的余额：" })}
                   <strong>{userPoints} VNE</strong>
                 </span>
               </div>
@@ -414,7 +409,7 @@ export const LibraryPage: React.FC = () => {
               {unlocked ? (
                 <div className="flex flex-wrap items-center gap-3">
                   <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-bold">
-                    <Unlock className="w-4 h-4" /> {isEn ? 'Owned in Library' : 'Đã sở hữu trong Tủ sách'}
+                    <Unlock className="w-4 h-4" /> {tx({ vi: "Đã sở hữu trong Tủ sách", en: "Owned in Library", zh: "已在书架中拥有" })}
                   </span>
                   {bookInfoHref && (
                     <a
@@ -425,12 +420,8 @@ export const LibraryPage: React.FC = () => {
                     >
                       {isDirectPdf ? <Download className="w-4 h-4" /> : <ExternalLink className="w-4 h-4" />}
                       {isDirectPdf
-                        ? isEn
-                          ? 'Download Resource Now'
-                          : 'Tải tài liệu ngay'
-                        : isEn
-                          ? 'View Book & Borrow Link'
-                          : 'Xem thêm thông tin sách'}
+                        ? tx({ vi: "Tải tài liệu ngay", en: "Download Resource Now", zh: "立即下载资源" })
+                        : tx({ vi: "Xem thêm thông tin sách", en: "View Book & Borrow Link", zh: "查看图书与借阅链接" })}
                     </a>
                   )}
                 </div>
@@ -458,7 +449,7 @@ export const LibraryPage: React.FC = () => {
                     className="px-5 py-3 rounded-xl border-2 border-[#146EBE] text-[#146EBE] dark:text-sky-300 dark:border-sky-400 text-sm font-bold inline-flex items-center gap-2 hover:bg-[#146EBE]/5"
                   >
                     <ShoppingCart className="w-4 h-4" />
-                    {isEn ? 'Add to Unlock Cart' : 'Thêm vào Giỏ mở khóa'}
+                    {tx({ vi: "Thêm vào Giỏ mở khóa", en: "Add to Unlock Cart", zh: "添加到解锁购物车" })}
                   </button>
                 </div>
               )}
@@ -470,10 +461,10 @@ export const LibraryPage: React.FC = () => {
                   {!notice.ok && (
                     <span className="inline-flex items-center gap-2">
                       <Link to="/luyen-tap/" className="underline font-bold text-[#146EBE]">
-                        {isEn ? 'Practice to earn VNE' : 'Luyện tập kiếm VNE'}
+                        {tx({ vi: "Luyện tập kiếm VNE", en: "Practice to earn VNE", zh: "练习赚取 VNE" })}
                       </Link>
                       <Link to="/tai-khoan/" className="underline font-bold text-[#146EBE]">
-                        {isEn ? 'Register account' : 'Đăng ký tài khoản'}
+                        {tx({ vi: "Đăng ký tài khoản", en: "Register account", zh: "注册账户" })}
                       </Link>
                     </span>
                   )}
@@ -489,7 +480,7 @@ export const LibraryPage: React.FC = () => {
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#146EBE] dark:text-sky-400">
                       <Award className="w-4 h-4 text-amber-500" />
-                      {isEn ? '1-of-1 Exclusive Book NFT Ownership' : 'Quyền sở hữu NFT Sách Độc bản (1-of-1)'}
+                      {tx({ vi: "Quyền sở hữu NFT Sách Độc bản (1-of-1)", en: "1-of-1 Exclusive Book NFT Ownership", zh: "1/1 独家图书 NFT 所有权" })}
                     </div>
                     <span
                       className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
@@ -499,12 +490,8 @@ export const LibraryPage: React.FC = () => {
                       }`}
                     >
                       {claimedNft
-                        ? isEn
-                          ? 'Claimed (1/1)'
-                          : 'Đã có chủ (1/1)'
-                        : isEn
-                          ? 'Available to Claim (0/1)'
-                          : 'Chưa ai NFT (0/1)'}
+                        ? tx({ vi: "Đã có chủ (1/1)", en: "Claimed (1/1)", zh: "已被认领 (1/1)" })
+                        : tx({ vi: "Chưa ai NFT (0/1)", en: "Available to Claim (0/1)", zh: "可认领 (0/1)" })}
                     </span>
                   </div>
 
@@ -513,7 +500,7 @@ export const LibraryPage: React.FC = () => {
                       <div className="space-y-1">
                         <div className="font-bold text-ink-950 dark:text-paper-50 flex items-center gap-1.5">
                           <UserCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-                          {isEn ? 'First & Exclusive Owner: ' : 'Chủ sở hữu đầu tiên: '}
+                          {tx({ vi: "Chủ sở hữu đầu tiên: ", en: "First & Exclusive Owner: ", zh: "第一位独家所有者：" })}
                           <span className="text-[#146EBE] dark:text-sky-400">{claimedNft.owner_name}</span>
                         </div>
                         <div className="text-ink-600 dark:text-ink-400 font-mono">
@@ -524,15 +511,13 @@ export const LibraryPage: React.FC = () => {
                         to={`/verify/${claimedNft.verify_code}`}
                         className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition-colors"
                       >
-                        {isEn ? 'Verify 1/1 Certificate' : 'Xem Chứng nhận 1/1'} <ExternalLink className="w-3.5 h-3.5" />
+                        {tx({ vi: "Xem Chứng nhận 1/1", en: "Verify 1/1 Certificate", zh: "验证 1/1 证书" })} <ExternalLink className="w-3.5 h-3.5" />
                       </Link>
                     </div>
                   ) : (
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                       <p className="text-ink-700 dark:text-ink-300 leading-relaxed">
-                        {isEn
-                          ? 'First to mint owns this book in the VNEconomics universe! Mint its 1-of-1 Testnet NFT for $0 and earn +15 VNE Points.'
-                          : 'Nguyên tắc VNEconomics: Ai đúc NFT trước sẽ sở hữu cuốn sách này trước! Đúc ngay 0đ để ghi danh chủ sở hữu đầu tiên (+15 VNE).'}
+                        {tx({ vi: "Nguyên tắc VNEconomics: Ai đúc NFT trước sẽ sở hữu cuốn sách này trước! Đúc ngay 0đ để ghi danh chủ sở hữu đầu tiên (+15 VNE).", en: "First to mint owns this book in the VNEconomics universe! Mint its 1-of-1 Testnet NFT for $0 and earn +15 VNE Points.", zh: "在 VNEconomics 宇宙中率先铸造并拥有此书！零成本（¥0）铸造 1/1 测试网 NFT 并赚取 +15 VNE 积分。" })}
                       </p>
                       <button
                         type="button"
@@ -540,7 +525,7 @@ export const LibraryPage: React.FC = () => {
                         className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white font-bold transition-colors shadow-xs"
                       >
                         <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-                        {isEn ? 'Mint Book NFT (Be First)' : 'Đúc NFT Sách (Đầu tiên)'}
+                        {tx({ vi: "Đúc NFT Sách (Đầu tiên)", en: "Mint Book NFT (Be First)", zh: "铸造图书 NFT（首发）" })}
                       </button>
                     </div>
                   )}
@@ -560,7 +545,7 @@ export const LibraryPage: React.FC = () => {
                     pdpTab === 'desc' ? 'border-[#146EBE] text-[#146EBE]' : 'border-transparent text-ink-500'
                   }`}
                 >
-                  {isEn ? 'Product Details' : 'Mô tả chi tiết sản phẩm'}
+                  {tx({ vi: "Mô tả chi tiết sản phẩm", en: "Product Details", zh: "产品详情" })}
                 </button>
                 <button
                   type="button"
@@ -569,7 +554,7 @@ export const LibraryPage: React.FC = () => {
                     pdpTab === 'guide' ? 'border-[#146EBE] text-[#146EBE]' : 'border-transparent text-ink-500'
                   }`}
                 >
-                  {isEn ? 'How to Earn Free VNE Points' : 'Cách kiếm VNE Points miễn phí'}
+                  {tx({ vi: "Cách kiếm VNE Points miễn phí", en: "How to Earn Free VNE Points", zh: "如何免费赚取 VNE 积分" })}
                 </button>
               </div>
 
@@ -583,9 +568,7 @@ export const LibraryPage: React.FC = () => {
                         : `Mở khóa bằng ${bookCost} VNE Points để đọc toàn bộ nội dung & tải tài liệu`}
                     </div>
                     <p className="text-xs text-ink-600 dark:text-ink-400">
-                      {isEn
-                        ? 'Default balance is 10 VNE Points (resets to 100 VNE daily). Register an account and practice in the Arena to earn more VNE Points into your wallet.'
-                        : 'Mặc định bạn có 10 VNE Points (tự động reset 100 VNE mỗi ngày). Đăng ký tài khoản và tham gia luyện tập để kiếm thêm VNE Points vào ví.'}
+                      {tx({ vi: "Mặc định bạn có 10 VNE Points (tự động reset 100 VNE mỗi ngày). Đăng ký tài khoản và tham gia luyện tập để kiếm thêm VNE Points vào ví.", en: "Default balance is 10 VNE Points (resets to 100 VNE daily). Register an account and practice in the Arena to earn more VNE Points into your wallet.", zh: "默认余额为 10 VNE 积分（每日重置为 100 VNE）。注册账户并在实战竞技场中练习，以赚取更多 VNE 积分到钱包。" })}
                     </p>
                   </div>
                 ) : isEn ? (
@@ -625,7 +608,7 @@ export const LibraryPage: React.FC = () => {
         {/* Related Products Carousel Grid */}
         {relatedBooks.length > 0 && (
           <section className="space-y-4">
-            <h2 className="font-serif text-xl font-bold">{isEn ? 'Related Books & Resources' : 'Sản phẩm tương tự'}</h2>
+            <h2 className="font-serif text-xl font-bold">{tx({ vi: "Sản phẩm tương tự", en: "Related Books & Resources", zh: "相关图书与资源" })}</h2>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
               {relatedBooks.map((item) => {
                 const { src: relatedSrc, isFallbackLogo: relatedFallback } = resolveCoverOrLogo(item.cover_image);
@@ -676,7 +659,7 @@ export const LibraryPage: React.FC = () => {
         <div className="space-y-1.5">
           <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full">
             <ShoppingBag className="w-3.5 h-3.5" />
-            {isEn ? 'VNE Knowledge Mall • $0 Real Money' : 'VNE Knowledge Mall • 0đ Tiền Thật'}
+            {tx({ vi: "VNE Knowledge Mall • 0đ Tiền Thật", en: "VNE Knowledge Mall • $0 Real Money", zh: "VNE 知识商城 • 零成本（¥0）" })}
           </div>
           <h1 className="font-serif text-2xl sm:text-3xl font-bold">
             {isEn
@@ -699,7 +682,7 @@ export const LibraryPage: React.FC = () => {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder={isEn ? 'Search books, guides, AI Skills...' : 'Tìm sách, giáo trình, AI Skill...'}
+              placeholder={tx({ vi: "Tìm sách, giáo trình, AI Skill...", en: "Search books, guides, AI Skills...", zh: "搜索图书、指南、AI 技能..." })}
               className="w-full pl-10 pr-3 py-2.5 rounded-xl bg-white text-ink-900 text-xs sm:text-sm focus:outline-none"
             />
           </div>
@@ -709,7 +692,7 @@ export const LibraryPage: React.FC = () => {
             className="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold text-xs sm:text-sm inline-flex items-center gap-2 shrink-0"
           >
             <Sparkles className="w-4 h-4 text-amber-300" />
-            <span>{isEn ? 'My Bookshelf' : 'Tủ sách của tôi'}</span>
+            <span>{tx({ vi: "Tủ sách của tôi", en: "My Bookshelf", zh: "个人书架" })}</span>
           </Link>
 
           <button
@@ -737,23 +720,23 @@ export const LibraryPage: React.FC = () => {
           <div className="flex items-center justify-between border-b border-paper-200 dark:border-ink-800 pb-3">
             <span className="font-bold text-sm flex items-center gap-2">
               <Filter className="w-4 h-4 text-[#146EBE]" />
-              {isEn ? 'Knowledge Mall Filters' : 'Bộ lọc Sàn Tri thức'}
+              {tx({ vi: "Bộ lọc Sàn Tri thức", en: "Knowledge Mall Filters", zh: "知识商城筛选" })}
             </span>
             <span className="text-xs font-mono tabular-nums text-amber-600 font-bold">{userPoints} VNE</span>
           </div>
 
           <div className="space-y-2">
             <div className="text-xs font-bold uppercase tracking-wider text-ink-500">
-              {isEn ? 'Unlock Method' : 'Hình thức mở khóa'}
+              {tx({ vi: "Hình thức mở khóa", en: "Unlock Method", zh: "解锁方式" })}
             </div>
             <div className="space-y-1">
               {[
-                { id: 'all', label: isEn ? 'All items' : 'Tất cả sản phẩm' },
-                { id: 'free', label: isEn ? '100% Free ($0)' : 'Miễn phí 0đ hoàn toàn' },
-                { id: 'points', label: isEn ? 'Redeem with VNE Points' : 'Đổi bằng VNE Points' },
-                { id: 'owned', label: isEn ? 'Owned / Unlocked' : 'Đã sở hữu / Đã mở khóa' },
-                { id: 'nft_available', label: isEn ? '1/1 Book NFT Available' : 'Chưa có chủ NFT (0/1)' },
-                { id: 'nft_owned', label: isEn ? '1/1 Book NFT Claimed' : 'Đã có chủ NFT (1/1)' },
+                { id: 'all', label: tx({ vi: "Tất cả sản phẩm", en: "All items", zh: "所有项目" }) },
+                { id: 'free', label: tx({ vi: "Miễn phí 0đ hoàn toàn", en: "100% Free ($0)", zh: "100% 免费（¥0）" }) },
+                { id: 'points', label: tx({ vi: "Đổi bằng VNE Points", en: "Redeem with VNE Points", zh: "使用 VNE 积分兑换" }) },
+                { id: 'owned', label: tx({ vi: "Đã sở hữu / Đã mở khóa", en: "Owned / Unlocked", zh: "已拥有 / 已解锁" }) },
+                { id: 'nft_available', label: tx({ vi: "Chưa có chủ NFT (0/1)", en: "1/1 Book NFT Available", zh: "1/1 图书 NFT 可用 (0/1)" }) },
+                { id: 'nft_owned', label: tx({ vi: "Đã có chủ NFT (1/1)", en: "1/1 Book NFT Claimed", zh: "1/1 图书 NFT 已认领 (1/1)" }) },
               ].map((opt) => (
                 <button
                   key={opt.id}
@@ -773,7 +756,7 @@ export const LibraryPage: React.FC = () => {
 
           <div className="space-y-2 pt-2 border-t border-paper-200 dark:border-ink-800">
             <div className="text-xs font-bold uppercase tracking-wider text-ink-500">
-              {isEn ? 'Books & AI Skills Categories' : 'Danh mục Sách & AI Skills'}
+              {tx({ vi: "Danh mục Sách & AI Skills", en: "Books & AI Skills Categories", zh: "图书与 AI 技能分类" })}
             </div>
             <div className="space-y-1">
               <button
@@ -785,7 +768,7 @@ export const LibraryPage: React.FC = () => {
                     : 'hover:bg-paper-100 dark:hover:bg-ink-800'
                 }`}
               >
-                <span>{isEn ? 'All Categories' : 'Tất cả danh mục'}</span>
+                <span>{tx({ vi: "Tất cả danh mục", en: "All Categories", zh: "所有分类" })}</span>
                 <span className="tabular-nums opacity-75">{products.length}</span>
               </button>
               {categories.map(([cSlug, info]) => (
@@ -808,15 +791,13 @@ export const LibraryPage: React.FC = () => {
 
           <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs space-y-2">
             <div className="font-bold text-amber-700 dark:text-amber-300 flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5" /> {isEn ? 'Need more VNE Points?' : 'Cần thêm VNE Points?'}
+              <Sparkles className="w-3.5 h-3.5" /> {tx({ vi: "Cần thêm VNE Points?", en: "Need more VNE Points?", zh: "需要更多 VNE 积分？" })}
             </div>
             <p className="text-ink-600 dark:text-ink-400">
-              {isEn
-                ? 'Play VNE Economy Sim or check in daily for +20 VNE.'
-                : 'Chơi VNE Mô phỏng hoặc điểm danh mỗi ngày nhận +20 VNE.'}
+              {tx({ vi: "Chơi VNE Mô phỏng hoặc điểm danh mỗi ngày nhận +20 VNE.", en: "Play VNE Economy Sim or check in daily for +20 VNE.", zh: "玩 VNE 模拟交易中心 或每日签到获得 +20 VNE。" })}
             </p>
             <Link to="/learn-and-earn/" className="inline-block font-bold text-[#146EBE] hover:underline">
-              {isEn ? 'Earn points now →' : 'Tích điểm ngay →'}
+              {tx({ vi: "Tích điểm ngay →", en: "Earn points now →", zh: "立即赚取积分 →" })}
             </Link>
           </div>
         </aside>
@@ -837,12 +818,12 @@ export const LibraryPage: React.FC = () => {
               )}
             </div>
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-ink-500 mr-1">{isEn ? 'Sort:' : 'Sắp xếp:'}</span>
+              <span className="text-ink-500 mr-1">{tx({ vi: "Sắp xếp:", en: "Sort:", zh: "排序：" })}</span>
               {[
-                { id: 'popular', label: isEn ? 'Most Popular' : 'Phổ biến nhất' },
-                { id: 'free_first', label: isEn ? 'Free ($0) First' : 'Miễn phí 0đ trước' },
-                { id: 'points_asc', label: isEn ? 'Points: Low → High' : 'VNE thấp → cao' },
-                { id: 'title_az', label: isEn ? 'Title A–Z' : 'Tên A–Z' },
+                { id: 'popular', label: tx({ vi: "Phổ biến nhất", en: "Most Popular", zh: "最受欢迎" }) },
+                { id: 'free_first', label: tx({ vi: "Miễn phí 0đ trước", en: "Free ($0) First", zh: "免费（¥0）优先" }) },
+                { id: 'points_asc', label: tx({ vi: "VNE thấp → cao", en: "Points: Low → High", zh: "积分：从低到高" }) },
+                { id: 'title_az', label: tx({ vi: "Tên A–Z", en: "Title A–Z", zh: "标题 A–Z" }) },
               ].map((s) => (
                 <button
                   key={s.id}
@@ -898,9 +879,7 @@ export const LibraryPage: React.FC = () => {
                           }`}
                         >
                           {unlocked
-                            ? isEn
-                              ? 'Owned'
-                              : 'Đã mở khóa'
+                            ? tx({ vi: "Đã mở khóa", en: "Owned", zh: "已拥有" })
                             : `${itemCost} VNE`}
                         </span>
 
@@ -918,9 +897,7 @@ export const LibraryPage: React.FC = () => {
                             >
                               {nftOwner
                                 ? `NFT: ${shortOwner}`
-                                : isEn
-                                  ? '1/1 NFT Open'
-                                  : 'Độc bản 0/1'}
+                                : tx({ vi: "Độc bản 0/1", en: "1/1 NFT Open", zh: "1/1 NFT 开放" })}
                             </span>
                           );
                         })()}
@@ -953,7 +930,7 @@ export const LibraryPage: React.FC = () => {
                         to={`/product/${item.slug}/`}
                         className="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold inline-flex items-center gap-1"
                       >
-                        <Unlock className="w-3 h-3" /> {isEn ? 'Open' : 'Mở ngay'}
+                        <Unlock className="w-3 h-3" /> {tx({ vi: "Mở ngay", en: "Open", zh: "打开" })}
                       </Link>
                     ) : (
                       <button
@@ -962,7 +939,7 @@ export const LibraryPage: React.FC = () => {
                         className="px-2.5 py-1.5 rounded-lg bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-[11px] font-bold inline-flex items-center gap-1 transition-colors"
                       >
                         {inCart ? <CheckCircle2 className="w-3 h-3" /> : <Lock className="w-3 h-3" />}
-                        {inCart ? (isEn ? 'In Cart' : 'Trong giỏ') : isEn ? '+ Cart' : '+ Giỏ'}
+                        {inCart ? (tx({ vi: "Trong giỏ", en: "In Cart", zh: "购物车中" })) : tx({ vi: "+ Giỏ", en: "+ Cart", zh: "+ 购物车" })}
                       </button>
                     )}
                   </div>
@@ -992,9 +969,7 @@ export const LibraryPage: React.FC = () => {
                 <div className="text-center py-12 text-xs text-ink-500 space-y-2">
                   <ShoppingBag className="w-10 h-10 mx-auto text-ink-400" />
                   <p>
-                    {isEn
-                      ? 'Your unlock cart is empty. Pick books or AI Skills you want to download!'
-                      : 'Giỏ mở khóa đang trống. Hãy chọn sách hoặc bộ AI Skills bạn muốn tải!'}
+                    {tx({ vi: "Giỏ mở khóa đang trống. Hãy chọn sách hoặc bộ AI Skills bạn muốn tải!", en: "Your unlock cart is empty. Pick books or AI Skills you want to download!", zh: "您的解锁购物车是空的。请选择您想要下载的图书或 AI 技能！" })}
                   </p>
                 </div>
               ) : (
@@ -1003,14 +978,14 @@ export const LibraryPage: React.FC = () => {
                     <div className="min-w-0">
                       <div className="text-xs font-bold line-clamp-1">{c.title}</div>
                       <div className="text-[11px] text-[#146EBE] font-bold tabular-nums mt-0.5">
-                        {c.pointsCost === 0 ? (isEn ? 'Free ($0)' : 'Miễn phí 0đ') : `${c.pointsCost} VNE Points`}
+                        {c.pointsCost === 0 ? (tx({ vi: "Miễn phí 0đ", en: "Free ($0)", zh: "免费（¥0）" })) : `${c.pointsCost} VNE Points`}
                       </div>
                     </div>
                     <button
                       type="button"
                       onClick={() => setCart(removeFromUnlockCart(c.key))}
                       className="p-1.5 text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950 rounded-lg shrink-0"
-                      title={isEn ? 'Remove from cart' : 'Xóa khỏi giỏ'}
+                      title={tx({ vi: "Xóa khỏi giỏ", en: "Remove from cart", zh: "从购物车移除" })}
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -1022,13 +997,13 @@ export const LibraryPage: React.FC = () => {
             {cart.length > 0 && (
               <div className="p-5 border-t border-paper-200 dark:border-ink-800 space-y-3 bg-paper-100 dark:bg-ink-950">
                 <div className="flex items-center justify-between text-xs">
-                  <span>{isEn ? 'Total VNE Points Cost:' : 'Tổng chi phí VNE Points:'}</span>
+                  <span>{tx({ vi: "Tổng chi phí VNE Points:", en: "Total VNE Points Cost:", zh: "总 VNE 积分消耗：" })}</span>
                   <strong className="text-base tabular-nums text-[#146EBE]">
                     {cart.reduce((s, x) => s + x.pointsCost, 0)} VNE
                   </strong>
                 </div>
                 <div className="flex items-center justify-between text-[11px] text-ink-500 tabular-nums">
-                  <span>{isEn ? 'Current balance:' : 'Số dư hiện tại:'}</span>
+                  <span>{tx({ vi: "Số dư hiện tại:", en: "Current balance:", zh: "当前余额：" })}</span>
                   <span>{userPoints} VNE</span>
                 </div>
                 <button
@@ -1036,7 +1011,7 @@ export const LibraryPage: React.FC = () => {
                   onClick={handleCheckoutCart}
                   className="w-full py-3 rounded-xl bg-[#146EBE] text-white text-sm font-bold hover:opacity-90"
                 >
-                  {isEn ? 'Confirm Unlock All ($0 Real Money)' : 'Xác nhận Mở khóa Tất cả (0đ tiền thật)'}
+                  {tx({ vi: "Xác nhận Mở khóa Tất cả (0đ tiền thật)", en: "Confirm Unlock All ($0 Real Money)", zh: "确认全部解锁（零成本（¥0））" })}
                 </button>
               </div>
             )}

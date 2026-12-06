@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ExternalLink, Globe, Loader2, Radio } from 'lucide-react';
 import { useTranslation } from '../../core/i18n/index.ts';
+import { tx } from '../../core/i18n/i18nService.ts';
 
 interface PrNewswireWidgetProps {
   mode: 'widget' | 'landing';
@@ -117,9 +118,7 @@ export const PrNewswireWidget: React.FC<PrNewswireWidgetProps> = ({ mode }) => {
         <div className="flex items-center gap-2 text-xs text-slate-500 py-3">
           <Loader2 className="w-4 h-4 animate-spin text-[#146EBE]" />
           <span>
-            {isEn
-              ? 'Connecting to PR Newswire auto-updating feed...'
-              : 'Đang đồng bộ dòng tin PR Newswire tự động cập nhật...'}
+            {tx({ vi: "Đang đồng bộ dòng tin PR Newswire tự động cập nhật...", en: "Connecting to PR Newswire auto-updating feed...", zh: "正在连接 PR Newswire 自动更新源..." })}
           </span>
         </div>
       )}
@@ -129,17 +128,15 @@ export const PrNewswireWidget: React.FC<PrNewswireWidgetProps> = ({ mode }) => {
       {loadError && (
         <div className="rounded-lg bg-slate-50 border border-slate-200 p-4 text-xs text-slate-700 flex flex-wrap items-center justify-between gap-3">
           <span>
-            {isEn
-              ? 'Unable to load the external PR Newswire script in this network context.'
-              : 'Không thể tải script PR Newswire trực tiếp trong môi trường mạng hiện tại.'}
+            {tx({ vi: "Không thể tải script PR Newswire trực tiếp trong môi trường mạng hiện tại.", en: "Unable to load the external PR Newswire script in this network context.", zh: "在此网络环境下无法加载外部 PR Newswire 脚本。" })}
           </span>
           <a
-            href={isEn ? 'https://www.prnewswire.com/news-releases/' : 'https://www.prnewswire.com/apac/vi/'}
+            href={tx({ vi: "https://www.prnewswire.com/apac/vi/", en: "https://www.prnewswire.com/news-releases/", zh: "https://www.prnewswire.com/apac/vi/" })}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 font-semibold text-[#146EBE] hover:underline"
           >
-            {isEn ? 'Open PR Newswire' : 'Mở trang PR Newswire'} <ExternalLink className="w-3.5 h-3.5" />
+            {tx({ vi: "Mở trang PR Newswire", en: "Open PR Newswire", zh: "打开 PR Newswire" })} <ExternalLink className="w-3.5 h-3.5" />
           </a>
         </div>
       )}

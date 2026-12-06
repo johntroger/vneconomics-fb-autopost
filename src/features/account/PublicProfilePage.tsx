@@ -36,6 +36,7 @@ import {
   syncPublicProfilesFromCloud,
   type UserPublicProfileConfig,
 } from './publicProfileService.ts';
+import { tx } from '../../core/i18n/i18nService.ts';
 
 interface PublicProfilePageProps {
   forcedHandle?: string;
@@ -124,7 +125,7 @@ export const PublicProfilePage: React.FC<PublicProfilePageProps> = ({ forcedHand
   const handleOpenEdit = () => {
     setEditDisplayName(displayName);
     setEditCustomHandle(effectiveHandle);
-    setEditLocation(profileConfig.location || (isEn ? 'Vietnam' : 'Việt Nam'));
+    setEditLocation(profileConfig.location || (tx({ vi: "Việt Nam", en: "Vietnam", zh: "越南" })));
     setEditSpecialtyTag(profileConfig.specialty_tag);
     setEditBio(profileConfig.bio);
     setEditAvatarUrl(profileConfig.avatar_url || '');
@@ -137,7 +138,7 @@ export const PublicProfilePage: React.FC<PublicProfilePageProps> = ({ forcedHand
     const file = e.target.files?.[0];
     if (!file) return;
     if (file.size > 2 * 1024 * 1024) {
-      setEditError(isEn ? 'Avatar image must be under 2MB.' : 'Ảnh đại diện tối đa 2MB.');
+      setEditError(tx({ vi: "Ảnh đại diện tối đa 2MB.", en: "Avatar image must be under 2MB.", zh: "头像大小须小于 2MB。" }));
       return;
     }
     const reader = new FileReader();
@@ -152,9 +153,7 @@ export const PublicProfilePage: React.FC<PublicProfilePageProps> = ({ forcedHand
     setEditError(null);
     if (!confirmedOneTime) {
       setEditError(
-        isEn
-          ? 'Please confirm that you understand your personal URL & profile can only be edited ONCE.'
-          : 'Vui lòng tích ô xác nhận bạn đã hiểu quy tắc chỉ được sửa URL & hồ sơ duy nhất 1 lần!',
+        tx({ vi: "Vui lòng tích ô xác nhận bạn đã hiểu quy tắc chỉ được sửa URL & hồ sơ duy nhất 1 lần!", en: "Please confirm that you understand your personal URL & profile can only be edited ONCE.", zh: "请确认您已理解个人 URL 与档案仅可修改一次的规则。" }),
       );
       return;
     }
@@ -169,7 +168,7 @@ export const PublicProfilePage: React.FC<PublicProfilePageProps> = ({ forcedHand
     });
 
     if (!res.success || !res.profile) {
-      setEditError(res.error || (isEn ? 'Could not save profile.' : 'Không thể lưu hồ sơ.'));
+      setEditError(res.error || (tx({ vi: "Không thể lưu hồ sơ.", en: "Could not save profile.", zh: "无法保存档案。" })));
       return;
     }
 
@@ -212,7 +211,7 @@ export const PublicProfilePage: React.FC<PublicProfilePageProps> = ({ forcedHand
                 </span>
                 {profileConfig.has_edited_once && (
                   <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/15 text-[10px] font-semibold text-sky-100">
-                    <Lock className="w-3 h-3" /> {isEn ? 'Verified Handle' : 'URL Đã xác thực'}
+                    <Lock className="w-3 h-3" /> {tx({ vi: "URL Đã xác thực", en: "Verified Handle", zh: "已验证的专属链接" })}
                   </span>
                 )}
               </div>
@@ -244,7 +243,7 @@ export const PublicProfilePage: React.FC<PublicProfilePageProps> = ({ forcedHand
                 className="px-2 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white font-bold inline-flex items-center gap-1"
               >
                 {copiedUrl ? <Check className="w-3.5 h-3.5 text-emerald-300" /> : <Copy className="w-3.5 h-3.5" />}
-                {copiedUrl ? (isEn ? 'Copied' : 'Đã sao chép') : isEn ? 'Copy' : 'Sao chép'}
+                {copiedUrl ? (tx({ vi: "Đã sao chép", en: "Copied", zh: "已复制" })) : tx({ vi: "Sao chép", en: "Copy", zh: "复制" })}
               </button>
             </div>
 
@@ -254,7 +253,7 @@ export const PublicProfilePage: React.FC<PublicProfilePageProps> = ({ forcedHand
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-500/25 hover:bg-emerald-500/35 border border-emerald-300/30 text-white text-xs font-bold"
               >
                 <BookMarked className="w-3.5 h-3.5 text-amber-300" />
-                {isEn ? 'View Public Bookshelf' : 'Xem Tủ sách công khai'}
+                {tx({ vi: "Xem Tủ sách công khai", en: "View Public Bookshelf", zh: "查看公共书架" })}
               </Link>
               {isMe && (
                 <>
@@ -265,12 +264,12 @@ export const PublicProfilePage: React.FC<PublicProfilePageProps> = ({ forcedHand
                       className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-ink-950 text-xs font-bold shadow-xs"
                     >
                       <Edit3 className="w-3.5 h-3.5" />
-                      {isEn ? 'Customize URL & Profile (1x)' : 'Tùy chỉnh URL & Hồ sơ (1 lần)'}
+                      {tx({ vi: "Tùy chỉnh URL & Hồ sơ (1 lần)", en: "Customize URL & Profile (1x)", zh: "自定义 URL 与档案 (1次)" })}
                     </button>
                   ) : (
                     <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-white/10 text-[11px] text-sky-100">
                       <Lock className="w-3.5 h-3.5" />
-                      {isEn ? '1/1 URL edit locked' : 'Đã khóa lượt sửa URL (1/1)'}
+                      {tx({ vi: "Đã khóa lượt sửa URL (1/1)", en: "1/1 URL edit locked", zh: "1/1 URL 修改已锁定" })}
                     </span>
                   )}
                   <Link
@@ -278,7 +277,7 @@ export const PublicProfilePage: React.FC<PublicProfilePageProps> = ({ forcedHand
                     className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold"
                   >
                     <BookMarked className="w-3.5 h-3.5 text-amber-300" />
-                    {isEn ? 'Manage My Bookshelf' : 'Quản lý Tủ sách'}
+                    {tx({ vi: "Quản lý Tủ sách", en: "Manage My Bookshelf", zh: "管理我的书架" })}
                   </Link>
                 </>
               )}
@@ -295,7 +294,7 @@ export const PublicProfilePage: React.FC<PublicProfilePageProps> = ({ forcedHand
         <div className="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-xs font-semibold text-emerald-800 dark:text-emerald-300 flex items-center justify-between gap-2">
           <span>{editSuccess}</span>
           <button type="button" onClick={() => setEditSuccess(null)} className="underline">
-            {isEn ? 'Dismiss' : 'Ẩn'}
+            {tx({ vi: "Ẩn", en: "Dismiss", zh: "忽略" })}
           </button>
         </div>
       )}
@@ -308,7 +307,7 @@ export const PublicProfilePage: React.FC<PublicProfilePageProps> = ({ forcedHand
             {isEn ? `1-of-1 Book NFT Collection (${bookNfts.length})` : `Bộ sưu tập NFT Sách Độc bản 1/1 (${bookNfts.length})`}
           </h2>
           <Link to="/thu-vien-sach/" className="text-xs font-bold text-[#146EBE] hover:underline">
-            {isEn ? 'Explore VNEconomics Library →' : 'Khám phá Thư viện Sách →'}
+            {tx({ vi: "Khám phá Thư viện Sách →", en: "Explore VNEconomics Library →", zh: "探索 VNEconomics 图书馆 →" })}
           </Link>
         </div>
 
@@ -316,9 +315,7 @@ export const PublicProfilePage: React.FC<PublicProfilePageProps> = ({ forcedHand
           <div className="rounded-2xl border border-dashed border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 p-8 text-center space-y-2">
             <Sparkles className="w-8 h-8 text-amber-500 mx-auto" />
             <p className="text-xs sm:text-sm text-ink-600 dark:text-ink-400">
-              {isEn
-                ? 'No 1-of-1 Book NFTs have been showcased on this profile yet.'
-                : 'Hồ sơ này chưa trưng bày NFT Sách Độc bản (1/1) nào.'}
+              {tx({ vi: "Hồ sơ này chưa trưng bày NFT Sách Độc bản (1/1) nào.", en: "No 1-of-1 Book NFTs have been showcased on this profile yet.", zh: "此档案暂未展示任何 1/1 独家图书 NFT。" })}
             </p>
           </div>
         ) : (
@@ -360,7 +357,7 @@ export const PublicProfilePage: React.FC<PublicProfilePageProps> = ({ forcedHand
                       to={`/verify/${nft.verify_code}`}
                       className="inline-flex items-center gap-1 font-bold text-emerald-700 dark:text-emerald-400 hover:underline"
                     >
-                      {isEn ? 'Verify 1/1' : 'Xác thực 1/1'} <ExternalLink className="w-3.5 h-3.5" />
+                      {tx({ vi: "Xác thực 1/1", en: "Verify 1/1", zh: "验证 1/1" })} <ExternalLink className="w-3.5 h-3.5" />
                     </Link>
                   </div>
                 </div>
@@ -376,7 +373,7 @@ export const PublicProfilePage: React.FC<PublicProfilePageProps> = ({ forcedHand
           <div className="bg-white dark:bg-ink-900 rounded-2xl w-full max-w-lg border border-paper-300 dark:border-ink-800 shadow-2xl overflow-hidden my-auto">
             <div className="px-5 py-4 bg-[#146EBE] text-white flex items-center justify-between">
               <h2 className="font-serif font-bold text-base">
-                {isEn ? 'Customize Personal URL & Profile (One-Time)' : 'Tùy chỉnh URL Riêng & Hồ sơ (Duy nhất 1 lần)'}
+                {tx({ vi: "Tùy chỉnh URL Riêng & Hồ sơ (Duy nhất 1 lần)", en: "Customize Personal URL & Profile (One-Time)", zh: "自定义个人 URL 与档案 (仅限一次)" })}
               </h2>
               <button type="button" onClick={() => setIsEditOpen(false)} className="p-1 rounded-lg hover:bg-white/15">
                 <X className="w-4 h-4" />
@@ -386,7 +383,7 @@ export const PublicProfilePage: React.FC<PublicProfilePageProps> = ({ forcedHand
             <form onSubmit={handleSaveOneTime} className="p-5 space-y-4 text-xs">
               <div className="space-y-1">
                 <label className="font-bold block">
-                  {isEn ? 'Personal URL Handle (3–32 chars)' : 'Đường dẫn cá nhân riêng (3–32 ký tự)'}
+                  {tx({ vi: "Đường dẫn cá nhân riêng (3–32 ký tự)", en: "Personal URL Handle (3–32 chars)", zh: "个人 URL 链接 (3–32 字符)" })}
                 </label>
                 <div className="flex items-center rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-950 overflow-hidden">
                   <span className="px-3 py-2.5 bg-paper-200/70 dark:bg-ink-800 text-ink-500 font-mono shrink-0">
@@ -405,7 +402,7 @@ export const PublicProfilePage: React.FC<PublicProfilePageProps> = ({ forcedHand
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label className="font-bold block">{isEn ? 'Display Name' : 'Tên hiển thị'}</label>
+                  <label className="font-bold block">{tx({ vi: "Tên hiển thị", en: "Display Name", zh: "显示名称" })}</label>
                   <input
                     required
                     type="text"
@@ -415,7 +412,7 @@ export const PublicProfilePage: React.FC<PublicProfilePageProps> = ({ forcedHand
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="font-bold block">{isEn ? 'Location' : 'Khu vực'}</label>
+                  <label className="font-bold block">{tx({ vi: "Khu vực", en: "Location", zh: "地区" })}</label>
                   <input
                     type="text"
                     value={editLocation}
@@ -426,7 +423,7 @@ export const PublicProfilePage: React.FC<PublicProfilePageProps> = ({ forcedHand
               </div>
 
               <div className="space-y-1">
-                <label className="font-bold block">{isEn ? 'Specialty Badge' : 'Danh hiệu chuyên môn'}</label>
+                <label className="font-bold block">{tx({ vi: "Danh hiệu chuyên môn", en: "Specialty Badge", zh: "专业徽章" })}</label>
                 <input
                   type="text"
                   value={editSpecialtyTag}
@@ -436,7 +433,7 @@ export const PublicProfilePage: React.FC<PublicProfilePageProps> = ({ forcedHand
               </div>
 
               <div className="space-y-1">
-                <label className="font-bold block">{isEn ? 'Bio' : 'Giới thiệu bản thân'}</label>
+                <label className="font-bold block">{tx({ vi: "Giới thiệu bản thân", en: "Bio", zh: "个人简介" })}</label>
                 <textarea
                   rows={3}
                   value={editBio}
@@ -446,10 +443,10 @@ export const PublicProfilePage: React.FC<PublicProfilePageProps> = ({ forcedHand
               </div>
 
               <div className="space-y-1">
-                <label className="font-bold block">{isEn ? 'Avatar Image (<2MB, optional)' : 'Ảnh đại diện (<2MB, tùy chọn)'}</label>
+                <label className="font-bold block">{tx({ vi: "Ảnh đại diện (<2MB, tùy chọn)", en: "Avatar Image (<2MB, optional)", zh: "头像图片 (<2MB，可选)" })}</label>
                 <label className="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-paper-300 dark:border-ink-700 cursor-pointer hover:border-[#146EBE]">
                   <Upload className="w-3.5 h-3.5" />
-                  <span>{editAvatarUrl ? (isEn ? 'Change image' : 'Đổi ảnh') : isEn ? 'Upload avatar' : 'Tải ảnh lên'}</span>
+                  <span>{editAvatarUrl ? (tx({ vi: "Đổi ảnh", en: "Change image", zh: "更改图片" })) : tx({ vi: "Tải ảnh lên", en: "Upload avatar", zh: "上传头像" })}</span>
                   <input type="file" accept="image/*" onChange={handleAvatarUpload} className="hidden" />
                 </label>
               </div>
@@ -462,9 +459,7 @@ export const PublicProfilePage: React.FC<PublicProfilePageProps> = ({ forcedHand
                   className="mt-0.5"
                 />
                 <span className="text-amber-900 dark:text-amber-200 leading-relaxed">
-                  {isEn
-                    ? 'I understand that my custom URL handle and profile identity can only be edited ONCE (1/1) and will be permanently locked afterward.'
-                    : 'Tôi hiểu rằng mỗi tài khoản chỉ được đổi URL riêng và thông tin định danh duy nhất 1 LẦN (1/1) và sẽ khóa cố định sau khi lưu.'}
+                  {tx({ vi: "Tôi hiểu rằng mỗi tài khoản chỉ được đổi URL riêng và thông tin định danh duy nhất 1 LẦN (1/1) và sẽ khóa cố định sau khi lưu.", en: "I understand that my custom URL handle and profile identity can only be edited ONCE (1/1) and will be permanently locked afterward.", zh: "我理解我的自定义 URL 链接和档案身份仅可编辑一次 (1/1)，此后将被永久锁定。" })}
                 </span>
               </label>
 
@@ -480,10 +475,10 @@ export const PublicProfilePage: React.FC<PublicProfilePageProps> = ({ forcedHand
                   onClick={() => setIsEditOpen(false)}
                   className="px-4 py-2 rounded-xl border border-paper-300 dark:border-ink-700 font-semibold"
                 >
-                  {isEn ? 'Cancel' : 'Hủy'}
+                  {tx({ vi: "Hủy", en: "Cancel", zh: "取消" })}
                 </button>
                 <button type="submit" className="px-5 py-2 rounded-xl bg-[#146EBE] text-white font-bold">
-                  {isEn ? 'Save & Lock URL (1/1)' : 'Lưu & Khóa URL (1/1)'}
+                  {tx({ vi: "Lưu & Khóa URL (1/1)", en: "Save & Lock URL (1/1)", zh: "保存并锁定 URL (1/1)" })}
                 </button>
               </div>
             </form>

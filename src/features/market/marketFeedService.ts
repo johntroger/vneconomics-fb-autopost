@@ -484,7 +484,11 @@ export function subscribeBinanceRealtime(
   symbols: string[],
   onTick: (symbol: string, price: number, changePercent24h: number) => void,
 ): () => void {
-  if (typeof WebSocket === 'undefined' || symbols.length === 0) {
+  if (
+    typeof WebSocket === 'undefined' ||
+    symbols.length === 0 ||
+    (typeof window !== 'undefined' && /^\/zh(\/|$)/i.test(window.location.pathname || ''))
+  ) {
     return () => {};
   }
 

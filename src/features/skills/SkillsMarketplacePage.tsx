@@ -39,6 +39,7 @@ import {
   type SkillCostType,
   type SkillDifficulty,
 } from './aiSkillsData.ts';
+import { tx } from '../../core/i18n/i18nService.ts';
 
 type SortMode = 'recommended' | 'az';
 
@@ -56,7 +57,7 @@ const COST_LABELS_MAP: Record<'vi' | 'en', Record<SkillCostType, string>> = {
 const PAGE_SIZE = 15;
 const SITE_ORIGIN = 'https://vneconomics.com';
 
-function downloadSkillMarkdown(skill: AISkillItem, isEn: boolean): void {
+function downloadSkillMarkdown(skill: AISkillItem, _isEn: boolean): void {
   const md = `---
 name: ${skill.slug}
 description: ${skill.shortDesc}
@@ -72,13 +73,13 @@ compatible_agents: ${skill.compatibleAgents.join(', ')}
 
 ${skill.summary}
 
-## ${isEn ? 'Real-World Applications' : 'Ứng dụng thực tế'}
+## ${tx({ vi: "Ứng dụng thực tế", en: "Real-World Applications", zh: "实际应用" })}
 ${skill.useCases.map((u) => `- ${u}`).join('\n')}
 
-## ${isEn ? 'Activation Guide' : 'Hướng dẫn kích hoạt'}
+## ${tx({ vi: "Hướng dẫn kích hoạt", en: "Activation Guide", zh: "激活指南" })}
 ${skill.steps.map((s, idx) => `${idx + 1}. ${s}`).join('\n')}
 
-## ${isEn ? 'Sample Activation Prompt / Command' : 'Prompt / Lệnh kích hoạt mẫu'}
+## ${tx({ vi: "Prompt / Lệnh kích hoạt mẫu", en: "Sample Activation Prompt / Command", zh: "激活提示词 / 命令示例" })}
 \`\`\`text
 ${skill.samplePrompt}
 \`\`\`
@@ -99,7 +100,7 @@ const SkillCoverVisual: React.FC<{
   compact?: boolean;
   lang: 'vi' | 'en';
 }> = ({ skill, compact = true, lang }) => {
-  const diffLabel = SKILL_DIFFICULTY_LABELS[lang][skill.difficulty] || skill.difficulty;
+  const diffLabel = SKILL_DIFFICULTY_LABELS[lang === 'vi' ? 'vi' : 'en'][skill.difficulty] || skill.difficulty;
   return (
     <div className="relative aspect-video bg-gradient-to-br from-[#1c244b] via-[#1e2d67] to-[#046bd2] overflow-hidden select-none">
       {/* Subtle technical grid overlay */}
@@ -159,7 +160,7 @@ const SkillCoverVisual: React.FC<{
           {skill.isRecommended && (
             <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#046bd2]/95 text-[9px] font-bold text-white border border-white/20 whitespace-nowrap">
               <Sparkles className="w-2.5 h-2.5 text-amber-300 shrink-0" />
-              {lang === 'en' ? 'Recommended' : 'Khuyên dùng'}
+              {tx({ vi: "Khuyên dùng", en: "Recommended", zh: "推荐" })}
             </span>
           )}
           {skill.isAcademicEEAT && (
@@ -184,15 +185,13 @@ const SkillInstallGuideSection: React.FC<{ isEn: boolean; compact?: boolean }> =
   const [activeTab, setActiveTab] = useState<'gemini' | 'chatgpt' | 'claude' | 'cli'>('gemini');
   const [copiedStarter, setCopiedStarter] = useState(false);
 
-  const starterWrapper = isEn
-    ? 'Read and strictly follow the SKILL.md rules pasted/attached below. Confirm you have loaded the role and workflow, then wait for my document or task.'
-    : 'Hãy đọc kỹ và tuân thủ tuyệt đối bộ quy tắc SKILL.md tôi dán/đính kèm dưới đây. Xác nhận đã nạp xong vai trò và quy trình, sau đó chờ tôi gửi tài liệu hoặc yêu cầu cụ thể.';
+  const starterWrapper = tx({ vi: "Hãy đọc kỹ và tuân thủ tuyệt đối bộ quy tắc SKILL.md tôi dán/đính kèm dưới đây. Xác nhận đã nạp xong vai trò và quy trình, sau đó chờ tôi gửi tài liệu hoặc yêu cầu cụ thể.", en: "Read and strictly follow the SKILL.md rules pasted/attached below. Confirm you have loaded the role and workflow, then wait for my document or task.", zh: "请阅读并严格遵守下方粘贴/附加的 SKILL.md 规则。确认您已加载角色和工作流，然后等待我的文档或任务。" });
 
   const tabs: Array<{ id: 'gemini' | 'chatgpt' | 'claude' | 'cli'; label: string; badge: string }> = [
     { id: 'gemini', label: 'Google Gemini (Web)', badge: 'Skills (/ & @)' },
     { id: 'chatgpt', label: 'ChatGPT (Web)', badge: 'Skills / Projects' },
     { id: 'claude', label: 'Claude (Web)', badge: 'Skills / Projects' },
-    { id: 'cli', label: isEn ? 'IDE / CLI Agents' : 'IDE / CLI Agents', badge: 'Antigravity • Cursor' },
+    { id: 'cli', label: tx({ vi: "IDE / CLI Agents", en: "IDE / CLI Agents", zh: "IDE / CLI 智能体" }), badge: 'Antigravity • Cursor' },
   ];
 
   const guideContent: Record<
@@ -319,12 +318,10 @@ const SkillInstallGuideSection: React.FC<{ isEn: boolean; compact?: boolean }> =
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#046bd2] dark:text-sky-400">
             <BookOpen className="w-3.5 h-3.5" />
-            {isEn ? 'Beginner Friendly Guide • Web & IDE' : 'Hướng dẫn cho người mới • Bản Web & IDE'}
+            {tx({ vi: "Hướng dẫn cho người mới • Bản Web & IDE", en: "Beginner Friendly Guide • Web & IDE", zh: "新手友好指南 • 网页与 IDE" })}
           </div>
           <h2 className="font-serif text-xl sm:text-2xl font-bold text-ink-950 dark:text-paper-50">
-            {isEn
-              ? 'How to Use a GitHub Skill Link in Gemini, ChatGPT & Claude Web'
-              : 'Hướng dẫn Dán Link GitHub & Dùng AI Skill trên Gemini, ChatGPT, Claude (Bản Web)'}
+            {tx({ vi: "Hướng dẫn Dán Link GitHub & Dùng AI Skill trên Gemini, ChatGPT, Claude (Bản Web)", en: "How to Use a GitHub Skill Link in Gemini, ChatGPT & Claude Web", zh: "如何在 Gemini、ChatGPT 和 Claude 网页版中使用 GitHub 技能链接" })}
           </h2>
         </div>
       </div>
@@ -377,7 +374,7 @@ const SkillInstallGuideSection: React.FC<{ isEn: boolean; compact?: boolean }> =
         <div className="lg:col-span-5 space-y-3">
           <div className="p-4 rounded-xl bg-sky-50/80 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-900 space-y-1.5">
             <div className="text-xs font-bold text-[#046bd2] dark:text-sky-400">
-              {isEn ? 'Pro Tip for Web Users' : 'Mẹo dùng nhanh trên trình duyệt'}
+              {tx({ vi: "Mẹo dùng nhanh trên trình duyệt", en: "Pro Tip for Web Users", zh: "网页用户专业提示" })}
             </div>
             <p className="text-xs text-ink-700 dark:text-ink-300 leading-relaxed">{active.tip}</p>
           </div>
@@ -385,7 +382,7 @@ const SkillInstallGuideSection: React.FC<{ isEn: boolean; compact?: boolean }> =
           <div className="rounded-xl bg-slate-950 text-slate-100 p-4 space-y-2.5 border border-slate-800">
             <div className="flex items-center justify-between gap-2">
               <span className="text-[11px] font-bold uppercase tracking-wider text-amber-300">
-                {isEn ? 'Starter Prompt (Copy & Paste First)' : 'Câu lệnh mồi (Dán trước khi chạy Skill)'}
+                {tx({ vi: "Câu lệnh mồi (Dán trước khi chạy Skill)", en: "Starter Prompt (Copy & Paste First)", zh: "起始提示词（请先复制并粘贴）" })}
               </span>
               <button
                 type="button"
@@ -393,7 +390,7 @@ const SkillInstallGuideSection: React.FC<{ isEn: boolean; compact?: boolean }> =
                 className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-semibold text-white"
               >
                 {copiedStarter ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
-                {copiedStarter ? (isEn ? 'Copied!' : 'Đã chép!') : isEn ? 'Copy' : 'Sao chép'}
+                {copiedStarter ? (tx({ vi: "Đã chép!", en: "Copied!", zh: "已复制！" })) : tx({ vi: "Sao chép", en: "Copy", zh: "复制" })}
               </button>
             </div>
             <p className="font-mono text-[11px] leading-relaxed text-slate-200 bg-black/40 p-3 rounded-lg border border-white/10">
@@ -408,7 +405,8 @@ const SkillInstallGuideSection: React.FC<{ isEn: boolean; compact?: boolean }> =
 
 const SkillDetailView: React.FC<{ slug: string }> = ({ slug }) => {
   const { lang, isEn } = useTranslation();
-  const skillsCatalog = useMemo(() => getLocalizedSkills(lang), [lang]);
+  const biLang: 'vi' | 'en' = lang === 'vi' ? 'vi' : 'en';
+  const skillsCatalog = useMemo(() => getLocalizedSkills(biLang), [lang]);
   const skill = skillsCatalog.find((s) => s.slug === slug);
   const [copiedPrompt, setCopiedPrompt] = useState(false);
   const [copiedCli, setCopiedCli] = useState(false);
@@ -440,15 +438,15 @@ const SkillDetailView: React.FC<{ slug: string }> = ({ slug }) => {
         offers: {
           '@type': 'Offer',
           price: '0',
-          priceCurrency: isEn ? 'USD' : 'VND',
+          priceCurrency: tx({ vi: "VND", en: "USD", zh: "USD" }),
         },
       },
       {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: isEn ? 'Home' : 'Trang chủ', item: `${SITE_ORIGIN}/` },
-          { '@type': 'ListItem', position: 2, name: isEn ? 'AI Skills Marketplace' : 'Sàn AI Skills', item: `${SITE_ORIGIN}/ai-skills/` },
+          { '@type': 'ListItem', position: 1, name: tx({ vi: "Trang chủ", en: "Home", zh: "首页" }), item: `${SITE_ORIGIN}/` },
+          { '@type': 'ListItem', position: 2, name: tx({ vi: "Sàn AI Skills", en: "AI Skills Marketplace", zh: "AI 技能市场" }), item: `${SITE_ORIGIN}/ai-skills/` },
           { '@type': 'ListItem', position: 3, name: skill.categoryName, item: `${SITE_ORIGIN}/ai-skills/` },
           { '@type': 'ListItem', position: 4, name: skill.title, item: pageUrl },
         ],
@@ -483,13 +481,11 @@ const SkillDetailView: React.FC<{ slug: string }> = ({ slug }) => {
       ? isEn
         ? `${skill.title} — VNEconomics AI Skills Marketplace`
         : `${skill.title} — Sàn AI Skills VNEconomics`
-      : isEn
-        ? 'AI Skill Not Found'
-        : 'Không tìm thấy AI Skill',
+      : tx({ vi: "Không tìm thấy AI Skill", en: "AI Skill Not Found", zh: "未找到 AI 技能" }),
     description:
       skill?.tldrAnswer ||
       skill?.shortDesc ||
-      (isEn ? 'AI Agent Skills Marketplace at VNEconomics.' : 'Sàn Skills cho AI Agents tại VNEconomics.'),
+      (tx({ vi: "Sàn Skills cho AI Agents tại VNEconomics.", en: "AI Agent Skills Marketplace at VNEconomics.", zh: "VNEconomics 上的 AI 智能体技能市场。" })),
     canonicalPath: `/ai-skills/${slug}/`,
     jsonLd: detailJsonLd,
   });
@@ -498,14 +494,14 @@ const SkillDetailView: React.FC<{ slug: string }> = ({ slug }) => {
     return (
       <div className="w-full px-4 sm:px-6 lg:px-8 py-14 text-center space-y-4">
         <h1 className="font-serif text-2xl font-bold text-ink-950 dark:text-paper-50">
-          {isEn ? 'Requested AI Skill not found' : 'Không tìm thấy AI Skill yêu cầu'}
+          {tx({ vi: "Không tìm thấy AI Skill yêu cầu", en: "Requested AI Skill not found", zh: "未找到请求的 AI 技能" })}
         </h1>
         <Link
           to="/ai-skills/"
           className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#046bd2] text-white text-sm font-semibold"
         >
           <ArrowLeft className="w-4 h-4" />{' '}
-          {isEn ? 'Back to AI Agent Skills Marketplace' : 'Quay lại Sàn Skills cho AI Agents'}
+          {tx({ vi: "Quay lại Sàn Skills cho AI Agents", en: "Back to AI Agent Skills Marketplace", zh: "返回 AI 智能体技能市场" })}
         </Link>
       </div>
     );
@@ -544,9 +540,9 @@ const SkillDetailView: React.FC<{ slug: string }> = ({ slug }) => {
     <div className="w-full px-4 sm:px-6 lg:px-8 py-6 space-y-6">
       {/* 4-level Breadcrumb */}
       <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs text-ink-500 dark:text-ink-400">
-        <Link to="/" className="hover:text-[#046bd2]">{isEn ? 'Home' : 'Trang chủ'}</Link>
+        <Link to="/" className="hover:text-[#046bd2]">{tx({ vi: "Trang chủ", en: "Home", zh: "首页" })}</Link>
         <ChevronRight className="w-3.5 h-3.5" />
-        <Link to="/ai-skills/" className="hover:text-[#046bd2]">{isEn ? 'AI Skills Marketplace' : 'Sàn AI Skills'}</Link>
+        <Link to="/ai-skills/" className="hover:text-[#046bd2]">{tx({ vi: "Sàn AI Skills", en: "AI Skills Marketplace", zh: "AI 技能市场" })}</Link>
         <ChevronRight className="w-3.5 h-3.5" />
         <span className="text-[#046bd2] font-medium">{skill.categoryName}</span>
         <ChevronRight className="w-3.5 h-3.5" />
@@ -557,19 +553,19 @@ const SkillDetailView: React.FC<{ slug: string }> = ({ slug }) => {
       <div className="rounded-2xl border border-slate-200 dark:border-ink-800 bg-white dark:bg-ink-900 p-5 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
         <div className="lg:col-span-5 space-y-4">
           <div className="rounded-xl overflow-hidden border border-slate-200 dark:border-ink-800 shadow-sm">
-            <SkillCoverVisual skill={skill} compact={false} lang={lang} />
+            <SkillCoverVisual skill={skill} compact={false} lang={lang === 'vi' ? 'vi' : 'en'} />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
             <div className="p-3.5 rounded-xl bg-sky-50 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-900 space-y-1">
               <div className="text-xs font-bold text-[#046bd2] dark:text-sky-400">
-                {isEn ? 'Practical Guidance for Using This Skill' : 'Lời khuyên thực chiến khi dùng Skill'}
+                {tx({ vi: "Lời khuyên thực chiến khi dùng Skill", en: "Practical Guidance for Using This Skill", zh: "使用此技能的实战指南" })}
               </div>
               <p className="text-xs text-ink-700 dark:text-ink-300 leading-relaxed">{skill.adviceStudent}</p>
             </div>
             <div className="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900 space-y-1">
               <div className="text-xs font-bold text-emerald-700 dark:text-emerald-400">
-                {isEn ? 'Free ($0) Access via VNE Points' : 'Mở khóa bằng VNE Points (0đ tiền thật)'}
+                {tx({ vi: "Mở khóa bằng VNE Points (0đ tiền thật)", en: "Free ($0) Access via VNE Points", zh: "使用 VNE 积分零成本（¥0）访问" })}
               </div>
               <p className="text-xs text-ink-700 dark:text-ink-300 leading-relaxed">{skill.benefitNote}</p>
             </div>
@@ -581,7 +577,7 @@ const SkillDetailView: React.FC<{ slug: string }> = ({ slug }) => {
             {skill.isAcademicEEAT && (
               <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 text-[11px] font-bold">
                 <ShieldCheck className="w-3.5 h-3.5" />{' '}
-                {isEn ? 'EEAT Verified • VNEconomics Standard' : 'Thẩm định EEAT • Chuẩn VNEconomics'}
+                {tx({ vi: "Thẩm định EEAT • Chuẩn VNEconomics", en: "EEAT Verified • VNEconomics Standard", zh: "EEAT 认证 • VNEconomics 标准" })}
               </span>
             )}
             <span className="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-ink-800 text-ink-700 dark:text-ink-300 text-[11px] font-semibold">
@@ -601,11 +597,11 @@ const SkillDetailView: React.FC<{ slug: string }> = ({ slug }) => {
 
             {/* AEO / GEO Direct-Answer TL;DR Box */}
             <section
-              aria-label={isEn ? 'Quick Summary (TL;DR)' : 'Tóm tắt nhanh (TL;DR)'}
+              aria-label={tx({ vi: "Tóm tắt nhanh (TL;DR)", en: "Quick Summary (TL;DR)", zh: "快速摘要 (TL;DR)" })}
               className="p-3.5 rounded-xl bg-slate-50 dark:bg-ink-950 border-l-4 border-[#046bd2] space-y-1"
             >
               <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#046bd2] dark:text-sky-400">
-                {isEn ? 'TL;DR — Direct Answer' : 'Tóm tắt nhanh (TL;DR — Chuẩn AEO/GEO)'}
+                {tx({ vi: "Tóm tắt nhanh (TL;DR — Chuẩn AEO/GEO)", en: "TL;DR — Direct Answer", zh: "TL;DR — 直接回答" })}
               </div>
               <p className="text-xs sm:text-sm text-ink-800 dark:text-paper-100 leading-relaxed font-medium">
                 {skill.tldrAnswer}
@@ -619,7 +615,7 @@ const SkillDetailView: React.FC<{ slug: string }> = ({ slug }) => {
           <div className="rounded-xl border border-slate-200 dark:border-ink-800 overflow-hidden text-xs">
             <div className="grid grid-cols-3 border-b border-slate-200 dark:border-ink-800">
               <div className="p-3 bg-slate-50 dark:bg-ink-950 font-semibold text-ink-600 dark:text-ink-400">
-                {isEn ? 'Unlock Cost' : 'Chi phí mở khóa'}
+                {tx({ vi: "Chi phí mở khóa", en: "Unlock Cost", zh: "解锁费用" })}
               </div>
               <div className="col-span-2 p-3 font-bold text-emerald-700 dark:text-emerald-400">
                 {isEn
@@ -629,7 +625,7 @@ const SkillDetailView: React.FC<{ slug: string }> = ({ slug }) => {
             </div>
             <div className="grid grid-cols-3 border-b border-slate-200 dark:border-ink-800">
               <div className="p-3 bg-slate-50 dark:bg-ink-950 font-semibold text-ink-600 dark:text-ink-400">
-                {isEn ? 'Author / Publisher' : 'Tác giả / Tổ chức'}
+                {tx({ vi: "Tác giả / Tổ chức", en: "Author / Publisher", zh: "作者 / 发布方" })}
               </div>
               <div className="col-span-2 p-3 font-semibold text-ink-900 dark:text-paper-100">
                 {skill.authorOrg}
@@ -637,7 +633,7 @@ const SkillDetailView: React.FC<{ slug: string }> = ({ slug }) => {
             </div>
             <div className="grid grid-cols-3 border-b border-slate-200 dark:border-ink-800">
               <div className="p-3 bg-slate-50 dark:bg-ink-950 font-semibold text-ink-600 dark:text-ink-400">
-                {isEn ? 'License & Format' : 'Giấy phép & Định dạng'}
+                {tx({ vi: "Giấy phép & Định dạng", en: "License & Format", zh: "许可证与格式" })}
               </div>
               <div className="col-span-2 p-3 text-ink-900 dark:text-paper-100">
                 {skill.license} • {skill.formatLabel}
@@ -645,15 +641,15 @@ const SkillDetailView: React.FC<{ slug: string }> = ({ slug }) => {
             </div>
             <div className="grid grid-cols-3 border-b border-slate-200 dark:border-ink-800">
               <div className="p-3 bg-slate-50 dark:bg-ink-950 font-semibold text-ink-600 dark:text-ink-400">
-                {isEn ? 'Difficulty Level' : 'Độ khó tiếp cận'}
+                {tx({ vi: "Độ khó tiếp cận", en: "Difficulty Level", zh: "难度级别" })}
               </div>
               <div className="col-span-2 p-3 text-ink-900 dark:text-paper-100">
-                {SKILL_DIFFICULTY_LABELS[lang][skill.difficulty] || skill.difficulty}
+                {SKILL_DIFFICULTY_LABELS[lang === 'vi' ? 'vi' : 'en'][skill.difficulty] || skill.difficulty}
               </div>
             </div>
             <div className="grid grid-cols-3 border-b border-slate-200 dark:border-ink-800">
               <div className="p-3 bg-slate-50 dark:bg-ink-950 font-semibold text-ink-600 dark:text-ink-400">
-                {isEn ? 'Supported AI Agents' : 'AI Agents hỗ trợ'}
+                {tx({ vi: "AI Agents hỗ trợ", en: "Supported AI Agents", zh: "支持的 AI 智能体" })}
               </div>
               <div className="col-span-2 p-3 text-ink-900 dark:text-paper-100">
                 {skill.compatibleAgents.join(', ')}
@@ -661,7 +657,7 @@ const SkillDetailView: React.FC<{ slug: string }> = ({ slug }) => {
             </div>
             <div className="grid grid-cols-3">
               <div className="p-3 bg-slate-50 dark:bg-ink-950 font-semibold text-ink-600 dark:text-ink-400">
-                {isEn ? 'Optimized Language' : 'Ngôn ngữ tối ưu'}
+                {tx({ vi: "Ngôn ngữ tối ưu", en: "Optimized Language", zh: "优化语言" })}
               </div>
               <div className="col-span-2 p-3 text-ink-900 dark:text-paper-100">{skill.languageLabel}</div>
             </div>
@@ -692,7 +688,7 @@ const SkillDetailView: React.FC<{ slug: string }> = ({ slug }) => {
                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#046bd2] hover:bg-[#0356aa] text-white text-sm font-bold shadow-sm transition-colors"
                   >
                     <Download className="w-4 h-4" />
-                    {isEn ? 'Download Skill Package (.zip)' : 'Tải Gói Skill (.zip)'}
+                    {tx({ vi: "Tải Gói Skill (.zip)", en: "Download Skill Package (.zip)", zh: "下载技能包 (.zip)" })}
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 )}
@@ -704,7 +700,7 @@ const SkillDetailView: React.FC<{ slug: string }> = ({ slug }) => {
                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#046bd2] hover:bg-[#0356aa] text-white text-sm font-bold shadow-sm transition-colors"
                   >
                     <ExternalLink className="w-4 h-4" />
-                    {isEn ? 'Open Official GitHub Source' : 'Truy cập Kho gốc GitHub'}
+                    {tx({ vi: "Truy cập Kho gốc GitHub", en: "Open Official GitHub Source", zh: "打开官方 GitHub 源码" })}
                   </a>
                 )}
                 {!resolvedZipUrl && (
@@ -714,7 +710,7 @@ const SkillDetailView: React.FC<{ slug: string }> = ({ slug }) => {
                     className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-[#046bd2] text-[#046bd2] dark:text-sky-400 text-sm font-bold hover:bg-sky-50 dark:hover:bg-sky-950/30 transition-colors"
                   >
                     <Download className="w-4 h-4" />
-                    {isEn ? 'Download Starter SKILL.md' : 'Tải SKILL.md Tóm tắt'}
+                    {tx({ vi: "Tải SKILL.md Tóm tắt", en: "Download Starter SKILL.md", zh: "下载起始 SKILL.md" })}
                   </button>
                 )}
               </>
@@ -734,7 +730,7 @@ const SkillDetailView: React.FC<{ slug: string }> = ({ slug }) => {
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-ink-700 bg-slate-50 dark:bg-ink-800 text-ink-900 dark:text-paper-100 text-sm font-semibold hover:border-[#046bd2]"
             >
               <KeyRound className="w-4 h-4 text-editorial-teal" />
-              {isEn ? 'Test with Personal AI' : 'Chạy thử với Trợ lý AI'}
+              {tx({ vi: "Chạy thử với Trợ lý AI", en: "Test with Personal AI", zh: "用个人 AI 助手测试" })}
             </Link>
           </div>
 
@@ -751,10 +747,10 @@ const SkillDetailView: React.FC<{ slug: string }> = ({ slug }) => {
               {!unlocked && (
                 <span className="inline-flex items-center gap-2">
                   <Link to="/luyen-tap/" className="underline font-bold text-[#046bd2]">
-                    {isEn ? 'Practice to earn VNE' : 'Luyện tập kiếm VNE'}
+                    {tx({ vi: "Luyện tập kiếm VNE", en: "Practice to earn VNE", zh: "练习赚取 VNE" })}
                   </Link>
                   <Link to="/tai-khoan/" className="underline font-bold text-[#046bd2]">
-                    {isEn ? 'Register account' : 'Đăng ký tài khoản'}
+                    {tx({ vi: "Đăng ký tài khoản", en: "Register account", zh: "注册账户" })}
                   </Link>
                 </span>
               )}
@@ -767,7 +763,7 @@ const SkillDetailView: React.FC<{ slug: string }> = ({ slug }) => {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
         <div className="rounded-xl border border-slate-200 dark:border-ink-800 bg-white dark:bg-ink-900 p-5 space-y-2.5">
           <h2 className="font-serif text-lg font-bold text-ink-950 dark:text-paper-50">
-            {isEn ? 'Real-World Applications' : 'Ứng dụng thực tế'}
+            {tx({ vi: "Ứng dụng thực tế", en: "Real-World Applications", zh: "实际应用" })}
           </h2>
           <ul className="space-y-2 text-xs text-ink-700 dark:text-ink-300 leading-relaxed list-disc pl-4">
             {skill.useCases.map((item) => (
@@ -778,7 +774,7 @@ const SkillDetailView: React.FC<{ slug: string }> = ({ slug }) => {
 
         <div className="rounded-xl border border-slate-200 dark:border-ink-800 bg-white dark:bg-ink-900 p-5 space-y-2.5">
           <h2 className="font-serif text-lg font-bold text-emerald-700 dark:text-emerald-400">
-            {isEn ? 'Key Strengths' : 'Ưu điểm nổi bật'}
+            {tx({ vi: "Ưu điểm nổi bật", en: "Key Strengths", zh: "核心优势" })}
           </h2>
           <ul className="space-y-2 text-xs text-ink-700 dark:text-ink-300 leading-relaxed list-disc pl-4">
             {skill.pros.map((item) => (
@@ -789,7 +785,7 @@ const SkillDetailView: React.FC<{ slug: string }> = ({ slug }) => {
 
         <div className="rounded-xl border border-slate-200 dark:border-ink-800 bg-white dark:bg-ink-900 p-5 space-y-2.5">
           <h2 className="font-serif text-lg font-bold text-amber-700 dark:text-amber-400">
-            {isEn ? 'Limitations to Note' : 'Giới hạn cần lưu ý'}
+            {tx({ vi: "Giới hạn cần lưu ý", en: "Limitations to Note", zh: "注意事项" })}
           </h2>
           <ul className="space-y-2 text-xs text-ink-700 dark:text-ink-300 leading-relaxed list-disc pl-4">
             {skill.limits.map((item) => (
@@ -809,9 +805,7 @@ const SkillDetailView: React.FC<{ slug: string }> = ({ slug }) => {
               : `Mở khóa bằng ${skillCost} VNE Points để nhận link tải / nguồn gốc GitHub, lệnh cài & prompt mẫu`}
           </h2>
           <p className="text-xs sm:text-sm text-ink-600 dark:text-ink-400 max-w-xl mx-auto">
-            {isEn
-              ? 'Default balance is 10 VNE Points (resets to 100 VNE daily). Register an account and practice in the Arena to earn extra VNE Points into your wallet ($0 real money).'
-              : 'Mặc định bạn có 10 VNE Points (tự động reset 100 VNE mỗi ngày). Đăng ký tài khoản và tham gia luyện tập để kiếm thêm VNE Points vào ví (0đ tiền thật).'}
+            {tx({ vi: "Mặc định bạn có 10 VNE Points (tự động reset 100 VNE mỗi ngày). Đăng ký tài khoản và tham gia luyện tập để kiếm thêm VNE Points vào ví (0đ tiền thật).", en: "Default balance is 10 VNE Points (resets to 100 VNE daily). Register an account and practice in the Arena to earn extra VNE Points into your wallet ($0 real money).", zh: "默认余额为 10 VNE 积分（每日自动重置为 100 VNE）。注册账户并在实战竞技场中练习，即可将更多 VNE 积分赚入钱包（零成本（¥0））。" })}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
             <button
@@ -826,7 +820,7 @@ const SkillDetailView: React.FC<{ slug: string }> = ({ slug }) => {
               to="/luyen-tap/"
               className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-ink-700 bg-white dark:bg-ink-900 text-xs sm:text-sm font-semibold hover:border-[#046bd2]"
             >
-              {isEn ? 'Practice for VNE' : 'Luyện tập kiếm VNE'}
+              {tx({ vi: "Luyện tập kiếm VNE", en: "Practice for VNE", zh: "练习赚取 VNE" })}
             </Link>
           </div>
         </div>
@@ -835,7 +829,7 @@ const SkillDetailView: React.FC<{ slug: string }> = ({ slug }) => {
           <div className="lg:col-span-5 rounded-xl border border-slate-200 dark:border-ink-800 bg-white dark:bg-ink-900 p-5 space-y-3">
             <div className="flex items-center justify-between">
               <h2 className="font-serif text-lg font-bold text-ink-950 dark:text-paper-50">
-                {isEn ? 'Quick Activation Flow' : 'Quy trình kích hoạt nhanh'}
+                {tx({ vi: "Quy trình kích hoạt nhanh", en: "Quick Activation Flow", zh: "快速激活流程" })}
               </h2>
               <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-slate-100 dark:bg-ink-800 text-ink-500">
                 HowTo
@@ -855,7 +849,7 @@ const SkillDetailView: React.FC<{ slug: string }> = ({ slug }) => {
             {skill.installCommand && (
               <div className="pt-3 border-t border-slate-200 dark:border-ink-800 space-y-2">
                 <div className="text-[11px] font-bold uppercase tracking-wider text-ink-500">
-                  {isEn ? 'CLI Install Command' : 'Lệnh cài đặt nhanh (CLI)'}
+                  {tx({ vi: "Lệnh cài đặt nhanh (CLI)", en: "CLI Install Command", zh: "CLI 安装命令" })}
                 </div>
                 <div className="flex items-center justify-between gap-2 bg-slate-900 text-emerald-300 rounded-lg px-3 py-2 font-mono text-[11px]">
                   <span className="truncate">{skill.installCommand}</span>
@@ -864,7 +858,7 @@ const SkillDetailView: React.FC<{ slug: string }> = ({ slug }) => {
                     onClick={handleCopyCli}
                     className="shrink-0 px-2 py-1 rounded bg-white/10 hover:bg-white/20 text-white text-[10px] font-sans font-semibold"
                   >
-                    {copiedCli ? (isEn ? 'Copied!' : 'Đã chép!') : isEn ? 'Copy' : 'Chép'}
+                    {copiedCli ? (tx({ vi: "Đã chép!", en: "Copied!", zh: "已复制！" })) : tx({ vi: "Chép", en: "Copy", zh: "复制" })}
                   </button>
                 </div>
               </div>
@@ -875,7 +869,7 @@ const SkillDetailView: React.FC<{ slug: string }> = ({ slug }) => {
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-300">
                 <Terminal className="w-4 h-4" />
-                {isEn ? 'Sample Skill Activation Prompt / Command' : 'Mẫu Câu lệnh / Prompt Kích hoạt Skill'}
+                {tx({ vi: "Mẫu Câu lệnh / Prompt Kích hoạt Skill", en: "Sample Skill Activation Prompt / Command", zh: "示例技能激活提示词 / 命令" })}
               </div>
               <button
                 type="button"
@@ -883,7 +877,7 @@ const SkillDetailView: React.FC<{ slug: string }> = ({ slug }) => {
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold text-white transition-colors"
               >
                 {copiedPrompt ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-                {copiedPrompt ? (isEn ? 'Copied!' : 'Đã sao chép!') : isEn ? 'Copy' : 'Sao chép'}
+                {copiedPrompt ? (tx({ vi: "Đã sao chép!", en: "Copied!", zh: "已复制！" })) : tx({ vi: "Sao chép", en: "Copy", zh: "复制" })}
               </button>
             </div>
             <pre className="whitespace-pre-wrap font-mono text-xs leading-relaxed text-slate-200 bg-black/35 rounded-xl p-4 border border-white/10">
@@ -902,7 +896,7 @@ const SkillDetailView: React.FC<{ slug: string }> = ({ slug }) => {
           <div className="flex items-center gap-2">
             <HelpCircle className="w-5 h-5 text-[#046bd2]" />
             <h2 className="font-serif text-xl font-bold text-ink-950 dark:text-paper-50">
-              {isEn ? 'Frequently Asked Questions (FAQ)' : 'Câu hỏi thường gặp về Skill này (FAQ)'}
+              {tx({ vi: "Câu hỏi thường gặp về Skill này (FAQ)", en: "Frequently Asked Questions (FAQ)", zh: "常见问题（FAQ）" })}
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -924,10 +918,10 @@ const SkillDetailView: React.FC<{ slug: string }> = ({ slug }) => {
         <section className="space-y-4 pt-2">
           <div className="flex items-center justify-between">
             <h2 className="font-serif text-xl font-bold text-ink-950 dark:text-paper-50">
-              {isEn ? 'Related AI Skills' : 'AI Skills cùng chuyên mục'}
+              {tx({ vi: "AI Skills cùng chuyên mục", en: "Related AI Skills", zh: "相关 AI 技能" })}
             </h2>
             <Link to="/ai-skills/" className="text-xs font-semibold text-[#046bd2] hover:underline">
-              {isEn ? 'View all →' : 'Xem tất cả →'}
+              {tx({ vi: "Xem tất cả →", en: "View all →", zh: "查看全部 →" })}
             </Link>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
@@ -937,7 +931,7 @@ const SkillDetailView: React.FC<{ slug: string }> = ({ slug }) => {
                 to={`/ai-skills/${rel.slug}/`}
                 className="group rounded-xl border border-slate-200/90 dark:border-ink-800 bg-white dark:bg-ink-900 overflow-hidden hover:border-[#046bd2] transition-all flex flex-col"
               >
-                <SkillCoverVisual skill={rel} lang={lang} />
+                <SkillCoverVisual skill={rel} lang={lang === 'vi' ? 'vi' : 'en'} />
                 <div className="p-3.5 space-y-1.5">
                   <div className="text-[10px] font-bold text-[#046bd2] truncate">{rel.categoryName}</div>
                   <h3 className="text-xs sm:text-sm font-extrabold text-ink-950 dark:text-paper-50 group-hover:text-[#046bd2] line-clamp-1">
@@ -956,10 +950,11 @@ const SkillDetailView: React.FC<{ slug: string }> = ({ slug }) => {
 
 export const SkillsMarketplacePage: React.FC = () => {
   const { lang, isEn } = useTranslation();
-  const costLabels = COST_LABELS_MAP[lang];
-  const skillsCatalog = useMemo(() => getLocalizedSkills(lang), [lang]);
-  const skillCategories = useMemo(() => getLocalizedSkillCategories(lang), [lang]);
-  const marketplaceFaqs = MARKETPLACE_FAQS[lang];
+  const biLang: 'vi' | 'en' = lang === 'vi' ? 'vi' : 'en';
+  const costLabels = COST_LABELS_MAP[biLang];
+  const skillsCatalog = useMemo(() => getLocalizedSkills(biLang), [lang]);
+  const skillCategories = useMemo(() => getLocalizedSkillCategories(biLang), [lang]);
+  const marketplaceFaqs = MARKETPLACE_FAQS[biLang];
 
   const location = useLocation();
   const slugMatch = location.pathname.match(/^\/ai-skills\/([^/]+)\/?$/);
@@ -980,10 +975,8 @@ export const SkillsMarketplacePage: React.FC = () => {
       {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
-        name: isEn ? 'AI Agents Skills Marketplace — VNEconomics' : 'Sàn Skills cho AI Agents — VNEconomics',
-        description: isEn
-          ? 'Curated library of official and top-starred SKILL.md packs for Claude Code, Antigravity, Gemini CLI & Cursor covering Q1 research, finance, Web3, SEO/GEO & Vibe Coding.'
-          : 'Kho tuyển chọn các bộ AI Skills (SKILL.md) chính chủ & top GitHub Stars cho Claude Code, Antigravity, Gemini CLI & Cursor về Nghiên cứu Q1, Khóa luận, Tài chính, Web3 & Vibe Coding.',
+        name: tx({ vi: "Sàn Skills cho AI Agents — VNEconomics", en: "AI Agents Skills Marketplace — VNEconomics", zh: "AI 技能市场 — VNEconomics" }),
+        description: tx({ vi: "Kho tuyển chọn các bộ AI Skills (SKILL.md) chính chủ & top GitHub Stars cho Claude Code, Antigravity, Gemini CLI & Cursor về Nghiên cứu Q1, Khóa luận, Tài chính, Web3 & Vibe Coding.", en: "Curated library of official and top-starred SKILL.md packs for Claude Code, Antigravity, Gemini CLI & Cursor covering Q1 research, finance, Web3, SEO/GEO & Vibe Coding.", zh: "精选官方及 GitHub 热门 SKILL.md 库，适用于 Claude Code、Antigravity、Gemini CLI 和 Cursor，涵盖 Q1 研究、金融、Web3、SEO/GEO 与 Vibe Coding。" }),
         url: `${SITE_ORIGIN}/ai-skills/`,
         mainEntity: {
           '@type': 'ItemList',
@@ -1010,12 +1003,8 @@ export const SkillsMarketplacePage: React.FC = () => {
   );
 
   useSEO({
-    title: isEn
-      ? 'AI Agents Skills Marketplace — VNEconomics'
-      : 'Sàn Skills cho AI Agents — VNEconomics Marketplace',
-    description: isEn
-      ? 'Curated library of verified SKILL.md packs (Make-in-VNE & top GitHub repositories) for Claude Code, Antigravity, Gemini CLI & Cursor covering Q1 research, finance, Web3 & Vibe Coding.'
-      : 'Kho tuyển chọn bộ kỹ năng SKILL.md độc quyền Make-in-VNE và Top GitHub Stars cho Claude Code, Antigravity, Gemini CLI & Cursor về Nghiên cứu Q1, Khóa luận, Tài chính, Web3 & Vibe Coding.',
+    title: tx({ vi: "Sàn Skills cho AI Agents — VNEconomics Marketplace", en: "AI Agents Skills Marketplace — VNEconomics", zh: "AI 技能市场 — VNEconomics" }),
+    description: tx({ vi: "Kho tuyển chọn bộ kỹ năng SKILL.md độc quyền Make-in-VNE và Top GitHub Stars cho Claude Code, Antigravity, Gemini CLI & Cursor về Nghiên cứu Q1, Khóa luận, Tài chính, Web3 & Vibe Coding.", en: "Curated library of verified SKILL.md packs (Make-in-VNE & top GitHub repositories) for Claude Code, Antigravity, Gemini CLI & Cursor covering Q1 research, finance, Web3 & Vibe Coding.", zh: "精选经过验证的 SKILL.md 库（VNE 原创及顶级 GitHub 仓库），适用于 Claude Code、Antigravity、Gemini CLI 和 Cursor，涵盖 Q1 研究、毕业论文、金融、Web3 与 Vibe Coding。" }),
     canonicalPath: '/ai-skills/',
     jsonLd: activeSlug ? undefined : directoryJsonLd,
     enabled: !activeSlug,
@@ -1086,7 +1075,7 @@ export const SkillsMarketplacePage: React.FC = () => {
         <div className="w-full px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-2.5 max-w-4xl">
             <nav className="flex items-center gap-1.5 text-xs text-slate-200">
-              <Link to="/" className="hover:underline">{isEn ? 'Home' : 'Trang chủ'}</Link>
+              <Link to="/" className="hover:underline">{tx({ vi: "Trang chủ", en: "Home", zh: "首页" })}</Link>
               <ChevronRight className="w-3.5 h-3.5" />
               <span className="font-semibold text-white">
                 {isEn
@@ -1099,9 +1088,7 @@ export const SkillsMarketplacePage: React.FC = () => {
               AI AGENT SKILLS MARKETPLACE • CLAUDE • ANTIGRAVITY • CURSOR • GEMINI
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug">
-              {isEn
-                ? 'AI Agents Skills Marketplace — Verified SKILL.md Packs & Official GitHub Repos'
-                : 'Sàn Skills cho AI Agents — Kho SKILL.md Độc quyền & Top GitHub Uy tín'}
+              {tx({ vi: "Sàn Skills cho AI Agents — Kho SKILL.md Độc quyền & Top GitHub Uy tín", en: "AI Agents Skills Marketplace — Verified SKILL.md Packs & Official GitHub Repos", zh: "AI 技能市场 — 已验证的 SKILL.md 库与官方 GitHub 仓库" })}
             </h1>
             <p className="text-xs sm:text-sm text-slate-200 max-w-3xl leading-relaxed">
               {isEn ? (
@@ -1131,7 +1118,7 @@ export const SkillsMarketplacePage: React.FC = () => {
                 {skillCategories.length - 1}
               </div>
               <div className="text-[10px] font-bold uppercase tracking-wider text-slate-200 mt-0.5">
-                {isEn ? 'CATEGORIES' : 'CHUYÊN MỤC'}
+                {tx({ vi: "CHUYÊN MỤC", en: "CATEGORIES", zh: "分类" })}
               </div>
             </div>
           </div>
@@ -1150,9 +1137,9 @@ export const SkillsMarketplacePage: React.FC = () => {
             >
               <span className="inline-flex items-center gap-2">
                 <Filter className="w-4 h-4 text-[#046bd2]" />
-                {isEn ? 'AI SKILLS FILTERS' : 'BỘ LỌC SÀN AI SKILLS'}
+                {tx({ vi: "BỘ LỌC SÀN AI SKILLS", en: "AI SKILLS FILTERS", zh: "AI 技能筛选" })}
               </span>
-              <span>{mobileFilterOpen ? (isEn ? 'Hide ▲' : 'Ẩn ▲') : isEn ? 'Open ▼' : 'Mở ▼'}</span>
+              <span>{mobileFilterOpen ? (tx({ vi: "Ẩn ▲", en: "Hide ▲", zh: "收起 ▲" })) : tx({ vi: "Mở ▼", en: "Open ▼", zh: "展开 ▼" })}</span>
             </button>
           </div>
 
@@ -1162,13 +1149,13 @@ export const SkillsMarketplacePage: React.FC = () => {
               <div className="bg-white dark:bg-ink-900 border border-slate-200/90 dark:border-ink-800 p-4 rounded-xl space-y-4">
                 <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-ink-900 dark:text-paper-100">
                   <Filter className="w-3.5 h-3.5 text-[#046bd2]" />
-                  {isEn ? 'AI Skills Filters' : 'Bộ lọc Sàn AI Skills'}
+                  {tx({ vi: "Bộ lọc Sàn AI Skills", en: "AI Skills Filters", zh: "AI 技能筛选" })}
                 </div>
 
                 {/* Category List */}
                 <div className="pt-3 border-t border-slate-200 dark:border-ink-800 space-y-1.5">
                   <div className="text-[11px] font-bold uppercase tracking-wider text-ink-500 dark:text-ink-400 mb-2">
-                    {isEn ? 'Skill Categories' : 'Chuyên mục Skills'}
+                    {tx({ vi: "Chuyên mục Skills", en: "Skill Categories", zh: "技能分类" })}
                   </div>
                   {skillCategories.map((cat) => {
                     const active = selectedCategory === cat.slug;
@@ -1198,7 +1185,7 @@ export const SkillsMarketplacePage: React.FC = () => {
                 {/* Source / Origin Checkboxes */}
                 <div className="pt-3 border-t border-slate-200 dark:border-ink-800 space-y-2">
                   <div className="text-[11px] font-bold uppercase tracking-wider text-ink-500 dark:text-ink-400">
-                    {isEn ? 'Origin & Unlock' : 'Nguồn gốc & Mở khóa'}
+                    {tx({ vi: "Nguồn gốc & Mở khóa", en: "Origin & Unlock", zh: "来源与解锁" })}
                   </div>
                   {(['points', 'opensource'] as SkillCostType[]).map((c) => (
                     <label key={c} className="flex items-center gap-2 text-xs text-ink-700 dark:text-ink-300 cursor-pointer">
@@ -1216,7 +1203,7 @@ export const SkillsMarketplacePage: React.FC = () => {
                 {/* Difficulty Checkboxes */}
                 <div className="pt-3 border-t border-slate-200 dark:border-ink-800 space-y-2">
                   <div className="text-[11px] font-bold uppercase tracking-wider text-ink-500 dark:text-ink-400">
-                    {isEn ? 'Difficulty Level' : 'Mức độ tiếp cận'}
+                    {tx({ vi: "Mức độ tiếp cận", en: "Difficulty Level", zh: "难度级别" })}
                   </div>
                   {(['Cơ bản', 'Trung bình', 'Nâng cao'] as SkillDifficulty[]).map((d) => (
                     <label key={d} className="flex items-center gap-2 text-xs text-ink-700 dark:text-ink-300 cursor-pointer">
@@ -1226,7 +1213,7 @@ export const SkillsMarketplacePage: React.FC = () => {
                         onChange={() => toggleDifficulty(d)}
                         className="rounded border-slate-300 text-[#046bd2] focus:ring-[#046bd2]"
                       />
-                      <span>{SKILL_DIFFICULTY_LABELS[lang][d]}</span>
+                      <span>{SKILL_DIFFICULTY_LABELS[lang === 'vi' ? 'vi' : 'en'][d]}</span>
                     </label>
                   ))}
                 </div>
@@ -1238,12 +1225,10 @@ export const SkillsMarketplacePage: React.FC = () => {
                     className="block p-3 rounded-xl bg-slate-50 dark:bg-ink-950 border border-slate-200 dark:border-ink-800 hover:border-[#046bd2] transition-colors"
                   >
                     <div className="text-xs font-bold text-[#046bd2] dark:text-sky-400 flex items-center justify-between">
-                      {isEn ? 'Ebook & Curriculum Library' : 'Thư viện Sách & Giáo trình'} <ChevronRight className="w-3.5 h-3.5" />
+                      {tx({ vi: "Thư viện Sách & Giáo trình", en: "Ebook & Curriculum Library", zh: "电子书与课程库" })} <ChevronRight className="w-3.5 h-3.5" />
                     </div>
                     <p className="text-[11px] text-ink-500 dark:text-ink-400 mt-1">
-                      {isEn
-                        ? '59+ free ($0) Digital Economy, Blockchain, AI & Digital Marketing books.'
-                        : '60+ sách Kinh tế số, Blockchain, AI & Digital Marketing 0đ.'}
+                      {tx({ vi: "60+ sách Kinh tế số, Blockchain, AI & Digital Marketing 0đ.", en: "59+ free ($0) Digital Economy, Blockchain, AI & Digital Marketing books.", zh: "59+ 本免费（¥0）数字经济、区块链、AI 与数字营销书籍。" })}
                     </p>
                   </Link>
 
@@ -1255,9 +1240,7 @@ export const SkillsMarketplacePage: React.FC = () => {
                       Personal AI Assistant <ChevronRight className="w-3.5 h-3.5" />
                     </div>
                     <p className="text-[11px] text-ink-600 dark:text-ink-400 mt-1">
-                      {isEn
-                        ? 'Paste your own API Key to test any Skill directly in the browser.'
-                        : 'Dán API Key cá nhân để chạy thử các Skill ngay trên trình duyệt.'}
+                      {tx({ vi: "Dán API Key cá nhân để chạy thử các Skill ngay trên trình duyệt.", en: "Paste your own API Key to test any Skill directly in the browser.", zh: "粘贴您自己的 API Key，直接在浏览器中测试任意技能。" })}
                     </p>
                   </Link>
                 </div>
@@ -1278,9 +1261,7 @@ export const SkillsMarketplacePage: React.FC = () => {
                       setCurrentPage(1);
                     }}
                     placeholder={
-                      isEn
-                        ? 'Search Anthropic, Superpowers, Q1, APA 7, Cardano, SEO...'
-                        : 'Tìm Anthropic, Superpowers, Q1, APA 7, Cardano, SEO...'
+                      tx({ vi: "Tìm Anthropic, Superpowers, Q1, APA 7, Cardano, SEO...", en: "Search Anthropic, Superpowers, Q1, APA 7, Cardano, SEO...", zh: "搜索 Anthropic、Superpowers、Q1、APA 7、Cardano、SEO..." })
                     }
                     className="w-full pl-9 pr-3 py-2 rounded-lg border border-slate-200 dark:border-ink-700 bg-slate-50 dark:bg-ink-950 text-xs text-ink-900 dark:text-paper-100 focus:outline-none focus:border-[#046bd2]"
                   />
@@ -1301,12 +1282,12 @@ export const SkillsMarketplacePage: React.FC = () => {
               {/* Sort & Quick Filter Bar */}
               <div className="bg-slate-200/70 dark:bg-ink-900/90 p-3 rounded-lg flex flex-wrap items-center gap-2">
                 <span className="text-xs font-semibold text-ink-600 dark:text-ink-400 mr-1">
-                  {isEn ? 'Sort:' : 'Sắp xếp:'}
+                  {tx({ vi: "Sắp xếp:", en: "Sort:", zh: "排序：" })}
                 </span>
                 {(
                   [
-                    ['recommended', isEn ? 'Recommended' : 'Khuyên dùng'],
-                    ['az', isEn ? 'Name A–Z' : 'Tên A–Z'],
+                    ['recommended', tx({ vi: "Khuyên dùng", en: "Recommended", zh: "推荐" })],
+                    ['az', tx({ vi: "Tên A–Z", en: "Name A–Z", zh: "名称 A–Z" })],
                   ] as [SortMode, string][]
                 ).map(([mode, label]) => (
                   <button
@@ -1362,7 +1343,7 @@ export const SkillsMarketplacePage: React.FC = () => {
                 <div className="rounded-xl border border-slate-200 dark:border-ink-800 bg-white dark:bg-ink-900 p-10 text-center space-y-3">
                   <Layers className="w-10 h-10 text-ink-400 mx-auto" />
                   <p className="text-sm font-semibold text-ink-700 dark:text-ink-300">
-                    {isEn ? 'No AI Skills match the current filters.' : 'Không tìm thấy AI Skill nào khớp bộ lọc hiện tại.'}
+                    {tx({ vi: "Không tìm thấy AI Skill nào khớp bộ lọc hiện tại.", en: "No AI Skills match the current filters.", zh: "没有找到符合当前筛选条件的 AI 技能。" })}
                   </p>
                   <button
                     type="button"
@@ -1377,7 +1358,7 @@ export const SkillsMarketplacePage: React.FC = () => {
                     }}
                     className="px-4 py-2 rounded-lg bg-[#046bd2] text-white text-xs font-semibold"
                   >
-                    {isEn ? 'Reset all filters' : 'Đặt lại tất cả bộ lọc'}
+                    {tx({ vi: "Đặt lại tất cả bộ lọc", en: "Reset all filters", zh: "重置所有筛选" })}
                   </button>
                 </div>
               ) : (
@@ -1389,7 +1370,7 @@ export const SkillsMarketplacePage: React.FC = () => {
                     >
                       <Link to={`/ai-skills/${skill.slug}/`} className="block overflow-hidden">
                         <div className="group-hover:scale-[1.03] transition-transform duration-300">
-                          <SkillCoverVisual skill={skill} lang={lang} />
+                          <SkillCoverVisual skill={skill} lang={lang === 'vi' ? 'vi' : 'en'} />
                         </div>
                       </Link>
 
@@ -1431,7 +1412,7 @@ export const SkillsMarketplacePage: React.FC = () => {
                     disabled={safePage === 1}
                     onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                     className="w-9 h-9 rounded-lg border border-slate-200 dark:border-ink-800 bg-white dark:bg-ink-900 flex items-center justify-center text-xs disabled:opacity-40"
-                    aria-label={isEn ? 'Previous page' : 'Trang trước'}
+                    aria-label={tx({ vi: "Trang trước", en: "Previous page", zh: "上一页" })}
                   >
                     <ArrowLeft className="w-3.5 h-3.5" />
                   </button>
@@ -1454,7 +1435,7 @@ export const SkillsMarketplacePage: React.FC = () => {
                     disabled={safePage === totalPages}
                     onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                     className="w-9 h-9 rounded-lg border border-slate-200 dark:border-ink-800 bg-white dark:bg-ink-900 flex items-center justify-center text-xs disabled:opacity-40"
-                    aria-label={isEn ? 'Next page' : 'Trang sau'}
+                    aria-label={tx({ vi: "Trang sau", en: "Next page", zh: "下一页" })}
                   >
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
@@ -1472,7 +1453,7 @@ export const SkillsMarketplacePage: React.FC = () => {
           <div className="flex items-center gap-2">
             <HelpCircle className="w-5 h-5 text-[#046bd2]" />
             <h2 className="font-serif text-xl font-bold text-ink-950 dark:text-paper-50">
-              {isEn ? 'Frequently Asked Questions — AI Skills Marketplace' : 'Câu hỏi thường gặp về Sàn AI Skills (AEO/GEO)'}
+              {tx({ vi: "Câu hỏi thường gặp về Sàn AI Skills (AEO/GEO)", en: "Frequently Asked Questions — AI Skills Marketplace", zh: "常见问题 — AI 技能市场" })}
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

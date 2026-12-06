@@ -39,17 +39,14 @@ import {
   type OrderSide,
   type OrderType,
 } from './simExchangeService.ts';
+import { tx } from '../../core/i18n/i18nService.ts';
 
 export const CryptoExchangePage: React.FC = () => {
   const { isEn } = useTranslation();
 
   useSEO({
-    title: isEn
-      ? 'Crypto Exchange Simulator (*/VNE • 1 VNE = 1,000 VND) | VNEconomics'
-      : 'Sàn Giao dịch Crypto Mô phỏng (*/VNE • 1 VNE = 1.000 VNĐ) | VNEconomics',
-    description: isEn
-      ? 'Trade ADA/VNE, BTC/VNE, ETH/VNE, SOL/VNE with real-time Binance WebSocket prices, Order Book, Limit & TP/SL orders using VNE Points.'
-      : 'Giao dịch ADA/VNE, BTC/VNE, ETH/VNE, SOL/VNE với giá Binance WebSocket realtime, Sổ lệnh, Limit & TP/SL bằng VNE Points.',
+    title: tx({ vi: "Sàn Giao dịch Crypto Mô phỏng (*/VNE • 1 VNE = 1.000 VNĐ) | VNEconomics", en: "Crypto Exchange Simulator (*/VNE • 1 VNE = 1,000 VND) | VNEconomics", zh: "加密货币交易所模拟器 (*/VNE • 1 VNE = 1,000 VND) | VNEconomics" }),
+    description: tx({ vi: "Giao dịch ADA/VNE, BTC/VNE, ETH/VNE, SOL/VNE với giá Binance WebSocket realtime, Sổ lệnh, Limit & TP/SL bằng VNE Points.", en: "Trade ADA/VNE, BTC/VNE, ETH/VNE, SOL/VNE with real-time Binance WebSocket prices, Order Book, Limit & TP/SL orders using VNE Points.", zh: "使用 VNE 积分通过 Binance 实时 WebSocket 价格、订单簿、限价及止盈止损单交易 ADA/VNE、BTC/VNE、ETH/VNE、SOL/VNE。" }),
     canonicalPath: '/mo-phong/san-crypto/',
   });
 
@@ -186,18 +183,18 @@ export const CryptoExchangePage: React.FC = () => {
               to="/learn-and-earn/"
               className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] font-bold"
             >
-              <ArrowLeft className="w-3.5 h-3.5" /> {isEn ? 'Sim Hub' : 'Trung tâm Mô phỏng'}
+              <ArrowLeft className="w-3.5 h-3.5" /> {tx({ vi: "Trung tâm Mô phỏng", en: "Sim Hub", zh: "模拟中心" })}
             </Link>
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-[11px] font-bold text-emerald-200">
               <span className={`w-2 h-2 rounded-full ${wsLive ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}`} />
               {wsLive ? 'BINANCE WEBSOCKET LIVE' : 'LIVE SNAPSHOT'}
             </span>
             <span className="px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-200 text-[11px] font-bold">
-              1 VNE = {VNE_PEG_VND.toLocaleString('en-US')} {isEn ? 'VND' : 'VNĐ'}
+              1 VNE = {VNE_PEG_VND.toLocaleString('en-US')} {tx({ vi: "VNĐ", en: "VND", zh: "VND" })}
             </span>
           </div>
           <h1 className="font-serif text-2xl sm:text-3xl font-bold">
-            {isEn ? 'Crypto Exchange Simulator (*/VNE)' : 'Sàn Giao dịch Crypto Mô phỏng (*/VNE)'}
+            {tx({ vi: "Sàn Giao dịch Crypto Mô phỏng (*/VNE)", en: "Crypto Exchange Simulator (*/VNE)", zh: "加密货币交易所模拟器 (*/VNE)" })}
           </h1>
           <p className="text-xs text-sky-100">
             {isEn
@@ -208,13 +205,13 @@ export const CryptoExchangePage: React.FC = () => {
 
         <div className="flex flex-wrap items-center gap-3 shrink-0">
           <div className="px-4 py-2.5 rounded-xl bg-white/10 border border-white/15">
-            <div className="text-[10px] text-sky-100/80">{isEn ? 'VNE Balance' : 'Ví VNE khả dụng'}</div>
+            <div className="text-[10px] text-sky-100/80">{tx({ vi: "Ví VNE khả dụng", en: "VNE Balance", zh: "VNE 余额" })}</div>
             <div className="text-xl font-extrabold tabular-nums text-amber-300 inline-flex items-center gap-1">
               <Coins className="w-4 h-4" /> {points} VNE
             </div>
           </div>
           <div className="px-4 py-2.5 rounded-xl bg-white/10 border border-white/15">
-            <div className="text-[10px] text-sky-100/80">{isEn ? 'Today Profit' : 'Lãi hôm nay'}</div>
+            <div className="text-[10px] text-sky-100/80">{tx({ vi: "Lãi hôm nay", en: "Today Profit", zh: "今日盈利" })}</div>
             <div className="text-xl font-extrabold tabular-nums text-emerald-300">
               {Math.round(todayProfit)}/{DAILY_EXCHANGE_PROFIT_CAP_VNE}
             </div>
@@ -223,7 +220,7 @@ export const CryptoExchangePage: React.FC = () => {
             to="/mo-phong/san-chung-khoan/"
             className="px-3.5 py-2.5 rounded-xl bg-white text-ink-950 text-xs font-bold hover:bg-sky-50"
           >
-            {isEn ? 'Switch to Stock Exchange →' : 'Sang Sàn Chứng khoán →'}
+            {tx({ vi: "Sang Sàn Chứng khoán →", en: "Switch to Stock Exchange →", zh: "切换至股票交易所 →" })}
           </Link>
         </div>
       </section>
@@ -272,7 +269,7 @@ export const CryptoExchangePage: React.FC = () => {
           <span>{notice.msg}</span>
           {!notice.ok && (
             <Link to="/mo-phong/testnet-swap/" className="underline font-bold text-[#146EBE]">
-              {isEn ? 'Swap Testnet → VNE' : 'Nạp thêm VNE từ Testnet →'}
+              {tx({ vi: "Nạp thêm VNE từ Testnet →", en: "Swap Testnet → VNE", zh: "测试网 → VNE 兑换" })}
             </Link>
           )}
         </div>
@@ -297,7 +294,7 @@ export const CryptoExchangePage: React.FC = () => {
           </div>
           <iframe
             title={`TradingView ${activePair.pairLabel}`}
-            src={`https://s.tradingview.com/widgetembed/?symbol=${encodeURIComponent(activePair.tvSymbol)}&interval=60&theme=light&style=1&locale=${isEn ? 'en' : 'vi_VN'}`}
+            src={`https://s.tradingview.com/widgetembed/?symbol=${encodeURIComponent(activePair.tvSymbol)}&interval=60&theme=light&style=1&locale=${tx({ vi: "vi_VN", en: "en", zh: "zh" })}`}
             className="w-full h-[430px] rounded-xl border border-paper-200 dark:border-ink-800"
             loading="lazy"
           />
@@ -308,7 +305,7 @@ export const CryptoExchangePage: React.FC = () => {
           <div className="flex items-center justify-between gap-2">
             <h2 className="font-bold text-xs uppercase tracking-wider text-ink-500 flex items-center gap-1.5">
               <Layers className="w-4 h-4 text-[#146EBE]" />
-              {isEn ? 'MM Order Book (VNE)' : 'Sổ lệnh Market Maker'}
+              {tx({ vi: "Sổ lệnh Market Maker", en: "MM Order Book (VNE)", zh: "做市商订单簿 (VNE)" })}
             </h2>
             <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-500/15 text-[#146EBE] tabular-nums">
               Spread: {mmQuote.spreadPct}%
@@ -316,8 +313,8 @@ export const CryptoExchangePage: React.FC = () => {
           </div>
           <div className="space-y-1 text-xs tabular-nums">
             <div className="flex justify-between text-[11px] text-ink-400 pb-1 border-b border-paper-200 dark:border-ink-800">
-              <span>{isEn ? 'Price (VNE)' : 'Giá (VNE)'}</span>
-              <span>{isEn ? 'Depth (VNE)' : 'Thanh khoản'}</span>
+              <span>{tx({ vi: "Giá (VNE)", en: "Price (VNE)", zh: "价格 (VNE)" })}</span>
+              <span>{tx({ vi: "Thanh khoản", en: "Depth (VNE)", zh: "深度 (VNE)" })}</span>
             </div>
             {mmQuote.asks.map((a, idx) => (
               <button
@@ -357,7 +354,7 @@ export const CryptoExchangePage: React.FC = () => {
             ))}
           </div>
           <div className="text-[11px] text-ink-500 pt-1">
-            {isEn ? 'Limit orders earn +0.02% Maker Rebate.' : 'Lệnh Limit được hoàn phí Maker +0.02%.'}
+            {tx({ vi: "Lệnh Limit được hoàn phí Maker +0.02%.", en: "Limit orders earn +0.02% Maker Rebate.", zh: "限价单可赚取 +0.02% 做市商返佣。" })}
           </div>
         </section>
 
@@ -370,14 +367,14 @@ export const CryptoExchangePage: React.FC = () => {
                 onClick={() => setSide('long')}
                 className={`py-2 rounded-lg font-bold transition-colors ${side === 'long' ? 'bg-emerald-600 text-white' : 'text-ink-600 dark:text-ink-300'}`}
               >
-                {isEn ? 'Buy / Long' : 'Mua / Long'}
+                {tx({ vi: "Mua / Long", en: "Buy / Long", zh: "买入 / 做多" })}
               </button>
               <button
                 type="button"
                 onClick={() => setSide('short')}
                 className={`py-2 rounded-lg font-bold transition-colors ${side === 'short' ? 'bg-rose-600 text-white' : 'text-ink-600 dark:text-ink-300'}`}
               >
-                {isEn ? 'Sell / Short' : 'Bán / Short'}
+                {tx({ vi: "Bán / Short", en: "Sell / Short", zh: "卖出 / 做空" })}
               </button>
             </div>
 
@@ -415,7 +412,7 @@ export const CryptoExchangePage: React.FC = () => {
 
             {orderType === 'limit' && (
               <div>
-                <label className="font-semibold block mb-1">{isEn ? 'Limit Price (VNE)' : 'Giá đặt chờ Limit (VNE)'}</label>
+                <label className="font-semibold block mb-1">{tx({ vi: "Giá đặt chờ Limit (VNE)", en: "Limit Price (VNE)", zh: "限价 (VNE)" })}</label>
                 <input
                   type="number"
                   step="any"
@@ -429,8 +426,8 @@ export const CryptoExchangePage: React.FC = () => {
 
             <div>
               <div className="flex justify-between mb-1">
-                <label className="font-semibold">{isEn ? 'Order Margin (VNE)' : 'Số vốn vào lệnh (VNE)'}</label>
-                <span className="text-ink-500 tabular-nums">{isEn ? 'Avail:' : 'Có:'} {points} VNE</span>
+                <label className="font-semibold">{tx({ vi: "Số vốn vào lệnh (VNE)", en: "Order Margin (VNE)", zh: "订单保证金 (VNE)" })}</label>
+                <span className="text-ink-500 tabular-nums">{tx({ vi: "Có:", en: "Avail:", zh: "可用：" })} {points} VNE</span>
               </div>
               <input
                 type="number"
@@ -461,7 +458,7 @@ export const CryptoExchangePage: React.FC = () => {
                   step="any"
                   value={tpPriceVne}
                   onChange={(e) => setTpPriceVne(e.target.value)}
-                  placeholder={isEn ? 'Optional' : 'Tùy chọn'}
+                  placeholder={tx({ vi: "Tùy chọn", en: "Optional", zh: "可选" })}
                   className="w-full px-2.5 py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950 tabular-nums"
                 />
               </div>
@@ -472,7 +469,7 @@ export const CryptoExchangePage: React.FC = () => {
                   step="any"
                   value={slPriceVne}
                   onChange={(e) => setSlPriceVne(e.target.value)}
-                  placeholder={isEn ? 'Optional' : 'Tùy chọn'}
+                  placeholder={tx({ vi: "Tùy chọn", en: "Optional", zh: "可选" })}
                   className="w-full px-2.5 py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950 tabular-nums"
                 />
               </div>
@@ -480,15 +477,15 @@ export const CryptoExchangePage: React.FC = () => {
 
             <div className="p-2.5 rounded-xl bg-paper-100 dark:bg-ink-950 border border-paper-200 dark:border-ink-800 space-y-1 text-[11px] tabular-nums">
               <div className="flex justify-between">
-                <span className="text-ink-500">{isEn ? 'Position Size:' : 'Quy mô vị thế:'}</span>
+                <span className="text-ink-500">{tx({ vi: "Quy mô vị thế:", en: "Position Size:", zh: "仓位大小：" })}</span>
                 <strong>{(marginVne * leverage).toLocaleString('en-US')} VNE ({leverage}x)</strong>
               </div>
               <div className="flex justify-between">
-                <span className="text-ink-500">{isEn ? 'Est. Exec Price (MM):' : 'Giá khớp dự kiến (MM):'}</span>
+                <span className="text-ink-500">{tx({ vi: "Giá khớp dự kiến (MM):", en: "Est. Exec Price (MM):", zh: "预估执行价 (MM)：" })}</span>
                 <strong>{mmExec.execPriceVne.toLocaleString('en-US')} VNE</strong>
               </div>
               <div className="flex justify-between">
-                <span className="text-ink-500">{isEn ? 'Order Book Slippage:' : 'Trượt giá (Slippage):'}</span>
+                <span className="text-ink-500">{tx({ vi: "Trượt giá (Slippage):", en: "Order Book Slippage:", zh: "滑点：" })}</span>
                 <strong className={mmExec.slippagePct > 0.15 ? 'text-amber-600' : 'text-emerald-600'}>
                   {orderType === 'limit' ? '0% (+0.02% Maker Rebate)' : `${mmExec.slippagePct}% (${mmExec.levelsSwept} lvl)`}
                 </strong>
@@ -547,21 +544,21 @@ export const CryptoExchangePage: React.FC = () => {
         {activeTab === 'positions' && (
           positions.length === 0 ? (
             <div className="text-xs text-ink-500 py-4 text-center">
-              {isEn ? 'No open Crypto positions yet. Place an order above to start!' : 'Chưa có vị thế Crypto nào đang mở. Hãy đặt lệnh phía trên!'}
+              {tx({ vi: "Chưa có vị thế Crypto nào đang mở. Hãy đặt lệnh phía trên!", en: "No open Crypto positions yet. Place an order above to start!", zh: "暂无加密货币持仓。在上方下单即可开始！" })}
             </div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-xs text-left tabular-nums">
                 <thead>
                   <tr className="border-b border-paper-200 dark:border-ink-800 text-ink-500">
-                    <th className="py-2">{isEn ? 'Pair' : 'Cặp'}</th>
-                    <th className="py-2">{isEn ? 'Side' : 'Hướng'}</th>
-                    <th className="py-2 text-right">{isEn ? 'Margin' : 'Vốn'}</th>
-                    <th className="py-2 text-right">{isEn ? 'Entry (VNE)' : 'Giá vào'}</th>
-                    <th className="py-2 text-right">{isEn ? 'Mark (VNE)' : 'Giá hiện tại'}</th>
-                    <th className="py-2 text-right">{isEn ? 'Liq. Price' : 'Giá thanh lý'}</th>
-                    <th className="py-2 text-right">{isEn ? 'Unrealized PnL' : 'Lời / Lỗ tạm tính'}</th>
-                    <th className="py-2 text-right">{isEn ? 'Action' : 'Thao tác'}</th>
+                    <th className="py-2">{tx({ vi: "Cặp", en: "Pair", zh: "交易对" })}</th>
+                    <th className="py-2">{tx({ vi: "Hướng", en: "Side", zh: "方向" })}</th>
+                    <th className="py-2 text-right">{tx({ vi: "Vốn", en: "Margin", zh: "保证金" })}</th>
+                    <th className="py-2 text-right">{tx({ vi: "Giá vào", en: "Entry (VNE)", zh: "开仓价 (VNE)" })}</th>
+                    <th className="py-2 text-right">{tx({ vi: "Giá hiện tại", en: "Mark (VNE)", zh: "标记价 (VNE)" })}</th>
+                    <th className="py-2 text-right">{tx({ vi: "Giá thanh lý", en: "Liq. Price", zh: "强制平仓价" })}</th>
+                    <th className="py-2 text-right">{tx({ vi: "Lời / Lỗ tạm tính", en: "Unrealized PnL", zh: "未实现盈亏" })}</th>
+                    <th className="py-2 text-right">{tx({ vi: "Thao tác", en: "Action", zh: "操作" })}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-paper-200 dark:divide-ink-800">
@@ -589,7 +586,7 @@ export const CryptoExchangePage: React.FC = () => {
                             }}
                             className="px-3 py-1 rounded-lg bg-[#146EBE] hover:bg-[#0f5ba0] text-white font-bold"
                           >
-                            {isEn ? 'Close' : 'Chốt lệnh'}
+                            {tx({ vi: "Chốt lệnh", en: "Close", zh: "平仓" })}
                           </button>
                         </td>
                       </tr>
@@ -604,7 +601,7 @@ export const CryptoExchangePage: React.FC = () => {
         {activeTab === 'limits' && (
           limits.length === 0 ? (
             <div className="text-xs text-ink-500 py-4 text-center">
-              {isEn ? 'No pending Limit orders.' : 'Không có lệnh chờ Limit nào.'}
+              {tx({ vi: "Không có lệnh chờ Limit nào.", en: "No pending Limit orders.", zh: "暂无挂单限价单。" })}
             </div>
           ) : (
             <div className="space-y-2 text-xs">
@@ -622,7 +619,7 @@ export const CryptoExchangePage: React.FC = () => {
                     }}
                     className="px-2.5 py-1 rounded-lg border border-rose-300 text-rose-600 font-bold inline-flex items-center gap-1"
                   >
-                    <X className="w-3.5 h-3.5" /> {isEn ? 'Cancel' : 'Hủy lệnh'}
+                    <X className="w-3.5 h-3.5" /> {tx({ vi: "Hủy lệnh", en: "Cancel", zh: "取消" })}
                   </button>
                 </div>
               ))}
@@ -633,7 +630,7 @@ export const CryptoExchangePage: React.FC = () => {
         {activeTab === 'history' && (
           history.length === 0 ? (
             <div className="text-xs text-ink-500 py-4 text-center">
-              {isEn ? 'No closed trades yet.' : 'Chưa có lịch sử chốt lệnh nào.'}
+              {tx({ vi: "Chưa có lịch sử chốt lệnh nào.", en: "No closed trades yet.", zh: "暂无已平仓交易。" })}
             </div>
           ) : (
             <div className="space-y-2 text-xs tabular-nums">

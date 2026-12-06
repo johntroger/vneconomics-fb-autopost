@@ -2,6 +2,7 @@ import React from 'react';
 import { useTranslation } from '../../core/i18n/index.ts';
 import { LeftSidebarShell, type SidebarNavGroup } from '../../core/ui/LeftSidebarShell.tsx';
 import { SIM_MENU_ITEMS } from './simLabsService.ts';
+import { tx } from '../../core/i18n/i18nService.ts';
 
 interface SimSidebarLayoutProps {
   activeSlug: string;
@@ -24,22 +25,22 @@ export const SimSidebarLayout: React.FC<SimSidebarLayoutProps> = ({ activeSlug, 
 
   const groups: SidebarNavGroup[] = [
     {
-      label: isEn ? 'Exchanges (*/VNE)' : '5 Sàn Giao dịch (*/VNE)',
+      label: tx({ vi: "5 Sàn Giao dịch (*/VNE)", en: "Exchanges (*/VNE)", zh: "交易所 (*/VNE)" }),
       items: SIM_MENU_ITEMS.filter((m) => exchangeSlugs.has(m.slug)).map(toItem),
     },
     {
-      label: isEn ? 'Labs & On-chain Web3' : 'Phòng Thí nghiệm & Web3',
+      label: tx({ vi: "Phòng Thí nghiệm & Web3", en: "Labs & On-chain Web3", zh: "实验室与链上 Web3" }),
       items: SIM_MENU_ITEMS.filter((m) => !exchangeSlugs.has(m.slug) && !overviewSlugs.has(m.slug)).map(toItem),
     },
     {
-      label: isEn ? 'Wallet & Hub' : 'Ví Testnet & Trung tâm',
+      label: tx({ vi: "Ví Testnet & Trung tâm", en: "Wallet & Hub", zh: "测试网钱包与中心" }),
       items: SIM_MENU_ITEMS.filter((m) => overviewSlugs.has(m.slug)).map(toItem),
     },
   ];
 
   return (
     <LeftSidebarShell
-      sidebarTitle={isEn ? 'Sim & Exchange Hub' : 'Danh mục Mô phỏng'}
+      sidebarTitle={tx({ vi: "Danh mục Mô phỏng", en: "Sim & Exchange Hub", zh: "模拟与交易中心" })}
       groups={groups}
     >
       {children}

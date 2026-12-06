@@ -34,6 +34,7 @@ import {
   VNE_EVM_TREASURY_ADDRESS,
   type TestnetSwapPackage,
 } from './simLabsService.ts';
+import { tx } from '../../core/i18n/i18nService.ts';
 
 interface Eip1193Provider {
   request: (args: { method: string; params?: unknown[] }) => Promise<unknown>;
@@ -43,12 +44,8 @@ export const TestnetSwapPage: React.FC = () => {
   const { isEn } = useTranslation();
 
   useSEO({
-    title: isEn
-      ? 'Testnet Token Swap → VNE Points ($0 Real Money) | VNEconomics'
-      : 'Đổi Token Testnet → VNE Points (0đ Tiền thật) | VNEconomics',
-    description: isEn
-      ? 'Send Base/Ethereum Sepolia ETH or Cardano Preprod tADA to the official VNEconomics Testnet treasury to earn VNE Points.'
-      : 'Chuyển Token Testnet (ETH Sepolia / tADA Preprod) vào ví trung gian VNEconomics để đổi lấy VNE Points học tập.',
+    title: tx({ vi: "Đổi Token Testnet → VNE Points (0đ Tiền thật) | VNEconomics", en: "Testnet Token Swap → VNE Points ($0 Real Money) | VNEconomics", zh: "测试网代币兑换 → VNE 积分（¥0 真金白银）| VNEconomics" }),
+    description: tx({ vi: "Chuyển Token Testnet (ETH Sepolia / tADA Preprod) vào ví trung gian VNEconomics để đổi lấy VNE Points học tập.", en: "Send Base/Ethereum Sepolia ETH or Cardano Preprod tADA to the official VNEconomics Testnet treasury to earn VNE Points.", zh: "向官方 VNEconomics 测试网金库发送 Base/Ethereum Sepolia ETH 或 Cardano Preprod tADA 以赚取 VNE 积分。" }),
     canonicalPath: '/mo-phong/testnet-swap/',
   });
 
@@ -90,9 +87,7 @@ export const TestnetSwapPage: React.FC = () => {
       setNotice({
         ok: !state.isMainnetDanger,
         msg: state.isMainnetDanger
-          ? isEn
-            ? 'Mainnet detected! Switch to Base Sepolia Testnet before swapping.'
-            : 'Phát hiện mạng Mainnet! Hãy chuyển sang Base Sepolia Testnet trước khi đổi điểm.'
+          ? tx({ vi: "Phát hiện mạng Mainnet! Hãy chuyển sang Base Sepolia Testnet trước khi đổi điểm.", en: "Mainnet detected! Switch to Base Sepolia Testnet before swapping.", zh: "检测到主网！兑换前请先切换至 Base Sepolia 测试网。" })
           : isEn
             ? `Connected ${state.walletName} (${state.networkName}).`
             : `Đã kết nối ${state.walletName} (${state.networkName}).`,
@@ -109,9 +104,7 @@ export const TestnetSwapPage: React.FC = () => {
       setNotice({
         ok: state.isTestnet,
         msg: state.isMainnetDanger
-          ? isEn
-            ? 'Cardano wallet is on Mainnet. Please switch to Preprod Testnet.'
-            : 'Ví Cardano đang ở Mainnet. Vui lòng chuyển sang Preprod Testnet.'
+          ? tx({ vi: "Ví Cardano đang ở Mainnet. Vui lòng chuyển sang Preprod Testnet.", en: "Cardano wallet is on Mainnet. Please switch to Preprod Testnet.", zh: "Cardano 钱包位于主网。请切换至 Preprod 测试网。" })
           : isEn
             ? `Connected Cardano ${walletId.toUpperCase()} (Preprod Testnet).`
             : `Đã kết nối ví Cardano ${walletId.toUpperCase()} (Preprod Testnet).`,
@@ -125,18 +118,14 @@ export const TestnetSwapPage: React.FC = () => {
     if (!hasRegisteredAccount()) {
       setNotice({
         ok: false,
-        msg: isEn
-          ? 'Please register a VNEconomics account first to credit swapped VNE Points.'
-          : 'Vui lòng đăng ký tài khoản VNEconomics trước để nhận VNE Points vào ví.',
+        msg: tx({ vi: "Vui lòng đăng ký tài khoản VNEconomics trước để nhận VNE Points vào ví.", en: "Please register a VNEconomics account first to credit swapped VNE Points.", zh: "请先注册 VNEconomics 账户以存入兑换的 VNE 积分。" }),
       });
       return;
     }
     if (!evm || evm.isMainnetDanger) {
       setNotice({
         ok: false,
-        msg: isEn
-          ? 'Connect an EVM Testnet wallet (non-Mainnet) first.'
-          : 'Hãy kết nối ví EVM Testnet (không phải Mainnet) trước.',
+        msg: tx({ vi: "Hãy kết nối ví EVM Testnet (không phải Mainnet) trước.", en: "Connect an EVM Testnet wallet (non-Mainnet) first.", zh: "请先连接 EVM 测试网钱包（非主网）。" }),
       });
       return;
     }
@@ -169,7 +158,7 @@ export const TestnetSwapPage: React.FC = () => {
     } catch (err) {
       setNotice({
         ok: false,
-        msg: err instanceof Error ? err.message : isEn ? 'Transaction rejected.' : 'Giao dịch đã bị hủy.',
+        msg: err instanceof Error ? err.message : tx({ vi: "Giao dịch đã bị hủy.", en: "Transaction rejected.", zh: "交易已被拒绝。" }),
       });
     } finally {
       setBusy(false);
@@ -209,27 +198,25 @@ export const TestnetSwapPage: React.FC = () => {
         <div className="space-y-2 max-w-2xl">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-[11px] font-bold uppercase tracking-wider">
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-300" />
-            {isEn ? '0-Cost Testnet Bridge • Anti-Replay' : 'Cổng Quy đổi Testnet 0đ • Chống lặp txHash'}
+            {tx({ vi: "Cổng Quy đổi Testnet 0đ • Chống lặp txHash", en: "0-Cost Testnet Bridge • Anti-Replay", zh: "零成本测试网桥 • 防重放" })}
           </span>
           <h1 className="font-serif text-2xl sm:text-3xl font-bold">
-            {isEn ? 'Swap Testnet Tokens → VNE Points' : 'Đổi Token Testnet → VNE Points'}
+            {tx({ vi: "Đổi Token Testnet → VNE Points", en: "Swap Testnet Tokens → VNE Points", zh: "兑换测试网代币 → VNE 积分" })}
           </h1>
           <p className="text-xs sm:text-sm text-sky-100 leading-relaxed">
-            {isEn
-              ? 'Transfer free Testnet ETH (Sepolia) or tADA (Cardano Preprod) to the official VNEconomics treasury wallet below to receive VNE Points immediately.'
-              : 'Chuyển Token Testnet miễn phí (ETH Sepolia hoặc tADA Cardano Preprod) vào ví trung gian chính thức của VNEconomics bên dưới để đổi VNE Points vào tài khoản.'}
+            {tx({ vi: "Chuyển Token Testnet miễn phí (ETH Sepolia hoặc tADA Cardano Preprod) vào ví trung gian chính thức của VNEconomics bên dưới để đổi VNE Points vào tài khoản.", en: "Transfer free Testnet ETH (Sepolia) or tADA (Cardano Preprod) to the official VNEconomics treasury wallet below to receive VNE Points immediately.", zh: "将免费的测试网 ETH (Sepolia) 或 tADA (Cardano Preprod) 转移至下方官方 VNEconomics 金库钱包，即可立即获得 VNE 积分。" })}
           </p>
         </div>
 
         <div className="flex flex-wrap gap-3 shrink-0">
           <div className="px-4 py-3 rounded-xl bg-white/10 border border-white/15">
-            <div className="text-[11px] text-sky-100/80">{isEn ? 'Your Balance' : 'Số dư Ví VNE'}</div>
+            <div className="text-[11px] text-sky-100/80">{tx({ vi: "Số dư Ví VNE", en: "Your Balance", zh: "您的余额" })}</div>
             <div className="text-2xl font-extrabold tabular-nums text-amber-300 inline-flex items-center gap-1.5">
               <Coins className="w-5 h-5" /> {points} VNE
             </div>
           </div>
           <div className="px-4 py-3 rounded-xl bg-white/10 border border-white/15">
-            <div className="text-[11px] text-sky-100/80">{isEn ? 'Daily Swap Limit' : 'Hạn mức hôm nay'}</div>
+            <div className="text-[11px] text-sky-100/80">{tx({ vi: "Hạn mức hôm nay", en: "Daily Swap Limit", zh: "每日兑换限额" })}</div>
             <div className="text-2xl font-extrabold tabular-nums">
               {todaySwapped}/{DAILY_SWAP_CAP_VNE}
             </div>
@@ -242,14 +229,10 @@ export const TestnetSwapPage: React.FC = () => {
         <AlertTriangle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
         <div className="space-y-1">
           <div className="font-extrabold uppercase tracking-wide">
-            {isEn
-              ? 'Important: Connect or Switch to a Testnet Wallet First!'
-              : 'Lưu ý quan trọng: Bắt buộc kết nối hoặc chuyển sang Ví Testnet!'}
+            {tx({ vi: "Lưu ý quan trọng: Bắt buộc kết nối hoặc chuyển sang Ví Testnet!", en: "Important: Connect or Switch to a Testnet Wallet First!", zh: "重要提示：请先连接或切换至测试网钱包！" })}
           </div>
           <p className="text-xs leading-relaxed">
-            {isEn
-              ? 'Only use Testnet networks (Base Sepolia, Ethereum Sepolia, Polygon Amoy, or Cardano Preprod Testnet) with $0 real money. Do NOT send real Mainnet ETH or Mainnet ADA to these treasury addresses.'
-              : 'Vui lòng kiểm tra và chuyển ví của bạn sang mạng Testnet (Base Sepolia, Ethereum Sepolia, Polygon Amoy hoặc Cardano Preprod Testnet — 0đ tiền thật) trước khi thực hiện giao dịch. Tuyệt đối KHÔNG gửi ETH/ADA Mainnet thật.'}
+            {tx({ vi: "Vui lòng kiểm tra và chuyển ví của bạn sang mạng Testnet (Base Sepolia, Ethereum Sepolia, Polygon Amoy hoặc Cardano Preprod Testnet — 0đ tiền thật) trước khi thực hiện giao dịch. Tuyệt đối KHÔNG gửi ETH/ADA Mainnet thật.", en: "Only use Testnet networks (Base Sepolia, Ethereum Sepolia, Polygon Amoy, or Cardano Preprod Testnet) with $0 real money. Do NOT send real Mainnet ETH or Mainnet ADA to these treasury addresses.", zh: "仅可使用测试网网络（Base Sepolia、Ethereum Sepolia、Polygon Amoy 或 Cardano Preprod 测试网），零成本（¥0）。切勿向这些金库地址发送真实的主网 ETH 或主网 ADA。" })}
           </p>
         </div>
       </div>
@@ -257,12 +240,10 @@ export const TestnetSwapPage: React.FC = () => {
       {!hasRegisteredAccount() && (
         <div className="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-300 dark:border-amber-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
           <span className="font-semibold text-amber-900 dark:text-amber-200">
-            {isEn
-              ? 'Account registration is required so swapped VNE Points can be credited to your wallet.'
-              : 'Cần đăng ký tài khoản VNEconomics để nhận VNE Points quy đổi từ Token Testnet vào ví.'}
+            {tx({ vi: "Cần đăng ký tài khoản VNEconomics để nhận VNE Points quy đổi từ Token Testnet vào ví.", en: "Account registration is required so swapped VNE Points can be credited to your wallet.", zh: "需要注册 VNEconomics 账户，以便将兑换的 VNE 积分存入您的钱包。" })}
           </span>
           <Link to="/tai-khoan/" className="px-4 py-2 rounded-xl bg-[#146EBE] text-white font-bold shrink-0">
-            {isEn ? 'Register Account →' : 'Đăng ký tài khoản →'}
+            {tx({ vi: "Đăng ký tài khoản →", en: "Register Account →", zh: "注册账户 →" })}
           </Link>
         </div>
       )}
@@ -272,7 +253,7 @@ export const TestnetSwapPage: React.FC = () => {
         <div className="p-5 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-3">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold uppercase tracking-wider text-[#146EBE] dark:text-sky-400">
-              {isEn ? 'EVM Testnet Treasury (Sepolia / Base / Amoy)' : 'Ví Trung gian EVM Testnet (Sepolia / Base / Amoy)'}
+              {tx({ vi: "Ví Trung gian EVM Testnet (Sepolia / Base / Amoy)", en: "EVM Testnet Treasury (Sepolia / Base / Amoy)", zh: "EVM 测试网国库 (Sepolia / Base / Amoy)" })}
             </span>
             <button
               type="button"
@@ -280,7 +261,7 @@ export const TestnetSwapPage: React.FC = () => {
               className="px-2.5 py-1 rounded-lg bg-paper-200 dark:bg-ink-800 text-xs font-bold inline-flex items-center gap-1"
             >
               {copiedAddr === 'evm' ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
-              {copiedAddr === 'evm' ? (isEn ? 'Copied' : 'Đã chép') : isEn ? 'Copy' : 'Sao chép'}
+              {copiedAddr === 'evm' ? (tx({ vi: "Đã chép", en: "Copied", zh: "已复制" })) : tx({ vi: "Sao chép", en: "Copy", zh: "复制" })}
             </button>
           </div>
           <div className="p-3 rounded-xl bg-paper-100 dark:bg-ink-950 font-mono text-xs break-all border border-paper-200 dark:border-ink-800">
@@ -310,7 +291,7 @@ export const TestnetSwapPage: React.FC = () => {
         <div className="p-5 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-3">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-              {isEn ? 'Cardano Preprod Treasury (tADA)' : 'Ví Trung gian Cardano Preprod Testnet (tADA)'}
+              {tx({ vi: "Ví Trung gian Cardano Preprod Testnet (tADA)", en: "Cardano Preprod Treasury (tADA)", zh: "Cardano Preprod 国库 (tADA)" })}
             </span>
             <button
               type="button"
@@ -318,7 +299,7 @@ export const TestnetSwapPage: React.FC = () => {
               className="px-2.5 py-1 rounded-lg bg-paper-200 dark:bg-ink-800 text-xs font-bold inline-flex items-center gap-1"
             >
               {copiedAddr === 'cardano' ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
-              {copiedAddr === 'cardano' ? (isEn ? 'Copied' : 'Đã chép') : isEn ? 'Copy' : 'Sao chép'}
+              {copiedAddr === 'cardano' ? (tx({ vi: "Đã chép", en: "Copied", zh: "已复制" })) : tx({ vi: "Sao chép", en: "Copy", zh: "复制" })}
             </button>
           </div>
           <div className="p-3 rounded-xl bg-paper-100 dark:bg-ink-950 font-mono text-[11px] break-all border border-paper-200 dark:border-ink-800">
@@ -363,7 +344,7 @@ export const TestnetSwapPage: React.FC = () => {
         <div className="lg:col-span-7 p-6 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-4">
           <h2 className="font-serif text-lg font-bold flex items-center gap-2">
             <ArrowLeftRight className="w-5 h-5 text-[#146EBE]" />
-            {isEn ? '1. Choose Swap Package' : '1. Chọn gói quy đổi Token Testnet'}
+            {tx({ vi: "1. Chọn gói quy đổi Token Testnet", en: "1. Choose Swap Package", zh: "1. 选择测试网代币兑换包" })}
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {TESTNET_SWAP_PACKAGES.map((pkg) => (
@@ -389,7 +370,7 @@ export const TestnetSwapPage: React.FC = () => {
 
           <div className="pt-2 space-y-3 border-t border-paper-200 dark:border-ink-800">
             <h3 className="text-xs font-bold uppercase tracking-wider text-ink-500">
-              {isEn ? '2. Connect Testnet Wallet & Send Directly' : '2. Kết nối / Chuyển sang Ví Testnet & Gửi trực tiếp'}
+              {tx({ vi: "2. Kết nối / Chuyển sang Ví Testnet & Gửi trực tiếp", en: "2. Connect Testnet Wallet & Send Directly", zh: "2. 连接测试网钱包并直接转账" })}
             </h3>
             {selectedPkg.chainFamily === 'evm' ? (
               <div className="flex flex-wrap items-center gap-2.5">
@@ -399,7 +380,7 @@ export const TestnetSwapPage: React.FC = () => {
                   className="px-4 py-2.5 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950 text-xs font-bold inline-flex items-center gap-1.5"
                 >
                   <Wallet className="w-4 h-4 text-[#146EBE]" />
-                  {evm ? `${evm.address.slice(0, 6)}...${evm.address.slice(-4)}` : isEn ? 'Connect EVM Wallet' : 'Kết nối Ví EVM'}
+                  {evm ? `${evm.address.slice(0, 6)}...${evm.address.slice(-4)}` : tx({ vi: "Kết nối Ví EVM", en: "Connect EVM Wallet", zh: "连接 EVM 钱包" })}
                 </button>
                 {evm?.isMainnetDanger && (
                   <button
@@ -407,7 +388,7 @@ export const TestnetSwapPage: React.FC = () => {
                     onClick={() => switchToBaseSepolia().then(handleConnectEvm)}
                     className="px-4 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-bold"
                   >
-                    {isEn ? 'Switch to Base Sepolia' : 'Chuyển sang Base Sepolia'}
+                    {tx({ vi: "Chuyển sang Base Sepolia", en: "Switch to Base Sepolia", zh: "切换至 Base Sepolia" })}
                   </button>
                 )}
                 <button
@@ -443,12 +424,10 @@ export const TestnetSwapPage: React.FC = () => {
           className="lg:col-span-5 p-6 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-4"
         >
           <h2 className="font-serif text-lg font-bold">
-            {isEn ? '3. Verify Submitted Testnet txHash' : '3. Xác nhận mã giao dịch (txHash) đã chuyển'}
+            {tx({ vi: "3. Xác nhận mã giao dịch (txHash) đã chuyển", en: "3. Verify Submitted Testnet txHash", zh: "3. 验证提交的测试网 txHash" })}
           </h2>
           <p className="text-xs text-ink-600 dark:text-ink-400 leading-relaxed">
-            {isEn
-              ? 'If you transferred Testnet ETH or tADA directly from your wallet to the VNEconomics treasury address above, paste the txHash here to redeem VNE Points (1 redemption per txHash).'
-              : 'Nếu bạn đã chuyển Testnet ETH hoặc tADA trực tiếp từ ví vào địa chỉ ví trung gian VNEconomics ở trên, dán mã giao dịch (txHash) vào đây để quy đổi VNE Points (mỗi txHash chỉ dùng 1 lần).'}
+            {tx({ vi: "Nếu bạn đã chuyển Testnet ETH hoặc tADA trực tiếp từ ví vào địa chỉ ví trung gian VNEconomics ở trên, dán mã giao dịch (txHash) vào đây để quy đổi VNE Points (mỗi txHash chỉ dùng 1 lần).", en: "If you transferred Testnet ETH or tADA directly from your wallet to the VNEconomics treasury address above, paste the txHash here to redeem VNE Points (1 redemption per txHash).", zh: "如果您已直接从钱包将测试网 ETH 或 tADA 转入上述 VNEconomics 国库地址，请在此处粘贴 txHash 以兑换 VNE 积分（每个 txHash 仅限兑换一次）。" })}
           </p>
           <input
             required
@@ -471,7 +450,7 @@ export const TestnetSwapPage: React.FC = () => {
       {history.length > 0 && (
         <section className="p-6 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-3">
           <h2 className="font-serif text-lg font-bold">
-            {isEn ? 'Recent Testnet Swap Receipts' : 'Lịch sử Quy đổi Token Testnet'}
+            {tx({ vi: "Lịch sử Quy đổi Token Testnet", en: "Recent Testnet Swap Receipts", zh: "近期测试网兑换记录" })}
           </h2>
           <div className="space-y-2">
             {history.map((item) => (

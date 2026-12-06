@@ -1,10 +1,16 @@
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
-import { CATALOG_EN_LOADED_EVENT, ensureEnglishCatalogLoaded } from '../data/catalogService.ts';
+import {
+  CATALOG_EN_LOADED_EVENT,
+  CATALOG_ZH_LOADED_EVENT,
+  ensureChineseCatalogLoaded,
+  ensureEnglishCatalogLoaded,
+} from '../data/catalogService.ts';
 import {
   getLanguage,
   setLanguage as setLangService,
   subscribeLanguage,
   t as translate,
+  tx as translateInline,
   toggleLanguage as toggleLangService,
   type SupportedLanguage,
 } from './i18nService.ts';
@@ -13,9 +19,11 @@ interface LanguageContextValue {
   lang: SupportedLanguage;
   isVi: boolean;
   isEn: boolean;
+  isZh: boolean;
   setLanguage: (lang: SupportedLanguage) => void;
   toggleLanguage: () => void;
   t: (key: string, params?: Record<string, string | number>, fallback?: string) => string;
+  tx: <T>(variants: { vi: T; en: T; zh?: T }) => T;
 }
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
@@ -26,16 +34,20 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   useEffect(() => {
     if (typeof document !== 'undefined') {
-      document.documentElement.lang = lang;
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
     }
     if (lang === 'en') {
       void ensureEnglishCatalogLoaded();
+    } else if (lang === 'zh') {
+      void ensureChineseCatalogLoaded();
     }
-    const onEnLoaded = () => setCatalogRev((r) => r + 1);
-    window.addEventListener(CATALOG_EN_LOADED_EVENT, onEnLoaded);
+    const onCatalogLoaded = () => setCatalogRev((r) => r + 1);
+    window.addEventListener(CATALOG_EN_LOADED_EVENT, onCatalogLoaded);
+    window.addEventListener(CATALOG_ZH_LOADED_EVENT, onCatalogLoaded);
     const unsub = subscribeLanguage((next) => setLangState(next));
     return () => {
-      window.removeEventListener(CATALOG_EN_LOADED_EVENT, onEnLoaded);
+      window.removeEventListener(CATALOG_EN_LOADED_EVENT, onCatalogLoaded);
+      window.removeEventListener(CATALOG_ZH_LOADED_EVENT, onCatalogLoaded);
       unsub();
     };
   }, [lang]);
@@ -45,16 +57,20 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       lang,
       isVi: lang === 'vi',
       isEn: lang === 'en',
+      isZh: lang === 'zh',
       setLanguage: (next) => {
         if (next === 'en') void ensureEnglishCatalogLoaded();
+        if (next === 'zh') void ensureChineseCatalogLoaded();
         setLangState(setLangService(next));
       },
       toggleLanguage: () => {
         const next = toggleLangService();
         if (next === 'en') void ensureEnglishCatalogLoaded();
+        if (next === 'zh') void ensureChineseCatalogLoaded();
         setLangState(next);
       },
       t: (key, params, fallback) => translate(key, params, fallback),
+      tx: (variants) => translateInline(variants),
     }),
     [lang, catalogRev],
   );
@@ -77,8 +93,10 @@ export function useTranslation(): LanguageContextValue {
     lang: standaloneLang,
     isVi: standaloneLang === 'vi',
     isEn: standaloneLang === 'en',
+    isZh: standaloneLang === 'zh',
     setLanguage: (next) => setStandaloneLang(setLangService(next)),
     toggleLanguage: () => setStandaloneLang(toggleLangService()),
     t: (key, params, fallback) => translate(key, params, fallback),
+    tx: (variants) => translateInline(variants),
   };
 }

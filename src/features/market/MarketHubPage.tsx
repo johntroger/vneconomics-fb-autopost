@@ -31,6 +31,7 @@ import { LoanDecisionSimulator } from './LoanDecisionSimulator.tsx';
 import { MarketOverviewShowcase } from './MarketOverviewShowcase.tsx';
 import { MarketSidebarWidgets } from './MarketSidebarWidgets.tsx';
 import { SimplizeChartWidget, type SimplizeTicker } from './SimplizeChartWidget.tsx';
+import { tx } from '../../core/i18n/i18nService.ts';
 
 const SIMPLIZE_VN_INDICES: SimplizeTicker[] = [
   { ticker: 'VNINDEX', type: 'index' },
@@ -59,8 +60,8 @@ function formatCompactUsd(val: number): string {
   return `$${val.toLocaleString('en-US')}`;
 }
 
-function formatVnd(val: number, isEn: boolean): string {
-  return `${Math.round(val).toLocaleString(isEn ? 'en-US' : 'vi-VN')} ${isEn ? 'VND' : '₫'}`;
+function formatVnd(val: number, _isEn: boolean): string {
+  return `${Math.round(val).toLocaleString(tx({ vi: "vi-VN", en: "en-US", zh: "zh-CN" }))} ${tx({ vi: "₫", en: "VND", zh: "CNY" })}`;
 }
 
 export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketType }) => {
@@ -243,9 +244,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
       setAiError(
         err instanceof Error
           ? err.message
-          : isEn
-            ? 'Personal AI Key is not configured yet.'
-            : 'Chưa kết nối API Key AI cá nhân.',
+          : tx({ vi: "Chưa kết nối API Key AI cá nhân.", en: "Personal AI Key is not configured yet.", zh: "个人 AI 密钥尚未配置。" }),
       );
     } finally {
       setAiLoading(false);
@@ -276,7 +275,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
       <div className="rounded-xl border border-paper-300 dark:border-ink-800 bg-ink-950 text-paper-50 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs">
         <div className="flex items-center gap-2 font-semibold">
           <span className={`w-2 h-2 rounded-full ${wsLive ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}`} />
-          <span>{wsLive ? (isEn ? 'LIVE WEBSOCKET' : 'TRỰC TIẾP REALTIME') : isEn ? 'CACHED SNAPSHOT' : 'DỮ LIỆU ĐỒNG BỘ'}</span>
+          <span>{wsLive ? (tx({ vi: "TRỰC TIẾP REALTIME", en: "LIVE WEBSOCKET", zh: "实时 WEBSOCKET" })) : tx({ vi: "DỮ LIỆU ĐỒNG BỘ", en: "CACHED SNAPSHOT", zh: "缓存快照" })}</span>
         </div>
         <div className="flex flex-wrap items-center gap-4 tabular-nums">
           <span>
@@ -293,7 +292,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
           </span>
           {fngLatest && (
             <span>
-              {isEn ? 'Fear & Greed:' : 'Tâm lý:'}{' '}
+              {tx({ vi: "Tâm lý:", en: "Fear & Greed:", zh: "恐慌与贪婪：" })}{' '}
               <strong className="text-amber-300">{fngLatest.value}/100 ({fngLatest.classification})</strong>
             </span>
           )}
@@ -305,7 +304,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
           className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-semibold transition-colors"
         >
           <RefreshCw className={`w-3 h-3 ${refreshing ? 'animate-spin' : ''}`} />
-          {isEn ? 'Refresh' : 'Làm mới'}
+          {tx({ vi: "Làm mới", en: "Refresh", zh: "刷新" })}
         </button>
       </div>
 
@@ -320,7 +319,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
                   className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-paper-200/80 dark:bg-ink-800 text-[11px] font-bold text-ink-700 dark:text-paper-200 hover:text-[#146EBE] transition-colors"
                 >
                   <ArrowLeft className="w-3 h-3" />
-                  {isEn ? 'Market Hub' : 'Tổng quan Thị trường'}
+                  {tx({ vi: "Tổng quan Thị trường", en: "Market Hub", zh: "市场中心" })}
                 </Link>
               )}
               <span className="text-xs font-semibold uppercase tracking-wider text-editorial-teal">
@@ -340,18 +339,14 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
           >
             <Sparkles className="w-4 h-4" />
             {aiLoading
-              ? isEn
-                ? 'Analyzing...'
-                : 'Đang phân tích...'
-              : isEn
-                ? 'Analyze with Personal AI'
-                : 'Phân tích bằng Trợ lý AI'}
+              ? tx({ vi: "Đang phân tích...", en: "Analyzing...", zh: "分析中..." })
+              : tx({ vi: "Phân tích bằng Trợ lý AI", en: "Analyze with Personal AI", zh: "使用个人 AI 分析" })}
           </button>
         </div>
 
         {/* 8-Tab Sub-Navigation across Overview + 7 Specialized Market Pages */}
         <nav
-          aria-label={isEn ? 'Market data categories' : 'Chuyên mục dữ liệu thị trường'}
+          aria-label={tx({ vi: "Chuyên mục dữ liệu thị trường", en: "Market data categories", zh: "市场数据分类" })}
           className="pt-4 border-t border-paper-200 dark:border-ink-800 flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5"
         >
           {MARKET_MENU_ITEMS.map((item) => {
@@ -392,7 +387,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
       {aiError && (
         <div className="p-4 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-900 text-xs text-rose-700 dark:text-rose-300 flex items-center justify-between">
           <span>{aiError}</span>
-          <Link to="/ai-lab/" className="font-bold underline">{isEn ? 'Configure AI Key →' : 'Cài đặt AI Key →'}</Link>
+          <Link to="/ai-lab/" className="font-bold underline">{tx({ vi: "Cài đặt AI Key →", en: "Configure AI Key →", zh: "配置 AI 密钥 →" })}</Link>
         </div>
       )}
 
@@ -418,17 +413,17 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="p-5 rounded-2xl border border-amber-300/60 dark:border-amber-800 bg-amber-50/50 dark:bg-amber-950/20 space-y-1">
                   <div className="text-xs font-semibold text-amber-700 dark:text-amber-400">
-                    {isEn ? 'Global Spot Gold (XAU/USD)' : 'Vàng Thế giới (XAU/USD)'}
+                    {tx({ vi: "Vàng Thế giới (XAU/USD)", en: "Global Spot Gold (XAU/USD)", zh: "全球现货黄金 (XAU/USD)" })}
                   </div>
                   <div className="text-2xl font-bold tabular-nums">{formatUsd(bundle.gold.xauUsd, 2)} / oz</div>
                   <div className="text-xs text-ink-600 dark:text-ink-300 tabular-nums">
-                    ≈ {formatVnd(bundle.gold.globalVndPerTael, isEn)} / {isEn ? 'tael' : 'lượng'}
+                    ≈ {formatVnd(bundle.gold.globalVndPerTael, isEn)} / {tx({ vi: "lượng", en: "tael", zh: "两" })}
                   </div>
                 </div>
 
                 <div className="p-5 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-1">
                   <div className="text-xs font-semibold text-ink-500">
-                    {isEn ? 'VN Reference Gold (SJC/9999)' : 'Tham chiếu Vàng VN (SJC/9999)'}
+                    {tx({ vi: "Tham chiếu Vàng VN (SJC/9999)", en: "VN Reference Gold (SJC/9999)", zh: "越南参考金价 (SJC/9999)" })}
                   </div>
                   <div className="text-2xl font-bold tabular-nums">{formatVnd(bundle.gold.sjcReferenceSellVnd, isEn)}</div>
                   <div className="text-xs text-ink-500">USD/VND = {Math.round(bundle.gold.usdVnd).toLocaleString('en-US')}</div>
@@ -436,26 +431,26 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
 
                 <div className="p-5 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-1">
                   <div className="text-xs font-semibold text-ink-500">
-                    {isEn ? 'Domestic vs Global Spread' : 'Chênh lệch Nội địa – Thế giới'}
+                    {tx({ vi: "Chênh lệch Nội địa – Thế giới", en: "Domestic vs Global Spread", zh: "境内外价差" })}
                   </div>
                   <div className={`text-2xl font-bold tabular-nums ${bundle.gold.spreadVnd >= 0 ? 'text-rose-600' : 'text-emerald-600'}`}>
                     {bundle.gold.spreadVnd >= 0 ? '+' : ''}{formatVnd(bundle.gold.spreadVnd, isEn)}
                   </div>
-                  <div className="text-xs text-ink-500">{isEn ? 'Auto-calculated per tael (37.5g)' : 'Tự động tính trên 1 lượng (37.5g)'}</div>
+                  <div className="text-xs text-ink-500">{tx({ vi: "Tự động tính trên 1 lượng (37.5g)", en: "Auto-calculated per tael (37.5g)", zh: "按每两 (37.5g) 自动计算" })}</div>
                 </div>
               </div>
 
               {bundle.gold.vnGoldItems.length > 0 && (
                 <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-3">
-                  <h2 className="font-bold text-sm">{isEn ? 'Domestic Gold Price Board' : 'Bảng giá Vàng Trong nước (BTMC / SJC)'}</h2>
+                  <h2 className="font-bold text-sm">{tx({ vi: "Bảng giá Vàng Trong nước (BTMC / SJC)", en: "Domestic Gold Price Board", zh: "国内金价看板" })}</h2>
                   <div className="overflow-x-auto">
                     <table className="w-full text-xs text-left">
                       <thead>
                         <tr className="border-b border-paper-200 dark:border-ink-800 text-ink-500">
-                          <th className="py-2">{isEn ? 'Product' : 'Loại vàng'}</th>
-                          <th className="py-2">{isEn ? 'Purity' : 'Hàm lượng'}</th>
-                          <th className="py-2 text-right">{isEn ? 'Buy' : 'Mua vào'}</th>
-                          <th className="py-2 text-right">{isEn ? 'Sell' : 'Bán ra'}</th>
+                          <th className="py-2">{tx({ vi: "Loại vàng", en: "Product", zh: "产品" })}</th>
+                          <th className="py-2">{tx({ vi: "Hàm lượng", en: "Purity", zh: "成色" })}</th>
+                          <th className="py-2 text-right">{tx({ vi: "Mua vào", en: "Buy", zh: "买入" })}</th>
+                          <th className="py-2 text-right">{tx({ vi: "Bán ra", en: "Sell", zh: "卖出" })}</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-paper-200 dark:divide-ink-800 tabular-nums">
@@ -494,18 +489,18 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
                         }`}
                       >
                         {days === 7
-                          ? isEn ? '7D' : '7 ngày'
+                          ? tx({ vi: "7 ngày", en: "7D", zh: "7天" })
                           : days === 30
-                            ? isEn ? '30D' : '30 ngày'
+                            ? tx({ vi: "30 ngày", en: "30D", zh: "30天" })
                             : days === 180
-                              ? isEn ? '6M' : '6 tháng'
-                              : isEn ? '1Y' : '1 năm'}
+                              ? tx({ vi: "6 tháng", en: "6M", zh: "6个月" })
+                              : tx({ vi: "1 năm", en: "1Y", zh: "1年" })}
                       </button>
                     ))}
                   </div>
                 </div>
                 <iframe
-                  title={isEn ? 'SJC Gold Price Chart (giavangvietnam.com)' : 'Biểu đồ giá vàng SJC tuần qua (giavangvietnam.com)'}
+                  title={tx({ vi: "Biểu đồ giá vàng SJC tuần qua (giavangvietnam.com)", en: "SJC Gold Price Chart (giavangvietnam.com)", zh: "SJC 金价走势图 (giavangvietnam.com)" })}
                   src={`https://data.giavangvietnam.com/api/sjc/view/${sjcChartDays}`}
                   className="w-full h-[420px] rounded-xl border border-paper-200 dark:border-ink-800 bg-white"
                   loading="lazy"
@@ -516,9 +511,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
                 <div className="flex items-center justify-between flex-wrap gap-2">
                   <div className="flex items-center gap-2 font-bold text-sm">
                     <Coins className="w-4 h-4 text-amber-500" />
-                    {isEn
-                      ? 'Vietnam Gold Live Board: SJC, PNJ, DOJI, Phu Quy, BTMC, Mi Hong'
-                      : 'Bảng Giá Vàng Trực tuyến: SJC, PNJ, DOJI, Phú Quý, BTMC, Mi Hồng'}
+                    {tx({ vi: "Bảng Giá Vàng Trực tuyến: SJC, PNJ, DOJI, Phú Quý, BTMC, Mi Hồng", en: "Vietnam Gold Live Board: SJC, PNJ, DOJI, Phu Quy, BTMC, Mi Hong", zh: "越南实时金价看板：SJC, PNJ, DOJI, Phu Quy, BTMC, Mi Hong" })}
                   </div>
                   <a
                     href="https://giavangvietnam.com/bieu-do-gia-vang-sjc-tuan-qua/"
@@ -548,7 +541,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
             <div className="space-y-6">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="p-5 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-1">
-                  <div className="text-xs font-semibold text-ink-500">{isEn ? 'Global Market Cap' : 'Tổng vốn hóa Thị trường'}</div>
+                  <div className="text-xs font-semibold text-ink-500">{tx({ vi: "Tổng vốn hóa Thị trường", en: "Global Market Cap", zh: "全球总市值" })}</div>
                   <div className="text-2xl font-bold tabular-nums">
                     {formatCompactUsd(bundle.crypto.global?.totalMarketCapUsd || 3240000000000)}
                   </div>
@@ -559,7 +552,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
                 </div>
 
                 <div className="p-5 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-1">
-                  <div className="text-xs font-semibold text-ink-500">{isEn ? '24h Global Volume' : 'Khối lượng GD 24h'}</div>
+                  <div className="text-xs font-semibold text-ink-500">{tx({ vi: "Khối lượng GD 24h", en: "24h Global Volume", zh: "24小时全球交易量" })}</div>
                   <div className="text-2xl font-bold tabular-nums">
                     {formatCompactUsd(bundle.crypto.global?.totalVolume24hUsd || 145000000000)}
                   </div>
@@ -568,7 +561,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
 
                 <div className="p-5 rounded-2xl border border-amber-300/60 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/20 space-y-1">
                   <div className="text-xs font-semibold text-amber-700 dark:text-amber-400">
-                    {isEn ? 'Crypto Fear & Greed Index' : 'Chỉ số Tham lam & Sợ hãi'}
+                    {tx({ vi: "Chỉ số Tham lam & Sợ hãi", en: "Crypto Fear & Greed Index", zh: "加密货币恐慌与贪婪指数" })}
                   </div>
                   <div className="text-2xl font-bold tabular-nums">
                     {fngLatest?.value ?? 72} / 100
@@ -583,16 +576,16 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
                 <div className="flex items-center justify-between flex-wrap gap-2">
                   <h2 className="font-bold text-sm flex items-center gap-2">
                     <Coins className="w-4 h-4 text-amber-500" />
-                    {isEn ? 'Real-time Spot Prices (Click row to switch chart)' : 'Bảng giá Spot Realtime (Bấm vào mã để đổi biểu đồ)'}
+                    {tx({ vi: "Bảng giá Spot Realtime (Bấm vào mã để đổi biểu đồ)", en: "Real-time Spot Prices (Click row to switch chart)", zh: "实时现货价格（点击行切换图表）" })}
                   </h2>
                 </div>
                 <div className="overflow-x-auto">
                   <table className="w-full text-xs text-left">
                     <thead>
                       <tr className="border-b border-paper-200 dark:border-ink-800 text-ink-500">
-                        <th className="py-2">{isEn ? 'Pair' : 'Cặp tiền'}</th>
-                        <th className="py-2 text-right">{isEn ? 'Last Price' : 'Giá khớp'}</th>
-                        <th className="py-2 text-right">{isEn ? 'VND Equiv.' : 'Quy đổi VNĐ'}</th>
+                        <th className="py-2">{tx({ vi: "Cặp tiền", en: "Pair", zh: "交易对" })}</th>
+                        <th className="py-2 text-right">{tx({ vi: "Giá khớp", en: "Last Price", zh: "最新价" })}</th>
+                        <th className="py-2 text-right">{tx({ vi: "Quy đổi VNĐ", en: "VND Equiv.", zh: "越南盾等值" })}</th>
                         <th className="py-2 text-right">24h %</th>
                         <th className="py-2 text-right">24h Vol</th>
                       </tr>
@@ -631,7 +624,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
                 </div>
                 <iframe
                   title="TradingView Crypto Chart"
-                  src={`https://s.tradingview.com/widgetembed/?symbol=BINANCE%3A${selectedCryptoSymbol}&interval=D&theme=light&style=1&locale=${isEn ? 'en' : 'vi_VN'}`}
+                  src={`https://s.tradingview.com/widgetembed/?symbol=BINANCE%3A${selectedCryptoSymbol}&interval=D&theme=light&style=1&locale=${tx({ vi: "vi_VN", en: "en", zh: "zh" })}`}
                   className="w-full h-[460px] rounded-xl border border-paper-200 dark:border-ink-800"
                   loading="lazy"
                 />
@@ -645,11 +638,11 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
               <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-4">
                 <h2 className="font-bold text-sm flex items-center gap-2">
                   <ArrowRightLeft className="w-4 h-4 text-editorial-teal" />
-                  {isEn ? 'Instant Multi-Currency Converter (Live Rates)' : 'Máy tính Quy đổi Ngoại tệ Tức thì (Tỷ giá thực tế)'}
+                  {tx({ vi: "Máy tính Quy đổi Ngoại tệ Tức thì (Tỷ giá thực tế)", en: "Instant Multi-Currency Converter (Live Rates)", zh: "即时多币种换算器（实时汇率）" })}
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end text-xs">
                   <div>
-                    <label className="font-semibold block mb-1">{isEn ? 'Amount' : 'Số tiền'}</label>
+                    <label className="font-semibold block mb-1">{tx({ vi: "Số tiền", en: "Amount", zh: "金额" })}</label>
                     <input
                       type="number"
                       min={0}
@@ -659,7 +652,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
                     />
                   </div>
                   <div>
-                    <label className="font-semibold block mb-1">{isEn ? 'From Currency' : 'Từ đồng tiền'}</label>
+                    <label className="font-semibold block mb-1">{tx({ vi: "Từ đồng tiền", en: "From Currency", zh: "原币种" })}</label>
                     <select
                       value={fxFrom}
                       onChange={(e) => setFxFrom(e.target.value)}
@@ -671,7 +664,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
                     </select>
                   </div>
                   <div>
-                    <label className="font-semibold block mb-1">{isEn ? 'To Currency' : 'Sang đồng tiền'}</label>
+                    <label className="font-semibold block mb-1">{tx({ vi: "Sang đồng tiền", en: "To Currency", zh: "目标币种" })}</label>
                     <select
                       value={fxTo}
                       onChange={(e) => setFxTo(e.target.value)}
@@ -688,7 +681,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
                     {fxAmount.toLocaleString('en-US')} {fxFrom} =
                   </span>
                   <span className="text-2xl font-bold text-editorial-teal dark:text-emerald-300 tabular-nums">
-                    {fxConverted.toLocaleString(isEn ? 'en-US' : 'vi-VN', { maximumFractionDigits: fxTo === 'VND' ? 0 : 4 })} {fxTo}
+                    {fxConverted.toLocaleString(tx({ vi: "vi-VN", en: "en-US", zh: "zh-CN" }), { maximumFractionDigits: fxTo === 'VND' ? 0 : 4 })} {fxTo}
                   </span>
                 </div>
               </div>
@@ -697,7 +690,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
                 <div className="flex items-center justify-between flex-wrap gap-2">
                   <h2 className="font-bold text-sm flex items-center gap-2">
                     <DollarSign className="w-4 h-4 text-editorial-teal" />
-                    {isEn ? 'Vietcombank Official Exchange Rates' : 'Bảng Tỷ giá Niêm yết Chính thức Vietcombank'}
+                    {tx({ vi: "Bảng Tỷ giá Niêm yết Chính thức Vietcombank", en: "Vietcombank Official Exchange Rates", zh: "Vietcombank 官方挂牌汇率" })}
                   </h2>
                   <span className="text-[11px] text-ink-500">{bundle.forex.vcbDate}</span>
                 </div>
@@ -705,11 +698,11 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
                   <table className="w-full text-xs text-left">
                     <thead>
                       <tr className="border-b border-paper-200 dark:border-ink-800 text-ink-500">
-                        <th className="py-2">{isEn ? 'Code' : 'Mã NT'}</th>
-                        <th className="py-2">{isEn ? 'Currency' : 'Tên ngoại tệ'}</th>
-                        <th className="py-2 text-right">{isEn ? 'Buy Cash' : 'Mua tiền mặt'}</th>
-                        <th className="py-2 text-right">{isEn ? 'Buy Transfer' : 'Mua CK'}</th>
-                        <th className="py-2 text-right">{isEn ? 'Sell' : 'Bán ra'}</th>
+                        <th className="py-2">{tx({ vi: "Mã NT", en: "Code", zh: "代码" })}</th>
+                        <th className="py-2">{tx({ vi: "Tên ngoại tệ", en: "Currency", zh: "货币" })}</th>
+                        <th className="py-2 text-right">{tx({ vi: "Mua tiền mặt", en: "Buy Cash", zh: "现钞买入" })}</th>
+                        <th className="py-2 text-right">{tx({ vi: "Mua CK", en: "Buy Transfer", zh: "现汇买入" })}</th>
+                        <th className="py-2 text-right">{tx({ vi: "Bán ra", en: "Sell", zh: "卖出" })}</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-paper-200 dark:divide-ink-800 tabular-nums">
@@ -754,39 +747,39 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div className="p-4 rounded-2xl border border-emerald-300/60 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/20 space-y-1">
                     <div className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">
-                      {isEn ? 'Highest 12M Deposit Rate' : 'Lãi tiết kiệm 12T cao nhất'}
+                      {tx({ vi: "Lãi tiết kiệm 12T cao nhất", en: "Highest 12M Deposit Rate", zh: "最高 12M 存款利率" })}
                     </div>
                     <div className="text-xl font-bold tabular-nums">
                       {topDepositBank ? `${getBankM12(topDepositBank).toFixed(2)}% • ${topDepositBank.bank}` : '—'}
                     </div>
                     <div className="text-[11px] text-ink-500">
                       {rateChannel === 'online'
-                        ? isEn ? 'Online channel' : 'Kênh gửi Online'
-                        : isEn ? 'Counter channel' : 'Kênh gửi Tại quầy'}
+                        ? tx({ vi: "Kênh gửi Online", en: "Online channel", zh: "线上渠道" })
+                        : tx({ vi: "Kênh gửi Tại quầy", en: "Counter channel", zh: "柜台渠道" })}
                     </div>
                   </div>
 
                   <div className="p-4 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-1">
                     <div className="text-xs font-semibold text-ink-500">
-                      {isEn ? 'Big4 Average 12M Base' : 'Trung bình 12T nhóm Big4'}
+                      {tx({ vi: "Trung bình 12T nhóm Big4", en: "Big4 Average 12M Base", zh: "Big4 12M 基准均值" })}
                     </div>
                     <div className="text-xl font-bold tabular-nums text-[#146EBE] dark:text-sky-400">
                       {big4Avg12m.toFixed(2)}%/yr
                     </div>
                     <div className="text-[11px] text-ink-500">
-                      {isEn ? 'Low-cost mortgage benchmark' : 'Mốc cơ sở vay mua nhà lãi thấp'}
+                      {tx({ vi: "Mốc cơ sở vay mua nhà lãi thấp", en: "Low-cost mortgage benchmark", zh: "低成本房贷基准" })}
                     </div>
                   </div>
 
                   <div className="p-4 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-1">
                     <div className="text-xs font-semibold text-ink-500">
-                      {isEn ? 'Est. Floating Loan Rate (+3.5%)' : 'Lãi vay thả nổi dự kiến (+3.5%)'}
+                      {tx({ vi: "Lãi vay thả nổi dự kiến (+3.5%)", en: "Est. Floating Loan Rate (+3.5%)", zh: "预计浮动贷款利率 (+3.5%)" })}
                     </div>
                     <div className="text-xl font-bold tabular-nums text-amber-600 dark:text-amber-400">
                       {(big4Avg12m + 3.5).toFixed(2)}% – {(avgMarket12m + 3.5).toFixed(2)}%
                     </div>
                     <div className="text-[11px] text-ink-500">
-                      {isEn ? 'Big4 vs Commercial Bank range' : 'Biên tham chiếu Big4 → TMCP'}
+                      {tx({ vi: "Biên tham chiếu Big4 → TMCP", en: "Big4 vs Commercial Bank range", zh: "Big4 与商业银行区间" })}
                     </div>
                   </div>
                 </div>
@@ -812,11 +805,9 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
                       </h2>
                       <div className="text-[11px] text-ink-500">
                         {bundle.rates.source}
-                        {bundle.rates.sourceDate ? ` • ${isEn ? 'Updated' : 'Cập nhật'} ${bundle.rates.sourceDate}` : ''}
+                        {bundle.rates.sourceDate ? ` • ${tx({ vi: "Cập nhật", en: "Updated", zh: "已更新" })} ${bundle.rates.sourceDate}` : ''}
                         {' • '}
-                        {isEn
-                          ? 'Click any bank row to sync with Loan Simulator & Compound Calculator'
-                          : 'Bấm vào ngân hàng bất kỳ để nạp vào Bộ Mô phỏng Vay & Máy tính Lãi kép'}
+                        {tx({ vi: "Bấm vào ngân hàng bất kỳ để nạp vào Bộ Mô phỏng Vay & Máy tính Lãi kép", en: "Click any bank row to sync with Loan Simulator & Compound Calculator", zh: "点击任意银行行同步至贷款模拟器与复利计算器" })}
                       </div>
                     </div>
 
@@ -833,7 +824,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
                                 : 'text-ink-600 dark:text-ink-300 hover:text-ink-900 dark:hover:text-white'
                             }`}
                           >
-                            {grp === 'All' ? (isEn ? 'All' : 'Tất cả') : grp}
+                            {grp === 'All' ? (tx({ vi: "Tất cả", en: "All", zh: "全部" })) : grp}
                           </button>
                         ))}
                       </div>
@@ -848,7 +839,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
                               : 'text-ink-600 dark:text-ink-300 hover:text-ink-900 dark:hover:text-white'
                           }`}
                         >
-                          {isEn ? 'At Counter' : 'Tại quầy'}
+                          {tx({ vi: "Tại quầy", en: "At Counter", zh: "柜台" })}
                         </button>
                         <button
                           type="button"
@@ -859,7 +850,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
                               : 'text-ink-600 dark:text-ink-300 hover:text-ink-900 dark:hover:text-white'
                           }`}
                         >
-                          {isEn ? 'Online' : 'Gửi Online'}
+                          {tx({ vi: "Gửi Online", en: "Online", zh: "线上" })}
                         </button>
                       </div>
                     </div>
@@ -869,8 +860,8 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
                     <table className="w-full text-xs text-left">
                       <thead>
                         <tr className="border-b border-paper-200 dark:border-ink-800 text-ink-500">
-                          <th className="py-2 pr-3">{isEn ? 'Bank' : 'Ngân hàng'}</th>
-                          <th className="py-2 pr-2">{isEn ? 'Group' : 'Nhóm'}</th>
+                          <th className="py-2 pr-3">{tx({ vi: "Ngân hàng", en: "Bank", zh: "银行" })}</th>
+                          <th className="py-2 pr-2">{tx({ vi: "Nhóm", en: "Group", zh: "组别" })}</th>
                           <th className="py-2 text-right">1M</th>
                           <th className="py-2 text-right">3M</th>
                           <th className="py-2 text-right">6M</th>
@@ -878,7 +869,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
                           <th className="py-2 text-right">18M</th>
                           <th className="py-2 text-right">24M</th>
                           <th className="py-2 text-right">36M</th>
-                          <th className="py-2 pl-3 text-right">{isEn ? 'Avg Loan' : 'Vay TB'}</th>
+                          <th className="py-2 pl-3 text-right">{tx({ vi: "Vay TB", en: "Avg Loan", zh: "平均贷款" })}</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-paper-200 dark:divide-ink-800 tabular-nums">
@@ -903,7 +894,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
                                 {b.bank}
                                 {isSelected && (
                                   <span className="ml-1.5 text-[10px] px-1.5 py-0.5 rounded bg-emerald-600 text-white font-semibold">
-                                    {isEn ? 'Active' : 'Đang chọn'}
+                                    {tx({ vi: "Đang chọn", en: "Active", zh: "当前选中" })}
                                   </span>
                                 )}
                               </td>
@@ -936,7 +927,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2 font-bold text-sm">
                     <TrendingUp className="w-4 h-4 text-editorial-teal" />
-                    {isEn ? 'Vietnam Stock Market Indices (VN-Index • VN30 • HNX)' : 'Biểu đồ Chỉ số Chứng khoán Việt Nam (VN-Index • VN30 • HNX)'}
+                    {tx({ vi: "Biểu đồ Chỉ số Chứng khoán Việt Nam (VN-Index • VN30 • HNX)", en: "Vietnam Stock Market Indices (VN-Index • VN30 • HNX)", zh: "越南股市指数 (VN-Index • VN30 • HNX)" })}
                   </div>
                   <span className="text-[11px] font-medium text-ink-500">Simplize Live</span>
                 </div>
@@ -954,7 +945,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2 font-bold text-sm">
                     <Activity className="w-4 h-4 text-editorial-teal" />
-                    {isEn ? 'Top Vietnam Blue-chip Stocks & Fundamentals (FPT, VCB, HPG, SSI, MWG)' : 'Cổ phiếu Tiêu biểu & Chỉ số Tài chính (FPT, VCB, HPG, SSI, MWG)'}
+                    {tx({ vi: "Cổ phiếu Tiêu biểu & Chỉ số Tài chính (FPT, VCB, HPG, SSI, MWG)", en: "Top Vietnam Blue-chip Stocks & Fundamentals (FPT, VCB, HPG, SSI, MWG)", zh: "越南蓝筹股与基本面 (FPT, VCB, HPG, SSI, MWG)" })}
                   </div>
                   <span className="text-[11px] font-medium text-ink-500">Simplize Live</span>
                 </div>
@@ -971,11 +962,11 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
               <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-3">
                 <div className="flex items-center gap-2 font-bold text-sm">
                   <Globe2 className="w-4 h-4 text-[#146EBE]" />
-                  {isEn ? 'US Equities Benchmark (S&P 500)' : 'Chỉ số Chứng khoán Mỹ (S&P 500)'}
+                  {tx({ vi: "Chỉ số Chứng khoán Mỹ (S&P 500)", en: "US Equities Benchmark (S&P 500)", zh: "美股基准 (S&P 500)" })}
                 </div>
                 <iframe
                   title="TradingView SPX Chart"
-                  src={`https://s.tradingview.com/widgetembed/?symbol=FOREXCOM%3ASPXUSD&interval=D&theme=light&style=1&locale=${isEn ? 'en' : 'vi_VN'}`}
+                  src={`https://s.tradingview.com/widgetembed/?symbol=FOREXCOM%3ASPXUSD&interval=D&theme=light&style=1&locale=${tx({ vi: "vi_VN", en: "en", zh: "zh" })}`}
                   className="w-full h-[380px] rounded-xl border border-paper-200 dark:border-ink-800"
                   loading="lazy"
                 />
@@ -1002,7 +993,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
                         {ind?.latest ? `${ind.latest.value.toLocaleString('en-US')} ${ind.unit}` : '—'}
                       </div>
                       <div className="text-[11px] text-ink-500">
-                        {ind?.latest ? `${isEn ? 'Year' : 'Năm'} ${ind.latest.year} • World Bank` : 'World Bank API'}
+                        {ind?.latest ? `${tx({ vi: "Năm", en: "Year", zh: "年份" })} ${ind.latest.year} • World Bank` : 'World Bank API'}
                       </div>
                     </div>
                   );
@@ -1012,11 +1003,11 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
               <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-3">
                 <div className="flex items-center gap-2 font-bold text-sm">
                   <Globe2 className="w-4 h-4 text-purple-600" />
-                  {isEn ? 'Global Crude Oil Benchmark (Brent / UKOIL)' : 'Biểu đồ Giá Dầu thô Brent Quốc tế (UKOIL)'}
+                  {tx({ vi: "Biểu đồ Giá Dầu thô Brent Quốc tế (UKOIL)", en: "Global Crude Oil Benchmark (Brent / UKOIL)", zh: "全球原油基准 (Brent / UKOIL)" })}
                 </div>
                 <iframe
                   title="TradingView Brent Crude Chart"
-                  src={`https://s.tradingview.com/widgetembed/?symbol=TVC%3AUKOIL&interval=D&theme=light&style=1&locale=${isEn ? 'en' : 'vi_VN'}`}
+                  src={`https://s.tradingview.com/widgetembed/?symbol=TVC%3AUKOIL&interval=D&theme=light&style=1&locale=${tx({ vi: "vi_VN", en: "en", zh: "zh" })}`}
                   className="w-full h-[420px] rounded-xl border border-paper-200 dark:border-ink-800"
                   loading="lazy"
                 />
@@ -1041,14 +1032,14 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="p-5 rounded-2xl border border-sky-300/60 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/20 space-y-1">
                     <div className="text-xs font-semibold text-sky-700 dark:text-sky-400">
-                      {isEn ? 'Global DeFi Total Value Locked (All Chains)' : 'Tổng giá trị khóa DeFi Toàn cầu (Đa chuỗi)'}
+                      {tx({ vi: "Tổng giá trị khóa DeFi Toàn cầu (Đa chuỗi)", en: "Global DeFi Total Value Locked (All Chains)", zh: "全球 DeFi 总锁仓量 (全链)" })}
                     </div>
                     <div className="text-2xl font-bold tabular-nums">{formatCompactUsd(bundle.defi.totalDefiTvlUsd || 0)}</div>
                     <div className="text-xs text-ink-500">DeFiLlama Real-time Multi-Chain Feed</div>
                   </div>
                   <div className="p-5 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-1">
                     <div className="text-xs font-semibold text-ink-500">
-                      {isEn ? 'Leading DeFi Chain' : 'Hệ sinh thái DeFi dẫn đầu'}
+                      {tx({ vi: "Hệ sinh thái DeFi dẫn đầu", en: "Leading DeFi Chain", zh: "领先 DeFi 链" })}
                     </div>
                     <div className="text-2xl font-bold tabular-nums">
                       {bundle.defi.topChains[0]?.name || 'Ethereum'} • {formatCompactUsd(bundle.defi.topChains[0]?.tvl || 0)}
@@ -1058,7 +1049,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
                 </div>
 
                 <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-3">
-                  <h2 className="font-bold text-sm">{isEn ? 'Top Blockchains by DeFi TVL' : 'Xếp hạng Blockchain theo Tổng TVL'}</h2>
+                  <h2 className="font-bold text-sm">{tx({ vi: "Xếp hạng Blockchain theo Tổng TVL", en: "Top Blockchains by DeFi TVL", zh: "按 DeFi TVL 排名区块链" })}</h2>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
                     {bundle.defi.topChains.slice(0, 8).map((c) => (
                       <div key={c.name} className="p-3 rounded-xl border border-paper-200 dark:border-ink-800 bg-paper-100/60 dark:bg-ink-950">
@@ -1073,7 +1064,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h2 className="font-bold text-sm flex items-center gap-2">
                       <Layers className="w-4 h-4 text-sky-600" />
-                      {isEn ? 'Top Global DeFi Protocols (Live TVL)' : 'Top Giao thức DeFi Toàn cầu (TVL)'}
+                      {tx({ vi: "Top Giao thức DeFi Toàn cầu (TVL)", en: "Top Global DeFi Protocols (Live TVL)", zh: "全球顶尖 DeFi 协议 (实时 TVL)" })}
                     </h2>
                     <div className="flex flex-wrap gap-1.5 text-[11px]">
                       {['All', 'Ethereum', 'Solana', 'Base', 'Arbitrum', 'Cardano'].map((chain) => (
@@ -1087,7 +1078,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
                               : 'border-paper-300 dark:border-ink-700 text-ink-600 dark:text-ink-300 hover:border-[#146EBE]'
                           }`}
                         >
-                          {chain === 'All' ? (isEn ? 'All Chains' : 'Tất cả') : chain}
+                          {chain === 'All' ? (tx({ vi: "Tất cả", en: "All Chains", zh: "全部链" })) : chain}
                         </button>
                       ))}
                     </div>
@@ -1096,9 +1087,9 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
                     <table className="w-full text-xs text-left">
                       <thead>
                         <tr className="border-b border-paper-200 dark:border-ink-800 text-ink-500">
-                          <th className="py-2">{isEn ? 'Protocol' : 'Giao thức'}</th>
-                          <th className="py-2">{isEn ? 'Chain' : 'Mạng chính'}</th>
-                          <th className="py-2">{isEn ? 'Category' : 'Phân loại'}</th>
+                          <th className="py-2">{tx({ vi: "Giao thức", en: "Protocol", zh: "协议" })}</th>
+                          <th className="py-2">{tx({ vi: "Mạng chính", en: "Chain", zh: "链" })}</th>
+                          <th className="py-2">{tx({ vi: "Phân loại", en: "Category", zh: "分类" })}</th>
                           <th className="py-2 text-right">TVL (USD)</th>
                           <th className="py-2 text-right">1D %</th>
                           <th className="py-2 text-right">7D %</th>

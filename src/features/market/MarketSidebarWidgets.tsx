@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import type { MarketType } from '../../core/types/index.ts';
 import { localizeGoldProductName, type MarketBundle } from './marketFeedService.ts';
+import { tx } from '../../core/i18n/i18nService.ts';
 
 interface MarketSidebarWidgetsProps {
   activeType: MarketType;
@@ -28,8 +29,8 @@ interface MarketSidebarWidgetsProps {
   isEn: boolean;
 }
 
-function fmtVnd(val: number, isEn: boolean): string {
-  return `${Math.round(val).toLocaleString(isEn ? 'en-US' : 'vi-VN')} ${isEn ? 'VND' : '₫'}`;
+function fmtVnd(val: number, _isEn: boolean): string {
+  return `${Math.round(val).toLocaleString(tx({ vi: "vi-VN", en: "en-US", zh: "zh-CN" }))} ${tx({ vi: "₫", en: "VND", zh: "CNY" })}`;
 }
 
 function fmtUsd(val: number, decimals = 2): string {
@@ -345,12 +346,12 @@ export const MarketSidebarWidgets: React.FC<MarketSidebarWidgetsProps> = ({
           <>
             <h2 className="font-serif text-lg font-bold flex items-center gap-2">
               <PieChart className="w-4 h-4 text-[#146EBE]" />
-              {isEn ? 'Cross-Asset Quick Allocator' : 'Gợi ý Phân bổ Đa tài sản'}
+              {tx({ vi: "Gợi ý Phân bổ Đa tài sản", en: "Cross-Asset Quick Allocator", zh: "跨资产快速配置器" })}
             </h2>
             <div className="space-y-3 text-xs">
               <div>
                 <label className="font-semibold block mb-1">
-                  {isEn ? 'Portfolio Capital (VND)' : 'Tổng vốn phân bổ (VND)'}
+                  {tx({ vi: "Tổng vốn phân bổ (VND)", en: "Portfolio Capital (VND)", zh: "投资组合资本 (VND)" })}
                 </label>
                 <input
                   type="number"
@@ -426,12 +427,12 @@ export const MarketSidebarWidgets: React.FC<MarketSidebarWidgetsProps> = ({
           <>
             <h2 className="font-serif text-lg font-bold flex items-center gap-2">
               <Coins className="w-4 h-4 text-amber-600" />
-              {isEn ? 'Gold Breakeven & Spread Calculator' : 'Tính Mua Vàng, Hòa vốn & Độ vênh'}
+              {tx({ vi: "Tính Mua Vàng, Hòa vốn & Độ vênh", en: "Gold Breakeven & Spread Calculator", zh: "黄金盈亏与价差计算器" })}
             </h2>
             <div className="space-y-3 text-xs">
               {bundle.gold.vnGoldItems.length > 0 && (
                 <div>
-                  <label className="font-semibold block mb-1">{isEn ? 'Gold Type' : 'Loại vàng'}</label>
+                  <label className="font-semibold block mb-1">{tx({ vi: "Loại vàng", en: "Gold Type", zh: "黄金品种" })}</label>
                   <select
                     value={selectedGoldIdx}
                     onChange={(e) => setSelectedGoldIdx(Number(e.target.value) || 0)}
@@ -447,7 +448,7 @@ export const MarketSidebarWidgets: React.FC<MarketSidebarWidgetsProps> = ({
               )}
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="font-semibold block mb-1">{isEn ? 'Quantity' : 'Số lượng'}</label>
+                  <label className="font-semibold block mb-1">{tx({ vi: "Số lượng", en: "Quantity", zh: "数量" })}</label>
                   <input
                     type="number"
                     min={0.1}
@@ -458,30 +459,30 @@ export const MarketSidebarWidgets: React.FC<MarketSidebarWidgetsProps> = ({
                   />
                 </div>
                 <div>
-                  <label className="font-semibold block mb-1">{isEn ? 'Unit' : 'Đơn vị'}</label>
+                  <label className="font-semibold block mb-1">{tx({ vi: "Đơn vị", en: "Unit", zh: "单位" })}</label>
                   <select
                     value={goldUnit}
                     onChange={(e) => setGoldUnit(e.target.value as 'luong' | 'chi')}
                     className={inputClass}
                   >
-                    <option value="luong">{isEn ? 'Tael (Lượng)' : 'Lượng (Cây)'}</option>
-                    <option value="chi">{isEn ? 'Mace (Chỉ)' : 'Chỉ (1/10 lượng)'}</option>
+                    <option value="luong">{tx({ vi: "Lượng (Cây)", en: "Tael (Lượng)", zh: "两 (Tael)" })}</option>
+                    <option value="chi">{tx({ vi: "Chỉ (1/10 lượng)", en: "Mace (Chỉ)", zh: "钱 (Mace)" })}</option>
                   </select>
                 </div>
               </div>
               <div className="p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-300/60 dark:border-amber-800 space-y-1.5">
                 <div className="flex justify-between">
-                  <span className="text-ink-600 dark:text-ink-300">{isEn ? 'Est. Purchase Cost' : 'Tổng tiền mua vào'}</span>
+                  <span className="text-ink-600 dark:text-ink-300">{tx({ vi: "Tổng tiền mua vào", en: "Est. Purchase Cost", zh: "预计购买成本" })}</span>
                   <strong className="tabular-nums text-amber-700 dark:text-amber-300">{fmtVnd(goldCalc.totalCost, isEn)}</strong>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-ink-600 dark:text-ink-300">{isEn ? 'Buy-Sell Gap (Breakeven)' : 'Chênh lệch Mua–Bán (Hòa vốn)'}</span>
+                  <span className="text-ink-600 dark:text-ink-300">{tx({ vi: "Chênh lệch Mua–Bán (Hòa vốn)", en: "Buy-Sell Gap (Breakeven)", zh: "买卖价差（盈亏平衡）" })}</span>
                   <strong className="tabular-nums text-rose-600">
                     -{fmtVnd(goldCalc.shopSpreadLoss, isEn)} (+{goldCalc.breakevenGainPct.toFixed(2)}%)
                   </strong>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-ink-600 dark:text-ink-300">{isEn ? 'Premium vs World XAU' : 'Đắt hơn Vàng Thế giới'}</span>
+                  <span className="text-ink-600 dark:text-ink-300">{tx({ vi: "Đắt hơn Vàng Thế giới", en: "Premium vs World XAU", zh: "相比国际金价溢价" })}</span>
                   <strong className="tabular-nums">{fmtVnd(goldCalc.worldGapTotal, isEn)}</strong>
                 </div>
               </div>
@@ -499,7 +500,7 @@ export const MarketSidebarWidgets: React.FC<MarketSidebarWidgetsProps> = ({
             <div className="space-y-3 text-xs">
               <div>
                 <label className="font-semibold block mb-1">
-                  {isEn ? 'Position Size (USD)' : 'Vốn vào lệnh (USD)'}
+                  {tx({ vi: "Vốn vào lệnh (USD)", en: "Position Size (USD)", zh: "仓位规模 (USD)" })}
                 </label>
                 <input
                   type="number"
@@ -538,7 +539,7 @@ export const MarketSidebarWidgets: React.FC<MarketSidebarWidgetsProps> = ({
               </div>
               <div className="p-3.5 rounded-xl bg-paper-100 dark:bg-ink-950 border border-paper-200 dark:border-ink-800 space-y-1.5 tabular-nums">
                 <div className="flex justify-between">
-                  <span className="text-ink-500">{isEn ? 'Quantity' : 'Số lượng nhận'}</span>
+                  <span className="text-ink-500">{tx({ vi: "Số lượng nhận", en: "Quantity", zh: "获得数量" })}</span>
                   <strong>{cryptoCalc.units.toFixed(cryptoCalc.price < 5 ? 2 : 5)} {cryptoCalc.pair.split('/')[0]}</strong>
                 </div>
                 <div className="flex justify-between">
@@ -550,7 +551,7 @@ export const MarketSidebarWidgets: React.FC<MarketSidebarWidgetsProps> = ({
                   <strong className="text-emerald-600">+{fmtUsd(cryptoCalc.estProfitUsd)}</strong>
                 </div>
                 <div className="flex justify-between pt-1 border-t border-paper-200 dark:border-ink-800">
-                  <span className="text-ink-500">{isEn ? 'Risk : Reward Ratio' : 'Tỷ lệ Rủi ro : Lợi nhuận'}</span>
+                  <span className="text-ink-500">{tx({ vi: "Tỷ lệ Rủi ro : Lợi nhuận", en: "Risk : Reward Ratio", zh: "风险报酬比" })}</span>
                   <strong className="text-[#146EBE]">1 : {cryptoCalc.rrRatio.toFixed(2)}</strong>
                 </div>
               </div>
@@ -563,12 +564,12 @@ export const MarketSidebarWidgets: React.FC<MarketSidebarWidgetsProps> = ({
           <>
             <h2 className="font-serif text-lg font-bold flex items-center gap-2">
               <ArrowRightLeft className="w-4 h-4 text-editorial-teal" />
-              {isEn ? 'Cross-Border Payment Cost Estimator' : 'Ước tính Chi phí Thanh toán Quốc tế'}
+              {tx({ vi: "Ước tính Chi phí Thanh toán Quốc tế", en: "Cross-Border Payment Cost Estimator", zh: "跨境支付成本估算" })}
             </h2>
             <div className="space-y-3 text-xs">
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="font-semibold block mb-1">{isEn ? 'Payment (USD)' : 'Số tiền cần chi (USD)'}</label>
+                  <label className="font-semibold block mb-1">{tx({ vi: "Số tiền cần chi (USD)", en: "Payment (USD)", zh: "支付金额 (USD)" })}</label>
                   <input
                     type="number"
                     min={10}
@@ -579,7 +580,7 @@ export const MarketSidebarWidgets: React.FC<MarketSidebarWidgetsProps> = ({
                   />
                 </div>
                 <div>
-                  <label className="font-semibold block mb-1">{isEn ? 'Card FX Fee (%)' : 'Phí thẻ quốc tế (%)'}</label>
+                  <label className="font-semibold block mb-1">{tx({ vi: "Phí thẻ quốc tế (%)", en: "Card FX Fee (%)", zh: "信用卡外汇费 (%)" })}</label>
                   <input
                     type="number"
                     min={0}
@@ -593,7 +594,7 @@ export const MarketSidebarWidgets: React.FC<MarketSidebarWidgetsProps> = ({
               </div>
               <div className="p-3.5 rounded-xl bg-editorial-teal/10 dark:bg-emerald-950/30 border border-editorial-teal/30 space-y-1.5 tabular-nums">
                 <div className="flex justify-between">
-                  <span className="text-ink-600 dark:text-ink-300">{isEn ? 'VCB Bank Transfer' : 'Chuyển khoản Vietcombank'}</span>
+                  <span className="text-ink-600 dark:text-ink-300">{tx({ vi: "Chuyển khoản Vietcombank", en: "VCB Bank Transfer", zh: "越南外贸银行转账" })}</span>
                   <strong>{fmtVnd(forexCalc.transferVnd, isEn)}</strong>
                 </div>
                 <div className="flex justify-between">
@@ -601,11 +602,11 @@ export const MarketSidebarWidgets: React.FC<MarketSidebarWidgetsProps> = ({
                   <strong className="text-amber-700 dark:text-amber-300">{fmtVnd(forexCalc.cardVnd, isEn)}</strong>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-ink-600 dark:text-ink-300">{isEn ? 'Card Fee Difference' : 'Chênh lệch phí thẻ'}</span>
+                  <span className="text-ink-600 dark:text-ink-300">{tx({ vi: "Chênh lệch phí thẻ", en: "Card Fee Difference", zh: "卡费差额" })}</span>
                   <strong className="text-rose-600">+{fmtVnd(forexCalc.extraCardCost, isEn)}</strong>
                 </div>
                 <div className="flex justify-between pt-1 border-t border-editorial-teal/20">
-                  <span className="text-ink-500">{isEn ? 'If USD/VND +2%' : 'Kịch bản tỷ giá +2%'}</span>
+                  <span className="text-ink-500">{tx({ vi: "Kịch bản tỷ giá +2%", en: "If USD/VND +2%", zh: "若汇率 +2%" })}</span>
                   <strong>{fmtVnd(forexCalc.fxShockPlus2, isEn)}</strong>
                 </div>
               </div>
@@ -618,12 +619,12 @@ export const MarketSidebarWidgets: React.FC<MarketSidebarWidgetsProps> = ({
           <>
             <h2 className="font-serif text-lg font-bold flex items-center gap-2">
               <TrendingUp className="w-4 h-4 text-[#146EBE]" />
-              {isEn ? 'Monthly Equity DCA & Dividend Planner' : 'Tích sản Cổ phiếu Định kỳ (DCA)'}
+              {tx({ vi: "Tích sản Cổ phiếu Định kỳ (DCA)", en: "Monthly Equity DCA & Dividend Planner", zh: "每月股票定投与股息规划" })}
             </h2>
             <div className="space-y-3 text-xs">
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="font-semibold block mb-1">{isEn ? 'Initial (VND)' : 'Vốn ban đầu (VND)'}</label>
+                  <label className="font-semibold block mb-1">{tx({ vi: "Vốn ban đầu (VND)", en: "Initial (VND)", zh: "初始资本 (VND)" })}</label>
                   <input
                     type="number"
                     step={5000000}
@@ -633,7 +634,7 @@ export const MarketSidebarWidgets: React.FC<MarketSidebarWidgetsProps> = ({
                   />
                 </div>
                 <div>
-                  <label className="font-semibold block mb-1">{isEn ? 'Monthly Add (VND)' : 'Góp mỗi tháng (VND)'}</label>
+                  <label className="font-semibold block mb-1">{tx({ vi: "Góp mỗi tháng (VND)", en: "Monthly Add (VND)", zh: "每月追加 (VND)" })}</label>
                   <input
                     type="number"
                     step={1000000}
@@ -645,7 +646,7 @@ export const MarketSidebarWidgets: React.FC<MarketSidebarWidgetsProps> = ({
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="font-semibold block mb-1">{isEn ? 'Target CAGR (%/yr)' : 'Lợi suất kỳ vọng (%/năm)'}</label>
+                  <label className="font-semibold block mb-1">{tx({ vi: "Lợi suất kỳ vọng (%/năm)", en: "Target CAGR (%/yr)", zh: "目标复合年化收益率 (%/年)" })}</label>
                   <input
                     type="number"
                     step={0.5}
@@ -655,7 +656,7 @@ export const MarketSidebarWidgets: React.FC<MarketSidebarWidgetsProps> = ({
                   />
                 </div>
                 <div>
-                  <label className="font-semibold block mb-1">{isEn ? 'Horizon (Years)' : 'Số năm tích sản'}</label>
+                  <label className="font-semibold block mb-1">{tx({ vi: "Số năm tích sản", en: "Horizon (Years)", zh: "投资期限 (年)" })}</label>
                   <input
                     type="number"
                     min={1}
@@ -667,11 +668,11 @@ export const MarketSidebarWidgets: React.FC<MarketSidebarWidgetsProps> = ({
                 </div>
               </div>
               <div className="p-3.5 rounded-xl bg-[#146EBE]/10 border border-[#146EBE]/30 space-y-1.5 tabular-nums">
-                <div className="text-[11px] text-ink-500">{isEn ? 'Projected Portfolio Value' : 'Tổng tài sản dự kiến'}</div>
+                <div className="text-[11px] text-ink-500">{tx({ vi: "Tổng tài sản dự kiến", en: "Projected Portfolio Value", zh: "预计投资组合价值" })}</div>
                 <div className="text-xl font-bold text-[#146EBE] dark:text-sky-300">{fmtVnd(stockDca.totalValue, isEn)}</div>
                 <div className="flex justify-between text-[11px] pt-1 border-t border-[#146EBE]/20">
-                  <span>{isEn ? 'Total Principal' : 'Tổng vốn tự góp'}: <strong>{fmtVnd(stockDca.totalContributed, isEn)}</strong></span>
-                  <span className="text-emerald-600">{isEn ? 'Gain' : 'Lãi kép'}: <strong>+{fmtVnd(stockDca.compoundGain, isEn)}</strong></span>
+                  <span>{tx({ vi: "Tổng vốn tự góp", en: "Total Principal", zh: "本金总额" })}: <strong>{fmtVnd(stockDca.totalContributed, isEn)}</strong></span>
+                  <span className="text-emerald-600">{tx({ vi: "Lãi kép", en: "Gain", zh: "投资收益" })}: <strong>+{fmtVnd(stockDca.compoundGain, isEn)}</strong></span>
                 </div>
               </div>
             </div>
@@ -683,19 +684,19 @@ export const MarketSidebarWidgets: React.FC<MarketSidebarWidgetsProps> = ({
           <>
             <h2 className="font-serif text-lg font-bold flex items-center gap-2">
               <Landmark className="w-4 h-4 text-emerald-600" />
-              {isEn ? 'Deposit Yield & Real Return (vs CPI)' : 'Tính Tiền gửi Tiết kiệm & Lãi thực dương'}
+              {tx({ vi: "Tính Tiền gửi Tiết kiệm & Lãi thực dương", en: "Deposit Yield & Real Return (vs CPI)", zh: "存款收益与实际回报 (对比 CPI)" })}
             </h2>
             <div className="space-y-3 text-xs">
               <div className="px-3 py-2 rounded-lg bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900 flex items-center justify-between">
                 <span className="font-semibold text-emerald-800 dark:text-emerald-300">
-                  {depositCalc.bankName} ({rateChannel === 'online' ? 'Online' : isEn ? 'Counter' : 'Tại quầy'})
+                  {depositCalc.bankName} ({rateChannel === 'online' ? 'Online' : tx({ vi: "Tại quầy", en: "Counter", zh: "柜台" })})
                 </span>
                 <span className="font-bold text-emerald-700 dark:text-emerald-300 tabular-nums">
                   {depositCalc.effectiveRate.toFixed(2)}%/yr
                 </span>
               </div>
               <div>
-                <label className="font-semibold block mb-1">{isEn ? 'Deposit Amount (VND)' : 'Số tiền gửi (VND)'}</label>
+                <label className="font-semibold block mb-1">{tx({ vi: "Số tiền gửi (VND)", en: "Deposit Amount (VND)", zh: "存款金额 (VND)" })}</label>
                 <input
                   type="number"
                   step={10000000}
@@ -705,7 +706,7 @@ export const MarketSidebarWidgets: React.FC<MarketSidebarWidgetsProps> = ({
                 />
               </div>
               <div>
-                <label className="font-semibold block mb-1">{isEn ? 'Term (Months)' : 'Kỳ hạn gửi'}</label>
+                <label className="font-semibold block mb-1">{tx({ vi: "Kỳ hạn gửi", en: "Term (Months)", zh: "存款期限 (月)" })}</label>
                 <div className="grid grid-cols-5 gap-1">
                   {([1, 3, 6, 12, 24] as const).map((m) => (
                     <button
@@ -725,11 +726,11 @@ export const MarketSidebarWidgets: React.FC<MarketSidebarWidgetsProps> = ({
               </div>
               <div className="p-3.5 rounded-xl bg-paper-100 dark:bg-ink-950 border border-paper-200 dark:border-ink-800 space-y-1.5 tabular-nums">
                 <div className="flex justify-between">
-                  <span className="text-ink-500">{isEn ? 'Total Interest Earned' : 'Tổng tiền lãi cuối kỳ'}</span>
+                  <span className="text-ink-500">{tx({ vi: "Tổng tiền lãi cuối kỳ", en: "Total Interest Earned", zh: "到期总利息" })}</span>
                   <strong className="text-emerald-600 text-sm">+{fmtVnd(depositCalc.grossInterest, isEn)}</strong>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-ink-500">{isEn ? 'Avg. Monthly Interest' : 'Bình quân mỗi tháng'}</span>
+                  <span className="text-ink-500">{tx({ vi: "Bình quân mỗi tháng", en: "Avg. Monthly Interest", zh: "月均利息" })}</span>
                   <strong>{fmtVnd(depositCalc.monthlyAvgInterest, isEn)}</strong>
                 </div>
                 <div className="flex justify-between pt-1 border-t border-paper-200 dark:border-ink-800">
@@ -748,11 +749,11 @@ export const MarketSidebarWidgets: React.FC<MarketSidebarWidgetsProps> = ({
           <>
             <h2 className="font-serif text-lg font-bold flex items-center gap-2">
               <Flame className="w-4 h-4 text-purple-600" />
-              {isEn ? 'Inflation & Purchasing Power Erosion' : 'Tính Bào mòn Lạm phát & Sức mua Thực'}
+              {tx({ vi: "Tính Bào mòn Lạm phát & Sức mua Thực", en: "Inflation & Purchasing Power Erosion", zh: "通货膨胀与购买力侵蚀计算" })}
             </h2>
             <div className="space-y-3 text-xs">
               <div>
-                <label className="font-semibold block mb-1">{isEn ? 'Cash / Savings Today (VND)' : 'Giá trị tiền hiện tại (VND)'}</label>
+                <label className="font-semibold block mb-1">{tx({ vi: "Giá trị tiền hiện tại (VND)", en: "Cash / Savings Today (VND)", zh: "现有现金/存款 (VND)" })}</label>
                 <input
                   type="number"
                   step={10000000}
@@ -763,7 +764,7 @@ export const MarketSidebarWidgets: React.FC<MarketSidebarWidgetsProps> = ({
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="font-semibold block mb-1">{isEn ? 'CPI Inflation (%/yr)' : 'Lạm phát CPI (%/năm)'}</label>
+                  <label className="font-semibold block mb-1">{tx({ vi: "Lạm phát CPI (%/năm)", en: "CPI Inflation (%/yr)", zh: "CPI 通胀 (%/年)" })}</label>
                   <input
                     type="number"
                     step={0.1}
@@ -773,7 +774,7 @@ export const MarketSidebarWidgets: React.FC<MarketSidebarWidgetsProps> = ({
                   />
                 </div>
                 <div>
-                  <label className="font-semibold block mb-1">{isEn ? 'Years' : 'Số năm'}</label>
+                  <label className="font-semibold block mb-1">{tx({ vi: "Số năm", en: "Years", zh: "年数" })}</label>
                   <input
                     type="number"
                     min={1}
@@ -785,12 +786,12 @@ export const MarketSidebarWidgets: React.FC<MarketSidebarWidgetsProps> = ({
                 </div>
               </div>
               <div className="p-3.5 rounded-xl bg-purple-50/70 dark:bg-purple-950/30 border border-purple-300/60 dark:border-purple-800 space-y-1.5 tabular-nums">
-                <div className="text-[11px] text-ink-500">{isEn ? 'Real Purchasing Power Left' : 'Sức mua thực tế còn lại'}</div>
+                <div className="text-[11px] text-ink-500">{tx({ vi: "Sức mua thực tế còn lại", en: "Real Purchasing Power Left", zh: "剩余实际购买力" })}</div>
                 <div className="text-xl font-bold text-purple-700 dark:text-purple-300">
                   {fmtVnd(macroCalc.realPurchasingPower, isEn)}
                 </div>
                 <div className="flex justify-between text-[11px] pt-1 border-t border-purple-200 dark:border-purple-900">
-                  <span>{isEn ? 'Purchasing Power Lost' : 'Bị lạm phát bào mòn'}</span>
+                  <span>{tx({ vi: "Bị lạm phát bào mòn", en: "Purchasing Power Lost", zh: "购买力损失" })}</span>
                   <strong className="text-rose-600">-{fmtVnd(macroCalc.erodedAmount, isEn)} (-{macroCalc.lossPct.toFixed(1)}%)</strong>
                 </div>
               </div>
@@ -803,11 +804,11 @@ export const MarketSidebarWidgets: React.FC<MarketSidebarWidgetsProps> = ({
           <>
             <h2 className="font-serif text-lg font-bold flex items-center gap-2">
               <Layers className="w-4 h-4 text-sky-600" />
-              {isEn ? 'DeFi APY & Impermanent Loss Calculator' : 'Tính Lợi suất DeFi & Tổn thất Tạm thời (IL)'}
+              {tx({ vi: "Tính Lợi suất DeFi & Tổn thất Tạm thời (IL)", en: "DeFi APY & Impermanent Loss Calculator", zh: "DeFi APY 与无常损失计算器" })}
             </h2>
             <div className="space-y-3 text-xs">
               <div>
-                <label className="font-semibold block mb-1">{isEn ? 'Pool Liquidity (USD)' : 'Vốn nạp Pool (USD)'}</label>
+                <label className="font-semibold block mb-1">{tx({ vi: "Vốn nạp Pool (USD)", en: "Pool Liquidity (USD)", zh: "池流动性 (USD)" })}</label>
                 <input
                   type="number"
                   step={100}
@@ -819,7 +820,7 @@ export const MarketSidebarWidgets: React.FC<MarketSidebarWidgetsProps> = ({
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="font-semibold block mb-1">{isEn ? 'Pool APY (%/yr)' : 'Lợi suất Pool APY (%)'}</label>
+                  <label className="font-semibold block mb-1">{tx({ vi: "Lợi suất Pool APY (%)", en: "Pool APY (%/yr)", zh: "池年化收益率 APY (%)" })}</label>
                   <input
                     type="number"
                     step={0.5}
@@ -829,7 +830,7 @@ export const MarketSidebarWidgets: React.FC<MarketSidebarWidgetsProps> = ({
                   />
                 </div>
                 <div>
-                  <label className="font-semibold block mb-1">{isEn ? 'Token Price Move (%)' : 'Biến động giá Token (%)'}</label>
+                  <label className="font-semibold block mb-1">{tx({ vi: "Biến động giá Token (%)", en: "Token Price Move (%)", zh: "代币价格变动 (%)" })}</label>
                   <input
                     type="number"
                     step={5}
@@ -843,15 +844,15 @@ export const MarketSidebarWidgets: React.FC<MarketSidebarWidgetsProps> = ({
               </div>
               <div className="p-3.5 rounded-xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-300/60 dark:border-sky-800 space-y-1.5 tabular-nums">
                 <div className="flex justify-between">
-                  <span className="text-ink-600 dark:text-ink-300">{isEn ? 'Single-Staking Yield (1Y)' : 'Lãi Single-Staking (1 năm)'}</span>
+                  <span className="text-ink-600 dark:text-ink-300">{tx({ vi: "Lãi Single-Staking (1 năm)", en: "Single-Staking Yield (1Y)", zh: "单币质押收益 (1年)" })}</span>
                   <strong className="text-emerald-600">+{fmtUsd(defiCalc.stakingProfitUsd)}</strong>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-ink-600 dark:text-ink-300">{isEn ? 'AMM Impermanent Loss' : 'Tổn thất tạm thời (IL)'}</span>
+                  <span className="text-ink-600 dark:text-ink-300">{tx({ vi: "Tổn thất tạm thời (IL)", en: "AMM Impermanent Loss", zh: "无常损失 (IL)" })}</span>
                   <strong className="text-rose-600">-{defiCalc.ilPct.toFixed(2)}%</strong>
                 </div>
                 <div className="flex justify-between pt-1 border-t border-sky-200 dark:border-sky-900">
-                  <span className="text-ink-500">{isEn ? 'LP Net Profit vs Hold' : 'Lãi ròng LP (sau trừ IL)'}</span>
+                  <span className="text-ink-500">{tx({ vi: "Lãi ròng LP (sau trừ IL)", en: "LP Net Profit vs Hold", zh: "LP 净利润（扣除无常损失）" })}</span>
                   <strong className={defiCalc.lpNetUsd >= 0 ? 'text-sky-700 dark:text-sky-300' : 'text-rose-600'}>
                     {defiCalc.lpNetUsd >= 0 ? '+' : ''}{fmtUsd(defiCalc.lpNetUsd)}
                   </strong>

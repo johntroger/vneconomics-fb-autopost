@@ -10,6 +10,7 @@ import {
 } from '../account/publicProfileService.ts';
 import { claimPracticePoints, isItemUnlocked } from '../game/vneGameService.ts';
 import { getAllBookNfts } from '../library/bookNftRegistryService.ts';
+import { tx } from '../../core/i18n/i18nService.ts';
 
 function pushBookshelfAction(payload: Record<string, unknown>): void {
   void getFirebaseIdToken().then((token) => {
@@ -147,7 +148,7 @@ function safeWrite(key: string, value: unknown): void {
   }
 }
 
-export function calculateReaderRank(totalExp: number, isEn: boolean): {
+export function calculateReaderRank(totalExp: number, _isEn: boolean): {
   level: number;
   title: string;
   nextThreshold: number;
@@ -155,27 +156,27 @@ export function calculateReaderRank(totalExp: number, isEn: boolean): {
   if (totalExp >= 600) {
     return {
       level: 4,
-      title: isEn ? 'Grand Digital Scholar' : 'Học giả Kinh tế số',
+      title: tx({ vi: "Học giả Kinh tế số", en: "Grand Digital Scholar", zh: "数字经济学者" }),
       nextThreshold: 1000,
     };
   }
   if (totalExp >= 300) {
     return {
       level: 3,
-      title: isEn ? 'Deep Research Reader' : 'Độc giả Nghiên cứu Chuyên sâu',
+      title: tx({ vi: "Độc giả Nghiên cứu Chuyên sâu", en: "Deep Research Reader", zh: "深度研究读者" }),
       nextThreshold: 600,
     };
   }
   if (totalExp >= 100) {
     return {
       level: 2,
-      title: isEn ? 'Dedicated Book Collector' : 'Người Sưu tầm Tri thức',
+      title: tx({ vi: "Người Sưu tầm Tri thức", en: "Dedicated Book Collector", zh: "专属藏书家" }),
       nextThreshold: 300,
     };
   }
   return {
     level: 1,
-    title: isEn ? 'Starter Reader' : 'Độc giả Khởi đầu',
+    title: tx({ vi: "Độc giả Khởi đầu", en: "Starter Reader", zh: "入门读者" }),
     nextThreshold: 100,
   };
 }
@@ -412,16 +413,13 @@ export function claimDailyReadingBonus(): {
   message: string;
   quests: DailyReadingQuestsState;
 } {
-  const isEn = getLanguage() === 'en';
   const quests = getDailyReadingQuests();
   const allDone = quests.checkinDone && quests.readSessions >= 1 && quests.notesWritten >= 1;
   if (!allDone) {
     return {
       ok: false,
       requiresAccount: false,
-      message: isEn
-        ? 'Complete all 3 daily reading habits first to claim the +25 VNE Points reward.'
-        : 'Hãy hoàn thành đủ 3 thói quen đọc sách hôm nay trước khi nhận thưởng +25 VNE Points.',
+      message: tx({ vi: "Hãy hoàn thành đủ 3 thói quen đọc sách hôm nay trước khi nhận thưởng +25 VNE Points.", en: "Complete all 3 daily reading habits first to claim the +25 VNE Points reward.", zh: "请先完成全部 3 项每日阅读习惯，以领取 +25 VNE 积分奖励。" }),
       quests,
     };
   }
@@ -429,14 +427,14 @@ export function claimDailyReadingBonus(): {
     return {
       ok: false,
       requiresAccount: false,
-      message: isEn ? 'Daily reading bonus already claimed today.' : 'Bạn đã nhận thưởng đọc sách hôm nay rồi.',
+      message: tx({ vi: "Bạn đã nhận thưởng đọc sách hôm nay rồi.", en: "Daily reading bonus already claimed today.", zh: "今日阅读奖励已领取。" }),
       quests,
     };
   }
 
   const rewardRes = claimPracticePoints(
     25,
-    isEn ? 'My Bookshelf Daily Reading Quests (3/3)' : 'Hoàn thành 3/3 Nhiệm vụ Đọc sách Tủ sách của tôi',
+    tx({ vi: "Hoàn thành 3/3 Nhiệm vụ Đọc sách Tủ sách của tôi", en: "My Bookshelf Daily Reading Quests (3/3)", zh: "我的书架每日阅读任务 (3/3)" }),
   );
   if (!rewardRes.ok) {
     return {
@@ -452,9 +450,7 @@ export function claimDailyReadingBonus(): {
   return {
     ok: true,
     requiresAccount: false,
-    message: isEn
-      ? '+25 VNE Points credited to your wallet for completing Daily Reading Quests!'
-      : '+25 VNE Points đã cộng vào ví của bạn nhờ hoàn thành 3/3 Nhiệm vụ Đọc sách!',
+    message: tx({ vi: "+25 VNE Points đã cộng vào ví của bạn nhờ hoàn thành 3/3 Nhiệm vụ Đọc sách!", en: "+25 VNE Points credited to your wallet for completing Daily Reading Quests!", zh: "完成每日阅读任务，+25 VNE 积分已存入您的钱包！" }),
     quests: nextQuests,
   };
 }
@@ -561,21 +557,18 @@ export async function addNoteDiscussion(params: {
   noteId: string;
   body: string;
 }): Promise<BookshelfDiscussionItem> {
-  const isEn = getLanguage() === 'en';
   const savedUser = getSavedProfile();
   const myHandle = normalizeHandle(getCurrentUserPublicHandle() || getCurrentUserOriginalHandle());
   if (!savedUser || !myHandle) {
     throw new Error(
-      isEn
-        ? 'Please sign in to your VNEconomics account to join the discussion.'
-        : 'Vui lòng đăng nhập tài khoản VNEconomics để tham gia trao đổi.',
+      tx({ vi: "Vui lòng đăng nhập tài khoản VNEconomics để tham gia trao đổi.", en: "Please sign in to your VNEconomics account to join the discussion.", zh: "请登录您的 VNEconomics 账户以参与讨论。" }),
     );
   }
 
   const cleanBody = params.body.trim();
   if (cleanBody.length < 2) {
     throw new Error(
-      isEn ? 'Comment must be at least 2 characters.' : 'Nội dung trao đổi cần tối thiểu 2 ký tự.',
+      tx({ vi: "Nội dung trao đổi cần tối thiểu 2 ký tự.", en: "Comment must be at least 2 characters.", zh: "评论必须至少包含 2 个字符。" }),
     );
   }
 
@@ -649,14 +642,11 @@ export async function toggleNoteLike(params: {
   ownerHandle: string;
   noteId: string;
 }): Promise<{ count: number; likedByMe: boolean }> {
-  const isEn = getLanguage() === 'en';
   const savedUser = getSavedProfile();
   const myHandle = normalizeHandle(getCurrentUserPublicHandle() || getCurrentUserOriginalHandle());
   if (!savedUser || !myHandle) {
     throw new Error(
-      isEn
-        ? 'Please sign in to react to this reflection.'
-        : 'Vui lòng đăng nhập tài khoản VNEconomics để thả cảm xúc.',
+      tx({ vi: "Vui lòng đăng nhập tài khoản VNEconomics để thả cảm xúc.", en: "Please sign in to react to this reflection.", zh: "请登录以对该感想进行互动。" }),
     );
   }
 

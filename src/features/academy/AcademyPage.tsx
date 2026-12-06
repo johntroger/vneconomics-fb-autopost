@@ -44,6 +44,7 @@ import {
   isItemUnlocked,
   unlockItemWithPoints,
 } from '../game/vneGameService.ts';
+import { tx } from '../../core/i18n/i18nService.ts';
 
 const ENROLL_STORAGE_KEY = 'vne_enrolled_courses';
 const LESSON_PROGRESS_KEY = 'vne_course_lesson_progress';
@@ -247,9 +248,7 @@ export const AcademyPage: React.FC = () => {
       : isEn
         ? `Digital Courses Academy (${courses.length} Free Courses + YouTube, PDF/PPT & NFT Cert) | VNEconomics`
         : `Sàn Khóa học Số (${courses.length} Khóa học 0đ + Video YouTube, PDF/PPT & Chứng chỉ NFT) | VNEconomics`,
-    description: isEn
-      ? 'Digital Economy, Cardano Blockchain, Plutus, MIT/Princeton & Digital Marketing courses with YouTube video lectures, PDF/PPT decks, and Testnet NFT Certificate exams.'
-      : 'Hệ thống khóa học Kinh tế số, Blockchain Cardano, Plutus, MIT/Princeton và Digital Marketing với video YouTube, slide PPT/PDF và bài thi lấy chứng chỉ NFT Testnet.',
+    description: tx({ vi: "Hệ thống khóa học Kinh tế số, Blockchain Cardano, Plutus, MIT/Princeton và Digital Marketing với video YouTube, slide PPT/PDF và bài thi lấy chứng chỉ NFT Testnet.", en: "Digital Economy, Cardano Blockchain, Plutus, MIT/Princeton & Digital Marketing courses with YouTube video lectures, PDF/PPT decks, and Testnet NFT Certificate exams.", zh: "数字经济、卡尔达诺区块链、Plutus、MIT/Princeton 及数字营销课程体系，配备 YouTube 视频讲座、PDF/PPT 课件及测试网 NFT 证书考试。" }),
     canonicalPath: activeCourse ? `/course/${activeCourse.slug}/` : '/hoc-vien/',
   });
 
@@ -307,9 +306,7 @@ export const AcademyPage: React.FC = () => {
         setAiError(
           err instanceof Error
             ? err.message
-            : isEn
-              ? 'Please configure your personal AI Key in AI Lab.'
-              : 'Vui lòng nhập AI Key tại AI Lab.',
+            : tx({ vi: "Vui lòng nhập AI Key tại AI Lab.", en: "Please configure your personal AI Key in AI Lab.", zh: "请在 AI 实验室配置您的个人 AI 密钥。" }),
         );
       } finally {
         setAiLoading(false);
@@ -325,23 +322,23 @@ export const AcademyPage: React.FC = () => {
               to="/hoc-vien/"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 text-xs font-semibold hover:border-[#146EBE] shrink-0"
             >
-              <ArrowLeft className="w-3.5 h-3.5" /> {isEn ? 'All Courses' : 'Tất cả Khóa học'}
+              <ArrowLeft className="w-3.5 h-3.5" /> {tx({ vi: "Tất cả Khóa học", en: "All Courses", zh: "全部课程" })}
             </Link>
             <div className="text-xs text-ink-500 truncate">
-              {isEn ? 'Instructor: ' : 'Giảng viên: '}
+              {tx({ vi: "Giảng viên: ", en: "Instructor: ", zh: "讲师：" })}
               <strong className="text-ink-900 dark:text-paper-100">{activeCourse.instructor_name}</strong>
               {activeCourse.duration_label
                 ? isEn
                   ? ` • Duration: ${activeCourse.duration_label}`
                   : ` • Thời lượng: ${activeCourse.duration_label}`
                 : ''}
-              {` • ${activeCourse.students_count} ${isEn ? 'learners' : 'học viên'}`}
+              {` • ${activeCourse.students_count} ${tx({ vi: "học viên", en: "learners", zh: "学员" })}`}
             </div>
           </div>
 
           <div className="flex items-center gap-2 text-xs tabular-nums">
             <span className="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-bold">
-              {isEn ? 'Progress: ' : 'Tiến độ: '}
+              {tx({ vi: "Tiến độ: ", en: "Progress: ", zh: "进度：" })}
               {completedIds.length}/{totalLessons || 1} ({progressPct}%)
             </span>
             <button
@@ -390,19 +387,17 @@ export const AcademyPage: React.FC = () => {
             <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-semibold text-ink-600 dark:text-ink-300">
               <span className="inline-flex items-center gap-1">
                 <Users className="w-4 h-4 text-[#146EBE]" />
-                {activeCourse.students_count} {isEn ? 'enrolled learners (vneconomics.com)' : 'học viên thực tế (vneconomics.com)'}
+                {activeCourse.students_count} {tx({ vi: "học viên thực tế (vneconomics.com)", en: "enrolled learners (vneconomics.com)", zh: "实际学员 (vneconomics.com)" })}
               </span>
               {((activeCourse.comments?.length || 0) + (activeCourse.reviews?.length || 0)) > 0 && (
                 <span>
                   • {(activeCourse.comments?.length || 0) + (activeCourse.reviews?.length || 0)}{' '}
-                  {isEn ? 'legacy comments/reviews' : 'bình luận & đánh giá cũ'}
+                  {tx({ vi: "bình luận & đánh giá cũ", en: "legacy comments/reviews", zh: "历史评论/评价" })}
                 </span>
               )}
             </div>
             <p className="text-xs sm:text-sm text-ink-600 dark:text-ink-300 max-w-2xl mx-auto">
-              {isEn
-                ? 'Unlock this course with VNE Points to access all video lectures, PDF/PPT slides, and the NFT certificate exam. Default balance is 10 VNE (resets to 100 VNE daily); register an account and practice to earn more!'
-                : 'Mở khóa khóa học bằng VNE Points để xem toàn bộ bài giảng video, slide PDF/PPT và làm bài thi chứng chỉ NFT. Mặc định bạn có 10 VNE (tự động reset 100 VNE mỗi ngày); đăng ký tài khoản & luyện tập để kiếm thêm VNE vào ví!'}
+              {tx({ vi: "Mở khóa khóa học bằng VNE Points để xem toàn bộ bài giảng video, slide PDF/PPT và làm bài thi chứng chỉ NFT. Mặc định bạn có 10 VNE (tự động reset 100 VNE mỗi ngày); đăng ký tài khoản & luyện tập để kiếm thêm VNE vào ví!", en: "Unlock this course with VNE Points to access all video lectures, PDF/PPT slides, and the NFT certificate exam. Default balance is 10 VNE (resets to 100 VNE daily); register an account and practice to earn more!", zh: "使用 VNE 积分解锁本课程，以访问所有视频讲座、PDF/PPT 幻灯片及 NFT 证书考试。默认余额为 10 VNE（每日重置为 100 VNE）；注册账号并参与实战以赚取更多！" })}
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3">
               <button
@@ -423,13 +418,13 @@ export const AcademyPage: React.FC = () => {
                 to="/luyen-tap/"
                 className="px-5 py-3 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 text-sm font-semibold hover:border-[#146EBE]"
               >
-                {isEn ? 'Practice for VNE' : 'Luyện tập kiếm VNE'}
+                {tx({ vi: "Luyện tập kiếm VNE", en: "Practice for VNE", zh: "练习赚取 VNE" })}
               </Link>
               <Link
                 to="/tai-khoan/"
                 className="px-5 py-3 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 text-sm font-semibold hover:border-[#146EBE]"
               >
-                {isEn ? 'Register Account' : 'Đăng ký tài khoản'}
+                {tx({ vi: "Đăng ký tài khoản", en: "Register Account", zh: "注册账号" })}
               </Link>
             </div>
             {unlockNotice && (
@@ -474,7 +469,7 @@ export const AcademyPage: React.FC = () => {
                       stageMode === 'exam' ? 'bg-amber-500 text-ink-950' : 'bg-paper-50 dark:bg-ink-900 border border-paper-300 dark:border-ink-700'
                     }`}
                   >
-                    <Award className="w-3.5 h-3.5" /> {isEn ? 'Quizzes & NFT Certificate' : 'Bài tập & Thi Chứng chỉ NFT'}
+                    <Award className="w-3.5 h-3.5" /> {tx({ vi: "Bài tập & Thi Chứng chỉ NFT", en: "Quizzes & NFT Certificate", zh: "测验与 NFT 证书" })}
                   </button>
                 </div>
 
@@ -579,7 +574,7 @@ export const AcademyPage: React.FC = () => {
                           rel="noopener noreferrer"
                           className="px-3.5 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold inline-flex items-center gap-1.5"
                         >
-                          <Download className="w-3.5 h-3.5" /> {isEn ? 'Download Source File' : 'Tải tệp gốc'}
+                          <Download className="w-3.5 h-3.5" /> {tx({ vi: "Tải tệp gốc", en: "Download Source File", zh: "下载源文件" })}
                         </a>
                       </div>
                       <iframe
@@ -607,7 +602,7 @@ export const AcademyPage: React.FC = () => {
                 <div className="p-6 sm:p-8 space-y-5 bg-gradient-to-br from-paper-50 to-amber-50/40 dark:from-ink-900 dark:to-ink-950">
                   <div className="flex items-center gap-2 text-amber-600 font-bold text-sm">
                     <Award className="w-5 h-5" />
-                    {isEn ? 'Exercises & NFT Certificate Portal ($0 Real Money)' : 'Cổng Bài tập & Thi cấp Chứng chỉ NFT (0đ Tiền Thật)'}
+                    {tx({ vi: "Cổng Bài tập & Thi cấp Chứng chỉ NFT (0đ Tiền Thật)", en: "Exercises & NFT Certificate Portal ($0 Real Money)", zh: "作业与 NFT 证书门户（零成本（¥0））" })}
                   </div>
                   <h2 className="font-serif text-2xl font-bold">
                     {isEn ? `Complete "${activeCourse.title}" to mint an NFT Certificate` : `Hoàn thành khóa “${activeCourse.title}” để đúc NFT Chứng chỉ`}
@@ -624,7 +619,7 @@ export const AcademyPage: React.FC = () => {
                       to="/cardano-hub/"
                       className="px-5 py-2.5 rounded-xl bg-[#146EBE] text-white text-xs font-bold inline-flex items-center gap-1.5"
                     >
-                      <Award className="w-4 h-4" /> {isEn ? 'Open NFT Certificate Mint Studio' : 'Mở Studio Đúc Chứng chỉ NFT'}
+                      <Award className="w-4 h-4" /> {tx({ vi: "Mở Studio Đúc Chứng chỉ NFT", en: "Open NFT Certificate Mint Studio", zh: "打开 NFT 证书铸造工作室" })}
                     </Link>
                     <a
                       href="https://staging-store.vneconomics.com/"
@@ -632,7 +627,7 @@ export const AcademyPage: React.FC = () => {
                       rel="noopener noreferrer"
                       className="px-5 py-2.5 rounded-xl border border-paper-300 dark:border-ink-700 text-xs font-bold inline-flex items-center gap-1.5"
                     >
-                      {isEn ? 'Exam Portal (staging-store)' : 'Cổng Thi & Bài tập (staging-store)'} <ExternalLink className="w-3.5 h-3.5" />
+                      {tx({ vi: "Cổng Thi & Bài tập (staging-store)", en: "Exam Portal (staging-store)", zh: "考试门户（测试环境）" })} <ExternalLink className="w-3.5 h-3.5" />
                     </a>
                   </div>
                 </div>
@@ -647,7 +642,7 @@ export const AcademyPage: React.FC = () => {
                     onClick={() => currentIdx > 0 && setActiveLessonId(allLessons[currentIdx - 1].id)}
                     className="px-3 py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 text-xs font-semibold inline-flex items-center gap-1 disabled:opacity-40"
                   >
-                    <ChevronLeft className="w-3.5 h-3.5" /> {isEn ? 'Previous' : 'Bài trước'}
+                    <ChevronLeft className="w-3.5 h-3.5" /> {tx({ vi: "Bài trước", en: "Previous", zh: "上一课" })}
                   </button>
                   <button
                     type="button"
@@ -655,7 +650,7 @@ export const AcademyPage: React.FC = () => {
                     onClick={() => currentIdx < allLessons.length - 1 && setActiveLessonId(allLessons[currentIdx + 1].id)}
                     className="px-3 py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 text-xs font-semibold inline-flex items-center gap-1 disabled:opacity-40"
                   >
-                    {isEn ? 'Next Lesson' : 'Bài tiếp'} <ChevronRight className="w-3.5 h-3.5" />
+                    {tx({ vi: "Bài tiếp", en: "Next Lesson", zh: "下一课" })} <ChevronRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
 
@@ -667,12 +662,8 @@ export const AcademyPage: React.FC = () => {
                   >
                     <CheckCircle2 className="w-4 h-4" />
                     {completedIds.includes(activeLesson.id)
-                      ? isEn
-                        ? 'Lesson Completed'
-                        : 'Đã hoàn thành bài này'
-                      : isEn
-                        ? 'Mark Complete (+10 VNE)'
-                        : 'Đánh dấu hoàn thành (+10 VNE)'}
+                      ? tx({ vi: "Đã hoàn thành bài này", en: "Lesson Completed", zh: "已完成本课" })
+                      : tx({ vi: "Đánh dấu hoàn thành (+10 VNE)", en: "Mark Complete (+10 VNE)", zh: "标记完成 (+10 VNE)" })}
                   </button>
                 )}
               </div>
@@ -687,7 +678,7 @@ export const AcademyPage: React.FC = () => {
             <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-6 space-y-5">
               <div className="flex flex-wrap gap-4 border-b border-paper-200 dark:border-ink-800">
                 {[
-                  { id: 'overview', label: isEn ? 'Course Content & Overview' : 'Nội dung & Mô tả Khóa học' },
+                  { id: 'overview', label: tx({ vi: "Nội dung & Mô tả Khóa học", en: "Course Content & Overview", zh: "课程内容与概述" }) },
                   { id: 'files', label: isEn ? `Slides PPT / PDF (${attachments.length})` : `Tài liệu Slide PPT / PDF (${attachments.length})` },
                   {
                     id: 'reviews',
@@ -695,7 +686,7 @@ export const AcademyPage: React.FC = () => {
                       ? `Reviews & Comments (${(activeCourse.comments?.length || 0) + (activeCourse.reviews?.length || 0)})`
                       : `Đánh giá & Bình luận (${(activeCourse.comments?.length || 0) + (activeCourse.reviews?.length || 0)})`,
                   },
-                  { id: 'ai', label: isEn ? 'Personal AI Study Assistant' : 'Trợ lý Học tập AI' },
+                  { id: 'ai', label: tx({ vi: "Trợ lý Học tập AI", en: "Personal AI Study Assistant", zh: "个人 AI 学习助手" }) },
                 ].map((t) => (
                   <button
                     key={t.id}
@@ -737,9 +728,7 @@ export const AcademyPage: React.FC = () => {
                 <div className="space-y-2.5">
                   {attachments.length === 0 ? (
                     <p className="text-xs text-ink-500">
-                      {isEn
-                        ? 'No direct PPT/PDF attachments are included in this course yet.'
-                        : 'Chưa có tệp PPT/PDF đính kèm trực tiếp trong khóa học này.'}
+                      {tx({ vi: "Chưa có tệp PPT/PDF đính kèm trực tiếp trong khóa học này.", en: "No direct PPT/PDF attachments are included in this course yet.", zh: "本课程暂无直接的 PPT/PDF 附件。" })}
                     </p>
                   ) : (
                     attachments.map((att, idx) => (
@@ -763,7 +752,7 @@ export const AcademyPage: React.FC = () => {
                             }}
                             className="px-3 py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 text-xs font-semibold"
                           >
-                            {isEn ? 'View inline' : 'Xem trên web'}
+                            {tx({ vi: "Xem trên web", en: "View inline", zh: "网页内查看" })}
                           </button>
                           <a
                             href={resolveMediaUrl(att.url)}
@@ -771,7 +760,7 @@ export const AcademyPage: React.FC = () => {
                             rel="noopener noreferrer"
                             className="px-3 py-1.5 rounded-lg bg-[#146EBE] text-white text-xs font-semibold inline-flex items-center gap-1"
                           >
-                            <Download className="w-3.5 h-3.5" /> {isEn ? 'Download' : 'Tải về'}
+                            <Download className="w-3.5 h-3.5" /> {tx({ vi: "Tải về", en: "Download", zh: "下载" })}
                           </a>
                         </div>
                       </div>
@@ -784,12 +773,10 @@ export const AcademyPage: React.FC = () => {
                 <div className="space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-xs font-semibold text-ink-600 dark:text-ink-400">
-                      {isEn
-                        ? 'Use your personal AI key to generate summaries or review quizzes for the active lesson.'
-                        : 'Dùng API Key cá nhân để tạo tóm tắt hoặc câu hỏi ôn tập cho bài học đang chọn.'}
+                      {tx({ vi: "Dùng API Key cá nhân để tạo tóm tắt hoặc câu hỏi ôn tập cho bài học đang chọn.", en: "Use your personal AI key to generate summaries or review quizzes for the active lesson.", zh: "使用您的个人 AI 密钥为当前课程生成摘要或复习测验。" })}
                     </span>
                     <Link to="/ai-lab/" className="text-xs font-bold text-[#146EBE] hover:underline">
-                      {isEn ? 'Configure Key →' : 'Cài đặt Key →'}
+                      {tx({ vi: "Cài đặt Key →", en: "Configure Key →", zh: "配置密钥 →" })}
                     </Link>
                   </div>
                   <div className="flex flex-wrap gap-2">
@@ -799,7 +786,7 @@ export const AcademyPage: React.FC = () => {
                       onClick={() => handleAskAiLesson('summary')}
                       className="px-3.5 py-2 rounded-lg bg-[#146EBE] text-white text-xs font-bold inline-flex items-center gap-1.5"
                     >
-                      <Sparkles className="w-3.5 h-3.5" /> {isEn ? 'Generate Key Lesson Outline' : 'Lập dàn ý trọng tâm bài này'}
+                      <Sparkles className="w-3.5 h-3.5" /> {tx({ vi: "Lập dàn ý trọng tâm bài này", en: "Generate Key Lesson Outline", zh: "生成核心课程大纲" })}
                     </button>
                     <button
                       type="button"
@@ -807,10 +794,10 @@ export const AcademyPage: React.FC = () => {
                       onClick={() => handleAskAiLesson('quiz')}
                       className="px-3.5 py-2 rounded-lg border border-paper-300 dark:border-ink-700 text-xs font-bold"
                     >
-                      {isEn ? 'Create 5 Review Questions' : 'Tạo 5 câu hỏi ôn tập'}
+                      {tx({ vi: "Tạo 5 câu hỏi ôn tập", en: "Create 5 Review Questions", zh: "生成 5 个复习题" })}
                     </button>
                   </div>
-                  {aiLoading && <p className="text-xs text-ink-500">{isEn ? 'AI is processing...' : 'AI đang xử lý...'}</p>}
+                  {aiLoading && <p className="text-xs text-ink-500">{tx({ vi: "AI đang xử lý...", en: "AI is processing...", zh: "AI 正在处理..." })}</p>}
                   {aiError && <p className="text-xs text-rose-600">{aiError}</p>}
                   {aiNote && (
                     <div className="p-4 rounded-xl bg-paper-100 dark:bg-ink-950 text-xs sm:text-sm whitespace-pre-wrap leading-relaxed">
@@ -826,9 +813,7 @@ export const AcademyPage: React.FC = () => {
                     <span className="font-semibold inline-flex items-center gap-1.5">
                       <Users className="w-4 h-4 text-[#146EBE]" />
                       {activeCourse.students_count}{' '}
-                      {isEn
-                        ? 'learners imported from legacy vneconomics.com'
-                        : 'học viên thực tế đồng bộ từ website cũ vneconomics.com'}
+                      {tx({ vi: "học viên thực tế đồng bộ từ website cũ vneconomics.com", en: "learners imported from legacy vneconomics.com", zh: "从旧版 vneconomics.com 导入的学员" })}
                     </span>
                     {activeCourse.rating_average ? (
                       <span className="inline-flex items-center gap-1 font-bold text-amber-500">
@@ -840,9 +825,7 @@ export const AcademyPage: React.FC = () => {
 
                   {([...(activeCourse.reviews || []), ...(activeCourse.comments || [])]).length === 0 ? (
                     <p className="text-xs text-ink-500">
-                      {isEn
-                        ? 'No legacy student comments or reviews were recorded for this course on vneconomics.com.'
-                        : 'Chưa có bình luận hoặc đánh giá công khai nào được ghi nhận cho khóa học này trên website cũ.'}
+                      {tx({ vi: "Chưa có bình luận hoặc đánh giá công khai nào được ghi nhận cho khóa học này trên website cũ.", en: "No legacy student comments or reviews were recorded for this course on vneconomics.com.", zh: "vneconomics.com 上没有该课程的公开评论或评价。" })}
                     </p>
                   ) : (
                     <div className="space-y-3">
@@ -891,10 +874,10 @@ export const AcademyPage: React.FC = () => {
               <div className="flex items-center justify-between">
                 <h2 className="font-serif text-lg font-bold flex items-center gap-2">
                   <Layers className="w-4 h-4 text-[#146EBE]" />
-                  {isEn ? 'Course Syllabus' : 'Giáo trình Khóa học'}
+                  {tx({ vi: "Giáo trình Khóa học", en: "Course Syllabus", zh: "课程大纲" })}
                 </h2>
                 <span className="text-xs font-mono tabular-nums text-ink-500">
-                  {activeCourse.sections?.length || 0} {isEn ? 'modules' : 'chương'} • {totalLessons} {isEn ? 'lessons' : 'bài'}
+                  {activeCourse.sections?.length || 0} {tx({ vi: "chương", en: "modules", zh: "模块" })} • {totalLessons} {tx({ vi: "bài", en: "lessons", zh: "课时" })}
                 </span>
               </div>
               <div className="w-full h-2 rounded-full bg-paper-200 dark:bg-ink-800 overflow-hidden">
@@ -916,7 +899,7 @@ export const AcademyPage: React.FC = () => {
                         <div>
                           <div className="text-xs font-bold text-ink-950 dark:text-paper-50">{sec.title}</div>
                           <div className="text-[11px] text-ink-500 tabular-nums">
-                            {sec.items.length} {isEn ? 'lessons' : 'bài học'}
+                            {sec.items.length} {tx({ vi: "bài học", en: "lessons", zh: "课时" })}
                           </div>
                         </div>
                         {isOpen ? <ChevronUp className="w-4 h-4 shrink-0" /> : <ChevronDown className="w-4 h-4 shrink-0" />}
@@ -961,9 +944,7 @@ export const AcademyPage: React.FC = () => {
                 })
               ) : (
                 <div className="p-5 text-xs text-ink-500">
-                  {isEn
-                    ? 'This course presents integrated modules inside the Overview tab and attached Videos/Documents.'
-                    : 'Khóa học này trình bày nội dung tổng hợp trong phần Tổng quan và Video/Tài liệu đính kèm.'}
+                  {tx({ vi: "Khóa học này trình bày nội dung tổng hợp trong phần Tổng quan và Video/Tài liệu đính kèm.", en: "This course presents integrated modules inside the Overview tab and attached Videos/Documents.", zh: "本课程在“概览”标签页及附带的视频/文档中提供综合模块。" })}
                 </div>
               )}
             </div>
@@ -980,7 +961,7 @@ export const AcademyPage: React.FC = () => {
                 onClick={() => setStageMode('exam')}
                 className="w-full py-2 rounded-lg bg-[#146EBE] hover:bg-[#0f5ba0] text-white font-bold transition-colors"
               >
-                {isEn ? 'Open NFT Certificate Exam Portal →' : 'Mở Cổng Thi lấy Chứng chỉ NFT →'}
+                {tx({ vi: "Mở Cổng Thi lấy Chứng chỉ NFT →", en: "Open NFT Certificate Exam Portal →", zh: "打开 NFT 证书考试门户 →" })}
               </button>
             </div>
           </aside>
@@ -1022,7 +1003,7 @@ export const AcademyPage: React.FC = () => {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder={isEn ? 'Search courses, instructors...' : 'Tìm khóa học, giảng viên...'}
+            placeholder={tx({ vi: "Tìm khóa học, giảng viên...", en: "Search courses, instructors...", zh: "搜索课程、讲师..." })}
             className="w-full pl-10 pr-3 py-2.5 rounded-xl bg-white text-ink-900 text-xs sm:text-sm focus:outline-none"
           />
         </div>
@@ -1032,14 +1013,14 @@ export const AcademyPage: React.FC = () => {
         <aside className="lg:col-span-3 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-5 lg:sticky lg:top-20">
           <div className="font-bold text-sm flex items-center gap-2 border-b border-paper-200 dark:border-ink-800 pb-3">
             <Filter className="w-4 h-4 text-[#146EBE]" />
-            {isEn ? 'Filter Courses' : 'Lọc Khóa học'}
+            {tx({ vi: "Lọc Khóa học", en: "Filter Courses", zh: "筛选课程" })}
           </div>
 
           <div className="space-y-1">
             {[
               { id: 'all', label: isEn ? `All Courses (${courses.length})` : `Tất cả khóa học (${courses.length})` },
-              { id: 'blockchain', label: isEn ? 'Blockchain, Cardano & Bitcoin' : 'Blockchain, Cardano & Bitcoin' },
-              { id: 'economics_marketing', label: isEn ? 'Digital Economy & Marketing' : 'Kinh tế số & Digital Marketing' },
+              { id: 'blockchain', label: tx({ vi: "Blockchain, Cardano & Bitcoin", en: "Blockchain, Cardano & Bitcoin", zh: "区块链、Cardano 与比特币" }) },
+              { id: 'economics_marketing', label: tx({ vi: "Kinh tế số & Digital Marketing", en: "Digital Economy & Marketing", zh: "数字经济与数字营销" }) },
               { id: 'enrolled', label: isEn ? `Enrolled (${enrolled.length})` : `Đã ghi danh (${enrolled.length})` },
             ].map((f) => (
               <button
@@ -1059,12 +1040,10 @@ export const AcademyPage: React.FC = () => {
 
           <div className="p-3.5 rounded-xl bg-paper-100 dark:bg-ink-950 border border-paper-200 dark:border-ink-800 text-xs space-y-1.5">
             <div className="font-bold flex items-center gap-1.5 text-emerald-600">
-              <ShieldCheck className="w-4 h-4" /> {isEn ? 'Study $0 — Earn NFT Cert' : 'Học 0đ — Cấp NFT Cert'}
+              <ShieldCheck className="w-4 h-4" /> {tx({ vi: "Học 0đ — Cấp NFT Cert", en: "Study $0 — Earn NFT Cert", zh: "零成本（¥0）学习 — 赢取 NFT 证书" })}
             </div>
             <p className="text-ink-500">
-              {isEn
-                ? 'Complete lectures & exams to earn VNE Points and mint an on-chain certificate.'
-                : 'Hoàn thành bài giảng & bài thi để nhận VNE Points và đúc chứng chỉ on-chain.'}
+              {tx({ vi: "Hoàn thành bài giảng & bài thi để nhận VNE Points và đúc chứng chỉ on-chain.", en: "Complete lectures & exams to earn VNE Points and mint an on-chain certificate.", zh: "完成讲座与考试以赚取 VNE 积分并铸造链上证书。" })}
             </p>
           </div>
         </aside>
@@ -1083,11 +1062,11 @@ export const AcademyPage: React.FC = () => {
               )}
             </span>
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-ink-500 mr-1">{isEn ? 'Sort:' : 'Sắp xếp:'}</span>
+              <span className="text-ink-500 mr-1">{tx({ vi: "Sắp xếp:", en: "Sort:", zh: "排序：" })}</span>
               {[
-                { id: 'students_desc', label: isEn ? 'Most Enrolled' : 'Học viên đông nhất' },
-                { id: 'lessons_desc', label: isEn ? 'Most Lessons' : 'Nhiều bài học nhất' },
-                { id: 'title_az', label: isEn ? 'Title A–Z' : 'Tên A–Z' },
+                { id: 'students_desc', label: tx({ vi: "Học viên đông nhất", en: "Most Enrolled", zh: "报名人数最多" }) },
+                { id: 'lessons_desc', label: tx({ vi: "Nhiều bài học nhất", en: "Most Lessons", zh: "课时最多" }) },
+                { id: 'title_az', label: tx({ vi: "Tên A–Z", en: "Title A–Z", zh: "标题 A–Z" }) },
               ].map((s) => (
                 <button
                   key={s.id}
@@ -1134,9 +1113,7 @@ export const AcademyPage: React.FC = () => {
                       />
                       <span className={`absolute top-2 left-2 px-2 py-0.5 rounded text-[10px] font-bold uppercase shadow-sm ${isItemUnlocked(`course:${c.slug}`) ? 'bg-emerald-600 text-white' : 'bg-amber-400 text-ink-950'}`}>
                         {isItemUnlocked(`course:${c.slug}`)
-                          ? isEn
-                            ? 'Unlocked'
-                            : 'Đã mở khóa'
+                          ? tx({ vi: "Đã mở khóa", en: "Unlocked", zh: "已解锁" })
                           : `${DEFAULT_RESOURCE_UNLOCK_COST} VNE`}
                       </span>
                       <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/75 text-amber-300 text-[10px] font-bold tabular-nums">
@@ -1146,14 +1123,14 @@ export const AcademyPage: React.FC = () => {
 
                     <div className="p-4 space-y-2">
                       <div className="text-[11px] font-semibold text-[#146EBE] dark:text-sky-400 truncate">
-                        {c.instructor_name || (isEn ? 'VNEconomics Faculty' : 'Ban Giảng viên VNEconomics')}
+                        {c.instructor_name || (tx({ vi: "Ban Giảng viên VNEconomics", en: "VNEconomics Faculty", zh: "VNEconomics 师资团队" }))}
                       </div>
                       <h2 className="text-sm font-bold text-ink-950 dark:text-paper-50 group-hover:text-[#146EBE] line-clamp-2 min-h-[2.5rem]">
                         {c.title}
                       </h2>
                       <div className="flex flex-wrap items-center gap-2 text-[10px] text-ink-500 tabular-nums">
                         <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-paper-100 dark:bg-ink-800">
-                          <BookOpen className="w-3 h-3" /> {lessonsCount} {isEn ? 'lessons' : 'bài'}
+                          <BookOpen className="w-3 h-3" /> {lessonsCount} {tx({ vi: "bài", en: "lessons", zh: "课时" })}
                         </span>
                         {videosCount > 0 && (
                           <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-paper-100 dark:bg-ink-800">
@@ -1162,7 +1139,7 @@ export const AcademyPage: React.FC = () => {
                         )}
                         {filesCount > 0 && (
                           <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-paper-100 dark:bg-ink-800">
-                            <FileText className="w-3 h-3" /> {filesCount} {isEn ? 'files' : 'file'}
+                            <FileText className="w-3 h-3" /> {filesCount} {tx({ vi: "file", en: "files", zh: "文件" })}
                           </span>
                         )}
                       </div>
@@ -1171,14 +1148,14 @@ export const AcademyPage: React.FC = () => {
                           <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" /> 4.9
                         </span>
                         <span className="inline-flex items-center gap-1">
-                          <Users className="w-3.5 h-3.5" /> {c.students_count} {isEn ? 'learners' : 'học viên'}
+                          <Users className="w-3.5 h-3.5" /> {c.students_count} {tx({ vi: "học viên", en: "learners", zh: "学员" })}
                         </span>
                       </div>
                     </div>
                   </div>
 
                   <div className="px-4 py-3 border-t border-paper-200 dark:border-ink-800 flex items-center justify-between text-xs">
-                    <span className="font-extrabold text-[#146EBE] dark:text-emerald-400">{isEn ? '$0' : '0 ₫'}</span>
+                    <span className="font-extrabold text-[#146EBE] dark:text-emerald-400">{tx({ vi: "0 ₫", en: "$0", zh: "¥0" })}</span>
                     <span className="px-3 py-1 rounded-lg bg-[#146EBE] text-white font-bold">
                       {isEn ? (isEnrolled ? 'Enter Class →' : 'Start Learning') : isEnrolled ? 'Vào lớp học →' : 'Vào học ngay'}
                     </span>

@@ -65,6 +65,7 @@ import {
   stakeSandboxDefiPool,
   VNE_EVM_TREASURY_ADDRESS,
 } from './simLabsService.ts';
+import { tx } from '../../core/i18n/i18nService.ts';
 
 type DefiTabId = 'amm' | 'lending' | 'staking' | 'stress';
 
@@ -73,9 +74,7 @@ export const DefiLabPage: React.FC = () => {
   const meta = SIM_MENU_ITEMS.find((m) => m.slug === 'defi-lab') || SIM_MENU_ITEMS[8];
 
   useSEO({
-    title: isEn
-      ? 'DeFi Protocol & Quantitative Lab (AMM, Lending, Staking, MEV) | VNEconomics'
-      : 'Phòng Thí nghiệm DeFi Định lượng & On-chain Testnet | VNEconomics',
+    title: tx({ vi: "Phòng Thí nghiệm DeFi Định lượng & On-chain Testnet | VNEconomics", en: "DeFi Protocol & Quantitative Lab (AMM, Lending, Staking, MEV) | VNEconomics", zh: "DeFi 协议与量化实验室 (AMM, 借贷, 质押, MEV) | VNEconomics" }),
     description: isEn ? meta.descEn : meta.descVi,
     canonicalPath: '/mo-phong/defi-lab/',
   });
@@ -336,9 +335,7 @@ export const DefiLabPage: React.FC = () => {
       setNotice({
         ok: !state.isMainnetDanger,
         msg: state.isMainnetDanger
-          ? isEn
-            ? 'Mainnet detected! Switch to Base Sepolia Testnet before executing on-chain DeFi.'
-            : 'Phát hiện mạng Mainnet! Hãy chuyển sang Base Sepolia Testnet trước khi thực hiện DeFi.'
+          ? tx({ vi: "Phát hiện mạng Mainnet! Hãy chuyển sang Base Sepolia Testnet trước khi thực hiện DeFi.", en: "Mainnet detected! Switch to Base Sepolia Testnet before executing on-chain DeFi.", zh: "检测到主网！执行链上 DeFi 前请切换至 Base Sepolia 测试网。" })
           : isEn
             ? `Connected ${state.walletName} (${state.networkName}).`
             : `Đã kết nối ${state.walletName} (${state.networkName}).`,
@@ -356,9 +353,7 @@ export const DefiLabPage: React.FC = () => {
       setNotice({
         ok: state.isTestnet,
         msg: state.isMainnetDanger
-          ? isEn
-            ? 'Cardano wallet is on Mainnet. Please switch to Preprod Testnet.'
-            : 'Ví Cardano đang ở Mainnet. Vui lòng chuyển sang Preprod Testnet.'
+          ? tx({ vi: "Ví Cardano đang ở Mainnet. Vui lòng chuyển sang Preprod Testnet.", en: "Cardano wallet is on Mainnet. Please switch to Preprod Testnet.", zh: "Cardano 钱包位于主网。请切换至 Preprod 测试网。" })
           : isEn
             ? `Connected Cardano ${walletId.toUpperCase()} (Preprod Testnet).`
             : `Đã kết nối ví Cardano ${walletId.toUpperCase()} (Preprod Testnet).`,
@@ -370,7 +365,7 @@ export const DefiLabPage: React.FC = () => {
 
   const runOnChainTestnetTx = async (actionTag: string, valueWeiHex?: string) => {
     if (activeChainMode === 'evm') {
-      if (!evm) throw new Error(isEn ? 'Connect EVM Testnet wallet first.' : 'Vui lòng kết nối ví EVM Testnet trước.');
+      if (!evm) throw new Error(tx({ vi: "Vui lòng kết nối ví EVM Testnet trước.", en: "Connect EVM Testnet wallet first.", zh: "请先连接 EVM 测试网钱包。" }));
       return executeEvmTestnetOnChainAction({
         evm,
         toAddress: VNE_EVM_TREASURY_ADDRESS,
@@ -380,7 +375,7 @@ export const DefiLabPage: React.FC = () => {
     }
     if (!cardano) {
       throw new Error(
-        isEn ? 'Connect Cardano Preprod Testnet wallet first.' : 'Vui lòng kết nối ví Cardano Preprod Testnet trước.',
+        tx({ vi: "Vui lòng kết nối ví Cardano Preprod Testnet trước.", en: "Connect Cardano Preprod Testnet wallet first.", zh: "请先连接 Cardano Preprod 测试网钱包。" }),
       );
     }
     return executeCardanoTestnetOnChainAction({ cardano, actionTag });
@@ -408,9 +403,7 @@ Give 3 concise, actionable risk-management recommendations.`
         false,
         err instanceof Error
           ? err.message
-          : isEn
-            ? 'Configure your personal AI Key in AI Lab to use DeFi Risk Advisor.'
-            : 'Hãy kết nối API Key AI cá nhân tại Trợ lý AI để dùng Cố vấn Rủi ro DeFi.',
+          : tx({ vi: "Hãy kết nối API Key AI cá nhân tại Trợ lý AI để dùng Cố vấn Rủi ro DeFi.", en: "Configure your personal AI Key in AI Lab to use DeFi Risk Advisor.", zh: "请在 AI 实验室配置您的个人 AI 密钥以使用 DeFi 风险顾问。" }),
       );
     } finally {
       setAiBusy(false);
@@ -471,25 +464,23 @@ Give 3 concise, actionable risk-management recommendations.`
                 to="/learn-and-earn/"
                 className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] font-bold"
               >
-                <ArrowLeft className="w-3.5 h-3.5" /> {isEn ? 'Sim Hub' : 'Trung tâm Mô phỏng'}
+                <ArrowLeft className="w-3.5 h-3.5" /> {tx({ vi: "Trung tâm Mô phỏng", en: "Sim Hub", zh: "模拟中心" })}
               </Link>
               <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-300/30 text-[10px] font-bold text-emerald-200">
-                <ShieldCheck className="w-3 h-3" /> {isEn ? 'Dual-Mode: Sandbox + $0 Testnet' : 'Chế độ Kép: Sandbox + Testnet 0đ'}
+                <ShieldCheck className="w-3 h-3" /> {tx({ vi: "Chế độ Kép: Sandbox + Testnet 0đ", en: "Dual-Mode: Sandbox + $0 Testnet", zh: "双模式：沙盒 + ¥0 测试网" })}
               </span>
             </div>
             <h1 className="font-serif text-2xl sm:text-3xl font-bold">
-              {isEn ? 'DeFi Protocol & Quantitative Lab' : 'Phòng Thí nghiệm Giao thức & Định lượng DeFi'}
+              {tx({ vi: "Phòng Thí nghiệm Giao thức & Định lượng DeFi", en: "DeFi Protocol & Quantitative Lab", zh: "DeFi 协议与量化实验室" })}
             </h1>
             <p className="text-xs sm:text-sm text-sky-100/90">
-              {isEn
-                ? 'Simulate Uniswap v2/v3 AMM curves, Aave Kinked Rates & Health Factor, Dual-Mode Staking Vaults, MEV Sandwich & Atomic Flash Loans with live Binance + DeFiLlama data.'
-                : 'Mô phỏng đường cong AMM (v2/v3), Lãi suất Đường gấp khúc & Thanh lý Lending, Staking Kép (Sandbox + Testnet), tấn công MEV & Flash Loan trên dữ liệu thực.'}
+              {tx({ vi: "Mô phỏng đường cong AMM (v2/v3), Lãi suất Đường gấp khúc & Thanh lý Lending, Staking Kép (Sandbox + Testnet), tấn công MEV & Flash Loan trên dữ liệu thực.", en: "Simulate Uniswap v2/v3 AMM curves, Aave Kinked Rates & Health Factor, Dual-Mode Staking Vaults, MEV Sandwich & Atomic Flash Loans with live Binance + DeFiLlama data.", zh: "结合实时 Binance + DeFiLlama 数据模拟 Uniswap v2/v3 AMM 曲线、Aave 拐点利率与健康因子、双模式质押金库、MEV 三明治及原子闪电贷。" })}
             </p>
           </div>
 
           <div className="flex items-center gap-3 shrink-0">
             <div className="px-4 py-3 rounded-xl bg-white/10 border border-white/15">
-              <div className="text-[11px] text-sky-100/80">{isEn ? 'Wallet Balance' : 'Số dư Ví VNE'}</div>
+              <div className="text-[11px] text-sky-100/80">{tx({ vi: "Số dư Ví VNE", en: "Wallet Balance", zh: "VNE 钱包余额" })}</div>
               <div className="text-2xl font-extrabold tabular-nums text-amber-300 inline-flex items-center gap-1.5">
                 <Coins className="w-5 h-5" /> {points} VNE
               </div>
@@ -498,7 +489,7 @@ Give 3 concise, actionable risk-management recommendations.`
               to="/mo-phong/testnet-swap/"
               className="px-4 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-ink-950 text-xs font-bold"
             >
-              {isEn ? 'Swap Testnet → VNE' : 'Đổi Testnet → VNE'}
+              {tx({ vi: "Đổi Testnet → VNE", en: "Swap Testnet → VNE", zh: "兑换测试网 → VNE" })}
             </Link>
           </div>
         </section>
@@ -507,19 +498,19 @@ Give 3 concise, actionable risk-management recommendations.`
         <div className="rounded-xl border border-paper-300 dark:border-ink-800 bg-ink-950 text-paper-50 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs tabular-nums">
           <div className="flex items-center gap-2 font-bold">
             <span className={`w-2 h-2 rounded-full ${wsLive ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}`} />
-            <span>{isEn ? 'LIVE DEFI TELEMETRY' : 'DỮ LIỆU DEFI REALTIME'}</span>
+            <span>{tx({ vi: "DỮ LIỆU DEFI REALTIME", en: "LIVE DEFI TELEMETRY", zh: "实时 DeFi 遥测数据" })}</span>
           </div>
           <div className="flex flex-wrap items-center gap-4">
             <span>BTC: <strong>${Math.round(livePrices.BTC).toLocaleString('en-US')}</strong></span>
             <span>ETH: <strong>${Math.round(livePrices.ETH).toLocaleString('en-US')}</strong></span>
             <span>ADA: <strong>${livePrices.ADA.toFixed(4)}</strong></span>
             <span>
-              {isEn ? 'Global DeFi TVL:' : 'Tổng TVL DeFi:'}{' '}
+              {tx({ vi: "Tổng TVL DeFi:", en: "Global DeFi TVL:", zh: "全球 DeFi 总锁仓量 (TVL)：" })}{' '}
               <strong className="text-emerald-300">${(bundle.defi.totalDefiTvlUsd / 1e9).toFixed(2)}B</strong>
             </span>
           </div>
           <Link to="/thi-truong/defi-onchain/" className="text-sky-300 hover:underline font-semibold">
-            {isEn ? 'DeFiLlama Tracker →' : 'Bảng TVL DeFiLlama →'}
+            {tx({ vi: "Bảng TVL DeFiLlama →", en: "DeFiLlama Tracker →", zh: "DeFiLlama 追踪器 →" })}
           </Link>
         </div>
 
@@ -534,7 +525,7 @@ Give 3 concise, actionable risk-management recommendations.`
             <span>{notice.msg}</span>
             {!notice.ok && (
               <Link to="/mo-phong/testnet-swap/" className="underline font-bold text-[#146EBE]">
-                {isEn ? 'Get VNE via Testnet Swap →' : 'Nạp VNE bằng Token Testnet →'}
+                {tx({ vi: "Nạp VNE bằng Token Testnet →", en: "Get VNE via Testnet Swap →", zh: "通过测试网兑换获取 VNE →" })}
               </Link>
             )}
           </div>
@@ -572,7 +563,7 @@ Give 3 concise, actionable risk-management recommendations.`
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="font-serif text-lg font-bold flex items-center gap-2">
                   <ArrowLeftRight className="w-5 h-5 text-[#146EBE]" />
-                  {isEn ? 'Constant Product AMM (x · y = k)' : 'Sàn AMM Hằng số Tích (x · y = k)'}
+                  {tx({ vi: "Sàn AMM Hằng số Tích (x · y = k)", en: "Constant Product AMM (x · y = k)", zh: "恒定乘积 AMM (x · y = k)" })}
                 </h2>
                 <div className="flex gap-1.5 text-xs">
                   {(['ADA/USDC', 'ETH/USDC', 'BTC/USDC'] as const).map((p) => (
@@ -595,7 +586,7 @@ Give 3 concise, actionable risk-management recommendations.`
               {/* SVG Hyperbola Curve */}
               <div className="p-3 rounded-xl bg-ink-950 text-paper-100 border border-ink-800">
                 <div className="flex items-center justify-between text-[11px] text-sky-300 mb-1">
-                  <span>{isEn ? 'AMM Bonding Curve Shift' : 'Dịch chuyển Điểm cân bằng trên Đường cong'}</span>
+                  <span>{tx({ vi: "Dịch chuyển Điểm cân bằng trên Đường cong", en: "AMM Bonding Curve Shift", zh: "AMM 价格曲线偏移" })}</span>
                   <span className="font-mono">k = {(ammSwap.invariantK / 1e9).toFixed(2)}B</span>
                 </div>
                 <svg viewBox={`0 0 ${ammSvg.w} ${ammSvg.h}`} className="w-full h-44 overflow-visible">
@@ -624,7 +615,7 @@ Give 3 concise, actionable risk-management recommendations.`
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                 <div className="p-3 rounded-xl bg-paper-100 dark:bg-ink-950 space-y-1.5">
                   <div className="flex justify-between font-bold">
-                    <span>{isEn ? 'Pool TVL:' : 'Thanh khoản bể (TVL):'}</span>
+                    <span>{tx({ vi: "Thanh khoản bể (TVL):", en: "Pool TVL:", zh: "池 TVL：" })}</span>
                     <span>${(poolTvlUsd / 1_000_000).toFixed(2)}M</span>
                   </div>
                   <input
@@ -639,7 +630,7 @@ Give 3 concise, actionable risk-management recommendations.`
                 </div>
                 <div className="p-3 rounded-xl bg-paper-100 dark:bg-ink-950 space-y-1.5">
                   <div className="flex justify-between font-bold">
-                    <span>{isEn ? 'Swap Size (USDC):' : 'Lệnh Swap (USDC):'}</span>
+                    <span>{tx({ vi: "Lệnh Swap (USDC):", en: "Swap Size (USDC):", zh: "兑换量 (USDC)：" })}</span>
                     <span>${swapInputUsd.toLocaleString('en-US')}</span>
                   </div>
                   <input
@@ -656,7 +647,7 @@ Give 3 concise, actionable risk-management recommendations.`
 
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                 <div className="flex items-center gap-1.5">
-                  <span className="font-semibold text-ink-500">{isEn ? 'Fee Tier:' : 'Phí bể:'}</span>
+                  <span className="font-semibold text-ink-500">{tx({ vi: "Phí bể:", en: "Fee Tier:", zh: "费率层级：" })}</span>
                   {([0.05, 0.3, 1.0] as const).map((tier) => (
                     <button
                       key={tier}
@@ -671,7 +662,7 @@ Give 3 concise, actionable risk-management recommendations.`
                   ))}
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <span className="font-semibold text-ink-500">{isEn ? 'Max Slippage:' : 'Trượt giá tối đa:'}</span>
+                  <span className="font-semibold text-ink-500">{tx({ vi: "Trượt giá tối đa:", en: "Max Slippage:", zh: "最大滑点：" })}</span>
                   {[0.1, 0.5, 1.0, 3.0].map((s) => (
                     <button
                       key={s}
@@ -689,23 +680,23 @@ Give 3 concise, actionable risk-management recommendations.`
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs tabular-nums">
                 <div className="p-3 rounded-xl bg-paper-100 dark:bg-ink-950">
-                  <div className="text-ink-500 text-[11px]">{isEn ? 'Output Received' : 'Nhận về'}</div>
+                  <div className="text-ink-500 text-[11px]">{tx({ vi: "Nhận về", en: "Output Received", zh: "实际收到" })}</div>
                   <div className="font-extrabold text-sm text-emerald-600">
                     {ammSwap.amountOutB.toFixed(2)} {ammPair.split('/')[0]}
                   </div>
                 </div>
                 <div className="p-3 rounded-xl bg-paper-100 dark:bg-ink-950">
-                  <div className="text-ink-500 text-[11px]">{isEn ? 'Price Impact' : 'Tác động giá'}</div>
+                  <div className="text-ink-500 text-[11px]">{tx({ vi: "Tác động giá", en: "Price Impact", zh: "价格影响" })}</div>
                   <div className={`font-extrabold text-sm ${ammSwap.priceImpactPct > 2 ? 'text-rose-600' : 'text-ink-900 dark:text-paper-100'}`}>
                     {ammSwap.priceImpactPct.toFixed(2)}%
                   </div>
                 </div>
                 <div className="p-3 rounded-xl bg-paper-100 dark:bg-ink-950">
-                  <div className="text-ink-500 text-[11px]">{isEn ? 'LP Fee Paid' : 'Phí trả LP'}</div>
+                  <div className="text-ink-500 text-[11px]">{tx({ vi: "Phí trả LP", en: "LP Fee Paid", zh: "已付 LP 费" })}</div>
                   <div className="font-extrabold text-sm">${ammSwap.feePaidA.toFixed(2)}</div>
                 </div>
                 <div className="p-3 rounded-xl bg-paper-100 dark:bg-ink-950">
-                  <div className="text-ink-500 text-[11px]">{isEn ? 'Min Received' : 'Tối thiểu nhận'}</div>
+                  <div className="text-ink-500 text-[11px]">{tx({ vi: "Tối thiểu nhận", en: "Min Received", zh: "最低收到" })}</div>
                   <div className="font-extrabold text-sm">{ammSwap.minReceivedB.toFixed(2)}</div>
                 </div>
               </div>
@@ -715,7 +706,7 @@ Give 3 concise, actionable risk-management recommendations.`
             <section className="xl:col-span-6 p-5 sm:p-6 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="font-serif text-lg font-bold">
-                  {isEn ? 'LP Economics: Impermanent Loss vs. Fee Income' : 'Kinh tế học LP: Tổn thất Tạm thời vs. Thu nhập Phí'}
+                  {tx({ vi: "Kinh tế học LP: Tổn thất Tạm thời vs. Thu nhập Phí", en: "LP Economics: Impermanent Loss vs. Fee Income", zh: "LP 经济学：无常损失 vs. 费率收益" })}
                 </h2>
                 <button
                   type="button"
@@ -733,7 +724,7 @@ Give 3 concise, actionable risk-management recommendations.`
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                 <div className="p-3 rounded-xl bg-paper-100 dark:bg-ink-950 space-y-1.5">
                   <div className="flex justify-between font-bold">
-                    <span>{isEn ? 'Price Change:' : 'Biến động giá:'}</span>
+                    <span>{tx({ vi: "Biến động giá:", en: "Price Change:", zh: "价格变动：" })}</span>
                     <span className={ilPriceChangePct >= 0 ? 'text-emerald-600' : 'text-rose-600'}>
                       {ilPriceChangePct >= 0 ? `+${ilPriceChangePct}%` : `${ilPriceChangePct}%`}
                     </span>
@@ -749,7 +740,7 @@ Give 3 concise, actionable risk-management recommendations.`
                 </div>
                 <div className="p-3 rounded-xl bg-paper-100 dark:bg-ink-950 space-y-1.5">
                   <div className="flex justify-between font-bold">
-                    <span>{isEn ? '24h Pool Volume:' : 'Volume bể 24h:'}</span>
+                    <span>{tx({ vi: "Volume bể 24h:", en: "24h Pool Volume:", zh: "24h 交易池 Volume：" })}</span>
                     <span>${(dailyVolumeUsd / 1000).toFixed(0)}K</span>
                   </div>
                   <input
@@ -764,7 +755,7 @@ Give 3 concise, actionable risk-management recommendations.`
                 </div>
                 <div className="p-3 rounded-xl bg-paper-100 dark:bg-ink-950 space-y-1.5">
                   <div className="flex justify-between font-bold">
-                    <span>{isEn ? 'LP Capital:' : 'Vốn nạp LP:'}</span>
+                    <span>{tx({ vi: "Vốn nạp LP:", en: "LP Capital:", zh: "LP 资本：" })}</span>
                     <span>${lpDepositUsd.toLocaleString('en-US')}</span>
                   </div>
                   <input
@@ -779,8 +770,8 @@ Give 3 concise, actionable risk-management recommendations.`
                 </div>
                 <div className="p-3 rounded-xl bg-paper-100 dark:bg-ink-950 space-y-1.5">
                   <div className="flex justify-between font-bold">
-                    <span>{isEn ? 'Holding Horizon:' : 'Thời gian giữ LP:'}</span>
-                    <span>{lpHoldingDays} {isEn ? 'days' : 'ngày'}</span>
+                    <span>{tx({ vi: "Thời gian giữ LP:", en: "Holding Horizon:", zh: "持有周期：" })}</span>
+                    <span>{lpHoldingDays} {tx({ vi: "ngày", en: "days", zh: "天" })}</span>
                   </div>
                   <input
                     type="range"
@@ -796,9 +787,9 @@ Give 3 concise, actionable risk-management recommendations.`
               {concentratedMode && (
                 <div className="p-3.5 rounded-xl bg-violet-50 dark:bg-violet-950/30 border border-violet-200 dark:border-violet-800 space-y-2 text-xs">
                   <div className="flex flex-wrap items-center justify-between gap-2 font-bold text-violet-800 dark:text-violet-200">
-                    <span>{isEn ? 'v3 Price Range [Pa, Pb]:' : 'Khoảng giá tập trung v3 [Pa, Pb]:'}</span>
+                    <span>{tx({ vi: "Khoảng giá tập trung v3 [Pa, Pb]:", en: "v3 Price Range [Pa, Pb]:", zh: "v3 价格区间 [Pa, Pb]：" })}</span>
                     <span>
-                      {ilAnalysis.capitalEfficiencyMultiplier}x {isEn ? 'Capital Efficiency' : 'Hiệu quả vốn'} •{' '}
+                      {ilAnalysis.capitalEfficiencyMultiplier}x {tx({ vi: "Hiệu quả vốn", en: "Capital Efficiency", zh: "资本效率" })} •{' '}
                       <span className={ilAnalysis.inRange ? 'text-emerald-600' : 'text-rose-600'}>
                         {ilAnalysis.inRange ? 'IN RANGE' : 'OUT OF RANGE (0% Fee)'}
                       </span>
@@ -825,26 +816,26 @@ Give 3 concise, actionable risk-management recommendations.`
 
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs tabular-nums">
                 <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800">
-                  <div className="text-ink-500 text-[11px]">{isEn ? 'Impermanent Loss' : 'Tổn thất Tạm thời'}</div>
+                  <div className="text-ink-500 text-[11px]">{tx({ vi: "Tổn thất Tạm thời", en: "Impermanent Loss", zh: "无常损失" })}</div>
                   <div className="font-extrabold text-base text-rose-600">
                     {(concentratedMode ? ilAnalysis.concentratedIlPct : ilAnalysis.standardIlPct).toFixed(2)}%
                   </div>
                 </div>
                 <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800">
-                  <div className="text-ink-500 text-[11px]">{isEn ? 'Est. Fee APR' : 'Phí LP (APR)'}</div>
+                  <div className="text-ink-500 text-[11px]">{tx({ vi: "Phí LP (APR)", en: "Est. Fee APR", zh: "预估费率 APR" })}</div>
                   <div className="font-extrabold text-base text-emerald-600">
                     +{ilAnalysis.estimatedFeeAprPct.toFixed(1)}%
                   </div>
                   <div className="text-[10px] text-ink-500">+${ilAnalysis.cumulativeFeesUsd.toFixed(0)} ({lpHoldingDays}d)</div>
                 </div>
                 <div className="p-3 rounded-xl bg-paper-100 dark:bg-ink-950 border border-paper-200 dark:border-ink-800 col-span-2 sm:col-span-1">
-                  <div className="text-ink-500 text-[11px]">{isEn ? 'Net LP vs. HODL' : 'LP + Phí so với HODL'}</div>
+                  <div className="text-ink-500 text-[11px]">{tx({ vi: "LP + Phí so với HODL", en: "Net LP vs. HODL", zh: "净 LP vs. HODL" })}</div>
                   <div className={`font-extrabold text-base ${ilAnalysis.netVsHodlUsd >= 0 ? 'text-emerald-600' : 'text-rose-600'}`}>
                     {ilAnalysis.netVsHodlUsd >= 0 ? '+' : ''}${ilAnalysis.netVsHodlUsd.toFixed(0)} ({ilAnalysis.netVsHodlPct.toFixed(2)}%)
                   </div>
                   <div className="text-[10px] text-ink-500">
                     {ilAnalysis.breakevenDays === null
-                      ? isEn ? 'No fee breakeven' : 'Chưa hòa vốn phí'
+                      ? tx({ vi: "Chưa hòa vốn phí", en: "No fee breakeven", zh: "无费用盈亏平衡" })
                       : isEn ? `Breakeven: ~${ilAnalysis.breakevenDays}d` : `Hòa vốn IL: ~${ilAnalysis.breakevenDays} ngày`}
                   </div>
                 </div>
@@ -862,12 +853,10 @@ Give 3 concise, actionable risk-management recommendations.`
             <section className="xl:col-span-5 p-5 sm:p-6 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-4">
               <h2 className="font-serif text-lg font-bold flex items-center gap-2">
                 <TrendingUp className="w-5 h-5 text-[#146EBE]" />
-                {isEn ? 'Kinked Interest Rate Model (Aave / Liqwid)' : 'Đường cong Lãi suất Gấp khúc (Kinked Rate)'}
+                {tx({ vi: "Đường cong Lãi suất Gấp khúc (Kinked Rate)", en: "Kinked Interest Rate Model (Aave / Liqwid)", zh: "拐点利率模型 (Aave / Liqwid)" })}
               </h2>
               <p className="text-xs text-ink-600 dark:text-ink-400">
-                {isEn
-                  ? 'When pool Utilization crosses the 80% kink, borrow rates jump sharply to incentivize repayments and protect depositor liquidity.'
-                  : 'Khi Tỷ lệ Sử dụng vốn (Utilization) vượt điểm gãy 80%, lãi vay tăng dốc đứng để thu hút tiền gửi và ngăn cạn bể.'}
+                {tx({ vi: "Khi Tỷ lệ Sử dụng vốn (Utilization) vượt điểm gãy 80%, lãi vay tăng dốc đứng để thu hút tiền gửi và ngăn cạn bể.", en: "When pool Utilization crosses the 80% kink, borrow rates jump sharply to incentivize repayments and protect depositor liquidity.", zh: "当资金利用率超过 80% 拐点时，借款利率将急剧上升，以刺激还款并保护存款人流动性。" })}
               </p>
 
               {/* Kinked SVG Chart */}
@@ -911,7 +900,7 @@ Give 3 concise, actionable risk-management recommendations.`
 
               <div className="space-y-2 text-xs">
                 <div className="flex justify-between font-bold">
-                  <span>{isEn ? 'Pool Utilization Rate (U):' : 'Tỷ lệ Sử dụng vốn (U):'}</span>
+                  <span>{tx({ vi: "Tỷ lệ Sử dụng vốn (U):", en: "Pool Utilization Rate (U):", zh: "资金利用率 (U)：" })}</span>
                   <span className={utilizationPct > 80 ? 'text-rose-600' : 'text-emerald-600'}>{utilizationPct}%</span>
                 </div>
                 <input
@@ -926,11 +915,11 @@ Give 3 concise, actionable risk-management recommendations.`
 
               <div className="grid grid-cols-2 gap-3 text-xs tabular-nums">
                 <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800">
-                  <div className="text-ink-500 text-[11px]">{isEn ? 'Supply APY' : 'Lãi suất Gửi'}</div>
+                  <div className="text-ink-500 text-[11px]">{tx({ vi: "Lãi suất Gửi", en: "Supply APY", zh: "存款 APY" })}</div>
                   <div className="text-lg font-extrabold text-emerald-600">{kinkedPoint.supplyApyPct}%</div>
                 </div>
                 <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800">
-                  <div className="text-ink-500 text-[11px]">{isEn ? 'Borrow APY' : 'Lãi suất Vay'}</div>
+                  <div className="text-ink-500 text-[11px]">{tx({ vi: "Lãi suất Vay", en: "Borrow APY", zh: "借款 APY" })}</div>
                   <div className="text-lg font-extrabold text-rose-600">{kinkedPoint.borrowApyPct}%</div>
                 </div>
               </div>
@@ -941,7 +930,7 @@ Give 3 concise, actionable risk-management recommendations.`
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="font-serif text-lg font-bold flex items-center gap-2">
                   <ShieldAlert className="w-5 h-5 text-amber-500" />
-                  {isEn ? 'Collateral, Health Factor & Recursive Looping' : 'Thế chấp, Health Factor & Đòn bẩy Vòng lặp'}
+                  {tx({ vi: "Thế chấp, Health Factor & Đòn bẩy Vòng lặp", en: "Collateral, Health Factor & Recursive Looping", zh: "抵押、健康因子与递归杠杆" })}
                 </h2>
                 <div className="flex gap-1.5 text-xs">
                   {(['ETH', 'BTC', 'ADA'] as const).map((sym) => (
@@ -964,7 +953,7 @@ Give 3 concise, actionable risk-management recommendations.`
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
                 <div className="p-3 rounded-xl bg-paper-100 dark:bg-ink-950 space-y-1.5">
                   <div className="flex justify-between font-bold">
-                    <span>{isEn ? 'Collateral:' : 'Tài sản thế chấp:'}</span>
+                    <span>{tx({ vi: "Tài sản thế chấp:", en: "Collateral:", zh: "抵押品：" })}</span>
                     <span>{collateralAmount} {collateralAsset}</span>
                   </div>
                   <input
@@ -979,7 +968,7 @@ Give 3 concise, actionable risk-management recommendations.`
                 </div>
                 <div className="p-3 rounded-xl bg-paper-100 dark:bg-ink-950 space-y-1.5">
                   <div className="flex justify-between font-bold">
-                    <span>{isEn ? 'Borrow USDC:' : 'Số tiền Vay:'}</span>
+                    <span>{tx({ vi: "Số tiền Vay:", en: "Borrow USDC:", zh: "借入 USDC：" })}</span>
                     <span>${borrowAmountUsd.toLocaleString('en-US')}</span>
                   </div>
                   <input
@@ -994,7 +983,7 @@ Give 3 concise, actionable risk-management recommendations.`
                 </div>
                 <div className="p-3 rounded-xl bg-paper-100 dark:bg-ink-950 space-y-1.5">
                   <div className="flex justify-between font-bold">
-                    <span>{isEn ? 'Recursive Loops:' : 'Vòng lặp Đòn bẩy:'}</span>
+                    <span>{tx({ vi: "Vòng lặp Đòn bẩy:", en: "Recursive Loops:", zh: "循环杠杆：" })}</span>
                     <span>{loopCount}x</span>
                   </div>
                   <input
@@ -1023,7 +1012,7 @@ Give 3 concise, actionable risk-management recommendations.`
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="text-xs font-bold uppercase tracking-wider">
-                    {isEn ? 'Position Health Factor (HF)' : 'Hệ số An toàn (Health Factor)'}
+                    {tx({ vi: "Hệ số An toàn (Health Factor)", en: "Position Health Factor (HF)", zh: "仓位健康因子 (HF)" })}
                   </div>
                   <div className="text-2xl font-extrabold tabular-nums">
                     {lendingEval.healthFactor >= 50 ? '∞' : lendingEval.healthFactor}
@@ -1043,9 +1032,7 @@ Give 3 concise, actionable risk-management recommendations.`
                 </div>
                 <div className="text-[11px] text-ink-600 dark:text-ink-300">
                   {lendingEval.healthFactor < 1.0
-                    ? isEn
-                      ? 'LIQUIDATION TRIGGERED: Collateral is being auctioned with liquidation penalty!'
-                      : 'CẢNH BÁO THANH LÝ (HF < 1.0): Tài sản đang bị thanh lý bắt buộc!'
+                    ? tx({ vi: "CẢNH BÁO THANH LÝ (HF < 1.0): Tài sản đang bị thanh lý bắt buộc!", en: "LIQUIDATION TRIGGERED: Collateral is being auctioned with liquidation penalty!", zh: "触发强制平仓：抵押品正连同清算罚金一起被拍卖！" })
                     : isEn
                       ? `Buffer: ${collateralAsset} can drop ${lendingEval.priceDropToLiqPct.toFixed(1)}% before liquidation.`
                       : `Biên an toàn: ${collateralAsset} có thể giảm ${lendingEval.priceDropToLiqPct.toFixed(1)}% trước khi bị thanh lý.`}
@@ -1054,21 +1041,21 @@ Give 3 concise, actionable risk-management recommendations.`
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs tabular-nums">
                 <div className="p-3 rounded-xl bg-paper-100 dark:bg-ink-950">
-                  <div className="text-ink-500 text-[11px]">{isEn ? 'Total Collateral' : 'Tổng Thế chấp'}</div>
+                  <div className="text-ink-500 text-[11px]">{tx({ vi: "Tổng Thế chấp", en: "Total Collateral", zh: "总抵押品" })}</div>
                   <div className="font-extrabold">${Math.round(lendingEval.collateralValueUsd).toLocaleString('en-US')}</div>
                 </div>
                 <div className="p-3 rounded-xl bg-paper-100 dark:bg-ink-950">
-                  <div className="text-ink-500 text-[11px]">{isEn ? 'Current LTV' : 'Tỷ lệ Vay (LTV)'}</div>
+                  <div className="text-ink-500 text-[11px]">{tx({ vi: "Tỷ lệ Vay (LTV)", en: "Current LTV", zh: "当前 LTV" })}</div>
                   <div className="font-extrabold">{lendingEval.currentLtvPct.toFixed(1)}%</div>
                 </div>
                 <div className="p-3 rounded-xl bg-paper-100 dark:bg-ink-950">
-                  <div className="text-ink-500 text-[11px]">{isEn ? 'Liq. Price' : 'Giá Thanh lý'}</div>
+                  <div className="text-ink-500 text-[11px]">{tx({ vi: "Giá Thanh lý", en: "Liq. Price", zh: "强制平仓价" })}</div>
                   <div className="font-extrabold text-rose-600">
                     ${lendingEval.liquidationPriceUsd > 10 ? Math.round(lendingEval.liquidationPriceUsd).toLocaleString('en-US') : lendingEval.liquidationPriceUsd.toFixed(3)}
                   </div>
                 </div>
                 <div className="p-3 rounded-xl bg-paper-100 dark:bg-ink-950">
-                  <div className="text-ink-500 text-[11px]">{isEn ? 'Net Loop APY' : 'Lãi ròng Looping'}</div>
+                  <div className="text-ink-500 text-[11px]">{tx({ vi: "Lãi ròng Looping", en: "Net Loop APY", zh: "循环净 APY" })}</div>
                   <div className={`font-extrabold ${lendingEval.netApyPct >= 0 ? 'text-emerald-600' : 'text-rose-600'}`}>
                     {lendingEval.netApyPct >= 0 ? '+' : ''}{lendingEval.netApyPct}% ({lendingEval.effectiveLeverage}x)
                   </div>
@@ -1088,12 +1075,10 @@ Give 3 concise, actionable risk-management recommendations.`
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <h2 className="font-serif text-lg font-bold">
-                    {isEn ? 'Dual-Mode Execution: VNE Sandbox vs. On-Chain Testnet' : 'Chế độ Kép: VNE Sandbox vs. On-chain Testnet'}
+                    {tx({ vi: "Chế độ Kép: VNE Sandbox vs. On-chain Testnet", en: "Dual-Mode Execution: VNE Sandbox vs. On-Chain Testnet", zh: "双模执行：VNE Sandbox vs. 链上测试网" })}
                   </h2>
                   <p className="text-xs text-ink-500">
-                    {isEn
-                      ? 'Use VNE Points immediately in Sandbox mode (1 min = 1 simulated epoch), or connect EVM/Cardano Testnet wallet for verifiable on-chain proofs + Bonus VNE.'
-                      : 'Dùng ngay VNE Points ở chế độ Sandbox (1 phút = 1 Epoch mô phỏng), hoặc kết nối ví Testnet để ký giao dịch thật 0đ + nhận Bonus VNE.'}
+                    {tx({ vi: "Dùng ngay VNE Points ở chế độ Sandbox (1 phút = 1 Epoch mô phỏng), hoặc kết nối ví Testnet để ký giao dịch thật 0đ + nhận Bonus VNE.", en: "Use VNE Points immediately in Sandbox mode (1 min = 1 simulated epoch), or connect EVM/Cardano Testnet wallet for verifiable on-chain proofs + Bonus VNE.", zh: "在 Sandbox 模式下立即使用 VNE 积分（1分钟 = 1个模拟周期），或连接 EVM/Cardano 测试网钱包以获得可验证的链上证明 + VNE 奖励。" })}
                   </p>
                 </div>
                 <div className="flex gap-2 text-xs">
@@ -1106,7 +1091,7 @@ Give 3 concise, actionable risk-management recommendations.`
                         : 'border-paper-300 dark:border-ink-700'
                     }`}
                   >
-                    {isEn ? 'VNE Sandbox (Instant)' : 'VNE Sandbox (Không cần ví)'}
+                    {tx({ vi: "VNE Sandbox (Không cần ví)", en: "VNE Sandbox (Instant)", zh: "VNE Sandbox (即时)" })}
                   </button>
                   <button
                     type="button"
@@ -1117,14 +1102,14 @@ Give 3 concise, actionable risk-management recommendations.`
                         : 'border-paper-300 dark:border-ink-700'
                     }`}
                   >
-                    {isEn ? 'On-Chain Testnet ($0)' : 'On-chain Testnet (0đ)'}
+                    {tx({ vi: "On-chain Testnet (0đ)", en: "On-Chain Testnet ($0)", zh: "链上测试网 (¥0)" })}
                   </button>
                 </div>
               </div>
 
               {stakeMode === 'sandbox' ? (
                 <div className="flex flex-wrap items-center gap-3 text-xs pt-1">
-                  <span className="font-bold">{isEn ? 'Stake Amount (VNE):' : 'Mức Stake (VNE):'}</span>
+                  <span className="font-bold">{tx({ vi: "Mức Stake (VNE):", en: "Stake Amount (VNE):", zh: "质押数量 (VNE)：" })}</span>
                   {[25, 50, 100, 200].map((amt) => (
                     <button
                       key={amt}
@@ -1145,7 +1130,7 @@ Give 3 concise, actionable risk-management recommendations.`
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-bold text-rose-800 dark:text-rose-200 inline-flex items-center gap-1.5">
                       <AlertTriangle className="w-4 h-4" />
-                      {isEn ? 'Testnet Wallet Required (Base Sepolia / Cardano Preprod)' : 'Kết nối ví Testnet (Base Sepolia / Cardano Preprod)'}
+                      {tx({ vi: "Kết nối ví Testnet (Base Sepolia / Cardano Preprod)", en: "Testnet Wallet Required (Base Sepolia / Cardano Preprod)", zh: "需要测试网钱包 (Base Sepolia / Cardano Preprod)" })}
                     </span>
                     <div className="flex gap-1.5">
                       <button
@@ -1171,7 +1156,7 @@ Give 3 concise, actionable risk-management recommendations.`
                       className="px-3.5 py-2 rounded-xl bg-ink-900 dark:bg-paper-100 text-white dark:text-ink-950 font-bold inline-flex items-center gap-1.5"
                     >
                       <Wallet className="w-3.5 h-3.5" />
-                      {evm?.connected ? `${evm.walletName}: ${evm.address.slice(0, 6)}...${evm.address.slice(-4)}` : isEn ? 'Connect EVM Testnet' : 'Kết nối EVM Testnet'}
+                      {evm?.connected ? `${evm.walletName}: ${evm.address.slice(0, 6)}...${evm.address.slice(-4)}` : tx({ vi: "Kết nối EVM Testnet", en: "Connect EVM Testnet", zh: "连接 EVM 测试网" })}
                     </button>
                     {evm?.isMainnetDanger && (
                       <button
@@ -1182,7 +1167,7 @@ Give 3 concise, actionable risk-management recommendations.`
                         }}
                         className="px-3.5 py-2 rounded-xl bg-rose-600 text-white font-bold"
                       >
-                        {isEn ? 'Switch to Base Sepolia' : 'Chuyển Base Sepolia'}
+                        {tx({ vi: "Chuyển Base Sepolia", en: "Switch to Base Sepolia", zh: "切换至 Base Sepolia" })}
                       </button>
                     )}
                     {cardanoWallets.map((wId) => (
@@ -1272,7 +1257,7 @@ Give 3 concise, actionable risk-management recommendations.`
               {/* Active Stakes */}
               {stakes.length > 0 && (
                 <div className="space-y-2 pt-2">
-                  <div className="text-xs font-bold">{isEn ? 'Active Staking Positions' : 'Vị thế Đang Staking'}</div>
+                  <div className="text-xs font-bold">{tx({ vi: "Vị thế Đang Staking", en: "Active Staking Positions", zh: "当前质押仓位" })}</div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     {stakes.map((s) => {
                       const accrued = s.mode === 'sandbox' ? computeSandboxAccruedRewardVne(s, nowTick) : 0;
@@ -1325,9 +1310,7 @@ Give 3 concise, actionable risk-management recommendations.`
                             className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold"
                           >
                             {s.mode === 'sandbox'
-                              ? isEn
-                                ? 'Harvest Principal + Yield'
-                                : 'Tất toán Gốc + Lãi'
+                              ? tx({ vi: "Tất toán Gốc + Lãi", en: "Harvest Principal + Yield", zh: "提取本金 + 收益" })
                               : isEn
                                 ? `Harvest On-chain (+${DEFI_HARVEST_BONUS_VNE} VNE)`
                                 : `Thu hoạch On-chain (+${DEFI_HARVEST_BONUS_VNE} VNE)`}
@@ -1344,7 +1327,7 @@ Give 3 concise, actionable risk-management recommendations.`
             <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
               <section className="xl:col-span-5 p-5 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-4 text-xs">
                 <h3 className="font-serif text-base font-bold">
-                  {isEn ? 'APR vs. APY & Optimal Gas Compounding' : 'Tối ưu Gộp lãi (APR vs. APY) & Phí Gas'}
+                  {tx({ vi: "Tối ưu Gộp lãi (APR vs. APY) & Phí Gas", en: "APR vs. APY & Optimal Gas Compounding", zh: "APR 与 APY 及最优 Gas 复投" })}
                 </h3>
                 <div className="grid grid-cols-2 gap-3">
                   <div className="p-2.5 rounded-xl bg-paper-100 dark:bg-ink-950 space-y-1">
@@ -1369,7 +1352,7 @@ Give 3 concise, actionable risk-management recommendations.`
                     <input type="range" min={0} max={25} step={0.5} value={compGasUsd} onChange={(e) => setCompGasUsd(Number(e.target.value))} className="w-full" />
                   </div>
                   <div className="p-2.5 rounded-xl bg-paper-100 dark:bg-ink-950 space-y-1">
-                    <div className="font-bold mb-1">{isEn ? 'Frequency:' : 'Tần suất:'}</div>
+                    <div className="font-bold mb-1">{tx({ vi: "Tần suất:", en: "Frequency:", zh: "频率：" })}</div>
                     <select
                       value={compFreq}
                       onChange={(e) => setCompFreq(Number(e.target.value) as 365 | 52 | 12 | 4)}
@@ -1402,10 +1385,10 @@ Give 3 concise, actionable risk-management recommendations.`
                 <div className="flex items-center justify-between">
                   <h3 className="font-serif text-base font-bold flex items-center gap-2">
                     <Activity className="w-4 h-4 text-[#146EBE]" />
-                    {isEn ? 'Live DeFiLlama Protocol Benchmarks' : 'Đối chiếu Giao thức DeFi Thực tế (DeFiLlama)'}
+                    {tx({ vi: "Đối chiếu Giao thức DeFi Thực tế (DeFiLlama)", en: "Live DeFiLlama Protocol Benchmarks", zh: "DeFiLlama 协议实时基准" })}
                   </h3>
                   <Link to="/thi-truong/defi-onchain/" className="text-[#146EBE] font-bold hover:underline">
-                    {isEn ? 'View All →' : 'Xem toàn bộ →'}
+                    {tx({ vi: "Xem toàn bộ →", en: "View All →", zh: "查看全部 →" })}
                   </Link>
                 </div>
                 <div className="overflow-x-auto">
@@ -1448,7 +1431,7 @@ Give 3 concise, actionable risk-management recommendations.`
             <section className="p-5 sm:p-6 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-4">
               <h2 className="font-serif text-lg font-bold flex items-center gap-2">
                 <Flame className="w-5 h-5 text-rose-500" />
-                {isEn ? 'DeFi Crisis Stress-Test (5 Real-World Shock Scenarios)' : 'Kiểm tra Sức chịu đựng DeFi (5 Kịch bản Khủng hoảng)'}
+                {tx({ vi: "Kiểm tra Sức chịu đựng DeFi (5 Kịch bản Khủng hoảng)", en: "DeFi Crisis Stress-Test (5 Real-World Shock Scenarios)", zh: "DeFi 危机压力测试（5大真实冲击场景）" })}
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-xs">
                 {DEFI_CRISIS_SCENARIOS.map((sc) => (
@@ -1472,22 +1455,22 @@ Give 3 concise, actionable risk-management recommendations.`
 
               <div className="p-4 rounded-xl bg-paper-100 dark:bg-ink-950 border border-paper-200 dark:border-ink-800 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs tabular-nums">
                 <div>
-                  <div className="text-ink-500 text-[11px]">{isEn ? 'Scenario Summary' : 'Diễn biến Kịch bản'}</div>
+                  <div className="text-ink-500 text-[11px]">{tx({ vi: "Diễn biến Kịch bản", en: "Scenario Summary", zh: "场景摘要" })}</div>
                   <p className="font-medium mt-1 text-ink-800 dark:text-paper-200">{isEn ? activeCrisis.descEn : activeCrisis.descVi}</p>
                 </div>
                 <div className="p-3 rounded-xl bg-paper-50 dark:bg-ink-900 border border-paper-200 dark:border-ink-800">
-                  <div className="text-ink-500 text-[11px]">{isEn ? 'Stressed Lending Health Factor' : 'Health Factor sau Sốc'}</div>
+                  <div className="text-ink-500 text-[11px]">{tx({ vi: "Health Factor sau Sốc", en: "Stressed Lending Health Factor", zh: "受压后的健康因子" })}</div>
                   <div className={`text-2xl font-extrabold mt-0.5 ${crisisImpact.stressedLending.healthFactor < 1 ? 'text-rose-600' : 'text-emerald-600'}`}>
                     {crisisImpact.stressedLending.healthFactor >= 50 ? '∞' : crisisImpact.stressedLending.healthFactor}
                   </div>
                   <div className="text-[11px] text-ink-500">
                     {crisisImpact.stressedLending.healthFactor < 1
-                      ? isEn ? 'LIQUIDATED!' : 'BỊ THANH LÝ!'
-                      : isEn ? 'Survived Shock' : 'Trụ vững qua cú sốc'}
+                      ? tx({ vi: "BỊ THANH LÝ!", en: "LIQUIDATED!", zh: "已被强制平仓！" })
+                      : tx({ vi: "Trụ vững qua cú sốc", en: "Survived Shock", zh: "扛过冲击" })}
                   </div>
                 </div>
                 <div className="p-3 rounded-xl bg-paper-50 dark:bg-ink-900 border border-paper-200 dark:border-ink-800">
-                  <div className="text-ink-500 text-[11px]">{isEn ? 'Stressed AMM LP Net vs HODL' : 'LP sau Sốc vs. HODL'}</div>
+                  <div className="text-ink-500 text-[11px]">{tx({ vi: "LP sau Sốc vs. HODL", en: "Stressed AMM LP Net vs HODL", zh: "受压 AMM LP 净值 vs HODL" })}</div>
                   <div className={`text-2xl font-extrabold mt-0.5 ${crisisImpact.stressedIl.netVsHodlUsd >= 0 ? 'text-emerald-600' : 'text-rose-600'}`}>
                     {crisisImpact.stressedIl.netVsHodlPct.toFixed(2)}%
                   </div>
@@ -1503,19 +1486,19 @@ Give 3 concise, actionable risk-management recommendations.`
               {/* MEV Sandwich Visualizer */}
               <section className="p-5 sm:p-6 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-4 text-xs">
                 <h3 className="font-serif text-base font-bold">
-                  {isEn ? 'MEV Sandwich Attack Simulator' : 'Mô phỏng Tấn công MEV Sandwich (Mempool)'}
+                  {tx({ vi: "Mô phỏng Tấn công MEV Sandwich (Mempool)", en: "MEV Sandwich Attack Simulator", zh: "MEV 三明治攻击模拟器" })}
                 </h3>
                 <div className="grid grid-cols-2 gap-3">
                   <div className="p-3 rounded-xl bg-paper-100 dark:bg-ink-950 space-y-1">
                     <div className="flex justify-between font-bold">
-                      <span>{isEn ? 'Swap Size:' : 'Lệnh Swap:'}</span>
+                      <span>{tx({ vi: "Lệnh Swap:", en: "Swap Size:", zh: "兑换额：" })}</span>
                       <span>${mevSwapUsd.toLocaleString('en-US')}</span>
                     </div>
                     <input type="range" min={200} max={50_000} step={200} value={mevSwapUsd} onChange={(e) => setMevSwapUsd(Number(e.target.value))} className="w-full" />
                   </div>
                   <div className="p-3 rounded-xl bg-paper-100 dark:bg-ink-950 space-y-1">
                     <div className="flex justify-between font-bold">
-                      <span>{isEn ? 'Slippage Tolerance:' : 'Ngưỡng Slippage:'}</span>
+                      <span>{tx({ vi: "Ngưỡng Slippage:", en: "Slippage Tolerance:", zh: "滑点容忍度：" })}</span>
                       <span className={mevSlippagePct >= 1 ? 'text-rose-600' : 'text-emerald-600'}>{mevSlippagePct}%</span>
                     </div>
                     <input type="range" min={0.1} max={5.0} step={0.1} value={mevSlippagePct} onChange={(e) => setMevSlippagePct(Number(e.target.value))} className="w-full" />
@@ -1541,19 +1524,19 @@ Give 3 concise, actionable risk-management recommendations.`
               {/* Atomic Flash Loan Arbitrage */}
               <section className="p-5 sm:p-6 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-4 text-xs">
                 <h3 className="font-serif text-base font-bold">
-                  {isEn ? 'Atomic Flash Loan Arbitrage (0 Collateral)' : 'Kinh doanh Chênh lệch giá Flash Loan (0 Thế chấp)'}
+                  {tx({ vi: "Kinh doanh Chênh lệch giá Flash Loan (0 Thế chấp)", en: "Atomic Flash Loan Arbitrage (0 Collateral)", zh: "原子闪电贷套利（零抵押）" })}
                 </h3>
                 <div className="grid grid-cols-2 gap-3">
                   <div className="p-3 rounded-xl bg-paper-100 dark:bg-ink-950 space-y-1">
                     <div className="flex justify-between font-bold">
-                      <span>{isEn ? 'Flash Loan:' : 'Vay Flash Loan:'}</span>
+                      <span>{tx({ vi: "Vay Flash Loan:", en: "Flash Loan:", zh: "闪电贷：" })}</span>
                       <span>${flashLoanUsd.toLocaleString('en-US')}</span>
                     </div>
                     <input type="range" min={10_000} max={500_000} step={10_000} value={flashLoanUsd} onChange={(e) => setFlashLoanUsd(Number(e.target.value))} className="w-full" />
                   </div>
                   <div className="p-3 rounded-xl bg-paper-100 dark:bg-ink-950 space-y-1">
                     <div className="flex justify-between font-bold">
-                      <span>{isEn ? 'DEX A/B Spread:' : 'Chênh lệch 2 DEX:'}</span>
+                      <span>{tx({ vi: "Chênh lệch 2 DEX:", en: "DEX A/B Spread:", zh: "DEX 价差：" })}</span>
                       <span>{flashSpreadPct}%</span>
                     </div>
                     <input type="range" min={0.1} max={3.0} step={0.1} value={flashSpreadPct} onChange={(e) => setFlashSpreadPct(Number(e.target.value))} className="w-full" />
@@ -1565,7 +1548,7 @@ Give 3 concise, actionable risk-management recommendations.`
                   onClick={() => setFlashResultVisible(true)}
                   className="w-full py-2.5 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white font-bold"
                 >
-                  {isEn ? 'Execute Atomic Flash Loan Transaction' : 'Chạy Giao dịch Flash Loan Nguyên tử (1 Block)'}
+                  {tx({ vi: "Chạy Giao dịch Flash Loan Nguyên tử (1 Block)", en: "Execute Atomic Flash Loan Transaction", zh: "执行原子闪电贷交易" })}
                 </button>
 
                 {flashResultVisible && (
@@ -1602,12 +1585,10 @@ Give 3 concise, actionable risk-management recommendations.`
             <div className="space-y-0.5">
               <h2 className="font-serif text-base font-bold flex items-center gap-2">
                 <Bot className="w-5 h-5 text-violet-600" />
-                {isEn ? 'AI DeFi Risk Strategist (BYOK)' : 'Cố vấn Chiến lược & Rủi ro DeFi AI (BYOK)'}
+                {tx({ vi: "Cố vấn Chiến lược & Rủi ro DeFi AI (BYOK)", en: "AI DeFi Risk Strategist (BYOK)", zh: "AI DeFi 风险策略师 (BYOK)" })}
               </h2>
               <p className="text-xs text-ink-500">
-                {isEn
-                  ? 'Analyze your current AMM LP range, Lending Health Factor, and Stress-Test resilience with your personal AI key.'
-                  : 'Phân tích đồng thời vị thế AMM LP, Health Factor Lending và độ bền Stress-Test bằng khóa AI cá nhân.'}
+                {tx({ vi: "Phân tích đồng thời vị thế AMM LP, Health Factor Lending và độ bền Stress-Test bằng khóa AI cá nhân.", en: "Analyze your current AMM LP range, Lending Health Factor, and Stress-Test resilience with your personal AI key.", zh: "使用您的个人 AI 密钥，分析当前 AMM LP 区间、借贷健康因子及压力测试韧性。" })}
               </p>
             </div>
             <button
@@ -1617,7 +1598,7 @@ Give 3 concise, actionable risk-management recommendations.`
               className="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 disabled:opacity-60 text-white text-xs font-bold inline-flex items-center gap-1.5"
             >
               {aiBusy ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
-              {isEn ? 'Audit My DeFi Positions' : 'Thẩm định Vị thế DeFi'}
+              {tx({ vi: "Thẩm định Vị thế DeFi", en: "Audit My DeFi Positions", zh: "审计我的 DeFi 仓位" })}
             </button>
           </div>
           {aiAdvice && (

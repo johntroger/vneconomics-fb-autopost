@@ -3,8 +3,11 @@ import { getLanguage, type SupportedLanguage } from '../i18n/i18nService.ts';
 import type { PillarSlug } from '../types/index.ts';
 
 export const CATALOG_EN_LOADED_EVENT = 'vne:catalog-en-loaded';
+export const CATALOG_ZH_LOADED_EVENT = 'vne:catalog-zh-loaded';
 let cachedCatalogEn: CatalogBundle | null = null;
 let loadingCatalogEnPromise: Promise<void> | null = null;
+let cachedCatalogZh: CatalogBundle | null = null;
+let loadingCatalogZhPromise: Promise<void> | null = null;
 
 export function ensureEnglishCatalogLoaded(): Promise<void> {
   if (cachedCatalogEn) return Promise.resolve();
@@ -21,6 +24,23 @@ export function ensureEnglishCatalogLoaded(): Promise<void> {
       });
   }
   return loadingCatalogEnPromise;
+}
+
+export function ensureChineseCatalogLoaded(): Promise<void> {
+  if (cachedCatalogZh) return Promise.resolve();
+  if (!loadingCatalogZhPromise) {
+    loadingCatalogZhPromise = import('../../data/catalog.zh.json')
+      .then((mod) => {
+        cachedCatalogZh = (mod.default || mod) as unknown as CatalogBundle;
+        if (typeof window !== 'undefined') {
+          window.dispatchEvent(new CustomEvent(CATALOG_ZH_LOADED_EVENT));
+        }
+      })
+      .catch(() => {
+        loadingCatalogZhPromise = null;
+      });
+  }
+  return loadingCatalogZhPromise;
 }
 
 export interface CatalogPost {
@@ -211,8 +231,46 @@ const SPECIAL_AI_SKILLS_EN: CatalogProduct[] = [
   },
 ];
 
+const SPECIAL_AI_SKILLS_ZH: CatalogProduct[] = [
+  {
+    wp_id: 990001,
+    slug: 'ai-skill-nhan-xet-khoa-luan-ung-dung',
+    title: 'AI 技能包：企业应用型毕业论文评审助手（Gemini）',
+    category_slug: 'ai-skills-nghien-cuu',
+    category_name: 'AI 技能与学术研究',
+    unlock_type: 'points',
+    points_cost: 10,
+    cover_image: null,
+    external_url: '/wp-content/uploads/2026/08/nhan-xet-khoa-luan-ung-dung-verGemini.zip',
+    short_description:
+      '专为评审企业应用型本科毕业论文设计的结构化提示词规范（理论基础 - 现状分析 - 对策建议）。',
+    description_html:
+      '<p>面向高校导师、答辩委员会及本科生的开箱即用 AI 技能包，助力高效批阅应用型毕业论文。</p>',
+  },
+  {
+    wp_id: 990002,
+    slug: 'ai-skill-nhan-xet-khoa-luan-nghien-cuu',
+    title: 'AI 技能包：定量研究型学位论文评审助手',
+    category_slug: 'ai-skills-nghien-cuu',
+    category_name: 'AI 技能与学术研究',
+    unlock_type: 'points',
+    points_cost: 10,
+    cover_image: null,
+    external_url: '/wp-content/uploads/2026/08/nhan-xet-khoa-luan-nghien-cuu.zip',
+    short_description:
+      '系统评估研究模型、假设推导、量表信效度与统计检验严谨性的定量论文评审技能包。',
+    description_html:
+      '<p>提供专业定量研究方法学评审意见的标准化 AI 技能资源。</p>',
+  },
+];
+
 function resolveCatalog(lang?: SupportedLanguage): CatalogBundle {
   const active = lang || getLanguage();
+  if (active === 'zh') {
+    if (cachedCatalogZh) return cachedCatalogZh;
+    void ensureChineseCatalogLoaded();
+    if (cachedCatalogEn) return cachedCatalogEn;
+  }
   if (active === 'en') {
     if (cachedCatalogEn) return cachedCatalogEn;
     void ensureEnglishCatalogLoaded();
@@ -247,7 +305,12 @@ export function getPostBySlug(slug: string, lang?: SupportedLanguage): CatalogPo
 
 export function getProducts(lang?: SupportedLanguage): CatalogProduct[] {
   const active = lang || getLanguage();
-  const skills = active === 'en' ? SPECIAL_AI_SKILLS_EN : SPECIAL_AI_SKILLS;
+  const skills =
+    active === 'zh'
+      ? SPECIAL_AI_SKILLS_ZH
+      : active === 'en'
+        ? SPECIAL_AI_SKILLS_EN
+        : SPECIAL_AI_SKILLS;
   return [...skills, ...resolveCatalog(active).products];
 }
 
@@ -366,9 +429,11 @@ export function searchCatalogContext(query: string, limit = 5, lang?: SupportedL
         title: c.title,
         url: `/course/${c.slug}/`,
         snippet:
-          active === 'en'
-            ? `Course (${c.students_count} learners) - ${c.level_label}`
-            : `Khóa học (${c.students_count} học viên) - ${c.level_label}`,
+          active === 'zh'
+            ? `课程（${c.students_count} 名学员）- ${c.level_label}`
+            : active === 'en'
+              ? `Course (${c.students_count} learners) - ${c.level_label}`
+              : `Khóa học (${c.students_count} học viên) - ${c.level_label}`,
         score,
       });
     }
@@ -379,7 +444,12 @@ export function searchCatalogContext(query: string, limit = 5, lang?: SupportedL
     if (score > 0) {
       results.push({
         kind: 'glossary',
-        title: active === 'en' ? `${g.term} (Lexicon)` : `${g.term} (Từ điển)`,
+        title:
+          active === 'zh'
+            ? `${g.term}（词典）`
+            : active === 'en'
+              ? `${g.term} (Lexicon)`
+              : `${g.term} (Từ điển)`,
         url: `/tu-dien/${g.slug}/`,
         snippet: g.short_definition,
         score,

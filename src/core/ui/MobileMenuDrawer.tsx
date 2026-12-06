@@ -5,6 +5,7 @@ import { getLocalizedPillar, TOPIC_PILLARS } from '../config/pillars.ts';
 import { useTranslation } from '../i18n/index.ts';
 import { MARKET_MENU_ITEMS } from '../../features/market/marketFeedService.ts';
 import { SIM_MENU_ITEMS } from '../../features/sim/simLabsService.ts';
+import { tx } from '../i18n/i18nService.ts';
 
 interface SocialLink {
   name: string;
@@ -84,7 +85,7 @@ export const MobileMenuDrawer: React.FC<MobileMenuDrawerProps> = ({
         })),
         {
           to: '/tin-quoc-te/',
-          label: isEn ? 'International News (Live Wire)' : 'Tin Quốc tế (PR Newswire)',
+          label: tx({ vi: "Tin Quốc tế (PR Newswire)", en: "International News (Live Wire)", zh: "国际新闻（实时快讯）" }),
           color: '#146EBE',
         },
       ],
@@ -103,18 +104,18 @@ export const MobileMenuDrawer: React.FC<MobileMenuDrawerProps> = ({
       id: 'techMall',
       label: t('nav.techMall'),
       links: [
-        { to: '/san-cong-nghe/', label: isEn ? 'All Tech Mall Showcase' : 'Toàn cảnh Sàn Công nghệ', color: '#146EBE', end: true },
-        { to: '/san-cong-nghe/?phan-khu=phan-cung', label: isEn ? 'Commercial Hardware' : 'Phần cứng Thương mại', color: '#0284C7' },
-        { to: '/san-cong-nghe/?phan-khu=giai-phap', label: isEn ? 'Tech Solutions & Infra' : 'Công nghệ Giải pháp', color: '#0F766E' },
+        { to: '/san-cong-nghe/', label: tx({ vi: "Toàn cảnh Sàn Công nghệ", en: "All Tech Mall Showcase", zh: "全景科技商城" }), color: '#146EBE', end: true },
+        { to: '/san-cong-nghe/?phan-khu=phan-cung', label: tx({ vi: "Phần cứng Thương mại", en: "Commercial Hardware", zh: "商业硬件" }), color: '#0284C7' },
+        { to: '/san-cong-nghe/?phan-khu=giai-phap', label: tx({ vi: "Công nghệ Giải pháp", en: "Tech Solutions & Infra", zh: "科技解决方案与基础设施" }), color: '#0F766E' },
       ],
     },
     {
       id: 'library',
       label: t('nav.library'),
       links: [
-        { to: '/thu-vien-sach/', label: isEn ? 'Digital Book Library' : 'Thư viện Sách & Tài liệu', color: '#146EBE' },
-        { to: '/tu-sach-cong-cong/', label: isEn ? 'Public NFT Bookshelf' : 'Tủ sách Công cộng (NFT)', color: '#F59E0B' },
-        { to: '/tu-sach-cua-toi/', label: isEn ? 'Personal Bookshelf' : 'Tủ sách Cá nhân', color: '#10B981' },
+        { to: '/thu-vien-sach/', label: tx({ vi: "Thư viện Sách & Tài liệu", en: "Digital Book Library", zh: "数字图书库" }), color: '#146EBE' },
+        { to: '/tu-sach-cong-cong/', label: tx({ vi: "Tủ sách Công cộng (NFT)", en: "Public NFT Bookshelf", zh: "公共 NFT 书架" }), color: '#F59E0B' },
+        { to: '/tu-sach-cua-toi/', label: tx({ vi: "Tủ sách Cá nhân", en: "Personal Bookshelf", zh: "个人书架" }), color: '#10B981' },
         { to: '/ai-skills/', label: t('nav.aiSkills'), color: '#8B5CF6' },
       ],
     },
@@ -122,7 +123,7 @@ export const MobileMenuDrawer: React.FC<MobileMenuDrawerProps> = ({
       id: 'academy',
       label: t('nav.academy'),
       links: [
-        { to: '/hoc-vien/', label: isEn ? 'Digital Economy Courses' : 'Khóa học Kinh tế số', color: '#0EA5E9' },
+        { to: '/hoc-vien/', label: tx({ vi: "Khóa học Kinh tế số", en: "Digital Economy Courses", zh: "数字经济课程" }), color: '#0EA5E9' },
         { to: '/luyen-tap/', label: t('nav.practice'), color: '#F59E0B' },
         { to: '/tu-dien/', label: t('nav.glossary'), color: '#0D9488' },
       ],
@@ -146,10 +147,10 @@ export const MobileMenuDrawer: React.FC<MobileMenuDrawerProps> = ({
     }`;
 
   return (
-    <div className="lg:hidden fixed inset-0 z-[60]" role="dialog" aria-modal="true" aria-label={isEn ? 'Site menu' : 'Menu trang'}>
+    <div className="lg:hidden fixed inset-0 z-[60]" role="dialog" aria-modal="true" aria-label={tx({ vi: "Menu trang", en: "Site menu", zh: "网站菜单" })}>
       <button
         type="button"
-        aria-label={isEn ? 'Close menu' : 'Đóng menu'}
+        aria-label={tx({ vi: "Đóng menu", en: "Close menu", zh: "关闭菜单" })}
         onClick={onClose}
         className="absolute inset-0 bg-ink-950/55 backdrop-blur-[2px]"
       />
@@ -167,7 +168,7 @@ export const MobileMenuDrawer: React.FC<MobileMenuDrawerProps> = ({
           <button
             type="button"
             onClick={onClose}
-            aria-label={isEn ? 'Close menu' : 'Đóng menu'}
+            aria-label={tx({ vi: "Đóng menu", en: "Close menu", zh: "关闭菜单" })}
             className="p-2 rounded-lg border border-paper-300 dark:border-ink-700 text-ink-700 dark:text-paper-200"
           >
             <X className="w-4 h-4" />

@@ -26,6 +26,7 @@ import {
 } from './marketFeedService.ts';
 import { simulateLoanSchedule } from './loanDecisionEngine.ts';
 import { SimplizeChartWidget, type SimplizeTicker } from './SimplizeChartWidget.tsx';
+import { tx } from '../../core/i18n/i18nService.ts';
 
 const SIMPLIZE_VN_INDICES: SimplizeTicker[] = [
   { ticker: 'VNINDEX', type: 'index' },
@@ -67,20 +68,20 @@ function formatCompactUsd(val: number): string {
   return `$${Math.round(val).toLocaleString('en-US')}`;
 }
 
-function formatVnd(val: number, isEn: boolean): string {
-  if (!Number.isFinite(val)) return isEn ? '0 VND' : '0 ₫';
-  return `${Math.round(val).toLocaleString(isEn ? 'en-US' : 'vi-VN')} ${isEn ? 'VND' : '₫'}`;
+function formatVnd(val: number, _isEn: boolean): string {
+  if (!Number.isFinite(val)) return tx({ vi: "0 ₫", en: "0 VND", zh: "0 越南盾" });
+  return `${Math.round(val).toLocaleString(tx({ vi: "vi-VN", en: "en-US", zh: "zh-CN" }))} ${tx({ vi: "₫", en: "VND", zh: "CNY" })}`;
 }
 
 function formatCompactVnd(val: number, isEn: boolean): string {
-  if (!Number.isFinite(val) || val === 0) return isEn ? '0 VND' : '0 ₫';
+  if (!Number.isFinite(val) || val === 0) return tx({ vi: "0 ₫", en: "0 VND", zh: "0 越南盾" });
   const sign = val < 0 ? '-' : '';
   const abs = Math.abs(val);
   if (abs >= 1_000_000_000) {
-    return `${sign}${(abs / 1_000_000_000).toFixed(2)} ${isEn ? 'B VND' : 'tỷ ₫'}`;
+    return `${sign}${(abs / 1_000_000_000).toFixed(2)} ${tx({ vi: "tỷ ₫", en: "B VND", zh: "十亿越南盾" })}`;
   }
   if (abs >= 1_000_000) {
-    return `${sign}${(abs / 1_000_000).toFixed(2)} ${isEn ? 'M VND' : 'tr ₫'}`;
+    return `${sign}${(abs / 1_000_000).toFixed(2)} ${tx({ vi: "tr ₫", en: "M VND", zh: "百万越南盾" })}`;
   }
   return `${sign}${formatVnd(abs, isEn)}`;
 }
@@ -263,7 +264,7 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
       ...(othersTvl > 0
         ? [
             {
-              name: isEn ? 'Other Chains' : 'Chuỗi khác',
+              name: tx({ vi: "Chuỗi khác", en: "Other Chains", zh: "其他链" }),
               tvl: othersTvl,
               pct: totalTvl > 0 ? (othersTvl / totalTvl) * 100 : 0,
               color: CHAIN_BAR_COLORS[6],
@@ -489,7 +490,7 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
           <div className="flex items-center justify-between text-[11px] font-semibold text-ink-500 dark:text-ink-400">
             <span className="inline-flex items-center gap-1.5">
               <TrendingUp className="w-3.5 h-3.5 text-amber-600" />
-              {isEn ? 'Gold & SJC' : 'Vàng SJC & XAU'}
+              {tx({ vi: "Vàng SJC & XAU", en: "Gold & SJC", zh: "黄金与 SJC 金条" })}
             </span>
             <ArrowRight className="w-3.5 h-3.5 opacity-50 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all text-amber-600" />
           </div>
@@ -521,7 +522,7 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
           <div className="flex items-center justify-between text-[11px] text-ink-500">
             <span>Vietcombank</span>
             <span className="font-semibold text-editorial-teal dark:text-teal-300">
-              {isEn ? 'Converter →' : 'Quy đổi →'}
+              {tx({ vi: "Quy đổi →", en: "Converter →", zh: "换算 →" })}
             </span>
           </div>
         </Link>
@@ -533,7 +534,7 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
           <div className="flex items-center justify-between text-[11px] font-semibold text-ink-500 dark:text-ink-400">
             <span className="inline-flex items-center gap-1.5">
               <BarChart3 className="w-3.5 h-3.5 text-[#146EBE]" />
-              {isEn ? 'VN Equities' : 'Chứng khoán VN'}
+              {tx({ vi: "Chứng khoán VN", en: "VN Equities", zh: "越南股市" })}
             </span>
             <ArrowRight className="w-3.5 h-3.5 opacity-50 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all text-[#146EBE]" />
           </div>
@@ -553,12 +554,12 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
           <div className="flex items-center justify-between text-[11px] font-semibold text-ink-500 dark:text-ink-400">
             <span className="inline-flex items-center gap-1.5">
               <Landmark className="w-3.5 h-3.5 text-emerald-600" />
-              {isEn ? 'Top 12M Rate' : 'Lãi 12T Đỉnh'}
+              {tx({ vi: "Lãi 12T Đỉnh", en: "Top 12M Rate", zh: "12M 最高利率" })}
             </span>
             <ArrowRight className="w-3.5 h-3.5 opacity-50 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all text-emerald-600" />
           </div>
           <div className="text-lg font-bold tabular-nums text-emerald-700 dark:text-emerald-400">
-            {bankShowcase.topM12.toFixed(2)}%/{isEn ? 'yr' : 'năm'}
+            {bankShowcase.topM12.toFixed(2)}%/{tx({ vi: "năm", en: "yr", zh: "年" })}
           </div>
           <div className="flex items-center justify-between text-[11px] tabular-nums text-ink-500">
             <span className="truncate max-w-[90px]">{bankShowcase.topDepositBank?.bank || 'HDBank'}</span>
@@ -573,7 +574,7 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
           <div className="flex items-center justify-between text-[11px] font-semibold text-ink-500 dark:text-ink-400">
             <span className="inline-flex items-center gap-1.5">
               <Layers className="w-3.5 h-3.5 text-sky-600" />
-              {isEn ? 'DeFi & Macro' : 'DeFi & Vĩ mô'}
+              {tx({ vi: "DeFi & Vĩ mô", en: "DeFi & Macro", zh: "DeFi 与宏观" })}
             </span>
             <ArrowRight className="w-3.5 h-3.5 opacity-50 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all text-sky-600" />
           </div>
@@ -598,19 +599,17 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
               <div className="space-y-1">
                 <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
                   <span className={`w-2 h-2 rounded-full ${wsLive ? 'bg-emerald-500 animate-pulse' : 'bg-amber-500'}`} />
-                  {isEn ? 'Crypto & Digital Assets Highlight' : 'Tiêu điểm Tài sản số & Crypto'}
+                  {tx({ vi: "Tiêu điểm Tài sản số & Crypto", en: "Crypto & Digital Assets Highlight", zh: "数字资产与加密货币焦点" })}
                 </div>
                 <h2 className="font-serif text-xl font-bold text-ink-950 dark:text-paper-50">
-                  {isEn
-                    ? 'Real-time Spot Tickers & Market Sentiment'
-                    : 'Bảng giá Tài sản số Realtime & Tâm lý Thị trường'}
+                  {tx({ vi: "Bảng giá Tài sản số Realtime & Tâm lý Thị trường", en: "Real-time Spot Tickers & Market Sentiment", zh: "实时现货行情与市场情绪" })}
                 </h2>
               </div>
               <Link
                 to="/gia-crypto/"
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-800 dark:text-amber-300 text-xs font-bold transition-colors shrink-0"
               >
-                {isEn ? 'Full Crypto Page' : 'Chi tiết Giá Crypto'}
+                {tx({ vi: "Chi tiết Giá Crypto", en: "Full Crypto Page", zh: "完整加密货币页面" })}
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
@@ -618,7 +617,7 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
             {/* Global Cap + Volume + 7D Fear & Greed Strip */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
               <div className="p-3.5 rounded-xl bg-paper-100 dark:bg-ink-950 border border-paper-200 dark:border-ink-800 space-y-1">
-                <div className="text-[11px] text-ink-500">{isEn ? 'Global Market Cap' : 'Tổng vốn hóa Crypto'}</div>
+                <div className="text-[11px] text-ink-500">{tx({ vi: "Tổng vốn hóa Crypto", en: "Global Market Cap", zh: "全球总市值" })}</div>
                 <div className="text-base font-bold tabular-nums">
                   {formatCompactUsd(bundle.crypto.global?.totalMarketCapUsd || 3_240_000_000_000)}
                 </div>
@@ -629,7 +628,7 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
               </div>
 
               <div className="p-3.5 rounded-xl bg-paper-100 dark:bg-ink-950 border border-paper-200 dark:border-ink-800 space-y-1">
-                <div className="text-[11px] text-ink-500">{isEn ? '24h Trading Volume' : 'Khối lượng GD 24h'}</div>
+                <div className="text-[11px] text-ink-500">{tx({ vi: "Khối lượng GD 24h", en: "24h Trading Volume", zh: "24h 交易额" })}</div>
                 <div className="text-base font-bold tabular-nums">
                   {formatCompactUsd(bundle.crypto.global?.totalVolume24hUsd || 145_000_000_000)}
                 </div>
@@ -639,7 +638,7 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
               <div className="p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/25 border border-amber-300/60 dark:border-amber-800/70 space-y-1.5">
                 <div className="flex items-center justify-between text-[11px]">
                   <span className="font-semibold text-amber-800 dark:text-amber-300">
-                    {isEn ? 'Fear & Greed' : 'Tham lam & Sợ hãi'}
+                    {tx({ vi: "Tham lam & Sợ hãi", en: "Fear & Greed", zh: "恐慌与贪婪" })}
                   </span>
                   <strong className="tabular-nums text-amber-700 dark:text-amber-300">
                     {fngLatest?.value ?? 72}/100 ({fngLatest?.classification ?? 'Greed'})
@@ -652,7 +651,7 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
                   />
                 </div>
                 <div className="flex items-center justify-between text-[10px] text-ink-500 tabular-nums">
-                  <span>{isEn ? '7D Trend:' : 'Xu hướng 7 ngày:'}</span>
+                  <span>{tx({ vi: "Xu hướng 7 ngày:", en: "7D Trend:", zh: "7D 趋势：" })}</span>
                   <span>
                     {fngSeries
                       .slice(0, 5)
@@ -669,10 +668,10 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
               <table className="w-full text-xs text-left">
                 <thead>
                   <tr className="border-b border-paper-200 dark:border-ink-800 text-ink-500">
-                    <th className="py-2 pr-3">{isEn ? 'Pair' : 'Cặp tài sản'}</th>
-                    <th className="py-2 px-2 text-right">{isEn ? 'Price (USD)' : 'Giá (USD)'}</th>
-                    <th className="py-2 px-2 text-right hidden sm:table-cell">{isEn ? 'VND Equiv.' : 'Quy đổi VNĐ'}</th>
-                    <th className="py-2 px-2 hidden md:table-cell">{isEn ? '24h Range (Low – High)' : 'Biên độ 24h (Thấp – Cao)'}</th>
+                    <th className="py-2 pr-3">{tx({ vi: "Cặp tài sản", en: "Pair", zh: "交易对" })}</th>
+                    <th className="py-2 px-2 text-right">{tx({ vi: "Giá (USD)", en: "Price (USD)", zh: "价格 (USD)" })}</th>
+                    <th className="py-2 px-2 text-right hidden sm:table-cell">{tx({ vi: "Quy đổi VNĐ", en: "VND Equiv.", zh: "越南盾等值" })}</th>
+                    <th className="py-2 px-2 hidden md:table-cell">{tx({ vi: "Biên độ 24h (Thấp – Cao)", en: "24h Range (Low – High)", zh: "24h 区间 (低 – 高)" })}</th>
                     <th className="py-2 pl-2 text-right">24h %</th>
                   </tr>
                 </thead>
@@ -729,15 +728,13 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
               to="/gia-crypto/"
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-semibold transition-all active:scale-[0.98]"
             >
-              {isEn
-                ? 'Open TradingView Charts & Position Calculator →'
-                : 'Mở Biểu đồ TradingView & Bộ tính Vị thế Cắt lỗ →'}
+              {tx({ vi: "Mở Biểu đồ TradingView & Bộ tính Vị thế Cắt lỗ →", en: "Open TradingView Charts & Position Calculator →", zh: "打开 TradingView 图表与仓位计算器 →" })}
             </Link>
             <Link
               to="/mo-phong/san-crypto/"
               className="text-xs font-semibold text-ink-600 dark:text-ink-300 hover:text-[#146EBE] dark:hover:text-sky-300 transition-colors"
             >
-              {isEn ? 'Practice Crypto Trading ($0) →' : 'Thực hành Sàn Crypto 0đ →'}
+              {tx({ vi: "Thực hành Sàn Crypto 0đ →", en: "Practice Crypto Trading ($0) →", zh: "零成本（¥0）模拟加密交易 →" })}
             </Link>
           </div>
         </article>
@@ -748,17 +745,17 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
             <div className="flex items-start justify-between gap-3">
               <div className="space-y-1">
                 <div className="text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
-                  {isEn ? 'Gold Bullion & Spread Highlight' : 'Tiêu điểm Giá Vàng & Độ vênh SJC'}
+                  {tx({ vi: "Tiêu điểm Giá Vàng & Độ vênh SJC", en: "Gold Bullion & Spread Highlight", zh: "金条与价差焦点" })}
                 </div>
                 <h2 className="font-serif text-xl font-bold text-ink-950 dark:text-paper-50">
-                  {isEn ? 'Domestic SJC vs. Global XAU Spread' : 'Chênh lệch Vàng SJC Nội địa & Thế giới'}
+                  {tx({ vi: "Chênh lệch Vàng SJC Nội địa & Thế giới", en: "Domestic SJC vs. Global XAU Spread", zh: "越南 SJC 国内金与全球 XAU 价差" })}
                 </h2>
               </div>
               <Link
                 to="/gia-vang/"
                 className="inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-amber-400/60 dark:border-amber-700 text-amber-800 dark:text-amber-300 hover:bg-amber-500/10 text-xs font-bold transition-colors shrink-0"
               >
-                {isEn ? 'Details' : 'Chi tiết'}
+                {tx({ vi: "Chi tiết", en: "Details", zh: "详情" })}
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
@@ -767,7 +764,7 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
             <div className="p-4 rounded-xl bg-amber-50/70 dark:bg-amber-950/25 border border-amber-300/60 dark:border-amber-800/70 space-y-2.5 text-xs">
               <div className="flex items-center justify-between">
                 <span className="text-ink-600 dark:text-ink-300">
-                  {isEn ? 'Global XAU Converted (1 Tael)' : 'Vàng Thế giới quy đổi (1 lượng)'}
+                  {tx({ vi: "Vàng Thế giới quy đổi (1 lượng)", en: "Global XAU Converted (1 Tael)", zh: "全球 XAU 折算 (1 两)" })}
                 </span>
                 <strong className="tabular-nums text-ink-900 dark:text-paper-100">
                   {formatVnd(goldSummary.worldTael, isEn)}
@@ -775,7 +772,7 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-ink-600 dark:text-ink-300">
-                  {isEn ? 'VN SJC Reference Sell' : 'Tham chiếu Vàng SJC Bán ra'}
+                  {tx({ vi: "Tham chiếu Vàng SJC Bán ra", en: "VN SJC Reference Sell", zh: "越南 SJC 参考卖出价" })}
                 </span>
                 <strong className="tabular-nums text-amber-800 dark:text-amber-300 text-sm">
                   {formatVnd(goldSummary.sjcSell, isEn)}
@@ -783,7 +780,7 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
               </div>
               <div className="pt-2 border-t border-amber-200/80 dark:border-amber-800/70 flex items-center justify-between">
                 <span className="font-semibold text-ink-700 dark:text-paper-200">
-                  {isEn ? 'Domestic Premium / Tael' : 'Độ vênh Nội địa – Thế giới'}
+                  {tx({ vi: "Độ vênh Nội địa – Thế giới", en: "Domestic Premium / Tael", zh: "国内溢价 / 两" })}
                 </span>
                 <span className={`font-bold tabular-nums ${goldSummary.spreadVnd >= 0 ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600'}`}>
                   {goldSummary.spreadVnd >= 0 ? '+' : ''}
@@ -798,9 +795,9 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
               <table className="w-full text-xs text-left">
                 <thead>
                   <tr className="border-b border-paper-200 dark:border-ink-800 text-ink-500">
-                    <th className="py-1.5">{isEn ? 'Gold Type' : 'Loại vàng tham chiếu'}</th>
-                    <th className="py-1.5 text-right">{isEn ? 'Buy' : 'Mua vào'}</th>
-                    <th className="py-1.5 text-right">{isEn ? 'Sell' : 'Bán ra'}</th>
+                    <th className="py-1.5">{tx({ vi: "Loại vàng tham chiếu", en: "Gold Type", zh: "黄金参考类型" })}</th>
+                    <th className="py-1.5 text-right">{tx({ vi: "Mua vào", en: "Buy", zh: "买入" })}</th>
+                    <th className="py-1.5 text-right">{tx({ vi: "Bán ra", en: "Sell", zh: "卖出" })}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-paper-200 dark:divide-ink-800 tabular-nums">
@@ -819,7 +816,7 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
             <div className="p-3.5 rounded-xl bg-paper-100 dark:bg-ink-950 border border-paper-200 dark:border-ink-800 space-y-2.5 text-xs">
               <div className="flex items-center justify-between gap-2 flex-wrap">
                 <span className="font-semibold text-ink-700 dark:text-paper-200">
-                  {isEn ? 'Quick Gold Cost & Breakeven:' : 'Tính nhanh Mua Vàng & Hòa vốn:'}
+                  {tx({ vi: "Tính nhanh Mua Vàng & Hòa vốn:", en: "Quick Gold Cost & Breakeven:", zh: "快速黄金成本与盈亏平衡：" })}
                 </span>
                 <div className="inline-flex gap-1">
                   {[
@@ -844,11 +841,11 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
                 </div>
               </div>
               <div className="flex items-center justify-between tabular-nums">
-                <span className="text-ink-500">{isEn ? 'Estimated Payment:' : 'Tổng tiền cần chi:'}</span>
+                <span className="text-ink-500">{tx({ vi: "Tổng tiền cần chi:", en: "Estimated Payment:", zh: "预计支付总额：" })}</span>
                 <strong className="text-sm text-ink-950 dark:text-paper-50">{formatVnd(goldSummary.purchaseCost, isEn)}</strong>
               </div>
               <div className="flex items-center justify-between tabular-nums text-[11px]">
-                <span className="text-ink-500">{isEn ? 'Buy-Sell Breakeven Gap:' : 'Chênh lệch Mua–Bán (Hòa vốn):'}</span>
+                <span className="text-ink-500">{tx({ vi: "Chênh lệch Mua–Bán (Hòa vốn):", en: "Buy-Sell Breakeven Gap:", zh: "买卖盈亏平衡点：" })}</span>
                 <strong className="text-rose-600 dark:text-rose-400">
                   -{formatCompactVnd(goldSummary.breakevenGap, isEn)} (+{goldSummary.breakevenPct.toFixed(2)}%)
                 </strong>
@@ -861,9 +858,7 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
               to="/gia-vang/"
               className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold transition-all active:scale-[0.98]"
             >
-              {isEn
-                ? 'View 365D SJC Chart & 6 Gold Brands Live →'
-                : 'Xem Biểu đồ SJC 365 ngày & Bảng giá 6 Thương hiệu →'}
+              {tx({ vi: "Xem Biểu đồ SJC 365 ngày & Bảng giá 6 Thương hiệu →", en: "View 365D SJC Chart & 6 Gold Brands Live →", zh: "查看 365 天 SJC 图表与 6 大金牌实时价 →" })}
             </Link>
           </div>
         </article>
@@ -877,12 +872,10 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="space-y-1">
                 <div className="text-[11px] font-bold uppercase tracking-wider text-[#146EBE] dark:text-sky-400">
-                  {isEn ? 'Vietnam & Global Equities Highlight' : 'Tiêu điểm Chứng khoán Việt Nam & Quốc tế'}
+                  {tx({ vi: "Tiêu điểm Chứng khoán Việt Nam & Quốc tế", en: "Vietnam & Global Equities Highlight", zh: "越南及全球股票亮点" })}
                 </div>
                 <h2 className="font-serif text-xl font-bold text-ink-950 dark:text-paper-50">
-                  {isEn
-                    ? 'VN-Index Benchmarks & Blue-Chip Fundamentals'
-                    : 'Chỉ số VN-Index • VN30 & Cổ phiếu Đầu ngành'}
+                  {tx({ vi: "Chỉ số VN-Index • VN30 & Cổ phiếu Đầu ngành", en: "VN-Index Benchmarks & Blue-Chip Fundamentals", zh: "VN-Index 基准与蓝筹基本面" })}
                 </h2>
               </div>
 
@@ -896,7 +889,7 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
                       : 'text-ink-600 dark:text-ink-300 hover:text-ink-950 dark:hover:text-white'
                   }`}
                 >
-                  {isEn ? 'VN Indices' : 'Chỉ số VN-Index'}
+                  {tx({ vi: "Chỉ số VN-Index", en: "VN Indices", zh: "越南指数" })}
                 </button>
                 <button
                   type="button"
@@ -907,7 +900,7 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
                       : 'text-ink-600 dark:text-ink-300 hover:text-ink-950 dark:hover:text-white'
                   }`}
                 >
-                  {isEn ? 'VN30 Blue-chips' : 'Cổ phiếu VN30'}
+                  {tx({ vi: "Cổ phiếu VN30", en: "VN30 Blue-chips", zh: "VN30 蓝筹股" })}
                 </button>
               </div>
             </div>
@@ -931,15 +924,13 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
               to="/gia-chung-khoan/"
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-semibold transition-all active:scale-[0.98]"
             >
-              {isEn
-                ? 'Analyze VN30 Fundamentals, S&P 500 & Monthly DCA →'
-                : 'Xem Phân tích P/E, P/B, S&P 500 & Kế hoạch Tích sản DCA →'}
+              {tx({ vi: "Xem Phân tích P/E, P/B, S&P 500 & Kế hoạch Tích sản DCA →", en: "Analyze VN30 Fundamentals, S&P 500 & Monthly DCA →", zh: "分析 VN30 基本面、标普 500 与每月定投（DCA）→" })}
             </Link>
             <Link
               to="/mo-phong/san-chung-khoan/"
               className="text-xs font-semibold text-ink-600 dark:text-ink-300 hover:text-[#146EBE] dark:hover:text-sky-300 transition-colors"
             >
-              {isEn ? 'Open 5-Color Stock Board ($0) →' : 'Bảng điện 5 màu 0đ →'}
+              {tx({ vi: "Bảng điện 5 màu 0đ →", en: "Open 5-Color Stock Board ($0) →", zh: "打开 5 色股票看板（¥0）→" })}
             </Link>
           </div>
         </article>
@@ -950,19 +941,17 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
             <div className="space-y-1">
               <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-editorial-teal dark:text-teal-300">
                 <PieChart className="w-3.5 h-3.5" />
-                {isEn ? 'Cross-Asset Strategy Simulator' : 'Công cụ Phân bổ Vốn Đa Tài sản'}
+                {tx({ vi: "Công cụ Phân bổ Vốn Đa Tài sản", en: "Cross-Asset Strategy Simulator", zh: "跨资产策略模拟器" })}
               </div>
               <h2 className="font-serif text-xl font-bold text-ink-950 dark:text-paper-50">
-                {isEn
-                  ? 'Live Multi-Asset Capital Allocator'
-                  : 'Gợi ý Phân bổ Danh mục theo Giá Thực tế'}
+                {tx({ vi: "Gợi ý Phân bổ Danh mục theo Giá Thực tế", en: "Live Multi-Asset Capital Allocator", zh: "实时多资产资本配置器" })}
               </h2>
             </div>
 
             <div className="space-y-2.5 text-xs">
               <div className="flex items-center justify-between gap-2 flex-wrap">
                 <label className="font-semibold text-ink-700 dark:text-paper-200">
-                  {isEn ? 'Total Capital (VND):' : 'Tổng vốn dự kiến (VNĐ):'}
+                  {tx({ vi: "Tổng vốn dự kiến (VNĐ):", en: "Total Capital (VND):", zh: "总资本（VND）：" })}
                 </label>
                 <div className="inline-flex gap-1">
                   {[
@@ -993,7 +982,7 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
                 min={0}
                 value={allocCapital}
                 onChange={(e) => setAllocCapital(Math.max(0, Number(e.target.value) || 0))}
-                aria-label={isEn ? 'Portfolio capital in VND' : 'Tổng vốn phân bổ bằng VNĐ'}
+                aria-label={tx({ vi: "Tổng vốn phân bổ bằng VNĐ", en: "Portfolio capital in VND", zh: "以 VND 计价的投资组合资本" })}
                 className="w-full px-3.5 py-2 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950 tabular-nums font-bold text-sm"
               />
 
@@ -1050,7 +1039,7 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
                     <div className="mt-0.5 flex items-center justify-between text-[11px] text-ink-500">
                       <span>{isEn ? row.hintEn : row.hintVi}</span>
                       <span className="font-semibold text-[#146EBE] dark:text-sky-400 opacity-75 group-hover:opacity-100">
-                        {isEn ? 'View →' : 'Xem →'}
+                        {tx({ vi: "Xem →", en: "View →", zh: "查看 →" })}
                       </span>
                     </div>
                   </Link>
@@ -1065,13 +1054,13 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
               className="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-editorial-teal hover:opacity-95 text-white text-xs font-semibold transition-all active:scale-[0.98]"
             >
               <ShieldCheck className="w-4 h-4 shrink-0" />
-              {isEn ? 'Paper Trade 100M Sim ($0) →' : 'Thực hành Đầu tư 100tr Ảo →'}
+              {tx({ vi: "Thực hành Đầu tư 100tr Ảo →", en: "Paper Trade 100M Sim ($0) →", zh: "1亿虚拟资金实盘交易（¥0）→" })}
             </Link>
             <Link
               to="/du-bao/"
               className="inline-flex items-center justify-center gap-1 px-3.5 py-2.5 rounded-xl border border-paper-300 dark:border-ink-700 hover:border-[#146EBE] text-xs font-semibold transition-colors"
             >
-              {isEn ? 'Predictions' : 'Sàn Dự báo'}
+              {tx({ vi: "Sàn Dự báo", en: "Predictions", zh: "预测市场" })}
             </Link>
           </div>
         </article>
@@ -1090,9 +1079,7 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
                     : `Tiêu điểm Lãi suất & Tín dụng (${bankShowcase.totalCount}+ Ngân hàng)`}
                 </div>
                 <h2 className="font-serif text-xl font-bold text-ink-950 dark:text-paper-50">
-                  {isEn
-                    ? 'Top Deposit Yields & Quick Mortgage Stress Check'
-                    : 'Lãi suất Tiết kiệm Đỉnh & Ước tính Nhanh Vay mua nhà'}
+                  {tx({ vi: "Lãi suất Tiết kiệm Đỉnh & Ước tính Nhanh Vay mua nhà", en: "Top Deposit Yields & Quick Mortgage Stress Check", zh: "最高存款收益与快速按揭压力测试" })}
                 </h2>
               </div>
 
@@ -1106,7 +1093,7 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
                       : 'text-ink-600 dark:text-ink-300 hover:text-ink-950 dark:hover:text-white'
                   }`}
                 >
-                  {isEn ? 'Online' : 'Gửi Online'}
+                  {tx({ vi: "Gửi Online", en: "Online", zh: "线上" })}
                 </button>
                 <button
                   type="button"
@@ -1117,7 +1104,7 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
                       : 'text-ink-600 dark:text-ink-300 hover:text-ink-950 dark:hover:text-white'
                   }`}
                 >
-                  {isEn ? 'At Counter' : 'Tại quầy'}
+                  {tx({ vi: "Tại quầy", en: "At Counter", zh: "柜台" })}
                 </button>
               </div>
             </div>
@@ -1126,7 +1113,7 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
               <div className="p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/25 border border-emerald-300/60 dark:border-emerald-800/70 space-y-0.5">
                 <div className="text-[11px] font-semibold text-emerald-800 dark:text-emerald-300">
-                  {isEn ? 'Highest 12M Deposit' : 'Lãi gửi 12T cao nhất'}
+                  {tx({ vi: "Lãi gửi 12T cao nhất", en: "Highest 12M Deposit", zh: "最高 12 个月存款利率" })}
                 </div>
                 <div className="text-base font-bold tabular-nums text-emerald-700 dark:text-emerald-300">
                   {bankShowcase.topM12.toFixed(2)}% • {bankShowcase.topDepositBank?.bank || 'HDBank'}
@@ -1134,16 +1121,16 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
               </div>
 
               <div className="p-3.5 rounded-xl bg-paper-100 dark:bg-ink-950 border border-paper-200 dark:border-ink-800 space-y-0.5">
-                <div className="text-[11px] text-ink-500">{isEn ? 'Big4 Average 12M' : 'Trung bình 12T nhóm Big4'}</div>
+                <div className="text-[11px] text-ink-500">{tx({ vi: "Trung bình 12T nhóm Big4", en: "Big4 Average 12M", zh: "四大行 12 个月平均" })}</div>
                 <div className="text-base font-bold tabular-nums text-[#146EBE] dark:text-sky-400">
-                  {bankShowcase.big4Avg12m.toFixed(2)}%/{isEn ? 'yr' : 'năm'}
+                  {bankShowcase.big4Avg12m.toFixed(2)}%/{tx({ vi: "năm", en: "yr", zh: "年" })}
                 </div>
               </div>
 
               <div className="p-3.5 rounded-xl bg-paper-100 dark:bg-ink-950 border border-paper-200 dark:border-ink-800 space-y-0.5">
-                <div className="text-[11px] text-ink-500">{isEn ? 'Peak Real Yield (after CPI)' : 'Lãi thực dương (trừ CPI)'}</div>
+                <div className="text-[11px] text-ink-500">{tx({ vi: "Lãi thực dương (trừ CPI)", en: "Peak Real Yield (after CPI)", zh: "峰值实际收益率（扣除 CPI）" })}</div>
                 <div className={`text-base font-bold tabular-nums ${bankShowcase.topRealYield >= 0 ? 'text-emerald-600' : 'text-rose-600'}`}>
-                  {bankShowcase.topRealYield >= 0 ? '+' : ''}{bankShowcase.topRealYield.toFixed(2)}%/{isEn ? 'yr' : 'năm'}
+                  {bankShowcase.topRealYield >= 0 ? '+' : ''}{bankShowcase.topRealYield.toFixed(2)}%/{tx({ vi: "năm", en: "yr", zh: "年" })}
                 </div>
               </div>
             </div>
@@ -1153,12 +1140,12 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
               <table className="w-full text-xs text-left">
                 <thead>
                   <tr className="border-b border-paper-200 dark:border-ink-800 text-ink-500">
-                    <th className="py-2 pr-2">{isEn ? 'Bank (Click to test loan)' : 'Ngân hàng (Bấm để tính vay)'}</th>
-                    <th className="py-2 pr-2">{isEn ? 'Group' : 'Nhóm'}</th>
+                    <th className="py-2 pr-2">{tx({ vi: "Ngân hàng (Bấm để tính vay)", en: "Bank (Click to test loan)", zh: "银行（点击测试贷款）" })}</th>
+                    <th className="py-2 pr-2">{tx({ vi: "Nhóm", en: "Group", zh: "组别" })}</th>
                     <th className="py-2 text-right">6M</th>
                     <th className="py-2 text-right">12M</th>
                     <th className="py-2 text-right">24M</th>
-                    <th className="py-2 pl-2 text-right">{isEn ? 'Ref. Loan' : 'Vay TB'}</th>
+                    <th className="py-2 pl-2 text-right">{tx({ vi: "Vay TB", en: "Ref. Loan", zh: "参考贷款" })}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-paper-200 dark:divide-ink-800 tabular-nums">
@@ -1178,7 +1165,7 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
                           {b.bank}
                           {active && (
                             <span className="ml-1.5 text-[10px] px-1.5 py-0.5 rounded bg-emerald-600 text-white font-semibold">
-                              {isEn ? 'Selected' : 'Đang tính'}
+                              {tx({ vi: "Đang tính", en: "Selected", zh: "已选" })}
                             </span>
                           )}
                         </td>
@@ -1248,7 +1235,7 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
                 </div>
                 <div className="p-2.5 rounded-lg bg-paper-50 dark:bg-ink-900 border border-paper-200 dark:border-ink-800">
                   <div className="text-[10px] text-ink-500">
-                    {isEn ? 'Safe Income (DTI ≤ 40%)' : 'Thu nhập an toàn (DTI ≤ 40%)'}
+                    {tx({ vi: "Thu nhập an toàn (DTI ≤ 40%)", en: "Safe Income (DTI ≤ 40%)", zh: "安全收入（DTI ≤ 40%）" })}
                   </div>
                   <div className="text-sm font-bold text-[#146EBE] dark:text-sky-400">
                     ≥ {formatCompactVnd(bankShowcase.safeIncomeNeeded, isEn)}
@@ -1271,7 +1258,7 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
               to="/lai-suat-vay-ngan-hang/"
               className="text-xs font-semibold text-ink-600 dark:text-ink-300 hover:text-emerald-600 transition-colors"
             >
-              {isEn ? 'Prepayment Calculator →' : 'Tính trả nợ trước hạn →'}
+              {tx({ vi: "Tính trả nợ trước hạn →", en: "Prepayment Calculator →", zh: "提前还款计算器 →" })}
             </Link>
           </div>
         </article>
@@ -1282,17 +1269,17 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
             <div className="flex items-start justify-between gap-3">
               <div className="space-y-1">
                 <div className="text-[11px] font-bold uppercase tracking-wider text-editorial-teal dark:text-teal-300">
-                  {isEn ? 'Foreign Exchange Highlight' : 'Tiêu điểm Tỷ giá & Quy đổi Ngoại tệ'}
+                  {tx({ vi: "Tiêu điểm Tỷ giá & Quy đổi Ngoại tệ", en: "Foreign Exchange Highlight", zh: "外汇亮点" })}
                 </div>
                 <h2 className="font-serif text-xl font-bold text-ink-950 dark:text-paper-50">
-                  {isEn ? 'Instant FX Converter & Vietcombank Rates' : 'Quy đổi Ngoại tệ Tức thì & Tỷ giá VCB'}
+                  {tx({ vi: "Quy đổi Ngoại tệ Tức thì & Tỷ giá VCB", en: "Instant FX Converter & Vietcombank Rates", zh: "即时外汇换算与越南外贸银行（VCB）汇率" })}
                 </h2>
               </div>
               <Link
                 to="/ty-gia-ngoai-te/"
                 className="inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-editorial-teal/50 text-editorial-teal dark:text-teal-300 hover:bg-editorial-teal/10 text-xs font-bold transition-colors shrink-0"
               >
-                {isEn ? 'Details' : 'Chi tiết'}
+                {tx({ vi: "Chi tiết", en: "Details", zh: "详情" })}
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
@@ -1301,7 +1288,7 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
             <div className="p-4 rounded-xl bg-editorial-teal/10 dark:bg-teal-950/25 border border-editorial-teal/30 space-y-3 text-xs">
               <div className="flex items-center justify-between gap-2 flex-wrap">
                 <span className="font-semibold text-ink-700 dark:text-paper-200">
-                  {isEn ? 'Quick Convert:' : 'Nhập số tiền quy đổi:'}
+                  {tx({ vi: "Nhập số tiền quy đổi:", en: "Quick Convert:", zh: "快速换算：" })}
                 </span>
                 <div className="inline-flex gap-1">
                   {[100, 1000, 5000, 100000].map((val) => (
@@ -1327,13 +1314,13 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
                   min={0}
                   value={fxAmount}
                   onChange={(e) => setFxAmount(Math.max(0, Number(e.target.value) || 0))}
-                  aria-label={isEn ? 'Amount to convert' : 'Số tiền cần quy đổi'}
+                  aria-label={tx({ vi: "Số tiền cần quy đổi", en: "Amount to convert", zh: "需换算金额" })}
                   className="w-full min-w-0 px-3 py-2 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-950 tabular-nums font-bold"
                 />
                 <select
                   value={fxFrom}
                   onChange={(e) => setFxFrom(e.target.value)}
-                  aria-label={isEn ? 'Source currency' : 'Từ ngoại tệ'}
+                  aria-label={tx({ vi: "Từ ngoại tệ", en: "Source currency", zh: "源货币" })}
                   className="px-2.5 py-2 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-950 font-bold"
                 >
                   {['USD', 'EUR', 'GBP', 'JPY', 'SGD', 'AUD', 'CNY', 'KRW', 'VND'].map((c) => (
@@ -1346,7 +1333,7 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
                     setFxFrom(fxTo);
                     setFxTo(fxFrom);
                   }}
-                  title={isEn ? 'Swap currencies' : 'Đảo chiều ngoại tệ'}
+                  title={tx({ vi: "Đảo chiều ngoại tệ", en: "Swap currencies", zh: "交换货币" })}
                   className="p-2 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-950 hover:border-editorial-teal transition-colors"
                 >
                   <ArrowRightLeft className="w-3.5 h-3.5 text-editorial-teal" />
@@ -1354,7 +1341,7 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
                 <select
                   value={fxTo}
                   onChange={(e) => setFxTo(e.target.value)}
-                  aria-label={isEn ? 'Target currency' : 'Sang ngoại tệ'}
+                  aria-label={tx({ vi: "Sang ngoại tệ", en: "Target currency", zh: "目标货币" })}
                   className="px-2.5 py-2 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-950 font-bold"
                 >
                   {['VND', 'USD', 'EUR', 'GBP', 'JPY', 'SGD', 'AUD', 'CNY', 'KRW'].map((c) => (
@@ -1368,7 +1355,7 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
                   {fxAmount.toLocaleString('en-US')} {fxFrom} =
                 </span>
                 <strong className="text-lg font-bold text-editorial-teal dark:text-emerald-300 tabular-nums">
-                  {fxConverted.toLocaleString(isEn ? 'en-US' : 'vi-VN', {
+                  {fxConverted.toLocaleString(tx({ vi: "vi-VN", en: "en-US", zh: "zh-CN" }), {
                     maximumFractionDigits: fxTo === 'VND' ? 0 : 4,
                   })}{' '}
                   {fxTo}
@@ -1381,10 +1368,10 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
               <table className="w-full text-xs text-left">
                 <thead>
                   <tr className="border-b border-paper-200 dark:border-ink-800 text-ink-500">
-                    <th className="py-1.5">{isEn ? 'Currency' : 'Mã NT'}</th>
-                    <th className="py-1.5 text-right">{isEn ? 'Buy Transfer' : 'Mua CK'}</th>
-                    <th className="py-1.5 text-right">{isEn ? 'Sell' : 'Bán ra'}</th>
-                    <th className="py-1.5 text-right">{isEn ? 'Spread' : 'Chênh lệch'}</th>
+                    <th className="py-1.5">{tx({ vi: "Mã NT", en: "Currency", zh: "货币" })}</th>
+                    <th className="py-1.5 text-right">{tx({ vi: "Mua CK", en: "Buy Transfer", zh: "现汇买入" })}</th>
+                    <th className="py-1.5 text-right">{tx({ vi: "Bán ra", en: "Sell", zh: "卖出" })}</th>
+                    <th className="py-1.5 text-right">{tx({ vi: "Chênh lệch", en: "Spread", zh: "点差" })}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-paper-200 dark:divide-ink-800 tabular-nums">
@@ -1420,9 +1407,7 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
               to="/ty-gia-ngoai-te/"
               className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-editorial-teal hover:opacity-95 text-white text-xs font-semibold transition-all active:scale-[0.98]"
             >
-              {isEn
-                ? 'View Full 14+ VCB Rates & Card FX Fee Calculator →'
-                : 'Xem đủ 14+ Ngoại tệ VCB & Tính phí Thẻ Quốc tế →'}
+              {tx({ vi: "Xem đủ 14+ Ngoại tệ VCB & Tính phí Thẻ Quốc tế →", en: "View Full 14+ VCB Rates & Card FX Fee Calculator →", zh: "查看全部 14+ VCB 汇率及外卡手续费计算器 →" })}
             </Link>
           </div>
         </article>
@@ -1436,19 +1421,17 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
             <div className="flex items-start justify-between gap-3">
               <div className="space-y-1">
                 <div className="text-[11px] font-bold uppercase tracking-wider text-purple-700 dark:text-purple-400">
-                  {isEn ? 'Vietnam Macro & Commodities Highlight' : 'Tiêu điểm Vĩ mô Việt Nam & Hàng hóa'}
+                  {tx({ vi: "Tiêu điểm Vĩ mô Việt Nam & Hàng hóa", en: "Vietnam Macro & Commodities Highlight", zh: "越南宏观与大宗商品亮点" })}
                 </div>
                 <h2 className="font-serif text-xl font-bold text-ink-950 dark:text-paper-50">
-                  {isEn
-                    ? 'World Bank Vietnam Indicators & Inflation Pulse'
-                    : 'Chỉ báo Vĩ mô Việt Nam (World Bank) & Sức mua Thực'}
+                  {tx({ vi: "Chỉ báo Vĩ mô Việt Nam (World Bank) & Sức mua Thực", en: "World Bank Vietnam Indicators & Inflation Pulse", zh: "世界银行越南指标与通胀脉搏" })}
                 </h2>
               </div>
               <Link
                 to="/thi-truong/vi-mo-hang-hoa/"
                 className="inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-purple-400/50 dark:border-purple-700 text-purple-700 dark:text-purple-300 hover:bg-purple-500/10 text-xs font-bold transition-colors shrink-0"
               >
-                {isEn ? 'Details' : 'Chi tiết'}
+                {tx({ vi: "Chi tiết", en: "Details", zh: "详情" })}
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
@@ -1470,7 +1453,7 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
                       {item.latest ? `${item.latest.value.toLocaleString('en-US')} ${item.unit}` : '—'}
                     </div>
                     <div className="text-[10px] text-ink-400">
-                      {item.latest ? `${isEn ? 'Latest:' : 'Cập nhật:'} ${item.latest.year} • World Bank` : 'World Bank API'}
+                      {item.latest ? `${tx({ vi: "Cập nhật:", en: "Latest:", zh: "最新：" })} ${item.latest.year} • World Bank` : 'World Bank API'}
                     </div>
                   </div>
 
@@ -1522,15 +1505,13 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-xs font-semibold transition-all active:scale-[0.98]"
             >
               <Globe2 className="w-3.5 h-3.5" />
-              {isEn
-                ? 'Explore Brent Crude Oil Chart & Inflation Calculator →'
-                : 'Xem Biểu đồ Dầu thô Brent & Bộ tính Bào mòn Lạm phát →'}
+              {tx({ vi: "Xem Biểu đồ Dầu thô Brent & Bộ tính Bào mòn Lạm phát →", en: "Explore Brent Crude Oil Chart & Inflation Calculator →", zh: "探索布伦特原油图表与通胀计算器 →" })}
             </Link>
             <Link
               to="/mo-phong/san-tin-chi-carbon/"
               className="text-xs font-semibold text-ink-600 dark:text-ink-300 hover:text-purple-700 dark:hover:text-purple-300 transition-colors"
             >
-              {isEn ? 'Carbon Credit Sim →' : 'Sàn Tín chỉ Carbon →'}
+              {tx({ vi: "Sàn Tín chỉ Carbon →", en: "Carbon Credit Sim →", zh: "碳信用模拟 →" })}
             </Link>
           </div>
         </article>
@@ -1541,19 +1522,17 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
             <div className="flex items-start justify-between gap-3">
               <div className="space-y-1">
                 <div className="text-[11px] font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400">
-                  {isEn ? 'Global On-chain DeFi Highlight' : 'Tiêu điểm Thanh khoản On-chain DeFi'}
+                  {tx({ vi: "Tiêu điểm Thanh khoản On-chain DeFi", en: "Global On-chain DeFi Highlight", zh: "全球链上 DeFi 亮点" })}
                 </div>
                 <h2 className="font-serif text-xl font-bold text-ink-950 dark:text-paper-50">
-                  {isEn
-                    ? 'Multi-Chain TVL Share & Leading Protocols'
-                    : 'Thị phần TVL Đa chuỗi & Top Giao thức Dẫn đầu'}
+                  {tx({ vi: "Thị phần TVL Đa chuỗi & Top Giao thức Dẫn đầu", en: "Multi-Chain TVL Share & Leading Protocols", zh: "多链 TVL 份额与领先协议" })}
                 </h2>
               </div>
               <Link
                 to="/thi-truong/defi-onchain/"
                 className="inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-sky-400/60 dark:border-sky-700 text-sky-700 dark:text-sky-300 hover:bg-sky-500/10 text-xs font-bold transition-colors shrink-0"
               >
-                {isEn ? 'Details' : 'Chi tiết'}
+                {tx({ vi: "Chi tiết", en: "Details", zh: "详情" })}
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
@@ -1563,7 +1542,7 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
               <div className="flex items-center justify-between flex-wrap gap-2">
                 <div>
                   <span className="text-ink-500 block text-[11px]">
-                    {isEn ? 'Global Multi-Chain TVL' : 'Tổng TVL DeFi Toàn cầu'}
+                    {tx({ vi: "Tổng TVL DeFi Toàn cầu", en: "Global Multi-Chain TVL", zh: "全球多链 TVL" })}
                   </span>
                   <strong className="text-xl font-bold tabular-nums text-ink-950 dark:text-paper-50">
                     {formatCompactUsd(defiShowcase.totalTvl)}
@@ -1571,7 +1550,7 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
                 </div>
                 <div className="text-right">
                   <span className="text-ink-500 block text-[11px]">
-                    {isEn ? 'Cardano Ecosystem TVL' : 'TVL Hệ sinh thái Cardano'}
+                    {tx({ vi: "TVL Hệ sinh thái Cardano", en: "Cardano Ecosystem TVL", zh: "卡尔达诺生态 TVL" })}
                   </span>
                   <strong className="text-sm font-bold tabular-nums text-[#146EBE] dark:text-sky-300">
                     {formatCompactUsd(defiShowcase.cardanoTvl)}
@@ -1604,9 +1583,9 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
               <table className="w-full text-xs text-left">
                 <thead>
                   <tr className="border-b border-paper-200 dark:border-ink-800 text-ink-500">
-                    <th className="py-1.5">{isEn ? 'Protocol' : 'Giao thức'}</th>
-                    <th className="py-1.5">{isEn ? 'Chain' : 'Mạng chính'}</th>
-                    <th className="py-1.5 hidden sm:table-cell">{isEn ? 'Category' : 'Nhóm'}</th>
+                    <th className="py-1.5">{tx({ vi: "Giao thức", en: "Protocol", zh: "协议" })}</th>
+                    <th className="py-1.5">{tx({ vi: "Mạng chính", en: "Chain", zh: "链" })}</th>
+                    <th className="py-1.5 hidden sm:table-cell">{tx({ vi: "Nhóm", en: "Category", zh: "类别" })}</th>
                     <th className="py-1.5 text-right">TVL</th>
                     <th className="py-1.5 text-right">7D %</th>
                   </tr>
@@ -1636,15 +1615,13 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
               to="/thi-truong/defi-onchain/"
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold transition-all active:scale-[0.98]"
             >
-              {isEn
-                ? 'Filter Chains & Calculate Impermanent Loss →'
-                : 'Lọc theo Blockchain & Tính Tổn thất Tạm thời (IL) →'}
+              {tx({ vi: "Lọc theo Blockchain & Tính Tổn thất Tạm thời (IL) →", en: "Filter Chains & Calculate Impermanent Loss →", zh: "过滤链并计算无常损失 →" })}
             </Link>
             <Link
               to="/mo-phong/defi-lab/"
               className="text-xs font-semibold text-ink-600 dark:text-ink-300 hover:text-sky-600 transition-colors"
             >
-              {isEn ? 'Open DeFi Lab →' : 'Mở DeFi Lab 0đ →'}
+              {tx({ vi: "Mở DeFi Lab 0đ →", en: "Open DeFi Lab →", zh: "打开 DeFi 实验室（¥0）→" })}
             </Link>
           </div>
         </article>
@@ -1652,25 +1629,21 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
 
       {/* ROW 5: COMPLETE 7-SUBPAGE DEEP-DIVE DIRECTORY + PREDICTION MARKET */}
       <section
-        aria-label={isEn ? 'Specialized Market Subpages Directory' : 'Danh mục 7 Chuyên trang Con Dữ liệu Thị trường'}
+        aria-label={tx({ vi: "Danh mục 7 Chuyên trang Con Dữ liệu Thị trường", en: "Specialized Market Subpages Directory", zh: "专业市场子页面目录" })}
         className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-6 sm:p-8 space-y-6"
       >
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
           <div className="space-y-1">
             <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#146EBE] dark:text-sky-400">
               <Compass className="w-4 h-4" />
-              {isEn ? 'Deep-Dive Subpages & Tools' : 'Hệ thống Chuyên trang Con & Công cụ Định lượng'}
+              {tx({ vi: "Hệ thống Chuyên trang Con & Công cụ Định lượng", en: "Deep-Dive Subpages & Tools", zh: "深度子页面与工具" })}
             </div>
             <h2 className="font-serif text-2xl font-bold text-ink-950 dark:text-paper-50">
-              {isEn
-                ? 'Explore Specialized Market Terminals'
-                : 'Truy cập Chuyên sâu Từng Phân khúc Thị trường'}
+              {tx({ vi: "Truy cập Chuyên sâu Từng Phân khúc Thị trường", en: "Explore Specialized Market Terminals", zh: "探索专业市场终端" })}
             </h2>
           </div>
           <p className="text-xs text-ink-600 dark:text-ink-400 max-w-md">
-            {isEn
-              ? 'Each dedicated page provides full historical charts, extended live boards, and specialized financial calculators.'
-              : 'Mỗi chuyên trang con tích hợp biểu đồ lịch sử đầy đủ, bảng dữ liệu mở rộng và máy tính tài chính chuyên biệt.'}
+            {tx({ vi: "Mỗi chuyên trang con tích hợp biểu đồ lịch sử đầy đủ, bảng dữ liệu mở rộng và máy tính tài chính chuyên biệt.", en: "Each dedicated page provides full historical charts, extended live boards, and specialized financial calculators.", zh: "每个专用页面均提供完整的历史图表、扩展的实时看板和专业的金融计算器。" })}
           </p>
         </div>
 
@@ -1713,17 +1686,15 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
             <div className="space-y-2">
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-[#146EBE] text-white">
-                  {isEn ? 'Crowd & AI Oracle' : 'Dự báo & Oracle'}
+                  {tx({ vi: "Dự báo & Oracle", en: "Crowd & AI Oracle", zh: "预测与 AI 预言机" })}
                 </span>
                 <TrendingUp className="w-3.5 h-3.5 text-[#146EBE]" />
               </div>
               <h3 className="font-serif text-base font-bold text-ink-950 dark:text-paper-50">
-                {isEn ? 'Market Prediction Arena' : 'Sàn Dự báo Vĩ mô & Thị trường'}
+                {tx({ vi: "Sàn Dự báo Vĩ mô & Thị trường", en: "Market Prediction Arena", zh: "预测市场" })}
               </h3>
               <p className="text-xs text-ink-600 dark:text-ink-400 leading-relaxed">
-                {isEn
-                  ? 'Test your thesis on BTC, Gold, USD/VND & Fed rates with VNE Points ($0 risk) and AI Oracle verification.'
-                  : 'Kiểm chứng nhận định giá BTC, Vàng SJC, Tỷ giá & Lãi suất Fed bằng VNE Points (0đ rủi ro) đối chiếu Oracle.'}
+                {tx({ vi: "Kiểm chứng nhận định giá BTC, Vàng SJC, Tỷ giá & Lãi suất Fed bằng VNE Points (0đ rủi ro) đối chiếu Oracle.", en: "Test your thesis on BTC, Gold, USD/VND & Fed rates with VNE Points ($0 risk) and AI Oracle verification.", zh: "使用 VNE 积分（零风险）并在 AI 预言机验证下，测试您对 BTC、黄金、USD/VND 和美联储利率的观点。" })}
               </p>
             </div>
 
@@ -1731,7 +1702,7 @@ export const MarketOverviewShowcase: React.FC<MarketOverviewShowcaseProps> = ({
               to="/du-bao/"
               className="mt-auto inline-flex items-center justify-between px-3.5 py-2 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-bold transition-all active:scale-[0.98]"
             >
-              <span>{isEn ? 'Enter Prediction Arena' : 'Vào Sàn Dự báo'}</span>
+              <span>{tx({ vi: "Vào Sàn Dự báo", en: "Enter Prediction Arena", zh: "进入预测市场" })}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>

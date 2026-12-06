@@ -1,5 +1,6 @@
 import { getLanguage, type SupportedLanguage } from '../../core/i18n/i18nService.ts';
 import { getGlossaryTerms, type CatalogGlossaryTerm } from '../../core/data/catalogService.ts';
+import { tx } from '../../core/i18n/i18nService.ts';
 
 export type GlossaryDomain = 'kinh-te-so' | 'blockchain' | 'ai';
 
@@ -607,14 +608,14 @@ function mapLegacyTerm(raw: CatalogGlossaryTerm, lang: SupportedLanguage): Lexic
   const textLower = `${raw.term} ${raw.short_definition}`.toLowerCase();
 
   let domain: GlossaryDomain = 'blockchain';
-  let domainLabel = lang === 'en' ? 'Blockchain & Web3' : 'Blockchain & Web3';
+  let domainLabel = tx({ vi: "Blockchain & Web3", en: "Blockchain & Web3", zh: "区块链与 Web3" });
   if (
     textLower.includes('ai ') ||
     textLower.includes('artificial intelligence') ||
     textLower.includes('machine learning')
   ) {
     domain = 'ai';
-    domainLabel = lang === 'en' ? 'Artificial Intelligence (AI)' : 'Trí tuệ nhân tạo (AI)';
+    domainLabel = tx({ vi: "Trí tuệ nhân tạo (AI)", en: "Artificial Intelligence (AI)", zh: "人工智能 (AI)" });
   } else if (
     textLower.includes('aml') ||
     textLower.includes('kyc') ||
@@ -624,7 +625,7 @@ function mapLegacyTerm(raw: CatalogGlossaryTerm, lang: SupportedLanguage): Lexic
     textLower.includes('regulation')
   ) {
     domain = 'kinh-te-so';
-    domainLabel = lang === 'en' ? 'Digital Economy & Governance' : 'Kinh tế số & Quản trị';
+    domainLabel = tx({ vi: "Kinh tế số & Quản trị", en: "Digital Economy & Governance", zh: "数字经济与治理" });
   }
 
   return {

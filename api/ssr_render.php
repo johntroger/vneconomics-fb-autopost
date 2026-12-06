@@ -9,7 +9,12 @@ require_once __DIR__ . '/core/bootstrap.php';
 
 $baseUrl = 'https://vneconomics.com';
 $rawRoute = trim((string)($_GET['route'] ?? ''), '/');
-$cleanPath = '/' . ($rawRoute !== '' ? $rawRoute . '/' : '');
+$isZh = ($rawRoute === 'zh' || str_starts_with($rawRoute, 'zh/'));
+if ($isZh) {
+    $rawRoute = trim(substr($rawRoute, 2), '/');
+}
+$baseCleanPath = '/' . ($rawRoute !== '' ? $rawRoute . '/' : '');
+$cleanPath = $isZh ? ('/zh' . $baseCleanPath) : $baseCleanPath;
 
 header('Content-Type: text/html; charset=utf-8');
 header('Vary: User-Agent');
@@ -22,20 +27,28 @@ $pdo = getDbConnection();
 if ($pdo && $rawRoute !== '') {
     try {
         $rStmt = $pdo->prepare("SELECT id, target_url, http_code FROM redirects WHERE source_path = :p AND is_active = 1 LIMIT 1");
-        $rStmt->execute([':p' => $cleanPath]);
+        $rStmt->execute([':p' => $baseCleanPath]);
         $redir = $rStmt->fetch();
         if ($redir) {
             $pdo->prepare("UPDATE redirects SET hit_count = hit_count + 1 WHERE id = :id")->execute([':id' => $redir['id']]);
-            $target = str_starts_with($redir['target_url'], 'http') ? $redir['target_url'] : ($baseUrl . $redir['target_url']);
+            $target = str_starts_with($redir['target_url'], 'http')
+                ? $redir['target_url']
+                : ($baseUrl . ($isZh ? '/zh' : '') . $redir['target_url']);
             header("Location: {$target}", true, (int)$redir['http_code'] ?: 301);
             exit;
         }
     } catch (\Throwable $e) {}
 }
 
-$title = 'VNEconomics — Kinh tế số, Tài sản số, AI & Chuyển đổi số';
-$desc = 'Chuyên trang Kinh tế số, Tài sản số, Trí tuệ nhân tạo, Digital Marketing & Nghiên cứu khoa học tại Việt Nam.';
+$title = $isZh
+    ? 'VNEconomics — 数字经济、区块链、人工智能与商业研究'
+    : 'VNEconomics — Kinh tế số, Tài sản số, AI & Chuyển đổi số';
+$desc = $isZh
+    ? '聚焦数字经济、数字资产、人工智能、数字营销与定量科研的开放知识平台。'
+    : 'Chuyên trang Kinh tế số, Tài sản số, Trí tuệ nhân tạo, Digital Marketing & Nghiên cứu khoa học tại Việt Nam.';
 $canonical = $baseUrl . $cleanPath;
+$hrefVi = $baseUrl . $baseCleanPath;
+$hrefZh = $baseUrl . '/zh' . $baseCleanPath;
 $ogImage = $baseUrl . '/logo-vneconomics.png';
 $bodyHtml = '';
 $schemas = [];
@@ -698,12 +711,16 @@ $safeCanonical = htmlspecialchars($canonical, ENT_QUOTES, 'UTF-8');
 $safeOgImg = htmlspecialchars($ogImage, ENT_QUOTES, 'UTF-8');
 ?>
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="<?php echo $isZh ? 'zh-CN' : 'vi'; ?>">
 <head>
   <meta charset="UTF-8">
   <title><?php echo $safeTitle; ?></title>
   <meta name="description" content="<?php echo $safeDesc; ?>">
   <link rel="canonical" href="<?php echo $safeCanonical; ?>">
+  <link rel="alternate" hreflang="vi" href="<?php echo htmlspecialchars($hrefVi, ENT_QUOTES, 'UTF-8'); ?>">
+  <link rel="alternate" hreflang="en" href="<?php echo htmlspecialchars($hrefVi, ENT_QUOTES, 'UTF-8'); ?>">
+  <link rel="alternate" hreflang="zh-Hans" href="<?php echo htmlspecialchars($hrefZh, ENT_QUOTES, 'UTF-8'); ?>">
+  <link rel="alternate" hreflang="x-default" href="<?php echo htmlspecialchars($hrefVi, ENT_QUOTES, 'UTF-8'); ?>">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="VNEconomics">
   <meta property="og:url" content="<?php echo $safeCanonical; ?>">

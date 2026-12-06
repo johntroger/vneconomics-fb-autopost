@@ -4,6 +4,7 @@ import { Award, Check, Copy, ExternalLink, Eye, Layers, ShieldCheck } from 'luci
 import { getProductBySlug, handleCoverImageError, resolveCoverOrLogo } from '../../core/data/catalogService.ts';
 import type { SupportedLanguage } from '../../core/i18n/i18nService.ts';
 import { formatShortWallet, type BookNftRecord } from '../library/bookNftRegistryService.ts';
+import { tx } from '../../core/i18n/i18nService.ts';
 
 interface BookshelfNftGalleryTabProps {
   lang: SupportedLanguage;
@@ -42,7 +43,6 @@ function resolveExplorerLinks(nft: BookNftRecord) {
 
 export const BookshelfNftGalleryTab: React.FC<BookshelfNftGalleryTabProps> = ({
   lang,
-  isEn,
   bookNfts,
 }) => {
   const [copiedSha, setCopiedSha] = useState<string | null>(null);
@@ -58,18 +58,16 @@ export const BookshelfNftGalleryTab: React.FC<BookshelfNftGalleryTabProps> = ({
       <div className="rounded-2xl border border-dashed border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 p-10 text-center space-y-3">
         <Award className="w-10 h-10 text-amber-500 mx-auto" />
         <h3 className="font-serif text-lg font-bold text-ink-950 dark:text-paper-50">
-          {isEn ? 'No On-Chain 1-of-1 Book NFTs Minted Yet' : 'Chưa có NFT Sách Độc bản (1/1) On-Chain nào'}
+          {tx({ vi: "Chưa có NFT Sách Độc bản (1/1) On-Chain nào", en: "No On-Chain 1-of-1 Book NFTs Minted Yet", zh: "尚无上链的 1/1 独版图书 NFT" })}
         </h3>
         <p className="text-xs sm:text-sm text-ink-600 dark:text-ink-400 max-w-lg mx-auto">
-          {isEn
-            ? 'Connect your real Testnet wallet (Ethereum Sepolia / Base Sepolia) to mint a 1-of-1 ERC-721 Book NFT viewable live on Blockscout.'
-            : 'Kết nối ví Testnet thật (Ethereum Sepolia / Base Sepolia) để đúc NFT Sách ERC-721 độc bản 1/1 và xem trực tiếp trên Blockscout.'}
+          {tx({ vi: "Kết nối ví Testnet thật (Ethereum Sepolia / Base Sepolia) để đúc NFT Sách ERC-721 độc bản 1/1 và xem trực tiếp trên Blockscout.", en: "Connect your real Testnet wallet (Ethereum Sepolia / Base Sepolia) to mint a 1-of-1 ERC-721 Book NFT viewable live on Blockscout.", zh: "连接您的真实测试网钱包（Ethereum Sepolia / Base Sepolia）以铸造 1/1 ERC-721 图书 NFT，可在 Blockscout 上实时查看。" })}
         </p>
         <Link
           to="/thu-vien-sach/"
           className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#146EBE] text-white text-xs font-bold"
         >
-          {isEn ? 'Explore Books to Mint →' : 'Khám phá Sách để đúc NFT →'}
+          {tx({ vi: "Khám phá Sách để đúc NFT →", en: "Explore Books to Mint →", zh: "探索图书以铸造 NFT →" })}
         </Link>
       </div>
     );
@@ -111,7 +109,7 @@ export const BookshelfNftGalleryTab: React.FC<BookshelfNftGalleryTabProps> = ({
                 </span>
                 <span className="px-2.5 py-1 rounded-xl bg-emerald-950/85 backdrop-blur-md text-emerald-300 font-semibold text-[10px] border border-emerald-500/40 shadow-sm flex items-center gap-1">
                   <ShieldCheck className="w-3 h-3 text-emerald-400" />
-                  <span>{isEn ? 'Master Original 1/1' : 'Độc Bản Gốc 1/1'}</span>
+                  <span>{tx({ vi: "Độc Bản Gốc 1/1", en: "Master Original 1/1", zh: "原创 1/1 大师" })}</span>
                 </span>
               </div>
 
@@ -137,11 +135,11 @@ export const BookshelfNftGalleryTab: React.FC<BookshelfNftGalleryTabProps> = ({
 
                 <div className="grid grid-cols-2 gap-2 text-[11px] bg-paper-100 dark:bg-ink-950 p-2.5 rounded-xl border border-paper-200 dark:border-ink-800">
                   <div className="min-w-0">
-                    <div className="text-ink-500">{isEn ? 'Owner' : 'Chủ sở hữu'}</div>
+                    <div className="text-ink-500">{tx({ vi: "Chủ sở hữu", en: "Owner", zh: "所有者" })}</div>
                     <div className="font-bold text-ink-900 dark:text-paper-100 truncate">{nft.owner_name}</div>
                   </div>
                   <div className="min-w-0">
-                    <div className="text-ink-500">{isEn ? 'Wallet' : 'Địa chỉ ví'}</div>
+                    <div className="text-ink-500">{tx({ vi: "Địa chỉ ví", en: "Wallet", zh: "钱包" })}</div>
                     <div className="font-mono font-semibold text-ink-800 dark:text-paper-200 truncate">
                       {formatShortWallet(nft.owner_address)}
                     </div>
@@ -153,13 +151,13 @@ export const BookshelfNftGalleryTab: React.FC<BookshelfNftGalleryTabProps> = ({
                   <div className="flex items-center justify-between text-ink-500 dark:text-ink-400">
                     <span className="flex items-center gap-1 font-mono">
                       <Layers className="w-3 h-3 text-emerald-500" />
-                      <span>{isEn ? 'SHA-256 Proof' : 'Bằng chứng SHA-256'}</span>
+                      <span>{tx({ vi: "Bằng chứng SHA-256", en: "SHA-256 Proof", zh: "SHA-256 证明" })}</span>
                     </span>
                     <button
                       type="button"
                       onClick={() => handleCopySha(nft.sha256_proof)}
                       className="hover:text-ink-950 dark:hover:text-white transition cursor-pointer"
-                      title={isEn ? 'Copy SHA-256' : 'Sao chép mã SHA-256'}
+                      title={tx({ vi: "Sao chép mã SHA-256", en: "Copy SHA-256", zh: "复制 SHA-256" })}
                     >
                       {copiedSha === nft.sha256_proof ? (
                         <Check className="w-3 h-3 text-emerald-500" />
@@ -182,7 +180,7 @@ export const BookshelfNftGalleryTab: React.FC<BookshelfNftGalleryTabProps> = ({
                     className="w-full py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition flex items-center justify-center gap-1.5 shadow-xs"
                   >
                     <Eye className="w-3.5 h-3.5" />
-                    <span>{isEn ? 'View Live on Blockscout' : 'Xem Ảnh & Metadata Trên Blockscout'}</span>
+                    <span>{tx({ vi: "Xem Ảnh & Metadata Trên Blockscout", en: "View Live on Blockscout", zh: "在 Blockscout 上实时查看" })}</span>
                     <ExternalLink className="w-3 h-3 ml-0.5 opacity-80" />
                   </a>
                 )}
@@ -201,7 +199,7 @@ export const BookshelfNftGalleryTab: React.FC<BookshelfNftGalleryTabProps> = ({
                     to={`/verify/${nft.verify_code}`}
                     className="flex-1 py-1.5 px-2.5 rounded-xl bg-[#146EBE]/10 hover:bg-[#146EBE]/20 text-[#146EBE] dark:text-sky-300 text-[11px] font-bold transition flex items-center justify-center gap-1"
                   >
-                    <span>{isEn ? 'Certificate' : 'Chứng nhận'}</span>
+                    <span>{tx({ vi: "Chứng nhận", en: "Certificate", zh: "证书" })}</span>
                     <ExternalLink className="w-3 h-3 opacity-70" />
                   </Link>
                 </div>

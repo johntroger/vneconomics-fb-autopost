@@ -9,10 +9,13 @@ export interface Pillar {
   slug: PillarSlug;
   name: string;
   nameEn?: string;
+  nameZh?: string;
   shortLabel: string;
   shortLabelEn?: string;
+  shortLabelZh?: string;
   description: string;
   descriptionEn?: string;
+  descriptionZh?: string;
   accentColor: string;
   legacyCategories: string[];
 }

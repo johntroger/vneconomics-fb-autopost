@@ -55,6 +55,7 @@ import {
 } from '../predictions/predictionOracleService.ts';
 import { AdminLibraryManager } from './AdminLibraryManager.tsx';
 import { AdminTechMallManager } from './AdminTechMallManager.tsx';
+import { tx } from '../../core/i18n/i18nService.ts';
 
 type AdminSectionId = 'dashboard' | 'library' | 'tech-mall' | 'oracle' | 'seo' | 'settings';
 
@@ -63,10 +64,8 @@ export const AdminPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
 
   useSEO({
-    title: isEn ? 'Admin CMS & AI Oracle | VNEconomics' : 'Admin CMS & AI Oracle Sàn Dự báo | VNEconomics',
-    description: isEn
-      ? 'WordPress-style CMS dashboard, Library editor, SEO/GEO/AEO audit, and AI Oracle Prediction Market moderation.'
-      : 'Bảng điều khiển CMS chuẩn WordPress, chỉnh sửa Thư viện Sách, kiểm toán SEO/GEO/AEO và AI Oracle Sàn Dự báo.',
+    title: tx({ vi: "Admin CMS & AI Oracle Sàn Dự báo | VNEconomics", en: "Admin CMS & AI Oracle | VNEconomics", zh: "管理员 CMS 与 AI 预言机 | VNEconomics" }),
+    description: tx({ vi: "Bảng điều khiển CMS chuẩn WordPress, chỉnh sửa Thư viện Sách, kiểm toán SEO/GEO/AEO và AI Oracle Sàn Dự báo.", en: "WordPress-style CMS dashboard, Library editor, SEO/GEO/AEO audit, and AI Oracle Prediction Market moderation.", zh: "WordPress 风格 CMS 仪表盘、书库编辑器、SEO/GEO/AEO 审计及 AI 预言机预测市场审核。" }),
     canonicalPath: '/admin/',
   });
 
@@ -168,7 +167,7 @@ export const AdminPage: React.FC = () => {
     const token = adminToken.trim();
     if (token.length < 6) {
       setAdminAuthError(
-        isEn ? 'Please enter a valid Admin Token.' : 'Vui lòng nhập Admin Token hợp lệ.',
+        tx({ vi: "Vui lòng nhập Admin Token hợp lệ.", en: "Please enter a valid Admin Token.", zh: "请输入有效的管理员令牌。" }),
       );
       return;
     }
@@ -194,9 +193,7 @@ export const AdminPage: React.FC = () => {
       setAdminAuthError(
         err instanceof Error
           ? err.message
-          : isEn
-            ? 'Invalid Admin Token.'
-            : 'Admin Token không đúng hoặc chưa được cấu hình.',
+          : tx({ vi: "Admin Token không đúng hoặc chưa được cấu hình.", en: "Invalid Admin Token.", zh: "管理员令牌无效或未配置。" }),
       );
     } finally {
       setAdminAuthBusy(false);
@@ -211,9 +208,7 @@ export const AdminPage: React.FC = () => {
       const idToken = await getFirebaseIdToken();
       if (!idToken) {
         throw new Error(
-          isEn
-            ? 'Unable to retrieve Firebase ID Token.'
-            : 'Không lấy được Firebase ID Token từ Google.',
+          tx({ vi: "Không lấy được Firebase ID Token từ Google.", en: "Unable to retrieve Firebase ID Token.", zh: "无法获取 Firebase ID 令牌。" }),
         );
       }
       const res = await fetch('/api/admin_auth.php', {
@@ -230,9 +225,7 @@ export const AdminPage: React.FC = () => {
       setAdminAuthError(
         err instanceof Error
           ? err.message
-          : isEn
-            ? 'Google Admin authentication failed.'
-            : 'Đăng nhập Admin bằng Google thất bại.',
+          : tx({ vi: "Đăng nhập Admin bằng Google thất bại.", en: "Google Admin authentication failed.", zh: "Google 管理员身份验证失败。" }),
       );
     } finally {
       setAdminAuthBusy(false);
@@ -366,7 +359,7 @@ export const AdminPage: React.FC = () => {
         }
       }
       setAdminNotice(
-        isEn ? 'Completed Batch AI Scan.' : 'Đã hoàn tất Quét AI hàng loạt.',
+        tx({ vi: "Đã hoàn tất Quét AI hàng loạt.", en: "Completed Batch AI Scan.", zh: "已完成批量 AI 扫描。" }),
       );
     } finally {
       setBatchBusy(false);
@@ -425,34 +418,34 @@ export const AdminPage: React.FC = () => {
   }> = [
     {
       id: 'dashboard',
-      label: isEn ? 'Dashboard' : 'Bảng tin (Dashboard)',
+      label: tx({ vi: "Bảng tin (Dashboard)", en: "Dashboard", zh: "仪表盘" }),
       icon: LayoutDashboard,
     },
     {
       id: 'library',
-      label: isEn ? 'Books & Library' : 'Thư viện Sách',
+      label: tx({ vi: "Thư viện Sách", en: "Books & Library", zh: "书籍与图书馆" }),
       icon: BookOpen,
       badge: stats.products + 2,
     },
     {
       id: 'tech-mall',
-      label: isEn ? 'Tech Mall' : 'Sàn Công nghệ',
+      label: tx({ vi: "Sàn Công nghệ", en: "Tech Mall", zh: "科技商城" }),
       icon: Cpu,
     },
     {
       id: 'oracle',
-      label: isEn ? 'AI Oracle & Markets' : 'Sàn Dự báo & AI Oracle',
+      label: tx({ vi: "Sàn Dự báo & AI Oracle", en: "AI Oracle & Markets", zh: "预测市场与 AI 预言机" }),
       icon: Scale,
       badge: pendingMarkets.length + pendingCategories.length || undefined,
     },
     {
       id: 'seo',
-      label: isEn ? 'SEO • GEO • AEO' : 'Kiểm toán SEO / AEO',
+      label: tx({ vi: "Kiểm toán SEO / AEO", en: "SEO • GEO • AEO", zh: "SEO • GEO • AEO" }),
       icon: FileCheck2,
     },
     {
       id: 'settings',
-      label: isEn ? 'Settings & Auth' : 'Cài đặt & Bảo mật',
+      label: tx({ vi: "Cài đặt & Bảo mật", en: "Settings & Auth", zh: "设置与身份验证" }),
       icon: Settings,
     },
   ];
@@ -465,12 +458,10 @@ export const AdminPage: React.FC = () => {
             <div>
               <h2 className="font-serif text-lg font-bold flex items-center gap-2 text-ink-950 dark:text-paper-50">
                 <Lock className="w-5 h-5 text-[#146EBE]" />
-                {isEn ? 'Admin Authentication' : 'Đăng nhập Quản trị viên (Admin)'}
+                {tx({ vi: "Đăng nhập Quản trị viên (Admin)", en: "Admin Authentication", zh: "管理员身份验证" })}
               </h2>
               <p className="text-xs text-ink-600 dark:text-ink-400 mt-1">
-                {isEn
-                  ? 'Sign in with an authorized Google Admin account (Firebase UID) or enter your server X-Admin-Token.'
-                  : 'Đăng nhập bằng tài khoản Google Admin (đã cấp UID trong api/config.php) hoặc nhập X-Admin-Token.'}
+                {tx({ vi: "Đăng nhập bằng tài khoản Google Admin (đã cấp UID trong api/config.php) hoặc nhập X-Admin-Token.", en: "Sign in with an authorized Google Admin account (Firebase UID) or enter your server X-Admin-Token.", zh: "使用经授权的 Google 管理员账号登录（Firebase UID）或输入服务器 X-Admin-Token。" })}
               </p>
             </div>
           </div>
@@ -488,7 +479,7 @@ export const AdminPage: React.FC = () => {
                 ) : (
                   <ShieldCheck className="w-4 h-4 text-[#146EBE]" />
                 )}
-                {isEn ? 'Sign in with Google (Admin)' : 'Đăng nhập Admin bằng Google'}
+                {tx({ vi: "Đăng nhập Admin bằng Google", en: "Sign in with Google (Admin)", zh: "使用 Google 登录 (管理员)" })}
               </button>
             )}
 
@@ -497,7 +488,7 @@ export const AdminPage: React.FC = () => {
                 type="password"
                 value={adminToken}
                 onChange={(e) => setAdminToken(e.target.value)}
-                placeholder={isEn ? 'Enter X-Admin-Token...' : 'Nhập X-Admin-Token từ api/config.php...'}
+                placeholder={tx({ vi: "Nhập X-Admin-Token từ api/config.php...", en: "Enter X-Admin-Token...", zh: "输入 X-Admin-Token..." })}
                 className="flex-1 min-w-[220px] px-3.5 py-2.5 rounded-xl border border-paper-300 dark:border-ink-700 bg-white dark:bg-ink-950 text-xs"
               />
               <button
@@ -506,7 +497,7 @@ export const AdminPage: React.FC = () => {
                 className="px-4 py-2.5 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
               >
                 {adminAuthBusy ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Unlock className="w-3.5 h-3.5" />}
-                <span>{isEn ? 'Unlock with Token' : 'Mở khóa bằng Token'}</span>
+                <span>{tx({ vi: "Mở khóa bằng Token", en: "Unlock with Token", zh: "使用令牌解锁" })}</span>
               </button>
             </form>
           </div>
@@ -526,12 +517,8 @@ export const AdminPage: React.FC = () => {
               {authMethod === 'firebase'
                 ? `Admin Google: ${adminIdentity}`
                 : authMethod === 'token'
-                  ? isEn
-                    ? 'Authenticated via X-Admin-Token'
-                    : 'Đã xác thực bằng X-Admin-Token'
-                  : isEn
-                    ? 'Local Admin Mode'
-                    : 'Chế độ Admin Localhost'}
+                  ? tx({ vi: "Đã xác thực bằng X-Admin-Token", en: "Authenticated via X-Admin-Token", zh: "通过 X-Admin-Token 验证" })
+                  : tx({ vi: "Chế độ Admin Localhost", en: "Local Admin Mode", zh: "本地管理员模式" })}
             </span>
           </div>
           <button
@@ -539,7 +526,7 @@ export const AdminPage: React.FC = () => {
             onClick={() => void handleAdminLogout()}
             className="px-3 py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 hover:bg-paper-100 dark:hover:bg-ink-800 text-xs font-semibold cursor-pointer"
           >
-            {isEn ? 'Lock / Sign Out' : 'Khóa / Đăng xuất Admin'}
+            {tx({ vi: "Khóa / Đăng xuất Admin", en: "Lock / Sign Out", zh: "锁定 / 登出" })}
           </button>
         </div>
       )}
@@ -553,13 +540,11 @@ export const AdminPage: React.FC = () => {
           <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#146EBE]">
             <ShieldCheck className="w-4 h-4" />
             <span>
-              {isEn
-                ? 'Prediction Market Moderation & AI Oracle (Research Vocabulary Architecture)'
-                : 'Hệ thống AI Quét dữ liệu & Duyệt Kèo Dự báo'}
+              {tx({ vi: "Hệ thống AI Quét dữ liệu & Duyệt Kèo Dự báo", en: "Prediction Market Moderation & AI Oracle (Research Vocabulary Architecture)", zh: "预测市场审核与 AI 预言机（研究词汇架构）" })}
             </span>
           </div>
           <h2 className="font-serif text-xl font-bold text-ink-950 dark:text-paper-50">
-            {isEn ? 'AI Scan → Suggestion Card → Admin Approve' : 'AI Quét thực tế → Thẻ gợi ý → Admin Duyệt chốt'}
+            {tx({ vi: "AI Quét thực tế → Thẻ gợi ý → Admin Duyệt chốt", en: "AI Scan → Suggestion Card → Admin Approve", zh: "AI 扫描 → 建议卡片 → 管理员批准" })}
           </h2>
         </div>
 
@@ -572,7 +557,7 @@ export const AdminPage: React.FC = () => {
               className="px-3.5 py-2 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-bold inline-flex items-center gap-1.5 disabled:opacity-50"
             >
               {batchBusy ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
-              <span>{isEn ? 'Batch AI Scan' : 'AI Quét hàng loạt'}</span>
+              <span>{tx({ vi: "AI Quét hàng loạt", en: "Batch AI Scan", zh: "批量 AI 扫描" })}</span>
             </button>
           )}
         </div>
@@ -588,9 +573,7 @@ export const AdminPage: React.FC = () => {
         <div className="p-8 text-center text-xs text-ink-500 space-y-2">
           <Lock className="w-6 h-6 mx-auto text-ink-400" />
           <p>
-            {isEn
-              ? 'Enter your Admin Token to run AI Oracle scans and approve market resolutions.'
-              : 'Vui lòng nhập Admin Token để kích hoạt AI Oracle và duyệt chốt kèo.'}
+            {tx({ vi: "Vui lòng nhập Admin Token để kích hoạt AI Oracle và duyệt chốt kèo.", en: "Enter your Admin Token to run AI Oracle scans and approve market resolutions.", zh: "输入您的管理员令牌以运行 AI 预言机扫描并批准市场结果。" })}
           </p>
         </div>
       ) : (
@@ -641,9 +624,7 @@ export const AdminPage: React.FC = () => {
             <div className="space-y-4">
               {pendingCategories.length === 0 ? (
                 <p className="text-xs text-ink-500 py-4">
-                  {isEn
-                    ? 'No pending topic proposals from users.'
-                    : 'Hiện chưa có đề xuất chủ đề mới nào từ người dùng.'}
+                  {tx({ vi: "Hiện chưa có đề xuất chủ đề mới nào từ người dùng.", en: "No pending topic proposals from users.", zh: "暂无用户提交的待处理主题提案。" })}
                 </p>
               ) : (
                 pendingCategories.map((cat) => {
@@ -666,12 +647,12 @@ export const AdminPage: React.FC = () => {
                           </div>
                           {cat.reason && (
                             <p className="text-xs text-ink-600 dark:text-paper-300">
-                              {isEn ? 'Reason / Suggestion: ' : 'Lý do / Gợi ý: '}
+                              {tx({ vi: "Lý do / Gợi ý: ", en: "Reason / Suggestion: ", zh: "原因 / 建议：" })}
                               {cat.reason}
                             </p>
                           )}
                           <div className="text-[11px] text-ink-500">
-                            {cat.proposerName ? `${isEn ? 'Proposed by' : 'Người đề xuất'}: ${cat.proposerName} • ` : ''}
+                            {cat.proposerName ? `${tx({ vi: "Người đề xuất", en: "Proposed by", zh: "提案人" })}: ${cat.proposerName} • ` : ''}
                             {new Date(cat.createdAt).toLocaleString()}
                           </div>
                         </div>
@@ -697,7 +678,7 @@ export const AdminPage: React.FC = () => {
                             className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white inline-flex items-center gap-1"
                           >
                             <CheckCircle2 className="w-3.5 h-3.5" />
-                            <span>{isEn ? 'Approve' : 'Duyệt thêm vào mục'}</span>
+                            <span>{tx({ vi: "Duyệt thêm vào mục", en: "Approve", zh: "批准" })}</span>
                           </button>
                           <button
                             type="button"
@@ -718,7 +699,7 @@ export const AdminPage: React.FC = () => {
                             className="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white inline-flex items-center gap-1"
                           >
                             <XCircle className="w-3.5 h-3.5" />
-                            <span>{isEn ? 'Reject' : 'Từ chối'}</span>
+                            <span>{tx({ vi: "Từ chối", en: "Reject", zh: "拒绝" })}</span>
                           </button>
                         </div>
                       </div>
@@ -726,7 +707,7 @@ export const AdminPage: React.FC = () => {
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-2 border-t border-paper-200 dark:border-ink-800 text-xs">
                         <label className="space-y-1">
                           <span className="text-[11px] font-semibold text-ink-500">
-                            {isEn ? 'Vietnamese Label (editable)' : 'Tên hiển thị Tiếng Việt (có thể sửa)'}
+                            {tx({ vi: "Tên hiển thị Tiếng Việt (có thể sửa)", en: "Vietnamese Label (editable)", zh: "越南语标签（可编辑）" })}
                           </span>
                           <input
                             type="text"
@@ -739,7 +720,7 @@ export const AdminPage: React.FC = () => {
                         </label>
                         <label className="space-y-1">
                           <span className="text-[11px] font-semibold text-ink-500">
-                            {isEn ? 'English Label (editable)' : 'Tên Tiếng Anh (tùy chọn)'}
+                            {tx({ vi: "Tên Tiếng Anh (tùy chọn)", en: "English Label (editable)", zh: "英语标签（可选）" })}
                           </span>
                           <input
                             type="text"
@@ -783,9 +764,7 @@ export const AdminPage: React.FC = () => {
             <div className="space-y-4">
               {pendingMarkets.length === 0 ? (
                 <p className="text-xs text-ink-500 py-4">
-                  {isEn
-                    ? 'No pending community markets waiting for review.'
-                    : 'Hiện chưa có kèo cộng đồng mới nào đang chờ duyệt.'}
+                  {tx({ vi: "Hiện chưa có kèo cộng đồng mới nào đang chờ duyệt.", en: "No pending community markets waiting for review.", zh: "暂无等待审核的社区市场。" })}
                 </p>
               ) : (
                 pendingMarkets.map((m) => (
@@ -799,7 +778,7 @@ export const AdminPage: React.FC = () => {
                           {isEn ? m.titleEn : m.titleVi}
                         </div>
                         <div className="text-[11px] text-ink-500">
-                          {m.category} • {m.type} • {isEn ? 'Close' : 'Chốt'}: {m.endDate} •{' '}
+                          {m.category} • {m.type} • {tx({ vi: "Chốt", en: "Close", zh: "关闭" })}: {m.endDate} •{' '}
                           {m.resolutionSourceLabel}
                         </div>
                       </div>
@@ -816,7 +795,7 @@ export const AdminPage: React.FC = () => {
                           ) : (
                             <Sparkles className="w-3.5 h-3.5" />
                           )}
-                          <span>{isEn ? 'AI Audit' : 'AI Thẩm định'}</span>
+                          <span>{tx({ vi: "AI Thẩm định", en: "AI Audit", zh: "AI 审计" })}</span>
                         </button>
                         <button
                           type="button"
@@ -824,7 +803,7 @@ export const AdminPage: React.FC = () => {
                           className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white inline-flex items-center gap-1"
                         >
                           <CheckCircle2 className="w-3.5 h-3.5" />
-                          <span>{isEn ? 'Approve' : 'Duyệt lên sàn'}</span>
+                          <span>{tx({ vi: "Duyệt lên sàn", en: "Approve", zh: "批准上架" })}</span>
                         </button>
                         <button
                           type="button"
@@ -832,7 +811,7 @@ export const AdminPage: React.FC = () => {
                           className="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white inline-flex items-center gap-1"
                         >
                           <XCircle className="w-3.5 h-3.5" />
-                          <span>{isEn ? 'Reject' : 'Từ chối'}</span>
+                          <span>{tx({ vi: "Từ chối", en: "Reject", zh: "拒绝" })}</span>
                         </button>
                       </div>
                     </div>
@@ -859,7 +838,7 @@ export const AdminPage: React.FC = () => {
                         {isEn ? m.titleEn : m.titleVi}
                       </div>
                       <div className="text-[11px] text-ink-500">
-                        {m.category} • {isEn ? 'Close' : 'Chốt sổ'}: {m.endDate} •{' '}
+                        {m.category} • {tx({ vi: "Chốt sổ", en: "Close", zh: "结算" })}: {m.endDate} •{' '}
                         <a
                           href={m.resolutionSourceUrl}
                           target="_blank"
@@ -883,7 +862,7 @@ export const AdminPage: React.FC = () => {
                         ) : (
                           <Sparkles className="w-3.5 h-3.5" />
                         )}
-                        <span>{isEn ? 'AI Scan Real Data' : 'AI Quét dữ liệu thực tế'}</span>
+                        <span>{tx({ vi: "AI Quét dữ liệu thực tế", en: "AI Scan Real Data", zh: "AI 扫描真实数据" })}</span>
                       </button>
 
                       {m.type === 'binary' ? (
@@ -893,14 +872,14 @@ export const AdminPage: React.FC = () => {
                             onClick={() => handleResolveBinary(m, 'YES')}
                             className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white"
                           >
-                            {isEn ? 'Resolve YES' : 'Chốt YES'}
+                            {tx({ vi: "Chốt YES", en: "Resolve YES", zh: "判定 YES" })}
                           </button>
                           <button
                             type="button"
                             onClick={() => handleResolveBinary(m, 'NO')}
                             className="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white"
                           >
-                            {isEn ? 'Resolve NO' : 'Chốt NO'}
+                            {tx({ vi: "Chốt NO", en: "Resolve NO", zh: "判定 NO" })}
                           </button>
                         </>
                       ) : (
@@ -930,7 +909,7 @@ export const AdminPage: React.FC = () => {
                             onClick={() => handleResolveMulti(m)}
                             className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white"
                           >
-                            {isEn ? 'Resolve Winner' : 'Chốt kịch bản thắng'}
+                            {tx({ vi: "Chốt kịch bản thắng", en: "Resolve Winner", zh: "判定获胜结果" })}
                           </button>
                         </div>
                       )}
@@ -947,9 +926,7 @@ export const AdminPage: React.FC = () => {
                       }))
                     }
                     placeholder={
-                      isEn
-                        ? 'Optional: paste latest press release / link for AI Oracle to verify...'
-                        : 'Tùy chọn: dán tin tức/link thông cáo mới nhất để AI Oracle đối chiếu thêm...'
+                      tx({ vi: "Tùy chọn: dán tin tức/link thông cáo mới nhất để AI Oracle đối chiếu thêm...", en: "Optional: paste latest press release / link for AI Oracle to verify...", zh: "可选：粘贴最新新闻稿 / 链接供 AI 预言机验证..." })
                     }
                     className="w-full px-3 py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 text-[11px]"
                   />
@@ -971,27 +948,25 @@ export const AdminPage: React.FC = () => {
       <div className="p-6 rounded-xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-3">
         <h2 className="font-serif text-lg font-bold flex items-center gap-2">
           <FileCheck2 className="w-5 h-5 text-editorial-teal" />
-          {isEn ? 'SEO • GEO • AEO Audit' : 'Kiểm toán SEO • GEO • AEO'}
+          {tx({ vi: "Kiểm toán SEO • GEO • AEO", en: "SEO • GEO • AEO Audit", zh: "SEO • GEO • AEO 审计" })}
         </h2>
         <ul className="text-xs space-y-2 text-ink-700 dark:text-ink-300">
           <li>
-            • {isEn ? 'Articles with TL;DR / Excerpt: ' : 'Bài viết có TL;DR / Excerpt: '}
+            • {tx({ vi: "Bài viết có TL;DR / Excerpt: ", en: "Articles with TL;DR / Excerpt: ", zh: "带有 TL;DR / 摘要的文章：" })}
             <strong>{stats.posts - missingTldr}/{stats.posts}</strong>
           </li>
           <li>
-            • {isEn ? 'Auto-generated 301 Redirect rules: ' : 'Quy tắc 301 Redirect đã tạo tự động: '}
+            • {tx({ vi: "Quy tắc 301 Redirect đã tạo tự động: ", en: "Auto-generated 301 Redirect rules: ", zh: "自动生成的 301 重定向规则：" })}
             <strong>{stats.redirects}</strong>
           </li>
           <li>
-            • {isEn ? 'Exported Exam Banks for staging-store.vneconomics.com: ' : 'Ngân hàng Đề thi đã xuất cho '}
+            • {tx({ vi: "Ngân hàng Đề thi đã xuất cho ", en: "Exported Exam Banks for staging-store.vneconomics.com: ", zh: "已为 staging-store.vneconomics.com 导出的考试题库：" })}
             {!isEn && <code>staging-store.vneconomics.com</code>}
             {!isEn && ': '}
             <strong>{stats.exam_banks}</strong>
           </li>
           <li>
-            • {isEn
-              ? 'Bilingual VI/EN & FAQ AI Batch pipeline: Ready via scripts/translate-catalog-en.mjs.'
-              : 'Batch AI sinh FAQ 3–5 câu & chuyển ngữ EN cho 216 bài: Sẵn sàng qua scripts/translate-catalog-en.mjs.'}
+            • {tx({ vi: "Batch AI sinh FAQ 3–5 câu & chuyển ngữ EN cho 216 bài: Sẵn sàng qua scripts/translate-catalog-en.mjs.", en: "Bilingual VI/EN & FAQ AI Batch pipeline: Ready via scripts/translate-catalog-en.mjs.", zh: "双语 VI/EN 与 FAQ AI 批量流水线：通过 scripts/translate-catalog-en.mjs 准备就绪。" })}
           </li>
         </ul>
       </div>
@@ -999,24 +974,22 @@ export const AdminPage: React.FC = () => {
       <div className="p-6 rounded-xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-3">
         <h2 className="font-serif text-lg font-bold flex items-center gap-2">
           <Database className="w-5 h-5 text-editorial-navy dark:text-sky-400" />
-          {isEn ? 'Quick Links & Security' : 'Liên kết Nhanh & An ninh'}
+          {tx({ vi: "Liên kết Nhanh & An ninh", en: "Quick Links & Security", zh: "快速链接与安全" })}
         </h2>
         <div className="text-xs space-y-2 text-ink-700 dark:text-ink-300">
           <p className="flex items-center gap-1.5">
             <ShieldAlert className="w-4 h-4 text-amber-500" />
-            {isEn
-              ? 'Every database write operation via API requires a Firebase ID Token (RS256) and Rate Limiting.'
-              : 'Mọi thao tác ghi DB qua API đều yêu cầu Firebase ID Token (RS256) và Rate Limit.'}
+            {tx({ vi: "Mọi thao tác ghi DB qua API đều yêu cầu Firebase ID Token (RS256) và Rate Limit.", en: "Every database write operation via API requires a Firebase ID Token (RS256) and Rate Limiting.", zh: "通过 API 进行的所有数据库写入操作都需要 Firebase ID Token (RS256) 和速率限制。" })}
           </p>
           <div className="flex flex-wrap gap-2 pt-2">
             <Link to="/du-bao/" className="px-3 py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 font-semibold">
-              {isEn ? 'Inspect Prediction Markets' : 'Mở Sàn Dự báo'}
+              {tx({ vi: "Mở Sàn Dự báo", en: "Inspect Prediction Markets", zh: "检查预测市场" })}
             </Link>
             <Link to="/thu-vien-sach/" className="px-3 py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 font-semibold">
-              {isEn ? 'Inspect Ebook Library' : 'Kiểm tra Thư viện Sách'}
+              {tx({ vi: "Kiểm tra Thư viện Sách", en: "Inspect Ebook Library", zh: "检查电子书库" })}
             </Link>
             <Link to="/tu-dien/" className="px-3 py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 font-semibold">
-              {isEn ? 'Inspect AEO Lexicon' : 'Kiểm tra Từ điển AEO'}
+              {tx({ vi: "Kiểm tra Từ điển AEO", en: "Inspect AEO Lexicon", zh: "检查 AEO 词库" })}
             </Link>
           </div>
         </div>
@@ -1043,12 +1016,12 @@ export const AdminPage: React.FC = () => {
           </div>
           <div className="hidden sm:flex items-center gap-2 text-[11px] text-paper-300 border-l border-white/15 pl-3">
             <Link to="/" className="hover:text-white inline-flex items-center gap-1">
-              <span>{isEn ? 'Visit Site' : 'Xem trang chủ'}</span>
+              <span>{tx({ vi: "Xem trang chủ", en: "Visit Site", zh: "访问网站" })}</span>
               <ExternalLink className="w-3 h-3" />
             </Link>
             <span className="text-white/25">•</span>
             <Link to="/thu-vien-sach/" className="hover:text-white inline-flex items-center gap-1">
-              <span>{isEn ? 'Library' : 'Thư viện sách'}</span>
+              <span>{tx({ vi: "Thư viện sách", en: "Library", zh: "图书馆" })}</span>
               <ExternalLink className="w-3 h-3" />
             </Link>
           </div>
@@ -1066,13 +1039,13 @@ export const AdminPage: React.FC = () => {
                 onClick={() => void handleAdminLogout()}
                 className="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-paper-100 font-semibold cursor-pointer"
               >
-                {isEn ? 'Sign Out' : 'Đăng xuất'}
+                {tx({ vi: "Đăng xuất", en: "Sign Out", zh: "登出" })}
               </button>
             </>
           ) : (
             <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-semibold">
               <Lock className="w-3 h-3" />
-              {isEn ? 'Locked' : 'Chưa đăng nhập'}
+              {tx({ vi: "Chưa đăng nhập", en: "Locked", zh: "已锁定" })}
             </span>
           )}
         </div>
@@ -1096,7 +1069,7 @@ export const AdminPage: React.FC = () => {
           <nav className="p-2 space-y-1 overflow-y-auto">
             {!sidebarCollapsed && (
               <div className="px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-paper-400">
-                {isEn ? 'CMS Modules' : 'Chức năng Quản trị'}
+                {tx({ vi: "Chức năng Quản trị", en: "CMS Modules", zh: "CMS 模块" })}
               </div>
             )}
             {cmsMenuItems.map((item) => {
@@ -1143,7 +1116,7 @@ export const AdminPage: React.FC = () => {
               ) : (
                 <>
                   <ChevronLeft className="w-4 h-4" />
-                  <span>{isEn ? 'Collapse menu' : 'Thu gọn menu'}</span>
+                  <span>{tx({ vi: "Thu gọn menu", en: "Collapse menu", zh: "折叠菜单" })}</span>
                 </>
               )}
             </button>
@@ -1159,10 +1132,10 @@ export const AdminPage: React.FC = () => {
               <div className="rounded-xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div className="space-y-1">
                   <div className="text-xs font-semibold uppercase tracking-wider text-editorial-teal">
-                    {isEn ? 'VNEconomics CMS Workspace' : 'Bảng điều khiển VNEconomics CMS'}
+                    {tx({ vi: "Bảng điều khiển VNEconomics CMS", en: "VNEconomics CMS Workspace", zh: "VNEconomics CMS 工作区" })}
                   </div>
                   <h1 className="font-serif text-2xl sm:text-3xl font-bold text-ink-950 dark:text-paper-50">
-                    {isEn ? 'Content Administration & AI Oracle' : 'Quản trị Nội dung & Sàn Dự báo'}
+                    {tx({ vi: "Quản trị Nội dung & Sàn Dự báo", en: "Content Administration & AI Oracle", zh: "内容管理与 AI 预言机" })}
                   </h1>
                 </div>
                 <button
@@ -1171,17 +1144,17 @@ export const AdminPage: React.FC = () => {
                   className="px-4 py-2.5 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-bold inline-flex items-center gap-2 cursor-pointer shrink-0"
                 >
                   <BookOpen className="w-4 h-4" />
-                  <span>{isEn ? 'Edit Books & Covers' : 'Chỉnh sửa Thư viện Sách'}</span>
+                  <span>{tx({ vi: "Chỉnh sửa Thư viện Sách", en: "Edit Books & Covers", zh: "编辑图书与封面" })}</span>
                 </button>
               </div>
 
               {/* KPI Row */}
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 {[
-                  { label: isEn ? 'Migrated Articles' : 'Bài viết đã di cư', val: stats.posts },
-                  { label: isEn ? 'Books & AI Skills' : 'Sách & AI Skills', val: stats.products + 2 },
-                  { label: isEn ? 'Active Prediction Markets' : 'Kèo Dự báo đang mở', val: activeMarkets.length },
-                  { label: isEn ? 'Pending Review Markets' : 'Kèo mới chờ duyệt', val: pendingMarkets.length },
+                  { label: tx({ vi: "Bài viết đã di cư", en: "Migrated Articles", zh: "已迁移文章" }), val: stats.posts },
+                  { label: tx({ vi: "Sách & AI Skills", en: "Books & AI Skills", zh: "图书与 AI 技能市场" }), val: stats.products + 2 },
+                  { label: tx({ vi: "Kèo Dự báo đang mở", en: "Active Prediction Markets", zh: "进行中的预测市场" }), val: activeMarkets.length },
+                  { label: tx({ vi: "Kèo mới chờ duyệt", en: "Pending Review Markets", zh: "待审核市场" }), val: pendingMarkets.length },
                 ].map((kpi) => (
                   <div
                     key={kpi.label}
@@ -1223,12 +1196,10 @@ export const AdminPage: React.FC = () => {
               {renderAuthGateCard()}
               <div className="rounded-xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-6 space-y-2">
                 <h2 className="font-serif text-lg font-bold text-ink-950 dark:text-paper-50">
-                  {isEn ? 'Modular CMS Sidebar Architecture' : 'Kiến trúc Sidebar CMS mở rộng'}
+                  {tx({ vi: "Kiến trúc Sidebar CMS mở rộng", en: "Modular CMS Sidebar Architecture", zh: "模块化 CMS 侧边栏架构" })}
                 </h2>
                 <p className="text-xs text-ink-600 dark:text-ink-400">
-                  {isEn
-                    ? 'New admin modules (Posts, Courses, Autopost, Users) can be added directly into cmsMenuItems in AdminPage.tsx.'
-                    : 'Các phân hệ quản trị mới trong tương lai (Bài viết, Khóa học, Autopost Facebook/Telegram, Thành viên) có thể bổ sung trực tiếp vào danh sách cmsMenuItems trong AdminPage.tsx.'}
+                  {tx({ vi: "Các phân hệ quản trị mới trong tương lai (Bài viết, Khóa học, Autopost Facebook/Telegram, Thành viên) có thể bổ sung trực tiếp vào danh sách cmsMenuItems trong AdminPage.tsx.", en: "New admin modules (Posts, Courses, Autopost, Users) can be added directly into cmsMenuItems in AdminPage.tsx.", zh: "可在 AdminPage.tsx 的 cmsMenuItems 中直接添加新的管理模块（文章、课程、自动发布、用户）。" })}
                 </p>
               </div>
             </div>

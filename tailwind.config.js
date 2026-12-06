@@ -30,8 +30,24 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['"Be Vietnam Pro"', 'Inter', 'system-ui', 'sans-serif'],
-        serif: ['"Newsreader"', 'Georgia', 'serif'],
+        sans: [
+          '"Be Vietnam Pro"',
+          '"PingFang SC"',
+          '"Hiragino Sans GB"',
+          '"Microsoft YaHei"',
+          '"Noto Sans CJK SC"',
+          'Inter',
+          'system-ui',
+          'sans-serif',
+        ],
+        serif: [
+          '"Newsreader"',
+          '"Songti SC"',
+          '"STSong"',
+          '"Noto Serif CJK SC"',
+          'Georgia',
+          'serif',
+        ],
         mono: ['"JetBrains Mono"', 'monospace'],
       },
       maxWidth: {

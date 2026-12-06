@@ -2,9 +2,10 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { getLocalizedPillar, TOPIC_PILLARS } from '../config/pillars.ts';
 import { useTranslation } from '../i18n/index.ts';
+import { tx } from '../i18n/i18nService.ts';
 
 export const Footer: React.FC = () => {
-  const { lang, isEn, t } = useTranslation();
+  const { lang, t } = useTranslation();
 
   return (
     <footer className="border-t border-paper-300 dark:border-ink-800 bg-paper-200/60 dark:bg-ink-900/50 mt-16 pb-20 md:pb-8">
@@ -28,7 +29,7 @@ export const Footer: React.FC = () => {
               to="/founder/"
               className="inline-flex items-center gap-1.5 text-xs font-medium text-editorial-teal hover:underline"
             >
-              <span>{isEn ? 'Founder & Admin: Tran Thanh Tung, MBA' : 'Nhà sáng lập & Admin: ThS. Trần Thanh Tùng'}</span>
+              <span>{tx({ vi: "Nhà sáng lập & Admin: ThS. Trần Thanh Tùng", en: "Founder & Admin: Tran Thanh Tung, MBA", zh: "创始人兼管理员：陈青松，工商管理硕士" })}</span>
             </Link>
           </div>
         </div>
@@ -54,22 +55,22 @@ export const Footer: React.FC = () => {
           <ul className="space-y-2 text-xs text-ink-700 dark:text-ink-400">
             <li><Link to="/thi-truong/" className="hover:text-editorial-teal">{t('footer.marketData')}</Link></li>
             <li><Link to="/san-cong-nghe/" className="hover:text-editorial-teal">{t('footer.techMallLink')}</Link></li>
-            <li><Link to="/tin-quoc-te/" className="hover:text-editorial-teal">{isEn ? 'International News Wire' : 'Tin Quốc tế (PR Newswire)'}</Link></li>
+            <li><Link to="/tin-quoc-te/" className="hover:text-editorial-teal">{tx({ vi: "Tin Quốc tế (PR Newswire)", en: "International News Wire", zh: "国际新闻快讯" })}</Link></li>
             <li><Link to="/thu-vien-sach/" className="hover:text-editorial-teal">{t('footer.libraryLink')}</Link></li>
             <li><Link to="/hoc-vien/" className="hover:text-editorial-teal">{t('footer.academyLink')}</Link></li>
             <li><Link to="/tu-dien/" className="hover:text-editorial-teal">{t('footer.glossaryLink')}</Link></li>
             <li><Link to="/cardano-hub/" className="hover:text-editorial-teal">{t('footer.cardanoLink')}</Link></li>
-            <li><Link to="/drep/" className="hover:text-editorial-teal">{isEn ? 'Cardano dRep Portal' : 'Cổng Quản trị dRep'}</Link></li>
-            <li><Link to="/giao-duc-mo/" className="hover:text-editorial-teal">{isEn ? 'Open Education (OER)' : 'Giáo dục Mở (OER)'}</Link></li>
+            <li><Link to="/drep/" className="hover:text-editorial-teal">{tx({ vi: "Cổng Quản trị dRep", en: "Cardano dRep Portal", zh: "卡尔达诺 dRep 门户" })}</Link></li>
+            <li><Link to="/giao-duc-mo/" className="hover:text-editorial-teal">{tx({ vi: "Giáo dục Mở (OER)", en: "Open Education (OER)", zh: "开放教育 (OER)" })}</Link></li>
           </ul>
         </div>
 
         <div>
           <h3 className="font-semibold text-ink-900 dark:text-paper-100 mb-3">{t('footer.complianceHeading')}</h3>
           <ul className="space-y-2 text-xs text-ink-700 dark:text-ink-400">
-            <li><Link to="/ve-chung-toi/" className="hover:text-editorial-teal">{isEn ? 'About VNEconomics' : 'Về VNEconomics'}</Link></li>
-            <li><Link to="/contact/" className="hover:text-editorial-teal">{isEn ? 'Contact & Faculty' : 'Liên hệ'}</Link></li>
-            <li><Link to="/hop-tac-dang-bai/" className="hover:text-editorial-teal">{isEn ? 'Guest Publishing' : 'Hợp tác đăng bài'}</Link></li>
+            <li><Link to="/ve-chung-toi/" className="hover:text-editorial-teal">{tx({ vi: "Về VNEconomics", en: "About VNEconomics", zh: "关于 VNEconomics" })}</Link></li>
+            <li><Link to="/contact/" className="hover:text-editorial-teal">{tx({ vi: "Liên hệ", en: "Contact & Faculty", zh: "联系我们与师资" })}</Link></li>
+            <li><Link to="/hop-tac-dang-bai/" className="hover:text-editorial-teal">{tx({ vi: "Hợp tác đăng bài", en: "Guest Publishing", zh: "投稿合作" })}</Link></li>
             <li><a href="/llms.txt" className="hover:text-editorial-teal">GEO Knowledge Map (/llms.txt)</a></li>
             <li><a href="/sitemap_index.xml" className="hover:text-editorial-teal">XML Sitemap Index</a></li>
             <li><Link to="/learn-and-earn/" className="hover:text-editorial-teal">{t('footer.simLink')}</Link></li>

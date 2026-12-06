@@ -18,6 +18,7 @@ import {
 import { computeLivePaperPrices, fetchMarketBundle } from '../market/marketFeedService.ts';
 import { useTranslation } from '../../core/i18n/index.ts';
 import { useSEO } from '../../core/seo/useSEO.ts';
+import { tx } from '../../core/i18n/i18nService.ts';
 
 const TIER_TITLES_EN: Record<number, string> = {
   1: 'Digital Economy Learner',
@@ -56,12 +57,8 @@ export const GameHubPage: React.FC = () => {
   const { isEn } = useTranslation();
 
   useSEO({
-    title: isEn
-      ? 'VNE Economy Sim, VNE Points & Testnet NFT Mint ($0) | VNEconomics'
-      : 'VNE Mô phỏng, VNE Points & Đúc NFT Testnet (0đ) | VNEconomics',
-    description: isEn
-      ? 'Earn VNE Points from reading and practicing, operate simulated digital assets, Paper Trade at live market prices, and unlock books/Testnet NFTs for $0.'
-      : 'Tích lũy VNE Points từ đọc bài và học tập, vận hành tài sản số mô phỏng, Paper Trading theo giá thị trường thật và mở khóa tài liệu/NFT Testnet 0đ.',
+    title: tx({ vi: "VNE Mô phỏng, VNE Points & Đúc NFT Testnet (0đ) | VNEconomics", en: "VNE Economy Sim, VNE Points & Testnet NFT Mint ($0) | VNEconomics", zh: "VNE 模拟交易中心、VNE 积分与测试网 NFT 铸造（¥0）| VNEconomics" }),
+    description: tx({ vi: "Tích lũy VNE Points từ đọc bài và học tập, vận hành tài sản số mô phỏng, Paper Trading theo giá thị trường thật và mở khóa tài liệu/NFT Testnet 0đ.", en: "Earn VNE Points from reading and practicing, operate simulated digital assets, Paper Trade at live market prices, and unlock books/Testnet NFTs for $0.", zh: "通过阅读与实践赚取 VNE 积分，操作数字资产模拟盘，按实时市场价格进行模拟交易，零成本（¥0）解锁图书/测试网 NFT。" }),
     canonicalPath: '/learn-and-earn/',
   });
 
@@ -116,12 +113,10 @@ export const GameHubPage: React.FC = () => {
         <div className="space-y-2">
           <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300">
             <ShieldCheck className="w-3.5 h-3.5" />
-            {isEn
-              ? '100% Learning & Testnet Sandbox — Zero Real Money'
-              : '100% Học tập & Testnet Sandbox — Không thu tiền thật'}
+            {tx({ vi: "100% Học tập & Testnet Sandbox — Không thu tiền thật", en: "100% Learning & Testnet Sandbox — Zero Real Money", zh: "100% 学习与测试网沙盒 — 零成本（¥0）" })}
           </span>
           <h1 className="font-serif text-3xl font-bold text-ink-950 dark:text-paper-50">
-            {isEn ? 'VNE Economy Sim & Learn-to-Earn Hub' : 'VNE Mô phỏng & Trung tâm Learn-to-Earn'}
+            {tx({ vi: "VNE Mô phỏng & Trung tâm Learn-to-Earn", en: "VNE Economy Sim & Learn-to-Earn Hub", zh: "VNE 模拟交易中心与 Learn-to-Earn 中心" })}
           </h1>
           <p className="text-sm text-ink-600 dark:text-ink-400 max-w-2xl">
             {isEn ? (
@@ -139,7 +134,7 @@ export const GameHubPage: React.FC = () => {
         <div className="flex flex-wrap items-center gap-4">
           <div className="px-5 py-3 rounded-xl bg-paper-100 dark:bg-ink-950 border border-paper-300 dark:border-ink-800">
             <div className="text-[11px] uppercase tracking-wider text-ink-500">
-              {isEn ? 'Current Balance' : 'Số dư hiện tại'}
+              {tx({ vi: "Số dư hiện tại", en: "Current Balance", zh: "当前余额" })}
             </div>
             <div className="text-2xl font-bold tabular-nums text-ink-950 dark:text-paper-50 flex items-center gap-1.5">
               <Coins className="w-5 h-5 text-amber-500" />
@@ -155,7 +150,7 @@ export const GameHubPage: React.FC = () => {
             onClick={handleCheckin}
             className="px-5 py-3 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-bold transition-colors shadow-xs"
           >
-            {isEn ? 'Daily Check-in +20 VNE' : 'Điểm danh nhận +20 VNE'}
+            {tx({ vi: "Điểm danh nhận +20 VNE", en: "Daily Check-in +20 VNE", zh: "每日签到 +20 VNE" })}
             <span className="block text-[11px] font-normal opacity-80">
               {isEn ? `Streak: ${points.dailyStreak} days` : `Chuỗi: ${points.dailyStreak} ngày`}
             </span>
@@ -165,7 +160,7 @@ export const GameHubPage: React.FC = () => {
             to="/luyen-tap/"
             className="px-5 py-3 rounded-xl border border-[#146EBE] text-[#146EBE] dark:text-sky-300 dark:border-sky-500 hover:bg-[#146EBE]/10 text-xs font-bold transition-colors"
           >
-            {isEn ? 'Practice Arena' : 'Đấu trường Luyện tập'}
+            {tx({ vi: "Đấu trường Luyện tập", en: "Practice Arena", zh: "实战竞技场" })}
             <span className="block text-[11px] font-normal opacity-80">Flashcard SM-2 • Quiz • Vault</span>
           </Link>
         </div>
@@ -229,7 +224,7 @@ export const GameHubPage: React.FC = () => {
                       className="px-3 py-1.5 rounded-lg bg-editorial-teal text-white text-xs font-semibold inline-flex items-center gap-1"
                     >
                       <Wrench className="w-3.5 h-3.5" />
-                      {isEn ? 'Harvest & Maintain' : 'Thu hoạch & Bảo trì'}
+                      {tx({ vi: "Thu hoạch & Bảo trì", en: "Harvest & Maintain", zh: "收获与维护" })}
                     </button>
                     <button
                       type="button"
@@ -250,7 +245,7 @@ export const GameHubPage: React.FC = () => {
 
             <div className="pt-3 border-t border-paper-200 dark:border-ink-800 space-y-2">
               <div className="text-xs font-semibold text-ink-700 dark:text-ink-400">
-                {isEn ? 'Deploy Additional Digital Assets:' : 'Triển khai thêm Tài sản Số:'}
+                {tx({ vi: "Triển khai thêm Tài sản Số:", en: "Deploy Additional Digital Assets:", zh: "部署更多数字资产：" })}
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {(Object.keys(SIM_ASSET_CATALOG) as Array<keyof typeof SIM_ASSET_CATALOG>).map((kind) => {
@@ -283,7 +278,7 @@ export const GameHubPage: React.FC = () => {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="font-serif text-xl font-bold flex items-center gap-2">
                 <TrendingUp className="w-5 h-5 text-editorial-navy dark:text-sky-400" />
-                {isEn ? 'Simulated Investing (Paper Trading $0)' : 'Đầu tư Mô phỏng (Paper Trading 0đ)'}
+                {tx({ vi: "Đầu tư Mô phỏng (Paper Trading 0đ)", en: "Simulated Investing (Paper Trading $0)", zh: "模拟投资（零成本（¥0））" })}
               </h2>
               <span className="text-xs font-mono tabular-nums text-editorial-teal" data-live-tick={livePricesTick}>
                 {isEn
@@ -300,7 +295,7 @@ export const GameHubPage: React.FC = () => {
               >
                 {(Object.keys(REFERENCE_MARKET_PRICES) as PaperPosition['symbol'][]).map((sym) => (
                   <option key={sym} value={sym}>
-                    {isEn ? MARKET_LABELS_EN[sym] : REFERENCE_MARKET_PRICES[sym].label} — {REFERENCE_MARKET_PRICES[sym].priceVnd.toLocaleString(isEn ? 'en-US' : 'vi-VN')} {isEn ? 'VND' : '₫'}
+                    {isEn ? MARKET_LABELS_EN[sym] : REFERENCE_MARKET_PRICES[sym].label} — {REFERENCE_MARKET_PRICES[sym].priceVnd.toLocaleString(tx({ vi: "vi-VN", en: "en-US", zh: "zh-CN" }))} {tx({ vi: "₫", en: "VND", zh: "CNY" })}
                   </option>
                 ))}
               </select>
@@ -316,14 +311,14 @@ export const GameHubPage: React.FC = () => {
                 type="submit"
                 className="px-4 py-2 rounded-lg bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-semibold transition-colors"
               >
-                {isEn ? 'Place Order (+5 VNE)' : 'Đặt lệnh (+5 VNE)'}
+                {tx({ vi: "Đặt lệnh (+5 VNE)", en: "Place Order (+5 VNE)", zh: "下单 (+5 VNE)" })}
               </button>
             </form>
 
             <div className="text-xs text-ink-600 dark:text-ink-400 tabular-nums">
-              {isEn ? 'Available Virtual Cash: ' : 'Tiền mặt ảo khả dụng: '}
+              {tx({ vi: "Tiền mặt ảo khả dụng: ", en: "Available Virtual Cash: ", zh: "可用虚拟现金：" })}
               <strong>
-                {sim.simCashVnd.toLocaleString(isEn ? 'en-US' : 'vi-VN')} {isEn ? 'VND (Sim)' : '₫'}
+                {sim.simCashVnd.toLocaleString(tx({ vi: "vi-VN", en: "en-US", zh: "zh-CN" }))} {tx({ vi: "₫", en: "VND (Sim)", zh: "CNY (模拟)" })}
               </strong>
             </div>
 
@@ -349,7 +344,7 @@ export const GameHubPage: React.FC = () => {
           <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-6 space-y-3">
             <div className="flex items-center gap-2 font-serif text-lg font-bold">
               <Award className="w-5 h-5 text-amber-500" />
-              {isEn ? 'Mint Testnet Passport & Certificate NFTs' : 'Đúc NFT Hộ chiếu & Chứng chỉ Testnet'}
+              {tx({ vi: "Đúc NFT Hộ chiếu & Chứng chỉ Testnet", en: "Mint Testnet Passport & Certificate NFTs", zh: "铸造测试网护照与 NFT 证书" })}
             </div>
             <p className="text-xs text-ink-600 dark:text-ink-400 leading-relaxed">
               {isEn ? (
@@ -367,24 +362,24 @@ export const GameHubPage: React.FC = () => {
                 to="/thu-vien-sach/"
                 className="px-3.5 py-2 rounded-lg bg-editorial-teal text-white text-xs font-semibold"
               >
-                {isEn ? 'Redeem VNE for Books & Skills' : 'Dùng VNE mở khóa Sách & AI Skills'}
+                {tx({ vi: "Dùng VNE mở khóa Sách & AI Skills", en: "Redeem VNE for Books & Skills", zh: "使用 VNE 兑换书籍与 Skills" })}
               </Link>
               <Link
                 to="/cardano-hub/"
                 className="px-3.5 py-2 rounded-lg border border-paper-300 dark:border-ink-700 text-xs font-semibold"
               >
-                {isEn ? 'Connect Testnet Wallet →' : 'Kết nối Ví Testnet →'}
+                {tx({ vi: "Kết nối Ví Testnet →", en: "Connect Testnet Wallet →", zh: "连接测试网钱包 →" })}
               </Link>
             </div>
           </div>
 
           <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-6 space-y-3">
             <h3 className="font-bold text-sm text-ink-950 dark:text-paper-50">
-              {isEn ? 'Recent VNE Points Activity' : 'Lịch sử VNE Points gần đây'}
+              {tx({ vi: "Lịch sử VNE Points gần đây", en: "Recent VNE Points Activity", zh: "近期 VNE 积分动态" })}
             </h3>
             {events.length === 0 ? (
               <p className="text-xs text-ink-500">
-                {isEn ? 'No activity yet. Try checking in or harvesting a Node!' : 'Chưa có biến động. Hãy thử điểm danh hoặc thu hoạch Node!'}
+                {tx({ vi: "Chưa có biến động. Hãy thử điểm danh hoặc thu hoạch Node!", en: "No activity yet. Try checking in or harvesting a Node!", zh: "暂无动态。快去签到或收获节点吧！" })}
               </p>
             ) : (
               <ul className="space-y-2 max-h-80 overflow-y-auto pr-1">

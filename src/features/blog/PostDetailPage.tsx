@@ -15,6 +15,7 @@ import {
   hasPublicProfile,
   normalizeHandle,
 } from '../account/publicProfileService.ts';
+import { tx } from '../../core/i18n/i18nService.ts';
 
 interface ArticleQuizLocale {
   prompt: string;
@@ -116,7 +117,7 @@ export const PostDetailPage: React.FC = () => {
     description:
       post?.seo_desc ||
       post?.tldr_summary ||
-      (isEn ? 'Research analysis article on VNEconomics.' : 'Bài viết phân tích trên VNEconomics.'),
+      (tx({ vi: "Bài viết phân tích trên VNEconomics.", en: "Research analysis article on VNEconomics.", zh: "VNEconomics 上的研究分析文章。" })),
     canonicalPath: `/${slug}/`,
     jsonLd: post
       ? {
@@ -322,13 +323,13 @@ export const PostDetailPage: React.FC = () => {
     return (
       <div className="max-w-3xl mx-auto px-4 py-16 text-center space-y-4">
         <h1 className="font-serif text-2xl font-bold">
-          {isEn ? 'Article Not Found' : 'Không tìm thấy bài viết'}
+          {tx({ vi: "Không tìm thấy bài viết", en: "Article Not Found", zh: "未找到文章" })}
         </h1>
         <p className="text-sm text-ink-500">
           {isEn ? `The route /${slug}/ does not exist in the current catalog.` : `Đường dẫn /${slug}/ chưa có trong dữ liệu hiện tại.`}
         </p>
         <Link to="/" className="inline-flex items-center gap-1.5 text-sm font-semibold text-editorial-teal">
-          <ArrowLeft className="w-4 h-4" /> {isEn ? 'Back to Home' : 'Về Trang chủ'}
+          <ArrowLeft className="w-4 h-4" /> {tx({ vi: "Về Trang chủ", en: "Back to Home", zh: "返回首页" })}
         </Link>
       </div>
     );
@@ -370,9 +371,7 @@ export const PostDetailPage: React.FC = () => {
     setAiBusy(true);
     setAiError('');
     const plain = bodyHtml.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 7000);
-    const langConstraint = isEn
-      ? 'Respond strictly in pure English with zero Vietnamese words.'
-      : 'Trả lời bằng tiếng Việt học thuật rõ ràng.';
+    const langConstraint = tx({ vi: "Trả lời bằng tiếng Việt học thuật rõ ràng.", en: "Respond strictly in pure English with zero Vietnamese words.", zh: "请严格使用纯英文回答，不包含任何越南语词汇。" });
     try {
       const reply = await callUserAI({
         prompt: `${instruction}\n${langConstraint}\n\nTitle: ${post.title}\nContent:\n${plain || post.tldr_summary}`,
@@ -382,9 +381,7 @@ export const PostDetailPage: React.FC = () => {
       setAiError(
         err instanceof Error
           ? err.message
-          : isEn
-            ? 'Please configure your API Key in AI Lab first.'
-            : 'Vui lòng cài đặt AI Key tại AI Lab.',
+          : tx({ vi: "Vui lòng cài đặt AI Key tại AI Lab.", en: "Please configure your API Key in AI Lab first.", zh: "请先在 AI 实验室中配置您的 API Key。" }),
       );
     } finally {
       setAiBusy(false);
@@ -427,7 +424,7 @@ export const PostDetailPage: React.FC = () => {
       <div className="w-full px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <article className="lg:col-span-8 space-y-6 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-6 sm:p-8">
           <nav className="flex items-center gap-2 text-xs text-ink-500">
-            <Link to="/" className="hover:text-editorial-teal">{isEn ? 'Home' : 'Trang chủ'}</Link>
+            <Link to="/" className="hover:text-editorial-teal">{tx({ vi: "Trang chủ", en: "Home", zh: "首页" })}</Link>
             <span>/</span>
             <Link to={`/${post.pillar_slug}/`} className="text-editorial-teal font-medium">
               {pillar?.shortLabel || post.pillar_slug}
@@ -440,16 +437,16 @@ export const PostDetailPage: React.FC = () => {
             </h1>
             <div className="flex flex-wrap items-center gap-3 text-xs text-ink-500 tabular-nums">
               <span>
-                {isEn ? 'Author:' : 'Tác giả:'}{' '}
+                {tx({ vi: "Tác giả:", en: "Author:", zh: "作者：" })}{' '}
                 <strong className="text-ink-800 dark:text-paper-200">{post.author_name}</strong>
               </span>
               <span>•</span>
               <span>
-                {isEn ? 'Published:' : 'Ngày đăng:'} {post.published_at.slice(0, 10)}
+                {tx({ vi: "Ngày đăng:", en: "Published:", zh: "发布日期：" })} {post.published_at.slice(0, 10)}
               </span>
               <span>•</span>
               <span>
-                {post.reading_minutes} {isEn ? 'min read' : 'phút đọc'}
+                {post.reading_minutes} {tx({ vi: "phút đọc", en: "min read", zh: "分钟阅读" })}
               </span>
             </div>
           </header>
@@ -457,7 +454,7 @@ export const PostDetailPage: React.FC = () => {
           {/* Answer-First AEO TL;DR Box */}
           <section className="rounded-xl border border-[#146EBE]/30 bg-[#146EBE]/5 dark:bg-sky-950/30 p-5 space-y-1.5">
             <div className="text-xs font-bold uppercase tracking-wider text-[#146EBE] dark:text-sky-400">
-              {isEn ? 'Executive Summary (AEO Answer Box)' : 'Tóm tắt cốt lõi (AEO Answer Box)'}
+              {tx({ vi: "Tóm tắt cốt lõi (AEO Answer Box)", en: "Executive Summary (AEO Answer Box)", zh: "执行摘要（AEO 答案框）" })}
             </div>
             <p className="text-sm text-ink-800 dark:text-paper-200 leading-relaxed">{post.tldr_summary || post.excerpt}</p>
           </section>
@@ -518,12 +515,12 @@ export const PostDetailPage: React.FC = () => {
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#146EBE] text-white text-[11px] font-bold uppercase tracking-wider">
                       <HelpCircle className="w-3.5 h-3.5" />
-                      {isEn ? 'Reading Check (+10 VNE)' : 'Kiểm tra đọc hiểu (+10 VNE)'}
+                      {tx({ vi: "Kiểm tra đọc hiểu (+10 VNE)", en: "Reading Check (+10 VNE)", zh: "阅读检查（+10 VNE）" })}
                     </span>
                     {quizClaimed && (
                       <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-600 dark:text-emerald-400">
                         <CheckCircle2 className="w-4 h-4" />
-                        {isEn ? 'Completed (+10 VNE earned)' : 'Đã xác nhận đọc xong (+10 VNE)'}
+                        {tx({ vi: "Đã xác nhận đọc xong (+10 VNE)", en: "Completed (+10 VNE earned)", zh: "已完成（获得 +10 VNE）" })}
                       </span>
                     )}
                   </div>
@@ -575,9 +572,7 @@ export const PostDetailPage: React.FC = () => {
                       <div className="font-bold flex items-center gap-1.5">
                         <Coins className="w-4 h-4 text-amber-500" />
                         {rewardMsg ||
-                          (isEn
-                            ? 'Correct! Reading verified (+10 VNE Points).'
-                            : 'Chính xác! Đã xác nhận đọc xong (+10 VNE Points).')}
+                          (tx({ vi: "Chính xác! Đã xác nhận đọc xong (+10 VNE Points).", en: "Correct! Reading verified (+10 VNE Points).", zh: "回答正确！阅读已验证（+10 VNE 积分）。" }))}
                       </div>
                       <p className="text-xs leading-relaxed opacity-90">{activeQuiz.explanation}</p>
                     </div>
@@ -605,10 +600,10 @@ export const PostDetailPage: React.FC = () => {
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-bold flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5 text-editorial-teal" />
-                {isEn ? 'Personal AI Reading Assistant' : 'Trợ lý AI Đọc bài'}
+                {tx({ vi: "Trợ lý AI Đọc bài", en: "Personal AI Reading Assistant", zh: "个人 AI 阅读助手" })}
               </span>
               <Link to="/ai-lab/" className="text-[11px] font-semibold text-editorial-teal hover:underline">
-                {isEn ? 'Configure Key →' : 'Cài đặt Key →'}
+                {tx({ vi: "Cài đặt Key →", en: "Configure Key →", zh: "配置密钥 →" })}
               </Link>
             </div>
             <div className="flex flex-wrap gap-2">
@@ -617,47 +612,41 @@ export const PostDetailPage: React.FC = () => {
                 disabled={aiBusy}
                 onClick={() =>
                   runContextualAI(
-                    isEn
-                      ? 'Summarize the 3 most critical research takeaways in bullet points.'
-                      : 'Tóm tắt 3 ý cốt lõi quan trọng nhất của bài viết dưới dạng gạch đầu dòng.',
+                    tx({ vi: "Tóm tắt 3 ý cốt lõi quan trọng nhất của bài viết dưới dạng gạch đầu dòng.", en: "Summarize the 3 most critical research takeaways in bullet points.", zh: "以要点形式总结 3 个最关键的研究结论。" }),
                   )
                 }
                 className="px-3 py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 text-xs font-medium hover:border-editorial-teal"
               >
-                {isEn ? 'Summarize 3 Takeaways' : 'Tóm tắt 3 ý chính'}
+                {tx({ vi: "Tóm tắt 3 ý chính", en: "Summarize 3 Takeaways", zh: "总结 3 个要点" })}
               </button>
               <button
                 type="button"
                 disabled={aiBusy}
                 onClick={() =>
                   runContextualAI(
-                    isEn
-                      ? 'Explain the core concept in plain, beginner-friendly English.'
-                      : 'Giải thích nội dung chính của bài viết thật đơn giản cho người mới bắt đầu.',
+                    tx({ vi: "Giải thích nội dung chính của bài viết thật đơn giản cho người mới bắt đầu.", en: "Explain the core concept in plain, beginner-friendly English.", zh: "用通俗易懂的语言向初学者解释核心概念。" }),
                   )
                 }
                 className="px-3 py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 text-xs font-medium hover:border-editorial-teal"
               >
-                {isEn ? 'Explain Simply' : 'Giải thích dễ hiểu'}
+                {tx({ vi: "Giải thích dễ hiểu", en: "Explain Simply", zh: "通俗解释" })}
               </button>
               <button
                 type="button"
                 disabled={aiBusy}
                 onClick={() =>
                   runContextualAI(
-                    isEn
-                      ? 'Create 5 multiple-choice review questions with short answers based on this article.'
-                      : 'Tạo 5 câu hỏi trắc nghiệm ôn tập kèm đáp án ngắn dựa trên bài viết.',
+                    tx({ vi: "Tạo 5 câu hỏi trắc nghiệm ôn tập kèm đáp án ngắn dựa trên bài viết.", en: "Create 5 multiple-choice review questions with short answers based on this article.", zh: "根据本文创建 5 个附带简短答案的选择题。" }),
                   )
                 }
                 className="px-3 py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 text-xs font-medium hover:border-editorial-teal"
               >
-                {isEn ? '5 Practice Questions' : 'Tạo 5 câu ôn tập'}
+                {tx({ vi: "Tạo 5 câu ôn tập", en: "5 Practice Questions", zh: "5 道练习题" })}
               </button>
             </div>
             {aiBusy && (
               <p className="text-xs text-ink-500">
-                {isEn ? 'Your AI assistant is analyzing this article...' : 'Trợ lý AI đang phân tích bài viết...'}
+                {tx({ vi: "Trợ lý AI đang phân tích bài viết...", en: "Your AI assistant is analyzing this article...", zh: "您的 AI 助手正在分析本文..." })}
               </p>
             )}
             {aiError && <p className="text-xs text-rose-600 dark:text-rose-400">{aiError}</p>}
@@ -680,7 +669,7 @@ export const PostDetailPage: React.FC = () => {
                   className="w-full py-2.5 px-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-xs font-semibold inline-flex items-center justify-center gap-1.5 hover:bg-emerald-100/80 transition-colors"
                 >
                   <CheckCircle2 className="w-4 h-4" />
-                  {isEn ? 'Reading Verified (+10 VNE Earned)' : 'Đã xác nhận đọc xong (+10 VNE)'}
+                  {tx({ vi: "Đã xác nhận đọc xong (+10 VNE)", en: "Reading Verified (+10 VNE Earned)", zh: "阅读已验证（获得 +10 VNE）" })}
                 </button>
               ) : activeQuiz ? (
                 <button
@@ -691,7 +680,7 @@ export const PostDetailPage: React.FC = () => {
                   className="w-full py-2.5 px-4 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
                 >
                   <HelpCircle className="w-4 h-4 text-amber-300" />
-                  {isEn ? 'Answer Quiz to Earn +10 VNE' : 'Trả lời câu hỏi nhận +10 VNE'}
+                  {tx({ vi: "Trả lời câu hỏi nhận +10 VNE", en: "Answer Quiz to Earn +10 VNE", zh: "回答测验以赚取 +10 VNE" })}
                 </button>
               ) : (
                 <button
@@ -710,7 +699,7 @@ export const PostDetailPage: React.FC = () => {
                   className="w-full py-2.5 px-4 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors"
                 >
                   <Coins className="w-4 h-4 text-amber-300" />
-                  {isEn ? 'Confirm Read & Earn (+10 VNE Points)' : 'Xác nhận đã đọc xong (+10 VNE Points)'}
+                  {tx({ vi: "Xác nhận đã đọc xong (+10 VNE Points)", en: "Confirm Read & Earn (+10 VNE Points)", zh: "确认已读并赚取（+10 VNE 积分）" })}
                 </button>
               )}
               {rewardMsg && <div className="text-xs font-medium text-emerald-600 dark:text-emerald-400">{rewardMsg}</div>}
@@ -719,7 +708,7 @@ export const PostDetailPage: React.FC = () => {
             <div className="pt-3 border-t border-paper-200 dark:border-ink-800 space-y-2">
               <div className="text-xs font-bold flex items-center gap-1.5">
                 <BookOpen className="w-3.5 h-3.5 text-editorial-teal" />
-                {isEn ? 'Cite This Article (GEO / APA 7)' : 'Trích dẫn bài viết (GEO / APA 7)'}
+                {tx({ vi: "Trích dẫn bài viết (GEO / APA 7)", en: "Cite This Article (GEO / APA 7)", zh: "引用本文（GEO / APA 7）" })}
               </div>
               <div className="p-3 rounded-lg bg-paper-100 dark:bg-ink-950 text-xs font-mono flex items-start justify-between gap-2">
                 <span className="break-words">{apaCitation}</span>
@@ -731,7 +720,7 @@ export const PostDetailPage: React.FC = () => {
                     setTimeout(() => setCopiedCite(false), 2000);
                   }}
                   className="shrink-0 p-1.5 rounded border border-paper-300 dark:border-ink-700"
-                  title={isEn ? 'Copy citation' : 'Sao chép trích dẫn'}
+                  title={tx({ vi: "Sao chép trích dẫn", en: "Copy citation", zh: "复制引文" })}
                 >
                   {copiedCite ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
                 </button>
@@ -742,7 +731,7 @@ export const PostDetailPage: React.FC = () => {
           {related.length > 0 && (
             <section className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-3">
               <h2 className="font-serif text-lg font-bold">
-                {isEn ? 'Related Articles in This Pillar' : 'Bài viết cùng chuyên mục'}
+                {tx({ vi: "Bài viết cùng chuyên mục", en: "Related Articles in This Pillar", zh: "本专栏相关文章" })}
               </h2>
               <div className="space-y-2.5">
                 {related.map((r) => (

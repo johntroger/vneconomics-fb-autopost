@@ -25,6 +25,7 @@ import { searchCatalogContext, type RagContextItem } from '../../core/data/catal
 import { useTranslation } from '../../core/i18n/index.ts';
 import { useSEO } from '../../core/seo/useSEO.ts';
 import type { AIProvider, UserAIConfig } from '../../core/types/index.ts';
+import { tx } from '../../core/i18n/i18nService.ts';
 
 type LabTab = 'copilot' | 'thesis';
 
@@ -32,10 +33,8 @@ export const AILabPage: React.FC = () => {
   const { lang, isEn } = useTranslation();
 
   useSEO({
-    title: isEn ? 'Personal AI Assistant & Thesis Reviewer | VNEconomics' : 'Trợ lý AI cá nhân & Nghiên cứu | VNEconomics',
-    description: isEn
-      ? 'Connect your personal AI API Key (Gemini, OpenAI, OpenRouter) directly in the browser to query VNEconomics knowledge and review research drafts.'
-      : 'Kết nối API Key cá nhân (Gemini, OpenAI, OpenRouter) ngay trên trình duyệt để hỏi đáp kho tri thức VNEconomics và nhận xét khóa luận.',
+    title: tx({ vi: "Trợ lý AI cá nhân & Nghiên cứu | VNEconomics", en: "Personal AI Assistant & Thesis Reviewer | VNEconomics", zh: "个人 AI 助手与毕业论文评审 | VNEconomics" }),
+    description: tx({ vi: "Kết nối API Key cá nhân (Gemini, OpenAI, OpenRouter) ngay trên trình duyệt để hỏi đáp kho tri thức VNEconomics và nhận xét khóa luận.", en: "Connect your personal AI API Key (Gemini, OpenAI, OpenRouter) directly in the browser to query VNEconomics knowledge and review research drafts.", zh: "直接在浏览器中连接您的个人 AI API Key（Gemini、OpenAI、OpenRouter），以查询 VNEconomics 知识库并评审研究初稿。" }),
     canonicalPath: '/ai-lab/',
   });
 
@@ -89,7 +88,7 @@ export const AILabPage: React.FC = () => {
     setConfig(reset);
     setTestResult({
       ok: true,
-      message: isEn ? 'API Key removed from browser.' : 'Đã xóa API Key khỏi trình duyệt.',
+      message: tx({ vi: "Đã xóa API Key khỏi trình duyệt.", en: "API Key removed from browser.", zh: "已从浏览器中移除 API Key。" }),
     });
   };
 
@@ -106,9 +105,7 @@ export const AILabPage: React.FC = () => {
     if (!config.apiKey.trim()) {
       setLoadingAi(false);
       setAiError(
-        isEn
-          ? 'Showing matching VNEconomics articles below. Paste a free Gemini API Key on the left to let AI synthesize a full answer!'
-          : 'Đã lọc sẵn các tài liệu khớp nhất ở bên dưới. Hãy dán 1 mã Gemini API Key miễn phí ở khung bên trái để AI tổng hợp câu trả lời chi tiết!',
+        tx({ vi: "Đã lọc sẵn các tài liệu khớp nhất ở bên dưới. Hãy dán 1 mã Gemini API Key miễn phí ở khung bên trái để AI tổng hợp câu trả lời chi tiết!", en: "Showing matching VNEconomics articles below. Paste a free Gemini API Key on the left to let AI synthesize a full answer!", zh: "下方已显示匹配的 VNEconomics 文章。在左侧粘贴免费的 Gemini API Key，让 AI 综合生成完整回答！" }),
       );
       return;
     }
@@ -116,11 +113,9 @@ export const AILabPage: React.FC = () => {
     const contextBlock =
       matched.length > 0
         ? matched
-            .map((m, i) => `[${i + 1}] (${m.kind}) ${m.title} — URL: ${m.url}\n${isEn ? 'Summary' : 'Tóm tắt'}: ${m.snippet}`)
+            .map((m, i) => `[${i + 1}] (${m.kind}) ${m.title} — URL: ${m.url}\n${tx({ vi: "Tóm tắt", en: "Summary", zh: "摘要" })}: ${m.snippet}`)
             .join('\n\n')
-        : isEn
-          ? 'No exact match found in the index; answer rigorously using authoritative digital economics principles.'
-          : 'Không tìm thấy bài trùng khớp trực tiếp trong chỉ mục; hãy trả lời theo kiến thức kinh tế số chuẩn xác.';
+        : tx({ vi: "Không tìm thấy bài trùng khớp trực tiếp trong chỉ mục; hãy trả lời theo kiến thức kinh tế số chuẩn xác.", en: "No exact match found in the index; answer rigorously using authoritative digital economics principles.", zh: "索引中未找到精确匹配；请使用权威的数字经济原理进行严谨回答。" });
 
     try {
       const reply = await callUserAI({
@@ -130,7 +125,7 @@ export const AILabPage: React.FC = () => {
       });
       setAnswer(reply);
     } catch (err) {
-      setAiError(err instanceof Error ? err.message : isEn ? 'AI request error' : 'Lỗi gọi AI');
+      setAiError(err instanceof Error ? err.message : tx({ vi: "Lỗi gọi AI", en: "AI request error", zh: "AI 请求错误" }));
     } finally {
       setLoadingAi(false);
     }
@@ -161,7 +156,7 @@ export const AILabPage: React.FC = () => {
       });
       setAnswer(reply);
     } catch (err) {
-      setAiError(err instanceof Error ? err.message : isEn ? 'AI request error' : 'Lỗi gọi AI');
+      setAiError(err instanceof Error ? err.message : tx({ vi: "Lỗi gọi AI", en: "AI request error", zh: "AI 请求错误" }));
     } finally {
       setLoadingAi(false);
     }
@@ -172,15 +167,13 @@ export const AILabPage: React.FC = () => {
       <div className="space-y-2">
         <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-editorial-teal/10 text-editorial-teal dark:bg-emerald-500/15 dark:text-emerald-300">
           <Sparkles className="w-3.5 h-3.5" />
-          {isEn ? 'Personal AI Assistant • Free & Private' : 'Trợ lý AI Cá nhân • Miễn phí & Bảo mật'}
+          {tx({ vi: "Trợ lý AI Cá nhân • Miễn phí & Bảo mật", en: "Personal AI Assistant • Free & Private", zh: "个人 AI 助手 • 免费且私密" })}
         </span>
         <h1 className="font-serif text-3xl font-bold text-ink-950 dark:text-paper-50">
-          {isEn ? 'VNEconomics AI Assistant & Thesis Reviewer' : 'Trợ lý AI Hỏi đáp & Nhận xét Khóa luận'}
+          {tx({ vi: "Trợ lý AI Hỏi đáp & Nhận xét Khóa luận", en: "VNEconomics AI Assistant & Thesis Reviewer", zh: "VNEconomics AI 助手与毕业论文评审" })}
         </h1>
         <p className="text-sm text-ink-600 dark:text-ink-400 max-w-3xl">
-          {isEn
-            ? 'Connect your own free Google Gemini (or OpenAI) key once — your key stays 100% inside your browser so your drafts and questions remain private.'
-            : 'Chỉ cần dán mã khóa AI miễn phí từ Google Gemini (hoặc OpenAI) một lần. Mã khóa được giữ 100% trên trình duyệt của bạn, không gửi lên máy chủ để đảm bảo riêng tư tuyệt đối.'}
+          {tx({ vi: "Chỉ cần dán mã khóa AI miễn phí từ Google Gemini (hoặc OpenAI) một lần. Mã khóa được giữ 100% trên trình duyệt của bạn, không gửi lên máy chủ để đảm bảo riêng tư tuyệt đối.", en: "Connect your own free Google Gemini (or OpenAI) key once — your key stays 100% inside your browser so your drafts and questions remain private.", zh: "只需一次配置您的免费 Google Gemini（或 OpenAI）密钥 — 密钥 100% 保存在您的浏览器中，确保您的初稿和提问绝对隐私。" })}
         </p>
       </div>
 
@@ -190,7 +183,7 @@ export const AILabPage: React.FC = () => {
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 font-bold text-ink-950 dark:text-paper-50">
               <KeyRound className="w-4 h-4 text-editorial-teal" />
-              {isEn ? 'Connect Your AI in 30s' : 'Kết nối Trợ lý AI trong 30 giây'}
+              {tx({ vi: "Kết nối Trợ lý AI trong 30 giây", en: "Connect Your AI in 30s", zh: "30 秒连接您的 AI" })}
             </div>
             <a
               href="https://aistudio.google.com/apikey"
@@ -198,14 +191,14 @@ export const AILabPage: React.FC = () => {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 text-[11px] font-bold text-[#146EBE] hover:underline"
             >
-              <span>{isEn ? 'Get Free Key' : 'Lấy Key miễn phí'}</span>
+              <span>{tx({ vi: "Lấy Key miễn phí", en: "Get Free Key", zh: "获取免费密钥" })}</span>
               <ExternalLink className="w-3 h-3" />
             </a>
           </div>
 
           <div className="space-y-1.5">
             <label className="text-xs font-semibold text-ink-700 dark:text-ink-400">
-              {isEn ? '1. Choose AI Provider' : '1. Chọn nền tảng AI'}
+              {tx({ vi: "1. Chọn nền tảng AI", en: "1. Choose AI Provider", zh: "1. 选择 AI 提供商" })}
             </label>
             <div className="grid grid-cols-3 gap-2">
               {(['gemini', 'openai', 'openrouter'] as AIProvider[]).map((pv) => (
@@ -219,7 +212,7 @@ export const AILabPage: React.FC = () => {
                       : 'border-paper-300 dark:border-ink-700 text-ink-700 dark:text-ink-400'
                   }`}
                 >
-                  {pv === 'gemini' ? (isEn ? 'Gemini (Free)' : 'Gemini (Miễn phí)') : pv === 'openai' ? 'OpenAI' : 'OpenRouter'}
+                  {pv === 'gemini' ? (tx({ vi: "Gemini (Miễn phí)", en: "Gemini (Free)", zh: "Gemini（免费）" })) : pv === 'openai' ? 'OpenAI' : 'OpenRouter'}
                 </button>
               ))}
             </div>
@@ -227,12 +220,12 @@ export const AILabPage: React.FC = () => {
 
           <div className="space-y-1.5">
             <label htmlFor="vne-ai-key" className="text-xs font-semibold text-ink-700 dark:text-ink-400">
-              {isEn ? '2. Paste Your API Key' : '2. Dán mã API Key của bạn'}
+              {tx({ vi: "2. Dán mã API Key của bạn", en: "2. Paste Your API Key", zh: "2. 粘贴您的 API Key" })}
             </label>
             <input
               id="vne-ai-key"
               type="password"
-              placeholder={isEn ? 'Paste AIza... or sk-... here' : 'Dán mã AIza... hoặc sk-... vào đây'}
+              placeholder={tx({ vi: "Dán mã AIza... hoặc sk-... vào đây", en: "Paste AIza... or sk-... here", zh: "在此粘贴 AIza... 或 sk-..." })}
               value={config.apiKey}
               onChange={(e) => setConfig({ ...config, apiKey: e.target.value })}
               className="w-full px-3 py-2 rounded-lg border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950 text-sm font-mono"
@@ -244,7 +237,7 @@ export const AILabPage: React.FC = () => {
             onClick={() => setShowAdvanced((v) => !v)}
             className="inline-flex items-center gap-1 text-[11px] font-semibold text-ink-500 hover:text-ink-900 dark:hover:text-paper-100"
           >
-            <span>{isEn ? 'Advanced options (Model & Browser storage)' : 'Tùy chọn nâng cao (Chọn Model & Cách lưu)'}</span>
+            <span>{tx({ vi: "Tùy chọn nâng cao (Chọn Model & Cách lưu)", en: "Advanced options (Model & Browser storage)", zh: "高级选项（模型与浏览器存储）" })}</span>
             <ChevronDown className={`w-3.5 h-3.5 transition-transform ${showAdvanced ? 'rotate-180' : ''}`} />
           </button>
 
@@ -252,7 +245,7 @@ export const AILabPage: React.FC = () => {
             <div className="space-y-3 p-3 rounded-xl bg-paper-100/70 dark:bg-ink-950/60 border border-paper-200 dark:border-ink-800">
               <div className="space-y-1">
                 <label htmlFor="vne-ai-model" className="text-xs font-semibold text-ink-700 dark:text-ink-400">
-                  {isEn ? 'AI Model ID' : 'Phiên bản Model'}
+                  {tx({ vi: "Phiên bản Model", en: "AI Model ID", zh: "AI 模型 ID" })}
                 </label>
                 <input
                   id="vne-ai-model"
@@ -266,7 +259,7 @@ export const AILabPage: React.FC = () => {
               <div className="space-y-1">
                 <label className="text-xs font-semibold text-ink-700 dark:text-ink-400 flex items-center gap-1.5">
                   <Shield className="w-3.5 h-3.5 text-editorial-teal" />
-                  {isEn ? 'Storage Mode' : 'Cách lưu trên máy'}
+                  {tx({ vi: "Cách lưu trên máy", en: "Storage Mode", zh: "存储模式" })}
                 </label>
                 <select
                   value={config.storageMode}
@@ -274,10 +267,10 @@ export const AILabPage: React.FC = () => {
                   className="w-full px-3 py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-950 text-xs"
                 >
                   <option value="local">
-                    {isEn ? 'Remember on my device (localStorage)' : 'Ghi nhớ trên máy cá nhân (localStorage)'}
+                    {tx({ vi: "Ghi nhớ trên máy cá nhân (localStorage)", en: "Remember on my device (localStorage)", zh: "在我的设备上记住（localStorage）" })}
                   </option>
                   <option value="session">
-                    {isEn ? 'Forget when closing tab (public PC)' : 'Tự xóa khi đóng tab (dùng máy công cộng)'}
+                    {tx({ vi: "Tự xóa khi đóng tab (dùng máy công cộng)", en: "Forget when closing tab (public PC)", zh: "关闭标签页时忘记（公共电脑）" })}
                   </option>
                 </select>
               </div>
@@ -290,7 +283,7 @@ export const AILabPage: React.FC = () => {
               onClick={handleSave}
               className="px-4 py-2 rounded-lg bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-semibold transition-colors"
             >
-              {isEn ? 'Save Key' : 'Lưu Key'}
+              {tx({ vi: "Lưu Key", en: "Save Key", zh: "保存密钥" })}
             </button>
             <button
               type="button"
@@ -298,7 +291,7 @@ export const AILabPage: React.FC = () => {
               disabled={testing}
               className="px-4 py-2 rounded-lg border border-paper-300 dark:border-ink-700 text-xs font-semibold hover:border-editorial-teal disabled:opacity-50"
             >
-              {testing ? (isEn ? 'Testing...' : 'Đang kiểm tra...') : isEn ? 'Test Connection' : 'Kiểm tra kết nối'}
+              {testing ? (tx({ vi: "Đang kiểm tra...", en: "Testing...", zh: "测试中..." })) : tx({ vi: "Kiểm tra kết nối", en: "Test Connection", zh: "测试连接" })}
             </button>
             <button
               type="button"
@@ -306,7 +299,7 @@ export const AILabPage: React.FC = () => {
               className="px-3 py-2 rounded-lg border border-rose-300 dark:border-rose-900 text-rose-700 dark:text-rose-400 text-xs font-semibold inline-flex items-center gap-1"
             >
               <Trash2 className="w-3.5 h-3.5" />
-              {isEn ? 'Clear Key' : 'Xóa Key'}
+              {tx({ vi: "Xóa Key", en: "Clear Key", zh: "清除密钥" })}
             </button>
           </div>
 
@@ -325,12 +318,10 @@ export const AILabPage: React.FC = () => {
 
           <div className="p-3.5 rounded-xl bg-paper-100 dark:bg-ink-950/70 border border-paper-300 dark:border-ink-800 text-xs space-y-1.5 text-ink-600 dark:text-ink-400">
             <div className="font-semibold text-ink-900 dark:text-paper-100">
-              {isEn ? '3 steps to get a free Gemini API Key:' : '3 bước lấy Gemini API Key miễn phí:'}
+              {tx({ vi: "3 bước lấy Gemini API Key miễn phí:", en: "3 steps to get a free Gemini API Key:", zh: "获取免费 Gemini API Key 的 3 步流程：" })}
             </div>
             <p>
-              {isEn
-                ? '1. Visit Google AI Studio (aistudio.google.com) and sign in with Gmail.'
-                : '1. Truy cập Google AI Studio (aistudio.google.com) và đăng nhập Gmail.'}
+              {tx({ vi: "1. Truy cập Google AI Studio (aistudio.google.com) và đăng nhập Gmail.", en: "1. Visit Google AI Studio (aistudio.google.com) and sign in with Gmail.", zh: "1. 访问 Google AI Studio (aistudio.google.com) 并登录 Gmail。" })}
             </p>
             <p>
               {isEn ? (
@@ -362,7 +353,7 @@ export const AILabPage: React.FC = () => {
               }`}
             >
               <BookOpen className="w-3.5 h-3.5" />
-              {isEn ? 'VNE AI Knowledge Assistant' : 'Hỏi đáp Tri thức VNE bằng AI'}
+              {tx({ vi: "Hỏi đáp Tri thức VNE bằng AI", en: "VNE AI Knowledge Assistant", zh: "VNE AI 知识助手" })}
             </button>
             <button
               type="button"
@@ -374,7 +365,7 @@ export const AILabPage: React.FC = () => {
               }`}
             >
               <GraduationCap className="w-3.5 h-3.5" />
-              {isEn ? 'Thesis Review Assistant (AI Skills)' : 'Trợ lý Nhận xét Khóa luận (AI Skills)'}
+              {tx({ vi: "Trợ lý Nhận xét Khóa luận (AI Skills)", en: "Thesis Review Assistant (AI Skills)", zh: "毕业论文评审助手（AI 技能市场）" })}
             </button>
           </div>
 
@@ -382,9 +373,7 @@ export const AILabPage: React.FC = () => {
             <form onSubmit={handleAskCopilot} className="space-y-4">
               <div className="space-y-1.5">
                 <label className="text-xs font-semibold text-ink-700 dark:text-ink-400">
-                  {isEn
-                    ? 'Ask anything across 216 articles, 59 books, 10 courses & 219 lexicon terms'
-                    : 'Hỏi bất kỳ điều gì trên kho 216 bài viết, 59 sách, 10 khóa học & 219 thuật ngữ'}
+                  {tx({ vi: "Hỏi bất kỳ điều gì trên kho 216 bài viết, 59 sách, 10 khóa học & 219 thuật ngữ", en: "Ask anything across 216 articles, 59 books, 10 courses & 219 lexicon terms", zh: "检索 216 篇文章、59 本图书、10 门课程和 219 个词条" })}
                 </label>
                 <div className="flex gap-2">
                   <input
@@ -392,9 +381,7 @@ export const AILabPage: React.FC = () => {
                     value={question}
                     onChange={(e) => setQuestion(e.target.value)}
                     placeholder={
-                      isEn
-                        ? 'Example: What is a Cardano dRep? Or which AI Marketing books should I read?'
-                        : 'Ví dụ: dRep trên Cardano là gì? Hoặc tài liệu AI Marketing nào nên đọc?'
+                      tx({ vi: "Ví dụ: dRep trên Cardano là gì? Hoặc tài liệu AI Marketing nào nên đọc?", en: "Example: What is a Cardano dRep? Or which AI Marketing books should I read?", zh: "示例：什么是 Cardano dRep？或者我该读哪些 AI 营销书籍？" })
                     }
                     className="flex-1 px-3.5 py-2.5 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950 text-sm"
                   />
@@ -404,7 +391,7 @@ export const AILabPage: React.FC = () => {
                     className="px-4 py-2.5 rounded-xl bg-editorial-teal text-white text-xs font-semibold inline-flex items-center gap-1.5 hover:opacity-90 disabled:opacity-50"
                   >
                     <Send className="w-3.5 h-3.5" />
-                    {loadingAi ? (isEn ? 'Thinking...' : 'Đang xử lý...') : isEn ? 'Ask AI' : 'Hỏi AI'}
+                    {loadingAi ? (tx({ vi: "Đang xử lý...", en: "Thinking...", zh: "思考中..." })) : tx({ vi: "Hỏi AI", en: "Ask AI", zh: "向 AI 提问" })}
                   </button>
                 </div>
                 <div className="flex flex-wrap gap-1.5 pt-1">
@@ -458,7 +445,7 @@ export const AILabPage: React.FC = () => {
                       : 'border-paper-300 dark:border-ink-700'
                   }`}
                 >
-                  {isEn ? 'Research-Oriented Thesis' : 'Khóa luận Hướng Nghiên cứu'}
+                  {tx({ vi: "Khóa luận Hướng Nghiên cứu", en: "Research-Oriented Thesis", zh: "研究型毕业论文" })}
                 </button>
                 <button
                   type="button"
@@ -469,7 +456,7 @@ export const AILabPage: React.FC = () => {
                       : 'border-paper-300 dark:border-ink-700'
                   }`}
                 >
-                  {isEn ? 'Applied Enterprise Thesis' : 'Khóa luận Hướng Ứng dụng (Doanh nghiệp)'}
+                  {tx({ vi: "Khóa luận Hướng Ứng dụng (Doanh nghiệp)", en: "Applied Enterprise Thesis", zh: "应用型企业毕业论文" })}
                 </button>
               </div>
               <textarea
@@ -477,9 +464,7 @@ export const AILabPage: React.FC = () => {
                 value={thesisDraft}
                 onChange={(e) => setThesisDraft(e.target.value)}
                 placeholder={
-                  isEn
-                    ? 'Paste your proposal abstract, research questions, hypotheses model, or enterprise case solutions here...'
-                    : 'Dán tóm tắt đề cương, câu hỏi nghiên cứu, mô hình giả thuyết hoặc phần thực trạng/giải pháp khóa luận vào đây...'
+                  tx({ vi: "Dán tóm tắt đề cương, câu hỏi nghiên cứu, mô hình giả thuyết hoặc phần thực trạng/giải pháp khóa luận vào đây...", en: "Paste your proposal abstract, research questions, hypotheses model, or enterprise case solutions here...", zh: "在此粘贴您的开题摘要、研究问题、假设模型或企业案例解决方案..." })
                 }
                 className="w-full p-3 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950 text-sm"
               />
@@ -490,12 +475,8 @@ export const AILabPage: React.FC = () => {
               >
                 <Sparkles className="w-3.5 h-3.5" />
                 {loadingAi
-                  ? isEn
-                    ? 'Reviewing...'
-                    : 'Đang phản biện...'
-                  : isEn
-                    ? 'Review Draft with Your AI Key'
-                    : 'Nhận xét bản thảo bằng AI Key của bạn'}
+                  ? tx({ vi: "Đang phản biện...", en: "Reviewing...", zh: "评审中..." })
+                  : tx({ vi: "Nhận xét bản thảo bằng AI Key của bạn", en: "Review Draft with Your AI Key", zh: "使用您的 AI 密钥评审初稿" })}
               </button>
             </form>
           )}
@@ -509,7 +490,7 @@ export const AILabPage: React.FC = () => {
           {answer && (
             <div className="p-5 rounded-xl border border-paper-300 dark:border-ink-800 bg-paper-100 dark:bg-ink-950/70 space-y-2">
               <div className="text-xs font-bold uppercase tracking-wider text-editorial-teal">
-                {isEn ? 'AI Analysis Output' : 'Kết quả phân tích AI'}
+                {tx({ vi: "Kết quả phân tích AI", en: "AI Analysis Output", zh: "AI 分析输出" })}
               </div>
               <div className="text-sm text-ink-800 dark:text-paper-200 whitespace-pre-wrap leading-relaxed">{answer}</div>
             </div>

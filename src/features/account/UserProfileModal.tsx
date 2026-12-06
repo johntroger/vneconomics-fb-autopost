@@ -35,6 +35,7 @@ import {
   type LearnerRole,
   type UserAccountProfile,
 } from './accountService.ts';
+import { tx } from '../../core/i18n/i18nService.ts';
 
 interface UserProfileModalProps {
   isOpen: boolean;
@@ -65,7 +66,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
   const [editName, setEditName] = useState(profile?.displayName || '');
   const [editRole, setEditRole] = useState<LearnerRole>(profile?.role || 'Sinh viên');
   const [editGoal, setEditGoal] = useState(
-    profile?.targetGoal || (isEn ? 'Master Digital Economy, Blockchain & AI' : 'Làm chủ Kinh tế số, Blockchain & AI'),
+    profile?.targetGoal || (tx({ vi: "Làm chủ Kinh tế số, Blockchain & AI", en: "Master Digital Economy, Blockchain & AI", zh: "精通数字经济、区块链与 AI" })),
   );
   const [statusMsg, setStatusMsg] = useState('');
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -104,9 +105,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
     const missedQ = unresolvedMistakes.filter((m) => m.question.domain === dom).length;
     const label =
       dom === 'kinh-te-so'
-        ? isEn
-          ? 'Digital Economy'
-          : 'Kinh tế số'
+        ? tx({ vi: "Kinh tế số", en: "Digital Economy", zh: "数字经济" })
         : dom === 'blockchain'
           ? 'Blockchain'
           : 'AI & Agents';
@@ -117,12 +116,12 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
   const handleSaveProfile = (e: React.FormEvent) => {
     e.preventDefault();
     const updated = saveLocalProfile({
-      displayName: editName.trim() || profile?.displayName || (isEn ? 'VNEconomics Learner' : 'Học viên VNEconomics'),
+      displayName: editName.trim() || profile?.displayName || (tx({ vi: "Học viên VNEconomics", en: "VNEconomics Learner", zh: "VNEconomics 学员" })),
       role: editRole,
-      targetGoal: editGoal.trim() || (isEn ? 'Master Digital Economy, Blockchain & AI' : 'Làm chủ Kinh tế số, Blockchain & AI'),
+      targetGoal: editGoal.trim() || (tx({ vi: "Làm chủ Kinh tế số, Blockchain & AI", en: "Master Digital Economy, Blockchain & AI", zh: "精通数字经济、区块链与 AI" })),
     });
     onProfileChange(updated);
-    setStatusMsg(isEn ? 'Personal profile updated.' : 'Đã cập nhật hồ sơ cá nhân.');
+    setStatusMsg(tx({ vi: "Đã cập nhật hồ sơ cá nhân.", en: "Personal profile updated.", zh: "个人档案已更新。" }));
   };
 
   const handleExport = () => {
@@ -156,11 +155,11 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
   };
 
   const navItems: { id: ProfileTab; label: string; icon: React.ComponentType<{ className?: string }>; badge?: number }[] = [
-    { id: 'overview', label: isEn ? 'Overview & Mastery' : 'Tổng quan & Năng lực', icon: LayoutDashboard },
-    { id: 'mistakes', label: isEn ? 'Mistake Vault' : 'Kho Lỗi sai (Vault)', icon: AlertTriangle, badge: unresolvedMistakes.length },
-    { id: 'bookmarks', label: isEn ? 'Saved Terms' : 'Thuật ngữ đã lưu', icon: Bookmark, badge: bookmarkedTerms.length },
-    { id: 'unlocked', label: isEn ? 'Unlocked Resources' : 'Tài nguyên đã mở khóa', icon: FolderKanban, badge: unlockedKeys.length },
-    { id: 'settings', label: isEn ? 'Settings & JSON Backup' : 'Cài đặt & Sao lưu JSON', icon: Settings },
+    { id: 'overview', label: tx({ vi: "Tổng quan & Năng lực", en: "Overview & Mastery", zh: "概览与精通" }), icon: LayoutDashboard },
+    { id: 'mistakes', label: tx({ vi: "Kho Lỗi sai (Vault)", en: "Mistake Vault", zh: "错题库" }), icon: AlertTriangle, badge: unresolvedMistakes.length },
+    { id: 'bookmarks', label: tx({ vi: "Thuật ngữ đã lưu", en: "Saved Terms", zh: "已保存术语" }), icon: Bookmark, badge: bookmarkedTerms.length },
+    { id: 'unlocked', label: tx({ vi: "Tài nguyên đã mở khóa", en: "Unlocked Resources", zh: "已解锁资源" }), icon: FolderKanban, badge: unlockedKeys.length },
+    { id: 'settings', label: tx({ vi: "Cài đặt & Sao lưu JSON", en: "Settings & JSON Backup", zh: "设置与 JSON 备份" }), icon: Settings },
   ];
 
   return (
@@ -176,14 +175,12 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                 </div>
                 <div className="min-w-0">
                   <div className="font-bold text-sm truncate">
-                    {profile?.displayName || (isEn ? 'Guest Learner' : 'Khách học tập')}
+                    {profile?.displayName || (tx({ vi: "Khách học tập", en: "Guest Learner", zh: "访客学员" }))}
                   </div>
                   <div className="text-[11px] text-sky-200 truncate">
                     {profile
                       ? `${isEn ? ROLE_LABELS_EN[profile.role] || profile.role : profile.role} • ${profile.provider}`
-                      : isEn
-                        ? 'Not signed in'
-                        : 'Chưa đăng nhập tài khoản'}
+                      : tx({ vi: "Chưa đăng nhập tài khoản", en: "Not signed in", zh: "未登录" })}
                   </div>
                 </div>
               </div>
@@ -191,7 +188,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                 type="button"
                 onClick={onClose}
                 className="md:hidden p-1.5 rounded-lg bg-white/10 text-white"
-                aria-label={isEn ? 'Close' : 'Đóng'}
+                aria-label={tx({ vi: "Đóng", en: "Close", zh: "关闭" })}
               >
                 <X className="w-4 h-4" />
               </button>
@@ -206,7 +203,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                 }}
                 className="w-full py-2 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-bold transition-colors"
               >
-                {isEn ? 'Sign In / Create Profile' : 'Đăng nhập / Tạo Hồ sơ ngay'}
+                {tx({ vi: "Đăng nhập / Tạo Hồ sơ ngay", en: "Sign In / Create Profile", zh: "登录 / 创建档案" })}
               </button>
             )}
 
@@ -244,7 +241,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
               onClick={onClose}
               className="w-full py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/30 text-emerald-200 text-xs font-bold flex items-center justify-center gap-1.5"
             >
-              <Sparkles className="w-3.5 h-3.5" /> {isEn ? 'Open Practice Arena →' : 'Mở Đấu trường Luyện tập →'}
+              <Sparkles className="w-3.5 h-3.5" /> {tx({ vi: "Mở Đấu trường Luyện tập →", en: "Open Practice Arena →", zh: "打开实战竞技场 →" })}
             </Link>
             {profile && (
               <button
@@ -252,7 +249,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                 onClick={handleLogout}
                 className="w-full py-2 rounded-xl text-xs font-semibold text-rose-200 hover:bg-rose-500/20 flex items-center justify-center gap-1.5"
               >
-                <LogOut className="w-3.5 h-3.5" /> {isEn ? 'Sign Out' : 'Đăng xuất'}
+                <LogOut className="w-3.5 h-3.5" /> {tx({ vi: "Đăng xuất", en: "Sign Out", zh: "登出" })}
               </button>
             )}
           </div>
@@ -275,7 +272,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
               type="button"
               onClick={onClose}
               className="hidden md:inline-flex p-2 rounded-xl border border-slate-200 dark:border-ink-700 bg-white dark:bg-ink-900 text-ink-600 hover:text-ink-950"
-              aria-label={isEn ? 'Close' : 'Đóng'}
+              aria-label={tx({ vi: "Đóng", en: "Close", zh: "关闭" })}
             >
               <X className="w-4 h-4" />
             </button>
@@ -294,15 +291,15 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                 </div>
                 <div className="p-4 rounded-2xl bg-white dark:bg-ink-900 border border-slate-200 dark:border-ink-800">
                   <div className="text-xs text-ink-500 flex items-center gap-1.5">
-                    <Flame className="w-4 h-4 text-amber-500" /> {isEn ? 'Study Streak' : 'Chuỗi học tập'}
+                    <Flame className="w-4 h-4 text-amber-500" /> {tx({ vi: "Chuỗi học tập", en: "Study Streak", zh: "学习连续打卡" })}
                   </div>
                   <div className="text-2xl font-black text-ink-950 dark:text-paper-50 mt-1 tabular-nums">
-                    {pointsState.dailyStreak} {isEn ? 'days' : 'ngày'}
+                    {pointsState.dailyStreak} {tx({ vi: "ngày", en: "days", zh: "天" })}
                   </div>
                 </div>
                 <div className="p-4 rounded-2xl bg-white dark:bg-ink-900 border border-slate-200 dark:border-ink-800">
                   <div className="text-xs text-ink-500 flex items-center gap-1.5">
-                    <GraduationCap className="w-4 h-4 text-emerald-600" /> {isEn ? 'SM-2 Reviewed' : 'Thẻ SM-2 đã ôn'}
+                    <GraduationCap className="w-4 h-4 text-emerald-600" /> {tx({ vi: "Thẻ SM-2 đã ôn", en: "SM-2 Reviewed", zh: "已复习 SM-2 卡片" })}
                   </div>
                   <div className="text-2xl font-black text-ink-950 dark:text-paper-50 mt-1 tabular-nums">
                     {srsCount + masteredSlugs.length}
@@ -310,7 +307,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                 </div>
                 <div className="p-4 rounded-2xl bg-white dark:bg-ink-900 border border-slate-200 dark:border-ink-800">
                   <div className="text-xs text-ink-500 flex items-center gap-1.5">
-                    <Sparkles className="w-4 h-4 text-purple-600" /> {isEn ? 'Avg Accuracy' : 'Độ chính xác TB'}
+                    <Sparkles className="w-4 h-4 text-purple-600" /> {tx({ vi: "Độ chính xác TB", en: "Avg Accuracy", zh: "平均准确率" })}
                   </div>
                   <div className="text-2xl font-black text-ink-950 dark:text-paper-50 mt-1 tabular-nums">
                     {avgAccuracy}%
@@ -321,9 +318,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
               {/* 3 Domain Mastery Bars */}
               <div className="p-5 rounded-2xl bg-white dark:bg-ink-900 border border-slate-200 dark:border-ink-800 space-y-4">
                 <h3 className="font-bold text-sm text-ink-950 dark:text-paper-50">
-                  {isEn
-                    ? 'Domain Mastery across 3 Pillars (Digital Economy • Blockchain • AI)'
-                    : 'Độ vững kiến thức theo 3 Trụ cột (Kinh tế số • Blockchain • AI)'}
+                  {tx({ vi: "Độ vững kiến thức theo 3 Trụ cột (Kinh tế số • Blockchain • AI)", en: "Domain Mastery across 3 Pillars (Digital Economy • Blockchain • AI)", zh: "三大支柱领域的知识掌握度 (数字经济 • 区块链 • AI)" })}
                 </h3>
                 <div className="space-y-3">
                   {domainBreakdown.map((d) => (
@@ -346,14 +341,14 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
               <div className="p-5 rounded-2xl bg-white dark:bg-ink-900 border border-slate-200 dark:border-ink-800 space-y-3">
                 <div className="flex items-center justify-between">
                   <h3 className="font-bold text-sm text-ink-950 dark:text-paper-50">
-                    {isEn ? "Today's Practice Quests" : 'Nhiệm vụ Luyện tập Hôm nay'}
+                    {tx({ vi: "Nhiệm vụ Luyện tập Hôm nay", en: "Today's Practice Quests", zh: "今日练习任务" })}
                   </h3>
                   <Link
                     to="/luyen-tap/"
                     onClick={onClose}
                     className="text-xs font-bold text-[#146EBE] hover:underline"
                   >
-                    {isEn ? 'Start practice →' : 'Vào luyện tập →'}
+                    {tx({ vi: "Vào luyện tập →", en: "Start practice →", zh: "开始练习 →" })}
                   </Link>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -364,7 +359,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                     >
                       <div className="text-xs font-bold text-ink-900 dark:text-paper-100">{q.title}</div>
                       <div className="text-[11px] text-ink-500">
-                        {isEn ? 'Progress: ' : 'Tiến độ: '}
+                        {tx({ vi: "Tiến độ: ", en: "Progress: ", zh: "进度：" })}
                         {q.current}/{q.target} • +{q.rewardVne} VNE
                       </div>
                     </div>
@@ -379,16 +374,14 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
               {unresolvedMistakes.length === 0 ? (
                 <div className="p-8 rounded-2xl bg-white dark:bg-ink-900 border border-slate-200 dark:border-ink-800 text-center space-y-2">
                   <p className="text-sm font-semibold text-emerald-700 dark:text-emerald-400">
-                    {isEn
-                      ? 'Great job! You have zero pending items in your Mistake Vault.'
-                      : 'Tuyệt vời! Bạn chưa có lỗi sai nào tồn đọng trong Mistake Vault.'}
+                    {tx({ vi: "Tuyệt vời! Bạn chưa có lỗi sai nào tồn đọng trong Mistake Vault.", en: "Great job! You have zero pending items in your Mistake Vault.", zh: "太棒了！您的错题库中没有待处理的项目。" })}
                   </p>
                   <Link
                     to="/luyen-tap/"
                     onClick={onClose}
                     className="inline-block px-4 py-2 rounded-xl bg-[#146EBE] text-white text-xs font-bold"
                   >
-                    {isEn ? 'Challenge Knowledge Arena' : 'Thử thách Đấu trường Tri thức'}
+                    {tx({ vi: "Thử thách Đấu trường Tri thức", en: "Challenge Knowledge Arena", zh: "挑战知识竞技场" })}
                   </Link>
                 </div>
               ) : (
@@ -405,7 +398,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                     </div>
                     <p className="text-xs font-bold text-ink-900 dark:text-paper-100">{m.question.prompt}</p>
                     <p className="text-xs text-emerald-700 dark:text-emerald-400">
-                      {isEn ? 'Correct answer: ' : 'Đáp án đúng: '}
+                      {tx({ vi: "Đáp án đúng: ", en: "Correct answer: ", zh: "正确答案：" })}
                       {m.question.options[m.question.correctIndex]}
                     </p>
                   </div>
@@ -418,9 +411,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {bookmarkedTerms.length === 0 ? (
                 <p className="text-xs text-ink-500 col-span-2">
-                  {isEn
-                    ? 'No saved terms yet. Open the Lexicon and click "Save".'
-                    : 'Chưa có thuật ngữ nào được lưu. Hãy mở Từ điển và bấm nút “Lưu lại”.'}
+                  {tx({ vi: "Chưa có thuật ngữ nào được lưu. Hãy mở Từ điển và bấm nút “Lưu lại”.", en: "No saved terms yet. Open the Lexicon and click \"Save\".", zh: "暂无保存的术语。请打开词典并点击“保存”。" })}
                 </p>
               ) : (
                 bookmarkedTerms.map((t) => (
@@ -444,9 +435,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
             <div className="space-y-2">
               {unlockedKeys.length === 0 ? (
                 <p className="text-xs text-ink-500">
-                  {isEn
-                    ? 'No books or AI Skills unlocked with VNE Points yet.'
-                    : 'Chưa mở khóa sách hoặc AI Skill nào bằng VNE Points.'}
+                  {tx({ vi: "Chưa mở khóa sách hoặc AI Skill nào bằng VNE Points.", en: "No books or AI Skills unlocked with VNE Points yet.", zh: "暂未使用 VNE 积分解锁任何图书或 AI 技能。" })}
                 </p>
               ) : (
                 unlockedKeys.map((k) => (
@@ -469,38 +458,38 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
               >
                 <h3 className="font-bold text-sm flex items-center gap-2">
                   <User className="w-4 h-4 text-[#146EBE]" />{' '}
-                  {isEn ? 'Personal Profile Details' : 'Thông tin Hồ sơ Cá nhân'}
+                  {tx({ vi: "Thông tin Hồ sơ Cá nhân", en: "Personal Profile Details", zh: "个人档案详情" })}
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs font-semibold mb-1">
-                      {isEn ? 'Display Name' : 'Tên hiển thị'}
+                      {tx({ vi: "Tên hiển thị", en: "Display Name", zh: "显示名称" })}
                     </label>
                     <input
                       type="text"
                       value={editName}
                       onChange={(e) => setEditName(e.target.value)}
-                      placeholder={isEn ? 'VNEconomics Learner' : 'Học viên VNEconomics'}
+                      placeholder={tx({ vi: "Học viên VNEconomics", en: "VNEconomics Learner", zh: "VNEconomics 学员" })}
                       className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-ink-700 bg-slate-50 dark:bg-ink-950 text-xs"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold mb-1">{isEn ? 'Role' : 'Vai trò'}</label>
+                    <label className="block text-xs font-semibold mb-1">{tx({ vi: "Vai trò", en: "Role", zh: "角色" })}</label>
                     <select
                       value={editRole}
                       onChange={(e) => setEditRole(e.target.value as LearnerRole)}
                       className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-ink-700 bg-slate-50 dark:bg-ink-950 text-xs"
                     >
-                      <option value="Sinh viên">{isEn ? 'Student' : 'Sinh viên'}</option>
-                      <option value="Nghiên cứu sinh">{isEn ? 'PhD / Researcher' : 'Nghiên cứu sinh'}</option>
-                      <option value="Giảng viên">{isEn ? 'Lecturer / Professor' : 'Giảng viên'}</option>
-                      <option value="Nhà phát triển / Đầu tư">{isEn ? 'Developer / Investor' : 'Nhà phát triển / Đầu tư'}</option>
+                      <option value="Sinh viên">{tx({ vi: "Sinh viên", en: "Student", zh: "学生" })}</option>
+                      <option value="Nghiên cứu sinh">{tx({ vi: "Nghiên cứu sinh", en: "PhD / Researcher", zh: "博士 / 研究生" })}</option>
+                      <option value="Giảng viên">{tx({ vi: "Giảng viên", en: "Lecturer / Professor", zh: "讲师 / 教授" })}</option>
+                      <option value="Nhà phát triển / Đầu tư">{tx({ vi: "Nhà phát triển / Đầu tư", en: "Developer / Investor", zh: "开发者 / 投资者" })}</option>
                     </select>
                   </div>
                 </div>
                 <div>
                   <label className="block text-xs font-semibold mb-1">
-                    {isEn ? 'Learning Goal' : 'Mục tiêu học tập'}
+                    {tx({ vi: "Mục tiêu học tập", en: "Learning Goal", zh: "学习目标" })}
                   </label>
                   <input
                     type="text"
@@ -513,18 +502,16 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                   type="submit"
                   className="px-4 py-2 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-bold"
                 >
-                  {isEn ? 'Save Changes' : 'Lưu thay đổi'}
+                  {tx({ vi: "Lưu thay đổi", en: "Save Changes", zh: "保存更改" })}
                 </button>
               </form>
 
               <div className="p-5 rounded-2xl bg-white dark:bg-ink-900 border border-slate-200 dark:border-ink-800 space-y-3">
                 <h3 className="font-bold text-sm">
-                  {isEn ? 'Backup & Restore Learning Data (.JSON)' : 'Sao lưu & Khôi phục Dữ liệu Học tập (.JSON)'}
+                  {tx({ vi: "Sao lưu & Khôi phục Dữ liệu Học tập (.JSON)", en: "Backup & Restore Learning Data (.JSON)", zh: "备份与恢复学习数据 (.JSON)" })}
                 </h3>
                 <p className="text-xs text-ink-500">
-                  {isEn
-                    ? 'Export all VNE Points, practice history, SM-2 cards, Mistake Vault, and unlocked resources to another device.'
-                    : 'Xuất toàn bộ điểm VNE, lịch sử luyện tập, thẻ SM-2, Mistake Vault và tài nguyên đã mở khóa sang thiết bị khác.'}
+                  {tx({ vi: "Xuất toàn bộ điểm VNE, lịch sử luyện tập, thẻ SM-2, Mistake Vault và tài nguyên đã mở khóa sang thiết bị khác.", en: "Export all VNE Points, practice history, SM-2 cards, Mistake Vault, and unlocked resources to another device.", zh: "将所有 VNE 积分、练习历史、SM-2 卡片、错题本和已解锁资源导出到其他设备。" })}
                 </p>
                 <div className="flex flex-wrap gap-3">
                   <button
@@ -532,14 +519,14 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                     onClick={handleExport}
                     className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#146EBE] text-white text-xs font-bold"
                   >
-                    <Download className="w-4 h-4" /> {isEn ? 'Export JSON Backup' : 'Xuất file Backup JSON'}
+                    <Download className="w-4 h-4" /> {tx({ vi: "Xuất file Backup JSON", en: "Export JSON Backup", zh: "导出备份 JSON" })}
                   </button>
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
                     className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-200 dark:border-ink-700 text-xs font-semibold"
                   >
-                    <Upload className="w-4 h-4" /> {isEn ? 'Import JSON Backup' : 'Nhập file Backup JSON'}
+                    <Upload className="w-4 h-4" /> {tx({ vi: "Nhập file Backup JSON", en: "Import JSON Backup", zh: "导入备份 JSON" })}
                   </button>
                   <input
                     ref={fileInputRef}

@@ -113,7 +113,7 @@ test('MarketOverviewShowcase covers all 7 child market subpages with CTAs, pure 
     assert.equal(vnDiacriticRe.test(m[2]), false, `Vietnamese character leaked in EN property: ${m[2]}`);
   }
   const ternaryEnMatches = [...showcaseSrc.matchAll(/\bisEn\s*\?\s*(['"`])((?:\\.|(?!\1).)*)\1/g)];
-  assert.ok(ternaryEnMatches.length >= 25);
+  assert.ok(enPropertyMatches.length + ternaryEnMatches.length >= 40);
   for (const m of ternaryEnMatches) {
     assert.equal(vnDiacriticRe.test(m[2]), false, `Vietnamese character leaked in isEn ternary: ${m[2]}`);
   }

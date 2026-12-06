@@ -56,11 +56,12 @@ import {
   type PredictionTxMode,
 } from './predictionMarketService.ts';
 import { validateNewMarketLocally } from './predictionOracleService.ts';
+import { tx } from '../../core/i18n/i18nService.ts';
 
 type SortMode = 'volume' | 'newest' | 'ending' | 'competitive';
 type ChartTimeframe = '1H' | '6H' | '1D' | '1W' | '1M' | 'ALL';
 
-const SemiGauge: React.FC<{ pct: number; isEn: boolean }> = ({ pct, isEn }) => {
+const SemiGauge: React.FC<{ pct: number; isEn: boolean }> = ({ pct, isEn: _isEn }) => {
   const clamped = Math.max(1, Math.min(99, pct));
   const radius = 24;
   const circumference = Math.PI * radius;
@@ -97,7 +98,7 @@ const SemiGauge: React.FC<{ pct: number; isEn: boolean }> = ({ pct, isEn }) => {
         </text>
       </svg>
       <span className="text-[10px] font-medium text-ink-500 -mt-1">
-        {isEn ? 'chance' : 'xác suất'}
+        {tx({ vi: "xác suất", en: "chance", zh: "概率" })}
       </span>
     </div>
   );
@@ -204,10 +205,10 @@ const ProbabilityHistoryChart: React.FC<{
 
       <div className="flex items-center justify-between text-[11px] text-ink-500 pt-1 border-t border-paper-200 dark:border-ink-800">
         <span>
-          {isEn ? 'Source' : 'Nguồn đối chiếu'}: <strong>{market.resolutionSourceLabel}</strong>
+          {tx({ vi: "Nguồn đối chiếu", en: "Source", zh: "来源" })}: <strong>{market.resolutionSourceLabel}</strong>
         </span>
         <span>
-          {isEn ? 'AMM Testnet Pool Liquidity' : 'Thanh khoản AMM Testnet'}:{' '}
+          {tx({ vi: "Thanh khoản AMM Testnet", en: "AMM Testnet Pool Liquidity", zh: "AMM 测试网池流动性" })}:{' '}
           <strong>{market.liquidityVne.toLocaleString()} VNE</strong>
         </span>
       </div>
@@ -219,12 +220,8 @@ export const PredictionMarketPage: React.FC = () => {
   const { isEn } = useTranslation();
 
   useSEO({
-    title: isEn
-      ? 'Prediction Market (Testnet Tokens) | VNEconomics'
-      : 'Sàn Dự báo Kinh tế & Web3 (Token Testnet) | VNEconomics',
-    description: isEn
-      ? 'Polymarket-style prediction markets on Macro, Crypto, AI & Carbon Credits powered by EVM Sepolia & Cardano Preprod Testnet.'
-      : 'Thị trường dự báo chuẩn Polymarket về Vĩ mô, Crypto, AI & Tín chỉ Carbon chạy bằng Token Testnet (EVM Sepolia & Cardano Preprod).',
+    title: tx({ vi: "Sàn Dự báo Kinh tế & Web3 (Token Testnet) | VNEconomics", en: "Prediction Market (Testnet Tokens) | VNEconomics", zh: "预测市场（测试网代币） | VNEconomics" }),
+    description: tx({ vi: "Thị trường dự báo chuẩn Polymarket về Vĩ mô, Crypto, AI & Tín chỉ Carbon chạy bằng Token Testnet (EVM Sepolia & Cardano Preprod).", en: "Polymarket-style prediction markets on Macro, Crypto, AI & Carbon Credits powered by EVM Sepolia & Cardano Preprod Testnet.", zh: "由 EVM Sepolia 和 Cardano Preprod 测试网驱动的宏观、加密货币、AI 与碳信用 Polymarket 风格预测市场。" }),
     canonicalPath: '/du-bao/',
   });
 
@@ -317,14 +314,12 @@ export const PredictionMarketPage: React.FC = () => {
       setProposeTopicReason('');
       setProposeTopicFeedback({
         ok: true,
-        msg: isEn
-          ? 'Topic submitted! It will appear here once approved by Admin.'
-          : 'Đã gửi đề xuất! Chủ đề sẽ hiển thị sau khi Admin duyệt.',
+        msg: tx({ vi: "Đã gửi đề xuất! Chủ đề sẽ hiển thị sau khi Admin duyệt.", en: "Topic submitted! It will appear here once approved by Admin.", zh: "主题已提交！管理员审核通过后将显示在此处。" }),
       });
     } catch (err) {
       setProposeTopicFeedback({
         ok: false,
-        msg: err instanceof Error ? err.message : isEn ? 'Unable to submit topic.' : 'Không thể gửi đề xuất.',
+        msg: err instanceof Error ? err.message : tx({ vi: "Không thể gửi đề xuất.", en: "Unable to submit topic.", zh: "无法提交主题。" }),
       });
     } finally {
       setProposeTopicBusy(false);
@@ -401,15 +396,13 @@ export const PredictionMarketPage: React.FC = () => {
       setNotice({
         ok: !state.isMainnetDanger,
         msg: state.isMainnetDanger
-          ? isEn
-            ? 'Mainnet blocked! Switch to Base Sepolia Testnet.'
-            : 'Đã chặn Mainnet! Hãy chuyển sang mạng Base Sepolia Testnet.'
+          ? tx({ vi: "Đã chặn Mainnet! Hãy chuyển sang mạng Base Sepolia Testnet.", en: "Mainnet blocked! Switch to Base Sepolia Testnet.", zh: "主网已阻止！请切换至 Base Sepolia 测试网。" })
           : isEn
             ? `Connected ${state.walletName} (${state.networkName}).`
             : `Đã kết nối ${state.walletName} (${state.networkName}).`,
       });
     } catch (err) {
-      setNotice({ ok: false, msg: formatWalletError(err, isEn ? 'EVM connection failed.' : 'Kết nối ví EVM thất bại.') });
+      setNotice({ ok: false, msg: formatWalletError(err, tx({ vi: "Kết nối ví EVM thất bại.", en: "EVM connection failed.", zh: "EVM 连接失败。" })) });
     } finally {
       setWalletBusy(false);
     }
@@ -425,15 +418,13 @@ export const PredictionMarketPage: React.FC = () => {
       setNotice({
         ok: state.isTestnet,
         msg: state.isMainnetDanger
-          ? isEn
-            ? 'Cardano Mainnet blocked! Switch to Preprod Testnet.'
-            : 'Đã chặn Cardano Mainnet! Hãy chuyển sang Preprod Testnet.'
+          ? tx({ vi: "Đã chặn Cardano Mainnet! Hãy chuyển sang Preprod Testnet.", en: "Cardano Mainnet blocked! Switch to Preprod Testnet.", zh: "Cardano 主网已阻止！请切换至 Preprod 测试网。" })
           : isEn
             ? `Connected Cardano ${walletId.toUpperCase()} (Preprod).`
             : `Đã kết nối ví Cardano ${walletId.toUpperCase()} (Preprod).`,
       });
     } catch (err) {
-      setNotice({ ok: false, msg: formatWalletError(err, isEn ? 'Cardano connection failed.' : 'Kết nối ví Cardano thất bại.') });
+      setNotice({ ok: false, msg: formatWalletError(err, tx({ vi: "Kết nối ví Cardano thất bại.", en: "Cardano connection failed.", zh: "Cardano 连接失败。" })) });
     } finally {
       setWalletBusy(false);
     }
@@ -465,7 +456,7 @@ export const PredictionMarketPage: React.FC = () => {
         explorerUrl: proof.explorerUrl,
       });
     } catch (err) {
-      setNotice({ ok: false, msg: formatWalletError(err, isEn ? 'Transaction failed.' : 'Giao dịch thất bại.') });
+      setNotice({ ok: false, msg: formatWalletError(err, tx({ vi: "Giao dịch thất bại.", en: "Transaction failed.", zh: "交易失败。" })) });
     } finally {
       setTradeBusy(false);
     }
@@ -492,7 +483,7 @@ export const PredictionMarketPage: React.FC = () => {
         explorerUrl: proof.explorerUrl,
       });
     } catch (err) {
-      setNotice({ ok: false, msg: formatWalletError(err, isEn ? 'Sell failed.' : 'Bán vị thế thất bại.') });
+      setNotice({ ok: false, msg: formatWalletError(err, tx({ vi: "Bán vị thế thất bại.", en: "Sell failed.", zh: "卖出失败。" })) });
     } finally {
       setTradeBusy(false);
     }
@@ -538,9 +529,7 @@ export const PredictionMarketPage: React.FC = () => {
       setNewRules('');
       setNotice({
         ok: true,
-        msg: isEn
-          ? 'Submitted! Your market is queued for AI & Admin approval (+15 VNE Points).'
-          : 'Đã gửi đề xuất! Kèo mới đang chờ AI & Admin duyệt tại /admin/ (+15 VNE Points).',
+        msg: tx({ vi: "Đã gửi đề xuất! Kèo mới đang chờ AI & Admin duyệt tại /admin/ (+15 VNE Points).", en: "Submitted! Your market is queued for AI & Admin approval (+15 VNE Points).", zh: "已提交！市场已排队等待 AI 与管理员审核 (+15 VNE 积分)。" }),
         explorerUrl: proof.explorerUrl,
       });
     } catch (err) {
@@ -586,12 +575,12 @@ export const PredictionMarketPage: React.FC = () => {
             <Filter className="w-3.5 h-3.5 text-[#146EBE]" />
             <span>
               {mobileFilterOpen
-                ? isEn ? 'Hide Filters & Wallet' : 'Thu gọn Bộ lọc & Ví'
-                : isEn ? 'Filters & Testnet Wallet' : 'Bộ lọc & Ví Testnet'}
+                ? tx({ vi: "Thu gọn Bộ lọc & Ví", en: "Hide Filters & Wallet", zh: "隐藏筛选与钱包" })
+                : tx({ vi: "Bộ lọc & Ví Testnet", en: "Filters & Testnet Wallet", zh: "筛选与测试网钱包" })}
             </span>
           </button>
           <span className="text-[11px] font-semibold text-ink-500">
-            {filteredMarkets.length} {isEn ? 'markets' : 'kèo'}
+            {filteredMarkets.length} {tx({ vi: "kèo", en: "markets", zh: "市场" })}
           </span>
         </div>
 
@@ -600,14 +589,14 @@ export const PredictionMarketPage: React.FC = () => {
           <div className="flex items-center gap-2 pb-3 border-b border-paper-200 dark:border-ink-800">
             <Filter className="w-4 h-4 text-[#146EBE]" />
             <h2 className="text-xs font-extrabold uppercase tracking-wider text-ink-950 dark:text-paper-50">
-              {isEn ? 'Prediction Filters' : 'Bộ lọc Sàn Dự báo'}
+              {tx({ vi: "Bộ lọc Sàn Dự báo", en: "Prediction Filters", zh: "预测筛选" })}
             </h2>
           </div>
 
           {/* Categories with Live Counts */}
           <div className="space-y-1.5">
             <div className="text-[11px] font-bold uppercase tracking-wider text-ink-500 px-1">
-              {isEn ? 'Market Categories' : 'Chủ đề Dự báo'}
+              {tx({ vi: "Chủ đề Dự báo", en: "Market Categories", zh: "预测分类" })}
             </div>
             {categories.map((cat) => {
               const active = categoryFilter === cat.id;
@@ -642,7 +631,7 @@ export const PredictionMarketPage: React.FC = () => {
                 className="w-full flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-dashed border-paper-300 dark:border-ink-700 text-[11px] font-semibold text-[#146EBE] dark:text-sky-400 hover:bg-[#146EBE]/5 dark:hover:bg-sky-500/10 transition-colors"
               >
                 <Plus className="w-3.5 h-3.5" />
-                <span>{isEn ? 'Suggest a New Topic' : 'Đề xuất chủ đề mới'}</span>
+                <span>{tx({ vi: "Đề xuất chủ đề mới", en: "Suggest a New Topic", zh: "建议新话题" })}</span>
               </button>
 
               {proposeTopicOpen && (
@@ -651,7 +640,7 @@ export const PredictionMarketPage: React.FC = () => {
                   className="mt-2 p-3 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-100/80 dark:bg-ink-950/60 space-y-2.5 text-xs"
                 >
                   <div className="text-[11px] font-bold text-ink-800 dark:text-paper-200">
-                    {isEn ? 'Propose a Topic for Admin Review' : 'Gửi chủ đề để Admin duyệt'}
+                    {tx({ vi: "Gửi chủ đề để Admin duyệt", en: "Propose a Topic for Admin Review", zh: "提交话题供管理员审核" })}
                   </div>
                   <input
                     type="text"
@@ -660,7 +649,7 @@ export const PredictionMarketPage: React.FC = () => {
                     value={proposeTopicLabel}
                     onChange={(e) => setProposeTopicLabel(e.target.value)}
                     placeholder={
-                      isEn ? 'e.g. Real Estate & Gold' : 'VD: Bất động sản, Vàng & Tỷ giá...'
+                      tx({ vi: "VD: Bất động sản, Vàng & Tỷ giá...", en: "e.g. Real Estate & Gold", zh: "例如：房地产与黄金" })
                     }
                     className="w-full px-2.5 py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 text-xs focus:outline-none focus:border-[#146EBE]"
                   />
@@ -670,9 +659,7 @@ export const PredictionMarketPage: React.FC = () => {
                     value={proposeTopicReason}
                     onChange={(e) => setProposeTopicReason(e.target.value)}
                     placeholder={
-                      isEn
-                        ? 'Example markets or reason (optional)'
-                        : 'Gợi ý kèo / lý do cần thiết (tùy chọn)'
+                      tx({ vi: "Gợi ý kèo / lý do cần thiết (tùy chọn)", en: "Example markets or reason (optional)", zh: "示例市场或理由（可选）" })
                     }
                     className="w-full px-2.5 py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 text-[11px] focus:outline-none focus:border-[#146EBE]"
                   />
@@ -694,7 +681,7 @@ export const PredictionMarketPage: React.FC = () => {
                       className="flex-1 py-1.5 px-2.5 rounded-lg bg-[#146EBE] hover:bg-[#115a9e] disabled:opacity-50 text-white text-[11px] font-bold inline-flex items-center justify-center gap-1"
                     >
                       {proposeTopicBusy && <Loader2 className="w-3 h-3 animate-spin" />}
-                      <span>{isEn ? 'Submit' : 'Gửi Admin duyệt'}</span>
+                      <span>{tx({ vi: "Gửi Admin duyệt", en: "Submit", zh: "提交" })}</span>
                     </button>
                     <button
                       type="button"
@@ -704,7 +691,7 @@ export const PredictionMarketPage: React.FC = () => {
                       }}
                       className="py-1.5 px-2.5 rounded-lg border border-paper-300 dark:border-ink-700 text-[11px] font-semibold text-ink-600 dark:text-paper-300 hover:bg-paper-200 dark:hover:bg-ink-800"
                     >
-                      {isEn ? 'Close' : 'Đóng'}
+                      {tx({ vi: "Đóng", en: "Close", zh: "关闭" })}
                     </button>
                   </div>
                 </form>
@@ -713,7 +700,7 @@ export const PredictionMarketPage: React.FC = () => {
               {pendingCategoryProposals.length > 0 && (
                 <div className="mt-2 space-y-1 px-1">
                   <div className="text-[10px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
-                    {isEn ? 'Pending Review' : 'Đề xuất đang chờ duyệt'}
+                    {tx({ vi: "Đề xuất đang chờ duyệt", en: "Pending Review", zh: "审核中" })}
                   </div>
                   {pendingCategoryProposals.slice(0, 3).map((p) => (
                     <div
@@ -722,7 +709,7 @@ export const PredictionMarketPage: React.FC = () => {
                     >
                       <span className="truncate">{isEn ? p.labelEn : p.labelVi}</span>
                       <span className="shrink-0 px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 text-[10px] font-semibold">
-                        {isEn ? 'Pending' : 'Chờ duyệt'}
+                        {tx({ vi: "Chờ duyệt", en: "Pending", zh: "待处理" })}
                       </span>
                     </div>
                   ))}
@@ -734,11 +721,11 @@ export const PredictionMarketPage: React.FC = () => {
           {/* Testnet Chains Checkbox */}
           <div className="space-y-2 pt-3 border-t border-paper-200 dark:border-ink-800">
             <div className="text-[11px] font-bold uppercase tracking-wider text-ink-500 px-1">
-              {isEn ? 'Testnet Networks' : 'Mạng Testnet Hỗ trợ'}
+              {tx({ vi: "Mạng Testnet Hỗ trợ", en: "Testnet Networks", zh: "测试网网络" })}
             </div>
             {[
-              { id: 'evm' as const, label: isEn ? 'EVM Sepolia (tETH)' : 'EVM Sepolia (tETH)' },
-              { id: 'cardano' as const, label: isEn ? 'Cardano Preprod (tADA)' : 'Cardano Preprod (tADA)' },
+              { id: 'evm' as const, label: tx({ vi: "EVM Sepolia (tETH)", en: "EVM Sepolia (tETH)", zh: "EVM Sepolia (tETH)" }) },
+              { id: 'cardano' as const, label: tx({ vi: "Cardano Preprod (tADA)", en: "Cardano Preprod (tADA)", zh: "Cardano Preprod (tADA)" }) },
             ].map((item) => (
               <label key={item.id} className="flex items-center gap-2.5 px-1 text-xs text-ink-800 dark:text-paper-200 cursor-pointer">
                 <input
@@ -755,7 +742,7 @@ export const PredictionMarketPage: React.FC = () => {
           {/* Status & Market Type Checkboxes */}
           <div className="space-y-2 pt-3 border-t border-paper-200 dark:border-ink-800">
             <div className="text-[11px] font-bold uppercase tracking-wider text-ink-500 px-1">
-              {isEn ? 'Status & Format' : 'Trạng thái & Loại kèo'}
+              {tx({ vi: "Trạng thái & Loại kèo", en: "Status & Format", zh: "状态与格式" })}
             </div>
             <label className="flex items-center gap-2.5 px-1 text-xs text-ink-800 dark:text-paper-200 cursor-pointer">
               <input
@@ -764,7 +751,7 @@ export const PredictionMarketPage: React.FC = () => {
                 onChange={() => toggleArrFilter(statusFilter, 'active', setStatusFilter)}
                 className="rounded border-paper-300 text-[#146EBE]"
               />
-              <span>{isEn ? 'Active Markets' : 'Đang mở cược (Active)'}</span>
+              <span>{tx({ vi: "Đang mở cược (Active)", en: "Active Markets", zh: "活跃市场" })}</span>
             </label>
             <label className="flex items-center gap-2.5 px-1 text-xs text-ink-800 dark:text-paper-200 cursor-pointer">
               <input
@@ -773,7 +760,7 @@ export const PredictionMarketPage: React.FC = () => {
                 onChange={() => toggleArrFilter(statusFilter, 'resolved', setStatusFilter)}
                 className="rounded border-paper-300 text-[#146EBE]"
               />
-              <span>{isEn ? 'Resolved (Claimable)' : 'Đã phân xử (Resolved)'}</span>
+              <span>{tx({ vi: "Đã phân xử (Resolved)", en: "Resolved (Claimable)", zh: "已结算（可领取）" })}</span>
             </label>
             <label className="flex items-center gap-2.5 px-1 text-xs text-ink-800 dark:text-paper-200 cursor-pointer">
               <input
@@ -782,7 +769,7 @@ export const PredictionMarketPage: React.FC = () => {
                 onChange={() => toggleArrFilter(typeFilter, 'binary', setTypeFilter)}
                 className="rounded border-paper-300 text-[#146EBE]"
               />
-              <span>{isEn ? 'Binary (Yes / No)' : 'Nhị phân (Yes / No)'}</span>
+              <span>{tx({ vi: "Nhị phân (Yes / No)", en: "Binary (Yes / No)", zh: "二元（是 / 否）" })}</span>
             </label>
             <label className="flex items-center gap-2.5 px-1 text-xs text-ink-800 dark:text-paper-200 cursor-pointer">
               <input
@@ -791,14 +778,14 @@ export const PredictionMarketPage: React.FC = () => {
                 onChange={() => toggleArrFilter(typeFilter, 'multi', setTypeFilter)}
                 className="rounded border-paper-300 text-[#146EBE]"
               />
-              <span>{isEn ? 'Multi-Outcome' : 'Đa kịch bản (Multi)'}</span>
+              <span>{tx({ vi: "Đa kịch bản (Multi)", en: "Multi-Outcome", zh: "多结果" })}</span>
             </label>
           </div>
 
           {/* Testnet Wallet Box */}
           <div className="pt-3 border-t border-paper-200 dark:border-ink-800 space-y-2.5">
             <div className="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-ink-500">
-              <span>{isEn ? 'Testnet Wallet ($0)' : 'Ví Testnet (0đ)'}</span>
+              <span>{tx({ vi: "Ví Testnet (0đ)", en: "Testnet Wallet ($0)", zh: "测试网钱包 (¥0)" })}</span>
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
             </div>
 
@@ -816,7 +803,7 @@ export const PredictionMarketPage: React.FC = () => {
                     onClick={() => void switchToBaseSepolia().then(handleConnectEvm)}
                     className="mt-1 w-full py-1 rounded-lg bg-red-600 text-white font-bold"
                   >
-                    {isEn ? 'Switch to Base Sepolia' : 'Chuyển sang Base Sepolia'}
+                    {tx({ vi: "Chuyển sang Base Sepolia", en: "Switch to Base Sepolia", zh: "切换至 Base Sepolia" })}
                   </button>
                 )}
               </div>
@@ -828,7 +815,7 @@ export const PredictionMarketPage: React.FC = () => {
                 className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-bold transition-colors"
               >
                 <Wallet className="w-3.5 h-3.5" />
-                <span>{isEn ? 'Connect EVM Sepolia' : 'Kết nối EVM Sepolia'}</span>
+                <span>{tx({ vi: "Kết nối EVM Sepolia", en: "Connect EVM Sepolia", zh: "连接 EVM Sepolia" })}</span>
               </button>
             )}
 
@@ -866,17 +853,13 @@ export const PredictionMarketPage: React.FC = () => {
             <div className="space-y-1">
               <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-[#146EBE]">
                 <TrendingUp className="w-3.5 h-3.5" />
-                <span>{isEn ? 'Polymarket-Style Testnet Sandbox' : 'Sàn Dự báo Kinh tế & Web3 (Testnet 0đ)'}</span>
+                <span>{tx({ vi: "Sàn Dự báo Kinh tế & Web3 (Testnet 0đ)", en: "Polymarket-Style Testnet Sandbox", zh: "Polymarket 风格测试网沙盒" })}</span>
               </div>
               <h1 className="font-serif text-xl sm:text-2xl font-bold text-ink-950 dark:text-paper-50">
-                {isEn
-                  ? 'Prediction Markets — Trade Real-World Probabilities'
-                  : 'Thị trường Dự báo — Đặt cược Xác suất bằng Token Testnet'}
+                {tx({ vi: "Thị trường Dự báo — Đặt cược Xác suất bằng Token Testnet", en: "Prediction Markets — Trade Real-World Probabilities", zh: "预测市场 — 交易现实世界概率" })}
               </h1>
               <p className="text-xs text-ink-600 dark:text-ink-400">
-                {isEn
-                  ? 'Hybrid Mode: Bet with real Testnet tokens (tETH/tADA) or 0-value gas signatures. Create community markets anytime.'
-                  : 'Chế độ Hybrid: Chọn gửi Token Testnet thật (tETH/tADA) hoặc ký xác thực 0đ tiết kiệm Faucet. Tự do tạo kèo dự báo mới.'}
+                {tx({ vi: "Chế độ Hybrid: Chọn gửi Token Testnet thật (tETH/tADA) hoặc ký xác thực 0đ tiết kiệm Faucet. Tự do tạo kèo dự báo mới.", en: "Hybrid Mode: Bet with real Testnet tokens (tETH/tADA) or 0-value gas signatures. Create community markets anytime.", zh: "混合模式：使用真实测试网代币 (tETH/tADA) 或零成本签名进行下注。随时创建社区市场。" })}
               </p>
             </div>
 
@@ -887,7 +870,7 @@ export const PredictionMarketPage: React.FC = () => {
                 className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-bold shadow-sm transition-colors"
               >
                 <Plus className="w-4 h-4" />
-                <span>{isEn ? 'Create Market' : 'Tạo dự báo mới'}</span>
+                <span>{tx({ vi: "Tạo dự báo mới", en: "Create Market", zh: "创建市场" })}</span>
               </button>
             </div>
           </div>
@@ -908,7 +891,7 @@ export const PredictionMarketPage: React.FC = () => {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 font-bold underline"
                 >
-                  <span>{isEn ? 'View Testnet Tx' : 'Xem giao dịch Testnet'}</span>
+                  <span>{tx({ vi: "Xem giao dịch Testnet", en: "View Testnet Tx", zh: "查看测试网交易" })}</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               )}
@@ -925,14 +908,14 @@ export const PredictionMarketPage: React.FC = () => {
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 text-xs font-bold hover:border-[#146EBE]"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
-                  <span>{isEn ? 'Back to All Markets' : 'Quay lại Sàn Dự báo'}</span>
+                  <span>{tx({ vi: "Quay lại Sàn Dự báo", en: "Back to All Markets", zh: "返回所有市场" })}</span>
                 </button>
 
                 <div className="flex items-center gap-2 text-xs text-ink-500">
                   <span>Vol: {activeMarket.volumeVne.toLocaleString()} VNE</span>
                   <span>•</span>
                   <span>
-                    {isEn ? 'Closes' : 'Chốt sổ'}: {activeMarket.endDate}
+                    {tx({ vi: "Chốt sổ", en: "Closes", zh: "截止" })}: {activeMarket.endDate}
                   </span>
                 </div>
               </div>
@@ -947,12 +930,12 @@ export const PredictionMarketPage: React.FC = () => {
                       </span>
                       {activeMarket.isCommunityCreated && (
                         <span className="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 text-[10px] font-bold">
-                          {isEn ? 'Community Created' : 'Cộng đồng khởi tạo'}
+                          {tx({ vi: "Cộng đồng khởi tạo", en: "Community Created", zh: "社区创建" })}
                         </span>
                       )}
                       {activeMarket.status === 'resolved' && (
                         <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold">
-                          {isEn ? 'Resolved: YES' : 'Đã phân xử: YES'}
+                          {tx({ vi: "Đã phân xử: YES", en: "Resolved: YES", zh: "已结算：是" })}
                         </span>
                       )}
                     </div>
@@ -969,7 +952,7 @@ export const PredictionMarketPage: React.FC = () => {
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#146EBE] hover:underline"
                       >
-                        <span>{isEn ? 'Creation Tx Proof' : 'Bằng chứng tạo kèo On-chain'}</span>
+                        <span>{tx({ vi: "Bằng chứng tạo kèo On-chain", en: "Creation Tx Proof", zh: "创建交易证明" })}</span>
                         <ExternalLink className="w-3 h-3" />
                       </a>
                     )}
@@ -986,8 +969,8 @@ export const PredictionMarketPage: React.FC = () => {
                   {activeMarket.type === 'multi' && (
                     <div className="rounded-xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 divide-y divide-paper-200 dark:divide-ink-800">
                       <div className="px-4 py-2.5 text-[11px] font-bold uppercase tracking-wider text-ink-500 flex justify-between">
-                        <span>{isEn ? 'Outcome' : 'Kịch bản dự báo'}</span>
-                        <span>{isEn ? 'Chance / Trade' : 'Xác suất / Đặt cược'}</span>
+                        <span>{tx({ vi: "Kịch bản dự báo", en: "Outcome", zh: "结果" })}</span>
+                        <span>{tx({ vi: "Xác suất / Đặt cược", en: "Chance / Trade", zh: "概率 / 交易" })}</span>
                       </div>
                       {activeMarket.outcomes.map((o) => {
                         const isSelected = o.id === activeOutcome.id;
@@ -1039,7 +1022,7 @@ export const PredictionMarketPage: React.FC = () => {
                     <div className="rounded-xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-4 space-y-3">
                       <div className="flex items-center justify-between">
                         <h3 className="text-xs font-extrabold uppercase tracking-wider text-ink-900 dark:text-paper-100">
-                          {isEn ? 'Order Book' : 'Sổ lệnh (Order Book)'} — {isEn ? activeOutcome.labelEn : activeOutcome.labelVi}
+                          {tx({ vi: "Sổ lệnh (Order Book)", en: "Order Book", zh: "订单薄" })} — {isEn ? activeOutcome.labelEn : activeOutcome.labelVi}
                         </h3>
                         <div className="inline-flex rounded-lg bg-paper-100 dark:bg-ink-800 p-0.5 text-[11px] font-bold">
                           {(['YES', 'NO'] as PredictionSide[]).map((s) => (
@@ -1060,9 +1043,9 @@ export const PredictionMarketPage: React.FC = () => {
                       </div>
 
                       <div className="grid grid-cols-3 text-[10px] font-bold uppercase text-ink-400 px-2">
-                        <span>{isEn ? 'Price' : 'Giá'}</span>
-                        <span className="text-right">{isEn ? 'Shares' : 'Cổ phần'}</span>
-                        <span className="text-right">{isEn ? 'Total (VNE)' : 'Tổng (VNE)'}</span>
+                        <span>{tx({ vi: "Giá", en: "Price", zh: "价格" })}</span>
+                        <span className="text-right">{tx({ vi: "Cổ phần", en: "Shares", zh: "份额" })}</span>
+                        <span className="text-right">{tx({ vi: "Tổng (VNE)", en: "Total (VNE)", zh: "总计 (VNE)" })}</span>
                       </div>
 
                       <div className="space-y-1">
@@ -1080,7 +1063,7 @@ export const PredictionMarketPage: React.FC = () => {
 
                       <div className="flex items-center justify-between px-2 py-1.5 rounded-lg bg-paper-100 dark:bg-ink-800 text-[11px] font-semibold text-ink-600 dark:text-ink-300">
                         <span>
-                          {isEn ? 'Last' : 'Khớp gần nhất'}: <strong>{orderBook.lastPriceCents}¢</strong>
+                          {tx({ vi: "Khớp gần nhất", en: "Last", zh: "最新成交" })}: <strong>{orderBook.lastPriceCents}¢</strong>
                         </span>
                         <span>
                           Spread: <strong>{orderBook.spreadCents}¢</strong>
@@ -1106,7 +1089,7 @@ export const PredictionMarketPage: React.FC = () => {
                   <div className="rounded-xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 overflow-hidden">
                     <div className="flex border-b border-paper-200 dark:border-ink-800 text-xs font-bold">
                       {[
-                        { id: 'rules' as const, label: isEn ? 'Rules & Oracle' : 'Quy tắc & Nguồn phân xử' },
+                        { id: 'rules' as const, label: tx({ vi: "Quy tắc & Nguồn phân xử", en: "Rules & Oracle", zh: "规则与预言机" }) },
                         { id: 'positions' as const, label: isEn ? `My Positions (${marketPositions.length})` : `Vị thế của tôi (${marketPositions.length})` },
                         { id: 'activity' as const, label: isEn ? `Live Activity (${marketActivity.length})` : `Hoạt động (${marketActivity.length})` },
                       ].map((tab) => (
@@ -1133,7 +1116,7 @@ export const PredictionMarketPage: React.FC = () => {
                           </p>
                           <div className="flex flex-wrap items-center gap-4 pt-2 border-t border-paper-200 dark:border-ink-800 text-ink-500">
                             <span>
-                              {isEn ? 'Resolution Source' : 'Nguồn dữ liệu đối chiếu'}:{' '}
+                              {tx({ vi: "Nguồn dữ liệu đối chiếu", en: "Resolution Source", zh: "解析来源" })}:{' '}
                               <a
                                 href={activeMarket.resolutionSourceUrl}
                                 target="_blank"
@@ -1145,7 +1128,7 @@ export const PredictionMarketPage: React.FC = () => {
                               </a>
                             </span>
                             <span>
-                              {isEn ? 'Treasury EVM' : 'Ví Treasury EVM'}:{' '}
+                              {tx({ vi: "Ví Treasury EVM", en: "Treasury EVM", zh: "EVM 国库" })}:{' '}
                               <code className="font-mono text-[11px]">0x1A81...0C26</code>
                             </span>
                           </div>
@@ -1156,9 +1139,7 @@ export const PredictionMarketPage: React.FC = () => {
                         <div className="space-y-2.5">
                           {marketPositions.length === 0 ? (
                             <p className="text-ink-500">
-                              {isEn
-                                ? 'No Testnet positions on this market yet. Place an order on the right!'
-                                : 'Chưa có vị thế Testnet nào trên sự kiện này. Hãy đặt lệnh ở khung bên phải!'}
+                              {tx({ vi: "Chưa có vị thế Testnet nào trên sự kiện này. Hãy đặt lệnh ở khung bên phải!", en: "No Testnet positions on this market yet. Place an order on the right!", zh: "当前市场暂无测试网仓位。请在右侧下单！" })}
                             </p>
                           ) : (
                             marketPositions.map((pos) => {
@@ -1182,12 +1163,10 @@ export const PredictionMarketPage: React.FC = () => {
                                       <span>{isEn ? pos.outcomeLabelEn : pos.outcomeLabelVi}</span>
                                     </div>
                                     <div className="text-[11px] text-ink-500">
-                                      {pos.shares} {isEn ? 'shares' : 'cổ phần'} @ {pos.avgPriceCents}¢ •{' '}
+                                      {pos.shares} {tx({ vi: "cổ phần", en: "shares", zh: "份额" })} @ {pos.avgPriceCents}¢ •{' '}
                                       {pos.txMode === 'send-token'
                                         ? `${pos.tokenAmount} ${pos.tokenSymbol}`
-                                        : isEn
-                                          ? '0-Token Gas Mode'
-                                          : 'Chế độ 0 Token + Gas'}
+                                        : tx({ vi: "Chế độ 0 Token + Gas", en: "0-Token Gas Mode", zh: "0代币 Gas 模式" })}
                                     </div>
                                     <a
                                       href={pos.explorerUrl}
@@ -1205,7 +1184,7 @@ export const PredictionMarketPage: React.FC = () => {
                                       pos.claimed ? (
                                         <span className="inline-flex items-center gap-1 text-emerald-600 font-bold">
                                           <CheckCircle2 className="w-3.5 h-3.5" />
-                                          {isEn ? 'Claimed' : 'Đã nhận thưởng'}
+                                          {tx({ vi: "Đã nhận thưởng", en: "Claimed", zh: "已领取" })}
                                         </span>
                                       ) : (
                                         <button
@@ -1219,14 +1198,12 @@ export const PredictionMarketPage: React.FC = () => {
                                                   ? isEn
                                                     ? `Claimed +${rew} VNE Points!`
                                                     : `Đã nhận thưởng +${rew} VNE Points!`
-                                                  : isEn
-                                                    ? 'Position settled (0 payout).'
-                                                    : 'Vị thế đã tất toán (không trúng thưởng).',
+                                                  : tx({ vi: "Vị thế đã tất toán (không trúng thưởng).", en: "Position settled (0 payout).", zh: "仓位已结算（派彩为 0）。" }),
                                             });
                                           }}
                                           className="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold"
                                         >
-                                          {isEn ? 'Claim Payout' : 'Nhận thưởng'}
+                                          {tx({ vi: "Nhận thưởng", en: "Claim Payout", zh: "领取派彩" })}
                                         </button>
                                       )
                                     ) : (
@@ -1253,7 +1230,7 @@ export const PredictionMarketPage: React.FC = () => {
                         <div className="divide-y divide-paper-200 dark:divide-ink-800">
                           {marketActivity.length === 0 ? (
                             <p className="text-ink-500 py-2">
-                              {isEn ? 'No activity recorded yet.' : 'Chưa có giao dịch gần đây.'}
+                              {tx({ vi: "Chưa có giao dịch gần đây.", en: "No activity recorded yet.", zh: "暂无活动记录。" })}
                             </p>
                           ) : (
                             marketActivity.map((act) => (
@@ -1295,7 +1272,7 @@ export const PredictionMarketPage: React.FC = () => {
                             : 'border-transparent text-ink-500'
                         }`}
                       >
-                        {isEn ? 'Buy' : 'Mua (Đặt cược)'}
+                        {tx({ vi: "Mua (Đặt cược)", en: "Buy", zh: "买入" })}
                       </button>
                       <button
                         type="button"
@@ -1309,7 +1286,7 @@ export const PredictionMarketPage: React.FC = () => {
                             : 'border-transparent text-ink-500'
                         }`}
                       >
-                        {isEn ? 'Sell' : 'Bán sớm'}
+                        {tx({ vi: "Bán sớm", en: "Sell", zh: "平仓" })}
                       </button>
                     </div>
                     <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-paper-100 dark:bg-ink-800 text-ink-600 dark:text-ink-300">
@@ -1319,7 +1296,7 @@ export const PredictionMarketPage: React.FC = () => {
 
                   {/* Selected Outcome Label */}
                   <div className="text-xs font-semibold text-ink-600 dark:text-ink-400">
-                    {isEn ? 'Outcome' : 'Kịch bản'}:{' '}
+                    {tx({ vi: "Kịch bản", en: "Outcome", zh: "结果" })}:{' '}
                     <strong className="text-ink-950 dark:text-paper-50">
                       {isEn ? activeOutcome.labelEn : activeOutcome.labelVi}
                     </strong>
@@ -1360,7 +1337,7 @@ export const PredictionMarketPage: React.FC = () => {
                   {/* Chain Family Switch */}
                   <div className="space-y-1.5">
                     <label className="text-[11px] font-bold uppercase tracking-wider text-ink-500">
-                      {isEn ? 'Testnet Network' : 'Chọn mạng Testnet'}
+                      {tx({ vi: "Chọn mạng Testnet", en: "Testnet Network", zh: "测试网" })}
                     </label>
                     <div className="grid grid-cols-2 gap-1.5 text-[11px] font-bold">
                       <button
@@ -1406,7 +1383,7 @@ export const PredictionMarketPage: React.FC = () => {
                               onClick={() => void switchToBaseSepolia().then(handleConnectEvm)}
                               className="shrink-0 px-2 py-0.5 rounded bg-red-600 text-white font-bold"
                             >
-                              {isEn ? 'Switch Sepolia' : 'Đổi Sepolia'}
+                              {tx({ vi: "Đổi Sepolia", en: "Switch Sepolia", zh: "切换 Sepolia" })}
                             </button>
                           )}
                         </div>
@@ -1418,7 +1395,7 @@ export const PredictionMarketPage: React.FC = () => {
                           className="mt-2 w-full inline-flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-lg bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-[11px] font-bold"
                         >
                           <Wallet className="w-3.5 h-3.5" />
-                          <span>{isEn ? 'Connect EVM Sepolia Wallet' : 'Kết nối ví EVM Sepolia ngay'}</span>
+                          <span>{tx({ vi: "Kết nối ví EVM Sepolia ngay", en: "Connect EVM Sepolia Wallet", zh: "连接 EVM Sepolia 钱包" })}</span>
                         </button>
                       )
                     ) : cardano ? (
@@ -1445,7 +1422,7 @@ export const PredictionMarketPage: React.FC = () => {
                   {/* HYBRID MODE TOGGLE */}
                   <div className="rounded-xl border border-paper-200 dark:border-ink-800 bg-paper-100/70 dark:bg-ink-800/50 p-2.5 space-y-2">
                     <div className="text-[11px] font-bold text-ink-800 dark:text-paper-200">
-                      {isEn ? 'Hybrid Testnet Execution Mode' : 'Chế độ Hybrid (Linh hoạt Faucet)'}
+                      {tx({ vi: "Chế độ Hybrid (Linh hoạt Faucet)", en: "Hybrid Testnet Execution Mode", zh: "混合测试网执行模式" })}
                     </div>
                     <div className="grid grid-cols-2 gap-1.5 text-[11px] font-semibold">
                       <button
@@ -1468,7 +1445,7 @@ export const PredictionMarketPage: React.FC = () => {
                             : 'border-transparent text-ink-500'
                         }`}
                       >
-                        {isEn ? '0-Token + Gas' : '0 Token + Gas'}
+                        {tx({ vi: "0 Token + Gas", en: "0-Token + Gas", zh: "0代币 + Gas" })}
                       </button>
                     </div>
                   </div>
@@ -1516,9 +1493,7 @@ export const PredictionMarketPage: React.FC = () => {
                           value={cardanoTxInput}
                           onChange={(e) => setCardanoTxInput(e.target.value)}
                           placeholder={
-                            isEn
-                              ? 'Optional: paste Preprod txHash (or leave blank for CIP-8 sign)'
-                              : 'Tùy chọn: dán Preprod txHash (hoặc để trống để ký CIP-8)'
+                            tx({ vi: "Tùy chọn: dán Preprod txHash (hoặc để trống để ký CIP-8)", en: "Optional: paste Preprod txHash (or leave blank for CIP-8 sign)", zh: "可选：粘贴 Preprod 交易哈希（留空则进行 CIP-8 签名）" })
                           }
                           className="w-full px-3 py-2 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-950 text-[11px]"
                         />
@@ -1528,21 +1503,21 @@ export const PredictionMarketPage: React.FC = () => {
                       {liveQuote && (
                         <div className="rounded-xl bg-paper-100 dark:bg-ink-800/70 p-3 space-y-1.5 text-xs">
                           <div className="flex justify-between">
-                            <span className="text-ink-500">{isEn ? 'Avg. Price' : 'Giá khớp TB'}</span>
+                            <span className="text-ink-500">{tx({ vi: "Giá khớp TB", en: "Avg. Price", zh: "均价" })}</span>
                             <span className="font-bold tabular-nums">{liveQuote.avgPriceCents}¢</span>
                           </div>
                           <div className="flex justify-between">
-                            <span className="text-ink-500">{isEn ? 'Est. Shares' : 'Số cổ phần nhận'}</span>
+                            <span className="text-ink-500">{tx({ vi: "Số cổ phần nhận", en: "Est. Shares", zh: "预计份额" })}</span>
                             <span className="font-bold tabular-nums">{liveQuote.shares}</span>
                           </div>
                           <div className="flex justify-between">
-                            <span className="text-ink-500">{isEn ? 'To win (if right)' : 'Nhận nếu thắng'}</span>
+                            <span className="text-ink-500">{tx({ vi: "Nhận nếu thắng", en: "To win (if right)", zh: "潜在奖金（若预测正确）" })}</span>
                             <span className="font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums">
                               {liveQuote.toWinVne.toLocaleString()} VNE
                             </span>
                           </div>
                           <div className="flex justify-between text-[11px] pt-1 border-t border-paper-200 dark:border-ink-700">
-                            <span className="text-ink-500">{isEn ? 'Reward Bonus' : 'Thưởng học tập'}</span>
+                            <span className="text-ink-500">{tx({ vi: "Thưởng học tập", en: "Reward Bonus", zh: "学习奖励" })}</span>
                             <span className="font-bold text-[#146EBE]">
                               +{txMode === 'send-token' ? 10 : 5} VNE Points
                             </span>
@@ -1559,9 +1534,7 @@ export const PredictionMarketPage: React.FC = () => {
                         {tradeBusy && <Loader2 className="w-4 h-4 animate-spin" />}
                         <span>
                           {activeMarket.status === 'resolved'
-                            ? isEn
-                              ? 'Market Resolved'
-                              : 'Sự kiện đã phân xử'
+                            ? tx({ vi: "Sự kiện đã phân xử", en: "Market Resolved", zh: "市场已结算" })
                             : isEn
                               ? `Place ${tradeSide} Order (${txMode === 'send-token' ? `${tokenAmount} ${tokenSymbol}` : '0-Token Sig'})`
                               : `Đặt cược ${tradeSide} On-chain (${txMode === 'send-token' ? `${tokenAmount} ${tokenSymbol}` : 'Ký 0đ + Gas'})`}
@@ -1573,9 +1546,7 @@ export const PredictionMarketPage: React.FC = () => {
                   {tradeAction === 'sell' && (
                     <div className="text-xs text-ink-600 dark:text-ink-300 space-y-2 py-2">
                       <p>
-                        {isEn
-                          ? 'Select any open position in the "My Positions" tab on the left to close early and lock in VNE Points.'
-                          : 'Chọn vị thế đang mở ở tab "Vị thế của tôi" bên trái để bán sớm và thu hồi VNE Points theo giá thị trường.'}
+                        {tx({ vi: "Chọn vị thế đang mở ở tab \"Vị thế của tôi\" bên trái để bán sớm và thu hồi VNE Points theo giá thị trường.", en: "Select any open position in the \"My Positions\" tab on the left to close early and lock in VNE Points.", zh: "请在左侧“我的仓位”标签页中选择任意未平仓仓位，以便提前平仓并锁定 VNE 积分。" })}
                       </p>
                     </div>
                   )}
@@ -1593,7 +1564,7 @@ export const PredictionMarketPage: React.FC = () => {
                     type="search"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder={isEn ? 'Search prediction markets...' : 'Tìm kiếm sự kiện dự báo...'}
+                    placeholder={tx({ vi: "Tìm kiếm sự kiện dự báo...", en: "Search prediction markets...", zh: "搜索预测市场..." })}
                     className="w-full pl-9 pr-3 py-2 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 text-xs focus:outline-none focus:border-[#146EBE]"
                   />
                 </div>
@@ -1615,20 +1586,20 @@ export const PredictionMarketPage: React.FC = () => {
                   <select
                     value={sortMode}
                     onChange={(e) => setSortMode(e.target.value as SortMode)}
-                    aria-label={isEn ? 'Sort markets' : 'Sắp xếp thị trường'}
+                    aria-label={tx({ vi: "Sắp xếp thị trường", en: "Sort markets", zh: "市场排序" })}
                     className="px-3 py-2 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 text-xs font-bold"
                   >
-                    <option value="volume">{isEn ? 'Sort: Total Volume' : 'Sắp xếp: Khối lượng cao'}</option>
-                    <option value="newest">{isEn ? 'Sort: Newest' : 'Sắp xếp: Mới nhất'}</option>
-                    <option value="ending">{isEn ? 'Sort: Ending Soon' : 'Sắp xếp: Sắp chốt sổ'}</option>
-                    <option value="competitive">{isEn ? 'Sort: Competitive (50/50)' : 'Sắp xếp: Kèo cân 50/50'}</option>
+                    <option value="volume">{tx({ vi: "Sắp xếp: Khối lượng cao", en: "Sort: Total Volume", zh: "按总交易量排序" })}</option>
+                    <option value="newest">{tx({ vi: "Sắp xếp: Mới nhất", en: "Sort: Newest", zh: "按最新排序" })}</option>
+                    <option value="ending">{tx({ vi: "Sắp xếp: Sắp chốt sổ", en: "Sort: Ending Soon", zh: "即将截止" })}</option>
+                    <option value="competitive">{tx({ vi: "Sắp xếp: Kèo cân 50/50", en: "Sort: Competitive (50/50)", zh: "最激烈 (50/50)" })}</option>
                   </select>
                 </div>
               </div>
 
               {filteredMarkets.length === 0 ? (
                 <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-10 text-center text-xs text-ink-500">
-                  {isEn ? 'No prediction markets match your filters.' : 'Không có sự kiện dự báo nào khớp với bộ lọc hiện tại.'}
+                  {tx({ vi: "Không có sự kiện dự báo nào khớp với bộ lọc hiện tại.", en: "No prediction markets match your filters.", zh: "没有符合筛选条件的预测市场。" })}
                 </div>
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
@@ -1650,12 +1621,12 @@ export const PredictionMarketPage: React.FC = () => {
                                 </span>
                                 {market.isCommunityCreated && (
                                   <span className="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 text-[10px] font-bold">
-                                    {isEn ? 'Community' : 'Cộng đồng'}
+                                    {tx({ vi: "Cộng đồng", en: "Community", zh: "社群" })}
                                   </span>
                                 )}
                                 {market.status === 'resolved' && (
                                   <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold">
-                                    {isEn ? 'Resolved' : 'Đã chốt'}
+                                    {tx({ vi: "Đã chốt", en: "Resolved", zh: "已结算" })}
                                   </span>
                                 )}
                               </div>
@@ -1747,7 +1718,7 @@ export const PredictionMarketPage: React.FC = () => {
                           </div>
                           <button
                             type="button"
-                            aria-label={isEn ? 'Bookmark market' : 'Lưu theo dõi'}
+                            aria-label={tx({ vi: "Lưu theo dõi", en: "Bookmark market", zh: "收藏市场" })}
                             onClick={(e) => {
                               e.stopPropagation();
                               togglePredictionWatchlist(market.id);
@@ -1781,7 +1752,7 @@ export const PredictionMarketPage: React.FC = () => {
               <div className="flex items-center gap-2">
                 <Flame className="w-4 h-4 text-[#146EBE]" />
                 <h2 className="font-serif text-lg font-bold">
-                  {isEn ? 'Create Prediction Market (Testnet)' : 'Tạo Thị trường Dự báo mới (Testnet)'}
+                  {tx({ vi: "Tạo Thị trường Dự báo mới (Testnet)", en: "Create Prediction Market (Testnet)", zh: "创建预测市场 (Testnet)" })}
                 </h2>
               </div>
               <button type="button" onClick={() => setCreateOpen(false)} className="p-1 rounded-lg hover:bg-paper-200 dark:hover:bg-ink-800">
@@ -1800,7 +1771,7 @@ export const PredictionMarketPage: React.FC = () => {
                       : 'border-paper-300 dark:border-ink-700'
                   }`}
                 >
-                  <span>{isEn ? 'Binary (Yes / No)' : 'Nhị phân (Yes / No)'}</span>
+                  <span>{tx({ vi: "Nhị phân (Yes / No)", en: "Binary (Yes / No)", zh: "二元（是 / 否）" })}</span>
                 </button>
                 <button
                   type="button"
@@ -1812,13 +1783,13 @@ export const PredictionMarketPage: React.FC = () => {
                   }`}
                 >
                   <Layers className="w-3.5 h-3.5" />
-                  <span>{isEn ? 'Multi-Outcome' : 'Đa kịch bản'}</span>
+                  <span>{tx({ vi: "Đa kịch bản", en: "Multi-Outcome", zh: "多结果" })}</span>
                 </button>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label className="font-bold">{isEn ? 'Category' : 'Chuyên mục'}</label>
+                  <label className="font-bold">{tx({ vi: "Chuyên mục", en: "Category", zh: "分类" })}</label>
                   <select
                     value={newCategory}
                     onChange={(e) => setNewCategory(e.target.value as PredictionCategory)}
@@ -1832,7 +1803,7 @@ export const PredictionMarketPage: React.FC = () => {
                   </select>
                 </div>
                 <div className="space-y-1">
-                  <label className="font-bold">{isEn ? 'Close Date' : 'Ngày chốt sổ'}</label>
+                  <label className="font-bold">{tx({ vi: "Ngày chốt sổ", en: "Close Date", zh: "截止日期" })}</label>
                   <input
                     type="date"
                     value={newEndDate}
@@ -1843,16 +1814,14 @@ export const PredictionMarketPage: React.FC = () => {
               </div>
 
               <div className="space-y-1">
-                <label className="font-bold">{isEn ? 'Market Question *' : 'Câu hỏi dự báo *'}</label>
+                <label className="font-bold">{tx({ vi: "Câu hỏi dự báo *", en: "Market Question *", zh: "预测市场问题 *" })}</label>
                 <input
                   type="text"
                   required
                   value={newTitle}
                   onChange={(e) => setNewTitle(e.target.value)}
                   placeholder={
-                    isEn
-                      ? 'e.g. Will Ethereum reach $5,000 before Q3 2027?'
-                      : 'Ví dụ: Lãi suất huy động bình quân có giảm dưới 4.5% trong Q2/2027?'
+                    tx({ vi: "Ví dụ: Lãi suất huy động bình quân có giảm dưới 4.5% trong Q2/2027?", en: "e.g. Will Ethereum reach $5,000 before Q3 2027?", zh: "例如：2027年第二季度平均存款利率会降至 4.5% 以下吗？" })
                   }
                   className="w-full px-3 py-2 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-950"
                 />
@@ -1861,7 +1830,7 @@ export const PredictionMarketPage: React.FC = () => {
               {newType === 'multi' && (
                 <div className="space-y-1">
                   <label className="font-bold">
-                    {isEn ? 'Outcomes (one per line, 2–5 options)' : 'Các kịch bản (mỗi dòng 1 lựa chọn, tối đa 5)'}
+                    {tx({ vi: "Các kịch bản (mỗi dòng 1 lựa chọn, tối đa 5)", en: "Outcomes (one per line, 2–5 options)", zh: "结果选项（每行一个，2–5个选项）" })}
                   </label>
                   <textarea
                     rows={3}
@@ -1873,15 +1842,13 @@ export const PredictionMarketPage: React.FC = () => {
               )}
 
               <div className="space-y-1">
-                <label className="font-bold">{isEn ? 'Resolution Rules' : 'Quy tắc phân xử kết quả'}</label>
+                <label className="font-bold">{tx({ vi: "Quy tắc phân xử kết quả", en: "Resolution Rules", zh: "裁决规则" })}</label>
                 <textarea
                   rows={2}
                   value={newRules}
                   onChange={(e) => setNewRules(e.target.value)}
                   placeholder={
-                    isEn
-                      ? 'Specify exact resolution criteria and timestamp...'
-                      : 'Mô tả điều kiện thắng/thua và nguồn đối chiếu chính thức...'
+                    tx({ vi: "Mô tả điều kiện thắng/thua và nguồn đối chiếu chính thức...", en: "Specify exact resolution criteria and timestamp...", zh: "请指定具体的胜负判定标准与官方参考来源..." })
                   }
                   className="w-full px-3 py-2 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-950"
                 />
@@ -1892,7 +1859,7 @@ export const PredictionMarketPage: React.FC = () => {
                   type="text"
                   value={newSourceLabel}
                   onChange={(e) => setNewSourceLabel(e.target.value)}
-                  placeholder={isEn ? 'Source name (e.g. GSO, Fed)' : 'Tên nguồn (VD: GSO, Fed)'}
+                  placeholder={tx({ vi: "Tên nguồn (VD: GSO, Fed)", en: "Source name (e.g. GSO, Fed)", zh: "来源名称（如：国家统计局、美联储）" })}
                   className="px-3 py-2 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-950"
                 />
                 <input
@@ -1906,7 +1873,7 @@ export const PredictionMarketPage: React.FC = () => {
 
               {/* Hybrid mode for Create Market */}
               <div className="rounded-xl bg-paper-100 dark:bg-ink-800 p-3 space-y-2">
-                <div className="font-bold">{isEn ? 'On-Chain Signature Mode' : 'Chế độ Ký Testnet khởi tạo kèo'}</div>
+                <div className="font-bold">{tx({ vi: "Chế độ Ký Testnet khởi tạo kèo", en: "On-Chain Signature Mode", zh: "链上签名模式" })}</div>
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     type="button"
@@ -1917,7 +1884,7 @@ export const PredictionMarketPage: React.FC = () => {
                         : 'border-transparent text-ink-500'
                     }`}
                   >
-                    {isEn ? '0-Token + Gas (Save Faucet)' : '0 Token + Gas (Tiết kiệm Faucet)'}
+                    {tx({ vi: "0 Token + Gas (Tiết kiệm Faucet)", en: "0-Token + Gas (Save Faucet)", zh: "0 代币 + Gas（节省水龙头测试币）" })}
                   </button>
                   <button
                     type="button"
@@ -1939,7 +1906,7 @@ export const PredictionMarketPage: React.FC = () => {
                 className="w-full py-2.5 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white font-extrabold inline-flex items-center justify-center gap-2"
               >
                 {createBusy && <Loader2 className="w-4 h-4 animate-spin" />}
-                <span>{isEn ? 'Sign & Publish Market on Testnet (+15 VNE)' : 'Ký ví Testnet & Đăng thị trường (+15 VNE)'}</span>
+                <span>{tx({ vi: "Ký ví Testnet & Đăng thị trường (+15 VNE)", en: "Sign & Publish Market on Testnet (+15 VNE)", zh: "连接测试网钱包并发布预测市场（+15 VNE）" })}</span>
               </button>
             </form>
           </div>

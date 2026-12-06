@@ -6,6 +6,7 @@ import {
   hasRegisteredAccount,
   spendVnePoints,
 } from '../game/vneGameService.ts';
+import { tx } from '../../core/i18n/i18nService.ts';
 
 export const VNE_EVM_TREASURY_ADDRESS = '0x1A81221CF769d8C3398b168Dc974D945ef9F0C26';
 export const VNE_CARDANO_TESTNET_TREASURY =
@@ -263,9 +264,7 @@ export function executeTestnetSwap(params: {
   if (!hasRegisteredAccount()) {
     return {
       ok: false,
-      message: isEn
-        ? 'Please register a VNEconomics account before swapping Testnet tokens into VNE Points.'
-        : 'Vui lòng đăng ký tài khoản VNEconomics trước khi quy đổi Token Testnet lấy VNE Points vào ví.',
+      message: tx({ vi: "Vui lòng đăng ký tài khoản VNEconomics trước khi quy đổi Token Testnet lấy VNE Points vào ví.", en: "Please register a VNEconomics account before swapping Testnet tokens into VNE Points.", zh: "将测试网代币兑换为 VNE 积分前，请先注册 VNEconomics 账户。" }),
     };
   }
 
@@ -273,7 +272,7 @@ export function executeTestnetSwap(params: {
   if (cleanTx.length < 16) {
     return {
       ok: false,
-      message: isEn ? 'Invalid transaction hash (txHash).' : 'Mã giao dịch (txHash) không hợp lệ.',
+      message: tx({ vi: "Mã giao dịch (txHash) không hợp lệ.", en: "Invalid transaction hash (txHash).", zh: "无效的交易哈希 (txHash)。" }),
     };
   }
 
@@ -281,9 +280,7 @@ export function executeTestnetSwap(params: {
   if (history.some((h) => h.txHash.toLowerCase() === cleanTx.toLowerCase())) {
     return {
       ok: false,
-      message: isEn
-        ? 'This transaction hash has already been redeemed for VNE Points.'
-        : 'Mã giao dịch (txHash) này đã được sử dụng để quy đổi VNE Points trước đó.',
+      message: tx({ vi: "Mã giao dịch (txHash) này đã được sử dụng để quy đổi VNE Points trước đó.", en: "This transaction hash has already been redeemed for VNE Points.", zh: "该交易哈希已被用于兑换 VNE 积分。" }),
     };
   }
 
@@ -501,7 +498,7 @@ export function stakeSandboxDefiPool(params: {
     return {
       ok: false,
       stakes: current,
-      message: isEn ? 'Sandbox stake must be between 10 and 500 VNE.' : 'Số VNE stake mô phỏng phải từ 10 đến 500 VNE.',
+      message: tx({ vi: "Số VNE stake mô phỏng phải từ 10 đến 500 VNE.", en: "Sandbox stake must be between 10 and 500 VNE.", zh: "沙盒质押数量必须在 10 到 500 VNE 之间。" }),
     };
   }
 
@@ -548,7 +545,7 @@ export function harvestSandboxDefiStake(stakeId: string): {
   const stakes = getDefiStakes();
   const target = stakes.find((s) => s.id === stakeId && s.mode === 'sandbox');
   if (!target) {
-    return { ok: false, message: isEn ? 'Sandbox stake not found.' : 'Không tìm thấy vị thế Sandbox.', stakes };
+    return { ok: false, message: tx({ vi: "Không tìm thấy vị thế Sandbox.", en: "Sandbox stake not found.", zh: "未找到沙盒质押仓位。" }), stakes };
   }
 
   const yieldVne = Math.floor(computeSandboxAccruedRewardVne(target));
@@ -594,14 +591,14 @@ export function recordOnChainDefiStake(params: {
     return {
       ok: false,
       stakes: current,
-      message: isEn ? 'Invalid Testnet transaction hash.' : 'Mã giao dịch Testnet (txHash) không hợp lệ.',
+      message: tx({ vi: "Mã giao dịch Testnet (txHash) không hợp lệ.", en: "Invalid Testnet transaction hash.", zh: "无效的测试网交易哈希。" }),
     };
   }
   if (current.some((s) => s.txHash.toLowerCase() === cleanTx.toLowerCase())) {
     return {
       ok: false,
       stakes: current,
-      message: isEn ? 'This Testnet txHash is already recorded.' : 'Giao dịch Testnet (txHash) này đã được ghi nhận.',
+      message: tx({ vi: "Giao dịch Testnet (txHash) này đã được ghi nhận.", en: "This Testnet txHash is already recorded.", zh: "该测试网 txHash 已被记录。" }),
     };
   }
 
@@ -653,7 +650,7 @@ export function harvestOnChainDefiStake(params: {
   const target = stakes.find((s) => s.id === params.stakeId);
   if (!target) return { ok: false, message: 'Stake not found.', stakes };
   if (params.txHash.trim().length < 16) {
-    return { ok: false, message: isEn ? 'Invalid harvest txHash.' : 'Mã giao dịch Harvest không hợp lệ.', stakes };
+    return { ok: false, message: tx({ vi: "Mã giao dịch Harvest không hợp lệ.", en: "Invalid harvest txHash.", zh: "无效的收割交易哈希 (txHash)。" }), stakes };
   }
 
   let bonusAwarded = 0;
@@ -855,7 +852,7 @@ export function recordOnChainDaoVote(params: {
 
   const cleanTx = params.txHash.trim();
   if (cleanTx.length < 16) {
-    return { ok: false, message: isEn ? 'Invalid Testnet txHash.' : 'Mã giao dịch Testnet không hợp lệ.', proposals };
+    return { ok: false, message: tx({ vi: "Mã giao dịch Testnet không hợp lệ.", en: "Invalid Testnet txHash.", zh: "无效的测试网 txHash。" }), proposals };
   }
 
   const choice: 'yes' | 'abstain' | 'no' = params.voteChoice || (params.support ? 'yes' : 'no');
@@ -915,7 +912,7 @@ export function recordOnChainDaoProposal(params: {
   if (cleanTx.length < 16) {
     return {
       ok: false,
-      message: isEn ? 'Invalid Testnet txHash.' : 'Mã giao dịch Testnet không hợp lệ.',
+      message: tx({ vi: "Mã giao dịch Testnet không hợp lệ.", en: "Invalid Testnet txHash.", zh: "无效的测试网 txHash。" }),
       proposals: getDaoProposals(),
     };
   }
@@ -924,7 +921,7 @@ export function recordOnChainDaoProposal(params: {
   if (hasRegisteredAccount()) {
     const bonusRes = claimPracticePoints(
       DAO_PROPOSE_BONUS_VNE,
-      isEn ? 'On-chain DAO Proposal Bonus' : 'Thưởng Bonus Đệ trình Đề xuất On-chain',
+      tx({ vi: "Thưởng Bonus Đệ trình Đề xuất On-chain", en: "On-chain DAO Proposal Bonus", zh: "链上 DAO 提案奖励" }),
     );
     if (bonusRes.ok) bonusAwarded = DAO_PROPOSE_BONUS_VNE;
   }

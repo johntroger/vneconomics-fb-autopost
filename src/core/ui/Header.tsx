@@ -20,6 +20,7 @@ import { UserProfileModal } from '../../features/account/UserProfileModal.tsx';
 import { SIM_MENU_ITEMS } from '../../features/sim/simLabsService.ts';
 import { MARKET_MENU_ITEMS } from '../../features/market/marketFeedService.ts';
 import { useWalletSession } from '../../features/web3/useWalletSession.ts';
+import { tx } from '../i18n/i18nService.ts';
 
 const SOCIAL_LINKS = [
   {
@@ -83,9 +84,7 @@ export const Header: React.FC = () => {
       ? isEn
         ? `Connected: Cardano ${cardano.walletId.toUpperCase()} (${cardano.isTestnet ? 'Preprod Testnet' : 'MAINNET BLOCKED'})`
         : `Đã kết nối: Cardano ${cardano.walletId.toUpperCase()} (${cardano.isTestnet ? 'Preprod Testnet' : 'CHẶN MAINNET'})`
-      : isEn
-        ? 'Connect 0-Cost Testnet Wallet (EVM & Cardano)'
-        : 'Kết nối Ví Blockchain Testnet 0đ (EVM & Cardano)';
+      : tx({ vi: "Kết nối Ví Blockchain Testnet 0đ (EVM & Cardano)", en: "Connect 0-Cost Testnet Wallet (EVM & Cardano)", zh: "连接零成本测试网钱包（EVM 与 Cardano）" });
   const [searchQuery, setSearchQuery] = useState('');
   const [searchOpen, setSearchOpen] = useState(false);
   const [topicsOpen, setTopicsOpen] = useState(false);
@@ -235,18 +234,18 @@ export const Header: React.FC = () => {
             {t('topBar.tagline')}
           </div>
 
-          {/* Right: VI | EN Switcher + Search Pill */}
+            {/* Right: VI | EN | 中文 Switcher + Search Pill */}
           <div className="flex items-center justify-end gap-2 w-full lg:w-auto shrink-0">
             <div
               role="group"
-              aria-label="Chuyển đổi ngôn ngữ Việt / Anh"
+              aria-label="Chuyển đổi ngôn ngữ Việt / Anh / Trung"
               className="flex items-center rounded-full bg-white/15 border border-white/25 p-0.5 text-[11px] font-bold shrink-0"
             >
               <button
                 type="button"
                 onClick={() => setLanguage('vi')}
                 className={`px-2 py-1 rounded-full transition-colors ${
-                  lang === 'vi' ? 'bg-white text-[#146EBE] shadow-xs' : 'text-white/85 hover:text-white'
+                  tx({ vi: "bg-white text-[#146EBE] shadow-xs", en: "text-white/85 hover:text-white", zh: "text-white/85 hover:text-white" })
                 }`}
               >
                 🇻🇳 VI
@@ -255,10 +254,19 @@ export const Header: React.FC = () => {
                 type="button"
                 onClick={() => setLanguage('en')}
                 className={`px-2 py-1 rounded-full transition-colors ${
-                  lang === 'en' ? 'bg-white text-[#146EBE] shadow-xs' : 'text-white/85 hover:text-white'
+                  tx({ vi: "text-white/85 hover:text-white", en: "bg-white text-[#146EBE] shadow-xs", zh: "bg-white text-[#146EBE] shadow-xs" })
                 }`}
               >
                 🌐 EN
+              </button>
+              <button
+                type="button"
+                onClick={() => setLanguage('zh')}
+                className={`px-2 py-1 rounded-full transition-colors ${
+                  lang === 'zh' ? 'bg-white text-[#146EBE] shadow-xs' : 'text-white/85 hover:text-white'
+                }`}
+              >
+                🇨🇳 中文
               </button>
             </div>
 
@@ -329,7 +337,7 @@ export const Header: React.FC = () => {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(true)}
-            aria-label={isEn ? 'Open menu' : 'Mở menu'}
+            aria-label={tx({ vi: "Mở menu", en: "Open menu", zh: "打开菜单" })}
             aria-expanded={mobileMenuOpen}
             className="lg:hidden p-2 rounded-lg border border-paper-300 dark:border-ink-700 text-ink-800 dark:text-paper-200 shrink-0"
           >
@@ -346,12 +354,12 @@ export const Header: React.FC = () => {
                 VNEconomics
               </span>
               <span className="text-[11px] uppercase tracking-wider text-ink-500 dark:text-ink-400 hidden 2xl:block">
-                {isEn ? 'Digital Economy • AI • Blockchain' : 'Kinh tế số • AI • Blockchain'}
+                {tx({ vi: "Kinh tế số • AI • Blockchain", en: "Digital Economy • AI • Blockchain", zh: "数字经济 • AI • 区块链" })}
               </span>
             </div>
           </Link>
 
-          <nav aria-label={isEn ? 'Main navigation' : 'Điều hướng chính'} className="hidden lg:flex flex-1 items-center justify-center gap-1.5 xl:gap-3.5 min-w-0">
+          <nav aria-label={tx({ vi: "Điều hướng chính", en: "Main navigation", zh: "主导航" })} className="hidden lg:flex flex-1 items-center justify-center gap-1.5 xl:gap-3.5 min-w-0">
             {/* Dropdown Chuyên mục (5 Trụ cột Tri thức) */}
             <div ref={topicsRef} className="relative">
               <button
@@ -408,7 +416,7 @@ export const Header: React.FC = () => {
                     }
                   >
                     <span className="w-2 h-2 rounded-full shrink-0 bg-[#146EBE]" />
-                    <span className="font-semibold">{isEn ? 'International News (Live Wire)' : 'Tin Quốc tế (PR Newswire)'}</span>
+                    <span className="font-semibold">{tx({ vi: "Tin Quốc tế (PR Newswire)", en: "International News (Live Wire)", zh: "国际新闻（实时快讯）" })}</span>
                   </NavLink>
                 </div>
               )}
@@ -485,19 +493,19 @@ export const Header: React.FC = () => {
                   {[
                     {
                       to: '/san-cong-nghe/',
-                      label: isEn ? 'All Tech Mall Showcase' : 'Toàn cảnh Sàn Công nghệ',
+                      label: tx({ vi: "Toàn cảnh Sàn Công nghệ", en: "All Tech Mall Showcase", zh: "全景科技商城" }),
                       color: '#146EBE',
                       end: true,
                     },
                     {
                       to: '/san-cong-nghe/?phan-khu=phan-cung',
-                      label: isEn ? 'Commercial Hardware (Drone, Robot, 3D...)' : 'Phần cứng Thương mại (Flycam, Robot, 3D...)',
+                      label: tx({ vi: "Phần cứng Thương mại (Flycam, Robot, 3D...)", en: "Commercial Hardware (Drone, Robot, 3D...)", zh: "商业硬件（无人机、机器人、3D打印...）" }),
                       color: '#0284C7',
                       end: false,
                     },
                     {
                       to: '/san-cong-nghe/?phan-khu=giai-phap',
-                      label: isEn ? 'Enterprise Solutions (DLT, Quantum, Zero Trust)' : 'Công nghệ Giải pháp (DLT, Lượng tử, Zero Trust)',
+                      label: tx({ vi: "Công nghệ Giải pháp (DLT, Lượng tử, Zero Trust)", en: "Enterprise Solutions (DLT, Quantum, Zero Trust)", zh: "企业解决方案（DLT、量子计算、零信任）" }),
                       color: '#0F766E',
                       end: false,
                     },
@@ -539,9 +547,9 @@ export const Header: React.FC = () => {
                   className="absolute left-0 mt-2 w-64 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 shadow-xl py-1.5 z-50"
                 >
                   {[
-                    { to: '/thu-vien-sach/', label: isEn ? 'Digital Book Library' : 'Thư viện Sách & Tài liệu', color: '#146EBE' },
-                    { to: '/tu-sach-cong-cong/', label: isEn ? 'Public NFT Bookshelf' : 'Tủ sách Công cộng (NFT)', color: '#F59E0B' },
-                    { to: '/tu-sach-cua-toi/', label: isEn ? 'Personal Bookshelf' : 'Tủ sách Cá nhân', color: '#10B981' },
+                    { to: '/thu-vien-sach/', label: tx({ vi: "Thư viện Sách & Tài liệu", en: "Digital Book Library", zh: "数字图书库" }), color: '#146EBE' },
+                    { to: '/tu-sach-cong-cong/', label: tx({ vi: "Tủ sách Công cộng (NFT)", en: "Public NFT Bookshelf", zh: "公共 NFT 书架" }), color: '#F59E0B' },
+                    { to: '/tu-sach-cua-toi/', label: tx({ vi: "Tủ sách Cá nhân", en: "Personal Bookshelf", zh: "个人书架" }), color: '#10B981' },
                     { to: '/ai-skills/', label: t('nav.aiSkills'), color: '#8B5CF6' },
                   ].map((item) => (
                     <NavLink
@@ -586,7 +594,7 @@ export const Header: React.FC = () => {
                   className="absolute left-0 mt-2 w-64 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 shadow-xl py-1.5 z-50"
                 >
                   {[
-                    { to: '/hoc-vien/', label: isEn ? 'Digital Economy Courses' : 'Khóa học Kinh tế số', color: '#0EA5E9' },
+                    { to: '/hoc-vien/', label: tx({ vi: "Khóa học Kinh tế số", en: "Digital Economy Courses", zh: "数字经济课程" }), color: '#0EA5E9' },
                     { to: '/luyen-tap/', label: t('nav.practice'), color: '#F59E0B' },
                     { to: '/tu-dien/', label: t('nav.glossary'), color: '#0D9488' },
                   ].map((item) => (
@@ -659,12 +667,8 @@ export const Header: React.FC = () => {
               to="/ai-lab/"
               title={
                 hasAiKey
-                  ? isEn
-                    ? 'Personal AI Assistant connected'
-                    : 'Đã kết nối Trợ lý AI cá nhân'
-                  : isEn
-                    ? 'Connect your free personal AI Assistant (Gemini / OpenAI)'
-                    : 'Kết nối Trợ lý AI cá nhân miễn phí (Gemini / OpenAI)'
+                  ? tx({ vi: "Đã kết nối Trợ lý AI cá nhân", en: "Personal AI Assistant connected", zh: "已连接个人 AI 助手" })
+                  : tx({ vi: "Kết nối Trợ lý AI cá nhân miễn phí (Gemini / OpenAI)", en: "Connect your free personal AI Assistant (Gemini / OpenAI)", zh: "连接免费个人 AI 助手 (Gemini / OpenAI)" })
               }
               className={`hidden sm:inline-flex items-center gap-1.5 p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg border text-xs font-medium transition-colors ${
                 hasAiKey
@@ -678,7 +682,7 @@ export const Header: React.FC = () => {
                 className={`hidden sm:inline-block w-2 h-2 rounded-full ${
                   hasAiKey ? 'bg-emerald-500 ring-2 ring-emerald-500/25' : 'bg-ink-400/50'
                 }`}
-                title={hasAiKey ? (isEn ? 'Personal Key connected' : 'Đã kết nối Key cá nhân') : isEn ? 'No Key set' : 'Chưa nhập Key'}
+                title={hasAiKey ? (tx({ vi: "Đã kết nối Key cá nhân", en: "Personal Key connected", zh: "已连接个人密钥" })) : tx({ vi: "Chưa nhập Key", en: "No Key set", zh: "未设置密钥" })}
               />
             </Link>
 
@@ -718,7 +722,7 @@ export const Header: React.FC = () => {
 
             <Link
               to="/learn-and-earn/"
-              title={isEn ? 'VNE Points & VNE Economy Sim' : 'VNE Points & VNE Mô phỏng'}
+              title={tx({ vi: "VNE Points & VNE Mô phỏng", en: "VNE Points & VNE Economy Sim", zh: "VNE 积分与 VNE 模拟交易中心" })}
               className="inline-flex items-center gap-1 px-1.5 py-1 sm:px-2.5 sm:py-1.5 rounded-lg bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-[11px] sm:text-xs font-semibold transition-colors shadow-xs whitespace-nowrap"
             >
               <Coins className="w-3.5 h-3.5 text-amber-300 shrink-0" />
@@ -740,7 +744,7 @@ export const Header: React.FC = () => {
             <button
               type="button"
               onClick={toggleTheme}
-              aria-label={isEn ? 'Toggle Light / Dark theme' : 'Chuyển giao diện Sáng / Tối'}
+              aria-label={tx({ vi: "Chuyển giao diện Sáng / Tối", en: "Toggle Light / Dark theme", zh: "切换浅色 / 深色主题" })}
               className="p-1.5 sm:p-2 rounded-lg border border-paper-300 dark:border-ink-700 text-ink-700 dark:text-paper-200 hover:bg-paper-200 dark:hover:bg-ink-800 transition-colors"
             >
               {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}

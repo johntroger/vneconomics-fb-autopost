@@ -36,6 +36,7 @@ import {
   type AssetKey,
   type QuantModelId,
 } from './quantModelsService.ts';
+import { tx } from '../../core/i18n/i18nService.ts';
 
 interface AssetAllocation {
   gold: number;
@@ -361,16 +362,14 @@ export const MacroLabPanel: React.FC<{ onPointsChanged: (ok: boolean, msg: strin
         false,
         err instanceof Error
           ? err.message
-          : isEn
-            ? 'Configure your personal AI Key in Personal AI Assistant to use Macro Strategist.'
-            : 'Hãy kết nối API Key AI cá nhân tại Trợ lý AI để dùng cố vấn Vĩ mô.',
+          : tx({ vi: "Hãy kết nối API Key AI cá nhân tại Trợ lý AI để dùng cố vấn Vĩ mô.", en: "Configure your personal AI Key in Personal AI Assistant to use Macro Strategist.", zh: "请在个人 AI 助手内配置您的个人 AI 密钥以使用宏观策略师。" }),
       );
     } finally {
       setAiBusy(false);
     }
   };
 
-  const fmtVnd = (n: number) => `${Math.round(n).toLocaleString(isEn ? 'en-US' : 'vi-VN')} ${isEn ? 'VND' : '₫'}`;
+  const fmtVnd = (n: number) => `${Math.round(n).toLocaleString(tx({ vi: "vi-VN", en: "en-US", zh: "zh-CN" }))} ${tx({ vi: "₫", en: "VND", zh: "CNY" })}`;
 
   return (
     <div className="space-y-6">
@@ -378,7 +377,7 @@ export const MacroLabPanel: React.FC<{ onPointsChanged: (ok: boolean, msg: strin
       <div className="rounded-xl border border-paper-300 dark:border-ink-800 bg-ink-950 text-paper-50 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs tabular-nums">
         <div className="flex items-center gap-2 font-bold">
           <span className={`w-2 h-2 rounded-full ${wsLive ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}`} />
-          <span>{isEn ? 'LIVE MACRO FEED' : 'DỮ LIỆU VĨ MÔ REALTIME'}</span>
+          <span>{tx({ vi: "DỮ LIỆU VĨ MÔ REALTIME", en: "LIVE MACRO FEED", zh: "实时宏观数据源" })}</span>
         </div>
         <div className="flex flex-wrap items-center gap-4">
           <span>BTC: <strong>${Math.round(bundle.crypto.tickers.BTCUSDT?.price || 0).toLocaleString('en-US')}</strong></span>
@@ -389,7 +388,7 @@ export const MacroLabPanel: React.FC<{ onPointsChanged: (ok: boolean, msg: strin
           <span>VN CPI: <strong className="text-amber-300">{bundle.macro.indicators.cpiInflation?.latest?.value ?? 3.63}%</strong></span>
         </div>
         <Link to="/thi-truong/" className="text-sky-300 hover:underline font-semibold">
-          {isEn ? 'Full Market Hub →' : 'Bảng Thị trường →'}
+          {tx({ vi: "Bảng Thị trường →", en: "Full Market Hub →", zh: "完整市场中心 →" })}
         </Link>
       </div>
 
@@ -401,7 +400,7 @@ export const MacroLabPanel: React.FC<{ onPointsChanged: (ok: boolean, msg: strin
             <div className="flex items-center justify-between gap-2 flex-wrap">
               <h2 className="font-serif text-lg font-bold flex items-center gap-2">
                 <PieChart className="w-5 h-5 text-[#146EBE]" />
-                {isEn ? '1. Portfolio Allocation Builder' : '1. Thiết kế Danh mục Tài sản'}
+                {tx({ vi: "1. Thiết kế Danh mục Tài sản", en: "1. Portfolio Allocation Builder", zh: "1. 资产配置构建器" })}
               </h2>
               <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-paper-200 dark:bg-ink-800">
                 {isEn ? `Total Weight: ${totalWeight}%` : `Tổng tỷ trọng: ${totalWeight}%`}
@@ -410,7 +409,7 @@ export const MacroLabPanel: React.FC<{ onPointsChanged: (ok: boolean, msg: strin
 
             {/* Capital Selector */}
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="font-semibold text-ink-500">{isEn ? 'Capital:' : 'Quy mô vốn:'}</span>
+              <span className="font-semibold text-ink-500">{tx({ vi: "Quy mô vốn:", en: "Capital:", zh: "资金规模：" })}</span>
               {[100_000_000, 500_000_000, 1_000_000_000, 5_000_000_000].map((cap) => (
                 <button
                   key={cap}
@@ -422,7 +421,7 @@ export const MacroLabPanel: React.FC<{ onPointsChanged: (ok: boolean, msg: strin
                       : 'border-paper-300 dark:border-ink-700 hover:border-[#146EBE]'
                   }`}
                 >
-                  {cap >= 1_000_000_000 ? `${cap / 1_000_000_000} ${isEn ? 'B' : 'Tỷ'}` : `${cap / 1_000_000} ${isEn ? 'M' : 'Triệu'}`}
+                  {cap >= 1_000_000_000 ? `${cap / 1_000_000_000} ${tx({ vi: "Tỷ", en: "B", zh: "十亿" })}` : `${cap / 1_000_000} ${tx({ vi: "Triệu", en: "M", zh: "百万" })}`}
                 </button>
               ))}
             </div>
@@ -487,21 +486,21 @@ export const MacroLabPanel: React.FC<{ onPointsChanged: (ok: boolean, msg: strin
             <div className="flex items-center justify-between">
               <h3 className="font-serif text-base font-bold flex items-center gap-2">
                 <Activity className="w-4 h-4 text-amber-500" />
-                {isEn ? '2. Fine-Tune Macro Shocks' : '2. Tinh chỉnh Biến số Vĩ mô (What-If)'}
+                {tx({ vi: "2. Tinh chỉnh Biến số Vĩ mô (What-If)", en: "2. Fine-Tune Macro Shocks", zh: "2. 宏观冲击微调" })}
               </h3>
               <button
                 type="button"
                 onClick={() => handleSelectScenario(activeScenario)}
                 className="text-[11px] font-semibold text-[#146EBE] hover:underline inline-flex items-center gap-1"
               >
-                <RefreshCw className="w-3 h-3" /> {isEn ? 'Reset' : 'Mặc định'}
+                <RefreshCw className="w-3 h-3" /> {tx({ vi: "Mặc định", en: "Reset", zh: "重置" })}
               </button>
             </div>
 
             <div className="space-y-3 text-xs">
               <div>
                 <div className="flex justify-between font-semibold mb-1">
-                  <span>{isEn ? 'Policy Rate Delta (FED / SBV)' : 'Biến động Lãi suất Điều hành'}</span>
+                  <span>{tx({ vi: "Biến động Lãi suất Điều hành", en: "Policy Rate Delta (FED / SBV)", zh: "政策利率变动 (美联储/越南国家银行)" })}</span>
                   <span className="tabular-nums">{rateDelta > 0 ? `+${rateDelta}%` : `${rateDelta}%`}</span>
                 </div>
                 <input
@@ -517,7 +516,7 @@ export const MacroLabPanel: React.FC<{ onPointsChanged: (ok: boolean, msg: strin
 
               <div>
                 <div className="flex justify-between font-semibold mb-1">
-                  <span>{isEn ? 'USD/VND Exchange Rate Shock' : 'Cú sốc Tỷ giá USD/VND'}</span>
+                  <span>{tx({ vi: "Cú sốc Tỷ giá USD/VND", en: "USD/VND Exchange Rate Shock", zh: "美元/越南盾汇率冲击" })}</span>
                   <span className="tabular-nums">{fxDelta > 0 ? `+${fxDelta}%` : `${fxDelta}%`}</span>
                 </div>
                 <input
@@ -533,7 +532,7 @@ export const MacroLabPanel: React.FC<{ onPointsChanged: (ok: boolean, msg: strin
 
               <div>
                 <div className="flex justify-between font-semibold mb-1">
-                  <span>{isEn ? 'Inflation (CPI) Scenario' : 'Kịch bản Lạm phát CPI'}</span>
+                  <span>{tx({ vi: "Kịch bản Lạm phát CPI", en: "Inflation (CPI) Scenario", zh: "CPI 通胀情景" })}</span>
                   <span className="tabular-nums">{cpiShock}%</span>
                 </div>
                 <input
@@ -556,7 +555,7 @@ export const MacroLabPanel: React.FC<{ onPointsChanged: (ok: boolean, msg: strin
           <section className="p-5 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-3">
             <h2 className="font-serif text-lg font-bold flex items-center gap-2">
               <Flame className="w-5 h-5 text-rose-500" />
-              {isEn ? '3. Select Macro Shock Scenario (6 Regimes)' : '3. Chọn Kịch bản Cú sốc Vĩ mô (6 Bối cảnh)'}
+              {tx({ vi: "3. Chọn Kịch bản Cú sốc Vĩ mô (6 Bối cảnh)", en: "3. Select Macro Shock Scenario (6 Regimes)", zh: "3. 选择宏观冲击情景 (6大状态)" })}
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
               {MACRO_SCENARIOS.map((sc) => {
@@ -587,7 +586,7 @@ export const MacroLabPanel: React.FC<{ onPointsChanged: (ok: boolean, msg: strin
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="font-serif text-lg font-bold flex items-center gap-2">
                 <BarChart3 className="w-5 h-5 text-emerald-600" />
-                {isEn ? '4. Quantitative Stress-Test Projection' : '4. Kết quả Phân tích Định lượng Danh mục'}
+                {tx({ vi: "4. Kết quả Phân tích Định lượng Danh mục", en: "4. Quantitative Stress-Test Projection", zh: "4. 定量压力测试预测" })}
               </h2>
               <div className="flex flex-wrap gap-2">
                 <button
@@ -596,7 +595,7 @@ export const MacroLabPanel: React.FC<{ onPointsChanged: (ok: boolean, msg: strin
                   className="px-4 py-2 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-bold inline-flex items-center gap-1.5"
                 >
                   <CheckCircle2 className="w-3.5 h-3.5" />
-                  {isEn ? 'Save Stress-Test Report (15 VNE)' : 'Lưu Báo cáo Stress-Test (15 VNE)'}
+                  {tx({ vi: "Lưu Báo cáo Stress-Test (15 VNE)", en: "Save Stress-Test Report (15 VNE)", zh: "保存压力测试报告 (15 VNE)" })}
                 </button>
                 <button
                   type="button"
@@ -605,14 +604,14 @@ export const MacroLabPanel: React.FC<{ onPointsChanged: (ok: boolean, msg: strin
                   className="px-3.5 py-2 rounded-xl border border-[#146EBE] text-[#146EBE] dark:text-sky-400 text-xs font-bold inline-flex items-center gap-1.5"
                 >
                   <Sparkles className="w-3.5 h-3.5" />
-                  {aiBusy ? (isEn ? 'Reviewing...' : 'Đang phân tích...') : isEn ? 'Personal AI Advisor' : 'Cố vấn AI cá nhân'}
+                  {aiBusy ? (tx({ vi: "Đang phân tích...", en: "Reviewing...", zh: "分析中..." })) : tx({ vi: "Cố vấn AI cá nhân", en: "Personal AI Advisor", zh: "个人 AI 助手" })}
                 </button>
               </div>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 tabular-nums">
               <div className="p-3.5 rounded-xl bg-paper-100 dark:bg-ink-950 border border-paper-200 dark:border-ink-800">
-                <div className="text-[11px] text-ink-500">{isEn ? 'Projected Return' : 'Lợi suất Dự phóng'}</div>
+                <div className="text-[11px] text-ink-500">{tx({ vi: "Lợi suất Dự phóng", en: "Projected Return", zh: "预测收益率" })}</div>
                 <div className={`text-xl font-extrabold flex items-center gap-1 ${simulation.totalReturnPct >= 0 ? 'text-emerald-600' : 'text-rose-600'}`}>
                   {simulation.totalReturnPct >= 0 ? <TrendingUp className="w-4 h-4" /> : <TrendingDown className="w-4 h-4" />}
                   {simulation.totalReturnPct >= 0 ? '+' : ''}{simulation.totalReturnPct}%
@@ -621,7 +620,7 @@ export const MacroLabPanel: React.FC<{ onPointsChanged: (ok: boolean, msg: strin
               </div>
 
               <div className="p-3.5 rounded-xl bg-paper-100 dark:bg-ink-950 border border-paper-200 dark:border-ink-800">
-                <div className="text-[11px] text-ink-500">{isEn ? 'Projected NAV' : 'Giá trị Sau Cú sốc'}</div>
+                <div className="text-[11px] text-ink-500">{tx({ vi: "Giá trị Sau Cú sốc", en: "Projected NAV", zh: "预测净值" })}</div>
                 <div className="text-base font-extrabold text-ink-950 dark:text-paper-50 mt-0.5">
                   {fmtVnd(simulation.totalAfterVnd)}
                 </div>
@@ -631,7 +630,7 @@ export const MacroLabPanel: React.FC<{ onPointsChanged: (ok: boolean, msg: strin
               <div className="p-3.5 rounded-xl bg-paper-100 dark:bg-ink-950 border border-paper-200 dark:border-ink-800">
                 <div className="text-[11px] text-ink-500">Sharpe Ratio</div>
                 <div className="text-xl font-extrabold text-[#146EBE] dark:text-sky-400">{simulation.sharpe}</div>
-                <div className="text-[11px] text-ink-500">{isEn ? 'Risk-adjusted' : 'Hiệu suất / Rủi ro'}</div>
+                <div className="text-[11px] text-ink-500">{tx({ vi: "Hiệu suất / Rủi ro", en: "Risk-adjusted", zh: "风险调整后" })}</div>
               </div>
 
               <div className="p-3.5 rounded-xl bg-paper-100 dark:bg-ink-950 border border-paper-200 dark:border-ink-800">
@@ -648,11 +647,11 @@ export const MacroLabPanel: React.FC<{ onPointsChanged: (ok: boolean, msg: strin
               <table className="w-full text-xs text-left">
                 <thead>
                   <tr className="border-b border-paper-200 dark:border-ink-800 text-ink-500">
-                    <th className="py-2">{isEn ? 'Asset Class' : 'Lớp Tài sản'}</th>
-                    <th className="py-2 text-right">{isEn ? 'Weight' : 'Tỷ trọng'}</th>
-                    <th className="py-2 text-right">{isEn ? 'Shock %' : 'Tác động %'}</th>
-                    <th className="py-2 text-right">{isEn ? 'P&L (VND)' : 'Lãi / Lỗ (VNĐ)'}</th>
-                    <th className="py-2 text-right">{isEn ? 'Value After' : 'Giá trị sau'}</th>
+                    <th className="py-2">{tx({ vi: "Lớp Tài sản", en: "Asset Class", zh: "资产类别" })}</th>
+                    <th className="py-2 text-right">{tx({ vi: "Tỷ trọng", en: "Weight", zh: "权重" })}</th>
+                    <th className="py-2 text-right">{tx({ vi: "Tác động %", en: "Shock %", zh: "冲击 %" })}</th>
+                    <th className="py-2 text-right">{tx({ vi: "Lãi / Lỗ (VNĐ)", en: "P&L (VND)", zh: "盈亏 (VND)" })}</th>
+                    <th className="py-2 text-right">{tx({ vi: "Giá trị sau", en: "Value After", zh: "冲击后价值" })}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-paper-200 dark:divide-ink-800 tabular-nums">
@@ -682,7 +681,7 @@ export const MacroLabPanel: React.FC<{ onPointsChanged: (ok: boolean, msg: strin
             {aiReview && (
               <div className="p-4 rounded-xl border border-editorial-teal/40 bg-editorial-teal/5 text-xs whitespace-pre-wrap leading-relaxed">
                 <div className="font-bold text-editorial-teal mb-1">
-                  {isEn ? 'AI Macro Strategist Rebalancing Advice' : 'Khuyến nghị Tái cơ cấu từ Cố vấn Vĩ mô AI'}
+                  {tx({ vi: "Khuyến nghị Tái cơ cấu từ Cố vấn Vĩ mô AI", en: "AI Macro Strategist Rebalancing Advice", zh: "AI 宏观策略师再平衡建议" })}
                 </div>
                 {aiReview}
               </div>
@@ -691,7 +690,7 @@ export const MacroLabPanel: React.FC<{ onPointsChanged: (ok: boolean, msg: strin
             {/* Quick Live-Price Paper Trade Execution */}
             <div className="pt-3 border-t border-paper-200 dark:border-ink-800 flex flex-wrap items-center justify-between gap-2 text-xs">
               <span className="font-bold text-ink-600 dark:text-ink-300">
-                {isEn ? 'Execute 10M Virtual Paper Trade (Live Price, +5 VNE):' : 'Đặt nhanh lệnh Paper Trading 10M ảo (Giá thực, +5 VNE):'}
+                {tx({ vi: "Đặt nhanh lệnh Paper Trading 10M ảo (Giá thực, +5 VNE):", en: "Execute 10M Virtual Paper Trade (Live Price, +5 VNE):", zh: "执行 10M 虚拟纸面交易 (实时价格, +5 VNE):" })}
               </span>
               <div className="flex flex-wrap gap-2">
                 {(['BTC', 'ADA', 'SJC', 'VNINDEX'] as PaperPosition['symbol'][]).map((sym) => (
@@ -713,14 +712,10 @@ export const MacroLabPanel: React.FC<{ onPointsChanged: (ok: boolean, msg: strin
             <div className="space-y-1">
               <h2 className="font-serif text-lg font-bold flex items-center gap-2">
                 <Activity className="w-5 h-5 text-[#146EBE]" />
-                {isEn
-                  ? '5. Institutional Quantitative Models (6 Global Standards)'
-                  : '5. Bộ 6 Mô hình Định lượng Chuẩn Quốc tế (Chọn công thức)'}
+                {tx({ vi: "5. Bộ 6 Mô hình Định lượng Chuẩn Quốc tế (Chọn công thức)", en: "5. Institutional Quantitative Models (6 Global Standards)", zh: "5. 机构量化模型 (6大全球标准)" })}
               </h2>
               <p className="text-xs text-ink-500">
-                {isEn
-                  ? 'Switch between globally recognized academic & institutional risk models to inspect your portfolio from 6 analytical angles.'
-                  : 'Chuyển đổi giữa 6 mô hình tài chính định lượng kinh điển để soi chiếu danh mục dưới nhiều góc nhìn học thuật & quản trị rủi ro.'}
+                {tx({ vi: "Chuyển đổi giữa 6 mô hình tài chính định lượng kinh điển để soi chiếu danh mục dưới nhiều góc nhìn học thuật & quản trị rủi ro.", en: "Switch between globally recognized academic & institutional risk models to inspect your portfolio from 6 analytical angles.", zh: "在国际公認的学术与机构风险模型间切换，从6个分析视角审查您的投资组合。" })}
               </p>
             </div>
 
@@ -763,15 +758,15 @@ export const MacroLabPanel: React.FC<{ onPointsChanged: (ok: boolean, msg: strin
               <div className="space-y-3">
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs tabular-nums">
                   <div className="p-3.5 rounded-xl bg-paper-100 dark:bg-ink-950 border border-paper-200 dark:border-ink-800">
-                    <div className="text-ink-500">{isEn ? 'Covariance Volatility (σ_p)' : 'Độ biến động MPT (σ_p)'}</div>
+                    <div className="text-ink-500">{tx({ vi: "Độ biến động MPT (σ_p)", en: "Covariance Volatility (σ_p)", zh: "协方差波动率 (σ_p)" })}</div>
                     <div className="text-xl font-extrabold text-[#146EBE]">{simulation.mpt.portfolioVolPct}%</div>
                   </div>
                   <div className="p-3.5 rounded-xl bg-paper-100 dark:bg-ink-950 border border-paper-200 dark:border-ink-800">
-                    <div className="text-ink-500">{isEn ? 'Unhedged Linear Vol' : 'Biến động chưa đa dạng hóa'}</div>
+                    <div className="text-ink-500">{tx({ vi: "Biến động chưa đa dạng hóa", en: "Unhedged Linear Vol", zh: "未对冲线性波动率" })}</div>
                     <div className="text-xl font-extrabold text-ink-700 dark:text-paper-200">{simulation.mpt.linearVolPct}%</div>
                   </div>
                   <div className="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800">
-                    <div className="text-emerald-700 dark:text-emerald-300">{isEn ? 'Diversification Benefit' : 'Rủi ro giảm nhờ Đa dạng hóa'}</div>
+                    <div className="text-emerald-700 dark:text-emerald-300">{tx({ vi: "Rủi ro giảm nhờ Đa dạng hóa", en: "Diversification Benefit", zh: "分散化收益" })}</div>
                     <div className="text-xl font-extrabold text-emerald-600">−{simulation.mpt.diversificationSavedPct}%</div>
                   </div>
                 </div>
@@ -779,7 +774,7 @@ export const MacroLabPanel: React.FC<{ onPointsChanged: (ok: boolean, msg: strin
                   <table className="w-full text-center border-collapse tabular-nums">
                     <thead>
                       <tr className="text-ink-500 border-b border-paper-200 dark:border-ink-800">
-                        <th className="py-1.5 text-left">{isEn ? 'Correlation (ρ)' : 'Tương quan (ρ)'}</th>
+                        <th className="py-1.5 text-left">{tx({ vi: "Tương quan (ρ)", en: "Correlation (ρ)", zh: "相关性 (ρ)" })}</th>
                         {ASSET_ORDER.map((k) => (
                           <th key={k} className="py-1.5 uppercase">{k}</th>
                         ))}
@@ -841,7 +836,7 @@ export const MacroLabPanel: React.FC<{ onPointsChanged: (ok: boolean, msg: strin
               <div className="space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                   <div className="flex items-center gap-1.5">
-                    <span className="font-semibold text-ink-500">{isEn ? 'Horizon:' : 'Kỳ hạn:'}</span>
+                    <span className="font-semibold text-ink-500">{tx({ vi: "Kỳ hạn:", en: "Horizon:", zh: "投资期:" })}</span>
                     {([1, 3, 5] as const).map((y) => (
                       <button
                         key={y}
@@ -851,7 +846,7 @@ export const MacroLabPanel: React.FC<{ onPointsChanged: (ok: boolean, msg: strin
                           mcYears === y ? 'bg-[#146EBE] text-white border-[#146EBE]' : 'border-paper-300 dark:border-ink-700'
                         }`}
                       >
-                        {y} {isEn ? 'Yr' : 'Năm'}
+                        {y} {tx({ vi: "Năm", en: "Yr", zh: "年" })}
                       </button>
                     ))}
                   </div>
@@ -861,32 +856,32 @@ export const MacroLabPanel: React.FC<{ onPointsChanged: (ok: boolean, msg: strin
                     className="px-3 py-1.5 rounded-lg bg-paper-200 dark:bg-ink-800 hover:bg-[#146EBE] hover:text-white font-bold inline-flex items-center gap-1 transition-colors"
                   >
                     <RefreshCw className="w-3.5 h-3.5" />
-                    {isEn ? 'Re-run 500 Paths' : 'Chạy lại 500 kịch bản'}
+                    {tx({ vi: "Chạy lại 500 kịch bản", en: "Re-run 500 Paths", zh: "重新运行 500 条路径" })}
                   </button>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs tabular-nums">
                   <div className="p-3.5 rounded-xl bg-rose-50/70 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-800">
-                    <div className="text-rose-700 dark:text-rose-300 font-semibold">{isEn ? 'P10 (Bearish 10%)' : 'Phân vị P10 (Bi quan)'}</div>
+                    <div className="text-rose-700 dark:text-rose-300 font-semibold">{tx({ vi: "Phân vị P10 (Bi quan)", en: "P10 (Bearish 10%)", zh: "P10 (悲观 10%)" })}</div>
                     <div className="text-base font-extrabold text-rose-600 mt-0.5">{fmtVnd(simulation.mc.p10Vnd)}</div>
                   </div>
                   <div className="p-3.5 rounded-xl bg-paper-100 dark:bg-ink-950 border border-paper-300 dark:border-ink-700">
-                    <div className="text-ink-500 font-semibold">{isEn ? 'P50 (Median Outcome)' : 'Phân vị P50 (Trung vị)'}</div>
+                    <div className="text-ink-500 font-semibold">{tx({ vi: "Phân vị P50 (Trung vị)", en: "P50 (Median Outcome)", zh: "P50 (中位数结果)" })}</div>
                     <div className="text-base font-extrabold text-[#146EBE] mt-0.5">{fmtVnd(simulation.mc.p50Vnd)}</div>
                   </div>
                   <div className="p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-800">
-                    <div className="text-emerald-700 dark:text-emerald-300 font-semibold">{isEn ? 'P90 (Bullish 90%)' : 'Phân vị P90 (Lạc quan)'}</div>
+                    <div className="text-emerald-700 dark:text-emerald-300 font-semibold">{tx({ vi: "Phân vị P90 (Lạc quan)", en: "P90 (Bullish 90%)", zh: "P90 (乐观 90%)" })}</div>
                     <div className="text-base font-extrabold text-emerald-600 mt-0.5">{fmtVnd(simulation.mc.p90Vnd)}</div>
                   </div>
                 </div>
 
                 <div className="flex flex-wrap gap-4 text-xs tabular-nums pt-1">
                   <span>
-                    {isEn ? 'Probability of Loss (< Capital):' : 'Xác suất Lỗ vốn (< Vốn gốc):'}{' '}
+                    {tx({ vi: "Xác suất Lỗ vốn (< Vốn gốc):", en: "Probability of Loss (< Capital):", zh: "亏损概率 (< 本金):" })}{' '}
                     <strong className="text-rose-600">{simulation.mc.lossProbPct}%</strong>
                   </span>
                   <span>
-                    {isEn ? 'Probability of 2x Wealth:' : 'Xác suất Nhân đôi Tài sản (2x):'}{' '}
+                    {tx({ vi: "Xác suất Nhân đôi Tài sản (2x):", en: "Probability of 2x Wealth:", zh: "财富翻倍概率 (2x):" })}{' '}
                     <strong className="text-emerald-600">{simulation.mc.doubleProbPct}%</strong>
                   </span>
                 </div>
@@ -899,7 +894,7 @@ export const MacroLabPanel: React.FC<{ onPointsChanged: (ok: boolean, msg: strin
                 <table className="w-full text-left tabular-nums">
                   <thead>
                     <tr className="border-b border-paper-200 dark:border-ink-800 text-ink-500">
-                      <th className="py-2">{isEn ? 'Asset Class' : 'Lớp Tài sản'}</th>
+                      <th className="py-2">{tx({ vi: "Lớp Tài sản", en: "Asset Class", zh: "资产类别" })}</th>
                       <th className="py-2 text-right">β Rate (+1%)</th>
                       <th className="py-2 text-right">β CPI (+1%)</th>
                       <th className="py-2 text-right">β USD/VND (+1%)</th>
@@ -948,14 +943,12 @@ export const MacroLabPanel: React.FC<{ onPointsChanged: (ok: boolean, msg: strin
                     setWeights(simulation.riskParityWeights);
                     onPointsChanged(
                       true,
-                      isEn
-                        ? 'Applied Risk Parity (Inverse-Volatility) optimal weights to your portfolio!'
-                        : 'Đã áp dụng tỷ trọng tối ưu Risk Parity (Ngang bằng Rủi ro) vào danh mục!',
+                      tx({ vi: "Đã áp dụng tỷ trọng tối ưu Risk Parity (Ngang bằng Rủi ro) vào danh mục!", en: "Applied Risk Parity (Inverse-Volatility) optimal weights to your portfolio!", zh: "已将风险平价 (逆波动率) 最优权重应用于您的投资组合！" }),
                     );
                   }}
                   className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold"
                 >
-                  {isEn ? 'Apply Risk Parity Weights to Portfolio' : 'Áp dụng tỷ trọng Risk Parity vào Danh mục'}
+                  {tx({ vi: "Áp dụng tỷ trọng Risk Parity vào Danh mục", en: "Apply Risk Parity Weights to Portfolio", zh: "应用风险平价权重至投资组合" })}
                 </button>
               </div>
             )}
@@ -965,35 +958,27 @@ export const MacroLabPanel: React.FC<{ onPointsChanged: (ok: boolean, msg: strin
               <div className="space-y-3 text-xs tabular-nums">
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div className="p-3.5 rounded-xl bg-paper-100 dark:bg-ink-950 border border-paper-200 dark:border-ink-800">
-                    <div className="text-ink-500">{isEn ? 'Full Kelly (f*)' : 'Full Kelly (Tối đa lý thuyết)'}</div>
+                    <div className="text-ink-500">{tx({ vi: "Full Kelly (Tối đa lý thuyết)", en: "Full Kelly (f*)", zh: "全仓凯利公式 (f*)" })}</div>
                     <div className="text-xl font-extrabold text-[#146EBE]">{simulation.kelly.fullKellyPct}%</div>
                   </div>
                   <div className="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800">
-                    <div className="text-emerald-700 dark:text-emerald-300">{isEn ? 'Safe Half-Kelly (½ f*)' : 'Half-Kelly Khuyến nghị (½ f*)'}</div>
+                    <div className="text-emerald-700 dark:text-emerald-300">{tx({ vi: "Half-Kelly Khuyến nghị (½ f*)", en: "Safe Half-Kelly (½ f*)", zh: "安全半仓凯利 (½ f*)" })}</div>
                     <div className="text-xl font-extrabold text-emerald-600">{simulation.kelly.halfKellyPct}%</div>
                   </div>
                   <div className="p-3.5 rounded-xl bg-paper-100 dark:bg-ink-950 border border-paper-200 dark:border-ink-800">
-                    <div className="text-ink-500">{isEn ? 'Your Risky Weight (Eq+Crypto)' : 'Tỷ trọng Rủi ro hiện tại (CP+Crypto)'}</div>
+                    <div className="text-ink-500">{tx({ vi: "Tỷ trọng Rủi ro hiện tại (CP+Crypto)", en: "Your Risky Weight (Eq+Crypto)", zh: "您的风险资产权重 (股票+加密货币)" })}</div>
                     <div className="text-xl font-extrabold">{simulation.kelly.currentRiskyPct}%</div>
                   </div>
                 </div>
                 <div className="p-3 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-100/70 dark:bg-ink-950 font-semibold">
                   {simulation.kelly.status === 'negative_edge' &&
-                    (isEn
-                      ? 'Diagnosis: Expected return is below the risk-free rate (4.7%) under this shock — Kelly recommends 0% risky allocation (defensive cash/bonds/gold).'
-                      : 'Chẩn đoán: Lợi suất kỳ vọng thấp hơn lãi suất phi rủi ro (4.7%) trong kịch bản này — Kelly khuyến nghị đưa tỷ trọng rủi ro về 0% (ưu tiên phòng thủ).')}
+                    (tx({ vi: "Chẩn đoán: Lợi suất kỳ vọng thấp hơn lãi suất phi rủi ro (4.7%) trong kịch bản này — Kelly khuyến nghị đưa tỷ trọng rủi ro về 0% (ưu tiên phòng thủ).", en: "Diagnosis: Expected return is below the risk-free rate (4.7%) under this shock — Kelly recommends 0% risky allocation (defensive cash/bonds/gold).", zh: "诊断：在此冲击下，预期回报率低于无风险利率 (4.7%) — 凯利公式建议风险资产配置比例为 0%（防御性现金/债券/黄金）。" }))}
                   {simulation.kelly.status === 'over_leveraged' &&
-                    (isEn
-                      ? 'Diagnosis: Your risky weight exceeds Half-Kelly — consider trimming Crypto/Equities to reduce ruin risk.'
-                      : 'Chẩn đoán: Tỷ trọng tài sản rủi ro vượt mức Half-Kelly an toàn — nên hạ bớt Crypto/Cổ phiếu để giảm rủi ro sụt giảm sâu.')}
+                    (tx({ vi: "Chẩn đoán: Tỷ trọng tài sản rủi ro vượt mức Half-Kelly an toàn — nên hạ bớt Crypto/Cổ phiếu để giảm rủi ro sụt giảm sâu.", en: "Diagnosis: Your risky weight exceeds Half-Kelly — consider trimming Crypto/Equities to reduce ruin risk.", zh: "诊断：您的风险资产权重超过半凯利警戒线 — 建议适当削减加密货币/股票以降低爆仓风险。" }))}
                   {simulation.kelly.status === 'under_allocated' &&
-                    (isEn
-                      ? 'Diagnosis: Conservative allocation below Half-Kelly — room to add growth assets if your horizon is > 3 years.'
-                      : 'Chẩn đoán: Danh mục đang thận trọng dưới ngưỡng Half-Kelly — còn dư địa tăng tài sản tăng trưởng nếu đầu tư > 3 năm.')}
+                    (tx({ vi: "Chẩn đoán: Danh mục đang thận trọng dưới ngưỡng Half-Kelly — còn dư địa tăng tài sản tăng trưởng nếu đầu tư > 3 năm.", en: "Diagnosis: Conservative allocation below Half-Kelly — room to add growth assets if your horizon is > 3 years.", zh: "诊断：保守配置低于半凯利水平 — 若投资期限 > 3 年，仍有空间增配成长型资产。" }))}
                   {simulation.kelly.status === 'optimal' &&
-                    (isEn
-                      ? 'Diagnosis: Optimal sizing! Your risky allocation aligns closely with the Safe Half-Kelly frontier.'
-                      : 'Chẩn đoán: Quy mô phân bổ tối ưu! Tỷ trọng rủi ro đang nằm sát vùng Half-Kelly an toàn.')}
+                    (tx({ vi: "Chẩn đoán: Quy mô phân bổ tối ưu! Tỷ trọng rủi ro đang nằm sát vùng Half-Kelly an toàn.", en: "Diagnosis: Optimal sizing! Your risky allocation aligns closely with the Safe Half-Kelly frontier.", zh: "诊断：仓位优化！您的风险资产配置与稳健的半凯利边界高度契合。" }))}
                 </div>
               </div>
             )}
@@ -1004,7 +989,7 @@ export const MacroLabPanel: React.FC<{ onPointsChanged: (ok: boolean, msg: strin
             <section className="p-5 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-3">
               <h3 className="font-serif text-base font-bold flex items-center gap-2">
                 <History className="w-4 h-4 text-[#146EBE]" />
-                {isEn ? 'Saved Stress-Test Reports' : 'Lịch sử Báo cáo Stress-Test đã lưu'}
+                {tx({ vi: "Lịch sử Báo cáo Stress-Test đã lưu", en: "Saved Stress-Test Reports", zh: "已保存的压力测试报告" })}
               </h3>
               <div className="space-y-2 text-xs tabular-nums">
                 {runs.slice(0, 5).map((r) => (

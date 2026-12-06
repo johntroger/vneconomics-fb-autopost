@@ -15,7 +15,7 @@ $pdo = getDbConnection();
 echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
 
 if ($type === '') {
-    $types = ['post', 'product', 'course', 'glossary', 'market', 'pages'];
+    $types = ['post', 'product', 'course', 'glossary', 'market', 'pages', 'zh'];
     echo '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
     foreach ($types as $t) {
         echo "  <sitemap><loc>{$baseUrl}/{$t}-sitemap.xml</loc><lastmod>" . gmdate('c') . "</lastmod></sitemap>\n";
@@ -25,6 +25,44 @@ if ($type === '') {
 }
 
 echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+
+if ($type === 'zh') {
+    $zhPaths = [
+        '/zh/',
+        '/zh/kinh-te-so/',
+        '/zh/blockchain-tai-san-so/',
+        '/zh/ai-cong-nghe/',
+        '/zh/digital-marketing/',
+        '/zh/nghien-cuu-khoa-hoc/',
+        '/zh/thu-vien-sach/',
+        '/zh/hoc-vien/',
+        '/zh/luyen-tap/',
+        '/zh/tu-dien/',
+        '/zh/ai-lab/',
+        '/zh/ai-skills/',
+        '/zh/thi-truong/',
+        '/zh/du-bao/',
+        '/zh/gia-vang/',
+        '/zh/gia-crypto/',
+        '/zh/ty-gia-ngoai-te/',
+        '/zh/lai-suat-ngan-hang/',
+        '/zh/gia-chung-khoan/',
+    ];
+    foreach ($zhPaths as $zp) {
+        echo "  <url><loc>{$baseUrl}{$zp}</loc><changefreq>daily</changefreq><priority>0.85</priority></url>\n";
+    }
+    if ($pdo) {
+        try {
+            $stmt = $pdo->query("SELECT slug, updated_at FROM vne_posts WHERE status = 'published' ORDER BY id DESC LIMIT 500");
+            while ($row = $stmt->fetch()) {
+                $lastmod = !empty($row['updated_at']) ? gmdate('c', strtotime((string)$row['updated_at'])) : gmdate('c');
+                echo "  <url><loc>{$baseUrl}/zh/" . htmlspecialchars((string)$row['slug'], ENT_XML1, 'UTF-8') . "/</loc><lastmod>{$lastmod}</lastmod><changefreq>weekly</changefreq><priority>0.75</priority></url>\n";
+            }
+        } catch (\Throwable $e) {}
+    }
+    echo '</urlset>';
+    exit;
+}
 
 if ($type === 'market') {
     $marketPaths = [

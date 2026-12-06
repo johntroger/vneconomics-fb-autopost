@@ -40,6 +40,7 @@ import {
   VNE_EVM_TREASURY_ADDRESS,
   type GovActionType,
 } from './simLabsService.ts';
+import { tx } from '../../core/i18n/i18nService.ts';
 
 export const SimLabsPage: React.FC = () => {
   const { labSlug = 'san-vi-mo' } = useParams<{ labSlug: string }>();
@@ -88,9 +89,7 @@ export const SimLabsPage: React.FC = () => {
       setNotice({
         ok: !state.isMainnetDanger,
         msg: state.isMainnetDanger
-          ? isEn
-            ? 'Mainnet detected! Switch to Base Sepolia Testnet before executing on-chain DeFi/Voting.'
-            : 'Phát hiện mạng Mainnet! Hãy chuyển sang Base Sepolia Testnet trước khi thực hiện DeFi/Voting.'
+          ? tx({ vi: "Phát hiện mạng Mainnet! Hãy chuyển sang Base Sepolia Testnet trước khi thực hiện DeFi/Voting.", en: "Mainnet detected! Switch to Base Sepolia Testnet before executing on-chain DeFi/Voting.", zh: "检测到主网！在执行链上 DeFi/投票前，请切换至 Base Sepolia 测试网。" })
           : isEn
             ? `Connected ${state.walletName} (${state.networkName}).`
             : `Đã kết nối ${state.walletName} (${state.networkName}).`,
@@ -108,9 +107,7 @@ export const SimLabsPage: React.FC = () => {
       setNotice({
         ok: state.isTestnet,
         msg: state.isMainnetDanger
-          ? isEn
-            ? 'Cardano wallet is on Mainnet. Please switch to Preprod Testnet.'
-            : 'Ví Cardano đang ở Mainnet. Vui lòng chuyển sang Preprod Testnet.'
+          ? tx({ vi: "Ví Cardano đang ở Mainnet. Vui lòng chuyển sang Preprod Testnet.", en: "Cardano wallet is on Mainnet. Please switch to Preprod Testnet.", zh: "Cardano 钱包位于主网。请切换至 Preprod 测试网。" })
           : isEn
             ? `Connected Cardano ${walletId.toUpperCase()} (Preprod Testnet).`
             : `Đã kết nối ví Cardano ${walletId.toUpperCase()} (Preprod Testnet).`,
@@ -122,7 +119,7 @@ export const SimLabsPage: React.FC = () => {
 
   const runOnChainTestnetTx = async (actionTag: string, valueWeiHex?: string) => {
     if (activeChainMode === 'evm') {
-      if (!evm) throw new Error(isEn ? 'Connect EVM Testnet wallet first.' : 'Vui lòng kết nối ví EVM Testnet trước.');
+      if (!evm) throw new Error(tx({ vi: "Vui lòng kết nối ví EVM Testnet trước.", en: "Connect EVM Testnet wallet first.", zh: "请先连接 EVM 测试网钱包。" }));
       return executeEvmTestnetOnChainAction({
         evm,
         toAddress: VNE_EVM_TREASURY_ADDRESS,
@@ -131,7 +128,7 @@ export const SimLabsPage: React.FC = () => {
       });
     }
     if (!cardano) {
-      throw new Error(isEn ? 'Connect Cardano Preprod Testnet wallet first.' : 'Vui lòng kết nối ví Cardano Preprod Testnet trước.');
+      throw new Error(tx({ vi: "Vui lòng kết nối ví Cardano Preprod Testnet trước.", en: "Connect Cardano Preprod Testnet wallet first.", zh: "请先连接 Cardano Preprod 测试网钱包。" }));
     }
     return executeCardanoTestnetOnChainAction({ cardano, actionTag });
   };
@@ -143,14 +140,10 @@ export const SimLabsPage: React.FC = () => {
           <AlertTriangle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
           <div className="text-xs space-y-1">
             <div className="font-bold text-rose-800 dark:text-rose-200">
-              {isEn
-                ? 'ON-CHAIN TESTNET EXECUTION REQUIRED (VNE Points = Bonus Reward)'
-                : 'BẮT BUỘC THỰC HIỆN ON-CHAIN TESTNET (VNE Points chỉ là phần thưởng Bonus)'}
+              {tx({ vi: "BẮT BUỘC THỰC HIỆN ON-CHAIN TESTNET (VNE Points chỉ là phần thưởng Bonus)", en: "ON-CHAIN TESTNET EXECUTION REQUIRED (VNE Points = Bonus Reward)", zh: "必须执行链上测试网（VNE 积分仅为奖励）" })}
             </div>
             <p className="text-rose-700 dark:text-rose-300">
-              {isEn
-                ? 'Connect or switch your wallet to Testnet (Base Sepolia, Ethereum Sepolia or Cardano Preprod — $0 real value). Every DeFi stake, harvest & DAO vote sends a real verifiable Testnet transaction.'
-                : 'Vui lòng kết nối hoặc chuyển sang ví Testnet (Base Sepolia, Ethereum Sepolia hoặc Cardano Preprod — 0đ tiền thật). Mọi lệnh DeFi & Biểu quyết DAO đều ghi nhận trực tiếp trên Testnet.'}
+              {tx({ vi: "Vui lòng kết nối hoặc chuyển sang ví Testnet (Base Sepolia, Ethereum Sepolia hoặc Cardano Preprod — 0đ tiền thật). Mọi lệnh DeFi & Biểu quyết DAO đều ghi nhận trực tiếp trên Testnet.", en: "Connect or switch your wallet to Testnet (Base Sepolia, Ethereum Sepolia or Cardano Preprod — $0 real value). Every DeFi stake, harvest & DAO vote sends a real verifiable Testnet transaction.", zh: "请将钱包连接或切换至测试网（Base Sepolia、Ethereum Sepolia 或 Cardano Preprod — 零成本（¥0））。每一笔 DeFi 质押、收割和 DAO 投票都会发送真实的链上可验证测试网交易。" })}
             </p>
           </div>
         </div>
@@ -179,7 +172,7 @@ export const SimLabsPage: React.FC = () => {
           className="px-3.5 py-2 rounded-xl bg-ink-900 dark:bg-paper-100 text-white dark:text-ink-950 font-bold inline-flex items-center gap-1.5"
         >
           <Wallet className="w-3.5 h-3.5" />
-          {evm?.connected ? `${evm.walletName}: ${evm.address.slice(0, 6)}...${evm.address.slice(-4)}` : isEn ? 'Connect EVM Testnet' : 'Kết nối ví EVM Testnet'}
+          {evm?.connected ? `${evm.walletName}: ${evm.address.slice(0, 6)}...${evm.address.slice(-4)}` : tx({ vi: "Kết nối ví EVM Testnet", en: "Connect EVM Testnet", zh: "连接 EVM 测试网钱包" })}
         </button>
         {evm?.isMainnetDanger && (
           <button
@@ -190,7 +183,7 @@ export const SimLabsPage: React.FC = () => {
             }}
             className="px-3.5 py-2 rounded-xl bg-rose-600 text-white font-bold"
           >
-            {isEn ? 'Switch to Base Sepolia' : 'Chuyển sang Base Sepolia'}
+            {tx({ vi: "Chuyển sang Base Sepolia", en: "Switch to Base Sepolia", zh: "切换至 Base Sepolia" })}
           </button>
         )}
         {cardanoWallets.length > 0 ? (
@@ -206,7 +199,7 @@ export const SimLabsPage: React.FC = () => {
           ))
         ) : (
           <Link to="/cardano-hub/" className="px-3 py-2 rounded-xl border border-paper-300 dark:border-ink-700 bg-white dark:bg-ink-900 font-semibold">
-            {isEn ? 'Setup Cardano Preprod Wallet →' : 'Hướng dẫn ví Cardano Preprod →'}
+            {tx({ vi: "Hướng dẫn ví Cardano Preprod →", en: "Setup Cardano Preprod Wallet →", zh: "配置 Cardano Preprod 钱包 →" })}
           </Link>
         )}
       </div>
@@ -227,10 +220,10 @@ export const SimLabsPage: React.FC = () => {
               to="/learn-and-earn/"
               className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] font-bold"
             >
-              <ArrowLeft className="w-3.5 h-3.5" /> {isEn ? 'Sim Hub' : 'Trung tâm Mô phỏng'}
+              <ArrowLeft className="w-3.5 h-3.5" /> {tx({ vi: "Trung tâm Mô phỏng", en: "Sim Hub", zh: "模拟中心" })}
             </Link>
             <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-300/30 text-[10px] font-bold text-emerald-200">
-              <ShieldCheck className="w-3 h-3" /> {isEn ? '$0 Sandbox Lab' : 'Phòng Thí nghiệm 0đ'}
+              <ShieldCheck className="w-3 h-3" /> {tx({ vi: "Phòng Thí nghiệm 0đ", en: "$0 Sandbox Lab", zh: "零成本（¥0）沙盒实验室" })}
             </span>
           </div>
           <h1 className="font-serif text-2xl sm:text-3xl font-bold">
@@ -241,7 +234,7 @@ export const SimLabsPage: React.FC = () => {
 
         <div className="flex items-center gap-3 shrink-0">
           <div className="px-4 py-3 rounded-xl bg-white/10 border border-white/15">
-            <div className="text-[11px] text-sky-100/80">{isEn ? 'Wallet Balance' : 'Số dư Ví VNE'}</div>
+            <div className="text-[11px] text-sky-100/80">{tx({ vi: "Số dư Ví VNE", en: "Wallet Balance", zh: "VNE 钱包余额" })}</div>
             <div className="text-2xl font-extrabold tabular-nums text-amber-300 inline-flex items-center gap-1.5">
               <Coins className="w-5 h-5" /> {points} VNE
             </div>
@@ -250,7 +243,7 @@ export const SimLabsPage: React.FC = () => {
             to="/mo-phong/testnet-swap/"
             className="px-4 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-ink-950 text-xs font-bold"
           >
-            {isEn ? 'Swap Testnet → VNE' : 'Đổi Testnet → VNE'}
+            {tx({ vi: "Đổi Testnet → VNE", en: "Swap Testnet → VNE", zh: "兑换测试网 → VNE" })}
           </Link>
         </div>
       </section>
@@ -266,7 +259,7 @@ export const SimLabsPage: React.FC = () => {
           <span>{notice.msg}</span>
           {!notice.ok && (
             <Link to="/mo-phong/testnet-swap/" className="underline font-bold text-[#146EBE]">
-              {isEn ? 'Get VNE via Testnet Swap →' : 'Nạp VNE bằng Token Testnet →'}
+              {tx({ vi: "Nạp VNE bằng Token Testnet →", en: "Get VNE via Testnet Swap →", zh: "通过测试网兑换获取 VNE →" })}
             </Link>
           )}
         </div>
@@ -283,7 +276,7 @@ export const SimLabsPage: React.FC = () => {
             <div className="p-6 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-4">
               <h2 className="font-serif text-xl font-bold flex items-center gap-2">
                 <Landmark className="w-5 h-5 text-violet-600" />
-                {isEn ? 'On-Chain DeFi Staking Pools (Testnet)' : 'Bể Staking DeFi On-chain (Testnet)'}
+                {tx({ vi: "Bể Staking DeFi On-chain (Testnet)", en: "On-Chain DeFi Staking Pools (Testnet)", zh: "链上 DeFi 质押池（测试网）" })}
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {[
@@ -331,7 +324,7 @@ export const SimLabsPage: React.FC = () => {
 
               {stakes.length > 0 && (
                 <div className="space-y-2 pt-2">
-                  <div className="text-xs font-bold">{isEn ? 'Active On-chain Testnet Stakes' : 'Vị thế đang Staking On-chain'}</div>
+                  <div className="text-xs font-bold">{tx({ vi: "Vị thế đang Staking On-chain", en: "Active On-chain Testnet Stakes", zh: "活跃的链上测试网质押" })}</div>
                   {stakes.map((s) => (
                     <div key={s.id} className="p-3 rounded-xl border border-paper-200 dark:border-ink-800 flex flex-wrap items-center justify-between gap-2 text-xs">
                       <div className="space-y-0.5">
@@ -344,7 +337,7 @@ export const SimLabsPage: React.FC = () => {
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1 text-[11px] font-mono text-[#146EBE] hover:underline"
                         >
-                          {s.txHash ? `${s.txHash.slice(0, 14)}...` : isEn ? 'Legacy Sim Stake' : 'Vị thế cũ'} <ExternalLink className="w-3 h-3" />
+                          {s.txHash ? `${s.txHash.slice(0, 14)}...` : tx({ vi: "Vị thế cũ", en: "Legacy Sim Stake", zh: "传统模拟质押" })} <ExternalLink className="w-3 h-3" />
                         </a>
                       </div>
                       <button
@@ -375,16 +368,14 @@ export const SimLabsPage: React.FC = () => {
 
             <div className="p-6 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-4">
               <h2 className="font-serif text-xl font-bold">
-                {isEn ? 'AMM Impermanent Loss Simulator' : 'Mô phỏng Tổn thất Tạm thời (AMM Pool)'}
+                {tx({ vi: "Mô phỏng Tổn thất Tạm thời (AMM Pool)", en: "AMM Impermanent Loss Simulator", zh: "AMM 无常损失模拟器" })}
               </h2>
               <p className="text-xs text-ink-600 dark:text-ink-400">
-                {isEn
-                  ? 'Adjust token price change (%) in an ADA/USDC liquidity pool to observe Impermanent Loss vs. HODL.'
-                  : 'Kéo thanh trượt biến động giá (%) trong bể thanh khoản ADA/USDC để quan sát Tổn thất tạm thời (IL) so với việc giữ nguyên (HODL).'}
+                {tx({ vi: "Kéo thanh trượt biến động giá (%) trong bể thanh khoản ADA/USDC để quan sát Tổn thất tạm thời (IL) so với việc giữ nguyên (HODL).", en: "Adjust token price change (%) in an ADA/USDC liquidity pool to observe Impermanent Loss vs. HODL.", zh: "调整 ADA/USDC 流动性池中的代币价格变动幅度（%），以观察无常损失与持币（HODL）的对比。" })}
               </p>
               <div className="space-y-2">
                 <div className="flex justify-between text-xs font-bold">
-                  <span>{isEn ? 'Price Change:' : 'Biến động giá:'}</span>
+                  <span>{tx({ vi: "Biến động giá:", en: "Price Change:", zh: "价格变动：" })}</span>
                   <span>+{ilPriceChangePct}%</span>
                 </div>
                 <input
@@ -397,7 +388,7 @@ export const SimLabsPage: React.FC = () => {
                 />
               </div>
               <div className="p-4 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800 text-sm font-bold text-rose-700 dark:text-rose-300 tabular-nums">
-                {isEn ? 'Impermanent Loss:' : 'Tổn thất tạm thời (IL):'} {ilPct.toFixed(2)}%
+                {tx({ vi: "Tổn thất tạm thời (IL):", en: "Impermanent Loss:", zh: "无常损失：" })} {ilPct.toFixed(2)}%
               </div>
             </div>
           </section>
@@ -467,19 +458,19 @@ export const SimLabsPage: React.FC = () => {
                 className="lg:hidden inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 text-xs font-bold shadow-xs"
               >
                 <Filter className="w-3.5 h-3.5 text-[#146EBE]" />
-                <span>{mobileFilterOpen ? (isEn ? 'Hide Filters' : 'Thu gọn Bộ lọc') : (isEn ? 'DAO Proposal Filters' : 'Bộ lọc Đề xuất DAO')}</span>
+                <span>{mobileFilterOpen ? (tx({ vi: "Thu gọn Bộ lọc", en: "Hide Filters", zh: "收起筛选" })) : (tx({ vi: "Bộ lọc Đề xuất DAO", en: "DAO Proposal Filters", zh: "DAO 提案过滤器" }))}</span>
               </button>
 
               <aside className={`${mobileFilterOpen ? 'block' : 'hidden'} lg:block w-full lg:w-72 shrink-0 lg:sticky lg:top-20 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-4 space-y-5 text-xs`}>
                 <div className="flex items-center gap-2 font-bold uppercase tracking-wider text-ink-900 dark:text-paper-50 pb-2 border-b border-paper-200 dark:border-ink-800">
                   <Filter className="w-4 h-4 text-[#146EBE]" />
-                  <span>{isEn ? 'DAO Proposal Filters' : 'Bộ lọc Đề xuất DAO'}</span>
+                  <span>{tx({ vi: "Bộ lọc Đề xuất DAO", en: "DAO Proposal Filters", zh: "DAO 提案过滤器" })}</span>
                 </div>
 
                 {/* Category List with Counts */}
                 <div className="space-y-1">
                   <div className="text-[11px] font-bold uppercase tracking-wider text-ink-500 px-2 pb-1">
-                    {isEn ? 'Proposal Domains' : 'Lĩnh vực Đề xuất'}
+                    {tx({ vi: "Lĩnh vực Đề xuất", en: "Proposal Domains", zh: "提案领域" })}
                   </div>
                   {(['all', 'economy', 'blockchain', 'society', 'environment', 'governance'] as const).map((t) => {
                     const count =
@@ -497,7 +488,7 @@ export const SimLabsPage: React.FC = () => {
                         }`}
                       >
                         <span className="truncate">
-                          {t === 'all' ? (isEn ? 'All Proposals' : 'Tất cả Đề xuất') : actionTypeLabel(t)}
+                          {t === 'all' ? (tx({ vi: "Tất cả Đề xuất", en: "All Proposals", zh: "全部提案" })) : actionTypeLabel(t)}
                         </span>
                         <span className="tabular-nums text-[11px]">({count})</span>
                       </button>
@@ -508,7 +499,7 @@ export const SimLabsPage: React.FC = () => {
                 {/* Status Radio/Check Filter */}
                 <div className="space-y-2 pt-3 border-t border-paper-200 dark:border-ink-800">
                   <div className="text-[11px] font-bold uppercase tracking-wider text-ink-500 px-1">
-                    {isEn ? 'Voting Status' : 'Trạng thái Biểu quyết'}
+                    {tx({ vi: "Trạng thái Biểu quyết", en: "Voting Status", zh: "投票状态" })}
                   </div>
                   {(['all', 'active', 'ratified'] as const).map((st) => (
                     <label
@@ -522,7 +513,7 @@ export const SimLabsPage: React.FC = () => {
                         className="rounded border-paper-300 text-[#146EBE] focus:ring-[#146EBE]"
                       />
                       <span className="font-medium">
-                        {st === 'all' ? (isEn ? 'All Statuses' : 'Mọi trạng thái') : st === 'active' ? 'Active' : 'Ratified'}
+                        {st === 'all' ? (tx({ vi: "Mọi trạng thái", en: "All Statuses", zh: "所有状态" })) : st === 'active' ? 'Active' : 'Ratified'}
                       </span>
                     </label>
                   ))}
@@ -533,13 +524,13 @@ export const SimLabsPage: React.FC = () => {
                   <input
                     value={govSearch}
                     onChange={(e) => setGovSearch(e.target.value)}
-                    placeholder={isEn ? 'Search ID or title...' : 'Tìm theo mã hoặc tiêu đề...'}
+                    placeholder={tx({ vi: "Tìm theo mã hoặc tiêu đề...", en: "Search ID or title...", zh: "搜索 ID 或标题..." })}
                     className="w-full px-3 py-2 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950"
                   />
                   <input
                     value={voteRationale}
                     onChange={(e) => setVoteRationale(e.target.value)}
-                    placeholder={isEn ? 'Optional CIP-100 rationale...' : 'Lý do biểu quyết (tùy chọn)...'}
+                    placeholder={tx({ vi: "Lý do biểu quyết (tùy chọn)...", en: "Optional CIP-100 rationale...", zh: "可选的 CIP-100 理由..." })}
                     className="w-full px-3 py-2 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950"
                   />
                 </div>
@@ -580,7 +571,7 @@ export const SimLabsPage: React.FC = () => {
                   <div className="p-3 rounded-xl bg-paper-100 dark:bg-ink-950 border border-paper-200 dark:border-ink-800 space-y-2 text-[11px] tabular-nums">
                     <div className="space-y-1">
                       <div className="flex justify-between font-semibold">
-                        <span>{isEn ? 'Community / DReps' : 'Cộng đồng / DReps'} ({p.yesVotes} Yes / {p.abstainVotes} Abstain / {p.noVotes} No)</span>
+                        <span>{tx({ vi: "Cộng đồng / DReps", en: "Community / DReps", zh: "社区 / DRep" })} ({p.yesVotes} Yes / {p.abstainVotes} Abstain / {p.noVotes} No)</span>
                         <span className="text-emerald-600">{p.drepYesPct}% Yes</span>
                       </div>
                       <div className="h-1.5 rounded-full bg-paper-300 dark:bg-ink-800 overflow-hidden">
@@ -588,8 +579,8 @@ export const SimLabsPage: React.FC = () => {
                       </div>
                     </div>
                     <div className="flex items-center justify-between text-ink-500 pt-0.5">
-                      <span>{isEn ? 'Validators / SPOs:' : 'Validators / SPOs:'} <strong className="text-ink-800 dark:text-paper-200">{p.spoYesPct}%</strong></span>
-                      <span>{isEn ? 'Review Council:' : 'Hội đồng Thẩm định:'} <strong className="text-[#146EBE]">{p.ccApproved}</strong></span>
+                      <span>{tx({ vi: "Validators / SPOs:", en: "Validators / SPOs:", zh: "验证者 / SPO：" })} <strong className="text-ink-800 dark:text-paper-200">{p.spoYesPct}%</strong></span>
+                      <span>{tx({ vi: "Hội đồng Thẩm định:", en: "Review Council:", zh: "评审委员会：" })} <strong className="text-[#146EBE]">{p.ccApproved}</strong></span>
                     </div>
                   </div>
 
@@ -597,7 +588,7 @@ export const SimLabsPage: React.FC = () => {
                     <div className="text-[11px] flex flex-wrap items-center gap-2 text-emerald-700 dark:text-emerald-300">
                       <span className="font-semibold">
                         {p.lastVoteChoice ? `[${p.lastVoteChoice.toUpperCase()}] ` : ''}
-                        {isEn ? 'On-chain Proof:' : 'Bằng chứng On-chain:'}
+                        {tx({ vi: "Bằng chứng On-chain:", en: "On-chain Proof:", zh: "链上证明：" })}
                       </span>
                       <a
                         href={p.lastExplorerUrl || '#'}
@@ -627,7 +618,7 @@ export const SimLabsPage: React.FC = () => {
                       onClick={() => void handleCastVote(p.id, 'abstain')}
                       className="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 disabled:opacity-60 text-white text-xs font-bold"
                     >
-                      {isEn ? 'Abstain' : 'Phiếu trắng (Abstain)'}
+                      {tx({ vi: "Phiếu trắng (Abstain)", en: "Abstain", zh: "弃权" })}
                     </button>
                     <button
                       type="button"
@@ -635,7 +626,7 @@ export const SimLabsPage: React.FC = () => {
                       onClick={() => void handleCastVote(p.id, 'no')}
                       className="px-3.5 py-2 rounded-xl border border-rose-300 dark:border-rose-800 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 disabled:opacity-60 text-xs font-bold"
                     >
-                      {isEn ? 'No' : 'Phản đối / No'}
+                      {tx({ vi: "Phản đối / No", en: "No", zh: "反对" })}
                     </button>
                   </div>
                 </div>
@@ -692,13 +683,13 @@ export const SimLabsPage: React.FC = () => {
                   required
                   value={newPropTitle}
                   onChange={(e) => setNewPropTitle(e.target.value)}
-                  placeholder={isEn ? 'Governance action title...' : 'Tiêu đề Governance Action...'}
+                  placeholder={tx({ vi: "Tiêu đề Governance Action...", en: "Governance action title...", zh: "治理行动标题..." })}
                   className="px-3 py-2 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950 text-xs"
                 />
                 <input
                   value={newPropDesc}
                   onChange={(e) => setNewPropDesc(e.target.value)}
-                  placeholder={isEn ? 'CIP-100 abstract / rationale...' : 'Tóm tắt mục tiêu CIP-100...'}
+                  placeholder={tx({ vi: "Tóm tắt mục tiêu CIP-100...", en: "CIP-100 abstract / rationale...", zh: "CIP-100 摘要 / 理由..." })}
                   className="px-3 py-2 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950 text-xs"
                 />
               </div>

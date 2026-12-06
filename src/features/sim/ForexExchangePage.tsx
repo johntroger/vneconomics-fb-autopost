@@ -33,6 +33,7 @@ import {
   type OrderSide,
   type OrderType,
 } from './simExchangeService.ts';
+import { tx } from '../../core/i18n/i18nService.ts';
 
 interface ForexLiveQuote {
   symbol: string;
@@ -45,12 +46,8 @@ export const ForexExchangePage: React.FC = () => {
   const { isEn } = useTranslation();
 
   useSEO({
-    title: isEn
-      ? 'Forex Exchange Simulator (USD/VNE, EUR/VNE, GBP/VNE • 1 VNE = 1,000 VND) | VNEconomics'
-      : 'Sàn Giao dịch Ngoại hối Mô phỏng (USD/VNE, EUR/VNE, GBP/VNE • 1 VNE = 1.000 VNĐ) | VNEconomics',
-    description: isEn
-      ? 'Trade USD/VNE, EUR/VNE, GBP/VNE, 100JPY/VNE, SGD/VNE & AUD/VNE with live FX feeds, Market Maker Order Book & 1x-5x leverage using VNE Points.'
-      : 'Giao dịch ngoại hối USD/VNE, EUR/VNE, GBP/VNE, 100JPY/VNE, SGD/VNE & AUD/VNE theo tỷ giá thực, Sổ lệnh Market Maker & đòn bẩy 1x-5x bằng VNE Points.',
+    title: tx({ vi: "Sàn Giao dịch Ngoại hối Mô phỏng (USD/VNE, EUR/VNE, GBP/VNE • 1 VNE = 1.000 VNĐ) | VNEconomics", en: "Forex Exchange Simulator (USD/VNE, EUR/VNE, GBP/VNE • 1 VNE = 1,000 VND) | VNEconomics", zh: "外汇交易模拟器 (USD/VNE, EUR/VNE, GBP/VNE • 1 VNE = 1,000 VND) | VNEconomics" }),
+    description: tx({ vi: "Giao dịch ngoại hối USD/VNE, EUR/VNE, GBP/VNE, 100JPY/VNE, SGD/VNE & AUD/VNE theo tỷ giá thực, Sổ lệnh Market Maker & đòn bẩy 1x-5x bằng VNE Points.", en: "Trade USD/VNE, EUR/VNE, GBP/VNE, 100JPY/VNE, SGD/VNE & AUD/VNE with live FX feeds, Market Maker Order Book & 1x-5x leverage using VNE Points.", zh: "使用 VNE 积分，以实时外汇数据、做市商订单簿及 1x-5x 杠杆交易 USD/VNE、EUR/VNE、GBP/VNE、100JPY/VNE、SGD/VNE 和 AUD/VNE。" }),
     canonicalPath: '/mo-phong/san-ngoai-hoi/',
   });
 
@@ -195,14 +192,14 @@ export const ForexExchangePage: React.FC = () => {
               to="/learn-and-earn/"
               className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] font-bold"
             >
-              <ArrowLeft className="w-3.5 h-3.5" /> {isEn ? 'Sim Hub' : 'Trung tâm Mô phỏng'}
+              <ArrowLeft className="w-3.5 h-3.5" /> {tx({ vi: "Trung tâm Mô phỏng", en: "Sim Hub", zh: "模拟中心" })}
             </Link>
             <span className="px-2.5 py-1 rounded-full bg-white/15 text-teal-100 text-[11px] font-bold">
-              VCB / OPEN FX • 1 VNE = {VNE_PEG_VND.toLocaleString('en-US')} {isEn ? 'VND' : 'VNĐ'}
+              VCB / OPEN FX • 1 VNE = {VNE_PEG_VND.toLocaleString('en-US')} {tx({ vi: "VNĐ", en: "VND", zh: "VND" })}
             </span>
           </div>
           <h1 className="font-serif text-2xl sm:text-3xl font-bold">
-            {isEn ? 'Forex Exchange Simulator (*/VNE)' : 'Sàn Giao dịch Ngoại hối Mô phỏng (*/VNE)'}
+            {tx({ vi: "Sàn Giao dịch Ngoại hối Mô phỏng (*/VNE)", en: "Forex Exchange Simulator (*/VNE)", zh: "外汇交易模拟器 (*/VNE)" })}
           </h1>
           <p className="text-xs text-teal-100">
             {isEn
@@ -213,13 +210,13 @@ export const ForexExchangePage: React.FC = () => {
 
         <div className="flex flex-wrap items-center gap-3 shrink-0">
           <div className="px-4 py-2.5 rounded-xl bg-white/10 border border-white/15">
-            <div className="text-[10px] text-teal-100/80">{isEn ? 'VNE Balance' : 'Ví VNE khả dụng'}</div>
+            <div className="text-[10px] text-teal-100/80">{tx({ vi: "Ví VNE khả dụng", en: "VNE Balance", zh: "VNE 余额" })}</div>
             <div className="text-xl font-extrabold tabular-nums text-amber-300 inline-flex items-center gap-1">
               <Coins className="w-4 h-4" /> {points} VNE
             </div>
           </div>
           <div className="px-4 py-2.5 rounded-xl bg-white/10 border border-white/15">
-            <div className="text-[10px] text-teal-100/80">{isEn ? 'Today Profit' : 'Lãi hôm nay'}</div>
+            <div className="text-[10px] text-teal-100/80">{tx({ vi: "Lãi hôm nay", en: "Today Profit", zh: "今日盈利" })}</div>
             <div className="text-xl font-extrabold tabular-nums text-emerald-200">
               {Math.round(todayProfit)}/{DAILY_EXCHANGE_PROFIT_CAP_VNE}
             </div>
@@ -228,13 +225,13 @@ export const ForexExchangePage: React.FC = () => {
             to="/mo-phong/san-crypto/"
             className="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold"
           >
-            {isEn ? 'Crypto' : 'Crypto'}
+            {tx({ vi: "Crypto", en: "Crypto", zh: "加密货币" })}
           </Link>
           <Link
             to="/mo-phong/san-hang-hoa/"
             className="px-3 py-2 rounded-xl bg-white text-ink-950 text-xs font-bold hover:bg-teal-50"
           >
-            {isEn ? 'Commodities' : 'Hàng hóa'}
+            {tx({ vi: "Hàng hóa", en: "Commodities", zh: "大宗商品" })}
           </Link>
         </div>
       </section>
@@ -280,7 +277,7 @@ export const ForexExchangePage: React.FC = () => {
           <span>{notice.msg}</span>
           {!notice.ok && (
             <Link to="/mo-phong/testnet-swap/" className="underline font-bold text-[#146EBE]">
-              {isEn ? 'Swap Testnet → VNE' : 'Nạp thêm VNE từ Testnet →'}
+              {tx({ vi: "Nạp thêm VNE từ Testnet →", en: "Swap Testnet → VNE", zh: "测试网 → VNE 兑换" })}
             </Link>
           )}
         </div>
@@ -304,7 +301,7 @@ export const ForexExchangePage: React.FC = () => {
           </div>
           <iframe
             title={`TradingView ${activePair.pairLabel}`}
-            src={`https://s.tradingview.com/widgetembed/?symbol=${encodeURIComponent(activePair.tvSymbol)}&interval=D&theme=light&style=1&locale=${isEn ? 'en' : 'vi_VN'}`}
+            src={`https://s.tradingview.com/widgetembed/?symbol=${encodeURIComponent(activePair.tvSymbol)}&interval=D&theme=light&style=1&locale=${tx({ vi: "vi_VN", en: "en", zh: "zh" })}`}
             className="w-full h-[430px] rounded-xl border border-paper-200 dark:border-ink-800"
             loading="lazy"
           />
@@ -315,7 +312,7 @@ export const ForexExchangePage: React.FC = () => {
           <div className="flex items-center justify-between gap-2">
             <h2 className="font-bold text-xs uppercase tracking-wider text-ink-500 flex items-center gap-1.5">
               <Layers className="w-4 h-4 text-teal-600" />
-              {isEn ? 'MM FX Book (VNE)' : 'Sổ lệnh Market Maker'}
+              {tx({ vi: "Sổ lệnh Market Maker", en: "MM FX Book (VNE)", zh: "做市商订单簿 (VNE)" })}
             </h2>
             <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-teal-500/15 text-teal-700 dark:text-teal-300 tabular-nums">
               Spread: {mmQuote.spreadPct}%
@@ -323,8 +320,8 @@ export const ForexExchangePage: React.FC = () => {
           </div>
           <div className="space-y-1 text-xs tabular-nums">
             <div className="flex justify-between text-[11px] text-ink-400 pb-1 border-b border-paper-200 dark:border-ink-800">
-              <span>{isEn ? 'Rate (VNE)' : 'Tỷ giá (VNE)'}</span>
-              <span>{isEn ? 'Depth (VNE)' : 'Thanh khoản'}</span>
+              <span>{tx({ vi: "Tỷ giá (VNE)", en: "Rate (VNE)", zh: "汇率 (VNE)" })}</span>
+              <span>{tx({ vi: "Thanh khoản", en: "Depth (VNE)", zh: "深度 (VNE)" })}</span>
             </div>
             {mmQuote.asks.map((a, idx) => (
               <button
@@ -364,7 +361,7 @@ export const ForexExchangePage: React.FC = () => {
             ))}
           </div>
           <div className="text-[11px] text-ink-500 pt-1">
-            {isEn ? 'Limit orders earn +0.02% Maker Rebate.' : 'Lệnh Limit được hoàn phí Maker +0.02%.'}
+            {tx({ vi: "Lệnh Limit được hoàn phí Maker +0.02%.", en: "Limit orders earn +0.02% Maker Rebate.", zh: "限价单可赚取 +0.02% 做市商返佣。" })}
           </div>
         </section>
 
@@ -377,14 +374,14 @@ export const ForexExchangePage: React.FC = () => {
                 onClick={() => setSide('long')}
                 className={`py-2 rounded-lg font-bold transition-colors ${side === 'long' ? 'bg-emerald-600 text-white' : 'text-ink-600 dark:text-ink-300'}`}
               >
-                {isEn ? 'Buy / Long' : 'Mua / Long'}
+                {tx({ vi: "Mua / Long", en: "Buy / Long", zh: "买入 / 做多" })}
               </button>
               <button
                 type="button"
                 onClick={() => setSide('short')}
                 className={`py-2 rounded-lg font-bold transition-colors ${side === 'short' ? 'bg-rose-600 text-white' : 'text-ink-600 dark:text-ink-300'}`}
               >
-                {isEn ? 'Sell / Short' : 'Bán / Short'}
+                {tx({ vi: "Bán / Short", en: "Sell / Short", zh: "卖出 / 做空" })}
               </button>
             </div>
 
@@ -422,7 +419,7 @@ export const ForexExchangePage: React.FC = () => {
 
             {orderType === 'limit' && (
               <div>
-                <label className="font-semibold block mb-1">{isEn ? 'Limit Rate (VNE)' : 'Tỷ giá Limit (VNE)'}</label>
+                <label className="font-semibold block mb-1">{tx({ vi: "Tỷ giá Limit (VNE)", en: "Limit Rate (VNE)", zh: "限价汇率 (VNE)" })}</label>
                 <input
                   type="number"
                   step="any"
@@ -436,8 +433,8 @@ export const ForexExchangePage: React.FC = () => {
 
             <div>
               <div className="flex justify-between mb-1">
-                <label className="font-semibold">{isEn ? 'Order Margin (VNE)' : 'Ký quỹ lệnh (VNE)'}</label>
-                <span className="text-ink-500 tabular-nums">{isEn ? 'Avail:' : 'Có:'} {points} VNE</span>
+                <label className="font-semibold">{tx({ vi: "Ký quỹ lệnh (VNE)", en: "Order Margin (VNE)", zh: "订单保证金 (VNE)" })}</label>
+                <span className="text-ink-500 tabular-nums">{tx({ vi: "Có:", en: "Avail:", zh: "可用：" })} {points} VNE</span>
               </div>
               <input
                 type="number"
@@ -468,7 +465,7 @@ export const ForexExchangePage: React.FC = () => {
                   step="any"
                   value={tpPriceVne}
                   onChange={(e) => setTpPriceVne(e.target.value)}
-                  placeholder={isEn ? 'Optional' : 'Tùy chọn'}
+                  placeholder={tx({ vi: "Tùy chọn", en: "Optional", zh: "可选" })}
                   className="w-full px-2.5 py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950 tabular-nums"
                 />
               </div>
@@ -479,7 +476,7 @@ export const ForexExchangePage: React.FC = () => {
                   step="any"
                   value={slPriceVne}
                   onChange={(e) => setSlPriceVne(e.target.value)}
-                  placeholder={isEn ? 'Optional' : 'Tùy chọn'}
+                  placeholder={tx({ vi: "Tùy chọn", en: "Optional", zh: "可选" })}
                   className="w-full px-2.5 py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950 tabular-nums"
                 />
               </div>
@@ -487,11 +484,11 @@ export const ForexExchangePage: React.FC = () => {
 
             <div className="p-2.5 rounded-xl bg-paper-100 dark:bg-ink-950 border border-paper-200 dark:border-ink-800 space-y-1 text-[11px] tabular-nums">
               <div className="flex justify-between">
-                <span className="text-ink-500">{isEn ? 'Est. Exec Rate (MM):' : 'Giá khớp dự kiến (MM):'}</span>
+                <span className="text-ink-500">{tx({ vi: "Giá khớp dự kiến (MM):", en: "Est. Exec Rate (MM):", zh: "预计成交汇率 (MM)：" })}</span>
                 <strong>{mmExec.execPriceVne.toFixed(3)} VNE</strong>
               </div>
               <div className="flex justify-between">
-                <span className="text-ink-500">{isEn ? 'Order Book Slippage:' : 'Trượt giá (Slippage):'}</span>
+                <span className="text-ink-500">{tx({ vi: "Trượt giá (Slippage):", en: "Order Book Slippage:", zh: "滑点：" })}</span>
                 <strong className="text-emerald-600">
                   {orderType === 'limit' ? '0% (+0.02% Maker Rebate)' : `${mmExec.slippagePct}% (${mmExec.levelsSwept} lvl)`}
                 </strong>
@@ -550,20 +547,20 @@ export const ForexExchangePage: React.FC = () => {
         {activeTab === 'positions' && (
           positions.length === 0 ? (
             <div className="text-xs text-ink-500 py-4 text-center">
-              {isEn ? 'No open FX positions yet.' : 'Chưa có vị thế ngoại hối nào đang mở.'}
+              {tx({ vi: "Chưa có vị thế ngoại hối nào đang mở.", en: "No open FX positions yet.", zh: "暂无未平仓外汇头寸。" })}
             </div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-xs text-left tabular-nums">
                 <thead>
                   <tr className="border-b border-paper-200 dark:border-ink-800 text-ink-500">
-                    <th className="py-2">{isEn ? 'Pair' : 'Cặp tiền'}</th>
-                    <th className="py-2">{isEn ? 'Side' : 'Hướng'}</th>
-                    <th className="py-2 text-right">{isEn ? 'Margin' : 'Ký quỹ'}</th>
-                    <th className="py-2 text-right">{isEn ? 'Entry (VNE)' : 'Giá vào'}</th>
-                    <th className="py-2 text-right">{isEn ? 'Mark (VNE)' : 'Tỷ giá hiện tại'}</th>
-                    <th className="py-2 text-right">{isEn ? 'Unrealized PnL' : 'Lời / Lỗ tạm tính'}</th>
-                    <th className="py-2 text-right">{isEn ? 'Action' : 'Thao tác'}</th>
+                    <th className="py-2">{tx({ vi: "Cặp tiền", en: "Pair", zh: "交易对" })}</th>
+                    <th className="py-2">{tx({ vi: "Hướng", en: "Side", zh: "方向" })}</th>
+                    <th className="py-2 text-right">{tx({ vi: "Ký quỹ", en: "Margin", zh: "保证金" })}</th>
+                    <th className="py-2 text-right">{tx({ vi: "Giá vào", en: "Entry (VNE)", zh: "开仓价 (VNE)" })}</th>
+                    <th className="py-2 text-right">{tx({ vi: "Tỷ giá hiện tại", en: "Mark (VNE)", zh: "标记汇率 (VNE)" })}</th>
+                    <th className="py-2 text-right">{tx({ vi: "Lời / Lỗ tạm tính", en: "Unrealized PnL", zh: "未实现盈亏" })}</th>
+                    <th className="py-2 text-right">{tx({ vi: "Thao tác", en: "Action", zh: "操作" })}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-paper-200 dark:divide-ink-800">
@@ -590,7 +587,7 @@ export const ForexExchangePage: React.FC = () => {
                             }}
                             className="px-3 py-1 rounded-lg bg-teal-700 hover:bg-teal-800 text-white font-bold"
                           >
-                            {isEn ? 'Close' : 'Chốt lệnh'}
+                            {tx({ vi: "Chốt lệnh", en: "Close", zh: "平仓" })}
                           </button>
                         </td>
                       </tr>
@@ -605,7 +602,7 @@ export const ForexExchangePage: React.FC = () => {
         {activeTab === 'limits' && (
           limits.length === 0 ? (
             <div className="text-xs text-ink-500 py-4 text-center">
-              {isEn ? 'No pending Limit orders.' : 'Không có lệnh chờ Limit nào.'}
+              {tx({ vi: "Không có lệnh chờ Limit nào.", en: "No pending Limit orders.", zh: "暂无挂单限价单。" })}
             </div>
           ) : (
             <div className="space-y-2 text-xs">
@@ -623,7 +620,7 @@ export const ForexExchangePage: React.FC = () => {
                     }}
                     className="px-2.5 py-1 rounded-lg border border-rose-300 text-rose-600 font-bold inline-flex items-center gap-1"
                   >
-                    <X className="w-3.5 h-3.5" /> {isEn ? 'Cancel' : 'Hủy lệnh'}
+                    <X className="w-3.5 h-3.5" /> {tx({ vi: "Hủy lệnh", en: "Cancel", zh: "取消" })}
                   </button>
                 </div>
               ))}
@@ -634,7 +631,7 @@ export const ForexExchangePage: React.FC = () => {
         {activeTab === 'history' && (
           history.length === 0 ? (
             <div className="text-xs text-ink-500 py-4 text-center">
-              {isEn ? 'No settled FX trades yet.' : 'Chưa có lịch sử chốt lệnh ngoại hối nào.'}
+              {tx({ vi: "Chưa có lịch sử chốt lệnh ngoại hối nào.", en: "No settled FX trades yet.", zh: "暂无已结算外汇交易。" })}
             </div>
           ) : (
             <div className="space-y-2 text-xs tabular-nums">

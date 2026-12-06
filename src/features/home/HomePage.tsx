@@ -37,6 +37,7 @@ import {
   HomeLiveMarketBar,
   useHomeLiveMarket,
 } from './HomeMarketAndLabs.tsx';
+import { tx } from '../../core/i18n/i18nService.ts';
 
 const INVESTING_RATES_IFRAME_EN =
   'https://sslirates.investing.com/index.php?rows=4&bg1=FFFFFF&bg2=F1F5F8&text_color=333333&enable_border=show&border_color=0452A1&header_bg=0452A1&header_text=FFFFFF&force_lang=1';
@@ -472,19 +473,15 @@ export const HomePage: React.FC = () => {
   const quickSearchTopics = isEn ? QUICK_SEARCH_TOPICS_EN : QUICK_SEARCH_TOPICS_VI;
 
   useSEO({
-    title: isEn
-      ? 'VNEconomics · Digital Economy, Blockchain, AI & Big Data Research'
-      : 'VNEconomics · Tri thức Kinh tế số, Blockchain, AI & Dữ liệu lớn',
-    description: isEn
-      ? 'Digital Economy, Digital Assets, AI, Digital Marketing & Scientific Research knowledge platform. SEO, GEO & AEO optimized.'
-      : 'Chuyên trang Kinh tế số, Tài sản số, Trí tuệ nhân tạo, Digital Marketing & Nghiên cứu khoa học tại Việt Nam. Chuẩn SEO, GEO, AEO.',
+    title: tx({ vi: "VNEconomics · Tri thức Kinh tế số, Blockchain, AI & Dữ liệu lớn", en: "VNEconomics · Digital Economy, Blockchain, AI & Big Data Research", zh: "VNEconomics · 数字经济、区块链、AI 与大数据研究" }),
+    description: tx({ vi: "Chuyên trang Kinh tế số, Tài sản số, Trí tuệ nhân tạo, Digital Marketing & Nghiên cứu khoa học tại Việt Nam. Chuẩn SEO, GEO, AEO.", en: "Digital Economy, Digital Assets, AI, Digital Marketing & Scientific Research knowledge platform. SEO, GEO & AEO optimized.", zh: "数字经济、数字资产、AI、数字营销与科学研究知识平台。已针对 SEO、GEO 和 AEO 进行优化。" }),
     canonicalPath: '/',
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'WebSite',
       name: 'VNEconomics',
       url: 'https://vneconomics.com/',
-      inLanguage: isEn ? 'en-US' : 'vi-VN',
+      inLanguage: tx({ vi: "vi-VN", en: "en-US", zh: "zh-CN" }),
     },
   });
 
@@ -507,19 +504,19 @@ export const HomePage: React.FC = () => {
           <div className="lg:col-span-7 space-y-6">
             <div className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-mono font-medium text-editorial-teal dark:text-emerald-400">
               <span>
-                {stats.posts} {isEn ? 'research articles' : 'bài phân tích'}
+                {stats.posts} {tx({ vi: "bài phân tích", en: "research articles", zh: "研究文章" })}
               </span>
               <span aria-hidden="true">·</span>
               <span>
-                {stats.courses} {isEn ? 'free courses' : 'khóa học mở'}
+                {stats.courses} {tx({ vi: "khóa học mở", en: "free courses", zh: "免费课程" })}
               </span>
               <span aria-hidden="true">·</span>
               <span>
-                {stats.products} {isEn ? 'books & skills' : 'ấn phẩm & skills'}
+                {stats.products} {tx({ vi: "ấn phẩm & skills", en: "books & skills", zh: "书籍与技能" })}
               </span>
               <span aria-hidden="true">·</span>
               <span>
-                {stats.glossary_terms} {isEn ? 'AEO terms' : 'thuật ngữ AEO'}
+                {stats.glossary_terms} {tx({ vi: "thuật ngữ AEO", en: "AEO terms", zh: "AEO 术语" })}
               </span>
             </div>
 
@@ -541,9 +538,7 @@ export const HomePage: React.FC = () => {
                   value={globalQuery}
                   onChange={(e) => setGlobalQuery(e.target.value)}
                   placeholder={
-                    isEn
-                      ? 'Search articles, courses, books, Stata/PLS-SEM, Cardano...'
-                      : 'Tìm bài phân tích, khóa học, sách, kinh tế lượng, Cardano...'
+                    tx({ vi: "Tìm bài phân tích, khóa học, sách, kinh tế lượng, Cardano...", en: "Search articles, courses, books, Stata/PLS-SEM, Cardano...", zh: "搜索文章、课程、书籍、计量经济学、Cardano..." })
                   }
                   className="w-full pl-11 pr-10 py-3.5 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 text-sm text-ink-950 dark:text-paper-50 placeholder:text-ink-500 dark:placeholder:text-ink-400 focus:outline-none focus:ring-2 focus:ring-editorial-teal/30 focus:border-editorial-teal shadow-sm transition-all"
                 />
@@ -551,7 +546,7 @@ export const HomePage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setGlobalQuery('')}
-                    aria-label={isEn ? 'Clear search' : 'Xóa tìm kiếm'}
+                    aria-label={tx({ vi: "Xóa tìm kiếm", en: "Clear search", zh: "清除搜索" })}
                     className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-md text-ink-500 hover:text-ink-900 dark:hover:text-paper-100"
                   >
                     <X className="w-4 h-4" />
@@ -561,7 +556,7 @@ export const HomePage: React.FC = () => {
 
               <div className="flex flex-wrap items-center gap-1.5 text-xs">
                 <span className="text-ink-500 dark:text-ink-400 mr-1">
-                  {isEn ? 'Quick lookup:' : 'Tra cứu nhanh:'}
+                  {tx({ vi: "Tra cứu nhanh:", en: "Quick lookup:", zh: "快速查找：" })}
                 </span>
                 {quickSearchTopics.map((topic) => (
                   <button
@@ -614,12 +609,12 @@ export const HomePage: React.FC = () => {
                 <div className="p-5 sm:p-6 space-y-2.5">
                   <div className="flex items-center justify-between gap-2 text-xs text-ink-500 dark:text-ink-400">
                     <span className="font-semibold text-editorial-teal dark:text-emerald-400">
-                      {isEn ? 'Cover Story' : 'Tiêu điểm biên tập'} ·{' '}
+                      {tx({ vi: "Tiêu điểm biên tập", en: "Cover Story", zh: "封面报道" })} ·{' '}
                       {pillarNameMap[leadCoverPost.pillar_slug] || leadCoverPost.pillar_slug}
                     </span>
                     <span className="inline-flex items-center gap-1 font-mono tabular-nums">
                       <Clock className="w-3 h-3" /> {leadCoverPost.reading_minutes}{' '}
-                      {isEn ? 'min' : 'phút'}
+                      {tx({ vi: "phút", en: "min", zh: "分钟" })}
                     </span>
                   </div>
                   <h2 className="font-serif text-xl sm:text-2xl font-bold text-ink-950 dark:text-paper-50 group-hover:text-editorial-teal transition-colors line-clamp-2 leading-snug">
@@ -629,7 +624,7 @@ export const HomePage: React.FC = () => {
                     {leadCoverPost.tldr_summary || leadCoverPost.excerpt}
                   </p>
                   <div className="pt-1 inline-flex items-center gap-1.5 text-xs font-semibold text-editorial-teal">
-                    <span>{isEn ? 'Read cover analysis (+10 VNE)' : 'Đọc chuyên khảo (+10 VNE)'}</span>
+                    <span>{tx({ vi: "Đọc chuyên khảo (+10 VNE)", en: "Read cover analysis (+10 VNE)", zh: "阅读封面分析 (+10 VNE)" })}</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                   </div>
                 </div>
@@ -648,12 +643,10 @@ export const HomePage: React.FC = () => {
                 </div>
                 <div>
                   <div className="text-xs font-bold text-ink-950 dark:text-paper-50">
-                    {isEn ? 'Personal AI & Thesis Lab' : 'Trợ lý AI & Phản biện Khóa luận'}
+                    {tx({ vi: "Trợ lý AI & Phản biện Khóa luận", en: "Personal AI & Thesis Lab", zh: "个人 AI 与毕业论文实验室" })}
                   </div>
                   <p className="text-[11px] text-ink-600 dark:text-ink-400 mt-0.5 line-clamp-2">
-                    {isEn
-                      ? 'Connect Gemini/OpenAI key in-browser for Q&A and thesis critique.'
-                      : 'Kết nối key Gemini/OpenAI riêng trên trình duyệt để hỏi đáp & góp ý bài.'}
+                    {tx({ vi: "Kết nối key Gemini/OpenAI riêng trên trình duyệt để hỏi đáp & góp ý bài.", en: "Connect Gemini/OpenAI key in-browser for Q&A and thesis critique.", zh: "在浏览器中连接 Gemini/OpenAI 密钥，用于问答与毕业论文评审。" })}
                   </p>
                 </div>
               </Link>
@@ -668,12 +661,10 @@ export const HomePage: React.FC = () => {
                 </div>
                 <div>
                   <div className="text-xs font-bold text-ink-950 dark:text-paper-50">
-                    {isEn ? 'Testnet & Cardano Hub' : 'Cardano & Chứng chỉ NFT 0đ'}
+                    {tx({ vi: "Cardano & Chứng chỉ NFT 0đ", en: "Testnet & Cardano Hub", zh: "测试网与 Cardano 中心" })}
                   </div>
                   <p className="text-[11px] text-ink-600 dark:text-ink-400 mt-0.5 line-clamp-2">
-                    {isEn
-                      ? 'CIP-30 & EVM Testnet wallets, dRep governance & verifiable NFTs.'
-                      : 'Ví CIP-30 & EVM Testnet, quản trị dRep và đúc chứng chỉ học thuật.'}
+                    {tx({ vi: "Ví CIP-30 & EVM Testnet, quản trị dRep và đúc chứng chỉ học thuật.", en: "CIP-30 & EVM Testnet wallets, dRep governance & verifiable NFTs.", zh: "CIP-30 与 EVM 测试网钱包、dRep 治理及可验证 NFT。" })}
                   </p>
                 </div>
               </Link>
@@ -695,7 +686,7 @@ export const HomePage: React.FC = () => {
                 onClick={() => setGlobalQuery('')}
                 className="text-xs font-semibold text-editorial-teal hover:underline"
               >
-                {isEn ? 'Close' : 'Đóng kết quả'}
+                {tx({ vi: "Đóng kết quả", en: "Close", zh: "关闭" })}
               </button>
             </div>
 
@@ -705,7 +696,7 @@ export const HomePage: React.FC = () => {
                   ? `No exact match for "${globalQuery}". Ask directly in `
                   : `Chưa có tài liệu khớp chính xác với “${globalQuery}”. Bạn có thể đặt câu hỏi trực tiếp tại `}
                 <Link to="/ai-lab/" className="text-editorial-teal font-semibold hover:underline">
-                  {isEn ? 'Personal AI Assistant' : 'Trợ lý AI cá nhân'}
+                  {tx({ vi: "Trợ lý AI cá nhân", en: "Personal AI Assistant", zh: "个人 AI 助手" })}
                 </Link>
                 .
               </p>
@@ -715,7 +706,7 @@ export const HomePage: React.FC = () => {
                   <div className="space-y-2">
                     <h3 className="text-xs font-bold text-editorial-teal flex items-center gap-1.5">
                       <FileText className="w-3.5 h-3.5" />{' '}
-                      {isEn ? 'Articles' : 'Bài phân tích'} ({unifiedSearch.posts.length})
+                      {tx({ vi: "Bài phân tích", en: "Articles", zh: "文章" })} ({unifiedSearch.posts.length})
                     </h3>
                     <div className="space-y-1.5">
                       {unifiedSearch.posts.map((p) => (
@@ -735,7 +726,7 @@ export const HomePage: React.FC = () => {
                   <div className="space-y-2">
                     <h3 className="text-xs font-bold text-editorial-navy dark:text-sky-400 flex items-center gap-1.5">
                       <GraduationCap className="w-3.5 h-3.5" />{' '}
-                      {isEn ? 'Courses' : 'Khóa học'} ({unifiedSearch.courses.length})
+                      {tx({ vi: "Khóa học", en: "Courses", zh: "课程" })} ({unifiedSearch.courses.length})
                     </h3>
                     <div className="space-y-1.5">
                       {unifiedSearch.courses.map((c) => (
@@ -755,7 +746,7 @@ export const HomePage: React.FC = () => {
                   <div className="space-y-2">
                     <h3 className="text-xs font-bold text-editorial-amber dark:text-amber-400 flex items-center gap-1.5">
                       <BookOpen className="w-3.5 h-3.5" />{' '}
-                      {isEn ? 'Books & Skills' : 'Sách & AI Skills'} ({unifiedSearch.products.length})
+                      {tx({ vi: "Sách & AI Skills", en: "Books & Skills", zh: "书籍与 AI 技能" })} ({unifiedSearch.products.length})
                     </h3>
                     <div className="space-y-1.5">
                       {unifiedSearch.products.map((pr) => (
@@ -775,7 +766,7 @@ export const HomePage: React.FC = () => {
                   <div className="space-y-2">
                     <h3 className="text-xs font-bold text-ink-700 dark:text-ink-300 flex items-center gap-1.5">
                       <Layers className="w-3.5 h-3.5" />{' '}
-                      {isEn ? 'AEO Lexicon' : 'Thuật ngữ AEO'} ({unifiedSearch.glossary.length})
+                      {tx({ vi: "Thuật ngữ AEO", en: "AEO Lexicon", zh: "AEO 词典" })} ({unifiedSearch.glossary.length})
                     </h3>
                     <div className="space-y-1.5">
                       {unifiedSearch.glossary.map((g) => (
@@ -801,13 +792,13 @@ export const HomePage: React.FC = () => {
         <div className="border-b border-paper-300 dark:border-ink-800 pb-4 space-y-4">
           <div className="flex flex-wrap items-baseline justify-between gap-3">
             <h2 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-ink-950 dark:text-paper-50">
-              {isEn ? 'Latest Research & Deep-Dive Briefings' : 'Chuyên khảo & Phân tích Mới nhất'}
+              {tx({ vi: "Chuyên khảo & Phân tích Mới nhất", en: "Latest Research & Deep-Dive Briefings", zh: "最新研究与深度简报" })}
             </h2>
             <Link
               to={selectedPillarFilter === 'all' ? '/kinh-te-so/' : `/${selectedPillarFilter}/`}
               className="text-xs sm:text-sm font-semibold text-editorial-teal hover:underline"
             >
-              {isEn ? 'Browse full archive →' : 'Xem toàn bộ chuyên mục →'}
+              {tx({ vi: "Xem toàn bộ chuyên mục →", en: "Browse full archive →", zh: "浏览完整档案 →" })}
             </Link>
           </div>
 
@@ -822,7 +813,7 @@ export const HomePage: React.FC = () => {
                   : 'bg-paper-200/70 dark:bg-ink-900 text-ink-700 dark:text-ink-300 hover:text-editorial-teal'
               }`}
             >
-              {isEn ? 'All Latest' : 'Tất cả mới nhất'}
+              {tx({ vi: "Tất cả mới nhất", en: "All Latest", zh: "全部最新" })}
             </button>
             {TOPIC_PILLARS.map((raw) => {
               const p = getLocalizedPillar(raw, lang);
@@ -871,7 +862,7 @@ export const HomePage: React.FC = () => {
                     </span>
                     <span aria-hidden="true">·</span>
                     <span className="font-mono tabular-nums">
-                      {spotlightArticle.reading_minutes} {isEn ? 'min read' : 'phút đọc'}
+                      {spotlightArticle.reading_minutes} {tx({ vi: "phút đọc", en: "min read", zh: "分钟阅读" })}
                     </span>
                   </div>
                   <h3 className="font-serif text-xl sm:text-2xl font-bold text-ink-950 dark:text-paper-50 group-hover:text-editorial-teal transition-colors leading-snug">
@@ -881,7 +872,7 @@ export const HomePage: React.FC = () => {
                     {spotlightArticle.tldr_summary || spotlightArticle.excerpt}
                   </p>
                   <span className="inline-flex items-center gap-1 text-xs font-semibold text-editorial-teal pt-1">
-                    {isEn ? 'Read article (+10 VNE)' : 'Đọc bài & nhận +10 VNE'}{' '}
+                    {tx({ vi: "Đọc bài & nhận +10 VNE", en: "Read article (+10 VNE)", zh: "阅读文章 (+10 VNE)" })}{' '}
                     <ArrowRight className="w-3.5 h-3.5" />
                   </span>
                 </div>
@@ -915,7 +906,7 @@ export const HomePage: React.FC = () => {
                     </span>
                     <span aria-hidden="true">·</span>
                     <span className="font-mono tabular-nums">
-                      {post.reading_minutes} {isEn ? 'min' : 'phút'}
+                      {post.reading_minutes} {tx({ vi: "phút", en: "min", zh: "分钟" })}
                     </span>
                   </div>
                   <h3 className="font-serif text-lg font-bold text-ink-950 dark:text-paper-50 group-hover:text-editorial-teal transition-colors line-clamp-2 leading-snug">
@@ -932,7 +923,7 @@ export const HomePage: React.FC = () => {
           {/* Column 3 (3 cols): Clean Editorial Briefing Stream (No box soup) */}
           <div className="lg:col-span-3 space-y-4">
             <div className="text-xs font-bold text-ink-900 dark:text-paper-100 pb-2 border-b border-ink-900/15 dark:border-paper-100/15">
-              {isEn ? 'Research Dispatches' : 'Điểm tin Nghiên cứu'}
+              {tx({ vi: "Điểm tin Nghiên cứu", en: "Research Dispatches", zh: "研究简报" })}
             </div>
             <div className="divide-y divide-paper-300 dark:divide-ink-800">
               {briefingArticles.map((post, idx) => (
@@ -973,9 +964,7 @@ export const HomePage: React.FC = () => {
                   {t('home.coursesHeading')}
                 </h2>
                 <p className="text-xs sm:text-sm text-ink-600 dark:text-ink-400">
-                  {isEn
-                    ? 'Structured video lectures, academic PPT/PDF slides, and verifiable Testnet NFT Certificates.'
-                    : 'Bài giảng video hệ thống, tài liệu slide PPT/PDF đại học và cấp Chứng chỉ NFT trên Testnet.'}
+                  {tx({ vi: "Bài giảng video hệ thống, tài liệu slide PPT/PDF đại học và cấp Chứng chỉ NFT trên Testnet.", en: "Structured video lectures, academic PPT/PDF slides, and verifiable Testnet NFT Certificates.", zh: "结构化视频讲座、学术 PPT/PDF 幻灯片及可验证的测试网 NFT 证书。" })}
                 </p>
               </div>
               <Link
@@ -1025,7 +1014,7 @@ export const HomePage: React.FC = () => {
                           </span>
                           {lessonTotal > 0 && (
                             <span className="font-mono tabular-nums">
-                              · {lessonTotal} {isEn ? 'lessons' : 'bài'}
+                              · {lessonTotal} {tx({ vi: "bài", en: "lessons", zh: "课时" })}
                             </span>
                           )}
                           {hasVideo && <span>· Video</span>}
@@ -1041,7 +1030,7 @@ export const HomePage: React.FC = () => {
                           +{course.reward_points} VNE · NFT
                         </span>
                         <span className="font-semibold text-editorial-teal inline-flex items-center gap-1">
-                          {isEn ? 'Enroll' : 'Vào học'} <ArrowRight className="w-3.5 h-3.5" />
+                          {tx({ vi: "Vào học", en: "Enroll", zh: "开始学习" })} <ArrowRight className="w-3.5 h-3.5" />
                         </span>
                       </div>
                     </div>
@@ -1059,9 +1048,7 @@ export const HomePage: React.FC = () => {
                   {t('home.booksHeading')}
                 </h2>
                 <p className="text-xs sm:text-sm text-ink-600 dark:text-ink-400">
-                  {isEn
-                    ? 'Unlock academic monographs, quantitative guides, and AI prompts using earned VNE Points.'
-                    : 'Mở khóa sách chuyên khảo, cẩm nang định lượng và tài liệu số bằng điểm thưởng học tập VNE Points.'}
+                  {tx({ vi: "Mở khóa sách chuyên khảo, cẩm nang định lượng và tài liệu số bằng điểm thưởng học tập VNE Points.", en: "Unlock academic monographs, quantitative guides, and AI prompts using earned VNE Points.", zh: "使用赚取的 VNE 积分解锁学术专著、量化指南和 AI 提示词。" })}
                 </p>
               </div>
               <Link
@@ -1106,7 +1093,7 @@ export const HomePage: React.FC = () => {
                           {getResourcePointCost(book.points_cost)} VNE Points
                         </span>
                         <span className="font-semibold text-editorial-teal">
-                          {isEn ? 'Read →' : 'Đọc sách →'}
+                          {tx({ vi: "Đọc sách →", en: "Read →", zh: "阅读 →" })}
                         </span>
                       </div>
                     </div>
@@ -1126,16 +1113,14 @@ export const HomePage: React.FC = () => {
               {t('home.tablesHeading')}
             </h2>
             <p className="text-xs sm:text-sm text-ink-600 dark:text-ink-400">
-              {isEn
-                ? 'Live domestic benchmarks, specialized financial calculators, and global central-bank policy rates.'
-                : 'Bảng dữ liệu thị trường Việt Nam, công cụ tính toán chuyên sâu và lãi suất điều hành các NHTW lớn.'}
+              {tx({ vi: "Bảng dữ liệu thị trường Việt Nam, công cụ tính toán chuyên sâu và lãi suất điều hành các NHTW lớn.", en: "Live domestic benchmarks, specialized financial calculators, and global central-bank policy rates.", zh: "实时国内基准、专业金融计算器和全球央行政策利率。" })}
             </p>
           </div>
           <Link
             to="/thi-truong/"
             className="text-xs sm:text-sm font-semibold text-editorial-teal hover:underline"
           >
-            {isEn ? 'Open Market Data Hub →' : 'Mở Trung tâm Thị trường →'}
+            {tx({ vi: "Mở Trung tâm Thị trường →", en: "Open Market Data Hub →", zh: "打开市场数据中心 →" })}
           </Link>
         </div>
 
@@ -1163,7 +1148,7 @@ export const HomePage: React.FC = () => {
                     </p>
                   </div>
                   <span className="text-[11px] font-semibold text-editorial-teal inline-flex items-center gap-1">
-                    {isEn ? 'Open board & calculator' : 'Mở bảng & công cụ'}{' '}
+                    {tx({ vi: "Mở bảng & công cụ", en: "Open board & calculator", zh: "打开面板与计算器" })}{' '}
                     <ArrowRight className="w-3 h-3" />
                   </span>
                 </Link>
@@ -1174,15 +1159,13 @@ export const HomePage: React.FC = () => {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="font-serif text-lg font-bold text-ink-950 dark:text-paper-50 flex items-center gap-2">
                   <Globe className="w-4 h-4 text-editorial-teal dark:text-emerald-400" />
-                  {isEn
-                    ? 'Global Finance & Technology Wire'
-                    : 'Dòng tin Tài chính & Công nghệ Quốc tế'}
+                  {tx({ vi: "Dòng tin Tài chính & Công nghệ Quốc tế", en: "Global Finance & Technology Wire", zh: "全球金融与科技快讯" })}
                 </h3>
                 <Link
                   to="/tin-quoc-te/"
                   className="text-xs font-semibold text-editorial-teal hover:underline inline-flex items-center gap-1"
                 >
-                  {isEn ? 'Full International Wire' : 'Xem toàn bộ Tin Quốc tế'}{' '}
+                  {tx({ vi: "Xem toàn bộ Tin Quốc tế", en: "Full International Wire", zh: "查看全部国际快讯" })}{' '}
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
@@ -1227,9 +1210,7 @@ export const HomePage: React.FC = () => {
           <div className="lg:col-span-5 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 sm:p-6 space-y-3.5">
             <div className="flex items-center justify-between gap-2">
               <h3 className="font-serif text-lg font-bold text-ink-950 dark:text-paper-50">
-                {isEn
-                  ? 'Global Central Bank Policy Rates'
-                  : 'Lãi suất Điều hành Ngân hàng Trung ương'}
+                {tx({ vi: "Lãi suất Điều hành Ngân hàng Trung ương", en: "Global Central Bank Policy Rates", zh: "全球央行政策利率" })}
               </h3>
               <a
                 href={ratesIframeUrl}
@@ -1237,21 +1218,17 @@ export const HomePage: React.FC = () => {
                 rel="noopener noreferrer"
                 className="text-xs font-semibold text-editorial-teal hover:underline inline-flex items-center gap-1"
               >
-                {isEn ? 'Full Table' : 'Mở bảng lớn'} <ExternalLink className="w-3 h-3" />
+                {tx({ vi: "Mở bảng lớn", en: "Full Table", zh: "完整表格" })} <ExternalLink className="w-3 h-3" />
               </a>
             </div>
             <p className="text-xs text-ink-600 dark:text-ink-400 leading-relaxed">
-              {isEn
-                ? 'Live benchmark interest rates across Fed, ECB, BoJ, and BoE to contextualize domestic FX and capital costs.'
-                : 'Theo dõi lãi suất cơ sở của Fed, ECB, BoJ, BoE để đối chiếu áp lực tỷ giá USD/VND và mặt bằng lãi suất trong nước.'}
+              {tx({ vi: "Theo dõi lãi suất cơ sở của Fed, ECB, BoJ, BoE để đối chiếu áp lực tỷ giá USD/VND và mặt bằng lãi suất trong nước.", en: "Live benchmark interest rates across Fed, ECB, BoJ, and BoE to contextualize domestic FX and capital costs.", zh: "追踪美联储、欧洲央行、日本央行和英国央行的实时基准利率，以了解国内汇率和资本成本的背景。" })}
             </p>
             <div className="rounded-xl overflow-hidden border border-paper-200 dark:border-ink-800 bg-white">
               <iframe
                 src={ratesIframeUrl}
                 title={
-                  isEn
-                    ? 'Global Central Bank Rates · Investing.com'
-                    : 'Bảng lãi suất quốc tế · Investing.com'
+                  tx({ vi: "Bảng lãi suất quốc tế · Investing.com", en: "Global Central Bank Rates · Investing.com", zh: "全球央行利率 · Investing.com" })
                 }
                 loading="lazy"
                 className="w-full h-80 border-0"
@@ -1269,9 +1246,7 @@ export const HomePage: React.FC = () => {
               {t('home.pillarsHeading')}
             </h2>
             <p className="text-xs sm:text-sm text-ink-600 dark:text-ink-400">
-              {isEn
-                ? 'Structured topical silos engineered for academic rigor, Google Search, and Generative AI citation.'
-                : 'Kiến trúc chuyên mục chuyên sâu chuẩn hóa cho tra cứu học thuật, Google Search và trích dẫn AI.'}
+              {tx({ vi: "Kiến trúc chuyên mục chuyên sâu chuẩn hóa cho tra cứu học thuật, Google Search và trích dẫn AI.", en: "Structured topical silos engineered for academic rigor, Google Search, and Generative AI citation.", zh: "为学术严谨性、谷歌搜索和生成式 AI 引用而设计的结构化专题栏目。" })}
             </p>
           </div>
           <Link
@@ -1296,7 +1271,7 @@ export const HomePage: React.FC = () => {
               >
                 <div className="space-y-2">
                   <div className="text-xs font-mono tabular-nums text-ink-500 dark:text-ink-400">
-                    {pillarCounts[pillar.slug] || 0} {isEn ? 'studies' : 'bài nghiên cứu'}
+                    {pillarCounts[pillar.slug] || 0} {tx({ vi: "bài nghiên cứu", en: "studies", zh: "研究文章" })}
                   </div>
                   <h3 className="font-serif text-lg font-bold text-ink-950 dark:text-paper-50 group-hover:text-editorial-teal transition-colors">
                     {pillar.name}
@@ -1306,7 +1281,7 @@ export const HomePage: React.FC = () => {
                   </p>
                 </div>
                 <div className="text-xs font-semibold text-editorial-teal inline-flex items-center gap-1">
-                  <span>{isEn ? 'Enter pillar' : 'Vào chuyên mục'}</span>
+                  <span>{tx({ vi: "Vào chuyên mục", en: "Enter pillar", zh: "进入栏目" })}</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                 </div>
               </Link>
@@ -1325,9 +1300,7 @@ export const HomePage: React.FC = () => {
                 {t('home.youtubeHeading')}
               </h2>
               <p className="text-xs sm:text-sm text-ink-600 dark:text-ink-400">
-                {isEn
-                  ? '6 official playlists on Blockchain, AI, Big Data, Digital Transformation & Macroeconomics.'
-                  : '6 danh sách phát chuyên đề trên kênh YouTube chính thức về Blockchain, AI, Big Data & Kinh tế số.'}
+                {tx({ vi: "6 danh sách phát chuyên đề trên kênh YouTube chính thức về Blockchain, AI, Big Data & Kinh tế số.", en: "6 official playlists on Blockchain, AI, Big Data, Digital Transformation & Macroeconomics.", zh: "关于区块链、AI、大数据、数字化转型和宏观经济的 6 个官方精选播放列表。" })}
               </p>
             </div>
             <a
@@ -1372,7 +1345,7 @@ export const HomePage: React.FC = () => {
                     </h3>
                   </div>
                   <span className="text-[11px] text-ink-500 inline-flex items-center gap-1">
-                    {isEn ? 'Watch series' : 'Xem chuỗi video'}{' '}
+                    {tx({ vi: "Xem chuỗi video", en: "Watch series", zh: "观看系列视频" })}{' '}
                     <ExternalLink className="w-3 h-3" />
                   </span>
                 </div>
@@ -1388,9 +1361,7 @@ export const HomePage: React.FC = () => {
               {t('home.vibecodeHeading')}
             </h2>
             <p className="text-xs sm:text-sm text-ink-600 dark:text-ink-400">
-              {isEn
-                ? 'Specialized satellite platforms for online exams, VibeCoding, academic journal verification, IELTS & AgriTech.'
-                : 'Các chuyên trang vệ tinh phục vụ thi đánh giá năng lực, thực hành VibeCode, tra cứu tạp chí khoa học, IELTS & nông nghiệp số.'}
+              {tx({ vi: "Các chuyên trang vệ tinh phục vụ thi đánh giá năng lực, thực hành VibeCode, tra cứu tạp chí khoa học, IELTS & nông nghiệp số.", en: "Specialized satellite platforms for online exams, VibeCoding, academic journal verification, IELTS & AgriTech.", zh: "用于在线考试、VibeCoding、学术期刊验证、IELTS 和农业科技的专业卫星平台。" })}
             </p>
           </div>
 
@@ -1438,7 +1409,7 @@ export const HomePage: React.FC = () => {
                     </p>
                   </div>
                   <span className="text-xs font-semibold text-editorial-teal inline-flex items-center gap-1">
-                    {isEn ? 'Visit platform' : 'Truy cập nền tảng'}{' '}
+                    {tx({ vi: "Truy cập nền tảng", en: "Visit platform", zh: "访问平台" })}{' '}
                     <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                   </span>
                 </div>
@@ -1460,13 +1431,13 @@ export const HomePage: React.FC = () => {
             </p>
             <div className="flex flex-wrap items-center gap-5 pt-2 text-xs font-semibold">
               <Link to="/ve-chung-toi/" className="text-editorial-teal hover:underline">
-                {isEn ? 'Editorial Mission & Faculty →' : 'Sứ mệnh & Ban biên tập →'}
+                {tx({ vi: "Sứ mệnh & Ban biên tập →", en: "Editorial Mission & Faculty →", zh: "编辑使命与教职团队 →" })}
               </Link>
               <Link to="/hop-tac-dang-bai/" className="text-ink-800 dark:text-paper-200 hover:underline">
-                {isEn ? 'Submit Research Article →' : 'Hợp tác gửi bài nghiên cứu →'}
+                {tx({ vi: "Hợp tác gửi bài nghiên cứu →", en: "Submit Research Article →", zh: "提交研究文章 →" })}
               </Link>
               <Link to="/contact/" className="text-ink-800 dark:text-paper-200 hover:underline">
-                {isEn ? 'Contact VNEconomics →' : 'Liên hệ →'}
+                {tx({ vi: "Liên hệ →", en: "Contact VNEconomics →", zh: "联系 VNEconomics →" })}
               </Link>
             </div>
           </div>
@@ -1474,14 +1445,10 @@ export const HomePage: React.FC = () => {
           <div className="lg:col-span-5 space-y-3.5">
             <blockquote className="p-5 rounded-xl bg-paper-50 dark:bg-ink-950 border border-paper-300 dark:border-ink-800 space-y-2">
               <p className="font-serif italic text-sm sm:text-base text-ink-900 dark:text-paper-100 leading-[1.45] pb-1">
-                {isEn
-                  ? '“Technology reshapes how economies allocate capital and trust. Starting early with open knowledge keeps learners and businesses ahead.”'
-                  : '“Công nghệ định hình lại cách nền kinh tế vận hành và phân bổ niềm tin. Chủ động tiếp cận tri thức mở hôm nay là cách tốt nhất để không bị bỏ lại phía sau.”'}
+                {tx({ vi: "“Công nghệ định hình lại cách nền kinh tế vận hành và phân bổ niềm tin. Chủ động tiếp cận tri thức mở hôm nay là cách tốt nhất để không bị bỏ lại phía sau.”", en: "“Technology reshapes how economies allocate capital and trust. Starting early with open knowledge keeps learners and businesses ahead.”", zh: "“技术重塑了经济体分配资本和信任的方式。尽早接触开放知识能让学习者和企业保持领先。”" })}
               </p>
               <footer className="text-xs font-medium text-ink-500 dark:text-ink-400">
-                {isEn
-                  ? 'VNEconomics Editorial Board · Applied Digital Economy'
-                  : 'Ban Biên tập VNEconomics · Nghiên cứu Kinh tế số Ứng dụng'}
+                {tx({ vi: "Ban Biên tập VNEconomics · Nghiên cứu Kinh tế số Ứng dụng", en: "VNEconomics Editorial Board · Applied Digital Economy", zh: "VNEconomics 编辑委员会 · 应用数字经济学" })}
               </footer>
             </blockquote>
           </div>

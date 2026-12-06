@@ -2,9 +2,10 @@ import React from 'react';
 import { NavLink } from 'react-router-dom';
 import { Home, TrendingUp, BookOpen, Gamepad2, Sparkles } from 'lucide-react';
 import { useTranslation } from '../i18n/index.ts';
+import { tx } from '../i18n/i18nService.ts';
 
 export const MobileBottomNav: React.FC = () => {
-  const { isEn, t } = useTranslation();
+  const { t } = useTranslation();
   const itemClass = ({ isActive }: { isActive: boolean }) =>
     `flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium py-1.5 ${
       isActive ? 'text-editorial-teal dark:text-emerald-400' : 'text-ink-500 dark:text-ink-400'
@@ -12,7 +13,7 @@ export const MobileBottomNav: React.FC = () => {
 
   return (
     <nav
-      aria-label={isEn ? 'Mobile navigation' : 'Điều hướng di động'}
+      aria-label={tx({ vi: "Điều hướng di động", en: "Mobile navigation", zh: "移动端导航" })}
       className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-paper-50/95 dark:bg-ink-950/95 backdrop-blur border-t border-paper-300 dark:border-ink-800 grid grid-cols-5"
     >
       <NavLink to="/" end className={itemClass}>

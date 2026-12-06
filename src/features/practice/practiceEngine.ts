@@ -38,14 +38,14 @@ export function normalizePracticeDomain(domain: GlossaryDomain | PracticeDomain)
 }
 
 export function getPracticeDomainLabel(domain: PracticeDomain, lang: SupportedLanguage): string {
-  const labels: Record<PracticeDomain, { vi: string; en: string }> = {
-    'kinh-te-so': { vi: 'Kinh tế số', en: 'Digital Economy' },
-    'blockchain-tai-san-so': { vi: 'Blockchain & Tài sản số', en: 'Blockchain & Web3' },
-    'ai-cong-nghe': { vi: 'AI & Công nghệ', en: 'AI & Tech' },
-    'digital-marketing': { vi: 'Digital Marketing', en: 'Digital Marketing' },
-    'nghien-cuu-khoa-hoc': { vi: 'Nghiên cứu Khoa học', en: 'Academic Research' },
+  const labels: Record<PracticeDomain, { vi: string; en: string; zh: string }> = {
+    'kinh-te-so': { vi: 'Kinh tế số', en: 'Digital Economy', zh: '数字经济' },
+    'blockchain-tai-san-so': { vi: 'Blockchain & Tài sản số', en: 'Blockchain & Web3', zh: '区块链与 Web3' },
+    'ai-cong-nghe': { vi: 'AI & Công nghệ', en: 'AI & Tech', zh: 'AI 与科技' },
+    'digital-marketing': { vi: 'Digital Marketing', en: 'Digital Marketing', zh: '数字营销' },
+    'nghien-cuu-khoa-hoc': { vi: 'Nghiên cứu Khoa học', en: 'Academic Research', zh: '学术科研' },
   };
-  return labels[domain]?.[lang === 'en' ? 'en' : 'vi'] || domain;
+  return labels[domain]?.[lang] || domain;
 }
 
 export interface SrsRecord {

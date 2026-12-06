@@ -1,1 +1,562 @@
-[{"slug":"ve-chung-toi","category":"about","categoryLabelVi":"Về VNEconomics","categoryLabelEn":"About VNEconomics","titleVi":"Giới thiệu về VNEconomics","subtitleVi":"Blockchain, AI, Big Data – Nền tảng cho Kinh tế số tại Việt Nam","titleEn":"About VNEconomics — Mission & Knowledge Platform","subtitleEn":"Blockchain, AI & Big Data — Foundations for the Digital Economy","summaryEn":"VNEconomics is an open educational and research platform dedicated to sharing actionable knowledge on the Digital Economy, Blockchain, Artificial Intelligence, Big Data, and Technology Applications in Economics and Business.","keyHighlightsEn":["Zero real-money learning sandbox combining 216+ research articles, 59 books, 10 courses, and 219 AEO glossary entries.","Hands-on Cardano & EVM Testnet certification studio, BYOK AI Lab, and spaced-repetition SM-2 Practice Arena.","Designed under modern SEO, GEO (/llms.txt), and AEO scholarly clarity standards."],"contentHtmlVi":"","wordCount":254,"readingMinutes":1},{"slug":"contact","category":"about","categoryLabelVi":"Liên hệ & Kết nối","categoryLabelEn":"Contact & Faculty","titleVi":"Liên hệ Ban Biên tập & Giảng viên VNEconomics","subtitleVi":"Thông tin kết nối học thuật, hợp tác nghiên cứu và trao đổi chuyên môn","titleEn":"Contact Editorial Team & Faculty — VNEconomics","subtitleEn":"Academic outreach, research collaboration, and platform inquiries","summaryEn":"Connect with the VNEconomics editorial and teaching team for academic partnerships, guest lectures, Blockchain & AI workshops, open education contributions, and technical inquiries.","keyHighlightsEn":["Direct communication channels with VNEconomics founder & lecturer team in Digital Marketing, AI, and Blockchain.","Dedicated collaboration desk for university research groups, Catalyst proposers, and Web3 community workshops.","Fast routing to publishing partnerships and educational sponsorship options."],"contentHtmlVi":"","wordCount":1440,"readingMinutes":7},{"slug":"hop-tac-dang-bai","category":"about","categoryLabelVi":"Hợp tác Nội dung","categoryLabelEn":"Publishing Partnerships","titleVi":"Hợp tác Đăng bài & Chia sẻ Tri thức cùng VNEconomics","subtitleVi":"Chương trình đồng hành viết bài phân tích Blockchain, AI & Kinh tế số","titleEn":"Guest Publishing & Knowledge Partnerships","subtitleEn":"Co-authoring technical briefings, market reports, and case studies on VNEconomics","summaryEn":"VNEconomics welcomes analysts, researchers, and technology builders to publish evidence-based articles, press releases, and research briefings across our 5 core knowledge pillars.","keyHighlightsEn":["Transparent editorial review focused on factual rigor, citations, and reader education.","Full SEO/GEO/AEO formatting with structured takeaways and verified author attribution.","Cross-distribution across VNEconomics pillars and community channels."],"contentHtmlVi":"","wordCount":700,"readingMinutes":3},{"slug":"bao-gia-quang-cao","category":"about","categoryLabelVi":"Truyền thông & Đối tác","categoryLabelEn":"Media & Sponsorship","titleVi":"Hợp tác Truyền thông & Giới thiệu Dự án trên VNEconomics","subtitleVi":"Tiếp cận cộng đồng giảng viên, sinh viên, nhà nghiên cứu và chuyên gia công nghệ số","titleEn":"Media Kit & Project Sponsorship Guidelines","subtitleEn":"Reach researchers, university students, digital marketers, and Web3 builders","summaryEn":"Overview of ethical media placement, sponsored educational workshops, and technology showcase opportunities on VNEconomics targeting economics, marketing, AI, and Blockchain audiences.","keyHighlightsEn":["Focused readership of Vietnamese students, faculty, macro analysts, and Web3 developers.","Strict editorial separation keeping educational content objective and transparent.","Supports joint hackathons, research bounties, and free student resource sponsorships."],"contentHtmlVi":"","wordCount":576,"readingMinutes":3},{"slug":"terms-of-use","category":"legal","categoryLabelVi":"Pháp lý & Chuẩn mực","categoryLabelEn":"Legal & Governance","titleVi":"Điều khoản Sử dụng (Terms of Use)","subtitleVi":"Quy định truy cập, quyền sở hữu trí tuệ và nguyên tắc sandbox giáo dục","titleEn":"Terms of Use — VNEconomics Platform","subtitleEn":"Access terms, intellectual property rights, and zero-cost educational sandbox rules","summaryEn":"These Terms of Use govern your access to VNEconomics websites, courses, AI Skills, BYOK AI Lab, and Testnet Web3 simulations. All platform points and Testnet tokens carry zero monetary value.","keyHighlightsEn":["Educational & Research Purpose Only: Content is not financial, investment, or legal advice.","100% Zero Real-Money Policy: VNE Points, Paper Trading, and Testnet NFTs are non-financial simulations.","Respects Creative Commons & academic attribution rules across all OER resources."],"contentHtmlVi":"","wordCount":6492,"readingMinutes":30},{"slug":"privacy-and-cookie-policy","category":"legal","categoryLabelVi":"Quyền riêng tư","categoryLabelEn":"Privacy & Cookies","titleVi":"Chính sách Bảo mật & Cookie (Privacy Policy)","subtitleVi":"Cam kết bảo vệ dữ liệu người học và lưu trữ API Key cục bộ trên trình duyệt","titleEn":"Privacy & Cookie Policy — VNEconomics","subtitleEn":"Learner data protection and strict browser-local BYOK API key handling","summaryEn":"VNEconomics respects learner privacy. Personal AI API keys configured in BYOK AI Lab remain exclusively inside your browser localStorage/sessionStorage and are never sent to VNEconomics servers.","keyHighlightsEn":["Zero server-side collection of personal Gemini, OpenAI, or OpenRouter API keys.","Transparent localStorage usage for VNE Points, SM-2 flashcard progress, and language preference.","Clear cookie disclosure for third-party market chart embeds (TradingView, Investing.com, Looker Studio)."],"contentHtmlVi":"","wordCount":3048,"readingMinutes":14},{"slug":"tai-nguyen-giao-duc-mo","category":"open-education","categoryLabelVi":"Giáo dục Mở (OER)","categoryLabelEn":"Open Educational Resources","titleVi":"Tài nguyên Giáo dục Mở (OER)","subtitleVi":"Nguyên tắc tiếp cận tri thức mở theo giấy phép Creative Commons (CC)","titleEn":"Open Educational Resources (OER) Directory","subtitleEn":"Creative Commons guidelines for discovering, citing, and reusing open learning materials","summaryEn":"A structured OER hub explaining how VNEconomics curates and verifies bilingual open textbooks, university syllabi, and Creative Commons licensed materials for Economics, Business, AI, and Blockchain.","keyHighlightsEn":["Always verify Creative Commons license scope (CC BY, CC BY-SA, CC BY-NC) before redistribution.","Prioritizes bilingual EN/VI academic materials to bridge local and Q1 international literature.","Paired directly with VNEconomics 59+ free books and downloadable course slide decks."],"contentHtmlVi":"","wordCount":201,"readingMinutes":1},{"slug":"giao-duc-mo","category":"open-education","categoryLabelVi":"Giáo dục Mở (OER)","categoryLabelEn":"Open Education Philosophy","titleVi":"Giáo dục Mở (Open Education) & Nghiên cứu Khoa học","subtitleVi":"Triết lý chia sẻ tri thức mở và phương pháp khai thác học liệu cộng đồng","titleEn":"Open Education Philosophy & Scientific Research","subtitleEn":"Collaborative knowledge sharing principles and open science methodology","summaryEn":"Explores the foundational philosophy of Open Education (\"when you share an idea, both parties retain and grow the idea\"), open-access academic repositories, and collaborative peer knowledge creation.","keyHighlightsEn":["Bridges open textbooks, open-source software, and open research data for Vietnamese learners.","Connects learners directly to open university curricula (MIT, Princeton, Cardano Academy).","Supports thesis students and researchers with transparent citation integrity practices."],"contentHtmlVi":"","wordCount":1812,"readingMinutes":8},{"slug":"lamo-edusystem","category":"open-education","categoryLabelVi":"Hệ sinh thái EdTech","categoryLabelEn":"EdTech Ecosystem","titleVi":"Lamo Edusystem — Nền tảng Kết nối Học tập","subtitleVi":"Giới thiệu sáng kiến ứng dụng công nghệ trong kết nối học tập cộng đồng","titleEn":"Lamo Edusystem — Connected Learning Initiative","subtitleEn":"Interactive community learning workspace initiative featured on VNEconomics","summaryEn":"Overview of Lamo Edusystem, an educational technology initiative connecting learners, study communities, and digital learning workflows alongside VNEconomics academy modules.","keyHighlightsEn":["Focuses on peer-to-peer collaborative study sessions and accessible mobile-first tools.","Integrates modern digital skills training with community accountability.","Part of the broader Vietnamese open digital education ecosystem showcased on VNEconomics."],"contentHtmlVi":"","wordCount":136,"readingMinutes":1},{"slug":"blocktree","category":"open-education","categoryLabelVi":"Blockchain Xanh & ESG","categoryLabelEn":"Green Blockchain & ESG","titleVi":"BlockTree — Trồng Cây Xanh cùng Công nghệ Blockchain","subtitleVi":"Nền tảng kết nối người trồng rừng và nhà tài trợ minh bạch trên chuỗi khối","titleEn":"BlockTree — Blockchain-Verified Reforestation Initiative","subtitleEn":"Connecting forest planters and environmental sponsors with transparent on-chain impact","summaryEn":"BlockTree leverages Blockchain transparency to connect reforestation teams directly with sustainability sponsors, tracking tree planting milestones and ecological impact records.","keyHighlightsEn":["Applies immutable blockchain records to verify environmental sponsorship milestones.","Demonstrates real-world ESG (Environmental, Social & Governance) adoption beyond speculative tokens.","Aligned with Proof-of-Stake energy-efficient sustainability principles."],"contentHtmlVi":"","wordCount":752,"readingMinutes":3},{"slug":"drep","category":"cardano-web3","categoryLabelVi":"Quản trị Cardano (Voltaire)","categoryLabelEn":"Cardano Governance (Voltaire)","titleVi":"dRep Cardano Việt Nam — Đại diện Cộng đồng Quản trị On-chain","subtitleVi":"Tập hợp tiếng nói cộng đồng Việt Nam trong kỷ nguyên quản trị phi tập trung CIP-1694","titleEn":"Cardano dRep Portal — Decentralized On-Chain Governance","subtitleEn":"Representing community voting power in Cardano Voltaire governance under CIP-1694","summaryEn":"Dedicated governance hub detailing VNEconomics participation and educational resources for Cardano Delegated Representatives (dReps) under the CIP-1694 Voltaire governance framework.","keyHighlightsEn":["Explains how ADA holders delegate voting power without transferring token custody or losing staking rewards.","Outlines transparent governance evaluation criteria for Treasury withdrawals and protocol upgrades.","Links directly to the step-by-step delegation guide and Cardano Testnet Hub."],"contentHtmlVi":"","wordCount":875,"readingMinutes":4},{"slug":"drep-la-gi","category":"cardano-web3","categoryLabelVi":"Quản trị Cardano (Voltaire)","categoryLabelEn":"Cardano Governance (Voltaire)","titleVi":"dRep là gì? Vai trò Đại diện Ủy quyền trên Cardano","subtitleVi":"Giải thích dễ hiểu về cơ chế Delegated Representative và quyền bỏ phiếu","titleEn":"What Is a Cardano dRep (Delegated Representative)?","subtitleEn":"Clear introduction to delegated voting power, accountability, and CIP-1694 governance","summaryEn":"A dRep (Delegated Representative) is an elected community representative to whom ADA holders delegate their governance voting power to vote on protocol parameters, constitutional changes, and Treasury proposals.","keyHighlightsEn":["Separates staking rewards from governance voting delegation — ADA never leaves your wallet.","Enables informed everyday holders to amplify expert or community-aligned governance voices.","Forms one of the three core Voltaire governance bodies alongside SPOs and the Constitutional Committee."],"contentHtmlVi":"","wordCount":317,"readingMinutes":1},{"slug":"huong-dan-uy-quyen-cho-drep","category":"cardano-web3","categoryLabelVi":"Quản trị Cardano (Voltaire)","categoryLabelEn":"Cardano Governance (Voltaire)","titleVi":"Hướng dẫn Ủy quyền (Delegate) cho dRep sau Chang Hardfork","subtitleVi":"Quy trình từng bước kết nối ví Eternl / Lace / Vespr và thực hiện ủy quyền an toàn","titleEn":"Step-by-Step Guide: Delegating Voting Power to a Cardano dRep","subtitleEn":"How to delegate securely via Eternl, Lace, or Vespr following the Chang Hardfork","summaryEn":"Practical walkthrough demonstrating how to locate a registered dRep ID on GovTool or CIP-1694 portals and safely sign a voting delegation transaction using CIP-30 compatible Cardano wallets.","keyHighlightsEn":["Compatible with Eternl, Lace, Vespr, Typhon, and Yoroi browser extensions.","Only incurs standard minimal network transaction fees while retaining 100% liquidity.","Delegators can switch dReps or abstain at any epoch without lockup periods."],"contentHtmlVi":"","wordCount":881,"readingMinutes":4},{"slug":"vietnam-cardano-blockchain-map","category":"cardano-web3","categoryLabelVi":"Hệ sinh thái Cardano VN","categoryLabelEn":"Cardano Ecosystem Map","titleVi":"Bản đồ Hệ sinh thái Cardano Blockchain Việt Nam","subtitleVi":"Tổng hợp các dự án DeFi, DEX, ví, hạ tầng và cộng đồng phát triển trên Cardano","titleEn":"Vietnam Cardano Blockchain Ecosystem Map","subtitleEn":"Directory of DeFi protocols, wallets, infrastructure tools, and builders on Cardano","summaryEn":"Curated ecosystem map profiling notable protocols built on Cardano—including Minswap DEX, community governance builders, tooling teams, and educational hubs in Vietnam.","keyHighlightsEn":["Covers DeFi (multi-pool AMM DEXs), CIP-30 wallets, NFT standards (CIP-25/68), and Developer tooling.","Highlights Vietnamese engineering and educational contributions inside the global Cardano ecosystem.","Pairs with our Testnet CIP-30 Playground at Cardano Hub."],"contentHtmlVi":"","wordCount":830,"readingMinutes":4},{"slug":"cardano-catalyst-viet-nam","category":"cardano-web3","categoryLabelVi":"Project Catalyst VN","categoryLabelEn":"Cardano Project Catalyst","titleVi":"Cardano Project Catalyst Việt Nam","subtitleVi":"Hướng dẫn Proposer, Community Reviewer và quỹ đổi mới sáng tạo Web3 phi tập trung","titleEn":"Cardano Project Catalyst Vietnam Hub","subtitleEn":"Roles of Proposers, Community Reviewers, and Voters in decentralized innovation funding","summaryEn":"Comprehensive overview of Cardano Project Catalyst—one of the world largest decentralized innovation funds—explaining proposal drafting, peer review, community voting, and milestone accountability.","keyHighlightsEn":["Details how teams submit grant proposals from ideation to funded milestone execution.","Explains Community Reviewer rubrics (Impact, Feasibility, Value for Money).","Showcases open educational initiatives bridging Vietnamese builders into global Web3."],"contentHtmlVi":"","wordCount":1338,"readingMinutes":6},{"slug":"cardano-annual-market-report","category":"cardano-web3","categoryLabelVi":"Báo cáo Nghiên cứu Cardano","categoryLabelEn":"Cardano Research Report","titleVi":"Cardano Annual Market Report — Báo cáo Thị trường Thường niên","subtitleVi":"Tổng quan tăng trưởng DeFi, TVL, hạ tầng Hydra/Voltaire và chỉ số hệ sinh thái Cardano","titleEn":"Cardano Annual Market Report Summary","subtitleEn":"Annual metrics covering TVL growth, developer activity, scaling upgrades, and governance","summaryEn":"Executive digest of the Cardano Annual Market Report analyzing on-chain transaction velocity, DeFi TVL resilience, stake pool decentralization, and key technical milestones.","keyHighlightsEn":["Reviews multi-asset eUTxO architecture performance and deterministic fee behavior.","Analyzes developer ecosystems spanning Aiken, Plutus, Marlowe, and Hydra scaling.","Provides macro framing for researchers studying Layer-1 sustainable governance."],"contentHtmlVi":"","wordCount":857,"readingMinutes":4},{"slug":"world-mobile-token-viet-nam","category":"cardano-web3","categoryLabelVi":"DePIN & Cardano","categoryLabelEn":"DePIN & Cardano","titleVi":"World Mobile Token (WMT) Việt Nam — Hạ tầng Viễn thông Phi tập trung","subtitleVi":"Phân tích mô hình DePIN kết nối vùng chưa có Internet dựa trên blockchain Cardano","titleEn":"World Mobile Token (WMT) — Decentralized Telecom DePIN Analysis","subtitleEn":"Deep dive into sharing-economy AirNodes and Cardano-powered connectivity infrastructure","summaryEn":"In-depth breakdown of World Mobile, a Cardano-based Decentralized Physical Infrastructure Network (DePIN) delivering affordable cellular and Internet connectivity via community-operated AirNodes and EarthNodes.","keyHighlightsEn":["Explains the sharing-economy node tiers (EarthNodes, AirNodes, AetherNodes) and token utility.","Demonstrates real-world DePIN adoption in emerging markets bridging the digital divide.","Connects telecom economics with Layer-1 blockchain settlement."],"contentHtmlVi":"","wordCount":6712,"readingMinutes":31},{"slug":"kols-blockchain-crypto-vietnam","category":"crypto-guides","categoryLabelVi":"Cộng đồng Blockchain VN","categoryLabelEn":"Vietnam Blockchain Community","titleVi":"Các Chuyên gia & KOLs Tiêu biểu về Blockchain & Crypto tại Việt Nam","subtitleVi":"Danh sách nguồn theo dõi uy tín về nghiên cứu, công nghệ và phân tích thị trường tài sản số","titleEn":"Notable Blockchain & Digital Asset Educators in Vietnam","subtitleEn":"Directory of researchers, educators, founders, and ecosystem analysts to follow","summaryEn":"Curated educational directory highlighting notable founders, researchers, technical educators, and ecosystem contributors shaping Blockchain literacy and Web3 development across Vietnam.","keyHighlightsEn":["Organized with focus on educational value, open-source engineering, and ecosystem building.","Helps newcomers identify credible technical channels amid social media noise.","Encourages critical verification against primary whitepapers and on-chain data."],"contentHtmlVi":"","wordCount":2687,"readingMinutes":12},{"slug":"san-giao-dich-tien-ma-hoa","category":"crypto-guides","categoryLabelVi":"Kiến thức Thị trường","categoryLabelEn":"Market Infrastructure","titleVi":"Tổng quan Các Sàn Giao dịch Tài sản số (CEX & DEX)","subtitleVi":"Phân biệt sàn tập trung và phi tập trung, nguyên tắc an toàn tài sản và tự lưu ký","titleEn":"Overview of Centralized (CEX) & Decentralized (DEX) Exchanges","subtitleEn":"Comparing liquidity venues, self-custody security practices, and risk controls","summaryEn":"Educational comparison of major Centralized Exchanges (CEXs) and Decentralized Exchanges (DEXs), emphasizing counterparty risk evaluation, Proof-of-Reserves checks, and hardware self-custody best practices.","keyHighlightsEn":["Contrasts CEX order-book liquidity with non-custodial AMM/eUTxO DEX protocols.","Reinforces \"Not your keys, not your coins\" self-custody security habits for learners.","Purely informational overview — practice safely with $0 Paper Trading in VNE Economy Sim."],"contentHtmlVi":"","wordCount":659,"readingMinutes":3},{"slug":"pi-network","category":"crypto-guides","categoryLabelVi":"Phân tích Dự án","categoryLabelEn":"Project Analysis","titleVi":"Phân tích Pi Network — Cơ chế Đồng thuận, Hệ sinh thái & Góc nhìn Chuyên môn","subtitleVi":"Tìm hiểu Stellar Consensus Protocol, KYC cộng đồng và những vấn đề cần thẩm định khách quan","titleEn":"Pi Network Analysis — Consensus Architecture, Mainnet & Critical Review","subtitleEn":"Examining Stellar Consensus Protocol claims, KYC migration, and market liquidity questions","summaryEn":"Balanced educational review of Pi Network covering its mobile-first community growth model, adaptation of the Stellar Consensus Protocol (SCP), enclosed-to-open Mainnet transition milestones, and objective risk factors.","keyHighlightsEn":["Explains how mobile engagement differs from hardware Proof-of-Work or staked PoS validation.","Summarizes open-source transparency, token supply, and secondary-market scrutiny criteria.","Encourages learners to evaluate all digital asset claims through verifiable on-chain metrics."],"contentHtmlVi":"","wordCount":8008,"readingMinutes":36}]
+[
+  {
+    "slug": "ve-chung-toi",
+    "category": "about",
+    "categoryLabelVi": "Về VNEconomics",
+    "categoryLabelEn": "About VNEconomics",
+    "titleVi": "Giới thiệu về VNEconomics",
+    "subtitleVi": "Blockchain, AI, Big Data – Nền tảng cho Kinh tế số tại Việt Nam",
+    "titleEn": "About VNEconomics — Mission & Knowledge Platform",
+    "subtitleEn": "Blockchain, AI & Big Data — Foundations for the Digital Economy",
+    "summaryEn": "VNEconomics is an open educational and research platform dedicated to sharing actionable knowledge on the Digital Economy, Blockchain, Artificial Intelligence, Big Data, and Technology Applications in Economics and Business.",
+    "keyHighlightsEn": [
+      "Zero real-money learning sandbox combining 216+ research articles, 59 books, 10 courses, and 219 AEO glossary entries.",
+      "Hands-on Cardano & EVM Testnet certification studio, BYOK AI Lab, and spaced-repetition SM-2 Practice Arena.",
+      "Designed under modern SEO, GEO (/llms.txt), and AEO scholarly clarity standards."
+    ],
+    "contentHtmlVi": "",
+    "wordCount": 254,
+    "readingMinutes": 1,
+    "categoryLabelZh": "关于 VNEconomics",
+    "titleZh": "关于 VNEconomics —— 使命与知识平台",
+    "subtitleZh": "区块链、人工智能与大数据 —— 数字经济的基石",
+    "summaryZh": "VNEconomics 是一个开放的教育与研究平台，致力于分享关于数字经济、区块链、人工智能、大数据以及技术在经济和商业中应用的实用知识。",
+    "keyHighlightsZh": [
+      "零成本（¥0）学习沙盒，结合了 216+ 篇研究文章、59 本书、10 门课程和 219 个 AEO 术语词条。",
+      "实操卡尔达诺（Cardano）与 EVM 测试网认证工作室、BYOK AI 实验室以及采用间隔重复的 SM-2 实战竞技场。",
+      "按照现代 SEO、GEO（/llms.txt）和 AEO 学术清晰度标准进行设计。"
+    ]
+  },
+  {
+    "slug": "contact",
+    "category": "about",
+    "categoryLabelVi": "Liên hệ & Kết nối",
+    "categoryLabelEn": "Contact & Faculty",
+    "titleVi": "Liên hệ Ban Biên tập & Giảng viên VNEconomics",
+    "subtitleVi": "Thông tin kết nối học thuật, hợp tác nghiên cứu và trao đổi chuyên môn",
+    "titleEn": "Contact Editorial Team & Faculty — VNEconomics",
+    "subtitleEn": "Academic outreach, research collaboration, and platform inquiries",
+    "summaryEn": "Connect with the VNEconomics editorial and teaching team for academic partnerships, guest lectures, Blockchain & AI workshops, open education contributions, and technical inquiries.",
+    "keyHighlightsEn": [
+      "Direct communication channels with VNEconomics founder & lecturer team in Digital Marketing, AI, and Blockchain.",
+      "Dedicated collaboration desk for university research groups, Catalyst proposers, and Web3 community workshops.",
+      "Fast routing to publishing partnerships and educational sponsorship options."
+    ],
+    "contentHtmlVi": "",
+    "wordCount": 1440,
+    "readingMinutes": 7,
+    "categoryLabelZh": "联系我们与师资团队",
+    "titleZh": "联系编辑团队与师资 —— VNEconomics",
+    "subtitleZh": "学术交流、研究合作与平台咨询",
+    "summaryZh": "与 VNEconomics 编辑和教学团队建立联系，开展学术合作伙伴关系、客座讲座、区块链与人工智能工作坊、开放教育贡献以及技术咨询。",
+    "keyHighlightsZh": [
+      "与 VNEconomics 创始人及数字营销、人工智能和区块链讲师团队的直接沟通渠道。",
+      "专为大学研究小组、Catalyst 提案人以及 Web3 社区工作坊设立的协作服务台。",
+      "快速对接出版合作与教育赞助选项。"
+    ]
+  },
+  {
+    "slug": "hop-tac-dang-bai",
+    "category": "about",
+    "categoryLabelVi": "Hợp tác Nội dung",
+    "categoryLabelEn": "Publishing Partnerships",
+    "titleVi": "Hợp tác Đăng bài & Chia sẻ Tri thức cùng VNEconomics",
+    "subtitleVi": "Chương trình đồng hành viết bài phân tích Blockchain, AI & Kinh tế số",
+    "titleEn": "Guest Publishing & Knowledge Partnerships",
+    "subtitleEn": "Co-authoring technical briefings, market reports, and case studies on VNEconomics",
+    "summaryEn": "VNEconomics welcomes analysts, researchers, and technology builders to publish evidence-based articles, press releases, and research briefings across our 5 core knowledge pillars.",
+    "keyHighlightsEn": [
+      "Transparent editorial review focused on factual rigor, citations, and reader education.",
+      "Full SEO/GEO/AEO formatting with structured takeaways and verified author attribution.",
+      "Cross-distribution across VNEconomics pillars and community channels."
+    ],
+    "contentHtmlVi": "",
+    "wordCount": 700,
+    "readingMinutes": 3,
+    "categoryLabelZh": "出版合作",
+    "titleZh": "客座发布与知识合作伙伴关系",
+    "subtitleZh": "在 VNEconomics 上共同撰写技术简报、市场报告和案例研究",
+    "summaryZh": "VNEconomics 欢迎分析师、研究人员和技术构建者在我们的 5 大知识支柱下发布基于证据的文章、新闻稿和研究简报。",
+    "keyHighlightsZh": [
+      "专注于事实严谨性、引文和读者教育的透明编辑审查。",
+      "完整的 SEO/GEO/AEO 格式化，包含结构化要点和经过验证的作者署名。",
+      "跨 VNEconomics 支柱和社区渠道的分发传播。"
+    ]
+  },
+  {
+    "slug": "bao-gia-quang-cao",
+    "category": "about",
+    "categoryLabelVi": "Truyền thông & Đối tác",
+    "categoryLabelEn": "Media & Sponsorship",
+    "titleVi": "Hợp tác Truyền thông & Giới thiệu Dự án trên VNEconomics",
+    "subtitleVi": "Tiếp cận cộng đồng giảng viên, sinh viên, nhà nghiên cứu và chuyên gia công nghệ số",
+    "titleEn": "Media Kit & Project Sponsorship Guidelines",
+    "subtitleEn": "Reach researchers, university students, digital marketers, and Web3 builders",
+    "summaryEn": "Overview of ethical media placement, sponsored educational workshops, and technology showcase opportunities on VNEconomics targeting economics, marketing, AI, and Blockchain audiences.",
+    "keyHighlightsEn": [
+      "Focused readership of Vietnamese students, faculty, macro analysts, and Web3 developers.",
+      "Strict editorial separation keeping educational content objective and transparent.",
+      "Supports joint hackathons, research bounties, and free student resource sponsorships."
+    ],
+    "contentHtmlVi": "",
+    "wordCount": 576,
+    "readingMinutes": 3,
+    "categoryLabelZh": "媒体与赞助",
+    "titleZh": "媒体资料与项目赞助指南",
+    "subtitleZh": "触达研究人员、大学生、数字营销人员和 Web3 构建者",
+    "summaryZh": "VNEconomics 针对经济学、营销、人工智能和区块链受众，提供合乎道德的媒体投放、赞助教育工作坊以及技术展示机会的概览。",
+    "keyHighlightsZh": [
+      "核心读者群包括越南学生、教职员工、宏观分析师和 Web3 开发者。",
+      "严格的编辑独立性，确保教育内容客观透明。",
+      "支持联合黑客松、研究悬赏和免费学生资源赞助。"
+    ]
+  },
+  {
+    "slug": "terms-of-use",
+    "category": "legal",
+    "categoryLabelVi": "Pháp lý & Chuẩn mực",
+    "categoryLabelEn": "Legal & Governance",
+    "titleVi": "Điều khoản Sử dụng (Terms of Use)",
+    "subtitleVi": "Quy định truy cập, quyền sở hữu trí tuệ và nguyên tắc sandbox giáo dục",
+    "titleEn": "Terms of Use — VNEconomics Platform",
+    "subtitleEn": "Access terms, intellectual property rights, and zero-cost educational sandbox rules",
+    "summaryEn": "These Terms of Use govern your access to VNEconomics websites, courses, AI Skills, BYOK AI Lab, and Testnet Web3 simulations. All platform points and Testnet tokens carry zero monetary value.",
+    "keyHighlightsEn": [
+      "Educational & Research Purpose Only: Content is not financial, investment, or legal advice.",
+      "100% Zero Real-Money Policy: VNE Points, Paper Trading, and Testnet NFTs are non-financial simulations.",
+      "Respects Creative Commons & academic attribution rules across all OER resources."
+    ],
+    "contentHtmlVi": "",
+    "wordCount": 6492,
+    "readingMinutes": 30,
+    "categoryLabelZh": "法律与治理",
+    "titleZh": "使用条款 —— VNEconomics 平台",
+    "subtitleZh": "访问条款、知识产权与零成本教育沙盒规则",
+    "summaryZh": "这些使用条款约束您对 VNEconomics 网站、课程、AI 技能、BYOK AI 实验室以及测试网 Web3 模拟的访问。所有平台积分和测试网代币均不具有任何货币价值。",
+    "keyHighlightsZh": [
+      "仅限教育与研究目的：内容不构成财务、投资或法律建议。",
+      "100% 零真实资金政策：VNE 积分、模拟交易和测试网 NFT 均为非金融模拟。",
+      "在所有 OER 资源中尊重知识共享（Creative Commons）与学术署名规则。"
+    ]
+  },
+  {
+    "slug": "privacy-and-cookie-policy",
+    "category": "legal",
+    "categoryLabelVi": "Quyền riêng tư",
+    "categoryLabelEn": "Privacy & Cookies",
+    "titleVi": "Chính sách Bảo mật & Cookie (Privacy Policy)",
+    "subtitleVi": "Cam kết bảo vệ dữ liệu người học và lưu trữ API Key cục bộ trên trình duyệt",
+    "titleEn": "Privacy & Cookie Policy — VNEconomics",
+    "subtitleEn": "Learner data protection and strict browser-local BYOK API key handling",
+    "summaryEn": "VNEconomics respects learner privacy. Personal AI API keys configured in BYOK AI Lab remain exclusively inside your browser localStorage/sessionStorage and are never sent to VNEconomics servers.",
+    "keyHighlightsEn": [
+      "Zero server-side collection of personal Gemini, OpenAI, or OpenRouter API keys.",
+      "Transparent localStorage usage for VNE Points, SM-2 flashcard progress, and language preference.",
+      "Clear cookie disclosure for third-party market chart embeds (TradingView, Investing.com, Looker Studio)."
+    ],
+    "contentHtmlVi": "",
+    "wordCount": 3048,
+    "readingMinutes": 14,
+    "categoryLabelZh": "隐私与 Cookie",
+    "titleZh": "隐私与 Cookie 政策 —— VNEconomics",
+    "subtitleZh": "学习者数据保护与严格的浏览器本地 BYOK API 密钥处理",
+    "summaryZh": "VNEconomics 尊重学习者的隐私。在 BYOK AI 实验室中配置的个人 AI API 密钥仅保留在您的浏览器 localStorage/sessionStorage 中，绝不会发送到 VNEconomics 服务器。",
+    "keyHighlightsZh": [
+      "服务器端零收集个人 Gemini、OpenAI 或 OpenRouter API 密钥。",
+      "透明使用 localStorage 存储 VNE 积分、SM-2 抽认卡进度和语言偏好。",
+      "针对第三方市场图表嵌入（TradingView、Investing.com、Looker Studio）的清晰 Cookie 披露。"
+    ]
+  },
+  {
+    "slug": "tai-nguyen-giao-duc-mo",
+    "category": "open-education",
+    "categoryLabelVi": "Giáo dục Mở (OER)",
+    "categoryLabelEn": "Open Educational Resources",
+    "titleVi": "Tài nguyên Giáo dục Mở (OER)",
+    "subtitleVi": "Nguyên tắc tiếp cận tri thức mở theo giấy phép Creative Commons (CC)",
+    "titleEn": "Open Educational Resources (OER) Directory",
+    "subtitleEn": "Creative Commons guidelines for discovering, citing, and reusing open learning materials",
+    "summaryEn": "A structured OER hub explaining how VNEconomics curates and verifies bilingual open textbooks, university syllabi, and Creative Commons licensed materials for Economics, Business, AI, and Blockchain.",
+    "keyHighlightsEn": [
+      "Always verify Creative Commons license scope (CC BY, CC BY-SA, CC BY-NC) before redistribution.",
+      "Prioritizes bilingual EN/VI academic materials to bridge local and Q1 international literature.",
+      "Paired directly with VNEconomics 59+ free books and downloadable course slide decks."
+    ],
+    "contentHtmlVi": "",
+    "wordCount": 201,
+    "readingMinutes": 1,
+    "categoryLabelZh": "开放教育资源",
+    "titleZh": "开放教育资源（OER）目录",
+    "subtitleZh": "用于发现、引用和重用开放学习材料的知识共享指南",
+    "summaryZh": "一个结构化的 OER 中心，解释 VNEconomics 如何为经济学、商业、人工智能和区块链策划和验证双语开放教科书、大学教学大纲以及获得知识共享许可的材料。",
+    "keyHighlightsZh": [
+      "在重新分发之前，请务必核实知识共享许可范围（CC BY、CC BY-SA、CC BY-NC）。",
+      "优先提供双语（英/越）学术材料，以弥合本地与 Q1 国际文献之间的差距。",
+      "与 VNEconomics 59+ 本免费书籍和可下载的课程幻灯片直接配对。"
+    ]
+  },
+  {
+    "slug": "giao-duc-mo",
+    "category": "open-education",
+    "categoryLabelVi": "Giáo dục Mở (OER)",
+    "categoryLabelEn": "Open Education Philosophy",
+    "titleVi": "Giáo dục Mở (Open Education) & Nghiên cứu Khoa học",
+    "subtitleVi": "Triết lý chia sẻ tri thức mở và phương pháp khai thác học liệu cộng đồng",
+    "titleEn": "Open Education Philosophy & Scientific Research",
+    "subtitleEn": "Collaborative knowledge sharing principles and open science methodology",
+    "summaryEn": "Explores the foundational philosophy of Open Education (\"when you share an idea, both parties retain and grow the idea\"), open-access academic repositories, and collaborative peer knowledge creation.",
+    "keyHighlightsEn": [
+      "Bridges open textbooks, open-source software, and open research data for Vietnamese learners.",
+      "Connects learners directly to open university curricula (MIT, Princeton, Cardano Academy).",
+      "Supports thesis students and researchers with transparent citation integrity practices."
+    ],
+    "contentHtmlVi": "",
+    "wordCount": 1812,
+    "readingMinutes": 8,
+    "categoryLabelZh": "开放教育理念",
+    "titleZh": "开放教育理念与科学研究",
+    "subtitleZh": "协作知识共享原则与开放科学方法论",
+    "summaryZh": "探讨开放教育的基础理念（“当你分享一个想法时，双方都保留并增长了这个想法”）、开放获取学术存储库以及协作式同行知识创造。",
+    "keyHighlightsZh": [
+      "为越南学习者连接开放教科书、开源软件和开放研究数据。",
+      "将学习者直接连接到开放大学课程（麻省理工学院、普林斯顿大学、卡尔达诺学院）。",
+      "通过透明的引文完整性实践，支持毕业论文学生和研究人员。"
+    ]
+  },
+  {
+    "slug": "lamo-edusystem",
+    "category": "open-education",
+    "categoryLabelVi": "Hệ sinh thái EdTech",
+    "categoryLabelEn": "EdTech Ecosystem",
+    "titleVi": "Lamo Edusystem — Nền tảng Kết nối Học tập",
+    "subtitleVi": "Giới thiệu sáng kiến ứng dụng công nghệ trong kết nối học tập cộng đồng",
+    "titleEn": "Lamo Edusystem — Connected Learning Initiative",
+    "subtitleEn": "Interactive community learning workspace initiative featured on VNEconomics",
+    "summaryEn": "Overview of Lamo Edusystem, an educational technology initiative connecting learners, study communities, and digital learning workflows alongside VNEconomics academy modules.",
+    "keyHighlightsEn": [
+      "Focuses on peer-to-peer collaborative study sessions and accessible mobile-first tools.",
+      "Integrates modern digital skills training with community accountability.",
+      "Part of the broader Vietnamese open digital education ecosystem showcased on VNEconomics."
+    ],
+    "contentHtmlVi": "",
+    "wordCount": 136,
+    "readingMinutes": 1,
+    "categoryLabelZh": "教育科技生态系统",
+    "titleZh": "Lamo 教育系统 —— 互联学习倡议",
+    "subtitleZh": "VNEconomics 上特约的互动社区学习工作空间倡议",
+    "summaryZh": "Lamo 教育系统概览，这是一个将学习者、学习社区和数字学习工作流与 VNEconomics 学院模块相连接的教育科技倡议。",
+    "keyHighlightsZh": [
+      "专注于点对点协作学习课程和无障碍的移动优先工具。",
+      "将现代数字技能培训与社区责任感相结合。",
+      "属于 VNEconomics 上展示的更广泛的越南开放数字教育生态系统的一部分。"
+    ]
+  },
+  {
+    "slug": "blocktree",
+    "category": "open-education",
+    "categoryLabelVi": "Blockchain Xanh & ESG",
+    "categoryLabelEn": "Green Blockchain & ESG",
+    "titleVi": "BlockTree — Trồng Cây Xanh cùng Công nghệ Blockchain",
+    "subtitleVi": "Nền tảng kết nối người trồng rừng và nhà tài trợ minh bạch trên chuỗi khối",
+    "titleEn": "BlockTree — Blockchain-Verified Reforestation Initiative",
+    "subtitleEn": "Connecting forest planters and environmental sponsors with transparent on-chain impact",
+    "summaryEn": "BlockTree leverages Blockchain transparency to connect reforestation teams directly with sustainability sponsors, tracking tree planting milestones and ecological impact records.",
+    "keyHighlightsEn": [
+      "Applies immutable blockchain records to verify environmental sponsorship milestones.",
+      "Demonstrates real-world ESG (Environmental, Social & Governance) adoption beyond speculative tokens.",
+      "Aligned with Proof-of-Stake energy-efficient sustainability principles."
+    ],
+    "contentHtmlVi": "",
+    "wordCount": 752,
+    "readingMinutes": 3,
+    "categoryLabelZh": "绿色区块链与 ESG",
+    "titleZh": "BlockTree —— 区块链验证的植树造林倡议",
+    "subtitleZh": "将植树者和环保赞助商与透明的链上影响力连接起来",
+    "summaryZh": "BlockTree 利用区块链的透明度将植树团队与可持续发展赞助商直接联系起来，追踪植树里程碑和生态影响力记录。",
+    "keyHighlightsZh": [
+      "应用不可篡改的区块链记录来验证环保赞助里程碑。",
+      "展示了超越投机代币的现实世界 ESG（环境、社会和治理）应用。",
+      "与权益证明（Proof-of-Stake）节能可持续发展原则保持一致。"
+    ]
+  },
+  {
+    "slug": "drep",
+    "category": "cardano-web3",
+    "categoryLabelVi": "Quản trị Cardano (Voltaire)",
+    "categoryLabelEn": "Cardano Governance (Voltaire)",
+    "titleVi": "dRep Cardano Việt Nam — Đại diện Cộng đồng Quản trị On-chain",
+    "subtitleVi": "Tập hợp tiếng nói cộng đồng Việt Nam trong kỷ nguyên quản trị phi tập trung CIP-1694",
+    "titleEn": "Cardano dRep Portal — Decentralized On-Chain Governance",
+    "subtitleEn": "Representing community voting power in Cardano Voltaire governance under CIP-1694",
+    "summaryEn": "Dedicated governance hub detailing VNEconomics participation and educational resources for Cardano Delegated Representatives (dReps) under the CIP-1694 Voltaire governance framework.",
+    "keyHighlightsEn": [
+      "Explains how ADA holders delegate voting power without transferring token custody or losing staking rewards.",
+      "Outlines transparent governance evaluation criteria for Treasury withdrawals and protocol upgrades.",
+      "Links directly to the step-by-step delegation guide and Cardano Testnet Hub."
+    ],
+    "contentHtmlVi": "",
+    "wordCount": 875,
+    "readingMinutes": 4,
+    "categoryLabelZh": "Cardano 治理（伏尔泰时代）",
+    "titleZh": "Cardano dRep 门户 —— 去中心化链上治理",
+    "subtitleZh": "在 CIP-1694 伏尔泰治理框架下代表 Cardano 社区投票权",
+    "summaryZh": "专属治理中心，详细介绍 VNEconomics 在 CIP-1694 伏尔泰治理框架下对 Cardano 委托代表（dRep）的参与及教育资源。",
+    "keyHighlightsZh": [
+      "解释 ADA 持有者如何在不转移代币托管权或失去质押奖励的情况下委派投票权。",
+      "概述国库提取和协议升级的透明治理评估标准。",
+      "直接链接到分步委托指南和 Cardano 测试网中心。"
+    ]
+  },
+  {
+    "slug": "drep-la-gi",
+    "category": "cardano-web3",
+    "categoryLabelVi": "Quản trị Cardano (Voltaire)",
+    "categoryLabelEn": "Cardano Governance (Voltaire)",
+    "titleVi": "dRep là gì? Vai trò Đại diện Ủy quyền trên Cardano",
+    "subtitleVi": "Giải thích dễ hiểu về cơ chế Delegated Representative và quyền bỏ phiếu",
+    "titleEn": "What Is a Cardano dRep (Delegated Representative)?",
+    "subtitleEn": "Clear introduction to delegated voting power, accountability, and CIP-1694 governance",
+    "summaryEn": "A dRep (Delegated Representative) is an elected community representative to whom ADA holders delegate their governance voting power to vote on protocol parameters, constitutional changes, and Treasury proposals.",
+    "keyHighlightsEn": [
+      "Separates staking rewards from governance voting delegation — ADA never leaves your wallet.",
+      "Enables informed everyday holders to amplify expert or community-aligned governance voices.",
+      "Forms one of the three core Voltaire governance bodies alongside SPOs and the Constitutional Committee."
+    ],
+    "contentHtmlVi": "",
+    "wordCount": 317,
+    "readingMinutes": 1,
+    "categoryLabelZh": "Cardano 治理（伏尔泰时代）",
+    "titleZh": "什么是 Cardano dRep（委托代表）？",
+    "subtitleZh": "对委派投票权、问责制和 CIP-1694 治理的清晰介绍",
+    "summaryZh": "dRep（委托代表）是经选举产生的社区代表，ADA 持有者将其治理投票权委派给他们，以便就协议参数、宪法变更和国库提案进行投票。",
+    "keyHighlightsZh": [
+      "将质押奖励与治理投票委托相分离 —— ADA 永远不会离开您的钱包。",
+      "使普通的日常持有者能够放大专家或符合社区利益的治理声音。",
+      "与 SPO 和宪法委员会共同构成伏尔泰时代的三个核心治理机构之一。"
+    ]
+  },
+  {
+    "slug": "huong-dan-uy-quyen-cho-drep",
+    "category": "cardano-web3",
+    "categoryLabelVi": "Quản trị Cardano (Voltaire)",
+    "categoryLabelEn": "Cardano Governance (Voltaire)",
+    "titleVi": "Hướng dẫn Ủy quyền (Delegate) cho dRep sau Chang Hardfork",
+    "subtitleVi": "Quy trình từng bước kết nối ví Eternl / Lace / Vespr và thực hiện ủy quyền an toàn",
+    "titleEn": "Step-by-Step Guide: Delegating Voting Power to a Cardano dRep",
+    "subtitleEn": "How to delegate securely via Eternl, Lace, or Vespr following the Chang Hardfork",
+    "summaryEn": "Practical walkthrough demonstrating how to locate a registered dRep ID on GovTool or CIP-1694 portals and safely sign a voting delegation transaction using CIP-30 compatible Cardano wallets.",
+    "keyHighlightsEn": [
+      "Compatible with Eternl, Lace, Vespr, Typhon, and Yoroi browser extensions.",
+      "Only incurs standard minimal network transaction fees while retaining 100% liquidity.",
+      "Delegators can switch dReps or abstain at any epoch without lockup periods."
+    ],
+    "contentHtmlVi": "",
+    "wordCount": 881,
+    "readingMinutes": 4,
+    "categoryLabelZh": "Cardano 治理（伏尔泰时代）",
+    "titleZh": "分步指南：向 Cardano dRep 委托投票权",
+    "subtitleZh": "在昌（Chang）硬分叉后如何通过 Eternl、Lace 或 Vespr 安全委派",
+    "summaryZh": "实操演练，演示如何在 GovTool 或 CIP-1694 门户上查找已注册的 dRep ID，并使用兼容 CIP-30 的 Cardano 钱包安全签署投票委托交易。",
+    "keyHighlightsZh": [
+      "兼容 Eternl、Lace、Vespr、Typhon 和 Yoroi 浏览器扩展。",
+      "仅产生标准的最低网络交易费用，同时保持 100% 的流动性。",
+      "委托人可以在任何纪元（Epoch）更改 dRep 或弃权，无锁仓期。"
+    ]
+  },
+  {
+    "slug": "vietnam-cardano-blockchain-map",
+    "category": "cardano-web3",
+    "categoryLabelVi": "Hệ sinh thái Cardano VN",
+    "categoryLabelEn": "Cardano Ecosystem Map",
+    "titleVi": "Bản đồ Hệ sinh thái Cardano Blockchain Việt Nam",
+    "subtitleVi": "Tổng hợp các dự án DeFi, DEX, ví, hạ tầng và cộng đồng phát triển trên Cardano",
+    "titleEn": "Vietnam Cardano Blockchain Ecosystem Map",
+    "subtitleEn": "Directory of DeFi protocols, wallets, infrastructure tools, and builders on Cardano",
+    "summaryEn": "Curated ecosystem map profiling notable protocols built on Cardano—including Minswap DEX, community governance builders, tooling teams, and educational hubs in Vietnam.",
+    "keyHighlightsEn": [
+      "Covers DeFi (multi-pool AMM DEXs), CIP-30 wallets, NFT standards (CIP-25/68), and Developer tooling.",
+      "Highlights Vietnamese engineering and educational contributions inside the global Cardano ecosystem.",
+      "Pairs with our Testnet CIP-30 Playground at Cardano Hub."
+    ],
+    "contentHtmlVi": "",
+    "wordCount": 830,
+    "readingMinutes": 4,
+    "categoryLabelZh": "Cardano 生态系统地图",
+    "titleZh": "越南 Cardano 区块链生态系统地图",
+    "subtitleZh": "Cardano 上的 DeFi 协议、钱包、基础设施工具和构建者目录",
+    "summaryZh": "策划的生态系统地图，剖析建立在 Cardano 上的知名协议——包括 Minswap DEX、社区治理构建者、工具团队以及越南的教育中心。",
+    "keyHighlightsZh": [
+      "涵盖 DeFi（多池 AMM DEX）、CIP-30 钱包、NFT 标准（CIP-25/68）和开发者工具。",
+      "突显越南工程和教育贡献在全球 Cardano 生态系统中的作用。",
+      "与我们在 Cardano 中心的测试网 CIP-30 游乐场相匹配。"
+    ]
+  },
+  {
+    "slug": "cardano-catalyst-viet-nam",
+    "category": "cardano-web3",
+    "categoryLabelVi": "Project Catalyst VN",
+    "categoryLabelEn": "Cardano Project Catalyst",
+    "titleVi": "Cardano Project Catalyst Việt Nam",
+    "subtitleVi": "Hướng dẫn Proposer, Community Reviewer và quỹ đổi mới sáng tạo Web3 phi tập trung",
+    "titleEn": "Cardano Project Catalyst Vietnam Hub",
+    "subtitleEn": "Roles of Proposers, Community Reviewers, and Voters in decentralized innovation funding",
+    "summaryEn": "Comprehensive overview of Cardano Project Catalyst—one of the world largest decentralized innovation funds—explaining proposal drafting, peer review, community voting, and milestone accountability.",
+    "keyHighlightsEn": [
+      "Details how teams submit grant proposals from ideation to funded milestone execution.",
+      "Explains Community Reviewer rubrics (Impact, Feasibility, Value for Money).",
+      "Showcases open educational initiatives bridging Vietnamese builders into global Web3."
+    ],
+    "contentHtmlVi": "",
+    "wordCount": 1338,
+    "readingMinutes": 6,
+    "categoryLabelZh": "Cardano Project Catalyst",
+    "titleZh": "Cardano Project Catalyst 越南中心",
+    "subtitleZh": "提案人、社区评审员和投票者在去中心化创新资助中的角色",
+    "summaryZh": "Cardano Project Catalyst（全球最大的去中心化创新基金之一）的全面概览，解释了提案起草、同行评审、社区投票和里程碑问责制。",
+    "keyHighlightsZh": [
+      "详细说明团队如何从构思到获得资助的里程碑执行提交资助提案。",
+      "解释社区评审员评分标准（影响力、可行性、性价比）。",
+      "展示将越南构建者连接到全球 Web3 的开放教育倡议。"
+    ]
+  },
+  {
+    "slug": "cardano-annual-market-report",
+    "category": "cardano-web3",
+    "categoryLabelVi": "Báo cáo Nghiên cứu Cardano",
+    "categoryLabelEn": "Cardano Research Report",
+    "titleVi": "Cardano Annual Market Report — Báo cáo Thị trường Thường niên",
+    "subtitleVi": "Tổng quan tăng trưởng DeFi, TVL, hạ tầng Hydra/Voltaire và chỉ số hệ sinh thái Cardano",
+    "titleEn": "Cardano Annual Market Report Summary",
+    "subtitleEn": "Annual metrics covering TVL growth, developer activity, scaling upgrades, and governance",
+    "summaryEn": "Executive digest of the Cardano Annual Market Report analyzing on-chain transaction velocity, DeFi TVL resilience, stake pool decentralization, and key technical milestones.",
+    "keyHighlightsEn": [
+      "Reviews multi-asset eUTxO architecture performance and deterministic fee behavior.",
+      "Analyzes developer ecosystems spanning Aiken, Plutus, Marlowe, and Hydra scaling.",
+      "Provides macro framing for researchers studying Layer-1 sustainable governance."
+    ],
+    "contentHtmlVi": "",
+    "wordCount": 857,
+    "readingMinutes": 4,
+    "categoryLabelZh": "Cardano 研究报告",
+    "titleZh": "Cardano 年度市场报告摘要",
+    "subtitleZh": "涵盖 TVL 增长、开发者活动、扩容升级和治理的年度指标",
+    "summaryZh": "Cardano 年度市场报告的高管摘要，分析了链上交易速度、DeFi TVL 韧性、权益池去中心化以及关键技术里程碑。",
+    "keyHighlightsZh": [
+      "回顾多资产 eUTxO 架构性能和确定性费用行为。",
+      "分析涵盖 Aiken、Plutus、Marlowe 和 Hydra 扩容的开发者生态系统。",
+      "为研究 Layer-1 可持续治理的研究人员提供宏观框架。"
+    ]
+  },
+  {
+    "slug": "world-mobile-token-viet-nam",
+    "category": "cardano-web3",
+    "categoryLabelVi": "DePIN & Cardano",
+    "categoryLabelEn": "DePIN & Cardano",
+    "titleVi": "World Mobile Token (WMT) Việt Nam — Hạ tầng Viễn thông Phi tập trung",
+    "subtitleVi": "Phân tích mô hình DePIN kết nối vùng chưa có Internet dựa trên blockchain Cardano",
+    "titleEn": "World Mobile Token (WMT) — Decentralized Telecom DePIN Analysis",
+    "subtitleEn": "Deep dive into sharing-economy AirNodes and Cardano-powered connectivity infrastructure",
+    "summaryEn": "In-depth breakdown of World Mobile, a Cardano-based Decentralized Physical Infrastructure Network (DePIN) delivering affordable cellular and Internet connectivity via community-operated AirNodes and EarthNodes.",
+    "keyHighlightsEn": [
+      "Explains the sharing-economy node tiers (EarthNodes, AirNodes, AetherNodes) and token utility.",
+      "Demonstrates real-world DePIN adoption in emerging markets bridging the digital divide.",
+      "Connects telecom economics with Layer-1 blockchain settlement."
+    ],
+    "contentHtmlVi": "",
+    "wordCount": 6712,
+    "readingMinutes": 31,
+    "categoryLabelZh": "DePIN 与 Cardano",
+    "titleZh": "World Mobile Token (WMT) —— 去中心化电信 DePIN 分析",
+    "subtitleZh": "深入探讨共享经济 AirNodes 和基于 Cardano 的连接基础设施",
+    "summaryZh": "深入剖析 World Mobile，这是一个基于 Cardano 的去中心化物理基础设施网络（DePIN），通过社区运营的 AirNodes 和 EarthNodes 提供负担得起的蜂窝网络和互联网连接。",
+    "keyHighlightsZh": [
+      "解释共享经济节点层级（EarthNodes、AirNodes、AetherNodes）和代币效用。",
+      "展示了新兴市场中桥接数字鸿沟的现实世界 DePIN 应用。",
+      "将电信经济学与 Layer-1 区块链结算相结合。"
+    ]
+  },
+  {
+    "slug": "kols-blockchain-crypto-vietnam",
+    "category": "crypto-guides",
+    "categoryLabelVi": "Cộng đồng Blockchain VN",
+    "categoryLabelEn": "Vietnam Blockchain Community",
+    "titleVi": "Các Chuyên gia & KOLs Tiêu biểu về Blockchain & Crypto tại Việt Nam",
+    "subtitleVi": "Danh sách nguồn theo dõi uy tín về nghiên cứu, công nghệ và phân tích thị trường tài sản số",
+    "titleEn": "Notable Blockchain & Digital Asset Educators in Vietnam",
+    "subtitleEn": "Directory of researchers, educators, founders, and ecosystem analysts to follow",
+    "summaryEn": "Curated educational directory highlighting notable founders, researchers, technical educators, and ecosystem contributors shaping Blockchain literacy and Web3 development across Vietnam.",
+    "keyHighlightsEn": [
+      "Organized with focus on educational value, open-source engineering, and ecosystem building.",
+      "Helps newcomers identify credible technical channels amid social media noise.",
+      "Encourages critical verification against primary whitepapers and on-chain data."
+    ],
+    "contentHtmlVi": "",
+    "wordCount": 2687,
+    "readingMinutes": 12,
+    "categoryLabelZh": "越南区块链社区",
+    "titleZh": "越南知名的区块链与数字资产教育者",
+    "subtitleZh": "值得关注的研究人员、教育者、创始人和生态系统分析师目录",
+    "summaryZh": "精选的教育目录，突显在越南各地塑造区块链素养和 Web3 发展的知名创始人、研究人员、技术教育者和生态系统贡献者。",
+    "keyHighlightsZh": [
+      "以教育价值、开源工程和生态系统建设为重点进行组织。",
+      "帮助新人在社交媒体的喧嚣中识别可靠的技术渠道。",
+      "鼓励针对原始白皮书和链上数据进行批判性验证。"
+    ]
+  },
+  {
+    "slug": "san-giao-dich-tien-ma-hoa",
+    "category": "crypto-guides",
+    "categoryLabelVi": "Kiến thức Thị trường",
+    "categoryLabelEn": "Market Infrastructure",
+    "titleVi": "Tổng quan Các Sàn Giao dịch Tài sản số (CEX & DEX)",
+    "subtitleVi": "Phân biệt sàn tập trung và phi tập trung, nguyên tắc an toàn tài sản và tự lưu ký",
+    "titleEn": "Overview of Centralized (CEX) & Decentralized (DEX) Exchanges",
+    "subtitleEn": "Comparing liquidity venues, self-custody security practices, and risk controls",
+    "summaryEn": "Educational comparison of major Centralized Exchanges (CEXs) and Decentralized Exchanges (DEXs), emphasizing counterparty risk evaluation, Proof-of-Reserves checks, and hardware self-custody best practices.",
+    "keyHighlightsEn": [
+      "Contrasts CEX order-book liquidity with non-custodial AMM/eUTxO DEX protocols.",
+      "Reinforces \"Not your keys, not your coins\" self-custody security habits for learners.",
+      "Purely informational overview — practice safely with $0 Paper Trading in VNE Economy Sim."
+    ],
+    "contentHtmlVi": "",
+    "wordCount": 659,
+    "readingMinutes": 3,
+    "categoryLabelZh": "市场基础设施",
+    "titleZh": "中心化（CEX）与去中心化（DEX）交易所概述",
+    "subtitleZh": "比较流动性场所、自我托管安全实践和风险控制",
+    "summaryZh": "中心化交易所（CEX）与去中心化交易所（DEX）的教育性比较，强调交易对手风险评估、储备证明（Proof-of-Reserves）检查以及硬件自我托管最佳实践。",
+    "keyHighlightsZh": [
+      "对比 CEX 订单簿流动性与非托管 AMM/eUTxO DEX 协议。",
+      "为学习者强化“你的钥匙，你的币”的自我托管安全习惯。",
+      "纯粹的信息概览 —— 在 VNE 经济模拟中通过 $0 模拟交易安全练习。"
+    ]
+  },
+  {
+    "slug": "pi-network",
+    "category": "crypto-guides",
+    "categoryLabelVi": "Phân tích Dự án",
+    "categoryLabelEn": "Project Analysis",
+    "titleVi": "Phân tích Pi Network — Cơ chế Đồng thuận, Hệ sinh thái & Góc nhìn Chuyên môn",
+    "subtitleVi": "Tìm hiểu Stellar Consensus Protocol, KYC cộng đồng và những vấn đề cần thẩm định khách quan",
+    "titleEn": "Pi Network Analysis — Consensus Architecture, Mainnet & Critical Review",
+    "subtitleEn": "Examining Stellar Consensus Protocol claims, KYC migration, and market liquidity questions",
+    "summaryEn": "Balanced educational review of Pi Network covering its mobile-first community growth model, adaptation of the Stellar Consensus Protocol (SCP), enclosed-to-open Mainnet transition milestones, and objective risk factors.",
+    "keyHighlightsEn": [
+      "Explains how mobile engagement differs from hardware Proof-of-Work or staked PoS validation.",
+      "Summarizes open-source transparency, token supply, and secondary-market scrutiny criteria.",
+      "Encourages learners to evaluate all digital asset claims through verifiable on-chain metrics."
+    ],
+    "contentHtmlVi": "",
+    "wordCount": 8008,
+    "readingMinutes": 36,
+    "categoryLabelZh": "项目分析",
+    "titleZh": "Pi Network 分析 —— 共识架构、主网与批判性审查",
+    "subtitleZh": "审视 Stellar 共识协议声明、KYC 迁移和市场流动性问题",
+    "summaryZh": "对 Pi Network 的平衡教育评论，涵盖其移动优先的社区增长模式、对 Stellar 共识协议（SCP）的改编、封闭到开放的主网过渡里程碑以及客观风险因素。",
+    "keyHighlightsZh": [
+      "解释移动端参与与硬件工作证明（Proof-of-Work）或质押 PoS 验证的区别。",
+      "总结开源透明度、代币供应和二级市场审查标准。",
+      "鼓励学习者通过可验证的链上指标评估所有数字资产声明。"
+    ]
+  }
+]

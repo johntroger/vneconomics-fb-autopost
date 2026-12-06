@@ -1,6 +1,7 @@
 import React from 'react';
 import { CheckCircle2, Circle, Coins, Sparkles, Sunrise } from 'lucide-react';
 import type { DailyReadingQuestsState } from './bookshelfService.ts';
+import { tx } from '../../core/i18n/i18nService.ts';
 
 interface DailyReadingQuestsHudProps {
   isEn: boolean;
@@ -11,7 +12,6 @@ interface DailyReadingQuestsHudProps {
 }
 
 export const DailyReadingQuestsHud: React.FC<DailyReadingQuestsHudProps> = ({
-  isEn,
   quests,
   onCheckin,
   onOpenNoteModal,
@@ -32,17 +32,15 @@ export const DailyReadingQuestsHud: React.FC<DailyReadingQuestsHudProps> = ({
           <div>
             <div className="flex items-center gap-2">
               <h2 className="font-serif font-bold text-sm sm:text-base text-ink-950 dark:text-paper-50 flex items-center gap-1.5">
-                <span>{isEn ? 'Daily Reading Quests' : 'Nhiệm Vụ Đọc Sách Mỗi Ngày'}</span>
+                <span>{tx({ vi: "Nhiệm Vụ Đọc Sách Mỗi Ngày", en: "Daily Reading Quests", zh: "每日阅读任务" })}</span>
                 <Sparkles className="w-3.5 h-3.5 text-amber-500" />
               </h2>
               <span className="px-2 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-[10px] font-bold">
-                {questsCompletedCount}/3 {isEn ? 'Completed' : 'Hoàn thành'}
+                {questsCompletedCount}/3 {tx({ vi: "Hoàn thành", en: "Completed", zh: "已完成" })}
               </span>
             </div>
             <p className="text-[11px] text-ink-600 dark:text-ink-400 mt-0.5">
-              {isEn
-                ? 'Complete 3 daily reading habits to grow your Reading EXP and claim +25 VNE Points into your wallet.'
-                : 'Thực hiện 3 thói quen đọc sách mỗi ngày để tăng Reading EXP và nhận thưởng +25 VNE Points vào ví.'}
+              {tx({ vi: "Thực hiện 3 thói quen đọc sách mỗi ngày để tăng Reading EXP và nhận thưởng +25 VNE Points vào ví.", en: "Complete 3 daily reading habits to grow your Reading EXP and claim +25 VNE Points into your wallet.", zh: "完成 3 项每日阅读习惯以提升您的阅读经验值（Reading EXP），并将 +25 VNE 积分领取至您的钱包。" })}
             </p>
           </div>
         </div>
@@ -54,13 +52,13 @@ export const DailyReadingQuestsHud: React.FC<DailyReadingQuestsHudProps> = ({
             className="self-start sm:self-center py-2 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-emerald-600 hover:from-amber-600 hover:to-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm"
           >
             <Coins className="w-4 h-4 text-amber-200" />
-            <span>{isEn ? 'Claim +25 VNE Points' : 'Nhận +25 VNE Points'}</span>
+            <span>{tx({ vi: "Nhận +25 VNE Points", en: "Claim +25 VNE Points", zh: "领取 +25 VNE 积分" })}</span>
           </button>
         )}
         {quests.bonusClaimed && (
           <span className="self-start sm:self-center py-1 px-3 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold inline-flex items-center gap-1">
             <CheckCircle2 className="w-3.5 h-3.5" />
-            {isEn ? 'Reward Claimed Today' : 'Đã nhận quà hôm nay'}
+            {tx({ vi: "Đã nhận quà hôm nay", en: "Reward Claimed Today", zh: "今日奖励已领取" })}
           </span>
         )}
       </div>
@@ -77,10 +75,10 @@ export const DailyReadingQuestsHud: React.FC<DailyReadingQuestsHudProps> = ({
         >
           <div className="min-w-0">
             <div className="text-xs font-bold truncate">
-              {isEn ? '1. Daily Reading Check-in' : '1. Điểm danh đọc sách'}
+              {tx({ vi: "1. Điểm danh đọc sách", en: "1. Daily Reading Check-in", zh: "1. 每日阅读签到" })}
             </div>
             <div className="text-[10px] text-ink-500">
-              {quests.checkinDone ? (isEn ? 'Done today' : 'Đã hoàn tất') : isEn ? 'Click to check in' : 'Bấm để điểm danh'}
+              {quests.checkinDone ? (tx({ vi: "Đã hoàn tất", en: "Done today", zh: "今日已完成" })) : tx({ vi: "Bấm để điểm danh", en: "Click to check in", zh: "点击签到" })}
             </div>
           </div>
           {quests.checkinDone ? (
@@ -99,10 +97,10 @@ export const DailyReadingQuestsHud: React.FC<DailyReadingQuestsHudProps> = ({
         >
           <div className="min-w-0">
             <div className="text-xs font-bold truncate">
-              {isEn ? '2. Log Reading Progress (+15%)' : '2. Ghi nhận tiến độ đọc (+15%)'}
+              {tx({ vi: "2. Ghi nhận tiến độ đọc (+15%)", en: "2. Log Reading Progress (+15%)", zh: "2. 记录阅读进度（+15%）" })}
             </div>
             <div className="text-[10px] text-ink-500">
-              {Math.min(quests.readSessions, 1)}/1 {isEn ? 'session (+15 EXP)' : 'lần (+15 EXP)'}
+              {Math.min(quests.readSessions, 1)}/1 {tx({ vi: "lần (+15 EXP)", en: "session (+15 EXP)", zh: "次（+15 EXP）" })}
             </div>
           </div>
           {quests.readSessions >= 1 ? (
@@ -123,10 +121,10 @@ export const DailyReadingQuestsHud: React.FC<DailyReadingQuestsHudProps> = ({
         >
           <div className="min-w-0">
             <div className="text-xs font-bold truncate">
-              {isEn ? '3. Write 1 Reading Note / Quote' : '3. Viết 1 ghi chú / trích dẫn'}
+              {tx({ vi: "3. Viết 1 ghi chú / trích dẫn", en: "3. Write 1 Reading Note / Quote", zh: "3. 撰写 1 条阅读笔记/引言" })}
             </div>
             <div className="text-[10px] text-ink-500">
-              {Math.min(quests.notesWritten, 1)}/1 {isEn ? 'note (+20 EXP)' : 'ghi chú (+20 EXP)'}
+              {Math.min(quests.notesWritten, 1)}/1 {tx({ vi: "ghi chú (+20 EXP)", en: "note (+20 EXP)", zh: "条笔记（+20 EXP）" })}
             </div>
           </div>
           {quests.notesWritten >= 1 ? (

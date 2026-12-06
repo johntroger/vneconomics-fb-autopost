@@ -10,6 +10,7 @@ import type {
   AiMarketModerationEval,
   AiOracleResolutionEval,
 } from './predictionMarketService.ts';
+import { tx } from '../../core/i18n/i18nService.ts';
 
 interface ModerationCardProps {
   mode: 'moderation';
@@ -55,20 +56,14 @@ export const AiPredictionReviewCard: React.FC<AiPredictionReviewCardProps> = (pr
             <div>
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="font-bold text-xs uppercase tracking-wider">
-                  {isEn ? 'AI Market Quality Audit' : 'AI Thẩm định Chất lượng Kèo'}
+                  {tx({ vi: "AI Thẩm định Chất lượng Kèo", en: "AI Market Quality Audit", zh: "AI 市场质量审计" })}
                 </span>
                 <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${badgeClass}`}>
                   {isApproved
-                    ? isEn
-                      ? '✓ Recommend Approve'
-                      : '✓ Đạt chuẩn (Approve)'
+                    ? tx({ vi: "✓ Đạt chuẩn (Approve)", en: "✓ Recommend Approve", zh: "✓ 建议通过" })
                     : isNeedsRevision
-                      ? isEn
-                        ? '⚠ Needs Review'
-                        : '⚠ Cần kiểm tra thêm'
-                      : isEn
-                        ? '✕ Recommend Reject'
-                        : '✕ Không đạt (Reject)'}
+                      ? tx({ vi: "⚠ Cần kiểm tra thêm", en: "⚠ Needs Review", zh: "⚠ 需复核" })
+                      : tx({ vi: "✕ Không đạt (Reject)", en: "✕ Recommend Reject", zh: "✕ 建议拒绝" })}
                 </span>
               </div>
               <p className="text-[11px] text-ink-500 font-mono mt-0.5">
@@ -83,22 +78,22 @@ export const AiPredictionReviewCard: React.FC<AiPredictionReviewCardProps> = (pr
               <span className="text-xs text-ink-400 font-normal">/100</span>
             </div>
             <span className="text-[10px] text-ink-500 uppercase font-semibold">
-              {isEn ? 'Quality Score' : 'Điểm chuẩn'}
+              {tx({ vi: "Điểm chuẩn", en: "Quality Score", zh: "质量评分" })}
             </span>
           </div>
         </div>
 
         <div className="text-xs bg-paper-50/90 dark:bg-ink-900/70 p-3 rounded-lg border border-paper-200 dark:border-ink-800">
-          <strong className="block mb-1">{isEn ? 'Summary:' : 'Nhận định chung:'}</strong>
+          <strong className="block mb-1">{tx({ vi: "Nhận định chung:", en: "Summary:", zh: "总结：" })}</strong>
           {ev.summary}
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px]">
           {[
-            { k: isEn ? 'Clarity' : 'Rõ ràng', v: ev.criteria.clarity },
-            { k: isEn ? 'Verifiability' : 'Kiểm chứng', v: ev.criteria.verifiability },
-            { k: isEn ? 'Timeline' : 'Thời hạn', v: ev.criteria.timeline_validity },
-            { k: isEn ? 'Safety' : 'An toàn', v: ev.criteria.safety_compliance },
+            { k: tx({ vi: "Rõ ràng", en: "Clarity", zh: "清晰度" }), v: ev.criteria.clarity },
+            { k: tx({ vi: "Kiểm chứng", en: "Verifiability", zh: "可验证性" }), v: ev.criteria.verifiability },
+            { k: tx({ vi: "Thời hạn", en: "Timeline", zh: "时间线" }), v: ev.criteria.timeline_validity },
+            { k: tx({ vi: "An toàn", en: "Safety", zh: "安全性" }), v: ev.criteria.safety_compliance },
           ].map((c) => (
             <div
               key={c.k}
@@ -114,7 +109,7 @@ export const AiPredictionReviewCard: React.FC<AiPredictionReviewCardProps> = (pr
           <div className="p-3 rounded-lg bg-rose-100/60 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 text-xs space-y-1">
             <div className="flex items-center gap-1.5 font-bold text-rose-700 dark:text-rose-300">
               <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
-              <span>{isEn ? 'Red Flags:' : 'Cảnh báo cần rà soát:'}</span>
+              <span>{tx({ vi: "Cảnh báo cần rà soát:", en: "Red Flags:", zh: "风险警示：" })}</span>
             </div>
             <ul className="list-disc list-inside text-[11px] text-rose-800 dark:text-rose-200 space-y-0.5">
               {ev.red_flags.map((f, i) => (
@@ -128,7 +123,7 @@ export const AiPredictionReviewCard: React.FC<AiPredictionReviewCardProps> = (pr
           <div className="p-3 rounded-lg bg-emerald-100/50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900 text-xs space-y-1">
             <div className="flex items-center gap-1.5 font-bold text-emerald-700 dark:text-emerald-300">
               <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-              <span>{isEn ? 'Strengths:' : 'Điểm đạt chuẩn:'}</span>
+              <span>{tx({ vi: "Điểm đạt chuẩn:", en: "Strengths:", zh: "优势：" })}</span>
             </div>
             <ul className="list-disc list-inside text-[11px] text-emerald-800 dark:text-emerald-200 space-y-0.5">
               {ev.key_strengths.map((s, i) => (
@@ -168,7 +163,7 @@ export const AiPredictionReviewCard: React.FC<AiPredictionReviewCardProps> = (pr
           <div>
             <div className="flex items-center gap-2 flex-wrap">
               <span className="font-bold text-xs uppercase tracking-wider">
-                {isEn ? 'AI Oracle Resolution Suggestion' : 'Gợi ý Chốt kèo từ AI Oracle'}
+                {tx({ vi: "Gợi ý Chốt kèo từ AI Oracle", en: "AI Oracle Resolution Suggestion", zh: "AI Oracle 结算建议" })}
               </span>
               <span className={`text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${verdictBadge}`}>
                 {isEn ? `Suggest: ${scan.suggested_verdict}` : `Đề xuất: ${scan.suggested_verdict}`}
@@ -183,25 +178,25 @@ export const AiPredictionReviewCard: React.FC<AiPredictionReviewCardProps> = (pr
         <div className="text-right shrink-0">
           <div className="text-xl font-black tabular-nums">{scan.confidence_score}%</div>
           <span className="text-[10px] text-ink-500 uppercase font-semibold">
-            {isEn ? 'Confidence' : 'Độ tin cậy'}
+            {tx({ vi: "Độ tin cậy", en: "Confidence", zh: "置信度" })}
           </span>
         </div>
       </div>
 
       {scan.live_data_snapshot && (
         <div className="text-[11px] font-mono bg-paper-100 dark:bg-ink-950/70 px-3 py-2 rounded-lg border border-paper-200 dark:border-ink-800 text-ink-700 dark:text-paper-200">
-          <strong>{isEn ? 'Live API Snapshot:' : 'Số liệu Live API:'}</strong> {scan.live_data_snapshot}
+          <strong>{tx({ vi: "Số liệu Live API:", en: "Live API Snapshot:", zh: "实时 API 快照：" })}</strong> {scan.live_data_snapshot}
         </div>
       )}
 
       <div className="text-xs bg-paper-50/90 dark:bg-ink-900/70 p-3 rounded-lg border border-paper-200 dark:border-ink-800 leading-relaxed">
-        <strong className="block mb-1">{isEn ? 'Evidence Summary:' : 'Bằng chứng AI tổng hợp:'}</strong>
+        <strong className="block mb-1">{tx({ vi: "Bằng chứng AI tổng hợp:", en: "Evidence Summary:", zh: "证据摘要：" })}</strong>
         {scan.evidence_summary}
       </div>
 
       {scan.source_urls.length > 0 && (
         <div className="flex flex-wrap items-center gap-2 text-[11px]">
-          <span className="font-bold text-ink-500">{isEn ? 'Sources:' : 'Nguồn kiểm chứng:'}</span>
+          <span className="font-bold text-ink-500">{tx({ vi: "Nguồn kiểm chứng:", en: "Sources:", zh: "来源：" })}</span>
           {scan.source_urls.map((url, idx) => (
             <a
               key={idx}
@@ -221,7 +216,7 @@ export const AiPredictionReviewCard: React.FC<AiPredictionReviewCardProps> = (pr
         <div className="p-2.5 rounded-lg bg-rose-100/60 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 text-[11px] text-rose-800 dark:text-rose-200 space-y-1">
           <div className="font-bold flex items-center gap-1.5">
             <AlertTriangle className="w-3.5 h-3.5" />
-            <span>{isEn ? 'Oracle Warnings:' : 'Lưu ý trước khi chốt:'}</span>
+            <span>{tx({ vi: "Lưu ý trước khi chốt:", en: "Oracle Warnings:", zh: "Oracle 警告：" })}</span>
           </div>
           <ul className="list-disc list-inside">
             {scan.red_flags.map((rf, i) => (

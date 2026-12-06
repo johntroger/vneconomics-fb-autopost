@@ -34,6 +34,7 @@ import {
   type OrderSide,
   type OrderType,
 } from './simExchangeService.ts';
+import { tx } from '../../core/i18n/i18nService.ts';
 
 interface CarbonLiveQuote {
   symbol: string;
@@ -46,12 +47,8 @@ export const CarbonExchangePage: React.FC = () => {
   const { isEn } = useTranslation();
 
   useSEO({
-    title: isEn
-      ? 'Carbon Credit Exchange (Yêu Trồng Cây Bridge • 1 VNE = 1,000 VND) | VNEconomics'
-      : 'Sàn Giao dịch Tín chỉ Carbon (Kết nối Yêu Trồng Cây • 1 VNE = 1.000 VNĐ) | VNEconomics',
-    description: isEn
-      ? 'Trade VNE-TREE/VNE, MANGROVE-VN/VNE, Verra VCS, Gold Standard & EU-ETS Carbon Credits with Market Maker Order Book and Retire tCO2e for tree planting.'
-      : 'Giao dịch tín chỉ Carbon VNE-TREE/VNE, MANGROVE-VN/VNE, Verra VCS, Gold Standard & EU-ETS với Market Maker và khử Carbon (Retire) cho dự án Yêu Trồng Cây.',
+    title: tx({ vi: "Sàn Giao dịch Tín chỉ Carbon (Kết nối Yêu Trồng Cây • 1 VNE = 1.000 VNĐ) | VNEconomics", en: "Carbon Credit Exchange (Yêu Trồng Cây Bridge • 1 VNE = 1,000 VND) | VNEconomics", zh: "碳信用交易所 (Yêu Trồng Cây 桥接 • 1 VNE = 1,000 VND) | VNEconomics" }),
+    description: tx({ vi: "Giao dịch tín chỉ Carbon VNE-TREE/VNE, MANGROVE-VN/VNE, Verra VCS, Gold Standard & EU-ETS với Market Maker và khử Carbon (Retire) cho dự án Yêu Trồng Cây.", en: "Trade VNE-TREE/VNE, MANGROVE-VN/VNE, Verra VCS, Gold Standard & EU-ETS Carbon Credits with Market Maker Order Book and Retire tCO2e for tree planting.", zh: "使用做市商订单簿交易 VNE-TREE/VNE、MANGROVE-VN/VNE、Verra VCS、Gold Standard 与 EU-ETS 碳信用，并注销 tCO2e 以用于植树。" }),
     canonicalPath: '/mo-phong/san-tin-chi-carbon/',
   });
 
@@ -185,44 +182,42 @@ export const CarbonExchangePage: React.FC = () => {
               to="/learn-and-earn/"
               className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] font-bold"
             >
-              <ArrowLeft className="w-3.5 h-3.5" /> {isEn ? 'Sim Hub' : 'Trung tâm Mô phỏng'}
+              <ArrowLeft className="w-3.5 h-3.5" /> {tx({ vi: "Trung tâm Mô phỏng", en: "Sim Hub", zh: "模拟中心" })}
             </Link>
             <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/15 text-emerald-100 text-[11px] font-bold">
               <Trees className="w-3.5 h-3.5" />
-              {isEn ? 'Yêu Trồng Cây Bridge Ready' : 'Sẵn sàng kết nối Dự án Yêu Trồng Cây'}
+              {tx({ vi: "Sẵn sàng kết nối Dự án Yêu Trồng Cây", en: "Yêu Trồng Cây Bridge Ready", zh: "Yêu Trồng Cây 桥接已就绪" })}
             </span>
             <span className="px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-200 text-[11px] font-bold">
-              1 VNE = {VNE_PEG_VND.toLocaleString('en-US')} {isEn ? 'VND' : 'VNĐ'}
+              1 VNE = {VNE_PEG_VND.toLocaleString('en-US')} {tx({ vi: "VNĐ", en: "VND", zh: "VND" })}
             </span>
           </div>
           <h1 className="font-serif text-2xl sm:text-3xl font-bold">
-            {isEn ? 'Carbon Credit Exchange (*/VNE)' : 'Sàn Giao dịch Tín chỉ Carbon (*/VNE)'}
+            {tx({ vi: "Sàn Giao dịch Tín chỉ Carbon (*/VNE)", en: "Carbon Credit Exchange (*/VNE)", zh: "碳信用交易所 (*/VNE)" })}
           </h1>
           <p className="text-xs text-emerald-100">
-            {isEn
-              ? `Trade VNE-TREE, Mekong Mangrove, Verra VCS & EU-ETS (tCO2e) • Retire credits for Yêu Trồng Cây to earn +15 VNE ESG Bonus.`
-              : `Giao dịch tín chỉ VNE-TREE, Rừng ngập mặn ĐBSCL, Verra VCS & EU-ETS (tCO2e) • Khử Carbon (Retire) cho dự án Yêu Trồng Cây nhận +15 VNE ESG.`}
+            {tx({ vi: "Giao dịch tín chỉ VNE-TREE, Rừng ngập mặn ĐBSCL, Verra VCS & EU-ETS (tCO2e) • Khử Carbon (Retire) cho dự án Yêu Trồng Cây nhận +15 VNE ESG.", en: "Trade VNE-TREE, Mekong Mangrove, Verra VCS & EU-ETS (tCO2e) • Retire credits for Yêu Trồng Cây to earn +15 VNE ESG Bonus.", zh: "交易 VNE-TREE、湄公河红树林、Verra VCS 与 EU-ETS (tCO2e) • 为 Yêu Trồng Cây 注销碳信用以获得 +15 VNE ESG 奖励。" })}
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3 shrink-0">
           <div className="px-4 py-2.5 rounded-xl bg-white/10 border border-white/15">
-            <div className="text-[10px] text-emerald-100/80">{isEn ? 'VNE Balance' : 'Ví VNE khả dụng'}</div>
+            <div className="text-[10px] text-emerald-100/80">{tx({ vi: "Ví VNE khả dụng", en: "VNE Balance", zh: "VNE 余额" })}</div>
             <div className="text-xl font-extrabold tabular-nums text-amber-300 inline-flex items-center gap-1">
               <Coins className="w-4 h-4" /> {points} VNE
             </div>
           </div>
           <div className="px-4 py-2.5 rounded-xl bg-white/10 border border-white/15">
-            <div className="text-[10px] text-emerald-100/80">{isEn ? 'Retired / Trees' : 'Đã khử / Cây xanh'}</div>
+            <div className="text-[10px] text-emerald-100/80">{tx({ vi: "Đã khử / Cây xanh", en: "Retired / Trees", zh: "已注销 / 树木" })}</div>
             <div className="text-base font-extrabold tabular-nums text-emerald-100">
-              {retiredStats.totalTonsRetired} tCO2e • {retiredStats.totalTreesEquivalent} {isEn ? 'trees' : 'cây'}
+              {retiredStats.totalTonsRetired} tCO2e • {retiredStats.totalTreesEquivalent} {tx({ vi: "cây", en: "trees", zh: "棵" })}
             </div>
           </div>
           <Link
             to="/mo-phong/san-hang-hoa/"
             className="px-3 py-2 rounded-xl bg-white text-ink-950 text-xs font-bold hover:bg-emerald-50"
           >
-            {isEn ? 'Commodities' : 'Sàn Hàng hóa'}
+            {tx({ vi: "Sàn Hàng hóa", en: "Commodities", zh: "大宗商品" })}
           </Link>
         </div>
       </section>
@@ -271,7 +266,7 @@ export const CarbonExchangePage: React.FC = () => {
           <span>{notice.msg}</span>
           {!notice.ok && (
             <Link to="/mo-phong/testnet-swap/" className="underline font-bold text-[#146EBE]">
-              {isEn ? 'Swap Testnet → VNE' : 'Nạp thêm VNE từ Testnet →'}
+              {tx({ vi: "Nạp thêm VNE từ Testnet →", en: "Swap Testnet → VNE", zh: "测试网 → VNE 兑换" })}
             </Link>
           )}
         </div>
@@ -289,12 +284,12 @@ export const CarbonExchangePage: React.FC = () => {
               </span>
             </div>
             <span className="text-[11px] font-semibold text-ink-500">
-              1 tCO2e ≈ {activePair.treesPerTon} {isEn ? 'trees' : 'cây xanh'}
+              1 tCO2e ≈ {activePair.treesPerTon} {tx({ vi: "cây xanh", en: "trees", zh: "棵树" })}
             </span>
           </div>
           <iframe
             title={`TradingView ${activePair.pairLabel}`}
-            src={`https://s.tradingview.com/widgetembed/?symbol=${encodeURIComponent(activePair.tvSymbol)}&interval=D&theme=light&style=1&locale=${isEn ? 'en' : 'vi_VN'}`}
+            src={`https://s.tradingview.com/widgetembed/?symbol=${encodeURIComponent(activePair.tvSymbol)}&interval=D&theme=light&style=1&locale=${tx({ vi: "vi_VN", en: "en", zh: "zh" })}`}
             className="w-full h-[430px] rounded-xl border border-paper-200 dark:border-ink-800"
             loading="lazy"
           />
@@ -305,7 +300,7 @@ export const CarbonExchangePage: React.FC = () => {
           <div className="flex items-center justify-between gap-2">
             <h2 className="font-bold text-xs uppercase tracking-wider text-ink-500 flex items-center gap-1.5">
               <Layers className="w-4 h-4 text-emerald-600" />
-              {isEn ? 'MM Order Book (VNE)' : 'Sổ lệnh Market Maker'}
+              {tx({ vi: "Sổ lệnh Market Maker", en: "MM Order Book (VNE)", zh: "做市商订单簿 (VNE)" })}
             </h2>
             <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 tabular-nums">
               Spread: {mmQuote.spreadPct}%
@@ -313,8 +308,8 @@ export const CarbonExchangePage: React.FC = () => {
           </div>
           <div className="space-y-1 text-xs tabular-nums">
             <div className="flex justify-between text-[11px] text-ink-400 pb-1 border-b border-paper-200 dark:border-ink-800">
-              <span>{isEn ? 'Price (VNE)' : 'Giá (VNE)'}</span>
-              <span>{isEn ? 'Depth (VNE)' : 'Thanh khoản'}</span>
+              <span>{tx({ vi: "Giá (VNE)", en: "Price (VNE)", zh: "价格 (VNE)" })}</span>
+              <span>{tx({ vi: "Thanh khoản", en: "Depth (VNE)", zh: "深度 (VNE)" })}</span>
             </div>
             {mmQuote.asks.map((a, idx) => (
               <button
@@ -354,7 +349,7 @@ export const CarbonExchangePage: React.FC = () => {
             ))}
           </div>
           <div className="text-[11px] text-ink-500 pt-1">
-            {isEn ? 'Limit orders earn +0.02% Maker Rebate.' : 'Lệnh Limit được hoàn phí Maker +0.02%.'}
+            {tx({ vi: "Lệnh Limit được hoàn phí Maker +0.02%.", en: "Limit orders earn +0.02% Maker Rebate.", zh: "限价单可赚取 +0.02% 做市商返佣。" })}
           </div>
         </section>
 
@@ -367,14 +362,14 @@ export const CarbonExchangePage: React.FC = () => {
                 onClick={() => setSide('long')}
                 className={`py-2 rounded-lg font-bold transition-colors ${side === 'long' ? 'bg-emerald-600 text-white' : 'text-ink-600 dark:text-ink-300'}`}
               >
-                {isEn ? 'Buy / Long' : 'Mua / Long'}
+                {tx({ vi: "Mua / Long", en: "Buy / Long", zh: "买入 / 做多" })}
               </button>
               <button
                 type="button"
                 onClick={() => setSide('short')}
                 className={`py-2 rounded-lg font-bold transition-colors ${side === 'short' ? 'bg-rose-600 text-white' : 'text-ink-600 dark:text-ink-300'}`}
               >
-                {isEn ? 'Sell / Short' : 'Bán / Short'}
+                {tx({ vi: "Bán / Short", en: "Sell / Short", zh: "卖出 / 做空" })}
               </button>
             </div>
 
@@ -412,7 +407,7 @@ export const CarbonExchangePage: React.FC = () => {
 
             {orderType === 'limit' && (
               <div>
-                <label className="font-semibold block mb-1">{isEn ? 'Limit Price (VNE)' : 'Giá đặt chờ Limit (VNE)'}</label>
+                <label className="font-semibold block mb-1">{tx({ vi: "Giá đặt chờ Limit (VNE)", en: "Limit Price (VNE)", zh: "限价 (VNE)" })}</label>
                 <input
                   type="number"
                   step="any"
@@ -426,8 +421,8 @@ export const CarbonExchangePage: React.FC = () => {
 
             <div>
               <div className="flex justify-between mb-1">
-                <label className="font-semibold">{isEn ? 'Order Margin (VNE)' : 'Vốn vào lệnh (VNE)'}</label>
-                <span className="text-ink-500 tabular-nums">{isEn ? 'Avail:' : 'Có:'} {points} VNE</span>
+                <label className="font-semibold">{tx({ vi: "Vốn vào lệnh (VNE)", en: "Order Margin (VNE)", zh: "订单保证金 (VNE)" })}</label>
+                <span className="text-ink-500 tabular-nums">{tx({ vi: "Có:", en: "Avail:", zh: "可用：" })} {points} VNE</span>
               </div>
               <input
                 type="number"
@@ -458,7 +453,7 @@ export const CarbonExchangePage: React.FC = () => {
                   step="any"
                   value={tpPriceVne}
                   onChange={(e) => setTpPriceVne(e.target.value)}
-                  placeholder={isEn ? 'Optional' : 'Tùy chọn'}
+                  placeholder={tx({ vi: "Tùy chọn", en: "Optional", zh: "可选" })}
                   className="w-full px-2.5 py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950 tabular-nums"
                 />
               </div>
@@ -469,7 +464,7 @@ export const CarbonExchangePage: React.FC = () => {
                   step="any"
                   value={slPriceVne}
                   onChange={(e) => setSlPriceVne(e.target.value)}
-                  placeholder={isEn ? 'Optional' : 'Tùy chọn'}
+                  placeholder={tx({ vi: "Tùy chọn", en: "Optional", zh: "可选" })}
                   className="w-full px-2.5 py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950 tabular-nums"
                 />
               </div>
@@ -477,17 +472,17 @@ export const CarbonExchangePage: React.FC = () => {
 
             <div className="p-2.5 rounded-xl bg-paper-100 dark:bg-ink-950 border border-paper-200 dark:border-ink-800 space-y-1 text-[11px] tabular-nums">
               <div className="flex justify-between">
-                <span className="text-ink-500">{isEn ? 'Est. Exec Price (MM):' : 'Giá khớp dự kiến (MM):'}</span>
+                <span className="text-ink-500">{tx({ vi: "Giá khớp dự kiến (MM):", en: "Est. Exec Price (MM):", zh: "预估执行价 (MM)：" })}</span>
                 <strong>{mmExec.execPriceVne.toLocaleString('en-US')} VNE</strong>
               </div>
               <div className="flex justify-between">
-                <span className="text-ink-500">{isEn ? 'Order Book Slippage:' : 'Trượt giá (Slippage):'}</span>
+                <span className="text-ink-500">{tx({ vi: "Trượt giá (Slippage):", en: "Order Book Slippage:", zh: "滑点：" })}</span>
                 <strong className="text-emerald-600">
                   {orderType === 'limit' ? '0% (+0.02% Maker Rebate)' : `${mmExec.slippagePct}% (${mmExec.levelsSwept} lvl)`}
                 </strong>
               </div>
               <div className="flex justify-between">
-                <span className="text-ink-500">{isEn ? 'Today Profit Cap:' : 'Lãi hôm nay:'}</span>
+                <span className="text-ink-500">{tx({ vi: "Lãi hôm nay:", en: "Today Profit Cap:", zh: "今日盈利上限：" })}</span>
                 <strong>{Math.round(todayProfit)} / {DAILY_EXCHANGE_PROFIT_CAP_VNE} VNE</strong>
               </div>
             </div>
@@ -544,21 +539,19 @@ export const CarbonExchangePage: React.FC = () => {
         {activeTab === 'positions' && (
           positions.length === 0 ? (
             <div className="text-xs text-ink-500 py-4 text-center">
-              {isEn
-                ? 'No Carbon Credit positions yet. Buy VNE-TREE/VNE above to trade or retire credits for Yêu Trồng Cây!'
-                : 'Chưa có tín chỉ Carbon nào. Hãy mua VNE-TREE/VNE ở trên để giao dịch hoặc khử Carbon trồng cây!'}
+              {tx({ vi: "Chưa có tín chỉ Carbon nào. Hãy mua VNE-TREE/VNE ở trên để giao dịch hoặc khử Carbon trồng cây!", en: "No Carbon Credit positions yet. Buy VNE-TREE/VNE above to trade or retire credits for Yêu Trồng Cây!", zh: "暂无碳信用持仓。在上方购买 VNE-TREE/VNE 以进行交易或为 Yêu Trồng Cây 注销碳信用！" })}
             </div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-xs text-left tabular-nums">
                 <thead>
                   <tr className="border-b border-paper-200 dark:border-ink-800 text-ink-500">
-                    <th className="py-2">{isEn ? 'Credit' : 'Loại tín chỉ'}</th>
+                    <th className="py-2">{tx({ vi: "Loại tín chỉ", en: "Credit", zh: "信用" })}</th>
                     <th className="py-2 text-right">tCO2e</th>
-                    <th className="py-2 text-right">{isEn ? 'Entry (VNE)' : 'Giá vào'}</th>
-                    <th className="py-2 text-right">{isEn ? 'Mark (VNE)' : 'Thị giá'}</th>
-                    <th className="py-2 text-right">{isEn ? 'Unrealized PnL' : 'Lời / Lỗ'}</th>
-                    <th className="py-2 text-right">{isEn ? 'Actions' : 'Thao tác'}</th>
+                    <th className="py-2 text-right">{tx({ vi: "Giá vào", en: "Entry (VNE)", zh: "开仓价 (VNE)" })}</th>
+                    <th className="py-2 text-right">{tx({ vi: "Thị giá", en: "Mark (VNE)", zh: "标记价 (VNE)" })}</th>
+                    <th className="py-2 text-right">{tx({ vi: "Lời / Lỗ", en: "Unrealized PnL", zh: "未实现盈亏" })}</th>
+                    <th className="py-2 text-right">{tx({ vi: "Thao tác", en: "Actions", zh: "操作" })}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-paper-200 dark:divide-ink-800">
@@ -584,7 +577,7 @@ export const CarbonExchangePage: React.FC = () => {
                             }}
                             className="px-2.5 py-1 rounded-lg bg-[#146EBE] hover:bg-[#0f5ba0] text-white font-bold"
                           >
-                            {isEn ? 'Close' : 'Chốt lệnh'}
+                            {tx({ vi: "Chốt lệnh", en: "Close", zh: "平仓" })}
                           </button>
                           <button
                             type="button"
@@ -595,7 +588,7 @@ export const CarbonExchangePage: React.FC = () => {
                             }}
                             className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold inline-flex items-center gap-1"
                           >
-                            <Trees className="w-3 h-3" /> {isEn ? 'Retire (+15 VNE)' : 'Khử Carbon (+15 VNE)'}
+                            <Trees className="w-3 h-3" /> {tx({ vi: "Khử Carbon (+15 VNE)", en: "Retire (+15 VNE)", zh: "注销 (+15 VNE)" })}
                           </button>
                         </td>
                       </tr>
@@ -610,7 +603,7 @@ export const CarbonExchangePage: React.FC = () => {
         {activeTab === 'limits' && (
           limits.length === 0 ? (
             <div className="text-xs text-ink-500 py-4 text-center">
-              {isEn ? 'No pending Limit orders.' : 'Không có lệnh chờ Limit nào.'}
+              {tx({ vi: "Không có lệnh chờ Limit nào.", en: "No pending Limit orders.", zh: "暂无挂单限价单。" })}
             </div>
           ) : (
             <div className="space-y-2 text-xs">
@@ -628,7 +621,7 @@ export const CarbonExchangePage: React.FC = () => {
                     }}
                     className="px-2.5 py-1 rounded-lg border border-rose-300 text-rose-600 font-bold inline-flex items-center gap-1"
                   >
-                    <X className="w-3.5 h-3.5" /> {isEn ? 'Cancel' : 'Hủy lệnh'}
+                    <X className="w-3.5 h-3.5" /> {tx({ vi: "Hủy lệnh", en: "Cancel", zh: "取消" })}
                   </button>
                 </div>
               ))}
@@ -639,7 +632,7 @@ export const CarbonExchangePage: React.FC = () => {
         {activeTab === 'history' && (
           history.length === 0 ? (
             <div className="text-xs text-ink-500 py-4 text-center">
-              {isEn ? 'No settled Carbon trades yet.' : 'Chưa có lịch sử giao dịch tín chỉ Carbon nào.'}
+              {tx({ vi: "Chưa có lịch sử giao dịch tín chỉ Carbon nào.", en: "No settled Carbon trades yet.", zh: "暂无已结算的碳交易。" })}
             </div>
           ) : (
             <div className="space-y-2 text-xs tabular-nums">

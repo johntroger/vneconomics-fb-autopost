@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { useTranslation } from '../../core/i18n/index.ts';
 import { useSEO } from '../../core/seo/useSEO.ts';
+import { tx } from '../../core/i18n/i18nService.ts';
 
 interface TimelineEntry {
   period: string;
@@ -239,12 +240,8 @@ export const FounderPage: React.FC = () => {
   );
 
   useSEO({
-    title: isEn
-      ? 'Tran Thanh Tung, MBA — Founder & Admin | VNEconomics'
-      : 'ThS. Trần Thanh Tùng (MBA) — Nhà sáng lập & Quản trị | VNEconomics',
-    description: isEn
-      ? 'Academic & industry profile of Tran Thanh Tung, MBA — Deputy Head of Digital Economics Department at NTTU and Founder of VNEconomics (ORCID: 0009-0003-9206-916X).'
-      : 'Hồ sơ học thuật & chuyên môn của ThS. Trần Thanh Tùng — Phó Trưởng Bộ môn Kinh tế số (ĐH Nguyễn Tất Thành) và Nhà sáng lập nền tảng VNEconomics (ORCID: 0009-0003-9206-916X).',
+    title: tx({ vi: "ThS. Trần Thanh Tùng (MBA) — Nhà sáng lập & Quản trị | VNEconomics", en: "Tran Thanh Tung, MBA — Founder & Admin | VNEconomics", zh: "陈青松 (MBA) — 创始人兼管理员 | VNEconomics" }),
+    description: tx({ vi: "Hồ sơ học thuật & chuyên môn của ThS. Trần Thanh Tùng — Phó Trưởng Bộ môn Kinh tế số (ĐH Nguyễn Tất Thành) và Nhà sáng lập nền tảng VNEconomics (ORCID: 0009-0003-9206-916X).", en: "Academic & industry profile of Tran Thanh Tung, MBA — Deputy Head of Digital Economics Department at NTTU and Founder of VNEconomics (ORCID: 0009-0003-9206-916X).", zh: "陈青松 (MBA) 的学术与行业履历 — 胡志明市阮达塔大学数字经济系副主任兼 VNEconomics 创始人 (ORCID: 0009-0003-9206-916X)。" }),
     canonicalPath: '/founder/',
     jsonLd,
   });
@@ -282,25 +279,23 @@ export const FounderPage: React.FC = () => {
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-editorial-teal/10 text-editorial-teal text-xs font-semibold">
                 <UserCheck className="w-3.5 h-3.5" />
-                {isEn ? 'Founder & Platform Admin' : 'Nhà sáng lập & Quản trị viên'}
+                {tx({ vi: "Nhà sáng lập & Quản trị viên", en: "Founder & Platform Admin", zh: "创始人兼平台管理员" })}
               </span>
               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-paper-200 dark:bg-ink-800 text-ink-700 dark:text-ink-300 text-xs font-medium">
                 <MapPin className="w-3.5 h-3.5" />
-                {isEn ? 'Ho Chi Minh City, Vietnam' : 'TP. Hồ Chí Minh, Việt Nam'}
+                {tx({ vi: "TP. Hồ Chí Minh, Việt Nam", en: "Ho Chi Minh City, Vietnam", zh: "越南胡志明市" })}
               </span>
             </div>
 
             <div>
               <h1 className="font-serif text-3xl sm:text-4xl font-bold text-ink-950 dark:text-paper-50 tracking-tight">
-                {isEn ? 'Tran Thanh Tung, MBA' : 'ThS. Trần Thanh Tùng (MBA)'}
+                {tx({ vi: "ThS. Trần Thanh Tùng (MBA)", en: "Tran Thanh Tung, MBA", zh: "陈青松 (MBA)" })}
               </h1>
               <p className="mt-1.5 text-base sm:text-lg font-medium text-editorial-teal">
-                {isEn
-                  ? 'Deputy Head of Digital Economics Department (NTTU) · Founder & Editor of VNEconomics'
-                  : 'Phó Trưởng Bộ môn Kinh tế số (ĐH Nguyễn Tất Thành) · Nhà sáng lập & Biên tập VNEconomics'}
+                {tx({ vi: "Phó Trưởng Bộ môn Kinh tế số (ĐH Nguyễn Tất Thành) · Nhà sáng lập & Biên tập VNEconomics", en: "Deputy Head of Digital Economics Department (NTTU) · Founder & Editor of VNEconomics", zh: "数字经济系副主任 (NTTU) · VNEconomics 创始人兼主编" })}
               </p>
               <p className="mt-1 text-xs text-ink-500 dark:text-ink-400">
-                {isEn ? 'Citation names:' : 'Tên trích dẫn học thuật:'}{' '}
+                {tx({ vi: "Tên trích dẫn học thuật:", en: "Citation names:", zh: "学术引用名称：" })}{' '}
                 <span className="font-mono">Tran Thanh Tung · Tung Thanh Tran · Tran, T. T.</span>
               </p>
             </div>
@@ -382,7 +377,7 @@ export const FounderPage: React.FC = () => {
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-800 text-xs font-medium text-ink-800 dark:text-paper-100 hover:border-editorial-teal transition-colors"
               >
                 <Building2 className="w-3.5 h-3.5 text-amber-600" />
-                {isEn ? 'NTTU Digital Economics' : 'Bộ môn Kinh tế số NTTU'}
+                {tx({ vi: "Bộ môn Kinh tế số NTTU", en: "NTTU Digital Economics", zh: "NTTU 数字经济系" })}
                 <ExternalLink className="w-3 h-3 opacity-60" />
               </a>
             </div>
@@ -395,7 +390,7 @@ export const FounderPage: React.FC = () => {
         <div className="flex items-center gap-2 mb-4">
           <Sparkles className="w-5 h-5 text-editorial-teal" />
           <h2 className="font-serif text-xl font-bold text-ink-950 dark:text-paper-50">
-            {isEn ? 'Teaching & Research Interests' : 'Lĩnh vực Giảng dạy & Nghiên cứu'}
+            {tx({ vi: "Lĩnh vực Giảng dạy & Nghiên cứu", en: "Teaching & Research Interests", zh: "教学与研究方向" })}
           </h2>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -417,7 +412,7 @@ export const FounderPage: React.FC = () => {
           <div className="flex items-center gap-2">
             <Briefcase className="w-5 h-5 text-editorial-teal" />
             <h2 className="font-serif text-xl font-bold text-ink-950 dark:text-paper-50">
-              {isEn ? 'Academic & Industry Experience' : 'Quá trình Công tác Học thuật & Doanh nghiệp'}
+              {tx({ vi: "Quá trình Công tác Học thuật & Doanh nghiệp", en: "Academic & Industry Experience", zh: "学术与行业经历" })}
             </h2>
           </div>
 
@@ -435,7 +430,7 @@ export const FounderPage: React.FC = () => {
                   </span>
                   {item.current && (
                     <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
-                      {isEn ? 'Current' : 'Hiện tại'}
+                      {tx({ vi: "Hiện tại", en: "Current", zh: "当前" })}
                     </span>
                   )}
                 </div>
@@ -471,7 +466,7 @@ export const FounderPage: React.FC = () => {
             <div className="flex items-center gap-2">
               <GraduationCap className="w-5 h-5 text-editorial-teal" />
               <h2 className="font-serif text-xl font-bold text-ink-950 dark:text-paper-50">
-                {isEn ? 'Education' : 'Học vấn'}
+                {tx({ vi: "Học vấn", en: "Education", zh: "教育背景" })}
               </h2>
             </div>
 
@@ -500,24 +495,18 @@ export const FounderPage: React.FC = () => {
             <div className="flex items-center gap-2">
               <Award className="w-5 h-5 text-editorial-teal" />
               <h2 className="font-serif text-lg font-bold text-ink-950 dark:text-paper-50">
-                {isEn ? 'Academic Governance' : 'Hoạt động Học thuật'}
+                {tx({ vi: "Hoạt động Học thuật", en: "Academic Governance", zh: "学术治理" })}
               </h2>
             </div>
             <ul className="space-y-2 text-xs text-ink-700 dark:text-ink-300 leading-relaxed list-disc pl-4">
               <li>
-                {isEn
-                  ? 'Leads curriculum design for the Digital Economy undergraduate program at NTTU.'
-                  : 'Chủ trì thiết kế chương trình đào tạo ngành Kinh tế số tại ĐH Nguyễn Tất Thành.'}
+                {tx({ vi: "Chủ trì thiết kế chương trình đào tạo ngành Kinh tế số tại ĐH Nguyễn Tất Thành.", en: "Leads curriculum design for the Digital Economy undergraduate program at NTTU.", zh: "主导 NTTU 数字经济本科专业课程设计。" })}
               </li>
               <li>
-                {isEn
-                  ? 'Higher education quality assurance & program accreditation (MOET Circulars 04 & 17, UPM).'
-                  : 'Đảm bảo chất lượng & kiểm định chương trình đào tạo (Thông tư 04, Thông tư 17 Bộ GD&ĐT, chuẩn UPM).'}
+                {tx({ vi: "Đảm bảo chất lượng & kiểm định chương trình đào tạo (Thông tư 04, Thông tư 17 Bộ GD&ĐT, chuẩn UPM).", en: "Higher education quality assurance & program accreditation (MOET Circulars 04 & 17, UPM).", zh: "高等教育质量保障与专业认证（越南教育部第 04 与 17 号通知，UPM 标准）。" })}
               </li>
               <li>
-                {isEn
-                  ? 'Architect & maintainer of VNEconomics open learning & Web3/AI simulation sandbox.'
-                  : 'Kiến trúc sư & quản trị hệ sinh thái học liệu mở, mô phỏng Web3/AI trên VNEconomics.'}
+                {tx({ vi: "Kiến trúc sư & quản trị hệ sinh thái học liệu mở, mô phỏng Web3/AI trên VNEconomics.", en: "Architect & maintainer of VNEconomics open learning & Web3/AI simulation sandbox.", zh: "VNEconomics 开放学习与 Web3/AI 模拟沙盒架构师兼维护者。" })}
               </li>
             </ul>
           </section>
@@ -530,7 +519,7 @@ export const FounderPage: React.FC = () => {
           <div className="flex items-center gap-2">
             <BookOpen className="w-5 h-5 text-editorial-teal" />
             <h2 className="font-serif text-xl font-bold text-ink-950 dark:text-paper-50">
-              {isEn ? 'Selected Works & Publications (ORCID)' : 'Công trình & Xuất bản Tiêu biểu (ORCID)'}
+              {tx({ vi: "Công trình & Xuất bản Tiêu biểu (ORCID)", en: "Selected Works & Publications (ORCID)", zh: "精选著作与出版物 (ORCID)" })}
             </h2>
           </div>
           <a
@@ -539,7 +528,7 @@ export const FounderPage: React.FC = () => {
             rel="noopener noreferrer"
             className="text-xs font-medium text-editorial-teal hover:underline inline-flex items-center gap-1"
           >
-            {isEn ? 'View full ORCID record' : 'Xem toàn bộ hồ sơ ORCID'}
+            {tx({ vi: "Xem toàn bộ hồ sơ ORCID", en: "View full ORCID record", zh: "查看完整 ORCID 记录" })}
             <ExternalLink className="w-3 h-3" />
           </a>
         </div>
@@ -578,7 +567,7 @@ export const FounderPage: React.FC = () => {
                   className="inline-flex items-center gap-1 text-xs font-semibold text-editorial-teal hover:underline"
                 >
                   <FileText className="w-3.5 h-3.5" />
-                  {isEn ? 'Read publication' : 'Xem tài liệu'}
+                  {tx({ vi: "Xem tài liệu", en: "Read publication", zh: "阅读出版物" })}
                   <ExternalLink className="w-3 h-3" />
                 </a>
               )}
@@ -591,12 +580,10 @@ export const FounderPage: React.FC = () => {
       <section className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-100/70 dark:bg-ink-900/60 p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <h2 className="font-serif text-lg font-bold text-ink-950 dark:text-paper-50">
-            {isEn ? 'Academic Collaboration & Platform Inquiries' : 'Kết nối Nghiên cứu & Hợp tác Học thuật'}
+            {tx({ vi: "Kết nối Nghiên cứu & Hợp tác Học thuật", en: "Academic Collaboration & Platform Inquiries", zh: "学术合作与平台垂询" })}
           </h2>
           <p className="text-xs sm:text-sm text-ink-600 dark:text-ink-400 mt-1">
-            {isEn
-              ? 'Reach out for guest lectures, research partnerships, or VNEconomics open-education initiatives.'
-              : 'Liên hệ trao đổi chuyên môn, hợp tác nghiên cứu, giảng dạy hoặc đóng góp học liệu mở trên VNEconomics.'}
+            {tx({ vi: "Liên hệ trao đổi chuyên môn, hợp tác nghiên cứu, giảng dạy hoặc đóng góp học liệu mở trên VNEconomics.", en: "Reach out for guest lectures, research partnerships, or VNEconomics open-education initiatives.", zh: "欢迎联系开展客座讲座、研究合作或 VNEconomics 开放教育倡议。" })}
           </p>
         </div>
         <div className="flex flex-wrap gap-2.5">
@@ -604,13 +591,13 @@ export const FounderPage: React.FC = () => {
             to="/contact/"
             className="px-4 py-2 rounded-xl bg-editorial-teal text-white text-xs font-semibold hover:opacity-90 transition-opacity"
           >
-            {isEn ? 'Contact Page' : 'Trang Liên hệ'}
+            {tx({ vi: "Trang Liên hệ", en: "Contact Page", zh: "联系页面" })}
           </Link>
           <Link
             to="/ve-chung-toi/"
             className="px-4 py-2 rounded-xl border border-paper-300 dark:border-ink-700 bg-white dark:bg-ink-800 text-xs font-semibold text-ink-800 dark:text-paper-100 hover:border-editorial-teal transition-colors"
           >
-            {isEn ? 'About VNEconomics' : 'Về VNEconomics'}
+            {tx({ vi: "Về VNEconomics", en: "About VNEconomics", zh: "关于 VNEconomics" })}
           </Link>
         </div>
       </section>

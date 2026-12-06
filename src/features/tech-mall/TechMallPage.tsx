@@ -53,6 +53,7 @@ import {
   type TechMaturity,
   type TechProductItem,
 } from './techCatalogData.ts';
+import { tx } from '../../core/i18n/i18nService.ts';
 
 type SortMode = 'featured' | 'score_desc' | 'newest' | 'title_az';
 type PdpTab = 'overview' | 'specs' | 'economy' | 'pros_cons';
@@ -189,7 +190,7 @@ const TechVisualCover: React.FC<{
               isHardware ? 'bg-[#146EBE]' : 'bg-[#0F766E]'
             }`}
           >
-            {isHardware ? (isEn ? 'Hardware' : 'Phần cứng') : isEn ? 'Solution' : 'Giải pháp'}
+            {isHardware ? (tx({ vi: "Phần cứng", en: "Hardware", zh: "硬件" })) : tx({ vi: "Giải pháp", en: "Solution", zh: "解决方案" })}
           </span>
           <span className="px-1.5 py-0.5 rounded text-[9px] font-semibold bg-ink-950/80 text-white backdrop-blur-xs whitespace-nowrap shrink-0">
             {maturityLabel}
@@ -227,7 +228,7 @@ const TechVisualCover: React.FC<{
           }`}
         >
           {renderCategoryIcon(cat?.iconKey || 'layers', 'w-2.5 h-2.5 text-amber-300 shrink-0')}
-          {isHardware ? (isEn ? 'Hardware' : 'Phần cứng') : isEn ? 'Solution' : 'Giải pháp'}
+          {isHardware ? (tx({ vi: "Phần cứng", en: "Hardware", zh: "硬件" })) : tx({ vi: "Giải pháp", en: "Solution", zh: "解决方案" })}
         </span>
         <span className="px-1.5 py-0.5 rounded bg-black/40 text-[9px] font-semibold text-white/90 border border-white/15 whitespace-nowrap shrink-0">
           {maturityLabel}
@@ -401,7 +402,7 @@ export const TechMallPage: React.FC = () => {
         return b.releaseYear.localeCompare(a.releaseYear);
       }
       if (sortBy === 'title_az') {
-        return (isEn ? a.titleEn : a.titleVi).localeCompare(isEn ? b.titleEn : b.titleVi, isEn ? 'en' : 'vi');
+        return (isEn ? a.titleEn : a.titleVi).localeCompare(isEn ? b.titleEn : b.titleVi, tx({ vi: "vi", en: "en", zh: "zh" }));
       }
       return 0;
     });
@@ -457,7 +458,7 @@ export const TechMallPage: React.FC = () => {
       {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
-        name: isEn ? 'VNEconomics Tech Mall' : 'Sàn Công nghệ VNEconomics',
+        name: tx({ vi: "Sàn Công nghệ VNEconomics", en: "VNEconomics Tech Mall", zh: "VNEconomics 科技商城" }),
         url: `${siteUrl}/san-cong-nghe/`,
         mainEntity: {
           '@type': 'ItemList',
@@ -488,7 +489,7 @@ export const TechMallPage: React.FC = () => {
         ? `${activeProduct.titleEn} | VNE Tech Mall`
         : `${activeProduct.titleVi} | Sàn Công nghệ VNEconomics`
       : slug
-        ? `${slug.replace(/-/g, ' ')} | ${isEn ? 'VNE Tech Mall' : 'Sàn Công nghệ VNEconomics'}`
+        ? `${slug.replace(/-/g, ' ')} | ${tx({ vi: "Sàn Công nghệ VNEconomics", en: "VNE Tech Mall", zh: "VNE 科技商城" })}`
         : isEn
         ? `Tech Mall — Commercial Hardware & Enterprise Solutions (${products.length} Items) | VNEconomics`
         : `Sàn Công nghệ — Phần cứng Thương mại & Giải pháp Công nghệ (${products.length} Công nghệ) | VNEconomics`,
@@ -496,9 +497,7 @@ export const TechMallPage: React.FC = () => {
       ? isEn
         ? activeProduct.shortDescEn
         : activeProduct.shortDescVi
-      : isEn
-        ? 'E-commerce-style Tech Discovery Mall showcasing commercialized hardware (Drones, Robotics, Hardware Wallets, 3D Printers) and enterprise solutions (DLT, Quantum, Cloud, Zero Trust) with direct official reference links.'
-        : 'Sàn công nghệ tra cứu theo trải nghiệm TMĐT: Phần cứng thương mại hóa (Flycam, Robot, Ví cứng, Máy in 3D) và Công nghệ giải pháp (Sổ cái phân tán, Lượng tử, Đám mây, Zero Trust) kèm link tham khảo chính thức.',
+      : tx({ vi: "Sàn công nghệ tra cứu theo trải nghiệm TMĐT: Phần cứng thương mại hóa (Flycam, Robot, Ví cứng, Máy in 3D) và Công nghệ giải pháp (Sổ cái phân tán, Lượng tử, Đám mây, Zero Trust) kèm link tham khảo chính thức.", en: "E-commerce-style Tech Discovery Mall showcasing commercialized hardware (Drones, Robotics, Hardware Wallets, 3D Printers) and enterprise solutions (DLT, Quantum, Cloud, Zero Trust) with direct official reference links.", zh: "电商风格的科技发现商城，展示商业化硬件（无人机、机器人、硬件钱包、3D 打印机）及企业级解决方案（分布式账本、量子、云、零信任），并附带官方参考直达链接。" }),
     canonicalPath: activeProduct ? `/san-cong-nghe/${activeProduct.slug}/` : '/san-cong-nghe/',
     jsonLd: seoJsonLd,
   });
@@ -516,11 +515,11 @@ export const TechMallPage: React.FC = () => {
       .slice(0, 4);
 
     const scoreRows = [
-      { label: isEn ? 'Commercial Maturity' : 'Độ chín thương mại', val: activeProduct.scores.maturity },
-      { label: isEn ? 'Ease of Deployment' : 'Dễ triển khai', val: activeProduct.scores.deployEase },
-      { label: isEn ? 'Cost Efficiency' : 'Hiệu quả chi phí', val: activeProduct.scores.costEfficiency },
-      { label: isEn ? 'Security & Reliability' : 'Bảo mật & Tin cậy', val: activeProduct.scores.security },
-      { label: isEn ? 'Digital Economy Impact' : 'Tác động Kinh tế số', val: activeProduct.scores.economicImpact },
+      { label: tx({ vi: "Độ chín thương mại", en: "Commercial Maturity", zh: "商业成熟度" }), val: activeProduct.scores.maturity },
+      { label: tx({ vi: "Dễ triển khai", en: "Ease of Deployment", zh: "易于部署" }), val: activeProduct.scores.deployEase },
+      { label: tx({ vi: "Hiệu quả chi phí", en: "Cost Efficiency", zh: "成本效益" }), val: activeProduct.scores.costEfficiency },
+      { label: tx({ vi: "Bảo mật & Tin cậy", en: "Security & Reliability", zh: "安全与可靠" }), val: activeProduct.scores.security },
+      { label: tx({ vi: "Tác động Kinh tế số", en: "Digital Economy Impact", zh: "数字经济影响" }), val: activeProduct.scores.economicImpact },
     ];
 
     return (
@@ -529,11 +528,11 @@ export const TechMallPage: React.FC = () => {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <nav className="flex items-center gap-2 text-xs text-ink-500 flex-wrap">
             <Link to="/" className="hover:text-[#146EBE]">
-              {isEn ? 'Home' : 'Trang chủ'}
+              {tx({ vi: "Trang chủ", en: "Home", zh: "首页" })}
             </Link>
             <span>/</span>
             <Link to="/san-cong-nghe/" className="hover:text-[#146EBE]">
-              {isEn ? 'Tech Mall' : 'Sàn Công nghệ'}
+              {tx({ vi: "Sàn Công nghệ", en: "Tech Mall", zh: "科技商城" })}
             </Link>
             {cat && (
               <>
@@ -558,7 +557,7 @@ export const TechMallPage: React.FC = () => {
               }`}
             >
               <Bookmark className={`w-4 h-4 ${isSaved ? 'fill-amber-500 text-amber-500' : 'text-[#146EBE]'}`} />
-              {isSaved ? (isEn ? 'Saved' : 'Đã lưu') : isEn ? 'Save' : 'Quan tâm'}
+              {isSaved ? (tx({ vi: "Đã lưu", en: "Saved", zh: "已保存" })) : tx({ vi: "Quan tâm", en: "Save", zh: "关注" })}
             </button>
 
             <button
@@ -574,9 +573,7 @@ export const TechMallPage: React.FC = () => {
                 ? isEn
                   ? `Comparing (${compareSlugs.length}/3)`
                   : `Đang so sánh (${compareSlugs.length}/3)`
-                : isEn
-                  ? '+ Compare'
-                  : '+ So sánh'}
+                : tx({ vi: "+ So sánh", en: "+ Compare", zh: "+ 对比" })}
             </button>
           </div>
         </div>
@@ -592,18 +589,14 @@ export const TechMallPage: React.FC = () => {
             <div className="grid grid-cols-2 gap-2.5 text-[11px]">
               <div className="p-3 rounded-xl bg-paper-100 dark:bg-ink-950 border border-paper-200 dark:border-ink-800 flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>{isEn ? 'Curated Tech Reference' : 'Thông tin Tham khảo Kiểm chứng'}</span>
+                <span>{tx({ vi: "Thông tin Tham khảo Kiểm chứng", en: "Curated Tech Reference", zh: "精选技术参考" })}</span>
               </div>
               <div className="p-3 rounded-xl bg-paper-100 dark:bg-ink-950 border border-paper-200 dark:border-ink-800 flex items-center gap-2">
                 <Award className="w-4 h-4 text-[#146EBE] shrink-0" />
                 <span>
                   {activeProduct.division === 'hardware'
-                    ? isEn
-                      ? 'Commercial Hardware'
-                      : 'Phần cứng Thương mại'
-                    : isEn
-                      ? 'Enterprise Solution'
-                      : 'Công nghệ Giải pháp'}
+                    ? tx({ vi: "Phần cứng Thương mại", en: "Commercial Hardware", zh: "商业硬件" })
+                    : tx({ vi: "Công nghệ Giải pháp", en: "Enterprise Solution", zh: "企业级解决方案" })}
                 </span>
               </div>
             </div>
@@ -612,7 +605,7 @@ export const TechMallPage: React.FC = () => {
             <div className="p-4 rounded-xl bg-paper-100 dark:bg-ink-950 border border-paper-200 dark:border-ink-800 space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold uppercase tracking-wider text-ink-600 dark:text-ink-300">
-                  {isEn ? 'VNE Editorial Benchmark' : 'Đánh giá Biên tập VNEconomics'}
+                  {tx({ vi: "Đánh giá Biên tập VNEconomics", en: "VNE Editorial Benchmark", zh: "VNE 编辑基准" })}
                 </span>
                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-400/20 text-amber-700 dark:text-amber-300 text-xs font-extrabold tabular-nums">
                   <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
@@ -636,9 +629,7 @@ export const TechMallPage: React.FC = () => {
                 ))}
               </div>
               <p className="text-[10px] text-ink-500 dark:text-ink-400 leading-relaxed pt-1 border-t border-paper-200 dark:border-ink-800">
-                {isEn
-                  ? 'Editorial methodology: Synthesized by VNEconomics Tech Research Desk from official vendor specs, industry benchmarks, and commercial adoption. Last verified: Dec 2026.'
-                  : 'Phương pháp đánh giá: Ban biên tập VNEconomics Tech Research Desk tổng hợp từ tài liệu kỹ thuật chính hãng, chuẩn công nghiệp và mức độ phổ cập thị trường. Kiểm chứng: T12/2026.'}
+                {tx({ vi: "Phương pháp đánh giá: Ban biên tập VNEconomics Tech Research Desk tổng hợp từ tài liệu kỹ thuật chính hãng, chuẩn công nghiệp và mức độ phổ cập thị trường. Kiểm chứng: T12/2026.", en: "Editorial methodology: Synthesized by VNEconomics Tech Research Desk from official vendor specs, industry benchmarks, and commercial adoption. Last verified: Dec 2026.", zh: "评估方法：VNEconomics 技术研究部综合官方供应商规格、行业基准与商业应用整理。最后验证：2026年12月。" })}
               </p>
             </div>
           </div>
@@ -689,12 +680,8 @@ export const TechMallPage: React.FC = () => {
               <div className="space-y-1">
                 <div className="text-[11px] font-bold uppercase tracking-wider text-ink-500">
                   {activeProduct.division === 'hardware'
-                    ? isEn
-                      ? 'Reference Market Price'
-                      : 'Giá tham khảo trên thị trường'
-                    : isEn
-                      ? 'Commercial & Licensing Model'
-                      : 'Mô hình Thương mại & Cấp phép'}
+                    ? tx({ vi: "Giá tham khảo trên thị trường", en: "Reference Market Price", zh: "参考市场价" })
+                    : tx({ vi: "Mô hình Thương mại & Cấp phép", en: "Commercial & Licensing Model", zh: "商业与许可模型" })}
                 </div>
                 <div className="text-lg sm:text-xl font-extrabold text-[#146EBE] dark:text-sky-400">
                   {isEn ? activeProduct.priceNoteEn : activeProduct.priceNoteVi}
@@ -724,7 +711,7 @@ export const TechMallPage: React.FC = () => {
                     className="px-4 py-3 rounded-xl border-2 border-[#146EBE] text-[#146EBE] dark:text-sky-300 dark:border-sky-400 text-sm font-bold inline-flex items-center gap-2 hover:bg-[#146EBE]/5 transition-colors"
                   >
                     <FileText className="w-4 h-4 shrink-0" />
-                    <span>{isEn ? 'Technical Docs / Specs' : 'Tài liệu Kỹ thuật'}</span>
+                    <span>{tx({ vi: "Tài liệu Kỹ thuật", en: "Technical Docs / Specs", zh: "技术文档与规格" })}</span>
                     <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                   </a>
                 )}
@@ -733,9 +720,7 @@ export const TechMallPage: React.FC = () => {
               <div className="flex items-start gap-2 text-[11px] text-ink-500 dark:text-ink-400 pt-1 border-t border-paper-200 dark:border-ink-800">
                 <Info className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#146EBE]" />
                 <span>
-                  {isEn
-                    ? 'VNEconomics curates this technology catalog for Digital Economy research and discovery—no direct checkout or intermediary fees. Hardware prices (if shown) reflect reference estimates at publication.'
-                    : 'VNEconomics giới thiệu công nghệ phục vụ tra cứu & nghiên cứu Kinh tế số, không trực tiếp bán hàng. Mức giá phần cứng (nếu có) chỉ mang tính tham khảo tại thời điểm đăng bài.'}
+                  {tx({ vi: "VNEconomics giới thiệu công nghệ phục vụ tra cứu & nghiên cứu Kinh tế số, không trực tiếp bán hàng. Mức giá phần cứng (nếu có) chỉ mang tính tham khảo tại thời điểm đăng bài.", en: "VNEconomics curates this technology catalog for Digital Economy research and discovery—no direct checkout or intermediary fees. Hardware prices (if shown) reflect reference estimates at publication.", zh: "VNEconomics 精选此技术目录用于数字经济研究与探索，不涉及直接结账或中介费用。硬件价格（若显示）仅反映发布时的参考估计值。" })}
                 </span>
               </div>
             </div>
@@ -758,10 +743,10 @@ export const TechMallPage: React.FC = () => {
             <div className="pt-2 space-y-4">
               <div className="flex flex-wrap gap-4 border-b border-paper-300 dark:border-ink-800">
                 {[
-                  { id: 'overview', label: isEn ? 'Overview & TL;DR' : 'Tổng quan & Nguyên lý' },
-                  { id: 'specs', label: isEn ? 'Specifications' : 'Thông số Kỹ thuật' },
-                  { id: 'economy', label: isEn ? 'Economic Impact' : 'Ứng dụng Kinh tế' },
-                  { id: 'pros_cons', label: isEn ? 'Pros & Considerations' : 'Ưu điểm & Lưu ý' },
+                  { id: 'overview', label: tx({ vi: "Tổng quan & Nguyên lý", en: "Overview & TL;DR", zh: "概述与摘要" }) },
+                  { id: 'specs', label: tx({ vi: "Thông số Kỹ thuật", en: "Specifications", zh: "技术规格" }) },
+                  { id: 'economy', label: tx({ vi: "Ứng dụng Kinh tế", en: "Economic Impact", zh: "经济影响" }) },
+                  { id: 'pros_cons', label: tx({ vi: "Ưu điểm & Lưu ý", en: "Pros & Considerations", zh: "优势与注意事项" }) },
                 ].map((t) => (
                   <button
                     key={t.id}
@@ -790,7 +775,7 @@ export const TechMallPage: React.FC = () => {
                   </div>
                   <div className="flex flex-wrap gap-2 pt-1">
                     <span className="text-xs font-semibold text-ink-500">
-                      {isEn ? 'Target Industries:' : 'Ngành ứng dụng chính:'}
+                      {tx({ vi: "Ngành ứng dụng chính:", en: "Target Industries:", zh: "目标行业：" })}
                     </span>
                     {(isEn ? activeProduct.industriesEn : activeProduct.industriesVi).map((ind) => (
                       <span
@@ -834,7 +819,7 @@ export const TechMallPage: React.FC = () => {
                   <div className="p-4 rounded-xl border border-emerald-500/30 bg-emerald-50/50 dark:bg-emerald-950/20 space-y-2">
                     <div className="font-bold text-emerald-800 dark:text-emerald-300 flex items-center gap-1.5">
                       <CheckCircle2 className="w-4 h-4" />
-                      {isEn ? 'Key Strengths' : 'Ưu điểm Nổi bật'}
+                      {tx({ vi: "Ưu điểm Nổi bật", en: "Key Strengths", zh: "核心优势" })}
                     </div>
                     <ul className="space-y-1.5 text-ink-700 dark:text-ink-300">
                       {(isEn ? activeProduct.prosEn : activeProduct.prosVi).map((item) => (
@@ -849,7 +834,7 @@ export const TechMallPage: React.FC = () => {
                   <div className="p-4 rounded-xl border border-amber-500/30 bg-amber-50/50 dark:bg-amber-950/20 space-y-2">
                     <div className="font-bold text-amber-800 dark:text-amber-300 flex items-center gap-1.5">
                       <ShieldAlert className="w-4 h-4" />
-                      {isEn ? 'Deployment Considerations' : 'Rào cản & Lưu ý'}
+                      {tx({ vi: "Rào cản & Lưu ý", en: "Deployment Considerations", zh: "部署注意事项" })}
                     </div>
                     <ul className="space-y-1.5 text-ink-700 dark:text-ink-300">
                       {(isEn ? activeProduct.considerationsEn : activeProduct.considerationsVi).map((item) => (
@@ -870,7 +855,7 @@ export const TechMallPage: React.FC = () => {
         {relatedItems.length > 0 && (
           <section className="space-y-4">
             <h2 className="font-serif text-xl font-bold">
-              {isEn ? 'Related Technologies in This Category' : 'Công nghệ cùng Ngành hàng'}
+              {tx({ vi: "Công nghệ cùng Ngành hàng", en: "Related Technologies in This Category", zh: "同类相关技术" })}
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {relatedItems.map((rel) => (
@@ -898,7 +883,7 @@ export const TechMallPage: React.FC = () => {
         <section className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-6 space-y-4">
           <h2 className="font-serif text-lg font-bold flex items-center gap-2">
             <HelpCircle className="w-5 h-5 text-[#146EBE]" />
-            {isEn ? 'Frequently Asked Questions (AEO)' : 'Câu hỏi thường gặp (AEO)'}
+            {tx({ vi: "Câu hỏi thường gặp (AEO)", en: "Frequently Asked Questions (AEO)", zh: "常见问题 (AEO)" })}
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {buildProductFaqs(activeProduct, isEn).map((faq) => (
@@ -928,7 +913,7 @@ export const TechMallPage: React.FC = () => {
         <div className="space-y-2">
           <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full">
             <Cpu className="w-3.5 h-3.5 text-amber-300" />
-            {isEn ? 'VNE Tech Mall • Discovery & Reference' : 'VNE Tech Mall • Tra cứu Công nghệ 0đ'}
+            {tx({ vi: "VNE Tech Mall • Tra cứu Công nghệ 0đ", en: "VNE Tech Mall • Discovery & Reference", zh: "VNE Tech Mall • 发现与参考" })}
           </div>
           <h1 className="font-serif text-2xl sm:text-3xl font-bold">
             {isEn
@@ -936,9 +921,7 @@ export const TechMallPage: React.FC = () => {
               : `Sàn Công nghệ: Phần cứng Thương mại & Giải pháp Hạ tầng (${products.length})`}
           </h1>
           <p className="text-xs sm:text-sm text-white/85 max-w-2xl leading-relaxed">
-            {isEn
-              ? 'Browse commercialized hardware (Drones, Robotics, Hardware Wallets, 3D Printers) and core digital solutions (DLT, Quantum, Cloud, Zero Trust) in an e-commerce catalog — click "Explore Reference" to visit official vendor documentation.'
-              : 'Khám phá các thiết bị phần cứng đã thương mại hóa (Flycam, Robot, Ví cứng Blockchain, Máy in 3D...) và công nghệ giải pháp (Sổ cái phân tán, Lượng tử, Đám mây, Zero Trust...) theo trải nghiệm sàn TMĐT — bấm "Xem thêm" để truy cập nguồn tham khảo chính thức.'}
+            {tx({ vi: "Khám phá các thiết bị phần cứng đã thương mại hóa (Flycam, Robot, Ví cứng Blockchain, Máy in 3D...) và công nghệ giải pháp (Sổ cái phân tán, Lượng tử, Đám mây, Zero Trust...) theo trải nghiệm sàn TMĐT — bấm \"Xem thêm\" để truy cập nguồn tham khảo chính thức.", en: "Browse commercialized hardware (Drones, Robotics, Hardware Wallets, 3D Printers) and core digital solutions (DLT, Quantum, Cloud, Zero Trust) in an e-commerce catalog — click \"Explore Reference\" to visit official vendor documentation.", zh: "在电商目录中浏览商业化硬件（无人机、机器人、硬件钱包、3D打印机）和核心数字解决方案（分布式账本、量子计算、云、零信任）——点击“探索参考”访问官方供应商文档。" })}
           </p>
         </div>
 
@@ -949,7 +932,7 @@ export const TechMallPage: React.FC = () => {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder={isEn ? 'Search Flycam, Robot, Zero Trust...' : 'Tìm Flycam, Robot, Ví cứng, Lượng tử...'}
+              placeholder={tx({ vi: "Tìm Flycam, Robot, Ví cứng, Lượng tử...", en: "Search Flycam, Robot, Zero Trust...", zh: "搜索无人机、机器人、零信任..." })}
               className="w-full pl-10 pr-3 py-2.5 rounded-xl bg-white text-ink-900 text-xs sm:text-sm focus:outline-none"
             />
           </div>
@@ -991,7 +974,7 @@ export const TechMallPage: React.FC = () => {
             }`}
           >
             <Layers className="w-4 h-4" />
-            <span>{isEn ? 'All Tech' : 'Tất cả'}</span>
+            <span>{tx({ vi: "Tất cả", en: "All Tech", zh: "全部技术" })}</span>
           </button>
 
           {TECH_CATEGORIES.map((cat) => {
@@ -1025,7 +1008,7 @@ export const TechMallPage: React.FC = () => {
           <div className="flex items-center justify-between border-b border-paper-200 dark:border-ink-800 pb-3">
             <span className="font-bold text-sm flex items-center gap-2">
               <Filter className="w-4 h-4 text-[#146EBE]" />
-              {isEn ? 'Tech Mall Filters' : 'Bộ lọc Sàn Công nghệ'}
+              {tx({ vi: "Bộ lọc Sàn Công nghệ", en: "Tech Mall Filters", zh: "科技商城筛选器" })}
             </span>
             {(division !== 'all' || category !== 'all' || maturityFilter !== 'all' || costFilter !== 'all') && (
               <button
@@ -1039,7 +1022,7 @@ export const TechMallPage: React.FC = () => {
                 }}
                 className="text-[11px] font-bold text-[#146EBE] hover:underline"
               >
-                {isEn ? 'Reset' : 'Đặt lại'}
+                {tx({ vi: "Đặt lại", en: "Reset", zh: "重置" })}
               </button>
             )}
           </div>
@@ -1047,13 +1030,13 @@ export const TechMallPage: React.FC = () => {
           {/* Division Filter */}
           <div className="space-y-2">
             <div className="text-xs font-bold uppercase tracking-wider text-ink-500">
-              {isEn ? 'Division' : 'Phân khu'}
+              {tx({ vi: "Phân khu", en: "Division", zh: "分区" })}
             </div>
             <div className="space-y-1">
               {[
-                { id: 'all', label: isEn ? 'All Divisions' : 'Tất cả Phân khu' },
-                { id: 'hardware', label: isEn ? 'Commercial Hardware' : 'Phần cứng Thương mại hóa' },
-                { id: 'solution', label: isEn ? 'Tech Solutions & Infra' : 'Công nghệ Giải pháp & Hạ tầng' },
+                { id: 'all', label: tx({ vi: "Tất cả Phân khu", en: "All Divisions", zh: "所有分区" }) },
+                { id: 'hardware', label: tx({ vi: "Phần cứng Thương mại hóa", en: "Commercial Hardware", zh: "商业硬件" }) },
+                { id: 'solution', label: tx({ vi: "Công nghệ Giải pháp & Hạ tầng", en: "Tech Solutions & Infra", zh: "技术方案与基础设施" }) },
               ].map((opt) => (
                 <button
                   key={opt.id}
@@ -1081,7 +1064,7 @@ export const TechMallPage: React.FC = () => {
           {/* Category Filter */}
           <div className="space-y-2 pt-2 border-t border-paper-200 dark:border-ink-800">
             <div className="text-xs font-bold uppercase tracking-wider text-ink-500">
-              {isEn ? 'Categories' : 'Ngành hàng Công nghệ'}
+              {tx({ vi: "Ngành hàng Công nghệ", en: "Categories", zh: "技术品类" })}
             </div>
             <div className="space-y-1">
               <button
@@ -1091,7 +1074,7 @@ export const TechMallPage: React.FC = () => {
                   category === 'all' ? 'bg-[#146EBE] text-white font-bold' : 'hover:bg-paper-100 dark:hover:bg-ink-800'
                 }`}
               >
-                <span>{isEn ? 'All Categories' : 'Tất cả ngành hàng'}</span>
+                <span>{tx({ vi: "Tất cả ngành hàng", en: "All Categories", zh: "所有品类" })}</span>
                 <span className="tabular-nums opacity-75">{products.length}</span>
               </button>
               {visibleCategories.map((cat) => (
@@ -1115,7 +1098,7 @@ export const TechMallPage: React.FC = () => {
           {/* Maturity Filter */}
           <div className="space-y-2 pt-2 border-t border-paper-200 dark:border-ink-800">
             <div className="text-xs font-bold uppercase tracking-wider text-ink-500">
-              {isEn ? 'Commercial Readiness' : 'Mức độ Phổ cập'}
+              {tx({ vi: "Mức độ Phổ cập", en: "Commercial Readiness", zh: "商业就绪度" })}
             </div>
             <div className="space-y-1">
               <button
@@ -1125,7 +1108,7 @@ export const TechMallPage: React.FC = () => {
                   maturityFilter === 'all' ? 'bg-[#146EBE]/10 text-[#146EBE] font-bold' : 'hover:bg-paper-100 dark:hover:bg-ink-800'
                 }`}
               >
-                {isEn ? 'All Levels' : 'Tất cả mức độ'}
+                {tx({ vi: "Tất cả mức độ", en: "All Levels", zh: "所有级别" })}
               </button>
               {(['mass', 'enterprise', 'frontier'] as TechMaturity[]).map((m) => (
                 <button
@@ -1145,7 +1128,7 @@ export const TechMallPage: React.FC = () => {
           {/* Cost Model Filter */}
           <div className="space-y-2 pt-2 border-t border-paper-200 dark:border-ink-800">
             <div className="text-xs font-bold uppercase tracking-wider text-ink-500">
-              {isEn ? 'Commercial Model' : 'Mô hình Chi phí'}
+              {tx({ vi: "Mô hình Chi phí", en: "Commercial Model", zh: "商业模式" })}
             </div>
             <div className="space-y-1">
               <button
@@ -1155,7 +1138,7 @@ export const TechMallPage: React.FC = () => {
                   costFilter === 'all' ? 'bg-[#146EBE]/10 text-[#146EBE] font-bold' : 'hover:bg-paper-100 dark:hover:bg-ink-800'
                 }`}
               >
-                {isEn ? 'All Models' : 'Tất cả mô hình'}
+                {tx({ vi: "Tất cả mô hình", en: "All Models", zh: "所有模式" })}
               </button>
               {(['consumer_hardware', 'open_source', 'cloud_payg', 'enterprise_saas'] as TechCostModel[]).map((c) => (
                 <button
@@ -1211,12 +1194,12 @@ export const TechMallPage: React.FC = () => {
 
             <div className="flex flex-wrap items-center gap-2">
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-ink-500 mr-1">{isEn ? 'Sort:' : 'Sắp xếp:'}</span>
+                <span className="text-ink-500 mr-1">{tx({ vi: "Sắp xếp:", en: "Sort:", zh: "排序：" })}</span>
                 {[
-                  { id: 'featured', label: isEn ? 'Featured' : 'Nổi bật' },
-                  { id: 'score_desc', label: isEn ? 'Top Rated' : 'Điểm cao nhất' },
-                  { id: 'newest', label: isEn ? 'Newest' : 'Mới nhất' },
-                  { id: 'title_az', label: isEn ? 'Name A–Z' : 'Tên A–Z' },
+                  { id: 'featured', label: tx({ vi: "Nổi bật", en: "Featured", zh: "精选" }) },
+                  { id: 'score_desc', label: tx({ vi: "Điểm cao nhất", en: "Top Rated", zh: "评分最高" }) },
+                  { id: 'newest', label: tx({ vi: "Mới nhất", en: "Newest", zh: "最新" }) },
+                  { id: 'title_az', label: tx({ vi: "Tên A–Z", en: "Name A–Z", zh: "名称 A–Z" }) },
                 ].map((s) => (
                   <button
                     key={s.id}
@@ -1259,10 +1242,10 @@ export const TechMallPage: React.FC = () => {
             <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-12 text-center space-y-2">
               <Search className="w-10 h-10 mx-auto text-ink-400" />
               <div className="text-sm font-bold text-ink-800 dark:text-paper-100">
-                {isEn ? 'No matching technology found' : 'Không tìm thấy công nghệ phù hợp'}
+                {tx({ vi: "Không tìm thấy công nghệ phù hợp", en: "No matching technology found", zh: "未找到匹配的技术" })}
               </div>
               <p className="text-xs text-ink-500">
-                {isEn ? 'Try clearing filters or using another keyword.' : 'Hãy thử bỏ bộ lọc hoặc tìm bằng từ khóa khác.'}
+                {tx({ vi: "Hãy thử bỏ bộ lọc hoặc tìm bằng từ khóa khác.", en: "Try clearing filters or using another keyword.", zh: "请尝试清除筛选条件或使用其他关键词。" })}
               </p>
             </div>
           ) : viewMode === 'grid' ? (
@@ -1328,8 +1311,8 @@ export const TechMallPage: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => toggleCompare(item.slug)}
-                          title={isEn ? 'Compare up to 3' : 'So sánh tối đa 3'}
-                          aria-label={isEn ? 'Compare' : 'So sánh'}
+                          title={tx({ vi: "So sánh tối đa 3", en: "Compare up to 3", zh: "最多对比 3 项" })}
+                          aria-label={tx({ vi: "So sánh", en: "Compare", zh: "对比" })}
                           className={`p-1 rounded-md inline-flex items-center border transition-colors ${
                             isComparing
                               ? 'border-[#146EBE] bg-[#146EBE]/10 text-[#146EBE]'
@@ -1341,8 +1324,8 @@ export const TechMallPage: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => toggleSaved(item.slug)}
-                          title={isEn ? 'Save' : 'Lưu quan tâm'}
-                          aria-label={isEn ? 'Save' : 'Lưu quan tâm'}
+                          title={tx({ vi: "Lưu quan tâm", en: "Save", zh: "收藏" })}
+                          aria-label={tx({ vi: "Lưu quan tâm", en: "Save", zh: "收藏" })}
                           className={`p-1 rounded-md border transition-colors ${
                             isSaved
                               ? 'border-amber-500 bg-amber-500/10 text-amber-600'
@@ -1358,7 +1341,7 @@ export const TechMallPage: React.FC = () => {
                           to={`/san-cong-nghe/${item.slug}/`}
                           className="px-1.5 py-1 rounded-md border border-[#146EBE]/40 text-[#146EBE] dark:text-sky-300 text-[10px] font-bold hover:bg-[#146EBE]/5 whitespace-nowrap"
                         >
-                          {isEn ? 'Info' : 'Chi tiết'}
+                          {tx({ vi: "Chi tiết", en: "Info", zh: "详情" })}
                         </Link>
                         <a
                           href={item.referenceUrl}
@@ -1366,7 +1349,7 @@ export const TechMallPage: React.FC = () => {
                           rel="noopener noreferrer"
                           className="px-2 py-1 rounded-md bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-[10px] font-bold inline-flex items-center gap-0.5 shadow-xs transition-colors whitespace-nowrap"
                         >
-                          <span>{isEn ? 'Visit' : 'Xem thêm'}</span>
+                          <span>{tx({ vi: "Xem thêm", en: "Visit", zh: "访问" })}</span>
                           <ExternalLink className="w-2.5 h-2.5 shrink-0" />
                         </a>
                       </div>
@@ -1391,12 +1374,8 @@ export const TechMallPage: React.FC = () => {
                         }`}
                       >
                         {item.division === 'hardware'
-                          ? isEn
-                            ? 'Hardware'
-                            : 'Phần cứng'
-                          : isEn
-                            ? 'Solution'
-                            : 'Giải pháp'}
+                          ? tx({ vi: "Phần cứng", en: "Hardware", zh: "硬件" })
+                          : tx({ vi: "Giải pháp", en: "Solution", zh: "解决方案" })}
                       </span>
                       <span className="font-bold text-ink-500">{item.vendor}</span>
                       <span className="text-amber-500 font-bold inline-flex items-center gap-0.5">
@@ -1422,7 +1401,7 @@ export const TechMallPage: React.FC = () => {
                       to={`/san-cong-nghe/${item.slug}/`}
                       className="px-3.5 py-2 rounded-xl border border-paper-300 dark:border-ink-700 text-xs font-bold hover:border-[#146EBE]"
                     >
-                      {isEn ? 'Details' : 'Chi tiết'}
+                      {tx({ vi: "Chi tiết", en: "Details", zh: "详情" })}
                     </Link>
                     <a
                       href={item.referenceUrl}
@@ -1430,7 +1409,7 @@ export const TechMallPage: React.FC = () => {
                       rel="noopener noreferrer"
                       className="px-4 py-2 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-bold inline-flex items-center gap-1.5"
                     >
-                      <span>{isEn ? 'Explore Reference' : 'Xem thêm'}</span>
+                      <span>{tx({ vi: "Xem thêm", en: "Explore Reference", zh: "查看参考" })}</span>
                       <ExternalLink className="w-3.5 h-3.5" />
                     </a>
                   </div>
@@ -1454,7 +1433,7 @@ export const TechMallPage: React.FC = () => {
                   onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                   className="px-3 py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 font-semibold disabled:opacity-40 hover:border-[#146EBE]"
                 >
-                  {isEn ? '← Prev' : '← Trước'}
+                  {tx({ vi: "← Trước", en: "← Prev", zh: "← 上一页" })}
                 </button>
                 {Array.from({ length: totalPages }, (_, idx) => idx + 1).map((pageNum) => (
                   <button
@@ -1476,7 +1455,7 @@ export const TechMallPage: React.FC = () => {
                   onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                   className="px-3 py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 font-semibold disabled:opacity-40 hover:border-[#146EBE]"
                 >
-                  {isEn ? 'Next →' : 'Sau →'}
+                  {tx({ vi: "Sau →", en: "Next →", zh: "下一页 →" })}
                 </button>
               </div>
             </div>
@@ -1489,10 +1468,10 @@ export const TechMallPage: React.FC = () => {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-serif text-lg font-bold flex items-center gap-2">
             <HelpCircle className="w-5 h-5 text-[#146EBE]" />
-            {isEn ? 'Frequently Asked Questions — VNE Tech Mall' : 'Câu hỏi thường gặp về Sàn Công nghệ'}
+            {tx({ vi: "Câu hỏi thường gặp về Sàn Công nghệ", en: "Frequently Asked Questions — VNE Tech Mall", zh: "常见问题 — VNE 科技商城" })}
           </h2>
           <span className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
-            {isEn ? 'Curated by VNEconomics Tech Research Desk • T12/2026' : 'Biên tập: VNEconomics Tech Research Desk • Kiểm chứng: T12/2026'}
+            {tx({ vi: "Biên tập: VNEconomics Tech Research Desk • Kiểm chứng: T12/2026", en: "Curated by VNEconomics Tech Research Desk • T12/2026", zh: "由 VNEconomics 技术研究部编辑 • 2026年12月审核" })}
           </span>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -1531,9 +1510,7 @@ export const TechMallPage: React.FC = () => {
                 <div className="text-center py-16 text-xs text-ink-500 space-y-2">
                   <GitCompareArrows className="w-10 h-10 mx-auto text-ink-400" />
                   <p>
-                    {isEn
-                      ? 'Click "+ Compare" on any hardware or solution card to compare up to 3 technologies side by side.'
-                      : 'Hãy bấm "So sánh" trên thẻ sản phẩm hoặc giải pháp để đối chiếu tối đa 3 công nghệ cạnh nhau.'}
+                    {tx({ vi: "Hãy bấm \"So sánh\" trên thẻ sản phẩm hoặc giải pháp để đối chiếu tối đa 3 công nghệ cạnh nhau.", en: "Click \"+ Compare\" on any hardware or solution card to compare up to 3 technologies side by side.", zh: "点击任意硬件或解决方案卡片上的“+ 对比”，即可并排对比最多 3 项技术。" })}
                   </p>
                 </div>
               ) : (
@@ -1542,7 +1519,7 @@ export const TechMallPage: React.FC = () => {
                     <thead>
                       <tr className="border-b border-paper-300 dark:border-ink-800">
                         <th className="text-left p-3 w-36 text-ink-500 font-bold uppercase">
-                          {isEn ? 'Criteria' : 'Tiêu chí'}
+                          {tx({ vi: "Tiêu chí", en: "Criteria", zh: "评估标准" })}
                         </th>
                         {compareItems.map((item) => (
                           <th key={item.slug} className="text-left p-3 align-top min-w-[180px]">
@@ -1567,7 +1544,7 @@ export const TechMallPage: React.FC = () => {
                     </thead>
                     <tbody className="divide-y divide-paper-200 dark:divide-ink-800">
                       <tr>
-                        <td className="p-3 font-semibold text-ink-500">{isEn ? 'Vendor' : 'Hãng / Tổ chức'}</td>
+                        <td className="p-3 font-semibold text-ink-500">{tx({ vi: "Hãng / Tổ chức", en: "Vendor", zh: "供应商 / 机构" })}</td>
                         {compareItems.map((item) => (
                           <td key={item.slug} className="p-3 font-bold">
                             {item.vendor}
@@ -1575,7 +1552,7 @@ export const TechMallPage: React.FC = () => {
                         ))}
                       </tr>
                       <tr>
-                        <td className="p-3 font-semibold text-ink-500">{isEn ? 'Readiness' : 'Mức độ phổ cập'}</td>
+                        <td className="p-3 font-semibold text-ink-500">{tx({ vi: "Mức độ phổ cập", en: "Readiness", zh: "普及程度" })}</td>
                         {compareItems.map((item) => (
                           <td key={item.slug} className="p-3">
                             {TECH_MATURITY_LABELS[isEn ? 'en' : 'vi'][item.maturity]}
@@ -1583,7 +1560,7 @@ export const TechMallPage: React.FC = () => {
                         ))}
                       </tr>
                       <tr>
-                        <td className="p-3 font-semibold text-ink-500">{isEn ? 'VNE Score' : 'Điểm VNE'}</td>
+                        <td className="p-3 font-semibold text-ink-500">{tx({ vi: "Điểm VNE", en: "VNE Score", zh: "VNE 评分" })}</td>
                         {compareItems.map((item) => (
                           <td key={item.slug} className="p-3 font-bold text-amber-600 tabular-nums">
                             {getAverageScore(item)} / 10
@@ -1591,7 +1568,7 @@ export const TechMallPage: React.FC = () => {
                         ))}
                       </tr>
                       <tr>
-                        <td className="p-3 font-semibold text-ink-500">{isEn ? 'Price / Model' : 'Giá / Mô hình'}</td>
+                        <td className="p-3 font-semibold text-ink-500">{tx({ vi: "Giá / Mô hình", en: "Price / Model", zh: "价格 / 模型" })}</td>
                         {compareItems.map((item) => (
                           <td key={item.slug} className="p-3 font-semibold text-[#146EBE]">
                             {isEn ? item.priceNoteEn : item.priceNoteVi}
@@ -1599,7 +1576,7 @@ export const TechMallPage: React.FC = () => {
                         ))}
                       </tr>
                       <tr>
-                        <td className="p-3 font-semibold text-ink-500">{isEn ? 'Key Specs' : 'Thông số nổi bật'}</td>
+                        <td className="p-3 font-semibold text-ink-500">{tx({ vi: "Thông số nổi bật", en: "Key Specs", zh: "核心参数" })}</td>
                         {compareItems.map((item) => (
                           <td key={item.slug} className="p-3">
                             <ul className="space-y-1">
@@ -1614,7 +1591,7 @@ export const TechMallPage: React.FC = () => {
                         ))}
                       </tr>
                       <tr>
-                        <td className="p-3 font-semibold text-ink-500">{isEn ? 'Reference' : 'Nguồn tham khảo'}</td>
+                        <td className="p-3 font-semibold text-ink-500">{tx({ vi: "Nguồn tham khảo", en: "Reference", zh: "参考来源" })}</td>
                         {compareItems.map((item) => (
                           <td key={item.slug} className="p-3">
                             <a
@@ -1623,7 +1600,7 @@ export const TechMallPage: React.FC = () => {
                               rel="noopener noreferrer"
                               className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#146EBE] text-white font-bold"
                             >
-                              {isEn ? 'Explore' : 'Xem thêm'} <ExternalLink className="w-3 h-3" />
+                              {tx({ vi: "Xem thêm", en: "Explore", zh: "探索" })} <ExternalLink className="w-3 h-3" />
                             </a>
                           </td>
                         ))}
@@ -1660,9 +1637,7 @@ export const TechMallPage: React.FC = () => {
                 <div className="text-center py-12 text-xs text-ink-500 space-y-2">
                   <Bookmark className="w-10 h-10 mx-auto text-ink-400" />
                   <p>
-                    {isEn
-                      ? 'Your saved list is empty. Bookmark any hardware or solution to revisit later.'
-                      : 'Danh sách quan tâm đang trống. Hãy lưu lại các công nghệ bạn muốn nghiên cứu sau.'}
+                    {tx({ vi: "Danh sách quan tâm đang trống. Hãy lưu lại các công nghệ bạn muốn nghiên cứu sau.", en: "Your saved list is empty. Bookmark any hardware or solution to revisit later.", zh: "您的收藏夹为空。请收藏任意硬件或解决方案以便稍后查看。" })}
                   </p>
                 </div>
               ) : (
