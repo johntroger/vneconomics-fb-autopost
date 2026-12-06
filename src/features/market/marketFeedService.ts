@@ -357,7 +357,7 @@ function saveCachedMarketBundle(bundle: MarketBundle): void {
 }
 
 async function fetchDirectPublicFallback(): Promise<MarketBundle> {
-  const next: MarketBundle = JSON.parse(JSON.stringify(getCachedMarketBundle())) as MarketBundle;
+  const next: MarketBundle = structuredClone(getCachedMarketBundle());
   const symbols = encodeURIComponent(
     JSON.stringify(['BTCUSDT', 'ETHUSDT', 'ADAUSDT', 'SOLUSDT', 'BNBUSDT', 'XRPUSDT', 'PAXGUSDT']),
   );

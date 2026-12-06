@@ -191,11 +191,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onSuccess
             {mode === 'register' && (
               <>
                 <div>
-                  <label className="block text-xs font-semibold text-ink-700 dark:text-ink-300 mb-1">
+                  <label htmlFor="auth-display-name" className="block text-xs font-semibold text-ink-700 dark:text-ink-300 mb-1">
                     {isEn ? 'Display Name' : 'Họ và tên hiển thị'}
                   </label>
                   <input
+                    id="auth-display-name"
+                    name="name"
                     type="text"
+                    autoComplete="name"
                     value={displayName}
                     onChange={(e) => setDisplayName(e.target.value)}
                     placeholder={isEn ? 'e.g., Alex Nguyen' : 'VD: Nguyễn Minh Anh'}
@@ -222,11 +225,16 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onSuccess
             )}
 
             <div>
-              <label className="block text-xs font-semibold text-ink-700 dark:text-ink-300 mb-1">Email</label>
+              <label htmlFor="auth-email" className="block text-xs font-semibold text-ink-700 dark:text-ink-300 mb-1">Email</label>
               <div className="relative">
                 <Mail className="w-4 h-4 text-ink-400 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
+                  id="auth-email"
+                  name="email"
                   type="email"
+                  autoComplete="username"
+                  spellCheck={false}
+                  required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="name@university.edu"
@@ -236,13 +244,17 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onSuccess
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-ink-700 dark:text-ink-300 mb-1">
+              <label htmlFor="auth-password" className="block text-xs font-semibold text-ink-700 dark:text-ink-300 mb-1">
                 {isEn ? 'Password' : 'Mật khẩu'}
               </label>
               <div className="relative">
                 <Lock className="w-4 h-4 text-ink-400 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
+                  id="auth-password"
+                  name="password"
                   type="password"
+                  autoComplete={mode === 'register' ? 'new-password' : 'current-password'}
+                  required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder={isEn ? 'Minimum 6 characters' : 'Tối thiểu 6 ký tự'}

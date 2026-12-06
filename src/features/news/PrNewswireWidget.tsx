@@ -39,7 +39,7 @@ export const PrNewswireWidget: React.FC<PrNewswireWidgetProps> = ({ mode }) => {
     // Clear previous scripts & container markup cleanly on re-mount / StrictMode
     document.querySelectorAll(`script[data-vne-prn="${mode}"]`).forEach((el) => el.remove());
     if (containerRef.current) {
-      containerRef.current.innerHTML = '';
+      containerRef.current.replaceChildren();
     }
 
     const script = document.createElement('script');

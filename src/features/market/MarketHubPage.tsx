@@ -169,7 +169,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
     if (activeType !== 'gold') return;
     const container = document.getElementById('gia-vang-viet-nam');
     if (!container) return;
-    container.innerHTML = '';
+    container.replaceChildren();
     const script = document.createElement('script');
     script.src = `https://cls.giavangvietnam.com/js/widget.js?t=${Date.now()}`;
     script.async = true;
