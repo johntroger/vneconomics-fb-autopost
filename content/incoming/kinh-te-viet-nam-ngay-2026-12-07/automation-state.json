@@ -1,0 +1,32 @@
+{
+  "period_key": "2026-12-07",
+  "stage": "ready",
+  "cutoff": "2026-12-07T08:20:00+07:00",
+  "coverage_from": "2026-12-06T08:20:00+07:00",
+  "quota_checked": true,
+  "backfill": false,
+  "source_observations": {
+    "vcb": {
+      "xml_timestamp": "12/7/2026 8:18:31 AM",
+      "cash_buy": 25870,
+      "transfer_buy": 25900,
+      "sell": 26280
+    },
+    "oil": {
+      "observed_at": "2026-12-07T06:58:00+07:00",
+      "brent_feb_2027": 91.42,
+      "wti_jan_2027": 82.98
+    },
+    "gold": {
+      "basis": "VTC News early-morning reference, not independently confirmed executable dealer quote",
+      "reported_at": "2026-12-07T06:00:00+07:00",
+      "sjc_buy_million_vnd": 134,
+      "sjc_sell_million_vnd": 138
+    }
+  },
+  "next_step": "Commit this package, push main, then verify three public payloads and image over HTTP.",
+  "validation": {
+    "pipeline": true,
+    "tests_passed": 15
+  }
+}

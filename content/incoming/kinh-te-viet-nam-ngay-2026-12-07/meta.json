@@ -1,0 +1,505 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "kinh-te-viet-nam-ngay-2026-12-07",
+  "pillar_slug": "tin-kinh-te-viet-nam",
+  "published_at": "2026-12-07T08:20:00+07:00",
+  "reading_minutes": 6,
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-07",
+    "period_range": {
+      "from": "2026-12-07",
+      "to": "2026-12-07"
+    },
+    "focus_tags": [
+      "chung-khoan-bds",
+      "tien-te-ngan-hang",
+      "lam-phat-gia-ca",
+      "doanh-nghiep-chinh-sach"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "VN-Index, đóng cửa 04/12",
+          "en": "VN-Index, 4 Dec close",
+          "zh": "VN指数，12月4日收盘"
+        },
+        "value": "1,659.55",
+        "change": {
+          "vi": "+0,59% so với phiên trước",
+          "en": "+0.59% vs previous session",
+          "zh": "较前一交易日上涨0.59%"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "Vàng SJC, tham chiếu sáng 07/12",
+          "en": "SJC gold, 7 Dec morning reference",
+          "zh": "SJC黄金，12月7日早间参考价"
+        },
+        "value": "138M VND",
+        "change": {
+          "vi": "Triệu đồng/lượng: mua 134, bán 138",
+          "en": "Million VND/tael: buy 134, sell 138",
+          "zh": "百万越南盾／越南两：买入134，卖出138"
+        }
+      },
+      {
+        "label": {
+          "vi": "USD Vietcombank, bán ra",
+          "en": "USD, Vietcombank sell",
+          "zh": "美元，越南外贸银行卖出价"
+        },
+        "value": "26,280 VND",
+        "change": {
+          "vi": "XML 08:18 ngày 07/12",
+          "en": "XML, 08:18 on 7 Dec",
+          "zh": "12月7日08:18的XML数据"
+        }
+      },
+      {
+        "label": {
+          "vi": "E10 RON95-III, giá tối đa",
+          "en": "E10 RON95-III, maximum price",
+          "zh": "E10 RON95-III最高售价"
+        },
+        "value": "18,582 VND/L",
+        "change": {
+          "vi": "-474 đồng/lít từ 03/12",
+          "en": "-474 VND/litre from 3 Dec",
+          "zh": "12月3日起每升下调474越南盾"
+        },
+        "trend": "down"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "bien-dong-chi-so-phien-04-12-2026",
+      "type": "bar",
+      "title": {
+        "vi": "Phiên 04/12: Các chỉ số chứng khoán cùng tăng",
+        "en": "4 December: Stock Indices Advance",
+        "zh": "12月4日：主要股指上涨"
+      },
+      "subtitle": {
+        "vi": "So với phiên trước; giá đóng cửa gần nhất trước kỳ nghỉ cuối tuần.",
+        "en": "Versus the previous session; latest close before the weekend.",
+        "zh": "较前一交易日；周末前最近收盘数据。"
+      },
+      "unit": {
+        "vi": "% thay đổi",
+        "en": "% change",
+        "zh": "涨幅（%）"
+      },
+      "x_labels": {
+        "vi": [
+          "VN-Index",
+          "VN30-Index",
+          "HNX-Index"
+        ],
+        "en": [
+          "VN-Index",
+          "VN30-Index",
+          "HNX-Index"
+        ],
+        "zh": [
+          "VN指数",
+          "VN30指数",
+          "HNX指数"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Thay đổi so với phiên trước",
+            "en": "Change vs previous session",
+            "zh": "较前一交易日变化"
+          },
+          "style": "bar",
+          "axis": "left",
+          "values": [
+            0.59,
+            0.78,
+            0.37
+          ]
+        }
+      ],
+      "source": {
+        "vi": "TVC Invest, tổng kết phiên 04/12/2026; đối chiếu bản tin VNDIRECT cùng ngày.",
+        "en": "TVC Invest, 4 December 2026 session recap; cross-checked against VNDIRECT.",
+        "zh": "TVC Invest于2026年12月4日的收盘综述，并与VNDIRECT同日报告核对。"
+      },
+      "as_of": "2026-12-04"
+    },
+    {
+      "id": "gao-xuat-khau-11-thang-2026",
+      "type": "bar",
+      "title": {
+        "vi": "Gạo xuất khẩu: Lượng tăng nhẹ, giá trị giảm",
+        "en": "Rice Exports: Volume Up Slightly, Value Down",
+        "zh": "大米出口：数量小幅增长，金额下降"
+      },
+      "subtitle": {
+        "vi": "Lũy kế 11 tháng 2026 so với cùng kỳ; số ước tính được TTXVN dẫn ngày 06/12.",
+        "en": "January–November 2026 vs a year earlier; estimates reported by VNA on 6 December.",
+        "zh": "2026年前11个月同比；越通社12月6日报道的估算数据。"
+      },
+      "unit": {
+        "vi": "% so với cùng kỳ",
+        "en": "% year on year",
+        "zh": "同比变化（%）"
+      },
+      "x_labels": {
+        "vi": [
+          "Khối lượng",
+          "Giá trị",
+          "Giá bình quân"
+        ],
+        "en": [
+          "Volume",
+          "Value",
+          "Average price"
+        ],
+        "zh": [
+          "出口数量",
+          "出口金额",
+          "平均价格"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Thay đổi so với cùng kỳ",
+            "en": "Year-on-year change",
+            "zh": "同比变化"
+          },
+          "values": [
+            0.4,
+            -4.6,
+            -4.9
+          ]
+        }
+      ],
+      "source": {
+        "vi": "Bộ Nông nghiệp và Môi trường, theo TTXVN/VietnamPlus ngày 06/12/2026.",
+        "en": "Ministry of Agriculture and Environment, as reported by VNA/VietnamPlus on 6 December 2026.",
+        "zh": "农业与环境部数据，越通社／VietnamPlus于2026年12月6日报道。"
+      },
+      "as_of": "2026-11-30"
+    }
+  ],
+  "title": {
+    "vi": "Kinh tế Việt Nam 07/12: Vàng giữ giá, xuất khẩu gạo chịu sức ép",
+    "en": "Vietnam, 7 December: Gold Holds, Rice Exports Face Price Pressure",
+    "zh": "越南经济12月7日：金价持稳，大米出口面临价格压力"
+  },
+  "excerpt": {
+    "vi": "Trước giờ mở cửa đầu tuần: chứng khoán, vàng, USD, xăng dầu và những chuyển động 24 giờ qua về xuất khẩu gạo, tiêu dùng, hoàn thuế và Long Thành.",
+    "en": "Before the new trading week: stocks, gold, USD and fuel, alongside the past day’s reporting on rice exports, consumption, tax refunds and Long Thanh.",
+    "zh": "新一周开市前速览：股市、黄金、美元与成品油，以及过去24小时关于大米出口、消费、退税和隆城的报道。"
+  },
+  "tldr": {
+    "vi": "SJC tham chiếu 134–138 triệu đồng/lượng; USD Vietcombank bán 26.280 đồng lúc 08:18. VN-Index bước vào tuần mới từ mốc đóng cửa 04/12 là 1.659,55 điểm. Dầu Brent 91,42 USD/thùng lúc 06:58. Báo cáo ngày 06/12 cho thấy giá gạo xuất khẩu bình quân 11 tháng giảm 4,9%; tin hoàn thuế tự động và lấy ý kiến đề án Long Thành đáng theo dõi.",
+    "en": "SJC’s morning reference is VND 134–138 million per tael; Vietcombank sells USD at VND 26,280 at 08:18. The VN-Index starts the week from its 4 December close of 1,659.55. Brent was USD 91.42 at 06:58. Reporting on 6 December highlights a 4.9% fall in average rice export prices over January–November, planned automated tax refunds and a Long Thanh consultation.",
+    "zh": "SJC早间参考买卖价为每越南两1.34亿至1.38亿越南盾；08:18越南外贸银行美元卖出价26,280越南盾。VN指数上周五收于1,659.55点。06:58布伦特原油报每桶91.42美元。12月6日报道显示前11个月大米平均出口价下降4.9%；自动退税计划和隆城方案征求意见值得关注。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Kinh tế Việt Nam 07/12: Vàng, chứng khoán, USD và giá gạo",
+      "en": "Vietnam, 7 December: Gold, Stocks, FX and Rice Export Prices",
+      "zh": "12月7日越南经济：黄金、股市、汇率与大米出口价格"
+    },
+    "description": {
+      "vi": "Bản tin sáng 07/12/2026: chứng khoán, vàng SJC, tỷ giá USD, xăng dầu; tin 24 giờ về xuất khẩu gạo, tiêu dùng, hoàn thuế và Long Thành.",
+      "en": "Vietnam morning briefing, 7 December 2026: stocks, SJC gold, USD, oil and fuel, plus rice exports, consumption, tax refunds and Long Thanh.",
+      "zh": "2026年12月7日越南晨间简报：股市、SJC黄金、美元、原油与成品油，以及大米出口、消费、退税和隆城最新消息。"
+    }
+  },
+  "featured_image": {
+    "file": "kinh-te-viet-nam-ngay-2026-12-07-cover.png",
+    "alt": {
+      "vi": "Minh họa khái niệm đô thị, cầu và cảng hàng hóa cho bản tin kinh tế Việt Nam.",
+      "en": "Conceptual illustration of a city, bridge and cargo port for a Vietnam economy briefing.",
+      "zh": "越南经济简报的城市、桥梁与货运港口概念插图。"
+    },
+    "caption": {
+      "vi": "Minh họa đồ họa: VNEconomics; không mô tả một dự án thực tế và không chứa số liệu.",
+      "en": "Graphic illustration by VNEconomics; not a depiction of an actual project and contains no data.",
+      "zh": "VNEconomics绘制的概念插图，不代表实际项目，也不包含统计数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Giá vàng và tỷ giá được đọc theo chiều nào?",
+        "a": "Mua vào là doanh nghiệp hoặc ngân hàng mua từ khách hàng; bán ra là họ bán cho khách hàng. Một lượng vàng Việt Nam tương đương 37,5 gram."
+      }
+    ],
+    "en": [
+      {
+        "q": "Whose perspective do buying and selling quotes use?",
+        "a": "Buying means the dealer or bank buys from the customer; selling means it sells to the customer. One Vietnamese gold tael equals 37.5 grams."
+      }
+    ],
+    "zh": [
+      {
+        "q": "买入价和卖出价采用谁的视角？",
+        "a": "买入是商家或银行向客户买入；卖出是向客户出售。一越南两黄金等于37.5克。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Tổng kết phiên 04/12/2026",
+        "publisher": "TVC Invest",
+        "url": "https://www.tvcinvest.vn/bai-viet/tong-ket-phien-04-12-2026",
+        "accessed_at": "2026-12-07",
+        "published_at": "2026-12-04"
+      },
+      {
+        "title": "Giá vàng 07/12: Trụ vững trên ngưỡng cao",
+        "publisher": "VTC News",
+        "url": "https://vtcnews.vn/gia-vang-hom-nay-7-12-tru-vung-tren-nguong-cao-ar1055787.html",
+        "accessed_at": "2026-12-07",
+        "published_at": "2026-12-07"
+      },
+      {
+        "title": "Bảng tỷ giá XML, 08:18 ngày 07/12",
+        "publisher": "Vietcombank",
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "accessed_at": "2026-12-07"
+      },
+      {
+        "title": "Giá xăng tiếp tục giảm",
+        "publisher": "Báo Điện tử Chính phủ",
+        "url": "https://baochinhphu.vn/gia-xang-tiep-tuc-giam-102261203144649191.htm",
+        "accessed_at": "2026-12-07",
+        "published_at": "2026-12-03"
+      },
+      {
+        "title": "Giá dầu ít biến động khi rủi ro xung đột đối trọng nguồn cung",
+        "publisher": "TTXVN / VietnamPlus",
+        "url": "https://www.vietnamplus.vn/gia-dau-tho-it-bien-dong-khi-rui-ro-xung-dot-doi-trong-da-phuc-hoi-nguon-cung-post1152812.vnp",
+        "accessed_at": "2026-12-07",
+        "published_at": "2026-12-07"
+      },
+      {
+        "title": "Giá xuất khẩu gạo của Việt Nam giảm gần 5%",
+        "publisher": "TTXVN / VietnamPlus",
+        "url": "https://www.vietnamplus.vn/gia-xuat-khau-gao-cua-viet-nam-giam-gan-5-post1152734.vnp",
+        "accessed_at": "2026-12-07",
+        "published_at": "2026-12-06"
+      },
+      {
+        "title": "Bán lẻ và dịch vụ tiêu dùng tăng 13,9%",
+        "publisher": "TTXVN / VietnamPlus",
+        "url": "https://www.vietnamplus.vn/tong-muc-ban-le-hang-hoa-va-doanh-thu-dich-vu-tieu-dung-tang-139-post1152721.vnp",
+        "accessed_at": "2026-12-07",
+        "published_at": "2026-12-06"
+      },
+      {
+        "title": "Hoàn thuế tự động mở đường cho quản lý thuế bằng dữ liệu",
+        "publisher": "TTXVN / VietnamPlus",
+        "url": "https://www.vietnamplus.vn/hoan-thue-tu-dong-mo-duong-cho-quan-ly-thue-bang-du-lieu-post1152709.vnp",
+        "accessed_at": "2026-12-07",
+        "published_at": "2026-12-06"
+      },
+      {
+        "title": "Lấy ý kiến đề án đơn vị hành chính gắn với Long Thành",
+        "publisher": "TTXVN / VietnamPlus",
+        "url": "https://www.vietnamplus.vn/lay-y-kien-viec-lap-don-vi-hanh-chinh-gan-voi-khu-kinh-te-dac-biet-long-thanh-post1152793.vnp",
+        "accessed_at": "2026-12-07",
+        "published_at": "2026-12-06"
+      },
+      {
+        "title": "Văn bản hợp nhất về hoạt động kinh doanh vàng",
+        "publisher": "Công báo Chính phủ",
+        "url": "https://congbao.chinhphu.vn/tai-ve-van-ban-so-24-vbhn-nhnn-40500-47213",
+        "accessed_at": "2026-12-07"
+      }
+    ],
+    "en": [
+      {
+        "title": "Market close recap, 4 December 2026",
+        "publisher": "TVC Invest",
+        "url": "https://www.tvcinvest.vn/bai-viet/tong-ket-phien-04-12-2026",
+        "accessed_at": "2026-12-07",
+        "published_at": "2026-12-04"
+      },
+      {
+        "title": "Gold on 7 December: Holding at high levels",
+        "publisher": "VTC News",
+        "url": "https://vtcnews.vn/gia-vang-hom-nay-7-12-tru-vung-tren-nguong-cao-ar1055787.html",
+        "accessed_at": "2026-12-07",
+        "published_at": "2026-12-07"
+      },
+      {
+        "title": "XML exchange rates, 08:18 on 7 December",
+        "publisher": "Vietcombank",
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "accessed_at": "2026-12-07"
+      },
+      {
+        "title": "Petrol prices continue to fall",
+        "publisher": "Vietnam Government News",
+        "url": "https://baochinhphu.vn/gia-xang-tiep-tuc-giam-102261203144649191.htm",
+        "accessed_at": "2026-12-07",
+        "published_at": "2026-12-03"
+      },
+      {
+        "title": "Oil steadies as conflict risks offset recovering supply",
+        "publisher": "VNA / VietnamPlus",
+        "url": "https://www.vietnamplus.vn/gia-dau-tho-it-bien-dong-khi-rui-ro-xung-dot-doi-trong-da-phuc-hoi-nguon-cung-post1152812.vnp",
+        "accessed_at": "2026-12-07",
+        "published_at": "2026-12-07"
+      },
+      {
+        "title": "Vietnam’s average rice export price falls almost 5%",
+        "publisher": "VNA / VietnamPlus",
+        "url": "https://www.vietnamplus.vn/gia-xuat-khau-gao-cua-viet-nam-giam-gan-5-post1152734.vnp",
+        "accessed_at": "2026-12-07",
+        "published_at": "2026-12-06"
+      },
+      {
+        "title": "Retail and consumer service revenue rises 13.9%",
+        "publisher": "VNA / VietnamPlus",
+        "url": "https://www.vietnamplus.vn/tong-muc-ban-le-hang-hoa-va-doanh-thu-dich-vu-tieu-dung-tang-139-post1152721.vnp",
+        "accessed_at": "2026-12-07",
+        "published_at": "2026-12-06"
+      },
+      {
+        "title": "Automated refunds pave the way for data-driven tax administration",
+        "publisher": "VNA / VietnamPlus",
+        "url": "https://www.vietnamplus.vn/hoan-thue-tu-dong-mo-duong-cho-quan-ly-thue-bang-du-lieu-post1152709.vnp",
+        "accessed_at": "2026-12-07",
+        "published_at": "2026-12-06"
+      },
+      {
+        "title": "Consultation on an administrative unit linked to Long Thanh",
+        "publisher": "VNA / VietnamPlus",
+        "url": "https://www.vietnamplus.vn/lay-y-kien-viec-lap-don-vi-hanh-chinh-gan-voi-khu-kinh-te-dac-biet-long-thanh-post1152793.vnp",
+        "accessed_at": "2026-12-07",
+        "published_at": "2026-12-06"
+      },
+      {
+        "title": "Consolidated regulation on gold trading",
+        "publisher": "Government Gazette",
+        "url": "https://congbao.chinhphu.vn/tai-ve-van-ban-so-24-vbhn-nhnn-40500-47213",
+        "accessed_at": "2026-12-07"
+      }
+    ],
+    "zh": [
+      {
+        "title": "2026年12月4日收盘综述",
+        "publisher": "TVC Invest证券",
+        "url": "https://www.tvcinvest.vn/bai-viet/tong-ket-phien-04-12-2026",
+        "accessed_at": "2026-12-07",
+        "published_at": "2026-12-04"
+      },
+      {
+        "title": "12月7日金价维持高位",
+        "publisher": "VTC新闻",
+        "url": "https://vtcnews.vn/gia-vang-hom-nay-7-12-tru-vung-tren-nguong-cao-ar1055787.html",
+        "accessed_at": "2026-12-07",
+        "published_at": "2026-12-07"
+      },
+      {
+        "title": "12月7日08:18的XML外汇报价",
+        "publisher": "越南外贸银行",
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "accessed_at": "2026-12-07"
+      },
+      {
+        "title": "汽油价格继续下调",
+        "publisher": "越南政府电子报",
+        "url": "https://baochinhphu.vn/gia-xang-tiep-tuc-giam-102261203144649191.htm",
+        "accessed_at": "2026-12-07",
+        "published_at": "2026-12-03"
+      },
+      {
+        "title": "冲突风险与供应恢复相抵，油价波动有限",
+        "publisher": "越通社／VietnamPlus",
+        "url": "https://www.vietnamplus.vn/gia-dau-tho-it-bien-dong-khi-rui-ro-xung-dot-doi-trong-da-phuc-hoi-nguon-cung-post1152812.vnp",
+        "accessed_at": "2026-12-07",
+        "published_at": "2026-12-07"
+      },
+      {
+        "title": "越南大米平均出口价格下降近5%",
+        "publisher": "越通社／VietnamPlus",
+        "url": "https://www.vietnamplus.vn/gia-xuat-khau-gao-cua-viet-nam-giam-gan-5-post1152734.vnp",
+        "accessed_at": "2026-12-07",
+        "published_at": "2026-12-06"
+      },
+      {
+        "title": "商品零售与消费服务收入增长13.9%",
+        "publisher": "越通社／VietnamPlus",
+        "url": "https://www.vietnamplus.vn/tong-muc-ban-le-hang-hoa-va-doanh-thu-dich-vu-tieu-dung-tang-139-post1152721.vnp",
+        "accessed_at": "2026-12-07",
+        "published_at": "2026-12-06"
+      },
+      {
+        "title": "自动退税推动以数据为基础的税收管理",
+        "publisher": "越通社／VietnamPlus",
+        "url": "https://www.vietnamplus.vn/hoan-thue-tu-dong-mo-duong-cho-quan-ly-thue-bang-du-lieu-post1152709.vnp",
+        "accessed_at": "2026-12-07",
+        "published_at": "2026-12-06"
+      },
+      {
+        "title": "就隆城相关行政单位方案征求意见",
+        "publisher": "越通社／VietnamPlus",
+        "url": "https://www.vietnamplus.vn/lay-y-kien-viec-lap-don-vi-hanh-chinh-gan-voi-khu-kinh-te-dac-biet-long-thanh-post1152793.vnp",
+        "accessed_at": "2026-12-07",
+        "published_at": "2026-12-06"
+      },
+      {
+        "title": "黄金经营管理合并法规",
+        "publisher": "政府公报",
+        "url": "https://congbao.chinhphu.vn/tai-ve-van-ban-so-24-vbhn-nhnn-40500-47213",
+        "accessed_at": "2026-12-07"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Xuất khẩu gạo tăng 0,4% về lượng nhưng giảm 4,6% về giá trị trong 11 tháng phản ánh điều gì?",
+      "options": [
+        "Doanh thu chắc chắn tăng theo sản lượng",
+        "Giá xuất khẩu bình quân giảm có thể kéo giá trị xuống dù lượng tăng",
+        "Mọi doanh nghiệp gạo đều thua lỗ",
+        "Đây là biến động giá gạo riêng ngày 07/12"
+      ],
+      "explanation": "Dữ liệu lũy kế 11 tháng cho thấy giá xuất khẩu bình quân giảm 4,9%. Cần phân biệt lượng, giá và giá trị, cũng như kỳ quan sát.",
+      "correctIndex": 1,
+      "diagnosticTag": "ngu-canh-vi-mo"
+    },
+    "en": {
+      "prompt": "Rice export volume rose 0.4% while value fell 4.6% over January–November. What does this show?",
+      "options": [
+        "Revenue must rise whenever volume rises",
+        "A lower average export price can reduce value despite higher volume",
+        "Every rice exporter is loss-making",
+        "These are price changes on 7 December alone"
+      ],
+      "explanation": "The January–November average export price fell 4.9%. Volume, price and value are different measures, and the observation period matters.",
+      "correctIndex": 1,
+      "diagnosticTag": "ngu-canh-vi-mo"
+    },
+    "zh": {
+      "prompt": "前11个月大米出口量增0.4%，金额却降4.6%，说明什么？",
+      "options": [
+        "数量增加必然带来收入增长",
+        "平均出口价格下降可使数量增长时金额仍然下降",
+        "每家大米出口企业都在亏损",
+        "这是12月7日一天的大米价格变化"
+      ],
+      "explanation": "前11个月平均出口价格下降4.9%。应区分数量、价格和金额，并注意统计期间。",
+      "correctIndex": 1,
+      "diagnosticTag": "ngu-canh-vi-mo"
+    }
+  }
+}
