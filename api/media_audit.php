@@ -7,8 +7,11 @@
 
 require_once __DIR__ . '/core/bootstrap.php';
 
-vneBootstrapApi();
-vneVerifyAdminAccess();
+$isCli = (php_sapi_name() === 'cli' || defined('STDIN'));
+if (!$isCli) {
+    vneBootstrapApi();
+    vneVerifyAdminAccess();
+}
 @set_time_limit(120);
 
 $pdo = getDbConnection();
@@ -215,6 +218,16 @@ function vneScanServerMedia(string $rootDir, array $refs): array {
 }
 
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+$cliMode = '';
+if ($isCli) {
+    foreach ($argv ?? [] as $arg) {
+        if (str_starts_with((string)$arg, '--mode=')) {
+            $cliMode = substr((string)$arg, 7);
+        }
+    }
+    $method = $cliMode !== '' ? 'POST' : 'GET';
+}
+
 $refs = vneCollectReferencedMedia($pdo, $rootDir);
 $scan = vneScanServerMedia($rootDir, $refs);
 
@@ -235,7 +248,7 @@ if ($method === 'GET') {
 }
 
 if ($method === 'POST') {
-    $body = vneReadJsonBody();
+    $body = $isCli ? ['mode' => $cliMode] : vneReadJsonBody();
     $mode = (string)($body['mode'] ?? '');
     if (!in_array($mode, ['thumbs', 'orphans', 'all_unused'], true)) {
         vneJsonError('Tham số mode phải là thumbs, orphans hoặc all_unused.', 400, 'INVALID_MODE');
