@@ -60,7 +60,8 @@ const result = await retry('import', async () => {
   });
   const t = await r.text();
   if (r.status === 401 || r.status === 403) throw new Error(`xác thực bị từ chối (${r.status}) — dừng`);
-  return { ok: r.ok, value: t, msg: `HTTP ${r.status}` };
+  const snippet = t ? `: ${t.replace(/\s+/g, ' ').slice(0, 180)}` : '';
+  return { ok: r.ok, value: t, msg: `HTTP ${r.status}${snippet}` };
 }, 12);
 console.log('Import:', result);
 
