@@ -4,6 +4,7 @@ import {
   BookOpen,
   CheckCircle2,
   ExternalLink,
+  HardDrive,
   Image as ImageIcon,
   Loader2,
   Pencil,
@@ -23,6 +24,7 @@ import {
 } from '../../core/data/catalogService.ts';
 import type { SupportedLanguage } from '../../core/i18n/index.ts';
 import { tx } from '../../core/i18n/i18nService.ts';
+import { AdminMediaAuditPanel } from './AdminMediaAuditPanel.tsx';
 
 interface DbProductRow extends CatalogProduct {
   id?: number;
@@ -84,6 +86,7 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
   const [saving, setSaving] = useState(false);
   const [uploadingCover, setUploadingCover] = useState(false);
   const [loadingDesc, setLoadingDesc] = useState(false);
+  const [auditOpen, setAuditOpen] = useState(false);
 
   // Media Library Picker state
   interface MediaItem {
@@ -466,6 +469,14 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
           </button>
           <button
             type="button"
+            onClick={() => setAuditOpen((v) => !v)}
+            className="px-3 py-2 rounded-lg border border-paper-300 dark:border-ink-700 bg-white dark:bg-ink-950 text-xs font-semibold hover:border-editorial-teal inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <HardDrive className="w-3.5 h-3.5 text-editorial-teal" />
+            <span>{tx({ vi: 'Rà soát ảnh thừa', en: 'Media Audit', zh: '清理多余图片' })}</span>
+          </button>
+          <button
+            type="button"
             onClick={openNewModal}
             className="px-3.5 py-2 rounded-lg bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
           >
@@ -487,6 +498,8 @@ export const AdminLibraryManager: React.FC<AdminLibraryManagerProps> = ({
           <span>{notice.text}</span>
         </div>
       )}
+
+      {auditOpen && <AdminMediaAuditPanel onClose={() => setAuditOpen(false)} getAdminAuthHeaders={getAdminAuthHeaders} />}
 
       {/* Filters */}
       <div className="rounded-xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-4 space-y-3">
