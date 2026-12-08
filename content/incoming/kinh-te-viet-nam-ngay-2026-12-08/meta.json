@@ -1,0 +1,421 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "kinh-te-viet-nam-ngay-2026-12-08",
+  "pillar_slug": "tin-kinh-te-viet-nam",
+  "published_at": "2026-12-08T10:50:00+07:00",
+  "reading_minutes": 6,
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-08",
+    "period_range": {
+      "from": "2026-12-08",
+      "to": "2026-12-08"
+    },
+    "focus_tags": [
+      "chung-khoan-bds",
+      "tien-te-ngan-hang",
+      "lam-phat-gia-ca",
+      "doanh-nghiep-chinh-sach"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "VN-Index, đóng cửa 07/12",
+          "en": "VN-Index, 7 Dec close",
+          "zh": "VN指数，12月7日收盘"
+        },
+        "value": "1,657.80",
+        "change": {
+          "vi": "-0,11% so với phiên trước",
+          "en": "-0.11% vs previous session",
+          "zh": "较前一交易日下跌0.11%"
+        },
+        "trend": "down"
+      },
+      {
+        "label": {
+          "vi": "SJC, giá bán sáng 08/12",
+          "en": "SJC, 8 Dec morning sell quote",
+          "zh": "SJC，12月8日早间卖出价"
+        },
+        "value": "137M VND",
+        "change": {
+          "vi": "Mỗi lượng; nguồn VOV 09:18",
+          "en": "Per tael; VOV report at 09:18",
+          "zh": "每越南两；越南之声09:18报道"
+        }
+      },
+      {
+        "label": {
+          "vi": "USD Vietcombank, bán ra",
+          "en": "Vietcombank USD sell",
+          "zh": "越南外贸银行美元卖出价"
+        },
+        "value": "26,200 VND",
+        "change": {
+          "vi": "XML 10:38 ngày 08/12",
+          "en": "XML, 10:38 on 8 Dec",
+          "zh": "12月8日10:38的XML数据"
+        }
+      },
+      {
+        "label": {
+          "vi": "E10 RON95-III, giá tối đa",
+          "en": "E10 RON95-III, maximum price",
+          "zh": "E10 RON95-III最高售价"
+        },
+        "value": "18,582 VND/L",
+        "change": {
+          "vi": "-474 đồng/lít từ 03/12",
+          "en": "-474 VND/litre from 3 Dec",
+          "zh": "12月3日起每升下调474越南盾"
+        },
+        "trend": "down"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "chi-so-chung-khoan-07-12-2026",
+      "type": "bar",
+      "title": {
+        "vi": "Phiên 07/12: Chỉ số phân hóa",
+        "en": "7 December: Stock Indices Diverge",
+        "zh": "12月7日：主要股指表现分化"
+      },
+      "unit": {
+        "vi": "% so với phiên trước",
+        "en": "% vs previous session",
+        "zh": "较前一交易日变化（%）"
+      },
+      "x_labels": {
+        "vi": [
+          "VN-Index",
+          "VN30",
+          "HNX-Index"
+        ],
+        "en": [
+          "VN-Index",
+          "VN30",
+          "HNX-Index"
+        ],
+        "zh": [
+          "VN指数",
+          "VN30指数",
+          "HNX指数"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Biến động",
+            "en": "Change",
+            "zh": "涨跌幅"
+          },
+          "values": [
+            -0.11,
+            0.02,
+            0.37
+          ]
+        }
+      ],
+      "source": {
+        "vi": "Stockbiz; đối chiếu điểm đóng cửa với bản tin VNDIRECT ngày 07/12/2026.",
+        "en": "Stockbiz; closing levels cross-checked with VNDIRECT’s 7 December 2026 recap.",
+        "zh": "Stockbiz数据；收盘点位与VNDIRECT于2026年12月7日的综述核对。"
+      },
+      "as_of": "2026-12-07"
+    }
+  ],
+  "title": {
+    "vi": "Kinh tế Việt Nam 08/12: Vàng 137 triệu, USD hạ nhiệt, thép gặp rào cản",
+    "en": "Vietnam, 8 December: Gold at VND 137 Million, USD Eases, Steel Faces Scrutiny",
+    "zh": "越南经济12月8日：金价1.37亿越南盾，美元回落，钢铁面临调查"
+  },
+  "excerpt": {
+    "vi": "Vàng SJC, USD, chứng khoán và xăng dầu sáng 08/12; tin 24 giờ về điều tra thép mạ tại Anh, hợp tác Việt Nam–Séc và đẩy nhanh đầu tư công.",
+    "en": "Vietnam’s gold, USD, stocks and fuel snapshot on 8 December, alongside UK coated-steel scrutiny, Czech business ties and public investment priorities.",
+    "zh": "12月8日越南黄金、美元、股市与成品油速览，并关注英国镀层钢调查、越捷企业合作和公共投资进度。"
+  },
+  "tldr": {
+    "vi": "SJC sáng 08/12 mua 133, bán 137 triệu đồng/lượng. USD Vietcombank lúc 10:38 bán 26.200 đồng, giảm 80 đồng so với bản tin hôm qua. VN-Index chốt 07/12 ở 1.657,80 điểm, giảm 0,11%. Tin mới đáng chú ý gồm điều tra thép mạ tại Anh, cơ hội hợp tác với doanh nghiệp Séc và yêu cầu tăng tốc giải ngân đầu tư công.",
+    "en": "SJC’s morning quote is VND 133–137 million per tael. Vietcombank sells USD at VND 26,200 at 10:38, down VND 80 from yesterday’s briefing. The VN-Index closed 7 December at 1,657.80, down 0.11%. UK coated-steel scrutiny, Czech business cooperation and faster public investment disbursement lead the economic news.",
+    "zh": "SJC早间买卖价每越南两1.33亿至1.37亿越南盾。10:38越南外贸银行美元卖出价26,200越南盾，较昨日简报低80盾。VN指数12月7日收于1,657.80点，跌0.11%。重点关注英国镀层钢调查、捷克企业合作与公共投资拨款进度。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Kinh tế Việt Nam 08/12: Vàng, USD, chứng khoán và tin thép",
+      "en": "Vietnam, 8 December: Gold, USD, Stocks and Steel Trade",
+      "zh": "12月8日越南经济：黄金、美元、股市与钢铁贸易"
+    },
+    "description": {
+      "vi": "Kinh tế Việt Nam 08/12/2026: vàng SJC 137 triệu, USD Vietcombank, chứng khoán, xăng dầu; tin thép mạ, hợp tác Séc và đầu tư công.",
+      "en": "Vietnam economy on 8 December 2026: SJC gold, Vietcombank USD, stocks, oil and fuel, UK steel scrutiny, Czech business ties and public investment.",
+      "zh": "2026年12月8日越南经济：SJC黄金、越南外贸银行美元、股市、原油与成品油，以及英国钢铁调查、捷克合作和公共投资。"
+    }
+  },
+  "featured_image": {
+    "file": "kinh-te-viet-nam-ngay-2026-12-08-cover.png",
+    "alt": {
+      "vi": "Minh họa khái niệm đô thị, cầu và cảng hàng hóa cho bản tin kinh tế Việt Nam.",
+      "en": "Conceptual illustration of a city, bridge and cargo port for a Vietnam economy briefing.",
+      "zh": "越南经济简报的城市、桥梁与货运港口概念插图。"
+    },
+    "caption": {
+      "vi": "Minh họa đồ họa: VNEconomics; không mô tả một dự án thực tế và không chứa số liệu.",
+      "en": "Graphic illustration by VNEconomics; not a depiction of an actual project and contains no data.",
+      "zh": "VNEconomics绘制的概念插图，不代表实际项目，也不包含统计数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Giá vàng và tỷ giá được đọc theo chiều nào?",
+        "a": "Mua vào là doanh nghiệp hoặc ngân hàng mua từ khách hàng; bán ra là họ bán cho khách hàng. Một lượng vàng Việt Nam tương đương 37,5 gram."
+      }
+    ],
+    "en": [
+      {
+        "q": "Whose perspective do buying and selling quotes use?",
+        "a": "Buying means the dealer or bank buys from the customer; selling means it sells to the customer. One Vietnamese gold tael equals 37.5 grams."
+      }
+    ],
+    "zh": [
+      {
+        "q": "买入价和卖出价采用谁的视角？",
+        "a": "买入是商家或银行向客户买入；卖出是向客户出售。一越南两黄金等于37.5克。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "url": "https://www.vndirect.com.vn/la-ban-thi-truong-7-12-2026-vn-index-giam-01-khoi-ngoai-duy-tri-mua-rong/",
+        "title": "La bàn thị trường 07/12",
+        "publisher": "VNDIRECT",
+        "accessed_at": "2026-12-08",
+        "published_at": "2026-12-07"
+      },
+      {
+        "url": "https://web.stockbiz.vn/IndicesStats.aspx",
+        "title": "Thống kê chỉ số, phiên 07/12",
+        "publisher": "Stockbiz",
+        "accessed_at": "2026-12-08"
+      },
+      {
+        "url": "https://vov.vn/thi-truong/gia-vang-hom-nay-812-vang-trong-nuoc-di-ngang-post1356364.vov",
+        "title": "Giá vàng sáng 08/12",
+        "publisher": "VOV",
+        "accessed_at": "2026-12-08",
+        "published_at": "2026-12-08"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "title": "Tỷ giá XML, 10:38 ngày 08/12",
+        "publisher": "Vietcombank",
+        "accessed_at": "2026-12-08"
+      },
+      {
+        "url": "https://doanhnghiephoinhap.vn/gia-xang-dau-hom-nay-8122026-dau-the-gioi-giam-gan-2-do-ap-luc-du-cung-156083.html",
+        "title": "Giá dầu ghi nhận lúc 07:30 ngày 08/12",
+        "publisher": "Doanh nghiệp và Hội nhập",
+        "accessed_at": "2026-12-08",
+        "published_at": "2026-12-08"
+      },
+      {
+        "url": "https://baochinhphu.vn/gia-xang-tiep-tuc-giam-102261203144649191.htm",
+        "title": "Giá xăng tiếp tục giảm",
+        "publisher": "Báo Điện tử Chính phủ",
+        "accessed_at": "2026-12-08",
+        "published_at": "2026-12-03"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/anh-khoi-xuong-dieu-tra-chong-ban-pha-gia-mot-so-san-pham-thep-ma-tu-viet-nam-post1153023.vnp",
+        "title": "Anh điều tra thép mạ nhập khẩu",
+        "publisher": "TTXVN / VietnamPlus",
+        "accessed_at": "2026-12-08",
+        "published_at": "2026-12-07"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/viet-nam-va-sec-thuc-day-hop-tac-thuong-mai-dau-tu-va-cong-nghiep-post1153032.vnp",
+        "title": "Việt Nam và Séc thúc đẩy hợp tác kinh tế",
+        "publisher": "TTXVN / VietnamPlus",
+        "accessed_at": "2026-12-08",
+        "published_at": "2026-12-07"
+      },
+      {
+        "url": "https://baochinhphu.vn/nghi-quyet-phien-hop-chinh-phu-thuong-ky-thang-11-2026-phan-dau-giai-ngan-100-ke-hoach-von-dau-tu-cong-102261207172901638.htm",
+        "title": "Nghị quyết phiên họp Chính phủ tháng 11/2026",
+        "publisher": "Báo Điện tử Chính phủ",
+        "accessed_at": "2026-12-08",
+        "published_at": "2026-12-07"
+      }
+    ],
+    "en": [
+      {
+        "url": "https://www.vndirect.com.vn/la-ban-thi-truong-7-12-2026-vn-index-giam-01-khoi-ngoai-duy-tri-mua-rong/",
+        "title": "Market Compass, 7 December",
+        "publisher": "VNDIRECT",
+        "accessed_at": "2026-12-08",
+        "published_at": "2026-12-07"
+      },
+      {
+        "url": "https://web.stockbiz.vn/IndicesStats.aspx",
+        "title": "Index statistics, 7 December session",
+        "publisher": "Stockbiz",
+        "accessed_at": "2026-12-08"
+      },
+      {
+        "url": "https://vov.vn/thi-truong/gia-vang-hom-nay-812-vang-trong-nuoc-di-ngang-post1356364.vov",
+        "title": "Gold prices on 8 December morning",
+        "publisher": "Voice of Vietnam",
+        "accessed_at": "2026-12-08",
+        "published_at": "2026-12-08"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "title": "XML exchange rates, 10:38 on 8 December",
+        "publisher": "Vietcombank",
+        "accessed_at": "2026-12-08"
+      },
+      {
+        "url": "https://doanhnghiephoinhap.vn/gia-xang-dau-hom-nay-8122026-dau-the-gioi-giam-gan-2-do-ap-luc-du-cung-156083.html",
+        "title": "Oil quotes reported at 07:30 on 8 December",
+        "publisher": "Business and Integration",
+        "accessed_at": "2026-12-08",
+        "published_at": "2026-12-08"
+      },
+      {
+        "url": "https://baochinhphu.vn/gia-xang-tiep-tuc-giam-102261203144649191.htm",
+        "title": "Petrol prices continue to fall",
+        "publisher": "Vietnam Government News",
+        "accessed_at": "2026-12-08",
+        "published_at": "2026-12-03"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/anh-khoi-xuong-dieu-tra-chong-ban-pha-gia-mot-so-san-pham-thep-ma-tu-viet-nam-post1153023.vnp",
+        "title": "UK investigates coated steel imports",
+        "publisher": "VNA / VietnamPlus",
+        "accessed_at": "2026-12-08",
+        "published_at": "2026-12-07"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/viet-nam-va-sec-thuc-day-hop-tac-thuong-mai-dau-tu-va-cong-nghiep-post1153032.vnp",
+        "title": "Vietnam and Czechia advance economic cooperation",
+        "publisher": "VNA / VietnamPlus",
+        "accessed_at": "2026-12-08",
+        "published_at": "2026-12-07"
+      },
+      {
+        "url": "https://baochinhphu.vn/nghi-quyet-phien-hop-chinh-phu-thuong-ky-thang-11-2026-phan-dau-giai-ngan-100-ke-hoach-von-dau-tu-cong-102261207172901638.htm",
+        "title": "Resolution on the November 2026 Cabinet meeting",
+        "publisher": "Vietnam Government News",
+        "accessed_at": "2026-12-08",
+        "published_at": "2026-12-07"
+      }
+    ],
+    "zh": [
+      {
+        "url": "https://www.vndirect.com.vn/la-ban-thi-truong-7-12-2026-vn-index-giam-01-khoi-ngoai-duy-tri-mua-rong/",
+        "title": "12月7日市场综述",
+        "publisher": "VNDIRECT证券",
+        "accessed_at": "2026-12-08",
+        "published_at": "2026-12-07"
+      },
+      {
+        "url": "https://web.stockbiz.vn/IndicesStats.aspx",
+        "title": "12月7日股指统计",
+        "publisher": "Stockbiz数据",
+        "accessed_at": "2026-12-08"
+      },
+      {
+        "url": "https://vov.vn/thi-truong/gia-vang-hom-nay-812-vang-trong-nuoc-di-ngang-post1356364.vov",
+        "title": "12月8日早间金价",
+        "publisher": "越南之声",
+        "accessed_at": "2026-12-08",
+        "published_at": "2026-12-08"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "title": "12月8日10:38的XML汇率",
+        "publisher": "越南外贸银行",
+        "accessed_at": "2026-12-08"
+      },
+      {
+        "url": "https://doanhnghiephoinhap.vn/gia-xang-dau-hom-nay-8122026-dau-the-gioi-giam-gan-2-do-ap-luc-du-cung-156083.html",
+        "title": "12月8日07:30原油报价",
+        "publisher": "企业与融合杂志",
+        "accessed_at": "2026-12-08",
+        "published_at": "2026-12-08"
+      },
+      {
+        "url": "https://baochinhphu.vn/gia-xang-tiep-tuc-giam-102261203144649191.htm",
+        "title": "汽油价格继续下调",
+        "publisher": "越南政府电子报",
+        "accessed_at": "2026-12-08",
+        "published_at": "2026-12-03"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/anh-khoi-xuong-dieu-tra-chong-ban-pha-gia-mot-so-san-pham-thep-ma-tu-viet-nam-post1153023.vnp",
+        "title": "英国调查进口镀层钢",
+        "publisher": "越通社／VietnamPlus",
+        "accessed_at": "2026-12-08",
+        "published_at": "2026-12-07"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/viet-nam-va-sec-thuc-day-hop-tac-thuong-mai-dau-tu-va-cong-nghiep-post1153032.vnp",
+        "title": "越南与捷克推进经济合作",
+        "publisher": "越通社／VietnamPlus",
+        "accessed_at": "2026-12-08",
+        "published_at": "2026-12-07"
+      },
+      {
+        "url": "https://baochinhphu.vn/nghi-quyet-phien-hop-chinh-phu-thuong-ky-thang-11-2026-phan-dau-giai-ngan-100-ke-hoach-von-dau-tu-cong-102261207172901638.htm",
+        "title": "2026年11月政府例会决议",
+        "publisher": "越南政府电子报",
+        "accessed_at": "2026-12-08",
+        "published_at": "2026-12-07"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Vụ điều tra thép mạ tại Anh có nghĩa gì?",
+      "options": [
+        "Đã kết luận mọi doanh nghiệp bán phá giá",
+        "Mới khởi xướng, chưa phải kết luận hay thuế mới",
+        "Mọi hàng Việt Nam bị cấm xuất khẩu",
+        "Thuế luôn bằng không"
+      ],
+      "correctIndex": 1,
+      "explanation": "Bản tin phân biệt việc khởi xướng điều tra với kết luận và mức thuế.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "What does the UK coated-steel investigation mean?",
+      "options": [
+        "All exporters have been found to dump",
+        "It has opened, without a final finding or new duty",
+        "All Vietnamese exports are banned",
+        "Duties must always be zero"
+      ],
+      "correctIndex": 1,
+      "explanation": "Opening an investigation differs from a finding or a duty decision.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "英国镀层钢调查意味着什么？",
+      "options": [
+        "所有企业已被认定倾销",
+        "已启动调查，但不是最终结论或新税",
+        "所有越南出口均被禁止",
+        "税率永远为零"
+      ],
+      "correctIndex": 1,
+      "explanation": "启动调查与作出结论或确定税率是不同阶段。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

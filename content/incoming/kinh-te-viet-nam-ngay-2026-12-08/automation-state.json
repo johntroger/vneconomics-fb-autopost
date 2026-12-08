@@ -1,0 +1,29 @@
+{
+  "period_key": "2026-12-08",
+  "stage": "ready",
+  "cutoff": "2026-12-08T10:50:00+07:00",
+  "source_observations": {
+    "vcb": {
+      "timestamp": "12/8/2026 10:38:17 AM",
+      "buy": 25790,
+      "transfer": 25820,
+      "sell": 26200
+    },
+    "stocks": {
+      "session": "2026-12-07",
+      "vnindex": 1657.8
+    },
+    "gold": {
+      "source": "VOV",
+      "reported_at": "2026-12-08T09:18:00+07:00",
+      "buy": 133,
+      "sell": 137,
+      "unit": "million VND/tael"
+    }
+  },
+  "next_step": "Push main and verify multilingual public payloads and image.",
+  "validation": {
+    "pipeline": true,
+    "tests_passed": 15
+  }
+}
