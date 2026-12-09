@@ -1,0 +1,400 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-tai-san-so-ngay-2026-12-09",
+  "pillar_slug": "tin-tai-san-so",
+  "published_at": "2026-12-09T09:25:00+07:00",
+  "reading_minutes": 4,
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-09",
+    "period_range": {
+      "from": "2026-12-09",
+      "to": "2026-12-09"
+    },
+    "focus_tags": [
+      "thi-truong-btc-eth",
+      "etf-dong-tien-to-chuc",
+      "phap-ly-tai-san-so"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "Giá Bitcoin",
+          "en": "Bitcoin price",
+          "zh": "比特币价格"
+        },
+        "value": "$47,301",
+        "change": {
+          "vi": "−0,5% ngày 08/12 (UTC)",
+          "en": "−0.5% on Dec 8 (UTC)",
+          "zh": "十二月八日跌百分之零点五（世界时）"
+        },
+        "trend": "down"
+      },
+      {
+        "label": {
+          "vi": "Giá Ether",
+          "en": "Ether price",
+          "zh": "以太币价格"
+        },
+        "value": "$1,428",
+        "change": {
+          "vi": "−1,1% ngày 08/12 (UTC)",
+          "en": "−1.1% on Dec 8 (UTC)",
+          "zh": "十二月八日跌百分之一点一（世界时）"
+        },
+        "trend": "down"
+      },
+      {
+        "label": {
+          "vi": "Dòng vốn ETF Bitcoin",
+          "en": "Bitcoin ETF net flow",
+          "zh": "比特币基金资金净流量"
+        },
+        "value": "+$214.0M",
+        "change": {
+          "vi": "Phiên Mỹ 07/12",
+          "en": "Dec 7 US session",
+          "zh": "美国十二月七日交易日"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "Dòng vốn ETF Ether",
+          "en": "Ether ETF net flow",
+          "zh": "以太币基金资金净流量"
+        },
+        "value": "−$33.6M",
+        "change": {
+          "vi": "Phiên Mỹ 07/12",
+          "en": "Dec 7 US session",
+          "zh": "美国十二月七日交易日"
+        },
+        "trend": "down"
+      }
+    ]
+  },
+  "title": {
+    "vi": "Tài sản số 09/12: Bitcoin giữ vùng 47.000 USD, Việt Nam cập nhật về CARF",
+    "en": "Digital Assets, Dec 9: Bitcoin Near $47,000 as Vietnam Updates on CARF",
+    "zh": "十二月九日数字资产快讯：比特币徘徊在四万七千美元附近，越南更新税务信息交换进展"
+  },
+  "excerpt": {
+    "vi": "Bitcoin và Ether giảm trong ngày giao dịch 08/12 theo giờ UTC. Dòng vốn ETF Mỹ phân hóa, còn Việt Nam đặt mốc trao đổi thông tin giao dịch tài sản mã hóa vào tháng 9/2028.",
+    "en": "Bitcoin and Ether fell on December 8 UTC. US spot ETF flows diverged, while Vietnam set September 2028 as its deadline to start exchanging crypto transaction information.",
+    "zh": "比特币和以太币在协调世界时十二月八日双双下跌。美国现货基金资金流向分化，越南承诺最迟于二〇二八年九月开始交换加密资产交易信息。"
+  },
+  "tldr": {
+    "vi": "Bitcoin đóng cửa ngày 08/12 UTC ở 47.301 USD. Trong phiên Mỹ 07/12, ETF Bitcoin hút ròng 214 triệu USD và ETF Ether bị rút ròng 33,6 triệu USD. Tại Việt Nam, Cục Thuế cập nhật cam kết triển khai CARF với mốc tháng 9/2028.",
+    "en": "Bitcoin closed December 8 UTC at $47,301. On December 7, US spot Bitcoin ETFs took in $214 million net and Ether ETFs lost $33.6 million net. Vietnam's tax authority reported the country's CARF commitment and September 2028 deadline.",
+    "zh": "比特币在协调世界时十二月八日收于四万七千三百零一美元。美国现货比特币基金在十二月七日净流入两亿一千四百万美元，以太币基金净流出三千三百六十万美元。越南税务部门公布该国承诺最迟于二〇二八年九月启动信息交换。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Bản tin Tài sản số 09/12: Bitcoin, ETF và CARF tại Việt Nam",
+      "en": "Dec 9 Digital Assets: Bitcoin, ETF Flows and Vietnam's CARF",
+      "zh": "十二月九日数字资产快讯：比特币、基金资金流与越南税务信息交换"
+    },
+    "description": {
+      "vi": "Giá Bitcoin và Ether, dòng vốn ETF giao ngay tại Mỹ, đề xuất lưu ký của SEC và cam kết CARF mới được Cục Thuế Việt Nam công bố.",
+      "en": "Bitcoin and Ether prices, US spot ETF flows, the SEC custody proposal and Vietnam's commitment to start exchanging crypto transaction data.",
+      "zh": "梳理比特币与以太币的收盘价格、美国现货基金资金流向、美国证券监管机构的托管提案，以及越南启动加密资产交易信息交换的承诺。"
+    }
+  },
+  "featured_image": {
+    "file": "tin-tai-san-so-ngay-2026-12-09-bitcoin-thi-truong-toan-cau.jpg",
+    "alt": {
+      "vi": "Đồng xu Bitcoin màu vàng trước mạng lưới kết nối toàn cầu",
+      "en": "A gold Bitcoin coin in front of a global network",
+      "zh": "全球互联网络前的一枚金色比特币硬币"
+    },
+    "caption": {
+      "vi": "Minh họa thị trường tài sản số toàn cầu.",
+      "en": "Illustration of the global digital asset market.",
+      "zh": "全球数字资产市场示意图。"
+    }
+  },
+  "images": [],
+  "charts": [
+    {
+      "id": "dong-von-etf-btc-eth-5-phien",
+      "type": "grouped_bar",
+      "title": {
+        "vi": "Dòng vốn ròng ETF Bitcoin và Ether giao ngay tại Mỹ",
+        "en": "US spot Bitcoin and Ether ETF net flows",
+        "zh": "美国比特币与以太币现货基金净流量"
+      },
+      "unit": {
+        "vi": "Triệu USD",
+        "en": "USD millions",
+        "zh": "百万美元"
+      },
+      "source": {
+        "vi": "Farside Investors, số liệu theo phiên Mỹ",
+        "en": "Farside Investors, US trading sessions",
+        "zh": "Farside Investors，美国交易日数据"
+      },
+      "x_labels": {
+        "vi": [
+          "01/12",
+          "02/12",
+          "03/12",
+          "04/12",
+          "07/12"
+        ],
+        "en": [
+          "Dec 1",
+          "Dec 2",
+          "Dec 3",
+          "Dec 4",
+          "Dec 7"
+        ],
+        "zh": [
+          "十二月一日",
+          "十二月二日",
+          "十二月三日",
+          "十二月四日",
+          "十二月七日"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "ETF Bitcoin giao ngay",
+            "en": "Spot Bitcoin ETFs",
+            "zh": "比特币现货基金"
+          },
+          "values": [
+            -314.4,
+            190.2,
+            -715.6,
+            -535.7,
+            214
+          ]
+        },
+        {
+          "name": {
+            "vi": "ETF Ether giao ngay",
+            "en": "Spot Ether ETFs",
+            "zh": "以太币现货基金"
+          },
+          "values": [
+            -0.5,
+            -8.2,
+            -155.3,
+            -70,
+            -33.6
+          ]
+        }
+      ],
+      "as_of": "2026-12-07"
+    }
+  ],
+  "citations": {
+    "vi": [
+      {
+        "title": "Phiên đóng cửa thị trường ngày 08/12",
+        "publisher": "Basis Desk",
+        "url": "https://basisdesk.news/news/crypto-market-close-december-8-2026",
+        "accessed_at": "2026-12-09",
+        "published_at": "2026-12-09"
+      },
+      {
+        "title": "Dòng tiền ETF Bitcoin giao ngay tại Mỹ",
+        "publisher": "Farside Investors",
+        "url": "https://farside.co.uk/btc/",
+        "accessed_at": "2026-12-09"
+      },
+      {
+        "title": "Dòng tiền ETF Ether giao ngay tại Mỹ",
+        "publisher": "Farside Investors",
+        "url": "https://farside.co.uk/eth/",
+        "accessed_at": "2026-12-09"
+      },
+      {
+        "title": "Đề xuất quy định về trách nhiệm tài chính của công ty môi giới",
+        "publisher": "Ủy ban Chứng khoán và Giao dịch Mỹ",
+        "url": "https://www.sec.gov/newsroom/press-releases/2026-126-sec-proposes-amendments-broker-dealer-financial-responsibility-requirements-crypto-assets",
+        "accessed_at": "2026-12-09",
+        "published_at": "2026-12-08"
+      },
+      {
+        "title": "Việt Nam cam kết trao đổi tự động thông tin giao dịch tài sản mã hóa",
+        "publisher": "Diễn đàn Toàn cầu của OECD",
+        "url": "https://www.oecd.org/en/networks/global-forum-tax-transparency/news-events/2026/viet-nam-commits-to-start-automatic-exchange-of-information-on-crypto-asset-transactions-by-2028.html",
+        "accessed_at": "2026-12-09",
+        "published_at": "2026-12-02"
+      },
+      {
+        "title": "Thông tư về báo cáo và công bố thông tin trên thị trường tài sản mã hóa",
+        "publisher": "Bộ Tài chính Việt Nam",
+        "url": "https://chinhphu.vn/?classid=1&docid=220182&pageid=27160",
+        "accessed_at": "2026-12-09",
+        "published_at": "2026-10-31"
+      },
+      {
+        "title": "Lịch họp chính sách tiền tệ tháng 12/2026",
+        "publisher": "Cục Dự trữ Liên bang Mỹ",
+        "url": "https://www.federalreserve.gov/newsevents/2026-December.htm",
+        "accessed_at": "2026-12-09"
+      },
+      {
+        "published_at": "2026-12-08",
+        "url": "https://gdt.mof.gov.vn/wps/portal/%21ut/p/z0/hY49T8MwGIT_Shk8Wn7rj9gZUbuUqhJINCpeotex6waMQxsD5d8TisRIl7t7pJPumGU7ZjN-9BFLP2RMEz_Zql08rBfNugEw2_slrDYb3WxXS4BHze6YjWlwv9X--Xi0t8x2Qy7hXNgu-jK7QC4EQo6pHw8E_NCNX2MJrwRSiJgIdP2pe094IlBrLhQYT-UcJ1FGU9RzR4Vw3lf13kiAn9H_X139MmI78cVz-Bz_QlvwTIADrwiUA-Y4m3MCTivZiUpS7byjsjaCIipFgYtQSYfc7Q17e7FOpXjzDXlsx_M%21/",
+        "publisher": "Cục Thuế, Bộ Tài chính",
+        "title": "Việt Nam cam kết thực hiện Khung Báo cáo Tài sản mã hóa",
+        "accessed_at": "2026-12-09"
+      }
+    ],
+    "en": [
+      {
+        "title": "December 8 crypto market close",
+        "publisher": "Basis Desk",
+        "url": "https://basisdesk.news/news/crypto-market-close-december-8-2026",
+        "accessed_at": "2026-12-09",
+        "published_at": "2026-12-09"
+      },
+      {
+        "title": "US spot Bitcoin ETF flows",
+        "publisher": "Farside Investors",
+        "url": "https://farside.co.uk/btc/",
+        "accessed_at": "2026-12-09"
+      },
+      {
+        "title": "US spot Ether ETF flows",
+        "publisher": "Farside Investors",
+        "url": "https://farside.co.uk/eth/",
+        "accessed_at": "2026-12-09"
+      },
+      {
+        "title": "Proposed financial responsibility rules for broker-dealers",
+        "publisher": "US Securities and Exchange Commission",
+        "url": "https://www.sec.gov/newsroom/press-releases/2026-126-sec-proposes-amendments-broker-dealer-financial-responsibility-requirements-crypto-assets",
+        "accessed_at": "2026-12-09",
+        "published_at": "2026-12-08"
+      },
+      {
+        "title": "Vietnam commits to automatic exchange of crypto transaction information",
+        "publisher": "OECD Global Forum",
+        "url": "https://www.oecd.org/en/networks/global-forum-tax-transparency/news-events/2026/viet-nam-commits-to-start-automatic-exchange-of-information-on-crypto-asset-transactions-by-2028.html",
+        "accessed_at": "2026-12-09",
+        "published_at": "2026-12-02"
+      },
+      {
+        "title": "Circular on crypto market reporting and disclosures",
+        "publisher": "Vietnam Ministry of Finance",
+        "url": "https://chinhphu.vn/?classid=1&docid=220182&pageid=27160",
+        "accessed_at": "2026-12-09",
+        "published_at": "2026-10-31"
+      },
+      {
+        "title": "December 2026 monetary policy meeting calendar",
+        "publisher": "Federal Reserve",
+        "url": "https://www.federalreserve.gov/newsevents/2026-December.htm",
+        "accessed_at": "2026-12-09"
+      },
+      {
+        "published_at": "2026-12-08",
+        "url": "https://gdt.mof.gov.vn/wps/portal/%21ut/p/z0/hY49T8MwGIT_Shk8Wn7rj9gZUbuUqhJINCpeotex6waMQxsD5d8TisRIl7t7pJPumGU7ZjN-9BFLP2RMEz_Zql08rBfNugEw2_slrDYb3WxXS4BHze6YjWlwv9X--Xi0t8x2Qy7hXNgu-jK7QC4EQo6pHw8E_NCNX2MJrwRSiJgIdP2pe094IlBrLhQYT-UcJ1FGU9RzR4Vw3lf13kiAn9H_X139MmI78cVz-Bz_QlvwTIADrwiUA-Y4m3MCTivZiUpS7byjsjaCIipFgYtQSYfc7Q17e7FOpXjzDXlsx_M%21/",
+        "publisher": "Vietnam Department of Taxation",
+        "title": "Vietnam commits to implementing the Crypto-Asset Reporting Framework",
+        "accessed_at": "2026-12-09"
+      }
+    ],
+    "zh": [
+      {
+        "title": "十二月八日数字资产市场收盘数据",
+        "publisher": "Basis Desk 市场数据",
+        "url": "https://basisdesk.news/news/crypto-market-close-december-8-2026",
+        "accessed_at": "2026-12-09",
+        "published_at": "2026-12-09"
+      },
+      {
+        "title": "美国比特币现货 ETF 资金流",
+        "publisher": "Farside Investors 数据",
+        "url": "https://farside.co.uk/btc/",
+        "accessed_at": "2026-12-09"
+      },
+      {
+        "title": "美国以太币现货 ETF 资金流",
+        "publisher": "Farside Investors 数据",
+        "url": "https://farside.co.uk/eth/",
+        "accessed_at": "2026-12-09"
+      },
+      {
+        "title": "证券经纪交易商财务责任规则提案",
+        "publisher": "美国证券交易委员会",
+        "url": "https://www.sec.gov/newsroom/press-releases/2026-126-sec-proposes-amendments-broker-dealer-financial-responsibility-requirements-crypto-assets",
+        "accessed_at": "2026-12-09",
+        "published_at": "2026-12-08"
+      },
+      {
+        "title": "越南承诺自动交换加密资产交易信息",
+        "publisher": "经合组织全球论坛",
+        "url": "https://www.oecd.org/en/networks/global-forum-tax-transparency/news-events/2026/viet-nam-commits-to-start-automatic-exchange-of-information-on-crypto-asset-transactions-by-2028.html",
+        "accessed_at": "2026-12-09",
+        "published_at": "2026-12-02"
+      },
+      {
+        "title": "关于加密资产市场报告与信息披露的通知",
+        "publisher": "越南财政部",
+        "url": "https://chinhphu.vn/?classid=1&docid=220182&pageid=27160",
+        "accessed_at": "2026-12-09",
+        "published_at": "2026-10-31"
+      },
+      {
+        "title": "二〇二六年十二月货币政策会议日程",
+        "publisher": "美国联邦储备委员会",
+        "url": "https://www.federalreserve.gov/newsevents/2026-December.htm",
+        "accessed_at": "2026-12-09"
+      },
+      {
+        "published_at": "2026-12-08",
+        "url": "https://gdt.mof.gov.vn/wps/portal/%21ut/p/z0/hY49T8MwGIT_Shk8Wn7rj9gZUbuUqhJINCpeotex6waMQxsD5d8TisRIl7t7pJPumGU7ZjN-9BFLP2RMEz_Zql08rBfNugEw2_slrDYb3WxXS4BHze6YjWlwv9X--Xi0t8x2Qy7hXNgu-jK7QC4EQo6pHw8E_NCNX2MJrwRSiJgIdP2pe094IlBrLhQYT-UcJ1FGU9RzR4Vw3lf13kiAn9H_X139MmI78cVz-Bz_QlvwTIADrwiUA-Y4m3MCTivZiUpS7byjsjaCIipFgYtQSYfc7Q17e7FOpXjzDXlsx_M%21/",
+        "publisher": "越南税务部门",
+        "title": "越南承诺实施加密资产报告框架",
+        "accessed_at": "2026-12-09"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Theo cam kết CARF, Việt Nam dự kiến bắt đầu trao đổi tự động thông tin giao dịch tài sản mã hóa chậm nhất khi nào?",
+      "options": [
+        "Tháng 12/2026",
+        "Tháng 9/2028",
+        "Tháng 12/2027",
+        "Tháng 9/2029"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mốc tháng 9/2028 là hạn bắt đầu trao đổi thông tin theo CARF. Tháng 12/2026 là thời điểm Thông tư 165 về báo cáo và công bố thông tin trong nước có hiệu lực.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "Under its CARF commitment, by when is Vietnam expected to start automatically exchanging crypto transaction information?",
+      "options": [
+        "December 2026",
+        "September 2028",
+        "December 2027",
+        "September 2029"
+      ],
+      "correctIndex": 1,
+      "explanation": "September 2028 is the deadline for starting exchanges under CARF. Vietnam's domestic reporting and disclosure circular takes effect in December 2026.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "根据相关承诺，越南最迟何时开始自动交换加密资产交易信息？",
+      "options": [
+        "二〇二六年十二月",
+        "二〇二八年九月",
+        "二〇二七年十二月",
+        "二〇二九年九月"
+      ],
+      "correctIndex": 1,
+      "explanation": "二〇二八年九月是启动框架下信息交换的最后期限。越南国内市场报告和披露通知于二〇二六年十二月生效。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}
