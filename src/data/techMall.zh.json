@@ -241,7 +241,7 @@
     "unitree-go2": {
       "title": "宇树 Go2（AI 四足机器人）",
       "originCountry": "中国",
-      "priceNote": "约 $1,600 – $2,800（2026年12月发布时参考价）",
+      "priceNote": "$1,600（Air）– $2,800（Pro）（宇树官网标价，不含税费和运费，2026年12月9日核查）",
       "shortDesc": "商用四足机器人，配备 4D 激光雷达 L1、语音 AI 交互功能以及敏捷的爬楼梯机动性。",
       "tldr": "宇树 Go2 将四足机器人带入大众可承受的价格区间，配备 360° 4D 激光雷达，成为研发实验室、巡逻和教育领域的标配设备。",
       "highlights": [
@@ -425,7 +425,7 @@
     "yubikey-5c-nfc": {
       "title": "YubiKey 5C NFC（FIDO2 硬件安全密钥）",
       "originCountry": "瑞典 / 美国",
-      "priceNote": "约 $55（2026年12月发布时参考价）",
+      "priceNote": "每个 $58（Yubico 官网标价，2026年12月9日核查）",
       "shortDesc": "USB-C 与 NFC 硬件安全密钥，为企业云端和开发者账号提供抗钓鱼攻击的 FIDO2/WebAuthn 多因素身份验证（MFA）。",
       "tldr": "YubiKey 5C NFC 用硬件绑定的 FIDO2 密码学取代了脆弱的短信动态验证码（OTP），已成为科技企业的行业标准。",
       "highlights": [
@@ -1154,7 +1154,7 @@
     "autel-evo-max-4t": {
       "title": "Autel EVO Max 4T (企业级抗干扰热成像无人机)",
       "originCountry": "美国 / 中国",
-      "priceNote": "约 $8,999（截至 2026 年 12 月发布时的参考价格）",
+      "priceNote": "请联系厂商或经销商（官方页面未标价，2026年12月9日核查）",
       "shortDesc": "结合了毫米波雷达与 720° 视觉避障、10 倍光学变焦及激光测距仪的企业级无人机。",
       "tldr": "Autel EVO Max 4T 提供无 GPS 自主飞行、射频抗干扰以及用于搜救和电网巡检的热成像与光学有效载荷。",
       "highlights": [
@@ -1195,7 +1195,7 @@
     "parrot-anafi-usa": {
       "title": "Parrot ANAFI USA (轻量化安全企业级无人机)",
       "originCountry": "法国 / 美国",
-      "priceNote": "约 $7,000（截至 2026 年 12 月发布时的参考价格）",
+      "priceNote": "请联系厂商或经销商（官方页面未标价，2026年12月9日核查）",
       "shortDesc": "一款 500 克的可折叠美制企业级无人机，符合 NDAA/TAA 标准，并具备 AES-XTS 512 位 SD 卡加密功能。",
       "tldr": "Parrot ANAFI USA 可在 55 秒内部署完毕，满足公共机构和关键基础设施的严格 NDAA/GDPR 数据主权规则。",
       "highlights": [
@@ -1277,7 +1277,7 @@
     "boston-dynamics-spot": {
       "title": "Boston Dynamics Spot (工业巡检四足机器人)",
       "originCountry": "美国",
-      "priceNote": "约 $74,500+（截至 2026 年 12 月发布的参考起售价）",
+      "priceNote": "请联系厂商或经销商（官方页面未标价，2026年12月9日核查）",
       "shortDesc": "行业领先的移动巡检机器人，可跨危险工业厂房自动执行热成像、声学和仪表读数巡检。",
       "tldr": "波士顿动力 Spot 执行全天候自主工厂巡检——检测热异常、气体泄漏和声学故障。",
       "highlights": [
@@ -1318,7 +1318,7 @@
     "unitree-g1-humanoid": {
       "title": "宇树科技 G1 (商业 AI 人形机器人)",
       "originCountry": "中国",
-      "priceNote": "约 $16,000（截至 2026 年 12 月发布时的参考价格）",
+      "priceNote": "起价 $13.5K（宇树官网标价，不含税费和运费，2026年12月9日核查）",
       "shortDesc": "1.32米高的可折叠人形机器人，拥有 23–43 个自由度关节，通过强化学习训练以实现灵巧操作。",
       "tldr": "宇树科技 G1 以 16,000 美元的价格打破了人形机器人 10 万美元的壁垒，加速了现实世界具身智能的研究与商业试点。",
       "highlights": [
@@ -1441,7 +1441,7 @@
     "tangem-wallet-cards": {
       "title": "Tangem Wallet (无助记词 NFC 智能卡硬件钱包)",
       "originCountry": "瑞士",
-      "priceNote": "约 $54.90 / 双卡套装（截至 2026 年 12 月发布时的参考价格）",
+      "priceNote": "$54.90 / 双卡套装（Tangem 官网价格，可能为促销价，2026年12月9日核查）",
       "shortDesc": "信用卡厚度的 NFC 冷钱包，搭载三星 EAL6+ 芯片，具备 IP68 防水能力，零电池、零线缆。",
       "tldr": "Tangem 凭借 25 年芯片质保和多卡备份，将触碰即签名的 NFC 极简体验带入冷存储领域。",
       "highlights": [
@@ -1482,7 +1482,7 @@
     "feitian-iepass-fido2": {
       "title": "飞天诚信 ePass FIDO2-NFC（企业级安全密钥）",
       "originCountry": "全球",
-      "priceNote": "约 30 美元（截至 2026 年 12 月发布时的参考价格）",
+      "priceNote": "ePass FIDO-NFC Plus K9D/K40+ 售价 $54（飞天官方商店，2026年12月9日核查）",
       "shortDesc": "专为大规模企业无密码推广而设计的极具性价比的 FIDO2/WebAuthn 硬件安全密钥。",
       "tldr": "飞天诚信 ePass FIDO2 使得中小企业能够以传统成本的一半，在整个团队中部署抗钓鱼的硬件多因素认证（MFA）。",
       "highlights": [
@@ -6049,7 +6049,7 @@
     "dji-matrice-350-rtk": {
       "title": "大疆经纬 M350 RTK（大疆 Matrice 350 RTK 企业级激光雷达与测绘无人机）",
       "originCountry": "中国",
-      "priceNote": "约 10,500 美元起（机身参考价，2026 年 12 月）",
+      "priceNote": "请联系厂商或经销商（官方页面未标价，2026年12月9日核查）",
       "shortDesc": "IP55 级企业无人机平台，载重 2.7 公斤，具备厘米级 RTK 定位，原生支持禅思 L2（Zenmuse L2）激光雷达测绘。",
       "tldr": "大疆 Matrice 350 RTK 是全球用于厘米级精确激光雷达测绘、摄影测量和电力走廊测绘的主力机型。",
       "highlights": [
