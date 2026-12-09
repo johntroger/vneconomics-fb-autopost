@@ -423,12 +423,12 @@ export const AI_SKILLS_EN_MAP: Record<string, Partial<AISkillItem>> = {
   'k-dense-scientific-agent-skills': {
     title: 'Scientific Agent Skills (177+ Research Skills)',
     shortDesc:
-      'Top-rated open-source scientific skills library (~58.9K Stars, MIT) with 177+ validated skills for literature review, statistics, and scientific writing.',
+      'Top-rated open-source scientific skills library (~60.1K Stars, MIT) with 177+ validated skills for literature review, statistics, and scientific writing.',
     summary:
       'Maintained by K-Dense AI, turning Claude Code, Cursor, Codex, and Antigravity into an end-to-end AI research assistant.',
     tldrAnswer:
-      'Scientific Agent Skills (K-Dense-AI/scientific-agent-skills) is the #1 open-source scientific skills repository on GitHub (~58,900+ Stars, MIT license), offering 177+ validated SKILL.md workflows for literature synthesis, statistical analysis, and scientific manuscript drafting.',
-    primaryTag: '58.9K Stars',
+      'Scientific Agent Skills (K-Dense-AI/scientific-agent-skills) is the #1 open-source scientific skills repository on GitHub (~60,000+ Stars, MIT license), offering 177+ validated SKILL.md workflows for literature synthesis, statistical analysis, and scientific manuscript drafting.',
+    primaryTag: '60.1K Stars',
     tags: ['Scientific Research', 'Literature Review', 'MIT', 'Open Source'],
     languageLabel: 'English (Academic)',
     adviceStudent:
@@ -466,12 +466,12 @@ export const AI_SKILLS_EN_MAP: Record<string, Partial<AISkillItem>> = {
   'orchestra-ai-research-skills': {
     title: 'AI Research Skills (Orchestra Research)',
     shortDesc:
-      'Comprehensive open-source library (~14.9K Stars, MIT) of AI research and engineering skills for systematic experiments and reporting.',
+      'Comprehensive open-source library (~15.1K Stars, MIT) of AI research and engineering skills for systematic experiments and reporting.',
     summary:
       'Maintained by Orchestra Research to equip Claude Code, Codex, and Gemini agents with rigorous experimental workflows.',
     tldrAnswer:
-      'AI Research Skills by Orchestra Research (~14,900+ GitHub Stars, MIT license) provides structured SKILL.md workflows for designing reproducible experiments, benchmarking models, and writing technical research reports.',
-    primaryTag: '14.9K Stars',
+      'AI Research Skills by Orchestra Research (~15,100+ GitHub Stars, MIT license) provides structured SKILL.md workflows for designing reproducible experiments, benchmarking models, and writing technical research reports.',
+    primaryTag: '15.1K Stars',
     tags: ['AI Research', 'Experiment Design', 'MIT', 'Open Source'],
     languageLabel: 'English (Technical)',
     adviceStudent:
@@ -498,12 +498,12 @@ export const AI_SKILLS_EN_MAP: Record<string, Partial<AISkillItem>> = {
   'research-paper-writing-skills': {
     title: 'Research Paper Writing Skills (Prof. Peng Sida)',
     shortDesc:
-      'Curated academic paper writing skill pack (~8.6K Stars) adapted from Prof. Peng Sida notes for Codex, Claude Code, and Gemini.',
+      'Curated academic paper writing skill pack (~8.9K Stars) adapted from Prof. Peng Sida notes for Codex, Claude Code, and Gemini.',
     summary:
       'Guides agents to write crisp Introductions, persuasive contributions, structured experiments, and clear reviewer rebuttals.',
     tldrAnswer:
-      'Research Paper Writing Skills (Master-cai/Research-Paper-Writing-Skills, ~8,600+ Stars) distills Prof. Peng Sida academic writing notes into actionable SKILL.md rules for Claude Code, Codex, and Gemini.',
-    primaryTag: '8.6K Stars',
+      'Research Paper Writing Skills (Master-cai/Research-Paper-Writing-Skills, ~8,900+ Stars) distills Prof. Peng Sida academic writing notes into actionable SKILL.md rules for Claude Code, Codex, and Gemini.',
+    primaryTag: '8.9K Stars',
     tags: ['Paper Writing', 'Academic Style', 'LaTeX', 'Rebuttal'],
     languageLabel: 'English (Academic)',
     adviceStudent:
@@ -563,12 +563,12 @@ export const AI_SKILLS_EN_MAP: Record<string, Partial<AISkillItem>> = {
   'anthropic-docx-coauthoring': {
     title: 'Anthropic Official DOCX & Doc Co-Authoring',
     shortDesc:
-      'Official Anthropic skills (~202K Stars) for creating/editing Word (.docx) files and structured document co-authoring.',
+      'Official Anthropic skills (~206K Stars) for creating/editing Word (.docx) files and structured document co-authoring.',
     summary:
       'Combines Anthropic flagship `docx` and `doc-coauthoring` skills for students, faculty, and analysts.',
     tldrAnswer:
-      'Anthropic Official DOCX & Doc Co-Authoring from anthropics/skills (~202,300+ GitHub Stars) is the reference standard built by Anthropic for generating formatted Word (.docx) files and co-authoring structured proposals and reports.',
-    primaryTag: '202K Stars',
+      'Anthropic Official DOCX & Doc Co-Authoring from anthropics/skills (~206,100+ GitHub Stars) is the reference standard built by Anthropic for generating formatted Word (.docx) files and co-authoring structured proposals and reports.',
+    primaryTag: '206K Stars',
     tags: ['Anthropic', 'DOCX', 'Co-Authoring', 'Official'],
     languageLabel: 'English / Multilingual',
     adviceStudent:
@@ -587,7 +587,7 @@ export const AI_SKILLS_EN_MAP: Record<string, Partial<AISkillItem>> = {
     ],
     faqs: [
       {
-        q: 'Why does anthropics/skills have over 200,000 stars?',
+        q: 'Why does anthropics/skills have over 206,100 stars?',
         a: 'It is Anthropic official reference repository establishing the SKILL.md standard with battle-tested office document workflows.',
       },
     ],
@@ -595,11 +595,11 @@ export const AI_SKILLS_EN_MAP: Record<string, Partial<AISkillItem>> = {
   'anthropic-pptx-pdf-academic': {
     title: 'Anthropic Official Slides (PPTX) & PDF Toolkit',
     shortDesc:
-      'Official Anthropic skills (~202K Stars) to extract tables from academic PDFs and generate clean PowerPoint (.pptx) defense decks.',
+      'Official Anthropic skills (~206K Stars) to extract tables from academic PDFs and generate clean PowerPoint (.pptx) defense decks.',
     summary:
       'Covers two essential academic workflows: parsing complex multi-column PDFs and building clean presentation slides.',
     tldrAnswer:
-      'Anthropic Official PPTX & PDF Toolkit (from anthropics/skills, ~202,300+ Stars) equips AI agents to parse multi-column PDF tables accurately and generate well-proportioned PowerPoint (.pptx) decks for thesis defenses and lectures.',
+      'Anthropic Official PPTX & PDF Toolkit (from anthropics/skills, ~206,100+ Stars) equips AI agents to parse multi-column PDF tables accurately and generate well-proportioned PowerPoint (.pptx) decks for thesis defenses and lectures.',
     primaryTag: 'PPTX & PDF',
     tags: ['Anthropic', 'PowerPoint', 'PDF', 'Presentation'],
     languageLabel: 'English / Multilingual',
@@ -627,12 +627,12 @@ export const AI_SKILLS_EN_MAP: Record<string, Partial<AISkillItem>> = {
   'anthropic-financial-services': {
     title: 'Anthropic Financial Services Suite (DCF, Comps, Equity)',
     shortDesc:
-      'Official Anthropic finance suite (~41.5K Stars, Apache-2.0) for 3-Statement Models, DCF valuation, Comps, and Equity Research.',
+      'Official Anthropic finance suite (~41.8K Stars, Apache-2.0) for 3-Statement Models, DCF valuation, Comps, and Equity Research.',
     summary:
       'Institutional-grade corporate finance and equity research workflows open-sourced directly by Anthropic.',
     tldrAnswer:
-      'Anthropic Financial Services (anthropics/financial-services, ~41,500+ GitHub Stars, Apache-2.0) is an official finance skill suite featuring /dcf, /comps, and /earnings commands for 3-statement modeling, valuation, and equity research.',
-    primaryTag: '41.5K Stars',
+      'Anthropic Financial Services (anthropics/financial-services, ~41,700+ GitHub Stars, Apache-2.0) is an official finance skill suite featuring /dcf, /comps, and /earnings commands for 3-statement modeling, valuation, and equity research.',
+    primaryTag: '41.8K Stars',
     tags: ['DCF', 'Comps', 'Equity Research', 'Anthropic'],
     languageLabel: 'English (Finance)',
     adviceStudent:
@@ -660,11 +660,11 @@ export const AI_SKILLS_EN_MAP: Record<string, Partial<AISkillItem>> = {
   'anthropic-xlsx-financial-modeler': {
     title: 'Anthropic Official Spreadsheet & XLSX Modeler',
     shortDesc:
-      'Official Anthropic Excel skill (~202K Stars) enforcing dynamic formulas (=SUM, =NPV, =IRR), zero #REF! errors, and clean formatting.',
+      'Official Anthropic Excel skill (~206K Stars) enforcing dynamic formulas (=SUM, =NPV, =IRR), zero #REF! errors, and clean formatting.',
     summary:
       'Teaches AI agents to build auditable Excel/CSV financial models without hardcoding calculated values.',
     tldrAnswer:
-      'Anthropic Official XLSX Skill (from anthropics/skills, ~202,300+ Stars) enforces dynamic Excel formula generation, automated formula error auditing, and executive table formatting across `.xlsx` and `.csv` workbooks.',
+      'Anthropic Official XLSX Skill (from anthropics/skills, ~206,100+ Stars) enforces dynamic Excel formula generation, automated formula error auditing, and executive table formatting across `.xlsx` and `.csv` workbooks.',
     primaryTag: 'Excel & XLSX',
     tags: ['Excel', 'XLSX', 'NPV/IRR', 'Data Cleaning'],
     languageLabel: 'English / Bilingual',
@@ -692,12 +692,12 @@ export const AI_SKILLS_EN_MAP: Record<string, Partial<AISkillItem>> = {
   'business-cfo-commercial-skills': {
     title: 'Business, CFO & Commercial Advisory Skills',
     shortDesc:
-      'Library of 410+ Agent Skills (~30.6K Stars, MIT) covering CFO finance, business operations, commercial strategy, and compliance.',
+      'Library of 410+ Agent Skills (~31.1K Stars, MIT) covering CFO finance, business operations, commercial strategy, and compliance.',
     summary:
       'Extensive open-source collection by Alireza Rezvani for corporate strategy, financial KPIs, and executive decision support.',
     tldrAnswer:
-      'Business, CFO & Commercial Advisory Skills (alirezarezvani/claude-skills, ~30,600+ GitHub Stars, MIT license) packages 410+ skills and 120+ specialist personas spanning CFO advisory, commercial operations, product strategy, and compliance.',
-    primaryTag: '30.6K Stars',
+      'Business, CFO & Commercial Advisory Skills (alirezarezvani/claude-skills, ~31,000+ GitHub Stars, MIT license) packages 410+ skills and 120+ specialist personas spanning CFO advisory, commercial operations, product strategy, and compliance.',
+    primaryTag: '31.1K Stars',
     tags: ['CFO', 'Business Ops', 'Strategy', 'MIT'],
     languageLabel: 'English',
     adviceStudent:
@@ -724,11 +724,11 @@ export const AI_SKILLS_EN_MAP: Record<string, Partial<AISkillItem>> = {
   'trailofbits-web3-security': {
     title: 'Trail of Bits Security & Smart Contract Audit',
     shortDesc:
-      '85+ production-tested security skills (~8.5K Stars) from premier cybersecurity firm Trail of Bits for smart contract auditing.',
+      '85+ production-tested security skills (~8.7K Stars) from premier cybersecurity firm Trail of Bits for smart contract auditing.',
     summary:
       'Trains AI agents in threat modeling, vulnerability research, static analysis, and secure smart contract review.',
     tldrAnswer:
-      'Trail of Bits Skills (trailofbits/skills, ~8,500+ GitHub Stars, CC-BY-SA-4.0) delivers 85+ security research and smart contract audit workflows authored by Trail of Bits to catch reentrancy, access-control, and cryptographic flaws.',
+      'Trail of Bits Skills (trailofbits/skills, ~8,700+ GitHub Stars, CC-BY-SA-4.0) delivers 85+ security research and smart contract audit workflows authored by Trail of Bits to catch reentrancy, access-control, and cryptographic flaws.',
     primaryTag: 'Trail of Bits',
     tags: ['Security Audit', 'Smart Contract', 'Threat Model', 'Web3'],
     languageLabel: 'English (Security)',
@@ -775,7 +775,7 @@ export const AI_SKILLS_EN_MAP: Record<string, Partial<AISkillItem>> = {
     limits: ['Always test on Preprod/Preview Testnets—never use Mainnet wallets for learning.'],
     steps: [
       'Unlock with 10 VNE Points to view the official Cardano Foundation & MeshJS links.',
-      'Install via `npx skills add MeshJS/skills` or clone `cardano-dev-skills`.',
+      'Install via `/plugin marketplace add cardano-foundation/cardano-dev-skills` or clone `cardano-dev-skills`.',
       'Build and test Aiken contracts safely on Preprod Testnet.',
     ],
     faqs: [
@@ -788,7 +788,7 @@ export const AI_SKILLS_EN_MAP: Record<string, Partial<AISkillItem>> = {
   'openzeppelin-pashov-solidity-audit': {
     title: 'OpenZeppelin & Pashov Solidity Security Suite',
     shortDesc:
-      'Combines official OpenZeppelin contract skills with Pashov Audit Group (~1.3K Stars) Solidity auditing workflows.',
+      'Combines official OpenZeppelin contract skills with Pashov Audit Group (~229 Stars) Solidity auditing workflows.',
     summary:
       'Pairs secure ERC-20/ERC-721 architecture guidelines from OpenZeppelin with parallelized vulnerability auditing from Pashov.',
     tldrAnswer:
@@ -820,12 +820,12 @@ export const AI_SKILLS_EN_MAP: Record<string, Partial<AISkillItem>> = {
   'coreyhaines-marketing-skills': {
     title: 'Marketing & Growth Engineering Skills (CRO, Copy, Funnel)',
     shortDesc:
-      'GitHub largest Marketing Agent Skills pack (~63.4K Stars, MIT) covering CRO, copywriting, pricing psychology, and growth funnels.',
+      'GitHub largest Marketing Agent Skills pack (~65.3K Stars, MIT) covering CRO, copywriting, pricing psychology, and growth funnels.',
     summary:
       'Built by Corey Haines to turn AI agents into disciplined growth marketers instead of generic copywriters.',
     tldrAnswer:
-      'Marketing Skills (coreyhaines31/marketingskills, ~63,400+ GitHub Stars, MIT license) is the #1 open-source marketing skill collection on GitHub, providing battle-tested playbooks for CRO, copywriting, email sequences, pricing, and funnel analytics.',
-    primaryTag: '63.4K Stars',
+      'Marketing Skills (coreyhaines31/marketingskills, ~65,300+ GitHub Stars, MIT license) is the #1 open-source marketing skill collection on GitHub, providing battle-tested playbooks for CRO, copywriting, email sequences, pricing, and funnel analytics.',
+    primaryTag: '65.3K Stars',
     tags: ['Digital Marketing', 'CRO', 'Copywriting', 'MIT'],
     languageLabel: 'English',
     adviceStudent:
@@ -840,7 +840,7 @@ export const AI_SKILLS_EN_MAP: Record<string, Partial<AISkillItem>> = {
     limits: ['Adapt idioms and benchmarks to your local market audience.'],
     steps: [
       'Unlock with 10 VNE Points to access `coreyhaines31/marketingskills`.',
-      'Install via `npx skills add coreyhaines31/marketingskills`.',
+      'Install via `/plugin marketplace add coreyhaines31/marketingskills`.',
       'Invoke Copywriting, CRO, or Launch Strategy modules.',
     ],
     faqs: [
@@ -853,12 +853,12 @@ export const AI_SKILLS_EN_MAP: Record<string, Partial<AISkillItem>> = {
   'claude-universal-seo-geo-aeo': {
     title: 'Universal SEO + GEO/AEO Audit Suite (26 Sub-Skills)',
     shortDesc:
-      'Comprehensive SEO skill suite (~33.3K Stars, MIT) with 26 sub-skills covering Technical SEO, E-E-A-T, JSON-LD Schema, and llms.txt.',
+      'Comprehensive SEO skill suite (~35.2K Stars, MIT) with 26 sub-skills covering Technical SEO, E-E-A-T, JSON-LD Schema, and llms.txt.',
     summary:
       'Maintained by AgriciDaniel to audit websites across both traditional Google Search and modern AI Answer Engines.',
     tldrAnswer:
-      'Universal SEO Audit Suite (AgriciDaniel/claude-seo, ~33,300+ GitHub Stars, MIT license) orchestrates 26 sub-skills and 19 sub-agents to audit Technical SEO, E-E-A-T signals, JSON-LD schema markup, llms.txt, and AI agent readiness.',
-    primaryTag: '33.3K Stars',
+      'Universal SEO Audit Suite (AgriciDaniel/claude-seo, ~35,200+ GitHub Stars, MIT license) orchestrates 26 sub-skills and 19 sub-agents to audit Technical SEO, E-E-A-T signals, JSON-LD schema markup, llms.txt, and AI agent readiness.',
+    primaryTag: '35.2K Stars',
     tags: ['SEO', 'GEO', 'AEO', 'Schema JSON-LD', 'llms.txt'],
     languageLabel: 'English',
     adviceStudent:
@@ -886,12 +886,12 @@ export const AI_SKILLS_EN_MAP: Record<string, Partial<AISkillItem>> = {
   'geo-seo-ai-search-optimizer': {
     title: 'GEO-First AI Search Optimization (ChatGPT & Perplexity)',
     shortDesc:
-      'GEO-focused skill (~12K Stars, MIT) scoring AI Citability, auditing AI crawlers (GPTBot, PerplexityBot), and boosting AI search visibility.',
+      'GEO-focused skill (~12.2K Stars, MIT) scoring AI Citability, auditing AI crawlers (GPTBot, PerplexityBot), and boosting AI search visibility.',
     summary:
       'Focused 100% on helping websites earn citations and brand mentions inside generative answer engines.',
     tldrAnswer:
-      'GEO-First AI Search Optimization (zubair-trabzada/geo-seo-claude, ~12,000+ GitHub Stars, MIT license) evaluates Citability Scores, AI bot crawler permissions, and entity clarity to maximize citations in ChatGPT Search, Perplexity, and Google AI Overviews.',
-    primaryTag: '12K Stars • GEO',
+      'GEO-First AI Search Optimization (zubair-trabzada/geo-seo-claude, ~12,200+ GitHub Stars, MIT license) evaluates Citability Scores, AI bot crawler permissions, and entity clarity to maximize citations in ChatGPT Search, Perplexity, and Google AI Overviews.',
+    primaryTag: '12.2K Stars • GEO',
     tags: ['GEO', 'AI Search', 'Citability', 'Perplexity'],
     languageLabel: 'English',
     adviceStudent:
@@ -918,12 +918,12 @@ export const AI_SKILLS_EN_MAP: Record<string, Partial<AISkillItem>> = {
   'obra-superpowers-workflow': {
     title: 'Superpowers Agentic Coding Methodology (TDD + Plan)',
     shortDesc:
-      'World #1 coding agent methodology (~329.9K Stars, 1M+ installs, MIT): enforces Brainstorm, Spec, TDD, and self-review before shipping.',
+      'World #1 coding agent methodology (~335K Stars, 1M+ installs, MIT): enforces Brainstorm, Spec, TDD, and self-review before shipping.',
     summary:
       'Created by Jesse Vincent (obra) to stop AI coding agents from rushing into broken edits without planning or tests.',
     tldrAnswer:
-      'Superpowers (obra/superpowers, ~329,900+ GitHub Stars, MIT license) is the most popular agentic software engineering framework on GitHub, forcing agents to brainstorm, write specs, practice Test-Driven Development (TDD), and review diffs before finishing.',
-    primaryTag: '329K Stars #1',
+      'Superpowers (obra/superpowers, ~335,200+ GitHub Stars, MIT license) is the most popular agentic software engineering framework on GitHub, forcing agents to brainstorm, write specs, practice Test-Driven Development (TDD), and review diffs before finishing.',
+    primaryTag: '335K Stars #1',
     tags: ['Vibe Coding', 'TDD', 'Architecture', 'MIT'],
     languageLabel: 'English',
     adviceStudent:
@@ -933,11 +933,11 @@ export const AI_SKILLS_EN_MAP: Record<string, Partial<AISkillItem>> = {
       'Build complex features via Brainstorm -> Spec -> TDD -> Code Review.',
       'Coordinate subagents cleanly across modules without regressions.',
     ],
-    pros: ['329K+ stars and over 1 million installs; drastically cuts Vibe Coding bugs.'],
+    pros: ['335K+ stars and over 1 million installs; drastically cuts Vibe Coding bugs.'],
     limits: ['Deliberate workflow adds extra steps for trivial one-line edits.'],
     steps: [
       'Unlock with 10 VNE Points to view `obra/superpowers`.',
-      'Install via plugin marketplace or `npx skills add obra/superpowers`.',
+      'Install via plugin marketplace or `/plugin install superpowers@claude-plugins-official`.',
       'Start every new feature with brainstorming and spec planning.',
     ],
     faqs: [
@@ -950,12 +950,12 @@ export const AI_SKILLS_EN_MAP: Record<string, Partial<AISkillItem>> = {
   'ui-ux-pro-max-design': {
     title: 'UI/UX Pro Max Design Intelligence',
     shortDesc:
-      'Design intelligence skill (~155.9K Stars, MIT) for crisp typography, color tokens, and layouts free of generic AI template patterns.',
+      'Design intelligence skill (~161K Stars, MIT) for crisp typography, color tokens, and layouts free of generic AI template patterns.',
     summary:
       'Elevates React, Tailwind, and web interfaces generated by AI agents to agency-grade visual hierarchy and responsiveness.',
     tldrAnswer:
-      'UI/UX Pro Max (nextlevelbuilder/ui-ux-pro-max-skill, ~155,900+ GitHub Stars, MIT license) provides curated typography rules, color systems, and layout intelligence across industries to eliminate generic AI-looking UI.',
-    primaryTag: '155.9K Stars',
+      'UI/UX Pro Max (nextlevelbuilder/ui-ux-pro-max-skill, ~161,400+ GitHub Stars, MIT license) provides curated typography rules, color systems, and layout intelligence across industries to eliminate generic AI-looking UI.',
+    primaryTag: '161K Stars',
     tags: ['UI/UX', 'Tailwind', 'Design System', 'MIT'],
     languageLabel: 'English',
     adviceStudent:
@@ -982,11 +982,11 @@ export const AI_SKILLS_EN_MAP: Record<string, Partial<AISkillItem>> = {
   'vercel-gemini-cloudflare-skills': {
     title: 'Official Cloud & AI SDK Pack (Vercel + Gemini + Cloudflare)',
     shortDesc:
-      'Three official vendor skill packs from Vercel (~35K Stars), Google Gemini (~4.9K Stars), and Cloudflare (~3.5K Stars).',
+      'Three official vendor skill packs from Vercel (~35.7K Stars), Google Gemini (~4.9K Stars), and Cloudflare (~3.5K Stars).',
     summary:
       'Keeps AI agents grounded in current Next.js/React patterns, official Google Gemini SDKs, and Cloudflare Workers/Wrangler configs.',
     tldrAnswer:
-      'Official Cloud & AI SDK Pack curates three vendor-maintained repositories—Vercel Labs (vercel-labs/agent-skills, ~35,100+ Stars), Google Gemini (google-gemini/gemini-skills, ~4,900+ Stars), and Cloudflare (cloudflare/skills, ~3,500+ Stars)—for accurate modern web and AI deployment.',
+      'Official Cloud & AI SDK Pack curates three vendor-maintained repositories—Vercel Labs (vercel-labs/agent-skills, ~35,700+ Stars), Google Gemini (google-gemini/gemini-skills, ~4,900+ Stars), and Cloudflare (cloudflare/skills, ~3,500+ Stars)—for accurate modern web and AI deployment.',
     primaryTag: 'Official Cloud Pack',
     tags: ['Vercel', 'Gemini API', 'Cloudflare', 'Next.js'],
     languageLabel: 'English',
@@ -1053,17 +1053,17 @@ export const AI_SKILLS_EN_MAP: Record<string, Partial<AISkillItem>> = {
   'imbad-academic-research-skills': {
     title: 'Academic Research Pipeline (Research -> Write -> Review)',
     shortDesc:
-      'Top-starred research suite (~59.1K Stars): Socratic planning (/ars-plan), personal voice calibration, and anti-hallucination citation gates.',
+      'Top-starred research suite (~60.2K Stars): Socratic planning (/ars-plan), personal voice calibration, and anti-hallucination citation gates.',
     summary:
       'Complete 5-stage academic lifecycle for researchers: Research -> Write -> Review -> Revise -> Finalize.',
     tldrAnswer:
-      'Academic Research Pipeline (Imbad0202/academic-research-skills, ~59,100+ GitHub Stars) equips AI agents with a 5-stage scholarly workflow featuring Socratic dialogue planning (/ars-plan), style calibration, and strict anti-hallucination blocking gates.',
-    primaryTag: '59.1K Stars',
+      'Academic Research Pipeline (Imbad0202/academic-research-skills, ~60,100+ GitHub Stars) equips AI agents with a 5-stage scholarly workflow featuring Socratic dialogue planning (/ars-plan), style calibration, and strict anti-hallucination blocking gates.',
+    primaryTag: '60.2K Stars',
     tags: ['Academic Pipeline', 'Socratic Plan', 'Anti-Hallucination', 'PhD'],
     languageLabel: 'English (Academic)',
     adviceStudent:
       'Start every new paper with `/ars-plan` so the agent challenges and sharpens your thesis before drafting.',
-    benefitNote: 'Unlock the official GitHub link (~59.1K Stars) and CLI command with 10 VNE Points.',
+    benefitNote: 'Unlock the official GitHub link (~60.2K Stars) and CLI command with 10 VNE Points.',
     useCases: [
       'Plan scholarly papers through Socratic questioning.',
       'Enforce citation verification and preserve your authentic academic voice.',
@@ -1072,7 +1072,7 @@ export const AI_SKILLS_EN_MAP: Record<string, Partial<AISkillItem>> = {
     limits: ['Multi-step workflow suited for full papers and theses rather than short essays.'],
     steps: [
       'Unlock with 10 VNE Points to access `Imbad0202/academic-research-skills`.',
-      'Install via `npx skills add Imbad0202/academic-research-skills` or copy SKILL.md.',
+      'Install via `/plugin marketplace add Imbad0202/academic-research-skills` or copy SKILL.md.',
       'Run the planning step before generating manuscript prose.',
     ],
     faqs: [
@@ -1117,11 +1117,11 @@ export const AI_SKILLS_EN_MAP: Record<string, Partial<AISkillItem>> = {
   'claude-prism-latex-workspace': {
     title: 'Claude Prism: Offline LaTeX + Python Scientific Workspace',
     shortDesc:
-      'Offline-first scientific writing workspace (~1.8K Stars, MIT) uniting LaTeX, Python, and 100+ local research skills.',
+      'Offline-first scientific writing workspace (~1.9K Stars, MIT) uniting LaTeX, Python, and 100+ local research skills.',
     summary:
       'Designed for researchers and faculty handling sensitive or unpublished datasets locally.',
     tldrAnswer:
-      'Claude Prism (delibae/claude-prism, ~1,860+ GitHub Stars, MIT license) is an offline-first scientific workspace combining LaTeX, Python, and 100+ research skills running locally to protect unpublished research data.',
+      'Claude Prism (delibae/claude-prism, ~1,800+ GitHub Stars, MIT license) is an offline-first scientific workspace combining LaTeX, Python, and 100+ research skills running locally to protect unpublished research data.',
     primaryTag: 'LaTeX + Python',
     tags: ['LaTeX', 'Python', 'Offline Research', 'MIT'],
     languageLabel: 'English (Academic)',
@@ -1216,7 +1216,7 @@ export const AI_SKILLS_EN_MAP: Record<string, Partial<AISkillItem>> = {
     shortDesc:
       '280+ open-source agent skills for literature reviews, hypothesis formation, experimental design, data analysis, and peer review.',
     summary:
-      'Unites `KalarisLabs/research-agent-skills` (280+ skills) and `WenyuChiou/ai-research-skills` (~710 Stars, MIT) for cross-agent research.',
+      'Unites `KalarisLabs/research-agent-skills` (280+ skills) and `WenyuChiou/ai-research-skills` (~258 Stars, MIT) for cross-agent research.',
     tldrAnswer:
       'Research Co-Scientist (KalarisLabs/research-agent-skills & WenyuChiou/ai-research-skills) delivers 280+ modular SKILL.md workflows covering literature synthesis, hypothesis formulation, experiment design, citation checks, and peer review.',
     primaryTag: '280+ Research Skills',
@@ -1246,17 +1246,17 @@ export const AI_SKILLS_EN_MAP: Record<string, Partial<AISkillItem>> = {
   'obsidian-academic-second-brain': {
     title: 'Obsidian Official Skills (Second Brain & Study Vault)',
     shortDesc:
-      'Official Obsidian skills (~55.3K Stars, MIT) teaching AI agents Markdown, Obsidian Bases, and JSON Canvas for study and teaching vaults.',
+      'Official Obsidian skills (~57.5K Stars, MIT) teaching AI agents Markdown, Obsidian Bases, and JSON Canvas for study and teaching vaults.',
     summary:
       'Helps students, lecturers, and researchers turn scattered lecture slides and PDFs into connected knowledge graphs.',
     tldrAnswer:
-      'Obsidian Official Skills (obsidianmd/obsidian-skills, ~55,300+ GitHub Stars, MIT license) is maintained by the Obsidian team to help AI agents build bidirectional study notes, Obsidian Bases literature tables, and JSON Canvas mind maps.',
-    primaryTag: '55.3K Stars • Official',
+      'Obsidian Official Skills (obsidianmd/obsidian-skills, ~57,500+ GitHub Stars, MIT license) is maintained by the Obsidian team to help AI agents build bidirectional study notes, Obsidian Bases literature tables, and JSON Canvas mind maps.',
+    primaryTag: '57.5K Stars • Official',
     tags: ['Obsidian', 'Second Brain', 'Study Notes', 'MIT'],
     languageLabel: 'English / Multilingual',
     adviceStudent:
       'Students can combine Obsidian with this skill to organize lecture slides, formulas, and book summaries for fast exam revision.',
-    benefitNote: 'Unlock the official Obsidian GitHub link (~55.3K Stars) with 10 VNE Points.',
+    benefitNote: 'Unlock the official Obsidian GitHub link (~57.5K Stars) with 10 VNE Points.',
     useCases: [
       'Convert lecture slides and PDFs into interconnected Markdown study notes.',
       'Build Obsidian Bases literature tables for dissertations.',
@@ -1266,7 +1266,7 @@ export const AI_SKILLS_EN_MAP: Record<string, Partial<AISkillItem>> = {
     limits: ['Requires the free Obsidian app on desktop or mobile to render canvases and links.'],
     steps: [
       'Unlock with 10 VNE Points to access `obsidianmd/obsidian-skills`.',
-      'Install via `npx skills add obsidianmd/obsidian-skills` inside your Vault.',
+      'Install via `/plugin marketplace add obsidianmd/obsidian-skills` inside your Vault.',
       'Ask your agent to synthesize lectures or generate Canvas diagrams.',
     ],
     faqs: [
@@ -1279,12 +1279,12 @@ export const AI_SKILLS_EN_MAP: Record<string, Partial<AISkillItem>> = {
   'deep-paper-note-obsidian': {
     title: 'DeepPaperNote: Deep Paper Reading & Vault Linking',
     shortDesc:
-      'Turns dense academic PDFs into structured reading notes (~1.46K Stars, MIT) linked directly to your existing research vault.',
+      'Turns dense academic PDFs into structured reading notes (~1.5K Stars, MIT) linked directly to your existing research vault.',
     summary:
       'Helps students, postgraduates, and faculty read papers through their discipline lens rather than producing shallow summaries.',
     tldrAnswer:
-      'DeepPaperNote (917Dhj/DeepPaperNote, ~1,460+ GitHub Stars, MIT license) guides AI agents to dissect dense research papers by methodology and contribution while linking takeaways to papers already in your research vault.',
-    primaryTag: '1.46K Stars',
+      'DeepPaperNote (917Dhj/DeepPaperNote, ~1,400+ GitHub Stars, MIT license) guides AI agents to dissect dense research papers by methodology and contribution while linking takeaways to papers already in your research vault.',
+    primaryTag: '1.5K Stars',
     tags: ['Paper Reading', 'Obsidian', 'Literature Note', 'MIT'],
     languageLabel: 'English / Multilingual',
     adviceStudent:
@@ -1344,17 +1344,17 @@ export const AI_SKILLS_EN_MAP: Record<string, Partial<AISkillItem>> = {
   'harness-zotero-office-academic': {
     title: 'Zotero + Office + 27 Academic Skills Hub',
     shortDesc:
-      'AI agent control hub (~3.29K Stars, MIT) connecting Zotero, MS Office/WPS, SVG-to-PPTX conversion, and 27 academic skills.',
+      'AI agent control hub (~3.3K Stars, MIT) connecting Zotero, MS Office/WPS, SVG-to-PPTX conversion, and 27 academic skills.',
     summary:
       'Automates everyday academic document workflows linking Zotero reference libraries with Word and PowerPoint.',
     tldrAnswer:
-      'Harness Anything (yb2460/harness-anything, ~3,290+ GitHub Stars, MIT license) bridges Zotero, MS Office/WPS, editable SVG-to-PowerPoint (.pptx) conversion, and 27 academic skills for lecturers, students, and researchers.',
-    primaryTag: '3.29K Stars • Zotero',
+      'Harness Anything (yb2460/harness-anything, ~3,300+ GitHub Stars, MIT license) bridges Zotero, MS Office/WPS, editable SVG-to-PowerPoint (.pptx) conversion, and 27 academic skills for lecturers, students, and researchers.',
+    primaryTag: '3.3K Stars • Zotero',
     tags: ['Zotero', 'PowerPoint', 'MS Office', '27 Academic Skills'],
     languageLabel: 'English / Multilingual',
     adviceStudent:
       'SVG-to-PPTX conversion is great for turning conceptual framework diagrams into editable vector PowerPoint slides.',
-    benefitNote: 'Unlock the official MIT GitHub link (~3.29K Stars) with 10 VNE Points.',
+    benefitNote: 'Unlock the official MIT GitHub link (~3.3K Stars) with 10 VNE Points.',
     useCases: [
       'Query and organize citations directly with Zotero.',
       'Convert SVG conceptual diagrams into editable PowerPoint (.pptx) slides.',
@@ -1377,11 +1377,11 @@ export const AI_SKILLS_EN_MAP: Record<string, Partial<AISkillItem>> = {
   'letitbk-academic-starter-kit': {
     title: 'Academic AI Starter Kit for Faculty & PhD Researchers',
     shortDesc:
-      'Beginner-friendly academic setup (~220+ Stars, MIT) with safe read-only data settings, core skills, and cross-model review workflows.',
+      'Beginner-friendly academic setup (~240+ Stars, MIT) with safe read-only data settings, core skills, and cross-model review workflows.',
     summary:
       'Helps faculty and graduate researchers adopt AI coding agents safely without risking raw datasets or multi-project confusion.',
     tldrAnswer:
-      'Academic AI Starter Kit (letitbk/claude-academic-setup, ~220+ GitHub Stars, MIT license) provides safe workspace guardrails, core academic skills, and cross-model review workflows (e.g., Claude + Codex/Gemini) for researchers new to AI agents.',
+      'Academic AI Starter Kit (letitbk/claude-academic-setup, ~240+ GitHub Stars, MIT license) provides safe workspace guardrails, core academic skills, and cross-model review workflows (e.g., Claude + Codex/Gemini) for researchers new to AI agents.',
     primaryTag: 'Starter Kit',
     tags: ['Academic Setup', 'Cross-Model Review', 'Safe Settings', 'MIT'],
     languageLabel: 'English (Academic)',
@@ -1413,12 +1413,12 @@ export const AI_SKILLS_EN_MAP: Record<string, Partial<AISkillItem>> = {
   'huggingface-official-skills': {
     title: 'Hugging Face Official AI & ML Skills',
     shortDesc:
-      'Official Hugging Face skills (~11.4K Stars, Apache-2.0) empowering AI agents to query datasets, evaluate models, and run ML pipelines.',
+      'Official Hugging Face skills (~11.5K Stars, Apache-2.0) empowering AI agents to query datasets, evaluate models, and run ML pipelines.',
     summary:
       'Connects AI agents to the Hugging Face ecosystem for open dataset discovery, model benchmarking, and fine-tuning.',
     tldrAnswer:
       'Hugging Face Official Skills (huggingface/skills, ~11,400+ GitHub Stars, Apache-2.0 license) equips AI agents with current workflows to search Hugging Face Datasets, evaluate open-weight models, and build reproducible ML experiments.',
-    primaryTag: '11.4K Stars • HF',
+    primaryTag: '11.5K Stars • HF',
     tags: ['Hugging Face', 'Machine Learning', 'Datasets', 'Apache-2.0'],
     languageLabel: 'English (AI/ML)',
     adviceStudent:
@@ -1432,7 +1432,7 @@ export const AI_SKILLS_EN_MAP: Record<string, Partial<AISkillItem>> = {
     limits: ['Large model fine-tuning requires GPU compute or Google Colab / Kaggle.'],
     steps: [
       'Unlock with 10 VNE Points to access `huggingface/skills`.',
-      'Install via `npx skills add huggingface/skills`.',
+      'Install via `/plugin marketplace add huggingface/skills`.',
       'Ask your agent to search datasets or scaffold ML evaluation pipelines.',
     ],
     faqs: [
@@ -1445,17 +1445,17 @@ export const AI_SKILLS_EN_MAP: Record<string, Partial<AISkillItem>> = {
   'excalidraw-diagram-skill': {
     title: 'Excalidraw Diagram & Architecture Sketcher',
     shortDesc:
-      'Generates clean Excalidraw architecture maps, conceptual models, and lecture flowcharts (~5.37K Stars) with visual layout checks.',
+      'Generates clean Excalidraw architecture maps, conceptual models, and lecture flowcharts (~5.4K Stars) with visual layout checks.',
     summary:
       'Converts natural-language descriptions into editable Excalidraw diagrams without overlapping text or broken arrows.',
     tldrAnswer:
-      'Excalidraw Diagram Skill (coleam00/excalidraw-diagram-skill, ~5,370+ GitHub Stars) enables AI agents to generate hand-drawn style conceptual frameworks, system maps, and lecture flowcharts in valid Excalidraw JSON with layout verification.',
-    primaryTag: '5.37K Stars • Diagram',
+      'Excalidraw Diagram Skill (coleam00/excalidraw-diagram-skill, ~5,400+ GitHub Stars) enables AI agents to generate hand-drawn style conceptual frameworks, system maps, and lecture flowcharts in valid Excalidraw JSON with layout verification.',
+    primaryTag: '5.4K Stars • Diagram',
     tags: ['Excalidraw', 'Diagram', 'Flowchart', 'Conceptual Model'],
     languageLabel: 'English / Multilingual',
     adviceStudent:
       'Students and lecturers can quickly sketch conceptual models (IV -> Mediator -> DV) for thesis slides and reports.',
-    benefitNote: 'Unlock the official GitHub link (~5.37K Stars) with 10 VNE Points.',
+    benefitNote: 'Unlock the official GitHub link (~5.4K Stars) with 10 VNE Points.',
     useCases: [
       'Sketch Conceptual Frameworks and research methodology pipelines.',
       'Create system architecture and data-flow diagrams for lectures.',
@@ -1477,17 +1477,17 @@ export const AI_SKILLS_EN_MAP: Record<string, Partial<AISkillItem>> = {
   'anthropic-claude-cookbooks-skills': {
     title: 'Anthropic Claude Cookbooks (RAG, Data & Multimodal)',
     shortDesc:
-      'Official Anthropic recipes (~55.4K Stars, MIT) for RAG pipelines, PDF/chart data extraction, LLM evaluations, and structured analysis.',
+      'Official Anthropic recipes (~55.9K Stars, MIT) for RAG pipelines, PDF/chart data extraction, LLM evaluations, and structured analysis.',
     summary:
       'Production-tested notebooks and architectural guides directly from Anthropic engineers.',
     tldrAnswer:
-      'Anthropic Claude Cookbooks (anthropics/claude-cookbooks, ~55,400+ GitHub Stars, MIT license) provides official engineering recipes for Contextual Retrieval (RAG), multimodal PDF/chart extraction, and automated LLM evaluation (Evals).',
-    primaryTag: '55.4K Stars • Official',
+      'Anthropic Claude Cookbooks (anthropics/claude-cookbooks, ~55,800+ GitHub Stars, MIT license) provides official engineering recipes for Contextual Retrieval (RAG), multimodal PDF/chart extraction, and automated LLM evaluation (Evals).',
+    primaryTag: '55.9K Stars • Official',
     tags: ['RAG', 'Evals', 'Multimodal', 'Python', 'MIT'],
     languageLabel: 'English (Python)',
     adviceStudent:
       'AI/FinTech students building RAG chatbots or PDF financial-statement extractors should study the official `capabilities/` recipes.',
-    benefitNote: 'Unlock the official Anthropic GitHub link (~55.4K Stars) with 10 VNE Points.',
+    benefitNote: 'Unlock the official Anthropic GitHub link (~55.9K Stars) with 10 VNE Points.',
     useCases: [
       'Build citation-grounded RAG assistants for private document libraries.',
       'Extract structured JSON/CSV data from charts and financial PDFs.',
@@ -1509,17 +1509,17 @@ export const AI_SKILLS_EN_MAP: Record<string, Partial<AISkillItem>> = {
   'voltagent-awesome-agent-skills': {
     title: 'VoltAgent Awesome Agent Skills (1,000+ Official & Community)',
     shortDesc:
-      'Curated catalog of 1,000+ Agent Skills (~37.6K Stars, MIT) spanning Python/Pandas data analysis, SQL, Matplotlib charts, and AI dev.',
+      'Curated catalog of 1,000+ Agent Skills (~37.9K Stars, MIT) spanning Python/Pandas data analysis, SQL, Matplotlib charts, and AI dev.',
     summary:
       'Helps analysts, developers, and faculty quickly discover vetted skills from official dev teams and the community.',
     tldrAnswer:
-      'VoltAgent Awesome Agent Skills (VoltAgent/awesome-agent-skills, ~37,600+ GitHub Stars, MIT license) curates over 1,000 SKILL.md modules from official teams and the open-source community across Python data science, SQL, visualization, and automation.',
-    primaryTag: '37.6K Stars • 1,000+ Skills',
+      'VoltAgent Awesome Agent Skills (VoltAgent/awesome-agent-skills, ~37,900+ GitHub Stars, MIT license) curates over 1,000 SKILL.md modules from official teams and the open-source community across Python data science, SQL, visualization, and automation.',
+    primaryTag: '37.9K Stars • 1,000+ Skills',
     tags: ['Data Analysis', 'SQL', 'Python', 'Awesome List', 'MIT'],
     languageLabel: 'English',
     adviceStudent:
       'Use this directory as a curated index whenever you need specialized skills for SQL, Pandas, PostgreSQL, or visualization.',
-    benefitNote: 'Unlock the official MIT GitHub link (~37.6K Stars) with 10 VNE Points.',
+    benefitNote: 'Unlock the official MIT GitHub link (~37.9K Stars) with 10 VNE Points.',
     useCases: [
       'Find vetted skills for Pandas EDA, SQL optimization, and Matplotlib plotting.',
       'Browse official vendor skills organized by technology stack.',
@@ -1541,17 +1541,17 @@ export const AI_SKILLS_EN_MAP: Record<string, Partial<AISkillItem>> = {
   'sickn33-agentic-awesome-skills': {
     title: 'Agentic Awesome Skills (3,000+ Skills & Local Discovery)',
     shortDesc:
-      'Massive collection of 3,000+ reusable Agent Skills (~50.6K Stars, MIT) with local catalog discovery and plan preview tooling.',
+      'Massive collection of 3,000+ reusable Agent Skills (~51.2K Stars, MIT) with local catalog discovery and plan preview tooling.',
     summary:
       'Includes AAS Core CLI for searching, selecting, and previewing skills across Claude Code, Codex, Cursor, and Gemini CLI.',
     tldrAnswer:
-      'Agentic Awesome Skills (sickn33/agentic-awesome-skills, ~50,600+ GitHub Stars, MIT license) offers 3,000+ reusable skills paired with AAS Core local catalog discovery and plan previews for Claude Code, Cursor, Codex, and Gemini CLI.',
-    primaryTag: '50.6K Stars • 3,000+ Skills',
+      'Agentic Awesome Skills (sickn33/agentic-awesome-skills, ~51,200+ GitHub Stars, MIT license) offers 3,000+ reusable skills paired with AAS Core local catalog discovery and plan previews for Claude Code, Cursor, Codex, and Gemini CLI.',
+    primaryTag: '51.2K Stars • 3,000+ Skills',
     tags: ['Catalog', 'Data & AI', 'MCP', 'MIT'],
     languageLabel: 'English',
     adviceStudent:
       'Use its local catalog discovery tool so your agent only loads 2-3 relevant skills instead of flooding context.',
-    benefitNote: 'Unlock the official MIT GitHub link (~50.6K Stars) with 10 VNE Points.',
+    benefitNote: 'Unlock the official MIT GitHub link (~51.2K Stars) with 10 VNE Points.',
     useCases: [
       'Discover reusable skills for data profiling, automation, and coding.',
       'Preview execution plans before an agent modifies files.',
@@ -1560,7 +1560,7 @@ export const AI_SKILLS_EN_MAP: Record<string, Partial<AISkillItem>> = {
     limits: ['For specialized academic peer review, prefer dedicated research skills.'],
     steps: [
       'Unlock with 10 VNE Points to view `sickn33/agentic-awesome-skills`.',
-      'Install via `npx skills add sickn33/agentic-awesome-skills`.',
+      'Install via `git clone https://github.com/sickn33/agentic-awesome-skills.git`.',
       'Query the local catalog to activate only the skills needed for your task.',
     ],
     faqs: [
@@ -1573,17 +1573,17 @@ export const AI_SKILLS_EN_MAP: Record<string, Partial<AISkillItem>> = {
   'phuryn-pm-skills': {
     title: 'PM Skills Marketplace (100+ Product Strategy & Growth)',
     shortDesc:
-      'GitHub leading Product Management skills pack (~28.4K Stars, MIT): Discovery, PRDs, User Stories, Positioning, and Go-to-Market.',
+      'GitHub leading Product Management skills pack (~28.6K Stars, MIT): Discovery, PRDs, User Stories, Positioning, and Go-to-Market.',
     summary:
       'Equips Business/Digital Economy students, Product Managers, and Founders with 100+ structured product workflows.',
     tldrAnswer:
-      'PM Skills Marketplace (phuryn/pm-skills, ~28,400+ GitHub Stars, MIT license) packages 100+ Product Management skills and commands spanning Customer Discovery, PRD drafting, feature prioritization, and Go-to-Market execution.',
-    primaryTag: '28.4K Stars • PM',
+      'PM Skills Marketplace (phuryn/pm-skills, ~28,600+ GitHub Stars, MIT license) packages 100+ Product Management skills and commands spanning Customer Discovery, PRD drafting, feature prioritization, and Go-to-Market execution.',
+    primaryTag: '28.6K Stars • PM',
     tags: ['Product Management', 'PRD', 'Startup', 'Strategy', 'MIT'],
     languageLabel: 'English',
     adviceStudent:
       'Great for Business students preparing startup pitch decks, case competitions, or digital product capstones.',
-    benefitNote: 'Unlock the official MIT GitHub link (~28.4K Stars) with 10 VNE Points.',
+    benefitNote: 'Unlock the official MIT GitHub link (~28.6K Stars) with 10 VNE Points.',
     useCases: [
       'Run structured Customer Discovery and Value Proposition framing.',
       'Draft PRDs, User Stories, and RICE/ICE prioritization matrices.',
@@ -1606,17 +1606,17 @@ export const AI_SKILLS_EN_MAP: Record<string, Partial<AISkillItem>> = {
   'remotion-video-skills': {
     title: 'Remotion Official Video Skills (Explainer & Lecture Videos)',
     shortDesc:
-      'Official Remotion Agent Skills (~8.48K Stars) for generating animated lecture videos, data charts, and synchronized captions in React.',
+      'Official Remotion Agent Skills (~9K Stars) for generating animated lecture videos, data charts, and synchronized captions in React.',
     summary:
       'Empowers lecturers, educators, and creators to render crisp 1080p MP4 educational videos programmatically.',
     tldrAnswer:
-      'Remotion Official Video Skills (remotion-dev/skills, ~8,480+ GitHub Stars) teaches AI agents to build programmatic explainer videos, animated data charts, and synchronized captions in React + TypeScript for clean MP4 rendering.',
-    primaryTag: '8.48K Stars • Video',
+      'Remotion Official Video Skills (remotion-dev/skills, ~9,000+ GitHub Stars) teaches AI agents to build programmatic explainer videos, animated data charts, and synchronized captions in React + TypeScript for clean MP4 rendering.',
+    primaryTag: '9K Stars • Video',
     tags: ['Remotion', 'Video Lecture', 'Captions', 'React'],
     languageLabel: 'English (React/TS)',
     adviceStudent:
       'Educators and media students can use this to render crisp animated explainers for economics concepts or project demos.',
-    benefitNote: 'Unlock the official Remotion GitHub link (~8.48K Stars) with 10 VNE Points.',
+    benefitNote: 'Unlock the official Remotion GitHub link (~9K Stars) with 10 VNE Points.',
     useCases: [
       'Create animated explainer clips for finance, economics, and tech lessons.',
       'Generate synchronized word-level captions and data-driven motion charts.',
@@ -1640,7 +1640,7 @@ export const AI_SKILLS_EN_MAP: Record<string, Partial<AISkillItem>> = {
     shortDesc:
       'Tailors CVs truthfully to target Job Descriptions (JDs) for ATS systems, writes Cover Letters, and drills STAR interviews.',
     summary:
-      'Unites `proficientlyjobs/proficiently-claude-skills` (~477 Stars) and `amanattar/resume-tailoring-skill` (MIT) for graduating students and professionals.',
+      'Unites `proficientlyjobs/proficiently-claude-skills` (~488 Stars) and `amanattar/resume-tailoring-skill` (MIT) for graduating students and professionals.',
     tldrAnswer:
       'ATS Resume Tailoring & Career Prep combines proficiently-claude-skills and resume-tailoring-skill (MIT) to benchmark your master CV against a target Job Description, optimize ATS keywords without inventing metrics, and practice STAR interviews.',
     primaryTag: 'CV & Interview',
@@ -1669,24 +1669,24 @@ export const AI_SKILLS_EN_MAP: Record<string, Partial<AISkillItem>> = {
     ],
   },
   'composio-awesome-claude-skills': {
-    title: 'Composio Awesome Claude Skills (80.7K Stars Mega Directory)',
+    title: 'Composio Awesome Claude Skills (81.3K Stars Mega Directory)',
     shortDesc:
-      'One of GitHub largest curated Claude Skills directories (~80.7K Stars) covering Notion, Google Workspace, research, and daily productivity.',
+      'One of GitHub largest curated Claude Skills directories (~81.3K Stars) covering Notion, Google Workspace, research, and daily productivity.',
     summary:
       'Maintained by ComposioHQ as a central catalog for personal productivity, office automation, and research workflows.',
     tldrAnswer:
-      'Composio Awesome Claude Skills (ComposioHQ/awesome-claude-skills, ~80,700+ GitHub Stars) is a premier curated directory of Agent Skills and tools spanning Google Workspace, Notion, Slack, academic research, and daily productivity.',
-    primaryTag: '80.7K Stars #1 Dir',
+      'Composio Awesome Claude Skills (ComposioHQ/awesome-claude-skills, ~81,300+ GitHub Stars) is a premier curated directory of Agent Skills and tools spanning Google Workspace, Notion, Slack, academic research, and daily productivity.',
+    primaryTag: '81.3K Stars #1 Dir',
     tags: ['Productivity', 'Workspace', 'Automation', 'Awesome List'],
     languageLabel: 'English',
     adviceStudent:
       'Bookmark this repository as a reference index whenever you want skills for Notion, Google Docs, or study scheduling.',
-    benefitNote: 'Unlock the official GitHub link (~80.7K Stars) with 10 VNE Points.',
+    benefitNote: 'Unlock the official GitHub link (~81.3K Stars) with 10 VNE Points.',
     useCases: [
       'Find productivity skills for Google Workspace, Notion, and note organization.',
       'Explore popular community-vetted agent workflows.',
     ],
-    pros: ['80,700+ GitHub stars with active community curation across categories.'],
+    pros: ['81,300+ GitHub stars with active community curation across categories.'],
     limits: ['Curated index—open linked sub-repositories to grab specific `SKILL.md` files.'],
     steps: [
       'Unlock with 10 VNE Points to access `ComposioHQ/awesome-claude-skills`.',
@@ -1707,26 +1707,26 @@ export const AI_SKILLS_EN_MAP: Record<string, Partial<AISkillItem>> = {
   'zarazhangrui-frontend-slides': {
     title: 'Frontend Slides (Magazine-Grade Web Presentations)',
     shortDesc:
-      'GitHub most popular presentation skill (~33.3K Stars, MIT): creates crisp, animated, responsive HTML slide decks in the browser.',
+      'GitHub most popular presentation skill (~34.2K Stars, MIT): creates crisp, animated, responsive HTML slide decks in the browser.',
     summary:
       'Turns AI coding agents into visual presentation designers shipping self-contained HTML decks with strong typography.',
     tldrAnswer:
-      'Frontend Slides (zarazhangrui/frontend-slides, ~33,300+ GitHub Stars, MIT license) is the highest-starred slide skill on GitHub, enabling AI agents to craft magazine-grade, responsive HTML/CSS slide decks runnable directly in any browser.',
-    primaryTag: '33.3K Stars • Slides',
+      'Frontend Slides (zarazhangrui/frontend-slides, ~34,100+ GitHub Stars, MIT license) is the highest-starred slide skill on GitHub, enabling AI agents to craft magazine-grade, responsive HTML/CSS slide decks runnable directly in any browser.',
+    primaryTag: '34.2K Stars • Slides',
     tags: ['Slides', 'Presentation', 'HTML Deck', 'MIT'],
     languageLabel: 'English / Multilingual',
     adviceStudent:
       'Ideal for students and lecturers wanting sleek, animated presentations runnable directly in Chrome or Edge.',
-    benefitNote: 'Unlock the official MIT GitHub link (~33.3K Stars) with 10 VNE Points.',
+    benefitNote: 'Unlock the official MIT GitHub link (~34.2K Stars) with 10 VNE Points.',
     useCases: [
       'Design startup pitch decks, project demos, and interactive lecture slides.',
       'Condense long reports into high-impact visual slide narratives.',
     ],
-    pros: ['33,300+ GitHub stars—eliminates dull wall-of-text bullet slides.'],
+    pros: ['34,100+ GitHub stars—eliminates dull wall-of-text bullet slides.'],
     limits: ['Default output is an HTML presentation (exportable via browser Print-to-PDF).'],
     steps: [
       'Unlock with 10 VNE Points to access `zarazhangrui/frontend-slides`.',
-      'Install via `npx skills add zarazhangrui/frontend-slides` or load SKILL.md.',
+      'Install via `/plugin marketplace add https://github.com/zarazhangrui/frontend-slides` or load SKILL.md.',
       'Specify topic, slide count, and visual direction to generate the deck.',
     ],
     faqs: [
@@ -1739,17 +1739,17 @@ export const AI_SKILLS_EN_MAP: Record<string, Partial<AISkillItem>> = {
   'huashu-design-pptx': {
     title: 'Huashu Design: Editable PPTX & 92 Visual Styles',
     shortDesc:
-      'Versatile design skill (~31.3K Stars, MIT) with 92 visual style presets, supporting editable PowerPoint (.pptx) and infographics.',
+      'Versatile design skill (~32K Stars, MIT) with 92 visual style presets, supporting editable PowerPoint (.pptx) and infographics.',
     summary:
       'Lets users pick 3 visual directions from 6 candidates before exporting a fully editable `.pptx` deck.',
     tldrAnswer:
-      'Huashu Design (alchaincyf/huashu-design, ~31,300+ GitHub Stars, MIT license) offers a 92-style visual library and workflows to generate fully editable PowerPoint (.pptx) presentations, infographics, and product visuals.',
-    primaryTag: '31.3K Stars • PPTX',
+      'Huashu Design (alchaincyf/huashu-design, ~31,900+ GitHub Stars, MIT license) offers a 92-style visual library and workflows to generate fully editable PowerPoint (.pptx) presentations, infographics, and product visuals.',
+    primaryTag: '32K Stars • PPTX',
     tags: ['Editable PPTX', '92 Styles', 'Infographic', 'MIT'],
     languageLabel: 'English / Multilingual',
     adviceStudent:
       'Preview multiple style directions before locking in your final editable `.pptx` export.',
-    benefitNote: 'Unlock the official MIT GitHub link (~31.3K Stars) with 10 VNE Points.',
+    benefitNote: 'Unlock the official MIT GitHub link (~32K Stars) with 10 VNE Points.',
     useCases: [
       'Design corporate PowerPoint decks, infographics, and visual reports.',
       'Pick curated color and layout presets from 92 documented styles.',
@@ -1771,17 +1771,17 @@ export const AI_SKILLS_EN_MAP: Record<string, Partial<AISkillItem>> = {
   'genspark-genoffice-pptx': {
     title: 'GenOffice AI Suite (Local .PPTX / .DOCX Editor & CLI)',
     shortDesc:
-      'Open-source AI Office suite (~13.2K Stars, Apache-2.0) with CLI and agent skills to create and edit real .pptx, .docx, and .xlsx files locally.',
+      'Open-source AI Office suite (~13.7K Stars, Apache-2.0) with CLI and agent skills to create and edit real .pptx, .docx, and .xlsx files locally.',
     summary:
       'By Genspark AI—lets Claude Code, Codex, and Cursor create and modify native PowerPoint files on your machine.',
     tldrAnswer:
-      'GenOffice (genspark-ai/genoffice, ~13,200+ GitHub Stars, Apache-2.0 license) is an open-source office suite with a built-in CLI and agent skill allowing AI agents to create and edit real PowerPoint (.pptx), Word, and Excel files locally using your own API key.',
-    primaryTag: '13.2K Stars • PPTX',
+      'GenOffice (genspark-ai/genoffice, ~13,700+ GitHub Stars, Apache-2.0 license) is an open-source office suite with a built-in CLI and agent skill allowing AI agents to create and edit real PowerPoint (.pptx), Word, and Excel files locally using your own API key.',
+    primaryTag: '13.7K Stars • PPTX',
     tags: ['PowerPoint', 'GenOffice', 'BYOK', 'Apache-2.0'],
     languageLabel: 'English',
     adviceStudent:
       'Great for users who want both a visual slide editor and an AI agent skill modifying real `.pptx` files locally.',
-    benefitNote: 'Unlock the official Apache-2.0 GitHub link (~13.2K Stars) with 10 VNE Points.',
+    benefitNote: 'Unlock the official Apache-2.0 GitHub link (~13.7K Stars) with 10 VNE Points.',
     useCases: [
       'Create and edit `.pptx`, `.docx`, and `.xlsx` locally on Windows, macOS, or Linux.',
       'Use your own API key (BYOK) to redesign existing slide decks.',
@@ -1803,17 +1803,17 @@ export const AI_SKILLS_EN_MAP: Record<string, Partial<AISkillItem>> = {
   'dashi-ppt-skill': {
     title: 'Dashi PPT Skill (Browser-Editable & PPTX / PDF Export)',
     shortDesc:
-      'Presentation skill (~11.4K Stars, AGPL-3.0) generating browser-editable decks exportable directly to PowerPoint (.pptx), PDF, and HTML.',
+      'Presentation skill (~11.7K Stars, AGPL-3.0) generating browser-editable decks exportable directly to PowerPoint (.pptx), PDF, and HTML.',
     summary:
       'Lets you tweak slides visually in the browser across multiple themes before downloading the final `.pptx` or `.pdf`.',
     tldrAnswer:
-      'Dashi PPT Skill (chuspeeism/dashi-ppt-skill, ~11,400+ GitHub Stars, AGPL-3.0 license) empowers AI agents to generate multi-theme presentations you can edit visually in the browser and export to PowerPoint (.pptx), PDF, or HTML.',
-    primaryTag: '11.4K Stars • PPTX',
+      'Dashi PPT Skill (chuspeeism/dashi-ppt-skill, ~11,700+ GitHub Stars, AGPL-3.0 license) empowers AI agents to generate multi-theme presentations you can edit visually in the browser and export to PowerPoint (.pptx), PDF, or HTML.',
+    primaryTag: '11.7K Stars • PPTX',
     tags: ['PowerPoint', 'Browser Editor', 'PDF Export', 'PPTX'],
     languageLabel: 'English / Multilingual',
     adviceStudent:
       'Convenient for students and analysts who want to polish slide wording in the browser before exporting `.pptx`.',
-    benefitNote: 'Unlock the official GitHub link (~11.4K Stars) with 10 VNE Points.',
+    benefitNote: 'Unlock the official GitHub link (~11.7K Stars) with 10 VNE Points.',
     useCases: [
       'Generate themed slide decks exportable to `.pptx`, `.pdf`, or HTML.',
       'Edit slide copy and layouts visually in the browser without coding.',
@@ -1822,7 +1822,7 @@ export const AI_SKILLS_EN_MAP: Record<string, Partial<AISkillItem>> = {
     limits: ['AGPL-3.0 license: free for personal/internal use; review terms before embedding in commercial SaaS.'],
     steps: [
       'Unlock with 10 VNE Points to view `chuspeeism/dashi-ppt-skill`.',
-      'Install via `npx skills add chuspeeism/dashi-ppt-skill`.',
+      'Install via `npx dashi-ppt-skill@latest`.',
       'Generate, tweak visually in the browser, and export to `.pptx`.',
     ],
     faqs: [
@@ -1835,17 +1835,17 @@ export const AI_SKILLS_EN_MAP: Record<string, Partial<AISkillItem>> = {
   'academic-pptx-defense': {
     title: 'Academic PPTX (Thesis Defense, Seminars & Conferences)',
     shortDesc:
-      'Academic presentation skill (~1.74K Stars, MIT) for thesis defenses and conference talks enforcing action titles and citation rigor.',
+      'Academic presentation skill (~1.8K Stars, MIT) for thesis defenses and conference talks enforcing action titles and citation rigor.',
     summary:
       'Pairs with Anthropic `pptx` skill to enforce structured scholarly arguments, exhibit discipline, and clean citations.',
     tldrAnswer:
-      'Academic PPTX Skill (Gabberflast/academic-pptx-skill, ~1,740+ GitHub Stars, MIT license) specializes in thesis defenses, doctoral seminars, and conference talks, enforcing takeaway Action Titles, exhibit discipline, and strict citation standards.',
-    primaryTag: '1.74K Stars • Defense',
+      'Academic PPTX Skill (Gabberflast/academic-pptx-skill, ~1,800+ GitHub Stars, MIT license) specializes in thesis defenses, doctoral seminars, and conference talks, enforcing takeaway Action Titles, exhibit discipline, and strict citation standards.',
+    primaryTag: '1.8K Stars • Defense',
     tags: ['Thesis Defense', 'Academic PPTX', 'Conference', 'MIT'],
     languageLabel: 'English (Academic)',
     adviceStudent:
       'Use this before thesis defense to distill 60 pages of text into 14 crisp slides without dumping paragraphs onto slides.',
-    benefitNote: 'Unlock the official MIT GitHub link (~1.74K Stars) with 10 VNE Points.',
+    benefitNote: 'Unlock the official MIT GitHub link (~1.8K Stars) with 10 VNE Points.',
     useCases: [
       'Convert dissertations and theses into 12-15 defense committee slides.',
       'Build conference talks and grant briefings with strict citation discipline.',
@@ -1867,17 +1867,17 @@ export const AI_SKILLS_EN_MAP: Record<string, Partial<AISkillItem>> = {
   'slides-maker-editable-pptx': {
     title: 'Slides Maker: Papers -> PPTX Native Charts & Animations',
     shortDesc:
-      'Converts papers, code, and docs into natively editable PPTX (~715 Stars, MIT) with native charts, equations, speaker notes, and critic review.',
+      'Converts papers, code, and docs into natively editable PPTX (~733 Stars, MIT) with native charts, equations, speaker notes, and critic review.',
     summary:
       'Includes click-build animations and an independent critic review pass before delivering the final PowerPoint deck.',
     tldrAnswer:
-      'Slides Maker (addsumtech/slides_maker, ~715+ GitHub Stars, MIT license) transforms papers, codebases, and docs into natively editable PowerPoint (.pptx) decks complete with native charts, math equations, speaker notes, click-build animations, and critic review.',
-    primaryTag: '715 Stars • Native PPTX',
+      'Slides Maker (addsumtech/slides_maker, ~733+ GitHub Stars, MIT license) transforms papers, codebases, and docs into natively editable PowerPoint (.pptx) decks complete with native charts, math equations, speaker notes, click-build animations, and critic review.',
+    primaryTag: '733 Stars • Native PPTX',
     tags: ['Native Charts', 'Equations', 'Speaker Notes', 'MIT'],
     languageLabel: 'English',
     adviceStudent:
       'Ideal for faculty and PhD researchers needing editable PowerPoint charts and math equations from papers.',
-    benefitNote: 'Unlock the official MIT GitHub link (~715 Stars) with 10 VNE Points.',
+    benefitNote: 'Unlock the official MIT GitHub link (~733 Stars) with 10 VNE Points.',
     useCases: [
       'Turn PDF papers or technical docs into lecture decks with speaker notes.',
       'Generate native PowerPoint charts and mathematical equations.',
@@ -1899,7 +1899,7 @@ export const AI_SKILLS_EN_MAP: Record<string, Partial<AISkillItem>> = {
   'consulting-mck-ppt-design': {
     title: 'Consulting PPT Design System (70 McKinsey / BCG Layouts)',
     shortDesc:
-      'Consulting-grade PowerPoint system (~356+ Stars, Apache-2.0 & MIT): 70 flat-design python-pptx layouts, Pyramid Principle, and Storyline.',
+      'Consulting-grade PowerPoint system (~361+ Stars, Apache-2.0 & MIT): 70 flat-design python-pptx layouts, Pyramid Principle, and Storyline.',
     summary:
       'Unites `likaku/Mck-ppt-design-skill` (70 layouts) and `andreworia/claude-powerpoint-skills` (12 board-ready deck skills).',
     tldrAnswer:
@@ -1931,11 +1931,11 @@ export const AI_SKILLS_EN_MAP: Record<string, Partial<AISkillItem>> = {
   'brand-docs-pptx-templates': {
     title: 'BrandDocs & Marp Slides (Preserve Existing PPTX Templates)',
     shortDesc:
-      'Learns your existing PowerPoint (.pptx) templates to generate on-brand decks (~307+ Stars, MIT) plus Marp Markdown Slides.',
+      'Learns your existing PowerPoint (.pptx) templates to generate on-brand decks (~314+ Stars, MIT) plus Marp Markdown Slides.',
     summary:
       'Combines `ferdinandobons/brand-docs` (template-preserving `.pptx/.docx/.xlsx`) and `robonuggets/marp-slides` (22 curated Marp decks).',
     tldrAnswer:
-      'BrandDocs & Marp Slides unites ferdinandobons/brand-docs (~307 Stars, MIT) and robonuggets/marp-slides (~336 Stars) so AI agents preserve your university or company PowerPoint Slide Master, logos, fonts, and colors—plus fast Markdown-to-Slides via Marp.',
+      'BrandDocs & Marp Slides unites ferdinandobons/brand-docs (~314 Stars, MIT) and robonuggets/marp-slides (~336 Stars) so AI agents preserve your university or company PowerPoint Slide Master, logos, fonts, and colors—plus fast Markdown-to-Slides via Marp.',
     primaryTag: 'Keep Brand Template',
     tags: ['PPTX Template', 'Brand Kit', 'Marp Slides', 'MIT'],
     languageLabel: 'English',
@@ -1950,7 +1950,7 @@ export const AI_SKILLS_EN_MAP: Record<string, Partial<AISkillItem>> = {
     limits: ['Requires a clean input `template.pptx` with properly configured Slide Masters.'],
     steps: [
       'Unlock with 10 VNE Points to access `ferdinandobons/brand-docs` and `robonuggets/marp-slides`.',
-      'Install via `npx skills add ferdinandobons/brand-docs`.',
+      'Install via `/plugin marketplace add ferdinandobons/brand-docs`.',
       'Provide your `template.pptx` and prompt the agent to generate new slides on-brand.',
     ],
     faqs: [

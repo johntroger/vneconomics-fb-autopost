@@ -35,10 +35,10 @@
       "a_vi": "No. Every skill costs 10 VNE Points ($0 real money). Users start with 10 VNE Points, receive a daily reset up to at least 100 VNE Points, and earn extra points through reading and practice."
     },
     {
-      "q": "这些开源的国际技能是否经过官方来源的验证？",
-      "q_vi": "Are the open-source international skills verified with official sources?",
-      "a": "是的。所有 18 个国际扩展包均来自官方机构（如 Anthropic、Vercel、Google Gemini、Cloudflare、Cardano Foundation、OpenZeppelin、Trail of Bits）或 GitHub 上星标数极高的顶级开源仓库，并附有通往官方源的直接链接。",
-      "a_vi": "Yes. All 18 international packs come from official organizations (Anthropic, Vercel, Google Gemini, Cloudflare, Cardano Foundation, OpenZeppelin, Trail of Bits) or top-starred GitHub repositories, complete with direct links to the official source."
+      "q": "平台上的开源技能如何核实来源？",
+      "q_vi": "How are the open-source skills on the marketplace verified?",
+      "a": "平台上的每个开源技能包都直接链接到其 GitHub 原始仓库。星标数、许可证和安装命令已于 2026 年 12 月 9 日对照 GitHub 和官方 README 进行核对。各仓库规模差异很大，从几颗星到超过 30 万颗星不等，部分仓库使用限制性许可证（例如 CC BY-NC 4.0，仅限非商业用途）或未声明许可证，使用前请阅读原始仓库的许可证。VNEconomics 尚未逐一安装或试用每个技能包。",
+      "a_vi": "Every open-source pack links directly to its original GitHub repository. Star counts, licenses, and install commands were checked against GitHub and the official README on 9 December 2026. Repositories vary widely in size, from a handful of stars to more than 300,000, and some use restrictive licenses (for example CC BY-NC 4.0, non-commercial use only) or declare no license, so read the original license before use. VNEconomics has not installed or run every pack."
     }
   ],
   "skills": {
@@ -294,7 +294,7 @@
     "orchestra-ai-research-skills": {
       "title": "AI Research Skills (Orchestra Research)",
       "categoryName": "Q1 研究与博士论文",
-      "shortDesc": "包含约 14.9K Stars（MIT 协议）的开源 AI 研究与工程技能综合库，适用于系统化实验与报告编写。",
+      "shortDesc": "包含约 15.1K Stars（MIT 协议）的开源 AI 研究与工程技能综合库，适用于系统化实验与报告编写。",
       "useCases": [
         "为数字经济和金融预测模型设计可复现的基准测试。",
         "规范训练、评估以及消融实验的日志记录。"
@@ -315,7 +315,7 @@
     "research-paper-writing-skills": {
       "title": "Research Paper Writing Skills (彭思达教授)",
       "categoryName": "Q1 研究与博士论文",
-      "shortDesc": "改编自彭思达教授（Prof. Peng Sida）笔记、适用于 Codex、Claude Code 和 Gemini 的精选学术论文写作技能包（约 8.6K Stars）。",
+      "shortDesc": "改编自彭思达教授（Prof. Peng Sida）笔记、适用于 Codex、Claude Code 和 Gemini 的精选学术论文写作技能包（约 8.9K Stars）。",
       "useCases": [
         "从第一段开始构建极具吸引力的摘要和引言。",
         "清晰地呈现实证表格和讨论要点。"
@@ -358,7 +358,7 @@
     "anthropic-docx-coauthoring": {
       "title": "Anthropic 官方 DOCX 与文档协同创作",
       "categoryName": "本科毕业论文与教学",
-      "shortDesc": "Anthropic 官方技能（约 202K Stars），用于创建/编辑 Word (.docx) 文件和结构化文档协同创作。",
+      "shortDesc": "Anthropic 官方技能（约 206K Stars），用于创建/编辑 Word (.docx) 文件和结构化文档协同创作。",
       "useCases": [
         "创建、编辑和格式化复杂的 `.docx` 表格与布局。",
         "遵循针对开题报告和技术规范的三阶段协同创作工作流。"
@@ -371,7 +371,7 @@
       "faqs": [
         {
           "q": "为什么 anthropics/skills 拥有超过 200,000 个 Star？",
-          "q_alt": "Why does anthropics/skills have over 200,000 stars?",
+          "q_alt": "Why does anthropics/skills have over 206,100 stars?",
           "a": "它是 Anthropic 的官方参考仓库，确立了 SKILL.md 标准，并包含了经过实战检验的办公文档工作流。"
         }
       ]
@@ -379,7 +379,7 @@
     "anthropic-pptx-pdf-academic": {
       "title": "Anthropic 官方演示文稿 (PPTX) 与 PDF 工具包",
       "categoryName": "PowerPoint 与幻灯片设计",
-      "shortDesc": "Anthropic 官方技能（约 202K Stars），用于从学术 PDF 中提取表格并生成干净美观的 PowerPoint (.pptx) 毕业答辩幻灯片。",
+      "shortDesc": "Anthropic 官方技能（约 206K Stars），用于从学术 PDF 中提取表格并生成干净美观的 PowerPoint (.pptx) 毕业答辩幻灯片。",
       "useCases": [
         "生成毕业答辩、学术讲座和高管汇报的 PowerPoint 幻灯片。",
         "从年报和 PDF 论文中提取结构化表格。"
@@ -400,7 +400,7 @@
     "anthropic-financial-services": {
       "title": "Anthropic 金融服务套件（DCF、可比公司、权益研究）",
       "categoryName": "数字经济与金融分析",
-      "shortDesc": "Anthropic 官方金融套件（约 41.5K Stars，Apache-2.0 协议），用于三张报表模型、DCF 估值、可比公司分析和权益研究。",
+      "shortDesc": "Anthropic 官方金融套件（约 41.8K Stars，Apache-2.0 协议），用于三张报表模型、DCF 估值、可比公司分析和权益研究。",
       "useCases": [
         "构建集成的三张报表金融模型。",
         "运行现金流折现（`/dcf`）和可比公司（`/comps`）估值。",
@@ -422,7 +422,7 @@
     "anthropic-xlsx-financial-modeler": {
       "title": "Anthropic 官方电子表格与 XLSX 建模工具",
       "categoryName": "数字经济与财务分析",
-      "shortDesc": "Anthropic 官方 Excel 技能（约 202K 星标），强制执行动态公式（=SUM、=NPV、=IRR），消除 #REF! 错误并保持整洁格式。",
+      "shortDesc": "Anthropic 官方 Excel 技能（约 206K 星标），强制执行动态公式（=SUM、=NPV、=IRR），消除 #REF! 错误并保持整洁格式。",
       "useCases": [
         "清理原始调研或会计导出的 `.csv`/`.xlsx` 文件。",
         "构建计算 NPV、IRR 及敏感性分析的 5 年期项目现金流模型。"
@@ -442,7 +442,7 @@
     "business-cfo-commercial-skills": {
       "title": "商业、CFO 与商业咨询技能",
       "categoryName": "数字经济与财务分析",
-      "shortDesc": "包含 410 多个智能体技能库（约 30.6K 星标，MIT 协议），涵盖 CFO 财务、业务运营、商业战略与合规性。",
+      "shortDesc": "包含 410 多个智能体技能库（约 31.1K 星标，MIT 协议），涵盖 CFO 财务、业务运营、商业战略与合规性。",
       "useCases": [
         "从 CFO 的角度评估 SaaS 和企业单位经济效益。",
         "构建商业 KPI、运营手册和风险核对清单。"
@@ -462,7 +462,7 @@
     "trailofbits-web3-security": {
       "title": "Trail of Bits 安全与智能合约审计",
       "categoryName": "区块链、Cardano 与 Web3",
-      "shortDesc": "来自顶尖网络安全公司 Trail of Bits 的 85+ 个经过生产环境验证的安全技能（约 8.5K 星标），用于智能合约审计。",
+      "shortDesc": "来自顶尖网络安全公司 Trail of Bits 的 85+ 个经过生产环境验证的安全技能（约 8.7K 星标），用于智能合约审计。",
       "useCases": [
         "构建威胁模型并检查重入攻击（Reentrancy）、访问控制以及整型转型问题。",
         "集成静态分析（Slither）和基于属性的安全测试。"
@@ -489,7 +489,7 @@
       ],
       "steps": [
         "消耗 10 VNE 积分以查看 Cardano 基金会和 MeshJS 的官方链接。",
-        "通过 `npx skills add MeshJS/skills` 安装或克隆 `cardano-dev-skills`。",
+        "通过 `/plugin marketplace add cardano-foundation/cardano-dev-skills` 安装或克隆 `cardano-dev-skills`。",
         "在预发布测试网（Preprod Testnet）上安全地构建和测试 Aiken 合约。"
       ],
       "faqs": [
@@ -502,7 +502,7 @@
     "openzeppelin-pashov-solidity-audit": {
       "title": "OpenZeppelin 与 Pashov Solidity 安全套件",
       "categoryName": "区块链、Cardano 与 Web3",
-      "shortDesc": "结合了官方 OpenZeppelin 合约技能与 Pashov 审计集团（约 1.3K 星标）的 Solidity 审计工作流。",
+      "shortDesc": "结合了官方 OpenZeppelin 合约技能与 Pashov 审计集团（约 229 星标）的 Solidity 审计工作流。",
       "useCases": [
         "使用 OpenZeppelin 标准实现安全的 ERC-20/ERC-721 合约。",
         "审计代理升级（Proxy Upgrades）、签名随机数（Nonces）和访问控制。"
@@ -522,7 +522,7 @@
     "coreyhaines-marketing-skills": {
       "title": "营销与增长工程技能（CRO、文案、漏斗）",
       "categoryName": "数字营销与 SEO/GEO",
-      "shortDesc": "GitHub 上最大的营销智能体技能包（约 63.4K 星标，MIT 协议），涵盖转化率优化（CRO）、文案写作、定价心理学和增长漏斗。",
+      "shortDesc": "GitHub 上最大的营销智能体技能包（约 65.3K 星标，MIT 协议），涵盖转化率优化（CRO）、文案写作、定价心理学和增长漏斗。",
       "useCases": [
         "使用转化率优化（CRO）框架审核着陆页。",
         "编写高转化率的文案和生命周期邮件序列。",
@@ -530,7 +530,7 @@
       ],
       "steps": [
         "消耗 10 VNE 积分以访问 `coreyhaines31/marketingskills`。",
-        "通过 `npx skills add coreyhaines31/marketingskills` 进行安装。",
+        "通过 `/plugin marketplace add coreyhaines31/marketingskills` 进行安装。",
         "调用文案写作、CRO 或发布战略模块。"
       ],
       "faqs": [
@@ -543,7 +543,7 @@
     "claude-universal-seo-geo-aeo": {
       "title": "通用 SEO + GEO/AEO 审计套件（26 个子技能）",
       "categoryName": "数字营销与 SEO/GEO",
-      "shortDesc": "全面的 SEO 技能套件（约 33.3K 星标，MIT 协议），包含 26 个子技能，涵盖技术 SEO、E-E-A-T、JSON-LD Schema 和 llms.txt。",
+      "shortDesc": "全面的 SEO 技能套件（约 35.2K 星标，MIT 协议），包含 26 个子技能，涵盖技术 SEO、E-E-A-T、JSON-LD Schema 和 llms.txt。",
       "useCases": [
         "审计技术 SEO、内部链接和 E-E-A-T 权威信号。",
         "生成并验证 JSON-LD（`Article`、`FAQPage`、`SoftwareApplication`）。",
@@ -564,7 +564,7 @@
     "geo-seo-ai-search-optimizer": {
       "title": "GEO 优先的 AI 搜索优化（ChatGPT 与 Perplexity）",
       "categoryName": "数字营销与 SEO/GEO",
-      "shortDesc": "专注于 GEO 的技能（约 12K 星标，MIT 协议），用于评估 AI 可引用性、审计 AI 爬虫（GPTBot、PerplexityBot）并提升 AI 搜索可见性。",
+      "shortDesc": "专注于 GEO 的技能（约 12.2K 星标，MIT 协议），用于评估 AI 可引用性、审计 AI 爬虫（GPTBot、PerplexityBot）并提升 AI 搜索可见性。",
       "useCases": [
         "为文章的可引用性和事实密度评分。",
         "检查 `robots.txt` 中对 GPTBot、ClaudeBot 和 PerplexityBot 的访问权限。"
@@ -584,14 +584,14 @@
     "obra-superpowers-workflow": {
       "title": "超级力量智能体编码方法论（TDD + 计划）",
       "categoryName": "氛围编程与自动化",
-      "shortDesc": "全球排名第一的编码智能体方法论（约 329.9K 星标，100 万+ 安装，MIT 协议）：在交付前强制执行头脑风暴、规格说明、TDD 和自我评审。",
+      "shortDesc": "全球排名第一的编码智能体方法论（约 335K 星标，100 万+ 安装，MIT 协议）：在交付前强制执行头脑风暴、规格说明、TDD 和自我评审。",
       "useCases": [
         "通过“头脑风暴 -> 规格说明 -> TDD -> 代码评审”构建复杂功能。",
         "在各模块之间干净利落地协调子智能体，且不会引入回归问题。"
       ],
       "steps": [
         "消耗 10 VNE 积分查看 `obra/superpowers`。",
-        "通过插件市场或 `npx skills add obra/superpowers` 进行安装。",
+        "通过插件市场或 `/plugin install superpowers@claude-plugins-official` 进行安装。",
         "以头脑风暴和规格规划开启每一个新功能。"
       ],
       "faqs": [
@@ -604,7 +604,7 @@
     "ui-ux-pro-max-design": {
       "title": "UI/UX Pro Max 设计智能",
       "categoryName": "氛围编程与自动化",
-      "shortDesc": "设计智能技能（约 155.9K 星标，MIT 协议），用于打造清晰的排版、颜色令牌和布局，摆脱通用的 AI 模板模式。",
+      "shortDesc": "设计智能技能（约 161K 星标，MIT 协议），用于打造清晰的排版、颜色令牌和布局，摆脱通用的 AI 模板模式。",
       "useCases": [
         "设计 SaaS 仪表盘、金融数据中心和市场。",
         "强制执行明/暗模式对比度以及响应式移动端网格。"
@@ -624,7 +624,7 @@
     "vercel-gemini-cloudflare-skills": {
       "title": "官方云与 AI SDK 套件（Vercel + Gemini + Cloudflare）",
       "categoryName": "氛围编程与自动化",
-      "shortDesc": "来自 Vercel（约 35K 星标）、Google Gemini（约 4.9K 星标）和 Cloudflare（约 3.5K 星标）的三个官方厂商技能套件。",
+      "shortDesc": "来自 Vercel（约 35.7K 星标）、Google Gemini（约 4.9K 星标）和 Cloudflare（约 3.5K 星标）的三个官方厂商技能套件。",
       "useCases": [
         "优化 React/Next.js 性能和 Vercel 部署。",
         "集成当前的 Google Gemini API（`@google/genai` / `google-genai`）模式。",
@@ -666,14 +666,14 @@
     "imbad-academic-research-skills": {
       "title": "学术研究流程（研究 -> 写作 -> 评审）",
       "categoryName": "Q1 研究与博士论文",
-      "shortDesc": "高星研究套件（~59.1K Stars）：苏格拉底式规划（/ars-plan）、个人语调校准以及防幻觉引用关卡。",
+      "shortDesc": "高星研究套件（~60.2K Stars）：苏格拉底式规划（/ars-plan）、个人语调校准以及防幻觉引用关卡。",
       "useCases": [
         "通过苏格拉底式提问来规划学术论文。",
         "强制执行引用验证并保持你真实的学术语调。"
       ],
       "steps": [
         "消耗 10 VNE 积分以访问 `Imbad0202/academic-research-skills`。",
-        "通过 `npx skills add Imbad0202/academic-research-skills` 安装，或者复制 SKILL.md。",
+        "通过 `/plugin marketplace add Imbad0202/academic-research-skills` 安装，或者复制 SKILL.md。",
         "在生成稿件正文之前运行规划步骤。"
       ],
       "faqs": [
@@ -706,7 +706,7 @@
     "claude-prism-latex-workspace": {
       "title": "Claude Prism：离线 LaTeX + Python 科学工作区",
       "categoryName": "Q1 研究与博士论文",
-      "shortDesc": "离线优先的科学写作工作区（~1.8K Stars, MIT），集成了 LaTeX、Python 和 100 多个本地研究技能。",
+      "shortDesc": "离线优先的科学写作工作区（~1.9K Stars, MIT），集成了 LaTeX、Python 和 100 多个本地研究技能。",
       "useCases": [
         "运行 Python 统计脚本并将表格直接嵌入 LaTeX 中。",
         "离线管理多章博士论文。"
@@ -787,7 +787,7 @@
     "obsidian-academic-second-brain": {
       "title": "Obsidian 官方技能包（第二大脑与学习知识库）",
       "categoryName": "本科毕业论文与教学",
-      "shortDesc": "官方 Obsidian 技能包（约 55.3K 星标，MIT 协议），指导 AI 智能体掌握用于学习与教学知识库的 Markdown、Obsidian Bases 以及 JSON Canvas。",
+      "shortDesc": "官方 Obsidian 技能包（约 57.5K 星标，MIT 协议），指导 AI 智能体掌握用于学习与教学知识库的 Markdown、Obsidian Bases 以及 JSON Canvas。",
       "useCases": [
         "将课程讲义幻灯片和 PDF 转换为相互关联的 Markdown 学习笔记。",
         "为毕业论文构建 Obsidian Bases 文献表格。",
@@ -795,7 +795,7 @@
       ],
       "steps": [
         "消耗 10 VNE 积分即可访问 `obsidianmd/obsidian-skills`。",
-        "在你的知识库中通过 `npx skills add obsidianmd/obsidian-skills` 进行安装。",
+        "在你的知识库中通过 `/plugin marketplace add obsidianmd/obsidian-skills` 进行安装。",
         "让你的智能体综合整理讲座或生成 Canvas 图表。"
       ],
       "faqs": [
@@ -808,7 +808,7 @@
     "deep-paper-note-obsidian": {
       "title": "DeepPaperNote：深度论文阅读与知识库链接",
       "categoryName": "本科毕业论文与教学",
-      "shortDesc": "将密集的学术 PDF 转化为结构化阅读笔记（约 1.46K 星标，MIT 协议），并直接链接到你现有的研究知识库。",
+      "shortDesc": "将密集的学术 PDF 转化为结构化阅读笔记（约 1.5K 星标，MIT 协议），并直接链接到你现有的研究知识库。",
       "useCases": [
         "创建结构化的学术阅读笔记（研究问题、数据、方法、局限性）。",
         "在 Obsidian 研究知识库中交叉链接相关研究。"
@@ -849,7 +849,7 @@
     "harness-zotero-office-academic": {
       "title": "Zotero + Office + 27 项学术技能中心",
       "categoryName": "本科毕业论文与教学",
-      "shortDesc": "AI 智能体控制中心（约 3.29K 星标，MIT 协议），连接 Zotero、MS Office/WPS、SVG 转 PPTX 功能以及 27 项学术技能。",
+      "shortDesc": "AI 智能体控制中心（约 3.3K 星标，MIT 协议），连接 Zotero、MS Office/WPS、SVG 转 PPTX 功能以及 27 项学术技能。",
       "useCases": [
         "直接使用 Zotero 查询和管理参考文献引用。",
         "将 SVG 概念图转换为可编辑的 PowerPoint（.pptx）幻灯片。",
@@ -870,7 +870,7 @@
     "letitbk-academic-starter-kit": {
       "title": "面向高校教师与博士研究生的学术 AI 入门套件",
       "categoryName": "本科毕业论文与教学",
-      "shortDesc": "对新手友好的学术配置（约 220+ 星标，MIT 协议），具有安全只读数据设置、核心技能以及跨模型评审工作流。",
+      "shortDesc": "对新手友好的学术配置（约 240+ 星标，MIT 协议），具有安全只读数据设置、核心技能以及跨模型评审工作流。",
       "useCases": [
         "通过只读工作区护栏保护原始实证数据集。",
         "运行跨模型评审，由第二个 AI 对第一个 AI 的输出进行批判性审查。"
@@ -890,14 +890,14 @@
     "huggingface-official-skills": {
       "title": "Hugging Face 官方 AI 与机器学习技能包",
       "categoryName": "数据科学、AI 与可视化",
-      "shortDesc": "Hugging Face 官方技能包（约 11.4K 星标，Apache-2.0 协议），赋能 AI 智能体查询数据集、评估模型并运行机器学习流水线。",
+      "shortDesc": "Hugging Face 官方技能包（约 11.5K 星标，Apache-2.0 协议），赋能 AI 智能体查询数据集、评估模型并运行机器学习流水线。",
       "useCases": [
         "在 Hugging Face Hub 上发现并预处理公开数据集。",
         "使用当前最新库编写整洁的 NLP / FinBERT 评估脚本。"
       ],
       "steps": [
         "消耗 10 VNE 积分即可访问 `huggingface/skills`。",
-        "通过 `npx skills add huggingface/skills` 进行安装。",
+        "通过 `/plugin marketplace add huggingface/skills` 进行安装。",
         "让你的智能体搜索数据集或搭建机器学习评估流水线。"
       ],
       "faqs": [
@@ -910,7 +910,7 @@
     "excalidraw-diagram-skill": {
       "title": "Excalidraw 架构图与草图生成器",
       "categoryName": "Data Science, AI & Visualization",
-      "shortDesc": "生成干净的 Excalidraw 架构图、概念模型和课程流程图（约 5.37K 星标），并带有视觉布局检查功能。",
+      "shortDesc": "生成干净的 Excalidraw 架构图、概念模型和课程流程图（约 5.4K 星标），并带有视觉布局检查功能。",
       "useCases": [
         "绘制概念框架和研究方法流水线。",
         "为讲座创建系统架构和数据流图。"
@@ -930,7 +930,7 @@
     "anthropic-claude-cookbooks-skills": {
       "title": "Anthropic Claude Cookbook（RAG、数据与多模态）",
       "categoryName": "Data Science, AI & Visualization",
-      "shortDesc": "Anthropic 官方食谱（约 55.4K 星标，MIT 协议），适用于 RAG 流水线、PDF/图表数据提取、大模型评估与结构化分析。",
+      "shortDesc": "Anthropic 官方食谱（约 55.9K 星标，MIT 协议），适用于 RAG 流水线、PDF/图表数据提取、大模型评估与结构化分析。",
       "useCases": [
         "为私有文档库构建基于引用的 RAG 助手。",
         "从图表和财务 PDF 中提取结构化 JSON/CSV 数据。"
@@ -950,7 +950,7 @@
     "voltagent-awesome-agent-skills": {
       "title": "VoltAgent Awesome Agent 技能集（1,000+ 官方与社区技能）",
       "categoryName": "Data Science, AI & Visualization",
-      "shortDesc": "精选 1,000+ 个 Agent 技能（约 37.6K 星标，MIT 协议），涵盖 Python/Pandas 数据分析、SQL、Matplotlib 图表绘制和 AI 开发。",
+      "shortDesc": "精选 1,000+ 个 Agent 技能（约 37.9K 星标，MIT 协议），涵盖 Python/Pandas 数据分析、SQL、Matplotlib 图表绘制和 AI 开发。",
       "useCases": [
         "寻找经过验证的 Pandas EDA、SQL 优化和 Matplotlib 绘图技能。",
         "按技术栈浏览官方供应商技能。"
@@ -970,14 +970,14 @@
     "sickn33-agentic-awesome-skills": {
       "title": "Agentic Awesome 技能集（3,000+ 技能与本地发现）",
       "categoryName": "Data Science, AI & Visualization",
-      "shortDesc": "包含 3,000+ 个可复用 Agent 技能的海量集合（约 50.6K 星标，MIT 协议），带有本地目录发现和计划预览工具。",
+      "shortDesc": "包含 3,000+ 个可复用 Agent 技能的海量集合（约 51.2K 星标，MIT 协议），带有本地目录发现和计划预览工具。",
       "useCases": [
         "发现用于数据分析、自动化和编码的可复用技能。",
         "在代理修改文件之前预览执行计划。"
       ],
       "steps": [
         "消耗 10 VNE 积分查看 `sickn33/agentic-awesome-skills`。",
-        "通过 `npx skills add sickn33/agentic-awesome-skills` 进行安装。",
+        "通过 `git clone https://github.com/sickn33/agentic-awesome-skills.git` 进行安装。",
         "查询本地目录，仅激活任务所需的技能。"
       ],
       "faqs": [
@@ -990,7 +990,7 @@
     "phuryn-pm-skills": {
       "title": "PM 技能市场（100+ 产品策略与增长技能）",
       "categoryName": "Career, Presentation & Productivity",
-      "shortDesc": "GitHub 领先的产品管理技能包（约 28.4K 星标，MIT 协议）：包含需求发现、PRD、用户故事、产品定位和进入市场策略。",
+      "shortDesc": "GitHub 领先的产品管理技能包（约 28.6K 星标，MIT 协议）：包含需求发现、PRD、用户故事、产品定位和进入市场策略。",
       "useCases": [
         "运行结构化的客户发现与价值主张构架。",
         "起草 PRD、用户故事以及 RICE/ICE 优先级矩阵。",
@@ -1011,7 +1011,7 @@
     "remotion-video-skills": {
       "title": "Remotion 官方视频技能（解说与讲座视频制作）",
       "categoryName": "Career, Presentation & Productivity",
-      "shortDesc": "官方 Remotion Agent 技能（约 8.48K 星标），用于在 React 中生成动画讲座视频、数据图表和同步字幕。",
+      "shortDesc": "官方 Remotion Agent 技能（约 9K 星标），用于在 React 中生成动画讲座视频、数据图表和同步字幕。",
       "useCases": [
         "为金融、经济和技术课程创建动画解说剪辑。",
         "生成同步的逐字字幕和数据驱动的动态图表。"
@@ -1079,7 +1079,7 @@
       ],
       "steps": [
         "消耗 10 VNE 积分以访问 `zarazhangrui/frontend-slides`。",
-        "通过 `npx skills add zarazhangrui/frontend-slides` 安装或加载 SKILL.md。",
+        "通过 `/plugin marketplace add https://github.com/zarazhangrui/frontend-slides` 安装或加载 SKILL.md。",
         "指定主题、幻灯片页数和视觉方向以生成演示文稿。"
       ],
       "faqs": [
@@ -1139,7 +1139,7 @@
       ],
       "steps": [
         "消耗 10 VNE 积分以查看 `chuspeeism/dashi-ppt-skill`。",
-        "通过 `npx skills add chuspeeism/dashi-ppt-skill` 进行安装。",
+        "通过 `npx dashi-ppt-skill@latest` 进行安装。",
         "生成演示文稿，在浏览器中进行可视化调整，并导出为 `.pptx`。"
       ],
       "faqs": [
@@ -1152,7 +1152,7 @@
     "academic-pptx-defense": {
       "title": "学术 PPTX（毕业论文答辩、研讨会与会议）",
       "categoryName": "PowerPoint 与幻灯片设计",
-      "shortDesc": "专为毕业论文答辩和学术会议打造的演示技能（约 1.74K 星标，MIT 协议），强制要求行动标题与严谨的引用规范。",
+      "shortDesc": "专为毕业论文答辩和学术会议打造的演示技能（约 1.8K 星标，MIT 协议），强制要求行动标题与严谨的引用规范。",
       "useCases": [
         "将学位论文和毕业论文转换为 12-15 页的答辩委员会幻灯片。",
         "以严格的引用规范构建学术会议报告和基金项目汇报。"
@@ -1172,7 +1172,7 @@
     "slides-maker-editable-pptx": {
       "title": "幻灯片制作器：论文转 PPTX 原生图表与动画",
       "categoryName": "PowerPoint 与幻灯片设计",
-      "shortDesc": "将论文、代码和文档转换为原生可编辑的 PPTX（约 715 星标，MIT 协议），支持原生图表、数学公式、演讲者备注及审阅功能。",
+      "shortDesc": "将论文、代码和文档转换为原生可编辑的 PPTX（约 733 星标，MIT 协议），支持原生图表、数学公式、演讲者备注及审阅功能。",
       "useCases": [
         "将 PDF 论文或技术文档转换为带有演讲者备注的授课幻灯片。",
         "生成原生的 PowerPoint 图表和数学公式。"
@@ -1192,7 +1192,7 @@
     "consulting-mck-ppt-design": {
       "title": "咨询顾问 PPT 设计系统（70 种麦肯锡 / BCG 排版布局）",
       "categoryName": "PowerPoint 与幻灯片设计",
-      "shortDesc": "咨询级别的 PowerPoint 系统（约 356+ 星标，Apache-2.0 & MIT 协议）：包含 70 种扁平化设计的 python-pptx 排版布局、金字塔原理与故事线。",
+      "shortDesc": "咨询级别的 PowerPoint 系统（约 361+ 星标，Apache-2.0 & MIT 协议）：包含 70 种扁平化设计的 python-pptx 排版布局、金字塔原理与故事线。",
       "useCases": [
         "构建企业战略、市场规模测算和高管建议演示文稿。",
         "应用金字塔原理故事线和咨询图表模式（如瀑布图、2x2 矩阵）。"
@@ -1212,14 +1212,14 @@
     "brand-docs-pptx-templates": {
       "title": "BrandDocs 与 Marp 幻灯片（保留现有 PPTX 模板）",
       "categoryName": "PowerPoint 与幻灯片设计",
-      "shortDesc": "学习你现有的 PowerPoint (.pptx) 模板以生成符合品牌调性的演示文稿（约 307+ 星标，MIT 协议），并支持 Marp Markdown 幻灯片。",
+      "shortDesc": "学习你现有的 PowerPoint (.pptx) 模板以生成符合品牌调性的演示文稿（约 314+ 星标，MIT 协议），并支持 Marp Markdown 幻灯片。",
       "useCases": [
         "填充现有的带品牌标识的 `.pptx` 模板，同时保留幻灯片母版和徽标。",
         "使用 Marp CLI 将 Markdown 授课大纲转换为精美的幻灯片。"
       ],
       "steps": [
         "消耗 10 VNE 积分以访问 `ferdinandobons/brand-docs` 和 `robonuggets/marp-slides`。",
-        "通过 `npx skills add ferdinandobons/brand-docs` 进行安装。",
+        "通过 `/plugin marketplace add ferdinandobons/brand-docs` 进行安装。",
         "提供你的 `template.pptx` 并提示智能体生成符合品牌风格的新幻灯片。"
       ],
       "faqs": [
