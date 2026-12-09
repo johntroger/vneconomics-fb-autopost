@@ -56,6 +56,8 @@ export interface TechProductItem {
   costModel: TechCostModel;
   priceNoteVi: string;
   priceNoteEn: string;
+  priceSourceUrl?: string;
+  verifiedAt?: string;
   shortDescVi: string;
   shortDescEn: string;
   tldrVi: string;

@@ -744,6 +744,29 @@ export const TechMallPage: React.FC = () => {
                 <div className="text-lg sm:text-xl font-extrabold text-[#146EBE] dark:text-sky-400">
                   {isEn ? activeProduct.priceNoteEn : activeProduct.priceNoteVi}
                 </div>
+                {(activeProduct.verifiedAt || activeProduct.priceSourceUrl) && (
+                  <div className="flex flex-wrap items-center gap-2 text-[11px] text-ink-500 dark:text-ink-400">
+                    {activeProduct.verifiedAt && (
+                      <span>
+                        {tx({
+                          vi: `Kiểm chứng: ${activeProduct.verifiedAt}`,
+                          en: `Verified: ${activeProduct.verifiedAt}`,
+                          zh: `验证时间: ${activeProduct.verifiedAt}`,
+                        })}
+                      </span>
+                    )}
+                    {activeProduct.priceSourceUrl && (
+                      <a
+                        href={activeProduct.priceSourceUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline hover:text-[#146EBE] dark:hover:text-sky-400"
+                      >
+                        {tx({ vi: 'Nguồn tham khảo giá', en: 'Price source', zh: '价格来源' })}
+                      </a>
+                    )}
+                  </div>
+                )}
               </div>
 
               <div className="flex flex-wrap items-center gap-3">

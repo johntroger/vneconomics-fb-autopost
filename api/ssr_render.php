@@ -131,8 +131,11 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
                         ];
                     }
                 }
+                $starsSuffix = !empty($matchedSkill['githubStars'])
+                    ? ' (GitHub Stars: ' . $h((string)$matchedSkill['githubStars']) . (!empty($matchedSkill['githubStarsAsOf']) ? ', ' . $h((string)$matchedSkill['githubStarsAsOf']) : '') . ')'
+                    : '';
                 $sourceLine = !empty($matchedSkill['sourceUrl'])
-                    ? '<p><strong>Nguồn gốc chính thức:</strong> <a href="' . $h((string)$matchedSkill['sourceUrl']) . '" rel="noopener noreferrer">' . $h((string)$matchedSkill['sourceRepo']) . '</a>' . (!empty($matchedSkill['githubStars']) ? ' (GitHub Stars: ' . $h((string)$matchedSkill['githubStars']) . ')' : '') . '</p>'
+                    ? '<p><strong>Nguồn gốc chính thức:</strong> <a href="' . $h((string)$matchedSkill['sourceUrl']) . '" rel="noopener noreferrer">' . $h((string)$matchedSkill['sourceRepo']) . '</a>' . $starsSuffix . '</p>'
                     : '';
                 $bodyHtml = '<article>'
                     . '<h1>' . $h((string)$matchedSkill['title']) . '</h1>'
@@ -166,8 +169,19 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
                 $desc = 'Kho AI Skills chuẩn học thuật & thực chiến dành cho Claude, Gemini, Cursor & AI Agents tại VNEconomics (mở khóa bằng 10 VNE Points, 0đ tiền thật).';
             }
         } else {
+            $makeInVneCount = 0;
+            $openSourceCount = 0;
+            foreach ($skillsList as $sk) {
+                if (!empty($sk['isMakeInVNE'])) {
+                    $makeInVneCount++;
+                } else {
+                    $openSourceCount++;
+                }
+            }
             $title = 'Sàn AI Skills cho AI Agents — Kho SKILL.md Độc quyền & Top GitHub Uy tín | VNEconomics';
-            $desc = 'Kho tuyển chọn bộ kỹ năng SKILL.md độc quyền Make-in-VNE và 18 bộ mã nguồn mở uy tín nhất thị trường (Anthropic, Trail of Bits, Cardano Foundation, Vercel, obra/superpowers).';
+            $desc = ($makeInVneCount > 0 || $openSourceCount > 0)
+                ? "Kho tuyển chọn {$makeInVneCount} gói kỹ năng SKILL.md độc quyền Make-in-VNE và {$openSourceCount} bộ mã nguồn mở uy tín nhất thị trường (Anthropic, Trail of Bits, Cardano Foundation, Vercel, obra/superpowers)."
+                : 'Kho tuyển chọn bộ kỹ năng SKILL.md độc quyền Make-in-VNE và các bộ mã nguồn mở uy tín nhất thị trường (Anthropic, Trail of Bits, Cardano Foundation, Vercel, obra/superpowers).';
             $listItems = [];
             $linksHtml = '';
             foreach ($skillsList as $idx => $sk) {

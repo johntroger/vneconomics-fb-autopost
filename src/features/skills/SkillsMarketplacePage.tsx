@@ -134,6 +134,7 @@ const SkillCoverVisual: React.FC<{
           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-900/90 text-[10px] font-bold text-amber-300 border border-amber-400/30 shadow-sm">
             <Star className="w-2.5 h-2.5 fill-amber-300 text-amber-300" />
             {skill.githubStars}
+            {skill.githubStarsAsOf ? ` (${skill.githubStarsAsOf})` : ''}
           </span>
         ) : null}
       </div>
@@ -604,6 +605,7 @@ const SkillDetailView: React.FC<{ slug: string }> = ({ slug }) => {
             {skill.githubStars && (
               <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 text-[11px] font-bold">
                 <Star className="w-3 h-3 fill-amber-500 text-amber-500" /> GitHub: {skill.githubStars}
+                {skill.githubStarsAsOf ? ` (${skill.githubStarsAsOf})` : ''}
               </span>
             )}
           </div>
@@ -1062,6 +1064,10 @@ export const SkillsMarketplacePage: React.FC = () => {
     () => skillsCatalog.filter((s) => s.isMakeInVNE).length,
     [skillsCatalog],
   );
+  const openSourceCount = useMemo(
+    () => skillsCatalog.filter((s) => s.costType === 'opensource').length,
+    [skillsCatalog],
+  );
 
   const toggleCost = (c: SkillCostType) => {
     setCurrentPage(1);
@@ -1129,11 +1135,11 @@ export const SkillsMarketplacePage: React.FC = () => {
             <p className="text-xs sm:text-sm text-slate-200 max-w-3xl leading-relaxed">
               {isEn ? (
                 <>
-                  Curated library of {makeInVNECount} downloadable Make-in-VNE <code className="px-1.5 py-0.5 rounded bg-white/15 text-amber-200">.zip</code> academic packs and 18 top-starred official open-source repositories (Anthropic, Trail of Bits, Cardano Foundation, Vercel, obra/superpowers) — unlock with 10 VNE Points ($0 real money).
+                  Curated library of {makeInVNECount} downloadable Make-in-VNE <code className="px-1.5 py-0.5 rounded bg-white/15 text-amber-200">.zip</code> academic packs and {openSourceCount} top-starred official open-source repositories (Anthropic, Trail of Bits, Cardano Foundation, Vercel, obra/superpowers) — unlock with 10 VNE Points ($0 real money).
                 </>
               ) : (
                 <>
-                  Kho tuyển chọn {makeInVNECount} gói <code className="px-1.5 py-0.5 rounded bg-white/15 text-amber-200">.zip</code> học thuật độc quyền Make-in-VNE và 18 bộ mã nguồn mở uy tín nhất thị trường (Anthropic, Trail of Bits, Cardano Foundation, Vercel, obra/superpowers) — mở khóa bằng 10 VNE Points (0đ tiền thật).
+                  Kho tuyển chọn {makeInVNECount} gói <code className="px-1.5 py-0.5 rounded bg-white/15 text-amber-200">.zip</code> học thuật độc quyền Make-in-VNE và {openSourceCount} bộ mã nguồn mở uy tín nhất thị trường (Anthropic, Trail of Bits, Cardano Foundation, Vercel, obra/superpowers) — mở khóa bằng 10 VNE Points (0đ tiền thật).
                 </>
               )}
             </p>
