@@ -25,3 +25,7 @@ Claude Code không sửa tay tệp index (theo `.agents/rules/two-malls-ownershi
 
 ## Phần chưa chắc
 - Không rõ trước đây tệp index được sinh bằng script nào (có thể là script tạm chưa commit).
+
+## Cập nhật 09/12/2026 (đợt bổ sung 63 skill)
+- Dữ liệu TS nay có 121 skill (12 Make-in-VNE + 109 mã nguồn mở). `public/skills-seo-index.json` vẫn chỉ có 58 mục cũ, nên 63 trang skill mới hiển thị bình thường trên SPA nhưng chưa có bản SSR, sitemap và llms.txt cho tới khi có script sinh lại.
+- Claude Code đã sửa tối thiểu `tests/trilingual.test.mjs` (số skill trong `skills.zh.json` từ 58 lên 121). Nếu Antigravity muốn, có thể đổi test sang so với số mục trong catalog thay vì số cứng.
