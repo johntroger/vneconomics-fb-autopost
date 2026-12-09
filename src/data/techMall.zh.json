@@ -736,7 +736,7 @@
     "hedera-hashgraph": {
       "title": "Hedera Hashgraph (企业级 aBFT 账本)",
       "originCountry": "美国 / 全球理事会",
-      "priceNote": "与美元挂钩的固定网络费用（最低 $0.0001 / 笔交易）",
+      "priceNote": "手续费以美元计价，起价 $0.0001，交易时折算为 HBAR（据 Hedera，2026年12月9日核查）",
       "shortDesc": "公共 aBFT Hashgraph 账本，提供超过 10,000 TPS、3–5 秒最终确定性，以及与美元挂钩的、可预测的微额费用。",
       "tldr": "Hedera 由全球企业理事会治理，在微额支付、碳信用追踪和高吞吐量审计日志方面表现卓越。",
       "highlights": [
@@ -781,7 +781,7 @@
     "ibm-quantum-platform": {
       "title": "IBM Quantum Platform (云端 QPU 与 Qiskit)",
       "originCountry": "美国",
-      "priceNote": "免费开源计划（每月 10 分钟 QPU 时间）及企业按需付费",
+      "priceNote": "注册即享每月 10 分钟免费 QPU 运行时间，付费方案按需（2026年12月9日核查）",
       "shortDesc": "可通过云端访问的超导量子计算机（Heron 133+ 量子比特处理器），搭配行业标准的 Qiskit SDK。",
       "tldr": "IBM Quantum 允许研究人员和企业通过浏览器或 Python Qiskit 在超导 QPU 上执行真实的量子电路。",
       "highlights": [
@@ -867,7 +867,7 @@
     "dwave-leap-quantum": {
       "title": "D-Wave Leap（量子退火云）",
       "originCountry": "加拿大",
-      "priceNote": "免费开发者访问权限及企业云订阅",
+      "priceNote": "可申请免费试用，企业方案单独报价（官网未公开标价，2026年12月9日核查）",
       "shortDesc": "专为物流、排程和路径规划中的组合优化而构建的商业量子退火云（拥有 5,000 多个量子比特）。",
       "tldr": "D-Wave Leap 专注于即时商业组合优化——员工排班、车队路径规划和电信资源分配。",
       "highlights": [
@@ -908,7 +908,7 @@
     "aws-cloud-bedrock": {
       "title": "Amazon Web Services (AWS Cloud & Bedrock)",
       "originCountry": "USA",
-      "priceNote": "按需付费（提供 12 个月免费套餐）",
+      "priceNote": "新账户可获 $100 额度，另可再赚取最多 $100，有效期 6 个月；之后按用量付费（2026年12月9日核查）",
       "shortDesc": "全球最广泛超大规模云平台，提供从 EC2/S3 计算到 Amazon Bedrock 企业级生成式 AI 的 200 多项服务。",
       "tldr": "AWS 凭借全球可用区、深度的合规认证以及弹性的 AI 计算，为数百万初创公司和企业提供强劲动力。",
       "highlights": [
@@ -949,7 +949,7 @@
     "cloudflare-workers-r2": {
       "title": "Cloudflare 开发者平台 (Workers, R2 & AI)",
       "originCountry": "USA",
-      "priceNote": "丰厚的免费套餐及零出网费按需付费模式",
+      "priceNote": "免费额度（Workers 每日 10 万次请求，R2 10 GB），R2 无出站流量费（2026年12月9日核查）",
       "shortDesc": "在全球 330 多个城市运行无服务器计算的全球边缘云，配备不收取带宽出网费的 R2 对象存储。",
       "tldr": "Cloudflare 提供超低延迟的全球边缘应用，同时通过 R2 和 Workers 消除了云出网账单。",
       "highlights": [
@@ -990,7 +990,7 @@
     "cloudflare-zero-trust": {
       "title": "Cloudflare One（零信任网络访问与 SASE）",
       "originCountry": "USA",
-      "priceNote": "多达 50 个用户免费，企业版按席位授权",
+      "priceNote": "50 人以下团队可用免费版（$0），另有付费版和企业版（2026年12月9日核查）",
       "shortDesc": "云原生零信任 SASE 平台，通过身份和设备状态验证访问，取代传统 VPN。",
       "tldr": "Cloudflare One 在不暴露公网 IP 或维护易受攻击的 VPN 设备的情况下，保障远程员工对内部应用的访问安全。",
       "highlights": [
@@ -1113,7 +1113,7 @@
     "snowflake-ai-data-cloud": {
       "title": "Snowflake AI 数据云",
       "originCountry": "USA",
-      "priceNote": "30 天免费试用（400 美元积分）与按秒计费的云定价",
+      "priceNote": "按用量计费，提供免费试用（未能核实公开标价，2026年12月9日）",
       "shortDesc": "存储与计算分离的云数据平台，具备用于自然语言分析的 Cortex AI 以及安全的数据共享功能。",
       "tldr": "Snowflake 提供近乎零维护的 SQL 分析，并在不复制数据集的情况下实现跨组织即时数据共享。",
       "highlights": [
@@ -1975,7 +1975,7 @@
     "google-cloud-vertex-ai": {
       "title": "Google Cloud & Vertex AI (TPU/GPU & Enterprise Gemini)",
       "originCountry": "美国",
-      "priceNote": "$300 免费试用额度与按需付费",
+      "priceNote": "新客户可获 $300 免费额度，之后按用量付费（2026年12月9日核查）",
       "shortDesc": "超大规模云平台，具有定制 Cloud TPU、BigQuery 分析以及用于受监管 Gemini 部署的 Vertex AI。",
       "tldr": "Google Cloud & Vertex AI 在严格的企业数据隐私下，将 BigQuery 分析与多模态 Gemini 模型结合在一起。",
       "highlights": [
@@ -2086,7 +2086,7 @@
     "crowdstrike-falcon-platform": {
       "title": "CrowdStrike Falcon (AI 原生 XDR & 零信任)",
       "originCountry": "美国",
-      "priceNote": "按终端计费的年度 SaaS（约 $59/台设备/年 — 2026年12月）",
+      "priceNote": "Falcon Go 每台设备每年 $59.99（最多 100 台），Pro $99.99，Enterprise $184.99（2026年12月9日核查）",
       "shortDesc": "云原生单代理 XDR 与身份威胁保护平台，实时阻止勒索软件和凭据攻击。",
       "tldr": "CrowdStrike Falcon 在一个轻量级代理中集成了终端 EDR、云工作负载安全和零信任身份保护。",
       "highlights": [
@@ -2123,7 +2123,7 @@
     "okta-workforce-identity": {
       "title": "Okta Workforce Identity Cloud (零信任 SSO & IAM)",
       "originCountry": "美国",
-      "priceNote": "每用户每月 $2–$6（参考 2026年12月）",
+      "priceNote": "按用户数和功能报价（未能核实公开标价，2026年12月9日）",
       "shortDesc": "独立的身份云，在 7,000 多个应用程序中提供单点登录 (SSO)、自适应多因素认证 (MFA) 和生命周期自动化。",
       "tldr": "Okta 充当核心零信任身份平面，在数千个 SaaS 工具中自动化员工入职、调岗和离职的访问权限。",
       "highlights": [
@@ -2160,12 +2160,12 @@
     "tailscale-mesh-vpn": {
       "title": "Tailscale (基于 WireGuard 的零信任网状 VPN)",
       "originCountry": "加拿大",
-      "priceNote": "个人免费（最多 100 台设备）及团队版 $6/用户/月",
+      "priceNote": "个人版免费，最多 6 名用户（非商业用途）；Standard 每用户每月 $8，Premium $18（2026年12月9日核查）",
       "shortDesc": "点对点 WireGuard 网状网络，结合了基于身份的访问控制列表 (ACL) 和 NAT 穿透功能，无需打开防火墙端口。",
       "tldr": "Tailscale 在 2 分钟内将开发人员笔记本电脑、云服务器和本地机器连接到加密的零信任网状网络中。",
       "highlights": [
         "WireGuard P2P",
-        "免费 100 台设备",
+        "免费个人版",
         "零开放端口"
       ],
       "specs": [
@@ -2181,7 +2181,7 @@
       "economicImpact": "用直接的点对点加密吞吐量取代了拥堵的 VPN 集中器。",
       "pros": [
         "轻松的 NAT 穿透和 2 分钟设置",
-        "慷慨的 100 台设备免费层"
+        "个人版免费，设备数量不限，最多 6 名用户（非商业用途）"
       ],
       "considerations": [
         "侧重于网状连接而非完整的 SWG 网页过滤",
@@ -2234,7 +2234,7 @@
     "confluent-kafka-cloud": {
       "title": "Confluent Cloud (无服务器 Apache Kafka 数据流)",
       "originCountry": "美国",
-      "priceNote": "$400 免费额度及按需流处理",
+      "priceNote": "新开发者前 30 天可获 $400 额度，之后按用量计费（2026年12月9日核查）",
       "shortDesc": "完全托管的云原生 Apache Kafka 和 Apache Flink 平台，用于毫秒级延迟的实时事件流处理。",
       "tldr": "Confluent Cloud 充当实时神经系统，为 AI 提供实时的支付事件、物联网遥测和最新的 RAG 上下文。",
       "highlights": [
@@ -2271,7 +2271,7 @@
     "elastic-search-ai-platform": {
       "title": "Elastic Search AI Platform (向量搜索与可观测性)",
       "originCountry": "荷兰 / 美国",
-      "priceNote": "开源核心与 Elastic Cloud（起步价 $95/月）",
+      "priceNote": "Elasticsearch 开源；Elastic Cloud 托管版 $99/月起（Standard），Serverless 按用量计费（2026年12月9日核查）",
       "shortDesc": "领先的搜索 AI 平台，结合了 BM25 关键字和向量语义搜索，用于企业 RAG、可观测性和安全性。",
       "tldr": "Elastic 将 BM25 词汇搜索与本地向量搜索结合起来，为高准确度的企业 RAG 应用提供动力。",
       "highlights": [
@@ -3052,7 +3052,7 @@
     "google-gemini-enterprise": {
       "title": "Google Gemini Enterprise 与 Workspace AI",
       "originCountry": "美国",
-      "priceNote": "20 美元/用户/月起（Workspace）及按需付费 API（2026 年 12 月）",
+      "priceNote": "Gemini 随 Google Workspace 提供：Business Standard 年付每用户每月 $14（月付 $16.80）；API 按用量计费（2026年12月9日核查）",
       "shortDesc": "原生多模态 AI 家族，具有高达 200 万 Token 的上下文窗口，并与 Gmail、Docs、Sheets 和 Meet 深度原生集成。",
       "tldr": "Google Gemini 能够在单个上下文窗口中分析数小时的视频或海量的财务 PDF，同时自动化 Google Workspace 工作流。",
       "highlights": [
@@ -3089,7 +3089,7 @@
     "anthropic-claude-enterprise": {
       "title": "Anthropic Claude Enterprise (深度推理与智能体编码)",
       "originCountry": "美国",
-      "priceNote": "Claude Team 25–30 美元/用户/月及 API/云端（2026 年 12 月）",
+      "priceNote": "Claude Team：标准席位年付每月 $20（月付 $25），高级席位 $100（$125）；企业版和 API 按报价或用量计费（2026年12月9日核查）",
       "shortDesc": "以软件工程、法律/学术严谨性、原生模型上下文协议 (MCP) 和 Skills 闻名的前沿 AI 助手。",
       "tldr": "Anthropic Claude 在智能体编码、精细化写作以及通过 MCP 进行安全的企业工具连接方面处于领先地位。",
       "highlights": [
@@ -3126,7 +3126,7 @@
     "openai-chatgpt-enterprise": {
       "title": "OpenAI ChatGPT Enterprise (推理模型与语音/数据)",
       "originCountry": "美国",
-      "priceNote": "Team 25 美元/用户/月及自定义企业版（2026 年 12 月）",
+      "priceNote": "团队版和企业版按报价（未能核实公开标价，2026年12月9日）",
       "shortDesc": "ChatGPT 企业版，提供无限制的推理模型访问、Python 数据分析、深度研究 (Deep Research) 以及 SOC 2 加密。",
       "tldr": "ChatGPT Enterprise 为非技术团队配备了数据分析、深度研究和自定义工作区工作流。",
       "highlights": [
@@ -3163,7 +3163,7 @@
     "n8n-ai-workflow-automation": {
       "title": "n8n (源码可用 AI 工作流与智能体自动化)",
       "originCountry": "德国",
-      "priceNote": "免费自托管社区版及云端 20 欧元/月起（2026 年 12 月）",
+      "priceNote": "可从 GitHub 自托管社区版；n8n Cloud Starter 年付每月 €20 起（2026年12月9日核查）",
       "shortDesc": "可视化公平代码工作流自动化工具，连接 400 多个应用程序并带有原生 AI 智能体节点，可部署在您自己的私有服务器上。",
       "tldr": "n8n 用可自托管的 AI 智能体管道取代了昂贵的云自动化工具，该管道可将电子邮件、数据库、Slack 和 CRM 连接起来。",
       "highlights": [
@@ -3200,7 +3200,7 @@
     "langchain-langgraph-platform": {
       "title": "LangChain 与 LangGraph (有状态多智能体框架)",
       "originCountry": "美国",
-      "priceNote": "MIT 开源 SDK 与 LangSmith 平台（2026 年 12 月）",
+      "priceNote": "MIT 开源库免费；LangSmith Developer $0，Plus 每席位每月 $39，Enterprise 定制报价（2026年12月9日核查）",
       "shortDesc": "用于构建有状态、循环式多智能体工作流的开源 Python/JS 框架，具有带人工介入检查点的功能和 LangSmith 追踪能力。",
       "tldr": "LangGraph 为工程师提供了对多智能体循环、内存持久化和人工审批的确定性图结构控制。",
       "highlights": [
@@ -3237,7 +3237,7 @@
     "cursor-ai-code-editor": {
       "title": "Cursor (AI 优先的代码编辑器与智能体 IDE)",
       "originCountry": "美国",
-      "priceNote": "免费爱好版，Pro 20 美元/月，Business 40 美元/用户/月（2026 年 12 月）",
+      "priceNote": "提供免费版和付费版（未能核实公开标价，2026年12月9日）",
       "shortDesc": "基于 VS Code 的 AI IDE，具有全代码库索引、多文件智能体编辑、预测性 Tab 补全和终端调试功能。",
       "tldr": "Cursor 通过全代码库上下文和自主的多文件智能体编辑改变了软件工程。",
       "highlights": [
@@ -3311,7 +3311,7 @@
     "perplexity-enterprise-pro": {
       "title": "Perplexity Enterprise Pro（AI 问答引擎与研究工具）",
       "originCountry": "美国",
-      "priceNote": "40美元/用户/月（企业专业版 —— 2026年12月）",
+      "priceNote": "Enterprise Pro 和 Enterprise Max 按报价（官网未显示每席位价格，2026年12月9日核查）",
       "shortDesc": "将实时网络研究与可验证的行内引用相结合，并在 SOC 2 合规下提供私密内部文件搜索的 AI 问答引擎。",
       "tldr": "Perplexity Enterprise Pro 凭借带引用的答案和零数据留存特性，将市场和学术研究时间缩短了 80%。",
       "highlights": [
@@ -3335,7 +3335,7 @@
         "每个查询均可切换底层的最前沿模型"
       ],
       "considerations": [
-        "相比消费者专业版，每席位 40 美元的定价更高",
+        "企业方案按报价，通常高于个人 Pro 版",
         "专注于研究领域，而非办公套件编辑或编程"
       ],
       "industries": [
@@ -3348,7 +3348,7 @@
     "elevenlabs-voice-ai": {
       "title": "ElevenLabs（AI 语音合成、配音与对话智能体）",
       "originCountry": "英国 / 美国",
-      "priceNote": "免费版每月 1 万字符，企业版按分钟计费（2026年12月）",
+      "priceNote": "免费版每月 1 万积分，付费版和企业版按用量计费（2026年12月9日核查）",
       "shortDesc": "领先的富有表现力的 AI 语音工具，支持 30 多种语言（包括越南语）、自动视频配音及低延迟对话语音智能体。",
       "tldr": "ElevenLabs 为多语言电子学习配音、有声读物以及类人的低延迟 AI 电话智能体提供核心动力。",
       "highlights": [
@@ -3385,7 +3385,7 @@
     "crewai-multi-agent": {
       "title": "CrewAI（角色扮演多智能体协同编排平台）",
       "originCountry": "美国",
-      "priceNote": "MIT 开源协议及 CrewAI 企业版（2026年12月）",
+      "priceNote": "MIT 开源；CrewAI 云 Basic 免费（每月 50 次执行），Enterprise 定制报价（2026年12月9日核查）",
       "shortDesc": "一个通过组织专业 AI 角色（研究员、分析师、审核员）协同合作并委派复杂任务的多智能体框架。",
       "tldr": "CrewAI 通过将大语言模型结构化为带有同行评审角色的协作团队，并结合 Flows 编排，简化了多智能体系统。",
       "highlights": [
@@ -4162,7 +4162,7 @@
     "stripe-financial-infrastructure": {
       "title": "Stripe (Global Financial Infrastructure & Payment APIs)",
       "originCountry": "美国 / 爱尔兰",
-      "priceNote": "按实际使用量付费的交易手续费（2.9% + $0.30 起 — 2026年12月）",
+      "priceNote": "国内卡每笔 2.9% + $0.30（美国价格表），国际卡另加 1.5%（2026年12月9日核查）",
       "shortDesc": "开发者首选的金融基础设施，支持全球 135+ 种货币的银行卡/钱包/稳定币结账、SaaS 计费及 Radar AI 防欺诈系统。",
       "tldr": "Stripe 在全球范围内支持 135+ 种货币的 SaaS 计费、多边市场 payouts 以及基于 AI 的防欺诈保护。",
       "highlights": [
@@ -4384,7 +4384,7 @@
     "sumsub-kyc-aml-verification": {
       "title": "Sumsub (All-in-One eKYC, KYB & Anti-Deepfake Verification)",
       "originCountry": "英国 / 全球",
-      "priceNote": "$1.35/次验证起（订阅套餐 $149/月起 — 2026年12月）",
+      "priceNote": "Basic 方案每次验证 $1.35，每月最低消费 $149；Compliance 方案 $1.85（2026年12月9日核查）",
       "shortDesc": "全周期验证平台，支持全球 220 多个司法管辖区的 14,000 多种身份证件类型，具备 AI 活体检测和深度伪造（Deepfake）欺诈检测功能。",
       "tldr": "Sumsub 在 30 秒内自动完成用户 eKYC、企业 KYB 和旅行规则合规，同时拦截 AI 深度伪造欺诈。",
       "highlights": [
@@ -4421,7 +4421,7 @@
     "wise-platform-crossborder": {
       "title": "Wise Platform (Cross-Border FX & Treasury Payment API)",
       "originCountry": "英国",
-      "priceNote": "中间市场汇率 + 0.33% 起的透明费用（2026年12月）",
+      "priceNote": "按交易量收费，Wise Platform 未公开标价（2026年12月9日核查）",
       "shortDesc": "银行级 API 基础设施，使银行和平台能够以中间市场汇率提供即时国际打款服务。",
       "tldr": "Wise Platform 通过集成全球 160 多个国家的本地直连支付网络，取代了缓慢的代理行结算链。",
       "highlights": [
@@ -4532,7 +4532,7 @@
     "nvidia-omniverse-digital-twin": {
       "title": "NVIDIA Omniverse (OpenUSD 3D 数字孪生与具身智能)",
       "originCountry": "美国",
-      "priceNote": "Omniverse 企业版 4,500 美元/GPU/年起 (2026年12月)",
+      "priceNote": "据 NVIDIA，自 2026 年 5 月起开发和生产使用均免费，无需 AI Enterprise 订阅（2026年12月9日核查）",
       "shortDesc": "OpenUSD 实时 3D 模拟平台，使工厂能够在实际构建之前构建物理精确的数字孪生并训练机器人。",
       "tldr": "NVIDIA Omniverse 将 CAD 工具连接到一个物理精确的 OpenUSD 数字孪生中，以优化工厂布局和机器人技术。",
       "highlights": [
@@ -4643,7 +4643,7 @@
     "uipath-business-automation": {
       "title": "UiPath 业务自动化平台 (企业 RPA 与智能体 AI)",
       "originCountry": "美国 / 罗马尼亚",
-      "priceNote": "免费社区版与专业版 420 美元/月起 (2026年12月)",
+      "priceNote": "Community 免费，Basic $25/月起，Standard 和 Enterprise 按报价（2026年12月9日核查）",
       "shortDesc": "领先的企业 RPA 和智能体自动化平台，结合了软件机器人、AI 文档理解和流程挖掘。",
       "tldr": "UiPath 部署软件机器人来自动化重复的发票录入、ERP 对账和旧版 UI 任务，而无需重写 API。",
       "highlights": [
@@ -4680,7 +4680,7 @@
     "microsoft-power-automate": {
       "title": "微软 Power Automate (云端流与 Windows 桌面 RPA)",
       "originCountry": "美国",
-      "priceNote": "15 美元/用户/月起（或 150 美元/无人值守机器人/月 — 2026年12月）",
+      "priceNote": "Premium 每用户每月 $15，Process 每机器人每月 $150（按年付费，2026年12月9日核查）",
       "shortDesc": "内置于 Windows 11 和 Microsoft 365 中的低代码云端和桌面 RPA 自动化，拥有 1,000 多个连接器和 Copilot AI。",
       "tldr": "Power Automate 是 Microsoft 365 组织中投资回报率最高的自动化层，可连接 Teams、SharePoint、Excel 和旧版桌面应用程序。",
       "highlights": [
@@ -4791,7 +4791,7 @@
     "oracle-netsuite-erp": {
       "title": "Oracle NetSuite (面向成长型与多实体企业的云 ERP)",
       "originCountry": "美国",
-      "priceNote": "基础平台约 $999/月起 + 约 $99/用户/月 (2026年12月)",
+      "priceNote": "按平台、模块和用户数收取年费，另加一次性实施费（未公开标价，2026年12月9日核查）",
       "shortDesc": "统一的云 ERP，整合了财务、库存、订单管理、CRM 以及多子公司合并功能 (OneWorld)。",
       "tldr": "Oracle NetSuite 为快速增长的企业在入门级会计软件与重型 SAP 部署之间架起了桥梁。",
       "highlights": [
@@ -4828,7 +4828,7 @@
     "odoo-enterprise-erp": {
       "title": "Odoo (模块化开源与企业商业套件)",
       "originCountry": "比利时",
-      "priceNote": "社区版免费，企业版约 $24.90/用户/月起 (2026年12月)",
+      "priceNote": "社区版开源免费；企业版按用户统一计价，详见 Odoo 价格页（2026年12月9日核查）",
       "shortDesc": "基于 Python 开发的面向全行业的模块化开放核心 ERP，涵盖 CRM、销售、库存、制造 (MRP)、会计和电商。",
       "tldr": "Odoo 凭借开放核心的 Python 架构、直观的 UI 以及所有应用程序统一的按用户定价，使中小企业能够轻松使用 ERP。",
       "highlights": [
@@ -4902,7 +4902,7 @@
     "salesforce-agentforce-crm": {
       "title": "Salesforce & Agentforce (企业级 CRM 与自主 AI 智能体)",
       "originCountry": "美国",
-      "priceNote": "$25–$330/用户/月及 Agentforce 交互计费 (2026年12月)",
+      "priceNote": "Agentforce：每次对话 $2、Flex Credits 每 10 万积分 $500，或按用户授权；附加组件每用户每月 $150 起（2026年12月9日核查）",
       "shortDesc": "企业级 CRM，集成 Data Cloud 和 Agentforce 自主 AI 智能体，赋能销售、服务和营销。",
       "tldr": "Salesforce Agentforce 将统一的客户 360 记录与用于服务和销售的低代码自主 AI 智能体相结合。",
       "highlights": [
@@ -5124,7 +5124,7 @@
     "microsoft-sustainability-manager": {
       "title": "Microsoft Sustainability Manager (ESG 碳、水与废物云)",
       "originCountry": "美国",
-      "priceNote": "约 4,000 美元/租户/月起（2026 年 12 月参考价）",
+      "priceNote": "按租户报价（未能核实公开标价，2026年12月9日）",
       "shortDesc": "由 Microsoft Fabric 驱动的 ESG 解决方案，在可扩展的可持续发展云数据模型上统一碳、水和废物核算。",
       "tldr": "Microsoft Sustainability Manager 让 Azure 和 Power BI 企业能够在同一个数据湖中集中化管理碳、水和废物 KPI。",
       "highlights": [
@@ -5420,7 +5420,7 @@
     "ecovadis-supply-chain-esg": {
       "title": "EcoVadis（全球供应链 ESG 评级与记分卡）",
       "originCountry": "法国",
-      "priceNote": "年度供应商记分卡约 599–1,999 美元/年（2026年12月）",
+      "priceNote": "评级费用按企业规模而定，选择规模后报价（2026年12月9日核查）",
       "shortDesc": "全球最受信赖的商业可持续发展评级平台（涵盖 130,000 多家公司），对环境、劳工与人权、道德以及可持续采购进行评分。",
       "tldr": "EcoVadis 奖牌（从铜牌到铂金牌）已成为参与跨国公司合同竞标的供应商的既定采购要求。",
       "highlights": [
@@ -5457,7 +5457,7 @@
     "greenly-sme-carbon-suite": {
       "title": "Greenly（面向中小企业的自动化碳核算平台）",
       "originCountry": "法国 / 美国",
-      "priceNote": "中小企业版约 3,500 美元/年起（参考 2026年12月）",
+      "priceNote": "根据碳足迹和披露义务报价，无公开标价（2026年12月9日核查）",
       "shortDesc": "无障碍的碳管理平台，通过自动化会计/云端集成，帮助中小企业通过 EcoVadis、CSRD 和 CBAM 检查。",
       "tldr": "Greenly 将自动化会计同步与专属气候专家相结合，让中小企业在几周内完成首个温室气体清单编制。",
       "highlights": [
@@ -5864,7 +5864,7 @@
     "kiotviet-retail-pos": {
       "title": "KiotViet (Vietnam’s Leading SME Retail POS & Omnichannel SaaS)",
       "originCountry": "越南",
-      "priceNote": "约合每家门店每月 $8 – $20（2026年12月参考）",
+      "priceNote": "零售、餐饮、美业：每分店每月 270,000–490,000₫；住宿业：220,000–990,000₫（2026年12月9日核查）",
       "shortDesc": "零售 POS 及库存管理平台，服务于 300,000 多家越南中小企业，提供 Shopee/TikTok Shop 同步、电子发票和二维码结账功能。",
       "tldr": "KiotViet 以每月 $8–$20 的价格，为 300,000 多家越南商户数字化零售 POS、多仓库库存和电商平台订单。",
       "highlights": [
@@ -5901,7 +5901,7 @@
     "sapo-omnichannel-commerce": {
       "title": "Sapo (Vietnamese Omnichannel Retail & E-Commerce Platform)",
       "originCountry": "越南",
-      "priceNote": "约合每人每月 $10 – $36（POS/网店/全渠道方案 — 2026年12月）",
+      "priceNote": "每月 170,000–999,000₫，视零售、餐厅或网站套餐而定；企业版按需（2026年12月9日核查）",
       "shortDesc": "全渠道商业平台，将实体店 POS、品牌网店、Facebook/Zalo 社交销售以及各大电商平台融为一体。",
       "tldr": "Sapo 为越南品牌集中管理网店、社交电商、POS 以及各大电商平台的库存、订单和 CRM。",
       "highlights": [
@@ -6271,7 +6271,7 @@
     "hetzner-cloud-europe": {
       "title": "Hetzner Cloud (High-Efficiency European Cloud Infrastructure)",
       "originCountry": "Germany",
-      "priceNote": "From €3.79/month (incl. 20TB traffic — Dec 2026)",
+      "priceNote": "起价 €5.49/月（不含增值税，赫尔辛基 CPX02），欧盟机房含 20TB 流量（2026年12月9日核查）",
       "shortDesc": "German cloud and bare-metal provider delivering NVMe compute and 20TB included monthly traffic at roughly one-fifth of hyperscaler prices.",
       "tldr": "Hetzner Cloud helps SaaS startups and engineering teams cut cloud infrastructure bills by 70–80% with predictable bare-metal and NVMe pricing.",
       "highlights": [
@@ -6308,7 +6308,7 @@
     "1password-extended-access": {
       "title": "1Password Extended Access Management (Zero Trust Device & Credential Security)",
       "originCountry": "Canada",
-      "priceNote": "From $7.99/user/month (Business Plan — Dec 2026)",
+      "priceNote": "企业方案按用户计费（未能核实公开标价，2026年12月9日）",
       "shortDesc": "Enterprise credential, Passkey, and developer secret manager combined with Kolide device posture checks to secure unmanaged Shadow SaaS.",
       "tldr": "1Password secures the \"access gap\" beyond corporate SSO by governing Passkeys, SSH keys, and device health across every app.",
       "highlights": [
@@ -6345,7 +6345,7 @@
     "clickhouse-cloud-analytics": {
       "title": "ClickHouse Cloud (Real-Time Columnar Analytics & Observability DB)",
       "originCountry": "USA / Netherlands",
-      "priceNote": "Apache 2.0 Open-Source & Cloud ($300 Free Credits — Dec 2026)",
+      "priceNote": "Apache 2.0 开源；ClickHouse Cloud 新组织赠送 $300 额度，30 天内有效（2026年12月9日核查）",
       "shortDesc": "Blazing-fast open-source columnar OLAP database querying billions of analytics, telemetry, and financial tick rows in milliseconds.",
       "tldr": "ClickHouse Cloud powers sub-second user-facing analytics and petabyte-scale log observability at a fraction of legacy warehouse costs.",
       "highlights": [
@@ -6382,7 +6382,7 @@
     "github-copilot-enterprise": {
       "title": "GitHub Copilot Enterprise (Multi-Model AI Coding Assistant)",
       "originCountry": "USA",
-      "priceNote": "Free Tier, Pro $10/mo, Business $19 & Enterprise $39/mo (Dec 2026)",
+      "priceNote": "Free（每月 2,000 次补全），Pro $10，Pro+ $39，Max $100（每用户每月）；Business 和 Enterprise 请见 GitHub 官网（2026年12月9日核查）",
       "shortDesc": "Multi-model AI coding assistant integrated across GitHub, VS Code, and JetBrains with autonomous PR reviews, Agent mode, and IP indemnity.",
       "tldr": "GitHub Copilot leads enterprise engineering adoption with native GitHub PR integration, multi-model choice, and IP indemnity.",
       "highlights": [
@@ -6419,7 +6419,7 @@
     "vanta-automated-compliance": {
       "title": "Vanta (Automated Trust Management for SOC 2 & ISO 27001)",
       "originCountry": "USA",
-      "priceNote": "Startup/Growth Annual SaaS (from ~$7,500/yr — Dec 2026)",
+      "priceNote": "Essentials、Plus、Professional、Enterprise 方案按需报价（未公开标价，2026年12月9日核查）",
       "shortDesc": "Automated security compliance platform connecting cloud, GitHub, and HR systems to continuously monitor 1,200+ controls for SOC 2 and ISO 27001.",
       "tldr": "Vanta cuts SOC 2 and ISO 27001 audit prep from months of spreadsheets to weeks, unlocking enterprise B2B sales.",
       "highlights": [
