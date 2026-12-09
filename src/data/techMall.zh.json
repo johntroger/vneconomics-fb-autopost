@@ -7488,6 +7488,1412 @@
         "教育"
       ],
       "relatedVneLabel": ""
+    },
+    "lerobot-so-101-open-arm": {
+      "title": "LeRobot 与 SO-101（可用 AI 训练的开源机械臂）",
+      "originCountry": "美国 / 法国",
+      "priceNote": "软件和设计免费：LeRobot Apache-2.0（约 2.93 万星标），SO-ARM100 Apache-2.0（约 8.4k 星标）。零件需自购，价格未核实（2026年12月9日核对）",
+      "shortDesc": "Hugging Face 的机器人学习库，搭配低成本可 3D 打印的 SO-101 机械臂，用于采集数据和训练控制策略。",
+      "tldr": "这一组合让学生能以较低硬件成本实践具身智能。",
+      "highlights": [
+        "开源",
+        "可 3D 打印",
+        "模仿学习"
+      ],
+      "specs": [
+        {
+          "label": "软件",
+          "value": "LeRobot（Python、PyTorch）"
+        },
+        {
+          "label": "硬件",
+          "value": "SO-101 机械臂：3D 打印框架加舵机"
+        }
+      ],
+      "economicImpact": "让学校无需购买昂贵的工业机器人即可搭建 AI 机器人实验室。",
+      "pros": [
+        "成本极低",
+        "开放社区和数据集庞大"
+      ],
+      "considerations": [
+        "需自行打印、组装和校准",
+        "精度和负载较低，适合学习用途"
+      ],
+      "industries": [
+        "STEM 教育",
+        "AI 研究",
+        "创客"
+      ],
+      "relatedVneLabel": ""
+    },
+    "1x-neo-home-humanoid": {
+      "title": "1X NEO（家用人形机器人）",
+      "originCountry": "挪威 / 美国",
+      "priceNote": "抢先体验价 20,000 美元一次性付款或每月 499 美元；2026 年起交付，主要在美国（2026年12月9日核对）",
+      "shortDesc": "面向家庭的人形机器人，1X 称其可完成整理等家务，并在机器人尚无法自主完成时由远程人员操控。",
+      "tldr": "NEO 是首批公开接受订购的家用人形机器人之一，但仍处于预订阶段。",
+      "highlights": [
+        "家用机器人",
+        "预订",
+        "每月 499 美元"
+      ],
+      "specs": [
+        {
+          "label": "购买方式",
+          "value": "一次性购买或按月订阅"
+        },
+        {
+          "label": "市场",
+          "value": "先美国，其他市场 2027 年起（据厂商）"
+        }
+      ],
+      "economicImpact": "显示人形机器人进入家庭的商业化方向。",
+      "pros": [
+        "价格公开",
+        "可选订阅"
+      ],
+      "considerations": [
+        "未在越南销售",
+        "有人员远程操控，需考虑隐私问题"
+      ],
+      "industries": [
+        "家庭",
+        "养老照护",
+        "机器人研究"
+      ],
+      "relatedVneLabel": ""
+    },
+    "dji-mavic-4-pro": {
+      "title": "大疆 DJI Mavic 4 Pro（新一代三摄无人机）",
+      "originCountry": "中国",
+      "priceNote": "英国上市价：1,879 英镑（含 RC 2）、2,459 英镑（畅飞套装）、3,209 英镑（创作者套装）。现价：见大疆官网（2026年12月9日核对）",
+      "shortDesc": "大疆可折叠三摄无人机，接替 Mavic 3 Pro，面向专业航拍摄影。",
+      "tldr": "Mavic 4 Pro 是 Mavic 3 Pro 用户的直接升级选择。",
+      "highlights": [
+        "三摄",
+        "可折叠",
+        "专业拍摄"
+      ],
+      "specs": [
+        {
+          "label": "前代",
+          "value": "大疆 Mavic 3 Pro"
+        },
+        {
+          "label": "套装",
+          "value": "标准版（RC 2）、畅飞套装、创作者套装"
+        }
+      ],
+      "economicImpact": "服务于内容制作、旅游和房地产行业。",
+      "pros": [
+        "大疆生态完善",
+        "一机多焦段"
+      ],
+      "considerations": [
+        "大疆官网当前美元价格未能核实",
+        "需遵守当地无人机飞行规定"
+      ],
+      "industries": [
+        "内容制作",
+        "旅游",
+        "房地产"
+      ],
+      "relatedVneLabel": ""
+    },
+    "xag-p150-max-agri-drone": {
+      "title": "极飞 XAG P150 Max（80 公斤农业无人机）",
+      "originCountry": "中国",
+      "priceNote": "请联系厂商或经销商（官方页面未标价，2026年12月9日核对）",
+      "shortDesc": "极飞农业无人机，用于喷洒、撒播、播种和运输，厂商标称最大载重 80 公斤。",
+      "tldr": "P150 Max 是大规模农业中大疆 Agras T50 的替代选择。",
+      "highlights": [
+        "载重 80 公斤",
+        "80 升药箱",
+        "精准农业"
+      ],
+      "specs": [
+        {
+          "label": "载重",
+          "value": "80 公斤（据厂商）"
+        },
+        {
+          "label": "药箱",
+          "value": "80 升，配四喷头最高每分钟 46 升"
+        }
+      ],
+      "economicImpact": "减少水稻和果园种植中的人工和农药用量。",
+      "pros": [
+        "多用途：喷洒、撒播、运输",
+        "据厂商电池快充"
+      ],
+      "considerations": [
+        "价格仅通过经销商提供",
+        "需飞行许可和飞手培训"
+      ],
+      "industries": [
+        "农业",
+        "合作社",
+        "植保服务"
+      ],
+      "relatedVneLabel": ""
+    },
+    "ledger-nano-gen5": {
+      "title": "Ledger Nano Gen5（触屏 Nano 硬件钱包）",
+      "originCountry": "法国",
+      "priceNote": "上市价 179 美元（2025年10月23日，Ledger 博客）；现价见 Ledger 官方商店（2026年12月9日核对）",
+      "shortDesc": "Ledger 新一代 Nano 硬件钱包，配备触摸屏、安全芯片和 Ledger Wallet 应用。",
+      "tldr": "Nano Gen5 以更低价格带来类似 Flex/Stax 的触屏体验。",
+      "highlights": [
+        "触摸屏",
+        "安全芯片",
+        "179 美元"
+      ],
+      "specs": [
+        {
+          "label": "应用",
+          "value": "Ledger Wallet（原 Ledger Live）"
+        },
+        {
+          "label": "安全",
+          "value": "安全芯片"
+        }
+      ],
+      "economicImpact": "扩大中等价位的数字资产自托管选择。",
+      "pros": [
+        "支持多种资产",
+        "品牌知名度高"
+      ],
+      "considerations": [
+        "179 美元为上市价，需查看现价",
+        "固件未完全开源"
+      ],
+      "industries": [
+        "个人投资者",
+        "Web3",
+        "自托管"
+      ],
+      "relatedVneLabel": ""
+    },
+    "trezor-safe-7": {
+      "title": "Trezor Safe 7（2.5 英寸屏，EAL6+ 安全芯片）",
+      "originCountry": "捷克",
+      "priceNote": "核对时官网未显示价格；请见 Trezor 官网（2026年12月9日核对）",
+      "shortDesc": "Trezor 新款硬件钱包，配备 2.5 英寸触摸屏、IP54 防护、磷酸铁锂电池，以及含 EAL6+ 安全芯片在内的三颗芯片（据厂商）。",
+      "tldr": "Safe 7 是已上架 Safe 5 的升级款，也有仅比特币版本。",
+      "highlights": [
+        "EAL6+",
+        "IP54",
+        "仅比特币版"
+      ],
+      "specs": [
+        {
+          "label": "屏幕",
+          "value": "2.5 英寸，520x380，700 尼特"
+        },
+        {
+          "label": "耐用性",
+          "value": "IP54，重 45 克（据厂商）"
+        }
+      ],
+      "economicImpact": "提升自托管用户的安全标准。",
+      "pros": [
+        "老牌开源品牌",
+        "多芯片安全设计"
+      ],
+      "considerations": [
+        "价格未核实",
+        "新产品，长期独立评测较少"
+      ],
+      "industries": [
+        "个人投资者",
+        "比特币自托管",
+        "Web3"
+      ],
+      "relatedVneLabel": ""
+    },
+    "onekey-pro-2": {
+      "title": "OneKey Pro 2（多链触屏硬件钱包）",
+      "originCountry": "新加坡 / 中国",
+      "priceNote": "299 美元（2026年10月8日上市，附 SeedCard 和保护套；OneKey 博客，2026年12月9日核对）",
+      "shortDesc": "OneKey 多链硬件钱包，配备触摸屏并可在设备上查看资产组合。",
+      "tldr": "Pro 2 面向需要多链支持的 DeFi 用户。",
+      "highlights": [
+        "多链",
+        "触摸屏",
+        "299 美元"
+      ],
+      "specs": [
+        {
+          "label": "套装",
+          "value": "含 SeedCard、保护套、6 个月 App Prime"
+        },
+        {
+          "label": "源代码",
+          "value": "固件部分在 GitHub 公开"
+        }
+      ],
+      "economicImpact": "为亚洲 Web3 用户增加硬件钱包选择。",
+      "pros": [
+        "支持多条链",
+        "配套应用完善"
+      ],
+      "considerations": [
+        "新上市产品",
+        "固件审查社区较小"
+      ],
+      "industries": [
+        "Web3 与 DeFi",
+        "个人投资者",
+        "NFT"
+      ],
+      "relatedVneLabel": ""
+    },
+    "bitbox02-nova": {
+      "title": "BitBox02 Nova（瑞士开源硬件钱包）",
+      "originCountry": "瑞士",
+      "priceNote": "核对时官网未显示价格；请见 BitBox 商店。固件 Apache-2.0（2026年12月9日核对）",
+      "shortDesc": "瑞士硬件钱包，分仅比特币版和多资产版，固件开源。",
+      "tldr": "Nova 是 BitBox02 的新一代，强调开放与简洁。",
+      "highlights": [
+        "Apache-2.0 固件",
+        "瑞士",
+        "仅比特币版"
+      ],
+      "specs": [
+        {
+          "label": "版本",
+          "value": "仅比特币版、多资产版"
+        },
+        {
+          "label": "源代码",
+          "value": "bitbox02-firmware，Apache-2.0"
+        }
+      ],
+      "economicImpact": "为自托管用户增加透明的硬件钱包选择。",
+      "pros": [
+        "固件开放可审计",
+        "小巧易用"
+      ],
+      "considerations": [
+        "价格未核实",
+        "越南正规渠道有限"
+      ],
+      "industries": [
+        "比特币自托管",
+        "个人投资者",
+        "Web3"
+      ],
+      "relatedVneLabel": ""
+    },
+    "prusa-core-one-plus": {
+      "title": "Prusa CORE One+（Prusa 封闭式 CoreXY 3D 打印机）",
+      "originCountry": "捷克",
+      "priceNote": "组装版 1,299 美元起，套件版 999 美元起（2026年12月9日核对）",
+      "shortDesc": "欧洲制造的封闭式 CoreXY 3D 打印机，提供组装版和套件版。",
+      "tldr": "CORE One+ 与已上架的 Prusa XL 互补，适合希望自行组装用于教学的学校。",
+      "highlights": [
+        "封闭式",
+        "套件可选",
+        "欧洲制造"
+      ],
+      "specs": [
+        {
+          "label": "结构",
+          "value": "封闭式 CoreXY"
+        },
+        {
+          "label": "版本",
+          "value": "组装版和套件版"
+        }
+      ],
+      "economicImpact": "为学校提供耐用、易维修的打印机选择。",
+      "pros": [
+        "开放的 PrusaSlicer 软件",
+        "易维修，零件公开"
+      ],
+      "considerations": [
+        "价格高于同级中国品牌",
+        "不含运往越南的运费和税费"
+      ],
+      "industries": [
+        "教育",
+        "原型工坊",
+        "机械工程师"
+      ],
+      "relatedVneLabel": ""
+    },
+    "bambu-lab-h2d": {
+      "title": "拓竹 Bambu Lab H2D（双喷头 3D 打印机，可配激光模块）",
+      "originCountry": "中国",
+      "priceNote": "核对时商店页面无法加载；价格请见拓竹官网（2026年12月9日核对）",
+      "shortDesc": "拓竹双喷头 3D 打印机，可选配激光模块进行雕刻和切割，面向个人制造和小型工坊。",
+      "tldr": "H2D 将 3D 打印和激光雕刻合为一机，适合小型创意工坊。",
+      "highlights": [
+        "双喷头",
+        "激光模块",
+        "多材料"
+      ],
+      "specs": [
+        {
+          "label": "喷头",
+          "value": "两个独立喷头"
+        },
+        {
+          "label": "扩展",
+          "value": "激光模块、切割刀（据厂商）"
+        }
+      ],
+      "economicImpact": "帮助小型工坊无需多台设备即可做出更完整的产品。",
+      "pros": [
+        "拓竹生态易用",
+        "一机多能"
+      ],
+      "considerations": [
+        "价格未核实",
+        "激光模块需注意安全和通风"
+      ],
+      "industries": [
+        "创意工作室",
+        "教育",
+        "小批量生产"
+      ],
+      "relatedVneLabel": ""
+    },
+    "meta-ray-ban-display": {
+      "title": "Meta Ray-Ban Display（镜片内置显示屏的 AI 眼镜）",
+      "originCountry": "美国",
+      "priceNote": "上市价 799 美元（2025年9月，美国，含 Neural Band 腕带）；现价见 Meta 官网（2026年12月9日核对）",
+      "shortDesc": "右镜片内置小型显示屏的智能眼镜，通过肌电腕带（Neural Band）操控，内置 Meta AI。",
+      "tldr": "这是 Meta 首款面向消费者的带显示屏 AI 眼镜。",
+      "highlights": [
+        "镜片内显示",
+        "Neural Band 腕带",
+        "Meta AI"
+      ],
+      "specs": [
+        {
+          "label": "操控",
+          "value": "Neural Band 肌电腕带"
+        },
+        {
+          "label": "上市地区",
+          "value": "上市时仅美国"
+        }
+      ],
+      "economicImpact": "为零售、旅游和现场作业带来免手持的 AI 与信息显示。",
+      "pros": [
+        "与普通眼镜一样轻便",
+        "手势操控"
+      ],
+      "considerations": [
+        "未在越南销售",
+        "带摄像头眼镜存在隐私顾虑"
+      ],
+      "industries": [
+        "零售",
+        "旅游",
+        "现场作业"
+      ],
+      "relatedVneLabel": ""
+    },
+    "ecoflow-stream-ultra": {
+      "title": "正浩 EcoFlow STREAM Ultra（即插即用阳台光伏储能）",
+      "originCountry": "中国",
+      "priceNote": "1,499 美元（原价 1,599 美元），美国预订中（2026年12月9日核对）",
+      "shortDesc": "内置逆变器的阳台光伏储能电池，可直接插入家用插座并通过应用管理。",
+      "tldr": "STREAM Ultra 面向希望使用太阳能又不想复杂安装的公寓租户。",
+      "highlights": [
+        "即插即用",
+        "阳台光伏",
+        "应用管理"
+      ],
+      "specs": [
+        {
+          "label": "安装",
+          "value": "插座即用，无需电工（据厂商）"
+        },
+        {
+          "label": "法规限制",
+          "value": "美国仅部分州允许"
+        }
+      ],
+      "economicImpact": "为城市家庭规模光伏提供思路。",
+      "pros": [
+        "无需改造电路",
+        "搬家时便于携带"
+      ],
+      "considerations": [
+        "越南阳台光伏并网规定尚不明确",
+        "预订中，暂无现货"
+      ],
+      "industries": [
+        "城市家庭",
+        "公寓",
+        "可再生能源"
+      ],
+      "relatedVneLabel": ""
+    },
+    "dexcom-stelo-otc-cgm": {
+      "title": "Dexcom Stelo（非处方连续血糖传感器）",
+      "originCountry": "美国",
+      "priceNote": "按月订阅；未能在 Stelo 主站核实价格，请见 stelo.com（2026年12月9日核对）",
+      "shortDesc": "在美国无需处方即可购买的可穿戴血糖传感器，面向不使用胰岛素的成年人，数据通过手机应用查看。",
+      "tldr": "Stelo 将 Dexcom 的 CGM 技术带给糖尿病前期人群和注重健康的用户。",
+      "highlights": [
+        "无需处方",
+        "连续血糖监测",
+        "手机应用"
+      ],
+      "specs": [
+        {
+          "label": "适用人群",
+          "value": "不使用胰岛素的成年人（据厂商）"
+        },
+        {
+          "label": "上市地区",
+          "value": "美国"
+        }
+      ],
+      "economicImpact": "促进主动健康监测，减轻慢性病负担。",
+      "pros": [
+        "Dexcom 传感器技术",
+        "无需医生处方"
+      ],
+      "considerations": [
+        "非诊断设备，不能替代医生建议",
+        "未在越南正式销售"
+      ],
+      "industries": [
+        "健康保健",
+        "运动",
+        "营养"
+      ],
+      "relatedVneLabel": ""
+    },
+    "abbott-lingo-biosensor": {
+      "title": "雅培 Abbott Lingo（面向健康生活方式的血糖传感器）",
+      "originCountry": "美国",
+      "priceNote": "2 周 54 美元；4 周 89 美元；12 周订阅 249 美元（2026年12月9日核对）",
+      "shortDesc": "可穿戴血糖传感器，配套应用提供饮食和运动习惯建议，面向不使用胰岛素的健康成年人。",
+      "tldr": "Lingo 定位为生活方式工具，而非诊断类医疗设备。",
+      "highlights": [
+        "生活方式监测",
+        "2–12 周方案",
+        "指导应用"
+      ],
+      "specs": [
+        {
+          "label": "佩戴时间",
+          "value": "每个传感器约 14 天"
+        },
+        {
+          "label": "支付",
+          "value": "在美国可用 HSA/FSA 支付"
+        }
+      ],
+      "economicImpact": "通过个人数据支持主动预防。",
+      "pros": [
+        "方案价格公开",
+        "首次购买 30 天退款保证"
+      ],
+      "considerations": [
+        "不用于诊断或治疗糖尿病",
+        "未在越南正式销售"
+      ],
+      "industries": [
+        "健康保健",
+        "营养",
+        "健身"
+      ],
+      "relatedVneLabel": ""
+    },
+    "nvidia-rtx-pro-6000-blackwell": {
+      "title": "英伟达 RTX PRO 6000 Blackwell（96 GB 工作站 GPU）",
+      "originCountry": "美国",
+      "priceNote": "英伟达商城售价 16,000 美元，目前缺货（2026年12月9日核对）",
+      "shortDesc": "Blackwell 架构工作站显卡，配备 96 GB GDDR7，用于 AI、3D 图形和仿真。",
+      "tldr": "96 GB 显存可让单台工作站运行大型语言模型。",
+      "highlights": [
+        "96 GB GDDR7",
+        "Blackwell",
+        "本地 AI"
+      ],
+      "specs": [
+        {
+          "label": "显存",
+          "value": "96 GB GDDR7"
+        },
+        {
+          "label": "型号",
+          "value": "900-5G144-2500-000"
+        }
+      ],
+      "economicImpact": "让企业在本地运行私有 AI，而非租用云服务。",
+      "pros": [
+        "单卡显存极大",
+        "专业驱动和软件支持"
+      ],
+      "considerations": [
+        "价格较上市时（约 8,500 美元）几乎翻倍",
+        "目前缺货"
+      ],
+      "industries": [
+        "AI 企业",
+        "设计与工程",
+        "科研"
+      ],
+      "relatedVneLabel": ""
+    },
+    "asus-ascent-gx10": {
+      "title": "华硕 ASUS Ascent GX10（搭载英伟达 GB10 的迷你 AI 计算机）",
+      "originCountry": "中国台湾",
+      "priceNote": "核对时华硕页面显示占位价格（0.00 美元）且缺货；请咨询华硕经销商（2026年12月9日核对）",
+      "shortDesc": "采用英伟达 GB10 Grace Blackwell 超级芯片和 128 GB 统一内存的小型 AI 计算机，与英伟达 DGX Spark 同平台。",
+      "tldr": "GX10 是华硕针对与 DGX Spark（已上架）相同需求的产品。",
+      "highlights": [
+        "英伟达 GB10",
+        "128 GB 内存",
+        "迷你机身"
+      ],
+      "specs": [
+        {
+          "label": "芯片",
+          "value": "英伟达 GB10 Grace Blackwell"
+        },
+        {
+          "label": "内存",
+          "value": "128 GB 统一内存"
+        }
+      ],
+      "economicImpact": "为实验室和初创企业增加桌面 AI 选择。",
+      "pros": [
+        "小巧节能",
+        "预装英伟达 AI 软件"
+      ],
+      "considerations": [
+        "价格未核实",
+        "与 DGX Spark 定位重叠"
+      ],
+      "industries": [
+        "AI 研究",
+        "初创企业",
+        "教育"
+      ],
+      "relatedVneLabel": ""
+    },
+    "llama-cpp-local-inference": {
+      "title": "llama.cpp（在普通 CPU/GPU 上运行大模型）",
+      "originCountry": "保加利亚 / 国际",
+      "priceNote": "免费，MIT 开源（约 138.4k GitHub 星标，2026年12月9日核对）",
+      "shortDesc": "用于在 CPU、GPU 和 Mac 上运行 GGUF 格式语言模型的 C/C++ 库，是许多本地 AI 工具的底层。",
+      "tldr": "llama.cpp 可在中等配置设备上运行量化模型。",
+      "highlights": [
+        "MIT",
+        "GGUF 格式",
+        "可在 CPU 运行"
+      ],
+      "specs": [
+        {
+          "label": "许可",
+          "value": "MIT（约 13.84 万 GitHub 星标）"
+        },
+        {
+          "label": "硬件",
+          "value": "x86/ARM CPU、英伟达/AMD GPU、苹果芯片"
+        }
+      ],
+      "economicImpact": "把 AI 带到学校和小企业的普通电脑上。",
+      "pros": [
+        "轻量，依赖少",
+        "硬件支持非常广泛"
+      ],
+      "considerations": [
+        "需通过命令行使用，要求技术能力",
+        "量化模型可能降低质量"
+      ],
+      "industries": [
+        "开发者",
+        "教育",
+        "边缘设备"
+      ],
+      "relatedVneLabel": ""
+    },
+    "anythingllm-rag-app": {
+      "title": "AnythingLLM（一体化文档问答应用）",
+      "originCountry": "美国",
+      "priceNote": "免费，MIT 开源（约 69k GitHub 星标，2026年12月9日核对）",
+      "shortDesc": "桌面与服务器应用，可与文档对话（RAG）、构建智能体，并连接本地或云端模型。",
+      "tldr": "AnythingLLM 让非专业人士快速搭建内部文档助手。",
+      "highlights": [
+        "一体化 RAG",
+        "桌面版",
+        "MIT"
+      ],
+      "specs": [
+        {
+          "label": "许可",
+          "value": "MIT（约 6.9 万 GitHub 星标）"
+        },
+        {
+          "label": "模型",
+          "value": "Ollama、LM Studio、OpenAI、Anthropic 等"
+        }
+      ],
+      "economicImpact": "帮助机构用 AI 挖掘内部文档价值。",
+      "pros": [
+        "安装简单",
+        "可完全离线运行"
+      ],
+      "considerations": [
+        "回答质量取决于所选模型",
+        "桌面版为单用户，团队需服务器版"
+      ],
+      "industries": [
+        "教育",
+        "中小企业",
+        "法务与行政"
+      ],
+      "relatedVneLabel": ""
+    },
+    "ragflow-deep-document-rag": {
+      "title": "RAGFlow（深度文档理解 RAG 引擎）",
+      "originCountry": "中国",
+      "priceNote": "免费，Apache-2.0 开源（约 95.4k GitHub 星标，2026年12月9日核对）",
+      "shortDesc": "专注于解析含表格和图片的 PDF 等复杂文档的开源 RAG 引擎，回答时附带引用来源。",
+      "tldr": "RAGFlow 适合表格密集的金融、法律和技术文档。",
+      "highlights": [
+        "理解表格",
+        "引用来源",
+        "Apache-2.0"
+      ],
+      "specs": [
+        {
+          "label": "许可",
+          "value": "Apache-2.0（约 9.54 万 GitHub 星标）"
+        },
+        {
+          "label": "部署",
+          "value": "Docker Compose"
+        }
+      ],
+      "economicImpact": "帮助银行和律所更准确地查询复杂文档。",
+      "pros": [
+        "复杂 PDF 处理能力强",
+        "自带管理界面"
+      ],
+      "considerations": [
+        "需要较高配置服务器",
+        "部署组件较多"
+      ],
+      "industries": [
+        "金融与银行",
+        "法律",
+        "工程"
+      ],
+      "relatedVneLabel": ""
+    },
+    "openhands-coding-agent": {
+      "title": "OpenHands（开源 AI 编程智能体）",
+      "originCountry": "美国",
+      "priceNote": "免费，MIT 开源（约 95.2k GitHub 星标，2026年12月9日核对）",
+      "shortDesc": "可读写代码、执行命令并提交拉取请求的 AI 智能体平台，可自托管或使用厂商云服务。",
+      "tldr": "OpenHands 是希望试用编程智能体又不想被厂商锁定的团队的开放选择。",
+      "highlights": [
+        "编程智能体",
+        "MIT",
+        "自托管"
+      ],
+      "specs": [
+        {
+          "label": "许可",
+          "value": "MIT（约 9.52 万 GitHub 星标）"
+        },
+        {
+          "label": "模型",
+          "value": "可通过 API 使用多种大模型"
+        }
+      ],
+      "economicImpact": "提升软件和外包企业的生产力。",
+      "pros": [
+        "开源，自主可控",
+        "可选择模型"
+      ],
+      "considerations": [
+        "需仔细审查智能体生成的代码",
+        "模型 API 费用另计"
+      ],
+      "industries": [
+        "软件与外包",
+        "初创企业",
+        "IT 教育"
+      ],
+      "relatedVneLabel": ""
+    },
+    "unsloth-fast-finetuning": {
+      "title": "Unsloth（快速、低显存的大模型微调）",
+      "originCountry": "美国",
+      "priceNote": "免费，Apache-2.0 开源（约 82.7k GitHub 星标，2026年12月9日核对）",
+      "shortDesc": "据厂商介绍，可让开源语言模型微调更快、更省显存的库。",
+      "tldr": "Unsloth 帮助团队在消费级 GPU 或 Colab 上微调越南语模型。",
+      "highlights": [
+        "快速微调",
+        "低显存",
+        "Apache-2.0"
+      ],
+      "specs": [
+        {
+          "label": "许可",
+          "value": "Apache-2.0（约 8.27 万 GitHub 星标）"
+        },
+        {
+          "label": "方法",
+          "value": "LoRA、QLoRA、强化学习"
+        }
+      ],
+      "economicImpact": "降低企业和高校构建行业模型的成本。",
+      "pros": [
+        "可在消费级 GPU 运行",
+        "示例笔记本丰富"
+      ],
+      "considerations": [
+        "需要高质量训练数据",
+        "需要机器学习知识"
+      ],
+      "industries": [
+        "AI 研究",
+        "教育",
+        "AI 企业"
+      ],
+      "relatedVneLabel": ""
+    },
+    "mistral-vibe-assistant": {
+      "title": "Mistral Vibe（欧洲 AI 助手，原 Le Chat）",
+      "originCountry": "法国",
+      "priceNote": "免费版；Pro 每月 14.99 美元；Team 每用户每月 24.99 美元；Enterprise 需询价（不含税，2026年12月9日核对）",
+      "shortDesc": "Mistral AI 的聊天与编程助手，已由 Le Chat 更名为 Vibe；据厂商介绍企业版可本地部署。",
+      "tldr": "Vibe 是重视数据主权的机构的欧洲选择。",
+      "highlights": [
+        "欧洲",
+        "可本地部署",
+        "14.99 美元起"
+      ],
+      "specs": [
+        {
+          "label": "方案",
+          "value": "免费、Pro、Team、Enterprise"
+        },
+        {
+          "label": "开放权重",
+          "value": "部分模型为 Apache-2.0；商用可能需另行授权"
+        }
+      ],
+      "economicImpact": "使 AI 供应商多元化，减少对单一国家的依赖。",
+      "pros": [
+        "价格低于许多竞品",
+        "提供开放权重模型"
+      ],
+      "considerations": [
+        "越南语支持未经评估",
+        "近期更名，文档可能未同步"
+      ],
+      "industries": [
+        "企业",
+        "软件开发",
+        "公共部门"
+      ],
+      "relatedVneLabel": ""
+    },
+    "apache-superset-bi": {
+      "title": "Apache Superset（Apache 开源 BI 平台）",
+      "originCountry": "美国",
+      "priceNote": "免费，Apache-2.0 开源（约 75.9k GitHub 星标，2026年12月9日核对）",
+      "shortDesc": "开源数据探索与仪表板平台，可连接多种 SQL 数据库，并为分析师提供 SQL Lab。",
+      "tldr": "Superset 适合拥有数据团队、希望使用免费且可扩展 BI 的企业。",
+      "highlights": [
+        "Apache 项目",
+        "SQL Lab",
+        "免费"
+      ],
+      "specs": [
+        {
+          "label": "许可",
+          "value": "Apache-2.0（约 7.59 万 GitHub 星标）"
+        },
+        {
+          "label": "数据源",
+          "value": "大多数有 SQLAlchemy 驱动的数据库"
+        }
+      ],
+      "economicImpact": "为大中型企业降低 BI 许可成本。",
+      "pros": [
+        "无许可费用",
+        "扩展性好"
+      ],
+      "considerations": [
+        "对不懂 SQL 的用户比 Metabase 难用",
+        "需要技术团队运维"
+      ],
+      "industries": [
+        "大中型企业",
+        "电子商务",
+        "电信"
+      ],
+      "relatedVneLabel": ""
+    },
+    "duckdb-embedded-analytics": {
+      "title": "DuckDB（进程内分析型数据库）",
+      "originCountry": "荷兰",
+      "priceNote": "免费，MIT 开源（约 43.9k GitHub 星标，2026年12月9日核对）",
+      "shortDesc": "进程内列式分析数据库（类似分析版 SQLite），可直接读取 CSV、Parquet 和 JSON。",
+      "tldr": "DuckDB 非常适合在笔记本上无需服务器即可教学和进行数据分析。",
+      "highlights": [
+        "无需服务器",
+        "读取 Parquet/CSV",
+        "MIT"
+      ],
+      "specs": [
+        {
+          "label": "许可",
+          "value": "MIT（约 4.39 万 GitHub 星标）"
+        },
+        {
+          "label": "集成",
+          "value": "Python、R、Node.js、Java、浏览器（WASM）"
+        }
+      ],
+      "economicImpact": "让学生和中小企业以近乎零成本分析大数据。",
+      "pros": [
+        "单文件安装",
+        "个人电脑上速度很快"
+      ],
+      "considerations": [
+        "不适合多用户并发写入",
+        "云版本（MotherDuck）为独立服务"
+      ],
+      "industries": [
+        "教育",
+        "数据分析",
+        "数据科学"
+      ],
+      "relatedVneLabel": ""
+    },
+    "airbyte-data-integration": {
+      "title": "Airbyte（从数百个数据源集成数据）",
+      "originCountry": "美国",
+      "priceNote": "开源版免费（许可因组件而异，详见代码库；约 22.5k GitHub 星标，2026年12月9日核对）；云版/企业版：见厂商官网",
+      "shortDesc": "拥有大量连接器的 ELT 平台，可将应用、数据库和 API 的数据同步到数据仓库或数据湖。",
+      "tldr": "Airbyte 将营销、销售和财务数据汇集一处以便分析。",
+      "highlights": [
+        "数百个连接器",
+        "ELT",
+        "开源版"
+      ],
+      "specs": [
+        {
+          "label": "目标",
+          "value": "BigQuery、Snowflake、Postgres、S3 等"
+        },
+        {
+          "label": "部署",
+          "value": "自托管或 Airbyte Cloud"
+        }
+      ],
+      "economicImpact": "缩短数字企业搭建数据基础设施的时间。",
+      "pros": [
+        "连接器库非常庞大",
+        "可自定义连接器"
+      ],
+      "considerations": [
+        "许可因组件而异",
+        "云版价格未核实"
+      ],
+      "industries": [
+        "数字营销",
+        "电子商务",
+        "数据分析"
+      ],
+      "relatedVneLabel": ""
+    },
+    "qdrant-vector-database": {
+      "title": "Qdrant（用于 RAG 和语义搜索的向量数据库）",
+      "originCountry": "德国",
+      "priceNote": "免费，Apache-2.0 开源（约 35.9k GitHub 星标，2026年12月9日核对）",
+      "shortDesc": "用 Rust 编写的向量数据库，用于存储和检索向量嵌入，适用于 RAG、推荐和语义搜索。",
+      "tldr": "Qdrant 是构建文档聊天机器人时常用的存储层。",
+      "highlights": [
+        "向量数据库",
+        "Rust 编写",
+        "Apache-2.0"
+      ],
+      "specs": [
+        {
+          "label": "许可",
+          "value": "Apache-2.0（约 3.59 万 GitHub 星标）"
+        },
+        {
+          "label": "云版本",
+          "value": "Qdrant Cloud，价格未核实"
+        }
+      ],
+      "economicImpact": "为智能搜索类 AI 应用提供底层基础设施。",
+      "pros": [
+        "性能良好",
+        "支持属性过滤与向量结合"
+      ],
+      "considerations": [
+        "需多运维一个系统",
+        "很多情况下 Postgres 的 pgvector 已够用"
+      ],
+      "industries": [
+        "AI 企业",
+        "电子商务",
+        "SaaS"
+      ],
+      "relatedVneLabel": ""
+    },
+    "netbird-zero-trust-vpn": {
+      "title": "NetBird（基于 WireGuard 的零信任网状 VPN）",
+      "originCountry": "德国",
+      "priceNote": "免费版（最多 5 个用户、100 台设备）；Team 每用户每月 6 欧元；Business 每用户每月 12 欧元；Enterprise 需询价（约 3.16 万 GitHub 星标，2026年12月9日核对）",
+      "shortDesc": "基于 WireGuard 的零信任私有网络，按访问策略连接电脑、服务器和云，并可自托管。",
+      "tldr": "NetBird 是已上架 Tailscale 的开源替代方案。",
+      "highlights": [
+        "WireGuard",
+        "可自托管",
+        "5 人免费"
+      ],
+      "specs": [
+        {
+          "label": "平台",
+          "value": "Windows、macOS、Linux、iOS、Android"
+        },
+        {
+          "label": "额外设备",
+          "value": "超出配额每台每月 0.50 欧元"
+        }
+      ],
+      "economicImpact": "帮助中小企业用更安全的访问模式替代传统 VPN。",
+      "pros": [
+        "可自托管以掌控权限",
+        "小团队免费"
+      ],
+      "considerations": [
+        "客户端与管理服务器许可不同，详见代码库",
+        "生态小于 Tailscale"
+      ],
+      "industries": [
+        "中小企业",
+        "远程办公",
+        "DevOps"
+      ],
+      "relatedVneLabel": ""
+    },
+    "authentik-identity-provider": {
+      "title": "authentik（自托管身份提供商）",
+      "originCountry": "美国",
+      "priceNote": "开源版免费（许可因组件而异，详见代码库；约 26.6k GitHub 星标，2026年12月9日核对）；云版/企业版：见厂商官网",
+      "shortDesc": "开源身份提供商，支持通过 OAuth2/OIDC、SAML、LDAP 和代理实现单点登录，并提供可视化登录流程编辑器。",
+      "tldr": "对小型机构和实验室而言，authentik 是比 Keycloak 更轻量的选择。",
+      "highlights": [
+        "单点登录",
+        "LDAP 与 SAML",
+        "自托管"
+      ],
+      "specs": [
+        {
+          "label": "协议",
+          "value": "OAuth2/OIDC、SAML、LDAP、RADIUS、代理"
+        },
+        {
+          "label": "付费版",
+          "value": "Enterprise 版，价格未核实"
+        }
+      ],
+      "economicImpact": "帮助小型机构以低成本集中管理账户。",
+      "pros": [
+        "管理界面友好",
+        "多协议合一"
+      ],
+      "considerations": [
+        "许可因组件而异，详见代码库",
+        "社区小于 Keycloak"
+      ],
+      "industries": [
+        "中小企业",
+        "教育",
+        "IT 实验室"
+      ],
+      "relatedVneLabel": ""
+    },
+    "btcpay-server": {
+      "title": "BTCPay Server（自托管比特币支付处理器）",
+      "originCountry": "国际",
+      "priceNote": "免费，MIT 开源（约 8k GitHub 星标，2026年12月9日核对）",
+      "shortDesc": "供商家自行接收比特币和闪电网络付款的开源软件，据项目介绍无手续费且无第三方。",
+      "tldr": "BTCPay 是区块链教学中去中心化支付基础设施的典型案例。",
+      "highlights": [
+        "零手续费",
+        "自托管",
+        "闪电网络"
+      ],
+      "specs": [
+        {
+          "label": "许可",
+          "value": "MIT（约 8k GitHub 星标）"
+        },
+        {
+          "label": "集成",
+          "value": "WooCommerce、Shopify、Drupal、OpenCart、POS"
+        }
+      ],
+      "economicImpact": "展示数字经济中无中介的支付模式。",
+      "pros": [
+        "无手续费，无第三方 KYC",
+        "可集成多种电商平台"
+      ],
+      "considerations": [
+        "越南法律不承认比特币为支付手段",
+        "需自行运行节点并保障安全"
+      ],
+      "industries": [
+        "区块链教育",
+        "跨境贸易",
+        "Web3"
+      ],
+      "relatedVneLabel": ""
+    },
+    "twenty-open-source-crm": {
+      "title": "Twenty（现代开源 CRM）",
+      "originCountry": "法国",
+      "priceNote": "Pro 每用户每月 9 美元；Organization 每用户每月 39 美元；Enterprise 每年 5 万美元起；开源核心可免费自托管（约 6.2 万 GitHub 星标，2026年12月9日核对）",
+      "shortDesc": "开源 CRM，界面现代，支持自定义数据对象、自动化流程和 API，可用云版或自托管。",
+      "tldr": "Twenty 是中小企业和初创企业替代 Salesforce/HubSpot 的开放选择。",
+      "highlights": [
+        "开源 CRM",
+        "每用户 9 美元起",
+        "自托管"
+      ],
+      "specs": [
+        {
+          "label": "方案",
+          "value": "Pro、Organization、Enterprise"
+        },
+        {
+          "label": "定制",
+          "value": "对象、字段、流程、API/GraphQL"
+        }
+      ],
+      "economicImpact": "帮助小企业以低成本实现客户管理数字化。",
+      "pros": [
+        "价格低，可自托管",
+        "界面易用"
+      ],
+      "considerations": [
+        "云版无免费方案",
+        "产品较新，集成少于老牌 CRM"
+      ],
+      "industries": [
+        "中小企业",
+        "初创企业",
+        "代理机构"
+      ],
+      "relatedVneLabel": ""
+    },
+    "chatwoot-omnichannel-support": {
+      "title": "Chatwoot（全渠道客服收件箱）",
+      "originCountry": "美国 / 印度",
+      "priceNote": "开源版免费（许可因组件而异，详见代码库；约 41.2k GitHub 星标，2026年12月9日核对）；云版/企业版：见厂商官网",
+      "shortDesc": "将网站聊天、邮件、Facebook、WhatsApp 等渠道统一到一个收件箱的客服平台，并提供 AI 辅助。",
+      "tldr": "Chatwoot 是中小企业替代 Intercom/Zendesk 的开放选择。",
+      "highlights": [
+        "全渠道",
+        "自托管",
+        "AI 助手"
+      ],
+      "specs": [
+        {
+          "label": "渠道",
+          "value": "网站、邮件、Facebook、Instagram、WhatsApp、Telegram、API"
+        },
+        {
+          "label": "云版本",
+          "value": "提供，价格未核实"
+        }
+      ],
+      "economicImpact": "帮助中小企业在多渠道更快响应客户。",
+      "pros": [
+        "可自托管保留客户数据",
+        "连接多种渠道"
+      ],
+      "considerations": [
+        "Zalo 需第三方集成",
+        "许可因组件而异，详见代码库"
+      ],
+      "industries": [
+        "电子商务",
+        "客户服务",
+        "SaaS"
+      ],
+      "relatedVneLabel": ""
+    },
+    "thingsboard-iot-platform": {
+      "title": "ThingsBoard（开源物联网与数字孪生平台）",
+      "originCountry": "乌克兰 / 美国",
+      "priceNote": "开源版免费（许可因组件而异，详见代码库；约 22.8k GitHub 星标，2026年12月9日核对）；云版/企业版：见厂商官网",
+      "shortDesc": "通过 MQTT、CoAP、HTTP 采集、处理和可视化物联网设备数据的平台，带仪表板和规则引擎。",
+      "tldr": "ThingsBoard 适合希望快速搭建设备监控的工厂和智慧农业。",
+      "highlights": [
+        "MQTT/CoAP",
+        "物联网仪表板",
+        "规则引擎"
+      ],
+      "specs": [
+        {
+          "label": "协议",
+          "value": "MQTT、CoAP、HTTP、LwM2M"
+        },
+        {
+          "label": "版本",
+          "value": "社区版（免费）、专业版、云版（价格未核实）"
+        }
+      ],
+      "economicImpact": "支持工厂和农业的数字化转型。",
+      "pros": [
+        "社区版免费",
+        "支持多种物联网协议"
+      ],
+      "considerations": [
+        "高级功能在付费版",
+        "部署需要物联网技能"
+      ],
+      "industries": [
+        "制造业",
+        "智慧农业",
+        "能源"
+      ],
+      "relatedVneLabel": ""
+    },
+    "iqm-quantum-computers": {
+      "title": "IQM（芬兰本地部署量子计算机）",
+      "originCountry": "芬兰",
+      "priceNote": "本地部署系统：需询价。通过 Amazon Braket：IQM Garnet 每次 0.00145 美元，IQM Emerald 每次 0.00160 美元，另加每任务 0.30 美元（2026年12月9日核对）",
+      "shortDesc": "芬兰超导量子计算机厂商，推出面向高校的 IQM Spark 和面向计算中心的 IQM Radiance。",
+      "tldr": "IQM 是少数既出售校园本地量子计算机又提供云访问的厂商之一。",
+      "highlights": [
+        "超导",
+        "本地部署",
+        "已上 Amazon Braket"
+      ],
+      "specs": [
+        {
+          "label": "系统",
+          "value": "IQM Spark（5 量子比特，教育）、IQM Radiance"
+        },
+        {
+          "label": "云访问",
+          "value": "Amazon Braket、IQM Resonance"
+        }
+      ],
+      "economicImpact": "让高校接触真实量子硬件用于教学。",
+      "pros": [
+        "可本地部署",
+        "云端按次计费"
+      ],
+      "considerations": [
+        "本地系统成本很高",
+        "量子商业应用尚处早期"
+      ],
+      "industries": [
+        "高校与科研",
+        "高性能计算中心",
+        "化学与材料"
+      ],
+      "relatedVneLabel": ""
+    },
+    "rigetti-quantum-cloud": {
+      "title": "Rigetti（美国超导量子处理器，已上 Amazon Braket）",
+      "originCountry": "美国",
+      "priceNote": "通过 Amazon Braket：Rigetti Cepheus 每次 0.000425 美元，另加每任务 0.30 美元；预留每小时 4,100 美元（2026年12月9日核对）",
+      "shortDesc": "美国超导量子计算公司，通过 Amazon Braket 和 Rigetti 量子云服务提供量子处理器。",
+      "tldr": "其在 Braket 上的按次价格属于所列量子处理器中最低的一档。",
+      "highlights": [
+        "超导",
+        "按次计费",
+        "Amazon Braket"
+      ],
+      "specs": [
+        {
+          "label": "Braket 上的设备",
+          "value": "Rigetti Cepheus"
+        },
+        {
+          "label": "编程",
+          "value": "Amazon Braket SDK、pyQuil"
+        }
+      ],
+      "economicImpact": "让学生和研究人员以低成本试运行量子算法。",
+      "pros": [
+        "试验成本低",
+        "无需购买硬件"
+      ],
+      "considerations": [
+        "量子比特数和保真度有限",
+        "需要 AWS 账户"
+      ],
+      "industries": [
+        "高校与科研",
+        "量化金融",
+        "化学"
+      ],
+      "relatedVneLabel": ""
+    },
+    "nvidia-cuda-q": {
+      "title": "英伟达 CUDA-Q（CPU/GPU/QPU 混合编程）",
+      "originCountry": "美国",
+      "priceNote": "免费，Apache-2.0 开源（约 1.2k GitHub 星标，2026年12月9日核对）",
+      "shortDesc": "用于编写混合量子程序、在 GPU 上模拟并在多种量子硬件上运行的开源平台。",
+      "tldr": "CUDA-Q 让学习者在使用真实量子处理器之前，先用现有 GPU 测试量子算法。",
+      "highlights": [
+        "GPU 模拟",
+        "跨硬件",
+        "Apache-2.0"
+      ],
+      "specs": [
+        {
+          "label": "许可",
+          "value": "Apache-2.0（约 1.2k GitHub 星标）"
+        },
+        {
+          "label": "语言",
+          "value": "Python、C++"
+        }
+      ],
+      "economicImpact": "降低量子人才培养门槛。",
+      "pros": [
+        "免费，可在英伟达 GPU 运行",
+        "可连接多家量子处理器厂商"
+      ],
+      "considerations": [
+        "大规模模拟需要强 GPU",
+        "社区小于 Qiskit"
+      ],
+      "industries": [
+        "高校与科研",
+        "高性能计算",
+        "教育"
+      ],
+      "relatedVneLabel": ""
+    },
+    "base-coinbase-l2": {
+      "title": "Base（Coinbase 孵化的以太坊二层网络）",
+      "originCountry": "美国",
+      "priceNote": "按 Gas 计费：二层执行费加一层安全费；主网最低基础费 0.005 gwei（2026年12月9日核对）",
+      "shortDesc": "基于 OP Stack、由 Coinbase 发起的以太坊二层网络，用于支付、稳定币和链上应用。",
+      "tldr": "Base 是用户量较大的二层网络之一，与 USDC 生态紧密相连。",
+      "highlights": [
+        "以太坊二层",
+        "OP Stack",
+        "低手续费"
+      ],
+      "specs": [
+        {
+          "label": "技术栈",
+          "value": "OP Stack（乐观汇总）"
+        },
+        {
+          "label": "费用模式",
+          "value": "二层费 + 一层安全费 + 运营费（默认为 0）"
+        }
+      ],
+      "economicImpact": "为低成本跨境稳定币支付提供基础设施。",
+      "pros": [
+        "兼容 EVM",
+        "生态庞大"
+      ],
+      "considerations": [
+        "排序器仍较中心化",
+        "越南数字资产法规仍在完善"
+      ],
+      "industries": [
+        "Web3",
+        "稳定币支付",
+        "区块链教育"
+      ],
+      "relatedVneLabel": ""
+    },
+    "chainlink-oracle-ccip": {
+      "title": "Chainlink（预言机与 CCIP 跨链协议）",
+      "originCountry": "美国",
+      "priceNote": "按跨链消息或数据请求收费；核对时费用文档无法加载，请见 docs.chain.link（约 8.3k GitHub 星标，2026年12月9日核对）",
+      "shortDesc": "去中心化预言机网络，将链下数据（资产价格、现实世界数据）带上链，并提供用于跨链转移代币和消息的 CCIP 协议。",
+      "tldr": "Chainlink 是众多 DeFi 和代币化项目使用的预言机基础设施。",
+      "highlights": [
+        "预言机",
+        "CCIP 跨链",
+        "代币化"
+      ],
+      "specs": [
+        {
+          "label": "服务",
+          "value": "Data Feeds、CCIP、VRF、Automation、Functions"
+        },
+        {
+          "label": "费用支付",
+          "value": "以 LINK 或链原生代币支付（据文档）"
+        }
+      ],
+      "economicImpact": "支持现实世界资产代币化和去中心化金融。",
+      "pros": [
+        "被众多大型项目采用",
+        "支持多条链"
+      ],
+      "considerations": [
+        "费用表未核实",
+        "依赖单一预言机网络的风险"
+      ],
+      "industries": [
+        "DeFi",
+        "资产代币化",
+        "银行与金融"
+      ],
+      "relatedVneLabel": ""
+    },
+    "climatiq-carbon-api": {
+      "title": "Climatiq（碳排放计算 API）",
+      "originCountry": "德国",
+      "priceNote": "Starter 免费（单用户，功能有限）；Team 每年 1 万欧元起；Enterprise 需询价（2026年12月9日核对）",
+      "shortDesc": "提供排放因子数据库和 API，帮助软件计算运输、能源、采购及产品碳足迹的二氧化碳当量。",
+      "tldr": "Climatiq 适合希望在产品中嵌入碳计算的开发者。",
+      "highlights": [
+        "碳排放 API",
+        "排放因子",
+        "免费方案"
+      ],
+      "specs": [
+        {
+          "label": "覆盖范围",
+          "value": "运输、能源、采购、产品碳足迹"
+        },
+        {
+          "label": "币种",
+          "value": "欧元、英镑、美元（据厂商）"
+        }
+      ],
+      "economicImpact": "帮助出口企业为 CBAM 等要求准备排放数据。",
+      "pros": [
+        "通过 API 集成",
+        "有免费方案可试用"
+      ],
+      "considerations": [
+        "Team 方案对中小企业成本较高",
+        "需要温室气体核算知识"
+      ],
+      "industries": [
+        "出口与物流",
+        "制造业",
+        "ESG 软件"
+      ],
+      "relatedVneLabel": ""
     }
   }
 }

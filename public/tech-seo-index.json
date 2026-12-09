@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-09T12:36:56.613Z",
-  "count": 194,
+  "generatedAt": "2026-12-09T12:55:11.776Z",
+  "count": 232,
   "marketplace_faqs": [
     {
       "q": "Sàn Công nghệ VNEconomics có bán hàng trực tiếp hay thu phí trung gian không?",
@@ -6821,6 +6821,1298 @@
         {
           "label": "Nền tảng",
           "value": "Frappe Framework (Python/JS)"
+        }
+      ]
+    },
+    {
+      "slug": "lerobot-so-101-open-arm",
+      "division": "hardware",
+      "categorySlug": "robot-automation",
+      "titleVi": "LeRobot & SO-101 (Cánh tay robot mã nguồn mở học bằng AI)",
+      "titleEn": "LeRobot & SO-101 (Open-Source AI-Trained Robot Arm)",
+      "vendor": "Hugging Face / The Robot Studio",
+      "releaseYear": "2024–2026",
+      "priceNoteVi": "Phần mềm và thiết kế miễn phí: LeRobot Apache-2.0 (~29.3k sao), SO-ARM100 Apache-2.0 (~8.4k sao). Linh kiện tự mua, giá chưa xác minh (kiểm tra 09/12/2026)",
+      "shortDescVi": "Thư viện học máy cho robot của Hugging Face, đi kèm thiết kế cánh tay SO-101 in 3D giá thấp để thu dữ liệu và huấn luyện chính sách điều khiển.",
+      "tldrVi": "Bộ đôi này cho sinh viên thực hành \"AI hiện thân\" với chi phí phần cứng thấp.",
+      "economicImpactVi": "Giúp trường học tự xây phòng lab robot AI mà không cần mua robot công nghiệp đắt tiền.",
+      "prosVi": [
+        "Chi phí rất thấp",
+        "Cộng đồng và dữ liệu mở lớn"
+      ],
+      "considerationsVi": [
+        "Phải tự in, lắp ráp và hiệu chỉnh",
+        "Độ chính xác và tải trọng thấp, chỉ hợp học tập"
+      ],
+      "referenceUrl": "https://github.com/huggingface/lerobot",
+      "referenceDomain": "github.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Phần mềm",
+          "value": "LeRobot (Python, PyTorch)"
+        },
+        {
+          "label": "Phần cứng",
+          "value": "Cánh tay SO-101: khung in 3D + servo"
+        }
+      ]
+    },
+    {
+      "slug": "1x-neo-home-humanoid",
+      "division": "hardware",
+      "categorySlug": "robot-automation",
+      "titleVi": "1X NEO (Robot hình người làm việc nhà)",
+      "titleEn": "1X NEO (Home Humanoid Robot)",
+      "vendor": "1X Technologies",
+      "releaseYear": "2025–2026",
+      "priceNoteVi": "Early Access $20,000 một lần hoặc $499/tháng; giao từ 2026, chủ yếu tại Mỹ (kiểm tra 09/12/2026)",
+      "shortDescVi": "Robot hình người dành cho gia đình, được 1X giới thiệu để làm các việc nhà như dọn dẹp, có chế độ điều khiển từ xa khi robot chưa tự làm được.",
+      "tldrVi": "NEO là một trong những robot hình người gia đình đầu tiên mở đặt hàng công khai, nhưng mới ở giai đoạn đặt trước.",
+      "economicImpactVi": "Cho thấy hướng thương mại hóa robot hình người vào hộ gia đình.",
+      "prosVi": [
+        "Giá công khai",
+        "Có lựa chọn thuê bao"
+      ],
+      "considerationsVi": [
+        "Chưa bán tại Việt Nam",
+        "Có điều khiển từ xa bởi người, cần cân nhắc quyền riêng tư"
+      ],
+      "referenceUrl": "https://1x.tech/discover/neo-home-robot",
+      "referenceDomain": "1x.tech",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Hình thức mua",
+          "value": "Trả một lần hoặc thuê bao tháng"
+        },
+        {
+          "label": "Thị trường",
+          "value": "Mỹ trước, các nước khác từ 2027 (theo hãng)"
+        }
+      ]
+    },
+    {
+      "slug": "dji-mavic-4-pro",
+      "division": "hardware",
+      "categorySlug": "flycam-uav",
+      "titleVi": "DJI Mavic 4 Pro (Flycam ba camera thế hệ mới)",
+      "titleEn": "DJI Mavic 4 Pro (Next-Gen Triple-Camera Drone)",
+      "vendor": "DJI",
+      "releaseYear": "2025–2026",
+      "priceNoteVi": "Giá ra mắt tại Anh: £1,879 (kèm RC 2), £2,459 (Fly More), £3,209 (Creator Combo). Giá hiện tại: xem trang DJI (kiểm tra 09/12/2026)",
+      "shortDescVi": "Flycam gập gọn ba camera của DJI, kế nhiệm Mavic 3 Pro, hướng tới quay phim và chụp ảnh chuyên nghiệp.",
+      "tldrVi": "Mavic 4 Pro là bản nâng cấp trực tiếp cho người đang dùng Mavic 3 Pro.",
+      "economicImpactVi": "Phục vụ ngành sản xuất nội dung, du lịch và bất động sản.",
+      "prosVi": [
+        "Hệ sinh thái DJI hoàn chỉnh",
+        "Nhiều tiêu cự trong một máy"
+      ],
+      "considerationsVi": [
+        "Giá USD hiện tại chưa xác minh được trên trang DJI",
+        "Phải tuân thủ quy định bay flycam tại Việt Nam"
+      ],
+      "referenceUrl": "https://www.dji.com/mavic-4-pro",
+      "referenceDomain": "dji.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Dòng trước",
+          "value": "DJI Mavic 3 Pro"
+        },
+        {
+          "label": "Gói bán",
+          "value": "Tiêu chuẩn (RC 2), Fly More, Creator Combo"
+        }
+      ]
+    },
+    {
+      "slug": "xag-p150-max-agri-drone",
+      "division": "hardware",
+      "categorySlug": "flycam-uav",
+      "titleVi": "XAG P150 Max (Drone nông nghiệp tải 80 kg)",
+      "titleEn": "XAG P150 Max (80 kg Agricultural Drone)",
+      "vendor": "XAG",
+      "releaseYear": "2025–2026",
+      "priceNoteVi": "Liên hệ hãng hoặc đại lý (trang chính hãng không niêm yết giá, kiểm tra 09/12/2026)",
+      "shortDescVi": "Drone nông nghiệp của XAG dùng để phun thuốc, rải phân, gieo hạt và vận chuyển, theo hãng tải tới 80 kg.",
+      "tldrVi": "P150 Max là lựa chọn thay thế DJI Agras T50 cho nông nghiệp quy mô lớn.",
+      "economicImpactVi": "Giúp giảm công lao động và lượng thuốc dùng trong canh tác lúa, cây ăn trái.",
+      "prosVi": [
+        "Đa năng: phun, rải, chở hàng",
+        "Sạc pin nhanh theo hãng"
+      ],
+      "considerationsVi": [
+        "Giá chỉ có qua đại lý",
+        "Cần giấy phép bay và đào tạo phi công"
+      ],
+      "referenceUrl": "https://www.xa.com/en/news/official/xag/P150-max",
+      "referenceDomain": "xa.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Tải trọng",
+          "value": "80 kg (theo hãng)"
+        },
+        {
+          "label": "Bình phun",
+          "value": "80 L, tới 46 L/phút với bộ 4 vòi"
+        }
+      ]
+    },
+    {
+      "slug": "ledger-nano-gen5",
+      "division": "hardware",
+      "categorySlug": "hardware-wallet-security",
+      "titleVi": "Ledger Nano Gen5 (Ví cứng màn cảm ứng dòng Nano)",
+      "titleEn": "Ledger Nano Gen5 (Touchscreen Nano Hardware Wallet)",
+      "vendor": "Ledger",
+      "releaseYear": "2025–2026",
+      "priceNoteVi": "$179 lúc ra mắt (23/10/2025, blog Ledger); giá hiện tại xem shop Ledger (kiểm tra 09/12/2026)",
+      "shortDescVi": "Ví cứng dòng Nano thế hệ mới của Ledger với màn hình cảm ứng, dùng chip bảo mật và ứng dụng Ledger Wallet.",
+      "tldrVi": "Nano Gen5 đưa trải nghiệm màn cảm ứng của Flex/Stax xuống mức giá thấp hơn.",
+      "economicImpactVi": "Mở rộng lựa chọn tự lưu ký tài sản số giá vừa phải.",
+      "prosVi": [
+        "Hỗ trợ nhiều loại tài sản",
+        "Thương hiệu phổ biến"
+      ],
+      "considerationsVi": [
+        "Giá $179 là giá ra mắt, cần xem giá hiện tại",
+        "Firmware không mở hoàn toàn"
+      ],
+      "referenceUrl": "https://www.ledger.com/blog-introducing-ledger-nano-gen5-ledger-wallet",
+      "referenceDomain": "ledger.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Ứng dụng",
+          "value": "Ledger Wallet (trước là Ledger Live)"
+        },
+        {
+          "label": "Bảo mật",
+          "value": "Chip Secure Element"
+        }
+      ]
+    },
+    {
+      "slug": "trezor-safe-7",
+      "division": "hardware",
+      "categorySlug": "hardware-wallet-security",
+      "titleVi": "Trezor Safe 7 (Ví cứng màn 2.5 inch, chip bảo mật EAL6+)",
+      "titleEn": "Trezor Safe 7 (2.5-inch Screen, EAL6+ Secure Element)",
+      "vendor": "SatoshiLabs (Trezor)",
+      "releaseYear": "2025–2026",
+      "priceNoteVi": "Trang chính hãng không hiện giá khi kiểm tra; xem trang Trezor (kiểm tra 09/12/2026)",
+      "shortDescVi": "Ví cứng mới của Trezor với màn cảm ứng 2.5 inch, chuẩn IP54, pin LiFePO4 và ba chip trong đó có Secure Element EAL6+ (theo hãng).",
+      "tldrVi": "Safe 7 là bản nâng cấp của Safe 5 (đã có trên sàn), có cả phiên bản chỉ Bitcoin.",
+      "economicImpactVi": "Nâng chuẩn an toàn cho người tự giữ tài sản số.",
+      "prosVi": [
+        "Thương hiệu mã nguồn mở lâu năm",
+        "Nhiều lớp chip bảo mật"
+      ],
+      "considerationsVi": [
+        "Chưa xác minh được giá",
+        "Sản phẩm mới, ít đánh giá độc lập dài hạn"
+      ],
+      "referenceUrl": "https://trezor.io/trezor-safe-7",
+      "referenceDomain": "trezor.io",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Màn hình",
+          "value": "2.5\", 520x380, 700 nits"
+        },
+        {
+          "label": "Độ bền",
+          "value": "IP54, nặng 45 g (theo hãng)"
+        }
+      ]
+    },
+    {
+      "slug": "onekey-pro-2",
+      "division": "hardware",
+      "categorySlug": "hardware-wallet-security",
+      "titleVi": "OneKey Pro 2 (Ví cứng đa chuỗi màn cảm ứng)",
+      "titleEn": "OneKey Pro 2 (Multi-Chain Touchscreen Hardware Wallet)",
+      "vendor": "OneKey",
+      "releaseYear": "2026",
+      "priceNoteVi": "$299 (ra mắt 08/10/2026, kèm SeedCard và bao da; blog OneKey, kiểm tra 09/12/2026)",
+      "shortDescVi": "Ví cứng đa chuỗi của OneKey với màn cảm ứng và tính năng xem danh mục tài sản ngay trên thiết bị.",
+      "tldrVi": "Pro 2 nhắm tới người dùng DeFi cần hỗ trợ nhiều chuỗi.",
+      "economicImpactVi": "Thêm lựa chọn ví cứng cho người dùng Web3 châu Á.",
+      "prosVi": [
+        "Hỗ trợ nhiều chuỗi",
+        "Ứng dụng đi kèm đầy đủ"
+      ],
+      "considerationsVi": [
+        "Sản phẩm mới ra mắt",
+        "Repo firmware còn ít sao, cộng đồng kiểm tra nhỏ"
+      ],
+      "referenceUrl": "https://onekey.so/",
+      "referenceDomain": "onekey.so",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Gói bán",
+          "value": "Kèm SeedCard, bao da, 6 tháng App Prime"
+        },
+        {
+          "label": "Mã nguồn",
+          "value": "Firmware công khai một phần trên GitHub"
+        }
+      ]
+    },
+    {
+      "slug": "bitbox02-nova",
+      "division": "hardware",
+      "categorySlug": "hardware-wallet-security",
+      "titleVi": "BitBox02 Nova (Ví cứng mã nguồn mở Thụy Sĩ)",
+      "titleEn": "BitBox02 Nova (Swiss Open-Source Hardware Wallet)",
+      "vendor": "BitBox (Shift Crypto)",
+      "releaseYear": "2025–2026",
+      "priceNoteVi": "Trang chính hãng không hiện giá khi kiểm tra; xem shop BitBox. Firmware Apache-2.0 (kiểm tra 09/12/2026)",
+      "shortDescVi": "Ví cứng của Thụy Sĩ có bản chỉ Bitcoin và bản đa tài sản, firmware công khai mã nguồn.",
+      "tldrVi": "Nova là thế hệ mới của BitBox02, nhấn mạnh tính mở và đơn giản.",
+      "economicImpactVi": "Tăng lựa chọn ví cứng minh bạch cho người tự lưu ký.",
+      "prosVi": [
+        "Firmware mở, kiểm tra được",
+        "Thiết kế gọn, dễ dùng"
+      ],
+      "considerationsVi": [
+        "Chưa xác minh được giá",
+        "Ít phân phối chính hãng tại Việt Nam"
+      ],
+      "referenceUrl": "https://bitbox.swiss/",
+      "referenceDomain": "bitbox.swiss",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Phiên bản",
+          "value": "Bitcoin-only, Multi"
+        },
+        {
+          "label": "Mã nguồn",
+          "value": "bitbox02-firmware, Apache-2.0"
+        }
+      ]
+    },
+    {
+      "slug": "prusa-core-one-plus",
+      "division": "hardware",
+      "categorySlug": "3d-printing-fab",
+      "titleVi": "Prusa CORE One+ (Máy in 3D CoreXY khung kín của Prusa)",
+      "titleEn": "Prusa CORE One+ (Enclosed CoreXY 3D Printer by Prusa)",
+      "vendor": "Prusa Research",
+      "releaseYear": "2025–2026",
+      "priceNoteVi": "Từ $1,299 (lắp sẵn), từ $999 (kit) (kiểm tra 09/12/2026)",
+      "shortDescVi": "Máy in 3D CoreXY khung kín sản xuất tại châu Âu, có bản lắp sẵn và bản kit tự lắp.",
+      "tldrVi": "CORE One+ bổ sung cho Prusa XL (đã có), hợp với trường học muốn tự lắp để dạy học.",
+      "economicImpactVi": "Cho trường học thêm lựa chọn máy in bền, dễ sửa chữa.",
+      "prosVi": [
+        "Phần mềm PrusaSlicer mở",
+        "Dễ sửa chữa, linh kiện công khai"
+      ],
+      "considerationsVi": [
+        "Giá cao hơn các hãng Trung Quốc cùng phân khúc",
+        "Giá chưa gồm vận chuyển và thuế về Việt Nam"
+      ],
+      "referenceUrl": "https://www.prusa3d.com/p/3d-printers/for-makers/prusa-core-one/",
+      "referenceDomain": "prusa3d.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Kiến trúc",
+          "value": "CoreXY, khung kín"
+        },
+        {
+          "label": "Phiên bản",
+          "value": "Lắp sẵn và kit"
+        }
+      ]
+    },
+    {
+      "slug": "bambu-lab-h2d",
+      "division": "hardware",
+      "categorySlug": "3d-printing-fab",
+      "titleVi": "Bambu Lab H2D (Máy in 3D hai đầu in kèm module laser)",
+      "titleEn": "Bambu Lab H2D (Dual-Nozzle 3D Printer with Laser Module)",
+      "vendor": "Bambu Lab",
+      "releaseYear": "2025–2026",
+      "priceNoteVi": "Trang cửa hàng không tải được khi kiểm tra; giá xem trang Bambu Lab (kiểm tra 09/12/2026)",
+      "shortDescVi": "Máy in 3D hai đầu in của Bambu Lab, có thể gắn module laser để khắc và cắt, nhắm tới sản xuất cá nhân và xưởng nhỏ.",
+      "tldrVi": "H2D gộp in 3D và khắc laser vào một máy cho xưởng sáng tạo nhỏ.",
+      "economicImpactVi": "Giúp xưởng nhỏ làm sản phẩm hoàn thiện hơn mà không cần nhiều máy.",
+      "prosVi": [
+        "Hệ sinh thái Bambu dễ dùng",
+        "Nhiều chức năng trong một máy"
+      ],
+      "considerationsVi": [
+        "Chưa xác minh được giá",
+        "Module laser cần lưu ý an toàn và thông gió"
+      ],
+      "referenceUrl": "https://bambulab.com/en/h2d",
+      "referenceDomain": "bambulab.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Đầu in",
+          "value": "Hai đầu in độc lập"
+        },
+        {
+          "label": "Mở rộng",
+          "value": "Module laser, dao cắt (theo hãng)"
+        }
+      ]
+    },
+    {
+      "slug": "meta-ray-ban-display",
+      "division": "hardware",
+      "categorySlug": "edge-ai-xr",
+      "titleVi": "Meta Ray-Ban Display (Kính AI có màn hình trong tròng)",
+      "titleEn": "Meta Ray-Ban Display (AI Glasses with In-Lens Display)",
+      "vendor": "Meta / EssilorLuxottica",
+      "releaseYear": "2025–2026",
+      "priceNoteVi": "$799 lúc ra mắt (09/2025, Mỹ, kèm vòng tay Neural Band); giá hiện tại xem trang Meta (kiểm tra 09/12/2026)",
+      "shortDescVi": "Kính thông minh có màn hình nhỏ trong tròng kính phải, điều khiển bằng vòng tay đọc tín hiệu cơ (Neural Band), tích hợp Meta AI.",
+      "tldrVi": "Đây là kính AI có màn hình đầu tiên của Meta bán cho người tiêu dùng.",
+      "economicImpactVi": "Mở ra kênh hiển thị thông tin và AI rảnh tay cho bán lẻ, du lịch, hiện trường.",
+      "prosVi": [
+        "Gọn như kính thường",
+        "Điều khiển bằng cử chỉ tay"
+      ],
+      "considerationsVi": [
+        "Chưa bán tại Việt Nam",
+        "Lo ngại quyền riêng tư khi có camera trên kính"
+      ],
+      "referenceUrl": "https://www.meta.com/ai-glasses/",
+      "referenceDomain": "meta.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Điều khiển",
+          "value": "Vòng tay Neural Band (EMG)"
+        },
+        {
+          "label": "Thị trường",
+          "value": "Mỹ khi ra mắt"
+        }
+      ]
+    },
+    {
+      "slug": "ecoflow-stream-ultra",
+      "division": "hardware",
+      "categorySlug": "clean-energy-storage",
+      "titleVi": "EcoFlow STREAM Ultra (Pin năng lượng mặt trời cắm-là-chạy cho căn hộ)",
+      "titleEn": "EcoFlow STREAM Ultra (Plug-and-Play Balcony Solar Battery)",
+      "vendor": "EcoFlow",
+      "releaseYear": "2025–2026",
+      "priceNoteVi": "$1,499 (giá gốc $1,599), đang đặt trước tại Mỹ (kiểm tra 09/12/2026)",
+      "shortDescVi": "Pin lưu trữ kết hợp bộ chuyển đổi cho hệ điện mặt trời ban công, cắm vào ổ điện gia đình, quản lý bằng ứng dụng.",
+      "tldrVi": "STREAM Ultra hướng tới người thuê căn hộ muốn dùng điện mặt trời mà không cần lắp đặt phức tạp.",
+      "economicImpactVi": "Gợi mở mô hình điện mặt trời quy mô hộ cho đô thị.",
+      "prosVi": [
+        "Không cần cải tạo điện",
+        "Dễ mang theo khi chuyển nhà"
+      ],
+      "considerationsVi": [
+        "Quy định đấu nối điện mặt trời ban công tại Việt Nam chưa rõ",
+        "Đang đặt trước, hàng chưa sẵn"
+      ],
+      "referenceUrl": "https://us.ecoflow.com/products/stream-ultra",
+      "referenceDomain": "ecoflow.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Lắp đặt",
+          "value": "Cắm ổ điện, không cần thợ (theo hãng)"
+        },
+        {
+          "label": "Giới hạn pháp lý",
+          "value": "Tại Mỹ chỉ một số bang cho phép"
+        }
+      ]
+    },
+    {
+      "slug": "dexcom-stelo-otc-cgm",
+      "division": "hardware",
+      "categorySlug": "medtech-wearables",
+      "titleVi": "Dexcom Stelo (Cảm biến đường huyết liên tục không kê đơn)",
+      "titleEn": "Dexcom Stelo (Over-the-Counter Glucose Biosensor)",
+      "vendor": "Dexcom",
+      "releaseYear": "2024–2026",
+      "priceNoteVi": "Thuê bao theo tháng; giá chưa xác minh được trên trang chính của Stelo, xem stelo.com (kiểm tra 09/12/2026)",
+      "shortDescVi": "Cảm biến đường huyết đeo 15 ngày bán không cần kê đơn tại Mỹ, dành cho người lớn không dùng insulin, xem dữ liệu qua ứng dụng.",
+      "tldrVi": "Stelo đưa công nghệ CGM của Dexcom tới người tiền tiểu đường và người quan tâm sức khỏe.",
+      "economicImpactVi": "Thúc đẩy theo dõi sức khỏe chủ động, giảm gánh nặng bệnh mạn tính.",
+      "prosVi": [
+        "Công nghệ cảm biến của Dexcom",
+        "Không cần đơn bác sĩ"
+      ],
+      "considerationsVi": [
+        "Không phải thiết bị chẩn đoán, không thay tư vấn bác sĩ",
+        "Chưa bán chính thức tại Việt Nam"
+      ],
+      "referenceUrl": "https://www.stelo.com/",
+      "referenceDomain": "stelo.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Đối tượng",
+          "value": "Người lớn không dùng insulin (theo hãng)"
+        },
+        {
+          "label": "Thị trường",
+          "value": "Mỹ"
+        }
+      ]
+    },
+    {
+      "slug": "abbott-lingo-biosensor",
+      "division": "hardware",
+      "categorySlug": "medtech-wearables",
+      "titleVi": "Abbott Lingo (Cảm biến đường huyết cho lối sống khỏe)",
+      "titleEn": "Abbott Lingo (Glucose Biosensor for Healthy Lifestyle)",
+      "vendor": "Abbott",
+      "releaseYear": "2024–2026",
+      "priceNoteVi": "2 tuần $54; 4 tuần $89; thuê bao 12 tuần $249 (kiểm tra 09/12/2026)",
+      "shortDescVi": "Cảm biến đeo theo dõi đường huyết kèm ứng dụng gợi ý thói quen ăn uống, vận động, dành cho người lớn khỏe mạnh không dùng insulin.",
+      "tldrVi": "Lingo định vị là công cụ lối sống, không phải thiết bị y tế chẩn đoán.",
+      "economicImpactVi": "Hỗ trợ phòng bệnh chủ động qua dữ liệu cá nhân.",
+      "prosVi": [
+        "Giá gói công khai",
+        "Có cam kết hoàn tiền 30 ngày lần đầu"
+      ],
+      "considerationsVi": [
+        "Không dùng để chẩn đoán hay điều trị tiểu đường",
+        "Chưa bán chính thức tại Việt Nam"
+      ],
+      "referenceUrl": "https://www.hellolingo.com/",
+      "referenceDomain": "hellolingo.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Thời gian đeo",
+          "value": "Khoảng 14 ngày mỗi cảm biến"
+        },
+        {
+          "label": "Thanh toán",
+          "value": "Hỗ trợ HSA/FSA tại Mỹ"
+        }
+      ]
+    },
+    {
+      "slug": "nvidia-rtx-pro-6000-blackwell",
+      "division": "hardware",
+      "categorySlug": "ai-workstations-servers",
+      "titleVi": "NVIDIA RTX PRO 6000 Blackwell (GPU máy trạm 96 GB)",
+      "titleEn": "NVIDIA RTX PRO 6000 Blackwell (96 GB Workstation GPU)",
+      "vendor": "NVIDIA",
+      "releaseYear": "2025–2026",
+      "priceNoteVi": "$16,000 trên NVIDIA Marketplace, đang hết hàng (kiểm tra 09/12/2026)",
+      "shortDescVi": "Card đồ họa máy trạm thế hệ Blackwell với 96 GB GDDR7, dùng cho AI, đồ họa 3D và mô phỏng.",
+      "tldrVi": "96 GB bộ nhớ cho phép chạy mô hình ngôn ngữ cỡ lớn trên một máy trạm.",
+      "economicImpactVi": "Giúp doanh nghiệp chạy AI riêng tư tại chỗ thay vì thuê đám mây.",
+      "prosVi": [
+        "Bộ nhớ rất lớn cho một card",
+        "Hỗ trợ driver và phần mềm chuyên nghiệp"
+      ],
+      "considerationsVi": [
+        "Giá đã gần gấp đôi so với lúc ra mắt (~$8,500)",
+        "Đang hết hàng"
+      ],
+      "referenceUrl": "https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/",
+      "referenceDomain": "nvidia.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Bộ nhớ",
+          "value": "96 GB GDDR7"
+        },
+        {
+          "label": "Mã sản phẩm",
+          "value": "900-5G144-2500-000"
+        }
+      ]
+    },
+    {
+      "slug": "asus-ascent-gx10",
+      "division": "hardware",
+      "categorySlug": "ai-workstations-servers",
+      "titleVi": "ASUS Ascent GX10 (Máy AI mini dùng chip NVIDIA GB10)",
+      "titleEn": "ASUS Ascent GX10 (Mini AI Computer with NVIDIA GB10)",
+      "vendor": "ASUS",
+      "releaseYear": "2025–2026",
+      "priceNoteVi": "Trang ASUS hiện lỗi giá ($0.00) và hết hàng khi kiểm tra; giá xem đại lý ASUS (kiểm tra 09/12/2026)",
+      "shortDescVi": "Máy tính AI cỡ nhỏ dùng siêu chip NVIDIA GB10 Grace Blackwell và 128 GB bộ nhớ hợp nhất, cùng nền tảng với NVIDIA DGX Spark.",
+      "tldrVi": "GX10 là phương án của ASUS cho cùng nhu cầu với DGX Spark (đã có trên sàn).",
+      "economicImpactVi": "Thêm lựa chọn máy AI để bàn cho phòng lab và startup.",
+      "prosVi": [
+        "Nhỏ gọn, tiết kiệm điện",
+        "Phần mềm AI của NVIDIA cài sẵn"
+      ],
+      "considerationsVi": [
+        "Chưa xác minh được giá",
+        "Trùng nhu cầu với DGX Spark"
+      ],
+      "referenceUrl": "https://eshop.asus.com/us/ascent-gx10.html",
+      "referenceDomain": "asus.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Chip",
+          "value": "NVIDIA GB10 Grace Blackwell"
+        },
+        {
+          "label": "Bộ nhớ",
+          "value": "128 GB hợp nhất"
+        }
+      ]
+    },
+    {
+      "slug": "llama-cpp-local-inference",
+      "division": "solution",
+      "categorySlug": "generative-ai-agents",
+      "titleVi": "llama.cpp (Chạy LLM trên CPU/GPU phổ thông)",
+      "titleEn": "llama.cpp (Run LLMs on Commodity CPUs/GPUs)",
+      "vendor": "ggml.ai",
+      "releaseYear": "2023–2026",
+      "priceNoteVi": "Miễn phí, mã nguồn mở MIT (~138.4k sao GitHub, kiểm tra 09/12/2026)",
+      "shortDescVi": "Thư viện C/C++ chạy mô hình ngôn ngữ ở định dạng GGUF trên CPU, GPU và máy Mac, là nền tảng của nhiều công cụ AI chạy local.",
+      "tldrVi": "llama.cpp cho phép chạy mô hình đã lượng tử hóa trên máy cấu hình vừa phải.",
+      "economicImpactVi": "Giúp đưa AI tới máy tính phổ thông trong trường học và doanh nghiệp nhỏ.",
+      "prosVi": [
+        "Nhẹ, ít phụ thuộc",
+        "Hỗ trợ phần cứng rất rộng"
+      ],
+      "considerationsVi": [
+        "Dùng qua dòng lệnh, cần kỹ năng kỹ thuật",
+        "Mô hình lượng tử hóa có thể giảm chất lượng"
+      ],
+      "referenceUrl": "https://github.com/ggml-org/llama.cpp",
+      "referenceDomain": "github.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Giấy phép",
+          "value": "MIT (~138.4k sao GitHub)"
+        },
+        {
+          "label": "Phần cứng",
+          "value": "CPU x86/ARM, GPU NVIDIA/AMD, Apple Silicon"
+        }
+      ]
+    },
+    {
+      "slug": "anythingllm-rag-app",
+      "division": "solution",
+      "categorySlug": "generative-ai-agents",
+      "titleVi": "AnythingLLM (Ứng dụng chat với tài liệu trọn gói)",
+      "titleEn": "AnythingLLM (All-in-One Document Chat App)",
+      "vendor": "Mintplex Labs",
+      "releaseYear": "2023–2026",
+      "priceNoteVi": "Miễn phí, mã nguồn mở MIT (~69k sao GitHub, kiểm tra 09/12/2026)",
+      "shortDescVi": "Ứng dụng desktop và server để chat với tài liệu (RAG), tạo agent, kết nối mô hình local hoặc đám mây.",
+      "tldrVi": "AnythingLLM giúp người không chuyên dựng \"trợ lý tài liệu nội bộ\" nhanh.",
+      "economicImpactVi": "Giúp tổ chức khai thác kho tài liệu nội bộ bằng AI.",
+      "prosVi": [
+        "Cài đặt dễ",
+        "Chạy được hoàn toàn offline"
+      ],
+      "considerationsVi": [
+        "Chất lượng trả lời phụ thuộc mô hình chọn",
+        "Bản desktop giới hạn cho cá nhân, nhóm cần bản server"
+      ],
+      "referenceUrl": "https://anythingllm.com/",
+      "referenceDomain": "anythingllm.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Giấy phép",
+          "value": "MIT (~69k sao GitHub)"
+        },
+        {
+          "label": "Mô hình",
+          "value": "Ollama, LM Studio, OpenAI, Anthropic và nhiều nhà cung cấp khác"
+        }
+      ]
+    },
+    {
+      "slug": "ragflow-deep-document-rag",
+      "division": "solution",
+      "categorySlug": "generative-ai-agents",
+      "titleVi": "RAGFlow (Engine RAG hiểu tài liệu sâu)",
+      "titleEn": "RAGFlow (Deep Document Understanding RAG Engine)",
+      "vendor": "InfiniFlow",
+      "releaseYear": "2024–2026",
+      "priceNoteVi": "Miễn phí, mã nguồn mở Apache-2.0 (~95.4k sao GitHub, kiểm tra 09/12/2026)",
+      "shortDescVi": "Engine RAG mã nguồn mở tập trung vào phân tích tài liệu phức tạp như PDF có bảng, hình, để trả lời kèm trích dẫn nguồn.",
+      "tldrVi": "RAGFlow hợp với kho tài liệu tài chính, pháp lý, kỹ thuật nhiều bảng biểu.",
+      "economicImpactVi": "Giúp ngân hàng, công ty luật khai thác tài liệu phức tạp chính xác hơn.",
+      "prosVi": [
+        "Xử lý PDF phức tạp tốt",
+        "Có giao diện quản trị"
+      ],
+      "considerationsVi": [
+        "Cần máy chủ cấu hình khá",
+        "Cài đặt nhiều thành phần"
+      ],
+      "referenceUrl": "https://ragflow.io/",
+      "referenceDomain": "ragflow.io",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Giấy phép",
+          "value": "Apache-2.0 (~95.4k sao GitHub)"
+        },
+        {
+          "label": "Triển khai",
+          "value": "Docker Compose"
+        }
+      ]
+    },
+    {
+      "slug": "openhands-coding-agent",
+      "division": "solution",
+      "categorySlug": "generative-ai-agents",
+      "titleVi": "OpenHands (Agent lập trình mã nguồn mở)",
+      "titleEn": "OpenHands (Open-Source AI Coding Agent)",
+      "vendor": "All Hands AI",
+      "releaseYear": "2024–2026",
+      "priceNoteVi": "Miễn phí, mã nguồn mở MIT (~95.2k sao GitHub, kiểm tra 09/12/2026)",
+      "shortDescVi": "Nền tảng agent AI có thể đọc, sửa mã, chạy lệnh và mở pull request, chạy tự host hoặc trên đám mây của hãng.",
+      "tldrVi": "OpenHands là lựa chọn mở cho đội phát triển muốn thử agent lập trình mà không khóa vào một hãng.",
+      "economicImpactVi": "Tăng năng suất cho doanh nghiệp phần mềm và gia công.",
+      "prosVi": [
+        "Mã nguồn mở, tự kiểm soát",
+        "Chọn được mô hình"
+      ],
+      "considerationsVi": [
+        "Cần review kỹ mã do agent sinh ra",
+        "Chi phí API mô hình tính riêng"
+      ],
+      "referenceUrl": "https://www.all-hands.dev/",
+      "referenceDomain": "all-hands.dev",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Giấy phép",
+          "value": "MIT (~95.2k sao GitHub)"
+        },
+        {
+          "label": "Mô hình",
+          "value": "Dùng được nhiều LLM qua API"
+        }
+      ]
+    },
+    {
+      "slug": "unsloth-fast-finetuning",
+      "division": "solution",
+      "categorySlug": "generative-ai-agents",
+      "titleVi": "Unsloth (Fine-tune LLM nhanh, tốn ít VRAM)",
+      "titleEn": "Unsloth (Fast, Low-VRAM LLM Fine-Tuning)",
+      "vendor": "Unsloth AI",
+      "releaseYear": "2023–2026",
+      "priceNoteVi": "Miễn phí, mã nguồn mở Apache-2.0 (~82.7k sao GitHub, kiểm tra 09/12/2026)",
+      "shortDescVi": "Thư viện giúp tinh chỉnh (fine-tune) mô hình ngôn ngữ mở nhanh hơn và tốn ít bộ nhớ GPU hơn, theo hãng.",
+      "tldrVi": "Unsloth giúp nhóm nghiên cứu tinh chỉnh mô hình tiếng Việt trên GPU phổ thông hoặc Colab.",
+      "economicImpactVi": "Hạ chi phí xây mô hình chuyên ngành cho doanh nghiệp và trường đại học.",
+      "prosVi": [
+        "Chạy được trên GPU phổ thông",
+        "Nhiều notebook mẫu"
+      ],
+      "considerationsVi": [
+        "Cần dữ liệu huấn luyện chất lượng",
+        "Cần kiến thức học máy"
+      ],
+      "referenceUrl": "https://unsloth.ai/",
+      "referenceDomain": "unsloth.ai",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Giấy phép",
+          "value": "Apache-2.0 (~82.7k sao GitHub)"
+        },
+        {
+          "label": "Phương pháp",
+          "value": "LoRA, QLoRA, huấn luyện tăng cường"
+        }
+      ]
+    },
+    {
+      "slug": "mistral-vibe-assistant",
+      "division": "solution",
+      "categorySlug": "generative-ai-agents",
+      "titleVi": "Mistral Vibe (Trợ lý AI châu Âu, trước đây là Le Chat)",
+      "titleEn": "Mistral Vibe (European AI Assistant, formerly Le Chat)",
+      "vendor": "Mistral AI",
+      "releaseYear": "2024–2026",
+      "priceNoteVi": "Free; Pro $14.99/tháng; Team $24.99/người/tháng; Enterprise liên hệ (chưa gồm thuế, kiểm tra 09/12/2026)",
+      "shortDescVi": "Trợ lý chat và lập trình của Mistral AI, đã đổi tên từ Le Chat thành Vibe; bản Enterprise triển khai được on-premises theo hãng.",
+      "tldrVi": "Vibe là lựa chọn châu Âu cho tổ chức cân nhắc chủ quyền dữ liệu.",
+      "economicImpactVi": "Đa dạng hóa nhà cung cấp AI, giảm phụ thuộc vào một quốc gia.",
+      "prosVi": [
+        "Giá thấp hơn nhiều đối thủ",
+        "Có mô hình mở"
+      ],
+      "considerationsVi": [
+        "Hỗ trợ tiếng Việt chưa được đánh giá",
+        "Đổi tên sản phẩm gần đây, tài liệu có thể chưa đồng bộ"
+      ],
+      "referenceUrl": "https://mistral.ai/products/vibe/",
+      "referenceDomain": "mistral.ai",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Gói",
+          "value": "Free, Pro, Team, Enterprise"
+        },
+        {
+          "label": "Mô hình mở",
+          "value": "Một số mô hình Apache-2.0; dùng thương mại có thể cần giấy phép riêng"
+        }
+      ]
+    },
+    {
+      "slug": "apache-superset-bi",
+      "division": "solution",
+      "categorySlug": "big-data-ai-platforms",
+      "titleVi": "Apache Superset (Nền tảng BI mã nguồn mở của Apache)",
+      "titleEn": "Apache Superset (Open-Source BI by Apache)",
+      "vendor": "Apache Software Foundation",
+      "releaseYear": "2016–2026",
+      "priceNoteVi": "Miễn phí, mã nguồn mở Apache-2.0 (~75.9k sao GitHub, kiểm tra 09/12/2026)",
+      "shortDescVi": "Nền tảng khám phá dữ liệu và dashboard mã nguồn mở, kết nối nhiều cơ sở dữ liệu SQL, có SQL Lab cho người phân tích.",
+      "tldrVi": "Superset hợp với doanh nghiệp có đội dữ liệu muốn BI miễn phí, quy mô lớn.",
+      "economicImpactVi": "Giảm chi phí bản quyền BI cho doanh nghiệp vừa và lớn.",
+      "prosVi": [
+        "Không phí bản quyền",
+        "Mở rộng tốt"
+      ],
+      "considerationsVi": [
+        "Khó dùng hơn Metabase với người không biết SQL",
+        "Cần đội kỹ thuật vận hành"
+      ],
+      "referenceUrl": "https://superset.apache.org/",
+      "referenceDomain": "apache.org",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Giấy phép",
+          "value": "Apache-2.0 (~75.9k sao GitHub)"
+        },
+        {
+          "label": "Nguồn dữ liệu",
+          "value": "Hầu hết CSDL có SQLAlchemy driver"
+        }
+      ]
+    },
+    {
+      "slug": "duckdb-embedded-analytics",
+      "division": "solution",
+      "categorySlug": "big-data-ai-platforms",
+      "titleVi": "DuckDB (CSDL phân tích chạy ngay trên máy)",
+      "titleEn": "DuckDB (In-Process Analytical Database)",
+      "vendor": "DuckDB Foundation / DuckDB Labs",
+      "releaseYear": "2019–2026",
+      "priceNoteVi": "Miễn phí, mã nguồn mở MIT (~43.9k sao GitHub, kiểm tra 09/12/2026)",
+      "shortDescVi": "Cơ sở dữ liệu phân tích dạng cột chạy trong tiến trình (như SQLite cho phân tích), đọc trực tiếp CSV, Parquet, JSON.",
+      "tldrVi": "DuckDB rất hợp để dạy và làm phân tích dữ liệu trên laptop mà không cần máy chủ.",
+      "economicImpactVi": "Giúp sinh viên và SME phân tích dữ liệu lớn với chi phí gần bằng 0.",
+      "prosVi": [
+        "Cài đặt một file",
+        "Rất nhanh trên máy cá nhân"
+      ],
+      "considerationsVi": [
+        "Không thiết kế cho nhiều người ghi đồng thời",
+        "Bản đám mây (MotherDuck) là dịch vụ riêng"
+      ],
+      "referenceUrl": "https://duckdb.org/",
+      "referenceDomain": "duckdb.org",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Giấy phép",
+          "value": "MIT (~43.9k sao GitHub)"
+        },
+        {
+          "label": "Tích hợp",
+          "value": "Python, R, Node.js, Java, trình duyệt (WASM)"
+        }
+      ]
+    },
+    {
+      "slug": "airbyte-data-integration",
+      "division": "solution",
+      "categorySlug": "big-data-ai-platforms",
+      "titleVi": "Airbyte (Kéo dữ liệu từ hàng trăm nguồn về kho dữ liệu)",
+      "titleEn": "Airbyte (Data Integration from Hundreds of Sources)",
+      "vendor": "Airbyte",
+      "releaseYear": "2020–2026",
+      "priceNoteVi": "Bản mã nguồn mở miễn phí (giấy phép theo từng thành phần, xem repo; ~22.5k sao GitHub, kiểm tra 09/12/2026); bản đám mây/doanh nghiệp: xem trang hãng",
+      "shortDescVi": "Nền tảng ELT với thư viện connector lớn để đồng bộ dữ liệu từ ứng dụng, CSDL, API về kho dữ liệu hoặc data lake.",
+      "tldrVi": "Airbyte giúp gom dữ liệu marketing, bán hàng, kế toán về một nơi để phân tích.",
+      "economicImpactVi": "Rút ngắn thời gian xây hạ tầng dữ liệu cho doanh nghiệp số.",
+      "prosVi": [
+        "Thư viện connector rất lớn",
+        "Tự viết connector được"
+      ],
+      "considerationsVi": [
+        "Giấy phép khác nhau theo thành phần",
+        "Giá bản Cloud chưa xác minh"
+      ],
+      "referenceUrl": "https://airbyte.com/",
+      "referenceDomain": "airbyte.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Đích dữ liệu",
+          "value": "BigQuery, Snowflake, Postgres, S3 và nhiều nơi khác"
+        },
+        {
+          "label": "Triển khai",
+          "value": "Tự host hoặc Airbyte Cloud"
+        }
+      ]
+    },
+    {
+      "slug": "qdrant-vector-database",
+      "division": "solution",
+      "categorySlug": "big-data-ai-platforms",
+      "titleVi": "Qdrant (CSDL vector cho RAG và tìm kiếm ngữ nghĩa)",
+      "titleEn": "Qdrant (Vector Database for RAG & Semantic Search)",
+      "vendor": "Qdrant",
+      "releaseYear": "2021–2026",
+      "priceNoteVi": "Miễn phí, mã nguồn mở Apache-2.0 (~35.9k sao GitHub, kiểm tra 09/12/2026)",
+      "shortDescVi": "Cơ sở dữ liệu vector viết bằng Rust để lưu và tìm kiếm embedding, dùng cho RAG, gợi ý và tìm kiếm ngữ nghĩa.",
+      "tldrVi": "Qdrant là thành phần lưu trữ phổ biến khi xây chatbot tài liệu.",
+      "economicImpactVi": "Hạ tầng nền cho các ứng dụng AI tìm kiếm thông minh.",
+      "prosVi": [
+        "Hiệu năng tốt",
+        "Lọc theo thuộc tính kết hợp vector"
+      ],
+      "considerationsVi": [
+        "Thêm một hệ thống cần vận hành",
+        "Nhiều khi pgvector trong Postgres đã đủ dùng"
+      ],
+      "referenceUrl": "https://qdrant.tech/",
+      "referenceDomain": "qdrant.tech",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Giấy phép",
+          "value": "Apache-2.0 (~35.9k sao GitHub)"
+        },
+        {
+          "label": "Bản đám mây",
+          "value": "Qdrant Cloud, giá chưa xác minh"
+        }
+      ]
+    },
+    {
+      "slug": "netbird-zero-trust-vpn",
+      "division": "solution",
+      "categorySlug": "zero-trust-security",
+      "titleVi": "NetBird (VPN mesh zero trust trên WireGuard)",
+      "titleEn": "NetBird (Zero-Trust Mesh VPN on WireGuard)",
+      "vendor": "NetBird (Wiretrustee)",
+      "releaseYear": "2021–2026",
+      "priceNoteVi": "Free (tối đa 5 người, 100 máy); Team €6/người/tháng; Business €12/người/tháng; Enterprise liên hệ (~31.6k sao GitHub, kiểm tra 09/12/2026)",
+      "shortDescVi": "Nền tảng mạng riêng zero trust dựa trên WireGuard, kết nối máy tính, máy chủ và đám mây theo chính sách truy cập, có bản tự host.",
+      "tldrVi": "NetBird là đối trọng mã nguồn mở của Tailscale (đã có trên sàn).",
+      "economicImpactVi": "Giúp SME thay VPN truyền thống bằng mô hình truy cập an toàn hơn.",
+      "prosVi": [
+        "Tự host được để giữ quyền kiểm soát",
+        "Gói miễn phí cho nhóm nhỏ"
+      ],
+      "considerationsVi": [
+        "Giấy phép khác nhau giữa client và máy chủ quản lý, xem repo",
+        "Hệ sinh thái nhỏ hơn Tailscale"
+      ],
+      "referenceUrl": "https://netbird.io/",
+      "referenceDomain": "netbird.io",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Nền tảng",
+          "value": "Windows, macOS, Linux, iOS, Android"
+        },
+        {
+          "label": "Máy thêm",
+          "value": "€0.50/máy/tháng vượt hạn mức"
+        }
+      ]
+    },
+    {
+      "slug": "authentik-identity-provider",
+      "division": "solution",
+      "categorySlug": "zero-trust-security",
+      "titleVi": "authentik (Nhà cung cấp định danh tự host)",
+      "titleEn": "authentik (Self-Hosted Identity Provider)",
+      "vendor": "Authentik Security",
+      "releaseYear": "2019–2026",
+      "priceNoteVi": "Bản mã nguồn mở miễn phí (giấy phép theo từng thành phần, xem repo; ~26.6k sao GitHub, kiểm tra 09/12/2026); bản đám mây/doanh nghiệp: xem trang hãng",
+      "shortDescVi": "Nhà cung cấp định danh mã nguồn mở hỗ trợ SSO qua OAuth2/OIDC, SAML, LDAP và proxy, có giao diện dựng luồng đăng nhập.",
+      "tldrVi": "authentik là lựa chọn nhẹ hơn Keycloak cho tổ chức nhỏ và phòng lab.",
+      "economicImpactVi": "Giúp tổ chức nhỏ quản lý tài khoản tập trung với chi phí thấp.",
+      "prosVi": [
+        "Giao diện quản trị thân thiện",
+        "Nhiều giao thức trong một"
+      ],
+      "considerationsVi": [
+        "Giấy phép theo thành phần, xem repo",
+        "Cộng đồng nhỏ hơn Keycloak"
+      ],
+      "referenceUrl": "https://goauthentik.io/",
+      "referenceDomain": "goauthentik.io",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Giao thức",
+          "value": "OAuth2/OIDC, SAML, LDAP, RADIUS, proxy"
+        },
+        {
+          "label": "Bản trả phí",
+          "value": "Enterprise, giá chưa xác minh"
+        }
+      ]
+    },
+    {
+      "slug": "btcpay-server",
+      "division": "solution",
+      "categorySlug": "fintech-payments-regtech",
+      "titleVi": "BTCPay Server (Tự nhận thanh toán Bitcoin không qua trung gian)",
+      "titleEn": "BTCPay Server (Self-Hosted Bitcoin Payment Processor)",
+      "vendor": "BTCPay Server Foundation",
+      "releaseYear": "2017–2026",
+      "priceNoteVi": "Miễn phí, mã nguồn mở MIT (~8k sao GitHub, kiểm tra 09/12/2026)",
+      "shortDescVi": "Phần mềm mã nguồn mở để cửa hàng tự nhận thanh toán Bitcoin và Lightning, theo dự án không thu phí và không qua bên thứ ba.",
+      "tldrVi": "BTCPay là ví dụ điển hình về hạ tầng thanh toán phi tập trung cho giảng dạy blockchain.",
+      "economicImpactVi": "Minh họa mô hình thanh toán không trung gian trong kinh tế số.",
+      "prosVi": [
+        "Không phí, không KYC từ bên thứ ba",
+        "Tích hợp nhiều nền tảng bán hàng"
+      ],
+      "considerationsVi": [
+        "Pháp luật Việt Nam không công nhận Bitcoin là phương tiện thanh toán",
+        "Cần tự vận hành node và bảo mật"
+      ],
+      "referenceUrl": "https://btcpayserver.org/",
+      "referenceDomain": "btcpayserver.org",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Giấy phép",
+          "value": "MIT (~8k sao GitHub)"
+        },
+        {
+          "label": "Tích hợp",
+          "value": "WooCommerce, Shopify, Drupal, OpenCart, POS"
+        }
+      ]
+    },
+    {
+      "slug": "twenty-open-source-crm",
+      "division": "solution",
+      "categorySlug": "digital-twin-rpa-erp",
+      "titleVi": "Twenty (CRM mã nguồn mở hiện đại)",
+      "titleEn": "Twenty (Modern Open-Source CRM)",
+      "vendor": "Twenty",
+      "releaseYear": "2023–2026",
+      "priceNoteVi": "Pro $9/người/tháng; Organization $39/người/tháng; Enterprise từ $50k/năm; tự host lõi mã nguồn mở miễn phí (~62k sao GitHub, kiểm tra 09/12/2026)",
+      "shortDescVi": "CRM mã nguồn mở với giao diện hiện đại, tùy biến đối tượng dữ liệu, quy trình tự động và API, dùng cloud hoặc tự host.",
+      "tldrVi": "Twenty là lựa chọn mở thay Salesforce/HubSpot cho SME và startup.",
+      "economicImpactVi": "Giúp doanh nghiệp nhỏ số hóa quản lý khách hàng với chi phí thấp.",
+      "prosVi": [
+        "Giá thấp, có bản tự host",
+        "Giao diện dễ dùng"
+      ],
+      "considerationsVi": [
+        "Không có gói miễn phí trên cloud",
+        "Sản phẩm còn mới, tích hợp ít hơn CRM lâu năm"
+      ],
+      "referenceUrl": "https://twenty.com/",
+      "referenceDomain": "twenty.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Gói",
+          "value": "Pro, Organization, Enterprise"
+        },
+        {
+          "label": "Tùy biến",
+          "value": "Đối tượng, trường, quy trình, API/GraphQL"
+        }
+      ]
+    },
+    {
+      "slug": "chatwoot-omnichannel-support",
+      "division": "solution",
+      "categorySlug": "digital-twin-rpa-erp",
+      "titleVi": "Chatwoot (Hộp thư chăm sóc khách hàng đa kênh)",
+      "titleEn": "Chatwoot (Omnichannel Customer Support Inbox)",
+      "vendor": "Chatwoot",
+      "releaseYear": "2019–2026",
+      "priceNoteVi": "Bản mã nguồn mở miễn phí (giấy phép theo từng thành phần, xem repo; ~41.2k sao GitHub, kiểm tra 09/12/2026); bản đám mây/doanh nghiệp: xem trang hãng",
+      "shortDescVi": "Nền tảng chăm sóc khách hàng gom chat website, email, Facebook, WhatsApp và các kênh khác vào một hộp thư chung, có trợ lý AI.",
+      "tldrVi": "Chatwoot là lựa chọn mở thay Intercom/Zendesk cho SME.",
+      "economicImpactVi": "Giúp SME phản hồi khách hàng nhanh hơn trên nhiều kênh.",
+      "prosVi": [
+        "Tự host để giữ dữ liệu khách hàng",
+        "Kết nối nhiều kênh"
+      ],
+      "considerationsVi": [
+        "Zalo cần tích hợp bên thứ ba",
+        "Giấy phép theo thành phần, xem repo"
+      ],
+      "referenceUrl": "https://www.chatwoot.com/",
+      "referenceDomain": "chatwoot.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Kênh",
+          "value": "Website, email, Facebook, Instagram, WhatsApp, Telegram, API"
+        },
+        {
+          "label": "Bản đám mây",
+          "value": "Có, giá chưa xác minh"
+        }
+      ]
+    },
+    {
+      "slug": "thingsboard-iot-platform",
+      "division": "solution",
+      "categorySlug": "digital-twin-rpa-erp",
+      "titleVi": "ThingsBoard (Nền tảng IoT và bản sao số mã nguồn mở)",
+      "titleEn": "ThingsBoard (Open-Source IoT & Digital Twin Platform)",
+      "vendor": "ThingsBoard",
+      "releaseYear": "2016–2026",
+      "priceNoteVi": "Bản mã nguồn mở miễn phí (giấy phép theo từng thành phần, xem repo; ~22.8k sao GitHub, kiểm tra 09/12/2026); bản đám mây/doanh nghiệp: xem trang hãng",
+      "shortDescVi": "Nền tảng thu thập, xử lý và trực quan hóa dữ liệu thiết bị IoT qua MQTT, CoAP, HTTP, có dashboard và quy tắc xử lý.",
+      "tldrVi": "ThingsBoard hợp với nhà máy, nông nghiệp thông minh muốn dựng hệ giám sát thiết bị nhanh.",
+      "economicImpactVi": "Hỗ trợ chuyển đổi số nhà máy và nông nghiệp tại Việt Nam.",
+      "prosVi": [
+        "Bản Community miễn phí",
+        "Nhiều giao thức IoT"
+      ],
+      "considerationsVi": [
+        "Tính năng nâng cao nằm ở bản trả phí",
+        "Cần kỹ năng IoT để triển khai"
+      ],
+      "referenceUrl": "https://thingsboard.io/",
+      "referenceDomain": "thingsboard.io",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Giao thức",
+          "value": "MQTT, CoAP, HTTP, LwM2M"
+        },
+        {
+          "label": "Phiên bản",
+          "value": "Community (miễn phí), Professional, Cloud (giá chưa xác minh)"
+        }
+      ]
+    },
+    {
+      "slug": "iqm-quantum-computers",
+      "division": "solution",
+      "categorySlug": "quantum-computing",
+      "titleVi": "IQM (Máy tính lượng tử đặt tại chỗ của Phần Lan)",
+      "titleEn": "IQM (Finnish On-Premises Quantum Computers)",
+      "vendor": "IQM Quantum Computers",
+      "releaseYear": "2018–2026",
+      "priceNoteVi": "Máy đặt tại chỗ: liên hệ. Qua Amazon Braket: IQM Garnet $0.00145/shot, IQM Emerald $0.00160/shot, cộng $0.30/task (kiểm tra 09/12/2026)",
+      "shortDescVi": "Hãng máy tính lượng tử siêu dẫn của Phần Lan, có dòng IQM Spark cho trường đại học và IQM Radiance cho trung tâm tính toán.",
+      "tldrVi": "IQM là một trong số ít hãng bán máy lượng tử đặt tại trường học, đồng thời cho thuê qua đám mây.",
+      "economicImpactVi": "Giúp trường đại học tiếp cận phần cứng lượng tử thật để đào tạo.",
+      "prosVi": [
+        "Có lựa chọn đặt tại chỗ",
+        "Thuê theo shot qua đám mây"
+      ],
+      "considerationsVi": [
+        "Máy đặt tại chỗ có chi phí rất cao",
+        "Ứng dụng thương mại lượng tử còn sớm"
+      ],
+      "referenceUrl": "https://iqm.tech/",
+      "referenceDomain": "iqm.tech",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Dòng máy",
+          "value": "IQM Spark (5 qubit, giáo dục), IQM Radiance"
+        },
+        {
+          "label": "Truy cập đám mây",
+          "value": "Amazon Braket, IQM Resonance"
+        }
+      ]
+    },
+    {
+      "slug": "rigetti-quantum-cloud",
+      "division": "solution",
+      "categorySlug": "quantum-computing",
+      "titleVi": "Rigetti (QPU siêu dẫn của Mỹ, có trên Amazon Braket)",
+      "titleEn": "Rigetti (US Superconducting QPUs on Amazon Braket)",
+      "vendor": "Rigetti Computing",
+      "releaseYear": "2013–2026",
+      "priceNoteVi": "Qua Amazon Braket: Rigetti Cepheus $0.000425/shot cộng $0.30/task; thuê theo giờ $4,100/giờ (kiểm tra 09/12/2026)",
+      "shortDescVi": "Hãng máy tính lượng tử siêu dẫn của Mỹ, cung cấp bộ xử lý lượng tử qua đám mây Amazon Braket và Rigetti Quantum Cloud Services.",
+      "tldrVi": "Giá theo shot trên Braket thuộc nhóm thấp nhất trong các QPU niêm yết.",
+      "economicImpactVi": "Cho sinh viên và nhà nghiên cứu chạy thử thuật toán lượng tử với chi phí nhỏ.",
+      "prosVi": [
+        "Chi phí thử nghiệm thấp",
+        "Không cần mua phần cứng"
+      ],
+      "considerationsVi": [
+        "Số qubit và độ chính xác còn giới hạn",
+        "Cần tài khoản AWS"
+      ],
+      "referenceUrl": "https://www.rigetti.com/",
+      "referenceDomain": "rigetti.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Thiết bị trên Braket",
+          "value": "Rigetti Cepheus"
+        },
+        {
+          "label": "Lập trình",
+          "value": "Amazon Braket SDK, pyQuil"
+        }
+      ]
+    },
+    {
+      "slug": "nvidia-cuda-q",
+      "division": "solution",
+      "categorySlug": "quantum-computing",
+      "titleVi": "NVIDIA CUDA-Q (Lập trình lai CPU/GPU/QPU)",
+      "titleEn": "NVIDIA CUDA-Q (Hybrid CPU/GPU/QPU Programming)",
+      "vendor": "NVIDIA",
+      "releaseYear": "2023–2026",
+      "priceNoteVi": "Miễn phí, mã nguồn mở Apache-2.0 (~1.2k sao GitHub, kiểm tra 09/12/2026)",
+      "shortDescVi": "Nền tảng mã nguồn mở để viết chương trình lượng tử lai, mô phỏng trên GPU và chạy trên nhiều phần cứng lượng tử khác nhau.",
+      "tldrVi": "CUDA-Q cho phép học và thử thuật toán lượng tử bằng GPU sẵn có trước khi dùng QPU thật.",
+      "economicImpactVi": "Hạ rào cản đào tạo nhân lực lượng tử.",
+      "prosVi": [
+        "Miễn phí, chạy trên GPU NVIDIA",
+        "Kết nối nhiều nhà cung cấp QPU"
+      ],
+      "considerationsVi": [
+        "Mô phỏng lớn cần GPU mạnh",
+        "Cộng đồng nhỏ hơn Qiskit"
+      ],
+      "referenceUrl": "https://developer.nvidia.com/cuda-q",
+      "referenceDomain": "nvidia.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Giấy phép",
+          "value": "Apache-2.0 (~1.2k sao GitHub)"
+        },
+        {
+          "label": "Ngôn ngữ",
+          "value": "Python, C++"
+        }
+      ]
+    },
+    {
+      "slug": "base-coinbase-l2",
+      "division": "solution",
+      "categorySlug": "distributed-ledger",
+      "titleVi": "Base (Mạng Layer 2 Ethereum do Coinbase phát triển)",
+      "titleEn": "Base (Ethereum Layer 2 Incubated by Coinbase)",
+      "vendor": "Coinbase / Base",
+      "releaseYear": "2023–2026",
+      "priceNoteVi": "Phí giao dịch theo gas: phí thực thi L2 cộng phí bảo mật L1; base fee tối thiểu 0.005 gwei trên mainnet (kiểm tra 09/12/2026)",
+      "shortDescVi": "Mạng Layer 2 của Ethereum dựng trên OP Stack, do Coinbase khởi xướng, dùng cho thanh toán, stablecoin và ứng dụng on-chain.",
+      "tldrVi": "Base là một trong các mạng L2 có lượng người dùng lớn, gắn với hệ sinh thái USDC.",
+      "economicImpactVi": "Hạ tầng cho thanh toán stablecoin xuyên biên giới chi phí thấp.",
+      "prosVi": [
+        "Tương thích EVM",
+        "Hệ sinh thái lớn"
+      ],
+      "considerationsVi": [
+        "Bộ sắp xếp giao dịch còn tập trung",
+        "Khung pháp lý tài sản số tại Việt Nam đang hoàn thiện"
+      ],
+      "referenceUrl": "https://www.base.org/",
+      "referenceDomain": "base.org",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nghệ",
+          "value": "OP Stack (optimistic rollup)"
+        },
+        {
+          "label": "Mô hình phí",
+          "value": "Phí L2 + phí bảo mật L1 + phí vận hành (mặc định 0)"
+        }
+      ]
+    },
+    {
+      "slug": "chainlink-oracle-ccip",
+      "division": "solution",
+      "categorySlug": "distributed-ledger",
+      "titleVi": "Chainlink (Oracle và giao thức liên chuỗi CCIP)",
+      "titleEn": "Chainlink (Oracles & CCIP Cross-Chain Protocol)",
+      "vendor": "Chainlink Labs",
+      "releaseYear": "2017–2026",
+      "priceNoteVi": "Phí theo từng giao dịch liên chuỗi/dữ liệu; trang tài liệu phí không tải được khi kiểm tra, xem docs.chain.link (~8.3k sao GitHub, kiểm tra 09/12/2026)",
+      "shortDescVi": "Mạng oracle phi tập trung đưa dữ liệu ngoài (giá tài sản, dữ liệu thực tế) lên blockchain, kèm giao thức CCIP để chuyển token và thông điệp giữa các chuỗi.",
+      "tldrVi": "Chainlink là hạ tầng oracle được nhiều ứng dụng DeFi và dự án token hóa sử dụng.",
+      "economicImpactVi": "Hỗ trợ token hóa tài sản thực và tài chính phi tập trung.",
+      "prosVi": [
+        "Được nhiều dự án lớn sử dụng",
+        "Hỗ trợ nhiều chuỗi"
+      ],
+      "considerationsVi": [
+        "Chưa xác minh được biểu phí",
+        "Rủi ro phụ thuộc vào một mạng oracle"
+      ],
+      "referenceUrl": "https://chain.link/",
+      "referenceDomain": "chain.link",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Dịch vụ",
+          "value": "Data Feeds, CCIP, VRF, Automation, Functions"
+        },
+        {
+          "label": "Thanh toán phí",
+          "value": "Bằng LINK hoặc token gốc của chuỗi (theo tài liệu)"
+        }
+      ]
+    },
+    {
+      "slug": "climatiq-carbon-api",
+      "division": "solution",
+      "categorySlug": "esg-carbon-tech",
+      "titleVi": "Climatiq (API tính phát thải carbon)",
+      "titleEn": "Climatiq (Carbon Emissions Calculation API)",
+      "vendor": "Climatiq",
+      "releaseYear": "2021–2026",
+      "priceNoteVi": "Starter miễn phí (1 người dùng, giới hạn); Team từ €10,000/năm; Enterprise liên hệ (kiểm tra 09/12/2026)",
+      "shortDescVi": "API và bộ dữ liệu hệ số phát thải giúp phần mềm tính lượng CO2e cho vận tải, năng lượng, mua sắm và dấu chân carbon sản phẩm.",
+      "tldrVi": "Climatiq hợp với nhà phát triển muốn nhúng tính toán carbon vào sản phẩm của mình.",
+      "economicImpactVi": "Giúp doanh nghiệp xuất khẩu Việt chuẩn bị số liệu phát thải cho yêu cầu như CBAM.",
+      "prosVi": [
+        "Tích hợp qua API",
+        "Có gói miễn phí để thử"
+      ],
+      "considerationsVi": [
+        "Gói Team có chi phí cao với SME",
+        "Cần hiểu phương pháp kiểm kê khí nhà kính"
+      ],
+      "referenceUrl": "https://www.climatiq.io/",
+      "referenceDomain": "climatiq.io",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Phạm vi",
+          "value": "Vận tải, năng lượng, mua sắm, PCF sản phẩm"
+        },
+        {
+          "label": "Tiền tệ",
+          "value": "EUR, GBP, USD (theo hãng)"
         }
       ]
     }
