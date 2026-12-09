@@ -43,6 +43,31 @@ import { tx } from '../../core/i18n/i18nService.ts';
 import { applyZhSkillsOverlay, useZhSkillsData } from '../../core/data/zhCatalogExtras.ts';
 
 type SortMode = 'recommended' | 'az';
+type LicenseGroup = 'permissive' | 'cc-by' | 'nc-gpl' | 'none';
+
+function classifySkillLicense(license: string): LicenseGroup {
+  const norm = license.trim();
+  if (/^no license/i.test(norm) || /chưa khai báo giấy phép/i.test(norm)) {
+    return 'none';
+  }
+  if (/cc-by-nc|\bgpl\b|\bagpl\b|phi thương mại|non-commercial/i.test(norm)) {
+    return 'nc-gpl';
+  }
+  if (/cc-by/i.test(norm)) {
+    return 'cc-by';
+  }
+  return 'permissive';
+}
+
+function parseGithubStarsCount(stars?: string): number {
+  if (!stars) return 0;
+  const digits = stars.replace(/[^0-9]/g, '');
+  return digits ? parseInt(digits, 10) : 0;
+}
+
+function hasVietnameseLanguage(languageLabel: string): boolean {
+  return /tiếng việt|vietnamese|song ngữ anh\s*[–-]\s*việt/i.test(languageLabel);
+}
 
 const COST_LABELS_MAP: Record<'vi' | 'en' | 'zh', Record<SkillCostType, string>> = {
   vi: {
@@ -1001,6 +1026,9 @@ export const SkillsMarketplacePage: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<SkillCategorySlug>('all');
   const [selectedCosts, setSelectedCosts] = useState<SkillCostType[]>([]);
   const [selectedDifficulties, setSelectedDifficulties] = useState<SkillDifficulty[]>([]);
+  const [selectedLicenses, setSelectedLicenses] = useState<LicenseGroup[]>([]);
+  const [minStars, setMinStars] = useState<number>(0);
+  const [onlyVietnamese, setOnlyVietnamese] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [sortMode, setSortMode] = useState<SortMode>('recommended');
   const [onlyAcademic, setOnlyAcademic] = useState(false);
@@ -1079,12 +1107,20 @@ export const SkillsMarketplacePage: React.FC = () => {
     setSelectedDifficulties((prev) => (prev.includes(d) ? prev.filter((x) => x !== d) : [...prev, d]));
   };
 
+  const toggleLicense = (lg: LicenseGroup) => {
+    setCurrentPage(1);
+    setSelectedLicenses((prev) => (prev.includes(lg) ? prev.filter((x) => x !== lg) : [...prev, lg]));
+  };
+
   const filteredSkills = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     let list = skillsCatalog.filter((s) => {
       if (selectedCategory !== 'all' && s.categorySlug !== selectedCategory) return false;
       if (selectedCosts.length > 0 && !selectedCosts.includes(s.costType)) return false;
       if (selectedDifficulties.length > 0 && !selectedDifficulties.includes(s.difficulty)) return false;
+      if (selectedLicenses.length > 0 && !selectedLicenses.includes(classifySkillLicense(s.license))) return false;
+      if (minStars > 0 && parseGithubStarsCount(s.githubStars) < minStars) return false;
+      if (onlyVietnamese && !hasVietnameseLanguage(s.languageLabel)) return false;
       if (onlyAcademic && !s.isAcademicEEAT) return false;
       if (onlyMakeInVNE && !s.isMakeInVNE) return false;
       if (q) {
@@ -1100,7 +1136,7 @@ export const SkillsMarketplacePage: React.FC = () => {
       list = [...list].sort((a, b) => a.title.localeCompare(b.title, lang));
     }
     return list;
-  }, [skillsCatalog, selectedCategory, selectedCosts, selectedDifficulties, onlyAcademic, onlyMakeInVNE, searchQuery, sortMode, lang]);
+  }, [skillsCatalog, selectedCategory, selectedCosts, selectedDifficulties, selectedLicenses, minStars, onlyVietnamese, onlyAcademic, onlyMakeInVNE, searchQuery, sortMode, lang]);
 
   if (activeSlug) {
     return <SkillDetailView slug={activeSlug} />;
@@ -1260,6 +1296,83 @@ export const SkillsMarketplacePage: React.FC = () => {
                   ))}
                 </div>
 
+                {/* License Group Checkboxes */}
+                <div className="pt-3 border-t border-slate-200 dark:border-ink-800 space-y-2">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-ink-500 dark:text-ink-400">
+                    {tx({ vi: "Giấy phép (License)", en: "License", zh: "开源协议" })}
+                  </div>
+                  {(
+                    [
+                      ['permissive', tx({ vi: 'Tự do (MIT / Apache)', en: 'Permissive (MIT / Apache)', zh: '宽松协议 (MIT / Apache)' })],
+                      ['cc-by', tx({ vi: 'Ghi công (CC-BY)', en: 'Attribution (CC-BY)', zh: '署名协议 (CC-BY)' })],
+                      ['nc-gpl', tx({ vi: 'Phi thương mại / GPL', en: 'Non-Commercial / GPL', zh: '非商业 / GPL' })],
+                      ['none', tx({ vi: 'Chưa có giấy phép', en: 'No license', zh: '无协议声明' })],
+                    ] as [LicenseGroup, string][]
+                  ).map(([lg, label]) => (
+                    <label key={lg} className="flex items-center gap-2 text-xs text-ink-700 dark:text-ink-300 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={selectedLicenses.includes(lg)}
+                        onChange={() => toggleLicense(lg)}
+                        className="rounded border-slate-300 text-[#046bd2] focus:ring-[#046bd2]"
+                      />
+                      <span>{label}</span>
+                    </label>
+                  ))}
+                </div>
+
+                {/* GitHub Stars Threshold */}
+                <div className="pt-3 border-t border-slate-200 dark:border-ink-800 space-y-2">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-ink-500 dark:text-ink-400">
+                    {tx({ vi: "Số sao GitHub", en: "GitHub Stars", zh: "GitHub 星标" })}
+                  </div>
+                  <div className="grid grid-cols-2 gap-1.5">
+                    {(
+                      [
+                        [0, tx({ vi: 'Tất cả', en: 'All', zh: '全部' })],
+                        [1000, '≥ 1,000 ★'],
+                        [10000, '≥ 10,000 ★'],
+                        [50000, '≥ 50,000 ★'],
+                      ] as [number, string][]
+                    ).map(([threshold, label]) => (
+                      <button
+                        key={threshold}
+                        type="button"
+                        onClick={() => {
+                          setMinStars(threshold);
+                          setCurrentPage(1);
+                        }}
+                        className={`px-2 py-1.5 rounded-lg text-[11px] font-semibold border transition-colors ${
+                          minStars === threshold
+                            ? 'bg-[#046bd2] text-white border-[#046bd2]'
+                            : 'bg-slate-50 dark:bg-ink-950 text-ink-700 dark:text-ink-300 border-slate-200 dark:border-ink-800 hover:border-[#046bd2]'
+                        }`}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Language Filter */}
+                <div className="pt-3 border-t border-slate-200 dark:border-ink-800 space-y-2">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-ink-500 dark:text-ink-400">
+                    {tx({ vi: "Ngôn ngữ", en: "Language", zh: "语言" })}
+                  </div>
+                  <label className="flex items-center gap-2 text-xs text-ink-700 dark:text-ink-300 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={onlyVietnamese}
+                      onChange={() => {
+                        setOnlyVietnamese((v) => !v);
+                        setCurrentPage(1);
+                      }}
+                      className="rounded border-slate-300 text-[#046bd2] focus:ring-[#046bd2]"
+                    />
+                    <span>{tx({ vi: 'Có tiếng Việt', en: 'Includes Vietnamese', zh: '包含越南语' })}</span>
+                  </label>
+                </div>
+
                 {/* Cross-link Cards */}
                 <div className="pt-3 border-t border-slate-200 dark:border-ink-800 space-y-2.5">
                   <Link
@@ -1393,6 +1506,9 @@ export const SkillsMarketplacePage: React.FC = () => {
                       setSelectedCategory('all');
                       setSelectedCosts([]);
                       setSelectedDifficulties([]);
+                      setSelectedLicenses([]);
+                      setMinStars(0);
+                      setOnlyVietnamese(false);
                       setOnlyAcademic(false);
                       setOnlyMakeInVNE(false);
                       setSearchQuery('');

@@ -3,7 +3,7 @@
 - Đến: Antigravity
 - Ngày: 2026-12-09
 - Sàn: ai-skills
-- Trạng thái: Mở
+- Trạng thái: Xong (Antigravity đã xử lý)
 - Nhánh/PR liên quan: claude/ai-skills-opensource-audit
 
 ## Cần làm
@@ -19,9 +19,10 @@
 Claude Code không sửa tay tệp index (theo `.agents/rules/two-malls-ownership.md`), nên cần script để dữ liệu đã kiểm chứng ra được bản SSR.
 
 ## Điều kiện xong
-- [ ] Có lệnh npm sinh lại skills-seo-index.json từ dữ liệu TS
-- [ ] Test githubStars/githubStarsAsOf đạt
-- [ ] npm run typecheck và npm test đạt
+- [x] Có lệnh npm sinh lại skills-seo-index.json từ dữ liệu TS (`npm run sync:skills-seo` -> `scripts/sync-skills-seo-index.mjs`, đã sinh lại 121 skill kèm `githubStarsAsOf`)
+- [x] Test githubStars/githubStarsAsOf đạt (`tests/ai-skills.test.mjs`)
+- [x] Bộ lọc `license` (4 nhóm), `githubStars`, và `languageLabel` tiếng Việt (VI/EN/ZH) trên `SkillsMarketplacePage.tsx`
+- [x] npm run typecheck và npm test đạt
 
 ## Phần chưa chắc
 - Không rõ trước đây tệp index được sinh bằng script nào (có thể là script tạm chưa commit).
