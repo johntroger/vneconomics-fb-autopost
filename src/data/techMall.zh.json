@@ -933,7 +933,7 @@
       "economicImpact": "将沉重的前期服务器资本支出 (CAPEX) 转化为符合实际客户需求的弹性运营支出 (OPEX)。",
       "pros": [
         "拥有全球最大的生态系统和人才库",
-        "Amazon Bedrock 确保企业提示词和数据绝对私密"
+        "Amazon Bedrock 帮助保持企业提示词和数据的私密性"
       ],
       "considerations": [
         "复杂的账单需要进行主动的 FinOps 成本监控",
@@ -3016,10 +3016,10 @@
       "title": "Iridium Certus (全球极地覆盖 L 波段卫星终端)",
       "originCountry": "美国",
       "priceNote": "终端硬件 + L 波段通话套餐（2026 年 12 月）",
-      "shortDesc": "L 波段低轨道 (LEO) 卫星服务，提供 100% 全球极地覆盖，在狂风暴雨和降雨衰减中依然稳定可靠。",
+      "shortDesc": "L 波段低轨道 (LEO) 卫星服务，厂商宣称可实现覆盖两极的全球覆盖，在狂风暴雨和降雨衰减中依然稳定可靠。",
       "tldr": "Iridium Certus 充当远洋船舶和航空器的关键任务 L 波段安全与遥测链路。",
       "highlights": [
-        "100% 全球极地覆盖",
+        "全球覆盖（厂商宣称）",
         "抗风暴 L 波段",
         "GMDSS 海上安全"
       ],
@@ -3036,7 +3036,7 @@
       "economicImpact": "保证了商业航运船队和航空业不可中断的安全通信与追踪。",
       "pros": [
         "与 Ku/Ka 波段天线不同，它不受热带强风暴的影响",
-        "实现真正 100% 的地球覆盖，包括极地航线"
+        "厂商宣称覆盖全球，包括极地航线"
       ],
       "considerations": [
         "适度的 kbps 带宽更适合语音/物联网，而非视频流",
@@ -4275,9 +4275,9 @@
       "originCountry": "美国",
       "priceNote": "1:1 美元/欧元铸造/赎回与开发者钱包 API（2026年12月）",
       "shortDesc": "全额储备的数字美元（USDC）和欧元（EURC）支付通道，支持跨链传输协议（CCTP）和可编程钱包。",
-      "tldr": "Circle 凭借经审计的 100% 现金/国债储备支持，实现 24/7 全天候、秒级全球 B2B 结算以及嵌入式 Web3 钱包。",
+      "tldr": "Circle 据 Circle 公布的储备证明，以现金和短期美国国债储备为支持，实现 24/7 全天候、秒级全球 B2B 结算以及嵌入式 Web3 钱包。",
       "highlights": [
-        "100% 储备",
+        "足额储备（据 Circle）",
         "符合欧盟 MiCA 标准",
         "跨链 CCTP"
       ],
@@ -4903,10 +4903,10 @@
       "title": "Salesforce & Agentforce (企业级 CRM 与自主 AI 智能体)",
       "originCountry": "美国",
       "priceNote": "$25–$330/用户/月及 Agentforce 交互计费 (2026年12月)",
-      "shortDesc": "世界领先的企业级 CRM，集成 Data Cloud 和 Agentforce 自主 AI 智能体，赋能销售、服务和营销。",
+      "shortDesc": "企业级 CRM，集成 Data Cloud 和 Agentforce 自主 AI 智能体，赋能销售、服务和营销。",
       "tldr": "Salesforce Agentforce 将统一的客户 360 记录与用于服务和销售的低代码自主 AI 智能体相结合。",
       "highlights": [
-        "全球排名第一的 CRM",
+        "企业级 CRM",
         "自主 Agentforce 智能体",
         "数据云 360"
       ],
@@ -4943,7 +4943,7 @@
       "shortDesc": "统一的企业工作流平台，可自动处理 IT 服务管理 (ITSM)、安全运营、HR 入职和资产治理。",
       "tldr": "ServiceNow 作为财富 500 强中 85% 企业的 IT、HR 和安全运营的企业工作流编排支柱。",
       "highlights": [
-        "全球排名第一的 ITSM",
+        "ITSM 平台",
         "Now Assist AI",
         "统一的 CMDB"
       ],
@@ -5236,7 +5236,7 @@
       "title": "Verra VCS & 数字 MRV (全球碳信用标准与注册表)",
       "originCountry": "美国 / 全球",
       "priceNote": "公共注册表免费，按每吨信用额度签发/注销收费（2026 年 12 月）",
-      "shortDesc": "全球最大的自愿碳市场标准 (VCS)，正在向自动化的数字 MRV (dMRV) 以及代币化/可互操作的注册表 API 过渡。",
+      "shortDesc": "自愿碳市场的主要标准之一 (VCS)，正在向自动化的数字 MRV (dMRV) 以及代币化/可互操作的注册表 API 过渡。",
       "tldr": "Verra VCS 统管着全球自愿碳信用额度的最大份额，通过自动化的数字 MRV 使核查过程现代化。",
       "highlights": [
         "领先的 VCS 标准",
@@ -6328,7 +6328,7 @@
       ],
       "economicImpact": "Prevents credential stuffing and leaked `.env` API keys across distributed engineering and business teams.",
       "pros": [
-        "Best-in-class UX drives near-100% employee adoption",
+        "精致的用户体验有助于提高员工采用率",
         "Developer CLI injects secrets into local shells without plaintext `.env`"
       ],
       "considerations": [
