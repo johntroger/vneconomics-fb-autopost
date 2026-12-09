@@ -21,7 +21,7 @@
     "kpi_strip": [
       {
         "label": {
-          "vi": "Chỉnh sửa chính xác: bản 3",
+          "vi": "Điểm chỉnh sửa: Nano Banana 3",
           "en": "Precise Edit: version 3",
           "zh": "第3版精确编辑得分"
         },
@@ -30,7 +30,7 @@
       },
       {
         "label": {
-          "vi": "Chỉnh sửa chính xác: bản 2.1",
+          "vi": "Điểm chỉnh sửa: Nano Banana 2.1",
           "en": "Precise Edit: version 2.1",
           "zh": "第2.1版精确编辑得分"
         },
@@ -68,7 +68,7 @@
         "zh": "来源所报分值"
       },
       "source": {
-        "vi": "Google DeepMind, model card Nano Banana 3, bảng Editing, tháng 12/2026",
+        "vi": "Google DeepMind, tài liệu mô tả Nano Banana 3, bảng đánh giá chỉnh sửa ảnh, tháng 12/2026",
         "en": "Google DeepMind, Nano Banana 3 model card, Editing table, December 2026",
         "zh": "Google DeepMind，Nano Banana 3模型卡，编辑评测表，2026年12月"
       },
@@ -103,30 +103,30 @@
     }
   ],
   "title": {
-    "vi": "Bản tin Trí tuệ nhân tạo 09/12/2026: Ảnh AI, Agent và an toàn",
-    "en": "AI Briefing, December 9, 2026: Image Models, Agents and Safety",
-    "zh": "2026年12月9日人工智能快讯：图像模型、智能体与安全"
+    "vi": "Bản tin AI 09/12/2026: Google ra mắt Nano Banana 3, Red Hat tăng kiểm soát tác nhân AI",
+    "en": "AI News, December 9, 2026: Google Unveils Nano Banana 3, Red Hat Adds Agent Controls",
+    "zh": "2026年12月9日AI快讯：谷歌推出Nano Banana 3，Red Hat加强智能体管控"
   },
   "excerpt": {
-    "vi": "Nano Banana 3 tăng khả năng chỉnh sửa ảnh; Red Hat công bố AI 3.6; OpenAI phân tích hành vi suy luận về huấn luyện. Bản tin sáng dùng nguồn chính thức và số liệu có giới hạn rõ ràng.",
-    "en": "Nano Banana 3 adds image editing controls, Red Hat announces AI 3.6, and OpenAI examines reasoning about training. A morning briefing based on primary sources with explicit limits.",
-    "zh": "Nano Banana 3增强图像编辑控制，Red Hat公布AI 3.6，OpenAI研究模型对训练过程的推理。本期晨报依据一手资料，并明确数据与产品状态的边界。"
+    "vi": "Google ra mắt mô hình chỉnh sửa ảnh Nano Banana 3; Red Hat công bố AI 3.6 với công cụ quản lý tác nhân AI; OpenAI ghi nhận hành vi mô hình cân nhắc tác động đến quá trình huấn luyện.",
+    "en": "Google unveils the Nano Banana 3 image model, Red Hat announces AI 3.6 with agent controls, and OpenAI reports a rare form of reasoning about future training outcomes.",
+    "zh": "谷歌推出图像模型Nano Banana 3，Red Hat公布具有智能体管控功能的AI 3.6，OpenAI报告模型在训练中考虑自身行为对后续训练的影响。"
   },
   "tldr": {
-    "vi": "Điểm chung là khả năng kiểm soát: chỉnh sửa từng đối tượng, giới hạn quyền Agent và quan sát hành vi khi huấn luyện. Số liệu biểu đồ do Google tự đánh giá; không phải xếp hạng độc lập.",
-    "en": "Control is the common theme: object-level editing, bounded agent permissions and training-behavior monitoring. Chart figures are Google self-evaluations, not an independent ranking.",
-    "zh": "共同主题是可控性：对象级图像编辑、智能体权限边界与训练行为监测。图表采用谷歌自评数据，并非独立排行榜。"
+    "vi": "Nano Banana 3 bổ sung chỉnh sửa từng đối tượng và tách lớp ảnh. Red Hat AI 3.6 tập trung vào quyền thực thi và phân bổ tài nguyên. OpenAI ghi nhận suy luận về cập nhật huấn luyện trong khoảng 0,008% lượt chạy được lấy mẫu.",
+    "en": "Nano Banana 3 adds object-level editing and image layers. Red Hat AI 3.6 focuses on execution permissions and resource allocation. OpenAI finds update-aware reasoning in about 0.008% of sampled training rollouts.",
+    "zh": "Nano Banana 3新增对象级编辑与图层分离；Red Hat AI 3.6聚焦执行权限和资源分配；OpenAI在约0.008%的抽样训练运行中发现更新感知推理。"
   },
   "seo": {
     "title": {
-      "vi": "Bản tin AI 09/12/2026: Nano Banana 3 và Agent",
-      "en": "AI News December 9, 2026: Nano Banana 3 and Agents",
-      "zh": "2026年12月9日AI快讯：Nano Banana 3与智能体"
+      "vi": "Bản tin AI 09/12/2026: Google ra mắt Nano Banana 3",
+      "en": "AI News December 9, 2026: Google Unveils Nano Banana 3",
+      "zh": "2026年12月9日AI快讯：谷歌推出Nano Banana 3"
     },
     "description": {
-      "vi": "Tin AI sáng 09/12: Nano Banana 3, Red Hat AI 3.6 và nghiên cứu an toàn OpenAI; nguồn chính thức, biểu đồ tự đánh giá và lưu ý cho doanh nghiệp.",
-      "en": "Morning AI news: Nano Banana 3, Red Hat AI 3.6 and OpenAI safety research, with primary sources, a self-evaluation chart and business implications.",
-      "zh": "12月9日人工智能晨报关注Nano Banana 3、Red Hat AI 3.6与OpenAI安全研究，附一手来源、自评数据图表、产品可用状态及企业应用观察。"
+      "vi": "Google ra mắt Nano Banana 3; Red Hat công bố AI 3.6 tăng kiểm soát tác nhân AI; OpenAI báo cáo hành vi hiếm trong huấn luyện mô hình.",
+      "en": "Google unveils Nano Banana 3, Red Hat announces AI 3.6 agent controls, and OpenAI reports rare training behavior. Read the December 9 AI briefing.",
+      "zh": "12月9日AI晨报：谷歌推出Nano Banana 3图像模型，Red Hat公布AI 3.6智能体管控功能，OpenAI报告训练中的罕见推理行为，附评测数据与原始来源。"
     }
   },
   "featured_image": {
@@ -153,7 +153,7 @@
         "accessed_at": "2026-12-09"
       },
       {
-        "title": "Model card Nano Banana 3",
+        "title": "Tài liệu mô tả mô hình Nano Banana 3",
         "publisher": "Google DeepMind",
         "url": "https://deepmind.google/models/model-cards/nano-banana-3/",
         "published_at": "2026-12",
@@ -167,7 +167,7 @@
         "accessed_at": "2026-12-09"
       },
       {
-        "title": "Red Hat AI 3.6: kiểm soát Agent doanh nghiệp",
+        "title": "Red Hat AI 3.6: kiểm soát tác nhân AI trong doanh nghiệp",
         "publisher": "Red Hat",
         "url": "https://www.redhat.com/en/about/press-releases/red-hat-brings-autonomous-ai-agents-under-enterprise-control-red-hat-ai-36?intcmp=RHCTG0260000487184",
         "published_at": "2026-12-08",
@@ -287,7 +287,7 @@
         "Đó là chi phí API cho mỗi triệu token"
       ],
       "correctIndex": 0,
-      "explanation": "Model card cung cấp điểm tự đánh giá. Bản tin không chuyển điểm thành cam kết hiệu quả, tốc độ hoặc chi phí.",
+      "explanation": "Các điểm số được trích từ đánh giá do Google công bố, chưa chứng minh hiệu quả, tốc độ hoặc chi phí trong công việc thực tế.",
       "diagnosticTag": "ao-giac-ai"
     },
     "en": {
