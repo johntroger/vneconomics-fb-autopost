@@ -1560,7 +1560,7 @@
     "markforged-mark-two": {
       "title": "Markforged Mark Two（连续碳纤维 3D 打印机）",
       "originCountry": "美国",
-      "priceNote": "约 18,000 美元起（截至 2026 年 12 月发布时的参考价格）",
+      "priceNote": "请联系厂商或经销商（官方页面未标价，2026年12月9日核查）",
       "shortDesc": "工业级复合材料打印机，用连续碳纤维或凯夫拉增强 Onyx 尼龙，以达到铝合金级别的强度。",
       "tldr": "Markforged Mark Two 能够打印出具备连续纤维强度、可媲美 6061 铝合金的终端工厂夹具、机器人抓手和工装。",
       "highlights": [
@@ -1638,7 +1638,7 @@
     "meta-quest-3": {
       "title": "Meta Quest 3（主流混合现实头显）",
       "originCountry": "美国",
-      "priceNote": "约 499 美元（截至 2026 年 12 月发布时的参考价格）",
+      "priceNote": "$599.99，512GB 版（Meta 美国官方商店价格，2026年12月9日核查）",
       "shortDesc": "由第二代骁龙 XR2（Snapdragon XR2 Gen 2）驱动的独立混合现实头显，配备薄饼（Pancake）透镜和全彩透视功能。",
       "tldr": "Meta Quest 3 是用于企业培训、虚拟课堂和 3D 协作最具性价比的独立 XR 头显。",
       "highlights": [
@@ -1679,7 +1679,7 @@
     "raspberry-pi-ai-kit-hailo8l": {
       "title": "树莓派 AI 套件（Hailo-8L 13 TOPS 加速器）",
       "originCountry": "英国 / 以色列",
-      "priceNote": "约 70 美元（截至 2026 年 12 月 AI 套件发布时的参考价格）",
+      "priceNote": "据树莓派官方，该产品已停产，推荐改用 AI HAT+（2026年12月9日核查）",
       "shortDesc": "官方 M.2 HAT+ 捆绑包，搭载 13 TOPS Hailo-8L NPU，用于树莓派 5 上的实时计算机视觉。",
       "tldr": "树莓派 AI 套件将 13 TOPS 的实时视觉推理带入了功耗低于 10W 的 80 美元单板计算机（SBC），适用于智能零售和工厂质量保证（QA）。",
       "highlights": [
@@ -3533,7 +3533,7 @@
     "withings-body-scan": {
       "title": "Withings Body Scan（带 6 导联心电图的联网健康秤）",
       "originCountry": "法国",
-      "priceNote": "约 399 美元（2026年12月发布时参考价）",
+      "priceNote": "$499.95（Withings 美国官网促销价，2026年12月9日核查）",
       "shortDesc": "配备可伸缩手柄的智能健康秤，可测量 6 导联心电图（ECG）、节段性身体成分、血管年龄及神经健康状况。",
       "tldr": "Withings Body Scan 可在 90 秒内筛查房颤（AFib）、血管年龄以及节段性肌肉/脂肪平衡状况。",
       "highlights": [
@@ -3644,7 +3644,7 @@
     "alivecor-kardiamobile-6l": {
       "title": "AliveCor KardiaMobile 6L (便携式 6 导联个人心电图仪)",
       "originCountry": "美国",
-      "priceNote": "~$129 (2026年12月发布时参考价)",
+      "priceNote": "KardiaMobile 6L Max 售价 $149，含一年 KardiaCare（Kardia 美国官网，2026年12月9日核查）",
       "shortDesc": "袖珍型 FDA 认证的 6 导联心电图记录仪，通过手指和膝盖/脚踝在 30 秒内捕捉临床级心律条带。",
       "tldr": "KardiaMobile 6L 为心脏病患者和远程医疗医生提供随时随地、30 秒内完成的即时 6 导联心电图数据。",
       "highlights": [
@@ -3977,7 +3977,7 @@
     "lenovo-thinkstation-px": {
       "title": "联想 ThinkStation PX（双 CPU 4-GPU AI 工作站）",
       "originCountry": "全球",
-      "priceNote": "约 $6,500+ 起（根据配置浮动，2026年12月参考）",
+      "priceNote": "基础定制配置约 $17,508 起（联想美国官网数据，随配置变化，2026年12月9日核查）",
       "shortDesc": "与阿斯顿马丁联合设计的旗舰工作站，支持双至强 CPU（120 核）、4TB DDR5 内存以及最多 4× NVIDIA RTX 6000 Ada。",
       "tldr": "联想 ThinkStation PX 将数据中心级别的 4-GPU 计算能力带入了可转换的桌面/4U 机架工作站中。",
       "highlights": [
