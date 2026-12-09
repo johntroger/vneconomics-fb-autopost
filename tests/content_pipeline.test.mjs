@@ -27,8 +27,8 @@ const quiet = (fn) => {
   try { return fn(); } finally { console.log = l; }
 };
 
-test('six pillar slugs match migrations', () => {
-  assert.deepEqual(Object.keys(PILLARS), ['kinh-te-so', 'blockchain-tai-san-so', 'ai-cong-nghe', 'digital-marketing', 'nghien-cuu-khoa-hoc', 'tin-kinh-te-viet-nam']);
+test('seven pillar slugs match migrations', () => {
+  assert.deepEqual(Object.keys(PILLARS), ['kinh-te-so', 'blockchain-tai-san-so', 'ai-cong-nghe', 'digital-marketing', 'nghien-cuu-khoa-hoc', 'tin-kinh-te-viet-nam', 'tin-tai-san-so']);
 });
 
 test('sample package is valid across all 3 languages (vi, en, zh)', () => {
@@ -138,4 +138,55 @@ test('Vietnam Economic News rejects missing chart anchor or mismatched values le
   meta.charts[0].series[0].values.pop();
   fs.writeFileSync(mp, JSON.stringify(meta));
   assert.equal(quiet(() => main([`--root=${tmp2}`, '--check'])), 1);
+});
+
+const DA_NEWS_SAMPLE = 'mau-tin-tai-san-so-template';
+
+function sandboxDaNews(status) {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'vne-danews-'));
+  fs.cpSync(path.join(ROOT, 'content', 'incoming', DA_NEWS_SAMPLE), path.join(tmp, 'content', 'incoming', DA_NEWS_SAMPLE), { recursive: true });
+  fs.mkdirSync(path.join(tmp, 'src', 'data'), { recursive: true });
+  for (const f of ['catalog.json', 'catalog.en.json', 'catalog.zh.json']) {
+    fs.writeFileSync(path.join(tmp, 'src', 'data', f), JSON.stringify({ posts: [] }));
+  }
+  const mp = path.join(tmp, 'content', 'incoming', DA_NEWS_SAMPLE, 'meta.json');
+  const meta = JSON.parse(fs.readFileSync(mp, 'utf8'));
+  meta.status = status;
+  fs.writeFileSync(mp, JSON.stringify(meta));
+  return tmp;
+}
+
+test('Digital Asset News template validates news_meta, charts and emits chart fallback tables', () => {
+  const r = loadPackage(path.join(ROOT, 'content', 'incoming', DA_NEWS_SAMPLE), DA_NEWS_SAMPLE);
+  assert.deepEqual(r.errors, []);
+
+  const tmp = sandboxDaNews('ready');
+  const emit = path.join(tmp, 'import.json');
+  assert.equal(quiet(() => main([`--root=${tmp}`, '--apply', `--emit-import=${emit}`])), 0);
+  const viJson = JSON.parse(fs.readFileSync(path.join(tmp, 'public/posts-content', `${DA_NEWS_SAMPLE}.json`), 'utf8'));
+  assert.equal(viJson.news_meta.cadence, 'daily');
+  assert.equal(viJson.charts.length, 1);
+  assert.match(viJson.content_html, /<table class="vne-chart-data">/);
+  const catZh = JSON.parse(fs.readFileSync(path.join(tmp, 'src/data/catalog.zh.json'), 'utf8'));
+  assert.equal(catZh.posts[0].pillar_slug, 'tin-tai-san-so');
+  assert.equal(catZh.posts[0].news_meta.chart_count, 1);
+});
+
+test('Digital Asset News rejects VN macro focus tags and allows same period_key across different pillars', () => {
+  const tmp1 = sandboxDaNews('ready');
+  const mp1 = path.join(tmp1, 'content/incoming', DA_NEWS_SAMPLE, 'meta.json');
+  const meta1 = JSON.parse(fs.readFileSync(mp1, 'utf8'));
+  meta1.news_meta.focus_tags = ['vi-mo-gdp'];
+  fs.writeFileSync(mp1, JSON.stringify(meta1));
+  assert.equal(quiet(() => main([`--root=${tmp1}`, '--check'])), 1);
+
+  // Same cadence+period_key in both tin-kinh-te-viet-nam and tin-tai-san-so should succeed
+  const tmp2 = sandboxDaNews('ready');
+  fs.cpSync(path.join(ROOT, 'content', 'incoming', VN_NEWS_SAMPLE), path.join(tmp2, 'content', 'incoming', VN_NEWS_SAMPLE), { recursive: true });
+  const mpVn = path.join(tmp2, 'content/incoming', VN_NEWS_SAMPLE, 'meta.json');
+  const metaVn = JSON.parse(fs.readFileSync(mpVn, 'utf8'));
+  metaVn.status = 'ready';
+  metaVn.news_meta.period_key = '2026-12-09';
+  fs.writeFileSync(mpVn, JSON.stringify(metaVn));
+  assert.equal(quiet(() => main([`--root=${tmp2}`, '--check'])), 0);
 });

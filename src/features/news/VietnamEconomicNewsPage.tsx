@@ -5,7 +5,7 @@ import { getPosts, resolveMediaUrl, type CatalogPost } from '../../core/data/cat
 import { useTranslation } from '../../core/i18n/index.ts';
 import { tx } from '../../core/i18n/i18nService.ts';
 import { useSEO } from '../../core/seo/useSEO.ts';
-import type { NewsCadence, NewsFocusTag } from '../../core/types/index.ts';
+import type { NewsCadence, VnMacroFocusTag } from '../../core/types/index.ts';
 import { LeftSidebarShell, type SidebarNavGroup } from '../../core/ui/LeftSidebarShell.tsx';
 
 const CADENCE_META: Record<
@@ -54,7 +54,7 @@ const CADENCE_META: Record<
   },
 };
 
-const FOCUS_TAG_LABELS: Record<NewsFocusTag, { color: string; vi: string; en: string; zh: string }> = {
+const FOCUS_TAG_LABELS: Record<VnMacroFocusTag, { color: string; vi: string; en: string; zh: string }> = {
   'vi-mo-gdp': { color: '#146EBE', vi: 'Tăng trưởng & GDP', en: 'GDP & Growth', zh: '增长与 GDP' },
   'tien-te-ngan-hang': { color: '#0F766E', vi: 'Tiền tệ & Ngân hàng', en: 'Monetary & Banking', zh: '货币与银行' },
   'lam-phat-gia-ca': { color: '#DC2626', vi: 'Lạm phát & Giá cả', en: 'Inflation & Prices', zh: '通胀与物价' },
@@ -72,7 +72,7 @@ function getCadenceLabel(cadence: NewsCadence, short = false): string {
 export const VietnamEconomicNewsPage: React.FC<{ cadenceFilter?: NewsCadence }> = ({ cadenceFilter }) => {
   const { lang } = useTranslation();
   const [query, setQuery] = useState('');
-  const [selectedTag, setSelectedTag] = useState<NewsFocusTag | 'all'>('all');
+  const [selectedTag, setSelectedTag] = useState<VnMacroFocusTag | 'all'>('all');
   const [selectedYear, setSelectedYear] = useState<string>('all');
 
   const allNewsPosts = useMemo(() => {
@@ -155,11 +155,14 @@ export const VietnamEconomicNewsPage: React.FC<{ cadenceFilter?: NewsCadence }> 
   }, [allNewsPosts]);
 
   const tagCounts = useMemo(() => {
-    const counts: Partial<Record<NewsFocusTag, number>> = {};
+    const counts: Partial<Record<VnMacroFocusTag, number>> = {};
     for (const p of allNewsPosts) {
       if (cadenceFilter && p.news_meta?.cadence !== cadenceFilter) continue;
       for (const t of p.news_meta?.focus_tags || []) {
-        counts[t] = (counts[t] || 0) + 1;
+        if (t in FOCUS_TAG_LABELS) {
+          const vt = t as VnMacroFocusTag;
+          counts[vt] = (counts[vt] || 0) + 1;
+        }
       }
     }
     return counts;
@@ -221,7 +224,7 @@ export const VietnamEconomicNewsPage: React.FC<{ cadenceFilter?: NewsCadence }> 
           accentColor: '#64748B',
           active: selectedTag === 'all',
         },
-        ...(Object.keys(FOCUS_TAG_LABELS) as NewsFocusTag[]).map((tag) => ({
+        ...(Object.keys(FOCUS_TAG_LABELS) as VnMacroFocusTag[]).map((tag) => ({
           id: `tag-${tag}`,
           onClick: () => setSelectedTag(tag),
           title: tx(FOCUS_TAG_LABELS[tag]),

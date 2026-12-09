@@ -35,6 +35,7 @@ $allowedPillars = [
     'digital-marketing',
     'nghien-cuu-khoa-hoc',
     'tin-kinh-te-viet-nam',
+    'tin-tai-san-so',
 ];
 
 try {
@@ -44,7 +45,12 @@ try {
          'Tổng hợp và phân tích kinh tế vĩ mô Việt Nam theo Ngày, Tuần, Tháng, Năm.',
          'Tin tức Kinh tế Việt Nam — Tổng hợp Ngày, Tuần, Tháng, Năm | VNEconomics',
          'Chuyên mục Tin tức Kinh tế Việt Nam: tổng hợp diễn biến vĩ mô, tiền tệ, tỷ giá, thương mại, FDI và chính sách.',
-         '#DC2626', 6)"
+         '#DC2626', 6),
+        ('tin-tai-san-so', 'Bản tin Tài sản số', 'Tài sản số',
+         'Tổng hợp và phân tích thị trường tài sản số, dòng tiền ETF, on-chain, DeFi, RWA và pháp lý theo Ngày, Tuần, Tháng, Năm.',
+         'Bản tin Tài sản số — Tổng hợp Ngày, Tuần, Tháng, Năm | VNEconomics',
+         'Chuyên mục Bản tin Tài sản số: tổng hợp diễn biến BTC, ETH, dòng tiền ETF, on-chain, DeFi, stablecoin, RWA và pháp lý.',
+         '#0284C7', 7)"
     );
 } catch (Throwable $e) {}
 

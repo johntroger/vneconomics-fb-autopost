@@ -41,6 +41,9 @@ function resolveCategoryBadge(string $sourceSite, string $categorySlug, string $
     if ($slug === 'tin-kinh-te-viet-nam') {
         return '🇻🇳 [TIN KINH TẾ VIỆT NAM]';
     }
+    if ($slug === 'tin-tai-san-so') {
+        return '🪙 [BẢN TIN TÀI SẢN SỐ]';
+    }
     if (strpos($slug, 'blockchain') !== false || strpos($slug, 'ai') !== false || strpos($slug, 'data') !== false || strpos($slug, 'cong-nghe') !== false) {
         return '⚙️ [CÔNG NGHỆ & VẬN HÀNH]';
     }

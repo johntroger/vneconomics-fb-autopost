@@ -45,6 +45,7 @@ export function getPracticeDomainLabel(domain: PracticeDomain, lang: SupportedLa
     'digital-marketing': { vi: 'Digital Marketing', en: 'Digital Marketing', zh: '数字营销' },
     'nghien-cuu-khoa-hoc': { vi: 'Nghiên cứu Khoa học', en: 'Academic Research', zh: '学术科研' },
     'tin-kinh-te-viet-nam': { vi: 'Tin Kinh tế Việt Nam', en: 'Vietnam Economic News', zh: '越南经济新闻' },
+    'tin-tai-san-so': { vi: 'Bản tin Tài sản số', en: 'Digital Asset News', zh: '数字资产快讯' },
   };
   return labels[domain]?.[lang] || domain;
 }

@@ -1,0 +1,14 @@
+<h2>1. Key Digital Asset Market Highlights</h2>
+<p>This template package illustrates how to structure a <strong>Digital Asset News</strong> briefing across four reporting cadences: Daily, Weekly, Monthly, and Annual. Core market indicators including Bitcoin and Ethereum price action, total cryptocurrency market capitalization, Spot ETF net inflows, stablecoin supply, and on-chain DeFi total value locked (TVL) are standardized inside <code>news_meta.kpi_strip</code> and <code>charts[]</code> for consistent cross-period comparison.</p>
+
+<h2>2. Bitcoin Price and Spot ETF Flow Dynamics</h2>
+<p>The interactive chart below is rendered automatically from the declarative JSON specification in <code>meta.json</code> via the anchor tag <code>&lt;figure data-vne-chart="mau-gia-btc-va-dong-tien-etf"&gt;&lt;/figure&gt;</code>, ensuring full data parity across Vietnamese, English, and Simplified Chinese editions while generating semantic HTML fallback tables for search engines and AI crawlers.</p>
+
+<figure data-vne-chart="mau-gia-btc-va-dong-tien-etf"></figure>
+
+<h2>3. Operational Notes for Codex</h2>
+<ul>
+  <li>Set <code>pillar_slug: "tin-tai-san-so"</code> and select 1–4 valid digital asset <code>focus_tags</code>.</li>
+  <li>Enforce one <code>ready</code> package per <code>(cadence, period_key)</code> pair within this pillar.</li>
+  <li>Run <code>node scripts/publish-incoming.mjs --check --include-drafts</code> before marking a package as <code>ready</code>.</li>
+</ul>

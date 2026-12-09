@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "slug": "mau-tin-tai-san-so-template",
+  "pillar_slug": "tin-tai-san-so",
+  "published_at": "2026-12-09T09:00:00+07:00",
+  "reading_minutes": 4,
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-09",
+    "period_range": {
+      "from": "2026-12-09",
+      "to": "2026-12-09"
+    },
+    "focus_tags": ["thi-truong-btc-eth", "etf-dong-tien-to-chuc"],
+    "kpi_strip": [
+      {
+        "label": { "vi": "Giá Bitcoin (BTC)", "en": "Bitcoin (BTC) Price", "zh": "比特币 (BTC) 价格" },
+        "value": "$98,450",
+        "change": { "vi": "+2.4% (24h)", "en": "+2.4% (24h)", "zh": "+2.4% (24小时)" },
+        "trend": "up"
+      },
+      {
+        "label": { "vi": "Dòng tiền BTC Spot ETF", "en": "BTC Spot ETF Net Flow", "zh": "BTC 现货 ETF 净流入" },
+        "value": "+$420M",
+        "change": { "vi": "Phiên gần nhất", "en": "Latest session", "zh": "最近交易日" },
+        "trend": "up"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "mau-gia-btc-va-dong-tien-etf",
+      "type": "combo",
+      "title": {
+        "vi": "Biểu đồ mẫu: Giá Bitcoin và Dòng tiền ròng Spot ETF (5 phiên)",
+        "en": "Sample Chart: Bitcoin Price and Spot ETF Net Flows (5 Sessions)",
+        "zh": "示例图表：比特币价格与现货 ETF 净流入（5 个交易日）"
+      },
+      "subtitle": {
+        "vi": "Dữ liệu minh họa cấu trúc JSON 2 trục Y dành cho Codex",
+        "en": "Illustrative dual-axis JSON chart specification for Codex",
+        "zh": "面向 Codex 的双 Y 轴 JSON 图表规范示例"
+      },
+      "unit": { "vi": "USD / Triệu USD", "en": "USD / $M", "zh": "美元 / 百万美元" },
+      "x_labels": {
+        "vi": ["T2", "T3", "T4", "T5", "T6"],
+        "en": ["Mon", "Tue", "Wed", "Thu", "Fri"],
+        "zh": ["周一", "周二", "周三", "周四", "周五"]
+      },
+      "series": [
+        {
+          "name": { "vi": "Dòng tiền ETF ròng ($M)", "en": "Spot ETF Net Flow ($M)", "zh": "现货 ETF 净流入（百万美元）" },
+          "style": "bar",
+          "axis": "left",
+          "values": [185, 240, -65, 310, 420]
+        },
+        {
+          "name": { "vi": "Giá BTC ($)", "en": "BTC Price ($)", "zh": "BTC 价格（美元）" },
+          "style": "line",
+          "axis": "right",
+          "values": [95200, 96100, 95400, 97300, 98450]
+        }
+      ],
+      "source": {
+        "vi": "CoinGecko & Farside Investors (dữ liệu mẫu)",
+        "en": "CoinGecko & Farside Investors (sample data)",
+        "zh": "CoinGecko 与 Farside Investors（示例数据）"
+      },
+      "as_of": "2026-12-09"
+    }
+  ],
+  "title": {
+    "vi": "Bài mẫu Bản tin Tài sản số: Khung chuẩn biểu đồ và KPI thị trường",
+    "en": "Digital Asset News Sample: Standardized Chart and Market KPI Framework",
+    "zh": "数字资产快讯示例：标准化图表与市场 KPI 框架"
+  },
+  "excerpt": {
+    "vi": "Gói bài mẫu minh họa cấu trúc news_meta, dải chỉ số KPI và biểu đồ khai báo JSON dành cho chuyên mục Bản tin Tài sản số.",
+    "en": "Sample content package demonstrating news_meta, market KPI strip, and declarative JSON charts for Digital Asset News.",
+    "zh": "展示数字资产快讯栏目 news_meta、市场 KPI 指标带及声明式 JSON 图表结构的示例数据包。"
+  },
+  "tldr": {
+    "vi": "Mỗi bản tin Tài sản số gồm khối news_meta định danh chu kỳ (Ngày/Tuần/Tháng/Năm), dải KPI nổi bật và thẻ neo biểu đồ JSON đa ngôn ngữ.",
+    "en": "Each Digital Asset News briefing combines a cadence-tagged news_meta block, headline KPI strip, and multilingual declarative JSON charts.",
+    "zh": "每期数字资产快讯均包含周期标识 news_meta、核心 KPI 指标带及多语言声明式 JSON 图表。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Bài mẫu Bản tin Tài sản số | VNEconomics",
+      "en": "Digital Asset News Template | VNEconomics",
+      "zh": "数字资产快讯标准模板 | VNEconomics"
+    },
+    "description": {
+      "vi": "Tài liệu mẫu hướng dẫn cấu trúc bài tổng hợp Bản tin Tài sản số theo Ngày, Tuần, Tháng, Năm kèm biểu đồ tương tác.",
+      "en": "Reference template for Daily, Weekly, Monthly, and Annual Digital Asset News briefings with interactive charts.",
+      "zh": "附带交互式图表的数字资产快讯日、周、月、年汇总报告标准模板。"
+    }
+  },
+  "featured_image": {
+    "file": "mau-tin-tai-san-so-template-cover.png",
+    "alt": {
+      "vi": "Ảnh minh họa bản tin tài sản số chuẩn VNEconomics.",
+      "en": "Illustration for standardized Digital Asset News briefing.",
+      "zh": "标准化数字资产快讯简报插图。"
+    },
+    "caption": {
+      "vi": "Ảnh minh họa mẫu. Nguồn: VNEconomics.",
+      "en": "Sample illustration. Source: VNEconomics.",
+      "zh": "示例插图。来源：VNEconomics。"
+    }
+  },
+  "images": [],
+  "citations": {
+    "vi": [
+      {
+        "title": "Dữ liệu vốn hóa và giá thị trường tài sản số",
+        "publisher": "CoinGecko",
+        "url": "https://www.coingecko.com/",
+        "published_at": "2026-12-09",
+        "accessed_at": "2026-12-09"
+      }
+    ],
+    "en": [
+      {
+        "title": "Digital Asset Market Capitalization and Price Data",
+        "publisher": "CoinGecko",
+        "url": "https://www.coingecko.com/",
+        "published_at": "2026-12-09",
+        "accessed_at": "2026-12-09"
+      }
+    ],
+    "zh": [
+      {
+        "title": "数字资产市值与市场价格数据",
+        "publisher": "CoinGecko",
+        "url": "https://www.coingecko.com/",
+        "published_at": "2026-12-09",
+        "accessed_at": "2026-12-09"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Trong quy chuẩn Bản tin Tài sản số, biểu đồ số liệu được Codex cung cấp dưới dạng nào?",
+      "options": [
+        "Nhúng thẻ <script> trực tiếp vào HTML",
+        "Khai báo số liệu JSON trong meta.charts[] kèm thẻ neo <figure data-vne-chart>",
+        "Xuất ảnh tĩnh có chữ tiếng Việt dùng chung cho cả 3 ngôn ngữ",
+        "Không sử dụng biểu đồ trong bài phân tích"
+      ],
+      "correctIndex": 1,
+      "explanation": "Khai báo JSON giúp giao diện tự vẽ biểu đồ SVG tương tác đa ngôn ngữ và tự sinh bảng HTML cho SEO/SSR.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "Under the Digital Asset News specification, how should Codex provide statistical charts?",
+      "options": [
+        "Embed inline <script> tags directly inside HTML",
+        "Declare structured data in meta.charts[] with a <figure data-vne-chart> anchor",
+        "Export static Vietnamese-labeled PNG charts for all three languages",
+        "Omit statistical charts from digital asset briefings"
+      ],
+      "correctIndex": 1,
+      "explanation": "Declarative JSON charts allow the platform to render interactive SVG visuals in VI/EN/ZH and emit semantic HTML tables for SEO.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "根据数字资产快讯规范，Codex 应以何种方式提供统计图表？",
+      "options": [
+        "直接在 HTML 中嵌入 <script> 标签",
+        "在 meta.charts[] 中声明结构化数据并配合 <figure data-vne-chart> 锚点",
+        "导出带越南语文字的静态图片供三种语言共用",
+        "不在数字资产简报中使用图表"
+      ],
+      "correctIndex": 1,
+      "explanation": "声明式 JSON 图表支持三语交互式 SVG 渲染，并自动生成供搜索引擎读取的语义化数据表。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

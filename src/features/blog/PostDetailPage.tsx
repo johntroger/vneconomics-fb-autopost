@@ -531,8 +531,10 @@ export const PostDetailPage: React.FC = () => {
   const apaCitation = `${post.author_name} (${post.published_at.slice(0, 4)}). ${post.title}. VNEconomics. https://vneconomics.com/${post.slug}/`;
   const related = getPosts(post.pillar_slug, lang).filter((p) => p.slug !== post.slug).slice(0, 3);
   const periodSiblings = (() => {
-    if (post.pillar_slug !== 'tin-kinh-te-viet-nam' || !articleNewsMeta?.cadence) return { prev: undefined, next: undefined };
-    const sameCadence = getPosts('tin-kinh-te-viet-nam', lang)
+    if ((post.pillar_slug !== 'tin-kinh-te-viet-nam' && post.pillar_slug !== 'tin-tai-san-so') || !articleNewsMeta?.cadence) {
+      return { prev: undefined, next: undefined };
+    }
+    const sameCadence = getPosts(post.pillar_slug, lang)
       .filter((p) => p.news_meta?.cadence === articleNewsMeta.cadence)
       .sort((a, b) => (a.news_meta?.period_key || a.published_at).localeCompare(b.news_meta?.period_key || b.published_at));
     const idx = sameCadence.findIndex((p) => p.slug === post.slug);

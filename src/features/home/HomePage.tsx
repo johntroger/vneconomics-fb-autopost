@@ -52,6 +52,7 @@ export const HomePage: React.FC = () => {
   const { lang, isEn, isZh, t } = useTranslation();
   const [globalQuery, setGlobalQuery] = useState('');
   const [selectedPillarFilter, setSelectedPillarFilter] = useState<string>('all');
+  const [heroNewsTab, setHeroNewsTab] = useState<'vn' | 'digital'>('vn');
 
   const { bundle, wsConnected } = useHomeLiveMarket();
 
@@ -65,6 +66,13 @@ export const HomePage: React.FC = () => {
   const vnEconomicNewsPosts = useMemo(
     () =>
       [...getPosts('tin-kinh-te-viet-nam', lang)]
+        .sort((a, b) => b.published_at.localeCompare(a.published_at))
+        .slice(0, 3),
+    [lang],
+  );
+  const digitalAssetNewsPosts = useMemo(
+    () =>
+      [...getPosts('tin-tai-san-so', lang)]
         .sort((a, b) => b.published_at.localeCompare(a.published_at))
         .slice(0, 3),
     [lang],
@@ -757,27 +765,40 @@ export const HomePage: React.FC = () => {
               </Link>
             </div>
 
-            {/* Vietnam Economic News — Editorial Hero Digest Box */}
+            {/* Vietnam Economic News & Digital Asset News — Editorial Hero Digest Box */}
             <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-4 sm:p-5 space-y-3.5 shadow-sm">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-paper-200 dark:border-ink-800 pb-2.5">
-                <div className="flex items-center gap-2">
-                  <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-500 opacity-75" />
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-rose-600" />
-                  </span>
-                  <h2 className="font-serif text-sm sm:text-base font-bold text-ink-950 dark:text-paper-50">
-                    {tx({
-                      vi: 'Tin Kinh tế Việt Nam',
-                      en: 'Vietnam Economic News',
-                      zh: '越南经济新闻',
-                    })}
-                  </h2>
-                  <span className="hidden sm:inline text-[11px] text-ink-500 dark:text-ink-400">
-                    · {tx({ vi: 'Vĩ mô & Thị trường', en: 'Macro & Markets', zh: '宏观与市场' })}
-                  </span>
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setHeroNewsTab('vn')}
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold transition-colors ${
+                      heroNewsTab === 'vn'
+                        ? 'bg-rose-500/10 text-rose-700 dark:text-rose-300 border border-rose-500/30'
+                        : 'text-ink-600 dark:text-ink-400 hover:bg-paper-100 dark:hover:bg-ink-800'
+                    }`}
+                  >
+                    <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-500 opacity-75" />
+                      <span className="relative inline-flex rounded-full h-2 w-2 bg-rose-600" />
+                    </span>
+                    <span>{tx({ vi: 'Tin Kinh tế Việt Nam', en: 'Vietnam Economic News', zh: '越南经济新闻' })}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setHeroNewsTab('digital')}
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold transition-colors ${
+                      heroNewsTab === 'digital'
+                        ? 'bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/30'
+                        : 'text-ink-600 dark:text-ink-400 hover:bg-paper-100 dark:hover:bg-ink-800'
+                    }`}
+                  >
+                    <span className="w-2 h-2 rounded-full bg-[#0284C7] shrink-0" />
+                    <span>{tx({ vi: 'Bản tin Tài sản số', en: 'Digital Asset News', zh: '数字资产快讯' })}</span>
+                  </button>
                 </div>
                 <Link
-                  to="/tin-kinh-te-viet-nam/"
+                  to={heroNewsTab === 'vn' ? '/tin-kinh-te-viet-nam/' : '/tin-tai-san-so/'}
                   className="inline-flex items-center gap-1 text-xs font-semibold text-editorial-teal hover:underline shrink-0"
                 >
                   <span>{tx({ vi: 'Xem chuyên mục', en: 'Open Desk', zh: '进入频道' })}</span>
@@ -785,136 +806,188 @@ export const HomePage: React.FC = () => {
                 </Link>
               </div>
 
-              {/* 4 Cadence Pills */}
-              <div className="flex flex-wrap items-center gap-1.5">
-                {[
-                  {
-                    to: '/tin-kinh-te-viet-nam/theo-ngay/',
-                    label: tx({ vi: 'Theo Ngày', en: 'Daily', zh: '每日' }),
-                    cls: 'bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/25 hover:bg-sky-500/20',
-                  },
-                  {
-                    to: '/tin-kinh-te-viet-nam/theo-tuan/',
-                    label: tx({ vi: 'Theo Tuần', en: 'Weekly', zh: '每周' }),
-                    cls: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/25 hover:bg-emerald-500/20',
-                  },
-                  {
-                    to: '/tin-kinh-te-viet-nam/theo-thang/',
-                    label: tx({ vi: 'Theo Tháng', en: 'Monthly', zh: '每月' }),
-                    cls: 'bg-violet-500/10 text-violet-700 dark:text-violet-300 border-violet-500/25 hover:bg-violet-500/20',
-                  },
-                  {
-                    to: '/tin-kinh-te-viet-nam/theo-nam/',
-                    label: tx({ vi: 'Theo Năm', en: 'Annual', zh: '年度' }),
-                    cls: 'bg-amber-500/10 text-amber-800 dark:text-amber-300 border-amber-500/25 hover:bg-amber-500/20',
-                  },
-                ].map((cad) => (
-                  <Link
-                    key={cad.to}
-                    to={cad.to}
-                    className={`px-2.5 py-1 rounded-lg border text-[11px] font-semibold transition-colors ${cad.cls}`}
-                  >
-                    {cad.label}
-                  </Link>
-                ))}
-              </div>
+              {(() => {
+                const isVn = heroNewsTab === 'vn';
+                const baseSlug = isVn ? '/tin-kinh-te-viet-nam' : '/tin-tai-san-so';
+                const activePosts = isVn ? vnEconomicNewsPosts : digitalAssetNewsPosts;
+                const fallbackBoxes = isVn
+                  ? [
+                      {
+                        to: '/tin-kinh-te-viet-nam/theo-ngay/',
+                        title: tx({ vi: 'Bản tin Kinh tế Ngày', en: 'Daily Market Brief', zh: '每日经济简报' }),
+                        desc: tx({
+                          vi: 'Tỷ giá, vàng SJC, lãi suất liên ngân hàng & dòng tiền phiên.',
+                          en: 'FX rates, SJC gold, interbank yields & session liquidity.',
+                          zh: '汇率、SJC 黄金、银行间利率与盘中资金流向。',
+                        }),
+                      },
+                      {
+                        to: '/tin-kinh-te-viet-nam/theo-tuan/',
+                        title: tx({ vi: 'Tổng hợp Kinh tế Tuần', en: 'Weekly Macro Digest', zh: '每周宏观综述' }),
+                        desc: tx({
+                          vi: 'Nhịp đập VN-Index, trái phiếu, xuất nhập khẩu & chính sách.',
+                          en: 'VN-Index pulse, bond yields, trade balance & policy shifts.',
+                          zh: 'VN-Index 走势、国债收益率、进出口与政策动向。',
+                        }),
+                      },
+                      {
+                        to: '/tin-kinh-te-viet-nam/theo-thang/',
+                        title: tx({ vi: 'Báo cáo Vĩ mô Tháng', en: 'Monthly Macro Report', zh: '月度宏观报告' }),
+                        desc: tx({
+                          vi: 'Chỉ số CPI, tăng trưởng tín dụng, FDI & sản xuất công nghiệp.',
+                          en: 'CPI inflation, credit growth, FDI inflows & IIP output.',
+                          zh: 'CPI 通胀、信贷增速、FDI 外资与工业产出。',
+                        }),
+                      },
+                      {
+                        to: '/tin-kinh-te-viet-nam/theo-nam/',
+                        title: tx({ vi: 'Niên giám Kinh tế Năm', en: 'Annual Economic Yearbook', zh: '年度经济年鉴' }),
+                        desc: tx({
+                          vi: 'Toàn cảnh GDP, đầu tư công, chuyển đổi số & triển vọng.',
+                          en: 'Full-year GDP, public investment, digital shift & outlook.',
+                          zh: '全年 GDP、公共投资、数字化转型与宏观展望。',
+                        }),
+                      },
+                    ]
+                  : [
+                      {
+                        to: '/tin-tai-san-so/theo-ngay/',
+                        title: tx({ vi: 'Bản tin Tài sản số Ngày', en: 'Daily Digital Asset Brief', zh: '数字资产每日简报' }),
+                        desc: tx({
+                          vi: 'Biến động BTC/ETH, dòng tiền Spot ETF, thanh khoản stablecoin.',
+                          en: 'BTC/ETH moves, Spot ETF flows & stablecoin liquidity.',
+                          zh: 'BTC/ETH 走势、现货 ETF 资金流与稳定币流动性。',
+                        }),
+                      },
+                      {
+                        to: '/tin-tai-san-so/theo-tuan/',
+                        title: tx({ vi: 'Tổng hợp Tài sản số Tuần', en: 'Weekly Digital Asset Digest', zh: '数字资产每周综述' }),
+                        desc: tx({
+                          vi: 'DeFi TVL, dòng tiền tổ chức, Layer-1/L2 & pháp lý.',
+                          en: 'DeFi TVL, institutional flows, Layer-1/L2 & regulation.',
+                          zh: 'DeFi TVL、机构资金流、公链生态与监管动向。',
+                        }),
+                      },
+                      {
+                        to: '/tin-tai-san-so/theo-thang/',
+                        title: tx({ vi: 'Báo cáo Tài sản số Tháng', en: 'Monthly Digital Asset Report', zh: '数字资产月度报告' }),
+                        desc: tx({
+                          vi: 'Chỉ số On-chain, RWA token hóa, khối lượng DEX/CEX.',
+                          en: 'On-chain metrics, RWA tokenization & DEX/CEX volumes.',
+                          zh: '链上指标、RWA 代币化与去中心化/中心化交易所成交量。',
+                        }),
+                      },
+                      {
+                        to: '/tin-tai-san-so/theo-nam/',
+                        title: tx({ vi: 'Toàn cảnh Tài sản số Năm', en: 'Annual Digital Asset Yearbook', zh: '数字资产年度报告' }),
+                        desc: tx({
+                          vi: 'Chu kỳ thị trường, khung pháp lý toàn cầu & hạ tầng Web3.',
+                          en: 'Market cycles, global regulatory frameworks & Web3 infra.',
+                          zh: '市场周期、全球监管框架与 Web3 基础设施全景。',
+                        }),
+                      },
+                    ];
 
-              {vnEconomicNewsPosts.length > 0 ? (
-                <div className="divide-y divide-paper-200 dark:divide-ink-800">
-                  {vnEconomicNewsPosts.map((news) => {
-                    const cadence = news.news_meta?.cadence;
-                    const cadenceText =
-                      cadence === 'daily'
-                        ? tx({ vi: 'NGÀY', en: 'DAILY', zh: '日度' })
-                        : cadence === 'weekly'
-                          ? tx({ vi: 'TUẦN', en: 'WEEKLY', zh: '周度' })
-                          : cadence === 'monthly'
-                            ? tx({ vi: 'THÁNG', en: 'MONTHLY', zh: '月度' })
-                            : cadence === 'yearly'
-                              ? tx({ vi: 'NĂM', en: 'ANNUAL', zh: '年度' })
-                              : tx({ vi: 'TIN VN', en: 'VN NEWS', zh: '越南新闻' });
-                    return (
-                      <Link
-                        key={news.slug}
-                        to={`/${news.slug}/`}
-                        className="group py-2.5 first:pt-1 last:pb-0.5 flex items-start justify-between gap-3"
-                      >
-                        <div className="min-w-0 space-y-1">
-                          <div className="flex items-center gap-2 text-[10px] font-mono">
-                            <span className="px-1.5 py-0.5 rounded bg-paper-200 dark:bg-ink-800 text-ink-700 dark:text-ink-300 font-semibold">
-                              {cadenceText}
-                            </span>
-                            <span className="text-ink-500 dark:text-ink-400">
-                              {news.published_at.slice(0, 10)}
-                            </span>
-                          </div>
-                          <div className="text-xs sm:text-sm font-semibold text-ink-950 dark:text-paper-50 group-hover:text-editorial-teal transition-colors line-clamp-1">
-                            {news.title}
-                          </div>
-                        </div>
-                        <ArrowUpRight className="w-3.5 h-3.5 text-ink-400 group-hover:text-editorial-teal shrink-0 mt-1 transition-colors" />
-                      </Link>
-                    );
-                  })}
-                </div>
-              ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {[
-                    {
-                      to: '/tin-kinh-te-viet-nam/theo-ngay/',
-                      title: tx({ vi: 'Bản tin Kinh tế Ngày', en: 'Daily Market Brief', zh: '每日经济简报' }),
-                      desc: tx({
-                        vi: 'Tỷ giá, vàng SJC, lãi suất liên ngân hàng & dòng tiền phiên.',
-                        en: 'FX rates, SJC gold, interbank yields & session liquidity.',
-                        zh: '汇率、SJC 黄金、银行间利率与盘中资金流向。',
-                      }),
-                    },
-                    {
-                      to: '/tin-kinh-te-viet-nam/theo-tuan/',
-                      title: tx({ vi: 'Tổng hợp Kinh tế Tuần', en: 'Weekly Macro Digest', zh: '每周宏观综述' }),
-                      desc: tx({
-                        vi: 'Nhịp đập VN-Index, trái phiếu, xuất nhập khẩu & chính sách.',
-                        en: 'VN-Index pulse, bond yields, trade balance & policy shifts.',
-                        zh: 'VN-Index 走势、国债收益率、进出口与政策动向。',
-                      }),
-                    },
-                    {
-                      to: '/tin-kinh-te-viet-nam/theo-thang/',
-                      title: tx({ vi: 'Báo cáo Vĩ mô Tháng', en: 'Monthly Macro Report', zh: '月度宏观报告' }),
-                      desc: tx({
-                        vi: 'Chỉ số CPI, tăng trưởng tín dụng, FDI & sản xuất công nghiệp.',
-                        en: 'CPI inflation, credit growth, FDI inflows & IIP output.',
-                        zh: 'CPI 通胀、信贷增速、FDI 外资与工业产出。',
-                      }),
-                    },
-                    {
-                      to: '/tin-kinh-te-viet-nam/theo-nam/',
-                      title: tx({ vi: 'Niên giám Kinh tế Năm', en: 'Annual Economic Yearbook', zh: '年度经济年鉴' }),
-                      desc: tx({
-                        vi: 'Toàn cảnh GDP, đầu tư công, chuyển đổi số & triển vọng.',
-                        en: 'Full-year GDP, public investment, digital shift & outlook.',
-                        zh: '全年 GDP、公共投资、数字化转型与宏观展望。',
-                      }),
-                    },
-                  ].map((box) => (
-                    <Link
-                      key={box.to}
-                      to={box.to}
-                      className="group p-3 rounded-xl border border-paper-200 dark:border-ink-800 bg-paper-100/70 dark:bg-ink-950/60 hover:border-editorial-teal transition-colors space-y-1"
-                    >
-                      <div className="flex items-center justify-between gap-1.5">
-                        <span className="text-xs font-bold text-ink-950 dark:text-paper-50 group-hover:text-editorial-teal transition-colors">
-                          {box.title}
-                        </span>
-                        <ArrowUpRight className="w-3 h-3 text-ink-400 group-hover:text-editorial-teal shrink-0" />
+                return (
+                  <>
+                    {/* 4 Cadence Pills */}
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      {[
+                        {
+                          to: `${baseSlug}/theo-ngay/`,
+                          label: tx({ vi: 'Theo Ngày', en: 'Daily', zh: '每日' }),
+                          cls: 'bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/25 hover:bg-sky-500/20',
+                        },
+                        {
+                          to: `${baseSlug}/theo-tuan/`,
+                          label: tx({ vi: 'Theo Tuần', en: 'Weekly', zh: '每周' }),
+                          cls: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/25 hover:bg-emerald-500/20',
+                        },
+                        {
+                          to: `${baseSlug}/theo-thang/`,
+                          label: tx({ vi: 'Theo Tháng', en: 'Monthly', zh: '每月' }),
+                          cls: 'bg-violet-500/10 text-violet-700 dark:text-violet-300 border-violet-500/25 hover:bg-violet-500/20',
+                        },
+                        {
+                          to: `${baseSlug}/theo-nam/`,
+                          label: tx({ vi: 'Theo Năm', en: 'Annual', zh: '年度' }),
+                          cls: 'bg-amber-500/10 text-amber-800 dark:text-amber-300 border-amber-500/25 hover:bg-amber-500/20',
+                        },
+                      ].map((cad) => (
+                        <Link
+                          key={cad.to}
+                          to={cad.to}
+                          className={`px-2.5 py-1 rounded-lg border text-[11px] font-semibold transition-colors ${cad.cls}`}
+                        >
+                          {cad.label}
+                        </Link>
+                      ))}
+                    </div>
+
+                    {activePosts.length > 0 ? (
+                      <div className="divide-y divide-paper-200 dark:divide-ink-800">
+                        {activePosts.map((news) => {
+                          const cadence = news.news_meta?.cadence;
+                          const cadenceText =
+                            cadence === 'daily'
+                              ? tx({ vi: 'NGÀY', en: 'DAILY', zh: '日度' })
+                              : cadence === 'weekly'
+                                ? tx({ vi: 'TUẦN', en: 'WEEKLY', zh: '周度' })
+                                : cadence === 'monthly'
+                                  ? tx({ vi: 'THÁNG', en: 'MONTHLY', zh: '月度' })
+                                  : cadence === 'yearly'
+                                    ? tx({ vi: 'NĂM', en: 'ANNUAL', zh: '年度' })
+                                    : isVn
+                                      ? tx({ vi: 'TIN VN', en: 'VN NEWS', zh: '越南新闻' })
+                                      : tx({ vi: 'TÀI SẢN SỐ', en: 'DIGITAL ASSET', zh: '数字资产' });
+                          return (
+                            <Link
+                              key={news.slug}
+                              to={`/${news.slug}/`}
+                              className="group py-2.5 first:pt-1 last:pb-0.5 flex items-start justify-between gap-3"
+                            >
+                              <div className="min-w-0 space-y-1">
+                                <div className="flex items-center gap-2 text-[10px] font-mono">
+                                  <span className="px-1.5 py-0.5 rounded bg-paper-200 dark:bg-ink-800 text-ink-700 dark:text-ink-300 font-semibold">
+                                    {cadenceText}
+                                  </span>
+                                  <span className="text-ink-500 dark:text-ink-400">
+                                    {news.published_at.slice(0, 10)}
+                                  </span>
+                                </div>
+                                <div className="text-xs sm:text-sm font-semibold text-ink-950 dark:text-paper-50 group-hover:text-editorial-teal transition-colors line-clamp-1">
+                                  {news.title}
+                                </div>
+                              </div>
+                              <ArrowUpRight className="w-3.5 h-3.5 text-ink-400 group-hover:text-editorial-teal shrink-0 mt-1 transition-colors" />
+                            </Link>
+                          );
+                        })}
                       </div>
-                      <p className="text-[11px] text-ink-600 dark:text-ink-400 line-clamp-2 leading-snug">
-                        {box.desc}
-                      </p>
-                    </Link>
-                  ))}
-                </div>
-              )}
+                    ) : (
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        {fallbackBoxes.map((box) => (
+                          <Link
+                            key={box.to}
+                            to={box.to}
+                            className="group p-3 rounded-xl border border-paper-200 dark:border-ink-800 bg-paper-100/70 dark:bg-ink-950/60 hover:border-editorial-teal transition-colors space-y-1"
+                          >
+                            <div className="flex items-center justify-between gap-1.5">
+                              <span className="text-xs font-bold text-ink-950 dark:text-paper-50 group-hover:text-editorial-teal transition-colors">
+                                {box.title}
+                              </span>
+                              <ArrowUpRight className="w-3 h-3 text-ink-400 group-hover:text-editorial-teal shrink-0" />
+                            </div>
+                            <p className="text-[11px] text-ink-600 dark:text-ink-400 line-clamp-2 leading-snug">
+                              {box.desc}
+                            </p>
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </>
+                );
+              })()}
             </div>
           </div>
 

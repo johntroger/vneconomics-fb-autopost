@@ -561,6 +561,53 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             'publisher' => ['@type' => 'Organization', 'name' => 'VNEconomics'],
         ];
     }
+    // 4j. Chuyên mục Bản tin Tài sản số (/tin-tai-san-so/ và 4 chu kỳ con)
+    elseif (count($segments) >= 1 && $segments[0] === 'tin-tai-san-so') {
+        $subCadence = $segments[1] ?? '';
+        $cadenceMap = [
+            'theo-ngay' => [
+                'vi' => 'Bản tin Tài sản số theo Ngày',
+                'en' => 'Digital Asset News — Daily Briefs',
+                'zh' => '数字资产快讯 — 每日简报',
+            ],
+            'theo-tuan' => [
+                'vi' => 'Bản tin Tài sản số theo Tuần',
+                'en' => 'Digital Asset News — Weekly Digests',
+                'zh' => '数字资产快讯 — 每周综述',
+            ],
+            'theo-thang' => [
+                'vi' => 'Bản tin Tài sản số theo Tháng',
+                'en' => 'Digital Asset News — Monthly Reports',
+                'zh' => '数字资产快讯 — 月度报告',
+            ],
+            'theo-nam' => [
+                'vi' => 'Toàn cảnh Tài sản số theo Năm',
+                'en' => 'Digital Asset Outlook — Annual Yearbooks',
+                'zh' => '数字资产全景 — 年度报告',
+            ],
+        ];
+        $subTitle = $cadenceMap[$subCadence] ?? [
+            'vi' => 'Bản tin Tài sản số — Tổng hợp Ngày, Tuần, Tháng, Năm',
+            'en' => 'Digital Asset News — Daily, Weekly, Monthly & Annual Reports',
+            'zh' => '数字资产快讯 — 按日、周、月、年汇总分析',
+        ];
+        $pageTitleBase = $isZh ? $subTitle['zh'] : ($isEn ? $subTitle['en'] : $subTitle['vi']);
+        $title = $pageTitleBase . ' | VNEconomics';
+        $desc = $isZh
+            ? '按日、周、月、年系统汇总与深度解析数字资产市场：BTC、ETH、ETF 资金流、链上数据、DeFi TVL、稳定币、RWA 与监管政策，配备交互式图表。'
+            : ($isEn
+                ? 'Structured synthesis of digital asset markets across daily, weekly, monthly, and annual cadences: BTC, ETH, ETF flows, on-chain metrics, DeFi TVL, stablecoins, RWA, and regulation.'
+                : 'Tổng hợp và phân tích thị trường tài sản số theo Ngày, Tuần, Tháng, Năm: Bitcoin, Ethereum, dòng tiền ETF, DeFi TVL, Stablecoin, RWA và khung pháp lý kèm biểu đồ chuẩn hóa.');
+        $bodyHtml = '<main><h1>' . htmlspecialchars($pageTitleBase, ENT_QUOTES, 'UTF-8') . '</h1><p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p></main>';
+        $schemas[] = [
+            '@context' => 'https://schema.org',
+            '@type' => 'CollectionPage',
+            'name' => $pageTitleBase,
+            'description' => $desc,
+            'url' => $canonical,
+            'publisher' => ['@type' => 'Organization', 'name' => 'VNEconomics'],
+        ];
+    }
     // 5. Bài viết / Trang tĩnh / Hồ sơ Công khai (/<slug>/)
     elseif (count($segments) === 1) {
         $slug = vneSanitizeSlug($segments[0]);
@@ -672,7 +719,7 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             }
 
             $knownRoutes = [
-                'kinh-te-so', 'blockchain-tai-san-so', 'ai-cong-nghe', 'digital-marketing', 'nghien-cuu-khoa-hoc', 'tin-kinh-te-viet-nam',
+                'kinh-te-so', 'blockchain-tai-san-so', 'ai-cong-nghe', 'digital-marketing', 'nghien-cuu-khoa-hoc', 'tin-kinh-te-viet-nam', 'tin-tai-san-so',
                 'thu-vien-sach', 'tu-sach-cong-cong', 'tu-sach-cua-toi', 'hoc-vien', 'tu-dien', 'thi-truong', 'du-bao', 'mo-phong', 'tin-quoc-te',
                 'gia-vang', 'gia-crypto', 'ty-gia-ngoai-te', 'lai-suat-ngan-hang', 'lai-suat-vay-ngan-hang', 'gia-chung-khoan',
                 'learn-and-earn', 'luyen-tap', 'tai-khoan', 'cardano-hub', 'ai-lab', 'ai-skills',

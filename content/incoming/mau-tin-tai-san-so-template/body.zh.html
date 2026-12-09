@@ -1,0 +1,14 @@
+<h2>1. 数字资产市场核心动态</h2>
+<p>本示例数据包展示了如何按日、周、月、年四个周期构建<strong>数字资产快讯</strong>。BTC 价格、市场总市值、现货 ETF 资金流及链上指标均在 <code>news_meta.kpi_strip</code> 与 <code>charts[]</code> 中进行标准化声明。</p>
+
+<h2>2. 比特币价格与现货 ETF 资金流向联动</h2>
+<p>下方图表通过 <code>&lt;figure data-vne-chart="mau-gia-btc-va-dong-tien-etf"&gt;&lt;/figure&gt;</code> 锚点自动从 <code>meta.json</code> 中的 JSON 规范渲染，确保越南语、英语与简体中文三语版本数据完全一致。</p>
+
+<figure data-vne-chart="mau-gia-btc-va-dong-tien-etf"></figure>
+
+<h2>3. Codex 生产规范提示</h2>
+<ul>
+  <li>将 <code>pillar_slug</code> 设为 <code>"tin-tai-san-so"</code>，并选择 1–4 个合规的数字资产 <code>focus_tags</code>。</li>
+  <li>同一周期与期号组合（<code>cadence</code> + <code>period_key</code>）仅允许存在一个 <code>ready</code> 状态的发布包。</li>
+  <li>提交前务必运行 <code>node scripts/publish-incoming.mjs --check --include-drafts</code> 完成校验。</li>
+</ul>

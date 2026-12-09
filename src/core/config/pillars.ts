@@ -96,7 +96,22 @@ export const VN_ECONOMIC_NEWS_PILLAR: Pillar = {
   legacyCategories: ['tin-kinh-te-vn', 'kinh-te-viet-nam'],
 };
 
-export const ALL_PILLARS: Pillar[] = [...TOPIC_PILLARS, VN_ECONOMIC_NEWS_PILLAR];
+export const DIGITAL_ASSET_NEWS_PILLAR: Pillar = {
+  slug: 'tin-tai-san-so',
+  name: 'Bản tin Tài sản số',
+  nameEn: 'Digital Asset News',
+  nameZh: '数字资产快讯',
+  shortLabel: 'Tài sản số',
+  shortLabelEn: 'Digital Assets',
+  shortLabelZh: '数字资产',
+  description: 'Tổng hợp và phân tích thị trường tài sản số, dòng tiền ETF, on-chain, DeFi, RWA và pháp lý theo Ngày, Tuần, Tháng, Năm kèm biểu đồ chuẩn hóa.',
+  descriptionEn: 'Structured synthesis of digital asset markets, ETF flows, on-chain metrics, DeFi, RWA, and regulation across daily, weekly, monthly, and annual cadences.',
+  descriptionZh: '按日、周、月、年系统汇总与深度解析数字资产市场、ETF 资金流、链上数据、DeFi、RWA 与监管政策。',
+  accentColor: '#0284C7',
+  legacyCategories: ['ban-tin-tai-san-so', 'tin-crypto', 'digital-asset-news'],
+};
+
+export const ALL_PILLARS: Pillar[] = [...TOPIC_PILLARS, VN_ECONOMIC_NEWS_PILLAR, DIGITAL_ASSET_NEWS_PILLAR];
 
 export function getLocalizedPillar(pillar: Pillar, lang: SupportedLanguage) {
   if (lang === 'zh') {

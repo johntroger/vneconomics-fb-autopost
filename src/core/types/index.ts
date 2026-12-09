@@ -4,11 +4,12 @@ export type PillarSlug =
   | 'ai-cong-nghe'
   | 'digital-marketing'
   | 'nghien-cuu-khoa-hoc'
-  | 'tin-kinh-te-viet-nam';
+  | 'tin-kinh-te-viet-nam'
+  | 'tin-tai-san-so';
 
 export type NewsCadence = 'daily' | 'weekly' | 'monthly' | 'yearly';
 
-export type NewsFocusTag =
+export type VnMacroFocusTag =
   | 'vi-mo-gdp'
   | 'tien-te-ngan-hang'
   | 'lam-phat-gia-ca'
@@ -16,6 +17,17 @@ export type NewsFocusTag =
   | 'tai-khoa-dau-tu-cong'
   | 'chung-khoan-bds'
   | 'doanh-nghiep-chinh-sach';
+
+export type DigitalAssetFocusTag =
+  | 'thi-truong-btc-eth'
+  | 'onchain-defi-layer1'
+  | 'etf-dong-tien-to-chuc'
+  | 'stablecoin-thanh-khoan'
+  | 'phap-ly-tai-san-so'
+  | 'rwa-tokenization'
+  | 'cardano-he-sinh-thai';
+
+export type NewsFocusTag = VnMacroFocusTag | DigitalAssetFocusTag;
 
 export interface LocalizedNewsKpi {
   label: string;
