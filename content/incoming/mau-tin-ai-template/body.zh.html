@@ -1,0 +1,14 @@
+<h2>1. 人工智能行业核心动态</h2>
+<p>本示例数据包展示了如何按日、周、月、年四个周期构建<strong>人工智能快讯</strong>。基础模型基准得分、推理词元成本、AI 智能体演进、算力芯片基建及投融资指标均在 <code>news_meta.kpi_strip</code> 与 <code>charts[]</code> 中进行标准化声明。</p>
+
+<h2>2. 模型基准得分与推理成本联动趋势</h2>
+<p>下方图表通过 <code>&lt;figure data-vne-chart="mau-hieu-nang-va-chi-phi-mo-hinh-ai"&gt;&lt;/figure&gt;</code> 锚点自动从 <code>meta.json</code> 中的 JSON 规范渲染，确保越南语、英语与简体中文三语版本数据完全一致。</p>
+
+<figure data-vne-chart="mau-hieu-nang-va-chi-phi-mo-hinh-ai"></figure>
+
+<h2>3. Codex 生产规范提示</h2>
+<ul>
+  <li>将 <code>pillar_slug</code> 设为 <code>"tin-tri-tue-nhan-tao"</code>，并选择 1–4 个合规的人工智能 <code>focus_tags</code>。</li>
+  <li>同一周期与期号组合（<code>cadence</code> + <code>period_key</code>）仅允许存在一个 <code>ready</code> 状态的发布包。</li>
+  <li>提交前务必运行 <code>node scripts/publish-incoming.mjs --check --include-drafts</code> 完成校验。</li>
+</ul>

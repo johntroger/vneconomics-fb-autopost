@@ -179,6 +179,7 @@ export const Header: React.FC = () => {
     TOPIC_PILLARS.some((p) => location.pathname.startsWith(`/${p.slug}`)) ||
     location.pathname.startsWith('/tin-kinh-te-viet-nam') ||
     location.pathname.startsWith('/tin-tai-san-so') ||
+    location.pathname.startsWith('/tin-tri-tue-nhan-tao') ||
     location.pathname.startsWith('/tin-quoc-te');
   const isMarketActive =
     location.pathname.startsWith('/thi-truong') ||
@@ -390,6 +391,19 @@ export const Header: React.FC = () => {
                   >
                     <span className="w-2 h-2 rounded-full shrink-0 bg-[#0284C7]" />
                     <span className="font-semibold">{tx({ vi: "Bản tin Tài sản số", en: "Digital Asset News", zh: "数字资产快讯" })}</span>
+                  </NavLink>
+                  <NavLink
+                    to="/tin-tri-tue-nhan-tao/"
+                    className={({ isActive }) =>
+                      `flex items-center gap-2.5 px-3.5 py-2 text-xs transition-colors ${
+                        isActive
+                          ? 'bg-[#146EBE]/10 text-[#146EBE] dark:text-sky-300 font-bold'
+                          : 'text-ink-800 dark:text-paper-200 hover:bg-paper-100 dark:hover:bg-ink-800'
+                      }`
+                    }
+                  >
+                    <span className="w-2 h-2 rounded-full shrink-0 bg-[#4F46E5]" />
+                    <span className="font-semibold">{tx({ vi: "Bản tin Trí tuệ nhân tạo", en: "AI News & Intelligence", zh: "人工智能快讯" })}</span>
                   </NavLink>
                   <NavLink
                     to="/tin-quoc-te/"

@@ -94,6 +94,11 @@ export const MobileMenuDrawer: React.FC<MobileMenuDrawerProps> = ({
           color: '#0284C7',
         },
         {
+          to: '/tin-tri-tue-nhan-tao/',
+          label: tx({ vi: "Bản tin Trí tuệ nhân tạo", en: "AI News & Intelligence", zh: "人工智能快讯" }),
+          color: '#4F46E5',
+        },
+        {
           to: '/tin-quoc-te/',
           label: tx({ vi: "Tin Quốc tế (PR Newswire)", en: "International News (Live Wire)", zh: "国际新闻（实时快讯）" }),
           color: '#146EBE',

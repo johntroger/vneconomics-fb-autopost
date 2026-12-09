@@ -52,7 +52,7 @@ export const HomePage: React.FC = () => {
   const { lang, isEn, isZh, t } = useTranslation();
   const [globalQuery, setGlobalQuery] = useState('');
   const [selectedPillarFilter, setSelectedPillarFilter] = useState<string>('all');
-  const [heroNewsTab, setHeroNewsTab] = useState<'vn' | 'digital'>('vn');
+  const [heroNewsTab, setHeroNewsTab] = useState<'vn' | 'digital' | 'ai'>('vn');
 
   const { bundle, wsConnected } = useHomeLiveMarket();
 
@@ -73,6 +73,13 @@ export const HomePage: React.FC = () => {
   const digitalAssetNewsPosts = useMemo(
     () =>
       [...getPosts('tin-tai-san-so', lang)]
+        .sort((a, b) => b.published_at.localeCompare(a.published_at))
+        .slice(0, 3),
+    [lang],
+  );
+  const aiNewsPosts = useMemo(
+    () =>
+      [...getPosts('tin-tri-tue-nhan-tao', lang)]
         .sort((a, b) => b.published_at.localeCompare(a.published_at))
         .slice(0, 3),
     [lang],
@@ -796,9 +803,27 @@ export const HomePage: React.FC = () => {
                     <span className="w-2 h-2 rounded-full bg-[#0284C7] shrink-0" />
                     <span>{tx({ vi: 'Bản tin Tài sản số', en: 'Digital Asset News', zh: '数字资产快讯' })}</span>
                   </button>
+                  <button
+                    type="button"
+                    onClick={() => setHeroNewsTab('ai')}
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold transition-colors ${
+                      heroNewsTab === 'ai'
+                        ? 'bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30'
+                        : 'text-ink-600 dark:text-ink-400 hover:bg-paper-100 dark:hover:bg-ink-800'
+                    }`}
+                  >
+                    <span className="w-2 h-2 rounded-full bg-[#4F46E5] shrink-0" />
+                    <span>{tx({ vi: 'Bản tin AI', en: 'AI News', zh: 'AI 快讯' })}</span>
+                  </button>
                 </div>
                 <Link
-                  to={heroNewsTab === 'vn' ? '/tin-kinh-te-viet-nam/' : '/tin-tai-san-so/'}
+                  to={
+                    heroNewsTab === 'vn'
+                      ? '/tin-kinh-te-viet-nam/'
+                      : heroNewsTab === 'digital'
+                        ? '/tin-tai-san-so/'
+                        : '/tin-tri-tue-nhan-tao/'
+                  }
                   className="inline-flex items-center gap-1 text-xs font-semibold text-editorial-teal hover:underline shrink-0"
                 >
                   <span>{tx({ vi: 'Xem chuyên mục', en: 'Open Desk', zh: '进入频道' })}</span>
@@ -808,8 +833,17 @@ export const HomePage: React.FC = () => {
 
               {(() => {
                 const isVn = heroNewsTab === 'vn';
-                const baseSlug = isVn ? '/tin-kinh-te-viet-nam' : '/tin-tai-san-so';
-                const activePosts = isVn ? vnEconomicNewsPosts : digitalAssetNewsPosts;
+                const isAi = heroNewsTab === 'ai';
+                const baseSlug = isVn
+                  ? '/tin-kinh-te-viet-nam'
+                  : isAi
+                    ? '/tin-tri-tue-nhan-tao'
+                    : '/tin-tai-san-so';
+                const activePosts = isVn
+                  ? vnEconomicNewsPosts
+                  : isAi
+                    ? aiNewsPosts
+                    : digitalAssetNewsPosts;
                 const fallbackBoxes = isVn
                   ? [
                       {
@@ -849,7 +883,46 @@ export const HomePage: React.FC = () => {
                         }),
                       },
                     ]
-                  : [
+                  : isAi
+                    ? [
+                        {
+                          to: '/tin-tri-tue-nhan-tao/theo-ngay/',
+                          title: tx({ vi: 'Bản tin AI Ngày', en: 'Daily AI Brief', zh: 'AI 每日简报' }),
+                          desc: tx({
+                            vi: 'Mô hình mới, AI Agent, GPU compute & thương vụ nổi bật.',
+                            en: 'Model launches, AI agents, GPU compute & key deals.',
+                            zh: '大模型发布、AI 智能体、算力动态与核心融资。',
+                          }),
+                        },
+                        {
+                          to: '/tin-tri-tue-nhan-tao/theo-tuan/',
+                          title: tx({ vi: 'Tổng hợp AI Tuần', en: 'Weekly AI Digest', zh: 'AI 每周综述' }),
+                          desc: tx({
+                            vi: 'Bảng xếp hạng benchmark, mã nguồn mở & ứng dụng doanh nghiệp.',
+                            en: 'Benchmark leaderboards, open-source & enterprise adoption.',
+                            zh: '模型基准榜单、开源生态与企业级 AI 落地。',
+                          }),
+                        },
+                        {
+                          to: '/tin-tri-tue-nhan-tao/theo-thang/',
+                          title: tx({ vi: 'Báo cáo AI Tháng', en: 'Monthly AI Report', zh: 'AI 月度报告' }),
+                          desc: tx({
+                            vi: 'Chi phí inference, đầu tư hạ tầng AI & chính sách an toàn.',
+                            en: 'Inference pricing, AI infra capex & safety governance.',
+                            zh: '推理成本、AI 基础设施资本开支与治理政策。',
+                          }),
+                        },
+                        {
+                          to: '/tin-tri-tue-nhan-tao/theo-nam/',
+                          title: tx({ vi: 'Toàn cảnh AI Năm', en: 'Annual AI Yearbook', zh: 'AI 年度报告' }),
+                          desc: tx({
+                            vi: 'Bước nhảy năng lực mô hình, kinh tế học AI & xu hướng dài hạn.',
+                            en: 'Capability leaps, AI economics & long-term trajectory.',
+                            zh: '模型能力跃迁、AI 经济学与长期产业趋势。',
+                          }),
+                        },
+                      ]
+                    : [
                       {
                         to: '/tin-tai-san-so/theo-ngay/',
                         title: tx({ vi: 'Bản tin Tài sản số Ngày', en: 'Daily Digital Asset Brief', zh: '数字资产每日简报' }),
@@ -939,7 +1012,9 @@ export const HomePage: React.FC = () => {
                                     ? tx({ vi: 'NĂM', en: 'ANNUAL', zh: '年度' })
                                     : isVn
                                       ? tx({ vi: 'TIN VN', en: 'VN NEWS', zh: '越南新闻' })
-                                      : tx({ vi: 'TÀI SẢN SỐ', en: 'DIGITAL ASSET', zh: '数字资产' });
+                                      : isAi
+                                        ? tx({ vi: 'BẢN TIN AI', en: 'AI NEWS', zh: 'AI 快讯' })
+                                        : tx({ vi: 'TÀI SẢN SỐ', en: 'DIGITAL ASSET', zh: '数字资产' });
                           return (
                             <Link
                               key={news.slug}

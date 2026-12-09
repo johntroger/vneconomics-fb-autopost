@@ -44,6 +44,9 @@ function resolveCategoryBadge(string $sourceSite, string $categorySlug, string $
     if ($slug === 'tin-tai-san-so') {
         return '🪙 [BẢN TIN TÀI SẢN SỐ]';
     }
+    if ($slug === 'tin-tri-tue-nhan-tao') {
+        return '🤖 [BẢN TIN TRÍ TUỆ NHÂN TẠO]';
+    }
     if (strpos($slug, 'blockchain') !== false || strpos($slug, 'ai') !== false || strpos($slug, 'data') !== false || strpos($slug, 'cong-nghe') !== false) {
         return '⚙️ [CÔNG NGHỆ & VẬN HÀNH]';
     }

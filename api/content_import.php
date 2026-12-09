@@ -36,6 +36,7 @@ $allowedPillars = [
     'nghien-cuu-khoa-hoc',
     'tin-kinh-te-viet-nam',
     'tin-tai-san-so',
+    'tin-tri-tue-nhan-tao',
 ];
 
 try {
@@ -50,7 +51,12 @@ try {
          'Tổng hợp và phân tích thị trường tài sản số, dòng tiền ETF, on-chain, DeFi, RWA và pháp lý theo Ngày, Tuần, Tháng, Năm.',
          'Bản tin Tài sản số — Tổng hợp Ngày, Tuần, Tháng, Năm | VNEconomics',
          'Chuyên mục Bản tin Tài sản số: tổng hợp diễn biến BTC, ETH, dòng tiền ETF, on-chain, DeFi, stablecoin, RWA và pháp lý.',
-         '#0284C7', 7)"
+         '#0284C7', 7),
+        ('tin-tri-tue-nhan-tao', 'Bản tin Trí tuệ nhân tạo', 'Bản tin AI',
+         'Tổng hợp và phân tích diễn biến Trí tuệ nhân tạo, mô hình nền tảng, AI Agent, hạ tầng GPU, đầu tư và chính sách AI theo Ngày, Tuần, Tháng, Năm.',
+         'Bản tin Trí tuệ nhân tạo — Tổng hợp Ngày, Tuần, Tháng, Năm | VNEconomics',
+         'Chuyên mục Bản tin Trí tuệ nhân tạo: tổng hợp diễn biến mô hình nền tảng, AI Agent, hạ tầng GPU, đầu tư, mã nguồn mở và chính sách AI.',
+         '#4F46E5', 8)"
     );
 } catch (Throwable $e) {}
 

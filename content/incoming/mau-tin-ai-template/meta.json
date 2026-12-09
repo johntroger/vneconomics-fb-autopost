@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "slug": "mau-tin-ai-template",
+  "pillar_slug": "tin-tri-tue-nhan-tao",
+  "published_at": "2026-12-09T09:00:00+07:00",
+  "reading_minutes": 4,
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-09",
+    "period_range": {
+      "from": "2026-12-09",
+      "to": "2026-12-09"
+    },
+    "focus_tags": ["mo-hinh-nen-tang", "ai-agent-tu-dong-hoa"],
+    "kpi_strip": [
+      {
+        "label": { "vi": "Chi phí Token Frontier", "en": "Frontier Token Cost", "zh": "前沿模型推理成本" },
+        "value": "$0.40/1M",
+        "change": { "vi": "-18% (MoM)", "en": "-18% (MoM)", "zh": "-18%（环比）" },
+        "trend": "down"
+      },
+      {
+        "label": { "vi": "Tốc độ suy luận", "en": "Inference Speed", "zh": "推理吞吐速度" },
+        "value": "142 tok/s",
+        "change": { "vi": "+24% (QoQ)", "en": "+24% (QoQ)", "zh": "+24%（环比）" },
+        "trend": "up"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "mau-hieu-nang-va-chi-phi-mo-hinh-ai",
+      "type": "combo",
+      "title": {
+        "vi": "Biểu đồ mẫu: Điểm Benchmark và Chi phí Inference theo thế hệ mô hình",
+        "en": "Sample Chart: Benchmark Score and Inference Cost Across Model Tiers",
+        "zh": "示例图表：各代际模型基准得分与推理成本对比"
+      },
+      "subtitle": {
+        "vi": "Dữ liệu minh họa cấu trúc JSON 2 trục Y dành cho Codex",
+        "en": "Illustrative dual-axis JSON chart specification for Codex",
+        "zh": "面向 Codex 的双 Y 轴 JSON 图表规范示例"
+      },
+      "unit": { "vi": "USD / 1M tokens | Điểm", "en": "USD / 1M tokens | Score", "zh": "美元 / 百万词元 | 得分" },
+      "x_labels": {
+        "vi": ["Q1", "Q2", "Q3", "Q4", "Hiện tại"],
+        "en": ["Q1", "Q2", "Q3", "Q4", "Current"],
+        "zh": ["第一季度", "第二季度", "第三季度", "第四季度", "当前"]
+      },
+      "series": [
+        {
+          "name": { "vi": "Điểm Benchmark tổng hợp", "en": "Composite Benchmark Score", "zh": "综合基准测试得分" },
+          "style": "bar",
+          "axis": "left",
+          "values": [72, 78, 84, 88, 92]
+        },
+        {
+          "name": { "vi": "Chi phí trung bình ($/1M tokens)", "en": "Average Cost ($/1M tokens)", "zh": "平均推理成本（美元/百万词元）" },
+          "style": "line",
+          "axis": "right",
+          "values": [3.5, 2.4, 1.5, 0.85, 0.4]
+        }
+      ],
+      "source": {
+        "vi": "Artificial Analysis & Epoch AI (dữ liệu mẫu)",
+        "en": "Artificial Analysis & Epoch AI (sample data)",
+        "zh": "Artificial Analysis 与 Epoch AI（示例数据）"
+      },
+      "as_of": "2026-12-09"
+    }
+  ],
+  "title": {
+    "vi": "Bài mẫu Bản tin Trí tuệ nhân tạo: Khung chuẩn biểu đồ và KPI ngành AI",
+    "en": "AI News Sample: Standardized Chart and AI Industry KPI Framework",
+    "zh": "人工智能快讯示例：标准化图表与 AI 行业 KPI 框架"
+  },
+  "excerpt": {
+    "vi": "Gói bài mẫu minh họa cấu trúc news_meta, dải chỉ số KPI và biểu đồ khai báo JSON dành cho chuyên mục Bản tin Trí tuệ nhân tạo.",
+    "en": "Sample content package demonstrating news_meta, AI KPI strip, and declarative JSON charts for AI News & Intelligence.",
+    "zh": "展示人工智能快讯栏目 news_meta、AI 核心 KPI 指标带及声明式 JSON 图表结构的示例数据包。"
+  },
+  "tldr": {
+    "vi": "Mỗi bản tin Trí tuệ nhân tạo gồm khối news_meta định danh chu kỳ (Ngày/Tuần/Tháng/Năm), dải KPI nổi bật và thẻ neo biểu đồ JSON đa ngôn ngữ.",
+    "en": "Each AI News briefing combines a cadence-tagged news_meta block, headline KPI strip, and multilingual declarative JSON charts.",
+    "zh": "每期人工智能快讯均包含周期标识 news_meta、核心 KPI 指标带及多语言声明式 JSON 图表。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Bài mẫu Bản tin Trí tuệ nhân tạo | VNEconomics",
+      "en": "AI News & Intelligence Template | VNEconomics",
+      "zh": "人工智能快讯标准模板 | VNEconomics"
+    },
+    "description": {
+      "vi": "Tài liệu mẫu hướng dẫn cấu trúc bài tổng hợp Bản tin Trí tuệ nhân tạo theo Ngày, Tuần, Tháng, Năm kèm biểu đồ tương tác.",
+      "en": "Reference template for Daily, Weekly, Monthly, and Annual AI News briefings with interactive charts.",
+      "zh": "附带交互式图表的人工智能快讯日、周、月、年汇总报告标准模板。"
+    }
+  },
+  "featured_image": {
+    "file": "mau-tin-ai-template-cover.png",
+    "alt": {
+      "vi": "Ảnh minh họa bản tin trí tuệ nhân tạo chuẩn VNEconomics.",
+      "en": "Illustration for standardized AI News briefing.",
+      "zh": "标准化人工智能快讯简报插图。"
+    },
+    "caption": {
+      "vi": "Ảnh minh họa mẫu. Nguồn: VNEconomics.",
+      "en": "Sample illustration. Source: VNEconomics.",
+      "zh": "示例插图。来源：VNEconomics。"
+    }
+  },
+  "images": [],
+  "citations": {
+    "vi": [
+      {
+        "title": "Bảng xếp hạng hiệu năng và chi phí mô hình AI",
+        "publisher": "Artificial Analysis",
+        "url": "https://artificialanalysis.ai/",
+        "published_at": "2026-12-09",
+        "accessed_at": "2026-12-09"
+      }
+    ],
+    "en": [
+      {
+        "title": "AI Model Performance and Inference Pricing Benchmarks",
+        "publisher": "Artificial Analysis",
+        "url": "https://artificialanalysis.ai/",
+        "published_at": "2026-12-09",
+        "accessed_at": "2026-12-09"
+      }
+    ],
+    "zh": [
+      {
+        "title": "AI 模型性能与推理成本基准排行榜",
+        "publisher": "Artificial Analysis",
+        "url": "https://artificialanalysis.ai/",
+        "published_at": "2026-12-09",
+        "accessed_at": "2026-12-09"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Trong quy chuẩn Bản tin Trí tuệ nhân tạo, biểu đồ số liệu được Codex cung cấp dưới dạng nào?",
+      "options": [
+        "Nhúng thẻ <script> trực tiếp vào HTML",
+        "Khai báo số liệu JSON trong meta.charts[] kèm thẻ neo <figure data-vne-chart>",
+        "Xuất ảnh tĩnh có chữ tiếng Việt dùng chung cho cả 3 ngôn ngữ",
+        "Không sử dụng biểu đồ trong bài phân tích"
+      ],
+      "correctIndex": 1,
+      "explanation": "Khai báo JSON giúp giao diện tự vẽ biểu đồ SVG tương tác đa ngôn ngữ và tự sinh bảng HTML cho SEO/SSR.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "Under the AI News specification, how should Codex provide statistical charts?",
+      "options": [
+        "Embed inline <script> tags directly inside HTML",
+        "Declare structured data in meta.charts[] with a <figure data-vne-chart> anchor",
+        "Export static Vietnamese-labeled PNG charts for all three languages",
+        "Omit statistical charts from AI briefings"
+      ],
+      "correctIndex": 1,
+      "explanation": "Declarative JSON charts allow the platform to render interactive SVG visuals in VI/EN/ZH and emit semantic HTML tables for SEO.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "根据人工智能快讯规范，Codex 应以何种方式提供统计图表？",
+      "options": [
+        "直接在 HTML 中嵌入 <script> 标签",
+        "在 meta.charts[] 中声明结构化数据并配合 <figure data-vne-chart> 锚点",
+        "导出带越南语文字的静态图片供三种语言共用",
+        "不在人工智能简报中使用图表"
+      ],
+      "correctIndex": 1,
+      "explanation": "声明式 JSON 图表支持三语交互式 SVG 渲染，并自动生成供搜索引擎读取的语义化数据表。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

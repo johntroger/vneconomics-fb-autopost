@@ -561,6 +561,53 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             'publisher' => ['@type' => 'Organization', 'name' => 'VNEconomics'],
         ];
     }
+    // 4k. Chuyên mục Bản tin Trí tuệ nhân tạo (/tin-tri-tue-nhan-tao/ và 4 chu kỳ con)
+    elseif (count($segments) >= 1 && $segments[0] === 'tin-tri-tue-nhan-tao') {
+        $subCadence = $segments[1] ?? '';
+        $cadenceMap = [
+            'theo-ngay' => [
+                'vi' => 'Bản tin Trí tuệ nhân tạo theo Ngày',
+                'en' => 'AI News & Intelligence — Daily Briefs',
+                'zh' => '人工智能快讯 — 每日简报',
+            ],
+            'theo-tuan' => [
+                'vi' => 'Bản tin Trí tuệ nhân tạo theo Tuần',
+                'en' => 'AI News & Intelligence — Weekly Digests',
+                'zh' => '人工智能快讯 — 每周综述',
+            ],
+            'theo-thang' => [
+                'vi' => 'Bản tin Trí tuệ nhân tạo theo Tháng',
+                'en' => 'AI News & Intelligence — Monthly Reports',
+                'zh' => '人工智能快讯 — 月度报告',
+            ],
+            'theo-nam' => [
+                'vi' => 'Toàn cảnh Trí tuệ nhân tạo theo Năm',
+                'en' => 'AI Outlook — Annual Yearbooks',
+                'zh' => '人工智能全景 — 年度报告',
+            ],
+        ];
+        $subTitle = $cadenceMap[$subCadence] ?? [
+            'vi' => 'Bản tin Trí tuệ nhân tạo — Tổng hợp Ngày, Tuần, Tháng, Năm',
+            'en' => 'AI News & Intelligence — Daily, Weekly, Monthly & Annual Reports',
+            'zh' => '人工智能快讯 — 按日、周、月、年汇总分析',
+        ];
+        $pageTitleBase = $isZh ? $subTitle['zh'] : ($isEn ? $subTitle['en'] : $subTitle['vi']);
+        $title = $pageTitleBase . ' | VNEconomics';
+        $desc = $isZh
+            ? '按日、周、月、年系统汇总与深度解析人工智能前沿动态：基础模型、AI 智能体、算力芯片、投融资、开源生态与治理政策，配备交互式图表。'
+            : ($isEn
+                ? 'Structured synthesis of artificial intelligence across daily, weekly, monthly, and annual cadences: foundation models, AI agents, compute infrastructure, funding, open-source, and governance.'
+                : 'Tổng hợp và phân tích diễn biến Trí tuệ nhân tạo theo Ngày, Tuần, Tháng, Năm: mô hình nền tảng, AI Agent, hạ tầng GPU, đầu tư, mã nguồn mở và chính sách AI kèm biểu đồ chuẩn hóa.');
+        $bodyHtml = '<main><h1>' . htmlspecialchars($pageTitleBase, ENT_QUOTES, 'UTF-8') . '</h1><p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p></main>';
+        $schemas[] = [
+            '@context' => 'https://schema.org',
+            '@type' => 'CollectionPage',
+            'name' => $pageTitleBase,
+            'description' => $desc,
+            'url' => $canonical,
+            'publisher' => ['@type' => 'Organization', 'name' => 'VNEconomics'],
+        ];
+    }
     // 4j. Chuyên mục Bản tin Tài sản số (/tin-tai-san-so/ và 4 chu kỳ con)
     elseif (count($segments) >= 1 && $segments[0] === 'tin-tai-san-so') {
         $subCadence = $segments[1] ?? '';
@@ -598,6 +645,53 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             : ($isEn
                 ? 'Structured synthesis of digital asset markets across daily, weekly, monthly, and annual cadences: BTC, ETH, ETF flows, on-chain metrics, DeFi TVL, stablecoins, RWA, and regulation.'
                 : 'Tổng hợp và phân tích thị trường tài sản số theo Ngày, Tuần, Tháng, Năm: Bitcoin, Ethereum, dòng tiền ETF, DeFi TVL, Stablecoin, RWA và khung pháp lý kèm biểu đồ chuẩn hóa.');
+        $bodyHtml = '<main><h1>' . htmlspecialchars($pageTitleBase, ENT_QUOTES, 'UTF-8') . '</h1><p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p></main>';
+        $schemas[] = [
+            '@context' => 'https://schema.org',
+            '@type' => 'CollectionPage',
+            'name' => $pageTitleBase,
+            'description' => $desc,
+            'url' => $canonical,
+            'publisher' => ['@type' => 'Organization', 'name' => 'VNEconomics'],
+        ];
+    }
+    // 4k. Chuyên mục Bản tin Trí tuệ nhân tạo (/tin-tri-tue-nhan-tao/ và 4 chu kỳ con)
+    elseif (count($segments) >= 1 && $segments[0] === 'tin-tri-tue-nhan-tao') {
+        $subCadence = $segments[1] ?? '';
+        $cadenceMap = [
+            'theo-ngay' => [
+                'vi' => 'Bản tin Trí tuệ nhân tạo theo Ngày',
+                'en' => 'AI News & Intelligence — Daily Briefs',
+                'zh' => '人工智能快讯 — 每日简报',
+            ],
+            'theo-tuan' => [
+                'vi' => 'Bản tin Trí tuệ nhân tạo theo Tuần',
+                'en' => 'AI News & Intelligence — Weekly Digests',
+                'zh' => '人工智能快讯 — 每周综述',
+            ],
+            'theo-thang' => [
+                'vi' => 'Bản tin Trí tuệ nhân tạo theo Tháng',
+                'en' => 'AI News & Intelligence — Monthly Reports',
+                'zh' => '人工智能快讯 — 月度报告',
+            ],
+            'theo-nam' => [
+                'vi' => 'Toàn cảnh Trí tuệ nhân tạo theo Năm',
+                'en' => 'AI Outlook — Annual Yearbooks',
+                'zh' => '人工智能全景 — 年度报告',
+            ],
+        ];
+        $subTitle = $cadenceMap[$subCadence] ?? [
+            'vi' => 'Bản tin Trí tuệ nhân tạo — Tổng hợp Ngày, Tuần, Tháng, Năm',
+            'en' => 'AI News & Intelligence — Daily, Weekly, Monthly & Annual Reports',
+            'zh' => '人工智能快讯 — 按日、周、月、年汇总分析',
+        ];
+        $pageTitleBase = $isZh ? $subTitle['zh'] : ($isEn ? $subTitle['en'] : $subTitle['vi']);
+        $title = $pageTitleBase . ' | VNEconomics';
+        $desc = $isZh
+            ? '按日、周、月、年系统汇总与深度解析人工智能前沿动态：基础模型、AI 智能体、算力芯片、投融资、开源生态与治理政策，配备交互式图表。'
+            : ($isEn
+                ? 'Structured synthesis of artificial intelligence across daily, weekly, monthly, and annual cadences: foundation models, AI agents, compute infrastructure, funding, open-source, and governance.'
+                : 'Tổng hợp và phân tích diễn biến Trí tuệ nhân tạo theo Ngày, Tuần, Tháng, Năm: mô hình nền tảng, AI Agent, hạ tầng GPU, đầu tư, mã nguồn mở và chính sách AI kèm biểu đồ chuẩn hóa.');
         $bodyHtml = '<main><h1>' . htmlspecialchars($pageTitleBase, ENT_QUOTES, 'UTF-8') . '</h1><p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p></main>';
         $schemas[] = [
             '@context' => 'https://schema.org',
@@ -719,7 +813,7 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             }
 
             $knownRoutes = [
-                'kinh-te-so', 'blockchain-tai-san-so', 'ai-cong-nghe', 'digital-marketing', 'nghien-cuu-khoa-hoc', 'tin-kinh-te-viet-nam', 'tin-tai-san-so',
+                'kinh-te-so', 'blockchain-tai-san-so', 'ai-cong-nghe', 'digital-marketing', 'nghien-cuu-khoa-hoc', 'tin-kinh-te-viet-nam', 'tin-tai-san-so', 'tin-tri-tue-nhan-tao',
                 'thu-vien-sach', 'tu-sach-cong-cong', 'tu-sach-cua-toi', 'hoc-vien', 'tu-dien', 'thi-truong', 'du-bao', 'mo-phong', 'tin-quoc-te',
                 'gia-vang', 'gia-crypto', 'ty-gia-ngoai-te', 'lai-suat-ngan-hang', 'lai-suat-vay-ngan-hang', 'gia-chung-khoan',
                 'learn-and-earn', 'luyen-tap', 'tai-khoan', 'cardano-hub', 'ai-lab', 'ai-skills',

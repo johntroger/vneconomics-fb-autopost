@@ -1,0 +1,14 @@
+<h2>1. Key Artificial Intelligence Industry Highlights</h2>
+<p>This template package illustrates how to structure an <strong>AI News &amp; Intelligence</strong> briefing across four reporting cadences: Daily, Weekly, Monthly, and Annual. Core metrics covering foundation model benchmarks, token inference pricing, AI agent workflows, compute infrastructure, and venture funding are standardized inside <code>news_meta.kpi_strip</code> and <code>charts[]</code> for consistent cross-period comparison.</p>
+
+<h2>2. Model Benchmark Performance vs. Inference Cost</h2>
+<p>The interactive chart below is rendered automatically from the declarative JSON specification in <code>meta.json</code> via the anchor tag <code>&lt;figure data-vne-chart="mau-hieu-nang-va-chi-phi-mo-hinh-ai"&gt;&lt;/figure&gt;</code>, ensuring full data parity across Vietnamese, English, and Simplified Chinese editions while generating semantic HTML fallback tables for search engines and AI crawlers.</p>
+
+<figure data-vne-chart="mau-hieu-nang-va-chi-phi-mo-hinh-ai"></figure>
+
+<h2>3. Operational Notes for Codex</h2>
+<ul>
+  <li>Set <code>pillar_slug: "tin-tri-tue-nhan-tao"</code> and select 1–4 valid AI <code>focus_tags</code>.</li>
+  <li>Enforce one <code>ready</code> package per <code>(cadence, period_key)</code> pair within this pillar.</li>
+  <li>Run <code>node scripts/publish-incoming.mjs --check --include-drafts</code> before marking a package as <code>ready</code>.</li>
+</ul>

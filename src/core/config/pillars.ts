@@ -111,7 +111,22 @@ export const DIGITAL_ASSET_NEWS_PILLAR: Pillar = {
   legacyCategories: ['ban-tin-tai-san-so', 'tin-crypto', 'digital-asset-news'],
 };
 
-export const ALL_PILLARS: Pillar[] = [...TOPIC_PILLARS, VN_ECONOMIC_NEWS_PILLAR, DIGITAL_ASSET_NEWS_PILLAR];
+export const AI_NEWS_PILLAR: Pillar = {
+  slug: 'tin-tri-tue-nhan-tao',
+  name: 'Bản tin Trí tuệ nhân tạo',
+  nameEn: 'AI News & Intelligence',
+  nameZh: '人工智能快讯',
+  shortLabel: 'Bản tin AI',
+  shortLabelEn: 'AI News',
+  shortLabelZh: 'AI 快讯',
+  description: 'Tổng hợp và phân tích diễn biến Trí tuệ nhân tạo, mô hình nền tảng, AI Agent, hạ tầng GPU, đầu tư và chính sách AI theo Ngày, Tuần, Tháng, Năm kèm biểu đồ chuẩn hóa.',
+  descriptionEn: 'Structured synthesis of artificial intelligence, foundation models, AI agents, compute infrastructure, investments, and AI governance across daily, weekly, monthly, and annual cadences.',
+  descriptionZh: '按日、周、月、年系统汇总与深度解析人工智能前沿动态、基础模型、AI 智能体、算力芯片、投融资与治理政策。',
+  accentColor: '#4F46E5',
+  legacyCategories: ['ban-tin-ai', 'tin-ai', 'ai-news'],
+};
+
+export const ALL_PILLARS: Pillar[] = [...TOPIC_PILLARS, VN_ECONOMIC_NEWS_PILLAR, DIGITAL_ASSET_NEWS_PILLAR, AI_NEWS_PILLAR];
 
 export function getLocalizedPillar(pillar: Pillar, lang: SupportedLanguage) {
   if (lang === 'zh') {

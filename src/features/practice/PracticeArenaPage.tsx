@@ -143,6 +143,7 @@ export const PracticeArenaPage: React.FC = () => {
       'nghien-cuu-khoa-hoc': { correct: 0, total: 0 },
       'tin-kinh-te-viet-nam': { correct: 0, total: 0 },
       'tin-tai-san-so': { correct: 0, total: 0 },
+      'tin-tri-tue-nhan-tao': { correct: 0, total: 0 },
     };
     practiceHistory.forEach((h) => {
       if (h.domain !== 'all') {

@@ -1,0 +1,14 @@
+<h2>1. Diễn biến chính của ngành Trí tuệ nhân tạo</h2>
+<p>Gói bài mẫu này minh họa cách cấu trúc một bản tin thuộc chuyên mục <strong>Bản tin Trí tuệ nhân tạo</strong> theo 4 chu kỳ (Ngày, Tuần, Tháng, Năm). Các chỉ số về hiệu năng mô hình nền tảng, chi phí token inference, làn sóng AI Agent, hạ tầng GPU và đầu tư AI được chuẩn hóa vào khối <code>news_meta.kpi_strip</code> và <code>charts[]</code>.</p>
+
+<h2>2. Tương quan điểm Benchmark và chi phí Inference</h2>
+<p>Biểu đồ dưới đây được render tự động từ khai báo JSON trong <code>meta.json</code> thông qua thẻ neo <code>&lt;figure data-vne-chart="mau-hieu-nang-va-chi-phi-mo-hinh-ai"&gt;&lt;/figure&gt;</code>, giúp đảm bảo đồng bộ cả 3 ngôn ngữ Việt – Anh – Trung Giản thể.</p>
+
+<figure data-vne-chart="mau-hieu-nang-va-chi-phi-mo-hinh-ai"></figure>
+
+<h2>3. Ghi chú vận hành cho Codex</h2>
+<ul>
+  <li>Đặt <code>pillar_slug: "tin-tri-tue-nhan-tao"</code> và chọn 1–4 <code>focus_tags</code> thuộc danh mục AI.</li>
+  <li>Mỗi chu kỳ (<code>daily</code>, <code>weekly</code>, <code>monthly</code>, <code>yearly</code>) chỉ có duy nhất một gói <code>ready</code> cho mỗi <code>period_key</code>.</li>
+  <li>Chạy kiểm tra hợp lệ bằng <code>node scripts/publish-incoming.mjs --check --include-drafts</code> trước khi bàn giao.</li>
+</ul>

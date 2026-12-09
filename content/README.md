@@ -29,7 +29,7 @@ Bài `ready` luôn được build lại mỗi lần push (cần thiết vì nhá
 | `schema_version` | int | `1` |
 | `status` | string | `draft`/`ready`/`archived` |
 | `slug` | string | `a-z0-9-`, trùng tên thư mục, không trùng bài cũ |
-| `pillar_slug` | string | **Đúng 1 trong 7**: `kinh-te-so`, `blockchain-tai-san-so`, `ai-cong-nghe`, `digital-marketing`, `nghien-cuu-khoa-hoc`, `tin-kinh-te-viet-nam` (xem `content/TIN_KINH_TE_VN_SPEC.md`), `tin-tai-san-so` (xem `content/TIN_TAI_SAN_SO_SPEC.md`) |
+| `pillar_slug` | string | **Đúng 1 trong 8**: `kinh-te-so`, `blockchain-tai-san-so`, `ai-cong-nghe`, `digital-marketing`, `nghien-cuu-khoa-hoc`, `tin-kinh-te-viet-nam` (xem `content/TIN_KINH_TE_VN_SPEC.md`), `tin-tai-san-so` (xem `content/TIN_TAI_SAN_SO_SPEC.md`), `tin-tri-tue-nhan-tao` (xem `content/TIN_AI_SPEC.md`) |
 | `published_at` | string | ISO 8601 có múi giờ, vd `2026-11-28T08:00:00+07:00`. Quyết định thư mục ảnh `YYYY/MM` |
 | `reading_minutes` | int | 1–60 |
 | `title`, `excerpt`, `tldr` | `{vi,en,zh}` string | title 10–110; excerpt 40–320; tldr 40–500 ký tự (bản `zh` tính theo tỷ lệ độ dài chữ Hán) |

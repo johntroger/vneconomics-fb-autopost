@@ -27,6 +27,7 @@ export const PILLARS = {
   'nghien-cuu-khoa-hoc': 5,
   'tin-kinh-te-viet-nam': 6,
   'tin-tai-san-so': 7,
+  'tin-tri-tue-nhan-tao': 8,
 };
 export const NEWS_CADENCES = ['daily', 'weekly', 'monthly', 'yearly'];
 export const NEWS_FOCUS_TAGS = [
@@ -46,6 +47,15 @@ export const DIGITAL_ASSET_FOCUS_TAGS = [
   'phap-ly-tai-san-so',
   'rwa-tokenization',
   'cardano-he-sinh-thai',
+];
+export const AI_NEWS_FOCUS_TAGS = [
+  'mo-hinh-nen-tang',
+  'ai-agent-tu-dong-hoa',
+  'ha-tang-chip-compute',
+  'dau-tu-thi-truong-ai',
+  'ai-doanh-nghiep-ung-dung',
+  'ai-ma-nguon-mo-nghien-cuu',
+  'phap-ly-an-toan-ai',
 ];
 export const CHART_TYPES = [
   'line',
@@ -386,11 +396,16 @@ export function loadPackage(dir, folderName) {
   if (bodyVi && bodyEn && imageRefs(bodyVi).sort().join() !== imageRefs(bodyEn).sort().join()) warnings.push('body.vi và body.en dùng bộ ảnh khác nhau');
   if (bodyVi && bodyZh && imageRefs(bodyVi).sort().join() !== imageRefs(bodyZh).sort().join()) warnings.push('body.vi và body.zh dùng bộ ảnh khác nhau');
 
-  // Kiểm tra chuyên mục bản tin định kỳ (Tin tức Kinh tế Việt Nam & Bản tin Tài sản số)
+  // Kiểm tra chuyên mục bản tin định kỳ (Tin tức Kinh tế Việt Nam, Bản tin Tài sản số & Bản tin Trí tuệ nhân tạo)
   const isVnNews = meta.pillar_slug === 'tin-kinh-te-viet-nam';
   const isDigitalAssetNews = meta.pillar_slug === 'tin-tai-san-so';
-  if (isVnNews || isDigitalAssetNews) {
-    const allowedFocusTags = isDigitalAssetNews ? DIGITAL_ASSET_FOCUS_TAGS : NEWS_FOCUS_TAGS;
+  const isAiNews = meta.pillar_slug === 'tin-tri-tue-nhan-tao';
+  if (isVnNews || isDigitalAssetNews || isAiNews) {
+    const allowedFocusTags = isDigitalAssetNews
+      ? DIGITAL_ASSET_FOCUS_TAGS
+      : isAiNews
+        ? AI_NEWS_FOCUS_TAGS
+        : NEWS_FOCUS_TAGS;
     const nm = meta.news_meta;
     if (!isObj(nm)) {
       errors.push(`${meta.pillar_slug} bắt buộc có object news_meta`);
@@ -561,7 +576,7 @@ export function main(argv) {
     }
     if (slugs.has(f)) errors.push('slug trùng');
     slugs.add(f);
-    if ((pkg?.meta?.pillar_slug === 'tin-kinh-te-viet-nam' || pkg?.meta?.pillar_slug === 'tin-tai-san-so') && pkg.meta.news_meta && status === 'ready') {
+    if ((pkg?.meta?.pillar_slug === 'tin-kinh-te-viet-nam' || pkg?.meta?.pillar_slug === 'tin-tai-san-so' || pkg?.meta?.pillar_slug === 'tin-tri-tue-nhan-tao') && pkg.meta.news_meta && status === 'ready') {
       const pKey = `${pkg.meta.pillar_slug}:${pkg.meta.news_meta.cadence}:${pkg.meta.news_meta.period_key}`;
       if (seenPeriods.has(pKey)) {
         errors.push(`kỳ ${pKey} bị trùng với gói ${seenPeriods.get(pKey)} (quy tắc 1 kỳ – 1 bài chuẩn)`);
