@@ -5568,7 +5568,7 @@
     "fpt-ai-factory": {
       "title": "FPT AI Factory（越南和日本的主权英伟达 GPU 云）",
       "originCountry": "越南",
-      "priceNote": "按小时/按月计费的 GPU 云与 AI 工作室方案（2026年12月）",
+      "priceNote": "GPU 云按小时计费：H100 每小时 3.49 美元，H200 每小时 6.60 美元，B300 每小时 6.99 美元（2026年12月9日核对）",
       "shortDesc": "由托管在越南和日本的数千张英伟达 H100/H200 GPU 提供支持的主权 AI 工厂，用于企业大模型（LLM）训练和推理。",
       "tldr": "FPT AI Factory 使区域银行和企业能够在本地数据驻留合规的前提下，在英伟达 Hopper/Blackwell 集群上训练和部署大模型。",
       "highlights": [
@@ -6450,6 +6450,1042 @@
         "SaaS & IT Outsourcing",
         "FinTech & AI",
         "Global B2B Tech"
+      ],
+      "relatedVneLabel": ""
+    },
+    "unitree-r1-humanoid": {
+      "title": "宇树 Unitree R1（低价小型人形机器人）",
+      "originCountry": "中国",
+      "priceNote": "起价 4,900 美元（R1 AIR）、5,900 美元（R1）；EDU 版需询价。不含税费和运费（2026年12月9日核对）",
+      "shortDesc": "宇树推出的小型人形机器人，厂商将其定位为旗下价格最低的人形机器人系列，面向科研、教育和开发者。",
+      "tldr": "R1 将人形机器人价格降至数千美元，大学实验室和小型研究团队也可以考虑采购试用。",
+      "highlights": [
+        "人形机器人",
+        "4,900 美元起",
+        "科研与教育"
+      ],
+      "specs": [
+        {
+          "label": "版本",
+          "value": "R1 AIR、R1、R1 EDU（据厂商页面）"
+        },
+        {
+          "label": "目标用户",
+          "value": "科研、教育、开发者"
+        }
+      ],
+      "economicImpact": "让越南的学校和企业以远低于大型人形机器人的成本，接触用于具身智能教学的人形硬件。",
+      "pros": [
+        "厂商官网公开标价",
+        "宇树已有较大的开发者社区"
+      ],
+      "considerations": [
+        "价格不含进口税和运往越南的运费",
+        "低价人形机器人的实际能力仍有限，需按具体需求评估"
+      ],
+      "industries": [
+        "教育与高校",
+        "AI 研究",
+        "娱乐与展览"
+      ],
+      "relatedVneLabel": ""
+    },
+    "reachy-mini-open-source-robot": {
+      "title": "Reachy Mini（Hugging Face 开源桌面机器人）",
+      "originCountry": "法国 / 美国",
+      "priceNote": "Lite 版 399 美元，Wireless 版 499 美元（不含税费和运费；最长 90 天内发货，2026年12月9日核对）",
+      "shortDesc": "由 Pollen Robotics 与 Hugging Face 开发的开源桌面机器人，可用 Python 编程，用于试验各类 AI 模型。",
+      "tldr": "Reachy Mini 让学生能以较低成本把 AI 模型从屏幕搬到带摄像头、麦克风和扬声器的实体设备上。",
+      "highlights": [
+        "Apache-2.0 开源",
+        "399 美元起",
+        "Python 编程"
+      ],
+      "specs": [
+        {
+          "label": "软件许可",
+          "value": "Apache-2.0（pollen-robotics/reachy_mini，约 1.7k GitHub 星标）"
+        },
+        {
+          "label": "版本",
+          "value": "Lite（连接电脑）与 Wireless（无线）"
+        }
+      ],
+      "economicImpact": "降低学校和 STEM 社团学习机器人与交互式 AI 的门槛。",
+      "pros": [
+        "价格低，软件开源",
+        "可直接对接 Hugging Face 模型库"
+      ],
+      "considerations": [
+        "交货期最长可达 90 天",
+        "桌面机器人，不能移动或抓取物体"
+      ],
+      "industries": [
+        "STEM 教育",
+        "AI 研究",
+        "开发者"
+      ],
+      "relatedVneLabel": ""
+    },
+    "dji-dock-3-drone-in-a-box": {
+      "title": "大疆 DJI Dock 3（可车载的无人机自动机场）",
+      "originCountry": "中国",
+      "priceNote": "请联系厂商或经销商（官方页面未标价，2026年12月9日核对）",
+      "shortDesc": "为 Matrice 4D/4TD 无人机提供自动起降和充电的机场，据大疆介绍可固定部署或安装在车辆上，用于远程作业。",
+      "tldr": "Dock 3 可在无需飞手到场的情况下按计划执行巡逻和基础设施巡检（2025年2月27日发布）。",
+      "highlights": [
+        "无人机机场",
+        "可车载",
+        "Matrice 4D/4TD"
+      ],
+      "specs": [
+        {
+          "label": "配套无人机",
+          "value": "大疆 Matrice 4D / 4TD"
+        },
+        {
+          "label": "部署方式",
+          "value": "固定站点或车载（据厂商）"
+        }
+      ],
+      "economicImpact": "降低电网、工业园区、矿山和大范围安防巡检的人力成本。",
+      "pros": [
+        "可远程按计划作业",
+        "可配合大疆司空（FlightHub）管理平台"
+      ],
+      "considerations": [
+        "需要飞行许可并遵守当地自动无人机作业规定",
+        "价格仅能通过项目报价获得"
+      ],
+      "industries": [
+        "能源与电网",
+        "公共安全",
+        "工业园区"
+      ],
+      "relatedVneLabel": ""
+    },
+    "coldcard-q-bitcoin-wallet": {
+      "title": "COLDCARD Q（带 QWERTY 键盘的气隙比特币硬件钱包）",
+      "originCountry": "加拿大",
+      "priceNote": "319 美元（原价 369 美元），有货；COLDCARD Mk5 为 219 美元（2026年12月9日核对）",
+      "shortDesc": "Coinkite 推出的仅支持比特币的硬件钱包，配备 QWERTY 键盘和大屏，可通过二维码或 microSD 进行气隙签名。",
+      "tldr": "COLDCARD Q 面向比特币长期持有者和多签方案，适合把气隙操作放在首位的场景。",
+      "highlights": [
+        "仅比特币",
+        "二维码/microSD 气隙",
+        "QWERTY 键盘"
+      ],
+      "specs": [
+        {
+          "label": "签名方式",
+          "value": "二维码、microSD、NFC 或 USB（据厂商）"
+        },
+        {
+          "label": "支持资产",
+          "value": "仅比特币"
+        }
+      ],
+      "economicImpact": "满足日益增长的比特币安全自托管需求。",
+      "pros": [
+        "签名无需连接电脑",
+        "固件源码公开可审查"
+      ],
+      "considerations": [
+        "不支持其他加密货币",
+        "界面更适合有经验的用户"
+      ],
+      "industries": [
+        "比特币自托管",
+        "基金与多签",
+        "个人投资者"
+      ],
+      "relatedVneLabel": ""
+    },
+    "elegoo-centauri-carbon": {
+      "title": "Elegoo Centauri Carbon（低价封闭式 CoreXY 3D 打印机）",
+      "originCountry": "中国",
+      "priceNote": "官网售价 438.41 美元，目前缺货（2026年12月9日核对）",
+      "shortDesc": "Elegoo 推出的封闭式 CoreXY FDM 打印机，厂商将其定位于希望快速打印 PLA、PETG 和碳纤维耗材的新手与学校。",
+      "tldr": "Centauri Carbon 让高速封闭式打印降到数百美元价位，适合学校实验室。",
+      "highlights": [
+        "封闭式 CoreXY",
+        "支持碳纤维",
+        "500 美元以下"
+      ],
+      "specs": [
+        {
+          "label": "结构",
+          "value": "封闭式 CoreXY"
+        },
+        {
+          "label": "材料",
+          "value": "PLA、PETG、TPU、碳纤维复合材料（据厂商）"
+        }
+      ],
+      "economicImpact": "帮助学校和小型工坊以低投入实现快速原型制作。",
+      "pros": [
+        "同类封闭式机型中价格较低",
+        "封闭结构有利于打印工程材料"
+      ],
+      "considerations": [
+        "核对时官网缺货",
+        "配件生态不如拓竹（Bambu Lab）丰富"
+      ],
+      "industries": [
+        "STEM 教育",
+        "原型工坊",
+        "个人爱好者"
+      ],
+      "relatedVneLabel": ""
+    },
+    "nvidia-jetson-agx-thor": {
+      "title": "英伟达 Jetson AGX Thor 开发者套件（面向机器人的边缘 AI 计算机）",
+      "originCountry": "美国",
+      "priceNote": "英伟达商城售价 5,499 美元，目前缺货（2025 年上市价为 3,499 美元；2026年12月9日核对）",
+      "shortDesc": "基于 Blackwell 架构、配备 128 GB 内存的 Jetson 开发者套件，英伟达将其定位于人形机器人和端侧物理 AI。",
+      "tldr": "Thor 相比 Jetson Orin 有大幅提升，可在机器人本体上运行大型语言与视觉模型。",
+      "highlights": [
+        "Blackwell 架构",
+        "128 GB 内存",
+        "物理 AI"
+      ],
+      "specs": [
+        {
+          "label": "内存",
+          "value": "128 GB LPDDR5X"
+        },
+        {
+          "label": "软件",
+          "value": "JetPack、Isaac、Holoscan（据英伟达）"
+        }
+      ],
+      "economicImpact": "帮助机器人团队和智能工厂在不依赖云端的情况下试验物理 AI。",
+      "pros": [
+        "英伟达机器人软件生态",
+        "可在设备端运行大模型"
+      ],
+      "considerations": [
+        "商城价格高于上市价且缺货",
+        "需要嵌入式和机器人开发能力"
+      ],
+      "industries": [
+        "机器人",
+        "智能工厂",
+        "AI 研究"
+      ],
+      "relatedVneLabel": ""
+    },
+    "samsung-galaxy-xr": {
+      "title": "三星 Galaxy XR（Android XR 混合现实头显）",
+      "originCountry": "韩国",
+      "priceNote": "1,799.99 美元（256 GB，三星美国官网，2026年12月9日核对）",
+      "shortDesc": "三星推出的混合现实头显，运行谷歌 Android XR 平台，内置 Gemini 助手并支持安卓应用。",
+      "tldr": "Galaxy XR 是 Apple Vision Pro 的替代选择，价格约为其一半。",
+      "highlights": [
+        "Android XR",
+        "内置 Gemini",
+        "1,799 美元"
+      ],
+      "specs": [
+        {
+          "label": "平台",
+          "value": "Android XR（谷歌）"
+        },
+        {
+          "label": "存储",
+          "value": "256 GB"
+        }
+      ],
+      "economicImpact": "为培训、设计和产品演示提供更多 XR 头显选择。",
+      "pros": [
+        "可运行常见安卓应用",
+        "明显比 Vision Pro 便宜"
+      ],
+      "considerations": [
+        "核对时尚未在越南正式销售",
+        "专属 XR 应用仍在发展中"
+      ],
+      "industries": [
+        "培训与教育",
+        "设计",
+        "娱乐"
+      ],
+      "relatedVneLabel": ""
+    },
+    "home-assistant-green": {
+      "title": "Home Assistant Green（本地优先的智能家居中枢）",
+      "originCountry": "美国 / 荷兰",
+      "priceNote": "建议零售价 199 美元 / 179 欧元（2026年4月24日更新，2026年12月9日核对）",
+      "shortDesc": "预装 Home Assistant 的即插即用设备，这一开源智能家居平台可在不依赖云端的情况下控制多品牌设备。",
+      "tldr": "Home Assistant Green 是无需自行安装即可运行 Home Assistant（Apache-2.0，约 9.28 万 GitHub 星标）的最快方式。",
+      "highlights": [
+        "本地运行",
+        "开源",
+        "199 美元"
+      ],
+      "specs": [
+        {
+          "label": "软件",
+          "value": "Home Assistant（Apache-2.0）"
+        },
+        {
+          "label": "连接",
+          "value": "以太网、USB；可通过扩展设备支持 Zigbee/Thread"
+        }
+      ],
+      "economicImpact": "帮助家庭和小型办公室实现自动化与节能，同时数据保留在本地。",
+      "pros": [
+        "不受单一厂商云平台绑定",
+        "集成社区非常庞大"
+      ],
+      "considerations": [
+        "初始配置需要时间",
+        "2026 年价格由 99 美元上调至 199 美元"
+      ],
+      "industries": [
+        "智能家居",
+        "小型办公室",
+        "能源管理"
+      ],
+      "relatedVneLabel": ""
+    },
+    "rak-meshtastic-starter-kit": {
+      "title": "RAK WisBlock Meshtastic 入门套件（无需蜂窝网络的 LoRa 网状通信）",
+      "originCountry": "中国 / 开源社区",
+      "priceNote": "24.99–60.99 美元，视底板而定（RAK 官方商城，2026年12月9日核对）",
+      "shortDesc": "运行 Meshtastic 固件的 LoRa 硬件套件，可通过 LoRa 节点组成的网状网络收发消息和共享位置，无需蜂窝网络或互联网。",
+      "tldr": "Meshtastic（GPL-3.0，约 8.7k GitHub 星标）适用于偏远地区、徒步、海上以及灾害导致通信中断的场景。",
+      "highlights": [
+        "LoRa 网状网络",
+        "无需信号",
+        "24.99 美元起"
+      ],
+      "specs": [
+        {
+          "label": "固件",
+          "value": "Meshtastic（GPL-3.0）"
+        },
+        {
+          "label": "手机连接",
+          "value": "通过蓝牙连接 Meshtastic 应用"
+        }
+      ],
+      "economicImpact": "为救援、农业和渔民社区提供低成本的备用通信手段。",
+      "pros": [
+        "成本极低",
+        "无需运营商基础设施"
+      ],
+      "considerations": [
+        "带宽低，仅适合短消息",
+        "须使用当地允许的 LoRa 频段"
+      ],
+      "industries": [
+        "灾害救援",
+        "农业与渔业",
+        "户外旅行"
+      ],
+      "relatedVneLabel": ""
+    },
+    "ollama-local-llm": {
+      "title": "Ollama（在本地电脑运行大语言模型）",
+      "originCountry": "美国",
+      "priceNote": "本地使用免费（MIT）；云服务：Pro 每月 20 美元、Max 每月 100 美元、Team 每月 500 美元（2026年12月9日核对）",
+      "shortDesc": "只需一条命令即可在个人电脑上下载并运行开源语言模型的工具，并可选用 Ollama 托管的云端模型。",
+      "tldr": "Ollama（约 18.97 万 GitHub 星标）是\"私有 AI\"的常见入门工具，数据不离开本机。",
+      "highlights": [
+        "本地大模型",
+        "MIT",
+        "一条命令"
+      ],
+      "specs": [
+        {
+          "label": "许可",
+          "value": "MIT（约 18.97 万 GitHub 星标）"
+        },
+        {
+          "label": "平台",
+          "value": "macOS、Windows、Linux；兼容 OpenAI 的 API"
+        }
+      ],
+      "economicImpact": "让企业和教师在不将数据传往境外的情况下，用 AI 处理内部文档。",
+      "pros": [
+        "安装非常简单",
+        "开源模型库丰富"
+      ],
+      "considerations": [
+        "大模型需要强 GPU 或大内存",
+        "本地模型通常不及顶级商用模型"
+      ],
+      "industries": [
+        "教育与科研",
+        "重视隐私的企业",
+        "开发者"
+      ],
+      "relatedVneLabel": ""
+    },
+    "vllm-inference-engine": {
+      "title": "vLLM（高吞吐量大模型推理引擎）",
+      "originCountry": "美国（源自加州大学伯克利分校）",
+      "priceNote": "免费，Apache-2.0 开源（约 98.6k GitHub 星标，2026年12月9日核对）",
+      "shortDesc": "用于在 GPU 上高吞吐量部署大语言模型的开源库和服务器，提供兼容 OpenAI 的 API。",
+      "tldr": "当企业需要自托管大模型并服务大量并发用户时，vLLM 是常见选择。",
+      "highlights": [
+        "Apache-2.0",
+        "兼容 OpenAI API",
+        "自托管"
+      ],
+      "specs": [
+        {
+          "label": "许可",
+          "value": "Apache-2.0（约 9.86 万 GitHub 星标）"
+        },
+        {
+          "label": "硬件",
+          "value": "英伟达、AMD GPU 及其他加速器（据项目文档）"
+        }
+      ],
+      "economicImpact": "为有数据本地化要求的企业降低自托管 AI 的成本。",
+      "pros": [
+        "推理服务性能高",
+        "社区和支持者众多"
+      ],
+      "considerations": [
+        "需要团队运维 GPU",
+        "没有面向最终用户的界面"
+      ],
+      "industries": [
+        "AI 企业",
+        "银行与电信",
+        "科研"
+      ],
+      "relatedVneLabel": ""
+    },
+    "open-webui-self-hosted-chat": {
+      "title": "Open WebUI（自托管 AI 聊天界面）",
+      "originCountry": "美国",
+      "priceNote": "免费；自 v0.6.6 起含品牌保留条款（非 OSI 认可许可），企业版需询价（约 16.06 万 GitHub 星标，2026年12月9日核对）",
+      "shortDesc": "类似 ChatGPT 的网页界面，可调用 Ollama 或兼容 OpenAI 的 API 提供的模型，支持用户管理和文档问答。",
+      "tldr": "与 Ollama 或 vLLM 搭配，Open WebUI 可为学校和企业搭建内部版 ChatGPT。",
+      "highlights": [
+        "类 ChatGPT 界面",
+        "自托管",
+        "文档 RAG"
+      ],
+      "specs": [
+        {
+          "label": "许可",
+          "value": "v0.6.5 及以前为 BSD-3；v0.6.6 起增加品牌条款"
+        },
+        {
+          "label": "模型后端",
+          "value": "Ollama、兼容 OpenAI 的 API"
+        }
+      ],
+      "economicImpact": "让机构在掌控数据和成本的同时为员工提供 AI 工具。",
+      "pros": [
+        "界面熟悉易用",
+        "社区非常庞大"
+      ],
+      "considerations": [
+        "用户超过 50 人且无企业许可时不得移除 Open WebUI 品牌",
+        "需自行运维和安全更新"
+      ],
+      "industries": [
+        "教育",
+        "企业",
+        "公共部门"
+      ],
+      "relatedVneLabel": ""
+    },
+    "comfyui-generative-media": {
+      "title": "ComfyUI（基于节点的 AI 图像与视频生成工具）",
+      "originCountry": "美国",
+      "priceNote": "免费，GPL-3.0 开源（约 150.6k GitHub 星标，2026年12月9日核对）",
+      "shortDesc": "开源软件，可在配备 GPU 的电脑上以节点图形式搭建 AI 图像、视频和音频生成流程。",
+      "tldr": "ComfyUI 让营销和设计团队能够精细控制基于开源模型的内容生成流程。",
+      "highlights": [
+        "节点图",
+        "AI 图像与视频",
+        "GPL-3.0"
+      ],
+      "specs": [
+        {
+          "label": "许可",
+          "value": "GPL-3.0（约 15.06 万 GitHub 星标）"
+        },
+        {
+          "label": "要求",
+          "value": "建议使用大显存独立 GPU"
+        }
+      ],
+      "economicImpact": "降低中小企业和代理公司的图像与视频制作成本。",
+      "pros": [
+        "灵活，可复用流程",
+        "扩展节点生态丰富"
+      ],
+      "considerations": [
+        "新手学习曲线陡峭",
+        "需注意各模型的版权和许可"
+      ],
+      "industries": [
+        "营销与广告",
+        "设计与创意",
+        "电子商务"
+      ],
+      "relatedVneLabel": ""
+    },
+    "langfuse-llm-observability": {
+      "title": "Langfuse（大模型应用可观测性与评估）",
+      "originCountry": "德国",
+      "priceNote": "Hobby 免费；Core 每月 29 美元；Pro 每月 199 美元；Enterprise 每月 2,499 美元；可自托管（约 3.84 万 GitHub 星标，2026年12月9日核对）",
+      "shortDesc": "为大模型应用和 AI 智能体提供链路追踪、成本统计、提示词管理和质量评估的平台。",
+      "tldr": "Langfuse 帮助团队了解聊天机器人或智能体的回答质量和成本。",
+      "highlights": [
+        "大模型追踪",
+        "提示词管理",
+        "可自托管"
+      ],
+      "specs": [
+        {
+          "label": "云方案",
+          "value": "Hobby、Core、Pro、Enterprise"
+        },
+        {
+          "label": "集成",
+          "value": "OpenTelemetry、LangChain、LlamaIndex 及 Python/JS SDK（据厂商）"
+        }
+      ],
+      "economicImpact": "帮助企业在生产环境中运行 AI 应用并控制质量与成本。",
+      "pros": [
+        "有免费方案可起步",
+        "可自托管以掌控数据"
+      ],
+      "considerations": [
+        "需要在应用代码中接入",
+        "成本随事件量增长"
+      ],
+      "industries": [
+        "AI 企业",
+        "SaaS",
+        "银行与金融科技"
+      ],
+      "relatedVneLabel": ""
+    },
+    "openrouter-unified-llm-api": {
+      "title": "OpenRouter（一个 API 调用数百个 AI 模型）",
+      "originCountry": "美国",
+      "priceNote": "有免费方案；按量付费，平台费 5.5%（Standard）或 8%（Business）；企业版需询价（2026年12月9日核对）",
+      "shortDesc": "通过一个兼容 OpenAI 的 API 调用多家提供商模型的路由服务，按各提供商标价计费。",
+      "tldr": "OpenRouter 让用户无需与每家厂商签约即可快速比较和切换模型。",
+      "highlights": [
+        "统一 API",
+        "多家提供商",
+        "免费方案"
+      ],
+      "specs": [
+        {
+          "label": "平台费",
+          "value": "购买额度时收取 5.5%（Standard）或 8%（Business）"
+        },
+        {
+          "label": "免费方案",
+          "value": "部分免费模型，每日 50 次请求"
+        }
+      ],
+      "economicImpact": "降低初创企业和学生试验 AI 的门槛。",
+      "pros": [
+        "改一个参数即可切换模型",
+        "有免费模型可供学习"
+      ],
+      "considerations": [
+        "数据多经过一个中间方",
+        "模型价格之外另收平台费"
+      ],
+      "industries": [
+        "初创企业",
+        "开发者",
+        "教育"
+      ],
+      "relatedVneLabel": ""
+    },
+    "hugging-face-enterprise-hub": {
+      "title": "Hugging Face Team 与 Enterprise（面向机构的 AI 模型与数据集平台）",
+      "originCountry": "美国 / 法国",
+      "priceNote": "免费版 0 美元；Team 每用户每月 20 美元起；Enterprise 需询价（2026年12月9日核对）",
+      "shortDesc": "Hugging Face Hub 的机构方案，为模型和数据集提供单点登录、权限管理、私有存储和审计日志。",
+      "tldr": "Hugging Face 托管了大量开源 AI 模型；Team/Enterprise 方案让机构可安全地在内部共享。",
+      "highlights": [
+        "开源模型库",
+        "单点登录与审计",
+        "每用户 20 美元起"
+      ],
+      "specs": [
+        {
+          "label": "额外存储",
+          "value": "超出配额每 TB 每月 18 美元"
+        },
+        {
+          "label": "治理",
+          "value": "单点登录、权限控制、审计日志（据厂商）"
+        }
+      ],
+      "economicImpact": "帮助高校和企业按国际标准管理 AI 资产。",
+      "pros": [
+        "可接入庞大的开源模型生态",
+        "Team 方案价格公开透明"
+      ],
+      "considerations": [
+        "数据存储在境外基础设施上",
+        "算力（推理端点）单独计费"
+      ],
+      "industries": [
+        "高校与科研",
+        "AI 企业",
+        "科技"
+      ],
+      "relatedVneLabel": ""
+    },
+    "supabase-postgres-platform": {
+      "title": "Supabase（面向应用的 Postgres、认证与存储平台）",
+      "originCountry": "美国 / 新加坡",
+      "priceNote": "免费版 0 美元；Pro 每月 25 美元起；Team 每月 599 美元起；Enterprise 需询价（Apache-2.0，约 11.6 万 GitHub 星标，2026年12月9日核对）",
+      "shortDesc": "基于 PostgreSQL 的后端平台，提供数据库、用户认证、文件存储、实时功能以及面向 AI 应用的向量支持。",
+      "tldr": "Supabase 让初创企业和学生在几小时内搭建完整后端，并可免费起步。",
+      "highlights": [
+        "PostgreSQL",
+        "免费方案",
+        "Apache-2.0"
+      ],
+      "specs": [
+        {
+          "label": "组件",
+          "value": "数据库、认证、存储、实时、边缘函数、pgvector"
+        },
+        {
+          "label": "免费方案",
+          "value": "项目闲置 1 周后暂停（据厂商）"
+        }
+      ],
+      "economicImpact": "缩短初创企业和学生项目的上线时间。",
+      "pros": [
+        "标准 Postgres，便于迁移",
+        "文档和社区完善"
+      ],
+      "considerations": [
+        "最近的区域在新加坡，而非越南",
+        "规模扩大时成本可能快速上升"
+      ],
+      "industries": [
+        "初创企业",
+        "教育",
+        "SaaS"
+      ],
+      "relatedVneLabel": ""
+    },
+    "metabase-open-source-bi": {
+      "title": "Metabase（易用的 BI 仪表板，含开源版）",
+      "originCountry": "美国",
+      "priceNote": "开源版免费（AGPL）；Starter 每月 100 美元；Pro 每月 575 美元；Enterprise 每年 2 万美元起（2026年12月9日核对）",
+      "shortDesc": "分析与仪表板工具，让不懂 SQL 的用户也能自助查询数据，并提供免费自托管版本。",
+      "tldr": "Metabase（约 5.09 万 GitHub 星标）让中小企业无需 BI 团队即可快速获得业务仪表板。",
+      "highlights": [
+        "无需 SQL",
+        "免费自托管",
+        "嵌入式分析"
+      ],
+      "specs": [
+        {
+          "label": "许可",
+          "value": "AGPL（开源版）；Pro/Enterprise 为商业许可"
+        },
+        {
+          "label": "数据源",
+          "value": "PostgreSQL、MySQL、BigQuery、Snowflake 等"
+        }
+      ],
+      "economicImpact": "帮助小企业以低成本实现数据驱动决策。",
+      "pros": [
+        "非专业人士也易上手",
+        "自托管版免费"
+      ],
+      "considerations": [
+        "高级功能需付费版本",
+        "自托管需要人员运维"
+      ],
+      "industries": [
+        "中小企业",
+        "电子商务",
+        "教育"
+      ],
+      "relatedVneLabel": ""
+    },
+    "grafana-observability": {
+      "title": "Grafana（可观测性与指标可视化）",
+      "originCountry": "美国 / 瑞典",
+      "priceNote": "开源版 AGPL-3.0；云免费版；Pro 每月 19 美元起加用量费；Enterprise 每年 2.5 万美元起（约 7.86 万 GitHub 星标，2026年12月9日核对）",
+      "shortDesc": "用于服务器、应用和物联网指标、日志与链路数据的仪表板和告警工具，可自托管或使用云服务。",
+      "tldr": "Grafana 是从机房到生产线都广泛使用的监控标准工具。",
+      "highlights": [
+        "仪表板与告警",
+        "云免费版",
+        "AGPL-3.0"
+      ],
+      "specs": [
+        {
+          "label": "云免费版",
+          "value": "1 万条指标序列、50 GB 日志/链路/剖析数据、3 个用户（据厂商）"
+        },
+        {
+          "label": "数据源",
+          "value": "Prometheus、Loki、InfluxDB、SQL 等"
+        }
+      ],
+      "economicImpact": "通过及早发现故障帮助企业减少停机时间。",
+      "pros": [
+        "插件生态庞大",
+        "有免费云方案"
+      ],
+      "considerations": [
+        "云费用随数据量增长",
+        "修改和再分发时需注意 AGPL 义务"
+      ],
+      "industries": [
+        "IT 运维",
+        "制造与物联网",
+        "电信"
+      ],
+      "relatedVneLabel": ""
+    },
+    "posthog-product-analytics": {
+      "title": "PostHog（产品分析、会话回放与 A/B 测试）",
+      "originCountry": "美国 / 英国",
+      "priceNote": "免费版 0 美元；按用量计费（如前 100 万事件免费，之后每事件 0.00005 美元）；Boost 每月 250 美元，Scale 每月 750 美元（约 4.15 万 GitHub 星标，2026年12月9日核对）",
+      "shortDesc": "面向产品和营销团队的工具套件：行为分析、会话回放、功能开关、A/B 测试和问卷。",
+      "tldr": "PostHog 将多种分析工具集于一处，每月免费额度足以满足小型网站。",
+      "highlights": [
+        "产品分析",
+        "会话回放",
+        "免费额度"
+      ],
+      "specs": [
+        {
+          "label": "免费额度",
+          "value": "每月 100 万事件、5 千次会话录制（据厂商）"
+        },
+        {
+          "label": "自托管",
+          "value": "提供 Docker 版（MIT），但厂商不提供支持"
+        }
+      ],
+      "economicImpact": "帮助数字企业基于真实行为数据优化转化率。",
+      "pros": [
+        "多合一工具",
+        "按单位公开定价"
+      ],
+      "considerations": [
+        "录制会话时需注意个人数据法规",
+        "数据存储于美国或欧盟"
+      ],
+      "industries": [
+        "电子商务",
+        "SaaS",
+        "数字营销"
+      ],
+      "relatedVneLabel": ""
+    },
+    "wazuh-open-source-siem": {
+      "title": "Wazuh（开源 SIEM 与 XDR）",
+      "originCountry": "美国 / 西班牙",
+      "priceNote": "自托管免费；Wazuh Cloud 每月 571 美元起（最多 100 个代理），923 美元（250 个），1,467 美元（500 个）（约 1.82 万 GitHub 星标，2026年12月9日核对）",
+      "shortDesc": "开源安全监控平台：覆盖服务器、终端和云环境的日志采集、入侵检测、配置与漏洞检查。",
+      "tldr": "Wazuh 让中型企业无需购买昂贵的商业 SIEM 即可具备基础 SOC 能力。",
+      "highlights": [
+        "SIEM/XDR",
+        "免费自托管",
+        "PCI/ISO 合规"
+      ],
+      "specs": [
+        {
+          "label": "功能",
+          "value": "日志分析、入侵检测、文件完整性、漏洞检测"
+        },
+        {
+          "label": "云版本",
+          "value": "14 天试用，无需信用卡（据厂商）"
+        }
+      ],
+      "economicImpact": "在合规要求日益严格的背景下提升企业安全水平。",
+      "pros": [
+        "自托管无许可费用",
+        "社区和文档完善"
+      ],
+      "considerations": [
+        "需要安全人员运维和处理告警",
+        "云方案对小企业而言成本较高"
+      ],
+      "industries": [
+        "银行与金融",
+        "中型企业",
+        "公共部门"
+      ],
+      "relatedVneLabel": ""
+    },
+    "keycloak-identity-sso": {
+      "title": "Keycloak（开源单点登录与身份管理）",
+      "originCountry": "国际（CNCF 项目）",
+      "priceNote": "免费，Apache-2.0 开源（约 38.3k GitHub 星标，2026年12月9日核对）",
+      "shortDesc": "开源身份服务器，支持单点登录、OpenID Connect、SAML、多因素认证以及 LDAP/Active Directory 联合。",
+      "tldr": "Keycloak 是 CNCF 孵化项目，常被用来自托管单点登录以替代付费服务。",
+      "highlights": [
+        "单点登录",
+        "OIDC 与 SAML",
+        "CNCF 项目"
+      ],
+      "specs": [
+        {
+          "label": "协议",
+          "value": "OpenID Connect、OAuth 2.0、SAML 2.0"
+        },
+        {
+          "label": "许可",
+          "value": "Apache-2.0（约 3.83 万 GitHub 星标）"
+        }
+      ],
+      "economicImpact": "帮助高校和企业集中管理账户，降低密码泄露风险。",
+      "pros": [
+        "无许可费用",
+        "开放标准，集成广泛"
+      ],
+      "considerations": [
+        "对新手而言配置复杂",
+        "需自行运维、备份和更新"
+      ],
+      "industries": [
+        "教育",
+        "企业",
+        "公共部门"
+      ],
+      "relatedVneLabel": ""
+    },
+    "bitwarden-business-password": {
+      "title": "Bitwarden Business（面向团队的开源密码管理器）",
+      "originCountry": "美国",
+      "priceNote": "Teams 每用户每月 4 美元；Enterprise 每用户每月 6 美元（按年计费）；个人版免费（2026年12月9日核对）",
+      "shortDesc": "开源密码管理器，提供团队共享密码库、安全策略、单点登录，Enterprise 方案可自托管。",
+      "tldr": "Bitwarden 是以低成本替代在表格或聊天群中保存密码的方案。",
+      "highlights": [
+        "开源",
+        "每用户 4 美元起",
+        "可自托管（Enterprise）"
+      ],
+      "specs": [
+        {
+          "label": "Secrets Manager",
+          "value": "Teams 6 美元、Enterprise 12 美元/用户/月"
+        },
+        {
+          "label": "平台",
+          "value": "网页、浏览器扩展、桌面、移动端、命令行"
+        }
+      ],
+      "economicImpact": "减少账户泄露，这是中小企业安全事件的常见原因。",
+      "pros": [
+        "价格低且公开",
+        "开源可审计"
+      ],
+      "considerations": [
+        "需要培训员工改变习惯",
+        "仅 Enterprise 方案支持自托管"
+      ],
+      "industries": [
+        "中小企业",
+        "代理与营销",
+        "教育"
+      ],
+      "relatedVneLabel": ""
+    },
+    "bizfly-cloud-vietnam": {
+      "title": "Bizfly Cloud（VCCorp 旗下越南本土云平台）",
+      "originCountry": "越南",
+      "priceNote": "云服务器每月 116,820 越南盾起（Basic）；VPS SSD 每月 95,000–900,000 越南盾；Kubernetes Standard-0 控制面免费（不含增值税，2026年12月9日核对）",
+      "shortDesc": "越南云服务商，提供云服务器、VPS、Kubernetes、存储和负载均衡，以越南盾按月或按小时计费。",
+      "tldr": "Bizfly Cloud 是公开定价的本土选择，适合需要将数据存放在越南的网站和应用。",
+      "highlights": [
+        "数据存放在越南",
+        "越南盾公开定价",
+        "Kubernetes"
+      ],
+      "specs": [
+        {
+          "label": "服务器系列",
+          "value": "Basic、Premium、Enterprise、Dedicated、VPS SSD"
+        },
+        {
+          "label": "带宽",
+          "value": "100 Mbps，不限流量（据价目表）"
+        }
+      ],
+      "economicImpact": "帮助企业满足数据本地化要求，并以越南盾开具发票结算。",
+      "pros": [
+        "对越南用户延迟低",
+        "提供越南语技术支持"
+      ],
+      "considerations": [
+        "服务种类少于 AWS、谷歌云",
+        "价格不含增值税"
+      ],
+      "industries": [
+        "中小企业与电商",
+        "传媒",
+        "初创企业"
+      ],
+      "relatedVneLabel": ""
+    },
+    "payos-vietqr-gateway": {
+      "title": "payOS（Casso 推出的 VietQR 银行转账支付网关）",
+      "originCountry": "越南",
+      "priceNote": "提供初始免费交易额度；之后 PRO 方案每笔 350 越南盾起；Flex 与 Enterprise 需询价（据 payOS 2026年12月1日文章，2026年12月9日核对）",
+      "shortDesc": "通过 VietQR 二维码收取银行转账的支付网关，可为网站、应用和门店自动确认交易。",
+      "tldr": "payOS 因资金直达银行账户且成本低，深受个人、个体户和中小企业欢迎。",
+      "highlights": [
+        "VietQR",
+        "资金直达账户",
+        "免费额度"
+      ],
+      "specs": [
+        {
+          "label": "方式",
+          "value": "通过 VietQR 的账户间银行转账"
+        },
+        {
+          "label": "集成",
+          "value": "API、SDK、网站插件（据厂商）"
+        }
+      ],
+      "economicImpact": "推动越南个体户和小型电商的无现金支付。",
+      "pros": [
+        "相比银行卡网关成本低",
+        "易于集成"
+      ],
+      "considerations": [
+        "暂不支持国际支付（据对比文章）",
+        "免费额度随活动变化，请以官网为准"
+      ],
+      "industries": [
+        "个体户",
+        "电子商务",
+        "在线课程"
+      ],
+      "relatedVneLabel": ""
+    },
+    "sepay-bank-transfer-automation": {
+      "title": "SePay（银行转账自动确认与电子发票）",
+      "originCountry": "越南",
+      "priceNote": "免费版 0 越南盾（每月 50 笔交易）；Startup 每月 120,000 越南盾；电子发票每张 100–600 越南盾（不含增值税，2026年12月9日核对）",
+      "shortDesc": "通过监测银行账户余额变动来自动确认转账订单，并提供电子发票开具服务。",
+      "tldr": "SePay 适合需要即时确认转账、无需人工对账的网店和小型 SaaS。",
+      "highlights": [
+        "转账确认",
+        "电子发票",
+        "免费方案"
+      ],
+      "specs": [
+        {
+          "label": "免费方案",
+          "value": "每月 50 笔交易"
+        },
+        {
+          "label": "电子发票",
+          "value": "套餐 180,000 越南盾起（300 张）"
+        }
+      ],
+      "economicImpact": "为通过银行转账销售的小企业减少对账时间和差错。",
+      "pros": [
+        "公开定价，有免费方案",
+        "支付与发票一体"
+      ],
+      "considerations": [
+        "依赖与各银行的连接",
+        "部分方案标注为即将推出"
+      ],
+      "industries": [
+        "电子商务",
+        "SaaS",
+        "个体户"
+      ],
+      "relatedVneLabel": ""
+    },
+    "haravan-omnichannel-commerce": {
+      "title": "Haravan（越南全渠道电商平台）",
+      "originCountry": "越南",
+      "priceNote": "Standard 每月 300,000 越南盾；Omni Pro 680,000；Grow 1,500,000；Scale 3,000,000；Priority 8,000,000（含增值税，2026年12月9日核对）",
+      "shortDesc": "越南的网店搭建与全渠道销售管理平台，覆盖网站、电商平台、社交媒体和实体门店。",
+      "tldr": "Haravan 与已上架的 Sapo、KiotViet 竞争，在品牌网店和零售连锁方面较强。",
+      "highlights": [
+        "全渠道",
+        "越南盾含税定价",
+        "14 天试用"
+      ],
+      "specs": [
+        {
+          "label": "方案",
+          "value": "Standard、Omni Pro、Omni Advanced、Grow、Scale、Priority"
+        },
+        {
+          "label": "附加服务",
+          "value": "增加门店每月 200,000 越南盾；Haravan Flow 每月 3,000,000 越南盾"
+        }
+      ],
+      "economicImpact": "支持越南零售企业数字化转型并拓展销售渠道。",
+      "pros": [
+        "越南语产品与支持",
+        "按规模提供多种方案"
+      ],
+      "considerations": [
+        "高级方案费用较高",
+        "依赖平台应用生态"
+      ],
+      "industries": [
+        "零售",
+        "时尚与美妆",
+        "电子商务"
+      ],
+      "relatedVneLabel": ""
+    },
+    "erpnext-open-source-erp": {
+      "title": "ERPNext（Frappe 开源 ERP）",
+      "originCountry": "印度",
+      "priceNote": "自托管免费（GPL-3.0，约 4.2 万 GitHub 星标）；Frappe Cloud 每月 5 美元起；14 天试用（2026年12月9日核对）",
+      "shortDesc": "开源 ERP，涵盖会计、库存、销售、采购、生产、人力和项目管理，可自托管或使用 Frappe Cloud。",
+      "tldr": "ERPNext 是 Odoo（已上架）的替代方案，适合希望免许可费使用完整 ERP 的企业。",
+      "highlights": [
+        "完整 ERP",
+        "GPL-3.0",
+        "云服务 5 美元起"
+      ],
+      "specs": [
+        {
+          "label": "模块",
+          "value": "会计、库存、销售、采购、生产、人力、项目"
+        },
+        {
+          "label": "框架",
+          "value": "Frappe 框架（Python/JS）"
+        }
+      ],
+      "economicImpact": "为中小企业提供低成本 ERP，也是信息管理类课程的良好教学素材。",
+      "pros": [
+        "无许可费用",
+        "可深度定制"
+      ],
+      "considerations": [
+        "越南会计准则需要额外定制",
+        "实施需要合作伙伴或技术团队"
+      ],
+      "industries": [
+        "制造业",
+        "分销与零售",
+        "教育"
       ],
       "relatedVneLabel": ""
     }

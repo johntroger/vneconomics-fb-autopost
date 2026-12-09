@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-09T12:33:43.762Z",
-  "count": 166,
+  "generatedAt": "2026-12-09T12:36:56.613Z",
+  "count": 194,
   "marketplace_faqs": [
     {
       "q": "Sàn Công nghệ VNEconomics có bán hàng trực tiếp hay thu phí trung gian không?",
@@ -5064,7 +5064,7 @@
       "titleEn": "FPT AI Factory (Sovereign NVIDIA GPU Cloud in Vietnam & Japan)",
       "vendor": "FPT Smart Cloud",
       "releaseYear": "2024–2026",
-      "priceNoteVi": "Thuê GPU Cloud theo giờ/tháng & Gói AI Studio (Tham khảo T12/2026)",
+      "priceNoteVi": "Thuê GPU theo giờ: H100 $3.49/giờ, H200 $6.60/giờ, B300 $6.99/giờ (kiểm tra 09/12/2026)",
       "shortDescVi": "Hạ tầng siêu tính toán AI đầu tư hàng trăm triệu USD sử dụng cụm hàng nghìn GPU NVIDIA H100/H200 đặt tại Việt Nam và Nhật Bản, đạt chuẩn chủ quyền dữ liệu.",
       "tldrVi": "FPT AI Factory giúp doanh nghiệp Việt Nam và khu vực thuê cụm GPU NVIDIA H100/H200 để huấn luyện AI mà dữ liệu vẫn nằm hoàn toàn trong biên giới pháp lý sở tại.",
       "economicImpactVi": "Thúc đẩy làn sóng AI tạo sinh \"Make-in-Vietnam\" cho ngân hàng, viễn thông và y tế mà không lo vi phạm Nghị định 13 về bảo vệ dữ liệu cá nhân.",
@@ -5869,6 +5869,958 @@
         {
           "label": "Tích hợp",
           "value": "350+ kết nối (AWS, GCP, Azure, GitHub, Jira, Slack, Rippling)"
+        }
+      ]
+    },
+    {
+      "slug": "unitree-r1-humanoid",
+      "division": "hardware",
+      "categorySlug": "robot-automation",
+      "titleVi": "Unitree R1 (Robot hình người cỡ nhỏ giá thấp)",
+      "titleEn": "Unitree R1 (Low-Cost Compact Humanoid Robot)",
+      "vendor": "Unitree Robotics",
+      "releaseYear": "2025–2026",
+      "priceNoteVi": "Từ $4,900 (R1 AIR), $5,900 (R1); bản EDU liên hệ. Chưa gồm thuế, vận chuyển (kiểm tra 09/12/2026)",
+      "shortDescVi": "Robot hình người cỡ nhỏ của Unitree, được hãng giới thiệu là dòng giá thấp nhất của mình, nhắm tới nghiên cứu, giáo dục và nhà phát triển.",
+      "tldrVi": "R1 hạ giá robot hình người xuống mức vài nghìn USD, đủ để phòng lab đại học và nhóm nghiên cứu nhỏ cân nhắc mua thử nghiệm.",
+      "economicImpactVi": "Giúp trường học và doanh nghiệp Việt tiếp cận robot hình người để giảng dạy AI hiện thân (embodied AI) với chi phí thấp hơn nhiều so với dòng H1/G1.",
+      "prosVi": [
+        "Giá niêm yết công khai trên trang hãng",
+        "Hệ sinh thái Unitree đã có cộng đồng phát triển lớn"
+      ],
+      "considerationsVi": [
+        "Giá chưa gồm thuế nhập khẩu và vận chuyển về Việt Nam",
+        "Khả năng thực tế của robot hình người giá thấp còn hạn chế, cần đánh giá theo nhu cầu cụ thể"
+      ],
+      "referenceUrl": "https://www.unitree.com/R1",
+      "referenceDomain": "unitree.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Phiên bản",
+          "value": "R1 AIR, R1, R1 EDU (theo trang hãng)"
+        },
+        {
+          "label": "Đối tượng",
+          "value": "Nghiên cứu, giáo dục, nhà phát triển"
+        }
+      ]
+    },
+    {
+      "slug": "reachy-mini-open-source-robot",
+      "division": "hardware",
+      "categorySlug": "robot-automation",
+      "titleVi": "Reachy Mini (Robot để bàn mã nguồn mở của Hugging Face)",
+      "titleEn": "Reachy Mini (Open-Source Desktop Robot by Hugging Face)",
+      "vendor": "Hugging Face / Pollen Robotics",
+      "releaseYear": "2025–2026",
+      "priceNoteVi": "Lite $399, Wireless $499 (chưa gồm thuế, phí ship; giao trong tối đa 90 ngày, kiểm tra 09/12/2026)",
+      "shortDescVi": "Robot để bàn mã nguồn mở do Pollen Robotics và Hugging Face phát triển, lập trình bằng Python để thử nghiệm các mô hình AI.",
+      "tldrVi": "Reachy Mini là cách rẻ để sinh viên đưa mô hình AI từ màn hình ra một thiết bị vật lý có camera, micro và loa.",
+      "economicImpactVi": "Hạ rào cản học robot và AI tương tác cho trường học, câu lạc bộ STEM tại Việt Nam.",
+      "prosVi": [
+        "Giá thấp, phần mềm mở",
+        "Kết nối trực tiếp với kho mô hình Hugging Face"
+      ],
+      "considerationsVi": [
+        "Thời gian giao hàng có thể tới 90 ngày",
+        "Là robot để bàn, không di chuyển hay cầm nắm vật"
+      ],
+      "referenceUrl": "https://huggingface.co/blog/reachy-mini",
+      "referenceDomain": "huggingface.co",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Giấy phép phần mềm",
+          "value": "Apache-2.0 (repo pollen-robotics/reachy_mini, ~1.7k sao GitHub)"
+        },
+        {
+          "label": "Phiên bản",
+          "value": "Lite (cắm máy tính) và Wireless"
+        }
+      ]
+    },
+    {
+      "slug": "dji-dock-3-drone-in-a-box",
+      "division": "hardware",
+      "categorySlug": "flycam-uav",
+      "titleVi": "DJI Dock 3 (Trạm drone tự động gắn được lên xe)",
+      "titleEn": "DJI Dock 3 (Vehicle-Mountable Drone-in-a-Box)",
+      "vendor": "DJI Enterprise",
+      "releaseYear": "2025–2026",
+      "priceNoteVi": "Liên hệ hãng hoặc đại lý (trang chính hãng không niêm yết giá, kiểm tra 09/12/2026)",
+      "shortDescVi": "Trạm cất hạ cánh và sạc tự động cho drone Matrice 4D/4TD, theo DJI có thể lắp cố định hoặc gắn trên xe để vận hành từ xa.",
+      "tldrVi": "Dock 3 cho phép tuần tra, kiểm tra hạ tầng theo lịch mà không cần phi công có mặt tại hiện trường (công bố 27/02/2025).",
+      "economicImpactVi": "Giảm chi phí nhân công cho kiểm tra lưới điện, khu công nghiệp, mỏ và an ninh khu vực rộng.",
+      "prosVi": [
+        "Vận hành từ xa theo lịch",
+        "Tích hợp nền tảng quản lý FlightHub của DJI"
+      ],
+      "considerationsVi": [
+        "Cần giấy phép bay và quy định vận hành drone tự động tại Việt Nam",
+        "Giá chỉ có qua báo giá dự án"
+      ],
+      "referenceUrl": "https://enterprise.dji.com/news/detail/dock-3-release",
+      "referenceDomain": "enterprise.dji.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Drone đi kèm",
+          "value": "DJI Matrice 4D / 4TD"
+        },
+        {
+          "label": "Kiểu lắp đặt",
+          "value": "Cố định hoặc trên xe (theo hãng)"
+        }
+      ]
+    },
+    {
+      "slug": "coldcard-q-bitcoin-wallet",
+      "division": "hardware",
+      "categorySlug": "hardware-wallet-security",
+      "titleVi": "COLDCARD Q (Ví cứng Bitcoin air-gapped bàn phím QWERTY)",
+      "titleEn": "COLDCARD Q (Air-Gapped Bitcoin Wallet with QWERTY Keyboard)",
+      "vendor": "Coinkite",
+      "releaseYear": "2024–2026",
+      "priceNoteVi": "$319 (giá gốc $369), còn hàng; COLDCARD Mk5 $219 (kiểm tra 09/12/2026)",
+      "shortDescVi": "Ví cứng chỉ hỗ trợ Bitcoin của Coinkite, có bàn phím QWERTY, màn hình lớn và có thể ký giao dịch không cần kết nối (qua QR hoặc thẻ nhớ).",
+      "tldrVi": "COLDCARD Q nhắm tới người giữ Bitcoin dài hạn và ví đa chữ ký, nơi yêu cầu không kết nối là ưu tiên.",
+      "economicImpactVi": "Phục vụ nhu cầu tự lưu ký Bitcoin an toàn khi người dùng Việt ngày càng quan tâm tới tài sản số.",
+      "prosVi": [
+        "Không cần cắm máy tính khi ký",
+        "Firmware công khai mã nguồn để kiểm tra"
+      ],
+      "considerationsVi": [
+        "Không hỗ trợ altcoin",
+        "Giao diện thiên về người dùng có kinh nghiệm"
+      ],
+      "referenceUrl": "https://store.coinkite.com/store/cc-q1",
+      "referenceDomain": "coinkite.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Ký giao dịch",
+          "value": "QR, microSD, NFC hoặc USB (theo hãng)"
+        },
+        {
+          "label": "Tài sản hỗ trợ",
+          "value": "Chỉ Bitcoin"
+        }
+      ]
+    },
+    {
+      "slug": "elegoo-centauri-carbon",
+      "division": "hardware",
+      "categorySlug": "3d-printing-fab",
+      "titleVi": "Elegoo Centauri Carbon (Máy in 3D CoreXY khung kín giá thấp)",
+      "titleEn": "Elegoo Centauri Carbon (Budget Enclosed CoreXY 3D Printer)",
+      "vendor": "ELEGOO",
+      "releaseYear": "2025–2026",
+      "priceNoteVi": "$438.41 trên trang hãng, đang hết hàng (kiểm tra 09/12/2026)",
+      "shortDescVi": "Máy in 3D FDM khung kín kiến trúc CoreXY của Elegoo, được hãng định vị cho người mới và trường học cần in nhanh vật liệu như PLA, PETG, sợi carbon.",
+      "tldrVi": "Centauri Carbon đưa máy in khung kín tốc độ cao xuống mức giá vài trăm USD, hợp với phòng lab trường học.",
+      "economicImpactVi": "Giúp trường học và xưởng nhỏ làm mẫu nhanh với chi phí đầu tư thấp.",
+      "prosVi": [
+        "Giá thấp so với máy khung kín cùng loại",
+        "Khung kín giúp in vật liệu kỹ thuật ổn định hơn"
+      ],
+      "considerationsVi": [
+        "Đang hết hàng trên trang hãng tại thời điểm kiểm tra",
+        "Hệ sinh thái phụ kiện nhỏ hơn Bambu Lab"
+      ],
+      "referenceUrl": "https://www.elegoo.com/products/centauri-carbon",
+      "referenceDomain": "elegoo.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Kiến trúc",
+          "value": "CoreXY, khung kín"
+        },
+        {
+          "label": "Vật liệu",
+          "value": "PLA, PETG, TPU, vật liệu pha sợi carbon (theo hãng)"
+        }
+      ]
+    },
+    {
+      "slug": "nvidia-jetson-agx-thor",
+      "division": "hardware",
+      "categorySlug": "edge-ai-xr",
+      "titleVi": "NVIDIA Jetson AGX Thor Developer Kit (Máy tính AI biên cho robot)",
+      "titleEn": "NVIDIA Jetson AGX Thor Developer Kit (Edge AI Computer for Robotics)",
+      "vendor": "NVIDIA",
+      "releaseYear": "2025–2026",
+      "priceNoteVi": "$5,499 trên NVIDIA Marketplace, đang hết hàng (lúc ra mắt 2025 là $3,499; kiểm tra 09/12/2026)",
+      "shortDescVi": "Bộ phát triển Jetson thế hệ Blackwell với 128 GB bộ nhớ, được NVIDIA giới thiệu cho robot hình người và AI vật lý chạy tại chỗ.",
+      "tldrVi": "Thor là bước nâng cấp lớn so với Jetson Orin, cho phép chạy mô hình ngôn ngữ và thị giác lớn ngay trên robot.",
+      "economicImpactVi": "Hỗ trợ các nhóm robot và nhà máy thông minh tại Việt Nam thử nghiệm AI vật lý mà không phụ thuộc đám mây.",
+      "prosVi": [
+        "Hệ sinh thái phần mềm robot của NVIDIA",
+        "Chạy được mô hình lớn ngay trên thiết bị"
+      ],
+      "considerationsVi": [
+        "Giá trên Marketplace đã tăng so với lúc ra mắt và đang hết hàng",
+        "Cần kỹ năng nhúng và robot để khai thác"
+      ],
+      "referenceUrl": "https://marketplace.nvidia.com/en-us/enterprise/robotics-edge/jetson-thor-developer-kit/",
+      "referenceDomain": "nvidia.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Bộ nhớ",
+          "value": "128 GB LPDDR5X"
+        },
+        {
+          "label": "Phần mềm",
+          "value": "JetPack, Isaac, Holoscan (theo NVIDIA)"
+        }
+      ]
+    },
+    {
+      "slug": "samsung-galaxy-xr",
+      "division": "hardware",
+      "categorySlug": "edge-ai-xr",
+      "titleVi": "Samsung Galaxy XR (Kính thực tế hỗn hợp chạy Android XR)",
+      "titleEn": "Samsung Galaxy XR (Android XR Mixed Reality Headset)",
+      "vendor": "Samsung",
+      "releaseYear": "2025–2026",
+      "priceNoteVi": "$1,799.99 (bản 256 GB, trang Samsung Mỹ, kiểm tra 09/12/2026)",
+      "shortDescVi": "Kính thực tế hỗn hợp của Samsung chạy nền tảng Android XR của Google, tích hợp trợ lý Gemini và chạy được ứng dụng Android.",
+      "tldrVi": "Galaxy XR là lựa chọn thay thế Apple Vision Pro với giá thấp hơn khoảng một nửa.",
+      "economicImpactVi": "Mở rộng lựa chọn kính XR cho đào tạo, thiết kế và trình diễn sản phẩm.",
+      "prosVi": [
+        "Chạy ứng dụng Android quen thuộc",
+        "Rẻ hơn Vision Pro đáng kể"
+      ],
+      "considerationsVi": [
+        "Chưa bán chính hãng tại Việt Nam tại thời điểm kiểm tra",
+        "Kho ứng dụng XR chuyên biệt còn đang phát triển"
+      ],
+      "referenceUrl": "https://www.samsung.com/us/business/xr/galaxy-xr/",
+      "referenceDomain": "samsung.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Nền tảng",
+          "value": "Android XR (Google)"
+        },
+        {
+          "label": "Bộ nhớ trong",
+          "value": "256 GB"
+        }
+      ]
+    },
+    {
+      "slug": "home-assistant-green",
+      "division": "hardware",
+      "categorySlug": "iot-satellite-connectivity",
+      "titleVi": "Home Assistant Green (Bộ điều khiển nhà thông minh chạy tại chỗ)",
+      "titleEn": "Home Assistant Green (Local-First Smart Home Hub)",
+      "vendor": "Nabu Casa / Open Home Foundation",
+      "releaseYear": "2023–2026",
+      "priceNoteVi": "Giá đề xuất $199 / €179 (cập nhật 24/04/2026, kiểm tra 09/12/2026)",
+      "shortDescVi": "Thiết bị cài sẵn Home Assistant, nền tảng nhà thông minh mã nguồn mở điều khiển thiết bị của nhiều hãng mà không phụ thuộc đám mây.",
+      "tldrVi": "Home Assistant Green là cách nhanh nhất để chạy Home Assistant (Apache-2.0, ~92.8k sao GitHub) mà không phải tự cài.",
+      "economicImpactVi": "Giúp hộ gia đình, văn phòng nhỏ tự động hóa và tiết kiệm điện mà dữ liệu vẫn ở trong nhà.",
+      "prosVi": [
+        "Không phụ thuộc đám mây của một hãng",
+        "Cộng đồng tích hợp rất lớn"
+      ],
+      "considerationsVi": [
+        "Cần thời gian cấu hình ban đầu",
+        "Giá đã tăng từ $99 lên $199 trong năm 2026"
+      ],
+      "referenceUrl": "https://www.home-assistant.io/green/",
+      "referenceDomain": "home-assistant.io",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Phần mềm",
+          "value": "Home Assistant (Apache-2.0)"
+        },
+        {
+          "label": "Kết nối",
+          "value": "Ethernet, USB; thêm Zigbee/Thread qua thiết bị mở rộng"
+        }
+      ]
+    },
+    {
+      "slug": "rak-meshtastic-starter-kit",
+      "division": "hardware",
+      "categorySlug": "iot-satellite-connectivity",
+      "titleVi": "RAK WisBlock Meshtastic Starter Kit (Mạng nhắn tin LoRa không cần sóng di động)",
+      "titleEn": "RAK WisBlock Meshtastic Starter Kit (Off-Grid LoRa Mesh Messaging)",
+      "vendor": "RAKwireless / Meshtastic",
+      "releaseYear": "2022–2026",
+      "priceNoteVi": "$24.99 – $60.99 tùy bo mạch (trang RAK, kiểm tra 09/12/2026)",
+      "shortDescVi": "Bộ phần cứng LoRa chạy firmware Meshtastic, cho phép nhắn tin và chia sẻ vị trí qua mạng lưới các nút LoRa, không cần sóng điện thoại hay Internet.",
+      "tldrVi": "Meshtastic (GPL-3.0, ~8.7k sao GitHub) hữu ích cho vùng sâu, đi rừng, biển và liên lạc khi thiên tai làm mất sóng.",
+      "economicImpactVi": "Một lớp liên lạc dự phòng giá rẻ cho cứu hộ, nông nghiệp và ngư dân.",
+      "prosVi": [
+        "Giá rất thấp",
+        "Không cần hạ tầng nhà mạng"
+      ],
+      "considerationsVi": [
+        "Băng thông thấp, chỉ phù hợp tin nhắn ngắn",
+        "Phải chọn đúng băng tần LoRa được phép tại Việt Nam"
+      ],
+      "referenceUrl": "https://store.rakwireless.com/products/wisblock-meshtastic-starter-kit",
+      "referenceDomain": "rakwireless.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Firmware",
+          "value": "Meshtastic (GPL-3.0)"
+        },
+        {
+          "label": "Kết nối điện thoại",
+          "value": "Bluetooth tới ứng dụng Meshtastic"
+        }
+      ]
+    },
+    {
+      "slug": "ollama-local-llm",
+      "division": "solution",
+      "categorySlug": "generative-ai-agents",
+      "titleVi": "Ollama (Chạy mô hình ngôn ngữ lớn ngay trên máy tính)",
+      "titleEn": "Ollama (Run Large Language Models Locally)",
+      "vendor": "Ollama",
+      "releaseYear": "2023–2026",
+      "priceNoteVi": "Chạy local miễn phí (MIT); Cloud: Pro $20/tháng, Max $100/tháng, Team $500/tháng (kiểm tra 09/12/2026)",
+      "shortDescVi": "Công cụ tải và chạy các mô hình ngôn ngữ mở trên máy cá nhân bằng một câu lệnh, kèm tùy chọn chạy mô hình lớn trên đám mây của Ollama.",
+      "tldrVi": "Ollama (~189.7k sao GitHub) là điểm khởi đầu phổ biến cho \"AI riêng tư\": dữ liệu không rời khỏi máy.",
+      "economicImpactVi": "Giúp doanh nghiệp và giảng viên Việt dùng AI với tài liệu nội bộ mà không gửi dữ liệu ra nước ngoài.",
+      "prosVi": [
+        "Cài đặt rất đơn giản",
+        "Kho mô hình mở phong phú"
+      ],
+      "considerationsVi": [
+        "Mô hình lớn cần GPU hoặc RAM nhiều",
+        "Mô hình chạy local thường kém hơn mô hình thương mại hàng đầu"
+      ],
+      "referenceUrl": "https://ollama.com/",
+      "referenceDomain": "ollama.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Giấy phép",
+          "value": "MIT (~189.7k sao GitHub)"
+        },
+        {
+          "label": "Nền tảng",
+          "value": "macOS, Windows, Linux; API tương thích OpenAI"
+        }
+      ]
+    },
+    {
+      "slug": "vllm-inference-engine",
+      "division": "solution",
+      "categorySlug": "generative-ai-agents",
+      "titleVi": "vLLM (Máy chủ suy luận LLM thông lượng cao)",
+      "titleEn": "vLLM (High-Throughput LLM Inference Engine)",
+      "vendor": "vLLM Project",
+      "releaseYear": "2023–2026",
+      "priceNoteVi": "Miễn phí, mã nguồn mở Apache-2.0 (~98.6k sao GitHub, kiểm tra 09/12/2026)",
+      "shortDescVi": "Thư viện và máy chủ suy luận mã nguồn mở để phục vụ mô hình ngôn ngữ lớn với thông lượng cao trên GPU, cung cấp API tương thích OpenAI.",
+      "tldrVi": "vLLM là lựa chọn phổ biến khi doanh nghiệp muốn tự host LLM cho nhiều người dùng đồng thời.",
+      "economicImpactVi": "Giảm chi phí vận hành AI tự host cho doanh nghiệp có yêu cầu lưu trữ dữ liệu trong nước.",
+      "prosVi": [
+        "Hiệu năng phục vụ cao",
+        "Cộng đồng và nhà tài trợ lớn"
+      ],
+      "considerationsVi": [
+        "Cần đội kỹ thuật vận hành GPU",
+        "Không có giao diện người dùng cuối"
+      ],
+      "referenceUrl": "https://docs.vllm.ai/",
+      "referenceDomain": "vllm.ai",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Giấy phép",
+          "value": "Apache-2.0 (~98.6k sao GitHub)"
+        },
+        {
+          "label": "Phần cứng",
+          "value": "GPU NVIDIA, AMD và các bộ tăng tốc khác (theo tài liệu dự án)"
+        }
+      ]
+    },
+    {
+      "slug": "open-webui-self-hosted-chat",
+      "division": "solution",
+      "categorySlug": "generative-ai-agents",
+      "titleVi": "Open WebUI (Giao diện chat AI tự host)",
+      "titleEn": "Open WebUI (Self-Hosted AI Chat Interface)",
+      "vendor": "Open WebUI",
+      "releaseYear": "2023–2026",
+      "priceNoteVi": "Miễn phí; từ v0.6.6 có điều khoản giữ thương hiệu (không phải giấy phép OSI), bản Enterprise liên hệ (~160.6k sao GitHub, kiểm tra 09/12/2026)",
+      "shortDescVi": "Giao diện web kiểu ChatGPT để dùng mô hình chạy qua Ollama hoặc API tương thích OpenAI, có quản lý người dùng và chat với tài liệu.",
+      "tldrVi": "Open WebUI kết hợp với Ollama hoặc vLLM tạo thành một \"ChatGPT nội bộ\" cho trường học, doanh nghiệp.",
+      "economicImpactVi": "Giúp tổ chức cung cấp AI cho nhân viên mà vẫn kiểm soát dữ liệu và chi phí.",
+      "prosVi": [
+        "Giao diện quen thuộc, dễ dùng",
+        "Cộng đồng rất lớn"
+      ],
+      "considerationsVi": [
+        "Không được gỡ thương hiệu Open WebUI nếu trên 50 người dùng mà không có bản Enterprise",
+        "Cần tự vận hành và cập nhật bảo mật"
+      ],
+      "referenceUrl": "https://docs.openwebui.com/",
+      "referenceDomain": "openwebui.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Giấy phép",
+          "value": "BSD-3 đến v0.6.5; từ v0.6.6 thêm điều khoản thương hiệu"
+        },
+        {
+          "label": "Kết nối mô hình",
+          "value": "Ollama, API tương thích OpenAI"
+        }
+      ]
+    },
+    {
+      "slug": "comfyui-generative-media",
+      "division": "solution",
+      "categorySlug": "generative-ai-agents",
+      "titleVi": "ComfyUI (Tạo ảnh và video AI theo sơ đồ node)",
+      "titleEn": "ComfyUI (Node-Based Generative Image & Video Studio)",
+      "vendor": "Comfy Org",
+      "releaseYear": "2023–2026",
+      "priceNoteVi": "Miễn phí, mã nguồn mở GPL-3.0 (~150.6k sao GitHub, kiểm tra 09/12/2026)",
+      "shortDescVi": "Phần mềm mã nguồn mở để dựng quy trình tạo ảnh, video, âm thanh bằng AI dưới dạng sơ đồ node, chạy trên máy có GPU.",
+      "tldrVi": "ComfyUI cho đội marketing và thiết kế kiểm soát chi tiết quy trình tạo nội dung bằng mô hình mở.",
+      "economicImpactVi": "Hạ chi phí sản xuất hình ảnh, video quảng cáo cho SME và agency.",
+      "prosVi": [
+        "Linh hoạt, tái sử dụng quy trình",
+        "Hệ sinh thái node mở rộng phong phú"
+      ],
+      "considerationsVi": [
+        "Đường học tập dốc với người mới",
+        "Cần lưu ý bản quyền và giấy phép của từng mô hình"
+      ],
+      "referenceUrl": "https://www.comfy.org/",
+      "referenceDomain": "comfy.org",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Giấy phép",
+          "value": "GPL-3.0 (~150.6k sao GitHub)"
+        },
+        {
+          "label": "Yêu cầu",
+          "value": "Khuyến nghị GPU rời nhiều VRAM"
+        }
+      ]
+    },
+    {
+      "slug": "langfuse-llm-observability",
+      "division": "solution",
+      "categorySlug": "generative-ai-agents",
+      "titleVi": "Langfuse (Theo dõi và đánh giá ứng dụng LLM)",
+      "titleEn": "Langfuse (LLM Observability & Evaluation)",
+      "vendor": "Langfuse",
+      "releaseYear": "2023–2026",
+      "priceNoteVi": "Hobby $0; Core $29/tháng; Pro $199/tháng; Enterprise $2,499/tháng; có bản tự host (~38.4k sao GitHub, kiểm tra 09/12/2026)",
+      "shortDescVi": "Nền tảng ghi vết, đo chi phí, quản lý prompt và đánh giá chất lượng cho ứng dụng dùng mô hình ngôn ngữ lớn và AI agent.",
+      "tldrVi": "Langfuse giúp đội phát triển biết chatbot hay agent của mình đang trả lời đúng hay sai và tốn bao nhiêu tiền.",
+      "economicImpactVi": "Giúp doanh nghiệp đưa ứng dụng AI vào vận hành với kiểm soát chất lượng và chi phí.",
+      "prosVi": [
+        "Có gói miễn phí để bắt đầu",
+        "Tự host được khi cần giữ dữ liệu"
+      ],
+      "considerationsVi": [
+        "Cần tích hợp vào mã nguồn ứng dụng",
+        "Chi phí tăng theo khối lượng sự kiện"
+      ],
+      "referenceUrl": "https://langfuse.com/",
+      "referenceDomain": "langfuse.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Gói đám mây",
+          "value": "Hobby, Core, Pro, Enterprise"
+        },
+        {
+          "label": "Tích hợp",
+          "value": "OpenTelemetry, LangChain, LlamaIndex và SDK Python/JS (theo hãng)"
+        }
+      ]
+    },
+    {
+      "slug": "openrouter-unified-llm-api",
+      "division": "solution",
+      "categorySlug": "generative-ai-agents",
+      "titleVi": "OpenRouter (Một API cho hàng trăm mô hình AI)",
+      "titleEn": "OpenRouter (One API for Hundreds of AI Models)",
+      "vendor": "OpenRouter",
+      "releaseYear": "2023–2026",
+      "priceNoteVi": "Có gói Free; trả theo dùng với phí nền tảng 5.5% (Standard) hoặc 8% (Business); Enterprise liên hệ (kiểm tra 09/12/2026)",
+      "shortDescVi": "Dịch vụ trung gian cho phép gọi mô hình của nhiều nhà cung cấp qua một API tương thích OpenAI, tính tiền theo giá niêm yết của từng nhà cung cấp.",
+      "tldrVi": "OpenRouter giúp so sánh và đổi mô hình nhanh mà không phải ký hợp đồng với từng hãng.",
+      "economicImpactVi": "Giảm rào cản thử nghiệm AI cho startup và sinh viên Việt.",
+      "prosVi": [
+        "Đổi mô hình chỉ bằng một tham số",
+        "Có mô hình miễn phí để học"
+      ],
+      "considerationsVi": [
+        "Dữ liệu đi qua thêm một bên trung gian",
+        "Phí nền tảng cộng thêm vào giá mô hình"
+      ],
+      "referenceUrl": "https://openrouter.ai/",
+      "referenceDomain": "openrouter.ai",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Phí nền tảng",
+          "value": "5.5% (Standard), 8% (Business) khi nạp tín dụng"
+        },
+        {
+          "label": "Gói Free",
+          "value": "Một số mô hình miễn phí, giới hạn 50 yêu cầu/ngày"
+        }
+      ]
+    },
+    {
+      "slug": "hugging-face-enterprise-hub",
+      "division": "solution",
+      "categorySlug": "generative-ai-agents",
+      "titleVi": "Hugging Face Team & Enterprise (Kho mô hình và dữ liệu AI cho tổ chức)",
+      "titleEn": "Hugging Face Team & Enterprise (AI Model & Dataset Hub for Organisations)",
+      "vendor": "Hugging Face",
+      "releaseYear": "2016–2026",
+      "priceNoteVi": "Free $0; Team từ $20/người/tháng; Enterprise liên hệ (kiểm tra 09/12/2026)",
+      "shortDescVi": "Gói dành cho tổ chức trên Hugging Face Hub, bổ sung SSO, quản lý quyền, lưu trữ riêng tư và nhật ký kiểm toán cho mô hình và dữ liệu.",
+      "tldrVi": "Hugging Face là nơi lưu trữ phần lớn mô hình AI mở; gói Team/Enterprise giúp tổ chức chia sẻ nội bộ an toàn.",
+      "economicImpactVi": "Hỗ trợ trường đại học và doanh nghiệp quản lý tài sản AI theo chuẩn quốc tế.",
+      "prosVi": [
+        "Truy cập hệ sinh thái mô hình mở lớn",
+        "Giá Team công khai, rõ ràng"
+      ],
+      "considerationsVi": [
+        "Dữ liệu lưu trên hạ tầng nước ngoài",
+        "Chi phí tính toán (Inference Endpoints) tính riêng"
+      ],
+      "referenceUrl": "https://huggingface.co/enterprise",
+      "referenceDomain": "huggingface.co",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Lưu trữ thêm",
+          "value": "$18/TB/tháng vượt hạn mức"
+        },
+        {
+          "label": "Quản trị",
+          "value": "SSO, phân quyền, nhật ký kiểm toán (theo hãng)"
+        }
+      ]
+    },
+    {
+      "slug": "supabase-postgres-platform",
+      "division": "solution",
+      "categorySlug": "big-data-ai-platforms",
+      "titleVi": "Supabase (Nền tảng Postgres, xác thực và lưu trữ cho ứng dụng)",
+      "titleEn": "Supabase (Postgres, Auth & Storage Platform for Apps)",
+      "vendor": "Supabase",
+      "releaseYear": "2020–2026",
+      "priceNoteVi": "Free $0; Pro từ $25/tháng; Team từ $599/tháng; Enterprise liên hệ (Apache-2.0, ~116k sao GitHub, kiểm tra 09/12/2026)",
+      "shortDescVi": "Dịch vụ backend dựng trên PostgreSQL, gồm cơ sở dữ liệu, xác thực người dùng, lưu trữ tệp, realtime và vector cho ứng dụng AI.",
+      "tldrVi": "Supabase cho phép startup và sinh viên dựng backend đầy đủ trong vài giờ, bắt đầu miễn phí.",
+      "economicImpactVi": "Rút ngắn thời gian ra sản phẩm cho startup và đồ án sinh viên.",
+      "prosVi": [
+        "Dùng chuẩn Postgres, dễ chuyển đi",
+        "Tài liệu và cộng đồng lớn"
+      ],
+      "considerationsVi": [
+        "Vùng máy chủ gần nhất là Singapore, không đặt tại Việt Nam",
+        "Chi phí có thể tăng nhanh khi lưu lượng lớn"
+      ],
+      "referenceUrl": "https://supabase.com/",
+      "referenceDomain": "supabase.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Thành phần",
+          "value": "Database, Auth, Storage, Realtime, Edge Functions, pgvector"
+        },
+        {
+          "label": "Gói miễn phí",
+          "value": "Dự án tạm dừng sau 1 tuần không hoạt động (theo hãng)"
+        }
+      ]
+    },
+    {
+      "slug": "metabase-open-source-bi",
+      "division": "solution",
+      "categorySlug": "big-data-ai-platforms",
+      "titleVi": "Metabase (Dashboard BI dễ dùng, có bản mã nguồn mở)",
+      "titleEn": "Metabase (Easy BI Dashboards with an Open-Source Edition)",
+      "vendor": "Metabase",
+      "releaseYear": "2015–2026",
+      "priceNoteVi": "Bản mã nguồn mở miễn phí (AGPL); Starter $100/tháng; Pro $575/tháng; Enterprise từ $20,000/năm (kiểm tra 09/12/2026)",
+      "shortDescVi": "Công cụ phân tích và dashboard cho phép người không biết SQL tự đặt câu hỏi với dữ liệu, có bản tự host miễn phí.",
+      "tldrVi": "Metabase (~50.9k sao GitHub) là lựa chọn nhanh để SME có dashboard kinh doanh mà không cần đội BI.",
+      "economicImpactVi": "Giúp doanh nghiệp nhỏ ra quyết định dựa trên dữ liệu với chi phí thấp.",
+      "prosVi": [
+        "Dễ dùng cho người không chuyên",
+        "Bản tự host miễn phí"
+      ],
+      "considerationsVi": [
+        "Tính năng nâng cao (phân quyền chi tiết, white-label) cần bản trả phí",
+        "Bản tự host cần người vận hành"
+      ],
+      "referenceUrl": "https://www.metabase.com/",
+      "referenceDomain": "metabase.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Giấy phép",
+          "value": "AGPL (bản mã nguồn mở); thương mại cho Pro/Enterprise"
+        },
+        {
+          "label": "Nguồn dữ liệu",
+          "value": "PostgreSQL, MySQL, BigQuery, Snowflake và nhiều nguồn khác"
+        }
+      ]
+    },
+    {
+      "slug": "grafana-observability",
+      "division": "solution",
+      "categorySlug": "big-data-ai-platforms",
+      "titleVi": "Grafana (Giám sát và trực quan hóa số liệu vận hành)",
+      "titleEn": "Grafana (Observability & Metrics Visualization)",
+      "vendor": "Grafana Labs",
+      "releaseYear": "2014–2026",
+      "priceNoteVi": "Bản mã nguồn mở AGPL-3.0; Cloud Free; Pro từ $19/tháng + theo dùng; Enterprise từ $25,000/năm (~78.6k sao GitHub, kiểm tra 09/12/2026)",
+      "shortDescVi": "Công cụ dashboard và cảnh báo cho số liệu, log, trace từ máy chủ, ứng dụng, IoT; có bản tự host và dịch vụ đám mây.",
+      "tldrVi": "Grafana là tiêu chuẩn phổ biến để theo dõi hệ thống, từ phòng máy chủ đến dây chuyền sản xuất.",
+      "economicImpactVi": "Giúp doanh nghiệp giảm thời gian gián đoạn hệ thống nhờ phát hiện sự cố sớm.",
+      "prosVi": [
+        "Hệ sinh thái plugin lớn",
+        "Có gói đám mây miễn phí"
+      ],
+      "considerationsVi": [
+        "Chi phí Cloud tăng theo khối lượng dữ liệu",
+        "AGPL cần lưu ý khi sửa và phân phối lại"
+      ],
+      "referenceUrl": "https://grafana.com/",
+      "referenceDomain": "grafana.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Gói Cloud Free",
+          "value": "10k chuỗi metric, 50 GB log/trace/profile, 3 người dùng (theo hãng)"
+        },
+        {
+          "label": "Nguồn dữ liệu",
+          "value": "Prometheus, Loki, InfluxDB, SQL và nhiều nguồn khác"
+        }
+      ]
+    },
+    {
+      "slug": "posthog-product-analytics",
+      "division": "solution",
+      "categorySlug": "big-data-ai-platforms",
+      "titleVi": "PostHog (Phân tích sản phẩm, ghi phiên và A/B test)",
+      "titleEn": "PostHog (Product Analytics, Session Replay & A/B Testing)",
+      "vendor": "PostHog",
+      "releaseYear": "2020–2026",
+      "priceNoteVi": "Free $0; trả theo dùng (ví dụ 1 triệu sự kiện đầu miễn phí, sau đó $0.00005/sự kiện); gói Boost $250/tháng, Scale $750/tháng (~41.5k sao GitHub, kiểm tra 09/12/2026)",
+      "shortDescVi": "Bộ công cụ cho đội sản phẩm và marketing: phân tích hành vi, ghi lại phiên người dùng, feature flag, A/B test và khảo sát.",
+      "tldrVi": "PostHog gom nhiều công cụ phân tích vào một nơi, với hạn mức miễn phí hàng tháng đủ cho website nhỏ.",
+      "economicImpactVi": "Giúp doanh nghiệp số tối ưu chuyển đổi dựa trên dữ liệu hành vi thật.",
+      "prosVi": [
+        "Nhiều công cụ trong một",
+        "Giá công khai theo từng đơn vị"
+      ],
+      "considerationsVi": [
+        "Cần lưu ý quy định bảo vệ dữ liệu cá nhân khi ghi phiên",
+        "Dữ liệu lưu ở Mỹ hoặc EU"
+      ],
+      "referenceUrl": "https://posthog.com/",
+      "referenceDomain": "posthog.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Hạn mức miễn phí",
+          "value": "1 triệu sự kiện, 5k phiên ghi lại mỗi tháng (theo hãng)"
+        },
+        {
+          "label": "Tự host",
+          "value": "Có bản Docker (MIT) nhưng hãng không hỗ trợ"
+        }
+      ]
+    },
+    {
+      "slug": "wazuh-open-source-siem",
+      "division": "solution",
+      "categorySlug": "zero-trust-security",
+      "titleVi": "Wazuh (SIEM/XDR mã nguồn mở)",
+      "titleEn": "Wazuh (Open-Source SIEM & XDR)",
+      "vendor": "Wazuh",
+      "releaseYear": "2015–2026",
+      "priceNoteVi": "Tự host miễn phí; Wazuh Cloud từ $571/tháng (tối đa 100 agent), $923 (250), $1,467 (500) (~18.2k sao GitHub, kiểm tra 09/12/2026)",
+      "shortDescVi": "Nền tảng giám sát an ninh mã nguồn mở: thu thập log, phát hiện xâm nhập, kiểm tra cấu hình và lỗ hổng trên máy chủ, máy trạm và đám mây.",
+      "tldrVi": "Wazuh giúp doanh nghiệp vừa có năng lực SOC cơ bản mà không phải mua SIEM thương mại đắt tiền.",
+      "economicImpactVi": "Nâng mức an toàn thông tin cho doanh nghiệp Việt trước yêu cầu tuân thủ ngày càng chặt.",
+      "prosVi": [
+        "Không mất phí bản quyền khi tự host",
+        "Cộng đồng và tài liệu đầy đủ"
+      ],
+      "considerationsVi": [
+        "Cần nhân sự an ninh để vận hành và xử lý cảnh báo",
+        "Bản Cloud có chi phí cố định khá cao với SME"
+      ],
+      "referenceUrl": "https://wazuh.com/",
+      "referenceDomain": "wazuh.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Chức năng",
+          "value": "Phân tích log, phát hiện xâm nhập, toàn vẹn tệp, quét lỗ hổng"
+        },
+        {
+          "label": "Bản Cloud",
+          "value": "Có dùng thử 14 ngày, không cần thẻ (theo hãng)"
+        }
+      ]
+    },
+    {
+      "slug": "keycloak-identity-sso",
+      "division": "solution",
+      "categorySlug": "zero-trust-security",
+      "titleVi": "Keycloak (Đăng nhập một lần và quản lý định danh mã nguồn mở)",
+      "titleEn": "Keycloak (Open-Source SSO & Identity Management)",
+      "vendor": "Keycloak (CNCF)",
+      "releaseYear": "2014–2026",
+      "priceNoteVi": "Miễn phí, mã nguồn mở Apache-2.0 (~38.3k sao GitHub, kiểm tra 09/12/2026)",
+      "shortDescVi": "Máy chủ định danh mã nguồn mở hỗ trợ đăng nhập một lần (SSO), OpenID Connect, SAML, xác thực đa yếu tố và liên kết với LDAP/Active Directory.",
+      "tldrVi": "Keycloak là dự án CNCF incubating, thường được chọn khi tổ chức muốn tự host SSO thay cho dịch vụ trả phí.",
+      "economicImpactVi": "Giúp trường đại học và doanh nghiệp quản lý tài khoản tập trung, giảm rủi ro lộ mật khẩu.",
+      "prosVi": [
+        "Không phí bản quyền",
+        "Chuẩn mở, tích hợp rộng"
+      ],
+      "considerationsVi": [
+        "Cấu hình phức tạp với người mới",
+        "Cần tự vận hành, sao lưu và cập nhật"
+      ],
+      "referenceUrl": "https://www.keycloak.org/",
+      "referenceDomain": "keycloak.org",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Giao thức",
+          "value": "OpenID Connect, OAuth 2.0, SAML 2.0"
+        },
+        {
+          "label": "Giấy phép",
+          "value": "Apache-2.0 (~38.3k sao GitHub)"
+        }
+      ]
+    },
+    {
+      "slug": "bitwarden-business-password",
+      "division": "solution",
+      "categorySlug": "zero-trust-security",
+      "titleVi": "Bitwarden Business (Quản lý mật khẩu mã nguồn mở cho doanh nghiệp)",
+      "titleEn": "Bitwarden Business (Open-Source Password Manager for Teams)",
+      "vendor": "Bitwarden",
+      "releaseYear": "2016–2026",
+      "priceNoteVi": "Teams $4/người/tháng; Enterprise $6/người/tháng (trả theo năm); có bản cá nhân miễn phí (kiểm tra 09/12/2026)",
+      "shortDescVi": "Trình quản lý mật khẩu mã nguồn mở với kho chia sẻ cho nhóm, chính sách bảo mật, SSO và tùy chọn tự host ở gói Enterprise.",
+      "tldrVi": "Bitwarden là lựa chọn giá thấp để thay thói quen lưu mật khẩu trong Excel hoặc nhóm chat.",
+      "economicImpactVi": "Giảm rủi ro lộ tài khoản, một nguyên nhân phổ biến của sự cố an ninh tại SME.",
+      "prosVi": [
+        "Giá thấp, công khai",
+        "Mã nguồn mở có thể kiểm tra"
+      ],
+      "considerationsVi": [
+        "Cần đào tạo nhân viên thay đổi thói quen",
+        "Tự host chỉ có ở gói Enterprise"
+      ],
+      "referenceUrl": "https://bitwarden.com/",
+      "referenceDomain": "bitwarden.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Secrets Manager",
+          "value": "Teams $6, Enterprise $12/người/tháng"
+        },
+        {
+          "label": "Nền tảng",
+          "value": "Web, trình duyệt, desktop, di động, CLI"
+        }
+      ]
+    },
+    {
+      "slug": "bizfly-cloud-vietnam",
+      "division": "solution",
+      "categorySlug": "cloud-ai-infra",
+      "titleVi": "Bizfly Cloud (Đám mây trong nước của VCCorp)",
+      "titleEn": "Bizfly Cloud (Vietnamese Cloud Platform by VCCorp)",
+      "vendor": "VCCorp (Bizfly Cloud)",
+      "releaseYear": "2017–2026",
+      "priceNoteVi": "Cloud Server từ 116.820₫/tháng (Basic); VPS SSD 95.000₫–900.000₫/tháng; Kubernetes Standard-0 miễn phí phí quản lý (chưa VAT, kiểm tra 09/12/2026)",
+      "shortDescVi": "Nhà cung cấp đám mây Việt Nam với máy chủ ảo, VPS, Kubernetes, lưu trữ và cân bằng tải, tính phí bằng VNĐ theo tháng hoặc theo giờ.",
+      "tldrVi": "Bizfly Cloud là lựa chọn trong nước có bảng giá công khai, phù hợp website và ứng dụng cần đặt dữ liệu tại Việt Nam.",
+      "economicImpactVi": "Giúp doanh nghiệp đáp ứng yêu cầu lưu trữ dữ liệu trong nước và thanh toán bằng VNĐ có hóa đơn VAT.",
+      "prosVi": [
+        "Độ trễ thấp cho người dùng Việt Nam",
+        "Hỗ trợ kỹ thuật tiếng Việt"
+      ],
+      "considerationsVi": [
+        "Danh mục dịch vụ nhỏ hơn AWS, Google Cloud",
+        "Giá chưa gồm VAT"
+      ],
+      "referenceUrl": "https://bizflycloud.vn/",
+      "referenceDomain": "bizflycloud.vn",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Dòng máy chủ",
+          "value": "Basic, Premium, Enterprise, Dedicated, VPS SSD"
+        },
+        {
+          "label": "Băng thông",
+          "value": "100 Mbps, không giới hạn lưu lượng (theo bảng giá)"
+        }
+      ]
+    },
+    {
+      "slug": "payos-vietqr-gateway",
+      "division": "solution",
+      "categorySlug": "fintech-payments-regtech",
+      "titleVi": "payOS (Cổng thanh toán chuyển khoản VietQR của Casso)",
+      "titleEn": "payOS (VietQR Bank-Transfer Payment Gateway by Casso)",
+      "vendor": "Casso",
+      "releaseYear": "2023–2026",
+      "priceNoteVi": "Có gói giao dịch miễn phí ban đầu; sau đó gói PRO từ 350₫/giao dịch; Flex và Enterprise liên hệ (theo bài của payOS ngày 01/12/2026, kiểm tra 09/12/2026)",
+      "shortDescVi": "Cổng thanh toán nhận tiền qua chuyển khoản ngân hàng bằng mã VietQR, tự động xác nhận giao dịch cho website, ứng dụng và cửa hàng.",
+      "tldrVi": "payOS phổ biến với cá nhân, hộ kinh doanh và SME vì tiền về thẳng tài khoản ngân hàng và chi phí thấp.",
+      "economicImpactVi": "Thúc đẩy thanh toán không tiền mặt cho hộ kinh doanh và thương mại điện tử nhỏ tại Việt Nam.",
+      "prosVi": [
+        "Chi phí thấp so với cổng thẻ",
+        "Dễ tích hợp"
+      ],
+      "considerationsVi": [
+        "Chưa hỗ trợ thanh toán quốc tế (theo các bài so sánh)",
+        "Số giao dịch miễn phí thay đổi theo chương trình, cần kiểm tra trang hãng"
+      ],
+      "referenceUrl": "https://payos.vn/",
+      "referenceDomain": "payos.vn",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Phương thức",
+          "value": "Chuyển khoản ngân hàng qua mã VietQR (A2A)"
+        },
+        {
+          "label": "Tích hợp",
+          "value": "API, SDK, plugin cho website (theo hãng)"
+        }
+      ]
+    },
+    {
+      "slug": "sepay-bank-transfer-automation",
+      "division": "solution",
+      "categorySlug": "fintech-payments-regtech",
+      "titleVi": "SePay (Tự động xác nhận chuyển khoản và hóa đơn điện tử)",
+      "titleEn": "SePay (Bank-Transfer Confirmation & E-Invoicing)",
+      "vendor": "SePay",
+      "releaseYear": "2022–2026",
+      "priceNoteVi": "Free 0₫ (50 giao dịch/tháng); Startup 120.000₫/tháng; hóa đơn điện tử 100₫–600₫/hóa đơn (chưa VAT, kiểm tra 09/12/2026)",
+      "shortDescVi": "Dịch vụ theo dõi biến động số dư ngân hàng để tự động xác nhận đơn hàng chuyển khoản, kèm phát hành hóa đơn điện tử.",
+      "tldrVi": "SePay hợp với shop online và SaaS nhỏ cần xác nhận thanh toán chuyển khoản tức thì mà không cần nhân viên đối soát.",
+      "economicImpactVi": "Giảm thời gian đối soát và sai sót cho doanh nghiệp nhỏ bán hàng qua chuyển khoản.",
+      "prosVi": [
+        "Bảng giá công khai, có gói miễn phí",
+        "Kết hợp thanh toán và hóa đơn"
+      ],
+      "considerationsVi": [
+        "Phụ thuộc kết nối với từng ngân hàng",
+        "Một số gói đang ghi \"dự kiến ra mắt\""
+      ],
+      "referenceUrl": "https://sepay.vn/",
+      "referenceDomain": "sepay.vn",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Gói Free",
+          "value": "50 giao dịch/tháng"
+        },
+        {
+          "label": "Hóa đơn điện tử",
+          "value": "Gói từ 180.000₫ (300 hóa đơn)"
+        }
+      ]
+    },
+    {
+      "slug": "haravan-omnichannel-commerce",
+      "division": "solution",
+      "categorySlug": "digital-twin-rpa-erp",
+      "titleVi": "Haravan (Nền tảng bán hàng đa kênh Việt Nam)",
+      "titleEn": "Haravan (Vietnamese Omnichannel Commerce Platform)",
+      "vendor": "Haravan",
+      "releaseYear": "2014–2026",
+      "priceNoteVi": "Standard 300.000₫/tháng; Omni Pro 680.000₫; Grow 1.500.000₫; Scale 3.000.000₫; Priority 8.000.000₫ (đã gồm VAT, kiểm tra 09/12/2026)",
+      "shortDescVi": "Nền tảng tạo website bán hàng và quản lý bán hàng đa kênh (website, sàn TMĐT, mạng xã hội, cửa hàng) của Việt Nam.",
+      "tldrVi": "Haravan là đối trọng của Sapo và KiotViet (đã có trên sàn), mạnh ở website bán hàng và thương hiệu bán lẻ.",
+      "economicImpactVi": "Hỗ trợ doanh nghiệp bán lẻ Việt chuyển đổi số và mở rộng kênh bán.",
+      "prosVi": [
+        "Sản phẩm và hỗ trợ tiếng Việt",
+        "Nhiều gói theo quy mô"
+      ],
+      "considerationsVi": [
+        "Gói cao cấp có chi phí đáng kể",
+        "Phụ thuộc hệ sinh thái ứng dụng của nền tảng"
+      ],
+      "referenceUrl": "https://www.haravan.com/",
+      "referenceDomain": "haravan.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Gói dịch vụ",
+          "value": "Standard, Omni Pro, Omni Advanced, Grow, Scale, Priority"
+        },
+        {
+          "label": "Tiện ích thêm",
+          "value": "Thêm cửa hàng 200.000₫/tháng; Haravan Flow 3.000.000₫/tháng"
+        }
+      ]
+    },
+    {
+      "slug": "erpnext-open-source-erp",
+      "division": "solution",
+      "categorySlug": "digital-twin-rpa-erp",
+      "titleVi": "ERPNext (ERP mã nguồn mở của Frappe)",
+      "titleEn": "ERPNext (Open-Source ERP by Frappe)",
+      "vendor": "Frappe Technologies",
+      "releaseYear": "2008–2026",
+      "priceNoteVi": "Tự host miễn phí (GPL-3.0, ~42k sao GitHub); Frappe Cloud từ $5/tháng; dùng thử 14 ngày (kiểm tra 09/12/2026)",
+      "shortDescVi": "Phần mềm ERP mã nguồn mở gồm kế toán, kho, mua bán, sản xuất, nhân sự và dự án, có thể tự host hoặc dùng Frappe Cloud.",
+      "tldrVi": "ERPNext là đối trọng của Odoo (đã có trên sàn) cho doanh nghiệp muốn ERP đầy đủ mà không trả phí bản quyền.",
+      "economicImpactVi": "Giúp SME tiếp cận ERP với chi phí thấp, đồng thời là học liệu tốt cho ngành hệ thống thông tin quản lý.",
+      "prosVi": [
+        "Không phí bản quyền",
+        "Tùy biến sâu được"
+      ],
+      "considerationsVi": [
+        "Mẫu kế toán theo chuẩn Việt Nam cần tùy chỉnh thêm",
+        "Triển khai cần đối tác hoặc đội kỹ thuật"
+      ],
+      "referenceUrl": "https://frappe.io/erpnext",
+      "referenceDomain": "frappe.io",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Phân hệ",
+          "value": "Kế toán, Kho, Bán hàng, Mua hàng, Sản xuất, Nhân sự, Dự án"
+        },
+        {
+          "label": "Nền tảng",
+          "value": "Frappe Framework (Python/JS)"
         }
       ]
     }
