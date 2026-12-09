@@ -1,0 +1,28 @@
+{
+  "stage": "draft",
+  "period_key": "2026-12-09",
+  "cutoff": "2026-12-09T08:10:00+07:00",
+  "coverage_from": "2026-12-08T08:10:00+07:00",
+  "observations": {
+    "vcb": {
+      "timestamp": "12/9/2026 7:53:10 AM",
+      "cash_buy": 25820,
+      "transfer_buy": 25850,
+      "sell": 26230
+    },
+    "gold": {
+      "timestamp": "2026-12-09T07:05:00+07:00",
+      "source": "VTC News",
+      "buy": 132.5,
+      "sell": 136.5,
+      "unit": "million VND/tael"
+    },
+    "oil": {
+      "session": "2026-12-08",
+      "brent": 90.75,
+      "wti": 82.29,
+      "source": "VNA"
+    }
+  },
+  "next_step": "Validate draft, run mandatory tests, mark ready and push main; verify three public payloads and image."
+}

@@ -1,0 +1,405 @@
+{
+  "schema_version": 1,
+  "status": "draft",
+  "slug": "kinh-te-viet-nam-ngay-2026-12-09",
+  "pillar_slug": "tin-kinh-te-viet-nam",
+  "published_at": "2026-12-09T08:10:00+07:00",
+  "reading_minutes": 6,
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-09",
+    "period_range": {
+      "from": "2026-12-09",
+      "to": "2026-12-09"
+    },
+    "focus_tags": [
+      "chung-khoan-bds",
+      "tien-te-ngan-hang",
+      "lam-phat-gia-ca",
+      "doanh-nghiep-chinh-sach"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "VN-Index, phiên 08/12, làm tròn",
+          "en": "VN-Index, 8 Dec close, rounded",
+          "zh": "VN指数，12月8日收盘约数"
+        },
+        "value": "1,643.0",
+        "change": {
+          "vi": "-0,9% theo VNDIRECT",
+          "en": "-0.9%, VNDIRECT",
+          "zh": "据VNDIRECT下跌0.9%"
+        },
+        "trend": "down"
+      },
+      {
+        "label": {
+          "vi": "SJC, giá bán tham chiếu sáng 09/12",
+          "en": "SJC, 9 Dec morning sell reference",
+          "zh": "SJC，12月9日早间卖出参考价"
+        },
+        "value": "136.5M VND",
+        "change": {
+          "vi": "Mỗi lượng; VTC News 07:05",
+          "en": "Per tael; VTC News at 07:05",
+          "zh": "每越南两；VTC新闻07:05数据"
+        }
+      },
+      {
+        "label": {
+          "vi": "USD Vietcombank, bán ra",
+          "en": "Vietcombank USD sell",
+          "zh": "越南外贸银行美元卖出价"
+        },
+        "value": "26,230 VND",
+        "change": {
+          "vi": "XML 07:53 ngày 09/12",
+          "en": "XML, 07:53 on 9 Dec",
+          "zh": "12月9日07:53的XML数据"
+        }
+      },
+      {
+        "label": {
+          "vi": "E10 RON95-III, giá tối đa",
+          "en": "E10 RON95-III, maximum price",
+          "zh": "E10 RON95-III最高售价"
+        },
+        "value": "18,582 VND/L",
+        "change": {
+          "vi": "-474 đồng/lít từ 03/12",
+          "en": "-474 VND/litre from 3 Dec",
+          "zh": "12月3日起每升下调474越南盾"
+        },
+        "trend": "down"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "do-rong-hose-08-12-2026",
+      "type": "bar",
+      "title": {
+        "vi": "Phiên 08/12: Số mã giảm vượt số mã tăng",
+        "en": "8 December: Decliners Outnumber Advancers",
+        "zh": "12月8日：下跌股票数量多于上涨股票"
+      },
+      "subtitle": {
+        "vi": "Phạm vi thống kê HOSE của VNDIRECT; số mã, không phải tỷ trọng vốn hóa.",
+        "en": "VNDIRECT’s HOSE coverage; stock counts, not market-cap weights.",
+        "zh": "VNDIRECT对HOSE的统计范围；为股票数量，并非市值权重。"
+      },
+      "unit": {
+        "vi": "Số mã cổ phiếu",
+        "en": "Number of stocks",
+        "zh": "股票数量"
+      },
+      "x_labels": {
+        "vi": [
+          "Tăng",
+          "Đứng giá",
+          "Giảm"
+        ],
+        "en": [
+          "Advancing",
+          "Unchanged",
+          "Declining"
+        ],
+        "zh": [
+          "上涨",
+          "持平",
+          "下跌"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Số mã",
+            "en": "Stock count",
+            "zh": "股票数量"
+          },
+          "values": [
+            73,
+            43,
+            231
+          ]
+        }
+      ],
+      "source": {
+        "vi": "VNDIRECT, La bàn thị trường ngày 08/12/2026.",
+        "en": "VNDIRECT, Market Compass, 8 December 2026.",
+        "zh": "VNDIRECT证券，2026年12月8日市场综述。"
+      },
+      "as_of": "2026-12-08"
+    }
+  ],
+  "title": {
+    "vi": "Kinh tế Việt Nam 09/12: Chứng khoán lùi bước, vàng về 136,5 triệu",
+    "en": "Vietnam, 9 December: Stocks Retreat, Gold at VND 136.5 Million",
+    "zh": "越南经济12月9日：股市回落，金价降至1.365亿越南盾"
+  },
+  "excerpt": {
+    "vi": "Thị trường sáng 09/12: chứng khoán giảm, vàng SJC, USD và dầu thế giới; tin 24 giờ về hợp tác doanh nghiệp tại TP.HCM và kế hoạch hạ tầng Điện Biên.",
+    "en": "Vietnam’s 9 December briefing covers weaker stocks, SJC gold, USD and oil, plus business cooperation in Ho Chi Minh City and infrastructure plans in Dien Bien.",
+    "zh": "12月9日越南晨间简报：股市回落、SJC黄金、美元与原油，并关注胡志明市企业合作及奠边基础设施计划。"
+  },
+  "tldr": {
+    "vi": "VN-Index đóng cửa 08/12 ở khoảng 1.643 điểm, giảm 0,9% theo VNDIRECT. SJC tham chiếu sáng 09/12 mua 132,5, bán 136,5 triệu đồng/lượng; USD Vietcombank lúc 07:53 bán 26.230 đồng. Brent chốt phiên 08/12 ở 90,75 USD/thùng. Hợp tác với doanh nghiệp Séc và mục tiêu hạ tầng Điện Biên cho thấy câu chuyện tăng trưởng cần được theo dõi qua dự án thực hiện.",
+    "en": "The VN-Index closed 8 December around 1,643, down 0.9% according to VNDIRECT. SJC’s morning reference is VND 132.5–136.5 million per tael; Vietcombank sells USD at VND 26,230 at 07:53. Brent settled at USD 90.75 on 8 December. Czech business cooperation and Dien Bien infrastructure plans put implementation in focus.",
+    "zh": "据VNDIRECT，VN指数12月8日收于约1,643点，跌0.9%。SJC早间参考买卖价为每越南两1.325亿至1.365亿越南盾；07:53越南外贸银行美元卖出价26,230越南盾。布伦特12月8日收于每桶90.75美元。捷克企业合作与奠边基础设施计划值得关注落实进展。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Kinh tế Việt Nam 09/12: Chứng khoán, vàng SJC, USD và dầu",
+      "en": "Vietnam, 9 December: Stocks, SJC Gold, USD and Oil",
+      "zh": "12月9日越南经济：股市、SJC黄金、美元与原油"
+    },
+    "description": {
+      "vi": "Bản tin sáng 09/12/2026: VN-Index giảm, vàng SJC 136,5 triệu, tỷ giá USD, xăng dầu; hợp tác doanh nghiệp và hạ tầng Điện Biên.",
+      "en": "Vietnam morning briefing, 9 December 2026: weaker stocks, SJC gold, USD, oil and fuel, Czech business cooperation and Dien Bien infrastructure.",
+      "zh": "2026年12月9日越南晨间简报：股市回落、SJC黄金、美元、原油与成品油，以及捷克企业合作和奠边基础设施建设计划。"
+    }
+  },
+  "featured_image": {
+    "file": "kinh-te-viet-nam-ngay-2026-12-09-cover.png",
+    "alt": {
+      "vi": "Minh họa khái niệm đô thị, cầu và cảng hàng hóa cho bản tin kinh tế Việt Nam.",
+      "en": "Conceptual illustration of a city, bridge and cargo port for a Vietnam economy briefing.",
+      "zh": "越南经济简报的城市、桥梁与货运港口概念插图。"
+    },
+    "caption": {
+      "vi": "Minh họa đồ họa: VNEconomics; không mô tả một dự án thực tế và không chứa số liệu.",
+      "en": "Graphic illustration by VNEconomics; not a depiction of an actual project and contains no data.",
+      "zh": "VNEconomics绘制的概念插图，不代表实际项目，也不包含统计数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Giá vàng và tỷ giá được đọc theo chiều nào?",
+        "a": "Mua vào là doanh nghiệp hoặc ngân hàng mua từ khách hàng; bán ra là họ bán cho khách hàng. Một lượng vàng Việt Nam tương đương 37,5 gram."
+      }
+    ],
+    "en": [
+      {
+        "q": "Whose perspective do buying and selling quotes use?",
+        "a": "Buying means the dealer or bank buys from the customer; selling means it sells to the customer. One Vietnamese gold tael equals 37.5 grams."
+      }
+    ],
+    "zh": [
+      {
+        "q": "买入价和卖出价采用谁的视角？",
+        "a": "买入是商家或银行向客户买入；卖出是向客户出售。一越南两黄金等于37.5克。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "url": "https://www.vndirect.com.vn/la-ban-thi-truong-8-12-2026-vn-index-giam-09-thi-truong-cho-tin-hieu-tu-fed/",
+        "title": "La bàn thị trường 08/12",
+        "publisher": "VNDIRECT",
+        "accessed_at": "2026-12-09",
+        "published_at": "2026-12-08"
+      },
+      {
+        "url": "https://vtcnews.vn/gia-vang-hom-nay.html",
+        "title": "Bảng giá SJC, cập nhật 07:05 ngày 09/12",
+        "publisher": "VTC News",
+        "accessed_at": "2026-12-09"
+      },
+      {
+        "url": "https://www.qdnd.vn/kinh-te/tin-tuc/gia-vang-hom-nay-9-12-tiep-tuc-giam-1068074",
+        "title": "Giá vàng 09/12: Tiếp tục giảm",
+        "publisher": "Báo Quân đội nhân dân",
+        "accessed_at": "2026-12-09",
+        "published_at": "2026-12-09"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "title": "Tỷ giá XML, 07:53 ngày 09/12",
+        "publisher": "Vietcombank",
+        "accessed_at": "2026-12-09"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/gia-dau-tho-phuc-hoi-nho-so-lieu-nhap-khau-vang-den-cua-trung-quoc-post1153342.vnp",
+        "title": "Giá dầu phục hồi trong phiên 08/12",
+        "publisher": "TTXVN / VietnamPlus",
+        "accessed_at": "2026-12-09",
+        "published_at": "2026-12-09"
+      },
+      {
+        "url": "https://baochinhphu.vn/gia-xang-tiep-tuc-giam-102261203144649191.htm",
+        "title": "Giá xăng tiếp tục giảm",
+        "publisher": "Báo Điện tử Chính phủ",
+        "accessed_at": "2026-12-09",
+        "published_at": "2026-12-03"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/mo-rong-co-hoi-hop-tac-thiet-thuc-giua-viet-nam-va-cong-hoa-sec-post1153306.vnp",
+        "title": "Hợp tác Việt Nam–Séc tại TP.HCM",
+        "publisher": "TTXVN / VietnamPlus",
+        "accessed_at": "2026-12-09",
+        "published_at": "2026-12-08"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/dien-bien-lay-du-an-dien-va-cao-toc-de-thuc-day-tang-truong-11-tro-len-post1153300.vnp",
+        "title": "Điện Biên lấy điện và cao tốc làm động lực",
+        "publisher": "TTXVN / VietnamPlus",
+        "accessed_at": "2026-12-09",
+        "published_at": "2026-12-08"
+      }
+    ],
+    "en": [
+      {
+        "url": "https://www.vndirect.com.vn/la-ban-thi-truong-8-12-2026-vn-index-giam-09-thi-truong-cho-tin-hieu-tu-fed/",
+        "title": "Market Compass, 8 December",
+        "publisher": "VNDIRECT",
+        "accessed_at": "2026-12-09",
+        "published_at": "2026-12-08"
+      },
+      {
+        "url": "https://vtcnews.vn/gia-vang-hom-nay.html",
+        "title": "SJC table, updated 07:05 on 9 December",
+        "publisher": "VTC News",
+        "accessed_at": "2026-12-09"
+      },
+      {
+        "url": "https://www.qdnd.vn/kinh-te/tin-tuc/gia-vang-hom-nay-9-12-tiep-tuc-giam-1068074",
+        "title": "Gold on 9 December: Further declines",
+        "publisher": "People’s Army Newspaper",
+        "accessed_at": "2026-12-09",
+        "published_at": "2026-12-09"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "title": "XML exchange rates, 07:53 on 9 December",
+        "publisher": "Vietcombank",
+        "accessed_at": "2026-12-09"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/gia-dau-tho-phuc-hoi-nho-so-lieu-nhap-khau-vang-den-cua-trung-quoc-post1153342.vnp",
+        "title": "Oil recovers in the 8 December session",
+        "publisher": "VNA / VietnamPlus",
+        "accessed_at": "2026-12-09",
+        "published_at": "2026-12-09"
+      },
+      {
+        "url": "https://baochinhphu.vn/gia-xang-tiep-tuc-giam-102261203144649191.htm",
+        "title": "Petrol prices continue to fall",
+        "publisher": "Vietnam Government News",
+        "accessed_at": "2026-12-09",
+        "published_at": "2026-12-03"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/mo-rong-co-hoi-hop-tac-thiet-thuc-giua-viet-nam-va-cong-hoa-sec-post1153306.vnp",
+        "title": "Vietnam–Czech cooperation in Ho Chi Minh City",
+        "publisher": "VNA / VietnamPlus",
+        "accessed_at": "2026-12-09",
+        "published_at": "2026-12-08"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/dien-bien-lay-du-an-dien-va-cao-toc-de-thuc-day-tang-truong-11-tro-len-post1153300.vnp",
+        "title": "Dien Bien focuses on power and expressways",
+        "publisher": "VNA / VietnamPlus",
+        "accessed_at": "2026-12-09",
+        "published_at": "2026-12-08"
+      }
+    ],
+    "zh": [
+      {
+        "url": "https://www.vndirect.com.vn/la-ban-thi-truong-8-12-2026-vn-index-giam-09-thi-truong-cho-tin-hieu-tu-fed/",
+        "title": "12月8日市场综述",
+        "publisher": "VNDIRECT证券",
+        "accessed_at": "2026-12-09",
+        "published_at": "2026-12-08"
+      },
+      {
+        "url": "https://vtcnews.vn/gia-vang-hom-nay.html",
+        "title": "12月9日07:05更新的SJC报价表",
+        "publisher": "VTC新闻",
+        "accessed_at": "2026-12-09"
+      },
+      {
+        "url": "https://www.qdnd.vn/kinh-te/tin-tuc/gia-vang-hom-nay-9-12-tiep-tuc-giam-1068074",
+        "title": "12月9日金价继续回落",
+        "publisher": "人民军队报",
+        "accessed_at": "2026-12-09",
+        "published_at": "2026-12-09"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "title": "12月9日07:53的XML汇率",
+        "publisher": "越南外贸银行",
+        "accessed_at": "2026-12-09"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/gia-dau-tho-phuc-hoi-nho-so-lieu-nhap-khau-vang-den-cua-trung-quoc-post1153342.vnp",
+        "title": "12月8日交易时段原油反弹",
+        "publisher": "越通社／VietnamPlus",
+        "accessed_at": "2026-12-09",
+        "published_at": "2026-12-09"
+      },
+      {
+        "url": "https://baochinhphu.vn/gia-xang-tiep-tuc-giam-102261203144649191.htm",
+        "title": "汽油价格继续下调",
+        "publisher": "越南政府电子报",
+        "accessed_at": "2026-12-09",
+        "published_at": "2026-12-03"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/mo-rong-co-hoi-hop-tac-thiet-thuc-giua-viet-nam-va-cong-hoa-sec-post1153306.vnp",
+        "title": "胡志明市推进越捷合作",
+        "publisher": "越通社／VietnamPlus",
+        "accessed_at": "2026-12-09",
+        "published_at": "2026-12-08"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/dien-bien-lay-du-an-dien-va-cao-toc-de-thuc-day-tang-truong-11-tro-len-post1153300.vnp",
+        "title": "奠边以电力与高速公路为发展动力",
+        "publisher": "越通社／VietnamPlus",
+        "accessed_at": "2026-12-09",
+        "published_at": "2026-12-08"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Biểu đồ 73 mã tăng và 231 mã giảm phản ánh điều gì?",
+      "options": [
+        "Số mã trong phạm vi thống kê, không phải tỷ trọng vốn hóa",
+        "Mọi cổ phiếu giảm cùng tỷ lệ",
+        "Giá cổ phiếu chắc chắn tăng ngày mai",
+        "Tăng trưởng GDP giảm 231%"
+      ],
+      "correctIndex": 0,
+      "explanation": "Biểu đồ đo độ rộng bằng số cổ phiếu; không đo vốn hóa hay GDP.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "What does a chart of 73 advancers and 231 decliners measure?",
+      "options": [
+        "Stock counts within the source coverage, not market-cap weights",
+        "Every stock falling at the same rate",
+        "A certain rise in prices tomorrow",
+        "A 231% fall in GDP growth"
+      ],
+      "correctIndex": 0,
+      "explanation": "The chart measures breadth using stock counts, not market value or GDP.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "73只上涨、231只下跌的图表反映什么？",
+      "options": [
+        "来源统计范围内的股票数量，而非市值权重",
+        "每只股票跌幅相同",
+        "明日价格必然上涨",
+        "GDP增长下降231%"
+      ],
+      "correctIndex": 0,
+      "explanation": "图表以股票数量衡量涨跌覆盖面，不衡量市值或GDP。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}
