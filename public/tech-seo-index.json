@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-10T10:50:26.471Z",
-  "count": 342,
+  "generatedAt": "2026-12-10T10:55:40.240Z",
+  "count": 338,
   "marketplace_faqs": [
     {
       "q": "Sàn Công nghệ VNEconomics có bán hàng trực tiếp hay thu phí trung gian không?",
@@ -6689,74 +6689,6 @@
       ]
     },
     {
-      "slug": "payos-vietqr-gateway",
-      "division": "solution",
-      "categorySlug": "fintech-payments-regtech",
-      "titleVi": "payOS (Cổng thanh toán chuyển khoản VietQR của Casso)",
-      "titleEn": "payOS (VietQR Bank-Transfer Payment Gateway by Casso)",
-      "vendor": "Casso",
-      "releaseYear": "2023–2026",
-      "priceNoteVi": "Có gói giao dịch miễn phí ban đầu; sau đó gói PRO từ 350₫/giao dịch; Flex và Enterprise liên hệ (theo bài của payOS ngày 01/12/2026, kiểm tra 09/12/2026)",
-      "shortDescVi": "Cổng thanh toán nhận tiền qua chuyển khoản ngân hàng bằng mã VietQR, tự động xác nhận giao dịch cho website, ứng dụng và cửa hàng.",
-      "tldrVi": "payOS phổ biến với cá nhân, hộ kinh doanh và SME vì tiền về thẳng tài khoản ngân hàng và chi phí thấp.",
-      "economicImpactVi": "Thúc đẩy thanh toán không tiền mặt cho hộ kinh doanh và thương mại điện tử nhỏ tại Việt Nam.",
-      "prosVi": [
-        "Chi phí thấp so với cổng thẻ",
-        "Dễ tích hợp"
-      ],
-      "considerationsVi": [
-        "Chưa hỗ trợ thanh toán quốc tế (theo các bài so sánh)",
-        "Số giao dịch miễn phí thay đổi theo chương trình, cần kiểm tra trang hãng"
-      ],
-      "referenceUrl": "https://payos.vn/",
-      "referenceDomain": "payos.vn",
-      "docsUrl": null,
-      "specs": [
-        {
-          "label": "Phương thức",
-          "value": "Chuyển khoản ngân hàng qua mã VietQR (A2A)"
-        },
-        {
-          "label": "Tích hợp",
-          "value": "API, SDK, plugin cho website (theo hãng)"
-        }
-      ]
-    },
-    {
-      "slug": "sepay-bank-transfer-automation",
-      "division": "solution",
-      "categorySlug": "fintech-payments-regtech",
-      "titleVi": "SePay (Tự động xác nhận chuyển khoản và hóa đơn điện tử)",
-      "titleEn": "SePay (Bank-Transfer Confirmation & E-Invoicing)",
-      "vendor": "SePay",
-      "releaseYear": "2022–2026",
-      "priceNoteVi": "Free 0₫ (50 giao dịch/tháng); Startup 120.000₫/tháng; hóa đơn điện tử 100₫–600₫/hóa đơn (chưa VAT, kiểm tra 09/12/2026)",
-      "shortDescVi": "Dịch vụ theo dõi biến động số dư ngân hàng để tự động xác nhận đơn hàng chuyển khoản, kèm phát hành hóa đơn điện tử.",
-      "tldrVi": "SePay hợp với shop online và SaaS nhỏ cần xác nhận thanh toán chuyển khoản tức thì mà không cần nhân viên đối soát.",
-      "economicImpactVi": "Giảm thời gian đối soát và sai sót cho doanh nghiệp nhỏ bán hàng qua chuyển khoản.",
-      "prosVi": [
-        "Bảng giá công khai, có gói miễn phí",
-        "Kết hợp thanh toán và hóa đơn"
-      ],
-      "considerationsVi": [
-        "Phụ thuộc kết nối với từng ngân hàng",
-        "Một số gói đang ghi \"dự kiến ra mắt\""
-      ],
-      "referenceUrl": "https://sepay.vn/",
-      "referenceDomain": "sepay.vn",
-      "docsUrl": null,
-      "specs": [
-        {
-          "label": "Gói Free",
-          "value": "50 giao dịch/tháng"
-        },
-        {
-          "label": "Hóa đơn điện tử",
-          "value": "Gói từ 180.000₫ (300 hóa đơn)"
-        }
-      ]
-    },
-    {
       "slug": "haravan-omnichannel-commerce",
       "division": "solution",
       "categorySlug": "commerce-crm-cx",
@@ -10765,74 +10697,6 @@
         {
           "label": "Lịch sử bảo mật",
           "value": "Bị tấn công cầu nối năm 2022 (nhóm Lazarus), sau đó tăng cường bảo mật"
-        }
-      ]
-    },
-    {
-      "slug": "coin98-super-wallet",
-      "division": "solution",
-      "categorySlug": "distributed-ledger",
-      "titleVi": "Coin98 Super Wallet (Ví crypto đa chuỗi của người Việt)",
-      "titleEn": "Coin98 Super Wallet (Vietnamese Multi-Chain Crypto Wallet)",
-      "vendor": "Coin98 (Ninety Eight)",
-      "releaseYear": "2021–2026",
-      "priceNoteVi": "Tải miễn phí; phí hoán đổi 0,5% (0,1% với stablecoin) theo ethereum.org (kiểm tra 10/12/2026)",
-      "shortDescVi": "Ví tự quản lý khóa cho nhiều blockchain EVM và không EVM, có hoán đổi token, staking, NFT và kết nối ví cứng.",
-      "tldrVi": "Coin98 Super Wallet có tên trong danh mục ví của ethereum.org, được ghi là mã nguồn mở và hỗ trợ tiếng Việt.",
-      "economicImpactVi": "Giúp người dùng Việt tiếp cận DeFi trên nhiều chuỗi bằng giao diện tiếng Việt.",
-      "prosVi": [
-        "Nhiều chuỗi trong một ví",
-        "Giao diện tiếng Việt"
-      ],
-      "considerationsVi": [
-        "Người dùng tự giữ cụm từ khôi phục, mất là mất tài sản",
-        "Phí hoán đổi cao hơn giao dịch trực tiếp trên DEX"
-      ],
-      "referenceUrl": "https://coin98.com/",
-      "referenceDomain": "coin98.com",
-      "docsUrl": null,
-      "specs": [
-        {
-          "label": "Công nhận quốc tế",
-          "value": "Có trong danh mục ví ethereum.org (rà soát 05/2026)"
-        },
-        {
-          "label": "Tính năng",
-          "value": "Kết nối dapp, NFT, staking, Layer 2, ENS, đa chữ ký"
-        }
-      ]
-    },
-    {
-      "slug": "kyberswap-dex-aggregator",
-      "division": "solution",
-      "categorySlug": "distributed-ledger",
-      "titleVi": "KyberSwap (Bộ tổng hợp sàn phi tập trung của Kyber Network)",
-      "titleEn": "KyberSwap (Kyber Network DEX Aggregator)",
-      "vendor": "Kyber Network",
-      "releaseYear": "2017–2026",
-      "priceNoteVi": "Dùng miễn phí; người dùng trả phí mạng và chênh lệch giá theo từng giao dịch (kiểm tra 10/12/2026)",
-      "shortDescVi": "Công cụ tìm tuyến hoán đổi token giá tốt qua nhiều sàn phi tập trung trên nhiều chuỗi EVM.",
-      "tldrVi": "Kyber Network do Lưu Vĩnh Lợi và các cộng sự người Việt sáng lập; ethereum.org giới thiệu KyberSwap là bộ tổng hợp DEX đa chuỗi gắn với Ethereum từ 2017.",
-      "economicImpactVi": "Giúp người dùng và ứng dụng DeFi giảm chi phí hoán đổi nhờ định tuyến qua nhiều nguồn thanh khoản.",
-      "prosVi": [
-        "Định tuyến qua nhiều DEX",
-        "Có API cho nhà phát triển"
-      ],
-      "considerationsVi": [
-        "Rủi ro hợp đồng thông minh (từng bị khai thác lỗ hổng năm 2023)",
-        "Tài sản crypto biến động mạnh"
-      ],
-      "referenceUrl": "https://kyberswap.com/",
-      "referenceDomain": "kyberswap.com",
-      "docsUrl": null,
-      "specs": [
-        {
-          "label": "Công nhận quốc tế",
-          "value": "Có trong danh mục ứng dụng ethereum.org"
-        },
-        {
-          "label": "Chuỗi tiêu biểu",
-          "value": "Ethereum, Arbitrum, Optimism, Linea, Unichain..."
         }
       ]
     },
