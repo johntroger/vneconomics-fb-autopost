@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T12:01:03.144Z",
+  "generatedAt": "2026-12-10T12:18:46.119Z",
   "count": 348,
   "marketplace_faqs": [
     {
@@ -4992,17 +4992,17 @@
       "slug": "realtime-robotics-hera-uav",
       "division": "hardware",
       "categorySlug": "flycam-uav",
-      "titleVi": "Realtime Robotics Hera (UAV Công nghiệp Gấp gọn Tải trọng 15kg Make-in-Vietnam)",
-      "titleEn": "Realtime Robotics Hera (Foldable 15kg Heavy-Lift Industrial UAV)",
+      "titleVi": "Hera của RtR (Drone gấp gọn Make-in-Vietnam, đã cung cấp cho cảnh sát Mỹ và Hà Lan)",
+      "titleEn": "RtR Hera (Foldable Vietnamese Drone Supplied to US and Dutch Police)",
       "vendor": "Realtime Robotics Vietnam (RtR)",
       "releaseYear": "2022–2026",
       "priceNoteVi": "Báo giá Doanh nghiệp & Xuất khẩu Mỹ/EU (Tham khảo T12/2026)",
-      "shortDescVi": "Máy bay không người lái công nghiệp do kỹ sư Việt Nam thiết kế tại Khu Công nghệ cao TP.HCM, gấp gọn vừa balo nhưng mang được tải trọng tới 15 kg.",
-      "tldrVi": "Hera là niềm tự hào UAV Make-in-Vietnam đầu tiên được xuất khẩu sang thị trường Mỹ và châu Âu nhờ tỷ lệ tải trọng/trọng lượng gấp nhiều lần đối thủ.",
+      "shortDescVi": "Drone công nghiệp và chiến thuật do kỹ sư Việt Nam của Real-time Robotics (RtR) phát triển, gấp gọn vừa balo, gắn cùng lúc tới 4 thiết bị (LiDAR, camera nhiệt, quang học).",
+      "tldrVi": "Theo VietNamNet (02/2026), Hera đã được cung cấp cho lực lượng an ninh quốc gia và cảnh sát Mỹ, cảnh sát Hà Lan; RtR có bằng sáng chế tại Mỹ và Úc, Hera đạt giải Vàng Make in Vietnam 2025 và được trưng bày tại XPONENTIAL 2026 (Mỹ).",
       "economicImpactVi": "Khẳng định năng lực thiết kế phần cứng hàng không không người lái công nghệ cao của Việt Nam trong chuỗi cung ứng an ninh, năng lượng toàn cầu.",
       "prosVi": [
-        "Tỷ lệ tải trọng trên kích thước gấp gọn vượt trội trên thị trường quốc tế",
-        "Thay thế linh hoạt nhiều loại cảm biến chuẩn mở"
+        "Đã có khách hàng an ninh, cảnh sát ở Mỹ và châu Âu",
+        "Gắn được nhiều loại cảm biến, tương thích LiDAR GeoCue TrueView"
       ],
       "considerationsVi": [
         "Sản phẩm chuyên dụng công nghiệp/xuất khẩu, không bán lẻ đại trà cho người dùng phổ thông",
@@ -5013,12 +5013,20 @@
       "docsUrl": null,
       "specs": [
         {
+          "label": "Công nhận quốc tế",
+          "value": "Đã cung cấp cho lực lượng an ninh quốc gia, cảnh sát Mỹ và cảnh sát Hà Lan (VietNamNet, 02/2026); tuân thủ NDAA, được FCC miễn trừ có điều kiện khỏi Covered List (DroneLife, 07/2026)"
+        },
+        {
+          "label": "Giải thưởng, sáng chế",
+          "value": "Giải Vàng Make in Vietnam 2025; bằng sáng chế tại Mỹ và Úc"
+        },
+        {
           "label": "Tải trọng mang theo",
-          "value": "15 kg (gắn cùng lúc tới 4 cảm biến LiDAR, nhiệt, quang học)"
+          "value": "Tới 30 lb (khoảng 13,6 kg), gắn cùng lúc tới 4 thiết bị (theo GeoCue)"
         },
         {
           "label": "Thời gian bay",
-          "value": "Lên tới 56 phút không tải"
+          "value": "56 phút không tải, 53 phút khi mang 1 kg"
         }
       ]
     },
