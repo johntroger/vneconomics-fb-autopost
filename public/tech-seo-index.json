@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-10T05:36:47.233Z",
-  "count": 252,
+  "generatedAt": "2026-12-10T05:47:10.200Z",
+  "count": 262,
   "marketplace_faqs": [
     {
       "q": "Sàn Công nghệ VNEconomics có bán hàng trực tiếp hay thu phí trung gian không?",
@@ -8793,6 +8793,346 @@
         {
           "label": "Kết nối",
           "value": "Wi-Fi, Bluetooth, OCPP"
+        }
+      ]
+    },
+    {
+      "slug": "anycubic-kobra-s1-combo",
+      "division": "hardware",
+      "categorySlug": "3d-printing-fab",
+      "titleVi": "Anycubic Kobra S1 Combo (Máy in 3D nhiều màu tầm trung)",
+      "titleEn": "Anycubic Kobra S1 Combo (Mid-Range Multicolour 3D Printer)",
+      "vendor": "Anycubic",
+      "releaseYear": "2025–2026",
+      "priceNoteVi": "$499 cho bản Kobra S1 ACE 2 Pro Combo 4 màu; $718 cho bản 8 màu (cửa hàng toàn cầu của hãng, kiểm tra 10/12/2026)",
+      "shortDescVi": "Máy in FDM CoreXY khung kín, đi kèm hộp đổi sợi ACE 2 Pro để in 4 màu, mở rộng tới 16 màu.",
+      "tldrVi": "Kobra S1 Combo là lựa chọn in nhiều màu giá mềm cho xưởng nhỏ và phòng lab trường học.",
+      "economicImpactVi": "Giúp xưởng nhỏ làm mẫu và sản phẩm nhiều màu với chi phí thiết bị thấp.",
+      "prosVi": [
+        "Giá thấp so với tính năng nhiều màu",
+        "Mở rộng màu được"
+      ],
+      "considerationsVi": [
+        "In nhiều màu tốn sợi thải khi đổi màu",
+        "Bảo hành và linh kiện tại Việt Nam cần hỏi đại lý"
+      ],
+      "referenceUrl": "https://store.anycubic.com/products/kobra-s1-combo",
+      "referenceDomain": "anycubic.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Khổ in",
+          "value": "250 × 250 × 250 mm"
+        },
+        {
+          "label": "Tốc độ tối đa",
+          "value": "600 mm/s (khuyến nghị 300 mm/s)"
+        }
+      ]
+    },
+    {
+      "slug": "snapmaker-u1-toolchanger",
+      "division": "hardware",
+      "categorySlug": "3d-printing-fab",
+      "titleVi": "Snapmaker U1 (Máy in 3D đổi đầu in tự động 4 đầu)",
+      "titleEn": "Snapmaker U1 (Four-Head Toolchanger 3D Printer)",
+      "vendor": "Snapmaker",
+      "releaseYear": "2025–2026",
+      "priceNoteVi": "$699 (giá khuyến mãi tại cửa hàng Mỹ của hãng, giá gốc $999) (kiểm tra 10/12/2026)",
+      "shortDescVi": "Máy in có 4 đầu in riêng, tự đổi đầu trong khoảng 5 giây thay vì xả sợi, giúp in nhiều màu hoặc nhiều vật liệu ít hao phí.",
+      "tldrVi": "U1 đưa công nghệ đổi đầu in, trước đây chủ yếu ở máy đắt tiền, xuống tầm giá phổ thông.",
+      "economicImpactVi": "Giảm chi phí vật liệu cho in nhiều màu trong giáo dục và sản xuất nhỏ.",
+      "prosVi": [
+        "Ít hao sợi hơn hệ đổi sợi một đầu",
+        "Kết hợp được vật liệu khác nhau"
+      ],
+      "considerationsVi": [
+        "Giá khuyến mãi có thể kết thúc",
+        "Cơ cấu đổi đầu phức tạp hơn, cần bảo trì"
+      ],
+      "referenceUrl": "https://us.snapmaker.com/products/snapmaker-u1-3d-printer",
+      "referenceDomain": "snapmaker.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Đầu in",
+          "value": "4 đầu (SnapSwap)"
+        },
+        {
+          "label": "Khổ in",
+          "value": "270 × 270 × 270 mm"
+        }
+      ]
+    },
+    {
+      "slug": "xtool-f2-ultra-uv-laser",
+      "division": "hardware",
+      "categorySlug": "3d-printing-fab",
+      "titleVi": "xTool F2 Ultra UV (Máy khắc laser UV để bàn)",
+      "titleEn": "xTool F2 Ultra UV (Desktop UV Laser Engraver)",
+      "vendor": "xTool",
+      "releaseYear": "2025–2026",
+      "priceNoteVi": "Trang hãng đang giảm giá nhưng con số chưa xác minh được; xem trang xTool (kiểm tra 10/12/2026)",
+      "shortDescVi": "Máy khắc laser UV 5W để bàn, khắc chi tiết nhỏ trên nhựa, thủy tinh, kim loại phủ và bao bì mà ít làm nóng vật liệu.",
+      "tldrVi": "Máy khắc UV hợp với xưởng in quà tặng, khắc mã và cá nhân hóa sản phẩm.",
+      "economicImpactVi": "Giúp hộ kinh doanh nhỏ cá nhân hóa sản phẩm, tăng giá trị bán ra.",
+      "prosVi": [
+        "Khắc được vật liệu nhạy nhiệt",
+        "Để bàn, gọn"
+      ],
+      "considerationsVi": [
+        "Không dùng để cắt vật liệu dày",
+        "Cần thông gió và kính bảo hộ khi dùng laser"
+      ],
+      "referenceUrl": "https://www.xtool.com/collections/all-products-except-f1/products/xtool-f2-ultra-uv-5w-uv-laser-engraver",
+      "referenceDomain": "xtool.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Nguồn laser",
+          "value": "UV 5W"
+        },
+        {
+          "label": "Tốc độ",
+          "value": "Tới 15.000 mm/s; camera kép 48MP"
+        }
+      ]
+    },
+    {
+      "slug": "raspberry-pi-5-sbc",
+      "division": "hardware",
+      "categorySlug": "edge-ai-xr",
+      "titleVi": "Raspberry Pi 5 (Máy tính bảng mạch đơn)",
+      "titleEn": "Raspberry Pi 5 (Single-Board Computer)",
+      "vendor": "Raspberry Pi Ltd",
+      "releaseYear": "2023–2026",
+      "priceNoteVi": "Bản 16GB tăng lên $385 từ 02/11/2026 theo thông báo của hãng (do giá RAM tăng); giá các bản RAM khác: xem đại lý (kiểm tra 10/12/2026)",
+      "shortDescVi": "Máy tính cỡ thẻ tín dụng chạy Linux, dùng cho dạy lập trình, IoT, máy chủ nhỏ và kết hợp bộ tăng tốc AI.",
+      "tldrVi": "Raspberry Pi 5 vẫn là nền tảng phổ biến nhất cho dạy học và làm mẫu IoT, nhưng giá bản RAM lớn đã tăng mạnh.",
+      "economicImpactVi": "Hạ chi phí đào tạo lập trình nhúng và làm mẫu sản phẩm IoT.",
+      "prosVi": [
+        "Tài liệu và cộng đồng rất lớn",
+        "Có nhiều bản RAM để chọn"
+      ],
+      "considerationsVi": [
+        "Giá bản 16GB đã tăng hơn gấp ba so với lúc ra mắt",
+        "Trang sản phẩm và thông báo của hãng ghi giá khác nhau, nên kiểm tra lại khi mua"
+      ],
+      "referenceUrl": "https://www.raspberrypi.com/products/raspberry-pi-5/",
+      "referenceDomain": "raspberrypi.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Bộ xử lý",
+          "value": "Broadcom BCM2712, 4 nhân Cortex-A76"
+        },
+        {
+          "label": "Mở rộng",
+          "value": "PCIe 2.0, GPIO 40 chân, 2 cổng camera"
+        }
+      ]
+    },
+    {
+      "slug": "xreal-one-pro-ar-glasses",
+      "division": "hardware",
+      "categorySlug": "edge-ai-xr",
+      "titleVi": "XREAL One Pro (Kính AR màn hình ảo)",
+      "titleEn": "XREAL One Pro (AR Display Glasses)",
+      "vendor": "XREAL",
+      "releaseYear": "2025–2026",
+      "priceNoteVi": "$599 (giá giảm tại cửa hàng Mỹ của hãng, giá gốc $649) (kiểm tra 10/12/2026)",
+      "shortDescVi": "Kính AR dạng kính râm, chiếu màn hình ảo lớn từ điện thoại hoặc laptop qua USB-C, dùng để làm việc và giải trí khi di chuyển.",
+      "tldrVi": "One Pro là lựa chọn nhẹ hơn và rẻ hơn kính XR đội đầu nếu chỉ cần màn hình ảo.",
+      "economicImpactVi": "Mở ra cách làm việc di động với màn hình lớn mà không cần mang màn hình rời.",
+      "prosVi": [
+        "Nhẹ, đeo như kính râm",
+        "Cắm là dùng với nhiều thiết bị"
+      ],
+      "considerationsVi": [
+        "Không phải kính AR độc lập, cần thiết bị nguồn",
+        "Người cận thị cần tròng kính riêng"
+      ],
+      "referenceUrl": "https://us.shop.xreal.com/products/xreal-one-pro",
+      "referenceDomain": "xreal.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Góc nhìn",
+          "value": "57°"
+        },
+        {
+          "label": "Màn hình",
+          "value": "Sony Micro-OLED 0,55 inch, 1920×1080, 120 Hz"
+        }
+      ]
+    },
+    {
+      "slug": "arduino-uno-q-linux-board",
+      "division": "hardware",
+      "categorySlug": "edge-ai-xr",
+      "titleVi": "Arduino UNO Q (Bo mạch lai Linux và vi điều khiển)",
+      "titleEn": "Arduino UNO Q (Hybrid Linux + Microcontroller Board)",
+      "vendor": "Arduino / Qualcomm",
+      "releaseYear": "2025–2026",
+      "priceNoteVi": "$59 cho bản 2GB tại cửa hàng Mỹ của hãng (đang ghi giảm giá); bản 4GB: xem trang hãng (kiểm tra 10/12/2026)",
+      "shortDescVi": "Bo mạch khổ UNO quen thuộc nhưng có cả bộ xử lý chạy Linux của Qualcomm và vi điều khiển STM32 cho tác vụ thời gian thực.",
+      "tldrVi": "UNO Q là bo mạch Arduino đầu tiên sau khi Qualcomm mua lại, hướng tới AI biên và thị giác máy ở mức giá học sinh.",
+      "economicImpactVi": "Giúp trường học dạy cả lập trình nhúng lẫn Linux/AI trên một bo mạch.",
+      "prosVi": [
+        "Tương thích shield Arduino UNO",
+        "Giá thấp"
+      ],
+      "considerationsVi": [
+        "Hiệu năng AI thấp hơn Jetson hay Raspberry Pi kèm bộ tăng tốc",
+        "Hệ sinh thái phần mềm còn mới"
+      ],
+      "referenceUrl": "https://store-usa.arduino.cc/products/uno-q",
+      "referenceDomain": "arduino.cc",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Bộ xử lý",
+          "value": "Qualcomm Dragonwing QRB2210 (4 nhân A53) + STM32U585"
+        },
+        {
+          "label": "Bộ nhớ",
+          "value": "2GB LPDDR4, 16GB eMMC"
+        }
+      ]
+    },
+    {
+      "slug": "vinfast-evo-grand-escooter",
+      "division": "hardware",
+      "categorySlug": "ev-smart-mobility",
+      "titleVi": "VinFast Evo Grand (Xe máy điện đô thị pin LFP)",
+      "titleEn": "VinFast Evo Grand (Urban LFP Electric Scooter)",
+      "vendor": "VinFast",
+      "releaseYear": "2024–2026",
+      "priceNoteVi": "Giá niêm yết 19,5 triệu đồng (đã gồm pin) trên trang VinFast; bản Evo Grand II từ 22,9 triệu và Evo Grand Premia từ 24,9 triệu (kiểm tra 10/12/2026)",
+      "shortDescVi": "Xe máy điện tay ga cho đi lại hằng ngày, dùng pin LFP, có thể lắp thêm pin thứ hai để đi xa hơn.",
+      "tldrVi": "Evo Grand là mẫu xe máy điện phổ thông của VinFast, hợp với sinh viên, nhân viên văn phòng và shipper.",
+      "economicImpactVi": "Giảm chi phí đi lại và khí thải đô thị cho người lao động phổ thông.",
+      "prosVi": [
+        "Giá dễ tiếp cận",
+        "Bảo hành pin 8 năm (theo hãng)"
+      ],
+      "considerationsVi": [
+        "Quãng đường 262 km cần lắp thêm pin thứ hai",
+        "Có nhiều phiên bản với giá khác nhau, nên đối chiếu khi mua"
+      ],
+      "referenceUrl": "https://vinfastauto.com/vn_vi/xe-may-dien-evo-grand",
+      "referenceDomain": "vinfastauto.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Quãng đường",
+          "value": "Tới 262 km khi lắp 2 pin (đo ở 30 km/h theo điều kiện thử của hãng)"
+        },
+        {
+          "label": "Pin và động cơ",
+          "value": "2 pin LFP 2,4 kWh; động cơ 2.250 W; tối đa 70 km/h"
+        }
+      ]
+    },
+    {
+      "slug": "canva-for-education",
+      "division": "solution",
+      "categorySlug": "edtech-learning",
+      "titleVi": "Canva for Education (Thiết kế miễn phí cho giáo viên phổ thông)",
+      "titleEn": "Canva for Education (Free Design for K-12 Teachers)",
+      "vendor": "Canva",
+      "releaseYear": "2019–2026",
+      "priceNoteVi": "Miễn phí cho giáo viên và học sinh phổ thông (K-12) đã xác minh; bản Campus cho đại học: liên hệ báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Bản Canva cho trường học: thiết kế bài giảng, áp phích, video, trang tính và bài tập, giáo viên mời học sinh vào lớp.",
+      "tldrVi": "Canva for Education giúp giáo viên phổ thông làm học liệu đẹp mà không tốn phí bản quyền.",
+      "economicImpactVi": "Giảm chi phí công cụ thiết kế cho trường phổ thông.",
+      "prosVi": [
+        "Dễ dùng, có tiếng Việt",
+        "Kho mẫu lớn"
+      ],
+      "considerationsVi": [
+        "Bản miễn phí chỉ cho K-12, đại học phải trả phí",
+        "Học sinh không tự đăng ký được, cần giáo viên mời"
+      ],
+      "referenceUrl": "https://www.canva.com/education/",
+      "referenceDomain": "canva.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Đối tượng miễn phí",
+          "value": "Giáo viên K-12 đã xác minh và học sinh được mời"
+        },
+        {
+          "label": "Đại học",
+          "value": "Bản Campus, giá theo Canva Enterprise"
+        }
+      ]
+    },
+    {
+      "slug": "wayground-quizizz-assessment",
+      "division": "solution",
+      "categorySlug": "edtech-learning",
+      "titleVi": "Wayground, trước đây là Quizizz (Câu hỏi và bài tập tương tác)",
+      "titleEn": "Wayground, formerly Quizizz (Interactive Quizzes & Lessons)",
+      "vendor": "Wayground (Quizizz Inc.)",
+      "releaseYear": "2015–2026",
+      "priceNoteVi": "Gói Basic miễn phí cho giáo viên; gói trường và quận: liên hệ báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Nền tảng câu hỏi, bài giảng tương tác và bài tập về nhà, học sinh làm theo tốc độ riêng, giáo viên xem báo cáo ngay.",
+      "tldrVi": "Wayground hợp để giao bài tập tự luyện, khác với Kahoot! vốn mạnh ở thi đấu trực tiếp trên lớp.",
+      "economicImpactVi": "Giúp giáo viên tiết kiệm thời gian chấm và theo dõi tiến bộ người học.",
+      "prosVi": [
+        "Gói miễn phí dùng lâu dài",
+        "Thư viện câu hỏi lớn"
+      ],
+      "considerationsVi": [
+        "Đổi tên từ Quizizz có thể gây nhầm lẫn",
+        "Giá gói trường không công khai"
+      ],
+      "referenceUrl": "https://wayground.com/",
+      "referenceDomain": "wayground.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Hình thức",
+          "value": "Trực tiếp trên lớp, bài tập về nhà, bài giảng tương tác"
+        },
+        {
+          "label": "Thanh toán gói trường",
+          "value": "Đơn đặt hàng, séc, thẻ, chuyển khoản ACH"
+        }
+      ]
+    },
+    {
+      "slug": "padlet-collaborative-board",
+      "division": "solution",
+      "categorySlug": "edtech-learning",
+      "titleVi": "Padlet (Bảng cộng tác trực tuyến cho lớp học)",
+      "titleEn": "Padlet (Online Collaborative Boards for Classrooms)",
+      "vendor": "Padlet (Wallwisher Inc.)",
+      "releaseYear": "2008–2026",
+      "priceNoteVi": "Miễn phí 3 bảng; Platinum $15/tháng hoặc $120/năm; Classroom $160/năm cho 2 giáo viên; School & District từ $1,000/năm (kiểm tra 10/12/2026)",
+      "shortDescVi": "Bảng trực tuyến để cả lớp cùng dán ý kiến, hình ảnh, video, tệp; hợp cho thảo luận, động não và trưng bày sản phẩm học tập.",
+      "tldrVi": "Padlet giúp lớp đông vẫn thu được ý kiến của mọi người học trong vài phút.",
+      "economicImpactVi": "Tăng mức tham gia và lưu minh chứng hoạt động học tập.",
+      "prosVi": [
+        "Rất dễ dùng",
+        "Hợp hoạt động nhóm"
+      ],
+      "considerationsVi": [
+        "Bản miễn phí chỉ 3 bảng",
+        "Cần kiểm duyệt nội dung khi mở công khai"
+      ],
+      "referenceUrl": "https://padlet.com/site/education",
+      "referenceDomain": "padlet.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Gói Classroom",
+          "value": "2 giáo viên, 100 tài khoản học sinh miễn phí, tích hợp LMS"
+        },
+        {
+          "label": "Bố cục",
+          "value": "Tường, lưới, dòng thời gian, bản đồ, luồng"
         }
       ]
     }
