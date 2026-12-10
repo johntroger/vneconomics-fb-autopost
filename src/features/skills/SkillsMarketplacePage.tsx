@@ -1295,7 +1295,7 @@ export const SkillsMarketplacePage: React.FC = () => {
                             : 'text-ink-700 dark:text-ink-300 hover:bg-slate-50 dark:hover:bg-ink-800'
                         }`}
                       >
-                        <span className="truncate">{cat.label}</span>
+                        <span className="min-w-0 leading-snug">{cat.label}</span>
                         <span className="text-[11px] tabular-nums shrink-0 opacity-80">
                           ({categoryCounts[cat.slug] || 0})
                         </span>
