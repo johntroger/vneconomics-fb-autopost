@@ -22,7 +22,9 @@ export type TechCategorySlug =
   | 'ai-dev-tools'
   | 'commerce-crm-cx'
   | 'edtech-learning'
-  | 'ev-smart-mobility';
+  | 'ev-smart-mobility'
+  | 'smart-home'
+  | 'agritech-traceability';
 
 export type TechMaturity = 'mass' | 'enterprise' | 'frontier';
 export type TechCostModel = 'consumer_hardware' | 'open_source' | 'cloud_payg' | 'enterprise_saas';
@@ -94,7 +96,7 @@ export interface TechProductItem {
 }
 
 export const TECH_CATEGORIES: TechCategoryMeta[] = [
-  // HARDWARE (10)
+  // HARDWARE (11)
   {
     slug: 'flycam-uav',
     division: 'hardware',
@@ -216,7 +218,19 @@ export const TECH_CATEGORIES: TechCategoryMeta[] = [
     conceptSummaryEn:
       'Electric cars and motorbikes, battery-swap models, and home or public charging infrastructure for the shift to green transport.',
   },
-  // SOLUTIONS (12)
+  {
+    slug: 'smart-home',
+    division: 'hardware',
+    nameVi: 'Nhà thông minh & Matter',
+    nameEn: 'Smart Home & Matter',
+    iconKey: 'home',
+    accentColor: '#CA8A04',
+    conceptSummaryVi:
+      'Bộ trung tâm, chiếu sáng và điều khiển nhà thông minh theo chuẩn Matter, Thread, Zigbee, ưu tiên tự động hóa chạy cục bộ và tiết kiệm điện.',
+    conceptSummaryEn:
+      'Smart-home hubs, lighting and controllers built on Matter, Thread and Zigbee, favouring local automations and energy savings.',
+  },
+  // SOLUTIONS (13)
   {
     slug: 'distributed-ledger',
     division: 'solution',
@@ -360,6 +374,18 @@ export const TECH_CATEGORIES: TechCategoryMeta[] = [
       'Hệ thống quản lý học tập (LMS), nền tảng MOOC, công cụ tạo nội dung tương tác và trợ lý AI cho dạy và học.',
     conceptSummaryEn:
       'Learning management systems, MOOC platforms, interactive content tools and AI assistants for teaching and learning.',
+  },
+  {
+    slug: 'agritech-traceability',
+    division: 'solution',
+    nameVi: 'Nông nghiệp số & Truy xuất',
+    nameEn: 'AgriTech & Traceability',
+    iconKey: 'sprout',
+    accentColor: '#65A30D',
+    conceptSummaryVi:
+      'Phần mềm quản lý trang trại, ảnh vệ tinh theo dõi ruộng, canh tác chính xác và dữ liệu vùng nguyên liệu phục vụ truy xuất nguồn gốc nông sản xuất khẩu.',
+    conceptSummaryEn:
+      'Farm management software, satellite field monitoring, precision farming and sourcing-area data for agri-export traceability.',
   },
 ];
 

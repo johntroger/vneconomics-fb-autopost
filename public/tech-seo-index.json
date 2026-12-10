@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-10T05:47:10.200Z",
-  "count": 262,
+  "generatedAt": "2026-12-10T05:58:14.529Z",
+  "count": 270,
   "marketplace_faqs": [
     {
       "q": "Sàn Công nghệ VNEconomics có bán hàng trực tiếp hay thu phí trung gian không?",
@@ -6113,7 +6113,7 @@
     {
       "slug": "home-assistant-green",
       "division": "hardware",
-      "categorySlug": "iot-satellite-connectivity",
+      "categorySlug": "smart-home",
       "titleVi": "Home Assistant Green (Bộ điều khiển nhà thông minh chạy tại chỗ)",
       "titleEn": "Home Assistant Green (Local-First Smart Home Hub)",
       "vendor": "Nabu Casa / Open Home Foundation",
@@ -9133,6 +9133,278 @@
         {
           "label": "Bố cục",
           "value": "Tường, lưới, dòng thời gian, bản đồ, luồng"
+        }
+      ]
+    },
+    {
+      "slug": "philips-hue-bridge-pro",
+      "division": "hardware",
+      "categorySlug": "smart-home",
+      "titleVi": "Philips Hue Bridge Pro (Bộ điều khiển chiếu sáng thông minh)",
+      "titleEn": "Philips Hue Bridge Pro (Smart Lighting Controller)",
+      "vendor": "Signify (Philips Hue)",
+      "releaseYear": "2025–2026",
+      "priceNoteVi": "$149.99 tại cửa hàng Mỹ của hãng (kiểm tra 10/12/2026)",
+      "shortDescVi": "Bộ trung tâm thế hệ mới của hệ đèn Hue, điều khiển hơn 150 đèn và 50 phụ kiện, chạy tự động hóa ngay tại nhà không cần đám mây.",
+      "tldrVi": "Bridge Pro phù hợp nhà lớn, khách sạn nhỏ hoặc văn phòng muốn hệ chiếu sáng thông minh ổn định.",
+      "economicImpactVi": "Giúp tiết kiệm điện chiếu sáng nhờ hẹn giờ và cảm biến.",
+      "prosVi": [
+        "Hệ sinh thái đèn lớn",
+        "Tự động hóa chạy ngay cả khi mất Internet"
+      ],
+      "considerationsVi": [
+        "Chỉ dùng cho hệ Hue, đèn Hue có giá cao",
+        "Hàng chính hãng tại Việt Nam cần hỏi đại lý"
+      ],
+      "referenceUrl": "https://www.philips-hue.com/en-us/p/hue-bridge-pro/046677582111",
+      "referenceDomain": "philips-hue.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Giao thức",
+          "value": "Zigbee, Bluetooth; Matter qua Bridge"
+        },
+        {
+          "label": "Sức chứa",
+          "value": "Hơn 150 đèn và 50 phụ kiện"
+        }
+      ]
+    },
+    {
+      "slug": "switchbot-hub-3-matter",
+      "division": "hardware",
+      "categorySlug": "smart-home",
+      "titleVi": "SwitchBot Hub 3 (Trung tâm nhà thông minh có màn hình và hồng ngoại)",
+      "titleEn": "SwitchBot Hub 3 (Smart Home Hub with Screen & IR)",
+      "vendor": "SwitchBot (Wonderlabs)",
+      "releaseYear": "2025–2026",
+      "priceNoteVi": "US$119.99 tại cửa hàng của hãng (kiểm tra 10/12/2026)",
+      "shortDescVi": "Bộ trung tâm có màn hình, núm xoay và cảm biến nhiệt ẩm, điều khiển điều hòa, TV bằng hồng ngoại và làm cầu Matter cho thiết bị SwitchBot.",
+      "tldrVi": "Hub 3 giúp biến điều hòa, quạt, TV đời cũ thành thiết bị điều khiển được qua điện thoại.",
+      "economicImpactVi": "Tiết kiệm điện điều hòa nhờ tự bật tắt theo nhiệt độ phòng.",
+      "prosVi": [
+        "Dùng được với thiết bị cũ có remote hồng ngoại",
+        "Có màn hình và nút vật lý"
+      ],
+      "considerationsVi": [
+        "Không có Zigbee hay Thread",
+        "Một số tính năng cần tài khoản đám mây SwitchBot"
+      ],
+      "referenceUrl": "https://www.switch-bot.com/products/switchbot-hub-3",
+      "referenceDomain": "switch-bot.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Giao thức",
+          "value": "Wi-Fi, Bluetooth LE, hồng ngoại; cầu Matter"
+        },
+        {
+          "label": "Kích thước",
+          "value": "126 × 94 × 38 mm, 190 g"
+        }
+      ]
+    },
+    {
+      "slug": "aqara-hub-m3-matter-thread",
+      "division": "hardware",
+      "categorySlug": "smart-home",
+      "titleVi": "Aqara Hub M3 (Trung tâm Matter và Thread đa giao thức)",
+      "titleEn": "Aqara Hub M3 (Multi-Protocol Matter & Thread Hub)",
+      "vendor": "Aqara (Lumi United)",
+      "releaseYear": "2024–2026",
+      "priceNoteVi": "Giá ra mắt tại Mỹ $129.99 theo The Ambient; giá hiện tại: xem đại lý (kiểm tra 10/12/2026)",
+      "shortDescVi": "Bộ trung tâm gom Zigbee, Thread, Wi-Fi, Bluetooth và hồng ngoại, làm bộ điều khiển Matter và router biên Thread, chạy tự động hóa cục bộ.",
+      "tldrVi": "M3 hợp với nhà muốn trộn thiết bị nhiều hãng qua chuẩn Matter.",
+      "economicImpactVi": "Giảm phụ thuộc vào một hãng khi xây nhà thông minh.",
+      "prosVi": [
+        "Hỗ trợ nhiều giao thức nhất trong nhóm",
+        "Tự động hóa chạy cục bộ"
+      ],
+      "considerationsVi": [
+        "Giá chỉ là giá ra mắt theo báo, cần kiểm tra lại",
+        "Cài đặt nâng cao cần thời gian làm quen"
+      ],
+      "referenceUrl": "https://www.aqara.com/",
+      "referenceDomain": "aqara.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Giao thức",
+          "value": "Matter, Thread, Zigbee, Wi-Fi 2 băng tần, Bluetooth, hồng ngoại"
+        },
+        {
+          "label": "Nguồn",
+          "value": "USB-C hoặc PoE"
+        }
+      ]
+    },
+    {
+      "slug": "ecowitt-gw1206-soil-moisture-kit",
+      "division": "hardware",
+      "categorySlug": "iot-satellite-connectivity",
+      "titleVi": "Ecowitt GW1206 (Bộ cảm biến độ ẩm đất Wi-Fi)",
+      "titleEn": "Ecowitt GW1206 (Wi-Fi Soil Moisture Sensor Kit)",
+      "vendor": "Ecowitt",
+      "releaseYear": "2023–2026",
+      "priceNoteVi": "$48.99 cho bộ gồm cảm biến WH51 và gateway GW1200 (cửa hàng của hãng; pin AA mua riêng) (kiểm tra 10/12/2026)",
+      "shortDescVi": "Bộ cảm biến không dây đo độ ẩm đất, gửi dữ liệu lên ứng dụng qua gateway Wi-Fi, mở rộng tới 16 cảm biến.",
+      "tldrVi": "Đây là cách rẻ để vườn nhỏ, nhà kính hay trường học bắt đầu tưới tiêu dựa trên dữ liệu.",
+      "economicImpactVi": "Giúp tiết kiệm nước tưới và phân bón ở quy mô nhỏ.",
+      "prosVi": [
+        "Rẻ, dễ lắp",
+        "Tích hợp được với Home Assistant"
+      ],
+      "considerationsVi": [
+        "Không phải thiết bị nông nghiệp công nghiệp",
+        "Cần chọn đúng tần số vô tuyến được phép tại Việt Nam"
+      ],
+      "referenceUrl": "https://shop.ecowitt.com/en-gb/products/gw1206",
+      "referenceDomain": "ecowitt.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Thành phần",
+          "value": "1 cảm biến WH51, 1 gateway GW1200"
+        },
+        {
+          "label": "Tần số",
+          "value": "915/868/433 MHz tùy vùng"
+        }
+      ]
+    },
+    {
+      "slug": "farmos-open-source-farm-records",
+      "division": "solution",
+      "categorySlug": "agritech-traceability",
+      "titleVi": "farmOS (Phần mềm quản lý trang trại mã nguồn mở)",
+      "titleEn": "farmOS (Open-Source Farm Management)",
+      "vendor": "Cộng đồng farmOS",
+      "releaseYear": "2014–2026",
+      "priceNoteVi": "Miễn phí, mã nguồn mở GPL-2.0 (~1.4k sao GitHub); bản lưu trữ: xem hướng dẫn hosting của dự án (kiểm tra 10/12/2026)",
+      "shortDescVi": "Ứng dụng web ghi chép, lập kế hoạch và quản lý trang trại: thửa ruộng, cây trồng, vật nuôi, nhật ký canh tác, xây trên Drupal.",
+      "tldrVi": "farmOS được FAO giới thiệu như một công cụ mở cho nông nghiệp sinh thái, hợp với hợp tác xã muốn số hóa nhật ký canh tác.",
+      "economicImpactVi": "Hỗ trợ ghi nhật ký phục vụ truy xuất nguồn gốc và chứng nhận VietGAP, hữu cơ.",
+      "prosVi": [
+        "Không phí bản quyền",
+        "Dữ liệu do trang trại sở hữu"
+      ],
+      "considerationsVi": [
+        "Chưa có tiếng Việt đầy đủ",
+        "Cần người có kỹ thuật để cài và vận hành"
+      ],
+      "referenceUrl": "https://farmos.org/",
+      "referenceDomain": "farmos.org",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Nền tảng",
+          "value": "Drupal (PHP)"
+        },
+        {
+          "label": "Dữ liệu",
+          "value": "Thửa đất, cây trồng, vật nuôi, thiết bị, nhật ký"
+        }
+      ]
+    },
+    {
+      "slug": "climate-fieldview-digital-farming",
+      "division": "solution",
+      "categorySlug": "agritech-traceability",
+      "titleVi": "Climate FieldView (Nền tảng canh tác số của Bayer)",
+      "titleEn": "Climate FieldView (Bayer Digital Farming Platform)",
+      "vendor": "Bayer / Climate LLC",
+      "releaseYear": "2015–2026",
+      "priceNoteVi": "Basic từ $0/năm; Plus từ $649/năm, trả theo năm (trang giá Mỹ của hãng) (kiểm tra 10/12/2026)",
+      "shortDescVi": "Nền tảng gom dữ liệu máy nông nghiệp, ảnh vệ tinh sức khỏe cây trồng, phân tích năng suất và kịch bản gieo hạt theo vùng.",
+      "tldrVi": "FieldView là ví dụ tiêu biểu về canh tác chính xác ở quy mô lớn, hữu ích để tham khảo mô hình dữ liệu nông nghiệp.",
+      "economicImpactVi": "Giúp nông trại lớn tối ưu giống, phân bón và năng suất theo từng vùng ruộng.",
+      "prosVi": [
+        "Có gói miễn phí",
+        "Kết nối nhiều hãng máy nông nghiệp"
+      ],
+      "considerationsVi": [
+        "Hợp với nông trại cơ giới hóa lớn hơn nông hộ nhỏ Việt Nam",
+        "Cần kiểm tra mức hỗ trợ tại Việt Nam"
+      ],
+      "referenceUrl": "https://climate.com/",
+      "referenceDomain": "climate.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Gói Plus",
+          "value": "Kịch bản gieo hạt, phân tích năng suất, ảnh sức khỏe ruộng"
+        },
+        {
+          "label": "Kết nối",
+          "value": "Kết nối máy móc, API ngoài"
+        }
+      ]
+    },
+    {
+      "slug": "onesoil-satellite-field-monitoring",
+      "division": "solution",
+      "categorySlug": "agritech-traceability",
+      "titleVi": "OneSoil (Theo dõi ruộng qua ảnh vệ tinh)",
+      "titleEn": "OneSoil (Satellite Field Monitoring)",
+      "vendor": "OneSoil",
+      "releaseYear": "2017–2026",
+      "priceNoteVi": "Bản miễn phí không giới hạn số thửa; gói trả phí Small/Medium/Large theo diện tích, giá hiển thị trong App Store và Google Play (kiểm tra 10/12/2026)",
+      "shortDescVi": "Ứng dụng xem chỉ số NDVI, độ ẩm từ ảnh vệ tinh, dự báo mưa cục bộ và ghi chú thực địa cho từng thửa ruộng.",
+      "tldrVi": "OneSoil cho nông hộ và cán bộ khuyến nông xem tình trạng ruộng miễn phí trên điện thoại.",
+      "economicImpactVi": "Giúp ra quyết định tưới, bón, phun thuốc dựa trên dữ liệu thay vì cảm tính.",
+      "prosVi": [
+        "Miễn phí cho nhu cầu cơ bản",
+        "Dễ dùng trên điện thoại"
+      ],
+      "considerationsVi": [
+        "Ảnh vệ tinh khó dùng với thửa rất nhỏ hoặc trời nhiều mây",
+        "Giá gói trả phí khác nhau theo vùng"
+      ],
+      "referenceUrl": "https://onesoil.ai/",
+      "referenceDomain": "onesoil.ai",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Bản miễn phí",
+          "value": "Trạm thời tiết ảo, ảnh mới nhất không mây, bản đồ mưa giờ tới"
+        },
+        {
+          "label": "Bản trả phí",
+          "value": "Lịch sử cả mùa, dự báo mưa 4 giờ, khung giờ phun thuốc"
+        }
+      ]
+    },
+    {
+      "slug": "cropin-cloud-agri-intelligence",
+      "division": "solution",
+      "categorySlug": "agritech-traceability",
+      "titleVi": "Cropin Cloud (Nền tảng dữ liệu và AI cho chuỗi nông sản)",
+      "titleEn": "Cropin Cloud (Data & AI Platform for Agri Supply Chains)",
+      "vendor": "Cropin",
+      "releaseYear": "2010–2026",
+      "priceNoteVi": "Liên hệ hãng (trang chính hãng chỉ có nút đặt lịch demo, không niêm yết giá, kiểm tra 10/12/2026)",
+      "shortDescVi": "Nền tảng gom dữ liệu thực địa, vệ tinh, thời tiết và doanh nghiệp, có trợ lý AI trả lời câu hỏi và gợi ý bước tiếp theo cho chuỗi cung ứng nông sản.",
+      "tldrVi": "Cropin hướng tới doanh nghiệp chế biến, xuất khẩu nông sản cần quản lý vùng nguyên liệu lớn.",
+      "economicImpactVi": "Hỗ trợ đáp ứng yêu cầu truy xuất nguồn gốc và chống phá rừng của thị trường xuất khẩu như EU.",
+      "prosVi": [
+        "Thiết kế cho doanh nghiệp nông sản",
+        "Có kinh nghiệm triển khai ở châu Á"
+      ],
+      "considerationsVi": [
+        "Không công khai giá",
+        "Cần quy trình thu thập dữ liệu thực địa bài bản"
+      ],
+      "referenceUrl": "https://www.cropin.com/",
+      "referenceDomain": "cropin.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Thành phần",
+          "value": "Ứng dụng & quy trình, OrbitAI, Domain Intelligence, Data Foundry"
+        },
+        {
+          "label": "Tích hợp",
+          "value": "Thiết bị IoT, cảm biến, drone"
         }
       ]
     }

@@ -271,7 +271,7 @@ export const BATCH_6_OPEN_AI_AND_VN: TechProductItem[] = [
   {
     slug: 'home-assistant-green',
     division: 'hardware',
-    categorySlug: 'iot-satellite-connectivity',
+    categorySlug: 'smart-home',
     titleVi: 'Home Assistant Green (Bộ điều khiển nhà thông minh chạy tại chỗ)',
     titleEn: 'Home Assistant Green (Local-First Smart Home Hub)',
     vendor: 'Nabu Casa / Open Home Foundation',

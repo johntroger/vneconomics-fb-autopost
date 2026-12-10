@@ -21,6 +21,7 @@ import {
   GitCompareArrows,
   HeartPulse,
   HelpCircle,
+  House,
   Info,
   KeyRound,
   Landmark,
@@ -35,6 +36,7 @@ import {
   ShieldAlert,
   ShieldCheck,
   Sparkles,
+  Sprout,
   Star,
   Store,
   Trash2,
@@ -135,6 +137,10 @@ function renderCategoryIcon(iconKey: string, className = 'w-4 h-4'): React.React
       return <GraduationCap className={className} />;
     case 'car':
       return <Car className={className} />;
+    case 'home':
+      return <House className={className} />;
+    case 'sprout':
+      return <Sprout className={className} />;
     default:
       return <Layers className={className} />;
   }
