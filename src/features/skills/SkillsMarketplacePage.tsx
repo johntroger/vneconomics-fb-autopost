@@ -1,5 +1,5 @@
-import React, { useMemo, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import {
   ArrowLeft,
   ArrowRight,
@@ -7,6 +7,7 @@ import {
   BookOpen,
   Bot,
   Check,
+  ChevronDown,
   ChevronRight,
   Copy,
   Download,
@@ -24,6 +25,7 @@ import {
   Tag,
   Terminal,
   Unlock,
+  X,
 } from 'lucide-react';
 import { resolveMediaUrl } from '../../core/data/catalogService.ts';
 import { useTranslation } from '../../core/i18n/index.ts';
@@ -35,54 +37,43 @@ import {
   MARKETPLACE_FAQS,
   SKILL_DIFFICULTY_LABELS,
   type AISkillItem,
-  type SkillCategorySlug,
-  type SkillCostType,
   type SkillDifficulty,
 } from './aiSkillsData.ts';
 import { tx } from '../../core/i18n/i18nService.ts';
 import { applyZhSkillsOverlay, useZhSkillsData } from '../../core/data/zhCatalogExtras.ts';
-
-type SortMode = 'recommended' | 'az';
-type LicenseGroup = 'permissive' | 'cc-by' | 'nc-gpl' | 'none';
-
-function classifySkillLicense(license: string): LicenseGroup {
-  const norm = license.trim();
-  if (/^no license/i.test(norm) || /chưa khai báo giấy phép/i.test(norm)) {
-    return 'none';
-  }
-  if (/cc-by-nc|\bgpl\b|\bagpl\b|phi thương mại|non-commercial/i.test(norm)) {
-    return 'nc-gpl';
-  }
-  if (/cc-by/i.test(norm)) {
-    return 'cc-by';
-  }
-  return 'permissive';
-}
-
-function parseGithubStarsCount(stars?: string): number {
-  if (!stars) return 0;
-  const digits = stars.replace(/[^0-9]/g, '');
-  return digits ? parseInt(digits, 10) : 0;
-}
-
-function hasVietnameseLanguage(languageLabel: string): boolean {
-  return /tiếng việt|vietnamese|song ngữ anh\s*[–-]\s*việt/i.test(languageLabel);
-}
-
-const COST_LABELS_MAP: Record<'vi' | 'en' | 'zh', Record<SkillCostType, string>> = {
-  vi: {
-    points: 'Make-in-VNE (.ZIP • 10 VNE)',
-    opensource: 'Mã nguồn mở GitHub (10 VNE)',
-  },
-  en: {
-    points: 'Make-in-VNE (.ZIP • 10 VNE)',
-    opensource: 'Open Source GitHub (10 VNE)',
-  },
-  zh: {
-    points: 'Make-in-VNE (.ZIP • 10 VNE)',
-    opensource: 'GitHub 开源 (10 VNE)',
-  },
-};
+import {
+  AGENT_LABELS,
+  AGENT_ORDER,
+  BADGE_LABELS,
+  BADGE_ORDER,
+  DIFFICULTY_ORDER,
+  EMPTY_FILTERS,
+  FILTER_PARAM_KEYS,
+  LANG_LABELS,
+  LANG_ORDER,
+  LICENSE_LABELS,
+  LICENSE_ORDER,
+  NEED_LABELS,
+  NEED_ORDER,
+  ORIGIN_LABELS,
+  ORIGIN_ORDER,
+  SORT_LABELS,
+  SORT_ORDER,
+  STAR_LABELS,
+  STAR_ORDER,
+  activeFilterCount,
+  buildItemMeta,
+  facetCounts,
+  matchesFilters,
+  parseFilters,
+  serializeFilters,
+  sortItems,
+  toggleValue,
+  type FacetKey,
+  type Label3,
+  type SkillFilterState,
+  type SkillSortMode,
+} from './skillFilters.ts';
 
 const PAGE_SIZE = 15;
 const SITE_ORIGIN = 'https://vneconomics.com';
@@ -634,7 +625,7 @@ const SkillDetailView: React.FC<{ slug: string }> = ({ slug }) => {
         <ChevronRight className="w-3.5 h-3.5" />
         <Link to="/ai-skills/" className="hover:text-[#046bd2]">{tx({ vi: "Sàn AI Skills", en: "AI Skills Marketplace", zh: "AI 技能市场" })}</Link>
         <ChevronRight className="w-3.5 h-3.5" />
-        <span className="text-[#046bd2] font-medium">{skill.categoryName}</span>
+        <Link to={`/ai-skills/?chuyen-muc=${skill.categorySlug}`} className="text-[#046bd2] font-medium hover:underline">{skill.categoryName}</Link>
         <ChevronRight className="w-3.5 h-3.5" />
         <span className="text-ink-900 dark:text-paper-100 font-semibold">{skill.title}</span>
       </nav>
@@ -1037,11 +1028,80 @@ const SkillDetailView: React.FC<{ slug: string }> = ({ slug }) => {
   );
 };
 
+const FilterSection: React.FC<{
+  title: string;
+  activeCount?: number;
+  defaultOpen?: boolean;
+  children: React.ReactNode;
+}> = ({ title, activeCount = 0, defaultOpen = true, children }) => (
+  <details open={defaultOpen || activeCount > 0} className="group pt-3 border-t border-slate-200 dark:border-ink-800">
+    <summary className="flex items-center justify-between cursor-pointer list-none select-none text-[11px] font-bold uppercase tracking-wider text-ink-500 dark:text-ink-400 hover:text-[#046bd2]">
+      <span className="flex items-center gap-1.5">
+        {title}
+        {activeCount > 0 && (
+          <span className="px-1.5 py-0.5 rounded-full bg-[#046bd2] text-white text-[9px] leading-none normal-case tracking-normal">{activeCount}</span>
+        )}
+      </span>
+      <ChevronDown className="w-3.5 h-3.5 transition-transform group-open:rotate-180" />
+    </summary>
+    <div className="mt-2 space-y-0.5">{children}</div>
+  </details>
+);
+
+const CheckRow: React.FC<{
+  label: string;
+  count?: number;
+  checked: boolean;
+  onToggle: () => void;
+  title?: string;
+}> = ({ label, count, checked, onToggle, title }) => {
+  const disabled = !checked && count === 0;
+  return (
+    <button
+      type="button"
+      role="checkbox"
+      aria-checked={checked}
+      disabled={disabled}
+      onClick={onToggle}
+      title={title}
+      className={`w-full flex items-start gap-2 px-2 py-1.5 rounded-lg text-xs text-left transition-colors ${
+        checked
+          ? 'bg-sky-50 dark:bg-sky-950/50 text-[#046bd2] dark:text-sky-400 font-bold'
+          : disabled
+            ? 'text-ink-400 dark:text-ink-600 cursor-not-allowed'
+            : 'text-ink-700 dark:text-ink-300 hover:bg-slate-50 dark:hover:bg-ink-800'
+      }`}
+    >
+      <span
+        className={`mt-0.5 w-3.5 h-3.5 shrink-0 rounded border flex items-center justify-center ${
+          checked ? 'bg-[#046bd2] border-[#046bd2] text-white' : 'border-slate-300 dark:border-ink-600'
+        }`}
+      >
+        {checked && <Check className="w-2.5 h-2.5" />}
+      </span>
+      <span className="flex-1 min-w-0 leading-snug">{label}</span>
+      {count !== undefined && <span className="tabular-nums text-[10px] opacity-70 shrink-0 pt-0.5">{count}</span>}
+    </button>
+  );
+};
+
+/** Dãy số trang gọn: 1 … 4 5 6 … 23 */
+function pageWindow(current: number, total: number): (number | 'gap')[] {
+  if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
+  const pages = new Set([1, total, current - 1, current, current + 1]);
+  const sorted = [...pages].filter((p) => p >= 1 && p <= total).sort((a, b) => a - b);
+  const out: (number | 'gap')[] = [];
+  sorted.forEach((p, i) => {
+    if (i > 0 && p - sorted[i - 1] > 1) out.push('gap');
+    out.push(p);
+  });
+  return out;
+}
+
 export const SkillsMarketplacePage: React.FC = () => {
   const { lang, isEn } = useTranslation();
   const biLang: 'vi' | 'en' = lang === 'vi' ? 'vi' : 'en';
   const zhSkills = useZhSkillsData(lang === 'zh');
-  const costLabels = COST_LABELS_MAP[lang === 'zh' ? 'zh' : biLang];
   const difficultyLabels = useMemo(
     () => ({ ...SKILL_DIFFICULTY_LABELS[biLang], ...(zhSkills?.difficultyLabels || {}) }),
     [biLang, zhSkills],
@@ -1067,16 +1127,9 @@ export const SkillsMarketplacePage: React.FC = () => {
   const slugMatch = location.pathname.match(/^\/ai-skills\/([^/]+)\/?$/);
   const activeSlug = slugMatch?.[1];
 
-  const [selectedCategory, setSelectedCategory] = useState<SkillCategorySlug>('all');
-  const [selectedCosts, setSelectedCosts] = useState<SkillCostType[]>([]);
-  const [selectedDifficulties, setSelectedDifficulties] = useState<SkillDifficulty[]>([]);
-  const [selectedLicenses, setSelectedLicenses] = useState<LicenseGroup[]>([]);
-  const [minStars, setMinStars] = useState<number>(0);
-  const [onlyVietnamese, setOnlyVietnamese] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
-  const [sortMode, setSortMode] = useState<SortMode>('recommended');
-  const [onlyAcademic, setOnlyAcademic] = useState(false);
-  const [onlyMakeInVNE, setOnlyMakeInVNE] = useState(false);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const validCategorySlugs = useMemo(() => skillCategories.map((c) => c.slug as string), [skillCategories]);
+  const filters = useMemo(() => parseFilters(searchParams, validCategorySlugs), [searchParams, validCategorySlugs]);
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
 
@@ -1120,67 +1173,95 @@ export const SkillsMarketplacePage: React.FC = () => {
     enabled: !activeSlug,
   });
 
-  const categoryCounts = useMemo(() => {
-    const counts: Record<string, number> = { all: skillsCatalog.length };
-    for (const s of skillsCatalog) {
-      counts[s.categorySlug] = (counts[s.categorySlug] || 0) + 1;
-    }
-    return counts;
+  // Khóa phân loại tính trên bản tiếng Việt; chữ tiếng Anh và bản đang hiển thị (tiếng Trung) thêm vào ô tìm kiếm.
+  const metas = useMemo(() => {
+    const viList = getLocalizedSkills('vi');
+    const enBySlug = new Map(getLocalizedSkills('en').map((s) => [s.slug, s]));
+    const shownBySlug = new Map(skillsCatalog.map((s) => [s.slug, s]));
+    return new Map(
+      viList.map((base, i) => {
+        const en = enBySlug.get(base.slug);
+        const shown = shownBySlug.get(base.slug);
+        const extra = [
+          en?.title || '', en?.shortDesc || '', en?.categoryName || '', ...(en?.useCases || []),
+          shown?.title || '', shown?.shortDesc || '', shown?.categoryName || '',
+        ];
+        return [base.slug, buildItemMeta(base, i, extra)] as const;
+      }),
+    );
   }, [skillsCatalog]);
 
-  const academicCount = useMemo(
-    () => skillsCatalog.filter((s) => s.isAcademicEEAT).length,
-    [skillsCatalog],
-  );
-  const makeInVNECount = useMemo(
-    () => skillsCatalog.filter((s) => s.isMakeInVNE).length,
-    [skillsCatalog],
-  );
-  const openSourceCount = useMemo(
-    () => skillsCatalog.filter((s) => s.costType === 'opensource').length,
-    [skillsCatalog],
-  );
-
-  const toggleCost = (c: SkillCostType) => {
+  /** Ghi bộ lọc lên URL (link chia sẻ được), giữ lại tham số lạ như utm_*. */
+  // Ref giữ trạng thái mới nhất để lần ghi trễ của ô tìm kiếm không đè mất bộ lọc vừa bấm.
+  const latest = useRef({ filters, searchParams });
+  latest.current = { filters, searchParams };
+  const updateFilters = (patch: Partial<SkillFilterState>) => {
+    const { filters: cur, searchParams: params } = latest.current;
+    const next = serializeFilters({ ...cur, ...patch });
+    params.forEach((v, k) => {
+      if (!FILTER_PARAM_KEYS.includes(k)) next.set(k, v);
+    });
+    setSearchParams(next, { replace: true });
     setCurrentPage(1);
-    setSelectedCosts((prev) => (prev.includes(c) ? prev.filter((x) => x !== c) : [...prev, c]));
   };
+  const resetFilters = (keepQuery = true) =>
+    updateFilters({ ...EMPTY_FILTERS, q: keepQuery ? filters.q : '', sort: filters.sort });
 
-  const toggleDifficulty = (d: SkillDifficulty) => {
-    setCurrentPage(1);
-    setSelectedDifficulties((prev) => (prev.includes(d) ? prev.filter((x) => x !== d) : [...prev, d]));
-  };
+  // Ô tìm kiếm gõ mượt, ghi lên URL sau 250 ms; đồng bộ ngược khi URL đổi (nút Back, link chia sẻ).
+  const [queryDraft, setQueryDraft] = useState(filters.q);
+  const pushedQuery = useRef(filters.q);
+  useEffect(() => {
+    if (filters.q !== pushedQuery.current) {
+      pushedQuery.current = filters.q;
+      setQueryDraft(filters.q);
+    }
+  }, [filters.q]);
+  useEffect(() => {
+    if (queryDraft === filters.q) return;
+    const t = window.setTimeout(() => {
+      pushedQuery.current = queryDraft;
+      updateFilters({ q: queryDraft });
+    }, 250);
+    return () => window.clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [queryDraft]);
 
-  const toggleLicense = (lg: LicenseGroup) => {
-    setCurrentPage(1);
-    setSelectedLicenses((prev) => (prev.includes(lg) ? prev.filter((x) => x !== lg) : [...prev, lg]));
-  };
+  const counts = useMemo(() => {
+    const keys: FacetKey[] = ['categories', 'agents', 'langs', 'licenses', 'stars', 'difficulty', 'origin', 'needs', 'badges'];
+    return Object.fromEntries(keys.map((k) => [k, facetCounts(skillsCatalog, metas, filters, k)])) as Record<FacetKey, Map<string, number>>;
+  }, [skillsCatalog, metas, filters]);
+
+  const makeInVNECount = useMemo(() => skillsCatalog.filter((s) => s.isMakeInVNE).length, [skillsCatalog]);
+  const openSourceCount = useMemo(() => skillsCatalog.filter((s) => s.costType === 'opensource').length, [skillsCatalog]);
 
   const filteredSkills = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    let list = skillsCatalog.filter((s) => {
-      if (selectedCategory !== 'all' && s.categorySlug !== selectedCategory) return false;
-      if (selectedCosts.length > 0 && !selectedCosts.includes(s.costType)) return false;
-      if (selectedDifficulties.length > 0 && !selectedDifficulties.includes(s.difficulty)) return false;
-      if (selectedLicenses.length > 0 && !selectedLicenses.includes(classifySkillLicense(s.license))) return false;
-      if (minStars > 0 && parseGithubStarsCount(s.githubStars) < minStars) return false;
-      if (onlyVietnamese && !hasVietnameseLanguage(s.languageLabel)) return false;
-      if (onlyAcademic && !s.isAcademicEEAT) return false;
-      if (onlyMakeInVNE && !s.isMakeInVNE) return false;
-      if (q) {
-        const hay = `${s.title} ${s.shortDesc} ${s.authorOrg} ${s.categoryName} ${s.tags.join(' ')} ${s.compatibleAgents.join(' ')}`.toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
-      return true;
+    const list = skillsCatalog.filter((s) => {
+      const meta = metas.get(s.slug);
+      return meta ? matchesFilters(s, meta, filters) : false;
     });
+    return sortItems(list, metas, filters.sort, lang);
+  }, [skillsCatalog, metas, filters, lang]);
 
-    if (sortMode === 'recommended') {
-      list = [...list].sort((a, b) => Number(b.isRecommended) - Number(a.isRecommended));
-    } else if (sortMode === 'az') {
-      list = [...list].sort((a, b) => a.title.localeCompare(b.title, lang));
-    }
-    return list;
-  }, [skillsCatalog, selectedCategory, selectedCosts, selectedDifficulties, selectedLicenses, minStars, onlyVietnamese, onlyAcademic, onlyMakeInVNE, searchQuery, sortMode, lang]);
+  const resultsTopRef = useRef<HTMLDivElement>(null);
+  const goToPage = (page: number) => {
+    setCurrentPage(page);
+    resultsTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const L = (l: Label3) => (lang === 'zh' ? l.zh : lang === 'en' ? l.en : l.vi);
+  const filterCount = activeFilterCount(filters);
+  const categoryLabel = (slug: string) => skillCategories.find((c) => c.slug === slug)?.label || slug;
+
+  const activeChips: Array<{ key: string; label: string; remove: () => void }> = [];
+  for (const c of filters.categories) activeChips.push({ key: `cat-${c}`, label: categoryLabel(c), remove: () => updateFilters({ categories: toggleValue(filters.categories, c) }) });
+  for (const a of filters.agents) activeChips.push({ key: `ag-${a}`, label: L(AGENT_LABELS[a]), remove: () => updateFilters({ agents: toggleValue(filters.agents, a) }) });
+  for (const l of filters.langs) activeChips.push({ key: `lg-${l}`, label: L(LANG_LABELS[l]), remove: () => updateFilters({ langs: toggleValue(filters.langs, l) }) });
+  for (const d of filters.difficulty) activeChips.push({ key: `df-${d}`, label: difficultyLabels[d] || d, remove: () => updateFilters({ difficulty: toggleValue(filters.difficulty, d) }) });
+  for (const st of filters.stars) activeChips.push({ key: `st-${st}`, label: L(STAR_LABELS[st]), remove: () => updateFilters({ stars: toggleValue(filters.stars, st) }) });
+  for (const li of filters.licenses) activeChips.push({ key: `li-${li}`, label: L(LICENSE_LABELS[li]), remove: () => updateFilters({ licenses: toggleValue(filters.licenses, li) }) });
+  for (const n of filters.needs) activeChips.push({ key: `nd-${n}`, label: L(NEED_LABELS[n]), remove: () => updateFilters({ needs: toggleValue(filters.needs, n) }) });
+  for (const o of filters.origin) activeChips.push({ key: `or-${o}`, label: L(ORIGIN_LABELS[o]), remove: () => updateFilters({ origin: toggleValue(filters.origin, o) }) });
+  for (const bd of filters.badges) activeChips.push({ key: `bd-${bd}`, label: L(BADGE_LABELS[bd]), remove: () => updateFilters({ badges: toggleValue(filters.badges, bd) }) });
 
   if (activeSlug) {
     return <SkillDetailView slug={activeSlug} />;
@@ -1260,6 +1341,9 @@ export const SkillsMarketplacePage: React.FC = () => {
               <span className="inline-flex items-center gap-2">
                 <Filter className="w-4 h-4 text-[#046bd2]" />
                 {tx({ vi: "BỘ LỌC SÀN AI SKILLS", en: "AI SKILLS FILTERS", zh: "AI 技能筛选" })}
+                {filterCount > 0 && (
+                  <span className="px-1.5 py-0.5 rounded-full bg-[#046bd2] text-white text-[10px] leading-none">{filterCount}</span>
+                )}
               </span>
               <span>{mobileFilterOpen ? (tx({ vi: "Ẩn ▲", en: "Hide ▲", zh: "收起 ▲" })) : tx({ vi: "Mở ▼", en: "Open ▼", zh: "展开 ▼" })}</span>
             </button>
@@ -1268,154 +1352,75 @@ export const SkillsMarketplacePage: React.FC = () => {
           <div className="flex flex-col lg:flex-row items-start gap-5">
             {/* Left Sidebar (w-64) */}
             <aside className={`${mobileFilterOpen ? 'block' : 'hidden'} lg:block w-full lg:w-64 shrink-0 space-y-4`}>
-              <div className="bg-white dark:bg-ink-900 border border-slate-200/90 dark:border-ink-800 p-4 rounded-xl space-y-4">
-                <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-ink-900 dark:text-paper-100">
-                  <Filter className="w-3.5 h-3.5 text-[#046bd2]" />
-                  {tx({ vi: "Bộ lọc Sàn AI Skills", en: "AI Skills Filters", zh: "AI 技能筛选" })}
+              <div className="bg-white dark:bg-ink-900 border border-slate-200/90 dark:border-ink-800 p-4 rounded-xl space-y-3 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-ink-900 dark:text-paper-100">
+                    <Filter className="w-3.5 h-3.5 text-[#046bd2]" />
+                    {tx({ vi: "Bộ lọc Sàn AI Skills", en: "AI Skills Filters", zh: "AI 技能筛选" })}
+                  </div>
+                  {filterCount > 0 && (
+                    <button type="button" onClick={() => resetFilters()} className="text-[11px] font-semibold text-rose-600 hover:underline shrink-0">
+                      {tx({ vi: `Xóa (${filterCount})`, en: `Clear (${filterCount})`, zh: `清除（${filterCount}）` })}
+                    </button>
+                  )}
                 </div>
 
-                {/* Category List */}
-                <div className="pt-3 border-t border-slate-200 dark:border-ink-800 space-y-1.5">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-ink-500 dark:text-ink-400 mb-2">
-                    {tx({ vi: "Chuyên mục Skills", en: "Skill Categories", zh: "技能分类" })}
-                  </div>
-                  {skillCategories.map((cat) => {
-                    const active = selectedCategory === cat.slug;
-                    return (
-                      <button
-                        key={cat.slug}
-                        type="button"
-                        onClick={() => {
-                          setSelectedCategory(cat.slug);
-                          setCurrentPage(1);
-                        }}
-                        className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-left text-xs transition-colors ${
-                          active
-                            ? 'bg-sky-50 dark:bg-sky-950/50 text-[#046bd2] dark:text-sky-400 font-bold'
-                            : 'text-ink-700 dark:text-ink-300 hover:bg-slate-50 dark:hover:bg-ink-800'
-                        }`}
-                      >
-                        <span className="min-w-0 leading-snug">{cat.label}</span>
-                        <span className="text-[11px] tabular-nums shrink-0 opacity-80">
-                          ({categoryCounts[cat.slug] || 0})
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {/* Source / Origin Checkboxes */}
-                <div className="pt-3 border-t border-slate-200 dark:border-ink-800 space-y-2">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-ink-500 dark:text-ink-400">
-                    {tx({ vi: "Nguồn gốc & Mở khóa", en: "Origin & Unlock", zh: "来源与解锁" })}
-                  </div>
-                  {(['points', 'opensource'] as SkillCostType[]).map((c) => (
-                    <label key={c} className="flex items-center gap-2 text-xs text-ink-700 dark:text-ink-300 cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={selectedCosts.includes(c)}
-                        onChange={() => toggleCost(c)}
-                        className="rounded border-slate-300 text-[#046bd2] focus:ring-[#046bd2]"
-                      />
-                      <span>{costLabels[c]}</span>
-                    </label>
-                  ))}
-                </div>
-
-                {/* Difficulty Checkboxes */}
-                <div className="pt-3 border-t border-slate-200 dark:border-ink-800 space-y-2">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-ink-500 dark:text-ink-400">
-                    {tx({ vi: "Mức độ tiếp cận", en: "Difficulty Level", zh: "难度级别" })}
-                  </div>
-                  {(['Cơ bản', 'Trung bình', 'Nâng cao'] as SkillDifficulty[]).map((d) => (
-                    <label key={d} className="flex items-center gap-2 text-xs text-ink-700 dark:text-ink-300 cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={selectedDifficulties.includes(d)}
-                        onChange={() => toggleDifficulty(d)}
-                        className="rounded border-slate-300 text-[#046bd2] focus:ring-[#046bd2]"
-                      />
-                      <span>{difficultyLabels[d] || d}</span>
-                    </label>
-                  ))}
-                </div>
-
-                {/* License Group Checkboxes */}
-                <div className="pt-3 border-t border-slate-200 dark:border-ink-800 space-y-2">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-ink-500 dark:text-ink-400">
-                    {tx({ vi: "Giấy phép (License)", en: "License", zh: "开源协议" })}
-                  </div>
-                  {(
-                    [
-                      ['permissive', tx({ vi: 'Tự do (MIT / Apache)', en: 'Permissive (MIT / Apache)', zh: '宽松协议 (MIT / Apache)' })],
-                      ['cc-by', tx({ vi: 'Ghi công (CC-BY)', en: 'Attribution (CC-BY)', zh: '署名协议 (CC-BY)' })],
-                      ['nc-gpl', tx({ vi: 'Phi thương mại / GPL', en: 'Non-Commercial / GPL', zh: '非商业 / GPL' })],
-                      ['none', tx({ vi: 'Chưa có giấy phép', en: 'No license', zh: '无协议声明' })],
-                    ] as [LicenseGroup, string][]
-                  ).map(([lg, label]) => (
-                    <label key={lg} className="flex items-center gap-2 text-xs text-ink-700 dark:text-ink-300 cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={selectedLicenses.includes(lg)}
-                        onChange={() => toggleLicense(lg)}
-                        className="rounded border-slate-300 text-[#046bd2] focus:ring-[#046bd2]"
-                      />
-                      <span>{label}</span>
-                    </label>
-                  ))}
-                </div>
-
-                {/* GitHub Stars Threshold */}
-                <div className="pt-3 border-t border-slate-200 dark:border-ink-800 space-y-2">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-ink-500 dark:text-ink-400">
-                    {tx({ vi: "Số sao GitHub", en: "GitHub Stars", zh: "GitHub 星标" })}
-                  </div>
-                  <div className="grid grid-cols-2 gap-1.5">
-                    {(
-                      [
-                        [0, tx({ vi: 'Tất cả', en: 'All', zh: '全部' })],
-                        [1000, '≥ 1,000 ★'],
-                        [10000, '≥ 10,000 ★'],
-                        [50000, '≥ 50,000 ★'],
-                      ] as [number, string][]
-                    ).map(([threshold, label]) => (
-                      <button
-                        key={threshold}
-                        type="button"
-                        onClick={() => {
-                          setMinStars(threshold);
-                          setCurrentPage(1);
-                        }}
-                        className={`px-2 py-1.5 rounded-lg text-[11px] font-semibold border transition-colors ${
-                          minStars === threshold
-                            ? 'bg-[#046bd2] text-white border-[#046bd2]'
-                            : 'bg-slate-50 dark:bg-ink-950 text-ink-700 dark:text-ink-300 border-slate-200 dark:border-ink-800 hover:border-[#046bd2]'
-                        }`}
-                      >
-                        {label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Language Filter */}
-                <div className="pt-3 border-t border-slate-200 dark:border-ink-800 space-y-2">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-ink-500 dark:text-ink-400">
-                    {tx({ vi: "Ngôn ngữ", en: "Language", zh: "语言" })}
-                  </div>
-                  <label className="flex items-center gap-2 text-xs text-ink-700 dark:text-ink-300 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={onlyVietnamese}
-                      onChange={() => {
-                        setOnlyVietnamese((v) => !v);
-                        setCurrentPage(1);
-                      }}
-                      className="rounded border-slate-300 text-[#046bd2] focus:ring-[#046bd2]"
+                <FilterSection title={tx({ vi: "Chuyên mục Skills", en: "Skill Categories", zh: "技能分类" })} activeCount={filters.categories.length}>
+                  {skillCategories.filter((c) => c.slug !== 'all').map((cat) => (
+                    <CheckRow
+                      key={cat.slug}
+                      label={cat.label}
+                      count={counts.categories.get(cat.slug) || 0}
+                      checked={filters.categories.includes(cat.slug as never)}
+                      onToggle={() => updateFilters({ categories: toggleValue(filters.categories, cat.slug as never) })}
                     />
-                    <span>{tx({ vi: 'Có tiếng Việt', en: 'Includes Vietnamese', zh: '包含越南语' })}</span>
-                  </label>
-                </div>
+                  ))}
+                </FilterSection>
+
+                <FilterSection title={tx({ vi: "Agent tương thích", en: "Compatible agents", zh: "兼容智能体" })} activeCount={filters.agents.length}>
+                  {AGENT_ORDER.map((k) => (
+                    <CheckRow key={k} label={L(AGENT_LABELS[k])} count={counts.agents.get(k) || 0} checked={filters.agents.includes(k)} onToggle={() => updateFilters({ agents: toggleValue(filters.agents, k) })} />
+                  ))}
+                </FilterSection>
+
+                <FilterSection title={tx({ vi: "Ngôn ngữ của skill", en: "Skill language", zh: "技能语言" })} activeCount={filters.langs.length}>
+                  {LANG_ORDER.map((k) => (
+                    <CheckRow key={k} label={L(LANG_LABELS[k])} count={counts.langs.get(k) || 0} checked={filters.langs.includes(k)} onToggle={() => updateFilters({ langs: toggleValue(filters.langs, k) })} />
+                  ))}
+                </FilterSection>
+
+                <FilterSection title={tx({ vi: "Mức độ tiếp cận", en: "Difficulty level", zh: "难度级别" })} activeCount={filters.difficulty.length}>
+                  {DIFFICULTY_ORDER.map((d) => (
+                    <CheckRow key={d} label={difficultyLabels[d] || d} count={counts.difficulty.get(d) || 0} checked={filters.difficulty.includes(d)} onToggle={() => updateFilters({ difficulty: toggleValue(filters.difficulty, d) })} />
+                  ))}
+                </FilterSection>
+
+                <FilterSection title={tx({ vi: "Số sao GitHub", en: "GitHub stars", zh: "GitHub 星标" })} activeCount={filters.stars.length}>
+                  {STAR_ORDER.map((k) => (
+                    <CheckRow key={k} label={L(STAR_LABELS[k])} count={counts.stars.get(k) || 0} checked={filters.stars.includes(k)} onToggle={() => updateFilters({ stars: toggleValue(filters.stars, k) })} />
+                  ))}
+                </FilterSection>
+
+                <FilterSection title={tx({ vi: "Giấy phép (License)", en: "License", zh: "许可证" })} activeCount={filters.licenses.length} defaultOpen={false}>
+                  {LICENSE_ORDER.map((k) => (
+                    <CheckRow key={k} label={L(LICENSE_LABELS[k])} count={counts.licenses.get(k) || 0} checked={filters.licenses.includes(k)} onToggle={() => updateFilters({ licenses: toggleValue(filters.licenses, k) })} />
+                  ))}
+                </FilterSection>
+
+                <FilterSection title={tx({ vi: "Yêu cầu & chi phí", en: "Requirements & cost", zh: "要求与费用" })} activeCount={filters.needs.length} defaultOpen={false}>
+                  {NEED_ORDER.map((k) => (
+                    <CheckRow key={k} label={L(NEED_LABELS[k])} count={counts.needs.get(k) || 0} checked={filters.needs.includes(k)} onToggle={() => updateFilters({ needs: toggleValue(filters.needs, k) })} />
+                  ))}
+                  <p className="px-2 pt-1 text-[10px] text-ink-500 dark:text-ink-400 leading-relaxed">
+                    {tx({ vi: "Theo mục Hạn chế trên trang từng skill; nên đọc README gốc trước khi cài.", en: "Based on each skill's Limitations notes; read the original README before installing.", zh: "依据各技能页面的“局限”说明；安装前请阅读原始 README。" })}
+                  </p>
+                </FilterSection>
+
+                <FilterSection title={tx({ vi: "Nguồn gốc & Mở khóa", en: "Origin & Unlock", zh: "来源与解锁" })} activeCount={filters.origin.length} defaultOpen={false}>
+                  {ORIGIN_ORDER.map((k) => (
+                    <CheckRow key={k} label={L(ORIGIN_LABELS[k])} count={counts.origin.get(k) || 0} checked={filters.origin.includes(k)} onToggle={() => updateFilters({ origin: toggleValue(filters.origin, k) })} />
+                  ))}
+                </FilterSection>
 
                 {/* Cross-link Cards */}
                 <div className="pt-3 border-t border-slate-200 dark:border-ink-800 space-y-2.5">
@@ -1448,94 +1453,96 @@ export const SkillsMarketplacePage: React.FC = () => {
 
             {/* Right Main Content */}
             <section className="flex-1 min-w-0 w-full space-y-3">
-              {/* Search Box + Counter */}
-              <div className="bg-white dark:bg-ink-900 border border-slate-200/90 dark:border-ink-800 p-3 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div className="relative w-full sm:w-96">
+              {/* Search Box + Counter + Sort */}
+              <div ref={resultsTopRef} className="scroll-mt-24 bg-white dark:bg-ink-900 border border-slate-200/90 dark:border-ink-800 p-3 rounded-xl flex flex-col sm:flex-row sm:items-center gap-3">
+                <div className="relative w-full sm:flex-1 sm:max-w-lg">
                   <Search className="w-4 h-4 text-ink-400 absolute left-3 top-1/2 -translate-y-1/2" />
                   <input
                     type="search"
-                    value={searchQuery}
-                    onChange={(e) => {
-                      setSearchQuery(e.target.value);
-                      setCurrentPage(1);
-                    }}
-                    placeholder={
-                      tx({ vi: "Tìm Anthropic, Superpowers, Q1, APA 7, Cardano, SEO...", en: "Search Anthropic, Superpowers, Q1, APA 7, Cardano, SEO...", zh: "搜索 Anthropic、Superpowers、Q1、APA 7、Cardano、SEO..." })
-                    }
-                    className="w-full pl-9 pr-3 py-2 rounded-lg border border-slate-200 dark:border-ink-700 bg-slate-50 dark:bg-ink-950 text-xs text-ink-900 dark:text-paper-100 focus:outline-none focus:border-[#046bd2]"
+                    value={queryDraft}
+                    onChange={(e) => setQueryDraft(e.target.value)}
+                    placeholder={tx({ vi: "Tìm theo tên, tác giả, công dụng (gõ không dấu được)...", en: "Search by name, author or use case...", zh: "按名称、作者或用途搜索..." })}
+                    aria-label={tx({ vi: "Tìm AI Skill", en: "Search AI Skills", zh: "搜索 AI 技能" })}
+                    className="w-full pl-9 pr-8 py-2 rounded-lg border border-slate-200 dark:border-ink-700 bg-slate-50 dark:bg-ink-950 text-xs text-ink-900 dark:text-paper-100 focus:outline-none focus:border-[#046bd2]"
                   />
-                </div>
-                <div className="text-xs font-semibold text-ink-600 dark:text-ink-400 tabular-nums">
-                  {isEn ? (
-                    <>
-                      Showing <span className="text-[#046bd2] font-bold">{filteredSkills.length}</span> AI Skills
-                    </>
-                  ) : (
-                    <>
-                      Hiển thị <span className="text-[#046bd2] font-bold">{filteredSkills.length}</span> AI Skills
-                    </>
+                  {queryDraft && (
+                    <button
+                      type="button"
+                      onClick={() => setQueryDraft('')}
+                      className="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded text-ink-400 hover:text-ink-700"
+                      aria-label={tx({ vi: "Xóa từ khóa", en: "Clear search", zh: "清除搜索" })}
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
                   )}
                 </div>
-              </div>
-
-              {/* Sort & Quick Filter Bar */}
-              <div className="bg-slate-200/70 dark:bg-ink-900/90 p-3 rounded-lg flex flex-wrap items-center gap-2">
-                <span className="text-xs font-semibold text-ink-600 dark:text-ink-400 mr-1">
-                  {tx({ vi: "Sắp xếp:", en: "Sort:", zh: "排序：" })}
-                </span>
-                {(
-                  [
-                    ['recommended', tx({ vi: "Khuyên dùng", en: "Recommended", zh: "推荐" })],
-                    ['az', tx({ vi: "Tên A–Z", en: "Name A–Z", zh: "名称 A–Z" })],
-                  ] as [SortMode, string][]
-                ).map(([mode, label]) => (
-                  <button
-                    key={mode}
-                    type="button"
-                    onClick={() => setSortMode(mode)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
-                      sortMode === mode
-                        ? 'bg-[#046bd2] text-white shadow-xs'
-                        : 'bg-white dark:bg-ink-800 text-ink-700 dark:text-ink-300 hover:bg-slate-50'
-                    }`}
-                  >
-                    {label}
-                  </button>
-                ))}
-
-                <div className="ml-auto flex flex-wrap items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setOnlyAcademic((v) => !v);
-                      setCurrentPage(1);
-                    }}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors ${
-                      onlyAcademic
-                        ? 'bg-emerald-600 text-white border-emerald-600'
-                        : 'bg-white dark:bg-ink-800 text-emerald-700 dark:text-emerald-400 border-emerald-300 dark:border-emerald-800'
-                    }`}
-                  >
-                    <FlaskConical className="w-3.5 h-3.5" />
-                    {isEn ? `Academic / EEAT (${academicCount})` : `Chuẩn NCKH / EEAT (${academicCount})`}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setOnlyMakeInVNE((v) => !v);
-                      setCurrentPage(1);
-                    }}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors ${
-                      onlyMakeInVNE
-                        ? 'bg-rose-600 text-white border-rose-600'
-                        : 'bg-white dark:bg-ink-800 text-rose-600 dark:text-rose-400 border-rose-300 dark:border-rose-800'
-                    }`}
-                  >
-                    <Award className="w-3.5 h-3.5" />
-                    Make-in-VNE ({makeInVNECount})
-                  </button>
+                <div className="flex items-center justify-between sm:justify-end gap-3 sm:ml-auto">
+                  <div className="text-xs font-semibold text-ink-600 dark:text-ink-400 tabular-nums">
+                    {tx({ vi: "Hiển thị", en: "Showing", zh: "显示" })}{' '}
+                    <span className="text-[#046bd2] font-bold">{filteredSkills.length}</span>
+                    {filteredSkills.length !== skillsCatalog.length && <span>/{skillsCatalog.length}</span>} AI Skills
+                  </div>
+                  <label className="flex items-center gap-1.5 text-xs font-semibold text-ink-600 dark:text-ink-400">
+                    <span className="hidden sm:inline">{tx({ vi: "Sắp xếp:", en: "Sort:", zh: "排序：" })}</span>
+                    <select
+                      value={filters.sort}
+                      onChange={(e) => updateFilters({ sort: e.target.value as SkillSortMode })}
+                      className="px-2 py-1.5 rounded-lg border border-slate-200 dark:border-ink-700 bg-white dark:bg-ink-950 text-xs text-ink-900 dark:text-paper-100 focus:outline-none focus:border-[#046bd2]"
+                    >
+                      {SORT_ORDER.map((m) => (
+                        <option key={m} value={m}>{L(SORT_LABELS[m])}</option>
+                      ))}
+                    </select>
+                  </label>
                 </div>
               </div>
+
+              {/* Quick badges + active chips */}
+              <div className="flex flex-wrap items-center gap-2">
+                {BADGE_ORDER.map((bd) => {
+                  const on = filters.badges.includes(bd);
+                  const Icon = bd === 'academic' ? FlaskConical : bd === 'vne' ? Award : Sparkles;
+                  const tone =
+                    bd === 'academic'
+                      ? on ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white dark:bg-ink-800 text-emerald-700 dark:text-emerald-400 border-emerald-300 dark:border-emerald-800'
+                      : bd === 'vne'
+                        ? on ? 'bg-rose-600 text-white border-rose-600' : 'bg-white dark:bg-ink-800 text-rose-600 dark:text-rose-400 border-rose-300 dark:border-rose-800'
+                        : on ? 'bg-amber-500 text-white border-amber-500' : 'bg-white dark:bg-ink-800 text-amber-700 dark:text-amber-400 border-amber-300 dark:border-amber-800';
+                  return (
+                    <button
+                      key={bd}
+                      type="button"
+                      aria-pressed={on}
+                      onClick={() => updateFilters({ badges: toggleValue(filters.badges, bd) })}
+                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors ${tone}`}
+                    >
+                      <Icon className="w-3.5 h-3.5" />
+                      {L(BADGE_LABELS[bd])} ({counts.badges.get(bd) || 0})
+                    </button>
+                  );
+                })}
+              </div>
+
+              {(activeChips.length > 0 || filters.q) && (
+                <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                  <span className="font-semibold text-ink-500 dark:text-ink-400 mr-1">
+                    {tx({ vi: "Đang lọc:", en: "Active filters:", zh: "当前筛选：" })}
+                  </span>
+                  {filters.q && (
+                    <button type="button" onClick={() => setQueryDraft('')} className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-slate-100 dark:bg-ink-800 text-ink-700 dark:text-ink-200 hover:bg-slate-200">
+                      “{filters.q}” <X className="w-3 h-3" />
+                    </button>
+                  )}
+                  {activeChips.map((chip) => (
+                    <button key={chip.key} type="button" onClick={chip.remove} className="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-sky-50 dark:bg-sky-950/50 text-[#046bd2] dark:text-sky-300 border border-sky-200 dark:border-sky-900 hover:bg-sky-100">
+                      {chip.label} <X className="w-3 h-3" />
+                    </button>
+                  ))}
+                  <button type="button" onClick={() => { setQueryDraft(''); resetFilters(false); }} className="ml-1 font-semibold text-rose-600 hover:underline">
+                    {tx({ vi: "Xóa tất cả", en: "Clear all", zh: "全部清除" })}
+                  </button>
+                </div>
+              )}
 
               {/* Cards Grid (4 cols xl, 5 cols 2xl) */}
               {pagedSkills.length === 0 ? (
@@ -1544,20 +1551,12 @@ export const SkillsMarketplacePage: React.FC = () => {
                   <p className="text-sm font-semibold text-ink-700 dark:text-ink-300">
                     {tx({ vi: "Không tìm thấy AI Skill nào khớp bộ lọc hiện tại.", en: "No AI Skills match the current filters.", zh: "没有找到符合当前筛选条件的 AI 技能。" })}
                   </p>
+                  <p className="text-xs text-ink-500 dark:text-ink-400">
+                    {tx({ vi: "Thử bỏ bớt một điều kiện ở dòng Đang lọc phía trên.", en: "Try removing one of the active filters above.", zh: "请尝试移除上方的某个筛选条件。" })}
+                  </p>
                   <button
                     type="button"
-                    onClick={() => {
-                      setSelectedCategory('all');
-                      setSelectedCosts([]);
-                      setSelectedDifficulties([]);
-                      setSelectedLicenses([]);
-                      setMinStars(0);
-                      setOnlyVietnamese(false);
-                      setOnlyAcademic(false);
-                      setOnlyMakeInVNE(false);
-                      setSearchQuery('');
-                      setCurrentPage(1);
-                    }}
+                    onClick={() => { setQueryDraft(''); resetFilters(false); }}
                     className="px-4 py-2 rounded-lg bg-[#046bd2] text-white text-xs font-semibold"
                   >
                     {tx({ vi: "Đặt lại tất cả bộ lọc", en: "Reset all filters", zh: "重置所有筛选" })}
@@ -1616,30 +1615,35 @@ export const SkillsMarketplacePage: React.FC = () => {
                   <button
                     type="button"
                     disabled={safePage === 1}
-                    onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                    onClick={() => goToPage(Math.max(1, safePage - 1))}
                     className="w-9 h-9 rounded-lg border border-slate-200 dark:border-ink-800 bg-white dark:bg-ink-900 flex items-center justify-center text-xs disabled:opacity-40"
                     aria-label={tx({ vi: "Trang trước", en: "Previous page", zh: "上一页" })}
                   >
                     <ArrowLeft className="w-3.5 h-3.5" />
                   </button>
-                  {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
-                    <button
-                      key={page}
-                      type="button"
-                      onClick={() => setCurrentPage(page)}
-                      className={`w-9 h-9 rounded-lg text-xs font-bold tabular-nums transition-colors ${
-                        safePage === page
-                          ? 'bg-[#046bd2] text-white'
-                          : 'border border-slate-200 dark:border-ink-800 bg-white dark:bg-ink-900 text-ink-700 dark:text-ink-300 hover:border-[#046bd2]'
-                      }`}
-                    >
-                      {page}
-                    </button>
-                  ))}
+                  {pageWindow(safePage, totalPages).map((page, i) =>
+                    page === 'gap' ? (
+                      <span key={`gap-${i}`} className="w-6 text-center text-xs text-ink-400">…</span>
+                    ) : (
+                      <button
+                        key={page}
+                        type="button"
+                        onClick={() => goToPage(page)}
+                        aria-current={safePage === page ? 'page' : undefined}
+                        className={`w-9 h-9 rounded-lg text-xs font-bold tabular-nums transition-colors ${
+                          safePage === page
+                            ? 'bg-[#046bd2] text-white'
+                            : 'border border-slate-200 dark:border-ink-800 bg-white dark:bg-ink-900 text-ink-700 dark:text-ink-300 hover:border-[#046bd2]'
+                        }`}
+                      >
+                        {page}
+                      </button>
+                    ),
+                  )}
                   <button
                     type="button"
                     disabled={safePage === totalPages}
-                    onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+                    onClick={() => goToPage(Math.min(totalPages, safePage + 1))}
                     className="w-9 h-9 rounded-lg border border-slate-200 dark:border-ink-800 bg-white dark:bg-ink-900 flex items-center justify-center text-xs disabled:opacity-40"
                     aria-label={tx({ vi: "Trang sau", en: "Next page", zh: "下一页" })}
                   >
