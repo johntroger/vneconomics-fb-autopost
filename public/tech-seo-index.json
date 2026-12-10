@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-10T12:18:46.119Z",
-  "count": 348,
+  "generatedAt": "2026-12-10T12:32:54.742Z",
+  "count": 370,
   "marketplace_faqs": [
     {
       "q": "Sàn Công nghệ VNEconomics có bán hàng trực tiếp hay thu phí trung gian không?",
@@ -12069,6 +12069,754 @@
         {
           "label": "Ứng dụng",
           "value": "Các tuyến cao tốc và đô thị tại Việt Nam"
+        }
+      ]
+    },
+    {
+      "slug": "dji-mini-5-pro",
+      "division": "hardware",
+      "categorySlug": "flycam-uav",
+      "titleVi": "DJI Mini 5 Pro (Flycam dưới 250 g, cảm biến 1 inch)",
+      "titleEn": "DJI Mini 5 Pro (Sub-250 g Drone with 1-inch Sensor)",
+      "vendor": "DJI",
+      "releaseYear": "2025–2026",
+      "priceNoteVi": "Giá thay đổi theo thị trường, xem cửa hàng chính hãng (chưa xác minh, kiểm tra 10/12/2026)",
+      "shortDescVi": "Flycam mini nhẹ khoảng 250 g, cảm biến 1 inch 50 MP, quay 4K tới 120 fps, gimbal xoay dọc và cảm biến LiDAR hỗ trợ tránh vật cản.",
+      "tldrVi": "Mini 5 Pro ra mắt 09/2025, là dòng Mini đầu tiên của DJI dùng cảm biến 1 inch, phù hợp người mới và người làm nội dung cần máy gọn.",
+      "economicImpactVi": "Hạ rào cản quay phim trên không chất lượng cao cho du lịch, bất động sản, truyền thông.",
+      "prosVi": [
+        "Nhẹ, ít bị ràng buộc pháp lý ở nhiều nước",
+        "Chất lượng ảnh cao so với cỡ máy"
+      ],
+      "considerationsVi": [
+        "Một số nước hạn chế thiết bị DJI",
+        "Giá chưa xác minh theo thị trường Việt Nam"
+      ],
+      "referenceUrl": "https://www.cined.com/dji-mini-5-pro-released-250g-drone-with-1-inch-type-50mp-sensor-4k-up-to-120fps-and-rotatable-gimbal/",
+      "referenceDomain": "dji.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Thông số chính",
+          "value": "~250 g; 1 inch 50 MP; 4K tới 120 fps; gimbal xoay (theo CineD)"
+        },
+        {
+          "label": "Ra mắt",
+          "value": "09/2025"
+        }
+      ]
+    },
+    {
+      "slug": "dji-avata-2-fpv",
+      "division": "hardware",
+      "categorySlug": "flycam-uav",
+      "titleVi": "DJI Avata 2 (Drone FPV bay góc nhìn thứ nhất)",
+      "titleEn": "DJI Avata 2 (First-Person-View FPV Drone)",
+      "vendor": "DJI",
+      "releaseYear": "2024–2026",
+      "priceNoteVi": "Giá thay đổi theo thị trường, xem cửa hàng chính hãng (chưa xác minh, kiểm tra 10/12/2026)",
+      "shortDescVi": "Drone FPV khoảng 377 g, cảm biến 1/1.3 inch 12 MP, quay 4K/100 fps, dùng kính DJI Goggles 3 và tay điều khiển cảm biến chuyển động RC Motion 3.",
+      "tldrVi": "Avata 2 cho cảm giác bay nhập vai, có chế độ nhào lộn dễ dùng (Easy ACRO), thời gian bay khoảng 23 phút, truyền hình ảnh O4 tới 13 km (FCC).",
+      "economicImpactVi": "Mở rộng thị trường quay phim hành động, quảng cáo bằng drone FPV.",
+      "prosVi": [
+        "Trải nghiệm bay nhập vai dễ làm quen",
+        "Có lồng bảo vệ cánh"
+      ],
+      "considerationsVi": [
+        "Thời gian bay ngắn hơn flycam gập",
+        "Cần tuân thủ quy định bay FPV"
+      ],
+      "referenceUrl": "https://www.dji.com/avata-2/specs",
+      "referenceDomain": "dji.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Thông số chính",
+          "value": "377 g; 1/1.3 inch 12 MP; 4K/100 fps; bay ~23 phút; O4 13 km (FCC)"
+        },
+        {
+          "label": "Phụ kiện bay",
+          "value": "DJI Goggles 3, RC Motion 3"
+        }
+      ]
+    },
+    {
+      "slug": "antigravity-a1-8k-360-drone",
+      "division": "hardware",
+      "categorySlug": "flycam-uav",
+      "titleVi": "Antigravity A1 (Drone quay 360 độ 8K đầu tiên, hệ sinh thái Insta360)",
+      "titleEn": "Antigravity A1 (First 8K 360-Degree Drone, Insta360 Ecosystem)",
+      "vendor": "Antigravity (Insta360)",
+      "releaseYear": "2025–2026",
+      "priceNoteVi": "Từ 1.599 USD (bản tiêu chuẩn, theo PetaPixel 12/2025); giá Việt Nam chưa xác minh (kiểm tra 10/12/2026)",
+      "shortDescVi": "Drone 249 g quay 360 độ 8K/30 fps bằng hai ống kính trên dưới, điều khiển bằng kính Vision và tay cầm Grip, chọn khung hình sau khi bay.",
+      "tldrVi": "A1 do Antigravity (thương hiệu thuộc hệ sinh thái Insta360) phát triển, bán từ 12/2025 với 3 gói 1.599, 1.899 và 1.999 USD; bay 24 phút, tối đa 39 phút với pin dung lượng cao.",
+      "economicImpactVi": "Tạo dòng sản phẩm mới cho quay du lịch, nội dung thực tế ảo.",
+      "prosVi": [
+        "Quay 360 độ, chọn góc sau",
+        "Dưới 250 g"
+      ],
+      "considerationsVi": [
+        "Sản phẩm mới, ít dữ liệu dùng lâu dài",
+        "Giá cao hơn flycam mini"
+      ],
+      "referenceUrl": "https://petapixel.com/2025/12/04/antigravity-a1-worlds-first-8k-360-degree-drone-is-now-available/",
+      "referenceDomain": "insta360.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Thông số chính",
+          "value": "249 g; 8K/30 fps 360°; ảnh 55 MP; bay 24 phút (39 phút pin lớn)"
+        },
+        {
+          "label": "Bộ sản phẩm",
+          "value": "Drone, kính Vision, tay cầm Grip"
+        }
+      ]
+    },
+    {
+      "slug": "dji-matrice-4-series",
+      "division": "hardware",
+      "categorySlug": "flycam-uav",
+      "titleVi": "DJI Matrice 4E / 4T (Drone doanh nghiệp gọn nhẹ, camera nhiệt và đo xa laser)",
+      "titleEn": "DJI Matrice 4E / 4T (Compact Enterprise Drone with Thermal and Laser Rangefinder)",
+      "vendor": "DJI Enterprise",
+      "releaseYear": "2025–2026",
+      "priceNoteVi": "Liên hệ đại lý, hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Drone gập khoảng 1,2 kg, bay 49 phút, ba camera (rộng, tele trung, tele), đo xa laser 1.800 m; bản 4T có camera nhiệt 640×512, bản 4E cho đo vẽ bản đồ.",
+      "tldrVi": "Matrice 4 thay dòng Mavic 3 Enterprise, phục vụ cứu hộ, an ninh, kiểm tra hạ tầng và lập bản đồ với zoom lai 112x.",
+      "economicImpactVi": "Giúp đội cứu hộ, điện lực, cảnh sát triển khai nhanh với thiết bị gọn.",
+      "prosVi": [
+        "Gọn, triển khai nhanh",
+        "Nhiều camera trong một máy"
+      ],
+      "considerationsVi": [
+        "Không có chuẩn chống nước IP",
+        "Hạn chế mua sắm DJI ở một số nước"
+      ],
+      "referenceUrl": "https://enterprise.dji.com/matrice-4-series/specs",
+      "referenceDomain": "enterprise.dji.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Thông số chính",
+          "value": "1.219 g; bay 49 phút; tele 48 MP, zoom lai 112x; đo xa laser 1.800 m"
+        },
+        {
+          "label": "Camera nhiệt (4T)",
+          "value": "640×512, siêu phân giải 1280×1024"
+        }
+      ]
+    },
+    {
+      "slug": "dji-matrice-400",
+      "division": "hardware",
+      "categorySlug": "flycam-uav",
+      "titleVi": "DJI Matrice 400 (Drone công nghiệp tải 6 kg, bay 59 phút, LiDAR tránh vật cản)",
+      "titleEn": "DJI Matrice 400 (6 kg Payload Industrial Drone, 59 min, LiDAR Obstacle Sensing)",
+      "vendor": "DJI Enterprise",
+      "releaseYear": "2025–2026",
+      "priceNoteVi": "Liên hệ đại lý, hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Drone công nghiệp cỡ lớn, tải tối đa 6 kg, bay tới 59 phút, chuẩn IP55, truyền hình O4 Enterprise tới 40 km (FCC), tránh vật cản bằng LiDAR xoay và radar sóng milimet.",
+      "tldrVi": "Ra mắt 10/06/2025, M400 kế nhiệm M350 RTK, gắn tới 7 thiết bị (Zenmuse H30, L2, P1...) cho kiểm tra lưới điện, đo LiDAR, cứu hộ.",
+      "economicImpactVi": "Tăng năng suất kiểm tra hạ tầng điện, viễn thông, giao thông quy mô lớn.",
+      "prosVi": [
+        "Bay lâu, tải nặng",
+        "Hệ sinh thái payload lớn"
+      ],
+      "considerationsVi": [
+        "Máy lớn, cần phi công được đào tạo",
+        "Hạn chế mua sắm DJI ở một số nước"
+      ],
+      "referenceUrl": "https://enterprise.dji.com/matrice-400/specs",
+      "referenceDomain": "enterprise.dji.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Thông số chính",
+          "value": "MTOW 15,8 kg; tải 6 kg; bay 59 phút; IP55; O4 Enterprise 40 km (FCC)"
+        },
+        {
+          "label": "Ra mắt",
+          "value": "10/06/2025"
+        }
+      ]
+    },
+    {
+      "slug": "dji-flycart-30-delivery",
+      "division": "hardware",
+      "categorySlug": "flycam-uav",
+      "titleVi": "DJI FlyCart 30 (Drone chở hàng tải 30–40 kg, tời 20 m)",
+      "titleEn": "DJI FlyCart 30 (Cargo Drone, 30–40 kg Payload, 20 m Winch)",
+      "vendor": "DJI",
+      "releaseYear": "2023–2026",
+      "priceNoteVi": "Liên hệ đại lý, hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Drone vận chuyển hàng: tời 20 m chở 30 kg (pin đôi) hoặc 40 kg (pin đơn), bay 16 km khi chở 30 kg, chuẩn IP55.",
+      "tldrVi": "FlyCart 30 dùng cho chở vật tư lên núi, công trường, cứu trợ; thả hàng bằng tời không cần hạ cánh.",
+      "economicImpactVi": "Giảm chi phí vận chuyển vùng khó tiếp cận, hỗ trợ cứu trợ thiên tai.",
+      "prosVi": [
+        "Thả hàng không cần hạ cánh",
+        "Chống nước IP55"
+      ],
+      "considerationsVi": [
+        "Cần giấy phép bay chở hàng",
+        "Máy lớn, chi phí vận hành cao"
+      ],
+      "referenceUrl": "https://www.dji.com/flycart-30/specs",
+      "referenceDomain": "dji.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Thông số chính",
+          "value": "Tời: 30 kg (pin đôi) / 40 kg (pin đơn); 16 km khi chở 30 kg; IP55"
+        },
+        {
+          "label": "Quãng bay không tải",
+          "value": "28 km (pin đôi)"
+        }
+      ]
+    },
+    {
+      "slug": "parrot-anafi-ukr",
+      "division": "hardware",
+      "categorySlug": "flycam-uav",
+      "titleVi": "Parrot ANAFI UKR (Drone trinh sát châu Âu, bay khi mất GPS)",
+      "titleEn": "Parrot ANAFI UKR (European ISR Drone with GNSS-Denied Navigation)",
+      "vendor": "Parrot",
+      "releaseYear": "2025–2026",
+      "priceNoteVi": "Liên hệ đại lý, hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Drone dưới 1,04 kg, bay 38 phút (70 phút với pin XLR), camera kép zoom 35x, camera nhiệt 640, định vị quang học khi mất GNSS, chuẩn IP53.",
+      "tldrVi": "ANAFI UKR được Parrot thiết kế dựa trên kinh nghiệm chiến trường, có nhiều đường truyền (5G, Wi-Fi, nhảy tần, LoRa mã hóa dự phòng), chứng nhận C2 và mã hóa FIPS 140-2.",
+      "economicImpactVi": "Là lựa chọn thay thế ngoài Trung Quốc cho an ninh, quốc phòng châu Âu.",
+      "prosVi": [
+        "Chống nhiễu, bay khi mất GPS",
+        "Bay rất lâu với pin XLR"
+      ],
+      "considerationsVi": [
+        "Giá không công khai",
+        "Hướng tới khách hàng chính phủ"
+      ],
+      "referenceUrl": "https://www.parrot.com/fr/anafi-ukr-technical-specifications",
+      "referenceDomain": "parrot.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Thông số chính",
+          "value": "<1.033 g; 38 phút (70 phút XLR); zoom 35x; nhiệt 640 (≤60 mK); IP53"
+        },
+        {
+          "label": "Chứng nhận, tuân thủ",
+          "value": "C2, UK2; mã hóa FIPS 140-2"
+        }
+      ]
+    },
+    {
+      "slug": "skydio-dock-x10",
+      "division": "hardware",
+      "categorySlug": "flycam-uav",
+      "titleVi": "Skydio Dock for X10 (Trạm drone tự động, điều khiển từ xa qua 5G)",
+      "titleEn": "Skydio Dock for X10 (Autonomous Drone Dock, Remote Ops over 5G)",
+      "vendor": "Skydio",
+      "releaseYear": "2024–2026",
+      "priceNoteVi": "Liên hệ đại lý, hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Trạm đặt sẵn drone X10 tại hiện trường, cất cánh trong 20 giây, có cảm biến thời tiết và ADS-B, cho phép bay ngoài tầm nhìn (cần giấy phép) và vận hành 24/7.",
+      "tldrVi": "Dock for X10 dùng Skydio Connect Fusion chuyển giữa kết nối trực tiếp và 5G, phục vụ cảnh sát phản ứng nhanh (DFR), giám sát hạ tầng; thiết kế và lắp ráp tại Mỹ.",
+      "economicImpactVi": "Cho phép giám sát hạ tầng, an ninh liên tục mà không cần phi công tại chỗ.",
+      "prosVi": [
+        "Tự động hoàn toàn",
+        "Hàng sản xuất tại Mỹ"
+      ],
+      "considerationsVi": [
+        "Phụ thuộc mạng di động",
+        "Cần giấy phép BVLOS"
+      ],
+      "referenceUrl": "https://www.skydio.com/resources/datasheets/dock-for-x10",
+      "referenceDomain": "skydio.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Thông số chính",
+          "value": "Cất cánh 20 giây; -20 đến 50 °C; nặng 229 lb kèm đế"
+        },
+        {
+          "label": "Kết nối",
+          "value": "Skydio Connect Fusion (trực tiếp + 5G)"
+        }
+      ]
+    },
+    {
+      "slug": "freefly-astro-blue",
+      "division": "hardware",
+      "categorySlug": "flycam-uav",
+      "titleVi": "Freefly Astro (Drone đo vẽ bản đồ Blue UAS, sản xuất tại Mỹ)",
+      "titleEn": "Freefly Astro (Blue UAS Mapping Drone, Made in USA)",
+      "vendor": "Freefly Systems",
+      "releaseYear": "2022–2026",
+      "priceNoteVi": "Liên hệ đại lý, hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Drone đo vẽ dùng camera Sony LR1 61 MP, bay 28 phút, gắn hơn 16 loại thiết bị (LiDAR, nhiệt, đo xa); thiết kế và lắp ráp tại Woodinville, Washington.",
+      "tldrVi": "Astro được DIU đưa vào danh sách Blue UAS và tuân thủ NDAA, phù hợp cơ quan chính phủ Mỹ cần drone không dùng linh kiện bị hạn chế.",
+      "economicImpactVi": "Đáp ứng nhu cầu drone \"không phải Trung Quốc\" trong mua sắm công tại Mỹ.",
+      "prosVi": [
+        "Đủ điều kiện mua sắm chính phủ Mỹ",
+        "Hệ sinh thái payload rộng"
+      ],
+      "considerationsVi": [
+        "Thời gian bay ngắn hơn drone DJI cùng tầm",
+        "Giá không công khai"
+      ],
+      "referenceUrl": "https://freeflysystems.com/astro",
+      "referenceDomain": "freeflysystems.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Chứng nhận, tuân thủ",
+          "value": "Blue UAS (DIU), tuân thủ NDAA"
+        },
+        {
+          "label": "Thông số chính",
+          "value": "Bay 28 phút (LR1), 20 phút (Hovermap LiDAR)"
+        }
+      ]
+    },
+    {
+      "slug": "inspired-flight-if800-tomcat",
+      "division": "hardware",
+      "categorySlug": "flycam-uav",
+      "titleVi": "Inspired Flight IF800 Tomcat (Drone tải trung Blue UAS của Mỹ)",
+      "titleEn": "Inspired Flight IF800 Tomcat (US Blue UAS Medium-Lift Drone)",
+      "vendor": "Inspired Flight Technologies",
+      "releaseYear": "2023–2026",
+      "priceNoteVi": "Liên hệ đại lý, hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Quadcopter tải tối đa 3 kg, MTOW 11,5 kg, bay 54 phút không tải (42 phút với Gremsy Vio F1), chuẩn IP43, tốc độ tối đa 49 mph.",
+      "tldrVi": "IF800 được DIU chứng nhận Blue UAS và tuân thủ NDAA, thường gắn gimbal Gremsy (Việt Nam) hoặc LiDAR cho đo đạc, kiểm tra.",
+      "economicImpactVi": "Là nền tảng mở cho các nhà làm payload, kể cả doanh nghiệp Việt như Gremsy, vào thị trường Mỹ.",
+      "prosVi": [
+        "Đủ điều kiện mua sắm chính phủ Mỹ",
+        "Bay lâu với tải trung"
+      ],
+      "considerationsVi": [
+        "Giá không công khai",
+        "Chống nước mức IP43"
+      ],
+      "referenceUrl": "https://www.unmannedsystemstechnology.com/company/inspired-flight/if800-tomcat-medium-lift-quadcopter-drone/",
+      "referenceDomain": "inspiredflight.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Chứng nhận, tuân thủ",
+          "value": "Blue UAS (DIU), tuân thủ NDAA"
+        },
+        {
+          "label": "Thông số chính",
+          "value": "Tải 3 kg; MTOW 11,5 kg; 54 phút không tải; IP43"
+        }
+      ]
+    },
+    {
+      "slug": "brinc-responder-dfr",
+      "division": "hardware",
+      "categorySlug": "flycam-uav",
+      "titleVi": "BRINC Responder (Drone phản ứng nhanh 911 cho cảnh sát, cứu hỏa)",
+      "titleEn": "BRINC Responder (911 Response Drone for Police and Fire)",
+      "vendor": "BRINC Drones",
+      "releaseYear": "2024–2026",
+      "priceNoteVi": "Liên hệ đại lý, hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Drone đặt trên mái trạm cảnh sát, bay 42 phút, zoom 40x, camera nhiệt 640, loa 95 dBA, thả AED, Narcan, phao cứu sinh; chuẩn IPX4, điều khiển qua 4G.",
+      "tldrVi": "BRINC giới thiệu Responder là drone đầu tiên thiết kế riêng cho gọi 911, bay tới hiện trường trước xe cảnh sát; sản xuất tại Mỹ.",
+      "economicImpactVi": "Rút ngắn thời gian phản ứng khẩn cấp, giảm số lần cảnh sát phải xuất xe.",
+      "prosVi": [
+        "Thiết kế riêng cho cứu hộ khẩn cấp",
+        "Giao tiếp hai chiều với hiện trường"
+      ],
+      "considerationsVi": [
+        "Chủ yếu cho thị trường Mỹ",
+        "Giá không công khai"
+      ],
+      "referenceUrl": "https://brincdrones.com/responder/",
+      "referenceDomain": "brincdrones.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Thông số chính",
+          "value": "Bay 42 phút; zoom 40x; nhiệt 640 LWIR; loa 95 dBA; IPX4"
+        },
+        {
+          "label": "Mô hình",
+          "value": "Drone as First Responder (DFR), trạm Responder Station"
+        }
+      ]
+    },
+    {
+      "slug": "wingtraray-vtol-mapping",
+      "division": "hardware",
+      "categorySlug": "flycam-uav",
+      "titleVi": "WingtraRAY (Drone cánh bằng cất hạ cánh thẳng đứng, đo vẽ 550 ha/chuyến)",
+      "titleEn": "WingtraRAY (VTOL Fixed-Wing Mapping Drone, 550 ha per Flight)",
+      "vendor": "Wingtra AG",
+      "releaseYear": "2025–2026",
+      "priceNoteVi": "Liên hệ đại lý, hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Drone cánh bằng VTOL bay 59 phút (45 phút với LiDAR), phủ tới 550 ha mỗi chuyến, độ chính xác tuyệt đối 3 cm với PPK và điểm khống chế; gắn camera MAP61, LiDAR, đa phổ.",
+      "tldrVi": "WingtraRAY ra mắt 07/2025, thế hệ mới của WingtraOne; Wingtra cho biết sản phẩm đạt NDAA, Blue UAS, Green UAS và chứng nhận EASA C3/C6.",
+      "economicImpactVi": "Giúp đo đạc địa chính, mỏ, hạ tầng diện rộng nhanh hơn drone nhiều cánh quạt.",
+      "prosVi": [
+        "Phủ diện tích lớn mỗi chuyến",
+        "Không cần đường băng"
+      ],
+      "considerationsVi": [
+        "Không có tùy chọn camera nhiệt",
+        "Giá không công khai"
+      ],
+      "referenceUrl": "https://wingtra.com/ray/",
+      "referenceDomain": "wingtra.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Thông số chính",
+          "value": "Bay 59 phút (45 phút LiDAR); 550 ha/chuyến (MAP61, 120 m); 3 cm RMS"
+        },
+        {
+          "label": "Chứng nhận, tuân thủ",
+          "value": "NDAA, Blue UAS, Green UAS, EASA C3/C6 (theo Wingtra)"
+        }
+      ]
+    },
+    {
+      "slug": "quantum-systems-trinity-pro",
+      "division": "hardware",
+      "categorySlug": "flycam-uav",
+      "titleVi": "Quantum-Systems Trinity Pro (Drone eVTOL đo vẽ của Đức, 700 ha/chuyến)",
+      "titleEn": "Quantum-Systems Trinity Pro (German eVTOL Mapping Drone, 700 ha per Flight)",
+      "vendor": "Quantum-Systems GmbH",
+      "releaseYear": "2023–2026",
+      "priceNoteVi": "Liên hệ đại lý, hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Drone cánh bằng eVTOL MTOW 5,75 kg, bay tới 90 phút (mặc định giới hạn 59 phút), phủ 100 km hoặc 700 ha, chuẩn IP55; gắn LiDAR Qube 640, Sony 61 MP, Phase One 128 MP, camera xiên.",
+      "tldrVi": "Quantum-Systems có trụ sở tại Gilching (Đức); Trinity Pro là dòng đo vẽ dân sự bên cạnh các drone trinh sát của hãng.",
+      "economicImpactVi": "Lựa chọn châu Âu cho đo đạc diện rộng, quy hoạch, nông nghiệp chính xác.",
+      "prosVi": [
+        "Bay rất lâu, phủ rộng",
+        "Nhiều tùy chọn payload chuyên nghiệp"
+      ],
+      "considerationsVi": [
+        "Giới hạn thời gian bay theo quy định xuất khẩu",
+        "Giá không công khai"
+      ],
+      "referenceUrl": "https://lp.quantum-systems.com/hubfs/Downloadables/QS_INT_Trinity_Pro_Techsheet_241015_Screen.pdf?hsLang=en",
+      "referenceDomain": "quantum-systems.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Thông số chính",
+          "value": "MTOW 5,75 kg; tới 90 phút (mặc định 59 phút); 100 km / 700 ha; IP55"
+        },
+        {
+          "label": "Payload",
+          "value": "Qube 640 LiDAR, Sony ILX-LR1 61 MP, Phase One P5 128 MP, Oblique D2M"
+        }
+      ]
+    },
+    {
+      "slug": "flyability-elios-3",
+      "division": "hardware",
+      "categorySlug": "flycam-uav",
+      "titleVi": "Flyability Elios 3 (Drone lồng bảo vệ kiểm tra trong không gian kín, LiDAR)",
+      "titleEn": "Flyability Elios 3 (Caged Indoor Inspection Drone with LiDAR)",
+      "vendor": "Flyability",
+      "releaseYear": "2022–2026",
+      "priceNoteVi": "Liên hệ đại lý, hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Drone có lồng bảo vệ bay trong bồn chứa, hầm mỏ, lò hơi; LiDAR Ouster tạo bản đồ 3D thời gian thực, camera 4K, camera nhiệt, đèn 16.000 lumen, thêm cảm biến phóng xạ, siêu âm đo độ dày.",
+      "tldrVi": "Elios 3 cho phép kiểm tra không gian kín mà không cần đưa người vào; thời gian bay khoảng 12–17 phút tùy cấu hình pin, payload.",
+      "economicImpactVi": "Giảm rủi ro an toàn lao động khi kiểm tra nhà máy điện, lọc dầu, hầm mỏ.",
+      "prosVi": [
+        "Bay được trong không gian chật, tối",
+        "Bản đồ 3D tại chỗ"
+      ],
+      "considerationsVi": [
+        "Thời gian bay ngắn",
+        "Giá không công khai"
+      ],
+      "referenceUrl": "https://mfe-is.com/product/elios-3/",
+      "referenceDomain": "flyability.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Thông số chính",
+          "value": "Bay khoảng 12–17 phút; camera 4K, nhiệt FLIR Lepton 3.5; đèn 16.000 lumen"
+        },
+        {
+          "label": "Payload thêm",
+          "value": "RAD (phóng xạ), UT (siêu âm đo độ dày), dây cấp nguồn 50 m"
+        }
+      ]
+    },
+    {
+      "slug": "percepto-air-max-drone-in-box",
+      "division": "solution",
+      "categorySlug": "flycam-uav",
+      "titleVi": "Percepto Air Max (Drone trong hộp tự động giám sát khu công nghiệp)",
+      "titleEn": "Percepto Air Max (Autonomous Drone-in-a-Box for Industrial Sites)",
+      "vendor": "Percepto",
+      "releaseYear": "2014–2026",
+      "priceNoteVi": "Liên hệ đại lý, hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Hệ thống drone trong hộp: drone Air Max có camera RGB 24 MP và camera nhiệt đo nhiệt độ, dù tích hợp, tự xử lý khi pin yếu hay mất GPS, vận hành từ xa qua 4G/5G, phân tích AI trên nền tảng Percepto AIM.",
+      "tldrVi": "Percepto nêu khách hàng gồm Verizon, Enel, Florida Power & Light, Delek US; bản Air Max OGI có camera chụp rò rỉ khí (OGI).",
+      "economicImpactVi": "Tự động hóa tuần tra, phát hiện rò rỉ ở nhà máy, trạm điện, kho dầu khí.",
+      "prosVi": [
+        "Hoạt động tự động 24/7",
+        "Có bản phát hiện rò rỉ khí"
+      ],
+      "considerationsVi": [
+        "Giá không công khai",
+        "Cần giấy phép bay ngoài tầm nhìn"
+      ],
+      "referenceUrl": "https://percepto.co/air-mobile",
+      "referenceDomain": "percepto.co",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Thông số chính",
+          "value": "RGB 24 MP + nhiệt đo nhiệt; dù tích hợp; 4G/5G"
+        },
+        {
+          "label": "Khách hàng tiêu biểu",
+          "value": "Verizon, Enel, FPL, Delek US"
+        }
+      ]
+    },
+    {
+      "slug": "wing-drone-delivery",
+      "division": "solution",
+      "categorySlug": "flycam-uav",
+      "titleVi": "Wing (Dịch vụ giao hàng bằng drone của Alphabet, hợp tác Walmart)",
+      "titleEn": "Wing (Alphabet Drone Delivery Service, Walmart Partner)",
+      "vendor": "Wing (Alphabet)",
+      "releaseYear": "2012–2026",
+      "priceNoteVi": "Liên hệ đại lý, hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Dịch vụ giao hàng tự động bằng drone cho bán lẻ, thực phẩm; drone thả hàng từ trên không đến sân nhà khách.",
+      "tldrVi": "Tháng 1/2026, Wing và Walmart công bố mở rộng thêm 150 cửa hàng đến 2027, nâng tổng lên hơn 270 cửa hàng, phủ khoảng 10% dân số Mỹ; máy bay mới chở được khoảng 5 pound.",
+      "economicImpactVi": "Cho thấy giao hàng bằng drone đã thương mại hóa quy mô lớn trong bán lẻ.",
+      "prosVi": [
+        "Quy mô thương mại lớn",
+        "Hậu thuẫn từ Alphabet"
+      ],
+      "considerationsVi": [
+        "Chưa có tại Việt Nam",
+        "Tải trọng nhỏ"
+      ],
+      "referenceUrl": "https://techcrunch.com/2026/01/11/wing-to-expand-drone-delivery-to-another-150-walmart-stores/",
+      "referenceDomain": "wing.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Thông số chính",
+          "value": "Mở rộng thêm 150 cửa hàng (2026–2027), tổng hơn 270; phủ ~10% dân số Mỹ"
+        },
+        {
+          "label": "Tải trọng",
+          "value": "Khoảng 5 pound (máy bay lớn mới)"
+        }
+      ]
+    },
+    {
+      "slug": "ehang-eh216-s-passenger-uav",
+      "division": "hardware",
+      "categorySlug": "flycam-uav",
+      "titleVi": "EHang EH216-S (Drone chở khách tự hành, có chứng chỉ kiểu loại CAAC)",
+      "titleEn": "EHang EH216-S (Autonomous Passenger UAV with CAAC Type Certificate)",
+      "vendor": "EHang",
+      "releaseYear": "2023–2026",
+      "priceNoteVi": "Liên hệ đại lý, hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Máy bay điện cất hạ cánh thẳng đứng không người lái chở 2 khách, bay tự động theo lộ trình định sẵn, dùng cho tham quan và taxi bay đô thị.",
+      "tldrVi": "EH216-S được Cục Hàng không dân dụng Trung Quốc (CAAC) cấp chứng chỉ kiểu loại năm 2023, chứng chỉ sản xuất 03/2024 và những chứng chỉ khai thác thương mại đầu tiên 03/2025.",
+      "economicImpactVi": "Mở đầu thị trường di chuyển hàng không đô thị tầm thấp bằng máy bay không người lái.",
+      "prosVi": [
+        "Đã có chứng chỉ khai thác thương mại tại Trung Quốc",
+        "Không cần phi công"
+      ],
+      "considerationsVi": [
+        "Chỉ được khai thác ở khu vực được cấp phép",
+        "Tầm bay ngắn"
+      ],
+      "referenceUrl": "https://www.ehang.com/ehang216s/airworthiness/",
+      "referenceDomain": "ehang.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Chứng nhận, tuân thủ",
+          "value": "CAAC: chứng chỉ kiểu loại (2023), chứng chỉ sản xuất (03/2024), chứng chỉ khai thác (03/2025)"
+        },
+        {
+          "label": "Thử nghiệm",
+          "value": "Hơn 40.000 chuyến bay trong quá trình chứng nhận (theo EHang)"
+        }
+      ]
+    },
+    {
+      "slug": "px4-autopilot-open-source",
+      "division": "solution",
+      "categorySlug": "flycam-uav",
+      "titleVi": "PX4 Autopilot (Phần mềm điều khiển bay mã nguồn mở cho drone)",
+      "titleEn": "PX4 Autopilot (Open-Source Drone Flight Control Software)",
+      "vendor": "Dronecode Foundation (Linux Foundation)",
+      "releaseYear": "2012–2026",
+      "priceNoteVi": "Miễn phí, mã nguồn mở BSD-3-Clause (kiểm tra 10/12/2026)",
+      "shortDescVi": "Phần mềm lái tự động cho drone nhiều cánh, cánh bằng, VTOL và xe tự hành, chạy trên bo mạch Pixhawk, giao tiếp MAVLink.",
+      "tldrVi": "PX4 thuộc Dronecode Foundation, có khoảng 13,2 nghìn sao GitHub; nhiều hãng drone thương mại xây sản phẩm trên PX4 nhờ giấy phép BSD cho phép dùng kín mã.",
+      "economicImpactVi": "Giúp doanh nghiệp, trường đại học Việt Nam tự phát triển drone mà không phụ thuộc phần mềm đóng.",
+      "prosVi": [
+        "Miễn phí, cho phép dùng thương mại",
+        "Cộng đồng lớn"
+      ],
+      "considerationsVi": [
+        "Cần kỹ sư có kinh nghiệm",
+        "Tự chịu trách nhiệm chứng nhận an toàn"
+      ],
+      "referenceUrl": "https://github.com/PX4/PX4-Autopilot",
+      "referenceDomain": "px4.io",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Giấy phép, GitHub",
+          "value": "BSD-3-Clause; ~13,2 nghìn sao GitHub (12/2026)"
+        },
+        {
+          "label": "Loại phương tiện",
+          "value": "Nhiều cánh, cánh bằng, VTOL, xe mặt đất"
+        }
+      ]
+    },
+    {
+      "slug": "ardupilot-open-source-autopilot",
+      "division": "solution",
+      "categorySlug": "flycam-uav",
+      "titleVi": "ArduPilot (Phần mềm lái tự động mã nguồn mở cho drone, tàu, xe)",
+      "titleEn": "ArduPilot (Open-Source Autopilot for Drones, Boats and Rovers)",
+      "vendor": "ArduPilot Project",
+      "releaseYear": "2009–2026",
+      "priceNoteVi": "Miễn phí, mã nguồn mở GPL-3.0 (kiểm tra 10/12/2026)",
+      "shortDescVi": "Phần mềm lái tự động cho drone nhiều cánh, cánh bằng, trực thăng, tàu, xe và tàu ngầm nhỏ; hỗ trợ nhiều bo mạch điều khiển.",
+      "tldrVi": "ArduPilot có khoảng 16,5 nghìn sao GitHub, là một trong những dự án lái tự động mã nguồn mở lâu đời và phổ biến nhất.",
+      "economicImpactVi": "Nền tảng học tập, nghiên cứu phổ biến cho sinh viên kỹ thuật và startup drone.",
+      "prosVi": [
+        "Hỗ trợ rất nhiều loại phương tiện",
+        "Tài liệu phong phú"
+      ],
+      "considerationsVi": [
+        "GPL yêu cầu công khai mã khi phân phối bản sửa",
+        "Cần kỹ sư có kinh nghiệm"
+      ],
+      "referenceUrl": "https://github.com/ArduPilot/ardupilot",
+      "referenceDomain": "ardupilot.org",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Giấy phép, GitHub",
+          "value": "GPL-3.0; ~16,5 nghìn sao GitHub (12/2026)"
+        },
+        {
+          "label": "Loại phương tiện",
+          "value": "Copter, Plane, Rover, Sub, trực thăng"
+        }
+      ]
+    },
+    {
+      "slug": "qgroundcontrol-ground-station",
+      "division": "solution",
+      "categorySlug": "flycam-uav",
+      "titleVi": "QGroundControl (Phần mềm trạm điều khiển mặt đất mã nguồn mở)",
+      "titleEn": "QGroundControl (Open-Source Ground Control Station)",
+      "vendor": "Dronecode Foundation",
+      "releaseYear": "2014–2026",
+      "priceNoteVi": "Miễn phí, mã nguồn mở Apache-2.0 (kiểm tra 10/12/2026)",
+      "shortDescVi": "Ứng dụng lập kế hoạch bay, theo dõi, cấu hình drone chạy PX4 hoặc ArduPilot trên Windows, macOS, Linux, Android, iOS.",
+      "tldrVi": "QGroundControl có khoảng 5,2 nghìn sao GitHub, giao tiếp qua MAVLink và là trạm mặt đất mặc định của hệ sinh thái PX4.",
+      "economicImpactVi": "Giảm chi phí phần mềm cho đội drone tự phát triển.",
+      "prosVi": [
+        "Miễn phí, đa nền tảng",
+        "Dùng cho cả PX4 và ArduPilot"
+      ],
+      "considerationsVi": [
+        "Giao diện thiên về kỹ thuật",
+        "Không có hỗ trợ thương mại chính thức"
+      ],
+      "referenceUrl": "https://github.com/mavlink/qgroundcontrol",
+      "referenceDomain": "qgroundcontrol.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Giấy phép, GitHub",
+          "value": "Apache-2.0; ~5,2 nghìn sao GitHub (12/2026)"
+        },
+        {
+          "label": "Nền tảng",
+          "value": "Windows, macOS, Linux, Android, iOS"
+        }
+      ]
+    },
+    {
+      "slug": "dronedeploy-reality-capture",
+      "division": "solution",
+      "categorySlug": "flycam-uav",
+      "titleVi": "DroneDeploy (Nền tảng lập bản đồ, số hóa hiện trạng bằng drone)",
+      "titleEn": "DroneDeploy (Drone Mapping & Reality Capture Platform)",
+      "vendor": "DroneDeploy",
+      "releaseYear": "2013–2026",
+      "priceNoteVi": "Flight & Analysis 4.188 USD/năm; Ag Lite 1.908 USD/năm; gói doanh nghiệp: liên hệ (kiểm tra 10/12/2026)",
+      "shortDescVi": "Phần mềm lập kế hoạch bay tự động, ghép ảnh bản đồ 2D/3D, đo khối lượng và theo dõi tiến độ công trình từ dữ liệu drone và thiết bị mặt đất.",
+      "tldrVi": "DroneDeploy có gói cho phi công cá nhân và nông nghiệp, dùng thử 14 ngày không cần thẻ; hỗ trợ nhiều dòng drone DJI và robot mặt đất.",
+      "economicImpactVi": "Giúp công trình xây dựng, mỏ, nông trại số hóa hiện trạng nhanh và đều đặn.",
+      "prosVi": [
+        "Dễ dùng, chạy trên đám mây",
+        "Có bảng giá công khai cho gói cá nhân"
+      ],
+      "considerationsVi": [
+        "Gói doanh nghiệp phải liên hệ",
+        "Chi phí năm cao với người mới"
+      ],
+      "referenceUrl": "https://dronedeploy.com/pricing",
+      "referenceDomain": "dronedeploy.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Bảng giá",
+          "value": "Flight & Analysis 4.188 USD/năm; Ag Lite 1.908 USD/năm"
+        },
+        {
+          "label": "Dùng thử",
+          "value": "14 ngày, không cần thẻ"
+        }
+      ]
+    },
+    {
+      "slug": "pix4dmatic-photogrammetry",
+      "division": "solution",
+      "categorySlug": "flycam-uav",
+      "titleVi": "PIX4Dmatic (Phần mềm đo ảnh, dựng bản đồ từ ảnh drone của Thụy Sĩ)",
+      "titleEn": "PIX4Dmatic (Swiss Photogrammetry Software for Drone Mapping)",
+      "vendor": "Pix4D",
+      "releaseYear": "2011–2026",
+      "priceNoteVi": "PIX4Dmatic từ 125 USD/tháng; PIX4Dmapper từ 333 USD/tháng; dùng thử 15 ngày (kiểm tra 10/12/2026)",
+      "shortDescVi": "Phần mềm đo ảnh xử lý ảnh drone, LiDAR thành đám mây điểm, mô hình bề mặt, bản đồ trực ảnh cho đo đạc quy mô lớn, hành lang tuyến.",
+      "tldrVi": "Pix4D có các gói tháng, năm, ba năm; ngoài PIX4Dmatic còn PIX4Dfields (nông nghiệp, từ 111 USD/tháng) và PIX4Dreact (cứu hộ, từ 55 USD/tháng).",
+      "economicImpactVi": "Công cụ chuẩn cho đơn vị đo đạc, quy hoạch xử lý dữ liệu drone chính xác.",
+      "prosVi": [
+        "Xử lý dữ liệu lớn chính xác",
+        "Bảng giá công khai"
+      ],
+      "considerationsVi": [
+        "Cần máy tính cấu hình cao",
+        "Chi phí thuê bao dài hạn"
+      ],
+      "referenceUrl": "https://pix4d.com/pricing",
+      "referenceDomain": "pix4d.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Bảng giá",
+          "value": "Matic từ 125 USD/tháng; Mapper từ 333; Fields từ 111; React từ 55"
+        },
+        {
+          "label": "Kỳ hạn",
+          "value": "Tháng, năm hoặc ba năm"
         }
       ]
     }
