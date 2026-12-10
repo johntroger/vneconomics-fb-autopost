@@ -145,11 +145,11 @@ test('skills.zh.json translates all 331 AI Skills with CJK and ZERO Vietnamese',
   assert.equal(vnMatches.length, 0, `Found Vietnamese chars in skills.zh.json values: ${vnMatches.slice(0, 5).join(', ')}`);
 });
 
-test('techMall.zh.json translates all 348 Tech Mall products with CJK and ZERO Vietnamese', () => {
+test('techMall.zh.json translates all 370 Tech Mall products with CJK and ZERO Vietnamese', () => {
   const raw = fs.readFileSync(path.join(ROOT, 'src', 'data', 'techMall.zh.json'), 'utf8');
   const data = JSON.parse(raw);
   const slugs = Object.keys(data.products || {});
-  assert.equal(slugs.length, 348, `Expected 348 products in techMall.zh.json, got ${slugs.length}`);
+  assert.equal(slugs.length, 370, `Expected 370 products in techMall.zh.json, got ${slugs.length}`);
   assert.ok(CJK_RE.test(raw), 'techMall.zh.json must contain CJK characters');
   const vnMatches = raw.match(VN_DIACRITIC_RE) || [];
   assert.equal(vnMatches.length, 0, `Found Vietnamese chars in techMall.zh.json: ${vnMatches.slice(0, 5).join(', ')}`);

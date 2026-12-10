@@ -13230,6 +13230,820 @@
         "公共部门"
       ],
       "relatedVneLabel": ""
+    },
+    "dji-mini-5-pro": {
+      "title": "DJI Mini 5 Pro（250 克以下、1 英寸传感器无人机）",
+      "originCountry": "中国",
+      "priceNote": "价格因市场而异，请见官方商店（未核实，2026年12月10日核对）",
+      "shortDesc": "约 250 克的迷你无人机，1 英寸 5000 万像素传感器，4K 最高 120 帧，可旋转云台，配 LiDAR 辅助避障。",
+      "tldr": "Mini 5 Pro 于 2025 年 9 月发布，是 DJI 首款采用 1 英寸传感器的 Mini 机型，适合新手和需要轻便设备的创作者。",
+      "highlights": [
+        "1 英寸 5000 万像素",
+        "4K/120 帧",
+        "LiDAR"
+      ],
+      "specs": [
+        {
+          "label": "主要参数",
+          "value": "约 250 克；1 英寸 5000 万像素；4K 最高 120 帧；可旋转云台（据 CineD）"
+        },
+        {
+          "label": "发布",
+          "value": "2025 年 9 月"
+        }
+      ],
+      "economicImpact": "降低旅游、房地产和媒体高质量航拍的门槛。",
+      "pros": [
+        "轻便，在许多国家监管限制较少",
+        "同尺寸中画质出色"
+      ],
+      "considerations": [
+        "部分国家限制 DJI 产品",
+        "越南价格未核实"
+      ],
+      "industries": [
+        "旅游",
+        "媒体",
+        "房地产"
+      ],
+      "relatedVneLabel": ""
+    },
+    "dji-avata-2-fpv": {
+      "title": "DJI Avata 2（第一人称视角 FPV 无人机）",
+      "originCountry": "中国",
+      "priceNote": "价格因市场而异，请见官方商店（未核实，2026年12月10日核对）",
+      "shortDesc": "约 377 克的 FPV 无人机，1/1.3 英寸 1200 万像素，4K/100 帧，搭配 DJI Goggles 3 和 RC Motion 3 体感遥控器。",
+      "tldr": "Avata 2 提供沉浸式飞行和简易特技（Easy ACRO），续航约 23 分钟，O4 图传最远 13 公里（FCC）。",
+      "highlights": [
+        "FPV",
+        "4K/100 帧",
+        "Easy ACRO"
+      ],
+      "specs": [
+        {
+          "label": "主要参数",
+          "value": "377 克；1/1.3 英寸 1200 万像素；4K/100 帧；约 23 分钟；O4 13 公里（FCC）"
+        },
+        {
+          "label": "飞行套件",
+          "value": "DJI Goggles 3、RC Motion 3"
+        }
+      ],
+      "economicImpact": "扩大 FPV 无人机拍摄运动与广告影像的市场。",
+      "pros": [
+        "沉浸式飞行易上手",
+        "内置桨叶保护罩"
+      ],
+      "considerations": [
+        "续航短于折叠无人机",
+        "需遵守 FPV 飞行规定"
+      ],
+      "industries": [
+        "运动拍摄",
+        "广告",
+        "娱乐"
+      ],
+      "relatedVneLabel": ""
+    },
+    "antigravity-a1-8k-360-drone": {
+      "title": "Antigravity A1（首款 8K 360 度无人机，Insta360 生态）",
+      "originCountry": "中国",
+      "priceNote": "1599 美元起（标准套装，据 PetaPixel 2025 年 12 月）；越南价格未核实（2026年12月10日核对）",
+      "shortDesc": "249 克无人机，上下双镜头拍摄 8K/30 帧 360 度视频，配 Vision 眼镜和 Grip 手柄，飞行后再选取画面。",
+      "tldr": "A1 由 Antigravity（Insta360 生态品牌）开发，2025 年 12 月开售，三种套装分别为 1599、1899 和 1999 美元；续航 24 分钟，大容量电池最长 39 分钟。",
+      "highlights": [
+        "8K 360 度",
+        "249 克",
+        "Vision 眼镜"
+      ],
+      "specs": [
+        {
+          "label": "主要参数",
+          "value": "249 克；8K/30 帧 360 度；5500 万像素照片；24 分钟（大电池 39 分钟）"
+        },
+        {
+          "label": "套装",
+          "value": "无人机、Vision 眼镜、Grip 手柄"
+        }
+      ],
+      "economicImpact": "为旅行和 VR 内容开创新品类。",
+      "pros": [
+        "360 度拍摄，后期取景",
+        "低于 250 克"
+      ],
+      "considerations": [
+        "新产品，长期使用数据少",
+        "价格高于迷你无人机"
+      ],
+      "industries": [
+        "旅游",
+        "虚拟现实",
+        "内容创作"
+      ],
+      "relatedVneLabel": ""
+    },
+    "dji-matrice-4-series": {
+      "title": "DJI Matrice 4E / 4T（紧凑型行业无人机，配热成像与激光测距）",
+      "originCountry": "中国",
+      "priceNote": "请联系厂商或经销商报价（2026年12月10日核对）",
+      "shortDesc": "约 1.2 公斤折叠无人机，续航 49 分钟，三摄（广角、中长焦、长焦），激光测距 1800 米；4T 配 640x512 热成像，4E 面向测绘。",
+      "tldr": "Matrice 4 接替 Mavic 3 行业版，用于救援、安防、巡检和测绘，混合变焦 112 倍。",
+      "highlights": [
+        "续航 49 分钟",
+        "1800 米激光测距",
+        "640x512 热成像（4T）"
+      ],
+      "specs": [
+        {
+          "label": "主要参数",
+          "value": "1219 克；49 分钟；4800 万像素长焦，112 倍混合变焦；1800 米激光测距"
+        },
+        {
+          "label": "热成像（4T）",
+          "value": "640x512，超分辨率 1280x1024"
+        }
+      ],
+      "economicImpact": "帮助救援、电力和警务团队以轻便设备快速部署。",
+      "pros": [
+        "轻便，部署快",
+        "一机多摄"
+      ],
+      "considerations": [
+        "无 IP 防护等级",
+        "部分国家限制采购 DJI"
+      ],
+      "industries": [
+        "搜救",
+        "电力",
+        "测绘"
+      ],
+      "relatedVneLabel": ""
+    },
+    "dji-matrice-400": {
+      "title": "DJI Matrice 400（6 公斤载荷工业无人机，续航 59 分钟，LiDAR 避障）",
+      "originCountry": "中国",
+      "priceNote": "请联系厂商或经销商报价（2026年12月10日核对）",
+      "shortDesc": "大型工业无人机，最大载荷 6 公斤，续航最长 59 分钟，IP55，O4 行业图传最远 40 公里（FCC），配旋转 LiDAR 与毫米波雷达。",
+      "tldr": "M400 于 2025 年 6 月 10 日发布，接替 M350 RTK，可挂载最多 7 个载荷（Zenmuse H30、L2、P1 等），用于电网巡检、LiDAR 测绘和救援。",
+      "highlights": [
+        "6 公斤载荷",
+        "续航 59 分钟",
+        "IP55"
+      ],
+      "specs": [
+        {
+          "label": "主要参数",
+          "value": "最大起飞重量 15.8 公斤；载荷 6 公斤；59 分钟；IP55；O4 行业图传 40 公里（FCC）"
+        },
+        {
+          "label": "发布",
+          "value": "2025 年 6 月 10 日"
+        }
+      ],
+      "economicImpact": "提升大规模电力、通信和交通巡检效率。",
+      "pros": [
+        "续航长、载荷大",
+        "载荷生态丰富"
+      ],
+      "considerations": [
+        "机体大，需专业飞手",
+        "部分国家限制采购 DJI"
+      ],
+      "industries": [
+        "电力",
+        "LiDAR 测绘",
+        "搜救"
+      ],
+      "relatedVneLabel": ""
+    },
+    "dji-flycart-30-delivery": {
+      "title": "DJI FlyCart 30（运载无人机，载重 30–40 公斤，20 米绞盘）",
+      "originCountry": "中国",
+      "priceNote": "请联系厂商或经销商报价（2026年12月10日核对）",
+      "shortDesc": "运载无人机：20 米绞盘可载 30 公斤（双电池）或 40 公斤（单电池），载 30 公斤航程 16 公里，IP55。",
+      "tldr": "FlyCart 30 用于向山区、工地和救援现场运送物资，可用绞盘投放无需降落。",
+      "highlights": [
+        "载重 30–40 公斤",
+        "20 米绞盘",
+        "IP55"
+      ],
+      "specs": [
+        {
+          "label": "主要参数",
+          "value": "绞盘：30 公斤（双电池）/ 40 公斤（单电池）；载 30 公斤航程 16 公里；IP55"
+        },
+        {
+          "label": "空载航程",
+          "value": "28 公里（双电池）"
+        }
+      ],
+      "economicImpact": "降低偏远地区运输成本，支持灾害救援。",
+      "pros": [
+        "无需降落即可投放",
+        "IP55 防护"
+      ],
+      "considerations": [
+        "需货运飞行许可",
+        "机体大，运营成本较高"
+      ],
+      "industries": [
+        "物流",
+        "建筑",
+        "救灾"
+      ],
+      "relatedVneLabel": ""
+    },
+    "parrot-anafi-ukr": {
+      "title": "Parrot ANAFI UKR（欧洲侦察无人机，无 GNSS 导航）",
+      "originCountry": "法国",
+      "priceNote": "请联系厂商或经销商报价（2026年12月10日核对）",
+      "shortDesc": "重量低于 1.04 公斤，续航 38 分钟（XLR 电池 70 分钟），双光学 35 倍变焦，640 热成像，无 GNSS 时光学导航，IP53。",
+      "tldr": "Parrot 根据战场经验设计 ANAFI UKR，具备多种链路（5G、Wi-Fi、跳频、加密 LoRa 备份），获 C2 认证并采用 FIPS 140-2 加密。",
+      "highlights": [
+        "无 GNSS 飞行",
+        "640 热成像",
+        "70 分钟（XLR）"
+      ],
+      "specs": [
+        {
+          "label": "主要参数",
+          "value": "<1033 克；38 分钟（XLR 70 分钟）；35 倍变焦；640 热成像（≤60 mK）；IP53"
+        },
+        {
+          "label": "认证与合规",
+          "value": "C2、UK2；FIPS 140-2 加密"
+        }
+      ],
+      "economicImpact": "为欧洲安防与国防用户提供非中国选项。",
+      "pros": [
+        "抗干扰，可无 GPS 飞行",
+        "XLR 电池续航很长"
+      ],
+      "considerations": [
+        "价格未公开",
+        "主要面向政府客户"
+      ],
+      "industries": [
+        "安防",
+        "国防",
+        "搜救"
+      ],
+      "relatedVneLabel": ""
+    },
+    "skydio-dock-x10": {
+      "title": "Skydio Dock for X10（自动无人机机巢，经 5G 远程作业）",
+      "originCountry": "美国",
+      "priceNote": "请联系厂商或经销商报价（2026年12月10日核对）",
+      "shortDesc": "将 X10 无人机部署在现场的机巢，20 秒起飞，配气象传感器和 ADS-B，支持超视距飞行（需豁免）及 24/7 作业。",
+      "tldr": "Dock for X10 通过 Skydio Connect Fusion 在点对点与 5G 间切换，用于无人机先行响应和基础设施监测；在美国设计与组装。",
+      "highlights": [
+        "20 秒起飞",
+        "24/7 作业",
+        "美国组装"
+      ],
+      "specs": [
+        {
+          "label": "主要参数",
+          "value": "20 秒起飞；-20 至 50 摄氏度；含底座 229 磅"
+        },
+        {
+          "label": "连接",
+          "value": "Skydio Connect Fusion（点对点 + 5G）"
+        }
+      ],
+      "economicImpact": "无需现场飞手即可持续监测基础设施与安防。",
+      "pros": [
+        "全自动",
+        "美国制造"
+      ],
+      "considerations": [
+        "依赖蜂窝网络",
+        "需超视距豁免"
+      ],
+      "industries": [
+        "警务",
+        "能源",
+        "安防"
+      ],
+      "relatedVneLabel": ""
+    },
+    "freefly-astro-blue": {
+      "title": "Freefly Astro（Blue UAS 测绘无人机，美国制造）",
+      "originCountry": "美国",
+      "priceNote": "请联系厂商或经销商报价（2026年12月10日核对）",
+      "shortDesc": "测绘无人机，搭载 6100 万像素 Sony LR1，续航 28 分钟，支持 16 种以上载荷（LiDAR、热成像、测距）；在华盛顿州伍丁维尔设计和组装。",
+      "tldr": "Astro 列入 DIU Blue UAS 名单并符合 NDAA，适合需要无受限部件无人机的美国政府机构。",
+      "highlights": [
+        "Blue UAS",
+        "Sony LR1 6100 万像素",
+        "美国制造"
+      ],
+      "specs": [
+        {
+          "label": "认证与合规",
+          "value": "Blue UAS（DIU），符合 NDAA"
+        },
+        {
+          "label": "主要参数",
+          "value": "28 分钟（LR1），20 分钟（Hovermap LiDAR）"
+        }
+      ],
+      "economicImpact": "满足美国公共采购对非中国无人机的需求。",
+      "pros": [
+        "符合美国政府采购条件",
+        "载荷生态广泛"
+      ],
+      "considerations": [
+        "续航短于同级 DJI",
+        "价格未公开"
+      ],
+      "industries": [
+        "测绘",
+        "建筑",
+        "政府"
+      ],
+      "relatedVneLabel": ""
+    },
+    "inspired-flight-if800-tomcat": {
+      "title": "Inspired Flight IF800 Tomcat（美国 Blue UAS 中型载荷无人机）",
+      "originCountry": "美国",
+      "priceNote": "请联系厂商或经销商报价（2026年12月10日核对）",
+      "shortDesc": "四旋翼，最大载荷 3 公斤，最大起飞重量 11.5 公斤，空载 54 分钟（挂 Gremsy Vio F1 为 42 分钟），IP43，最高 49 英里/小时。",
+      "tldr": "IF800 获 DIU Blue UAS 认证并符合 NDAA，常搭载 Gremsy（越南）云台或 LiDAR 用于测绘和巡检。",
+      "highlights": [
+        "Blue UAS",
+        "3 公斤载荷",
+        "续航 54 分钟"
+      ],
+      "specs": [
+        {
+          "label": "认证与合规",
+          "value": "Blue UAS（DIU），符合 NDAA"
+        },
+        {
+          "label": "主要参数",
+          "value": "载荷 3 公斤；最大起飞 11.5 公斤；空载 54 分钟；IP43"
+        }
+      ],
+      "economicImpact": "开放平台，让包括越南 Gremsy 在内的载荷厂商进入美国市场。",
+      "pros": [
+        "符合美国政府采购条件",
+        "中型载荷下续航长"
+      ],
+      "considerations": [
+        "价格未公开",
+        "仅 IP43"
+      ],
+      "industries": [
+        "测绘",
+        "公共安全",
+        "巡检"
+      ],
+      "relatedVneLabel": ""
+    },
+    "brinc-responder-dfr": {
+      "title": "BRINC Responder（面向警消的 911 响应无人机）",
+      "originCountry": "美国",
+      "priceNote": "请联系厂商或经销商报价（2026年12月10日核对）",
+      "shortDesc": "部署在警局屋顶的无人机，续航 42 分钟，40 倍变焦，640 热成像，95 分贝扬声器，可投放 AED、纳洛酮和救生设备；IPX4，4G 远程操控。",
+      "tldr": "BRINC 称 Responder 为首款专为 911 呼叫设计的无人机，可先于警车到达现场；美国制造。",
+      "highlights": [
+        "续航 42 分钟",
+        "投放 AED、纳洛酮",
+        "美国制造"
+      ],
+      "specs": [
+        {
+          "label": "主要参数",
+          "value": "42 分钟；40 倍变焦；640 长波红外；95 分贝扬声器；IPX4"
+        },
+        {
+          "label": "模式",
+          "value": "无人机先行响应（DFR），Responder Station 机站"
+        }
+      ],
+      "economicImpact": "缩短应急响应时间，减少警车出动次数。",
+      "pros": [
+        "专为应急响应设计",
+        "与现场双向通话"
+      ],
+      "considerations": [
+        "主要面向美国市场",
+        "价格未公开"
+      ],
+      "industries": [
+        "警务",
+        "消防",
+        "急救"
+      ],
+      "relatedVneLabel": ""
+    },
+    "wingtraray-vtol-mapping": {
+      "title": "WingtraRAY（垂直起降固定翼测绘无人机，单次 550 公顷）",
+      "originCountry": "瑞士",
+      "priceNote": "请联系厂商或经销商报价（2026年12月10日核对）",
+      "shortDesc": "垂直起降固定翼无人机，续航 59 分钟（LiDAR 45 分钟），单次最多 550 公顷，结合 PPK 与控制点绝对精度 3 厘米；可挂 MAP61、LiDAR、多光谱载荷。",
+      "tldr": "WingtraRAY 于 2025 年 7 月发布，接替 WingtraOne；Wingtra 称其通过 NDAA、Blue UAS、Green UAS 及 EASA C3/C6 认证。",
+      "highlights": [
+        "单次 550 公顷",
+        "3 厘米精度",
+        "垂直起降"
+      ],
+      "specs": [
+        {
+          "label": "主要参数",
+          "value": "59 分钟（LiDAR 45 分钟）；单次 550 公顷（MAP61，120 米）；3 厘米 RMS"
+        },
+        {
+          "label": "认证与合规",
+          "value": "NDAA、Blue UAS、Green UAS、EASA C3/C6（据 Wingtra）"
+        }
+      ],
+      "economicImpact": "相比多旋翼，加快地籍、矿山和基础设施大范围测绘。",
+      "pros": [
+        "单次覆盖面积大",
+        "无需跑道"
+      ],
+      "considerations": [
+        "无热成像选项",
+        "价格未公开"
+      ],
+      "industries": [
+        "测绘",
+        "矿业",
+        "农业"
+      ],
+      "relatedVneLabel": ""
+    },
+    "quantum-systems-trinity-pro": {
+      "title": "Quantum-Systems Trinity Pro（德国 eVTOL 测绘无人机，单次 700 公顷）",
+      "originCountry": "德国",
+      "priceNote": "请联系厂商或经销商报价（2026年12月10日核对）",
+      "shortDesc": "eVTOL 固定翼无人机，最大起飞重量 5.75 公斤，续航最长 90 分钟（默认限 59 分钟），覆盖 100 公里或 700 公顷，IP55；载荷含 Qube 640 LiDAR、Sony 6100 万像素、Phase One 1.28 亿像素及倾斜相机。",
+      "tldr": "Quantum-Systems 总部位于德国吉尔兴；Trinity Pro 是其民用测绘产品线。",
+      "highlights": [
+        "单次 700 公顷",
+        "Qube 640 LiDAR",
+        "IP55"
+      ],
+      "specs": [
+        {
+          "label": "主要参数",
+          "value": "最大起飞 5.75 公斤；最长 90 分钟（默认 59 分钟）；100 公里 / 700 公顷；IP55"
+        },
+        {
+          "label": "载荷",
+          "value": "Qube 640 LiDAR、Sony ILX-LR1、Phase One P5、Oblique D2M"
+        }
+      ],
+      "economicImpact": "大范围测绘、规划和精准农业的欧洲选项。",
+      "pros": [
+        "续航长、覆盖广",
+        "专业载荷选择多"
+      ],
+      "considerations": [
+        "续航受出口规定限制",
+        "价格未公开"
+      ],
+      "industries": [
+        "测绘",
+        "城市规划",
+        "农业"
+      ],
+      "relatedVneLabel": ""
+    },
+    "flyability-elios-3": {
+      "title": "Flyability Elios 3（带保护笼的室内巡检无人机，配 LiDAR）",
+      "originCountry": "瑞士",
+      "priceNote": "请联系厂商或经销商报价（2026年12月10日核对）",
+      "shortDesc": "带保护笼的无人机，用于储罐、矿井和锅炉；Ouster LiDAR 实时三维建图，配 4K 相机、热成像、16000 流明照明，可加装辐射和超声测厚传感器。",
+      "tldr": "Elios 3 无需人员进入即可巡检密闭空间；续航约 12–17 分钟，视电池和载荷而定。",
+      "highlights": [
+        "保护笼",
+        "三维 LiDAR",
+        "辐射传感器"
+      ],
+      "specs": [
+        {
+          "label": "主要参数",
+          "value": "约 12–17 分钟；4K 相机，FLIR Lepton 3.5 热成像；16000 流明"
+        },
+        {
+          "label": "附加载荷",
+          "value": "RAD（辐射）、UT（超声测厚）、50 米系留"
+        }
+      ],
+      "economicImpact": "降低电厂、炼油厂和矿井巡检中的人员安全风险。",
+      "pros": [
+        "可在狭窄黑暗空间飞行",
+        "现场三维建图"
+      ],
+      "considerations": [
+        "续航短",
+        "价格未公开"
+      ],
+      "industries": [
+        "能源",
+        "石化",
+        "矿业"
+      ],
+      "relatedVneLabel": ""
+    },
+    "percepto-air-max-drone-in-box": {
+      "title": "Percepto Air Max（工业场地自动机巢无人机）",
+      "originCountry": "以色列",
+      "priceNote": "请联系厂商或经销商报价（2026年12月10日核对）",
+      "shortDesc": "机巢系统：Air Max 配 2400 万像素 RGB 与辐射测温热像仪，内置降落伞，低电量或丢失 GPS 时自主处置，经 4G/5G 远程作业，并在 Percepto AIM 平台进行 AI 分析。",
+      "tldr": "Percepto 列出的客户包括 Verizon、Enel、Florida Power & Light 和 Delek US；Air Max OGI 版本配备光学气体成像相机。",
+      "highlights": [
+        "机巢无人机",
+        "辐射测温热成像",
+        "AI 分析"
+      ],
+      "specs": [
+        {
+          "label": "主要参数",
+          "value": "2400 万像素 RGB + 辐射测温热成像；降落伞；4G/5G"
+        },
+        {
+          "label": "代表客户",
+          "value": "Verizon、Enel、FPL、Delek US"
+        }
+      ],
+      "economicImpact": "在工厂、变电站和油气场站实现巡检与泄漏检测自动化。",
+      "pros": [
+        "24/7 自动运行",
+        "提供气体泄漏检测版本"
+      ],
+      "considerations": [
+        "价格未公开",
+        "需超视距审批"
+      ],
+      "industries": [
+        "能源",
+        "油气",
+        "矿业"
+      ],
+      "relatedVneLabel": ""
+    },
+    "wing-drone-delivery": {
+      "title": "Wing（Alphabet 无人机配送服务，与沃尔玛合作）",
+      "originCountry": "美国",
+      "priceNote": "请联系厂商或经销商报价（2026年12月10日核对）",
+      "shortDesc": "面向零售和餐饮的自动无人机配送，从空中将包裹降至客户院子。",
+      "tldr": "2026 年 1 月，Wing 与沃尔玛宣布到 2027 年再增加 150 家门店，总数超过 270 家，覆盖约 10% 的美国人口；新机型可载约 5 磅。",
+      "highlights": [
+        "270 多家沃尔玛门店",
+        "约 10% 美国人口",
+        "自动"
+      ],
+      "specs": [
+        {
+          "label": "主要参数",
+          "value": "新增 150 家门店（2026–2027），总数 270 多家；覆盖约 10% 美国人口"
+        },
+        {
+          "label": "载重",
+          "value": "约 5 磅（新型大机）"
+        }
+      ],
+      "economicImpact": "表明无人机配送已在零售业规模化商用。",
+      "pros": [
+        "商业规模大",
+        "Alphabet 支持"
+      ],
+      "considerations": [
+        "尚未进入越南",
+        "载重小"
+      ],
+      "industries": [
+        "零售",
+        "食品",
+        "物流"
+      ],
+      "relatedVneLabel": ""
+    },
+    "ehang-eh216-s-passenger-uav": {
+      "title": "亿航 EH216-S（自动驾驶载人无人机，获中国民航局型号合格证）",
+      "originCountry": "中国",
+      "priceNote": "请联系厂商或经销商报价（2026年12月10日核对）",
+      "shortDesc": "无人驾驶电动垂直起降飞行器，可载两人按预设航线自动飞行，用于观光和城市空中出租。",
+      "tldr": "EH216-S 于 2023 年获中国民航局型号合格证，2024 年 3 月获生产许可证，2025 年 3 月获首批运营合格证。",
+      "highlights": [
+        "民航局型号合格证",
+        "载两人",
+        "自动驾驶"
+      ],
+      "specs": [
+        {
+          "label": "认证与合规",
+          "value": "中国民航局：型号合格证（2023）、生产许可证（2024 年 3 月）、运营合格证（2025 年 3 月）"
+        },
+        {
+          "label": "测试",
+          "value": "认证期间 4 万余架次（据亿航）"
+        }
+      ],
+      "economicImpact": "开启无人驾驶低空城市空中交通市场。",
+      "pros": [
+        "已在中国获商业运营证",
+        "无需飞行员"
+      ],
+      "considerations": [
+        "仅限获批区域运营",
+        "航程较短"
+      ],
+      "industries": [
+        "旅游",
+        "城市交通",
+        "低空经济"
+      ],
+      "relatedVneLabel": ""
+    },
+    "px4-autopilot-open-source": {
+      "title": "PX4 Autopilot（开源无人机飞控软件）",
+      "originCountry": "国际（开源社区）",
+      "priceNote": "免费，BSD-3-Clause 开源（2026年12月10日核对）",
+      "shortDesc": "适用于多旋翼、固定翼、垂直起降及地面车辆的自驾软件，运行于 Pixhawk 飞控，使用 MAVLink 通信。",
+      "tldr": "PX4 隶属 Dronecode 基金会，GitHub 约 1.32 万星；BSD 许可允许闭源衍生，众多商用无人机厂商基于其开发。",
+      "highlights": [
+        "开源",
+        "Pixhawk",
+        "MAVLink"
+      ],
+      "specs": [
+        {
+          "label": "许可证与 GitHub",
+          "value": "BSD-3-Clause；GitHub 约 1.32 万星（2026 年 12 月）"
+        },
+        {
+          "label": "载具类型",
+          "value": "多旋翼、固定翼、垂直起降、地面"
+        }
+      ],
+      "economicImpact": "让越南企业和高校无需依赖闭源软件即可自研无人机。",
+      "pros": [
+        "免费，可商用",
+        "社区庞大"
+      ],
+      "considerations": [
+        "需要经验丰富的工程师",
+        "安全认证由集成方负责"
+      ],
+      "industries": [
+        "科研",
+        "无人机制造",
+        "教育"
+      ],
+      "relatedVneLabel": ""
+    },
+    "ardupilot-open-source-autopilot": {
+      "title": "ArduPilot（适用于无人机、船艇和车辆的开源自驾仪）",
+      "originCountry": "国际（开源社区）",
+      "priceNote": "免费，GPL-3.0 开源（2026年12月10日核对）",
+      "shortDesc": "适用于多旋翼、固定翼、直升机、车辆、船艇和小型潜航器的自驾软件，支持多种飞控板。",
+      "tldr": "ArduPilot GitHub 约 1.65 万星，是历史最悠久的开源自驾项目之一。",
+      "highlights": [
+        "开源",
+        "多种载具",
+        "社区庞大"
+      ],
+      "specs": [
+        {
+          "label": "许可证与 GitHub",
+          "value": "GPL-3.0；GitHub 约 1.65 万星（2026 年 12 月）"
+        },
+        {
+          "label": "载具类型",
+          "value": "多旋翼、固定翼、车辆、潜航器、直升机"
+        }
+      ],
+      "economicImpact": "工科学生和无人机初创企业常用的学习与研究平台。",
+      "pros": [
+        "支持多种载具",
+        "文档丰富"
+      ],
+      "considerations": [
+        "GPL 要求分发修改版时公开代码",
+        "需要经验丰富的工程师"
+      ],
+      "industries": [
+        "科研",
+        "农业",
+        "海事"
+      ],
+      "relatedVneLabel": ""
+    },
+    "qgroundcontrol-ground-station": {
+      "title": "QGroundControl（开源地面站软件）",
+      "originCountry": "国际（开源社区）",
+      "priceNote": "免费，Apache-2.0 开源（2026年12月10日核对）",
+      "shortDesc": "用于规划任务、监控和配置 PX4 或 ArduPilot 无人机的应用，支持 Windows、macOS、Linux、Android 和 iOS。",
+      "tldr": "QGroundControl GitHub 约 5200 星，通过 MAVLink 通信，是 PX4 生态的默认地面站。",
+      "highlights": [
+        "开源",
+        "跨平台",
+        "MAVLink"
+      ],
+      "specs": [
+        {
+          "label": "许可证与 GitHub",
+          "value": "Apache-2.0；GitHub 约 5200 星（2026 年 12 月）"
+        },
+        {
+          "label": "平台",
+          "value": "Windows、macOS、Linux、Android、iOS"
+        }
+      ],
+      "economicImpact": "降低自研无人机团队的软件成本。",
+      "pros": [
+        "免费、跨平台",
+        "兼容 PX4 与 ArduPilot"
+      ],
+      "considerations": [
+        "界面偏技术",
+        "无官方商业支持"
+      ],
+      "industries": [
+        "科研",
+        "测绘",
+        "教育"
+      ],
+      "relatedVneLabel": ""
+    },
+    "dronedeploy-reality-capture": {
+      "title": "DroneDeploy（无人机测绘与实景采集平台）",
+      "originCountry": "美国",
+      "priceNote": "Flight & Analysis 每年 4188 美元；Ag Lite 每年 1908 美元；企业方案请联系销售（2026年12月10日核对）",
+      "shortDesc": "用于自动航线规划、二维/三维地图处理、体积测量和施工进度跟踪的软件，数据来自无人机和地面采集。",
+      "tldr": "DroneDeploy 提供个人与农业飞手方案，14 天免费试用无需信用卡；支持多款 DJI 无人机和地面机器人。",
+      "highlights": [
+        "二维/三维地图",
+        "体积测量",
+        "14 天试用"
+      ],
+      "specs": [
+        {
+          "label": "价格",
+          "value": "Flight & Analysis 每年 4188 美元；Ag Lite 每年 1908 美元"
+        },
+        {
+          "label": "试用",
+          "value": "14 天，无需信用卡"
+        }
+      ],
+      "economicImpact": "帮助工地、矿山和农场快速、定期数字化现场状况。",
+      "pros": [
+        "云端流程易用",
+        "个人方案价格公开"
+      ],
+      "considerations": [
+        "企业方案需询价",
+        "对新手来说年费较高"
+      ],
+      "industries": [
+        "建筑",
+        "矿业",
+        "农业"
+      ],
+      "relatedVneLabel": ""
+    },
+    "pix4dmatic-photogrammetry": {
+      "title": "PIX4Dmatic（瑞士无人机摄影测量软件）",
+      "originCountry": "瑞士",
+      "priceNote": "PIX4Dmatic 每月 125 美元起；PIX4Dmapper 每月 333 美元起；15 天试用（2026年12月10日核对）",
+      "shortDesc": "将无人机影像和 LiDAR 处理为点云、表面模型和正射影像的摄影测量软件，适用于大范围及走廊测绘。",
+      "tldr": "Pix4D 提供月付、年付和三年方案；除 PIX4Dmatic 外还有 PIX4Dfields（农业，每月 111 美元起）和 PIX4Dreact（应急，每月 55 美元起）。",
+      "highlights": [
+        "点云",
+        "正射影像",
+        "15 天试用"
+      ],
+      "specs": [
+        {
+          "label": "价格",
+          "value": "Matic 每月 125 美元起；Mapper 333 起；Fields 111 起；React 55 起"
+        },
+        {
+          "label": "期限",
+          "value": "月付、年付或三年"
+        }
+      ],
+      "economicImpact": "测绘与规划单位精确处理无人机数据的标准工具。",
+      "pros": [
+        "大数据量精确处理",
+        "价格公开"
+      ],
+      "considerations": [
+        "需要高性能电脑",
+        "需长期订阅费用"
+      ],
+      "industries": [
+        "测绘",
+        "规划",
+        "农业"
+      ],
+      "relatedVneLabel": ""
     }
   }
 }
