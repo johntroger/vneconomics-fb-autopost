@@ -95,6 +95,10 @@
     "agritech-traceability": {
       "name": "数字农业与溯源",
       "conceptSummary": "农场管理软件、卫星田块监测、精准农业以及用于出口农产品溯源的原料产区数据。"
+    },
+    "collaboration-productivity": {
+      "name": "协作与生产力",
+      "conceptSummary": "数字工作空间、团队消息、视频会议、文档管理与云存储（含可自托管的开源方案），帮助团队更高效地协同工作。"
     }
   },
   "maturityLabels": {
@@ -10322,6 +10326,1042 @@
         "农产品出口",
         "食品加工",
         "农业银行"
+      ],
+      "relatedVneLabel": ""
+    },
+    "notion-connected-workspace": {
+      "title": "Notion（文档与项目一体化工作空间）",
+      "originCountry": "美国",
+      "priceNote": "Free 0 美元；Plus 每席位每月 10 美元；Business 每席位每月 20 美元；Enterprise 定制；按年付费最多省 20%（2026年12月10日核对）",
+      "shortDesc": "将笔记、知识库、数据库、项目管理和 AI 助手整合到团队共享空间的工具。",
+      "tldr": "Notion 适合希望把文档和任务集中在一处的中小团队。",
+      "highlights": [
+        "知识库",
+        "数据库",
+        "AI"
+      ],
+      "specs": [
+        {
+          "label": "免费方案",
+          "value": "面向个人，文件存储有限，7 天历史"
+        },
+        {
+          "label": "集成",
+          "value": "Slack、Google Drive、GitHub、Jira 等"
+        }
+      ],
+      "economicImpact": "减少查找文档和进度会议的时间。",
+      "pros": [
+        "灵活，模板丰富",
+        "越南语模板社区活跃"
+      ],
+      "considerations": [
+        "数据存储在境外云端",
+        "大型数据库可能变慢"
+      ],
+      "industries": [
+        "创业",
+        "教育",
+        "办公"
+      ],
+      "relatedVneLabel": ""
+    },
+    "slack-team-messaging": {
+      "title": "Slack（团队消息与频道）",
+      "originCountry": "美国",
+      "priceNote": "Free 0 美元（90 天历史）；Pro 每用户每月 8.75 美元；Business+ 每用户每月 18 美元（按月计费）；Enterprise+ 联系销售（2026年12月10日核对）",
+      "shortDesc": "基于频道的企业消息应用，含通话、Huddle、流程自动化和数千种应用集成。",
+      "tldr": "Slack 在科技团队和与国际伙伴合作的公司中很流行。",
+      "highlights": [
+        "频道",
+        "Huddle",
+        "集成"
+      ],
+      "specs": [
+        {
+          "label": "免费方案",
+          "value": "90 天历史、10 个集成、一对一通话"
+        },
+        {
+          "label": "生态",
+          "value": "连接 Salesforce、Google、Microsoft"
+        }
+      ],
+      "economicImpact": "减少内部邮件，加快跨团队协作。",
+      "pros": [
+        "集成应用极多",
+        "消息搜索强大"
+      ],
+      "considerations": [
+        "免费版仅保留 90 天历史",
+        "越南用户更习惯 Zalo"
+      ],
+      "industries": [
+        "软件",
+        "创业",
+        "媒体"
+      ],
+      "relatedVneLabel": ""
+    },
+    "lark-suite-all-in-one": {
+      "title": "Lark（字节跳动一体化协作套件）",
+      "originCountry": "新加坡",
+      "priceNote": "有免费方案；付费方案价格未核实（价格页由 JavaScript 加载），见 larksuite.com（2026年12月10日核对）",
+      "shortDesc": "集聊天、视频会议、文档、多维表格、日历、审批和人事于一体的套件。",
+      "tldr": "Lark 因整合多种工具并支持越南语而被许多越南企业采用。",
+      "highlights": [
+        "一体化",
+        "多维表格",
+        "越南语"
+      ],
+      "specs": [
+        {
+          "label": "模块",
+          "value": "聊天、会议、文档、多维表格、日历、审批"
+        },
+        {
+          "label": "语言",
+          "value": "支持越南语"
+        }
+      ],
+      "economicImpact": "为中小企业降低购买多种分散工具的成本。",
+      "pros": [
+        "一个应用功能丰富",
+        "多维表格适合轻量数据管理"
+      ],
+      "considerations": [
+        "购买时需确认付费价格",
+        "需按内部要求评估数据政策"
+      ],
+      "industries": [
+        "中小企业",
+        "零售",
+        "制造业"
+      ],
+      "relatedVneLabel": ""
+    },
+    "google-workspace-business": {
+      "title": "Google Workspace（企业版 Gmail、Drive、Meet）",
+      "originCountry": "美国",
+      "priceNote": "Business Starter 7 美元、Standard 14 美元、Plus 22 美元/用户/月（一年承诺）；新客户优惠，试用 14 天（2026年12月10日核对）",
+      "shortDesc": "云端办公套件，含自定义域名邮箱、Drive、Docs、Sheets、Meet 和 Gemini 助手。",
+      "tldr": "Workspace 是需要自定义域名邮箱的企业和学校的常见选择。",
+      "highlights": [
+        "域名邮箱",
+        "实时协作",
+        "Gemini"
+      ],
+      "specs": [
+        {
+          "label": "存储",
+          "value": "Starter 30 GB、Standard 2 TB、Plus 5 TB/用户"
+        },
+        {
+          "label": "会议",
+          "value": "Google Meet 依方案 100 至 500 人"
+        }
+      ],
+      "economicImpact": "支持远程办公并降低邮件服务器成本。",
+      "pros": [
+        "用户熟悉",
+        "稳定，管理负担小"
+      ],
+      "considerations": [
+        "公司规模扩大时按人计费增长快",
+        "新客户优惠有期限"
+      ],
+      "industries": [
+        "办公",
+        "教育",
+        "中小企业"
+      ],
+      "relatedVneLabel": ""
+    },
+    "zoom-workplace-pro": {
+      "title": "Zoom Workplace（视频会议与协作）",
+      "originCountry": "美国",
+      "priceNote": "Basic 免费（群组会议 40 分钟）；Pro 按月计费每用户每月 15.99 美元（2026年12月10日核对）",
+      "shortDesc": "在线会议平台，含聊天、白板、文档以及可总结会议的 AI Companion。",
+      "tldr": "Zoom 仍是研讨会、在线课程和合作伙伴会议的常用标准。",
+      "highlights": [
+        "视频会议",
+        "AI 摘要",
+        "网络研讨会"
+      ],
+      "specs": [
+        {
+          "label": "免费方案",
+          "value": "群组会议最长 40 分钟，无 AI Companion"
+        },
+        {
+          "label": "平台",
+          "value": "Windows、macOS、iOS、Android、浏览器"
+        }
+      ],
+      "economicImpact": "降低会议和培训的差旅成本。",
+      "pros": [
+        "通话质量稳定",
+        "用户普遍熟悉"
+      ],
+      "considerations": [
+        "免费版限 40 分钟",
+        "若已有 Google Meet 或 Teams 则功能重叠"
+      ],
+      "industries": [
+        "教育",
+        "企业",
+        "活动"
+      ],
+      "relatedVneLabel": ""
+    },
+    "mattermost-secure-collaboration": {
+      "title": "Mattermost（高安全自托管团队消息）",
+      "originCountry": "美国",
+      "priceNote": "自托管开源版免费（许可因组件而异，约 3.98 万 GitHub 星标）；企业版见厂商官网（2026年12月10日核对）",
+      "shortDesc": "可部署在自有服务器上的类 Slack 聊天平台，广泛用于国防、银行和需内部保存数据的机构。",
+      "tldr": "Mattermost 适合不能将内部沟通放到境外云端的组织。",
+      "highlights": [
+        "自托管",
+        "安全",
+        "开源"
+      ],
+      "specs": [
+        {
+          "label": "部署",
+          "value": "Docker、Kubernetes、自有服务器"
+        },
+        {
+          "label": "功能",
+          "value": "频道、通话、事件处理手册、DevOps 集成"
+        }
+      ],
+      "economicImpact": "帮助机构和企业满足数据本地化要求。",
+      "pros": [
+        "完全掌控数据",
+        "适合隔离网络"
+      ],
+      "considerations": [
+        "需自行运维和更新",
+        "部分功能仅付费版提供"
+      ],
+      "industries": [
+        "数字政府",
+        "银行",
+        "国防"
+      ],
+      "relatedVneLabel": ""
+    },
+    "nextcloud-self-hosted-cloud": {
+      "title": "Nextcloud（自托管云存储与协作）",
+      "originCountry": "德国",
+      "priceNote": "免费，AGPL-3.0 开源（约 3.78 万 GitHub 星标）；企业支持：联系厂商（2026年12月10日核对）",
+      "shortDesc": "可自托管的 Google Drive/Dropbox 替代方案，含日历、通讯录、文档编辑和 Talk 视频通话。",
+      "tldr": "Nextcloud 适合希望把文档存放在自有基础设施上的学校和机构。",
+      "highlights": [
+        "自托管存储",
+        "文件共享",
+        "开源"
+      ],
+      "specs": [
+        {
+          "label": "应用",
+          "value": "Files、Talk、Calendar、Office（Collabora/OnlyOffice）"
+        },
+        {
+          "label": "客户端",
+          "value": "Windows、macOS、Linux、iOS、Android"
+        }
+      ],
+      "economicImpact": "降低按人计费的云存储成本并保持数据主权。",
+      "pros": [
+        "无许可费",
+        "扩展应用丰富"
+      ],
+      "considerations": [
+        "性能取决于服务器配置",
+        "需要规范的备份和安全管理"
+      ],
+      "industries": [
+        "教育",
+        "数字政府",
+        "中小企业"
+      ],
+      "relatedVneLabel": ""
+    },
+    "affine-open-source-workspace": {
+      "title": "AFFiNE（开源笔记与白板工作空间）",
+      "originCountry": "新加坡",
+      "priceNote": "社区版免费，可自托管（许可因组件而异，约 8.27 万 GitHub 星标）；付费云方案见厂商官网（2026年12月10日核对）",
+      "shortDesc": "集文档、白板和数据库于一体、优先本地存储的应用，是 Notion 和 Miro 的开源替代。",
+      "tldr": "AFFiNE 适合想要类 Notion 工具又希望数据保存在本机的人。",
+      "highlights": [
+        "本地优先",
+        "白板",
+        "开源"
+      ],
+      "specs": [
+        {
+          "label": "平台",
+          "value": "Web、Windows、macOS、Linux、移动端"
+        },
+        {
+          "label": "模式",
+          "value": "文档页面与白板画布可切换"
+        }
+      ],
+      "economicImpact": "为个人和小团队降低笔记工具订阅成本。",
+      "pros": [
+        "免费，数据自主",
+        "社区增长快"
+      ],
+      "considerations": [
+        "集成少于 Notion",
+        "各组件许可不同"
+      ],
+      "industries": [
+        "个人",
+        "教育",
+        "创业"
+      ],
+      "relatedVneLabel": ""
+    },
+    "jitsi-meet-open-video": {
+      "title": "Jitsi Meet（开源视频会议）",
+      "originCountry": "国际（社区）",
+      "priceNote": "免费，Apache-2.0 开源（约 3.04 万 GitHub 星标）；可直接使用 meet.jit.si 或自托管（2026年12月10日核对）",
+      "shortDesc": "基于浏览器的视频会议，无需账号，可安装在自有服务器上。",
+      "tldr": "Jitsi 是学校和机构可自托管的免费视频会议选择。",
+      "highlights": [
+        "无需账号",
+        "自托管",
+        "开源"
+      ],
+      "specs": [
+        {
+          "label": "访问",
+          "value": "浏览器、iOS、Android"
+        },
+        {
+          "label": "加密",
+          "value": "可选端到端加密"
+        }
+      ],
+      "economicImpact": "让组织无需订阅费即可进行在线会议。",
+      "pros": [
+        "完全免费",
+        "可嵌入网站"
+      ],
+      "considerations": [
+        "大型会议需要强大服务器",
+        "AI 功能少于 Zoom"
+      ],
+      "industries": [
+        "教育",
+        "数字政府",
+        "非营利组织"
+      ],
+      "relatedVneLabel": ""
+    },
+    "gitea-self-hosted-git": {
+      "title": "Gitea（轻量自托管 Git 服务）",
+      "originCountry": "国际（社区）",
+      "priceNote": "免费，MIT 开源（约 59.6k GitHub 星标，2026年12月10日核对）",
+      "shortDesc": "用 Go 编写的轻量 Git 服务器，含代码库、拉取请求、议题、Actions CI 和软件包仓库，低配硬件也能运行。",
+      "tldr": "Gitea 适合想要私有 GitHub 但资源有限的小团队或学校。",
+      "highlights": [
+        "Git",
+        "轻量",
+        "内置 CI"
+      ],
+      "specs": [
+        {
+          "label": "语言",
+          "value": "Go，单一可执行文件"
+        },
+        {
+          "label": "CI",
+          "value": "Gitea Actions 兼容 GitHub Actions"
+        }
+      ],
+      "economicImpact": "降低软件团队的代码管理工具成本。",
+      "pros": [
+        "非常轻量",
+        "MIT 许可，便于商用"
+      ],
+      "considerations": [
+        "高级安全功能少于 GitLab",
+        "需自行运维"
+      ],
+      "industries": [
+        "软件",
+        "IT 教育",
+        "中小企业"
+      ],
+      "relatedVneLabel": ""
+    },
+    "aider-terminal-ai-pair": {
+      "title": "Aider（终端中的 AI 结对编程）",
+      "originCountry": "美国",
+      "priceNote": "免费，Apache-2.0（约 5.04 万 GitHub 星标）；模型 API 费用自付（2026年12月10日核对）",
+      "shortDesc": "命令行工具，AI 直接在 Git 仓库中修改代码并为每次修改提交，支持多种模型。",
+      "tldr": "Aider 适合习惯终端、希望掌控每次 AI 提交的开发者。",
+      "highlights": [
+        "终端",
+        "自动提交",
+        "多模型"
+      ],
+      "specs": [
+        {
+          "label": "模型",
+          "value": "Claude、GPT、Gemini、DeepSeek、本地模型"
+        },
+        {
+          "label": "活跃度",
+          "value": "最近代码推送为 2026 年 5 月"
+        }
+      ],
+      "economicImpact": "提升修复缺陷和重构代码的效率。",
+      "pros": [
+        "Git 历史清晰",
+        "开源"
+      ],
+      "considerations": [
+        "自 2026 年 5 月起未更新代码，需关注",
+        "无图形界面"
+      ],
+      "industries": [
+        "软件",
+        "自由职业者",
+        "IT 教育"
+      ],
+      "relatedVneLabel": ""
+    },
+    "continue-open-ai-code-assistant": {
+      "title": "Continue（开源 AI 编程助手）",
+      "originCountry": "美国",
+      "priceNote": "免费，Apache-2.0（约 3.66 万 GitHub 星标）；自选模型并自付费用（2026年12月10日核对）",
+      "shortDesc": "适用于 VS Code 和 JetBrains 的扩展，提供代码补全、聊天和 AI 智能体，可配置为运行本地模型。",
+      "tldr": "Continue 适合希望使用编程助手但不外发代码的企业。",
+      "highlights": [
+        "VS Code",
+        "JetBrains",
+        "本地模型"
+      ],
+      "specs": [
+        {
+          "label": "编辑器",
+          "value": "VS Code、JetBrains"
+        },
+        {
+          "label": "模型",
+          "value": "Ollama、vLLM、商业 API"
+        }
+      ],
+      "economicImpact": "让企业在掌控成本和数据的前提下使用 AI 编程。",
+      "pros": [
+        "可完全内部运行",
+        "配置灵活"
+      ],
+      "considerations": [
+        "质量取决于所选模型",
+        "初始配置耗时"
+      ],
+      "industries": [
+        "软件",
+        "银行",
+        "IT 教育"
+      ],
+      "relatedVneLabel": ""
+    },
+    "zed-high-performance-editor": {
+      "title": "Zed（带 AI 的高性能代码编辑器）",
+      "originCountry": "美国",
+      "priceNote": "Personal 免费（开源，约 9.66 万 GitHub 星标）；Pro 每月 10 美元含 5 美元 token；Business 每席位每月 30 美元（2026年12月10日核对）",
+      "shortDesc": "用 Rust 编写、启动极快的编辑器，支持实时协作编程和 AI 智能体。",
+      "tldr": "Zed 适合想要比 VS Code 更快更轻编辑器的开发者。",
+      "highlights": [
+        "Rust",
+        "实时协作",
+        "AI"
+      ],
+      "specs": [
+        {
+          "label": "平台",
+          "value": "macOS、Linux、Windows"
+        },
+        {
+          "label": "许可",
+          "value": "因组件而异（GPL、AGPL、Apache）"
+        }
+      ],
+      "economicImpact": "凭借高性能和内置 AI 提升效率。",
+      "pros": [
+        "非常快",
+        "免费版可使用自有 API 密钥"
+      ],
+      "considerations": [
+        "扩展少于 VS Code",
+        "AI 超额按 API 价格加 10% 计费"
+      ],
+      "industries": [
+        "软件",
+        "自由职业者",
+        "创业"
+      ],
+      "relatedVneLabel": ""
+    },
+    "appwrite-open-backend": {
+      "title": "Appwrite（开源后端平台）",
+      "originCountry": "以色列",
+      "priceNote": "自托管免费，BSD-3-Clause（约 5.89 万 GitHub 星标）；Appwrite Cloud 见厂商官网（2026年12月10日核对）",
+      "shortDesc": "现成后端，含身份验证、数据库、文件存储、无服务器函数和消息推送，可替代 Firebase。",
+      "tldr": "Appwrite 帮助移动和 Web 团队无需自写后端即可快速上线。",
+      "highlights": [
+        "现成后端",
+        "自托管",
+        "Firebase 替代"
+      ],
+      "specs": [
+        {
+          "label": "服务",
+          "value": "身份验证、数据库、存储、函数、消息"
+        },
+        {
+          "label": "SDK",
+          "value": "Web、Flutter、React Native、iOS、Android"
+        }
+      ],
+      "economicImpact": "缩短初创公司的应用上线时间。",
+      "pros": [
+        "BSD 许可宽松",
+        "SDK 完整"
+      ],
+      "considerations": [
+        "自托管需管理 Docker",
+        "深度使用后迁移困难"
+      ],
+      "industries": [
+        "创业",
+        "软件",
+        "IT 教育"
+      ],
+      "relatedVneLabel": ""
+    },
+    "infisical-secrets-management": {
+      "title": "Infisical（密钥与 API 凭据管理）",
+      "originCountry": "美国",
+      "priceNote": "免费最多 5 个身份；Pro 按年每身份每月 20 美元或按月 23 美元；开源核心（约 3.36 万 GitHub 星标）（2026年12月10日核对）",
+      "shortDesc": "集中存储和分发应用及开发团队的密码、API 密钥和证书，替代分散的 .env 文件。",
+      "tldr": "Infisical 降低 API 密钥泄露风险，这是常见的数据泄露原因。",
+      "highlights": [
+        "密钥管理",
+        "开源",
+        "可自托管"
+      ],
+      "specs": [
+        {
+          "label": "集成",
+          "value": "Kubernetes、GitHub Actions、Vercel、AWS"
+        },
+        {
+          "label": "计费",
+          "value": "按身份计（人或机器）"
+        }
+      ],
+      "economicImpact": "减少凭据泄露造成的经济损失。",
+      "pros": [
+        "免费方案足够小团队",
+        "可自托管"
+      ],
+      "considerations": [
+        "机器身份也计费",
+        "部分功能仅企业版提供"
+      ],
+      "industries": [
+        "软件",
+        "金融科技",
+        "SaaS"
+      ],
+      "relatedVneLabel": ""
+    },
+    "crowdsec-collaborative-ips": {
+      "title": "CrowdSec（众包入侵防御）",
+      "originCountry": "法国",
+      "priceNote": "引擎免费，MIT 开源（约 1.6 万 GitHub 星标）；高级封锁列表和控制台见厂商官网（2026年12月10日核对）",
+      "shortDesc": "读取服务器日志检测暴力破解和漏洞扫描，封锁 IP 并与社区共享恶意 IP。",
+      "tldr": "CrowdSec 是面向 Web 服务器和 VPS 的现代版 Fail2ban。",
+      "highlights": [
+        "IP 封锁",
+        "社区",
+        "开源"
+      ],
+      "specs": [
+        {
+          "label": "处置组件",
+          "value": "Nginx、Cloudflare、iptables、WordPress 等"
+        },
+        {
+          "label": "语言",
+          "value": "Go"
+        }
+      ],
+      "economicImpact": "帮助中小企业以接近零成本降低自动化攻击风险。",
+      "pros": [
+        "免费",
+        "来自大型社区的恶意 IP 数据"
+      ],
+      "considerations": [
+        "需正确配置以避免误封",
+        "不能完全替代 WAF"
+      ],
+      "industries": [
+        "主机",
+        "中小企业",
+        "电子商务"
+      ],
+      "relatedVneLabel": ""
+    },
+    "apache-airflow-orchestration": {
+      "title": "Apache Airflow（数据管道编排）",
+      "originCountry": "国际（社区）",
+      "priceNote": "免费，Apache-2.0 开源（约 47.9k GitHub 星标，2026年12月10日核对）",
+      "shortDesc": "用 Python 编写的数据工作流调度和监控工具，是 ETL 和定期模型训练的常用标准。",
+      "tldr": "Airflow 是每位数据工程师都应掌握的基础工具。",
+      "highlights": [
+        "ETL",
+        "Python",
+        "调度"
+      ],
+      "specs": [
+        {
+          "label": "工作流",
+          "value": "用 Python 编写的 DAG"
+        },
+        {
+          "label": "托管版",
+          "value": "AWS MWAA、Google Cloud Composer、Astronomer"
+        }
+      ],
+      "economicImpact": "自动化报表和数据处理，减少手工操作。",
+      "pros": [
+        "行业标准",
+        "现成连接器丰富"
+      ],
+      "considerations": [
+        "大规模运维复杂",
+        "不适合实时流处理"
+      ],
+      "industries": [
+        "数据与分析",
+        "银行",
+        "电子商务"
+      ],
+      "relatedVneLabel": ""
+    },
+    "umami-privacy-web-analytics": {
+      "title": "Umami（注重隐私的网站分析）",
+      "originCountry": "美国",
+      "priceNote": "自托管免费，MIT（约 4.07 万 GitHub 星标）；Umami Cloud 见厂商官网（2026年12月10日核对）",
+      "shortDesc": "轻量级 Google Analytics 替代方案，不使用 Cookie，数据保存在自有服务器。",
+      "tldr": "Umami 适合希望统计流量又不想用复杂 Cookie 横幅的网站。",
+      "highlights": [
+        "无 Cookie",
+        "自托管",
+        "MIT"
+      ],
+      "specs": [
+        {
+          "label": "数据库",
+          "value": "PostgreSQL 或 MySQL"
+        },
+        {
+          "label": "脚本",
+          "value": "小于 2 KB，几乎不影响页面"
+        }
+      ],
+      "economicImpact": "有助于遵守越南第 13/2023 号法令等个人数据保护规定。",
+      "pros": [
+        "界面简洁",
+        "轻量"
+      ],
+      "considerations": [
+        "深度分析功能少于 GA4",
+        "需自行运维服务器"
+      ],
+      "industries": [
+        "媒体",
+        "电子商务",
+        "教育"
+      ],
+      "relatedVneLabel": ""
+    },
+    "plausible-analytics": {
+      "title": "Plausible Analytics（轻量无 Cookie 网站分析）",
+      "originCountry": "爱沙尼亚",
+      "priceNote": "云版按页面浏览量计价，试用 30 天（价格见 plausible.io）；自托管社区版 AGPL-3.0（约 3.01 万 GitHub 星标）（2026年12月10日核对）",
+      "shortDesc": "轻量无 Cookie 的网站分析工具，服务器位于欧盟，并提供自托管版。",
+      "tldr": "Plausible 适合需要简洁、符合 GDPR 统计数据的网站。",
+      "highlights": [
+        "无 Cookie",
+        "GDPR",
+        "欧盟托管"
+      ],
+      "specs": [
+        {
+          "label": "方案",
+          "value": "Starter、Growth、Business、Enterprise"
+        },
+        {
+          "label": "计费",
+          "value": "按年付费赠送 2 个月"
+        }
+      ],
+      "economicImpact": "降低网站统计中的个人数据法律风险。",
+      "pros": [
+        "易读",
+        "无需 Cookie 横幅"
+      ],
+      "considerations": [
+        "云版按流量付费",
+        "自托管版功能较少"
+      ],
+      "industries": [
+        "媒体",
+        "SaaS",
+        "教育"
+      ],
+      "relatedVneLabel": ""
+    },
+    "uptime-kuma-monitoring": {
+      "title": "Uptime Kuma（自托管服务可用性监控）",
+      "originCountry": "国际（社区）",
+      "priceNote": "免费，MIT 开源（约 95.4k GitHub 星标，2026年12月10日核对）",
+      "shortDesc": "监控网站、API 和端口是否在线，可通过 Telegram、邮件、Slack 等 90 多种渠道告警。",
+      "tldr": "Uptime Kuma 是免费易装的工具，让你在客户反馈前就知道网站宕机。",
+      "highlights": [
+        "监控",
+        "告警",
+        "状态页"
+      ],
+      "specs": [
+        {
+          "label": "检测类型",
+          "value": "HTTP(S)、TCP、Ping、DNS、Docker"
+        },
+        {
+          "label": "安装",
+          "value": "一条 Docker 命令"
+        }
+      ],
+      "economicImpact": "减少服务中断时间和收入损失。",
+      "pros": [
+        "安装非常简单",
+        "界面美观"
+      ],
+      "considerations": [
+        "仅从一个位置监控",
+        "不能替代完整性能监控体系"
+      ],
+      "industries": [
+        "主机",
+        "中小企业",
+        "软件"
+      ],
+      "relatedVneLabel": ""
+    },
+    "saleor-headless-commerce": {
+      "title": "Saleor（GraphQL 无头电商）",
+      "originCountry": "波兰",
+      "priceNote": "自托管免费，BSD-3-Clause（约 2.36 万 GitHub 星标）；Saleor Cloud 见厂商官网（2026年12月10日核对）",
+      "shortDesc": "用 Python 编写的无头电商平台，提供 GraphQL API，支持多渠道、多仓库和多币种。",
+      "tldr": "Saleor 适合用 Python 构建高性能商店的技术团队。",
+      "highlights": [
+        "GraphQL",
+        "无头架构",
+        "Python"
+      ],
+      "specs": [
+        {
+          "label": "技术栈",
+          "value": "Python/Django、GraphQL、PostgreSQL"
+        },
+        {
+          "label": "渠道",
+          "value": "多渠道、多仓库、多币种"
+        }
+      ],
+      "economicImpact": "让企业拥有不依赖订阅的电商平台。",
+      "pros": [
+        "现代 GraphQL API",
+        "BSD 许可"
+      ],
+      "considerations": [
+        "需自行构建店面",
+        "越南支付需自行集成"
+      ],
+      "industries": [
+        "电子商务",
+        "时尚",
+        "B2B"
+      ],
+      "relatedVneLabel": ""
+    },
+    "prestashop-open-ecommerce": {
+      "title": "PrestaShop（开源在线商店软件）",
+      "originCountry": "法国",
+      "priceNote": "免费，OSL-3.0 开源（约 9.3k GitHub 星标）；模块和主机另行收费（2026年12月10日核对）",
+      "shortDesc": "历史悠久的 PHP 在线商店软件，在欧洲很强，拥有庞大的模块和主题市场。",
+      "tldr": "对于不使用 WordPress 的用户，PrestaShop 是 WooCommerce 的替代选择。",
+      "highlights": [
+        "PHP",
+        "开源",
+        "模块"
+      ],
+      "specs": [
+        {
+          "label": "技术栈",
+          "value": "PHP（Symfony）、MySQL"
+        },
+        {
+          "label": "市场",
+          "value": "PrestaShop Addons"
+        }
+      ],
+      "economicImpact": "帮助中小企业以较低软件成本开设网店。",
+      "pros": [
+        "开箱即用的完整销售功能",
+        "多语言"
+      ],
+      "considerations": [
+        "付费模块累积",
+        "越南社区小于 WooCommerce"
+      ],
+      "industries": [
+        "电子商务",
+        "零售",
+        "中小企业"
+      ],
+      "relatedVneLabel": ""
+    },
+    "openlca-life-cycle-assessment": {
+      "title": "openLCA（产品生命周期评估软件）",
+      "originCountry": "德国",
+      "priceNote": "软件免费，MPL-2.0；部分清单数据库（如 ecoinvent）需单独购买（2026年12月10日核对）",
+      "shortDesc": "采用生命周期评估（LCA）方法计算产品碳足迹和环境影响的软件。",
+      "tldr": "openLCA 帮助出口企业为欧盟市场准备产品排放数据。",
+      "highlights": [
+        "生命周期评估",
+        "碳足迹",
+        "开源"
+      ],
+      "specs": [
+        {
+          "label": "标准",
+          "value": "支持 ISO 14040/14044 计算"
+        },
+        {
+          "label": "数据",
+          "value": "Nexus：免费和付费数据集"
+        }
+      ],
+      "economicImpact": "支持满足欧盟 CBAM 和数字产品护照要求。",
+      "pros": [
+        "软件免费",
+        "学术界广泛使用"
+      ],
+      "considerations": [
+        "需要 LCA 专业知识",
+        "高质量数据通常收费"
+      ],
+      "industries": [
+        "出口",
+        "制造业",
+        "科研"
+      ],
+      "relatedVneLabel": ""
+    },
+    "cloud-carbon-footprint-tool": {
+      "title": "Cloud Carbon Footprint（云基础设施排放测量）",
+      "originCountry": "国际（社区）",
+      "priceNote": "免费，Apache-2.0 开源（约 1.1k GitHub 星标，2026年12月10日核对）",
+      "shortDesc": "根据 AWS、Google Cloud 和 Azure 账单数据估算能耗和二氧化碳排放，并给出减排建议。",
+      "tldr": "它帮助 IT 团队将云排放纳入范围三报告。",
+      "highlights": [
+        "云排放",
+        "范围三",
+        "开源"
+      ],
+      "specs": [
+        {
+          "label": "数据来源",
+          "value": "AWS、GCP、Azure 成本与使用数据"
+        },
+        {
+          "label": "活跃度",
+          "value": "最近代码推送为 2026 年 4 月"
+        }
+      ],
+      "economicImpact": "帮助数字企业测量并减少基础设施排放。",
+      "pros": [
+        "免费",
+        "计算方法公开"
+      ],
+      "considerations": [
+        "仅为估算",
+        "社区较小，更新放缓"
+      ],
+      "industries": [
+        "软件",
+        "ESG",
+        "云计算"
+      ],
+      "relatedVneLabel": ""
+    },
+    "electricity-maps-grid-carbon-api": {
+      "title": "Electricity Maps（电网碳强度数据）",
+      "originCountry": "丹麦",
+      "priceNote": "API 按信号年度计费，每个 4,500 至 6,000 欧元/年（如碳强度 6,000 欧元/年）；试用 14 天；初创企业最高优惠 50%（2026年12月10日核对）",
+      "shortDesc": "提供多国电网电源结构和碳强度的逐小时数据，有免费地图和付费 API。",
+      "tldr": "这些数据可帮助在电网更清洁时运行高耗电任务。",
+      "highlights": [
+        "碳强度",
+        "API",
+        "逐小时"
+      ],
+      "specs": [
+        {
+          "label": "套餐",
+          "value": "全部电网信号 18,000 欧元/年；可持续套餐 12,000 欧元/年"
+        },
+        {
+          "label": "免费",
+          "value": "公开在线地图"
+        }
+      ],
+      "economicImpact": "支持更精确的按地点和时间计算范围二排放。",
+      "pros": [
+        "逐小时详细数据",
+        "免费地图可用于教学"
+      ],
+      "considerations": [
+        "API 价格对中小企业偏高",
+        "需确认越南数据覆盖"
+      ],
+      "industries": [
+        "能源",
+        "ESG",
+        "数据中心"
+      ],
+      "relatedVneLabel": ""
+    },
+    "anki-spaced-repetition": {
+      "title": "Anki（间隔重复记忆卡）",
+      "originCountry": "澳大利亚",
+      "priceNote": "桌面和 Android 免费，AGPL-3.0 开源（约 3.34 万 GitHub 星标）；iOS 应用一次性付费（2026年12月10日核对）",
+      "shortDesc": "采用间隔重复算法（FSRS）在即将遗忘时复习的记忆卡应用，深受医学和语言学习者欢迎。",
+      "tldr": "Anki 是高效的免费自学工具，拥有庞大的共享卡组社区。",
+      "highlights": [
+        "间隔重复",
+        "FSRS",
+        "免费"
+      ],
+      "specs": [
+        {
+          "label": "平台",
+          "value": "Windows、macOS、Linux、Android、iOS、Web"
+        },
+        {
+          "label": "同步",
+          "value": "AnkiWeb 免费同步"
+        }
+      ],
+      "economicImpact": "帮助学习者用更少复习时间记得更久。",
+      "pros": [
+        "记忆方法有研究支持",
+        "共享卡组社区庞大"
+      ],
+      "considerations": [
+        "新手界面较难",
+        "制作卡片耗时"
+      ],
+      "industries": [
+        "大学",
+        "语言学习",
+        "医学"
+      ],
+      "relatedVneLabel": ""
+    },
+    "ikea-dirigera-matter-hub": {
+      "title": "宜家 DIRIGERA（支持 Matter 的智能家居中枢）",
+      "originCountry": "瑞典",
+      "priceNote": "美国宜家 139.99 美元（2026年12月10日核对）",
+      "shortDesc": "用于宜家灯具、窗帘和传感器的中枢，可作为 Matter 桥接器和控制器，兼容 Alexa、Apple Home 和 Google Home。",
+      "tldr": "DIRIGERA 适合拥有大量宜家设备、希望实惠实现自动化的家庭。",
+      "highlights": [
+        "Matter",
+        "宜家",
+        "有线连接"
+      ],
+      "specs": [
+        {
+          "label": "Matter",
+          "value": "Matter 桥接器和控制器"
+        },
+        {
+          "label": "连接",
+          "value": "网线连接路由器，需要 Wi-Fi"
+        }
+      ],
+      "economicImpact": "借助低价宜家设备降低智能家居入门成本。",
+      "pros": [
+        "配套设备便宜",
+        "宜家在越南设有门店"
+      ],
+      "considerations": [
+        "越南价格可能与美国不同",
+        "主要针对宜家设备优化"
+      ],
+      "industries": [
+        "家庭",
+        "出租公寓",
+        "小型办公室"
+      ],
+      "relatedVneLabel": ""
+    },
+    "shelly-1-gen4-smart-relay": {
+      "title": "Shelly 1 Gen4（多协议墙内智能继电器）",
+      "originCountry": "保加利亚",
+      "priceNote": "官方商店 19.90 欧元（含增值税）；两件装 38.90 欧元（2026年12月10日核对）",
+      "shortDesc": "安装在现有开关后的小型继电器，可远程控制灯具、水泵或大门，支持 Wi-Fi、蓝牙、Zigbee 并通过 Matter 认证。",
+      "tldr": "Shelly 无需更换设备即可让普通开关变智能。",
+      "highlights": [
+        "Matter",
+        "Zigbee",
+        "墙内安装"
+      ],
+      "specs": [
+        {
+          "label": "额定",
+          "value": "16 安 / 240 伏交流，干接点"
+        },
+        {
+          "label": "协议",
+          "value": "Wi-Fi、蓝牙、Zigbee；Matter 认证"
+        }
+      ],
+      "economicImpact": "以极低成本实现照明和水泵自动化。",
+      "pros": [
+        "价格极低",
+        "本地运行，提供开放 API"
+      ],
+      "considerations": [
+        "需电工安全安装",
+        "官网单件缺货"
+      ],
+      "industries": [
+        "家庭",
+        "城市农业",
+        "小型办公室"
       ],
       "relatedVneLabel": ""
     }

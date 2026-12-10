@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-10T05:58:14.529Z",
-  "count": 270,
+  "generatedAt": "2026-12-10T07:58:10.505Z",
+  "count": 298,
   "marketplace_faqs": [
     {
       "q": "Sàn Công nghệ VNEconomics có bán hàng trực tiếp hay thu phí trung gian không?",
@@ -5297,7 +5297,7 @@
     {
       "slug": "base-vn-enterprise-saas",
       "division": "solution",
-      "categorySlug": "digital-twin-rpa-erp",
+      "categorySlug": "collaboration-productivity",
       "titleVi": "Base.vn (Nền tảng Quản trị Vận hành & Nhân sự Doanh nghiệp Việt Nam)",
       "titleEn": "Base.vn (Vietnamese Enterprise Operations & HRM SaaS Suite)",
       "vendor": "Base.vn (FPT)",
@@ -9405,6 +9405,958 @@
         {
           "label": "Tích hợp",
           "value": "Thiết bị IoT, cảm biến, drone"
+        }
+      ]
+    },
+    {
+      "slug": "notion-connected-workspace",
+      "division": "solution",
+      "categorySlug": "collaboration-productivity",
+      "titleVi": "Notion (Không gian làm việc ghi chú, tài liệu và dự án)",
+      "titleEn": "Notion (Connected Workspace for Docs & Projects)",
+      "vendor": "Notion Labs",
+      "releaseYear": "2016–2026",
+      "priceNoteVi": "Free $0; Plus $10/seat/tháng; Business $20/seat/tháng; Enterprise báo giá; trả năm rẻ hơn tới 20% (kiểm tra 10/12/2026)",
+      "shortDescVi": "Công cụ gom ghi chú, wiki, cơ sở dữ liệu, quản lý dự án và trợ lý AI vào một không gian chung cho nhóm.",
+      "tldrVi": "Notion hợp với nhóm nhỏ và vừa muốn một nơi duy nhất cho tài liệu và việc cần làm.",
+      "economicImpactVi": "Giảm thời gian tìm tài liệu và họp cập nhật tiến độ.",
+      "prosVi": [
+        "Linh hoạt, nhiều mẫu",
+        "Có tiếng Việt cộng đồng làm mẫu nhiều"
+      ],
+      "considerationsVi": [
+        "Dữ liệu lưu trên đám mây nước ngoài",
+        "Cơ sở dữ liệu lớn có thể chậm"
+      ],
+      "referenceUrl": "https://www.notion.com/",
+      "referenceDomain": "notion.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Gói miễn phí",
+          "value": "Cho cá nhân, lưu trữ tệp giới hạn, lịch sử 7 ngày"
+        },
+        {
+          "label": "Tích hợp",
+          "value": "Slack, Google Drive, GitHub, Jira..."
+        }
+      ]
+    },
+    {
+      "slug": "slack-team-messaging",
+      "division": "solution",
+      "categorySlug": "collaboration-productivity",
+      "titleVi": "Slack (Nhắn tin nhóm và kênh làm việc)",
+      "titleEn": "Slack (Team Messaging & Channels)",
+      "vendor": "Salesforce",
+      "releaseYear": "2013–2026",
+      "priceNoteVi": "Free $0 (lịch sử 90 ngày); Pro $8.75/người/tháng; Business+ $18/người/tháng (trả tháng); Enterprise+ liên hệ (kiểm tra 10/12/2026)",
+      "shortDescVi": "Ứng dụng nhắn tin theo kênh cho doanh nghiệp, có gọi thoại, huddle, quy trình tự động và tích hợp hàng nghìn ứng dụng.",
+      "tldrVi": "Slack phổ biến với đội công nghệ và công ty làm việc với đối tác quốc tế.",
+      "economicImpactVi": "Giảm email nội bộ, tăng tốc phối hợp giữa các nhóm.",
+      "prosVi": [
+        "Tích hợp rất nhiều ứng dụng",
+        "Tìm kiếm tin nhắn tốt"
+      ],
+      "considerationsVi": [
+        "Gói miễn phí chỉ giữ 90 ngày lịch sử",
+        "Ở Việt Nam người dùng quen Zalo hơn"
+      ],
+      "referenceUrl": "https://slack.com/",
+      "referenceDomain": "slack.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Gói miễn phí",
+          "value": "Lịch sử 90 ngày, 10 tích hợp, gọi 1:1"
+        },
+        {
+          "label": "Hệ sinh thái",
+          "value": "Kết nối Salesforce, Google, Microsoft"
+        }
+      ]
+    },
+    {
+      "slug": "lark-suite-all-in-one",
+      "division": "solution",
+      "categorySlug": "collaboration-productivity",
+      "titleVi": "Lark (Bộ cộng tác trọn gói của ByteDance)",
+      "titleEn": "Lark (ByteDance All-in-One Collaboration Suite)",
+      "vendor": "Lark Technologies (ByteDance)",
+      "releaseYear": "2019–2026",
+      "priceNoteVi": "Có gói miễn phí; giá các gói trả phí chưa xác minh (trang giá tải bằng JavaScript), xem larksuite.com (kiểm tra 10/12/2026)",
+      "shortDescVi": "Bộ gom chat, họp video, tài liệu, bảng tính Base, lịch, phê duyệt và quản lý nhân sự trong một ứng dụng.",
+      "tldrVi": "Lark được nhiều doanh nghiệp Việt chọn vì gom nhiều công cụ vào một và có tiếng Việt.",
+      "economicImpactVi": "Giảm chi phí mua nhiều công cụ rời rạc cho SME.",
+      "prosVi": [
+        "Nhiều tính năng trong một ứng dụng",
+        "Base mạnh cho quản lý dữ liệu nhẹ"
+      ],
+      "considerationsVi": [
+        "Giá trả phí cần hỏi lại khi mua",
+        "Cần đánh giá chính sách dữ liệu với yêu cầu nội bộ"
+      ],
+      "referenceUrl": "https://www.larksuite.com/",
+      "referenceDomain": "larksuite.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Thành phần",
+          "value": "Chat, Meetings, Docs, Base, Calendar, Approval"
+        },
+        {
+          "label": "Ngôn ngữ",
+          "value": "Có tiếng Việt"
+        }
+      ]
+    },
+    {
+      "slug": "google-workspace-business",
+      "division": "solution",
+      "categorySlug": "collaboration-productivity",
+      "titleVi": "Google Workspace (Gmail, Drive, Meet cho doanh nghiệp)",
+      "titleEn": "Google Workspace (Gmail, Drive, Meet for Business)",
+      "vendor": "Google",
+      "releaseYear": "2006–2026",
+      "priceNoteVi": "Business Starter $7, Standard $14, Plus $22 /người/tháng (cam kết 1 năm); có ưu đãi cho khách mới, dùng thử 14 ngày (kiểm tra 10/12/2026)",
+      "shortDescVi": "Bộ ứng dụng văn phòng đám mây gồm email tên miền riêng, Drive, Docs, Sheets, Meet và trợ lý Gemini.",
+      "tldrVi": "Workspace là lựa chọn phổ biến cho doanh nghiệp và trường học cần email tên miền riêng.",
+      "economicImpactVi": "Giúp doanh nghiệp làm việc từ xa và giảm chi phí máy chủ email.",
+      "prosVi": [
+        "Quen thuộc với người dùng",
+        "Ổn định, ít phải quản trị"
+      ],
+      "considerationsVi": [
+        "Giá theo đầu người tăng nhanh khi công ty lớn",
+        "Ưu đãi khách mới có thời hạn"
+      ],
+      "referenceUrl": "https://workspace.google.com/",
+      "referenceDomain": "workspace.google.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Lưu trữ",
+          "value": "Starter 30 GB, Standard 2 TB, Plus 5 TB mỗi người"
+        },
+        {
+          "label": "Họp",
+          "value": "Google Meet tới 100–500 người tùy gói"
+        }
+      ]
+    },
+    {
+      "slug": "zoom-workplace-pro",
+      "division": "solution",
+      "categorySlug": "collaboration-productivity",
+      "titleVi": "Zoom Workplace (Họp video và cộng tác)",
+      "titleEn": "Zoom Workplace (Video Meetings & Collaboration)",
+      "vendor": "Zoom Communications",
+      "releaseYear": "2011–2026",
+      "priceNoteVi": "Basic miễn phí (họp nhóm 40 phút); Pro $15.99/người/tháng nếu trả tháng (kiểm tra 10/12/2026)",
+      "shortDescVi": "Nền tảng họp trực tuyến kèm chat, bảng trắng, tài liệu và trợ lý AI Companion tóm tắt cuộc họp.",
+      "tldrVi": "Zoom vẫn là chuẩn quen thuộc cho hội thảo, lớp học trực tuyến và họp với đối tác.",
+      "economicImpactVi": "Giảm chi phí đi lại cho họp và đào tạo.",
+      "prosVi": [
+        "Chất lượng gọi ổn định",
+        "Người dùng quen thuộc"
+      ],
+      "considerationsVi": [
+        "Bản miễn phí giới hạn 40 phút",
+        "Trùng chức năng nếu đã có Google Meet hoặc Teams"
+      ],
+      "referenceUrl": "https://www.zoom.com/",
+      "referenceDomain": "zoom.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Gói miễn phí",
+          "value": "Họp nhóm tối đa 40 phút, không có AI Companion"
+        },
+        {
+          "label": "Nền tảng",
+          "value": "Windows, macOS, iOS, Android, trình duyệt"
+        }
+      ]
+    },
+    {
+      "slug": "mattermost-secure-collaboration",
+      "division": "solution",
+      "categorySlug": "collaboration-productivity",
+      "titleVi": "Mattermost (Nhắn tin nhóm tự host bảo mật cao)",
+      "titleEn": "Mattermost (Self-Hosted Secure Team Messaging)",
+      "vendor": "Mattermost, Inc.",
+      "releaseYear": "2015–2026",
+      "priceNoteVi": "Bản mã nguồn mở tự host miễn phí (giấy phép theo từng thành phần, ~39.8k sao GitHub); bản doanh nghiệp: xem trang hãng (kiểm tra 10/12/2026)",
+      "shortDescVi": "Nền tảng chat kiểu Slack có thể cài trên máy chủ riêng, dùng nhiều trong quốc phòng, ngân hàng và cơ quan cần giữ dữ liệu nội bộ.",
+      "tldrVi": "Mattermost hợp với tổ chức không được đưa trao đổi nội bộ lên đám mây nước ngoài.",
+      "economicImpactVi": "Giúp cơ quan và doanh nghiệp tuân thủ yêu cầu lưu trữ dữ liệu trong nước.",
+      "prosVi": [
+        "Toàn quyền dữ liệu",
+        "Hợp môi trường mạng kín"
+      ],
+      "considerationsVi": [
+        "Phải tự vận hành và cập nhật",
+        "Một số tính năng chỉ có ở bản trả phí"
+      ],
+      "referenceUrl": "https://github.com/mattermost/mattermost",
+      "referenceDomain": "github.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Triển khai",
+          "value": "Docker, Kubernetes, máy chủ riêng"
+        },
+        {
+          "label": "Tính năng",
+          "value": "Kênh, gọi, playbook xử lý sự cố, tích hợp DevOps"
+        }
+      ]
+    },
+    {
+      "slug": "nextcloud-self-hosted-cloud",
+      "division": "solution",
+      "categorySlug": "collaboration-productivity",
+      "titleVi": "Nextcloud (Đám mây lưu trữ và cộng tác tự host)",
+      "titleEn": "Nextcloud (Self-Hosted Cloud Storage & Collaboration)",
+      "vendor": "Nextcloud GmbH",
+      "releaseYear": "2016–2026",
+      "priceNoteVi": "Miễn phí, mã nguồn mở AGPL-3.0 (~37.8k sao GitHub); gói hỗ trợ doanh nghiệp: liên hệ hãng (kiểm tra 10/12/2026)",
+      "shortDescVi": "Thay thế Google Drive/Dropbox chạy trên máy chủ riêng, kèm lịch, danh bạ, soạn thảo tài liệu và họp video Talk.",
+      "tldrVi": "Nextcloud hợp với trường học, cơ quan muốn lưu tài liệu trên hạ tầng của mình.",
+      "economicImpactVi": "Giảm chi phí lưu trữ đám mây theo đầu người và giữ chủ quyền dữ liệu.",
+      "prosVi": [
+        "Không phí bản quyền",
+        "Kho ứng dụng mở rộng lớn"
+      ],
+      "considerationsVi": [
+        "Hiệu năng phụ thuộc cấu hình máy chủ",
+        "Cần sao lưu và bảo mật bài bản"
+      ],
+      "referenceUrl": "https://nextcloud.com/",
+      "referenceDomain": "nextcloud.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Ứng dụng",
+          "value": "Files, Talk, Calendar, Office (Collabora/OnlyOffice)"
+        },
+        {
+          "label": "Máy khách",
+          "value": "Windows, macOS, Linux, iOS, Android"
+        }
+      ]
+    },
+    {
+      "slug": "affine-open-source-workspace",
+      "division": "solution",
+      "categorySlug": "collaboration-productivity",
+      "titleVi": "AFFiNE (Không gian ghi chú và bảng trắng mã nguồn mở)",
+      "titleEn": "AFFiNE (Open-Source Notes & Whiteboard Workspace)",
+      "vendor": "Toeverything",
+      "releaseYear": "2022–2026",
+      "priceNoteVi": "Bản cộng đồng miễn phí, tự host được (giấy phép theo từng thành phần, ~82.7k sao GitHub); bản đám mây trả phí: xem trang hãng (kiểm tra 10/12/2026)",
+      "shortDescVi": "Ứng dụng kết hợp tài liệu, bảng trắng và cơ sở dữ liệu, ưu tiên lưu cục bộ, là lựa chọn mở thay cho Notion và Miro.",
+      "tldrVi": "AFFiNE hợp với người muốn công cụ kiểu Notion nhưng giữ dữ liệu trên máy mình.",
+      "economicImpactVi": "Giảm chi phí thuê bao công cụ ghi chú cho cá nhân và nhóm nhỏ.",
+      "prosVi": [
+        "Miễn phí, dữ liệu do mình giữ",
+        "Cộng đồng phát triển nhanh"
+      ],
+      "considerationsVi": [
+        "Còn non hơn Notion về tích hợp",
+        "Giấy phép khác nhau giữa các thành phần"
+      ],
+      "referenceUrl": "https://github.com/toeverything/AFFiNE",
+      "referenceDomain": "github.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Nền tảng",
+          "value": "Web, Windows, macOS, Linux, di động"
+        },
+        {
+          "label": "Chế độ",
+          "value": "Trang tài liệu và canvas bảng trắng chuyển qua lại"
+        }
+      ]
+    },
+    {
+      "slug": "jitsi-meet-open-video",
+      "division": "solution",
+      "categorySlug": "collaboration-productivity",
+      "titleVi": "Jitsi Meet (Họp video mã nguồn mở)",
+      "titleEn": "Jitsi Meet (Open-Source Video Meetings)",
+      "vendor": "8x8 / cộng đồng Jitsi",
+      "releaseYear": "2013–2026",
+      "priceNoteVi": "Miễn phí, mã nguồn mở Apache-2.0 (~30.4k sao GitHub); dùng ngay tại meet.jit.si hoặc tự host (kiểm tra 10/12/2026)",
+      "shortDescVi": "Phần mềm họp video chạy trên trình duyệt, không cần tài khoản, có thể cài trên máy chủ riêng.",
+      "tldrVi": "Jitsi là lựa chọn họp video miễn phí, tự host được cho trường học và cơ quan.",
+      "economicImpactVi": "Giúp tổ chức họp trực tuyến không tốn phí thuê bao.",
+      "prosVi": [
+        "Miễn phí hoàn toàn",
+        "Nhúng được vào website"
+      ],
+      "considerationsVi": [
+        "Họp đông người cần máy chủ mạnh",
+        "Ít tính năng AI hơn Zoom"
+      ],
+      "referenceUrl": "https://github.com/jitsi/jitsi-meet",
+      "referenceDomain": "github.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Truy cập",
+          "value": "Trình duyệt, iOS, Android"
+        },
+        {
+          "label": "Mã hóa",
+          "value": "Có tùy chọn mã hóa đầu cuối"
+        }
+      ]
+    },
+    {
+      "slug": "gitea-self-hosted-git",
+      "division": "solution",
+      "categorySlug": "ai-dev-tools",
+      "titleVi": "Gitea (Máy chủ Git tự host nhẹ)",
+      "titleEn": "Gitea (Lightweight Self-Hosted Git)",
+      "vendor": "Cộng đồng Gitea / CommitGo",
+      "releaseYear": "2016–2026",
+      "priceNoteVi": "Miễn phí, mã nguồn mở MIT (~59.6k sao GitHub, kiểm tra 10/12/2026)",
+      "shortDescVi": "Máy chủ Git viết bằng Go, nhẹ, có kho mã, pull request, issue, CI (Actions) và kho gói, chạy được trên máy cấu hình thấp.",
+      "tldrVi": "Gitea hợp với đội nhỏ hoặc trường học muốn GitHub riêng mà không tốn nhiều tài nguyên.",
+      "economicImpactVi": "Giảm chi phí công cụ quản lý mã nguồn cho đội phần mềm.",
+      "prosVi": [
+        "Rất nhẹ",
+        "MIT, dễ dùng thương mại"
+      ],
+      "considerationsVi": [
+        "Ít tính năng bảo mật nâng cao hơn GitLab",
+        "Tự vận hành"
+      ],
+      "referenceUrl": "https://github.com/go-gitea/gitea",
+      "referenceDomain": "github.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Ngôn ngữ",
+          "value": "Go, một tệp chạy"
+        },
+        {
+          "label": "CI",
+          "value": "Gitea Actions tương thích GitHub Actions"
+        }
+      ]
+    },
+    {
+      "slug": "aider-terminal-ai-pair",
+      "division": "solution",
+      "categorySlug": "ai-dev-tools",
+      "titleVi": "Aider (Lập trình cặp với AI trong terminal)",
+      "titleEn": "Aider (AI Pair Programming in the Terminal)",
+      "vendor": "Aider-AI (Paul Gauthier)",
+      "releaseYear": "2023–2026",
+      "priceNoteVi": "Miễn phí, Apache-2.0 (~50.4k sao GitHub); tự trả phí API mô hình (kiểm tra 10/12/2026)",
+      "shortDescVi": "Công cụ dòng lệnh để AI sửa mã trực tiếp trong kho Git, tự tạo commit cho từng thay đổi, dùng được nhiều mô hình.",
+      "tldrVi": "Aider hợp với lập trình viên quen terminal muốn kiểm soát từng commit của AI.",
+      "economicImpactVi": "Tăng năng suất sửa lỗi và tái cấu trúc mã.",
+      "prosVi": [
+        "Lịch sử Git rõ ràng",
+        "Mã nguồn mở"
+      ],
+      "considerationsVi": [
+        "Mã chưa được cập nhật từ 05/2026, cần theo dõi",
+        "Không có giao diện đồ họa"
+      ],
+      "referenceUrl": "https://github.com/Aider-AI/aider",
+      "referenceDomain": "github.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Mô hình",
+          "value": "Claude, GPT, Gemini, DeepSeek, mô hình cục bộ"
+        },
+        {
+          "label": "Hoạt động",
+          "value": "Lần cập nhật mã gần nhất 05/2026"
+        }
+      ]
+    },
+    {
+      "slug": "continue-open-ai-code-assistant",
+      "division": "solution",
+      "categorySlug": "ai-dev-tools",
+      "titleVi": "Continue (Trợ lý lập trình AI mã nguồn mở)",
+      "titleEn": "Continue (Open-Source AI Code Assistant)",
+      "vendor": "Continue Dev, Inc.",
+      "releaseYear": "2023–2026",
+      "priceNoteVi": "Miễn phí, Apache-2.0 (~36.6k sao GitHub); tự chọn và trả phí mô hình (kiểm tra 10/12/2026)",
+      "shortDescVi": "Tiện ích VS Code và JetBrains cho gợi ý mã, chat và tác tử AI, cấu hình được để chạy mô hình cục bộ.",
+      "tldrVi": "Continue hợp với doanh nghiệp muốn trợ lý lập trình nhưng không gửi mã ra ngoài.",
+      "economicImpactVi": "Cho phép dùng AI lập trình với chi phí và dữ liệu do doanh nghiệp kiểm soát.",
+      "prosVi": [
+        "Dùng được hoàn toàn nội bộ",
+        "Cấu hình linh hoạt"
+      ],
+      "considerationsVi": [
+        "Chất lượng phụ thuộc mô hình chọn",
+        "Cấu hình ban đầu mất thời gian"
+      ],
+      "referenceUrl": "https://github.com/continuedev/continue",
+      "referenceDomain": "github.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Trình soạn thảo",
+          "value": "VS Code, JetBrains"
+        },
+        {
+          "label": "Mô hình",
+          "value": "Ollama, vLLM, API thương mại"
+        }
+      ]
+    },
+    {
+      "slug": "zed-high-performance-editor",
+      "division": "solution",
+      "categorySlug": "ai-dev-tools",
+      "titleVi": "Zed (Trình soạn thảo mã tốc độ cao có AI)",
+      "titleEn": "Zed (High-Performance Code Editor with AI)",
+      "vendor": "Zed Industries",
+      "releaseYear": "2023–2026",
+      "priceNoteVi": "Personal miễn phí (mã nguồn mở, ~96.6k sao GitHub); Pro $10/tháng gồm $5 token; Business $30/seat/tháng (kiểm tra 10/12/2026)",
+      "shortDescVi": "Trình soạn thảo viết bằng Rust, mở rất nhanh, hỗ trợ lập trình cộng tác thời gian thực và tác tử AI.",
+      "tldrVi": "Zed hợp với lập trình viên muốn trình soạn thảo nhanh, nhẹ hơn VS Code.",
+      "economicImpactVi": "Tăng năng suất nhờ hiệu năng cao và AI tích hợp.",
+      "prosVi": [
+        "Rất nhanh",
+        "Dùng khóa API riêng ở bản miễn phí"
+      ],
+      "considerationsVi": [
+        "Kho tiện ích ít hơn VS Code",
+        "Phí AI vượt mức tính theo giá API +10%"
+      ],
+      "referenceUrl": "https://zed.dev/",
+      "referenceDomain": "zed.dev",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Nền tảng",
+          "value": "macOS, Linux, Windows"
+        },
+        {
+          "label": "Giấy phép",
+          "value": "Theo từng thành phần (GPL, AGPL, Apache)"
+        }
+      ]
+    },
+    {
+      "slug": "appwrite-open-backend",
+      "division": "solution",
+      "categorySlug": "ai-dev-tools",
+      "titleVi": "Appwrite (Nền tảng backend mã nguồn mở)",
+      "titleEn": "Appwrite (Open-Source Backend Platform)",
+      "vendor": "Appwrite",
+      "releaseYear": "2019–2026",
+      "priceNoteVi": "Tự host miễn phí, BSD-3-Clause (~58.9k sao GitHub); Appwrite Cloud: xem trang hãng (kiểm tra 10/12/2026)",
+      "shortDescVi": "Bộ backend có sẵn xác thực, cơ sở dữ liệu, lưu trữ tệp, hàm serverless và nhắn tin, thay thế Firebase.",
+      "tldrVi": "Appwrite giúp đội làm app di động và web ra sản phẩm nhanh mà không tự viết backend.",
+      "economicImpactVi": "Rút ngắn thời gian ra mắt ứng dụng cho startup.",
+      "prosVi": [
+        "Giấy phép BSD thoáng",
+        "SDK đầy đủ"
+      ],
+      "considerationsVi": [
+        "Tự host cần quản lý Docker",
+        "Khó chuyển đi khi đã dùng sâu"
+      ],
+      "referenceUrl": "https://github.com/appwrite/appwrite",
+      "referenceDomain": "github.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Dịch vụ",
+          "value": "Auth, Databases, Storage, Functions, Messaging"
+        },
+        {
+          "label": "SDK",
+          "value": "Web, Flutter, React Native, iOS, Android"
+        }
+      ]
+    },
+    {
+      "slug": "infisical-secrets-management",
+      "division": "solution",
+      "categorySlug": "zero-trust-security",
+      "titleVi": "Infisical (Quản lý bí mật và khóa API)",
+      "titleEn": "Infisical (Secrets & API Key Management)",
+      "vendor": "Infisical",
+      "releaseYear": "2022–2026",
+      "priceNoteVi": "Free tới 5 danh tính; Pro $20/danh tính/tháng (trả năm) hoặc $23 (trả tháng); lõi mã nguồn mở (~33.6k sao GitHub) (kiểm tra 10/12/2026)",
+      "shortDescVi": "Nơi lưu và phân phối mật khẩu, khóa API, chứng chỉ cho ứng dụng và đội phát triển, thay cho file .env rải rác.",
+      "tldrVi": "Infisical giúp giảm rủi ro lộ khóa API, một nguyên nhân rò rỉ dữ liệu phổ biến.",
+      "economicImpactVi": "Giảm thiệt hại tài chính do sự cố lộ thông tin xác thực.",
+      "prosVi": [
+        "Gói miễn phí đủ cho nhóm nhỏ",
+        "Có bản tự host"
+      ],
+      "considerationsVi": [
+        "Danh tính máy cũng tính phí",
+        "Một số tính năng chỉ ở bản Enterprise"
+      ],
+      "referenceUrl": "https://infisical.com/",
+      "referenceDomain": "infisical.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Tích hợp",
+          "value": "Kubernetes, GitHub Actions, Vercel, AWS"
+        },
+        {
+          "label": "Tính phí",
+          "value": "Theo danh tính (người hoặc máy)"
+        }
+      ]
+    },
+    {
+      "slug": "crowdsec-collaborative-ips",
+      "division": "solution",
+      "categorySlug": "zero-trust-security",
+      "titleVi": "CrowdSec (Chống tấn công dựa trên cộng đồng)",
+      "titleEn": "CrowdSec (Crowd-Sourced Intrusion Prevention)",
+      "vendor": "CrowdSec",
+      "releaseYear": "2020–2026",
+      "priceNoteVi": "Bộ máy miễn phí, mã nguồn mở MIT (~16k sao GitHub); danh sách chặn cao cấp và console trả phí: xem trang hãng (kiểm tra 10/12/2026)",
+      "shortDescVi": "Phần mềm đọc log máy chủ để phát hiện tấn công dò mật khẩu, quét lỗ hổng, rồi chặn IP và chia sẻ IP xấu với cộng đồng.",
+      "tldrVi": "CrowdSec là bản nâng cấp hiện đại của Fail2ban cho máy chủ web và VPS.",
+      "economicImpactVi": "Giúp SME giảm rủi ro bị tấn công tự động với chi phí gần như bằng 0.",
+      "prosVi": [
+        "Miễn phí",
+        "Dữ liệu IP xấu từ cộng đồng lớn"
+      ],
+      "considerationsVi": [
+        "Cần cấu hình đúng để tránh chặn nhầm",
+        "Không thay thế WAF đầy đủ"
+      ],
+      "referenceUrl": "https://github.com/crowdsecurity/crowdsec",
+      "referenceDomain": "github.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Bộ chặn",
+          "value": "Nginx, Cloudflare, iptables, WordPress..."
+        },
+        {
+          "label": "Ngôn ngữ",
+          "value": "Go"
+        }
+      ]
+    },
+    {
+      "slug": "apache-airflow-orchestration",
+      "division": "solution",
+      "categorySlug": "big-data-ai-platforms",
+      "titleVi": "Apache Airflow (Điều phối luồng dữ liệu)",
+      "titleEn": "Apache Airflow (Data Pipeline Orchestration)",
+      "vendor": "Apache Software Foundation",
+      "releaseYear": "2015–2026",
+      "priceNoteVi": "Miễn phí, mã nguồn mở Apache-2.0 (~47.9k sao GitHub, kiểm tra 10/12/2026)",
+      "shortDescVi": "Công cụ lập lịch và theo dõi luồng xử lý dữ liệu viết bằng Python, chuẩn phổ biến cho ETL và huấn luyện mô hình định kỳ.",
+      "tldrVi": "Airflow là công cụ nền tảng mà kỹ sư dữ liệu nào cũng nên biết.",
+      "economicImpactVi": "Tự động hóa báo cáo và xử lý dữ liệu, giảm làm tay.",
+      "prosVi": [
+        "Chuẩn ngành",
+        "Nhiều kết nối có sẵn"
+      ],
+      "considerationsVi": [
+        "Vận hành quy mô lớn phức tạp",
+        "Không hợp xử lý thời gian thực"
+      ],
+      "referenceUrl": "https://github.com/apache/airflow",
+      "referenceDomain": "github.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Định nghĩa luồng",
+          "value": "DAG viết bằng Python"
+        },
+        {
+          "label": "Bản dịch vụ",
+          "value": "AWS MWAA, Google Cloud Composer, Astronomer"
+        }
+      ]
+    },
+    {
+      "slug": "umami-privacy-web-analytics",
+      "division": "solution",
+      "categorySlug": "big-data-ai-platforms",
+      "titleVi": "Umami (Phân tích web tôn trọng quyền riêng tư)",
+      "titleEn": "Umami (Privacy-Focused Web Analytics)",
+      "vendor": "Umami Software",
+      "releaseYear": "2020–2026",
+      "priceNoteVi": "Tự host miễn phí, MIT (~40.7k sao GitHub); Umami Cloud: xem trang hãng (kiểm tra 10/12/2026)",
+      "shortDescVi": "Thay thế Google Analytics gọn nhẹ, không dùng cookie, dữ liệu nằm trên máy chủ của bạn.",
+      "tldrVi": "Umami hợp với website muốn đo lượt truy cập mà không cần banner cookie phức tạp.",
+      "economicImpactVi": "Giúp tuân thủ quy định bảo vệ dữ liệu cá nhân như Nghị định 13/2023.",
+      "prosVi": [
+        "Giao diện đơn giản",
+        "Nhẹ"
+      ],
+      "considerationsVi": [
+        "Ít tính năng phân tích sâu hơn GA4",
+        "Tự vận hành máy chủ"
+      ],
+      "referenceUrl": "https://github.com/umami-software/umami",
+      "referenceDomain": "github.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Cơ sở dữ liệu",
+          "value": "PostgreSQL hoặc MySQL"
+        },
+        {
+          "label": "Script",
+          "value": "Dưới 2 KB, không làm chậm trang"
+        }
+      ]
+    },
+    {
+      "slug": "plausible-analytics",
+      "division": "solution",
+      "categorySlug": "big-data-ai-platforms",
+      "titleVi": "Plausible Analytics (Phân tích web gọn nhẹ, không cookie)",
+      "titleEn": "Plausible Analytics (Lightweight Cookieless Analytics)",
+      "vendor": "Plausible Insights",
+      "releaseYear": "2019–2026",
+      "priceNoteVi": "Bản đám mây tính theo lượt xem trang, dùng thử 30 ngày (giá xem plausible.io); bản cộng đồng tự host AGPL-3.0 (~30.1k sao GitHub) (kiểm tra 10/12/2026)",
+      "shortDescVi": "Công cụ đo truy cập website nhẹ, không cookie, máy chủ đặt tại EU, có bản tự host.",
+      "tldrVi": "Plausible hợp với website cần số liệu gọn, dễ đọc, tuân thủ GDPR.",
+      "economicImpactVi": "Giảm rủi ro pháp lý về dữ liệu cá nhân khi đo lường website.",
+      "prosVi": [
+        "Dễ đọc",
+        "Không cần banner cookie"
+      ],
+      "considerationsVi": [
+        "Bản đám mây trả phí theo lưu lượng",
+        "Bản tự host có ít tính năng hơn bản đám mây"
+      ],
+      "referenceUrl": "https://plausible.io/",
+      "referenceDomain": "plausible.io",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Gói",
+          "value": "Starter, Growth, Business, Enterprise"
+        },
+        {
+          "label": "Thanh toán",
+          "value": "Trả năm được tặng 2 tháng"
+        }
+      ]
+    },
+    {
+      "slug": "uptime-kuma-monitoring",
+      "division": "solution",
+      "categorySlug": "big-data-ai-platforms",
+      "titleVi": "Uptime Kuma (Giám sát website và dịch vụ tự host)",
+      "titleEn": "Uptime Kuma (Self-Hosted Uptime Monitoring)",
+      "vendor": "Louis Lam / cộng đồng",
+      "releaseYear": "2021–2026",
+      "priceNoteVi": "Miễn phí, mã nguồn mở MIT (~95.4k sao GitHub, kiểm tra 10/12/2026)",
+      "shortDescVi": "Công cụ theo dõi website, API, cổng mạng có hoạt động không, gửi cảnh báo qua Telegram, email, Slack và hơn 90 kênh.",
+      "tldrVi": "Uptime Kuma là cách miễn phí, dễ cài để biết website sập trước khi khách báo.",
+      "economicImpactVi": "Giảm thời gian gián đoạn dịch vụ và thất thoát doanh thu.",
+      "prosVi": [
+        "Rất dễ cài",
+        "Giao diện đẹp"
+      ],
+      "considerationsVi": [
+        "Chỉ giám sát từ một điểm đặt máy",
+        "Không thay thế hệ giám sát hiệu năng đầy đủ"
+      ],
+      "referenceUrl": "https://github.com/louislam/uptime-kuma",
+      "referenceDomain": "github.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Kiểu kiểm tra",
+          "value": "HTTP(S), TCP, Ping, DNS, Docker"
+        },
+        {
+          "label": "Cài đặt",
+          "value": "Một lệnh Docker"
+        }
+      ]
+    },
+    {
+      "slug": "saleor-headless-commerce",
+      "division": "solution",
+      "categorySlug": "commerce-crm-cx",
+      "titleVi": "Saleor (Thương mại điện tử headless GraphQL)",
+      "titleEn": "Saleor (GraphQL Headless Commerce)",
+      "vendor": "Saleor Commerce",
+      "releaseYear": "2018–2026",
+      "priceNoteVi": "Tự host miễn phí, BSD-3-Clause (~23.6k sao GitHub); Saleor Cloud: xem trang hãng (kiểm tra 10/12/2026)",
+      "shortDescVi": "Nền tảng bán hàng headless viết bằng Python, API GraphQL, hỗ trợ đa kênh, đa kho và đa tiền tệ.",
+      "tldrVi": "Saleor hợp với đội kỹ thuật muốn xây cửa hàng hiệu năng cao bằng Python.",
+      "economicImpactVi": "Giúp doanh nghiệp sở hữu nền tảng bán hàng không phụ thuộc thuê bao.",
+      "prosVi": [
+        "API GraphQL hiện đại",
+        "Giấy phép BSD"
+      ],
+      "considerationsVi": [
+        "Cần tự xây giao diện cửa hàng",
+        "Phải tự tích hợp thanh toán Việt Nam"
+      ],
+      "referenceUrl": "https://github.com/saleor/saleor",
+      "referenceDomain": "github.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Kiến trúc",
+          "value": "Python/Django, GraphQL, PostgreSQL"
+        },
+        {
+          "label": "Đa kênh",
+          "value": "Nhiều kênh bán, kho, tiền tệ"
+        }
+      ]
+    },
+    {
+      "slug": "prestashop-open-ecommerce",
+      "division": "solution",
+      "categorySlug": "commerce-crm-cx",
+      "titleVi": "PrestaShop (Phần mềm cửa hàng trực tuyến mã nguồn mở)",
+      "titleEn": "PrestaShop (Open-Source Online Store)",
+      "vendor": "PrestaShop SA",
+      "releaseYear": "2007–2026",
+      "priceNoteVi": "Miễn phí, mã nguồn mở OSL-3.0 (~9.3k sao GitHub); module và hosting tính riêng (kiểm tra 10/12/2026)",
+      "shortDescVi": "Phần mềm mở cửa hàng trực tuyến PHP lâu đời, mạnh ở châu Âu, có kho module và giao diện lớn.",
+      "tldrVi": "PrestaShop là lựa chọn thay WooCommerce cho ai không dùng WordPress.",
+      "economicImpactVi": "Giúp SME mở cửa hàng trực tuyến với chi phí phần mềm thấp.",
+      "prosVi": [
+        "Chức năng bán hàng đầy đủ sẵn",
+        "Đa ngôn ngữ"
+      ],
+      "considerationsVi": [
+        "Module trả phí cộng dồn",
+        "Cộng đồng tại Việt Nam nhỏ hơn WooCommerce"
+      ],
+      "referenceUrl": "https://github.com/PrestaShop/PrestaShop",
+      "referenceDomain": "github.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Kiến trúc",
+          "value": "PHP (Symfony), MySQL"
+        },
+        {
+          "label": "Mở rộng",
+          "value": "PrestaShop Addons"
+        }
+      ]
+    },
+    {
+      "slug": "openlca-life-cycle-assessment",
+      "division": "solution",
+      "categorySlug": "esg-carbon-tech",
+      "titleVi": "openLCA (Phần mềm đánh giá vòng đời sản phẩm)",
+      "titleEn": "openLCA (Life Cycle Assessment Software)",
+      "vendor": "GreenDelta",
+      "releaseYear": "2006–2026",
+      "priceNoteVi": "Phần mềm miễn phí, MPL-2.0; một số cơ sở dữ liệu kiểm kê (như ecoinvent) phải mua riêng (kiểm tra 10/12/2026)",
+      "shortDescVi": "Phần mềm tính dấu chân carbon và tác động môi trường của sản phẩm theo phương pháp đánh giá vòng đời (LCA).",
+      "tldrVi": "openLCA giúp doanh nghiệp xuất khẩu chuẩn bị số liệu phát thải sản phẩm cho thị trường EU.",
+      "economicImpactVi": "Hỗ trợ đáp ứng CBAM và hộ chiếu sản phẩm số của EU.",
+      "prosVi": [
+        "Miễn phí phần mềm",
+        "Được giới học thuật dùng rộng"
+      ],
+      "considerationsVi": [
+        "Cần chuyên môn LCA",
+        "Dữ liệu chất lượng cao thường có phí"
+      ],
+      "referenceUrl": "https://www.openlca.org/",
+      "referenceDomain": "openlca.org",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Chuẩn",
+          "value": "Hỗ trợ tính theo ISO 14040/14044"
+        },
+        {
+          "label": "Dữ liệu",
+          "value": "Nexus: kho dữ liệu miễn phí và trả phí"
+        }
+      ]
+    },
+    {
+      "slug": "cloud-carbon-footprint-tool",
+      "division": "solution",
+      "categorySlug": "esg-carbon-tech",
+      "titleVi": "Cloud Carbon Footprint (Đo phát thải từ hạ tầng đám mây)",
+      "titleEn": "Cloud Carbon Footprint (Cloud Emissions Measurement)",
+      "vendor": "Thoughtworks / cộng đồng",
+      "releaseYear": "2020–2026",
+      "priceNoteVi": "Miễn phí, mã nguồn mở Apache-2.0 (~1.1k sao GitHub, kiểm tra 10/12/2026)",
+      "shortDescVi": "Công cụ ước tính điện năng và phát thải CO2 từ hóa đơn AWS, Google Cloud và Azure, gợi ý cách giảm.",
+      "tldrVi": "Công cụ này giúp đội CNTT đưa phát thải đám mây vào báo cáo Scope 3.",
+      "economicImpactVi": "Giúp doanh nghiệp số đo và giảm phát thải hạ tầng.",
+      "prosVi": [
+        "Miễn phí",
+        "Phương pháp tính công khai"
+      ],
+      "considerationsVi": [
+        "Chỉ là ước tính",
+        "Cộng đồng nhỏ, cập nhật chậm lại"
+      ],
+      "referenceUrl": "https://github.com/cloud-carbon-footprint/cloud-carbon-footprint",
+      "referenceDomain": "github.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Nguồn dữ liệu",
+          "value": "Dữ liệu chi phí và sử dụng AWS, GCP, Azure"
+        },
+        {
+          "label": "Hoạt động",
+          "value": "Lần cập nhật mã gần nhất 04/2026"
+        }
+      ]
+    },
+    {
+      "slug": "electricity-maps-grid-carbon-api",
+      "division": "solution",
+      "categorySlug": "esg-carbon-tech",
+      "titleVi": "Electricity Maps (Dữ liệu cường độ carbon lưới điện)",
+      "titleEn": "Electricity Maps (Grid Carbon Intensity Data)",
+      "vendor": "Electricity Maps",
+      "releaseYear": "2016–2026",
+      "priceNoteVi": "API trả phí theo năm, mỗi tín hiệu €4,500–6,000/năm (ví dụ Carbon Intensity €6,000/năm); dùng thử 14 ngày; startup giảm tới 50% (kiểm tra 10/12/2026)",
+      "shortDescVi": "Nguồn dữ liệu theo giờ về cơ cấu nguồn điện và cường độ carbon của lưới điện nhiều nước, có bản đồ miễn phí và API.",
+      "tldrVi": "Dữ liệu này giúp chạy tác vụ tiêu tốn điện vào giờ lưới điện sạch hơn.",
+      "economicImpactVi": "Hỗ trợ tính phát thải Scope 2 theo vị trí và giờ chính xác hơn.",
+      "prosVi": [
+        "Dữ liệu chi tiết theo giờ",
+        "Bản đồ miễn phí để giảng dạy"
+      ],
+      "considerationsVi": [
+        "Giá API cao với SME",
+        "Độ phủ dữ liệu Việt Nam cần kiểm tra"
+      ],
+      "referenceUrl": "https://electricitymaps.com/",
+      "referenceDomain": "electricitymaps.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Gói tín hiệu",
+          "value": "Toàn bộ tín hiệu lưới €18,000/năm; nhóm bền vững €12,000/năm"
+        },
+        {
+          "label": "Bản miễn phí",
+          "value": "Bản đồ trực tuyến công khai"
+        }
+      ]
+    },
+    {
+      "slug": "anki-spaced-repetition",
+      "division": "solution",
+      "categorySlug": "edtech-learning",
+      "titleVi": "Anki (Thẻ ghi nhớ lặp lại ngắt quãng)",
+      "titleEn": "Anki (Spaced-Repetition Flashcards)",
+      "vendor": "Ankitects",
+      "releaseYear": "2006–2026",
+      "priceNoteVi": "Miễn phí trên máy tính và Android, mã nguồn mở AGPL-3.0 (~33.4k sao GitHub); ứng dụng iOS trả phí một lần (kiểm tra 10/12/2026)",
+      "shortDescVi": "Ứng dụng thẻ ghi nhớ dùng thuật toán lặp lại ngắt quãng (FSRS) để ôn đúng lúc sắp quên, phổ biến với sinh viên y và người học ngoại ngữ.",
+      "tldrVi": "Anki là công cụ tự học hiệu quả, miễn phí, có cộng đồng bộ thẻ rất lớn.",
+      "economicImpactVi": "Giúp người học ghi nhớ lâu với thời gian ôn ít hơn.",
+      "prosVi": [
+        "Hiệu quả ghi nhớ đã được nghiên cứu",
+        "Cộng đồng bộ thẻ lớn"
+      ],
+      "considerationsVi": [
+        "Giao diện khó với người mới",
+        "Tự làm thẻ tốn thời gian"
+      ],
+      "referenceUrl": "https://apps.ankiweb.net/",
+      "referenceDomain": "ankiweb.net",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Nền tảng",
+          "value": "Windows, macOS, Linux, Android, iOS, web"
+        },
+        {
+          "label": "Đồng bộ",
+          "value": "AnkiWeb miễn phí"
+        }
+      ]
+    },
+    {
+      "slug": "ikea-dirigera-matter-hub",
+      "division": "hardware",
+      "categorySlug": "smart-home",
+      "titleVi": "IKEA DIRIGERA (Bộ trung tâm nhà thông minh có Matter)",
+      "titleEn": "IKEA DIRIGERA (Matter Smart Home Hub)",
+      "vendor": "IKEA",
+      "releaseYear": "2022–2026",
+      "priceNoteVi": "$139.99 tại IKEA Mỹ (kiểm tra 10/12/2026)",
+      "shortDescVi": "Bộ trung tâm cho đèn, rèm, cảm biến IKEA, làm cầu và bộ điều khiển Matter, kết nối Alexa, Apple Home, Google Home.",
+      "tldrVi": "DIRIGERA hợp với nhà dùng nhiều thiết bị IKEA muốn tự động hóa giá phải chăng.",
+      "economicImpactVi": "Hạ chi phí bắt đầu nhà thông minh nhờ thiết bị IKEA giá thấp.",
+      "prosVi": [
+        "Thiết bị đi kèm rẻ",
+        "Có cửa hàng IKEA tại Việt Nam"
+      ],
+      "considerationsVi": [
+        "Giá tại Việt Nam có thể khác Mỹ",
+        "Chủ yếu tối ưu cho thiết bị IKEA"
+      ],
+      "referenceUrl": "https://www.ikea.com/us/en/p/dirigera-hub-for-smart-products-white-smart-50503414/",
+      "referenceDomain": "ikea.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Matter",
+          "value": "Cầu Matter và bộ điều khiển Matter"
+        },
+        {
+          "label": "Kết nối",
+          "value": "Cáp mạng tới router, cần Wi-Fi"
+        }
+      ]
+    },
+    {
+      "slug": "shelly-1-gen4-smart-relay",
+      "division": "hardware",
+      "categorySlug": "smart-home",
+      "titleVi": "Shelly 1 Gen4 (Rơ-le thông minh âm tường đa giao thức)",
+      "titleEn": "Shelly 1 Gen4 (Multi-Protocol In-Wall Smart Relay)",
+      "vendor": "Shelly Group",
+      "releaseYear": "2024–2026",
+      "priceNoteVi": "€19,90 (đã gồm VAT) tại cửa hàng của hãng; bộ 2 chiếc €38,90 (kiểm tra 10/12/2026)",
+      "shortDescVi": "Rơ-le nhỏ lắp sau công tắc có sẵn để điều khiển đèn, máy bơm, cổng từ xa, hỗ trợ Wi-Fi, Bluetooth, Zigbee và chứng nhận Matter.",
+      "tldrVi": "Shelly giúp biến công tắc thường thành công tắc thông minh mà không phải thay thiết bị.",
+      "economicImpactVi": "Giúp tự động hóa chiếu sáng, bơm nước với chi phí rất thấp.",
+      "prosVi": [
+        "Giá rất thấp",
+        "Chạy cục bộ, có API mở"
+      ],
+      "considerationsVi": [
+        "Cần thợ điện lắp đặt an toàn",
+        "Bản lẻ đang hết hàng trên trang hãng"
+      ],
+      "referenceUrl": "https://www.shelly.com/products/shelly-1-gen4",
+      "referenceDomain": "shelly.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Tải",
+          "value": "16 A / 240 V~, tiếp điểm khô"
+        },
+        {
+          "label": "Giao thức",
+          "value": "Wi-Fi, Bluetooth, Zigbee; chứng nhận Matter"
         }
       ]
     }

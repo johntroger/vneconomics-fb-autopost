@@ -37,6 +37,7 @@ import {
   ShieldCheck,
   Sparkles,
   Sprout,
+  Users,
   Star,
   Store,
   Trash2,
@@ -141,6 +142,8 @@ function renderCategoryIcon(iconKey: string, className = 'w-4 h-4'): React.React
       return <House className={className} />;
     case 'sprout':
       return <Sprout className={className} />;
+    case 'users':
+      return <Users className={className} />;
     default:
       return <Layers className={className} />;
   }

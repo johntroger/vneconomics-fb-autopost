@@ -334,7 +334,7 @@ export const BATCH_5_VIETNAM_AND_DEPTH: TechProductItem[] = [
   {
     slug: 'base-vn-enterprise-saas',
     division: 'solution',
-    categorySlug: 'digital-twin-rpa-erp',
+    categorySlug: 'collaboration-productivity',
     titleVi: 'Base.vn (Nền tảng Quản trị Vận hành & Nhân sự Doanh nghiệp Việt Nam)',
     titleEn: 'Base.vn (Vietnamese Enterprise Operations & HRM SaaS Suite)',
     vendor: 'Base.vn (FPT)',

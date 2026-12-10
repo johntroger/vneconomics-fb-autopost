@@ -33,7 +33,7 @@ test('Tech Mall catalog enforces unique slugs, bilingual purity, and E-E-A-T fie
   const products = mod.TECH_PRODUCTS;
   const categories = mod.TECH_CATEGORIES;
 
-  assert.ok(Array.isArray(categories) && categories.length === 24, 'Expected 24 Tech Mall categories');
+  assert.ok(Array.isArray(categories) && categories.length === 25, 'Expected 25 Tech Mall categories');
   assert.ok(Array.isArray(products) && products.length >= 54, `Expected >= 54 items, got ${products.length}`);
 
   const validCats = new Set(categories.map((c) => c.slug));
