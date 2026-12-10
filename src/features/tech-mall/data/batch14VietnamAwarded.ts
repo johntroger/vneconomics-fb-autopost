@@ -139,7 +139,7 @@ export const BATCH_14_VIETNAM_AWARDED: TechProductItem[] = [
     highlightsVi: ['G2 High Performer', 'Globee 2026', 'Tiếng Việt'],
     highlightsEn: ['G2 High Performer', 'Globee 2026', 'Vietnamese language'],
     specs: [
-      { labelVi: 'Công nhận quốc tế', labelEn: 'Global recognition', valueVi: 'G2 High Performer, AI Agents (05/2026); Globee Awards for AI 2026: IvyChat giải Bạc', valueEn: 'G2 High Performer, AI Agents (May 2026); 2026 Globee Awards for AI: IvyChat Silver' },
+      { labelVi: 'Công nhận quốc tế', labelEn: 'Global recognition', valueVi: 'IDC MarketScape châu Á - Thái Bình Dương 2025 (AI hội thoại front office): FPT Software nhóm Leader với IvyHub/IvyChat; G2 High Performer, AI Agents (05/2026); Globee 2026: IvyChat giải Bạc (giải dự thi)', valueEn: 'IDC MarketScape Asia/Pacific 2025 (front-office conversational AI): FPT Software a Leader with IvyHub/IvyChat; G2 High Performer, AI Agents (May 2026); Globee 2026: IvyChat Silver (entry-based)' },
       { labelVi: 'Sản phẩm', labelEn: 'Products', valueVi: 'AI Agent, chatbot, voicebot, eKYC, đọc tài liệu', valueEn: 'AI agents, chatbot, voicebot, eKYC, document reading' },
     ],
     economicImpactVi: 'Giúp doanh nghiệp tự động hóa chăm sóc khách hàng bằng tiếng Việt với chi phí thấp hơn tổng đài truyền thống.',

@@ -13,6 +13,7 @@ import { BATCH_11_COLLAB_AND_OSS } from './data/batch11CollabAndOss.ts';
 import { BATCH_12_VIETNAM_GLOBAL } from './data/batch12VietnamGlobal.ts';
 import { BATCH_13_VIETNAM_GAMING } from './data/batch13VietnamGaming.ts';
 import { BATCH_14_VIETNAM_AWARDED } from './data/batch14VietnamAwarded.ts';
+import { BATCH_15_VIETNAM_VERIFIED } from './data/batch15VietnamVerified.ts';
 import type { TechProductItem } from './techTypes.ts';
 
 export * from './techTypes.ts';
@@ -33,6 +34,7 @@ export const TECH_PRODUCTS: TechProductItem[] = [
   ...BATCH_12_VIETNAM_GLOBAL,
   ...BATCH_13_VIETNAM_GAMING,
   ...BATCH_14_VIETNAM_AWARDED,
+  ...BATCH_15_VIETNAM_VERIFIED,
 ];
 
 export function getTechProductBySlug(slug: string): TechProductItem | undefined {
