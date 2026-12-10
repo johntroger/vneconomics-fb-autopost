@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import {
   Atom,
@@ -10,6 +10,7 @@ import {
   Car,
   Check,
   CheckCircle2,
+  ChevronDown,
   Cloud,
   Code2,
   Cpu,
@@ -33,6 +34,7 @@ import {
   Radio,
   Search,
   Server,
+  SlidersHorizontal,
   ShieldAlert,
   ShieldCheck,
   Sparkles,
@@ -55,7 +57,6 @@ import {
   TECH_MALL_FAQS,
   TECH_MATURITY_LABELS,
   TECH_PRODUCTS,
-  type TechCategorySlug,
   type TechCostModel,
   type TechDivision,
   type TechMaturity,
@@ -63,12 +64,35 @@ import {
 } from './techCatalogData.ts';
 import { tx } from '../../core/i18n/i18nService.ts';
 import {
+  activeFilterCount,
+  buildItemMeta,
+  COUNTRY_LABELS,
+  EMPTY_FILTERS,
+  facetCounts,
+  INDUSTRY_GROUPS,
+  matchesFilters,
+  MIN_SCORE_OPTIONS,
+  parseFilters,
+  PRICE_LABELS,
+  serializeFilters,
+  sortItems,
+  STRENGTH_LABELS,
+  toggleValue,
+  YEAR_LABELS,
+  type Label3,
+  type PriceKind,
+  type StrengthKey,
+  type TechFilterState,
+  type TechItemMeta,
+  type TechSortMode,
+  type YearBucket,
+} from './techFilters.ts';
+import {
   applyZhTechCategoriesOverlay,
   applyZhTechOverlay,
   useZhTechData,
 } from '../../core/data/zhCatalogExtras.ts';
 
-type SortMode = 'featured' | 'score_desc' | 'newest' | 'title_az';
 type PdpTab = 'overview' | 'specs' | 'economy' | 'pros_cons';
 
 const SAVED_STORAGE_KEY = 'vne_tech_mall_saved_v1';
@@ -156,10 +180,6 @@ function getAverageScore(item: TechProductItem): string {
   const s = item.scores;
   const avg = (s.maturity + s.deployEase + s.costEfficiency + s.security + s.economicImpact) / 5;
   return avg.toFixed(1);
-}
-
-function isVietnamOrigin(item: TechProductItem): boolean {
-  return /vietnam/i.test(item.originCountryEn) || /việt nam/i.test(item.originCountryVi);
 }
 
 function buildProductFaqs(item: TechProductItem, isEn: boolean, isZh = false): Array<{ q: string; a: string }> {
@@ -321,6 +341,62 @@ const TechVisualCover: React.FC<{
   );
 };
 
+const FilterSection: React.FC<{
+  title: string;
+  activeCount?: number;
+  defaultOpen?: boolean;
+  children: React.ReactNode;
+}> = ({ title, activeCount = 0, defaultOpen = true, children }) => (
+  <details open={defaultOpen || activeCount > 0} className="group pt-3 border-t border-paper-200 dark:border-ink-800 first:border-t-0 first:pt-0">
+    <summary className="flex items-center justify-between cursor-pointer list-none select-none text-xs font-bold uppercase tracking-wider text-ink-500 hover:text-[#146EBE]">
+      <span className="flex items-center gap-1.5">
+        {title}
+        {activeCount > 0 && (
+          <span className="px-1.5 py-0.5 rounded-full bg-[#146EBE] text-white text-[9px] leading-none normal-case tracking-normal">{activeCount}</span>
+        )}
+      </span>
+      <ChevronDown className="w-3.5 h-3.5 transition-transform group-open:rotate-180" />
+    </summary>
+    <div className="mt-2 space-y-0.5">{children}</div>
+  </details>
+);
+
+const CheckRow: React.FC<{
+  label: string;
+  count?: number;
+  checked: boolean;
+  onToggle: () => void;
+  radio?: boolean;
+}> = ({ label, count, checked, onToggle, radio = false }) => {
+  const disabled = !checked && count === 0;
+  return (
+    <button
+      type="button"
+      role={radio ? 'radio' : 'checkbox'}
+      aria-checked={checked}
+      disabled={disabled}
+      onClick={onToggle}
+      className={`w-full flex items-center gap-2 px-2 py-1.5 rounded-lg text-xs text-left transition-colors ${
+        checked
+          ? 'bg-[#146EBE]/10 text-[#146EBE] dark:bg-sky-500/15 dark:text-sky-300 font-bold'
+          : disabled
+            ? 'text-ink-400 dark:text-ink-600 cursor-not-allowed'
+            : 'text-ink-700 dark:text-ink-300 hover:bg-paper-100 dark:hover:bg-ink-800'
+      }`}
+    >
+      <span
+        className={`w-3.5 h-3.5 shrink-0 border flex items-center justify-center ${radio ? 'rounded-full' : 'rounded'} ${
+          checked ? 'bg-[#146EBE] border-[#146EBE] text-white' : 'border-paper-400 dark:border-ink-600'
+        }`}
+      >
+        {checked && <Check className="w-2.5 h-2.5" />}
+      </span>
+      <span className="flex-1 min-w-0 truncate">{label}</span>
+      {count !== undefined && <span className="tabular-nums text-[10px] opacity-70 shrink-0">{count}</span>}
+    </button>
+  );
+};
+
 export const TechMallPage: React.FC = () => {
   const { slug } = useParams<{ slug?: string }>();
   const { lang, isEn } = useTranslation();
@@ -344,8 +420,8 @@ export const TechMallPage: React.FC = () => {
     };
   }, []);
 
-  const products = useMemo(() => {
-    const baseList =
+  const baseList = useMemo(() => {
+    return (
       dynamicItems.length === 0
         ? TECH_PRODUCTS
         : (() => {
@@ -357,9 +433,11 @@ export const TechMallPage: React.FC = () => {
             const seen = new Set(TECH_PRODUCTS.map((p) => p.slug));
             const extras = dynamicItems.filter((p) => p.slug && !seen.has(p.slug));
             return extras.length > 0 ? [...extras, ...merged] : merged;
-          })();
-    return applyZhTechOverlay(baseList, zhTech);
-  }, [dynamicItems, zhTech]);
+          })()
+    );
+  }, [dynamicItems]);
+
+  const products = useMemo(() => applyZhTechOverlay(baseList, zhTech), [baseList, zhTech]);
 
   const techCategories = useMemo(
     () => applyZhTechCategoriesOverlay(TECH_CATEGORIES, zhTech),
@@ -389,45 +467,50 @@ export const TechMallPage: React.FC = () => {
     [slug, products],
   );
 
-  const paramDivision = searchParams.get('phan-khu');
-  const initialDivision: 'all' | TechDivision =
-    paramDivision === 'phan-cung' || paramDivision === 'hardware'
-      ? 'hardware'
-      : paramDivision === 'giai-phap' || paramDivision === 'solution'
-        ? 'solution'
-        : 'all';
+  const validCategorySlugs = useMemo(() => TECH_CATEGORIES.map((c) => c.slug), []);
+  const filters = useMemo(() => parseFilters(searchParams, validCategorySlugs), [searchParams, validCategorySlugs]);
+  const { division, categories: selectedCategories, sort: sortBy, q: query } = filters;
 
-  const [division, setDivision] = useState<'all' | TechDivision>(initialDivision);
-  const [category, setCategory] = useState<'all' | TechCategorySlug>('all');
-  const [maturityFilter, setMaturityFilter] = useState<'all' | TechMaturity>('all');
-  const [costFilter, setCostFilter] = useState<'all' | TechCostModel>('all');
-  const [originFilter, setOriginFilter] = useState<'all' | 'vn'>(() =>
-    searchParams.get('xuat-xu') === 'viet-nam' ? 'vn' : 'all'
-  );
-  const [sortBy, setSortBy] = useState<SortMode>('featured');
+  /** Ghi bộ lọc lên URL (link chia sẻ được), giữ lại tham số lạ như utm_*. */
+  const FILTER_PARAM_KEYS = ['q', 'phan-khu', 'nganh', 'muc-do', 'chi-phi', 'quoc-gia', 'linh-vuc', 'nam', 'gia', 'diem', 'the-manh', 'kiem-chung', 'sap-xep', 'xuat-xu'];
+  const updateFilters = (patch: Partial<TechFilterState>) => {
+    const next = serializeFilters({ ...filters, ...patch });
+    searchParams.forEach((v, k) => {
+      if (!FILTER_PARAM_KEYS.includes(k)) next.set(k, v);
+    });
+    setSearchParams(next, { replace: true });
+  };
+  const resetFilters = () => updateFilters({ ...EMPTY_FILTERS, q: filters.q, sort: filters.sort });
+
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
-  const [query, setQuery] = useState('');
+  const [queryDraft, setQueryDraft] = useState(query);
   const [currentPage, setCurrentPage] = useState(1);
   const [pdpTab, setPdpTab] = useState<PdpTab>('overview');
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const [showAllCountries, setShowAllCountries] = useState(false);
 
   const [savedSlugs, setSavedSlugs] = useState<string[]>(() => readStoredSlugs(SAVED_STORAGE_KEY));
   const [compareSlugs, setCompareSlugs] = useState<string[]>(() => readStoredSlugs(COMPARE_STORAGE_KEY));
   const [compareOpen, setCompareOpen] = useState(false);
   const [savedOpen, setSavedOpen] = useState(false);
 
-  // Sync URL ?phan-khu=... when navigating from Header dropdown
+  // Ô tìm kiếm gõ mượt, ghi lên URL sau 250 ms; đồng bộ ngược khi URL đổi (nút Back, link chia sẻ).
+  const pushedQuery = useRef(query);
   useEffect(() => {
-    const p = searchParams.get('phan-khu');
-    if (p === 'phan-cung' || p === 'hardware') {
-      setDivision('hardware');
-      setCategory('all');
-    } else if (p === 'giai-phap' || p === 'solution') {
-      setDivision('solution');
-      setCategory('all');
-    } else if (!p) {
-      setDivision('all');
+    if (query !== pushedQuery.current) {
+      pushedQuery.current = query;
+      setQueryDraft(query);
     }
-  }, [searchParams]);
+  }, [query]);
+  useEffect(() => {
+    if (queryDraft === query) return;
+    const t = setTimeout(() => {
+      pushedQuery.current = queryDraft;
+      updateFilters({ q: queryDraft });
+    }, 250);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [queryDraft]);
 
   const toggleSaved = (itemSlug: string) => {
     setSavedSlugs((prev) => {
@@ -455,50 +538,65 @@ export const TechMallPage: React.FC = () => {
   };
 
   const visibleCategories = useMemo(() => {
-    if (division === 'all') return TECH_CATEGORIES;
-    return TECH_CATEGORIES.filter((c) => c.division === division);
-  }, [division]);
+    if (division === 'all') return techCategories;
+    return techCategories.filter((c) => c.division === division);
+  }, [division, techCategories]);
 
-  const categoryCounts = useMemo(() => {
-    const map = new Map<string, number>();
-    for (const p of products) {
-      map.set(p.categorySlug, (map.get(p.categorySlug) || 0) + 1);
+  const metas = useMemo(() => {
+    const catName = new Map(techCategories.map((c) => [c.slug, `${c.nameVi} ${c.nameEn}`]));
+    const baseCatName = new Map(TECH_CATEGORIES.map((c) => [c.slug, `${c.nameVi} ${c.nameEn}`]));
+    const shown = new Map(products.map((p) => [p.slug, p]));
+    const map = new Map<string, TechItemMeta>();
+    for (const base of baseList) {
+      const disp = shown.get(base.slug);
+      map.set(
+        base.slug,
+        buildItemMeta(base, [
+          catName.get(base.categorySlug) || '',
+          baseCatName.get(base.categorySlug) || '',
+          disp && disp !== base ? `${disp.titleVi} ${disp.shortDescVi} ${disp.highlightsVi.join(' ')} ${disp.industriesVi.join(' ')} ${disp.originCountryVi}` : '',
+        ]),
+      );
     }
     return map;
-  }, [products]);
+  }, [baseList, products, techCategories]);
 
-  const vietnamCount = useMemo(() => products.filter(isVietnamOrigin).length, [products]);
+  const counts = useMemo(
+    () => ({
+      categories: facetCounts(products, metas, filters, 'categories'),
+      maturity: facetCounts(products, metas, filters, 'maturity'),
+      cost: facetCounts(products, metas, filters, 'cost'),
+      countries: facetCounts(products, metas, filters, 'countries'),
+      industries: facetCounts(products, metas, filters, 'industries'),
+      years: facetCounts(products, metas, filters, 'years'),
+      price: facetCounts(products, metas, filters, 'price'),
+      strengths: facetCounts(products, metas, filters, 'strengths'),
+    }),
+    [products, metas, filters],
+  );
+
+  const divisionCounts = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const p of products) {
+      const meta = metas.get(p.slug);
+      if (!meta || !matchesFilters(p, meta, filters, 'division')) continue;
+      m.set(p.division, (m.get(p.division) || 0) + 1);
+      m.set('all', (m.get('all') || 0) + 1);
+    }
+    return m;
+  }, [products, metas, filters]);
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
     const list = products.filter((p) => {
-      if (division !== 'all' && p.division !== division) return false;
-      if (category !== 'all' && p.categorySlug !== category) return false;
-      if (maturityFilter !== 'all' && p.maturity !== maturityFilter) return false;
-      if (costFilter !== 'all' && p.costModel !== costFilter) return false;
-      if (originFilter === 'vn' && !isVietnamOrigin(p)) return false;
-      if (!q) return true;
-      const hay = `${p.titleVi} ${p.titleEn} ${p.vendor} ${p.shortDescVi} ${p.shortDescEn} ${p.highlightsVi.join(' ')} ${p.highlightsEn.join(' ')}`.toLowerCase();
-      return hay.includes(q);
+      const meta = metas.get(p.slug);
+      return meta ? matchesFilters(p, meta, filters) : false;
     });
-
-    return [...list].sort((a, b) => {
-      if (sortBy === 'score_desc') {
-        return Number(getAverageScore(b)) - Number(getAverageScore(a));
-      }
-      if (sortBy === 'newest') {
-        return b.releaseYear.localeCompare(a.releaseYear);
-      }
-      if (sortBy === 'title_az') {
-        return (isEn ? a.titleEn : a.titleVi).localeCompare(isEn ? b.titleEn : b.titleVi, tx({ vi: "vi", en: "en", zh: "zh" }));
-      }
-      return 0;
-    });
-  }, [products, division, category, maturityFilter, costFilter, originFilter, query, sortBy, isEn]);
+    return sortItems(list, metas, sortBy, (p) => (isEn ? p.titleEn : p.titleVi), tx({ vi: 'vi', en: 'en', zh: 'zh' }));
+  }, [products, metas, filters, sortBy, isEn]);
 
   useEffect(() => {
     setCurrentPage(1);
-  }, [division, category, maturityFilter, costFilter, originFilter, query, sortBy]);
+  }, [searchParams]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const safePage = Math.min(currentPage, totalPages);
@@ -1019,7 +1117,53 @@ export const TechMallPage: React.FC = () => {
   // ============================================================================
   // MAIN TECH MALL MARKETPLACE LISTING VIEW (/san-cong-nghe/)
   // ============================================================================
-  const activeCategoryMeta = category !== 'all' ? techCategories.find((c) => c.slug === category) || getTechCategoryBySlug(category) : undefined;
+  const singleCategory = selectedCategories.length === 1 ? selectedCategories[0] : undefined;
+  const activeCategoryMeta = singleCategory ? techCategories.find((c) => c.slug === singleCategory) || getTechCategoryBySlug(singleCategory) : undefined;
+  const filterCount = activeFilterCount(filters);
+  const L = (l: Label3) => tx(l);
+  const maturityKeys: TechMaturity[] = ['mass', 'enterprise', 'frontier'];
+  const costKeys: TechCostModel[] = ['consumer_hardware', 'open_source', 'cloud_payg', 'enterprise_saas'];
+  const countryOrder = Object.keys(COUNTRY_LABELS)
+    .filter((k) => (counts.countries.get(k) || 0) > 0 || filters.countries.includes(k))
+    .sort((a, b) => (a === 'vn' ? -1 : b === 'vn' ? 1 : (counts.countries.get(b) || 0) - (counts.countries.get(a) || 0)));
+  const visibleCountries = showAllCountries ? countryOrder : countryOrder.slice(0, 10);
+  const sortOptions: Array<{ id: TechSortMode; label: string }> = [
+    { id: 'featured', label: tx({ vi: 'Nổi bật', en: 'Featured', zh: '精选' }) },
+    { id: 'score_desc', label: tx({ vi: 'Điểm tổng cao nhất', en: 'Top rated overall', zh: '综合评分最高' }) },
+    { id: 'newest', label: tx({ vi: 'Mới ra mắt nhất', en: 'Newest launch', zh: '最新发布' }) },
+    { id: 'priced_first', label: tx({ vi: 'Có giá công khai trước', en: 'Public price first', zh: '公开价格优先' }) },
+    { id: 'deploy_desc', label: tx({ vi: 'Dễ triển khai nhất', en: 'Easiest to deploy', zh: '最易部署' }) },
+    { id: 'cost_desc', label: tx({ vi: 'Hiệu quả chi phí nhất', en: 'Best cost efficiency', zh: '成本效益最佳' }) },
+    { id: 'security_desc', label: tx({ vi: 'Bảo mật cao nhất', en: 'Strongest security', zh: '安全性最高' }) },
+    { id: 'impact_desc', label: tx({ vi: 'Tác động kinh tế lớn nhất', en: 'Biggest economic impact', zh: '经济影响最大' }) },
+    { id: 'title_az', label: tx({ vi: 'Tên A–Z', en: 'Name A–Z', zh: '名称 A–Z' }) },
+  ];
+
+  // Thẻ bộ lọc đang chọn (bấm X để bỏ từng điều kiện)
+  const activeChips: Array<{ key: string; label: string; remove: () => void }> = [];
+  if (division !== 'all')
+    activeChips.push({
+      key: 'div',
+      label: division === 'hardware' ? tx({ vi: 'Phần cứng', en: 'Hardware', zh: '硬件' }) : tx({ vi: 'Giải pháp', en: 'Solutions', zh: '解决方案' }),
+      remove: () => updateFilters({ division: 'all' }),
+    });
+  for (const c of selectedCategories) {
+    const meta = techCategories.find((x) => x.slug === c);
+    activeChips.push({ key: `cat-${c}`, label: meta ? (isEn ? meta.nameEn : meta.nameVi) : c, remove: () => updateFilters({ categories: selectedCategories.filter((x) => x !== c) }) });
+  }
+  for (const m of filters.maturity) activeChips.push({ key: `mat-${m}`, label: maturityLabels[m], remove: () => updateFilters({ maturity: toggleValue(filters.maturity, m) }) });
+  for (const c of filters.cost) activeChips.push({ key: `cost-${c}`, label: costLabels[c], remove: () => updateFilters({ cost: toggleValue(filters.cost, c) }) });
+  for (const c of filters.countries) activeChips.push({ key: `cty-${c}`, label: L(COUNTRY_LABELS[c]), remove: () => updateFilters({ countries: toggleValue(filters.countries, c) }) });
+  for (const i of filters.industries) {
+    const g = INDUSTRY_GROUPS.find((x) => x.key === i);
+    if (g) activeChips.push({ key: `ind-${i}`, label: L(g.label), remove: () => updateFilters({ industries: toggleValue(filters.industries, i) }) });
+  }
+  for (const y of filters.years) activeChips.push({ key: `yr-${y}`, label: L(YEAR_LABELS[y]), remove: () => updateFilters({ years: toggleValue(filters.years, y) }) });
+  for (const pk of filters.price) activeChips.push({ key: `pr-${pk}`, label: L(PRICE_LABELS[pk]), remove: () => updateFilters({ price: toggleValue(filters.price, pk) }) });
+  if (filters.minScore > 0)
+    activeChips.push({ key: 'score', label: tx({ vi: `Điểm từ ${filters.minScore}`, en: `Score ${filters.minScore}+`, zh: `评分 ${filters.minScore}+` }), remove: () => updateFilters({ minScore: 0 }) });
+  for (const k of filters.strengths) activeChips.push({ key: `st-${k}`, label: L(STRENGTH_LABELS[k]), remove: () => updateFilters({ strengths: toggleValue(filters.strengths, k) }) });
+  if (filters.verified) activeChips.push({ key: 'ver', label: tx({ vi: 'Có ngày kiểm chứng', en: 'Verified date', zh: '已注明核实日期' }), remove: () => updateFilters({ verified: false }) });
 
   return (
     <div className="w-full px-4 sm:px-6 lg:px-8 py-6 space-y-6">
@@ -1045,9 +1189,10 @@ export const TechMallPage: React.FC = () => {
             <Search className="w-4 h-4 text-ink-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={tx({ vi: "Tìm Flycam, Robot, Ví cứng, Lượng tử...", en: "Search Flycam, Robot, Zero Trust...", zh: "搜索无人机、机器人、零信任..." })}
+              value={queryDraft}
+              onChange={(e) => setQueryDraft(e.target.value)}
+              aria-label={tx({ vi: "Tìm trong Sàn Công nghệ", en: "Search the Tech Mall", zh: "搜索科技商城" })}
+              placeholder={tx({ vi: "Tìm tên, hãng, ngành, thông số (gõ không dấu cũng được)", en: "Search name, vendor, industry, specs...", zh: "搜索名称、厂商、行业、参数..." })}
               className="w-full pl-10 pr-3 py-2.5 rounded-xl bg-white text-ink-900 text-xs sm:text-sm focus:outline-none"
             />
           </div>
@@ -1077,13 +1222,9 @@ export const TechMallPage: React.FC = () => {
         <div className="flex items-center gap-2 overflow-x-auto pb-1">
           <button
             type="button"
-            onClick={() => {
-              setDivision('all');
-              setCategory('all');
-              setSearchParams({}, { replace: true });
-            }}
+            onClick={() => updateFilters({ division: 'all', categories: [] })}
             className={`shrink-0 px-3.5 py-2 rounded-xl border text-xs font-bold transition-all inline-flex items-center gap-2 ${
-              category === 'all' && division === 'all'
+              selectedCategories.length === 0 && division === 'all'
                 ? 'border-[#146EBE] bg-[#146EBE] text-white shadow-xs'
                 : 'border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950 text-ink-800 dark:text-paper-200 hover:border-[#146EBE]'
             }`}
@@ -1093,15 +1234,12 @@ export const TechMallPage: React.FC = () => {
           </button>
 
           {techCategories.map((cat) => {
-            const active = category === cat.slug;
+            const active = singleCategory === cat.slug;
             return (
               <button
                 key={cat.slug}
                 type="button"
-                onClick={() => {
-                  setDivision(cat.division);
-                  setCategory(cat.slug);
-                }}
+                onClick={() => updateFilters({ division: 'all', categories: active ? [] : [cat.slug] })}
                 className={`shrink-0 px-3.5 py-2 rounded-xl border text-xs font-semibold transition-all inline-flex items-center gap-2 ${
                   active
                     ? 'border-[#146EBE] bg-[#146EBE]/10 text-[#146EBE] dark:bg-sky-500/20 dark:text-sky-300 font-bold'
@@ -1118,184 +1256,188 @@ export const TechMallPage: React.FC = () => {
 
       {/* Main 12-Col E-Commerce Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Left Sticky Sidebar Filter (3 cols) */}
-        <aside className="lg:col-span-3 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-5 lg:sticky lg:top-20">
+        {/* Left Sticky Sidebar Filter (3 cols); trên điện thoại mở bằng nút "Bộ lọc" */}
+        {mobileFiltersOpen && (
+          <div className="fixed inset-0 z-40 bg-black/40 lg:hidden" onClick={() => setMobileFiltersOpen(false)} aria-hidden="true" />
+        )}
+        <aside
+          className={`${
+            mobileFiltersOpen ? 'fixed inset-y-0 left-0 z-50 w-[86%] max-w-sm overflow-y-auto shadow-xl' : 'hidden'
+          } lg:block lg:static lg:w-auto lg:max-w-none lg:shadow-none lg:col-span-3 rounded-none lg:rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-3 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto`}
+          aria-label={tx({ vi: "Bộ lọc Sàn Công nghệ", en: "Tech Mall Filters", zh: "科技商城筛选器" })}
+        >
           <div className="flex items-center justify-between border-b border-paper-200 dark:border-ink-800 pb-3">
             <span className="font-bold text-sm flex items-center gap-2">
               <Filter className="w-4 h-4 text-[#146EBE]" />
               {tx({ vi: "Bộ lọc Sàn Công nghệ", en: "Tech Mall Filters", zh: "科技商城筛选器" })}
             </span>
-            {(division !== 'all' || category !== 'all' || maturityFilter !== 'all' || costFilter !== 'all' || originFilter !== 'all') && (
-              <button
-                type="button"
-                onClick={() => {
-                  setDivision('all');
-                  setCategory('all');
-                  setMaturityFilter('all');
-                  setCostFilter('all');
-                  setOriginFilter('all');
-                  setSearchParams({}, { replace: true });
-                }}
-                className="text-[11px] font-bold text-[#146EBE] hover:underline"
-              >
-                {tx({ vi: "Đặt lại", en: "Reset", zh: "重置" })}
+            <div className="flex items-center gap-3">
+              {filterCount > 0 && (
+                <button type="button" onClick={resetFilters} className="text-[11px] font-bold text-[#146EBE] hover:underline">
+                  {tx({ vi: "Đặt lại", en: "Reset", zh: "重置" })} ({filterCount})
+                </button>
+              )}
+              <button type="button" onClick={() => setMobileFiltersOpen(false)} className="lg:hidden p-1 text-ink-500" aria-label="Close">
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+
+          <FilterSection title={tx({ vi: "Phân khu", en: "Division", zh: "分区" })} activeCount={division !== 'all' ? 1 : 0}>
+            {(
+              [
+                { id: 'all', label: tx({ vi: "Tất cả phân khu", en: "All divisions", zh: "所有分区" }) },
+                { id: 'hardware', label: tx({ vi: "Phần cứng thương mại hóa", en: "Commercial hardware", zh: "商业硬件" }) },
+                { id: 'solution', label: tx({ vi: "Giải pháp & hạ tầng", en: "Solutions & infrastructure", zh: "解决方案与基础设施" }) },
+              ] as Array<{ id: 'all' | TechDivision; label: string }>
+            ).map((opt) => (
+              <CheckRow
+                key={opt.id}
+                radio
+                label={opt.label}
+                count={divisionCounts.get(opt.id) || 0}
+                checked={division === opt.id}
+                onToggle={() =>
+                  updateFilters({
+                    division: opt.id,
+                    categories: opt.id === 'all' ? selectedCategories : selectedCategories.filter((c) => getTechCategoryBySlug(c)?.division === opt.id),
+                  })
+                }
+              />
+            ))}
+          </FilterSection>
+
+          <FilterSection title={tx({ vi: "Ngành hàng công nghệ", en: "Categories", zh: "技术品类" })} activeCount={selectedCategories.length}>
+            {visibleCategories.map((cat) => (
+              <CheckRow
+                key={cat.slug}
+                label={isEn ? cat.nameEn : cat.nameVi}
+                count={counts.categories.get(cat.slug) || 0}
+                checked={selectedCategories.includes(cat.slug)}
+                onToggle={() => updateFilters({ categories: toggleValue(selectedCategories, cat.slug) })}
+              />
+            ))}
+          </FilterSection>
+
+          <FilterSection title={tx({ vi: "Quốc gia, xuất xứ", en: "Country of origin", zh: "来源国家" })} activeCount={filters.countries.length}>
+            {visibleCountries.map((k) => (
+              <CheckRow
+                key={k}
+                label={L(COUNTRY_LABELS[k])}
+                count={counts.countries.get(k) || 0}
+                checked={filters.countries.includes(k)}
+                onToggle={() => updateFilters({ countries: toggleValue(filters.countries, k) })}
+              />
+            ))}
+            {countryOrder.length > 10 && (
+              <button type="button" onClick={() => setShowAllCountries((v) => !v)} className="px-2 py-1 text-[11px] font-bold text-[#146EBE] hover:underline">
+                {showAllCountries
+                  ? tx({ vi: "Thu gọn", en: "Show less", zh: "收起" })
+                  : tx({ vi: `Xem thêm ${countryOrder.length - 10} nước`, en: `Show ${countryOrder.length - 10} more`, zh: `再显示 ${countryOrder.length - 10} 个` })}
               </button>
             )}
-          </div>
+          </FilterSection>
 
-          {/* Division Filter */}
-          <div className="space-y-2">
-            <div className="text-xs font-bold uppercase tracking-wider text-ink-500">
-              {tx({ vi: "Phân khu", en: "Division", zh: "分区" })}
-            </div>
-            <div className="space-y-1">
-              {[
-                { id: 'all', label: tx({ vi: "Tất cả Phân khu", en: "All Divisions", zh: "所有分区" }) },
-                { id: 'hardware', label: tx({ vi: "Phần cứng Thương mại hóa", en: "Commercial Hardware", zh: "商业硬件" }) },
-                { id: 'solution', label: tx({ vi: "Công nghệ Giải pháp & Hạ tầng", en: "Tech Solutions & Infra", zh: "技术方案与基础设施" }) },
-              ].map((opt) => (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => {
-                    const nextDiv = opt.id as 'all' | TechDivision;
-                    setDivision(nextDiv);
-                    setCategory('all');
-                    if (nextDiv === 'hardware') setSearchParams({ 'phan-khu': 'phan-cung' }, { replace: true });
-                    else if (nextDiv === 'solution') setSearchParams({ 'phan-khu': 'giai-phap' }, { replace: true });
-                    else setSearchParams({}, { replace: true });
-                  }}
-                  className={`w-full text-left px-3 py-2 rounded-lg text-xs font-medium transition-colors ${
-                    division === opt.id
-                      ? 'bg-[#146EBE]/10 text-[#146EBE] dark:bg-sky-500/15 dark:text-sky-300 font-bold'
-                      : 'hover:bg-paper-100 dark:hover:bg-ink-800 text-ink-700 dark:text-ink-300'
-                  }`}
-                >
-                  {opt.label}
-                </button>
-              ))}
-            </div>
-          </div>
+          <FilterSection title={tx({ vi: "Lĩnh vực ứng dụng", en: "Industry", zh: "应用行业" })} activeCount={filters.industries.length} defaultOpen={false}>
+            {INDUSTRY_GROUPS.map((g) => (
+              <CheckRow
+                key={g.key}
+                label={L(g.label)}
+                count={counts.industries.get(g.key) || 0}
+                checked={filters.industries.includes(g.key)}
+                onToggle={() => updateFilters({ industries: toggleValue(filters.industries, g.key) })}
+              />
+            ))}
+          </FilterSection>
 
-          {/* Category Filter */}
-          <div className="space-y-2 pt-2 border-t border-paper-200 dark:border-ink-800">
-            <div className="text-xs font-bold uppercase tracking-wider text-ink-500">
-              {tx({ vi: "Ngành hàng Công nghệ", en: "Categories", zh: "技术品类" })}
-            </div>
-            <div className="space-y-1">
-              <button
-                type="button"
-                onClick={() => setCategory('all')}
-                className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs transition-colors ${
-                  category === 'all' ? 'bg-[#146EBE] text-white font-bold' : 'hover:bg-paper-100 dark:hover:bg-ink-800'
-                }`}
-              >
-                <span>{tx({ vi: "Tất cả ngành hàng", en: "All Categories", zh: "所有品类" })}</span>
-                <span className="tabular-nums opacity-75">{products.length}</span>
-              </button>
-              {visibleCategories.map((cat) => (
-                <button
-                  key={cat.slug}
-                  type="button"
-                  onClick={() => setCategory(cat.slug)}
-                  className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs transition-colors text-left gap-2 ${
-                    category === cat.slug
-                      ? 'bg-[#146EBE] text-white font-bold'
-                      : 'hover:bg-paper-100 dark:hover:bg-ink-800'
-                  }`}
-                >
-                  <span className="truncate">{isEn ? cat.nameEn : cat.nameVi}</span>
-                  <span className="tabular-nums opacity-75 shrink-0">{categoryCounts.get(cat.slug) || 0}</span>
-                </button>
-              ))}
-            </div>
-          </div>
+          <FilterSection title={tx({ vi: "Giá", en: "Price", zh: "价格" })} activeCount={filters.price.length}>
+            {(Object.keys(PRICE_LABELS) as PriceKind[]).map((k) => (
+              <CheckRow
+                key={k}
+                label={L(PRICE_LABELS[k])}
+                count={counts.price.get(k) || 0}
+                checked={filters.price.includes(k)}
+                onToggle={() => updateFilters({ price: toggleValue(filters.price, k) })}
+              />
+            ))}
+          </FilterSection>
 
-          {/* Maturity Filter */}
-          <div className="space-y-2 pt-2 border-t border-paper-200 dark:border-ink-800">
-            <div className="text-xs font-bold uppercase tracking-wider text-ink-500">
-              {tx({ vi: "Mức độ Phổ cập", en: "Commercial Readiness", zh: "商业就绪度" })}
-            </div>
-            <div className="space-y-1">
-              <button
-                type="button"
-                onClick={() => setMaturityFilter('all')}
-                className={`w-full text-left px-3 py-1.5 rounded-lg text-xs ${
-                  maturityFilter === 'all' ? 'bg-[#146EBE]/10 text-[#146EBE] font-bold' : 'hover:bg-paper-100 dark:hover:bg-ink-800'
-                }`}
-              >
-                {tx({ vi: "Tất cả mức độ", en: "All Levels", zh: "所有级别" })}
-              </button>
-              {(['mass', 'enterprise', 'frontier'] as TechMaturity[]).map((m) => (
-                <button
-                  key={m}
-                  type="button"
-                  onClick={() => setMaturityFilter(m)}
-                  className={`w-full text-left px-3 py-1.5 rounded-lg text-xs ${
-                    maturityFilter === m ? 'bg-[#146EBE]/10 text-[#146EBE] font-bold' : 'hover:bg-paper-100 dark:hover:bg-ink-800'
-                  }`}
-                >
-                  {maturityLabels[m]}
-                </button>
-              ))}
-            </div>
-          </div>
+          <FilterSection title={tx({ vi: "Mô hình chi phí", en: "Commercial model", zh: "商业模式" })} activeCount={filters.cost.length} defaultOpen={false}>
+            {costKeys.map((c) => (
+              <CheckRow
+                key={c}
+                label={costLabels[c]}
+                count={counts.cost.get(c) || 0}
+                checked={filters.cost.includes(c)}
+                onToggle={() => updateFilters({ cost: toggleValue(filters.cost, c) })}
+              />
+            ))}
+          </FilterSection>
 
-          {/* Origin Filter: Vietnamese technology */}
-          <div className="space-y-2 pt-2 border-t border-paper-200 dark:border-ink-800">
-            <div className="text-xs font-bold uppercase tracking-wider text-ink-500">
-              {tx({ vi: "Xuất xứ", en: "Origin", zh: "来源" })}
-            </div>
-            <div className="space-y-1">
-              {(['all', 'vn'] as const).map((o) => (
-                <button
-                  key={o}
-                  type="button"
-                  onClick={() => setOriginFilter(o)}
-                  className={`w-full flex items-center justify-between px-3 py-1.5 rounded-lg text-xs ${
-                    originFilter === o ? 'bg-[#146EBE]/10 text-[#146EBE] font-bold' : 'hover:bg-paper-100 dark:hover:bg-ink-800'
-                  }`}
-                >
-                  <span>
-                    {o === 'all'
-                      ? tx({ vi: "Tất cả xuất xứ", en: "All Origins", zh: "所有来源" })
-                      : tx({ vi: "Công nghệ Việt Nam", en: "Made in Vietnam", zh: "越南科技" })}
-                  </span>
-                  {o === 'vn' && <span className="text-[10px] opacity-70">{vietnamCount}</span>}
-                </button>
-              ))}
-            </div>
-          </div>
+          <FilterSection title={tx({ vi: "Mức độ phổ cập", en: "Commercial readiness", zh: "商业就绪度" })} activeCount={filters.maturity.length} defaultOpen={false}>
+            {maturityKeys.map((m) => (
+              <CheckRow
+                key={m}
+                label={maturityLabels[m]}
+                count={counts.maturity.get(m) || 0}
+                checked={filters.maturity.includes(m)}
+                onToggle={() => updateFilters({ maturity: toggleValue(filters.maturity, m) })}
+              />
+            ))}
+          </FilterSection>
 
-          {/* Cost Model Filter */}
-          <div className="space-y-2 pt-2 border-t border-paper-200 dark:border-ink-800">
-            <div className="text-xs font-bold uppercase tracking-wider text-ink-500">
-              {tx({ vi: "Mô hình Chi phí", en: "Commercial Model", zh: "商业模式" })}
-            </div>
-            <div className="space-y-1">
-              <button
-                type="button"
-                onClick={() => setCostFilter('all')}
-                className={`w-full text-left px-3 py-1.5 rounded-lg text-xs ${
-                  costFilter === 'all' ? 'bg-[#146EBE]/10 text-[#146EBE] font-bold' : 'hover:bg-paper-100 dark:hover:bg-ink-800'
-                }`}
-              >
-                {tx({ vi: "Tất cả mô hình", en: "All Models", zh: "所有模式" })}
-              </button>
-              {(['consumer_hardware', 'open_source', 'cloud_payg', 'enterprise_saas'] as TechCostModel[]).map((c) => (
-                <button
-                  key={c}
-                  type="button"
-                  onClick={() => setCostFilter(c)}
-                  className={`w-full text-left px-3 py-1.5 rounded-lg text-xs ${
-                    costFilter === c ? 'bg-[#146EBE]/10 text-[#146EBE] font-bold' : 'hover:bg-paper-100 dark:hover:bg-ink-800'
-                  }`}
-                >
-                  {costLabels[c]}
-                </button>
-              ))}
-            </div>
-          </div>
+          <FilterSection title={tx({ vi: "Năm ra mắt", en: "Launch year", zh: "发布年份" })} activeCount={filters.years.length} defaultOpen={false}>
+            {(Object.keys(YEAR_LABELS) as YearBucket[]).map((y) => (
+              <CheckRow
+                key={y}
+                label={L(YEAR_LABELS[y])}
+                count={counts.years.get(y) || 0}
+                checked={filters.years.includes(y)}
+                onToggle={() => updateFilters({ years: toggleValue(filters.years, y) })}
+              />
+            ))}
+          </FilterSection>
+
+          <FilterSection title={tx({ vi: "Điểm đánh giá tổng", en: "Overall score", zh: "综合评分" })} activeCount={filters.minScore > 0 ? 1 : 0} defaultOpen={false}>
+            <CheckRow radio label={tx({ vi: "Tất cả", en: "Any", zh: "全部" })} checked={filters.minScore === 0} onToggle={() => updateFilters({ minScore: 0 })} />
+            {MIN_SCORE_OPTIONS.map((v) => (
+              <CheckRow
+                key={v}
+                radio
+                label={tx({ vi: `Từ ${v} điểm trở lên`, en: `${v} and above`, zh: `${v} 分及以上` })}
+                checked={filters.minScore === v}
+                onToggle={() => updateFilters({ minScore: v })}
+              />
+            ))}
+          </FilterSection>
+
+          <FilterSection title={tx({ vi: "Thế mạnh nổi bật (≥ 8,5)", en: "Standout strengths (8.5+)", zh: "突出优势（≥8.5）" })} activeCount={filters.strengths.length} defaultOpen={false}>
+            {(Object.keys(STRENGTH_LABELS) as StrengthKey[]).map((k) => (
+              <CheckRow
+                key={k}
+                label={L(STRENGTH_LABELS[k])}
+                count={counts.strengths.get(k) || 0}
+                checked={filters.strengths.includes(k)}
+                onToggle={() => updateFilters({ strengths: toggleValue(filters.strengths, k) })}
+              />
+            ))}
+          </FilterSection>
+
+          <FilterSection title={tx({ vi: "Độ tin cậy dữ liệu", en: "Data reliability", zh: "数据可靠性" })} activeCount={filters.verified ? 1 : 0} defaultOpen={false}>
+            <CheckRow
+              label={tx({ vi: "Chỉ mục có ngày kiểm chứng", en: "Only items with a verified date", zh: "仅显示已注明核实日期的条目" })}
+              checked={filters.verified}
+              onToggle={() => updateFilters({ verified: !filters.verified })}
+            />
+          </FilterSection>
+
+          <button
+            type="button"
+            onClick={() => setMobileFiltersOpen(false)}
+            className="lg:hidden w-full mt-2 py-2.5 rounded-xl bg-[#146EBE] text-white text-sm font-bold"
+          >
+            {tx({ vi: `Xem ${filtered.length} kết quả`, en: `Show ${filtered.length} results`, zh: `查看 ${filtered.length} 个结果` })}
+          </button>
         </aside>
 
         {/* Right Product Shelf (9 cols) */}
@@ -1322,41 +1464,40 @@ export const TechMallPage: React.FC = () => {
 
           {/* Sort & View Mode Toolbar */}
           <div className="rounded-xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
-            <div className="font-semibold text-ink-700 dark:text-ink-300 tabular-nums">
-              {isEn ? (
-                <>
-                  Showing <strong>{filtered.length}</strong> technologies
-                </>
-              ) : (
-                <>
-                  Hiển thị <strong>{filtered.length}</strong> sản phẩm &amp; giải pháp
-                </>
-              )}
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setMobileFiltersOpen(true)}
+                className="lg:hidden px-3 py-1.5 rounded-lg border border-[#146EBE] text-[#146EBE] font-bold inline-flex items-center gap-1.5"
+              >
+                <SlidersHorizontal className="w-3.5 h-3.5" />
+                {tx({ vi: "Bộ lọc", en: "Filters", zh: "筛选" })}
+                {filterCount > 0 && <span className="px-1.5 rounded-full bg-[#146EBE] text-white text-[10px]">{filterCount}</span>}
+              </button>
+              <div className="font-semibold text-ink-700 dark:text-ink-300 tabular-nums">
+                {tx({
+                  vi: <>Hiển thị <strong>{filtered.length}</strong> / {products.length} sản phẩm &amp; giải pháp</>,
+                  en: <>Showing <strong>{filtered.length}</strong> of {products.length} technologies</>,
+                  zh: <>显示 <strong>{filtered.length}</strong> / {products.length} 项技术</>,
+                })}
+              </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-ink-500 mr-1">{tx({ vi: "Sắp xếp:", en: "Sort:", zh: "排序：" })}</span>
-                {[
-                  { id: 'featured', label: tx({ vi: "Nổi bật", en: "Featured", zh: "精选" }) },
-                  { id: 'score_desc', label: tx({ vi: "Điểm cao nhất", en: "Top Rated", zh: "评分最高" }) },
-                  { id: 'newest', label: tx({ vi: "Mới nhất", en: "Newest", zh: "最新" }) },
-                  { id: 'title_az', label: tx({ vi: "Tên A–Z", en: "Name A–Z", zh: "名称 A–Z" }) },
-                ].map((s) => (
-                  <button
-                    key={s.id}
-                    type="button"
-                    onClick={() => setSortBy(s.id as SortMode)}
-                    className={`px-2.5 py-1.5 rounded-lg font-semibold transition-colors ${
-                      sortBy === s.id
-                        ? 'bg-[#146EBE] text-white'
-                        : 'bg-paper-100 dark:bg-ink-800 text-ink-700 dark:text-ink-300 hover:bg-paper-200'
-                    }`}
-                  >
-                    {s.label}
-                  </button>
-                ))}
-              </div>
+              <label className="flex items-center gap-1.5">
+                <span className="text-ink-500">{tx({ vi: "Sắp xếp:", en: "Sort:", zh: "排序：" })}</span>
+                <select
+                  value={sortBy}
+                  onChange={(e) => updateFilters({ sort: e.target.value as TechSortMode })}
+                  className="px-2.5 py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 bg-white dark:bg-ink-950 text-ink-800 dark:text-paper-100 font-semibold focus:outline-none focus:border-[#146EBE]"
+                >
+                  {sortOptions.map((o) => (
+                    <option key={o.id} value={o.id}>
+                      {o.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
 
               <div className="flex items-center border border-paper-300 dark:border-ink-700 rounded-lg overflow-hidden">
                 <button
@@ -1378,6 +1519,34 @@ export const TechMallPage: React.FC = () => {
               </div>
             </div>
           </div>
+
+          {/* Thẻ bộ lọc đang chọn */}
+          {(activeChips.length > 0 || query) && (
+            <div className="flex flex-wrap items-center gap-1.5 text-xs">
+              {query && (
+                <button
+                  type="button"
+                  onClick={() => updateFilters({ q: '' })}
+                  className="px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-500/15 text-amber-900 dark:text-amber-200 font-semibold inline-flex items-center gap-1 hover:bg-amber-200"
+                >
+                  “{query}” <X className="w-3 h-3" />
+                </button>
+              )}
+              {activeChips.map((chip) => (
+                <button
+                  key={chip.key}
+                  type="button"
+                  onClick={chip.remove}
+                  className="px-2.5 py-1 rounded-full bg-[#146EBE]/10 text-[#146EBE] dark:bg-sky-500/15 dark:text-sky-300 font-semibold inline-flex items-center gap-1 hover:bg-[#146EBE]/20"
+                >
+                  {chip.label} <X className="w-3 h-3" />
+                </button>
+              ))}
+              <button type="button" onClick={() => updateFilters({ ...EMPTY_FILTERS, sort: sortBy })} className="px-2 py-1 font-bold text-ink-500 hover:text-[#146EBE] hover:underline">
+                {tx({ vi: "Xóa tất cả", en: "Clear all", zh: "全部清除" })}
+              </button>
+            </div>
+          )}
 
           {/* Product Shelf Grid / List */}
           {filtered.length === 0 ? (
