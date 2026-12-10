@@ -7470,4 +7470,1638 @@ export const AI_SKILLS_EN_MAP: Record<string, Partial<AISkillItem>> = {
       }
     ]
   },
+  "paperspine": {
+    title: "PaperSpine: Write a Paper Like a Researcher",
+    shortDesc: "An AI-for-Science skill that uses reference papers as writing models and backs conclusions with evidence from your own study: literature review, analysis, scientific figures and an editable manuscript.",
+    summary: "Call $paper-spine with a question, data or draft; several editions fit different environments, with an agent-readable install guide.",
+    tldrAnswer: "PaperSpine (WUBING2023/PaperSpine) is an open-source GitHub repository with 6,548 stars (as of 2026-12-10) under the MIT license. An AI-for-Science skill that uses reference papers as writing models and backs conclusions with evidence from your own study: literature review, analysis, scientific figures and an editable manuscript.",
+    languageLabel: "English / Chinese",
+    adviceStudent: "Start with one section, such as Results, before the whole paper.",
+    benefitNote: "Unlock with 10 VNE Points to get the original GitHub repository link and a sample prompt.",
+    useCases: [
+      "Turn data and notes into a manuscript.",
+      "Learn structure from model papers on the same topic.",
+      "Draw result figures for a draft."
+    ],
+    pros: [
+      "Ties conclusions to your own evidence.",
+      "Produces an editable manuscript."
+    ],
+    limits: [
+      "Currently a beta (V6); agree on scope before running the full workflow.",
+      "VNEconomics has not installed or tested this skill; the description summarizes the author README."
+    ],
+    steps: [
+      "Unlock with 10 VNE Points to see the official GitHub link.",
+      "Read the README of `WUBING2023/PaperSpine` to choose the install method for your agent.",
+      "Place the skill folder (with its SKILL.md) in your agent skills directory, such as `.claude/skills/`, or follow the author instructions.",
+      "Try it on a small task before using it for real work."
+    ],
+    faqs: [
+      {
+        q: "What license does PaperSpine use, and can it be used commercially?",
+        a: "The repository uses the MIT license, which allows use, modification and commercial use as long as the copyright and license notice are kept."
+      },
+      {
+        q: "Has VNEconomics tested PaperSpine?",
+        a: "No. This page summarizes the README of WUBING2023/PaperSpine and GitHub data from 2026-12-10. Read the original README before installing."
+      }
+    ]
+  },
+  "awesome-journal-skills": {
+    title: "Awesome Journal Skills (AJS)",
+    shortDesc: "Journal-specific skill packs (AER, QJE, Journal of Finance, Nature, Cell and 200+ more, including leading Chinese economics journals): give it the real manuscript file and it checks the venue's rules, then runs a pre-submission review pipeline.",
+    summary: "Stage zero is a deterministic preflight that can run in Python, with each finding located and assigned to a fixing skill; the README says venue rules are re-verified against official pages.",
+    tldrAnswer: "Awesome Journal Skills (AJS) (brycewang-stanford/Awesome-Journal-Skills) is an open-source GitHub repository with 1,528 stars (as of 2026-12-10) under the MIT license. Journal-specific skill packs (AER, QJE, Journal of Finance, Nature, Cell and 200+ more, including leading Chinese economics journals): give it the real manuscript file and it checks the venue's rules, then runs a pre-submission review pipeline.",
+    languageLabel: "Chinese / English",
+    adviceStudent: "Run the preflight first, then the review skills.",
+    benefitNote: "Unlock with 10 VNE Points to get the original GitHub repository link and a sample prompt.",
+    useCases: [
+      "Check a manuscript before submitting to an economics or finance journal.",
+      "Learn what the target journal cares about.",
+      "Format a manuscript to the venue's rules."
+    ],
+    pros: [
+      "Strong fit for economics and finance research.",
+      "Checks against official rules."
+    ],
+    limits: [
+      "Journal rules change over time; still read the latest author guidelines. The default README is in Chinese.",
+      "VNEconomics has not installed or tested this skill; the description summarizes the author README."
+    ],
+    steps: [
+      "Unlock with 10 VNE Points to see the official GitHub link.",
+      "Read the README of `brycewang-stanford/Awesome-Journal-Skills` to choose the install method for your agent.",
+      "Place the skill folder (with its SKILL.md) in your agent skills directory, such as `.claude/skills/`, or follow the author instructions.",
+      "Try it on a small task before using it for real work."
+    ],
+    faqs: [
+      {
+        q: "What license does Awesome Journal Skills (AJS) use, and can it be used commercially?",
+        a: "The repository uses the MIT license, which allows use, modification and commercial use as long as the copyright and license notice are kept."
+      },
+      {
+        q: "Has VNEconomics tested Awesome Journal Skills (AJS)?",
+        a: "No. This page summarizes the README of brycewang-stanford/Awesome-Journal-Skills and GitHub data from 2026-12-10. Read the original README before installing."
+      }
+    ]
+  },
+  "dailypaper-skills": {
+    title: "dailypaper-skills: Daily Paper Discovery and Notes",
+    shortDesc: "One daily prompt runs discovery on Hugging Face and arXiv around your interests, selection, candid review and Markdown notes with equations, figures and links.",
+    summary: "You can also send a single arXiv link for a full reading saved to an Obsidian vault or Markdown library.",
+    tldrAnswer: "dailypaper-skills (huangkiki/dailypaper-skills) is an open-source GitHub repository with 1,401 stars (as of 2026-12-10) under the Apache-2.0 license. One daily prompt runs discovery on Hugging Face and arXiv around your interests, selection, candid review and Markdown notes with equations, figures and links.",
+    languageLabel: "Chinese / English",
+    adviceStudent: "Set clear interest keywords for better filtering.",
+    benefitNote: "Unlock with 10 VNE Points to get the original GitHub repository link and a sample prompt.",
+    useCases: [
+      "Track new papers in AI or computational economics.",
+      "Build a linked research notebook.",
+      "Skim a paper before a seminar."
+    ],
+    pros: [
+      "Automates literature tracking.",
+      "Structured, linked notes."
+    ],
+    limits: [
+      "Sources are arXiv and Hugging Face, so it leans toward computer science; the detailed guide is in Chinese.",
+      "VNEconomics has not installed or tested this skill; the description summarizes the author README."
+    ],
+    steps: [
+      "Unlock with 10 VNE Points to see the official GitHub link.",
+      "Read the README of `huangkiki/dailypaper-skills` to choose the install method for your agent.",
+      "Place the skill folder (with its SKILL.md) in your agent skills directory, such as `.claude/skills/`, or follow the author instructions.",
+      "Try it on a small task before using it for real work."
+    ],
+    faqs: [
+      {
+        q: "What license does dailypaper-skills use, and can it be used commercially?",
+        a: "The repository uses the Apache-2.0 license, which allows use, modification and commercial use as long as the copyright and license notice are kept."
+      },
+      {
+        q: "Has VNEconomics tested dailypaper-skills?",
+        a: "No. This page summarizes the README of huangkiki/dailypaper-skills and GitHub data from 2026-12-10. Read the original README before installing."
+      }
+    ]
+  },
+  "sciwrite-manuscript-review": {
+    title: "SciWrite: Manuscript Writing Review",
+    shortDesc: "A skill that reviews the writing quality of scientific and engineering manuscripts using the method of Dr. Kristin Sainani's \"Writing in the Sciences\", extended with Nature's guidance on summary paragraphs.",
+    summary: "Checks clutter, passive voice that hides the actor, smothered verbs, sentence and paragraph architecture and consistent terminology, for a whole paper or one paragraph.",
+    tldrAnswer: "SciWrite (labarba/sciwrite) is an open-source GitHub repository with 1,219 stars (as of 2026-12-10) under the CC-BY-4.0 (LICENSE file; GitHub shows NOASSERTION) license. A skill that reviews the writing quality of scientific and engineering manuscripts using the method of Dr. Kristin Sainani's \"Writing in the Sciences\", extended with Nature's guidance on summary paragraphs.",
+    languageLabel: "English",
+    adviceStudent: "Run it section by section for easier review.",
+    benefitNote: "Unlock with 10 VNE Points to get the original GitHub repository link and a sample prompt.",
+    useCases: [
+      "PhD students self-edit English manuscripts.",
+      "Lecturers mark students' scientific writing.",
+      "Tighten an abstract and introduction."
+    ],
+    pros: [
+      "Based on a well-known course.",
+      "Concrete suggestions with replacements."
+    ],
+    limits: [
+      "GitHub shows NOASSERTION; the LICENSE file says CC BY 4.0. It edits style only, not scientific content.",
+      "VNEconomics has not installed or tested this skill; the description summarizes the author README."
+    ],
+    steps: [
+      "Unlock with 10 VNE Points to see the official GitHub link.",
+      "Read the README of `labarba/sciwrite` to choose the install method for your agent.",
+      "Place the skill folder (with its SKILL.md) in your agent skills directory, such as `.claude/skills/`, or follow the author instructions.",
+      "Try it on a small task before using it for real work."
+    ],
+    faqs: [
+      {
+        q: "What license does SciWrite use, and can it be used commercially?",
+        a: "The repository uses CC-BY-4.0: you may use, share, adapt and use it commercially, but must credit the author and link the license."
+      },
+      {
+        q: "Has VNEconomics tested SciWrite?",
+        a: "No. This page summarizes the README of labarba/sciwrite and GitHub data from 2026-12-10. Read the original README before installing."
+      }
+    ]
+  },
+  "econ-writing-skill": {
+    title: "Econ Writing Skill",
+    shortDesc: "A skill that helps AI write economics papers, distilled from 50+ guides by John Cochrane, Deirdre McCloskey and Nobel and Clark Medal economists.",
+    summary: "Gives section formulas for abstract, introduction (Head's formula), model, data, conclusion and title; covers empirical, theory and structural papers; pairs with econ-paper-review-skill.",
+    tldrAnswer: "Econ Writing Skill (hanlulong/econ-writing-skill) is an open-source GitHub repository with 781 stars (as of 2026-12-10) under the MIT license. A skill that helps AI write economics papers, distilled from 50+ guides by John Cochrane, Deirdre McCloskey and Nobel and Clark Medal economists.",
+    languageLabel: "English",
+    adviceStudent: "Start with Head's formula for the introduction.",
+    benefitNote: "Unlock with 10 VNE Points to get the original GitHub repository link and a sample prompt.",
+    useCases: [
+      "Economics PhD students write introductions to international standards.",
+      "Lecturers guide students on economics papers.",
+      "Fix a conference abstract."
+    ],
+    pros: [
+      "Built for economics, with strong sources.",
+      "Concrete formula for each section."
+    ],
+    limits: [
+      "It guides writing only; content, data and methods remain the author's responsibility.",
+      "VNEconomics has not installed or tested this skill; the description summarizes the author README."
+    ],
+    steps: [
+      "Unlock with 10 VNE Points to see the official GitHub link.",
+      "Read the README of `hanlulong/econ-writing-skill` to choose the install method for your agent.",
+      "Place the skill folder (with its SKILL.md) in your agent skills directory, such as `.claude/skills/`, or follow the author instructions.",
+      "Try it on a small task before using it for real work."
+    ],
+    faqs: [
+      {
+        q: "What license does Econ Writing Skill use, and can it be used commercially?",
+        a: "The repository uses the MIT license, which allows use, modification and commercial use as long as the copyright and license notice are kept."
+      },
+      {
+        q: "Has VNEconomics tested Econ Writing Skill?",
+        a: "No. This page summarizes the README of hanlulong/econ-writing-skill and GitHub data from 2026-12-10. Read the original README before installing."
+      }
+    ]
+  },
+  "ai-research-skills-catalog": {
+    title: "AI Research Skills: Research Workflow Catalog",
+    shortDesc: "A catalog of 17 portable skills across an eight-stage research lifecycle, from orientation to release: literature review, research design, project memory and manuscripts, with explicit human gates.",
+    summary: "Built for graduate students, PhDs and postdocs; the executable runtime lives in the separate research-hub repository.",
+    tldrAnswer: "AI Research Skills (WenyuChiou/ai-research-skills) is an open-source GitHub repository with 734 stars (as of 2026-12-10) under the MIT license. A catalog of 17 portable skills across an eight-stage research lifecycle, from orientation to release: literature review, research design, project memory and manuscripts, with explicit human gates.",
+    languageLabel: "English / Chinese",
+    adviceStudent: "Read the skill directory doc to pick skills for your stage.",
+    benefitNote: "Unlock with 10 VNE Points to get the original GitHub repository link and a sample prompt.",
+    useCases: [
+      "Organize a thesis workflow by stage.",
+      "Keep long-term project memory.",
+      "Design a research process with review gates."
+    ],
+    pros: [
+      "Human approval gates.",
+      "Transparent, inspectable workflow."
+    ],
+    limits: [
+      "Needs the research-hub repository for full execution; skills are declared in a catalog rather than standalone SKILL.md files.",
+      "VNEconomics has not installed or tested this skill; the description summarizes the author README."
+    ],
+    steps: [
+      "Unlock with 10 VNE Points to see the official GitHub link.",
+      "Read the README of `WenyuChiou/ai-research-skills` to choose the install method for your agent.",
+      "Place the skill folder (with its SKILL.md) in your agent skills directory, such as `.claude/skills/`, or follow the author instructions.",
+      "Try it on a small task before using it for real work."
+    ],
+    faqs: [
+      {
+        q: "What license does AI Research Skills use, and can it be used commercially?",
+        a: "The repository uses the MIT license, which allows use, modification and commercial use as long as the copyright and license notice are kept."
+      },
+      {
+        q: "Has VNEconomics tested AI Research Skills?",
+        a: "No. This page summarizes the README of WenyuChiou/ai-research-skills and GitHub data from 2026-12-10. Read the original README before installing."
+      }
+    ]
+  },
+  "nature-paper-skills-boom": {
+    title: "Nature-Paper-Skills",
+    shortDesc: "Twenty-seven skills for Codex and Claude Code linking structure, scientific writing, figures, citations and reviewer responses, aimed at Nature-series life-science, computational-biology and methods papers.",
+    summary: "Principles: argument before style, and keep measured values, uncertainty, negative results and scope conditions when editing.",
+    tldrAnswer: "Nature-Paper-Skills (Boom5426/Nature-Paper-Skills) is an open-source GitHub repository with 723 stars (as of 2026-12-10) under the MIT license. Twenty-seven skills for Codex and Claude Code linking structure, scientific writing, figures, citations and reviewer responses, aimed at Nature-series life-science, computational-biology and methods papers.",
+    languageLabel: "English",
+    adviceStudent: "Use the argument-structure skills before sentence edits.",
+    benefitNote: "Unlock with 10 VNE Points to get the original GitHub repository link and a sample prompt.",
+    useCases: [
+      "Write and revise biology or biomedical manuscripts.",
+      "Draft reviewer responses.",
+      "Tie each main figure to one claim."
+    ],
+    pros: [
+      "Does not distort data while editing.",
+      "Covers the rebuttal stage."
+    ],
+    limits: [
+      "Different from Nature Skills already listed; its life-science focus fits economics less well.",
+      "VNEconomics has not installed or tested this skill; the description summarizes the author README."
+    ],
+    steps: [
+      "Unlock with 10 VNE Points to see the official GitHub link.",
+      "Read the README of `Boom5426/Nature-Paper-Skills` to choose the install method for your agent.",
+      "Place the skill folder (with its SKILL.md) in your agent skills directory, such as `.claude/skills/`, or follow the author instructions.",
+      "Try it on a small task before using it for real work."
+    ],
+    faqs: [
+      {
+        q: "What license does Nature-Paper-Skills use, and can it be used commercially?",
+        a: "The repository uses the MIT license, which allows use, modification and commercial use as long as the copyright and license notice are kept."
+      },
+      {
+        q: "Has VNEconomics tested Nature-Paper-Skills?",
+        a: "No. This page summarizes the README of Boom5426/Nature-Paper-Skills and GitHub data from 2026-12-10. Read the original README before installing."
+      }
+    ]
+  },
+  "ai4s-skills": {
+    title: "AI4S Skills: Seven AI-for-Science Research Skills",
+    shortDesc: "Seven skills that turn a research direction into literature surveys, runnable experiments, manuscripts and integrity audits: research-explorer, literature-survey, experiment-suite, paper-writer, integrity-auditor, mindmap-render and ai4s-agent.",
+    summary: "The README stresses that every citation, number and figure traces back to its source.",
+    tldrAnswer: "AI4S Skills (ai4s-research/ai4s-skills) is an open-source GitHub repository with 283 stars (as of 2026-12-10) under the MIT license. Seven skills that turn a research direction into literature surveys, runnable experiments, manuscripts and integrity audits: research-explorer, literature-survey, experiment-suite, paper-writer, integrity-auditor, mindmap-render and ai4s-agent.",
+    languageLabel: "English",
+    adviceStudent: "Use integrity-auditor on a manuscript close to submission.",
+    benefitNote: "Unlock with 10 VNE Points to get the original GitHub repository link and a sample prompt.",
+    useCases: [
+      "Survey literature for a new topic.",
+      "Audit citations and numbers before submission.",
+      "Draw a mind map of a research direction."
+    ],
+    pros: [
+      "Includes an integrity auditor.",
+      "Smooth flow from idea to paper."
+    ],
+    limits: [
+      "Leans toward AI and natural-science research; no update in about four months.",
+      "VNEconomics has not installed or tested this skill; the description summarizes the author README."
+    ],
+    steps: [
+      "Unlock with 10 VNE Points to see the official GitHub link.",
+      "Read the README of `ai4s-research/ai4s-skills` to choose the install method for your agent.",
+      "Place the skill folder (with its SKILL.md) in your agent skills directory, such as `.claude/skills/`, or follow the author instructions.",
+      "Try it on a small task before using it for real work."
+    ],
+    faqs: [
+      {
+        q: "What license does AI4S Skills use, and can it be used commercially?",
+        a: "The repository uses the MIT license, which allows use, modification and commercial use as long as the copyright and license notice are kept."
+      },
+      {
+        q: "Has VNEconomics tested AI4S Skills?",
+        a: "No. This page summarizes the README of ai4s-research/ai4s-skills and GitHub data from 2026-12-10. Read the original README before installing."
+      }
+    ]
+  },
+  "medical-research-skills": {
+    title: "Medical Research Agent Skills",
+    shortDesc: "A library of 550+ medical research skills by AIPOCH: evidence insights, protocol design, data analysis and other steps of the research workflow.",
+    summary: "The README says each skill is reviewed through the MedSkillAudit framework before release.",
+    tldrAnswer: "Medical Research Agent Skills (aipoch/medical-research-skills) is an open-source GitHub repository with 2,127 stars (as of 2026-12-10) under the MIT license. A library of 550+ medical research skills by AIPOCH: evidence insights, protocol design, data analysis and other steps of the research workflow.",
+    languageLabel: "English",
+    adviceStudent: "Pick skills by category rather than installing everything.",
+    benefitNote: "Unlock with 10 VNE Points to get the original GitHub repository link and a sample prompt.",
+    useCases: [
+      "Design clinical research protocols.",
+      "Synthesize evidence for reviews.",
+      "Analyze public health data."
+    ],
+    pros: [
+      "Very large, medically focused.",
+      "Its own audit framework."
+    ],
+    limits: [
+      "Does not replace medical advice or ethics committees; the README promotes AIPOCH products.",
+      "VNEconomics has not installed or tested this skill; the description summarizes the author README."
+    ],
+    steps: [
+      "Unlock with 10 VNE Points to see the official GitHub link.",
+      "Read the README of `aipoch/medical-research-skills` to choose the install method for your agent.",
+      "Place the skill folder (with its SKILL.md) in your agent skills directory, such as `.claude/skills/`, or follow the author instructions.",
+      "Try it on a small task before using it for real work."
+    ],
+    faqs: [
+      {
+        q: "What license does Medical Research Agent Skills use, and can it be used commercially?",
+        a: "The repository uses the MIT license, which allows use, modification and commercial use as long as the copyright and license notice are kept."
+      },
+      {
+        q: "Has VNEconomics tested Medical Research Agent Skills?",
+        a: "No. This page summarizes the README of aipoch/medical-research-skills and GitHub data from 2026-12-10. Read the original README before installing."
+      }
+    ]
+  },
+  "exam-cram-coach": {
+    title: "Exam Cram Coach",
+    shortDesc: "Give it your slides, homework, solutions, past exams and formula sheet; it teaches through problems one at a time instead of summarizing lectures, focusing on changed-condition problems exams like to set.",
+    summary: "Keeps memory across sessions and cites course materials to limit hallucination; its rules come from one student's feedback over a semester of real exams.",
+    tldrAnswer: "Exam Cram Coach (ZeKaiNie/universal-examprep-skill) is an open-source GitHub repository with 588 stars (as of 2026-12-10) under the MIT license. Give it your slides, homework, solutions, past exams and formula sheet; it teaches through problems one at a time instead of summarizing lectures, focusing on changed-condition problems exams like to set.",
+    languageLabel: "English / Chinese",
+    adviceStudent: "Provide past exams and solutions so it matches the problem types.",
+    benefitNote: "Unlock with 10 VNE Points to get the original GitHub repository link and a sample prompt.",
+    useCases: [
+      "Students revise quantitative courses such as econometrics and statistics.",
+      "Practice step-by-step problem solving.",
+      "Lecturers learn how to coach problem solving."
+    ],
+    pros: [
+      "Teaches through real problems, not summaries.",
+      "Grounded in course materials."
+    ],
+    limits: [
+      "Results depend on the materials you provide; not for use during exams.",
+      "VNEconomics has not installed or tested this skill; the description summarizes the author README."
+    ],
+    steps: [
+      "Unlock with 10 VNE Points to see the official GitHub link.",
+      "Read the README of `ZeKaiNie/universal-examprep-skill` to choose the install method for your agent.",
+      "Place the skill folder (with its SKILL.md) in your agent skills directory, such as `.claude/skills/`, or follow the author instructions.",
+      "Try it on a small task before using it for real work."
+    ],
+    faqs: [
+      {
+        q: "What license does Exam Cram Coach use, and can it be used commercially?",
+        a: "The repository uses the MIT license, which allows use, modification and commercial use as long as the copyright and license notice are kept."
+      },
+      {
+        q: "Has VNEconomics tested Exam Cram Coach?",
+        a: "No. This page summarizes the README of ZeKaiNie/universal-examprep-skill and GitHub data from 2026-12-10. Read the original README before installing."
+      }
+    ]
+  },
+  "teachable-figures": {
+    title: "Teachable Figures",
+    shortDesc: "Turns a lesson's claim into an experiment learners can operate: predict a result, change a cause, read the effect and explain a new case.",
+    summary: "Comes with rendering kits, review and verification tools; works with a host app's lesson schema or a standalone HTML figure.",
+    tldrAnswer: "Teachable Figures (ywEdAi/teachable-figures) is an open-source GitHub repository with 350 stars (as of 2026-12-10) under the MIT (LICENSE file; GitHub shows NOASSERTION) license. Turns a lesson's claim into an experiment learners can operate: predict a result, change a cause, read the effect and explain a new case.",
+    languageLabel: "English / Chinese",
+    adviceStudent: "Start with a simple causal concept such as supply and demand.",
+    benefitNote: "Unlock with 10 VNE Points to get the original GitHub repository link and a sample prompt.",
+    useCases: [
+      "Illustrate supply, demand and elasticity interactively.",
+      "Design active-learning activities for lectures.",
+      "Build digital materials for economics courses."
+    ],
+    pros: [
+      "Built on predict, try, explain.",
+      "Includes figure verification."
+    ],
+    limits: [
+      "GitHub shows NOASSERTION; the LICENSE file says MIT. Check the model is correct before teaching.",
+      "VNEconomics has not installed or tested this skill; the description summarizes the author README."
+    ],
+    steps: [
+      "Unlock with 10 VNE Points to see the official GitHub link.",
+      "Read the README of `ywEdAi/teachable-figures` to choose the install method for your agent.",
+      "Place the skill folder (with its SKILL.md) in your agent skills directory, such as `.claude/skills/`, or follow the author instructions.",
+      "Try it on a small task before using it for real work."
+    ],
+    faqs: [
+      {
+        q: "What license does Teachable Figures use, and can it be used commercially?",
+        a: "The repository uses the MIT (LICENSE file; GitHub shows NOASSERTION) license, which allows use, modification and commercial use as long as the copyright and license notice are kept."
+      },
+      {
+        q: "Has VNEconomics tested Teachable Figures?",
+        a: "No. This page summarizes the README of ywEdAi/teachable-figures and GitHub data from 2026-12-10. Read the original README before installing."
+      }
+    ]
+  },
+  "philosopher-okf": {
+    title: "Philosopher (OKF)",
+    shortDesc: "One folder that teaches any model to explain any topic as a single white, research-paper-style HTML page: centered column, serif text, small labels, highlighted key sentences and CSS-drawn diagrams.",
+    summary: "Knowledge is packaged in the Open Knowledge Format (Markdown with YAML), no SDK, readable by any model.",
+    tldrAnswer: "Philosopher (OKF) (frypan05/philosopher-OKF) is an open-source GitHub repository with 182 stars (as of 2026-12-10) under the MIT license. One folder that teaches any model to explain any topic as a single white, research-paper-style HTML page: centered column, serif text, small labels, highlighted key sentences and CSS-drawn diagrams.",
+    languageLabel: "English",
+    adviceStudent: "Check figures and definitions before sharing with students.",
+    benefitNote: "Unlock with 10 VNE Points to get the original GitHub repository link and a sample prompt.",
+    useCases: [
+      "Make a study page on a topic for students.",
+      "Summarize a concept before class.",
+      "Create a clean one-page reference."
+    ],
+    pros: [
+      "Simple, no dependencies.",
+      "Focused, readable layout."
+    ],
+    limits: [
+      "Produces one static page; accuracy depends on the model.",
+      "VNEconomics has not installed or tested this skill; the description summarizes the author README."
+    ],
+    steps: [
+      "Unlock with 10 VNE Points to see the official GitHub link.",
+      "Read the README of `frypan05/philosopher-OKF` to choose the install method for your agent.",
+      "Place the skill folder (with its SKILL.md) in your agent skills directory, such as `.claude/skills/`, or follow the author instructions.",
+      "Try it on a small task before using it for real work."
+    ],
+    faqs: [
+      {
+        q: "What license does Philosopher (OKF) use, and can it be used commercially?",
+        a: "The repository uses the MIT license, which allows use, modification and commercial use as long as the copyright and license notice are kept."
+      },
+      {
+        q: "Has VNEconomics tested Philosopher (OKF)?",
+        a: "No. This page summarizes the README of frypan05/philosopher-OKF and GitHub data from 2026-12-10. Read the original README before installing."
+      }
+    ]
+  },
+  "openaccountants-tax-skills": {
+    title: "OpenAccountants: Law-Cited Tax Skills",
+    shortDesc: "Tax skills for AI written from the law and tax authority pages, with every figure (rates, thresholds, deadlines) linked to its official source; covers 280+ countries, states and territories.",
+    summary: "Includes a Vietnam folder: tax overview, VAT, corporate income tax, personal income tax, payroll and social insurance, and company formation. A skill is marked Approved only after a licensed accountant approved that exact text.",
+    tldrAnswer: "OpenAccountants (openaccountants/openaccountants) is an open-source GitHub repository with 545 stars (as of 2026-12-10) under the AGPL-3.0 (software) + Open Accountants Skills License v2.0 (skills) license. Tax skills for AI written from the law and tax authority pages, with every figure (rates, thresholds, deadlines) linked to its official source; covers 280+ countries, states and territories.",
+    languageLabel: "English",
+    adviceStudent: "Always open the source links to check against current law.",
+    benefitNote: "Unlock with 10 VNE Points to get the original GitHub repository link and a sample prompt.",
+    useCases: [
+      "Look up VAT and corporate tax rates with sources.",
+      "Teach taxation with law-cited examples.",
+      "Compare tax policy across countries."
+    ],
+    pros: [
+      "Every figure links to an official source.",
+      "Has Vietnam-specific skills."
+    ],
+    limits: [
+      "Not every skill is accountant-approved; licensing is complex (AGPL for software, a custom license for skills). Not a substitute for tax advice.",
+      "VNEconomics has not installed or tested this skill; the description summarizes the author README."
+    ],
+    steps: [
+      "Unlock with 10 VNE Points to see the official GitHub link.",
+      "Read the README of `openaccountants/openaccountants` to choose the install method for your agent.",
+      "Place the skill folder (with its SKILL.md) in your agent skills directory, such as `.claude/skills/`, or follow the author instructions.",
+      "Try it on a small task before using it for real work."
+    ],
+    faqs: [
+      {
+        q: "What license does OpenAccountants use, and can it be used commercially?",
+        a: "The repository has two licenses: the software is AGPL-3.0, while the tax skills use the custom Open Accountants Skills License v2.0, with specific terms for small businesses and internal use; commercial use beyond that needs a paid license. Read the LICENSES folder before business use."
+      },
+      {
+        q: "Has VNEconomics tested OpenAccountants?",
+        a: "No. This page summarizes the README of openaccountants/openaccountants and GitHub data from 2026-12-10. Read the original README before installing."
+      }
+    ]
+  },
+  "open-accountant-skills": {
+    title: "Open Accountant Skills",
+    shortDesc: "Forty-four open-source financial skills for agents: P&L, budgeting, tax prep, debt payoff and more.",
+    summary: "Works with the team's Wilson CLI or any skills-compatible agent; individual skills can be installed alone.",
+    tldrAnswer: "Open Accountant Skills (openaccountant/skills) is an open-source GitHub repository with 152 stars (as of 2026-12-10) under the MIT license. Forty-four open-source financial skills for agents: P&L, budgeting, tax prep, debt payoff and more.",
+    languageLabel: "English",
+    adviceStudent: "Use the budgeting and debt skills, and check tax parts against Vietnamese rules yourself.",
+    benefitNote: "Unlock with 10 VNE Points to get the original GitHub repository link and a sample prompt.",
+    useCases: [
+      "Build a personal or household business budget.",
+      "Produce a simple P&L.",
+      "Teach personal finance with practical exercises."
+    ],
+    pros: [
+      "Covers many everyday finance tasks.",
+      "Install skills individually."
+    ],
+    limits: [
+      "Tax examples follow foreign systems and do not apply directly to Vietnam; no update in about eight months.",
+      "VNEconomics has not installed or tested this skill; the description summarizes the author README."
+    ],
+    steps: [
+      "Unlock with 10 VNE Points to see the official GitHub link.",
+      "Read the README of `openaccountant/skills` to choose the install method for your agent.",
+      "Place the skill folder (with its SKILL.md) in your agent skills directory, such as `.claude/skills/`, or follow the author instructions.",
+      "Try it on a small task before using it for real work."
+    ],
+    faqs: [
+      {
+        q: "What license does Open Accountant Skills use, and can it be used commercially?",
+        a: "The repository uses the MIT license, which allows use, modification and commercial use as long as the copyright and license notice are kept."
+      },
+      {
+        q: "Has VNEconomics tested Open Accountant Skills?",
+        a: "No. This page summarizes the README of openaccountant/skills and GitHub data from 2026-12-10. Read the original README before installing."
+      }
+    ]
+  },
+  "contract-review-legal-skill": {
+    title: "Contract Review Agent Skill",
+    shortDesc: "A contract review skill: CUAD-based risk detection, market benchmarks and lawyer-ready redlines.",
+    summary: "Install by placing the skill folder in your agent; the README lists support for many tools.",
+    tldrAnswer: "Contract Review Agent Skill (evolsb/claude-legal-skill) is an open-source GitHub repository with 530 stars (as of 2026-12-10) under the MIT license. A contract review skill: CUAD-based risk detection, market benchmarks and lawyer-ready redlines.",
+    languageLabel: "English",
+    adviceStudent: "Use it to prepare, then have a lawyer confirm before signing.",
+    benefitNote: "Unlock with 10 VNE Points to get the original GitHub repository link and a sample prompt.",
+    useCases: [
+      "Quickly review leases, service agreements and NDAs.",
+      "Teach business law with contract examples.",
+      "Prepare questions before meeting a lawyer."
+    ],
+    pros: [
+      "Based on the well-known CUAD dataset.",
+      "Redline output is easy to discuss."
+    ],
+    limits: [
+      "Follows US practice and does not replace legal advice; contracts under Vietnamese law need a local lawyer.",
+      "VNEconomics has not installed or tested this skill; the description summarizes the author README."
+    ],
+    steps: [
+      "Unlock with 10 VNE Points to see the official GitHub link.",
+      "Read the README of `evolsb/claude-legal-skill` to choose the install method for your agent.",
+      "Place the skill folder (with its SKILL.md) in your agent skills directory, such as `.claude/skills/`, or follow the author instructions.",
+      "Try it on a small task before using it for real work."
+    ],
+    faqs: [
+      {
+        q: "What license does Contract Review Agent Skill use, and can it be used commercially?",
+        a: "The repository uses the MIT license, which allows use, modification and commercial use as long as the copyright and license notice are kept."
+      },
+      {
+        q: "Has VNEconomics tested Contract Review Agent Skill?",
+        a: "No. This page summarizes the README of evolsb/claude-legal-skill and GitHub data from 2026-12-10. Read the original README before installing."
+      }
+    ]
+  },
+  "legal-assistant-skills-zh": {
+    title: "Legal Assistant Skills",
+    shortDesc: "Legal workflow skills: four-layer contract review, contract drafting, ad compliance and food label review, law-to-Markdown conversion and legal risk visualization.",
+    summary: "The README disclaims that these are workflows and tools, not formal legal opinions.",
+    tldrAnswer: "Legal Assistant Skills (zh-xx/legal-assistant-skills) is an open-source GitHub repository with 183 stars (as of 2026-12-10) under the Apache-2.0 license. Legal workflow skills: four-layer contract review, contract drafting, ad compliance and food label review, law-to-Markdown conversion and legal risk visualization.",
+    languageLabel: "Chinese",
+    adviceStudent: "Use the workflows and tools, replacing the legal basis with Vietnamese law.",
+    benefitNote: "Unlock with 10 VNE Points to get the original GitHub repository link and a sample prompt.",
+    useCases: [
+      "Learn a structured contract review workflow.",
+      "Convert legal texts to Markdown for lookup.",
+      "Teach legal risk visualization."
+    ],
+    pros: [
+      "Clear review workflow.",
+      "Tool for converting legal texts."
+    ],
+    limits: [
+      "Written for Chinese law and in Chinese; needs adaptation for Vietnam.",
+      "VNEconomics has not installed or tested this skill; the description summarizes the author README."
+    ],
+    steps: [
+      "Unlock with 10 VNE Points to see the official GitHub link.",
+      "Read the README of `zh-xx/legal-assistant-skills` to choose the install method for your agent.",
+      "Place the skill folder (with its SKILL.md) in your agent skills directory, such as `.claude/skills/`, or follow the author instructions.",
+      "Try it on a small task before using it for real work."
+    ],
+    faqs: [
+      {
+        q: "What license does Legal Assistant Skills use, and can it be used commercially?",
+        a: "The repository uses the Apache-2.0 license, which allows use, modification and commercial use as long as the copyright and license notice are kept."
+      },
+      {
+        q: "Has VNEconomics tested Legal Assistant Skills?",
+        a: "No. This page summarizes the README of zh-xx/legal-assistant-skills and GitHub data from 2026-12-10. Read the original README before installing."
+      }
+    ]
+  },
+  "avoid-ai-writing": {
+    title: "avoid-ai-writing: Audit and Rewrite AI Tells",
+    shortDesc: "A skill that audits text for phrases and patterns that read as AI-generated and rewrites them naturally, with four modes: rewrite, detect only, light edit and personal voice profiles.",
+    summary: "The author states results are signals, not proof that a text was written by AI; the rules are calibrated for English.",
+    tldrAnswer: "avoid-ai-writing (conorbronsdon/avoid-ai-writing) is an open-source GitHub repository with 6,627 stars (as of 2026-12-10) under the MIT license. A skill that audits text for phrases and patterns that read as AI-generated and rewrites them naturally, with four modes: rewrite, detect only, light edit and personal voice profiles.",
+    languageLabel: "English",
+    adviceStudent: "Run detect mode first to see issues, then rewrite.",
+    benefitNote: "Unlock with 10 VNE Points to get the original GitHub repository link and a sample prompt.",
+    useCases: [
+      "Edit blog posts, emails and LinkedIn posts before publishing.",
+      "Show students formulaic writing patterns.",
+      "Keep your own voice when writing with AI help."
+    ],
+    pros: [
+      "Clear, simple modes.",
+      "Supports personal voice profiles."
+    ],
+    limits: [
+      "Calibrated for English, not Vietnamese; never use it to accuse someone of cheating.",
+      "VNEconomics has not installed or tested this skill; the description summarizes the author README."
+    ],
+    steps: [
+      "Unlock with 10 VNE Points to see the official GitHub link.",
+      "Read the README of `conorbronsdon/avoid-ai-writing` to choose the install method for your agent.",
+      "Place the skill folder (with its SKILL.md) in your agent skills directory, such as `.claude/skills/`, or follow the author instructions.",
+      "Try it on a small task before using it for real work."
+    ],
+    faqs: [
+      {
+        q: "What license does avoid-ai-writing use, and can it be used commercially?",
+        a: "The repository uses the MIT license, which allows use, modification and commercial use as long as the copyright and license notice are kept."
+      },
+      {
+        q: "Has VNEconomics tested avoid-ai-writing?",
+        a: "No. This page summarizes the README of conorbronsdon/avoid-ai-writing and GitHub data from 2026-12-10. Read the original README before installing."
+      }
+    ]
+  },
+  "resume-skills": {
+    title: "ResumeSkills: Resume and Job Search Skills",
+    shortDesc: "About 20 job-search skills (the README says 20; the repo holds 29 SKILL.md files): ATS-friendly resumes, tailoring to a job post, cover letters, LinkedIn profiles, interview prep and salary negotiation.",
+    summary: "Each skill is a SKILL.md folder usable in Claude and agents that read the format.",
+    tldrAnswer: "ResumeSkills (Paramchoudhary/ResumeSkills) is an open-source GitHub repository with 3,553 stars (as of 2026-12-10) under the MIT license. About 20 job-search skills (the README says 20; the repo holds 29 SKILL.md files): ATS-friendly resumes, tailoring to a job post, cover letters, LinkedIn profiles, interview prep and salary negotiation.",
+    languageLabel: "English",
+    adviceStudent: "Include the real job post so tailoring is closer.",
+    benefitNote: "Unlock with 10 VNE Points to get the original GitHub repository link and a sample prompt.",
+    useCases: [
+      "Final-year students write internship resumes.",
+      "Tailor a resume to each job post.",
+      "Practise behavioural interview answers."
+    ],
+    pros: [
+      "Covers the whole job search.",
+      "Easy to pick single skills."
+    ],
+    limits: [
+      "Built for English-language hiring; some ATS tips do not apply to Vietnamese employers. Last updated 06/2026.",
+      "VNEconomics has not installed or tested this skill; the description summarizes the author README."
+    ],
+    steps: [
+      "Unlock with 10 VNE Points to see the official GitHub link.",
+      "Read the README of `Paramchoudhary/ResumeSkills` to choose the install method for your agent.",
+      "Place the skill folder (with its SKILL.md) in your agent skills directory, such as `.claude/skills/`, or follow the author instructions.",
+      "Try it on a small task before using it for real work."
+    ],
+    faqs: [
+      {
+        q: "What license does ResumeSkills use, and can it be used commercially?",
+        a: "The repository uses the MIT license, which allows use, modification and commercial use as long as the copyright and license notice are kept."
+      },
+      {
+        q: "Has VNEconomics tested ResumeSkills?",
+        a: "No. This page summarizes the README of Paramchoudhary/ResumeSkills and GitHub data from 2026-12-10. Read the original README before installing."
+      }
+    ]
+  },
+  "plain-writing-skill": {
+    title: "Plain Writing Skill",
+    shortDesc: "A skill that helps agents write and edit in plain language: short sentences, clear actors, no needless jargon and the main point first.",
+    summary: "Developed by Shreya Shankar and research collaborators (including CMU contributors), aimed at technical docs, reports and email.",
+    tldrAnswer: "Plain Writing Skill (docwriter-org/plain-writing-skill) is an open-source GitHub repository with 758 stars (as of 2026-12-10) under the MIT license. A skill that helps agents write and edit in plain language: short sentences, clear actors, no needless jargon and the main point first.",
+    languageLabel: "English",
+    adviceStudent: "Ask it to explain each edit so you learn the rules.",
+    benefitNote: "Unlock with 10 VNE Points to get the original GitHub repository link and a sample prompt.",
+    useCases: [
+      "Rewrite reports and guides for non-experts.",
+      "Fix long-winded work emails.",
+      "Tighten project descriptions and proposals."
+    ],
+    pros: [
+      "Clear, easy rules.",
+      "Fits technical documents."
+    ],
+    limits: [
+      "English only; it does not replace a professional editor.",
+      "VNEconomics has not installed or tested this skill; the description summarizes the author README."
+    ],
+    steps: [
+      "Unlock with 10 VNE Points to see the official GitHub link.",
+      "Read the README of `docwriter-org/plain-writing-skill` to choose the install method for your agent.",
+      "Place the skill folder (with its SKILL.md) in your agent skills directory, such as `.claude/skills/`, or follow the author instructions.",
+      "Try it on a small task before using it for real work."
+    ],
+    faqs: [
+      {
+        q: "What license does Plain Writing Skill use, and can it be used commercially?",
+        a: "The repository uses the MIT license, which allows use, modification and commercial use as long as the copyright and license notice are kept."
+      },
+      {
+        q: "Has VNEconomics tested Plain Writing Skill?",
+        a: "No. This page summarizes the README of docwriter-org/plain-writing-skill and GitHub data from 2026-12-10. Read the original README before installing."
+      }
+    ]
+  },
+  "clarity-writing": {
+    title: "clarity by Addy Osmani",
+    shortDesc: "A writing skill by Addy Osmani (Google engineer) that helps agents make text clearer: cut filler, order ideas the way readers need them and replace vague phrasing with concrete sentences.",
+    summary: "Fits design docs, pull request descriptions, technical blog posts and meeting notes.",
+    tldrAnswer: "clarity by Addy Osmani (addyosmani/clarity) is an open-source GitHub repository with 442 stars (as of 2026-12-10) under the MIT license. A writing skill by Addy Osmani (Google engineer) that helps agents make text clearer: cut filler, order ideas the way readers need them and replace vague phrasing with concrete sentences.",
+    languageLabel: "English",
+    adviceStudent: "Paste a draft and ask for a version half as long.",
+    benefitNote: "Unlock with 10 VNE Points to get the original GitHub repository link and a sample prompt.",
+    useCases: [
+      "Write design docs and project specs.",
+      "Tighten technical blog posts.",
+      "Summarise meeting notes for a team."
+    ],
+    pros: [
+      "Well-known author in the web community.",
+      "Short and easy to apply."
+    ],
+    limits: [
+      "Leans toward English technical writing; less suited to long academic text.",
+      "VNEconomics has not installed or tested this skill; the description summarizes the author README."
+    ],
+    steps: [
+      "Unlock with 10 VNE Points to see the official GitHub link.",
+      "Read the README of `addyosmani/clarity` to choose the install method for your agent.",
+      "Place the skill folder (with its SKILL.md) in your agent skills directory, such as `.claude/skills/`, or follow the author instructions.",
+      "Try it on a small task before using it for real work."
+    ],
+    faqs: [
+      {
+        q: "What license does clarity by Addy Osmani use, and can it be used commercially?",
+        a: "The repository uses the MIT license, which allows use, modification and commercial use as long as the copyright and license notice are kept."
+      },
+      {
+        q: "Has VNEconomics tested clarity by Addy Osmani?",
+        a: "No. This page summarizes the README of addyosmani/clarity and GitHub data from 2026-12-10. Read the original README before installing."
+      }
+    ]
+  },
+  "screenwriting-skills": {
+    title: "Screenwriting Skills",
+    shortDesc: "Terry Jia's set of 27 screenwriting skills: idea development, characters, act structure, scene breakdown, dialogue and script review.",
+    summary: "The skill bodies are mostly written in Chinese; they still work when you ask the agent to answer in another language.",
+    tldrAnswer: "Screenwriting Skills (jtydhr88/screenwriting-skills) is an open-source GitHub repository with 2,310 stars (as of 2026-12-10) under the MIT license. Terry Jia's set of 27 screenwriting skills: idea development, characters, act structure, scene breakdown, dialogue and script review.",
+    languageLabel: "Chinese / English",
+    adviceStudent: "Start with idea development before scene breakdown.",
+    benefitNote: "Unlock with 10 VNE Points to get the original GitHub repository link and a sample prompt.",
+    useCases: [
+      "Write scripts for short videos and ads.",
+      "Teach a digital content creation course.",
+      "Structure a corporate documentary."
+    ],
+    pros: [
+      "Covers the screenwriting workflow.",
+      "Many specialised skills."
+    ],
+    limits: [
+      "Skill bodies are in Chinese; judge creative suggestions yourself.",
+      "VNEconomics has not installed or tested this skill; the description summarizes the author README."
+    ],
+    steps: [
+      "Unlock with 10 VNE Points to see the official GitHub link.",
+      "Read the README of `jtydhr88/screenwriting-skills` to choose the install method for your agent.",
+      "Place the skill folder (with its SKILL.md) in your agent skills directory, such as `.claude/skills/`, or follow the author instructions.",
+      "Try it on a small task before using it for real work."
+    ],
+    faqs: [
+      {
+        q: "What license does Screenwriting Skills use, and can it be used commercially?",
+        a: "The repository uses the MIT license, which allows use, modification and commercial use as long as the copyright and license notice are kept."
+      },
+      {
+        q: "Has VNEconomics tested Screenwriting Skills?",
+        a: "No. This page summarizes the README of jtydhr88/screenwriting-skills and GitHub data from 2026-12-10. Read the original README before installing."
+      }
+    ]
+  },
+  "story-skills": {
+    title: "story-skills: Long-form Fiction Writing",
+    shortDesc: "A long-form fiction skill set: build a story bible (characters, settings, timeline), write by chapter and use a command-line tool to check continuity.",
+    summary: "The README mentions the author's paid Plothold app; the skills in the repository work on their own.",
+    tldrAnswer: "story-skills (danjdewhurst/story-skills) is an open-source GitHub repository with 512 stars (as of 2026-12-10) under the MIT license. A long-form fiction skill set: build a story bible (characters, settings, timeline), write by chapter and use a command-line tool to check continuity.",
+    languageLabel: "English",
+    adviceStudent: "Complete the story bible before chapter one.",
+    benefitNote: "Unlock with 10 VNE Points to get the original GitHub repository link and a sample prompt.",
+    useCases: [
+      "Write multi-chapter stories and novels.",
+      "Keep characters and plot consistent.",
+      "Teach creative writing."
+    ],
+    pros: [
+      "Structured story bible.",
+      "Tool-based continuity checks."
+    ],
+    limits: [
+      "Mentions a paid product; English only.",
+      "VNEconomics has not installed or tested this skill; the description summarizes the author README."
+    ],
+    steps: [
+      "Unlock with 10 VNE Points to see the official GitHub link.",
+      "Read the README of `danjdewhurst/story-skills` to choose the install method for your agent.",
+      "Place the skill folder (with its SKILL.md) in your agent skills directory, such as `.claude/skills/`, or follow the author instructions.",
+      "Try it on a small task before using it for real work."
+    ],
+    faqs: [
+      {
+        q: "What license does story-skills use, and can it be used commercially?",
+        a: "The repository uses the MIT license, which allows use, modification and commercial use as long as the copyright and license notice are kept."
+      },
+      {
+        q: "Has VNEconomics tested story-skills?",
+        a: "No. This page summarizes the README of danjdewhurst/story-skills and GitHub data from 2026-12-10. Read the original README before installing."
+      }
+    ]
+  },
+  "opc-skills": {
+    title: "OPC Skills for Solopreneurs",
+    shortDesc: "A skill pack for one-person companies: banners, logos, domain hunting, Product Hunt launch prep, Reddit and Twitter/X research and SEO/GEO.",
+    summary: "Some skills call outside services such as image models or social APIs and need your own API keys.",
+    tldrAnswer: "OPC Skills for Solopreneurs (ReScienceLab/opc-skills) is an open-source GitHub repository with 1,958 stars (as of 2026-12-10) under the Apache-2.0 license. A skill pack for one-person companies: banners, logos, domain hunting, Product Hunt launch prep, Reddit and Twitter/X research and SEO/GEO.",
+    languageLabel: "English",
+    adviceStudent: "Pick 2-3 skills you need instead of installing everything.",
+    benefitNote: "Unlock with 10 VNE Points to get the original GitHub repository link and a sample prompt.",
+    useCases: [
+      "Small founders build a brand identity themselves.",
+      "Prepare a digital product launch.",
+      "Research communities before selling."
+    ],
+    pros: [
+      "Many practical jobs for solo founders.",
+      "Apache-2.0 license."
+    ],
+    limits: [
+      "Some skills need API keys and may cost money; review content before posting.",
+      "VNEconomics has not installed or tested this skill; the description summarizes the author README."
+    ],
+    steps: [
+      "Unlock with 10 VNE Points to see the official GitHub link.",
+      "Read the README of `ReScienceLab/opc-skills` to choose the install method for your agent.",
+      "Place the skill folder (with its SKILL.md) in your agent skills directory, such as `.claude/skills/`, or follow the author instructions.",
+      "Try it on a small task before using it for real work."
+    ],
+    faqs: [
+      {
+        q: "What license does OPC Skills for Solopreneurs use, and can it be used commercially?",
+        a: "The repository uses the Apache-2.0 license, which allows use, modification and commercial use as long as the copyright and license notice are kept."
+      },
+      {
+        q: "Has VNEconomics tested OPC Skills for Solopreneurs?",
+        a: "No. This page summarizes the README of ReScienceLab/opc-skills and GitHub data from 2026-12-10. Read the original README before installing."
+      }
+    ]
+  },
+  "sensenova-skills": {
+    title: "SenseNova-Skills",
+    shortDesc: "SenseTime's set of 86 office skills: infographics, PPT, Excel processing, deep research and report writing.",
+    summary: "Many skills need a SenseNova API key (a SenseTime service) to call its image and text models.",
+    tldrAnswer: "SenseNova-Skills (OpenSenseNova/SenseNova-Skills) is an open-source GitHub repository with 6,149 stars (as of 2026-12-10) under the MIT license. SenseTime's set of 86 office skills: infographics, PPT, Excel processing, deep research and report writing.",
+    languageLabel: "Chinese / English",
+    adviceStudent: "Try the infographic skill first to judge quality.",
+    benefitNote: "Unlock with 10 VNE Points to get the original GitHub repository link and a sample prompt.",
+    useCases: [
+      "Make infographics and slides for reports.",
+      "Process data spreadsheets.",
+      "Research a topic quickly."
+    ],
+    pros: [
+      "Large number of skills.",
+      "Built by a major AI company."
+    ],
+    limits: [
+      "Needs a SenseNova API key and may cost money; much of the documentation is in Chinese.",
+      "VNEconomics has not installed or tested this skill; the description summarizes the author README."
+    ],
+    steps: [
+      "Unlock with 10 VNE Points to see the official GitHub link.",
+      "Read the README of `OpenSenseNova/SenseNova-Skills` to choose the install method for your agent.",
+      "Place the skill folder (with its SKILL.md) in your agent skills directory, such as `.claude/skills/`, or follow the author instructions.",
+      "Try it on a small task before using it for real work."
+    ],
+    faqs: [
+      {
+        q: "What license does SenseNova-Skills use, and can it be used commercially?",
+        a: "The repository uses the MIT license, which allows use, modification and commercial use as long as the copyright and license notice are kept."
+      },
+      {
+        q: "Has VNEconomics tested SenseNova-Skills?",
+        a: "No. This page summarizes the README of OpenSenseNova/SenseNova-Skills and GitHub data from 2026-12-10. Read the original README before installing."
+      }
+    ]
+  },
+  "launch-your-agent": {
+    title: "launch-your-agent by Anthropic",
+    shortDesc: "Anthropic's official reference for building and launching an agent on Claude Managed Agents: configuration, tools, environment and deployment flow.",
+    summary: "The README says it is a reference and not actively maintained.",
+    tldrAnswer: "launch-your-agent by Anthropic (anthropics/launch-your-agent) is an open-source GitHub repository with 1,642 stars (as of 2026-12-10) under the Apache-2.0 license. Anthropic's official reference for building and launching an agent on Claude Managed Agents: configuration, tools, environment and deployment flow.",
+    languageLabel: "English",
+    adviceStudent: "Read the current Claude Managed Agents docs before running it.",
+    benefitNote: "Unlock with 10 VNE Points to get the original GitHub repository link and a sample prompt.",
+    useCases: [
+      "Learn to build agents on Anthropic's platform.",
+      "Scaffold an internal agent project.",
+      "Teach an applied generative AI course."
+    ],
+    pros: [
+      "Official source.",
+      "Apache-2.0 license."
+    ],
+    limits: [
+      "Not maintained; APIs may have changed, so check current docs.",
+      "VNEconomics has not installed or tested this skill; the description summarizes the author README."
+    ],
+    steps: [
+      "Unlock with 10 VNE Points to see the official GitHub link.",
+      "Read the README of `anthropics/launch-your-agent` to choose the install method for your agent.",
+      "Place the skill folder (with its SKILL.md) in your agent skills directory, such as `.claude/skills/`, or follow the author instructions.",
+      "Try it on a small task before using it for real work."
+    ],
+    faqs: [
+      {
+        q: "What license does launch-your-agent by Anthropic use, and can it be used commercially?",
+        a: "The repository uses the Apache-2.0 license, which allows use, modification and commercial use as long as the copyright and license notice are kept."
+      },
+      {
+        q: "Has VNEconomics tested launch-your-agent by Anthropic?",
+        a: "No. This page summarizes the README of anthropics/launch-your-agent and GitHub data from 2026-12-10. Read the original README before installing."
+      }
+    ]
+  },
+  "power-platform-skills": {
+    title: "Microsoft Power Platform Skills",
+    shortDesc: "Microsoft's official skills that help agents work with Power Platform: build Power Pages sites, create Power Automate flows and use the command-line tools.",
+    summary: "The skills are designed to ask the user before running commands that change an environment.",
+    tldrAnswer: "Microsoft Power Platform Skills (microsoft/power-platform-skills) is an open-source GitHub repository with 1,218 stars (as of 2026-12-10) under the MIT license. Microsoft's official skills that help agents work with Power Platform: build Power Pages sites, create Power Automate flows and use the command-line tools.",
+    languageLabel: "English",
+    adviceStudent: "Use a test environment before production.",
+    benefitNote: "Unlock with 10 VNE Points to get the original GitHub repository link and a sample prompt.",
+    useCases: [
+      "Build internal portals with Power Pages.",
+      "Automate office workflows.",
+      "Teach enterprise digital transformation."
+    ],
+    pros: [
+      "Official Microsoft source.",
+      "Asks before running commands."
+    ],
+    limits: [
+      "Needs a Power Platform account and license; try changes in a dev environment.",
+      "VNEconomics has not installed or tested this skill; the description summarizes the author README."
+    ],
+    steps: [
+      "Unlock with 10 VNE Points to see the official GitHub link.",
+      "Read the README of `microsoft/power-platform-skills` to choose the install method for your agent.",
+      "Place the skill folder (with its SKILL.md) in your agent skills directory, such as `.claude/skills/`, or follow the author instructions.",
+      "Try it on a small task before using it for real work."
+    ],
+    faqs: [
+      {
+        q: "What license does Microsoft Power Platform Skills use, and can it be used commercially?",
+        a: "The repository uses the MIT license, which allows use, modification and commercial use as long as the copyright and license notice are kept."
+      },
+      {
+        q: "Has VNEconomics tested Microsoft Power Platform Skills?",
+        a: "No. This page summarizes the README of microsoft/power-platform-skills and GitHub data from 2026-12-10. Read the original README before installing."
+      }
+    ]
+  },
+  "motion-design-skill": {
+    title: "LottieFiles Motion Design Skill",
+    shortDesc: "A LottieFiles skill that brings motion design principles (duration, easing curves, rhythm, transitions) to agents creating UI animation, Lottie or CSS.",
+    summary: "Helps AI-made animation feel smoother and more intentional.",
+    tldrAnswer: "LottieFiles Motion Design Skill (LottieFiles/motion-design-skill) is an open-source GitHub repository with 4,369 stars (as of 2026-12-10) under the MIT license. A LottieFiles skill that brings motion design principles (duration, easing curves, rhythm, transitions) to agents creating UI animation, Lottie or CSS.",
+    languageLabel: "English",
+    adviceStudent: "State the purpose of the motion (attention, direction) in your request.",
+    benefitNote: "Unlock with 10 VNE Points to get the original GitHub repository link and a sample prompt.",
+    useCases: [
+      "Animate websites and apps.",
+      "Add motion to slides and short videos.",
+      "Teach interaction design."
+    ],
+    pros: [
+      "From a company specialised in Lottie animation.",
+      "Clear principles."
+    ],
+    limits: [
+      "Check animation performance and accessibility yourself.",
+      "VNEconomics has not installed or tested this skill; the description summarizes the author README."
+    ],
+    steps: [
+      "Unlock with 10 VNE Points to see the official GitHub link.",
+      "Read the README of `LottieFiles/motion-design-skill` to choose the install method for your agent.",
+      "Place the skill folder (with its SKILL.md) in your agent skills directory, such as `.claude/skills/`, or follow the author instructions.",
+      "Try it on a small task before using it for real work."
+    ],
+    faqs: [
+      {
+        q: "What license does LottieFiles Motion Design Skill use, and can it be used commercially?",
+        a: "The repository uses the MIT license, which allows use, modification and commercial use as long as the copyright and license notice are kept."
+      },
+      {
+        q: "Has VNEconomics tested LottieFiles Motion Design Skill?",
+        a: "No. This page summarizes the README of LottieFiles/motion-design-skill and GitHub data from 2026-12-10. Read the original README before installing."
+      }
+    ]
+  },
+  "boring-marketing-skills": {
+    title: "Boring Marketing Skills",
+    shortDesc: "A set of 32 practical marketing skills: positioning, messaging, landing pages, email, content, ads and a local-business pack.",
+    summary: "The README says the skills need no paid tools, only your inputs and the agent's knowledge.",
+    tldrAnswer: "Boring Marketing Skills (boringmarketer/boring-marketing-skills) is an open-source GitHub repository with 1,021 stars (as of 2026-12-10) under the MIT license. A set of 32 practical marketing skills: positioning, messaging, landing pages, email, content, ads and a local-business pack.",
+    languageLabel: "English",
+    adviceStudent: "Give it a target customer profile before using other skills.",
+    benefitNote: "Unlock with 10 VNE Points to get the original GitHub repository link and a sample prompt.",
+    useCases: [
+      "Craft messaging and landing pages for a new product.",
+      "Market a local shop, cafe or clinic.",
+      "Hands-on exercises for an intro marketing course."
+    ],
+    pros: [
+      "No paid tools required.",
+      "Includes a local-business pack."
+    ],
+    limits: [
+      "Examples follow the US market; adapt for Vietnamese consumers.",
+      "VNEconomics has not installed or tested this skill; the description summarizes the author README."
+    ],
+    steps: [
+      "Unlock with 10 VNE Points to see the official GitHub link.",
+      "Read the README of `boringmarketer/boring-marketing-skills` to choose the install method for your agent.",
+      "Place the skill folder (with its SKILL.md) in your agent skills directory, such as `.claude/skills/`, or follow the author instructions.",
+      "Try it on a small task before using it for real work."
+    ],
+    faqs: [
+      {
+        q: "What license does Boring Marketing Skills use, and can it be used commercially?",
+        a: "The repository uses the MIT license, which allows use, modification and commercial use as long as the copyright and license notice are kept."
+      },
+      {
+        q: "Has VNEconomics tested Boring Marketing Skills?",
+        a: "No. This page summarizes the README of boringmarketer/boring-marketing-skills and GitHub data from 2026-12-10. Read the original README before installing."
+      }
+    ]
+  },
+  "facebook-skills": {
+    title: "Facebook Skills",
+    shortDesc: "Eight Facebook skills: ideation, post writing, content calendars, reading and analysing comments (via Apify) and community replies.",
+    summary: "The workflow asks the user to approve before anything is posted.",
+    tldrAnswer: "Facebook Skills (sergebulaev/facebook-skills) is an open-source GitHub repository with 169 stars (as of 2026-12-10) under the MIT license. Eight Facebook skills: ideation, post writing, content calendars, reading and analysing comments (via Apify) and community replies.",
+    languageLabel: "English",
+    adviceStudent: "Use the comment analysis to mine content ideas.",
+    benefitNote: "Unlock with 10 VNE Points to get the original GitHub repository link and a sample prompt.",
+    useCases: [
+      "Manage a business or school page.",
+      "Analyse customer feedback in comments.",
+      "Plan a monthly content calendar."
+    ],
+    pros: [
+      "Approve-before-publish step.",
+      "Analyses real comments."
+    ],
+    limits: [
+      "Reading comments needs an Apify account (paid); follow Meta's data policies.",
+      "VNEconomics has not installed or tested this skill; the description summarizes the author README."
+    ],
+    steps: [
+      "Unlock with 10 VNE Points to see the official GitHub link.",
+      "Read the README of `sergebulaev/facebook-skills` to choose the install method for your agent.",
+      "Place the skill folder (with its SKILL.md) in your agent skills directory, such as `.claude/skills/`, or follow the author instructions.",
+      "Try it on a small task before using it for real work."
+    ],
+    faqs: [
+      {
+        q: "What license does Facebook Skills use, and can it be used commercially?",
+        a: "The repository uses the MIT license, which allows use, modification and commercial use as long as the copyright and license notice are kept."
+      },
+      {
+        q: "Has VNEconomics tested Facebook Skills?",
+        a: "No. This page summarizes the README of sergebulaev/facebook-skills and GitHub data from 2026-12-10. Read the original README before installing."
+      }
+    ]
+  },
+  "tiktok-skills": {
+    title: "TikTok Skills",
+    shortDesc: "Eight TikTok skills from the author of Facebook Skills: trend research, competitor video analysis (via Apify), hooks, scripts and captions.",
+    summary: "The output is a plan and scripts for you to film and edit.",
+    tldrAnswer: "TikTok Skills (sergebulaev/tiktok-skills) is an open-source GitHub repository with 166 stars (as of 2026-12-10) under the MIT license. Eight TikTok skills from the author of Facebook Skills: trend research, competitor video analysis (via Apify), hooks, scripts and captions.",
+    languageLabel: "English",
+    adviceStudent: "Analyse ten competitor videos before scripting.",
+    benefitNote: "Unlock with 10 VNE Points to get the original GitHub repository link and a sample prompt.",
+    useCases: [
+      "Script short videos for a brand.",
+      "Track trends in your industry.",
+      "Teach social media marketing."
+    ],
+    pros: [
+      "Grounded in real video data.",
+      "Same family as Facebook Skills."
+    ],
+    limits: [
+      "Needs an Apify account (paid); trends change fast.",
+      "VNEconomics has not installed or tested this skill; the description summarizes the author README."
+    ],
+    steps: [
+      "Unlock with 10 VNE Points to see the official GitHub link.",
+      "Read the README of `sergebulaev/tiktok-skills` to choose the install method for your agent.",
+      "Place the skill folder (with its SKILL.md) in your agent skills directory, such as `.claude/skills/`, or follow the author instructions.",
+      "Try it on a small task before using it for real work."
+    ],
+    faqs: [
+      {
+        q: "What license does TikTok Skills use, and can it be used commercially?",
+        a: "The repository uses the MIT license, which allows use, modification and commercial use as long as the copyright and license notice are kept."
+      },
+      {
+        q: "Has VNEconomics tested TikTok Skills?",
+        a: "No. This page summarizes the README of sergebulaev/tiktok-skills and GitHub data from 2026-12-10. Read the original README before installing."
+      }
+    ]
+  },
+  "viral-content-skills": {
+    title: "Vyral Content Skills",
+    shortDesc: "Short-video writing skills based on patterns the authors drew from about 200,000 viral videos: hooks, structure and calls to action.",
+    summary: "The 200,000 figure is the authors' claim; the source data is not available to verify.",
+    tldrAnswer: "Vyral Content Skills (vyralcontent/content-skills) is an open-source GitHub repository with 365 stars (as of 2026-12-10) under the MIT license. Short-video writing skills based on patterns the authors drew from about 200,000 viral videos: hooks, structure and calls to action.",
+    languageLabel: "English",
+    adviceStudent: "Test several hooks for one video and measure real results.",
+    benefitNote: "Unlock with 10 VNE Points to get the original GitHub repository link and a sample prompt.",
+    useCases: [
+      "Write hooks for Reels, TikTok and Shorts.",
+      "Improve sales video scripts.",
+      "Discuss viral content in class."
+    ],
+    pros: [
+      "Concrete hook patterns.",
+      "Easy to apply."
+    ],
+    limits: [
+      "Source data is not public; last updated 06/2026.",
+      "VNEconomics has not installed or tested this skill; the description summarizes the author README."
+    ],
+    steps: [
+      "Unlock with 10 VNE Points to see the official GitHub link.",
+      "Read the README of `vyralcontent/content-skills` to choose the install method for your agent.",
+      "Place the skill folder (with its SKILL.md) in your agent skills directory, such as `.claude/skills/`, or follow the author instructions.",
+      "Try it on a small task before using it for real work."
+    ],
+    faqs: [
+      {
+        q: "What license does Vyral Content Skills use, and can it be used commercially?",
+        a: "The repository uses the MIT license, which allows use, modification and commercial use as long as the copyright and license notice are kept."
+      },
+      {
+        q: "Has VNEconomics tested Vyral Content Skills?",
+        a: "No. This page summarizes the README of vyralcontent/content-skills and GitHub data from 2026-12-10. Read the original README before installing."
+      }
+    ]
+  },
+  "seo-landing": {
+    title: "seo-landing",
+    shortDesc: "A skill that helps agents build SEO-ready landing pages: keyword choice, heading structure, intent-based content, meta tags and structured data.",
+    summary: "Fits service and product pages built in code or a website builder.",
+    tldrAnswer: "seo-landing (aleksandr-alhoff/seo-landing) is an open-source GitHub repository with 211 stars (as of 2026-12-10) under the MIT license. A skill that helps agents build SEO-ready landing pages: keyword choice, heading structure, intent-based content, meta tags and structured data.",
+    languageLabel: "English",
+    adviceStudent: "Supply a researched keyword list for closer results.",
+    benefitNote: "Unlock with 10 VNE Points to get the original GitHub repository link and a sample prompt.",
+    useCases: [
+      "Build service pages for a business.",
+      "Optimise course and admissions pages.",
+      "On-page SEO exercises for students."
+    ],
+    pros: [
+      "Covers on-page factors.",
+      "Includes structured data."
+    ],
+    limits: [
+      "No real keyword data; verify with your own SEO tools.",
+      "VNEconomics has not installed or tested this skill; the description summarizes the author README."
+    ],
+    steps: [
+      "Unlock with 10 VNE Points to see the official GitHub link.",
+      "Read the README of `aleksandr-alhoff/seo-landing` to choose the install method for your agent.",
+      "Place the skill folder (with its SKILL.md) in your agent skills directory, such as `.claude/skills/`, or follow the author instructions.",
+      "Try it on a small task before using it for real work."
+    ],
+    faqs: [
+      {
+        q: "What license does seo-landing use, and can it be used commercially?",
+        a: "The repository uses the MIT license, which allows use, modification and commercial use as long as the copyright and license notice are kept."
+      },
+      {
+        q: "Has VNEconomics tested seo-landing?",
+        a: "No. This page summarizes the README of aleksandr-alhoff/seo-landing and GitHub data from 2026-12-10. Read the original README before installing."
+      }
+    ]
+  },
+  "marketing-agi": {
+    title: "Marketing AGI",
+    shortDesc: "A marketing analysis skill with 14 modules (positioning, competitors, channels, content, conversion and more), scoring each part with a section for what it could not determine.",
+    summary: "Stating unknowns helps avoid overconfident conclusions.",
+    tldrAnswer: "Marketing AGI (holy-templar/marketing-agi) is an open-source GitHub repository with 247 stars (as of 2026-12-10) under the MIT license. A marketing analysis skill with 14 modules (positioning, competitors, channels, content, conversion and more), scoring each part with a section for what it could not determine.",
+    languageLabel: "English",
+    adviceStudent: "Provide real data (traffic, revenue) so the audit has a basis.",
+    benefitNote: "Unlock with 10 VNE Points to get the original GitHub repository link and a sample prompt.",
+    useCases: [
+      "Audit a company's marketing.",
+      "Case analysis exercises for students.",
+      "Prepare a client proposal."
+    ],
+    pros: [
+      "Scores plus stated unknowns.",
+      "Clear modular structure."
+    ],
+    limits: [
+      "Scores are AI judgements, not industry standards; last updated 08/2026.",
+      "VNEconomics has not installed or tested this skill; the description summarizes the author README."
+    ],
+    steps: [
+      "Unlock with 10 VNE Points to see the official GitHub link.",
+      "Read the README of `holy-templar/marketing-agi` to choose the install method for your agent.",
+      "Place the skill folder (with its SKILL.md) in your agent skills directory, such as `.claude/skills/`, or follow the author instructions.",
+      "Try it on a small task before using it for real work."
+    ],
+    faqs: [
+      {
+        q: "What license does Marketing AGI use, and can it be used commercially?",
+        a: "The repository uses the MIT license, which allows use, modification and commercial use as long as the copyright and license notice are kept."
+      },
+      {
+        q: "Has VNEconomics tested Marketing AGI?",
+        a: "No. This page summarizes the README of holy-templar/marketing-agi and GitHub data from 2026-12-10. Read the original README before installing."
+      }
+    ]
+  },
+  "marketing-skill-n8n": {
+    title: "marketing-skill",
+    shortDesc: "Fourteen marketing skills: research, content writing, scheduling and publishing through n8n or Make, with a user approval step before posting.",
+    summary: "Fits people who already run n8n or Make workflows.",
+    tldrAnswer: "marketing-skill (marcosmodly/marketing-skill) is an open-source GitHub repository with 161 stars (as of 2026-12-10) under the MIT license. Fourteen marketing skills: research, content writing, scheduling and publishing through n8n or Make, with a user approval step before posting.",
+    languageLabel: "English",
+    adviceStudent: "Test with a secondary account first.",
+    benefitNote: "Unlock with 10 VNE Points to get the original GitHub repository link and a sample prompt.",
+    useCases: [
+      "Automate a social posting calendar.",
+      "Combine agents with n8n at work.",
+      "Teach marketing automation."
+    ],
+    pros: [
+      "Approval step before publishing.",
+      "Connects to n8n and Make."
+    ],
+    limits: [
+      "You must build the n8n or Make flows; check social account permissions carefully.",
+      "VNEconomics has not installed or tested this skill; the description summarizes the author README."
+    ],
+    steps: [
+      "Unlock with 10 VNE Points to see the official GitHub link.",
+      "Read the README of `marcosmodly/marketing-skill` to choose the install method for your agent.",
+      "Place the skill folder (with its SKILL.md) in your agent skills directory, such as `.claude/skills/`, or follow the author instructions.",
+      "Try it on a small task before using it for real work."
+    ],
+    faqs: [
+      {
+        q: "What license does marketing-skill use, and can it be used commercially?",
+        a: "The repository uses the MIT license, which allows use, modification and commercial use as long as the copyright and license notice are kept."
+      },
+      {
+        q: "Has VNEconomics tested marketing-skill?",
+        a: "No. This page summarizes the README of marcosmodly/marketing-skill and GitHub data from 2026-12-10. Read the original README before installing."
+      }
+    ]
+  },
+  "sealeap-ecommerce-skills": {
+    title: "SeaLeap E-commerce Skills",
+    shortDesc: "198 cross-border e-commerce skills for Amazon, Shopify, TikTok Shop, Mercado Libre and OZON: product research, listings, ads and customer service.",
+    summary: "The main README is in Chinese.",
+    tldrAnswer: "SeaLeap E-commerce Skills (xjli360/sealeap-ecommerce-skills) is an open-source GitHub repository with 200 stars (as of 2026-12-10) under the MIT license. 198 cross-border e-commerce skills for Amazon, Shopify, TikTok Shop, Mercado Libre and OZON: product research, listings, ads and customer service.",
+    languageLabel: "Chinese / English",
+    adviceStudent: "Pick skills for the platform you sell on.",
+    benefitNote: "Unlock with 10 VNE Points to get the original GitHub repository link and a sample prompt.",
+    useCases: [
+      "Write product listings for Amazon or Shopify.",
+      "Research export markets.",
+      "Teach international e-commerce."
+    ],
+    pros: [
+      "Many platforms.",
+      "Large number of skills."
+    ],
+    limits: [
+      "Chinese README; quality varies across skills, so read before use.",
+      "VNEconomics has not installed or tested this skill; the description summarizes the author README."
+    ],
+    steps: [
+      "Unlock with 10 VNE Points to see the official GitHub link.",
+      "Read the README of `xjli360/sealeap-ecommerce-skills` to choose the install method for your agent.",
+      "Place the skill folder (with its SKILL.md) in your agent skills directory, such as `.claude/skills/`, or follow the author instructions.",
+      "Try it on a small task before using it for real work."
+    ],
+    faqs: [
+      {
+        q: "What license does SeaLeap E-commerce Skills use, and can it be used commercially?",
+        a: "The repository uses the MIT license, which allows use, modification and commercial use as long as the copyright and license notice are kept."
+      },
+      {
+        q: "Has VNEconomics tested SeaLeap E-commerce Skills?",
+        a: "No. This page summarizes the README of xjli360/sealeap-ecommerce-skills and GitHub data from 2026-12-10. Read the original README before installing."
+      }
+    ]
+  },
+  "thinkwithblack-skill": {
+    title: "ThinkWithBlack Marketing Skills",
+    shortDesc: "A library of about 365 marketing skills from a Taiwanese author: strategy, digital ads, content, analytics and branding.",
+    summary: "Written in Traditional Chinese and English.",
+    tldrAnswer: "ThinkWithBlack Marketing Skills (backtrue/thinkwithblack-skill) is an open-source GitHub repository with 284 stars (as of 2026-12-10) under the MIT license. A library of about 365 marketing skills from a Taiwanese author: strategy, digital ads, content, analytics and branding.",
+    languageLabel: "Chinese / English",
+    adviceStudent: "Use it as a reference library and load only the skill you need.",
+    benefitNote: "Unlock with 10 VNE Points to get the original GitHub repository link and a sample prompt.",
+    useCases: [
+      "Look up marketing frameworks by topic.",
+      "Plan digital ad campaigns.",
+      "Reference material for marketing lecturers."
+    ],
+    pros: [
+      "Very large library.",
+      "Bilingual."
+    ],
+    limits: [
+      "Many skills are in Traditional Chinese; select rather than install all.",
+      "VNEconomics has not installed or tested this skill; the description summarizes the author README."
+    ],
+    steps: [
+      "Unlock with 10 VNE Points to see the official GitHub link.",
+      "Read the README of `backtrue/thinkwithblack-skill` to choose the install method for your agent.",
+      "Place the skill folder (with its SKILL.md) in your agent skills directory, such as `.claude/skills/`, or follow the author instructions.",
+      "Try it on a small task before using it for real work."
+    ],
+    faqs: [
+      {
+        q: "What license does ThinkWithBlack Marketing Skills use, and can it be used commercially?",
+        a: "The repository uses the MIT license, which allows use, modification and commercial use as long as the copyright and license notice are kept."
+      },
+      {
+        q: "Has VNEconomics tested ThinkWithBlack Marketing Skills?",
+        a: "No. This page summarizes the README of backtrue/thinkwithblack-skill and GitHub data from 2026-12-10. Read the original README before installing."
+      }
+    ]
+  },
+  "guizang-ppt-skill": {
+    title: "Guizang PPT Skill",
+    shortDesc: "A skill that builds swipeable HTML slide decks in editorial magazine and Swiss design styles: grid layouts, large type, full-bleed images, opened in a browser.",
+    summary: "One of the most-starred slide skills on GitHub (31,144 stars on 10/12/2026).",
+    tldrAnswer: "Guizang PPT Skill (op7418/guizang-ppt-skill) is an open-source GitHub repository with 31,144 stars (as of 2026-12-10) under the AGPL-3.0 license. A skill that builds swipeable HTML slide decks in editorial magazine and Swiss design styles: grid layouts, large type, full-bleed images, opened in a browser.",
+    languageLabel: "Chinese / English",
+    adviceStudent: "Give content already split per slide for better layouts.",
+    benefitNote: "Unlock with 10 VNE Points to get the original GitHub repository link and a sample prompt.",
+    useCases: [
+      "Make good-looking talks and lectures quickly.",
+      "Present reports in a magazine style.",
+      "Share slides with a single link."
+    ],
+    pros: [
+      "Distinctive design.",
+      "Large user community."
+    ],
+    limits: [
+      "AGPL-3.0 license; output is HTML, not a PPTX you can edit in PowerPoint.",
+      "VNEconomics has not installed or tested this skill; the description summarizes the author README."
+    ],
+    steps: [
+      "Unlock with 10 VNE Points to see the official GitHub link.",
+      "Read the README of `op7418/guizang-ppt-skill` to choose the install method for your agent.",
+      "Place the skill folder (with its SKILL.md) in your agent skills directory, such as `.claude/skills/`, or follow the author instructions.",
+      "Try it on a small task before using it for real work."
+    ],
+    faqs: [
+      {
+        q: "What license does Guizang PPT Skill use, and can it be used commercially?",
+        a: "The skill uses AGPL-3.0: you may use, modify and use it commercially, but if you distribute a modified version or offer it as a network service you must publish the source under the same license. Slides you create are your own output; read the LICENSE file before building it into a commercial product."
+      },
+      {
+        q: "Has VNEconomics tested Guizang PPT Skill?",
+        a: "No. This page summarizes the README of op7418/guizang-ppt-skill and GitHub data from 2026-12-10. Read the original README before installing."
+      }
+    ]
+  },
+  "luobo-ppt": {
+    title: "Luobo PPT",
+    shortDesc: "A skill that produces native PPTX files editable in PowerPoint, with 14 styles; it can restyle slides from a reference image.",
+    summary: "Documentation is in Chinese.",
+    tldrAnswer: "Luobo PPT (zhouwei713/luobo-ppt) is an open-source GitHub repository with 550 stars (as of 2026-12-10) under the MIT license. A skill that produces native PPTX files editable in PowerPoint, with 14 styles; it can restyle slides from a reference image.",
+    languageLabel: "Chinese",
+    adviceStudent: "Provide one slide image you like to keep a consistent style.",
+    benefitNote: "Unlock with 10 VNE Points to get the original GitHub repository link and a sample prompt.",
+    useCases: [
+      "Make report slides you will keep editing.",
+      "Restyle an old deck to a reference.",
+      "Standardise slides for a department."
+    ],
+    pros: [
+      "Editable PPTX output.",
+      "Learns style from a reference image."
+    ],
+    limits: [
+      "Chinese documentation; styles lean toward Chinese market tastes.",
+      "VNEconomics has not installed or tested this skill; the description summarizes the author README."
+    ],
+    steps: [
+      "Unlock with 10 VNE Points to see the official GitHub link.",
+      "Read the README of `zhouwei713/luobo-ppt` to choose the install method for your agent.",
+      "Place the skill folder (with its SKILL.md) in your agent skills directory, such as `.claude/skills/`, or follow the author instructions.",
+      "Try it on a small task before using it for real work."
+    ],
+    faqs: [
+      {
+        q: "What license does Luobo PPT use, and can it be used commercially?",
+        a: "The repository uses the MIT license, which allows use, modification and commercial use as long as the copyright and license notice are kept."
+      },
+      {
+        q: "Has VNEconomics tested Luobo PPT?",
+        a: "No. This page summarizes the README of zhouwei713/luobo-ppt and GitHub data from 2026-12-10. Read the original README before installing."
+      }
+    ]
+  },
+  "revealjs-skill": {
+    title: "reveal.js Skill",
+    shortDesc: "A skill that helps agents build decks with reveal.js: layouts, transitions, code blocks, equations, speaker notes and PDF export.",
+    summary: "Fits lecturers and engineers used to making slides in code.",
+    tldrAnswer: "reveal.js Skill (ryanbbrown/revealjs-skill) is an open-source GitHub repository with 430 stars (as of 2026-12-10) under the MIT license. A skill that helps agents build decks with reveal.js: layouts, transitions, code blocks, equations, speaker notes and PDF export.",
+    languageLabel: "English",
+    adviceStudent: "Ask for speaker notes to rehearse.",
+    benefitNote: "Unlock with 10 VNE Points to get the original GitHub repository link and a sample prompt.",
+    useCases: [
+      "Lectures with equations and code.",
+      "Technical conference talks.",
+      "Slides managed in Git."
+    ],
+    pros: [
+      "Uses a popular open-source library.",
+      "Supports equations and code."
+    ],
+    limits: [
+      "Last updated 05/2026; some HTML knowledge helps for tweaks.",
+      "VNEconomics has not installed or tested this skill; the description summarizes the author README."
+    ],
+    steps: [
+      "Unlock with 10 VNE Points to see the official GitHub link.",
+      "Read the README of `ryanbbrown/revealjs-skill` to choose the install method for your agent.",
+      "Place the skill folder (with its SKILL.md) in your agent skills directory, such as `.claude/skills/`, or follow the author instructions.",
+      "Try it on a small task before using it for real work."
+    ],
+    faqs: [
+      {
+        q: "What license does reveal.js Skill use, and can it be used commercially?",
+        a: "The repository uses the MIT license, which allows use, modification and commercial use as long as the copyright and license notice are kept."
+      },
+      {
+        q: "Has VNEconomics tested reveal.js Skill?",
+        a: "No. This page summarizes the README of ryanbbrown/revealjs-skill and GitHub data from 2026-12-10. Read the original README before installing."
+      }
+    ]
+  },
+  "apple-bento-grid": {
+    title: "Apple Bento Grid",
+    shortDesc: "Joe Hu's skill builds bento grid pages or slides (tiles of different sizes) in the style often seen at Apple launch events, to summarise figures and features.",
+    summary: "Output is HTML and CSS, easy to capture as an image.",
+    tldrAnswer: "Apple Bento Grid (hubeiqiao/apple-bento-grid) is an open-source GitHub repository with 255 stars (as of 2026-12-10) under the MIT license. Joe Hu's skill builds bento grid pages or slides (tiles of different sizes) in the style often seen at Apple launch events, to summarise figures and features.",
+    languageLabel: "English",
+    adviceStudent: "Keep it to 6-9 tiles for an airy layout.",
+    benefitNote: "Unlock with 10 VNE Points to get the original GitHub repository link and a sample prompt.",
+    useCases: [
+      "Summarise a school year or quarterly report.",
+      "Present product features.",
+      "Make summary images for social media."
+    ],
+    pros: [
+      "Modern, readable layout.",
+      "Small and easy to use."
+    ],
+    limits: [
+      "Inspired by Apple's style, not an Apple product; avoid their logos and brand names.",
+      "VNEconomics has not installed or tested this skill; the description summarizes the author README."
+    ],
+    steps: [
+      "Unlock with 10 VNE Points to see the official GitHub link.",
+      "Read the README of `hubeiqiao/apple-bento-grid` to choose the install method for your agent.",
+      "Place the skill folder (with its SKILL.md) in your agent skills directory, such as `.claude/skills/`, or follow the author instructions.",
+      "Try it on a small task before using it for real work."
+    ],
+    faqs: [
+      {
+        q: "What license does Apple Bento Grid use, and can it be used commercially?",
+        a: "The repository uses the MIT license, which allows use, modification and commercial use as long as the copyright and license notice are kept."
+      },
+      {
+        q: "Has VNEconomics tested Apple Bento Grid?",
+        a: "No. This page summarizes the README of hubeiqiao/apple-bento-grid and GitHub data from 2026-12-10. Read the original README before installing."
+      }
+    ]
+  },
+  "clickhouse-agent-skills": {
+    title: "ClickHouse Agent Skills",
+    shortDesc: "ClickHouse's official skills help agents design tables, write efficient queries, load data and use chDB (embedded ClickHouse in Python).",
+    summary: "Follows the ClickHouse team's own performance guidance.",
+    tldrAnswer: "ClickHouse Agent Skills (ClickHouse/agent-skills) is an open-source GitHub repository with 582 stars (as of 2026-12-10) under the Apache-2.0 license. ClickHouse's official skills help agents design tables, write efficient queries, load data and use chDB (embedded ClickHouse in Python).",
+    languageLabel: "English",
+    adviceStudent: "Ask it to review the schema before loading large data.",
+    benefitNote: "Unlock with 10 VNE Points to get the original GitHub repository link and a sample prompt.",
+    useCases: [
+      "Analyse large data with SQL.",
+      "Design an analytics warehouse.",
+      "Query Parquet or CSV files with chDB in Python."
+    ],
+    pros: [
+      "Official source.",
+      "Includes chDB for Python users."
+    ],
+    limits: [
+      "Requires SQL; aimed at people using or planning to use ClickHouse.",
+      "VNEconomics has not installed or tested this skill; the description summarizes the author README."
+    ],
+    steps: [
+      "Unlock with 10 VNE Points to see the official GitHub link.",
+      "Read the README of `ClickHouse/agent-skills` to choose the install method for your agent.",
+      "Place the skill folder (with its SKILL.md) in your agent skills directory, such as `.claude/skills/`, or follow the author instructions.",
+      "Try it on a small task before using it for real work."
+    ],
+    faqs: [
+      {
+        q: "What license does ClickHouse Agent Skills use, and can it be used commercially?",
+        a: "The repository uses the Apache-2.0 license, which allows use, modification and commercial use as long as the copyright and license notice are kept."
+      },
+      {
+        q: "Has VNEconomics tested ClickHouse Agent Skills?",
+        a: "No. This page summarizes the README of ClickHouse/agent-skills and GitHub data from 2026-12-10. Read the original README before installing."
+      }
+    ]
+  },
+  "pg-aiguide": {
+    title: "pg-aiguide",
+    shortDesc: "A Timescale tool that helps agents write better PostgreSQL: search of the official Postgres manual, skills on schema design and indexing, and an MCP server.",
+    summary: "Works with Claude Code, Cursor and MCP-capable agents.",
+    tldrAnswer: "pg-aiguide (timescale/pg-aiguide) is an open-source GitHub repository with 1,892 stars (as of 2026-12-10) under the Apache-2.0 license. A Timescale tool that helps agents write better PostgreSQL: search of the official Postgres manual, skills on schema design and indexing, and an MCP server.",
+    languageLabel: "English",
+    adviceStudent: "Ask the agent to cite the Postgres manual section for each suggestion.",
+    benefitNote: "Unlock with 10 VNE Points to get the original GitHub repository link and a sample prompt.",
+    useCases: [
+      "Design databases for applications.",
+      "Teach database courses.",
+      "Tune slow queries."
+    ],
+    pros: [
+      "Grounded in the official Postgres manual.",
+      "Offers both skills and MCP."
+    ],
+    limits: [
+      "Parts focus on the company's TimescaleDB product; check suggestions before running on real data.",
+      "VNEconomics has not installed or tested this skill; the description summarizes the author README."
+    ],
+    steps: [
+      "Unlock with 10 VNE Points to see the official GitHub link.",
+      "Read the README of `timescale/pg-aiguide` to choose the install method for your agent.",
+      "Place the skill folder (with its SKILL.md) in your agent skills directory, such as `.claude/skills/`, or follow the author instructions.",
+      "Try it on a small task before using it for real work."
+    ],
+    faqs: [
+      {
+        q: "What license does pg-aiguide use, and can it be used commercially?",
+        a: "The repository uses the Apache-2.0 license, which allows use, modification and commercial use as long as the copyright and license notice are kept."
+      },
+      {
+        q: "Has VNEconomics tested pg-aiguide?",
+        a: "No. This page summarizes the README of timescale/pg-aiguide and GitHub data from 2026-12-10. Read the original README before installing."
+      }
+    ]
+  },
+  "svg-diagram": {
+    title: "svg-diagram by Bybit",
+    shortDesc: "A skill published by the Bybit exchange that helps agents draw SVG diagrams (architecture, flows, processes) in one consistent house style, with a zero-dependency linter.",
+    summary: "The linter catches overflowing text, overlapping elements and off-palette colours.",
+    tldrAnswer: "svg-diagram by Bybit (bybit-exchange/svg-diagram) is an open-source GitHub repository with 699 stars (as of 2026-12-10) under the MIT license. A skill published by the Bybit exchange that helps agents draw SVG diagrams (architecture, flows, processes) in one consistent house style, with a zero-dependency linter.",
+    languageLabel: "English",
+    adviceStudent: "Run the linter after each diagram edit.",
+    benefitNote: "Unlock with 10 VNE Points to get the original GitHub repository link and a sample prompt.",
+    useCases: [
+      "Draw system architecture diagrams.",
+      "Illustrate processes for lectures.",
+      "Make figures for technical docs."
+    ],
+    pros: [
+      "Automatic linting.",
+      "Consistent style."
+    ],
+    limits: [
+      "The default style is Bybit's house style, so adjust colours for your brand; last updated 09/2026.",
+      "VNEconomics has not installed or tested this skill; the description summarizes the author README."
+    ],
+    steps: [
+      "Unlock with 10 VNE Points to see the official GitHub link.",
+      "Read the README of `bybit-exchange/svg-diagram` to choose the install method for your agent.",
+      "Place the skill folder (with its SKILL.md) in your agent skills directory, such as `.claude/skills/`, or follow the author instructions.",
+      "Try it on a small task before using it for real work."
+    ],
+    faqs: [
+      {
+        q: "What license does svg-diagram by Bybit use, and can it be used commercially?",
+        a: "The repository uses the MIT license, which allows use, modification and commercial use as long as the copyright and license notice are kept."
+      },
+      {
+        q: "Has VNEconomics tested svg-diagram by Bybit?",
+        a: "No. This page summarizes the README of bybit-exchange/svg-diagram and GitHub data from 2026-12-10. Read the original README before installing."
+      }
+    ]
+  },
 };

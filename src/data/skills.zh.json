@@ -5143,6 +5143,1167 @@
           "a": "没有。本页内容摘自 QingYunA/answer-me-with-html 的 README 以及 2026 年 12 月 10 日的 GitHub 数据。安装前请阅读原始 README。"
         }
       ]
+    },
+    "paperspine": {
+      "title": "PaperSpine：像研究者一样写论文",
+      "shortDesc": "面向科研的 AI 技能：以参考论文为写作范本，用你自己研究中的证据支撑结论，涵盖文献综述、数据分析、科研绘图和可编辑稿件。",
+      "summary": "在智能体中用问题、数据或草稿调用 $paper-spine；提供适配不同环境的版本以及智能体可读的安装指南。",
+      "tldrAnswer": "PaperSpine（WUBING2023/PaperSpine）是 GitHub 开源仓库，截至 2026 年 12 月 10 日有 6,548 个 Star，采用 MIT 许可证。面向科研的 AI 技能：以参考论文为写作范本，用你自己研究中的证据支撑结论，涵盖文献综述、数据分析、科研绘图和可编辑稿件。",
+      "useCases": [
+        "把数据和笔记整理成论文稿。",
+        "从同主题范文中学习结构。",
+        "为稿件绘制结果图。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分解锁，查看官方 GitHub 链接。",
+        "阅读 `WUBING2023/PaperSpine` 的 README，选择适合你所用智能体的安装方式。",
+        "将技能文件夹（含 SKILL.md）放入智能体的技能目录，例如 `.claude/skills/`，或按作者说明安装。",
+        "先用小任务试用，再用于正式工作。"
+      ],
+      "faqs": [
+        {
+          "q": "PaperSpine 采用什么许可证？可以商用吗？",
+          "a": "该仓库采用 MIT 许可证，只要保留版权和许可证声明，即可使用、修改并用于商业用途。"
+        },
+        {
+          "q": "VNEconomics 测试过 PaperSpine 吗？",
+          "a": "没有。本页内容摘自 WUBING2023/PaperSpine 的 README 以及 2026 年 12 月 10 日的 GitHub 数据。安装前请阅读原始 README。"
+        }
+      ]
+    },
+    "awesome-journal-skills": {
+      "title": "Awesome Journal Skills：按 200 多家期刊要求检查稿件",
+      "shortDesc": "按期刊定制的技能包（AER、QJE、Journal of Finance、Nature、Cell 等 200 多家，包括国内顶级经济学期刊）：提交真实稿件文件，先按期刊规则检查，再运行投稿前审稿流程。",
+      "summary": "第 0 步是可用 Python 运行的确定性预检，每个问题都标明位置和负责修复的技能；README 称期刊规则已对照官方页面复核。",
+      "tldrAnswer": "Awesome Journal Skills（brycewang-stanford/Awesome-Journal-Skills）是 GitHub 开源仓库，截至 2026 年 12 月 10 日有 1,528 个 Star，采用 MIT 许可证。按期刊定制的技能包（AER、QJE、Journal of Finance、Nature、Cell 等 200 多家，包括国内顶级经济学期刊）：提交真实稿件文件，先按期刊规则检查，再运行投稿前审稿流程。",
+      "useCases": [
+        "向经济、金融期刊投稿前检查稿件。",
+        "了解目标期刊的关注点。",
+        "按期刊要求排版稿件。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分解锁，查看官方 GitHub 链接。",
+        "阅读 `brycewang-stanford/Awesome-Journal-Skills` 的 README，选择适合你所用智能体的安装方式。",
+        "将技能文件夹（含 SKILL.md）放入智能体的技能目录，例如 `.claude/skills/`，或按作者说明安装。",
+        "先用小任务试用，再用于正式工作。"
+      ],
+      "faqs": [
+        {
+          "q": "Awesome Journal Skills 采用什么许可证？可以商用吗？",
+          "a": "该仓库采用 MIT 许可证，只要保留版权和许可证声明，即可使用、修改并用于商业用途。"
+        },
+        {
+          "q": "VNEconomics 测试过 Awesome Journal Skills 吗？",
+          "a": "没有。本页内容摘自 brycewang-stanford/Awesome-Journal-Skills 的 README 以及 2026 年 12 月 10 日的 GitHub 数据。安装前请阅读原始 README。"
+        }
+      ]
+    },
+    "dailypaper-skills": {
+      "title": "dailypaper-skills：每日论文发现与笔记",
+      "shortDesc": "每天一条指令即可在 Hugging Face 和 arXiv 上按兴趣发现论文、筛选、坦率点评，并保存含公式、图表和链接的 Markdown 笔记。",
+      "summary": "也可只发送一个 arXiv 链接，完整精读后保存到 Obsidian 库或 Markdown 文献库。",
+      "tldrAnswer": "dailypaper-skills（huangkiki/dailypaper-skills）是 GitHub 开源仓库，截至 2026 年 12 月 10 日有 1,401 个 Star，采用 Apache-2.0 许可证。每天一条指令即可在 Hugging Face 和 arXiv 上按兴趣发现论文、筛选、坦率点评，并保存含公式、图表和链接的 Markdown 笔记。",
+      "useCases": [
+        "跟踪 AI 或计算经济学新论文。",
+        "建立互相链接的研究笔记库。",
+        "研讨会前快速浏览论文。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分解锁，查看官方 GitHub 链接。",
+        "阅读 `huangkiki/dailypaper-skills` 的 README，选择适合你所用智能体的安装方式。",
+        "将技能文件夹（含 SKILL.md）放入智能体的技能目录，例如 `.claude/skills/`，或按作者说明安装。",
+        "先用小任务试用，再用于正式工作。"
+      ],
+      "faqs": [
+        {
+          "q": "dailypaper-skills 采用什么许可证？可以商用吗？",
+          "a": "该仓库采用 Apache-2.0 许可证，只要保留版权和许可证声明，即可使用、修改并用于商业用途。"
+        },
+        {
+          "q": "VNEconomics 测试过 dailypaper-skills 吗？",
+          "a": "没有。本页内容摘自 huangkiki/dailypaper-skills 的 README 以及 2026 年 12 月 10 日的 GitHub 数据。安装前请阅读原始 README。"
+        }
+      ]
+    },
+    "sciwrite-manuscript-review": {
+      "title": "SciWrite：科学稿件写作审阅",
+      "shortDesc": "依据 Kristin Sainani 博士\"Writing in the Sciences\"课程方法审阅科学和工程稿件写作质量的技能，并补充了 Nature 关于摘要段落的指导。",
+      "summary": "检查冗词、隐藏施动者的被动语态、名词化动词、句子与段落结构以及术语一致性，可用于整篇稿件或单个段落。",
+      "tldrAnswer": "SciWrite（labarba/sciwrite）是 GitHub 开源仓库，截至 2026 年 12 月 10 日有 1,219 个 Star，采用 CC-BY-4.0 (LICENSE file; GitHub shows NOASSERTION) 许可证。依据 Kristin Sainani 博士\"Writing in the Sciences\"课程方法审阅科学和工程稿件写作质量的技能，并补充了 Nature 关于摘要段落的指导。",
+      "useCases": [
+        "博士生自行编辑英文稿件。",
+        "教师批改学生的科研写作。",
+        "精简摘要和引言。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分解锁，查看官方 GitHub 链接。",
+        "阅读 `labarba/sciwrite` 的 README，选择适合你所用智能体的安装方式。",
+        "将技能文件夹（含 SKILL.md）放入智能体的技能目录，例如 `.claude/skills/`，或按作者说明安装。",
+        "先用小任务试用，再用于正式工作。"
+      ],
+      "faqs": [
+        {
+          "q": "SciWrite 采用什么许可证？可以商用吗？",
+          "a": "该仓库采用 CC-BY-4.0：可使用、分享、改编并用于商业用途，但必须署名作者并附许可证链接。"
+        },
+        {
+          "q": "VNEconomics 测试过 SciWrite 吗？",
+          "a": "没有。本页内容摘自 labarba/sciwrite 的 README 以及 2026 年 12 月 10 日的 GitHub 数据。安装前请阅读原始 README。"
+        }
+      ]
+    },
+    "econ-writing-skill": {
+      "title": "Econ Writing Skill：经济学论文写作技能",
+      "shortDesc": "帮助 AI 撰写经济学论文的技能，提炼自 John Cochrane、Deirdre McCloskey 及诺贝尔奖、克拉克奖得主等 50 多份指南。",
+      "summary": "为摘要、引言（Head 公式）、模型、数据、结论和标题提供写作公式；适用于实证、理论和结构模型论文；与审稿技能 econ-paper-review-skill 配套。",
+      "tldrAnswer": "Econ Writing Skill（hanlulong/econ-writing-skill）是 GitHub 开源仓库，截至 2026 年 12 月 10 日有 781 个 Star，采用 MIT 许可证。帮助 AI 撰写经济学论文的技能，提炼自 John Cochrane、Deirdre McCloskey 及诺贝尔奖、克拉克奖得主等 50 多份指南。",
+      "useCases": [
+        "经济学博士生按国际标准撰写引言。",
+        "教师指导学生写经济学论文。",
+        "修改会议论文摘要。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分解锁，查看官方 GitHub 链接。",
+        "阅读 `hanlulong/econ-writing-skill` 的 README，选择适合你所用智能体的安装方式。",
+        "将技能文件夹（含 SKILL.md）放入智能体的技能目录，例如 `.claude/skills/`，或按作者说明安装。",
+        "先用小任务试用，再用于正式工作。"
+      ],
+      "faqs": [
+        {
+          "q": "Econ Writing Skill 采用什么许可证？可以商用吗？",
+          "a": "该仓库采用 MIT 许可证，只要保留版权和许可证声明，即可使用、修改并用于商业用途。"
+        },
+        {
+          "q": "VNEconomics 测试过 Econ Writing Skill 吗？",
+          "a": "没有。本页内容摘自 hanlulong/econ-writing-skill 的 README 以及 2026 年 12 月 10 日的 GitHub 数据。安装前请阅读原始 README。"
+        }
+      ]
+    },
+    "ai-research-skills-catalog": {
+      "title": "AI Research Skills：八阶段研究流程技能目录",
+      "shortDesc": "包含 17 项可移植技能的目录，覆盖从选题到发布的八阶段研究生命周期：文献综述、研究设计、项目记忆和稿件撰写，并设有人工审批关卡。",
+      "summary": "面向研究生、博士生和博士后；可执行的运行环境在单独的 research-hub 仓库中。",
+      "tldrAnswer": "AI Research Skills（WenyuChiou/ai-research-skills）是 GitHub 开源仓库，截至 2026 年 12 月 10 日有 734 个 Star，采用 MIT 许可证。包含 17 项可移植技能的目录，覆盖从选题到发布的八阶段研究生命周期：文献综述、研究设计、项目记忆和稿件撰写，并设有人工审批关卡。",
+      "useCases": [
+        "按阶段组织学位论文流程。",
+        "保存长期研究项目记忆。",
+        "设计带审核关卡的研究流程。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分解锁，查看官方 GitHub 链接。",
+        "阅读 `WenyuChiou/ai-research-skills` 的 README，选择适合你所用智能体的安装方式。",
+        "将技能文件夹（含 SKILL.md）放入智能体的技能目录，例如 `.claude/skills/`，或按作者说明安装。",
+        "先用小任务试用，再用于正式工作。"
+      ],
+      "faqs": [
+        {
+          "q": "AI Research Skills 采用什么许可证？可以商用吗？",
+          "a": "该仓库采用 MIT 许可证，只要保留版权和许可证声明，即可使用、修改并用于商业用途。"
+        },
+        {
+          "q": "VNEconomics 测试过 AI Research Skills 吗？",
+          "a": "没有。本页内容摘自 WenyuChiou/ai-research-skills 的 README 以及 2026 年 12 月 10 日的 GitHub 数据。安装前请阅读原始 README。"
+        }
+      ]
+    },
+    "nature-paper-skills-boom": {
+      "title": "Nature-Paper-Skills：从初稿到审稿回复的 27 项技能",
+      "shortDesc": "面向 Codex 和 Claude Code 的 27 项技能，串联结构、科学写作、图表、引用和审稿回复，面向 Nature 系列生命科学、计算生物学和方法学论文。",
+      "summary": "原则：先论证后文风；修改时保留测量值、不确定性、阴性结果和必要的适用条件。",
+      "tldrAnswer": "Nature-Paper-Skills（Boom5426/Nature-Paper-Skills）是 GitHub 开源仓库，截至 2026 年 12 月 10 日有 723 个 Star，采用 MIT 许可证。面向 Codex 和 Claude Code 的 27 项技能，串联结构、科学写作、图表、引用和审稿回复，面向 Nature 系列生命科学、计算生物学和方法学论文。",
+      "useCases": [
+        "撰写和修改生物或生物医学稿件。",
+        "起草审稿回复。",
+        "让每张主图对应一个论点。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分解锁，查看官方 GitHub 链接。",
+        "阅读 `Boom5426/Nature-Paper-Skills` 的 README，选择适合你所用智能体的安装方式。",
+        "将技能文件夹（含 SKILL.md）放入智能体的技能目录，例如 `.claude/skills/`，或按作者说明安装。",
+        "先用小任务试用，再用于正式工作。"
+      ],
+      "faqs": [
+        {
+          "q": "Nature-Paper-Skills 采用什么许可证？可以商用吗？",
+          "a": "该仓库采用 MIT 许可证，只要保留版权和许可证声明，即可使用、修改并用于商业用途。"
+        },
+        {
+          "q": "VNEconomics 测试过 Nature-Paper-Skills 吗？",
+          "a": "没有。本页内容摘自 Boom5426/Nature-Paper-Skills 的 README 以及 2026 年 12 月 10 日的 GitHub 数据。安装前请阅读原始 README。"
+        }
+      ]
+    },
+    "ai4s-skills": {
+      "title": "AI4S Skills：七项 AI 科研技能",
+      "shortDesc": "七项技能，把研究方向转化为文献综述、可运行实验、稿件和诚信审计：research-explorer、literature-survey、experiment-suite、paper-writer、integrity-auditor、mindmap-render 和 ai4s-agent。",
+      "summary": "README 强调每条引用、每个数字和每张图都可追溯到来源。",
+      "tldrAnswer": "AI4S Skills（ai4s-research/ai4s-skills）是 GitHub 开源仓库，截至 2026 年 12 月 10 日有 283 个 Star，采用 MIT 许可证。七项技能，把研究方向转化为文献综述、可运行实验、稿件和诚信审计：research-explorer、literature-survey、experiment-suite、paper-writer、integrity-auditor、mindmap-render 和 ai4s-agent。",
+      "useCases": [
+        "为新课题做文献综述。",
+        "投稿前审计引用和数据。",
+        "绘制研究方向思维导图。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分解锁，查看官方 GitHub 链接。",
+        "阅读 `ai4s-research/ai4s-skills` 的 README，选择适合你所用智能体的安装方式。",
+        "将技能文件夹（含 SKILL.md）放入智能体的技能目录，例如 `.claude/skills/`，或按作者说明安装。",
+        "先用小任务试用，再用于正式工作。"
+      ],
+      "faqs": [
+        {
+          "q": "AI4S Skills 采用什么许可证？可以商用吗？",
+          "a": "该仓库采用 MIT 许可证，只要保留版权和许可证声明，即可使用、修改并用于商业用途。"
+        },
+        {
+          "q": "VNEconomics 测试过 AI4S Skills 吗？",
+          "a": "没有。本页内容摘自 ai4s-research/ai4s-skills 的 README 以及 2026 年 12 月 10 日的 GitHub 数据。安装前请阅读原始 README。"
+        }
+      ]
+    },
+    "medical-research-skills": {
+      "title": "Medical Research Skills：550 多项医学研究技能",
+      "shortDesc": "AIPOCH 开发的 550 多项医学研究技能：证据洞察、研究方案设计、数据分析以及研究流程的其他环节。",
+      "summary": "README 称每项技能在上线前都经过 MedSkillAudit 框架评估。",
+      "tldrAnswer": "Medical Research Skills（aipoch/medical-research-skills）是 GitHub 开源仓库，截至 2026 年 12 月 10 日有 2,127 个 Star，采用 MIT 许可证。AIPOCH 开发的 550 多项医学研究技能：证据洞察、研究方案设计、数据分析以及研究流程的其他环节。",
+      "useCases": [
+        "设计临床研究方案。",
+        "为综述整合证据。",
+        "分析公共卫生数据。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分解锁，查看官方 GitHub 链接。",
+        "阅读 `aipoch/medical-research-skills` 的 README，选择适合你所用智能体的安装方式。",
+        "将技能文件夹（含 SKILL.md）放入智能体的技能目录，例如 `.claude/skills/`，或按作者说明安装。",
+        "先用小任务试用，再用于正式工作。"
+      ],
+      "faqs": [
+        {
+          "q": "Medical Research Skills 采用什么许可证？可以商用吗？",
+          "a": "该仓库采用 MIT 许可证，只要保留版权和许可证声明，即可使用、修改并用于商业用途。"
+        },
+        {
+          "q": "VNEconomics 测试过 Medical Research Skills 吗？",
+          "a": "没有。本页内容摘自 aipoch/medical-research-skills 的 README 以及 2026 年 12 月 10 日的 GitHub 数据。安装前请阅读原始 README。"
+        }
+      ]
+    },
+    "exam-cram-coach": {
+      "title": "Exam Cram Coach：基于讲义和真题的备考教练",
+      "shortDesc": "提供课件、作业、答案、往年试卷和公式表；它通过逐题讲解而不是总结讲义来教学，重点关注考试常见的变条件题。",
+      "summary": "具备跨会话记忆并溯源讲义以减少幻觉；规则来自一名学生一个学期真实考试的反馈。",
+      "tldrAnswer": "Exam Cram Coach（ZeKaiNie/universal-examprep-skill）是 GitHub 开源仓库，截至 2026 年 12 月 10 日有 588 个 Star，采用 MIT 许可证。提供课件、作业、答案、往年试卷和公式表；它通过逐题讲解而不是总结讲义来教学，重点关注考试常见的变条件题。",
+      "useCases": [
+        "学生复习计量经济学、统计学等定量课程。",
+        "练习按步骤得分的解题。",
+        "教师参考如何指导解题。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分解锁，查看官方 GitHub 链接。",
+        "阅读 `ZeKaiNie/universal-examprep-skill` 的 README，选择适合你所用智能体的安装方式。",
+        "将技能文件夹（含 SKILL.md）放入智能体的技能目录，例如 `.claude/skills/`，或按作者说明安装。",
+        "先用小任务试用，再用于正式工作。"
+      ],
+      "faqs": [
+        {
+          "q": "Exam Cram Coach 采用什么许可证？可以商用吗？",
+          "a": "该仓库采用 MIT 许可证，只要保留版权和许可证声明，即可使用、修改并用于商业用途。"
+        },
+        {
+          "q": "VNEconomics 测试过 Exam Cram Coach 吗？",
+          "a": "没有。本页内容摘自 ZeKaiNie/universal-examprep-skill 的 README 以及 2026 年 12 月 10 日的 GitHub 数据。安装前请阅读原始 README。"
+        }
+      ]
+    },
+    "teachable-figures": {
+      "title": "Teachable Figures：可预测、可操作、可解释的教学图",
+      "shortDesc": "把课程中的论点变成学习者可以操作的实验：预测结果、改变原因、观察影响并解释新情况。",
+      "summary": "附带渲染工具包、审查和验证工具；可配合应用的课程结构，也可生成独立 HTML 图。",
+      "tldrAnswer": "Teachable Figures（ywEdAi/teachable-figures）是 GitHub 开源仓库，截至 2026 年 12 月 10 日有 350 个 Star，采用 MIT (LICENSE file; GitHub shows NOASSERTION) 许可证。把课程中的论点变成学习者可以操作的实验：预测结果、改变原因、观察影响并解释新情况。",
+      "useCases": [
+        "用交互图演示供求和弹性。",
+        "为课程设计主动学习活动。",
+        "为经济学课程制作数字教材。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分解锁，查看官方 GitHub 链接。",
+        "阅读 `ywEdAi/teachable-figures` 的 README，选择适合你所用智能体的安装方式。",
+        "将技能文件夹（含 SKILL.md）放入智能体的技能目录，例如 `.claude/skills/`，或按作者说明安装。",
+        "先用小任务试用，再用于正式工作。"
+      ],
+      "faqs": [
+        {
+          "q": "Teachable Figures 采用什么许可证？可以商用吗？",
+          "a": "该仓库采用 MIT (LICENSE file; GitHub shows NOASSERTION) 许可证，只要保留版权和许可证声明，即可使用、修改并用于商业用途。"
+        },
+        {
+          "q": "VNEconomics 测试过 Teachable Figures 吗？",
+          "a": "没有。本页内容摘自 ywEdAi/teachable-figures 的 README 以及 2026 年 12 月 10 日的 GitHub 数据。安装前请阅读原始 README。"
+        }
+      ]
+    },
+    "philosopher-okf": {
+      "title": "Philosopher (OKF)：把任何主题讲解成一页论文风格 HTML",
+      "shortDesc": "一个文件夹，教任何模型把任意主题讲解成一页白底论文风格的 HTML：居中栏、衬线字体、小号标签、重点句高亮和 CSS 绘制的图示。",
+      "summary": "知识以 Open Knowledge Format（Markdown 加 YAML）打包，无需 SDK，任何模型都能读取。",
+      "tldrAnswer": "Philosopher (OKF)（frypan05/philosopher-OKF）是 GitHub 开源仓库，截至 2026 年 12 月 10 日有 182 个 Star，采用 MIT 许可证。一个文件夹，教任何模型把任意主题讲解成一页白底论文风格的 HTML：居中栏、衬线字体、小号标签、重点句高亮和 CSS 绘制的图示。",
+      "useCases": [
+        "为学生制作某个主题的学习页。",
+        "课前总结一个概念。",
+        "制作简洁的一页参考资料。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分解锁，查看官方 GitHub 链接。",
+        "阅读 `frypan05/philosopher-OKF` 的 README，选择适合你所用智能体的安装方式。",
+        "将技能文件夹（含 SKILL.md）放入智能体的技能目录，例如 `.claude/skills/`，或按作者说明安装。",
+        "先用小任务试用，再用于正式工作。"
+      ],
+      "faqs": [
+        {
+          "q": "Philosopher (OKF) 采用什么许可证？可以商用吗？",
+          "a": "该仓库采用 MIT 许可证，只要保留版权和许可证声明，即可使用、修改并用于商业用途。"
+        },
+        {
+          "q": "VNEconomics 测试过 Philosopher (OKF) 吗？",
+          "a": "没有。本页内容摘自 frypan05/philosopher-OKF 的 README 以及 2026 年 12 月 10 日的 GitHub 数据。安装前请阅读原始 README。"
+        }
+      ]
+    },
+    "openaccountants-tax-skills": {
+      "title": "OpenAccountants：引用法律来源的税务技能",
+      "shortDesc": "依据法律和税务机关页面编写的 AI 税务技能，每个数字（税率、门槛、截止日期）都链接到官方来源；覆盖 280 多个国家、州和地区。",
+      "summary": "包含越南目录：税制概览、增值税、企业所得税、个人所得税、工资与社保、公司设立。只有持证会计师审核过该版本文本，技能才标注为 Approved。",
+      "tldrAnswer": "OpenAccountants（openaccountants/openaccountants）是 GitHub 开源仓库，截至 2026 年 12 月 10 日有 545 个 Star，采用 AGPL-3.0 (software) + Open Accountants Skills License v2.0 (skills) 许可证。依据法律和税务机关页面编写的 AI 税务技能，每个数字（税率、门槛、截止日期）都链接到官方来源；覆盖 280 多个国家、州和地区。",
+      "useCases": [
+        "查询带来源的增值税和企业所得税税率。",
+        "用有法律依据的案例讲授税法。",
+        "比较各国税收政策。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分解锁，查看官方 GitHub 链接。",
+        "阅读 `openaccountants/openaccountants` 的 README，选择适合你所用智能体的安装方式。",
+        "将技能文件夹（含 SKILL.md）放入智能体的技能目录，例如 `.claude/skills/`，或按作者说明安装。",
+        "先用小任务试用，再用于正式工作。"
+      ],
+      "faqs": [
+        {
+          "q": "OpenAccountants 采用什么许可证？可以商用吗？",
+          "a": "该仓库有两种许可证：软件采用 AGPL-3.0，税务技能采用自定义的 Open Accountants Skills License v2.0，对小型企业和内部使用有专门条款；超出范围的商业使用需购买许可。商用前请阅读 LICENSES 目录。"
+        },
+        {
+          "q": "VNEconomics 测试过 OpenAccountants 吗？",
+          "a": "没有。本页内容摘自 openaccountants/openaccountants 的 README 以及 2026 年 12 月 10 日的 GitHub 数据。安装前请阅读原始 README。"
+        }
+      ]
+    },
+    "open-accountant-skills": {
+      "title": "Open Accountant Skills：44 项财务技能",
+      "shortDesc": "44 项开源财务技能：损益表、预算编制、报税准备、还债计划等。",
+      "summary": "可配合作者团队的 Wilson CLI 或任何支持技能的智能体使用；也可单独安装某项技能。",
+      "tldrAnswer": "Open Accountant Skills（openaccountant/skills）是 GitHub 开源仓库，截至 2026 年 12 月 10 日有 152 个 Star，采用 MIT 许可证。44 项开源财务技能：损益表、预算编制、报税准备、还债计划等。",
+      "useCases": [
+        "为个人或个体户编制预算。",
+        "制作简单的损益表。",
+        "用实践练习讲授个人理财。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分解锁，查看官方 GitHub 链接。",
+        "阅读 `openaccountant/skills` 的 README，选择适合你所用智能体的安装方式。",
+        "将技能文件夹（含 SKILL.md）放入智能体的技能目录，例如 `.claude/skills/`，或按作者说明安装。",
+        "先用小任务试用，再用于正式工作。"
+      ],
+      "faqs": [
+        {
+          "q": "Open Accountant Skills 采用什么许可证？可以商用吗？",
+          "a": "该仓库采用 MIT 许可证，只要保留版权和许可证声明，即可使用、修改并用于商业用途。"
+        },
+        {
+          "q": "VNEconomics 测试过 Open Accountant Skills 吗？",
+          "a": "没有。本页内容摘自 openaccountant/skills 的 README 以及 2026 年 12 月 10 日的 GitHub 数据。安装前请阅读原始 README。"
+        }
+      ]
+    },
+    "contract-review-legal-skill": {
+      "title": "Contract Review：基于 CUAD 风险识别的合同审查技能",
+      "shortDesc": "合同审查技能：基于 CUAD 数据集识别风险，对照市场惯例，并生成供律师审阅的修订稿。",
+      "summary": "将技能文件夹放入智能体即可安装；README 列出支持多种工具。",
+      "tldrAnswer": "Contract Review（evolsb/claude-legal-skill）是 GitHub 开源仓库，截至 2026 年 12 月 10 日有 530 个 Star，采用 MIT 许可证。合同审查技能：基于 CUAD 数据集识别风险，对照市场惯例，并生成供律师审阅的修订稿。",
+      "useCases": [
+        "快速审查租赁、服务合同和保密协议。",
+        "用合同案例讲授商法。",
+        "见律师前准备问题。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分解锁，查看官方 GitHub 链接。",
+        "阅读 `evolsb/claude-legal-skill` 的 README，选择适合你所用智能体的安装方式。",
+        "将技能文件夹（含 SKILL.md）放入智能体的技能目录，例如 `.claude/skills/`，或按作者说明安装。",
+        "先用小任务试用，再用于正式工作。"
+      ],
+      "faqs": [
+        {
+          "q": "Contract Review 采用什么许可证？可以商用吗？",
+          "a": "该仓库采用 MIT 许可证，只要保留版权和许可证声明，即可使用、修改并用于商业用途。"
+        },
+        {
+          "q": "VNEconomics 测试过 Contract Review 吗？",
+          "a": "没有。本页内容摘自 evolsb/claude-legal-skill 的 README 以及 2026 年 12 月 10 日的 GitHub 数据。安装前请阅读原始 README。"
+        }
+      ]
+    },
+    "legal-assistant-skills-zh": {
+      "title": "法律 AI 技能集（Legal Assistant Skills）",
+      "shortDesc": "法律工作技能集：四层合同审查、合同起草、广告合规与食品标签审查、法规转 Markdown、法律风险可视化。",
+      "summary": "README 声明仅提供工作流和辅助工具，不构成正式法律意见。",
+      "tldrAnswer": "法律 AI 技能集（Legal Assistant Skills）（zh-xx/legal-assistant-skills）是 GitHub 开源仓库，截至 2026 年 12 月 10 日有 183 个 Star，采用 Apache-2.0 许可证。法律工作技能集：四层合同审查、合同起草、广告合规与食品标签审查、法规转 Markdown、法律风险可视化。",
+      "useCases": [
+        "学习结构化的合同审查流程。",
+        "把法律文本转为 Markdown 便于检索。",
+        "讲授法律风险可视化。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分解锁，查看官方 GitHub 链接。",
+        "阅读 `zh-xx/legal-assistant-skills` 的 README，选择适合你所用智能体的安装方式。",
+        "将技能文件夹（含 SKILL.md）放入智能体的技能目录，例如 `.claude/skills/`，或按作者说明安装。",
+        "先用小任务试用，再用于正式工作。"
+      ],
+      "faqs": [
+        {
+          "q": "法律 AI 技能集（Legal Assistant Skills） 采用什么许可证？可以商用吗？",
+          "a": "该仓库采用 Apache-2.0 许可证，只要保留版权和许可证声明，即可使用、修改并用于商业用途。"
+        },
+        {
+          "q": "VNEconomics 测试过 法律 AI 技能集（Legal Assistant Skills） 吗？",
+          "a": "没有。本页内容摘自 zh-xx/legal-assistant-skills 的 README 以及 2026 年 12 月 10 日的 GitHub 数据。安装前请阅读原始 README。"
+        }
+      ]
+    },
+    "avoid-ai-writing": {
+      "title": "avoid-ai-writing：检查并改写 AI 腔",
+      "shortDesc": "检查文本中容易显得像 AI 写的句式和用词并自然改写的技能，有 4 种模式：改写、仅检测、轻度编辑和个人文风档案。",
+      "summary": "作者明确说明结果只是信号，不能证明文本由 AI 撰写；规则针对英文校准。",
+      "tldrAnswer": "avoid-ai-writing（conorbronsdon/avoid-ai-writing）是 GitHub 开源仓库，截至 2026 年 12 月 10 日有 6,627 个 Star，采用 MIT 许可证。检查文本中容易显得像 AI 写的句式和用词并自然改写的技能，有 4 种模式：改写、仅检测、轻度编辑和个人文风档案。",
+      "useCases": [
+        "发布前编辑博客、邮件和 LinkedIn 帖子。",
+        "向学生讲解套路化写作。",
+        "借助 AI 写作时保留个人文风。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分解锁，查看官方 GitHub 链接。",
+        "阅读 `conorbronsdon/avoid-ai-writing` 的 README，选择适合你所用智能体的安装方式。",
+        "将技能文件夹（含 SKILL.md）放入智能体的技能目录，例如 `.claude/skills/`，或按作者说明安装。",
+        "先用小任务试用，再用于正式工作。"
+      ],
+      "faqs": [
+        {
+          "q": "avoid-ai-writing 采用什么许可证？可以商用吗？",
+          "a": "该仓库采用 MIT 许可证，只要保留版权和许可证声明，即可使用、修改并用于商业用途。"
+        },
+        {
+          "q": "VNEconomics 测试过 avoid-ai-writing 吗？",
+          "a": "没有。本页内容摘自 conorbronsdon/avoid-ai-writing 的 README 以及 2026 年 12 月 10 日的 GitHub 数据。安装前请阅读原始 README。"
+        }
+      ]
+    },
+    "resume-skills": {
+      "title": "ResumeSkills：简历与求职技能",
+      "shortDesc": "约 20 个求职技能（README 写 20 个，仓库中有 29 个 SKILL.md）：ATS 友好简历、按职位定制简历、求职信、LinkedIn 资料、面试准备和薪资谈判。",
+      "summary": "每个技能是一个 SKILL.md 文件夹，可在 Claude 及支持该格式的智能体中使用。",
+      "tldrAnswer": "ResumeSkills（Paramchoudhary/ResumeSkills）是 GitHub 开源仓库，截至 2026 年 12 月 10 日有 3,553 个 Star，采用 MIT 许可证。约 20 个求职技能（README 写 20 个，仓库中有 29 个 SKILL.md）：ATS 友好简历、按职位定制简历、求职信、LinkedIn 资料、面试准备和薪资谈判。",
+      "useCases": [
+        "应届生撰写实习简历。",
+        "针对每个职位定制简历。",
+        "练习行为面试回答。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分解锁，查看官方 GitHub 链接。",
+        "阅读 `Paramchoudhary/ResumeSkills` 的 README，选择适合你所用智能体的安装方式。",
+        "将技能文件夹（含 SKILL.md）放入智能体的技能目录，例如 `.claude/skills/`，或按作者说明安装。",
+        "先用小任务试用，再用于正式工作。"
+      ],
+      "faqs": [
+        {
+          "q": "ResumeSkills 采用什么许可证？可以商用吗？",
+          "a": "该仓库采用 MIT 许可证，只要保留版权和许可证声明，即可使用、修改并用于商业用途。"
+        },
+        {
+          "q": "VNEconomics 测试过 ResumeSkills 吗？",
+          "a": "没有。本页内容摘自 Paramchoudhary/ResumeSkills 的 README 以及 2026 年 12 月 10 日的 GitHub 数据。安装前请阅读原始 README。"
+        }
+      ]
+    },
+    "plain-writing-skill": {
+      "title": "Plain Writing：简明写作技能",
+      "shortDesc": "帮助智能体按简明语言原则写作和修改的技能：短句、主语清晰、去除不必要术语、先讲重点。",
+      "summary": "由 Shreya Shankar 及研究合作者（含 CMU 贡献者）开发，面向技术文档、报告和邮件。",
+      "tldrAnswer": "Plain Writing（docwriter-org/plain-writing-skill）是 GitHub 开源仓库，截至 2026 年 12 月 10 日有 758 个 Star，采用 MIT 许可证。帮助智能体按简明语言原则写作和修改的技能：短句、主语清晰、去除不必要术语、先讲重点。",
+      "useCases": [
+        "为非专业读者改写报告和指南。",
+        "精简冗长的工作邮件。",
+        "压缩项目描述和计划书。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分解锁，查看官方 GitHub 链接。",
+        "阅读 `docwriter-org/plain-writing-skill` 的 README，选择适合你所用智能体的安装方式。",
+        "将技能文件夹（含 SKILL.md）放入智能体的技能目录，例如 `.claude/skills/`，或按作者说明安装。",
+        "先用小任务试用，再用于正式工作。"
+      ],
+      "faqs": [
+        {
+          "q": "Plain Writing 采用什么许可证？可以商用吗？",
+          "a": "该仓库采用 MIT 许可证，只要保留版权和许可证声明，即可使用、修改并用于商业用途。"
+        },
+        {
+          "q": "VNEconomics 测试过 Plain Writing 吗？",
+          "a": "没有。本页内容摘自 docwriter-org/plain-writing-skill 的 README 以及 2026 年 12 月 10 日的 GitHub 数据。安装前请阅读原始 README。"
+        }
+      ]
+    },
+    "clarity-writing": {
+      "title": "clarity：让技术写作更清晰",
+      "shortDesc": "Addy Osmani（Google 工程师）编写的写作技能，帮助智能体让文本更清晰：删冗词、按读者需要排序、把模糊表达换成具体句子。",
+      "summary": "适合设计文档、PR 描述、技术博客和会议纪要。",
+      "tldrAnswer": "clarity（addyosmani/clarity）是 GitHub 开源仓库，截至 2026 年 12 月 10 日有 442 个 Star，采用 MIT 许可证。Addy Osmani（Google 工程师）编写的写作技能，帮助智能体让文本更清晰：删冗词、按读者需要排序、把模糊表达换成具体句子。",
+      "useCases": [
+        "撰写设计文档和项目规格。",
+        "精简技术博客。",
+        "为团队总结会议纪要。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分解锁，查看官方 GitHub 链接。",
+        "阅读 `addyosmani/clarity` 的 README，选择适合你所用智能体的安装方式。",
+        "将技能文件夹（含 SKILL.md）放入智能体的技能目录，例如 `.claude/skills/`，或按作者说明安装。",
+        "先用小任务试用，再用于正式工作。"
+      ],
+      "faqs": [
+        {
+          "q": "clarity 采用什么许可证？可以商用吗？",
+          "a": "该仓库采用 MIT 许可证，只要保留版权和许可证声明，即可使用、修改并用于商业用途。"
+        },
+        {
+          "q": "VNEconomics 测试过 clarity 吗？",
+          "a": "没有。本页内容摘自 addyosmani/clarity 的 README 以及 2026 年 12 月 10 日的 GitHub 数据。安装前请阅读原始 README。"
+        }
+      ]
+    },
+    "screenwriting-skills": {
+      "title": "Screenwriting Skills：编剧技能集",
+      "shortDesc": "Terry Jia 编写的 27 个编剧技能：创意开发、人物塑造、幕结构、分场、对白和剧本审阅。",
+      "summary": "技能正文主要为中文，也可要求智能体用其他语言回答。",
+      "tldrAnswer": "Screenwriting Skills（jtydhr88/screenwriting-skills）是 GitHub 开源仓库，截至 2026 年 12 月 10 日有 2,310 个 Star，采用 MIT 许可证。Terry Jia 编写的 27 个编剧技能：创意开发、人物塑造、幕结构、分场、对白和剧本审阅。",
+      "useCases": [
+        "编写短视频和广告脚本。",
+        "讲授数字内容创作课程。",
+        "为企业纪录片搭建结构。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分解锁，查看官方 GitHub 链接。",
+        "阅读 `jtydhr88/screenwriting-skills` 的 README，选择适合你所用智能体的安装方式。",
+        "将技能文件夹（含 SKILL.md）放入智能体的技能目录，例如 `.claude/skills/`，或按作者说明安装。",
+        "先用小任务试用，再用于正式工作。"
+      ],
+      "faqs": [
+        {
+          "q": "Screenwriting Skills 采用什么许可证？可以商用吗？",
+          "a": "该仓库采用 MIT 许可证，只要保留版权和许可证声明，即可使用、修改并用于商业用途。"
+        },
+        {
+          "q": "VNEconomics 测试过 Screenwriting Skills 吗？",
+          "a": "没有。本页内容摘自 jtydhr88/screenwriting-skills 的 README 以及 2026 年 12 月 10 日的 GitHub 数据。安装前请阅读原始 README。"
+        }
+      ]
+    },
+    "story-skills": {
+      "title": "story-skills：长篇小说写作",
+      "shortDesc": "长篇小说写作技能集：建立故事圣经（人物、场景、时间线），按章节写作，并用命令行工具检查情节连续性。",
+      "summary": "README 提到作者的付费应用 Plothold；仓库中的技能可独立使用。",
+      "tldrAnswer": "story-skills（danjdewhurst/story-skills）是 GitHub 开源仓库，截至 2026 年 12 月 10 日有 512 个 Star，采用 MIT 许可证。长篇小说写作技能集：建立故事圣经（人物、场景、时间线），按章节写作，并用命令行工具检查情节连续性。",
+      "useCases": [
+        "写作多章节小说。",
+        "保持人物和情节一致。",
+        "讲授创意写作。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分解锁，查看官方 GitHub 链接。",
+        "阅读 `danjdewhurst/story-skills` 的 README，选择适合你所用智能体的安装方式。",
+        "将技能文件夹（含 SKILL.md）放入智能体的技能目录，例如 `.claude/skills/`，或按作者说明安装。",
+        "先用小任务试用，再用于正式工作。"
+      ],
+      "faqs": [
+        {
+          "q": "story-skills 采用什么许可证？可以商用吗？",
+          "a": "该仓库采用 MIT 许可证，只要保留版权和许可证声明，即可使用、修改并用于商业用途。"
+        },
+        {
+          "q": "VNEconomics 测试过 story-skills 吗？",
+          "a": "没有。本页内容摘自 danjdewhurst/story-skills 的 README 以及 2026 年 12 月 10 日的 GitHub 数据。安装前请阅读原始 README。"
+        }
+      ]
+    },
+    "opc-skills": {
+      "title": "OPC Skills：一人公司技能包",
+      "shortDesc": "面向一人公司的技能包：横幅、Logo、域名搜索、Product Hunt 发布准备、Reddit 与 Twitter/X 调研以及 SEO/GEO。",
+      "summary": "部分技能调用图像模型或社交平台 API 等外部服务，需要自备 API 密钥。",
+      "tldrAnswer": "OPC Skills（ReScienceLab/opc-skills）是 GitHub 开源仓库，截至 2026 年 12 月 10 日有 1,958 个 Star，采用 Apache-2.0 许可证。面向一人公司的技能包：横幅、Logo、域名搜索、Product Hunt 发布准备、Reddit 与 Twitter/X 调研以及 SEO/GEO。",
+      "useCases": [
+        "小微创业者自建品牌形象。",
+        "准备数字产品发布。",
+        "销售前调研社区。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分解锁，查看官方 GitHub 链接。",
+        "阅读 `ReScienceLab/opc-skills` 的 README，选择适合你所用智能体的安装方式。",
+        "将技能文件夹（含 SKILL.md）放入智能体的技能目录，例如 `.claude/skills/`，或按作者说明安装。",
+        "先用小任务试用，再用于正式工作。"
+      ],
+      "faqs": [
+        {
+          "q": "OPC Skills 采用什么许可证？可以商用吗？",
+          "a": "该仓库采用 Apache-2.0 许可证，只要保留版权和许可证声明，即可使用、修改并用于商业用途。"
+        },
+        {
+          "q": "VNEconomics 测试过 OPC Skills 吗？",
+          "a": "没有。本页内容摘自 ReScienceLab/opc-skills 的 README 以及 2026 年 12 月 10 日的 GitHub 数据。安装前请阅读原始 README。"
+        }
+      ]
+    },
+    "sensenova-skills": {
+      "title": "SenseNova-Skills：办公技能集",
+      "shortDesc": "商汤推出的 86 个办公技能：信息图、PPT、Excel 处理、深度研究和报告写作。",
+      "summary": "许多技能需要 SenseNova API 密钥（商汤服务）来调用其图像和文本模型。",
+      "tldrAnswer": "SenseNova-Skills（OpenSenseNova/SenseNova-Skills）是 GitHub 开源仓库，截至 2026 年 12 月 10 日有 6,149 个 Star，采用 MIT 许可证。商汤推出的 86 个办公技能：信息图、PPT、Excel 处理、深度研究和报告写作。",
+      "useCases": [
+        "为报告制作信息图和幻灯片。",
+        "处理数据表格。",
+        "快速研究某个主题。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分解锁，查看官方 GitHub 链接。",
+        "阅读 `OpenSenseNova/SenseNova-Skills` 的 README，选择适合你所用智能体的安装方式。",
+        "将技能文件夹（含 SKILL.md）放入智能体的技能目录，例如 `.claude/skills/`，或按作者说明安装。",
+        "先用小任务试用，再用于正式工作。"
+      ],
+      "faqs": [
+        {
+          "q": "SenseNova-Skills 采用什么许可证？可以商用吗？",
+          "a": "该仓库采用 MIT 许可证，只要保留版权和许可证声明，即可使用、修改并用于商业用途。"
+        },
+        {
+          "q": "VNEconomics 测试过 SenseNova-Skills 吗？",
+          "a": "没有。本页内容摘自 OpenSenseNova/SenseNova-Skills 的 README 以及 2026 年 12 月 10 日的 GitHub 数据。安装前请阅读原始 README。"
+        }
+      ]
+    },
+    "launch-your-agent": {
+      "title": "launch-your-agent：Anthropic 智能体参考实现",
+      "shortDesc": "Anthropic 官方参考实现，指导在 Claude Managed Agents 上构建并发布智能体：配置、工具、环境和部署流程。",
+      "summary": "README 说明这是参考实现，不做持续维护。",
+      "tldrAnswer": "launch-your-agent（anthropics/launch-your-agent）是 GitHub 开源仓库，截至 2026 年 12 月 10 日有 1,642 个 Star，采用 Apache-2.0 许可证。Anthropic 官方参考实现，指导在 Claude Managed Agents 上构建并发布智能体：配置、工具、环境和部署流程。",
+      "useCases": [
+        "学习在 Anthropic 平台上构建智能体。",
+        "为内部智能体项目搭建框架。",
+        "讲授生成式 AI 应用课程。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分解锁，查看官方 GitHub 链接。",
+        "阅读 `anthropics/launch-your-agent` 的 README，选择适合你所用智能体的安装方式。",
+        "将技能文件夹（含 SKILL.md）放入智能体的技能目录，例如 `.claude/skills/`，或按作者说明安装。",
+        "先用小任务试用，再用于正式工作。"
+      ],
+      "faqs": [
+        {
+          "q": "launch-your-agent 采用什么许可证？可以商用吗？",
+          "a": "该仓库采用 Apache-2.0 许可证，只要保留版权和许可证声明，即可使用、修改并用于商业用途。"
+        },
+        {
+          "q": "VNEconomics 测试过 launch-your-agent 吗？",
+          "a": "没有。本页内容摘自 anthropics/launch-your-agent 的 README 以及 2026 年 12 月 10 日的 GitHub 数据。安装前请阅读原始 README。"
+        }
+      ]
+    },
+    "power-platform-skills": {
+      "title": "Power Platform Skills：微软官方技能",
+      "shortDesc": "微软官方技能，帮助智能体使用 Power Platform：搭建 Power Pages 网站、创建 Power Automate 流程并使用命令行工具。",
+      "summary": "技能在执行会改变环境的命令前会先询问用户。",
+      "tldrAnswer": "Power Platform Skills（microsoft/power-platform-skills）是 GitHub 开源仓库，截至 2026 年 12 月 10 日有 1,218 个 Star，采用 MIT 许可证。微软官方技能，帮助智能体使用 Power Platform：搭建 Power Pages 网站、创建 Power Automate 流程并使用命令行工具。",
+      "useCases": [
+        "用 Power Pages 搭建内部门户。",
+        "自动化办公流程。",
+        "讲授企业数字化转型。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分解锁，查看官方 GitHub 链接。",
+        "阅读 `microsoft/power-platform-skills` 的 README，选择适合你所用智能体的安装方式。",
+        "将技能文件夹（含 SKILL.md）放入智能体的技能目录，例如 `.claude/skills/`，或按作者说明安装。",
+        "先用小任务试用，再用于正式工作。"
+      ],
+      "faqs": [
+        {
+          "q": "Power Platform Skills 采用什么许可证？可以商用吗？",
+          "a": "该仓库采用 MIT 许可证，只要保留版权和许可证声明，即可使用、修改并用于商业用途。"
+        },
+        {
+          "q": "VNEconomics 测试过 Power Platform Skills 吗？",
+          "a": "没有。本页内容摘自 microsoft/power-platform-skills 的 README 以及 2026 年 12 月 10 日的 GitHub 数据。安装前请阅读原始 README。"
+        }
+      ]
+    },
+    "motion-design-skill": {
+      "title": "LottieFiles 动效设计技能",
+      "shortDesc": "LottieFiles 的技能，把动效设计原则（时长、缓动曲线、节奏、转场）带入智能体生成的界面动画、Lottie 或 CSS 动画。",
+      "summary": "让 AI 生成的动画更流畅、更有意图。",
+      "tldrAnswer": "LottieFiles 动效设计技能（LottieFiles/motion-design-skill）是 GitHub 开源仓库，截至 2026 年 12 月 10 日有 4,369 个 Star，采用 MIT 许可证。LottieFiles 的技能，把动效设计原则（时长、缓动曲线、节奏、转场）带入智能体生成的界面动画、Lottie 或 CSS 动画。",
+      "useCases": [
+        "为网站和应用制作动画。",
+        "为幻灯片和短视频添加动效。",
+        "讲授交互设计。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分解锁，查看官方 GitHub 链接。",
+        "阅读 `LottieFiles/motion-design-skill` 的 README，选择适合你所用智能体的安装方式。",
+        "将技能文件夹（含 SKILL.md）放入智能体的技能目录，例如 `.claude/skills/`，或按作者说明安装。",
+        "先用小任务试用，再用于正式工作。"
+      ],
+      "faqs": [
+        {
+          "q": "LottieFiles 动效设计技能 采用什么许可证？可以商用吗？",
+          "a": "该仓库采用 MIT 许可证，只要保留版权和许可证声明，即可使用、修改并用于商业用途。"
+        },
+        {
+          "q": "VNEconomics 测试过 LottieFiles 动效设计技能 吗？",
+          "a": "没有。本页内容摘自 LottieFiles/motion-design-skill 的 README 以及 2026 年 12 月 10 日的 GitHub 数据。安装前请阅读原始 README。"
+        }
+      ]
+    },
+    "boring-marketing-skills": {
+      "title": "Boring Marketing Skills：实用营销技能",
+      "shortDesc": "32 个实用营销技能：定位、信息传达、落地页、邮件、内容、广告，以及本地商家专用包。",
+      "summary": "README 称这些技能无需付费工具，只依赖你提供的信息和智能体的知识。",
+      "tldrAnswer": "Boring Marketing Skills（boringmarketer/boring-marketing-skills）是 GitHub 开源仓库，截至 2026 年 12 月 10 日有 1,021 个 Star，采用 MIT 许可证。32 个实用营销技能：定位、信息传达、落地页、邮件、内容、广告，以及本地商家专用包。",
+      "useCases": [
+        "为新产品撰写信息和落地页。",
+        "为本地门店、咖啡馆或诊所做营销。",
+        "入门营销课程的实践练习。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分解锁，查看官方 GitHub 链接。",
+        "阅读 `boringmarketer/boring-marketing-skills` 的 README，选择适合你所用智能体的安装方式。",
+        "将技能文件夹（含 SKILL.md）放入智能体的技能目录，例如 `.claude/skills/`，或按作者说明安装。",
+        "先用小任务试用，再用于正式工作。"
+      ],
+      "faqs": [
+        {
+          "q": "Boring Marketing Skills 采用什么许可证？可以商用吗？",
+          "a": "该仓库采用 MIT 许可证，只要保留版权和许可证声明，即可使用、修改并用于商业用途。"
+        },
+        {
+          "q": "VNEconomics 测试过 Boring Marketing Skills 吗？",
+          "a": "没有。本页内容摘自 boringmarketer/boring-marketing-skills 的 README 以及 2026 年 12 月 10 日的 GitHub 数据。安装前请阅读原始 README。"
+        }
+      ]
+    },
+    "facebook-skills": {
+      "title": "Facebook Skills：Facebook 运营技能",
+      "shortDesc": "8 个 Facebook 技能：创意构思、写帖、内容日历、通过 Apify 读取并分析评论、社群回复。",
+      "summary": "流程要求发布前由用户审批。",
+      "tldrAnswer": "Facebook Skills（sergebulaev/facebook-skills）是 GitHub 开源仓库，截至 2026 年 12 月 10 日有 169 个 Star，采用 MIT 许可证。8 个 Facebook 技能：创意构思、写帖、内容日历、通过 Apify 读取并分析评论、社群回复。",
+      "useCases": [
+        "运营企业或学校主页。",
+        "分析评论中的客户反馈。",
+        "规划月度内容日历。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分解锁，查看官方 GitHub 链接。",
+        "阅读 `sergebulaev/facebook-skills` 的 README，选择适合你所用智能体的安装方式。",
+        "将技能文件夹（含 SKILL.md）放入智能体的技能目录，例如 `.claude/skills/`，或按作者说明安装。",
+        "先用小任务试用，再用于正式工作。"
+      ],
+      "faqs": [
+        {
+          "q": "Facebook Skills 采用什么许可证？可以商用吗？",
+          "a": "该仓库采用 MIT 许可证，只要保留版权和许可证声明，即可使用、修改并用于商业用途。"
+        },
+        {
+          "q": "VNEconomics 测试过 Facebook Skills 吗？",
+          "a": "没有。本页内容摘自 sergebulaev/facebook-skills 的 README 以及 2026 年 12 月 10 日的 GitHub 数据。安装前请阅读原始 README。"
+        }
+      ]
+    },
+    "tiktok-skills": {
+      "title": "TikTok Skills：TikTok 运营技能",
+      "shortDesc": "与 Facebook Skills 同一作者的 8 个 TikTok 技能：趋势研究、通过 Apify 分析竞品视频、钩子、脚本和文案。",
+      "summary": "输出是供你拍摄剪辑的计划和脚本。",
+      "tldrAnswer": "TikTok Skills（sergebulaev/tiktok-skills）是 GitHub 开源仓库，截至 2026 年 12 月 10 日有 166 个 Star，采用 MIT 许可证。与 Facebook Skills 同一作者的 8 个 TikTok 技能：趋势研究、通过 Apify 分析竞品视频、钩子、脚本和文案。",
+      "useCases": [
+        "为品牌撰写短视频脚本。",
+        "跟踪行业趋势。",
+        "讲授社交媒体营销。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分解锁，查看官方 GitHub 链接。",
+        "阅读 `sergebulaev/tiktok-skills` 的 README，选择适合你所用智能体的安装方式。",
+        "将技能文件夹（含 SKILL.md）放入智能体的技能目录，例如 `.claude/skills/`，或按作者说明安装。",
+        "先用小任务试用，再用于正式工作。"
+      ],
+      "faqs": [
+        {
+          "q": "TikTok Skills 采用什么许可证？可以商用吗？",
+          "a": "该仓库采用 MIT 许可证，只要保留版权和许可证声明，即可使用、修改并用于商业用途。"
+        },
+        {
+          "q": "VNEconomics 测试过 TikTok Skills 吗？",
+          "a": "没有。本页内容摘自 sergebulaev/tiktok-skills 的 README 以及 2026 年 12 月 10 日的 GitHub 数据。安装前请阅读原始 README。"
+        }
+      ]
+    },
+    "viral-content-skills": {
+      "title": "Vyral Content Skills：爆款内容技能",
+      "shortDesc": "基于作者从约 20 万条爆款视频中总结的模式编写短视频内容的技能：钩子、结构和行动号召。",
+      "summary": "20 万这一数字由作者提供，原始数据无法核实。",
+      "tldrAnswer": "Vyral Content Skills（vyralcontent/content-skills）是 GitHub 开源仓库，截至 2026 年 12 月 10 日有 365 个 Star，采用 MIT 许可证。基于作者从约 20 万条爆款视频中总结的模式编写短视频内容的技能：钩子、结构和行动号召。",
+      "useCases": [
+        "为 Reels、TikTok、Shorts 写开头钩子。",
+        "改进带货视频脚本。",
+        "在课堂上讨论爆款内容。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分解锁，查看官方 GitHub 链接。",
+        "阅读 `vyralcontent/content-skills` 的 README，选择适合你所用智能体的安装方式。",
+        "将技能文件夹（含 SKILL.md）放入智能体的技能目录，例如 `.claude/skills/`，或按作者说明安装。",
+        "先用小任务试用，再用于正式工作。"
+      ],
+      "faqs": [
+        {
+          "q": "Vyral Content Skills 采用什么许可证？可以商用吗？",
+          "a": "该仓库采用 MIT 许可证，只要保留版权和许可证声明，即可使用、修改并用于商业用途。"
+        },
+        {
+          "q": "VNEconomics 测试过 Vyral Content Skills 吗？",
+          "a": "没有。本页内容摘自 vyralcontent/content-skills 的 README 以及 2026 年 12 月 10 日的 GitHub 数据。安装前请阅读原始 README。"
+        }
+      ]
+    },
+    "seo-landing": {
+      "title": "seo-landing：SEO 落地页技能",
+      "shortDesc": "帮助智能体构建符合 SEO 的落地页：选关键词、标题结构、按搜索意图写内容、meta 标签和结构化数据。",
+      "summary": "适合用代码或建站工具搭建服务页和产品页。",
+      "tldrAnswer": "seo-landing（aleksandr-alhoff/seo-landing）是 GitHub 开源仓库，截至 2026 年 12 月 10 日有 211 个 Star，采用 MIT 许可证。帮助智能体构建符合 SEO 的落地页：选关键词、标题结构、按搜索意图写内容、meta 标签和结构化数据。",
+      "useCases": [
+        "为企业搭建服务页。",
+        "优化课程和招生页面。",
+        "学生站内 SEO 练习。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分解锁，查看官方 GitHub 链接。",
+        "阅读 `aleksandr-alhoff/seo-landing` 的 README，选择适合你所用智能体的安装方式。",
+        "将技能文件夹（含 SKILL.md）放入智能体的技能目录，例如 `.claude/skills/`，或按作者说明安装。",
+        "先用小任务试用，再用于正式工作。"
+      ],
+      "faqs": [
+        {
+          "q": "seo-landing 采用什么许可证？可以商用吗？",
+          "a": "该仓库采用 MIT 许可证，只要保留版权和许可证声明，即可使用、修改并用于商业用途。"
+        },
+        {
+          "q": "VNEconomics 测试过 seo-landing 吗？",
+          "a": "没有。本页内容摘自 aleksandr-alhoff/seo-landing 的 README 以及 2026 年 12 月 10 日的 GitHub 数据。安装前请阅读原始 README。"
+        }
+      ]
+    },
+    "marketing-agi": {
+      "title": "Marketing AGI：营销诊断技能",
+      "shortDesc": "包含 14 个模块（定位、竞品、渠道、内容、转化等）的营销分析技能，对每部分打分，并单列无法确定的内容。",
+      "summary": "明确列出未知项有助于避免过度自信的结论。",
+      "tldrAnswer": "Marketing AGI（holy-templar/marketing-agi）是 GitHub 开源仓库，截至 2026 年 12 月 10 日有 247 个 Star，采用 MIT 许可证。包含 14 个模块（定位、竞品、渠道、内容、转化等）的营销分析技能，对每部分打分，并单列无法确定的内容。",
+      "useCases": [
+        "诊断企业营销。",
+        "学生案例分析练习。",
+        "准备客户提案。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分解锁，查看官方 GitHub 链接。",
+        "阅读 `holy-templar/marketing-agi` 的 README，选择适合你所用智能体的安装方式。",
+        "将技能文件夹（含 SKILL.md）放入智能体的技能目录，例如 `.claude/skills/`，或按作者说明安装。",
+        "先用小任务试用，再用于正式工作。"
+      ],
+      "faqs": [
+        {
+          "q": "Marketing AGI 采用什么许可证？可以商用吗？",
+          "a": "该仓库采用 MIT 许可证，只要保留版权和许可证声明，即可使用、修改并用于商业用途。"
+        },
+        {
+          "q": "VNEconomics 测试过 Marketing AGI 吗？",
+          "a": "没有。本页内容摘自 holy-templar/marketing-agi 的 README 以及 2026 年 12 月 10 日的 GitHub 数据。安装前请阅读原始 README。"
+        }
+      ]
+    },
+    "marketing-skill-n8n": {
+      "title": "marketing-skill：营销自动化技能",
+      "shortDesc": "14 个营销技能：调研、写作、排期，并通过 n8n 或 Make 发布，发布前需用户审批。",
+      "summary": "适合已在使用 n8n 或 Make 工作流的人。",
+      "tldrAnswer": "marketing-skill（marcosmodly/marketing-skill）是 GitHub 开源仓库，截至 2026 年 12 月 10 日有 161 个 Star，采用 MIT 许可证。14 个营销技能：调研、写作、排期，并通过 n8n 或 Make 发布，发布前需用户审批。",
+      "useCases": [
+        "自动化社交媒体发布日历。",
+        "在企业中把智能体与 n8n 结合。",
+        "讲授营销自动化。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分解锁，查看官方 GitHub 链接。",
+        "阅读 `marcosmodly/marketing-skill` 的 README，选择适合你所用智能体的安装方式。",
+        "将技能文件夹（含 SKILL.md）放入智能体的技能目录，例如 `.claude/skills/`，或按作者说明安装。",
+        "先用小任务试用，再用于正式工作。"
+      ],
+      "faqs": [
+        {
+          "q": "marketing-skill 采用什么许可证？可以商用吗？",
+          "a": "该仓库采用 MIT 许可证，只要保留版权和许可证声明，即可使用、修改并用于商业用途。"
+        },
+        {
+          "q": "VNEconomics 测试过 marketing-skill 吗？",
+          "a": "没有。本页内容摘自 marcosmodly/marketing-skill 的 README 以及 2026 年 12 月 10 日的 GitHub 数据。安装前请阅读原始 README。"
+        }
+      ]
+    },
+    "sealeap-ecommerce-skills": {
+      "title": "SeaLeap 跨境电商技能",
+      "shortDesc": "198 个跨境电商技能，覆盖 Amazon、Shopify、TikTok Shop、Mercado Libre、OZON：选品、写 Listing、广告和客服。",
+      "summary": "主 README 为中文。",
+      "tldrAnswer": "SeaLeap 跨境电商技能（xjli360/sealeap-ecommerce-skills）是 GitHub 开源仓库，截至 2026 年 12 月 10 日有 200 个 Star，采用 MIT 许可证。198 个跨境电商技能，覆盖 Amazon、Shopify、TikTok Shop、Mercado Libre、OZON：选品、写 Listing、广告和客服。",
+      "useCases": [
+        "为 Amazon 或 Shopify 撰写商品 Listing。",
+        "调研出口市场。",
+        "讲授国际电商课程。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分解锁，查看官方 GitHub 链接。",
+        "阅读 `xjli360/sealeap-ecommerce-skills` 的 README，选择适合你所用智能体的安装方式。",
+        "将技能文件夹（含 SKILL.md）放入智能体的技能目录，例如 `.claude/skills/`，或按作者说明安装。",
+        "先用小任务试用，再用于正式工作。"
+      ],
+      "faqs": [
+        {
+          "q": "SeaLeap 跨境电商技能 采用什么许可证？可以商用吗？",
+          "a": "该仓库采用 MIT 许可证，只要保留版权和许可证声明，即可使用、修改并用于商业用途。"
+        },
+        {
+          "q": "VNEconomics 测试过 SeaLeap 跨境电商技能 吗？",
+          "a": "没有。本页内容摘自 xjli360/sealeap-ecommerce-skills 的 README 以及 2026 年 12 月 10 日的 GitHub 数据。安装前请阅读原始 README。"
+        }
+      ]
+    },
+    "thinkwithblack-skill": {
+      "title": "ThinkWithBlack 营销技能库",
+      "shortDesc": "台湾作者整理的约 365 个营销技能库：策略、数字广告、内容、数据分析和品牌。",
+      "summary": "以繁体中文和英文撰写。",
+      "tldrAnswer": "ThinkWithBlack 营销技能库（backtrue/thinkwithblack-skill）是 GitHub 开源仓库，截至 2026 年 12 月 10 日有 284 个 Star，采用 MIT 许可证。台湾作者整理的约 365 个营销技能库：策略、数字广告、内容、数据分析和品牌。",
+      "useCases": [
+        "按主题查阅营销框架。",
+        "规划数字广告投放。",
+        "营销教师的参考资料。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分解锁，查看官方 GitHub 链接。",
+        "阅读 `backtrue/thinkwithblack-skill` 的 README，选择适合你所用智能体的安装方式。",
+        "将技能文件夹（含 SKILL.md）放入智能体的技能目录，例如 `.claude/skills/`，或按作者说明安装。",
+        "先用小任务试用，再用于正式工作。"
+      ],
+      "faqs": [
+        {
+          "q": "ThinkWithBlack 营销技能库 采用什么许可证？可以商用吗？",
+          "a": "该仓库采用 MIT 许可证，只要保留版权和许可证声明，即可使用、修改并用于商业用途。"
+        },
+        {
+          "q": "VNEconomics 测试过 ThinkWithBlack 营销技能库 吗？",
+          "a": "没有。本页内容摘自 backtrue/thinkwithblack-skill 的 README 以及 2026 年 12 月 10 日的 GitHub 数据。安装前请阅读原始 README。"
+        }
+      ]
+    },
+    "guizang-ppt-skill": {
+      "title": "歸藏 PPT 技能：杂志风 HTML 幻灯片",
+      "shortDesc": "生成可左右滑动的 HTML 幻灯片，采用杂志编辑风和瑞士设计风格：网格布局、大字号、满版图片，在浏览器中打开。",
+      "summary": "是 GitHub 上星标最多的幻灯片技能之一（2026 年 12 月 10 日 31,144 星）。",
+      "tldrAnswer": "歸藏 PPT 技能（op7418/guizang-ppt-skill）是 GitHub 开源仓库，截至 2026 年 12 月 10 日有 31,144 个 Star，采用 AGPL-3.0 许可证。生成可左右滑动的 HTML 幻灯片，采用杂志编辑风和瑞士设计风格：网格布局、大字号、满版图片，在浏览器中打开。",
+      "useCases": [
+        "快速制作精美的演讲和课件。",
+        "以杂志风格呈现报告。",
+        "用一个链接分享幻灯片。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分解锁，查看官方 GitHub 链接。",
+        "阅读 `op7418/guizang-ppt-skill` 的 README，选择适合你所用智能体的安装方式。",
+        "将技能文件夹（含 SKILL.md）放入智能体的技能目录，例如 `.claude/skills/`，或按作者说明安装。",
+        "先用小任务试用，再用于正式工作。"
+      ],
+      "faqs": [
+        {
+          "q": "歸藏 PPT 技能 采用什么许可证？可以商用吗？",
+          "a": "该技能采用 AGPL-3.0 许可证：可以使用、修改并用于商业用途，但若分发修改版或以网络服务形式提供，必须以相同许可证公开源代码。你生成的幻灯片属于你自己的成果；集成到商业产品前请阅读 LICENSE 文件。"
+        },
+        {
+          "q": "VNEconomics 测试过 歸藏 PPT 技能 吗？",
+          "a": "没有。本页内容摘自 op7418/guizang-ppt-skill 的 README 以及 2026 年 12 月 10 日的 GitHub 数据。安装前请阅读原始 README。"
+        }
+      ]
+    },
+    "luobo-ppt": {
+      "title": "萝卜 PPT：可编辑原生 PPT",
+      "shortDesc": "生成可在 PowerPoint 中编辑的原生 PPTX 文件，提供 14 种风格；可按参考图片美化幻灯片。",
+      "summary": "文档为中文。",
+      "tldrAnswer": "萝卜 PPT（zhouwei713/luobo-ppt）是 GitHub 开源仓库，截至 2026 年 12 月 10 日有 550 个 Star，采用 MIT 许可证。生成可在 PowerPoint 中编辑的原生 PPTX 文件，提供 14 种风格；可按参考图片美化幻灯片。",
+      "useCases": [
+        "制作需要继续修改的汇报幻灯片。",
+        "按参考样式美化旧幻灯片。",
+        "统一部门幻灯片风格。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分解锁，查看官方 GitHub 链接。",
+        "阅读 `zhouwei713/luobo-ppt` 的 README，选择适合你所用智能体的安装方式。",
+        "将技能文件夹（含 SKILL.md）放入智能体的技能目录，例如 `.claude/skills/`，或按作者说明安装。",
+        "先用小任务试用，再用于正式工作。"
+      ],
+      "faqs": [
+        {
+          "q": "萝卜 PPT 采用什么许可证？可以商用吗？",
+          "a": "该仓库采用 MIT 许可证，只要保留版权和许可证声明，即可使用、修改并用于商业用途。"
+        },
+        {
+          "q": "VNEconomics 测试过 萝卜 PPT 吗？",
+          "a": "没有。本页内容摘自 zhouwei713/luobo-ppt 的 README 以及 2026 年 12 月 10 日的 GitHub 数据。安装前请阅读原始 README。"
+        }
+      ]
+    },
+    "revealjs-skill": {
+      "title": "reveal.js 幻灯片技能",
+      "shortDesc": "帮助智能体用 reveal.js 制作幻灯片：布局、转场、代码块、公式、演讲者备注和 PDF 导出。",
+      "summary": "适合习惯用代码做幻灯片的教师和工程师。",
+      "tldrAnswer": "reveal.js 幻灯片技能（ryanbbrown/revealjs-skill）是 GitHub 开源仓库，截至 2026 年 12 月 10 日有 430 个 Star，采用 MIT 许可证。帮助智能体用 reveal.js 制作幻灯片：布局、转场、代码块、公式、演讲者备注和 PDF 导出。",
+      "useCases": [
+        "含公式和代码的课件。",
+        "技术会议演讲。",
+        "用 Git 管理幻灯片。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分解锁，查看官方 GitHub 链接。",
+        "阅读 `ryanbbrown/revealjs-skill` 的 README，选择适合你所用智能体的安装方式。",
+        "将技能文件夹（含 SKILL.md）放入智能体的技能目录，例如 `.claude/skills/`，或按作者说明安装。",
+        "先用小任务试用，再用于正式工作。"
+      ],
+      "faqs": [
+        {
+          "q": "reveal.js 幻灯片技能 采用什么许可证？可以商用吗？",
+          "a": "该仓库采用 MIT 许可证，只要保留版权和许可证声明，即可使用、修改并用于商业用途。"
+        },
+        {
+          "q": "VNEconomics 测试过 reveal.js 幻灯片技能 吗？",
+          "a": "没有。本页内容摘自 ryanbbrown/revealjs-skill 的 README 以及 2026 年 12 月 10 日的 GitHub 数据。安装前请阅读原始 README。"
+        }
+      ]
+    },
+    "apple-bento-grid": {
+      "title": "Apple Bento Grid：便当网格信息图",
+      "shortDesc": "Joe Hu 编写的技能，以苹果发布会常见的便当网格（大小不一的卡片）风格制作页面或幻灯片，用于总结数据和功能。",
+      "summary": "输出为 HTML/CSS，便于截图成图片。",
+      "tldrAnswer": "Apple Bento Grid（hubeiqiao/apple-bento-grid）是 GitHub 开源仓库，截至 2026 年 12 月 10 日有 255 个 Star，采用 MIT 许可证。Joe Hu 编写的技能，以苹果发布会常见的便当网格（大小不一的卡片）风格制作页面或幻灯片，用于总结数据和功能。",
+      "useCases": [
+        "总结学年或季度报告。",
+        "展示产品功能。",
+        "制作社交媒体汇总图。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分解锁，查看官方 GitHub 链接。",
+        "阅读 `hubeiqiao/apple-bento-grid` 的 README，选择适合你所用智能体的安装方式。",
+        "将技能文件夹（含 SKILL.md）放入智能体的技能目录，例如 `.claude/skills/`，或按作者说明安装。",
+        "先用小任务试用，再用于正式工作。"
+      ],
+      "faqs": [
+        {
+          "q": "Apple Bento Grid 采用什么许可证？可以商用吗？",
+          "a": "该仓库采用 MIT 许可证，只要保留版权和许可证声明，即可使用、修改并用于商业用途。"
+        },
+        {
+          "q": "VNEconomics 测试过 Apple Bento Grid 吗？",
+          "a": "没有。本页内容摘自 hubeiqiao/apple-bento-grid 的 README 以及 2026 年 12 月 10 日的 GitHub 数据。安装前请阅读原始 README。"
+        }
+      ]
+    },
+    "clickhouse-agent-skills": {
+      "title": "ClickHouse 官方智能体技能",
+      "shortDesc": "ClickHouse 官方技能，帮助智能体设计表、编写高效查询、导入数据并使用 chDB（Python 内嵌 ClickHouse）。",
+      "summary": "遵循 ClickHouse 团队自己的性能建议。",
+      "tldrAnswer": "ClickHouse 官方智能体技能（ClickHouse/agent-skills）是 GitHub 开源仓库，截至 2026 年 12 月 10 日有 582 个 Star，采用 Apache-2.0 许可证。ClickHouse 官方技能，帮助智能体设计表、编写高效查询、导入数据并使用 chDB（Python 内嵌 ClickHouse）。",
+      "useCases": [
+        "用 SQL 分析大数据。",
+        "设计分析型数仓。",
+        "在 Python 中用 chDB 查询 Parquet 或 CSV。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分解锁，查看官方 GitHub 链接。",
+        "阅读 `ClickHouse/agent-skills` 的 README，选择适合你所用智能体的安装方式。",
+        "将技能文件夹（含 SKILL.md）放入智能体的技能目录，例如 `.claude/skills/`，或按作者说明安装。",
+        "先用小任务试用，再用于正式工作。"
+      ],
+      "faqs": [
+        {
+          "q": "ClickHouse 官方智能体技能 采用什么许可证？可以商用吗？",
+          "a": "该仓库采用 Apache-2.0 许可证，只要保留版权和许可证声明，即可使用、修改并用于商业用途。"
+        },
+        {
+          "q": "VNEconomics 测试过 ClickHouse 官方智能体技能 吗？",
+          "a": "没有。本页内容摘自 ClickHouse/agent-skills 的 README 以及 2026 年 12 月 10 日的 GitHub 数据。安装前请阅读原始 README。"
+        }
+      ]
+    },
+    "pg-aiguide": {
+      "title": "pg-aiguide：PostgreSQL 智能体指南",
+      "shortDesc": "Timescale 推出的工具，帮助智能体写出更好的 PostgreSQL：检索 Postgres 官方手册、表结构设计与索引技能，以及 MCP 服务器。",
+      "summary": "可与 Claude Code、Cursor 及支持 MCP 的智能体配合使用。",
+      "tldrAnswer": "pg-aiguide（timescale/pg-aiguide）是 GitHub 开源仓库，截至 2026 年 12 月 10 日有 1,892 个 Star，采用 Apache-2.0 许可证。Timescale 推出的工具，帮助智能体写出更好的 PostgreSQL：检索 Postgres 官方手册、表结构设计与索引技能，以及 MCP 服务器。",
+      "useCases": [
+        "为应用设计数据库。",
+        "讲授数据库课程。",
+        "优化慢查询。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分解锁，查看官方 GitHub 链接。",
+        "阅读 `timescale/pg-aiguide` 的 README，选择适合你所用智能体的安装方式。",
+        "将技能文件夹（含 SKILL.md）放入智能体的技能目录，例如 `.claude/skills/`，或按作者说明安装。",
+        "先用小任务试用，再用于正式工作。"
+      ],
+      "faqs": [
+        {
+          "q": "pg-aiguide 采用什么许可证？可以商用吗？",
+          "a": "该仓库采用 Apache-2.0 许可证，只要保留版权和许可证声明，即可使用、修改并用于商业用途。"
+        },
+        {
+          "q": "VNEconomics 测试过 pg-aiguide 吗？",
+          "a": "没有。本页内容摘自 timescale/pg-aiguide 的 README 以及 2026 年 12 月 10 日的 GitHub 数据。安装前请阅读原始 README。"
+        }
+      ]
+    },
+    "svg-diagram": {
+      "title": "svg-diagram：SVG 图表技能",
+      "shortDesc": "Bybit 交易所发布的技能，帮助智能体按统一的风格规范绘制 SVG 图（架构图、流程图），并附带零依赖检查工具。",
+      "summary": "检查工具可发现文字溢出、元素重叠和不合规范的颜色。",
+      "tldrAnswer": "svg-diagram（bybit-exchange/svg-diagram）是 GitHub 开源仓库，截至 2026 年 12 月 10 日有 699 个 Star，采用 MIT 许可证。Bybit 交易所发布的技能，帮助智能体按统一的风格规范绘制 SVG 图（架构图、流程图），并附带零依赖检查工具。",
+      "useCases": [
+        "绘制系统架构图。",
+        "为课件绘制流程图。",
+        "为技术文档制作插图。"
+      ],
+      "steps": [
+        "消耗 10 VNE 积分解锁，查看官方 GitHub 链接。",
+        "阅读 `bybit-exchange/svg-diagram` 的 README，选择适合你所用智能体的安装方式。",
+        "将技能文件夹（含 SKILL.md）放入智能体的技能目录，例如 `.claude/skills/`，或按作者说明安装。",
+        "先用小任务试用，再用于正式工作。"
+      ],
+      "faqs": [
+        {
+          "q": "svg-diagram 采用什么许可证？可以商用吗？",
+          "a": "该仓库采用 MIT 许可证，只要保留版权和许可证声明，即可使用、修改并用于商业用途。"
+        },
+        {
+          "q": "VNEconomics 测试过 svg-diagram 吗？",
+          "a": "没有。本页内容摘自 bybit-exchange/svg-diagram 的 README 以及 2026 年 12 月 10 日的 GitHub 数据。安装前请阅读原始 README。"
+        }
+      ]
     }
   }
 }
