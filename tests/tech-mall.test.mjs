@@ -81,3 +81,71 @@ test('Tech Mall is wired into App.tsx, Header.tsx, sitemap.php, ssr_render.php, 
   assert.ok(ssr.includes('tech-seo-index.json'), 'ssr_render.php missing tech-seo-index.json');
   assert.ok(llms.includes('tech-seo-index.json'), 'llms.php missing tech-seo-index.json');
 });
+
+async function loadTechFilters() {
+  const entry = path.join(ROOT, 'src', 'features', 'tech-mall', 'techFilters.ts');
+  const tmpOut = path.join(ROOT, 'tests', '.tmp-tech-filters-test.mjs');
+  await build({ entryPoints: [entry], bundle: true, format: 'esm', platform: 'node', outfile: tmpOut, logLevel: 'silent' });
+  try {
+    return await import(`file://${tmpOut}?t=${Date.now()}`);
+  } finally {
+    if (fs.existsSync(tmpOut)) fs.unlinkSync(tmpOut);
+  }
+}
+
+test('Tech Mall filters: text, country and URL helpers', async () => {
+  const f = await loadTechFilters();
+  assert.equal(f.normalizeText('  Việt Nam  Đà Nẵng '), 'viet nam da nang');
+  assert.deepEqual(f.countryKeys('USA / Vietnam').sort(), ['us', 'vn']);
+  assert.deepEqual(f.countryKeys('Switzerland, Sweden').sort(), ['ch', 'se']);
+  assert.deepEqual(f.countryKeys('Global (Switzerland / US)'), ['intl']);
+  assert.deepEqual(f.countryKeys('USA (originated at UC Berkeley)'), ['us']);
+  assert.equal(f.yearBucket('2025–2026'), 'y2025');
+  assert.equal(f.yearBucket('2014–2026'), 'before2019');
+
+  const cats = ['flycam-uav', 'robot-automation'];
+  const parsed = f.parseFilters(
+    new URLSearchParams('q=robot&phan-khu=phan-cung&nganh=robot-automation,bogus&quoc-gia=us,zz&gia=public&diem=8&the-manh=security&kiem-chung=1&sap-xep=cost_desc'),
+    cats,
+  );
+  assert.equal(parsed.division, 'hardware');
+  assert.deepEqual(parsed.categories, ['robot-automation']);
+  assert.deepEqual(parsed.countries, ['us']);
+  assert.equal(parsed.minScore, 8);
+  assert.equal(parsed.sort, 'cost_desc');
+  assert.equal(parsed.verified, true);
+  const round = f.parseFilters(f.serializeFilters(parsed), cats);
+  assert.deepEqual(round, parsed, 'serialize/parse must round-trip');
+  assert.deepEqual(f.parseFilters(new URLSearchParams('xuat-xu=viet-nam'), cats).countries, ['vn'], 'legacy ?xuat-xu=viet-nam keeps working');
+  assert.equal(f.serializeFilters(f.EMPTY_FILTERS).toString(), '', 'empty filters give a clean URL');
+});
+
+test('Tech Mall filters: every product is filterable and counts add up', async () => {
+  const { TECH_PRODUCTS: products } = await loadTechCatalog();
+  const f = await loadTechFilters();
+  const metas = new Map(products.map((p) => [p.slug, f.buildItemMeta(p)]));
+
+  for (const p of products) {
+    const m = metas.get(p.slug);
+    assert.ok(m.countries.length >= 1, `No country key for ${p.slug}`);
+    assert.ok(m.price.length >= 1, `No price kind for ${p.slug}`);
+  }
+
+  const all = f.EMPTY_FILTERS;
+  const catCounts = f.facetCounts(products, metas, all, 'categories');
+  assert.equal([...catCounts.values()].reduce((a, b) => a + b, 0), products.length);
+
+  const vnLegacy = products.filter((p) => /vietnam/i.test(p.originCountryEn)).length;
+  const vn = products.filter((p) => f.matchesFilters(p, metas.get(p.slug), { ...all, countries: ['vn'] })).length;
+  assert.equal(vn, vnLegacy, 'Country filter "vn" must match the old Vietnam-origin filter');
+
+  const noAccent = products.filter((p) => f.matchesFilters(p, metas.get(p.slug), { ...all, q: 'robot hinh nguoi' }));
+  assert.ok(noAccent.length >= 3, 'Accent-free search should find "robot hình người" items');
+
+  const combo = { ...all, categories: ['robot-automation'], price: ['public'] };
+  const comboList = products.filter((p) => f.matchesFilters(p, metas.get(p.slug), combo));
+  assert.ok(comboList.every((p) => p.categorySlug === 'robot-automation' && p.priceSourceUrl), 'Facets combine with AND');
+
+  const sorted = f.sortItems(products, metas, 'security_desc', (p) => p.titleVi, 'vi');
+  for (let i = 1; i < sorted.length; i++) assert.ok(sorted[i - 1].scores.security >= sorted[i].scores.security);
+});
