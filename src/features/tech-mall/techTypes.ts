@@ -24,7 +24,8 @@ export type TechCategorySlug =
   | 'edtech-learning'
   | 'ev-smart-mobility'
   | 'smart-home'
-  | 'agritech-traceability';
+  | 'agritech-traceability'
+  | 'collaboration-productivity';
 
 export type TechMaturity = 'mass' | 'enterprise' | 'frontier';
 export type TechCostModel = 'consumer_hardware' | 'open_source' | 'cloud_payg' | 'enterprise_saas';
@@ -230,7 +231,7 @@ export const TECH_CATEGORIES: TechCategoryMeta[] = [
     conceptSummaryEn:
       'Smart-home hubs, lighting and controllers built on Matter, Thread and Zigbee, favouring local automations and energy savings.',
   },
-  // SOLUTIONS (13)
+  // SOLUTIONS (14)
   {
     slug: 'distributed-ledger',
     division: 'solution',
@@ -386,6 +387,18 @@ export const TECH_CATEGORIES: TechCategoryMeta[] = [
       'Phần mềm quản lý trang trại, ảnh vệ tinh theo dõi ruộng, canh tác chính xác và dữ liệu vùng nguyên liệu phục vụ truy xuất nguồn gốc nông sản xuất khẩu.',
     conceptSummaryEn:
       'Farm management software, satellite field monitoring, precision farming and sourcing-area data for agri-export traceability.',
+  },
+  {
+    slug: 'collaboration-productivity',
+    division: 'solution',
+    nameVi: 'Cộng tác & Năng suất',
+    nameEn: 'Collaboration & Productivity',
+    iconKey: 'users',
+    accentColor: '#0891B2',
+    conceptSummaryVi:
+      'Không gian làm việc số, nhắn tin nhóm, họp trực tuyến, quản lý tài liệu và lưu trữ đám mây (gồm cả bản tự triển khai mã nguồn mở) giúp đội ngũ phối hợp hiệu quả hơn.',
+    conceptSummaryEn:
+      'Digital workspaces, team messaging, video meetings, document management and cloud storage (including self-hosted open-source options) that help teams work together.',
   },
 ];
 
