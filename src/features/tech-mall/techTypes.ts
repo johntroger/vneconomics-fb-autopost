@@ -419,12 +419,12 @@ export const TECH_MATURITY_LABELS: Record<'vi' | 'en', Record<TechMaturity, stri
   vi: {
     mass: 'Thương mại đại trà',
     enterprise: 'Chuẩn Doanh nghiệp',
-    frontier: 'Tiên phong / Cloud Lab',
+    frontier: 'Tiên phong, mới nổi',
   },
   en: {
     mass: 'Mass Commercial',
     enterprise: 'Enterprise Ready',
-    frontier: 'Frontier / Cloud Lab',
+    frontier: 'Frontier / Emerging',
   },
 };
 

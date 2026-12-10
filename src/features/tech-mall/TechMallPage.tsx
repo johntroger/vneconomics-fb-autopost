@@ -176,6 +176,27 @@ function renderCategoryIcon(iconKey: string, className = 'w-4 h-4'): React.React
   }
 }
 
+/** Tên ngắn cho ảnh bìa thẻ: bỏ phần mô tả trong ngoặc để không lặp lại tên đầy đủ ngay bên dưới. */
+function shortTitle(title: string): string {
+  const short = title.replace(/\s*[（(].*$/, '').trim();
+  return short.length >= 3 ? short : title;
+}
+
+/** Dãy số trang gọn: 1 … 4 5 6 … 20 (0 là dấu ba chấm). */
+function pageWindow(current: number, total: number): number[] {
+  if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
+  const pages = new Set([1, total, current - 1, current, current + 1]);
+  if (current <= 3) [2, 3, 4].forEach((p) => pages.add(p));
+  if (current >= total - 2) [total - 3, total - 2, total - 1].forEach((p) => pages.add(p));
+  const sorted = [...pages].filter((p) => p >= 1 && p <= total).sort((x, y) => x - y);
+  const out: number[] = [];
+  sorted.forEach((p, i) => {
+    if (i > 0 && p - sorted[i - 1] > 1) out.push(0);
+    out.push(p);
+  });
+  return out;
+}
+
 function getAverageScore(item: TechProductItem): string {
   const s = item.scores;
   const avg = (s.maturity + s.deployEase + s.costEfficiency + s.security + s.economicImpact) / 5;
@@ -322,10 +343,10 @@ const TechVisualCover: React.FC<{
           </div>
           <div
             className={`font-bold text-white leading-snug drop-shadow-xs ${
-              compact ? 'text-[11px] line-clamp-2' : 'text-base sm:text-xl'
+              compact ? 'text-[12px] line-clamp-2' : 'text-base sm:text-xl'
             }`}
           >
-            {isEn ? item.titleEn : item.titleVi}
+            {compact ? shortTitle(isEn ? item.titleEn : item.titleVi) : isEn ? item.titleEn : item.titleVi}
           </div>
         </div>
       </div>
@@ -598,8 +619,13 @@ export const TechMallPage: React.FC = () => {
     setCurrentPage(1);
   }, [searchParams]);
 
+  const resultsTopRef = useRef<HTMLDivElement>(null);
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const safePage = Math.min(currentPage, totalPages);
+  const goToPage = (page: number) => {
+    setCurrentPage(Math.min(totalPages, Math.max(1, page)));
+    resultsTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
   const paginatedItems = useMemo(() => {
     const start = (safePage - 1) * PAGE_SIZE;
     return filtered.slice(start, start + PAGE_SIZE);
@@ -771,7 +797,7 @@ export const TechMallPage: React.FC = () => {
         {/* Main 12-Col Product Detail Box */}
         <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
           {/* Left: Visual Box & Verification Badges */}
-          <div className="lg:col-span-5 space-y-4">
+          <div className="order-2 lg:order-1 lg:col-span-5 space-y-4">
             <div className="rounded-xl overflow-hidden border border-paper-300 dark:border-ink-800 shadow-sm">
               <TechVisualCover item={activeProduct} isEn={isEn} isZh={isZh} compact={false} maturityLabels={maturityLabels} categories={techCategories} />
             </div>
@@ -825,7 +851,7 @@ export const TechMallPage: React.FC = () => {
           </div>
 
           {/* Right: Specifications, Commercial Positioning & Reference Links */}
-          <div className="lg:col-span-7 space-y-5">
+          <div className="order-1 lg:order-2 lg:col-span-7 space-y-5">
             <div className="flex flex-wrap items-center gap-2">
               <span
                 className={`text-xs font-bold uppercase px-2.5 py-1 rounded ${
@@ -873,7 +899,11 @@ export const TechMallPage: React.FC = () => {
                     ? tx({ vi: "Giá tham khảo trên thị trường", en: "Reference Market Price", zh: "参考市场价" })
                     : tx({ vi: "Mô hình Thương mại & Cấp phép", en: "Commercial & Licensing Model", zh: "商业与许可模型" })}
                 </div>
-                <div className="text-lg sm:text-xl font-extrabold text-[#146EBE] dark:text-sky-400">
+                <div
+                  className={`${
+                    (isEn ? activeProduct.priceNoteEn : activeProduct.priceNoteVi).length > 60 ? 'text-base sm:text-lg' : 'text-lg sm:text-xl'
+                  } font-extrabold text-[#146EBE] dark:text-sky-400 leading-snug`}
+                >
                   {isEn ? activeProduct.priceNoteEn : activeProduct.priceNoteVi}
                 </div>
                 {(activeProduct.verifiedAt || activeProduct.priceSourceUrl) && (
@@ -1168,24 +1198,26 @@ export const TechMallPage: React.FC = () => {
   return (
     <div className="w-full px-4 sm:px-6 lg:px-8 py-6 space-y-6">
       {/* Top Marketplace Hero Banner + Search + Saved & Compare Buttons */}
-      <div className="rounded-2xl bg-gradient-to-r from-[#0B1F3A] via-[#146EBE] to-[#0F766E] text-white p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-5 shadow-sm">
+      <div className="rounded-2xl bg-gradient-to-r from-[#0B1F3A] via-[#146EBE] to-[#0F766E] text-white p-5 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-5 shadow-sm">
         <div className="space-y-2">
           <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider bg-white/15 px-3 py-1 rounded-full">
             <Cpu className="w-3.5 h-3.5 text-amber-300" />
             {tx({ vi: "VNE Tech Mall • Tra cứu Công nghệ 0đ", en: "VNE Tech Mall • Discovery & Reference", zh: "VNE Tech Mall • 发现与参考" })}
           </div>
-          <h1 className="font-serif text-2xl sm:text-3xl font-bold">
-            {isEn
-              ? `Technology Marketplace: Commercial Hardware & Enterprise Solutions (${products.length})`
-              : `Sàn Công nghệ: Phần cứng Thương mại & Giải pháp Hạ tầng (${products.length})`}
+          <h1 className="font-serif text-xl sm:text-3xl font-bold leading-snug">
+            {tx({
+              vi: `Sàn Công nghệ: Phần cứng Thương mại & Giải pháp Hạ tầng (${products.length})`,
+              en: `Technology Marketplace: Commercial Hardware & Enterprise Solutions (${products.length})`,
+              zh: `科技商城：商业硬件与企业解决方案（${products.length}）`,
+            })}
           </h1>
-          <p className="text-xs sm:text-sm text-white/85 max-w-2xl leading-relaxed">
+          <p className="hidden sm:block text-xs sm:text-sm text-white/85 max-w-2xl leading-relaxed">
             {tx({ vi: "Khám phá các thiết bị phần cứng đã thương mại hóa (Flycam, Robot, Ví cứng Blockchain, Máy in 3D...) và công nghệ giải pháp (Sổ cái phân tán, Lượng tử, Đám mây, Zero Trust...) theo trải nghiệm sàn TMĐT — bấm \"Xem thêm\" để truy cập nguồn tham khảo chính thức.", en: "Browse commercialized hardware (Drones, Robotics, Hardware Wallets, 3D Printers) and core digital solutions (DLT, Quantum, Cloud, Zero Trust) in an e-commerce catalog — click \"Explore Reference\" to visit official vendor documentation.", zh: "在电商目录中浏览商业化硬件（无人机、机器人、硬件钱包、3D打印机）和核心数字解决方案（分布式账本、量子计算、云、零信任）——点击“探索参考”访问官方供应商文档。" })}
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5 w-full lg:w-auto">
-          <div className="relative flex-1 lg:w-72">
+          <div className="relative basis-full sm:basis-auto sm:flex-1 lg:w-80">
             <Search className="w-4 h-4 text-ink-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="search"
@@ -1463,12 +1495,12 @@ export const TechMallPage: React.FC = () => {
           )}
 
           {/* Sort & View Mode Toolbar */}
-          <div className="rounded-xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div ref={resultsTopRef} className="scroll-mt-24 rounded-xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => setMobileFiltersOpen(true)}
-                className="lg:hidden px-3 py-1.5 rounded-lg border border-[#146EBE] text-[#146EBE] font-bold inline-flex items-center gap-1.5"
+                className="lg:hidden shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg border border-[#146EBE] text-[#146EBE] font-bold inline-flex items-center gap-1.5"
               >
                 <SlidersHorizontal className="w-3.5 h-3.5" />
                 {tx({ vi: "Bộ lọc", en: "Filters", zh: "筛选" })}
@@ -1560,7 +1592,7 @@ export const TechMallPage: React.FC = () => {
               </p>
             </div>
           ) : viewMode === 'grid' ? (
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-3">
               {paginatedItems.map((item) => {
                 const isComparing = compareSlugs.includes(item.slug);
                 const isSaved = savedSlugs.includes(item.slug);
@@ -1611,7 +1643,10 @@ export const TechMallPage: React.FC = () => {
                       </div>
 
                       {/* Price / Commercial Positioning pinned to bottom of body */}
-                      <div className="mt-auto pt-1 text-[10px] font-bold text-[#146EBE] dark:text-sky-400 truncate">
+                      <div
+                        className="mt-auto pt-1 text-[10px] font-bold text-[#146EBE] dark:text-sky-400 line-clamp-2 leading-snug"
+                        title={isEn ? item.priceNoteEn : item.priceNoteVi}
+                      >
                         {isEn ? item.priceNoteEn : item.priceNoteVi}
                       </div>
                     </div>
@@ -1650,7 +1685,7 @@ export const TechMallPage: React.FC = () => {
                       <div className="flex items-center gap-1 shrink-0">
                         <Link
                           to={`/san-cong-nghe/${item.slug}/`}
-                          className="px-1.5 py-1 rounded-md border border-[#146EBE]/40 text-[#146EBE] dark:text-sky-300 text-[10px] font-bold hover:bg-[#146EBE]/5 whitespace-nowrap"
+                          className="hidden sm:inline-block px-1.5 py-1 rounded-md border border-[#146EBE]/40 text-[#146EBE] dark:text-sky-300 text-[10px] font-bold hover:bg-[#146EBE]/5 whitespace-nowrap"
                         >
                           {tx({ vi: "Chi tiết", en: "Info", zh: "详情" })}
                         </Link>
@@ -1733,37 +1768,46 @@ export const TechMallPage: React.FC = () => {
           {totalPages > 1 && (
             <div className="pt-2 flex flex-wrap items-center justify-between gap-3 text-xs">
               <span className="text-ink-500 tabular-nums">
-                {isEn
-                  ? `Page ${safePage} of ${totalPages} (${filtered.length} items)`
-                  : `Trang ${safePage} / ${totalPages} (${filtered.length} mục)`}
+                {tx({
+                  vi: `Trang ${safePage} / ${totalPages} (${filtered.length} mục)`,
+                  en: `Page ${safePage} of ${totalPages} (${filtered.length} items)`,
+                  zh: `第 ${safePage} / ${totalPages} 页（${filtered.length} 项）`,
+                })}
               </span>
               <div className="flex items-center gap-1.5">
                 <button
                   type="button"
                   disabled={safePage <= 1}
-                  onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                  onClick={() => goToPage(safePage - 1)}
                   className="px-3 py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 font-semibold disabled:opacity-40 hover:border-[#146EBE]"
                 >
                   {tx({ vi: "← Trước", en: "← Prev", zh: "← 上一页" })}
                 </button>
-                {Array.from({ length: totalPages }, (_, idx) => idx + 1).map((pageNum) => (
-                  <button
-                    key={pageNum}
-                    type="button"
-                    onClick={() => setCurrentPage(pageNum)}
-                    className={`w-8 h-8 rounded-lg font-bold tabular-nums transition-colors ${
-                      pageNum === safePage
-                        ? 'bg-[#146EBE] text-white'
-                        : 'border border-paper-300 dark:border-ink-700 hover:border-[#146EBE]'
-                    }`}
-                  >
-                    {pageNum}
-                  </button>
-                ))}
+                {pageWindow(safePage, totalPages).map((pageNum, idx) =>
+                  pageNum === 0 ? (
+                    <span key={`gap-${idx}`} className="w-6 text-center text-ink-400">
+                      …
+                    </span>
+                  ) : (
+                    <button
+                      key={pageNum}
+                      type="button"
+                      onClick={() => goToPage(pageNum)}
+                      aria-current={pageNum === safePage ? 'page' : undefined}
+                      className={`w-8 h-8 rounded-lg font-bold tabular-nums transition-colors ${
+                        pageNum === safePage
+                          ? 'bg-[#146EBE] text-white'
+                          : 'border border-paper-300 dark:border-ink-700 hover:border-[#146EBE]'
+                      }`}
+                    >
+                      {pageNum}
+                    </button>
+                  ),
+                )}
                 <button
                   type="button"
                   disabled={safePage >= totalPages}
-                  onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+                  onClick={() => goToPage(safePage + 1)}
                   className="px-3 py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 font-semibold disabled:opacity-40 hover:border-[#146EBE]"
                 >
                   {tx({ vi: "Sau →", en: "Next →", zh: "下一页 →" })}
