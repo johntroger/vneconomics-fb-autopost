@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-10T08:42:04.482Z",
-  "count": 330,
+  "generatedAt": "2026-12-10T10:41:50.009Z",
+  "count": 342,
   "marketplace_faqs": [
     {
       "q": "Sàn Công nghệ VNEconomics có bán hàng trực tiếp hay thu phí trung gian không?",
@@ -10908,8 +10908,8 @@
       "slug": "earable-frenz-brainband",
       "division": "hardware",
       "categorySlug": "medtech-wearables",
-      "titleVi": "FRENZ Brainband (Băng đeo đầu đo sóng não hỗ trợ giấc ngủ, sản xuất tại Việt Nam)",
-      "titleEn": "FRENZ Brainband (EEG Sleep & Focus Headband, Made in Vietnam)",
+      "titleVi": "FRENZ Brainband (Băng đeo đầu đo sóng não hỗ trợ giấc ngủ, nhà sáng lập người Việt)",
+      "titleEn": "FRENZ Brainband (EEG Sleep & Focus Headband by a Vietnamese Founder)",
       "vendor": "Earable Neuroscience",
       "releaseYear": "2022–2026",
       "priceNoteVi": "Khoảng 490–680 USD tùy thời điểm theo báo chí (2024–2025); chưa xác minh trên trang hãng (kiểm tra 10/12/2026)",
@@ -11445,6 +11445,414 @@
         {
           "label": "Giai đoạn",
           "value": "Chưa có bản 1.0, API còn thay đổi"
+        }
+      ]
+    },
+    {
+      "slug": "gremsy-ndaa-gimbal-payloads",
+      "division": "hardware",
+      "categorySlug": "flycam-uav",
+      "titleVi": "Gremsy ORUS L & LYNX NDAA (Gimbal camera cho drone đạt danh sách Blue UAS của Mỹ)",
+      "titleEn": "Gremsy ORUS L & LYNX NDAA (Drone Gimbal Payloads Cleared for US Blue UAS)",
+      "vendor": "Gremsy (Gremsy USA)",
+      "releaseYear": "2016–2026",
+      "priceNoteVi": "Liên hệ hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Gimbal ổn định và camera quang điện tử/hồng ngoại gắn drone công nghiệp, bản NDAA dùng linh kiện không thuộc danh sách hạn chế của Mỹ.",
+      "tldrVi": "Tháng 8/2026, ORUS L NDAA, LYNX NDAA và LYNX Mainboard của Gremsy được DCMA (Bộ Quốc phòng Mỹ) đưa vào Blue List; Gremsy cho biết là doanh nghiệp Việt Nam đầu tiên và duy nhất ở châu Á - Thái Bình Dương có payload đạt chuẩn này.",
+      "economicImpactVi": "Đưa linh kiện drone Việt Nam vào chuỗi cung ứng quốc phòng, an ninh công cộng của Mỹ.",
+      "prosVi": [
+        "Đạt yêu cầu tuân thủ khắt khe của Mỹ",
+        "Tương thích nhiều nền tảng drone"
+      ],
+      "considerationsVi": [
+        "Giá không công khai",
+        "Hàng lưỡng dụng có thể chịu kiểm soát xuất khẩu"
+      ],
+      "referenceUrl": "https://gremsy.com/explore/news/gremsy-expands-blue-uas-portfolio-becomes-apacs-sole-cleared-payload-provider",
+      "referenceDomain": "gremsy.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nhận quốc tế",
+          "value": "Blue List của DCMA (Blue UAS) 08/2026: ORUS L NDAA, LYNX NDAA, LYNX Mainboard"
+        },
+        {
+          "label": "Kênh bán tại Mỹ",
+          "value": "Qua Gremsy USA"
+        }
+      ]
+    },
+    {
+      "slug": "gempages-shopify-page-builder",
+      "division": "solution",
+      "categorySlug": "commerce-crm-cx",
+      "titleVi": "GemPages (Công cụ dựng trang Shopify của đội ngũ Hà Nội)",
+      "titleEn": "GemPages (Shopify Page Builder from a Hanoi Team)",
+      "vendor": "GemCommerce",
+      "releaseYear": "2017–2026",
+      "priceNoteVi": "Có gói miễn phí (1 trang); gói trả phí từ 29 USD/tháng (kiểm tra 10/12/2026)",
+      "shortDescVi": "Ứng dụng kéo thả tạo trang đích, trang sản phẩm cho cửa hàng Shopify, có mẫu dựng sẵn và AI hỗ trợ.",
+      "tldrVi": "GemPages có địa chỉ nhà phát triển tại Hà Nội, đạt 4,9/5 với 4.296 đánh giá và có huy hiệu \"Built for Shopify\" trên Shopify App Store.",
+      "economicImpactVi": "Cho thấy doanh nghiệp SaaS Việt có thể bán phần mềm cho hàng chục nghìn cửa hàng trên thế giới.",
+      "prosVi": [
+        "Đánh giá rất cao từ người dùng",
+        "Có gói miễn phí"
+      ],
+      "considerationsVi": [
+        "Chỉ dùng cho Shopify",
+        "Trang nhiều hiệu ứng có thể chậm"
+      ],
+      "referenceUrl": "https://gempages.net/",
+      "referenceDomain": "gempages.net",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nhận quốc tế",
+          "value": "Huy hiệu Built for Shopify; 4,9/5 từ 4.296 đánh giá"
+        },
+        {
+          "label": "Nền tảng",
+          "value": "Shopify"
+        }
+      ]
+    },
+    {
+      "slug": "pagefly-shopify-page-builder",
+      "division": "solution",
+      "categorySlug": "commerce-crm-cx",
+      "titleVi": "PageFly (Công cụ dựng trang Shopify, trụ sở Hà Nội)",
+      "titleEn": "PageFly (Shopify Page Builder, Based in Hanoi)",
+      "vendor": "PageFly",
+      "releaseYear": "2017–2026",
+      "priceNoteVi": "Có gói miễn phí; giá gói trả phí xem trên Shopify App Store (chưa xác minh, kiểm tra 10/12/2026)",
+      "shortDescVi": "Ứng dụng kéo thả tạo trang bán hàng, trang sản phẩm, blog cho Shopify, có AI hỗ trợ dựng trang.",
+      "tldrVi": "PageFly là đối tác Shopify từ 04/2017, trụ sở chính tại Hà Nội; ứng dụng đạt 4,9/5 với khoảng 5.900 đánh giá và có huy hiệu Built for Shopify.",
+      "economicImpactVi": "Đóng góp vào xuất khẩu phần mềm Việt Nam qua hệ sinh thái ứng dụng toàn cầu.",
+      "prosVi": [
+        "Lượng đánh giá lớn, điểm cao",
+        "Có gói miễn phí"
+      ],
+      "considerationsVi": [
+        "Chỉ dùng cho Shopify",
+        "Cần tối ưu tốc độ khi dùng nhiều thành phần"
+      ],
+      "referenceUrl": "https://pagefly.io/",
+      "referenceDomain": "pagefly.io",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nhận quốc tế",
+          "value": "Huy hiệu Built for Shopify; 4,9/5 từ 5.924 đánh giá (theo trang Shopify App Store)"
+        },
+        {
+          "label": "Đối tác Shopify từ",
+          "value": "04/2017"
+        }
+      ]
+    },
+    {
+      "slug": "fpt-ai-agents-platform",
+      "division": "solution",
+      "categorySlug": "generative-ai-agents",
+      "titleVi": "FPT.AI (Nền tảng AI Agent và chatbot của FPT)",
+      "titleEn": "FPT.AI (FPT AI Agent & Chatbot Platform)",
+      "vendor": "FPT Smart Cloud / FPT Software",
+      "releaseYear": "2017–2026",
+      "priceNoteVi": "Liên hệ hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Nền tảng tạo AI Agent, chatbot, voicebot, eKYC và đọc tài liệu cho chăm sóc khách hàng, vận hành doanh nghiệp.",
+      "tldrVi": "FPT.AI được G2 xếp nhóm High Performer mảng AI Agent (báo cáo mùa hè 05/2026); IvyChat của FPT đạt giải Bạc Globee Awards for AI 2026.",
+      "economicImpactVi": "Giúp doanh nghiệp tự động hóa chăm sóc khách hàng bằng tiếng Việt với chi phí thấp hơn tổng đài truyền thống.",
+      "prosVi": [
+        "Xử lý tiếng Việt tốt",
+        "Dữ liệu có thể lưu trong nước"
+      ],
+      "considerationsVi": [
+        "Giá không công khai",
+        "Tính năng khác nhau giữa các sản phẩm con"
+      ],
+      "referenceUrl": "https://fpt.ai/",
+      "referenceDomain": "fpt.ai",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nhận quốc tế",
+          "value": "G2 High Performer, AI Agents (05/2026); Globee Awards for AI 2026: IvyChat giải Bạc"
+        },
+        {
+          "label": "Sản phẩm",
+          "value": "AI Agent, chatbot, voicebot, eKYC, đọc tài liệu"
+        }
+      ]
+    },
+    {
+      "slug": "viettel-ai-virtual-assistant",
+      "division": "solution",
+      "categorySlug": "generative-ai-agents",
+      "titleVi": "Viettel AI Virtual Assistant (Trợ lý ảo đa ngôn ngữ, triển khai tại Peru, Mozambique, Tanzania)",
+      "titleEn": "Viettel AI Virtual Assistant (Multilingual, Deployed in Peru, Mozambique, Tanzania)",
+      "vendor": "Viettel AI",
+      "releaseYear": "2020–2026",
+      "priceNoteVi": "Liên hệ hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Trợ lý ảo chăm sóc khách hàng bằng giọng nói và văn bản, hỗ trợ tiếng Việt, Anh, Tây Ban Nha, Bồ Đào Nha.",
+      "tldrVi": "Trợ lý ảo của Viettel AI đã triển khai tại Peru, Mozambique, Tanzania, Lào và được chọn vào Top 10 sản phẩm công nghệ số cho thị trường nước ngoài (Make in Vietnam 2025).",
+      "economicImpactVi": "Là ví dụ phần mềm AI Việt xuất khẩu theo mạng lưới viễn thông Viettel ở nước ngoài.",
+      "prosVi": [
+        "Đã chạy thực tế ở nhiều nước",
+        "Hỗ trợ ngôn ngữ ngoài tiếng Việt"
+      ],
+      "considerationsVi": [
+        "Giá không công khai",
+        "Chủ yếu bán cho nhà mạng, tổ chức lớn"
+      ],
+      "referenceUrl": "https://vietnamnews.vn/economy/1733184/viettel-virtual-assistant-proves-its-capability-in-international-markets.html",
+      "referenceDomain": "vietnamnews.vn",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nhận quốc tế",
+          "value": "Triển khai thương mại tại Peru, Mozambique, Tanzania, Lào; Top 10 Make in Vietnam 2025 cho thị trường nước ngoài"
+        },
+        {
+          "label": "Ngôn ngữ",
+          "value": "Việt, Anh, Tây Ban Nha, Bồ Đào Nha"
+        }
+      ]
+    },
+    {
+      "slug": "cmc-comprehensive-security-platform",
+      "division": "solution",
+      "categorySlug": "zero-trust-security",
+      "titleVi": "CMC CCSP (Nền tảng an ninh mạng toàn diện của CMC Telecom)",
+      "titleEn": "CMC CCSP (CMC Telecom Comprehensive Security Platform)",
+      "vendor": "CMC Telecom",
+      "releaseYear": "2020–2026",
+      "priceNoteVi": "Liên hệ hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Nền tảng an ninh mạng tự phát triển kết hợp SOC, MDR, bảo mật đám mây và dịch vụ kiểm thử xâm nhập cho doanh nghiệp.",
+      "tldrVi": "CMC Telecom thắng 8 hạng mục tại Cybersecurity Excellence Awards 2025 (Cybersecurity Insiders, Mỹ), gồm Security Platform và Cybersecurity Innovator of the Year.",
+      "economicImpactVi": "Giúp doanh nghiệp Việt thuê ngoài vận hành an ninh mạng thay vì tự xây đội SOC.",
+      "prosVi": [
+        "Gói gọn nhiều dịch vụ bảo mật",
+        "Đội ngũ trong nước"
+      ],
+      "considerationsVi": [
+        "Giá không công khai",
+        "Giải thưởng tự đăng ký, nên tham khảo thêm khách hàng thực tế"
+      ],
+      "referenceUrl": "https://cmctelecom.vn/bai-viet/cmc-telecom-wins-8-major-international-awards-at-the-cybersecurity-excellence-awards-2025/",
+      "referenceDomain": "cmctelecom.vn",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nhận quốc tế",
+          "value": "Cybersecurity Excellence Awards 2025: 8 hạng mục (Best MSSP, AI SecOps, Cloud Security, MDR, Security Platform...)"
+        },
+        {
+          "label": "Ghi chú",
+          "value": "Giải thưởng doanh nghiệp tự đăng ký tham dự"
+        }
+      ]
+    },
+    {
+      "slug": "vnpt-open-gateway-sms-otp",
+      "division": "solution",
+      "categorySlug": "fintech-payments-regtech",
+      "titleVi": "VNPT SMS OTP API (Dịch vụ xác thực đạt chứng nhận GSMA Open Gateway)",
+      "titleEn": "VNPT SMS OTP API (GSMA Open Gateway Certified Verification)",
+      "vendor": "VNPT (Trung tâm VNPT FinTech)",
+      "releaseYear": "2025–2026",
+      "priceNoteVi": "Liên hệ hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "API gửi mã OTP qua SMS cho xác thực đăng nhập, giao dịch trong tài chính, thương mại điện tử và nền tảng số, theo chuẩn GSMA Open Gateway.",
+      "tldrVi": "GSMA công bố ngày 28/05/2026 dịch vụ SMS OTP của VNPT đạt chứng nhận GSMA Open Gateway, chuẩn API mạng di động dùng chung toàn cầu.",
+      "economicImpactVi": "Giúp doanh nghiệp tích hợp xác thực qua nhà mạng theo chuẩn quốc tế, giảm gian lận tài khoản.",
+      "prosVi": [
+        "Chuẩn API toàn cầu",
+        "Nhà mạng lớn tại Việt Nam"
+      ],
+      "considerationsVi": [
+        "OTP qua SMS kém an toàn hơn xác thực bằng ứng dụng hoặc khóa vật lý",
+        "Giá không công khai"
+      ],
+      "referenceUrl": "https://www.gsma.com/about-us/regions/asia-pacific/whats-new/vnpt-achieves-gsma-open-gateway-certification-for-secure-verification-sms-otp-service/",
+      "referenceDomain": "gsma.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nhận quốc tế",
+          "value": "Chứng nhận GSMA Open Gateway (05/2026)"
+        },
+        {
+          "label": "Đối tượng",
+          "value": "Ngân hàng, ví điện tử, sàn thương mại điện tử"
+        }
+      ]
+    },
+    {
+      "slug": "smartlog-logistics-ecosystem",
+      "division": "solution",
+      "categorySlug": "digital-twin-rpa-erp",
+      "titleVi": "Smartlog Logistics Ecosystem (Hệ sinh thái phần mềm logistics, giải APICTA 2025)",
+      "titleEn": "Smartlog Logistics Ecosystem (Logistics Software Suite, APICTA 2025 Award)",
+      "vendor": "Smartlog",
+      "releaseYear": "2015–2026",
+      "priceNoteVi": "Liên hệ hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Bộ phần mềm quản lý vận tải (TMS), kho (WMS) và điều phối chuỗi cung ứng đầu cuối cho doanh nghiệp sản xuất, phân phối.",
+      "tldrVi": "Smartlog Logistics Ecosystem đạt giải Nhì (First runner-up) hạng mục Sản xuất, Chuỗi cung ứng và Logistics tại APICTA Awards 2025, giải công nghệ của Liên minh ICT châu Á - Thái Bình Dương.",
+      "economicImpactVi": "Giảm chi phí logistics, vốn chiếm tỷ trọng cao trong giá thành hàng hóa Việt Nam.",
+      "prosVi": [
+        "Phù hợp quy trình doanh nghiệp Việt",
+        "Gói giải pháp đầu cuối"
+      ],
+      "considerationsVi": [
+        "Giá không công khai",
+        "Triển khai cần tích hợp ERP sẵn có"
+      ],
+      "referenceUrl": "https://en.nhandan.vn/viet-nam-achieves-major-wins-at-apicta-2025-international-technology-awards-post156535.html",
+      "referenceDomain": "nhandan.vn",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nhận quốc tế",
+          "value": "APICTA Awards 2025: First runner-up, Manufacturing, Supply Chain & Logistics"
+        },
+        {
+          "label": "Mô-đun",
+          "value": "TMS, WMS, điều phối, theo dõi đơn hàng"
+        }
+      ]
+    },
+    {
+      "slug": "medcat-nexus-healthcare-document-ai",
+      "division": "solution",
+      "categorySlug": "big-data-ai-platforms",
+      "titleVi": "MedCAT Nexus & IDUS (AI đọc hồ sơ y tế, bảo hiểm; giải Vàng ASEAN Digital Awards 2026)",
+      "titleEn": "MedCAT Nexus & IDUS (Healthcare & Insurance Document AI; ASEAN Digital Awards 2026 Gold)",
+      "vendor": "MedCAT JSC",
+      "releaseYear": "2021–2026",
+      "priceNoteVi": "Liên hệ hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "AI trích xuất dữ liệu từ hồ sơ bệnh án, chứng từ bảo hiểm (OCR và học máy), triển khai được trên hạ tầng riêng của khách hàng.",
+      "tldrVi": "MedCAT Nexus đạt giải Vàng hạng mục Khởi nghiệp số tại ASEAN Digital Awards 2026; MedCAT IDUS nhận giải Merit hạng mục AI Start-up tại APICTA 2025.",
+      "economicImpactVi": "Giúp bệnh viện, công ty bảo hiểm số hóa hồ sơ nhanh, giảm nhập liệu thủ công.",
+      "prosVi": [
+        "Hiểu chữ viết, mẫu biểu y tế Việt Nam",
+        "Bảo vệ dữ liệu nhạy cảm tại chỗ"
+      ],
+      "considerationsVi": [
+        "Doanh nghiệp còn trẻ, quy mô nhỏ",
+        "Giá không công khai"
+      ],
+      "referenceUrl": "https://news.tuoitre.vn/vietnam-wins-2-golds-1-bronze-at-asean-digital-awards-2026-103260116120540727.htm",
+      "referenceDomain": "tuoitre.vn",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nhận quốc tế",
+          "value": "ASEAN Digital Awards 2026: Vàng (Digital Start-up); APICTA 2025: Merit (AI Start-up)"
+        },
+        {
+          "label": "Triển khai",
+          "value": "Tại chỗ (dữ liệu không rời hệ thống khách hàng)"
+        }
+      ]
+    },
+    {
+      "slug": "savyint-sam-signing-appliance",
+      "division": "solution",
+      "categorySlug": "zero-trust-security",
+      "titleVi": "Savyint SAM Appliance (Thiết bị ký số cho ngân hàng, cơ quan nhà nước; giải APICTA 2025)",
+      "titleEn": "Savyint SAM Appliance (Digital Signing Appliance for Banks & Government; APICTA 2025 Award)",
+      "vendor": "Savyint",
+      "releaseYear": "2018–2026",
+      "priceNoteVi": "Liên hệ hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Hệ thống ký số tập trung cho ngân hàng và cơ quan nhà nước, phục vụ ký điện tử văn bản, giao dịch với khóa được bảo vệ.",
+      "tldrVi": "SAM Appliance của Savyint đạt giải Ba (Second runner-up) hạng mục Giải pháp bảo mật doanh nghiệp tại APICTA Awards 2025.",
+      "economicImpactVi": "Hỗ trợ chuyển đổi sang giao dịch, văn bản điện tử có giá trị pháp lý.",
+      "prosVi": [
+        "Đáp ứng quy định chữ ký số Việt Nam",
+        "Có giải thưởng khu vực"
+      ],
+      "considerationsVi": [
+        "Thông tin kỹ thuật công khai ít",
+        "Giá không công khai"
+      ],
+      "referenceUrl": "https://en.nhandan.vn/viet-nam-achieves-major-wins-at-apicta-2025-international-technology-awards-post156535.html",
+      "referenceDomain": "nhandan.vn",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nhận quốc tế",
+          "value": "APICTA Awards 2025: Second runner-up, Enterprise Services – Security Solutions"
+        },
+        {
+          "label": "Khách hàng mục tiêu",
+          "value": "Ngân hàng, cơ quan nhà nước"
+        }
+      ]
+    },
+    {
+      "slug": "enfarm-famos-ai-agronomy",
+      "division": "solution",
+      "categorySlug": "agritech-traceability",
+      "titleVi": "enfarm Famos (Nền tảng AI tư vấn canh tác và phân tích đất)",
+      "titleEn": "enfarm Famos (AI Agronomy & Soil Analysis Platform)",
+      "vendor": "Enfarm Agritech",
+      "releaseYear": "2019–2026",
+      "priceNoteVi": "Liên hệ hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Thiết bị IoT đo đất và nền tảng AI Famos đưa ra khuyến nghị bón phân, chăm sóc theo từng ruộng: làm gì, khi nào, vì sao.",
+      "tldrVi": "enfarm đạt giải cao nhất AI Startup Award lần 2 tại Seoul (2026), nhận Market Readiness Award tại Agri-food Tech World Championship 2024 và là một trong 50 dự án đổi mới được chọn trưng bày tại Hội nghị Thượng đỉnh AI Paris 2025.",
+      "economicImpactVi": "Giúp nông dân bón phân đúng lượng, giảm chi phí và phát thải.",
+      "prosVi": [
+        "Khuyến nghị theo từng ruộng",
+        "Nhiều giải thưởng quốc tế"
+      ],
+      "considerationsVi": [
+        "Doanh nghiệp còn nhỏ",
+        "Hiệu quả phụ thuộc chất lượng dữ liệu đo"
+      ],
+      "referenceUrl": "https://theleader.vn/enfarm-dua-ai-nong-nghiep-viet-len-truong-quoc-te-d48372.html",
+      "referenceDomain": "theleader.vn",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nhận quốc tế",
+          "value": "Giải cao nhất AI Startup Award (Seoul, 2026); Market Readiness Award, Agri-food Tech World Championship 2024; trưng bày tại AI Action Summit Paris 2025"
+        },
+        {
+          "label": "Thành phần",
+          "value": "Cảm biến đất, Famos, công cụ Agos"
+        }
+      ]
+    },
+    {
+      "slug": "growlab-multipuno-coconut-tissue-culture",
+      "division": "solution",
+      "categorySlug": "agritech-traceability",
+      "titleVi": "Growlab Multipuno (Công nghệ nuôi cấy mô nhân giống dừa)",
+      "titleEn": "Growlab Multipuno (Coconut Tissue-Culture Propagation)",
+      "vendor": "Growlab",
+      "releaseYear": "2022–2026",
+      "priceNoteVi": "Liên hệ hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Công nghệ nuôi cấy mô nhân nhanh cây dừa giống đồng đều, sạch bệnh để cung cấp cho vùng trồng.",
+      "tldrVi": "Growlab vô địch cuộc thi Tìm kiếm tài năng khởi nghiệp sáng tạo quốc gia 2025 và là đại diện Việt Nam tại Startup World Cup 2026.",
+      "economicImpactVi": "Giải bài toán thiếu cây giống chất lượng cho ngành dừa xuất khẩu.",
+      "prosVi": [
+        "Công nghệ sinh học trong nước",
+        "Được công nhận ở vòng quốc gia và quốc tế"
+      ],
+      "considerationsVi": [
+        "Giai đoạn đầu, sản lượng còn hạn chế",
+        "Giá cây giống chưa công bố"
+      ],
+      "referenceUrl": "https://vietnamnet.vn/en/vietnam-picks-representative-for-startup-world-cup-2026-2472056.html",
+      "referenceDomain": "vietnamnet.vn",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nhận quốc tế",
+          "value": "Đại diện Việt Nam tại Startup World Cup 2026 (vô địch vòng quốc gia 2025)"
+        },
+        {
+          "label": "Giai đoạn",
+          "value": "Khởi nghiệp, đang mở rộng sản xuất"
         }
       ]
     }
