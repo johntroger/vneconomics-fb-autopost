@@ -87,6 +87,14 @@
     "edtech-learning": {
       "name": "数字教育与教育科技",
       "conceptSummary": "学习管理系统（LMS）、MOOC 平台、交互式内容工具以及用于教与学的 AI 助手。"
+    },
+    "smart-home": {
+      "name": "智能家居与 Matter",
+      "conceptSummary": "基于 Matter、Thread 和 Zigbee 的智能家居中枢、照明和控制设备，优先本地自动化和节能。"
+    },
+    "agritech-traceability": {
+      "name": "数字农业与溯源",
+      "conceptSummary": "农场管理软件、卫星田块监测、精准农业以及用于出口农产品溯源的原料产区数据。"
     }
   },
   "maturityLabels": {
@@ -10018,6 +10026,302 @@
         "中小学",
         "大学",
         "研讨会"
+      ],
+      "relatedVneLabel": ""
+    },
+    "philips-hue-bridge-pro": {
+      "title": "Philips Hue Bridge Pro（智能照明控制中枢）",
+      "originCountry": "荷兰",
+      "priceNote": "官方美国商店 149.99 美元（2026年12月10日核对）",
+      "shortDesc": "Hue 照明系统的新一代中枢，可控制 150 多盏灯和 50 个配件，本地运行自动化，无需云端。",
+      "tldr": "Bridge Pro 适合希望拥有稳定智能照明系统的大户型、小型酒店或办公室。",
+      "highlights": [
+        "智能照明",
+        "Zigbee",
+        "本地控制"
+      ],
+      "specs": [
+        {
+          "label": "协议",
+          "value": "Zigbee、蓝牙；通过 Bridge 支持 Matter"
+        },
+        {
+          "label": "容量",
+          "value": "150 多盏灯和 50 个配件"
+        }
+      ],
+      "economicImpact": "通过定时和传感器节省照明用电。",
+      "pros": [
+        "灯具生态庞大",
+        "断网时自动化仍可运行"
+      ],
+      "considerations": [
+        "仅适用于 Hue 系统，Hue 灯泡较贵",
+        "越南正品渠道需向经销商确认"
+      ],
+      "industries": [
+        "家庭",
+        "酒店",
+        "办公室"
+      ],
+      "relatedVneLabel": ""
+    },
+    "switchbot-hub-3-matter": {
+      "title": "SwitchBot Hub 3（带屏幕和红外的智能家居中枢）",
+      "originCountry": "中国",
+      "priceNote": "官方商店 119.99 美元（2026年12月10日核对）",
+      "shortDesc": "带屏幕、旋钮和温湿度传感器的中枢，可通过红外控制空调和电视，并作为 SwitchBot 设备的 Matter 桥接器。",
+      "tldr": "Hub 3 可把老式空调、风扇和电视变成可用手机控制的设备。",
+      "highlights": [
+        "红外",
+        "Matter",
+        "温湿度"
+      ],
+      "specs": [
+        {
+          "label": "协议",
+          "value": "Wi-Fi、低功耗蓝牙、红外；Matter 桥接"
+        },
+        {
+          "label": "尺寸",
+          "value": "126 × 94 × 38 毫米，190 克"
+        }
+      ],
+      "economicImpact": "根据室温自动开关空调以节省电费。",
+      "pros": [
+        "兼容老式红外遥控设备",
+        "有屏幕和实体控制"
+      ],
+      "considerations": [
+        "不支持 Zigbee 或 Thread",
+        "部分功能需 SwitchBot 云账号"
+      ],
+      "industries": [
+        "家庭",
+        "出租公寓",
+        "小型办公室"
+      ],
+      "relatedVneLabel": ""
+    },
+    "aqara-hub-m3-matter-thread": {
+      "title": "Aqara Hub M3（多协议 Matter 与 Thread 中枢）",
+      "originCountry": "中国",
+      "priceNote": "据 The Ambient 报道美国上市价 129.99 美元；现价见经销商（2026年12月10日核对）",
+      "shortDesc": "集 Zigbee、Thread、Wi-Fi、蓝牙和红外于一体的中枢，可作为 Matter 控制器和 Thread 边界路由器，本地运行自动化。",
+      "tldr": "M3 适合通过 Matter 混用多品牌设备的家庭。",
+      "highlights": [
+        "Matter",
+        "Thread",
+        "PoE 供电"
+      ],
+      "specs": [
+        {
+          "label": "协议",
+          "value": "Matter、Thread、Zigbee、双频 Wi-Fi、蓝牙、红外"
+        },
+        {
+          "label": "供电",
+          "value": "USB-C 或 PoE"
+        }
+      ],
+      "economicImpact": "构建智能家居时减少对单一品牌的依赖。",
+      "pros": [
+        "同类中协议支持最广",
+        "本地自动化"
+      ],
+      "considerations": [
+        "价格为媒体报道的上市价，需再次确认",
+        "高级设置需要时间学习"
+      ],
+      "industries": [
+        "家庭",
+        "房地产",
+        "酒店"
+      ],
+      "relatedVneLabel": ""
+    },
+    "ecowitt-gw1206-soil-moisture-kit": {
+      "title": "Ecowitt GW1206（Wi-Fi 土壤湿度传感器套件）",
+      "originCountry": "中国",
+      "priceNote": "含 WH51 传感器和 GW1200 网关的套件 48.99 美元（官方商店；AA 电池需另购）（2026年12月10日核对）",
+      "shortDesc": "无线土壤湿度传感器套件，通过 Wi-Fi 网关将数据发送到应用，最多可扩展至 16 个传感器。",
+      "tldr": "小型菜园、温室或学校开始数据化灌溉的低成本方式。",
+      "highlights": [
+        "土壤湿度",
+        "Wi-Fi",
+        "低成本"
+      ],
+      "specs": [
+        {
+          "label": "组成",
+          "value": "1 个 WH51 传感器、1 个 GW1200 网关"
+        },
+        {
+          "label": "频段",
+          "value": "按地区 915/868/433 MHz"
+        }
+      ],
+      "economicImpact": "在小规模场景中节省灌溉用水和肥料。",
+      "pros": [
+        "便宜，易安装",
+        "可接入 Home Assistant"
+      ],
+      "considerations": [
+        "非工业级农业设备",
+        "需选择越南允许的无线频段"
+      ],
+      "industries": [
+        "城市农业",
+        "温室",
+        "STEM 教育"
+      ],
+      "relatedVneLabel": ""
+    },
+    "farmos-open-source-farm-records": {
+      "title": "farmOS（开源农场管理软件）",
+      "originCountry": "国际（社区）",
+      "priceNote": "免费，GPL-2.0 开源（约 1.4k GitHub 星标）；托管方案见项目托管指南（2026年12月10日核对）",
+      "shortDesc": "基于 Drupal 的农场规划、记录和管理 Web 应用，涵盖地块、作物、牲畜和农事日志。",
+      "tldr": "FAO 将 farmOS 列为生态农业开放工具，适合希望数字化农事日志的合作社。",
+      "highlights": [
+        "开源",
+        "农事日志",
+        "地块地图"
+      ],
+      "specs": [
+        {
+          "label": "平台",
+          "value": "Drupal（PHP）"
+        },
+        {
+          "label": "记录",
+          "value": "土地、作物、动物、设备、日志"
+        }
+      ],
+      "economicImpact": "支持为可追溯性及 VietGAP、有机认证保存记录。",
+      "pros": [
+        "无许可费",
+        "数据归农场所有"
+      ],
+      "considerations": [
+        "越南语本地化不完整",
+        "安装和运维需要技术人员"
+      ],
+      "industries": [
+        "农业",
+        "合作社",
+        "科研"
+      ],
+      "relatedVneLabel": ""
+    },
+    "climate-fieldview-digital-farming": {
+      "title": "Climate FieldView（拜耳数字农业平台）",
+      "originCountry": "美国 / 德国",
+      "priceNote": "Basic 每年 0 美元起；Plus 每年 649 美元起，按年计费（官方美国价格页）（2026年12月10日核对）",
+      "shortDesc": "汇集农机数据、卫星作物长势影像、产量分析和变量播种处方的平台。",
+      "tldr": "FieldView 是大规模精准农业的代表，可作为农业数据模式的参考。",
+      "highlights": [
+        "精准农业",
+        "卫星影像",
+        "产量分析"
+      ],
+      "specs": [
+        {
+          "label": "Plus 方案",
+          "value": "播种处方、产量分析、田块长势影像"
+        },
+        {
+          "label": "连接",
+          "value": "农机连接、外部 API"
+        }
+      ],
+      "economicImpact": "帮助大型农场按地块分区优化种子、肥料和产量。",
+      "pros": [
+        "有免费方案",
+        "可连接多品牌农机"
+      ],
+      "considerations": [
+        "更适合大型机械化农场而非越南小农户",
+        "需确认在越南的支持情况"
+      ],
+      "industries": [
+        "农业",
+        "大型农场",
+        "种子与肥料"
+      ],
+      "relatedVneLabel": ""
+    },
+    "onesoil-satellite-field-monitoring": {
+      "title": "OneSoil（卫星田块监测）",
+      "originCountry": "瑞士 / 立陶宛",
+      "priceNote": "免费版不限地块数量；付费 Small/Medium/Large 方案按面积计，价格见 App Store 和 Google Play（2026年12月10日核对）",
+      "shortDesc": "可查看卫星 NDVI 和湿度、超本地降雨预报并记录田间笔记的应用。",
+      "tldr": "OneSoil 让农户和农技人员可在手机上免费查看田块状况。",
+      "highlights": [
+        "卫星影像",
+        "NDVI",
+        "有免费版"
+      ],
+      "specs": [
+        {
+          "label": "免费版",
+          "value": "虚拟气象站、最新无云影像、未来一小时降雨图"
+        },
+        {
+          "label": "付费版",
+          "value": "全季历史、4 小时降雨预报、喷药时段"
+        }
+      ],
+      "economicImpact": "支持基于数据的灌溉、施肥和喷药决策。",
+      "pros": [
+        "基础需求免费",
+        "手机上易于使用"
+      ],
+      "considerations": [
+        "对极小地块或多云天气效果有限",
+        "付费价格因地区而异"
+      ],
+      "industries": [
+        "农业",
+        "农技推广",
+        "农业保险"
+      ],
+      "relatedVneLabel": ""
+    },
+    "cropin-cloud-agri-intelligence": {
+      "title": "Cropin Cloud（农业供应链数据与 AI 平台）",
+      "originCountry": "印度",
+      "priceNote": "请联系厂商（官方网站仅提供预约演示，未标价，2026年12月10日核对）",
+      "shortDesc": "整合田间、卫星、气象和企业数据的平台，配有可回答问题并建议下一步的 AI 智能体，服务农业供应链。",
+      "tldr": "Cropin 面向需要管理大型原料产区的农产品加工和出口企业。",
+      "highlights": [
+        "原料产区",
+        "农业 AI",
+        "可追溯"
+      ],
+      "specs": [
+        {
+          "label": "模块",
+          "value": "应用与流程、OrbitAI、领域智能、Data Foundry"
+        },
+        {
+          "label": "集成",
+          "value": "物联网设备、传感器、无人机"
+        }
+      ],
+      "economicImpact": "帮助满足欧盟等出口市场的可追溯和零毁林要求。",
+      "pros": [
+        "专为农业企业设计",
+        "在亚洲有部署经验"
+      ],
+      "considerations": [
+        "价格未公开",
+        "需要规范的田间数据采集流程"
+      ],
+      "industries": [
+        "农产品出口",
+        "食品加工",
+        "农业银行"
       ],
       "relatedVneLabel": ""
     }
