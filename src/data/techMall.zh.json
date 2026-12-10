@@ -14044,6 +14044,968 @@
         "农业"
       ],
       "relatedVneLabel": ""
+    },
+    "fanuc-crx-collaborative-robots": {
+      "title": "FANUC CRX（协作机器人系列，负载 3 至 40 公斤，八年免维护）",
+      "originCountry": "日本",
+      "priceNote": "请联系厂商或经销商报价（2026年12月10日核对）",
+      "shortDesc": "FANUC 协作机器人系列，负载 3 至 40 公斤，支持手动拖拽示教和平板界面，厂商称八年免维护。",
+      "tldr": "最新 CRX-3iA（2026 年 4 月）自重 11 公斤，负载 3 公斤，臂展 692 毫米；码垛用 CRX-30iA 现支持最高 40 公斤。",
+      "highlights": [
+        "负载 3-40 公斤",
+        "八年免维护",
+        "拖拽示教"
+      ],
+      "specs": [
+        {
+          "label": "主要参数",
+          "value": "CRX-3iA：11 公斤，负载 3 公斤，臂展 692 毫米；CRX-10iA/L：负载 10 公斤，臂展 1418 毫米"
+        },
+        {
+          "label": "最新机型",
+          "value": "CRX-3iA，2026 年 4 月"
+        }
+      ],
+      "economicImpact": "帮助中小工厂在无需大型安全围栏的情况下实现取放、焊接和码垛自动化。",
+      "pros": [
+        "同一系列负载范围广",
+        "老牌工业机器人厂商，服务网络大"
+      ],
+      "considerations": [
+        "价格未公开",
+        "速度低于非协作工业机器人"
+      ],
+      "industries": [
+        "制造业",
+        "汽车",
+        "电子"
+      ],
+      "relatedVneLabel": ""
+    },
+    "abb-gofa-crb-15000-cobot": {
+      "title": "ABB GoFa（协作机器人，5 至 12 公斤，重复精度 0.02 毫米）",
+      "originCountry": "瑞士、瑞典",
+      "priceNote": "请联系厂商或经销商报价（2026年12月10日核对）",
+      "shortDesc": "ABB 协作机器人，有 GoFa 5、GoFa 10 和 GoFa 12 三款，臂展最长 1.62 米，厂商称重复精度 0.02 毫米，防护最高 IP67。",
+      "tldr": "GoFa 于 2021 年 2 月以 5 公斤负载推出；2023 年 ABB 增加 10 和 12 公斤版本（腕部朝下安装时更高），并提供路径精度 0.03 毫米的 Ultra Accuracy 选项。",
+      "highlights": [
+        "0.02 毫米",
+        "臂展 1.62 米",
+        "IP67"
+      ],
+      "specs": [
+        {
+          "label": "主要参数",
+          "value": "GoFa 5：5 公斤，0.95 米；GoFa 10：1.52 米；GoFa 12：1.27 米（至腕部）"
+        },
+        {
+          "label": "精度",
+          "value": "重复精度 0.02 毫米；Ultra Accuracy 路径精度 0.03 毫米"
+        }
+      ],
+      "economicImpact": "适用于电子装配、质检和对精度要求高的实验室。",
+      "pros": [
+        "精度高",
+        "RobotStudio 生态"
+      ],
+      "considerations": [
+        "ABB 页面正文写 10/12 公斤，表格写 12/14 公斤（腕部朝下）",
+        "价格未公开"
+      ],
+      "industries": [
+        "制造业",
+        "汽车",
+        "电子"
+      ],
+      "relatedVneLabel": ""
+    },
+    "kuka-lbr-iisy-cobot": {
+      "title": "KUKA LBR iisy（各关节力矩传感协作机器人，iiQKA.OS2）",
+      "originCountry": "德国",
+      "priceNote": "请联系厂商或经销商报价（2026年12月10日核对）",
+      "shortDesc": "KUKA 协作机器人，每个关节配力矩传感器，有 3、11 和 15 公斤版本；11 公斤版臂展 1300 毫米，15 公斤版 930 毫米。",
+      "tldr": "2026 年 7 月 KUKA 将 LBR iisy 升级到 iiQKA.OS2，可通过 iiQWorks.Sim 仿真和虚拟调试；厂商称约 90 分钟即可完成安装。",
+      "highlights": [
+        "各关节力矩传感",
+        "iiQKA.OS2",
+        "快速安装"
+      ],
+      "specs": [
+        {
+          "label": "主要参数",
+          "value": "3/11/15 公斤版本；11 公斤：臂展 1300 毫米；15 公斤：930 毫米"
+        },
+        {
+          "label": "软件",
+          "value": "iiQKA.OS2，iiQWorks.Sim 仿真（2026 年 7 月）"
+        }
+      ],
+      "economicImpact": "以快速部署支持机加工和塑料车间的上下料与质检。",
+      "pros": [
+        "力感灵敏，适合人机协作",
+        "具备仿真环境"
+      ],
+      "considerations": [
+        "价格未公开",
+        "15 公斤版臂展较短"
+      ],
+      "industries": [
+        "制造业",
+        "汽车",
+        "电子"
+      ],
+      "relatedVneLabel": ""
+    },
+    "doosan-robotics-p3020-h2515-cobots": {
+      "title": "Doosan Robotics P3020 与 H2515（25 至 30 公斤重载协作机器人，用于码垛）",
+      "originCountry": "韩国",
+      "priceNote": "请联系厂商或经销商报价（2026年12月10日核对）",
+      "shortDesc": "P3020 负载 30 公斤，臂展 2030 毫米，专用于码垛；H2515 负载 25 公斤，臂展 1500 毫米，6 个力矩传感器，重复精度正负 0.1 毫米。",
+      "tldr": "P 系列于 2024 年 5 月推出，P3020 为五轴，安全等级 PL e、Cat 4；斗山称其为旗下最强码垛协作机器人。",
+      "highlights": [
+        "负载 30 公斤",
+        "臂展 2030 毫米",
+        "PL e、Cat 4"
+      ],
+      "specs": [
+        {
+          "label": "主要参数",
+          "value": "P3020：30 公斤，2030 毫米，5 轴；H2515：25 公斤，1500 毫米，正负 0.1 毫米"
+        },
+        {
+          "label": "认证与合规",
+          "value": "PL e、Cat 4（P3020）"
+        }
+      ],
+      "economicImpact": "减少食品、饮料和消费品包装线末端的重体力劳动。",
+      "pros": [
+        "协作机器人中负载和臂展较大",
+        "适合高垛码放"
+      ],
+      "considerations": [
+        "P3020 仅五轴",
+        "价格未公开"
+      ],
+      "industries": [
+        "食品饮料",
+        "物流",
+        "制造业"
+      ],
+      "relatedVneLabel": ""
+    },
+    "techman-tm25s-ai-cobot": {
+      "title": "Techman TM AI Cobot TM25S（内置视觉与 AI 的协作机器人，25 公斤）",
+      "originCountry": "中国台湾",
+      "priceNote": "请联系厂商或经销商报价（2026年12月10日核对）",
+      "shortDesc": "25 公斤协作机器人，臂展超过 190 厘米，臂上内置相机和 AI 软件，无需另购视觉系统即可识别和检测。",
+      "tldr": "TM25S 于 Automate 2023 首次亮相；厂商称电机提速使节拍改善约 25%，部分型号重复精度 0.03 毫米。",
+      "highlights": [
+        "内置相机",
+        "负载 25 公斤",
+        "臂展超过 190 厘米"
+      ],
+      "specs": [
+        {
+          "label": "主要参数",
+          "value": "25 公斤；臂展超过 190 厘米；重复精度 0.03 毫米（部分型号）"
+        },
+        {
+          "label": "视觉",
+          "value": "臂上内置相机和 AI"
+        }
+      ],
+      "economicImpact": "缩短需要机器视觉的取放和检测任务的集成时间。",
+      "pros": [
+        "无需另购视觉系统",
+        "臂展长"
+      ],
+      "considerations": [
+        "参考页面未注明日期",
+        "价格未公开"
+      ],
+      "industries": [
+        "制造业",
+        "汽车",
+        "电子"
+      ],
+      "relatedVneLabel": ""
+    },
+    "ufactory-xarm-6-robot-arm": {
+      "title": "UFACTORY xArm 6（价格亲民的六轴机械臂，负载 5 公斤）",
+      "originCountry": "中国",
+      "priceNote": "9175.86 美元（交流控制箱、1.5 米线缆，RobotShop 售价）；越南价格未核实（2026年12月10日核对）",
+      "shortDesc": "六自由度机械臂，负载 5 公斤，臂展 700 毫米，重复精度正负 0.1 毫米，速度最高 1000 毫米/秒，提供 Python 和 ROS SDK，适合科研和轻量生产。",
+      "tldr": "xArm 6 公开售价低于 1 万美元，是高校、机器人 AI 实验室和小型工坊的常见选择。",
+      "highlights": [
+        "公开价格",
+        "Python 与 ROS SDK",
+        "负载 5 公斤"
+      ],
+      "specs": [
+        {
+          "label": "主要参数",
+          "value": "六轴；5 公斤；臂展 700 毫米；正负 0.1 毫米；1000 毫米/秒"
+        },
+        {
+          "label": "软件",
+          "value": "Python、C++ 及 ROS/ROS 2 SDK"
+        }
+      ],
+      "economicImpact": "降低机器人进入教学、科研和小批量生产的成本。",
+      "pros": [
+        "相比工业协作机器人价格低",
+        "编程文档开放"
+      ],
+      "considerations": [
+        "重复精度不及高端协作机器人",
+        "价格可能含美国进口关税"
+      ],
+      "industries": [
+        "科研",
+        "教育",
+        "制造业"
+      ],
+      "relatedVneLabel": ""
+    },
+    "franka-research-3-robot-arm": {
+      "title": "Franka Research 3（七自由度力矩传感机械臂，机器人 AI 科研常用）",
+      "originCountry": "德国",
+      "priceNote": "请联系厂商或经销商报价（2026年12月10日核对）",
+      "shortDesc": "七自由度机械臂，负载 3 公斤，臂展 855 毫米，每个关节集成力矩传感器，共 7 个，提供 1 kHz 实时控制接口（FCI）。",
+      "tldr": "Franka Research 3 常见于众多机器人学习数据集和论文；重复精度优于正负 0.1 毫米。",
+      "highlights": [
+        "七自由度",
+        "1 kHz 控制",
+        "力矩传感"
+      ],
+      "specs": [
+        {
+          "label": "主要参数",
+          "value": "七自由度；3 公斤；臂展 855 毫米；重复精度优于正负 0.1 毫米"
+        },
+        {
+          "label": "接口",
+          "value": "FCI 1 kHz 实时"
+        }
+      ],
+      "economicImpact": "加快力控和模仿学习研究周期。",
+      "pros": [
+        "科研界广泛使用",
+        "力控灵敏"
+      ],
+      "considerations": [
+        "负载小，不适合重型生产",
+        "需询价"
+      ],
+      "industries": [
+        "科研",
+        "教育",
+        "制造业"
+      ],
+      "relatedVneLabel": ""
+    },
+    "kinova-gen3-ultra-lightweight-arm": {
+      "title": "Kinova Gen3（超轻六或七自由度机械臂，可选 2D/3D 视觉）",
+      "originCountry": "加拿大",
+      "priceNote": "请联系厂商或经销商报价（2026年12月10日核对）",
+      "shortDesc": "六自由度版 7.2 公斤、七自由度版 8.2 公斤，臂展约 0.9 米，全行程连续负载 2 公斤、中程 4 公斤，平均功耗 36 瓦，1 kHz 控制。",
+      "tldr": "Gen3 轻便、24 伏供电，适合装在移动机器人、辅助平台或实验室中；集成视觉模块采用 Intel RealSense 深度传感器。",
+      "highlights": [
+        "7.2-8.2 公斤",
+        "36 瓦",
+        "RealSense 视觉"
+      ],
+      "specs": [
+        {
+          "label": "主要参数",
+          "value": "6/7 自由度；臂展 891/902 毫米；全行程 2 公斤、中程 4 公斤；IP33"
+        },
+        {
+          "label": "电源",
+          "value": "18-30 伏直流，平均 36 瓦"
+        }
+      ],
+      "economicImpact": "支持移动操作和助残机器人研究。",
+      "pros": [
+        "非常轻，功耗低",
+        "有七自由度版本"
+      ],
+      "considerations": [
+        "负载小",
+        "防护仅 IP33"
+      ],
+      "industries": [
+        "科研",
+        "辅助护理",
+        "移动机器人"
+      ],
+      "relatedVneLabel": ""
+    },
+    "boston-dynamics-stretch-gen-2": {
+      "title": "Boston Dynamics Stretch 第二代（卸货机器人，每小时最多 1000 箱）",
+      "originCountry": "美国",
+      "priceNote": "请联系厂商或经销商报价（2026年12月10日核对）",
+      "shortDesc": "配真空吸盘的移动机器人，从卡车和集装箱中卸下纸箱；第二代（2026 年 11 月）每小时最多 1000 箱，视箱重和堆叠而定。",
+      "tldr": "据厂商，Stretch 已累计运行超过 10 万小时、卸下数千万箱；第二代一次充电可用两班，约 75 分钟快充至 90%。",
+      "highlights": [
+        "每小时 1000 箱",
+        "两班续航",
+        "真空吸盘"
+      ],
+      "specs": [
+        {
+          "label": "主要参数",
+          "value": "每小时最多 1000 箱；两班续航；约 75 分钟充至 90%"
+        },
+        {
+          "label": "规模与认可",
+          "value": "运行超过 10 万小时（厂商数据，2026 年 11 月）"
+        }
+      ],
+      "economicImpact": "实现配送中心中繁重且难招人的卸货环节自动化。",
+      "pros": [
+        "解决仓库最繁重工作",
+        "无需大规模改造月台"
+      ],
+      "considerations": [
+        "实际效率取决于箱型",
+        "价格未公开"
+      ],
+      "industries": [
+        "物流",
+        "电商",
+        "零售"
+      ],
+      "relatedVneLabel": ""
+    },
+    "mir1200-autonomous-pallet-jack": {
+      "title": "MiR1200 Pallet Jack（1200 公斤自主托盘搬运车，AI 识别托盘）",
+      "originCountry": "丹麦",
+      "priceNote": "请联系厂商或经销商报价（2026年12月10日核对）",
+      "shortDesc": "自主托盘搬运车，载重最高 1200 公斤，速度 1.5 米/秒，续航 8 小时；4 个 RGBD 相机、3D 激光雷达和 NVIDIA Jetson AGX Orin 识别托盘，包括缠膜托盘。",
+      "tldr": "2024 年 3 月于 LogiMAT 发布，识别模型基于 120 万张图像训练；MiR 自 2022 年隶属 Teradyne，装机约 1 万台。",
+      "highlights": [
+        "1200 公斤",
+        "AI 托盘识别",
+        "Jetson AGX Orin"
+      ],
+      "specs": [
+        {
+          "label": "主要参数",
+          "value": "载重 1200 公斤（欧标托盘）；1.5 米/秒；8 小时"
+        },
+        {
+          "label": "传感器",
+          "value": "4 个 RGBD 相机、3D 激光雷达、NVIDIA Jetson AGX Orin"
+        }
+      ],
+      "economicImpact": "在工厂和仓库的重复托盘路线上替代手动搬运车。",
+      "pros": [
+        "可识别缠膜托盘",
+        "属于 Teradyne 和 Universal Robots 生态"
+      ],
+      "considerations": [
+        "仅低位搬运，不能上高货架",
+        "价格未公开"
+      ],
+      "industries": [
+        "物流",
+        "电商",
+        "零售"
+      ],
+      "relatedVneLabel": ""
+    },
+    "locus-robotics-warehouse-amr": {
+      "title": "Locus Robotics（仓储拣选移动机器人，拣选超过 60 亿次）",
+      "originCountry": "美国",
+      "priceNote": "请联系厂商或经销商报价（2026年12月10日核对）",
+      "shortDesc": "LocusBot 机器人车队引导拣货员作业，由 LocusONE 平台调度，以机器人即服务模式提供。",
+      "tldr": "2025 年 10 月 Locus 拣选突破 60 亿次，最后 10 亿次仅用 24 周，每周约 4500 万次；覆盖 350 多个站点、150 多个品牌。",
+      "highlights": [
+        "60 亿次拣选",
+        "LocusONE",
+        "机器人即服务"
+      ],
+      "specs": [
+        {
+          "label": "规模与认可",
+          "value": "60 亿次拣选（2025 年 10 月）；每周约 4500 万次；350 多个站点"
+        },
+        {
+          "label": "模式",
+          "value": "机器人即服务，LocusONE 平台"
+        }
+      ],
+      "economicImpact": "无需改造仓库即可提升旺季拣货效率。",
+      "pros": [
+        "可在现有货架上快速部署",
+        "可按旺季扩容"
+      ],
+      "considerations": [
+        "仍需人工拣货",
+        "租赁价格未公开"
+      ],
+      "industries": [
+        "物流",
+        "电商",
+        "零售"
+      ],
+      "relatedVneLabel": ""
+    },
+    "geekplus-warehouse-robotics": {
+      "title": "极智嘉 Geek+（仓储 AMR 机器人，2025 年港交所上市）",
+      "originCountry": "中国",
+      "priceNote": "请联系厂商或经销商报价（2026年12月10日核对）",
+      "shortDesc": "货到人、货架到人和料箱搬运移动机器人及调度软件，面向电商、零售和制造仓库。",
+      "tldr": "极智嘉于 2025 年 7 月 9 日在港交所主板上市（代码 2590）；据其引用的灼识咨询数据，连续六年为全球最大仓储履约 AMR 解决方案供应商，2024 年拥有 800 多家企业客户，覆盖 40 多个国家和地区。",
+      "highlights": [
+        "港交所 2590",
+        "800 多家客户",
+        "40 多个国家"
+      ],
+      "specs": [
+        {
+          "label": "规模与认可",
+          "value": "2025 年 7 月 9 日港交所上市；据灼识咨询为仓储 AMR 第一（厂商引用）"
+        },
+        {
+          "label": "2024 年营收",
+          "value": "24.09 亿元人民币"
+        }
+      ],
+      "economicImpact": "帮助电商仓库提高存储密度和订单处理速度。",
+      "pros": [
+        "仓储机器人产品线广",
+        "上市公司，财务公开"
+      ],
+      "considerations": [
+        "第一称号依据厂商引用的报告",
+        "项目价格未公开"
+      ],
+      "industries": [
+        "物流",
+        "电商",
+        "零售"
+      ],
+      "relatedVneLabel": ""
+    },
+    "autostore-cube-storage-robots": {
+      "title": "AutoStore（机器人立方体存储，约 1900 套系统，覆盖 65 国）",
+      "originCountry": "挪威",
+      "priceNote": "请联系厂商或经销商报价（2026年12月10日核对）",
+      "shortDesc": "料箱密集堆叠成网格，顶部运行的机器人取箱并送至拣选工作站，节省仓库空间。",
+      "tldr": "AutoStore 1996 年创立于挪威 Nedre Vats，在奥斯陆上市；2025 年第四季度营收 1.797 亿美元，毛利率 73.7%，2025 年新增 150 家客户。",
+      "highlights": [
+        "约 1900 套",
+        "65 国",
+        "高密度立方体存储"
+      ],
+      "specs": [
+        {
+          "label": "规模与认可",
+          "value": "约 1900 套系统，覆盖 65 国；2025 年四季度营收 1.797 亿美元"
+        },
+        {
+          "label": "成立",
+          "value": "1996 年，挪威 Nedre Vats"
+        }
+      ],
+      "economicImpact": "为零售、电商和备件仓库减少面积和人工。",
+      "pros": [
+        "存储密度很高",
+        "全球集成商众多"
+      ],
+      "considerations": [
+        "前期投资大",
+        "适合可装箱的小件"
+      ],
+      "industries": [
+        "物流",
+        "电商",
+        "零售"
+      ],
+      "relatedVneLabel": ""
+    },
+    "boston-dynamics-atlas-electric-humanoid": {
+      "title": "Boston Dynamics Atlas（量产人形机器人，56 自由度，自主换电）",
+      "originCountry": "美国",
+      "priceNote": "请联系厂商或经销商报价（2026年12月10日核对）",
+      "shortDesc": "电动人形机器人量产版，56 个自由度，臂展 2.3 米，可举起 50 公斤，自主换电，工作温度 -20 至 40 摄氏度。",
+      "tldr": "Atlas 于 2026 年 1 月 CES 发布，2026 年部署于现代汽车机器人应用中心和 Google DeepMind；现代计划到 2028 年每年生产最多 3 万台人形机器人。",
+      "highlights": [
+        "56 自由度",
+        "举重 50 公斤",
+        "自主换电"
+      ],
+      "specs": [
+        {
+          "label": "主要参数",
+          "value": "56 自由度；臂展 2.3 米；举重 50 公斤；-20 至 40 摄氏度"
+        },
+        {
+          "label": "合作伙伴与客户",
+          "value": "现代汽车 RMAC、Google DeepMind（2026 年）"
+        }
+      ],
+      "economicImpact": "面向汽车工厂的零件排序和配料。",
+      "pros": [
+        "机械性能强",
+        "拥有大型工业客户"
+      ],
+      "considerations": [
+        "尚未广泛销售，无价格",
+        "复杂装配路线图约至 2030 年"
+      ],
+      "industries": [
+        "汽车",
+        "制造业",
+        "AI 研究"
+      ],
+      "relatedVneLabel": ""
+    },
+    "apptronik-apollo-humanoid": {
+      "title": "Apptronik Apollo（面向工厂和仓库的人形机器人；A 轮融资超 9.35 亿美元）",
+      "originCountry": "美国",
+      "priceNote": "请联系厂商或经销商报价（2026年12月10日核对）",
+      "shortDesc": "通用人形机器人，用于工厂和仓库的料箱搬运和零件供给，与 Google DeepMind 建立战略合作。",
+      "tldr": "2026 年 2 月 Apptronik 再融资 5.2 亿美元，A 轮总额超过 9.35 亿美元（Google、梅赛德斯-奔驰、B Capital、John Deere、卡塔尔投资局等）；合作伙伴包括梅赛德斯-奔驰、GXO 和 Jabil。",
+      "highlights": [
+        "A 轮超 9.35 亿美元",
+        "Google DeepMind",
+        "梅赛德斯-奔驰"
+      ],
+      "specs": [
+        {
+          "label": "合作伙伴与客户",
+          "value": "梅赛德斯-奔驰、GXO、Jabil；Google DeepMind"
+        },
+        {
+          "label": "融资",
+          "value": "A 轮超 9.35 亿美元（2026 年 2 月）"
+        }
+      ],
+      "economicImpact": "试点替代汽车和物流中重复繁重的劳动。",
+      "pros": [
+        "资金和合作伙伴实力强",
+        "与 Google DeepMind 合作 AI"
+      ],
+      "considerations": [
+        "参考来源未列身高和负载",
+        "尚未大规模销售"
+      ],
+      "industries": [
+        "汽车",
+        "物流",
+        "电子制造"
+      ],
+      "relatedVneLabel": ""
+    },
+    "ubtech-walker-s2-humanoid": {
+      "title": "优必选 Walker S2（3 分钟自主换电的工业人形机器人）",
+      "originCountry": "中国",
+      "priceNote": "请联系厂商或经销商报价（2026年12月10日核对）",
+      "shortDesc": "工厂人形机器人，双电池设计，约 3 分钟内不停机自主换电，并按任务优先级选择换电或充电。",
+      "tldr": "Walker S2 于 2025 年 11 月量产交付；自 2025 年初 Walker 系列订单超过 8 亿元，客户包括比亚迪、吉利、一汽-大众、富士康和顺丰。",
+      "highlights": [
+        "3 分钟自主换电",
+        "订单超 8 亿元",
+        "量产"
+      ],
+      "specs": [
+        {
+          "label": "主要参数",
+          "value": "双电池；约 3 分钟不停机自主换电"
+        },
+        {
+          "label": "合作伙伴与客户",
+          "value": "比亚迪、吉利、一汽-大众、奥迪一汽、富士康、顺丰"
+        }
+      ],
+      "economicImpact": "以数百台规模将人形机器人引入中国汽车和电子产线。",
+      "pros": [
+        "自主换电实现连续作业",
+        "实际订单量大"
+      ],
+      "considerations": [
+        "参考来源未列身高和自由度",
+        "价格未公开"
+      ],
+      "industries": [
+        "汽车",
+        "电子",
+        "物流"
+      ],
+      "relatedVneLabel": ""
+    },
+    "unitree-h2-humanoid": {
+      "title": "宇树 H2（1.8 米真人尺寸人形机器人，31 自由度）",
+      "originCountry": "中国",
+      "priceNote": "29900 美元起（不含税和运费，宇树官网）；EDU 版需询价；越南价格未核实（2026年12月10日核对）",
+      "shortDesc": "人形机器人身高约 1.8 米，含电池约 70 公斤，31 个自由度（每腿 6、每臂 7、腰 3、头 2），续航约 3 小时。",
+      "tldr": "H2 比 H1 更大，手臂额定负载约 7 公斤（峰值 15 公斤）；RobotShop 称 2026 年第三季度开始分批交付。",
+      "highlights": [
+        "身高 1.8 米",
+        "31 自由度",
+        "公开价格"
+      ],
+      "specs": [
+        {
+          "label": "主要参数",
+          "value": "1820 毫米；约 70 公斤；31 自由度；续航约 3 小时；手臂额定 7 公斤"
+        },
+        {
+          "label": "交付",
+          "value": "2026 年第三季度起分批（据 RobotShop）"
+        }
+      ],
+      "economicImpact": "以低于众多竞品的价格将全尺寸人形机器人带入实验室、学校和展厅。",
+      "pros": [
+        "全尺寸机型公开价低",
+        "宇树生态大"
+      ],
+      "considerations": [
+        "基础版不含灵巧手",
+        "美国零售价因关税更高"
+      ],
+      "industries": [
+        "科研",
+        "教育",
+        "展示与娱乐"
+      ],
+      "relatedVneLabel": ""
+    },
+    "anybotics-anymal-x-ex-proof": {
+      "title": "ANYbotics ANYmal X（符合 ATEX 与 IECEx 的防爆四足机器人，用于油气）",
+      "originCountry": "瑞士",
+      "priceNote": "请联系厂商或经销商报价（2026年12月10日核对）",
+      "shortDesc": "自主四足机器人，在易爆环境中巡检设备，按 ATEX（欧洲）和 IECEx（国际）标准制造。",
+      "tldr": "ANYbotics 于 2016 年从苏黎世联邦理工学院分拆；ANYmal X 已向客户交付（2026 年 10 月）；BP、Equinor、壳牌、PETRONAS、巴西石油、巴斯夫、SLB 自 2023 年起早期测试；拥有 50 多家电力、金属和材料客户。",
+      "highlights": [
+        "ATEX、IECEx",
+        "自主",
+        "油气"
+      ],
+      "specs": [
+        {
+          "label": "认证与合规",
+          "value": "按 ATEX 和 IECEx 设计（来源未注明区域等级）"
+        },
+        {
+          "label": "合作伙伴与客户",
+          "value": "BP、Equinor、壳牌、PETRONAS、巴西石油、巴斯夫、SLB（早期测试）"
+        }
+      ],
+      "economicImpact": "减少人员进入危险区域巡检、读表和检漏。",
+      "pros": [
+        "少见的防爆移动机器人",
+        "大型能源客户"
+      ],
+      "considerations": [
+        "价格未公开",
+        "来源未注明危险区域等级"
+      ],
+      "industries": [
+        "油气",
+        "化工",
+        "电力"
+      ],
+      "relatedVneLabel": ""
+    },
+    "deep-robotics-x30-quadruped": {
+      "title": "云深处 X30（IP67 工业四足机器人，用于变电站和隧道巡检）",
+      "originCountry": "中国",
+      "priceNote": "请联系厂商或经销商报价（2026年12月10日核对）",
+      "shortDesc": "IP67 四足机器人，工作温度 -20 至 55 摄氏度，续航 2.5 至 4 小时，可爬 45 度坡和楼梯，越障 20 厘米，速度超过 4 米/秒，重 56 至 59 公斤。",
+      "tldr": "X30 用于变电站、电缆隧道和工厂巡检，电池可快换；厂商注明参数为实验室数据。",
+      "highlights": [
+        "IP67",
+        "-20 至 55 摄氏度",
+        "爬坡 45 度"
+      ],
+      "specs": [
+        {
+          "label": "主要参数",
+          "value": "IP67；-20 至 55 摄氏度；2.5-4 小时；超过 4 米/秒；56-59 公斤"
+        },
+        {
+          "label": "地形",
+          "value": "45 度坡和楼梯；20 厘米台阶"
+        }
+      ],
+      "economicImpact": "在恶劣环境中实现电力和能源基础设施巡检自动化。",
+      "pros": [
+        "IP67 防护",
+        "工作温度范围宽"
+      ],
+      "considerations": [
+        "参数为实验室数据",
+        "价格未公开"
+      ],
+      "industries": [
+        "电力",
+        "基础设施",
+        "工业"
+      ],
+      "relatedVneLabel": ""
+    },
+    "intuitive-da-vinci-5-surgical-robot": {
+      "title": "Intuitive da Vinci 5（第五代手术机器人，力反馈，FDA 510(k)）",
+      "originCountry": "美国",
+      "priceNote": "请联系厂商或经销商报价（2026年12月10日核对）",
+      "shortDesc": "第五代机器人辅助手术系统，力反馈器械让外科医生感知组织受力，厂商称算力为 da Vinci Xi 的 1 万倍以上。",
+      "tldr": "2024 年 3 月获 FDA 510(k) 许可；临床前试验显示组织受力最多减少 43%；2025 年 9 月三项软件功能获许可（力量表、控制台视频回放、Network CCM）。",
+      "highlights": [
+        "FDA 510(k)",
+        "力反馈",
+        "算力为 Xi 的 1 万倍以上"
+      ],
+      "specs": [
+        {
+          "label": "认证与合规",
+          "value": "2024 年 3 月 FDA 510(k)；2025 年 9 月三项软件功能获许可"
+        },
+        {
+          "label": "力反馈",
+          "value": "组织受力最多减少 43%（临床前，可选器械）"
+        }
+      ],
+      "economicImpact": "支持更精准的微创手术，缩短患者康复时间。",
+      "pros": [
+        "腔镜手术机器人领先厂商",
+        "新增力反馈"
+      ],
+      "considerations": [
+        "设备和耗材成本很高",
+        "越南上市需核实注册"
+      ],
+      "industries": [
+        "医院",
+        "外科",
+        "医疗"
+      ],
+      "relatedVneLabel": ""
+    },
+    "pudu-robotics-service-robots": {
+      "title": "普渡机器人（服务与商用清洁机器人；超 13 万台，覆盖 80 多国）",
+      "originCountry": "中国",
+      "priceNote": "请联系厂商或经销商报价（2026年12月10日核对）",
+      "shortDesc": "餐厅送餐机器人、T600 工业配送机器人、CC1 与 MT1 商用清洁机器人以及 D5 四足机器人。",
+      "tldr": "截至 2026 年 6 月，普渡已出货超过 13 万台，覆盖 80 多个国家和地区；普渡引用 Counterpoint（2026 年 8 月）称其 2025 年商用清洁机器人出货量和营收全球第一。",
+      "highlights": [
+        "超 13 万台",
+        "80 多国",
+        "清洁机器人第一（Counterpoint，厂商引用）"
+      ],
+      "specs": [
+        {
+          "label": "规模与认可",
+          "value": "超过 13 万台（2026 年 6 月）；据 Counterpoint 为 2025 年商用清洁机器人第一（厂商新闻稿）"
+        },
+        {
+          "label": "产品线",
+          "value": "送餐、T600、CC1、MT1、D5"
+        }
+      ],
+      "economicImpact": "缓解餐厅、酒店和楼宇在服务与清洁方面的人手短缺。",
+      "pros": [
+        "部署规模大",
+        "产品线丰富"
+      ],
+      "considerations": [
+        "第一排名来自厂商新闻稿",
+        "价格因经销商而异"
+      ],
+      "industries": [
+        "餐饮",
+        "酒店",
+        "物业管理"
+      ],
+      "relatedVneLabel": ""
+    },
+    "starship-sidewalk-delivery-robots": {
+      "title": "Starship Technologies（自主人行道配送机器人，配送超 1000 万次）",
+      "originCountry": "爱沙尼亚、美国",
+      "priceNote": "请联系厂商或经销商报价（2026年12月10日核对）",
+      "shortDesc": "六轮机器人在人行道上自主行驶，在大学校园和社区配送餐食和日用品，与零售商和外卖平台合作。",
+      "tldr": "2026 年 4 月 Starship 自主配送突破 1000 万次，拥有 3000 多台机器人，分布在 8 个国家约 300 多个地点，包括 65 所以上美国高校；由两位 Skype 联合创始人于 2014 年创立。",
+      "highlights": [
+        "1000 万次配送",
+        "3000 多台机器人",
+        "8 国"
+      ],
+      "specs": [
+        {
+          "label": "规模与认可",
+          "value": "1000 万次配送（2026 年 4 月）；3000 多台机器人；行驶 2200 万公里"
+        },
+        {
+          "label": "市场",
+          "value": "英国、德国、瑞士、瑞典、芬兰、爱沙尼亚、捷克、美国"
+        }
+      ],
+      "economicImpact": "降低短距离末端配送成本，减少汽车和摩托车配送。",
+      "pros": [
+        "实际运营规模大",
+        "本地零排放"
+      ],
+      "considerations": [
+        "依赖人行道条件和当地法规",
+        "尚未进入越南"
+      ],
+      "industries": [
+        "末端配送",
+        "零售",
+        "高校"
+      ],
+      "relatedVneLabel": ""
+    },
+    "nvidia-isaac-gr00t-n1-6": {
+      "title": "NVIDIA Isaac GR00T N1.6（人形机器人开放基础模型，30 亿参数）",
+      "originCountry": "美国",
+      "priceNote": "免费下载；代码为 Apache-2.0，权重采用 NVIDIA 单独许可，商用前请查阅条款（2026年12月10日核对）",
+      "shortDesc": "视觉-语言-动作（VLA）模型，接收图像和指令生成人形机器人动作，由 Cosmos-2B 视觉语言模型和扩散 Transformer 动作头组成。",
+      "tldr": "GR00T N1.6 于 2025 年 12 月发布，支持 Ampere、Hopper、Blackwell 和 Jetson GPU；Isaac-GR00T 仓库约 8500 星。",
+      "highlights": [
+        "30 亿参数 VLA",
+        "Hugging Face",
+        "Jetson"
+      ],
+      "specs": [
+        {
+          "label": "许可证与 GitHub",
+          "value": "代码 Apache-2.0；权重 NVIDIA 许可；约 8500 星（2026 年 12 月）"
+        },
+        {
+          "label": "主要参数",
+          "value": "30 亿参数；Cosmos-2B 视觉语言模型 + 32 层 DiT"
+        }
+      ],
+      "economicImpact": "帮助实验室和机器人初创公司缩短人形机器人技能训练时间。",
+      "pros": [
+        "NVIDIA 开放模型",
+        "与 Isaac 仿真集成"
+      ],
+      "considerations": [
+        "权重条款单独",
+        "微调需要高性能 GPU"
+      ],
+      "industries": [
+        "科研",
+        "教育",
+        "制造业"
+      ],
+      "relatedVneLabel": ""
+    },
+    "physical-intelligence-openpi": {
+      "title": "Physical Intelligence openpi（开源 π0、π0-FAST 与 π0.5 机器人模型）",
+      "originCountry": "美国",
+      "priceNote": "免费，Apache-2.0 开源（2026年12月10日核对）",
+      "shortDesc": "π0（流匹配）、π0-FAST（自回归）和 π0.5 VLA 模型的代码与权重，基于 1 万多小时机器人数据训练，支持 PyTorch。",
+      "tldr": "Physical Intelligence 于 2025 年 2 月 4 日开源 π0，2025 年 9 月新增 π0.5 和 PyTorch 支持；openpi 仓库约 1.49 万星，广泛用于机器人学习研究。",
+      "highlights": [
+        "Apache-2.0",
+        "约 1.49 万星",
+        "π0.5"
+      ],
+      "specs": [
+        {
+          "label": "许可证与 GitHub",
+          "value": "Apache-2.0；GitHub 约 1.49 万星（2026 年 12 月）"
+        },
+        {
+          "label": "模型",
+          "value": "π0、π0-FAST、π0.5（基础权重）"
+        }
+      ],
+      "economicImpact": "让高校和初创公司无需从零训练即可使用通用机器人模型。",
+      "pros": [
+        "宽松许可，可商用",
+        "研究社区大"
+      ],
+      "considerations": [
+        "微调需要高性能 GPU",
+        "效果取决于自身机器人数据"
+      ],
+      "industries": [
+        "科研",
+        "教育",
+        "制造业"
+      ],
+      "relatedVneLabel": ""
+    },
+    "ros-2-robot-operating-system": {
+      "title": "ROS 2（机器人操作系统，开源机器人中间件）",
+      "originCountry": "国际（开源社区）",
+      "priceNote": "免费；rclcpp 等核心包采用 Apache-2.0（2026年12月10日核对）",
+      "shortDesc": "基于 DDS 连接机器人传感器、控制器和算法的库与工具，支持实时、安全和多操作系统。",
+      "tldr": "ROS 2 是科研和众多机器人产品的事实标准；ros2/ros2 仓库约 6500 星，许多协作机器人和 AMR 厂商提供 ROS 2 驱动。",
+      "highlights": [
+        "开源",
+        "DDS",
+        "厂商驱动"
+      ],
+      "specs": [
+        {
+          "label": "许可证与 GitHub",
+          "value": "Apache-2.0（核心包）；ros2/ros2 约 6500 星（2026 年 12 月）"
+        },
+        {
+          "label": "平台",
+          "value": "Linux、Windows、macOS；DDS 通信"
+        }
+      ],
+      "economicImpact": "通过复用数千个现成软件包降低机器人开发成本。",
+      "pros": [
+        "全球社区庞大",
+        "硬件厂商广泛支持"
+      ],
+      "considerations": [
+        "新手学习曲线陡",
+        "功能安全需集成方自行保证"
+      ],
+      "industries": [
+        "科研",
+        "教育",
+        "制造业"
+      ],
+      "relatedVneLabel": ""
+    },
+    "moveit-2-motion-planning": {
+      "title": "MoveIt 2（开源机械臂运动规划库）",
+      "originCountry": "国际（开源社区）",
+      "priceNote": "免费，BSD-3-Clause 开源（2026年12月10日核对）",
+      "shortDesc": "基于 ROS 2 的库，为机械臂提供无碰撞轨迹规划、逆运动学、取放和实时伺服控制。",
+      "tldr": "MoveIt 2 由 PickNik Robotics 与社区维护，GitHub 约 2100 星，支持 UR、Franka、Kinova、xArm 等机械臂。",
+      "highlights": [
+        "BSD-3-Clause",
+        "ROS 2",
+        "避障"
+      ],
+      "specs": [
+        {
+          "label": "许可证与 GitHub",
+          "value": "BSD-3-Clause；GitHub 约 2100 星（2026 年 12 月）"
+        },
+        {
+          "label": "功能",
+          "value": "轨迹规划、逆解、取放、MoveIt Servo"
+        }
+      ],
+      "economicImpact": "让工程师无需重写规划算法即可快速搭建机械臂应用。",
+      "pros": [
+        "支持多种机械臂",
+        "BSD 许可便于商用"
+      ],
+      "considerations": [
+        "依赖 ROS 2",
+        "性能调优需经验"
+      ],
+      "industries": [
+        "科研",
+        "教育",
+        "制造业"
+      ],
+      "relatedVneLabel": ""
     }
   }
 }
