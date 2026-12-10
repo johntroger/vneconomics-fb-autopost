@@ -213,7 +213,7 @@ export const BATCH_14_VIETNAM_AWARDED: TechProductItem[] = [
     highlightsVi: ['8 giải Cybersecurity Excellence 2025', 'MDR', 'SOC'],
     highlightsEn: ['8 Cybersecurity Excellence 2025 awards', 'MDR', 'SOC'],
     specs: [
-      { labelVi: 'Công nhận quốc tế', labelEn: 'Global recognition', valueVi: 'Cybersecurity Excellence Awards 2025: 8 hạng mục (Best MSSP, AI SecOps, Cloud Security, MDR, Security Platform...)', valueEn: '2025 Cybersecurity Excellence Awards: 8 categories (Best MSSP, AI SecOps, Cloud Security, MDR, Security Platform...)' },
+      { labelVi: 'Công nhận quốc tế', labelEn: 'Global recognition', valueVi: 'Chứng nhận CREST cho dịch vụ Pentest (07/2025) và SOC (09/2025); Cybersecurity Excellence Awards 2025: 8 hạng mục (giải dự thi)', valueEn: 'CREST accreditation for Penetration Testing (Jul 2025) and SOC (Sep 2025); 2025 Cybersecurity Excellence Awards: 8 categories (entry-based awards)' },
       { labelVi: 'Ghi chú', labelEn: 'Note', valueVi: 'Giải thưởng doanh nghiệp tự đăng ký tham dự', valueEn: 'Entry-based industry award' },
     ],
     economicImpactVi: 'Giúp doanh nghiệp Việt thuê ngoài vận hành an ninh mạng thay vì tự xây đội SOC.',
