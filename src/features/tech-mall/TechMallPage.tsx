@@ -155,6 +155,10 @@ function getAverageScore(item: TechProductItem): string {
   return avg.toFixed(1);
 }
 
+function isVietnamOrigin(item: TechProductItem): boolean {
+  return /vietnam/i.test(item.originCountryEn) || /việt nam/i.test(item.originCountryVi);
+}
+
 function buildProductFaqs(item: TechProductItem, isEn: boolean, isZh = false): Array<{ q: string; a: string }> {
   const title = isEn ? item.titleEn : item.titleVi;
   const tldr = isEn ? item.tldrEn : item.tldrVi;
@@ -394,6 +398,9 @@ export const TechMallPage: React.FC = () => {
   const [category, setCategory] = useState<'all' | TechCategorySlug>('all');
   const [maturityFilter, setMaturityFilter] = useState<'all' | TechMaturity>('all');
   const [costFilter, setCostFilter] = useState<'all' | TechCostModel>('all');
+  const [originFilter, setOriginFilter] = useState<'all' | 'vn'>(() =>
+    searchParams.get('xuat-xu') === 'viet-nam' ? 'vn' : 'all'
+  );
   const [sortBy, setSortBy] = useState<SortMode>('featured');
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [query, setQuery] = useState('');
@@ -457,6 +464,8 @@ export const TechMallPage: React.FC = () => {
     return map;
   }, [products]);
 
+  const vietnamCount = useMemo(() => products.filter(isVietnamOrigin).length, [products]);
+
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     const list = products.filter((p) => {
@@ -464,6 +473,7 @@ export const TechMallPage: React.FC = () => {
       if (category !== 'all' && p.categorySlug !== category) return false;
       if (maturityFilter !== 'all' && p.maturity !== maturityFilter) return false;
       if (costFilter !== 'all' && p.costModel !== costFilter) return false;
+      if (originFilter === 'vn' && !isVietnamOrigin(p)) return false;
       if (!q) return true;
       const hay = `${p.titleVi} ${p.titleEn} ${p.vendor} ${p.shortDescVi} ${p.shortDescEn} ${p.highlightsVi.join(' ')} ${p.highlightsEn.join(' ')}`.toLowerCase();
       return hay.includes(q);
@@ -481,11 +491,11 @@ export const TechMallPage: React.FC = () => {
       }
       return 0;
     });
-  }, [products, division, category, maturityFilter, costFilter, query, sortBy, isEn]);
+  }, [products, division, category, maturityFilter, costFilter, originFilter, query, sortBy, isEn]);
 
   useEffect(() => {
     setCurrentPage(1);
-  }, [division, category, maturityFilter, costFilter, query, sortBy]);
+  }, [division, category, maturityFilter, costFilter, originFilter, query, sortBy]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const safePage = Math.min(currentPage, totalPages);
@@ -1112,7 +1122,7 @@ export const TechMallPage: React.FC = () => {
               <Filter className="w-4 h-4 text-[#146EBE]" />
               {tx({ vi: "Bộ lọc Sàn Công nghệ", en: "Tech Mall Filters", zh: "科技商城筛选器" })}
             </span>
-            {(division !== 'all' || category !== 'all' || maturityFilter !== 'all' || costFilter !== 'all') && (
+            {(division !== 'all' || category !== 'all' || maturityFilter !== 'all' || costFilter !== 'all' || originFilter !== 'all') && (
               <button
                 type="button"
                 onClick={() => {
@@ -1120,6 +1130,7 @@ export const TechMallPage: React.FC = () => {
                   setCategory('all');
                   setMaturityFilter('all');
                   setCostFilter('all');
+                  setOriginFilter('all');
                   setSearchParams({}, { replace: true });
                 }}
                 className="text-[11px] font-bold text-[#146EBE] hover:underline"
@@ -1222,6 +1233,32 @@ export const TechMallPage: React.FC = () => {
                   }`}
                 >
                   {maturityLabels[m]}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Origin Filter: Vietnamese technology */}
+          <div className="space-y-2 pt-2 border-t border-paper-200 dark:border-ink-800">
+            <div className="text-xs font-bold uppercase tracking-wider text-ink-500">
+              {tx({ vi: "Xuất xứ", en: "Origin", zh: "来源" })}
+            </div>
+            <div className="space-y-1">
+              {(['all', 'vn'] as const).map((o) => (
+                <button
+                  key={o}
+                  type="button"
+                  onClick={() => setOriginFilter(o)}
+                  className={`w-full flex items-center justify-between px-3 py-1.5 rounded-lg text-xs ${
+                    originFilter === o ? 'bg-[#146EBE]/10 text-[#146EBE] font-bold' : 'hover:bg-paper-100 dark:hover:bg-ink-800'
+                  }`}
+                >
+                  <span>
+                    {o === 'all'
+                      ? tx({ vi: "Tất cả xuất xứ", en: "All Origins", zh: "所有来源" })
+                      : tx({ vi: "Công nghệ Việt Nam", en: "Made in Vietnam", zh: "越南科技" })}
+                  </span>
+                  {o === 'vn' && <span className="text-[10px] opacity-70">{vietnamCount}</span>}
                 </button>
               ))}
             </div>

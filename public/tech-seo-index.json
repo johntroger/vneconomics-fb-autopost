@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-10T07:58:10.505Z",
-  "count": 298,
+  "generatedAt": "2026-12-10T08:25:06.282Z",
+  "count": 314,
   "marketplace_faqs": [
     {
       "q": "Sàn Công nghệ VNEconomics có bán hàng trực tiếp hay thu phí trung gian không?",
@@ -10357,6 +10357,550 @@
         {
           "label": "Giao thức",
           "value": "Wi-Fi, Bluetooth, Zigbee; chứng nhận Matter"
+        }
+      ]
+    },
+    {
+      "slug": "vinbrain-draid-ai-radiology",
+      "division": "solution",
+      "categorySlug": "big-data-ai-platforms",
+      "titleVi": "VinBrain DrAid (AI hỗ trợ đọc phim X-quang, CT được FDA chấp thuận)",
+      "titleEn": "VinBrain DrAid (FDA-Cleared AI for X-ray & CT Reading)",
+      "vendor": "VinBrain (Vingroup)",
+      "releaseYear": "2019–2026",
+      "priceNoteVi": "Liên hệ hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Phần mềm AI hỗ trợ bác sĩ chẩn đoán hình ảnh: phân loại ưu tiên phim X-quang ngực có tổn thương, phân vùng gan trên ảnh CT.",
+      "tldrVi": "DrAid là một trong số ít sản phẩm AI y tế của Việt Nam có hồ sơ 510(k) được FDA Mỹ chấp thuận (2022 và 2024).",
+      "economicImpactVi": "Giúp bệnh viện tuyến dưới rút ngắn thời gian đọc phim khi thiếu bác sĩ chẩn đoán hình ảnh.",
+      "prosVi": [
+        "Có chấp thuận FDA cho các mô-đun cụ thể",
+        "Hiểu bối cảnh bệnh viện Việt Nam"
+      ],
+      "considerationsVi": [
+        "Chấp thuận FDA chỉ áp dụng cho từng mô-đun đã đăng ký",
+        "Cần tích hợp PACS và quy trình pháp lý của từng bệnh viện"
+      ],
+      "referenceUrl": "https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K221241",
+      "referenceDomain": "accessdata.fda.gov",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nhận quốc tế",
+          "value": "FDA 510(k): DrAid for Radiology v1 (01/09/2022), DrAid for Liver Segmentation (06/12/2024)"
+        },
+        {
+          "label": "Loại thiết bị",
+          "value": "Phần mềm hỗ trợ ưu tiên đọc phim; phần mềm xử lý ảnh X-quang tự động"
+        }
+      ]
+    },
+    {
+      "slug": "vinbigdata-vindr-mammo-imaging",
+      "division": "solution",
+      "categorySlug": "big-data-ai-platforms",
+      "titleVi": "VinDr (Nền tảng AI chẩn đoán hình ảnh của VinBigData, VinDr-Mammo được FDA chấp thuận)",
+      "titleEn": "VinDr (VinBigData Medical Imaging AI, FDA-Cleared VinDr-Mammo)",
+      "vendor": "VinBigData (Vingroup)",
+      "releaseYear": "2020–2026",
+      "priceNoteVi": "Liên hệ hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Bộ mô-đun AI gắn vào PACS hỗ trợ đọc X-quang ngực, nhũ ảnh, cột sống, CT gan và CT ngực.",
+      "tldrVi": "VinDr-Mammo được FDA chấp thuận 510(k) năm 2024; bộ dữ liệu VinDr-CXR công bố trên PhysioNet được giới nghiên cứu quốc tế sử dụng.",
+      "economicImpactVi": "Hỗ trợ sàng lọc ung thư vú và bệnh phổi ở quy mô lớn với chi phí thấp hơn.",
+      "prosVi": [
+        "Nhiều mô-đun trên một nền tảng",
+        "Có đóng góp dữ liệu mở cho cộng đồng"
+      ],
+      "considerationsVi": [
+        "Chỉ VinDr-Mammo có chấp thuận FDA (theo hồ sơ đã kiểm tra)",
+        "Bộ dữ liệu PhysioNet cần đăng ký và đào tạo để truy cập"
+      ],
+      "referenceUrl": "https://product.vinbigdata.org/en/vindr-en",
+      "referenceDomain": "vinbigdata.org",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nhận quốc tế",
+          "value": "FDA 510(k) VinDr-Mammo (23/05/2024); VinDr-CXR 18.000 ảnh trên PhysioNet (2021)"
+        },
+        {
+          "label": "Mô-đun",
+          "value": "ChestXR, Mammo, SpineXR, LiverCT, ChestCT"
+        }
+      ]
+    },
+    {
+      "slug": "vinai-phobert-vietnamese-nlp",
+      "division": "solution",
+      "categorySlug": "big-data-ai-platforms",
+      "titleVi": "PhoBERT (Mô hình ngôn ngữ tiếng Việt mã nguồn mở của VinAI)",
+      "titleEn": "PhoBERT (VinAI Open-Source Vietnamese Language Model)",
+      "vendor": "VinAI Research",
+      "releaseYear": "2020–2026",
+      "priceNoteVi": "Miễn phí, mã nguồn mở MIT (~810 sao GitHub, kiểm tra 10/12/2026)",
+      "shortDescVi": "Mô hình ngôn ngữ huấn luyện sẵn cho tiếng Việt, dùng cho phân loại văn bản, nhận diện thực thể, phân tích cảm xúc.",
+      "tldrVi": "PhoBERT được công bố tại hội nghị EMNLP (Findings, 2020) và có sẵn trên Hugging Face.",
+      "economicImpactVi": "Giúp doanh nghiệp Việt xây dựng ứng dụng xử lý tiếng Việt mà không phải huấn luyện từ đầu.",
+      "prosVi": [
+        "Tối ưu riêng cho tiếng Việt",
+        "Giấy phép MIT dễ dùng thương mại"
+      ],
+      "considerationsVi": [
+        "Mô hình thế hệ BERT, không phải LLM tạo sinh",
+        "Cần tách từ tiếng Việt trước khi dùng"
+      ],
+      "referenceUrl": "https://github.com/VinAIResearch/PhoBERT",
+      "referenceDomain": "github.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nhận quốc tế",
+          "value": "Bài báo tại EMNLP 2020 (Findings)"
+        },
+        {
+          "label": "Họ mô hình liên quan",
+          "value": "PhoGPT, PhoWhisper (BSD-3-Clause)"
+        }
+      ]
+    },
+    {
+      "slug": "katalon-ai-test-automation",
+      "division": "solution",
+      "categorySlug": "ai-dev-tools",
+      "titleVi": "Katalon (Nền tảng kiểm thử tự động có AI, phát triển bởi kỹ sư Việt Nam)",
+      "titleEn": "Katalon (AI-Augmented Test Automation Platform Built by Vietnamese Engineers)",
+      "vendor": "Katalon Inc.",
+      "releaseYear": "2016–2026",
+      "priceNoteVi": "Có bản miễn phí; giá gói trả phí chưa xác minh, xem katalon.com (kiểm tra 10/12/2026)",
+      "shortDescVi": "Nền tảng kiểm thử tự động web, API, mobile và desktop, có trợ lý AI tạo và bảo trì kịch bản kiểm thử.",
+      "tldrVi": "Katalon có trụ sở tại Atlanta (Mỹ), đội ngũ phát triển chủ yếu là kỹ sư Việt Nam (KMS Technology), được Gartner xếp nhóm Visionary năm 2025.",
+      "economicImpactVi": "Giúp đội phát triển phần mềm phát hành nhanh hơn, giảm lỗi lọt ra môi trường thật.",
+      "prosVi": [
+        "Dễ bắt đầu với người kiểm thử ít viết code",
+        "Cộng đồng người dùng tại Việt Nam lớn"
+      ],
+      "considerationsVi": [
+        "Tính năng nâng cao nằm ở gói trả phí",
+        "Kịch bản lớn cần kỷ luật tổ chức mã"
+      ],
+      "referenceUrl": "https://katalon.com/",
+      "referenceDomain": "katalon.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nhận quốc tế",
+          "value": "Visionary, Gartner Magic Quadrant for AI-Augmented Software Testing Tools 2025"
+        },
+        {
+          "label": "Quy mô (theo hãng)",
+          "value": "Hơn 30.000 đội QA/DevOps tại hơn 80 quốc gia"
+        }
+      ]
+    },
+    {
+      "slug": "holistics-self-service-bi",
+      "division": "solution",
+      "categorySlug": "big-data-ai-platforms",
+      "titleVi": "Holistics (Nền tảng BI tự phục vụ, kỹ sư tại TP.HCM)",
+      "titleEn": "Holistics (Self-Service BI Platform, Engineering in Ho Chi Minh City)",
+      "vendor": "Holistics Software",
+      "releaseYear": "2015–2026",
+      "priceNoteVi": "Giá chưa xác minh, xem trang giá của hãng (kiểm tra 10/12/2026)",
+      "shortDescVi": "Công cụ BI cho phép đội dữ liệu định nghĩa mô hình bằng mã (as-code) và người dùng kinh doanh tự kéo thả báo cáo.",
+      "tldrVi": "Holistics có văn phòng tại Singapore, Mỹ và TP.HCM, nơi đặt đội kỹ sư; Gartner FrontRunners xếp hạng 2 về tính dễ dùng năm 2019.",
+      "economicImpactVi": "Giảm phụ thuộc vào đội dữ liệu khi cần báo cáo mới.",
+      "prosVi": [
+        "Quản lý mô hình bằng Git",
+        "Giá thường dễ tiếp cận hơn BI lớn (theo đánh giá người dùng)"
+      ],
+      "considerationsVi": [
+        "Cần người biết SQL và mô hình hóa dữ liệu",
+        "Hệ sinh thái nhỏ hơn Power BI, Tableau"
+      ],
+      "referenceUrl": "https://www.holistics.io/",
+      "referenceDomain": "holistics.io",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nhận quốc tế",
+          "value": "Gartner FrontRunners 2018, 2019 (hạng 2 về tính dễ dùng)"
+        },
+        {
+          "label": "Kết nối",
+          "value": "BigQuery, Snowflake, PostgreSQL, Redshift..."
+        }
+      ]
+    },
+    {
+      "slug": "fpt-akabot-rpa",
+      "division": "solution",
+      "categorySlug": "digital-twin-rpa-erp",
+      "titleVi": "akaBot (Nền tảng tự động hóa quy trình RPA của FPT)",
+      "titleEn": "akaBot (FPT Robotic Process Automation Platform)",
+      "vendor": "FPT",
+      "releaseYear": "2018–2026",
+      "priceNoteVi": "Liên hệ hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Robot phần mềm tự động hóa tác vụ lặp lại như nhập liệu, đối soát hóa đơn, xử lý chứng từ, kết hợp AI đọc tài liệu.",
+      "tldrVi": "akaBot là giải pháp \"Make in Vietnam\" được Everest Group xếp nhóm Major Contender trong đánh giá RPA PEAK Matrix 2023.",
+      "economicImpactVi": "Giải phóng nhân sự khỏi tác vụ lặp lại trong tài chính, ngân hàng, sản xuất.",
+      "prosVi": [
+        "Hỗ trợ tiếng Việt và hiểu quy trình doanh nghiệp Việt",
+        "Có triển khai tại Nhật, Mỹ, châu Âu (theo hãng)"
+      ],
+      "considerationsVi": [
+        "Hệ sinh thái nhỏ hơn UiPath, Automation Anywhere",
+        "Giá không công khai"
+      ],
+      "referenceUrl": "https://akabot.com/",
+      "referenceDomain": "akabot.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nhận quốc tế",
+          "value": "Major Contender, Everest Group RPA PEAK Matrix 2023 (công bố 02/2024)"
+        },
+        {
+          "label": "Thành phần",
+          "value": "Studio, Agent, Center"
+        }
+      ]
+    },
+    {
+      "slug": "abivin-vroute-logistics-ai",
+      "division": "solution",
+      "categorySlug": "digital-twin-rpa-erp",
+      "titleVi": "Abivin vRoute (Tối ưu tuyến giao hàng bằng AI, vô địch Startup World Cup 2019)",
+      "titleEn": "Abivin vRoute (AI Delivery Route Optimisation, Startup World Cup 2019 Champion)",
+      "vendor": "Abivin",
+      "releaseYear": "2016–2026",
+      "priceNoteVi": "Liên hệ hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Phần mềm lập kế hoạch và tối ưu tuyến xe giao hàng, theo dõi đội xe và chứng từ giao nhận cho doanh nghiệp phân phối.",
+      "tldrVi": "Abivin (Hà Nội) là startup Việt đầu tiên vô địch Startup World Cup, nhận giải 1 triệu USD tại San Francisco năm 2019.",
+      "economicImpactVi": "Giảm quãng đường chạy rỗng và chi phí nhiên liệu cho đội xe phân phối.",
+      "prosVi": [
+        "Phù hợp hạ tầng giao thông Việt Nam",
+        "Ứng dụng tài xế trên di động"
+      ],
+      "considerationsVi": [
+        "Cần dữ liệu đơn hàng và địa chỉ sạch",
+        "Giá không công khai"
+      ],
+      "referenceUrl": "https://www.abivin.com/",
+      "referenceDomain": "abivin.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nhận quốc tế",
+          "value": "Vô địch Startup World Cup 2019, giải 1 triệu USD"
+        },
+        {
+          "label": "Bài toán",
+          "value": "Bài toán định tuyến nhiều xe, nhiều điểm, khung giờ giao"
+        }
+      ]
+    },
+    {
+      "slug": "viettel-5g-open-ran-gnodeb",
+      "division": "hardware",
+      "categorySlug": "iot-satellite-connectivity",
+      "titleVi": "Viettel 5G Open RAN (Trạm gốc 5G do Việt Nam tự phát triển)",
+      "titleEn": "Viettel 5G Open RAN (Vietnam-Developed 5G Base Stations)",
+      "vendor": "Viettel High Tech",
+      "releaseYear": "2020–2026",
+      "priceNoteVi": "Liên hệ hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Trạm gốc 5G theo kiến trúc Open RAN và hệ sinh thái thiết bị mạng lõi do Viettel High Tech nghiên cứu, sản xuất.",
+      "tldrVi": "Viettel High Tech có tên trong Gartner Magic Quadrant về hạ tầng 5G RAN cho nhà mạng 2025 (nhóm Niche Players), lần đầu một hãng Việt vào bảng này.",
+      "economicImpactVi": "Giúp nhà mạng giảm phụ thuộc vào vài nhà cung cấp thiết bị lớn và chủ động hơn về an ninh mạng.",
+      "prosVi": [
+        "Đã triển khai thương mại trong mạng Viettel",
+        "Chủ động công nghệ lõi"
+      ],
+      "considerationsVi": [
+        "Chủ yếu bán cho nhà mạng, không dành cho người dùng cá nhân",
+        "Hồ sơ triển khai quốc tế còn ít so với hãng lớn"
+      ],
+      "referenceUrl": "https://en.vietnamplus.vn/vietnams-telecom-equipment-achieves-first-global-gold-standard-recognition-post332897.vnp",
+      "referenceDomain": "vietnamplus.vn",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nhận quốc tế",
+          "value": "Niche Player, Gartner Magic Quadrant for CSP 5G RAN Infrastructure Solutions 2025"
+        },
+        {
+          "label": "Kiến trúc",
+          "value": "Open RAN, tách phần cứng và phần mềm"
+        }
+      ]
+    },
+    {
+      "slug": "viettel-cyber-security-soc",
+      "division": "solution",
+      "categorySlug": "zero-trust-security",
+      "titleVi": "Viettel Cyber Security (Dịch vụ SOC và giải pháp an ninh mạng, vô địch Pwn2Own 2024)",
+      "titleEn": "Viettel Cyber Security (SOC Services & Security Solutions, Pwn2Own 2024 Winner)",
+      "vendor": "Viettel Cyber Security (VCS)",
+      "releaseYear": "2014–2026",
+      "priceNoteVi": "Liên hệ hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Giám sát an ninh mạng (SOC), săn tìm mối đe dọa, ứng cứu sự cố và bộ sản phẩm bảo mật cho doanh nghiệp, cơ quan nhà nước.",
+      "tldrVi": "Đội chuyên gia VCS đoạt danh hiệu Master of Pwn tại Pwn2Own Ireland 2024 với 33 điểm, cuộc thi tấn công mạng hàng đầu thế giới do Trend Micro ZDI tổ chức.",
+      "economicImpactVi": "Giúp tổ chức Việt Nam phát hiện sớm và xử lý tấn công mạng bằng đội ngũ trong nước.",
+      "prosVi": [
+        "Đội nghiên cứu lỗ hổng có thành tích quốc tế",
+        "Hiểu yêu cầu pháp lý Việt Nam"
+      ],
+      "considerationsVi": [
+        "Giá không công khai",
+        "Chủ yếu phục vụ tổ chức lớn"
+      ],
+      "referenceUrl": "https://viettelcybersecurity.com/",
+      "referenceDomain": "viettelcybersecurity.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nhận quốc tế",
+          "value": "Master of Pwn, Pwn2Own Ireland 2024 (33 điểm)"
+        },
+        {
+          "label": "Dịch vụ",
+          "value": "SOC, kiểm thử xâm nhập, ứng cứu sự cố, tình báo mối đe dọa"
+        }
+      ]
+    },
+    {
+      "slug": "elsa-speak-ai-english-coach",
+      "division": "solution",
+      "categorySlug": "edtech-learning",
+      "titleVi": "ELSA Speak (Ứng dụng AI luyện phát âm tiếng Anh)",
+      "titleEn": "ELSA Speak (AI English Pronunciation Coach)",
+      "vendor": "ELSA Corp",
+      "releaseYear": "2015–2026",
+      "priceNoteVi": "Có bản miễn phí giới hạn; giá Pro/Premium khác nhau theo quốc gia và khuyến mãi, chưa xác minh (kiểm tra 10/12/2026)",
+      "shortDescVi": "Ứng dụng nhận diện giọng nói chấm phát âm tiếng Anh đến từng âm, kèm hội thoại AI và lộ trình học cá nhân.",
+      "tldrVi": "ELSA do Văn Đinh Hồng Vũ (người Việt) đồng sáng lập, thắng cuộc thi SXSWedu Launch 2016 tại Mỹ và được Google đầu tư.",
+      "economicImpactVi": "Giúp người học tự luyện nói tiếng Anh hằng ngày với chi phí thấp hơn học kèm.",
+      "prosVi": [
+        "Phản hồi chi tiết đến từng âm",
+        "Có giao diện tiếng Việt"
+      ],
+      "considerationsVi": [
+        "Phần lớn tính năng cần trả phí",
+        "Không thay thế hoàn toàn luyện nói với người thật"
+      ],
+      "referenceUrl": "https://elsaspeak.com/",
+      "referenceDomain": "elsaspeak.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nhận quốc tế",
+          "value": "Thắng SXSWedu Launch 2016; Google đầu tư (CNBC, 10/2020)"
+        },
+        {
+          "label": "Nền tảng",
+          "value": "iOS, Android, web; có gói cho doanh nghiệp, trường học"
+        }
+      ]
+    },
+    {
+      "slug": "monkey-junior-early-learning",
+      "division": "solution",
+      "categorySlug": "edtech-learning",
+      "titleVi": "Monkey Junior (Ứng dụng dạy ngoại ngữ cho trẻ, giải nhất GIST Tech-I 2016)",
+      "titleEn": "Monkey Junior (Early Language Learning App, GIST Tech-I 2016 Winner)",
+      "vendor": "Monkey",
+      "releaseYear": "2014–2026",
+      "priceNoteVi": "Có học thử; giá gói chưa xác minh, xem monkeyenglish.net (kiểm tra 10/12/2026)",
+      "shortDescVi": "Ứng dụng dạy tiếng Anh và nhiều ngôn ngữ cho trẻ đến 10 tuổi qua từ vựng, truyện tranh tương tác và trò chơi.",
+      "tldrVi": "Monkey Junior thắng giải nhất cuộc thi GIST Tech-I 2016 tại Thung lũng Silicon, vượt hơn 1.000 đội từ 104 quốc gia, và có chứng nhận kidSAFE, Mom's Choice Awards.",
+      "economicImpactVi": "Giúp phụ huynh cho trẻ tiếp xúc ngoại ngữ sớm tại nhà với chi phí thấp.",
+      "prosVi": [
+        "Nội dung thiết kế cho trẻ nhỏ",
+        "Có chứng nhận an toàn cho trẻ em"
+      ],
+      "considerationsVi": [
+        "Cần phụ huynh kiểm soát thời gian dùng màn hình",
+        "Gói đầy đủ cần trả phí"
+      ],
+      "referenceUrl": "https://monkeyenglish.net/",
+      "referenceDomain": "monkeyenglish.net",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nhận quốc tế",
+          "value": "Giải nhất GIST Tech-I 2016 (1.075 đội, 104 quốc gia); kidSAFE, Mom's Choice Awards (2023)"
+        },
+        {
+          "label": "Quy mô (báo chí 2023)",
+          "value": "Gần 15 triệu người dùng, khoảng 1 triệu tại Mỹ"
+        }
+      ]
+    },
+    {
+      "slug": "ronin-network-sky-mavis",
+      "division": "solution",
+      "categorySlug": "distributed-ledger",
+      "titleVi": "Ronin (Blockchain cho game của Sky Mavis, nhà phát triển Axie Infinity)",
+      "titleEn": "Ronin (Gaming Blockchain by Sky Mavis, Maker of Axie Infinity)",
+      "vendor": "Sky Mavis",
+      "releaseYear": "2021–2026",
+      "priceNoteVi": "Dùng mạng miễn phí; người dùng trả phí giao dịch bằng RON theo mạng (kiểm tra 10/12/2026)",
+      "shortDescVi": "Mạng blockchain tương thích EVM tối ưu cho game Web3, kèm ví Ronin Wallet và chợ NFT Mavis Market.",
+      "tldrVi": "Sky Mavis là công ty khởi nguồn từ TP.HCM, tạo ra Axie Infinity; theo The Block, Ronin chuyển từ sidechain sang Layer 2 trên Ethereum dùng OP Stack từ 12/05/2026.",
+      "economicImpactVi": "Cho thấy doanh nghiệp Việt có thể xây hạ tầng blockchain phục vụ người dùng toàn cầu.",
+      "prosVi": [
+        "Tập trung riêng cho game",
+        "Ví và chợ NFT đồng bộ"
+      ],
+      "considerationsVi": [
+        "Tài sản crypto biến động mạnh, rủi ro cao",
+        "Từng bị tấn công lớn năm 2022"
+      ],
+      "referenceUrl": "https://roninchain.com/",
+      "referenceDomain": "roninchain.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nhận quốc tế",
+          "value": "Hệ sinh thái game Web3 lớn (Axie Infinity), được báo chí crypto quốc tế theo dõi"
+        },
+        {
+          "label": "Lịch sử bảo mật",
+          "value": "Bị tấn công cầu nối năm 2022 (nhóm Lazarus), sau đó tăng cường bảo mật"
+        }
+      ]
+    },
+    {
+      "slug": "coin98-super-wallet",
+      "division": "solution",
+      "categorySlug": "distributed-ledger",
+      "titleVi": "Coin98 Super Wallet (Ví crypto đa chuỗi của người Việt)",
+      "titleEn": "Coin98 Super Wallet (Vietnamese Multi-Chain Crypto Wallet)",
+      "vendor": "Coin98 (Ninety Eight)",
+      "releaseYear": "2021–2026",
+      "priceNoteVi": "Tải miễn phí; phí hoán đổi 0,5% (0,1% với stablecoin) theo ethereum.org (kiểm tra 10/12/2026)",
+      "shortDescVi": "Ví tự quản lý khóa cho nhiều blockchain EVM và không EVM, có hoán đổi token, staking, NFT và kết nối ví cứng.",
+      "tldrVi": "Coin98 Super Wallet có tên trong danh mục ví của ethereum.org, được ghi là mã nguồn mở và hỗ trợ tiếng Việt.",
+      "economicImpactVi": "Giúp người dùng Việt tiếp cận DeFi trên nhiều chuỗi bằng giao diện tiếng Việt.",
+      "prosVi": [
+        "Nhiều chuỗi trong một ví",
+        "Giao diện tiếng Việt"
+      ],
+      "considerationsVi": [
+        "Người dùng tự giữ cụm từ khôi phục, mất là mất tài sản",
+        "Phí hoán đổi cao hơn giao dịch trực tiếp trên DEX"
+      ],
+      "referenceUrl": "https://coin98.com/",
+      "referenceDomain": "coin98.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nhận quốc tế",
+          "value": "Có trong danh mục ví ethereum.org (rà soát 05/2026)"
+        },
+        {
+          "label": "Tính năng",
+          "value": "Kết nối dapp, NFT, staking, Layer 2, ENS, đa chữ ký"
+        }
+      ]
+    },
+    {
+      "slug": "kyberswap-dex-aggregator",
+      "division": "solution",
+      "categorySlug": "distributed-ledger",
+      "titleVi": "KyberSwap (Bộ tổng hợp sàn phi tập trung của Kyber Network)",
+      "titleEn": "KyberSwap (Kyber Network DEX Aggregator)",
+      "vendor": "Kyber Network",
+      "releaseYear": "2017–2026",
+      "priceNoteVi": "Dùng miễn phí; người dùng trả phí mạng và chênh lệch giá theo từng giao dịch (kiểm tra 10/12/2026)",
+      "shortDescVi": "Công cụ tìm tuyến hoán đổi token giá tốt qua nhiều sàn phi tập trung trên nhiều chuỗi EVM.",
+      "tldrVi": "Kyber Network do Lưu Vĩnh Lợi và các cộng sự người Việt sáng lập; ethereum.org giới thiệu KyberSwap là bộ tổng hợp DEX đa chuỗi gắn với Ethereum từ 2017.",
+      "economicImpactVi": "Giúp người dùng và ứng dụng DeFi giảm chi phí hoán đổi nhờ định tuyến qua nhiều nguồn thanh khoản.",
+      "prosVi": [
+        "Định tuyến qua nhiều DEX",
+        "Có API cho nhà phát triển"
+      ],
+      "considerationsVi": [
+        "Rủi ro hợp đồng thông minh (từng bị khai thác lỗ hổng năm 2023)",
+        "Tài sản crypto biến động mạnh"
+      ],
+      "referenceUrl": "https://kyberswap.com/",
+      "referenceDomain": "kyberswap.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nhận quốc tế",
+          "value": "Có trong danh mục ứng dụng ethereum.org"
+        },
+        {
+          "label": "Chuỗi tiêu biểu",
+          "value": "Ethereum, Arbitrum, Optimism, Linea, Unichain..."
+        }
+      ]
+    },
+    {
+      "slug": "trusting-social-ai-credit-scoring",
+      "division": "solution",
+      "categorySlug": "fintech-payments-regtech",
+      "titleVi": "Trusting Social (Chấm điểm tín dụng bằng AI từ dữ liệu viễn thông)",
+      "titleEn": "Trusting Social (AI Credit Scoring from Telco Data)",
+      "vendor": "Trusting Social",
+      "releaseYear": "2013–2026",
+      "priceNoteVi": "Liên hệ hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Nền tảng AI chấm điểm tín dụng thay thế từ dữ liệu viễn thông đã ẩn danh, kèm eKYC và cho vay số cho ngân hàng, công ty tài chính.",
+      "tldrVi": "Theo Fintech News Philippines (08/2025), Trusting Social hợp tác hơn 50 tổ chức tài chính tại Philippines, hỗ trợ hơn 1 triệu người vay mỗi tháng.",
+      "economicImpactVi": "Giúp người chưa có lịch sử tín dụng tiếp cận khoản vay chính thức thay vì tín dụng đen.",
+      "prosVi": [
+        "Mở rộng tài chính toàn diện",
+        "Có kinh nghiệm ở nhiều thị trường châu Á"
+      ],
+      "considerationsVi": [
+        "Cần tuân thủ chặt quy định bảo vệ dữ liệu cá nhân",
+        "Giá không công khai"
+      ],
+      "referenceUrl": "https://trustingsocial.com/",
+      "referenceDomain": "trustingsocial.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nhận quốc tế",
+          "value": "Hoạt động quốc tế: Philippines, hơn 50 đối tác tài chính (2025)"
+        },
+        {
+          "label": "Nguồn dữ liệu",
+          "value": "Dữ liệu viễn thông đã che, ẩn danh, tổng hợp"
+        }
+      ]
+    },
+    {
+      "slug": "vinfast-vf8-electric-suv",
+      "division": "hardware",
+      "categorySlug": "ev-smart-mobility",
+      "titleVi": "VinFast VF 8 (SUV điện 5 sao ASEAN NCAP)",
+      "titleEn": "VinFast VF 8 (5-Star ASEAN NCAP Electric SUV)",
+      "vendor": "VinFast",
+      "releaseYear": "2022–2026",
+      "priceNoteVi": "Giá thay đổi theo phiên bản và khuyến mãi; xem bảng giá trên vinfastauto.com hoặc đại lý (chưa xác minh, kiểm tra 10/12/2026)",
+      "shortDescVi": "SUV điện cỡ D hai mô-tơ, có hệ thống hỗ trợ lái ADAS, bán tại Việt Nam, Bắc Mỹ, châu Âu và một số thị trường châu Á.",
+      "tldrVi": "VF 8 đạt 5 sao ASEAN NCAP (84,37/100 điểm, 2023), 4 sao Euro NCAP (2023), và nhận 5 giải tại ASEAN NCAP Grand Prix 2024.",
+      "economicImpactVi": "Là mẫu xe điện Việt Nam được kiểm định an toàn bởi các tổ chức NCAP quốc tế, mở đường xuất khẩu ô tô.",
+      "prosVi": [
+        "Có kết quả an toàn độc lập",
+        "Mạng sạc V-Green rộng tại Việt Nam"
+      ],
+      "considerationsVi": [
+        "Giá và chính sách pin thay đổi theo thời điểm",
+        "Euro NCAP 4 sao, chưa đạt 5 sao tại châu Âu"
+      ],
+      "referenceUrl": "https://vinfastauto.com/",
+      "referenceDomain": "vinfastauto.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nhận quốc tế",
+          "value": "ASEAN NCAP 5 sao (2023); Euro NCAP 4 sao (2023); 5/6 giải ASEAN NCAP Grand Prix (05/2024, theo VinFast)"
+        },
+        {
+          "label": "Điểm Euro NCAP",
+          "value": "Người lớn 76%, trẻ em 89%, người đi đường 77%, hỗ trợ an toàn 79%"
         }
       ]
     }

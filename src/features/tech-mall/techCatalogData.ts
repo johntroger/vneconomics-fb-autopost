@@ -10,6 +10,7 @@ import { BATCH_8_NEW_CATEGORIES } from './data/batch8NewCategories.ts';
 import { BATCH_9_THIN_CATEGORIES } from './data/batch9ThinCategories.ts';
 import { BATCH_10_HOME_AGRI } from './data/batch10HomeAgri.ts';
 import { BATCH_11_COLLAB_AND_OSS } from './data/batch11CollabAndOss.ts';
+import { BATCH_12_VIETNAM_GLOBAL } from './data/batch12VietnamGlobal.ts';
 import type { TechProductItem } from './techTypes.ts';
 
 export * from './techTypes.ts';
@@ -27,6 +28,7 @@ export const TECH_PRODUCTS: TechProductItem[] = [
   ...BATCH_9_THIN_CATEGORIES,
   ...BATCH_10_HOME_AGRI,
   ...BATCH_11_COLLAB_AND_OSS,
+  ...BATCH_12_VIETNAM_GLOBAL,
 ];
 
 export function getTechProductBySlug(slug: string): TechProductItem | undefined {

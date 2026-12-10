@@ -11364,6 +11364,598 @@
         "小型办公室"
       ],
       "relatedVneLabel": ""
+    },
+    "vinbrain-draid-ai-radiology": {
+      "title": "VinBrain DrAid（获 FDA 许可的 X 光与 CT 读片 AI）",
+      "originCountry": "越南",
+      "priceNote": "请联系厂商报价（2026年12月10日核对）",
+      "shortDesc": "辅助影像科医生的 AI 软件：对疑似病灶的胸部 X 光进行优先分诊，并在 CT 上分割肝脏。",
+      "tldr": "DrAid 是少数获得美国 FDA 510(k) 许可（2022 年与 2024 年）的越南医疗 AI 产品之一。",
+      "highlights": [
+        "FDA 510(k) K221241",
+        "FDA 510(k) K241543",
+        "越南医疗 AI"
+      ],
+      "specs": [
+        {
+          "label": "国际认可",
+          "value": "FDA 510(k)：DrAid for Radiology v1（2022 年 9 月 1 日），DrAid for Liver Segmentation（2024 年 12 月 6 日）"
+        },
+        {
+          "label": "器械类别",
+          "value": "计算机辅助分诊软件；自动放射影像处理软件"
+        }
+      ],
+      "economicImpact": "帮助基层医院在影像科医生不足时缩短读片时间。",
+      "pros": [
+        "特定模块获 FDA 许可",
+        "贴合越南医院流程"
+      ],
+      "considerations": [
+        "FDA 许可仅覆盖已注册模块",
+        "需要对接 PACS 及各医院合规流程"
+      ],
+      "industries": [
+        "医疗",
+        "医院",
+        "医学影像"
+      ],
+      "relatedVneLabel": ""
+    },
+    "vinbigdata-vindr-mammo-imaging": {
+      "title": "VinDr（VinBigData 医学影像 AI，VinDr-Mammo 获 FDA 许可）",
+      "originCountry": "越南",
+      "priceNote": "请联系厂商报价（2026年12月10日核对）",
+      "shortDesc": "接入 PACS 的 AI 模块，辅助胸部 X 光、乳腺钼靶、脊柱、肝脏 CT 和胸部 CT 读片。",
+      "tldr": "VinDr-Mammo 于 2024 年获 FDA 510(k) 许可；发布在 PhysioNet 的 VinDr-CXR 数据集被全球研究者使用。",
+      "highlights": [
+        "FDA 510(k) K233108",
+        "VinDr-CXR 开放数据集",
+        "PACS 集成"
+      ],
+      "specs": [
+        {
+          "label": "国际认可",
+          "value": "FDA 510(k) VinDr-Mammo（2024 年 5 月 23 日）；VinDr-CXR，PhysioNet 上 18,000 张影像（2021 年）"
+        },
+        {
+          "label": "模块",
+          "value": "ChestXR、Mammo、SpineXR、LiverCT、ChestCT"
+        }
+      ],
+      "economicImpact": "以更低成本支持大规模乳腺癌和肺部疾病筛查。",
+      "pros": [
+        "一个平台多种模块",
+        "向社区贡献开放数据集"
+      ],
+      "considerations": [
+        "据核查记录，仅 VinDr-Mammo 获 FDA 许可",
+        "PhysioNet 数据集需认证后访问"
+      ],
+      "industries": [
+        "医疗",
+        "癌症筛查",
+        "科研"
+      ],
+      "relatedVneLabel": ""
+    },
+    "vinai-phobert-vietnamese-nlp": {
+      "title": "PhoBERT（VinAI 开源越南语语言模型）",
+      "originCountry": "越南",
+      "priceNote": "免费，MIT 开源（约 810 GitHub 星标，2026年12月10日核对）",
+      "shortDesc": "预训练越南语语言模型，用于文本分类、命名实体识别和情感分析。",
+      "tldr": "PhoBERT 发表于 EMNLP（Findings，2020），可在 Hugging Face 获取。",
+      "highlights": [
+        "越南语",
+        "Hugging Face",
+        "MIT"
+      ],
+      "specs": [
+        {
+          "label": "国际认可",
+          "value": "EMNLP 2020（Findings）论文"
+        },
+        {
+          "label": "相关模型",
+          "value": "PhoGPT、PhoWhisper（BSD-3-Clause）"
+        }
+      ],
+      "economicImpact": "帮助越南企业无需从零训练即可构建越南语应用。",
+      "pros": [
+        "专为越南语优化",
+        "MIT 许可便于商用"
+      ],
+      "considerations": [
+        "属于 BERT 时代模型，并非生成式大模型",
+        "使用前需先进行越南语分词"
+      ],
+      "industries": [
+        "自然语言处理",
+        "科研",
+        "客户服务"
+      ],
+      "relatedVneLabel": ""
+    },
+    "katalon-ai-test-automation": {
+      "title": "Katalon（由越南工程师开发的 AI 测试自动化平台）",
+      "originCountry": "美国 / 越南",
+      "priceNote": "提供免费版；付费方案价格未核实，见 katalon.com（2026年12月10日核对）",
+      "shortDesc": "覆盖 Web、API、移动和桌面的测试自动化平台，借助 AI 生成和维护测试脚本。",
+      "tldr": "Katalon 总部位于美国亚特兰大，主要由越南工程师（KMS Technology）开发，2025 年被 Gartner 评为远见者。",
+      "highlights": [
+        "2025 Gartner 魔力象限",
+        "Web/API/移动测试",
+        "AI 助手"
+      ],
+      "specs": [
+        {
+          "label": "国际认可",
+          "value": "2025 年 Gartner AI 增强软件测试工具魔力象限远见者"
+        },
+        {
+          "label": "规模（厂商数据）",
+          "value": "80 多个国家的 3 万多个 QA/DevOps 团队"
+        }
+      ],
+      "economicImpact": "帮助软件团队更快发布、减少生产缺陷。",
+      "pros": [
+        "低代码测试人员易上手",
+        "越南用户社区庞大"
+      ],
+      "considerations": [
+        "高级功能在付费版",
+        "大型测试集需要规范的代码组织"
+      ],
+      "industries": [
+        "软件",
+        "银行",
+        "电子商务"
+      ],
+      "relatedVneLabel": ""
+    },
+    "holistics-self-service-bi": {
+      "title": "Holistics（自助式 BI 平台，研发团队在胡志明市）",
+      "originCountry": "越南 / 新加坡",
+      "priceNote": "价格未核实，见厂商价格页（2026年12月10日核对）",
+      "shortDesc": "数据团队以代码定义模型、业务用户自助拖拽生成报表的 BI 工具。",
+      "tldr": "Holistics 在新加坡、美国和胡志明市设有办公室，研发团队位于胡志明市；2019 年 Gartner FrontRunners 易用性排名第二。",
+      "highlights": [
+        "Gartner FrontRunners",
+        "BI 即代码",
+        "自助式"
+      ],
+      "specs": [
+        {
+          "label": "国际认可",
+          "value": "Gartner FrontRunners 2018、2019（易用性第二）"
+        },
+        {
+          "label": "连接",
+          "value": "BigQuery、Snowflake、PostgreSQL、Redshift 等"
+        }
+      ],
+      "economicImpact": "减少每份新报表都依赖数据团队的情况。",
+      "pros": [
+        "通过 Git 管理模型",
+        "据用户评价通常比大型 BI 套件更实惠"
+      ],
+      "considerations": [
+        "需要 SQL 和数据建模技能",
+        "生态小于 Power BI、Tableau"
+      ],
+      "industries": [
+        "创业",
+        "电子商务",
+        "金融"
+      ],
+      "relatedVneLabel": ""
+    },
+    "fpt-akabot-rpa": {
+      "title": "akaBot（FPT 机器人流程自动化平台）",
+      "originCountry": "越南",
+      "priceNote": "请联系厂商报价（2026年12月10日核对）",
+      "shortDesc": "自动化数据录入、发票核对、单据处理等重复工作的软件机器人，并结合 AI 文档识别。",
+      "tldr": "akaBot 是“越南制造”产品，入选 Everest Group 2023 年 RPA PEAK Matrix 主要竞争者。",
+      "highlights": [
+        "Everest PEAK Matrix 2023",
+        "RPA + AI 文档识别",
+        "越南制造"
+      ],
+      "specs": [
+        {
+          "label": "国际认可",
+          "value": "Everest Group 2023 RPA PEAK Matrix 主要竞争者（2024 年 2 月公布）"
+        },
+        {
+          "label": "组件",
+          "value": "Studio、Agent、Center"
+        }
+      ],
+      "economicImpact": "让金融、银行、制造业员工摆脱重复性工作。",
+      "pros": [
+        "支持越南语并熟悉本地流程",
+        "据厂商称已在日本、美国、欧洲部署"
+      ],
+      "considerations": [
+        "生态小于 UiPath、Automation Anywhere",
+        "价格未公开"
+      ],
+      "industries": [
+        "银行",
+        "金融",
+        "制造"
+      ],
+      "relatedVneLabel": ""
+    },
+    "abivin-vroute-logistics-ai": {
+      "title": "Abivin vRoute（AI 配送路线优化，2019 年创业世界杯冠军）",
+      "originCountry": "越南",
+      "priceNote": "请联系厂商报价（2026年12月10日核对）",
+      "shortDesc": "为分销企业规划和优化配送路线、跟踪车队及签收凭证的软件。",
+      "tldr": "Abivin（河内）是首家夺得创业世界杯冠军的越南初创公司，2019 年在旧金山获得 100 万美元奖金。",
+      "highlights": [
+        "2019 创业世界杯",
+        "路线优化",
+        "车队跟踪"
+      ],
+      "specs": [
+        {
+          "label": "国际认可",
+          "value": "2019 年创业世界杯冠军，奖金 100 万美元"
+        },
+        {
+          "label": "解决问题",
+          "value": "多车辆、多站点、带时间窗的路径规划"
+        }
+      ],
+      "economicImpact": "减少分销车队空驶里程和燃油成本。",
+      "pros": [
+        "适应越南交通状况",
+        "司机移动应用"
+      ],
+      "considerations": [
+        "需要干净的订单和地址数据",
+        "价格未公开"
+      ],
+      "industries": [
+        "物流",
+        "快消品分销",
+        "零售"
+      ],
+      "relatedVneLabel": ""
+    },
+    "viettel-5g-open-ran-gnodeb": {
+      "title": "Viettel 5G Open RAN（越南自主研发的 5G 基站）",
+      "originCountry": "越南",
+      "priceNote": "请联系厂商报价（2026年12月10日核对）",
+      "shortDesc": "Viettel High Tech 研发制造的 Open RAN 5G 基站及网络设备。",
+      "tldr": "Viettel High Tech 入选 2025 年 Gartner 运营商 5G RAN 基础设施魔力象限（利基者），为越南厂商首次入选。",
+      "highlights": [
+        "2025 Gartner 魔力象限",
+        "Open RAN",
+        "越南制造"
+      ],
+      "specs": [
+        {
+          "label": "国际认可",
+          "value": "2025 年 Gartner 运营商 5G RAN 基础设施魔力象限利基者"
+        },
+        {
+          "label": "架构",
+          "value": "Open RAN，软硬件解耦"
+        }
+      ],
+      "economicImpact": "帮助运营商减少对少数大型设备商的依赖，增强网络安全自主性。",
+      "pros": [
+        "已在 Viettel 网络商用",
+        "核心技术自主"
+      ],
+      "considerations": [
+        "面向运营商，不面向个人",
+        "国际部署少于大型厂商"
+      ],
+      "industries": [
+        "电信",
+        "数字基础设施",
+        "移动运营商"
+      ],
+      "relatedVneLabel": ""
+    },
+    "viettel-cyber-security-soc": {
+      "title": "Viettel Cyber Security（SOC 服务与安全方案，2024 年 Pwn2Own 冠军）",
+      "originCountry": "越南",
+      "priceNote": "请联系厂商报价（2026年12月10日核对）",
+      "shortDesc": "为企业和政府提供安全运营（SOC）、威胁狩猎、应急响应及安全产品套件。",
+      "tldr": "VCS 专家在 2024 年 Pwn2Own 爱尔兰站以 33 分夺得 Master of Pwn，该赛事由趋势科技 ZDI 主办。",
+      "highlights": [
+        "2024 Master of Pwn",
+        "24/7 SOC",
+        "威胁情报"
+      ],
+      "specs": [
+        {
+          "label": "国际认可",
+          "value": "2024 年 Pwn2Own 爱尔兰站 Master of Pwn（33 分）"
+        },
+        {
+          "label": "服务",
+          "value": "SOC、渗透测试、应急响应、威胁情报"
+        }
+      ],
+      "economicImpact": "帮助越南机构依托本土团队及早发现和处置网络攻击。",
+      "pros": [
+        "漏洞研究团队具国际成绩",
+        "熟悉越南合规要求"
+      ],
+      "considerations": [
+        "价格未公开",
+        "主要服务大型机构"
+      ],
+      "industries": [
+        "银行",
+        "政府",
+        "电信"
+      ],
+      "relatedVneLabel": ""
+    },
+    "elsa-speak-ai-english-coach": {
+      "title": "ELSA Speak（AI 英语发音教练）",
+      "originCountry": "美国 / 越南",
+      "priceNote": "有限免费版；Pro/Premium 价格因国家和促销而异，未核实（2026年12月10日核对）",
+      "shortDesc": "利用语音识别逐音评分英语发音的应用，配有 AI 对话和个性化课程。",
+      "tldr": "ELSA 由越南创业者 Vu Van 联合创立，2016 年赢得 SXSWedu Launch 竞赛，并获得谷歌投资。",
+      "highlights": [
+        "2016 SXSWedu Launch",
+        "AI 发音评分",
+        "谷歌投资"
+      ],
+      "specs": [
+        {
+          "label": "国际认可",
+          "value": "赢得 2016 SXSWedu Launch；获谷歌投资（CNBC，2020 年 10 月）"
+        },
+        {
+          "label": "平台",
+          "value": "iOS、Android、网页；提供企业和学校方案"
+        }
+      ],
+      "economicImpact": "让学习者以低于家教的成本每天练习英语口语。",
+      "pros": [
+        "逐音反馈",
+        "提供越南语界面"
+      ],
+      "considerations": [
+        "多数功能需付费",
+        "无法完全替代真人口语练习"
+      ],
+      "industries": [
+        "教育",
+        "企业",
+        "自学"
+      ],
+      "relatedVneLabel": ""
+    },
+    "monkey-junior-early-learning": {
+      "title": "Monkey Junior（儿童外语学习应用，2016 年 GIST Tech-I 冠军）",
+      "originCountry": "越南",
+      "priceNote": "可试学；方案价格未核实，见 monkeyenglish.net（2026年12月10日核对）",
+      "shortDesc": "通过词汇、互动故事和游戏，为 10 岁以下儿童教授英语等语言的应用。",
+      "tldr": "Monkey Junior 在 2016 年硅谷 GIST Tech-I 大赛中击败来自 104 个国家的 1000 多支队伍获得一等奖，并获 kidSAFE 和 Mom's Choice Awards 认证。",
+      "highlights": [
+        "2016 GIST Tech-I",
+        "kidSAFE",
+        "Mom's Choice Awards"
+      ],
+      "specs": [
+        {
+          "label": "国际认可",
+          "value": "2016 GIST Tech-I 一等奖（1075 支队伍，104 个国家）；kidSAFE、Mom's Choice Awards（2023 年）"
+        },
+        {
+          "label": "规模（2023 年报道）",
+          "value": "近 1500 万用户，其中美国约 100 万"
+        }
+      ],
+      "economicImpact": "帮助家长以低成本在家让孩子尽早接触外语。",
+      "pros": [
+        "专为幼儿设计的内容",
+        "获儿童安全认证"
+      ],
+      "considerations": [
+        "家长需控制屏幕时间",
+        "完整内容需付费"
+      ],
+      "industries": [
+        "学前教育",
+        "家庭",
+        "外语"
+      ],
+      "relatedVneLabel": ""
+    },
+    "ronin-network-sky-mavis": {
+      "title": "Ronin（Axie Infinity 开发商 Sky Mavis 的游戏区块链）",
+      "originCountry": "越南",
+      "priceNote": "免费使用；用户以 RON 支付网络交易费（2026年12月10日核对）",
+      "shortDesc": "为 Web3 游戏优化的 EVM 兼容区块链，配套 Ronin Wallet 钱包和 Mavis Market NFT 市场。",
+      "tldr": "Sky Mavis 起源于胡志明市，开发了 Axie Infinity；据 The Block 报道，Ronin 自 2026 年 5 月 12 日起由侧链迁移为基于 OP Stack 的以太坊二层网络。",
+      "highlights": [
+        "Axie Infinity",
+        "EVM",
+        "OP Stack 二层"
+      ],
+      "specs": [
+        {
+          "label": "国际认可",
+          "value": "大型 Web3 游戏生态（Axie Infinity），受国际加密媒体关注"
+        },
+        {
+          "label": "安全记录",
+          "value": "2022 年跨链桥遭攻击（Lazarus 组织），此后加强安全"
+        }
+      ],
+      "economicImpact": "表明越南企业能够构建服务全球用户的区块链基础设施。",
+      "pros": [
+        "专注游戏",
+        "钱包与 NFT 市场一体化"
+      ],
+      "considerations": [
+        "加密资产波动大、风险高",
+        "2022 年曾遭重大攻击"
+      ],
+      "industries": [
+        "游戏",
+        "Web3",
+        "NFT"
+      ],
+      "relatedVneLabel": ""
+    },
+    "coin98-super-wallet": {
+      "title": "Coin98 Super Wallet（越南团队的多链加密钱包）",
+      "originCountry": "越南",
+      "priceNote": "免费下载；据 ethereum.org，兑换费 0.5%（稳定币 0.1%）（2026年12月10日核对）",
+      "shortDesc": "支持 EVM 和非 EVM 链的自托管钱包，具备代币兑换、质押、NFT 和硬件钱包连接。",
+      "tldr": "Coin98 Super Wallet 被收录于 ethereum.org 钱包目录，标注为开源并支持越南语。",
+      "highlights": [
+        "ethereum.org 收录",
+        "多链",
+        "支持硬件钱包"
+      ],
+      "specs": [
+        {
+          "label": "国际认可",
+          "value": "收录于 ethereum.org 钱包目录（2026 年 5 月审核）"
+        },
+        {
+          "label": "功能",
+          "value": "连接 dapp、NFT、质押、二层、ENS、多签"
+        }
+      ],
+      "economicImpact": "让越南用户以母语访问多链 DeFi。",
+      "pros": [
+        "一个钱包支持多链",
+        "越南语界面"
+      ],
+      "considerations": [
+        "用户自行保管助记词，丢失即丢失资产",
+        "兑换费高于直接在 DEX 交易"
+      ],
+      "industries": [
+        "加密货币",
+        "DeFi",
+        "Web3"
+      ],
+      "relatedVneLabel": ""
+    },
+    "kyberswap-dex-aggregator": {
+      "title": "KyberSwap（Kyber Network 去中心化交易聚合器）",
+      "originCountry": "越南 / 新加坡",
+      "priceNote": "免费使用；用户按每笔交易支付网络费和价格影响（2026年12月10日核对）",
+      "shortDesc": "在多条 EVM 链上跨多个去中心化交易所寻找更优代币兑换路径。",
+      "tldr": "Kyber Network 由 Loi Luu 及越南联合创始人创立；ethereum.org 介绍 KyberSwap 为自 2017 年起扎根以太坊的多链 DEX 聚合器。",
+      "highlights": [
+        "ethereum.org 收录",
+        "多链 EVM",
+        "流动性聚合"
+      ],
+      "specs": [
+        {
+          "label": "国际认可",
+          "value": "收录于 ethereum.org 应用目录"
+        },
+        {
+          "label": "示例链",
+          "value": "Ethereum、Arbitrum、Optimism、Linea、Unichain 等"
+        }
+      ],
+      "economicImpact": "通过多流动性来源路由，降低用户和 DeFi 应用的兑换成本。",
+      "pros": [
+        "跨多个 DEX 路由",
+        "提供开发者 API"
+      ],
+      "considerations": [
+        "智能合约风险（2023 年曾遭漏洞利用）",
+        "加密资产波动大"
+      ],
+      "industries": [
+        "DeFi",
+        "加密货币",
+        "金融科技"
+      ],
+      "relatedVneLabel": ""
+    },
+    "trusting-social-ai-credit-scoring": {
+      "title": "Trusting Social（基于电信数据的 AI 信用评分）",
+      "originCountry": "越南",
+      "priceNote": "请联系厂商报价（2026年12月10日核对）",
+      "shortDesc": "利用匿名电信数据生成替代信用评分的 AI 平台，并为银行和贷款机构提供 eKYC 与数字信贷服务。",
+      "tldr": "据 Fintech News Philippines（2025 年 8 月）报道，Trusting Social 与菲律宾 50 多家金融机构合作，每月服务逾 100 万借款人。",
+      "highlights": [
+        "替代信用评分",
+        "拓展至菲律宾",
+        "eKYC"
+      ],
+      "specs": [
+        {
+          "label": "国际认可",
+          "value": "国际业务：菲律宾，50 多家金融合作伙伴（2025 年）"
+        },
+        {
+          "label": "数据来源",
+          "value": "经脱敏、匿名、汇总的电信数据"
+        }
+      ],
+      "economicImpact": "帮助无信用记录者获得正规贷款，而非借助非正规渠道。",
+      "pros": [
+        "推动普惠金融",
+        "具备亚洲多市场经验"
+      ],
+      "considerations": [
+        "需严格遵守个人数据保护法规",
+        "价格未公开"
+      ],
+      "industries": [
+        "银行",
+        "消费金融",
+        "电信"
+      ],
+      "relatedVneLabel": ""
+    },
+    "vinfast-vf8-electric-suv": {
+      "title": "VinFast VF 8（东盟 NCAP 五星电动 SUV）",
+      "originCountry": "越南",
+      "priceNote": "价格因版本和促销而异；请见 vinfastauto.com 或经销商（未核实，2026年12月10日核对）",
+      "shortDesc": "双电机 D 级电动 SUV，配备 ADAS，在越南、北美、欧洲及部分亚洲市场销售。",
+      "tldr": "VF 8 获东盟 NCAP 五星（84.37/100 分，2023 年）、欧洲 NCAP 四星（2023 年），并在 2024 年东盟 NCAP 大奖中获得 5 项奖项。",
+      "highlights": [
+        "东盟 NCAP 五星",
+        "欧洲 NCAP 四星",
+        "ADAS"
+      ],
+      "specs": [
+        {
+          "label": "国际认可",
+          "value": "东盟 NCAP 五星（2023）；欧洲 NCAP 四星（2023）；2024 年 5 月东盟 NCAP 大奖 6 项中获 5 项（据 VinFast）"
+        },
+        {
+          "label": "欧洲 NCAP 分项",
+          "value": "成人 76%、儿童 89%、弱势道路使用者 77%、安全辅助 79%"
+        }
+      ],
+      "economicImpact": "经国际 NCAP 机构安全测评的越南电动车，为汽车出口铺路。",
+      "pros": [
+        "有独立安全测评结果",
+        "越南 V-Green 充电网络广泛"
+      ],
+      "considerations": [
+        "价格和电池政策随时调整",
+        "欧洲 NCAP 四星，未达五星"
+      ],
+      "industries": [
+        "汽车",
+        "绿色出行",
+        "出行服务"
+      ],
+      "relatedVneLabel": ""
     }
   }
 }
