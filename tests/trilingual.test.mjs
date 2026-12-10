@@ -126,11 +126,11 @@ test('Codebase-wide Language Purity Matrix: VI has no CJK, EN has ONLY English, 
   assert.deepEqual(violations, []);
 });
 
-test('skills.zh.json translates all 158 AI Skills with CJK and ZERO Vietnamese', () => {
+test('skills.zh.json translates all 203 AI Skills with CJK and ZERO Vietnamese', () => {
   const raw = fs.readFileSync(path.join(ROOT, 'src', 'data', 'skills.zh.json'), 'utf8');
   const data = JSON.parse(raw);
   const slugs = Object.keys(data.skills || {});
-  assert.equal(slugs.length, 158, `Expected 158 skills in skills.zh.json, got ${slugs.length}`);
+  assert.equal(slugs.length, 203, `Expected 203 skills in skills.zh.json, got ${slugs.length}`);
   assert.ok(CJK_RE.test(raw), 'skills.zh.json must contain CJK characters');
   const collectStrings = (node) =>
     typeof node === 'string'

@@ -9454,4 +9454,3026 @@ export const OPEN_SOURCE_SKILLS: AISkillItem[] = [
     ],
     samplePrompt: "Use the filings skill to compare the last three 10-K revenue segments for [TICKER], citing each filing. Educational only."
   },
+  // ============================================================================
+  // 5. ĐỢT 3 NGÀY 10/12/2026: 45 SKILLS MỚI (SAO + GIẤY PHÉP LẤY TỪ GITHUB 10/12/2026,
+  //    MÔ TẢ THEO README, CHƯA CÀI THỬ, CHƯA GHI LỆNH CÀI VÌ CHƯA KIỂM CHỨNG)
+  // ============================================================================
+  {
+    slug: "nature-skills",
+    title: "Nature Skills: Bộ skill nghiên cứu theo chuẩn văn phong và hình vẽ của Nature",
+    categorySlug: "nckh-luan-an",
+    categoryName: "NCKH & Luận án Tiến sĩ (Q1)",
+    costType: "opensource",
+    pointsCost: 10,
+    difficulty: "Trung bình",
+    shortDesc: "Khoảng 25 skill cho người làm nghiên cứu: đọc và tìm bài, viết, trau chuốt văn phong, trích dẫn, hình vẽ khoa học, thống kê, trả lời phản biện, chuyển bài báo sang slide hoặc Word.",
+    summary: "README nhấn mạnh quy trình kiểm chứng được và sản phẩm dùng ngay; có skill kiểm tra tài liệu tham khảo (ref-verifier).",
+    tldrAnswer: "Nature Skills (Yuan1z0825/nature-skills) là repo mã nguồn mở trên GitHub với 56.762 sao (tính đến 10/12/2026), giấy phép Apache-2.0. Khoảng 25 skill cho người làm nghiên cứu: đọc và tìm bài, viết, trau chuốt văn phong, trích dẫn, hình vẽ khoa học, thống kê, trả lời phản biện, chuyển bài báo sang slide hoặc Word.",
+    authorOrg: "Yuan1z0825",
+    sourceRepo: "Yuan1z0825/nature-skills",
+    sourceUrl: "https://github.com/Yuan1z0825/nature-skills",
+    githubStars: "56,762",
+    githubStarsAsOf: "10/12/2026",
+    license: "Apache-2.0",
+    primaryTag: "56.8K Stars",
+    tags: [
+      "Academic Writing",
+      "Scientific Figures",
+      "Apache-2.0",
+      "Open Source"
+    ],
+    compatibleAgents: [
+      "Claude Code",
+      "Codex",
+      "OpenCode",
+      "OpenClaw",
+      "Hermes"
+    ],
+    formatLabel: "GitHub Repo (SKILL.md)",
+    languageLabel: "Tiếng Trung / English",
+    isRecommended: true,
+    isMakeInVNE: false,
+    isAcademicEEAT: true,
+    adviceStudent: "Bắt đầu với nature-polishing và nature-ref-verifier cho bản thảo đang viết.",
+    benefitNote: "Mở khóa bằng 10 VNE Points để nhận link repo gốc trên GitHub và prompt mẫu.",
+    useCases: [
+      "Trau chuốt bản thảo tiếng Anh theo văn phong tạp chí lớn.",
+      "Vẽ lại hình kết quả theo chuẩn xuất bản.",
+      "Soạn thư trả lời phản biện và kiểm tra trích dẫn."
+    ],
+    pros: [
+      "Bao phủ gần trọn vòng đời một bài báo.",
+      "Có skill kiểm tra tài liệu tham khảo."
+    ],
+    limits: [
+      "README chính bằng tiếng Trung, bản tiếng Anh ngắn hơn; README có phần quảng bá cộng đồng trả phí của tác giả.",
+      "VNEconomics chưa cài đặt và kiểm thử skill này; mô tả tóm tắt theo README của tác giả."
+    ],
+    steps: [
+      "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+      "Đọc README của repo `Yuan1z0825/nature-skills` để chọn cách cài phù hợp với agent bạn đang dùng.",
+      "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+      "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+    ],
+    faqs: [
+      {
+        q: "Nature Skills dùng giấy phép gì, có được dùng thương mại không?",
+        a: "Repo dùng giấy phép Apache-2.0, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+      },
+      {
+        q: "VNEconomics đã kiểm thử Nature Skills chưa?",
+        a: "Chưa. Thông tin trên trang tóm tắt theo README của repo Yuan1z0825/nature-skills và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+      }
+    ],
+    samplePrompt: "Use nature-polishing to revise this paragraph for a Nature-family journal, then list every claim that needs a citation: [PASTE]"
+  },
+  {
+    slug: "auto-empirical-research-skills",
+    title: "Auto-Empirical Research Skills: Thư viện skill nghiên cứu thực nghiệm khoa học xã hội",
+    categorySlug: "nckh-luan-an",
+    categoryName: "NCKH & Luận án Tiến sĩ (Q1)",
+    costType: "opensource",
+    pointsCost: 10,
+    difficulty: "Nâng cao",
+    shortDesc: "Thư viện khoảng 1.151 skill trong 78 bộ sưu tập cho nghiên cứu thực nghiệm khoa học xã hội: suy luận nhân quả, kinh tế lượng (DID, RD, IV, SCM), tổng quan tài liệu, viết và tái lập kết quả.",
+    summary: "Phần tính toán chạy chủ yếu trên thư viện Python StatsPAI (MIT) của tác giả, không cần Stata hay R; có trang tìm skill theo phương pháp, giai đoạn, ngôn ngữ, giấy phép.",
+    tldrAnswer: "Auto-Empirical Research Skills (brycewang-stanford/Auto-Empirical-Research-Skills) là repo mã nguồn mở trên GitHub với 5.530 sao (tính đến 10/12/2026), giấy phép CC-BY-SA-4.0 (LICENSE file; GitHub shows NOASSERTION). Thư viện khoảng 1.151 skill trong 78 bộ sưu tập cho nghiên cứu thực nghiệm khoa học xã hội: suy luận nhân quả, kinh tế lượng (DID, RD, IV, SCM), tổng quan tài liệu, viết và tái lập kết quả.",
+    authorOrg: "Bryce Wang (Stanford)",
+    sourceRepo: "brycewang-stanford/Auto-Empirical-Research-Skills",
+    sourceUrl: "https://github.com/brycewang-stanford/Auto-Empirical-Research-Skills",
+    githubStars: "5,530",
+    githubStarsAsOf: "10/12/2026",
+    license: "CC-BY-SA-4.0 (LICENSE file; GitHub shows NOASSERTION)",
+    primaryTag: "5.5K Stars",
+    tags: [
+      "Econometrics",
+      "Causal Inference",
+      "CC-BY-SA-4.0",
+      "Open Source"
+    ],
+    compatibleAgents: [
+      "Claude Code",
+      "Codex",
+      "Cursor",
+      "Gemini CLI",
+      "GitHub Copilot",
+      "OpenCode"
+    ],
+    formatLabel: "GitHub Repo (SKILL.md)",
+    languageLabel: "Tiếng Trung / English / Tiếng Nhật / Tiếng Hàn",
+    isRecommended: false,
+    isMakeInVNE: false,
+    isAcademicEEAT: true,
+    adviceStudent: "Nghiên cứu sinh kinh tế nên bắt đầu từ skill router ở thư mục gốc rồi chọn đúng bộ phương pháp.",
+    benefitNote: "Mở khóa bằng 10 VNE Points để nhận link repo gốc trên GitHub và prompt mẫu.",
+    useCases: [
+      "Thiết kế mô hình DID hoặc hồi quy gián đoạn cho luận án kinh tế.",
+      "Tái lập kết quả bài báo kinh tế lượng bằng Python.",
+      "Tìm skill phù hợp từng giai đoạn nghiên cứu."
+    ],
+    pros: [
+      "Rất hợp với nghiên cứu kinh tế và chính sách.",
+      "Không cần phần mềm thống kê thương mại."
+    ],
+    limits: [
+      "Nhiều bộ sưu tập là bản chụp từ repo khác và giữ giấy phép riêng của tác giả gốc; phải kiểm tra giấy phép từng bộ trước khi dùng.",
+      "VNEconomics chưa cài đặt và kiểm thử skill này; mô tả tóm tắt theo README của tác giả."
+    ],
+    steps: [
+      "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+      "Đọc README của repo `brycewang-stanford/Auto-Empirical-Research-Skills` để chọn cách cài phù hợp với agent bạn đang dùng.",
+      "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+      "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+    ],
+    faqs: [
+      {
+        q: "Auto-Empirical Research Skills dùng giấy phép gì, có được dùng thương mại không?",
+        a: "Repo ghi giấy phép CC BY-SA 4.0 trong file LICENSE (GitHub hiển thị NOASSERTION): được dùng, chia sẻ, sửa đổi và dùng thương mại, nhưng phải ghi công tác giả và bản phái sinh phải giữ cùng giấy phép."
+      },
+      {
+        q: "VNEconomics đã kiểm thử Auto-Empirical Research Skills chưa?",
+        a: "Chưa. Thông tin trên trang tóm tắt theo README của repo brycewang-stanford/Auto-Empirical-Research-Skills và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+      }
+    ],
+    samplePrompt: "Use the AERS router to plan a difference-in-differences study of [POLICY] on [OUTCOME]: data needs, assumptions, robustness checks."
+  },
+  {
+    slug: "anti-defensive-writing",
+    title: "Anti-Defensive Writing: Bỏ lối viết phòng thủ trong bài báo khoa học",
+    categorySlug: "nckh-luan-an",
+    categoryName: "NCKH & Luận án Tiến sĩ (Q1)",
+    costType: "opensource",
+    pointsCost: 10,
+    difficulty: "Cơ bản",
+    shortDesc: "Skill nhẹ, không phụ thuộc, sửa lối viết \"tự kiểm điểm\" khi nhờ AI trau chuốt bài báo: bỏ các câu tự hạ thấp kết quả, sắp lập luận theo vấn đề, khoảng trống, đề xuất, bằng chứng.",
+    summary: "Có bản skill tiếng Trung và tiếng Anh; README có bảng so sánh trước và sau.",
+    tldrAnswer: "Anti-Defensive Writing (Adkid-Zephyr/anti-defensive-writing-Skill) là repo mã nguồn mở trên GitHub với 7.976 sao (tính đến 10/12/2026), giấy phép MIT. Skill nhẹ, không phụ thuộc, sửa lối viết \"tự kiểm điểm\" khi nhờ AI trau chuốt bài báo: bỏ các câu tự hạ thấp kết quả, sắp lập luận theo vấn đề, khoảng trống, đề xuất, bằng chứng.",
+    authorOrg: "Adkid-Zephyr",
+    sourceRepo: "Adkid-Zephyr/anti-defensive-writing-Skill",
+    sourceUrl: "https://github.com/Adkid-Zephyr/anti-defensive-writing-Skill",
+    githubStars: "7,976",
+    githubStarsAsOf: "10/12/2026",
+    license: "MIT",
+    primaryTag: "8.0K Stars",
+    tags: [
+      "Academic Writing",
+      "Paper Revision",
+      "MIT",
+      "Open Source"
+    ],
+    compatibleAgents: [
+      "Claude Code",
+      "Codex"
+    ],
+    formatLabel: "GitHub Repo (SKILL.md)",
+    languageLabel: "Tiếng Trung / English",
+    isRecommended: false,
+    isMakeInVNE: false,
+    isAcademicEEAT: true,
+    adviceStudent: "Dùng cho bản nháp, sau đó tự rà lại để giữ phần hạn chế cần thiết.",
+    benefitNote: "Mở khóa bằng 10 VNE Points để nhận link repo gốc trên GitHub và prompt mẫu.",
+    useCases: [
+      "Sửa phần thảo luận và kết luận đang viết quá dè dặt.",
+      "Sắp lại cấu trúc phần giới thiệu.",
+      "Gắn mỗi thí nghiệm với một luận điểm cụ thể."
+    ],
+    pros: [
+      "Rất nhẹ, chỉ là văn bản.",
+      "Có bản tiếng Anh dùng ngay."
+    ],
+    limits: [
+      "Nguyên tắc \"chỉ nói điểm mạnh\" có thể đi quá đà; phần hạn chế của nghiên cứu vẫn phải trình bày trung thực theo yêu cầu tạp chí.",
+      "VNEconomics chưa cài đặt và kiểm thử skill này; mô tả tóm tắt theo README của tác giả."
+    ],
+    steps: [
+      "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+      "Đọc README của repo `Adkid-Zephyr/anti-defensive-writing-Skill` để chọn cách cài phù hợp với agent bạn đang dùng.",
+      "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+      "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+    ],
+    faqs: [
+      {
+        q: "Anti-Defensive Writing dùng giấy phép gì, có được dùng thương mại không?",
+        a: "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+      },
+      {
+        q: "VNEconomics đã kiểm thử Anti-Defensive Writing chưa?",
+        a: "Chưa. Thông tin trên trang tóm tắt theo README của repo Adkid-Zephyr/anti-defensive-writing-Skill và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+      }
+    ],
+    samplePrompt: "Use anti-defensive-writing-en to revise this introduction. Keep the limitations section factual: [PASTE]"
+  },
+  {
+    slug: "best-paper-writing-skill",
+    title: "Best-Paper-Writing-Skill: Viết bản nháp bài báo theo cách của bài đạt giải",
+    categorySlug: "nckh-luan-an",
+    categoryName: "NCKH & Luận án Tiến sĩ (Q1)",
+    costType: "opensource",
+    pointsCost: 10,
+    difficulty: "Trung bình",
+    shortDesc: "Skill chưng cất cách viết từ tóm tắt và phần giới thiệu của 60 bài đạt giải tại CVPR, ICCV, NeurIPS; giúp viết tiêu đề, tóm tắt, giới thiệu, phương pháp, thí nghiệm và hình minh họa.",
+    summary: "Có bộ kiểm tra văn bản đi kèm; README ghi số liệu thử nghiệm của tác giả trên một ví dụ.",
+    tldrAnswer: "Best-Paper-Writing-Skill (gulucaptain/Best-Paper-Writing-Skill) là repo mã nguồn mở trên GitHub với 1.610 sao (tính đến 10/12/2026), giấy phép CC-BY-4.0 (LICENSE file; GitHub shows NOASSERTION). Skill chưng cất cách viết từ tóm tắt và phần giới thiệu của 60 bài đạt giải tại CVPR, ICCV, NeurIPS; giúp viết tiêu đề, tóm tắt, giới thiệu, phương pháp, thí nghiệm và hình minh họa.",
+    authorOrg: "gulucaptain",
+    sourceRepo: "gulucaptain/Best-Paper-Writing-Skill",
+    sourceUrl: "https://github.com/gulucaptain/Best-Paper-Writing-Skill",
+    githubStars: "1,610",
+    githubStarsAsOf: "10/12/2026",
+    license: "CC-BY-4.0 (LICENSE file; GitHub shows NOASSERTION)",
+    primaryTag: "1.6K Stars",
+    tags: [
+      "Paper Writing",
+      "Abstract",
+      "CC-BY-4.0",
+      "Open Source"
+    ],
+    compatibleAgents: [
+      "Claude Code",
+      "Codex",
+      "Gemini CLI"
+    ],
+    formatLabel: "GitHub Repo (SKILL.md)",
+    languageLabel: "English / Tiếng Trung",
+    isRecommended: false,
+    isMakeInVNE: false,
+    isAcademicEEAT: true,
+    adviceStudent: "Đưa ý chính của nghiên cứu vào, rồi tự kiểm tra từng con số trong bản nháp.",
+    benefitNote: "Mở khóa bằng 10 VNE Points để nhận link repo gốc trên GitHub và prompt mẫu.",
+    useCases: [
+      "Viết lại tóm tắt nêu rõ đóng góp thay vì chữ \"novel\".",
+      "Soạn phần giới thiệu nêu khoảng trống cụ thể.",
+      "Kiểm tra bản nháp bằng checker đi kèm."
+    ],
+    pros: [
+      "Dựa trên mẫu bài đạt giải thật.",
+      "Có checker phát hiện lối viết mơ hồ."
+    ],
+    limits: [
+      "Mẫu thiên về thị giác máy tính và học máy; ngành kinh tế, xã hội cần điều chỉnh. GitHub hiển thị NOASSERTION, file LICENSE ghi CC BY 4.0.",
+      "VNEconomics chưa cài đặt và kiểm thử skill này; mô tả tóm tắt theo README của tác giả."
+    ],
+    steps: [
+      "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+      "Đọc README của repo `gulucaptain/Best-Paper-Writing-Skill` để chọn cách cài phù hợp với agent bạn đang dùng.",
+      "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+      "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+    ],
+    faqs: [
+      {
+        q: "Best-Paper-Writing-Skill dùng giấy phép gì, có được dùng thương mại không?",
+        a: "Repo dùng giấy phép CC-BY-4.0: được dùng, chia sẻ, sửa đổi và dùng thương mại, nhưng phải ghi công tác giả và dẫn link giấy phép."
+      },
+      {
+        q: "VNEconomics đã kiểm thử Best-Paper-Writing-Skill chưa?",
+        a: "Chưa. Thông tin trên trang tóm tắt theo README của repo gulucaptain/Best-Paper-Writing-Skill và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+      }
+    ],
+    samplePrompt: "Use Best-Paper-Writing-Skill to write the title, abstract and introduction from these key points: [POINTS]"
+  },
+  {
+    slug: "labrat-ml-research",
+    title: "Lab Rat: 11 skill giúp agent làm nghiên cứu học máy cẩn thận",
+    categorySlug: "nckh-luan-an",
+    categoryName: "NCKH & Luận án Tiến sĩ (Q1)",
+    costType: "opensource",
+    pointsCost: 10,
+    difficulty: "Nâng cao",
+    shortDesc: "11 skill dạy agent làm việc như nhà nghiên cứu học máy cẩn thận: tái lập bài báo, chạy và so sánh thí nghiệm cùng điều kiện, kiểm chứng từng khẳng định trước khi tốn tài nguyên tính toán.",
+    summary: "Tác giả là tiến sĩ AI; README ghi các quy tắc rút ra từ lỗi thật trong hơn 2.200 phiên Claude Code và Codex. Trước đây có tên phd-skills.",
+    tldrAnswer: "Lab Rat (fcakyon/labrat) là repo mã nguồn mở trên GitHub với 500 sao (tính đến 10/12/2026), giấy phép MIT. 11 skill dạy agent làm việc như nhà nghiên cứu học máy cẩn thận: tái lập bài báo, chạy và so sánh thí nghiệm cùng điều kiện, kiểm chứng từng khẳng định trước khi tốn tài nguyên tính toán.",
+    authorOrg: "Fatih Cagatay Akyon",
+    sourceRepo: "fcakyon/labrat",
+    sourceUrl: "https://github.com/fcakyon/labrat",
+    githubStars: "500",
+    githubStarsAsOf: "10/12/2026",
+    license: "MIT",
+    primaryTag: "500 Stars",
+    tags: [
+      "ML Research",
+      "Reproducibility",
+      "MIT",
+      "Open Source"
+    ],
+    compatibleAgents: [
+      "Claude Code",
+      "Codex",
+      "Cursor",
+      "Antigravity"
+    ],
+    formatLabel: "GitHub Repo (SKILL.md)",
+    languageLabel: "English",
+    isRecommended: false,
+    isMakeInVNE: false,
+    isAcademicEEAT: true,
+    adviceStudent: "Hợp với nhóm nghiên cứu có chạy thí nghiệm GPU.",
+    benefitNote: "Mở khóa bằng 10 VNE Points để nhận link repo gốc trên GitHub và prompt mẫu.",
+    useCases: [
+      "Tái lập kết quả một bài báo học máy.",
+      "So sánh các lần huấn luyện công bằng.",
+      "Rà soát khẳng định trong bài trước khi nộp."
+    ],
+    pros: [
+      "Quy tắc an toàn dựa trên lỗi thực tế.",
+      "Hỗ trợ nhiều agent."
+    ],
+    limits: [
+      "Phần tìm bài cần cài thêm Paper Search CLI; phản biện nghiên cứu và thông báo chỉ chạy trong Claude Code.",
+      "VNEconomics chưa cài đặt và kiểm thử skill này; mô tả tóm tắt theo README của tác giả."
+    ],
+    steps: [
+      "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+      "Đọc README của repo `fcakyon/labrat` để chọn cách cài phù hợp với agent bạn đang dùng.",
+      "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+      "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+    ],
+    faqs: [
+      {
+        q: "Lab Rat dùng giấy phép gì, có được dùng thương mại không?",
+        a: "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+      },
+      {
+        q: "VNEconomics đã kiểm thử Lab Rat chưa?",
+        a: "Chưa. Thông tin trên trang tóm tắt theo README của repo fcakyon/labrat và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+      }
+    ],
+    samplePrompt: "Use Lab Rat to plan a reproduction of [PAPER]: list the reference config, metrics, and checks before launching any run."
+  },
+  {
+    slug: "humanities-writing-companion",
+    title: "Humanities Writing Companion: Trợ lý viết bài nghị luận dài cho khoa học nhân văn",
+    categorySlug: "nckh-luan-an",
+    categoryName: "NCKH & Luận án Tiến sĩ (Q1)",
+    costType: "opensource",
+    pointsCost: 10,
+    difficulty: "Trung bình",
+    shortDesc: "Skill cho học giả nhân văn có sản phẩm chính là bài nghị luận dài: sử học, triết học, văn học, nghiên cứu văn hóa, lịch sử nghệ thuật, tôn giáo học.",
+    summary: "Có 11 chế độ theo mô tả repo, từ nghiên cứu kiểu Socratic tới viết và sửa; có wiki và skill tiếng Anh lẫn tiếng Trung.",
+    tldrAnswer: "Humanities Writing Companion (tizzy916/humanities-writing-companion) là repo mã nguồn mở trên GitHub với 523 sao (tính đến 10/12/2026), giấy phép CC-BY-NC-4.0 (LICENSE file; GitHub shows NOASSERTION). Skill cho học giả nhân văn có sản phẩm chính là bài nghị luận dài: sử học, triết học, văn học, nghiên cứu văn hóa, lịch sử nghệ thuật, tôn giáo học.",
+    authorOrg: "tizzy916",
+    sourceRepo: "tizzy916/humanities-writing-companion",
+    sourceUrl: "https://github.com/tizzy916/humanities-writing-companion",
+    githubStars: "523",
+    githubStarsAsOf: "10/12/2026",
+    license: "CC-BY-NC-4.0 (LICENSE file; GitHub shows NOASSERTION)",
+    primaryTag: "523 Stars",
+    tags: [
+      "Humanities",
+      "Long-form Writing",
+      "CC-BY-NC-4.0",
+      "Open Source"
+    ],
+    compatibleAgents: [
+      "Agent Skills (SKILL.md)"
+    ],
+    formatLabel: "GitHub Repo (SKILL.md)",
+    languageLabel: "English / Tiếng Trung",
+    isRecommended: false,
+    isMakeInVNE: false,
+    isAcademicEEAT: true,
+    adviceStudent: "Dùng để phản biện lập luận, không để AI viết thay luận văn.",
+    benefitNote: "Mở khóa bằng 10 VNE Points để nhận link repo gốc trên GitHub và prompt mẫu.",
+    useCases: [
+      "Phát triển luận điểm cho bài nghiên cứu văn hóa, lịch sử.",
+      "Rà cấu trúc lập luận của chương luận văn.",
+      "Luyện cách đặt câu hỏi nghiên cứu."
+    ],
+    pros: [
+      "Hiếm skill tập trung vào khoa học nhân văn.",
+      "Có chế độ hỏi đáp Socratic."
+    ],
+    limits: [
+      "Giấy phép CC BY-NC 4.0 (file LICENSE; GitHub hiển thị NOASSERTION): cấm dùng thương mại.",
+      "VNEconomics chưa cài đặt và kiểm thử skill này; mô tả tóm tắt theo README của tác giả."
+    ],
+    steps: [
+      "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+      "Đọc README của repo `tizzy916/humanities-writing-companion` để chọn cách cài phù hợp với agent bạn đang dùng.",
+      "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+      "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+    ],
+    faqs: [
+      {
+        q: "Humanities Writing Companion dùng giấy phép gì, có được dùng thương mại không?",
+        a: "Repo ghi giấy phép CC BY-NC 4.0 trong file LICENSE (GitHub hiển thị NOASSERTION): được dùng cho học tập và mục đích phi thương mại, phải ghi công tác giả; cấm dùng thương mại."
+      },
+      {
+        q: "VNEconomics đã kiểm thử Humanities Writing Companion chưa?",
+        a: "Chưa. Thông tin trên trang tóm tắt theo README của repo tizzy916/humanities-writing-companion và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+      }
+    ],
+    samplePrompt: "Use the Socratic mode to question my thesis statement and point out weak links in the argument: [THESIS]"
+  },
+  {
+    slug: "education-agent-skills",
+    title: "Education Agent Skills: 165 skill giảng dạy dựa trên khoa học học tập",
+    categorySlug: "khoa-luan-giang-day",
+    categoryName: "Khóa luận & Giảng dạy ĐH",
+    costType: "opensource",
+    pointsCost: 10,
+    difficulty: "Cơ bản",
+    shortDesc: "Thư viện 165 skill giáo dục trong 20 lĩnh vực: thiết kế bài giảng, đánh giá, hòa nhập, năng lực AI, phát triển chuyên môn; có plugin educator-toolkit và bộ 13 skill riêng cho học sinh tự học.",
+    summary: "README ghi chạy cục bộ trên tài khoản AI của bạn, không có máy chủ ngoài, không thu thập dữ liệu học sinh; có rào chắn bác bỏ các quan niệm giả khoa học như phong cách học VAK.",
+    tldrAnswer: "Education Agent Skills (GarethManning/education-agent-skills) là repo mã nguồn mở trên GitHub với 1.121 sao (tính đến 10/12/2026), giấy phép CC-BY-SA-4.0 (LICENSE file; GitHub shows NOASSERTION). Thư viện 165 skill giáo dục trong 20 lĩnh vực: thiết kế bài giảng, đánh giá, hòa nhập, năng lực AI, phát triển chuyên môn; có plugin educator-toolkit và bộ 13 skill riêng cho học sinh tự học.",
+    authorOrg: "Gareth Manning",
+    sourceRepo: "GarethManning/education-agent-skills",
+    sourceUrl: "https://github.com/GarethManning/education-agent-skills",
+    githubStars: "1,121",
+    githubStarsAsOf: "10/12/2026",
+    license: "CC-BY-SA-4.0 (LICENSE file; GitHub shows NOASSERTION)",
+    primaryTag: "1.1K Stars",
+    tags: [
+      "Teaching",
+      "Curriculum Design",
+      "CC-BY-SA-4.0",
+      "Open Source"
+    ],
+    compatibleAgents: [
+      "Claude",
+      "Codex",
+      "Antigravity",
+      "Hermes"
+    ],
+    formatLabel: "GitHub Repo (SKILL.md)",
+    languageLabel: "English",
+    isRecommended: false,
+    isMakeInVNE: false,
+    isAcademicEEAT: false,
+    adviceStudent: "Giảng viên nên cài educator-toolkit trước, chỉ nạp skill khi cần.",
+    benefitNote: "Mở khóa bằng 10 VNE Points để nhận link repo gốc trên GitHub và prompt mẫu.",
+    useCases: [
+      "Soạn giáo án và hoạt động lớp học có cơ sở khoa học.",
+      "Thiết kế rubric và câu hỏi đánh giá.",
+      "Bồi dưỡng giảng viên về năng lực AI trong dạy học."
+    ],
+    pros: [
+      "Rất rộng, bám khoa học học tập.",
+      "Có rào chắn chống giả khoa học."
+    ],
+    limits: [
+      "Ví dụ theo bối cảnh giáo dục phương Tây; giấy phép CC BY-SA 4.0 yêu cầu bản phái sinh giữ cùng giấy phép.",
+      "VNEconomics chưa cài đặt và kiểm thử skill này; mô tả tóm tắt theo README của tác giả."
+    ],
+    steps: [
+      "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+      "Đọc README của repo `GarethManning/education-agent-skills` để chọn cách cài phù hợp với agent bạn đang dùng.",
+      "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+      "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+    ],
+    faqs: [
+      {
+        q: "Education Agent Skills dùng giấy phép gì, có được dùng thương mại không?",
+        a: "Repo ghi giấy phép CC BY-SA 4.0 trong file LICENSE (GitHub hiển thị NOASSERTION): được dùng, chia sẻ, sửa đổi và dùng thương mại, nhưng phải ghi công tác giả và bản phái sinh phải giữ cùng giấy phép."
+      },
+      {
+        q: "VNEconomics đã kiểm thử Education Agent Skills chưa?",
+        a: "Chưa. Thông tin trên trang tóm tắt theo README của repo GarethManning/education-agent-skills và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+      }
+    ],
+    samplePrompt: "Use educator-toolkit to design a 90-minute university lesson on [TOPIC] with worked examples, retrieval practice and an exit ticket."
+  },
+  {
+    slug: "tutor-skills-obsidian",
+    title: "Tutor Skills: Biến tài liệu thành sổ học Obsidian và kiểm tra kiến thức",
+    categorySlug: "khoa-luan-giang-day",
+    categoryName: "Khóa luận & Giảng dạy ĐH",
+    costType: "opensource",
+    pointsCost: 10,
+    difficulty: "Cơ bản",
+    shortDesc: "Hai skill: tutor-setup biến PDF, Markdown, HTML, EPUB hoặc mã nguồn thành sổ học Obsidian có ghi chú liên kết và câu hỏi luyện tập; tutor ra 4 câu mỗi vòng, chấm điểm và theo dõi tiến độ theo khái niệm.",
+    summary: "Khép kín vòng từ tài liệu tới hiểu bài, theo README.",
+    tldrAnswer: "Tutor Skills (bevibing/tutor-skills) là repo mã nguồn mở trên GitHub với 1.455 sao (tính đến 10/12/2026), giấy phép MIT. Hai skill: tutor-setup biến PDF, Markdown, HTML, EPUB hoặc mã nguồn thành sổ học Obsidian có ghi chú liên kết và câu hỏi luyện tập; tutor ra 4 câu mỗi vòng, chấm điểm và theo dõi tiến độ theo khái niệm.",
+    authorOrg: "bevibing",
+    sourceRepo: "bevibing/tutor-skills",
+    sourceUrl: "https://github.com/bevibing/tutor-skills",
+    githubStars: "1,455",
+    githubStarsAsOf: "10/12/2026",
+    license: "MIT",
+    primaryTag: "1.5K Stars",
+    tags: [
+      "Study Vault",
+      "Obsidian",
+      "MIT",
+      "Open Source"
+    ],
+    compatibleAgents: [
+      "Claude Code",
+      "Cursor"
+    ],
+    formatLabel: "GitHub Repo (SKILL.md)",
+    languageLabel: "English",
+    isRecommended: false,
+    isMakeInVNE: false,
+    isAcademicEEAT: false,
+    adviceStudent: "Thử với một chương giáo trình trước khi làm cả môn.",
+    benefitNote: "Mở khóa bằng 10 VNE Points để nhận link repo gốc trên GitHub và prompt mẫu.",
+    useCases: [
+      "Sinh viên ôn thi từ giáo trình PDF.",
+      "Giảng viên tạo bộ câu hỏi luyện tập theo chương.",
+      "Học một codebase mới."
+    ],
+    pros: [
+      "Có theo dõi tiến độ theo khái niệm.",
+      "Dữ liệu nằm trong sổ Obsidian của bạn."
+    ],
+    limits: [
+      "Cần dùng Obsidian để xem sổ học; khoảng 9 tháng chưa cập nhật.",
+      "VNEconomics chưa cài đặt và kiểm thử skill này; mô tả tóm tắt theo README của tác giả."
+    ],
+    steps: [
+      "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+      "Đọc README của repo `bevibing/tutor-skills` để chọn cách cài phù hợp với agent bạn đang dùng.",
+      "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+      "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+    ],
+    faqs: [
+      {
+        q: "Tutor Skills dùng giấy phép gì, có được dùng thương mại không?",
+        a: "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+      },
+      {
+        q: "VNEconomics đã kiểm thử Tutor Skills chưa?",
+        a: "Chưa. Thông tin trên trang tóm tắt theo README của repo bevibing/tutor-skills và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+      }
+    ],
+    samplePrompt: "/tutor-setup on this chapter PDF, then /tutor to quiz me on the three weakest concepts."
+  },
+  {
+    slug: "teacher-to-skills",
+    title: "Teacher-to-Skills: Chưng cất cách dạy của giảng viên thành gia sư AI có nguồn dẫn",
+    categorySlug: "khoa-luan-giang-day",
+    categoryName: "Khóa luận & Giảng dạy ĐH",
+    costType: "opensource",
+    pointsCost: 10,
+    difficulty: "Trung bình",
+    shortDesc: "Đưa vào bài giảng, sách, ghi âm, tài liệu phát tay và nhận xét của giảng viên; skill rút ra cách nhìn vấn đề, tiêu chí đánh giá và cách sửa lỗi, rồi đóng gói thành gia sư AI có dẫn nguồn.",
+    summary: "Gia sư ra bài cho bạn làm trước, sửa theo tiêu chuẩn của giảng viên và nhớ lỗi để ôn lại; README nói rõ không nhân bản tính cách giảng viên và đánh dấu chỗ thiếu bằng chứng.",
+    tldrAnswer: "Teacher-to-Skills (JuneYaooo/teacher-to-skills) là repo mã nguồn mở trên GitHub với 498 sao (tính đến 10/12/2026), giấy phép Apache-2.0. Đưa vào bài giảng, sách, ghi âm, tài liệu phát tay và nhận xét của giảng viên; skill rút ra cách nhìn vấn đề, tiêu chí đánh giá và cách sửa lỗi, rồi đóng gói thành gia sư AI có dẫn nguồn.",
+    authorOrg: "JuneYaooo",
+    sourceRepo: "JuneYaooo/teacher-to-skills",
+    sourceUrl: "https://github.com/JuneYaooo/teacher-to-skills",
+    githubStars: "498",
+    githubStarsAsOf: "10/12/2026",
+    license: "Apache-2.0",
+    primaryTag: "498 Stars",
+    tags: [
+      "Tutoring",
+      "Course Distillation",
+      "Apache-2.0",
+      "Open Source"
+    ],
+    compatibleAgents: [
+      "Claude Code",
+      "Codex",
+      "OpenClaw"
+    ],
+    formatLabel: "GitHub Repo (SKILL.md)",
+    languageLabel: "Tiếng Trung / English",
+    isRecommended: false,
+    isMakeInVNE: false,
+    isAcademicEEAT: false,
+    adviceStudent: "Giảng viên có thể thử với tài liệu môn mình dạy.",
+    benefitNote: "Mở khóa bằng 10 VNE Points để nhận link repo gốc trên GitHub và prompt mẫu.",
+    useCases: [
+      "Biến bài giảng của chính mình thành gia sư cho sinh viên.",
+      "Học theo phương pháp của một chuyên gia qua tài liệu của họ.",
+      "Ôn tập có phản hồi theo tiêu chí môn học."
+    ],
+    pros: [
+      "Khẳng định quan trọng có dẫn về nguồn gốc.",
+      "Không bịa thêm ý của giảng viên."
+    ],
+    limits: [
+      "Chỉ dùng tài liệu bạn có quyền sử dụng; cần sự đồng ý của giảng viên nếu chưng cất bài giảng của người khác.",
+      "VNEconomics chưa cài đặt và kiểm thử skill này; mô tả tóm tắt theo README của tác giả."
+    ],
+    steps: [
+      "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+      "Đọc README của repo `JuneYaooo/teacher-to-skills` để chọn cách cài phù hợp với agent bạn đang dùng.",
+      "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+      "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+    ],
+    faqs: [
+      {
+        q: "Teacher-to-Skills dùng giấy phép gì, có được dùng thương mại không?",
+        a: "Repo dùng giấy phép Apache-2.0, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+      },
+      {
+        q: "VNEconomics đã kiểm thử Teacher-to-Skills chưa?",
+        a: "Chưa. Thông tin trên trang tóm tắt theo README của repo JuneYaooo/teacher-to-skills và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+      }
+    ],
+    samplePrompt: "Distill my lecture notes in this folder into a tutor skill, then quiz me on the first concept: [FOLDER]"
+  },
+  {
+    slug: "math-modeling-skills",
+    title: "Math Modeling Skills: Trọn bộ công cụ thi mô hình hóa toán học",
+    categorySlug: "khoa-luan-giang-day",
+    categoryName: "Khóa luận & Giảng dạy ĐH",
+    costType: "opensource",
+    pointsCost: 10,
+    difficulty: "Nâng cao",
+    shortDesc: "Hai skill cho thi mô hình hóa toán học CUMCM (Trung Quốc) và MCM/ICM (Mỹ): solver phân tích đề, tìm tài liệu, chọn mô hình, sinh mã; paper hướng dẫn viết và trình bày bài.",
+    summary: "README ghi quy tắc rút từ hơn 150 bài đạt giải giai đoạn 2018 đến 2025, có 22 mẫu Python và 7 mẫu MATLAB.",
+    tldrAnswer: "Math Modeling Skills (Lupynow/math-modeling-skills) là repo mã nguồn mở trên GitHub với 467 sao (tính đến 10/12/2026), giấy phép MIT. Hai skill cho thi mô hình hóa toán học CUMCM (Trung Quốc) và MCM/ICM (Mỹ): solver phân tích đề, tìm tài liệu, chọn mô hình, sinh mã; paper hướng dẫn viết và trình bày bài.",
+    authorOrg: "Lupynow",
+    sourceRepo: "Lupynow/math-modeling-skills",
+    sourceUrl: "https://github.com/Lupynow/math-modeling-skills",
+    githubStars: "467",
+    githubStarsAsOf: "10/12/2026",
+    license: "MIT",
+    primaryTag: "467 Stars",
+    tags: [
+      "Math Modeling",
+      "MCM/ICM",
+      "MIT",
+      "Open Source"
+    ],
+    compatibleAgents: [
+      "Claude Code"
+    ],
+    formatLabel: "GitHub Repo (SKILL.md)",
+    languageLabel: "Tiếng Trung",
+    isRecommended: false,
+    isMakeInVNE: false,
+    isAcademicEEAT: false,
+    adviceStudent: "Dùng để luyện tập và học phương pháp, kiểm tra quy định về AI trước khi dùng trong kỳ thi thật.",
+    benefitNote: "Mở khóa bằng 10 VNE Points để nhận link repo gốc trên GitHub và prompt mẫu.",
+    useCases: [
+      "Đội sinh viên luyện thi MCM/ICM.",
+      "Giảng viên dạy môn mô hình hóa, tối ưu.",
+      "Tham khảo cấu trúc bài báo mô hình hóa."
+    ],
+    pros: [
+      "Có mẫu mã chạy được.",
+      "Bám bài đạt giải thật."
+    ],
+    limits: [
+      "README và skill bằng tiếng Trung; quy định thi có thể cấm hoặc hạn chế dùng AI, cần đọc kỹ luật thi.",
+      "VNEconomics chưa cài đặt và kiểm thử skill này; mô tả tóm tắt theo README của tác giả."
+    ],
+    steps: [
+      "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+      "Đọc README của repo `Lupynow/math-modeling-skills` để chọn cách cài phù hợp với agent bạn đang dùng.",
+      "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+      "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+    ],
+    faqs: [
+      {
+        q: "Math Modeling Skills dùng giấy phép gì, có được dùng thương mại không?",
+        a: "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+      },
+      {
+        q: "VNEconomics đã kiểm thử Math Modeling Skills chưa?",
+        a: "Chưa. Thông tin trên trang tóm tắt theo README của repo Lupynow/math-modeling-skills và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+      }
+    ],
+    samplePrompt: "Use math-modeling-solver to break down this problem, identify its type and recommend models: [PROBLEM]"
+  },
+  {
+    slug: "visualize-interactive-lessons",
+    title: "Visualize: Biến một câu hỏi thành bài học trực quan tương tác",
+    categorySlug: "khoa-luan-giang-day",
+    categoryName: "Khóa luận & Giảng dạy ĐH",
+    costType: "opensource",
+    pointsCost: 10,
+    difficulty: "Trung bình",
+    shortDesc: "Gõ yêu cầu như \"giải thích động cơ V6 hoạt động thế nào\", skill tạo một file HTML chạy offline với mô hình 3D xoay được hoặc bảng điều khiển 2D cho thuật toán, có thuyết minh giọng đọc và thanh trượt thử biến thể.",
+    summary: "README mô tả mô hình mô phỏng được kiểm tra trong Chrome không giao diện và có hai bước rà soát độc lập.",
+    tldrAnswer: "Visualize (Aaryan1524/Visualize) là repo mã nguồn mở trên GitHub với 1.527 sao (tính đến 10/12/2026), giấy phép MIT. Gõ yêu cầu như \"giải thích động cơ V6 hoạt động thế nào\", skill tạo một file HTML chạy offline với mô hình 3D xoay được hoặc bảng điều khiển 2D cho thuật toán, có thuyết minh giọng đọc và thanh trượt thử biến thể.",
+    authorOrg: "Aaryan",
+    sourceRepo: "Aaryan1524/Visualize",
+    sourceUrl: "https://github.com/Aaryan1524/Visualize",
+    githubStars: "1,527",
+    githubStarsAsOf: "10/12/2026",
+    license: "MIT",
+    primaryTag: "1.5K Stars",
+    tags: [
+      "Interactive Lessons",
+      "3D Visualization",
+      "MIT",
+      "Open Source"
+    ],
+    compatibleAgents: [
+      "Claude Code",
+      "Codex",
+      "Antigravity"
+    ],
+    formatLabel: "GitHub Repo (SKILL.md)",
+    languageLabel: "English",
+    isRecommended: false,
+    isMakeInVNE: false,
+    isAcademicEEAT: false,
+    adviceStudent: "Thử với một khái niệm quen thuộc để đánh giá độ chính xác trước.",
+    benefitNote: "Mở khóa bằng 10 VNE Points để nhận link repo gốc trên GitHub và prompt mẫu.",
+    useCases: [
+      "Giảng viên làm minh họa cơ chế cho bài giảng.",
+      "Giải thích thuật toán hoặc hệ thống bằng hình động.",
+      "Sinh viên tự học khái niệm khó."
+    ],
+    pros: [
+      "Kết quả là một file HTML chạy offline.",
+      "Có giọng đọc và thanh tùy chỉnh."
+    ],
+    limits: [
+      "Cần chạy npm install sau khi tải; chất lượng phụ thuộc vào độ chính xác mô phỏng, nên kiểm tra kiến thức trước khi dạy.",
+      "VNEconomics chưa cài đặt và kiểm thử skill này; mô tả tóm tắt theo README của tác giả."
+    ],
+    steps: [
+      "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+      "Đọc README của repo `Aaryan1524/Visualize` để chọn cách cài phù hợp với agent bạn đang dùng.",
+      "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+      "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+    ],
+    faqs: [
+      {
+        q: "Visualize dùng giấy phép gì, có được dùng thương mại không?",
+        a: "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+      },
+      {
+        q: "VNEconomics đã kiểm thử Visualize chưa?",
+        a: "Chưa. Thông tin trên trang tóm tắt theo README của repo Aaryan1524/Visualize và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+      }
+    ],
+    samplePrompt: "/visualize explain how [CONCEPT] works for first-year university students"
+  },
+  {
+    slug: "eli5-explainer",
+    title: "ELI5: Giải thích mọi thứ theo đúng người nghe",
+    categorySlug: "khoa-luan-giang-day",
+    categoryName: "Khóa luận & Giảng dạy ĐH",
+    costType: "opensource",
+    pointsCost: 10,
+    difficulty: "Cơ bản",
+    shortDesc: "Skill tự nhận biết người nghe trong yêu cầu (trẻ em, học sinh, quản lý, kỹ sư, phụ huynh) rồi chỉnh từ vựng, phép so sánh và giọng điệu cho phù hợp.",
+    summary: "README có các ví dụ như giải thích chỉ mục cơ sở dữ liệu, xung đột git merge cho từng đối tượng.",
+    tldrAnswer: "ELI5 (DreambigOu/ELI5) là repo mã nguồn mở trên GitHub với 2.289 sao (tính đến 10/12/2026), giấy phép MIT. Skill tự nhận biết người nghe trong yêu cầu (trẻ em, học sinh, quản lý, kỹ sư, phụ huynh) rồi chỉnh từ vựng, phép so sánh và giọng điệu cho phù hợp.",
+    authorOrg: "DreambigOu (Andrew Ou)",
+    sourceRepo: "DreambigOu/ELI5",
+    sourceUrl: "https://github.com/DreambigOu/ELI5",
+    githubStars: "2,289",
+    githubStarsAsOf: "10/12/2026",
+    license: "MIT",
+    primaryTag: "2.3K Stars",
+    tags: [
+      "Explanation",
+      "Audience Adaptation",
+      "MIT",
+      "Open Source"
+    ],
+    compatibleAgents: [
+      "Claude Code"
+    ],
+    formatLabel: "GitHub Repo (SKILL.md)",
+    languageLabel: "English",
+    isRecommended: false,
+    isMakeInVNE: false,
+    isAcademicEEAT: false,
+    adviceStudent: "Nêu rõ đối tượng trong câu lệnh để có kết quả tốt nhất.",
+    benefitNote: "Mở khóa bằng 10 VNE Points để nhận link repo gốc trên GitHub và prompt mẫu.",
+    useCases: [
+      "Giảng viên chuẩn bị cách giải thích cho sinh viên năm nhất.",
+      "Diễn giải kết quả kỹ thuật cho lãnh đạo.",
+      "Viết nội dung phổ biến kiến thức."
+    ],
+    pros: [
+      "Rất đơn giản, dùng ngay.",
+      "Hợp với giảng dạy và truyền thông."
+    ],
+    limits: [
+      "Chỉ ghi hỗ trợ Claude Code; khoảng 9 tháng chưa cập nhật.",
+      "VNEconomics chưa cài đặt và kiểm thử skill này; mô tả tóm tắt theo README của tác giả."
+    ],
+    steps: [
+      "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+      "Đọc README của repo `DreambigOu/ELI5` để chọn cách cài phù hợp với agent bạn đang dùng.",
+      "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+      "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+    ],
+    faqs: [
+      {
+        q: "ELI5 dùng giấy phép gì, có được dùng thương mại không?",
+        a: "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+      },
+      {
+        q: "VNEconomics đã kiểm thử ELI5 chưa?",
+        a: "Chưa. Thông tin trên trang tóm tắt theo README của repo DreambigOu/ELI5 và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+      }
+    ],
+    samplePrompt: "ELI5 [CONCEPT] for a first-year economics student, then again for a department head."
+  },
+  {
+    slug: "socratic-tutor-janestreet",
+    title: "Socratic Tutor (Jane Street): Gia sư nghiêm khắc dạy theo phương pháp Socratic",
+    categorySlug: "khoa-luan-giang-day",
+    categoryName: "Khóa luận & Giảng dạy ĐH",
+    costType: "opensource",
+    pointsCost: 10,
+    difficulty: "Cơ bản",
+    shortDesc: "Skill socratic-tutor biến mô hình thành gia sư cá nhân nghiêm khắc: kiểm tra đầu vào, lập bản đồ kỹ năng mức 0 đến 5, hỏi từng câu một, ôn tập giãn cách và bài đánh giá cuối.",
+    summary: "Do công ty Jane Street xuất từ repo nội bộ; dùng được với agent hỗ trợ SKILL.md hoặc dán vào chatbot thường.",
+    tldrAnswer: "Socratic Tutor (Jane Street) (janestreet/agent_skills) là repo mã nguồn mở trên GitHub với 18.111 sao (tính đến 10/12/2026), giấy phép MIT. Skill socratic-tutor biến mô hình thành gia sư cá nhân nghiêm khắc: kiểm tra đầu vào, lập bản đồ kỹ năng mức 0 đến 5, hỏi từng câu một, ôn tập giãn cách và bài đánh giá cuối.",
+    authorOrg: "Jane Street",
+    sourceRepo: "janestreet/agent_skills",
+    sourceUrl: "https://github.com/janestreet/agent_skills",
+    githubStars: "18,111",
+    githubStarsAsOf: "10/12/2026",
+    license: "MIT",
+    primaryTag: "18.1K Stars",
+    tags: [
+      "Socratic Method",
+      "Tutoring",
+      "MIT",
+      "Open Source"
+    ],
+    compatibleAgents: [
+      "Agent Skills (SKILL.md)"
+    ],
+    formatLabel: "GitHub Repo (SKILL.md)",
+    languageLabel: "English",
+    isRecommended: false,
+    isMakeInVNE: false,
+    isAcademicEEAT: false,
+    adviceStudent: "Nêu mục tiêu học và thời lượng mỗi buổi khi bắt đầu.",
+    benefitNote: "Mở khóa bằng 10 VNE Points để nhận link repo gốc trên GitHub và prompt mẫu.",
+    useCases: [
+      "Tự học một môn mới có lộ trình.",
+      "Giảng viên tham khảo cách đặt câu hỏi gợi mở.",
+      "Ôn thi bằng hỏi đáp từng bước."
+    ],
+    pros: [
+      "Đến từ tổ chức uy tín.",
+      "Dùng được cả với chatbot không có agent."
+    ],
+    limits: [
+      "Hiện repo chỉ có một skill; README không liệt kê agent cụ thể.",
+      "VNEconomics chưa cài đặt và kiểm thử skill này; mô tả tóm tắt theo README của tác giả."
+    ],
+    steps: [
+      "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+      "Đọc README của repo `janestreet/agent_skills` để chọn cách cài phù hợp với agent bạn đang dùng.",
+      "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+      "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+    ],
+    faqs: [
+      {
+        q: "Socratic Tutor (Jane Street) dùng giấy phép gì, có được dùng thương mại không?",
+        a: "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+      },
+      {
+        q: "VNEconomics đã kiểm thử Socratic Tutor (Jane Street) chưa?",
+        a: "Chưa. Thông tin trên trang tóm tắt theo README của repo janestreet/agent_skills và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+      }
+    ],
+    samplePrompt: "Use socratic-tutor to teach me [TOPIC]. Start with the diagnostic and keep each session to 20 minutes."
+  },
+  {
+    slug: "finance-skills-himself65",
+    title: "Finance Skills: Bộ skill phân tích tài chính và thị trường",
+    categorySlug: "kinh-te-tai-chinh",
+    categoryName: "Kinh tế số & Phân tích Tài chính",
+    costType: "opensource",
+    pointsCost: 10,
+    difficulty: "Trung bình",
+    shortDesc: "Khoảng 26 skill phân tích tài chính và giao dịch theo chuẩn Agent Skills, chia thành nhóm plugin như phân tích thị trường và nhà cung cấp dữ liệu.",
+    summary: "Có trang tài liệu và demo riêng; README cảnh báo nội dung chỉ để học tập, không phải lời khuyên đầu tư.",
+    tldrAnswer: "Finance Skills (himself65/finance-skills) là repo mã nguồn mở trên GitHub với 3.662 sao (tính đến 10/12/2026), giấy phép MIT. Khoảng 26 skill phân tích tài chính và giao dịch theo chuẩn Agent Skills, chia thành nhóm plugin như phân tích thị trường và nhà cung cấp dữ liệu.",
+    authorOrg: "Alex Yang (himself65)",
+    sourceRepo: "himself65/finance-skills",
+    sourceUrl: "https://github.com/himself65/finance-skills",
+    githubStars: "3,662",
+    githubStarsAsOf: "10/12/2026",
+    license: "MIT",
+    primaryTag: "3.7K Stars",
+    tags: [
+      "Financial Analysis",
+      "Market Data",
+      "MIT",
+      "Open Source"
+    ],
+    compatibleAgents: [
+      "Claude Code",
+      "Codex",
+      "Cursor"
+    ],
+    formatLabel: "GitHub Repo (SKILL.md)",
+    languageLabel: "English",
+    isRecommended: false,
+    isMakeInVNE: false,
+    isAcademicEEAT: false,
+    adviceStudent: "Dùng cho học tập và nghiên cứu, không ra quyết định đầu tư chỉ dựa vào kết quả AI.",
+    benefitNote: "Mở khóa bằng 10 VNE Points để nhận link repo gốc trên GitHub và prompt mẫu.",
+    useCases: [
+      "Phân tích báo cáo tài chính doanh nghiệp.",
+      "Tổng hợp dữ liệu thị trường cho bài giảng tài chính.",
+      "Thực hành phân tích kỹ thuật trên dữ liệu lịch sử."
+    ],
+    pros: [
+      "Chia nhóm rõ, cài từng nhóm.",
+      "Có cảnh báo rủi ro rõ ràng."
+    ],
+    limits: [
+      "Một số skill cần tài khoản hoặc API của nhà cung cấp dữ liệu; nội dung không phải tư vấn đầu tư.",
+      "VNEconomics chưa cài đặt và kiểm thử skill này; mô tả tóm tắt theo README của tác giả."
+    ],
+    steps: [
+      "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+      "Đọc README của repo `himself65/finance-skills` để chọn cách cài phù hợp với agent bạn đang dùng.",
+      "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+      "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+    ],
+    faqs: [
+      {
+        q: "Finance Skills dùng giấy phép gì, có được dùng thương mại không?",
+        a: "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+      },
+      {
+        q: "VNEconomics đã kiểm thử Finance Skills chưa?",
+        a: "Chưa. Thông tin trên trang tóm tắt theo README của repo himself65/finance-skills và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+      }
+    ],
+    samplePrompt: "Use the market analysis skills to summarize [TICKER]'s last four quarters: revenue, margins, cash flow and key risks. Educational use only."
+  },
+  {
+    slug: "tradermonty-trading-skills",
+    title: "Claude Trading Skills (TraderMonty): Quy trình đầu tư có kỷ luật cho nhà đầu tư cá nhân",
+    categorySlug: "kinh-te-tai-chinh",
+    categoryName: "Kinh tế số & Phân tích Tài chính",
+    costType: "opensource",
+    pointsCost: 10,
+    difficulty: "Trung bình",
+    shortDesc: "Bộ công cụ quy trình cho nhà đầu tư cá nhân ít thời gian: lấy đầu tư dài hạn, ETF, cổ phiếu cổ tức làm lõi, giao dịch swing có kỷ luật làm vệ tinh; gồm rà thị trường, quản trị rủi ro, lập kế hoạch giao dịch, nhật ký và cải tiến.",
+    summary: "README nói rõ mục tiêu không phải giao quyết định mua bán cho AI và không phải dịch vụ tín hiệu; khác repo Claude Trading Skills của agiprolabs đã có trên sàn.",
+    tldrAnswer: "Claude Trading Skills (TraderMonty) (tradermonty/claude-trading-skills) là repo mã nguồn mở trên GitHub với 10.430 sao (tính đến 10/12/2026), giấy phép MIT. Bộ công cụ quy trình cho nhà đầu tư cá nhân ít thời gian: lấy đầu tư dài hạn, ETF, cổ phiếu cổ tức làm lõi, giao dịch swing có kỷ luật làm vệ tinh; gồm rà thị trường, quản trị rủi ro, lập kế hoạch giao dịch, nhật ký và cải tiến.",
+    authorOrg: "TraderMonty",
+    sourceRepo: "tradermonty/claude-trading-skills",
+    sourceUrl: "https://github.com/tradermonty/claude-trading-skills",
+    githubStars: "10,430",
+    githubStarsAsOf: "10/12/2026",
+    license: "MIT",
+    primaryTag: "10.4K Stars",
+    tags: [
+      "Investing Workflow",
+      "Risk Management",
+      "MIT",
+      "Open Source"
+    ],
+    compatibleAgents: [
+      "Claude Code"
+    ],
+    formatLabel: "GitHub Repo (SKILL.md)",
+    languageLabel: "English / Tiếng Nhật",
+    isRecommended: false,
+    isMakeInVNE: false,
+    isAcademicEEAT: false,
+    adviceStudent: "Bắt đầu với phần nhật ký và quản trị rủi ro trước khi dùng phần phân tích.",
+    benefitNote: "Mở khóa bằng 10 VNE Points để nhận link repo gốc trên GitHub và prompt mẫu.",
+    useCases: [
+      "Xây quy trình rà thị trường hằng tuần.",
+      "Lập kế hoạch giao dịch và quy tắc cắt lỗ.",
+      "Dạy môn đầu tư cá nhân với quy trình mẫu."
+    ],
+    pros: [
+      "Nhấn mạnh quy trình và quản trị rủi ro.",
+      "Có chính sách quyền riêng tư và bảo mật."
+    ],
+    limits: [
+      "Ví dụ chủ yếu theo thị trường Mỹ; không phải tư vấn đầu tư, thuế hay pháp lý.",
+      "VNEconomics chưa cài đặt và kiểm thử skill này; mô tả tóm tắt theo README của tác giả."
+    ],
+    steps: [
+      "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+      "Đọc README của repo `tradermonty/claude-trading-skills` để chọn cách cài phù hợp với agent bạn đang dùng.",
+      "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+      "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+    ],
+    faqs: [
+      {
+        q: "Claude Trading Skills (TraderMonty) dùng giấy phép gì, có được dùng thương mại không?",
+        a: "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+      },
+      {
+        q: "VNEconomics đã kiểm thử Claude Trading Skills (TraderMonty) chưa?",
+        a: "Chưa. Thông tin trên trang tóm tắt theo README của repo tradermonty/claude-trading-skills và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+      }
+    ],
+    samplePrompt: "Use the market review and risk skills to prepare my weekly review: market regime, position sizes, and rules I broke. No buy or sell calls."
+  },
+  {
+    slug: "serenity-supply-chain-research",
+    title: "Serenity Skill: Nghiên cứu cổ phiếu theo điểm nghẽn chuỗi cung ứng",
+    categorySlug: "kinh-te-tai-chinh",
+    categoryName: "Kinh tế số & Phân tích Tài chính",
+    costType: "opensource",
+    pointsCost: 10,
+    difficulty: "Nâng cao",
+    shortDesc: "Biến cách phân tích chuỗi cung ứng trong các tài liệu công khai của Serenity (@aleabitoreddit) thành quy trình nghiên cứu: tầng nào khó mở rộng, doanh nghiệp bán gì, tác động tới biên lợi nhuận, dòng tiền, định giá, và bằng chứng nào làm đổi ưu tiên.",
+    summary: "Trọng tâm là cổ phiếu công nghệ, sản xuất tiên tiến sàn A (Trung Quốc) nhưng áp dụng được cho thị trường khác; agent tự lo tìm kiếm web.",
+    tldrAnswer: "Serenity Skill (muxuuu/serenity-skill) là repo mã nguồn mở trên GitHub với 4.216 sao (tính đến 10/12/2026), giấy phép MIT. Biến cách phân tích chuỗi cung ứng trong các tài liệu công khai của Serenity (@aleabitoreddit) thành quy trình nghiên cứu: tầng nào khó mở rộng, doanh nghiệp bán gì, tác động tới biên lợi nhuận, dòng tiền, định giá, và bằng chứng nào làm đổi ưu tiên.",
+    authorOrg: "muxu",
+    sourceRepo: "muxuuu/serenity-skill",
+    sourceUrl: "https://github.com/muxuuu/serenity-skill",
+    githubStars: "4,216",
+    githubStarsAsOf: "10/12/2026",
+    license: "MIT",
+    primaryTag: "4.2K Stars",
+    tags: [
+      "Supply Chain",
+      "Equity Research",
+      "MIT",
+      "Open Source"
+    ],
+    compatibleAgents: [
+      "Claude Code",
+      "Codex"
+    ],
+    formatLabel: "GitHub Repo (SKILL.md)",
+    languageLabel: "Tiếng Trung / English",
+    isRecommended: false,
+    isMakeInVNE: false,
+    isAcademicEEAT: false,
+    adviceStudent: "Dùng như khung tư duy nghiên cứu, kiểm chứng số liệu từ báo cáo gốc.",
+    benefitNote: "Mở khóa bằng 10 VNE Points để nhận link repo gốc trên GitHub và prompt mẫu.",
+    useCases: [
+      "Phân tích chuỗi giá trị bán dẫn, AI cho bài nghiên cứu.",
+      "So sánh doanh nghiệp trong cùng chuỗi cung ứng.",
+      "Dạy phương pháp nghiên cứu theo chuỗi giá trị."
+    ],
+    pros: [
+      "Khung phân tích rõ, có phần phản biện.",
+      "Không cần tài khoản dữ liệu."
+    ],
+    limits: [
+      "Không cung cấp dữ liệu thời gian thực; phương pháp dựa trên tài liệu công khai của một nhà đầu tư, không phải tư vấn đầu tư.",
+      "VNEconomics chưa cài đặt và kiểm thử skill này; mô tả tóm tắt theo README của tác giả."
+    ],
+    steps: [
+      "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+      "Đọc README của repo `muxuuu/serenity-skill` để chọn cách cài phù hợp với agent bạn đang dùng.",
+      "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+      "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+    ],
+    faqs: [
+      {
+        q: "Serenity Skill dùng giấy phép gì, có được dùng thương mại không?",
+        a: "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+      },
+      {
+        q: "VNEconomics đã kiểm thử Serenity Skill chưa?",
+        a: "Chưa. Thông tin trên trang tóm tắt theo README của repo muxuuu/serenity-skill và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+      }
+    ],
+    samplePrompt: "Use serenity-skill to map the supply chain of [THEME], rank the hardest-to-expand layers, and give the strongest counterargument."
+  },
+  {
+    slug: "huashu-report",
+    title: "Huashu Report: Viết báo cáo nghiên cứu chuẩn tổ chức lớn",
+    categorySlug: "kinh-te-tai-chinh",
+    categoryName: "Kinh tế số & Phân tích Tài chính",
+    costType: "opensource",
+    pointsCost: 10,
+    difficulty: "Trung bình",
+    shortDesc: "Skill làm báo cáo ngành, sách trắng, khảo sát thường niên và bài phân tích dữ liệu; agent lần lượt đóng vai nhà nghiên cứu, biên tập viên, thiết kế thông tin và trực quan hóa dữ liệu.",
+    summary: "README ghi quy chuẩn rút ra từ 41 báo cáo năm 2026 của các tổ chức như Stanford HAI, McKinsey, BCG, PwC, World Bank; ví dụ: tiêu đề biểu đồ nêu kết luận, có đoạn tự phản biện.",
+    tldrAnswer: "Huashu Report (alchaincyf/huashu-report) là repo mã nguồn mở trên GitHub với 519 sao (tính đến 10/12/2026), giấy phép MIT. Skill làm báo cáo ngành, sách trắng, khảo sát thường niên và bài phân tích dữ liệu; agent lần lượt đóng vai nhà nghiên cứu, biên tập viên, thiết kế thông tin và trực quan hóa dữ liệu.",
+    authorOrg: "huashu (alchaincyf)",
+    sourceRepo: "alchaincyf/huashu-report",
+    sourceUrl: "https://github.com/alchaincyf/huashu-report",
+    githubStars: "519",
+    githubStarsAsOf: "10/12/2026",
+    license: "MIT",
+    primaryTag: "519 Stars",
+    tags: [
+      "Research Report",
+      "Data Visualization",
+      "MIT",
+      "Open Source"
+    ],
+    compatibleAgents: [
+      "Claude Code",
+      "Codex"
+    ],
+    formatLabel: "GitHub Repo (SKILL.md)",
+    languageLabel: "Tiếng Trung",
+    isRecommended: false,
+    isMakeInVNE: false,
+    isAcademicEEAT: false,
+    adviceStudent: "Áp dụng ngay hai quy tắc: tiêu đề biểu đồ là kết luận và có đoạn tự phản biện.",
+    benefitNote: "Mở khóa bằng 10 VNE Points để nhận link repo gốc trên GitHub và prompt mẫu.",
+    useCases: [
+      "Viết báo cáo ngành hoặc báo cáo khảo sát.",
+      "Trình bày kết quả nghiên cứu cho lãnh đạo.",
+      "Dạy sinh viên cách viết báo cáo phân tích chuyên nghiệp."
+    ],
+    pros: [
+      "Quy chuẩn dựa trên báo cáo thật.",
+      "Không phụ thuộc dịch vụ ngoài."
+    ],
+    limits: [
+      "README bằng tiếng Trung; xuất PDF cần cài Chromium/Playwright và Poppler trên máy.",
+      "VNEconomics chưa cài đặt và kiểm thử skill này; mô tả tóm tắt theo README của tác giả."
+    ],
+    steps: [
+      "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+      "Đọc README của repo `alchaincyf/huashu-report` để chọn cách cài phù hợp với agent bạn đang dùng.",
+      "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+      "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+    ],
+    faqs: [
+      {
+        q: "Huashu Report dùng giấy phép gì, có được dùng thương mại không?",
+        a: "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+      },
+      {
+        q: "VNEconomics đã kiểm thử Huashu Report chưa?",
+        a: "Chưa. Thông tin trên trang tóm tắt theo README của repo alchaincyf/huashu-report và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+      }
+    ],
+    samplePrompt: "Use huashu-report to turn this dataset and notes into a 6-page industry brief with finding-style chart titles: [DATA]"
+  },
+  {
+    slug: "grc-compliance-skills",
+    title: "GRC Skills: Hướng dẫn tuân thủ ISO 27001, SOC 2, GDPR và hơn thế",
+    categorySlug: "kinh-te-tai-chinh",
+    categoryName: "Kinh tế số & Phân tích Tài chính",
+    costType: "opensource",
+    pointsCost: 10,
+    difficulty: "Nâng cao",
+    shortDesc: "Bộ skill hướng dẫn quản trị, rủi ro và tuân thủ: ISO 27001, SOC 2, GDPR, HIPAA, NIST CSF, PCI DSS, ISO 42001 (hệ thống quản lý AI), ISO 27701, DORA, NIST AI RMF và nhiều khung khác.",
+    summary: "README ghi kết quả tự đánh giá 94% so với 51% không dùng skill trên 180 tình huống thử.",
+    tldrAnswer: "GRC Skills (Sushegaad/Claude-Skills-Governance-Risk-and-Compliance) là repo mã nguồn mở trên GitHub với 1.150 sao (tính đến 10/12/2026), giấy phép MIT. Bộ skill hướng dẫn quản trị, rủi ro và tuân thủ: ISO 27001, SOC 2, GDPR, HIPAA, NIST CSF, PCI DSS, ISO 42001 (hệ thống quản lý AI), ISO 27701, DORA, NIST AI RMF và nhiều khung khác.",
+    authorOrg: "Hemant Naik",
+    sourceRepo: "Sushegaad/Claude-Skills-Governance-Risk-and-Compliance",
+    sourceUrl: "https://github.com/Sushegaad/Claude-Skills-Governance-Risk-and-Compliance",
+    githubStars: "1,150",
+    githubStarsAsOf: "10/12/2026",
+    license: "MIT",
+    primaryTag: "1.1K Stars",
+    tags: [
+      "Compliance",
+      "ISO 27001",
+      "MIT",
+      "Open Source"
+    ],
+    compatibleAgents: [
+      "Claude Code",
+      "claude.ai"
+    ],
+    formatLabel: "GitHub Repo (SKILL.md)",
+    languageLabel: "English",
+    isRecommended: false,
+    isMakeInVNE: false,
+    isAcademicEEAT: false,
+    adviceStudent: "Dùng để soạn bản nháp và danh mục kiểm tra, sau đó nhờ chuyên gia rà lại.",
+    benefitNote: "Mở khóa bằng 10 VNE Points để nhận link repo gốc trên GitHub và prompt mẫu.",
+    useCases: [
+      "Chuẩn bị tài liệu đánh giá ISO 27001 hoặc SOC 2.",
+      "Rà soát quy trình xử lý dữ liệu theo GDPR.",
+      "Dạy môn quản trị rủi ro và an toàn thông tin."
+    ],
+    pros: [
+      "Bao phủ nhiều khung tuân thủ quốc tế.",
+      "Có ISO 42001 về quản lý AI."
+    ],
+    limits: [
+      "Không thay thế chuyên gia đánh giá hay tư vấn pháp lý; chưa có khung riêng cho Nghị định bảo vệ dữ liệu cá nhân của Việt Nam.",
+      "VNEconomics chưa cài đặt và kiểm thử skill này; mô tả tóm tắt theo README của tác giả."
+    ],
+    steps: [
+      "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+      "Đọc README của repo `Sushegaad/Claude-Skills-Governance-Risk-and-Compliance` để chọn cách cài phù hợp với agent bạn đang dùng.",
+      "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+      "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+    ],
+    faqs: [
+      {
+        q: "GRC Skills dùng giấy phép gì, có được dùng thương mại không?",
+        a: "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+      },
+      {
+        q: "VNEconomics đã kiểm thử GRC Skills chưa?",
+        a: "Chưa. Thông tin trên trang tóm tắt theo README của repo Sushegaad/Claude-Skills-Governance-Risk-and-Compliance và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+      }
+    ],
+    samplePrompt: "Use the ISO 27001 skill to draft a gap-analysis checklist for a 50-person company with no current ISMS."
+  },
+  {
+    slug: "huashu-excel",
+    title: "Huashu Excel: Phân tích Excel có đối soát, con số truy vết được",
+    categorySlug: "data-science-ai",
+    categoryName: "Khoa học Dữ liệu, AI & Trực quan hóa",
+    costType: "opensource",
+    pointsCost: 10,
+    difficulty: "Trung bình",
+    shortDesc: "Skill phân tích dữ liệu Excel theo 8 bước: kiểm tra bảng bẩn, làm sạch, thống nhất yêu cầu, phân tích, đối soát, bàn giao; đọc ô gốc trước khi dùng pandas và dùng dòng \"tổng cộng\" để đối chiếu.",
+    summary: "README đưa ví dụ cách đọc thông thường cho kết quả sai 161% mà không báo lỗi; skill chạy bước kiểm tra cuối và không trả số nếu không đạt.",
+    tldrAnswer: "Huashu Excel (alchaincyf/huashu-excel) là repo mã nguồn mở trên GitHub với 491 sao (tính đến 10/12/2026), giấy phép MIT. Skill phân tích dữ liệu Excel theo 8 bước: kiểm tra bảng bẩn, làm sạch, thống nhất yêu cầu, phân tích, đối soát, bàn giao; đọc ô gốc trước khi dùng pandas và dùng dòng \"tổng cộng\" để đối chiếu.",
+    authorOrg: "huashu (alchaincyf)",
+    sourceRepo: "alchaincyf/huashu-excel",
+    sourceUrl: "https://github.com/alchaincyf/huashu-excel",
+    githubStars: "491",
+    githubStarsAsOf: "10/12/2026",
+    license: "MIT",
+    primaryTag: "491 Stars",
+    tags: [
+      "Excel",
+      "Data Cleaning",
+      "MIT",
+      "Open Source"
+    ],
+    compatibleAgents: [
+      "Claude Code",
+      "Cursor",
+      "Codex",
+      "OpenClaw",
+      "Hermes"
+    ],
+    formatLabel: "GitHub Repo (SKILL.md)",
+    languageLabel: "Tiếng Trung",
+    isRecommended: false,
+    isMakeInVNE: false,
+    isAcademicEEAT: false,
+    adviceStudent: "Dùng cho mọi bảng Excel do người khác gửi trước khi tính toán.",
+    benefitNote: "Mở khóa bằng 10 VNE Points để nhận link repo gốc trên GitHub và prompt mẫu.",
+    useCases: [
+      "Xử lý bảng Excel có ô gộp, tiêu đề hai tầng, dòng tổng phụ.",
+      "Đối soát số liệu trước khi báo cáo.",
+      "Dạy sinh viên phân tích dữ liệu cẩn thận."
+    ],
+    pros: [
+      "Chú trọng truy vết và đối soát.",
+      "Chỉ cần openpyxl."
+    ],
+    limits: [
+      "README bằng tiếng Trung; ví dụ theo bảng tính Trung Quốc.",
+      "VNEconomics chưa cài đặt và kiểm thử skill này; mô tả tóm tắt theo README của tác giả."
+    ],
+    steps: [
+      "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+      "Đọc README của repo `alchaincyf/huashu-excel` để chọn cách cài phù hợp với agent bạn đang dùng.",
+      "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+      "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+    ],
+    faqs: [
+      {
+        q: "Huashu Excel dùng giấy phép gì, có được dùng thương mại không?",
+        a: "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+      },
+      {
+        q: "VNEconomics đã kiểm thử Huashu Excel chưa?",
+        a: "Chưa. Thông tin trên trang tóm tắt theo README của repo alchaincyf/huashu-excel và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+      }
+    ],
+    samplePrompt: "Use huashu-excel to profile and clean this sheet, reconcile totals against the subtotal rows, then report monthly sales: [FILE]"
+  },
+  {
+    slug: "dbt-agent-skills",
+    title: "dbt Agent Skills: Skill chính thức của dbt Labs cho kỹ sư phân tích",
+    categorySlug: "data-science-ai",
+    categoryName: "Khoa học Dữ liệu, AI & Trực quan hóa",
+    costType: "opensource",
+    pointsCost: 10,
+    difficulty: "Nâng cao",
+    shortDesc: "Bộ skill chính thức của dbt Labs: xây và sửa mô hình dbt, viết test, khám phá nguồn dữ liệu, semantic layer với MetricFlow, dbt Mesh, xử lý lỗi job và chuyển từ dbt Core lên dbt v2.",
+    summary: "Skill tự kích hoạt khi yêu cầu khớp, không phải lệnh gạch chéo, theo README.",
+    tldrAnswer: "dbt Agent Skills (dbt-labs/dbt-agent-skills) là repo mã nguồn mở trên GitHub với 783 sao (tính đến 10/12/2026), giấy phép Apache-2.0. Bộ skill chính thức của dbt Labs: xây và sửa mô hình dbt, viết test, khám phá nguồn dữ liệu, semantic layer với MetricFlow, dbt Mesh, xử lý lỗi job và chuyển từ dbt Core lên dbt v2.",
+    authorOrg: "dbt Labs",
+    sourceRepo: "dbt-labs/dbt-agent-skills",
+    sourceUrl: "https://github.com/dbt-labs/dbt-agent-skills",
+    githubStars: "783",
+    githubStarsAsOf: "10/12/2026",
+    license: "Apache-2.0",
+    primaryTag: "783 Stars",
+    tags: [
+      "dbt",
+      "Analytics Engineering",
+      "Apache-2.0",
+      "Open Source"
+    ],
+    compatibleAgents: [
+      "Claude Code",
+      "Codex",
+      "Cursor",
+      "GitHub Copilot"
+    ],
+    formatLabel: "GitHub Repo (SKILL.md)",
+    languageLabel: "English",
+    isRecommended: false,
+    isMakeInVNE: false,
+    isAcademicEEAT: false,
+    adviceStudent: "Hợp với nhóm đã dùng dbt; người mới nên học dbt cơ bản trước.",
+    benefitNote: "Mở khóa bằng 10 VNE Points để nhận link repo gốc trên GitHub và prompt mẫu.",
+    useCases: [
+      "Xây pipeline dữ liệu cho kho dữ liệu doanh nghiệp.",
+      "Định nghĩa chỉ số trong semantic layer.",
+      "Dạy môn kỹ thuật dữ liệu hiện đại."
+    ],
+    pros: [
+      "Do chính dbt Labs phát hành.",
+      "Bao phủ cả vận hành và chuyển đổi phiên bản."
+    ],
+    limits: [
+      "Cần có dự án dbt và kho dữ liệu sẵn; một số phần dùng dbt MCP server.",
+      "VNEconomics chưa cài đặt và kiểm thử skill này; mô tả tóm tắt theo README của tác giả."
+    ],
+    steps: [
+      "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+      "Đọc README của repo `dbt-labs/dbt-agent-skills` để chọn cách cài phù hợp với agent bạn đang dùng.",
+      "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+      "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+    ],
+    faqs: [
+      {
+        q: "dbt Agent Skills dùng giấy phép gì, có được dùng thương mại không?",
+        a: "Repo dùng giấy phép Apache-2.0, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+      },
+      {
+        q: "VNEconomics đã kiểm thử dbt Agent Skills chưa?",
+        a: "Chưa. Thông tin trên trang tóm tắt theo README của repo dbt-labs/dbt-agent-skills và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+      }
+    ],
+    samplePrompt: "Add a staging model and tests for the raw orders table in this dbt project, then explain each test."
+  },
+  {
+    slug: "power-bi-agentic-development",
+    title: "Power BI Agentic Development: Kho skill và agent cho Power BI, Fabric",
+    categorySlug: "data-science-ai",
+    categoryName: "Khoa học Dữ liệu, AI & Trực quan hóa",
+    costType: "opensource",
+    pointsCost: 10,
+    difficulty: "Nâng cao",
+    shortDesc: "Chợ plugin gồm skill, subagent và hook giúp agent làm việc với Power BI và Microsoft Fabric: mô hình ngữ nghĩa, báo cáo, workspace, pipeline triển khai; có công cụ pbir-cli và video hướng dẫn.",
+    summary: "Cập nhật hằng tuần theo README.",
+    tldrAnswer: "Power BI Agentic Development (data-goblin/power-bi-agentic-development) là repo mã nguồn mở trên GitHub với 1.126 sao (tính đến 10/12/2026), giấy phép GPL-3.0. Chợ plugin gồm skill, subagent và hook giúp agent làm việc với Power BI và Microsoft Fabric: mô hình ngữ nghĩa, báo cáo, workspace, pipeline triển khai; có công cụ pbir-cli và video hướng dẫn.",
+    authorOrg: "Kurt Buhler (data-goblin)",
+    sourceRepo: "data-goblin/power-bi-agentic-development",
+    sourceUrl: "https://github.com/data-goblin/power-bi-agentic-development",
+    githubStars: "1,126",
+    githubStarsAsOf: "10/12/2026",
+    license: "GPL-3.0",
+    primaryTag: "1.1K Stars",
+    tags: [
+      "Power BI",
+      "Microsoft Fabric",
+      "GPL-3.0",
+      "Open Source"
+    ],
+    compatibleAgents: [
+      "Claude Code",
+      "GitHub Copilot"
+    ],
+    formatLabel: "GitHub Repo (SKILL.md)",
+    languageLabel: "English",
+    isRecommended: false,
+    isMakeInVNE: false,
+    isAcademicEEAT: false,
+    adviceStudent: "Ghim một phiên bản ổn định khi dùng cho công việc thật.",
+    benefitNote: "Mở khóa bằng 10 VNE Points để nhận link repo gốc trên GitHub và prompt mẫu.",
+    useCases: [
+      "Chỉnh mô hình ngữ nghĩa và DAX bằng agent.",
+      "Tự động hóa báo cáo Power BI.",
+      "Dạy phân tích kinh doanh với Power BI."
+    ],
+    pros: [
+      "Chuyên sâu Power BI và Fabric.",
+      "Có subagent và hook."
+    ],
+    limits: [
+      "README cảnh báo các phiên bản 26.26 đến 26.38 thay đổi phá vỡ tương thích; giấy phép GPL-3.0.",
+      "VNEconomics chưa cài đặt và kiểm thử skill này; mô tả tóm tắt theo README của tác giả."
+    ],
+    steps: [
+      "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+      "Đọc README của repo `data-goblin/power-bi-agentic-development` để chọn cách cài phù hợp với agent bạn đang dùng.",
+      "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+      "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+    ],
+    faqs: [
+      {
+        q: "Power BI Agentic Development dùng giấy phép gì, có được dùng thương mại không?",
+        a: "Repo dùng giấy phép GPL-3.0: được dùng và sửa đổi tự do; nếu phân phối lại bản gốc hoặc bản sửa đổi thì phải giữ giấy phép GPL và công khai mã nguồn."
+      },
+      {
+        q: "VNEconomics đã kiểm thử Power BI Agentic Development chưa?",
+        a: "Chưa. Thông tin trên trang tóm tắt theo README của repo data-goblin/power-bi-agentic-development và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+      }
+    ],
+    samplePrompt: "Review the DAX measures in this semantic model and suggest clearer, faster versions with explanations."
+  },
+  {
+    slug: "dashboard-design-skill",
+    title: "Dashboard Design Skill: Thiết kế dashboard rõ ràng, trung thực",
+    categorySlug: "data-science-ai",
+    categoryName: "Khoa học Dữ liệu, AI & Trực quan hóa",
+    costType: "opensource",
+    pointsCost: 10,
+    difficulty: "Trung bình",
+    shortDesc: "Skill giúp agent thiết kế dashboard như nhà thiết kế sản phẩm: chọn đúng chỉ số, đề xuất hai bố cục, dựng đủ thành phần và trạng thái, rồi tự kiểm tra trên ảnh chụp màn hình thật.",
+    summary: "README có bảng trước và sau: thay đồng hồ tròn bằng bullet graph, bỏ phễu hình thang làm méo tỉ lệ, không tô đỏ -100% khi chỉ từ 1 xuống 0.",
+    tldrAnswer: "Dashboard Design Skill (abdiraimov-otabek/dashboard-design-skill) là repo mã nguồn mở trên GitHub với 1.427 sao (tính đến 10/12/2026), giấy phép MIT. Skill giúp agent thiết kế dashboard như nhà thiết kế sản phẩm: chọn đúng chỉ số, đề xuất hai bố cục, dựng đủ thành phần và trạng thái, rồi tự kiểm tra trên ảnh chụp màn hình thật.",
+    authorOrg: "Otabek Abdiraimov",
+    sourceRepo: "abdiraimov-otabek/dashboard-design-skill",
+    sourceUrl: "https://github.com/abdiraimov-otabek/dashboard-design-skill",
+    githubStars: "1,427",
+    githubStarsAsOf: "10/12/2026",
+    license: "MIT",
+    primaryTag: "1.4K Stars",
+    tags: [
+      "Dashboard",
+      "Data Visualization",
+      "MIT",
+      "Open Source"
+    ],
+    compatibleAgents: [
+      "Claude Code",
+      "Codex",
+      "Gemini CLI",
+      "Cursor",
+      "GitHub Copilot",
+      "OpenCode"
+    ],
+    formatLabel: "GitHub Repo (SKILL.md)",
+    languageLabel: "English",
+    isRecommended: false,
+    isMakeInVNE: false,
+    isAcademicEEAT: false,
+    adviceStudent: "Đọc phần \"What it changes\" trong README để học nhanh các nguyên tắc.",
+    benefitNote: "Mở khóa bằng 10 VNE Points để nhận link repo gốc trên GitHub và prompt mẫu.",
+    useCases: [
+      "Dựng dashboard doanh thu, vận hành cho doanh nghiệp.",
+      "Sửa dashboard khó đọc.",
+      "Dạy nguyên tắc trực quan hóa trung thực."
+    ],
+    pros: [
+      "Quy tắc trực quan hóa cụ thể.",
+      "Kiểm tra bằng ảnh chụp thật."
+    ],
+    limits: [
+      "Tập trung vào giao diện web; không thay công cụ BI như Power BI hay Tableau.",
+      "VNEconomics chưa cài đặt và kiểm thử skill này; mô tả tóm tắt theo README của tác giả."
+    ],
+    steps: [
+      "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+      "Đọc README của repo `abdiraimov-otabek/dashboard-design-skill` để chọn cách cài phù hợp với agent bạn đang dùng.",
+      "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+      "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+    ],
+    faqs: [
+      {
+        q: "Dashboard Design Skill dùng giấy phép gì, có được dùng thương mại không?",
+        a: "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+      },
+      {
+        q: "VNEconomics đã kiểm thử Dashboard Design Skill chưa?",
+        a: "Chưa. Thông tin trên trang tóm tắt theo README của repo abdiraimov-otabek/dashboard-design-skill và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+      }
+    ],
+    samplePrompt: "Build an analytics dashboard for this app: visitors, signups and revenue by source, with two layout options first."
+  },
+  {
+    slug: "aaron-marketing-skills",
+    title: "Aaron Marketing Skills: 120 skill marketing như một đội nhân sự AI",
+    categorySlug: "marketing-seo-geo",
+    categoryName: "Digital Marketing & SEO/GEO",
+    costType: "opensource",
+    pointsCost: 10,
+    difficulty: "Trung bình",
+    shortDesc: "120 skill marketing chia 7 mảng: câu chuyện thương hiệu, SEO/GEO, mạng xã hội, email, quảng cáo trả phí, KOL/influencer, ra mắt sản phẩm; mỗi mảng có quy trình nhiều pha và bộ chấm chất lượng riêng.",
+    summary: "Có lệnh tự định tuyến mục tiêu bằng ngôn ngữ tự nhiên; gộp các repo cũ seo-geo-claude-skills và influencer-marketing-agent-skills của cùng tác giả.",
+    tldrAnswer: "Aaron Marketing Skills (aaron-he-zhu/aaron-marketing-skills) là repo mã nguồn mở trên GitHub với 3.253 sao (tính đến 10/12/2026), giấy phép Apache-2.0. 120 skill marketing chia 7 mảng: câu chuyện thương hiệu, SEO/GEO, mạng xã hội, email, quảng cáo trả phí, KOL/influencer, ra mắt sản phẩm; mỗi mảng có quy trình nhiều pha và bộ chấm chất lượng riêng.",
+    authorOrg: "Aaron He Zhu",
+    sourceRepo: "aaron-he-zhu/aaron-marketing-skills",
+    sourceUrl: "https://github.com/aaron-he-zhu/aaron-marketing-skills",
+    githubStars: "3,253",
+    githubStarsAsOf: "10/12/2026",
+    license: "Apache-2.0",
+    primaryTag: "3.3K Stars",
+    tags: [
+      "SEO/GEO",
+      "Marketing Team",
+      "Apache-2.0",
+      "Open Source"
+    ],
+    compatibleAgents: [
+      "Claude Code",
+      "Codex",
+      "Cursor",
+      "Gemini CLI",
+      "OpenCode"
+    ],
+    formatLabel: "GitHub Repo (SKILL.md)",
+    languageLabel: "English (đa ngôn ngữ README)",
+    isRecommended: true,
+    isMakeInVNE: false,
+    isAcademicEEAT: false,
+    adviceStudent: "Bắt đầu với mảng SEO/GEO và lệnh tự định tuyến.",
+    benefitNote: "Mở khóa bằng 10 VNE Points để nhận link repo gốc trên GitHub và prompt mẫu.",
+    useCases: [
+      "Lập kế hoạch marketing tích hợp cho doanh nghiệp nhỏ.",
+      "Audit nội dung theo tiêu chí E-E-A-T.",
+      "Dạy môn Digital Marketing theo từng kênh."
+    ],
+    pros: [
+      "Rất rộng, có bộ chấm chất lượng.",
+      "Cài dạng plugin hoặc skill rời trên nhiều agent."
+    ],
+    limits: [
+      "Quy mô lớn nên cần thời gian làm quen; ví dụ thiên về thị trường quốc tế.",
+      "VNEconomics chưa cài đặt và kiểm thử skill này; mô tả tóm tắt theo README của tác giả."
+    ],
+    steps: [
+      "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+      "Đọc README của repo `aaron-he-zhu/aaron-marketing-skills` để chọn cách cài phù hợp với agent bạn đang dùng.",
+      "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+      "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+    ],
+    faqs: [
+      {
+        q: "Aaron Marketing Skills dùng giấy phép gì, có được dùng thương mại không?",
+        a: "Repo dùng giấy phép Apache-2.0, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+      },
+      {
+        q: "VNEconomics đã kiểm thử Aaron Marketing Skills chưa?",
+        a: "Chưa. Thông tin trên trang tóm tắt theo README của repo aaron-he-zhu/aaron-marketing-skills và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+      }
+    ],
+    samplePrompt: "/aaron-marketing:auto Build a 30-day SEO and GEO plan for [WEBSITE], then audit the homepage content quality."
+  },
+  {
+    slug: "notfair-seo-geo-plugin",
+    title: "NotFair Plugin: Skill SEO, GEO và quảng cáo đa nền tảng",
+    categorySlug: "marketing-seo-geo",
+    categoryName: "Digital Marketing & SEO/GEO",
+    costType: "opensource",
+    pointsCost: 10,
+    difficulty: "Trung bình",
+    shortDesc: "Khoảng 46 skill marketing có quy trình cụ thể: audit SEO toàn site, nghiên cứu từ khóa, SEO kỹ thuật, schema, SEO địa phương; GEO/AEO cho ChatGPT, Perplexity, Gemini, Google AI Overviews; quản lý Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads.",
+    summary: "Mỗi skill có file WORKFLOW.md đọc được và bộ ca kiểm thử khai báo khi cần, theo README.",
+    tldrAnswer: "NotFair Plugin (nowork-studio/notfair-plugin) là repo mã nguồn mở trên GitHub với 4.389 sao (tính đến 10/12/2026), giấy phép MIT. Khoảng 46 skill marketing có quy trình cụ thể: audit SEO toàn site, nghiên cứu từ khóa, SEO kỹ thuật, schema, SEO địa phương; GEO/AEO cho ChatGPT, Perplexity, Gemini, Google AI Overviews; quản lý Google Ads, Meta Ads, TikTok Ads, LinkedIn Ads.",
+    authorOrg: "NoWork Studio",
+    sourceRepo: "nowork-studio/notfair-plugin",
+    sourceUrl: "https://github.com/nowork-studio/notfair-plugin",
+    githubStars: "4,389",
+    githubStarsAsOf: "10/12/2026",
+    license: "MIT",
+    primaryTag: "4.4K Stars",
+    tags: [
+      "SEO",
+      "Google Ads",
+      "MIT",
+      "Open Source"
+    ],
+    compatibleAgents: [
+      "Claude Code",
+      "Codex",
+      "Hermes"
+    ],
+    formatLabel: "GitHub Repo (SKILL.md)",
+    languageLabel: "English",
+    isRecommended: false,
+    isMakeInVNE: false,
+    isAcademicEEAT: false,
+    adviceStudent: "Dùng phần audit trước, chỉ cho phép thay đổi tài khoản khi đã duyệt.",
+    benefitNote: "Mở khóa bằng 10 VNE Points để nhận link repo gốc trên GitHub và prompt mẫu.",
+    useCases: [
+      "Audit SEO website doanh nghiệp.",
+      "Tối ưu nội dung để được AI trích dẫn.",
+      "Rà tài khoản Google Ads và Meta Ads."
+    ],
+    pros: [
+      "Quy trình rõ, đọc được.",
+      "Có ranh giới phê duyệt trước khi thay đổi quảng cáo."
+    ],
+    limits: [
+      "Các skill quảng cáo cần kết nối tài khoản quảng cáo; hãy cấp quyền hạn chế.",
+      "VNEconomics chưa cài đặt và kiểm thử skill này; mô tả tóm tắt theo README của tác giả."
+    ],
+    steps: [
+      "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+      "Đọc README của repo `nowork-studio/notfair-plugin` để chọn cách cài phù hợp với agent bạn đang dùng.",
+      "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+      "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+    ],
+    faqs: [
+      {
+        q: "NotFair Plugin dùng giấy phép gì, có được dùng thương mại không?",
+        a: "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+      },
+      {
+        q: "VNEconomics đã kiểm thử NotFair Plugin chưa?",
+        a: "Chưa. Thông tin trên trang tóm tắt theo README của repo nowork-studio/notfair-plugin và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+      }
+    ],
+    samplePrompt: "Run a GEO audit of [URL]: how likely is it to be cited by ChatGPT and Perplexity, and what three fixes matter most?"
+  },
+  {
+    slug: "linkedin-skills-bulaev",
+    title: "LinkedIn Skills: 12 skill viết bài, bình luận LinkedIn theo giọng của bạn",
+    categorySlug: "marketing-seo-geo",
+    categoryName: "Digital Marketing & SEO/GEO",
+    costType: "opensource",
+    pointsCost: 10,
+    difficulty: "Cơ bản",
+    shortDesc: "12 skill viết bài, bình luận và trả lời trên LinkedIn theo giọng của bạn: soạn nội dung, bỏ dấu hiệu văn AI và chờ bạn duyệt trước khi đăng.",
+    summary: "Cùng nhóm tác giả có bộ tương tự cho X và Instagram; cài được trên Codex, Claude Code và claude.ai.",
+    tldrAnswer: "LinkedIn Skills (sergebulaev/linkedin-skills) là repo mã nguồn mở trên GitHub với 6.510 sao (tính đến 10/12/2026), giấy phép MIT. 12 skill viết bài, bình luận và trả lời trên LinkedIn theo giọng của bạn: soạn nội dung, bỏ dấu hiệu văn AI và chờ bạn duyệt trước khi đăng.",
+    authorOrg: "Sergey Bulaev",
+    sourceRepo: "sergebulaev/linkedin-skills",
+    sourceUrl: "https://github.com/sergebulaev/linkedin-skills",
+    githubStars: "6,510",
+    githubStarsAsOf: "10/12/2026",
+    license: "MIT",
+    primaryTag: "6.5K Stars",
+    tags: [
+      "LinkedIn",
+      "Personal Branding",
+      "MIT",
+      "Open Source"
+    ],
+    compatibleAgents: [
+      "Claude Code",
+      "Codex",
+      "claude.ai"
+    ],
+    formatLabel: "GitHub Repo (SKILL.md)",
+    languageLabel: "English",
+    isRecommended: false,
+    isMakeInVNE: false,
+    isAcademicEEAT: false,
+    adviceStudent: "Đưa vài bài cũ của bạn để skill học giọng trước khi viết.",
+    benefitNote: "Mở khóa bằng 10 VNE Points để nhận link repo gốc trên GitHub và prompt mẫu.",
+    useCases: [
+      "Giảng viên, chuyên gia xây thương hiệu cá nhân trên LinkedIn.",
+      "Viết bình luận chất lượng để mở rộng mạng lưới.",
+      "Dạy sinh viên viết nội dung chuyên nghiệp."
+    ],
+    pros: [
+      "Có bước duyệt trước khi đăng.",
+      "Học giọng viết của bạn."
+    ],
+    limits: [
+      "Văn phong mặc định là tiếng Anh; nội dung tiếng Việt cần thử và chỉnh.",
+      "VNEconomics chưa cài đặt và kiểm thử skill này; mô tả tóm tắt theo README của tác giả."
+    ],
+    steps: [
+      "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+      "Đọc README của repo `sergebulaev/linkedin-skills` để chọn cách cài phù hợp với agent bạn đang dùng.",
+      "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+      "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+    ],
+    faqs: [
+      {
+        q: "LinkedIn Skills dùng giấy phép gì, có được dùng thương mại không?",
+        a: "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+      },
+      {
+        q: "VNEconomics đã kiểm thử LinkedIn Skills chưa?",
+        a: "Chưa. Thông tin trên trang tóm tắt theo README của repo sergebulaev/linkedin-skills và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+      }
+    ],
+    samplePrompt: "Learn my voice from these three posts, then draft a LinkedIn post about [TOPIC]. Do not post anything."
+  },
+  {
+    slug: "fire-your-seo-agency",
+    title: "Fire Your SEO Agency: Agent tự audit và tối ưu SEO, AEO, GEO",
+    categorySlug: "marketing-seo-geo",
+    categoryName: "Digital Marketing & SEO/GEO",
+    costType: "opensource",
+    pointsCost: 10,
+    difficulty: "Trung bình",
+    shortDesc: "Skill cho agent tự audit website, sửa lỗi và đo kết quả theo các làn SEO, AEO, GEO, LLMO và Naver (công cụ tìm kiếm Hàn Quốc).",
+    summary: "README lập luận phần lớn việc của dịch vụ \"tối ưu hiển thị AI\" là tiêu chuẩn công khai và danh mục lặp lại; có ví dụ audit một trang chủ thật.",
+    tldrAnswer: "Fire Your SEO Agency (leopard627/fire-your-seo-agency) là repo mã nguồn mở trên GitHub với 1.033 sao (tính đến 10/12/2026), giấy phép MIT. Skill cho agent tự audit website, sửa lỗi và đo kết quả theo các làn SEO, AEO, GEO, LLMO và Naver (công cụ tìm kiếm Hàn Quốc).",
+    authorOrg: "leopard627",
+    sourceRepo: "leopard627/fire-your-seo-agency",
+    sourceUrl: "https://github.com/leopard627/fire-your-seo-agency",
+    githubStars: "1,033",
+    githubStarsAsOf: "10/12/2026",
+    license: "MIT",
+    primaryTag: "1.0K Stars",
+    tags: [
+      "SEO",
+      "AEO/GEO",
+      "MIT",
+      "Open Source"
+    ],
+    compatibleAgents: [
+      "Claude Code",
+      "Codex"
+    ],
+    formatLabel: "GitHub Repo (SKILL.md)",
+    languageLabel: "English / Tiếng Hàn",
+    isRecommended: false,
+    isMakeInVNE: false,
+    isAcademicEEAT: false,
+    adviceStudent: "Chạy audit trước, xem kỹ đề xuất trước khi cho agent sửa website.",
+    benefitNote: "Mở khóa bằng 10 VNE Points để nhận link repo gốc trên GitHub và prompt mẫu.",
+    useCases: [
+      "Tự audit SEO và GEO website trước khi thuê ngoài.",
+      "Kiểm tra robots.txt, llms.txt, sitemap, canonical.",
+      "Dạy sinh viên quy trình audit SEO hiện đại."
+    ],
+    pros: [
+      "Bao phủ cả AEO, GEO cho công cụ AI.",
+      "Có ví dụ audit thực tế."
+    ],
+    limits: [
+      "Phần Naver chỉ hữu ích cho thị trường Hàn Quốc; không đảm bảo thứ hạng hay được AI trích dẫn.",
+      "VNEconomics chưa cài đặt và kiểm thử skill này; mô tả tóm tắt theo README của tác giả."
+    ],
+    steps: [
+      "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+      "Đọc README của repo `leopard627/fire-your-seo-agency` để chọn cách cài phù hợp với agent bạn đang dùng.",
+      "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+      "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+    ],
+    faqs: [
+      {
+        q: "Fire Your SEO Agency dùng giấy phép gì, có được dùng thương mại không?",
+        a: "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+      },
+      {
+        q: "VNEconomics đã kiểm thử Fire Your SEO Agency chưa?",
+        a: "Chưa. Thông tin trên trang tóm tắt theo README của repo leopard627/fire-your-seo-agency và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+      }
+    ],
+    samplePrompt: "Audit [URL] across SEO, AEO and GEO without running JavaScript. List findings with evidence, then propose fixes for my approval."
+  },
+  {
+    slug: "self-media-content-workflow",
+    title: "Self Media Skills: Quy trình nội dung mạng xã hội có 5 cổng duyệt",
+    categorySlug: "marketing-seo-geo",
+    categoryName: "Digital Marketing & SEO/GEO",
+    costType: "opensource",
+    pointsCost: 10,
+    difficulty: "Trung bình",
+    shortDesc: "Khoảng 10 skill vận hành nội dung mạng xã hội: từ ý tưởng tới brief, chiến lược tài khoản, nghiên cứu xu hướng và đối thủ, viết theo từng nền tảng, hình ảnh và gói đăng bài.",
+    summary: "README nhấn mạnh không gắn với công cụ cụ thể, có 5 cổng duyệt bắt buộc và mặc định chỉ tạo bản nháp, không tự đăng; mọi con số quan trọng phải có nguồn.",
+    tldrAnswer: "Self Media Skills (yanhua1010/self-media-content-workflow) là repo mã nguồn mở trên GitHub với 770 sao (tính đến 10/12/2026), giấy phép MIT. Khoảng 10 skill vận hành nội dung mạng xã hội: từ ý tưởng tới brief, chiến lược tài khoản, nghiên cứu xu hướng và đối thủ, viết theo từng nền tảng, hình ảnh và gói đăng bài.",
+    authorOrg: "Yanhua",
+    sourceRepo: "yanhua1010/self-media-content-workflow",
+    sourceUrl: "https://github.com/yanhua1010/self-media-content-workflow",
+    githubStars: "770",
+    githubStarsAsOf: "10/12/2026",
+    license: "MIT",
+    primaryTag: "770 Stars",
+    tags: [
+      "Social Media",
+      "Content Operations",
+      "MIT",
+      "Open Source"
+    ],
+    compatibleAgents: [
+      "Claude Code",
+      "Codex",
+      "Cursor"
+    ],
+    formatLabel: "GitHub Repo (SKILL.md)",
+    languageLabel: "English / Tiếng Trung",
+    isRecommended: false,
+    isMakeInVNE: false,
+    isAcademicEEAT: false,
+    adviceStudent: "Dùng phần brief và viết theo nền tảng trước.",
+    benefitNote: "Mở khóa bằng 10 VNE Points để nhận link repo gốc trên GitHub và prompt mẫu.",
+    useCases: [
+      "Lên kế hoạch nội dung đa nền tảng cho thương hiệu.",
+      "Chuyển một chủ đề thành bài theo đúng chất từng nền tảng.",
+      "Dạy quy trình sản xuất nội dung có kiểm duyệt."
+    ],
+    pros: [
+      "Có cổng duyệt, không tự đăng.",
+      "Yêu cầu dẫn nguồn số liệu."
+    ],
+    limits: [
+      "Ví dụ thiên về nền tảng Trung Quốc; phần người ảo đòi hỏi bạn tự quản lý dữ liệu hình ảnh, giọng nói.",
+      "VNEconomics chưa cài đặt và kiểm thử skill này; mô tả tóm tắt theo README của tác giả."
+    ],
+    steps: [
+      "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+      "Đọc README của repo `yanhua1010/self-media-content-workflow` để chọn cách cài phù hợp với agent bạn đang dùng.",
+      "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+      "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+    ],
+    faqs: [
+      {
+        q: "Self Media Skills dùng giấy phép gì, có được dùng thương mại không?",
+        a: "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+      },
+      {
+        q: "VNEconomics đã kiểm thử Self Media Skills chưa?",
+        a: "Chưa. Thông tin trên trang tóm tắt theo README của repo yanhua1010/self-media-content-workflow và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+      }
+    ],
+    samplePrompt: "Use self-media-content-workflow to turn [TOPIC] into a confirmed brief, then platform copy for Facebook and LinkedIn. Drafts only."
+  },
+  {
+    slug: "ootto-content-skills",
+    title: "Claude Content Skills (Ootto): Xưởng nội dung Reels trong Claude",
+    categorySlug: "marketing-seo-geo",
+    categoryName: "Digital Marketing & SEO/GEO",
+    costType: "opensource",
+    pointsCost: 10,
+    difficulty: "Cơ bản",
+    shortDesc: "Bộ skill như một đội nội dung: tìm định dạng đang hiệu quả, phân tích Reels lan truyền, viết hook, kịch bản, caption và hashtag, tái sử dụng nội dung, lịch đăng 2 tuần.",
+    summary: "Có skill ghi nhớ phiên làm việc vào sổ Obsidian; README ghi skill hook dựa trên số liệu 262 bài của tác giả.",
+    tldrAnswer: "Claude Content Skills (Ootto) (Ootto-AI/claude-content-skills) là repo mã nguồn mở trên GitHub với 678 sao (tính đến 10/12/2026), giấy phép MIT. Bộ skill như một đội nội dung: tìm định dạng đang hiệu quả, phân tích Reels lan truyền, viết hook, kịch bản, caption và hashtag, tái sử dụng nội dung, lịch đăng 2 tuần.",
+    authorOrg: "Ootto",
+    sourceRepo: "Ootto-AI/claude-content-skills",
+    sourceUrl: "https://github.com/Ootto-AI/claude-content-skills",
+    githubStars: "678",
+    githubStarsAsOf: "10/12/2026",
+    license: "MIT",
+    primaryTag: "678 Stars",
+    tags: [
+      "Instagram Reels",
+      "Content Factory",
+      "MIT",
+      "Open Source"
+    ],
+    compatibleAgents: [
+      "Claude Code"
+    ],
+    formatLabel: "GitHub Repo (SKILL.md)",
+    languageLabel: "English",
+    isRecommended: false,
+    isMakeInVNE: false,
+    isAcademicEEAT: false,
+    adviceStudent: "Dùng phần hook và kịch bản; tự quyết việc tự động nhắn tin.",
+    benefitNote: "Mở khóa bằng 10 VNE Points để nhận link repo gốc trên GitHub và prompt mẫu.",
+    useCases: [
+      "Sản xuất kịch bản Reels cho thương hiệu.",
+      "Biến một bài blog thành nhiều ý tưởng video ngắn.",
+      "Lên lịch đăng nội dung hai tuần."
+    ],
+    pros: [
+      "Quy trình đầy đủ từ ý tưởng tới đăng.",
+      "Có skill bỏ văn phong AI."
+    ],
+    limits: [
+      "Do một công ty bán dịch vụ tự động hóa phát hành; skill trả lời bình luận và nhắn tin tự động cần cân nhắc chính sách nền tảng.",
+      "VNEconomics chưa cài đặt và kiểm thử skill này; mô tả tóm tắt theo README của tác giả."
+    ],
+    steps: [
+      "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+      "Đọc README của repo `Ootto-AI/claude-content-skills` để chọn cách cài phù hợp với agent bạn đang dùng.",
+      "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+      "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+    ],
+    faqs: [
+      {
+        q: "Claude Content Skills (Ootto) dùng giấy phép gì, có được dùng thương mại không?",
+        a: "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+      },
+      {
+        q: "VNEconomics đã kiểm thử Claude Content Skills (Ootto) chưa?",
+        a: "Chưa. Thông tin trên trang tóm tắt theo README của repo Ootto-AI/claude-content-skills và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+      }
+    ],
+    samplePrompt: "Use Viral Hook Writer and Reel Scripter to write a 40-second reel about [TOPIC] with 10 hook options ranked."
+  },
+  {
+    slug: "logo-design-skill",
+    title: "Logo Design Skill: Quy trình thiết kế logo từ brief tới file SVG",
+    categorySlug: "marketing-seo-geo",
+    categoryName: "Digital Marketing & SEO/GEO",
+    costType: "opensource",
+    pointsCost: 10,
+    difficulty: "Trung bình",
+    shortDesc: "Biến agent thành nhà thiết kế nhận diện có kỷ luật: khai thác brief, chọn loại logo, phác ý tưởng, dựng hình học, hiệu chỉnh thị giác, màu, chữ, kiểm thử và bàn giao kèm hướng dẫn thương hiệu.",
+    summary: "Có thư viện tham khảo hơn 1.400 logo SVG đã phân loại và công cụ Python kiểm tra SVG, tạo bảng thử 16 px, đơn sắc, đảo màu, mockup, bộ favicon.",
+    tldrAnswer: "Logo Design Skill (kaankiziltug/logo-design-skill) là repo mã nguồn mở trên GitHub với 8.994 sao (tính đến 10/12/2026), giấy phép MIT. Biến agent thành nhà thiết kế nhận diện có kỷ luật: khai thác brief, chọn loại logo, phác ý tưởng, dựng hình học, hiệu chỉnh thị giác, màu, chữ, kiểm thử và bàn giao kèm hướng dẫn thương hiệu.",
+    authorOrg: "kaankiziltug",
+    sourceRepo: "kaankiziltug/logo-design-skill",
+    sourceUrl: "https://github.com/kaankiziltug/logo-design-skill",
+    githubStars: "8,994",
+    githubStarsAsOf: "10/12/2026",
+    license: "MIT",
+    primaryTag: "9.0K Stars",
+    tags: [
+      "Logo Design",
+      "Brand Identity",
+      "MIT",
+      "Open Source"
+    ],
+    compatibleAgents: [
+      "Claude",
+      "Gemini CLI",
+      "Codex",
+      "Cursor",
+      "GitHub Copilot"
+    ],
+    formatLabel: "GitHub Repo (SKILL.md)",
+    languageLabel: "English",
+    isRecommended: false,
+    isMakeInVNE: false,
+    isAcademicEEAT: false,
+    adviceStudent: "Đăng ký nhãn hiệu cần tra cứu riêng tại cơ quan sở hữu trí tuệ.",
+    benefitNote: "Mở khóa bằng 10 VNE Points để nhận link repo gốc trên GitHub và prompt mẫu.",
+    useCases: [
+      "Thiết kế logo cho dự án khởi nghiệp sinh viên.",
+      "Kiểm tra logo hiện có ở kích thước nhỏ.",
+      "Dạy quy trình thiết kế nhận diện thương hiệu."
+    ],
+    pros: [
+      "Quy trình bài bản, có kiểm thử.",
+      "Công cụ Python không phụ thuộc."
+    ],
+    limits: [
+      "Thư viện logo chỉ để nghiên cứu, không sao chép; nên kiểm tra trùng nhãn hiệu trước khi dùng thật.",
+      "VNEconomics chưa cài đặt và kiểm thử skill này; mô tả tóm tắt theo README của tác giả."
+    ],
+    steps: [
+      "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+      "Đọc README của repo `kaankiziltug/logo-design-skill` để chọn cách cài phù hợp với agent bạn đang dùng.",
+      "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+      "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+    ],
+    faqs: [
+      {
+        q: "Logo Design Skill dùng giấy phép gì, có được dùng thương mại không?",
+        a: "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+      },
+      {
+        q: "VNEconomics đã kiểm thử Logo Design Skill chưa?",
+        a: "Chưa. Thông tin trên trang tóm tắt theo README của repo kaankiziltug/logo-design-skill và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+      }
+    ],
+    samplePrompt: "Run the logo brief for [BRAND], propose three concepts as SVG, and build the 16 px and one-color test sheets."
+  },
+  {
+    slug: "ai-job-search",
+    title: "AI Job Search: Khung tìm việc chạy trên Claude Code",
+    categorySlug: "career-productivity",
+    categoryName: "Nghề nghiệp, Sáng tạo & Năng suất",
+    costType: "opensource",
+    pointsCost: 10,
+    difficulty: "Trung bình",
+    shortDesc: "Khung tìm việc chạy trên máy bạn: tự lập hồ sơ năng lực, đánh giá mức phù hợp với tin tuyển dụng, viết CV và thư xin việc theo quy trình soạn và rà, chuẩn bị phỏng vấn, theo dõi kết quả.",
+    summary: "Tác giả là nhà địa vật lý mất việc cuối 2025; README ghi đã dùng khung này cho 69 hồ sơ, 20 vòng phỏng vấn đầu và một hợp đồng. Phần lõi không phụ thuộc ngôn ngữ, quốc gia.",
+    tldrAnswer: "AI Job Search (ai-job-search-dev/ai-job-search) là repo mã nguồn mở trên GitHub với 75.279 sao (tính đến 10/12/2026), giấy phép MIT. Khung tìm việc chạy trên máy bạn: tự lập hồ sơ năng lực, đánh giá mức phù hợp với tin tuyển dụng, viết CV và thư xin việc theo quy trình soạn và rà, chuẩn bị phỏng vấn, theo dõi kết quả.",
+    authorOrg: "Mads Lorentzen",
+    sourceRepo: "ai-job-search-dev/ai-job-search",
+    sourceUrl: "https://github.com/ai-job-search-dev/ai-job-search",
+    githubStars: "75,279",
+    githubStarsAsOf: "10/12/2026",
+    license: "MIT",
+    primaryTag: "75.3K Stars",
+    tags: [
+      "Job Search",
+      "CV Tailoring",
+      "MIT",
+      "Open Source"
+    ],
+    compatibleAgents: [
+      "Claude Code"
+    ],
+    formatLabel: "GitHub Repo (SKILL.md)",
+    languageLabel: "English",
+    isRecommended: true,
+    isMakeInVNE: false,
+    isAcademicEEAT: false,
+    adviceStudent: "Điền hồ sơ năng lực thật kỹ trước khi cho agent viết CV.",
+    benefitNote: "Mở khóa bằng 10 VNE Points để nhận link repo gốc trên GitHub và prompt mẫu.",
+    useCases: [
+      "Sinh viên năm cuối chuẩn bị hồ sơ xin việc.",
+      "Viết CV riêng cho từng vị trí.",
+      "Luyện phỏng vấn thử theo từng vòng."
+    ],
+    pros: [
+      "Quy trình đầy đủ, có lệnh rõ ràng.",
+      "Chạy cục bộ, dữ liệu ở máy bạn."
+    ],
+    limits: [
+      "Phần tìm tin tuyển dụng theo cổng việc làm nằm ở repo cộng đồng riêng; đồng bộ Gmail, Notion cần cấp quyền tài khoản.",
+      "VNEconomics chưa cài đặt và kiểm thử skill này; mô tả tóm tắt theo README của tác giả."
+    ],
+    steps: [
+      "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+      "Đọc README của repo `ai-job-search-dev/ai-job-search` để chọn cách cài phù hợp với agent bạn đang dùng.",
+      "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+      "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+    ],
+    faqs: [
+      {
+        q: "AI Job Search dùng giấy phép gì, có được dùng thương mại không?",
+        a: "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+      },
+      {
+        q: "VNEconomics đã kiểm thử AI Job Search chưa?",
+        a: "Chưa. Thông tin trên trang tóm tắt theo README của repo ai-job-search-dev/ai-job-search và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+      }
+    ],
+    samplePrompt: "Evaluate my fit for this job posting against my profile, then draft a tailored CV for my review: [POSTING]"
+  },
+  {
+    slug: "latex-resume-builder",
+    title: "LaTeX Resume Builder: Viết và biên dịch CV LaTeX thân thiện ATS",
+    categorySlug: "career-productivity",
+    categoryName: "Nghề nghiệp, Sáng tạo & Năng suất",
+    costType: "opensource",
+    pointsCost: 10,
+    difficulty: "Cơ bản",
+    shortDesc: "Ba skill: create-resume tạo CV một trang từ CV cũ, dữ liệu LinkedIn hoặc trò chuyện, chỉ dùng thông tin thật; tailor-resume chỉnh theo tin tuyển dụng và chỉ ra điểm khớp, thiếu; build-pdf biên dịch LaTeX sang PDF.",
+    summary: "Có mẫu tiếng Anh và tiếng Bồ Đào Nha, dùng được cho ngôn ngữ khác.",
+    tldrAnswer: "LaTeX Resume Builder (devcelio/resume-template) là repo mã nguồn mở trên GitHub với 1.797 sao (tính đến 10/12/2026), giấy phép Apache-2.0. Ba skill: create-resume tạo CV một trang từ CV cũ, dữ liệu LinkedIn hoặc trò chuyện, chỉ dùng thông tin thật; tailor-resume chỉnh theo tin tuyển dụng và chỉ ra điểm khớp, thiếu; build-pdf biên dịch LaTeX sang PDF.",
+    authorOrg: "devcelio",
+    sourceRepo: "devcelio/resume-template",
+    sourceUrl: "https://github.com/devcelio/resume-template",
+    githubStars: "1,797",
+    githubStarsAsOf: "10/12/2026",
+    license: "Apache-2.0",
+    primaryTag: "1.8K Stars",
+    tags: [
+      "Resume",
+      "LaTeX",
+      "Apache-2.0",
+      "Open Source"
+    ],
+    compatibleAgents: [
+      "Claude Code",
+      "Codex",
+      "GitHub Copilot",
+      "Antigravity",
+      "Cursor"
+    ],
+    formatLabel: "GitHub Repo (SKILL.md)",
+    languageLabel: "English / Tiếng Bồ Đào Nha",
+    isRecommended: false,
+    isMakeInVNE: false,
+    isAcademicEEAT: false,
+    adviceStudent: "Đưa số liệu thành tích cụ thể để CV có sức nặng.",
+    benefitNote: "Mở khóa bằng 10 VNE Points để nhận link repo gốc trên GitHub và prompt mẫu.",
+    useCases: [
+      "Sinh viên làm CV chuẩn ATS lần đầu.",
+      "Chỉnh CV theo từng vị trí ứng tuyển.",
+      "Giảng viên hướng dẫn kỹ năng viết CV."
+    ],
+    pros: [
+      "Không bịa thêm kinh nghiệm.",
+      "PDF gọn một trang."
+    ],
+    limits: [
+      "Cần cài Tectonic hoặc trình biên dịch LaTeX để xuất PDF.",
+      "VNEconomics chưa cài đặt và kiểm thử skill này; mô tả tóm tắt theo README của tác giả."
+    ],
+    steps: [
+      "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+      "Đọc README của repo `devcelio/resume-template` để chọn cách cài phù hợp với agent bạn đang dùng.",
+      "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+      "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+    ],
+    faqs: [
+      {
+        q: "LaTeX Resume Builder dùng giấy phép gì, có được dùng thương mại không?",
+        a: "Repo dùng giấy phép Apache-2.0, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+      },
+      {
+        q: "VNEconomics đã kiểm thử LaTeX Resume Builder chưa?",
+        a: "Chưa. Thông tin trên trang tóm tắt theo README của repo devcelio/resume-template và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+      }
+    ],
+    samplePrompt: "Make my resume from this old CV, then tailor it to this job posting and show what is missing: [CV] [POSTING]"
+  },
+  {
+    slug: "offer-toolkit",
+    title: "Offer Toolkit: 6 công cụ tìm việc từ đọc JD tới đàm phán lương",
+    categorySlug: "career-productivity",
+    categoryName: "Nghề nghiệp, Sáng tạo & Năng suất",
+    costType: "opensource",
+    pointsCost: 10,
+    difficulty: "Cơ bản",
+    shortDesc: "Sáu skill theo từng chặng tìm việc: lập danh sách việc làm, giải mã mô tả công việc, chỉnh CV với 12 mẫu in được, chuẩn bị câu hỏi hành vi, so sánh offer và đàm phán lương.",
+    summary: "Mỗi thư mục dùng độc lập được; README có ví dụ và câu hỏi thường gặp.",
+    tldrAnswer: "Offer Toolkit (yanliudesign/offer-toolkit-skill) là repo mã nguồn mở trên GitHub với 594 sao (tính đến 10/12/2026), giấy phép MIT. Sáu skill theo từng chặng tìm việc: lập danh sách việc làm, giải mã mô tả công việc, chỉnh CV với 12 mẫu in được, chuẩn bị câu hỏi hành vi, so sánh offer và đàm phán lương.",
+    authorOrg: "yanliudesign",
+    sourceRepo: "yanliudesign/offer-toolkit-skill",
+    sourceUrl: "https://github.com/yanliudesign/offer-toolkit-skill",
+    githubStars: "594",
+    githubStarsAsOf: "10/12/2026",
+    license: "MIT",
+    primaryTag: "594 Stars",
+    tags: [
+      "Job Hunt",
+      "Salary Negotiation",
+      "MIT",
+      "Open Source"
+    ],
+    compatibleAgents: [
+      "Claude Code",
+      "Codex",
+      "OpenCode",
+      "OpenClaw",
+      "Hermes"
+    ],
+    formatLabel: "GitHub Repo (SKILL.md)",
+    languageLabel: "English / Tiếng Trung",
+    isRecommended: false,
+    isMakeInVNE: false,
+    isAcademicEEAT: false,
+    adviceStudent: "Sinh viên nên dùng phần JD và câu hỏi hành vi trước.",
+    benefitNote: "Mở khóa bằng 10 VNE Points để nhận link repo gốc trên GitHub và prompt mẫu.",
+    useCases: [
+      "Giải mã JD để biết nhà tuyển dụng thật sự cần gì.",
+      "Chuẩn bị câu chuyện cho phỏng vấn hành vi.",
+      "So sánh hai offer và chuẩn bị đàm phán."
+    ],
+    pros: [
+      "Bao phủ cả chặng sau phỏng vấn.",
+      "Dùng từng phần riêng được."
+    ],
+    limits: [
+      "Ví dụ lương, thưởng theo thị trường Mỹ và Trung Quốc; cần tự điều chỉnh cho Việt Nam.",
+      "VNEconomics chưa cài đặt và kiểm thử skill này; mô tả tóm tắt theo README của tác giả."
+    ],
+    steps: [
+      "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+      "Đọc README của repo `yanliudesign/offer-toolkit-skill` để chọn cách cài phù hợp với agent bạn đang dùng.",
+      "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+      "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+    ],
+    faqs: [
+      {
+        q: "Offer Toolkit dùng giấy phép gì, có được dùng thương mại không?",
+        a: "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+      },
+      {
+        q: "VNEconomics đã kiểm thử Offer Toolkit chưa?",
+        a: "Chưa. Thông tin trên trang tóm tắt theo README của repo yanliudesign/offer-toolkit-skill và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+      }
+    ],
+    samplePrompt: "Use job-description-skill to decode this JD and give me an offer strategy, then list five behavioral questions to prepare: [JD]"
+  },
+  {
+    slug: "pm-skills-library",
+    title: "PM Skills: Thư viện hơn 1.700 skill nghề nghiệp, mỗi skill một file",
+    categorySlug: "career-productivity",
+    categoryName: "Nghề nghiệp, Sáng tạo & Năng suất",
+    costType: "opensource",
+    pointsCost: 10,
+    difficulty: "Cơ bản",
+    shortDesc: "Thư viện mã nguồn mở khoảng 1.704 skill (theo README), mỗi skill một file SKILL.md dạy AI làm một việc chuyên môn: viết PRD, báo cáo sự cố, tổng hợp phỏng vấn khách hàng, cập nhật cho lãnh đạo, giải mã tin tuyển dụng.",
+    summary: "\"PM\" nghĩa là Professional; có bản README nhiều ngôn ngữ và cài được qua nhiều công cụ.",
+    tldrAnswer: "PM Skills (mohitagw15856/pm-claude-skills) là repo mã nguồn mở trên GitHub với 1.660 sao (tính đến 10/12/2026), giấy phép MIT. Thư viện mã nguồn mở khoảng 1.704 skill (theo README), mỗi skill một file SKILL.md dạy AI làm một việc chuyên môn: viết PRD, báo cáo sự cố, tổng hợp phỏng vấn khách hàng, cập nhật cho lãnh đạo, giải mã tin tuyển dụng.",
+    authorOrg: "Mohit Aggarwal",
+    sourceRepo: "mohitagw15856/pm-claude-skills",
+    sourceUrl: "https://github.com/mohitagw15856/pm-claude-skills",
+    githubStars: "1,660",
+    githubStarsAsOf: "10/12/2026",
+    license: "MIT",
+    primaryTag: "1.7K Stars",
+    tags: [
+      "Professional Skills",
+      "PRD",
+      "MIT",
+      "Open Source"
+    ],
+    compatibleAgents: [
+      "Claude Code",
+      "ChatGPT",
+      "Gemini",
+      "Cursor",
+      "Codex"
+    ],
+    formatLabel: "GitHub Repo (SKILL.md)",
+    languageLabel: "English (đa ngôn ngữ README)",
+    isRecommended: false,
+    isMakeInVNE: false,
+    isAcademicEEAT: false,
+    adviceStudent: "Tìm đúng skill cho việc cần làm thay vì cài toàn bộ.",
+    benefitNote: "Mở khóa bằng 10 VNE Points để nhận link repo gốc trên GitHub và prompt mẫu.",
+    useCases: [
+      "Biến ghi chép phỏng vấn khách hàng thành PRD.",
+      "Soạn báo cáo gửi lãnh đạo.",
+      "Giảng viên dạy kỹ năng nghề nghiệp có mẫu tham khảo."
+    ],
+    pros: [
+      "Kho rất lớn, mỗi skill độc lập.",
+      "Chỉ là file văn bản, cài gỡ an toàn."
+    ],
+    limits: [
+      "Mô tả repo ghi 1.310 skill còn README ghi 1.704, số lượng thay đổi theo thời gian; chất lượng từng skill không đồng đều.",
+      "VNEconomics chưa cài đặt và kiểm thử skill này; mô tả tóm tắt theo README của tác giả."
+    ],
+    steps: [
+      "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+      "Đọc README của repo `mohitagw15856/pm-claude-skills` để chọn cách cài phù hợp với agent bạn đang dùng.",
+      "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+      "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+    ],
+    faqs: [
+      {
+        q: "PM Skills dùng giấy phép gì, có được dùng thương mại không?",
+        a: "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+      },
+      {
+        q: "VNEconomics đã kiểm thử PM Skills chưa?",
+        a: "Chưa. Thông tin trên trang tóm tắt theo README của repo mohitagw15856/pm-claude-skills và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+      }
+    ],
+    samplePrompt: "Turn these six customer call notes into a one-page PRD, a risk register with owners, and a stakeholder update: [NOTES]"
+  },
+  {
+    slug: "startup-skill",
+    title: "Startup Skill: Nghiên cứu thị trường, định vị và pitch cho dự án khởi nghiệp",
+    categorySlug: "career-productivity",
+    categoryName: "Nghề nghiệp, Sáng tạo & Năng suất",
+    costType: "opensource",
+    pointsCost: 10,
+    difficulty: "Trung bình",
+    shortDesc: "Bốn skill: startup-design chạy chiến lược 8 pha (nghiên cứu thị trường, khám phá khách hàng, đối thủ, thương hiệu, sản phẩm, dự phóng tài chính, thử nghiệm); startup-competitors làm battle card; startup-positioning theo khung April Dunford; startup-pitch soạn pitch nhiều độ dài.",
+    summary: "README nói nếu ý tưởng nên dừng thì skill sẽ nói thẳng; có chế độ đánh giá nhanh nên làm hay không.",
+    tldrAnswer: "Startup Skill (ferdinandobons/startup-skill) là repo mã nguồn mở trên GitHub với 1.349 sao (tính đến 10/12/2026), giấy phép MIT. Bốn skill: startup-design chạy chiến lược 8 pha (nghiên cứu thị trường, khám phá khách hàng, đối thủ, thương hiệu, sản phẩm, dự phóng tài chính, thử nghiệm); startup-competitors làm battle card; startup-positioning theo khung April Dunford; startup-pitch soạn pitch nhiều độ dài.",
+    authorOrg: "Ferdinando Bons",
+    sourceRepo: "ferdinandobons/startup-skill",
+    sourceUrl: "https://github.com/ferdinandobons/startup-skill",
+    githubStars: "1,349",
+    githubStarsAsOf: "10/12/2026",
+    license: "MIT",
+    primaryTag: "1.3K Stars",
+    tags: [
+      "Startup Strategy",
+      "Positioning",
+      "MIT",
+      "Open Source"
+    ],
+    compatibleAgents: [
+      "Claude Code"
+    ],
+    formatLabel: "GitHub Repo (SKILL.md)",
+    languageLabel: "English",
+    isRecommended: false,
+    isMakeInVNE: false,
+    isAcademicEEAT: false,
+    adviceStudent: "Dùng chế độ fast track để sàng lọc nhiều ý tưởng.",
+    benefitNote: "Mở khóa bằng 10 VNE Points để nhận link repo gốc trên GitHub và prompt mẫu.",
+    useCases: [
+      "Sinh viên thẩm định ý tưởng khởi nghiệp.",
+      "Làm battle card đối thủ cho kế hoạch kinh doanh.",
+      "Chuẩn bị pitch 1, 2, 5, 10 phút."
+    ],
+    pros: [
+      "Quy trình khởi nghiệp đầy đủ.",
+      "Có phần luyện hỏi đáp với nhà đầu tư."
+    ],
+    limits: [
+      "Khác Founder Skill và Startup Founder Skills đã có trên sàn; dữ liệu thị trường phụ thuộc khả năng tìm web của agent.",
+      "VNEconomics chưa cài đặt và kiểm thử skill này; mô tả tóm tắt theo README của tác giả."
+    ],
+    steps: [
+      "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+      "Đọc README của repo `ferdinandobons/startup-skill` để chọn cách cài phù hợp với agent bạn đang dùng.",
+      "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+      "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+    ],
+    faqs: [
+      {
+        q: "Startup Skill dùng giấy phép gì, có được dùng thương mại không?",
+        a: "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+      },
+      {
+        q: "VNEconomics đã kiểm thử Startup Skill chưa?",
+        a: "Chưa. Thông tin trên trang tóm tắt theo README của repo ferdinandobons/startup-skill và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+      }
+    ],
+    samplePrompt: "Quick validation, fast track mode: is [IDEA] worth building? Give a go or no-go with the three biggest risks."
+  },
+  {
+    slug: "sepia-de-ai-writing",
+    title: "Sepia: Bỏ dấu vết AI trong văn bản từ tầng cấu trúc",
+    categorySlug: "career-productivity",
+    categoryName: "Nghề nghiệp, Sáng tạo & Năng suất",
+    costType: "opensource",
+    pointsCost: 10,
+    difficulty: "Trung bình",
+    shortDesc: "Skill bỏ dấu vết AI trong văn bản: truyện được sửa kiến trúc kể chuyện trước khi đụng tới từ ngữ; văn bản chuyên môn (ghi chú phát hành, báo cáo sự cố, tài liệu kỹ thuật) được sửa theo nhịp câu và cách trình bày.",
+    summary: "README dẫn nghiên cứu StoryScope (2026) cho thấy đặc trưng cấu trúc tự sự giúp nhận ra văn AI; có hiệu chỉnh riêng cho tiếng Trung.",
+    tldrAnswer: "Sepia (Nanako0129/sepia) là repo mã nguồn mở trên GitHub với 4.077 sao (tính đến 10/12/2026), giấy phép MIT. Skill bỏ dấu vết AI trong văn bản: truyện được sửa kiến trúc kể chuyện trước khi đụng tới từ ngữ; văn bản chuyên môn (ghi chú phát hành, báo cáo sự cố, tài liệu kỹ thuật) được sửa theo nhịp câu và cách trình bày.",
+    authorOrg: "Nanako Tsai",
+    sourceRepo: "Nanako0129/sepia",
+    sourceUrl: "https://github.com/Nanako0129/sepia",
+    githubStars: "4,077",
+    githubStarsAsOf: "10/12/2026",
+    license: "MIT",
+    primaryTag: "4.1K Stars",
+    tags: [
+      "Humanizer",
+      "Writing Revision",
+      "MIT",
+      "Open Source"
+    ],
+    compatibleAgents: [
+      "Claude Code",
+      "Codex",
+      "Cursor",
+      "OpenCode"
+    ],
+    formatLabel: "GitHub Repo (SKILL.md)",
+    languageLabel: "English / Tiếng Trung / Tiếng Nhật",
+    isRecommended: false,
+    isMakeInVNE: false,
+    isAcademicEEAT: false,
+    adviceStudent: "Dùng để biên tập, vẫn khai báo việc dùng AI theo quy định của trường, tạp chí.",
+    benefitNote: "Mở khóa bằng 10 VNE Points để nhận link repo gốc trên GitHub và prompt mẫu.",
+    useCases: [
+      "Sửa bản nháp do AI viết cho tự nhiên hơn.",
+      "Trau chuốt tài liệu kỹ thuật, báo cáo.",
+      "Dạy viết sáng tạo với góc nhìn cấu trúc."
+    ],
+    pros: [
+      "Dựa trên nghiên cứu được dẫn nguồn.",
+      "Cài qua Skills CLI cho hơn 77 agent."
+    ],
+    limits: [
+      "Không dùng để che giấu việc dùng AI khi quy định học thuật yêu cầu khai báo.",
+      "VNEconomics chưa cài đặt và kiểm thử skill này; mô tả tóm tắt theo README của tác giả."
+    ],
+    steps: [
+      "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+      "Đọc README của repo `Nanako0129/sepia` để chọn cách cài phù hợp với agent bạn đang dùng.",
+      "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+      "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+    ],
+    faqs: [
+      {
+        q: "Sepia dùng giấy phép gì, có được dùng thương mại không?",
+        a: "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+      },
+      {
+        q: "VNEconomics đã kiểm thử Sepia chưa?",
+        a: "Chưa. Thông tin trên trang tóm tắt theo README của repo Nanako0129/sepia và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+      }
+    ],
+    samplePrompt: "Use sepia on this postmortem draft: keep every fact, fix the rhythm, and list the AI tells you removed: [DRAFT]"
+  },
+  {
+    slug: "ppt-master",
+    title: "PPT Master: AI tạo PowerPoint gốc, chỉnh sửa được từ tài liệu bất kỳ",
+    categorySlug: "powerpoint-slides",
+    categoryName: "Thiết kế PowerPoint & Slide",
+    costType: "opensource",
+    pointsCost: 10,
+    difficulty: "Trung bình",
+    shortDesc: "Chạy như một skill trong agent: yêu cầu \"làm slide từ PDF này\" và skill phân tích, thiết kế rồi xuất file PowerPoint gốc có slide master, hình khối gốc, biểu đồ và bảng gắn dữ liệu, chỉnh sửa được.",
+    summary: "Có thể rút mẫu thương hiệu, bố cục từ tài liệu tham khảo, hoặc điền vào bộ slide có sẵn; xử lý cục bộ theo README.",
+    tldrAnswer: "PPT Master (hugohe3/ppt-master) là repo mã nguồn mở trên GitHub với 83.576 sao (tính đến 10/12/2026), giấy phép MIT. Chạy như một skill trong agent: yêu cầu \"làm slide từ PDF này\" và skill phân tích, thiết kế rồi xuất file PowerPoint gốc có slide master, hình khối gốc, biểu đồ và bảng gắn dữ liệu, chỉnh sửa được.",
+    authorOrg: "Hugo He",
+    sourceRepo: "hugohe3/ppt-master",
+    sourceUrl: "https://github.com/hugohe3/ppt-master",
+    githubStars: "83,576",
+    githubStarsAsOf: "10/12/2026",
+    license: "MIT",
+    primaryTag: "83.6K Stars",
+    tags: [
+      "Native PPTX",
+      "Document to Slides",
+      "MIT",
+      "Open Source"
+    ],
+    compatibleAgents: [
+      "Claude Code",
+      "Codex",
+      "Cursor",
+      "Antigravity",
+      "GitHub Copilot"
+    ],
+    formatLabel: "GitHub Repo (SKILL.md)",
+    languageLabel: "English / Tiếng Trung",
+    isRecommended: true,
+    isMakeInVNE: false,
+    isAcademicEEAT: false,
+    adviceStudent: "Thử với một tài liệu ngắn, rồi tinh chỉnh trực tiếp trong PowerPoint.",
+    benefitNote: "Mở khóa bằng 10 VNE Points để nhận link repo gốc trên GitHub và prompt mẫu.",
+    useCases: [
+      "Giảng viên chuyển giáo trình PDF thành bài giảng.",
+      "Biến báo cáo nghiên cứu thành slide hội thảo.",
+      "Tạo mẫu slide theo nhận diện của khoa, trường."
+    ],
+    pros: [
+      "File PPTX gốc, sửa được trong PowerPoint.",
+      "Biểu đồ gắn dữ liệu thật."
+    ],
+    limits: [
+      "README có nhiều nội dung tài trợ và quảng cáo; chất lượng phụ thuộc mô hình AI bạn dùng.",
+      "VNEconomics chưa cài đặt và kiểm thử skill này; mô tả tóm tắt theo README của tác giả."
+    ],
+    steps: [
+      "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+      "Đọc README của repo `hugohe3/ppt-master` để chọn cách cài phù hợp với agent bạn đang dùng.",
+      "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+      "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+    ],
+    faqs: [
+      {
+        q: "PPT Master dùng giấy phép gì, có được dùng thương mại không?",
+        a: "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+      },
+      {
+        q: "VNEconomics đã kiểm thử PPT Master chưa?",
+        a: "Chưa. Thông tin trên trang tóm tắt theo README của repo hugohe3/ppt-master và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+      }
+    ],
+    samplePrompt: "Make a 12-slide native PowerPoint deck from this PDF for a 20-minute conference talk, with data charts where the source has numbers: [PDF]"
+  },
+  {
+    slug: "codex-ppt-skill",
+    title: "Codex PPT Skill: Tạo slide dạng hình ảnh bằng GPT-Image-2",
+    categorySlug: "powerpoint-slides",
+    categoryName: "Thiết kế PowerPoint & Slide",
+    costType: "opensource",
+    pointsCost: 10,
+    difficulty: "Trung bình",
+    shortDesc: "Skill tạo bộ slide dạng hình ảnh từ bài viết, báo cáo, dàn ý hoặc ý tưởng bằng GPT-Image-2; mạnh về thể hiện thị giác.",
+    summary: "Viết cho Codex nhưng dùng được trong Claude Code, OpenClaw, Hermes Agent; tác giả có skill đi kèm image-to-editable-ppt để chuyển sang dạng chỉnh sửa được.",
+    tldrAnswer: "Codex PPT Skill (ningzimu/codex-ppt-skill) là repo mã nguồn mở trên GitHub với 8.472 sao (tính đến 10/12/2026), giấy phép MIT. Skill tạo bộ slide dạng hình ảnh từ bài viết, báo cáo, dàn ý hoặc ý tưởng bằng GPT-Image-2; mạnh về thể hiện thị giác.",
+    authorOrg: "ningzimu",
+    sourceRepo: "ningzimu/codex-ppt-skill",
+    sourceUrl: "https://github.com/ningzimu/codex-ppt-skill",
+    githubStars: "8,472",
+    githubStarsAsOf: "10/12/2026",
+    license: "MIT",
+    primaryTag: "8.5K Stars",
+    tags: [
+      "Image-based Slides",
+      "GPT-Image-2",
+      "MIT",
+      "Open Source"
+    ],
+    compatibleAgents: [
+      "Codex",
+      "Claude Code",
+      "OpenClaw",
+      "Hermes"
+    ],
+    formatLabel: "GitHub Repo (SKILL.md)",
+    languageLabel: "Tiếng Trung / English / Tiếng Hàn",
+    isRecommended: false,
+    isMakeInVNE: false,
+    isAcademicEEAT: false,
+    adviceStudent: "Dùng cho slide cần ấn tượng thị giác; slide cần sửa nhiều nên chọn PPT Master.",
+    benefitNote: "Mở khóa bằng 10 VNE Points để nhận link repo gốc trên GitHub và prompt mẫu.",
+    useCases: [
+      "Làm slide giới thiệu có hình ảnh ấn tượng.",
+      "Minh họa ý tưởng cho buổi pitch.",
+      "Tạo slide trình bày nhanh từ bài viết."
+    ],
+    pros: [
+      "Hình ảnh đẹp, nhất quán.",
+      "Có kho ví dụ người dùng."
+    ],
+    limits: [
+      "Các thành phần trên slide không chỉnh sửa trực tiếp được; cần API sinh ảnh (có phí); môi trường ngoài Codex cần cấu hình thêm.",
+      "VNEconomics chưa cài đặt và kiểm thử skill này; mô tả tóm tắt theo README của tác giả."
+    ],
+    steps: [
+      "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+      "Đọc README của repo `ningzimu/codex-ppt-skill` để chọn cách cài phù hợp với agent bạn đang dùng.",
+      "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+      "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+    ],
+    faqs: [
+      {
+        q: "Codex PPT Skill dùng giấy phép gì, có được dùng thương mại không?",
+        a: "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+      },
+      {
+        q: "VNEconomics đã kiểm thử Codex PPT Skill chưa?",
+        a: "Chưa. Thông tin trên trang tóm tắt theo README của repo ningzimu/codex-ppt-skill và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+      }
+    ],
+    samplePrompt: "Use codex-ppt to turn this article into an 8-slide image-based deck with a consistent visual style: [ARTICLE]"
+  },
+  {
+    slug: "ppt-design-skill",
+    title: "PPT Design Skill: Thiết kế PowerPoint chú trọng quyết định thiết kế và chất lượng bàn giao",
+    categorySlug: "powerpoint-slides",
+    categoryName: "Thiết kế PowerPoint & Slide",
+    costType: "opensource",
+    pointsCost: 10,
+    difficulty: "Trung bình",
+    shortDesc: "Skill lo xác nhận yêu cầu, cấu trúc, phương án thị giác, điều phối tạo file và kiểm tra hình ảnh PNG từng trang rồi sửa; phần tạo PPTX do thư viện Python pptx-designer đảm nhiệm.",
+    summary: "Chế độ Build Mode cho slide bàn giao khách hàng, lãnh đạo, nhà đầu tư: lên kế hoạch từng trang và kiểm tra lại qua PPTX, PDF, PNG.",
+    tldrAnswer: "PPT Design Skill (sunchaokun/PPT-Design-Skill) là repo mã nguồn mở trên GitHub với 544 sao (tính đến 10/12/2026), giấy phép MIT. Skill lo xác nhận yêu cầu, cấu trúc, phương án thị giác, điều phối tạo file và kiểm tra hình ảnh PNG từng trang rồi sửa; phần tạo PPTX do thư viện Python pptx-designer đảm nhiệm.",
+    authorOrg: "sunchaokun",
+    sourceRepo: "sunchaokun/PPT-Design-Skill",
+    sourceUrl: "https://github.com/sunchaokun/PPT-Design-Skill",
+    githubStars: "544",
+    githubStarsAsOf: "10/12/2026",
+    license: "MIT",
+    primaryTag: "544 Stars",
+    tags: [
+      "Slide Design",
+      "Python PPTX",
+      "MIT",
+      "Open Source"
+    ],
+    compatibleAgents: [
+      "OpenCode",
+      "Claude Code",
+      "Codex"
+    ],
+    formatLabel: "GitHub Repo (SKILL.md)",
+    languageLabel: "Tiếng Trung / English",
+    isRecommended: false,
+    isMakeInVNE: false,
+    isAcademicEEAT: false,
+    adviceStudent: "Chọn Build Mode cho slide quan trọng, FreeStyle Mode khi cần nháp nhanh.",
+    benefitNote: "Mở khóa bằng 10 VNE Points để nhận link repo gốc trên GitHub và prompt mẫu.",
+    useCases: [
+      "Làm slide báo cáo chính thức cho lãnh đạo.",
+      "Soạn slide đề xuất dự án, gọi vốn.",
+      "Bài giảng cần bố cục chỉn chu."
+    ],
+    pros: [
+      "Có bước kiểm tra hình ảnh và sửa lại.",
+      "File PPTX thật."
+    ],
+    limits: [
+      "README chủ yếu bằng tiếng Trung; cần cài Python và thư viện pptx-designer.",
+      "VNEconomics chưa cài đặt và kiểm thử skill này; mô tả tóm tắt theo README của tác giả."
+    ],
+    steps: [
+      "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+      "Đọc README của repo `sunchaokun/PPT-Design-Skill` để chọn cách cài phù hợp với agent bạn đang dùng.",
+      "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+      "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+    ],
+    faqs: [
+      {
+        q: "PPT Design Skill dùng giấy phép gì, có được dùng thương mại không?",
+        a: "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+      },
+      {
+        q: "VNEconomics đã kiểm thử PPT Design Skill chưa?",
+        a: "Chưa. Thông tin trên trang tóm tắt theo README của repo sunchaokun/PPT-Design-Skill và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+      }
+    ],
+    samplePrompt: "Use Build Mode to plan and generate a 10-slide strategy deck from these notes, then review each slide as PNG: [NOTES]"
+  },
+  {
+    slug: "kami-document-layout",
+    title: "Kami: Quy tắc dàn trang để agent xuất PDF, PNG và PowerPoint đẹp",
+    categorySlug: "powerpoint-slides",
+    categoryName: "Thiết kế PowerPoint & Slide",
+    costType: "opensource",
+    pointsCost: 10,
+    difficulty: "Cơ bản",
+    shortDesc: "Kami (\"giấy\" trong tiếng Nhật) cho agent quy tắc dàn trang và mẫu để xuất PDF, PNG và PowerPoint chỉnh sửa được, gồm 9 mẫu tài liệu và thẻ ảnh mạng xã hội nhiều màu giấy.",
+    summary: "Cùng tác giả Waza; README có các file PDF mẫu nhiều định dạng, ngôn ngữ.",
+    tldrAnswer: "Kami (tw93/Kami) là repo mã nguồn mở trên GitHub với 12.783 sao (tính đến 10/12/2026), giấy phép MIT. Kami (\"giấy\" trong tiếng Nhật) cho agent quy tắc dàn trang và mẫu để xuất PDF, PNG và PowerPoint chỉnh sửa được, gồm 9 mẫu tài liệu và thẻ ảnh mạng xã hội nhiều màu giấy.",
+    authorOrg: "Tw93",
+    sourceRepo: "tw93/Kami",
+    sourceUrl: "https://github.com/tw93/Kami",
+    githubStars: "12,783",
+    githubStarsAsOf: "10/12/2026",
+    license: "MIT",
+    primaryTag: "12.8K Stars",
+    tags: [
+      "Document Layout",
+      "PDF Export",
+      "MIT",
+      "Open Source"
+    ],
+    compatibleAgents: [
+      "Claude Code",
+      "Codex",
+      "Cursor"
+    ],
+    formatLabel: "GitHub Repo (SKILL.md)",
+    languageLabel: "English / Tiếng Trung / Tiếng Đức",
+    isRecommended: false,
+    isMakeInVNE: false,
+    isAcademicEEAT: false,
+    adviceStudent: "Thử xuất một tài liệu ngắn để xem phong cách có hợp không.",
+    benefitNote: "Mở khóa bằng 10 VNE Points để nhận link repo gốc trên GitHub và prompt mẫu.",
+    useCases: [
+      "Xuất tài liệu, đề cương, báo cáo thành PDF đẹp.",
+      "Làm thẻ ảnh chia sẻ lên mạng xã hội.",
+      "Tạo slide PowerPoint gọn gàng."
+    ],
+    pros: [
+      "Mẫu thiết kế tinh gọn.",
+      "Một bản cài dùng chung cho nhiều agent."
+    ],
+    limits: [
+      "Phong cách tối giản cố định, có thể không hợp mẫu nhận diện của đơn vị.",
+      "VNEconomics chưa cài đặt và kiểm thử skill này; mô tả tóm tắt theo README của tác giả."
+    ],
+    steps: [
+      "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+      "Đọc README của repo `tw93/Kami` để chọn cách cài phù hợp với agent bạn đang dùng.",
+      "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+      "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+    ],
+    faqs: [
+      {
+        q: "Kami dùng giấy phép gì, có được dùng thương mại không?",
+        a: "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+      },
+      {
+        q: "VNEconomics đã kiểm thử Kami chưa?",
+        a: "Chưa. Thông tin trên trang tóm tắt theo README của repo tw93/Kami và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+      }
+    ],
+    samplePrompt: "/kami Turn this course syllabus into a two-page PDF with a clean layout: [SYLLABUS]"
+  },
+  {
+    slug: "waza-engineering-habits",
+    title: "Waza: Biến thói quen kỹ sư giỏi thành skill cho agent",
+    categorySlug: "vibecode-automation",
+    categoryName: "Vibe Coding & Tự động hóa",
+    costType: "opensource",
+    pointsCost: 10,
+    difficulty: "Trung bình",
+    shortDesc: "Tám skill theo thói quen kỹ sư: /think phản biện vấn đề và lập kế hoạch, /ui làm giao diện có định hướng thẩm mỹ, /check rà diff trước khi merge, /hunt gỡ lỗi tìm nguyên nhân gốc, /write sửa văn xuôi, /learn nghiên cứu lĩnh vực mới, /read tóm tắt URL hoặc PDF, /health kiểm tra cấu hình agent.",
+    summary: "Mỗi skill có tài liệu tham khảo, script hỗ trợ và các bẫy rút ra từ lỗi thật, theo README.",
+    tldrAnswer: "Waza (tw93/Waza) là repo mã nguồn mở trên GitHub với 7.712 sao (tính đến 10/12/2026), giấy phép MIT. Tám skill theo thói quen kỹ sư: /think phản biện vấn đề và lập kế hoạch, /ui làm giao diện có định hướng thẩm mỹ, /check rà diff trước khi merge, /hunt gỡ lỗi tìm nguyên nhân gốc, /write sửa văn xuôi, /learn nghiên cứu lĩnh vực mới, /read tóm tắt URL hoặc PDF, /health kiểm tra cấu hình agent.",
+    authorOrg: "Tw93",
+    sourceRepo: "tw93/Waza",
+    sourceUrl: "https://github.com/tw93/Waza",
+    githubStars: "7,712",
+    githubStarsAsOf: "10/12/2026",
+    license: "MIT",
+    primaryTag: "7.7K Stars",
+    tags: [
+      "Engineering Habits",
+      "Debugging",
+      "MIT",
+      "Open Source"
+    ],
+    compatibleAgents: [
+      "Claude Code",
+      "Codex",
+      "Cursor",
+      "Gemini CLI"
+    ],
+    formatLabel: "GitHub Repo (SKILL.md)",
+    languageLabel: "English / Tiếng Trung / Tiếng Đức",
+    isRecommended: false,
+    isMakeInVNE: false,
+    isAcademicEEAT: false,
+    adviceStudent: "Bắt đầu với /think và /hunt.",
+    benefitNote: "Mở khóa bằng 10 VNE Points để nhận link repo gốc trên GitHub và prompt mẫu.",
+    useCases: [
+      "Lập kế hoạch trước khi code tính năng mới.",
+      "Gỡ lỗi có hệ thống.",
+      "Rà code trước khi phát hành."
+    ],
+    pros: [
+      "Gọn, mỗi skill một việc rõ.",
+      "Hỗ trợ nhiều agent."
+    ],
+    limits: [
+      "Thiên về phát triển phần mềm; /write tối ưu cho tiếng Trung và tiếng Anh.",
+      "VNEconomics chưa cài đặt và kiểm thử skill này; mô tả tóm tắt theo README của tác giả."
+    ],
+    steps: [
+      "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+      "Đọc README của repo `tw93/Waza` để chọn cách cài phù hợp với agent bạn đang dùng.",
+      "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+      "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+    ],
+    faqs: [
+      {
+        q: "Waza dùng giấy phép gì, có được dùng thương mại không?",
+        a: "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+      },
+      {
+        q: "VNEconomics đã kiểm thử Waza chưa?",
+        a: "Chưa. Thông tin trên trang tóm tắt theo README của repo tw93/Waza và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+      }
+    ],
+    samplePrompt: "/think I want to add [FEATURE] to this project. Challenge the idea, then give a plan another agent can implement."
+  },
+  {
+    slug: "context-engineering-skills",
+    title: "Agent Skills for Context Engineering: Kỹ thuật ngữ cảnh cho hệ thống agent",
+    categorySlug: "vibecode-automation",
+    categoryName: "Vibe Coding & Tự động hóa",
+    costType: "opensource",
+    pointsCost: 10,
+    difficulty: "Nâng cao",
+    shortDesc: "Bộ khoảng 26 skill về kỹ thuật ngữ cảnh và harness: quản lý cửa sổ ngữ cảnh, kiến trúc nhiều agent, bộ nhớ, công cụ, đánh giá, để xây hệ thống agent chạy thật.",
+    summary: "README liệt kê các bài nghiên cứu (Đại học Bắc Kinh, khảo sát của CMU, Yale và cộng sự) trích dẫn repo này.",
+    tldrAnswer: "Agent Skills for Context Engineering (muratcankoylan/Agent-Skills-for-Context-Engineering) là repo mã nguồn mở trên GitHub với 18.509 sao (tính đến 10/12/2026), giấy phép MIT. Bộ khoảng 26 skill về kỹ thuật ngữ cảnh và harness: quản lý cửa sổ ngữ cảnh, kiến trúc nhiều agent, bộ nhớ, công cụ, đánh giá, để xây hệ thống agent chạy thật.",
+    authorOrg: "Muratcan Koylan",
+    sourceRepo: "muratcankoylan/Agent-Skills-for-Context-Engineering",
+    sourceUrl: "https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering",
+    githubStars: "18,509",
+    githubStarsAsOf: "10/12/2026",
+    license: "MIT",
+    primaryTag: "18.5K Stars",
+    tags: [
+      "Context Engineering",
+      "Multi-agent",
+      "MIT",
+      "Open Source"
+    ],
+    compatibleAgents: [
+      "Claude Code",
+      "Codex",
+      "Cursor"
+    ],
+    formatLabel: "GitHub Repo (SKILL.md)",
+    languageLabel: "English",
+    isRecommended: false,
+    isMakeInVNE: false,
+    isAcademicEEAT: false,
+    adviceStudent: "Đọc nhóm skill nền tảng trước khi sang kiến trúc nhiều agent.",
+    benefitNote: "Mở khóa bằng 10 VNE Points để nhận link repo gốc trên GitHub và prompt mẫu.",
+    useCases: [
+      "Thiết kế hệ thống nhiều agent cho doanh nghiệp.",
+      "Học kỹ thuật ngữ cảnh một cách hệ thống.",
+      "Giảng dạy môn kiến trúc ứng dụng AI."
+    ],
+    pros: [
+      "Có nền tảng lý thuyết, được trích dẫn.",
+      "Đi từ cơ bản tới nâng cao."
+    ],
+    limits: [
+      "Thiên về kiến thức cho người xây agent, không phải skill làm việc văn phòng.",
+      "VNEconomics chưa cài đặt và kiểm thử skill này; mô tả tóm tắt theo README của tác giả."
+    ],
+    steps: [
+      "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+      "Đọc README của repo `muratcankoylan/Agent-Skills-for-Context-Engineering` để chọn cách cài phù hợp với agent bạn đang dùng.",
+      "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+      "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+    ],
+    faqs: [
+      {
+        q: "Agent Skills for Context Engineering dùng giấy phép gì, có được dùng thương mại không?",
+        a: "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+      },
+      {
+        q: "VNEconomics đã kiểm thử Agent Skills for Context Engineering chưa?",
+        a: "Chưa. Thông tin trên trang tóm tắt theo README của repo muratcankoylan/Agent-Skills-for-Context-Engineering và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+      }
+    ],
+    samplePrompt: "Use context-fundamentals to review my agent's system prompt and tool outputs, and suggest how to cut context waste."
+  },
+  {
+    slug: "web-quality-skills",
+    title: "Web Quality Skills: Tối ưu hiệu năng, truy cập, SEO website theo Lighthouse",
+    categorySlug: "vibecode-automation",
+    categoryName: "Vibe Coding & Tự động hóa",
+    costType: "opensource",
+    pointsCost: 10,
+    difficulty: "Trung bình",
+    shortDesc: "Sáu skill tối ưu website dựa trên đo lường: audit tổng thể, hiệu năng, Core Web Vitals (LCP, INP, CLS), khả năng truy cập WCAG 2.2, SEO, thực hành tốt về bảo mật và mã.",
+    summary: "Dùng Lighthouse và Chrome DevTools cho agent khi có; repo không chính thức của Addy Osmani, dùng với mọi framework.",
+    tldrAnswer: "Web Quality Skills (addyosmani/web-quality-skills) là repo mã nguồn mở trên GitHub với 3.191 sao (tính đến 10/12/2026), giấy phép MIT. Sáu skill tối ưu website dựa trên đo lường: audit tổng thể, hiệu năng, Core Web Vitals (LCP, INP, CLS), khả năng truy cập WCAG 2.2, SEO, thực hành tốt về bảo mật và mã.",
+    authorOrg: "Addy Osmani",
+    sourceRepo: "addyosmani/web-quality-skills",
+    sourceUrl: "https://github.com/addyosmani/web-quality-skills",
+    githubStars: "3,191",
+    githubStarsAsOf: "10/12/2026",
+    license: "MIT",
+    primaryTag: "3.2K Stars",
+    tags: [
+      "Core Web Vitals",
+      "Accessibility",
+      "MIT",
+      "Open Source"
+    ],
+    compatibleAgents: [
+      "Agent Skills (SKILL.md)"
+    ],
+    formatLabel: "GitHub Repo (SKILL.md)",
+    languageLabel: "English",
+    isRecommended: false,
+    isMakeInVNE: false,
+    isAcademicEEAT: false,
+    adviceStudent: "Chạy web-quality-audit trước để có danh sách ưu tiên.",
+    benefitNote: "Mở khóa bằng 10 VNE Points để nhận link repo gốc trên GitHub và prompt mẫu.",
+    useCases: [
+      "Audit tốc độ và Core Web Vitals của website.",
+      "Kiểm tra khả năng truy cập cho người khuyết tật.",
+      "Rà SEO kỹ thuật trước khi ra mắt."
+    ],
+    pros: [
+      "Dựa trên đo lường thật.",
+      "Không phụ thuộc framework."
+    ],
+    limits: [
+      "Audit trực tiếp cần Chrome DevTools MCP; khoảng 3 tháng chưa cập nhật.",
+      "VNEconomics chưa cài đặt và kiểm thử skill này; mô tả tóm tắt theo README của tác giả."
+    ],
+    steps: [
+      "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+      "Đọc README của repo `addyosmani/web-quality-skills` để chọn cách cài phù hợp với agent bạn đang dùng.",
+      "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+      "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+    ],
+    faqs: [
+      {
+        q: "Web Quality Skills dùng giấy phép gì, có được dùng thương mại không?",
+        a: "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+      },
+      {
+        q: "VNEconomics đã kiểm thử Web Quality Skills chưa?",
+        a: "Chưa. Thông tin trên trang tóm tắt theo README của repo addyosmani/web-quality-skills và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+      }
+    ],
+    samplePrompt: "Audit [URL] for web quality: Core Web Vitals, accessibility and SEO. Give the top five fixes with evidence."
+  },
+  {
+    slug: "effective-html",
+    title: "Effective HTML: Skill tạo trang HTML hữu ích, từ wireframe tới prototype",
+    categorySlug: "vibecode-automation",
+    categoryName: "Vibe Coding & Tự động hóa",
+    costType: "opensource",
+    pointsCost: 10,
+    difficulty: "Cơ bản",
+    shortDesc: "Tám skill tạo trang HTML độc lập hữu ích: wireframe độ trung thực thấp, prototype tương tác, kế hoạch, sơ đồ.",
+    summary: "README khuyên dùng repo như tài liệu tham khảo trước, bộ skill cài đặt sau; có trang hướng dẫn Effective HTML.",
+    tldrAnswer: "Effective HTML (plannotator/effective-html) là repo mã nguồn mở trên GitHub với 4.416 sao (tính đến 10/12/2026), giấy phép MIT. Tám skill tạo trang HTML độc lập hữu ích: wireframe độ trung thực thấp, prototype tương tác, kế hoạch, sơ đồ.",
+    authorOrg: "plannotator",
+    sourceRepo: "plannotator/effective-html",
+    sourceUrl: "https://github.com/plannotator/effective-html",
+    githubStars: "4,416",
+    githubStarsAsOf: "10/12/2026",
+    license: "MIT",
+    primaryTag: "4.4K Stars",
+    tags: [
+      "HTML Artifacts",
+      "Prototyping",
+      "MIT",
+      "Open Source"
+    ],
+    compatibleAgents: [
+      "Claude Code",
+      "Codex"
+    ],
+    formatLabel: "GitHub Repo (SKILL.md)",
+    languageLabel: "English / Tiếng Trung",
+    isRecommended: false,
+    isMakeInVNE: false,
+    isAcademicEEAT: false,
+    adviceStudent: "Dùng để trao đổi ý tưởng nhanh với nhóm hoặc khách hàng.",
+    benefitNote: "Mở khóa bằng 10 VNE Points để nhận link repo gốc trên GitHub và prompt mẫu.",
+    useCases: [
+      "Phác wireframe ý tưởng sản phẩm.",
+      "Trình bày kế hoạch dự án bằng trang HTML trực quan.",
+      "Làm prototype để thử với người dùng."
+    ],
+    pros: [
+      "Gọn, tập trung.",
+      "Dùng được mà không cần cài."
+    ],
+    limits: [
+      "Kết quả là trang HTML tĩnh, không phải ứng dụng hoàn chỉnh.",
+      "VNEconomics chưa cài đặt và kiểm thử skill này; mô tả tóm tắt theo README của tác giả."
+    ],
+    steps: [
+      "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+      "Đọc README của repo `plannotator/effective-html` để chọn cách cài phù hợp với agent bạn đang dùng.",
+      "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+      "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+    ],
+    faqs: [
+      {
+        q: "Effective HTML dùng giấy phép gì, có được dùng thương mại không?",
+        a: "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+      },
+      {
+        q: "VNEconomics đã kiểm thử Effective HTML chưa?",
+        a: "Chưa. Thông tin trên trang tóm tắt theo README của repo plannotator/effective-html và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+      }
+    ],
+    samplePrompt: "Make a low-fidelity HTML wireframe for a course registration page with three screens: list, detail, confirm."
+  },
+  {
+    slug: "oil-ui",
+    title: "Oil UI: Skill thiết kế UI/UX trọn vòng cho agent lập trình",
+    categorySlug: "vibecode-automation",
+    categoryName: "Vibe Coding & Tự động hóa",
+    costType: "opensource",
+    pointsCost: 10,
+    difficulty: "Trung bình",
+    shortDesc: "Skill thiết kế giao diện cho agent: đề xuất một hướng thị giác rõ ràng, so sánh 3 hướng khi cần, dựng lại bố cục từ ảnh chụp, rà soát giao diện trên trình duyệt thật và kiểm tra UX.",
+    summary: "README có thư viện 141 ví dụ; có cả skill mã nguồn mở oil-motion-effect cho hiệu ứng chuyển động.",
+    tldrAnswer: "Oil UI (oil-oil/oil-ui) là repo mã nguồn mở trên GitHub với 4.506 sao (tính đến 10/12/2026), giấy phép MIT. Skill thiết kế giao diện cho agent: đề xuất một hướng thị giác rõ ràng, so sánh 3 hướng khi cần, dựng lại bố cục từ ảnh chụp, rà soát giao diện trên trình duyệt thật và kiểm tra UX.",
+    authorOrg: "oil-oil",
+    sourceRepo: "oil-oil/oil-ui",
+    sourceUrl: "https://github.com/oil-oil/oil-ui",
+    githubStars: "4,506",
+    githubStarsAsOf: "10/12/2026",
+    license: "MIT",
+    primaryTag: "4.5K Stars",
+    tags: [
+      "UI Design",
+      "Frontend",
+      "MIT",
+      "Open Source"
+    ],
+    compatibleAgents: [
+      "Claude Code",
+      "Codex",
+      "Cursor"
+    ],
+    formatLabel: "GitHub Repo (SKILL.md)",
+    languageLabel: "English / Tiếng Trung / Tiếng Nhật",
+    isRecommended: false,
+    isMakeInVNE: false,
+    isAcademicEEAT: false,
+    adviceStudent: "Dùng bản mã nguồn mở cho dự án nhỏ trước.",
+    benefitNote: "Mở khóa bằng 10 VNE Points để nhận link repo gốc trên GitHub và prompt mẫu.",
+    useCases: [
+      "Thiết kế trang web, dashboard từ đầu.",
+      "Dựng lại giao diện từ ảnh chụp màn hình.",
+      "Rà UX một trang có sẵn."
+    ],
+    pros: [
+      "Có so sánh nhiều hướng thiết kế.",
+      "Kho ví dụ lớn."
+    ],
+    limits: [
+      "Một số tính năng thuộc bản Pro trả phí; bản mã nguồn mở có giới hạn.",
+      "VNEconomics chưa cài đặt và kiểm thử skill này; mô tả tóm tắt theo README của tác giả."
+    ],
+    steps: [
+      "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+      "Đọc README của repo `oil-oil/oil-ui` để chọn cách cài phù hợp với agent bạn đang dùng.",
+      "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+      "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+    ],
+    faqs: [
+      {
+        q: "Oil UI dùng giấy phép gì, có được dùng thương mại không?",
+        a: "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+      },
+      {
+        q: "VNEconomics đã kiểm thử Oil UI chưa?",
+        a: "Chưa. Thông tin trên trang tóm tắt theo README của repo oil-oil/oil-ui và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+      }
+    ],
+    samplePrompt: "Design a landing page for [PRODUCT]. Recommend one visual direction, build it, then review it in the browser on mobile and desktop."
+  },
+  {
+    slug: "answer-me-with-html",
+    title: "Answer me with HTML: Trả lời câu hỏi khó bằng một trang HTML dễ đọc",
+    categorySlug: "vibecode-automation",
+    categoryName: "Vibe Coding & Tự động hóa",
+    costType: "opensource",
+    pointsCost: 10,
+    difficulty: "Cơ bản",
+    shortDesc: "Hỏi như bình thường (giải thích bắt tay ba bước TCP, so sánh Redis và Memcached), agent viết bản nháp Markdown ngắn rồi CLI đi kèm dựng thành trang HTML có sơ đồ.",
+    summary: "README đo được mô hình chỉ viết khoảng 1/8 số token so với tự viết HTML và nhanh hơn khoảng 2,6 lần; số liệu benchmark có trong repo.",
+    tldrAnswer: "Answer me with HTML (QingYunA/answer-me-with-html) là repo mã nguồn mở trên GitHub với 6.904 sao (tính đến 10/12/2026), giấy phép MIT. Hỏi như bình thường (giải thích bắt tay ba bước TCP, so sánh Redis và Memcached), agent viết bản nháp Markdown ngắn rồi CLI đi kèm dựng thành trang HTML có sơ đồ.",
+    authorOrg: "QingYunA",
+    sourceRepo: "QingYunA/answer-me-with-html",
+    sourceUrl: "https://github.com/QingYunA/answer-me-with-html",
+    githubStars: "6,904",
+    githubStarsAsOf: "10/12/2026",
+    license: "MIT",
+    primaryTag: "6.9K Stars",
+    tags: [
+      "HTML Answers",
+      "Explainers",
+      "MIT",
+      "Open Source"
+    ],
+    compatibleAgents: [
+      "Claude Code",
+      "Codex",
+      "Cursor",
+      "OpenCode"
+    ],
+    formatLabel: "GitHub Repo (SKILL.md)",
+    languageLabel: "English / Tiếng Trung / Tiếng Nhật",
+    isRecommended: false,
+    isMakeInVNE: false,
+    isAcademicEEAT: false,
+    adviceStudent: "Dùng cho câu hỏi cần sơ đồ hoặc so sánh nhiều chiều.",
+    benefitNote: "Mở khóa bằng 10 VNE Points để nhận link repo gốc trên GitHub và prompt mẫu.",
+    useCases: [
+      "Giải thích khái niệm kỹ thuật cho sinh viên bằng trang trực quan.",
+      "So sánh công nghệ để ra quyết định.",
+      "Tạo tài liệu tham khảo một trang."
+    ],
+    pros: [
+      "Nhanh và tiết kiệm token.",
+      "Không cần npm install, CLI đóng gói sẵn."
+    ],
+    limits: [
+      "Cần Node.js 20 trở lên; README có nội dung tài trợ.",
+      "VNEconomics chưa cài đặt và kiểm thử skill này; mô tả tóm tắt theo README của tác giả."
+    ],
+    steps: [
+      "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+      "Đọc README của repo `QingYunA/answer-me-with-html` để chọn cách cài phù hợp với agent bạn đang dùng.",
+      "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+      "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+    ],
+    faqs: [
+      {
+        q: "Answer me with HTML dùng giấy phép gì, có được dùng thương mại không?",
+        a: "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+      },
+      {
+        q: "VNEconomics đã kiểm thử Answer me with HTML chưa?",
+        a: "Chưa. Thông tin trên trang tóm tắt theo README của repo QingYunA/answer-me-with-html và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+      }
+    ],
+    samplePrompt: "Answer with HTML: compare REST and GraphQL for a university course-registration system."
+  },
 ];
