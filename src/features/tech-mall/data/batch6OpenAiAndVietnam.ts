@@ -993,7 +993,7 @@ export const BATCH_6_OPEN_AI_AND_VN: TechProductItem[] = [
   {
     slug: 'haravan-omnichannel-commerce',
     division: 'solution',
-    categorySlug: 'digital-twin-rpa-erp',
+    categorySlug: 'commerce-crm-cx',
     titleVi: 'Haravan (Nền tảng bán hàng đa kênh Việt Nam)',
     titleEn: 'Haravan (Vietnamese Omnichannel Commerce Platform)',
     vendor: 'Haravan',

@@ -7,14 +7,17 @@ import {
   Bookmark,
   Bot,
   Box,
+  Car,
   Check,
   CheckCircle2,
   Cloud,
+  Code2,
   Cpu,
   Database,
   ExternalLink,
   FileText,
   Filter,
+  GraduationCap,
   GitCompareArrows,
   HeartPulse,
   HelpCircle,
@@ -33,6 +36,7 @@ import {
   ShieldCheck,
   Sparkles,
   Star,
+  Store,
   Trash2,
   Workflow,
   X,
@@ -123,6 +127,14 @@ function renderCategoryIcon(iconKey: string, className = 'w-4 h-4'): React.React
       return <Landmark className={className} />;
     case 'leaf':
       return <Leaf className={className} />;
+    case 'code':
+      return <Code2 className={className} />;
+    case 'store':
+      return <Store className={className} />;
+    case 'graduation':
+      return <GraduationCap className={className} />;
+    case 'car':
+      return <Car className={className} />;
     default:
       return <Layers className={className} />;
   }

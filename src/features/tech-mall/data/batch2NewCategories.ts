@@ -116,7 +116,7 @@ export const BATCH_2_NEW_CATEGORIES: TechProductItem[] = [
   {
     slug: 'abb-terra-360-ev-charger',
     division: 'hardware',
-    categorySlug: 'clean-energy-storage',
+    categorySlug: 'ev-smart-mobility',
     titleVi: 'ABB Terra 360 (Trụ Sạc nhanh Xe điện Công suất 360 kW)',
     titleEn: 'ABB E-mobility Terra 360 (360 kW All-in-One EV Fast Charger)',
     vendor: 'ABB E-mobility',
@@ -332,7 +332,7 @@ export const BATCH_2_NEW_CATEGORIES: TechProductItem[] = [
   {
     slug: 'chargepoint-express-plus',
     division: 'hardware',
-    categorySlug: 'clean-energy-storage',
+    categorySlug: 'ev-smart-mobility',
     titleVi: 'ChargePoint Express Plus (Hệ thống Sạc Siêu nhanh Mô-đun Mở rộng)',
     titleEn: 'ChargePoint Express Plus (Modular DC Fast Charging Platform)',
     vendor: 'ChargePoint',
@@ -935,7 +935,7 @@ export const BATCH_2_NEW_CATEGORIES: TechProductItem[] = [
   {
     slug: 'cursor-ai-code-editor',
     division: 'solution',
-    categorySlug: 'generative-ai-agents',
+    categorySlug: 'ai-dev-tools',
     titleVi: 'Cursor (Trình soạn thảo Mã nguồn AI-First Tăng tốc Lập trình)',
     titleEn: 'Cursor (AI-First Code Editor & Agentic IDE)',
     vendor: 'Anysphere',

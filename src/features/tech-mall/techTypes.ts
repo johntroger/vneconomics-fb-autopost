@@ -18,7 +18,11 @@ export type TechCategorySlug =
   | 'generative-ai-agents'
   | 'digital-twin-rpa-erp'
   | 'fintech-payments-regtech'
-  | 'esg-carbon-tech';
+  | 'esg-carbon-tech'
+  | 'ai-dev-tools'
+  | 'commerce-crm-cx'
+  | 'edtech-learning'
+  | 'ev-smart-mobility';
 
 export type TechMaturity = 'mass' | 'enterprise' | 'frontier';
 export type TechCostModel = 'consumer_hardware' | 'open_source' | 'cloud_payg' | 'enterprise_saas';
@@ -90,7 +94,7 @@ export interface TechProductItem {
 }
 
 export const TECH_CATEGORIES: TechCategoryMeta[] = [
-  // HARDWARE (9)
+  // HARDWARE (10)
   {
     slug: 'flycam-uav',
     division: 'hardware',
@@ -200,7 +204,19 @@ export const TECH_CATEGORIES: TechCategoryMeta[] = [
       'Unified-memory AI workstations and on-premise GPU servers enabling organizations to run Private LLMs with full data sovereignty.',
   },
 
-  // SOLUTIONS (9)
+  {
+    slug: 'ev-smart-mobility',
+    division: 'hardware',
+    nameVi: 'Xe điện & Di chuyển thông minh',
+    nameEn: 'EVs & Smart Mobility',
+    iconKey: 'car',
+    accentColor: '#0D9488',
+    conceptSummaryVi:
+      'Ô tô và xe máy điện, mô hình đổi pin và hạ tầng sạc tại nhà hoặc công cộng, phục vụ chuyển đổi giao thông xanh.',
+    conceptSummaryEn:
+      'Electric cars and motorbikes, battery-swap models, and home or public charging infrastructure for the shift to green transport.',
+  },
+  // SOLUTIONS (12)
   {
     slug: 'distributed-ledger',
     division: 'solution',
@@ -308,6 +324,42 @@ export const TECH_CATEGORIES: TechCategoryMeta[] = [
       'Phần mềm kiểm kê khí nhà kính Scope 1-2-3, giám sát tín chỉ carbon số (dMRV) và hộ chiếu sản phẩm số (DPP) phục vụ xuất khẩu xanh.',
     conceptSummaryEn:
       'Enterprise carbon accounting (Scope 1-3), digital MRV for carbon credits, and Digital Product Passports for green trade compliance.',
+  },
+  {
+    slug: 'ai-dev-tools',
+    division: 'solution',
+    nameVi: 'Lập trình AI & DevOps',
+    nameEn: 'AI Coding & DevOps',
+    iconKey: 'code',
+    accentColor: '#7C3AED',
+    conceptSummaryVi:
+      'Trợ lý và tác tử lập trình AI, nền tảng quản lý mã nguồn, CI/CD, giám sát lỗi và triển khai ứng dụng, giúp đội phần mềm làm nhanh hơn.',
+    conceptSummaryEn:
+      'AI coding assistants and agents, source control, CI/CD, error monitoring and app deployment platforms that help software teams ship faster.',
+  },
+  {
+    slug: 'commerce-crm-cx',
+    division: 'solution',
+    nameVi: 'Thương mại, CRM & CSKH',
+    nameEn: 'Commerce, CRM & CX',
+    iconKey: 'store',
+    accentColor: '#EA580C',
+    conceptSummaryVi:
+      'Nền tảng mở cửa hàng trực tuyến, bán hàng đa kênh, quản lý quan hệ khách hàng, tự động hóa marketing và chăm sóc khách hàng.',
+    conceptSummaryEn:
+      'Online store builders, omnichannel selling, customer relationship management, marketing automation and customer support platforms.',
+  },
+  {
+    slug: 'edtech-learning',
+    division: 'solution',
+    nameVi: 'Giáo dục số & EdTech',
+    nameEn: 'EdTech & Digital Learning',
+    iconKey: 'graduation',
+    accentColor: '#DB2777',
+    conceptSummaryVi:
+      'Hệ thống quản lý học tập (LMS), nền tảng MOOC, công cụ tạo nội dung tương tác và trợ lý AI cho dạy và học.',
+    conceptSummaryEn:
+      'Learning management systems, MOOC platforms, interactive content tools and AI assistants for teaching and learning.',
   },
 ];
 

@@ -378,7 +378,7 @@ export const BATCH_4_DIGITAL_TWIN_ESG: TechProductItem[] = [
   {
     slug: 'salesforce-agentforce-crm',
     division: 'solution',
-    categorySlug: 'digital-twin-rpa-erp',
+    categorySlug: 'commerce-crm-cx',
     titleVi: 'Salesforce & Agentforce (Nền tảng CRM & Tác tử AI Tự hành Doanh nghiệp)',
     titleEn: 'Salesforce & Agentforce (Enterprise CRM & Autonomous AI Agents)',
     vendor: 'Salesforce',

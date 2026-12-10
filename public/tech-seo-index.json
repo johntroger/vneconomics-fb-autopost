@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-09T12:55:11.776Z",
-  "count": 232,
+  "generatedAt": "2026-12-10T05:36:47.233Z",
+  "count": 252,
   "marketplace_faqs": [
     {
       "q": "Sàn Công nghệ VNEconomics có bán hàng trực tiếp hay thu phí trung gian không?",
@@ -2169,7 +2169,7 @@
     {
       "slug": "abb-terra-360-ev-charger",
       "division": "hardware",
-      "categorySlug": "clean-energy-storage",
+      "categorySlug": "ev-smart-mobility",
       "titleVi": "ABB Terra 360 (Trụ Sạc nhanh Xe điện Công suất 360 kW)",
       "titleEn": "ABB E-mobility Terra 360 (360 kW All-in-One EV Fast Charger)",
       "vendor": "ABB E-mobility",
@@ -2373,7 +2373,7 @@
     {
       "slug": "chargepoint-express-plus",
       "division": "hardware",
-      "categorySlug": "clean-energy-storage",
+      "categorySlug": "ev-smart-mobility",
       "titleVi": "ChargePoint Express Plus (Hệ thống Sạc Siêu nhanh Mô-đun Mở rộng)",
       "titleEn": "ChargePoint Express Plus (Modular DC Fast Charging Platform)",
       "vendor": "ChargePoint",
@@ -2917,7 +2917,7 @@
     {
       "slug": "cursor-ai-code-editor",
       "division": "solution",
-      "categorySlug": "generative-ai-agents",
+      "categorySlug": "ai-dev-tools",
       "titleVi": "Cursor (Trình soạn thảo Mã nguồn AI-First Tăng tốc Lập trình)",
       "titleEn": "Cursor (AI-First Code Editor & Agentic IDE)",
       "vendor": "Anysphere",
@@ -4447,7 +4447,7 @@
     {
       "slug": "salesforce-agentforce-crm",
       "division": "solution",
-      "categorySlug": "digital-twin-rpa-erp",
+      "categorySlug": "commerce-crm-cx",
       "titleVi": "Salesforce & Agentforce (Nền tảng CRM & Tác tử AI Tự hành Doanh nghiệp)",
       "titleEn": "Salesforce & Agentforce (Enterprise CRM & Autonomous AI Agents)",
       "vendor": "Salesforce",
@@ -5331,7 +5331,7 @@
     {
       "slug": "kiotviet-retail-pos",
       "division": "solution",
-      "categorySlug": "digital-twin-rpa-erp",
+      "categorySlug": "commerce-crm-cx",
       "titleVi": "KiotViet (Phần mềm Quản lý Bán hàng & Kết nối Sàn TMĐT Phổ biến nhất VN)",
       "titleEn": "KiotViet (Vietnam’s Leading SME Retail POS & Omnichannel SaaS)",
       "vendor": "Citigo (KiotViet)",
@@ -5365,7 +5365,7 @@
     {
       "slug": "sapo-omnichannel-commerce",
       "division": "solution",
-      "categorySlug": "digital-twin-rpa-erp",
+      "categorySlug": "commerce-crm-cx",
       "titleVi": "Sapo (Nền tảng Quản lý Bán hàng Đa kênh Omnichannel Make-in-Vietnam)",
       "titleEn": "Sapo (Vietnamese Omnichannel Retail & E-Commerce Platform)",
       "vendor": "Sapo Technology",
@@ -5433,7 +5433,7 @@
     {
       "slug": "datbike-quantum-ev",
       "division": "hardware",
-      "categorySlug": "clean-energy-storage",
+      "categorySlug": "ev-smart-mobility",
       "titleVi": "Dat Bike Quantum (Xe máy Điện Hiệu suất cao Pin 270 km Make-in-Vietnam)",
       "titleEn": "Dat Bike Quantum (270 km Range Vietnamese Performance Electric Motorbike)",
       "vendor": "Dat Bike",
@@ -5807,7 +5807,7 @@
     {
       "slug": "github-copilot-enterprise",
       "division": "solution",
-      "categorySlug": "generative-ai-agents",
+      "categorySlug": "ai-dev-tools",
       "titleVi": "GitHub Copilot Enterprise (Trợ lý Lập trình AI Phổ biến nhất Thế giới)",
       "titleEn": "GitHub Copilot Enterprise (Multi-Model AI Coding Assistant)",
       "vendor": "GitHub (Microsoft)",
@@ -6759,7 +6759,7 @@
     {
       "slug": "haravan-omnichannel-commerce",
       "division": "solution",
-      "categorySlug": "digital-twin-rpa-erp",
+      "categorySlug": "commerce-crm-cx",
       "titleVi": "Haravan (Nền tảng bán hàng đa kênh Việt Nam)",
       "titleEn": "Haravan (Vietnamese Omnichannel Commerce Platform)",
       "vendor": "Haravan",
@@ -7473,7 +7473,7 @@
     {
       "slug": "openhands-coding-agent",
       "division": "solution",
-      "categorySlug": "generative-ai-agents",
+      "categorySlug": "ai-dev-tools",
       "titleVi": "OpenHands (Agent lập trình mã nguồn mở)",
       "titleEn": "OpenHands (Open-Source AI Coding Agent)",
       "vendor": "All Hands AI",
@@ -7813,7 +7813,7 @@
     {
       "slug": "twenty-open-source-crm",
       "division": "solution",
-      "categorySlug": "digital-twin-rpa-erp",
+      "categorySlug": "commerce-crm-cx",
       "titleVi": "Twenty (CRM mã nguồn mở hiện đại)",
       "titleEn": "Twenty (Modern Open-Source CRM)",
       "vendor": "Twenty",
@@ -7847,7 +7847,7 @@
     {
       "slug": "chatwoot-omnichannel-support",
       "division": "solution",
-      "categorySlug": "digital-twin-rpa-erp",
+      "categorySlug": "commerce-crm-cx",
       "titleVi": "Chatwoot (Hộp thư chăm sóc khách hàng đa kênh)",
       "titleEn": "Chatwoot (Omnichannel Customer Support Inbox)",
       "vendor": "Chatwoot",
@@ -8113,6 +8113,686 @@
         {
           "label": "Tiền tệ",
           "value": "EUR, GBP, USD (theo hãng)"
+        }
+      ]
+    },
+    {
+      "slug": "gitlab-devsecops-platform",
+      "division": "solution",
+      "categorySlug": "ai-dev-tools",
+      "titleVi": "GitLab (Nền tảng DevSecOps trọn gói)",
+      "titleEn": "GitLab (All-in-One DevSecOps Platform)",
+      "vendor": "GitLab Inc.",
+      "releaseYear": "2011–2026",
+      "priceNoteVi": "Free $0; Premium $29/người dùng/tháng (trả theo năm); Ultimate báo giá riêng (kiểm tra 10/12/2026)",
+      "shortDescVi": "Nền tảng gom kho mã Git, CI/CD, quét bảo mật và quản lý dự án vào một chỗ, dùng được trên đám mây hoặc tự cài.",
+      "tldrVi": "GitLab hợp với đội muốn một công cụ thay cho nhiều công cụ rời rạc trong quy trình phát triển phần mềm.",
+      "economicImpactVi": "Giúp doanh nghiệp phần mềm rút ngắn thời gian phát hành và giữ mã nguồn trong hạ tầng của mình.",
+      "prosVi": [
+        "Một nền tảng cho cả vòng đời",
+        "Có bản tự cài cho dữ liệu nhạy cảm"
+      ],
+      "considerationsVi": [
+        "Premium chỉ niêm yết giá trả năm",
+        "Tự vận hành bản self-managed cần đội DevOps"
+      ],
+      "referenceUrl": "https://about.gitlab.com/",
+      "referenceDomain": "about.gitlab.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Triển khai",
+          "value": "GitLab.com hoặc tự cài (self-managed)"
+        },
+        {
+          "label": "Tính phí thêm",
+          "value": "Phút CI: $10/1.000 phút; GitLab Credits $1/credit"
+        }
+      ]
+    },
+    {
+      "slug": "sentry-application-monitoring",
+      "division": "solution",
+      "categorySlug": "ai-dev-tools",
+      "titleVi": "Sentry (Giám sát lỗi và hiệu năng ứng dụng)",
+      "titleEn": "Sentry (Error & Performance Monitoring)",
+      "vendor": "Functional Software, Inc.",
+      "releaseYear": "2012–2026",
+      "priceNoteVi": "Developer miễn phí (1 người); Team $26/tháng (trả năm) hoặc $29 (trả tháng); Business $80/$89; mã nguồn theo giấy phép FSL (~46k sao GitHub) (kiểm tra 10/12/2026)",
+      "shortDescVi": "Công cụ ghi nhận lỗi, truy vết hiệu năng và phát lại phiên người dùng cho web, di động và backend.",
+      "tldrVi": "Sentry giúp đội phát triển biết lỗi xảy ra ở đâu trước khi người dùng phải báo.",
+      "economicImpactVi": "Giảm thời gian khắc phục sự cố, hạn chế mất doanh thu do ứng dụng lỗi.",
+      "prosVi": [
+        "Cài SDK nhanh",
+        "Gói miễn phí cho cá nhân"
+      ],
+      "considerationsVi": [
+        "Chi phí tăng theo lượng sự kiện",
+        "FSL không phải giấy phép mã nguồn mở theo định nghĩa OSI"
+      ],
+      "referenceUrl": "https://sentry.io/",
+      "referenceDomain": "sentry.io",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Nền tảng hỗ trợ",
+          "value": "JavaScript, Python, Java, Go, iOS, Android..."
+        },
+        {
+          "label": "Giấy phép",
+          "value": "FSL (chuyển sang Apache-2.0 sau 2 năm theo hãng)"
+        }
+      ]
+    },
+    {
+      "slug": "lovable-ai-app-builder",
+      "division": "solution",
+      "categorySlug": "ai-dev-tools",
+      "titleVi": "Lovable (Tạo ứng dụng web bằng câu lệnh AI)",
+      "titleEn": "Lovable (AI Prompt-to-App Builder)",
+      "vendor": "Lovable",
+      "releaseYear": "2024–2026",
+      "priceNoteVi": "Có gói miễn phí; Pro từ $25/tháng (100 credit) hoặc $250/năm; Business từ $50/tháng; Enterprise báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Công cụ \"vibe coding\": mô tả bằng lời, AI dựng giao diện và mã ứng dụng web, có thể nối cơ sở dữ liệu và xuất mã ra GitHub.",
+      "tldrVi": "Lovable giúp người không chuyên lập trình làm nhanh bản mẫu sản phẩm.",
+      "economicImpactVi": "Hạ chi phí làm bản mẫu cho startup và phòng marketing.",
+      "prosVi": [
+        "Ra bản mẫu rất nhanh",
+        "Hợp giảng dạy khởi nghiệp"
+      ],
+      "considerationsVi": [
+        "Mã sinh ra cần lập trình viên rà lại trước khi chạy thật",
+        "Credit có thể hết nhanh với dự án lớn"
+      ],
+      "referenceUrl": "https://lovable.dev/",
+      "referenceDomain": "lovable.dev",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Đầu ra",
+          "value": "Ứng dụng web React, có thể tải mã"
+        },
+        {
+          "label": "Tính phí",
+          "value": "Theo số credit mỗi tháng"
+        }
+      ]
+    },
+    {
+      "slug": "coolify-self-hosted-paas",
+      "division": "solution",
+      "categorySlug": "ai-dev-tools",
+      "titleVi": "Coolify (Nền tảng triển khai ứng dụng tự host)",
+      "titleEn": "Coolify (Self-Hosted App Deployment Platform)",
+      "vendor": "coolLabs",
+      "releaseYear": "2021–2026",
+      "priceNoteVi": "Tự cài miễn phí, Apache-2.0 (~68k sao GitHub); Coolify Cloud $5/tháng (2 máy chủ) + $3/máy chủ thêm (kiểm tra 10/12/2026)",
+      "shortDescVi": "Phần mềm biến VPS của bạn thành nền tảng kiểu Heroku/Vercel: triển khai ứng dụng, cơ sở dữ liệu và dịch vụ bằng giao diện web.",
+      "tldrVi": "Coolify giúp tiết kiệm phí PaaS khi doanh nghiệp đã có máy chủ riêng.",
+      "economicImpactVi": "Giúp SME và trường học tự vận hành ứng dụng với chi phí hạ tầng thấp.",
+      "prosVi": [
+        "Không phí bản quyền",
+        "Không bị khóa vào nhà cung cấp"
+      ],
+      "considerationsVi": [
+        "Tự chịu trách nhiệm bảo mật và sao lưu máy chủ",
+        "Cần kiến thức Docker cơ bản"
+      ],
+      "referenceUrl": "https://coolify.io/",
+      "referenceDomain": "coolify.io",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Hỗ trợ",
+          "value": "Docker, Docker Compose, Git push-to-deploy"
+        },
+        {
+          "label": "Máy chủ",
+          "value": "Bất kỳ VPS hoặc máy chủ có SSH"
+        }
+      ]
+    },
+    {
+      "slug": "cline-open-source-coding-agent",
+      "division": "solution",
+      "categorySlug": "ai-dev-tools",
+      "titleVi": "Cline (Tác tử lập trình AI mã nguồn mở trong VS Code)",
+      "titleEn": "Cline (Open-Source AI Coding Agent for VS Code)",
+      "vendor": "Cline Bot Inc.",
+      "releaseYear": "2024–2026",
+      "priceNoteVi": "Tiện ích miễn phí, Apache-2.0 (~72k sao GitHub); tự trả phí API mô hình AI mình chọn (kiểm tra 10/12/2026)",
+      "shortDescVi": "Tiện ích VS Code cho phép AI đọc dự án, sửa nhiều tệp và chạy lệnh terminal, mỗi bước đều chờ người dùng duyệt.",
+      "tldrVi": "Cline là lựa chọn mã nguồn mở cho ai muốn tự chọn mô hình AI và kiểm soát chi phí.",
+      "economicImpactVi": "Tăng năng suất lập trình mà không phải trả phí thuê bao cố định.",
+      "prosVi": [
+        "Minh bạch, xem được mã",
+        "Dùng được mô hình cục bộ cho dữ liệu nhạy cảm"
+      ],
+      "considerationsVi": [
+        "Chi phí API khó đoán nếu dùng mô hình đắt",
+        "Cần kiểm tra kỹ thay đổi AI đề xuất"
+      ],
+      "referenceUrl": "https://github.com/cline/cline",
+      "referenceDomain": "github.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Môi trường",
+          "value": "VS Code và các trình soạn thảo tương thích"
+        },
+        {
+          "label": "Mô hình",
+          "value": "Claude, GPT, Gemini, mô hình chạy cục bộ qua Ollama..."
+        }
+      ]
+    },
+    {
+      "slug": "shopify-commerce-platform",
+      "division": "solution",
+      "categorySlug": "commerce-crm-cx",
+      "titleVi": "Shopify (Nền tảng mở cửa hàng trực tuyến)",
+      "titleEn": "Shopify (Online Store Platform)",
+      "vendor": "Shopify Inc.",
+      "releaseYear": "2006–2026",
+      "priceNoteVi": "Basic $29/tháng (trả năm) hoặc $39 (trả tháng); Grow $79/$105; Advanced $299/$399; Plus từ $2,300/tháng; dùng thử 3 ngày (kiểm tra 10/12/2026)",
+      "shortDescVi": "Nền tảng tạo website bán hàng, thanh toán, quản lý kho và bán đa kênh, có kho ứng dụng mở rộng lớn.",
+      "tldrVi": "Shopify phù hợp doanh nghiệp Việt muốn bán hàng xuyên biên giới bằng USD.",
+      "economicImpactVi": "Giúp nhà bán nhỏ tiếp cận khách quốc tế mà không cần đội kỹ thuật.",
+      "prosVi": [
+        "Dễ dùng",
+        "Hệ sinh thái giao diện và ứng dụng phong phú"
+      ],
+      "considerationsVi": [
+        "Phí ứng dụng cộng dồn nhanh",
+        "Cổng thanh toán nội địa Việt Nam phải qua bên thứ ba"
+      ],
+      "referenceUrl": "https://www.shopify.com/",
+      "referenceDomain": "shopify.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Thanh toán",
+          "value": "Shopify Payments ở một số nước, cổng bên thứ ba ở nơi khác"
+        },
+        {
+          "label": "POS",
+          "value": "POS Pro thêm $89/tháng mỗi điểm bán"
+        }
+      ]
+    },
+    {
+      "slug": "hubspot-customer-platform",
+      "division": "solution",
+      "categorySlug": "commerce-crm-cx",
+      "titleVi": "HubSpot (Nền tảng CRM, marketing và chăm sóc khách hàng)",
+      "titleEn": "HubSpot (CRM, Marketing & Service Platform)",
+      "vendor": "HubSpot, Inc.",
+      "releaseYear": "2006–2026",
+      "priceNoteVi": "Công cụ miễn phí tới 2 người dùng; Starter Customer Platform hiển thị từ $7 đến $20/seat/tháng tùy kỳ thanh toán và ưu đãi cho khách mới (kiểm tra 10/12/2026)",
+      "shortDescVi": "Bộ CRM gồm marketing, bán hàng, chăm sóc khách hàng và nội dung, dùng chung một cơ sở dữ liệu khách hàng.",
+      "tldrVi": "HubSpot có điểm vào miễn phí, hợp để SME bắt đầu quản lý khách hàng bài bản.",
+      "economicImpactVi": "Giúp doanh nghiệp đo được hiệu quả marketing đến doanh thu.",
+      "prosVi": [
+        "Giao diện dễ học",
+        "Tài liệu và khóa học miễn phí nhiều"
+      ],
+      "considerationsVi": [
+        "Giá tăng mạnh ở gói Professional trở lên",
+        "Mức giá Starter phụ thuộc kỳ thanh toán và khuyến mãi, nên kiểm tra lại khi mua"
+      ],
+      "referenceUrl": "https://www.hubspot.com/",
+      "referenceDomain": "hubspot.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Mô-đun",
+          "value": "Marketing, Sales, Service, Content, Data, Commerce"
+        },
+        {
+          "label": "Gói",
+          "value": "Free, Starter, Professional, Enterprise"
+        }
+      ]
+    },
+    {
+      "slug": "medusa-open-commerce",
+      "division": "solution",
+      "categorySlug": "commerce-crm-cx",
+      "titleVi": "Medusa (Nền tảng thương mại điện tử mã nguồn mở)",
+      "titleEn": "Medusa (Open-Source Commerce Platform)",
+      "vendor": "Medusa",
+      "releaseYear": "2021–2026",
+      "priceNoteVi": "Miễn phí, mã nguồn mở MIT (~37.7k sao GitHub); Medusa Cloud: xem trang hãng (kiểm tra 10/12/2026)",
+      "shortDescVi": "Bộ khung thương mại điện tử headless viết bằng Node.js/TypeScript, có sẵn mô-đun giỏ hàng, đơn hàng, kho và đa tiền tệ.",
+      "tldrVi": "Medusa hợp với đội kỹ thuật muốn tự xây sàn hoặc cửa hàng có quy trình riêng.",
+      "economicImpactVi": "Giảm phụ thuộc vào nền tảng thuê bao, giữ toàn quyền dữ liệu bán hàng.",
+      "prosVi": [
+        "Tùy biến sâu",
+        "Không phí bản quyền"
+      ],
+      "considerationsVi": [
+        "Cần lập trình viên để dựng và vận hành",
+        "Phải tự tích hợp cổng thanh toán Việt Nam"
+      ],
+      "referenceUrl": "https://github.com/medusajs/medusa",
+      "referenceDomain": "github.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Ngôn ngữ",
+          "value": "TypeScript / Node.js"
+        },
+        {
+          "label": "Mô-đun",
+          "value": "Sản phẩm, giỏ hàng, đơn, kho, khuyến mãi, đa vùng"
+        }
+      ]
+    },
+    {
+      "slug": "woocommerce-wordpress-store",
+      "division": "solution",
+      "categorySlug": "commerce-crm-cx",
+      "titleVi": "WooCommerce (Cửa hàng trực tuyến trên WordPress)",
+      "titleEn": "WooCommerce (WordPress Online Store)",
+      "vendor": "Automattic",
+      "releaseYear": "2011–2026",
+      "priceNoteVi": "Plugin miễn phí, GPL-2.0 (~10.6k sao GitHub); hosting, giao diện và tiện ích mở rộng tính riêng (kiểm tra 10/12/2026)",
+      "shortDescVi": "Plugin biến website WordPress thành cửa hàng trực tuyến, có cộng đồng plugin thanh toán và vận chuyển lớn, gồm cả cổng Việt Nam.",
+      "tldrVi": "WooCommerce là lựa chọn quen thuộc cho doanh nghiệp đã dùng WordPress làm website.",
+      "economicImpactVi": "Giúp SME Việt mở bán trực tuyến với chi phí ban đầu thấp.",
+      "prosVi": [
+        "Chi phí khởi đầu thấp",
+        "Nhiều đơn vị làm web hỗ trợ"
+      ],
+      "considerationsVi": [
+        "Hiệu năng và bảo mật phụ thuộc hosting và plugin",
+        "Cần cập nhật thường xuyên"
+      ],
+      "referenceUrl": "https://woocommerce.com/",
+      "referenceDomain": "woocommerce.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Nền tảng",
+          "value": "WordPress (PHP, MySQL)"
+        },
+        {
+          "label": "Mở rộng",
+          "value": "Thanh toán, vận chuyển, đăng ký, đặt lịch..."
+        }
+      ]
+    },
+    {
+      "slug": "mautic-marketing-automation",
+      "division": "solution",
+      "categorySlug": "commerce-crm-cx",
+      "titleVi": "Mautic (Tự động hóa marketing mã nguồn mở)",
+      "titleEn": "Mautic (Open-Source Marketing Automation)",
+      "vendor": "Cộng đồng Mautic",
+      "releaseYear": "2014–2026",
+      "priceNoteVi": "Miễn phí, mã nguồn mở GPL-3.0 (~11.2k sao GitHub); chi phí hosting và gửi email tính riêng (kiểm tra 10/12/2026)",
+      "shortDescVi": "Phần mềm tự host để chạy chiến dịch email, chấm điểm khách tiềm năng, landing page và luồng chăm sóc tự động.",
+      "tldrVi": "Mautic thay được phần lớn chức năng của các công cụ marketing tự động trả phí, nếu có người vận hành.",
+      "economicImpactVi": "Giúp SME giảm chi phí công cụ marketing khi danh sách khách hàng lớn dần.",
+      "prosVi": [
+        "Không tính phí theo số liên hệ",
+        "Dữ liệu khách hàng nằm trên máy chủ của mình"
+      ],
+      "considerationsVi": [
+        "Cài đặt và bảo trì cần kỹ thuật",
+        "Phải tự lo khả năng vào hộp thư chính của email"
+      ],
+      "referenceUrl": "https://github.com/mautic/mautic",
+      "referenceDomain": "github.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Ngôn ngữ",
+          "value": "PHP (Symfony), MySQL"
+        },
+        {
+          "label": "Gửi email",
+          "value": "Qua SMTP hoặc dịch vụ như Amazon SES"
+        }
+      ]
+    },
+    {
+      "slug": "moodle-open-source-lms",
+      "division": "solution",
+      "categorySlug": "edtech-learning",
+      "titleVi": "Moodle (Hệ thống quản lý học tập mã nguồn mở)",
+      "titleEn": "Moodle (Open-Source Learning Management System)",
+      "vendor": "Moodle Pty Ltd",
+      "releaseYear": "2002–2026",
+      "priceNoteVi": "Tự cài miễn phí, GPL-3.0 (~7.7k sao GitHub); MoodleCloud thu phí năm bằng AUD, gói 50–750 người dùng, giá xem moodlecloud.com (kiểm tra 10/12/2026)",
+      "shortDescVi": "LMS mã nguồn mở được nhiều trường đại học dùng để tổ chức khóa học, bài tập, đề thi trực tuyến và chấm điểm.",
+      "tldrVi": "Moodle là LMS phổ biến trong các trường đại học Việt Nam, tự host được để giữ dữ liệu người học.",
+      "economicImpactVi": "Giúp trường học số hóa giảng dạy mà không trả phí bản quyền theo đầu người học.",
+      "prosVi": [
+        "Có tiếng Việt và cộng đồng lớn",
+        "Phù hợp kiểm định chương trình (lưu minh chứng)"
+      ],
+      "considerationsVi": [
+        "Giao diện mặc định khá cũ, cần theme",
+        "Vận hành quy mô lớn cần đội kỹ thuật"
+      ],
+      "referenceUrl": "https://moodle.org/",
+      "referenceDomain": "moodle.org",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Kiến trúc",
+          "value": "PHP, MySQL/PostgreSQL"
+        },
+        {
+          "label": "Chuẩn hỗ trợ",
+          "value": "SCORM, LTI, xAPI (qua plugin)"
+        }
+      ]
+    },
+    {
+      "slug": "canvas-lms-instructure",
+      "division": "solution",
+      "categorySlug": "edtech-learning",
+      "titleVi": "Canvas LMS (Nền tảng học tập của Instructure)",
+      "titleEn": "Canvas LMS (Instructure Learning Platform)",
+      "vendor": "Instructure",
+      "releaseYear": "2011–2026",
+      "priceNoteVi": "Mã nguồn mở AGPL-3.0 (~6.9k sao GitHub) để tự cài; bản Instructure lưu trữ: liên hệ báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "LMS giao diện hiện đại, mạnh về chấm bài, rubric, tích hợp LTI và ứng dụng di động, phổ biến ở đại học Bắc Mỹ.",
+      "tldrVi": "Canvas phù hợp trường muốn trải nghiệm người dùng tốt và có ngân sách cho bản lưu trữ.",
+      "economicImpactVi": "Hỗ trợ đào tạo kết hợp và chuẩn hóa đánh giá theo chuẩn đầu ra.",
+      "prosVi": [
+        "Giao diện thân thiện",
+        "Chấm điểm theo chuẩn đầu ra"
+      ],
+      "considerationsVi": [
+        "Tự cài bản mã nguồn mở khá phức tạp",
+        "Bản lưu trữ không niêm yết giá"
+      ],
+      "referenceUrl": "https://github.com/instructure/canvas-lms",
+      "referenceDomain": "github.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Kiến trúc",
+          "value": "Ruby on Rails, PostgreSQL"
+        },
+        {
+          "label": "Tích hợp",
+          "value": "LTI 1.3, Google, Microsoft 365"
+        }
+      ]
+    },
+    {
+      "slug": "open-edx-mooc-platform",
+      "division": "solution",
+      "categorySlug": "edtech-learning",
+      "titleVi": "Open edX (Nền tảng khóa học trực tuyến mở quy mô lớn)",
+      "titleEn": "Open edX (Open MOOC Platform)",
+      "vendor": "Axim Collaborative / cộng đồng Open edX",
+      "releaseYear": "2013–2026",
+      "priceNoteVi": "Mã nguồn mở AGPL-3.0 (~8.3k sao GitHub); bản lưu trữ của đối tác, ví dụ Edunext Cloud từ $8,000/năm (kiểm tra 10/12/2026)",
+      "shortDescVi": "Nền tảng đứng sau edX, dùng để mở khóa học trực tuyến quy mô lớn với video, bài tập tự chấm và cấp chứng chỉ.",
+      "tldrVi": "Open edX hợp với trường hoặc tổ chức muốn mở MOOC riêng mang thương hiệu của mình.",
+      "economicImpactVi": "Giúp trường đại học mở rộng tuyển sinh trực tuyến và đào tạo suốt đời.",
+      "prosVi": [
+        "Chịu tải lớn",
+        "Không phí bản quyền"
+      ],
+      "considerationsVi": [
+        "Hạ tầng và vận hành phức tạp hơn Moodle",
+        "Bản lưu trữ của đối tác có chi phí năm đáng kể"
+      ],
+      "referenceUrl": "https://openedx.org/",
+      "referenceDomain": "openedx.org",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Kiến trúc",
+          "value": "Python/Django, React; cài qua Tutor"
+        },
+        {
+          "label": "Quy mô",
+          "value": "Thiết kế cho hàng nghìn đến hàng triệu người học"
+        }
+      ]
+    },
+    {
+      "slug": "h5p-interactive-content",
+      "division": "solution",
+      "categorySlug": "edtech-learning",
+      "titleVi": "H5P (Tạo nội dung học tập tương tác)",
+      "titleEn": "H5P (Interactive Learning Content)",
+      "vendor": "H5P Group",
+      "releaseYear": "2013–2026",
+      "priceNoteVi": "Thư viện lõi miễn phí, GPL-3.0, cài làm plugin cho Moodle/WordPress/Drupal; bản H5P.com lưu trữ: giá chưa xác minh (kiểm tra 10/12/2026)",
+      "shortDescVi": "Bộ công cụ tạo video tương tác, câu hỏi kéo thả, thẻ ghi nhớ, trình chiếu có câu hỏi và nhúng thẳng vào LMS.",
+      "tldrVi": "H5P giúp giảng viên biến bài giảng tĩnh thành nội dung có tương tác mà không cần lập trình.",
+      "economicImpactVi": "Tăng mức tương tác của người học trong đào tạo trực tuyến.",
+      "prosVi": [
+        "Miễn phí khi dùng plugin",
+        "Nội dung tái sử dụng được"
+      ],
+      "considerationsVi": [
+        "Bản lưu trữ H5P.com có phí",
+        "Báo cáo kết quả chi tiết phụ thuộc LMS"
+      ],
+      "referenceUrl": "https://h5p.org/",
+      "referenceDomain": "h5p.org",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Loại nội dung",
+          "value": "Hơn 40 loại (video, quiz, kéo thả, timeline...)"
+        },
+        {
+          "label": "Tích hợp",
+          "value": "Moodle, WordPress, Drupal, LTI"
+        }
+      ]
+    },
+    {
+      "slug": "kahoot-game-based-learning",
+      "division": "solution",
+      "categorySlug": "edtech-learning",
+      "titleVi": "Kahoot! (Trò chơi hóa câu hỏi trong lớp học)",
+      "titleEn": "Kahoot! (Game-Based Classroom Quizzes)",
+      "vendor": "Kahoot! ASA",
+      "releaseYear": "2013–2026",
+      "priceNoteVi": "Kahoot! Go miễn phí; gói giáo viên Kahoot!+ từ $3/tháng (trả năm) hoặc $9 (trả tháng); gói trường và quận: liên hệ (kiểm tra 10/12/2026)",
+      "shortDescVi": "Nền tảng tạo câu hỏi trắc nghiệm dạng trò chơi, người học trả lời bằng điện thoại theo thời gian thực.",
+      "tldrVi": "Kahoot! là công cụ quen thuộc để khởi động lớp học và ôn tập nhanh.",
+      "economicImpactVi": "Tăng mức tham gia của sinh viên trong lớp đông.",
+      "prosVi": [
+        "Dễ dùng, sinh viên quen thuộc",
+        "Bản miễn phí đủ cho lớp nhỏ"
+      ],
+      "considerationsVi": [
+        "Bản miễn phí giới hạn số người chơi",
+        "Giá có thể thay đổi theo đợt khuyến mãi"
+      ],
+      "referenceUrl": "https://kahoot.com/",
+      "referenceDomain": "kahoot.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Thiết bị",
+          "value": "Trình duyệt, iOS, Android"
+        },
+        {
+          "label": "Tính năng AI",
+          "value": "Tạo câu hỏi từ tài liệu ở gói trả phí (theo hãng)"
+        }
+      ]
+    },
+    {
+      "slug": "khanmigo-ai-tutor",
+      "division": "solution",
+      "categorySlug": "edtech-learning",
+      "titleVi": "Khanmigo (Trợ lý AI dạy học của Khan Academy)",
+      "titleEn": "Khanmigo (Khan Academy AI Tutor)",
+      "vendor": "Khan Academy",
+      "releaseYear": "2023–2026",
+      "priceNoteVi": "Miễn phí cho giáo viên; người học và gia đình $4/tháng hoặc $44/năm; quận/trường: liên hệ báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Trợ lý AI gợi mở thay vì đưa đáp án cho người học, và giúp giáo viên soạn giáo án, câu hỏi, rubric.",
+      "tldrVi": "Khanmigo là ví dụ về AI dạy học theo hướng gợi mở, hữu ích để tham khảo cách dùng AI có trách nhiệm.",
+      "economicImpactVi": "Giảm thời gian soạn bài cho giáo viên và hỗ trợ học cá nhân hóa.",
+      "prosVi": [
+        "Thiết kế cho giáo dục",
+        "Giá thấp cho người học"
+      ],
+      "considerationsVi": [
+        "Nội dung gắn với chương trình Mỹ",
+        "Cần kiểm tra mức hỗ trợ ngoài nước Mỹ"
+      ],
+      "referenceUrl": "https://www.khanmigo.ai/",
+      "referenceDomain": "khanmigo.ai",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Ngôn ngữ",
+          "value": "Chủ yếu tiếng Anh"
+        },
+        {
+          "label": "Đối tượng",
+          "value": "Giáo viên, học sinh, phụ huynh, quận học khu"
+        }
+      ]
+    },
+    {
+      "slug": "google-notebooklm-research",
+      "division": "solution",
+      "categorySlug": "edtech-learning",
+      "titleVi": "Google NotebookLM (Sổ tay nghiên cứu AI dựa trên tài liệu của bạn)",
+      "titleEn": "Google NotebookLM (AI Research Notebook on Your Sources)",
+      "vendor": "Google",
+      "releaseYear": "2023–2026",
+      "priceNoteVi": "Miễn phí với tài khoản Google; hạn mức cao hơn qua gói Google AI hoặc Google Workspace đủ điều kiện, trang hỗ trợ không ghi giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Công cụ tải tài liệu (PDF, trang web, video) lên rồi hỏi đáp, tóm tắt, tạo bản tổng quan âm thanh, có trích dẫn về đúng nguồn.",
+      "tldrVi": "NotebookLM hữu ích cho giảng viên và sinh viên tổng hợp tài liệu nghiên cứu, vì câu trả lời bám vào nguồn đã tải lên.",
+      "economicImpactVi": "Rút ngắn thời gian tổng quan tài liệu trong nghiên cứu và giảng dạy.",
+      "prosVi": [
+        "Bám nguồn, giảm bịa thông tin",
+        "Có tiếng Việt"
+      ],
+      "considerationsVi": [
+        "Không thay được việc đọc và kiểm tra nguồn gốc",
+        "Cần cân nhắc khi tải tài liệu nhạy cảm"
+      ],
+      "referenceUrl": "https://support.google.com/notebooklm/answer/16213268",
+      "referenceDomain": "support.google.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Nguồn hỗ trợ",
+          "value": "PDF, Google Docs/Slides, trang web, YouTube, âm thanh"
+        },
+        {
+          "label": "Hạn mức",
+          "value": "Bản miễn phí 100 notebook; gói cao hơn tới 500 (theo trang hỗ trợ)"
+        }
+      ]
+    },
+    {
+      "slug": "vinfast-vf3-mini-ev",
+      "division": "hardware",
+      "categorySlug": "ev-smart-mobility",
+      "titleVi": "VinFast VF 3 (Ô tô điện mini đô thị)",
+      "titleEn": "VinFast VF 3 (Urban Mini EV)",
+      "vendor": "VinFast",
+      "releaseYear": "2024–2026",
+      "priceNoteVi": "Giá niêm yết 285 triệu đồng (Eco) và 296 triệu đồng (Plus) theo CafeF 03/12/2026, chưa gồm khuyến mãi đại lý; giá chính hãng: xem vinfastauto.com (kiểm tra 10/12/2026)",
+      "shortDescVi": "Ô tô điện cỡ nhỏ 4 chỗ của VinFast, hướng tới đi lại trong đô thị với chi phí mua và vận hành thấp.",
+      "tldrVi": "VF 3 là mẫu xe điện giá dễ tiếp cận nhất của VinFast, phù hợp làm xe thứ hai hoặc xe dịch vụ nội đô.",
+      "economicImpactVi": "Thúc đẩy chuyển đổi xe điện và chuỗi cung ứng ô tô trong nước.",
+      "prosVi": [
+        "Chi phí vận hành thấp",
+        "Mạng trạm sạc V-GREEN phủ rộng"
+      ],
+      "considerationsVi": [
+        "Quãng đường ngắn, không hợp đi xa thường xuyên",
+        "Giá lấy từ báo chí, nên kiểm tra lại tại đại lý"
+      ],
+      "referenceUrl": "https://vinfastauto.com/",
+      "referenceDomain": "vinfastauto.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Pin",
+          "value": "18,64 kWh"
+        },
+        {
+          "label": "Quãng đường",
+          "value": "Khoảng 210 km (theo công bố)"
+        }
+      ]
+    },
+    {
+      "slug": "selex-camel-swappable-ebike",
+      "division": "hardware",
+      "categorySlug": "ev-smart-mobility",
+      "titleVi": "Selex Camel (Xe máy điện đổi pin cho giao vận)",
+      "titleEn": "Selex Camel (Battery-Swap Electric Motorbike for Delivery)",
+      "vendor": "Selex Motors",
+      "releaseYear": "2021–2026",
+      "priceNoteVi": "Trang hãng không niêm yết giá xe; xe bán không kèm pin, có thể mua hoặc thuê pin, giá thuê chưa xác minh (kiểm tra 10/12/2026)",
+      "shortDescVi": "Xe máy điện do Việt Nam thiết kế cho shipper và giao hàng, dùng pin tháo rời đổi tại trạm trong khoảng 2 phút.",
+      "tldrVi": "Selex Camel là ví dụ về mô hình đổi pin giúp tài xế giao vận không phải chờ sạc.",
+      "economicImpactVi": "Giảm chi phí nhiên liệu cho đội giao hàng và khí thải đô thị.",
+      "prosVi": [
+        "Không phải chờ sạc",
+        "Phù hợp đội xe giao hàng"
+      ],
+      "considerationsVi": [
+        "Phụ thuộc mật độ trạm đổi pin",
+        "Giá xe và giá thuê pin cần hỏi trực tiếp"
+      ],
+      "referenceUrl": "https://selex.vn/",
+      "referenceDomain": "selex.vn",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Quãng đường",
+          "value": "Tối đa 150 km với 3 pin (theo hãng)"
+        },
+        {
+          "label": "Tốc độ tối đa",
+          "value": "80 km/h"
+        }
+      ]
+    },
+    {
+      "slug": "wallbox-pulsar-max-home-charger",
+      "division": "hardware",
+      "categorySlug": "ev-smart-mobility",
+      "titleVi": "Wallbox Pulsar Max (Bộ sạc xe điện tại nhà)",
+      "titleEn": "Wallbox Pulsar Max (Home EV Charger)",
+      "vendor": "Wallbox",
+      "releaseYear": "2023–2026",
+      "priceNoteVi": "Liên hệ hãng hoặc đại lý (trang chính hãng là mẫu báo giá, không niêm yết giá, kiểm tra 10/12/2026)",
+      "shortDescVi": "Bộ sạc AC treo tường nhỏ gọn cho gia đình và văn phòng, điều khiển qua ứng dụng, hẹn giờ sạc giờ thấp điểm.",
+      "tldrVi": "Pulsar Max phù hợp nhà có chỗ đỗ riêng muốn sạc qua đêm với chi phí điện thấp.",
+      "economicImpactVi": "Giúp hộ gia đình và doanh nghiệp chủ động hạ tầng sạc riêng.",
+      "prosVi": [
+        "Nhỏ gọn, dễ lắp",
+        "Hỗ trợ OCPP cho quản lý tập trung"
+      ],
+      "considerationsVi": [
+        "Chưa rõ kênh phân phối chính thức tại Việt Nam",
+        "22 kW cần điện 3 pha, nhà dân thường chỉ có 1 pha"
+      ],
+      "referenceUrl": "https://wallbox.com/",
+      "referenceDomain": "wallbox.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công suất",
+          "value": "Tới 22 kW (dòng Pulsar, tùy điện 1 pha/3 pha)"
+        },
+        {
+          "label": "Kết nối",
+          "value": "Wi-Fi, Bluetooth, OCPP"
         }
       ]
     }
