@@ -7,11 +7,13 @@ export type SkillCategorySlug =
   | 'all'
   | 'nckh-luan-an'
   | 'khoa-luan-giang-day'
+  | 'hoc-tap-gia-su-ai'
   | 'viet-bien-tap'
   | 'kinh-te-tai-chinh'
   | 'phap-ly-ke-toan'
   | 'blockchain-web3'
   | 'marketing-seo-geo'
+  | 'mang-xa-hoi-noi-dung'
   | 'thuong-mai-dien-tu'
   | 'khoi-nghiep-san-pham'
   | 'thiet-ke-hinh-anh-video'
@@ -69,11 +71,13 @@ export const SKILL_CATEGORIES: { slug: SkillCategorySlug; label: string }[] = [
   { slug: 'all', label: 'Tất cả AI Skills' },
   { slug: 'nckh-luan-an', label: 'NCKH & Luận án Tiến sĩ (Q1)' },
   { slug: 'khoa-luan-giang-day', label: 'Khóa luận & Giảng dạy ĐH' },
+  { slug: 'hoc-tap-gia-su-ai', label: 'Học tập & Gia sư AI' },
   { slug: 'viet-bien-tap', label: 'Viết, Biên tập & Dịch thuật' },
   { slug: 'kinh-te-tai-chinh', label: 'Kinh tế số & Phân tích Tài chính' },
   { slug: 'phap-ly-ke-toan', label: 'Pháp lý, Kế toán & Tuân thủ' },
   { slug: 'blockchain-web3', label: 'Blockchain & Web3 (Cardano, Solana, EVM)' },
   { slug: 'marketing-seo-geo', label: 'Digital Marketing & SEO/GEO' },
+  { slug: 'mang-xa-hoi-noi-dung', label: 'Mạng xã hội & Sáng tạo nội dung' },
   { slug: 'thuong-mai-dien-tu', label: 'Thương mại điện tử & Bán hàng' },
   { slug: 'khoi-nghiep-san-pham', label: 'Khởi nghiệp & Quản lý sản phẩm' },
   { slug: 'thiet-ke-hinh-anh-video', label: 'Thiết kế, Hình ảnh & Video' },
@@ -108,11 +112,13 @@ export const SKILL_CATEGORIES_EN: Record<SkillCategorySlug, string> = {
   all: 'All AI Skills',
   'nckh-luan-an': 'Q1 Research & Doctoral Dissertations',
   'khoa-luan-giang-day': 'Undergraduate Theses & Teaching',
+  'hoc-tap-gia-su-ai': 'Learning & AI Tutoring',
   'viet-bien-tap': 'Writing, Editing & Translation',
   'kinh-te-tai-chinh': 'Digital Economy & Financial Analysis',
   'phap-ly-ke-toan': 'Legal, Accounting & Compliance',
   'blockchain-web3': 'Blockchain & Web3 (Cardano, Solana, EVM)',
   'marketing-seo-geo': 'Digital Marketing & SEO/GEO',
+  'mang-xa-hoi-noi-dung': 'Social Media & Content Creation',
   'thuong-mai-dien-tu': 'E-commerce & Sales',
   'khoi-nghiep-san-pham': 'Startups & Product Management',
   'thiet-ke-hinh-anh-video': 'Design, Images & Video',
