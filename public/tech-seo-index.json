@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-10T12:32:54.742Z",
-  "count": 370,
+  "generatedAt": "2026-12-10T12:48:05.704Z",
+  "count": 396,
   "marketplace_faqs": [
     {
       "q": "Sàn Công nghệ VNEconomics có bán hàng trực tiếp hay thu phí trung gian không?",
@@ -12817,6 +12817,890 @@
         {
           "label": "Kỳ hạn",
           "value": "Tháng, năm hoặc ba năm"
+        }
+      ]
+    },
+    {
+      "slug": "fanuc-crx-collaborative-robots",
+      "division": "hardware",
+      "categorySlug": "robot-automation",
+      "titleVi": "FANUC CRX (Dòng cobot tải 3 đến 40 kg, 8 năm không cần bảo dưỡng)",
+      "titleEn": "FANUC CRX (Cobot Series, 3 to 40 kg Payload, Eight Years Maintenance-Free)",
+      "vendor": "FANUC",
+      "releaseYear": "2019–2026",
+      "priceNoteVi": "Liên hệ đại lý, hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Dòng robot cộng tác của FANUC với tải từ 3 đến 40 kg, lập trình kéo tay và giao diện máy tính bảng, hãng công bố 8 năm không cần bảo dưỡng.",
+      "tldrVi": "Mẫu mới nhất CRX-3iA (04/2026) nặng 11 kg, tải 3 kg, tầm với 692 mm; CRX-30iA cho xếp pallet nay hỗ trợ tải tới 40 kg.",
+      "economicImpactVi": "Giúp nhà máy vừa và nhỏ tự động hóa gắp đặt, hàn, xếp pallet mà không cần hàng rào an toàn lớn.",
+      "prosVi": [
+        "Dải tải rộng trong một dòng",
+        "Hãng robot công nghiệp lâu năm, mạng lưới dịch vụ lớn"
+      ],
+      "considerationsVi": [
+        "Giá không công khai",
+        "Tốc độ thấp hơn robot công nghiệp không cộng tác"
+      ],
+      "referenceUrl": "https://www.fanucamerica.com/press-releases/fanuc-america-debuts-ultra-lightweight-crx-3ia-collaborative-robot-and-new-capabilities-across-the-crx-lineup",
+      "referenceDomain": "fanucamerica.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Thông số chính",
+          "value": "CRX-3iA: 11 kg, tải 3 kg, tầm với 692 mm; CRX-10iA/L: tải 10 kg, tầm với 1.418 mm"
+        },
+        {
+          "label": "Ra mắt mẫu mới",
+          "value": "CRX-3iA, 04/2026"
+        }
+      ]
+    },
+    {
+      "slug": "abb-gofa-crb-15000-cobot",
+      "division": "hardware",
+      "categorySlug": "robot-automation",
+      "titleVi": "ABB GoFa (Cobot 5 đến 12 kg, độ lặp lại 0,02 mm)",
+      "titleEn": "ABB GoFa (Cobot, 5 to 12 kg, 0.02 mm Repeatability)",
+      "vendor": "ABB Robotics",
+      "releaseYear": "2021–2026",
+      "priceNoteVi": "Liên hệ đại lý, hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Cobot của ABB gồm GoFa 5, GoFa 10 và GoFa 12, tầm với tới 1,62 m, độ lặp lại 0,02 mm theo hãng, có tùy chọn chống nước bụi tới IP67.",
+      "tldrVi": "GoFa ra mắt 02/2021 với tải 5 kg; năm 2023 ABB bổ sung hai biến thể tải 10 và 12 kg (cao hơn khi lắp cổ tay hướng xuống), tùy chọn Ultra Accuracy cho độ chính xác đường đi 0,03 mm.",
+      "economicImpactVi": "Phù hợp lắp ráp điện tử, kiểm tra chất lượng, phòng thí nghiệm cần độ chính xác cao.",
+      "prosVi": [
+        "Độ chính xác cao",
+        "Hệ sinh thái RobotStudio"
+      ],
+      "considerationsVi": [
+        "Trang hãng ghi tải 10/12 kg ở phần mô tả nhưng 12/14 kg ở bảng (cổ tay hướng xuống)",
+        "Giá không công khai"
+      ],
+      "referenceUrl": "https://new.abb.com/news/detail/116715/a-helping-hand",
+      "referenceDomain": "abb.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Thông số chính",
+          "value": "GoFa 5: 5 kg, 0,95 m; GoFa 10: 1,52 m; GoFa 12: 1,27 m (tầm với tới cổ tay)"
+        },
+        {
+          "label": "Độ chính xác",
+          "value": "Lặp lại 0,02 mm; Ultra Accuracy 0,03 mm đường đi"
+        }
+      ]
+    },
+    {
+      "slug": "kuka-lbr-iisy-cobot",
+      "division": "hardware",
+      "categorySlug": "robot-automation",
+      "titleVi": "KUKA LBR iisy (Cobot cảm biến mô-men từng khớp, hệ điều hành iiQKA.OS2)",
+      "titleEn": "KUKA LBR iisy (Cobot with Joint Torque Sensors, iiQKA.OS2)",
+      "vendor": "KUKA",
+      "releaseYear": "2022–2026",
+      "priceNoteVi": "Liên hệ đại lý, hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Cobot của KUKA có cảm biến mô-men ở mỗi khớp, các bản 3, 11 và 15 kg; bản 11 kg với tới 1.300 mm, bản 15 kg với tới 930 mm.",
+      "tldrVi": "07/2026 KUKA đưa LBR iisy lên iiQKA.OS2, cho phép mô phỏng và chạy thử ảo bằng iiQWorks.Sim; hãng nói có thể cài đặt trong khoảng 90 phút.",
+      "economicImpactVi": "Hỗ trợ xưởng cơ khí, nhựa nạp liệu máy và kiểm tra chất lượng với thiết lập nhanh.",
+      "prosVi": [
+        "Cảm biến lực nhạy, an toàn khi làm cạnh người",
+        "Có môi trường mô phỏng"
+      ],
+      "considerationsVi": [
+        "Giá không công khai",
+        "Bản 15 kg tầm với ngắn"
+      ],
+      "referenceUrl": "https://control.com/news/iisy-does-it-kuka-releases-two-new-cobot-models/",
+      "referenceDomain": "kuka.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Thông số chính",
+          "value": "Bản 3/11/15 kg; 11 kg: tầm với 1.300 mm; 15 kg: 930 mm"
+        },
+        {
+          "label": "Phần mềm",
+          "value": "iiQKA.OS2, mô phỏng iiQWorks.Sim (07/2026)"
+        }
+      ]
+    },
+    {
+      "slug": "doosan-robotics-p3020-h2515-cobots",
+      "division": "hardware",
+      "categorySlug": "robot-automation",
+      "titleVi": "Doosan Robotics P3020 và H2515 (Cobot tải nặng 25 đến 30 kg cho xếp pallet)",
+      "titleEn": "Doosan Robotics P3020 and H2515 (Heavy-Payload 25 to 30 kg Cobots for Palletizing)",
+      "vendor": "Doosan Robotics",
+      "releaseYear": "2020–2026",
+      "priceNoteVi": "Liên hệ đại lý, hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "P3020 tải 30 kg, tầm với 2.030 mm, chuyên xếp pallet; H2515 tải 25 kg, tầm với 1.500 mm, 6 cảm biến mô-men, độ lặp lại ±0,1 mm.",
+      "tldrVi": "Dòng P ra mắt 05/2024 với P3020 có 5 bậc tự do, đạt chuẩn an toàn PL e, Cat 4; hãng gọi đây là cobot xếp pallet mạnh nhất của mình.",
+      "economicImpactVi": "Giảm lao động nặng ở cuối dây chuyền đóng gói thực phẩm, đồ uống, hàng tiêu dùng.",
+      "prosVi": [
+        "Tải và tầm với lớn cho cobot",
+        "Phù hợp xếp pallet cao"
+      ],
+      "considerationsVi": [
+        "P3020 chỉ có 5 trục",
+        "Giá không công khai"
+      ],
+      "referenceUrl": "https://www.aap.com.au/aapreleases/cision20240506ae06254/",
+      "referenceDomain": "doosanrobotics.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Thông số chính",
+          "value": "P3020: 30 kg, 2.030 mm, 5 trục; H2515: 25 kg, 1.500 mm, ±0,1 mm"
+        },
+        {
+          "label": "Chứng nhận, tuân thủ",
+          "value": "PL e, Cat 4 (P3020)"
+        }
+      ]
+    },
+    {
+      "slug": "techman-tm25s-ai-cobot",
+      "division": "hardware",
+      "categorySlug": "robot-automation",
+      "titleVi": "Techman TM AI Cobot TM25S (Cobot tích hợp camera và AI, tải 25 kg)",
+      "titleEn": "Techman TM AI Cobot TM25S (Cobot with Built-In Vision and AI, 25 kg)",
+      "vendor": "Techman Robot (Quanta)",
+      "releaseYear": "2023–2026",
+      "priceNoteVi": "Liên hệ đại lý, hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Cobot tải 25 kg, tầm với hơn 190 cm, có sẵn camera và phần mềm AI trên cánh tay để nhận diện, kiểm tra vật mà không cần mua hệ thị giác riêng.",
+      "tldrVi": "TM25S được giới thiệu tại Automate 2023; hãng cho biết tốc độ động cơ cải thiện chu kỳ khoảng 25% và độ lặp lại 0,03 mm ở một số mẫu.",
+      "economicImpactVi": "Rút ngắn thời gian tích hợp cho bài toán gắp đặt, kiểm tra cần thị giác máy.",
+      "prosVi": [
+        "Không cần mua hệ thị giác rời",
+        "Tầm với dài"
+      ],
+      "considerationsVi": [
+        "Ngày công bố trên nguồn tham khảo không ghi rõ",
+        "Giá không công khai"
+      ],
+      "referenceUrl": "https://www.thefabricator.com/thefabricator/product/automationrobotics/tm25s-ai-cobot-from-techman-robot-delivers-25-kg-capacity",
+      "referenceDomain": "tm-robot.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Thông số chính",
+          "value": "Tải 25 kg; tầm với >190 cm; độ lặp lại 0,03 mm (một số mẫu)"
+        },
+        {
+          "label": "Thị giác",
+          "value": "Camera và AI tích hợp sẵn trên cánh tay"
+        }
+      ]
+    },
+    {
+      "slug": "ufactory-xarm-6-robot-arm",
+      "division": "hardware",
+      "categorySlug": "robot-automation",
+      "titleVi": "UFACTORY xArm 6 (Cánh tay robot 6 trục giá dễ tiếp cận, tải 5 kg)",
+      "titleEn": "UFACTORY xArm 6 (Affordable 6-Axis Robot Arm, 5 kg Payload)",
+      "vendor": "UFACTORY",
+      "releaseYear": "2019–2026",
+      "priceNoteVi": "9.175,86 USD (bản hộp điều khiển AC, cáp 1,5 m, tại RobotShop); giá Việt Nam chưa xác minh (kiểm tra 10/12/2026)",
+      "shortDescVi": "Cánh tay 6 bậc tự do tải 5 kg, tầm với 700 mm, độ lặp lại ±0,1 mm, tốc độ tới 1.000 mm/s, có SDK Python, ROS cho nghiên cứu và sản xuất nhỏ.",
+      "tldrVi": "xArm 6 có giá công khai dưới 10.000 USD, là lựa chọn phổ biến cho trường đại học, phòng lab AI robot và xưởng nhỏ.",
+      "economicImpactVi": "Hạ chi phí đưa robot vào đào tạo, nghiên cứu và sản xuất loạt nhỏ.",
+      "prosVi": [
+        "Giá thấp so với cobot công nghiệp",
+        "Tài liệu lập trình mở"
+      ],
+      "considerationsVi": [
+        "Độ lặp lại kém hơn cobot cao cấp",
+        "Giá có thể gồm thuế nhập khẩu Mỹ"
+      ],
+      "referenceUrl": "https://www.robotshop.com/products/xarm-6-dof-robotic-arm",
+      "referenceDomain": "ufactory.cc",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Thông số chính",
+          "value": "6 trục; tải 5 kg; tầm với 700 mm; ±0,1 mm; 1.000 mm/s"
+        },
+        {
+          "label": "Phần mềm",
+          "value": "SDK Python, C++, ROS/ROS 2"
+        }
+      ]
+    },
+    {
+      "slug": "franka-research-3-robot-arm",
+      "division": "hardware",
+      "categorySlug": "robot-automation",
+      "titleVi": "Franka Research 3 (Cánh tay 7 bậc tự do cảm biến mô-men, chuẩn cho nghiên cứu AI robot)",
+      "titleEn": "Franka Research 3 (7-DoF Torque-Sensing Arm for Robot-AI Research)",
+      "vendor": "Franka Robotics",
+      "releaseYear": "2022–2026",
+      "priceNoteVi": "Liên hệ đại lý, hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Cánh tay 7 bậc tự do, tải 3 kg, tầm với 855 mm, 7 cảm biến mô-men tích hợp ở từng khớp, giao diện điều khiển thời gian thực 1 kHz (FCI).",
+      "tldrVi": "Franka Research 3 là nền tảng quen thuộc trong nhiều bộ dữ liệu và bài báo học máy cho robot; độ lặp lại dưới ±0,1 mm.",
+      "economicImpactVi": "Rút ngắn chu kỳ nghiên cứu điều khiển lực và học bắt chước cho robot.",
+      "prosVi": [
+        "Được cộng đồng nghiên cứu dùng rộng rãi",
+        "Điều khiển lực nhạy"
+      ],
+      "considerationsVi": [
+        "Tải nhỏ, không dành cho sản xuất nặng",
+        "Giá phải xin báo giá"
+      ],
+      "referenceUrl": "https://franka.de/products/franka-research-3",
+      "referenceDomain": "franka.de",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Thông số chính",
+          "value": "7 DoF; tải 3 kg; tầm với 855 mm; lặp lại <±0,1 mm"
+        },
+        {
+          "label": "Giao diện",
+          "value": "FCI thời gian thực 1 kHz"
+        }
+      ]
+    },
+    {
+      "slug": "kinova-gen3-ultra-lightweight-arm",
+      "division": "hardware",
+      "categorySlug": "robot-automation",
+      "titleVi": "Kinova Gen3 (Cánh tay siêu nhẹ 6 hoặc 7 bậc tự do, camera 2D/3D tùy chọn)",
+      "titleEn": "Kinova Gen3 (Ultra-Lightweight 6 or 7-DoF Arm, Optional 2D/3D Vision)",
+      "vendor": "Kinova",
+      "releaseYear": "2018–2026",
+      "priceNoteVi": "Liên hệ đại lý, hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Cánh tay nặng 7,2 kg (6 DoF) hoặc 8,2 kg (7 DoF), tầm với khoảng 0,9 m, tải liên tục 2 kg toàn dải, 4 kg tầm giữa, công suất trung bình 36 W, điều khiển 1 kHz.",
+      "tldrVi": "Gen3 nhẹ, chạy điện 24 V nên hợp gắn lên robot di động, xe lăn hỗ trợ hay phòng thí nghiệm; mô-đun camera tích hợp dùng cảm biến chiều sâu Intel RealSense.",
+      "economicImpactVi": "Hỗ trợ robot di động có tay gắp và nghiên cứu robot hỗ trợ người khuyết tật.",
+      "prosVi": [
+        "Rất nhẹ, tiết kiệm điện",
+        "Có bản 7 bậc tự do"
+      ],
+      "considerationsVi": [
+        "Tải nhỏ",
+        "Chống bụi nước chỉ IP33"
+      ],
+      "referenceUrl": "https://www.kinovarobotics.com/uploads/Kinova_Onepager_Gen3_2026_EN.pdf",
+      "referenceDomain": "kinovarobotics.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Thông số chính",
+          "value": "6/7 DoF; tầm với 891/902 mm; tải 2 kg (toàn dải), 4 kg (tầm giữa); IP33"
+        },
+        {
+          "label": "Nguồn",
+          "value": "18–30 VDC, trung bình 36 W"
+        }
+      ]
+    },
+    {
+      "slug": "boston-dynamics-stretch-gen-2",
+      "division": "hardware",
+      "categorySlug": "robot-automation",
+      "titleVi": "Boston Dynamics Stretch Gen 2 (Robot dỡ hàng container tới 1.000 thùng mỗi giờ)",
+      "titleEn": "Boston Dynamics Stretch Gen 2 (Truck-Unloading Robot, up to 1,000 Cases per Hour)",
+      "vendor": "Boston Dynamics (Hyundai)",
+      "releaseYear": "2023–2026",
+      "priceNoteVi": "Liên hệ đại lý, hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Robot di động có tay hút chân không để dỡ thùng carton khỏi xe tải, container; bản Gen 2 (11/2026) đạt tối đa 1.000 thùng mỗi giờ tùy trọng lượng và cách xếp.",
+      "tldrVi": "Theo hãng, Stretch đã chạy hơn 100.000 giờ và dỡ hàng chục triệu thùng; Gen 2 có pin đủ hai ca, sạc nhanh 90% trong khoảng 75 phút.",
+      "economicImpactVi": "Tự động hóa khâu dỡ hàng nặng nhọc, thiếu nhân lực ở trung tâm phân phối.",
+      "prosVi": [
+        "Giải quyết công việc nặng nhất kho",
+        "Không cần cải tạo bến bãi lớn"
+      ],
+      "considerationsVi": [
+        "Năng suất thực tế phụ thuộc loại thùng",
+        "Giá không công khai"
+      ],
+      "referenceUrl": "https://www.inddist.com/technology-software/product/22977820/boston-dynamics-launches-new-stretch-robot-that-unloads-1000-cases-per-hour",
+      "referenceDomain": "bostondynamics.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Thông số chính",
+          "value": "Tối đa 1.000 thùng/giờ; pin hai ca; sạc 90% ~75 phút"
+        },
+        {
+          "label": "Quy mô, công nhận",
+          "value": "Hơn 100.000 giờ vận hành (theo hãng, 11/2026)"
+        }
+      ]
+    },
+    {
+      "slug": "mir1200-autonomous-pallet-jack",
+      "division": "hardware",
+      "categorySlug": "robot-automation",
+      "titleVi": "MiR1200 Pallet Jack (Xe nâng pallet tự hành 1.200 kg, nhận diện pallet bằng AI)",
+      "titleEn": "MiR1200 Pallet Jack (1,200 kg Autonomous Pallet Jack with AI Pallet Detection)",
+      "vendor": "Mobile Industrial Robots (Teradyne)",
+      "releaseYear": "2024–2026",
+      "priceNoteVi": "Liên hệ đại lý, hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Xe nâng tay tự hành chở pallet tới 1.200 kg, tốc độ 1,5 m/s, chạy 8 giờ; dùng 4 camera RGBD, lidar 3D và NVIDIA Jetson AGX Orin để nhận diện pallet, kể cả pallet bọc màng co.",
+      "tldrVi": "Ra mắt tại LogiMAT 03/2024, mô hình nhận diện được huấn luyện trên 1,2 triệu ảnh; MiR thuộc Teradyne từ 2022, đội robot đã lắp khoảng 10.000 chiếc.",
+      "economicImpactVi": "Thay xe nâng tay cho các tuyến vận chuyển pallet lặp lại trong nhà máy, kho.",
+      "prosVi": [
+        "Nhận diện pallet bọc màng",
+        "Thuộc hệ sinh thái Teradyne, Universal Robots"
+      ],
+      "considerationsVi": [
+        "Chỉ nâng thấp, không xếp kệ cao",
+        "Giá không công khai"
+      ],
+      "referenceUrl": "https://www.therobotreport.com/mobile-industrial-robots-launches-mir1200-autonomous-pallet-jack/",
+      "referenceDomain": "mobile-industrial-robots.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Thông số chính",
+          "value": "Tải 1.200 kg (pallet EU); 1,5 m/s; 8 giờ"
+        },
+        {
+          "label": "Cảm biến",
+          "value": "4 camera RGBD, lidar 3D, NVIDIA Jetson AGX Orin"
+        }
+      ]
+    },
+    {
+      "slug": "locus-robotics-warehouse-amr",
+      "division": "solution",
+      "categorySlug": "robot-automation",
+      "titleVi": "Locus Robotics (Robot di động hỗ trợ lấy hàng trong kho, hơn 6 tỷ lượt pick)",
+      "titleEn": "Locus Robotics (Warehouse Picking AMRs, More Than 6 Billion Picks)",
+      "vendor": "Locus Robotics",
+      "releaseYear": "2014–2026",
+      "priceNoteVi": "Liên hệ đại lý, hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Đội robot LocusBot dẫn đường cho nhân viên lấy hàng, điều phối bằng nền tảng LocusONE, triển khai theo mô hình thuê bao robot.",
+      "tldrVi": "10/2025 Locus đạt 6 tỷ lượt pick, tỷ cuối mất 24 tuần, khoảng 45 triệu pick mỗi tuần; hơn 350 địa điểm, hơn 150 thương hiệu dùng.",
+      "economicImpactVi": "Tăng năng suất lấy hàng mùa cao điểm mà không phải cải tạo kho.",
+      "prosVi": [
+        "Triển khai nhanh trên kệ có sẵn",
+        "Mở rộng theo mùa"
+      ],
+      "considerationsVi": [
+        "Vẫn cần người lấy hàng",
+        "Giá thuê không công khai"
+      ],
+      "referenceUrl": "https://locusrobotics.com/news/locus-robotics-achieving-6-billion-picks-in-fastest-time-yet",
+      "referenceDomain": "locusrobotics.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Quy mô, công nhận",
+          "value": "6 tỷ pick (10/2025); ~45 triệu pick/tuần; >350 địa điểm"
+        },
+        {
+          "label": "Mô hình",
+          "value": "Thuê bao robot (RaaS), nền tảng LocusONE"
+        }
+      ]
+    },
+    {
+      "slug": "geekplus-warehouse-robotics",
+      "division": "solution",
+      "categorySlug": "robot-automation",
+      "titleVi": "Geek+ (Robot kho vận AMR, niêm yết HKEX 2025)",
+      "titleEn": "Geek+ (Warehouse AMR Robotics, HKEX-Listed in 2025)",
+      "vendor": "Geekplus Technology",
+      "releaseYear": "2015–2026",
+      "priceNoteVi": "Liên hệ đại lý, hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Hệ thống robot di động hàng đến người, robot kệ, robot thùng và phần mềm điều phối cho kho thương mại điện tử, bán lẻ, sản xuất.",
+      "tldrVi": "Geek+ niêm yết sàn chính HKEX ngày 09/07/2025 (mã 2590); theo số liệu CIC hãng dẫn, Geek+ là nhà cung cấp giải pháp AMR kho lớn nhất thế giới 6 năm liền; hơn 800 khách hàng doanh nghiệp tại hơn 40 nước (2024).",
+      "economicImpactVi": "Giúp kho thương mại điện tử tăng mật độ lưu trữ và tốc độ xử lý đơn.",
+      "prosVi": [
+        "Danh mục robot kho rộng",
+        "Công ty niêm yết, minh bạch tài chính"
+      ],
+      "considerationsVi": [
+        "Danh hiệu số 1 dựa trên báo cáo do hãng dẫn",
+        "Giá dự án không công khai"
+      ],
+      "referenceUrl": "https://www.geekplus.com/resources/news/geekplus-lists-on-hkex-main-board-pioneering-the-global-smart-logistics-transformation-with-robotics",
+      "referenceDomain": "geekplus.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Quy mô, công nhận",
+          "value": "Niêm yết HKEX 09/07/2025; số 1 AMR kho theo CIC (hãng dẫn)"
+        },
+        {
+          "label": "Doanh thu 2024",
+          "value": "2,409 tỷ NDT"
+        }
+      ]
+    },
+    {
+      "slug": "autostore-cube-storage-robots",
+      "division": "solution",
+      "categorySlug": "robot-automation",
+      "titleVi": "AutoStore (Kho khối tự động bằng robot, khoảng 1.900 hệ thống tại 65 nước)",
+      "titleEn": "AutoStore (Robotic Cube Storage, About 1,900 Systems in 65 Countries)",
+      "vendor": "AutoStore",
+      "releaseYear": "1996–2026",
+      "priceNoteVi": "Liên hệ đại lý, hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Thùng hàng xếp chồng thành khối lưới, robot chạy trên đỉnh lấy thùng đưa tới trạm lấy hàng, tiết kiệm diện tích kho.",
+      "tldrVi": "AutoStore thành lập năm 1996 tại Nedre Vats, Na Uy, niêm yết Oslo; quý 4/2025 doanh thu 179,7 triệu USD, biên lợi nhuận gộp 73,7%, thêm 150 khách hàng mới trong năm 2025.",
+      "economicImpactVi": "Giảm diện tích và nhân công kho cho bán lẻ, thương mại điện tử, phụ tùng.",
+      "prosVi": [
+        "Mật độ lưu trữ rất cao",
+        "Nhiều nhà tích hợp toàn cầu"
+      ],
+      "considerationsVi": [
+        "Chi phí đầu tư ban đầu lớn",
+        "Hợp hàng nhỏ vừa thùng"
+      ],
+      "referenceUrl": "https://www.autostoresystem.com/investors-press-releases/autostore-q4-2025-financial-results",
+      "referenceDomain": "autostoresystem.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Quy mô, công nhận",
+          "value": "~1.900 hệ thống tại 65 nước; Q4/2025 doanh thu 179,7 triệu USD"
+        },
+        {
+          "label": "Thành lập",
+          "value": "1996, Nedre Vats, Na Uy"
+        }
+      ]
+    },
+    {
+      "slug": "boston-dynamics-atlas-electric-humanoid",
+      "division": "hardware",
+      "categorySlug": "robot-automation",
+      "titleVi": "Boston Dynamics Atlas (Robot hình người bản thương mại, 56 bậc tự do, tự thay pin)",
+      "titleEn": "Boston Dynamics Atlas (Production Humanoid, 56 DoF, Self Battery Swap)",
+      "vendor": "Boston Dynamics (Hyundai)",
+      "releaseYear": "2026",
+      "priceNoteVi": "Liên hệ đại lý, hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Robot hình người chạy điện bản sản phẩm, 56 bậc tự do, tầm với 2,3 m, nâng tới 50 kg, tự thay pin, làm việc từ -20 đến 40 °C.",
+      "tldrVi": "Atlas ra mắt tại CES 01/2026; năm 2026 triển khai tại trung tâm ứng dụng robot của Hyundai và Google DeepMind; Hyundai đặt mục tiêu sản xuất tới 30.000 robot hình người mỗi năm vào 2028.",
+      "economicImpactVi": "Hướng tới tự động hóa công đoạn phân loại, cấp linh kiện trong nhà máy ô tô.",
+      "prosVi": [
+        "Thông số cơ khí mạnh",
+        "Có khách hàng công nghiệp lớn"
+      ],
+      "considerationsVi": [
+        "Chưa bán rộng rãi, chưa có giá",
+        "Lộ trình lắp ráp phức tạp tới khoảng 2030"
+      ],
+      "referenceUrl": "https://bostondynamics.com/blog/boston-dynamics-unveils-new-atlas-robot-to-revolutionize-industry/",
+      "referenceDomain": "bostondynamics.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Thông số chính",
+          "value": "56 DoF; tầm với 2,3 m; nâng 50 kg; -20 đến 40 °C"
+        },
+        {
+          "label": "Đối tác, khách hàng",
+          "value": "Hyundai RMAC, Google DeepMind (2026)"
+        }
+      ]
+    },
+    {
+      "slug": "apptronik-apollo-humanoid",
+      "division": "hardware",
+      "categorySlug": "robot-automation",
+      "titleVi": "Apptronik Apollo (Robot hình người cho nhà máy, kho; gọi vốn Series A hơn 935 triệu USD)",
+      "titleEn": "Apptronik Apollo (Humanoid for Factories and Warehouses; Series A over US$935M)",
+      "vendor": "Apptronik",
+      "releaseYear": "2023–2026",
+      "priceNoteVi": "Liên hệ đại lý, hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Robot hình người đa dụng thiết kế cho công việc vận chuyển thùng, cấp linh kiện trong nhà máy và kho, hợp tác chiến lược với Google DeepMind.",
+      "tldrVi": "02/2026 Apptronik gọi thêm 520 triệu USD, nâng tổng Series A lên hơn 935 triệu USD (Google, Mercedes-Benz, B Capital, John Deere, QIA...); đối tác gồm Mercedes-Benz, GXO Logistics, Jabil.",
+      "economicImpactVi": "Thử nghiệm thay lao động lặp lại, nặng nhọc trong ô tô và kho vận.",
+      "prosVi": [
+        "Nguồn vốn và đối tác mạnh",
+        "Hợp tác AI với Google DeepMind"
+      ],
+      "considerationsVi": [
+        "Thông số chiều cao, tải chưa được nguồn tham khảo nêu",
+        "Chưa bán đại trà"
+      ],
+      "referenceUrl": "https://www.therobotreport.com/apptronik-brings-in-another-520m-to-ramp-up-apollo-production/",
+      "referenceDomain": "apptronik.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Đối tác, khách hàng",
+          "value": "Mercedes-Benz, GXO Logistics, Jabil; Google DeepMind"
+        },
+        {
+          "label": "Vốn",
+          "value": "Series A >935 triệu USD (02/2026)"
+        }
+      ]
+    },
+    {
+      "slug": "ubtech-walker-s2-humanoid",
+      "division": "hardware",
+      "categorySlug": "robot-automation",
+      "titleVi": "UBTech Walker S2 (Robot hình người công nghiệp tự thay pin trong 3 phút)",
+      "titleEn": "UBTech Walker S2 (Industrial Humanoid that Swaps Its Battery in 3 Minutes)",
+      "vendor": "UBTech Robotics",
+      "releaseYear": "2025–2026",
+      "priceNoteVi": "Liên hệ đại lý, hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Robot hình người cho nhà máy, dùng hai pin và tự thay pin trong khoảng 3 phút mà không tắt máy, chọn thay pin hay sạc theo mức ưu tiên công việc.",
+      "tldrVi": "Walker S2 bắt đầu sản xuất hàng loạt và giao hàng 11/2025; đơn hàng dòng Walker từ đầu 2025 vượt 800 triệu NDT; khách hàng gồm BYD, Geely, FAW-Volkswagen, Foxconn, SF Express.",
+      "economicImpactVi": "Đưa robot hình người vào dây chuyền ô tô, điện tử Trung Quốc ở quy mô hàng trăm chiếc.",
+      "prosVi": [
+        "Vận hành liên tục nhờ tự thay pin",
+        "Có đơn hàng thực tế lớn"
+      ],
+      "considerationsVi": [
+        "Chiều cao, số bậc tự do chưa được nguồn tham khảo nêu",
+        "Giá không công khai"
+      ],
+      "referenceUrl": "https://www.aap.com.au/aapreleases/cision20251117ae25955/",
+      "referenceDomain": "ubtrobot.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Thông số chính",
+          "value": "Hai pin; tự thay pin ~3 phút, không tắt máy"
+        },
+        {
+          "label": "Đối tác, khách hàng",
+          "value": "BYD, Geely, FAW-Volkswagen, Audi FAW, Foxconn, SF Express"
+        }
+      ]
+    },
+    {
+      "slug": "unitree-h2-humanoid",
+      "division": "hardware",
+      "categorySlug": "robot-automation",
+      "titleVi": "Unitree H2 (Robot hình người cỡ người thật cao 1,8 m, 31 bậc tự do)",
+      "titleEn": "Unitree H2 (Full-Size 1.8 m Humanoid, 31 DoF)",
+      "vendor": "Unitree Robotics",
+      "releaseYear": "2025–2026",
+      "priceNoteVi": "Từ 29.900 USD (chưa gồm thuế, vận chuyển, trên trang Unitree); bản EDU liên hệ; giá Việt Nam chưa xác minh (kiểm tra 10/12/2026)",
+      "shortDescVi": "Robot hình người cao khoảng 1,8 m, nặng khoảng 70 kg kèm pin, 31 bậc tự do (6 mỗi chân, 7 mỗi tay, 3 thân, 2 đầu), pin khoảng 3 giờ.",
+      "tldrVi": "H2 là mẫu lớn hơn H1, tay chịu tải định mức khoảng 7 kg (đỉnh 15 kg); RobotShop cho biết giao hàng theo đợt từ quý 3/2026.",
+      "economicImpactVi": "Đưa robot hình người cỡ lớn tới phòng lab, trường học, trung tâm trải nghiệm với giá thấp hơn nhiều đối thủ.",
+      "prosVi": [
+        "Giá công khai thấp cho cỡ người thật",
+        "Hệ sinh thái Unitree lớn"
+      ],
+      "considerationsVi": [
+        "Bản cơ bản không kèm bàn tay khéo léo",
+        "Giá bán lẻ ở Mỹ cao hơn do thuế"
+      ],
+      "referenceUrl": "https://www.unitree.com/H2",
+      "referenceDomain": "unitree.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Thông số chính",
+          "value": "1.820 mm; ~70 kg; 31 DoF; pin ~3 giờ; tay 7 kg định mức"
+        },
+        {
+          "label": "Giao hàng",
+          "value": "Theo đợt từ quý 3/2026 (theo RobotShop)"
+        }
+      ]
+    },
+    {
+      "slug": "anybotics-anymal-x-ex-proof",
+      "division": "hardware",
+      "categorySlug": "robot-automation",
+      "titleVi": "ANYbotics ANYmal X (Robot bốn chân chống cháy nổ ATEX, IECEx cho dầu khí)",
+      "titleEn": "ANYbotics ANYmal X (ATEX and IECEx Explosion-Proof Legged Robot for Oil & Gas)",
+      "vendor": "ANYbotics",
+      "releaseYear": "2023–2026",
+      "priceNoteVi": "Liên hệ đại lý, hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Robot bốn chân tự hành kiểm tra thiết bị trong khu vực có khí dễ cháy nổ, chế tạo theo chuẩn ATEX (châu Âu) và IECEx (quốc tế).",
+      "tldrVi": "ANYbotics tách ra từ ETH Zurich năm 2016; ANYmal X đang được giao cho khách hàng (10/2026); BP, Equinor, Shell, PETRONAS, Petrobras, BASF, SLB thử nghiệm sớm từ 2023; hơn 50 khách hàng điện, kim loại, vật liệu.",
+      "economicImpactVi": "Giảm việc đưa người vào khu vực nguy hiểm để đi tuần, đọc đồng hồ, phát hiện rò rỉ.",
+      "prosVi": [
+        "Hiếm robot di động đạt chuẩn chống cháy nổ",
+        "Khách hàng năng lượng lớn"
+      ],
+      "considerationsVi": [
+        "Giá không công khai",
+        "Nguồn chưa nêu cấp vùng nguy hiểm cụ thể"
+      ],
+      "referenceUrl": "https://www.therobotreport.com/anybotics-begins-delivering-anymal-x-legged-robot-explosive-atmospheres/",
+      "referenceDomain": "anybotics.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Chứng nhận, tuân thủ",
+          "value": "Thiết kế theo ATEX và IECEx (cấp vùng chưa nêu trong nguồn)"
+        },
+        {
+          "label": "Đối tác, khách hàng",
+          "value": "BP, Equinor, Shell, PETRONAS, Petrobras, BASF, SLB (thử nghiệm sớm)"
+        }
+      ]
+    },
+    {
+      "slug": "deep-robotics-x30-quadruped",
+      "division": "hardware",
+      "categorySlug": "robot-automation",
+      "titleVi": "DEEP Robotics X30 (Robot bốn chân công nghiệp IP67, kiểm tra trạm điện, đường hầm)",
+      "titleEn": "DEEP Robotics X30 (IP67 Industrial Quadruped for Substations and Tunnels)",
+      "vendor": "DEEP Robotics",
+      "releaseYear": "2023–2026",
+      "priceNoteVi": "Liên hệ đại lý, hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Robot bốn chân đạt IP67, làm việc từ -20 đến 55 °C, chạy 2,5 đến 4 giờ, leo dốc, cầu thang tới 45°, vượt bậc 20 cm, tốc độ trên 4 m/s, nặng 56 đến 59 kg.",
+      "tldrVi": "X30 dùng cho kiểm tra trạm biến áp, đường hầm cáp, nhà máy; pin thay nhanh; hãng ghi các thông số là số liệu phòng thí nghiệm.",
+      "economicImpactVi": "Tự động hóa tuần tra hạ tầng điện, năng lượng ở môi trường khắc nghiệt.",
+      "prosVi": [
+        "Chống nước bụi IP67",
+        "Dải nhiệt độ rộng"
+      ],
+      "considerationsVi": [
+        "Thông số là số liệu phòng thí nghiệm",
+        "Giá không công khai"
+      ],
+      "referenceUrl": "https://deeprobotics.cn/en/index/x30.html",
+      "referenceDomain": "deeprobotics.cn",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Thông số chính",
+          "value": "IP67; -20 đến 55 °C; 2,5–4 giờ; >4 m/s; 56–59 kg"
+        },
+        {
+          "label": "Địa hình",
+          "value": "Dốc, cầu thang 45°; bậc 20 cm"
+        }
+      ]
+    },
+    {
+      "slug": "intuitive-da-vinci-5-surgical-robot",
+      "division": "hardware",
+      "categorySlug": "robot-automation",
+      "titleVi": "Intuitive da Vinci 5 (Robot phẫu thuật thế hệ 5, phản hồi lực, FDA 510(k))",
+      "titleEn": "Intuitive da Vinci 5 (Fifth-Generation Surgical Robot with Force Feedback, FDA 510(k))",
+      "vendor": "Intuitive Surgical",
+      "releaseYear": "2024–2026",
+      "priceNoteVi": "Liên hệ đại lý, hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Hệ thống robot phẫu thuật nội soi thế hệ 5, có dụng cụ phản hồi lực giúp bác sĩ cảm nhận lực tác động lên mô, năng lực tính toán gấp hơn 10.000 lần da Vinci Xi theo hãng.",
+      "tldrVi": "FDA cấp phép 510(k) 03/2024; thử nghiệm tiền lâm sàng cho thấy lực lên mô giảm tới 43%; 09/2025 FDA cấp phép thêm 3 tính năng phần mềm (đồng hồ đo lực, phát lại video tại bàn điều khiển, Network CCM).",
+      "economicImpactVi": "Hỗ trợ phẫu thuật ít xâm lấn chính xác hơn, rút ngắn thời gian hồi phục của bệnh nhân.",
+      "prosVi": [
+        "Hãng dẫn đầu robot phẫu thuật nội soi",
+        "Phản hồi lực mới"
+      ],
+      "considerationsVi": [
+        "Chi phí đầu tư và vật tư rất cao",
+        "Phân phối tại Việt Nam cần kiểm tra cấp phép"
+      ],
+      "referenceUrl": "https://investor.intuitivesurgical.com/news-releases/news-release-details/intuitive-announces-fda-clearance-fifth-generation-robotic",
+      "referenceDomain": "intuitive.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Chứng nhận, tuân thủ",
+          "value": "FDA 510(k) 03/2024; thêm 3 tính năng phần mềm 09/2025"
+        },
+        {
+          "label": "Phản hồi lực",
+          "value": "Giảm tới 43% lực lên mô (tiền lâm sàng, tùy chọn)"
+        }
+      ]
+    },
+    {
+      "slug": "pudu-robotics-service-robots",
+      "division": "hardware",
+      "categorySlug": "robot-automation",
+      "titleVi": "Pudu Robotics (Robot phục vụ, robot lau dọn thương mại; hơn 130.000 robot tại hơn 80 nước)",
+      "titleEn": "Pudu Robotics (Service and Commercial Cleaning Robots; 130,000+ Units in 80+ Countries)",
+      "vendor": "Pudu Robotics",
+      "releaseYear": "2016–2026",
+      "priceNoteVi": "Liên hệ đại lý, hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Robot giao món nhà hàng, robot vận chuyển công nghiệp T600, robot lau dọn thương mại dòng CC1, MT1 và robot bốn chân D5.",
+      "tldrVi": "Đến 06/2026 Pudu đã xuất xưởng hơn 130.000 robot tại hơn 80 quốc gia, vùng lãnh thổ; theo thông cáo của Pudu dẫn Counterpoint (08/2026), hãng đứng số 1 thế giới về số lượng và doanh thu robot lau dọn thương mại năm 2025.",
+      "economicImpactVi": "Giảm thiếu hụt nhân lực phục vụ, vệ sinh ở nhà hàng, khách sạn, tòa nhà.",
+      "prosVi": [
+        "Quy mô triển khai lớn",
+        "Danh mục sản phẩm rộng"
+      ],
+      "considerationsVi": [
+        "Xếp hạng số 1 đến từ thông cáo của hãng",
+        "Giá khác nhau theo đại lý"
+      ],
+      "referenceUrl": "https://en.antaranews.com/news/427872/pudu-robotics-ranked-no-1-globally-in-commercial-cleaning-robot-shipments-and-revenue-by-counterpoint-research",
+      "referenceDomain": "pudurobotics.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Quy mô, công nhận",
+          "value": "Hơn 130.000 robot (06/2026); số 1 robot lau dọn thương mại 2025 theo Counterpoint (thông cáo hãng)"
+        },
+        {
+          "label": "Dòng sản phẩm",
+          "value": "Giao món, T600, CC1, MT1, D5"
+        }
+      ]
+    },
+    {
+      "slug": "starship-sidewalk-delivery-robots",
+      "division": "solution",
+      "categorySlug": "robot-automation",
+      "titleVi": "Starship Technologies (Robot giao hàng vỉa hè tự hành, hơn 10 triệu lượt giao)",
+      "titleEn": "Starship Technologies (Autonomous Sidewalk Delivery Robots, 10M+ Deliveries)",
+      "vendor": "Starship Technologies",
+      "releaseYear": "2014–2026",
+      "priceNoteVi": "Liên hệ đại lý, hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Robot sáu bánh tự chạy trên vỉa hè giao đồ ăn, hàng tạp hóa trong khuôn viên đại học và khu dân cư, hợp tác với chuỗi bán lẻ và ứng dụng giao hàng.",
+      "tldrVi": "04/2026 Starship vượt 10 triệu lượt giao tự hành, hơn 3.000 robot tại khoảng hơn 300 địa điểm ở 8 nước, hơn 65 trường đại học Mỹ; do hai đồng sáng lập Skype thành lập năm 2014.",
+      "economicImpactVi": "Giảm chi phí giao chặng cuối quãng ngắn, giảm xe máy, ô tô chạy giao hàng.",
+      "prosVi": [
+        "Quy mô vận hành thực tế lớn",
+        "Không phát thải tại chỗ"
+      ],
+      "considerationsVi": [
+        "Phụ thuộc hạ tầng vỉa hè và quy định địa phương",
+        "Chưa có mặt tại Việt Nam"
+      ],
+      "referenceUrl": "https://starship.xyz/press/autonomous-delivery-moves-into-the-mainstream-as-starship-technologies-passes-10-million-deliveries/",
+      "referenceDomain": "starship.xyz",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Quy mô, công nhận",
+          "value": "10 triệu lượt giao (04/2026); >3.000 robot; 22 triệu km"
+        },
+        {
+          "label": "Thị trường",
+          "value": "Anh, Đức, Thụy Sĩ, Thụy Điển, Phần Lan, Estonia, Séc, Mỹ"
+        }
+      ]
+    },
+    {
+      "slug": "nvidia-isaac-gr00t-n1-6",
+      "division": "solution",
+      "categorySlug": "robot-automation",
+      "titleVi": "NVIDIA Isaac GR00T N1.6 (Mô hình nền tảng mở cho robot hình người, 3 tỷ tham số)",
+      "titleEn": "NVIDIA Isaac GR00T N1.6 (Open Foundation Model for Humanoid Robots, 3B Parameters)",
+      "vendor": "NVIDIA",
+      "releaseYear": "2025–2026",
+      "priceNoteVi": "Miễn phí tải; mã nguồn Apache-2.0, trọng số theo giấy phép riêng của NVIDIA, cần đọc điều khoản trước khi dùng thương mại (kiểm tra 10/12/2026)",
+      "shortDescVi": "Mô hình thị giác, ngôn ngữ, hành động (VLA) nhận ảnh và câu lệnh để sinh chuyển động cho robot hình người, kiến trúc VLM Cosmos-2B kết hợp đầu hành động diffusion transformer.",
+      "tldrVi": "GR00T N1.6 công bố 12/2025, chạy trên GPU Ampere, Hopper, Blackwell và Jetson; kho Isaac-GR00T có khoảng 8,5 nghìn sao GitHub.",
+      "economicImpactVi": "Giúp phòng lab và startup robot rút ngắn thời gian huấn luyện kỹ năng cho robot hình người.",
+      "prosVi": [
+        "Mô hình mở từ NVIDIA",
+        "Tích hợp mô phỏng Isaac"
+      ],
+      "considerationsVi": [
+        "Trọng số có điều khoản riêng",
+        "Cần GPU mạnh để tinh chỉnh"
+      ],
+      "referenceUrl": "https://github.com/NVIDIA/Isaac-GR00T",
+      "referenceDomain": "developer.nvidia.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Giấy phép, GitHub",
+          "value": "Mã Apache-2.0; trọng số giấy phép NVIDIA; ~8,5 nghìn sao (12/2026)"
+        },
+        {
+          "label": "Thông số chính",
+          "value": "3 tỷ tham số; VLM Cosmos-2B + DiT 32 lớp"
+        }
+      ]
+    },
+    {
+      "slug": "physical-intelligence-openpi",
+      "division": "solution",
+      "categorySlug": "robot-automation",
+      "titleVi": "Physical Intelligence openpi (Mô hình robot π0, π0-FAST, π0.5 mã nguồn mở)",
+      "titleEn": "Physical Intelligence openpi (Open-Source π0, π0-FAST and π0.5 Robot Models)",
+      "vendor": "Physical Intelligence",
+      "releaseYear": "2025–2026",
+      "priceNoteVi": "Miễn phí, mã nguồn mở Apache-2.0 (kiểm tra 10/12/2026)",
+      "shortDescVi": "Bộ mã và trọng số các mô hình VLA π0 (flow matching), π0-FAST (tự hồi quy) và π0.5, huấn luyện trên hơn 10.000 giờ dữ liệu robot, có hỗ trợ PyTorch.",
+      "tldrVi": "Physical Intelligence mở mã π0 ngày 04/02/2025, bổ sung π0.5 và PyTorch 09/2025; kho openpi có khoảng 14,9 nghìn sao GitHub, là nền tảng phổ biến cho nghiên cứu học máy robot.",
+      "economicImpactVi": "Cho trường đại học, startup tiếp cận mô hình robot đa năng mà không phải huấn luyện từ đầu.",
+      "prosVi": [
+        "Giấy phép mở cho cả thương mại",
+        "Cộng đồng nghiên cứu lớn"
+      ],
+      "considerationsVi": [
+        "Cần GPU mạnh để tinh chỉnh",
+        "Hiệu quả phụ thuộc dữ liệu robot của bạn"
+      ],
+      "referenceUrl": "https://github.com/Physical-Intelligence/openpi",
+      "referenceDomain": "pi.website",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Giấy phép, GitHub",
+          "value": "Apache-2.0; ~14,9 nghìn sao GitHub (12/2026)"
+        },
+        {
+          "label": "Mô hình",
+          "value": "π0, π0-FAST, π0.5 (base checkpoints)"
+        }
+      ]
+    },
+    {
+      "slug": "ros-2-robot-operating-system",
+      "division": "solution",
+      "categorySlug": "robot-automation",
+      "titleVi": "ROS 2 (Robot Operating System, nền tảng phần mềm robot mã nguồn mở)",
+      "titleEn": "ROS 2 (Robot Operating System, Open-Source Robotics Middleware)",
+      "vendor": "Open Source Robotics Foundation (Open Robotics)",
+      "releaseYear": "2017–2026",
+      "priceNoteVi": "Miễn phí, các gói lõi như rclcpp dùng giấy phép Apache-2.0 (kiểm tra 10/12/2026)",
+      "shortDescVi": "Bộ thư viện và công cụ giao tiếp giữa cảm biến, bộ điều khiển và thuật toán robot dựa trên DDS, hỗ trợ thời gian thực, bảo mật và nhiều hệ điều hành.",
+      "tldrVi": "ROS 2 là chuẩn trên thực tế cho nghiên cứu và nhiều sản phẩm robot; kho ros2/ros2 có khoảng 6,5 nghìn sao GitHub; nhiều hãng cobot, AMR cung cấp driver ROS 2.",
+      "economicImpactVi": "Giảm chi phí phát triển robot nhờ tái sử dụng hàng nghìn gói phần mềm có sẵn.",
+      "prosVi": [
+        "Cộng đồng toàn cầu rất lớn",
+        "Được hãng phần cứng hỗ trợ rộng"
+      ],
+      "considerationsVi": [
+        "Đường học dốc cho người mới",
+        "Cần tự đảm bảo an toàn chức năng cho sản phẩm"
+      ],
+      "referenceUrl": "https://github.com/ros2/ros2",
+      "referenceDomain": "ros.org",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Giấy phép, GitHub",
+          "value": "Apache-2.0 (gói lõi); ~6,5 nghìn sao kho ros2/ros2 (12/2026)"
+        },
+        {
+          "label": "Nền tảng",
+          "value": "Linux, Windows, macOS; giao tiếp DDS"
+        }
+      ]
+    },
+    {
+      "slug": "moveit-2-motion-planning",
+      "division": "solution",
+      "categorySlug": "robot-automation",
+      "titleVi": "MoveIt 2 (Thư viện lập kế hoạch chuyển động cho cánh tay robot, mã nguồn mở)",
+      "titleEn": "MoveIt 2 (Open-Source Motion Planning for Robot Arms)",
+      "vendor": "PickNik Robotics và cộng đồng MoveIt",
+      "releaseYear": "2019–2026",
+      "priceNoteVi": "Miễn phí, mã nguồn mở BSD-3-Clause (kiểm tra 10/12/2026)",
+      "shortDescVi": "Thư viện chạy trên ROS 2 để lập kế hoạch quỹ đạo tránh va chạm, động học ngược, gắp đặt và điều khiển servo thời gian thực cho cánh tay robot.",
+      "tldrVi": "MoveIt 2 được PickNik Robotics duy trì cùng cộng đồng, có khoảng 2,1 nghìn sao GitHub; hỗ trợ nhiều cánh tay như UR, Franka, Kinova, xArm.",
+      "economicImpactVi": "Giúp kỹ sư dựng nhanh ứng dụng cánh tay robot mà không viết lại thuật toán lập kế hoạch.",
+      "prosVi": [
+        "Hỗ trợ nhiều cánh tay",
+        "Giấy phép BSD thân thiện thương mại"
+      ],
+      "considerationsVi": [
+        "Cần nền tảng ROS 2",
+        "Tinh chỉnh hiệu năng cần kinh nghiệm"
+      ],
+      "referenceUrl": "https://github.com/moveit/moveit2",
+      "referenceDomain": "moveit.ai",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Giấy phép, GitHub",
+          "value": "BSD-3-Clause; ~2,1 nghìn sao GitHub (12/2026)"
+        },
+        {
+          "label": "Tính năng",
+          "value": "Lập quỹ đạo, IK, gắp đặt, MoveIt Servo"
         }
       ]
     }
