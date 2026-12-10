@@ -103,6 +103,7 @@ export const BATCH_5_VIETNAM_AND_DEPTH: TechProductItem[] = [
     specs: [
       { labelVi: 'Hạ tầng lõi', labelEn: 'Infrastructure', valueVi: 'NVIDIA H100/H200 Tensor Core GPUs + InfiniBand + NVIDIA AI Enterprise', valueEn: 'NVIDIA H100/H200 + InfiniBand + NVIDIA AI Ent.' },
       { labelVi: 'Nền tảng dịch vụ', labelEn: 'Services', valueVi: 'FPT AI Infrastructure, FPT AI Studio, FPT AI Agents', valueEn: 'AI Infra, AI Studio, AI Agents' },
+      { labelVi: 'Công nhận quốc tế', labelEn: 'Global recognition', valueVi: 'TOP500 (06/2025): cụm Nhật Bản hạng 36, cụm Việt Nam hạng 38 (NVIDIA H200)', valueEn: 'TOP500 (Jun 2025): Japan cluster #36, Vietnam cluster #38 (NVIDIA H200)' },
     ],
     economicImpactVi: 'Thúc đẩy làn sóng AI tạo sinh "Make-in-Vietnam" cho ngân hàng, viễn thông và y tế mà không lo vi phạm Nghị định 13 về bảo vệ dữ liệu cá nhân.',
     economicImpactEn: 'Accelerates domestic AI adoption for regulated Vietnamese banks and hospitals under local personal-data protection laws.',

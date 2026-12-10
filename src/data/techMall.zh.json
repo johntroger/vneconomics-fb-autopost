@@ -5616,6 +5616,10 @@
         {
           "label": "服务",
           "value": "AI 基础设施、AI 工作室（AI Studio）、AI 智能体（AI Agents）"
+        },
+        {
+          "label": "国际认可",
+          "value": "TOP500（2025 年 6 月）：日本集群第 36 位，越南集群第 38 位（英伟达 H200）"
         }
       ],
       "economicImpact": "在当地个人数据保护法案下，加速了受监管的越南银行和医院对国内 AI 技术的采用。",
@@ -12530,7 +12534,7 @@
       "specs": [
         {
           "label": "国际认可",
-          "value": "G2 AI 智能体高绩效者（2026 年 5 月）；2026 Globee 人工智能奖：IvyChat 银奖"
+          "value": "IDC MarketScape 亚太区 2025（前台对话式 AI）：FPT Software 凭 IvyHub/IvyChat 位列领导者；G2 AI 智能体高绩效者（2026 年 5 月）；2026 Globee：IvyChat 银奖（参赛类奖项）"
         },
         {
           "label": "产品",
@@ -12846,6 +12850,376 @@
         "农业",
         "椰子",
         "生物技术"
+      ],
+      "relatedVneLabel": ""
+    },
+    "viettel-ekyc-face-recognition": {
+      "title": "Viettel eKYC（人脸电子身份核验，NIST FRTE 单项前四）",
+      "originCountry": "越南",
+      "priceNote": "请联系厂商报价（2026年12月10日核对）",
+      "shortDesc": "面向银行、电子钱包和公共服务的人脸与证件（含芯片身份证）远程身份核验方案。",
+      "tldr": "据 Viettel AI（2024 年 2 月），其人脸算法在 NIST FRTE 1:N 的 8 个类别中有 5 个进入前十，并在 Mugshot-Profile 90 类别排名第四，已用于 Viettel eKYC。",
+      "highlights": [
+        "NIST FRTE 1:N",
+        "芯片身份证",
+        "防伪造"
+      ],
+      "specs": [
+        {
+          "label": "国际认可",
+          "value": "NIST FRTE 1:N：Mugshot-Profile 90 类别第四，8 个类别中 5 个进入前十（据 Viettel AI，2024 年 2 月）"
+        },
+        {
+          "label": "专利",
+          "value": "美国口罩人脸识别专利（2026）"
+        }
+      ],
+      "economicImpact": "帮助越南银行和公共服务在线开户、核验交易，无需到场。",
+      "pros": [
+        "算法经 NIST 独立评估",
+        "支持越南芯片身份证"
+      ],
+      "considerations": [
+        "价格未公开",
+        "NIST 排名随每轮评估变化"
+      ],
+      "industries": [
+        "银行",
+        "电子钱包",
+        "公共服务"
+      ],
+      "relatedVneLabel": ""
+    },
+    "vinbigdata-face-recognition": {
+      "title": "VinBigData 人脸识别（NIST FRTE 单项前十）",
+      "originCountry": "越南",
+      "priceNote": "请联系厂商报价（2026年12月10日核对）",
+      "shortDesc": "用于门禁、智能摄像头及 VinBigData ViZone 等产品的人脸识别技术。",
+      "tldr": "2024 年 11 月，VinBigData 算法在 NIST FRTE 1:N 的 Mugshot Webcam 类别进入全球前十，在某一类别超过 153 个方案中的 144 个。",
+      "highlights": [
+        "NIST FRTE 1:N",
+        "门禁",
+        "AI 摄像头"
+      ],
+      "specs": [
+        {
+          "label": "国际认可",
+          "value": "NIST FRTE 1:N：Mugshot Webcam 类别前十（2024 年 11 月）"
+        },
+        {
+          "label": "生态",
+          "value": "Vingroup（VinFast、Vinhomes 等）"
+        }
+      ],
+      "economicImpact": "表明越南 AI 团队在人脸识别领域达到世界水平。",
+      "pros": [
+        "经 NIST 独立评估",
+        "已在 Vingroup 生态中落地"
+      ],
+      "considerations": [
+        "价格未公开",
+        "排名仅限单一类别"
+      ],
+      "industries": [
+        "房地产",
+        "零售",
+        "安防"
+      ],
+      "relatedVneLabel": ""
+    },
+    "cmc-ati-face-spoof-guard": {
+      "title": "CMC ATI Face Spoof Guard（符合 ISO 30107-3 的人脸防伪）",
+      "originCountry": "越南",
+      "priceNote": "请联系厂商报价（2026年12月10日核对）",
+      "shortDesc": "被动活体检测软件，在手机人脸核验中拦截打印照片、回放视频和面具。",
+      "tldr": "2026 年 4 月，美国 iBeta 实验室确认 Face Spoof Guard v1.0.0 符合 ISO/IEC 30107-3 Level 1，900 次攻击 APCER 为 0%。",
+      "highlights": [
+        "iBeta PAD Level 1",
+        "APCER 0%",
+        "被动活体"
+      ],
+      "specs": [
+        {
+          "label": "国际认可",
+          "value": "iBeta ISO/IEC 30107-3 Level 1 确认（2026 年 4 月 27 日），900 次攻击 APCER 为 0%"
+        },
+        {
+          "label": "测试版本",
+          "value": "Face Spoof Guard v1.0.0，后端 CMC_FAS_1.0.1"
+        }
+      ],
+      "economicImpact": "帮助越南银行和金融科技企业减少利用假照片和深度伪造的 eKYC 欺诈。",
+      "pros": [
+        "有 iBeta 公开确认函",
+        "无需用户额外操作"
+      ],
+      "considerations": [
+        "仅达 Level 1（尚非 Level 2）",
+        "价格未公开"
+      ],
+      "industries": [
+        "银行",
+        "金融科技",
+        "电信"
+      ],
+      "relatedVneLabel": ""
+    },
+    "gene-solutions-spot-mas-10": {
+      "title": "SPOT-MAS 10（血液筛查 10 种癌症，获 FDA 突破性医疗器械认定）",
+      "originCountry": "越南",
+      "priceNote": "请联系厂商报价（2026年12月10日核对）",
+      "shortDesc": "分析血液游离 DNA 的液体活检，为 40 岁以上无症状成人筛查 10 种癌症。",
+      "tldr": "2026 年 5 月，FDA 授予 SPOT-MAS 10 突破性医疗器械认定（并非上市批准）；涉及 84145 人的真实世界研究在 ASCO Breakthrough 2026 发表。",
+      "highlights": [
+        "FDA 突破性医疗器械",
+        "10 种癌症",
+        "游离 DNA"
+      ],
+      "specs": [
+        {
+          "label": "国际认可",
+          "value": "FDA 突破性医疗器械认定（2026 年 5 月）；ASCO Breakthrough 2026 发表 84145 人研究"
+        },
+        {
+          "label": "监管说明",
+          "value": "尚未获 FDA 批准在美国上市"
+        }
+      ],
+      "economicImpact": "让越南研发的癌症筛查检测进入 FDA 审评通道。",
+      "pros": [
+        "一次抽血筛查多种癌症",
+        "拥有大规模真实世界数据"
+      ],
+      "considerations": [
+        "辅助检测，不能替代标准筛查",
+        "尚未获 FDA 上市批准"
+      ],
+      "industries": [
+        "医疗",
+        "癌症筛查",
+        "保险"
+      ],
+      "relatedVneLabel": ""
+    },
+    "cake-digital-bank-vietnam": {
+      "title": "Cake（数字银行，Euromoney 2026 越南最佳数字银行）",
+      "originCountry": "越南",
+      "priceNote": "在应用内开户；费用见 Cake 官网（未核实，2026年12月10日核对）",
+      "shortDesc": "纯手机数字银行：eKYC 开户、银行卡、储蓄和消费贷款，并用 AI 辅助信用评分。",
+      "tldr": "2026 年 9 月，Cake 在 Euromoney 卓越大奖中获评“2026 越南最佳数字银行”；客户超过 760 万。",
+      "highlights": [
+        "Euromoney 2026",
+        "760 万客户",
+        "eKYC"
+      ],
+      "specs": [
+        {
+          "label": "国际认可",
+          "value": "Euromoney 2026 卓越大奖：越南最佳数字银行"
+        },
+        {
+          "label": "在越南的地位",
+          "value": "客户超过 760 万（2026 年 9 月）"
+        }
+      ],
+      "economicImpact": "为越南年轻人和缺乏信用记录的人群扩大金融服务覆盖。",
+      "pros": [
+        "Euromoney 编辑评选奖项",
+        "完全在线开户"
+      ],
+      "considerations": [
+        "仅服务越南市场",
+        "费用随时期变化"
+      ],
+      "industries": [
+        "零售银行",
+        "消费信贷",
+        "支付"
+      ],
+      "relatedVneLabel": ""
+    },
+    "zalo-messaging-platform": {
+      "title": "Zalo（越南广泛使用的通讯应用，月活约 7900 万）",
+      "originCountry": "越南",
+      "priceNote": "消息和通话免费；企业工具（Zalo OA、Zalo Business、zCloud）：请联系厂商（2026年12月10日核对）",
+      "shortDesc": "集消息、通话、社交于一体的平台，并为越南企业提供客服渠道（Zalo OA、小程序）。",
+      "tldr": "Zalo 公布月活约 7900 万、日均消息 20 亿条（2025 年 9 月）；Decision Lab 调查显示 85% 越南网民使用 Zalo。",
+      "highlights": [
+        "约 7900 万月活",
+        "Zalo OA",
+        "小程序"
+      ],
+      "specs": [
+        {
+          "label": "在越南的地位",
+          "value": "月活约 7900 万（2025 年 9 月，Zalo 数据）；85% 网民使用（Decision Lab）"
+        },
+        {
+          "label": "日均消息",
+          "value": "约 20 亿条"
+        }
+      ],
+      "economicImpact": "越南人的主要通讯基础设施，企业用于客服，政府用于发布通知。",
+      "pros": [
+        "在越南覆盖面极广",
+        "个人用户免费"
+      ],
+      "considerations": [
+        "用户数据由 Zalo 自行公布",
+        "主要服务越南市场"
+      ],
+      "industries": [
+        "客户服务",
+        "零售",
+        "公共服务"
+      ],
+      "relatedVneLabel": ""
+    },
+    "coc-coc-browser-vietnam": {
+      "title": "Coc Coc（越南网页浏览器，约 3000 万用户）",
+      "originCountry": "越南",
+      "priceNote": "用户免费；企业广告：请联系厂商（2026年12月10日核对）",
+      "shortDesc": "基于 Chromium、为越南用户优化的浏览器：视频下载、越南语拼写检查、广告拦截和 AI 助手。",
+      "tldr": "据 Decision Lab 调查（2024 年第三季度），Coc Coc 覆盖越南 59% 的电脑用户，仅次于 Chrome；平均用户约 3070 万（据越南信息传媒部）。",
+      "highlights": [
+        "Chromium",
+        "越南语",
+        "广告拦截"
+      ],
+      "specs": [
+        {
+          "label": "在越南的地位",
+          "value": "越南第二大电脑浏览器，覆盖率 59%（Decision Lab，2024 年第三季度）"
+        },
+        {
+          "label": "用户",
+          "value": "约 3070 万（据越南信息传媒部）"
+        }
+      ],
+      "economicImpact": "少数拥有数千万用户的越南自研浏览器之一。",
+      "pros": [
+        "专为越南用户设计的功能",
+        "免费"
+      ],
+      "considerations": [
+        "在手机端落后于 Chrome 和 Safari",
+        "收入高度依赖广告"
+      ],
+      "industries": [
+        "个人用户",
+        "广告",
+        "教育"
+      ],
+      "relatedVneLabel": ""
+    },
+    "alterno-sand-battery-thermal-storage": {
+      "title": "Alternō 沙电池（储热系统，2026 SET 奖前三）",
+      "originCountry": "越南",
+      "priceNote": "请联系厂商报价（2026年12月10日核对）",
+      "shortDesc": "用可再生电力加热沙子储热，之后为工厂提供清洁工艺热，替代燃煤或燃油锅炉。",
+      "tldr": "2026 年 3 月，Alternō 在德国能源署（dena）主办的 2026 能源转型创业（SET）奖“清洁能源与储能”类别进入前三，参赛团队来自 79 国、超过 470 支。",
+      "highlights": [
+        "沙电池",
+        "工业热能",
+        "2026 SET 奖"
+      ],
+      "specs": [
+        {
+          "label": "国际认可",
+          "value": "2026 SET 奖（德国 dena）：清洁能源与储能类别前三"
+        },
+        {
+          "label": "参赛规模",
+          "value": "79 国 470 多支团队"
+        }
+      ],
+      "economicImpact": "帮助越南工厂减少锅炉排放，利用富余太阳能电力。",
+      "pros": [
+        "储热材料便宜易得",
+        "适合工业热需求"
+      ],
+      "considerations": [
+        "仍处于早期商业化阶段",
+        "价格未公开"
+      ],
+      "industries": [
+        "食品加工",
+        "纺织",
+        "可再生能源"
+      ],
+      "relatedVneLabel": ""
+    },
+    "vinfast-vf6-electric-suv": {
+      "title": "VinFast VF 6（B 级纯电 SUV，Bharat NCAP 五星）",
+      "originCountry": "越南",
+      "priceNote": "价格因市场而异，见 VinFast 官网（未核实，2026年12月10日核对）",
+      "shortDesc": "VinFast 的 B 级纯电 SUV，在越南、印度等市场销售，配备 ADAS 驾驶辅助。",
+      "tldr": "2026 年 1 月，VF 6 获印度 Bharat NCAP 五星：成人保护 27.13/32 分，儿童保护 44.41/49 分。",
+      "highlights": [
+        "Bharat NCAP 五星",
+        "B 级 SUV",
+        "ADAS"
+      ],
+      "specs": [
+        {
+          "label": "国际认可",
+          "value": "Bharat NCAP 五星（2026 年 1 月）：成人 27.13/32，儿童 44.41/49"
+        },
+        {
+          "label": "市场",
+          "value": "越南、印度等"
+        }
+      ],
+      "economicImpact": "在全球第三大汽车市场获得五星安全评级的越南电动车。",
+      "pros": [
+        "独立机构五星安全评级",
+        "配备 ADAS"
+      ],
+      "considerations": [
+        "各市场价格不同",
+        "越南以外服务网络较少"
+      ],
+      "industries": [
+        "个人出行",
+        "网约车",
+        "绿色交通"
+      ],
+      "relatedVneLabel": ""
+    },
+    "elcom-intelligent-transportation-system": {
+      "title": "ELCOM ITS（智能交通系统，2026 东盟数字奖铜奖）",
+      "originCountry": "越南",
+      "priceNote": "请联系厂商报价（2026年12月10日核对）",
+      "shortDesc": "智能交通系统：高速公路运营、监控摄像头、收费、信息显示屏和交通控制中心。",
+      "tldr": "2026 年 1 月，ELCOM ITS 获 2026 东盟数字奖公共部门类铜奖，是当年越南三个获奖项目之一。",
+      "highlights": [
+        "2026 东盟数字奖",
+        "高速公路",
+        "指挥中心"
+      ],
+      "specs": [
+        {
+          "label": "国际认可",
+          "value": "2026 东盟数字奖：公共部门类铜奖"
+        },
+        {
+          "label": "应用",
+          "value": "越南高速公路和城市"
+        }
+      ],
+      "economicImpact": "支持交通管理，帮助减少快速扩张的高速公路网的拥堵和事故。",
+      "pros": [
+        "获东盟级奖项",
+        "具备国内部署经验"
+      ],
+      "considerations": [
+        "按项目定价，未公开",
+        "主要在越南部署"
+      ],
+      "industries": [
+        "交通",
+        "智慧城市",
+        "公共部门"
       ],
       "relatedVneLabel": ""
     }

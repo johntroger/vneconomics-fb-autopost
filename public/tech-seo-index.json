@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-10T10:55:40.240Z",
-  "count": 338,
+  "generatedAt": "2026-12-10T12:01:03.144Z",
+  "count": 348,
   "marketplace_faqs": [
     {
       "q": "Sàn Công nghệ VNEconomics có bán hàng trực tiếp hay thu phí trung gian không?",
@@ -5087,6 +5087,10 @@
         {
           "label": "Nền tảng dịch vụ",
           "value": "FPT AI Infrastructure, FPT AI Studio, FPT AI Agents"
+        },
+        {
+          "label": "Công nhận quốc tế",
+          "value": "TOP500 (06/2025): cụm Nhật Bản hạng 36, cụm Việt Nam hạng 38 (NVIDIA H200)"
         }
       ]
     },
@@ -11440,7 +11444,7 @@
       "specs": [
         {
           "label": "Công nhận quốc tế",
-          "value": "G2 High Performer, AI Agents (05/2026); Globee Awards for AI 2026: IvyChat giải Bạc"
+          "value": "IDC MarketScape châu Á - Thái Bình Dương 2025 (AI hội thoại front office): FPT Software nhóm Leader với IvyHub/IvyChat; G2 High Performer, AI Agents (05/2026); Globee 2026: IvyChat giải Bạc (giải dự thi)"
         },
         {
           "label": "Sản phẩm",
@@ -11717,6 +11721,346 @@
         {
           "label": "Giai đoạn",
           "value": "Khởi nghiệp, đang mở rộng sản xuất"
+        }
+      ]
+    },
+    {
+      "slug": "viettel-ekyc-face-recognition",
+      "division": "solution",
+      "categorySlug": "zero-trust-security",
+      "titleVi": "Viettel eKYC (Định danh điện tử bằng khuôn mặt, top 4 NIST FRTE)",
+      "titleEn": "Viettel eKYC (Face-Based eKYC, Top 4 in a NIST FRTE Category)",
+      "vendor": "Viettel AI (Viettel Group)",
+      "releaseYear": "2019–2026",
+      "priceNoteVi": "Liên hệ hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Giải pháp xác thực danh tính từ xa bằng khuôn mặt và giấy tờ (gồm CCCD gắn chip) cho ngân hàng, ví điện tử, dịch vụ công.",
+      "tldrVi": "Theo Viettel AI (02/2024), thuật toán nhận diện khuôn mặt của hãng vào top 10 ở 5/8 hạng mục NIST FRTE 1:N và đạt top 4 hạng mục Mugshot-Profile 90°, tích hợp trong Viettel eKYC.",
+      "economicImpactVi": "Giúp ngân hàng, dịch vụ công Việt Nam mở tài khoản, xác thực giao dịch trực tuyến mà không cần gặp mặt.",
+      "prosVi": [
+        "Thuật toán được NIST đánh giá độc lập",
+        "Hỗ trợ CCCD gắn chip Việt Nam"
+      ],
+      "considerationsVi": [
+        "Giá không công khai",
+        "Thứ hạng NIST thay đổi theo từng đợt đánh giá"
+      ],
+      "referenceUrl": "https://viettelai.vn/en/tin-tuc/viettel-ai-dat-top-4-the-gioi-top-1-viet-nam-ve-cong-nghe-nhan-dien-khuon-mat",
+      "referenceDomain": "viettelai.vn",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nhận quốc tế",
+          "value": "NIST FRTE 1:N: top 4 hạng mục Mugshot-Profile 90°, top 10 ở 5/8 hạng mục (theo Viettel AI, 02/2024)"
+        },
+        {
+          "label": "Bằng sáng chế",
+          "value": "Bằng sáng chế Mỹ về nhận diện khuôn mặt đeo khẩu trang (2026)"
+        }
+      ]
+    },
+    {
+      "slug": "vinbigdata-face-recognition",
+      "division": "solution",
+      "categorySlug": "big-data-ai-platforms",
+      "titleVi": "VinBigData Face Recognition (Nhận diện khuôn mặt, top 10 NIST FRTE)",
+      "titleEn": "VinBigData Face Recognition (Top 10 in a NIST FRTE Category)",
+      "vendor": "VinBigData (Vingroup)",
+      "releaseYear": "2018–2026",
+      "priceNoteVi": "Liên hệ hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Công nghệ nhận diện khuôn mặt dùng trong kiểm soát ra vào, camera thông minh và các sản phẩm như ViZone của VinBigData.",
+      "tldrVi": "Tháng 11/2024, thuật toán của VinBigData vào top 10 thế giới ở hạng mục Mugshot Webcam của NIST FRTE 1:N, vượt 144/153 giải pháp ở một hạng mục.",
+      "economicImpactVi": "Cho thấy nhóm nghiên cứu AI Việt đạt trình độ thế giới ở bài toán nhận diện khuôn mặt.",
+      "prosVi": [
+        "Được NIST đánh giá độc lập",
+        "Triển khai thực tế trong hệ sinh thái Vingroup"
+      ],
+      "considerationsVi": [
+        "Giá không công khai",
+        "Thứ hạng chỉ ở một hạng mục"
+      ],
+      "referenceUrl": "https://vneconomy.vn/vinbigdata-lot-top-10-the-gioi-ve-cong-nghe-nhan-dien-khuon-mat.htm",
+      "referenceDomain": "vinbigdata.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nhận quốc tế",
+          "value": "NIST FRTE 1:N: top 10 hạng mục Mugshot Webcam (11/2024)"
+        },
+        {
+          "label": "Hệ sinh thái",
+          "value": "Vingroup (VinFast, Vinhomes...)"
+        }
+      ]
+    },
+    {
+      "slug": "cmc-ati-face-spoof-guard",
+      "division": "solution",
+      "categorySlug": "zero-trust-security",
+      "titleVi": "CMC ATI Face Spoof Guard (Chống giả mạo khuôn mặt đạt chuẩn ISO 30107-3)",
+      "titleEn": "CMC ATI Face Spoof Guard (Face Anti-Spoofing Compliant with ISO 30107-3)",
+      "vendor": "CMC ATI (CMC Corporation)",
+      "releaseYear": "2026",
+      "priceNoteVi": "Liên hệ hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Phần mềm phát hiện sống thụ động (passive liveness), chặn ảnh in, video phát lại, mặt nạ khi xác thực khuôn mặt trên điện thoại.",
+      "tldrVi": "Tháng 4/2026, Face Spoof Guard v1.0.0 được phòng thử nghiệm iBeta (Mỹ) xác nhận đạt ISO/IEC 30107-3 Level 1, tỷ lệ tấn công lọt (APCER) 0% trên 900 lần tấn công.",
+      "economicImpactVi": "Giúp ngân hàng, fintech Việt giảm gian lận eKYC bằng ảnh giả, deepfake.",
+      "prosVi": [
+        "Có thư xác nhận công khai của iBeta",
+        "Không cần người dùng thao tác thêm"
+      ],
+      "considerationsVi": [
+        "Mới đạt Level 1 (chưa phải Level 2)",
+        "Giá không công khai"
+      ],
+      "referenceUrl": "https://www.ibeta.com/wp-content/uploads/2026/05/260501-CMC-ATI-PAD-Level-1-Confirmation-Letter.pdf",
+      "referenceDomain": "ibeta.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nhận quốc tế",
+          "value": "iBeta xác nhận ISO/IEC 30107-3 Level 1 (27/04/2026), APCER 0% trên 900 lần tấn công"
+        },
+        {
+          "label": "Phiên bản thử nghiệm",
+          "value": "Face Spoof Guard v1.0.0, backend CMC_FAS_1.0.1"
+        }
+      ]
+    },
+    {
+      "slug": "gene-solutions-spot-mas-10",
+      "division": "hardware",
+      "categorySlug": "medtech-wearables",
+      "titleVi": "SPOT-MAS 10 (Xét nghiệm tầm soát 10 loại ung thư từ máu, FDA trao Breakthrough Device)",
+      "titleEn": "SPOT-MAS 10 (Blood Test Screening for 10 Cancers, FDA Breakthrough Device)",
+      "vendor": "Gene Solutions",
+      "releaseYear": "2022–2026",
+      "priceNoteVi": "Liên hệ hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Xét nghiệm sinh thiết lỏng phân tích ADN tự do trong máu để tầm soát sớm 10 loại ung thư ở người không triệu chứng từ 40 tuổi.",
+      "tldrVi": "Tháng 5/2026, FDA trao SPOT-MAS 10 danh hiệu Breakthrough Device (không phải phê duyệt lưu hành); nghiên cứu thực tế trên 84.145 người được trình bày tại ASCO Breakthrough 2026.",
+      "economicImpactVi": "Đưa xét nghiệm tầm soát ung thư do Việt Nam phát triển vào lộ trình xét duyệt của FDA.",
+      "prosVi": [
+        "Một lần lấy máu tầm soát nhiều loại ung thư",
+        "Có dữ liệu thực tế quy mô lớn"
+      ],
+      "considerationsVi": [
+        "Là xét nghiệm hỗ trợ, không thay thế tầm soát tiêu chuẩn",
+        "Chưa được FDA phê duyệt lưu hành"
+      ],
+      "referenceUrl": "https://www.aap.com.au/aapreleases/cision20260527ae68929/",
+      "referenceDomain": "genesolutions.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nhận quốc tế",
+          "value": "FDA Breakthrough Device Designation (05/2026); nghiên cứu 84.145 người tại ASCO Breakthrough 2026"
+        },
+        {
+          "label": "Lưu ý pháp lý",
+          "value": "Chưa được FDA phê duyệt lưu hành tại Mỹ"
+        }
+      ]
+    },
+    {
+      "slug": "cake-digital-bank-vietnam",
+      "division": "solution",
+      "categorySlug": "fintech-payments-regtech",
+      "titleVi": "Cake (Ngân hàng số, Euromoney: Ngân hàng số tốt nhất Việt Nam 2026)",
+      "titleEn": "Cake (Digital Bank, Euromoney Vietnam's Best Digital Bank 2026)",
+      "vendor": "Cake by VPBank",
+      "releaseYear": "2021–2026",
+      "priceNoteVi": "Mở tài khoản trên ứng dụng; biểu phí xem trên trang Cake (chưa xác minh, kiểm tra 10/12/2026)",
+      "shortDescVi": "Ngân hàng số thuần trên điện thoại: mở tài khoản eKYC, thẻ, tiết kiệm, vay tiêu dùng, có AI hỗ trợ chấm điểm tín dụng.",
+      "tldrVi": "Tháng 9/2026, Cake được Euromoney trao giải \"Vietnam's Best Digital Bank 2026\" tại Euromoney Awards for Excellence; ngân hàng có hơn 7,6 triệu khách hàng.",
+      "economicImpactVi": "Mở rộng tiếp cận dịch vụ tài chính cho người trẻ và người chưa có lịch sử tín dụng tại Việt Nam.",
+      "prosVi": [
+        "Giải thưởng biên tập từ Euromoney",
+        "Mở tài khoản hoàn toàn trực tuyến"
+      ],
+      "considerationsVi": [
+        "Chỉ phục vụ thị trường Việt Nam",
+        "Biểu phí thay đổi theo thời kỳ"
+      ],
+      "referenceUrl": "https://vietnamnet.vn/en/cake-named-vietnam-s-best-digital-bank-2026-by-euromoney-2554129.html",
+      "referenceDomain": "cake.vn",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nhận quốc tế",
+          "value": "Euromoney Awards for Excellence 2026: Vietnam's Best Digital Bank"
+        },
+        {
+          "label": "Vị thế tại Việt Nam",
+          "value": "Hơn 7,6 triệu khách hàng (09/2026)"
+        }
+      ]
+    },
+    {
+      "slug": "zalo-messaging-platform",
+      "division": "solution",
+      "categorySlug": "collaboration-productivity",
+      "titleVi": "Zalo (Ứng dụng nhắn tin phổ biến tại Việt Nam, khoảng 79 triệu người dùng/tháng)",
+      "titleEn": "Zalo (Vietnam's Widely Used Messaging App, ~79M Monthly Users)",
+      "vendor": "VNG (Zalo Group)",
+      "releaseYear": "2012–2026",
+      "priceNoteVi": "Miễn phí nhắn tin, gọi điện; công cụ doanh nghiệp (Zalo OA, Zalo Business, zCloud): liên hệ (kiểm tra 10/12/2026)",
+      "shortDescVi": "Nền tảng nhắn tin, gọi điện, mạng xã hội và kênh chăm sóc khách hàng (Zalo OA, Mini App) cho doanh nghiệp Việt.",
+      "tldrVi": "Zalo công bố khoảng 79 triệu người dùng hoạt động hằng tháng và 2 tỷ tin nhắn mỗi ngày (09/2025); khảo sát Decision Lab cho thấy 85% người dùng Internet Việt Nam dùng Zalo.",
+      "economicImpactVi": "Là hạ tầng giao tiếp chính của người Việt, nơi doanh nghiệp chăm sóc khách hàng và cơ quan nhà nước gửi thông báo.",
+      "prosVi": [
+        "Độ phủ rất lớn tại Việt Nam",
+        "Miễn phí cho người dùng cá nhân"
+      ],
+      "considerationsVi": [
+        "Số người dùng do Zalo tự công bố",
+        "Chủ yếu phục vụ thị trường Việt Nam"
+      ],
+      "referenceUrl": "https://zalo.me/en/product/zalo",
+      "referenceDomain": "zalo.me",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Vị thế tại Việt Nam",
+          "value": "Khoảng 79 triệu người dùng/tháng (09/2025, số liệu Zalo); 85% người dùng Internet dùng Zalo (Decision Lab)"
+        },
+        {
+          "label": "Tin nhắn mỗi ngày",
+          "value": "Khoảng 2 tỷ"
+        }
+      ]
+    },
+    {
+      "slug": "coc-coc-browser-vietnam",
+      "division": "solution",
+      "categorySlug": "collaboration-productivity",
+      "titleVi": "Cốc Cốc (Trình duyệt web của Việt Nam, khoảng 30 triệu người dùng)",
+      "titleEn": "Coc Coc (Vietnamese Web Browser, ~30M Users)",
+      "vendor": "Cốc Cốc",
+      "releaseYear": "2013–2026",
+      "priceNoteVi": "Miễn phí cho người dùng; quảng cáo cho doanh nghiệp: liên hệ (kiểm tra 10/12/2026)",
+      "shortDescVi": "Trình duyệt dựa trên Chromium tối ưu cho người Việt: tải video, sửa lỗi chính tả tiếng Việt, chặn quảng cáo, trợ lý AI.",
+      "tldrVi": "Theo khảo sát Decision Lab (quý 3/2024), Cốc Cốc có độ phủ 59% người dùng máy tính tại Việt Nam, đứng thứ hai sau Chrome; số người dùng trung bình khoảng 30,7 triệu (theo Bộ TT&TT).",
+      "economicImpactVi": "Là một trong số ít trình duyệt do doanh nghiệp Việt phát triển có quy mô hàng chục triệu người dùng.",
+      "prosVi": [
+        "Tính năng riêng cho người Việt",
+        "Miễn phí"
+      ],
+      "considerationsVi": [
+        "Trên điện thoại xếp sau Chrome và Safari",
+        "Doanh thu dựa nhiều vào quảng cáo"
+      ],
+      "referenceUrl": "https://e.vnexpress.net/news/business/companies/vietnam-s-web-browser-coc-coc-outranks-safari-microsoft-edge-in-popularity-4812895.html",
+      "referenceDomain": "coccoc.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Vị thế tại Việt Nam",
+          "value": "Trình duyệt máy tính phổ biến thứ hai tại Việt Nam, độ phủ 59% (Decision Lab, quý 3/2024)"
+        },
+        {
+          "label": "Người dùng",
+          "value": "Khoảng 30,7 triệu (theo Bộ TT&TT)"
+        }
+      ]
+    },
+    {
+      "slug": "alterno-sand-battery-thermal-storage",
+      "division": "hardware",
+      "categorySlug": "clean-energy-storage",
+      "titleVi": "Alternō Sand Battery (Pin cát lưu trữ nhiệt, top 3 SET Award 2026)",
+      "titleEn": "Alternō Sand Battery (Thermal Storage, Top 3 at SET Award 2026)",
+      "vendor": "Alternō",
+      "releaseYear": "2020–2026",
+      "priceNoteVi": "Liên hệ hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Hệ thống lưu trữ nhiệt bằng cát: dùng điện tái tạo nung nóng cát, sau đó cấp nhiệt sạch cho nhà máy thay lò hơi đốt than, dầu.",
+      "tldrVi": "Tháng 3/2026, Alternō vào top 3 hạng mục Clean Energy & Storage của Startup Energy Transition (SET) Award 2026 do Cơ quan Năng lượng Đức (dena) tổ chức, trong hơn 470 đội từ 79 nước.",
+      "economicImpactVi": "Giúp nhà máy Việt Nam giảm phát thải từ lò hơi, tận dụng điện mặt trời dư thừa.",
+      "prosVi": [
+        "Vật liệu lưu trữ rẻ, sẵn có",
+        "Phù hợp nhu cầu nhiệt công nghiệp"
+      ],
+      "considerationsVi": [
+        "Còn ở giai đoạn thương mại hóa sớm",
+        "Giá không công khai"
+      ],
+      "referenceUrl": "https://en.vneconomy.vn/first-ever-vietnamese-startup-reaches-top-3-in-international-energy-transition-awards.htm",
+      "referenceDomain": "alterno.energy",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nhận quốc tế",
+          "value": "SET Award 2026 (dena, Đức): top 3 hạng mục Clean Energy & Storage"
+        },
+        {
+          "label": "Đối thủ",
+          "value": "Hơn 470 đội từ 79 nước"
+        }
+      ]
+    },
+    {
+      "slug": "vinfast-vf6-electric-suv",
+      "division": "hardware",
+      "categorySlug": "ev-smart-mobility",
+      "titleVi": "VinFast VF 6 (SUV điện cỡ B, 5 sao Bharat NCAP)",
+      "titleEn": "VinFast VF 6 (B-Segment Electric SUV, 5-Star Bharat NCAP)",
+      "vendor": "VinFast",
+      "releaseYear": "2023–2026",
+      "priceNoteVi": "Giá thay đổi theo thị trường, xem trang VinFast (chưa xác minh, kiểm tra 10/12/2026)",
+      "shortDescVi": "SUV điện cỡ B của VinFast, bán tại Việt Nam, Ấn Độ và một số thị trường khác, có hệ thống hỗ trợ lái ADAS.",
+      "tldrVi": "Tháng 1/2026, VF 6 đạt 5 sao Bharat NCAP (Ấn Độ): bảo vệ người lớn 27,13/32 điểm, trẻ em 44,41/49 điểm.",
+      "economicImpactVi": "Là mẫu ô tô điện Việt Nam đạt chuẩn an toàn 5 sao ở thị trường xe lớn thứ ba thế giới.",
+      "prosVi": [
+        "Đánh giá an toàn độc lập 5 sao",
+        "Có ADAS"
+      ],
+      "considerationsVi": [
+        "Giá khác nhau theo thị trường",
+        "Mạng lưới dịch vụ ngoài Việt Nam còn mỏng"
+      ],
+      "referenceUrl": "https://www.autocarpro.in/news/vinfast-vf-6-and-vf-7-receive-5-star-bharat-ncap-safety-rating-130695",
+      "referenceDomain": "vinfastauto.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nhận quốc tế",
+          "value": "Bharat NCAP 5 sao (01/2026): người lớn 27,13/32, trẻ em 44,41/49"
+        },
+        {
+          "label": "Thị trường",
+          "value": "Việt Nam, Ấn Độ và thị trường khác"
+        }
+      ]
+    },
+    {
+      "slug": "elcom-intelligent-transportation-system",
+      "division": "solution",
+      "categorySlug": "iot-satellite-connectivity",
+      "titleVi": "ELCOM ITS (Hệ thống giao thông thông minh, giải Đồng ASEAN Digital Awards 2026)",
+      "titleEn": "ELCOM ITS (Intelligent Transportation System, Bronze at ASEAN Digital Awards 2026)",
+      "vendor": "ELCOM Technology and Telecommunications JSC",
+      "releaseYear": "2010–2026",
+      "priceNoteVi": "Liên hệ hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Hệ thống giao thông thông minh: điều hành cao tốc, camera giám sát, thu phí, bảng thông tin và trung tâm điều khiển giao thông.",
+      "tldrVi": "Tháng 1/2026, ELCOM ITS đạt giải Đồng hạng mục khu vực công tại ASEAN Digital Awards 2026, một trong ba giải của Việt Nam năm đó.",
+      "economicImpactVi": "Hỗ trợ quản lý giao thông, giảm ùn tắc và tai nạn trên mạng lưới cao tốc đang mở rộng nhanh.",
+      "prosVi": [
+        "Được giải thưởng cấp khu vực ASEAN",
+        "Kinh nghiệm triển khai trong nước"
+      ],
+      "considerationsVi": [
+        "Giá theo dự án, không công khai",
+        "Chủ yếu triển khai tại Việt Nam"
+      ],
+      "referenceUrl": "https://vietnamnet.vn/en/vietnam-wins-three-awards-at-asean-digital-awards-2026-2482469.html",
+      "referenceDomain": "elcom.com.vn",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nhận quốc tế",
+          "value": "ASEAN Digital Awards 2026: giải Đồng, hạng mục khu vực công"
+        },
+        {
+          "label": "Ứng dụng",
+          "value": "Các tuyến cao tốc và đô thị tại Việt Nam"
         }
       ]
     }
