@@ -434,7 +434,7 @@ export const BATCH_12_VIETNAM_GLOBAL: TechProductItem[] = [
     highlightsVi: ['Axie Infinity', 'EVM', 'OP Stack Layer 2'],
     highlightsEn: ['Axie Infinity', 'EVM', 'OP Stack Layer 2'],
     specs: [
-      { labelVi: 'Công nhận quốc tế', labelEn: 'Global recognition', valueVi: 'Hệ sinh thái game Web3 lớn (Axie Infinity), được báo chí crypto quốc tế theo dõi', valueEn: 'Major Web3 gaming ecosystem (Axie Infinity) covered by international crypto press' },
+      { labelVi: 'Công nhận quốc tế', labelEn: 'Global recognition', valueVi: 'Sky Mavis có tên trong danh sách Fortune Crypto 40 (2023); lọt chung kết Most Impactful Web3 Company, PocketGamer.biz Mobile Games Awards 2024', valueEn: 'Sky Mavis named to the Fortune Crypto 40 (2023); finalist, Most Impactful Web3 Company, PocketGamer.biz Mobile Games Awards 2024' },
       { labelVi: 'Lịch sử bảo mật', labelEn: 'Security history', valueVi: 'Bị tấn công cầu nối năm 2022 (nhóm Lazarus), sau đó tăng cường bảo mật', valueEn: 'Bridge hack in 2022 (Lazarus group), security strengthened afterwards' },
     ],
     economicImpactVi: 'Cho thấy doanh nghiệp Việt có thể xây hạ tầng blockchain phục vụ người dùng toàn cầu.',

@@ -249,7 +249,7 @@ export const BATCH_13_VIETNAM_GAMING: TechProductItem[] = [
     highlightsVi: ['Thiết bị thật', 'Mua lại Mobile Labs', 'Appium'],
     highlightsEn: ['Real devices', 'Acquired Mobile Labs', 'Appium'],
     specs: [
-      { labelVi: 'Công nhận quốc tế', labelEn: 'Global recognition', valueVi: 'Startup Việt mua lại Mobile Labs (Mỹ) năm 2020; có mặt trên Gartner Peer Insights mảng kiểm thử AI', valueEn: 'Vietnamese startup that acquired US-based Mobile Labs (2020); listed on Gartner Peer Insights for AI-augmented testing' },
+      { labelVi: 'Công nhận quốc tế', labelEn: 'Global recognition', valueVi: 'SD Times 100 năm 2024: Best in Show hạng mục Testing; mua lại Mobile Labs (Mỹ) năm 2020', valueEn: 'SD Times 100 (2024): Best in Show, Testing; acquired US-based Mobile Labs (2020)' },
       { labelVi: 'Quy mô (2020–2021)', labelEn: 'Scale (2020–2021)', valueVi: 'Hơn 50.000–60.000 lập trình viên sử dụng', valueEn: '50,000–60,000+ developers' },
     ],
     economicImpactVi: 'Giúp đội phát triển ứng dụng di động kiểm thử trên nhiều dòng máy mà không phải tự mua thiết bị.',
@@ -397,7 +397,7 @@ export const BATCH_13_VIETNAM_GAMING: TechProductItem[] = [
     highlightsVi: ['NFT', 'Ronin', 'Sky Mavis'],
     highlightsEn: ['NFT', 'Ronin', 'Sky Mavis'],
     specs: [
-      { labelVi: 'Công nhận quốc tế', labelEn: 'Global recognition', valueVi: 'Game Web3 tiêu biểu, được The Block, Decrypt đưa tin thường xuyên', valueEn: 'Flagship Web3 game regularly covered by The Block and Decrypt' },
+      { labelVi: 'Công nhận quốc tế', labelEn: 'Global recognition', valueVi: 'Sky Mavis có tên trong danh sách Fortune Crypto 40 (2023); lọt chung kết Most Impactful Web3 Company, PocketGamer.biz Mobile Games Awards 2024', valueEn: 'Sky Mavis named to the Fortune Crypto 40 (2023); finalist, Most Impactful Web3 Company, PocketGamer.biz Mobile Games Awards 2024' },
       { labelVi: 'Rủi ro', labelEn: 'Risk', valueVi: 'Giá NFT và token AXS, SLP biến động mạnh', valueEn: 'NFT, AXS and SLP token prices are highly volatile' },
     ],
     economicImpactVi: 'Là ví dụ sản phẩm số Việt có cộng đồng người chơi toàn cầu.',
