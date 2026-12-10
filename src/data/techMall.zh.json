@@ -11962,7 +11962,7 @@
       "relatedVneLabel": ""
     },
     "earable-frenz-brainband": {
-      "title": "FRENZ Brainband（脑电睡眠与专注头带，越南制造）",
+      "title": "FRENZ Brainband（越南裔创始人打造的脑电睡眠与专注头带）",
       "originCountry": "美国 / 越南",
       "priceNote": "据媒体报道约 490–680 美元，因时期而异（2024–2025）；未在厂商官网核实（2026年12月10日核对）",
       "shortDesc": "配有骨传导扬声器的脑电（EEG）头带，播放个性化音频帮助入睡、放松和专注。",
@@ -12550,6 +12550,450 @@
         "游戏",
         "仿真",
         "科研"
+      ],
+      "relatedVneLabel": ""
+    },
+    "gremsy-ndaa-gimbal-payloads": {
+      "title": "Gremsy ORUS L 与 LYNX NDAA（入选美国 Blue UAS 的无人机云台载荷）",
+      "originCountry": "越南 / 美国",
+      "priceNote": "请联系厂商报价（2026年12月10日核对）",
+      "shortDesc": "工业无人机用稳定云台和光电/红外载荷；NDAA 版本不使用美国限制的元件。",
+      "tldr": "2026 年 8 月，Gremsy 的 ORUS L NDAA、LYNX NDAA 及 LYNX 主板列入美国国防部 DCMA 蓝名单；Gremsy 称其为首家越南企业、亚太唯一获准的载荷供应商。",
+      "highlights": [
+        "Blue UAS",
+        "NDAA",
+        "光电/红外"
+      ],
+      "specs": [
+        {
+          "label": "国际认可",
+          "value": "DCMA 蓝名单（Blue UAS），2026 年 8 月：ORUS L NDAA、LYNX NDAA、LYNX 主板"
+        },
+        {
+          "label": "美国渠道",
+          "value": "通过 Gremsy USA"
+        }
+      ],
+      "economicImpact": "让越南无人机部件进入美国国防和公共安全供应链。",
+      "pros": [
+        "满足美国严格合规要求",
+        "兼容多种无人机平台"
+      ],
+      "considerations": [
+        "价格未公开",
+        "军民两用产品可能受出口管制"
+      ],
+      "industries": [
+        "公共安全",
+        "基础设施巡检",
+        "国防"
+      ],
+      "relatedVneLabel": ""
+    },
+    "gempages-shopify-page-builder": {
+      "title": "GemPages（河内团队打造的 Shopify 页面构建器）",
+      "originCountry": "越南 / 美国",
+      "priceNote": "提供免费方案（1 个页面）；付费方案每月 29 美元起（2026年12月10日核对）",
+      "shortDesc": "为 Shopify 店铺拖拽创建落地页和产品页的应用，提供模板和 AI 辅助。",
+      "tldr": "GemPages 的开发者地址位于河内，在 Shopify 应用商店评分 4.9/5（4296 条评价），并获“Built for Shopify”徽章。",
+      "highlights": [
+        "Built for Shopify",
+        "4.9/5（4296 条评价）",
+        "拖拽式"
+      ],
+      "specs": [
+        {
+          "label": "国际认可",
+          "value": "Built for Shopify 徽章；4.9/5（4296 条评价）"
+        },
+        {
+          "label": "平台",
+          "value": "Shopify"
+        }
+      ],
+      "economicImpact": "表明越南 SaaS 企业能够向全球店铺销售软件。",
+      "pros": [
+        "用户评分很高",
+        "提供免费方案"
+      ],
+      "considerations": [
+        "仅限 Shopify",
+        "效果多的页面可能加载慢"
+      ],
+      "industries": [
+        "电子商务",
+        "零售",
+        "营销"
+      ],
+      "relatedVneLabel": ""
+    },
+    "pagefly-shopify-page-builder": {
+      "title": "PageFly（总部位于河内的 Shopify 页面构建器）",
+      "originCountry": "越南",
+      "priceNote": "提供免费方案；付费价格见 Shopify 应用商店（未核实，2026年12月10日核对）",
+      "shortDesc": "为 Shopify 创建销售页、产品页和博客的拖拽式应用，支持 AI 建页。",
+      "tldr": "PageFly 自 2017 年 4 月起成为 Shopify 合作伙伴，总部在河内；应用评分 4.9/5（约 5900 条评价），获 Built for Shopify 徽章。",
+      "highlights": [
+        "Built for Shopify",
+        "4.9/5（约 5900 条评价）",
+        "河内"
+      ],
+      "specs": [
+        {
+          "label": "国际认可",
+          "value": "Built for Shopify 徽章；4.9/5（5924 条评价，据 Shopify 应用商店）"
+        },
+        {
+          "label": "Shopify 合作伙伴起始",
+          "value": "2017 年 4 月"
+        }
+      ],
+      "economicImpact": "通过全球应用生态推动越南软件出口。",
+      "pros": [
+        "评价多且分高",
+        "提供免费方案"
+      ],
+      "considerations": [
+        "仅限 Shopify",
+        "元素多时需优化速度"
+      ],
+      "industries": [
+        "电子商务",
+        "零售",
+        "营销"
+      ],
+      "relatedVneLabel": ""
+    },
+    "fpt-ai-agents-platform": {
+      "title": "FPT.AI（FPT 的 AI 智能体与聊天机器人平台）",
+      "originCountry": "越南",
+      "priceNote": "请联系厂商报价（2026年12月10日核对）",
+      "shortDesc": "用于客户服务和企业运营的 AI 智能体、聊天机器人、语音机器人、eKYC 和文档识别平台。",
+      "tldr": "FPT.AI 在 G2 夏季报告（2026 年 5 月）中被评为 AI 智能体高绩效者；FPT 的 IvyChat 获 2026 年 Globee 人工智能奖银奖。",
+      "highlights": [
+        "G2 高绩效者",
+        "2026 Globee",
+        "越南语"
+      ],
+      "specs": [
+        {
+          "label": "国际认可",
+          "value": "G2 AI 智能体高绩效者（2026 年 5 月）；2026 Globee 人工智能奖：IvyChat 银奖"
+        },
+        {
+          "label": "产品",
+          "value": "AI 智能体、聊天机器人、语音机器人、eKYC、文档识别"
+        }
+      ],
+      "economicImpact": "帮助企业以低于传统呼叫中心的成本自动化越南语客户服务。",
+      "pros": [
+        "越南语处理能力强",
+        "数据可境内存储"
+      ],
+      "considerations": [
+        "价格未公开",
+        "各子产品功能不同"
+      ],
+      "industries": [
+        "银行",
+        "保险",
+        "零售"
+      ],
+      "relatedVneLabel": ""
+    },
+    "viettel-ai-virtual-assistant": {
+      "title": "Viettel AI 虚拟助手（多语种，部署于秘鲁、莫桑比克、坦桑尼亚）",
+      "originCountry": "越南",
+      "priceNote": "请联系厂商报价（2026年12月10日核对）",
+      "shortDesc": "支持越南语、英语、西班牙语、葡萄牙语的语音和文字客服助手。",
+      "tldr": "Viettel AI 虚拟助手已在秘鲁、莫桑比克、坦桑尼亚和老挝部署，并入选“越南制造 2025”海外市场十佳数字产品。",
+      "highlights": [
+        "4 个海外市场",
+        "多语种",
+        "语音机器人"
+      ],
+      "specs": [
+        {
+          "label": "国际认可",
+          "value": "已在秘鲁、莫桑比克、坦桑尼亚、老挝商用；“越南制造 2025”海外市场十佳"
+        },
+        {
+          "label": "语言",
+          "value": "越南语、英语、西班牙语、葡萄牙语"
+        }
+      ],
+      "economicImpact": "越南 AI 软件借助 Viettel 海外电信网络出口的案例。",
+      "pros": [
+        "已在多国实际运行",
+        "支持越南语以外语言"
+      ],
+      "considerations": [
+        "价格未公开",
+        "主要面向运营商和大型机构"
+      ],
+      "industries": [
+        "电信",
+        "政府",
+        "客户服务"
+      ],
+      "relatedVneLabel": ""
+    },
+    "cmc-comprehensive-security-platform": {
+      "title": "CMC CCSP（CMC Telecom 综合安全平台）",
+      "originCountry": "越南",
+      "priceNote": "请联系厂商报价（2026年12月10日核对）",
+      "shortDesc": "自研安全平台，整合 SOC、MDR、云安全和渗透测试服务。",
+      "tldr": "CMC Telecom 在 2025 年网络安全卓越奖（美国 Cybersecurity Insiders）中获 8 个类别奖项，包括安全平台和年度创新者。",
+      "highlights": [
+        "2025 网络安全卓越奖 8 项",
+        "MDR",
+        "SOC"
+      ],
+      "specs": [
+        {
+          "label": "国际认可",
+          "value": "2025 网络安全卓越奖：8 个类别（最佳 MSSP、AI SecOps、云安全、MDR、安全平台等）"
+        },
+        {
+          "label": "备注",
+          "value": "企业报名参评的行业奖项"
+        }
+      ],
+      "economicImpact": "让越南企业外包安全运营，无需自建 SOC。",
+      "pros": [
+        "整合多项安全服务",
+        "本土团队"
+      ],
+      "considerations": [
+        "价格未公开",
+        "报名类奖项，建议参考客户案例"
+      ],
+      "industries": [
+        "银行",
+        "企业",
+        "云"
+      ],
+      "relatedVneLabel": ""
+    },
+    "vnpt-open-gateway-sms-otp": {
+      "title": "VNPT SMS OTP API（获 GSMA Open Gateway 认证的验证服务）",
+      "originCountry": "越南",
+      "priceNote": "请联系厂商报价（2026年12月10日核对）",
+      "shortDesc": "基于 GSMA Open Gateway 标准、用于金融、电商和数字平台登录及交易验证的短信一次性密码 API。",
+      "tldr": "GSMA 于 2026 年 5 月 28 日宣布 VNPT 的短信 OTP 服务获 GSMA Open Gateway 认证，这是全球通用的移动网络 API 标准。",
+      "highlights": [
+        "GSMA Open Gateway",
+        "OTP",
+        "电信 API"
+      ],
+      "specs": [
+        {
+          "label": "国际认可",
+          "value": "GSMA Open Gateway 认证（2026 年 5 月）"
+        },
+        {
+          "label": "用户",
+          "value": "银行、电子钱包、电商平台"
+        }
+      ],
+      "economicImpact": "帮助企业按国际标准集成运营商级验证，减少账户欺诈。",
+      "pros": [
+        "全球 API 标准",
+        "越南主要运营商"
+      ],
+      "considerations": [
+        "短信 OTP 安全性低于应用或硬件密钥认证",
+        "价格未公开"
+      ],
+      "industries": [
+        "银行",
+        "电子钱包",
+        "电子商务"
+      ],
+      "relatedVneLabel": ""
+    },
+    "smartlog-logistics-ecosystem": {
+      "title": "Smartlog 物流生态（物流软件套件，APICTA 2025 获奖）",
+      "originCountry": "越南",
+      "priceNote": "请联系厂商报价（2026年12月10日核对）",
+      "shortDesc": "为制造和分销企业提供运输管理（TMS）、仓储管理（WMS）和供应链协同的端到端套件。",
+      "tldr": "Smartlog 物流生态在亚太信息通信技术联盟 APICTA 2025 奖项中获制造、供应链与物流类亚军。",
+      "highlights": [
+        "APICTA 2025",
+        "TMS/WMS",
+        "供应链"
+      ],
+      "specs": [
+        {
+          "label": "国际认可",
+          "value": "APICTA 2025：制造、供应链与物流类亚军"
+        },
+        {
+          "label": "模块",
+          "value": "TMS、WMS、调度、订单跟踪"
+        }
+      ],
+      "economicImpact": "降低在越南商品成本中占比较高的物流成本。",
+      "pros": [
+        "贴合越南企业流程",
+        "端到端套件"
+      ],
+      "considerations": [
+        "价格未公开",
+        "需对接现有 ERP"
+      ],
+      "industries": [
+        "物流",
+        "制造",
+        "分销"
+      ],
+      "relatedVneLabel": ""
+    },
+    "medcat-nexus-healthcare-document-ai": {
+      "title": "MedCAT Nexus 与 IDUS（医疗与保险文档 AI；2026 东盟数字奖金奖）",
+      "originCountry": "越南",
+      "priceNote": "请联系厂商报价（2026年12月10日核对）",
+      "shortDesc": "从病历和保险单据中提取数据的 AI（OCR 与机器学习），可部署在客户自有基础设施上。",
+      "tldr": "MedCAT Nexus 获 2026 年东盟数字奖数字初创金奖；MedCAT IDUS 获 APICTA 2025 AI 初创类优异奖。",
+      "highlights": [
+        "2026 东盟数字奖",
+        "APICTA 2025",
+        "文档 AI"
+      ],
+      "specs": [
+        {
+          "label": "国际认可",
+          "value": "2026 东盟数字奖：金奖（数字初创）；APICTA 2025：优异奖（AI 初创）"
+        },
+        {
+          "label": "部署",
+          "value": "本地部署（数据不离开客户系统）"
+        }
+      ],
+      "economicImpact": "帮助医院和保险公司快速数字化档案、减少手工录入。",
+      "pros": [
+        "可识别越南医疗表单和手写",
+        "敏感数据本地保护"
+      ],
+      "considerations": [
+        "公司年轻、规模小",
+        "价格未公开"
+      ],
+      "industries": [
+        "医疗",
+        "保险",
+        "行政"
+      ],
+      "relatedVneLabel": ""
+    },
+    "savyint-sam-signing-appliance": {
+      "title": "Savyint SAM Appliance（面向银行和政府的数字签名设备；APICTA 2025 获奖）",
+      "originCountry": "越南",
+      "priceNote": "请联系厂商报价（2026年12月10日核对）",
+      "shortDesc": "面向银行和政府机构的集中式数字签名系统，以受保护密钥签署文件和交易。",
+      "tldr": "Savyint 的 SAM Appliance 在 APICTA 2025 奖项中获企业服务安全方案类季军。",
+      "highlights": [
+        "APICTA 2025",
+        "数字签名",
+        "银行"
+      ],
+      "specs": [
+        {
+          "label": "国际认可",
+          "value": "APICTA 2025：企业服务安全方案类季军"
+        },
+        {
+          "label": "目标客户",
+          "value": "银行、政府机构"
+        }
+      ],
+      "economicImpact": "助力向具备法律效力的电子文件和交易转型。",
+      "pros": [
+        "符合越南数字签名法规",
+        "获区域奖项"
+      ],
+      "considerations": [
+        "公开技术信息少",
+        "价格未公开"
+      ],
+      "industries": [
+        "银行",
+        "政府",
+        "金融"
+      ],
+      "relatedVneLabel": ""
+    },
+    "enfarm-famos-ai-agronomy": {
+      "title": "enfarm Famos（AI 农艺与土壤分析平台）",
+      "originCountry": "越南",
+      "priceNote": "请联系厂商报价（2026年12月10日核对）",
+      "shortDesc": "物联网土壤传感器与 Famos AI 平台，按地块给出施肥和管理建议：做什么、何时做、为何做。",
+      "tldr": "enfarm 获首尔第二届 AI 初创奖最高奖（2026），获 2024 年农业食品科技世界锦标赛市场就绪奖，并入选 2025 年巴黎人工智能行动峰会 50 个展示项目。",
+      "highlights": [
+        "2026 AI 初创奖",
+        "2025 巴黎 AI 峰会",
+        "物联网测土"
+      ],
+      "specs": [
+        {
+          "label": "国际认可",
+          "value": "AI 初创奖最高奖（首尔，2026）；2024 农业食品科技世界锦标赛市场就绪奖；2025 巴黎 AI 行动峰会展示"
+        },
+        {
+          "label": "组成",
+          "value": "土壤传感器、Famos、Agos 工具"
+        }
+      ],
+      "economicImpact": "帮助农民精准施肥，降低成本和排放。",
+      "pros": [
+        "按地块建议",
+        "多项国际奖项"
+      ],
+      "considerations": [
+        "公司规模小",
+        "效果取决于测量数据质量"
+      ],
+      "industries": [
+        "农业",
+        "咖啡、榴莲",
+        "合作社"
+      ],
+      "relatedVneLabel": ""
+    },
+    "growlab-multipuno-coconut-tissue-culture": {
+      "title": "Growlab Multipuno（椰子组织培养繁育技术）",
+      "originCountry": "越南",
+      "priceNote": "请联系厂商报价（2026年12月10日核对）",
+      "shortDesc": "用于快速繁育整齐、无病椰子苗的组织培养技术。",
+      "tldr": "Growlab 获 2025 年越南国家创新创业人才大赛冠军，代表越南参加 2026 年创业世界杯。",
+      "highlights": [
+        "2026 创业世界杯",
+        "生物技术",
+        "椰子种苗"
+      ],
+      "specs": [
+        {
+          "label": "国际认可",
+          "value": "越南 2026 年创业世界杯代表（2025 年全国冠军）"
+        },
+        {
+          "label": "阶段",
+          "value": "初创，正在扩大生产"
+        }
+      ],
+      "economicImpact": "解决椰子出口行业优质种苗短缺问题。",
+      "pros": [
+        "本土生物技术",
+        "获国内及国际认可"
+      ],
+      "considerations": [
+        "早期阶段，产量有限",
+        "种苗价格未公布"
+      ],
+      "industries": [
+        "农业",
+        "椰子",
+        "生物技术"
       ],
       "relatedVneLabel": ""
     }
