@@ -1,0 +1,402 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "kinh-te-viet-nam-ngay-2026-12-10",
+  "pillar_slug": "tin-kinh-te-viet-nam",
+  "published_at": "2026-12-10T08:10:00+07:00",
+  "reading_minutes": 6,
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-10",
+    "period_range": {
+      "from": "2026-12-10",
+      "to": "2026-12-10"
+    },
+    "focus_tags": [
+      "chung-khoan-bds",
+      "tien-te-ngan-hang",
+      "lam-phat-gia-ca",
+      "doanh-nghiep-chinh-sach"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "VN-Index, đóng cửa 09/12",
+          "en": "VN-Index, 9 Dec close",
+          "zh": "VN指数，12月9日收盘"
+        },
+        "value": "1,671.98",
+        "change": {
+          "vi": "+1,77% so với phiên trước",
+          "en": "+1.77% vs previous session",
+          "zh": "较前一交易日上涨1.77%"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "SJC, tham chiếu tối 09/12",
+          "en": "SJC, 9 Dec evening reference",
+          "zh": "SJC，12月9日晚间参考价"
+        },
+        "value": "136.5M VND",
+        "change": {
+          "vi": "Giá bán/lượng; tham chiếu tối 09/12",
+          "en": "Sell/tael; 9 Dec evening reference",
+          "zh": "每越南两卖出价；12月9日晚间参考"
+        }
+      },
+      {
+        "label": {
+          "vi": "USD Vietcombank, bán ra",
+          "en": "Vietcombank USD sell",
+          "zh": "越南外贸银行美元卖出价"
+        },
+        "value": "26,140 VND",
+        "change": {
+          "vi": "XML 07:52 ngày 10/12",
+          "en": "XML, 07:52 on 10 Dec",
+          "zh": "12月10日07:52的XML数据"
+        }
+      },
+      {
+        "label": {
+          "vi": "E10 RON95-III, giá tối đa",
+          "en": "E10 RON95-III, maximum price",
+          "zh": "E10 RON95-III最高售价"
+        },
+        "value": "18,582 VND/L",
+        "change": {
+          "vi": "-474 đồng/lít từ 03/12",
+          "en": "-474 VND/litre from 3 Dec",
+          "zh": "12月3日起每升下调474越南盾"
+        },
+        "trend": "down"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "do-rong-hose-09-12-2026",
+      "type": "bar",
+      "title": {
+        "vi": "Phiên 09/12: Sắc xanh mở rộng",
+        "en": "9 December: Advancers Lead",
+        "zh": "12月9日：上涨股票占优"
+      },
+      "subtitle": {
+        "vi": "Số mã theo phạm vi thống kê HOSE của VNDIRECT, không phải tỷ trọng vốn hóa.",
+        "en": "Stock counts in VNDIRECT’s HOSE coverage, not market-cap weights.",
+        "zh": "VNDIRECT对HOSE统计范围内的股票数量，并非市值权重。"
+      },
+      "unit": {
+        "vi": "Số mã cổ phiếu",
+        "en": "Number of stocks",
+        "zh": "股票数量"
+      },
+      "x_labels": {
+        "vi": [
+          "Tăng",
+          "Đứng giá",
+          "Giảm"
+        ],
+        "en": [
+          "Advancing",
+          "Unchanged",
+          "Declining"
+        ],
+        "zh": [
+          "上涨",
+          "持平",
+          "下跌"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Số mã",
+            "en": "Stock count",
+            "zh": "股票数量"
+          },
+          "values": [
+            201,
+            51,
+            108
+          ]
+        }
+      ],
+      "source": {
+        "vi": "VNDIRECT, La bàn thị trường ngày 09/12/2026.",
+        "en": "VNDIRECT, Market Compass, 9 December 2026.",
+        "zh": "VNDIRECT证券，2026年12月9日市场综述。"
+      },
+      "as_of": "2026-12-09"
+    }
+  ],
+  "title": {
+    "vi": "Kinh tế Việt Nam 10/12: Chứng khoán bật tăng, USD giảm, thêm bước tiến EVIPA",
+    "en": "Vietnam, 10 December: Stocks Rebound, USD Eases, EVIPA Advances",
+    "zh": "越南经济12月10日：股市反弹、美元回落，EVIPA取得进展"
+  },
+  "excerpt": {
+    "vi": "VN-Index hồi phục, USD Vietcombank giảm; vàng và xăng dầu theo mốc giá gần nhất. Tin 24 giờ nổi bật: Hạ viện Pháp thông qua dự luật EVIPA và Vietbuild Home khai mạc.",
+    "en": "Stocks recover and Vietcombank USD eases, alongside dated gold and fuel references. French lower-house approval of an EVIPA bill and Vietbuild Home lead the news.",
+    "zh": "股市回升、越南外贸银行美元报价回落，附黄金与成品油时点参考。重点关注法国国民议会通过EVIPA相关法案及Vietbuild Home开幕。"
+  },
+  "tldr": {
+    "vi": "VN-Index chốt 09/12 tại 1.671,98 điểm, tăng 1,77%; USD Vietcombank lúc 07:52 bán 26.140 đồng. Vàng SJC tham chiếu tối 09/12 là 132,5–136,5 triệu đồng/lượng. Hạ viện Pháp thông qua dự luật cho phép phê chuẩn EVIPA; đây là bước thủ tục, không đồng nghĩa hiệp định đã có hiệu lực toàn khối. Vietbuild Home diễn ra 09–13/12, mở thêm kênh kết nối nhà cung cấp.",
+    "en": "The VN-Index closed 9 December at 1,671.98, up 1.77%; Vietcombank sells USD at VND 26,140 at 07:52. SJC’s 9 December evening reference is VND 132.5–136.5 million per tael. France’s lower house approved a bill authorising EVIPA ratification, a procedural step rather than confirmation of EU-wide entry into force. Vietbuild Home runs 9–13 December.",
+    "zh": "VN指数12月9日收于1,671.98点，涨1.77%；07:52越南外贸银行美元卖出价26,140越南盾。SJC昨晚参考买卖价每越南两1.325亿至1.365亿越南盾。法国国民议会通过允许批准EVIPA的法案，属于程序进展，并非协议已在全欧盟生效。Vietbuild Home展会于12月9日至13日举行。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Kinh tế Việt Nam 10/12: Chứng khoán, USD, vàng và EVIPA",
+      "en": "Vietnam, 10 December: Stocks, USD, Gold and EVIPA",
+      "zh": "12月10日越南经济：股市、美元、黄金与EVIPA"
+    },
+    "description": {
+      "vi": "Bản tin kinh tế Việt Nam sáng 10/12/2026: VN-Index hồi phục, USD giảm, vàng SJC, xăng dầu; tiến trình EVIPA và kết nối doanh nghiệp tại Vietbuild Home.",
+      "en": "Vietnam morning briefing, 10 December 2026: stocks rebound, USD eases, dated SJC gold and fuel quotes, EVIPA progress and Vietbuild Home business links.",
+      "zh": "2026年12月10日越南经济晨报：股市回升、美元回落、SJC黄金与成品油时点报价，以及EVIPA程序进展和Vietbuild Home企业对接。"
+    }
+  },
+  "featured_image": {
+    "file": "kinh-te-viet-nam-ngay-2026-12-10-cover.png",
+    "alt": {
+      "vi": "Minh họa khái niệm đô thị, cầu và cảng hàng hóa cho bản tin kinh tế Việt Nam.",
+      "en": "Conceptual illustration of a city, bridge and cargo port for a Vietnam economy briefing.",
+      "zh": "越南经济简报的城市、桥梁与货运港口概念插图。"
+    },
+    "caption": {
+      "vi": "Minh họa đồ họa: VNEconomics; không mô tả một dự án thực tế và không chứa số liệu.",
+      "en": "Graphic illustration by VNEconomics; not a depiction of an actual project and contains no data.",
+      "zh": "VNEconomics绘制的概念插图，不代表实际项目，也不包含统计数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Giá vàng và tỷ giá được đọc theo chiều nào?",
+        "a": "Mua vào là doanh nghiệp hoặc ngân hàng mua từ khách hàng; bán ra là họ bán cho khách hàng. Một lượng vàng Việt Nam tương đương 37,5 gram."
+      }
+    ],
+    "en": [
+      {
+        "q": "Whose perspective do buying and selling quotes use?",
+        "a": "Buying means the dealer or bank buys from the customer; selling means it sells to the customer. One Vietnamese gold tael equals 37.5 grams."
+      }
+    ],
+    "zh": [
+      {
+        "q": "买入价和卖出价采用谁的视角？",
+        "a": "买入是商家或银行向客户买入；卖出是向客户出售。一越南两黄金等于37.5克。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "url": "https://www.vndirect.com.vn/la-ban-thi-truong-9-12-2026-vn-index-tang-18-ky-vong-tich-cuc-tu-tien-trien-dam-phan-thuong-mai/",
+        "title": "La bàn thị trường 09/12",
+        "publisher": "VNDIRECT",
+        "accessed_at": "2026-12-10",
+        "published_at": "2026-12-09"
+      },
+      {
+        "url": "https://www.nguoiduatin.vn/vn-index-tang-manh-cuoi-phien-nhom-chung-khoan-dan-song-204261209153409762.htm",
+        "title": "VN-Index tăng mạnh cuối phiên",
+        "publisher": "Người Đưa Tin",
+        "accessed_at": "2026-12-10",
+        "published_at": "2026-12-09"
+      },
+      {
+        "url": "https://webgia.com/gia-vang/sjc/10-12-2026.html",
+        "title": "Bảng SJC ghi thời điểm 22:55 ngày 09/12",
+        "publisher": "Webgia",
+        "accessed_at": "2026-12-10"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "title": "Tỷ giá XML, 07:52 ngày 10/12",
+        "publisher": "Vietcombank",
+        "accessed_at": "2026-12-10"
+      },
+      {
+        "url": "https://baonghean.vn/gia-xang-dau",
+        "title": "Giá dầu cập nhật 01:39 ngày 10/12",
+        "publisher": "Báo Nghệ An",
+        "accessed_at": "2026-12-10"
+      },
+      {
+        "url": "https://baochinhphu.vn/gia-xang-tiep-tuc-giam-102261203144649191.htm",
+        "title": "Kỳ điều hành giá xăng dầu 03/12",
+        "publisher": "Báo Điện tử Chính phủ",
+        "accessed_at": "2026-12-10",
+        "published_at": "2026-12-03"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/ha-vien-phap-thong-qua-du-luat-phe-chuan-evipa-post1153631.vnp",
+        "title": "Hạ viện Pháp thông qua dự luật phê chuẩn EVIPA",
+        "publisher": "TTXVN / VietnamPlus",
+        "accessed_at": "2026-12-10",
+        "published_at": "2026-12-10"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/hon-1000-gian-hang-gioi-thieu-san-pham-cong-nghe-moi-tai-vietbuild-home-2026-post1153606.vnp",
+        "title": "Vietbuild Home 2026 khai mạc",
+        "publisher": "TTXVN / VietnamPlus",
+        "accessed_at": "2026-12-10",
+        "published_at": "2026-12-09"
+      }
+    ],
+    "en": [
+      {
+        "url": "https://www.vndirect.com.vn/la-ban-thi-truong-9-12-2026-vn-index-tang-18-ky-vong-tich-cuc-tu-tien-trien-dam-phan-thuong-mai/",
+        "title": "Market Compass, 9 December",
+        "publisher": "VNDIRECT",
+        "accessed_at": "2026-12-10",
+        "published_at": "2026-12-09"
+      },
+      {
+        "url": "https://www.nguoiduatin.vn/vn-index-tang-manh-cuoi-phien-nhom-chung-khoan-dan-song-204261209153409762.htm",
+        "title": "VN-Index rallies into the close",
+        "publisher": "Nguoi Dua Tin",
+        "accessed_at": "2026-12-10",
+        "published_at": "2026-12-09"
+      },
+      {
+        "url": "https://webgia.com/gia-vang/sjc/10-12-2026.html",
+        "title": "SJC table timestamped 22:55 on 9 December",
+        "publisher": "Webgia",
+        "accessed_at": "2026-12-10"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "title": "XML exchange rates, 07:52 on 10 December",
+        "publisher": "Vietcombank",
+        "accessed_at": "2026-12-10"
+      },
+      {
+        "url": "https://baonghean.vn/gia-xang-dau",
+        "title": "Oil quotes updated 01:39 on 10 December",
+        "publisher": "Nghe An Newspaper",
+        "accessed_at": "2026-12-10"
+      },
+      {
+        "url": "https://baochinhphu.vn/gia-xang-tiep-tuc-giam-102261203144649191.htm",
+        "title": "Fuel price adjustment on 3 December",
+        "publisher": "Vietnam Government News",
+        "accessed_at": "2026-12-10",
+        "published_at": "2026-12-03"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/ha-vien-phap-thong-qua-du-luat-phe-chuan-evipa-post1153631.vnp",
+        "title": "French lower house approves EVIPA ratification bill",
+        "publisher": "VNA / VietnamPlus",
+        "accessed_at": "2026-12-10",
+        "published_at": "2026-12-10"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/hon-1000-gian-hang-gioi-thieu-san-pham-cong-nghe-moi-tai-vietbuild-home-2026-post1153606.vnp",
+        "title": "Vietbuild Home 2026 opens",
+        "publisher": "VNA / VietnamPlus",
+        "accessed_at": "2026-12-10",
+        "published_at": "2026-12-09"
+      }
+    ],
+    "zh": [
+      {
+        "url": "https://www.vndirect.com.vn/la-ban-thi-truong-9-12-2026-vn-index-tang-18-ky-vong-tich-cuc-tu-tien-trien-dam-phan-thuong-mai/",
+        "title": "12月9日市场综述",
+        "publisher": "VNDIRECT证券",
+        "accessed_at": "2026-12-10",
+        "published_at": "2026-12-09"
+      },
+      {
+        "url": "https://www.nguoiduatin.vn/vn-index-tang-manh-cuoi-phien-nhom-chung-khoan-dan-song-204261209153409762.htm",
+        "title": "VN指数尾盘上涨",
+        "publisher": "越南新闻杂志",
+        "accessed_at": "2026-12-10",
+        "published_at": "2026-12-09"
+      },
+      {
+        "url": "https://webgia.com/gia-vang/sjc/10-12-2026.html",
+        "title": "标注12月9日22:55的SJC报价表",
+        "publisher": "Webgia报价平台",
+        "accessed_at": "2026-12-10"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "title": "12月10日07:52的XML汇率",
+        "publisher": "越南外贸银行",
+        "accessed_at": "2026-12-10"
+      },
+      {
+        "url": "https://baonghean.vn/gia-xang-dau",
+        "title": "12月10日01:39更新的油价",
+        "publisher": "乂安报",
+        "accessed_at": "2026-12-10"
+      },
+      {
+        "url": "https://baochinhphu.vn/gia-xang-tiep-tuc-giam-102261203144649191.htm",
+        "title": "12月3日成品油调价",
+        "publisher": "越南政府电子报",
+        "accessed_at": "2026-12-10",
+        "published_at": "2026-12-03"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/ha-vien-phap-thong-qua-du-luat-phe-chuan-evipa-post1153631.vnp",
+        "title": "法国国民议会通过EVIPA批准法案",
+        "publisher": "越通社／VietnamPlus",
+        "accessed_at": "2026-12-10",
+        "published_at": "2026-12-10"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/hon-1000-gian-hang-gioi-thieu-san-pham-cong-nghe-moi-tai-vietbuild-home-2026-post1153606.vnp",
+        "title": "Vietbuild Home 2026开幕",
+        "publisher": "越通社／VietnamPlus",
+        "accessed_at": "2026-12-10",
+        "published_at": "2026-12-09"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Việc Hạ viện Pháp thông qua dự luật EVIPA nên được hiểu thế nào?",
+      "options": [
+        "Hiệp định tự động có hiệu lực toàn EU ngay lập tức",
+        "Một bước thủ tục, khác với hiệu lực toàn khối",
+        "Mọi dự án đầu tư đã được giải ngân",
+        "Thuế mọi hàng hóa về không ngay lập tức"
+      ],
+      "correctIndex": 1,
+      "explanation": "Thông qua dự luật ở một cơ quan lập pháp không đồng nghĩa hiệp định đã có hiệu lực toàn khối.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "How should France’s lower-house EVIPA vote be understood?",
+      "options": [
+        "Immediate automatic entry into force across the EU",
+        "A procedural step, distinct from EU-wide entry into force",
+        "All investment projects have been disbursed",
+        "All goods immediately become tariff-free"
+      ],
+      "correctIndex": 1,
+      "explanation": "Approval in one legislative chamber differs from entry into force across the EU.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "法国国民议会通过EVIPA法案应如何理解？",
+      "options": [
+        "协议立即在全欧盟自动生效",
+        "程序进展，与全欧盟生效不同",
+        "全部投资项目资金已经到位",
+        "所有商品立即零关税"
+      ],
+      "correctIndex": 1,
+      "explanation": "一院通过法案与协议在全欧盟生效是不同阶段。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

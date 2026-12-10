@@ -1,0 +1,29 @@
+{
+  "stage": "ready",
+  "period_key": "2026-12-10",
+  "cutoff": "2026-12-10T08:10:00+07:00",
+  "coverage_from": "2026-12-09T08:10:00+07:00",
+  "observations": {
+    "vcb": {
+      "timestamp": "12/10/2026 7:52:19 AM",
+      "cash_buy": 25730,
+      "transfer_buy": 25760,
+      "sell": 26140
+    },
+    "gold": {
+      "timestamp": "2026-12-09T22:55:02+07:00",
+      "source": "Webgia",
+      "buy": 132.5,
+      "sell": 136.5,
+      "unit": "million VND/tael",
+      "fresh_morning_quote_verified": false
+    },
+    "oil": {
+      "timestamp": "2026-12-10T01:39:00+07:00",
+      "brent": 89.77,
+      "wti": 82.11,
+      "source": "Nghe An Newspaper"
+    }
+  },
+  "next_step": "Validate, test, mark ready, commit this package only, push main and verify public payloads and image."
+}
