@@ -1,0 +1,301 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-ai-ngay-2026-12-10",
+  "pillar_slug": "tin-tri-tue-nhan-tao",
+  "published_at": "2026-12-10T08:03:47+07:00",
+  "reading_minutes": 5,
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-10",
+    "period_range": {
+      "from": "2026-12-10",
+      "to": "2026-12-10"
+    },
+    "focus_tags": [
+      "ai-agent-tu-dong-hoa",
+      "ha-tang-chip-compute",
+      "dau-tu-thi-truong-ai",
+      "phap-ly-an-toan-ai"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "Điện năng trung vị mỗi truy vấn",
+          "en": "Median energy per query",
+          "zh": "每次查询能耗中位数"
+        },
+        "value": "0.33 Wh",
+        "trend": "neutral"
+      },
+      {
+        "label": {
+          "vi": "Điện năng trung bình mỗi truy vấn",
+          "en": "Mean energy per query",
+          "zh": "每次查询平均能耗"
+        },
+        "value": "2.9 Wh",
+        "trend": "neutral"
+      },
+      {
+        "label": {
+          "vi": "Điện năng ở phân vị 90",
+          "en": "90th-percentile query energy",
+          "zh": "查询能耗第90百分位数"
+        },
+        "value": "2.7 Wh",
+        "trend": "neutral"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "dien-nang-moi-truy-van",
+      "type": "bar",
+      "title": {
+        "vi": "Điện năng cho mỗi truy vấn ChatGPT và Codex",
+        "en": "Energy per ChatGPT and Codex query",
+        "zh": "ChatGPT与Codex每次查询能耗"
+      },
+      "subtitle": {
+        "vi": "Dữ liệu tháng 7/2026; ba thống kê của cùng tập truy vấn, không phải diễn biến theo thời gian",
+        "en": "July 2026 data; three statistics for the same query population, not a time series",
+        "zh": "2026年7月数据；同一查询样本的三项统计量，并非时间序列"
+      },
+      "unit": {
+        "vi": "Wh/truy vấn",
+        "en": "Wh/query",
+        "zh": "Wh/次查询"
+      },
+      "source": {
+        "vi": "OpenAI, Inference Water and Energy Use, Bảng 1, trang 11; công bố 09/12/2026",
+        "en": "OpenAI, Inference Water and Energy Use, Table 1, page 11; published December 9, 2026",
+        "zh": "OpenAI，《推理用水与能耗》，第11页表1；2026年12月9日发布"
+      },
+      "as_of": "2026-07-31",
+      "x_labels": {
+        "vi": [
+          "Trung vị",
+          "Phân vị 90",
+          "Trung bình"
+        ],
+        "en": [
+          "Median",
+          "90th percentile",
+          "Mean"
+        ],
+        "zh": [
+          "中位数",
+          "第90百分位数",
+          "平均值"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Điện năng",
+            "en": "Energy",
+            "zh": "电能消耗"
+          },
+          "values": [
+            0.33,
+            2.7,
+            2.9
+          ]
+        }
+      ]
+    }
+  ],
+  "title": {
+    "vi": "Bản tin AI 10/12/2026: Anh điều tra Meta, OpenAI công bố mức tiêu thụ điện",
+    "en": "AI News December 10, 2026: UK Probes Meta, OpenAI Reports Energy Use",
+    "zh": "2026年12月10日AI快讯：英国调查Meta，OpenAI公布能耗数据"
+  },
+  "excerpt": {
+    "vi": "Anh mở điều tra việc Meta hạn chế tác nhân AI trên WhatsApp. OpenAI công bố điện năng cho truy vấn ChatGPT và Codex; Nscale và Anyscale dừng thương vụ mua lại.",
+    "en": "The UK opens a probe into Meta over rival AI agents on WhatsApp. OpenAI reports ChatGPT and Codex query energy use, while Nscale and Anyscale end their acquisition agreement.",
+    "zh": "英国就Meta限制WhatsApp上的竞争性AI智能体展开调查。OpenAI公布ChatGPT与Codex查询能耗，Nscale与Anyscale终止收购协议。"
+  },
+  "tldr": {
+    "vi": "CMA chưa kết luận Meta vi phạm luật. Dữ liệu tháng 7 của OpenAI cho thấy điện năng trung vị là 0,33 Wh, trung bình 2,9 Wh mỗi truy vấn. Nscale và Anyscale chuyển sang hợp tác, tiếp tục độc lập.",
+    "en": "The CMA has not found a legal breach by Meta. OpenAI reports July query energy of 0.33 Wh at the median and 2.9 Wh on average. Nscale and Anyscale remain independent under a partnership.",
+    "zh": "CMA尚未认定Meta违法。OpenAI公布7月查询能耗中位数为0.33 Wh、平均值为2.9 Wh。Nscale与Anyscale改为合作并保持独立。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Bản tin AI 10/12/2026: Anh điều tra Meta, dữ liệu điện AI",
+      "en": "AI News December 10, 2026: Meta Probe and AI Energy Use",
+      "zh": "2026年12月10日AI快讯：Meta调查与AI能耗"
+    },
+    "description": {
+      "vi": "Anh điều tra Meta về tác nhân AI trên WhatsApp; OpenAI công bố dữ liệu tiêu thụ điện; Nscale và Anyscale chuyển từ mua lại sang hợp tác.",
+      "en": "UK regulators probe Meta over WhatsApp AI access, OpenAI discloses query energy data, and Nscale and Anyscale replace an acquisition with a partnership.",
+      "zh": "12月10日AI晨报：英国调查Meta对WhatsApp竞争性智能体的限制，OpenAI公布查询能耗数据，Nscale与Anyscale终止收购并建立合作关系。"
+    }
+  },
+  "featured_image": {
+    "file": "tin-ai-ngay-2026-12-10-ket-noi-ai-va-nang-luong.png",
+    "alt": {
+      "vi": "Đồ họa cụm máy chủ, mạng kết nối và biểu tượng tia sét trên nền xanh đậm.",
+      "en": "Illustration of server racks, a connected network and a lightning symbol on a dark blue background.",
+      "zh": "深蓝背景上的服务器、连接网络与闪电符号示意图。"
+    },
+    "caption": {
+      "vi": "Đồ họa: VNEconomics. Hình minh họa, không biểu diễn số liệu.",
+      "en": "Illustration: VNEconomics. No quantitative data depicted.",
+      "zh": "插图：VNEconomics。不代表定量数据。"
+    }
+  },
+  "images": [],
+  "citations": {
+    "vi": [
+      {
+        "publisher": "Competition and Markets Authority",
+        "url": "https://www.gov.uk/government/news/cma-launches-investigation-into-meta-preventing-rival-ai-agents-being-used-via-whatsapp",
+        "title": "CMA mở điều tra Meta về tác nhân AI trên WhatsApp",
+        "published_at": "2026-12-09",
+        "accessed_at": "2026-12-10"
+      },
+      {
+        "publisher": "Competition and Markets Authority",
+        "url": "https://www.gov.uk/cma-cases/suspected-abuse-of-a-dominant-position-by-meta-in-relation-to-its-treatment-of-third-party-ai-assistants-and-agents-on-its-whatsapp-platform-in-the-uk",
+        "title": "Hồ sơ điều tra Meta và quyền truy cập WhatsApp",
+        "published_at": "2026-12-09",
+        "accessed_at": "2026-12-10"
+      },
+      {
+        "publisher": "OpenAI",
+        "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+        "title": "Nghiên cứu về nước và điện năng khi suy luận AI",
+        "published_at": "2026-12-09",
+        "accessed_at": "2026-12-10"
+      },
+      {
+        "publisher": "Nscale",
+        "url": "https://www.nscale.com/press-releases/nscale-and-anyscale-end-acquisition-agreement",
+        "title": "Nscale và Anyscale dừng mua lại, chuyển sang hợp tác",
+        "published_at": "2026-12-09",
+        "accessed_at": "2026-12-10"
+      },
+      {
+        "publisher": "OpenAI",
+        "url": "https://openai.com/index/mazda-openai-automotive-design-astra/",
+        "title": "Mazda và OpenAI thử nghiệm AI trong thiết kế ô tô",
+        "published_at": "2026-12-09",
+        "accessed_at": "2026-12-10"
+      }
+    ],
+    "en": [
+      {
+        "publisher": "Competition and Markets Authority",
+        "url": "https://www.gov.uk/government/news/cma-launches-investigation-into-meta-preventing-rival-ai-agents-being-used-via-whatsapp",
+        "title": "CMA opens Meta probe over rival AI agents on WhatsApp",
+        "published_at": "2026-12-09",
+        "accessed_at": "2026-12-10"
+      },
+      {
+        "publisher": "Competition and Markets Authority",
+        "url": "https://www.gov.uk/cma-cases/suspected-abuse-of-a-dominant-position-by-meta-in-relation-to-its-treatment-of-third-party-ai-assistants-and-agents-on-its-whatsapp-platform-in-the-uk",
+        "title": "Meta and WhatsApp access investigation case page",
+        "published_at": "2026-12-09",
+        "accessed_at": "2026-12-10"
+      },
+      {
+        "publisher": "OpenAI",
+        "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+        "title": "Inference Water and Energy Use",
+        "published_at": "2026-12-09",
+        "accessed_at": "2026-12-10"
+      },
+      {
+        "publisher": "Nscale",
+        "url": "https://www.nscale.com/press-releases/nscale-and-anyscale-end-acquisition-agreement",
+        "title": "Nscale and Anyscale end acquisition agreement and announce partnership",
+        "published_at": "2026-12-09",
+        "accessed_at": "2026-12-10"
+      },
+      {
+        "publisher": "OpenAI",
+        "url": "https://openai.com/index/mazda-openai-automotive-design-astra/",
+        "title": "Mazda and OpenAI explore automotive design with Astra",
+        "published_at": "2026-12-09",
+        "accessed_at": "2026-12-10"
+      }
+    ],
+    "zh": [
+      {
+        "publisher": "Competition and Markets Authority",
+        "url": "https://www.gov.uk/government/news/cma-launches-investigation-into-meta-preventing-rival-ai-agents-being-used-via-whatsapp",
+        "title": "CMA就WhatsApp竞争性AI智能体调查Meta",
+        "published_at": "2026-12-09",
+        "accessed_at": "2026-12-10"
+      },
+      {
+        "publisher": "Competition and Markets Authority",
+        "url": "https://www.gov.uk/cma-cases/suspected-abuse-of-a-dominant-position-by-meta-in-relation-to-its-treatment-of-third-party-ai-assistants-and-agents-on-its-whatsapp-platform-in-the-uk",
+        "title": "Meta与WhatsApp接入调查案件页面",
+        "published_at": "2026-12-09",
+        "accessed_at": "2026-12-10"
+      },
+      {
+        "publisher": "OpenAI",
+        "url": "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+        "title": "推理用水与能耗研究",
+        "published_at": "2026-12-09",
+        "accessed_at": "2026-12-10"
+      },
+      {
+        "publisher": "Nscale",
+        "url": "https://www.nscale.com/press-releases/nscale-and-anyscale-end-acquisition-agreement",
+        "title": "Nscale与Anyscale终止收购协议并宣布合作",
+        "published_at": "2026-12-09",
+        "accessed_at": "2026-12-10"
+      },
+      {
+        "publisher": "OpenAI",
+        "url": "https://openai.com/index/mazda-openai-automotive-design-astra/",
+        "title": "Mazda与OpenAI探索Astra汽车设计应用",
+        "published_at": "2026-12-09",
+        "accessed_at": "2026-12-10"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Số 0,33 Wh trong báo cáo OpenAI có ý nghĩa gì?",
+      "options": [
+        "Điện năng trung vị mỗi truy vấn trong dữ liệu tháng 7/2026",
+        "Điện năng trung bình của mọi hệ thống AI hiện nay",
+        "Chi phí bằng USD của mỗi truy vấn",
+        "Mức giảm điện năng so với ngày hôm trước"
+      ],
+      "correctIndex": 0,
+      "explanation": "Trung vị là 0,33 Wh; trung bình là 2,9 Wh. Đây là dữ liệu tháng 7 của ChatGPT và Codex, không phải giá trị cố định cho mọi yêu cầu AI.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "What does the 0.33 Wh figure in the OpenAI report represent?",
+      "options": [
+        "Median query energy in the July 2026 dataset",
+        "Mean energy use of every AI system today",
+        "The dollar cost of one query",
+        "The energy reduction from the previous day"
+      ],
+      "correctIndex": 0,
+      "explanation": "The median is 0.33 Wh and the mean is 2.9 Wh. The data cover ChatGPT and Codex in July, not a fixed energy amount for every AI request.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "OpenAI报告中的0.33 Wh代表什么？",
+      "options": [
+        "2026年7月数据中每次查询能耗的中位数",
+        "目前所有AI系统的平均能耗",
+        "单次查询的美元成本",
+        "相较前一天的能耗降幅"
+      ],
+      "correctIndex": 0,
+      "explanation": "中位数为0.33 Wh，平均值为2.9 Wh。数据针对7月ChatGPT与Codex查询，并非所有AI请求的固定能耗。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-10",
+  "phase": "validated_ready",
+  "sources_verified_at": "2026-12-10T01:01:48.016Z",
+  "source_urls": [
+    "https://www.gov.uk/government/news/cma-launches-investigation-into-meta-preventing-rival-ai-agents-being-used-via-whatsapp",
+    "https://www.gov.uk/cma-cases/suspected-abuse-of-a-dominant-position-by-meta-in-relation-to-its-treatment-of-third-party-ai-assistants-and-agents-on-its-whatsapp-platform-in-the-uk",
+    "https://cdn.openai.com/pdf/inference-energy-and-water-use.pdf",
+    "https://www.nscale.com/press-releases/nscale-and-anyscale-end-acquisition-agreement",
+    "https://openai.com/index/mazda-openai-automotive-design-astra/"
+  ],
+  "publication_status": "not_published",
+  "notes": "Initial HTTP check returned 503 for missing daily payloads; sitemap accessible. Recheck before publication.",
+  "checks": {
+    "pipeline": "pass",
+    "content_pipeline_and_trilingual": "19/19 pass"
+  }
+}
