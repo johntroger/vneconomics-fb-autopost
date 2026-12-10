@@ -7,6 +7,7 @@ import { BATCH_5_VIETNAM_AND_DEPTH } from './data/batch5VietnamAndDepth.ts';
 import { BATCH_6_OPEN_AI_AND_VN } from './data/batch6OpenAiAndVietnam.ts';
 import { BATCH_7_EXTENDED_PICKS } from './data/batch7ExtendedPicks.ts';
 import { BATCH_8_NEW_CATEGORIES } from './data/batch8NewCategories.ts';
+import { BATCH_9_THIN_CATEGORIES } from './data/batch9ThinCategories.ts';
 import type { TechProductItem } from './techTypes.ts';
 
 export * from './techTypes.ts';
@@ -21,6 +22,7 @@ export const TECH_PRODUCTS: TechProductItem[] = [
   ...BATCH_6_OPEN_AI_AND_VN,
   ...BATCH_7_EXTENDED_PICKS,
   ...BATCH_8_NEW_CATEGORIES,
+  ...BATCH_9_THIN_CATEGORIES,
 ];
 
 export function getTechProductBySlug(slug: string): TechProductItem | undefined {

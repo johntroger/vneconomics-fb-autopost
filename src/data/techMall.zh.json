@@ -9650,6 +9650,376 @@
         "房地产"
       ],
       "relatedVneLabel": ""
+    },
+    "anycubic-kobra-s1-combo": {
+      "title": "Anycubic Kobra S1 Combo（中端多色 3D 打印机）",
+      "originCountry": "中国",
+      "priceNote": "Kobra S1 ACE 2 Pro Combo（4 色）499 美元；8 色套装 718 美元（官方全球商店，2026年12月10日核对）",
+      "shortDesc": "封闭式 CoreXY FDM 打印机，搭配 ACE 2 Pro 换料盒实现 4 色打印，可扩展至 16 色。",
+      "tldr": "Kobra S1 Combo 是小型工作室和学校实验室的实惠多色打印选择。",
+      "highlights": [
+        "多色打印",
+        "CoreXY",
+        "封闭式"
+      ],
+      "specs": [
+        {
+          "label": "打印尺寸",
+          "value": "250 × 250 × 250 毫米"
+        },
+        {
+          "label": "最高速度",
+          "value": "600 毫米/秒（建议 300 毫米/秒）"
+        }
+      ],
+      "economicImpact": "让小型工作室以较低设备成本制作多色原型和产品。",
+      "pros": [
+        "多色功能性价比高",
+        "颜色数量可扩展"
+      ],
+      "considerations": [
+        "多色打印换色时会浪费耗材",
+        "本地保修和配件需向经销商确认"
+      ],
+      "industries": [
+        "创客",
+        "STEM 教育",
+        "小型产品工作室"
+      ],
+      "relatedVneLabel": ""
+    },
+    "snapmaker-u1-toolchanger": {
+      "title": "Snapmaker U1（四打印头自动换头 3D 打印机）",
+      "originCountry": "中国",
+      "priceNote": "699 美元（官方美国商店促销价，原价 999 美元）（2026年12月10日核对）",
+      "shortDesc": "配备四个独立打印头，约 5 秒完成换头而非冲刷耗材，可减少多色或多材料打印的浪费。",
+      "tldr": "U1 把过去多见于昂贵机型的换头技术带到大众价位。",
+      "highlights": [
+        "换头",
+        "少浪费",
+        "4 种材料"
+      ],
+      "specs": [
+        {
+          "label": "打印头",
+          "value": "4 个（SnapSwap）"
+        },
+        {
+          "label": "打印尺寸",
+          "value": "270 × 270 × 270 毫米"
+        }
+      ],
+      "economicImpact": "降低教育和小批量生产中多色打印的材料成本。",
+      "pros": [
+        "比单喷头换料系统更省耗材",
+        "可组合不同材料"
+      ],
+      "considerations": [
+        "促销价可能结束",
+        "换头机构更复杂，需要维护"
+      ],
+      "industries": [
+        "创客",
+        "STEM 教育",
+        "产品设计"
+      ],
+      "relatedVneLabel": ""
+    },
+    "xtool-f2-ultra-uv-laser": {
+      "title": "xTool F2 Ultra UV（桌面紫外激光雕刻机）",
+      "originCountry": "中国",
+      "priceNote": "官方页面显示折扣，但具体价格未能核实；请查看 xTool 页面（2026年12月10日核对）",
+      "shortDesc": "桌面 5W 紫外激光雕刻机，可在塑料、玻璃、涂层金属和包装上进行精细标刻，热影响小。",
+      "tldr": "紫外雕刻机适合礼品定制、编码标刻和产品个性化。",
+      "highlights": [
+        "紫外激光",
+        "精细标刻",
+        "双摄像头"
+      ],
+      "specs": [
+        {
+          "label": "激光",
+          "value": "紫外 5W"
+        },
+        {
+          "label": "速度",
+          "value": "最高 15,000 毫米/秒；双 4800 万像素摄像头"
+        }
+      ],
+      "economicImpact": "帮助小商户实现产品个性化，提高售价。",
+      "pros": [
+        "可加工热敏材料",
+        "桌面式，体积小"
+      ],
+      "considerations": [
+        "不适合切割厚材料",
+        "使用激光需通风和护目镜"
+      ],
+      "industries": [
+        "礼品与印刷",
+        "包装",
+        "创客"
+      ],
+      "relatedVneLabel": ""
+    },
+    "raspberry-pi-5-sbc": {
+      "title": "Raspberry Pi 5（单板计算机）",
+      "originCountry": "英国",
+      "priceNote": "据厂商公告，16GB 版本自 2026 年 11 月 2 日起涨至 385 美元（因内存成本上涨）；其他内存版本价格见经销商（2026年12月10日核对）",
+      "shortDesc": "信用卡大小的 Linux 计算机，用于编程教学、物联网、小型服务器并可搭配 AI 加速器。",
+      "tldr": "Raspberry Pi 5 仍是教学和物联网原型最常用的平台，但大内存版本价格已大幅上涨。",
+      "highlights": [
+        "Linux",
+        "GPIO",
+        "社区庞大"
+      ],
+      "specs": [
+        {
+          "label": "处理器",
+          "value": "Broadcom BCM2712，四核 Cortex-A76"
+        },
+        {
+          "label": "扩展",
+          "value": "PCIe 2.0、40 针 GPIO、两个摄像头接口"
+        }
+      ],
+      "economicImpact": "降低嵌入式编程培训和物联网原型开发成本。",
+      "pros": [
+        "文档和社区非常丰富",
+        "多种内存规格可选"
+      ],
+      "considerations": [
+        "16GB 版本价格已是发布价的三倍多",
+        "厂商产品页与公告价格不一致，购买时应再次确认"
+      ],
+      "industries": [
+        "STEM 教育",
+        "物联网",
+        "创客"
+      ],
+      "relatedVneLabel": ""
+    },
+    "xreal-one-pro-ar-glasses": {
+      "title": "XREAL One Pro（AR 虚拟屏眼镜）",
+      "originCountry": "中国",
+      "priceNote": "599 美元（官方美国商店降价，原价 649 美元）（2026年12月10日核对）",
+      "shortDesc": "墨镜式 AR 眼镜，通过 USB-C 从手机或笔记本投射大尺寸虚拟屏幕，适合移动办公和娱乐。",
+      "tldr": "如果只需要虚拟屏幕，One Pro 是比头戴式 XR 设备更轻、更便宜的选择。",
+      "highlights": [
+        "虚拟屏幕",
+        "Micro-OLED",
+        "USB-C"
+      ],
+      "specs": [
+        {
+          "label": "视场角",
+          "value": "57°"
+        },
+        {
+          "label": "显示屏",
+          "value": "索尼 0.55 英寸 Micro-OLED，1920×1080，120 Hz"
+        }
+      ],
+      "economicImpact": "无需携带显示器即可在移动中使用大屏幕办公。",
+      "pros": [
+        "轻巧，像墨镜一样佩戴",
+        "可即插即用多种设备"
+      ],
+      "considerations": [
+        "非独立设备，需连接源设备",
+        "近视用户需配镜片"
+      ],
+      "industries": [
+        "移动办公",
+        "娱乐",
+        "培训"
+      ],
+      "relatedVneLabel": ""
+    },
+    "arduino-uno-q-linux-board": {
+      "title": "Arduino UNO Q（Linux 与微控制器混合开发板）",
+      "originCountry": "意大利",
+      "priceNote": "2GB 版本在官方美国商店售价 59 美元（标注折扣）；4GB 版本见厂商官网（2026年12月10日核对）",
+      "shortDesc": "采用熟悉的 UNO 尺寸，同时配备运行 Linux 的高通处理器和用于实时任务的 STM32 微控制器。",
+      "tldr": "UNO Q 是高通收购后的首款 Arduino 开发板，以学生价位面向边缘 AI 和机器视觉。",
+      "highlights": [
+        "Linux 加 MCU",
+        "UNO 尺寸",
+        "边缘 AI"
+      ],
+      "specs": [
+        {
+          "label": "处理器",
+          "value": "高通 Dragonwing QRB2210（四核 A53）加 STM32U585"
+        },
+        {
+          "label": "内存",
+          "value": "2GB LPDDR4，16GB eMMC"
+        }
+      ],
+      "economicImpact": "让学校在一块开发板上同时教授嵌入式编程和 Linux/AI。",
+      "pros": [
+        "兼容 Arduino UNO 扩展板",
+        "价格低"
+      ],
+      "considerations": [
+        "AI 性能低于 Jetson 或配加速器的 Raspberry Pi",
+        "软件生态尚新"
+      ],
+      "industries": [
+        "STEM 教育",
+        "物联网",
+        "创客"
+      ],
+      "relatedVneLabel": ""
+    },
+    "vinfast-evo-grand-escooter": {
+      "title": "VinFast Evo Grand（城市 LFP 电动踏板车）",
+      "originCountry": "越南",
+      "priceNote": "VinFast 官网标价 1,950 万越南盾（含电池）；Evo Grand II 起价 2,290 万越南盾，Evo Grand Premia 起价 2,490 万越南盾（2026年12月10日核对）",
+      "shortDesc": "用于日常通勤的电动踏板车，采用 LFP 电池，可加装第二块电池以提升续航。",
+      "tldr": "Evo Grand 是 VinFast 的大众电动踏板车，适合学生、上班族和快递员。",
+      "highlights": [
+        "LFP 电池",
+        "最高 262 公里",
+        "IP67 防水"
+      ],
+      "specs": [
+        {
+          "label": "续航",
+          "value": "安装两块电池最高 262 公里（按厂商条件以 30 公里/小时测得）"
+        },
+        {
+          "label": "电池与电机",
+          "value": "两块 2.4 kWh LFP 电池；2,250 瓦电机；最高时速 70 公里"
+        }
+      ],
+      "economicImpact": "为普通劳动者降低通勤成本和城市排放。",
+      "pros": [
+        "价格亲民",
+        "电池保修 8 年（据厂商）"
+      ],
+      "considerations": [
+        "262 公里续航需加装第二块电池",
+        "有多个版本且价格不同，购买前应比较"
+      ],
+      "industries": [
+        "城市出行",
+        "物流配送",
+        "学生"
+      ],
+      "relatedVneLabel": ""
+    },
+    "canva-for-education": {
+      "title": "Canva 教育版（中小学教师免费设计工具）",
+      "originCountry": "澳大利亚",
+      "priceNote": "经验证的中小学教师及其学生免费；面向大学的 Campus 版：联系销售（2026年12月10日核对）",
+      "shortDesc": "面向学校的 Canva 版本：制作课件、海报、视频、练习纸和作业，由教师邀请学生加入班级。",
+      "tldr": "Canva 教育版让中小学教师无需许可费即可制作精美教学资料。",
+      "highlights": [
+        "中小学免费",
+        "课件模板",
+        "班级"
+      ],
+      "specs": [
+        {
+          "label": "免费对象",
+          "value": "经验证的中小学教师及受邀学生"
+        },
+        {
+          "label": "高等教育",
+          "value": "Campus 版，参照 Canva 企业版定价"
+        }
+      ],
+      "economicImpact": "降低中小学的设计工具成本。",
+      "pros": [
+        "易用，支持越南语",
+        "模板库庞大"
+      ],
+      "considerations": [
+        "仅中小学免费，大学需付费",
+        "学生不能自行注册，需教师邀请"
+      ],
+      "industries": [
+        "中小学",
+        "教师培训",
+        "学校宣传"
+      ],
+      "relatedVneLabel": ""
+    },
+    "wayground-quizizz-assessment": {
+      "title": "Wayground（原 Quizizz，互动测验与课程）",
+      "originCountry": "美国 / 印度",
+      "priceNote": "Basic 方案对教师免费；学校和学区方案：需询价（2026年12月10日核对）",
+      "shortDesc": "用于测验、互动课程和家庭作业的平台，学生按自己节奏完成，教师即时查看报告。",
+      "tldr": "Wayground 适合自主练习，而 Kahoot! 更擅长课堂实时竞赛。",
+      "highlights": [
+        "自主练习",
+        "即时报告",
+        "教师免费"
+      ],
+      "specs": [
+        {
+          "label": "模式",
+          "value": "课堂实时、家庭作业、互动课程"
+        },
+        {
+          "label": "学校付款",
+          "value": "采购订单、支票、信用卡、ACH 转账"
+        }
+      ],
+      "economicImpact": "节省教师批改时间并追踪学习进度。",
+      "pros": [
+        "免费方案长期可用",
+        "题库庞大"
+      ],
+      "considerations": [
+        "由 Quizizz 更名可能造成混淆",
+        "学校方案价格未公开"
+      ],
+      "industries": [
+        "中小学",
+        "大学",
+        "企业培训"
+      ],
+      "relatedVneLabel": ""
+    },
+    "padlet-collaborative-board": {
+      "title": "Padlet（课堂在线协作墙）",
+      "originCountry": "美国",
+      "priceNote": "免费 3 个墙；Platinum 每月 15 美元或每年 120 美元；Classroom 每年 160 美元（2 名教师）；School & District 每年 1,000 美元起（2026年12月10日核对）",
+      "shortDesc": "全班可发布想法、图片、视频和文件的在线墙；适合讨论、头脑风暴和展示作品。",
+      "tldr": "Padlet 让大班课堂也能在几分钟内收集每位学习者的意见。",
+      "highlights": [
+        "协作",
+        "多媒体",
+        "班级方案"
+      ],
+      "specs": [
+        {
+          "label": "Classroom 方案",
+          "value": "2 名教师、100 个免费学生账号、LMS 集成"
+        },
+        {
+          "label": "布局",
+          "value": "墙、网格、时间轴、地图、信息流"
+        }
+      ],
+      "economicImpact": "提升参与度并保存学习活动佐证。",
+      "pros": [
+        "非常易用",
+        "适合小组活动"
+      ],
+      "considerations": [
+        "免费版仅 3 个墙",
+        "公开时需审核内容"
+      ],
+      "industries": [
+        "中小学",
+        "大学",
+        "研讨会"
+      ],
+      "relatedVneLabel": ""
     }
   }
 }
