@@ -720,7 +720,7 @@ export const BATCH_7_EXTENDED_PICKS: TechProductItem[] = [
   {
     slug: 'openhands-coding-agent',
     division: 'solution',
-    categorySlug: 'generative-ai-agents',
+    categorySlug: 'ai-dev-tools',
     titleVi: 'OpenHands (Agent lập trình mã nguồn mở)',
     titleEn: 'OpenHands (Open-Source AI Coding Agent)',
     vendor: 'All Hands AI',
@@ -1100,7 +1100,7 @@ export const BATCH_7_EXTENDED_PICKS: TechProductItem[] = [
   {
     slug: 'twenty-open-source-crm',
     division: 'solution',
-    categorySlug: 'digital-twin-rpa-erp',
+    categorySlug: 'commerce-crm-cx',
     titleVi: 'Twenty (CRM mã nguồn mở hiện đại)',
     titleEn: 'Twenty (Modern Open-Source CRM)',
     vendor: 'Twenty',
@@ -1138,7 +1138,7 @@ export const BATCH_7_EXTENDED_PICKS: TechProductItem[] = [
   {
     slug: 'chatwoot-omnichannel-support',
     division: 'solution',
-    categorySlug: 'digital-twin-rpa-erp',
+    categorySlug: 'commerce-crm-cx',
     titleVi: 'Chatwoot (Hộp thư chăm sóc khách hàng đa kênh)',
     titleEn: 'Chatwoot (Omnichannel Customer Support Inbox)',
     vendor: 'Chatwoot',

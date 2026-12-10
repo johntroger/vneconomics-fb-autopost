@@ -370,7 +370,7 @@ export const BATCH_5_VIETNAM_AND_DEPTH: TechProductItem[] = [
   {
     slug: 'kiotviet-retail-pos',
     division: 'solution',
-    categorySlug: 'digital-twin-rpa-erp',
+    categorySlug: 'commerce-crm-cx',
     titleVi: 'KiotViet (Phần mềm Quản lý Bán hàng & Kết nối Sàn TMĐT Phổ biến nhất VN)',
     titleEn: 'KiotViet (Vietnam’s Leading SME Retail POS & Omnichannel SaaS)',
     vendor: 'Citigo (KiotViet)',
@@ -408,7 +408,7 @@ export const BATCH_5_VIETNAM_AND_DEPTH: TechProductItem[] = [
   {
     slug: 'sapo-omnichannel-commerce',
     division: 'solution',
-    categorySlug: 'digital-twin-rpa-erp',
+    categorySlug: 'commerce-crm-cx',
     titleVi: 'Sapo (Nền tảng Quản lý Bán hàng Đa kênh Omnichannel Make-in-Vietnam)',
     titleEn: 'Sapo (Vietnamese Omnichannel Retail & E-Commerce Platform)',
     vendor: 'Sapo Technology',
@@ -482,7 +482,7 @@ export const BATCH_5_VIETNAM_AND_DEPTH: TechProductItem[] = [
   {
     slug: 'datbike-quantum-ev',
     division: 'hardware',
-    categorySlug: 'clean-energy-storage',
+    categorySlug: 'ev-smart-mobility',
     titleVi: 'Dat Bike Quantum (Xe máy Điện Hiệu suất cao Pin 270 km Make-in-Vietnam)',
     titleEn: 'Dat Bike Quantum (270 km Range Vietnamese Performance Electric Motorbike)',
     vendor: 'Dat Bike',
@@ -890,7 +890,7 @@ export const BATCH_5_VIETNAM_AND_DEPTH: TechProductItem[] = [
   {
     slug: 'github-copilot-enterprise',
     division: 'solution',
-    categorySlug: 'generative-ai-agents',
+    categorySlug: 'ai-dev-tools',
     titleVi: 'GitHub Copilot Enterprise (Trợ lý Lập trình AI Phổ biến nhất Thế giới)',
     titleEn: 'GitHub Copilot Enterprise (Multi-Model AI Coding Assistant)',
     vendor: 'GitHub (Microsoft)',

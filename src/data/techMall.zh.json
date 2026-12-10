@@ -71,6 +71,22 @@
     "esg-carbon-tech": {
       "name": "碳中和与 ESG 技术",
       "conceptSummary": "企业碳核算（范围 1-3）、碳信用的数字 MRV（测量、报告和核查），以及符合绿色贸易合规的数字产品护照。"
+    },
+    "ev-smart-mobility": {
+      "name": "电动车与智慧出行",
+      "conceptSummary": "电动汽车和电动摩托车、换电模式以及家用或公共充电基础设施，助力绿色交通转型。"
+    },
+    "ai-dev-tools": {
+      "name": "AI 编程与 DevOps",
+      "conceptSummary": "AI 编程助手与智能体、代码托管、CI/CD、错误监控和应用部署平台，帮助软件团队更快交付。"
+    },
+    "commerce-crm-cx": {
+      "name": "电商、CRM 与客户体验",
+      "conceptSummary": "在线开店平台、全渠道销售、客户关系管理、营销自动化和客户服务平台。"
+    },
+    "edtech-learning": {
+      "name": "数字教育与教育科技",
+      "conceptSummary": "学习管理系统（LMS）、MOOC 平台、交互式内容工具以及用于教与学的 AI 助手。"
     }
   },
   "maturityLabels": {
@@ -8892,6 +8908,746 @@
         "出口与物流",
         "制造业",
         "ESG 软件"
+      ],
+      "relatedVneLabel": ""
+    },
+    "gitlab-devsecops-platform": {
+      "title": "GitLab（一体化 DevSecOps 平台）",
+      "originCountry": "美国",
+      "priceNote": "Free 0 美元；Premium 每用户每月 29 美元（按年计费）；Ultimate 定制报价（2026年12月10日核对）",
+      "shortDesc": "将 Git 代码库、CI/CD、安全扫描和项目管理整合在一起的平台，可用云服务或自建部署。",
+      "tldr": "GitLab 适合希望用一个工具替代软件生命周期中多个分散工具的团队。",
+      "highlights": [
+        "CI/CD",
+        "可自建",
+        "安全扫描"
+      ],
+      "specs": [
+        {
+          "label": "部署",
+          "value": "GitLab.com 或自建"
+        },
+        {
+          "label": "附加费用",
+          "value": "CI 分钟：每 1,000 分钟 10 美元；GitLab Credits 每个 1 美元"
+        }
+      ],
+      "economicImpact": "帮助软件企业加快发布，同时将代码保留在自有基础设施中。",
+      "pros": [
+        "覆盖整个生命周期的单一平台",
+        "敏感数据可自建部署"
+      ],
+      "considerations": [
+        "Premium 仅标出按年计费价格",
+        "自建版需要 DevOps 团队维护"
+      ],
+      "industries": [
+        "软件",
+        "银行",
+        "数字政府"
+      ],
+      "relatedVneLabel": ""
+    },
+    "sentry-application-monitoring": {
+      "title": "Sentry（应用错误与性能监控）",
+      "originCountry": "美国",
+      "priceNote": "Developer 免费（1 名用户）；Team 按年每月 26 美元或按月 29 美元；Business 80/89 美元；源代码采用 FSL 许可（约 4.6 万 GitHub 星标）（2026年12月10日核对）",
+      "shortDesc": "面向 Web、移动端和后端应用的错误追踪、性能追踪和会话回放工具。",
+      "tldr": "Sentry 让开发者在用户反馈前就知道错误发生在哪里。",
+      "highlights": [
+        "错误追踪",
+        "性能追踪",
+        "免费方案"
+      ],
+      "specs": [
+        {
+          "label": "支持平台",
+          "value": "JavaScript、Python、Java、Go、iOS、Android 等"
+        },
+        {
+          "label": "许可",
+          "value": "FSL（据厂商称两年后转为 Apache-2.0）"
+        }
+      ],
+      "economicImpact": "缩短故障修复时间，减少因应用故障造成的收入损失。",
+      "pros": [
+        "SDK 安装快捷",
+        "个人可用免费方案"
+      ],
+      "considerations": [
+        "费用随事件量增长",
+        "FSL 不是 OSI 认可的开源许可"
+      ],
+      "industries": [
+        "软件",
+        "电子商务",
+        "金融科技"
+      ],
+      "relatedVneLabel": ""
+    },
+    "lovable-ai-app-builder": {
+      "title": "Lovable（用 AI 提示词生成 Web 应用）",
+      "originCountry": "瑞典",
+      "priceNote": "有免费方案；Pro 每月 25 美元起（100 积分）或每年 250 美元；Business 每月 50 美元起；Enterprise 定制（2026年12月10日核对）",
+      "shortDesc": "“氛围编程”工具：用文字描述应用，AI 生成 Web 界面和代码，可连接数据库并导出到 GitHub。",
+      "tldr": "Lovable 让非开发人员也能快速做出产品原型。",
+      "highlights": [
+        "无需写代码",
+        "导出到 GitHub",
+        "按积分计费"
+      ],
+      "specs": [
+        {
+          "label": "输出",
+          "value": "可导出代码的 React Web 应用"
+        },
+        {
+          "label": "计费",
+          "value": "按每月积分"
+        }
+      ],
+      "economicImpact": "降低初创公司和营销团队的原型开发成本。",
+      "pros": [
+        "原型产出很快",
+        "适合创业教学"
+      ],
+      "considerations": [
+        "生成的代码上线前需开发者审查",
+        "大型项目积分可能很快用完"
+      ],
+      "industries": [
+        "创业",
+        "营销",
+        "教育"
+      ],
+      "relatedVneLabel": ""
+    },
+    "coolify-self-hosted-paas": {
+      "title": "Coolify（自托管应用部署平台）",
+      "originCountry": "匈牙利",
+      "priceNote": "自托管免费，Apache-2.0（约 6.8 万 GitHub 星标）；Coolify Cloud 每月 5 美元（2 台服务器），每增加一台加 3 美元（2026年12月10日核对）",
+      "shortDesc": "把你自己的 VPS 变成类似 Heroku/Vercel 的平台，通过 Web 界面部署应用、数据库和服务。",
+      "tldr": "企业已有服务器时，Coolify 可节省 PaaS 费用。",
+      "highlights": [
+        "开源",
+        "自托管",
+        "一键部署"
+      ],
+      "specs": [
+        {
+          "label": "支持",
+          "value": "Docker、Docker Compose、Git 推送部署"
+        },
+        {
+          "label": "服务器",
+          "value": "任何可 SSH 访问的 VPS 或服务器"
+        }
+      ],
+      "economicImpact": "帮助中小企业和学校以低成本基础设施运行应用。",
+      "pros": [
+        "无许可费",
+        "不被厂商锁定"
+      ],
+      "considerations": [
+        "服务器安全和备份需自行负责",
+        "需要基础 Docker 知识"
+      ],
+      "industries": [
+        "软件",
+        "中小企业",
+        "教育"
+      ],
+      "relatedVneLabel": ""
+    },
+    "cline-open-source-coding-agent": {
+      "title": "Cline（VS Code 中的开源 AI 编程智能体）",
+      "originCountry": "美国",
+      "priceNote": "扩展免费，Apache-2.0（约 7.2 万 GitHub 星标）；所选 AI 模型的 API 费用自付（2026年12月10日核对）",
+      "shortDesc": "VS Code 扩展，让 AI 读取项目、修改多个文件并运行终端命令，每一步都需用户批准。",
+      "tldr": "Cline 是希望自选 AI 模型并控制成本者的开源选择。",
+      "highlights": [
+        "开源",
+        "自选模型",
+        "逐步审批"
+      ],
+      "specs": [
+        {
+          "label": "环境",
+          "value": "VS Code 及兼容编辑器"
+        },
+        {
+          "label": "模型",
+          "value": "Claude、GPT、Gemini、通过 Ollama 运行的本地模型等"
+        }
+      ],
+      "economicImpact": "无需固定订阅费即可提升编程效率。",
+      "pros": [
+        "透明，可审计代码",
+        "敏感数据可用本地模型"
+      ],
+      "considerations": [
+        "使用昂贵模型时 API 费用难以预估",
+        "AI 提出的修改需仔细审查"
+      ],
+      "industries": [
+        "软件",
+        "IT 教育",
+        "自由职业者"
+      ],
+      "relatedVneLabel": ""
+    },
+    "shopify-commerce-platform": {
+      "title": "Shopify（在线商店平台）",
+      "originCountry": "加拿大",
+      "priceNote": "Basic 按年每月 29 美元或按月 39 美元；Grow 79/105 美元；Advanced 299/399 美元；Plus 每月 2,300 美元起；试用 3 天（2026年12月10日核对）",
+      "shortDesc": "用于搭建在线商店的平台，含结账、库存和多渠道销售，并有庞大的应用商店。",
+      "tldr": "Shopify 适合以美元进行跨境销售的越南企业。",
+      "highlights": [
+        "跨境销售",
+        "应用商店丰富",
+        "POS"
+      ],
+      "specs": [
+        {
+          "label": "支付",
+          "value": "部分国家支持 Shopify Payments，其他地区用第三方网关"
+        },
+        {
+          "label": "POS",
+          "value": "POS Pro 每个门店每月加 89 美元"
+        }
+      ],
+      "economicImpact": "让小卖家无需技术团队即可触达国际买家。",
+      "pros": [
+        "易于使用",
+        "主题和应用生态丰富"
+      ],
+      "considerations": [
+        "应用费用累积较快",
+        "越南本地支付需借助第三方"
+      ],
+      "industries": [
+        "电子商务",
+        "时尚",
+        "出口"
+      ],
+      "relatedVneLabel": ""
+    },
+    "hubspot-customer-platform": {
+      "title": "HubSpot（CRM、营销与客服平台）",
+      "originCountry": "美国",
+      "priceNote": "免费工具最多 2 名用户；Starter Customer Platform 显示为每席位每月 7 至 20 美元，视计费周期和新客优惠而定（2026年12月10日核对）",
+      "shortDesc": "涵盖营销、销售、客服和内容的 CRM 套件，共用一个客户数据库。",
+      "tldr": "HubSpot 有免费入门方案，适合中小企业开始规范化客户管理。",
+      "highlights": [
+        "免费 CRM",
+        "集客营销",
+        "AI 辅助"
+      ],
+      "specs": [
+        {
+          "label": "模块",
+          "value": "营销、销售、客服、内容、数据、商务"
+        },
+        {
+          "label": "版本",
+          "value": "Free、Starter、Professional、Enterprise"
+        }
+      ],
+      "economicImpact": "帮助企业追踪从营销到收入的效果。",
+      "pros": [
+        "易于上手",
+        "免费文档和课程丰富"
+      ],
+      "considerations": [
+        "Professional 及以上价格大幅上升",
+        "Starter 价格取决于计费周期和促销，购买时应再次确认"
+      ],
+      "industries": [
+        "零售",
+        "B2B",
+        "教育"
+      ],
+      "relatedVneLabel": ""
+    },
+    "medusa-open-commerce": {
+      "title": "Medusa（开源电商平台）",
+      "originCountry": "丹麦",
+      "priceNote": "免费，MIT 开源（约 3.77 万 GitHub 星标）；Medusa Cloud：见厂商官网（2026年12月10日核对）",
+      "shortDesc": "基于 Node.js/TypeScript 的无头电商框架，内置购物车、订单、库存和多币种模块。",
+      "tldr": "Medusa 适合自建有定制流程的商城或店铺的技术团队。",
+      "highlights": [
+        "无头架构",
+        "MIT",
+        "TypeScript"
+      ],
+      "specs": [
+        {
+          "label": "语言",
+          "value": "TypeScript / Node.js"
+        },
+        {
+          "label": "模块",
+          "value": "商品、购物车、订单、库存、促销、多区域"
+        }
+      ],
+      "economicImpact": "减少对订阅平台的依赖，完全掌握销售数据。",
+      "pros": [
+        "可深度定制",
+        "无许可费"
+      ],
+      "considerations": [
+        "需要开发者搭建和运维",
+        "越南支付网关需自行集成"
+      ],
+      "industries": [
+        "电子商务",
+        "B2B 商城",
+        "软件"
+      ],
+      "relatedVneLabel": ""
+    },
+    "woocommerce-wordpress-store": {
+      "title": "WooCommerce（WordPress 在线商店）",
+      "originCountry": "美国",
+      "priceNote": "插件免费，GPL-2.0（约 1.06 万 GitHub 星标）；主机、主题和扩展另行收费（2026年12月10日核对）",
+      "shortDesc": "将 WordPress 网站变成在线商店的插件，拥有庞大的支付和物流插件社区，包括越南本地网关。",
+      "tldr": "WooCommerce 是已使用 WordPress 的企业的熟悉之选。",
+      "highlights": [
+        "WordPress",
+        "GPL",
+        "越南插件多"
+      ],
+      "specs": [
+        {
+          "label": "平台",
+          "value": "WordPress（PHP、MySQL）"
+        },
+        {
+          "label": "扩展",
+          "value": "支付、物流、订阅、预约等"
+        }
+      ],
+      "economicImpact": "帮助越南中小企业以较低前期成本开展线上销售。",
+      "pros": [
+        "起步成本低",
+        "众多本地建站公司提供支持"
+      ],
+      "considerations": [
+        "性能和安全取决于主机和插件",
+        "需要经常更新"
+      ],
+      "industries": [
+        "零售",
+        "中小企业",
+        "教育"
+      ],
+      "relatedVneLabel": ""
+    },
+    "mautic-marketing-automation": {
+      "title": "Mautic（开源营销自动化）",
+      "originCountry": "国际（社区）",
+      "priceNote": "免费，GPL-3.0 开源（约 1.12 万 GitHub 星标）；主机和邮件发送费用另计（2026年12月10日核对）",
+      "shortDesc": "自托管软件，用于邮件营销、潜在客户评分、落地页和自动培育流程。",
+      "tldr": "只要有人运维，Mautic 可替代大部分付费营销自动化功能。",
+      "highlights": [
+        "开源",
+        "邮件营销",
+        "线索评分"
+      ],
+      "specs": [
+        {
+          "label": "技术栈",
+          "value": "PHP（Symfony）、MySQL"
+        },
+        {
+          "label": "邮件发送",
+          "value": "通过 SMTP 或 Amazon SES 等服务"
+        }
+      ],
+      "economicImpact": "帮助中小企业在客户名单增长时降低营销工具成本。",
+      "pros": [
+        "不按联系人数量收费",
+        "客户数据保存在自有服务器"
+      ],
+      "considerations": [
+        "安装和维护需要技术能力",
+        "邮件送达率需自行管理"
+      ],
+      "industries": [
+        "营销",
+        "教育",
+        "B2B"
+      ],
+      "relatedVneLabel": ""
+    },
+    "moodle-open-source-lms": {
+      "title": "Moodle（开源学习管理系统）",
+      "originCountry": "澳大利亚",
+      "priceNote": "自建免费，GPL-3.0（约 7.7k GitHub 星标）；MoodleCloud 以澳元按年收费，50 至 750 用户方案，价格见 moodlecloud.com（2026年12月10日核对）",
+      "shortDesc": "被众多大学采用的开源 LMS，用于组织课程、作业、在线测验和评分。",
+      "tldr": "Moodle 在越南高校中广泛使用，可自建以保留学习者数据。",
+      "highlights": [
+        "开源",
+        "在线测验",
+        "插件丰富"
+      ],
+      "specs": [
+        {
+          "label": "技术栈",
+          "value": "PHP、MySQL/PostgreSQL"
+        },
+        {
+          "label": "标准",
+          "value": "SCORM、LTI、xAPI（通过插件）"
+        }
+      ],
+      "economicImpact": "让学校无需按学习者支付许可费即可实现教学数字化。",
+      "pros": [
+        "支持越南语，社区庞大",
+        "便于保存认证评估佐证"
+      ],
+      "considerations": [
+        "默认界面较旧，需要主题",
+        "大规模运行需要技术团队"
+      ],
+      "industries": [
+        "大学",
+        "中小学",
+        "企业培训"
+      ],
+      "relatedVneLabel": ""
+    },
+    "canvas-lms-instructure": {
+      "title": "Canvas LMS（Instructure 学习平台）",
+      "originCountry": "美国",
+      "priceNote": "AGPL-3.0 开源（约 6.9k GitHub 星标）可自建；Instructure 托管版：联系报价（2026年12月10日核对）",
+      "shortDesc": "界面现代的 LMS，在评分、量规、LTI 集成和移动应用方面较强，在北美大学广泛使用。",
+      "tldr": "Canvas 适合重视用户体验且有托管版预算的学校。",
+      "highlights": [
+        "量规评分",
+        "LTI",
+        "移动应用"
+      ],
+      "specs": [
+        {
+          "label": "技术栈",
+          "value": "Ruby on Rails、PostgreSQL"
+        },
+        {
+          "label": "集成",
+          "value": "LTI 1.3、Google、Microsoft 365"
+        }
+      ],
+      "economicImpact": "支持混合式教学和基于学习成果的评估。",
+      "pros": [
+        "界面友好",
+        "按学习成果评分"
+      ],
+      "considerations": [
+        "自建开源版较复杂",
+        "托管版未公开标价"
+      ],
+      "industries": [
+        "大学",
+        "中小学",
+        "在线教育"
+      ],
+      "relatedVneLabel": ""
+    },
+    "open-edx-mooc-platform": {
+      "title": "Open edX（开放式大规模在线课程平台）",
+      "originCountry": "美国",
+      "priceNote": "AGPL-3.0 开源（约 8.3k GitHub 星标）；合作伙伴托管，如 Edunext Cloud 每年 8,000 美元起（2026年12月10日核对）",
+      "shortDesc": "edX 背后的平台，用于开设大规模在线课程，含视频、自动评分练习和证书。",
+      "tldr": "Open edX 适合希望开设自有品牌 MOOC 的院校或机构。",
+      "highlights": [
+        "MOOC",
+        "证书",
+        "AGPL"
+      ],
+      "specs": [
+        {
+          "label": "技术栈",
+          "value": "Python/Django、React；通过 Tutor 安装"
+        },
+        {
+          "label": "规模",
+          "value": "面向数千至数百万学习者设计"
+        }
+      ],
+      "economicImpact": "帮助大学扩大在线招生和终身学习。",
+      "pros": [
+        "可承载大规模访问",
+        "无许可费"
+      ],
+      "considerations": [
+        "基础设施和运维比 Moodle 复杂",
+        "合作伙伴托管年费较高"
+      ],
+      "industries": [
+        "大学",
+        "MOOC",
+        "企业培训"
+      ],
+      "relatedVneLabel": ""
+    },
+    "h5p-interactive-content": {
+      "title": "H5P（交互式学习内容）",
+      "originCountry": "挪威",
+      "priceNote": "核心库免费，GPL-3.0，可作为 Moodle/WordPress/Drupal 插件安装；托管版 H5P.com：价格未核实（2026年12月10日核对）",
+      "shortDesc": "用于制作交互式视频、拖放题、记忆卡片和带测验的幻灯片，并可直接嵌入 LMS 的工具集。",
+      "tldr": "H5P 让教师无需编程即可把静态课件变成交互式内容。",
+      "highlights": [
+        "交互式视频",
+        "嵌入 LMS",
+        "无需编程"
+      ],
+      "specs": [
+        {
+          "label": "内容类型",
+          "value": "40 多种（视频、测验、拖放、时间轴等）"
+        },
+        {
+          "label": "集成",
+          "value": "Moodle、WordPress、Drupal、LTI"
+        }
+      ],
+      "economicImpact": "提升在线培训中的学习者参与度。",
+      "pros": [
+        "作为插件使用免费",
+        "内容可复用"
+      ],
+      "considerations": [
+        "托管版 H5P.com 收费",
+        "详细成绩报告取决于 LMS"
+      ],
+      "industries": [
+        "大学",
+        "中小学",
+        "企业培训"
+      ],
+      "relatedVneLabel": ""
+    },
+    "kahoot-game-based-learning": {
+      "title": "Kahoot!（课堂游戏化测验）",
+      "originCountry": "挪威",
+      "priceNote": "Kahoot! Go 免费；教师版 Kahoot!+ 按年每月 3 美元起或按月 9 美元；学校和学区方案：需联系（2026年12月10日核对）",
+      "shortDesc": "游戏化选择题平台，学习者用手机实时作答。",
+      "tldr": "Kahoot! 是课堂热身和快速复习的常用工具。",
+      "highlights": [
+        "游戏化",
+        "实时",
+        "有免费版"
+      ],
+      "specs": [
+        {
+          "label": "设备",
+          "value": "浏览器、iOS、Android"
+        },
+        {
+          "label": "AI 功能",
+          "value": "付费方案可从文档生成题目（据厂商）"
+        }
+      ],
+      "economicImpact": "提升大班课堂中的学生参与度。",
+      "pros": [
+        "易用，学生熟悉",
+        "免费版足够小班使用"
+      ],
+      "considerations": [
+        "免费版限制参与人数",
+        "价格可能随促销变化"
+      ],
+      "industries": [
+        "中小学",
+        "大学",
+        "企业培训"
+      ],
+      "relatedVneLabel": ""
+    },
+    "khanmigo-ai-tutor": {
+      "title": "Khanmigo（可汗学院 AI 导师）",
+      "originCountry": "美国",
+      "priceNote": "教师免费；学习者和家庭每月 4 美元或每年 44 美元；学区：需询价（2026年12月10日核对）",
+      "shortDesc": "引导学习者而非直接给出答案的 AI 助手，并帮助教师编写教案、题目和量规。",
+      "tldr": "Khanmigo 是苏格拉底式 AI 辅导的代表，可作为课堂负责任使用 AI 的参考。",
+      "highlights": [
+        "AI 导师",
+        "教师免费",
+        "引导而非给答案"
+      ],
+      "specs": [
+        {
+          "label": "语言",
+          "value": "以英语为主"
+        },
+        {
+          "label": "对象",
+          "value": "教师、学生、家长、学区"
+        }
+      ],
+      "economicImpact": "节省教师备课时间并支持个性化学习。",
+      "pros": [
+        "专为教育设计",
+        "学习者价格低"
+      ],
+      "considerations": [
+        "内容与美国课程对齐",
+        "需确认美国以外的可用性"
+      ],
+      "industries": [
+        "中小学",
+        "教师培训",
+        "家庭学习"
+      ],
+      "relatedVneLabel": ""
+    },
+    "google-notebooklm-research": {
+      "title": "Google NotebookLM（基于你的资料的 AI 研究笔记本）",
+      "originCountry": "美国",
+      "priceNote": "使用 Google 账号免费；更高额度需通过 Google AI 方案或符合条件的 Google Workspace 方案，帮助页面未列价格（2026年12月10日核对）",
+      "shortDesc": "上传资料（PDF、网页、视频）后进行问答、摘要和生成音频概述，并标注原始出处。",
+      "tldr": "NotebookLM 的回答基于上传的资料，便于教师和学生综合研究文献。",
+      "highlights": [
+        "引用来源",
+        "音频概述",
+        "免费"
+      ],
+      "specs": [
+        {
+          "label": "资料来源",
+          "value": "PDF、Google 文档/幻灯片、网页、YouTube、音频"
+        },
+        {
+          "label": "额度",
+          "value": "免费版 100 个笔记本；高级方案最多 500 个（据帮助页面）"
+        }
+      ],
+      "economicImpact": "缩短科研和教学中的文献综述时间。",
+      "pros": [
+        "基于资料，减少编造",
+        "支持越南语"
+      ],
+      "considerations": [
+        "不能代替阅读和核实原始资料",
+        "上传敏感文件需谨慎"
+      ],
+      "industries": [
+        "大学",
+        "科研",
+        "办公"
+      ],
+      "relatedVneLabel": ""
+    },
+    "vinfast-vf3-mini-ev": {
+      "title": "VinFast VF 3（城市微型电动车）",
+      "originCountry": "越南",
+      "priceNote": "据 CafeF 2026 年 12 月 3 日报道，标价 2.85 亿越南盾（Eco）和 2.96 亿越南盾（Plus），未含经销商优惠；官方价格见 vinfastauto.com（2026年12月10日核对）",
+      "shortDesc": "VinFast 四座微型电动车，面向城市出行，购车和使用成本较低。",
+      "tldr": "VF 3 是 VinFast 最实惠的电动车，适合作为第二辆车或城市服务车队。",
+      "highlights": [
+        "越南电动车",
+        "城市",
+        "价格亲民"
+      ],
+      "specs": [
+        {
+          "label": "电池",
+          "value": "18.64 kWh"
+        },
+        {
+          "label": "续航",
+          "value": "约 210 公里（官方数据）"
+        }
+      ],
+      "economicImpact": "推动电动车普及和本国汽车供应链发展。",
+      "pros": [
+        "使用成本低",
+        "V-GREEN 充电网络覆盖广"
+      ],
+      "considerations": [
+        "续航较短，不适合经常长途",
+        "价格来自媒体报道，应向经销商确认"
+      ],
+      "industries": [
+        "城市出行",
+        "出行服务",
+        "家庭"
+      ],
+      "relatedVneLabel": ""
+    },
+    "selex-camel-swappable-ebike": {
+      "title": "Selex Camel（面向物流的换电电动摩托车）",
+      "originCountry": "越南",
+      "priceNote": "官方页面未标价；整车不含电池，电池可购买或租用，租金未核实（2026年12月10日核对）",
+      "shortDesc": "越南设计的电动摩托车，面向快递和配送，使用可拆卸电池，在换电站约 2 分钟完成更换。",
+      "tldr": "Selex Camel 展示了换电模式如何让配送骑手无需等待充电。",
+      "highlights": [
+        "换电",
+        "物流配送",
+        "越南设计"
+      ],
+      "specs": [
+        {
+          "label": "续航",
+          "value": "3 块电池最多 150 公里（据厂商）"
+        },
+        {
+          "label": "最高时速",
+          "value": "80 公里/小时"
+        }
+      ],
+      "economicImpact": "降低配送车队燃料成本和城市排放。",
+      "pros": [
+        "无需等待充电",
+        "适合配送车队"
+      ],
+      "considerations": [
+        "依赖换电站密度",
+        "车价和电池租金需直接询问"
+      ],
+      "industries": [
+        "物流配送",
+        "电子商务",
+        "城市出行"
+      ],
+      "relatedVneLabel": ""
+    },
+    "wallbox-pulsar-max-home-charger": {
+      "title": "Wallbox Pulsar Max（家用电动车充电桩）",
+      "originCountry": "西班牙",
+      "priceNote": "请联系厂商或经销商（官方页面为询价表单，未标价，2026年12月10日核对）",
+      "shortDesc": "小巧的壁挂式交流充电桩，适用于家庭和办公室，可通过应用控制并预约低谷时段充电。",
+      "tldr": "Pulsar Max 适合有私人车位、希望低电价夜间充电的家庭。",
+      "highlights": [
+        "家用充电",
+        "应用控制",
+        "最高 22 kW"
+      ],
+      "specs": [
+        {
+          "label": "功率",
+          "value": "最高 22 kW（Pulsar 系列，视单相/三相供电而定）"
+        },
+        {
+          "label": "连接",
+          "value": "Wi-Fi、蓝牙、OCPP"
+        }
+      ],
+      "economicImpact": "让家庭和企业自主拥有充电基础设施。",
+      "pros": [
+        "小巧易装",
+        "支持 OCPP 集中管理"
+      ],
+      "considerations": [
+        "越南官方分销渠道不明确",
+        "22 kW 需三相电，多数住宅只有单相电"
+      ],
+      "industries": [
+        "家庭",
+        "办公室",
+        "房地产"
       ],
       "relatedVneLabel": ""
     }
