@@ -99,6 +99,10 @@
     "collaboration-productivity": {
       "name": "协作与生产力",
       "conceptSummary": "数字工作空间、团队消息、视频会议、文档管理与云存储（含可自托管的开源方案），帮助团队更高效地协同工作。"
+    },
+    "gaming-digital-content": {
+      "name": "游戏与数字内容",
+      "conceptSummary": "游戏引擎、3D 创作软件，以及拥有全球用户的越南游戏与数字内容产品。"
     }
   },
   "maturityLabels": {
@@ -11954,6 +11958,598 @@
         "汽车",
         "绿色出行",
         "出行服务"
+      ],
+      "relatedVneLabel": ""
+    },
+    "earable-frenz-brainband": {
+      "title": "FRENZ Brainband（脑电睡眠与专注头带，越南制造）",
+      "originCountry": "美国 / 越南",
+      "priceNote": "据媒体报道约 490–680 美元，因时期而异（2024–2025）；未在厂商官网核实（2026年12月10日核对）",
+      "shortDesc": "配有骨传导扬声器的脑电（EEG）头带，播放个性化音频帮助入睡、放松和专注。",
+      "tldr": "FRENZ 由越南科学家 Tam Vu 创立，曾在越南生产（2022），获 2023、2024 年 CES 创新奖及 2023 年红点奖。",
+      "highlights": [
+        "CES 创新奖",
+        "2023 红点奖",
+        "脑电"
+      ],
+      "specs": [
+        {
+          "label": "国际认可",
+          "value": "CES 创新奖 2023（可穿戴）、2024（老龄科技）；2023 红点产品设计奖"
+        },
+        {
+          "label": "设备类型",
+          "value": "健康设备，非医疗器械"
+        }
+      ],
+      "economicImpact": "由越南团队参与设计制造、面向全球市场的深科技硬件案例。",
+      "pros": [
+        "多项设计与创新奖",
+        "无需粘贴电极即可监测睡眠"
+      ],
+      "considerations": [
+        "价格高于普通睡眠追踪设备",
+        "改善睡眠效果因人而异"
+      ],
+      "industries": [
+        "健康",
+        "睡眠",
+        "可穿戴"
+      ],
+      "relatedVneLabel": ""
+    },
+    "vinai-interiorsense-drunksense": {
+      "title": "VinAI InteriorSense 与 DrunkSense（车内驾驶员监测与醉驾识别 AI）",
+      "originCountry": "越南",
+      "priceNote": "请联系厂商报价（2026年12月10日核对）",
+      "shortDesc": "车内 AI 套件：通过摄像头监测困倦和分心，并被动识别醉驾迹象，无需呼气检测仪。",
+      "tldr": "VinAI 称 DrunkSense 灵敏度达 85%，并获 2025 年人工智能卓越奖（据 Bizhub）；VinAI 的 DMS 入围 2025 年亚太史蒂夫奖金奖。",
+      "highlights": [
+        "DrunkSense",
+        "驾驶员监测（DMS）",
+        "欧洲安全法规"
+      ],
+      "specs": [
+        {
+          "label": "国际认可",
+          "value": "2025 年人工智能卓越奖（DrunkSense，据媒体）；2025 年亚太史蒂夫奖"
+        },
+        {
+          "label": "灵敏度（厂商数据）",
+          "value": "DrunkSense 约 85%"
+        }
+      ],
+      "economicImpact": "帮助车企满足欧洲等市场日益严格的驾驶员监测要求。",
+      "pros": [
+        "可用现有车内摄像头运行",
+        "属 VinAI 智能出行套件"
+      ],
+      "considerations": [
+        "面向车企（B2B），不零售",
+        "视觉识别不能替代法定检测"
+      ],
+      "industries": [
+        "汽车",
+        "交通安全",
+        "运输"
+      ],
+      "relatedVneLabel": ""
+    },
+    "vinfast-vf7-electric-suv": {
+      "title": "VinFast VF 7（印度 Bharat NCAP 五星电动 SUV）",
+      "originCountry": "越南",
+      "priceNote": "价格因市场、版本和促销而异；见 vinfastauto.com 或经销商（未核实，2026年12月10日核对）",
+      "shortDesc": "运动风格 C 级电动 SUV，提供单、双电机版本，在越南、印度及其他亚洲市场销售。",
+      "tldr": "VF 7 与 VF 6 均获印度 Bharat NCAP 五星（2026 年 1 月公布）；VF 7 成人保护 28.54/32 分、儿童保护 45.25/49 分。",
+      "highlights": [
+        "Bharat NCAP 五星",
+        "销往印度",
+        "C 级 SUV"
+      ],
+      "specs": [
+        {
+          "label": "国际认可",
+          "value": "Bharat NCAP 五星（2026 年 1 月）：VF 7 成人 28.54/32、儿童 45.25/49；VF 6 为 27.13/32 和 44.41/49"
+        },
+        {
+          "label": "同系车型",
+          "value": "VF 6（同获 Bharat NCAP 五星）"
+        }
+      ],
+      "economicImpact": "将越南电动车出口拓展至全球主要汽车市场之一的印度。",
+      "pros": [
+        "印度独立安全测评结果",
+        "设计独特"
+      ],
+      "considerations": [
+        "价格和电池政策因市场而异",
+        "越南以外服务网络仍在扩展"
+      ],
+      "industries": [
+        "汽车",
+        "绿色出行",
+        "出口"
+      ],
+      "relatedVneLabel": ""
+    },
+    "vinmotion-humanoid-robot": {
+      "title": "VinMotion（Vingroup 人形机器人）",
+      "originCountry": "越南",
+      "priceNote": "请联系厂商报价（2026年12月10日核对）",
+      "shortDesc": "VinMotion 研发的通用人形机器人，面向工厂、仓库、前台接待和危险环境。",
+      "tldr": "VinMotion 成立 7 个月后于 2025 年 8 月展示同步舞蹈机器人；媒体报道其在 2026 年 CES（拉斯维加斯）展出。",
+      "highlights": [
+        "人形机器人",
+        "2026 CES",
+        "越南制造"
+      ],
+      "specs": [
+        {
+          "label": "国际认可",
+          "value": "在 2026 CES 展出（据越南媒体）"
+        },
+        {
+          "label": "目标场景",
+          "value": "VinFast 工厂、仓储、前台、危险环境"
+        }
+      ],
+      "economicImpact": "让越南加入人形机器人竞赛，减少繁重危险工作对人力的依赖。",
+      "pros": [
+        "大型集团长期投入",
+        "自有工厂可实地测试"
+      ],
+      "considerations": [
+        "尚处早期，参数未完全公布",
+        "尚未广泛商用"
+      ],
+      "industries": [
+        "制造",
+        "物流",
+        "服务"
+      ],
+      "relatedVneLabel": ""
+    },
+    "fpt-semiconductor-pmic-chip": {
+      "title": "FPT Semiconductor PMIC（越南设计、出口日本的电源管理芯片）",
+      "originCountry": "越南",
+      "priceNote": "请联系厂商报价（2026年12月10日核对）",
+      "shortDesc": "FPT 设计的电源管理芯片（PMIC），用于企业级高性能多功能打印机。",
+      "tldr": "2025 年 12 月 30 日，FPT 通过分销商 Restar 向日本领先电子企业交付首批商用芯片，Restar 计划三年内分销多达 1000 万颗 FPT 芯片。",
+      "highlights": [
+        "出口日本",
+        "芯片设计",
+        "PMIC"
+      ],
+      "specs": [
+        {
+          "label": "国际认可",
+          "value": "首批商用芯片出口日本（2025 年 12 月 30 日）；计划经 Restar 分销 1000 万颗"
+        },
+        {
+          "label": "应用",
+          "value": "企业多功能打印机"
+        }
+      ],
+      "economicImpact": "标志着越南以本土设计产品进入半导体供应链。",
+      "pros": [
+        "拥有高要求的日本客户",
+        "本土芯片设计团队"
+      ],
+      "considerations": [
+        "面向制造商（B2B），不零售",
+        "客户和数量未公开"
+      ],
+      "industries": [
+        "半导体",
+        "电子",
+        "制造"
+      ],
+      "relatedVneLabel": ""
+    },
+    "viettel-vdsp-tessel-ai": {
+      "title": "Viettel vDSP 与 TESSEL.AI（数据科学平台与行业专用 AI）",
+      "originCountry": "越南",
+      "priceNote": "请联系厂商报价（2026年12月10日核对）",
+      "shortDesc": "vDSP 是面向企业的数据科学与机器学习平台；TESSEL.AI 是 Viettel Solutions 的行业专用 AI 方案。",
+      "tldr": "在 2026 年 Globee 科技奖中，TESSEL.AI 获行业专用 AI 金奖，vDSP 和 Viettel ITS 也获“同类最佳”。",
+      "highlights": [
+        "2026 Globee",
+        "企业机器学习",
+        "越南制造"
+      ],
+      "specs": [
+        {
+          "label": "国际认可",
+          "value": "2026 Globee 科技奖：TESSEL.AI 金奖（最佳行业专用 AI 方案）；vDSP、Viettel ITS 同类最佳"
+        },
+        {
+          "label": "备注",
+          "value": "Globee 为企业报名参评的奖项"
+        }
+      ],
+      "economicImpact": "帮助越南机构和企业在本土基础设施上部署 AI。",
+      "pros": [
+        "数据境内存储",
+        "熟悉公共部门业务"
+      ],
+      "considerations": [
+        "公开技术信息较少",
+        "价格未公开"
+      ],
+      "industries": [
+        "政府",
+        "电信",
+        "大型企业"
+      ],
+      "relatedVneLabel": ""
+    },
+    "kobiton-mobile-testing": {
+      "title": "Kobiton（真机移动应用测试平台）",
+      "originCountry": "美国 / 越南",
+      "priceNote": "可试用；方案价格未核实，见 kobiton.com（2026年12月10日核对）",
+      "shortDesc": "在云端或本地真机上对 iOS、Android 应用进行手动和自动化测试，并以 AI 辅助生成脚本。",
+      "tldr": "Kobiton 由 KMS Technology 自 2016 年在胡志明市开发，在胡志明市和亚特兰大设有办公室；2020 年收购美国 Mobile Labs，2021 年获美国基金 1200 万美元融资。",
+      "highlights": [
+        "真机",
+        "收购 Mobile Labs",
+        "Appium"
+      ],
+      "specs": [
+        {
+          "label": "国际认可",
+          "value": "收购美国 Mobile Labs 的越南初创（2020）；列入 Gartner Peer Insights AI 增强测试领域"
+        },
+        {
+          "label": "规模（2020–2021）",
+          "value": "5 万至 6 万多名开发者使用"
+        }
+      ],
+      "economicImpact": "让移动团队无需购买全部设备即可多机型测试。",
+      "pros": [
+        "可本地部署，适合银行",
+        "兼容 Appium、Selenium"
+      ],
+      "considerations": [
+        "公开规模数据较旧",
+        "价格未完全公开"
+      ],
+      "industries": [
+        "银行",
+        "软件",
+        "电子商务"
+      ],
+      "relatedVneLabel": ""
+    },
+    "lumi-smart-home-vietnam": {
+      "title": "Lumi Smart Home（越南智能家居，出口多国）",
+      "originCountry": "越南",
+      "priceNote": "设备及套餐价格未核实，请联系 Lumi 经销商（2026年12月10日核对）",
+      "shortDesc": "Lumi 自主设计制造的智能家居生态：触控开关、照明、窗帘、传感器和中控。",
+      "tldr": "Lumi 是连接标准联盟（Matter 背后组织）成员，业务覆盖 9 个国家，出口以色列、泰国、印度、黎巴嫩，在永福拥有 6000 平方米 IoT 工厂。",
+      "highlights": [
+        "CSA（Matter）成员",
+        "覆盖 9 国",
+        "越南制造"
+      ],
+      "specs": [
+        {
+          "label": "国际认可",
+          "value": "CSA 成员；出口以色列、泰国、印度、黎巴嫩"
+        },
+        {
+          "label": "工厂产能（2024）",
+          "value": "每年 100 万台智能家居设备、50 万台照明设备"
+        }
+      ],
+      "economicImpact": "打造本土 IoT 价值链，部分替代进口设备。",
+      "pros": [
+        "贴合越南住宅",
+        "本地安装与保修"
+      ],
+      "considerations": [
+        "生态较主流 Matter 设备封闭",
+        "套餐价格未公开"
+      ],
+      "industries": [
+        "房地产",
+        "酒店",
+        "家庭"
+      ],
+      "relatedVneLabel": ""
+    },
+    "ancient8-gaming-layer2": {
+      "title": "Ancient8（以太坊游戏二层网络）",
+      "originCountry": "越南",
+      "priceNote": "免费使用；用户支付网络交易费（2026年12月10日核对）",
+      "shortDesc": "基于 OP Stack 的二层网络（属 Optimism 超级链），面向 Web3 游戏并提供开发者工具。",
+      "tldr": "Ancient8 2021 年起步于胡志明市，种子轮获 Dragonfly、Pantera、Hashed、Coinbase Ventures 投资，并于 2024 年获 Optimism 治理基金资助。",
+      "highlights": [
+        "OP Stack",
+        "超级链",
+        "Web3 游戏"
+      ],
+      "specs": [
+        {
+          "label": "国际认可",
+          "value": "投资方：Dragonfly、Pantera、Hashed、Coinbase Ventures；获 Optimism 治理基金资助"
+        },
+        {
+          "label": "融资总额（厂商，2024）",
+          "value": "约 1000 万美元"
+        }
+      ],
+      "economicImpact": "帮助越南及区域游戏工作室以低费用上链。",
+      "pros": [
+        "采用主流 OP Stack",
+        "东南亚玩家社区"
+      ],
+      "considerations": [
+        "加密资产波动大",
+        "游戏生态仍较小"
+      ],
+      "industries": [
+        "游戏",
+        "Web3",
+        "创业"
+      ],
+      "relatedVneLabel": ""
+    },
+    "amanotes-magic-tiles-music-games": {
+      "title": "Amanotes（音乐游戏发行商，Magic Tiles 3）",
+      "originCountry": "越南",
+      "priceNote": "游戏免费下载，含广告和 VIP 方案；价格因应用商店而异（2026年12月10日核对）",
+      "shortDesc": "越南音乐手游工作室，代表作有 Magic Tiles 3、Tiles Hop、Dancing Road，使命是“人人都能玩音乐”。",
+      "tldr": "谷歌在 #WeArePlay（2025 年 7 月）中介绍 Amanotes，下载量超 30 亿，称 Magic Tiles 3 为全球热门。",
+      "highlights": [
+        "下载超 30 亿",
+        "谷歌 #WeArePlay",
+        "音乐游戏"
+      ],
+      "specs": [
+        {
+          "label": "国际认可",
+          "value": "谷歌 #WeArePlay（2025 年 7 月）：下载超 30 亿"
+        },
+        {
+          "label": "创始人",
+          "value": "Bill Vo、Silver Nguyen"
+        }
+      ],
+      "economicImpact": "表明越南游戏可达全球规模，并通过广告和订阅赚取外汇。",
+      "pros": [
+        "全球玩家众多",
+        "拥有授权曲库"
+      ],
+      "considerations": [
+        "依赖广告和应用商店",
+        "品类竞争激烈"
+      ],
+      "industries": [
+        "游戏",
+        "娱乐",
+        "音乐"
+      ],
+      "relatedVneLabel": ""
+    },
+    "axie-infinity-web3-game": {
+      "title": "Axie Infinity（Sky Mavis 的 Web3 游戏）",
+      "originCountry": "越南",
+      "priceNote": "可用初始角色免费开始；NFT 道具按市场价交易（2026年12月10日核对）",
+      "shortDesc": "玩家以 NFT 形式拥有 Axie 角色的宠物卡牌对战游戏，运行于 Ronin 网络。",
+      "tldr": "Axie Infinity 让起源于胡志明市的 Sky Mavis 走向世界，并催生了 Ronin 网络，受 The Block、Decrypt 等国际加密媒体关注。",
+      "highlights": [
+        "NFT",
+        "Ronin",
+        "Sky Mavis"
+      ],
+      "specs": [
+        {
+          "label": "国际认可",
+          "value": "标志性 Web3 游戏，The Block、Decrypt 经常报道"
+        },
+        {
+          "label": "风险",
+          "value": "NFT 及 AXS、SLP 代币价格波动大"
+        }
+      ],
+      "economicImpact": "拥有全球玩家社区的越南数字产品案例。",
+      "pros": [
+        "知名 Web3 游戏品牌",
+        "提供免费入门模式"
+      ],
+      "considerations": [
+        "NFT 投入可能亏损",
+        "玩家数量远低于 2021 年高峰"
+      ],
+      "industries": [
+        "游戏",
+        "Web3",
+        "NFT"
+      ],
+      "relatedVneLabel": ""
+    },
+    "godot-open-source-game-engine": {
+      "title": "Godot Engine（开源游戏引擎）",
+      "originCountry": "国际（社区）",
+      "priceNote": "免费，MIT 开源（约 121.9k GitHub 星标，2026年12月10日核对）",
+      "shortDesc": "免费轻量的 2D/3D 游戏引擎，支持 GDScript 或 C#，可导出至 PC、移动端和网页。",
+      "tldr": "Godot 是 GitHub 上星标最多的开源游戏引擎，无授权费、无收入分成。",
+      "highlights": [
+        "MIT",
+        "2D/3D",
+        "无收入分成"
+      ],
+      "specs": [
+        {
+          "label": "许可",
+          "value": "MIT"
+        },
+        {
+          "label": "语言",
+          "value": "GDScript、C#、C++（GDExtension）"
+        }
+      ],
+      "economicImpact": "让越南小型工作室和学生无需授权费即可开发游戏。",
+      "pros": [
+        "完全免费，MIT",
+        "轻量，低配电脑也可运行"
+      ],
+      "considerations": [
+        "高端 3D 不及 Unreal",
+        "主机平台导出需第三方"
+      ],
+      "industries": [
+        "游戏",
+        "教育",
+        "仿真"
+      ],
+      "relatedVneLabel": ""
+    },
+    "unity-6-game-engine": {
+      "title": "Unity 6（跨平台游戏引擎）",
+      "originCountry": "美国",
+      "priceNote": "收入及融资低于 20 万美元可免费使用 Personal；Pro 每席位每年 2310 美元（或每月 210 美元）；Enterprise 定制；Pro 和 Enterprise 自 2026 年 1 月 12 日起上调 5%（2026年12月10日核对）",
+      "shortDesc": "广泛用于移动、2D/3D 和 AR/VR 游戏的引擎，配有广告、分析和 DevOps 服务。",
+      "tldr": "Unity 是许多越南手游工作室熟悉的选择；商用前应仔细阅读价格条款。",
+      "highlights": [
+        "移动端",
+        "AR/VR",
+        "C#"
+      ],
+      "specs": [
+        {
+          "label": "Personal 门槛",
+          "value": "收入及融资不超过 20 万美元"
+        },
+        {
+          "label": "语言",
+          "value": "C#"
+        }
+      ],
+      "economicImpact": "庞大生态让越南工作室更易招聘和获取资源。",
+      "pros": [
+        "资源商店丰富",
+        "可导出至绝大多数平台"
+      ],
+      "considerations": [
+        "价格政策变动曾引发争议",
+        "Pro 对小工作室较贵"
+      ],
+      "industries": [
+        "游戏",
+        "AR/VR",
+        "仿真"
+      ],
+      "relatedVneLabel": ""
+    },
+    "unreal-engine-5": {
+      "title": "Unreal Engine 5（Epic 高保真游戏引擎）",
+      "originCountry": "美国",
+      "priceNote": "收入 100 万美元以内免费；游戏超出 100 万美元部分支付 5% 分成；非游戏用途年收入超 100 万美元时每席位每年 1850 美元；教育免费（2026年12月10日核对）",
+      "shortDesc": "具备 Nanite、Lumen 的写实引擎，用于 3A 游戏、虚拟制片、建筑和仿真。",
+      "tldr": "Unreal Engine 5 适合高画质项目；注册用户可获取源码，收入低于 100 万美元免费。",
+      "highlights": [
+        "Nanite",
+        "Lumen",
+        "提供源码"
+      ],
+      "specs": [
+        {
+          "label": "游戏分成",
+          "value": "超出 100 万美元部分 5%（Epic 商店销售免分成）"
+        },
+        {
+          "label": "语言",
+          "value": "C++、Blueprint"
+        }
+      ],
+      "economicImpact": "帮助越南游戏、影视和建筑团队制作国际水准的视觉内容。",
+      "pros": [
+        "顶级画质",
+        "收入较低时免费"
+      ],
+      "considerations": [
+        "需要高配置电脑",
+        "学习难度高于 Godot、Unity"
+      ],
+      "industries": [
+        "游戏",
+        "影视",
+        "建筑"
+      ],
+      "relatedVneLabel": ""
+    },
+    "blender-open-source-3d": {
+      "title": "Blender（开源 3D 创作套件）",
+      "originCountry": "荷兰",
+      "priceNote": "免费，GNU GPL 开源（GitHub 镜像约 2.33 万星标，2026年12月10日核对）",
+      "shortDesc": "免费的 3D 建模、动画、渲染、视频剪辑和特效套件，支持 Windows、macOS、Linux。",
+      "tldr": "Blender 从学生到专业工作室都广泛使用，是商业 3D 软件的免费替代品。",
+      "highlights": [
+        "GPL",
+        "Cycles、Eevee",
+        "3D 创作"
+      ],
+      "specs": [
+        {
+          "label": "许可",
+          "value": "GNU GPL"
+        },
+        {
+          "label": "渲染器",
+          "value": "Cycles、Eevee"
+        }
+      ],
+      "economicImpact": "降低越南学校和工作室的 3D 软件授权成本。",
+      "pros": [
+        "永久免费",
+        "教程社区庞大"
+      ],
+      "considerations": [
+        "界面需要时间熟悉",
+        "部分大型工作室流程仍用商业软件"
+      ],
+      "industries": [
+        "游戏",
+        "动画",
+        "广告"
+      ],
+      "relatedVneLabel": ""
+    },
+    "bevy-rust-game-engine": {
+      "title": "Bevy（Rust 游戏引擎）",
+      "originCountry": "国际（社区）",
+      "priceNote": "免费，MIT/Apache-2.0 开源（约 50.3k GitHub 星标，2026年12月10日核对）",
+      "shortDesc": "用 Rust 编写的开源 ECS 数据驱动游戏引擎，追求高性能和内存安全。",
+      "tldr": "Bevy 发展迅速但尚无 1.0 版，适合想用 Rust 做游戏和仿真的开发者。",
+      "highlights": [
+        "Rust",
+        "ECS",
+        "MIT/Apache"
+      ],
+      "specs": [
+        {
+          "label": "许可",
+          "value": "MIT 或 Apache-2.0"
+        },
+        {
+          "label": "阶段",
+          "value": "尚未 1.0，API 仍在变化"
+        }
+      ],
+      "economicImpact": "为越南开发者在游戏和仿真中使用 Rust 开辟道路。",
+      "pros": [
+        "高性能、内存安全",
+        "社区活跃"
+      ],
+      "considerations": [
+        "尚无完整可视化编辑器",
+        "版本间 API 变化"
+      ],
+      "industries": [
+        "游戏",
+        "仿真",
+        "科研"
       ],
       "relatedVneLabel": ""
     }

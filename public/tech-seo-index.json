@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-10T08:25:06.282Z",
-  "count": 314,
+  "generatedAt": "2026-12-10T08:42:04.482Z",
+  "count": 330,
   "marketplace_faqs": [
     {
       "q": "Sàn Công nghệ VNEconomics có bán hàng trực tiếp hay thu phí trung gian không?",
@@ -10901,6 +10901,550 @@
         {
           "label": "Điểm Euro NCAP",
           "value": "Người lớn 76%, trẻ em 89%, người đi đường 77%, hỗ trợ an toàn 79%"
+        }
+      ]
+    },
+    {
+      "slug": "earable-frenz-brainband",
+      "division": "hardware",
+      "categorySlug": "medtech-wearables",
+      "titleVi": "FRENZ Brainband (Băng đeo đầu đo sóng não hỗ trợ giấc ngủ, sản xuất tại Việt Nam)",
+      "titleEn": "FRENZ Brainband (EEG Sleep & Focus Headband, Made in Vietnam)",
+      "vendor": "Earable Neuroscience",
+      "releaseYear": "2022–2026",
+      "priceNoteVi": "Khoảng 490–680 USD tùy thời điểm theo báo chí (2024–2025); chưa xác minh trên trang hãng (kiểm tra 10/12/2026)",
+      "shortDescVi": "Băng đeo đầu đo điện não (EEG) kèm loa dẫn truyền xương, phát âm thanh cá nhân hóa giúp dễ ngủ, thư giãn và tập trung.",
+      "tldrVi": "FRENZ do TS. Tam Vu (người Việt) sáng lập, từng được sản xuất tại Việt Nam (2022), nhận CES Innovation Awards 2023, 2024 và Red Dot 2023.",
+      "economicImpactVi": "Là ví dụ thiết bị công nghệ sâu được thiết kế và sản xuất với đội ngũ Việt Nam cho thị trường toàn cầu.",
+      "prosVi": [
+        "Nhiều giải thưởng thiết kế và đổi mới",
+        "Theo dõi giấc ngủ không cần điện cực dán"
+      ],
+      "considerationsVi": [
+        "Giá cao so với vòng đeo theo dõi giấc ngủ phổ thông",
+        "Hiệu quả cải thiện giấc ngủ tùy từng người"
+      ],
+      "referenceUrl": "https://www.red-dot.org/project/frenztm-brainband-64944",
+      "referenceDomain": "red-dot.org",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nhận quốc tế",
+          "value": "CES Innovation Awards 2023 (Wearable), 2024 (Aging Tech); Red Dot Product Design 2023"
+        },
+        {
+          "label": "Loại thiết bị",
+          "value": "Thiết bị chăm sóc sức khỏe (wellness), không phải thiết bị y tế"
+        }
+      ]
+    },
+    {
+      "slug": "vinai-interiorsense-drunksense",
+      "division": "hardware",
+      "categorySlug": "ev-smart-mobility",
+      "titleVi": "VinAI InteriorSense & DrunkSense (AI giám sát tài xế và phát hiện say rượu trong xe)",
+      "titleEn": "VinAI InteriorSense & DrunkSense (In-Cabin Driver Monitoring & Drunk Detection AI)",
+      "vendor": "VinAI",
+      "releaseYear": "2023–2026",
+      "priceNoteVi": "Liên hệ hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Bộ giải pháp AI trong khoang lái: giám sát buồn ngủ, mất tập trung và phát hiện dấu hiệu say rượu thụ động bằng camera, không cần máy thổi nồng độ cồn.",
+      "tldrVi": "VinAI cho biết DrunkSense đạt độ nhạy 85% và nhận giải 2025 Artificial Intelligence Excellence Award (theo Bizhub); hệ thống DMS của VinAI vào vòng giải Vàng Asia-Pacific Stevie 2025.",
+      "economicImpactVi": "Hỗ trợ hãng xe đáp ứng yêu cầu giám sát tài xế ngày càng chặt tại châu Âu và nhiều thị trường khác.",
+      "prosVi": [
+        "Chạy trên camera trong xe sẵn có",
+        "Thuộc bộ Smart Mobility của VinAI"
+      ],
+      "considerationsVi": [
+        "Bán cho hãng xe (B2B), không bán lẻ",
+        "Phát hiện say rượu bằng hình ảnh chưa thay thế kiểm tra pháp lý"
+      ],
+      "referenceUrl": "https://www.vinai.io/",
+      "referenceDomain": "vinai.io",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nhận quốc tế",
+          "value": "2025 Artificial Intelligence Excellence Award (DrunkSense, theo báo chí); Asia-Pacific Stevie 2025"
+        },
+        {
+          "label": "Độ nhạy (theo hãng)",
+          "value": "DrunkSense khoảng 85%"
+        }
+      ]
+    },
+    {
+      "slug": "vinfast-vf7-electric-suv",
+      "division": "hardware",
+      "categorySlug": "ev-smart-mobility",
+      "titleVi": "VinFast VF 7 (SUV điện 5 sao Bharat NCAP)",
+      "titleEn": "VinFast VF 7 (5-Star Bharat NCAP Electric SUV)",
+      "vendor": "VinFast",
+      "releaseYear": "2024–2026",
+      "priceNoteVi": "Giá thay đổi theo thị trường, phiên bản và khuyến mãi; xem vinfastauto.com hoặc đại lý (chưa xác minh, kiểm tra 10/12/2026)",
+      "shortDescVi": "SUV điện cỡ C thiết kế thể thao, có bản một và hai mô-tơ, bán tại Việt Nam, Ấn Độ và một số thị trường châu Á.",
+      "tldrVi": "VF 7 và VF 6 cùng đạt 5 sao Bharat NCAP (Ấn Độ) công bố 01/2026; VF 7 đạt 28,54/32 điểm bảo vệ người lớn và 45,25/49 điểm bảo vệ trẻ em.",
+      "economicImpactVi": "Mở rộng thị trường xuất khẩu ô tô điện Việt Nam sang Ấn Độ, thị trường xe lớn thứ ba thế giới.",
+      "prosVi": [
+        "Kết quả an toàn độc lập tại Ấn Độ",
+        "Thiết kế khác biệt"
+      ],
+      "considerationsVi": [
+        "Giá và chính sách pin thay đổi theo thị trường",
+        "Mạng lưới dịch vụ ngoài Việt Nam còn đang mở rộng"
+      ],
+      "referenceUrl": "https://www.autocarpro.in/news/vinfast-vf-6-and-vf-7-receive-5-star-bharat-ncap-safety-rating-130695",
+      "referenceDomain": "autocarpro.in",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nhận quốc tế",
+          "value": "Bharat NCAP 5 sao (01/2026): VF 7 người lớn 28,54/32, trẻ em 45,25/49; VF 6 27,13/32 và 44,41/49"
+        },
+        {
+          "label": "Mẫu cùng dòng",
+          "value": "VF 6 (cũng đạt 5 sao Bharat NCAP)"
+        }
+      ]
+    },
+    {
+      "slug": "vinmotion-humanoid-robot",
+      "division": "hardware",
+      "categorySlug": "robot-automation",
+      "titleVi": "VinMotion (Robot hình người của Vingroup)",
+      "titleEn": "VinMotion (Vingroup Humanoid Robots)",
+      "vendor": "VinMotion (Vingroup)",
+      "releaseYear": "2025–2026",
+      "priceNoteVi": "Liên hệ hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Robot hình người đa năng do VinMotion phát triển, hướng tới nhà máy, kho hàng, lễ tân và môi trường nguy hiểm.",
+      "tldrVi": "VinMotion ra mắt robot nhảy đồng diễn 08/2025, chỉ 7 tháng sau khi thành lập; báo chí đưa tin robot được trình diễn tại CES 2026 (Las Vegas).",
+      "economicImpactVi": "Đưa Việt Nam vào cuộc đua robot hình người, giảm phụ thuộc lao động cho việc nặng nhọc, nguy hiểm.",
+      "prosVi": [
+        "Tập đoàn lớn đầu tư dài hạn",
+        "Có sẵn nhà máy để thử nghiệm thực tế"
+      ],
+      "considerationsVi": [
+        "Còn ở giai đoạn đầu, thông số chưa công bố đầy đủ",
+        "Chưa bán thương mại rộng rãi"
+      ],
+      "referenceUrl": "https://e.vnexpress.net/news/tech/vietnam-innovation/vietnam-s-vinmotion-unveils-dancing-humanoid-robots-just-7-months-after-founding-4926410.html",
+      "referenceDomain": "vnexpress.net",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nhận quốc tế",
+          "value": "Trình diễn tại CES 2026 (theo báo chí Việt Nam)"
+        },
+        {
+          "label": "Ứng dụng dự kiến",
+          "value": "Nhà máy VinFast, kho vận, lễ tân, môi trường độc hại"
+        }
+      ]
+    },
+    {
+      "slug": "fpt-semiconductor-pmic-chip",
+      "division": "hardware",
+      "categorySlug": "iot-satellite-connectivity",
+      "titleVi": "FPT Semiconductor PMIC (Chip quản lý nguồn do Việt Nam thiết kế, xuất khẩu Nhật Bản)",
+      "titleEn": "FPT Semiconductor PMIC (Vietnam-Designed Power Management Chips Exported to Japan)",
+      "vendor": "FPT Semiconductor",
+      "releaseYear": "2023–2026",
+      "priceNoteVi": "Liên hệ hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "Chip quản lý nguồn (PMIC) và vi mạch do FPT thiết kế, dùng trong máy in đa chức năng hiệu năng cao cho doanh nghiệp.",
+      "tldrVi": "Ngày 30/12/2025, FPT xuất lô chip thương mại đầu tiên cho một hãng điện tử hàng đầu Nhật Bản qua nhà phân phối Restar, đơn vị dự kiến phân phối tới 10 triệu chip FPT trong 3 năm.",
+      "economicImpactVi": "Đánh dấu bước Việt Nam tham gia chuỗi cung ứng bán dẫn bằng sản phẩm thiết kế trong nước.",
+      "prosVi": [
+        "Có khách hàng Nhật Bản yêu cầu chất lượng cao",
+        "Đội ngũ thiết kế vi mạch trong nước"
+      ],
+      "considerationsVi": [
+        "Bán cho nhà sản xuất (B2B), không bán lẻ",
+        "Khách hàng và số lượng cụ thể chưa công bố"
+      ],
+      "referenceUrl": "https://fpt.com/en/news/fpt-exports-the-first-commercial-chip-shipment-to-a-leading-japanese-electronics-company",
+      "referenceDomain": "fpt.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nhận quốc tế",
+          "value": "Lô chip thương mại đầu tiên xuất sang Nhật Bản (30/12/2025); kế hoạch 10 triệu chip qua Restar"
+        },
+        {
+          "label": "Ứng dụng",
+          "value": "Máy in đa chức năng doanh nghiệp"
+        }
+      ]
+    },
+    {
+      "slug": "viettel-vdsp-tessel-ai",
+      "division": "solution",
+      "categorySlug": "generative-ai-agents",
+      "titleVi": "Viettel vDSP & TESSEL.AI (Nền tảng khoa học dữ liệu và giải pháp AI chuyên ngành)",
+      "titleEn": "Viettel vDSP & TESSEL.AI (Data Science Platform and Domain-Specific AI)",
+      "vendor": "Viettel Solutions",
+      "releaseYear": "2023–2026",
+      "priceNoteVi": "Liên hệ hãng để báo giá (kiểm tra 10/12/2026)",
+      "shortDescVi": "vDSP là nền tảng khoa học dữ liệu và học máy cho doanh nghiệp; TESSEL.AI là giải pháp AI theo lĩnh vực của Viettel Solutions.",
+      "tldrVi": "Tại Globee Awards for Technology 2026, TESSEL.AI đạt giải Vàng hạng mục giải pháp AI chuyên ngành, vDSP và Viettel ITS cũng được vinh danh \"Best of Category\".",
+      "economicImpactVi": "Giúp cơ quan và doanh nghiệp Việt triển khai AI trên hạ tầng trong nước.",
+      "prosVi": [
+        "Dữ liệu lưu trong nước",
+        "Hiểu nghiệp vụ khu vực công"
+      ],
+      "considerationsVi": [
+        "Thông tin kỹ thuật công khai còn ít",
+        "Giá không công khai"
+      ],
+      "referenceUrl": "https://www.vietnamplus.vn/3-giai-phap-ai-cua-viettel-duoc-vinh-danh-tai-giai-thuong-cong-nghe-quoc-te-post1121423.vnp",
+      "referenceDomain": "vietnamplus.vn",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nhận quốc tế",
+          "value": "Globee Awards for Technology 2026: TESSEL.AI Vàng (Best Domain-Specific AI Solution); vDSP, Viettel ITS Best of Category"
+        },
+        {
+          "label": "Ghi chú",
+          "value": "Globee là giải thưởng doanh nghiệp tự đăng ký tham dự"
+        }
+      ]
+    },
+    {
+      "slug": "kobiton-mobile-testing",
+      "division": "solution",
+      "categorySlug": "ai-dev-tools",
+      "titleVi": "Kobiton (Nền tảng kiểm thử ứng dụng di động trên thiết bị thật)",
+      "titleEn": "Kobiton (Real-Device Mobile App Testing Platform)",
+      "vendor": "Kobiton",
+      "releaseYear": "2016–2026",
+      "priceNoteVi": "Có dùng thử; giá gói chưa xác minh, xem kobiton.com (kiểm tra 10/12/2026)",
+      "shortDescVi": "Nền tảng kiểm thử thủ công và tự động ứng dụng iOS, Android trên thiết bị thật qua đám mây hoặc tại chỗ, có AI hỗ trợ tạo kịch bản.",
+      "tldrVi": "Kobiton do KMS Technology phát triển tại TP.HCM từ 2016, văn phòng ở TP.HCM và Atlanta; năm 2020 mua lại Mobile Labs (Mỹ), năm 2021 gọi vốn 12 triệu USD từ quỹ Mỹ.",
+      "economicImpactVi": "Giúp đội phát triển ứng dụng di động kiểm thử trên nhiều dòng máy mà không phải tự mua thiết bị.",
+      "prosVi": [
+        "Hỗ trợ triển khai tại chỗ cho ngân hàng",
+        "Tương thích Appium, Selenium"
+      ],
+      "considerationsVi": [
+        "Số liệu quy mô công khai đã cũ",
+        "Giá không công khai đầy đủ"
+      ],
+      "referenceUrl": "https://kobiton.com/",
+      "referenceDomain": "kobiton.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nhận quốc tế",
+          "value": "Startup Việt mua lại Mobile Labs (Mỹ) năm 2020; có mặt trên Gartner Peer Insights mảng kiểm thử AI"
+        },
+        {
+          "label": "Quy mô (2020–2021)",
+          "value": "Hơn 50.000–60.000 lập trình viên sử dụng"
+        }
+      ]
+    },
+    {
+      "slug": "lumi-smart-home-vietnam",
+      "division": "hardware",
+      "categorySlug": "smart-home",
+      "titleVi": "Lumi Smart Home (Nhà thông minh Việt Nam, xuất khẩu nhiều nước)",
+      "titleEn": "Lumi Smart Home (Vietnamese Smart Home, Exported Abroad)",
+      "vendor": "Lumi Việt Nam",
+      "releaseYear": "2012–2026",
+      "priceNoteVi": "Giá thiết bị và trọn gói chưa xác minh, liên hệ đại lý Lumi (kiểm tra 10/12/2026)",
+      "shortDescVi": "Hệ sinh thái nhà thông minh: công tắc cảm ứng, chiếu sáng, rèm, cảm biến, bộ điều khiển trung tâm, do Lumi thiết kế và sản xuất.",
+      "tldrVi": "Lumi là thành viên Liên minh Tiêu chuẩn Kết nối (CSA, đơn vị đứng sau Matter), có mặt tại 9 quốc gia, xuất khẩu sang Israel, Thái Lan, Ấn Độ, Li-băng; nhà máy IoT 6.000 m² tại Vĩnh Phúc.",
+      "economicImpactVi": "Tạo chuỗi giá trị IoT trong nước, thay thế một phần thiết bị nhập khẩu.",
+      "prosVi": [
+        "Thiết kế hợp nhà ở Việt Nam",
+        "Bảo hành, lắp đặt trong nước"
+      ],
+      "considerationsVi": [
+        "Hệ sinh thái đóng hơn so với thiết bị Matter phổ thông",
+        "Giá trọn gói không công khai"
+      ],
+      "referenceUrl": "https://lumi.vn/",
+      "referenceDomain": "lumi.vn",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nhận quốc tế",
+          "value": "Thành viên CSA; xuất khẩu Israel, Thái Lan, Ấn Độ, Li-băng"
+        },
+        {
+          "label": "Công suất nhà máy (2024)",
+          "value": "1 triệu thiết bị nhà thông minh, 500.000 thiết bị chiếu sáng mỗi năm"
+        }
+      ]
+    },
+    {
+      "slug": "ancient8-gaming-layer2",
+      "division": "solution",
+      "categorySlug": "distributed-ledger",
+      "titleVi": "Ancient8 (Blockchain Layer 2 cho game trên Ethereum)",
+      "titleEn": "Ancient8 (Ethereum Gaming Layer 2)",
+      "vendor": "Ancient8",
+      "releaseYear": "2021–2026",
+      "priceNoteVi": "Dùng mạng miễn phí; người dùng trả phí giao dịch theo mạng (kiểm tra 10/12/2026)",
+      "shortDescVi": "Mạng Layer 2 xây bằng OP Stack (thuộc Superchain của Optimism) dành cho game Web3, kèm công cụ cho nhà phát triển game.",
+      "tldrVi": "Ancient8 khởi đầu tại TP.HCM năm 2021, được Dragonfly, Pantera, Hashed, Coinbase Ventures đầu tư vòng hạt giống và nhận tài trợ từ quỹ quản trị Optimism (2024).",
+      "economicImpactVi": "Giúp studio game Việt và khu vực đưa game lên blockchain với chi phí giao dịch thấp.",
+      "prosVi": [
+        "Dùng công nghệ OP Stack phổ biến",
+        "Cộng đồng game thủ Đông Nam Á"
+      ],
+      "considerationsVi": [
+        "Tài sản crypto biến động mạnh",
+        "Hệ sinh thái game còn nhỏ"
+      ],
+      "referenceUrl": "https://ancient8.gg/",
+      "referenceDomain": "ancient8.gg",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nhận quốc tế",
+          "value": "Nhà đầu tư: Dragonfly, Pantera, Hashed, Coinbase Ventures; tài trợ Optimism Governance Fund"
+        },
+        {
+          "label": "Tổng vốn (theo hãng, 2024)",
+          "value": "Khoảng 10 triệu USD"
+        }
+      ]
+    },
+    {
+      "slug": "amanotes-magic-tiles-music-games",
+      "division": "solution",
+      "categorySlug": "gaming-digital-content",
+      "titleVi": "Amanotes (Nhà phát hành game âm nhạc, Magic Tiles 3)",
+      "titleEn": "Amanotes (Music Game Publisher, Magic Tiles 3)",
+      "vendor": "Amanotes",
+      "releaseYear": "2014–2026",
+      "priceNoteVi": "Game tải miễn phí, có quảng cáo và gói VIP; giá gói thay đổi theo cửa hàng (kiểm tra 10/12/2026)",
+      "shortDescVi": "Studio Việt chuyên game âm nhạc trên di động như Magic Tiles 3, Tiles Hop, Dancing Road, với sứ mệnh \"ai cũng có thể chơi nhạc\".",
+      "tldrVi": "Google giới thiệu Amanotes trong chương trình #WeArePlay (07/2025) với hơn 3 tỷ lượt tải, gọi Magic Tiles 3 là \"hit toàn cầu\".",
+      "economicImpactVi": "Cho thấy game Việt có thể đạt quy mô toàn cầu và thu ngoại tệ từ quảng cáo, đăng ký.",
+      "prosVi": [
+        "Lượng người chơi toàn cầu lớn",
+        "Kho bài hát có bản quyền"
+      ],
+      "considerationsVi": [
+        "Phụ thuộc quảng cáo và cửa hàng ứng dụng",
+        "Thể loại game cạnh tranh cao"
+      ],
+      "referenceUrl": "https://android-developers.googleblog.com/2025/07/weareplay-amanotes.html",
+      "referenceDomain": "googleblog.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nhận quốc tế",
+          "value": "Google #WeArePlay (07/2025): hơn 3 tỷ lượt tải"
+        },
+        {
+          "label": "Sáng lập",
+          "value": "Bill Vo (Võ Tân Long), Silver Nguyen"
+        }
+      ]
+    },
+    {
+      "slug": "axie-infinity-web3-game",
+      "division": "solution",
+      "categorySlug": "gaming-digital-content",
+      "titleVi": "Axie Infinity (Game Web3 của Sky Mavis)",
+      "titleEn": "Axie Infinity (Web3 Game by Sky Mavis)",
+      "vendor": "Sky Mavis",
+      "releaseYear": "2018–2026",
+      "priceNoteVi": "Có thể chơi miễn phí với nhân vật khởi đầu; vật phẩm NFT mua bán theo giá thị trường (kiểm tra 10/12/2026)",
+      "shortDescVi": "Game thú đấu thẻ bài nơi người chơi sở hữu nhân vật Axie dưới dạng NFT, chạy trên mạng Ronin.",
+      "tldrVi": "Axie Infinity là game đưa Sky Mavis (khởi nguồn TP.HCM) ra thế giới và là lý do ra đời mạng Ronin, được báo chí crypto quốc tế như The Block, Decrypt theo dõi.",
+      "economicImpactVi": "Là ví dụ sản phẩm số Việt có cộng đồng người chơi toàn cầu.",
+      "prosVi": [
+        "Thương hiệu game Web3 nổi tiếng",
+        "Có chế độ chơi miễn phí"
+      ],
+      "considerationsVi": [
+        "Đầu tư NFT có thể mất tiền",
+        "Lượng người chơi đã giảm nhiều so với đỉnh 2021"
+      ],
+      "referenceUrl": "https://axieinfinity.com/",
+      "referenceDomain": "axieinfinity.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Công nhận quốc tế",
+          "value": "Game Web3 tiêu biểu, được The Block, Decrypt đưa tin thường xuyên"
+        },
+        {
+          "label": "Rủi ro",
+          "value": "Giá NFT và token AXS, SLP biến động mạnh"
+        }
+      ]
+    },
+    {
+      "slug": "godot-open-source-game-engine",
+      "division": "solution",
+      "categorySlug": "gaming-digital-content",
+      "titleVi": "Godot Engine (Công cụ làm game mã nguồn mở)",
+      "titleEn": "Godot Engine (Open-Source Game Engine)",
+      "vendor": "Godot Foundation",
+      "releaseYear": "2014–2026",
+      "priceNoteVi": "Miễn phí, mã nguồn mở MIT (~121.9k sao GitHub, kiểm tra 10/12/2026)",
+      "shortDescVi": "Game engine 2D/3D miễn phí, nhẹ, dùng ngôn ngữ GDScript hoặc C#, xuất game ra PC, di động, web.",
+      "tldrVi": "Godot là game engine mã nguồn mở phổ biến nhất trên GitHub, không thu phí bản quyền hay phần trăm doanh thu.",
+      "economicImpactVi": "Giúp studio nhỏ và sinh viên Việt làm game không tốn chi phí bản quyền.",
+      "prosVi": [
+        "Hoàn toàn miễn phí, MIT",
+        "Nhẹ, mở nhanh trên máy yếu"
+      ],
+      "considerationsVi": [
+        "Đồ họa 3D cao cấp chưa bằng Unreal",
+        "Xuất lên máy console cần bên thứ ba"
+      ],
+      "referenceUrl": "https://github.com/godotengine/godot",
+      "referenceDomain": "github.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Giấy phép",
+          "value": "MIT"
+        },
+        {
+          "label": "Ngôn ngữ",
+          "value": "GDScript, C#, C++ (GDExtension)"
+        }
+      ]
+    },
+    {
+      "slug": "unity-6-game-engine",
+      "division": "solution",
+      "categorySlug": "gaming-digital-content",
+      "titleVi": "Unity 6 (Game engine đa nền tảng)",
+      "titleEn": "Unity 6 (Cross-Platform Game Engine)",
+      "vendor": "Unity Technologies",
+      "releaseYear": "2005–2026",
+      "priceNoteVi": "Personal miễn phí khi doanh thu và vốn dưới 200.000 USD; Pro 2.310 USD/seat/năm (hoặc 210 USD/tháng); Enterprise báo giá; Pro, Enterprise tăng 5% từ 12/01/2026 (kiểm tra 10/12/2026)",
+      "shortDescVi": "Game engine phổ biến cho game di động, 2D/3D, AR/VR, kèm dịch vụ quảng cáo, phân tích và DevOps.",
+      "tldrVi": "Unity là lựa chọn quen thuộc của nhiều studio game di động Việt Nam; nên đọc kỹ điều khoản giá trước khi dùng thương mại.",
+      "economicImpactVi": "Hệ sinh thái lớn giúp studio Việt tìm nhân lực và tài nguyên dễ hơn.",
+      "prosVi": [
+        "Kho tài nguyên Asset Store lớn",
+        "Xuất ra hầu hết nền tảng"
+      ],
+      "considerationsVi": [
+        "Chính sách giá từng thay đổi gây tranh cãi",
+        "Gói Pro đắt với studio nhỏ"
+      ],
+      "referenceUrl": "https://unity.com/",
+      "referenceDomain": "unity.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Ngưỡng Personal",
+          "value": "Doanh thu và vốn tới 200.000 USD"
+        },
+        {
+          "label": "Ngôn ngữ",
+          "value": "C#"
+        }
+      ]
+    },
+    {
+      "slug": "unreal-engine-5",
+      "division": "solution",
+      "categorySlug": "gaming-digital-content",
+      "titleVi": "Unreal Engine 5 (Game engine đồ họa cao cấp của Epic)",
+      "titleEn": "Unreal Engine 5 (Epic High-Fidelity Game Engine)",
+      "vendor": "Epic Games",
+      "releaseYear": "2022–2026",
+      "priceNoteVi": "Miễn phí tới 1 triệu USD doanh thu; game trả 5% doanh thu vượt 1 triệu USD; ngành khác 1.850 USD/seat/năm khi doanh thu trên 1 triệu USD; miễn phí cho giáo dục (kiểm tra 10/12/2026)",
+      "shortDescVi": "Game engine đồ họa chân thực với Nanite, Lumen, dùng cho game AAA, phim ảo, kiến trúc và mô phỏng.",
+      "tldrVi": "Unreal Engine 5 phù hợp dự án cần đồ họa cao; mã nguồn mở cho người dùng đăng ký và không thu phí dưới 1 triệu USD doanh thu.",
+      "economicImpactVi": "Giúp studio và đơn vị sản xuất phim, kiến trúc Việt làm nội dung chất lượng quốc tế.",
+      "prosVi": [
+        "Đồ họa hàng đầu",
+        "Miễn phí khi chưa có doanh thu lớn"
+      ],
+      "considerationsVi": [
+        "Đòi hỏi máy cấu hình cao",
+        "Học khó hơn Godot, Unity"
+      ],
+      "referenceUrl": "https://www.unrealengine.com/",
+      "referenceDomain": "unrealengine.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Phí bản quyền game",
+          "value": "5% doanh thu vượt 1 triệu USD (bán trên Epic Games Store miễn phí)"
+        },
+        {
+          "label": "Ngôn ngữ",
+          "value": "C++, Blueprint"
+        }
+      ]
+    },
+    {
+      "slug": "blender-open-source-3d",
+      "division": "solution",
+      "categorySlug": "gaming-digital-content",
+      "titleVi": "Blender (Phần mềm dựng 3D mã nguồn mở)",
+      "titleEn": "Blender (Open-Source 3D Creation Suite)",
+      "vendor": "Blender Foundation",
+      "releaseYear": "1998–2026",
+      "priceNoteVi": "Miễn phí, mã nguồn mở GNU GPL (bản sao trên GitHub ~23.3k sao, kiểm tra 10/12/2026)",
+      "shortDescVi": "Phần mềm dựng hình, tạo chuyển động, kết xuất, dựng phim và VFX 3D miễn phí, chạy trên Windows, macOS, Linux.",
+      "tldrVi": "Blender được dùng rộng rãi từ sinh viên đến studio chuyên nghiệp, là công cụ thay thế miễn phí cho phần mềm 3D thương mại.",
+      "economicImpactVi": "Giảm chi phí bản quyền phần mềm 3D cho trường học và studio Việt.",
+      "prosVi": [
+        "Miễn phí trọn đời",
+        "Cộng đồng hướng dẫn lớn"
+      ],
+      "considerationsVi": [
+        "Giao diện cần thời gian làm quen",
+        "Một số quy trình studio lớn vẫn dùng phần mềm thương mại"
+      ],
+      "referenceUrl": "https://www.blender.org/",
+      "referenceDomain": "blender.org",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Giấy phép",
+          "value": "GNU GPL"
+        },
+        {
+          "label": "Bộ kết xuất",
+          "value": "Cycles, Eevee"
+        }
+      ]
+    },
+    {
+      "slug": "bevy-rust-game-engine",
+      "division": "solution",
+      "categorySlug": "gaming-digital-content",
+      "titleVi": "Bevy (Game engine viết bằng Rust)",
+      "titleEn": "Bevy (Rust Game Engine)",
+      "vendor": "Bevy Foundation",
+      "releaseYear": "2020–2026",
+      "priceNoteVi": "Miễn phí, mã nguồn mở MIT/Apache-2.0 (~50.3k sao GitHub, kiểm tra 10/12/2026)",
+      "shortDescVi": "Game engine mã nguồn mở theo kiến trúc ECS, viết bằng Rust, hướng tới hiệu năng cao và mã an toàn bộ nhớ.",
+      "tldrVi": "Bevy đang phát triển nhanh và chưa có bản 1.0, hợp với lập trình viên muốn thử Rust cho game và mô phỏng.",
+      "economicImpactVi": "Mở hướng cho lập trình viên Việt dùng Rust trong game và mô phỏng.",
+      "prosVi": [
+        "Hiệu năng cao, an toàn bộ nhớ",
+        "Cộng đồng năng động"
+      ],
+      "considerationsVi": [
+        "Chưa có trình biên tập trực quan hoàn chỉnh",
+        "API thay đổi giữa các phiên bản"
+      ],
+      "referenceUrl": "https://github.com/bevyengine/bevy",
+      "referenceDomain": "github.com",
+      "docsUrl": null,
+      "specs": [
+        {
+          "label": "Giấy phép",
+          "value": "MIT hoặc Apache-2.0"
+        },
+        {
+          "label": "Giai đoạn",
+          "value": "Chưa có bản 1.0, API còn thay đổi"
         }
       ]
     }

@@ -25,7 +25,8 @@ export type TechCategorySlug =
   | 'ev-smart-mobility'
   | 'smart-home'
   | 'agritech-traceability'
-  | 'collaboration-productivity';
+  | 'collaboration-productivity'
+  | 'gaming-digital-content';
 
 export type TechMaturity = 'mass' | 'enterprise' | 'frontier';
 export type TechCostModel = 'consumer_hardware' | 'open_source' | 'cloud_payg' | 'enterprise_saas';
@@ -231,7 +232,7 @@ export const TECH_CATEGORIES: TechCategoryMeta[] = [
     conceptSummaryEn:
       'Smart-home hubs, lighting and controllers built on Matter, Thread and Zigbee, favouring local automations and energy savings.',
   },
-  // SOLUTIONS (14)
+  // SOLUTIONS (15)
   {
     slug: 'distributed-ledger',
     division: 'solution',
@@ -399,6 +400,18 @@ export const TECH_CATEGORIES: TechCategoryMeta[] = [
       'Không gian làm việc số, nhắn tin nhóm, họp trực tuyến, quản lý tài liệu và lưu trữ đám mây (gồm cả bản tự triển khai mã nguồn mở) giúp đội ngũ phối hợp hiệu quả hơn.',
     conceptSummaryEn:
       'Digital workspaces, team messaging, video meetings, document management and cloud storage (including self-hosted open-source options) that help teams work together.',
+  },
+  {
+    slug: 'gaming-digital-content',
+    division: 'solution',
+    nameVi: 'Game & Nội dung số',
+    nameEn: 'Gaming & Digital Content',
+    iconKey: 'gamepad',
+    accentColor: '#9333EA',
+    conceptSummaryVi:
+      'Công cụ làm game (game engine), phần mềm dựng 3D và các sản phẩm game, nội dung số Việt Nam có người dùng toàn cầu.',
+    conceptSummaryEn:
+      'Game engines, 3D creation software and Vietnamese games and digital content products with a global audience.',
   },
 ];
 

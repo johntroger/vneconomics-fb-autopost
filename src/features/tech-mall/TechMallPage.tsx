@@ -38,6 +38,7 @@ import {
   Sparkles,
   Sprout,
   Users,
+  Gamepad2,
   Star,
   Store,
   Trash2,
@@ -144,6 +145,8 @@ function renderCategoryIcon(iconKey: string, className = 'w-4 h-4'): React.React
       return <Sprout className={className} />;
     case 'users':
       return <Users className={className} />;
+    case 'gamepad':
+      return <Gamepad2 className={className} />;
     default:
       return <Layers className={className} />;
   }
