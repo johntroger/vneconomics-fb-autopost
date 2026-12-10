@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T12:30:28.742Z",
+  "generated_at": "2026-12-10T02:44:01.599Z",
   "marketplace_faqs": [
     {
       "q": "AI Agent Skill (SKILL.md) là gì và khác gì prompt thông thường?",
@@ -4922,6 +4922,1581 @@
         {
           "q": "VNEconomics đã kiểm thử Claude Trading Skills chưa?",
           "a": "Chưa. Thông tin trên trang tóm tắt theo README của repo agiprolabs/claude-trading-skills và số liệu GitHub ngày 09/12/2026. Hãy đọc README gốc trước khi cài."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "ai-business-skills-vn",
+      "title": "AI Business Skills: 138 skill marketing song ngữ Việt – Anh",
+      "categoryName": "Digital Marketing & SEO/GEO",
+      "shortDesc": "138 skill marketing song ngữ (69 cho thị trường Việt Nam, 69 cho thị trường quốc tế): kế hoạch marketing, quảng cáo, kịch bản video, lịch nội dung, Shopee, TikTok Shop, Lazada.",
+      "tldrAnswer": "AI Business Skills (minhnv0807/ai-business-skills) là repo mã nguồn mở trên GitHub với 737 sao (tính đến 10/12/2026), giấy phép MIT. 138 skill marketing song ngữ (69 cho thị trường Việt Nam, 69 cho thị trường quốc tế): kế hoạch marketing, quảng cáo, kịch bản video, lịch nội dung, Shopee, TikTok Shop, Lazada.",
+      "summary": "README ghi bộ skill \"làm cho Việt Nam trước\"; mỗi skill dạy AI một việc marketing từ đầu đến cuối và xuất ra tài liệu hoàn chỉnh.",
+      "authorOrg": "minhnv0807",
+      "sourceRepo": "minhnv0807/ai-business-skills",
+      "sourceUrl": "https://github.com/minhnv0807/ai-business-skills",
+      "githubStars": "737",
+      "githubStarsAsOf": "10/12/2026",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "claude.ai",
+        "Codex",
+        "Cursor",
+        "Antigravity",
+        "Windsurf",
+        "OpenCode",
+        "GitHub Copilot"
+      ],
+      "useCases": [
+        "Lập kế hoạch marketing có KPI, ngân sách, lịch tuần cho doanh nghiệp nhỏ.",
+        "Viết nhiều biến thể quảng cáo Facebook theo mức độ nhận biết khách hàng.",
+        "Vận hành gian hàng Shopee, TikTok Shop, Lazada."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+        "Đọc README của repo `minhnv0807/ai-business-skills` để chọn cách cài phù hợp với agent bạn đang dùng.",
+        "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+        "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+      ],
+      "faqs": [
+        {
+          "q": "AI Business Skills dùng giấy phép gì, có được dùng thương mại không?",
+          "a": "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+        },
+        {
+          "q": "VNEconomics đã kiểm thử AI Business Skills chưa?",
+          "a": "Chưa. Thông tin trên trang tóm tắt theo README của repo minhnv0807/ai-business-skills và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "humanizer-tieng-viet-supergrads",
+      "title": "Humanizer Tiếng Việt (SuperGrads): Sửa văn AI cho giáo viên",
+      "categoryName": "Khóa luận & Giảng dạy ĐH",
+      "shortDesc": "Sửa văn tiếng Việt do AI viết cho tự nhiên mà giữ nguyên nội dung: giáo án, bài văn mẫu, nhận xét học sinh, báo cáo, bài đăng mạng xã hội.",
+      "tldrAnswer": "Humanizer Tiếng Việt (SuperGrads) (SuperGrads/claude-skill) là repo mã nguồn mở trên GitHub với 42 sao (tính đến 10/12/2026), giấy phép MIT. Sửa văn tiếng Việt do AI viết cho tự nhiên mà giữ nguyên nội dung: giáo án, bài văn mẫu, nhận xét học sinh, báo cáo, bài đăng mạng xã hội.",
+      "summary": "Bản 2.0 có 42 dấu hiệu văn AI tiếng Việt chia 6 nhóm, mỗi dấu hiệu có ví dụ trước và sau theo README.",
+      "authorOrg": "SuperGrads",
+      "sourceRepo": "SuperGrads/claude-skill",
+      "sourceUrl": "https://github.com/SuperGrads/claude-skill",
+      "githubStars": "42",
+      "githubStarsAsOf": "10/12/2026",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "claude.ai",
+        "Antigravity"
+      ],
+      "useCases": [
+        "Giáo viên chuốt giáo án, nhận xét học sinh do AI soạn.",
+        "Sửa bài văn mẫu cho bớt khuôn sáo.",
+        "Chuốt bài đăng fanpage trường, khoa."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+        "Đọc README của repo `SuperGrads/claude-skill` để chọn cách cài phù hợp với agent bạn đang dùng.",
+        "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+        "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+      ],
+      "faqs": [
+        {
+          "q": "Humanizer Tiếng Việt (SuperGrads) dùng giấy phép gì, có được dùng thương mại không?",
+          "a": "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+        },
+        {
+          "q": "VNEconomics đã kiểm thử Humanizer Tiếng Việt (SuperGrads) chưa?",
+          "a": "Chưa. Thông tin trên trang tóm tắt theo README của repo SuperGrads/claude-skill và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "vietnamizer-finolabs",
+      "title": "Vietnamizer: Biên tập văn AI thành văn người, giữ giọng riêng",
+      "categoryName": "Nghề nghiệp, Sáng tạo & Năng suất",
+      "shortDesc": "Biên tập bản nháp AI và bản dịch thô tiếng Việt, nhận diện lỗi theo pattern, giữ ngữ nghĩa; có thể học giọng của bạn hoặc thương hiệu.",
+      "tldrAnswer": "Vietnamizer (finolabs/vietnamizer) là repo mã nguồn mở trên GitHub với 17 sao (tính đến 10/12/2026), giấy phép MIT. Biên tập bản nháp AI và bản dịch thô tiếng Việt, nhận diện lỗi theo pattern, giữ ngữ nghĩa; có thể học giọng của bạn hoặc thương hiệu.",
+      "summary": "Tác giả viết riêng cho tiếng Việt, không dịch từ skill tiếng Anh; mặc định giữ giọng bài và chỉ sửa chỗ có lỗi theo README.",
+      "authorOrg": "Finolabs",
+      "sourceRepo": "finolabs/vietnamizer",
+      "sourceUrl": "https://github.com/finolabs/vietnamizer",
+      "githubStars": "17",
+      "githubStarsAsOf": "10/12/2026",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Codex",
+        "Antigravity"
+      ],
+      "useCases": [
+        "Chuốt bài viết thương hiệu theo giọng văn riêng.",
+        "Sửa bản dịch thô sang tiếng Việt tự nhiên.",
+        "Giữ giọng văn nhất quán cho nhiều người viết."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+        "Đọc README của repo `finolabs/vietnamizer` để chọn cách cài phù hợp với agent bạn đang dùng.",
+        "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+        "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+      ],
+      "faqs": [
+        {
+          "q": "Vietnamizer dùng giấy phép gì, có được dùng thương mại không?",
+          "a": "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+        },
+        {
+          "q": "VNEconomics đã kiểm thử Vietnamizer chưa?",
+          "a": "Chưa. Thông tin trên trang tóm tắt theo README của repo finolabs/vietnamizer và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "content-agent-kit-vn",
+      "title": "Content Agent Kit: Trợ lý làm nội dung bằng tiếng Việt",
+      "categoryName": "Digital Marketing & SEO/GEO",
+      "shortDesc": "Nói với AI bằng tiếng Việt để tìm chủ đề hot, soi đối thủ, viết bài, dựng video 9:16, chạy quảng cáo Facebook và học marketing từ 8 thương hiệu.",
+      "tldrAnswer": "Content Agent Kit (XuHo-IT/Content-Agent-Kit) là repo mã nguồn mở trên GitHub với 11 sao (tính đến 10/12/2026), giấy phép MIT. Nói với AI bằng tiếng Việt để tìm chủ đề hot, soi đối thủ, viết bài, dựng video 9:16, chạy quảng cáo Facebook và học marketing từ 8 thương hiệu.",
+      "summary": "README tiếng Việt ghi không cần biết lập trình hay dựng phim, phần lớn tính năng miễn phí.",
+      "authorOrg": "XuHo-IT",
+      "sourceRepo": "XuHo-IT/Content-Agent-Kit",
+      "sourceUrl": "https://github.com/XuHo-IT/Content-Agent-Kit",
+      "githubStars": "11",
+      "githubStarsAsOf": "10/12/2026",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Antigravity"
+      ],
+      "useCases": [
+        "Làm video ngắn 9:16 cho fanpage, TikTok.",
+        "Tìm chủ đề đang hot và phân tích đối thủ.",
+        "Sinh viên học quy trình làm nội dung trọn gói."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+        "Đọc README của repo `XuHo-IT/Content-Agent-Kit` để chọn cách cài phù hợp với agent bạn đang dùng.",
+        "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+        "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+      ],
+      "faqs": [
+        {
+          "q": "Content Agent Kit dùng giấy phép gì, có được dùng thương mại không?",
+          "a": "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+        },
+        {
+          "q": "VNEconomics đã kiểm thử Content Agent Kit chưa?",
+          "a": "Chưa. Thông tin trên trang tóm tắt theo README của repo XuHo-IT/Content-Agent-Kit và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "md2html",
+      "title": "md2html: Biến tài liệu Markdown thành trang web dễ đọc",
+      "categoryName": "Nghề nghiệp, Sáng tạo & Năng suất",
+      "shortDesc": "Biến tài liệu Markdown dài (kế hoạch, spec, báo cáo, ghi chú) thành một trang HTML tự chứa có mục lục bên, sơ đồ Mermaid.",
+      "tldrAnswer": "md2html (haidang1810/md2html) là repo mã nguồn mở trên GitHub với 423 sao (tính đến 10/12/2026), giấy phép MIT. Biến tài liệu Markdown dài (kế hoạch, spec, báo cáo, ghi chú) thành một trang HTML tự chứa có mục lục bên, sơ đồ Mermaid.",
+      "summary": "Skill di động cho Claude Code, Codex, Antigravity theo README, giải quyết việc tài liệu AI viết quá dài khó đọc trong terminal.",
+      "authorOrg": "haidang1810",
+      "sourceRepo": "haidang1810/md2html",
+      "sourceUrl": "https://github.com/haidang1810/md2html",
+      "githubStars": "423",
+      "githubStarsAsOf": "10/12/2026",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Antigravity"
+      ],
+      "useCases": [
+        "Biến báo cáo AI viết thành trang web để gửi đồng nghiệp.",
+        "Trình bày đề cương, kế hoạch dự án đẹp hơn.",
+        "Chia sẻ ghi chú bài giảng dạng trang web."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+        "Đọc README của repo `haidang1810/md2html` để chọn cách cài phù hợp với agent bạn đang dùng.",
+        "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+        "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+      ],
+      "faqs": [
+        {
+          "q": "md2html dùng giấy phép gì, có được dùng thương mại không?",
+          "a": "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+        },
+        {
+          "q": "VNEconomics đã kiểm thử md2html chưa?",
+          "a": "Chưa. Thông tin trên trang tóm tắt theo README của repo haidang1810/md2html và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "paperjury",
+      "title": "PaperJury: Tự phản biện bài báo trước khi nộp",
+      "categoryName": "NCKH & Luận án Tiến sĩ (Q1)",
+      "shortDesc": "Skill phản biện bài báo trước khi nộp theo vòng: đánh giá, phán quyết, sửa, kiểm tra lại; sửa trực tiếp bản thảo LaTeX hoặc Markdown.",
+      "tldrAnswer": "PaperJury (Spark-To-Paper-Skills/paperjury) là repo mã nguồn mở trên GitHub với 1.245 sao (tính đến 10/12/2026), giấy phép MIT. Skill phản biện bài báo trước khi nộp theo vòng: đánh giá, phán quyết, sửa, kiểm tra lại; sửa trực tiếp bản thảo LaTeX hoặc Markdown.",
+      "summary": "Có bài báo trên arXiv mô tả phương pháp; README nhấn mạnh công cụ không thay phản biện thật và không được dùng để bịa kết quả.",
+      "authorOrg": "Spark-To-Paper",
+      "sourceRepo": "Spark-To-Paper-Skills/paperjury",
+      "sourceUrl": "https://github.com/Spark-To-Paper-Skills/paperjury",
+      "githubStars": "1,245",
+      "githubStarsAsOf": "10/12/2026",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Codex"
+      ],
+      "useCases": [
+        "Nghiên cứu sinh tự rà bản thảo trước khi gửi tạp chí.",
+        "Giảng viên hướng dẫn chỉ ra điểm yếu của bài trước khi nộp.",
+        "Kiểm tra lại sau khi sửa theo góp ý."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+        "Đọc README của repo `Spark-To-Paper-Skills/paperjury` để chọn cách cài phù hợp với agent bạn đang dùng.",
+        "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+        "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+      ],
+      "faqs": [
+        {
+          "q": "PaperJury dùng giấy phép gì, có được dùng thương mại không?",
+          "a": "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+        },
+        {
+          "q": "VNEconomics đã kiểm thử PaperJury chưa?",
+          "a": "Chưa. Thông tin trên trang tóm tắt theo README của repo Spark-To-Paper-Skills/paperjury và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": true
+    },
+    {
+      "slug": "academic-humanizer",
+      "title": "Academic Humanizer: Bỏ giọng AI trong bài báo và đề xuất tài trợ",
+      "categoryName": "NCKH & Luận án Tiến sĩ (Q1)",
+      "shortDesc": "Loại bỏ dấu hiệu văn AI trong bài báo và đề xuất tài trợ (NSF/NIH) mà vẫn giữ giọng học thuật.",
+      "tldrAnswer": "Academic Humanizer (AIScientists-Dev/academic-humanizer) là repo mã nguồn mở trên GitHub với 7.404 sao (tính đến 10/12/2026), giấy phép MIT (LICENSE file; GitHub shows NOASSERTION). Loại bỏ dấu hiệu văn AI trong bài báo và đề xuất tài trợ (NSF/NIH) mà vẫn giữ giọng học thuật.",
+      "summary": "Nhóm tác giả là người viết nhiều bài báo và đề xuất tài trợ; README mô tả vấn đề bản nháp AI dài dòng, chung chung.",
+      "authorOrg": "AIScientists-Dev",
+      "sourceRepo": "AIScientists-Dev/academic-humanizer",
+      "sourceUrl": "https://github.com/AIScientists-Dev/academic-humanizer",
+      "githubStars": "7,404",
+      "githubStarsAsOf": "10/12/2026",
+      "license": "MIT (LICENSE file; GitHub shows NOASSERTION)",
+      "compatibleAgents": [
+        "Codex"
+      ],
+      "useCases": [
+        "Chuốt bản thảo bài báo tiếng Anh viết với AI hỗ trợ.",
+        "Sửa đề xuất tài trợ cho súc tích, cụ thể hơn.",
+        "Dạy nghiên cứu sinh nhận ra văn mẫu AI."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+        "Đọc README của repo `AIScientists-Dev/academic-humanizer` để chọn cách cài phù hợp với agent bạn đang dùng.",
+        "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+        "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+      ],
+      "faqs": [
+        {
+          "q": "Academic Humanizer dùng giấy phép gì, có được dùng thương mại không?",
+          "a": "Repo dùng giấy phép MIT (LICENSE file; GitHub shows NOASSERTION), cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+        },
+        {
+          "q": "VNEconomics đã kiểm thử Academic Humanizer chưa?",
+          "a": "Chưa. Thông tin trên trang tóm tắt theo README của repo AIScientists-Dev/academic-humanizer và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": true
+    },
+    {
+      "slug": "codex-claude-academic-skills",
+      "title": "Academic Skills (zLanqing): Viết bài, tài liệu Office và tính toán khoa học",
+      "categoryName": "NCKH & Luận án Tiến sĩ (Q1)",
+      "shortDesc": "Ba bộ skill học thuật bổ trợ nhau: viết bài báo, tạo tài liệu Office học thuật và tính toán khoa học, dùng được trên Claude Code và Codex.",
+      "tldrAnswer": "Academic Skills (zLanqing) (zLanqing/codex-claude-academic-skills) là repo mã nguồn mở trên GitHub với 6.617 sao (tính đến 10/12/2026), giấy phép MIT. Ba bộ skill học thuật bổ trợ nhau: viết bài báo, tạo tài liệu Office học thuật và tính toán khoa học, dùng được trên Claude Code và Codex.",
+      "summary": "Thiết kế cho nhà nghiên cứu Trung Quốc theo README; ba skill có thể phối hợp trong cùng một nhiệm vụ.",
+      "authorOrg": "zLanqing",
+      "sourceRepo": "zLanqing/codex-claude-academic-skills",
+      "sourceUrl": "https://github.com/zLanqing/codex-claude-academic-skills",
+      "githubStars": "6,617",
+      "githubStarsAsOf": "10/12/2026",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Codex"
+      ],
+      "useCases": [
+        "Viết và chỉnh bài báo khoa học.",
+        "Tạo file Word, PowerPoint học thuật.",
+        "Chạy tính toán khoa học kèm báo cáo."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+        "Đọc README của repo `zLanqing/codex-claude-academic-skills` để chọn cách cài phù hợp với agent bạn đang dùng.",
+        "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+        "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+      ],
+      "faqs": [
+        {
+          "q": "Academic Skills (zLanqing) dùng giấy phép gì, có được dùng thương mại không?",
+          "a": "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+        },
+        {
+          "q": "VNEconomics đã kiểm thử Academic Skills (zLanqing) chưa?",
+          "a": "Chưa. Thông tin trên trang tóm tắt theo README của repo zLanqing/codex-claude-academic-skills và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": true
+    },
+    {
+      "slug": "deep-research-skills-weizhena",
+      "title": "Deep Research Skills: Nghiên cứu sâu có người duyệt từng bước",
+      "categoryName": "NCKH & Luận án Tiến sĩ (Q1)",
+      "shortDesc": "Quy trình nghiên cứu hai giai đoạn: lập dàn ý (mở rộng được) rồi điều tra sâu, có người duyệt ở từng bước.",
+      "tldrAnswer": "Deep Research Skills (Weizhena/Deep-Research-skills) là repo mã nguồn mở trên GitHub với 2.689 sao (tính đến 10/12/2026), giấy phép MIT. Quy trình nghiên cứu hai giai đoạn: lập dàn ý (mở rộng được) rồi điều tra sâu, có người duyệt ở từng bước.",
+      "summary": "Lấy cảm hứng từ bài báo RhinoInsight trên arXiv; hỗ trợ Claude Code, OpenCode, Codex theo README.",
+      "authorOrg": "Weizhena",
+      "sourceRepo": "Weizhena/Deep-Research-skills",
+      "sourceUrl": "https://github.com/Weizhena/Deep-Research-skills",
+      "githubStars": "2,689",
+      "githubStarsAsOf": "10/12/2026",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "OpenCode"
+      ],
+      "useCases": [
+        "Tổng quan nhanh một chủ đề nghiên cứu mới.",
+        "Chuẩn bị tư liệu cho bài giảng, báo cáo chuyên đề.",
+        "So sánh có hệ thống nhiều đối tượng (công ty, công nghệ)."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+        "Đọc README của repo `Weizhena/Deep-Research-skills` để chọn cách cài phù hợp với agent bạn đang dùng.",
+        "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+        "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+      ],
+      "faqs": [
+        {
+          "q": "Deep Research Skills dùng giấy phép gì, có được dùng thương mại không?",
+          "a": "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+        },
+        {
+          "q": "VNEconomics đã kiểm thử Deep Research Skills chưa?",
+          "a": "Chưa. Thông tin trên trang tóm tắt theo README của repo Weizhena/Deep-Research-skills và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": true
+    },
+    {
+      "slug": "qinyan-academic-skills",
+      "title": "Qinyan Academic Skills: 187 skill nghiên cứu, viết bài kiểu Nature",
+      "categoryName": "NCKH & Luận án Tiến sĩ (Q1)",
+      "shortDesc": "187 skill nghiên cứu học thuật qua 18 lĩnh vực, nổi bật là bộ viết bài kiểu Nature: viết, chuốt bản thảo, phản biện, hình xuất bản, thống kê.",
+      "tldrAnswer": "Qinyan Academic Skills (LeonChaoX/qinyan-academic-skills) là repo mã nguồn mở trên GitHub với 1.098 sao (tính đến 10/12/2026), giấy phép MIT. 187 skill nghiên cứu học thuật qua 18 lĩnh vực, nổi bật là bộ viết bài kiểu Nature: viết, chuốt bản thảo, phản biện, hình xuất bản, thống kê.",
+      "summary": "README đa ngôn ngữ, cho phép cài toàn bộ hoặc chỉ một skill, một nhóm theo nhu cầu.",
+      "authorOrg": "LeonChaoX",
+      "sourceRepo": "LeonChaoX/qinyan-academic-skills",
+      "sourceUrl": "https://github.com/LeonChaoX/qinyan-academic-skills",
+      "githubStars": "1,098",
+      "githubStarsAsOf": "10/12/2026",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Gemini CLI",
+        "OpenCode"
+      ],
+      "useCases": [
+        "Chuốt bản thảo theo phong cách tạp chí lớn.",
+        "Chuẩn bị hình và bảng đạt chuẩn xuất bản.",
+        "Mô phỏng phản biện trước khi nộp."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+        "Đọc README của repo `LeonChaoX/qinyan-academic-skills` để chọn cách cài phù hợp với agent bạn đang dùng.",
+        "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+        "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+      ],
+      "faqs": [
+        {
+          "q": "Qinyan Academic Skills dùng giấy phép gì, có được dùng thương mại không?",
+          "a": "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+        },
+        {
+          "q": "VNEconomics đã kiểm thử Qinyan Academic Skills chưa?",
+          "a": "Chưa. Thông tin trên trang tóm tắt theo README của repo LeonChaoX/qinyan-academic-skills và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": true
+    },
+    {
+      "slug": "scientific-writing-skills-stanford",
+      "title": "Scientific Writing Skills: 6 skill viết khoa học từ khóa học Stanford",
+      "categoryName": "NCKH & Luận án Tiến sĩ (Q1)",
+      "shortDesc": "6 skill viết khoa học: biên tập văn, cấu trúc IMRaD, quy trình viết, phản biện và đạo đức xuất bản, đề xuất tài trợ, truyền thông cho công chúng.",
+      "tldrAnswer": "Scientific Writing Skills (dvdsosa/scientific-writing-skills) là repo mã nguồn mở trên GitHub với 53 sao (tính đến 10/12/2026), giấy phép MIT. 6 skill viết khoa học: biên tập văn, cấu trúc IMRaD, quy trình viết, phản biện và đạo đức xuất bản, đề xuất tài trợ, truyền thông cho công chúng.",
+      "summary": "Chắt lọc từ 8 phần của khóa Writing in the Sciences (Stanford, Kristin Sainani) theo README.",
+      "authorOrg": "dvdsosa",
+      "sourceRepo": "dvdsosa/scientific-writing-skills",
+      "sourceUrl": "https://github.com/dvdsosa/scientific-writing-skills",
+      "githubStars": "53",
+      "githubStarsAsOf": "10/12/2026",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Gemini CLI"
+      ],
+      "useCases": [
+        "Biên tập phần thảo luận, kết luận cho súc tích.",
+        "Sắp xếp bản thảo theo cấu trúc IMRaD.",
+        "Viết bản tóm tắt cho công chúng."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+        "Đọc README của repo `dvdsosa/scientific-writing-skills` để chọn cách cài phù hợp với agent bạn đang dùng.",
+        "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+        "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+      ],
+      "faqs": [
+        {
+          "q": "Scientific Writing Skills dùng giấy phép gì, có được dùng thương mại không?",
+          "a": "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+        },
+        {
+          "q": "VNEconomics đã kiểm thử Scientific Writing Skills chưa?",
+          "a": "Chưa. Thông tin trên trang tóm tắt theo README của repo dvdsosa/scientific-writing-skills và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": true
+    },
+    {
+      "slug": "translate-book",
+      "title": "Translate Book: Dịch trọn cuốn sách bằng subagent song song",
+      "categoryName": "Khóa luận & Giảng dạy ĐH",
+      "shortDesc": "Dịch trọn cuốn sách (PDF, DOCX, EPUB) sang ngôn ngữ bất kỳ bằng nhiều subagent chạy song song.",
+      "tldrAnswer": "Translate Book (deusyu/translate-book) là repo mã nguồn mở trên GitHub với 2.550 sao (tính đến 10/12/2026), giấy phép MIT. Dịch trọn cuốn sách (PDF, DOCX, EPUB) sang ngôn ngữ bất kỳ bằng nhiều subagent chạy song song.",
+      "summary": "Viết lại từ dự án claude_translater theo README, hỗ trợ nhiều agent theo chuẩn Agent Skills.",
+      "authorOrg": "deusyu",
+      "sourceRepo": "deusyu/translate-book",
+      "sourceUrl": "https://github.com/deusyu/translate-book",
+      "githubStars": "2,550",
+      "githubStarsAsOf": "10/12/2026",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Gemini CLI",
+        "Antigravity",
+        "OpenCode",
+        "GitHub Copilot"
+      ],
+      "useCases": [
+        "Dịch tài liệu tham khảo tiếng Anh sang tiếng Việt để học.",
+        "Dịch giáo trình mình biên soạn sang tiếng Anh.",
+        "Tạo bản dịch nháp để biên tập lại."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+        "Đọc README của repo `deusyu/translate-book` để chọn cách cài phù hợp với agent bạn đang dùng.",
+        "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+        "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+      ],
+      "faqs": [
+        {
+          "q": "Translate Book dùng giấy phép gì, có được dùng thương mại không?",
+          "a": "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+        },
+        {
+          "q": "VNEconomics đã kiểm thử Translate Book chưa?",
+          "a": "Chưa. Thông tin trên trang tóm tắt theo README của repo deusyu/translate-book và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "latex-document-skill",
+      "title": "LaTeX Document Skill: Mô tả bằng lời, nhận file PDF LaTeX",
+      "categoryName": "NCKH & Luận án Tiến sĩ (Q1)",
+      "shortDesc": "Mô tả tài liệu bằng lời, skill tạo file PDF biên dịch từ LaTeX; có 27 mẫu, 27 script, 26 tài liệu hướng dẫn và OCR.",
+      "tldrAnswer": "LaTeX Document Skill (ndpvt-web/latex-document-skill) là repo mã nguồn mở trên GitHub với 867 sao (tính đến 10/12/2026), giấy phép MIT (stated in README; no LICENSE file). Mô tả tài liệu bằng lời, skill tạo file PDF biên dịch từ LaTeX; có 27 mẫu, 27 script, 26 tài liệu hướng dẫn và OCR.",
+      "summary": "README ví dụ biến tài liệu toán viết tay thành bài giảng có công thức, hoặc giáo trình dài thành bản tóm tắt 2 trang.",
+      "authorOrg": "ndpvt-web",
+      "sourceRepo": "ndpvt-web/latex-document-skill",
+      "sourceUrl": "https://github.com/ndpvt-web/latex-document-skill",
+      "githubStars": "867",
+      "githubStarsAsOf": "10/12/2026",
+      "license": "MIT (stated in README; no LICENSE file)",
+      "compatibleAgents": [
+        "Claude Code"
+      ],
+      "useCases": [
+        "Soạn bài giảng có công thức toán, kinh tế lượng.",
+        "Làm bản tóm tắt (cheat sheet) cho sinh viên ôn thi.",
+        "Chuyển ghi chép viết tay thành tài liệu LaTeX."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+        "Đọc README của repo `ndpvt-web/latex-document-skill` để chọn cách cài phù hợp với agent bạn đang dùng.",
+        "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+        "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+      ],
+      "faqs": [
+        {
+          "q": "LaTeX Document Skill dùng giấy phép gì, có được dùng thương mại không?",
+          "a": "Repo dùng giấy phép MIT (stated in README; no LICENSE file), cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+        },
+        {
+          "q": "VNEconomics đã kiểm thử LaTeX Document Skill chưa?",
+          "a": "Chưa. Thông tin trên trang tóm tắt theo README của repo ndpvt-web/latex-document-skill và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": true
+    },
+    {
+      "slug": "instagram-agent-skill",
+      "title": "Instagram Agent Skill: 13 skill vận hành tài khoản Instagram",
+      "categoryName": "Digital Marketing & SEO/GEO",
+      "shortDesc": "13 skill vận hành Instagram: viết Reels theo 26 công thức hook có chấm điểm, tìm Reels hiệu quả trong ngách, viết caption và lên kế hoạch.",
+      "tldrAnswer": "Instagram Agent Skill (Jakeschincariol/instagram-agent-skill) là repo mã nguồn mở trên GitHub với 12.829 sao (tính đến 10/12/2026), giấy phép MIT. 13 skill vận hành Instagram: viết Reels theo 26 công thức hook có chấm điểm, tìm Reels hiệu quả trong ngách, viết caption và lên kế hoạch.",
+      "summary": "README ghi miễn phí, không cần đăng ký, không cần API key hay kết nối gì.",
+      "authorOrg": "Jake Schincariol",
+      "sourceRepo": "Jakeschincariol/instagram-agent-skill",
+      "sourceUrl": "https://github.com/Jakeschincariol/instagram-agent-skill",
+      "githubStars": "12,829",
+      "githubStarsAsOf": "10/12/2026",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code"
+      ],
+      "useCases": [
+        "Viết kịch bản Reels có móc mở đầu mạnh.",
+        "Tìm nội dung đang hiệu quả trong ngách để học hỏi.",
+        "Sinh viên thực hành vận hành tài khoản thương hiệu."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+        "Đọc README của repo `Jakeschincariol/instagram-agent-skill` để chọn cách cài phù hợp với agent bạn đang dùng.",
+        "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+        "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+      ],
+      "faqs": [
+        {
+          "q": "Instagram Agent Skill dùng giấy phép gì, có được dùng thương mại không?",
+          "a": "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+        },
+        {
+          "q": "VNEconomics đã kiểm thử Instagram Agent Skill chưa?",
+          "a": "Chưa. Thông tin trên trang tóm tắt theo README của repo Jakeschincariol/instagram-agent-skill và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "youtube-agent-skill",
+      "title": "YouTube Agent Skill: 11 skill vận hành kênh YouTube",
+      "categoryName": "Digital Marketing & SEO/GEO",
+      "shortDesc": "11 skill vận hành kênh YouTube: viết kịch bản theo 21 công thức hook có chấm điểm, rà tiêu đề và thumbnail như một cặp, đọc file giữ chân người xem.",
+      "tldrAnswer": "YouTube Agent Skill (Jakeschincariol/youtube-agent-skill) là repo mã nguồn mở trên GitHub với 9.415 sao (tính đến 10/12/2026), giấy phép MIT. 11 skill vận hành kênh YouTube: viết kịch bản theo 21 công thức hook có chấm điểm, rà tiêu đề và thumbnail như một cặp, đọc file giữ chân người xem.",
+      "summary": "Cùng tác giả Instagram Agent Skill; README ghi miễn phí, không cần API key.",
+      "authorOrg": "Jake Schincariol",
+      "sourceRepo": "Jakeschincariol/youtube-agent-skill",
+      "sourceUrl": "https://github.com/Jakeschincariol/youtube-agent-skill",
+      "githubStars": "9,415",
+      "githubStarsAsOf": "10/12/2026",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code"
+      ],
+      "useCases": [
+        "Viết kịch bản video bài giảng có mở đầu hấp dẫn.",
+        "Rà tiêu đề và thumbnail trước khi đăng.",
+        "Phân tích file retention xuất từ YouTube Studio."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+        "Đọc README của repo `Jakeschincariol/youtube-agent-skill` để chọn cách cài phù hợp với agent bạn đang dùng.",
+        "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+        "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+      ],
+      "faqs": [
+        {
+          "q": "YouTube Agent Skill dùng giấy phép gì, có được dùng thương mại không?",
+          "a": "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+        },
+        {
+          "q": "VNEconomics đã kiểm thử YouTube Agent Skill chưa?",
+          "a": "Chưa. Thông tin trên trang tóm tắt theo README của repo Jakeschincariol/youtube-agent-skill và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "founder-skill",
+      "title": "Founder Skill: 11 skill thử ý tưởng kinh doanh trước khi ra mắt",
+      "categoryName": "Nghề nghiệp, Sáng tạo & Năng suất",
+      "shortDesc": "11 skill kiểm tra ý tưởng kinh doanh trước khi ra mắt: hội đồng cố vấn, marketing, CFO, khách hàng, định giá, đối thủ, thương hiệu.",
+      "tldrAnswer": "Founder Skill (Jakeschincariol/founder-skill) là repo mã nguồn mở trên GitHub với 6.344 sao (tính đến 10/12/2026), giấy phép MIT. 11 skill kiểm tra ý tưởng kinh doanh trước khi ra mắt: hội đồng cố vấn, marketing, CFO, khách hàng, định giá, đối thủ, thương hiệu.",
+      "summary": "README ghi miễn phí, không cần đăng ký hay API key.",
+      "authorOrg": "Jake Schincariol",
+      "sourceRepo": "Jakeschincariol/founder-skill",
+      "sourceUrl": "https://github.com/Jakeschincariol/founder-skill",
+      "githubStars": "6,344",
+      "githubStarsAsOf": "10/12/2026",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code"
+      ],
+      "useCases": [
+        "Sinh viên khởi nghiệp phản biện ý tưởng trước khi thi.",
+        "Thử các mức giá và cấu trúc ưu đãi.",
+        "Phân tích đối thủ cho kế hoạch kinh doanh."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+        "Đọc README của repo `Jakeschincariol/founder-skill` để chọn cách cài phù hợp với agent bạn đang dùng.",
+        "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+        "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+      ],
+      "faqs": [
+        {
+          "q": "Founder Skill dùng giấy phép gì, có được dùng thương mại không?",
+          "a": "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+        },
+        {
+          "q": "VNEconomics đã kiểm thử Founder Skill chưa?",
+          "a": "Chưa. Thông tin trên trang tóm tắt theo README của repo Jakeschincariol/founder-skill và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "email-marketing-bible",
+      "title": "Email Marketing Bible: Skill email marketing của nhà sáng lập SmartrMail",
+      "categoryName": "Digital Marketing & SEO/GEO",
+      "shortDesc": "Agent lên kế hoạch, viết, thiết kế, audit và gửi email; không gửi cho quá một người cho tới khi bạn gõ xác nhận.",
+      "tldrAnswer": "Email Marketing Bible (CosmoBlk/email-marketing-bible) là repo mã nguồn mở trên GitHub với 394 sao (tính đến 10/12/2026), giấy phép MIT. Agent lên kế hoạch, viết, thiết kế, audit và gửi email; không gửi cho quá một người cho tới khi bạn gõ xác nhận.",
+      "summary": "Tác giả George Hartley sáng lập SmartrMail; README ghi miễn phí, không phụ thuộc nền tảng email.",
+      "authorOrg": "George Hartley",
+      "sourceRepo": "CosmoBlk/email-marketing-bible",
+      "sourceUrl": "https://github.com/CosmoBlk/email-marketing-bible",
+      "githubStars": "394",
+      "githubStarsAsOf": "10/12/2026",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Gemini CLI"
+      ],
+      "useCases": [
+        "Viết chuỗi email chào mừng, nuôi dưỡng khách hàng.",
+        "Audit chiến dịch email hiện có.",
+        "Dạy môn Email Marketing bằng ví dụ thực tế."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+        "Đọc README của repo `CosmoBlk/email-marketing-bible` để chọn cách cài phù hợp với agent bạn đang dùng.",
+        "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+        "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+      ],
+      "faqs": [
+        {
+          "q": "Email Marketing Bible dùng giấy phép gì, có được dùng thương mại không?",
+          "a": "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+        },
+        {
+          "q": "VNEconomics đã kiểm thử Email Marketing Bible chưa?",
+          "a": "Chưa. Thông tin trên trang tóm tắt theo README của repo CosmoBlk/email-marketing-bible và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "ai-sales-team-claude",
+      "title": "AI Sales Team: Đội bán hàng AI trong Claude Code",
+      "categoryName": "Digital Marketing & SEO/GEO",
+      "shortDesc": "Nghiên cứu công ty, đánh giá khách hàng tiềm năng theo BANT và MEDDIC, lập bản đồ người ra quyết định, viết email tiếp cận, chuẩn bị cuộc họp, xuất báo cáo PDF.",
+      "tldrAnswer": "AI Sales Team (zubair-trabzada/ai-sales-team-claude) là repo mã nguồn mở trên GitHub với 1.635 sao (tính đến 10/12/2026), giấy phép MIT. Nghiên cứu công ty, đánh giá khách hàng tiềm năng theo BANT và MEDDIC, lập bản đồ người ra quyết định, viết email tiếp cận, chuẩn bị cuộc họp, xuất báo cáo PDF.",
+      "summary": "Chạy nhiều agent song song từ dòng lệnh theo README; cùng tác giả AI Marketing Suite.",
+      "authorOrg": "Zubair Trabzada",
+      "sourceRepo": "zubair-trabzada/ai-sales-team-claude",
+      "sourceUrl": "https://github.com/zubair-trabzada/ai-sales-team-claude",
+      "githubStars": "1,635",
+      "githubStarsAsOf": "10/12/2026",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code"
+      ],
+      "useCases": [
+        "Nghiên cứu doanh nghiệp trước buổi gặp khách hàng B2B.",
+        "Viết email tiếp cận cá nhân hóa.",
+        "Dạy sinh viên khung BANT, MEDDIC."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+        "Đọc README của repo `zubair-trabzada/ai-sales-team-claude` để chọn cách cài phù hợp với agent bạn đang dùng.",
+        "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+        "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+      ],
+      "faqs": [
+        {
+          "q": "AI Sales Team dùng giấy phép gì, có được dùng thương mại không?",
+          "a": "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+        },
+        {
+          "q": "VNEconomics đã kiểm thử AI Sales Team chưa?",
+          "a": "Chưa. Thông tin trên trang tóm tắt theo README của repo zubair-trabzada/ai-sales-team-claude và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "wondelai-book-frameworks",
+      "title": "Wondel.ai Skills: Khung tư duy kinh doanh, marketing, UX từ sách bán chạy",
+      "categoryName": "Nghề nghiệp, Sáng tạo & Năng suất",
+      "shortDesc": "Bộ skill gồm 52 khung chuyên môn từ sách bán chạy về kinh doanh, marketing, UX và lập trình, kèm các lộ trình có hướng dẫn.",
+      "tldrAnswer": "Wondel.ai Skills (wondelai/skills) là repo mã nguồn mở trên GitHub với 3.253 sao (tính đến 10/12/2026), giấy phép MIT. Bộ skill gồm 52 khung chuyên môn từ sách bán chạy về kinh doanh, marketing, UX và lập trình, kèm các lộ trình có hướng dẫn.",
+      "summary": "Đóng gói cả dạng Agent Plugins; cài qua plugin marketplace của Claude Code theo README.",
+      "authorOrg": "Wondel.ai",
+      "sourceRepo": "wondelai/skills",
+      "sourceUrl": "https://github.com/wondelai/skills",
+      "githubStars": "3,253",
+      "githubStarsAsOf": "10/12/2026",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Codex",
+        "Cursor"
+      ],
+      "useCases": [
+        "Áp dụng khung trong sách vào bài tập tình huống.",
+        "Rà kế hoạch marketing theo khung kinh điển.",
+        "Học nhanh ý chính của sách quản trị."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+        "Đọc README của repo `wondelai/skills` để chọn cách cài phù hợp với agent bạn đang dùng.",
+        "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+        "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+      ],
+      "faqs": [
+        {
+          "q": "Wondel.ai Skills dùng giấy phép gì, có được dùng thương mại không?",
+          "a": "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+        },
+        {
+          "q": "VNEconomics đã kiểm thử Wondel.ai Skills chưa?",
+          "a": "Chưa. Thông tin trên trang tóm tắt theo README của repo wondelai/skills và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "makerskills",
+      "title": "Maker Skills: Skill cho người tự vận hành kinh doanh",
+      "categoryName": "Nghề nghiệp, Sáng tạo & Năng suất",
+      "shortDesc": "Skill cho nhà sáng lập và người tự vận hành: ra quyết định, nghiên cứu, bộ não thứ hai, luân chuyển nội dung, mô hình kịch bản, nhịp tài chính.",
+      "tldrAnswer": "Maker Skills (coreyhaines31/makerskills) là repo mã nguồn mở trên GitHub với 983 sao (tính đến 10/12/2026), giấy phép MIT. Skill cho nhà sáng lập và người tự vận hành: ra quyết định, nghiên cứu, bộ não thứ hai, luân chuyển nội dung, mô hình kịch bản, nhịp tài chính.",
+      "summary": "Của Corey Haines, tác giả Marketing Skills đã có trên sàn.",
+      "authorOrg": "Corey Haines",
+      "sourceRepo": "coreyhaines31/makerskills",
+      "sourceUrl": "https://github.com/coreyhaines31/makerskills",
+      "githubStars": "983",
+      "githubStarsAsOf": "10/12/2026",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "claude.ai",
+        "Codex",
+        "Cursor",
+        "Antigravity",
+        "OpenCode"
+      ],
+      "useCases": [
+        "Ra quyết định có cấu trúc khi kinh doanh một mình.",
+        "Lập kịch bản tài chính đơn giản.",
+        "Quản lý ghi chú và ý tưởng."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+        "Đọc README của repo `coreyhaines31/makerskills` để chọn cách cài phù hợp với agent bạn đang dùng.",
+        "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+        "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+      ],
+      "faqs": [
+        {
+          "q": "Maker Skills dùng giấy phép gì, có được dùng thương mại không?",
+          "a": "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+        },
+        {
+          "q": "VNEconomics đã kiểm thử Maker Skills chưa?",
+          "a": "Chưa. Thông tin trên trang tóm tắt theo README của repo coreyhaines31/makerskills và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "business-consulting-plugin",
+      "title": "Business Consulting: Biến Claude thành chuyên gia tư vấn chiến lược",
+      "categoryName": "Kinh tế số & Phân tích Tài chính",
+      "shortDesc": "16 skill tư vấn, 24 lệnh, 5 lớp ngành và 48 tài liệu mẫu: ước tính quy mô thị trường, phân tích cạnh tranh, M&A, chuyển đổi số.",
+      "tldrAnswer": "Business Consulting (abinauv/business-consulting) là repo mã nguồn mở trên GitHub với 51 sao (tính đến 10/12/2026), giấy phép MIT. 16 skill tư vấn, 24 lệnh, 5 lớp ngành và 48 tài liệu mẫu: ước tính quy mô thị trường, phân tích cạnh tranh, M&A, chuyển đổi số.",
+      "summary": "README nhấn mạnh không cần kiến thức kỹ thuật, cài plugin là dùng.",
+      "authorOrg": "abinauv",
+      "sourceRepo": "abinauv/business-consulting",
+      "sourceUrl": "https://github.com/abinauv/business-consulting",
+      "githubStars": "51",
+      "githubStarsAsOf": "10/12/2026",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code"
+      ],
+      "useCases": [
+        "Sinh viên làm bài phân tích ngành, phân tích cạnh tranh.",
+        "Ước tính quy mô thị trường cho kế hoạch kinh doanh.",
+        "Dạy môn Quản trị chiến lược bằng tình huống."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+        "Đọc README của repo `abinauv/business-consulting` để chọn cách cài phù hợp với agent bạn đang dùng.",
+        "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+        "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+      ],
+      "faqs": [
+        {
+          "q": "Business Consulting dùng giấy phép gì, có được dùng thương mại không?",
+          "a": "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+        },
+        {
+          "q": "VNEconomics đã kiểm thử Business Consulting chưa?",
+          "a": "Chưa. Thông tin trên trang tóm tắt theo README của repo abinauv/business-consulting và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "cookiy-user-research",
+      "title": "Cookiy User Research Skill: Nghiên cứu người dùng với AI",
+      "categoryName": "Digital Marketing & SEO/GEO",
+      "shortDesc": "Lên kế hoạch, thực hiện và tổng hợp nghiên cứu người dùng (phỏng vấn định tính, khảo sát định lượng) ngay trong AI agent.",
+      "tldrAnswer": "Cookiy User Research Skill (cookiy-ai/user-research-skill) là repo mã nguồn mở trên GitHub với 1.582 sao (tính đến 10/12/2026), giấy phép MIT. Lên kế hoạch, thực hiện và tổng hợp nghiên cứu người dùng (phỏng vấn định tính, khảo sát định lượng) ngay trong AI agent.",
+      "summary": "Skill mã nguồn mở gắn với nền tảng Cookiy.ai theo README.",
+      "authorOrg": "Cookiy AI",
+      "sourceRepo": "cookiy-ai/user-research-skill",
+      "sourceUrl": "https://github.com/cookiy-ai/user-research-skill",
+      "githubStars": "1,582",
+      "githubStarsAsOf": "10/12/2026",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Codex",
+        "Cursor"
+      ],
+      "useCases": [
+        "Thiết kế bảng hỏi khảo sát khách hàng.",
+        "Lên kịch bản phỏng vấn người dùng.",
+        "Tổng hợp kết quả phỏng vấn thành insight."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+        "Đọc README của repo `cookiy-ai/user-research-skill` để chọn cách cài phù hợp với agent bạn đang dùng.",
+        "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+        "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+      ],
+      "faqs": [
+        {
+          "q": "Cookiy User Research Skill dùng giấy phép gì, có được dùng thương mại không?",
+          "a": "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+        },
+        {
+          "q": "VNEconomics đã kiểm thử Cookiy User Research Skill chưa?",
+          "a": "Chưa. Thông tin trên trang tóm tắt theo README của repo cookiy-ai/user-research-skill và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "impeccable-design",
+      "title": "Impeccable: Bộ từ vựng thiết kế cho coding agent",
+      "categoryName": "Vibe Coding & Tự động hóa",
+      "shortDesc": "Bỏ dấu hiệu \"AI làm\", cải thiện giao diện có sẵn, tạo mới và kiểm tra kết quả bằng lệnh critique và audit.",
+      "tldrAnswer": "Impeccable (pbakaus/impeccable) là repo mã nguồn mở trên GitHub với 124.621 sao (tính đến 10/12/2026), giấy phép Apache-2.0. Bỏ dấu hiệu \"AI làm\", cải thiện giao diện có sẵn, tạo mới và kiểm tra kết quả bằng lệnh critique và audit.",
+      "summary": "Cài bằng một lệnh, không cần tài khoản theo README; hỗ trợ nhiều agent kể cả Antigravity.",
+      "authorOrg": "Paul Bakaus",
+      "sourceRepo": "pbakaus/impeccable",
+      "sourceUrl": "https://github.com/pbakaus/impeccable",
+      "githubStars": "124,621",
+      "githubStarsAsOf": "10/12/2026",
+      "license": "Apache-2.0",
+      "compatibleAgents": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Gemini CLI",
+        "Antigravity",
+        "OpenCode",
+        "GitHub Copilot"
+      ],
+      "useCases": [
+        "Nâng chất lượng giao diện ứng dụng vibe code.",
+        "Audit giao diện trước khi giao khách.",
+        "Học từ vựng thiết kế để ra lệnh cho AI chính xác hơn."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+        "Đọc README của repo `pbakaus/impeccable` để chọn cách cài phù hợp với agent bạn đang dùng.",
+        "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+        "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+      ],
+      "faqs": [
+        {
+          "q": "Impeccable dùng giấy phép gì, có được dùng thương mại không?",
+          "a": "Repo dùng giấy phép Apache-2.0, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+        },
+        {
+          "q": "VNEconomics đã kiểm thử Impeccable chưa?",
+          "a": "Chưa. Thông tin trên trang tóm tắt theo README của repo pbakaus/impeccable và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "emilkowalski-design-skills",
+      "title": "Emil Kowalski Skills: Skill thiết kế giao diện và chuyển động",
+      "categoryName": "Vibe Coding & Tự động hóa",
+      "shortDesc": "Skill giúp nhà thiết kế và kỹ sư ra quyết định đúng nhanh hơn về giao diện, đặc biệt là animation.",
+      "tldrAnswer": "Emil Kowalski Skills (emilkowalski/skills) là repo mã nguồn mở trên GitHub với 64.165 sao (tính đến 10/12/2026), giấy phép MIT. Skill giúp nhà thiết kế và kỹ sư ra quyết định đúng nhanh hơn về giao diện, đặc biệt là animation.",
+      "summary": "Dựa trên kinh nghiệm của tác giả tại Vercel và Linear theo README.",
+      "authorOrg": "Emil Kowalski",
+      "sourceRepo": "emilkowalski/skills",
+      "sourceUrl": "https://github.com/emilkowalski/skills",
+      "githubStars": "64,165",
+      "githubStarsAsOf": "10/12/2026",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code"
+      ],
+      "useCases": [
+        "Thiết kế chuyển động mượt cho giao diện web.",
+        "Rà quyết định thiết kế trước khi code.",
+        "Học nguyên tắc UI từ người làm thực tế."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+        "Đọc README của repo `emilkowalski/skills` để chọn cách cài phù hợp với agent bạn đang dùng.",
+        "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+        "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+      ],
+      "faqs": [
+        {
+          "q": "Emil Kowalski Skills dùng giấy phép gì, có được dùng thương mại không?",
+          "a": "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+        },
+        {
+          "q": "VNEconomics đã kiểm thử Emil Kowalski Skills chưa?",
+          "a": "Chưa. Thông tin trên trang tóm tắt theo README của repo emilkowalski/skills và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "diagram-design",
+      "title": "Diagram Design: 54 loại sơ đồ theo phong cách thương hiệu",
+      "categoryName": "Khoa học Dữ liệu, AI & Trực quan hóa",
+      "shortDesc": "Vẽ sơ đồ thành một file HTML + SVG tự chứa theo màu thương hiệu, 54 loại sơ đồ; nhập từ draw.io, Mermaid, Excalidraw, PlantUML.",
+      "tldrAnswer": "Diagram Design (cathrynlavery/diagram-design) là repo mã nguồn mở trên GitHub với 81.118 sao (tính đến 10/12/2026), giấy phép MIT. Vẽ sơ đồ thành một file HTML + SVG tự chứa theo màu thương hiệu, 54 loại sơ đồ; nhập từ draw.io, Mermaid, Excalidraw, PlantUML.",
+      "summary": "Rất phổ biến, hỗ trợ nhiều agent; README có thư viện mẫu và hướng dẫn xuất PNG, SVG.",
+      "authorOrg": "Cathryn Lavery",
+      "sourceRepo": "cathrynlavery/diagram-design",
+      "sourceUrl": "https://github.com/cathrynlavery/diagram-design",
+      "githubStars": "81,118",
+      "githubStarsAsOf": "10/12/2026",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Gemini CLI",
+        "Windsurf",
+        "OpenCode",
+        "GitHub Copilot"
+      ],
+      "useCases": [
+        "Vẽ sơ đồ ma trận, quy trình cho bài giảng.",
+        "Vẽ kiến trúc ứng dụng cho đồ án.",
+        "Làm hình minh họa báo cáo theo nhận diện của khoa, trường."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+        "Đọc README của repo `cathrynlavery/diagram-design` để chọn cách cài phù hợp với agent bạn đang dùng.",
+        "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+        "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+      ],
+      "faqs": [
+        {
+          "q": "Diagram Design dùng giấy phép gì, có được dùng thương mại không?",
+          "a": "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+        },
+        {
+          "q": "VNEconomics đã kiểm thử Diagram Design chưa?",
+          "a": "Chưa. Thông tin trên trang tóm tắt theo README của repo cathrynlavery/diagram-design và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "architecture-diagram-generator",
+      "title": "Architecture Diagram Generator: Vẽ sơ đồ kiến trúc hệ thống",
+      "categoryName": "Khoa học Dữ liệu, AI & Trực quan hóa",
+      "shortDesc": "Mô tả hệ thống bằng lời, Claude tạo sơ đồ kiến trúc nền tối dưới dạng file HTML mở bằng trình duyệt.",
+      "tldrAnswer": "Architecture Diagram Generator (Cocoon-AI/architecture-diagram-generator) là repo mã nguồn mở trên GitHub với 7.713 sao (tính đến 10/12/2026), giấy phép MIT. Mô tả hệ thống bằng lời, Claude tạo sơ đồ kiến trúc nền tối dưới dạng file HTML mở bằng trình duyệt.",
+      "summary": "Dùng được trên claude.ai, không cần kỹ năng thiết kế theo README.",
+      "authorOrg": "Cocoon AI",
+      "sourceRepo": "Cocoon-AI/architecture-diagram-generator",
+      "sourceUrl": "https://github.com/Cocoon-AI/architecture-diagram-generator",
+      "githubStars": "7,713",
+      "githubStarsAsOf": "10/12/2026",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "claude.ai",
+        "Cursor",
+        "Windsurf"
+      ],
+      "useCases": [
+        "Vẽ kiến trúc hệ thống cho đồ án phần mềm.",
+        "Minh họa hệ thống thông tin trong bài giảng.",
+        "Cập nhật nhanh sơ đồ khi thiết kế thay đổi."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+        "Đọc README của repo `Cocoon-AI/architecture-diagram-generator` để chọn cách cài phù hợp với agent bạn đang dùng.",
+        "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+        "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+      ],
+      "faqs": [
+        {
+          "q": "Architecture Diagram Generator dùng giấy phép gì, có được dùng thương mại không?",
+          "a": "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+        },
+        {
+          "q": "VNEconomics đã kiểm thử Architecture Diagram Generator chưa?",
+          "a": "Chưa. Thông tin trên trang tóm tắt theo README của repo Cocoon-AI/architecture-diagram-generator và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "hue-brand-design-system",
+      "title": "Hue: Học thương hiệu và tạo design system",
+      "categoryName": "Vibe Coding & Tự động hóa",
+      "shortDesc": "Học một thương hiệu từ URL, tên hoặc ảnh chụp và biến thành design system đầy đủ: màu, chữ, khoảng cách, component, chế độ sáng tối.",
+      "tldrAnswer": "Hue (dominikmartn/hue) là repo mã nguồn mở trên GitHub với 975 sao (tính đến 10/12/2026), giấy phép MIT. Học một thương hiệu từ URL, tên hoặc ảnh chụp và biến thành design system đầy đủ: màu, chữ, khoảng cách, component, chế độ sáng tối.",
+      "summary": "Cài một lần, mọi component AI dựng sau đó khớp thương hiệu theo README.",
+      "authorOrg": "Dominik Martin",
+      "sourceRepo": "dominikmartn/hue",
+      "sourceUrl": "https://github.com/dominikmartn/hue",
+      "githubStars": "975",
+      "githubStarsAsOf": "10/12/2026",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Codex",
+        "Cursor"
+      ],
+      "useCases": [
+        "Dựng giao diện đồng bộ nhận diện thương hiệu.",
+        "Tạo design system cho dự án mới.",
+        "Dạy sinh viên khái niệm design token."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+        "Đọc README của repo `dominikmartn/hue` để chọn cách cài phù hợp với agent bạn đang dùng.",
+        "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+        "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+      ],
+      "faqs": [
+        {
+          "q": "Hue dùng giấy phép gì, có được dùng thương mại không?",
+          "a": "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+        },
+        {
+          "q": "VNEconomics đã kiểm thử Hue chưa?",
+          "a": "Chưa. Thông tin trên trang tóm tắt theo README của repo dominikmartn/hue và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "ux-ui-agent-skills",
+      "title": "UX/UI Agent Skills: 52 cổng kiểm tra thiết kế cho coding agent",
+      "categoryName": "Vibe Coding & Tự động hóa",
+      "shortDesc": "Nguyên tắc design system, token, 26 skill chạy được và 52 cổng đo những gì agent dựng, kể cả chuẩn truy cập WCAG 2.2.",
+      "tldrAnswer": "UX/UI Agent Skills (plugin87/ux-ui-agent-skills) là repo mã nguồn mở trên GitHub với 3.301 sao (tính đến 10/12/2026), giấy phép MIT. Nguyên tắc design system, token, 26 skill chạy được và 52 cổng đo những gì agent dựng, kể cả chuẩn truy cập WCAG 2.2.",
+      "summary": "README ghi có 2.144 design system tham chiếu, không cần công cụ build hay thư viện.",
+      "authorOrg": "plugin87",
+      "sourceRepo": "plugin87/ux-ui-agent-skills",
+      "sourceUrl": "https://github.com/plugin87/ux-ui-agent-skills",
+      "githubStars": "3,301",
+      "githubStarsAsOf": "10/12/2026",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Gemini CLI",
+        "Antigravity"
+      ],
+      "useCases": [
+        "Kiểm tra giao diện theo chuẩn truy cập WCAG.",
+        "Đưa design system có sẵn vào quy trình code với AI.",
+        "Dạy môn Thiết kế UX/UI."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+        "Đọc README của repo `plugin87/ux-ui-agent-skills` để chọn cách cài phù hợp với agent bạn đang dùng.",
+        "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+        "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+      ],
+      "faqs": [
+        {
+          "q": "UX/UI Agent Skills dùng giấy phép gì, có được dùng thương mại không?",
+          "a": "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+        },
+        {
+          "q": "VNEconomics đã kiểm thử UX/UI Agent Skills chưa?",
+          "a": "Chưa. Thông tin trên trang tóm tắt theo README của repo plugin87/ux-ui-agent-skills và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "gstack",
+      "title": "gstack: Review, QA và PR có bằng chứng cho code do agent viết",
+      "categoryName": "Vibe Coding & Tự động hóa",
+      "shortDesc": "Vai trò dạng lệnh: /office-hours phản biện ý tưởng, /review bắt lỗi trong diff, /qa kiểm thử trên trình duyệt thật, kèm chặn lệnh nguy hiểm.",
+      "tldrAnswer": "gstack (garrytan/gstack) là repo mã nguồn mở trên GitHub với 143.114 sao (tính đến 10/12/2026), giấy phép MIT. Vai trò dạng lệnh: /office-hours phản biện ý tưởng, /review bắt lỗi trong diff, /qa kiểm thử trên trình duyệt thật, kèm chặn lệnh nguy hiểm.",
+      "summary": "Do Garry Tan (Chủ tịch Y Combinator) xây cho việc hằng ngày; README công bố kết quả đánh giá công khai.",
+      "authorOrg": "Garry Tan (Y Combinator)",
+      "sourceRepo": "garrytan/gstack",
+      "sourceUrl": "https://github.com/garrytan/gstack",
+      "githubStars": "143,114",
+      "githubStarsAsOf": "10/12/2026",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Codex"
+      ],
+      "useCases": [
+        "Review code AI viết trước khi đưa lên production.",
+        "Kiểm thử giao diện trên trình duyệt thật.",
+        "Phản biện ý tưởng sản phẩm trước khi code."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+        "Đọc README của repo `garrytan/gstack` để chọn cách cài phù hợp với agent bạn đang dùng.",
+        "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+        "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+      ],
+      "faqs": [
+        {
+          "q": "gstack dùng giấy phép gì, có được dùng thương mại không?",
+          "a": "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+        },
+        {
+          "q": "VNEconomics đã kiểm thử gstack chưa?",
+          "a": "Chưa. Thông tin trên trang tóm tắt theo README của repo garrytan/gstack và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "spec-kit",
+      "title": "Spec Kit: Bộ công cụ phát triển theo đặc tả của GitHub",
+      "categoryName": "Vibe Coding & Tự động hóa",
+      "shortDesc": "Bộ công cụ mã nguồn mở cho coding agent quy trình có cấu trúc, mẫu dùng lại và kết quả được ghi lại; mặc định là phát triển theo đặc tả (SDD).",
+      "tldrAnswer": "Spec Kit (github/spec-kit) là repo mã nguồn mở trên GitHub với 154.845 sao (tính đến 10/12/2026), giấy phép MIT. Bộ công cụ mã nguồn mở cho coding agent quy trình có cấu trúc, mẫu dùng lại và kết quả được ghi lại; mặc định là phát triển theo đặc tả (SDD).",
+      "summary": "Do GitHub phát hành; README mô tả các quy trình độc lập như SDD, sửa lỗi, đánh giá.",
+      "authorOrg": "GitHub",
+      "sourceRepo": "github/spec-kit",
+      "sourceUrl": "https://github.com/github/spec-kit",
+      "githubStars": "154,845",
+      "githubStarsAsOf": "10/12/2026",
+      "license": "MIT",
+      "compatibleAgents": [
+        "GitHub Copilot"
+      ],
+      "useCases": [
+        "Viết đặc tả trước khi để AI code.",
+        "Chuẩn hóa quy trình cho nhóm sinh viên làm đồ án.",
+        "Ghi lại quyết định kỹ thuật có hệ thống."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+        "Đọc README của repo `github/spec-kit` để chọn cách cài phù hợp với agent bạn đang dùng.",
+        "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+        "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+      ],
+      "faqs": [
+        {
+          "q": "Spec Kit dùng giấy phép gì, có được dùng thương mại không?",
+          "a": "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+        },
+        {
+          "q": "VNEconomics đã kiểm thử Spec Kit chưa?",
+          "a": "Chưa. Thông tin trên trang tóm tắt theo README của repo github/spec-kit và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "understand-anything",
+      "title": "Understand Anything: Hiểu codebase qua đồ thị tri thức tương tác",
+      "categoryName": "Khóa luận & Giảng dạy ĐH",
+      "shortDesc": "Plugin phân tích dự án bằng nhiều agent, dựng đồ thị tri thức của mọi file, hàm, lớp, phụ thuộc để khám phá và tìm kiếm.",
+      "tldrAnswer": "Understand Anything (Egonex-AI/Understand-Anything) là repo mã nguồn mở trên GitHub với 96.014 sao (tính đến 10/12/2026), giấy phép MIT. Plugin phân tích dự án bằng nhiều agent, dựng đồ thị tri thức của mọi file, hàm, lớp, phụ thuộc để khám phá và tìm kiếm.",
+      "summary": "README đặt mục tiêu \"đồ thị để dạy chứ không để khoe\"; hỗ trợ nhiều agent kể cả Antigravity.",
+      "authorOrg": "Egonex AI",
+      "sourceRepo": "Egonex-AI/Understand-Anything",
+      "sourceUrl": "https://github.com/Egonex-AI/Understand-Anything",
+      "githubStars": "96,014",
+      "githubStarsAsOf": "10/12/2026",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Gemini CLI",
+        "Antigravity",
+        "OpenCode",
+        "GitHub Copilot"
+      ],
+      "useCases": [
+        "Sinh viên mới vào dự án hiểu nhanh cấu trúc code.",
+        "Giảng viên giải thích kiến trúc phần mềm bằng hình.",
+        "Rà lại dự án vibe code để hiểu từng phần."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+        "Đọc README của repo `Egonex-AI/Understand-Anything` để chọn cách cài phù hợp với agent bạn đang dùng.",
+        "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+        "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+      ],
+      "faqs": [
+        {
+          "q": "Understand Anything dùng giấy phép gì, có được dùng thương mại không?",
+          "a": "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+        },
+        {
+          "q": "VNEconomics đã kiểm thử Understand Anything chưa?",
+          "a": "Chưa. Thông tin trên trang tóm tắt theo README của repo Egonex-AI/Understand-Anything và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "skill-seekers",
+      "title": "Skill Seekers: Biến tài liệu, repo, PDF thành AI Skill",
+      "categoryName": "Khoa học Dữ liệu, AI & Trực quan hóa",
+      "shortDesc": "Chuyển 18 loại nguồn (trang tài liệu, repo GitHub, PDF, video, notebook, wiki...) thành tài sản tri thức có cấu trúc cho AI Skill và RAG.",
+      "tldrAnswer": "Skill Seekers (yusufkaraaslan/Skill_Seekers) là repo mã nguồn mở trên GitHub với 15.463 sao (tính đến 10/12/2026), giấy phép MIT. Chuyển 18 loại nguồn (trang tài liệu, repo GitHub, PDF, video, notebook, wiki...) thành tài sản tri thức có cấu trúc cho AI Skill và RAG.",
+      "summary": "README đa ngôn ngữ, có phát hiện xung đột thông tin giữa các nguồn.",
+      "authorOrg": "Yusuf Karaaslan",
+      "sourceRepo": "yusufkaraaslan/Skill_Seekers",
+      "sourceUrl": "https://github.com/yusufkaraaslan/Skill_Seekers",
+      "githubStars": "15,463",
+      "githubStarsAsOf": "10/12/2026",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "claude.ai",
+        "Codex",
+        "Cursor",
+        "Windsurf",
+        "OpenCode"
+      ],
+      "useCases": [
+        "Tạo skill từ tài liệu nội bộ của khoa, doanh nghiệp.",
+        "Biến tài liệu một thư viện lập trình thành skill tra cứu.",
+        "Chuẩn bị dữ liệu cho hệ thống hỏi đáp RAG."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+        "Đọc README của repo `yusufkaraaslan/Skill_Seekers` để chọn cách cài phù hợp với agent bạn đang dùng.",
+        "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+        "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+      ],
+      "faqs": [
+        {
+          "q": "Skill Seekers dùng giấy phép gì, có được dùng thương mại không?",
+          "a": "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+        },
+        {
+          "q": "VNEconomics đã kiểm thử Skill Seekers chưa?",
+          "a": "Chưa. Thông tin trên trang tóm tắt theo README của repo yusufkaraaslan/Skill_Seekers và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "unlazy",
+      "title": "Unlazy: Buộc agent làm đến nơi đến chốn",
+      "categoryName": "Vibe Coding & Tự động hóa",
+      "shortDesc": "Viết danh sách tiêu chí nghiệm thu trước, chạy kiểm tra đã duyệt, xác minh lại kết quả và chỉ báo cáo những gì có bằng chứng.",
+      "tldrAnswer": "Unlazy (Leonxlnx/unlazy) là repo mã nguồn mở trên GitHub với 4.601 sao (tính đến 10/12/2026), giấy phép MIT. Viết danh sách tiêu chí nghiệm thu trước, chạy kiểm tra đã duyệt, xác minh lại kết quả và chỉ báo cáo những gì có bằng chứng.",
+      "summary": "Cùng tác giả Taste Skill; README mô tả phương pháp Depth Tree chia việc nhiều tầng.",
+      "authorOrg": "Leonxlnx",
+      "sourceRepo": "Leonxlnx/unlazy",
+      "sourceUrl": "https://github.com/Leonxlnx/unlazy",
+      "githubStars": "4,601",
+      "githubStarsAsOf": "10/12/2026",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Codex"
+      ],
+      "useCases": [
+        "Giao việc lớn cho agent mà vẫn kiểm soát chất lượng.",
+        "Tránh agent báo \"xong\" khi chưa làm hết.",
+        "Học cách viết tiêu chí nghiệm thu."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+        "Đọc README của repo `Leonxlnx/unlazy` để chọn cách cài phù hợp với agent bạn đang dùng.",
+        "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+        "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+      ],
+      "faqs": [
+        {
+          "q": "Unlazy dùng giấy phép gì, có được dùng thương mại không?",
+          "a": "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+        },
+        {
+          "q": "VNEconomics đã kiểm thử Unlazy chưa?",
+          "a": "Chưa. Thông tin trên trang tóm tắt theo README của repo Leonxlnx/unlazy và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "career-ops",
+      "title": "Career-Ops: Agent tìm việc chạy trên máy của bạn",
+      "categoryName": "Nghề nghiệp, Sáng tạo & Năng suất",
+      "shortDesc": "Dán tin tuyển dụng, agent kiểm tra còn mở không, chấm độ phù hợp 1–5 với CV, chỉnh CV và soạn câu trả lời; bạn tự bấm nộp.",
+      "tldrAnswer": "Career-Ops (career-ops-hq/career-ops) là repo mã nguồn mở trên GitHub với 87.665 sao (tính đến 10/12/2026), giấy phép MIT. Dán tin tuyển dụng, agent kiểm tra còn mở không, chấm độ phù hợp 1–5 với CV, chỉnh CV và soạn câu trả lời; bạn tự bấm nộp.",
+      "summary": "Chạy trên máy cá nhân theo README; tác giả từng dùng để tìm được việc rồi mở mã nguồn.",
+      "authorOrg": "career-ops",
+      "sourceRepo": "career-ops-hq/career-ops",
+      "sourceUrl": "https://github.com/career-ops-hq/career-ops",
+      "githubStars": "87,665",
+      "githubStarsAsOf": "10/12/2026",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Antigravity",
+        "OpenCode",
+        "GitHub Copilot"
+      ],
+      "useCases": [
+        "Sinh viên năm cuối lọc tin tuyển dụng phù hợp.",
+        "Chỉnh CV theo từng vị trí.",
+        "Chuẩn bị câu trả lời phỏng vấn."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+        "Đọc README của repo `career-ops-hq/career-ops` để chọn cách cài phù hợp với agent bạn đang dùng.",
+        "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+        "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+      ],
+      "faqs": [
+        {
+          "q": "Career-Ops dùng giấy phép gì, có được dùng thương mại không?",
+          "a": "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+        },
+        {
+          "q": "VNEconomics đã kiểm thử Career-Ops chưa?",
+          "a": "Chưa. Thông tin trên trang tóm tắt theo README của repo career-ops-hq/career-ops và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "data-analytics-skills",
+      "title": "Data Analytics Skills: 31 skill cho chuyên viên phân tích dữ liệu",
+      "categoryName": "Khoa học Dữ liệu, AI & Trực quan hóa",
+      "shortDesc": "31 skill hỗ trợ cả quy trình phân tích: kiểm tra chất lượng dữ liệu, phân tích sâu, viết tài liệu, dashboard, trình bày kết quả.",
+      "tldrAnswer": "Data Analytics Skills (nimrodfisher/data-analytics-skills) là repo mã nguồn mở trên GitHub với 583 sao (tính đến 10/12/2026), giấy phép MIT. 31 skill hỗ trợ cả quy trình phân tích: kiểm tra chất lượng dữ liệu, phân tích sâu, viết tài liệu, dashboard, trình bày kết quả.",
+      "summary": "README ghi không cần cài đặt, dùng cho mọi ngành.",
+      "authorOrg": "Nimrod Fisher",
+      "sourceRepo": "nimrodfisher/data-analytics-skills",
+      "sourceUrl": "https://github.com/nimrodfisher/data-analytics-skills",
+      "githubStars": "583",
+      "githubStarsAsOf": "10/12/2026",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Windsurf"
+      ],
+      "useCases": [
+        "Kiểm tra chất lượng dữ liệu khảo sát trước khi phân tích.",
+        "Phân tích sâu nguyên nhân biến động chỉ số.",
+        "Dạy môn Phân tích dữ liệu kinh doanh."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+        "Đọc README của repo `nimrodfisher/data-analytics-skills` để chọn cách cài phù hợp với agent bạn đang dùng.",
+        "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+        "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+      ],
+      "faqs": [
+        {
+          "q": "Data Analytics Skills dùng giấy phép gì, có được dùng thương mại không?",
+          "a": "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+        },
+        {
+          "q": "VNEconomics đã kiểm thử Data Analytics Skills chưa?",
+          "a": "Chưa. Thông tin trên trang tóm tắt theo README của repo nimrodfisher/data-analytics-skills và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "microsoft-fabric-skills",
+      "title": "Microsoft Fabric Skills: Skill chính thức cho Microsoft Fabric",
+      "categoryName": "Khoa học Dữ liệu, AI & Trực quan hóa",
+      "shortDesc": "Hướng dẫn dùng lại giúp AI hiểu các workload, API, mẫu truy vấn và thực hành vận hành của Microsoft Fabric; Power BI đóng gói riêng.",
+      "tldrAnswer": "Microsoft Fabric Skills (microsoft/skills-for-fabric) là repo mã nguồn mở trên GitHub với 1.423 sao (tính đến 10/12/2026), giấy phép MIT. Hướng dẫn dùng lại giúp AI hiểu các workload, API, mẫu truy vấn và thực hành vận hành của Microsoft Fabric; Power BI đóng gói riêng.",
+      "summary": "Repo chính thức của Microsoft, cài qua plugin marketplace theo README.",
+      "authorOrg": "Microsoft",
+      "sourceRepo": "microsoft/skills-for-fabric",
+      "sourceUrl": "https://github.com/microsoft/skills-for-fabric",
+      "githubStars": "1,423",
+      "githubStarsAsOf": "10/12/2026",
+      "license": "MIT",
+      "compatibleAgents": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Gemini CLI",
+        "Windsurf",
+        "OpenCode",
+        "GitHub Copilot"
+      ],
+      "useCases": [
+        "Làm báo cáo Power BI với AI hỗ trợ.",
+        "Truy vấn dữ liệu trên Fabric đúng chuẩn.",
+        "Dạy môn Hệ thống thông tin quản lý với công cụ doanh nghiệp."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+        "Đọc README của repo `microsoft/skills-for-fabric` để chọn cách cài phù hợp với agent bạn đang dùng.",
+        "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+        "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+      ],
+      "faqs": [
+        {
+          "q": "Microsoft Fabric Skills dùng giấy phép gì, có được dùng thương mại không?",
+          "a": "Repo dùng giấy phép MIT, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+        },
+        {
+          "q": "VNEconomics đã kiểm thử Microsoft Fabric Skills chưa?",
+          "a": "Chưa. Thông tin trên trang tóm tắt theo README của repo microsoft/skills-for-fabric và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
+        }
+      ],
+      "isMakeInVNE": false,
+      "isAcademicEEAT": false
+    },
+    {
+      "slug": "agentii-investment-intelligence",
+      "title": "Agentii Investment Intelligence: Nghiên cứu cổ phiếu Mỹ từ hồ sơ SEC",
+      "categoryName": "Kinh tế số & Phân tích Tài chính",
+      "shortDesc": "81 skill qua 14 mảng và 30 công cụ MCP cho nghiên cứu cổ phiếu, phủ hơn 1.146 cổ phiếu Mỹ với lịch sử hồ sơ SEC.",
+      "tldrAnswer": "Agentii Investment Intelligence (agentii-ai/agentii-investment-intelligence) là repo mã nguồn mở trên GitHub với 217 sao (tính đến 10/12/2026), giấy phép Apache-2.0. 81 skill qua 14 mảng và 30 công cụ MCP cho nghiên cứu cổ phiếu, phủ hơn 1.146 cổ phiếu Mỹ với lịch sử hồ sơ SEC.",
+      "summary": "README tự giới thiệu là lựa chọn mã nguồn mở thay FactSet, S&P Global, và cảnh báo không phải khuyến nghị đầu tư.",
+      "authorOrg": "Agentii AI",
+      "sourceRepo": "agentii-ai/agentii-investment-intelligence",
+      "sourceUrl": "https://github.com/agentii-ai/agentii-investment-intelligence",
+      "githubStars": "217",
+      "githubStarsAsOf": "10/12/2026",
+      "license": "Apache-2.0",
+      "compatibleAgents": [
+        "Claude Code",
+        "Codex",
+        "OpenCode"
+      ],
+      "useCases": [
+        "Phân tích báo cáo tài chính doanh nghiệp Mỹ trong môn Tài chính.",
+        "Tra cứu dữ liệu XBRL cho bài nghiên cứu.",
+        "Thực hành viết báo cáo phân tích cổ phiếu."
+      ],
+      "steps": [
+        "Mở khóa bằng 10 VNE Points để xem link GitHub chính thức.",
+        "Đọc README của repo `agentii-ai/agentii-investment-intelligence` để chọn cách cài phù hợp với agent bạn đang dùng.",
+        "Đặt thư mục skill (có file SKILL.md) vào thư mục skills của agent, ví dụ `.claude/skills/`, hoặc cài theo hướng dẫn của tác giả.",
+        "Thử với một việc nhỏ trước khi dùng cho công việc thật."
+      ],
+      "faqs": [
+        {
+          "q": "Agentii Investment Intelligence dùng giấy phép gì, có được dùng thương mại không?",
+          "a": "Repo dùng giấy phép Apache-2.0, cho phép sử dụng, sửa đổi và dùng thương mại, miễn là giữ thông báo bản quyền và nội dung giấy phép."
+        },
+        {
+          "q": "VNEconomics đã kiểm thử Agentii Investment Intelligence chưa?",
+          "a": "Chưa. Thông tin trên trang tóm tắt theo README của repo agentii-ai/agentii-investment-intelligence và số liệu GitHub ngày 10/12/2026. Hãy đọc README gốc trước khi cài."
         }
       ],
       "isMakeInVNE": false,
