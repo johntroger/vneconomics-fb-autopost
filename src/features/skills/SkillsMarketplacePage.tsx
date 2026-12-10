@@ -125,6 +125,38 @@ ${skill.samplePrompt}
   URL.revokeObjectURL(url);
 }
 
+/** Short display name for cover art: the part of the title before the first colon. */
+function shortSkillName(title: string): string {
+  const cut = title.split(/[:：]/)[0].trim();
+  return cut || title;
+}
+
+/** Subtitle after the first colon, or '' when the title has none. */
+function skillSubtitle(title: string): string {
+  const m = title.match(/[:：](.+)$/);
+  return m ? m[1].trim() : '';
+}
+
+/**
+ * Card heading: the cover already shows the short name, so the card body shows only the
+ * subtitle. The full title stays in the heading for screen readers and SEO.
+ */
+const SkillCardHeading: React.FC<{ title: string; as: 'h2' | 'h3' }> = ({ title, as: Tag }) => {
+  const sub = skillSubtitle(title);
+  return (
+    <Tag className="text-xs sm:text-[13px] font-semibold text-ink-800 dark:text-paper-100 group-hover:text-[#046bd2] line-clamp-2 leading-snug">
+      {sub ? (
+        <>
+          <span className="sr-only">{shortSkillName(title)}: </span>
+          {sub}
+        </>
+      ) : (
+        <span className="sr-only">{title}</span>
+      )}
+    </Tag>
+  );
+};
+
 const SkillCoverVisual: React.FC<{
   skill: AISkillItem;
   compact?: boolean;
@@ -146,8 +178,8 @@ const SkillCoverVisual: React.FC<{
 
       {/* Top Overlay Badges */}
       <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-1.5 z-10">
-        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-900/85 backdrop-blur-sm text-[10px] font-semibold text-white border border-white/15">
-          <Bot className="w-3 h-3 text-amber-300" />
+        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-900/85 backdrop-blur-sm text-[10px] font-semibold text-white border border-white/15 whitespace-nowrap shrink-0">
+          <Bot className="w-3 h-3 text-amber-300 shrink-0" />
           {diffLabel}
         </span>
         {skill.isMakeInVNE ? (
@@ -156,34 +188,46 @@ const SkillCoverVisual: React.FC<{
             Make-in-VNE
           </span>
         ) : skill.githubStars ? (
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-900/90 text-[10px] font-bold text-amber-300 border border-amber-400/30 shadow-sm">
-            <Star className="w-2.5 h-2.5 fill-amber-300 text-amber-300" />
+          <span
+            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-900/90 text-[10px] font-bold text-amber-300 border border-amber-400/30 shadow-sm whitespace-nowrap shrink-0"
+            title={skill.githubStarsAsOf ? `GitHub Stars (${skill.githubStarsAsOf})` : 'GitHub Stars'}
+          >
+            <Star className="w-2.5 h-2.5 fill-amber-300 text-amber-300 shrink-0" />
             {skill.githubStars}
-            {skill.githubStarsAsOf ? ` (${skill.githubStarsAsOf})` : ''}
+            {!compact && skill.githubStarsAsOf ? ` (${skill.githubStarsAsOf})` : ''}
           </span>
         ) : null}
       </div>
 
       {/* Center Graphic Typography */}
       <div className={`relative z-10 h-full flex flex-col justify-center px-3.5 ${compact ? 'pt-6 pb-7' : 'pt-7 pb-9 px-6'}`}>
-        <div className="flex flex-wrap items-center gap-1.5 mb-1">
-          <span className="px-1.5 py-0.5 rounded bg-white/15 text-[9px] font-semibold text-sky-100 border border-white/15 truncate max-w-[140px]">
-            {skill.categoryName}
-          </span>
-          <span className="px-1.5 py-0.5 rounded bg-amber-400/20 text-[9px] font-bold text-amber-200 border border-amber-300/30 whitespace-nowrap">
-            {`${getResourcePointCost(skill.pointsCost)} VNE`}
-          </span>
-        </div>
-        <div
-          className={`font-extrabold text-white leading-snug tracking-tight drop-shadow-sm ${
-            compact ? 'text-xs sm:text-[13px] line-clamp-1' : 'text-lg sm:text-2xl'
-          }`}
-        >
-          {skill.title}
-        </div>
-        <div className="text-[10px] text-sky-100/80 mt-0.5 truncate">
-          Agent: {skill.compatibleAgents.slice(0, 3).join(' • ')}
-        </div>
+        {compact ? (
+          <>
+            <div className="text-[9px] font-semibold uppercase tracking-wide text-sky-200/90 truncate mb-1">
+              {skill.categoryName}
+            </div>
+            <div className="font-extrabold text-white leading-snug tracking-tight drop-shadow-sm text-sm sm:text-base line-clamp-2">
+              {shortSkillName(skill.title)}
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="flex flex-wrap items-center gap-1.5 mb-1">
+              <span className="px-1.5 py-0.5 rounded bg-white/15 text-[9px] font-semibold text-sky-100 border border-white/15 truncate max-w-[220px]">
+                {skill.categoryName}
+              </span>
+              <span className="px-1.5 py-0.5 rounded bg-amber-400/20 text-[9px] font-bold text-amber-200 border border-amber-300/30 whitespace-nowrap">
+                {`${getResourcePointCost(skill.pointsCost)} VNE`}
+              </span>
+            </div>
+            <div className="font-extrabold text-white leading-snug tracking-tight drop-shadow-sm text-lg sm:text-2xl">
+              {skill.title}
+            </div>
+            <div className="text-[10px] text-sky-100/80 mt-0.5 truncate">
+              Agent: {skill.compatibleAgents.slice(0, 3).join(' • ')}
+            </div>
+          </>
+        )}
       </div>
 
       {/* Bottom Overlay Badges & Watermark */}
@@ -202,9 +246,11 @@ const SkillCoverVisual: React.FC<{
             </span>
           )}
         </div>
-        <span className="text-[8px] font-bold tracking-widest uppercase text-white/60 whitespace-nowrap">
-          VNECONOMICS.COM
-        </span>
+        {!compact && (
+          <span className="text-[8px] font-bold tracking-widest uppercase text-white/60 whitespace-nowrap">
+            VNECONOMICS.COM
+          </span>
+        )}
       </div>
     </div>
   );
@@ -978,10 +1024,8 @@ const SkillDetailView: React.FC<{ slug: string }> = ({ slug }) => {
               >
                 <SkillCoverVisual skill={rel} lang={lang === 'vi' ? 'vi' : 'en'} difficultyLabels={difficultyLabels} />
                 <div className="p-3.5 space-y-1.5">
-                  <div className="text-[10px] font-bold text-[#046bd2] truncate">{rel.categoryName}</div>
-                  <h3 className="text-xs sm:text-sm font-extrabold text-ink-950 dark:text-paper-50 group-hover:text-[#046bd2] line-clamp-1">
-                    {rel.title}
-                  </h3>
+                  <div className="text-[10px] font-bold text-[#046bd2] truncate">{rel.authorOrg}</div>
+                  <SkillCardHeading title={rel.title} as="h3" />
                   <p className="text-[11px] text-ink-500 dark:text-ink-400 line-clamp-2">{rel.shortDesc}</p>
                 </div>
               </Link>
@@ -1538,9 +1582,7 @@ export const SkillsMarketplacePage: React.FC = () => {
                             {skill.authorOrg}
                           </div>
                           <Link to={`/ai-skills/${skill.slug}/`}>
-                            <h2 className="text-xs sm:text-sm font-extrabold text-ink-950 dark:text-paper-50 group-hover:text-[#046bd2] line-clamp-1">
-                              {skill.title}
-                            </h2>
+                            <SkillCardHeading title={skill.title} as="h2" />
                           </Link>
                           <p className="text-[11px] text-ink-500 dark:text-ink-400 line-clamp-2 leading-relaxed">
                             {skill.shortDesc}
@@ -1551,9 +1593,15 @@ export const SkillsMarketplacePage: React.FC = () => {
                           <span className="px-2 py-0.5 rounded-md font-bold border bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800">
                             {getResourcePointCost(skill.pointsCost)} VNE
                           </span>
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 dark:bg-ink-800 text-ink-600 dark:text-ink-300 font-medium truncate">
-                            <Tag className="w-2.5 h-2.5 shrink-0" />
-                            {skill.primaryTag}
+                          <span
+                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 dark:bg-ink-800 text-ink-600 dark:text-ink-300 font-medium min-w-0"
+                            title={skill.compatibleAgents.join(' • ')}
+                          >
+                            <Bot className="w-2.5 h-2.5 shrink-0" />
+                            <span className="truncate">
+                              {skill.compatibleAgents[0]}
+                              {skill.compatibleAgents.length > 1 ? ` +${skill.compatibleAgents.length - 1}` : ''}
+                            </span>
                           </span>
                         </div>
                       </div>
