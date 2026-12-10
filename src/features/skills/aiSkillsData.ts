@@ -7,9 +7,14 @@ export type SkillCategorySlug =
   | 'all'
   | 'nckh-luan-an'
   | 'khoa-luan-giang-day'
+  | 'viet-bien-tap'
   | 'kinh-te-tai-chinh'
+  | 'phap-ly-ke-toan'
   | 'blockchain-web3'
   | 'marketing-seo-geo'
+  | 'thuong-mai-dien-tu'
+  | 'khoi-nghiep-san-pham'
+  | 'thiet-ke-hinh-anh-video'
   | 'vibecode-automation'
   | 'data-science-ai'
   | 'career-productivity'
@@ -64,12 +69,17 @@ export const SKILL_CATEGORIES: { slug: SkillCategorySlug; label: string }[] = [
   { slug: 'all', label: 'Tất cả AI Skills' },
   { slug: 'nckh-luan-an', label: 'NCKH & Luận án Tiến sĩ (Q1)' },
   { slug: 'khoa-luan-giang-day', label: 'Khóa luận & Giảng dạy ĐH' },
+  { slug: 'viet-bien-tap', label: 'Viết, Biên tập & Dịch thuật' },
   { slug: 'kinh-te-tai-chinh', label: 'Kinh tế số & Phân tích Tài chính' },
-  { slug: 'blockchain-web3', label: 'Blockchain, Cardano & Web3' },
+  { slug: 'phap-ly-ke-toan', label: 'Pháp lý, Kế toán & Tuân thủ' },
+  { slug: 'blockchain-web3', label: 'Blockchain & Web3 (Cardano, Solana, EVM)' },
   { slug: 'marketing-seo-geo', label: 'Digital Marketing & SEO/GEO' },
+  { slug: 'thuong-mai-dien-tu', label: 'Thương mại điện tử & Bán hàng' },
+  { slug: 'khoi-nghiep-san-pham', label: 'Khởi nghiệp & Quản lý sản phẩm' },
+  { slug: 'thiet-ke-hinh-anh-video', label: 'Thiết kế, Hình ảnh & Video' },
   { slug: 'vibecode-automation', label: 'Vibe Coding & Tự động hóa' },
   { slug: 'data-science-ai', label: 'Khoa học Dữ liệu, AI & Trực quan hóa' },
-  { slug: 'career-productivity', label: 'Nghề nghiệp, Sáng tạo & Năng suất' },
+  { slug: 'career-productivity', label: 'Nghề nghiệp, Nhân sự & Năng suất' },
   { slug: 'powerpoint-slides', label: 'Thiết kế PowerPoint & Slide' },
 ];
 
@@ -98,12 +108,17 @@ export const SKILL_CATEGORIES_EN: Record<SkillCategorySlug, string> = {
   all: 'All AI Skills',
   'nckh-luan-an': 'Q1 Research & Doctoral Dissertations',
   'khoa-luan-giang-day': 'Undergraduate Theses & Teaching',
+  'viet-bien-tap': 'Writing, Editing & Translation',
   'kinh-te-tai-chinh': 'Digital Economy & Financial Analysis',
-  'blockchain-web3': 'Blockchain, Cardano & Web3',
+  'phap-ly-ke-toan': 'Legal, Accounting & Compliance',
+  'blockchain-web3': 'Blockchain & Web3 (Cardano, Solana, EVM)',
   'marketing-seo-geo': 'Digital Marketing & SEO/GEO',
+  'thuong-mai-dien-tu': 'E-commerce & Sales',
+  'khoi-nghiep-san-pham': 'Startups & Product Management',
+  'thiet-ke-hinh-anh-video': 'Design, Images & Video',
   'vibecode-automation': 'Vibe Coding & Automation',
   'data-science-ai': 'Data Science, AI & Visualization',
-  'career-productivity': 'Career, Presentation & Productivity',
+  'career-productivity': 'Careers, HR & Productivity',
   'powerpoint-slides': 'PowerPoint & Slide Design',
 };
 
