@@ -1,0 +1,34 @@
+{
+  "stage": "ready",
+  "period_key": "2026-12-11",
+  "cutoff": "2026-12-11T07:35:00+07:00",
+  "coverage_from": "2026-12-10T07:35:00+07:00",
+  "observations": {
+    "vcb": {
+      "timestamp": "12/11/2026 7:20:51 AM",
+      "cash_buy": 25770,
+      "transfer_buy": 25800,
+      "sell": 26180
+    },
+    "gold": {
+      "timestamp": "2026-12-11T07:30:06+07:00",
+      "source": "Webgia",
+      "buy_per_chi": 13250000,
+      "sell_per_chi": 13650000
+    },
+    "fuel": {
+      "effective": "2026-12-10T15:00:00+07:00",
+      "basis": "regulated maximum VND/litre",
+      "e5": 17928,
+      "e10": 18733,
+      "diesel": 23805
+    },
+    "oil": {
+      "session": "2026-12-10",
+      "brent": 90.18,
+      "wti": 81.91,
+      "source": "VNA"
+    }
+  },
+  "next_step": "Validate and test draft, mark ready, commit this package only, push main and verify multilingual publication and image."
+}

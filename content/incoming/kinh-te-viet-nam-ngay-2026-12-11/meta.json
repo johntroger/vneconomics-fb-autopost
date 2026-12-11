@@ -1,0 +1,456 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "kinh-te-viet-nam-ngay-2026-12-11",
+  "pillar_slug": "tin-kinh-te-viet-nam",
+  "published_at": "2026-12-11T07:35:00+07:00",
+  "reading_minutes": 6,
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-11",
+    "period_range": {
+      "from": "2026-12-11",
+      "to": "2026-12-11"
+    },
+    "focus_tags": [
+      "chung-khoan-bds",
+      "tien-te-ngan-hang",
+      "lam-phat-gia-ca",
+      "doanh-nghiep-chinh-sach"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "VN-Index, đóng cửa 10/12",
+          "en": "VN-Index, 10 Dec close",
+          "zh": "VN指数，12月10日收盘"
+        },
+        "value": "1,672.03",
+        "change": {
+          "vi": "+0,05 điểm so với phiên trước",
+          "en": "+0.05 point vs previous session",
+          "zh": "较前一交易日上涨0.05点"
+        },
+        "trend": "neutral"
+      },
+      {
+        "label": {
+          "vi": "SJC, tham chiếu sáng 11/12",
+          "en": "SJC, 11 Dec morning reference",
+          "zh": "SJC，12月11日早间参考价"
+        },
+        "value": "136.5M VND",
+        "change": {
+          "vi": "Giá bán/lượng; Webgia 07:30",
+          "en": "Sell/tael; Webgia at 07:30",
+          "zh": "每越南两卖出价；Webgia于07:30"
+        }
+      },
+      {
+        "label": {
+          "vi": "USD Vietcombank, bán ra",
+          "en": "Vietcombank USD sell",
+          "zh": "越南外贸银行美元卖出价"
+        },
+        "value": "26,180 VND",
+        "change": {
+          "vi": "XML 07:20 ngày 11/12",
+          "en": "XML, 07:20 on 11 Dec",
+          "zh": "12月11日07:20的XML数据"
+        }
+      },
+      {
+        "label": {
+          "vi": "E10 RON95-III, giá tối đa",
+          "en": "E10 RON95-III maximum price",
+          "zh": "E10 RON95-III最高售价"
+        },
+        "value": "18,733 VND/L",
+        "change": {
+          "vi": "+151 đồng/lít từ 10/12",
+          "en": "+151 VND/litre from 10 Dec",
+          "zh": "12月10日起每升上调151盾"
+        },
+        "trend": "up"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "dieu-chinh-nhien-lieu-10-12-2026",
+      "type": "grouped_bar",
+      "title": {
+        "vi": "Xăng tăng nhẹ, diesel giảm trong kỳ mới",
+        "en": "Petrol Rises Slightly, Diesel Falls",
+        "zh": "新周期汽油小涨、柴油下调"
+      },
+      "subtitle": {
+        "vi": "Giá bán tối đa; đồng/lít. Hai kỳ hiệu lực từ 15:00 ngày 03/12 và 10/12.",
+        "en": "Maximum retail prices, VND/litre; effective from 15:00 on 3 and 10 December.",
+        "zh": "最高零售价，越南盾／升；分别自12月3日及10日15:00执行。"
+      },
+      "unit": {
+        "vi": "Đồng/lít",
+        "en": "VND/litre",
+        "zh": "越南盾／升"
+      },
+      "x_labels": {
+        "vi": [
+          "E5 RON92",
+          "E10 RON95-III",
+          "Diesel 0,05S"
+        ],
+        "en": [
+          "E5 RON92",
+          "E10 RON95-III",
+          "Diesel 0.05S"
+        ],
+        "zh": [
+          "E5 RON92汽油",
+          "E10 RON95-III汽油",
+          "0.05S柴油"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Kỳ 03/12",
+            "en": "3 December adjustment",
+            "zh": "12月3日周期"
+          },
+          "values": [
+            17844,
+            18582,
+            24787
+          ]
+        },
+        {
+          "name": {
+            "vi": "Kỳ 10/12",
+            "en": "10 December adjustment",
+            "zh": "12月10日周期"
+          },
+          "values": [
+            17928,
+            18733,
+            23805
+          ]
+        }
+      ],
+      "source": {
+        "vi": "Báo Điện tử Chính phủ kỳ 03/12; VTV và bảng điều hành NDH kỳ 10/12/2026.",
+        "en": "Vietnam Government News for 3 December; VTV and NDH’s regulated-price table for 10 December 2026.",
+        "zh": "12月3日数据据越南政府电子报；12月10日据VTV与NDH调价表。"
+      },
+      "as_of": "2026-12-10"
+    }
+  ],
+  "title": {
+    "vi": "Kinh tế Việt Nam 11/12: Xăng tăng, diesel giảm; chứng khoán chững lại",
+    "en": "Vietnam, 11 December: Petrol Rises, Diesel Falls, Stocks Pause",
+    "zh": "越南经济12月11日：汽油上涨、柴油下调，股市暂歇"
+  },
+  "excerpt": {
+    "vi": "Kỳ giá xăng dầu mới đi hai chiều, VN-Index gần như đứng yên; cập nhật vàng, USD, dầu quốc tế cùng tin logistics Lạng Sơn và hỗ trợ kiều bào về nghĩa vụ thuế.",
+    "en": "The new fuel adjustment moves petrol and diesel in opposite directions as stocks pause. Gold, USD, oil, Lang Son logistics and overseas Vietnamese tax support complete the briefing.",
+    "zh": "新一轮汽油与柴油调价方向相反，股市接近持平；附黄金、美元、国际原油、谅山物流试点及侨胞税务支持消息。"
+  },
+  "tldr": {
+    "vi": "Từ 15:00 ngày 10/12, E10 RON95-III tối đa 18.733 đồng/lít, diesel 0,05S 23.805 đồng/lít. VN-Index chốt 1.672,03 điểm, tăng 0,05 điểm. USD Vietcombank lúc 07:20 bán 26.180 đồng; SJC tham chiếu 132,5–136,5 triệu đồng/lượng. Tin 24 giờ đáng chú ý gồm thử nghiệm xe tự hành thông quan ban đêm và cơ chế ưu tiên hỗ trợ kiều bào gỡ vướng thuế.",
+    "en": "From 15:00 on 10 December, maximum E10 RON95-III is VND 18,733/litre and 0.05S diesel VND 23,805. The VN-Index closed at 1,672.03, up 0.05 point. Vietcombank sells USD at VND 26,180 at 07:20; SJC’s reference is VND 132.5–136.5 million per tael. Night-time autonomous freight trials and priority tax support for overseas Vietnamese lead the business and policy news.",
+    "zh": "12月10日15:00起，E10 RON95-III汽油每升最高18,733越南盾，0.05S柴油23,805越南盾。VN指数收于1,672.03点，上涨0.05点。07:20美元卖出价26,180越南盾；SJC参考买卖价每越南两1.325亿至1.365亿越南盾。重点关注夜间无人货运试点与侨胞税务优先支持机制。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Kinh tế Việt Nam 11/12: Xăng dầu mới, vàng, USD, chứng khoán",
+      "en": "Vietnam, 11 December: Fuel Adjustment, Gold, USD and Stocks",
+      "zh": "12月11日越南经济：成品油调价、黄金、美元与股市"
+    },
+    "description": {
+      "vi": "Bản tin sáng 11/12/2026: giá xăng dầu mới, VN-Index, vàng SJC, USD và dầu quốc tế; logistics Lạng Sơn, hỗ trợ kiều bào về nghĩa vụ thuế.",
+      "en": "Vietnam morning briefing, 11 December 2026: new fuel prices, stocks, SJC gold, USD and oil, Lang Son logistics trials and overseas Vietnamese tax support.",
+      "zh": "2026年12月11日越南晨报：成品油新价格、股市、SJC黄金、美元与原油，以及谅山物流试点和侨胞税务支持。"
+    }
+  },
+  "featured_image": {
+    "file": "kinh-te-viet-nam-ngay-2026-12-11-cover.png",
+    "alt": {
+      "vi": "Minh họa khái niệm đô thị, cầu và cảng hàng hóa cho bản tin kinh tế Việt Nam.",
+      "en": "Conceptual illustration of a city, bridge and cargo port for a Vietnam economy briefing.",
+      "zh": "越南经济简报的城市、桥梁与货运港口概念插图。"
+    },
+    "caption": {
+      "vi": "Minh họa đồ họa: VNEconomics; không mô tả một dự án thực tế và không chứa số liệu.",
+      "en": "Graphic illustration by VNEconomics; not a depiction of an actual project and contains no data.",
+      "zh": "VNEconomics绘制的概念插图，不代表实际项目，也不包含统计数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Giá vàng và tỷ giá được đọc theo chiều nào?",
+        "a": "Mua vào là doanh nghiệp hoặc ngân hàng mua từ khách hàng; bán ra là họ bán cho khách hàng. Một lượng vàng Việt Nam tương đương 37,5 gram."
+      }
+    ],
+    "en": [
+      {
+        "q": "Whose perspective do buying and selling quotes use?",
+        "a": "Buying means the dealer or bank buys from the customer; selling means it sells to the customer. One Vietnamese gold tael equals 37.5 grams."
+      }
+    ],
+    "zh": [
+      {
+        "q": "买入价和卖出价采用谁的视角？",
+        "a": "买入是商家或银行向客户买入；卖出是向客户出售。一越南两黄金等于37.5克。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "url": "https://www.japan-sec.vn/cap-nhat-tin-ngay-10-12-2026/",
+        "title": "Tổng kết thị trường ngày 10/12",
+        "publisher": "Chứng khoán Nhật Bản (JSI)",
+        "accessed_at": "2026-12-11",
+        "published_at": "2026-12-10"
+      },
+      {
+        "url": "https://vixs.vn/toan-canh-thi-truong-cuoi-phien-165.html",
+        "title": "Toàn cảnh thị trường cuối phiên 10/12",
+        "publisher": "Chứng khoán VIX",
+        "accessed_at": "2026-12-11",
+        "published_at": "2026-12-10"
+      },
+      {
+        "url": "https://webgia.com/gia-vang/sjc/11-12-2026.html",
+        "title": "Bảng giá SJC cập nhật 07:30 ngày 11/12",
+        "publisher": "Webgia",
+        "accessed_at": "2026-12-11"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "title": "Tỷ giá XML, 07:20 ngày 11/12",
+        "publisher": "Vietcombank",
+        "accessed_at": "2026-12-11"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/gia-dau-the-gioi-bien-dong-trai-chieu-truoc-lo-ngai-rui-ro-nguon-cung-post1153904.vnp",
+        "title": "Giá dầu thế giới biến động trái chiều",
+        "publisher": "TTXVN / VietnamPlus",
+        "accessed_at": "2026-12-11",
+        "published_at": "2026-12-11"
+      },
+      {
+        "url": "https://vtv.vn/gia-xang-tang-tro-lai-100261210144732959.htm",
+        "title": "Giá xăng tăng trở lại",
+        "publisher": "VTV",
+        "accessed_at": "2026-12-11",
+        "published_at": "2026-12-10"
+      },
+      {
+        "url": "https://ndh.vn/gia-xang-dau/",
+        "title": "Bảng giá bán tối đa kỳ 10/12",
+        "publisher": "NDH",
+        "accessed_at": "2026-12-11"
+      },
+      {
+        "url": "https://baochinhphu.vn/gia-xang-tiep-tuc-giam-102261203144649191.htm",
+        "title": "Kỳ giá xăng dầu 03/12",
+        "publisher": "Báo Điện tử Chính phủ",
+        "accessed_at": "2026-12-11",
+        "published_at": "2026-12-03"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/lang-son-van-hanh-thu-nghiem-xe-tu-hanh-igv-thong-quan-hang-hoa-vao-ban-dem-post1153849.vnp",
+        "title": "Lạng Sơn thử nghiệm xe tự hành thông quan ban đêm",
+        "publisher": "TTXVN / VietnamPlus",
+        "accessed_at": "2026-12-11",
+        "published_at": "2026-12-10"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/mo-luong-xanh-ho-tro-kieu-bao-go-vuong-ve-tam-hoan-xuat-canh-do-nghia-vu-thue-post1153872.vnp",
+        "title": "Ưu tiên hỗ trợ kiều bào gỡ vướng nghĩa vụ thuế",
+        "publisher": "TTXVN / VietnamPlus",
+        "accessed_at": "2026-12-11",
+        "published_at": "2026-12-10"
+      }
+    ],
+    "en": [
+      {
+        "url": "https://www.japan-sec.vn/cap-nhat-tin-ngay-10-12-2026/",
+        "title": "Market recap, 10 December",
+        "publisher": "Japan Securities (JSI)",
+        "accessed_at": "2026-12-11",
+        "published_at": "2026-12-10"
+      },
+      {
+        "url": "https://vixs.vn/toan-canh-thi-truong-cuoi-phien-165.html",
+        "title": "Market close overview, 10 December",
+        "publisher": "VIX Securities",
+        "accessed_at": "2026-12-11",
+        "published_at": "2026-12-10"
+      },
+      {
+        "url": "https://webgia.com/gia-vang/sjc/11-12-2026.html",
+        "title": "SJC table updated 07:30 on 11 December",
+        "publisher": "Webgia",
+        "accessed_at": "2026-12-11"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "title": "XML exchange rates, 07:20 on 11 December",
+        "publisher": "Vietcombank",
+        "accessed_at": "2026-12-11"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/gia-dau-the-gioi-bien-dong-trai-chieu-truoc-lo-ngai-rui-ro-nguon-cung-post1153904.vnp",
+        "title": "Oil benchmarks move in opposite directions",
+        "publisher": "VNA / VietnamPlus",
+        "accessed_at": "2026-12-11",
+        "published_at": "2026-12-11"
+      },
+      {
+        "url": "https://vtv.vn/gia-xang-tang-tro-lai-100261210144732959.htm",
+        "title": "Petrol prices rise again",
+        "publisher": "Vietnam Television",
+        "accessed_at": "2026-12-11",
+        "published_at": "2026-12-10"
+      },
+      {
+        "url": "https://ndh.vn/gia-xang-dau/",
+        "title": "Maximum retail-price table, 10 December",
+        "publisher": "NDH",
+        "accessed_at": "2026-12-11"
+      },
+      {
+        "url": "https://baochinhphu.vn/gia-xang-tiep-tuc-giam-102261203144649191.htm",
+        "title": "Fuel adjustment, 3 December",
+        "publisher": "Vietnam Government News",
+        "accessed_at": "2026-12-11",
+        "published_at": "2026-12-03"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/lang-son-van-hanh-thu-nghiem-xe-tu-hanh-igv-thong-quan-hang-hoa-vao-ban-dem-post1153849.vnp",
+        "title": "Lang Son trials autonomous night-time freight clearance",
+        "publisher": "VNA / VietnamPlus",
+        "accessed_at": "2026-12-11",
+        "published_at": "2026-12-10"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/mo-luong-xanh-ho-tro-kieu-bao-go-vuong-ve-tam-hoan-xuat-canh-do-nghia-vu-thue-post1153872.vnp",
+        "title": "Priority tax support for overseas Vietnamese",
+        "publisher": "VNA / VietnamPlus",
+        "accessed_at": "2026-12-11",
+        "published_at": "2026-12-10"
+      }
+    ],
+    "zh": [
+      {
+        "url": "https://www.japan-sec.vn/cap-nhat-tin-ngay-10-12-2026/",
+        "title": "12月10日市场综述",
+        "publisher": "日本证券JSI",
+        "accessed_at": "2026-12-11",
+        "published_at": "2026-12-10"
+      },
+      {
+        "url": "https://vixs.vn/toan-canh-thi-truong-cuoi-phien-165.html",
+        "title": "12月10日收盘概览",
+        "publisher": "VIX证券",
+        "accessed_at": "2026-12-11",
+        "published_at": "2026-12-10"
+      },
+      {
+        "url": "https://webgia.com/gia-vang/sjc/11-12-2026.html",
+        "title": "12月11日07:30更新的SJC报价表",
+        "publisher": "Webgia报价平台",
+        "accessed_at": "2026-12-11"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "title": "12月11日07:20的XML汇率",
+        "publisher": "越南外贸银行",
+        "accessed_at": "2026-12-11"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/gia-dau-the-gioi-bien-dong-trai-chieu-truoc-lo-ngai-rui-ro-nguon-cung-post1153904.vnp",
+        "title": "国际油价走势分化",
+        "publisher": "越通社／VietnamPlus",
+        "accessed_at": "2026-12-11",
+        "published_at": "2026-12-11"
+      },
+      {
+        "url": "https://vtv.vn/gia-xang-tang-tro-lai-100261210144732959.htm",
+        "title": "汽油价格再次上涨",
+        "publisher": "越南电视台",
+        "accessed_at": "2026-12-11",
+        "published_at": "2026-12-10"
+      },
+      {
+        "url": "https://ndh.vn/gia-xang-dau/",
+        "title": "12月10日最高零售价表",
+        "publisher": "NDH财经",
+        "accessed_at": "2026-12-11"
+      },
+      {
+        "url": "https://baochinhphu.vn/gia-xang-tiep-tuc-giam-102261203144649191.htm",
+        "title": "12月3日成品油调价",
+        "publisher": "越南政府电子报",
+        "accessed_at": "2026-12-11",
+        "published_at": "2026-12-03"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/lang-son-van-hanh-thu-nghiem-xe-tu-hanh-igv-thong-quan-hang-hoa-vao-ban-dem-post1153849.vnp",
+        "title": "谅山试点夜间无人货运通关",
+        "publisher": "越通社／VietnamPlus",
+        "accessed_at": "2026-12-11",
+        "published_at": "2026-12-10"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/mo-luong-xanh-ho-tro-kieu-bao-go-vuong-ve-tam-hoan-xuat-canh-do-nghia-vu-thue-post1153872.vnp",
+        "title": "优先协助侨胞处理税务问题",
+        "publisher": "越通社／VietnamPlus",
+        "accessed_at": "2026-12-11",
+        "published_at": "2026-12-10"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Giá dầu thô giảm có làm cước vận tải giảm ngay không?",
+      "options": [
+        "Có, mọi cước giảm đúng cùng tỷ lệ",
+        "Không nhất thiết, còn tùy nhiên liệu, hợp đồng và chi phí khác",
+        "Có, mọi cửa hàng xăng dầu tự giảm ngay",
+        "Không bao giờ có ảnh hưởng"
+      ],
+      "correctIndex": 1,
+      "explanation": "Chi phí nhiên liệu là một phần của chi phí vận tải; giá dầu, giá bán lẻ và cước có nhịp điều chỉnh khác nhau.",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    },
+    "en": {
+      "prompt": "Does a crude-oil decline immediately reduce freight rates?",
+      "options": [
+        "Yes, all freight rates fall by the same percentage",
+        "Not necessarily; fuel, contracts and other costs matter",
+        "Yes, every station immediately cuts its price",
+        "It can never have an effect"
+      ],
+      "correctIndex": 1,
+      "explanation": "Fuel is one component of transport costs; crude, retail fuel and freight pricing have different adjustment rhythms.",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    },
+    "zh": {
+      "prompt": "原油下跌会立即使运费下降吗？",
+      "options": [
+        "会，所有运费按同一比例下降",
+        "未必，还取决于燃料、合同和其他成本",
+        "会，所有加油站立即降价",
+        "永远不会产生影响"
+      ],
+      "correctIndex": 1,
+      "explanation": "燃料只是运输成本的一部分；原油、零售油价和运费有不同调整节奏。",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    }
+  }
+}
