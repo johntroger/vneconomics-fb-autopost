@@ -1,0 +1,323 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-ai-ngay-2026-12-11",
+  "pillar_slug": "tin-tri-tue-nhan-tao",
+  "published_at": "2026-12-11T07:32:38+07:00",
+  "reading_minutes": 5,
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-11",
+    "period_range": {
+      "from": "2026-12-11",
+      "to": "2026-12-11"
+    },
+    "focus_tags": [
+      "mo-hinh-nen-tang",
+      "ai-agent-tu-dong-hoa",
+      "dau-tu-thi-truong-ai",
+      "phap-ly-an-toan-ai"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "Đầu vào âm thanh Transcribe 1",
+          "en": "Transcribe 1 audio input",
+          "zh": "Transcribe 1音频输入价格"
+        },
+        "value": "$1.25/1M",
+        "trend": "neutral"
+      },
+      {
+        "label": {
+          "vi": "Bản ghi dài tối đa",
+          "en": "Maximum recording duration",
+          "zh": "录音时长上限"
+        },
+        "value": "8 h",
+        "trend": "neutral"
+      },
+      {
+        "label": {
+          "vi": "Vòng vốn ZaiNar công bố",
+          "en": "ZaiNar announced funding",
+          "zh": "ZaiNar公布融资金额"
+        },
+        "value": "$190M",
+        "trend": "neutral"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "gia-api-phien-am",
+      "type": "grouped_bar",
+      "title": {
+        "vi": "Giá API cho hai thế hệ phiên âm bản ghi của Google",
+        "en": "Google recorded-audio transcription API prices",
+        "zh": "谷歌两代录音转写模型API价格"
+      },
+      "subtitle": {
+        "vi": "Gói Standard trả phí; tách token âm thanh đầu vào và token văn bản đầu ra",
+        "en": "Standard paid tier; audio input and text output tokens shown separately",
+        "zh": "Standard付费层；音频输入与文本输出词元分别列示"
+      },
+      "unit": {
+        "vi": "USD/triệu token",
+        "en": "USD/million tokens",
+        "zh": "美元/百万词元"
+      },
+      "source": {
+        "vi": "Bảng giá Gemini Developer API, kiểm tra 11/12/2026",
+        "en": "Gemini Developer API pricing, checked December 11, 2026",
+        "zh": "Gemini Developer API价格表，2026年12月11日核查"
+      },
+      "as_of": "2026-12-11",
+      "x_labels": {
+        "vi": [
+          "Gemini 3.5 Transcribe",
+          "Gemini Transcribe 1"
+        ],
+        "en": [
+          "Gemini 3.5 Transcribe",
+          "Gemini Transcribe 1"
+        ],
+        "zh": [
+          "旧版Gemini 3.5 Transcribe",
+          "新版Gemini Transcribe 1"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Âm thanh đầu vào",
+            "en": "Audio input",
+            "zh": "音频输入"
+          },
+          "values": [
+            2,
+            1.25
+          ]
+        },
+        {
+          "name": {
+            "vi": "Văn bản đầu ra",
+            "en": "Text output",
+            "zh": "文本输出"
+          },
+          "values": [
+            12,
+            7.5
+          ]
+        }
+      ]
+    }
+  ],
+  "title": {
+    "vi": "Bản tin AI 11/12/2026: Google ra mắt mô hình phiên âm, ZaiNar huy động 190 triệu USD",
+    "en": "AI News December 11, 2026: Google Launches Transcription Models, ZaiNar Raises $190M",
+    "zh": "2026年12月11日AI快讯：谷歌推出转写模型，ZaiNar融资1.9亿美元"
+  },
+  "excerpt": {
+    "vi": "Google công bố Gemini Transcribe 1 và bản phiên âm trực tiếp, đồng thời mở rộng kiểm tra nguồn gốc nội dung. ZaiNar gọi vốn cho hạ tầng định vị phục vụ AI trong thế giới thực.",
+    "en": "Google introduces Gemini Transcribe 1 and a live transcription model, expands content provenance checks, and ZaiNar raises funding for physical AI spatial infrastructure.",
+    "zh": "谷歌发布Gemini Transcribe 1及实时转写模型，并扩展内容来源验证。ZaiNar为面向物理AI的空间基础设施完成融资。"
+  },
+  "tldr": {
+    "vi": "Gemini Transcribe 1 xử lý bản ghi dài tối đa 8 giờ, với giá API 1,25 USD/triệu token âm thanh đầu vào. SynthID Detector bổ sung C2PA. ZaiNar công bố vòng vốn 190 triệu USD, định giá sau đầu tư 3,5 tỷ USD.",
+    "en": "Gemini Transcribe 1 handles recordings up to eight hours, with API audio input priced at $1.25 per million tokens. SynthID Detector adds C2PA checks. ZaiNar announces $190 million at a $3.5 billion post-money valuation.",
+    "zh": "Gemini Transcribe 1支持最长8小时录音，API音频输入每百万词元1.25美元。SynthID Detector新增C2PA检查。ZaiNar宣布融资1.9亿美元，投后估值35亿美元。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Bản tin AI 11/12/2026: Google ra mắt mô hình phiên âm",
+      "en": "AI News December 11, 2026: Google Transcribe and ZaiNar Funding",
+      "zh": "2026年12月11日AI快讯：谷歌转写模型与ZaiNar融资"
+    },
+    "description": {
+      "vi": "Google ra mắt mô hình phiên âm Gemini Transcribe, cập nhật SynthID Detector; ZaiNar huy động 190 triệu USD cho hạ tầng AI trong thế giới thực.",
+      "en": "Google launches Gemini Transcribe models and updates SynthID Detector, while ZaiNar raises $190 million to expand spatial infrastructure for physical AI.",
+      "zh": "12月11日AI晨报：谷歌发布Gemini Transcribe语音转写模型、升级SynthID Detector；ZaiNar融资1.9亿美元，用于扩展物理AI空间感知基础设施。"
+    }
+  },
+  "featured_image": {
+    "file": "tin-ai-ngay-2026-12-11-giong-noi-xac-thuc-khong-gian.png",
+    "alt": {
+      "vi": "Đồ họa micro, khiên kiểm chứng và các nút định vị kết nối trên nền xanh đậm.",
+      "en": "Illustration of a microphone, verification shield and connected positioning nodes on a dark blue background.",
+      "zh": "深蓝背景上的麦克风、验证盾牌和相互连接的定位节点示意图。"
+    },
+    "caption": {
+      "vi": "Đồ họa: VNEconomics. Hình minh họa, không biểu diễn số liệu.",
+      "en": "Illustration: VNEconomics. No quantitative data depicted.",
+      "zh": "插图：VNEconomics。不代表定量数据。"
+    }
+  },
+  "images": [],
+  "citations": {
+    "vi": [
+      {
+        "publisher": "Google",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+        "title": "Google ra mắt Gemini Transcribe 1 và Transcribe Live 1",
+        "published_at": "2026-12-10",
+        "accessed_at": "2026-12-11"
+      },
+      {
+        "publisher": "Google DeepMind",
+        "url": "https://deepmind.google/models/model-cards/gemini-transcribe-1/",
+        "title": "Tài liệu mô tả hai mô hình Gemini Transcribe",
+        "published_at": "2026-12-10",
+        "accessed_at": "2026-12-11"
+      },
+      {
+        "publisher": "Google",
+        "url": "https://aistudio.google.com/docs/pricing",
+        "title": "Bảng giá Gemini Developer API",
+        "accessed_at": "2026-12-11"
+      },
+      {
+        "publisher": "Google",
+        "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
+        "title": "Cập nhật SynthID Detector và Verify AI",
+        "published_at": "2026-12-10",
+        "accessed_at": "2026-12-11"
+      },
+      {
+        "publisher": "Google Cloud",
+        "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/ai-content-detection",
+        "title": "Tài liệu kiểm tra nội dung tạo bằng AI với Verify AI",
+        "accessed_at": "2026-12-11"
+      },
+      {
+        "publisher": "ZaiNar",
+        "url": "https://zainartech.com/news/series-a2",
+        "title": "ZaiNar công bố vòng vốn 190 triệu USD",
+        "published_at": "2026-12-10",
+        "accessed_at": "2026-12-11"
+      }
+    ],
+    "en": [
+      {
+        "publisher": "Google",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+        "title": "Google launches Gemini Transcribe 1 and Transcribe Live 1",
+        "published_at": "2026-12-10",
+        "accessed_at": "2026-12-11"
+      },
+      {
+        "publisher": "Google DeepMind",
+        "url": "https://deepmind.google/models/model-cards/gemini-transcribe-1/",
+        "title": "Gemini Transcribe model card",
+        "published_at": "2026-12-10",
+        "accessed_at": "2026-12-11"
+      },
+      {
+        "publisher": "Google",
+        "url": "https://aistudio.google.com/docs/pricing",
+        "title": "Gemini Developer API pricing",
+        "accessed_at": "2026-12-11"
+      },
+      {
+        "publisher": "Google",
+        "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
+        "title": "SynthID Detector and Verify AI update",
+        "published_at": "2026-12-10",
+        "accessed_at": "2026-12-11"
+      },
+      {
+        "publisher": "Google Cloud",
+        "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/ai-content-detection",
+        "title": "Verify AI content detection documentation",
+        "accessed_at": "2026-12-11"
+      },
+      {
+        "publisher": "ZaiNar",
+        "url": "https://zainartech.com/news/series-a2",
+        "title": "ZaiNar announces $190 million funding round",
+        "published_at": "2026-12-10",
+        "accessed_at": "2026-12-11"
+      }
+    ],
+    "zh": [
+      {
+        "publisher": "Google",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+        "title": "谷歌发布Gemini Transcribe 1与Transcribe Live 1",
+        "published_at": "2026-12-10",
+        "accessed_at": "2026-12-11"
+      },
+      {
+        "publisher": "Google DeepMind",
+        "url": "https://deepmind.google/models/model-cards/gemini-transcribe-1/",
+        "title": "Gemini Transcribe模型卡",
+        "published_at": "2026-12-10",
+        "accessed_at": "2026-12-11"
+      },
+      {
+        "publisher": "Google",
+        "url": "https://aistudio.google.com/docs/pricing",
+        "title": "Gemini Developer API价格表",
+        "accessed_at": "2026-12-11"
+      },
+      {
+        "publisher": "Google",
+        "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
+        "title": "SynthID Detector与Verify AI更新",
+        "published_at": "2026-12-10",
+        "accessed_at": "2026-12-11"
+      },
+      {
+        "publisher": "Google Cloud",
+        "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/ai-content-detection",
+        "title": "Verify AI内容检测文档",
+        "accessed_at": "2026-12-11"
+      },
+      {
+        "publisher": "ZaiNar",
+        "url": "https://zainartech.com/news/series-a2",
+        "title": "ZaiNar宣布融资1.9亿美元",
+        "published_at": "2026-12-10",
+        "accessed_at": "2026-12-11"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Hai chuỗi số liệu trong biểu đồ giá API phân biệt điều gì?",
+      "options": [
+        "Token âm thanh đầu vào và token văn bản đầu ra",
+        "Giá cổ phiếu và lợi nhuận của Google",
+        "Độ chính xác tại Việt Nam và tại Mỹ",
+        "Giá theo giờ của gói miễn phí và trả phí"
+      ],
+      "correctIndex": 0,
+      "explanation": "Bảng giá Standard tính riêng hai loại token. Tổng phí còn phụ thuộc lượng âm thanh đầu vào và văn bản đầu ra thực tế.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "What do the two data series in the API pricing chart distinguish?",
+      "options": [
+        "Audio input tokens and text output tokens",
+        "Google share price and profit",
+        "Accuracy in Vietnam and the United States",
+        "Hourly prices for free and paid plans"
+      ],
+      "correctIndex": 0,
+      "explanation": "Standard pricing bills the two token types separately. Total cost depends on actual audio input and text output volumes.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "API价格图中的两组数据区分什么？",
+      "options": [
+        "音频输入词元与文本输出词元",
+        "谷歌股价与利润",
+        "越南与美国的识别准确率",
+        "免费与付费方案的每小时价格"
+      ],
+      "correctIndex": 0,
+      "explanation": "Standard价格分别计算两类词元，实际总费用取决于音频输入和文本输出用量。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

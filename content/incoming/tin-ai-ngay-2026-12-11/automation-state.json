@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-11",
+  "phase": "validated_ready",
+  "sources_verified_at": "2026-12-11T00:32:38.442Z",
+  "source_urls": [
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+    "https://deepmind.google/models/model-cards/gemini-transcribe-1/",
+    "https://aistudio.google.com/docs/pricing",
+    "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
+    "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/ai-content-detection",
+    "https://zainartech.com/news/series-a2"
+  ],
+  "publication_status": "not_published",
+  "checks": {
+    "pipeline": "pass",
+    "content_pipeline_and_trilingual": "19/19 pass"
+  }
+}
