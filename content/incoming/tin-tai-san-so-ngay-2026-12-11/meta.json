@@ -1,0 +1,372 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-tai-san-so-ngay-2026-12-11",
+  "pillar_slug": "tin-tai-san-so",
+  "published_at": "2026-12-11T07:30:00+07:00",
+  "reading_minutes": 4,
+  "title": {
+    "vi": "Tài sản số 11/12: Bitcoin dưới 48.000 USD, châu Âu tiến thêm bước về euro số",
+    "en": "Digital Assets, Dec 11: Bitcoin Below $48,000 as EU Advances Digital Euro",
+    "zh": "十二月十一日数字资产快讯：比特币跌破四万八千美元，欧盟推进数字欧元"
+  },
+  "excerpt": {
+    "vi": "Bitcoin xuống dưới 48.000 USD trong bản cập nhật ngày 10/12. ETF Bitcoin ghi nhận phiên hút vốn thứ ba liên tiếp, còn Liên minh châu Âu đạt thỏa thuận chính trị về euro số.",
+    "en": "Bitcoin traded below $48,000 in a December 10 update. Spot Bitcoin ETFs posted a third straight inflow and EU lawmakers reached a political agreement on the digital euro.",
+    "zh": "十二月十日市场更新显示比特币跌破四万八千美元。比特币现货基金连续三日净流入，欧盟就数字欧元达成政治协议。"
+  },
+  "tldr": {
+    "vi": "Bitcoin ở 47.629 USD và Ether ở 1.469 USD theo bản cập nhật ngày 10/12. ETF Bitcoin và Ether lần lượt hút ròng 177,1 triệu và 6,1 triệu USD trong phiên Mỹ 09/12. Việt Nam sắp đến mốc hiệu lực của quy định công bố thông tin thị trường thí điểm.",
+    "en": "Bitcoin traded at $47,629 and Ether at $1,469 in a December 10 update. US spot Bitcoin and Ether funds drew $177.1 million and $6.1 million, respectively, on December 9. Vietnam's pilot market disclosure rules take effect on December 18.",
+    "zh": "十二月十日的市场更新显示，比特币报四万七千六百二十九美元，以太币报一千四百六十九美元。美国两类现货基金十二月九日均录得净流入。越南试点市场披露规则将于十二月十八日生效。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Bản tin Tài sản số 11/12: Bitcoin, ETF và euro số",
+      "en": "Dec 11 Digital Assets: Bitcoin, ETF Flows and Digital Euro",
+      "zh": "十二月十一日数字资产快讯：比特币、基金资金流与数字欧元"
+    },
+    "description": {
+      "vi": "Diễn biến Bitcoin và Ether, dòng vốn ETF Mỹ, thỏa thuận về euro số và mốc công bố thông tin thị trường thí điểm tại Việt Nam.",
+      "en": "Bitcoin and Ether prices, US spot ETF flows, the digital euro agreement and Vietnam's upcoming pilot market disclosure rules.",
+      "zh": "梳理比特币与以太币价格、美国现货基金资金流、欧盟数字欧元协议以及越南试点市场即将生效的信息披露规定。"
+    }
+  },
+  "featured_image": {
+    "file": "tin-tai-san-so-ngay-2026-12-11-thi-truong-tai-san-so.jpg",
+    "alt": {
+      "vi": "Đồng xu Bitcoin màu vàng trước mạng lưới kết nối toàn cầu",
+      "en": "A gold Bitcoin coin in front of a global network",
+      "zh": "全球互联网络前的一枚金色比特币硬币"
+    },
+    "caption": {
+      "vi": "Minh họa thị trường tài sản số toàn cầu.",
+      "en": "Illustration of the global digital asset market.",
+      "zh": "全球数字资产市场示意图。"
+    }
+  },
+  "images": [],
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-11",
+    "period_range": {
+      "from": "2026-12-11",
+      "to": "2026-12-11"
+    },
+    "focus_tags": [
+      "thi-truong-btc-eth",
+      "etf-dong-tien-to-chuc",
+      "phap-ly-tai-san-so"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "Giá Bitcoin",
+          "en": "Bitcoin price",
+          "zh": "比特币价格"
+        },
+        "value": "$47,629",
+        "change": {
+          "vi": "−6,2% theo bản cập nhật 10/12",
+          "en": "−6.2% in the Dec 10 update",
+          "zh": "十二月十日更新显示下跌百分之六点二"
+        },
+        "trend": "down"
+      },
+      {
+        "label": {
+          "vi": "Giá Ether",
+          "en": "Ether price",
+          "zh": "以太币价格"
+        },
+        "value": "$1,469",
+        "change": {
+          "vi": "−3,1% theo bản cập nhật 10/12",
+          "en": "−3.1% in the Dec 10 update",
+          "zh": "十二月十日更新显示下跌百分之三点一"
+        },
+        "trend": "down"
+      },
+      {
+        "label": {
+          "vi": "Dòng vốn ETF Bitcoin",
+          "en": "Bitcoin ETF net flow",
+          "zh": "比特币基金净流量"
+        },
+        "value": "+$177.1M",
+        "change": {
+          "vi": "Phiên Mỹ 09/12",
+          "en": "Dec 9 US session",
+          "zh": "美国十二月九日交易日"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "Dòng vốn ETF Ether",
+          "en": "Ether ETF net flow",
+          "zh": "以太币基金净流量"
+        },
+        "value": "+$6.1M",
+        "change": {
+          "vi": "Phiên Mỹ 09/12",
+          "en": "Dec 9 US session",
+          "zh": "美国十二月九日交易日"
+        },
+        "trend": "up"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "dong-von-etf-btc-eth-7-den-9-thang-12",
+      "type": "grouped_bar",
+      "title": {
+        "vi": "Dòng vốn ròng ETF Bitcoin và Ether giao ngay tại Mỹ",
+        "en": "US spot Bitcoin and Ether ETF net flows",
+        "zh": "美国比特币与以太币现货基金净流量"
+      },
+      "unit": {
+        "vi": "Triệu USD",
+        "en": "USD millions",
+        "zh": "百万美元"
+      },
+      "source": {
+        "vi": "Farside Investors, theo phiên Mỹ",
+        "en": "Farside Investors, US trading sessions",
+        "zh": "Farside Investors，美国交易日数据"
+      },
+      "x_labels": {
+        "vi": [
+          "07/12",
+          "08/12",
+          "09/12"
+        ],
+        "en": [
+          "Dec 7",
+          "Dec 8",
+          "Dec 9"
+        ],
+        "zh": [
+          "十二月七日",
+          "十二月八日",
+          "十二月九日"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "ETF Bitcoin giao ngay",
+            "en": "Spot Bitcoin ETFs",
+            "zh": "比特币现货基金"
+          },
+          "values": [
+            214,
+            418.2,
+            177.1
+          ]
+        },
+        {
+          "name": {
+            "vi": "ETF Ether giao ngay",
+            "en": "Spot Ether ETFs",
+            "zh": "以太币现货基金"
+          },
+          "values": [
+            -33.6,
+            -10.3,
+            6.1
+          ]
+        }
+      ],
+      "as_of": "2026-12-09"
+    }
+  ],
+  "citations": {
+    "vi": [
+      {
+        "url": "https://coinmarketcap.com/academy/article/crypto-news-today-dec-10-2026",
+        "title": "Diễn biến thị trường tài sản số ngày 10/12",
+        "publisher": "CoinMarketCap",
+        "accessed_at": "2026-12-11",
+        "published_at": "2026-12-10"
+      },
+      {
+        "url": "https://www.bls.gov/news.release/archives/cpi_12102026.htm",
+        "title": "Chỉ số giá tiêu dùng Mỹ tháng 11/2026",
+        "publisher": "Cục Thống kê Lao động Mỹ",
+        "accessed_at": "2026-12-11",
+        "published_at": "2026-12-10"
+      },
+      {
+        "url": "https://farside.co.uk/btc/",
+        "title": "Dòng vốn ETF Bitcoin giao ngay",
+        "publisher": "Farside Investors",
+        "accessed_at": "2026-12-11"
+      },
+      {
+        "url": "https://farside.co.uk/eth/",
+        "title": "Dòng vốn ETF Ether giao ngay",
+        "publisher": "Farside Investors",
+        "accessed_at": "2026-12-11"
+      },
+      {
+        "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/10/single-currency-package-council-and-parliament-secure-agreement-on-digital-euro-and-cash-safeguards/",
+        "title": "Thỏa thuận chính trị về euro số và bảo vệ tiền mặt",
+        "publisher": "Hội đồng Liên minh châu Âu",
+        "accessed_at": "2026-12-11",
+        "published_at": "2026-12-10"
+      },
+      {
+        "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-quyet-so-5-2025-nq-cp-ve-trien-khai-thi-diem-thi-truong-tai-san-ma-hoa-tai-viet-nam-119250909184045221.htm",
+        "title": "Toàn văn Nghị quyết thí điểm thị trường tài sản mã hóa",
+        "publisher": "Cổng Thông tin điện tử Chính phủ",
+        "accessed_at": "2026-12-11",
+        "published_at": "2025-09-09"
+      },
+      {
+        "url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-165-2026-tt-btc-470920/70208.htm",
+        "title": "Thông tư 165 về báo cáo và công bố thông tin",
+        "publisher": "Công báo Chính phủ Việt Nam",
+        "accessed_at": "2026-12-11",
+        "published_at": "2026-10-31"
+      }
+    ],
+    "en": [
+      {
+        "url": "https://coinmarketcap.com/academy/article/crypto-news-today-dec-10-2026",
+        "title": "December 10 crypto market update",
+        "publisher": "CoinMarketCap",
+        "accessed_at": "2026-12-11",
+        "published_at": "2026-12-10"
+      },
+      {
+        "url": "https://www.bls.gov/news.release/archives/cpi_12102026.htm",
+        "title": "US Consumer Price Index for November 2026",
+        "publisher": "US Bureau of Labor Statistics",
+        "accessed_at": "2026-12-11",
+        "published_at": "2026-12-10"
+      },
+      {
+        "url": "https://farside.co.uk/btc/",
+        "title": "Spot Bitcoin ETF flows",
+        "publisher": "Farside Investors",
+        "accessed_at": "2026-12-11"
+      },
+      {
+        "url": "https://farside.co.uk/eth/",
+        "title": "Spot Ether ETF flows",
+        "publisher": "Farside Investors",
+        "accessed_at": "2026-12-11"
+      },
+      {
+        "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/10/single-currency-package-council-and-parliament-secure-agreement-on-digital-euro-and-cash-safeguards/",
+        "title": "Political agreement on the digital euro and cash safeguards",
+        "publisher": "Council of the European Union",
+        "accessed_at": "2026-12-11",
+        "published_at": "2026-12-10"
+      },
+      {
+        "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-quyet-so-5-2025-nq-cp-ve-trien-khai-thi-diem-thi-truong-tai-san-ma-hoa-tai-viet-nam-119250909184045221.htm",
+        "title": "Vietnam resolution on the pilot crypto market",
+        "publisher": "Vietnam Government Portal",
+        "accessed_at": "2026-12-11",
+        "published_at": "2025-09-09"
+      },
+      {
+        "url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-165-2026-tt-btc-470920/70208.htm",
+        "title": "Circular 165 on market reporting and disclosure",
+        "publisher": "Vietnam Government Gazette",
+        "accessed_at": "2026-12-11",
+        "published_at": "2026-10-31"
+      }
+    ],
+    "zh": [
+      {
+        "url": "https://coinmarketcap.com/academy/article/crypto-news-today-dec-10-2026",
+        "title": "十二月十日数字资产市场更新",
+        "publisher": "CoinMarketCap 市场数据",
+        "accessed_at": "2026-12-11",
+        "published_at": "2026-12-10"
+      },
+      {
+        "url": "https://www.bls.gov/news.release/archives/cpi_12102026.htm",
+        "title": "美国二〇二六年十一月消费者价格指数",
+        "publisher": "美国劳工统计局",
+        "accessed_at": "2026-12-11",
+        "published_at": "2026-12-10"
+      },
+      {
+        "url": "https://farside.co.uk/btc/",
+        "title": "比特币现货基金资金流",
+        "publisher": "Farside Investors 数据",
+        "accessed_at": "2026-12-11"
+      },
+      {
+        "url": "https://farside.co.uk/eth/",
+        "title": "以太币现货基金资金流",
+        "publisher": "Farside Investors 数据",
+        "accessed_at": "2026-12-11"
+      },
+      {
+        "url": "https://www.consilium.europa.eu/en/press/press-releases/2026/12/10/single-currency-package-council-and-parliament-secure-agreement-on-digital-euro-and-cash-safeguards/",
+        "title": "数字欧元和现金保障政治协议",
+        "publisher": "欧盟理事会",
+        "accessed_at": "2026-12-11",
+        "published_at": "2026-12-10"
+      },
+      {
+        "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-quyet-so-5-2025-nq-cp-ve-trien-khai-thi-diem-thi-truong-tai-san-ma-hoa-tai-viet-nam-119250909184045221.htm",
+        "title": "越南加密资产市场试点决议全文",
+        "publisher": "越南政府门户网站",
+        "accessed_at": "2026-12-11",
+        "published_at": "2025-09-09"
+      },
+      {
+        "url": "https://congbao.chinhphu.vn/van-ban/thong-tu-so-165-2026-tt-btc-470920/70208.htm",
+        "title": "关于市场报告与信息披露的第一六五号通知",
+        "publisher": "越南政府公报",
+        "accessed_at": "2026-12-11",
+        "published_at": "2026-10-31"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Thỏa thuận chính trị ngày 10/12 có ý nghĩa gì đối với euro số?",
+      "options": [
+        "Euro số đã được phát hành cho công chúng",
+        "Văn bản còn cần hoàn tất và phê chuẩn, ECB quyết định lịch phát hành",
+        "Tất cả tiền mặt euro sẽ ngừng lưu hành",
+        "Các nước thành viên đã ấn định cùng một ngày phát hành"
+      ],
+      "explanation": "Hội đồng EU và Nghị viện châu Âu còn phải chính thức phê chuẩn văn bản. Lịch phát hành do Ngân hàng Trung ương châu Âu quyết định.",
+      "correctIndex": 1,
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "What did the December 10 political agreement mean for the digital euro?",
+      "options": [
+        "The digital euro was already issued to the public",
+        "The texts still need formal approval and the ECB decides when to issue it",
+        "All euro cash will be withdrawn",
+        "Member states set a common launch date"
+      ],
+      "explanation": "The Council and Parliament still need to endorse the texts formally. The European Central Bank will decide the issuance timeline.",
+      "correctIndex": 1,
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "十二月十日的政治协议对数字欧元意味着什么？",
+      "options": [
+        "数字欧元已向公众发行",
+        "法律文本仍需正式批准，发行时间由欧洲中央银行决定",
+        "欧元现金将全部退出流通",
+        "成员国已经确定统一发行日期"
+      ],
+      "explanation": "欧盟理事会与欧洲议会仍需正式批准相关法律文本。数字欧元的发行时间由欧洲中央银行决定。",
+      "correctIndex": 1,
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}
