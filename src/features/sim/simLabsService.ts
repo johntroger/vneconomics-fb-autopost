@@ -209,6 +209,58 @@ export const SIM_MENU_ITEMS: SimMenuEntry[] = [
   },
 ];
 
+export interface SimMenuGroup {
+  id: string;
+  titleVi: string;
+  titleEn: string;
+  titleZh: string;
+  slugs: string[];
+}
+
+/**
+ * Nhóm hiển thị cho menu "Mô phỏng & NFT" (mega menu trên Header, drawer mobile, sidebar).
+ * Mỗi slug trong SIM_MENU_ITEMS phải thuộc đúng một nhóm.
+ */
+export const SIM_MENU_GROUPS: SimMenuGroup[] = [
+  {
+    id: 'exchanges',
+    titleVi: 'Sàn giao dịch mô phỏng',
+    titleEn: 'Simulated Exchanges',
+    titleZh: '模拟交易所',
+    slugs: ['san-crypto', 'san-chung-khoan', 'san-hang-hoa', 'san-ngoai-hoi', 'san-tin-chi-carbon', 'du-bao'],
+  },
+  {
+    id: 'onchain',
+    titleVi: 'Phòng thí nghiệm On-chain & Web3',
+    titleEn: 'On-chain & Web3 Labs',
+    titleZh: '链上与 Web3 实验室',
+    slugs: ['blockchain', 'defi-lab', 'dao-drep'],
+  },
+  {
+    id: 'academic',
+    titleVi: 'Học thuật & Phân tích',
+    titleEn: 'Research & Analytics',
+    titleZh: '学术与分析',
+    slugs: ['san-vi-mo', 'ai-data-lab', 'marketing-sim', 'hoi-dong-khoa-hoc'],
+  },
+  {
+    id: 'hub',
+    titleVi: 'Trung tâm, Ví & NFT',
+    titleEn: 'Hub, Wallet & NFT',
+    titleZh: '中心、钱包与 NFT',
+    slugs: ['overview', 'testnet-swap', 'nft-hub'],
+  },
+];
+
+export function getSimMenuGroups(): Array<SimMenuGroup & { items: SimMenuEntry[] }> {
+  return SIM_MENU_GROUPS.map((g) => ({
+    ...g,
+    items: g.slugs
+      .map((slug) => SIM_MENU_ITEMS.find((m) => m.slug === slug))
+      .filter((m): m is SimMenuEntry => Boolean(m)),
+  }));
+}
+
 export interface TestnetSwapPackage {
   id: string;
   chainFamily: 'evm' | 'cardano';

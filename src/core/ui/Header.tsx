@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import React, { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Wallet, Sun, Moon, Sparkles, Coins, Search, User, ChevronDown, Menu } from 'lucide-react';
 import { MobileMenuDrawer } from './MobileMenuDrawer.tsx';
@@ -22,7 +22,7 @@ const UserProfileModal = lazy(() =>
 const CommandPalette = lazy(() =>
   import('./CommandPalette.tsx').then((m) => ({ default: m.CommandPalette })),
 );
-import { SIM_MENU_ITEMS } from '../../features/sim/simLabsService.ts';
+import { SIM_MENU_ITEMS, getSimMenuGroups } from '../../features/sim/simLabsService.ts';
 import { MARKET_MENU_ITEMS } from '../../features/market/marketFeedService.ts';
 import { useWalletSession } from '../../features/web3/useWalletSession.ts';
 import { tx } from '../i18n/i18nService.ts';
@@ -106,6 +106,8 @@ export const Header: React.FC = () => {
   const libraryRef = useRef<HTMLDivElement>(null);
   const academyRef = useRef<HTMLDivElement>(null);
   const simRef = useRef<HTMLDivElement>(null);
+  const simPanelRef = useRef<HTMLDivElement>(null);
+  const [simShift, setSimShift] = useState(0);
 
   useEffect(() => {
     const onGlobalKey = (e: KeyboardEvent) => {
@@ -202,7 +204,30 @@ export const Header: React.FC = () => {
     location.pathname.startsWith('/learn-and-earn') ||
     location.pathname.startsWith('/mo-phong') ||
     location.pathname.startsWith('/du-bao') ||
-    location.pathname.startsWith('/cardano-hub');
+    location.pathname.startsWith('/cardano-hub') ||
+    SIM_MENU_ITEMS.some((m) => location.pathname.startsWith(m.to));
+  const simGroups = getSimMenuGroups();
+
+  // Mega menu Mô phỏng & NFT rộng hơn nút gốc: dịch ngang để luôn nằm trọn trong màn hình.
+  useLayoutEffect(() => {
+    if (!simOpen) return;
+    const fit = () => {
+      const el = simPanelRef.current;
+      if (!el) return;
+      el.style.transform = '';
+      const rect = el.getBoundingClientRect();
+      const margin = 16;
+      const vw = document.documentElement.clientWidth;
+      let shift = 0;
+      if (rect.left < margin) shift = margin - rect.left;
+      else if (rect.right > vw - margin) shift = vw - margin - rect.right;
+      el.style.transform = shift ? `translateX(${shift}px)` : '';
+      setSimShift(shift);
+    };
+    fit();
+    window.addEventListener('resize', fit);
+    return () => window.removeEventListener('resize', fit);
+  }, [simOpen]);
 
   return (
     <>
@@ -637,30 +662,46 @@ export const Header: React.FC = () => {
 
               {simOpen && (
                 <div
+                  ref={simPanelRef}
                   role="menu"
-                  className="absolute right-0 mt-2 w-80 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 shadow-xl py-1.5 z-50"
+                  style={simShift ? { transform: `translateX(${simShift}px)` } : undefined}
+                  className="absolute right-0 mt-2 w-[min(calc(100vw-2rem),38rem)] xl:w-[min(calc(100vw-2rem),60rem)] max-h-[calc(100vh-6rem)] overflow-y-auto rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 shadow-xl p-3 z-50"
                 >
-                  {SIM_MENU_ITEMS.map((item) => (
-                    <NavLink
-                      key={item.slug}
-                      to={item.to}
-                      className={({ isActive }) =>
-                        `flex items-center gap-2.5 px-3.5 py-2 text-xs transition-colors ${
-                          isActive
-                            ? 'bg-[#146EBE]/10 text-[#146EBE] dark:text-sky-300 font-bold'
-                            : 'text-ink-800 dark:text-paper-200 hover:bg-paper-100 dark:hover:bg-ink-800'
-                        }`
-                      }
-                    >
-                      <span
-                        className="w-2 h-2 rounded-full shrink-0"
-                        style={{ backgroundColor: item.accentColor }}
-                      />
-                      <span className="font-semibold">
-                        {lang === 'zh' ? item.titleZh : isEn ? item.titleEn : item.titleVi}
-                      </span>
-                    </NavLink>
-                  ))}
+                  <div className="grid grid-cols-2 xl:grid-cols-4 gap-x-3 gap-y-4">
+                    {simGroups.map((group) => (
+                      <div key={group.id} role="group" aria-labelledby={`sim-group-${group.id}`} className="min-w-0">
+                        <p
+                          id={`sim-group-${group.id}`}
+                          className="px-2.5 pb-1.5 mb-1 border-b border-paper-200 dark:border-ink-800 text-[10.5px] font-bold uppercase tracking-wide text-ink-500 dark:text-ink-400"
+                        >
+                          {lang === 'zh' ? group.titleZh : isEn ? group.titleEn : group.titleVi}
+                        </p>
+                        {group.items.map((item) => (
+                          <NavLink
+                            key={item.slug}
+                            to={item.to}
+                            role="menuitem"
+                            onClick={() => setSimOpen(false)}
+                            className={({ isActive }) =>
+                              `flex items-start gap-2 px-2.5 py-1.5 text-xs leading-snug rounded-lg transition-colors ${
+                                isActive
+                                  ? 'bg-[#146EBE]/10 text-[#146EBE] dark:text-sky-300 font-bold'
+                                  : 'text-ink-800 dark:text-paper-200 hover:bg-paper-100 dark:hover:bg-ink-800'
+                              }`
+                            }
+                          >
+                            <span
+                              className="mt-[5px] w-2 h-2 rounded-full shrink-0"
+                              style={{ backgroundColor: item.accentColor }}
+                            />
+                            <span className="font-semibold">
+                              {lang === 'zh' ? item.titleZh : isEn ? item.titleEn : item.titleVi}
+                            </span>
+                          </NavLink>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
                 </div>
               )}
             </div>
