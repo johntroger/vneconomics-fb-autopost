@@ -25,6 +25,7 @@ echo "- [Thư viện 59+ Sách & AI Skills](https://vneconomics.com/thu-vien-sac
 echo "- [Sàn Công nghệ — Phần cứng Thương mại & Giải pháp](https://vneconomics.com/san-cong-nghe/) (Flycam, Robot, Ví cứng, Máy in 3D, DLT, Lượng tử, Cloud, Zero Trust)\n";
 echo "- [Sàn AI Skills cho AI Agents](https://vneconomics.com/ai-skills/) (Kho SKILL.md Make-in-VNE & Top GitHub Repos)\n";
 echo "- [Phòng Thí nghiệm AI, Học máy Kinh tế & Pipeline Dữ liệu](https://vneconomics.com/mo-phong/ai-data-lab/) (Scaling Laws, ROC/AUC, RAG Tokenomics & Drift PSI)\n";
+echo "- [Mô phỏng Blockchain cho Sinh viên](https://vneconomics.com/mo-phong/blockchain/) (Hash SHA-256, Khối & Đào PoW, Chuỗi chống sửa, Mạng phân tán, Coinbase, Chữ ký số)\n";
 echo "- [Hội đồng Phản biện Khoa học & Liêm chính Q1](https://vneconomics.com/mo-phong/hoi-dong-khoa-hoc/) (Research Gap, Tâm trắc CR/AVE/HTMT, APA 7 + Crossref DOI & Bình duyệt 4 vòng)\n";
 echo "- [Học viện 10 Khóa học](https://vneconomics.com/hoc-vien/)\n";
 echo "- [Từ điển Thuật ngữ AEO](https://vneconomics.com/tu-dien/)\n";

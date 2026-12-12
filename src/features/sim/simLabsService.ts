@@ -186,6 +186,17 @@ export const SIM_MENU_ITEMS: SimMenuEntry[] = [
     accentColor: '#14B8A6',
   },
   {
+    slug: 'blockchain',
+    to: '/mo-phong/blockchain/',
+    titleVi: 'Mô phỏng Blockchain cho Sinh viên',
+    titleEn: 'Blockchain Simulator for Students',
+    titleZh: '学生区块链模拟器',
+    descVi: '7 bài thực hành: Hash SHA-256, Khối & Đào PoW, Chuỗi chống sửa, Mạng phân tán, Giao dịch, Coinbase, Chữ ký số',
+    descEn: '7 hands-on lessons: SHA-256 hash, Blocks & PoW mining, tamper-evident chain, peers, transactions, coinbase, signatures',
+    descZh: '7 个动手实验：SHA-256 哈希、区块与 PoW 挖矿、防篡改链、分布式节点、交易、coinbase 与数字签名',
+    accentColor: '#2563EB',
+  },
+  {
     slug: 'nft-hub',
     to: '/cardano-hub/',
     titleVi: 'Xưởng Đúc & Ví Web3 Testnet',

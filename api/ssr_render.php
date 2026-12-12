@@ -423,6 +423,21 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             'description' => $desc,
         ];
     }
+    // 4g2. Mô phỏng Blockchain cho sinh viên (/mo-phong/blockchain/)
+    elseif (count($segments) >= 2 && $segments[0] === 'mo-phong' && $segments[1] === 'blockchain') {
+        $title = 'Mô phỏng Blockchain trực quan cho sinh viên: Hash, Khối, Đào, Chữ ký số | VNEconomics';
+        $desc = '7 bài thực hành trên trình duyệt giúp sinh viên hiểu blockchain vận hành thế nào: hàm băm SHA-256, khối và đào Proof of Work, chuỗi khối chống sửa, mạng phân tán, giao dịch, coinbase và chữ ký số.';
+        $bodyHtml = '<section><h1>' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . '</h1><p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p></section>';
+        $schemas[] = [
+            '@context' => 'https://schema.org',
+            '@type' => 'WebApplication',
+            'name' => 'VNEconomics Blockchain Simulator for Students',
+            'applicationCategory' => 'EducationalApplication',
+            'operatingSystem' => 'Web',
+            'url' => $baseUrl . '/mo-phong/blockchain/',
+            'description' => $desc,
+        ];
+    }
     // 4h. Trung tâm Dữ liệu Thị trường (/thi-truong/) & 7 Chuyên trang Dữ liệu Con
     elseif (in_array($baseCleanPath, [
         '/thi-truong/',
