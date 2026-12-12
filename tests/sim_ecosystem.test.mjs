@@ -36,3 +36,25 @@ test('DeFi Staking and DAO Voting enforce on-chain Testnet execution with bonus 
   assert.match(walletSvc, /executeEvmTestnetOnChainAction/);
   assert.match(walletSvc, /executeCardanoTestnetOnChainAction/);
 });
+
+test('Sim & NFT mega menu groups cover every SIM_MENU_ITEMS slug exactly once, in VI/EN/ZH', () => {
+  const svc = fs.readFileSync(path.join(ROOT, 'src/features/sim/simLabsService.ts'), 'utf8');
+  const itemsBlock = svc.slice(svc.indexOf('export const SIM_MENU_ITEMS'), svc.indexOf('export interface SimMenuGroup'));
+  const groupsBlock = svc.slice(svc.indexOf('export const SIM_MENU_GROUPS'), svc.indexOf('export function getSimMenuGroups'));
+  const itemSlugs = [...itemsBlock.matchAll(/slug: '([^']+)'/g)].map((m) => m[1]);
+  const grouped = [...groupsBlock.matchAll(/slugs: \[([^\]]+)\]/g)].flatMap((m) =>
+    [...m[1].matchAll(/'([^']+)'/g)].map((x) => x[1]),
+  );
+  assert.ok(itemSlugs.length >= 16);
+  assert.deepEqual([...grouped].sort(), [...itemSlugs].sort());
+  const groupCount = [...groupsBlock.matchAll(/id: '/g)].length;
+  for (const key of ['titleVi', 'titleEn', 'titleZh']) {
+    assert.equal([...groupsBlock.matchAll(new RegExp(`${key}: '`, 'g'))].length, groupCount);
+  }
+
+  const header = fs.readFileSync(path.join(ROOT, 'src/core/ui/Header.tsx'), 'utf8');
+  assert.match(header, /getSimMenuGroups\(\)/);
+  assert.match(header, /xl:grid-cols-4/);
+  const drawer = fs.readFileSync(path.join(ROOT, 'src/core/ui/MobileMenuDrawer.tsx'), 'utf8');
+  assert.match(drawer, /getSimMenuGroups\(\)/);
+});

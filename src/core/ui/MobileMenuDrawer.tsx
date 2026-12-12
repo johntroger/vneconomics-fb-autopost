@@ -4,7 +4,7 @@ import { ChevronDown, Coins, Sparkles, Wallet, X } from 'lucide-react';
 import { getLocalizedPillar, TOPIC_PILLARS } from '../config/pillars.ts';
 import { useTranslation } from '../i18n/index.ts';
 import { MARKET_MENU_ITEMS } from '../../features/market/marketFeedService.ts';
-import { SIM_MENU_ITEMS } from '../../features/sim/simLabsService.ts';
+import { getSimMenuGroups } from '../../features/sim/simLabsService.ts';
 import { tx } from '../i18n/i18nService.ts';
 
 interface SocialLink {
@@ -30,6 +30,7 @@ interface DrawerLink {
   label: string;
   color: string;
   end?: boolean;
+  section?: string;
 }
 
 interface DrawerGroup {
@@ -146,11 +147,14 @@ export const MobileMenuDrawer: React.FC<MobileMenuDrawerProps> = ({
     {
       id: 'sim',
       label: t('nav.simNft'),
-      links: SIM_MENU_ITEMS.map((item) => ({
-        to: item.to,
-        label: lang === 'zh' ? item.titleZh : isEn ? item.titleEn : item.titleVi,
-        color: item.accentColor,
-      })),
+      links: getSimMenuGroups().flatMap((g) =>
+        g.items.map((item) => ({
+          to: item.to,
+          label: lang === 'zh' ? item.titleZh : isEn ? item.titleEn : item.titleVi,
+          color: item.accentColor,
+          section: lang === 'zh' ? g.titleZh : isEn ? g.titleEn : g.titleVi,
+        })),
+      ),
     },
   ];
 
@@ -252,11 +256,18 @@ export const MobileMenuDrawer: React.FC<MobileMenuDrawerProps> = ({
                 </button>
                 {expanded && (
                   <div className="p-1.5 space-y-0.5">
-                    {group.links.map((item) => (
-                      <NavLink key={item.to} to={item.to} end={item.end} className={linkClass}>
-                        <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: item.color }} />
-                        <span className="font-medium">{item.label}</span>
-                      </NavLink>
+                    {group.links.map((item, idx) => (
+                      <React.Fragment key={item.to}>
+                        {item.section && item.section !== group.links[idx - 1]?.section && (
+                          <p className={`px-4 pb-1 text-[10.5px] font-bold uppercase tracking-wide text-ink-500 dark:text-ink-400 ${idx === 0 ? 'pt-1.5' : 'pt-3'}`}>
+                            {item.section}
+                          </p>
+                        )}
+                        <NavLink to={item.to} end={item.end} className={linkClass}>
+                          <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: item.color }} />
+                          <span className="font-medium">{item.label}</span>
+                        </NavLink>
+                      </React.Fragment>
                     ))}
                   </div>
                 )}
