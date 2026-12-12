@@ -1,0 +1,1 @@
+{"slug":"multi-delegation","full_explanation":"<p>Referring to the design of wallet addresses on the Cardano blockchain that enables ADA holders to delegate to multiple pools. Numerous accounts can be created within one wallet, and each account has its own staking key for delegators to sign delegation transactions.</p>"}

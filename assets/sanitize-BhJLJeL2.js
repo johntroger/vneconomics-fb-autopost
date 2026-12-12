@@ -1,0 +1,1 @@
+import{aX as t}from"./vendor-ui-8WeOx7Se.js";function r(o){return t.sanitize(o,{USE_PROFILES:{html:!0},FORBID_TAGS:["script","style","object","embed","form"],FORBID_ATTR:["onerror","onload","onclick","onmouseover"]})}export{r as s};
