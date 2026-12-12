@@ -165,3 +165,24 @@ export function resolvePillarBySlug(slug?: string): Pillar | undefined {
   const mapped = LEGACY_CATEGORY_TO_PILLAR[normalized];
   return ALL_PILLARS.find((p) => p.slug === (mapped ?? normalized));
 }
+
+/** Liên kết cột "Tin tức" trong menu Chuyên mục (Header + drawer mobile). */
+export interface NewsMenuLink {
+  to: string;
+  color: string;
+  vi: string;
+  en: string;
+  zh: string;
+}
+
+export const NEWS_MENU_LINKS: NewsMenuLink[] = [
+  { to: '/tin-kinh-te-viet-nam/', color: '#DC2626', vi: 'Tin tức Kinh tế Việt Nam', en: 'Vietnam Economic News', zh: '越南经济新闻' },
+  { to: '/tin-tai-san-so/', color: '#0284C7', vi: 'Bản tin Tài sản số', en: 'Digital Asset News', zh: '数字资产快讯' },
+  { to: '/tin-tri-tue-nhan-tao/', color: '#4F46E5', vi: 'Bản tin Trí tuệ nhân tạo', en: 'AI News & Intelligence', zh: '人工智能快讯' },
+  { to: '/tin-quoc-te/', color: '#146EBE', vi: 'Tin Quốc tế (PR Newswire)', en: 'International News (Live Wire)', zh: '国际新闻（实时快讯）' },
+];
+
+export const TOPIC_MENU_COLUMN_TITLES = {
+  knowledge: { vi: 'Kiến thức', en: 'Knowledge', zh: '知识专栏' },
+  news: { vi: 'Tin tức', en: 'News', zh: '新闻资讯' },
+} as const;
