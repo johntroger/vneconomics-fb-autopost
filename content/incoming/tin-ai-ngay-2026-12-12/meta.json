@@ -1,0 +1,326 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-ai-ngay-2026-12-12",
+  "pillar_slug": "tin-tri-tue-nhan-tao",
+  "published_at": "2026-12-12T09:17:16+07:00",
+  "reading_minutes": 5,
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-12",
+    "period_range": {
+      "from": "2026-12-12",
+      "to": "2026-12-12"
+    },
+    "focus_tags": [
+      "mo-hinh-nen-tang",
+      "ai-agent-tu-dong-hoa",
+      "ai-ma-nguon-mo-nghien-cuu",
+      "phap-ly-an-toan-ai"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "Toán nội bộ: chế độ kéo dài",
+          "en": "Internal math: persistent mode",
+          "zh": "内部数学评测：持续模式"
+        },
+        "value": "78.5%",
+        "trend": "neutral"
+      },
+      {
+        "label": {
+          "vi": "KernelGen 1P: chế độ kéo dài",
+          "en": "KernelGen 1P: persistent mode",
+          "zh": "KernelGen 1P：持续模式"
+        },
+        "value": "76.5%",
+        "trend": "neutral"
+      },
+      {
+        "label": {
+          "vi": "Giá API đầu vào Astra công bố",
+          "en": "Announced Astra API input price",
+          "zh": "公布的Astra API输入价格"
+        },
+        "value": "$8/1M",
+        "trend": "neutral"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "astra-thoi-gian-suy-luan",
+      "type": "grouped_bar",
+      "title": {
+        "vi": "GPT-6.3 Astra khi được dành thêm thời gian làm việc",
+        "en": "GPT-6.3 Astra with additional working time",
+        "zh": "GPT-6.3 Astra获得更多工作时间后的表现"
+      },
+      "subtitle": {
+        "vi": "Hai đánh giá nội bộ do OpenAI công bố; chế độ kéo dài có tối đa 24 giờ mỗi bài",
+        "en": "Two OpenAI-reported internal evaluations; persistent mode allows up to 24 hours per problem",
+        "zh": "OpenAI公布的两项内部评测；持续模式每题最多24小时"
+      },
+      "unit": {
+        "vi": "Điểm theo nguồn (%)",
+        "en": "Source-reported score (%)",
+        "zh": "来源公布的得分（%）"
+      },
+      "source": {
+        "vi": "OpenAI, giới thiệu GPT-6.3 Astra, mục Persistent mode, 11/12/2026",
+        "en": "OpenAI, Introducing GPT-6.3 Astra, Persistent mode section, December 11, 2026",
+        "zh": "OpenAI，GPT-6.3 Astra发布公告，Persistent mode章节，2026年12月11日"
+      },
+      "as_of": "2026-12-11",
+      "x_labels": {
+        "vi": [
+          "Toán nghiên cứu nội bộ",
+          "KernelGen 1P"
+        ],
+        "en": [
+          "Internal research math",
+          "KernelGen 1P"
+        ],
+        "zh": [
+          "内部研究数学题",
+          "KernelGen 1P评测"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Mức suy luận max",
+            "en": "Max reasoning effort",
+            "zh": "Max推理强度"
+          },
+          "values": [
+            67.3,
+            60.8
+          ]
+        },
+        {
+          "name": {
+            "vi": "Chế độ làm việc kéo dài",
+            "en": "Persistent mode",
+            "zh": "持续工作模式"
+          },
+          "values": [
+            78.5,
+            76.5
+          ]
+        }
+      ]
+    }
+  ],
+  "title": {
+    "vi": "Bản tin AI 12/12/2026: OpenAI ra mắt GPT-6.3 Astra, Cloudflare mở mã Infire",
+    "en": "AI News December 12, 2026: OpenAI Launches GPT-6.3 Astra, Cloudflare Opens Infire",
+    "zh": "2026年12月12日AI快讯：OpenAI发布GPT-6.3 Astra，Cloudflare开源Infire"
+  },
+  "excerpt": {
+    "vi": "GPT-6.3 Astra bổ sung khả năng hiểu âm thanh, video và chế độ làm việc kéo dài. Cloudflare mở mã bộ máy suy luận Infire; Mỹ ban hành chỉ thị tăng cường phòng thủ mạng bằng AI.",
+    "en": "GPT-6.3 Astra adds native audio and video understanding and persistent work. Cloudflare open-sources Infire, while a US memorandum directs stronger AI-enabled cyber defense.",
+    "zh": "GPT-6.3 Astra新增原生音视频理解与持续工作模式。Cloudflare开源推理引擎Infire，美国发布备忘录加强AI网络防御。"
+  },
+  "tldr": {
+    "vi": "OpenAI triển khai GPT-6.3 Astra và giữ giá API công bố ở mức 8 USD đầu vào, 40 USD đầu ra mỗi triệu token. Infire được mở mã dưới Apache 2.0 nhưng chưa sẵn sàng cho vận hành sản xuất.",
+    "en": "OpenAI rolls out GPT-6.3 Astra with announced API prices unchanged at $8 input and $40 output per million tokens. Infire is released under Apache 2.0 as a reference implementation, not production-ready software.",
+    "zh": "OpenAI推出GPT-6.3 Astra，公布API单价维持每百万输入词元8美元、输出40美元。Infire以Apache 2.0发布，定位为参考实现，尚未达到生产就绪状态。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Bản tin AI 12/12/2026: GPT-6.3 Astra và Infire mã nguồn mở",
+      "en": "AI News December 12, 2026: GPT-6.3 Astra and Open Infire",
+      "zh": "2026年12月12日AI快讯：GPT-6.3 Astra与开源Infire"
+    },
+    "description": {
+      "vi": "OpenAI ra mắt GPT-6.3 Astra với âm thanh, video và chế độ làm việc kéo dài; Cloudflare mở mã Infire; Mỹ thúc đẩy phòng thủ mạng bằng AI.",
+      "en": "OpenAI launches GPT-6.3 Astra with audio, video and persistent work; Cloudflare opens Infire; the US directs stronger AI-enabled cybersecurity.",
+      "zh": "12月12日AI晨报：OpenAI发布支持音视频理解和持续工作模式的GPT-6.3 Astra，Cloudflare开源Infire，美国部署AI网络防御任务。"
+    }
+  },
+  "featured_image": {
+    "file": "tin-ai-ngay-2026-12-12-mo-hinh-da-phuong-thuc-va-ha-tang.png",
+    "alt": {
+      "vi": "Đồ họa khung video, đồng hồ và chip xử lý nối với nhau trên nền xanh đậm.",
+      "en": "Illustration of a video frame, clock and connected processor on a dark blue background.",
+      "zh": "深蓝背景上相互连接的视频画面、时钟与处理器示意图。"
+    },
+    "caption": {
+      "vi": "Đồ họa minh họa: VNEconomics; không biểu diễn số liệu.",
+      "en": "Illustration: VNEconomics; no quantitative data depicted.",
+      "zh": "示意插图：VNEconomics；不代表定量数据。"
+    }
+  },
+  "images": [],
+  "citations": {
+    "vi": [
+      {
+        "publisher": "OpenAI",
+        "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+        "title": "Giới thiệu GPT-6.3 Astra",
+        "published_at": "2026-12-11",
+        "accessed_at": "2026-12-12"
+      },
+      {
+        "publisher": "OpenAI",
+        "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+        "title": "Ghi chú phát hành ChatGPT ngày 11/12",
+        "published_at": "2026-12-11",
+        "accessed_at": "2026-12-12"
+      },
+      {
+        "publisher": "OpenAI",
+        "url": "https://help.openai.com/en/articles/9624314-model-release-notes",
+        "title": "Ghi chú phát hành mô hình OpenAI ngày 11/12",
+        "published_at": "2026-12-11",
+        "accessed_at": "2026-12-12"
+      },
+      {
+        "publisher": "Cloudflare",
+        "url": "https://blog.cloudflare.com/open-sourcing-infire/",
+        "title": "Cloudflare mở mã Infire",
+        "published_at": "2026-12-11",
+        "accessed_at": "2026-12-12"
+      },
+      {
+        "publisher": "Cloudflare Research",
+        "url": "https://github.com/cloudflareresearch/infire",
+        "title": "Kho mã và giấy phép Infire",
+        "accessed_at": "2026-12-12"
+      },
+      {
+        "publisher": "The White House",
+        "url": "https://www.whitehouse.gov/presidential-actions/2026/12/national-security-presidential-memorandum-nspm-19/",
+        "title": "Bản ghi nhớ an ninh quốc gia NSPM-19",
+        "published_at": "2026-12-11",
+        "accessed_at": "2026-12-12"
+      }
+    ],
+    "en": [
+      {
+        "publisher": "OpenAI",
+        "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+        "title": "Introducing GPT-6.3 Astra",
+        "published_at": "2026-12-11",
+        "accessed_at": "2026-12-12"
+      },
+      {
+        "publisher": "OpenAI",
+        "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+        "title": "ChatGPT release notes, December 11",
+        "published_at": "2026-12-11",
+        "accessed_at": "2026-12-12"
+      },
+      {
+        "publisher": "OpenAI",
+        "url": "https://help.openai.com/en/articles/9624314-model-release-notes",
+        "title": "OpenAI model release notes, December 11",
+        "published_at": "2026-12-11",
+        "accessed_at": "2026-12-12"
+      },
+      {
+        "publisher": "Cloudflare",
+        "url": "https://blog.cloudflare.com/open-sourcing-infire/",
+        "title": "Open-sourcing Infire",
+        "published_at": "2026-12-11",
+        "accessed_at": "2026-12-12"
+      },
+      {
+        "publisher": "Cloudflare Research",
+        "url": "https://github.com/cloudflareresearch/infire",
+        "title": "Infire repository and license",
+        "accessed_at": "2026-12-12"
+      },
+      {
+        "publisher": "The White House",
+        "url": "https://www.whitehouse.gov/presidential-actions/2026/12/national-security-presidential-memorandum-nspm-19/",
+        "title": "National Security Presidential Memorandum NSPM-19",
+        "published_at": "2026-12-11",
+        "accessed_at": "2026-12-12"
+      }
+    ],
+    "zh": [
+      {
+        "publisher": "OpenAI",
+        "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+        "title": "GPT-6.3 Astra发布公告",
+        "published_at": "2026-12-11",
+        "accessed_at": "2026-12-12"
+      },
+      {
+        "publisher": "OpenAI",
+        "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+        "title": "ChatGPT发布说明，12月11日",
+        "published_at": "2026-12-11",
+        "accessed_at": "2026-12-12"
+      },
+      {
+        "publisher": "OpenAI",
+        "url": "https://help.openai.com/en/articles/9624314-model-release-notes",
+        "title": "OpenAI模型发布说明，12月11日",
+        "published_at": "2026-12-11",
+        "accessed_at": "2026-12-12"
+      },
+      {
+        "publisher": "Cloudflare",
+        "url": "https://blog.cloudflare.com/open-sourcing-infire/",
+        "title": "Cloudflare开源Infire",
+        "published_at": "2026-12-11",
+        "accessed_at": "2026-12-12"
+      },
+      {
+        "publisher": "Cloudflare Research",
+        "url": "https://github.com/cloudflareresearch/infire",
+        "title": "Infire代码仓库与许可证",
+        "accessed_at": "2026-12-12"
+      },
+      {
+        "publisher": "The White House",
+        "url": "https://www.whitehouse.gov/presidential-actions/2026/12/national-security-presidential-memorandum-nspm-19/",
+        "title": "国家安全总统备忘录NSPM-19",
+        "published_at": "2026-12-11",
+        "accessed_at": "2026-12-12"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Biểu đồ điểm GPT-6.3 Astra trong bản tin cần được hiểu thế nào?",
+      "options": [
+        "So sánh hai chế độ của cùng mô hình trong đánh giá nội bộ, với thời gian làm việc khác nhau",
+        "Xếp hạng độc lập của tất cả mô hình AI",
+        "Cam kết tỷ lệ thành công cho mọi công việc thực tế",
+        "So sánh giá API giữa hai doanh nghiệp"
+      ],
+      "correctIndex": 0,
+      "explanation": "OpenAI công bố hai phép đánh giá nội bộ. Chế độ kéo dài có tối đa 24 giờ mỗi bài, nên không phải so sánh trong điều kiện thời gian bằng nhau.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "How should the GPT-6.3 Astra chart in this briefing be interpreted?",
+      "options": [
+        "Two modes of the same model in internal evaluations with different time budgets",
+        "An independent ranking of all AI models",
+        "A guaranteed success rate for every real task",
+        "API prices from two different companies"
+      ],
+      "correctIndex": 0,
+      "explanation": "OpenAI reports two internal evaluations. Persistent mode has up to 24 hours per problem, so the comparison does not hold time constant.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "应如何理解本期GPT-6.3 Astra得分图？",
+      "options": [
+        "同一模型在不同时间预算下的内部评测比较",
+        "所有AI模型的独立排行榜",
+        "所有实际任务的成功率保证",
+        "两家公司的API价格比较"
+      ],
+      "correctIndex": 0,
+      "explanation": "两项评测由OpenAI内部开展；持续模式每题最多24小时，因此两种模式并非在相同时间条件下比较。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}
