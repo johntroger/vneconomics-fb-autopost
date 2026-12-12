@@ -1,0 +1,440 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "kinh-te-viet-nam-ngay-2026-12-12",
+  "pillar_slug": "tin-kinh-te-viet-nam",
+  "published_at": "2026-12-12T09:16:00+07:00",
+  "reading_minutes": 6,
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-12",
+    "period_range": {
+      "from": "2026-12-12",
+      "to": "2026-12-12"
+    },
+    "focus_tags": [
+      "chung-khoan-bds",
+      "tien-te-ngan-hang",
+      "lam-phat-gia-ca",
+      "doanh-nghiep-chinh-sach"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "VN-Index, đóng cửa 11/12",
+          "en": "VN-Index, 11 Dec close",
+          "zh": "VN指数，12月11日收盘"
+        },
+        "value": "1,660.10",
+        "change": {
+          "vi": "-0,71%; thị trường nghỉ cuối tuần",
+          "en": "-0.71%; weekend market closure",
+          "zh": "下跌0.71%；周末休市"
+        },
+        "trend": "down"
+      },
+      {
+        "label": {
+          "vi": "SJC, tham chiếu Webgia 09:15",
+          "en": "SJC, Webgia reference at 09:15",
+          "zh": "SJC，Webgia于09:15的参考价"
+        },
+        "value": "136M VND",
+        "change": {
+          "vi": "Giá bán mỗi lượng, ngày 12/12",
+          "en": "Sell per tael, 12 December",
+          "zh": "12月12日每越南两卖出价"
+        }
+      },
+      {
+        "label": {
+          "vi": "USD Vietcombank, bán ra",
+          "en": "Vietcombank USD sell",
+          "zh": "越南外贸银行美元卖出价"
+        },
+        "value": "26,250 VND",
+        "change": {
+          "vi": "XML 09:12 ngày 12/12",
+          "en": "XML, 09:12 on 12 Dec",
+          "zh": "12月12日09:12的XML数据"
+        }
+      },
+      {
+        "label": {
+          "vi": "E10 RON95-III, giá tối đa",
+          "en": "E10 RON95-III maximum price",
+          "zh": "E10 RON95-III最高售价"
+        },
+        "value": "18,733 VND/L",
+        "change": {
+          "vi": "+151 đồng/lít từ 10/12",
+          "en": "+151 VND/litre from 10 Dec",
+          "zh": "12月10日起每升上调151盾"
+        },
+        "trend": "up"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "vn-index-bon-phien-08-11-12-2026",
+      "type": "line",
+      "title": {
+        "vi": "VN-Index: Nhịp hồi chưa giữ được trọn vẹn",
+        "en": "VN-Index: The Rebound Partly Reverses",
+        "zh": "VN指数：反弹后部分回落"
+      },
+      "unit": {
+        "vi": "Điểm",
+        "en": "Points",
+        "zh": "指数点位"
+      },
+      "x_labels": {
+        "vi": [
+          "08/12",
+          "09/12",
+          "10/12",
+          "11/12"
+        ],
+        "en": [
+          "8 Dec",
+          "9 Dec",
+          "10 Dec",
+          "11 Dec"
+        ],
+        "zh": [
+          "12月8日",
+          "12月9日",
+          "12月10日",
+          "12月11日"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Điểm đóng cửa",
+            "en": "Closing level",
+            "zh": "收盘点位"
+          },
+          "values": [
+            1642.96,
+            1671.98,
+            1672.03,
+            1660.1
+          ]
+        }
+      ],
+      "source": {
+        "vi": "Chuỗi đóng cửa VNSignal; phiên 11/12 đối chiếu TTXVN và BSC.",
+        "en": "VNSignal closing history; 11 December cross-checked with VNA and BSC.",
+        "zh": "VNSignal收盘历史；12月11日与越通社及BSC核对。"
+      },
+      "as_of": "2026-12-11"
+    }
+  ],
+  "title": {
+    "vi": "Kinh tế Việt Nam 12/12: Chứng khoán khép tuần giảm, dầu lao dốc, QR mở rộng",
+    "en": "Vietnam, 12 December: Stocks End Lower, Oil Falls, QR Payments Expand",
+    "zh": "越南经济12月12日：股市收跌、原油下挫，二维码支付拓展"
+  },
+  "excerpt": {
+    "vi": "Bức tranh cuối tuần: VN-Index, vàng SJC, USD, xăng dầu; tin 24 giờ về VietQRMe và quy định kho bãi, kết nối biến động thị trường với chi phí và hoạt động doanh nghiệp.",
+    "en": "A weekend view of stocks, SJC gold, USD and fuel, with the past day’s reporting on VietQRMe and warehouse rules linking markets to business costs and operations.",
+    "zh": "周末速览：股市、SJC黄金、美元与成品油，以及过去一天关于VietQRMe和仓储规定的报道，连接市场变化与企业成本和经营。"
+  },
+  "tldr": {
+    "vi": "VN-Index chốt 11/12 ở 1.660,10 điểm, giảm 0,71%; thứ Bảy thị trường nghỉ giao dịch. USD Vietcombank lúc 09:12 bán 26.250 đồng. SJC tham chiếu Webgia lúc 09:15 mua 132, bán 136 triệu đồng/lượng. VOV báo Brent chốt 84,77 USD/thùng, WTI 77,20 USD/thùng. VietQRMe và tin quy định kho bãi bổ sung góc nhìn về thanh toán, logistics cho doanh nghiệp và người ở nước ngoài.",
+    "en": "The VN-Index closed Friday at 1,660.10, down 0.71%; stocks are closed for the weekend. Vietcombank sells USD at VND 26,250 at 09:12. Webgia’s 09:15 SJC reference is VND 132–136 million per tael. VOV reports Brent settling at USD 84.77 and WTI at USD 77.20. VietQRMe and warehouse-rule news add a payments and logistics perspective.",
+    "zh": "VN指数周五收于1,660.10点，跌0.71%，周末休市。09:12越南外贸银行美元卖出价26,250越南盾。Webgia于09:15列出的SJC参考买卖价每越南两1.32亿至1.36亿越南盾。越南之声报道布伦特结算价84.77美元、WTI为77.20美元。另关注VietQRMe及仓储规定消息。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Kinh tế Việt Nam 12/12: Chứng khoán, vàng, dầu và VietQRMe",
+      "en": "Vietnam, 12 December: Stocks, Gold, Oil and VietQRMe",
+      "zh": "12月12日越南经济：股市、黄金、原油与VietQRMe"
+    },
+    "description": {
+      "vi": "Kinh tế Việt Nam sáng 12/12/2026: VN-Index khép tuần giảm, vàng SJC, USD, xăng dầu; tin VietQRMe và quy định kho bãi phục vụ xuất nhập khẩu.",
+      "en": "Vietnam morning briefing, 12 December 2026: stocks end lower, SJC gold, USD, oil and fuel, plus VietQRMe payments and import-export warehouse rules.",
+      "zh": "2026年12月12日越南晨报：股市收跌、SJC黄金、美元、原油与成品油，以及VietQRMe支付和进出口仓储规定消息。"
+    }
+  },
+  "featured_image": {
+    "file": "kinh-te-viet-nam-ngay-2026-12-12-cover.png",
+    "alt": {
+      "vi": "Minh họa khái niệm đô thị, cầu và cảng hàng hóa cho bản tin kinh tế Việt Nam.",
+      "en": "Conceptual illustration of a city, bridge and cargo port for a Vietnam economy briefing.",
+      "zh": "越南经济简报的城市、桥梁与货运港口概念插图。"
+    },
+    "caption": {
+      "vi": "Minh họa đồ họa: VNEconomics; không mô tả một dự án thực tế và không chứa số liệu.",
+      "en": "Graphic illustration by VNEconomics; not a depiction of an actual project and contains no data.",
+      "zh": "VNEconomics绘制的概念插图，不代表实际项目，也不包含统计数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Giá vàng và tỷ giá được đọc theo chiều nào?",
+        "a": "Mua vào là doanh nghiệp hoặc ngân hàng mua từ khách hàng; bán ra là họ bán cho khách hàng. Một lượng vàng Việt Nam tương đương 37,5 gram."
+      }
+    ],
+    "en": [
+      {
+        "q": "Whose perspective do buying and selling quotes use?",
+        "a": "Buying means the dealer or bank buys from the customer; selling means it sells to the customer. One Vietnamese gold tael equals 37.5 grams."
+      }
+    ],
+    "zh": [
+      {
+        "q": "买入价和卖出价采用谁的视角？",
+        "a": "买入是商家或银行向客户买入；卖出是向客户出售。一越南两黄金等于37.5克。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "url": "https://www.vietnamplus.vn/vn-index-lui-ve-1660-diem-ap-luc-ban-gia-tang-tren-thi-truong-post1154018.vnp",
+        "title": "VN-Index lùi về 1.660 điểm",
+        "publisher": "TTXVN / VietnamPlus",
+        "accessed_at": "2026-12-12",
+        "published_at": "2026-12-11"
+      },
+      {
+        "url": "https://vnsignal.vn/chi-so/vnindex/lich-su-gia",
+        "title": "Lịch sử đóng cửa VN-Index",
+        "publisher": "VNSignal",
+        "accessed_at": "2026-12-12"
+      },
+      {
+        "url": "https://www.bsc.com.vn/bao-cao/16280-bsc-brief-11-12-vn-index-chua-the-but-pha-dong-tien-tiep-tuc-than-trong/",
+        "title": "BSC Brief phiên 11/12",
+        "publisher": "Chứng khoán BSC",
+        "accessed_at": "2026-12-12",
+        "published_at": "2026-12-11"
+      },
+      {
+        "url": "https://webgia.com/gia-vang/sjc/12-12-2026.html",
+        "title": "Giá SJC, bảng cập nhật 09:15 ngày 12/12",
+        "publisher": "Webgia",
+        "accessed_at": "2026-12-12"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "title": "Tỷ giá XML, 09:12 ngày 12/12",
+        "publisher": "Vietcombank",
+        "accessed_at": "2026-12-12"
+      },
+      {
+        "url": "https://vov.vn/thi-truong/gia-xang-dau-hom-nay-1212-gia-dau-giam-truoc-ap-luc-ton-kho-tang-post1357678.vov",
+        "title": "Giá dầu giảm trước áp lực tồn kho tăng",
+        "publisher": "VOV",
+        "accessed_at": "2026-12-12",
+        "published_at": "2026-12-12"
+      },
+      {
+        "url": "https://vtv.vn/gia-xang-tang-tro-lai-100261210144732959.htm",
+        "title": "Kỳ điều hành xăng dầu 10/12",
+        "publisher": "VTV",
+        "accessed_at": "2026-12-12",
+        "published_at": "2026-12-10"
+      },
+      {
+        "url": "https://ndh.vn/gia-xang-dau/",
+        "title": "Bảng giá bán tối đa nhiên liệu",
+        "publisher": "NDH",
+        "accessed_at": "2026-12-12"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/napas-ra-mat-vietqrme-mo-rong-phuong-thuc-thanh-toan-qr-tai-viet-nam-va-quoc-te-post1154077.vnp",
+        "title": "NAPAS ra mắt VietQRMe",
+        "publisher": "TTXVN / VietnamPlus",
+        "accessed_at": "2026-12-12",
+        "published_at": "2026-12-11"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/quy-dinh-moi-ve-dieu-kien-thanh-lap-kho-bai-phuc-vu-hang-hoa-xuat-nhap-khau-post1154108.vnp",
+        "title": "Quy định mới về kho bãi xuất nhập khẩu",
+        "publisher": "TTXVN / VietnamPlus",
+        "accessed_at": "2026-12-12",
+        "published_at": "2026-12-11"
+      }
+    ],
+    "en": [
+      {
+        "url": "https://www.vietnamplus.vn/vn-index-lui-ve-1660-diem-ap-luc-ban-gia-tang-tren-thi-truong-post1154018.vnp",
+        "title": "VN-Index retreats to 1,660",
+        "publisher": "VNA / VietnamPlus",
+        "accessed_at": "2026-12-12",
+        "published_at": "2026-12-11"
+      },
+      {
+        "url": "https://vnsignal.vn/chi-so/vnindex/lich-su-gia",
+        "title": "VN-Index closing history",
+        "publisher": "VNSignal",
+        "accessed_at": "2026-12-12"
+      },
+      {
+        "url": "https://www.bsc.com.vn/bao-cao/16280-bsc-brief-11-12-vn-index-chua-the-but-pha-dong-tien-tiep-tuc-than-trong/",
+        "title": "BSC Brief, 11 December session",
+        "publisher": "BSC Securities",
+        "accessed_at": "2026-12-12",
+        "published_at": "2026-12-11"
+      },
+      {
+        "url": "https://webgia.com/gia-vang/sjc/12-12-2026.html",
+        "title": "SJC table updated 09:15 on 12 December",
+        "publisher": "Webgia",
+        "accessed_at": "2026-12-12"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "title": "XML exchange rates, 09:12 on 12 December",
+        "publisher": "Vietcombank",
+        "accessed_at": "2026-12-12"
+      },
+      {
+        "url": "https://vov.vn/thi-truong/gia-xang-dau-hom-nay-1212-gia-dau-giam-truoc-ap-luc-ton-kho-tang-post1357678.vov",
+        "title": "Oil falls amid rising inventory pressure",
+        "publisher": "Voice of Vietnam",
+        "accessed_at": "2026-12-12",
+        "published_at": "2026-12-12"
+      },
+      {
+        "url": "https://vtv.vn/gia-xang-tang-tro-lai-100261210144732959.htm",
+        "title": "Fuel adjustment, 10 December",
+        "publisher": "Vietnam Television",
+        "accessed_at": "2026-12-12",
+        "published_at": "2026-12-10"
+      },
+      {
+        "url": "https://ndh.vn/gia-xang-dau/",
+        "title": "Maximum fuel retail prices",
+        "publisher": "NDH",
+        "accessed_at": "2026-12-12"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/napas-ra-mat-vietqrme-mo-rong-phuong-thuc-thanh-toan-qr-tai-viet-nam-va-quoc-te-post1154077.vnp",
+        "title": "NAPAS introduces VietQRMe",
+        "publisher": "VNA / VietnamPlus",
+        "accessed_at": "2026-12-12",
+        "published_at": "2026-12-11"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/quy-dinh-moi-ve-dieu-kien-thanh-lap-kho-bai-phuc-vu-hang-hoa-xuat-nhap-khau-post1154108.vnp",
+        "title": "New rules on import-export warehouses",
+        "publisher": "VNA / VietnamPlus",
+        "accessed_at": "2026-12-12",
+        "published_at": "2026-12-11"
+      }
+    ],
+    "zh": [
+      {
+        "url": "https://www.vietnamplus.vn/vn-index-lui-ve-1660-diem-ap-luc-ban-gia-tang-tren-thi-truong-post1154018.vnp",
+        "title": "VN指数回落至1,660点",
+        "publisher": "越通社／VietnamPlus",
+        "accessed_at": "2026-12-12",
+        "published_at": "2026-12-11"
+      },
+      {
+        "url": "https://vnsignal.vn/chi-so/vnindex/lich-su-gia",
+        "title": "VN指数收盘历史",
+        "publisher": "VNSignal数据",
+        "accessed_at": "2026-12-12"
+      },
+      {
+        "url": "https://www.bsc.com.vn/bao-cao/16280-bsc-brief-11-12-vn-index-chua-the-but-pha-dong-tien-tiep-tuc-than-trong/",
+        "title": "BSC于12月11日的交易简报",
+        "publisher": "BSC证券",
+        "accessed_at": "2026-12-12",
+        "published_at": "2026-12-11"
+      },
+      {
+        "url": "https://webgia.com/gia-vang/sjc/12-12-2026.html",
+        "title": "12月12日09:15更新的SJC报价表",
+        "publisher": "Webgia报价平台",
+        "accessed_at": "2026-12-12"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "title": "12月12日09:12的XML汇率",
+        "publisher": "越南外贸银行",
+        "accessed_at": "2026-12-12"
+      },
+      {
+        "url": "https://vov.vn/thi-truong/gia-xang-dau-hom-nay-1212-gia-dau-giam-truoc-ap-luc-ton-kho-tang-post1357678.vov",
+        "title": "库存上升压力下油价下跌",
+        "publisher": "越南之声",
+        "accessed_at": "2026-12-12",
+        "published_at": "2026-12-12"
+      },
+      {
+        "url": "https://vtv.vn/gia-xang-tang-tro-lai-100261210144732959.htm",
+        "title": "12月10日成品油调价",
+        "publisher": "越南电视台",
+        "accessed_at": "2026-12-12",
+        "published_at": "2026-12-10"
+      },
+      {
+        "url": "https://ndh.vn/gia-xang-dau/",
+        "title": "成品油最高零售价",
+        "publisher": "NDH财经",
+        "accessed_at": "2026-12-12"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/napas-ra-mat-vietqrme-mo-rong-phuong-thuc-thanh-toan-qr-tai-viet-nam-va-quoc-te-post1154077.vnp",
+        "title": "NAPAS推出VietQRMe",
+        "publisher": "越通社／VietnamPlus",
+        "accessed_at": "2026-12-12",
+        "published_at": "2026-12-11"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/quy-dinh-moi-ve-dieu-kien-thanh-lap-kho-bai-phuc-vu-hang-hoa-xuat-nhap-khau-post1154108.vnp",
+        "title": "进出口仓储新规定",
+        "publisher": "越通社／VietnamPlus",
+        "accessed_at": "2026-12-12",
+        "published_at": "2026-12-11"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Vì sao bản tin thứ Bảy vẫn ghi biến động VN-Index ngày 11/12?",
+      "options": [
+        "Vì thị trường giao dịch thêm vào sáng thứ Bảy",
+        "Vì đó là phiên đóng cửa gần nhất trước kỳ nghỉ cuối tuần",
+        "Vì mọi số liệu đều là dự báo",
+        "Vì chỉ số không bao giờ thay đổi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Thị trường cổ phiếu nghỉ cuối tuần; bản tin ghi rõ phiên quan sát khác với ngày xuất bản.",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    },
+    "en": {
+      "prompt": "Why does a Saturday briefing show the 11 December VN-Index move?",
+      "options": [
+        "Stocks have an extra Saturday morning session",
+        "It is the latest completed session before the weekend",
+        "All figures are forecasts",
+        "The index never changes"
+      ],
+      "correctIndex": 1,
+      "explanation": "Stocks are closed for the weekend; the trading date differs from the briefing date.",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    },
+    "zh": {
+      "prompt": "为何周六简报列出12月11日VN指数变动？",
+      "options": [
+        "周六上午增加交易",
+        "这是周末休市前最近完成的交易日",
+        "全部数字都是预测",
+        "指数从不变化"
+      ],
+      "correctIndex": 1,
+      "explanation": "股市周末休市，交易日与简报发布日期不同。",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    }
+  }
+}
