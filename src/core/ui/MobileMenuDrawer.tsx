@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { ChevronDown, Coins, Sparkles, Wallet, X } from 'lucide-react';
-import { getLocalizedPillar, TOPIC_PILLARS } from '../config/pillars.ts';
+import { getLocalizedPillar, NEWS_MENU_LINKS, TOPIC_MENU_COLUMN_TITLES, TOPIC_PILLARS } from '../config/pillars.ts';
 import { useTranslation } from '../i18n/index.ts';
 import { MARKET_MENU_ITEMS } from '../../features/market/marketFeedService.ts';
 import { getSimMenuGroups } from '../../features/sim/simLabsService.ts';
@@ -74,6 +74,8 @@ export const MobileMenuDrawer: React.FC<MobileMenuDrawerProps> = ({
 
   if (!isOpen) return null;
 
+  const pickLang = (o: { vi: string; en: string; zh: string }) => (lang === 'zh' ? o.zh : isEn ? o.en : o.vi);
+
   const groups: DrawerGroup[] = [
     {
       id: 'topics',
@@ -83,27 +85,14 @@ export const MobileMenuDrawer: React.FC<MobileMenuDrawerProps> = ({
           to: `/${p.slug}/`,
           label: getLocalizedPillar(p, lang).name,
           color: p.accentColor,
+          section: pickLang(TOPIC_MENU_COLUMN_TITLES.knowledge),
         })),
-        {
-          to: '/tin-kinh-te-viet-nam/',
-          label: tx({ vi: "Tin tức Kinh tế Việt Nam", en: "Vietnam Economic News", zh: "越南经济新闻" }),
-          color: '#DC2626',
-        },
-        {
-          to: '/tin-tai-san-so/',
-          label: tx({ vi: "Bản tin Tài sản số", en: "Digital Asset News", zh: "数字资产快讯" }),
-          color: '#0284C7',
-        },
-        {
-          to: '/tin-tri-tue-nhan-tao/',
-          label: tx({ vi: "Bản tin Trí tuệ nhân tạo", en: "AI News & Intelligence", zh: "人工智能快讯" }),
-          color: '#4F46E5',
-        },
-        {
-          to: '/tin-quoc-te/',
-          label: tx({ vi: "Tin Quốc tế (PR Newswire)", en: "International News (Live Wire)", zh: "国际新闻（实时快讯）" }),
-          color: '#146EBE',
-        },
+        ...NEWS_MENU_LINKS.map((n) => ({
+          to: n.to,
+          label: pickLang(n),
+          color: n.color,
+          section: pickLang(TOPIC_MENU_COLUMN_TITLES.news),
+        })),
       ],
     },
     {

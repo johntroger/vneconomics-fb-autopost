@@ -58,3 +58,21 @@ test('Sim & NFT mega menu groups cover every SIM_MENU_ITEMS slug exactly once, i
   const drawer = fs.readFileSync(path.join(ROOT, 'src/core/ui/MobileMenuDrawer.tsx'), 'utf8');
   assert.match(drawer, /getSimMenuGroups\(\)/);
 });
+
+test('Topics menu splits into Knowledge and News columns in VI/EN/ZH', () => {
+  const pillars = fs.readFileSync(path.join(ROOT, 'src/core/config/pillars.ts'), 'utf8');
+  const newsBlock = pillars.slice(pillars.indexOf('export const NEWS_MENU_LINKS'), pillars.indexOf('export const TOPIC_MENU_COLUMN_TITLES'));
+  for (const slug of ['tin-kinh-te-viet-nam', 'tin-tai-san-so', 'tin-tri-tue-nhan-tao', 'tin-quoc-te']) {
+    assert.match(newsBlock, new RegExp(`'/${slug}/'`));
+  }
+  for (const key of ['vi', 'en', 'zh']) {
+    assert.equal([...newsBlock.matchAll(new RegExp(`\\b${key}: '`, 'g'))].length, 4);
+  }
+  assert.match(pillars, /knowledge: \{ vi: 'Kiến thức', en: 'Knowledge', zh: '[^']+' \}/);
+  assert.match(pillars, /news: \{ vi: 'Tin tức', en: 'News', zh: '[^']+' \}/);
+  for (const file of ['src/core/ui/Header.tsx', 'src/core/ui/MobileMenuDrawer.tsx']) {
+    const src = fs.readFileSync(path.join(ROOT, file), 'utf8');
+    assert.match(src, /NEWS_MENU_LINKS/);
+    assert.match(src, /TOPIC_MENU_COLUMN_TITLES\.knowledge/);
+  }
+});

@@ -4,7 +4,7 @@ import { Wallet, Sun, Moon, Sparkles, Coins, Search, User, ChevronDown, Menu } f
 import { MobileMenuDrawer } from './MobileMenuDrawer.tsx';
 import { useTheme } from '../context/ThemeContext.tsx';
 import { useTranslation } from '../i18n/index.ts';
-import { getLocalizedPillar, TOPIC_PILLARS } from '../config/pillars.ts';
+import { getLocalizedPillar, NEWS_MENU_LINKS, TOPIC_MENU_COLUMN_TITLES, TOPIC_PILLARS } from '../config/pillars.ts';
 import { getPointsState, POINTS_UPDATED_EVENT, syncPointsAndUnlocksFromServer } from '../../features/game/vneGameService.ts';
 import { getUserAIConfig, AI_UPDATED_EVENT } from '../../features/ai/userAIService.ts';
 import {
@@ -207,6 +207,7 @@ export const Header: React.FC = () => {
     location.pathname.startsWith('/cardano-hub') ||
     SIM_MENU_ITEMS.some((m) => location.pathname.startsWith(m.to));
   const simGroups = getSimMenuGroups();
+  const pickLang = (o: { vi: string; en: string; zh: string }) => (lang === 'zh' ? o.zh : isEn ? o.en : o.vi);
 
   // Mega menu Mô phỏng & NFT rộng hơn nút gốc: dịch ngang để luôn nằm trọn trong màn hình.
   useLayoutEffect(() => {
@@ -366,83 +367,49 @@ export const Header: React.FC = () => {
               {topicsOpen && (
                 <div
                   role="menu"
-                  className="absolute left-0 mt-2 w-72 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 shadow-xl py-1.5 z-50"
+                  className="absolute left-0 mt-2 w-[min(calc(100vw-2rem),36rem)] rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 shadow-xl p-3 z-50"
                 >
-                  {TOPIC_PILLARS.map((p) => {
-                    const loc = getLocalizedPillar(p, lang);
-                    return (
-                    <NavLink
-                      key={p.slug}
-                      to={`/${p.slug}/`}
-                      className={({ isActive }) =>
-                        `flex items-center gap-2.5 px-3.5 py-2 text-xs transition-colors ${
-                          isActive
-                            ? 'bg-[#146EBE]/10 text-[#146EBE] dark:text-sky-300 font-bold'
-                            : 'text-ink-800 dark:text-paper-200 hover:bg-paper-100 dark:hover:bg-ink-800'
-                        }`
-                      }
-                    >
-                      <span
-                        className="w-2 h-2 rounded-full shrink-0"
-                        style={{ backgroundColor: p.accentColor }}
-                      />
-                      <span className="font-semibold">{loc.name}</span>
-                    </NavLink>
-                    );
-                  })}
-                  <div className="my-1 border-t border-paper-200 dark:border-ink-800" />
-                  <NavLink
-                    to="/tin-kinh-te-viet-nam/"
-                    className={({ isActive }) =>
-                      `flex items-center gap-2.5 px-3.5 py-2 text-xs transition-colors ${
-                        isActive
-                          ? 'bg-[#146EBE]/10 text-[#146EBE] dark:text-sky-300 font-bold'
-                          : 'text-ink-800 dark:text-paper-200 hover:bg-paper-100 dark:hover:bg-ink-800'
-                      }`
-                    }
-                  >
-                    <span className="w-2 h-2 rounded-full shrink-0 bg-[#DC2626]" />
-                    <span className="font-semibold">{tx({ vi: "Tin tức Kinh tế Việt Nam", en: "Vietnam Economic News", zh: "越南经济新闻" })}</span>
-                  </NavLink>
-                  <NavLink
-                    to="/tin-tai-san-so/"
-                    className={({ isActive }) =>
-                      `flex items-center gap-2.5 px-3.5 py-2 text-xs transition-colors ${
-                        isActive
-                          ? 'bg-[#146EBE]/10 text-[#146EBE] dark:text-sky-300 font-bold'
-                          : 'text-ink-800 dark:text-paper-200 hover:bg-paper-100 dark:hover:bg-ink-800'
-                      }`
-                    }
-                  >
-                    <span className="w-2 h-2 rounded-full shrink-0 bg-[#0284C7]" />
-                    <span className="font-semibold">{tx({ vi: "Bản tin Tài sản số", en: "Digital Asset News", zh: "数字资产快讯" })}</span>
-                  </NavLink>
-                  <NavLink
-                    to="/tin-tri-tue-nhan-tao/"
-                    className={({ isActive }) =>
-                      `flex items-center gap-2.5 px-3.5 py-2 text-xs transition-colors ${
-                        isActive
-                          ? 'bg-[#146EBE]/10 text-[#146EBE] dark:text-sky-300 font-bold'
-                          : 'text-ink-800 dark:text-paper-200 hover:bg-paper-100 dark:hover:bg-ink-800'
-                      }`
-                    }
-                  >
-                    <span className="w-2 h-2 rounded-full shrink-0 bg-[#4F46E5]" />
-                    <span className="font-semibold">{tx({ vi: "Bản tin Trí tuệ nhân tạo", en: "AI News & Intelligence", zh: "人工智能快讯" })}</span>
-                  </NavLink>
-                  <NavLink
-                    to="/tin-quoc-te/"
-                    className={({ isActive }) =>
-                      `flex items-center gap-2.5 px-3.5 py-2 text-xs transition-colors ${
-                        isActive
-                          ? 'bg-[#146EBE]/10 text-[#146EBE] dark:text-sky-300 font-bold'
-                          : 'text-ink-800 dark:text-paper-200 hover:bg-paper-100 dark:hover:bg-ink-800'
-                      }`
-                    }
-                  >
-                    <span className="w-2 h-2 rounded-full shrink-0 bg-[#146EBE]" />
-                    <span className="font-semibold">{tx({ vi: "Tin Quốc tế (PR Newswire)", en: "International News (Live Wire)", zh: "国际新闻（实时快讯）" })}</span>
-                  </NavLink>
+                  <div className="grid grid-cols-2 gap-x-3">
+                    {([
+                      {
+                        id: 'knowledge',
+                        title: TOPIC_MENU_COLUMN_TITLES.knowledge,
+                        links: TOPIC_PILLARS.map((p) => ({ to: `/${p.slug}/`, color: p.accentColor, label: getLocalizedPillar(p, lang).name })),
+                      },
+                      {
+                        id: 'news',
+                        title: TOPIC_MENU_COLUMN_TITLES.news,
+                        links: NEWS_MENU_LINKS.map((n) => ({ to: n.to, color: n.color, label: pickLang(n) })),
+                      },
+                    ]).map((col) => (
+                      <div key={col.id} role="group" aria-labelledby={`topics-col-${col.id}`} className="min-w-0">
+                        <p
+                          id={`topics-col-${col.id}`}
+                          className="px-2.5 pb-1.5 mb-1 border-b border-paper-200 dark:border-ink-800 text-[10.5px] font-bold uppercase tracking-wide text-ink-500 dark:text-ink-400"
+                        >
+                          {pickLang(col.title)}
+                        </p>
+                        {col.links.map((link) => (
+                          <NavLink
+                            key={link.to}
+                            to={link.to}
+                            role="menuitem"
+                            onClick={() => setTopicsOpen(false)}
+                            className={({ isActive }) =>
+                              `flex items-start gap-2 px-2.5 py-1.5 text-xs leading-snug rounded-lg transition-colors ${
+                                isActive
+                                  ? 'bg-[#146EBE]/10 text-[#146EBE] dark:text-sky-300 font-bold'
+                                  : 'text-ink-800 dark:text-paper-200 hover:bg-paper-100 dark:hover:bg-ink-800'
+                              }`
+                            }
+                          >
+                            <span className="mt-[5px] w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: link.color }} />
+                            <span className="font-semibold">{link.label}</span>
+                          </NavLink>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
                 </div>
               )}
             </div>
