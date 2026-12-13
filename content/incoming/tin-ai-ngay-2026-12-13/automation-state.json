@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-13",
+  "slug": "tin-ai-ngay-2026-12-13",
+  "phase": "validated_ready",
+  "publication_status": "not_published",
+  "started_at": "2026-12-13T02:29:11.678Z",
+  "source_cutoff": "2026-12-13T09:30:00+07:00",
+  "notes": "Primary sources verified: GitHub decision models (December 12), LangChain Robin routing study (December 12), OpenAI math repository pinned December 12 commit. Avoid concurrent production.",
+  "validation": {
+    "content_check": "pass",
+    "tests": "19/19 pass",
+    "editorial_review": "pass",
+    "languages": [
+      "vi",
+      "en",
+      "zh"
+    ],
+    "image_dimensions": [
+      1200,
+      630
+    ],
+    "image_bytes": 343855
+  },
+  "sources": [
+    {
+      "url": "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/",
+      "published": "2026-12-12"
+    },
+    {
+      "url": "https://www.langchain.com/blog/second-frontier-of-intelligence",
+      "published": "2026-12-12"
+    },
+    {
+      "url": "https://github.com/openai/math/commit/2c4c41bc28c6b9ea621a8ca587988cfff55c269c",
+      "published": "2026-12-12T16:59:06Z"
+    }
+  ]
+}

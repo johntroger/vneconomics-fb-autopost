@@ -1,0 +1,13 @@
+<p><strong>GitHub开放Copilot决策模型公开预览，LangChain则报告，其内部AI智能体的平均会话成本下降42%。OpenAI另向公开数学仓库新增12份手稿，并强调相关成果的验证进度各不相同。</strong></p>
+<p>本期12月13日晨报汇总12月12日的公告，信息截至越南时间09:30。下述节省幅度来自LangChain对自身系统的评估。</p>
+<h2>Copilot新增分类与选择专用模型</h2>
+<p><a href="https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/">GitHub宣布</a>，决策模型在Copilot开发工具包及各客户端进入公开预览。这类模型针对是非题、选择题和评分题返回概率，无须生成长篇回答。</p>
+<p>公告列举的用途包括判断问题是否需要升级处理、选择工具或工作流程，以及评估输出。开发工具包一次请求最多可提交32道共享上下文的结构化问题。所有Copilot套餐均可在预览阶段通过程序或无交互方式调用，相关模型不会出现在聊天界面的模型选择列表中。</p>
+<h2>LangChain通过请求分流降低成本</h2>
+<p>LangChain在<a href="https://www.langchain.com/blog/second-frontier-of-intelligence">12月12日发布的案例</a>中表示，Robin每个会话线程的平均成本从1.94美元降至1.13美元，降幅约42%。Robin是该公司在Slack中使用的内部智能体，处理编程、研究等工作。</p>
+<p>系统不再将所有请求交给Claude Opus 5.5，而是把描述明确的任务交给GPT-6.1 Sol，把需要自主调查原因或选择方案的开放式任务交给Opus。约70%的会话分配给Sol，30%分配给Opus。公布的成本已计入Jev模型的分类调用。</p>
+<figure data-vne-chart="chi-phi-hoi-thoai-robin"></figure>
+<p>LangChain称，任务完成情况、用户纠正和干预程度，以及获合并的代码修改请求均未出现明显恶化。不过，现有评估尚未覆盖代码质量的全部方面，文章也未明确数据采集周期。该结果属于公司对Robin的内部评估，尚非独立验证，也不代表AI服务普遍降价。</p>
+<h2>OpenAI公开更多数学研究与验证材料</h2>
+<p><a href="https://github.com/openai/math/commit/2c4c41bc28c6b9ea621a8ca587988cfff55c269c">OpenAI数学仓库</a>于12月12日16:59 UTC，即越南时间当天23:59更新，新增12份手稿及Lean形式化文件。Lean是用于检查数学证明的工具。<a href="https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/history.md">发布记录</a>显示，新增内容涉及超越数、丢番图问题和扩展黎曼猜想。</p>
+<p>在该版本中，<a href="https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/README.md">OpenAI列出</a>748份手稿，分属379个成果组。公司将其定位为未公布的内部模型生成的原始研究数据，而非已经完善的学术论文。整个仓库约42%的主要成果已完成形式化，这一比例并非专指新增的12份手稿。公开材料为外部审查提供了条件，数学正确性与学术意义仍有待研究共同体评估。</p>

@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-ai-ngay-2026-12-13",
+  "pillar_slug": "tin-tri-tue-nhan-tao",
+  "published_at": "2026-12-13T09:30:00+07:00",
+  "reading_minutes": 5,
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-13",
+    "period_range": {
+      "from": "2026-12-13",
+      "to": "2026-12-13"
+    },
+    "focus_tags": [
+      "ai-agent-tu-dong-hoa",
+      "ai-doanh-nghiep-ung-dung",
+      "ai-ma-nguon-mo-nghien-cuu"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "Copilot: câu hỏi tối đa mỗi yêu cầu",
+          "en": "Copilot: maximum questions per request",
+          "zh": "Copilot每次请求的问题上限"
+        },
+        "value": "32",
+        "trend": "neutral"
+      },
+      {
+        "label": {
+          "vi": "Robin: chi phí hội thoại sau phân luồng",
+          "en": "Robin: cost per routed thread",
+          "zh": "Robin分流后的每次会话成本"
+        },
+        "value": "$1.13",
+        "trend": "neutral"
+      },
+      {
+        "label": {
+          "vi": "OpenAI: bản thảo toán học bổ sung",
+          "en": "OpenAI: added math manuscripts",
+          "zh": "OpenAI新增数学手稿数量"
+        },
+        "value": "12",
+        "trend": "neutral"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "chi-phi-hoi-thoai-robin",
+      "type": "bar",
+      "title": {
+        "vi": "Chi phí hội thoại Robin trước và sau phân luồng",
+        "en": "Robin thread costs before and after routing",
+        "zh": "Robin会话分流前后的成本"
+      },
+      "subtitle": {
+        "vi": "LangChain tự đánh giá; gồm phí phân loại Jev. Không nêu kỳ thu thập; công bố ngày 12/12/2026.",
+        "en": "LangChain-reported; includes Jev classification. Collection period unspecified; published December 12, 2026.",
+        "zh": "LangChain内部评估，含Jev分类费用；未说明采集周期，公布于2026年12月12日。"
+      },
+      "unit": {
+        "vi": "USD mỗi chuỗi hội thoại",
+        "en": "USD per thread",
+        "zh": "美元／会话线程"
+      },
+      "source": {
+        "vi": "LangChain, What It Actually Takes to Build on the Second Frontier of Intelligence, 12/12/2026",
+        "en": "LangChain, What It Actually Takes to Build on the Second Frontier of Intelligence, December 12, 2026",
+        "zh": "LangChain，《构建第二智能前沿的实际要求》，2026年12月12日"
+      },
+      "as_of": "2026-12-12",
+      "x_labels": {
+        "vi": [
+          "Mọi yêu cầu qua Opus",
+          "Phân luồng Sol và Opus"
+        ],
+        "en": [
+          "All requests to Opus",
+          "Routing to Sol and Opus"
+        ],
+        "zh": [
+          "全部交给Opus",
+          "分流至Sol和Opus"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Chi phí trung bình",
+            "en": "Average cost",
+            "zh": "平均会话成本"
+          },
+          "values": [
+            1.94,
+            1.13
+          ]
+        }
+      ]
+    }
+  ],
+  "title": {
+    "vi": "Bản tin AI 13/12/2026: Copilot thêm mô hình ra quyết định, LangChain giảm chi phí",
+    "en": "AI News December 13, 2026: Copilot Adds Decision Models, LangChain Cuts Agent Costs",
+    "zh": "2026年12月13日AI快讯：Copilot新增决策模型，LangChain降低智能体成本"
+  },
+  "excerpt": {
+    "vi": "GitHub mở bản xem trước mô hình ra quyết định trong Copilot. LangChain báo cáo giảm 42% chi phí hội thoại; OpenAI công khai thêm 12 bản thảo toán học.",
+    "en": "GitHub previews decision models in Copilot. LangChain reports 42% lower conversation costs, while OpenAI publishes 12 additional mathematics manuscripts.",
+    "zh": "GitHub开放Copilot决策模型预览。LangChain报告会话成本下降42%，OpenAI公开新增12份数学手稿，相关成果仍处于不同验证阶段。"
+  },
+  "tldr": {
+    "vi": "Copilot cho phép tối đa 32 câu hỏi có cấu trúc mỗi yêu cầu. LangChain báo cáo chi phí Robin giảm từ 1,94 xuống 1,13 USD mỗi hội thoại. OpenAI bổ sung tài liệu nghiên cứu, chưa đồng nghĩa các tuyên bố đã được cộng đồng xác nhận.",
+    "en": "Copilot accepts up to 32 structured questions per request. LangChain reports Robin thread costs falling from $1.94 to $1.13. OpenAI adds research artifacts, which does not establish community acceptance of their claims.",
+    "zh": "Copilot每次请求最多支持32道结构化问题。LangChain称Robin每次会话成本从1.94美元降至1.13美元。OpenAI新增研究材料，但公开手稿并不等于其结论已获学界认可。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Bản tin AI 13/12/2026: Copilot và chi phí tác nhân AI",
+      "en": "AI News December 13, 2026: Copilot and Agent Costs",
+      "zh": "2026年12月13日AI晨报：Copilot与智能体成本"
+    },
+    "description": {
+      "vi": "Copilot mở mô hình ra quyết định; LangChain báo cáo giảm 42% chi phí Robin; OpenAI thêm 12 bản thảo toán học với mức độ kiểm chứng khác nhau.",
+      "en": "Copilot previews decision models; LangChain reports 42% lower Robin costs; OpenAI adds 12 math manuscripts with differing verification status.",
+      "zh": "12月13日AI晨报：Copilot开放决策模型预览，LangChain报告Robin会话成本下降42%，OpenAI新增12份数学手稿，验证进度各不相同。"
+    }
+  },
+  "featured_image": {
+    "file": "tin-ai-ngay-2026-12-13-tac-nhan-ai-phan-luong.png",
+    "alt": {
+      "vi": "Minh họa chip trung tâm phân luồng đến hai cụm xử lý trên nền xanh đậm.",
+      "en": "Illustration of a central chip routing work to two processing clusters on a dark blue background.",
+      "zh": "深蓝背景上，中央芯片将任务分流至两组处理单元的示意图。"
+    },
+    "caption": {
+      "vi": "Đồ họa minh họa: VNEconomics; không biểu diễn số liệu.",
+      "en": "Illustration: VNEconomics; no quantitative data depicted.",
+      "zh": "示意插图：VNEconomics；不代表定量数据。"
+    }
+  },
+  "images": [],
+  "citations": {
+    "vi": [
+      {
+        "publisher": "GitHub",
+        "url": "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/",
+        "title": "Mô hình ra quyết định trong GitHub Copilot",
+        "accessed_at": "2026-12-13",
+        "published_at": "2026-12-12"
+      },
+      {
+        "publisher": "LangChain",
+        "url": "https://www.langchain.com/blog/second-frontier-of-intelligence",
+        "title": "LangChain công bố nghiên cứu phân luồng tác nhân Robin",
+        "accessed_at": "2026-12-13",
+        "published_at": "2026-12-12"
+      },
+      {
+        "publisher": "OpenAI",
+        "url": "https://github.com/openai/math/commit/2c4c41bc28c6b9ea621a8ca587988cfff55c269c",
+        "title": "Bản cập nhật kho toán học ngày 12/12",
+        "accessed_at": "2026-12-13",
+        "published_at": "2026-12-12"
+      },
+      {
+        "publisher": "OpenAI",
+        "url": "https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/history.md",
+        "title": "Lịch sử phát hành kho toán học tại phiên bản 12/12",
+        "accessed_at": "2026-12-13",
+        "published_at": "2026-12-12"
+      },
+      {
+        "publisher": "OpenAI",
+        "url": "https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/README.md",
+        "title": "Phạm vi và tình trạng kiểm chứng kho toán học",
+        "accessed_at": "2026-12-13",
+        "published_at": "2026-12-12"
+      }
+    ],
+    "en": [
+      {
+        "publisher": "GitHub",
+        "url": "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/",
+        "title": "Decision models in GitHub Copilot",
+        "accessed_at": "2026-12-13",
+        "published_at": "2026-12-12"
+      },
+      {
+        "publisher": "LangChain",
+        "url": "https://www.langchain.com/blog/second-frontier-of-intelligence",
+        "title": "What It Actually Takes to Build on the Second Frontier of Intelligence",
+        "accessed_at": "2026-12-13",
+        "published_at": "2026-12-12"
+      },
+      {
+        "publisher": "OpenAI",
+        "url": "https://github.com/openai/math/commit/2c4c41bc28c6b9ea621a8ca587988cfff55c269c",
+        "title": "December 12 mathematics repository update",
+        "accessed_at": "2026-12-13",
+        "published_at": "2026-12-12"
+      },
+      {
+        "publisher": "OpenAI",
+        "url": "https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/history.md",
+        "title": "Mathematics release history at the December 12 revision",
+        "accessed_at": "2026-12-13",
+        "published_at": "2026-12-12"
+      },
+      {
+        "publisher": "OpenAI",
+        "url": "https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/README.md",
+        "title": "Mathematics collection scope and verification status",
+        "accessed_at": "2026-12-13",
+        "published_at": "2026-12-12"
+      }
+    ],
+    "zh": [
+      {
+        "publisher": "GitHub",
+        "url": "https://blog.github.com/changelog/2026-12-12-decision-models-in-github-copilot-cli-and-sdk/",
+        "title": "GitHub Copilot决策模型公开预览",
+        "accessed_at": "2026-12-13",
+        "published_at": "2026-12-12"
+      },
+      {
+        "publisher": "LangChain",
+        "url": "https://www.langchain.com/blog/second-frontier-of-intelligence",
+        "title": "LangChain公布Robin智能体分流案例",
+        "accessed_at": "2026-12-13",
+        "published_at": "2026-12-12"
+      },
+      {
+        "publisher": "OpenAI",
+        "url": "https://github.com/openai/math/commit/2c4c41bc28c6b9ea621a8ca587988cfff55c269c",
+        "title": "12月12日数学仓库更新",
+        "accessed_at": "2026-12-13",
+        "published_at": "2026-12-12"
+      },
+      {
+        "publisher": "OpenAI",
+        "url": "https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/history.md",
+        "title": "12月12日版本的数学成果发布记录",
+        "accessed_at": "2026-12-13",
+        "published_at": "2026-12-12"
+      },
+      {
+        "publisher": "OpenAI",
+        "url": "https://github.com/openai/math/blob/2c4c41bc28c6b9ea621a8ca587988cfff55c269c/README.md",
+        "title": "数学成果集的范围与验证状态",
+        "accessed_at": "2026-12-13",
+        "published_at": "2026-12-12"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Mức giảm 42% chi phí Robin được hiểu đúng thế nào?",
+      "options": [
+        "Kết quả nội bộ của LangChain khi phân luồng hội thoại, so với giao tất cả cho Opus",
+        "Mọi dịch vụ AI đồng loạt giảm giá 42%",
+        "Một bảng xếp hạng độc lập mọi mô hình",
+        "Cam kết chi phí cho mọi doanh nghiệp"
+      ],
+      "correctIndex": 0,
+      "explanation": "LangChain báo cáo chi phí từ 1,94 xuống 1,13 USD mỗi hội thoại trong hệ thống Robin. Đây là đánh giá nội bộ với dữ liệu và cách phân luồng riêng.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "What does the reported 42% reduction in Robin costs mean?",
+      "options": [
+        "LangChain internal routing results compared with sending all threads to Opus",
+        "A 42% price cut across all AI services",
+        "An independent ranking of every model",
+        "A guaranteed cost reduction for every business"
+      ],
+      "correctIndex": 0,
+      "explanation": "LangChain reports $1.94 falling to $1.13 per Robin thread. This is an internal evaluation of its own workload and routing setup.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "应如何理解Robin成本下降42%的说法？",
+      "options": [
+        "LangChain内部会话分流与全部交给Opus相比的结果",
+        "所有AI服务统一降价42%",
+        "全部模型的独立排名",
+        "对所有企业节省成本的保证"
+      ],
+      "correctIndex": 0,
+      "explanation": "LangChain报告Robin每次会话成本从1.94美元降至1.13美元，属于针对自身任务与分流方案的内部评估。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}
