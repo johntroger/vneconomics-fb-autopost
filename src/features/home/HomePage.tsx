@@ -65,24 +65,27 @@ export const HomePage: React.FC = () => {
   const leadCoverPost = allPosts[0];
   const vnEconomicNewsPosts = useMemo(
     () =>
-      [...getPosts('tin-kinh-te-viet-nam', lang)]
+      allPosts
+        .filter((p) => p.pillar_slug === 'tin-kinh-te-viet-nam')
         .sort((a, b) => b.published_at.localeCompare(a.published_at))
         .slice(0, 3),
-    [lang],
+    [allPosts],
   );
   const digitalAssetNewsPosts = useMemo(
     () =>
-      [...getPosts('tin-tai-san-so', lang)]
+      allPosts
+        .filter((p) => p.pillar_slug === 'tin-tai-san-so')
         .sort((a, b) => b.published_at.localeCompare(a.published_at))
         .slice(0, 3),
-    [lang],
+    [allPosts],
   );
   const aiNewsPosts = useMemo(
     () =>
-      [...getPosts('tin-tri-tue-nhan-tao', lang)]
+      allPosts
+        .filter((p) => p.pillar_slug === 'tin-tri-tue-nhan-tao')
         .sort((a, b) => b.published_at.localeCompare(a.published_at))
         .slice(0, 3),
-    [lang],
+    [allPosts],
   );
   const internationalNewsPosts = useMemo(
     () =>

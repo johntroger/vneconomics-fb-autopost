@@ -22,7 +22,8 @@ const CONTAINER_IDS: Record<'widget' | 'landing', string> = {
  * Keeps English mode 100% free of automatic Vietnamese wire content unless user explicitly opts in.
  */
 export const PrNewswireWidget: React.FC<PrNewswireWidgetProps> = ({ mode }) => {
-  const { isEn } = useTranslation();
+  const { lang, isEn } = useTranslation();
+  const isZh = lang === 'zh';
   const containerRef = useRef<HTMLDivElement>(null);
   const [forceLoadInEn, setForceLoadInEn] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -80,14 +81,22 @@ export const PrNewswireWidget: React.FC<PrNewswireWidgetProps> = ({ mode }) => {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#146EBE] dark:text-sky-400">
             <Radio className="w-3.5 h-3.5 text-emerald-500" />
-            PR Newswire Partner Wire (ID 23618)
+            {isZh ? 'PR Newswire 合作伙伴快讯源 (ID 23618)' : 'PR Newswire Partner Wire (ID 23618)'}
           </div>
           <span className="text-[11px] px-2 py-0.5 rounded bg-paper-200 dark:bg-ink-800 text-ink-600 dark:text-ink-300 font-medium">
-            Regional Edition Filter
+            {isZh ? '区域语言过滤' : 'Regional Edition Filter'}
           </span>
         </div>
         <p className="text-xs sm:text-sm text-ink-700 dark:text-ink-300 leading-relaxed">
-          The auto-updating PR Newswire Vietnam partner wire (<code className="text-xs">{containerId}</code>) publishes press releases in Vietnamese. To keep the English edition pure English, you can read the English global newswire directly or opt in to load the live partner wire below.
+          {isZh ? (
+            <>
+              自动更新的 PR Newswire 越南合作伙伴源（<code className="text-xs">{containerId}</code>）以越南语发布新闻稿。为保持简体中文版界面纯净，您可以直接浏览全球英文商业科技新闻源，或选择在下方手动加载实时源。
+            </>
+          ) : (
+            <>
+              The auto-updating PR Newswire Vietnam partner wire (<code className="text-xs">{containerId}</code>) publishes press releases in Vietnamese. To keep the English edition pure English, you can read the English global newswire directly or opt in to load the live partner wire below.
+            </>
+          )}
         </p>
         <div className="flex flex-wrap items-center gap-2.5 pt-1">
           <a
@@ -97,7 +106,7 @@ export const PrNewswireWidget: React.FC<PrNewswireWidgetProps> = ({ mode }) => {
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-semibold transition-colors"
           >
             <Globe className="w-3.5 h-3.5" />
-            Browse Global Tech &amp; Business Wire (English)
+            {isZh ? '浏览全球科技与商业新闻源 (EN)' : 'Browse Global Tech & Business Wire (English)'}
             <ExternalLink className="w-3 h-3" />
           </a>
           <button
@@ -105,7 +114,7 @@ export const PrNewswireWidget: React.FC<PrNewswireWidgetProps> = ({ mode }) => {
             onClick={() => setForceLoadInEn(true)}
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 text-xs font-semibold text-ink-800 dark:text-paper-200 hover:border-[#146EBE] transition-colors"
           >
-            Load Live Partner Wire (Vietnamese Source)
+            {isZh ? '加载实时合作伙伴源 (越南语原版)' : 'Load Live Partner Wire (Vietnamese Source)'}
           </button>
         </div>
       </div>
