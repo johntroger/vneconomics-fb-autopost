@@ -52,7 +52,7 @@ export const HomePage: React.FC = () => {
   const { lang, isEn, isZh, t } = useTranslation();
   const [globalQuery, setGlobalQuery] = useState('');
   const [selectedPillarFilter, setSelectedPillarFilter] = useState<string>('all');
-  const [heroNewsTab, setHeroNewsTab] = useState<'vn' | 'digital' | 'ai'>('vn');
+  const [heroNewsTab, setHeroNewsTab] = useState<'vn' | 'digital' | 'ai' | 'intl'>('vn');
 
   const { bundle, wsConnected } = useHomeLiveMarket();
 
@@ -83,6 +83,13 @@ export const HomePage: React.FC = () => {
         .sort((a, b) => b.published_at.localeCompare(a.published_at))
         .slice(0, 3),
     [lang],
+  );
+  const internationalNewsPosts = useMemo(
+    () =>
+      allPosts
+        .filter((p) => p.pillar_slug === 'ai-cong-nghe' || p.pillar_slug === 'kinh-te-so')
+        .slice(0, 3),
+    [allPosts],
   );
 
   // Editorial Broadsheet Posts filtered by selected pillar (excluding the cover post when showing 'all' so there's zero duplication)
@@ -815,6 +822,18 @@ export const HomePage: React.FC = () => {
                     <span className="w-2 h-2 rounded-full bg-[#4F46E5] shrink-0" />
                     <span>{tx({ vi: 'Bản tin AI', en: 'AI News', zh: 'AI 快讯' })}</span>
                   </button>
+                  <button
+                    type="button"
+                    onClick={() => setHeroNewsTab('intl')}
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold transition-colors ${
+                      heroNewsTab === 'intl'
+                        ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30'
+                        : 'text-ink-600 dark:text-ink-400 hover:bg-paper-100 dark:hover:bg-ink-800'
+                    }`}
+                  >
+                    <span className="w-2 h-2 rounded-full bg-[#0F766E] shrink-0" />
+                    <span>{tx({ vi: 'Tin Quốc tế', en: 'International News', zh: '国际新闻' })}</span>
+                  </button>
                 </div>
                 <Link
                   to={
@@ -822,7 +841,9 @@ export const HomePage: React.FC = () => {
                       ? '/tin-kinh-te-viet-nam/'
                       : heroNewsTab === 'digital'
                         ? '/tin-tai-san-so/'
-                        : '/tin-tri-tue-nhan-tao/'
+                        : heroNewsTab === 'ai'
+                          ? '/tin-tri-tue-nhan-tao/'
+                          : '/tin-quoc-te/'
                   }
                   className="inline-flex items-center gap-1 text-xs font-semibold text-editorial-teal hover:underline shrink-0"
                 >
@@ -834,16 +855,21 @@ export const HomePage: React.FC = () => {
               {(() => {
                 const isVn = heroNewsTab === 'vn';
                 const isAi = heroNewsTab === 'ai';
+                const isIntl = heroNewsTab === 'intl';
                 const baseSlug = isVn
                   ? '/tin-kinh-te-viet-nam'
                   : isAi
                     ? '/tin-tri-tue-nhan-tao'
-                    : '/tin-tai-san-so';
+                    : isIntl
+                      ? '/tin-quoc-te'
+                      : '/tin-tai-san-so';
                 const activePosts = isVn
                   ? vnEconomicNewsPosts
                   : isAi
                     ? aiNewsPosts
-                    : digitalAssetNewsPosts;
+                    : isIntl
+                      ? internationalNewsPosts
+                      : digitalAssetNewsPosts;
                 const fallbackBoxes = isVn
                   ? [
                       {
@@ -963,39 +989,60 @@ export const HomePage: React.FC = () => {
 
                 return (
                   <>
-                    {/* 4 Cadence Pills */}
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      {[
-                        {
-                          to: `${baseSlug}/theo-ngay/`,
-                          label: tx({ vi: 'Theo Ngày', en: 'Daily', zh: '每日' }),
-                          cls: 'bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/25 hover:bg-sky-500/20',
-                        },
-                        {
-                          to: `${baseSlug}/theo-tuan/`,
-                          label: tx({ vi: 'Theo Tuần', en: 'Weekly', zh: '每周' }),
-                          cls: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/25 hover:bg-emerald-500/20',
-                        },
-                        {
-                          to: `${baseSlug}/theo-thang/`,
-                          label: tx({ vi: 'Theo Tháng', en: 'Monthly', zh: '每月' }),
-                          cls: 'bg-violet-500/10 text-violet-700 dark:text-violet-300 border-violet-500/25 hover:bg-violet-500/20',
-                        },
-                        {
-                          to: `${baseSlug}/theo-nam/`,
-                          label: tx({ vi: 'Theo Năm', en: 'Annual', zh: '年度' }),
-                          cls: 'bg-amber-500/10 text-amber-800 dark:text-amber-300 border-amber-500/25 hover:bg-amber-500/20',
-                        },
-                      ].map((cad) => (
+                    {/* Sub-navigation Strip */}
+                    {isIntl ? (
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg border bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/25 text-[11px] font-semibold">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                          <span>
+                            {tx({
+                              vi: 'PR Newswire Official Feed • Kinh tế, AI & Tài chính Toàn cầu',
+                              en: 'PR Newswire Official Feed • Global Economy, AI & Finance',
+                              zh: 'PR Newswire 官方源 • 全球经济、AI 与金融动态',
+                            })}
+                          </span>
+                        </div>
                         <Link
-                          key={cad.to}
-                          to={cad.to}
-                          className={`px-2.5 py-1 rounded-lg border text-[11px] font-semibold transition-colors ${cad.cls}`}
+                          to="/tin-quoc-te/"
+                          className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 hover:underline"
                         >
-                          {cad.label}
+                          {tx({ vi: 'Mở dòng tin trực tiếp →', en: 'Live Wire →', zh: '打开实时快讯 →' })}
                         </Link>
-                      ))}
-                    </div>
+                      </div>
+                    ) : (
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {[
+                          {
+                            to: `${baseSlug}/theo-ngay/`,
+                            label: tx({ vi: 'Theo Ngày', en: 'Daily', zh: '每日' }),
+                            cls: 'bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/25 hover:bg-sky-500/20',
+                          },
+                          {
+                            to: `${baseSlug}/theo-tuan/`,
+                            label: tx({ vi: 'Theo Tuần', en: 'Weekly', zh: '每周' }),
+                            cls: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/25 hover:bg-emerald-500/20',
+                          },
+                          {
+                            to: `${baseSlug}/theo-thang/`,
+                            label: tx({ vi: 'Theo Tháng', en: 'Monthly', zh: '每月' }),
+                            cls: 'bg-violet-500/10 text-violet-700 dark:text-violet-300 border-violet-500/25 hover:bg-violet-500/20',
+                          },
+                          {
+                            to: `${baseSlug}/theo-nam/`,
+                            label: tx({ vi: 'Theo Năm', en: 'Annual', zh: '年度' }),
+                            cls: 'bg-amber-500/10 text-amber-800 dark:text-amber-300 border-amber-500/25 hover:bg-amber-500/20',
+                          },
+                        ].map((cad) => (
+                          <Link
+                            key={cad.to}
+                            to={cad.to}
+                            className={`px-2.5 py-1 rounded-lg border text-[11px] font-semibold transition-colors ${cad.cls}`}
+                          >
+                            {cad.label}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
 
                     {activePosts.length > 0 ? (
                       <div className="divide-y divide-paper-200 dark:divide-ink-800">
@@ -1014,7 +1061,9 @@ export const HomePage: React.FC = () => {
                                       ? tx({ vi: 'TIN VN', en: 'VN NEWS', zh: '越南新闻' })
                                       : isAi
                                         ? tx({ vi: 'BẢN TIN AI', en: 'AI NEWS', zh: 'AI 快讯' })
-                                        : tx({ vi: 'TÀI SẢN SỐ', en: 'DIGITAL ASSET', zh: '数字资产' });
+                                        : isIntl
+                                          ? tx({ vi: 'QUỐC TẾ', en: 'GLOBAL', zh: '国际' })
+                                          : tx({ vi: 'TÀI SẢN SỐ', en: 'DIGITAL ASSET', zh: '数字资产' });
                           return (
                             <Link
                               key={news.slug}
