@@ -1,0 +1,62 @@
+{
+  "stage": "ready",
+  "period_key": "2026-12-13",
+  "cutoff": "2026-12-13T09:30:00+07:00",
+  "coverage_from": "2026-12-12T09:30:00+07:00",
+  "observations": {
+    "vcb": {
+      "at": "2026-12-13T09:26:06+07:00",
+      "cash_buy": 25840,
+      "transfer_buy": 25870,
+      "sell": 26250
+    },
+    "gold": {
+      "at": "2026-12-13T09:25:02+07:00",
+      "source": "Webgia aggregator",
+      "buy_per_chi": 13200000,
+      "sell_per_chi": 13600000
+    },
+    "stocks": {
+      "session": "2026-12-11",
+      "weekend_closed": true,
+      "vnindex": 1660.1
+    },
+    "oil": {
+      "session": "2026-12-11",
+      "brent": 84.77,
+      "wti": 77.2
+    },
+    "fuel": {
+      "as_of": "2026-12-10",
+      "source": "Ministry of Industry and Trade",
+      "max_price_changes": [
+        84,
+        151,
+        -982
+      ]
+    },
+    "minh_hung": {
+      "note": "Use Government News target Q4 2027; VNA lists different intermediate milestones. Do not combine them."
+    }
+  },
+  "source_urls": [
+    "https://www.bsc.com.vn/bao-cao/16280-bsc-brief-11-12-vn-index-chua-the-but-pha-dong-tien-tiep-tuc-than-trong/",
+    "https://www.vietnamplus.vn/vn-index-lui-ve-1660-diem-ap-luc-ban-gia-tang-tren-thi-truong-post1154018.vnp",
+    "https://webgia.com/gia-vang/sjc/13-12-2026.html",
+    "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+    "https://www.vietnamplus.vn/ky-vong-cham-dut-xung-dot-voi-iran-keo-gia-dau-giam-manh-post1154159.vnp",
+    "https://moit.gov.vn/tin-tuc/thong-tin-ve-viec-dieu-hanh-gia-xang-dau-ngay-10-12-2026.html",
+    "https://www.vietnamplus.vn/tp-ho-chi-minh-mot-cong-ty-chi-hon-1000-ty-dong-thuong-tet-cho-nguoi-lao-dong-post1154264.vnp",
+    "https://www.vietnamplus.vn/tp-ho-chi-minh-can-ke-noel-thi-truong-san-pham-trang-tri-le-van-tram-lang-post1154198.vnp",
+    "https://baochinhphu.vn/pho-thu-tuong-thuong-truc-pham-gia-tuc-du-le-khoi-cong-khu-cong-nghiep-minh-hung-102261212105024391.htm",
+    "https://www.vietnamplus.vn/tu-nong-san-den-ban-dan-du-dia-tang-truong-thuong-mai-viet-nam-hoa-ky-post1154168.vnp",
+    "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/",
+    "https://www.vietnamplus.vn/hieu-dung-quy-dinh-tam-hoan-xuat-canh-vi-no-thue-de-kieu-bao-yen-tam-ve-don-tet-post1154148.vnp"
+  ],
+  "next_step": "Commit only this package, push main, follow CI/CD and verify three public payloads, chart and image.",
+  "validation": {
+    "repository": "passed",
+    "tests_passed": 19,
+    "tests_total": 19
+  }
+}
