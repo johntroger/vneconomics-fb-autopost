@@ -1,0 +1,10 @@
+{
+  "period_key": "2026-W50",
+  "stage": "ready",
+  "as_of": "2026-12-13",
+  "sources": "meta.json citations",
+  "charts": [
+    "vnindex-w50",
+    "nhien-lieu-w50"
+  ]
+}

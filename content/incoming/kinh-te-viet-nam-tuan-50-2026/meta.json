@@ -1,0 +1,556 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "kinh-te-viet-nam-tuan-50-2026",
+  "pillar_slug": "tin-kinh-te-viet-nam",
+  "published_at": "2026-12-14T10:12:00+07:00",
+  "reading_minutes": 7,
+  "news_meta": {
+    "cadence": "weekly",
+    "period_key": "2026-W50",
+    "period_range": {
+      "from": "2026-12-07",
+      "to": "2026-12-13"
+    },
+    "focus_tags": [
+      "chung-khoan-bds",
+      "tien-te-ngan-hang",
+      "lam-phat-gia-ca",
+      "doanh-nghiep-chinh-sach"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "VN-Index tuần 50",
+          "en": "VN-Index, week 50",
+          "zh": "第50周VN指数"
+        },
+        "value": "1,660.10",
+        "change": {
+          "vi": "+0,55 điểm so với 4/12",
+          "en": "+0.55 points vs 4 Dec",
+          "zh": "较12月4日上涨0.55点"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "SJC, Webgia 09:25 ngày 13/12",
+          "en": "SJC, Webgia 09:25 on 13 Dec",
+          "zh": "SJC，12月13日09:25参考价"
+        },
+        "value": "136M VND",
+        "change": {
+          "vi": "Giá bán mỗi lượng",
+          "en": "Sell price per Vietnamese tael",
+          "zh": "每越南两卖出价"
+        }
+      },
+      {
+        "label": {
+          "vi": "USD Vietcombank, bán ra",
+          "en": "Vietcombank USD sell",
+          "zh": "越南外贸银行美元卖出价"
+        },
+        "value": "26,250 VND",
+        "change": {
+          "vi": "XML 09:26 ngày 13/12",
+          "en": "XML, 09:26 on 13 Dec",
+          "zh": "12月13日09:26的XML数据"
+        }
+      },
+      {
+        "label": {
+          "vi": "Diesel 0,05S, giá tối đa",
+          "en": "0.05S diesel maximum price",
+          "zh": "0.05S柴油最高售价"
+        },
+        "value": "23,805 VND/L",
+        "change": {
+          "vi": "-982 đồng/lít từ 10/12",
+          "en": "-982 VND/litre from 10 Dec",
+          "zh": "12月10日起每升下调982盾"
+        },
+        "trend": "down"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "vnindex-w50",
+      "type": "line",
+      "title": {
+        "vi": "VN-Index qua năm phiên tuần 50 và mốc cuối tuần trước",
+        "en": "VN-Index closes across week 50 and the preceding Friday",
+        "zh": "第50周五个交易日及前一周周五的VN指数"
+      },
+      "unit": {
+        "vi": "Điểm",
+        "en": "Points",
+        "zh": "指数点位"
+      },
+      "x_labels": {
+        "vi": [
+          "4/12",
+          "7/12",
+          "8/12",
+          "9/12",
+          "10/12",
+          "11/12"
+        ],
+        "en": [
+          "4 Dec",
+          "7 Dec",
+          "8 Dec",
+          "9 Dec",
+          "10 Dec",
+          "11 Dec"
+        ],
+        "zh": [
+          "12月4日",
+          "12月7日",
+          "12月8日",
+          "12月9日",
+          "12月10日",
+          "12月11日"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Đóng cửa",
+            "en": "Closing level",
+            "zh": "收盘点位"
+          },
+          "values": [
+            1659.55,
+            1657.8,
+            1642.96,
+            1671.98,
+            1672.03,
+            1660.1
+          ]
+        }
+      ],
+      "as_of": "2026-12-11",
+      "source": {
+        "vi": "VNSignal, đối chiếu phiên cuối với BSC và TTXVN",
+        "en": "VNSignal, final close checked against BSC and VNA",
+        "zh": "VNSignal数据，末日收盘与BSC证券及越通社核对"
+      }
+    },
+    {
+      "id": "nhien-lieu-w50",
+      "type": "grouped_bar",
+      "title": {
+        "vi": "Giá bán tối đa qua hai kỳ điều hành tháng 12",
+        "en": "Retail ceilings across two December adjustments",
+        "zh": "十二月两次调价的最高零售价格"
+      },
+      "unit": {
+        "vi": "Đồng/lít",
+        "en": "VND/litre",
+        "zh": "每升越南盾"
+      },
+      "x_labels": {
+        "vi": [
+          "E5 RON92",
+          "E10 RON95-III",
+          "Diesel 0,05S"
+        ],
+        "en": [
+          "E5 RON92",
+          "E10 RON95-III",
+          "0.05S diesel"
+        ],
+        "zh": [
+          "E5 RON92汽油",
+          "E10 RON95-III汽油",
+          "0.05S柴油"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Ngày 3/12",
+            "en": "3 December",
+            "zh": "12月3日"
+          },
+          "values": [
+            17844,
+            18582,
+            24787
+          ]
+        },
+        {
+          "name": {
+            "vi": "Ngày 10/12",
+            "en": "10 December",
+            "zh": "12月10日"
+          },
+          "values": [
+            17928,
+            18733,
+            23805
+          ]
+        }
+      ],
+      "source": {
+        "vi": "Bộ Công Thương, ngày 3 và 10/12/2026",
+        "en": "Industry and Trade Ministry, 3 and 10 December 2026",
+        "zh": "越南工贸部12月3日和10日公告"
+      },
+      "as_of": "2026-12-10"
+    }
+  ],
+  "title": {
+    "vi": "Kinh tế Việt Nam tuần 7–13/12: Xăng tăng, diesel giảm, VN-Index chỉ nhích 0,55 điểm",
+    "en": "Vietnam, 7–13 December: Petrol rises, diesel falls and the VN-Index gains just 0.55 points",
+    "zh": "越南经济周报（12月7日至13日）：汽油涨、柴油跌，VN指数微升0.55点"
+  },
+  "excerpt": {
+    "vi": "Một đội xe mua 1.000 lít diesel có thể tiết kiệm 982.000 đồng theo giá trần mới. Cùng tuần, VN-Index đi qua năm phiên nhiều biến động và chỉ tăng 0,03%.",
+    "en": "The diesel cap fell by VND 982,000 per 1,000 litres. After five eventful sessions the VN-Index gained just 0.03% over the week.",
+    "zh": "按新限价每购买一千升柴油可节省九十八万二千越南盾。越南股市历经五个交易日波动，VN指数全周仅上涨百分之零点零三。"
+  },
+  "tldr": {
+    "vi": "VN-Index khép tuần ở 1.660,10 điểm. Diesel giảm 982 đồng/lít, E10 tăng 151 đồng/lít. Cuối tuần, SJC bán 136 triệu đồng/lượng và Vietcombank bán USD ở 26.250 đồng. PouYuen công bố kế hoạch lương thưởng Tết, Đồng Nai khởi công Khu công nghiệp Minh Hưng.",
+    "en": "The VN-Index ended at 1,660.10. Diesel fell VND 982 per litre and E10 rose VND 151. SJC gold was offered at VND 136 million per tael and dollars at VND 26,250. PouYuen outlined Tet pay plans and work began at Minh Hung Industrial Park.",
+    "zh": "VN指数收于1,660.10点。柴油每升下调982盾，E10上调151盾。周末SJC金条每越南两卖出价1.36亿盾，美元卖出价26,250盾。宝元公布春节薪酬计划，明兴工业园开工。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Kinh tế Việt Nam tuần 7–13/12/2026: Xăng dầu, vàng và cổ phiếu",
+      "en": "Vietnam weekly, 7–13 December 2026: Fuel, gold and stocks",
+      "zh": "越南经济周报：2026年12月7日至13日油价、黄金与股市"
+    },
+    "description": {
+      "vi": "Một đội xe mua 1.000 lít diesel có thể tiết kiệm 982.000 đồng theo giá trần mới. Cùng tuần, VN-Index đi qua năm phiên nhiều biến động và chỉ tăng 0,03%.",
+      "en": "The diesel cap fell by VND 982,000 per 1,000 litres. After five eventful sessions the VN-Index gained just 0.03% over the week.",
+      "zh": "按新限价每购买一千升柴油可节省九十八万二千越南盾。越南股市历经五个交易日波动，VN指数全周仅上涨百分之零点零三。"
+    }
+  },
+  "featured_image": {
+    "file": "kinh-te-viet-nam-tuan-50-2026-cover.png",
+    "alt": {
+      "vi": "Minh họa khái niệm đô thị, cầu và cảng hàng hóa cho bản tin kinh tế Việt Nam.",
+      "en": "Conceptual illustration of a city, bridge and cargo port for a Vietnam economy briefing.",
+      "zh": "越南经济简报的城市、桥梁与货运港口概念插图。"
+    },
+    "caption": {
+      "vi": "Minh họa đồ họa: VNEconomics; không mô tả một dự án thực tế và không chứa số liệu.",
+      "en": "Graphic illustration by VNEconomics; not a depiction of an actual project and contains no data.",
+      "zh": "VNEconomics绘制的概念插图，不代表实际项目，也不包含统计数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Giá vàng và tỷ giá được đọc theo chiều nào?",
+        "a": "Mua vào là doanh nghiệp hoặc ngân hàng mua từ khách hàng; bán ra là họ bán cho khách hàng. Một lượng vàng Việt Nam tương đương 37,5 gram."
+      }
+    ],
+    "en": [
+      {
+        "q": "Whose perspective do buying and selling quotes use?",
+        "a": "Buying means the dealer or bank buys from the customer; selling means it sells to the customer. One Vietnamese gold tael equals 37.5 grams."
+      }
+    ],
+    "zh": [
+      {
+        "q": "买入价和卖出价采用谁的视角？",
+        "a": "买入是商家或银行向客户买入；卖出是向客户出售。一越南两黄金等于37.5克。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "url": "https://www.bsc.com.vn/bao-cao/16280-bsc-brief-11-12-vn-index-chua-the-but-pha-dong-tien-tiep-tuc-than-trong/",
+        "title": "BSC Brief phiên 11/12",
+        "publisher": "Chứng khoán BSC",
+        "accessed_at": "2026-12-14",
+        "published_at": "2026-12-11"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/vn-index-lui-ve-1660-diem-ap-luc-ban-gia-tang-tren-thi-truong-post1154018.vnp",
+        "title": "VN-Index đóng cửa ngày 11/12",
+        "publisher": "TTXVN / VietnamPlus",
+        "accessed_at": "2026-12-14",
+        "published_at": "2026-12-11"
+      },
+      {
+        "url": "https://webgia.com/gia-vang/sjc/13-12-2026.html",
+        "title": "Giá SJC, bảng 09:25:02 ngày 13/12",
+        "publisher": "Webgia",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "title": "Tỷ giá XML, 09:26:06 ngày 13/12",
+        "publisher": "Vietcombank",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/ky-vong-cham-dut-xung-dot-voi-iran-keo-gia-dau-giam-manh-post1154159.vnp",
+        "title": "Giá dầu phiên 11/12 và kỳ vọng hạ nhiệt xung đột",
+        "publisher": "TTXVN / VietnamPlus",
+        "accessed_at": "2026-12-14",
+        "published_at": "2026-12-12"
+      },
+      {
+        "url": "https://moit.gov.vn/tin-tuc/thong-tin-ve-viec-dieu-hanh-gia-xang-dau-ngay-10-12-2026.html",
+        "title": "Thông báo điều hành giá xăng dầu 10/12",
+        "publisher": "Bộ Công Thương",
+        "accessed_at": "2026-12-14",
+        "published_at": "2026-12-10"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/tp-ho-chi-minh-mot-cong-ty-chi-hon-1000-ty-dong-thuong-tet-cho-nguoi-lao-dong-post1154264.vnp",
+        "title": "PouYuen dự kiến chi lương và thưởng Tết",
+        "publisher": "TTXVN / VietnamPlus",
+        "accessed_at": "2026-12-14",
+        "published_at": "2026-12-13"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/tp-ho-chi-minh-can-ke-noel-thi-truong-san-pham-trang-tri-le-van-tram-lang-post1154198.vnp",
+        "title": "Sức mua đồ trang trí Noel tại TP.HCM",
+        "publisher": "TTXVN / VietnamPlus",
+        "accessed_at": "2026-12-14",
+        "published_at": "2026-12-12"
+      },
+      {
+        "url": "https://baochinhphu.vn/pho-thu-tuong-thuong-truc-pham-gia-tuc-du-le-khoi-cong-khu-cong-nghiep-minh-hung-102261212105024391.htm",
+        "title": "Khởi công Khu công nghiệp Minh Hưng",
+        "publisher": "Báo Chính phủ",
+        "accessed_at": "2026-12-14",
+        "published_at": "2026-12-12"
+      },
+      {
+        "url": "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/",
+        "title": "Báo cáo kinh tế xã hội tháng 11 và 11 tháng 2026",
+        "publisher": "Cục Thống kê",
+        "accessed_at": "2026-12-14",
+        "published_at": "2026-12"
+      },
+      {
+        "url": "https://vnsignal.vn/chi-so/vnindex/lich-su-gia",
+        "title": "Lịch sử VN-Index",
+        "publisher": "VNSignal",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "url": "https://moit.gov.vn/tin-tuc/thong-tin-dieu-hanh-gia-xang-dau-ngay-3-12-2026.html",
+        "title": "Giá xăng dầu ngày 3/12",
+        "publisher": "Bộ Công Thương",
+        "published_at": "2026-12-03",
+        "accessed_at": "2026-12-14"
+      }
+    ],
+    "en": [
+      {
+        "url": "https://www.bsc.com.vn/bao-cao/16280-bsc-brief-11-12-vn-index-chua-the-but-pha-dong-tien-tiep-tuc-than-trong/",
+        "title": "BSC Brief, 11 December session",
+        "publisher": "BSC Securities",
+        "accessed_at": "2026-12-14",
+        "published_at": "2026-12-11"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/vn-index-lui-ve-1660-diem-ap-luc-ban-gia-tang-tren-thi-truong-post1154018.vnp",
+        "title": "VN-Index close on 11 December",
+        "publisher": "VNA / VietnamPlus",
+        "accessed_at": "2026-12-14",
+        "published_at": "2026-12-11"
+      },
+      {
+        "url": "https://webgia.com/gia-vang/sjc/13-12-2026.html",
+        "title": "SJC table at 09:25:02 on 13 December",
+        "publisher": "Webgia",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "title": "XML exchange rates at 09:26:06 on 13 December",
+        "publisher": "Vietcombank",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/ky-vong-cham-dut-xung-dot-voi-iran-keo-gia-dau-giam-manh-post1154159.vnp",
+        "title": "11 December oil session and hopes of easing conflict",
+        "publisher": "VNA / VietnamPlus",
+        "accessed_at": "2026-12-14",
+        "published_at": "2026-12-12"
+      },
+      {
+        "url": "https://moit.gov.vn/tin-tuc/thong-tin-ve-viec-dieu-hanh-gia-xang-dau-ngay-10-12-2026.html",
+        "title": "Fuel-price adjustment notice, 10 December",
+        "publisher": "Ministry of Industry and Trade",
+        "accessed_at": "2026-12-14",
+        "published_at": "2026-12-10"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/tp-ho-chi-minh-mot-cong-ty-chi-hon-1000-ty-dong-thuong-tet-cho-nguoi-lao-dong-post1154264.vnp",
+        "title": "PouYuen plans wages and Tet bonuses",
+        "publisher": "VNA / VietnamPlus",
+        "accessed_at": "2026-12-14",
+        "published_at": "2026-12-13"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/tp-ho-chi-minh-can-ke-noel-thi-truong-san-pham-trang-tri-le-van-tram-lang-post1154198.vnp",
+        "title": "Christmas-decoration demand in Ho Chi Minh City",
+        "publisher": "VNA / VietnamPlus",
+        "accessed_at": "2026-12-14",
+        "published_at": "2026-12-12"
+      },
+      {
+        "url": "https://baochinhphu.vn/pho-thu-tuong-thuong-truc-pham-gia-tuc-du-le-khoi-cong-khu-cong-nghiep-minh-hung-102261212105024391.htm",
+        "title": "Minh Hung Industrial Park groundbreaking",
+        "publisher": "Government News",
+        "accessed_at": "2026-12-14",
+        "published_at": "2026-12-12"
+      },
+      {
+        "url": "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/",
+        "title": "Socioeconomic report for November and January–November 2026",
+        "publisher": "National Statistics Office",
+        "accessed_at": "2026-12-14",
+        "published_at": "2026-12"
+      },
+      {
+        "url": "https://vnsignal.vn/chi-so/vnindex/lich-su-gia",
+        "title": "Historical VN-Index closes",
+        "publisher": "VNSignal",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "url": "https://moit.gov.vn/tin-tuc/thong-tin-dieu-hanh-gia-xang-dau-ngay-3-12-2026.html",
+        "title": "Fuel prices on 3 December",
+        "publisher": "Ministry of Industry and Trade",
+        "published_at": "2026-12-03",
+        "accessed_at": "2026-12-14"
+      }
+    ],
+    "zh": [
+      {
+        "url": "https://www.bsc.com.vn/bao-cao/16280-bsc-brief-11-12-vn-index-chua-the-but-pha-dong-tien-tiep-tuc-than-trong/",
+        "title": "BSC于12月11日的交易简报",
+        "publisher": "BSC证券",
+        "accessed_at": "2026-12-14",
+        "published_at": "2026-12-11"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/vn-index-lui-ve-1660-diem-ap-luc-ban-gia-tang-tren-thi-truong-post1154018.vnp",
+        "title": "12月11日VN指数收盘",
+        "publisher": "越通社／VietnamPlus",
+        "accessed_at": "2026-12-14",
+        "published_at": "2026-12-11"
+      },
+      {
+        "url": "https://webgia.com/gia-vang/sjc/13-12-2026.html",
+        "title": "12月13日09:25:02的SJC报价表",
+        "publisher": "Webgia报价平台",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "title": "12月13日09:26:06的XML汇率",
+        "publisher": "越南外贸银行",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/ky-vong-cham-dut-xung-dot-voi-iran-keo-gia-dau-giam-manh-post1154159.vnp",
+        "title": "12月11日油价及冲突缓和预期",
+        "publisher": "越通社／VietnamPlus",
+        "accessed_at": "2026-12-14",
+        "published_at": "2026-12-12"
+      },
+      {
+        "url": "https://moit.gov.vn/tin-tuc/thong-tin-ve-viec-dieu-hanh-gia-xang-dau-ngay-10-12-2026.html",
+        "title": "12月10日成品油调价公告",
+        "publisher": "越南工贸部",
+        "accessed_at": "2026-12-14",
+        "published_at": "2026-12-10"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/tp-ho-chi-minh-mot-cong-ty-chi-hon-1000-ty-dong-thuong-tet-cho-nguoi-lao-dong-post1154264.vnp",
+        "title": "宝元计划发放工资及春节奖金",
+        "publisher": "越通社／VietnamPlus",
+        "accessed_at": "2026-12-14",
+        "published_at": "2026-12-13"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/tp-ho-chi-minh-can-ke-noel-thi-truong-san-pham-trang-tri-le-van-tram-lang-post1154198.vnp",
+        "title": "胡志明市圣诞装饰品需求",
+        "publisher": "越通社／VietnamPlus",
+        "accessed_at": "2026-12-14",
+        "published_at": "2026-12-12"
+      },
+      {
+        "url": "https://baochinhphu.vn/pho-thu-tuong-thuong-truc-pham-gia-tuc-du-le-khoi-cong-khu-cong-nghiep-minh-hung-102261212105024391.htm",
+        "title": "明兴工业园开工",
+        "publisher": "越南政府新闻网",
+        "accessed_at": "2026-12-14",
+        "published_at": "2026-12-12"
+      },
+      {
+        "url": "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/",
+        "title": "2026年11月及前11个月社会经济报告",
+        "publisher": "越南统计局",
+        "accessed_at": "2026-12-14",
+        "published_at": "2026-12"
+      },
+      {
+        "url": "https://vnsignal.vn/chi-so/vnindex/lich-su-gia",
+        "title": "VN指数历史收盘数据",
+        "publisher": "VNSignal行情",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "url": "https://moit.gov.vn/tin-tuc/thong-tin-dieu-hanh-gia-xang-dau-ngay-3-12-2026.html",
+        "title": "12月3日成品油价格",
+        "publisher": "越南工贸部",
+        "published_at": "2026-12-03",
+        "accessed_at": "2026-12-14"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "So với ngày 4/12, VN-Index thay đổi thế nào khi chốt tuần 50?",
+      "options": [
+        "Giảm 11,93 điểm",
+        "Tăng 0,55 điểm",
+        "Tăng 29,02 điểm",
+        "Giảm 0,81 điểm"
+      ],
+      "explanation": "Chỉ số tăng từ 1.659,55 lên 1.660,10 điểm qua hai ngày thứ Sáu.",
+      "correctIndex": 1,
+      "diagnosticTag": "ngu-canh-vi-mo"
+    },
+    "en": {
+      "prompt": "How did the VN-Index finish week 50 relative to 4 December?",
+      "options": [
+        "Down 11.93 points",
+        "Up 0.55 points",
+        "Up 29.02 points",
+        "Down 0.81 points"
+      ],
+      "explanation": "The two Friday closes were 1,659.55 and 1,660.10, a gain of 0.55 points.",
+      "correctIndex": 1,
+      "diagnosticTag": "ngu-canh-vi-mo"
+    },
+    "zh": {
+      "prompt": "第50周末VN指数较12月4日有何变化？",
+      "options": [
+        "下跌11.93点",
+        "上涨0.55点",
+        "上涨29.02点",
+        "下跌0.81点"
+      ],
+      "explanation": "两个周五收盘点位分别为1,659.55和1,660.10，相差0.55点。",
+      "correctIndex": 1,
+      "diagnosticTag": "ngu-canh-vi-mo"
+    }
+  }
+}
