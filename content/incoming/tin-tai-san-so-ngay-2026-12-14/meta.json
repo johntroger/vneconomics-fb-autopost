@@ -1,0 +1,344 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-tai-san-so-ngay-2026-12-14",
+  "pillar_slug": "tin-tai-san-so",
+  "published_at": "2026-12-14T08:05:00+07:00",
+  "reading_minutes": 3,
+  "title": {
+    "vi": "Tài sản số 14/12: Bitcoin giữ mốc 47.600 USD, Ether tăng 0,85%",
+    "en": "Digital assets, Dec 14: Bitcoin holds $47,600 as Ether gains 0.85%",
+    "zh": "12月14日数字资产早报：比特币守住47,600美元，以太币上涨0.85%"
+  },
+  "excerpt": {
+    "vi": "Bitcoin và Ether cùng tăng khoảng 1,4% cuối tuần. Việt Nam sắp áp dụng hướng dẫn báo cáo và công bố thông tin trên thị trường tài sản mã hóa.",
+    "en": "Bitcoin and Ether gained about 1.4% over the weekend. Vietnam’s crypto market reporting and disclosure guidelines take effect on December 18.",
+    "zh": "比特币和以太币周末均上涨约1.4%，艾达币仍低于周五收盘价。越南加密资产市场报告和信息披露指引将于12月18日生效。"
+  },
+  "tldr": {
+    "vi": "Chủ nhật, giá trị giao dịch Bitcoin giảm khoảng 11% trong khi Ether tăng gần 46%. ADA là tài sản duy nhất trong bốn đồng được theo dõi còn dưới mức chốt thứ Sáu.",
+    "en": "Sunday trading volume fell about 11% for Bitcoin and rose nearly 46% for Ether. Only ADA ended below Friday’s close among the four assets tracked.",
+    "zh": "周日比特币成交额下降约11%，以太币成交额增长近46%。四种资产中只有艾达币收盘价仍低于周五水平。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Tài sản số 14/12: Bitcoin giữ mốc 47.600 USD, Ether tăng 0,85%",
+      "en": "Digital assets, Dec 14: Bitcoin holds $47,600 as Ether gains 0.85%",
+      "zh": "12月14日数字资产早报：比特币守住47,600美元，以太币上涨0.85%"
+    },
+    "description": {
+      "vi": "Bitcoin và Ether cùng tăng khoảng 1,4% cuối tuần. Việt Nam sắp áp dụng hướng dẫn báo cáo và công bố thông tin trên thị trường tài sản mã hóa.",
+      "en": "Bitcoin and Ether gained about 1.4% over the weekend. Vietnam’s crypto market reporting and disclosure guidelines take effect on December 18.",
+      "zh": "比特币和以太币周末均上涨约1.4%，艾达币仍低于周五收盘价。越南加密资产市场报告和信息披露指引将于12月18日生效。"
+    }
+  },
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-14",
+    "period_range": {
+      "from": "2026-12-14",
+      "to": "2026-12-14"
+    },
+    "focus_tags": [
+      "thi-truong-btc-eth",
+      "cardano-he-sinh-thai",
+      "phap-ly-tai-san-so"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "BTC chốt 13/12",
+          "en": "BTC Dec 13 close",
+          "zh": "BTC 12月13日收盘"
+        },
+        "value": "$47,619.41",
+        "trend": "up",
+        "change": {
+          "vi": "+0,05% trong ngày",
+          "en": "+0.05% daily",
+          "zh": "当日 +0.05%"
+        }
+      },
+      {
+        "label": {
+          "vi": "ETH chốt 13/12",
+          "en": "ETH Dec 13 close",
+          "zh": "ETH 12月13日收盘"
+        },
+        "value": "$1,470.18",
+        "trend": "up",
+        "change": {
+          "vi": "+0,85% trong ngày",
+          "en": "+0.85% daily",
+          "zh": "当日 +0.85%"
+        }
+      },
+      {
+        "label": {
+          "vi": "SOL chốt 13/12",
+          "en": "SOL Dec 13 close",
+          "zh": "SOL 12月13日收盘"
+        },
+        "value": "$57.5071",
+        "trend": "up",
+        "change": {
+          "vi": "+0,69% trong ngày",
+          "en": "+0.69% daily",
+          "zh": "当日 +0.69%"
+        }
+      },
+      {
+        "label": {
+          "vi": "ADA chốt 13/12",
+          "en": "ADA Dec 13 close",
+          "zh": "ADA 12月13日收盘"
+        },
+        "value": "$0.123744",
+        "trend": "up",
+        "change": {
+          "vi": "+0,25% trong ngày",
+          "en": "+0.25% daily",
+          "zh": "当日 +0.25%"
+        }
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "bien-dong-cuoi-tuan",
+      "type": "grouped_bar",
+      "title": {
+        "vi": "Biến động giá ngày Chủ nhật và cả cuối tuần",
+        "en": "Sunday and full weekend returns",
+        "zh": "周日及整个周末的涨跌幅"
+      },
+      "unit": {
+        "vi": "%",
+        "en": "%",
+        "zh": "百分比"
+      },
+      "x_labels": {
+        "vi": [
+          "BTC",
+          "ETH",
+          "SOL",
+          "ADA"
+        ],
+        "en": [
+          "BTC",
+          "ETH",
+          "SOL",
+          "ADA"
+        ],
+        "zh": [
+          "比特币",
+          "以太币",
+          "索拉纳币",
+          "艾达币"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "So với chốt thứ Bảy",
+            "en": "From Saturday close",
+            "zh": "较周六收盘"
+          },
+          "values": [
+            0.05,
+            0.85,
+            0.69,
+            0.25
+          ]
+        },
+        {
+          "name": {
+            "vi": "So với chốt thứ Sáu",
+            "en": "From Friday close",
+            "zh": "较周五收盘"
+          },
+          "values": [
+            1.42,
+            1.41,
+            0.39,
+            -1.24
+          ]
+        }
+      ],
+      "source": {
+        "vi": "VNEconomics tính từ giá chốt UTC của CoinPaprika",
+        "en": "VNEconomics calculations from CoinPaprika UTC closes",
+        "zh": "VNEconomics 根据 CoinPaprika 世界时收盘价计算"
+      },
+      "as_of": "2026-12-13"
+    }
+  ],
+  "images": [],
+  "citations": {
+    "vi": [
+      {
+        "publisher": "CoinPaprika",
+        "title": "Lịch sử giá BTC",
+        "url": "https://coinpaprika.com/coin/btc-bitcoin",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "publisher": "CoinPaprika",
+        "title": "Lịch sử giá ETH",
+        "url": "https://coinpaprika.com/coin/eth-ethereum",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "publisher": "CoinPaprika",
+        "title": "Lịch sử giá SOL",
+        "url": "https://coinpaprika.com/coin/sol-solana",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "publisher": "CoinPaprika",
+        "title": "Lịch sử giá ADA",
+        "url": "https://coinpaprika.com/coin/ada-cardano",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "title": "Thông tư 165/2026/TT-BTC",
+        "publisher": "Bộ Tài chính",
+        "url": "https://vanban.chinhphu.vn/?docid=220182&pageid=27160",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "title": "Nghị quyết 05/2025/NQ-CP",
+        "publisher": "Chính phủ Việt Nam",
+        "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-quyet-so-5-2025-nq-cp-ve-trien-khai-thi-diem-thi-truong-tai-san-ma-hoa-tai-viet-nam-119250909184045221.htm",
+        "accessed_at": "2026-12-14"
+      }
+    ],
+    "en": [
+      {
+        "publisher": "CoinPaprika",
+        "title": "Historical prices for BTC",
+        "url": "https://coinpaprika.com/coin/btc-bitcoin",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "publisher": "CoinPaprika",
+        "title": "Historical prices for ETH",
+        "url": "https://coinpaprika.com/coin/eth-ethereum",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "publisher": "CoinPaprika",
+        "title": "Historical prices for SOL",
+        "url": "https://coinpaprika.com/coin/sol-solana",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "publisher": "CoinPaprika",
+        "title": "Historical prices for ADA",
+        "url": "https://coinpaprika.com/coin/ada-cardano",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "title": "Circular 165/2026/TT-BTC",
+        "publisher": "Vietnam Ministry of Finance",
+        "url": "https://vanban.chinhphu.vn/?docid=220182&pageid=27160",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "title": "Resolution 05/2025/NQ-CP",
+        "publisher": "Government of Vietnam",
+        "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-quyet-so-5-2025-nq-cp-ve-trien-khai-thi-diem-thi-truong-tai-san-ma-hoa-tai-viet-nam-119250909184045221.htm",
+        "accessed_at": "2026-12-14"
+      }
+    ],
+    "zh": [
+      {
+        "publisher": "CoinPaprika",
+        "title": "历史价格：BTC",
+        "url": "https://coinpaprika.com/coin/btc-bitcoin",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "publisher": "CoinPaprika",
+        "title": "历史价格：ETH",
+        "url": "https://coinpaprika.com/coin/eth-ethereum",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "publisher": "CoinPaprika",
+        "title": "历史价格：SOL",
+        "url": "https://coinpaprika.com/coin/sol-solana",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "publisher": "CoinPaprika",
+        "title": "历史价格：ADA",
+        "url": "https://coinpaprika.com/coin/ada-cardano",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "title": "第165/2026/TT-BTC号通知",
+        "publisher": "越南财政部",
+        "url": "https://vanban.chinhphu.vn/?docid=220182&pageid=27160",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "title": "第05/2025/NQ-CP号决议",
+        "publisher": "越南政府",
+        "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-quyet-so-5-2025-nq-cp-ve-trien-khai-thi-diem-thi-truong-tai-san-ma-hoa-tai-viet-nam-119250909184045221.htm",
+        "accessed_at": "2026-12-14"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Đồng nào tăng hôm Chủ nhật nhưng vẫn thấp hơn giá chốt thứ Sáu?",
+      "options": [
+        "BTC",
+        "ETH",
+        "SOL",
+        "ADA"
+      ],
+      "correctIndex": 3,
+      "explanation": "ADA tăng 0,25% trong ngày nhưng giảm 1,24% trong hai ngày cuối tuần.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "Which asset rose on Sunday but closed below Friday’s level?",
+      "options": [
+        "BTC",
+        "ETH",
+        "SOL",
+        "ADA"
+      ],
+      "correctIndex": 3,
+      "explanation": "ADA gained 0.25% on Sunday and lost 1.24% over the full weekend.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "哪种资产周日上涨但收盘价仍低于周五？",
+      "options": [
+        "比特币",
+        "以太币",
+        "索拉纳币",
+        "艾达币"
+      ],
+      "correctIndex": 3,
+      "explanation": "艾达币周日上涨0.25%，但周末两天累计下跌1.24%。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  },
+  "featured_image": {
+    "file": "tin-tai-san-so-ngay-2026-12-14-bitcoin.jpg",
+    "alt": {
+      "vi": "Đồng xu Bitcoin màu vàng trước mạng lưới kết nối toàn cầu",
+      "en": "A gold Bitcoin coin in front of a global network",
+      "zh": "全球互联网络前的一枚金色比特币硬币"
+    },
+    "caption": {
+      "vi": "Minh họa thị trường tài sản số toàn cầu.",
+      "en": "Illustration of the global digital asset market.",
+      "zh": "全球数字资产市场示意图。"
+    }
+  }
+}
