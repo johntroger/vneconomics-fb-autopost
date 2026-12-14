@@ -1,0 +1,317 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-ai-ngay-2026-12-14",
+  "pillar_slug": "tin-tri-tue-nhan-tao",
+  "published_at": "2026-12-14T09:03:27+07:00",
+  "reading_minutes": 4,
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-14",
+    "period_range": {
+      "from": "2026-12-14",
+      "to": "2026-12-14"
+    },
+    "focus_tags": [
+      "phap-ly-an-toan-ai",
+      "ai-doanh-nghiep-ung-dung",
+      "ha-tang-chip-compute"
+    ],
+    "kpi_strip": [
+      {
+        "value": "12%",
+        "label": {
+          "vi": "Doanh nghiệp Australia dùng AI 2024–2025",
+          "en": "Australian firms using AI in 2024–25",
+          "zh": "澳大利亚企业使用率（2024至2025财年）"
+        },
+        "trend": "neutral"
+      },
+      {
+        "value": "20%",
+        "label": {
+          "vi": "Nhóm có đổi mới sáng tạo 2024–2025",
+          "en": "Innovation-active firms in 2024–25",
+          "zh": "开展创新活动的企业（2024至2025财年）"
+        },
+        "trend": "neutral"
+      },
+      {
+        "value": "6%",
+        "label": {
+          "vi": "Nhóm không đổi mới sáng tạo 2024–2025",
+          "en": "Firms without innovation activity in 2024–25",
+          "zh": "未开展创新活动的企业（2024至2025财年）"
+        },
+        "trend": "neutral"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "ai-australia",
+      "type": "grouped_bar",
+      "title": {
+        "vi": "Tỷ lệ doanh nghiệp Australia sử dụng AI theo quy mô lao động",
+        "en": "AI use by Australian businesses by employment size",
+        "zh": "澳大利亚不同用工规模企业的人工智能使用率"
+      },
+      "subtitle": {
+        "vi": "Năm tài chính 2024–2025, phân theo hoạt động đổi mới sáng tạo",
+        "en": "Financial year 2024–25, by innovation status",
+        "zh": "2024至2025财年，按是否开展创新活动分组"
+      },
+      "unit": {
+        "vi": "Tỷ lệ doanh nghiệp (%)",
+        "en": "Share of businesses (%)",
+        "zh": "企业占比（%）"
+      },
+      "source": {
+        "vi": "Cục Thống kê Australia, khảo sát đặc điểm doanh nghiệp, công bố ngày 25/6/2026",
+        "en": "Australian Bureau of Statistics, Characteristics of Australian Business, June 25, 2026",
+        "zh": "澳大利亚统计局，企业特征调查，2026年6月25日公布"
+      },
+      "as_of": "2025-06-30",
+      "x_labels": {
+        "vi": [
+          "Siêu nhỏ",
+          "Nhỏ",
+          "Vừa",
+          "Lớn"
+        ],
+        "en": [
+          "Micro",
+          "Small",
+          "Medium",
+          "Large"
+        ],
+        "zh": [
+          "微型企业",
+          "小型企业",
+          "中型企业",
+          "大型企业"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Có hoạt động đổi mới sáng tạo",
+            "en": "Innovation-active",
+            "zh": "开展创新活动"
+          },
+          "values": [
+            18,
+            19,
+            28,
+            37
+          ]
+        },
+        {
+          "name": {
+            "vi": "Không có hoạt động đổi mới sáng tạo",
+            "en": "No innovation activity",
+            "zh": "未开展创新活动"
+          },
+          "values": [
+            6,
+            4,
+            13,
+            29
+          ]
+        }
+      ]
+    }
+  ],
+  "title": {
+    "vi": "Bản tin AI 14/12/2026: Australia xây dựng tiêu chuẩn AI, Thủ tướng gặp lãnh đạo ba hãng công nghệ",
+    "en": "AI News December 14, 2026: Australia Develops AI Standards as PM Meets Google, Anthropic and OpenAI Chiefs",
+    "zh": "2026年12月14日AI快讯：澳大利亚制定人工智能国家标准，总理会见三家科技公司负责人"
+  },
+  "excerpt": {
+    "vi": "Tại Miami, Thủ tướng Australia trao đổi với lãnh đạo Google, Anthropic và OpenAI về quyền kiểm soát của con người, an toàn của tác nhân AI và dịch vụ công.",
+    "en": "In Miami, Australia’s prime minister discussed human control, agent security and public services with the heads of Google, Anthropic and OpenAI.",
+    "zh": "澳大利亚总理在迈阿密分别与谷歌、Anthropic和OpenAI负责人讨论人的自主权、智能体安全及公共服务。"
+  },
+  "tldr": {
+    "vi": "Australia đang xây dựng tiêu chuẩn AI quốc gia. Trong năm tài chính 2024–2025, tỷ lệ dùng AI ở doanh nghiệp nhỏ có hoạt động đổi mới sáng tạo là 19%, so với 4% ở nhóm còn lại.",
+    "en": "Australia is developing national AI standards. In 2024–25, 19% of small businesses engaged in innovation used AI, compared with 4% of other small firms.",
+    "zh": "澳大利亚正在制定人工智能国家标准。2024至2025财年，开展创新活动的小型企业中有19%使用人工智能，其余小型企业的使用率为4%。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Bản tin AI 14/12/2026: Australia xây dựng tiêu chuẩn AI quốc gia",
+      "en": "AI News December 14, 2026: Australia Develops National AI Standards",
+      "zh": "2026年12月14日AI晨报：澳大利亚正在制定人工智能国家标准"
+    },
+    "description": {
+      "vi": "Tại Miami, Thủ tướng Australia trao đổi với lãnh đạo Google, Anthropic và OpenAI về quyền kiểm soát của con người, an toàn của tác nhân AI và dịch vụ công.",
+      "en": "In Miami, Australia’s prime minister discussed human control, agent security and public services with the heads of Google, Anthropic and OpenAI.",
+      "zh": "澳大利亚总理在迈阿密分别与谷歌、Anthropic和OpenAI负责人讨论人的自主权、智能体安全及公共服务。"
+    }
+  },
+  "featured_image": {
+    "file": "tin-ai-ngay-2026-12-14-australia-trung-tam-du-lieu.png",
+    "alt": {
+      "vi": "Bản đồ Australia với các điểm kết nối bên cạnh ba tủ máy chủ.",
+      "en": "Map of Australia with connected nodes beside three server racks.",
+      "zh": "澳大利亚地图上的互联节点与旁边的三组服务器机柜。"
+    },
+    "caption": {
+      "vi": "Minh họa hạ tầng dữ liệu tại Australia của VNEconomics.",
+      "en": "Australian data infrastructure illustration by VNEconomics.",
+      "zh": "VNEconomics绘制的澳大利亚数据基础设施示意图。"
+    }
+  },
+  "images": [],
+  "citations": {
+    "vi": [
+      {
+        "url": "https://www.pm.gov.au/media/opening-remarks-business-roundtable-miami-usa",
+        "title": "Phát biểu tại tọa đàm doanh nghiệp ở Miami",
+        "publisher": "Prime Minister of Australia",
+        "published_at": "2026-12-13",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "url": "https://www.pm.gov.au/media/remarks-miami-usa-0",
+        "title": "Trao đổi với Tổng giám đốc Google",
+        "publisher": "Prime Minister of Australia",
+        "published_at": "2026-12-13",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "url": "https://www.pm.gov.au/media/remarks-miami-usa",
+        "title": "Trao đổi với Tổng giám đốc Anthropic",
+        "publisher": "Prime Minister of Australia",
+        "published_at": "2026-12-13",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "url": "https://www.pm.gov.au/media/remarks-miami-usa-1",
+        "title": "Trao đổi với Tổng giám đốc OpenAI",
+        "publisher": "Prime Minister of Australia",
+        "published_at": "2026-12-13",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "url": "https://www.abs.gov.au/statistics/industry/technology-and-innovation/characteristics-australian-business/latest-release",
+        "title": "Đặc điểm doanh nghiệp Australia năm tài chính 2024–2025",
+        "publisher": "Australian Bureau of Statistics",
+        "published_at": "2026-06-25",
+        "accessed_at": "2026-12-14"
+      }
+    ],
+    "en": [
+      {
+        "url": "https://www.pm.gov.au/media/opening-remarks-business-roundtable-miami-usa",
+        "title": "Opening remarks at the Miami business roundtable",
+        "publisher": "Prime Minister of Australia",
+        "published_at": "2026-12-13",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "url": "https://www.pm.gov.au/media/remarks-miami-usa-0",
+        "title": "Remarks with the CEO of Google",
+        "publisher": "Prime Minister of Australia",
+        "published_at": "2026-12-13",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "url": "https://www.pm.gov.au/media/remarks-miami-usa",
+        "title": "Remarks with the CEO of Anthropic",
+        "publisher": "Prime Minister of Australia",
+        "published_at": "2026-12-13",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "url": "https://www.pm.gov.au/media/remarks-miami-usa-1",
+        "title": "Remarks with the CEO of OpenAI",
+        "publisher": "Prime Minister of Australia",
+        "published_at": "2026-12-13",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "url": "https://www.abs.gov.au/statistics/industry/technology-and-innovation/characteristics-australian-business/latest-release",
+        "title": "Characteristics of Australian Business, 2024–25",
+        "publisher": "Australian Bureau of Statistics",
+        "published_at": "2026-06-25",
+        "accessed_at": "2026-12-14"
+      }
+    ],
+    "zh": [
+      {
+        "url": "https://www.pm.gov.au/media/opening-remarks-business-roundtable-miami-usa",
+        "title": "迈阿密商界圆桌会议开场发言",
+        "publisher": "Prime Minister of Australia",
+        "published_at": "2026-12-13",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "url": "https://www.pm.gov.au/media/remarks-miami-usa-0",
+        "title": "与Google首席执行官的会谈记录",
+        "publisher": "Prime Minister of Australia",
+        "published_at": "2026-12-13",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "url": "https://www.pm.gov.au/media/remarks-miami-usa",
+        "title": "与Anthropic首席执行官的会谈记录",
+        "publisher": "Prime Minister of Australia",
+        "published_at": "2026-12-13",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "url": "https://www.pm.gov.au/media/remarks-miami-usa-1",
+        "title": "与OpenAI首席执行官的会谈记录",
+        "publisher": "Prime Minister of Australia",
+        "published_at": "2026-12-13",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "url": "https://www.abs.gov.au/statistics/industry/technology-and-innovation/characteristics-australian-business/latest-release",
+        "title": "澳大利亚企业特征调查，2024至2025财年",
+        "publisher": "Australian Bureau of Statistics",
+        "published_at": "2026-06-25",
+        "accessed_at": "2026-12-14"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Theo ABS, tỷ lệ sử dụng AI ở hai nhóm doanh nghiệp nhỏ (19% và 4%) chênh nhau bao nhiêu điểm phần trăm?",
+      "options": [
+        "8 điểm phần trăm",
+        "15 điểm phần trăm",
+        "19 điểm phần trăm",
+        "23 điểm phần trăm"
+      ],
+      "correctIndex": 1,
+      "explanation": "Theo ABS, hai tỷ lệ ở doanh nghiệp nhỏ là 19% và 4%, cách nhau 15 điểm phần trăm trong năm tài chính 2024–2025.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "How many percentage points separated the two AI adoption rates of 19% and 4% among small businesses?",
+      "options": [
+        "8 percentage points",
+        "15 percentage points",
+        "19 percentage points",
+        "23 percentage points"
+      ],
+      "correctIndex": 1,
+      "explanation": "ABS reported rates of 19% and 4% for small businesses in 2024–25, a gap of 15 percentage points.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "小型企业的两组人工智能使用率分别为19%和4%，相差多少个百分点？",
+      "options": [
+        "8个百分点",
+        "15个百分点",
+        "19个百分点",
+        "23个百分点"
+      ],
+      "correctIndex": 1,
+      "explanation": "澳大利亚统计局数据显示，2024至2025财年小型企业两组使用率为19%和4%，相差15个百分点。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}
