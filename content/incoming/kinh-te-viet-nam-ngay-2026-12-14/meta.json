@@ -1,0 +1,440 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "kinh-te-viet-nam-ngay-2026-12-14",
+  "pillar_slug": "tin-kinh-te-viet-nam",
+  "published_at": "2026-12-14T08:00:30+07:00",
+  "reading_minutes": 4,
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-14",
+    "period_range": {
+      "from": "2026-12-14",
+      "to": "2026-12-14"
+    },
+    "focus_tags": [
+      "thuong-mai-fdi",
+      "tien-te-ngan-hang",
+      "lam-phat-gia-ca",
+      "doanh-nghiep-chinh-sach"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "Cà phê Gia Lai, 13/12",
+          "en": "Gia Lai coffee, 13 Dec",
+          "zh": "嘉莱咖啡，12月13日"
+        },
+        "value": "69,800 VND/kg",
+        "change": {
+          "vi": "Giảm 3.000 đồng/kg trong tuần",
+          "en": "Down VND 3,000/kg over the week",
+          "zh": "一周每公斤下跌3,000盾"
+        },
+        "trend": "down"
+      },
+      {
+        "label": {
+          "vi": "Giao thương Việt–Ấn, 10 tháng",
+          "en": "Vietnam–India trade, Jan–Oct",
+          "zh": "越印前十个月贸易额"
+        },
+        "value": "17.1B USD",
+        "change": {
+          "vi": "+27,4% so với cùng kỳ",
+          "en": "+27.4% year on year",
+          "zh": "同比增长27.4%"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "Vietcombank bán USD, 07:56",
+          "en": "USD sell rate, Vietcombank, 07:56",
+          "zh": "越南外贸银行美元卖价，07:56"
+        },
+        "value": "26,250 VND"
+      },
+      {
+        "label": {
+          "vi": "Brent lúc 07:38",
+          "en": "Brent at 07:38",
+          "zh": "布伦特原油，07:38"
+        },
+        "value": "85.18 USD/bbl"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "viet-an-10t-2026",
+      "type": "bar",
+      "title": {
+        "vi": "Việt Nam mua và bán hàng hóa với Ấn Độ, 10 tháng đầu 2026",
+        "en": "Vietnam’s goods trade with India, January–October 2026",
+        "zh": "2026年前十个月越南与印度货物贸易"
+      },
+      "unit": {
+        "vi": "Tỷ USD",
+        "en": "USD billion",
+        "zh": "十亿美元"
+      },
+      "x_labels": {
+        "vi": [
+          "Xuất sang Ấn Độ",
+          "Nhập từ Ấn Độ"
+        ],
+        "en": [
+          "Exports to India",
+          "Imports from India"
+        ],
+        "zh": [
+          "出口到印度",
+          "从印度进口"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Kim ngạch",
+            "en": "Trade value",
+            "zh": "贸易金额"
+          },
+          "values": [
+            10.35,
+            6.75
+          ]
+        }
+      ],
+      "source": {
+        "vi": "Hải quan Việt Nam qua Bộ Công Thương",
+        "en": "Vietnam Customs via the Ministry of Industry and Trade",
+        "zh": "越南工贸部引用的海关数据"
+      },
+      "as_of": "2026-10-31"
+    }
+  ],
+  "title": {
+    "vi": "Kinh tế Việt Nam 14/12: Cà phê dưới 70.000 đồng/kg, thương mại Việt–Ấn lập kỷ lục",
+    "en": "Vietnam, 14 December: Coffee dips below VND 70,000 per kg as trade with India sets a record",
+    "zh": "越南经济12月14日：咖啡每公斤跌破7万盾，越印贸易创新高"
+  },
+  "excerpt": {
+    "vi": "Giá cà phê ở Gia Lai giảm 3 triệu đồng mỗi tấn trong tuần. Thương mại với Ấn Độ vượt cả năm trước. Cập nhật vàng, tỷ giá, xăng dầu và chứng khoán trước giờ mở cửa.",
+    "en": "A tonne of coffee in Gia Lai lost VND 3 million in a week. Trade with India passed last year’s total. The premarket brief covers gold, foreign exchange, oil and stocks.",
+    "zh": "嘉莱咖啡每吨一周下跌300万越南盾，越印前十个月贸易额已超过去年全年。盘前速览黄金、外汇、成品油与股市。"
+  },
+  "tldr": {
+    "vi": "Cà phê Gia Lai còn 69.800 đồng/kg cuối tuần. Mười tháng đầu năm, Việt Nam xuất sang Ấn Độ 10,35 tỷ USD, nhập 6,75 tỷ USD. Sáng 14/12, SJC bán 136 triệu đồng/lượng, Vietcombank bán USD ở 26.250 đồng.",
+    "en": "Gia Lai coffee ended the week at VND 69,800 per kg. Vietnam exported USD 10.35 billion to India and imported USD 6.75 billion in ten months. SJC gold was offered at VND 136 million per tael and Vietcombank sold dollars at VND 26,250.",
+    "zh": "嘉莱咖啡上周末每公斤69,800盾。前十个月越南对印度出口103.5亿美元，进口67.5亿美元。SJC金条卖价每越南两1.36亿盾，越南外贸银行美元卖价26,250盾。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Kinh tế 14/12: Cà phê Tây Nguyên, vàng và thương mại Việt–Ấn",
+      "en": "Vietnam, 14 December: Coffee, gold and trade with India",
+      "zh": "12月14日越南经济：西原咖啡、黄金和越印贸易"
+    },
+    "description": {
+      "vi": "Giá cà phê ở Gia Lai giảm 3 triệu đồng mỗi tấn trong tuần. Thương mại với Ấn Độ vượt cả năm trước. Cập nhật vàng, tỷ giá, xăng dầu và chứng khoán trước giờ mở cửa.",
+      "en": "A tonne of coffee in Gia Lai lost VND 3 million in a week. Trade with India passed last year’s total. The premarket brief covers gold, foreign exchange, oil and stocks.",
+      "zh": "嘉莱咖啡每吨一周下跌300万越南盾，越印前十个月贸易额已超过去年全年。盘前速览黄金、外汇、成品油与股市。"
+    }
+  },
+  "featured_image": {
+    "file": "kinh-te-viet-nam-ngay-2026-12-14-cover.png",
+    "alt": {
+      "vi": "Minh họa khái niệm đô thị, cầu và cảng hàng hóa cho bản tin kinh tế Việt Nam.",
+      "en": "Conceptual illustration of a city, bridge and cargo port for a Vietnam economy briefing.",
+      "zh": "越南经济简报的城市、桥梁与货运港口概念插图。"
+    },
+    "caption": {
+      "vi": "Minh họa đồ họa: VNEconomics; không mô tả một dự án thực tế và không chứa số liệu.",
+      "en": "Graphic illustration by VNEconomics; not a depiction of an actual project and contains no data.",
+      "zh": "VNEconomics绘制的概念插图，不代表实际项目，也不包含统计数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Giá vàng và tỷ giá được đọc theo chiều nào?",
+        "a": "Mua vào là doanh nghiệp hoặc ngân hàng mua từ khách hàng; bán ra là họ bán cho khách hàng. Một lượng vàng Việt Nam tương đương 37,5 gram."
+      }
+    ],
+    "en": [
+      {
+        "q": "Whose perspective do buying and selling quotes use?",
+        "a": "Buying means the dealer or bank buys from the customer; selling means it sells to the customer. One Vietnamese gold tael equals 37.5 grams."
+      }
+    ],
+    "zh": [
+      {
+        "q": "买入价和卖出价采用谁的视角？",
+        "a": "买入是商家或银行向客户买入；卖出是向客户出售。一越南两黄金等于37.5克。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "url": "https://www.vietnamplus.vn/gia-caphe-trong-nuoc-giam-sau-mat-moc-70000-dong-moi-kg-post1154321.vnp",
+        "title": "Cà phê Tây Nguyên cuối tuần",
+        "publisher": "TTXVN / VietnamPlus",
+        "accessed_at": "2026-12-14",
+        "published_at": "2026-12-13"
+      },
+      {
+        "url": "https://gianongsan.net/index.php/ca-phe-gia-lai-hom-nay",
+        "title": "Bảng giá cà phê Gia Lai",
+        "publisher": "Giá Nông Sản",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "url": "https://moit.gov.vn/tin-tuc/thuong-mai-viet-nam-an-do-lap-ky-luc-moi-10-thang-vuot-kim-ngach-ca-nam-2025.html",
+        "title": "Thương mại Việt Nam và Ấn Độ trong 10 tháng",
+        "publisher": "Bộ Công Thương",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/kim-ngach-thuong-mai-song-phuong-viet-nam-an-do-lap-ky-luc-moi-post1154313.vnp",
+        "title": "Cơ cấu hàng hóa Việt Nam–Ấn Độ",
+        "publisher": "TTXVN / VietnamPlus",
+        "accessed_at": "2026-12-14",
+        "published_at": "2026-12-13"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/tang-cuong-hop-tac-giua-viet-nam-va-cac-tap-doan-hang-dau-cua-hoa-ky-post1154388.vnp",
+        "title": "Cuộc gặp FedEx tại Miami",
+        "publisher": "TTXVN / VietnamPlus",
+        "accessed_at": "2026-12-14",
+        "published_at": "2026-12-14"
+      },
+      {
+        "url": "https://dantocphattrien.vietnamnet.vn/gia-xang-dau/the-gioi",
+        "title": "Dầu thô lúc 07:38 ngày 14/12",
+        "publisher": "VietNamNet",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "url": "https://www.bsc.com.vn/bao-cao/16280-bsc-brief-11-12-vn-index-chua-the-but-pha-dong-tien-tiep-tuc-than-trong/",
+        "title": "BSC Brief phiên 11/12",
+        "publisher": "Chứng khoán BSC",
+        "accessed_at": "2026-12-14",
+        "published_at": "2026-12-11"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/vn-index-lui-ve-1660-diem-ap-luc-ban-gia-tang-tren-thi-truong-post1154018.vnp",
+        "title": "VN-Index đóng cửa ngày 11/12",
+        "publisher": "TTXVN / VietnamPlus",
+        "accessed_at": "2026-12-14",
+        "published_at": "2026-12-11"
+      },
+      {
+        "url": "https://webgia.com/gia-vang/sjc/14-12-2026.html",
+        "title": "Vàng SJC lúc 08:00 ngày 14/12",
+        "publisher": "Webgia",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "title": "Tỷ giá lúc 07:56 ngày 14/12",
+        "publisher": "Vietcombank",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "url": "https://moit.gov.vn/tin-tuc/thong-tin-ve-viec-dieu-hanh-gia-xang-dau-ngay-10-12-2026.html",
+        "title": "Thông báo điều hành giá xăng dầu 10/12",
+        "publisher": "Bộ Công Thương",
+        "accessed_at": "2026-12-14",
+        "published_at": "2026-12-10"
+      }
+    ],
+    "en": [
+      {
+        "url": "https://www.vietnamplus.vn/gia-caphe-trong-nuoc-giam-sau-mat-moc-70000-dong-moi-kg-post1154321.vnp",
+        "title": "Central Highlands coffee prices",
+        "publisher": "VNA / VietnamPlus",
+        "accessed_at": "2026-12-14",
+        "published_at": "2026-12-13"
+      },
+      {
+        "url": "https://gianongsan.net/index.php/ca-phe-gia-lai-hom-nay",
+        "title": "Gia Lai coffee quotes",
+        "publisher": "Agricultural Prices",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "url": "https://moit.gov.vn/tin-tuc/thuong-mai-viet-nam-an-do-lap-ky-luc-moi-10-thang-vuot-kim-ngach-ca-nam-2025.html",
+        "title": "Ten months of Vietnam–India trade",
+        "publisher": "Ministry of Industry and Trade",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/kim-ngach-thuong-mai-song-phuong-viet-nam-an-do-lap-ky-luc-moi-post1154313.vnp",
+        "title": "Vietnam–India trade by product",
+        "publisher": "VNA / VietnamPlus",
+        "accessed_at": "2026-12-14",
+        "published_at": "2026-12-13"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/tang-cuong-hop-tac-giua-viet-nam-va-cac-tap-doan-hang-dau-cua-hoa-ky-post1154388.vnp",
+        "title": "FedEx meeting in Miami",
+        "publisher": "VNA / VietnamPlus",
+        "accessed_at": "2026-12-14",
+        "published_at": "2026-12-14"
+      },
+      {
+        "url": "https://dantocphattrien.vietnamnet.vn/gia-xang-dau/the-gioi",
+        "title": "Crude prices at 07:38 on 14 December",
+        "publisher": "VietNamNet",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "url": "https://www.bsc.com.vn/bao-cao/16280-bsc-brief-11-12-vn-index-chua-the-but-pha-dong-tien-tiep-tuc-than-trong/",
+        "title": "BSC Brief, 11 December session",
+        "publisher": "BSC Securities",
+        "accessed_at": "2026-12-14",
+        "published_at": "2026-12-11"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/vn-index-lui-ve-1660-diem-ap-luc-ban-gia-tang-tren-thi-truong-post1154018.vnp",
+        "title": "VN-Index close on 11 December",
+        "publisher": "VNA / VietnamPlus",
+        "accessed_at": "2026-12-14",
+        "published_at": "2026-12-11"
+      },
+      {
+        "url": "https://webgia.com/gia-vang/sjc/14-12-2026.html",
+        "title": "SJC gold at 08:00 on 14 December",
+        "publisher": "Webgia",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "title": "Exchange rates at 07:56 on 14 December",
+        "publisher": "Vietcombank",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "url": "https://moit.gov.vn/tin-tuc/thong-tin-ve-viec-dieu-hanh-gia-xang-dau-ngay-10-12-2026.html",
+        "title": "Fuel-price adjustment notice, 10 December",
+        "publisher": "Ministry of Industry and Trade",
+        "accessed_at": "2026-12-14",
+        "published_at": "2026-12-10"
+      }
+    ],
+    "zh": [
+      {
+        "url": "https://www.vietnamplus.vn/gia-caphe-trong-nuoc-giam-sau-mat-moc-70000-dong-moi-kg-post1154321.vnp",
+        "title": "西原周末咖啡价格",
+        "publisher": "越通社／VietnamPlus",
+        "accessed_at": "2026-12-14",
+        "published_at": "2026-12-13"
+      },
+      {
+        "url": "https://gianongsan.net/index.php/ca-phe-gia-lai-hom-nay",
+        "title": "嘉莱咖啡收购价",
+        "publisher": "农产品价格网",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "url": "https://moit.gov.vn/tin-tuc/thuong-mai-viet-nam-an-do-lap-ky-luc-moi-10-thang-vuot-kim-ngach-ca-nam-2025.html",
+        "title": "越印前十个月贸易数据",
+        "publisher": "越南工贸部",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/kim-ngach-thuong-mai-song-phuong-viet-nam-an-do-lap-ky-luc-moi-post1154313.vnp",
+        "title": "越印贸易商品结构",
+        "publisher": "越通社／VietnamPlus",
+        "accessed_at": "2026-12-14",
+        "published_at": "2026-12-13"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/tang-cuong-hop-tac-giua-viet-nam-va-cac-tap-doan-hang-dau-cua-hoa-ky-post1154388.vnp",
+        "title": "迈阿密联邦快递会谈",
+        "publisher": "越通社／VietnamPlus",
+        "accessed_at": "2026-12-14",
+        "published_at": "2026-12-14"
+      },
+      {
+        "url": "https://dantocphattrien.vietnamnet.vn/gia-xang-dau/the-gioi",
+        "title": "12月14日07:38原油行情",
+        "publisher": "越南网",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "url": "https://www.bsc.com.vn/bao-cao/16280-bsc-brief-11-12-vn-index-chua-the-but-pha-dong-tien-tiep-tuc-than-trong/",
+        "title": "BSC于12月11日的交易简报",
+        "publisher": "BSC证券",
+        "accessed_at": "2026-12-14",
+        "published_at": "2026-12-11"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/vn-index-lui-ve-1660-diem-ap-luc-ban-gia-tang-tren-thi-truong-post1154018.vnp",
+        "title": "12月11日VN指数收盘",
+        "publisher": "越通社／VietnamPlus",
+        "accessed_at": "2026-12-14",
+        "published_at": "2026-12-11"
+      },
+      {
+        "url": "https://webgia.com/gia-vang/sjc/14-12-2026.html",
+        "title": "12月14日08:00金条报价",
+        "publisher": "Webgia报价平台",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "title": "12月14日07:56汇率",
+        "publisher": "越南外贸银行",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "url": "https://moit.gov.vn/tin-tuc/thong-tin-ve-viec-dieu-hanh-gia-xang-dau-ngay-10-12-2026.html",
+        "title": "12月10日成品油调价公告",
+        "publisher": "越南工贸部",
+        "accessed_at": "2026-12-14",
+        "published_at": "2026-12-10"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Mốc 17,1 tỷ USD phản ánh điều gì?",
+      "options": [
+        "Xuất khẩu cả năm sang Ấn Độ",
+        "Tổng xuất nhập khẩu với Ấn Độ trong 10 tháng",
+        "Thặng dư thương mại tháng 10",
+        "Doanh thu cà phê cả năm"
+      ],
+      "explanation": "Xuất khẩu 10,35 tỷ USD và nhập khẩu 6,75 tỷ USD cộng lại thành 17,1 tỷ USD.",
+      "correctIndex": 1,
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "What does USD 17.1 billion represent?",
+      "options": [
+        "Full-year exports to India",
+        "Ten months of two-way goods trade with India",
+        "The October trade surplus",
+        "Annual coffee sales"
+      ],
+      "explanation": "Exports of USD 10.35 billion plus imports of USD 6.75 billion total USD 17.1 billion.",
+      "correctIndex": 1,
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "171亿美元指什么？",
+      "options": [
+        "全年对印度出口额",
+        "前十个月越印货物贸易总额",
+        "十月份贸易顺差",
+        "全年咖啡销售额"
+      ],
+      "explanation": "出口103.5亿美元加进口67.5亿美元，合计171亿美元。",
+      "correctIndex": 1,
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}
