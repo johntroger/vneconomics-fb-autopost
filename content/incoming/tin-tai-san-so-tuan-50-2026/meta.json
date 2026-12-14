@@ -1,0 +1,558 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-tai-san-so-tuan-50-2026",
+  "pillar_slug": "tin-tai-san-so",
+  "published_at": "2026-12-14T10:15:00+07:00",
+  "reading_minutes": 6,
+  "title": {
+    "vi": "Tài sản số tuần 50: ETF Bitcoin hút ròng 571,3 triệu USD",
+    "en": "Week 50: US spot Bitcoin ETFs attract $571.3 million",
+    "zh": "数字资产第50周：美国比特币现货基金净流入5.713亿美元"
+  },
+  "excerpt": {
+    "vi": "Tuần 7–13/12, Bitcoin và Ether cùng tăng hơn 2,5% nhưng dòng vốn ETF trái chiều. Việt Nam sắp áp dụng hướng dẫn công bố thông tin về tài sản mã hóa.",
+    "en": "Bitcoin and Ether gained over 2.5% on December 7–13 as US ETF flows diverged. Vietnam’s crypto disclosure guidance takes effect on December 18.",
+    "zh": "12月7日至13日，比特币和以太币均上涨超过2.5%，美国现货基金资金流向分化。越南加密资产信息披露指引将于12月18日生效。"
+  },
+  "tldr": {
+    "vi": "Ba phiên đầu tuần mang về 809,3 triệu USD cho ETF Bitcoin tại Mỹ. Hai phiên sau rút ròng 238 triệu USD. ETF Ether mất ròng 21,7 triệu USD cả tuần.",
+    "en": "US Bitcoin ETFs attracted $809.3 million in three sessions before losing $238 million over the next two. Ether ETFs saw $21.7 million in weekly net withdrawals.",
+    "zh": "美国比特币现货基金前三个交易日净流入8.093亿美元，随后两个交易日净流出2.38亿美元。以太币现货基金全周净流出2,170万美元。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Tài sản số tuần 50: ETF Bitcoin hút ròng 571,3 triệu USD",
+      "en": "Week 50: US spot Bitcoin ETFs attract $571.3 million",
+      "zh": "数字资产第50周：美国比特币现货基金净流入5.713亿美元"
+    },
+    "description": {
+      "vi": "Tuần 7–13/12, Bitcoin và Ether cùng tăng hơn 2,5% nhưng dòng vốn ETF trái chiều. Việt Nam sắp áp dụng hướng dẫn công bố thông tin về tài sản mã hóa.",
+      "en": "Bitcoin and Ether gained over 2.5% on December 7–13 as US ETF flows diverged. Vietnam’s crypto disclosure guidance takes effect on December 18.",
+      "zh": "12月7日至13日，比特币和以太币均上涨超过2.5%，美国现货基金资金流向分化。越南加密资产信息披露指引将于12月18日生效。"
+    }
+  },
+  "news_meta": {
+    "cadence": "weekly",
+    "period_key": "2026-W50",
+    "period_range": {
+      "from": "2026-12-07",
+      "to": "2026-12-13"
+    },
+    "focus_tags": [
+      "thi-truong-btc-eth",
+      "etf-dong-tien-to-chuc",
+      "rwa-tokenization",
+      "phap-ly-tai-san-so"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "Bitcoin cuối tuần",
+          "en": "Bitcoin close",
+          "zh": "比特币周末收盘"
+        },
+        "value": "$47,619.41",
+        "trend": "up",
+        "change": {
+          "vi": "+2,56% từ đầu tuần",
+          "en": "+2.56% from open",
+          "zh": "较周初 +2.56%"
+        }
+      },
+      {
+        "label": {
+          "vi": "Ether cuối tuần",
+          "en": "Ether close",
+          "zh": "以太币周末收盘"
+        },
+        "value": "$1,470.18",
+        "trend": "up",
+        "change": {
+          "vi": "+2,64% từ đầu tuần",
+          "en": "+2.64% from open",
+          "zh": "较周初 +2.64%"
+        }
+      },
+      {
+        "label": {
+          "vi": "ETF Bitcoin Mỹ",
+          "en": "US Bitcoin ETFs",
+          "zh": "美国比特币基金"
+        },
+        "value": "+$571.3M",
+        "trend": "up",
+        "change": {
+          "vi": "Ròng 5 phiên",
+          "en": "Five sessions, net",
+          "zh": "五日净流量"
+        }
+      },
+      {
+        "label": {
+          "vi": "ETF Ether Mỹ",
+          "en": "US Ether ETFs",
+          "zh": "美国以太币基金"
+        },
+        "value": "-$21.7M",
+        "trend": "down",
+        "change": {
+          "vi": "Ròng 5 phiên",
+          "en": "Five sessions, net",
+          "zh": "五日净流量"
+        }
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "gia-chot-tuan-50",
+      "type": "line",
+      "title": {
+        "vi": "Giá chốt so với đầu tuần",
+        "en": "Daily closes relative to the weekly open",
+        "zh": "每日收盘价相对周初的变化"
+      },
+      "unit": {
+        "vi": "Mở cửa 7/12 = 100",
+        "en": "Dec 7 open = 100",
+        "zh": "12月7日开盘为100"
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Bitcoin",
+            "en": "Bitcoin",
+            "zh": "比特币"
+          },
+          "values": [
+            102.31,
+            101.77,
+            108.64,
+            101.01,
+            101.12,
+            102.5,
+            102.56
+          ]
+        },
+        {
+          "name": {
+            "vi": "Ether",
+            "en": "Ether",
+            "zh": "以太币"
+          },
+          "values": [
+            100.85,
+            99.7,
+            105.47,
+            101.18,
+            101.21,
+            101.78,
+            102.64
+          ]
+        }
+      ],
+      "x_labels": {
+        "vi": [
+          "7/12",
+          "8/12",
+          "9/12",
+          "10/12",
+          "11/12",
+          "12/12",
+          "13/12"
+        ],
+        "en": [
+          "Dec 7",
+          "Dec 8",
+          "Dec 9",
+          "Dec 10",
+          "Dec 11",
+          "Dec 12",
+          "Dec 13"
+        ],
+        "zh": [
+          "12月7日",
+          "12月8日",
+          "12月9日",
+          "12月10日",
+          "12月11日",
+          "12月12日",
+          "12月13日"
+        ]
+      },
+      "source": {
+        "vi": "VNEconomics tính từ CoinPaprika, giờ UTC",
+        "en": "VNEconomics calculations using CoinPaprika data, UTC",
+        "zh": "VNEconomics 根据 CoinPaprika 世界时数据计算"
+      },
+      "as_of": "2026-12-13"
+    },
+    {
+      "id": "dong-von-etf-btc-eth-7-den-11-thang-12",
+      "type": "grouped_bar",
+      "title": {
+        "vi": "Dòng vốn ròng ETF Bitcoin và Ether giao ngay tại Mỹ",
+        "en": "US spot Bitcoin and Ether ETF net flows",
+        "zh": "美国比特币与以太币现货基金净流量"
+      },
+      "unit": {
+        "vi": "Triệu USD",
+        "en": "USD millions",
+        "zh": "百万美元"
+      },
+      "source": {
+        "vi": "Farside Investors, theo phiên Mỹ",
+        "en": "Farside Investors, US trading sessions",
+        "zh": "Farside Investors，美国交易日数据"
+      },
+      "x_labels": {
+        "vi": [
+          "07/12",
+          "08/12",
+          "09/12",
+          "10/12",
+          "11/12"
+        ],
+        "en": [
+          "Dec 7",
+          "Dec 8",
+          "Dec 9",
+          "Dec 10",
+          "Dec 11"
+        ],
+        "zh": [
+          "十二月七日",
+          "十二月八日",
+          "十二月九日",
+          "十二月十日",
+          "十二月十一日"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "ETF Bitcoin giao ngay",
+            "en": "Spot Bitcoin ETFs",
+            "zh": "比特币现货基金"
+          },
+          "values": [
+            214,
+            418.2,
+            177.1,
+            -40.8,
+            -197.2
+          ]
+        },
+        {
+          "name": {
+            "vi": "ETF Ether giao ngay",
+            "en": "Spot Ether ETFs",
+            "zh": "以太币现货基金"
+          },
+          "values": [
+            -33.6,
+            -10.3,
+            6.1,
+            19.1,
+            -3
+          ]
+        }
+      ],
+      "as_of": "2026-12-11"
+    },
+    {
+      "id": "giao-dich-tuan-50",
+      "type": "grouped_bar",
+      "title": {
+        "vi": "Giá trị giao dịch mỗi ngày",
+        "en": "Daily trading volume",
+        "zh": "每日成交额"
+      },
+      "unit": {
+        "vi": "Tỷ USD",
+        "en": "USD billions",
+        "zh": "十亿美元"
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Bitcoin",
+            "en": "Bitcoin",
+            "zh": "比特币"
+          },
+          "values": [
+            33.78,
+            21.84,
+            28.79,
+            20.81,
+            16.81,
+            10.34,
+            9.17
+          ]
+        },
+        {
+          "name": {
+            "vi": "Ether",
+            "en": "Ether",
+            "zh": "以太币"
+          },
+          "values": [
+            9.86,
+            7.2,
+            9.69,
+            6.68,
+            5.59,
+            3.21,
+            4.68
+          ]
+        }
+      ],
+      "x_labels": {
+        "vi": [
+          "7/12",
+          "8/12",
+          "9/12",
+          "10/12",
+          "11/12",
+          "12/12",
+          "13/12"
+        ],
+        "en": [
+          "Dec 7",
+          "Dec 8",
+          "Dec 9",
+          "Dec 10",
+          "Dec 11",
+          "Dec 12",
+          "Dec 13"
+        ],
+        "zh": [
+          "12月7日",
+          "12月8日",
+          "12月9日",
+          "12月10日",
+          "12月11日",
+          "12月12日",
+          "12月13日"
+        ]
+      },
+      "source": {
+        "vi": "VNEconomics tính từ CoinPaprika, giờ UTC",
+        "en": "VNEconomics calculations using CoinPaprika data, UTC",
+        "zh": "VNEconomics 根据 CoinPaprika 世界时数据计算"
+      },
+      "as_of": "2026-12-13"
+    }
+  ],
+  "featured_image": {
+    "file": "tin-tai-san-so-tuan-50-2026-bitcoin.jpg",
+    "alt": {
+      "vi": "Đồng xu Bitcoin màu vàng trước mạng lưới kết nối toàn cầu",
+      "en": "A gold Bitcoin coin in front of a global network",
+      "zh": "全球互联网络前的一枚金色比特币硬币"
+    },
+    "caption": {
+      "vi": "Minh họa thị trường tài sản số toàn cầu.",
+      "en": "Illustration of the global digital asset market.",
+      "zh": "全球数字资产市场示意图。"
+    }
+  },
+  "images": [],
+  "citations": {
+    "vi": [
+      {
+        "title": "Lịch sử giá Bitcoin",
+        "publisher": "CoinPaprika",
+        "url": "https://coinpaprika.com/coin/btc-bitcoin",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "title": "Lịch sử giá Ether",
+        "publisher": "CoinPaprika",
+        "url": "https://coinpaprika.com/coin/eth-ethereum",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "title": "Dòng vốn ETF Bitcoin giao ngay",
+        "publisher": "Farside Investors",
+        "url": "https://farside.co.uk/btc/",
+        "accessed_at": "2026-12-13"
+      },
+      {
+        "title": "Dòng vốn ETF Ether giao ngay",
+        "publisher": "Farside Investors",
+        "url": "https://farside.co.uk/eth/",
+        "accessed_at": "2026-12-13"
+      },
+      {
+        "title": "Nasdaq công bố kế hoạch mở thị trường cổ phiếu mã hóa",
+        "publisher": "Nasdaq",
+        "url": "https://www.nasdaq.com/press-release/nasdaq-launch-issuer-centric-venue-tokenized-equities-2026-12-10",
+        "accessed_at": "2026-12-14",
+        "published_at": "2026-12-10"
+      },
+      {
+        "title": "Thông tư 165 về báo cáo và công bố thông tin",
+        "publisher": "Bộ Tài chính Việt Nam",
+        "url": "https://vanban.chinhphu.vn/?docid=220182&pageid=27160",
+        "accessed_at": "2026-12-14",
+        "published_at": "2026-10-31"
+      },
+      {
+        "title": "Nghị quyết 05/2025/NQ-CP",
+        "publisher": "Chính phủ Việt Nam",
+        "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-quyet-so-5-2025-nq-cp-ve-trien-khai-thi-diem-thi-truong-tai-san-ma-hoa-tai-viet-nam-119250909184045221.htm",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "title": "Bản tin ngày 13/12 và bảng dòng vốn ETF",
+        "publisher": "VNEconomics",
+        "url": "https://vneconomics.com/tin-tai-san-so-ngay-2026-12-13/",
+        "accessed_at": "2026-12-14"
+      }
+    ],
+    "en": [
+      {
+        "title": "Bitcoin price history",
+        "publisher": "CoinPaprika",
+        "url": "https://coinpaprika.com/coin/btc-bitcoin",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "title": "Ether price history",
+        "publisher": "CoinPaprika",
+        "url": "https://coinpaprika.com/coin/eth-ethereum",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "title": "Spot Bitcoin ETF flows",
+        "publisher": "Farside Investors",
+        "url": "https://farside.co.uk/btc/",
+        "accessed_at": "2026-12-13"
+      },
+      {
+        "title": "Spot Ether ETF flows",
+        "publisher": "Farside Investors",
+        "url": "https://farside.co.uk/eth/",
+        "accessed_at": "2026-12-13"
+      },
+      {
+        "title": "Nasdaq announces a venue for tokenized equities",
+        "publisher": "Nasdaq",
+        "url": "https://www.nasdaq.com/press-release/nasdaq-launch-issuer-centric-venue-tokenized-equities-2026-12-10",
+        "accessed_at": "2026-12-14",
+        "published_at": "2026-12-10"
+      },
+      {
+        "title": "Circular 165 on market reporting and disclosure",
+        "publisher": "Vietnam Ministry of Finance",
+        "url": "https://vanban.chinhphu.vn/?docid=220182&pageid=27160",
+        "accessed_at": "2026-12-14",
+        "published_at": "2026-10-31"
+      },
+      {
+        "title": "Resolution 05/2025/NQ-CP",
+        "publisher": "Government of Vietnam",
+        "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-quyet-so-5-2025-nq-cp-ve-trien-khai-thi-diem-thi-truong-tai-san-ma-hoa-tai-viet-nam-119250909184045221.htm",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "title": "December 13 briefing and ETF flow data",
+        "publisher": "VNEconomics",
+        "url": "https://vneconomics.com/en/tin-tai-san-so-ngay-2026-12-13/",
+        "accessed_at": "2026-12-14"
+      }
+    ],
+    "zh": [
+      {
+        "title": "比特币历史价格",
+        "publisher": "CoinPaprika 数据",
+        "url": "https://coinpaprika.com/coin/btc-bitcoin",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "title": "以太币历史价格",
+        "publisher": "CoinPaprika 数据",
+        "url": "https://coinpaprika.com/coin/eth-ethereum",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "title": "比特币现货基金资金流",
+        "publisher": "Farside Investors 数据",
+        "url": "https://farside.co.uk/btc/",
+        "accessed_at": "2026-12-13"
+      },
+      {
+        "title": "以太币现货基金资金流",
+        "publisher": "Farside Investors 数据",
+        "url": "https://farside.co.uk/eth/",
+        "accessed_at": "2026-12-13"
+      },
+      {
+        "title": "纳斯达克公布代币化股票交易平台计划",
+        "publisher": "纳斯达克",
+        "url": "https://www.nasdaq.com/press-release/nasdaq-launch-issuer-centric-venue-tokenized-equities-2026-12-10",
+        "accessed_at": "2026-12-14",
+        "published_at": "2026-12-10"
+      },
+      {
+        "title": "关于市场报告与信息披露的第一六五号通知",
+        "publisher": "越南财政部",
+        "url": "https://vanban.chinhphu.vn/?docid=220182&pageid=27160",
+        "accessed_at": "2026-12-14",
+        "published_at": "2026-10-31"
+      },
+      {
+        "title": "第05/2025/NQ-CP号决议",
+        "publisher": "越南政府",
+        "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-quyet-so-5-2025-nq-cp-ve-trien-khai-thi-diem-thi-truong-tai-san-ma-hoa-tai-viet-nam-119250909184045221.htm",
+        "accessed_at": "2026-12-14"
+      },
+      {
+        "title": "12月13日早报与基金流量表",
+        "publisher": "VNEconomics",
+        "url": "https://vneconomics.com/zh/tin-tai-san-so-ngay-2026-12-13/",
+        "accessed_at": "2026-12-14"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Vì sao ETF Bitcoin Mỹ vẫn hút ròng dù hai phiên cuối bị rút vốn?",
+      "options": [
+        "Quỹ giao dịch cả Chủ nhật",
+        "Ba phiên đầu hút nhiều hơn hai phiên sau rút",
+        "Giá Bitcoin tăng cả bảy ngày",
+        "Giá trị giao dịch Ether được cộng vào quỹ"
+      ],
+      "correctIndex": 1,
+      "explanation": "Lấy 809,3 triệu USD trừ 238 triệu USD còn 571,3 triệu USD vào ròng.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "Why did US Bitcoin ETFs record a weekly net inflow despite withdrawals in the final two sessions?",
+      "options": [
+        "The funds traded on Sunday",
+        "Inflows in the first three sessions exceeded later withdrawals",
+        "Bitcoin rose every day",
+        "Ether turnover counted as fund inflows"
+      ],
+      "correctIndex": 1,
+      "explanation": "$809.3 million less $238 million leaves a net inflow of $571.3 million.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "为何美国比特币基金最后两日净流出，全周仍净流入？",
+      "options": [
+        "基金周日交易",
+        "前三日净流入超过后两日净流出",
+        "比特币连续七天上涨",
+        "以太币成交额计入基金流入"
+      ],
+      "correctIndex": 1,
+      "explanation": "8.093亿美元减去2.38亿美元，净流入5.713亿美元。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}
