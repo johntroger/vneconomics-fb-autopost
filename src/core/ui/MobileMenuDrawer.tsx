@@ -119,6 +119,7 @@ export const MobileMenuDrawer: React.FC<MobileMenuDrawerProps> = ({
       label: t('nav.library'),
       links: [
         { to: '/thu-vien-sach/', label: tx({ vi: "Thư viện Sách & Tài liệu", en: "Digital Book Library", zh: "数字图书库" }), color: '#146EBE' },
+        { to: '/nguon-hoc-lieu-mo/', label: tx({ vi: "Nguồn Học liệu Mở", en: "Open Educational Resources", zh: "开放教育资源" }), color: '#0EA5E9' },
         { to: '/tu-sach-cong-cong/', label: tx({ vi: "Tủ sách Công cộng (NFT)", en: "Public NFT Bookshelf", zh: "公共 NFT 书架" }), color: '#F59E0B' },
         { to: '/tu-sach-cua-toi/', label: tx({ vi: "Tủ sách Cá nhân", en: "Personal Bookshelf", zh: "个人书架" }), color: '#10B981' },
         { to: '/ai-skills/', label: t('nav.aiSkills'), color: '#8B5CF6' },

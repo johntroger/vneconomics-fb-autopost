@@ -11,6 +11,7 @@ const HomePage = lazy(() => import('./features/home/HomePage.tsx').then((m) => (
 const PillarPage = lazy(() => import('./features/blog/PillarPage.tsx').then((m) => ({ default: m.PillarPage })));
 const PostDetailPage = lazy(() => import('./features/blog/PostDetailPage.tsx').then((m) => ({ default: m.PostDetailPage })));
 const LibraryPage = lazy(() => import('./features/library/LibraryPage.tsx').then((m) => ({ default: m.LibraryPage })));
+const OpenResourcesPage = lazy(() => import('./features/library/OpenResourcesPage.tsx').then((m) => ({ default: m.OpenResourcesPage })));
 const AcademyPage = lazy(() => import('./features/academy/AcademyPage.tsx').then((m) => ({ default: m.AcademyPage })));
 const GlossaryPage = lazy(() => import('./features/glossary/GlossaryPage.tsx').then((m) => ({ default: m.GlossaryPage })));
 const GameHubPage = lazy(() => import('./features/game/GameHubPage.tsx').then((m) => ({ default: m.GameHubPage })));
@@ -120,6 +121,7 @@ export default function App() {
 
             {/* Library, Academy, Glossary */}
             <Route path="/thu-vien-sach/*" element={<LibraryPage />} />
+            <Route path="/nguon-hoc-lieu-mo/*" element={<OpenResourcesPage />} />
             <Route path="/tu-sach-cong-cong/*" element={<PublicNftBookshelfPage />} />
             <Route path="/tu-sach-cua-toi/*" element={<MyBookshelfPage />} />
             <Route path="/product/:slug/*" element={<LibraryPage />} />
