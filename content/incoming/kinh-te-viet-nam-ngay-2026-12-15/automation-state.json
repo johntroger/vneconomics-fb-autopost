@@ -1,0 +1,32 @@
+{
+  "period_key": "2026-12-15",
+  "stage": "ready",
+  "cutoff": "2026-12-15T09:10:00+07:00",
+  "observations": {
+    "VCB": [
+      "08:58:58",
+      25770,
+      25800,
+      26180
+    ],
+    "Webgia": [
+      "09:05:02",
+      13100000,
+      13500000
+    ],
+    "VietnamNet": [
+      "08:38",
+      84.23,
+      77.27
+    ]
+  },
+  "sources": [
+    "https://moit.gov.vn/tin-tuc/viet-nam-hoa-ky-ky-tuyen-bo-chung-ket-thuc-dam-phan-noi-dung-hiep-dinh-thuong-mai-doi-ung-cong-bang-va-can-bang-viet-nam.html",
+    "https://www.vietnamplus.vn/viet-nam-hoa-ky-ky-tuyen-bo-chung-ket-thuc-dam-phan-hiep-dinh-thuong-mai-doi-ung-cong-bang-va-can-bang-post1154350.vnp",
+    "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/",
+    "https://www.vietnamplus.vn/thanh-pho-ho-chi-minh-tin-dung-sat-moc-6-trieu-ty-dong-von-xuat-khau-tang-manh-post1154547.vnp",
+    "https://www.bsc.com.vn/en/bao-cao/16286-bsc-brief-14-12-vn-index-continues-to-face-short-term-resistance-at-sma20/",
+    "https://vnsignal.vn/chi-so/vnindex/lich-su-gia",
+    "https://www.vietnamplus.vn/gia-dau-the-gioi-dao-dong-gan-muc-thap-nhat-4-thang-post1154644.vnp"
+  ]
+}

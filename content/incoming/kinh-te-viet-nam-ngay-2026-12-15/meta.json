@@ -1,0 +1,420 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "kinh-te-viet-nam-ngay-2026-12-15",
+  "pillar_slug": "tin-kinh-te-viet-nam",
+  "published_at": "2026-12-15T09:10:00+07:00",
+  "reading_minutes": 4,
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-15",
+    "period_range": {
+      "from": "2026-12-15",
+      "to": "2026-12-15"
+    },
+    "focus_tags": [
+      "thuong-mai-fdi",
+      "chung-khoan-bds",
+      "tien-te-ngan-hang",
+      "lam-phat-gia-ca"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "VN-Index chốt 14/12",
+          "en": "VN-Index, 14 Dec close",
+          "zh": "VN指数12月14日收盘"
+        },
+        "value": "1,662.02",
+        "change": {
+          "vi": "Tăng 1,92 điểm",
+          "en": "Up 1.92 points",
+          "zh": "上涨1.92点"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "Vietcombank mua USD chuyển khoản",
+          "en": "USD transfer bid at Vietcombank",
+          "zh": "越南外贸银行美元转账买入价"
+        },
+        "value": "25,800 VND"
+      },
+      {
+        "label": {
+          "vi": "SJC bán mỗi lượng, 09:05",
+          "en": "SJC offer per tael, 09:05",
+          "zh": "SJC每越南两卖价，09:05"
+        },
+        "value": "135M VND"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "vnindex-08-14-12",
+      "type": "line",
+      "title": {
+        "vi": "VN-Index qua năm phiên đến ngày 14/12",
+        "en": "VN-Index over five sessions to 14 December",
+        "zh": "截至12月14日的五个交易日VN指数"
+      },
+      "unit": {
+        "vi": "Điểm",
+        "en": "Points",
+        "zh": "指数点位"
+      },
+      "x_labels": {
+        "vi": [
+          "8/12",
+          "9/12",
+          "10/12",
+          "11/12",
+          "14/12"
+        ],
+        "en": [
+          "8 Dec",
+          "9 Dec",
+          "10 Dec",
+          "11 Dec",
+          "14 Dec"
+        ],
+        "zh": [
+          "12月8日",
+          "12月9日",
+          "12月10日",
+          "12月11日",
+          "12月14日"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Đóng cửa",
+            "en": "Closing level",
+            "zh": "收盘点位"
+          },
+          "values": [
+            1642.96,
+            1671.98,
+            1672.03,
+            1660.1,
+            1662.02
+          ]
+        }
+      ],
+      "source": {
+        "vi": "VNSignal, đối chiếu ngày 14/12 với BSC",
+        "en": "VNSignal, 14 December checked against BSC",
+        "zh": "VNSignal数据，12月14日与BSC核对"
+      },
+      "as_of": "2026-12-14"
+    }
+  ],
+  "title": {
+    "vi": "Kinh tế Việt Nam 15/12: Việt–Mỹ kết thúc đàm phán thương mại, doanh nghiệp chờ ngày áp dụng",
+    "en": "Vietnam, 15 December: US trade talks conclude as exporters await implementation dates",
+    "zh": "越南经济12月15日：越美结束贸易谈判，出口商等待实施日期"
+  },
+  "excerpt": {
+    "vi": "Việt Nam và Mỹ ký tuyên bố chung tại Miami. Doanh nghiệp chờ lịch áp dụng, trong khi dư nợ xuất khẩu TP.HCM tăng mạnh. Cập nhật vàng, USD, dầu và chứng khoán.",
+    "en": "Vietnam and the US signed a joint statement in Miami. Exporters await details as export lending rises in Ho Chi Minh City. Plus gold, USD, oil and stocks.",
+    "zh": "越美在迈阿密签署联合声明，出口企业等待协定实施细节。胡志明市出口贷款大幅增长，附黄金、美元、油价和股市行情。"
+  },
+  "tldr": {
+    "vi": "Hai bên đã kết thúc đàm phán nội dung ART và còn các bước để ký hiệp định. VN-Index chốt 14/12 ở 1.662,02 điểm. Sáng 15/12, Vietcombank mua USD chuyển khoản 25.800 đồng, vàng SJC bán 135 triệu đồng/lượng.",
+    "en": "The parties concluded ART negotiations. Formal signing remains ahead. The VN-Index closed at 1,662.02 on 14 December. Vietcombank bought dollar transfers at VND 25,800 and SJC bars were offered at VND 135 million per tael.",
+    "zh": "双方已结束对等贸易协定文本谈判，尚待正式签署。VN指数14日收于1,662.02点。越南外贸银行美元转账买入价为25,800盾，SJC金条每越南两卖出价为1.35亿盾。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Kinh tế 15/12: Việt–Mỹ kết thúc đàm phán, vàng và USD sáng nay",
+      "en": "Vietnam, 15 December: US trade talks, gold and exchange rates",
+      "zh": "越南12月15日经济晨报：越美经贸谈判、黄金与汇率"
+    },
+    "description": {
+      "vi": "Việt Nam và Mỹ ký tuyên bố chung tại Miami. Doanh nghiệp chờ lịch áp dụng, trong khi dư nợ xuất khẩu TP.HCM tăng mạnh. Cập nhật vàng, USD, dầu và chứng khoán.",
+      "en": "Vietnam and the US signed a joint statement in Miami. Exporters await details as export lending rises in Ho Chi Minh City. Plus gold, USD, oil and stocks.",
+      "zh": "越美在迈阿密签署联合声明，出口企业等待协定实施细节。胡志明市出口贷款大幅增长，附黄金、美元、油价和股市行情。"
+    }
+  },
+  "featured_image": {
+    "file": "kinh-te-viet-nam-ngay-2026-12-15-cover.png",
+    "alt": {
+      "vi": "Minh họa khái niệm đô thị, cầu và cảng hàng hóa cho bản tin kinh tế Việt Nam.",
+      "en": "Conceptual illustration of a city, bridge and cargo port for a Vietnam economy briefing.",
+      "zh": "越南经济简报的城市、桥梁与货运港口概念插图。"
+    },
+    "caption": {
+      "vi": "Minh họa đồ họa: VNEconomics; không mô tả một dự án thực tế và không chứa số liệu.",
+      "en": "Graphic illustration by VNEconomics; not a depiction of an actual project and contains no data.",
+      "zh": "VNEconomics绘制的概念插图，不代表实际项目，也不包含统计数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Giá vàng và tỷ giá được đọc theo chiều nào?",
+        "a": "Mua vào là doanh nghiệp hoặc ngân hàng mua từ khách hàng; bán ra là họ bán cho khách hàng. Một lượng vàng Việt Nam tương đương 37,5 gram."
+      }
+    ],
+    "en": [
+      {
+        "q": "Whose perspective do buying and selling quotes use?",
+        "a": "Buying means the dealer or bank buys from the customer; selling means it sells to the customer. One Vietnamese gold tael equals 37.5 grams."
+      }
+    ],
+    "zh": [
+      {
+        "q": "买入价和卖出价采用谁的视角？",
+        "a": "买入是商家或银行向客户买入；卖出是向客户出售。一越南两黄金等于37.5克。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "url": "https://moit.gov.vn/tin-tuc/viet-nam-hoa-ky-ky-tuyen-bo-chung-ket-thuc-dam-phan-noi-dung-hiep-dinh-thuong-mai-doi-ung-cong-bang-va-can-bang-viet-nam.html",
+        "title": "Tuyên bố chung Việt Nam–Hoa Kỳ",
+        "publisher": "Bộ Công Thương",
+        "accessed_at": "2026-12-15"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/viet-nam-hoa-ky-ky-tuyen-bo-chung-ket-thuc-dam-phan-hiep-dinh-thuong-mai-doi-ung-cong-bang-va-can-bang-post1154350.vnp",
+        "title": "Kết thúc đàm phán ART tại Miami",
+        "publisher": "TTXVN / VietnamPlus",
+        "accessed_at": "2026-12-15"
+      },
+      {
+        "url": "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/",
+        "title": "Kinh tế Việt Nam 11 tháng năm 2026",
+        "publisher": "Cục Thống kê",
+        "accessed_at": "2026-12-15"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/thanh-pho-ho-chi-minh-tin-dung-sat-moc-6-trieu-ty-dong-von-xuat-khau-tang-manh-post1154547.vnp",
+        "title": "Tín dụng xuất khẩu tại TP.HCM",
+        "publisher": "TTXVN / VietnamPlus",
+        "accessed_at": "2026-12-15"
+      },
+      {
+        "url": "https://www.bsc.com.vn/en/bao-cao/16286-bsc-brief-14-12-vn-index-continues-to-face-short-term-resistance-at-sma20/",
+        "title": "Phiên chứng khoán 14/12",
+        "publisher": "Chứng khoán BSC",
+        "accessed_at": "2026-12-15"
+      },
+      {
+        "url": "https://vnsignal.vn/chi-so/vnindex/lich-su-gia",
+        "title": "Lịch sử VN-Index",
+        "publisher": "VNSignal",
+        "accessed_at": "2026-12-15"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/gia-dau-the-gioi-dao-dong-gan-muc-thap-nhat-4-thang-post1154644.vnp",
+        "title": "Dầu thô chốt phiên 14/12",
+        "publisher": "TTXVN / VietnamPlus",
+        "accessed_at": "2026-12-15"
+      },
+      {
+        "url": "https://dantocphattrien.vietnamnet.vn/gia-xang-dau/the-gioi",
+        "title": "Dầu lúc 08:38 ngày 15/12",
+        "publisher": "VietNamNet",
+        "accessed_at": "2026-12-15"
+      },
+      {
+        "url": "https://webgia.com/gia-vang/sjc/15-12-2026.html",
+        "title": "SJC lúc 09:05 ngày 15/12",
+        "publisher": "Webgia",
+        "accessed_at": "2026-12-15"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "title": "USD lúc 08:58 ngày 15/12",
+        "publisher": "Vietcombank",
+        "accessed_at": "2026-12-15"
+      },
+      {
+        "url": "https://moit.gov.vn/tin-tuc/thong-tin-ve-viec-dieu-hanh-gia-xang-dau-ngay-10-12-2026.html",
+        "title": "Điều hành xăng dầu 10/12",
+        "publisher": "Bộ Công Thương",
+        "accessed_at": "2026-12-15"
+      }
+    ],
+    "en": [
+      {
+        "url": "https://moit.gov.vn/tin-tuc/viet-nam-hoa-ky-ky-tuyen-bo-chung-ket-thuc-dam-phan-noi-dung-hiep-dinh-thuong-mai-doi-ung-cong-bang-va-can-bang-viet-nam.html",
+        "title": "Vietnam–US joint statement",
+        "publisher": "Ministry of Industry and Trade",
+        "accessed_at": "2026-12-15"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/viet-nam-hoa-ky-ky-tuyen-bo-chung-ket-thuc-dam-phan-hiep-dinh-thuong-mai-doi-ung-cong-bang-va-can-bang-post1154350.vnp",
+        "title": "ART talks conclude in Miami",
+        "publisher": "VNA / VietnamPlus",
+        "accessed_at": "2026-12-15"
+      },
+      {
+        "url": "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/",
+        "title": "Vietnam in January–November 2026",
+        "publisher": "National Statistics Office",
+        "accessed_at": "2026-12-15"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/thanh-pho-ho-chi-minh-tin-dung-sat-moc-6-trieu-ty-dong-von-xuat-khau-tang-manh-post1154547.vnp",
+        "title": "Export lending in Ho Chi Minh City",
+        "publisher": "VNA / VietnamPlus",
+        "accessed_at": "2026-12-15"
+      },
+      {
+        "url": "https://www.bsc.com.vn/en/bao-cao/16286-bsc-brief-14-12-vn-index-continues-to-face-short-term-resistance-at-sma20/",
+        "title": "Market brief on 14 December",
+        "publisher": "BSC Securities",
+        "accessed_at": "2026-12-15"
+      },
+      {
+        "url": "https://vnsignal.vn/chi-so/vnindex/lich-su-gia",
+        "title": "VN-Index history",
+        "publisher": "VNSignal",
+        "accessed_at": "2026-12-15"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/gia-dau-the-gioi-dao-dong-gan-muc-thap-nhat-4-thang-post1154644.vnp",
+        "title": "14 December oil settlements",
+        "publisher": "VNA / VietnamPlus",
+        "accessed_at": "2026-12-15"
+      },
+      {
+        "url": "https://dantocphattrien.vietnamnet.vn/gia-xang-dau/the-gioi",
+        "title": "Oil at 08:38 on 15 December",
+        "publisher": "VietNamNet",
+        "accessed_at": "2026-12-15"
+      },
+      {
+        "url": "https://webgia.com/gia-vang/sjc/15-12-2026.html",
+        "title": "SJC at 09:05 on 15 December",
+        "publisher": "Webgia",
+        "accessed_at": "2026-12-15"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "title": "USD at 08:58 on 15 December",
+        "publisher": "Vietcombank",
+        "accessed_at": "2026-12-15"
+      },
+      {
+        "url": "https://moit.gov.vn/tin-tuc/thong-tin-ve-viec-dieu-hanh-gia-xang-dau-ngay-10-12-2026.html",
+        "title": "Fuel adjustment on 10 December",
+        "publisher": "Ministry of Industry and Trade",
+        "accessed_at": "2026-12-15"
+      }
+    ],
+    "zh": [
+      {
+        "url": "https://moit.gov.vn/tin-tuc/viet-nam-hoa-ky-ky-tuyen-bo-chung-ket-thuc-dam-phan-noi-dung-hiep-dinh-thuong-mai-doi-ung-cong-bang-va-can-bang-viet-nam.html",
+        "title": "越美联合声明",
+        "publisher": "越南工贸部",
+        "accessed_at": "2026-12-15"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/viet-nam-hoa-ky-ky-tuyen-bo-chung-ket-thuc-dam-phan-hiep-dinh-thuong-mai-doi-ung-cong-bang-va-can-bang-post1154350.vnp",
+        "title": "迈阿密对等贸易谈判结束",
+        "publisher": "越通社／VietnamPlus",
+        "accessed_at": "2026-12-15"
+      },
+      {
+        "url": "https://www.nso.gov.vn/bai-top/2026/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-mot-va-11-thang-nam-2026/",
+        "title": "越南2026年前十一个月经济报告",
+        "publisher": "越南统计局",
+        "accessed_at": "2026-12-15"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/thanh-pho-ho-chi-minh-tin-dung-sat-moc-6-trieu-ty-dong-von-xuat-khau-tang-manh-post1154547.vnp",
+        "title": "胡志明市出口贷款",
+        "publisher": "越通社／VietnamPlus",
+        "accessed_at": "2026-12-15"
+      },
+      {
+        "url": "https://www.bsc.com.vn/en/bao-cao/16286-bsc-brief-14-12-vn-index-continues-to-face-short-term-resistance-at-sma20/",
+        "title": "12月14日证券简报",
+        "publisher": "BSC证券",
+        "accessed_at": "2026-12-15"
+      },
+      {
+        "url": "https://vnsignal.vn/chi-so/vnindex/lich-su-gia",
+        "title": "VN指数历史数据",
+        "publisher": "VNSignal行情",
+        "accessed_at": "2026-12-15"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/gia-dau-the-gioi-dao-dong-gan-muc-thap-nhat-4-thang-post1154644.vnp",
+        "title": "12月14日原油收盘价",
+        "publisher": "越通社／VietnamPlus",
+        "accessed_at": "2026-12-15"
+      },
+      {
+        "url": "https://dantocphattrien.vietnamnet.vn/gia-xang-dau/the-gioi",
+        "title": "12月15日08:38原油行情",
+        "publisher": "越南网",
+        "accessed_at": "2026-12-15"
+      },
+      {
+        "url": "https://webgia.com/gia-vang/sjc/15-12-2026.html",
+        "title": "12月15日09:05金条报价",
+        "publisher": "Webgia报价平台",
+        "accessed_at": "2026-12-15"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "title": "12月15日08:58美元牌价",
+        "publisher": "越南外贸银行",
+        "accessed_at": "2026-12-15"
+      },
+      {
+        "url": "https://moit.gov.vn/tin-tuc/thong-tin-ve-viec-dieu-hanh-gia-xang-dau-ngay-10-12-2026.html",
+        "title": "12月10日成品油调价",
+        "publisher": "越南工贸部",
+        "accessed_at": "2026-12-15"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Hai nước vừa ký văn kiện nào ở Miami?",
+      "options": [
+        "Biểu thuế cho mọi mặt hàng",
+        "Tuyên bố chung kết thúc đàm phán",
+        "Hợp đồng vay xuất khẩu",
+        "Hiệp định đã có hiệu lực"
+      ],
+      "correctIndex": 1,
+      "explanation": "Hai bên còn phải thực hiện các bước để ký hiệp định sau khi kết thúc đàm phán.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "What did the two countries sign in Miami?",
+      "options": [
+        "A tariff schedule covering all goods",
+        "A joint statement concluding negotiations",
+        "An export loan contract",
+        "An agreement already in force"
+      ],
+      "correctIndex": 1,
+      "explanation": "The joint statement confirms the end of negotiations. Signing the agreement is a later step.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "双方在迈阿密签署了什么文件？",
+      "options": [
+        "全部商品税率表",
+        "宣布谈判结束的联合声明",
+        "出口贷款合同",
+        "已经生效的协定"
+      ],
+      "correctIndex": 1,
+      "explanation": "联合声明确认文本谈判结束，正式签署协定仍需后续程序。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}
