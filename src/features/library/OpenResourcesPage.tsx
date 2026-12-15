@@ -31,19 +31,23 @@ function getHostname(rawUrl: string): string {
 }
 
 export function OpenResourcesPage() {
-  const { isEn } = useTranslation();
+  const { tx } = useTranslation();
   const [activeSheet, setActiveSheet] = useState<'all' | OpenResourceSheetMeta['id']>('all');
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [query, setQuery] = useState<string>('');
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState<boolean>(false);
 
   useSEO({
-    title: isEn
-      ? 'Open Educational Resources & Digital Creation Tools (179+)'
-      : 'Nguồn Học liệu Mở & Công cụ Sáng tạo Số (179+)',
-    description: isEn
-      ? 'Curated directory of 179 open-source tools, OER repositories, simulations, AI content creation tools, and free media libraries for educators and learners.'
-      : 'Danh bạ 179 công cụ mã nguồn mở, kho học liệu mở (OER), mô phỏng tương tác, công cụ AI và kho media miễn phí phục vụ giảng dạy, nghiên cứu và học tập.',
+    title: tx({
+      vi: 'Nguồn Học liệu Mở & Công cụ Sáng tạo Số (179+)',
+      en: 'Open Educational Resources & Digital Creation Tools (179+)',
+      zh: '开放教育资源与数字创作工具库 (179+)',
+    }),
+    description: tx({
+      vi: 'Danh bạ 179 công cụ mã nguồn mở, kho học liệu mở (OER), mô phỏng tương tác, công cụ AI và kho media miễn phí phục vụ giảng dạy, nghiên cứu và học tập.',
+      en: 'Curated directory of 179 open-source tools, OER repositories, simulations, AI content creation tools, and free media libraries for educators and learners.',
+      zh: '精选 179 个开源教学工具、开放教育资源库 (OER)、交互仿真实验室、AI 创作工具与免费媒体素材库。',
+    }),
     canonicalPath: '/nguon-hoc-lieu-mo/',
   });
 
@@ -89,10 +93,12 @@ export function OpenResourcesPage() {
         item.category,
         catLabel?.vi,
         catLabel?.en,
+        catLabel?.zh,
         item.notes,
         item.url,
         sheetMeta?.titleVi,
         sheetMeta?.titleEn,
+        sheetMeta?.titleZh,
       ]
         .filter(Boolean)
         .join(' ')
@@ -103,6 +109,17 @@ export function OpenResourcesPage() {
 
   const activeSheetMeta = activeSheet === 'all' ? null : sheetMap.get(activeSheet) || null;
   const hasActiveFilters = activeSheet !== 'all' || activeCategory !== 'all' || query.trim() !== '';
+
+  const getSheetTitle = (s: OpenResourceSheetMeta) =>
+    tx({ vi: s.titleVi, en: s.titleEn, zh: s.titleZh });
+
+  const getSheetSubtitle = (s: OpenResourceSheetMeta) =>
+    tx({ vi: s.subtitleVi, en: s.subtitleEn, zh: s.subtitleZh });
+
+  const getCategoryTitle = (key: string) => {
+    const label = OPEN_RESOURCE_CATEGORY_LABELS[key];
+    return label ? tx(label) : key;
+  };
 
   const handleSelectSheet = (sheetId: 'all' | OpenResourceSheetMeta['id']) => {
     setActiveSheet(sheetId);
@@ -120,7 +137,7 @@ export function OpenResourcesPage() {
       {/* Search inside sidebar */}
       <div>
         <label className="block text-[11px] font-bold uppercase tracking-wider text-ink-500 dark:text-ink-400 mb-2">
-          {isEn ? 'Search Directory' : 'Tìm kiếm nhanh'}
+          {tx({ vi: 'Tìm kiếm nhanh', en: 'Search Directory', zh: '快速搜索' })}
         </label>
         <div className="relative">
           <Search className="w-4 h-4 text-ink-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -128,9 +145,11 @@ export function OpenResourcesPage() {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder={
-              isEn ? 'Name, keyword, license...' : 'Tên công cụ, từ khóa, giấy phép...'
-            }
+            placeholder={tx({
+              vi: 'Tên công cụ, từ khóa, giấy phép...',
+              en: 'Name, keyword, license...',
+              zh: '工具名称、关键词、许可协议...',
+            })}
             className="w-full pl-9 pr-3 py-2 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-950 text-xs text-ink-900 dark:text-paper-100 placeholder:text-ink-400 focus:outline-none focus:ring-2 focus:ring-[#146EBE]/40 focus:border-[#146EBE]"
           />
         </div>
@@ -141,7 +160,7 @@ export function OpenResourcesPage() {
         <div className="flex items-center justify-between mb-2">
           <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-ink-500 dark:text-ink-400">
             <Layers className="w-3.5 h-3.5" />
-            {isEn ? 'Domains (9)' : 'Nhóm chuyên đề (9)'}
+            {tx({ vi: 'Nhóm chuyên đề (9)', en: 'Domains (9)', zh: '专题领域 (9)' })}
           </span>
           {hasActiveFilters && (
             <button
@@ -150,7 +169,7 @@ export function OpenResourcesPage() {
               className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#146EBE] dark:text-sky-400 hover:underline"
             >
               <RotateCcw className="w-3 h-3" />
-              {isEn ? 'Reset' : 'Đặt lại'}
+              {tx({ vi: 'Đặt lại', en: 'Reset', zh: '重置' })}
             </button>
           )}
         </div>
@@ -165,7 +184,9 @@ export function OpenResourcesPage() {
                 : 'text-ink-700 dark:text-ink-300 hover:bg-paper-100 dark:hover:bg-ink-800'
             }`}
           >
-            <span className="truncate">{isEn ? 'All Domains' : 'Tất cả nhóm'}</span>
+            <span className="truncate">
+              {tx({ vi: 'Tất cả nhóm', en: 'All Domains', zh: '全部领域' })}
+            </span>
             <span
               className={`px-1.5 py-0.5 rounded-md text-[10px] shrink-0 ${
                 activeSheet === 'all'
@@ -195,7 +216,7 @@ export function OpenResourcesPage() {
                     className="w-2 h-2 rounded-full shrink-0"
                     style={{ backgroundColor: sheet.accent }}
                   />
-                  <span className="truncate text-left">{isEn ? sheet.titleEn : sheet.titleVi}</span>
+                  <span className="truncate text-left">{getSheetTitle(sheet)}</span>
                 </span>
                 <span
                   className={`px-1.5 py-0.5 rounded-md text-[10px] shrink-0 ${
@@ -217,7 +238,7 @@ export function OpenResourcesPage() {
         <div className="pt-3 border-t border-paper-200 dark:border-ink-800">
           <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-ink-500 dark:text-ink-400 mb-2">
             <Filter className="w-3.5 h-3.5" />
-            <span>{isEn ? 'Categories' : 'Phân loại'}</span>
+            <span>{tx({ vi: 'Phân loại', en: 'Categories', zh: '分类筛选' })}</span>
           </div>
 
           <div className="space-y-1 max-h-72 overflow-y-auto pr-1">
@@ -230,14 +251,13 @@ export function OpenResourcesPage() {
                   : 'text-ink-600 dark:text-ink-300 hover:bg-paper-100 dark:hover:bg-ink-800'
               }`}
             >
-              <span>{isEn ? 'All Categories' : 'Tất cả phân loại'}</span>
+              <span>{tx({ vi: 'Tất cả phân loại', en: 'All Categories', zh: '全部分类' })}</span>
               <span className="text-[10px] opacity-75">
                 {activeSheet === 'all' ? sheetCounts.all : sheetCounts[activeSheet] || 0}
               </span>
             </button>
 
             {availableCategories.map(({ key, count }) => {
-              const label = OPEN_RESOURCE_CATEGORY_LABELS[key];
               const selected = activeCategory === key;
               return (
                 <button
@@ -250,9 +270,7 @@ export function OpenResourcesPage() {
                       : 'text-ink-600 dark:text-ink-300 hover:bg-paper-100 dark:hover:bg-ink-800'
                   }`}
                 >
-                  <span className="truncate text-left">
-                    {isEn ? label?.en || key : label?.vi || key}
-                  </span>
+                  <span className="truncate text-left">{getCategoryTitle(key)}</span>
                   <span className="text-[10px] opacity-75 shrink-0">{count}</span>
                 </button>
               );
@@ -273,15 +291,19 @@ export function OpenResourcesPage() {
             className="flex flex-wrap items-center gap-2 text-xs text-ink-500 dark:text-ink-400 mb-3"
           >
             <Link to="/" className="hover:text-[#146EBE] transition-colors">
-              {isEn ? 'Home' : 'Trang chủ'}
+              {tx({ vi: 'Trang chủ', en: 'Home', zh: '首页' })}
             </Link>
             <span>/</span>
             <Link to="/thu-vien-sach/" className="hover:text-[#146EBE] transition-colors">
-              {isEn ? 'Library' : 'Thư viện'}
+              {tx({ vi: 'Thư viện', en: 'Library', zh: '图书馆' })}
             </Link>
             <span>/</span>
             <span className="font-semibold text-ink-800 dark:text-paper-200">
-              {isEn ? 'Open Educational Resources' : 'Nguồn Học liệu Mở'}
+              {tx({
+                vi: 'Nguồn Học liệu Mở',
+                en: 'Open Educational Resources',
+                zh: '开放教育资源',
+              })}
             </span>
           </nav>
 
@@ -290,20 +312,26 @@ export function OpenResourcesPage() {
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#146EBE]/10 text-[#146EBE] dark:bg-sky-500/15 dark:text-sky-300 text-xs font-semibold mb-2.5">
                 <Compass className="w-3.5 h-3.5" />
                 <span>
-                  {isEn
-                    ? 'VNEconomics Open Knowledge Directory'
-                    : 'Danh bạ Tri thức & Công cụ Mở VNEconomics'}
+                  {tx({
+                    vi: 'Danh bạ Tri thức & Công cụ Mở VNEconomics',
+                    en: 'VNEconomics Open Knowledge Directory',
+                    zh: 'VNEconomics 开放知识与工具目录',
+                  })}
                 </span>
               </div>
               <h1 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-ink-950 dark:text-paper-50">
-                {isEn
-                  ? 'Open Educational Material & Creation Tools'
-                  : 'Nguồn Học liệu Mở & Công cụ Sáng tạo Nội dung Số'}
+                {tx({
+                  vi: 'Nguồn Học liệu Mở & Công cụ Sáng tạo Nội dung Số',
+                  en: 'Open Educational Material & Creation Tools',
+                  zh: '开放教育资源与数字内容创作工具',
+                })}
               </h1>
               <p className="mt-2 text-sm text-ink-600 dark:text-ink-300 leading-relaxed">
-                {isEn
-                  ? 'A curated index of 179 open-source authoring tools, OER libraries, interactive simulations, AI creation assistants, and free media repositories for educators, researchers, and digital creators.'
-                  : 'Hệ thống 179 công cụ mã nguồn mở, kho học liệu mở (OER), trình mô phỏng tương tác, công cụ AI sáng tạo học liệu và nguồn media miễn phí bản quyền phục vụ giảng viên, nhà nghiên cứu và người học.'}
+                {tx({
+                  vi: 'Hệ thống 179 công cụ mã nguồn mở, kho học liệu mở (OER), trình mô phỏng tương tác, công cụ AI sáng tạo học liệu và nguồn media miễn phí bản quyền phục vụ giảng viên, nhà nghiên cứu và người học.',
+                  en: 'A curated index of 179 open-source authoring tools, OER libraries, interactive simulations, AI creation assistants, and free media repositories for educators, researchers, and digital creators.',
+                  zh: '系统整理 179 个开源创作工具、开放教育资源库 (OER)、交互仿真实验室、AI 教学辅助工具及免版税媒体素材库，服务教师、研究者与学习者。',
+                })}
               </p>
             </div>
 
@@ -314,7 +342,7 @@ export function OpenResourcesPage() {
                   {OPEN_RESOURCE_ITEMS.length}
                 </div>
                 <div className="text-[11px] font-medium text-ink-500 dark:text-ink-400">
-                  {isEn ? 'Resources' : 'Nguồn & Công cụ'}
+                  {tx({ vi: 'Nguồn & Công cụ', en: 'Resources', zh: '资源与工具' })}
                 </div>
               </div>
               <div className="rounded-xl border border-paper-300 dark:border-ink-800 bg-paper-50/90 dark:bg-ink-900/80 px-4 py-2.5 text-center">
@@ -322,7 +350,7 @@ export function OpenResourcesPage() {
                   {OPEN_RESOURCE_SHEETS.length}
                 </div>
                 <div className="text-[11px] font-medium text-ink-500 dark:text-ink-400">
-                  {isEn ? 'Domains' : 'Nhóm chuyên đề'}
+                  {tx({ vi: 'Nhóm chuyên đề', en: 'Domains', zh: '专题领域' })}
                 </div>
               </div>
               <div className="rounded-xl border border-paper-300 dark:border-ink-800 bg-paper-50/90 dark:bg-ink-900/80 px-4 py-2.5 text-center">
@@ -330,7 +358,7 @@ export function OpenResourcesPage() {
                   {Object.keys(OPEN_RESOURCE_CATEGORY_LABELS).length}
                 </div>
                 <div className="text-[11px] font-medium text-ink-500 dark:text-ink-400">
-                  {isEn ? 'Categories' : 'Phân loại'}
+                  {tx({ vi: 'Phân loại', en: 'Categories', zh: '工具分类' })}
                 </div>
               </div>
             </div>
@@ -348,10 +376,10 @@ export function OpenResourcesPage() {
             className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-paper-300 dark:border-ink-700 bg-white dark:bg-ink-900 text-xs font-semibold"
           >
             <SlidersHorizontal className="w-4 h-4 text-[#146EBE]" />
-            <span>{isEn ? 'Filters & Domains' : 'Bộ lọc & Chuyên đề'}</span>
-            {hasActiveFilters && (
-              <span className="w-2 h-2 rounded-full bg-[#146EBE]" />
-            )}
+            <span>
+              {tx({ vi: 'Bộ lọc & Chuyên đề', en: 'Filters & Domains', zh: '筛选与专题' })}
+            </span>
+            {hasActiveFilters && <span className="w-2 h-2 rounded-full bg-[#146EBE]" />}
           </button>
           <span className="text-xs text-ink-600 dark:text-ink-300">
             <strong className="text-ink-950 dark:text-paper-50">{filteredItems.length}</strong> /{' '}
@@ -377,12 +405,12 @@ export function OpenResourcesPage() {
             <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
               <div className="flex flex-wrap items-center gap-2 text-xs text-ink-600 dark:text-ink-300">
                 <span>
-                  {isEn ? 'Showing' : 'Đang hiển thị'}{' '}
+                  {tx({ vi: 'Đang hiển thị', en: 'Showing', zh: '当前显示' })}{' '}
                   <strong className="text-ink-950 dark:text-paper-50">
                     {filteredItems.length}
                   </strong>{' '}
                   / {OPEN_RESOURCE_ITEMS.length}{' '}
-                  {isEn ? 'resources' : 'nguồn học liệu'}
+                  {tx({ vi: 'nguồn học liệu', en: 'resources', zh: '项资源' })}
                 </span>
 
                 {activeSheetMeta && (
@@ -391,7 +419,7 @@ export function OpenResourcesPage() {
                     onClick={() => handleSelectSheet('all')}
                     className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-paper-200 dark:bg-ink-800 text-ink-800 dark:text-paper-200 font-medium hover:bg-paper-300 dark:hover:bg-ink-700"
                   >
-                    <span>{isEn ? activeSheetMeta.titleEn : activeSheetMeta.titleVi}</span>
+                    <span>{getSheetTitle(activeSheetMeta)}</span>
                     <X className="w-3 h-3" />
                   </button>
                 )}
@@ -402,11 +430,7 @@ export function OpenResourcesPage() {
                     onClick={() => setActiveCategory('all')}
                     className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#146EBE]/12 text-[#146EBE] dark:bg-sky-500/20 dark:text-sky-300 font-medium"
                   >
-                    <span>
-                      {isEn
-                        ? OPEN_RESOURCE_CATEGORY_LABELS[activeCategory]?.en || activeCategory
-                        : OPEN_RESOURCE_CATEGORY_LABELS[activeCategory]?.vi || activeCategory}
-                    </span>
+                    <span>{getCategoryTitle(activeCategory)}</span>
                     <X className="w-3 h-3" />
                   </button>
                 )}
@@ -430,7 +454,7 @@ export function OpenResourcesPage() {
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 bg-white dark:bg-ink-900 hover:bg-paper-100 dark:hover:bg-ink-800 text-xs font-medium transition-colors"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
-                  <span>{isEn ? 'Reset all' : 'Xóa bộ lọc'}</span>
+                  <span>{tx({ vi: 'Xóa bộ lọc', en: 'Reset all', zh: '清除筛选' })}</span>
                 </button>
               )}
             </div>
@@ -447,10 +471,10 @@ export function OpenResourcesPage() {
                 />
                 <div className="text-xs sm:text-sm">
                   <div className="font-semibold text-ink-900 dark:text-paper-100">
-                    {isEn ? activeSheetMeta.titleEn : activeSheetMeta.titleVi}
+                    {getSheetTitle(activeSheetMeta)}
                   </div>
                   <p className="text-ink-600 dark:text-ink-300 mt-0.5">
-                    {isEn ? activeSheetMeta.subtitleEn : activeSheetMeta.subtitleVi}
+                    {getSheetSubtitle(activeSheetMeta)}
                   </p>
                 </div>
               </div>
@@ -460,9 +484,11 @@ export function OpenResourcesPage() {
             {filteredItems.length === 0 ? (
               <div className="rounded-2xl border border-dashed border-paper-300 dark:border-ink-700 bg-white/60 dark:bg-ink-900/40 p-10 text-center">
                 <p className="text-sm font-medium text-ink-700 dark:text-ink-300">
-                  {isEn
-                    ? 'No matching tools or resources found for your current filter.'
-                    : 'Không tìm thấy công cụ hoặc học liệu nào khớp với bộ lọc hiện tại.'}
+                  {tx({
+                    vi: 'Không tìm thấy công cụ hoặc học liệu nào khớp với bộ lọc hiện tại.',
+                    en: 'No matching tools or resources found for your current filter.',
+                    zh: '未找到符合当前筛选条件的工具或资源。',
+                  })}
                 </p>
                 <button
                   type="button"
@@ -470,14 +496,19 @@ export function OpenResourcesPage() {
                   className="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#146EBE] text-white text-xs font-semibold hover:bg-[#115ca0] transition-colors"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
-                  <span>{isEn ? 'Show all 179 resources' : 'Hiển thị toàn bộ 179 nguồn'}</span>
+                  <span>
+                    {tx({
+                      vi: 'Hiển thị toàn bộ 179 nguồn',
+                      en: 'Show all 179 resources',
+                      zh: '显示全部 179 项资源',
+                    })}
+                  </span>
                 </button>
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4">
                 {filteredItems.map((item) => {
                   const sheet = sheetMap.get(item.sheetId);
-                  const catLabel = OPEN_RESOURCE_CATEGORY_LABELS[item.category];
                   const isCreateTool = item.notes.startsWith('Create:');
                   return (
                     <article
@@ -491,9 +522,7 @@ export function OpenResourcesPage() {
                               className="w-1.5 h-1.5 rounded-full shrink-0"
                               style={{ backgroundColor: sheet?.accent || '#146EBE' }}
                             />
-                            <span className="truncate">
-                              {isEn ? sheet?.titleEn : sheet?.titleVi}
-                            </span>
+                            <span className="truncate">{sheet ? getSheetTitle(sheet) : ''}</span>
                           </span>
                           <span className="text-[11px] font-mono text-ink-400 shrink-0">
                             #{item.order}
@@ -515,13 +544,17 @@ export function OpenResourcesPage() {
                         <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
                           {item.category && (
                             <span className="inline-block text-[11px] font-medium px-2 py-0.5 rounded-md bg-[#146EBE]/8 text-[#146EBE] dark:bg-sky-500/15 dark:text-sky-300">
-                              {isEn ? catLabel?.en || item.category : catLabel?.vi || item.category}
+                              {getCategoryTitle(item.category)}
                             </span>
                           )}
                           {isCreateTool && (
                             <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
                               <Sparkles className="w-3 h-3" />
-                              {isEn ? 'Authoring Tool' : 'Tạo mô phỏng'}
+                              {tx({
+                                vi: 'Tạo mô phỏng',
+                                en: 'Authoring Tool',
+                                zh: '仿真创作工具',
+                              })}
                             </span>
                           )}
                         </div>
@@ -543,7 +576,7 @@ export function OpenResourcesPage() {
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1 text-xs font-semibold text-[#146EBE] dark:text-sky-400 hover:underline shrink-0"
                         >
-                          <span>{isEn ? 'Visit' : 'Truy cập'}</span>
+                          <span>{tx({ vi: 'Truy cập', en: 'Visit', zh: '访问' })}</span>
                           <ExternalLink className="w-3 h-3" />
                         </a>
                       </div>
@@ -559,14 +592,18 @@ export function OpenResourcesPage() {
                 <BookOpen className="w-5 h-5 text-[#146EBE] shrink-0 mt-0.5" />
                 <div>
                   <h3 className="text-sm font-bold text-ink-950 dark:text-paper-50">
-                    {isEn
-                      ? 'Explore more in VNEconomics Library'
-                      : 'Khám phá thêm trong Thư viện VNEconomics'}
+                    {tx({
+                      vi: 'Khám phá thêm trong Thư viện VNEconomics',
+                      en: 'Explore more in VNEconomics Library',
+                      zh: '探索 VNEconomics 图书馆更多资源',
+                    })}
                   </h3>
                   <p className="text-xs text-ink-600 dark:text-ink-300 mt-0.5">
-                    {isEn
-                      ? 'Browse curated economics & AI books, public NFT bookshelves, and specialized AI Skills.'
-                      : 'Xem thêm tủ sách Kinh tế số & AI, Tủ sách Công cộng NFT và Sàn AI Skills chuyên sâu.'}
+                    {tx({
+                      vi: 'Xem thêm tủ sách Kinh tế số & AI, Tủ sách Công cộng NFT và Sàn AI Skills chuyên sâu.',
+                      en: 'Browse curated economics & AI books, public NFT bookshelves, and specialized AI Skills.',
+                      zh: '浏览数字经济与 AI 精选图书、公共 NFT 书架以及专业 AI Skills 市场。',
+                    })}
                   </p>
                 </div>
               </div>
@@ -575,13 +612,13 @@ export function OpenResourcesPage() {
                   to="/thu-vien-sach/"
                   className="px-3.5 py-2 rounded-xl bg-[#146EBE] text-white text-xs font-semibold hover:bg-[#115ca0] transition-colors"
                 >
-                  {isEn ? 'Digital Book Library' : 'Thư viện Sách'}
+                  {tx({ vi: 'Thư viện Sách', en: 'Digital Book Library', zh: '数字图书库' })}
                 </Link>
                 <Link
                   to="/ai-skills/"
                   className="px-3.5 py-2 rounded-xl border border-paper-300 dark:border-ink-700 text-xs font-semibold hover:bg-paper-100 dark:hover:bg-ink-800 transition-colors"
                 >
-                  {isEn ? 'AI Skills' : 'Sàn AI Skills'}
+                  {tx({ vi: 'Sàn AI Skills', en: 'AI Skills', zh: 'AI Skills 市场' })}
                 </Link>
               </div>
             </section>

@@ -12,8 +12,10 @@ export interface OpenResourceSheetMeta {
   sheetName: string;
   titleVi: string;
   titleEn: string;
+  titleZh: string;
   subtitleVi: string;
   subtitleEn: string;
+  subtitleZh: string;
   accent: string;
 }
 
@@ -33,8 +35,10 @@ export const OPEN_RESOURCE_SHEETS: OpenResourceSheetMeta[] = [
     "sheetName": "Text & Ebooks",
     "titleVi": "Văn bản & Ebook",
     "titleEn": "Text & Ebooks",
+    "titleZh": "文本与电子书",
     "subtitleVi": "Công cụ mã nguồn mở soạn thảo văn bản, giáo trình và xuất bản sách điện tử.",
     "subtitleEn": "Open-source tools for text authoring, courseware, and ebook publishing.",
+    "subtitleZh": "用于文本编写、课件制作与电子书出版的开源工具。",
     "accent": "#146EBE"
   },
   {
@@ -42,8 +46,10 @@ export const OPEN_RESOURCE_SHEETS: OpenResourceSheetMeta[] = [
     "sheetName": "Images & Infographics",
     "titleVi": "Hình ảnh & Infographic",
     "titleEn": "Images & Infographics",
+    "titleZh": "图像与信息图",
     "subtitleVi": "Công cụ thiết kế đồ họa, sơ đồ tư duy và trực quan hóa dữ liệu.",
     "subtitleEn": "Open-source tools for graphics, concept maps, and infographics.",
+    "subtitleZh": "用于图形设计、思维导图与数据可视化的开源工具。",
     "accent": "#0EA5E9"
   },
   {
@@ -51,8 +57,10 @@ export const OPEN_RESOURCE_SHEETS: OpenResourceSheetMeta[] = [
     "sheetName": "Audio & Podcasts",
     "titleVi": "Âm thanh & Podcast",
     "titleEn": "Audio & Podcasts",
+    "titleZh": "音频与播客",
     "subtitleVi": "Phần mềm thu âm, xử lý âm thanh, chuyển văn bản thành giọng nói và bóc băng.",
     "subtitleEn": "Open-source tools for audio editing, podcasting, TTS, and transcription.",
+    "subtitleZh": "用于录音、音频处理、语音合成与转录的开源软件。",
     "accent": "#8B5CF6"
   },
   {
@@ -60,8 +68,10 @@ export const OPEN_RESOURCE_SHEETS: OpenResourceSheetMeta[] = [
     "sheetName": "Video & Animation",
     "titleVi": "Video & Hoạt họa",
     "titleEn": "Video & Animation",
+    "titleZh": "视频与动画",
     "subtitleVi": "Công cụ dựng phim, quay màn hình, hoạt hình 2D/3D và lưu trữ video mở.",
     "subtitleEn": "Open-source tools for video editing, screen recording, animation, and hosting.",
+    "subtitleZh": "用于视频剪辑、屏幕录制、2D/3D动画与开源视频托管的工具。",
     "accent": "#EC4899"
   },
   {
@@ -69,8 +79,10 @@ export const OPEN_RESOURCE_SHEETS: OpenResourceSheetMeta[] = [
     "sheetName": "Interactive Exercises",
     "titleVi": "Bài tập Tương tác",
     "titleEn": "Interactive Exercises",
+    "titleZh": "互动练习",
     "subtitleVi": "Công cụ tạo câu hỏi trắc nghiệm, bài giảng tương tác H5P và trò chơi hóa học tập.",
     "subtitleEn": "Open-source tools for interactive exercises, H5P, quizzes, and gamification.",
+    "subtitleZh": "用于创建测验、H5P 互动课件与游戏化学习的开源工具。",
     "accent": "#F59E0B"
   },
   {
@@ -78,8 +90,10 @@ export const OPEN_RESOURCE_SHEETS: OpenResourceSheetMeta[] = [
     "sheetName": "Simulations",
     "titleVi": "Mô phỏng & Phòng thí nghiệm ảo",
     "titleEn": "Simulations & Virtual Labs",
+    "titleZh": "仿真与虚拟实验室",
     "subtitleVi": "Thư viện mô phỏng khoa học, kinh tế - tài chính và công cụ tự xây dựng mô phỏng.",
     "subtitleEn": "Interactive science/data simulations and tools for building your own virtual labs.",
+    "subtitleZh": "科学、经济与数据交互仿真库及自建虚拟实验工具。",
     "accent": "#10B981"
   },
   {
@@ -87,8 +101,10 @@ export const OPEN_RESOURCE_SHEETS: OpenResourceSheetMeta[] = [
     "sheetName": "AI Content Creation",
     "titleVi": "AI Sáng tạo Học liệu",
     "titleEn": "AI Content Creation",
+    "titleZh": "AI 教学内容创作",
     "subtitleVi": "Các công cụ AI hỗ trợ biên soạn bài giảng, hình ảnh, âm thanh và video đa phương thức (lưu ý gói miễn phí/trả phí có thể thay đổi).",
     "subtitleEn": "AI tools for creating multimodal learning material (most are proprietary; plans and limits change often).",
+    "subtitleZh": "用于多模态教学内容创作的 AI 工具（多数非开源，免费额度与套餐规则可能随时调整）。",
     "accent": "#6366F1"
   },
   {
@@ -96,8 +112,10 @@ export const OPEN_RESOURCE_SHEETS: OpenResourceSheetMeta[] = [
     "sheetName": "OER Repositories",
     "titleVi": "Kho Học liệu Mở (OER)",
     "titleEn": "OER Repositories",
+    "titleZh": "开放教育资源库 (OER)",
     "subtitleVi": "Thư viện giáo trình mở, khóa học đại học miễn phí và kho tài nguyên giảng dạy toàn cầu (kiểm tra giấy phép trước khi tái sử dụng).",
     "subtitleEn": "Libraries and repositories of Open Educational Resources (check the license of each resource before reuse).",
+    "subtitleZh": "全球开放教材、免费大学课程与教学资源库（复用前请核对各资源的许可协议）。",
     "accent": "#0F766E"
   },
   {
@@ -105,80 +123,99 @@ export const OPEN_RESOURCE_SHEETS: OpenResourceSheetMeta[] = [
     "sheetName": "Free Media",
     "titleVi": "Kho Media Miễn phí",
     "titleEn": "Free Media",
+    "titleZh": "免费媒体素材库",
     "subtitleVi": "Nguồn ảnh, vector, biểu tượng, âm thanh và video miễn phí bản quyền hoặc Creative Commons (kiểm tra điều khoản ghi nguồn/thương mại).",
     "subtitleEn": "Free images, vectors, sounds, music, and footage (check attribution and commercial-use terms).",
+    "subtitleZh": "免版税或知识共享 (Creative Commons) 的图片、矢量图、音效与视频素材（请核对署名及商用条款）。",
     "accent": "#D97706"
   }
 ];
 
-export const OPEN_RESOURCE_CATEGORY_LABELS: Record<string, { vi: string; en: string }> = {
+export const OPEN_RESOURCE_CATEGORY_LABELS: Record<string, { vi: string; en: string; zh: string }> = {
   "Ebooks & stories": {
     "vi": "Ebook & Truyện số",
-    "en": "Ebooks & stories"
+    "en": "Ebooks & stories",
+    "zh": "电子书与数字读物"
   },
   "Course authoring": {
     "vi": "Biên soạn giáo trình",
-    "en": "Course authoring"
+    "en": "Course authoring",
+    "zh": "课程与教材编写"
   },
   "Text & writing": {
     "vi": "Văn bản & Viết lách",
-    "en": "Text & writing"
+    "en": "Text & writing",
+    "zh": "文本与写作"
   },
   "Graphics & design": {
     "vi": "Đồ họa & Thiết kế",
-    "en": "Graphics & design"
+    "en": "Graphics & design",
+    "zh": "图形与设计"
   },
   "Infographics & posters": {
     "vi": "Infographic & Poster",
-    "en": "Infographics & posters"
+    "en": "Infographics & posters",
+    "zh": "信息图与海报"
   },
   "Concept maps": {
     "vi": "Sơ đồ tư duy",
-    "en": "Concept maps"
+    "en": "Concept maps",
+    "zh": "思维导图"
   },
   "AI tools": {
     "vi": "Công cụ AI",
-    "en": "AI tools"
+    "en": "AI tools",
+    "zh": "AI 工具"
   },
   "Audio & podcasts": {
     "vi": "Âm thanh & Podcast",
-    "en": "Audio & podcasts"
+    "en": "Audio & podcasts",
+    "zh": "音频与播客"
   },
   "Video & animation": {
     "vi": "Video & Hoạt họa",
-    "en": "Video & animation"
+    "en": "Video & animation",
+    "zh": "视频与动画"
   },
   "Interactive content (e.g. H5P)": {
     "vi": "Nội dung tương tác (H5P)",
-    "en": "Interactive content (e.g. H5P)"
+    "en": "Interactive content (e.g. H5P)",
+    "zh": "互动内容 (H5P)"
   },
   "Quizzes & assessment": {
     "vi": "Trắc nghiệm & Đánh giá",
-    "en": "Quizzes & assessment"
+    "en": "Quizzes & assessment",
+    "zh": "测验与评估"
   },
   "Gamification": {
     "vi": "Trò chơi hóa (Gamification)",
-    "en": "Gamification"
+    "en": "Gamification",
+    "zh": "游戏化学习"
   },
   "Programming": {
     "vi": "Lập trình giáo dục",
-    "en": "Programming"
+    "en": "Programming",
+    "zh": "教育编程"
   },
   "Simulations & virtual labs": {
     "vi": "Mô phỏng & Lab ảo",
-    "en": "Simulations & virtual labs"
+    "en": "Simulations & virtual labs",
+    "zh": "仿真与虚拟实验"
   },
   "Presentations": {
     "vi": "Trình chiếu & Slide",
-    "en": "Presentations"
+    "en": "Presentations",
+    "zh": "演示与幻灯片"
   },
   "OER repositories": {
     "vi": "Kho học liệu mở (OER)",
-    "en": "OER repositories"
+    "en": "OER repositories",
+    "zh": "开放教育资源库 (OER)"
   },
   "Free media (images, sounds, video)": {
     "vi": "Media miễn phí",
-    "en": "Free media (images, sounds, video)"
+    "en": "Free media (images, sounds, video)",
+    "zh": "免费媒体素材"
   }
 };
 
