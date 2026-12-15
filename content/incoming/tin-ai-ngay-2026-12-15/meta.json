@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-ai-ngay-2026-12-15",
+  "pillar_slug": "tin-tri-tue-nhan-tao",
+  "published_at": "2026-12-15T09:12:48+07:00",
+  "reading_minutes": 4,
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-15",
+    "period_range": {
+      "from": "2026-12-15",
+      "to": "2026-12-15"
+    },
+    "focus_tags": [
+      "ai-agent-tu-dong-hoa",
+      "mo-hinh-nen-tang",
+      "ai-doanh-nghiep-ung-dung"
+    ],
+    "kpi_strip": [
+      {
+        "value": "≈2",
+        "label": {
+          "vi": "Skydive trên OSWorld (phút mỗi tác vụ)",
+          "en": "Skydive on OSWorld (minutes per task)",
+          "zh": "Skydive每项测试耗时（分钟）"
+        },
+        "trend": "neutral"
+      },
+      {
+        "value": "6",
+        "label": {
+          "vi": "Số ảnh tham chiếu tối đa của Seed3D",
+          "en": "Maximum Seed3D reference images",
+          "zh": "Seed3D参考图数量上限"
+        },
+        "trend": "neutral"
+      },
+      {
+        "value": "1,000",
+        "label": {
+          "vi": "Số startup ElevenLabs dự kiến hỗ trợ",
+          "en": "Startups targeted for ElevenLabs support",
+          "zh": "ElevenLabs计划支持的初创企业数"
+        },
+        "trend": "neutral"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "skydive-osworld",
+      "type": "bar",
+      "title": {
+        "vi": "Thời gian hoàn thành một tác vụ trên OSWorld 2.1",
+        "en": "Time to complete a task on OSWorld 2.1",
+        "zh": "完成一项OSWorld 2.1任务所需时间"
+      },
+      "subtitle": {
+        "vi": "Số liệu xấp xỉ do OpenAI công bố, cùng dùng GPT-6.1 Terra",
+        "en": "Approximate figures reported by OpenAI using GPT-6.1 Terra in both tests",
+        "zh": "OpenAI公布的近似值，两项测试均使用GPT-6.1 Terra"
+      },
+      "unit": {
+        "vi": "Phút mỗi tác vụ",
+        "en": "Minutes per task",
+        "zh": "分钟每项任务"
+      },
+      "source": {
+        "vi": "OpenAI, giới thiệu Skydive ngày 14/12/2026",
+        "en": "OpenAI, Meet Skydive, December 14, 2026",
+        "zh": "OpenAI于2026年12月14日发布的Skydive介绍"
+      },
+      "as_of": "2026-12-14",
+      "x_labels": {
+        "vi": [
+          "ChatGPT trước đây",
+          "Skydive"
+        ],
+        "en": [
+          "Previous ChatGPT computer use",
+          "Skydive"
+        ],
+        "zh": [
+          "原有电脑操作功能",
+          "Skydive新功能"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Thời gian xử lý",
+            "en": "Task duration",
+            "zh": "任务耗时"
+          },
+          "values": [
+            11,
+            2
+          ]
+        }
+      ]
+    }
+  ],
+  "title": {
+    "vi": "Bản tin AI 15/12/2026: OpenAI đưa tính năng điều khiển máy Mac bằng giọng nói vào ChatGPT",
+    "en": "AI News December 15, 2026: OpenAI Brings Voice Control of Mac Apps to ChatGPT",
+    "zh": "2026年12月15日AI晨报：OpenAI让ChatGPT用户通过语音操作Mac应用"
+  },
+  "excerpt": {
+    "vi": "OpenAI triển khai Skydive trên Mac, ByteDance ra mắt Seed3D 3.0 và ElevenLabs dự kiến hỗ trợ 1.000 doanh nghiệp khởi nghiệp tại Ấn Độ.",
+    "en": "OpenAI rolls out Skydive on Mac, ByteDance introduces Seed3D 3.0 and ElevenLabs plans to support 1,000 startups in India.",
+    "zh": "OpenAI在Mac上推出Skydive，字节跳动发布支持多角度参考图的Seed3D 3.0，ElevenLabs计划支持印度1000家初创企业。"
+  },
+  "tldr": {
+    "vi": "Trong thử nghiệm của OpenAI, Skydive rút thời gian xử lý mỗi tác vụ từ khoảng 11 phút xuống 2 phút. Seed3D 3.0 nhận tối đa sáu ảnh để dựng vật thể.",
+    "en": "OpenAI reports that Skydive reduced time per task from about 11 minutes to 2 minutes. Seed3D 3.0 accepts up to six images to build an object.",
+    "zh": "OpenAI测试显示，Skydive将每项任务的耗时从约11分钟缩短至约2分钟。Seed3D 3.0最多可用六张参考图生成三维物体。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Bản tin AI 15/12/2026: ChatGPT điều khiển máy Mac bằng giọng nói",
+      "en": "AI News December 15, 2026: ChatGPT Voice Control for Mac",
+      "zh": "2026年12月15日AI快讯：ChatGPT支持语音操作Mac"
+    },
+    "description": {
+      "vi": "OpenAI triển khai Skydive trên Mac, ByteDance ra mắt Seed3D 3.0 và ElevenLabs dự kiến hỗ trợ 1.000 doanh nghiệp khởi nghiệp tại Ấn Độ.",
+      "en": "OpenAI rolls out Skydive on Mac, ByteDance introduces Seed3D 3.0 and ElevenLabs plans to support 1,000 startups in India.",
+      "zh": "OpenAI在Mac上推出Skydive，字节跳动发布支持多角度参考图的Seed3D 3.0，ElevenLabs计划支持印度1000家初创企业。"
+    }
+  },
+  "featured_image": {
+    "file": "tin-ai-ngay-2026-12-15-skydive-giong-noi.webp",
+    "alt": {
+      "vi": "Màn hình máy tính với sóng âm và con trỏ chuột trên nền xanh đậm.",
+      "en": "Desktop monitor with a sound wave and a mouse pointer against dark blue.",
+      "zh": "深蓝背景上的电脑显示器、声波与鼠标指针。"
+    },
+    "caption": {
+      "vi": "VNEconomics minh họa điều khiển máy tính bằng giọng nói.",
+      "en": "Voice control illustration by VNEconomics.",
+      "zh": "VNEconomics绘制的语音控制电脑示意图。"
+    }
+  },
+  "images": [],
+  "citations": {
+    "vi": [
+      {
+        "publisher": "OpenAI",
+        "url": "https://openai.com/index/meet-skydive/",
+        "title": "OpenAI giới thiệu Skydive",
+        "published_at": "2026-12-14",
+        "accessed_at": "2026-12-15"
+      },
+      {
+        "publisher": "ByteDance Seed",
+        "url": "https://seed.bytedance.com/zh/blog/introducing-seed3d-3-0-finer-detail-more-control",
+        "title": "ByteDance ra mắt Seed3D 3.0",
+        "published_at": "2026-12-14",
+        "accessed_at": "2026-12-15"
+      },
+      {
+        "publisher": "ElevenLabs",
+        "url": "https://elevenlabs.io/blog/elevenlabs-bengaluru-office-karnataka-mou",
+        "title": "ElevenLabs mở văn phòng tại Bengaluru và ký thỏa thuận với Karnataka",
+        "published_at": "2026-12-14",
+        "accessed_at": "2026-12-15"
+      }
+    ],
+    "en": [
+      {
+        "publisher": "OpenAI",
+        "url": "https://openai.com/index/meet-skydive/",
+        "title": "Meet Skydive",
+        "published_at": "2026-12-14",
+        "accessed_at": "2026-12-15"
+      },
+      {
+        "publisher": "ByteDance Seed",
+        "url": "https://seed.bytedance.com/zh/blog/introducing-seed3d-3-0-finer-detail-more-control",
+        "title": "Introducing Seed3D 3.0",
+        "published_at": "2026-12-14",
+        "accessed_at": "2026-12-15"
+      },
+      {
+        "publisher": "ElevenLabs",
+        "url": "https://elevenlabs.io/blog/elevenlabs-bengaluru-office-karnataka-mou",
+        "title": "ElevenLabs opens office in Bengaluru and signs second MOU with Karnataka",
+        "published_at": "2026-12-14",
+        "accessed_at": "2026-12-15"
+      }
+    ],
+    "zh": [
+      {
+        "publisher": "OpenAI",
+        "url": "https://openai.com/index/meet-skydive/",
+        "title": "Skydive产品介绍",
+        "published_at": "2026-12-14",
+        "accessed_at": "2026-12-15"
+      },
+      {
+        "publisher": "ByteDance Seed",
+        "url": "https://seed.bytedance.com/zh/blog/introducing-seed3d-3-0-finer-detail-more-control",
+        "title": "Seed3D 3.0正式发布",
+        "published_at": "2026-12-14",
+        "accessed_at": "2026-12-15"
+      },
+      {
+        "publisher": "ElevenLabs",
+        "url": "https://elevenlabs.io/blog/elevenlabs-bengaluru-office-karnataka-mou",
+        "title": "ElevenLabs在班加罗尔开设办公室并与卡纳塔克邦签约",
+        "published_at": "2026-12-14",
+        "accessed_at": "2026-12-15"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Con số khoảng 2 phút trong thử nghiệm Skydive của OpenAI chỉ điều gì?",
+      "options": [
+        "Thời gian phản hồi một cú nhấp",
+        "Thời gian hoàn thành một tác vụ OSWorld 2.1",
+        "Thời lượng ghi âm tối đa",
+        "Thời gian tạo một mô hình 3D"
+      ],
+      "correctIndex": 1,
+      "explanation": "OpenAI đo thời gian hoàn thành cả tác vụ trên OSWorld 2.1. Cả hai phiên bản cùng dùng GPT-6.1 Terra.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "What does the roughly two-minute figure in the Skydive test measure?",
+      "options": [
+        "Response time for a click",
+        "Time to finish one OSWorld 2.1 task",
+        "Maximum recording length",
+        "Time to generate a 3D model"
+      ],
+      "correctIndex": 1,
+      "explanation": "OpenAI measured the full task duration on OSWorld 2.1 with GPT-6.1 Terra in both versions.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "OpenAI测试中约两分钟指的是什么？",
+      "options": [
+        "一次点击的反应时间",
+        "完成一项OSWorld 2.1任务的时间",
+        "最长录音时间",
+        "生成三维模型的时间"
+      ],
+      "correctIndex": 1,
+      "explanation": "OpenAI测量的是完成整项任务的时间，两种方式均使用GPT-6.1 Terra。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}
