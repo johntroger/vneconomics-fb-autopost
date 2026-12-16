@@ -1,0 +1,258 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-ai-ngay-2026-12-16",
+  "pillar_slug": "tin-tri-tue-nhan-tao",
+  "published_at": "2026-12-16T08:04:24+07:00",
+  "reading_minutes": 4,
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-16",
+    "period_range": {
+      "from": "2026-12-16",
+      "to": "2026-12-16"
+    },
+    "focus_tags": [
+      "ai-agent-tu-dong-hoa",
+      "mo-hinh-nen-tang",
+      "ai-ma-nguon-mo-nghien-cuu"
+    ],
+    "kpi_strip": [
+      {
+        "value": "$6.02",
+        "label": {
+          "vi": "Copilot Fusion Max mỗi lượt thử",
+          "en": "Copilot Fusion Max per attempt",
+          "zh": "Copilot Fusion Max单次尝试成本"
+        },
+        "trend": "neutral"
+      },
+      {
+        "value": "71.2%",
+        "label": {
+          "vi": "Tỷ lệ thành công của Copilot Fusion Max",
+          "en": "Copilot Fusion Max success rate",
+          "zh": "Copilot Fusion Max成功率"
+        },
+        "trend": "neutral"
+      },
+      {
+        "value": "$0.10",
+        "label": {
+          "vi": "Gemini Decision 2 mỗi triệu token đầu vào",
+          "en": "Gemini Decision 2 per million input tokens",
+          "zh": "Gemini Decision 2每百万输入词元价格"
+        },
+        "trend": "neutral"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "terminal-bench-chi-phi",
+      "type": "bar",
+      "title": {
+        "vi": "Chi phí bình quân mỗi lượt thử trên Terminal-Bench 4.1",
+        "en": "Average cost per attempt on Terminal-Bench 4.1",
+        "zh": "Terminal-Bench 4.1每次尝试的平均成本"
+      },
+      "subtitle": {
+        "vi": "330 lượt mỗi cấu hình, kể cả lượt thất bại. Opus và Kimi chạy trong Claude Code.",
+        "en": "330 attempts per configuration including failures. Opus and Kimi ran in Claude Code.",
+        "zh": "每种配置尝试330次，含失败次数。Opus与Kimi均在Claude Code中运行。"
+      },
+      "unit": {
+        "vi": "USD mỗi lượt thử",
+        "en": "USD per attempt",
+        "zh": "美元每次尝试"
+      },
+      "source": {
+        "vi": "GitHub và Microsoft AI for Good Lab, dữ liệu 19/11, công bố 15/12/2026",
+        "en": "GitHub and Microsoft AI for Good Lab, November 19 snapshot published December 15, 2026",
+        "zh": "GitHub与微软AI for Good实验室，2026年11月19日数据，12月15日公布"
+      },
+      "as_of": "2026-11-19",
+      "x_labels": {
+        "vi": [
+          "Copilot Fusion Max",
+          "Opus 5.5 Max",
+          "Kimi K3.1 Pro"
+        ],
+        "en": [
+          "Copilot Fusion Max",
+          "Opus 5.5 Max",
+          "Kimi K3.1 Pro"
+        ],
+        "zh": [
+          "Copilot Fusion Max配置",
+          "Opus 5.5 Max配置",
+          "Kimi K3.1 Pro配置"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Chi phí trung bình",
+            "en": "Average cost",
+            "zh": "平均成本"
+          },
+          "values": [
+            6.02,
+            14.3,
+            3.29
+          ]
+        }
+      ]
+    }
+  ],
+  "title": {
+    "vi": "Bản tin AI 16/12/2026: GitHub so sánh chi phí lập trình, Google ra mắt Gemini Decision 2",
+    "en": "AI News December 16, 2026: GitHub Compares Coding Costs, Google Releases Gemini Decision 2",
+    "zh": "2026年12月16日AI晨报：GitHub比较编程成本，谷歌推出Gemini Decision 2"
+  },
+  "excerpt": {
+    "vi": "GitHub công bố chi phí của ba cấu hình tác nhân lập trình. Google ra mắt Gemini Decision 2 và công bố khảo sát hơn 1.600 nhà khoa học.",
+    "en": "GitHub compares three coding agent configurations. Google launches Gemini Decision 2 and reports survey results from over 1,600 scientists.",
+    "zh": "GitHub公布三种编程智能体配置的成本。谷歌发布Gemini Decision 2，并公布对全球超过1600名科学家的调查结果。"
+  },
+  "tldr": {
+    "vi": "Copilot Fusion Max đạt 71,2% với chi phí 6,02 USD mỗi lượt trên Terminal-Bench 4.1. Gemini Decision 2 phân loại cuộc gọi trực tiếp từ âm thanh.",
+    "en": "Copilot Fusion Max scored 71.2% at $6.02 per attempt on Terminal-Bench 4.1. Gemini Decision 2 classifies calls directly from audio.",
+    "zh": "Copilot Fusion Max在Terminal-Bench 4.1上成功率为71.2%，每次尝试花费6.02美元。Gemini Decision 2可直接根据音频分流来电。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Bản tin AI 16/12/2026: Chi phí lập trình và Gemini Decision 2",
+      "en": "AI News December 16, 2026: Coding Costs and Gemini Decision 2",
+      "zh": "2026年12月16日AI快讯：编程成本与谷歌新决策模型"
+    },
+    "description": {
+      "vi": "GitHub công bố chi phí của ba cấu hình tác nhân lập trình. Google ra mắt Gemini Decision 2 và công bố khảo sát hơn 1.600 nhà khoa học.",
+      "en": "GitHub compares three coding agent configurations. Google launches Gemini Decision 2 and reports survey results from over 1,600 scientists.",
+      "zh": "GitHub公布三种编程智能体配置的成本。谷歌发布Gemini Decision 2，并公布对全球超过1600名科学家的调查结果。"
+    }
+  },
+  "featured_image": {
+    "file": "tin-ai-ngay-2026-12-16-lap-trinh-va-dien-nang.webp",
+    "alt": {
+      "vi": "Cửa sổ lập trình nối với biểu tượng tia chớp trên nền xanh đậm.",
+      "en": "A coding window connected to a lightning bolt on dark blue.",
+      "zh": "深蓝背景上的编程窗口与闪电图案相连。"
+    },
+    "caption": {
+      "vi": "VNEconomics minh họa điện năng dùng cho tác nhân lập trình.",
+      "en": "Coding agent energy use illustrated by VNEconomics.",
+      "zh": "VNEconomics绘制的编程智能体用电示意图。"
+    }
+  },
+  "images": [],
+  "citations": {
+    "vi": [
+      {
+        "publisher": "GitHub",
+        "url": "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/",
+        "title": "Điện năng tiêu thụ của Copilot Fusion trong thử nghiệm lập trình",
+        "published_at": "2026-12-15",
+        "accessed_at": "2026-12-16"
+      },
+      {
+        "publisher": "Google",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+        "title": "Google giới thiệu Gemini Decision 2",
+        "published_at": "2026-12-15",
+        "accessed_at": "2026-12-16"
+      },
+      {
+        "publisher": "Google",
+        "url": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/",
+        "title": "Các nhà khoa học sử dụng AI như thế nào",
+        "published_at": "2026-12-15",
+        "accessed_at": "2026-12-16"
+      }
+    ],
+    "en": [
+      {
+        "publisher": "GitHub",
+        "url": "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/",
+        "title": "How GitHub Copilot Fusion can save energy on coding agent tasks",
+        "published_at": "2026-12-15",
+        "accessed_at": "2026-12-16"
+      },
+      {
+        "publisher": "Google",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+        "title": "Gemini Decision 2: A frontier decision model",
+        "published_at": "2026-12-15",
+        "accessed_at": "2026-12-16"
+      },
+      {
+        "publisher": "Google",
+        "url": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/",
+        "title": "How scientists really use AI, according to new data",
+        "published_at": "2026-12-15",
+        "accessed_at": "2026-12-16"
+      }
+    ],
+    "zh": [
+      {
+        "publisher": "GitHub",
+        "url": "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/",
+        "title": "GitHub Copilot Fusion编程任务能耗分析",
+        "published_at": "2026-12-15",
+        "accessed_at": "2026-12-16"
+      },
+      {
+        "publisher": "Google",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+        "title": "谷歌发布Gemini Decision 2",
+        "published_at": "2026-12-15",
+        "accessed_at": "2026-12-16"
+      },
+      {
+        "publisher": "Google",
+        "url": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/",
+        "title": "科学家如何使用人工智能",
+        "published_at": "2026-12-15",
+        "accessed_at": "2026-12-16"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Mức 6,02 USD của Copilot Fusion Max được tính thế nào?",
+      "options": [
+        "Bình quân các lượt thành công",
+        "Bình quân cả 330 lượt thử",
+        "Giá thuê bao mỗi tháng",
+        "Tiền điện của một lượt thử"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mỗi nhiệm vụ trong số 66 nhiệm vụ được thử năm lần. GitHub tính cả những lần không đạt yêu cầu.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "How was the $6.02 cost for Copilot Fusion Max calculated?",
+      "options": [
+        "Mean across successful attempts",
+        "Mean across all 330 attempts",
+        "Monthly subscription fee",
+        "Electricity bill for one attempt"
+      ],
+      "correctIndex": 1,
+      "explanation": "GitHub counted five attempts on each of 66 tasks, including unsuccessful runs.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "Copilot Fusion Max的6.02美元是如何计算的？",
+      "options": [
+        "仅计算成功尝试的平均值",
+        "全部330次尝试的平均值",
+        "每月订阅费用",
+        "一次尝试的电费"
+      ],
+      "correctIndex": 1,
+      "explanation": "每项任务尝试五次，共66项任务，失败的尝试也计入平均成本。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}
