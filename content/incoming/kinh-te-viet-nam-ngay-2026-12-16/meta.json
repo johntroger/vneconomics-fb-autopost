@@ -1,0 +1,372 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "kinh-te-viet-nam-ngay-2026-12-16",
+  "pillar_slug": "tin-kinh-te-viet-nam",
+  "published_at": "2026-12-16T07:56:00+07:00",
+  "reading_minutes": 4,
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-16",
+    "period_range": {
+      "from": "2026-12-16",
+      "to": "2026-12-16"
+    },
+    "focus_tags": [
+      "thuong-mai-fdi",
+      "chung-khoan-bds",
+      "tien-te-ngan-hang",
+      "lam-phat-gia-ca"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "Brent chốt 15/12",
+          "en": "Brent, 15 Dec close",
+          "zh": "布伦特原油12月15日收盘"
+        },
+        "value": "83.17 USD/bbl",
+        "change": {
+          "vi": "Giảm 1,9%",
+          "en": "Down 1.9%",
+          "zh": "下跌1.9%"
+        },
+        "trend": "down"
+      },
+      {
+        "label": {
+          "vi": "Vietcombank mua USD chuyển khoản",
+          "en": "USD transfer bid at Vietcombank",
+          "zh": "越南外贸银行美元转账买入价"
+        },
+        "value": "25,860 VND"
+      },
+      {
+        "label": {
+          "vi": "VN-Index chốt 15/12",
+          "en": "VN-Index, 15 Dec close",
+          "zh": "越南VN指数12月15日收盘"
+        },
+        "value": "1,659.18",
+        "change": {
+          "vi": "Giảm 2,84 điểm",
+          "en": "Down 2.84 points",
+          "zh": "下跌2.84点"
+        },
+        "trend": "down"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "vnindex-09-15-12",
+      "type": "line",
+      "title": {
+        "vi": "VN-Index qua năm phiên đến 15/12",
+        "en": "Five VN-Index closes through 15 December",
+        "zh": "截至12月15日的五个交易日VN指数收盘走势"
+      },
+      "unit": {
+        "vi": "Điểm",
+        "en": "Points",
+        "zh": "指数点位"
+      },
+      "x_labels": {
+        "vi": [
+          "9/12",
+          "10/12",
+          "11/12",
+          "14/12",
+          "15/12"
+        ],
+        "en": [
+          "9 Dec",
+          "10 Dec",
+          "11 Dec",
+          "14 Dec",
+          "15 Dec"
+        ],
+        "zh": [
+          "12月9日",
+          "12月10日",
+          "12月11日",
+          "12月14日",
+          "12月15日"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Đóng cửa",
+            "en": "Closing level",
+            "zh": "收盘点位"
+          },
+          "values": [
+            1671.98,
+            1672.03,
+            1660.1,
+            1662.02,
+            1659.18
+          ]
+        }
+      ],
+      "source": {
+        "vi": "VNSignal, đối chiếu phiên 15/12 với VNIndex.ai",
+        "en": "VNSignal, 15 Dec checked against VNIndex.ai",
+        "zh": "VNSignal数据，12月15日与VNIndex.ai核对"
+      },
+      "as_of": "2026-12-15"
+    }
+  ],
+  "title": {
+    "vi": "Kinh tế 16/12: Dầu thô thấp nhất bốn tháng, xe tải tiết kiệm được bao nhiêu?",
+    "en": "Vietnam, 16 December: Oil hits a four-month low. What do truckers save?",
+    "zh": "越南12月16日经济晨报：原油创四个月新低，货车加油能省多少？"
+  },
+  "excerpt": {
+    "vi": "Brent chốt ở 83,17 USD/thùng. Với 200 lít dầu diesel, hai kỳ giá gần nhất ở Việt Nam chênh nhau 196.400 đồng. Cập nhật chứng khoán, vàng và USD.",
+    "en": "Brent settled at $83.17. The last two Vietnamese diesel caps differ by VND 196,400 for a 200-litre fill. Plus stocks, gold and exchange rates.",
+    "zh": "布伦特原油收于每桶83.17美元。按越南最近两期柴油零售限价计算，加油200升的价差为19.64万越南盾。附股市、黄金及美元汇率。"
+  },
+  "tldr": {
+    "vi": "Brent và WTI cùng giảm 1,9% phiên 15/12. Giá trần dầu diesel trong nước đã giảm 982 đồng/lít từ kỳ 10/12. VN-Index mất 2,84 điểm dù số mã tăng trên HOSE nhiều hơn số mã giảm.",
+    "en": "Brent and WTI both fell 1.9% on 15 December. Vietnam cut its diesel cap by VND 982 per litre on 10 December. The VN-Index lost 2.84 points despite more gainers than losers on HOSE.",
+    "zh": "12月15日布伦特和WTI原油均跌1.9%。越南已于12月10日将柴油限价每升下调982越南盾。胡志明市交易所上涨家数多于下跌家数，VN指数仍跌2.84点。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Kinh tế 16/12: Dầu thô xuống đáy bốn tháng, giá dầu ở Việt Nam",
+      "en": "Vietnam, 16 December: Oil at four-month low and local diesel costs",
+      "zh": "越南12月16日经济晨报：国际油价创四个月新低与越南柴油成本"
+    },
+    "description": {
+      "vi": "Brent chốt ở 83,17 USD/thùng. Với 200 lít dầu diesel, hai kỳ giá gần nhất ở Việt Nam chênh nhau 196.400 đồng. Cập nhật chứng khoán, vàng và USD.",
+      "en": "Brent settled at $83.17. The last two Vietnamese diesel caps differ by VND 196,400 for a 200-litre fill. Plus stocks, gold and exchange rates.",
+      "zh": "布伦特原油收于每桶83.17美元。按越南最近两期柴油零售限价计算，加油200升的价差为19.64万越南盾。附股市、黄金及美元汇率。"
+    }
+  },
+  "featured_image": {
+    "file": "kinh-te-viet-nam-ngay-2026-12-16-cover.png",
+    "alt": {
+      "vi": "Minh họa khái niệm đô thị, cầu và cảng hàng hóa cho bản tin kinh tế Việt Nam.",
+      "en": "Conceptual illustration of a city, bridge and cargo port for a Vietnam economy briefing.",
+      "zh": "越南经济简报的城市、桥梁与货运港口概念插图。"
+    },
+    "caption": {
+      "vi": "Minh họa đồ họa: VNEconomics; không mô tả một dự án thực tế và không chứa số liệu.",
+      "en": "Graphic illustration by VNEconomics; not a depiction of an actual project and contains no data.",
+      "zh": "VNEconomics绘制的概念插图，不代表实际项目，也不包含统计数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Giá vàng và tỷ giá được đọc theo chiều nào?",
+        "a": "Mua vào là doanh nghiệp hoặc ngân hàng mua từ khách hàng; bán ra là họ bán cho khách hàng. Một lượng vàng Việt Nam tương đương 37,5 gram."
+      }
+    ],
+    "en": [
+      {
+        "q": "Whose perspective do buying and selling quotes use?",
+        "a": "Buying means the dealer or bank buys from the customer; selling means it sells to the customer. One Vietnamese gold tael equals 37.5 grams."
+      }
+    ],
+    "zh": [
+      {
+        "q": "买入价和卖出价采用谁的视角？",
+        "a": "买入是商家或银行向客户买入；卖出是向客户出售。一越南两黄金等于37.5克。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "url": "https://www.vietnamplus.vn/gia-dau-giam-xuong-muc-thap-nhat-ke-tu-thang-82026-post1154855.vnp",
+        "publisher": "VietnamPlus",
+        "title": "Dầu chốt phiên 15/12",
+        "accessed_at": "2026-12-16"
+      },
+      {
+        "url": "https://moit.gov.vn/tin-tuc/thong-tin-ve-viec-dieu-hanh-gia-xang-dau-ngay-10-12-2026.html",
+        "publisher": "Bộ Công Thương",
+        "title": "Giá nhiên liệu kỳ 10/12",
+        "accessed_at": "2026-12-16"
+      },
+      {
+        "url": "https://vnsignal.vn/chi-so/vnindex/lich-su-gia",
+        "publisher": "VNSignal",
+        "title": "Lịch sử VN-Index",
+        "accessed_at": "2026-12-16"
+      },
+      {
+        "url": "https://vnindex.ai/vn-index/phien/15-12-2026",
+        "publisher": "VNIndex.ai",
+        "title": "Độ rộng HOSE phiên 15/12",
+        "accessed_at": "2026-12-16"
+      },
+      {
+        "url": "https://webgia.com/gia-vang/sjc/16-12-2026.html",
+        "publisher": "Webgia",
+        "title": "Vàng SJC lúc 07:55",
+        "accessed_at": "2026-12-16"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "publisher": "Vietcombank",
+        "title": "Tỷ giá lúc 07:48",
+        "accessed_at": "2026-12-16"
+      },
+      {
+        "url": "https://dantocphattrien.vietnamnet.vn/gia-xang-dau/the-gioi",
+        "publisher": "VietNamNet",
+        "title": "Dầu thô lúc 07:39",
+        "accessed_at": "2026-12-16"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/viet-nam-va-hungary-huong-toi-kim-ngach-thuong-mai-2-ty-usd-nam-2026-post1154806.vnp",
+        "publisher": "VietnamPlus",
+        "title": "Thương mại Việt Nam và Hungary",
+        "accessed_at": "2026-12-16"
+      }
+    ],
+    "en": [
+      {
+        "url": "https://www.vietnamplus.vn/gia-dau-giam-xuong-muc-thap-nhat-ke-tu-thang-82026-post1154855.vnp",
+        "publisher": "VietnamPlus",
+        "title": "Oil settlement on 15 December",
+        "accessed_at": "2026-12-16"
+      },
+      {
+        "url": "https://moit.gov.vn/tin-tuc/thong-tin-ve-viec-dieu-hanh-gia-xang-dau-ngay-10-12-2026.html",
+        "publisher": "Ministry of Industry and Trade",
+        "title": "Fuel caps on 10 December",
+        "accessed_at": "2026-12-16"
+      },
+      {
+        "url": "https://vnsignal.vn/chi-so/vnindex/lich-su-gia",
+        "publisher": "VNSignal",
+        "title": "VN-Index history",
+        "accessed_at": "2026-12-16"
+      },
+      {
+        "url": "https://vnindex.ai/vn-index/phien/15-12-2026",
+        "publisher": "VNIndex.ai",
+        "title": "HOSE breadth on 15 December",
+        "accessed_at": "2026-12-16"
+      },
+      {
+        "url": "https://webgia.com/gia-vang/sjc/16-12-2026.html",
+        "publisher": "Webgia",
+        "title": "SJC gold at 07:55",
+        "accessed_at": "2026-12-16"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "publisher": "Vietcombank",
+        "title": "USD quotes at 07:48",
+        "accessed_at": "2026-12-16"
+      },
+      {
+        "url": "https://dantocphattrien.vietnamnet.vn/gia-xang-dau/the-gioi",
+        "publisher": "VietNamNet",
+        "title": "Crude prices at 07:39",
+        "accessed_at": "2026-12-16"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/viet-nam-va-hungary-huong-toi-kim-ngach-thuong-mai-2-ty-usd-nam-2026-post1154806.vnp",
+        "publisher": "VietnamPlus",
+        "title": "Vietnam and Hungary trade",
+        "accessed_at": "2026-12-16"
+      }
+    ],
+    "zh": [
+      {
+        "url": "https://www.vietnamplus.vn/gia-dau-giam-xuong-muc-thap-nhat-ke-tu-thang-82026-post1154855.vnp",
+        "publisher": "VietnamPlus",
+        "title": "12月15日原油结算价",
+        "accessed_at": "2026-12-16"
+      },
+      {
+        "url": "https://moit.gov.vn/tin-tuc/thong-tin-ve-viec-dieu-hanh-gia-xang-dau-ngay-10-12-2026.html",
+        "publisher": "越南工贸部",
+        "title": "12月10日燃油限价",
+        "accessed_at": "2026-12-16"
+      },
+      {
+        "url": "https://vnsignal.vn/chi-so/vnindex/lich-su-gia",
+        "publisher": "VNSignal",
+        "title": "越南股指历史行情",
+        "accessed_at": "2026-12-16"
+      },
+      {
+        "url": "https://vnindex.ai/vn-index/phien/15-12-2026",
+        "publisher": "VNIndex.ai",
+        "title": "12月15日胡志明市交易所涨跌分布",
+        "accessed_at": "2026-12-16"
+      },
+      {
+        "url": "https://webgia.com/gia-vang/sjc/16-12-2026.html",
+        "publisher": "Webgia",
+        "title": "07:55金条报价",
+        "accessed_at": "2026-12-16"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "publisher": "Vietcombank",
+        "title": "07:48美元牌价",
+        "accessed_at": "2026-12-16"
+      },
+      {
+        "url": "https://dantocphattrien.vietnamnet.vn/gia-xang-dau/the-gioi",
+        "publisher": "VietNamNet",
+        "title": "07:39原油行情",
+        "accessed_at": "2026-12-16"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/viet-nam-va-hungary-huong-toi-kim-ngach-thuong-mai-2-ty-usd-nam-2026-post1154806.vnp",
+        "publisher": "VietnamPlus",
+        "title": "越南与匈牙利双边贸易",
+        "accessed_at": "2026-12-16"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Giá trần diesel giảm 982 đồng/lít. Với 200 lít, mức chênh là bao nhiêu?",
+      "options": [
+        "9 820 VND",
+        "19 640 VND",
+        "196 400 VND",
+        "982 000 VND"
+      ],
+      "correctIndex": 2,
+      "explanation": "Nhân 982 đồng với 200 lít được 196.400 đồng.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "How much does a VND 982 per litre cap cut save on 200 litres at the cap?",
+      "options": [
+        "9 820 VND",
+        "19 640 VND",
+        "196 400 VND",
+        "982 000 VND"
+      ],
+      "correctIndex": 2,
+      "explanation": "Multiplying 982 by 200 gives VND 196,400.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "柴油限价每升下调982越南盾，按限价加200升可省多少？",
+      "options": [
+        "9 820 VND",
+        "19 640 VND",
+        "196 400 VND",
+        "982 000 VND"
+      ],
+      "correctIndex": 2,
+      "explanation": "982乘以200等于196400越南盾。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}
