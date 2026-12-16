@@ -681,7 +681,7 @@ export const HomePage: React.FC = () => {
   const leadCoverImg = leadCoverPost ? resolveMediaUrl(leadCoverPost.featured_image) : '';
 
   return (
-    <div className="space-y-16 sm:space-y-20 pb-16">
+    <div className="space-y-10 sm:space-y-20 pb-16">
       {/* 1. REAL-TIME FINANCIAL PULSE TAPE */}
       <HomeLiveMarketBar
         bundle={bundle}
@@ -692,10 +692,10 @@ export const HomePage: React.FC = () => {
 
       {/* 2. EDITORIAL FRONT-PAGE HERO & INTEGRATED COMMAND SEARCH */}
       <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pt-2 sm:pt-4 space-y-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-start">
           {/* Left 7 Cols: Masthead Value Prop + Integrated Search + Primary CTAs */}
-          <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-mono font-medium text-editorial-teal dark:text-emerald-400">
+          <div className="lg:col-span-7 space-y-4 sm:space-y-6">
+            <div className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] sm:text-xs font-mono font-medium text-editorial-teal dark:text-emerald-400">
               <span>
                 {stats.posts} {tx({ vi: "bài phân tích", en: "research articles", zh: "研究文章" })}
               </span>
@@ -713,11 +713,11 @@ export const HomePage: React.FC = () => {
               </span>
             </div>
 
-            <h1 className="font-serif text-3xl sm:text-5xl lg:text-[3.35rem] font-bold tracking-tight text-ink-950 dark:text-paper-50 leading-[1.12] [text-wrap:balance]">
+            <h1 className="font-serif text-[1.75rem] sm:text-5xl lg:text-[3.35rem] font-bold tracking-tight text-ink-950 dark:text-paper-50 leading-[1.12] [text-wrap:balance]">
               {t('home.heroTitle')}
             </h1>
 
-            <p className="text-base sm:text-lg text-ink-700 dark:text-ink-300 leading-relaxed max-w-[60ch]">
+            <p className="text-[15px] sm:text-lg text-ink-700 dark:text-ink-300 leading-relaxed max-w-[60ch]">
               {t('home.heroDesc')}
             </p>
 
@@ -747,8 +747,8 @@ export const HomePage: React.FC = () => {
                 )}
               </div>
 
-              <div className="flex flex-wrap items-center gap-1.5 text-xs">
-                <span className="text-ink-500 dark:text-ink-400 mr-1">
+              <div className="flex items-center gap-1.5 text-xs overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap">
+                <span className="text-ink-500 dark:text-ink-400 mr-1 shrink-0 whitespace-nowrap">
                   {tx({ vi: "Tra cứu nhanh:", en: "Quick lookup:", zh: "快速查找：" })}
                 </span>
                 {quickSearchTopics.map((topic) => (
@@ -756,7 +756,7 @@ export const HomePage: React.FC = () => {
                     key={topic}
                     type="button"
                     onClick={() => setGlobalQuery(topic)}
-                    className="px-2.5 py-1 rounded-lg bg-paper-200/80 dark:bg-ink-800 hover:bg-editorial-teal/15 hover:text-editorial-teal text-ink-700 dark:text-ink-300 font-medium transition-colors"
+                    className="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-lg bg-paper-200/80 dark:bg-ink-800 hover:bg-editorial-teal/15 hover:text-editorial-teal text-ink-700 dark:text-ink-300 font-medium transition-colors"
                   >
                     {topic}
                   </button>
@@ -765,19 +765,19 @@ export const HomePage: React.FC = () => {
             </div>
 
             {/* Clean Primary + Secondary Action Hierarchy */}
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 pt-1">
               <Link
                 to="/hoc-vien/"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-editorial-teal hover:bg-[#0d655e] text-white text-sm font-semibold transition-all active:scale-[0.98]"
+                className="inline-flex items-center justify-center text-center gap-2 px-3 leading-tight sm:px-5 py-3 rounded-xl bg-editorial-teal hover:bg-[#0d655e] text-white text-sm font-semibold transition-all active:scale-[0.98]"
               >
-                <GraduationCap className="w-4 h-4" />
+                <GraduationCap className="w-4 h-4 shrink-0" />
                 <span>{t('home.ctaAcademy', { count: stats.courses })}</span>
               </Link>
               <Link
                 to="/thu-vien-sach/"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 text-ink-900 dark:text-paper-100 text-sm font-semibold hover:border-editorial-teal transition-all active:scale-[0.98]"
+                className="inline-flex items-center justify-center text-center gap-2 px-3 leading-tight sm:px-5 py-3 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 text-ink-900 dark:text-paper-100 text-sm font-semibold hover:border-editorial-teal transition-all active:scale-[0.98]"
               >
-                <BookOpen className="w-4 h-4 text-editorial-teal dark:text-emerald-400" />
+                <BookOpen className="w-4 h-4 shrink-0 text-editorial-teal dark:text-emerald-400" />
                 <span>{t('home.ctaLibrary', { count: stats.products })}</span>
               </Link>
             </div>
@@ -785,11 +785,11 @@ export const HomePage: React.FC = () => {
             {/* Vietnam Economic News & Digital Asset News — Editorial Hero Digest Box */}
             <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-4 sm:p-5 space-y-3.5 shadow-sm">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-paper-200 dark:border-ink-800 pb-2.5">
-                <div className="flex flex-wrap items-center gap-1.5">
+                <div className="flex items-center gap-1.5 w-full sm:w-auto overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap">
                   <button
                     type="button"
                     onClick={() => setHeroNewsTab('vn')}
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold transition-colors ${
+                    className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold transition-colors ${
                       heroNewsTab === 'vn'
                         ? 'bg-rose-500/10 text-rose-700 dark:text-rose-300 border border-rose-500/30'
                         : 'text-ink-600 dark:text-ink-400 hover:bg-paper-100 dark:hover:bg-ink-800'
@@ -804,7 +804,7 @@ export const HomePage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setHeroNewsTab('digital')}
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold transition-colors ${
+                    className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold transition-colors ${
                       heroNewsTab === 'digital'
                         ? 'bg-sky-500/10 text-sky-700 dark:text-sky-300 border border-sky-500/30'
                         : 'text-ink-600 dark:text-ink-400 hover:bg-paper-100 dark:hover:bg-ink-800'
@@ -816,7 +816,7 @@ export const HomePage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setHeroNewsTab('ai')}
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold transition-colors ${
+                    className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold transition-colors ${
                       heroNewsTab === 'ai'
                         ? 'bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30'
                         : 'text-ink-600 dark:text-ink-400 hover:bg-paper-100 dark:hover:bg-ink-800'
@@ -828,7 +828,7 @@ export const HomePage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setHeroNewsTab('intl')}
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold transition-colors ${
+                    className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold transition-colors ${
                       heroNewsTab === 'intl'
                         ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30'
                         : 'text-ink-600 dark:text-ink-400 hover:bg-paper-100 dark:hover:bg-ink-800'
@@ -1092,15 +1092,15 @@ export const HomePage: React.FC = () => {
                         })}
                       </div>
                     ) : (
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      <div className="grid grid-cols-2 gap-2 sm:gap-2.5">
                         {fallbackBoxes.map((box) => (
                           <Link
                             key={box.to}
                             to={box.to}
-                            className="group p-3 rounded-xl border border-paper-200 dark:border-ink-800 bg-paper-100/70 dark:bg-ink-950/60 hover:border-editorial-teal transition-colors space-y-1"
+                            className="group p-2.5 sm:p-3 rounded-xl border border-paper-200 dark:border-ink-800 bg-paper-100/70 dark:bg-ink-950/60 hover:border-editorial-teal transition-colors space-y-1"
                           >
                             <div className="flex items-center justify-between gap-1.5">
-                              <span className="text-xs font-bold text-ink-950 dark:text-paper-50 group-hover:text-editorial-teal transition-colors">
+                              <span className="text-xs font-bold leading-snug text-ink-950 dark:text-paper-50 group-hover:text-editorial-teal transition-colors">
                                 {box.title}
                               </span>
                               <ArrowUpRight className="w-3 h-3 text-ink-400 group-hover:text-editorial-teal shrink-0" />
@@ -1134,8 +1134,8 @@ export const HomePage: React.FC = () => {
                     />
                   </div>
                 )}
-                <div className="p-5 sm:p-6 space-y-2.5">
-                  <div className="flex items-center justify-between gap-2 text-xs text-ink-500 dark:text-ink-400">
+                <div className="p-4 sm:p-6 space-y-2 sm:space-y-2.5">
+                  <div className="flex items-center justify-between gap-2 text-[11px] sm:text-xs text-ink-500 dark:text-ink-400">
                     <span className="font-semibold text-editorial-teal dark:text-emerald-400">
                       {tx({ vi: "Tiêu điểm biên tập", en: "Cover Story", zh: "封面报道" })} ·{' '}
                       {pillarNameMap[leadCoverPost.pillar_slug] || leadCoverPost.pillar_slug}
@@ -1160,17 +1160,17 @@ export const HomePage: React.FC = () => {
             )}
 
             {/* Dual Compact Utility Tiles */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5">
               <Link
                 to="/ai-lab/"
-                className="group p-4 rounded-xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 hover:border-editorial-teal transition-all flex flex-col justify-between gap-2"
+                className="group p-3 sm:p-4 rounded-xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 hover:border-editorial-teal transition-all flex flex-col justify-between gap-2"
               >
                 <div className="flex items-center justify-between">
                   <KeyRound className="w-4 h-4 text-editorial-teal dark:text-emerald-400" />
                   <ArrowUpRight className="w-3.5 h-3.5 text-ink-400 group-hover:text-editorial-teal transition-colors" />
                 </div>
                 <div>
-                  <div className="text-xs font-bold text-ink-950 dark:text-paper-50">
+                  <div className="text-xs font-bold leading-snug text-ink-950 dark:text-paper-50">
                     {tx({ vi: "Trợ lý AI & Phản biện Khóa luận", en: "Personal AI & Thesis Lab", zh: "个人 AI 与毕业论文实验室" })}
                   </div>
                   <p className="text-[11px] text-ink-600 dark:text-ink-400 mt-0.5 line-clamp-2">
@@ -1181,14 +1181,14 @@ export const HomePage: React.FC = () => {
 
               <Link
                 to="/cardano-hub/"
-                className="group p-4 rounded-xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 hover:border-editorial-teal transition-all flex flex-col justify-between gap-2"
+                className="group p-3 sm:p-4 rounded-xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 hover:border-editorial-teal transition-all flex flex-col justify-between gap-2"
               >
                 <div className="flex items-center justify-between">
                   <ShieldCheck className="w-4 h-4 text-editorial-navy dark:text-sky-400" />
                   <ArrowUpRight className="w-3.5 h-3.5 text-ink-400 group-hover:text-editorial-teal transition-colors" />
                 </div>
                 <div>
-                  <div className="text-xs font-bold text-ink-950 dark:text-paper-50">
+                  <div className="text-xs font-bold leading-snug text-ink-950 dark:text-paper-50">
                     {tx({ vi: "Cardano & Chứng chỉ NFT 0đ", en: "Testnet & Cardano Hub", zh: "测试网与 Cardano 中心" })}
                   </div>
                   <p className="text-[11px] text-ink-600 dark:text-ink-400 mt-0.5 line-clamp-2">
@@ -1321,8 +1321,8 @@ export const HomePage: React.FC = () => {
 
       {/* 3. EDITORIAL BROADSHEET (5-4-3 MAGAZINE HIERARCHY WITH LIVE PILLAR FILTER) */}
       <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-        <div className="border-b border-paper-300 dark:border-ink-800 pb-4 space-y-4">
-          <div className="flex flex-wrap items-baseline justify-between gap-3">
+        <div className="border-b border-paper-300 dark:border-ink-800 pb-3 sm:pb-4 space-y-3 sm:space-y-4">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
             <h2 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-ink-950 dark:text-paper-50">
               {tx({ vi: "Chuyên khảo & Phân tích Mới nhất", en: "Latest Research & Deep-Dive Briefings", zh: "最新研究与深度简报" })}
             </h2>
@@ -1335,7 +1335,7 @@ export const HomePage: React.FC = () => {
           </div>
 
           {/* Interactive Pillar Filter Tabs */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 text-xs">
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0 pb-1 text-xs">
             <button
               type="button"
               onClick={() => setSelectedPillarFilter('all')}
@@ -1369,7 +1369,7 @@ export const HomePage: React.FC = () => {
         </div>
 
         {/* 3-Column Asymmetric Broadsheet Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
           {/* Column 1 (5 cols): Primary Feature Article */}
           {spotlightArticle && (
             <div className="lg:col-span-5">
@@ -1413,17 +1413,17 @@ export const HomePage: React.FC = () => {
           )}
 
           {/* Column 2 (4 cols): Two Illustrated Secondary Stories */}
-          <div className="lg:col-span-4 space-y-6 lg:border-x lg:border-paper-300 dark:lg:border-ink-800 lg:px-6">
+          <div className="lg:col-span-4 space-y-4 sm:space-y-6 lg:border-x lg:border-paper-300 dark:lg:border-ink-800 lg:px-6">
             {secondaryArticles.map((post) => {
               const thumb = resolveMediaUrl(post.featured_image);
               return (
                 <Link
                   key={post.slug}
                   to={`/${post.slug}/`}
-                  className="group block space-y-2.5 pb-6 last:pb-0 border-b last:border-b-0 border-paper-200 dark:border-ink-800"
+                  className="group grid grid-cols-[96px_1fr] sm:block gap-x-3 sm:space-y-2.5 pb-4 sm:pb-6 last:pb-0 border-b last:border-b-0 border-paper-200 dark:border-ink-800"
                 >
                   {thumb && (
-                    <div className="aspect-[16/9] rounded-xl bg-paper-200 dark:bg-ink-800 overflow-hidden border border-paper-200 dark:border-ink-800">
+                    <div className="row-span-3 aspect-square sm:aspect-[16/9] rounded-xl bg-paper-200 dark:bg-ink-800 overflow-hidden border border-paper-200 dark:border-ink-800">
                       <img
                         src={thumb}
                         alt={post.title}
@@ -1441,10 +1441,10 @@ export const HomePage: React.FC = () => {
                       {post.reading_minutes} {tx({ vi: "phút", en: "min", zh: "分钟" })}
                     </span>
                   </div>
-                  <h3 className="font-serif text-lg font-bold text-ink-950 dark:text-paper-50 group-hover:text-editorial-teal transition-colors line-clamp-2 leading-snug">
+                  <h3 className="font-serif text-base sm:text-lg font-bold text-ink-950 dark:text-paper-50 group-hover:text-editorial-teal transition-colors line-clamp-3 sm:line-clamp-2 leading-snug mt-0.5 sm:mt-0">
                     {post.title}
                   </h3>
-                  <p className="text-xs text-ink-600 dark:text-ink-400 line-clamp-2 leading-relaxed">
+                  <p className="text-xs text-ink-600 dark:text-ink-400 line-clamp-2 leading-relaxed mt-1 sm:mt-0">
                     {post.tldr_summary || post.excerpt}
                   </p>
                 </Link>
@@ -1486,11 +1486,11 @@ export const HomePage: React.FC = () => {
       <HomeInteractiveLabsBento isEn={isEn} />
 
       {/* 5. ACADEMY & CURATED PUBLICATIONS (TINTED FULL-BLEED EDITORIAL BAND) */}
-      <section className="border-y border-paper-300 dark:border-ink-800 bg-paper-200/50 dark:bg-ink-900/45 py-14 sm:py-16">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+      <section className="border-y border-paper-300 dark:border-ink-800 bg-paper-200/50 dark:bg-ink-900/45 py-10 sm:py-16">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-14">
           {/* 5A. Free University-Grade Courses */}
-          <div className="space-y-6">
-            <div className="flex flex-wrap items-baseline justify-between gap-3">
+          <div className="space-y-4 sm:space-y-6">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
               <div className="space-y-1">
                 <h2 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-ink-950 dark:text-paper-50">
                   {t('home.coursesHeading')}
@@ -1511,7 +1511,7 @@ export const HomePage: React.FC = () => {
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div className="flex overflow-x-auto snap-x snap-mandatory scroll-px-4 sm:scroll-px-0 no-scrollbar -mx-4 px-4 pb-1 gap-3 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:overflow-visible sm:mx-0 sm:px-0 sm:pb-0 sm:gap-5">
               {featuredCourses.map((course) => {
                 const { src: coverSrc, isFallbackLogo } = resolveCoverOrLogo(course.cover_image);
                 const lessonTotal =
@@ -1524,9 +1524,9 @@ export const HomePage: React.FC = () => {
                   <Link
                     key={course.slug}
                     to={`/course/${course.slug}/`}
-                    className="group rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 overflow-hidden hover:border-editorial-teal transition-all flex flex-col"
+                    className="w-[74%] shrink-0 snap-start sm:w-auto group rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 overflow-hidden hover:border-editorial-teal transition-all flex flex-col"
                   >
-                    <div className="h-40 bg-paper-200 dark:bg-ink-800 overflow-hidden flex items-center justify-center">
+                    <div className="h-32 sm:h-40 bg-paper-200 dark:bg-ink-800 overflow-hidden flex items-center justify-center">
                       <img
                         src={coverSrc}
                         alt={course.title}
@@ -1575,8 +1575,8 @@ export const HomePage: React.FC = () => {
           </div>
 
           {/* 5B. Digital Bookshelf Showcase (Uncropped Cover Presentation) */}
-          <div className="space-y-6 pt-4 border-t border-paper-300 dark:border-ink-800">
-            <div className="flex flex-wrap items-baseline justify-between gap-3">
+          <div className="space-y-4 sm:space-y-6 pt-4 border-t border-paper-300 dark:border-ink-800">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
               <div className="space-y-1">
                 <h2 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-ink-950 dark:text-paper-50">
                   {t('home.booksHeading')}
@@ -1597,16 +1597,16 @@ export const HomePage: React.FC = () => {
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div className="flex overflow-x-auto snap-x snap-mandatory scroll-px-4 sm:scroll-px-0 no-scrollbar -mx-4 px-4 pb-1 gap-3 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:overflow-visible sm:mx-0 sm:px-0 sm:pb-0 sm:gap-5">
               {featuredBooks.map((book) => {
                 const { src: coverSrc } = resolveCoverOrLogo(book.cover_image);
                 return (
                   <Link
                     key={book.slug}
                     to={`/product/${book.slug}/`}
-                    className="group rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 overflow-hidden hover:border-editorial-teal transition-all flex flex-col"
+                    className="w-[74%] shrink-0 snap-start sm:w-auto group rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 overflow-hidden hover:border-editorial-teal transition-all flex flex-col"
                   >
-                    <div className="h-52 bg-paper-100 dark:bg-ink-950/70 p-4 flex items-center justify-center border-b border-paper-200 dark:border-ink-800">
+                    <div className="h-40 sm:h-52 bg-paper-100 dark:bg-ink-950/70 p-4 flex items-center justify-center border-b border-paper-200 dark:border-ink-800">
                       <img
                         src={coverSrc}
                         alt={book.title}
@@ -1642,8 +1642,8 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 6. FINANCIAL DATA DESK & INTERNATIONAL MACRO WIRE */}
-      <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-        <div className="flex flex-wrap items-baseline justify-between gap-3">
+      <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 space-y-4 sm:space-y-6">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
           <div className="space-y-1">
             <h2 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-ink-950 dark:text-paper-50">
               {t('home.tablesHeading')}
@@ -1661,29 +1661,29 @@ export const HomePage: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <div className="lg:col-span-7 space-y-6">
-            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3.5">
+          <div className="lg:col-span-7 space-y-4 sm:space-y-6">
+            <div className="grid grid-cols-2 xl:grid-cols-3 gap-2.5 sm:gap-3.5">
               {usefulDataTables.map((tbl) => (
                 <Link
                   key={tbl.path}
                   to={tbl.path}
-                  className="group p-4 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 hover:border-editorial-teal transition-all flex flex-col justify-between gap-3"
+                  className="group p-3 sm:p-4 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 hover:border-editorial-teal transition-all flex flex-col justify-between gap-3"
                 >
                   <div className="space-y-1.5">
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center justify-between gap-1.5">
                       <BarChart3 className="w-4 h-4 text-editorial-teal dark:text-emerald-400 shrink-0" />
-                      <span className="text-[11px] font-mono font-semibold text-ink-700 dark:text-ink-300 bg-paper-200/80 dark:bg-ink-800 px-2 py-0.5 rounded-md tabular-nums">
+                      <span className="truncate text-[10px] sm:text-[11px] font-mono font-semibold text-ink-700 dark:text-ink-300 bg-paper-200/80 dark:bg-ink-800 px-2 py-0.5 rounded-md tabular-nums">
                         {tbl.metric}
                       </span>
                     </div>
-                    <h3 className="font-semibold text-sm text-ink-950 dark:text-paper-50 group-hover:text-editorial-teal transition-colors">
+                    <h3 className="font-semibold text-[13px] sm:text-sm leading-snug text-ink-950 dark:text-paper-50 group-hover:text-editorial-teal transition-colors">
                       {tbl.title}
                     </h3>
-                    <p className="text-xs text-ink-600 dark:text-ink-400 line-clamp-2 leading-relaxed">
+                    <p className="text-[11px] sm:text-xs text-ink-600 dark:text-ink-400 line-clamp-3 sm:line-clamp-2 leading-relaxed">
                       {tbl.desc}
                     </p>
                   </div>
-                  <span className="text-[11px] font-semibold text-editorial-teal inline-flex items-center gap-1">
+                  <span className="hidden sm:inline-flex text-[11px] font-semibold text-editorial-teal items-center gap-1">
                     {tx({ vi: "Mở bảng & công cụ", en: "Open board & calculator", zh: "打开面板与计算器" })}{' '}
                     <ArrowRight className="w-3 h-3" />
                   </span>
@@ -1691,9 +1691,9 @@ export const HomePage: React.FC = () => {
               ))}
             </div>
 
-            <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 sm:p-6 space-y-4">
+            <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-4 sm:p-6 space-y-3 sm:space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="font-serif text-lg font-bold text-ink-950 dark:text-paper-50 flex items-center gap-2">
+                <h3 className="font-serif text-base sm:text-lg font-bold text-ink-950 dark:text-paper-50 flex items-center gap-2">
                   <Globe className="w-4 h-4 text-editorial-teal dark:text-emerald-400" />
                   {tx({ vi: "Dòng tin Tài chính & Công nghệ Quốc tế", en: "Global Finance & Technology Wire", zh: "全球金融与科技快讯" })}
                 </h3>
@@ -1706,13 +1706,13 @@ export const HomePage: React.FC = () => {
                 </Link>
               </div>
               <PrNewswireWidget mode="widget" />
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-2 sm:gap-3 pt-1">
                 {intlFeeds.map((item) =>
                   item.internal ? (
                     <Link
                       key={item.href}
                       to={item.href}
-                      className="p-3.5 rounded-xl border border-paper-200 dark:border-ink-800 bg-paper-100/80 dark:bg-ink-950/60 hover:border-editorial-teal transition-colors space-y-1"
+                      className="p-3 sm:p-3.5 rounded-xl border border-paper-200 dark:border-ink-800 bg-paper-100/80 dark:bg-ink-950/60 hover:border-editorial-teal transition-colors space-y-1"
                     >
                       <div className="text-xs font-bold text-ink-900 dark:text-paper-100 line-clamp-2">
                         {item.title}
@@ -1727,7 +1727,7 @@ export const HomePage: React.FC = () => {
                       href={item.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-3.5 rounded-xl border border-paper-200 dark:border-ink-800 bg-paper-100/80 dark:bg-ink-950/60 hover:border-editorial-teal transition-colors space-y-1"
+                      className="p-3 sm:p-3.5 rounded-xl border border-paper-200 dark:border-ink-800 bg-paper-100/80 dark:bg-ink-950/60 hover:border-editorial-teal transition-colors space-y-1"
                     >
                       <div className="text-xs font-bold text-ink-900 dark:text-paper-100 flex items-start justify-between gap-1">
                         <span className="line-clamp-2">{item.title}</span>
@@ -1743,16 +1743,16 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
 
-          <div className="lg:col-span-5 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 sm:p-6 space-y-3.5">
-            <div className="flex items-center justify-between gap-2">
-              <h3 className="font-serif text-lg font-bold text-ink-950 dark:text-paper-50">
+          <div className="lg:col-span-5 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-4 sm:p-6 space-y-3 sm:space-y-3.5">
+            <div className="flex items-start sm:items-center justify-between gap-2">
+              <h3 className="font-serif text-base sm:text-lg font-bold text-ink-950 dark:text-paper-50">
                 {tx({ vi: "Lãi suất Điều hành Ngân hàng Trung ương", en: "Global Central Bank Policy Rates", zh: "全球央行政策利率" })}
               </h3>
               <a
                 href={ratesIframeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs font-semibold text-editorial-teal hover:underline inline-flex items-center gap-1"
+                className="shrink-0 whitespace-nowrap text-xs font-semibold text-editorial-teal hover:underline inline-flex items-center gap-1"
               >
                 {tx({ vi: "Mở bảng lớn", en: "Full Table", zh: "完整表格" })} <ExternalLink className="w-3 h-3" />
               </a>
@@ -1767,7 +1767,7 @@ export const HomePage: React.FC = () => {
                   tx({ vi: "Bảng lãi suất quốc tế · Investing.com", en: "Global Central Bank Rates · Investing.com", zh: "全球央行利率 · Investing.com" })
                 }
                 loading="lazy"
-                className="w-full h-80 border-0"
+                className="w-full h-64 sm:h-80 border-0"
               />
             </div>
           </div>
@@ -1775,8 +1775,8 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 7. 5 TOPICAL KNOWLEDGE PILLARS & AEO LEXICON */}
-      <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-        <div className="flex flex-wrap items-baseline justify-between gap-4">
+      <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 space-y-4 sm:space-y-6">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <div className="space-y-1">
             <h2 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-ink-950 dark:text-paper-50">
               {t('home.pillarsHeading')}
@@ -1797,29 +1797,29 @@ export const HomePage: React.FC = () => {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-2.5 sm:gap-4">
           {TOPIC_PILLARS.map((rawPillar) => {
             const pillar = getLocalizedPillar(rawPillar, lang);
             return (
               <Link
                 key={pillar.slug}
                 to={`/${pillar.slug}/`}
-                style={{ borderTopColor: pillar.accentColor }}
-                className="group p-5 rounded-2xl border border-t-4 border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 hover:border-editorial-teal transition-all flex flex-col justify-between gap-4"
+                style={{ borderTopColor: pillar.accentColor, '--pillar-accent': pillar.accentColor } as React.CSSProperties}
+                className="group p-3.5 sm:p-5 rounded-2xl border border-l-4 md:border-l md:border-t-4 border-paper-300 dark:border-ink-800 max-md:!border-l-[color:var(--pillar-accent)] bg-paper-50 dark:bg-ink-900 hover:border-editorial-teal transition-all flex flex-row md:flex-col items-center md:items-stretch justify-between gap-3 md:gap-4"
               >
-                <div className="space-y-2">
-                  <div className="text-xs font-mono tabular-nums text-ink-500 dark:text-ink-400">
+                <div className="min-w-0 space-y-1 md:space-y-2">
+                  <div className="text-[11px] sm:text-xs font-mono tabular-nums text-ink-500 dark:text-ink-400">
                     {pillarCounts[pillar.slug] || 0} {tx({ vi: "bài nghiên cứu", en: "studies", zh: "研究文章" })}
                   </div>
-                  <h3 className="font-serif text-lg font-bold text-ink-950 dark:text-paper-50 group-hover:text-editorial-teal transition-colors">
+                  <h3 className="font-serif text-base sm:text-lg font-bold leading-snug text-ink-950 dark:text-paper-50 group-hover:text-editorial-teal transition-colors">
                     {pillar.name}
                   </h3>
-                  <p className="text-xs text-ink-600 dark:text-ink-400 leading-relaxed">
+                  <p className="text-xs text-ink-600 dark:text-ink-400 leading-relaxed line-clamp-2 md:line-clamp-none">
                     {pillar.description}
                   </p>
                 </div>
-                <div className="text-xs font-semibold text-editorial-teal inline-flex items-center gap-1">
-                  <span>{tx({ vi: "Vào chuyên mục", en: "Enter pillar", zh: "进入栏目" })}</span>
+                <div className="shrink-0 text-xs font-semibold text-editorial-teal inline-flex items-center gap-1">
+                  <span className="hidden md:inline">{tx({ vi: "Vào chuyên mục", en: "Enter pillar", zh: "进入栏目" })}</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                 </div>
               </Link>
@@ -1829,10 +1829,10 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* 8. VIDEO LECTURES & 6 ECOSYSTEM PLATFORMS */}
-      <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+      <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-14">
         {/* 8A. YouTube Playlists */}
-        <div className="space-y-5">
-          <div className="flex flex-wrap items-baseline justify-between gap-3">
+        <div className="space-y-4 sm:space-y-5">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
             <div className="space-y-1">
               <h2 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-ink-950 dark:text-paper-50">
                 {t('home.youtubeHeading')}
@@ -1853,14 +1853,14 @@ export const HomePage: React.FC = () => {
             </a>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
+          <div className="flex overflow-x-auto snap-x snap-mandatory scroll-px-4 sm:scroll-px-0 no-scrollbar -mx-4 px-4 pb-1 gap-3 sm:grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 sm:overflow-visible sm:mx-0 sm:px-0 sm:pb-0 sm:gap-4">
             {youtubePlaylists.map((pl) => (
               <a
                 key={pl.videoId}
                 href={pl.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 overflow-hidden hover:border-editorial-teal transition-all flex flex-col"
+                className="w-[62%] shrink-0 snap-start sm:w-auto group rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 overflow-hidden hover:border-editorial-teal transition-all flex flex-col"
               >
                 <div className="relative aspect-video bg-ink-900 overflow-hidden">
                   <img
@@ -1873,7 +1873,7 @@ export const HomePage: React.FC = () => {
                     <PlayCircle className="w-9 h-9 text-white drop-shadow" />
                   </div>
                 </div>
-                <div className="p-3.5 flex-1 flex flex-col justify-between gap-2">
+                <div className="p-3 sm:p-3.5 flex-1 flex flex-col justify-between gap-2">
                   <div className="space-y-1">
                     <div className="text-[11px] font-medium text-editorial-teal dark:text-emerald-400">
                       {pl.tag}
@@ -1893,7 +1893,7 @@ export const HomePage: React.FC = () => {
         </div>
 
         {/* 8B. 6 VNEconomics Ecosystem Websites (Balanced 3x2 Grid) */}
-        <div className="space-y-5 pt-4 border-t border-paper-300 dark:border-ink-800">
+        <div className="space-y-4 sm:space-y-5 pt-4 border-t border-paper-300 dark:border-ink-800">
           <div className="space-y-1">
             <h2 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-ink-950 dark:text-paper-50">
               {t('home.vibecodeHeading')}
@@ -1903,35 +1903,35 @@ export const HomePage: React.FC = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-5">
             {vibecodeProjects.map((proj) => (
               <a
                 key={proj.url}
                 href={proj.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 overflow-hidden hover:border-editorial-teal transition-all flex flex-col"
+                className="group rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 overflow-hidden hover:border-editorial-teal transition-all flex flex-row sm:flex-col"
               >
-                <div className="relative h-44 bg-paper-200 dark:bg-ink-800 overflow-hidden border-b border-paper-200 dark:border-ink-800">
+                <div className="relative w-24 shrink-0 sm:w-auto sm:h-44 bg-paper-200 dark:bg-ink-800 overflow-hidden border-r sm:border-r-0 sm:border-b border-paper-200 dark:border-ink-800">
                   {proj.image ? (
                     <img
                       src={proj.image}
                       alt={proj.title}
                       loading="lazy"
-                      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                      className="absolute inset-0 sm:static w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
                     />
                   ) : (
-                    <div className="w-full h-full bg-gradient-to-br from-ink-900 via-ink-800 to-editorial-teal/90 flex flex-col items-center justify-center p-6 text-paper-50 text-center gap-2.5 group-hover:scale-[1.02] transition-transform duration-300">
-                      <div className="w-12 h-12 rounded-2xl border border-white/20 bg-white/10 flex items-center justify-center font-serif text-lg font-bold tracking-tight">
+                    <div className="absolute inset-0 sm:static w-full h-full bg-gradient-to-br from-ink-900 via-ink-800 to-editorial-teal/90 flex flex-col items-center justify-center p-2 sm:p-6 text-paper-50 text-center gap-2.5 group-hover:scale-[1.02] transition-transform duration-300">
+                      <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl border border-white/20 bg-white/10 flex items-center justify-center font-serif text-base sm:text-lg font-bold tracking-tight">
                         {proj.monogram}
                       </div>
-                      <span className="text-xs font-mono text-paper-200">{proj.domain}</span>
+                      <span className="hidden sm:inline text-xs font-mono text-paper-200">{proj.domain}</span>
                     </div>
                   )}
                 </div>
-                <div className="p-5 flex-1 flex flex-col justify-between gap-3">
-                  <div className="space-y-1.5">
-                    <div className="flex items-center justify-between gap-2 text-[11px]">
+                <div className="min-w-0 p-3.5 sm:p-5 flex-1 flex flex-col justify-between gap-3">
+                  <div className="space-y-1 sm:space-y-1.5">
+                    <div className="flex items-center justify-between gap-2 text-[10px] sm:text-[11px]">
                       <span className="font-mono text-ink-500 dark:text-ink-400 truncate">
                         {proj.domain}
                       </span>
@@ -1939,14 +1939,14 @@ export const HomePage: React.FC = () => {
                         {proj.badge}
                       </span>
                     </div>
-                    <h3 className="font-serif text-lg font-bold text-ink-950 dark:text-paper-50 group-hover:text-editorial-teal line-clamp-2 leading-snug">
+                    <h3 className="font-serif text-[15px] sm:text-lg font-bold text-ink-950 dark:text-paper-50 group-hover:text-editorial-teal line-clamp-2 leading-snug">
                       {proj.title}
                     </h3>
                     <p className="text-xs text-ink-600 dark:text-ink-400 line-clamp-2 leading-relaxed">
                       {proj.desc}
                     </p>
                   </div>
-                  <span className="text-xs font-semibold text-editorial-teal inline-flex items-center gap-1">
+                  <span className="hidden sm:inline-flex text-xs font-semibold text-editorial-teal items-center gap-1">
                     {tx({ vi: "Truy cập nền tảng", en: "Visit platform", zh: "访问平台" })}{' '}
                     <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                   </span>
@@ -1959,7 +1959,7 @@ export const HomePage: React.FC = () => {
 
       {/* 9. EDITORIAL MISSION & COLOPHON */}
       <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-200/70 dark:bg-ink-900 p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-200/70 dark:bg-ink-900 p-5 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-center">
           <div className="lg:col-span-7 space-y-3.5">
             <h2 className="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-ink-950 dark:text-paper-50">
               {t('home.aboutTitle')}
@@ -1967,7 +1967,7 @@ export const HomePage: React.FC = () => {
             <p className="text-sm sm:text-base text-ink-700 dark:text-ink-300 leading-relaxed max-w-[62ch]">
               {t('home.aboutDesc')}
             </p>
-            <div className="flex flex-wrap items-center gap-5 pt-2 text-xs font-semibold">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5 pt-2 text-xs font-semibold">
               <Link to="/ve-chung-toi/" className="text-editorial-teal hover:underline">
                 {tx({ vi: "Sứ mệnh & Ban biên tập →", en: "Editorial Mission & Faculty →", zh: "编辑使命与教职团队 →" })}
               </Link>
@@ -1981,7 +1981,7 @@ export const HomePage: React.FC = () => {
           </div>
 
           <div className="lg:col-span-5 space-y-3.5">
-            <blockquote className="p-5 rounded-xl bg-paper-50 dark:bg-ink-950 border border-paper-300 dark:border-ink-800 space-y-2">
+            <blockquote className="p-4 sm:p-5 rounded-xl bg-paper-50 dark:bg-ink-950 border border-paper-300 dark:border-ink-800 space-y-2">
               <p className="font-serif italic text-sm sm:text-base text-ink-900 dark:text-paper-100 leading-[1.45] pb-1">
                 {tx({ vi: "“Công nghệ định hình lại cách nền kinh tế vận hành và phân bổ niềm tin. Chủ động tiếp cận tri thức mở hôm nay là cách tốt nhất để không bị bỏ lại phía sau.”", en: "“Technology reshapes how economies allocate capital and trust. Starting early with open knowledge keeps learners and businesses ahead.”", zh: "“技术重塑了经济体分配资本和信任的方式。尽早接触开放知识能让学习者和企业保持领先。”" })}
               </p>
