@@ -1,0 +1,254 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-ai-ngay-2026-12-17",
+  "pillar_slug": "tin-tri-tue-nhan-tao",
+  "published_at": "2026-12-17T09:05:00+07:00",
+  "reading_minutes": 4,
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-17",
+    "period_range": {
+      "from": "2026-12-17",
+      "to": "2026-12-17"
+    },
+    "focus_tags": [
+      "mo-hinh-nen-tang",
+      "ai-agent-tu-dong-hoa",
+      "ai-doanh-nghiep-ung-dung"
+    ],
+    "kpi_strip": [
+      {
+        "value": "88.4%",
+        "label": {
+          "vi": "Duplex 1 trên bốn tác vụ hội thoại",
+          "en": "Duplex 1 across four dialogue tasks",
+          "zh": "Duplex 1四项对话测试均分"
+        },
+        "trend": "neutral"
+      },
+      {
+        "value": "70+",
+        "label": {
+          "vi": "Ngôn ngữ Gemini Live 1 hỗ trợ",
+          "en": "Languages supported by Gemini Live 1",
+          "zh": "Gemini Live 1支持的语言数"
+        },
+        "trend": "neutral"
+      },
+      {
+        "value": "95%",
+        "label": {
+          "vi": "Mức giảm đơn giá đầu vào lưu đệm",
+          "en": "Cached input price discount",
+          "zh": "缓存输入价格折扣"
+        },
+        "trend": "neutral"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "gia-dau-vao-luu-dem",
+      "type": "bar",
+      "title": {
+        "vi": "Đơn giá đầu vào của hai mẫu Gemini Live mới",
+        "en": "Input rates for the two new Gemini Live models",
+        "zh": "两款Gemini Live新模型的输入单价"
+      },
+      "subtitle": {
+        "vi": "Chuẩn hóa đơn giá đầu vào thông thường về 100. Mức giảm chỉ áp dụng cho dữ liệu lưu đệm.",
+        "en": "Standard input rate indexed to 100. The discount applies only to cached input.",
+        "zh": "以标准输入单价为100，折扣仅适用于缓存输入。"
+      },
+      "unit": {
+        "vi": "Chỉ số đơn giá",
+        "en": "Unit price index",
+        "zh": "单价指数"
+      },
+      "source": {
+        "vi": "Google DeepMind, công bố Gemini Live ngày 16/12/2026",
+        "en": "Google DeepMind, Gemini Live announcement, December 16, 2026",
+        "zh": "谷歌DeepMind，2026年12月16日Gemini Live公告"
+      },
+      "as_of": "2026-12-16",
+      "x_labels": {
+        "vi": [
+          "Đầu vào thông thường",
+          "Đầu vào lưu đệm"
+        ],
+        "en": [
+          "Standard input",
+          "Cached input"
+        ],
+        "zh": [
+          "标准输入",
+          "缓存输入"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Đơn giá tương đối",
+            "en": "Relative unit price",
+            "zh": "相对单价"
+          },
+          "values": [
+            100,
+            5
+          ]
+        }
+      ]
+    }
+  ],
+  "title": {
+    "vi": "Bản tin AI 17/12/2026: Gemini vừa nghe vừa nói, GitHub đưa Copilot vào Xcode ổn định",
+    "en": "AI News December 17, 2026: Gemini Talks and Listens at Once, Copilot Reaches Stable Xcode",
+    "zh": "2026年12月17日AI晨报：Gemini边说边听，Copilot登陆Xcode稳定版"
+  },
+  "excerpt": {
+    "vi": "Gemini Live Duplex 1 tiếp tục nghe và quan sát khi trả lời. GitHub đưa Copilot vào Xcode 27.3 và mở thử nghiệm ứng dụng tương tác trong Copilot.",
+    "en": "Gemini Live Duplex 1 keeps listening and watching as it talks. GitHub brings Copilot to Xcode 27.3 and previews interactive apps.",
+    "zh": "Gemini Live Duplex 1在回答时仍能听取发言并观察画面。GitHub将Copilot带入Xcode 27.3，并开放交互应用预览。"
+  },
+  "tldr": {
+    "vi": "Google ra mắt hai mô hình hội thoại và giảm 95% đơn giá đầu vào lưu đệm. GitHub hỗ trợ Copilot trên Xcode 27.3 và thử nghiệm MCP Apps.",
+    "en": "Google launches two dialogue models with a 95% discount on cached input. GitHub brings Copilot to Xcode 27.3 and previews MCP Apps.",
+    "zh": "谷歌推出两款对话模型，缓存输入单价降低95%。GitHub在Xcode 27.3中支持Copilot，并开放MCP应用预览。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Bản tin AI 17/12/2026: Gemini Live và Copilot trên Xcode",
+      "en": "AI News December 17, 2026: Gemini Live and Copilot for Xcode",
+      "zh": "2026年12月17日AI快讯：Gemini Live与Xcode中的Copilot"
+    },
+    "description": {
+      "vi": "Gemini Live Duplex 1 tiếp tục nghe và quan sát khi trả lời. GitHub đưa Copilot vào Xcode 27.3 và mở thử nghiệm ứng dụng tương tác trong Copilot.",
+      "en": "Gemini Live Duplex 1 keeps listening and watching as it talks. GitHub brings Copilot to Xcode 27.3 and previews interactive apps.",
+      "zh": "Gemini Live Duplex 1在回答时仍能听取发言并观察画面。GitHub将Copilot带入Xcode 27.3，并开放交互应用预览。"
+    }
+  },
+  "featured_image": {
+    "file": "tin-ai-ngay-2026-12-17-gemini-hoi-thoai.webp",
+    "alt": {
+      "vi": "Hai dải sóng âm đi qua các khung hội thoại trên nền xanh đậm.",
+      "en": "Two audio waveforms crossing dialogue frames on a dark blue background.",
+      "zh": "深蓝背景上的两个对话框与穿过它们的两道声波。"
+    },
+    "caption": {
+      "vi": "VNEconomics minh họa mô hình hội thoại hai chiều.",
+      "en": "Illustration of bidirectional voice dialogue by VNEconomics.",
+      "zh": "VNEconomics绘制的双向语音对话示意图。"
+    }
+  },
+  "images": [],
+  "citations": {
+    "vi": [
+      {
+        "publisher": "Google DeepMind",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+        "title": "Google ra mắt Gemini Live 1 và Gemini Live Duplex 1",
+        "published_at": "2026-12-16",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "publisher": "GitHub",
+        "url": "https://blog.github.com/changelog/2026-12-16-github-copilot-in-xcode-now-in-stable-ga/",
+        "title": "GitHub Copilot phát hành chính thức trên Xcode",
+        "published_at": "2026-12-16",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "publisher": "GitHub",
+        "url": "https://blog.github.com/changelog/2026-12-16-mcp-apps-in-ghcp-app-public-preview/",
+        "title": "MCP Apps trong ứng dụng GitHub Copilot",
+        "published_at": "2026-12-16",
+        "accessed_at": "2026-12-17"
+      }
+    ],
+    "en": [
+      {
+        "publisher": "Google DeepMind",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+        "title": "Gemini Live 1 and Gemini Live Duplex 1",
+        "published_at": "2026-12-16",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "publisher": "GitHub",
+        "url": "https://blog.github.com/changelog/2026-12-16-github-copilot-in-xcode-now-in-stable-ga/",
+        "title": "GitHub Copilot is now generally available in Xcode",
+        "published_at": "2026-12-16",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "publisher": "GitHub",
+        "url": "https://blog.github.com/changelog/2026-12-16-mcp-apps-in-ghcp-app-public-preview/",
+        "title": "MCP Apps in the GitHub Copilot app",
+        "published_at": "2026-12-16",
+        "accessed_at": "2026-12-17"
+      }
+    ],
+    "zh": [
+      {
+        "publisher": "Google DeepMind",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+        "title": "谷歌推出两款Gemini Live模型",
+        "published_at": "2026-12-16",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "publisher": "GitHub",
+        "url": "https://blog.github.com/changelog/2026-12-16-github-copilot-in-xcode-now-in-stable-ga/",
+        "title": "GitHub Copilot在Xcode正式上线",
+        "published_at": "2026-12-16",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "publisher": "GitHub",
+        "url": "https://blog.github.com/changelog/2026-12-16-mcp-apps-in-ghcp-app-public-preview/",
+        "title": "GitHub Copilot应用中的MCP交互工具",
+        "published_at": "2026-12-16",
+        "accessed_at": "2026-12-17"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Google áp dụng mức giảm đơn giá 95% cho phần nào?",
+      "options": [
+        "Toàn bộ hóa đơn phiên hội thoại",
+        "Phần dữ liệu đầu vào được lưu đệm",
+        "Toàn bộ dữ liệu đầu ra",
+        "Giá thuê bao GitHub Copilot"
+      ],
+      "correctIndex": 1,
+      "explanation": "Chiết khấu áp dụng cho đầu vào được phục vụ từ bộ nhớ đệm. Mức tiết kiệm của phiên phụ thuộc vào lượng dữ liệu dùng lại.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "What does Google apply the 95% price discount to?",
+      "options": [
+        "The entire conversation bill",
+        "Cached input tokens",
+        "All output tokens",
+        "The GitHub Copilot subscription"
+      ],
+      "correctIndex": 1,
+      "explanation": "The discount applies to cached input tokens. Total savings depend on how much input is reused.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "谷歌的95%单价折扣适用于哪部分？",
+      "options": [
+        "整场对话的账单",
+        "缓存的输入词元",
+        "全部输出词元",
+        "GitHub Copilot订阅费"
+      ],
+      "correctIndex": 1,
+      "explanation": "折扣适用于缓存输入词元。整场对话节省的费用取决于复用的输入量。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}
