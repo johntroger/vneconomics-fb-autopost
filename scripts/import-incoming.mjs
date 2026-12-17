@@ -51,19 +51,25 @@ for (const p of posts) {
   });
 }
 
-// 2. Nhập MySQL (upsert theo slug, chạy lại không tạo trùng)
-const result = await retry('import', async () => {
-  const r = await fetch(`${base}/api/content_import.php`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'X-Admin-Token': token },
-    body: JSON.stringify({ posts }),
-  });
-  const t = await r.text();
-  if (r.status === 401 || r.status === 403) throw new Error(`xác thực bị từ chối (${r.status}) — dừng`);
-  const snippet = t ? `: ${t.replace(/\s+/g, ' ').slice(0, 180)}` : '';
-  return { ok: r.ok, value: t, msg: `HTTP ${r.status}${snippet}` };
-}, 12);
-console.log('Import:', result);
+// 2. Nhập MySQL (upsert theo slug, chạy lại không tạo trùng).
+// API nhận tối đa 50 bài mỗi lần (INVALID_PAYLOAD nếu nhiều hơn), nên chia lô.
+const BATCH = 50;
+for (let i = 0; i < posts.length; i += BATCH) {
+  const batch = posts.slice(i, i + BATCH);
+  const label = `import ${i + 1}-${i + batch.length}/${posts.length}`;
+  const result = await retry(label, async () => {
+    const r = await fetch(`${base}/api/content_import.php`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Admin-Token': token },
+      body: JSON.stringify({ posts: batch }),
+    });
+    const t = await r.text();
+    if (r.status === 401 || r.status === 403) throw new Error(`xác thực bị từ chối (${r.status}) — dừng`);
+    const snippet = t ? `: ${t.replace(/\s+/g, ' ').slice(0, 180)}` : '';
+    return { ok: r.ok, value: t, msg: `HTTP ${r.status}${snippet}` };
+  }, 12);
+  console.log(`Import (${label}):`, result);
+}
 
 // 3. Sitemap phải chứa slug
 for (const p of posts) {
