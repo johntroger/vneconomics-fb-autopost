@@ -1,0 +1,372 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-tai-san-so-ngay-2026-12-17",
+  "pillar_slug": "tin-tai-san-so",
+  "published_at": "2026-12-17T09:10:00+07:00",
+  "reading_minutes": 4,
+  "title": {
+    "vi": "Tài sản số 17/12 – Bitcoin hồi lên 44.014 USD sau khi chạm đáy",
+    "en": "Digital assets, Dec 17 – Bitcoin recovers to $44,014",
+    "zh": "12月17日数字资产早报：比特币盘中下探后回升至44,014美元"
+  },
+  "excerpt": {
+    "vi": "Bitcoin hồi khoảng 3,5% từ đáy trong ngày, Ether giảm 1,52%. Việt Nam sắp áp dụng hướng dẫn công bố thông tin cho thị trường tài sản mã hóa.",
+    "en": "Bitcoin recovered about 3.5% from its intraday low and Ether fell 1.52%. Vietnam’s crypto disclosure guidance takes effect on December 18.",
+    "zh": "比特币较盘中低点回升约3.5%，以太币收盘下跌1.52%。越南加密资产市场信息披露指引将于12月18日生效。"
+  },
+  "tldr": {
+    "vi": "Bitcoin chốt 44.014,47 USD, giảm 0,52% so với hôm trước. ADA tăng phiên thứ hai liên tiếp. Circle nêu trường hợp dùng USDC để thu phí định kỳ.",
+    "en": "Bitcoin closed at $44,014.47, down 0.52%. ADA extended its rebound. Circle profiled an example of using USDC for recurring payments.",
+    "zh": "比特币下跌0.52%，收于44,014.47美元。艾达币连续第二天上涨。Circle介绍了使用USDC定期收款的案例。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Tài sản số 17/12 – Bitcoin hồi lên 44.014 USD sau khi chạm đáy",
+      "en": "Digital assets, Dec 17 – Bitcoin recovers to $44,014",
+      "zh": "12月17日数字资产早报：比特币盘中下探后回升至44,014美元"
+    },
+    "description": {
+      "vi": "Bitcoin hồi khoảng 3,5% từ đáy trong ngày, Ether giảm 1,52%. Việt Nam sắp áp dụng hướng dẫn công bố thông tin cho thị trường tài sản mã hóa.",
+      "en": "Bitcoin recovered about 3.5% from its intraday low and Ether fell 1.52%. Vietnam’s crypto disclosure guidance takes effect on December 18.",
+      "zh": "比特币较盘中低点回升约3.5%，以太币收盘下跌1.52%。越南加密资产市场信息披露指引将于12月18日生效。"
+    }
+  },
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-17",
+    "period_range": {
+      "from": "2026-12-17",
+      "to": "2026-12-17"
+    },
+    "focus_tags": [
+      "thi-truong-btc-eth",
+      "stablecoin-thanh-khoan",
+      "phap-ly-tai-san-so",
+      "cardano-he-sinh-thai"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "BTC chốt 16/12",
+          "en": "BTC Dec 16 close",
+          "zh": "BTC 12月16日收盘"
+        },
+        "value": "$44,014.47",
+        "trend": "down",
+        "change": {
+          "vi": "-0,52% trong ngày",
+          "en": "-0.52% daily",
+          "zh": "当日 -0.52%"
+        }
+      },
+      {
+        "label": {
+          "vi": "ETH chốt 16/12",
+          "en": "ETH Dec 16 close",
+          "zh": "ETH 12月16日收盘"
+        },
+        "value": "$1,358.85",
+        "trend": "down",
+        "change": {
+          "vi": "-1,52% trong ngày",
+          "en": "-1.52% daily",
+          "zh": "当日 -1.52%"
+        }
+      },
+      {
+        "label": {
+          "vi": "SOL chốt 16/12",
+          "en": "SOL Dec 16 close",
+          "zh": "SOL 12月16日收盘"
+        },
+        "value": "$54.1916",
+        "trend": "down",
+        "change": {
+          "vi": "-1,23% trong ngày",
+          "en": "-1.23% daily",
+          "zh": "当日 -1.23%"
+        }
+      },
+      {
+        "label": {
+          "vi": "ADA chốt 16/12",
+          "en": "ADA Dec 16 close",
+          "zh": "ADA 12月16日收盘"
+        },
+        "value": "$0.120508",
+        "trend": "up",
+        "change": {
+          "vi": "+0,73% trong ngày",
+          "en": "+0.73% daily",
+          "zh": "当日 +0.73%"
+        }
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "bien-dong-chot-16-12",
+      "type": "grouped_bar",
+      "title": {
+        "vi": "Biến động giá chốt ngày 16/12",
+        "en": "Returns through the December 16 close",
+        "zh": "截至12月16日收盘的涨跌幅"
+      },
+      "unit": {
+        "vi": "%",
+        "en": "%",
+        "zh": "百分比"
+      },
+      "x_labels": {
+        "vi": [
+          "BTC",
+          "ETH",
+          "SOL",
+          "ADA"
+        ],
+        "en": [
+          "BTC",
+          "ETH",
+          "SOL",
+          "ADA"
+        ],
+        "zh": [
+          "比特币",
+          "以太币",
+          "索拉纳币",
+          "艾达币"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "So với 15/12",
+            "en": "From Dec 15",
+            "zh": "较12月15日"
+          },
+          "values": [
+            -0.52,
+            -1.52,
+            -1.23,
+            0.73
+          ]
+        },
+        {
+          "name": {
+            "vi": "So với 14/12",
+            "en": "From Dec 14",
+            "zh": "较12月14日"
+          },
+          "values": [
+            -3.7,
+            -1.81,
+            -2.97,
+            2.4
+          ]
+        }
+      ],
+      "source": {
+        "vi": "VNEconomics tính từ giá chốt UTC của CoinPaprika",
+        "en": "VNEconomics calculations from CoinPaprika UTC closes",
+        "zh": "VNEconomics 根据 CoinPaprika 世界时收盘价计算"
+      },
+      "as_of": "2026-12-16"
+    }
+  ],
+  "images": [],
+  "citations": {
+    "vi": [
+      {
+        "publisher": "CoinPaprika",
+        "title": "Lịch sử giá BTC",
+        "url": "https://coinpaprika.com/coin/btc-bitcoin",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "publisher": "CoinPaprika",
+        "title": "Lịch sử giá ETH",
+        "url": "https://coinpaprika.com/coin/eth-ethereum",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "publisher": "CoinPaprika",
+        "title": "Lịch sử giá SOL",
+        "url": "https://coinpaprika.com/coin/sol-solana",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "publisher": "CoinPaprika",
+        "title": "Lịch sử giá ADA",
+        "url": "https://coinpaprika.com/coin/ada-cardano",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "url": "https://www.circle.com/blog/eleven-businesses-later-the-founder-story-behind-papaya-finance",
+        "title": "Papaya Finance và thanh toán định kỳ bằng USDC",
+        "publisher": "Circle",
+        "published_at": "2026-12-16",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "url": "https://vanban.chinhphu.vn/?docid=220182&pageid=27160",
+        "title": "Thông tư 165/2026/TT-BTC",
+        "publisher": "Bộ Tài chính",
+        "published_at": "2026-10-31",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "url": "https://1thegioi.vn/tu-ngay-18-12-san-giao-dich-tai-san-ma-hoa-phai-cong-khai-nhung-thong-tin-gi-263271.html",
+        "title": "Các dữ liệu thị trường cần công bố theo Điều 10",
+        "publisher": "Một Thế Giới",
+        "published_at": "2026-12-16",
+        "accessed_at": "2026-12-17"
+      }
+    ],
+    "en": [
+      {
+        "publisher": "CoinPaprika",
+        "title": "Historical prices for BTC",
+        "url": "https://coinpaprika.com/coin/btc-bitcoin",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "publisher": "CoinPaprika",
+        "title": "Historical prices for ETH",
+        "url": "https://coinpaprika.com/coin/eth-ethereum",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "publisher": "CoinPaprika",
+        "title": "Historical prices for SOL",
+        "url": "https://coinpaprika.com/coin/sol-solana",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "publisher": "CoinPaprika",
+        "title": "Historical prices for ADA",
+        "url": "https://coinpaprika.com/coin/ada-cardano",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "url": "https://www.circle.com/blog/eleven-businesses-later-the-founder-story-behind-papaya-finance",
+        "title": "Papaya Finance and recurring USDC payments",
+        "publisher": "Circle",
+        "published_at": "2026-12-16",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "url": "https://vanban.chinhphu.vn/?docid=220182&pageid=27160",
+        "title": "Circular 165/2026/TT-BTC",
+        "publisher": "Vietnam Ministry of Finance",
+        "published_at": "2026-10-31",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "url": "https://1thegioi.vn/tu-ngay-18-12-san-giao-dich-tai-san-ma-hoa-phai-cong-khai-nhung-thong-tin-gi-263271.html",
+        "title": "Market data disclosure under Article 10",
+        "publisher": "Mot The Gioi",
+        "published_at": "2026-12-16",
+        "accessed_at": "2026-12-17"
+      }
+    ],
+    "zh": [
+      {
+        "publisher": "CoinPaprika",
+        "title": "历史价格：BTC",
+        "url": "https://coinpaprika.com/coin/btc-bitcoin",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "publisher": "CoinPaprika",
+        "title": "历史价格：ETH",
+        "url": "https://coinpaprika.com/coin/eth-ethereum",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "publisher": "CoinPaprika",
+        "title": "历史价格：SOL",
+        "url": "https://coinpaprika.com/coin/sol-solana",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "publisher": "CoinPaprika",
+        "title": "历史价格：ADA",
+        "url": "https://coinpaprika.com/coin/ada-cardano",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "url": "https://www.circle.com/blog/eleven-businesses-later-the-founder-story-behind-papaya-finance",
+        "title": "Papaya Finance与USDC定期付款",
+        "publisher": "Circle",
+        "published_at": "2026-12-16",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "url": "https://vanban.chinhphu.vn/?docid=220182&pageid=27160",
+        "title": "第165/2026/TT-BTC号通知",
+        "publisher": "越南财政部",
+        "published_at": "2026-10-31",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "url": "https://1thegioi.vn/tu-ngay-18-12-san-giao-dich-tai-san-ma-hoa-phai-cong-khai-nhung-thong-tin-gi-263271.html",
+        "title": "第10条规定的市场数据披露",
+        "publisher": "Mot The Gioi",
+        "published_at": "2026-12-16",
+        "accessed_at": "2026-12-17"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Trong bốn tài sản được theo dõi, đồng nào tăng giá ngày 16/12?",
+      "options": [
+        "BTC",
+        "ETH",
+        "SOL",
+        "ADA"
+      ],
+      "correctIndex": 3,
+      "explanation": "ADA tăng khoảng 0,73% trong khi Bitcoin, Ether và SOL cùng giảm.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "Which of the four tracked assets gained on December 16?",
+      "options": [
+        "BTC",
+        "ETH",
+        "SOL",
+        "ADA"
+      ],
+      "correctIndex": 3,
+      "explanation": "ADA rose about 0.73% while Bitcoin, Ether and SOL fell.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "四种跟踪资产中，哪种在12月16日上涨？",
+      "options": [
+        "比特币",
+        "以太币",
+        "索拉纳币",
+        "艾达币"
+      ],
+      "correctIndex": 3,
+      "explanation": "艾达币上涨约0.73%，比特币、以太币和索拉纳币均下跌。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  },
+  "featured_image": {
+    "file": "tin-tai-san-so-ngay-2026-12-17-bitcoin.jpg",
+    "alt": {
+      "vi": "Đồng xu Bitcoin màu vàng trước mạng lưới kết nối toàn cầu",
+      "en": "A gold Bitcoin coin in front of a global network",
+      "zh": "全球互联网络前的一枚金色比特币硬币"
+    },
+    "caption": {
+      "vi": "Minh họa thị trường tài sản số toàn cầu.",
+      "en": "Illustration of the global digital asset market.",
+      "zh": "全球数字资产市场示意图。"
+    }
+  }
+}
