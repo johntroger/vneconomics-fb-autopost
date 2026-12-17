@@ -691,10 +691,10 @@ export const HomePage: React.FC = () => {
       />
 
       {/* 2. EDITORIAL FRONT-PAGE HERO & INTEGRATED COMMAND SEARCH */}
-      <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 !mt-5 sm:!mt-9 space-y-6">
+      <section className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pt-2 sm:pt-4 space-y-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-start">
           {/* Left 7 Cols: Masthead Value Prop + Integrated Search + Primary CTAs */}
-          <div className="lg:col-span-7 lg:self-center space-y-4 sm:space-y-6">
+          <div className="lg:col-span-7 space-y-4 sm:space-y-6">
             <div className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] sm:text-xs font-mono font-medium text-editorial-teal dark:text-emerald-400">
               <span>
                 {stats.posts} {tx({ vi: "bài phân tích", en: "research articles", zh: "研究文章" })}
