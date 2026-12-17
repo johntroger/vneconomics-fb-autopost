@@ -141,7 +141,7 @@ export const GoldPriceSection: React.FC<Props> = ({ bundle, lang, faq }) => {
   return (
     <div className="space-y-6">
       {/* 1. Headline cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div className="grid grid-cols-2 2xl:grid-cols-4 gap-3 sm:gap-4">
         <div className="col-span-2 sm:col-span-1 p-4 sm:p-5 rounded-2xl border border-amber-300/70 dark:border-amber-800 bg-gradient-to-br from-amber-50 to-paper-50 dark:from-amber-950/30 dark:to-ink-900 space-y-1.5">
           <div className="text-xs font-semibold text-amber-800 dark:text-amber-300">
             {tx({ vi: 'Vàng miếng SJC', en: 'SJC gold bar', zh: 'SJC 金条' })}
@@ -152,7 +152,7 @@ export const GoldPriceSection: React.FC<Props> = ({ bundle, lang, faq }) => {
             )}
           </div>
           <div className="flex items-baseline gap-1.5">
-            <span className="text-2xl sm:text-[1.7rem] font-bold tabular-nums text-ink-950 dark:text-paper-50">{formatMillions(barSell, lang)}</span>
+            <span className="whitespace-nowrap text-2xl sm:text-[1.7rem] font-bold tabular-nums text-ink-950 dark:text-paper-50">{formatMillions(barSell, lang)}</span>
             <span className="text-[11px] text-ink-500">{perTaelShort}</span>
           </div>
           <div className="text-xs text-ink-600 dark:text-ink-300 tabular-nums">
@@ -164,7 +164,7 @@ export const GoldPriceSection: React.FC<Props> = ({ bundle, lang, faq }) => {
         <div className={`${card} p-4 sm:p-5 space-y-1.5`}>
           <div className="text-xs font-semibold text-ink-600 dark:text-ink-300">{tx({ vi: 'Nhẫn trơn 9999', en: '9999 plain ring', zh: '9999 素金戒指' })}</div>
           <div className="flex items-baseline gap-1">
-            <span className="text-xl sm:text-2xl font-bold tabular-nums">{ringSell ? formatMillions(ringSell, lang) : '—'}</span>
+            <span className="whitespace-nowrap text-xl sm:text-2xl font-bold tabular-nums">{ringSell ? formatMillions(ringSell, lang) : '—'}</span>
           </div>
           <div className="text-xs text-ink-500 tabular-nums">
             {tx({ vi: 'Mua', en: 'Buy', zh: '买入' })} {ringBuy ? formatMillions(ringBuy, lang) : '—'}
