@@ -30,7 +30,7 @@ interface MarketSidebarWidgetsProps {
 }
 
 function fmtVnd(val: number, _isEn: boolean): string {
-  return `${Math.round(val).toLocaleString(tx({ vi: "vi-VN", en: "en-US", zh: "zh-CN" }))} ${tx({ vi: "₫", en: "VND", zh: "CNY" })}`;
+  return `${Math.round(val).toLocaleString(tx({ vi: "vi-VN", en: "en-US", zh: "zh-CN" }))} ${tx({ vi: "₫", en: "VND", zh: "越南盾" })}`;
 }
 
 function fmtUsd(val: number, decimals = 2): string {

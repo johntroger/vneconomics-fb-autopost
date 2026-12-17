@@ -1,4 +1,29 @@
+import { localizeGoldName } from './gold/goldModel.ts';
 import type { MarketType } from '../../core/types/index.ts';
+
+export type GoldItemGroup = 'bar' | 'ring' | 'jewelry';
+
+export interface GoldBoardItem {
+  id: string;
+  name: string;
+  karat: string;
+  group: GoldItemGroup;
+  /** VND per tael (lượng, 37.5 g). */
+  buyVnd: number;
+  sellVnd: number;
+  buyChangeVnd?: number;
+  sellChangeVnd?: number;
+}
+
+export interface GoldBrandBoard {
+  id: string;
+  name: string;
+  region?: string;
+  updatedAt?: string;
+  sourceUrl?: string;
+  stale?: boolean;
+  items: GoldBoardItem[];
+}
 
 export interface MarketMenuItem {
   type: MarketType;
@@ -29,13 +54,13 @@ export const MARKET_MENU_ITEMS: MarketMenuItem[] = [
   {
     type: 'gold',
     path: '/gia-vang/',
-    titleVi: 'Giá Vàng & Chênh lệch SJC',
-    titleEn: 'Gold Prices & SJC Spread',
-    titleZh: '黄金价格与 SJC 价差',
-    descVi: 'Biểu đồ giá vàng SJC tuần qua, bảng giá SJC/PNJ/DOJI/BTMC từ giavangvietnam.com & XAU/USD realtime',
-    descEn: '7-day SJC gold chart, SJC/PNJ/DOJI/BTMC boards via giavangvietnam.com & live XAU/USD spread',
-    descZh: '7 日 SJC 金价走势、SJC/PNJ/DOJI/BTMC 报价表及实时 XAU/USD 价差',
-    sourceLabel: 'giavangvietnam.com • Binance PAXG/XAU • Vietcombank FX',
+    titleVi: 'Giá vàng hôm nay',
+    titleEn: 'Gold Price Today in Vietnam',
+    titleZh: '越南今日金价',
+    descVi: 'Giá vàng SJC, nhẫn 9999, PNJ cập nhật từ nguồn chính thức; biểu đồ 7 ngày đến 1 năm so với vàng thế giới quy đổi và chênh lệch trong nước.',
+    descEn: 'Official SJC bar, 9999 ring and PNJ gold prices with 7-day to 1-year charts against world gold converted to VND, plus the domestic premium.',
+    descZh: 'SJC 金条、9999 金戒指与 PNJ 官方金价，7 天至 1 年走势对比国际金价换算及国内溢价。',
+    sourceLabel: 'SJC • PNJ • Binance PAXG • Vietcombank',
     accentColor: '#D97706',
   },
   {
@@ -191,7 +216,15 @@ export interface MarketBundle {
     usdVnd: number;
     globalVndPerTael: number;
     sjcReferenceSellVnd: number;
+    /** Official SJC bar buy price (VND/tael) when the SJC feed is live. */
+    sjcReferenceBuyVnd?: number | null;
+    ringSellVnd?: number | null;
+    ringBuyVnd?: number | null;
     spreadVnd: number;
+    /** True when sjcReferenceSellVnd comes from the official SJC/PNJ board, not an estimate. */
+    domesticLive?: boolean;
+    domesticStale?: boolean;
+    brands?: GoldBrandBoard[];
     vnGoldItems: { name: string; karat: string; buyVnd: number; sellVnd: number; updatedAt: string }[];
     updatedAt: string;
     source: string;
@@ -281,17 +314,21 @@ export const FALLBACK_MARKET_BUNDLE: MarketBundle = {
     source: 'Vietcombank Official XML • Open ExchangeRate API',
   },
   gold: {
-    xauUsd: 2655,
-    xauChange24h: 0.45,
-    usdVnd: 25450,
-    globalVndPerTael: 81470000,
-    sjcReferenceSellVnd: 85200000,
-    spreadVnd: 3730000,
+    xauUsd: 3666,
+    xauChange24h: 0.17,
+    usdVnd: 26320,
+    globalVndPerTael: 116330000,
+    sjcReferenceSellVnd: 135500000,
+    sjcReferenceBuyVnd: 131500000,
+    ringSellVnd: 135300000,
+    ringBuyVnd: 131300000,
+    spreadVnd: 19170000,
+    domesticLive: false,
     vnGoldItems: [
-      { name: 'Vàng miếng SJC 9999', karat: '999.9 (24K)', buyVnd: 83200000, sellVnd: 85200000, updatedAt: 'Live Ref' },
-      { name: 'Nhẫn tròn trơn 9999', karat: '999.9 (24K)', buyVnd: 82600000, sellVnd: 84100000, updatedAt: 'Live Ref' },
-      { name: 'Vàng trang sức 999.9', karat: '999.9 (24K)', buyVnd: 81900000, sellVnd: 83800000, updatedAt: 'Live Ref' },
-      { name: 'Vàng tây trang sức 18K', karat: '750 (18K)', buyVnd: 59800000, sellVnd: 62300000, updatedAt: 'Live Ref' },
+      { name: 'Vàng miếng SJC 9999', karat: '999.9 (24K)', buyVnd: 131500000, sellVnd: 135500000, updatedAt: 'Live Ref' },
+      { name: 'Nhẫn tròn trơn 9999', karat: '999.9 (24K)', buyVnd: 131300000, sellVnd: 135300000, updatedAt: 'Live Ref' },
+      { name: 'Vàng trang sức 999.9', karat: '999.9 (24K)', buyVnd: 130800000, sellVnd: 134800000, updatedAt: 'Live Ref' },
+      { name: 'Vàng tây trang sức 18K', karat: '750 (18K)', buyVnd: 91460000, sellVnd: 101260000, updatedAt: 'Live Ref' },
     ],
     updatedAt: new Date().toISOString(),
     source: 'Binance PAXG/XAU • Vietcombank FX',
@@ -590,19 +627,6 @@ export function computeLivePaperPrices(bundle: MarketBundle): Record<'SJC' | 'BT
 
 export function localizeGoldProductName(name: string, isEn: boolean): string {
   if (!isEn) return name;
-  const lower = name.toLowerCase();
-  if (lower.includes('sjc')) return 'SJC 9999 Gold Bullion';
-  if (lower.includes('nhẫn') || lower.includes('nhan') || lower.includes('tròn')) return '9999 Plain Gold Ring';
-  if (lower.includes('18k') || lower.includes('750')) return '18K Jewelry Gold (750)';
-  if (lower.includes('14k') || lower.includes('585')) return '14K Jewelry Gold (585)';
-  if (lower.includes('trang sức') || lower.includes('trang suc')) return '24K Fine Jewelry Gold';
-  if (lower.includes('bảo tín') || lower.includes('btmc') || lower.includes('rồng thăng long')) {
-    return 'BTMC Thang Long Gold Dragon 999.9';
-  }
-  // Fallback ASCII strip for any unexpected Vietnamese live feed label in EN mode
-  return name
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/đ/g, 'd')
-    .replace(/Đ/g, 'D');
+  const zh = typeof window !== 'undefined' && /^\/zh(\/|$)/i.test(window.location?.pathname || '');
+  return localizeGoldName(name, zh ? 'zh' : 'en');
 }

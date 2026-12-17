@@ -70,7 +70,7 @@ function formatCompactUsd(val: number): string {
 
 function formatVnd(val: number, _isEn: boolean): string {
   if (!Number.isFinite(val)) return tx({ vi: "0 ₫", en: "0 VND", zh: "0 越南盾" });
-  return `${Math.round(val).toLocaleString(tx({ vi: "vi-VN", en: "en-US", zh: "zh-CN" }))} ${tx({ vi: "₫", en: "VND", zh: "CNY" })}`;
+  return `${Math.round(val).toLocaleString(tx({ vi: "vi-VN", en: "en-US", zh: "zh-CN" }))} ${tx({ vi: "₫", en: "VND", zh: "越南盾" })}`;
 }
 
 function formatCompactVnd(val: number, isEn: boolean): string {
