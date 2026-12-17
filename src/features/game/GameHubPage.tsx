@@ -295,7 +295,7 @@ export const GameHubPage: React.FC = () => {
               >
                 {(Object.keys(REFERENCE_MARKET_PRICES) as PaperPosition['symbol'][]).map((sym) => (
                   <option key={sym} value={sym}>
-                    {isEn ? MARKET_LABELS_EN[sym] : REFERENCE_MARKET_PRICES[sym].label} — {REFERENCE_MARKET_PRICES[sym].priceVnd.toLocaleString(tx({ vi: "vi-VN", en: "en-US", zh: "zh-CN" }))} {tx({ vi: "₫", en: "VND", zh: "CNY" })}
+                    {isEn ? MARKET_LABELS_EN[sym] : REFERENCE_MARKET_PRICES[sym].label} — {REFERENCE_MARKET_PRICES[sym].priceVnd.toLocaleString(tx({ vi: "vi-VN", en: "en-US", zh: "zh-CN" }))} {tx({ vi: "₫", en: "VND", zh: "越南盾" })}
                   </option>
                 ))}
               </select>

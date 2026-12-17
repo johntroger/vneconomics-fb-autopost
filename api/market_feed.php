@@ -9,18 +9,20 @@
  *   - ?feed=all     : Returns bundled snapshot for Market Hub & Simulation Lab
  *   - ?feed=crypto  : Binance 24h tickers + CoinGecko global + Fear & Greed
  *   - ?feed=forex   : Vietcombank official FX XML + Open ExchangeRate cross rates
- *   - ?feed=gold    : Spot XAU (via PAXGUSDT) + VND conversion + VN SJC/Ring reference
+ *   - ?feed=gold    : Spot XAU (via PAXGUSDT) + VND conversion + SJC/PNJ official boards
+ *   - ?feed=gold_history&days=7|30|90|365 : SJC bar/ring history + world gold converted to VND/tael
  *   - ?feed=macro   : World Bank Vietnam GDP, CPI, FDI, Export/GDP
  *   - ?feed=defi    : DeFiLlama Chains TVL + Cardano top protocols
  *   - ?feed=rates   : Aggregated Vietnam bank deposit & loan reference rates
  */
 
 require_once __DIR__ . '/core/bootstrap.php';
+require_once __DIR__ . '/core/gold_prices.php';
 vneBootstrapApi();
 header('Cache-Control: public, max-age=60, stale-while-revalidate=120');
 
 $feed = strtolower(trim((string)($_GET['feed'] ?? 'all')));
-$allowedFeeds = ['all', 'crypto', 'forex', 'gold', 'macro', 'defi', 'rates'];
+$allowedFeeds = ['all', 'crypto', 'forex', 'gold', 'gold_history', 'macro', 'defi', 'rates'];
 if (!in_array($feed, $allowedFeeds, true)) {
     vneJsonError('Invalid feed parameter.', 400);
 }
@@ -181,7 +183,7 @@ function vneGetForexFeed(): array {
 }
 
 function vneGetGoldFeed(array $cryptoFeed, array $forexFeed): array {
-    $cached = vneCacheGet('market_gold_v1', 180, 'market');
+    $cached = vneCacheGet('market_gold_v2', 120, 'market');
     if (is_array($cached)) {
         return $cached;
     }
@@ -191,36 +193,33 @@ function vneGetGoldFeed(array $cryptoFeed, array $forexFeed): array {
     $usdVnd = (float)($forexFeed['usdVnd'] ?? 25450.0);
 
     // 1 luong (tael) = 37.5g = 1.20565303 troy oz
-    $globalVndPerTael = round($xauUsd * 1.20565303 * $usdVnd);
+    $globalVndPerTael = round($xauUsd * VNE_TAEL_TO_OZ * $usdVnd);
 
-    // Optional BTMC public XML/JSON feed
+    // Bảng giá trong nước chính thức: SJC + PNJ (xem api/core/gold_prices.php)
+    $domestic = vneGetDomesticGoldBrands(true);
+    $brands = is_array($domestic['brands'] ?? null) ? $domestic['brands'] : [];
+
+    $sjcBar = vneFindGoldItem($brands, 'sjc', 'bar') ?? vneFindGoldItem($brands, 'pnj', 'bar');
+    $ring = vneFindGoldItem($brands, 'sjc', 'ring') ?? vneFindGoldItem($brands, 'pnj', 'ring');
+
+    // vnGoldItems giữ định dạng cũ cho máy tính hòa vốn & sàn mô phỏng
     $vnGoldItems = [];
-    $btmcRaw = vneFetchJson('http://api.btmc.vn/api/BTMCAPI/getpricebtmc?key=3kd8ub1llcg9t45hnoh8hmn7t5kc2v', 5);
-    if (isset($btmcRaw['DataList']['Data']) && is_array($btmcRaw['DataList']['Data'])) {
-        $seen = [];
-        foreach ($btmcRaw['DataList']['Data'] as $item) {
-            if (!is_array($item)) continue;
-            $rowNum = (string)($item['@row'] ?? '');
-            $name = (string)($item["@n_{$rowNum}"] ?? '');
-            if ($name === '' || isset($seen[$name])) continue;
-            $seen[$name] = true;
-            $buy = (float)($item["@pb_{$rowNum}"] ?? 0);
-            $sell = (float)($item["@ps_{$rowNum}"] ?? 0);
-            if ($buy > 0 || $sell > 0) {
-                $vnGoldItems[] = [
-                    'name' => $name,
-                    'karat' => (string)($item["@k_{$rowNum}"] ?? '999.9'),
-                    'buyVnd' => $buy * 1000, // BTMC reports in thousands/luong
-                    'sellVnd' => $sell * 1000,
-                    'updatedAt' => (string)($item["@d_{$rowNum}"] ?? ''),
-                ];
-            }
-            if (count($vnGoldItems) >= 8) break;
+    foreach ($brands as $b) {
+        foreach (($b['items'] ?? []) as $it) {
+            $vnGoldItems[] = [
+                'name' => ($b['id'] === 'pnj' ? 'PNJ · ' : '') . $it['name'],
+                'karat' => $it['karat'],
+                'buyVnd' => $it['buyVnd'],
+                'sellVnd' => $it['sellVnd'],
+                'updatedAt' => (string)($b['updatedAt'] ?? ''),
+            ];
+            if (count($vnGoldItems) >= 24) break 2;
         }
     }
 
-    $sjcReferenceSell = !empty($vnGoldItems)
-        ? $vnGoldItems[0]['sellVnd']
+    $hasDomestic = $sjcBar !== null;
+    $sjcReferenceSell = $hasDomestic
+        ? (float)$sjcBar['sellVnd']
         : round($globalVndPerTael * 1.042, -5);
 
     $payload = [
@@ -229,13 +228,19 @@ function vneGetGoldFeed(array $cryptoFeed, array $forexFeed): array {
         'usdVnd' => $usdVnd,
         'globalVndPerTael' => $globalVndPerTael,
         'sjcReferenceSellVnd' => $sjcReferenceSell,
+        'sjcReferenceBuyVnd' => $hasDomestic ? (float)$sjcBar['buyVnd'] : null,
+        'ringSellVnd' => $ring ? (float)$ring['sellVnd'] : null,
+        'ringBuyVnd' => $ring ? (float)$ring['buyVnd'] : null,
         'spreadVnd' => $sjcReferenceSell - $globalVndPerTael,
+        'domesticLive' => $hasDomestic,
+        'domesticStale' => (bool)($domestic['stale'] ?? false),
+        'brands' => $brands,
         'vnGoldItems' => $vnGoldItems,
         'updatedAt' => gmdate('c'),
-        'source' => 'Binance PAXG/XAU • Vietcombank FX • BTMC Reference',
+        'source' => 'SJC • PNJ • Binance PAXG/XAU • Vietcombank FX',
     ];
 
-    vneCacheSet('market_gold_v1', $payload, 'market');
+    vneCacheSet('market_gold_v2', $payload, 'market', 120);
     return $payload;
 }
 
@@ -585,6 +590,11 @@ if ($feed === 'gold') {
     $f = vneGetForexFeed();
     vneJsonSuccess(vneGetGoldFeed($c, $f));
 }
+if ($feed === 'gold_history') {
+    $f = vneGetForexFeed();
+    $days = (int)($_GET['days'] ?? 30);
+    vneJsonSuccess(vneGetGoldHistory($days, (float)($f['usdVnd'] ?? 25450.0)));
+}
 if ($feed === 'defi') {
     vneJsonSuccess(vneGetDefiFeed());
 }
@@ -596,7 +606,7 @@ if ($feed === 'rates') {
 }
 
 // feed === 'all' (Single-Flight Stale-While-Revalidate prevents external API stampedes)
-$bundle = vneCacheGetOrBuild('market_all_bundle_v1', 60, static function () {
+$bundle = vneCacheGetOrBuild('market_all_bundle_v2', 60, static function () {
     $crypto = vneGetCryptoFeed();
     $forex = vneGetForexFeed();
     $gold = vneGetGoldFeed($crypto, $forex);

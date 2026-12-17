@@ -23,7 +23,6 @@ import {
   MARKET_MENU_ITEMS,
   fetchMarketBundle,
   getCachedMarketBundle,
-  localizeGoldProductName,
   subscribeBinanceRealtime,
   type MarketBundle,
 } from './marketFeedService.ts';
@@ -31,7 +30,10 @@ import { LoanDecisionSimulator } from './LoanDecisionSimulator.tsx';
 import { MarketOverviewShowcase } from './MarketOverviewShowcase.tsx';
 import { MarketSidebarWidgets } from './MarketSidebarWidgets.tsx';
 import { SimplizeChartWidget, type SimplizeTicker } from './SimplizeChartWidget.tsx';
-import { tx } from '../../core/i18n/i18nService.ts';
+import { getLanguage, tx } from '../../core/i18n/i18nService.ts';
+import { GoldPriceSection } from './gold/GoldPriceSection.tsx';
+import { buildGoldFaq } from './gold/goldContent.ts';
+import { findBoardItem, formatThousands, pct, vnTodayLabel, worldVndPerTael } from './gold/goldModel.ts';
 
 const SIMPLIZE_VN_INDICES: SimplizeTicker[] = [
   { ticker: 'VNINDEX', type: 'index' },
@@ -61,7 +63,7 @@ function formatCompactUsd(val: number): string {
 }
 
 function formatVnd(val: number, _isEn: boolean): string {
-  return `${Math.round(val).toLocaleString(tx({ vi: "vi-VN", en: "en-US", zh: "zh-CN" }))} ${tx({ vi: "₫", en: "VND", zh: "CNY" })}`;
+  return `${Math.round(val).toLocaleString(tx({ vi: "vi-VN", en: "en-US", zh: "zh-CN" }))} ${tx({ vi: "₫", en: "VND", zh: "越南盾" })}`;
 }
 
 export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketType }) => {
@@ -80,15 +82,41 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
     return 'overview';
   }, [marketType, location.pathname]);
 
+  const lang = getLanguage();
   const activeSpec = MARKET_MENU_ITEMS.find((m) => m.type === activeType) || MARKET_MENU_ITEMS[0];
-  const specTitle = isEn ? activeSpec.titleEn : activeSpec.titleVi;
-  const specDesc = isEn ? activeSpec.descEn : activeSpec.descVi;
-
   const [bundle, setBundle] = useState<MarketBundle>(() => getCachedMarketBundle());
+  const todayLabel = vnTodayLabel();
+  const baseTitle = lang === 'zh' ? activeSpec.titleZh : isEn ? activeSpec.titleEn : activeSpec.titleVi;
+  const specTitle = activeType === 'gold' ? `${baseTitle} ${todayLabel}` : baseTitle;
+  const specDesc = lang === 'zh' ? activeSpec.descZh : isEn ? activeSpec.descEn : activeSpec.descVi;
+
+  // Live gold figures shared by the FAQ (visible + JSON-LD) and the SEO description
+  const goldFaqInput = useMemo(() => {
+    const g = bundle.gold;
+    const brands = g.brands || [];
+    const bar = findBoardItem(brands, 'sjc', 'bar');
+    const ring = findBoardItem(brands, 'sjc', 'ring') || findBoardItem(brands, 'pnj', 'ring');
+    const usdVnd = g.usdVnd || bundle.forex.usdVnd;
+    const worldVnd = worldVndPerTael(g.xauUsd, usdVnd) || g.globalVndPerTael;
+    const sjcSell = bar?.sellVnd || g.sjcReferenceSellVnd;
+    const sjcBoard = brands.find((b) => b.id === 'sjc');
+    return {
+      sjcBuy: bar?.buyVnd || g.sjcReferenceBuyVnd || 0,
+      sjcSell,
+      ringSell: ring?.sellVnd || g.ringSellVnd || 0,
+      xauUsd: g.xauUsd,
+      usdVnd,
+      worldVnd,
+      premium: sjcSell - worldVnd,
+      premiumPct: pct(sjcSell - worldVnd, worldVnd),
+      updatedLabel: sjcBoard?.updatedAt || todayLabel,
+      domesticLive: Boolean(g.domesticLive && bar),
+    };
+  }, [bundle.gold, bundle.forex.usdVnd, todayLabel]);
+  const goldFaq = useMemo(() => buildGoldFaq(lang, goldFaqInput), [lang, goldFaqInput]);
   const [refreshing, setRefreshing] = useState(false);
   const [wsLive, setWsLive] = useState(false);
   const [selectedCryptoSymbol, setSelectedCryptoSymbol] = useState('BTCUSDT');
-  const [sjcChartDays, setSjcChartDays] = useState<7 | 30 | 180 | 365>(7);
   const [defiChainFilter, setDefiChainFilter] = useState<string>('All');
 
   // FX Converter state
@@ -118,6 +146,29 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
       creator: { '@type': 'Organization', name: 'VNEconomics' },
       url: `https://vneconomics.com${activeSpec.path}`,
     };
+    if (activeType === 'gold') {
+      return [
+        datasetSchema,
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: goldFaq.map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: { '@type': 'Answer', text: f.a },
+          })),
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'VNEconomics', item: 'https://vneconomics.com/' },
+            { '@type': 'ListItem', position: 2, name: tx({ vi: 'Thị trường', en: 'Markets', zh: '市场' }), item: 'https://vneconomics.com/thi-truong/' },
+            { '@type': 'ListItem', position: 3, name: baseTitle, item: 'https://vneconomics.com/gia-vang/' },
+          ],
+        },
+      ];
+    }
     if (activeType !== 'overview') {
       return datasetSchema;
     }
@@ -142,11 +193,22 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
         },
       },
     ];
-  }, [activeType, activeSpec.path, isEn, specDesc, specTitle]);
+  }, [activeType, activeSpec.path, isEn, specDesc, specTitle, goldFaq, baseTitle]);
+
+  const goldSeoDesc = (() => {
+    if (activeType !== 'gold') return specDesc;
+    const sell = formatThousands(goldFaqInput.sjcSell, lang);
+    const buy = formatThousands(goldFaqInput.sjcBuy, lang);
+    if (lang === 'zh') return `${todayLabel} 越南金价：SJC 金条买入 ${buy}、卖出 ${sell}（千越南盾/两），9999 金戒指、PNJ 报价，国际金价换算与国内溢价走势图。`;
+    if (isEn) return `Vietnam gold price ${todayLabel}: SJC bars buy ${buy}, sell ${sell} (thousand VND/tael), 9999 rings, PNJ board, world gold converted to VND and the domestic premium chart.`;
+    return `Giá vàng hôm nay ${todayLabel}: SJC mua ${buy}, bán ${sell} (nghìn đồng/lượng), nhẫn 9999, bảng giá PNJ, vàng thế giới quy đổi và biểu đồ chênh lệch trong nước.`;
+  })();
 
   useSEO({
-    title: isEn ? `${specTitle} | VNEconomics Market Data` : `${specTitle} | Dữ liệu Thị trường VNEconomics`,
-    description: specDesc,
+    title: activeType === 'gold'
+      ? `${specTitle}: ${tx({ vi: 'SJC, nhẫn 9999, PNJ, thế giới', en: 'SJC, 9999 rings, PNJ, world gold', zh: 'SJC、9999 金戒指、PNJ、国际金价' })} | VNEconomics`
+      : isEn ? `${specTitle} | VNEconomics Market Data` : `${specTitle} | Dữ liệu Thị trường VNEconomics`,
+    description: goldSeoDesc,
     canonicalPath: location.pathname,
     jsonLd: seoJsonLd,
   });
@@ -351,17 +413,17 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
         >
           {MARKET_MENU_ITEMS.map((item) => {
             const isTabActive = activeType === item.type;
-            const shortLabels: Record<MarketType, { vi: string; en: string }> = {
-              overview: { vi: 'Tổng quan', en: 'Overview' },
-              gold: { vi: 'Giá Vàng & SJC', en: 'Gold & SJC' },
-              crypto: { vi: 'Giá Crypto', en: 'Crypto' },
-              forex: { vi: 'Tỷ giá FX', en: 'FX Rates' },
-              stock: { vi: 'Chứng khoán', en: 'Equities' },
-              interest_rate: { vi: 'Lãi suất & Vay', en: 'Bank Rates & Loan' },
-              macro: { vi: 'Vĩ mô & Hàng hóa', en: 'Macro & Oil' },
-              defi: { vi: 'DeFi On-chain', en: 'On-chain DeFi' },
+            const shortLabels: Record<MarketType, { vi: string; en: string; zh: string }> = {
+              overview: { vi: 'Tổng quan', en: 'Overview', zh: '总览' },
+              gold: { vi: 'Giá vàng', en: 'Gold', zh: '金价' },
+              crypto: { vi: 'Giá Crypto', en: 'Crypto', zh: '加密货币' },
+              forex: { vi: 'Tỷ giá FX', en: 'FX Rates', zh: '汇率' },
+              stock: { vi: 'Chứng khoán', en: 'Equities', zh: '股票' },
+              interest_rate: { vi: 'Lãi suất & Vay', en: 'Bank Rates & Loan', zh: '利率与贷款' },
+              macro: { vi: 'Vĩ mô & Hàng hóa', en: 'Macro & Oil', zh: '宏观与大宗商品' },
+              defi: { vi: 'DeFi On-chain', en: 'On-chain DeFi', zh: '链上 DeFi' },
             };
-            const tabLabel = isEn ? shortLabels[item.type].en : shortLabels[item.type].vi;
+            const tabLabel = lang === 'zh' ? shortLabels[item.type].zh : isEn ? shortLabels[item.type].en : shortLabels[item.type].vi;
             return (
               <Link
                 key={item.type}
@@ -407,134 +469,8 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
         /* Main Content Grid for Dedicated Subpages */
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <section className="lg:col-span-8 space-y-6">
-            {/* 2. GOLD PRICES & SPREAD */}
-            {activeType === 'gold' && (
-            <div className="space-y-6">
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div className="p-5 rounded-2xl border border-amber-300/60 dark:border-amber-800 bg-amber-50/50 dark:bg-amber-950/20 space-y-1">
-                  <div className="text-xs font-semibold text-amber-700 dark:text-amber-400">
-                    {tx({ vi: "Vàng Thế giới (XAU/USD)", en: "Global Spot Gold (XAU/USD)", zh: "全球现货黄金 (XAU/USD)" })}
-                  </div>
-                  <div className="text-2xl font-bold tabular-nums">{formatUsd(bundle.gold.xauUsd, 2)} / oz</div>
-                  <div className="text-xs text-ink-600 dark:text-ink-300 tabular-nums">
-                    ≈ {formatVnd(bundle.gold.globalVndPerTael, isEn)} / {tx({ vi: "lượng", en: "tael", zh: "两" })}
-                  </div>
-                </div>
-
-                <div className="p-5 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-1">
-                  <div className="text-xs font-semibold text-ink-500">
-                    {tx({ vi: "Tham chiếu Vàng VN (SJC/9999)", en: "VN Reference Gold (SJC/9999)", zh: "越南参考金价 (SJC/9999)" })}
-                  </div>
-                  <div className="text-2xl font-bold tabular-nums">{formatVnd(bundle.gold.sjcReferenceSellVnd, isEn)}</div>
-                  <div className="text-xs text-ink-500">USD/VND = {Math.round(bundle.gold.usdVnd).toLocaleString('en-US')}</div>
-                </div>
-
-                <div className="p-5 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-1">
-                  <div className="text-xs font-semibold text-ink-500">
-                    {tx({ vi: "Chênh lệch Nội địa – Thế giới", en: "Domestic vs Global Spread", zh: "境内外价差" })}
-                  </div>
-                  <div className={`text-2xl font-bold tabular-nums ${bundle.gold.spreadVnd >= 0 ? 'text-rose-600' : 'text-emerald-600'}`}>
-                    {bundle.gold.spreadVnd >= 0 ? '+' : ''}{formatVnd(bundle.gold.spreadVnd, isEn)}
-                  </div>
-                  <div className="text-xs text-ink-500">{tx({ vi: "Tự động tính trên 1 lượng (37.5g)", en: "Auto-calculated per tael (37.5g)", zh: "按每两 (37.5g) 自动计算" })}</div>
-                </div>
-              </div>
-
-              {bundle.gold.vnGoldItems.length > 0 && (
-                <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-3">
-                  <h2 className="font-bold text-sm">{tx({ vi: "Bảng giá Vàng Trong nước (BTMC / SJC)", en: "Domestic Gold Price Board", zh: "国内金价看板" })}</h2>
-                  <div className="overflow-x-auto">
-                    <table className="w-full text-xs text-left">
-                      <thead>
-                        <tr className="border-b border-paper-200 dark:border-ink-800 text-ink-500">
-                          <th className="py-2">{tx({ vi: "Loại vàng", en: "Product", zh: "产品" })}</th>
-                          <th className="py-2">{tx({ vi: "Hàm lượng", en: "Purity", zh: "成色" })}</th>
-                          <th className="py-2 text-right">{tx({ vi: "Mua vào", en: "Buy", zh: "买入" })}</th>
-                          <th className="py-2 text-right">{tx({ vi: "Bán ra", en: "Sell", zh: "卖出" })}</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-paper-200 dark:divide-ink-800 tabular-nums">
-                        {bundle.gold.vnGoldItems.map((g) => (
-                          <tr key={g.name}>
-                            <td className="py-2 font-semibold">{localizeGoldProductName(g.name, isEn)}</td>
-                            <td className="py-2 text-ink-500">{g.karat}</td>
-                            <td className="py-2 text-right">{formatVnd(g.buyVnd, isEn)}</td>
-                            <td className="py-2 text-right font-bold">{formatVnd(g.sellVnd, isEn)}</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-              )}
-
-              <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 font-bold text-sm">
-                    <TrendingUp className="w-4 h-4 text-amber-500" />
-                    {isEn
-                      ? `SJC Gold Price Chart (${sjcChartDays} Days — giavangvietnam.com)`
-                      : `Biểu đồ Giá Vàng SJC ${sjcChartDays === 7 ? 'Tuần qua' : `${sjcChartDays} ngày`} (giavangvietnam.com)`}
-                  </div>
-                  <div className="flex items-center gap-1.5 text-xs">
-                    {([7, 30, 180, 365] as const).map((days) => (
-                      <button
-                        key={days}
-                        type="button"
-                        onClick={() => setSjcChartDays(days)}
-                        className={`px-2.5 py-1 rounded-lg font-semibold border transition-colors ${
-                          sjcChartDays === days
-                            ? 'bg-amber-600 text-white border-amber-600'
-                            : 'border-paper-300 dark:border-ink-700 text-ink-600 dark:text-ink-300 hover:border-amber-500'
-                        }`}
-                      >
-                        {days === 7
-                          ? tx({ vi: "7 ngày", en: "7D", zh: "7天" })
-                          : days === 30
-                            ? tx({ vi: "30 ngày", en: "30D", zh: "30天" })
-                            : days === 180
-                              ? tx({ vi: "6 tháng", en: "6M", zh: "6个月" })
-                              : tx({ vi: "1 năm", en: "1Y", zh: "1年" })}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-                <iframe
-                  title={tx({ vi: "Biểu đồ giá vàng SJC tuần qua (giavangvietnam.com)", en: "SJC Gold Price Chart (giavangvietnam.com)", zh: "SJC 金价走势图 (giavangvietnam.com)" })}
-                  src={`https://data.giavangvietnam.com/api/sjc/view/${sjcChartDays}`}
-                  className="w-full h-[420px] rounded-xl border border-paper-200 dark:border-ink-800 bg-white"
-                  loading="lazy"
-                />
-              </div>
-
-              <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-3">
-                <div className="flex items-center justify-between flex-wrap gap-2">
-                  <div className="flex items-center gap-2 font-bold text-sm">
-                    <Coins className="w-4 h-4 text-amber-500" />
-                    {tx({ vi: "Bảng Giá Vàng Trực tuyến: SJC, PNJ, DOJI, Phú Quý, BTMC, Mi Hồng", en: "Vietnam Gold Live Board: SJC, PNJ, DOJI, Phu Quy, BTMC, Mi Hong", zh: "越南实时金价看板：SJC, PNJ, DOJI, Phu Quy, BTMC, Mi Hong" })}
-                  </div>
-                  <a
-                    href="https://giavangvietnam.com/bieu-do-gia-vang-sjc-tuan-qua/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[11px] font-semibold text-[#146EBE] hover:underline"
-                  >
-                    giavangvietnam.com ↗
-                  </a>
-                </div>
-                <div className="rounded-xl bg-white p-3 border border-paper-200 dark:border-ink-800 overflow-x-auto">
-                  <div
-                    id="gia-vang-viet-nam"
-                    data-show-chart="true"
-                    show-chart="true"
-                    show-prices="sjc,pnj,doji,phuquy,btmc,mihong"
-                    show-xauusd="true"
-                    show-exchange="true"
-                  />
-                </div>
-              </div>
-            </div>
-          )}
+            {/* 2. GOLD PRICES: official SJC/PNJ boards, history chart, converter, FAQ */}
+            {activeType === 'gold' && <GoldPriceSection bundle={bundle} lang={lang} faq={goldFaq} />}
 
           {/* 3. CRYPTO & DIGITAL ASSETS */}
           {activeType === 'crypto' && (

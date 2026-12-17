@@ -388,7 +388,7 @@ Give 3 concise, high-impact recommendations to eliminate channel saturation and 
     }
   };
 
-  const fmtVnd = (n: number) => `${Math.round(n).toLocaleString(tx({ vi: "vi-VN", en: "en-US", zh: "zh-CN" }))} ${tx({ vi: "₫", en: "VND", zh: "CNY" })}`;
+  const fmtVnd = (n: number) => `${Math.round(n).toLocaleString(tx({ vi: "vi-VN", en: "en-US", zh: "zh-CN" }))} ${tx({ vi: "₫", en: "VND", zh: "越南盾" })}`;
 
   const tabs: { id: MarketingTabId; vi: string; en: string; icon: React.ReactNode }[] = [
     { id: 'mmm', vi: '1. Kinh tế lượng MMM & Ngân sách', en: '1. MMM & Channel Budget', icon: <PieChart className="w-4 h-4" /> },

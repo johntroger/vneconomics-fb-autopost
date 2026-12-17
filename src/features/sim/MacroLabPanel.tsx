@@ -369,7 +369,7 @@ export const MacroLabPanel: React.FC<{ onPointsChanged: (ok: boolean, msg: strin
     }
   };
 
-  const fmtVnd = (n: number) => `${Math.round(n).toLocaleString(tx({ vi: "vi-VN", en: "en-US", zh: "zh-CN" }))} ${tx({ vi: "₫", en: "VND", zh: "CNY" })}`;
+  const fmtVnd = (n: number) => `${Math.round(n).toLocaleString(tx({ vi: "vi-VN", en: "en-US", zh: "zh-CN" }))} ${tx({ vi: "₫", en: "VND", zh: "越南盾" })}`;
 
   return (
     <div className="space-y-6">

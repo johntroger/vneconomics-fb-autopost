@@ -7,6 +7,7 @@
 
 require_once __DIR__ . '/core/bootstrap.php';
 require_once __DIR__ . '/ssr/helpers.php';
+require_once __DIR__ . '/core/gold_prices.php';
 
 $baseUrl = 'https://vneconomics.com';
 $rawRoute = trim((string)($_GET['route'] ?? ''), '/');
@@ -452,8 +453,8 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
     ], true)) {
         $marketSubpages = [
             '/gia-vang/' => [
-                'name' => 'Giá Vàng & Chênh lệch SJC',
-                'desc' => 'Biểu đồ giá vàng SJC 7–365 ngày, bảng giá SJC/PNJ/DOJI/BTMC trực tuyến, XAU/USD quy đổi và máy tính hòa vốn mua vàng.',
+                'name' => 'Giá vàng hôm nay',
+                'desc' => 'Giá vàng SJC, nhẫn 9999, PNJ từ nguồn chính thức, biểu đồ 7 ngày đến 1 năm so với vàng thế giới quy đổi, máy tính hòa vốn mua vàng.',
             ],
             '/gia-crypto/' => [
                 'name' => 'Giá Crypto & Tài sản số Realtime',
@@ -521,6 +522,63 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
                 'description' => $desc,
                 'creator' => ['@type' => 'Organization', 'name' => 'VNEconomics'],
                 'url' => $canonical,
+            ];
+        } elseif ($baseCleanPath === '/gia-vang/') {
+            // Trang Giá vàng: bảng giá SJC/PNJ thật cho bot (chỉ đọc cache, không gọi mạng khi SSR)
+            $todayVn = (new DateTimeImmutable('now', new DateTimeZone('Asia/Ho_Chi_Minh')))->format('d/m/Y');
+            $domestic = vneGetDomesticGoldBrands(false);
+            $goldBrands = is_array($domestic['brands'] ?? null) ? $domestic['brands'] : [];
+            $sjcBarItem = vneFindGoldItem($goldBrands, 'sjc', 'bar');
+            $fmtK = static fn($v) => number_format(((float)$v) / 1000, 0, ',', '.');
+            if ($isZh) {
+                $h1 = '越南今日金价 ' . $todayVn;
+                $title = $h1 . '：SJC、9999 金戒指、PNJ、国际金价 | VNEconomics';
+                $desc = $sjcBarItem
+                    ? $todayVn . ' 越南金价：SJC 金条买入 ' . $fmtK($sjcBarItem['buyVnd']) . '、卖出 ' . $fmtK($sjcBarItem['sellVnd']) . '（千越南盾/两），9999 金戒指、PNJ 报价，国际金价换算与国内溢价走势图。'
+                    : 'SJC 金条、9999 金戒指与 PNJ 官方金价，7 天至 1 年走势对比国际金价换算及国内溢价。';
+                $labels = ['product' => '品种', 'buy' => '买入', 'sell' => '卖出', 'unit' => '单位：千越南盾/两', 'updated' => '更新', 'back' => '← 返回市场全景'];
+            } elseif ($isEn) {
+                $h1 = 'Gold Price Today in Vietnam ' . $todayVn;
+                $title = $h1 . ': SJC, 9999 rings, PNJ, world gold | VNEconomics';
+                $desc = $sjcBarItem
+                    ? 'Vietnam gold price ' . $todayVn . ': SJC bars buy ' . $fmtK($sjcBarItem['buyVnd']) . ', sell ' . $fmtK($sjcBarItem['sellVnd']) . ' (thousand VND/tael), 9999 rings, PNJ board, world gold converted to VND and the domestic premium chart.'
+                    : 'Official SJC bar, 9999 ring and PNJ gold prices with 7-day to 1-year charts against world gold converted to VND, plus the domestic premium.';
+                $labels = ['product' => 'Product', 'buy' => 'Buy', 'sell' => 'Sell', 'unit' => 'Unit: thousand VND per tael', 'updated' => 'Updated', 'back' => '← Back to Market Hub'];
+            } else {
+                $h1 = 'Giá vàng hôm nay ' . $todayVn;
+                $title = $h1 . ': SJC, nhẫn 9999, PNJ, thế giới | VNEconomics';
+                $desc = $sjcBarItem
+                    ? 'Giá vàng hôm nay ' . $todayVn . ': SJC mua ' . $fmtK($sjcBarItem['buyVnd']) . ', bán ' . $fmtK($sjcBarItem['sellVnd']) . ' (nghìn đồng/lượng), nhẫn 9999, bảng giá PNJ, vàng thế giới quy đổi và biểu đồ chênh lệch trong nước.'
+                    : 'Giá vàng SJC, nhẫn 9999, PNJ cập nhật từ nguồn chính thức; biểu đồ 7 ngày đến 1 năm so với vàng thế giới quy đổi và chênh lệch trong nước.';
+                $labels = ['product' => 'Loại vàng', 'buy' => 'Mua vào', 'sell' => 'Bán ra', 'unit' => 'Đơn vị: nghìn đồng/lượng', 'updated' => 'Cập nhật', 'back' => '← Quay về Tổng quan Thị trường VNEconomics'];
+            }
+            $tablesHtml = '';
+            foreach ($goldBrands as $gb) {
+                if (empty($gb['items'])) continue;
+                $rowsHtml = '';
+                foreach ($gb['items'] as $gi) {
+                    $rowsHtml .= '<tr><td>' . htmlspecialchars((string)$gi['name'], ENT_QUOTES, 'UTF-8') . '</td><td>'
+                        . $fmtK($gi['buyVnd']) . '</td><td>' . $fmtK($gi['sellVnd']) . '</td></tr>';
+                }
+                $tablesHtml .= '<h2>' . htmlspecialchars((string)$gb['name'], ENT_QUOTES, 'UTF-8') . '</h2>'
+                    . '<table><caption>' . htmlspecialchars($labels['unit'], ENT_QUOTES, 'UTF-8')
+                    . (!empty($gb['updatedAt']) ? ' · ' . htmlspecialchars($labels['updated'] . ' ' . $gb['updatedAt'], ENT_QUOTES, 'UTF-8') : '')
+                    . '</caption><thead><tr><th>' . $labels['product'] . '</th><th>' . $labels['buy'] . '</th><th>' . $labels['sell'] . '</th></tr></thead><tbody>'
+                    . $rowsHtml . '</tbody></table>';
+            }
+            $bodyHtml = '<section><h1>' . htmlspecialchars($h1, ENT_QUOTES, 'UTF-8') . '</h1>'
+                . '<p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p>'
+                . $tablesHtml
+                . '<p><a href="' . htmlspecialchars($baseUrl . $localePrefix . '/thi-truong/', ENT_QUOTES, 'UTF-8') . '">' . htmlspecialchars($labels['back'], ENT_QUOTES, 'UTF-8') . '</a></p></section>';
+            $schemas[] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'Dataset',
+                'name' => $h1,
+                'description' => $desc,
+                'creator' => ['@type' => 'Organization', 'name' => 'VNEconomics'],
+                'url' => $canonical,
+                'isAccessibleForFree' => true,
+                'temporalCoverage' => $todayVn,
             ];
         } else {
             $lookupPath = $baseCleanPath === '/lai-suat-vay-ngan-hang/' ? '/lai-suat-ngan-hang/' : $baseCleanPath;
