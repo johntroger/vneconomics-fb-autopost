@@ -1,0 +1,413 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "kinh-te-viet-nam-ngay-2026-12-17",
+  "pillar_slug": "tin-kinh-te-viet-nam",
+  "published_at": "2026-12-17T09:06:00+07:00",
+  "reading_minutes": 4,
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-17",
+    "period_range": {
+      "from": "2026-12-17",
+      "to": "2026-12-17"
+    },
+    "focus_tags": [
+      "thuong-mai-fdi",
+      "chung-khoan-bds",
+      "tien-te-ngan-hang",
+      "lam-phat-gia-ca"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "Hai khoản vay IBRD",
+          "en": "Two IBRD loans",
+          "zh": "两笔IBRD贷款"
+        },
+        "value": "511.22M USD"
+      },
+      {
+        "label": {
+          "vi": "VN-Index chốt 16/12",
+          "en": "VN-Index, 16 Dec close",
+          "zh": "VN指数12月16日收盘"
+        },
+        "value": "1,657.60",
+        "change": {
+          "vi": "Giảm 1,58 điểm",
+          "en": "Down 1.58 points",
+          "zh": "下跌1.58点"
+        },
+        "trend": "down"
+      },
+      {
+        "label": {
+          "vi": "Brent lúc 08:38",
+          "en": "Brent at 08:38",
+          "zh": "08:38布伦特原油"
+        },
+        "value": "86.78 USD/bbl"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "khoan-vay-ibrd",
+      "type": "horizontal_bar",
+      "title": {
+        "vi": "Vốn vay IBRD theo dự án",
+        "en": "IBRD loans by project",
+        "zh": "按项目划分的国际复兴开发银行贷款"
+      },
+      "unit": {
+        "vi": "Triệu USD",
+        "en": "USD million",
+        "zh": "百万美元"
+      },
+      "x_labels": {
+        "vi": [
+          "Hạ tầng Hải Phòng",
+          "Ba quốc lộ Đồng bằng sông Cửu Long"
+        ],
+        "en": [
+          "Hai Phong infrastructure",
+          "Three Mekong Delta highways"
+        ],
+        "zh": [
+          "海防基础设施",
+          "湄公河三角洲三条国道"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Vốn vay",
+            "en": "Loan amount",
+            "zh": "贷款金额"
+          },
+          "values": [
+            260.1,
+            251.12
+          ]
+        }
+      ],
+      "source": {
+        "vi": "Cổng Thông tin điện tử Chính phủ",
+        "en": "Vietnam Government Portal",
+        "zh": "越南政府门户网"
+      },
+      "as_of": "2026-12-16"
+    },
+    {
+      "id": "vnindex-10-16-12",
+      "type": "line",
+      "title": {
+        "vi": "VN-Index qua năm phiên đến 16/12",
+        "en": "Five VN-Index closes through 16 December",
+        "zh": "截至12月16日的五个交易日VN指数收盘走势"
+      },
+      "unit": {
+        "vi": "Điểm",
+        "en": "Points",
+        "zh": "指数点位"
+      },
+      "x_labels": {
+        "vi": [
+          "10/12",
+          "11/12",
+          "14/12",
+          "15/12",
+          "16/12"
+        ],
+        "en": [
+          "10 Dec",
+          "11 Dec",
+          "14 Dec",
+          "15 Dec",
+          "16 Dec"
+        ],
+        "zh": [
+          "12月10日",
+          "12月11日",
+          "12月14日",
+          "12月15日",
+          "12月16日"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Đóng cửa",
+            "en": "Closing level",
+            "zh": "收盘点位"
+          },
+          "values": [
+            1672.03,
+            1660.1,
+            1662.02,
+            1659.18,
+            1657.6
+          ]
+        }
+      ],
+      "source": {
+        "vi": "VNSignal, đối chiếu phiên 16/12 với BSC qua VnEconomy",
+        "en": "VNSignal, 16 December checked against BSC via VnEconomy",
+        "zh": "VNSignal数据，12月16日与VnEconomy转引的BSC数据核对"
+      },
+      "as_of": "2026-12-16"
+    }
+  ],
+  "title": {
+    "vi": "Kinh tế 17/12: Hai khoản vay 511 triệu USD sẽ đầu tư vào đâu?",
+    "en": "Vietnam, 17 December: Where will $511 million in loans go?",
+    "zh": "越南12月17日经济晨报：逾5.11亿美元贷款将投向何处？"
+  },
+  "excerpt": {
+    "vi": "Việt Nam nhận hai hiệp định vay cho hạ tầng Hải Phòng và đường bộ Đồng bằng sông Cửu Long. Sáng 17/12, Brent lên 86,78 USD/thùng, vàng SJC bán 135,5 triệu đồng/lượng.",
+    "en": "Vietnam exchanges loan agreements for infrastructure in Hai Phong and Mekong Delta highways. Brent reaches $86.78 and SJC gold sells at VND 135.5 million a tael.",
+    "zh": "越南与世界银行交换两份贷款协议，资金将用于海防市政设施和湄公河三角洲公路。布伦特原油升至每桶86.78美元，SJC金条每越南两卖价为1.355亿越南盾。"
+  },
+  "tldr": {
+    "vi": "Hai khoản vay IBRD trị giá 511,22 triệu USD dành cho hạ tầng thích ứng khí hậu. VN-Index mất 1,58 điểm phiên 16/12, Brent lên 86,78 USD/thùng sáng 17/12.",
+    "en": "Two IBRD loans worth $511.22 million support climate-resilient infrastructure. The VN-Index lost 1.58 points on 16 December. Brent reached $86.78 the next morning.",
+    "zh": "两笔合计5.1122亿美元的IBRD贷款将支持气候适应型基础设施建设。12月16日VN指数跌1.58点，次晨布伦特原油升至每桶86.78美元。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Kinh tế 17/12: Hai khoản vay 511 triệu USD sẽ đầu tư vào đâu?",
+      "en": "Vietnam, 17 December: Where will $511 million in loans go?",
+      "zh": "越南12月17日经济晨报：逾5.11亿美元贷款将投向何处？"
+    },
+    "description": {
+      "vi": "Việt Nam nhận hai hiệp định vay cho hạ tầng Hải Phòng và đường bộ Đồng bằng sông Cửu Long. Sáng 17/12, Brent lên 86,78 USD/thùng, vàng SJC bán 135,5 triệu đồng/lượng.",
+      "en": "Vietnam exchanges loan agreements for infrastructure in Hai Phong and Mekong Delta highways. Brent reaches $86.78 and SJC gold sells at VND 135.5 million a tael.",
+      "zh": "越南与世界银行交换两份贷款协议，资金将用于海防市政设施和湄公河三角洲公路。布伦特原油升至每桶86.78美元，SJC金条每越南两卖价为1.355亿越南盾。"
+    }
+  },
+  "featured_image": {
+    "file": "kinh-te-viet-nam-ngay-2026-12-17-cover.png",
+    "alt": {
+      "vi": "Minh họa khái niệm đô thị, cầu và cảng hàng hóa cho bản tin kinh tế Việt Nam.",
+      "en": "Conceptual illustration of a city, bridge and cargo port for a Vietnam economy briefing.",
+      "zh": "越南经济简报的城市、桥梁与货运港口概念插图。"
+    },
+    "caption": {
+      "vi": "Minh họa đồ họa: VNEconomics; không mô tả một dự án thực tế và không chứa số liệu.",
+      "en": "Graphic illustration by VNEconomics; not a depiction of an actual project and contains no data.",
+      "zh": "VNEconomics绘制的概念插图，不代表实际项目，也不包含统计数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Giá vàng và tỷ giá được đọc theo chiều nào?",
+        "a": "Mua vào là doanh nghiệp hoặc ngân hàng mua từ khách hàng; bán ra là họ bán cho khách hàng. Một lượng vàng Việt Nam tương đương 37,5 gram."
+      }
+    ],
+    "en": [
+      {
+        "q": "Whose perspective do buying and selling quotes use?",
+        "a": "Buying means the dealer or bank buys from the customer; selling means it sells to the customer. One Vietnamese gold tael equals 37.5 grams."
+      }
+    ],
+    "zh": [
+      {
+        "q": "买入价和卖出价采用谁的视角？",
+        "a": "买入是商家或银行向客户买入；卖出是向客户出售。一越南两黄金等于37.5克。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "url": "https://baochinhphu.vn/wb-ho-tro-tin-dung-cho-2-du-an-ha-tang-lon-tai-viet-nam-102261216205443761.htm",
+        "publisher": "Cổng Thông tin điện tử Chính phủ",
+        "title": "Hai hiệp định vay cho hạ tầng",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "url": "https://vnsignal.vn/chi-so/vnindex/lich-su-gia",
+        "publisher": "VNSignal",
+        "title": "Lịch sử VN-Index",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "url": "https://vneconomy.vn/vn-index-giam-nhe-nha-dau-tu-cho-tin-hieu-xac-nhan-xu-huong.htm",
+        "publisher": "VnEconomy",
+        "title": "BSC nhận định phiên 16/12",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "url": "https://webgia.com/gia-vang/sjc/17-12-2026.html",
+        "publisher": "Webgia",
+        "title": "Giá SJC ngày 17/12",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "publisher": "Vietcombank",
+        "title": "Tỷ giá USD niêm yết sáng 17/12",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "url": "https://dantocphattrien.vietnamnet.vn/gia-xang-dau/the-gioi",
+        "publisher": "VietNamNet",
+        "title": "Giá dầu lúc 08:38 ngày 17/12",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "url": "https://moit.gov.vn/tin-tuc/thong-tin-ve-viec-dieu-hanh-gia-xang-dau-ngay-10-12-2026.html",
+        "publisher": "Bộ Công Thương",
+        "title": "Điều hành giá xăng dầu ngày 10/12",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "url": "https://baotintuc.vn/diem-tin-kinh-te-viet-nam-noi-bat-ngay-16122026-post1411582.html",
+        "publisher": "Báo Tin tức / TTXVN",
+        "title": "Tổng kết nông nghiệp năm 2026",
+        "accessed_at": "2026-12-17"
+      }
+    ],
+    "en": [
+      {
+        "url": "https://baochinhphu.vn/wb-ho-tro-tin-dung-cho-2-du-an-ha-tang-lon-tai-viet-nam-102261216205443761.htm",
+        "publisher": "Vietnam Government Portal",
+        "title": "Two infrastructure loan agreements",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "url": "https://vnsignal.vn/chi-so/vnindex/lich-su-gia",
+        "publisher": "VNSignal",
+        "title": "VN-Index history",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "url": "https://vneconomy.vn/vn-index-giam-nhe-nha-dau-tu-cho-tin-hieu-xac-nhan-xu-huong.htm",
+        "publisher": "VnEconomy",
+        "title": "BSC on the 16 December session",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "url": "https://webgia.com/gia-vang/sjc/17-12-2026.html",
+        "publisher": "Webgia",
+        "title": "SJC gold on 17 December",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "publisher": "Vietcombank",
+        "title": "USD quotes on the morning of 17 December",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "url": "https://dantocphattrien.vietnamnet.vn/gia-xang-dau/the-gioi",
+        "publisher": "VietNamNet",
+        "title": "Crude prices at 08:38 on 17 December",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "url": "https://moit.gov.vn/tin-tuc/thong-tin-ve-viec-dieu-hanh-gia-xang-dau-ngay-10-12-2026.html",
+        "publisher": "Ministry of Industry and Trade",
+        "title": "Fuel price review on 10 December",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "url": "https://baotintuc.vn/diem-tin-kinh-te-viet-nam-noi-bat-ngay-16122026-post1411582.html",
+        "publisher": "Vietnam News Agency",
+        "title": "Agriculture sector review for 2026",
+        "accessed_at": "2026-12-17"
+      }
+    ],
+    "zh": [
+      {
+        "url": "https://baochinhphu.vn/wb-ho-tro-tin-dung-cho-2-du-an-ha-tang-lon-tai-viet-nam-102261216205443761.htm",
+        "publisher": "越南政府门户网",
+        "title": "两份基础设施贷款协议",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "url": "https://vnsignal.vn/chi-so/vnindex/lich-su-gia",
+        "publisher": "VNSignal",
+        "title": "越南股指历史行情",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "url": "https://vneconomy.vn/vn-index-giam-nhe-nha-dau-tu-cho-tin-hieu-xac-nhan-xu-huong.htm",
+        "publisher": "VnEconomy",
+        "title": "BSC对12月16日交易的点评",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "url": "https://webgia.com/gia-vang/sjc/17-12-2026.html",
+        "publisher": "Webgia",
+        "title": "12月17日SJC金价",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "publisher": "Vietcombank",
+        "title": "12月17日早间美元牌价",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "url": "https://dantocphattrien.vietnamnet.vn/gia-xang-dau/the-gioi",
+        "publisher": "VietNamNet",
+        "title": "12月17日08:38原油行情",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "url": "https://moit.gov.vn/tin-tuc/thong-tin-ve-viec-dieu-hanh-gia-xang-dau-ngay-10-12-2026.html",
+        "publisher": "越南工贸部",
+        "title": "12月10日成品油调价",
+        "accessed_at": "2026-12-17"
+      },
+      {
+        "url": "https://baotintuc.vn/diem-tin-kinh-te-viet-nam-noi-bat-ngay-16122026-post1411582.html",
+        "publisher": "越通社",
+        "title": "2026年农业部门年度总结",
+        "accessed_at": "2026-12-17"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Khoản vay 251,12 triệu USD dành cho hạng mục nào?",
+      "options": [
+        "Xây sàn giao dịch vàng",
+        "Nâng cấp ba quốc lộ ở Đồng bằng sông Cửu Long",
+        "Hỗ trợ giá bán lẻ xăng",
+        "Tái cấp vốn cho ngân hàng"
+      ],
+      "correctIndex": 1,
+      "explanation": "Khoản vay này hỗ trợ các tuyến quốc lộ 53, 62 và 91B.",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    },
+    "en": {
+      "prompt": "Which project is backed by the $251.12 million loan?",
+      "options": [
+        "A gold exchange",
+        "Upgrades to three Mekong Delta highways",
+        "Retail petrol subsidies",
+        "Bank refinancing"
+      ],
+      "correctIndex": 1,
+      "explanation": "The loan supports national highways 53, 62 and 91B.",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    },
+    "zh": {
+      "prompt": "2.5112亿美元贷款用于哪个项目？",
+      "options": [
+        "建设黄金交易所",
+        "升级湄公河三角洲三条国道",
+        "补贴汽油零售价",
+        "为银行提供再融资"
+      ],
+      "correctIndex": 1,
+      "explanation": "这笔贷款支持53号、62号和91B国道。",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    }
+  }
+}
