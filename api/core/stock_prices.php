@@ -302,3 +302,72 @@ function vneGetStockHistory(string $symbol, string $range): array {
     $last = vneCacheGet("stock_hist_last_{$symbol}_{$range}", VNE_STOCK_LAST_GOOD_TTL, 'market');
     return is_array($last) ? $last + ['stale' => true] : $payload + ['stale' => true];
 }
+
+/** Đọc một bước giá VPS "giá|khối lượng/10|cờ" thành [giá nghìn đồng, cổ phiếu]. Giá ATO/ATC hoặc 0 bị bỏ. */
+function vneStockParseLevel($raw): ?array {
+    $parts = explode('|', (string)$raw);
+    $price = isset($parts[0]) && is_numeric($parts[0]) ? (float)$parts[0] : 0.0;
+    $vol = isset($parts[1]) && is_numeric($parts[1]) ? (int)round((float)$parts[1] * 10) : 0;
+    if ($price <= 0 || $vol <= 0) return null;
+    return [round($price, 2), $vol];
+}
+
+/** Một mã kèm 3 bước giá mua (g1..g3, cao → thấp) và 3 bước giá bán (g4..g6, thấp → cao). */
+function vneStockParseDepth(array $d): ?array {
+    $q = vneStockParseQuote($d);
+    if ($q === null) return null;
+    $bids = [];
+    $asks = [];
+    foreach (['g1', 'g2', 'g3'] as $k) {
+        $lv = vneStockParseLevel($d[$k] ?? '');
+        if ($lv !== null) $bids[] = $lv;
+    }
+    foreach (['g4', 'g5', 'g6'] as $k) {
+        $lv = vneStockParseLevel($d[$k] ?? '');
+        if ($lv !== null) $asks[] = $lv;
+    }
+    return $q + [
+        'bids' => $bids,
+        'asks' => $asks,
+        'lastVol' => (int)round(vneStockNum($d['lastVolume'] ?? 0) * 10),
+        'room' => (int)round(vneStockNum($d['fRoom'] ?? 0)),
+    ];
+}
+
+/**
+ * Giá và sổ lệnh 3 bước của tối đa 20 mã (cho sàn mô phỏng). Cache 5 giây trong giờ giao dịch,
+ * 5 phút ngoài giờ, kèm bản tốt 5 ngày.
+ */
+function vneGetStockQuotes(string $symbolsCsv): array {
+    $symbols = [];
+    foreach (explode(',', strtoupper($symbolsCsv)) as $s) {
+        $s = preg_replace('/[^A-Z0-9]/', '', $s) ?? '';
+        if (preg_match('/^[A-Z0-9]{3,8}$/', $s)) $symbols[$s] = true;
+        if (count($symbols) >= 20) break;
+    }
+    $symbols = array_keys($symbols);
+    sort($symbols);
+    if (!$symbols) return ['quotes' => [], 'session' => vneStockInSession(), 'updatedAt' => gmdate('c'), 'source' => 'VPS'];
+
+    $ttl = vneStockInSession() ? 5 : 300;
+    $key = 'stock_quotes_v1_' . substr(md5(implode(',', $symbols)), 0, 16);
+    $cached = vneCacheGet($key, $ttl, 'market');
+    if (is_array($cached) && !empty($cached['quotes'])) return $cached;
+
+    $raw = vneStockFetchMany(['q' => VNE_STOCK_BOARD_API . '/getliststockdata/' . implode(',', $symbols)], 6)['q'];
+    $rows = $raw !== null ? json_decode($raw, true) : null;
+    $quotes = [];
+    foreach (is_array($rows) ? $rows : [] as $row) {
+        if (!is_array($row)) continue;
+        $q = vneStockParseDepth($row);
+        if ($q !== null) $quotes[] = $q;
+    }
+    $payload = ['quotes' => $quotes, 'session' => vneStockInSession(), 'updatedAt' => gmdate('c'), 'source' => 'VPS'];
+    if ($quotes) {
+        vneCacheSet($key, $payload, 'market', $ttl);
+        vneCacheSet($key . '_last', $payload, 'market', VNE_STOCK_LAST_GOOD_TTL);
+        return $payload;
+    }
+    $last = vneCacheGet($key . '_last', VNE_STOCK_LAST_GOOD_TTL, 'market');
+    return is_array($last) ? $last + ['stale' => true] : $payload + ['stale' => true];
+}

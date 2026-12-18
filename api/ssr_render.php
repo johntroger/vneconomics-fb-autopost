@@ -413,6 +413,60 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
         ];
         $schemas[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faqEntities];
     }
+    // 4c3. Sàn Chứng khoán Mô phỏng (/mo-phong/san-chung-khoan/)
+    elseif (count($segments) >= 2 && $segments[0] === 'mo-phong' && $segments[1] === 'san-chung-khoan') {
+        $title = $isZh
+            ? '股票模拟交易所：HOSE、HNX 真实行情、盘口、T+2 | VNEconomics'
+            : ($isEn
+                ? 'Stock Exchange Simulator: real HOSE & HNX prices, order book, T+2 | VNEconomics'
+                : 'Sàn Chứng khoán Mô phỏng: giá HOSE, HNX thật, sổ lệnh, T+2 | VNEconomics');
+        $desc = $isZh
+            ? '使用 VNE 积分（1 VNE = 1,000 越南盾）在 700 多只 HOSE、HNX 股票的真实行情和盘口上练习投资越南股市：LO、MP、ATO、ATC 订单，最小变动单位，零股，T+2 交收，0.15% 手续费与 0.1% 税，止盈止损。'
+            : ($isEn
+                ? 'Practise investing in Vietnamese stocks with VNE Points (1 VNE = 1,000 VND) on real prices and order books of 700+ HOSE and HNX tickers: LO, MP, ATO, ATC orders, tick sizes, odd lots, T+2 settlement, 0.15% fee and 0.1% tax, take-profit and stop-loss.'
+                : 'Luyện đầu tư chứng khoán Việt Nam bằng VNE Points (1 VNE = 1.000 VNĐ) trên giá và sổ lệnh thật của hơn 700 mã HOSE, HNX: lệnh LO, MP, ATO, ATC, bước giá, lô lẻ, thanh toán T+2, phí 0,15% và thuế 0,1%, lệnh chốt lời, cắt lỗ.');
+        $faqSsr = $isZh ? [
+            ['股票模拟交易所使用真钱吗？', '不使用。您用 VNE 积分交易（约定 1 VNE = 1,000 越南盾），以千越南盾计的行情价格即为 VNE 价格。价格和盘口为经 VPS 获取的 HOSE、HNX 真实数据。'],
+            ['为什么刚买的股票不能卖？', '越南市场实行 T+2 交收：T 日买入的股票在其后第二个交易日到账，13:00 起可卖出。'],
+            ['手续费和税如何计算？', '买入 0.15% 手续费；卖出 0.15% 手续费加卖出金额 0.1% 的个人所得税。'],
+            ['涨跌停幅度是多少？', 'HOSE ±7%，HNX ±10%，UPCoM ±15%，以参考价（前一日收盘价）为基准。'],
+        ] : ($isEn ? [
+            ['Does the stock simulator use real money?', 'No. You trade with VNE Points (1 VNE = 1,000 VND by convention), so a board price in thousand VND is also its VNE price. Prices and the order book are real HOSE and HNX data via VPS.'],
+            ['Why can I not sell the shares I just bought?', 'Vietnam settles on T+2: shares bought on day T arrive on the second trading day after and can be sold from 13:00.'],
+            ['How are fees and tax charged?', 'Buy: 0.15% fee. Sell: 0.15% fee plus 0.1% personal income tax on the sale value.'],
+            ['How wide is the daily price band?', '±7% on HOSE, ±10% on HNX and ±15% on UPCoM around the reference price (the previous close).'],
+        ] : [
+            ['Sàn chứng khoán mô phỏng có dùng tiền thật không?', 'Không. Bạn giao dịch bằng VNE Points (quy ước 1 VNE = 1.000 VNĐ), nên giá trên bảng (nghìn đồng) cũng chính là giá VNE. Giá và sổ lệnh là dữ liệu thật của HOSE, HNX lấy qua VPS.'],
+            ['Vì sao tôi chưa bán được cổ phiếu vừa mua?', 'Thị trường Việt Nam thanh toán T+2: cổ phiếu mua ngày T về tài khoản vào ngày giao dịch thứ hai sau đó và bán được từ 13:00.'],
+            ['Phí và thuế được tính ra sao?', 'Mua: phí 0,15%. Bán: phí 0,15% và thuế thu nhập cá nhân 0,1% trên giá trị bán.'],
+            ['Biên độ giá trần, sàn là bao nhiêu?', '±7% trên HOSE, ±10% trên HNX, ±15% trên UPCoM, tính từ giá tham chiếu (giá đóng cửa phiên trước).'],
+        ]);
+        $bodyHtml = '<section><h1>' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . '</h1><p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p>';
+        $stockBoard = function_exists('vneGetStockBoard') ? vneGetStockBoard(false) : [];
+        if (!empty($stockBoard['indices']) && is_array($stockBoard['indices'])) {
+            $bodyHtml .= '<ul>';
+            foreach (array_slice($stockBoard['indices'], 0, 4) as $ix) {
+                $bodyHtml .= '<li>' . htmlspecialchars((string)($ix['symbol'] ?? ''), ENT_QUOTES, 'UTF-8') . ': ' . number_format((float)($ix['value'] ?? 0), 2, '.', ',') . ' (' . sprintf('%+.2f', (float)($ix['pct'] ?? 0)) . '%)</li>';
+            }
+            $bodyHtml .= '</ul>';
+        }
+        $faqEntities = [];
+        foreach ($faqSsr as [$q, $a]) {
+            $bodyHtml .= '<h2>' . htmlspecialchars($q, ENT_QUOTES, 'UTF-8') . '</h2><p>' . htmlspecialchars($a, ENT_QUOTES, 'UTF-8') . '</p>';
+            $faqEntities[] = ['@type' => 'Question', 'name' => $q, 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $a]];
+        }
+        $bodyHtml .= '</section>';
+        $schemas[] = [
+            '@context' => 'https://schema.org',
+            '@type' => 'WebApplication',
+            'name' => 'VNEconomics Stock Exchange Simulator',
+            'applicationCategory' => 'EducationalApplication',
+            'operatingSystem' => 'Web',
+            'url' => $baseUrl . $localePrefix . '/mo-phong/san-chung-khoan/',
+            'description' => $desc,
+        ];
+        $schemas[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faqEntities];
+    }
     // 4d. Phòng Thí nghiệm DeFi (/mo-phong/defi-lab/)
     elseif (count($segments) >= 2 && $segments[0] === 'mo-phong' && $segments[1] === 'defi-lab') {
         $title = 'Phòng Thí nghiệm DeFi Định lượng & On-chain Testnet | VNEconomics';

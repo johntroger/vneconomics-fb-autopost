@@ -356,7 +356,7 @@ export const HomeInteractiveLabsBento: React.FC<{ isEn: boolean }> = ({ isEn }) 
 
   const exchangePills = isZh
     ? [
-        { label: 'VN30 与纳斯达克股票', to: '/mo-phong/san-chung-khoan/' },
+        { label: 'HOSE 与 HNX 股票', to: '/mo-phong/san-chung-khoan/' },
         { label: '实时加密货币 (BTC/ADA)', to: '/mo-phong/san-crypto/' },
         { label: '黄金与大宗商品', to: '/mo-phong/san-hang-hoa/' },
         { label: '银行间外汇交易台', to: '/mo-phong/san-ngoai-hoi/' },
@@ -365,7 +365,7 @@ export const HomeInteractiveLabsBento: React.FC<{ isEn: boolean }> = ({ isEn }) 
       ]
     : isEn
     ? [
-        { label: 'VN30 & NASDAQ Equities', to: '/mo-phong/san-chung-khoan/' },
+        { label: 'HOSE & HNX Equities', to: '/mo-phong/san-chung-khoan/' },
         { label: 'Live Crypto (BTC/ADA)', to: '/mo-phong/san-crypto/' },
         { label: 'Gold & Oil Commodities', to: '/mo-phong/san-hang-hoa/' },
         { label: 'FX Interbank Desk', to: '/mo-phong/san-ngoai-hoi/' },
@@ -373,7 +373,7 @@ export const HomeInteractiveLabsBento: React.FC<{ isEn: boolean }> = ({ isEn }) 
         { label: 'On-chain DeFi & DAO', to: '/mo-phong/defi-lab/' },
       ]
     : [
-        { label: 'Chứng khoán VN30 & Mỹ', to: '/mo-phong/san-chung-khoan/' },
+        { label: 'Chứng khoán HOSE & HNX', to: '/mo-phong/san-chung-khoan/' },
         { label: 'Sàn Crypto (BTC/ADA)', to: '/mo-phong/san-crypto/' },
         { label: 'Vàng & Hàng hóa', to: '/mo-phong/san-hang-hoa/' },
         { label: 'Ngoại hối Liên ngân hàng', to: '/mo-phong/san-ngoai-hoi/' },
