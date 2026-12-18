@@ -82,6 +82,84 @@ function vneMacroFetchMany(array $urls, int $timeout = 10): array {
     return $out;
 }
 
+/** Single GET with diagnostics: ['code'=>int,'body'=>?string,'err'=>string,'ms'=>int]. */
+function vneMacroHttp(string $url, int $timeout = 12, array $headers = [], ?string $ua = null): array {
+    $t0 = microtime(true);
+    if (!function_exists('curl_init')) {
+        $ctx = stream_context_create(['http' => ['timeout' => $timeout, 'ignore_errors' => true, 'header' => 'User-Agent: ' . ($ua ?? 'VNEconomics-MarketBot/1.0') . "\r\n" . implode("\r\n", $headers)]]);
+        $body = @file_get_contents($url, false, $ctx);
+        $code = 0;
+        foreach (($http_response_header ?? []) as $h) if (preg_match('#^HTTP/\S+\s+(\d+)#', $h, $m)) $code = (int)$m[1];
+        return ['code' => $code, 'body' => ($body !== false && $code >= 200 && $code < 400) ? (string)$body : null, 'err' => $body === false ? 'stream failed' : '', 'ms' => (int)((microtime(true) - $t0) * 1000)];
+    }
+    $ch = curl_init($url);
+    curl_setopt_array($ch, [
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_FOLLOWLOCATION => true,
+        CURLOPT_TIMEOUT => $timeout,
+        CURLOPT_CONNECTTIMEOUT => 6,
+        CURLOPT_USERAGENT => $ua ?? 'VNEconomics-MarketBot/1.0 (+https://vneconomics.com)',
+        CURLOPT_SSL_VERIFYPEER => true,
+        CURLOPT_ENCODING => '',
+        CURLOPT_HTTPHEADER => $headers,
+    ]);
+    $body = curl_exec($ch);
+    $code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    $err = curl_error($ch);
+    curl_close($ch);
+    $ok = $body !== false && $code >= 200 && $code < 400;
+    return ['code' => $code, 'body' => $ok ? (string)$body : null, 'err' => $err ?: ($ok ? '' : 'HTTP ' . $code . ' ' . substr(is_string($body) ? $body : '', 0, 80)), 'ms' => (int)((microtime(true) - $t0) * 1000)];
+}
+
+const VNE_BROWSER_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
+
+/** Petrolimex API, with the headers a browser on petrolimex.com.vn sends. */
+function vneFetchPetrolimex(): array {
+    return vneMacroHttp(vnePetrolimexUrl(), 12, [
+        'Accept: application/json, text/plain, */*',
+        'Accept-Language: vi-VN,vi;q=0.9,en;q=0.8',
+        'Origin: https://www.petrolimex.com.vn',
+        'Referer: https://www.petrolimex.com.vn/',
+    ], VNE_BROWSER_UA);
+}
+
+function vneWorldBankUrl(string $code): string {
+    return 'https://api.worldbank.org/v2/country/VNM/indicator/' . $code . '?format=json&per_page=40';
+}
+
+/** Pure: World Bank JSON → [year => value] ascending. */
+function vneParseWorldBank(?string $raw): array {
+    $j = $raw !== null ? json_decode($raw, true) : null;
+    $series = [];
+    if (isset($j[1]) && is_array($j[1])) {
+        foreach ($j[1] as $pt) {
+            if (!isset($pt['value']) || $pt['value'] === null) continue;
+            $series[(string)$pt['date']] = round((float)$pt['value'], 3);
+        }
+    }
+    ksort($series);
+    return $series;
+}
+
+/** Live reachability of every upstream (for ?feed=source_check). */
+function vneMacroSourceCheck(): array {
+    $cached = vneCacheGet('market_source_check_v1', 600, 'market');
+    if (is_array($cached)) return $cached;
+    $checks = [
+        'yahoo' => fn() => vneMacroHttp(vneYahooChartUrl('BZ=F', '5d', '1d'), 10),
+        'imf' => fn() => vneMacroHttp('https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH/VNM', 12),
+        'worldbank' => fn() => vneMacroHttp(vneWorldBankUrl('SP.POP.TOTL'), 12),
+        'petrolimex' => fn() => vneFetchPetrolimex(),
+    ];
+    $out = ['checkedAt' => gmdate('c'), 'sources' => []];
+    foreach ($checks as $k => $fn) {
+        $r = $fn();
+        $out['sources'][$k] = ['ok' => $r['body'] !== null, 'code' => $r['code'], 'ms' => $r['ms'], 'bytes' => strlen((string)$r['body']), 'err' => substr($r['err'], 0, 120)];
+    }
+    vneCacheSet('market_source_check_v1', $out, 'market', 600);
+    return $out;
+}
+
 function vneYahooChartUrl(string $symbol, string $range, string $interval): string {
     return 'https://query1.finance.yahoo.com/v8/finance/chart/' . rawurlencode($symbol) . '?range=' . $range . '&interval=' . $interval . '&includePrePost=false';
 }
@@ -276,9 +354,10 @@ function vneRecordFuelHistory(array $items, string $effectiveAt): array {
 function vneGetFuelPrices(bool $allowNetwork = true): array {
     $cached = vneCacheGet('market_fuel_v1', VNE_FUEL_TTL, 'market');
     if (is_array($cached) && !empty($cached['items'])) return $cached;
-    $recentFail = $allowNetwork ? vneCacheGet('market_fuel_fail', 1800, 'market') : null;
+    $recentFail = $allowNetwork ? vneCacheGet('market_fuel_fail', 900, 'market') : null;
     if ($allowNetwork && !is_array($recentFail)) {
-        $parsed = vneParsePetrolimex(vneMacroFetchMany(['p' => vnePetrolimexUrl()], 10)['p']);
+        $resp = vneFetchPetrolimex();
+        $parsed = vneParsePetrolimex($resp['body']);
         if ($parsed !== null) {
             $hist = vneRecordFuelHistory($parsed['items'], $parsed['effectiveAt']);
             $out = $parsed + ['history' => $hist, 'live' => true, 'updatedAt' => gmdate('c'), 'source' => 'Petrolimex', 'sourceUrl' => 'https://www.petrolimex.com.vn/'];
@@ -286,7 +365,7 @@ function vneGetFuelPrices(bool $allowNetwork = true): array {
             vneCacheSet('market_fuel_last_good', $out, 'market', VNE_FUEL_LAST_GOOD_TTL);
             return $out;
         }
-        vneCacheSet('market_fuel_fail', ['at' => gmdate('c')], 'market', 1800);
+        vneCacheSet('market_fuel_fail', ['at' => gmdate('c'), 'code' => $resp['code'], 'err' => substr($resp['err'], 0, 160)], 'market', 1800);
     }
     $lastGood = vneCacheGet('market_fuel_last_good', VNE_FUEL_LAST_GOOD_TTL, 'market');
     if (is_array($lastGood) && !empty($lastGood['items'])) {
@@ -318,7 +397,8 @@ function vneParseImfIndicator(?string $raw, string $id, array $countries, int $f
 
 function vneGetMacroVn(bool $allowNetwork = true): array {
     $cached = vneCacheGet('market_macro_vn_v1', VNE_MACRO_VN_TTL, 'market');
-    if (is_array($cached) && !empty($cached['imf'])) return $cached;
+    $wbStale = is_array($cached) && empty($cached['wb']) && strtotime((string)($cached['updatedAt'] ?? '')) < time() - 3600;
+    if (is_array($cached) && !empty($cached['imf']) && (!$allowNetwork || !$wbStale)) return $cached;
     $recentFail = $allowNetwork ? vneCacheGet('market_macro_vn_fail', 3600, 'market') : null;
     if ($allowNetwork && !is_array($recentFail)) {
         $urls = [];
@@ -326,7 +406,7 @@ function vneGetMacroVn(bool $allowNetwork = true): array {
             $urls['imf_' . $id] = 'https://www.imf.org/external/datamapper/api/v1/' . $id . '/' . implode('/', VNE_MACRO_COUNTRIES);
         }
         foreach (VNE_WB_INDICATORS as $key => $meta) {
-            $urls['wb_' . $key] = 'https://api.worldbank.org/v2/country/VNM/indicator/' . $meta['code'] . '?format=json&date=2000:' . gmdate('Y') . '&per_page=60';
+            $urls['wb_' . $key] = vneWorldBankUrl($meta['code']);
         }
         $urls['imf_meta'] = 'https://www.imf.org/external/datamapper/api/v1/indicators/NGDP_RPCH';
         $raw = vneMacroFetchMany($urls, 15);
@@ -336,18 +416,17 @@ function vneGetMacroVn(bool $allowNetwork = true): array {
             if ($data) $imf[$id] = ['unit' => $unit, 'countries' => $data];
         }
         $wb = [];
+        $wbRetryOk = true;
         foreach (VNE_WB_INDICATORS as $key => $meta) {
-            $j = isset($raw['wb_' . $key]) && $raw['wb_' . $key] !== null ? json_decode($raw['wb_' . $key], true) : null;
-            $series = [];
-            if (isset($j[1]) && is_array($j[1])) {
-                foreach ($j[1] as $pt) {
-                    if (!isset($pt['value']) || $pt['value'] === null) continue;
-                    $series[(string)$pt['date']] = round((float)$pt['value'], 3);
-                }
+            $series = vneParseWorldBank($raw['wb_' . $key] ?? null);
+            if (!$series && $wbRetryOk) {
+                // The parallel batch can be throttled by the World Bank: retry one by one.
+                $series = vneParseWorldBank(vneMacroHttp(vneWorldBankUrl($meta['code']), 8)['body']);
+                $wbRetryOk = (bool)$series; // stop retrying once the World Bank is unreachable
             }
-            ksort($series);
             if ($series) $wb[$key] = ['unit' => $meta['unit'], 'code' => $meta['code'], 'series' => $series];
         }
+        if (!$wb && is_array($cached) && !empty($cached['wb'])) $wb = $cached['wb'];
         $metaJ = isset($raw['imf_meta']) && $raw['imf_meta'] !== null ? json_decode($raw['imf_meta'], true) : null;
         $weo = (string)($metaJ['indicators']['NGDP_RPCH']['source'] ?? '');
         if (isset($imf['NGDP_RPCH']['countries']['VNM'])) {

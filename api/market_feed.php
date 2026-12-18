@@ -25,6 +25,7 @@
  *   - ?feed=commodities : 20 hàng hóa tương lai + DXY + lợi suất Mỹ 10 năm (Yahoo), đổi 1N/1T/1Th/YTD/1N
  *   - ?feed=commodity_history&symbol=BZ=F&range=1mo|3mo|6mo|1y|5y|10y : lịch sử giá một hàng hóa
  *   - ?feed=fuel_vn : giá xăng dầu bán lẻ Petrolimex vùng 1/vùng 2 + các lần điều chỉnh đã lưu
+ *   - ?feed=source_check : kiểm tra máy chủ gọi được Yahoo/IMF/World Bank/Petrolimex (cache 10 phút)
  *   - ?feed=macro_vn : IMF WEO (Việt Nam + 8 nước so sánh, có dự báo) + World Bank
  */
 
@@ -39,7 +40,7 @@ vneBootstrapApi();
 header('Cache-Control: public, max-age=60, stale-while-revalidate=120');
 
 $feed = strtolower(trim((string)($_GET['feed'] ?? 'all')));
-$allowedFeeds = ['all', 'crypto', 'crypto_markets', 'crypto_history', 'forex', 'fx_banks', 'fx_history', 'stock_board', 'stock_history', 'gold', 'gold_history', 'macro', 'defi', 'rates', 'rates_sbv', 'rates_history', 'commodities', 'commodity_history', 'fuel_vn', 'macro_vn'];
+$allowedFeeds = ['all', 'crypto', 'crypto_markets', 'crypto_history', 'forex', 'fx_banks', 'fx_history', 'stock_board', 'stock_history', 'gold', 'gold_history', 'macro', 'defi', 'rates', 'rates_sbv', 'rates_history', 'commodities', 'commodity_history', 'fuel_vn', 'macro_vn', 'source_check'];
 if (!in_array($feed, $allowedFeeds, true)) {
     vneJsonError('Invalid feed parameter.', 400);
 }
@@ -426,6 +427,9 @@ if ($feed === 'commodities') {
 }
 if ($feed === 'commodity_history') {
     vneJsonSuccess(vneGetCommodityHistory((string)($_GET['symbol'] ?? 'BZ=F'), strtolower((string)($_GET['range'] ?? '1y'))));
+}
+if ($feed === 'source_check') {
+    vneJsonSuccess(vneMacroSourceCheck());
 }
 if ($feed === 'fuel_vn') {
     vneJsonSuccess(vneGetFuelPrices(true));
