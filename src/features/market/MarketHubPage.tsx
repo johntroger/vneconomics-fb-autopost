@@ -1,14 +1,12 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
-  Activity,
   ArrowLeft,
   Globe2,
   Landmark,
   Layers,
   RefreshCw,
   Sparkles,
-  TrendingUp,
 } from 'lucide-react';
 import { useSEO } from '../../core/seo/useSEO.ts';
 import { useTranslation } from '../../core/i18n/index.ts';
@@ -25,7 +23,6 @@ import {
 import { LoanDecisionSimulator } from './LoanDecisionSimulator.tsx';
 import { MarketOverviewShowcase } from './MarketOverviewShowcase.tsx';
 import { MarketSidebarWidgets } from './MarketSidebarWidgets.tsx';
-import { SimplizeChartWidget, type SimplizeTicker } from './SimplizeChartWidget.tsx';
 import { getLanguage, tx } from '../../core/i18n/i18nService.ts';
 import { GoldPriceSection } from './gold/GoldPriceSection.tsx';
 import { buildGoldFaq } from './gold/goldContent.ts';
@@ -38,20 +35,10 @@ import { FxRateSection, vcbBankFromBundle } from './fx/FxRateSection.tsx';
 import { buildFxFaq } from './fx/fxContent.ts';
 import { fetchFxBanks, getCachedFxBanks } from './fx/fxService.ts';
 import { compareBanks, formatRate, type FxBanksData } from './fx/fxModel.ts';
-
-const SIMPLIZE_VN_INDICES: SimplizeTicker[] = [
-  { ticker: 'VNINDEX', type: 'index' },
-  { ticker: 'VN30', type: 'index' },
-  { ticker: 'HNXINDEX', type: 'index' },
-];
-
-const SIMPLIZE_VN30_STOCKS: SimplizeTicker[] = [
-  { ticker: 'FPT', type: 'stock' },
-  { ticker: 'VCB', type: 'stock' },
-  { ticker: 'HPG', type: 'stock' },
-  { ticker: 'SSI', type: 'stock' },
-  { ticker: 'MWG', type: 'stock' },
-];
+import { StockMarketSection } from './stock/StockMarketSection.tsx';
+import { buildStockFaq } from './stock/stockContent.ts';
+import { fetchStockBoard, getCachedStockBoard } from './stock/stockService.ts';
+import { breadth as stockBreadth, foreignFlow as stockForeignFlow, formatMoneyMn, formatPct as formatStockPct, formatPoints, formatSigned as formatStockSigned, isLivePhase, sessionPhase, vnClock, type StockBoard } from './stock/stockModel.ts';
 
 function formatUsd(val: number, decimals = 2): string {
   if (!Number.isFinite(val)) return '$0.00';
@@ -87,7 +74,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
   const [bundle, setBundle] = useState<MarketBundle>(() => getCachedMarketBundle());
   const todayLabel = vnTodayLabel();
   const baseTitle = lang === 'zh' ? activeSpec.titleZh : isEn ? activeSpec.titleEn : activeSpec.titleVi;
-  const specTitle = activeType === 'gold' || activeType === 'crypto' || activeType === 'forex' ? `${baseTitle} ${todayLabel}` : baseTitle;
+  const specTitle = activeType === 'gold' || activeType === 'crypto' || activeType === 'stock' || activeType === 'forex' ? `${baseTitle} ${todayLabel}` : baseTitle;
   const specDesc = lang === 'zh' ? activeSpec.descZh : isEn ? activeSpec.descEn : activeSpec.descVi;
 
   // Live gold figures shared by the FAQ (visible + JSON-LD) and the SEO description
@@ -172,6 +159,48 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
     };
   }, [fxBanks, bundle, todayLabel]);
   const fxFaq = useMemo(() => buildFxFaq(lang, fxFaqInput), [lang, fxFaqInput]);
+  // Live stock board shared by the page body, the FAQ (visible + JSON-LD) and the SEO description
+  const [stockBoard, setStockBoard] = useState<StockBoard | null>(() => getCachedStockBoard());
+  const [stockRefreshing, setStockRefreshing] = useState(false);
+  const loadStockBoard = async (force = false) => {
+    setStockRefreshing(true);
+    try {
+      const d = await fetchStockBoard(force);
+      if (d) setStockBoard(d);
+    } finally {
+      setStockRefreshing(false);
+    }
+  };
+  useEffect(() => {
+    if (activeType !== 'stock') return;
+    void loadStockBoard(false);
+    // Poll every 30 seconds while the exchange is trading
+    const id = window.setInterval(() => {
+      if (isLivePhase(sessionPhase()) && document.visibilityState === 'visible') void loadStockBoard(true);
+    }, 30_000);
+    return () => window.clearInterval(id);
+  }, [activeType]);
+  const stockFaqInput = useMemo(() => {
+    const idx = (sym: string) => stockBoard?.indices.find((i) => i.symbol === sym);
+    const stocks = stockBoard?.stocks || [];
+    const hose = stockBreadth(stocks, 'HOSE');
+    const vni = idx('VNINDEX');
+    return {
+      vnIndex: vni?.value || 0,
+      vnIndexChange: vni?.change || 0,
+      vnIndexPct: vni?.pct || 0,
+      vn30: idx('VN30')?.value || 0,
+      hnx: idx('HNXINDEX')?.value || 0,
+      upcom: idx('UPCOMINDEX')?.value || 0,
+      hoseValueMn: vni?.valueMn || hose.valueMn,
+      up: vni?.up ?? hose.up,
+      down: vni?.down ?? hose.down,
+      flat: vni?.flat ?? hose.flat,
+      foreignNetMn: stockForeignFlow(stocks).netMn,
+      updatedLabel: (stockBoard?.updatedAt ? vnClock(stockBoard.updatedAt, false) : '') || todayLabel,
+    };
+  }, [stockBoard, todayLabel]);
+  const stockFaq = useMemo(() => buildStockFaq(lang, stockFaqInput), [lang, stockFaqInput]);
   const [cryptoExtraTicker, setCryptoExtraTicker] = useState<{ symbol: string; price: number; ch: number } | null>(null);
 
   const [refreshing, setRefreshing] = useState(false);
@@ -271,6 +300,29 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
         },
       ];
     }
+    if (activeType === 'stock') {
+      return [
+        datasetSchema,
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: stockFaq.map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: { '@type': 'Answer', text: f.a },
+          })),
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'VNEconomics', item: 'https://vneconomics.com/' },
+            { '@type': 'ListItem', position: 2, name: tx({ vi: 'Thị trường', en: 'Markets', zh: '市场' }), item: 'https://vneconomics.com/thi-truong/' },
+            { '@type': 'ListItem', position: 3, name: baseTitle, item: 'https://vneconomics.com/gia-chung-khoan/' },
+          ],
+        },
+      ];
+    }
     if (activeType !== 'overview') {
       return datasetSchema;
     }
@@ -295,7 +347,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
         },
       },
     ];
-  }, [activeType, activeSpec.path, isEn, specDesc, specTitle, goldFaq, cryptoFaq, fxFaq, baseTitle]);
+  }, [activeType, activeSpec.path, isEn, specDesc, specTitle, goldFaq, cryptoFaq, fxFaq, stockFaq, baseTitle]);
 
   const goldSeoDesc = (() => {
     if (activeType === 'crypto') {
@@ -318,6 +370,16 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
       if (isEn) return `USD to VND today ${todayLabel}: Vietcombank buys at ${buy} and sells at ${usd}, EUR ${eur}. Compare Vietcombank, BIDV, Techcombank and Eximbank, see 7-day to 1-year charts and convert 20+ currencies.`;
       return `Tỷ giá USD hôm nay ${todayLabel}: Vietcombank mua ${buy}, bán ${usd}; Euro ${eur}. So sánh tỷ giá Vietcombank, BIDV, Techcombank, Eximbank, biểu đồ 7 ngày đến 1 năm, quy đổi hơn 20 ngoại tệ.`;
     }
+    if (activeType === 'stock') {
+      const d = stockFaqInput;
+      if (!d.vnIndex) return specDesc;
+      const vni = formatPoints(d.vnIndex, lang);
+      const ch = `${formatStockSigned(d.vnIndexChange, lang)} (${formatStockPct(d.vnIndexPct, lang)})`;
+      const val = d.hoseValueMn > 0 ? formatMoneyMn(d.hoseValueMn, lang) : '';
+      if (lang === 'zh') return `${todayLabel} VN-Index ${vni} 点 ${ch}，VN30 ${formatPoints(d.vn30, lang)}，HNX ${formatPoints(d.hnx, lang)}${val ? `，HOSE 成交额 ${val}` : ''}。HOSE、HNX 全部股票实时行情、涨跌榜、外资买卖、行业热力图与 1 日至 5 年走势图。`;
+      if (isEn) return `VN-Index today ${todayLabel}: ${vni} points ${ch}, VN30 ${formatPoints(d.vn30, lang)}, HNX ${formatPoints(d.hnx, lang)}${val ? `, HOSE turnover ${val}` : ''}. Live prices for every HOSE and HNX stock, top movers, foreign flows, sector heatmap and 1-day to 5-year charts.`;
+      return `VN-Index hôm nay ${todayLabel}: ${vni} điểm ${ch}, VN30 ${formatPoints(d.vn30, lang)}, HNX ${formatPoints(d.hnx, lang)}${val ? `, thanh khoản HOSE ${val} đồng` : ''}. Bảng giá toàn bộ cổ phiếu HOSE, HNX, top tăng giảm, khối ngoại, bản đồ nhiệt ngành, biểu đồ 1 ngày đến 5 năm.`;
+    }
     if (activeType !== 'gold') return specDesc;
     const sell = formatThousands(goldFaqInput.sjcSell, lang);
     const buy = formatThousands(goldFaqInput.sjcBuy, lang);
@@ -333,6 +395,8 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
         ? `${specTitle}: ${tx({ vi: 'BTC, ETH, USDT/VND, top 100', en: 'BTC, ETH, USDT/VND, top 100', zh: 'BTC、ETH、USDT/越南盾、前100' })} | VNEconomics`
         : activeType === 'forex'
           ? `${specTitle}: ${tx({ vi: 'USD, Euro, Yên, so sánh ngân hàng', en: 'USD, EUR, JPY, bank comparison', zh: '美元、欧元、日元、银行比较' })} | VNEconomics`
+        : activeType === 'stock'
+          ? `${specTitle}: ${tx({ vi: 'VN-Index, VN30, bảng giá cổ phiếu', en: 'VN-Index, VN30, live price board', zh: 'VN-Index、VN30、股票行情表' })} | VNEconomics`
         : isEn ? `${specTitle} | VNEconomics Market Data` : `${specTitle} | Dữ liệu Thị trường VNEconomics`,
     description: goldSeoDesc,
     canonicalPath: location.pathname,
@@ -814,58 +878,15 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
             );
           })()}
 
-          {/* 6. STOCK MARKET */}
+          {/* 6. STOCK MARKET: indices, chart, breadth, heatmap, movers, foreign flows, price board, calculator, FAQ */}
           {activeType === 'stock' && (
-            <div className="space-y-6">
-              <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-3">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 font-bold text-sm">
-                    <TrendingUp className="w-4 h-4 text-editorial-teal" />
-                    {tx({ vi: "Biểu đồ Chỉ số Chứng khoán Việt Nam (VN-Index • VN30 • HNX)", en: "Vietnam Stock Market Indices (VN-Index • VN30 • HNX)", zh: "越南股市指数 (VN-Index • VN30 • HNX)" })}
-                  </div>
-                  <span className="text-[11px] font-medium text-ink-500">Simplize Live</span>
-                </div>
-                <SimplizeChartWidget
-                  title="Simplize Vietnam Stock Indices Chart"
-                  tickers={SIMPLIZE_VN_INDICES}
-                  chartType="line"
-                  chartHeight={270}
-                  showFi={false}
-                  className="w-full h-[450px] rounded-xl border border-paper-200 dark:border-ink-800"
-                />
-              </div>
-
-              <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-3">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 font-bold text-sm">
-                    <Activity className="w-4 h-4 text-editorial-teal" />
-                    {tx({ vi: "Cổ phiếu Tiêu biểu & Chỉ số Tài chính (FPT, VCB, HPG, SSI, MWG)", en: "Top Vietnam Blue-chip Stocks & Fundamentals (FPT, VCB, HPG, SSI, MWG)", zh: "越南蓝筹股与基本面 (FPT, VCB, HPG, SSI, MWG)" })}
-                  </div>
-                  <span className="text-[11px] font-medium text-ink-500">Simplize Live</span>
-                </div>
-                <SimplizeChartWidget
-                  title="Simplize Vietnam Blue-chip Stocks Chart"
-                  tickers={SIMPLIZE_VN30_STOCKS}
-                  chartType="candle"
-                  chartHeight={240}
-                  showFi={true}
-                  className="w-full h-[530px] rounded-xl border border-paper-200 dark:border-ink-800"
-                />
-              </div>
-
-              <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-3">
-                <div className="flex items-center gap-2 font-bold text-sm">
-                  <Globe2 className="w-4 h-4 text-[#146EBE]" />
-                  {tx({ vi: "Chỉ số Chứng khoán Mỹ (S&P 500)", en: "US Equities Benchmark (S&P 500)", zh: "美股基准 (S&P 500)" })}
-                </div>
-                <iframe
-                  title="TradingView SPX Chart"
-                  src={`https://s.tradingview.com/widgetembed/?symbol=FOREXCOM%3ASPXUSD&interval=D&theme=light&style=1&locale=${tx({ vi: "vi_VN", en: "en", zh: "zh" })}`}
-                  className="w-full h-[380px] rounded-xl border border-paper-200 dark:border-ink-800"
-                  loading="lazy"
-                />
-              </div>
-            </div>
+            <StockMarketSection
+              board={stockBoard}
+              lang={lang}
+              faq={stockFaq}
+              refreshing={stockRefreshing}
+              onRefresh={() => void loadStockBoard(true)}
+            />
           )}
 
           {/* 7. COMMODITIES & VIETNAM MACRO (WORLD BANK) */}

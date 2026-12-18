@@ -10,6 +10,7 @@ require_once __DIR__ . '/ssr/helpers.php';
 require_once __DIR__ . '/core/gold_prices.php';
 require_once __DIR__ . '/core/crypto_prices.php';
 require_once __DIR__ . '/core/fx_rates.php';
+require_once __DIR__ . '/core/stock_prices.php';
 
 $baseUrl = 'https://vneconomics.com';
 $rawRoute = trim((string)($_GET['route'] ?? ''), '/');
@@ -467,8 +468,8 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
                 'desc' => 'Tỷ giá USD, Euro, Yên và hơn 20 ngoại tệ tại Vietcombank, BIDV, Techcombank, Eximbank; tìm nơi mua bán được giá nhất, biểu đồ 7 ngày đến 1 năm và máy tính quy đổi.',
             ],
             '/gia-chung-khoan/' => [
-                'name' => 'Chứng khoán Việt Nam & Quốc tế (VN-Index • VN30 • S&P 500)',
-                'desc' => 'Biểu đồ VN-Index, VN30, HNX, chỉ số tài chính P/E, P/B, EPS nhóm cổ phiếu đầu ngành, S&P 500 và kế hoạch tích sản DCA.',
+                'name' => 'Giá chứng khoán hôm nay',
+                'desc' => 'VN-Index, VN30, HNX, UPCoM trực tiếp; bảng giá toàn bộ cổ phiếu HOSE và HNX, top tăng giảm, khối ngoại mua bán, bản đồ nhiệt theo ngành, biểu đồ 1 ngày đến 5 năm và máy tính lãi lỗ sau phí.',
             ],
             '/lai-suat-ngan-hang/' => [
                 'name' => 'Lãi suất Ngân hàng & Mô phỏng Quyết định Vay',
@@ -716,6 +717,76 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
                 . '<p>' . $escFx($desc) . '</p>'
                 . $tablesHtml
                 . '<p><a href="' . $escFx($baseUrl . $localePrefix . '/thi-truong/') . '">' . $escFx($labels['back']) . '</a></p></section>';
+            $schemas[] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'Dataset',
+                'name' => $h1,
+                'description' => $desc,
+                'creator' => ['@type' => 'Organization', 'name' => 'VNEconomics'],
+                'url' => $canonical,
+                'isAccessibleForFree' => true,
+                'temporalCoverage' => $todayVn,
+            ];
+        } elseif ($baseCleanPath === '/gia-chung-khoan/') {
+            // Trang Giá chứng khoán: chỉ số + VN30 + top giá trị cho bot (chỉ đọc cache, không gọi mạng khi SSR)
+            $todayVn = (new DateTimeImmutable('now', new DateTimeZone('Asia/Ho_Chi_Minh')))->format('d/m/Y');
+            $sb = vneGetStockBoard(false);
+            $sbIdx = [];
+            foreach ((is_array($sb['indices'] ?? null) ? $sb['indices'] : []) as $si) {
+                if (isset($si['symbol'])) $sbIdx[$si['symbol']] = $si;
+            }
+            $sbStocks = is_array($sb['stocks'] ?? null) ? $sb['stocks'] : [];
+            [$sepT, $sepD] = $isEn || $isZh ? [',', '.'] : ['.', ','];
+            $fmtP = static fn($v): string => (float)$v > 0 ? number_format((float)$v, 2, $sepD, $sepT) : '—';
+            $fmtS = static fn($v): string => ((float)$v > 0 ? '+' : ((float)$v < 0 ? '−' : '')) . number_format(abs((float)$v), 2, $sepD, $sepT);
+            $fmtBn = static fn($mn): string => number_format((float)$mn / 1000, (float)$mn >= 100000 ? 0 : 1, $sepD, $sepT);
+            $vni = $sbIdx['VNINDEX'] ?? null;
+            $idxNames = ['VNINDEX' => 'VN-Index', 'VN30' => 'VN30', 'HNXINDEX' => 'HNX-Index', 'UPCOMINDEX' => 'UPCoM-Index'];
+            $vniTxt = $vni ? $fmtP($vni['value']) . ' (' . $fmtS($vni['change']) . ', ' . $fmtS($vni['pct']) . '%)' : '';
+            if ($isZh) {
+                $h1 = '今日越南股市行情 ' . $todayVn;
+                $title = $h1 . '：VN-Index、VN30、股票行情表 | VNEconomics';
+                $desc = $vni
+                    ? $todayVn . ' VN-Index ' . $vniTxt . '。HOSE、HNX 全部股票实时行情、涨跌榜、外资买卖、行业热力图与 1 日至 5 年走势图。'
+                    : '实时 VN-Index、VN30、HNX、UPCoM；HOSE 与 HNX 全部股票行情、涨跌榜、外资买卖、行业热力图与走势图。';
+                $labels = ['index' => '指数', 'point' => '点位', 'change' => '涨跌', 'value' => '成交额（十亿越南盾）', 'ticker' => '代码', 'price' => '价格（千越南盾）', 'pct' => '涨跌幅', 'idxCaption' => '越南股市指数', 'stkCaption' => '成交额最高的股票', 'vn30Caption' => 'VN30 成分股', 'back' => '← 返回市场全景'];
+            } elseif ($isEn) {
+                $h1 = 'Vietnam Stock Market Today ' . $todayVn;
+                $title = $h1 . ': VN-Index, VN30, live price board | VNEconomics';
+                $desc = $vni
+                    ? 'VN-Index today ' . $todayVn . ': ' . $vniTxt . '. Live prices for every HOSE and HNX stock, top movers, foreign flows, sector heatmap and 1-day to 5-year charts.'
+                    : 'Live VN-Index, VN30, HNX and UPCoM; prices for every HOSE and HNX stock, top movers, foreign flows, sector heatmap and charts.';
+                $labels = ['index' => 'Index', 'point' => 'Points', 'change' => 'Change', 'value' => 'Value (VND bn)', 'ticker' => 'Ticker', 'price' => 'Price (VND k)', 'pct' => 'Change %', 'idxCaption' => 'Vietnam stock indices', 'stkCaption' => 'Most traded stocks', 'vn30Caption' => 'VN30 constituents', 'back' => '← Back to Market Hub'];
+            } else {
+                $h1 = 'Giá chứng khoán hôm nay ' . $todayVn;
+                $title = $h1 . ': VN-Index, VN30, bảng giá cổ phiếu | VNEconomics';
+                $desc = $vni
+                    ? 'VN-Index hôm nay ' . $todayVn . ': ' . $fmtP($vni['value']) . ' điểm (' . $fmtS($vni['change']) . ', ' . $fmtS($vni['pct']) . '%). Bảng giá toàn bộ cổ phiếu HOSE, HNX, top tăng giảm, khối ngoại, bản đồ nhiệt ngành, biểu đồ 1 ngày đến 5 năm.'
+                    : 'VN-Index, VN30, HNX, UPCoM trực tiếp; bảng giá toàn bộ cổ phiếu HOSE và HNX, top tăng giảm, khối ngoại, bản đồ nhiệt ngành và biểu đồ.';
+                $labels = ['index' => 'Chỉ số', 'point' => 'Điểm', 'change' => 'Thay đổi', 'value' => 'Giá trị (tỷ đồng)', 'ticker' => 'Mã', 'price' => 'Giá (nghìn đồng)', 'pct' => '+/− %', 'idxCaption' => 'Chỉ số chứng khoán Việt Nam', 'stkCaption' => 'Cổ phiếu có giá trị khớp lớn nhất', 'vn30Caption' => 'Rổ VN30', 'back' => '← Quay về Tổng quan Thị trường VNEconomics'];
+            }
+            $escSb = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
+            $idxRows = '';
+            foreach ($sbIdx as $sym => $si) {
+                $idxRows .= '<tr><td>' . $escSb($idxNames[$sym] ?? $sym) . '</td><td>' . $fmtP($si['value']) . '</td><td>' . $fmtS($si['change']) . ' (' . $fmtS($si['pct']) . '%)</td><td>' . $fmtBn($si['valueMn'] ?? 0) . '</td></tr>';
+            }
+            $stockRow = static function (array $q) use ($escSb, $fmtP, $fmtS, $fmtBn): string {
+                $pct = ($q['p'] ?? 0) > 0 && ($q['r'] ?? 0) > 0 ? ($q['p'] - $q['r']) / $q['r'] * 100 : 0;
+                return '<tr><td>' . $escSb($q['s']) . '</td><td>' . $fmtP(($q['p'] ?? 0) > 0 ? $q['p'] : $q['r']) . '</td><td>' . $fmtS($pct) . '%</td><td>' . $fmtBn($q['val'] ?? 0) . '</td></tr>';
+            };
+            $byValue = $sbStocks;
+            usort($byValue, static fn($a, $b) => ($b['val'] ?? 0) <=> ($a['val'] ?? 0));
+            $topRows = implode('', array_map($stockRow, array_slice($byValue, 0, 20)));
+            $vn30Set = array_flip(is_array($sb['vn30'] ?? null) ? $sb['vn30'] : []);
+            $vn30Rows = implode('', array_map($stockRow, array_values(array_filter($sbStocks, static fn($q) => isset($vn30Set[$q['s'] ?? ''])))));
+            $stkHead = '<thead><tr><th>' . $escSb($labels['ticker']) . '</th><th>' . $escSb($labels['price']) . '</th><th>' . $escSb($labels['pct']) . '</th><th>' . $escSb($labels['value']) . '</th></tr></thead>';
+            $tablesHtml = ($idxRows !== '' ? '<table><caption>' . $escSb($labels['idxCaption']) . '</caption><thead><tr><th>' . $escSb($labels['index']) . '</th><th>' . $escSb($labels['point']) . '</th><th>' . $escSb($labels['change']) . '</th><th>' . $escSb($labels['value']) . '</th></tr></thead><tbody>' . $idxRows . '</tbody></table>' : '')
+                . ($topRows !== '' ? '<table><caption>' . $escSb($labels['stkCaption']) . '</caption>' . $stkHead . '<tbody>' . $topRows . '</tbody></table>' : '')
+                . ($vn30Rows !== '' ? '<table><caption>' . $escSb($labels['vn30Caption']) . '</caption>' . $stkHead . '<tbody>' . $vn30Rows . '</tbody></table>' : '');
+            $bodyHtml = '<section><h1>' . $escSb($h1) . '</h1>'
+                . '<p>' . $escSb($desc) . '</p>'
+                . $tablesHtml
+                . '<p><a href="' . $escSb($baseUrl . $localePrefix . '/thi-truong/') . '">' . $escSb($labels['back']) . '</a></p></section>';
             $schemas[] = [
                 '@context' => 'https://schema.org',
                 '@type' => 'Dataset',

@@ -15,6 +15,8 @@
  *   - ?feed=crypto_history&symbol=BTC&id=bitcoin&range=1d|7d|30d|90d|365d : Binance klines (CoinGecko fallback)
  *   - ?feed=fx_banks : USD & 20 ngoại tệ tại Vietcombank, BIDV, Techcombank, Eximbank + USD/VND quốc tế
  *   - ?feed=fx_history&code=USD&days=7|30|90|365 : lịch sử Vietcombank (mua TM/CK, bán) + đường quốc tế
+ *   - ?feed=stock_board : VN-Index, VN30, HNX, UPCoM + bảng giá toàn bộ mã HOSE/HNX (VPS), khối ngoại
+ *   - ?feed=stock_history&symbol=VNINDEX&range=1d|1w|1m|3m|6m|1y|5y : nến chỉ số/cổ phiếu (VPS, dự phòng DNSE)
  *   - ?feed=macro   : World Bank Vietnam GDP, CPI, FDI, Export/GDP
  *   - ?feed=defi    : DeFiLlama Chains TVL + Cardano top protocols
  *   - ?feed=rates   : Aggregated Vietnam bank deposit & loan reference rates
@@ -24,11 +26,12 @@ require_once __DIR__ . '/core/bootstrap.php';
 require_once __DIR__ . '/core/gold_prices.php';
 require_once __DIR__ . '/core/crypto_prices.php';
 require_once __DIR__ . '/core/fx_rates.php';
+require_once __DIR__ . '/core/stock_prices.php';
 vneBootstrapApi();
 header('Cache-Control: public, max-age=60, stale-while-revalidate=120');
 
 $feed = strtolower(trim((string)($_GET['feed'] ?? 'all')));
-$allowedFeeds = ['all', 'crypto', 'crypto_markets', 'crypto_history', 'forex', 'fx_banks', 'fx_history', 'gold', 'gold_history', 'macro', 'defi', 'rates'];
+$allowedFeeds = ['all', 'crypto', 'crypto_markets', 'crypto_history', 'forex', 'fx_banks', 'fx_history', 'stock_board', 'stock_history', 'gold', 'gold_history', 'macro', 'defi', 'rates'];
 if (!in_array($feed, $allowedFeeds, true)) {
     vneJsonError('Invalid feed parameter.', 400);
 }
@@ -616,6 +619,12 @@ if ($feed === 'fx_banks') {
 }
 if ($feed === 'fx_history') {
     vneJsonSuccess(vneGetFxHistory((string)($_GET['code'] ?? 'USD'), (int)($_GET['days'] ?? 30)));
+}
+if ($feed === 'stock_board') {
+    vneJsonSuccess(vneGetStockBoard(true));
+}
+if ($feed === 'stock_history') {
+    vneJsonSuccess(vneGetStockHistory((string)($_GET['symbol'] ?? 'VNINDEX'), strtolower((string)($_GET['range'] ?? '3m'))));
 }
 if ($feed === 'gold') {
     $c = vneGetCryptoFeed();
