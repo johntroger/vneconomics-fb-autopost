@@ -1,653 +1,479 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  Activity,
-  ArrowLeft,
-  BookOpen,
-  Coins,
-  History,
-  Layers,
-  TrendingDown,
-  TrendingUp,
-  X,
-} from 'lucide-react';
+import { ArrowLeft, CheckCircle2, Coins, Search, Star, TriangleAlert, X } from 'lucide-react';
 import { useTranslation } from '../../core/i18n/index.ts';
 import { useSEO } from '../../core/seo/useSEO.ts';
-import { getPointsState, POINTS_UPDATED_EVENT } from '../game/vneGameService.ts';
-import {
-  fetchMarketBundle,
-  getCachedMarketBundle,
-  subscribeBinanceRealtime,
-  type MarketBundle,
-} from '../market/marketFeedService.ts';
+import { useTheme } from '../../core/context/ThemeContext.tsx';
+import { tx } from '../../core/i18n/i18nService.ts';
+import { getPointsState, hasRegisteredAccount, POINTS_UPDATED_EVENT } from '../game/vneGameService.ts';
 import {
   CRYPTO_EXCHANGE_PAIRS,
   DAILY_EXCHANGE_PROFIT_CAP_VNE,
   VNE_PEG_VND,
-  calculateUnrealizedPnlVne,
   cancelLimitOrder,
   closeExchangePosition,
   computeMarketMakerQuote,
-  estimateOrderBookExecution,
   getExchangeHistory,
   getExchangeLimitOrders,
   getExchangePositions,
   getTodayExchangeProfitVne,
   placeExchangeOrder,
   processAutomatedTriggers,
-  usdToVnePrice,
-  type OrderSide,
-  type OrderType,
+  updateExchangePositionTpSl,
+  type SimExchangePosition,
 } from './simExchangeService.ts';
-import { tx } from '../../core/i18n/i18nService.ts';
+import {
+  bookFromQuote,
+  computeAccountSummary,
+  filterPairs,
+  formatCompact,
+  formatQty,
+  formatVne,
+  usdToVne,
+  type TerminalLang,
+} from './crypto/cryptoTerminalModel.ts';
+import { useCryptoTerminalFeed } from './crypto/useCryptoTerminalFeed.ts';
+import { CryptoOrderBook } from './crypto/CryptoOrderBook.tsx';
+import { CryptoChartPanel } from './crypto/CryptoChartPanel.tsx';
+import { CryptoOrderForm, type OrderSubmit } from './crypto/CryptoOrderForm.tsx';
+import { CryptoPortfolio } from './crypto/CryptoPortfolio.tsx';
+import { CryptoLearnSection } from './crypto/CryptoLearnSection.tsx';
+import { FAQ, pick } from './crypto/cryptoExchangeContent.ts';
+
+const FAV_KEY = 'vne_sim_crypto_favs_v1';
+const SELECTED_KEY = 'vne_sim_crypto_selected_v1';
+
+function readFavs(): string[] {
+  try {
+    const raw = JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
+    return Array.isArray(raw) ? raw.filter((s) => typeof s === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+
+function readSelected(): string {
+  try {
+    const s = localStorage.getItem(SELECTED_KEY);
+    if (s && CRYPTO_EXCHANGE_PAIRS.some((p) => p.symbol === s)) return s;
+  } catch {
+    // ignore
+  }
+  return 'ADAUSDT';
+}
 
 export const CryptoExchangePage: React.FC = () => {
-  const { isEn } = useTranslation();
+  const { lang: rawLang } = useTranslation();
+  const lang: TerminalLang = rawLang === 'zh' ? 'zh' : rawLang === 'en' ? 'en' : 'vi';
+  const { theme } = useTheme();
+
+  const jsonLd = useMemo(
+    () => [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'WebApplication',
+        name: 'VNEconomics Crypto Exchange Simulator',
+        applicationCategory: 'EducationalApplication',
+        operatingSystem: 'Web',
+        url: 'https://vneconomics.com/mo-phong/san-crypto/',
+        offers: { '@type': 'Offer', price: 0, priceCurrency: 'VND' },
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: FAQ.map((f) => ({
+          '@type': 'Question',
+          name: pick(f.q, lang),
+          acceptedAnswer: { '@type': 'Answer', text: pick(f.a, lang) },
+        })),
+      },
+    ],
+    [lang],
+  );
 
   useSEO({
-    title: tx({ vi: "Sàn Giao dịch Crypto Mô phỏng (*/VNE • 1 VNE = 1.000 VNĐ) | VNEconomics", en: "Crypto Exchange Simulator (*/VNE • 1 VNE = 1,000 VND) | VNEconomics", zh: "加密货币交易所模拟器 (*/VNE • 1 VNE = 1,000 VND) | VNEconomics" }),
-    description: tx({ vi: "Giao dịch ADA/VNE, BTC/VNE, ETH/VNE, SOL/VNE với giá Binance WebSocket realtime, Sổ lệnh, Limit & TP/SL bằng VNE Points.", en: "Trade ADA/VNE, BTC/VNE, ETH/VNE, SOL/VNE with real-time Binance WebSocket prices, Order Book, Limit & TP/SL orders using VNE Points.", zh: "使用 VNE 积分通过 Binance 实时 WebSocket 价格、订单簿、限价及止盈止损单交易 ADA/VNE、BTC/VNE、ETH/VNE、SOL/VNE。" }),
+    title: tx({ vi: "Sàn Crypto Mô phỏng: sổ lệnh Binance thật, Long/Short, TP/SL | VNEconomics", en: "Crypto Exchange Simulator: real Binance order book, Long/Short, TP/SL | VNEconomics", zh: "加密货币模拟交易所：Binance 真实订单簿、做多做空、止盈止损 | VNEconomics" }),
+    description: tx({ vi: "Luyện giao dịch 14 cặp crypto bằng VNE Points (1 VNE = 1.000 VNĐ) với giá, sổ lệnh và lệnh khớp thời gian thực từ Binance: lệnh thị trường/giới hạn, đòn bẩy, TP/SL, thanh lý, thống kê hiệu suất và nhật ký CSV.", en: "Practise trading 14 crypto pairs with VNE Points (1 VNE = 1,000 VND) on live Binance prices, order book and trades: market/limit orders, leverage, TP/SL, liquidation, performance stats and a CSV journal.", zh: "使用 VNE 积分（1 VNE = 1,000 越南盾）在 Binance 实时价格、订单簿和成交数据上练习交易 14 个加密货币交易对：市价/限价单、杠杆、止盈止损、强平、绩效统计和 CSV 日志。" }),
     canonicalPath: '/mo-phong/san-crypto/',
+    jsonLd,
   });
 
+  const [selectedSymbol, setSelectedSymbol] = useState(readSelected);
+  const [favs, setFavs] = useState<string[]>(readFavs);
+  const [query, setQuery] = useState('');
+  const [onlyFavs, setOnlyFavs] = useState(false);
+  const [picked, setPicked] = useState<{ priceVne: number; nonce: number } | null>(null);
+  const [notice, setNotice] = useState<{ ok: boolean; msg: string } | null>(null);
+
   const [points, setPoints] = useState(() => getPointsState().totalPoints);
-  const [bundle, setBundle] = useState<MarketBundle>(() => getCachedMarketBundle());
-  const [wsLive, setWsLive] = useState(false);
-  const [selectedSymbol, setSelectedSymbol] = useState('ADAUSDT');
-
-  // Order Ticket state
-  const [side, setSide] = useState<OrderSide>('long');
-  const [orderType, setOrderType] = useState<OrderType>('market');
-  const [leverage, setLeverage] = useState<1 | 2 | 5>(1);
-  const [marginVne, setMarginVne] = useState(25);
-  const [limitPriceVne, setLimitPriceVne] = useState('');
-  const [tpPriceVne, setTpPriceVne] = useState('');
-  const [slPriceVne, setSlPriceVne] = useState('');
-
   const [positions, setPositions] = useState(() => getExchangePositions('crypto'));
   const [limits, setLimits] = useState(() => getExchangeLimitOrders('crypto'));
   const [history, setHistory] = useState(() => getExchangeHistory('crypto'));
   const [todayProfit, setTodayProfit] = useState(() => getTodayExchangeProfitVne());
-  const [activeTab, setActiveTab] = useState<'positions' | 'limits' | 'history'>('positions');
-  const [notice, setNotice] = useState<{ ok: boolean; msg: string } | null>(null);
+  const [signedIn, setSignedIn] = useState(() => hasRegisteredAccount());
 
-  const syncAll = () => {
+  const syncAll = useCallback(() => {
     setPoints(getPointsState().totalPoints);
     setPositions(getExchangePositions('crypto'));
     setLimits(getExchangeLimitOrders('crypto'));
     setHistory(getExchangeHistory('crypto'));
     setTodayProfit(getTodayExchangeProfitVne());
-  };
+    setSignedIn(hasRegisteredAccount());
+  }, []);
 
   useEffect(() => {
     window.addEventListener(POINTS_UPDATED_EVENT, syncAll);
     return () => window.removeEventListener(POINTS_UPDATED_EVENT, syncAll);
-  }, []);
+  }, [syncAll]);
 
   useEffect(() => {
-    void fetchMarketBundle(false).then((next) => setBundle(next));
-    const syms = CRYPTO_EXCHANGE_PAIRS.map((p) => p.symbol);
-    const unsub = subscribeBinanceRealtime(syms, (sym, price, pct) => {
-      setWsLive(true);
-      setBundle((prev) => {
-        const nextTickers = {
-          ...prev.crypto.tickers,
-          [sym]: {
-            ...(prev.crypto.tickers[sym] || { symbol: sym, high24h: price, low24h: price, quoteVolume: 0 }),
-            symbol: sym,
-            price,
-            changePercent24h: pct,
-          },
-        };
-        const usdVnd = prev.forex.usdVnd || 25450;
-        const priceMap: Record<string, number> = {};
-        for (const p of CRYPTO_EXCHANGE_PAIRS) {
-          const usd = nextTickers[p.symbol]?.price ?? p.defaultUsd;
-          priceMap[p.symbol] = usdToVnePrice(usd, usdVnd);
-        }
-        const autoNotice = processAutomatedTriggers('crypto', priceMap);
-        if (autoNotice) {
-          setNotice({ ok: true, msg: autoNotice });
-          syncAll();
-        }
-        return { ...prev, crypto: { ...prev.crypto, tickers: nextTickers } };
-      });
-    });
-    return () => unsub();
-  }, []);
-
-  const usdVnd = bundle.forex.usdVnd || 25450;
-  const activePair = CRYPTO_EXCHANGE_PAIRS.find((p) => p.symbol === selectedSymbol) || CRYPTO_EXCHANGE_PAIRS[0];
-  const activeTicker = bundle.crypto.tickers[activePair.symbol];
-  const activeUsd = activeTicker?.price ?? activePair.defaultUsd;
-  const activePriceVne = usdToVnePrice(activeUsd, usdVnd);
-  const activeChange24h = activeTicker?.changePercent24h ?? 0;
-
-  // Avellaneda-Stoikov Market Maker Order Book + Slippage Estimation
-  const mmQuote = useMemo(
-    () =>
-      computeMarketMakerQuote({
-        symbol: activePair.symbol,
-        midPriceVne: activePriceVne,
-        volatilityPct: activeChange24h,
-        marketKind: 'crypto',
-      }),
-    [activePair.symbol, activePriceVne, activeChange24h, positions.length, history.length],
-  );
-
-  const mmExec = useMemo(
-    () =>
-      estimateOrderBookExecution({
-        side,
-        notionalVne: marginVne * leverage,
-        quote: mmQuote,
-      }),
-    [side, marginVne, leverage, mmQuote],
-  );
-
-  const livePriceMap = useMemo(() => {
-    const map: Record<string, number> = {};
-    for (const p of CRYPTO_EXCHANGE_PAIRS) {
-      const usd = bundle.crypto.tickers[p.symbol]?.price ?? p.defaultUsd;
-      map[p.symbol] = usdToVnePrice(usd, usdVnd);
+    try {
+      localStorage.setItem(SELECTED_KEY, selectedSymbol);
+    } catch {
+      // ignore
     }
-    return map;
-  }, [bundle.crypto.tickers, usdVnd]);
+  }, [selectedSymbol]);
 
-  const handleSubmitOrder = (e: React.FormEvent) => {
-    e.preventDefault();
+  useEffect(() => {
+    if (!notice) return undefined;
+    const t = setTimeout(() => setNotice(null), 8000);
+    return () => clearTimeout(t);
+  }, [notice]);
+
+  const feed = useCryptoTerminalFeed(selectedSymbol);
+  const { tickers, usdVnd } = feed;
+  const pair = CRYPTO_EXCHANGE_PAIRS.find((p) => p.symbol === selectedSymbol) || CRYPTO_EXCHANGE_PAIRS[0];
+  const ticker = tickers[pair.symbol];
+
+  const priceMap = useMemo(() => {
+    const map: Record<string, number> = {};
+    for (const p of CRYPTO_EXCHANGE_PAIRS) map[p.symbol] = usdToVne(tickers[p.symbol]?.priceUsd ?? p.defaultUsd, usdVnd, VNE_PEG_VND);
+    return map;
+  }, [tickers, usdVnd]);
+
+  const lastVne = priceMap[pair.symbol];
+  const prevRef = useRef<{ symbol: string; price: number; dir: 'up' | 'down' | 'flat' }>({ symbol: pair.symbol, price: lastVne, dir: 'flat' });
+  if (prevRef.current.symbol !== pair.symbol) prevRef.current = { symbol: pair.symbol, price: lastVne, dir: 'flat' };
+  else if (lastVne !== prevRef.current.price) {
+    prevRef.current = { symbol: pair.symbol, price: lastVne, dir: lastVne > prevRef.current.price ? 'up' : 'down' };
+  }
+  const lastDir = prevRef.current.dir;
+
+  // Limit fills, TP/SL and liquidation run on every new price batch while the page is open
+  useEffect(() => {
+    if (!feed.fresh) return;
+    const msg = processAutomatedTriggers('crypto', priceMap);
+    if (msg) {
+      setNotice({ ok: true, msg });
+      syncAll();
+    }
+  }, [priceMap, syncAll, feed.fresh]);
+
+  const book = useMemo(() => {
+    if (feed.book) return feed.book;
+    return bookFromQuote(
+      computeMarketMakerQuote({ symbol: pair.symbol, midPriceVne: lastVne, volatilityPct: ticker?.changePct24h ?? 1, marketKind: 'crypto' }),
+    );
+  }, [feed.book, pair.symbol, lastVne, ticker?.changePct24h]);
+
+  const limitLocked = limits.reduce((s, o) => s + o.marginVne, 0);
+  const account = computeAccountSummary(points, positions, limitLocked, priceMap);
+  const capPct = Math.min(100, Math.max(0, (todayProfit / DAILY_EXCHANGE_PROFIT_CAP_VNE) * 100));
+
+  const visiblePairs = filterPairs(CRYPTO_EXCHANGE_PAIRS, query, favs, onlyFavs);
+
+  const toggleFav = (symbol: string) => {
+    setFavs((prev) => {
+      const next = prev.includes(symbol) ? prev.filter((s) => s !== symbol) : [...prev, symbol];
+      try {
+        localStorage.setItem(FAV_KEY, JSON.stringify(next));
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  };
+
+  const submitOrder = (o: OrderSubmit) => {
     const res = placeExchangeOrder({
       marketKind: 'crypto',
-      symbol: activePair.symbol,
-      pairLabel: activePair.pairLabel,
-      side,
-      orderType,
-      leverage,
-      marginVne,
-      currentPriceVne: mmExec.execPriceVne,
-      limitPriceVne: orderType === 'limit' ? Number(limitPriceVne) || activePriceVne : undefined,
-      takeProfitVne: Number(tpPriceVne) > 0 ? Number(tpPriceVne) : undefined,
-      stopLossVne: Number(slPriceVne) > 0 ? Number(slPriceVne) : undefined,
+      symbol: pair.symbol,
+      pairLabel: pair.pairLabel,
+      side: o.side,
+      orderType: o.orderType,
+      leverage: o.leverage,
+      marginVne: o.marginVne,
+      currentPriceVne: o.execPriceVne,
+      limitPriceVne: o.limitPriceVne,
+      takeProfitVne: o.tpVne,
+      stopLossVne: o.slVne,
     });
     setNotice({ ok: res.ok, msg: res.message });
     syncAll();
   };
 
+  const closePos = (p: SimExchangePosition, mark: number) => {
+    const res = closeExchangePosition({ positionId: p.id, exitPriceVne: mark });
+    setNotice({ ok: res.ok, msg: res.message });
+    syncAll();
+  };
+
+  const closeAll = () => {
+    let total = 0;
+    for (const p of getExchangePositions('crypto')) {
+      const res = closeExchangePosition({ positionId: p.id, exitPriceVne: priceMap[p.symbol] || p.entryPriceVne });
+      if (res.ok) total++;
+    }
+    setNotice({ ok: true, msg: tx({ vi: `Đã đóng ${total} vị thế.`, en: `Closed ${total} positions.`, zh: `已平仓 ${total} 个仓位。` }) });
+    syncAll();
+  };
+
+  const statusBadge =
+    feed.status === 'live'
+      ? { cls: 'bg-emerald-500/20 border-emerald-400/30 text-emerald-200', dot: 'bg-emerald-400 animate-pulse', label: tx({ vi: "BINANCE TRỰC TIẾP", en: "BINANCE LIVE", zh: "BINANCE 实时" }) }
+      : feed.status === 'connecting'
+        ? { cls: 'bg-sky-500/20 border-sky-400/30 text-sky-100', dot: 'bg-sky-300 animate-pulse', label: tx({ vi: "ĐANG KẾT NỐI", en: "CONNECTING", zh: "连接中" }) }
+        : { cls: 'bg-amber-500/20 border-amber-400/30 text-amber-100', dot: 'bg-amber-400', label: tx({ vi: "ẢNH CHỤP GIÁ", en: "PRICE SNAPSHOT", zh: "价格快照" }) };
+
+  const chg = ticker?.changePct24h ?? 0;
+  const chgCls = chg >= 0 ? 'text-emerald-600' : 'text-rose-600';
+  const pairName = lang === 'vi' ? pair.nameVi : pair.nameEn;
+
   return (
-    <div className="w-full px-4 sm:px-6 lg:px-8 py-6 space-y-5">
-      {/* Top Exchange Header */}
-      <section className="rounded-2xl bg-gradient-to-r from-[#0B1120] via-[#172554] to-[#146EBE] text-white p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div className="space-y-1.5">
+    <div className="w-full px-3 sm:px-6 lg:px-8 py-5 space-y-4">
+      {/* Header + account */}
+      <section className="rounded-2xl bg-gradient-to-r from-[#0B1120] via-[#172554] to-[#146EBE] text-white p-4 sm:p-6 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+        <div className="space-y-1.5 min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <Link
-              to="/learn-and-earn/"
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] font-bold"
-            >
+            <Link to="/learn-and-earn/" className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] font-bold">
               <ArrowLeft className="w-3.5 h-3.5" /> {tx({ vi: "Trung tâm Mô phỏng", en: "Sim Hub", zh: "模拟中心" })}
             </Link>
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-[11px] font-bold text-emerald-200">
-              <span className={`w-2 h-2 rounded-full ${wsLive ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}`} />
-              {wsLive ? 'BINANCE WEBSOCKET LIVE' : 'LIVE SNAPSHOT'}
+            <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-bold ${statusBadge.cls}`}>
+              <span className={`w-2 h-2 rounded-full ${statusBadge.dot}`} />
+              {statusBadge.label}
             </span>
             <span className="px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-200 text-[11px] font-bold">
-              1 VNE = {VNE_PEG_VND.toLocaleString('en-US')} {tx({ vi: "VNĐ", en: "VND", zh: "VND" })}
+              1 VNE = {VNE_PEG_VND.toLocaleString(lang === 'vi' ? 'vi-VN' : 'en-US')} {tx({ vi: "VNĐ", en: "VND", zh: "越南盾" })}
+            </span>
+            <span className="px-2.5 py-1 rounded-full bg-white/10 text-sky-100 text-[11px] font-bold tabular-nums">
+              USD/VND {usdVnd.toLocaleString(lang === 'vi' ? 'vi-VN' : 'en-US', { maximumFractionDigits: 0 })}
             </span>
           </div>
           <h1 className="font-serif text-2xl sm:text-3xl font-bold">
-            {tx({ vi: "Sàn Giao dịch Crypto Mô phỏng (*/VNE)", en: "Crypto Exchange Simulator (*/VNE)", zh: "加密货币交易所模拟器 (*/VNE)" })}
+            {tx({ vi: "Sàn Giao dịch Crypto Mô phỏng", en: "Crypto Exchange Simulator", zh: "加密货币模拟交易所" })}
           </h1>
-          <p className="text-xs text-sky-100">
-            {isEn
-              ? `Trade live Binance WebSocket prices directly in VNE Points • 0.1% fee • Daily net profit cap: +${DAILY_EXCHANGE_PROFIT_CAP_VNE} VNE/day.`
-              : `Giao dịch trực tiếp bằng VNE Points theo giá Binance WebSocket từng giây • Phí 0.1% • Trần lãi rút: +${DAILY_EXCHANGE_PROFIT_CAP_VNE} VNE/ngày.`}
+          <p className="text-xs text-sky-100 max-w-2xl">
+            {tx({ vi: "Giá, sổ lệnh và lệnh khớp lấy trực tiếp từ Binance, quy đổi sang VNE. Luyện lệnh thị trường, lệnh giới hạn, đòn bẩy, chốt lời và cắt lỗ mà không mất tiền thật.", en: "Prices, order book and trades stream from Binance and are converted to VNE. Practise market and limit orders, leverage, take profit and stop loss without risking real money.", zh: "价格、订单簿和成交直接来自 Binance 并换算为 VNE。无需真钱即可练习市价单、限价单、杠杆、止盈和止损。" })}
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 shrink-0">
-          <div className="px-4 py-2.5 rounded-xl bg-white/10 border border-white/15">
-            <div className="text-[10px] text-sky-100/80">{tx({ vi: "Ví VNE khả dụng", en: "VNE Balance", zh: "VNE 余额" })}</div>
-            <div className="text-xl font-extrabold tabular-nums text-amber-300 inline-flex items-center gap-1">
-              <Coins className="w-4 h-4" /> {points} VNE
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 shrink-0 text-left">
+          <div className="px-3 py-2 rounded-xl bg-white/10 border border-white/15">
+            <div className="text-[10px] text-sky-100/80">{tx({ vi: "Số dư khả dụng", en: "Available", zh: "可用余额" })}</div>
+            <div className="text-lg font-extrabold tabular-nums text-amber-300 inline-flex items-center gap-1">
+              <Coins className="w-4 h-4" /> {formatVne(points, lang, 0)}
             </div>
           </div>
-          <div className="px-4 py-2.5 rounded-xl bg-white/10 border border-white/15">
-            <div className="text-[10px] text-sky-100/80">{tx({ vi: "Lãi hôm nay", en: "Today Profit", zh: "今日盈利" })}</div>
-            <div className="text-xl font-extrabold tabular-nums text-emerald-300">
+          <div className="px-3 py-2 rounded-xl bg-white/10 border border-white/15">
+            <div className="text-[10px] text-sky-100/80">{tx({ vi: "Tài sản ròng", en: "Equity", zh: "账户净值" })}</div>
+            <div className="text-lg font-extrabold tabular-nums">{formatVne(account.equityVne, lang, 0)}</div>
+          </div>
+          <div className="px-3 py-2 rounded-xl bg-white/10 border border-white/15">
+            <div className="text-[10px] text-sky-100/80">{tx({ vi: "Lời/lỗ tạm tính", en: "Unrealised PnL", zh: "未实现盈亏" })}</div>
+            <div className={`text-lg font-extrabold tabular-nums ${account.unrealizedVne >= 0 ? 'text-emerald-300' : 'text-rose-300'}`}>
+              {account.unrealizedVne >= 0 ? '+' : ''}
+              {formatVne(account.unrealizedVne, lang, 2)}
+            </div>
+          </div>
+          <div className="px-3 py-2 rounded-xl bg-white/10 border border-white/15">
+            <div className="text-[10px] text-sky-100/80">{tx({ vi: "Lãi hôm nay / trần", en: "Today / daily cap", zh: "今日盈利 / 上限" })}</div>
+            <div className="text-lg font-extrabold tabular-nums text-emerald-300">
               {Math.round(todayProfit)}/{DAILY_EXCHANGE_PROFIT_CAP_VNE}
             </div>
+            <div className="mt-1 h-1 rounded-full bg-white/15 overflow-hidden">
+              <div className="h-full bg-emerald-400" style={{ width: `${capPct}%` }} />
+            </div>
           </div>
-          <Link
-            to="/mo-phong/san-chung-khoan/"
-            className="px-3.5 py-2.5 rounded-xl bg-white text-ink-950 text-xs font-bold hover:bg-sky-50"
-          >
-            {tx({ vi: "Sang Sàn Chứng khoán →", en: "Switch to Stock Exchange →", zh: "切换至股票交易所 →" })}
-          </Link>
         </div>
       </section>
 
-      {/* Pair Selector Bar */}
-      <div className="flex flex-wrap gap-2">
-        {CRYPTO_EXCHANGE_PAIRS.map((p) => {
-          const t = bundle.crypto.tickers[p.symbol];
-          const usd = t?.price ?? p.defaultUsd;
-          const vnePrice = usdToVnePrice(usd, usdVnd);
-          const pct = t?.changePercent24h ?? 0;
-          const active = p.symbol === selectedSymbol;
-          return (
-            <button
-              key={p.symbol}
-              type="button"
-              onClick={() => setSelectedSymbol(p.symbol)}
-              className={`px-3 py-2 rounded-xl border text-left text-xs transition-colors tabular-nums ${
-                active
-                  ? 'bg-[#146EBE] text-white border-[#146EBE]'
-                  : 'bg-paper-50 dark:bg-ink-900 border-paper-300 dark:border-ink-800 hover:border-[#146EBE]'
-              }`}
-            >
-              <div className="font-bold flex items-center gap-1.5">
-                <span>{p.pairLabel}</span>
-                <span className={active ? 'text-sky-100' : pct >= 0 ? 'text-emerald-600' : 'text-rose-600'}>
-                  {pct >= 0 ? '+' : ''}{pct.toFixed(2)}%
-                </span>
+      {!signedIn && (
+        <div className="p-3 rounded-xl border border-sky-200 dark:border-sky-900 bg-sky-50 dark:bg-sky-950/40 text-xs text-sky-800 dark:text-sky-200">
+          {tx({ vi: "Bạn có thể xem sổ lệnh và thử phiếu lệnh ngay. Để đặt lệnh bằng VNE Points, hãy đăng nhập hoặc đăng ký tài khoản miễn phí (nút tài khoản trên thanh menu).", en: "You can explore the book and the ticket right away. To place orders with VNE Points, sign in or register a free account (account button in the menu bar).", zh: "您可以立即浏览订单簿和下单面板。如需使用 VNE 积分下单，请登录或免费注册账户（菜单栏中的账户按钮）。" })}
+        </div>
+      )}
+
+      {/* Market list */}
+      <section className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-2.5 sm:p-3 space-y-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <label className="relative flex-1 min-w-[160px] max-w-xs">
+            <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-ink-400" />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={tx({ vi: "Tìm coin: BTC, Solana…", en: "Search: BTC, Solana…", zh: "搜索：BTC、Solana…" })}
+              className="w-full pl-8 pr-3 py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950 text-xs"
+            />
+          </label>
+          <button
+            type="button"
+            onClick={() => setOnlyFavs((v) => !v)}
+            className={`px-2.5 py-1.5 rounded-lg border text-[11px] font-bold inline-flex items-center gap-1 ${onlyFavs ? 'bg-amber-400 text-ink-950 border-amber-400' : 'border-paper-300 dark:border-ink-700'}`}
+          >
+            <Star className="w-3.5 h-3.5" /> {tx({ vi: "Yêu thích", en: "Favourites", zh: "自选" })} ({favs.length})
+          </button>
+          <span className="text-[10px] text-ink-500 ml-auto">
+            {tx({ vi: "Bấm ngôi sao để ghim coin hay theo dõi", en: "Tap the star to pin coins you follow", zh: "点击星标收藏常看的币种" })}
+          </span>
+        </div>
+        <div className="flex gap-2 overflow-x-auto pb-1 snap-x">
+          {visiblePairs.length === 0 && (
+            <p className="text-xs text-ink-500 py-2 px-1">{tx({ vi: "Không có cặp nào khớp.", en: "No matching pairs.", zh: "没有匹配的交易对。" })}</p>
+          )}
+          {visiblePairs.map((p) => {
+            const t = tickers[p.symbol];
+            const pct = t?.changePct24h ?? 0;
+            const active = p.symbol === selectedSymbol;
+            const fav = favs.includes(p.symbol);
+            return (
+              <div
+                key={p.symbol}
+                className={`snap-start shrink-0 flex items-start gap-1 pl-2.5 pr-1.5 py-1.5 rounded-xl border text-xs tabular-nums transition-colors ${
+                  active ? 'bg-[#146EBE] text-white border-[#146EBE]' : 'bg-paper-100 dark:bg-ink-950 border-paper-300 dark:border-ink-800 hover:border-[#146EBE]'
+                }`}
+              >
+                <button type="button" onClick={() => setSelectedSymbol(p.symbol)} className="text-left">
+                  <div className="font-bold flex items-center gap-1.5">
+                    {p.base}
+                    <span className={active ? 'text-sky-100' : pct >= 0 ? 'text-emerald-600' : 'text-rose-600'}>
+                      {pct >= 0 ? '+' : ''}
+                      {pct.toFixed(2)}%
+                    </span>
+                  </div>
+                  <div className={`text-[11px] ${active ? 'text-sky-100' : 'text-ink-500'}`}>{formatVne(priceMap[p.symbol], lang)}</div>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => toggleFav(p.symbol)}
+                  aria-label={fav ? tx({ vi: "Bỏ yêu thích", en: "Remove favourite", zh: "取消自选" }) : tx({ vi: "Thêm yêu thích", en: "Add favourite", zh: "加入自选" })}
+                  className="p-0.5"
+                >
+                  <Star className={`w-3.5 h-3.5 ${fav ? 'fill-amber-400 text-amber-400' : active ? 'text-sky-100' : 'text-ink-400'}`} />
+                </button>
               </div>
-              <div className={`text-[11px] ${active ? 'text-sky-100' : 'text-ink-500'}`}>
-                {vnePrice.toLocaleString('en-US')} VNE
-              </div>
-            </button>
-          );
-        })}
-      </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* 24h stats bar */}
+      <section className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 px-4 py-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs tabular-nums">
+        <div>
+          <div className="text-base font-extrabold">{pair.pairLabel}</div>
+          <div className="text-[11px] text-ink-500">{pairName}</div>
+        </div>
+        <div>
+          <div className={`text-xl font-extrabold ${lastDir === 'up' ? 'text-emerald-600' : lastDir === 'down' ? 'text-rose-600' : ''}`}>
+            {formatVne(lastVne, lang)} <span className="text-xs font-bold">VNE</span>
+          </div>
+          <div className="text-[11px] text-ink-500">≈ ${ticker?.priceUsd.toLocaleString('en-US', { maximumFractionDigits: ticker.priceUsd < 1 ? 5 : 2 })}</div>
+        </div>
+        {[
+          { label: tx({ vi: "Biến động 24h", en: "24h change", zh: "24 小时涨跌" }), value: `${chg >= 0 ? '+' : ''}${chg.toFixed(2)}%`, cls: chgCls },
+          { label: tx({ vi: "Cao nhất 24h", en: "24h high", zh: "24 小时最高" }), value: formatVne(usdToVne(ticker?.highUsd ?? 0, usdVnd), lang), cls: '' },
+          { label: tx({ vi: "Thấp nhất 24h", en: "24h low", zh: "24 小时最低" }), value: formatVne(usdToVne(ticker?.lowUsd ?? 0, usdVnd), lang), cls: '' },
+          { label: tx({ vi: "Khối lượng 24h", en: "24h volume", zh: "24 小时成交量" }) + ` (${pair.base})`, value: formatQty(ticker?.volumeBase ?? 0, lang), cls: '' },
+          { label: tx({ vi: "Giá trị 24h (VNĐ)", en: "24h turnover (VND)", zh: "24 小时成交额 (越南盾)" }), value: formatCompact((ticker?.volumeQuoteUsd ?? 0) * usdVnd, lang), cls: '' },
+        ].map((s) => (
+          <div key={s.label}>
+            <div className="text-[10px] text-ink-500">{s.label}</div>
+            <div className={`font-bold ${s.cls}`}>{s.value}</div>
+          </div>
+        ))}
+      </section>
 
       {notice && (
         <div
-          className={`p-3.5 rounded-xl border text-xs font-semibold flex flex-wrap items-center justify-between gap-2 ${
+          role="status"
+          className={`p-3 rounded-xl border text-xs font-semibold flex items-center justify-between gap-2 ${
             notice.ok
               ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300'
               : 'bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-300'
           }`}
         >
-          <span>{notice.msg}</span>
-          {!notice.ok && (
-            <Link to="/mo-phong/testnet-swap/" className="underline font-bold text-[#146EBE]">
-              {tx({ vi: "Nạp thêm VNE từ Testnet →", en: "Swap Testnet → VNE", zh: "测试网 → VNE 兑换" })}
-            </Link>
-          )}
+          <span className="inline-flex items-center gap-1.5">
+            {notice.ok ? <CheckCircle2 className="w-4 h-4 shrink-0" /> : <TriangleAlert className="w-4 h-4 shrink-0" />}
+            {notice.msg}
+          </span>
+          <span className="inline-flex items-center gap-2">
+            {!notice.ok && (
+              <Link to="/mo-phong/testnet-swap/" className="underline font-bold text-[#146EBE] whitespace-nowrap">
+                {tx({ vi: "Nạp thêm VNE từ Testnet →", en: "Swap Testnet → VNE", zh: "测试网 → VNE 兑换" })}
+              </Link>
+            )}
+            <button type="button" onClick={() => setNotice(null)} aria-label={tx({ vi: "Đóng thông báo", en: "Dismiss", zh: "关闭" })}>
+              <X className="w-4 h-4" />
+            </button>
+          </span>
         </div>
       )}
 
-      {/* 3-Column Trading Terminal: Chart (6) + Order Book (3) + Order Ticket (3) */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
-        {/* TradingView Chart */}
-        <section className="xl:col-span-6 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-4 space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <div className="flex items-center gap-2">
-              <span className="text-base font-extrabold">{activePair.pairLabel}</span>
-              <span className="px-2 py-0.5 rounded bg-paper-200 dark:bg-ink-800 font-semibold">
-                {activePriceVne.toLocaleString('en-US')} VNE
-              </span>
-              <span className="text-ink-500 tabular-nums">(${activeUsd.toLocaleString('en-US')})</span>
-            </div>
-            <span className={`font-bold tabular-nums inline-flex items-center gap-1 ${activeChange24h >= 0 ? 'text-emerald-600' : 'text-rose-600'}`}>
-              {activeChange24h >= 0 ? <TrendingUp className="w-3.5 h-3.5" /> : <TrendingDown className="w-3.5 h-3.5" />}
-              {activeChange24h >= 0 ? '+' : ''}{activeChange24h.toFixed(2)}% (24h)
-            </span>
-          </div>
-          <iframe
-            title={`TradingView ${activePair.pairLabel}`}
-            src={`https://s.tradingview.com/widgetembed/?symbol=${encodeURIComponent(activePair.tvSymbol)}&interval=60&theme=light&style=1&locale=${tx({ vi: "vi_VN", en: "en", zh: "zh" })}`}
-            className="w-full h-[430px] rounded-xl border border-paper-200 dark:border-ink-800"
-            loading="lazy"
+      {/* Terminal: book | chart | ticket */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-12 gap-4 items-start">
+        <div className="lg:col-span-2 xl:col-span-6 xl:order-2">
+          <CryptoChartPanel lang={lang} pairLabel={pair.pairLabel} tvSymbol={pair.tvSymbol} isDark={theme === 'dark'} book={book} />
+        </div>
+        <div className="xl:col-span-3 xl:order-3">
+          <CryptoOrderForm
+            lang={lang}
+            base={pair.base}
+            pairLabel={pair.pairLabel}
+            markVne={lastVne}
+            book={book}
+            balanceVne={points}
+            picked={picked}
+            onSubmit={submitOrder}
           />
-        </section>
-
-        {/* Live Market Maker Order Book Ladder */}
-        <section className="xl:col-span-3 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-4 space-y-3">
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="font-bold text-xs uppercase tracking-wider text-ink-500 flex items-center gap-1.5">
-              <Layers className="w-4 h-4 text-[#146EBE]" />
-              {tx({ vi: "Sổ lệnh Market Maker", en: "MM Order Book (VNE)", zh: "做市商订单簿 (VNE)" })}
-            </h2>
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-500/15 text-[#146EBE] tabular-nums">
-              Spread: {mmQuote.spreadPct}%
-            </span>
-          </div>
-          <div className="space-y-1 text-xs tabular-nums">
-            <div className="flex justify-between text-[11px] text-ink-400 pb-1 border-b border-paper-200 dark:border-ink-800">
-              <span>{tx({ vi: "Giá (VNE)", en: "Price (VNE)", zh: "价格 (VNE)" })}</span>
-              <span>{tx({ vi: "Thanh khoản", en: "Depth (VNE)", zh: "深度 (VNE)" })}</span>
-            </div>
-            {mmQuote.asks.map((a, idx) => (
-              <button
-                key={`ask-${idx}`}
-                type="button"
-                onClick={() => {
-                  setOrderType('limit');
-                  setLimitPriceVne(String(a.priceVne));
-                }}
-                className="w-full flex justify-between py-1 px-1.5 rounded hover:bg-rose-500/10 text-rose-600 font-semibold"
-              >
-                <span>{a.priceVne.toLocaleString('en-US')}</span>
-                <span className="text-ink-600 dark:text-ink-300">{a.sizeVne} VNE</span>
-              </button>
-            ))}
-
-            <div className="py-2 my-1 text-center font-extrabold text-sm bg-paper-100 dark:bg-ink-950 rounded-lg border border-paper-200 dark:border-ink-800">
-              {activePriceVne.toLocaleString('en-US')} VNE
-              <div className="text-[10px] font-normal text-ink-500">
-                MM Skew: {mmQuote.skewBps > 0 ? `+${mmQuote.skewBps}` : mmQuote.skewBps} bps
-              </div>
-            </div>
-
-            {mmQuote.bids.map((b, idx) => (
-              <button
-                key={`bid-${idx}`}
-                type="button"
-                onClick={() => {
-                  setOrderType('limit');
-                  setLimitPriceVne(String(b.priceVne));
-                }}
-                className="w-full flex justify-between py-1 px-1.5 rounded hover:bg-emerald-500/10 text-emerald-600 font-semibold"
-              >
-                <span>{b.priceVne.toLocaleString('en-US')}</span>
-                <span className="text-ink-600 dark:text-ink-300">{b.sizeVne} VNE</span>
-              </button>
-            ))}
-          </div>
-          <div className="text-[11px] text-ink-500 pt-1">
-            {tx({ vi: "Lệnh Limit được hoàn phí Maker +0.02%.", en: "Limit orders earn +0.02% Maker Rebate.", zh: "限价单可赚取 +0.02% 做市商返佣。" })}
-          </div>
-        </section>
-
-        {/* Order Ticket */}
-        <section className="xl:col-span-3 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-4 space-y-4">
-          <form onSubmit={handleSubmitOrder} className="space-y-3 text-xs">
-            <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-paper-200 dark:bg-ink-950">
-              <button
-                type="button"
-                onClick={() => setSide('long')}
-                className={`py-2 rounded-lg font-bold transition-colors ${side === 'long' ? 'bg-emerald-600 text-white' : 'text-ink-600 dark:text-ink-300'}`}
-              >
-                {tx({ vi: "Mua / Long", en: "Buy / Long", zh: "买入 / 做多" })}
-              </button>
-              <button
-                type="button"
-                onClick={() => setSide('short')}
-                className={`py-2 rounded-lg font-bold transition-colors ${side === 'short' ? 'bg-rose-600 text-white' : 'text-ink-600 dark:text-ink-300'}`}
-              >
-                {tx({ vi: "Bán / Short", en: "Sell / Short", zh: "卖出 / 做空" })}
-              </button>
-            </div>
-
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex gap-1.5">
-                {(['market', 'limit'] as OrderType[]).map((ot) => (
-                  <button
-                    key={ot}
-                    type="button"
-                    onClick={() => setOrderType(ot)}
-                    className={`px-3 py-1 rounded-lg font-bold border ${
-                      orderType === ot ? 'bg-[#146EBE] text-white border-[#146EBE]' : 'border-paper-300 dark:border-ink-700'
-                    }`}
-                  >
-                    {ot === 'market' ? 'Market' : 'Limit'}
-                  </button>
-                ))}
-              </div>
-
-              <div className="flex gap-1">
-                {([1, 2, 5] as const).map((lev) => (
-                  <button
-                    key={lev}
-                    type="button"
-                    onClick={() => setLeverage(lev)}
-                    className={`px-2 py-1 rounded-lg font-bold border ${
-                      leverage === lev ? 'bg-amber-500 text-white border-amber-500' : 'border-paper-300 dark:border-ink-700'
-                    }`}
-                  >
-                    {lev}x
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {orderType === 'limit' && (
-              <div>
-                <label className="font-semibold block mb-1">{tx({ vi: "Giá đặt chờ Limit (VNE)", en: "Limit Price (VNE)", zh: "限价 (VNE)" })}</label>
-                <input
-                  type="number"
-                  step="any"
-                  value={limitPriceVne}
-                  onChange={(e) => setLimitPriceVne(e.target.value)}
-                  placeholder={String(activePriceVne)}
-                  className="w-full px-3 py-2 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950 tabular-nums"
-                />
-              </div>
-            )}
-
-            <div>
-              <div className="flex justify-between mb-1">
-                <label className="font-semibold">{tx({ vi: "Số vốn vào lệnh (VNE)", en: "Order Margin (VNE)", zh: "订单保证金 (VNE)" })}</label>
-                <span className="text-ink-500 tabular-nums">{tx({ vi: "Có:", en: "Avail:", zh: "可用：" })} {points} VNE</span>
-              </div>
-              <input
-                type="number"
-                min={10}
-                value={marginVne}
-                onChange={(e) => setMarginVne(Math.max(10, Number(e.target.value) || 10))}
-                className="w-full px-3 py-2 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950 tabular-nums font-bold"
-              />
-              <div className="flex gap-1.5 mt-1.5">
-                {[10, 25, 50, 100].map((v) => (
-                  <button
-                    key={v}
-                    type="button"
-                    onClick={() => setMarginVne(v)}
-                    className="flex-1 py-1 rounded bg-paper-200 dark:bg-ink-800 hover:bg-[#146EBE]/15 font-bold"
-                  >
-                    {v}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 gap-2">
-              <div>
-                <label className="font-semibold block mb-1 text-[11px]">Take Profit (VNE)</label>
-                <input
-                  type="number"
-                  step="any"
-                  value={tpPriceVne}
-                  onChange={(e) => setTpPriceVne(e.target.value)}
-                  placeholder={tx({ vi: "Tùy chọn", en: "Optional", zh: "可选" })}
-                  className="w-full px-2.5 py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950 tabular-nums"
-                />
-              </div>
-              <div>
-                <label className="font-semibold block mb-1 text-[11px]">Stop Loss (VNE)</label>
-                <input
-                  type="number"
-                  step="any"
-                  value={slPriceVne}
-                  onChange={(e) => setSlPriceVne(e.target.value)}
-                  placeholder={tx({ vi: "Tùy chọn", en: "Optional", zh: "可选" })}
-                  className="w-full px-2.5 py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950 tabular-nums"
-                />
-              </div>
-            </div>
-
-            <div className="p-2.5 rounded-xl bg-paper-100 dark:bg-ink-950 border border-paper-200 dark:border-ink-800 space-y-1 text-[11px] tabular-nums">
-              <div className="flex justify-between">
-                <span className="text-ink-500">{tx({ vi: "Quy mô vị thế:", en: "Position Size:", zh: "仓位大小：" })}</span>
-                <strong>{(marginVne * leverage).toLocaleString('en-US')} VNE ({leverage}x)</strong>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-ink-500">{tx({ vi: "Giá khớp dự kiến (MM):", en: "Est. Exec Price (MM):", zh: "预估执行价 (MM)：" })}</span>
-                <strong>{mmExec.execPriceVne.toLocaleString('en-US')} VNE</strong>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-ink-500">{tx({ vi: "Trượt giá (Slippage):", en: "Order Book Slippage:", zh: "滑点：" })}</span>
-                <strong className={mmExec.slippagePct > 0.15 ? 'text-amber-600' : 'text-emerald-600'}>
-                  {orderType === 'limit' ? '0% (+0.02% Maker Rebate)' : `${mmExec.slippagePct}% (${mmExec.levelsSwept} lvl)`}
-                </strong>
-              </div>
-            </div>
-
-            <button
-              type="submit"
-              className={`w-full py-2.5 rounded-xl text-white font-bold transition-colors ${
-                side === 'long' ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-rose-600 hover:bg-rose-700'
-              }`}
-            >
-              {side === 'long'
-                ? isEn ? `Buy / Long ${activePair.base}` : `Đặt lệnh MUA ${activePair.base}`
-                : isEn ? `Sell / Short ${activePair.base}` : `Đặt lệnh BÁN KHỐNG ${activePair.base}`}
-            </button>
-          </form>
-        </section>
+        </div>
+        <div className="xl:col-span-3 xl:order-1">
+          <CryptoOrderBook
+            lang={lang}
+            base={pair.base}
+            book={book}
+            trades={feed.trades}
+            lastPriceVne={lastVne}
+            lastDirection={lastDir}
+            onPickPrice={(priceVne) => setPicked({ priceVne, nonce: Date.now() })}
+          />
+        </div>
       </div>
 
-      {/* Bottom Positions, Limit Orders & Settlement History */}
-      <section className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-4">
-        <div className="flex flex-wrap items-center gap-2 border-b border-paper-200 dark:border-ink-800 pb-3 text-xs">
-          <button
-            type="button"
-            onClick={() => setActiveTab('positions')}
-            className={`px-3.5 py-1.5 rounded-lg font-bold inline-flex items-center gap-1.5 ${
-              activeTab === 'positions' ? 'bg-[#146EBE] text-white' : 'text-ink-600 dark:text-ink-300'
-            }`}
-          >
-            <Activity className="w-3.5 h-3.5" />
-            {isEn ? `Open Positions (${positions.length})` : `Vị thế đang mở (${positions.length})`}
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab('limits')}
-            className={`px-3.5 py-1.5 rounded-lg font-bold inline-flex items-center gap-1.5 ${
-              activeTab === 'limits' ? 'bg-[#146EBE] text-white' : 'text-ink-600 dark:text-ink-300'
-            }`}
-          >
-            <BookOpen className="w-3.5 h-3.5" />
-            {isEn ? `Limit Orders (${limits.length})` : `Lệnh chờ Limit (${limits.length})`}
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab('history')}
-            className={`px-3.5 py-1.5 rounded-lg font-bold inline-flex items-center gap-1.5 ${
-              activeTab === 'history' ? 'bg-[#146EBE] text-white' : 'text-ink-600 dark:text-ink-300'
-            }`}
-          >
-            <History className="w-3.5 h-3.5" />
-            {isEn ? `Trade History (${history.length})` : `Lịch sử Chốt lệnh (${history.length})`}
-          </button>
-        </div>
+      <CryptoPortfolio
+        lang={lang}
+        positions={positions}
+        limits={limits}
+        history={history}
+        markVne={priceMap}
+        onClose={closePos}
+        onCloseAll={closeAll}
+        onCancelLimit={(id) => {
+          const res = cancelLimitOrder(id);
+          setNotice({ ok: res.ok, msg: res.message });
+          syncAll();
+        }}
+        onUpdateTpSl={(p, tp, sl) => {
+          const res = updateExchangePositionTpSl({ positionId: p.id, takeProfitVne: tp, stopLossVne: sl });
+          setNotice({ ok: res.ok, msg: res.message });
+          syncAll();
+        }}
+      />
 
-        {activeTab === 'positions' && (
-          positions.length === 0 ? (
-            <div className="text-xs text-ink-500 py-4 text-center">
-              {tx({ vi: "Chưa có vị thế Crypto nào đang mở. Hãy đặt lệnh phía trên!", en: "No open Crypto positions yet. Place an order above to start!", zh: "暂无加密货币持仓。在上方下单即可开始！" })}
-            </div>
-          ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-xs text-left tabular-nums">
-                <thead>
-                  <tr className="border-b border-paper-200 dark:border-ink-800 text-ink-500">
-                    <th className="py-2">{tx({ vi: "Cặp", en: "Pair", zh: "交易对" })}</th>
-                    <th className="py-2">{tx({ vi: "Hướng", en: "Side", zh: "方向" })}</th>
-                    <th className="py-2 text-right">{tx({ vi: "Vốn", en: "Margin", zh: "保证金" })}</th>
-                    <th className="py-2 text-right">{tx({ vi: "Giá vào", en: "Entry (VNE)", zh: "开仓价 (VNE)" })}</th>
-                    <th className="py-2 text-right">{tx({ vi: "Giá hiện tại", en: "Mark (VNE)", zh: "标记价 (VNE)" })}</th>
-                    <th className="py-2 text-right">{tx({ vi: "Giá thanh lý", en: "Liq. Price", zh: "强制平仓价" })}</th>
-                    <th className="py-2 text-right">{tx({ vi: "Lời / Lỗ tạm tính", en: "Unrealized PnL", zh: "未实现盈亏" })}</th>
-                    <th className="py-2 text-right">{tx({ vi: "Thao tác", en: "Action", zh: "操作" })}</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-paper-200 dark:divide-ink-800">
-                  {positions.map((pos) => {
-                    const mark = livePriceMap[pos.symbol] || pos.entryPriceVne;
-                    const { pnlVne, roePct } = calculateUnrealizedPnlVne(pos, mark);
-                    return (
-                      <tr key={pos.id}>
-                        <td className="py-2.5 font-bold">{pos.pairLabel} ({pos.leverage}x)</td>
-                        <td className={`py-2.5 font-bold uppercase ${pos.side === 'long' ? 'text-emerald-600' : 'text-rose-600'}`}>{pos.side}</td>
-                        <td className="py-2.5 text-right">{pos.marginVne} VNE</td>
-                        <td className="py-2.5 text-right">{pos.entryPriceVne.toLocaleString('en-US')}</td>
-                        <td className="py-2.5 text-right font-semibold">{mark.toLocaleString('en-US')}</td>
-                        <td className="py-2.5 text-right text-amber-600">{pos.liquidationPriceVne ? pos.liquidationPriceVne.toLocaleString('en-US') : '—'}</td>
-                        <td className={`py-2.5 text-right font-bold ${pnlVne >= 0 ? 'text-emerald-600' : 'text-rose-600'}`}>
-                          {pnlVne >= 0 ? '+' : ''}{pnlVne} VNE ({roePct >= 0 ? '+' : ''}{roePct}%)
-                        </td>
-                        <td className="py-2.5 text-right">
-                          <button
-                            type="button"
-                            onClick={() => {
-                              const res = closeExchangePosition({ positionId: pos.id, exitPriceVne: mark });
-                              setNotice({ ok: res.ok, msg: res.message });
-                              syncAll();
-                            }}
-                            className="px-3 py-1 rounded-lg bg-[#146EBE] hover:bg-[#0f5ba0] text-white font-bold"
-                          >
-                            {tx({ vi: "Chốt lệnh", en: "Close", zh: "平仓" })}
-                          </button>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-          )
-        )}
+      <CryptoLearnSection lang={lang} />
 
-        {activeTab === 'limits' && (
-          limits.length === 0 ? (
-            <div className="text-xs text-ink-500 py-4 text-center">
-              {tx({ vi: "Không có lệnh chờ Limit nào.", en: "No pending Limit orders.", zh: "暂无挂单限价单。" })}
-            </div>
-          ) : (
-            <div className="space-y-2 text-xs">
-              {limits.map((o) => (
-                <div key={o.id} className="p-3 rounded-xl border border-paper-200 dark:border-ink-800 flex items-center justify-between">
-                  <div>
-                    <strong>{o.pairLabel}</strong> • {o.side.toUpperCase()} {o.leverage}x @ <strong>{o.limitPriceVne} VNE</strong> ({o.marginVne} VNE)
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const res = cancelLimitOrder(o.id);
-                      setNotice({ ok: res.ok, msg: res.message });
-                      syncAll();
-                    }}
-                    className="px-2.5 py-1 rounded-lg border border-rose-300 text-rose-600 font-bold inline-flex items-center gap-1"
-                  >
-                    <X className="w-3.5 h-3.5" /> {tx({ vi: "Hủy lệnh", en: "Cancel", zh: "取消" })}
-                  </button>
-                </div>
-              ))}
-            </div>
-          )
-        )}
-
-        {activeTab === 'history' && (
-          history.length === 0 ? (
-            <div className="text-xs text-ink-500 py-4 text-center">
-              {tx({ vi: "Chưa có lịch sử chốt lệnh nào.", en: "No closed trades yet.", zh: "暂无已平仓交易。" })}
-            </div>
-          ) : (
-            <div className="space-y-2 text-xs tabular-nums">
-              {history.slice(0, 15).map((h) => (
-                <div key={h.id} className="p-3 rounded-xl border border-paper-200 dark:border-ink-800 flex flex-wrap items-center justify-between gap-2">
-                  <div>
-                    <strong>{h.pairLabel}</strong> ({h.side.toUpperCase()} {h.leverage}x) • {h.entryPriceVne} → {h.exitPriceVne} VNE
-                  </div>
-                  <span className={`font-bold ${h.pnlVne >= 0 ? 'text-emerald-600' : 'text-rose-600'}`}>
-                    {h.pnlVne >= 0 ? '+' : ''}{h.pnlVne} VNE
-                  </span>
-                </div>
-              ))}
-            </div>
-          )
-        )}
-      </section>
+      <p className="text-[10px] text-ink-500 text-center">
+        {tx({ vi: "Dữ liệu: Binance (giá, sổ lệnh, lệnh khớp), TradingView (biểu đồ nến), tỷ giá USD/VND từ nguồn thị trường của VNEconomics. Trang /zh/ dùng ảnh chụp giá từ máy chủ.", en: "Data: Binance (prices, order book, trades), TradingView (candles), USD/VND from VNEconomics market feeds. /zh/ pages use server price snapshots.", zh: "数据：Binance（价格、订单簿、成交）、TradingView（K 线）、美元兑越南盾汇率来自 VNEconomics 市场数据。/zh/ 页面使用服务器价格快照。" })}
+      </p>
     </div>
   );
 };

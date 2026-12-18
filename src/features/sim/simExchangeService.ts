@@ -45,14 +45,20 @@ export interface CryptoPairSpec {
 }
 
 export const CRYPTO_EXCHANGE_PAIRS: CryptoPairSpec[] = [
-  { symbol: 'ADAUSDT', base: 'ADA', pairLabel: 'ADA/VNE', nameVi: 'Cardano', nameEn: 'Cardano', tvSymbol: 'BINANCE:ADAUSDT', defaultUsd: 0.96 },
-  { symbol: 'BTCUSDT', base: 'BTC', pairLabel: 'BTC/VNE', nameVi: 'Bitcoin', nameEn: 'Bitcoin', tvSymbol: 'BINANCE:BTCUSDT', defaultUsd: 94200 },
-  { symbol: 'ETHUSDT', base: 'ETH', pairLabel: 'ETH/VNE', nameVi: 'Ethereum', nameEn: 'Ethereum', tvSymbol: 'BINANCE:ETHUSDT', defaultUsd: 3380 },
-  { symbol: 'SOLUSDT', base: 'SOL', pairLabel: 'SOL/VNE', nameVi: 'Solana', nameEn: 'Solana', tvSymbol: 'BINANCE:SOLUSDT', defaultUsd: 235 },
-  { symbol: 'BNBUSDT', base: 'BNB', pairLabel: 'BNB/VNE', nameVi: 'BNB Chain', nameEn: 'BNB Chain', tvSymbol: 'BINANCE:BNBUSDT', defaultUsd: 645 },
-  { symbol: 'XRPUSDT', base: 'XRP', pairLabel: 'XRP/VNE', nameVi: 'Ripple XRP', nameEn: 'Ripple XRP', tvSymbol: 'BINANCE:XRPUSDT', defaultUsd: 1.42 },
-  { symbol: 'DOGEUSDT', base: 'DOGE', pairLabel: 'DOGE/VNE', nameVi: 'Dogecoin', nameEn: 'Dogecoin', tvSymbol: 'BINANCE:DOGEUSDT', defaultUsd: 0.38 },
-  { symbol: 'PAXGUSDT', base: 'PAXG', pairLabel: 'PAXG/VNE', nameVi: 'Vàng số PAXG', nameEn: 'PAX Gold (PAXG)', tvSymbol: 'OANDA:XAUUSD', defaultUsd: 2655 },
+  { symbol: 'ADAUSDT', base: 'ADA', pairLabel: 'ADA/VNE', nameVi: 'Cardano', nameEn: 'Cardano', tvSymbol: 'BINANCE:ADAUSDT', defaultUsd: 0.1265 },
+  { symbol: 'BTCUSDT', base: 'BTC', pairLabel: 'BTC/VNE', nameVi: 'Bitcoin', nameEn: 'Bitcoin', tvSymbol: 'BINANCE:BTCUSDT', defaultUsd: 44540 },
+  { symbol: 'ETHUSDT', base: 'ETH', pairLabel: 'ETH/VNE', nameVi: 'Ethereum', nameEn: 'Ethereum', tvSymbol: 'BINANCE:ETHUSDT', defaultUsd: 1442 },
+  { symbol: 'SOLUSDT', base: 'SOL', pairLabel: 'SOL/VNE', nameVi: 'Solana', nameEn: 'Solana', tvSymbol: 'BINANCE:SOLUSDT', defaultUsd: 55.4 },
+  { symbol: 'BNBUSDT', base: 'BNB', pairLabel: 'BNB/VNE', nameVi: 'BNB Chain', nameEn: 'BNB Chain', tvSymbol: 'BINANCE:BNBUSDT', defaultUsd: 434.7 },
+  { symbol: 'XRPUSDT', base: 'XRP', pairLabel: 'XRP/VNE', nameVi: 'Ripple XRP', nameEn: 'Ripple XRP', tvSymbol: 'BINANCE:XRPUSDT', defaultUsd: 0.762 },
+  { symbol: 'DOGEUSDT', base: 'DOGE', pairLabel: 'DOGE/VNE', nameVi: 'Dogecoin', nameEn: 'Dogecoin', tvSymbol: 'BINANCE:DOGEUSDT', defaultUsd: 0.0459 },
+  { symbol: 'PAXGUSDT', base: 'PAXG', pairLabel: 'PAXG/VNE', nameVi: 'Vàng số PAXG', nameEn: 'PAX Gold (PAXG)', tvSymbol: 'BINANCE:PAXGUSDT', defaultUsd: 3638 },
+  { symbol: 'LINKUSDT', base: 'LINK', pairLabel: 'LINK/VNE', nameVi: 'Chainlink', nameEn: 'Chainlink', tvSymbol: 'BINANCE:LINKUSDT', defaultUsd: 7.56 },
+  { symbol: 'AVAXUSDT', base: 'AVAX', pairLabel: 'AVAX/VNE', nameVi: 'Avalanche', nameEn: 'Avalanche', tvSymbol: 'BINANCE:AVAXUSDT', defaultUsd: 5.87 },
+  { symbol: 'SUIUSDT', base: 'SUI', pairLabel: 'SUI/VNE', nameVi: 'Sui', nameEn: 'Sui', tvSymbol: 'BINANCE:SUIUSDT', defaultUsd: 0.562 },
+  { symbol: 'LTCUSDT', base: 'LTC', pairLabel: 'LTC/VNE', nameVi: 'Litecoin', nameEn: 'Litecoin', tvSymbol: 'BINANCE:LTCUSDT', defaultUsd: 40.8 },
+  { symbol: 'TRXUSDT', base: 'TRX', pairLabel: 'TRX/VNE', nameVi: 'Tron', nameEn: 'Tron', tvSymbol: 'BINANCE:TRXUSDT', defaultUsd: 0.2814 },
+  { symbol: 'DOTUSDT', base: 'DOT', pairLabel: 'DOT/VNE', nameVi: 'Polkadot', nameEn: 'Polkadot', tvSymbol: 'BINANCE:DOTUSDT', defaultUsd: 0.566 },
 ];
 
 export interface StockTickerSpec {
@@ -307,7 +313,7 @@ export function estimateOrderBookExecution(params: {
     filled += remaining;
   }
 
-  const execPriceVne = Number((totalCost / Math.max(1, filled)).toFixed(params.quote.midPriceVne < 100 ? 3 : 2));
+  const execPriceVne = Number((totalCost / Math.max(1, filled)).toFixed(params.quote.midPriceVne < 10 ? 4 : params.quote.midPriceVne < 100 ? 3 : 2));
   const slippagePct = Number(
     (Math.abs(execPriceVne - params.quote.midPriceVne) / Math.max(0.01, params.quote.midPriceVne) * 100).toFixed(3),
   );
@@ -419,9 +425,11 @@ export function placeExchangeOrder(params: {
   if (margin > balance) {
     return {
       ok: false,
-      message: isEn
-        ? `Insufficient VNE Points (need ${margin} VNE, have ${balance} VNE).`
-        : `Số dư không đủ (cần ${margin} VNE, hiện có ${balance} VNE).`,
+      message: tx({
+        vi: `Số dư không đủ (cần ${margin} VNE, hiện có ${balance} VNE).`,
+        en: `Insufficient VNE Points (need ${margin} VNE, have ${balance} VNE).`,
+        zh: `VNE 积分不足（需要 ${margin} VNE，当前 ${balance} VNE）。`,
+      }),
     };
   }
 
@@ -461,9 +469,11 @@ export function placeExchangeOrder(params: {
     writeJson(KEY_LIMIT_ORDERS, [order, ...limits]);
     return {
       ok: true,
-      message: isEn
-        ? `Limit order placed for ${params.pairLabel} @ ${params.limitPriceVne} VNE (${margin} VNE locked).`
-        : `Đã đặt lệnh chờ Limit ${params.pairLabel} tại giá ${params.limitPriceVne} VNE (khóa ${margin} VNE).`,
+      message: tx({
+        vi: `Đã đặt lệnh chờ Limit ${params.pairLabel} tại giá ${params.limitPriceVne} VNE (khóa ${margin} VNE).`,
+        en: `Limit order placed for ${params.pairLabel} @ ${params.limitPriceVne} VNE (${margin} VNE locked).`,
+        zh: `已挂限价单 ${params.pairLabel} @ ${params.limitPriceVne} VNE（冻结 ${margin} VNE）。`,
+      }),
     };
   }
 
@@ -492,9 +502,11 @@ export function placeExchangeOrder(params: {
 
   return {
     ok: true,
-    message: isEn
-      ? `Filled ${params.side.toUpperCase()} ${params.pairLabel} @ ${params.currentPriceVne} VNE (${margin} VNE)!`
-      : `Khớp lệnh ${params.side === 'long' ? 'MUA' : 'BÁN KHỐNG'} ${params.pairLabel} giá ${params.currentPriceVne} VNE (-${margin} VNE)!`,
+    message: tx({
+      vi: `Khớp lệnh ${params.side === 'long' ? 'MUA' : 'BÁN KHỐNG'} ${params.pairLabel} giá ${params.currentPriceVne} VNE (-${margin} VNE)!`,
+      en: `Filled ${params.side.toUpperCase()} ${params.pairLabel} @ ${params.currentPriceVne} VNE (${margin} VNE)!`,
+      zh: `已成交${params.side === 'long' ? '做多' : '做空'} ${params.pairLabel} @ ${params.currentPriceVne} VNE（${margin} VNE）！`,
+    }),
   };
 }
 
@@ -590,9 +602,39 @@ export function closeExchangePosition(params: {
 
   return {
     ok: true,
-    message: isEn
-      ? `Closed ${target.pairLabel} @ ${params.exitPriceVne} VNE • Returned ${returnVne} VNE (PnL: ${cappedProfit >= 0 ? '+' : ''}${Math.round(cappedProfit)} VNE).`
-      : `Đã chốt lệnh ${target.pairLabel} tại ${params.exitPriceVne} VNE • Thu về ${returnVne} VNE (Lời/Lỗ: ${cappedProfit >= 0 ? '+' : ''}${Math.round(cappedProfit)} VNE).`,
+    message: tx({
+      vi: `Đã chốt lệnh ${target.pairLabel} tại ${params.exitPriceVne} VNE • Thu về ${returnVne} VNE (Lời/Lỗ: ${cappedProfit >= 0 ? '+' : ''}${Math.round(cappedProfit)} VNE).`,
+      en: `Closed ${target.pairLabel} @ ${params.exitPriceVne} VNE • Returned ${returnVne} VNE (PnL: ${cappedProfit >= 0 ? '+' : ''}${Math.round(cappedProfit)} VNE).`,
+      zh: `已平仓 ${target.pairLabel} @ ${params.exitPriceVne} VNE • 返还 ${returnVne} VNE（盈亏：${cappedProfit >= 0 ? '+' : ''}${Math.round(cappedProfit)} VNE）。`,
+    }),
+  };
+}
+
+/**
+ * Update (or clear with undefined) Take Profit / Stop Loss of an open position.
+ * Validation of direction (TP above entry for Long, etc.) is the caller's job.
+ */
+export function updateExchangePositionTpSl(params: {
+  positionId: string;
+  takeProfitVne?: number;
+  stopLossVne?: number;
+}): { ok: boolean; message: string } {
+  const allPos = readJson<SimExchangePosition[]>(KEY_OPEN_POS, []);
+  const idx = allPos.findIndex((p) => p.id === params.positionId);
+  if (idx < 0) {
+    return { ok: false, message: tx({ vi: "Không tìm thấy vị thế.", en: "Position not found.", zh: "未找到持仓。" }) };
+  }
+  const clean = (v?: number) => (typeof v === 'number' && Number.isFinite(v) && v > 0 ? v : undefined);
+  const next = { ...allPos[idx], takeProfitVne: clean(params.takeProfitVne), stopLossVne: clean(params.stopLossVne) };
+  allPos[idx] = next;
+  writeJson(KEY_OPEN_POS, allPos);
+  return {
+    ok: true,
+    message: tx({
+      vi: `Đã cập nhật TP/SL cho ${next.pairLabel}.`,
+      en: `TP/SL updated for ${next.pairLabel}.`,
+      zh: `已更新 ${next.pairLabel} 的止盈/止损。`,
+    }),
   };
 }
 
@@ -614,9 +656,11 @@ export function cancelLimitOrder(orderId: string): { ok: boolean; message: strin
   );
   return {
     ok: true,
-    message: isEn
-      ? `Cancelled limit order ${target.pairLabel} (+${target.marginVne} VNE refunded).`
-      : `Đã hủy lệnh chờ ${target.pairLabel} (hoàn lại ${target.marginVne} VNE).`,
+    message: tx({
+      vi: `Đã hủy lệnh chờ ${target.pairLabel} (hoàn lại ${target.marginVne} VNE).`,
+      en: `Cancelled limit order ${target.pairLabel} (+${target.marginVne} VNE refunded).`,
+      zh: `已取消限价单 ${target.pairLabel}（退还 ${target.marginVne} VNE）。`,
+    }),
   };
 }
 
@@ -624,7 +668,6 @@ export function processAutomatedTriggers(
   marketKind: ExchangeKind,
   livePriceMap: Record<string, number>,
 ): string | null {
-  const isEn = getLanguage() !== 'vi';
   let notice: string | null = null;
 
   // 1. Check Limit Orders
@@ -661,9 +704,11 @@ export function processAutomatedTriggers(
         openedAt: new Date().toISOString(),
       });
       updateMmInventory(ord.symbol, ord.side === 'long' ? -(ord.marginVne * ord.leverage) : ord.marginVne * ord.leverage);
-      notice = isEn
-        ? `Maker Limit filled (+0.02% Rebate): ${ord.pairLabel} @ ${price} VNE!`
-        : `Khớp lệnh Maker Limit (+0.02% Hoàn phí): ${ord.pairLabel} tại ${price} VNE!`;
+      notice = tx({
+        vi: `Khớp lệnh Maker Limit (+0.02% Hoàn phí): ${ord.pairLabel} tại ${price} VNE!`,
+        en: `Maker Limit filled (+0.02% Rebate): ${ord.pairLabel} @ ${price} VNE!`,
+        zh: `限价挂单已成交（+0.02% 返佣）：${ord.pairLabel} @ ${price} VNE！`,
+      });
     } else {
       remainingLimits.push(ord);
     }
@@ -686,9 +731,11 @@ export function processAutomatedTriggers(
         (pos.side === 'short' && price >= pos.liquidationPriceVne))
     ) {
       closeExchangePosition({ positionId: pos.id, exitPriceVne: price, reason: 'liquidated' });
-      notice = isEn
-        ? `Position LIQUIDATED: ${pos.pairLabel} @ ${price} VNE.`
-        : `Cháy vị thế (Thanh lý): ${pos.pairLabel} tại ${price} VNE.`;
+      notice = tx({
+        vi: `Cháy vị thế (Thanh lý): ${pos.pairLabel} tại ${price} VNE.`,
+        en: `Position LIQUIDATED: ${pos.pairLabel} @ ${price} VNE.`,
+        zh: `仓位已强制平仓：${pos.pairLabel} @ ${price} VNE。`,
+      });
       continue;
     }
     if (
