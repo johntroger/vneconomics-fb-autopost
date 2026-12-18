@@ -219,14 +219,22 @@ test('server: feeds wired, parsers work, SSR reads cache only', () => {
       ['Title' => 'Dầu hỏa 2-K', 'EnglishTitle' => '2-K Kerosene', 'Zone1Price' => 21690, 'Zone2Price' => 22120, 'LastModified' => '2026-12-17T07:52:21Z', 'DIsplayOrder' => 8, 'Alias' => 'ko'],
     ]]));
     $imf = vneParseImfIndicator(json_encode(['values' => ['NGDP_RPCH' => ['VNM' => ['1999' => 4.8, '2026' => 8.4], 'USA' => ['2026' => 2]]]]), 'NGDP_RPCH', ['VNM', 'THA'], 2000);
-    echo json_encode(['s' => $s, 'f' => $f, 'imf' => $imf, 'url' => vnePetrolimexUrl()]);
+    $w = vneParseWebgiaFuel('<p>Bảng giá bán lẻ xăng dầu Petrolimex được cập nhật mới nhất vào lúc 15:00:37 18/12/2026</p><table class="table">
+<thead><tr><th>Sản phẩm</th><th class="text-right">Vùng 1</th><th class="text-right">Vùng 2</th></tr></thead>
+<tbody><tr><th><a href="https://webgia.com/gia-xang-dau/petrolimex/" title="x">Xăng E10 RON 95 mức 5</a></th><td class="text-right">20.340</td><td class="text-right">20.740</td></tr><tr><th><a href="https://webgia.com/gia-xang-dau/petrolimex/" title="x">Xăng E10 RON 95 mức 3</a></th><td class="text-right">18.040</td><td class="text-right">18.400</td></tr><tr><th><a href="https://webgia.com/gia-xang-dau/petrolimex/" title="x">Xăng E5 RON 92 mức 2</a></th><td class="text-right">17.340</td><td class="text-right">17.680</td></tr><tr><th><a href="https://webgia.com/gia-xang-dau/petrolimex/" title="x">Dầu DO 0,001S mức 5</a></th><td class="text-right">24.280</td><td class="text-right">24.760</td></tr><tr><th><a href="https://webgia.com/gia-xang-dau/petrolimex/" title="x">Dầu DO 0,05S mức 2</a></th><td class="text-right">22.180</td><td class="text-right">22.620</td></tr><tr><th><a href="https://webgia.com/gia-xang-dau/petrolimex/" title="x">Dầu hỏa 2-K</a></th><td class="text-right">21.690</td><td class="text-right">22.120</td></tr></tbody></table>');
+    echo json_encode(['s' => $s, 'f' => $f, 'w' => $w, 'imf' => $imf, 'url' => vnePetrolimexUrl()]);
   `;
   const out = JSON.parse(execFileSync('php', ['-r', script], { encoding: 'utf8' }));
   assert.equal(out.s.price, 110);
   assert.ok(out.s.ch1d !== null && out.s.ch1y !== null && out.s.chYtd !== null);
   assert.equal(out.s.spark.length, 30);
   assert.equal(out.s.stale, false);
-  assert.deepEqual(out.f.items.map((i) => i.id), ['x95', 'do', 'ko']);
+  assert.deepEqual(out.f.items.map((i) => i.id), ['ron95-v', 'do-0001s', 'kerosene']);
+  assert.deepEqual(out.w.items.map((i) => i.id), ['ron95-v', 'ron95-iii', 'ron92', 'do-0001s', 'do-005s', 'kerosene']);
+  assert.equal(out.w.items[0].zone1, 20340);
+  assert.equal(out.w.items[5].zone2, 22120);
+  assert.equal(out.w.effectiveAt, '2026-12-18T15:00:37+07:00');
+  for (const it of out.w.items) assert.ok(!/[^\x00-\x7F]/.test(it.nameEn), it.nameEn);
   assert.equal(out.f.effectiveAt, '2026-12-17T07:52:21Z');
   assert.deepEqual(out.imf, { VNM: { 2026: 8.4 } });
   assert.match(out.url, /^https:\/\/portals\.petrolimex\.com\.vn\/~apis\/portals\/cms\.item\/search\?x-request=eyJ/);

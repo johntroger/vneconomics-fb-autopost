@@ -541,7 +541,7 @@ export const MacroSection: React.FC<Props> = ({ lang, faq, commodities, fuel, ma
           id="mc-fuel"
           sub={
             fuel?.effectiveAt
-              ? `${tx({ vi: 'Petrolimex, bảng giá cập nhật lúc', en: 'Petrolimex, price list updated at', zh: 'Petrolimex，价格表更新于' })} ${vnDateTime(fuel.effectiveAt)}${fuel.live === false ? ` · ${tx({ vi: 'bản lưu', en: 'saved copy', zh: '缓存' })}` : ''}`
+              ? `${tx({ vi: 'Petrolimex, bảng giá cập nhật lúc', en: 'Petrolimex, price list updated at', zh: 'Petrolimex，价格表更新于' })} ${vnDateTime(fuel.effectiveAt)}${/webgia/i.test(fuel.source || '') ? ` · ${tx({ vi: 'qua webgia.com', en: 'via webgia.com', zh: '经 webgia.com' })}` : ''}${fuel.live === false ? ` · ${tx({ vi: 'bản lưu', en: 'saved copy', zh: '缓存' })}` : ''}`
               : tx({ vi: 'Giá bán lẻ Petrolimex vùng 1 và vùng 2', en: 'Petrolimex retail prices, zone 1 and zone 2', zh: 'Petrolimex 一区与二区零售价' })
           }
         >
