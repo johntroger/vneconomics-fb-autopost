@@ -370,6 +370,49 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             ];
         }
     }
+    // 4c2. Sàn Crypto Mô phỏng (/mo-phong/san-crypto/)
+    elseif (count($segments) >= 2 && $segments[0] === 'mo-phong' && $segments[1] === 'san-crypto') {
+        $title = $isZh
+            ? '加密货币模拟交易所：Binance 真实订单簿、做多做空、止盈止损 | VNEconomics'
+            : ($isEn
+                ? 'Crypto Exchange Simulator: real Binance order book, Long/Short, TP/SL | VNEconomics'
+                : 'Sàn Crypto Mô phỏng: sổ lệnh Binance thật, Long/Short, TP/SL | VNEconomics');
+        $desc = $isZh
+            ? '使用 VNE 积分（1 VNE = 1,000 越南盾）在 Binance 实时价格、订单簿和成交数据上练习交易 14 个加密货币交易对：市价/限价单、杠杆、止盈止损、强平、绩效统计和 CSV 日志。'
+            : ($isEn
+                ? 'Practise trading 14 crypto pairs with VNE Points (1 VNE = 1,000 VND) on live Binance prices, order book and trades: market/limit orders, leverage, TP/SL, liquidation, performance stats and a CSV journal.'
+                : 'Luyện giao dịch 14 cặp crypto bằng VNE Points (1 VNE = 1.000 VNĐ) với giá, sổ lệnh và lệnh khớp thời gian thực từ Binance: lệnh thị trường/giới hạn, đòn bẩy, TP/SL, thanh lý, thống kê hiệu suất và nhật ký CSV.');
+        $faqSsr = $isZh ? [
+            ['这个模拟交易所使用真钱吗？', '不使用。您用 VNE 积分（学习积分，约定 1 VNE = 1,000 越南盾）交易，不能充值或提现真钱。价格、订单簿和最新成交均为 Binance 真实数据。'],
+            ['VNE 价格如何计算？', 'VNE 价格 = Binance USDT 价格 × 美元兑越南盾汇率 ÷ 1,000。'],
+            ['在越南交易加密货币合法吗？', '自 2025 年 9 月 9 日起，第 05/2025/NQ-CP 号决议开展为期五年的加密资产市场试点：只有获财政部许可的机构才能提供服务。本模拟器仅供学习，不构成投资建议。'],
+        ] : ($isEn ? [
+            ['Does this simulator use real money?', 'No. You trade with VNE Points (learning points, 1 VNE = 1,000 VND by convention) and cannot deposit or withdraw real money. Prices, the order book and recent trades are real Binance data.'],
+            ['How is the VNE price calculated?', 'VNE price = Binance USDT price × USD/VND rate ÷ 1,000.'],
+            ['Is crypto trading legal in Vietnam?', 'Since 9 Sep 2025, Resolution 05/2025/NQ-CP has run a five-year pilot crypto-asset market: only providers licensed by the Ministry of Finance may offer services. This simulator is for learning only and is not investment advice.'],
+        ] : [
+            ['Sàn mô phỏng này có dùng tiền thật không?', 'Không. Bạn giao dịch bằng VNE Points (điểm học tập, quy ước 1 VNE = 1.000 VNĐ) và không thể nạp hay rút tiền thật. Giá, sổ lệnh và lệnh khớp gần đây là dữ liệu thật từ Binance.'],
+            ['Giá VNE được tính thế nào?', 'Giá VNE = giá USDT trên Binance × tỷ giá USD/VND ÷ 1.000.'],
+            ['Giao dịch crypto ở Việt Nam có hợp pháp không?', 'Từ 9/9/2025, Nghị quyết 05/2025/NQ-CP cho thí điểm thị trường tài sản mã hóa trong 5 năm: chỉ tổ chức được Bộ Tài chính cấp phép mới được cung cấp dịch vụ. Sàn mô phỏng này chỉ phục vụ học tập, không phải lời khuyên đầu tư.'],
+        ]);
+        $bodyHtml = '<section><h1>' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . '</h1><p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p>';
+        $faqEntities = [];
+        foreach ($faqSsr as [$q, $a]) {
+            $bodyHtml .= '<h2>' . htmlspecialchars($q, ENT_QUOTES, 'UTF-8') . '</h2><p>' . htmlspecialchars($a, ENT_QUOTES, 'UTF-8') . '</p>';
+            $faqEntities[] = ['@type' => 'Question', 'name' => $q, 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $a]];
+        }
+        $bodyHtml .= '</section>';
+        $schemas[] = [
+            '@context' => 'https://schema.org',
+            '@type' => 'WebApplication',
+            'name' => 'VNEconomics Crypto Exchange Simulator',
+            'applicationCategory' => 'EducationalApplication',
+            'operatingSystem' => 'Web',
+            'url' => $baseUrl . $localePrefix . '/mo-phong/san-crypto/',
+            'description' => $desc,
+        ];
+        $schemas[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faqEntities];
+    }
     // 4d. Phòng Thí nghiệm DeFi (/mo-phong/defi-lab/)
     elseif (count($segments) >= 2 && $segments[0] === 'mo-phong' && $segments[1] === 'defi-lab') {
         $title = 'Phòng Thí nghiệm DeFi Định lượng & On-chain Testnet | VNEconomics';

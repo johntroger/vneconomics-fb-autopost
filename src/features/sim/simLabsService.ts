@@ -70,9 +70,9 @@ export const SIM_MENU_ITEMS: SimMenuEntry[] = [
     titleVi: 'Sàn Giao dịch Crypto (*/VNE)',
     titleEn: 'Crypto Exchange (*/VNE)',
     titleZh: '加密货币模拟交易所 (*/VNE)',
-    descVi: 'Giao dịch ADA/VNE, BTC/VNE realtime • 1 VNE = 1.000 VNĐ',
-    descEn: 'Trade ADA/VNE, BTC/VNE live via Binance WS • 1 VNE = 1,000 VND',
-    descZh: '通过 Binance 实时行情交易 ADA/VNE、BTC/VNE • 1 VNE = 1,000 VND',
+    descVi: '14 cặp, sổ lệnh Binance thật, TP/SL, đòn bẩy • 1 VNE = 1.000 VNĐ',
+    descEn: '14 pairs, real Binance order book, TP/SL, leverage • 1 VNE = 1,000 VND',
+    descZh: '14 个交易对、Binance 真实订单簿、止盈止损、杠杆 • 1 VNE = 1,000 VND',
     accentColor: '#F59E0B',
   },
   {
