@@ -22,6 +22,10 @@
  *   - ?feed=rates   : Lãi suất tiết kiệm 30+ ngân hàng (Tại quầy + Online, bảng so sánh Techcombank)
  *   - ?feed=rates_sbv : lãi suất điều hành NHNN + lãi suất liên ngân hàng (qua đêm → 12 tháng)
  *   - ?feed=rates_history&days=30|90|180|365|730&bank=vietcombank : diễn biến từ ảnh chụp hằng ngày
+ *   - ?feed=commodities : 20 hàng hóa tương lai + DXY + lợi suất Mỹ 10 năm (Yahoo), đổi 1N/1T/1Th/YTD/1N
+ *   - ?feed=commodity_history&symbol=BZ=F&range=1mo|3mo|6mo|1y|5y|10y : lịch sử giá một hàng hóa
+ *   - ?feed=fuel_vn : giá xăng dầu bán lẻ Petrolimex vùng 1/vùng 2 + các lần điều chỉnh đã lưu
+ *   - ?feed=macro_vn : IMF WEO (Việt Nam + 8 nước so sánh, có dự báo) + World Bank
  */
 
 require_once __DIR__ . '/core/bootstrap.php';
@@ -30,11 +34,12 @@ require_once __DIR__ . '/core/crypto_prices.php';
 require_once __DIR__ . '/core/fx_rates.php';
 require_once __DIR__ . '/core/stock_prices.php';
 require_once __DIR__ . '/core/interest_rates.php';
+require_once __DIR__ . '/core/macro_commodities.php';
 vneBootstrapApi();
 header('Cache-Control: public, max-age=60, stale-while-revalidate=120');
 
 $feed = strtolower(trim((string)($_GET['feed'] ?? 'all')));
-$allowedFeeds = ['all', 'crypto', 'crypto_markets', 'crypto_history', 'forex', 'fx_banks', 'fx_history', 'stock_board', 'stock_history', 'gold', 'gold_history', 'macro', 'defi', 'rates', 'rates_sbv', 'rates_history'];
+$allowedFeeds = ['all', 'crypto', 'crypto_markets', 'crypto_history', 'forex', 'fx_banks', 'fx_history', 'stock_board', 'stock_history', 'gold', 'gold_history', 'macro', 'defi', 'rates', 'rates_sbv', 'rates_history', 'commodities', 'commodity_history', 'fuel_vn', 'macro_vn'];
 if (!in_array($feed, $allowedFeeds, true)) {
     vneJsonError('Invalid feed parameter.', 400);
 }
@@ -415,6 +420,18 @@ if ($feed === 'defi') {
 }
 if ($feed === 'macro') {
     vneJsonSuccess(vneGetMacroFeed());
+}
+if ($feed === 'commodities') {
+    vneJsonSuccess(vneGetCommodities(true));
+}
+if ($feed === 'commodity_history') {
+    vneJsonSuccess(vneGetCommodityHistory((string)($_GET['symbol'] ?? 'BZ=F'), strtolower((string)($_GET['range'] ?? '1y'))));
+}
+if ($feed === 'fuel_vn') {
+    vneJsonSuccess(vneGetFuelPrices(true));
+}
+if ($feed === 'macro_vn') {
+    vneJsonSuccess(vneGetMacroVn(true));
 }
 if ($feed === 'rates') {
     vneJsonSuccess(vneGetBankRatesFeed(true));
