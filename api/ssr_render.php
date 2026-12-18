@@ -9,6 +9,7 @@ require_once __DIR__ . '/core/bootstrap.php';
 require_once __DIR__ . '/ssr/helpers.php';
 require_once __DIR__ . '/core/gold_prices.php';
 require_once __DIR__ . '/core/crypto_prices.php';
+require_once __DIR__ . '/core/fx_rates.php';
 
 $baseUrl = 'https://vneconomics.com';
 $rawRoute = trim((string)($_GET['route'] ?? ''), '/');
@@ -462,8 +463,8 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
                 'desc' => 'Giá Bitcoin, Ethereum và 100 đồng lớn nhất cập nhật từng giây, quy đổi ra tiền đồng, giá USDT P2P, biểu đồ 24 giờ đến 1 năm, bản đồ nhiệt và chỉ số Sợ hãi & Tham lam.',
             ],
             '/ty-gia-ngoai-te/' => [
-                'name' => 'Tỷ giá Ngoại tệ Vietcombank & Máy tính Quy đổi',
-                'desc' => 'Bảng tỷ giá niêm yết chính thức Vietcombank, máy tính quy đổi 150+ ngoại tệ tức thì và ước tính phí thanh toán thẻ quốc tế.',
+                'name' => 'Tỷ giá ngoại tệ hôm nay',
+                'desc' => 'Tỷ giá USD, Euro, Yên và hơn 20 ngoại tệ tại Vietcombank, BIDV, Techcombank, Eximbank; tìm nơi mua bán được giá nhất, biểu đồ 7 ngày đến 1 năm và máy tính quy đổi.',
             ],
             '/gia-chung-khoan/' => [
                 'name' => 'Chứng khoán Việt Nam & Quốc tế (VN-Index • VN30 • S&P 500)',
@@ -645,6 +646,76 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
                 . '<p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p>'
                 . $tableHtml
                 . '<p><a href="' . htmlspecialchars($baseUrl . $localePrefix . '/thi-truong/', ENT_QUOTES, 'UTF-8') . '">' . htmlspecialchars($labels['back'], ENT_QUOTES, 'UTF-8') . '</a></p></section>';
+            $schemas[] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'Dataset',
+                'name' => $h1,
+                'description' => $desc,
+                'creator' => ['@type' => 'Organization', 'name' => 'VNEconomics'],
+                'url' => $canonical,
+                'isAccessibleForFree' => true,
+                'temporalCoverage' => $todayVn,
+            ];
+        } elseif ($baseCleanPath === '/ty-gia-ngoai-te/') {
+            // Trang Tỷ giá: bảng Vietcombank + so sánh USD các ngân hàng cho bot (chỉ đọc cache, không gọi mạng khi SSR)
+            $todayVn = (new DateTimeImmutable('now', new DateTimeZone('Asia/Ho_Chi_Minh')))->format('d/m/Y');
+            $fx = vneGetFxBanks(false);
+            $fxBanks = is_array($fx['banks'] ?? null) ? $fx['banks'] : [];
+            $fxVcb = null;
+            foreach ($fxBanks as $fb) {
+                if (($fb['id'] ?? '') === 'vcb') $fxVcb = $fb;
+            }
+            $fmtFx = static function ($v, string $sep, string $dec): string {
+                $v = (float)$v;
+                if ($v <= 0) return '—';
+                return number_format($v, $v < 1000 ? 2 : 0, $dec, $sep);
+            };
+            [$sepT, $sepD] = $isEn || $isZh ? [',', '.'] : ['.', ','];
+            $usdRow = $fxVcb['rates']['USD'] ?? null;
+            $usdSellTxt = $usdRow ? $fmtFx($usdRow['sell'], $sepT, $sepD) : '';
+            $usdBuyTxt = $usdRow ? $fmtFx($usdRow['buyTransfer'], $sepT, $sepD) : '';
+            if ($isZh) {
+                $h1 = '今日外汇汇率 ' . $todayVn;
+                $title = $h1 . '：美元、欧元、日元、银行比较 | VNEconomics';
+                $desc = $usdRow
+                    ? $todayVn . ' 美元兑越南盾汇率：Vietcombank 买入 ' . $usdBuyTxt . '、卖出 ' . $usdSellTxt . '。比较 Vietcombank、BIDV、Techcombank、Eximbank 牌价，查看 7 天至 1 年走势并换算 20 多种外币。'
+                    : 'Vietcombank、BIDV、Techcombank、Eximbank 的美元、欧元、日元等 20 多种外币牌价，7 天至 1 年走势与货币换算。';
+                $labels = ['code' => '货币', 'bank' => '银行', 'cash' => '现钞买入', 'transfer' => '现汇买入', 'sell' => '卖出', 'vcbCaption' => 'Vietcombank 牌价（越南盾/1 单位外币）', 'usdCaption' => '各银行美元汇率比较', 'back' => '← 返回市场全景'];
+            } elseif ($isEn) {
+                $h1 = 'Exchange Rates Today ' . $todayVn;
+                $title = $h1 . ': USD, EUR, JPY, bank comparison | VNEconomics';
+                $desc = $usdRow
+                    ? 'USD to VND today ' . $todayVn . ': Vietcombank buys at ' . $usdBuyTxt . ' and sells at ' . $usdSellTxt . '. Compare Vietcombank, BIDV, Techcombank and Eximbank, see 7-day to 1-year charts and convert 20+ currencies.'
+                    : 'USD, EUR, JPY and 20+ currencies at Vietcombank, BIDV, Techcombank and Eximbank, with 7-day to 1-year charts and a converter.';
+                $labels = ['code' => 'Currency', 'bank' => 'Bank', 'cash' => 'Buy cash', 'transfer' => 'Buy transfer', 'sell' => 'Sell', 'vcbCaption' => 'Vietcombank rates (VND per unit)', 'usdCaption' => 'USD rates by bank', 'back' => '← Back to Market Hub'];
+            } else {
+                $h1 = 'Tỷ giá ngoại tệ hôm nay ' . $todayVn;
+                $title = $h1 . ': USD, Euro, Yên, so sánh ngân hàng | VNEconomics';
+                $desc = $usdRow
+                    ? 'Tỷ giá USD hôm nay ' . $todayVn . ': Vietcombank mua ' . $usdBuyTxt . ', bán ' . $usdSellTxt . '. So sánh tỷ giá Vietcombank, BIDV, Techcombank, Eximbank, biểu đồ 7 ngày đến 1 năm, quy đổi hơn 20 ngoại tệ.'
+                    : 'Tỷ giá USD, Euro, Yên và hơn 20 ngoại tệ tại Vietcombank, BIDV, Techcombank, Eximbank; biểu đồ 7 ngày đến 1 năm và máy tính quy đổi.';
+                $labels = ['code' => 'Ngoại tệ', 'bank' => 'Ngân hàng', 'cash' => 'Mua tiền mặt', 'transfer' => 'Mua chuyển khoản', 'sell' => 'Bán ra', 'vcbCaption' => 'Tỷ giá Vietcombank (đồng/1 đơn vị ngoại tệ)', 'usdCaption' => 'So sánh tỷ giá USD giữa các ngân hàng', 'back' => '← Quay về Tổng quan Thị trường VNEconomics'];
+            }
+            $escFx = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
+            $thead = '<thead><tr><th>%s</th><th>' . $escFx($labels['cash']) . '</th><th>' . $escFx($labels['transfer']) . '</th><th>' . $escFx($labels['sell']) . '</th></tr></thead>';
+            $usdRowsHtml = '';
+            foreach ($fxBanks as $fb) {
+                $r = $fb['rates']['USD'] ?? null;
+                if (!$r) continue;
+                $usdRowsHtml .= '<tr><td>' . $escFx($fb['name'] ?? '') . '</td><td>' . $fmtFx($r['buyCash'], $sepT, $sepD) . '</td><td>'
+                    . $fmtFx($r['buyTransfer'], $sepT, $sepD) . '</td><td>' . $fmtFx($r['sell'], $sepT, $sepD) . '</td></tr>';
+            }
+            $vcbRowsHtml = '';
+            foreach (($fxVcb['rates'] ?? []) as $code => $r) {
+                $vcbRowsHtml .= '<tr><td>' . $escFx($code) . '</td><td>' . $fmtFx($r['buyCash'], $sepT, $sepD) . '</td><td>'
+                    . $fmtFx($r['buyTransfer'], $sepT, $sepD) . '</td><td>' . $fmtFx($r['sell'], $sepT, $sepD) . '</td></tr>';
+            }
+            $tablesHtml = ($usdRowsHtml !== '' ? '<table><caption>' . $escFx($labels['usdCaption']) . '</caption>' . sprintf($thead, $escFx($labels['bank'])) . '<tbody>' . $usdRowsHtml . '</tbody></table>' : '')
+                . ($vcbRowsHtml !== '' ? '<table><caption>' . $escFx($labels['vcbCaption']) . (!empty($fxVcb['updatedAt']) ? ' · ' . $escFx($fxVcb['updatedAt']) : '') . '</caption>' . sprintf($thead, $escFx($labels['code'])) . '<tbody>' . $vcbRowsHtml . '</tbody></table>' : '');
+            $bodyHtml = '<section><h1>' . $escFx($h1) . '</h1>'
+                . '<p>' . $escFx($desc) . '</p>'
+                . $tablesHtml
+                . '<p><a href="' . $escFx($baseUrl . $localePrefix . '/thi-truong/') . '">' . $escFx($labels['back']) . '</a></p></section>';
             $schemas[] = [
                 '@context' => 'https://schema.org',
                 '@type' => 'Dataset',

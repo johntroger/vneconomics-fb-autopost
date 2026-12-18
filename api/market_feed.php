@@ -13,6 +13,8 @@
  *   - ?feed=gold_history&days=7|30|90|365 : SJC bar/ring history + world gold converted to VND/tael
  *   - ?feed=crypto_markets : CoinGecko top 100 (sparkline 7d, 1h/24h/7d/30d/1y) + Binance P2P USDT/VND
  *   - ?feed=crypto_history&symbol=BTC&id=bitcoin&range=1d|7d|30d|90d|365d : Binance klines (CoinGecko fallback)
+ *   - ?feed=fx_banks : USD & 20 ngoại tệ tại Vietcombank, BIDV, Techcombank, Eximbank + USD/VND quốc tế
+ *   - ?feed=fx_history&code=USD&days=7|30|90|365 : lịch sử Vietcombank (mua TM/CK, bán) + đường quốc tế
  *   - ?feed=macro   : World Bank Vietnam GDP, CPI, FDI, Export/GDP
  *   - ?feed=defi    : DeFiLlama Chains TVL + Cardano top protocols
  *   - ?feed=rates   : Aggregated Vietnam bank deposit & loan reference rates
@@ -21,11 +23,12 @@
 require_once __DIR__ . '/core/bootstrap.php';
 require_once __DIR__ . '/core/gold_prices.php';
 require_once __DIR__ . '/core/crypto_prices.php';
+require_once __DIR__ . '/core/fx_rates.php';
 vneBootstrapApi();
 header('Cache-Control: public, max-age=60, stale-while-revalidate=120');
 
 $feed = strtolower(trim((string)($_GET['feed'] ?? 'all')));
-$allowedFeeds = ['all', 'crypto', 'crypto_markets', 'crypto_history', 'forex', 'gold', 'gold_history', 'macro', 'defi', 'rates'];
+$allowedFeeds = ['all', 'crypto', 'crypto_markets', 'crypto_history', 'forex', 'fx_banks', 'fx_history', 'gold', 'gold_history', 'macro', 'defi', 'rates'];
 if (!in_array($feed, $allowedFeeds, true)) {
     vneJsonError('Invalid feed parameter.', 400);
 }
@@ -607,6 +610,12 @@ if ($feed === 'crypto_history') {
 }
 if ($feed === 'forex') {
     vneJsonSuccess(vneGetForexFeed());
+}
+if ($feed === 'fx_banks') {
+    vneJsonSuccess(vneGetFxBanks(true));
+}
+if ($feed === 'fx_history') {
+    vneJsonSuccess(vneGetFxHistory((string)($_GET['code'] ?? 'USD'), (int)($_GET['days'] ?? 30)));
 }
 if ($feed === 'gold') {
     $c = vneGetCryptoFeed();
