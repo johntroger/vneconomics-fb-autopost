@@ -3,14 +3,12 @@ import { Link, useLocation } from 'react-router-dom';
 import {
   Activity,
   ArrowLeft,
-  ArrowRightLeft,
   Globe2,
   Landmark,
   Layers,
   RefreshCw,
   Sparkles,
   TrendingUp,
-  DollarSign,
 } from 'lucide-react';
 import { useSEO } from '../../core/seo/useSEO.ts';
 import { useTranslation } from '../../core/i18n/index.ts';
@@ -36,6 +34,10 @@ import { CryptoPriceSection } from './crypto/CryptoPriceSection.tsx';
 import { buildCryptoFaq } from './crypto/cryptoContent.ts';
 import { getCachedCryptoMarkets } from './crypto/cryptoMarketsService.ts';
 import { formatUsdPrice as formatCoinUsd, vnTimeLabel, type CryptoMarkets } from './crypto/cryptoModel.ts';
+import { FxRateSection, vcbBankFromBundle } from './fx/FxRateSection.tsx';
+import { buildFxFaq } from './fx/fxContent.ts';
+import { fetchFxBanks, getCachedFxBanks } from './fx/fxService.ts';
+import { compareBanks, formatRate, type FxBanksData } from './fx/fxModel.ts';
 
 const SIMPLIZE_VN_INDICES: SimplizeTicker[] = [
   { ticker: 'VNINDEX', type: 'index' },
@@ -85,7 +87,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
   const [bundle, setBundle] = useState<MarketBundle>(() => getCachedMarketBundle());
   const todayLabel = vnTodayLabel();
   const baseTitle = lang === 'zh' ? activeSpec.titleZh : isEn ? activeSpec.titleEn : activeSpec.titleVi;
-  const specTitle = activeType === 'gold' || activeType === 'crypto' ? `${baseTitle} ${todayLabel}` : baseTitle;
+  const specTitle = activeType === 'gold' || activeType === 'crypto' || activeType === 'forex' ? `${baseTitle} ${todayLabel}` : baseTitle;
   const specDesc = lang === 'zh' ? activeSpec.descZh : isEn ? activeSpec.descEn : activeSpec.descVi;
 
   // Live gold figures shared by the FAQ (visible + JSON-LD) and the SEO description
@@ -136,6 +138,40 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cryptoMarkets, bundle.crypto.updatedAt, bundle.crypto.global, bundle.forex.usdVnd, todayLabel, Math.floor(Date.now() / 60000)]);
   const cryptoFaq = useMemo(() => buildCryptoFaq(lang, cryptoFaqInput), [lang, cryptoFaqInput]);
+  // Live FX figures shared by the FAQ (visible + JSON-LD) and the SEO description
+  const [fxBanks, setFxBanks] = useState<FxBanksData | null>(() => getCachedFxBanks());
+  useEffect(() => {
+    if (activeType !== 'forex') return;
+    let alive = true;
+    void fetchFxBanks().then((d) => {
+      if (alive && d) setFxBanks(d);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [activeType]);
+  const fxFaqInput = useMemo(() => {
+    const banks = fxBanks?.banks?.length ? fxBanks.banks : [];
+    const vcb = banks.find((b) => b.id === 'vcb') || vcbBankFromBundle(bundle);
+    const all = vcb && !banks.some((b) => b.id === 'vcb') ? [vcb, ...banks] : banks;
+    const best = compareBanks(all, 'USD');
+    const cross = bundle.forex.crossUsd || {};
+    return {
+      usdSell: vcb?.rates.USD?.sell || bundle.forex.usdVnd || 0,
+      usdBuyTransfer: vcb?.rates.USD?.buyTransfer || 0,
+      usdBuyCash: vcb?.rates.USD?.buyCash || 0,
+      eurSell: vcb?.rates.EUR?.sell || 0,
+      jpySell: vcb?.rates.JPY?.sell || 0,
+      updatedLabel: vcb?.updatedAt || todayLabel,
+      bestSellBank: best.bestSell?.bankName || '',
+      bestSellRate: best.bestSell?.rate.sell || 0,
+      bestBuyBank: best.bestBuyTransfer?.bankName || '',
+      bestBuyRate: best.bestBuyTransfer?.rate.buyTransfer || 0,
+      bankCount: best.quotes.length,
+      worldUsd: fxBanks?.market?.usdVnd || cross.VND || 0,
+    };
+  }, [fxBanks, bundle, todayLabel]);
+  const fxFaq = useMemo(() => buildFxFaq(lang, fxFaqInput), [lang, fxFaqInput]);
   const [cryptoExtraTicker, setCryptoExtraTicker] = useState<{ symbol: string; price: number; ch: number } | null>(null);
 
   const [refreshing, setRefreshing] = useState(false);
@@ -143,10 +179,6 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
   const [selectedCryptoSymbol, setSelectedCryptoSymbol] = useState('BTCUSDT');
   const [defiChainFilter, setDefiChainFilter] = useState<string>('All');
 
-  // FX Converter state
-  const [fxAmount, setFxAmount] = useState(100);
-  const [fxFrom, setFxFrom] = useState('USD');
-  const [fxTo, setFxTo] = useState('VND');
 
   // Compound Interest Calculator & Loan Decision Simulator state
   const [rateChannel, setRateChannel] = useState<'counter' | 'online'>('counter');
@@ -216,6 +248,29 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
         },
       ];
     }
+    if (activeType === 'forex') {
+      return [
+        datasetSchema,
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: fxFaq.map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: { '@type': 'Answer', text: f.a },
+          })),
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'VNEconomics', item: 'https://vneconomics.com/' },
+            { '@type': 'ListItem', position: 2, name: tx({ vi: 'Thị trường', en: 'Markets', zh: '市场' }), item: 'https://vneconomics.com/thi-truong/' },
+            { '@type': 'ListItem', position: 3, name: baseTitle, item: 'https://vneconomics.com/ty-gia-ngoai-te/' },
+          ],
+        },
+      ];
+    }
     if (activeType !== 'overview') {
       return datasetSchema;
     }
@@ -240,7 +295,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
         },
       },
     ];
-  }, [activeType, activeSpec.path, isEn, specDesc, specTitle, goldFaq, cryptoFaq, baseTitle]);
+  }, [activeType, activeSpec.path, isEn, specDesc, specTitle, goldFaq, cryptoFaq, fxFaq, baseTitle]);
 
   const goldSeoDesc = (() => {
     if (activeType === 'crypto') {
@@ -252,6 +307,16 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
       if (lang === 'zh') return `${todayLabel} 比特币价格 ${btcTxt}（24 小时 ${chTxt}），以太坊 ${ethTxt}。前 100 大币种实时行情、越南盾换算、USDT P2P 价格、走势图、热力图与恐慌贪婪指数。`;
       if (isEn) return `Bitcoin price ${todayLabel}: ${btcTxt} (${chTxt} in 24h), Ethereum ${ethTxt}. Live top-100 coin prices in USD and VND, USDT P2P rate, charts, heatmap and the Fear & Greed Index.`;
       return `Giá Bitcoin hôm nay ${todayLabel}: ${btcTxt} (${chTxt} trong 24 giờ), Ethereum ${ethTxt}. Bảng giá 100 đồng lớn nhất theo USD và tiền đồng, giá USDT P2P, biểu đồ, bản đồ nhiệt, chỉ số Sợ hãi & Tham lam.`;
+    }
+    if (activeType === 'forex') {
+      const d = fxFaqInput;
+      if (!d.usdSell) return specDesc;
+      const usd = formatRate(d.usdSell, lang);
+      const buy = formatRate(d.usdBuyTransfer, lang);
+      const eur = formatRate(d.eurSell, lang, 'EUR');
+      if (lang === 'zh') return `${todayLabel} 美元兑越南盾汇率：Vietcombank 买入 ${buy}、卖出 ${usd}，欧元 ${eur}。比较 Vietcombank、BIDV、Techcombank、Eximbank 牌价，查看 7 天至 1 年走势并换算 20 多种外币。`;
+      if (isEn) return `USD to VND today ${todayLabel}: Vietcombank buys at ${buy} and sells at ${usd}, EUR ${eur}. Compare Vietcombank, BIDV, Techcombank and Eximbank, see 7-day to 1-year charts and convert 20+ currencies.`;
+      return `Tỷ giá USD hôm nay ${todayLabel}: Vietcombank mua ${buy}, bán ${usd}; Euro ${eur}. So sánh tỷ giá Vietcombank, BIDV, Techcombank, Eximbank, biểu đồ 7 ngày đến 1 năm, quy đổi hơn 20 ngoại tệ.`;
     }
     if (activeType !== 'gold') return specDesc;
     const sell = formatThousands(goldFaqInput.sjcSell, lang);
@@ -266,6 +331,8 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
       ? `${specTitle}: ${tx({ vi: 'SJC, nhẫn 9999, PNJ, thế giới', en: 'SJC, 9999 rings, PNJ, world gold', zh: 'SJC、9999 金戒指、PNJ、国际金价' })} | VNEconomics`
       : activeType === 'crypto'
         ? `${specTitle}: ${tx({ vi: 'BTC, ETH, USDT/VND, top 100', en: 'BTC, ETH, USDT/VND, top 100', zh: 'BTC、ETH、USDT/越南盾、前100' })} | VNEconomics`
+        : activeType === 'forex'
+          ? `${specTitle}: ${tx({ vi: 'USD, Euro, Yên, so sánh ngân hàng', en: 'USD, EUR, JPY, bank comparison', zh: '美元、欧元、日元、银行比较' })} | VNEconomics`
         : isEn ? `${specTitle} | VNEconomics Market Data` : `${specTitle} | Dữ liệu Thị trường VNEconomics`,
     description: goldSeoDesc,
     canonicalPath: location.pathname,
@@ -372,14 +439,6 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
     }
   };
 
-  // Live FX Converter calculation
-  const fxConverted = useMemo(() => {
-    const rates = bundle.forex.crossUsd || { USD: 1, VND: bundle.forex.usdVnd };
-    const fromRate = fxFrom === 'USD' ? 1 : rates[fxFrom] || (fxFrom === 'VND' ? bundle.forex.usdVnd : 1);
-    const toRate = fxTo === 'USD' ? 1 : rates[fxTo] || (fxTo === 'VND' ? bundle.forex.usdVnd : 1);
-    if (!fromRate || !toRate) return 0;
-    return (fxAmount / fromRate) * toRate;
-  }, [bundle.forex, fxAmount, fxFrom, fxTo]);
 
   const fngLatest = bundle.crypto.fearAndGreed?.[0];
 
@@ -554,95 +613,8 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
             />
           )}
 
-          {/* 4. FOREX & CONVERTER */}
-          {activeType === 'forex' && (
-            <div className="space-y-6">
-              <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-4">
-                <h2 className="font-bold text-sm flex items-center gap-2">
-                  <ArrowRightLeft className="w-4 h-4 text-editorial-teal" />
-                  {tx({ vi: "Máy tính Quy đổi Ngoại tệ Tức thì (Tỷ giá thực tế)", en: "Instant Multi-Currency Converter (Live Rates)", zh: "即时多币种换算器（实时汇率）" })}
-                </h2>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end text-xs">
-                  <div>
-                    <label className="font-semibold block mb-1">{tx({ vi: "Số tiền", en: "Amount", zh: "金额" })}</label>
-                    <input
-                      type="number"
-                      min={0}
-                      value={fxAmount}
-                      onChange={(e) => setFxAmount(Math.max(0, Number(e.target.value) || 0))}
-                      className="w-full px-3 py-2.5 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950 tabular-nums font-semibold"
-                    />
-                  </div>
-                  <div>
-                    <label className="font-semibold block mb-1">{tx({ vi: "Từ đồng tiền", en: "From Currency", zh: "原币种" })}</label>
-                    <select
-                      value={fxFrom}
-                      onChange={(e) => setFxFrom(e.target.value)}
-                      className="w-full px-3 py-2.5 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950 font-semibold"
-                    >
-                      {['USD', 'VND', 'EUR', 'GBP', 'JPY', 'SGD', 'AUD', 'CNY', 'KRW'].map((c) => (
-                        <option key={c} value={c}>{c}</option>
-                      ))}
-                    </select>
-                  </div>
-                  <div>
-                    <label className="font-semibold block mb-1">{tx({ vi: "Sang đồng tiền", en: "To Currency", zh: "目标币种" })}</label>
-                    <select
-                      value={fxTo}
-                      onChange={(e) => setFxTo(e.target.value)}
-                      className="w-full px-3 py-2.5 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950 font-semibold"
-                    >
-                      {['VND', 'USD', 'EUR', 'GBP', 'JPY', 'SGD', 'AUD', 'CNY', 'KRW'].map((c) => (
-                        <option key={c} value={c}>{c}</option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-                <div className="p-4 rounded-xl bg-editorial-teal/10 border border-editorial-teal/30 flex items-center justify-between flex-wrap gap-2">
-                  <span className="text-xs text-ink-600 dark:text-ink-300">
-                    {fxAmount.toLocaleString('en-US')} {fxFrom} =
-                  </span>
-                  <span className="text-2xl font-bold text-editorial-teal dark:text-emerald-300 tabular-nums">
-                    {fxConverted.toLocaleString(tx({ vi: "vi-VN", en: "en-US", zh: "zh-CN" }), { maximumFractionDigits: fxTo === 'VND' ? 0 : 4 })} {fxTo}
-                  </span>
-                </div>
-              </div>
-
-              <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-3">
-                <div className="flex items-center justify-between flex-wrap gap-2">
-                  <h2 className="font-bold text-sm flex items-center gap-2">
-                    <DollarSign className="w-4 h-4 text-editorial-teal" />
-                    {tx({ vi: "Bảng Tỷ giá Niêm yết Chính thức Vietcombank", en: "Vietcombank Official Exchange Rates", zh: "Vietcombank 官方挂牌汇率" })}
-                  </h2>
-                  <span className="text-[11px] text-ink-500">{bundle.forex.vcbDate}</span>
-                </div>
-                <div className="overflow-x-auto">
-                  <table className="w-full text-xs text-left">
-                    <thead>
-                      <tr className="border-b border-paper-200 dark:border-ink-800 text-ink-500">
-                        <th className="py-2">{tx({ vi: "Mã NT", en: "Code", zh: "代码" })}</th>
-                        <th className="py-2">{tx({ vi: "Tên ngoại tệ", en: "Currency", zh: "货币" })}</th>
-                        <th className="py-2 text-right">{tx({ vi: "Mua tiền mặt", en: "Buy Cash", zh: "现钞买入" })}</th>
-                        <th className="py-2 text-right">{tx({ vi: "Mua CK", en: "Buy Transfer", zh: "现汇买入" })}</th>
-                        <th className="py-2 text-right">{tx({ vi: "Bán ra", en: "Sell", zh: "卖出" })}</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-paper-200 dark:divide-ink-800 tabular-nums">
-                      {bundle.forex.vcbRates.slice(0, 14).map((r) => (
-                        <tr key={r.code}>
-                          <td className="py-2 font-bold text-[#146EBE]">{r.code}</td>
-                          <td className="py-2 text-ink-600 dark:text-ink-300">{r.name}</td>
-                          <td className="py-2 text-right">{r.buyCash > 0 ? r.buyCash.toLocaleString('en-US') : '—'}</td>
-                          <td className="py-2 text-right">{r.buyTransfer > 0 ? r.buyTransfer.toLocaleString('en-US') : '—'}</td>
-                          <td className="py-2 text-right font-semibold">{r.sell > 0 ? r.sell.toLocaleString('en-US') : '—'}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            </div>
-          )}
+          {/* 4. FOREX: bank comparison, Vietcombank history chart, converter, full table, FAQ */}
+          {activeType === 'forex' && <FxRateSection bundle={bundle} banksData={fxBanks} lang={lang} faq={fxFaq} />}
 
           {/* 5. INTEREST RATES */}
           {activeType === 'interest_rate' && (() => {
