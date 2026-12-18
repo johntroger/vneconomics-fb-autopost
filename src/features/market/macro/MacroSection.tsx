@@ -574,7 +574,17 @@ export const MacroSection: React.FC<Props> = ({ lang, faq, commodities, fuel, ma
             </table>
           </div>
         ) : (
-          <p className="text-xs text-ink-500">{tx({ vi: 'Đang tải bảng giá Petrolimex...', en: 'Loading the Petrolimex price list...', zh: '正在加载 Petrolimex 价格表...' })}</p>
+          <p className="text-xs text-ink-500">
+            {fuel
+              ? tx({ vi: 'Tạm thời chưa lấy được bảng giá từ Petrolimex. Xem giá chính thức tại', en: 'The Petrolimex price list is temporarily unavailable. See the official prices at', zh: '暂时无法获取 Petrolimex 价格表。官方价格见' })
+              : tx({ vi: 'Đang tải bảng giá Petrolimex...', en: 'Loading the Petrolimex price list...', zh: '正在加载 Petrolimex 价格表...' })}
+            {fuel && (
+              <>
+                {' '}
+                <a href="https://www.petrolimex.com.vn/" target="_blank" rel="noopener noreferrer" className="text-violet-600 dark:text-violet-300 underline">petrolimex.com.vn</a>
+              </>
+            )}
+          </p>
         )}
         {fuelPick && fuelHist.length >= 2 && (
           <PriceLineChart points={fuelHist} range="1y" lang={lang} color={ACCENT} decimals={0} unitLabel={tx({ vi: 'đ/lít', en: 'VND/l', zh: '越南盾/升' })} />
