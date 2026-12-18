@@ -71,16 +71,20 @@ export const StockSimOrderForm: React.FC<Props> = ({ lang, quote, band, phase, t
   const [qtyStr, setQtyStr] = useState('10');
   const [lotId, setLotId] = useState<string>('');
 
-  // New ticker: start from its last price
+  // New ticker: start from its last price, and follow the price until the user edits it
+  const [priceTouched, setPriceTouched] = useState(false);
   useEffect(() => {
-    setPriceStr(String(roundToTick(quote.p > 0 ? quote.p : quote.r, ex)));
+    setPriceTouched(false);
     setLotId('');
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [quote.s]);
+  useEffect(() => {
+    if (!priceTouched) setPriceStr(String(roundToTick(last, ex)));
+  }, [last, ex, priceTouched, quote.s]);
 
   useEffect(() => {
     if (!picked) return;
     setType('LO');
+    setPriceTouched(true);
     setPriceStr(String(picked.price));
   }, [picked]);
 
@@ -116,7 +120,10 @@ export const StockSimOrderForm: React.FC<Props> = ({ lang, quote, band, phase, t
   const lotCost = previewOrder('buy', ROUND_LOT, last).net;
 
   const setQty = (v: number) => setQtyStr(String(Math.max(0, Math.floor(v))));
-  const step = (dir: 1 | -1) => setPriceStr(String(stepTick(price > 0 ? price : last, ex, dir)));
+  const step = (dir: 1 | -1) => {
+    setPriceTouched(true);
+    setPriceStr(String(stepTick(price > 0 ? price : last, ex, dir)));
+  };
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     onSubmit({ side, type, qty, price: type === 'LO' ? price : undefined, positionId: side === 'sell' ? activeLot?.id : undefined });
@@ -187,15 +194,27 @@ export const StockSimOrderForm: React.FC<Props> = ({ lang, quote, band, phase, t
                 step="any"
                 inputMode="decimal"
                 value={priceStr}
-                onChange={(e) => setPriceStr(e.target.value)}
+                onChange={(e) => {
+                  setPriceTouched(true);
+                  setPriceStr(e.target.value);
+                }}
                 className="flex-1 min-w-0 px-3 py-2 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950 tabular-nums font-bold text-center"
               />
               <button type="button" onClick={() => step(1)} aria-label="+" className="px-2.5 rounded-lg border border-paper-300 dark:border-ink-700"><Plus className="w-3.5 h-3.5" /></button>
             </div>
             <div className="grid grid-cols-3 gap-1 mt-1.5 text-[10px] font-bold tabular-nums">
-              <button type="button" onClick={() => setPriceStr(String(band.ceil))} className="py-1 rounded bg-fuchsia-500/10 text-fuchsia-700 dark:text-fuchsia-300">{tx({ vi: 'Trần', en: 'Ceil', zh: '涨停' })} {fmtPrice(band.ceil, lang)}</button>
-              <button type="button" onClick={() => setPriceStr(String(band.ref))} className="py-1 rounded bg-amber-500/10 text-amber-700 dark:text-amber-300">TC {fmtPrice(band.ref, lang)}</button>
-              <button type="button" onClick={() => setPriceStr(String(band.floor))} className="py-1 rounded bg-cyan-500/10 text-cyan-700 dark:text-cyan-300">{tx({ vi: 'Sàn', en: 'Floor', zh: '跌停' })} {fmtPrice(band.floor, lang)}</button>
+              <button type="button" onClick={() => {
+                setPriceTouched(true);
+                setPriceStr(String(band.ceil));
+              }} className="py-1 rounded bg-fuchsia-500/10 text-fuchsia-700 dark:text-fuchsia-300">{tx({ vi: 'Trần', en: 'Ceil', zh: '涨停' })} {fmtPrice(band.ceil, lang)}</button>
+              <button type="button" onClick={() => {
+                setPriceTouched(true);
+                setPriceStr(String(band.ref));
+              }} className="py-1 rounded bg-amber-500/10 text-amber-700 dark:text-amber-300">TC {fmtPrice(band.ref, lang)}</button>
+              <button type="button" onClick={() => {
+                setPriceTouched(true);
+                setPriceStr(String(band.floor));
+              }} className="py-1 rounded bg-cyan-500/10 text-cyan-700 dark:text-cyan-300">{tx({ vi: 'Sàn', en: 'Floor', zh: '跌停' })} {fmtPrice(band.floor, lang)}</button>
             </div>
           </div>
         )}
