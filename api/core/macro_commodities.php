@@ -121,7 +121,7 @@ const VNE_BROWSER_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/53
 function vnePetrolimexVariants(): array {
     $url = vnePetrolimexUrl();
     $www = str_replace('https://portals.petrolimex.com.vn/', 'https://www.petrolimex.com.vn/', $url);
-    return [['portals', $url, false], ['www', $www, false], ['www_ipv4', $www, true], ['portals_ipv4', $url, true]];
+    return [['portals', $url, false], ['www', $www, true]];
 }
 
 /** Petrolimex API, with the headers a browser on petrolimex.com.vn sends; first variant that answers. */
@@ -168,13 +168,14 @@ function vneParseWorldBank(?string $raw): array {
 
 /** Live reachability of every upstream (for ?feed=source_check). */
 function vneMacroSourceCheck(): array {
-    $cached = vneCacheGet('market_source_check_v2', 600, 'market');
+    $cached = vneCacheGet('market_source_check_v3', 600, 'market');
     if (is_array($cached)) return $cached;
     $checks = [
         'yahoo' => fn() => vneMacroHttp(vneYahooChartUrl('BZ=F', '5d', '1d'), 10),
         'imf' => fn() => vneMacroHttp('https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH/VNM', 12),
         'worldbank' => fn() => vneMacroHttp(vneWorldBankUrl('SP.POP.TOTL'), 8),
         'worldbank_ipv4' => fn() => vneMacroHttp(vneWorldBankUrl('SP.POP.TOTL'), 8, [], null, true),
+        'webgia_fuel' => fn() => vneMacroHttp(VNE_WEBGIA_FUEL_URL, 10, ['Accept: text/html'], VNE_BROWSER_UA),
     ];
     $out = ['checkedAt' => gmdate('c'), 'sources' => []];
     vneFetchPetrolimex($tried);
@@ -183,7 +184,7 @@ function vneMacroSourceCheck(): array {
         $r = $fn();
         $out['sources'][$k] = ['ok' => $r['body'] !== null, 'code' => $r['code'], 'ms' => $r['ms'], 'bytes' => strlen((string)$r['body']), 'err' => substr($r['err'], 0, 120)];
     }
-    vneCacheSet('market_source_check_v2', $out, 'market', 600);
+    vneCacheSet('market_source_check_v3', $out, 'market', 600);
     return $out;
 }
 
@@ -334,6 +335,63 @@ function vnePetrolimexUrl(): string {
     return 'https://portals.petrolimex.com.vn/~apis/portals/cms.item/search?x-request=' . rtrim(base64_encode(json_encode($req)), '=');
 }
 
+/** Stable product id from a Vietnamese fuel name, the same for Petrolimex and webgia.com. */
+function vneFuelId(string $name): string {
+    $n = mb_strtolower($name, 'UTF-8');
+    if (str_contains($n, 'hỏa') || str_contains($n, 'kerosene')) return 'kerosene';
+    if (str_contains($n, 'mazut') || preg_match('/\bfo\b/u', $n)) return 'mazut-' . (preg_match('/(\d+(?:[,.]\d+)?)\s*s/u', $n, $m) ? str_replace([',', '.'], '', $m[1]) : 'x');
+    if (preg_match('/\bdo\b|diesel/u', $n)) {
+        if (str_contains($n, '0,001') || str_contains($n, '0.001')) return 'do-0001s';
+        if (str_contains($n, '0,05') || str_contains($n, '0.05')) return 'do-005s';
+        return 'do';
+    }
+    if (str_contains($n, '92')) return 'ron92';
+    if (str_contains($n, '95')) {
+        if (preg_match('/iii|mức\s*3/u', $n)) return 'ron95-iii';
+        if (preg_match('/-v\b|mức\s*5|\bv\b/u', $n)) return 'ron95-v';
+        return 'ron95';
+    }
+    $slug = trim(preg_replace('/[^a-z0-9]+/', '-', iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $n) ?: ''), '-');
+    return $slug !== '' ? $slug : 'fuel-' . substr(md5($n), 0, 6);
+}
+
+const VNE_FUEL_EN = [
+    'ron95-v' => 'RON 95 gasoline (Euro 5)',
+    'ron95-iii' => 'RON 95 gasoline (Euro 3)',
+    'ron95' => 'RON 95 gasoline',
+    'ron92' => 'E5 RON 92 gasoline',
+    'do-0001s' => 'Diesel 0.001S (Euro 5)',
+    'do-005s' => 'Diesel 0.05S (Euro 2)',
+    'do' => 'Diesel',
+    'kerosene' => 'Kerosene 2-K',
+];
+
+const VNE_WEBGIA_FUEL_URL = 'https://webgia.com/gia-xang-dau/petrolimex/';
+
+/** Pure: webgia.com Petrolimex page → same shape as vneParsePetrolimex (fallback when Petrolimex refuses the server). */
+function vneParseWebgiaFuel(?string $html): ?array {
+    if ($html === null || $html === '') return null;
+    if (!preg_match('#<table[^>]*>\s*<thead>.*?Vùng 1.*?</thead>\s*<tbody>(.*?)</tbody>#su', $html, $tb)) return null;
+    preg_match_all('#<tr>\s*<th>(.*?)</th>\s*<td[^>]*>([\d.,]+)</td>\s*<td[^>]*>([\d.,]+)</td>#su', $tb[1], $rows, PREG_SET_ORDER);
+    $items = [];
+    foreach ($rows as $i => $r) {
+        $name = trim(html_entity_decode(strip_tags($r[1]), ENT_QUOTES, 'UTF-8'));
+        $z1 = (int)str_replace(['.', ','], '', $r[2]);
+        $z2 = (int)str_replace(['.', ','], '', $r[3]);
+        if ($name === '' || $z1 < 5000 || $z1 > 100000) continue;
+        $id = vneFuelId($name);
+        $items[] = ['id' => $id, 'name' => $name, 'nameEn' => VNE_FUEL_EN[$id] ?? ('Fuel product ' . ($i + 1)), 'zone1' => $z1, 'zone2' => $z2, 'order' => $i, 'modifiedAt' => ''];
+    }
+    if (count($items) < 3) return null;
+    $at = '';
+    if (preg_match('#cập nhật (?:mới nhất )?(?:vào )?lúc\s*(\d{1,2}):(\d{2})(?::(\d{2}))?\s+(\d{1,2})/(\d{1,2})/(\d{4})#iu', $html, $m)) {
+        $at = sprintf('%04d-%02d-%02dT%02d:%02d:%02d+07:00', $m[6], $m[5], $m[4], $m[1], $m[2], (int)($m[3] ?? 0));
+    }
+    foreach ($items as &$it) $it['modifiedAt'] = $at;
+    unset($it);
+    return ['items' => $items, 'effectiveAt' => $at];
+}
+
 /** Pure: Petrolimex JSON → sorted product list. */
 function vneParsePetrolimex(?string $raw): ?array {
     if ($raw === null) return null;
@@ -349,9 +407,9 @@ function vneParsePetrolimex(?string $raw): ?array {
         $mod = (string)($o['LastModified'] ?? '');
         if ($mod > $latest) $latest = $mod;
         $items[] = [
-            'id' => (string)($o['Alias'] ?? $title),
+            'id' => vneFuelId($title),
             'name' => $title,
-            'nameEn' => trim((string)($o['EnglishTitle'] ?? $title)),
+            'nameEn' => VNE_FUEL_EN[vneFuelId($title)] ?? trim((string)($o['EnglishTitle'] ?? $title)),
             'zone1' => (int)round($z1),
             'zone2' => (int)round((float)($o['Zone2Price'] ?? 0)),
             'order' => (int)($o['DIsplayOrder'] ?? 99),
@@ -385,9 +443,17 @@ function vneGetFuelPrices(bool $allowNetwork = true): array {
     if ($allowNetwork && !is_array($recentFail)) {
         $resp = vneFetchPetrolimex();
         $parsed = vneParsePetrolimex($resp['body']);
+        $via = 'Petrolimex';
+        $viaUrl = 'https://www.petrolimex.com.vn/';
+        if ($parsed === null) {
+            $alt = vneMacroHttp(VNE_WEBGIA_FUEL_URL, 10, ['Accept: text/html', 'Accept-Language: vi-VN,vi;q=0.9'], VNE_BROWSER_UA);
+            $parsed = vneParseWebgiaFuel($alt['body']);
+            if ($parsed !== null) { $via = 'Petrolimex (qua webgia.com)'; $viaUrl = VNE_WEBGIA_FUEL_URL; }
+            else $resp['err'] .= ' | webgia: ' . $alt['err'];
+        }
         if ($parsed !== null) {
             $hist = vneRecordFuelHistory($parsed['items'], $parsed['effectiveAt']);
-            $out = $parsed + ['history' => $hist, 'live' => true, 'updatedAt' => gmdate('c'), 'source' => 'Petrolimex', 'sourceUrl' => 'https://www.petrolimex.com.vn/'];
+            $out = $parsed + ['history' => $hist, 'live' => true, 'updatedAt' => gmdate('c'), 'source' => $via, 'sourceUrl' => $viaUrl];
             vneCacheSet('market_fuel_v1', $out, 'market', VNE_FUEL_TTL);
             vneCacheSet('market_fuel_last_good', $out, 'market', VNE_FUEL_LAST_GOOD_TTL);
             return $out;
