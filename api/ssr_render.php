@@ -489,26 +489,103 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
         ];
 
         if ($baseCleanPath === '/thi-truong/') {
-            $title = 'Tổng quan Thị trường Đa Tài sản Realtime | Dữ liệu Thị trường VNEconomics';
-            $desc = 'Trung tâm dữ liệu thị trường realtime của VNEconomics: tổng hợp tiêu điểm Giá Vàng SJC, Crypto WebSocket, Tỷ giá Vietcombank, Chứng khoán VN30, Lãi suất 30+ ngân hàng, Vĩ mô World Bank và On-chain DeFi.';
+            // Trang Tổng quan: bảng điện 8 thị trường cho bot (chỉ đọc cache, không gọi mạng khi SSR)
+            $todayVn = (new DateTimeImmutable('now', new DateTimeZone('Asia/Ho_Chi_Minh')))->format('d/m/Y');
+            [$sepT, $sepD] = $isEn || $isZh ? [',', '.'] : ['.', ','];
+            $escO = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
+            $fmtO = static fn($v, int $d = 0): string => number_format((float)$v, $d, $sepD, $sepT);
+            $pctO = static fn($v): string => $v === null ? '' : (((float)$v > 0 ? '+' : ((float)$v < 0 ? '−' : '')) . number_format(abs((float)$v), 2, $sepD, $sepT) . '%');
+            $L = static fn(string $vi, string $en, string $zh): string => $isZh ? $zh : ($isEn ? $en : $vi);
+            $ovRows = [];
+            $ovVni = null;
+            $ovSjc = null;
+            $ovBtc = null;
+            $ovUsd = null;
+            $ovBest12 = 0.0;
+            try {
+                $sb = vneGetStockBoard(false);
+                foreach ((is_array($sb['indices'] ?? null) ? $sb['indices'] : []) as $si) {
+                    if (($si['symbol'] ?? '') === 'VNINDEX' && (float)($si['value'] ?? 0) > 0) $ovVni = $si;
+                }
+                if ($ovVni) $ovRows[] = ['VN-Index', $fmtO($ovVni['value'], 2) . ' ' . $L('điểm', 'pts', '点'), $pctO($ovVni['pct'] ?? null), '/gia-chung-khoan/'];
+                $domestic = vneGetDomesticGoldBrands(false);
+                $ovSjc = vneFindGoldItem(is_array($domestic['brands'] ?? null) ? $domestic['brands'] : [], 'sjc', 'bar');
+                if ($ovSjc) $ovRows[] = [$L('Vàng miếng SJC (mua / bán)', 'SJC gold bar (buy / sell)', 'SJC 金条（买入/卖出）'), $fmtO($ovSjc['buyVnd'] / 1e6, 1) . ' / ' . $fmtO($ovSjc['sellVnd'] / 1e6, 1) . ' ' . $L('triệu đồng/lượng', 'million VND/tael', '百万越南盾/两'), '', '/gia-vang/'];
+                $cmk = vneGetCryptoMarkets(false);
+                foreach ((is_array($cmk['coins'] ?? null) ? $cmk['coins'] : []) as $cc) {
+                    if (($cc['id'] ?? '') === 'bitcoin') $ovBtc = $cc;
+                }
+                if ($ovBtc && (float)($ovBtc['price'] ?? 0) > 0) $ovRows[] = ['Bitcoin', '$' . $fmtO($ovBtc['price'], 0), $pctO($ovBtc['ch24h'] ?? null), '/gia-crypto/'];
+                $fxO = vneGetFxBanks(false);
+                foreach ((is_array($fxO['banks'] ?? null) ? $fxO['banks'] : []) as $fb) {
+                    if (($fb['id'] ?? '') === 'vcb' && !empty($fb['rates']['USD']['sell'])) $ovUsd = $fb['rates']['USD'];
+                }
+                if ($ovUsd) $ovRows[] = [$L('USD Vietcombank (mua / bán)', 'USD at Vietcombank (buy / sell)', 'Vietcombank 美元（买入/卖出）'), $fmtO($ovUsd['buyTransfer'] ?? 0) . ' / ' . $fmtO($ovUsd['sell']) . ' ' . $L('đồng', 'VND', '越南盾'), '', '/ty-gia-ngoai-te/'];
+                $rfO = vneGetBankRatesFeed(false);
+                $ovBestBank = '';
+                foreach ((is_array($rfO['banks'] ?? null) ? $rfO['banks'] : []) as $rb) {
+                    $v = max((float)($rb['m12'] ?? 0), (float)($rb['online']['m12'] ?? 0));
+                    if ($v > $ovBest12) { $ovBest12 = $v; $ovBestBank = (string)($rb['bank'] ?? ''); }
+                }
+                if ($ovBest12 > 0) $ovRows[] = [$L('Lãi tiết kiệm 12 tháng cao nhất', 'Best 12-month deposit rate', '12 个月存款最高利率'), $fmtO($ovBest12, 2) . '%' . ($ovBestBank !== '' ? ' (' . $ovBestBank . ')' : ''), '', '/lai-suat-ngan-hang/'];
+                $cmO = vneGetCommodities(false);
+                foreach ((is_array($cmO['items'] ?? null) ? $cmO['items'] : []) as $ci) {
+                    if (($ci['symbol'] ?? '') === 'GC=F') $ovRows[] = [$L('Vàng thế giới', 'World gold', '国际黄金'), '$' . $fmtO($ci['price'], 1) . $L('/ounce', '/oz', '/盎司'), $pctO($ci['ch1d'] ?? null), '/thi-truong/vi-mo-hang-hoa/'];
+                    if (($ci['symbol'] ?? '') === 'BZ=F') $ovRows[] = [$L('Dầu Brent', 'Brent crude', '布伦特原油'), '$' . $fmtO($ci['price'], 2) . $L('/thùng', '/bbl', '/桶'), $pctO($ci['ch1d'] ?? null), '/thi-truong/vi-mo-hang-hoa/'];
+                }
+                $fuO = vneGetFuelPrices(false);
+                foreach ((is_array($fuO['items'] ?? null) ? $fuO['items'] : []) as $fi) {
+                    if (preg_match('/95-V/i', (string)($fi['name'] ?? '')) && (float)($fi['zone1'] ?? 0) > 0) {
+                        $ovRows[] = [$L('Xăng RON 95-V', 'RON 95-V petrol', 'RON 95-V 汽油'), $fmtO($fi['zone1']) . ' ' . $L('đồng/lít', 'VND/litre', '越南盾/升'), '', '/thi-truong/vi-mo-hang-hoa/'];
+                        break;
+                    }
+                }
+                $dOv = vneGetDefiOverview(false);
+                if ((float)($dOv['totalTvl'] ?? 0) > 0) $ovRows[] = [$L('Tổng giá trị khóa DeFi', 'DeFi total value locked', 'DeFi 总锁仓量'), '$' . $fmtO($dOv['totalTvl'] / 1e9, 1) . 'B', $pctO($dOv['ch1d'] ?? null), '/thi-truong/defi-onchain/'];
+            } catch (Throwable $e) {
+                // Bot vẫn nhận phần mô tả và danh sách chuyên trang khi cache lỗi
+            }
+            $h1 = $L('Thị trường hôm nay ', 'Markets Today ', '今日市场 ') . $todayVn;
+            $title = $h1 . $L(': VN-Index, giá vàng, Bitcoin, tỷ giá, lãi suất | VNEconomics', ': VN-Index, gold, Bitcoin, FX, deposit rates | VNEconomics', '：VN-Index、金价、比特币、汇率、利率 | VNEconomics');
+            $parts = [];
+            if ($ovVni) $parts[] = 'VN-Index ' . $fmtO($ovVni['value'], 2) . ' (' . $pctO($ovVni['pct'] ?? 0) . ')';
+            if ($ovSjc) $parts[] = $L('vàng SJC ', 'SJC gold ', 'SJC 金价 ') . $fmtO($ovSjc['sellVnd'] / 1e6, 1) . $L(' triệu đồng/lượng', 'M VND/tael', ' 百万越南盾/两');
+            if ($ovBtc && (float)($ovBtc['price'] ?? 0) > 0) $parts[] = 'Bitcoin $' . $fmtO($ovBtc['price'], 0);
+            if ($ovUsd) $parts[] = 'USD ' . $fmtO($ovUsd['sell']) . $L(' đồng', ' VND', ' 越南盾');
+            if ($ovBest12 > 0) $parts[] = $L('lãi 12 tháng cao nhất ', 'best 12-month deposit ', '12 个月存款最高 ') . $fmtO($ovBest12, 2) . '%';
+            $tail = $L(
+                'Chứng khoán, vàng, crypto, tỷ giá, lãi suất, hàng hóa và DeFi trên một trang, kèm bảng so sánh hiệu suất các kênh đầu tư.',
+                'Stocks, gold, crypto, exchange rates, deposit rates, commodities and DeFi on one page, with a cross-asset performance table.',
+                '股票、黄金、加密货币、汇率、存款利率、大宗商品与 DeFi 一页看全，并附各类资产收益对比。'
+            );
+            $desc = $parts
+                ? $L('Thị trường hôm nay ' . $todayVn . ': ', 'Markets today ' . $todayVn . ': ', $todayVn . ' 市场概况：') . implode($isZh ? '，' : ', ', $parts) . ($isZh ? '。' : '. ') . $tail
+                : $tail;
             $listItems = [];
             $linksHtml = '';
             $pos = 1;
             foreach ($marketSubpages as $subPath => $meta) {
-                $subUrl = $baseUrl . $subPath;
+                $subUrl = $baseUrl . $localePrefix . $subPath;
                 $listItems[] = [
                     '@type' => 'ListItem',
                     'position' => $pos++,
                     'name' => $meta['name'],
-                    'url' => $subUrl,
+                    'url' => $baseUrl . $subPath,
                 ];
-                $linksHtml .= '<li><a href="' . htmlspecialchars($subUrl, ENT_QUOTES, 'UTF-8') . '">'
-                    . htmlspecialchars($meta['name'], ENT_QUOTES, 'UTF-8') . '</a> — '
-                    . htmlspecialchars($meta['desc'], ENT_QUOTES, 'UTF-8') . '</li>';
+                $linksHtml .= '<li><a href="' . $escO($subUrl) . '">' . $escO($meta['name']) . '</a> — ' . $escO($meta['desc']) . '</li>';
             }
-            $bodyHtml = '<section><h1>' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . '</h1>'
-                . '<p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p>'
-                . '<h2>7 Chuyên trang Dữ liệu Thị trường Chuyên sâu</h2><ul>' . $linksHtml . '</ul></section>';
+            $rowsHtml = '';
+            foreach ($ovRows as [$label, $value, $change, $path]) {
+                $rowsHtml .= '<tr><td><a href="' . $escO($baseUrl . $localePrefix . $path) . '">' . $escO($label) . '</a></td><td>' . $escO($value) . '</td><td>' . $escO($change) . '</td></tr>';
+            }
+            $tableHtml = $rowsHtml !== ''
+                ? '<table><caption>' . $escO($L('Bảng điện thị trường ', 'Market board ', '市场速览 ') . $todayVn) . '</caption><thead><tr><th>'
+                    . $escO($L('Chỉ số', 'Indicator', '指标')) . '</th><th>' . $escO($L('Giá trị', 'Value', '数值')) . '</th><th>' . $escO($L('Thay đổi', 'Change', '涨跌')) . '</th></tr></thead><tbody>' . $rowsHtml . '</tbody></table>'
+                : '';
+            $bodyHtml = '<section><h1>' . $escO($h1) . '</h1>'
+                . '<p>' . $escO($desc) . '</p>'
+                . $tableHtml
+                . '<h2>' . $escO($L('7 chuyên trang dữ liệu thị trường', 'Seven market data pages', '七个市场数据专页')) . '</h2><ul>' . $linksHtml . '</ul></section>';
             $schemas[] = [
                 '@context' => 'https://schema.org',
                 '@type' => 'CollectionPage',
@@ -524,10 +601,12 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             $schemas[] = [
                 '@context' => 'https://schema.org',
                 '@type' => 'Dataset',
-                'name' => 'VNEconomics Cross-Asset Realtime Market Hub',
+                'name' => $h1,
                 'description' => $desc,
                 'creator' => ['@type' => 'Organization', 'name' => 'VNEconomics'],
                 'url' => $canonical,
+                'isAccessibleForFree' => true,
+                'temporalCoverage' => $todayVn,
             ];
         } elseif ($baseCleanPath === '/gia-vang/') {
             // Trang Giá vàng: bảng giá SJC/PNJ thật cho bot (chỉ đọc cache, không gọi mạng khi SSR)
