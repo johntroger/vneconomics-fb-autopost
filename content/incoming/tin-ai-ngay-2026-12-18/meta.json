@@ -1,0 +1,267 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-ai-ngay-2026-12-18",
+  "pillar_slug": "tin-tri-tue-nhan-tao",
+  "published_at": "2026-12-18T08:53:16+07:00",
+  "reading_minutes": 4,
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-18",
+    "period_range": {
+      "from": "2026-12-18",
+      "to": "2026-12-18"
+    },
+    "focus_tags": [
+      "mo-hinh-nen-tang",
+      "ai-ma-nguon-mo-nghien-cuu",
+      "ai-agent-tu-dong-hoa"
+    ],
+    "kpi_strip": [
+      {
+        "value": "40",
+        "label": {
+          "vi": "Điểm Flash trên Artificial Analysis",
+          "en": "Flash score on Artificial Analysis",
+          "zh": "Flash综合评测得分"
+        },
+        "trend": "neutral"
+      },
+      {
+        "value": "36",
+        "label": {
+          "vi": "Điểm Nano trên Artificial Analysis",
+          "en": "Nano score on Artificial Analysis",
+          "zh": "Nano综合评测得分"
+        },
+        "trend": "neutral"
+      },
+      {
+        "value": "$0.105",
+        "label": {
+          "vi": "Nano mỗi triệu token đầu vào mới",
+          "en": "Nano per million standard input tokens",
+          "zh": "Nano每百万标准输入词元价格"
+        },
+        "trend": "neutral"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "gia-api-mistral-5",
+      "type": "grouped_bar",
+      "title": {
+        "vi": "Giá API của Mistral 5 Nano và Flash",
+        "en": "Mistral 5 Nano and Flash API pricing",
+        "zh": "Mistral 5 Nano与Flash的API单价"
+      },
+      "subtitle": {
+        "vi": "Đơn giá ở giai đoạn xem trước, công bố ngày 17/12/2026",
+        "en": "Preview prices announced December 17, 2026",
+        "zh": "2026年12月17日公布的预览期单价"
+      },
+      "unit": {
+        "vi": "USD mỗi triệu token",
+        "en": "USD per million tokens",
+        "zh": "美元每百万词元"
+      },
+      "source": {
+        "vi": "Mistral AI, công bố Mistral 5 ngày 17/12/2026",
+        "en": "Mistral AI, Mistral 5 announcement, December 17, 2026",
+        "zh": "Mistral AI于2026年12月17日发布的Mistral 5公告"
+      },
+      "as_of": "2026-12-17",
+      "x_labels": {
+        "vi": [
+          "Đầu vào mới",
+          "Đầu vào lưu đệm",
+          "Đầu ra"
+        ],
+        "en": [
+          "Standard input",
+          "Cached input",
+          "Output"
+        ],
+        "zh": [
+          "标准输入",
+          "缓存输入",
+          "输出词元"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Mistral 5 Nano",
+            "en": "Mistral 5 Nano",
+            "zh": "Nano模型"
+          },
+          "values": [
+            0.105,
+            0.0125,
+            0.3
+          ]
+        },
+        {
+          "name": {
+            "vi": "Mistral 5 Flash",
+            "en": "Mistral 5 Flash",
+            "zh": "Flash模型"
+          },
+          "values": [
+            0.21,
+            0.025,
+            0.6
+          ]
+        }
+      ]
+    }
+  ],
+  "title": {
+    "vi": "Bản tin AI 18/12/2026: Mistral ra mắt Nano và Flash, GitHub đồng bộ cấu hình Copilot",
+    "en": "AI News December 18, 2026: Mistral Previews Nano and Flash, GitHub Syncs Copilot Settings",
+    "zh": "2026年12月18日AI晨报：Mistral推出Nano与Flash，GitHub同步Copilot配置"
+  },
+  "excerpt": {
+    "vi": "Mistral 5 Nano có đơn giá API bằng một nửa Flash trong giai đoạn xem trước. GitHub cho phép đồng bộ cấu hình Copilot giữa các phiên trên đám mây.",
+    "en": "Mistral 5 Nano costs half as much as Flash per API token. GitHub lets users sync Copilot settings across cloud sessions.",
+    "zh": "预览期间，Mistral 5 Nano的API单价为Flash的一半。GitHub允许用户跨云端会话同步Copilot配置。"
+  },
+  "tldr": {
+    "vi": "Flash đạt 40 điểm và Nano đạt 36 điểm theo Artificial Analysis ở mức suy luận cao nhất. Mistral công bố trọng số cho cả hai mô hình theo giấy phép riêng.",
+    "en": "At maximum reasoning effort, Flash scored 40 and Nano 36 in Artificial Analysis tests. Mistral released both models’ weights under its own licence.",
+    "zh": "在最高推理强度下，Flash和Nano在Artificial Analysis评测中分别获得40分和36分。Mistral以自有许可证公开两款模型的权重。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Bản tin AI 18/12/2026: So sánh giá Mistral 5 Nano và Flash",
+      "en": "AI News December 18, 2026: Mistral 5 Pricing",
+      "zh": "2026年12月18日AI晨报：Mistral 5两款模型的定价"
+    },
+    "description": {
+      "vi": "Mistral 5 Nano có đơn giá API bằng một nửa Flash trong giai đoạn xem trước. GitHub cho phép đồng bộ cấu hình Copilot giữa các phiên trên đám mây.",
+      "en": "Mistral 5 Nano costs half as much as Flash per API token. GitHub lets users sync Copilot settings across cloud sessions.",
+      "zh": "预览期间，Mistral 5 Nano的API单价为Flash的一半。GitHub允许用户跨云端会话同步Copilot配置。"
+    }
+  },
+  "featured_image": {
+    "file": "tin-ai-ngay-2026-12-18-mistral-nano-flash.webp",
+    "alt": {
+      "vi": "Hai bộ xử lý với các cụm điểm sáng nối nhau trên nền xanh đậm.",
+      "en": "Two processors with clusters of illuminated nodes on a dark blue background.",
+      "zh": "深蓝背景上，两枚处理器由发光节点相连。"
+    },
+    "caption": {
+      "vi": "Minh họa hai mô hình Mistral 5 của VNEconomics.",
+      "en": "VNEconomics illustration for the two Mistral 5 models.",
+      "zh": "VNEconomics绘制的两款Mistral 5模型示意图。"
+    }
+  },
+  "images": [],
+  "citations": {
+    "vi": [
+      {
+        "publisher": "Mistral AI",
+        "title": "Mistral giới thiệu Mistral 5 Nano và Flash",
+        "url": "https://mistral.ai/news/mistral-5/",
+        "accessed_at": "2026-12-18",
+        "published_at": "2026-12-17"
+      },
+      {
+        "publisher": "Artificial Analysis",
+        "title": "So sánh Mistral 5 Flash và Nano",
+        "url": "https://artificialanalysis.ai/models/comparisons/mistral-5-0-flash-vs-mistral-5-0-nano",
+        "accessed_at": "2026-12-18"
+      },
+      {
+        "publisher": "GitHub",
+        "title": "Đồng bộ cấu hình Copilot trên đám mây",
+        "url": "https://blog.github.com/changelog/2026-12-17-sync-your-copilot-customizations-to-the-cloud-with-dotfiles/",
+        "accessed_at": "2026-12-18",
+        "published_at": "2026-12-17"
+      }
+    ],
+    "en": [
+      {
+        "publisher": "Mistral AI",
+        "title": "Mistral 5. Nano and Flash",
+        "url": "https://mistral.ai/news/mistral-5/",
+        "accessed_at": "2026-12-18",
+        "published_at": "2026-12-17"
+      },
+      {
+        "publisher": "Artificial Analysis",
+        "title": "Mistral 5 Flash vs Mistral 5 Nano",
+        "url": "https://artificialanalysis.ai/models/comparisons/mistral-5-0-flash-vs-mistral-5-0-nano",
+        "accessed_at": "2026-12-18"
+      },
+      {
+        "publisher": "GitHub",
+        "title": "Customize GitHub Copilot in the cloud with dotfiles",
+        "url": "https://blog.github.com/changelog/2026-12-17-sync-your-copilot-customizations-to-the-cloud-with-dotfiles/",
+        "accessed_at": "2026-12-18",
+        "published_at": "2026-12-17"
+      }
+    ],
+    "zh": [
+      {
+        "publisher": "Mistral AI",
+        "title": "Mistral发布Nano与Flash",
+        "url": "https://mistral.ai/news/mistral-5/",
+        "accessed_at": "2026-12-18",
+        "published_at": "2026-12-17"
+      },
+      {
+        "publisher": "Artificial Analysis",
+        "title": "Flash与Nano模型对比",
+        "url": "https://artificialanalysis.ai/models/comparisons/mistral-5-0-flash-vs-mistral-5-0-nano",
+        "accessed_at": "2026-12-18"
+      },
+      {
+        "publisher": "GitHub",
+        "title": "云端Copilot配置同步",
+        "url": "https://blog.github.com/changelog/2026-12-17-sync-your-copilot-customizations-to-the-cloud-with-dotfiles/",
+        "accessed_at": "2026-12-18",
+        "published_at": "2026-12-17"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Theo bảng giá xem trước, mỗi triệu token đầu ra của Nano có giá bao nhiêu?",
+      "options": [
+        "0,105 USD",
+        "0,30 USD",
+        "0,60 USD",
+        "0,025 USD"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mistral công bố giá 0,30 USD cho Nano và 0,60 USD cho Flash mỗi triệu token đầu ra.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "At preview prices, what does Nano charge per million output tokens?",
+      "options": [
+        "$0.105 per million",
+        "$0.30 per million",
+        "$0.60 per million",
+        "$0.025 per million"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mistral lists output at $0.30 per million tokens for Nano and $0.60 for Flash.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "预览期间，Nano每百万输出词元收费多少？",
+      "options": [
+        "0.105美元",
+        "0.30美元",
+        "0.60美元",
+        "0.025美元"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mistral公布的每百万输出词元价格为Nano 0.30美元、Flash 0.60美元。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

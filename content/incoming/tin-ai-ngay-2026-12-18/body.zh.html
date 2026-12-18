@@ -1,0 +1,13 @@
+<p><strong>Mistral AI推出Mistral 5 Nano和Flash的预览版。这两款开放权重模型由该公司与英伟达及Nemotron联盟联合开发。Flash在Artificial Analysis指数上获得40分，比Nano高4分；Nano的API输入和输出单价均为Flash的一半。GitHub也开始支持在云端会话中同步Copilot个人配置。</strong></p>
+<p>上述消息均于12月17日公布。本期12月18日晨报的信息截至越南时间上午8时48分。</p>
+<h2>Mistral推出两款开放权重模型的预览版</h2>
+<p>据<a href="https://mistral.ai/news/mistral-5/">Mistral AI发布公告</a>，Nano共有950亿参数，每处理一个词元约激活70亿参数。Flash共有4220亿参数，其中约240亿在处理每个词元时激活。两款模型均采用混合专家架构，每次仅调用一部分网络。</p>
+<p>对自行部署的企业而言，总参数量与激活参数量之间的差异值得关注。激活参数量说明单步处理使用多少网络参数。选择服务器时还要考虑存放模型权重和会话数据所需的内存。两款模型的上下文窗口均为最多100万个词元。</p>
+<p>Mistral以基于MIT许可证修改的自有许可证公开权重。部分商业用途附有额外条件，计划提供模型托管服务的团队需要在部署前查阅条款。</p>
+<h2>Nano的API单价为Flash的一半</h2>
+<p>预览期间，Nano每百万标准输入词元收费0.105美元，每百万输出词元收费0.30美元。Flash对应的单价为0.21美元和0.60美元。缓存输入单独计费，Nano和Flash每百万词元分别为0.0125美元和0.025美元。</p>
+<figure data-vne-chart="gia-api-mistral-5"></figure>
+<p>在<a href="https://artificialanalysis.ai/models/comparisons/mistral-5-0-flash-vs-mistral-5-0-nano">Artificial Analysis的对比</a>中，两款模型均使用最高推理强度。Flash在综合多项评测的Intelligence Index中获得40分，Nano获得36分。完成实际任务的成本还取决于词元用量，以及得到合格结果前是否需要反复尝试。单价和得分为选择模型提供了两个参考。</p>
+<h2>GitHub支持跨会话同步Copilot配置</h2>
+<p>据<a href="https://blog.github.com/changelog/2026-12-17-sync-your-copilot-customizations-to-the-cloud-with-dotfiles/">GitHub发布日志</a>，开发者可以通过个人配置仓库，将自定义指令、技能和智能体带入云端Copilot。用户启用同步后，Copilot会读取所选仓库的.copilot目录。</p>
+<p>这些设置可用于由不同客户端启动的会话，包括GitHub网页端和移动端。例如，开发者从电脑切换到手机后，可以继续使用原先的文档编写指令，减少重复设置。</p>
