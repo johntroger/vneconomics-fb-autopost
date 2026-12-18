@@ -36,9 +36,9 @@ function getVneConfig(): array {
                 }
                 $loaded['schedule_slots'] = [
                     '08:00' => [
-                        'source_site'      => 'vneconomics',
-                        'exclude_category' => 'tin-kinh-te-viet-nam',
-                        'label'            => '08:00 Sáng (VNEconomics)'
+                        'source_site'     => 'vneconomics',
+                        'filter_category' => 'tin-tai-san-so',
+                        'label'           => '08:00 Sáng (Tin Tài sản số)'
                     ],
                     '10:00' => [
                         'source_site'     => 'vneconomics',
@@ -46,12 +46,13 @@ function getVneConfig(): array {
                         'label'           => '10:00 Sáng (Tin Kinh tế Việt Nam)'
                     ],
                     '13:00' => [
-                        'source_site' => 'marketing2student',
-                        'label'       => '13:00 Chiều (Marketing2Student)'
+                        'source_site'     => 'vneconomics',
+                        'filter_category' => 'tin-tri-tue-nhan-tao',
+                        'label'           => '13:00 Chiều (Tin Trí tuệ nhân tạo)'
                     ],
                     '20:00' => [
                         'source_site' => 'store_vneconomics',
-                        'label'       => '20:00 Tối (VNEconomics Store)'
+                        'label'       => '20:00 Tối (Kho Tài nguyên Store)'
                     ]
                 ];
                 $cachedConfig = $loaded;

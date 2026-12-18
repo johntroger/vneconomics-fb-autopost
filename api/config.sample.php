@@ -91,12 +91,12 @@ return [
         ]
     ],
     // Lịch đăng cố định 4 khung giờ/ngày (Asia/Ho_Chi_Minh):
-    // 08:00 vneconomics.com | 10:00 Tin Kinh tế VN | 13:00 marketing2student.com | 20:00 store.vneconomics.com
+    // 08:00 Tin Tài sản số | 10:00 Tin Kinh tế VN | 13:00 Tin Trí tuệ nhân tạo | 20:00 Kho Tài nguyên Store
     'schedule_slots' => [
         '08:00' => [
-            'source_site'      => 'vneconomics',
-            'exclude_category' => 'tin-kinh-te-viet-nam',
-            'label'            => '08:00 Sáng (VNEconomics)'
+            'source_site'     => 'vneconomics',
+            'filter_category' => 'tin-tai-san-so',
+            'label'           => '08:00 Sáng (Tin Tài sản số)'
         ],
         '10:00' => [
             'source_site'     => 'vneconomics',
@@ -104,12 +104,13 @@ return [
             'label'           => '10:00 Sáng (Tin Kinh tế Việt Nam)'
         ],
         '13:00' => [
-            'source_site' => 'marketing2student',
-            'label'       => '13:00 Chiều (Marketing2Student)'
+            'source_site'     => 'vneconomics',
+            'filter_category' => 'tin-tri-tue-nhan-tao',
+            'label'           => '13:00 Chiều (Tin Trí tuệ nhân tạo)'
         ],
         '20:00' => [
             'source_site' => 'store_vneconomics',
-            'label'       => '20:00 Tối (VNEconomics Store)'
+            'label'       => '20:00 Tối (Kho Tài nguyên Store)'
         ]
     ]
 ];

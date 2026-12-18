@@ -42,6 +42,12 @@ function resolveCategoryBadge(string $sourceSite, string $categorySlug, string $
         return '🇻🇳 [TIN KINH TẾ VIỆT NAM]';
     }
     if ($slug === 'tin-tai-san-so') {
+        return '🪙 [TIN TÀI SẢN SỐ]';
+    }
+    if ($slug === 'tin-tri-tue-nhan-tao') {
+        return '🤖 [TIN TRÍ TUỆ NHÂN TẠO]';
+    }
+    if ($slug === 'tin-tai-san-so') {
         return '🪙 [BẢN TIN TÀI SẢN SỐ]';
     }
     if ($slug === 'tin-tri-tue-nhan-tao') {

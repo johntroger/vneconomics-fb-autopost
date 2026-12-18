@@ -294,7 +294,12 @@ function fetchVneApiArticles(string $baseUrl, int $perPage = 30): array {
                         }
                     }
                     $contentParts = array_filter([$tldr, $excerpt, $seoDesc, !empty($kpiLines) ? "Chỉ số nổi bật:\n" . implode("\n", $kpiLines) : '']);
-                    $catLabel = ($pillarSlug === 'tin-kinh-te-viet-nam') ? 'Tin Kinh tế Việt Nam' : ucwords(str_replace('-', ' ', $pillarSlug));
+                    $catLabelsMap = [
+                        'tin-kinh-te-viet-nam' => 'Tin Kinh tế Việt Nam',
+                        'tin-tai-san-so'       => 'Tin Tài sản số',
+                        'tin-tri-tue-nhan-tao' => 'Tin Trí tuệ nhân tạo',
+                    ];
+                    $catLabel = $catLabelsMap[$pillarSlug] ?? ucwords(str_replace('-', ' ', $pillarSlug));
 
                     $seenSlugs[$slug] = true;
                     $articles[] = [
