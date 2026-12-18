@@ -17,7 +17,9 @@ import {
   subscribeBinanceRealtime,
   type MarketBundle,
 } from './marketFeedService.ts';
-import { MarketOverviewShowcase } from './MarketOverviewShowcase.tsx';
+import { MarketOverviewSection } from './overview/MarketOverviewSection.tsx';
+import { buildOverviewFaq } from './overview/overviewContent.ts';
+import { EMPTY_SNAPSHOT, overviewSeoDescription, type OverviewSnapshot } from './overview/overviewModel.ts';
 import { MarketSidebarWidgets } from './MarketSidebarWidgets.tsx';
 import { getLanguage, tx } from '../../core/i18n/i18nService.ts';
 import { GoldPriceSection } from './gold/GoldPriceSection.tsx';
@@ -25,7 +27,7 @@ import { buildGoldFaq } from './gold/goldContent.ts';
 import { findBoardItem, formatThousands, pct, vnTodayLabel, worldVndPerTael } from './gold/goldModel.ts';
 import { CryptoPriceSection } from './crypto/CryptoPriceSection.tsx';
 import { buildCryptoFaq } from './crypto/cryptoContent.ts';
-import { getCachedCryptoMarkets } from './crypto/cryptoMarketsService.ts';
+import { fetchCryptoMarkets, getCachedCryptoMarkets } from './crypto/cryptoMarketsService.ts';
 import { formatUsdPrice as formatCoinUsd, vnTimeLabel, type CryptoMarkets } from './crypto/cryptoModel.ts';
 import { FxRateSection, vcbBankFromBundle } from './fx/FxRateSection.tsx';
 import { buildFxFaq } from './fx/fxContent.ts';
@@ -97,8 +99,10 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
   const activeSpec = MARKET_MENU_ITEMS.find((m) => m.type === activeType) || MARKET_MENU_ITEMS[0];
   const [bundle, setBundle] = useState<MarketBundle>(() => getCachedMarketBundle());
   const todayLabel = vnTodayLabel();
-  const baseTitle = lang === 'zh' ? activeSpec.titleZh : isEn ? activeSpec.titleEn : activeSpec.titleVi;
-  const specTitle = activeType === 'defi' || activeType === 'macro' || activeType === 'gold' || activeType === 'crypto' || activeType === 'stock' || activeType === 'interest_rate' || activeType === 'forex' ? `${baseTitle} ${todayLabel}` : baseTitle;
+  const baseTitle = activeType === 'overview'
+    ? tx({ vi: 'Thị trường hôm nay', en: 'Markets Today', zh: '今日市场' })
+    : lang === 'zh' ? activeSpec.titleZh : isEn ? activeSpec.titleEn : activeSpec.titleVi;
+  const specTitle = activeType === 'overview' || activeType === 'defi' || activeType === 'macro' || activeType === 'gold' || activeType === 'crypto' || activeType === 'stock' || activeType === 'interest_rate' || activeType === 'forex' ? `${baseTitle} ${todayLabel}` : baseTitle;
   const specDesc = lang === 'zh' ? activeSpec.descZh : isEn ? activeSpec.descEn : activeSpec.descVi;
 
   // Live gold figures shared by the FAQ (visible + JSON-LD) and the SEO description
@@ -152,7 +156,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
   // Live FX figures shared by the FAQ (visible + JSON-LD) and the SEO description
   const [fxBanks, setFxBanks] = useState<FxBanksData | null>(() => getCachedFxBanks());
   useEffect(() => {
-    if (activeType !== 'forex') return;
+    if (activeType !== 'forex' && activeType !== 'overview') return;
     let alive = true;
     void fetchFxBanks().then((d) => {
       if (alive && d) setFxBanks(d);
@@ -196,7 +200,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
     }
   };
   useEffect(() => {
-    if (activeType !== 'stock') return;
+    if (activeType !== 'stock' && activeType !== 'overview') return;
     void loadStockBoard(false);
     // Poll every 30 seconds while the exchange is trading
     const id = window.setInterval(() => {
@@ -228,7 +232,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
   // Interest rates: SBV policy/interbank feed + live FAQ figures (visible + JSON-LD) and SEO description
   const [sbvRates, setSbvRates] = useState<SbvRates | null>(() => getCachedSbvRates());
   useEffect(() => {
-    if (activeType !== 'interest_rate') return;
+    if (activeType !== 'interest_rate' && activeType !== 'overview') return;
     let alive = true;
     void fetchSbvRates().then((d) => {
       if (alive && d) setSbvRates(d);
@@ -279,7 +283,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
     }
   };
   useEffect(() => {
-    if (activeType !== 'macro') return;
+    if (activeType !== 'macro' && activeType !== 'overview') return;
     let alive = true;
     void loadCommodities(false);
     void fetchFuel().then((d) => {
@@ -351,7 +355,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
     }
   };
   useEffect(() => {
-    if (activeType !== 'defi') return;
+    if (activeType !== 'defi' && activeType !== 'overview') return;
     void loadDefi(false);
     // Gas and Bitcoin fees move fast; DefiLlama figures are cached for 10–45 minutes
     const id = window.setInterval(() => {
@@ -404,6 +408,85 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [defiOverview, defiStable, defiActivity, defiYields, onchainNet, defiBankRate12, defiUsdVnd, todayLabel, Math.floor(Date.now() / 60000)]);
   const defiFaq = useMemo(() => buildDefiFaq(lang, defiFaqInput), [lang, defiFaqInput]);
+  // Overview (/thi-truong/): the crypto top-100 feed is normally loaded by CryptoPriceSection
+  useEffect(() => {
+    if (activeType !== 'overview') return;
+    let alive = true;
+    void fetchCryptoMarkets().then((d) => {
+      if (alive && d) setCryptoMarkets(d);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [activeType]);
+  // One snapshot of every market for the overview board, brief, FAQ and SEO description
+  const overviewSnapshot = useMemo<OverviewSnapshot>(() => {
+    const g = goldFaqInput;
+    const c = cryptoFaqInput;
+    const f = fxFaqInput;
+    const st = stockFaqInput;
+    const r = ratesFaqInput;
+    const m = macroFaqInput;
+    const d = defiFaqInput;
+    const ethCoin = cryptoMarkets?.coins.find((x) => x.id === 'ethereum');
+    const goldWorldUsd = m.goldUsd || g.xauUsd || 0;
+    const cpi = m.cpiThisYear !== null && m.cpiThisYear !== undefined ? m.cpiThisYear : r.cpi || null;
+    return {
+      ...EMPTY_SNAPSHOT,
+      vnIndex: st.vnIndex,
+      vnIndexChange: st.vnIndexChange,
+      vnIndexPct: st.vnIndexPct,
+      vn30: st.vn30,
+      hnx: st.hnx,
+      up: st.up || 0,
+      down: st.down || 0,
+      flat: st.flat || 0,
+      hoseValueMn: st.hoseValueMn,
+      foreignNetMn: st.foreignNetMn,
+      stockLive: Boolean(stockBoard && !stockBoard.stale),
+      sjcBuy: g.domesticLive ? g.sjcBuy : 0,
+      sjcSell: g.domesticLive ? g.sjcSell : 0,
+      ringSell: g.domesticLive ? g.ringSell : 0,
+      goldWorldUsd,
+      goldWorldVnd: g.worldVnd || 0,
+      goldPremium: g.domesticLive ? g.premium : 0,
+      goldPremiumPct: g.domesticLive ? g.premiumPct : 0,
+      goldLive: g.domesticLive,
+      btcUsd: c.btcUsd,
+      btcCh24h: c.btcCh24h,
+      ethUsd: c.ethUsd,
+      ethCh24h: bundle.crypto.tickers.ETHUSDT?.changePercent24h ?? ethCoin?.ch24h ?? 0,
+      cryptoCap: c.totalMarketCapUsd,
+      fearGreed: bundle.crypto.fearAndGreed?.[0]?.value ?? 0,
+      usdtSell: c.usdtSell,
+      usdSell: f.usdSell,
+      usdBuy: f.usdBuyTransfer,
+      usdMarket: f.worldUsd,
+      usdMarketPrev: fxBanks?.market?.prevClose || 0,
+      bestUsdSellBank: f.bankCount > 1 ? f.bestSellBank : '',
+      best12: Math.max(r.best12Rate, r.best12OnlineRate || 0),
+      best12Bank: r.best12OnlineRate > r.best12Rate ? r.best12OnlineBank : r.best12Bank,
+      avg12: r.avg12,
+      big4Avg12: r.big4Avg12,
+      bankCount: r.bankCount,
+      interbankOn: r.interbankOn,
+      refinancing: r.refinancing,
+      cpi: typeof cpi === 'number' && cpi > 0 ? cpi : null,
+      brentUsd: m.brentUsd,
+      brentCh1d: m.brentCh1d,
+      ron95: m.ron95,
+      e5: m.e5,
+      fuelEffective: m.fuelEffective,
+      gdpThisYear: m.gdpThisYear,
+      thisYear: m.thisYear,
+      defiTvl: d.totalTvl,
+      defiCh1d: d.ch1d,
+      stableTotal: d.stableTotal,
+      dexVol24h: d.dexVol24h,
+      stableApy: defiYields?.stableMedianApy ?? d.stableAvgApy,
+    };
+  }, [goldFaqInput, cryptoFaqInput, fxFaqInput, stockFaqInput, ratesFaqInput, macroFaqInput, defiFaqInput, cryptoMarkets, bundle.crypto, stockBoard, fxBanks, defiYields]);
+  const overviewFaq = useMemo(() => buildOverviewFaq(lang, overviewSnapshot, todayLabel), [lang, overviewSnapshot, todayLabel]);
   const [cryptoExtraTicker, setCryptoExtraTicker] = useState<{ symbol: string; price: number; ch: number } | null>(null);
 
   const [refreshing, setRefreshing] = useState(false);
@@ -598,11 +681,28 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
     const subItems = MARKET_MENU_ITEMS.filter((m) => m.type !== 'overview').map((m, idx) => ({
       '@type': 'ListItem',
       position: idx + 1,
-      name: isEn ? m.titleEn : m.titleVi,
+      name: lang === 'zh' ? m.titleZh : isEn ? m.titleEn : m.titleVi,
       url: `https://vneconomics.com${m.path}`,
     }));
     return [
-      datasetSchema,
+      { ...datasetSchema, isAccessibleForFree: true, temporalCoverage: todayLabel },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: overviewFaq.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'VNEconomics', item: 'https://vneconomics.com/' },
+          { '@type': 'ListItem', position: 2, name: tx({ vi: 'Thị trường', en: 'Markets', zh: '市场' }), item: 'https://vneconomics.com/thi-truong/' },
+        ],
+      },
       {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
@@ -616,9 +716,10 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
         },
       },
     ];
-  }, [activeType, activeSpec.path, isEn, specDesc, specTitle, goldFaq, cryptoFaq, fxFaq, stockFaq, ratesFaq, macroFaq, defiFaq, todayLabel, baseTitle]);
+  }, [activeType, activeSpec.path, isEn, lang, specDesc, specTitle, goldFaq, cryptoFaq, fxFaq, stockFaq, ratesFaq, macroFaq, defiFaq, overviewFaq, todayLabel, baseTitle]);
 
   const goldSeoDesc = (() => {
+    if (activeType === 'overview') return overviewSeoDescription(overviewSnapshot, lang, todayLabel, specDesc);
     if (activeType === 'crypto') {
       const d = cryptoFaqInput;
       if (!d.btcUsd) return specDesc;
@@ -706,6 +807,8 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
           ? `${specTitle}: ${tx({ vi: 'TVL, stablecoin, DEX, lợi suất, phí gas', en: 'TVL, stablecoins, DEX, yields, gas', zh: 'TVL、稳定币、DEX、收益率、Gas' })} | VNEconomics`
         : activeType === 'interest_rate'
           ? `${specTitle}: ${tx({ vi: `tiết kiệm 1–36 tháng, so sánh ${bundle.rates.banks.length} ngân hàng`, en: `1–36 month deposits, ${bundle.rates.banks.length} banks compared`, zh: `1–36 个月存款，${bundle.rates.banks.length} 家银行比较` })} | VNEconomics`
+        : activeType === 'overview'
+          ? `${specTitle}: ${tx({ vi: 'VN-Index, giá vàng, Bitcoin, tỷ giá, lãi suất', en: 'VN-Index, gold, Bitcoin, FX, deposit rates', zh: 'VN-Index、金价、比特币、汇率、利率' })} | VNEconomics`
         : isEn ? `${specTitle} | VNEconomics Market Data` : `${specTitle} | Dữ liệu Thị trường VNEconomics`,
     description: goldSeoDesc,
     canonicalPath: location.pathname,
@@ -844,13 +947,26 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
             BTC: <strong>{formatUsd(bundle.crypto.tickers.BTCUSDT?.price || 0, 0)}</strong>
           </span>
           <span>
-            ADA: <strong>{formatUsd(bundle.crypto.tickers.ADAUSDT?.price || 0, 4)}</strong>
+            ETH: <strong>{formatUsd(bundle.crypto.tickers.ETHUSDT?.price || 0, 0)}</strong>
           </span>
+          {stockFaqInput.vnIndex > 0 && (
+            <span>
+              VN-Index: <strong>{stockFaqInput.vnIndex.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong>{' '}
+              <span className={stockFaqInput.vnIndexPct >= 0 ? 'text-emerald-300' : 'text-rose-300'}>
+                {stockFaqInput.vnIndexPct >= 0 ? '+' : ''}{stockFaqInput.vnIndexPct.toFixed(2)}%
+              </span>
+            </span>
+          )}
           <span>
             XAU: <strong>{formatUsd(bundle.gold.xauUsd || 0, 2)}</strong>
           </span>
+          {goldFaqInput.domesticLive && goldFaqInput.sjcSell > 0 && (
+            <span>
+              SJC: <strong>{(goldFaqInput.sjcSell / 1e6).toLocaleString('en-US', { maximumFractionDigits: 1 })}M</strong>
+            </span>
+          )}
           <span>
-            USD/VND: <strong>{Math.round(bundle.forex.usdVnd || 25450).toLocaleString('en-US')}</strong>
+            USD/VND: <strong>{Math.round(fxFaqInput.usdSell || bundle.forex.usdVnd || 25450).toLocaleString('en-US')}</strong>
           </span>
           {fngLatest && (
             <span>
@@ -885,7 +1001,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
                 </Link>
               )}
               <span className="text-xs font-semibold uppercase tracking-wider text-editorial-teal">
-                Dataset Schema • {activeSpec.sourceLabel}
+                {tx({ vi: "Nguồn", en: "Sources", zh: "来源" })}: {activeSpec.sourceLabel}
               </span>
             </div>
             <h1 className="font-serif text-2xl sm:text-3xl font-bold text-ink-950 dark:text-paper-50">
@@ -964,7 +1080,25 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
 
       {/* 1. OVERVIEW HUB (Full-width Asymmetric Bento Showcase of All 7 Subpages + CTAs) */}
       {activeType === 'overview' ? (
-        <MarketOverviewShowcase bundle={bundle} wsLive={wsLive} isEn={isEn} />
+        <MarketOverviewSection
+          lang={lang}
+          todayLabel={todayLabel}
+          snapshot={overviewSnapshot}
+          faq={overviewFaq}
+          bundle={bundle}
+          wsLive={wsLive}
+          stockBoard={stockBoard}
+          cryptoMarkets={cryptoMarkets}
+          fxBanks={fxBanks}
+          sbvRates={sbvRates}
+          commodities={commodities}
+          fuel={fuel}
+          macroVn={macroVn}
+          defiOverview={defiOverview}
+          defiStable={defiStable}
+          defiActivity={defiActivity}
+          onchainNet={onchainNet}
+        />
       ) : (
         /* Main Content Grid for Dedicated Subpages */
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
