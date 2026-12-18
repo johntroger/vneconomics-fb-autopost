@@ -36,7 +36,11 @@ function vneRatesNow(): DateTimeImmutable {
     return new DateTimeImmutable('now', new DateTimeZone('Asia/Ho_Chi_Minh'));
 }
 
+/** Lỗi lần tải gần nhất (mã curl / HTTP), để chẩn đoán khi nguồn không trả dữ liệu. */
+$GLOBALS['vneRatesLastError'] = '';
+
 function vneRatesFetch(string $url, int $timeout = 12): ?string {
+    $GLOBALS['vneRatesLastError'] = '';
     if (function_exists('curl_init')) {
         $ch = curl_init($url);
         curl_setopt_array($ch, [
@@ -51,8 +55,12 @@ function vneRatesFetch(string $url, int $timeout = 12): ?string {
         ]);
         $body = curl_exec($ch);
         $code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        $errno = curl_errno($ch);
+        $err = curl_error($ch);
         curl_close($ch);
-        return ($body !== false && $code >= 200 && $code < 400) ? (string)$body : null;
+        if ($body !== false && $code >= 200 && $code < 400) return (string)$body;
+        $GLOBALS['vneRatesLastError'] = $errno ? ('curl ' . $errno . ': ' . mb_substr($err, 0, 120)) : ('http ' . $code);
+        return null;
     }
     $ctx = stream_context_create(['http' => ['timeout' => $timeout, 'header' => "User-Agent: VNEconomics-MarketBot/1.3\r\n"]]);
     $body = @file_get_contents($url, false, $ctx);
@@ -210,9 +218,13 @@ function vneGetBankRatesFeed(bool $allowNetwork = true): array {
     $cached = vneCacheGet('market_rates_tcb_v3', VNE_RATES_TTL, 'market');
     if (is_array($cached) && !empty($cached['banks'])) return $cached;
 
-    if ($allowNetwork) {
+    $recentFail = $allowNetwork ? vneCacheGet('market_rates_tcb_fail', 900, 'market') : null;
+    if ($allowNetwork && !is_array($recentFail)) {
         $html = vneRatesFetch(VNE_RATES_TCB_URL);
         $live = $html !== null ? vneParseTechcombankRates($html) : null;
+        if (!is_array($live) || empty($live['banks'])) {
+            vneCacheSet('market_rates_tcb_fail', ['at' => gmdate('c'), 'error' => $html === null ? (string)$GLOBALS['vneRatesLastError'] : 'parse'], 'market', 900);
+        }
         if (is_array($live) && !empty($live['banks'])) {
             vneCacheSet('market_rates_tcb_v3', $live, 'market', VNE_RATES_TTL);
             vneCacheSet('market_rates_tcb_last_good', $live, 'market', VNE_RATES_LAST_GOOD_TTL);
@@ -353,9 +365,15 @@ function vneGetSbvRates(bool $allowNetwork = true): array {
     $cached = vneCacheGet('market_rates_sbv_v1', VNE_RATES_SBV_TTL, 'market');
     if (is_array($cached) && !empty($cached['policy'])) return $cached;
 
-    if ($allowNetwork) {
+    // Lần thử lỗi gần đây: không gọi lại NHNN trong 30 phút để trang không phải chờ hết thời gian chờ
+    $recentFail = $allowNetwork ? vneCacheGet('market_rates_sbv_fail', 1800, 'market') : null;
+    if ($allowNetwork && !is_array($recentFail)) {
         $html = vneRatesFetch(VNE_RATES_SBV_URL, 10);
         $parsed = $html !== null ? vneParseSbvRates($html) : null;
+        if (!is_array($parsed)) {
+            $recentFail = ['at' => gmdate('c'), 'error' => $html === null ? (string)$GLOBALS['vneRatesLastError'] : 'parse: ' . strlen($html) . ' bytes'];
+            vneCacheSet('market_rates_sbv_fail', $recentFail, 'market', 1800);
+        }
         if (is_array($parsed)) {
             $out = [
                 'updatedAt' => gmdate('c'),
@@ -381,6 +399,7 @@ function vneGetSbvRates(bool $allowNetwork = true): array {
     return [
         'updatedAt' => gmdate('c'),
         'live' => false,
+        'diag' => is_array($recentFail) ? ($recentFail['error'] ?? '') : '',
         'source' => 'Ngân hàng Nhà nước Việt Nam (mức đang áp dụng)',
         'sourceUrl' => 'https://sbv.gov.vn/vi/l%C3%A3i-su%E1%BA%A5t1',
         'policy' => vneSbvPolicyDefaults(),
