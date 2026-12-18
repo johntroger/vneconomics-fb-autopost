@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
   ArrowLeft,
-  Globe2,
   Layers,
   RefreshCw,
   Sparkles,
@@ -39,6 +38,10 @@ import { buildRatesFaq } from './rates/ratesContent.ts';
 import { fetchSbvRates, getCachedSbvRates } from './rates/ratesService.ts';
 import { countAtCap, formatRatePct, onlineBonus, termStats, type SbvRates } from './rates/ratesModel.ts';
 import { buildStockFaq } from './stock/stockContent.ts';
+import { MacroSection } from './macro/MacroSection.tsx';
+import { buildMacroFaq } from './macro/macroContent.ts';
+import { fetchCommodities, fetchFuel, fetchMacroVn, getCachedCommodities, getCachedFuel, getCachedMacroVn } from './macro/macroService.ts';
+import { formatNum as formatMacroNum, formatPct as formatMacroPct, imfSeries, toUsd, valueAt, vnDateTime, type CommoditiesData, type FuelData, type MacroVnData } from './macro/macroModel.ts';
 import { fetchStockBoard, getCachedStockBoard } from './stock/stockService.ts';
 import { breadth as stockBreadth, foreignFlow as stockForeignFlow, formatMoneyMn, formatPct as formatStockPct, formatPoints, formatSigned as formatStockSigned, isLivePhase, sessionPhase, vnClock, type StockBoard } from './stock/stockModel.ts';
 
@@ -76,7 +79,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
   const [bundle, setBundle] = useState<MarketBundle>(() => getCachedMarketBundle());
   const todayLabel = vnTodayLabel();
   const baseTitle = lang === 'zh' ? activeSpec.titleZh : isEn ? activeSpec.titleEn : activeSpec.titleVi;
-  const specTitle = activeType === 'gold' || activeType === 'crypto' || activeType === 'stock' || activeType === 'interest_rate' || activeType === 'forex' ? `${baseTitle} ${todayLabel}` : baseTitle;
+  const specTitle = activeType === 'macro' || activeType === 'gold' || activeType === 'crypto' || activeType === 'stock' || activeType === 'interest_rate' || activeType === 'forex' ? `${baseTitle} ${todayLabel}` : baseTitle;
   const specDesc = lang === 'zh' ? activeSpec.descZh : isEn ? activeSpec.descEn : activeSpec.descVi;
 
   // Live gold figures shared by the FAQ (visible + JSON-LD) and the SEO description
@@ -242,6 +245,66 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
     };
   }, [bundle.rates, bundle.macro, sbvRates, todayLabel]);
   const ratesFaq = useMemo(() => buildRatesFaq(lang, ratesFaqInput), [lang, ratesFaqInput]);
+  // Macro & commodities: world futures, Petrolimex pump prices, IMF/World Bank series
+  const [commodities, setCommodities] = useState<CommoditiesData | null>(() => getCachedCommodities());
+  const [fuel, setFuel] = useState<FuelData | null>(() => getCachedFuel());
+  const [macroVn, setMacroVn] = useState<MacroVnData | null>(() => getCachedMacroVn());
+  const [commRefreshing, setCommRefreshing] = useState(false);
+  const loadCommodities = async (force = false) => {
+    setCommRefreshing(true);
+    try {
+      const d = await fetchCommodities(force);
+      if (d) setCommodities(d);
+    } finally {
+      setCommRefreshing(false);
+    }
+  };
+  useEffect(() => {
+    if (activeType !== 'macro') return;
+    let alive = true;
+    void loadCommodities(false);
+    void fetchFuel().then((d) => {
+      if (alive && d) setFuel(d);
+    });
+    void fetchMacroVn().then((d) => {
+      if (alive && d) setMacroVn(d);
+    });
+    // Futures move all day: refresh every 5 minutes while the tab is visible
+    const id = window.setInterval(() => {
+      if (document.visibilityState === 'visible') void loadCommodities(false);
+    }, 5 * 60_000);
+    return () => {
+      alive = false;
+      window.clearInterval(id);
+    };
+  }, [activeType]);
+  const macroFaqInput = useMemo(() => {
+    const q = (s: string) => commodities?.items.find((i) => i.symbol === s);
+    const brent = q('BZ=F');
+    const fuelItems = fuel?.items || [];
+    const find = (re: RegExp) => fuelItems.find((f) => re.test(f.name))?.zone1 || 0;
+    const cy = macroVn?.currentYear || new Date().getFullYear();
+    const gdp = imfSeries(macroVn, 'NGDP_RPCH');
+    return {
+      brentUsd: brent ? toUsd(brent.price, brent.currency) : 0,
+      brentCh1d: brent?.ch1d ?? null,
+      wtiUsd: q('CL=F')?.price || 0,
+      goldUsd: q('GC=F')?.price || 0,
+      usdVnd: q('USDVND=X')?.price || bundle.forex.usdVnd || 26000,
+      ron95: find(/95-V/i),
+      e5: find(/E5 RON 92/i),
+      diesel: find(/0,001S/i),
+      fuelEffective: fuel?.effectiveAt ? vnDateTime(fuel.effectiveAt) : '',
+      gdpThisYear: valueAt(gdp, cy),
+      gdpNextYear: valueAt(gdp, cy + 1),
+      cpiThisYear: valueAt(imfSeries(macroVn, 'PCPIPCH'), cy),
+      gdpPerCapita: valueAt(imfSeries(macroVn, 'NGDPDPC'), cy),
+      thisYear: cy,
+      weo: macroVn?.weo || '',
+      updatedLabel: (commodities?.updatedAt ? vnDateTime(commodities.updatedAt) : '') || todayLabel,
+    };
+  }, [commodities, fuel, macroVn, bundle.forex.usdVnd, todayLabel]);
+  const macroFaq = useMemo(() => buildMacroFaq(lang, macroFaqInput), [lang, macroFaqInput]);
   const [cryptoExtraTicker, setCryptoExtraTicker] = useState<{ symbol: string; price: number; ch: number } | null>(null);
 
   const [refreshing, setRefreshing] = useState(false);
@@ -362,6 +425,29 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
         },
       ];
     }
+    if (activeType === 'macro') {
+      return [
+        { ...datasetSchema, isAccessibleForFree: true, temporalCoverage: todayLabel },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: macroFaq.map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: { '@type': 'Answer', text: f.a },
+          })),
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'VNEconomics', item: 'https://vneconomics.com/' },
+            { '@type': 'ListItem', position: 2, name: tx({ vi: 'Thị trường', en: 'Markets', zh: '市场' }), item: 'https://vneconomics.com/thi-truong/' },
+            { '@type': 'ListItem', position: 3, name: baseTitle, item: 'https://vneconomics.com/thi-truong/vi-mo-hang-hoa/' },
+          ],
+        },
+      ];
+    }
     if (activeType === 'stock') {
       return [
         datasetSchema,
@@ -409,7 +495,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
         },
       },
     ];
-  }, [activeType, activeSpec.path, isEn, specDesc, specTitle, goldFaq, cryptoFaq, fxFaq, stockFaq, ratesFaq, todayLabel, baseTitle]);
+  }, [activeType, activeSpec.path, isEn, specDesc, specTitle, goldFaq, cryptoFaq, fxFaq, stockFaq, ratesFaq, macroFaq, todayLabel, baseTitle]);
 
   const goldSeoDesc = (() => {
     if (activeType === 'crypto') {
@@ -453,6 +539,18 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
       if (isEn) return `VN-Index today ${todayLabel}: ${vni} points ${ch}, VN30 ${formatPoints(d.vn30, lang)}, HNX ${formatPoints(d.hnx, lang)}${val ? `, HOSE turnover ${val}` : ''}. Live prices for every HOSE and HNX stock, top movers, foreign flows, sector heatmap and 1-day to 5-year charts.`;
       return `VN-Index hôm nay ${todayLabel}: ${vni} điểm ${ch}, VN30 ${formatPoints(d.vn30, lang)}, HNX ${formatPoints(d.hnx, lang)}${val ? `, thanh khoản HOSE ${val} đồng` : ''}. Bảng giá toàn bộ cổ phiếu HOSE, HNX, top tăng giảm, khối ngoại, bản đồ nhiệt ngành, biểu đồ 1 ngày đến 5 năm.`;
     }
+    if (activeType === 'macro') {
+      const d = macroFaqInput;
+      if (!d.brentUsd) return specDesc;
+      const brent = formatMacroNum(d.brentUsd, lang, 2);
+      const ch = d.brentCh1d === null ? '' : ` (${formatMacroPct(d.brentCh1d, lang, 1)})`;
+      const gold = formatMacroNum(d.goldUsd, lang, 0);
+      const ron = d.ron95 ? formatMacroNum(d.ron95, lang, 0) : '';
+      const gdp = d.gdpThisYear === null ? '' : formatMacroNum(d.gdpThisYear, lang, 1);
+      if (lang === 'zh') return `${todayLabel} 布伦特原油 ${brent} 美元/桶${ch}，黄金 ${gold} 美元/盎司${ron ? `，越南 RON 95 汽油 ${ron} 越南盾/升` : ''}${gdp ? `，IMF 预测越南 ${d.thisYear} 年 GDP 增长 ${gdp}%` : ''}。20 种大宗商品行情、越南盾换算、走势图、越南宏观数据与东盟对比。`;
+      if (isEn) return `Commodities ${todayLabel}: Brent $${brent}/bbl${ch}, gold $${gold}/oz${ron ? `, Vietnam RON 95 petrol ${ron} VND/litre` : ''}${gdp ? `, IMF sees Vietnam GDP growth of ${gdp}% in ${d.thisYear}` : ''}. 20 commodity prices in USD and dong, charts, Vietnam macro data and an ASEAN comparison.`;
+      return `Giá hàng hóa hôm nay ${todayLabel}: dầu Brent ${brent} USD/thùng${ch}, vàng ${gold} USD/ounce${ron ? `, xăng RON 95 ${ron} đ/lít` : ''}${gdp ? `, IMF dự báo GDP Việt Nam ${d.thisYear} tăng ${gdp}%` : ''}. Bảng giá 20 hàng hóa quy đổi tiền đồng, biểu đồ, số liệu vĩ mô Việt Nam và so sánh ASEAN.`;
+    }
     if (activeType !== 'gold') return specDesc;
     const sell = formatThousands(goldFaqInput.sjcSell, lang);
     const buy = formatThousands(goldFaqInput.sjcBuy, lang);
@@ -470,6 +568,8 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
           ? `${specTitle}: ${tx({ vi: 'USD, Euro, Yên, so sánh ngân hàng', en: 'USD, EUR, JPY, bank comparison', zh: '美元、欧元、日元、银行比较' })} | VNEconomics`
         : activeType === 'stock'
           ? `${specTitle}: ${tx({ vi: 'VN-Index, VN30, bảng giá cổ phiếu', en: 'VN-Index, VN30, live price board', zh: 'VN-Index、VN30、股票行情表' })} | VNEconomics`
+        : activeType === 'macro'
+          ? `${specTitle}: ${tx({ vi: 'dầu Brent, vàng, cà phê, xăng, GDP, CPI', en: 'Brent, gold, coffee, fuel, GDP, CPI', zh: '布伦特原油、黄金、咖啡、油价、GDP、CPI' })} | VNEconomics`
         : activeType === 'interest_rate'
           ? `${specTitle}: ${tx({ vi: `tiết kiệm 1–36 tháng, so sánh ${bundle.rates.banks.length} ngân hàng`, en: `1–36 month deposits, ${bundle.rates.banks.length} banks compared`, zh: `1–36 个月存款，${bundle.rates.banks.length} 家银行比较` })} | VNEconomics`
         : isEn ? `${specTitle} | VNEconomics Market Data` : `${specTitle} | Dữ liệu Thị trường VNEconomics`,
@@ -780,45 +880,18 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
             />
           )}
 
-          {/* 7. COMMODITIES & VIETNAM MACRO (WORLD BANK) */}
+          {/* 7. COMMODITIES & VIETNAM MACRO: world futures, Petrolimex fuel, GSO + IMF/World Bank, ASEAN, FAQ */}
           {activeType === 'macro' && (
-            <div className="space-y-6">
-              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
-                {[
-                  { key: 'gdpGrowth', labelVi: 'Tăng trưởng GDP Việt Nam', labelEn: 'Vietnam GDP Growth' },
-                  { key: 'cpiInflation', labelVi: 'Lạm phát CPI', labelEn: 'CPI Inflation' },
-                  { key: 'gdpPerCapita', labelVi: 'GDP Bình quân đầu người', labelEn: 'GDP Per Capita' },
-                  { key: 'fdiInflowPctGdp', labelVi: 'Dòng vốn FDI ròng (% GDP)', labelEn: 'Net FDI Inflow (% GDP)' },
-                  { key: 'exportsPctGdp', labelVi: 'Xuất khẩu (% GDP)', labelEn: 'Exports (% of GDP)' },
-                ].map((item) => {
-                  const ind = bundle.macro.indicators[item.key];
-                  return (
-                    <div key={item.key} className="p-5 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-1.5">
-                      <div className="text-xs font-semibold text-ink-500">{isEn ? item.labelEn : item.labelVi}</div>
-                      <div className="text-2xl font-bold tabular-nums text-[#146EBE] dark:text-sky-400">
-                        {ind?.latest ? `${ind.latest.value.toLocaleString('en-US')} ${ind.unit}` : '—'}
-                      </div>
-                      <div className="text-[11px] text-ink-500">
-                        {ind?.latest ? `${tx({ vi: "Năm", en: "Year", zh: "年份" })} ${ind.latest.year} • World Bank` : 'World Bank API'}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-
-              <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-3">
-                <div className="flex items-center gap-2 font-bold text-sm">
-                  <Globe2 className="w-4 h-4 text-purple-600" />
-                  {tx({ vi: "Biểu đồ Giá Dầu thô Brent Quốc tế (UKOIL)", en: "Global Crude Oil Benchmark (Brent / UKOIL)", zh: "全球原油基准 (Brent / UKOIL)" })}
-                </div>
-                <iframe
-                  title="TradingView Brent Crude Chart"
-                  src={`https://s.tradingview.com/widgetembed/?symbol=TVC%3AUKOIL&interval=D&theme=light&style=1&locale=${tx({ vi: "vi_VN", en: "en", zh: "zh" })}`}
-                  className="w-full h-[420px] rounded-xl border border-paper-200 dark:border-ink-800"
-                  loading="lazy"
-                />
-              </div>
-            </div>
+            <MacroSection
+              lang={lang}
+              faq={macroFaq}
+              commodities={commodities}
+              fuel={fuel}
+              macro={macroVn}
+              usdVndFallback={bundle.forex.usdVnd}
+              refreshing={commRefreshing}
+              onRefresh={() => void loadCommodities(true)}
+            />
           )}
 
           {/* 8. GLOBAL ON-CHAIN DEFI (CROSS-CHAIN TVL & PROTOCOLS) */}

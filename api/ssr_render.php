@@ -12,6 +12,7 @@ require_once __DIR__ . '/core/crypto_prices.php';
 require_once __DIR__ . '/core/fx_rates.php';
 require_once __DIR__ . '/core/stock_prices.php';
 require_once __DIR__ . '/core/interest_rates.php';
+require_once __DIR__ . '/core/macro_commodities.php';
 
 $baseUrl = 'https://vneconomics.com';
 $rawRoute = trim((string)($_GET['route'] ?? ''), '/');
@@ -477,8 +478,8 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
                 'desc' => 'So sánh lãi suất tiết kiệm hơn 30 ngân hàng kỳ hạn 1 đến 36 tháng tại quầy và online, xếp hạng theo kỳ hạn, máy tính tiền lãi, lãi suất điều hành và liên ngân hàng của NHNN, mô phỏng vay mua nhà.',
             ],
             '/thi-truong/vi-mo-hang-hoa/' => [
-                'name' => 'Hàng hóa Quốc tế & Vĩ mô Việt Nam (World Bank)',
-                'desc' => 'Số liệu tăng trưởng GDP, lạm phát CPI, GDP bình quân, FDI, Xuất khẩu Việt Nam chuẩn World Bank, biểu đồ Dầu Brent và sức mua thực.',
+                'name' => 'Giá hàng hóa & vĩ mô Việt Nam hôm nay',
+                'desc' => 'Giá dầu Brent, WTI, vàng, đồng, cà phê, gạo và 20 hàng hóa thế giới quy đổi tiền đồng, giá xăng dầu Petrolimex, GDP, CPI, xuất khẩu, FDI mới nhất, dự báo IMF và so sánh ASEAN.',
             ],
             '/thi-truong/defi-onchain/' => [
                 'name' => 'On-chain DeFi Toàn cầu (TVL Đa chuỗi)',
@@ -872,6 +873,90 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
                 'description' => $desc,
                 'creator' => ['@type' => 'Organization', 'name' => 'VNEconomics'],
                 'url' => $baseUrl . $localePrefix . '/lai-suat-ngan-hang/',
+                'isAccessibleForFree' => true,
+                'temporalCoverage' => $todayVn,
+            ];
+        } elseif ($baseCleanPath === '/thi-truong/vi-mo-hang-hoa/') {
+            // Trang Vĩ mô & Hàng hóa: bảng giá hàng hóa, xăng dầu, IMF cho bot (chỉ đọc cache, không gọi mạng khi SSR)
+            $todayVn = (new DateTimeImmutable('now', new DateTimeZone('Asia/Ho_Chi_Minh')))->format('d/m/Y');
+            $cm = vneGetCommodities(false);
+            $fu = vneGetFuelPrices(false);
+            $mv = vneGetMacroVn(false);
+            [$sepT, $sepD] = $isEn || $isZh ? [',', '.'] : ['.', ','];
+            $escM = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
+            $fmtN = static fn($v, $d = 2) => number_format((float)$v, $d, $sepD, $sepT);
+            $fmtP = static fn($v) => $v === null ? '—' : (((float)$v > 0 ? '+' : '') . number_format((float)$v, 2, $sepD, $sepT) . '%');
+            $names = [
+                'BZ=F' => ['Dầu Brent', 'Brent crude', '布伦特原油'], 'CL=F' => ['Dầu WTI', 'WTI crude', 'WTI 原油'],
+                'NG=F' => ['Khí thiên nhiên', 'Natural gas', '天然气'], 'RB=F' => ['Xăng RBOB', 'RBOB gasoline', 'RBOB 汽油'],
+                'HO=F' => ['Dầu diesel', 'Diesel (ULSD)', '柴油'], 'GC=F' => ['Vàng', 'Gold', '黄金'], 'SI=F' => ['Bạc', 'Silver', '白银'],
+                'PL=F' => ['Bạch kim', 'Platinum', '铂金'], 'HG=F' => ['Đồng', 'Copper', '铜'], 'ALI=F' => ['Nhôm', 'Aluminium', '铝'],
+                'HRC=F' => ['Thép cán nóng', 'Hot-rolled steel', '热轧钢'], 'KC=F' => ['Cà phê Arabica', 'Arabica coffee', '阿拉比卡咖啡'],
+                'ZR=F' => ['Gạo thô', 'Rough rice', '糙米'], 'SB=F' => ['Đường thô', 'Raw sugar', '原糖'], 'CT=F' => ['Bông', 'Cotton', '棉花'],
+                'CC=F' => ['Ca cao', 'Cocoa', '可可'], 'ZW=F' => ['Lúa mì', 'Wheat', '小麦'], 'ZC=F' => ['Ngô', 'Corn', '玉米'],
+                'ZS=F' => ['Đậu tương', 'Soybeans', '大豆'], 'HE=F' => ['Heo nạc', 'Lean hogs', '瘦肉猪'],
+                'DX-Y.NYB' => ['Chỉ số USD (DXY)', 'US Dollar Index', '美元指数'], '^TNX' => ['Lợi suất Mỹ 10 năm', 'US 10Y yield', '美国10年期收益率'],
+                'USDVND=X' => ['USD/VND', 'USD/VND', '美元/越南盾'],
+            ];
+            $li = $isZh ? 2 : ($isEn ? 1 : 0);
+            $brent = null; $gold = null;
+            foreach (($cm['items'] ?? []) as $ci) {
+                if ($ci['symbol'] === 'BZ=F') $brent = $ci;
+                if ($ci['symbol'] === 'GC=F') $gold = $ci;
+            }
+            $ron = 0;
+            foreach (($fu['items'] ?? []) as $fi) {
+                if (stripos((string)$fi['name'], '95-V') !== false) $ron = (int)$fi['zone1'];
+            }
+            $cyM = (int)($mv['currentYear'] ?? (int)gmdate('Y'));
+            if ($isZh) {
+                $h1 = '今日大宗商品价格与越南宏观经济 ' . $todayVn;
+                $title = $h1 . '：布伦特原油、黄金、咖啡、油价、GDP、CPI | VNEconomics';
+                $desc = ($brent ? $todayVn . ' 布伦特原油 ' . $fmtN($brent['price']) . ' 美元/桶 (' . $fmtP($brent['ch1d']) . ')' . ($gold ? '，黄金 ' . $fmtN($gold['price'], 0) . ' 美元/盎司' : '') . ($ron ? '，RON 95 汽油 ' . $fmtN($ron, 0) . ' 越南盾/升' : '') . '。' : '')
+                    . '20 种国际大宗商品 (越南盾换算)、Petrolimex 油价、越南统计局最新数据、IMF 预测与东盟对比。';
+                $labels = ['item' => '品种', 'price' => '价格', 'd1' => '1日', 'm1' => '1月', 'y1' => '1年', 'cap' => '国际大宗商品期货', 'fuel' => 'Petrolimex 零售油价 (越南盾/升)', 'z1' => '一区', 'z2' => '二区', 'imf' => 'IMF 越南预测', 'gdp' => 'GDP 增长', 'cpi' => 'CPI 通胀', 'back' => '← 返回市场全景'];
+            } elseif ($isEn) {
+                $h1 = 'Commodity Prices & Vietnam Macro Today ' . $todayVn;
+                $title = $h1 . ': Brent, gold, coffee, fuel, GDP, CPI | VNEconomics';
+                $desc = ($brent ? 'Commodities ' . $todayVn . ': Brent $' . $fmtN($brent['price']) . '/bbl (' . $fmtP($brent['ch1d']) . ')' . ($gold ? ', gold $' . $fmtN($gold['price'], 0) . '/oz' : '') . ($ron ? ', Vietnam RON 95 petrol ' . $fmtN($ron, 0) . ' VND/litre' : '') . '. ' : '')
+                    . '20 world commodities converted to dong, Petrolimex fuel prices, the latest GSO figures, IMF forecasts and an ASEAN comparison.';
+                $labels = ['item' => 'Commodity', 'price' => 'Price', 'd1' => '1D', 'm1' => '1M', 'y1' => '1Y', 'cap' => 'World commodity futures', 'fuel' => 'Petrolimex pump prices (VND/litre)', 'z1' => 'Zone 1', 'z2' => 'Zone 2', 'imf' => 'IMF outlook for Vietnam', 'gdp' => 'GDP growth', 'cpi' => 'CPI inflation', 'back' => '← Back to Market Hub'];
+            } else {
+                $h1 = 'Giá hàng hóa & vĩ mô Việt Nam hôm nay ' . $todayVn;
+                $title = $h1 . ': dầu Brent, vàng, cà phê, xăng, GDP, CPI | VNEconomics';
+                $desc = ($brent ? 'Giá hàng hóa hôm nay ' . $todayVn . ': dầu Brent ' . $fmtN($brent['price']) . ' USD/thùng (' . $fmtP($brent['ch1d']) . ')' . ($gold ? ', vàng ' . $fmtN($gold['price'], 0) . ' USD/ounce' : '') . ($ron ? ', xăng RON 95 ' . $fmtN($ron, 0) . ' đ/lít' : '') . '. ' : '')
+                    . 'Bảng giá 20 hàng hóa thế giới quy đổi tiền đồng, giá xăng dầu Petrolimex, số liệu Cục Thống kê mới nhất, dự báo IMF và so sánh ASEAN.';
+                $labels = ['item' => 'Hàng hóa', 'price' => 'Giá', 'd1' => '1 ngày', 'm1' => '1 tháng', 'y1' => '1 năm', 'cap' => 'Giá hàng hóa thế giới (hợp đồng tương lai)', 'fuel' => 'Giá xăng dầu Petrolimex (đ/lít)', 'z1' => 'Vùng 1', 'z2' => 'Vùng 2', 'imf' => 'Dự báo IMF cho Việt Nam', 'gdp' => 'Tăng trưởng GDP', 'cpi' => 'Lạm phát CPI', 'back' => '← Quay về Tổng quan Thị trường VNEconomics'];
+            }
+            $rowsC = '';
+            foreach (($cm['items'] ?? []) as $ci) {
+                $nm = $names[$ci['symbol']][$li] ?? $ci['symbol'];
+                $px = ($ci['currency'] ?? '') === 'USX' ? $ci['price'] / 100 : $ci['price'];
+                $rowsC .= '<tr><td>' . $escM($nm) . '</td><td>' . $fmtN($px, $px >= 1000 ? 0 : 2) . '</td><td>' . $fmtP($ci['ch1d'] ?? null) . '</td><td>' . $fmtP($ci['ch1m'] ?? null) . '</td><td>' . $fmtP($ci['ch1y'] ?? null) . '</td></tr>';
+            }
+            $rowsF = '';
+            foreach (($fu['items'] ?? []) as $fi) {
+                $rowsF .= '<tr><td>' . $escM($isEn || $isZh ? $fi['nameEn'] : $fi['name']) . '</td><td>' . $fmtN($fi['zone1'], 0) . '</td><td>' . $fmtN($fi['zone2'], 0) . '</td></tr>';
+            }
+            $rowsI = '';
+            foreach ([$cyM - 1, $cyM, $cyM + 1] as $yy) {
+                $g = $mv['imf']['NGDP_RPCH']['countries']['VNM'][(string)$yy] ?? null;
+                $c = $mv['imf']['PCPIPCH']['countries']['VNM'][(string)$yy] ?? null;
+                if ($g === null && $c === null) continue;
+                $rowsI .= '<tr><td>' . $yy . '</td><td>' . ($g === null ? '—' : $fmtN($g, 1) . '%') . '</td><td>' . ($c === null ? '—' : $fmtN($c, 1) . '%') . '</td></tr>';
+            }
+            $bodyHtml = '<section><h1>' . $escM($h1) . '</h1><p>' . $escM($desc) . '</p>'
+                . ($rowsC !== '' ? '<table><caption>' . $escM($labels['cap']) . '</caption><thead><tr><th>' . $escM($labels['item']) . '</th><th>' . $escM($labels['price']) . '</th><th>' . $escM($labels['d1']) . '</th><th>' . $escM($labels['m1']) . '</th><th>' . $escM($labels['y1']) . '</th></tr></thead><tbody>' . $rowsC . '</tbody></table>' : '')
+                . ($rowsF !== '' ? '<table><caption>' . $escM($labels['fuel']) . '</caption><thead><tr><th></th><th>' . $escM($labels['z1']) . '</th><th>' . $escM($labels['z2']) . '</th></tr></thead><tbody>' . $rowsF . '</tbody></table>' : '')
+                . ($rowsI !== '' ? '<table><caption>' . $escM($labels['imf']) . '</caption><thead><tr><th></th><th>' . $escM($labels['gdp']) . '</th><th>' . $escM($labels['cpi']) . '</th></tr></thead><tbody>' . $rowsI . '</tbody></table>' : '')
+                . '<p><a href="' . $escM($baseUrl . $localePrefix . '/thi-truong/') . '">' . $escM($labels['back']) . '</a></p></section>';
+            $schemas[] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'Dataset',
+                'name' => $h1,
+                'description' => $desc,
+                'creator' => ['@type' => 'Organization', 'name' => 'VNEconomics'],
+                'url' => $canonical,
                 'isAccessibleForFree' => true,
                 'temporalCoverage' => $todayVn,
             ];
