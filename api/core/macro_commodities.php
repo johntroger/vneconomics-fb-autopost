@@ -83,7 +83,7 @@ function vneMacroFetchMany(array $urls, int $timeout = 10): array {
 }
 
 /** Single GET with diagnostics: ['code'=>int,'body'=>?string,'err'=>string,'ms'=>int]. */
-function vneMacroHttp(string $url, int $timeout = 12, array $headers = [], ?string $ua = null): array {
+function vneMacroHttp(string $url, int $timeout = 12, array $headers = [], ?string $ua = null, bool $ipv4 = false): array {
     $t0 = microtime(true);
     if (!function_exists('curl_init')) {
         $ctx = stream_context_create(['http' => ['timeout' => $timeout, 'ignore_errors' => true, 'header' => 'User-Agent: ' . ($ua ?? 'VNEconomics-MarketBot/1.0') . "\r\n" . implode("\r\n", $headers)]]);
@@ -103,6 +103,10 @@ function vneMacroHttp(string $url, int $timeout = 12, array $headers = [], ?stri
         CURLOPT_ENCODING => '',
         CURLOPT_HTTPHEADER => $headers,
     ]);
+    if ($ipv4) {
+        curl_setopt($ch, CURLOPT_IPRESOLVE, CURL_IPRESOLVE_V4);
+        curl_setopt($ch, CURLOPT_HTTP_VERSION, CURL_HTTP_VERSION_1_1);
+    }
     $body = curl_exec($ch);
     $code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
     $err = curl_error($ch);
@@ -113,14 +117,35 @@ function vneMacroHttp(string $url, int $timeout = 12, array $headers = [], ?stri
 
 const VNE_BROWSER_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36';
 
-/** Petrolimex API, with the headers a browser on petrolimex.com.vn sends. */
-function vneFetchPetrolimex(): array {
-    return vneMacroHttp(vnePetrolimexUrl(), 12, [
+/** Petrolimex API ways to try, in order: [label, url, ipv4]. www.petrolimex.com.vn serves the same API. */
+function vnePetrolimexVariants(): array {
+    $url = vnePetrolimexUrl();
+    $www = str_replace('https://portals.petrolimex.com.vn/', 'https://www.petrolimex.com.vn/', $url);
+    return [['portals', $url, false], ['www', $www, false], ['www_ipv4', $www, true], ['portals_ipv4', $url, true]];
+}
+
+/** Petrolimex API, with the headers a browser on petrolimex.com.vn sends; first variant that answers. */
+function vneFetchPetrolimex(?array &$tried = null): array {
+    $tried = [];
+    $headers = [
         'Accept: application/json, text/plain, */*',
         'Accept-Language: vi-VN,vi;q=0.9,en;q=0.8',
-        'Origin: https://www.petrolimex.com.vn',
         'Referer: https://www.petrolimex.com.vn/',
-    ], VNE_BROWSER_UA);
+    ];
+    $r = ['code' => 0, 'body' => null, 'err' => 'not tried', 'ms' => 0];
+    foreach (vnePetrolimexVariants() as [$label, $url, $v4]) {
+        $r = vneMacroHttp($url, 8, $headers, VNE_BROWSER_UA, $v4);
+        $tried[$label] = ['ok' => $r['body'] !== null, 'code' => $r['code'], 'ms' => $r['ms'], 'err' => substr($r['err'], 0, 100)];
+        if ($r['body'] !== null && vneParsePetrolimex($r['body']) !== null) return $r;
+    }
+    return $r;
+}
+
+/** World Bank GET, retried over IPv4 when the default route times out. */
+function vneFetchWorldBank(string $code, int $timeout = 8): array {
+    $r = vneMacroHttp(vneWorldBankUrl($code), $timeout);
+    if ($r['body'] === null) $r = vneMacroHttp(vneWorldBankUrl($code), $timeout, [], null, true);
+    return $r;
 }
 
 function vneWorldBankUrl(string $code): string {
@@ -143,20 +168,22 @@ function vneParseWorldBank(?string $raw): array {
 
 /** Live reachability of every upstream (for ?feed=source_check). */
 function vneMacroSourceCheck(): array {
-    $cached = vneCacheGet('market_source_check_v1', 600, 'market');
+    $cached = vneCacheGet('market_source_check_v2', 600, 'market');
     if (is_array($cached)) return $cached;
     $checks = [
         'yahoo' => fn() => vneMacroHttp(vneYahooChartUrl('BZ=F', '5d', '1d'), 10),
         'imf' => fn() => vneMacroHttp('https://www.imf.org/external/datamapper/api/v1/NGDP_RPCH/VNM', 12),
-        'worldbank' => fn() => vneMacroHttp(vneWorldBankUrl('SP.POP.TOTL'), 12),
-        'petrolimex' => fn() => vneFetchPetrolimex(),
+        'worldbank' => fn() => vneMacroHttp(vneWorldBankUrl('SP.POP.TOTL'), 8),
+        'worldbank_ipv4' => fn() => vneMacroHttp(vneWorldBankUrl('SP.POP.TOTL'), 8, [], null, true),
     ];
     $out = ['checkedAt' => gmdate('c'), 'sources' => []];
+    vneFetchPetrolimex($tried);
+    foreach ($tried as $label => $t) $out['sources']['petrolimex_' . $label] = $t;
     foreach ($checks as $k => $fn) {
         $r = $fn();
         $out['sources'][$k] = ['ok' => $r['body'] !== null, 'code' => $r['code'], 'ms' => $r['ms'], 'bytes' => strlen((string)$r['body']), 'err' => substr($r['err'], 0, 120)];
     }
-    vneCacheSet('market_source_check_v1', $out, 'market', 600);
+    vneCacheSet('market_source_check_v2', $out, 'market', 600);
     return $out;
 }
 
@@ -421,7 +448,7 @@ function vneGetMacroVn(bool $allowNetwork = true): array {
             $series = vneParseWorldBank($raw['wb_' . $key] ?? null);
             if (!$series && $wbRetryOk) {
                 // The parallel batch can be throttled by the World Bank: retry one by one.
-                $series = vneParseWorldBank(vneMacroHttp(vneWorldBankUrl($meta['code']), 8)['body']);
+                $series = vneParseWorldBank(vneFetchWorldBank($meta['code'])['body']);
                 $wbRetryOk = (bool)$series; // stop retrying once the World Bank is unreachable
             }
             if ($series) $wb[$key] = ['unit' => $meta['unit'], 'code' => $meta['code'], 'series' => $series];
