@@ -13,6 +13,7 @@ require_once __DIR__ . '/core/fx_rates.php';
 require_once __DIR__ . '/core/stock_prices.php';
 require_once __DIR__ . '/core/interest_rates.php';
 require_once __DIR__ . '/core/macro_commodities.php';
+require_once __DIR__ . '/core/defi_onchain.php';
 
 $baseUrl = 'https://vneconomics.com';
 $rawRoute = trim((string)($_GET['route'] ?? ''), '/');
@@ -482,8 +483,8 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
                 'desc' => 'Giá dầu Brent, WTI, vàng, đồng, cà phê, gạo và 20 hàng hóa thế giới quy đổi tiền đồng, giá xăng dầu Petrolimex, GDP, CPI, xuất khẩu, FDI mới nhất, dự báo IMF và so sánh ASEAN.',
             ],
             '/thi-truong/defi-onchain/' => [
-                'name' => 'On-chain DeFi Toàn cầu (TVL Đa chuỗi)',
-                'desc' => 'Tổng giá trị khóa (TVL) trên Ethereum, Solana, Base, Arbitrum, Cardano, xếp hạng giao thức DeFi hàng đầu và tính Impermanent Loss.',
+                'name' => 'DeFi & On-chain hôm nay',
+                'desc' => 'Tổng giá trị khóa (TVL) DeFi toàn cầu, xếp hạng 60 blockchain và 150 giao thức, khối lượng DEX, phí giao thức, cung stablecoin, lợi suất DeFi so với lãi tiết kiệm, phí gas Ethereum và phí Bitcoin.',
             ],
         ];
 
@@ -950,6 +951,72 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
                 . ($rowsF !== '' ? '<table><caption>' . $escM($labels['fuel']) . '</caption><thead><tr><th></th><th>' . $escM($labels['z1']) . '</th><th>' . $escM($labels['z2']) . '</th></tr></thead><tbody>' . $rowsF . '</tbody></table>' : '')
                 . ($rowsI !== '' ? '<table><caption>' . $escM($labels['imf']) . '</caption><thead><tr><th></th><th>' . $escM($labels['gdp']) . '</th><th>' . $escM($labels['cpi']) . '</th></tr></thead><tbody>' . $rowsI . '</tbody></table>' : '')
                 . '<p><a href="' . $escM($baseUrl . $localePrefix . '/thi-truong/') . '">' . $escM($labels['back']) . '</a></p></section>';
+            $schemas[] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'Dataset',
+                'name' => $h1,
+                'description' => $desc,
+                'creator' => ['@type' => 'Organization', 'name' => 'VNEconomics'],
+                'url' => $canonical,
+                'isAccessibleForFree' => true,
+                'temporalCoverage' => $todayVn,
+            ];
+        } elseif ($baseCleanPath === '/thi-truong/defi-onchain/') {
+            // Trang DeFi & On-chain: TVL, chuỗi, giao thức, stablecoin thật cho bot (chỉ đọc cache, không gọi mạng khi SSR)
+            $todayVn = (new DateTimeImmutable('now', new DateTimeZone('Asia/Ho_Chi_Minh')))->format('d/m/Y');
+            $dO = vneGetDefiOverview(false);
+            $dS = vneGetDefiStablecoins(false);
+            $dA = vneGetDefiActivity(false);
+            [$sepT, $sepD] = $isEn || $isZh ? [',', '.'] : ['.', ','];
+            $escD = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
+            $fmtP = static fn($v) => $v === null ? '—' : (((float)$v > 0 ? '+' : '') . number_format((float)$v, 2, $sepD, $sepT) . '%');
+            $fmtB = static function ($v) use ($isZh, $isEn, $sepD, $sepT): string {
+                $v = (float)$v;
+                if ($v <= 0) return '—';
+                if ($isZh) return $v >= 1e8 ? number_format($v / 1e8, $v >= 1e10 ? 0 : 1, $sepD, $sepT) . '亿美元' : number_format($v / 1e4, 0, $sepD, $sepT) . '万美元';
+                if ($isEn) return $v >= 1e9 ? '$' . number_format($v / 1e9, 2, $sepD, $sepT) . 'B' : '$' . number_format($v / 1e6, 1, $sepD, $sepT) . 'M';
+                return $v >= 1e9 ? number_format($v / 1e9, 2, $sepD, $sepT) . ' tỷ USD' : number_format($v / 1e6, 1, $sepD, $sepT) . ' triệu USD';
+            };
+            $tvl = (float)($dO['totalTvl'] ?? 0);
+            $stTot = (float)($dS['total'] ?? 0);
+            $dexTot = (float)($dA['dexs']['totals']['total24h'] ?? 0);
+            if ($isZh) {
+                $h1 = '今日 DeFi 与链上数据 ' . $todayVn;
+                $title = $h1 . '：TVL、稳定币、DEX、收益率、Gas | VNEconomics';
+                $desc = ($tvl > 0 ? $todayVn . ' DeFi 总锁仓量 ' . $fmtB($tvl) . ' (' . $fmtP($dO['ch1d'] ?? null) . ')' . ($stTot > 0 ? '，稳定币供应 ' . $fmtB($stTot) : '') . ($dexTot > 0 ? '，DEX 24 小时成交 ' . $fmtB($dexTot) : '') . '。' : '')
+                    . '60 条区块链与 150 个协议排名、TVL 走势、协议费用、DeFi 收益对比越南存款利率、以太坊 gas 与比特币手续费。';
+                $labels = ['chain' => '区块链', 'proto' => '协议', 'cat' => '类别', 'share' => '份额', 'd1' => '24小时', 'd7' => '7天', 'capC' => '按 TVL 排名的区块链', 'capP' => 'DeFi 协议 TVL 排名（不含交易所储备）', 'capS' => '主要稳定币', 'supply' => '流通量', 'price' => '价格', 'src' => '数据来源：DefiLlama、mempool.space。', 'back' => '← 返回市场全景'];
+            } elseif ($isEn) {
+                $h1 = 'DeFi & On-chain Data Today ' . $todayVn;
+                $title = $h1 . ': TVL, stablecoins, DEX, yields, gas | VNEconomics';
+                $desc = ($tvl > 0 ? 'DeFi TVL today ' . $todayVn . ': ' . $fmtB($tvl) . ' (' . $fmtP($dO['ch1d'] ?? null) . ')' . ($stTot > 0 ? ', stablecoin supply ' . $fmtB($stTot) : '') . ($dexTot > 0 ? ', DEX volume ' . $fmtB($dexTot) . ' in 24h' : '') . '. ' : '')
+                    . 'Rankings of 60 chains and 150 protocols, TVL charts, fees, DeFi yields vs Vietnamese deposit rates, Ethereum gas and Bitcoin fees.';
+                $labels = ['chain' => 'Chain', 'proto' => 'Protocol', 'cat' => 'Category', 'share' => 'Share', 'd1' => '24h', 'd7' => '7d', 'capC' => 'Blockchains ranked by TVL', 'capP' => 'DeFi protocols by TVL (exchange reserves excluded)', 'capS' => 'Largest stablecoins', 'supply' => 'Supply', 'price' => 'Price', 'src' => 'Sources: DefiLlama, mempool.space.', 'back' => '← Back to Market Hub'];
+            } else {
+                $h1 = 'DeFi & On-chain hôm nay ' . $todayVn;
+                $title = $h1 . ': TVL, stablecoin, DEX, lợi suất, phí gas | VNEconomics';
+                $desc = ($tvl > 0 ? 'TVL DeFi hôm nay ' . $todayVn . ': ' . $fmtB($tvl) . ' (' . $fmtP($dO['ch1d'] ?? null) . ')' . ($stTot > 0 ? ', cung stablecoin ' . $fmtB($stTot) : '') . ($dexTot > 0 ? ', khối lượng DEX 24h ' . $fmtB($dexTot) : '') . '. ' : '')
+                    . 'Xếp hạng 60 blockchain, 150 giao thức, biểu đồ TVL, phí giao thức, lợi suất DeFi so với lãi tiết kiệm, phí gas Ethereum và phí Bitcoin.';
+                $labels = ['chain' => 'Blockchain', 'proto' => 'Giao thức', 'cat' => 'Nhóm', 'share' => 'Thị phần', 'd1' => '24 giờ', 'd7' => '7 ngày', 'capC' => 'Xếp hạng blockchain theo TVL', 'capP' => 'Xếp hạng giao thức DeFi theo TVL (không tính dự trữ sàn tập trung)', 'capS' => 'Stablecoin lớn nhất', 'supply' => 'Lưu hành', 'price' => 'Giá', 'src' => 'Nguồn: DefiLlama, mempool.space.', 'back' => '← Quay về Tổng quan Thị trường VNEconomics'];
+            }
+            $rowsCh = '';
+            foreach (array_slice($dO['chains'] ?? [], 0, 15) as $i => $c) {
+                $rowsCh .= '<tr><td>' . ($i + 1) . '</td><td>' . $escD($c['name']) . '</td><td>' . $fmtB($c['tvl']) . '</td><td>' . number_format((float)$c['share'], 2, $sepD, $sepT) . '%</td></tr>';
+            }
+            $rowsPr = '';
+            foreach (array_slice($dO['protocols'] ?? [], 0, 25) as $i => $pr) {
+                $rowsPr .= '<tr><td>' . ($i + 1) . '</td><td>' . $escD($pr['name']) . '</td><td>' . $escD($pr['category']) . '</td><td>' . $fmtB($pr['tvl']) . '</td><td>' . $fmtP($pr['ch1d'] ?? null) . '</td><td>' . $fmtP($pr['ch7d'] ?? null) . '</td></tr>';
+            }
+            $rowsSt = '';
+            foreach (array_slice($dS['top'] ?? [], 0, 10) as $st) {
+                $rowsSt .= '<tr><td>' . $escD($st['symbol'] . ' · ' . $st['name']) . '</td><td>' . $fmtB($st['supply']) . '</td><td>' . number_format((float)$st['share'], 2, $sepD, $sepT) . '%</td><td>' . ($st['price'] !== null ? '$' . number_format((float)$st['price'], 4, $sepD, $sepT) : '—') . '</td></tr>';
+            }
+            $bodyHtml = '<section><h1>' . $escD($h1) . '</h1><p>' . $escD($desc) . '</p>'
+                . ($rowsCh !== '' ? '<table><caption>' . $escD($labels['capC']) . '</caption><thead><tr><th>#</th><th>' . $escD($labels['chain']) . '</th><th>TVL</th><th>' . $escD($labels['share']) . '</th></tr></thead><tbody>' . $rowsCh . '</tbody></table>' : '')
+                . ($rowsPr !== '' ? '<table><caption>' . $escD($labels['capP']) . '</caption><thead><tr><th>#</th><th>' . $escD($labels['proto']) . '</th><th>' . $escD($labels['cat']) . '</th><th>TVL</th><th>' . $escD($labels['d1']) . '</th><th>' . $escD($labels['d7']) . '</th></tr></thead><tbody>' . $rowsPr . '</tbody></table>' : '')
+                . ($rowsSt !== '' ? '<table><caption>' . $escD($labels['capS']) . '</caption><thead><tr><th>Stablecoin</th><th>' . $escD($labels['supply']) . '</th><th>' . $escD($labels['share']) . '</th><th>' . $escD($labels['price']) . '</th></tr></thead><tbody>' . $rowsSt . '</tbody></table>' : '')
+                . '<p>' . $escD($labels['src']) . '</p>'
+                . '<p><a href="' . $escD($baseUrl . $localePrefix . '/thi-truong/') . '">' . $escD($labels['back']) . '</a></p></section>';
             $schemas[] = [
                 '@context' => 'https://schema.org',
                 '@type' => 'Dataset',
