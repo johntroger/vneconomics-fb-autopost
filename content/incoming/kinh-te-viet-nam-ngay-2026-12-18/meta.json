@@ -1,0 +1,405 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "kinh-te-viet-nam-ngay-2026-12-18",
+  "pillar_slug": "tin-kinh-te-viet-nam",
+  "published_at": "2026-12-18T08:48:00+07:00",
+  "reading_minutes": 4,
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-18",
+    "period_range": {
+      "from": "2026-12-18",
+      "to": "2026-12-18"
+    },
+    "focus_tags": [
+      "thuong-mai-fdi",
+      "chung-khoan-bds",
+      "tien-te-ngan-hang",
+      "lam-phat-gia-ca"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "Trần diesel 0.05S",
+          "en": "0.05S diesel ceiling",
+          "zh": "0.05S柴油零售限价"
+        },
+        "value": "22,188 VND/L",
+        "change": {
+          "vi": "Giảm 1.617 đồng/lít",
+          "en": "Down VND 1,617 a litre",
+          "zh": "每升下调1,617越南盾"
+        },
+        "trend": "down"
+      },
+      {
+        "label": {
+          "vi": "Brent lúc 08:38",
+          "en": "Brent at 08:38",
+          "zh": "08:38布伦特原油"
+        },
+        "value": "89.22 USD/bbl"
+      },
+      {
+        "label": {
+          "vi": "VN-Index chốt 17/12",
+          "en": "VN-Index, 17 Dec close",
+          "zh": "VN指数12月17日收盘"
+        },
+        "value": "1,648.63",
+        "change": {
+          "vi": "Giảm 8,97 điểm",
+          "en": "Down 8.97 points",
+          "zh": "下跌8.97点"
+        },
+        "trend": "down"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "giam-gia-nhien-lieu",
+      "type": "horizontal_bar",
+      "title": {
+        "vi": "Mức giảm giá trần trong kỳ 17/12",
+        "en": "Fuel ceiling cuts on 17 December",
+        "zh": "12月17日成品油限价下调幅度"
+      },
+      "unit": {
+        "vi": "Đồng/lít",
+        "en": "VND per litre",
+        "zh": "越南盾每升"
+      },
+      "x_labels": {
+        "vi": [
+          "Xăng E5 RON92",
+          "Xăng E10 RON95-III",
+          "Diesel 0.05S"
+        ],
+        "en": [
+          "E5 RON92 petrol",
+          "E10 RON95-III petrol",
+          "0.05S diesel"
+        ],
+        "zh": [
+          "E5 RON92汽油",
+          "E10 RON95-III汽油",
+          "0.05S柴油"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Mức giảm",
+            "en": "Cut",
+            "zh": "价格降幅"
+          },
+          "values": [
+            586,
+            689,
+            1617
+          ]
+        }
+      ],
+      "source": {
+        "vi": "Bộ Công Thương",
+        "en": "Ministry of Industry and Trade",
+        "zh": "越南工贸部"
+      },
+      "as_of": "2026-12-17"
+    },
+    {
+      "id": "vnindex-11-17-12",
+      "type": "line",
+      "title": {
+        "vi": "VN-Index qua năm phiên đến 17/12",
+        "en": "Five VN-Index closes through 17 December",
+        "zh": "截至12月17日的五个交易日VN指数收盘走势"
+      },
+      "unit": {
+        "vi": "Điểm",
+        "en": "Points",
+        "zh": "指数点位"
+      },
+      "x_labels": {
+        "vi": [
+          "11/12",
+          "14/12",
+          "15/12",
+          "16/12",
+          "17/12"
+        ],
+        "en": [
+          "11 Dec",
+          "14 Dec",
+          "15 Dec",
+          "16 Dec",
+          "17 Dec"
+        ],
+        "zh": [
+          "12月11日",
+          "12月14日",
+          "12月15日",
+          "12月16日",
+          "12月17日"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Đóng cửa",
+            "en": "Closing level",
+            "zh": "收盘点位"
+          },
+          "values": [
+            1660.1,
+            1662.02,
+            1659.18,
+            1657.6,
+            1648.63
+          ]
+        }
+      ],
+      "source": {
+        "vi": "VNSignal, đối chiếu phiên 17/12 với ACBS",
+        "en": "VNSignal, 17 December checked against ACBS",
+        "zh": "VNSignal数据，12月17日与ACBS核对"
+      },
+      "as_of": "2026-12-17"
+    }
+  ],
+  "title": {
+    "vi": "Kinh tế 18/12: Diesel trong nước giảm giá, Brent lên 89 USD",
+    "en": "Vietnam, 18 December: Diesel gets cheaper as Brent tops $89",
+    "zh": "越南12月18日经济晨报：国内柴油降价，布伦特升破89美元"
+  },
+  "excerpt": {
+    "vi": "Trần diesel giảm 1.617 đồng/lít từ chiều 17/12. Brent lên 89,22 USD/thùng sáng 18/12. Cập nhật VN-Index, giá vàng SJC và tỷ giá USD.",
+    "en": "Vietnam cut its diesel cap by VND 1,617 a litre. Brent reached $89.22 on 18 December. Plus the VN-Index, SJC gold and Vietcombank dollar quotes.",
+    "zh": "越南自12月17日下午起将柴油限价每升下调1,617越南盾。次晨布伦特升至每桶89.22美元，另附股市、SJC黄金和美元汇率。"
+  },
+  "tldr": {
+    "vi": "Trần diesel 0.05S giảm còn 22.188 đồng/lít, giúp hóa đơn 200 lít theo giá trần giảm 323.400 đồng. VN-Index mất 8,97 điểm phiên 17/12. Sáng 18/12, vàng miếng SJC tại TP.HCM bán 136 triệu đồng/lượng.",
+    "en": "The 0.05S diesel ceiling fell to VND 22,188 a litre, cutting a 200-litre bill at the cap by VND 323,400. The VN-Index lost 8.97 points on 17 December. SJC gold in Ho Chi Minh City sold for VND 136 million per tael the next morning.",
+    "zh": "0.05S柴油限价降至每升22,188越南盾，按限价加200升可少付323,400越南盾。12月17日VN指数跌8.97点。次晨胡志明市SJC金条每越南两卖价为1.36亿越南盾。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Kinh tế 18/12: Diesel trong nước giảm giá, Brent lên 89 USD",
+      "en": "Vietnam, 18 December: Diesel gets cheaper as Brent tops $89",
+      "zh": "越南12月18日经济晨报：国内柴油降价，布伦特升破89美元"
+    },
+    "description": {
+      "vi": "Trần diesel giảm 1.617 đồng/lít từ chiều 17/12. Brent lên 89,22 USD/thùng sáng 18/12. Cập nhật VN-Index, giá vàng SJC và tỷ giá USD.",
+      "en": "Vietnam cut its diesel cap by VND 1,617 a litre. Brent reached $89.22 on 18 December. Plus the VN-Index, SJC gold and Vietcombank dollar quotes.",
+      "zh": "越南自12月17日下午起将柴油限价每升下调1,617越南盾。次晨布伦特升至每桶89.22美元，另附股市、SJC黄金和美元汇率。"
+    }
+  },
+  "featured_image": {
+    "file": "kinh-te-viet-nam-ngay-2026-12-18-cover.png",
+    "alt": {
+      "vi": "Minh họa khái niệm đô thị, cầu và cảng hàng hóa cho bản tin kinh tế Việt Nam.",
+      "en": "Conceptual illustration of a city, bridge and cargo port for a Vietnam economy briefing.",
+      "zh": "越南经济简报的城市、桥梁与货运港口概念插图。"
+    },
+    "caption": {
+      "vi": "Minh họa đồ họa: VNEconomics; không mô tả một dự án thực tế và không chứa số liệu.",
+      "en": "Graphic illustration by VNEconomics; not a depiction of an actual project and contains no data.",
+      "zh": "VNEconomics绘制的概念插图，不代表实际项目，也不包含统计数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Giá vàng và tỷ giá được đọc theo chiều nào?",
+        "a": "Mua vào là doanh nghiệp hoặc ngân hàng mua từ khách hàng; bán ra là họ bán cho khách hàng. Một lượng vàng Việt Nam tương đương 37,5 gram."
+      }
+    ],
+    "en": [
+      {
+        "q": "Whose perspective do buying and selling quotes use?",
+        "a": "Buying means the dealer or bank buys from the customer; selling means it sells to the customer. One Vietnamese gold tael equals 37.5 grams."
+      }
+    ],
+    "zh": [
+      {
+        "q": "买入价和卖出价采用谁的视角？",
+        "a": "买入是商家或银行向客户买入；卖出是向客户出售。一越南两黄金等于37.5克。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "url": "https://moit.gov.vn/tin-tuc/cong-thuong-cong-luan/mot-so-thong-tin-ve-viec-dieu-hanh-gia-xang-dau.html",
+        "publisher": "Bộ Công Thương",
+        "title": "Điều hành xăng dầu 17/12",
+        "accessed_at": "2026-12-18"
+      },
+      {
+        "url": "https://dantocphattrien.vietnamnet.vn/gia-xang-dau/the-gioi",
+        "publisher": "VietNamNet",
+        "title": "Dầu thô lúc 08:38",
+        "accessed_at": "2026-12-18"
+      },
+      {
+        "url": "https://vnsignal.vn/chi-so/vnindex/lich-su-gia",
+        "publisher": "VNSignal",
+        "title": "Lịch sử VN-Index",
+        "accessed_at": "2026-12-18"
+      },
+      {
+        "url": "https://acbs.com.vn/trung-tam-phan-tich/chi-tiet/chatty-stock-17-12-vn-index-dieu-chinh-trong-phien-dao-han-phai-sinh",
+        "publisher": "ACBS",
+        "title": "Tổng kết phiên 17/12",
+        "accessed_at": "2026-12-18"
+      },
+      {
+        "url": "https://webgia.com/gia-vang/sjc/18-12-2026.html",
+        "publisher": "Webgia",
+        "title": "Bảng giá SJC 18/12",
+        "accessed_at": "2026-12-18"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "publisher": "Vietcombank",
+        "title": "Bảng tỷ giá 18/12",
+        "accessed_at": "2026-12-18"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/hiep-dinh-art-mo-ra-trien-vong-on-dinh-thuong-mai-nang-cao-chat-luong-xuat-khau-post1155242.vnp",
+        "publisher": "VietnamPlus",
+        "title": "Triển vọng thương mại Việt Nam và Hoa Kỳ",
+        "accessed_at": "2026-12-18"
+      }
+    ],
+    "en": [
+      {
+        "url": "https://moit.gov.vn/tin-tuc/cong-thuong-cong-luan/mot-so-thong-tin-ve-viec-dieu-hanh-gia-xang-dau.html",
+        "publisher": "Ministry of Industry and Trade",
+        "title": "Fuel price review on 17 December",
+        "accessed_at": "2026-12-18"
+      },
+      {
+        "url": "https://dantocphattrien.vietnamnet.vn/gia-xang-dau/the-gioi",
+        "publisher": "VietNamNet",
+        "title": "Crude prices at 08:38",
+        "accessed_at": "2026-12-18"
+      },
+      {
+        "url": "https://vnsignal.vn/chi-so/vnindex/lich-su-gia",
+        "publisher": "VNSignal",
+        "title": "VN-Index history",
+        "accessed_at": "2026-12-18"
+      },
+      {
+        "url": "https://acbs.com.vn/trung-tam-phan-tich/chi-tiet/chatty-stock-17-12-vn-index-dieu-chinh-trong-phien-dao-han-phai-sinh",
+        "publisher": "ACBS",
+        "title": "17 December session recap",
+        "accessed_at": "2026-12-18"
+      },
+      {
+        "url": "https://webgia.com/gia-vang/sjc/18-12-2026.html",
+        "publisher": "Webgia",
+        "title": "SJC gold on 18 December",
+        "accessed_at": "2026-12-18"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "publisher": "Vietcombank",
+        "title": "Bank exchange rates on 18 December",
+        "accessed_at": "2026-12-18"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/hiep-dinh-art-mo-ra-trien-vong-on-dinh-thuong-mai-nang-cao-chat-luong-xuat-khau-post1155242.vnp",
+        "publisher": "VietnamPlus",
+        "title": "Vietnam and US trade outlook",
+        "accessed_at": "2026-12-18"
+      }
+    ],
+    "zh": [
+      {
+        "url": "https://moit.gov.vn/tin-tuc/cong-thuong-cong-luan/mot-so-thong-tin-ve-viec-dieu-hanh-gia-xang-dau.html",
+        "publisher": "越南工贸部",
+        "title": "12月17日成品油调价",
+        "accessed_at": "2026-12-18"
+      },
+      {
+        "url": "https://dantocphattrien.vietnamnet.vn/gia-xang-dau/the-gioi",
+        "publisher": "VietNamNet",
+        "title": "08:38原油价格",
+        "accessed_at": "2026-12-18"
+      },
+      {
+        "url": "https://vnsignal.vn/chi-so/vnindex/lich-su-gia",
+        "publisher": "VNSignal",
+        "title": "VN指数历史行情",
+        "accessed_at": "2026-12-18"
+      },
+      {
+        "url": "https://acbs.com.vn/trung-tam-phan-tich/chi-tiet/chatty-stock-17-12-vn-index-dieu-chinh-trong-phien-dao-han-phai-sinh",
+        "publisher": "ACBS",
+        "title": "12月17日股市综述",
+        "accessed_at": "2026-12-18"
+      },
+      {
+        "url": "https://webgia.com/gia-vang/sjc/18-12-2026.html",
+        "publisher": "Webgia",
+        "title": "12月18日金条报价",
+        "accessed_at": "2026-12-18"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "publisher": "Vietcombank",
+        "title": "12月18日银行牌价",
+        "accessed_at": "2026-12-18"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/hiep-dinh-art-mo-ra-trien-vong-on-dinh-thuong-mai-nang-cao-chat-luong-xuat-khau-post1155242.vnp",
+        "publisher": "VietnamPlus",
+        "title": "越美贸易前景",
+        "accessed_at": "2026-12-18"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Nếu mua 200 lít diesel 0.05S theo giá trần, hóa đơn giảm bao nhiêu từ kỳ 17/12?",
+      "options": [
+        "117 200 VND",
+        "137 800 VND",
+        "323 400 VND",
+        "443 760 VND"
+      ],
+      "correctIndex": 2,
+      "explanation": "Giá trần giảm 1.617 đồng mỗi lít. Nhân với 200 lít được 323.400 đồng.",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    },
+    "en": {
+      "prompt": "How much less do 200 litres of 0.05S diesel cost at the new ceiling?",
+      "options": [
+        "117 200 VND",
+        "137 800 VND",
+        "323 400 VND",
+        "443 760 VND"
+      ],
+      "correctIndex": 2,
+      "explanation": "The ceiling fell by VND 1,617 per litre. Multiply by 200 litres to get VND 323,400.",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    },
+    "zh": {
+      "prompt": "按12月17日新限价购买200升0.05S柴油，可少付多少？",
+      "options": [
+        "117 200 VND",
+        "137 800 VND",
+        "323 400 VND",
+        "443 760 VND"
+      ],
+      "correctIndex": 2,
+      "explanation": "限价每升下调1,617越南盾，乘以200升等于323,400越南盾。",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    }
+  }
+}
