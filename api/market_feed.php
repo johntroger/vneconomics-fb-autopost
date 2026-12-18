@@ -18,7 +18,13 @@
  *   - ?feed=stock_board : VN-Index, VN30, HNX, UPCoM + bảng giá toàn bộ mã HOSE/HNX (VPS), khối ngoại
  *   - ?feed=stock_history&symbol=VNINDEX&range=1d|1w|1m|3m|6m|1y|5y : nến chỉ số/cổ phiếu (VPS, dự phòng DNSE)
  *   - ?feed=macro   : World Bank Vietnam GDP, CPI, FDI, Export/GDP
- *   - ?feed=defi    : DeFiLlama Chains TVL + Cardano top protocols
+ *   - ?feed=defi    : DeFiLlama TVL chuỗi + top giao thức DeFi (dạng cũ, lấy từ defi_overview)
+ *   - ?feed=defi_overview : tổng TVL, lịch sử, 60 chuỗi, 150 giao thức (bỏ CEX), nhóm ngành
+ *   - ?feed=defi_chain_history&chain=Ethereum : lịch sử TVL một chuỗi
+ *   - ?feed=defi_activity : khối lượng DEX (biểu đồ 365 ngày) + phí giao thức
+ *   - ?feed=defi_stablecoins : cung stablecoin USD, top đồng, theo chuỗi, lịch sử
+ *   - ?feed=defi_yields : lợi suất bể stablecoin và bể tài sản đơn lớn
+ *   - ?feed=onchain_network : phí gas Ethereum, phí/khối/hashrate Bitcoin
  *   - ?feed=rates   : Lãi suất tiết kiệm 30+ ngân hàng (Tại quầy + Online, bảng so sánh Techcombank)
  *   - ?feed=rates_sbv : lãi suất điều hành NHNN + lãi suất liên ngân hàng (qua đêm → 12 tháng)
  *   - ?feed=rates_history&days=30|90|180|365|730&bank=vietcombank : diễn biến từ ảnh chụp hằng ngày
@@ -36,11 +42,12 @@ require_once __DIR__ . '/core/fx_rates.php';
 require_once __DIR__ . '/core/stock_prices.php';
 require_once __DIR__ . '/core/interest_rates.php';
 require_once __DIR__ . '/core/macro_commodities.php';
+require_once __DIR__ . '/core/defi_onchain.php';
 vneBootstrapApi();
 header('Cache-Control: public, max-age=60, stale-while-revalidate=120');
 
 $feed = strtolower(trim((string)($_GET['feed'] ?? 'all')));
-$allowedFeeds = ['all', 'crypto', 'crypto_markets', 'crypto_history', 'forex', 'fx_banks', 'fx_history', 'stock_board', 'stock_history', 'gold', 'gold_history', 'macro', 'defi', 'rates', 'rates_sbv', 'rates_history', 'commodities', 'commodity_history', 'fuel_vn', 'macro_vn', 'source_check'];
+$allowedFeeds = ['all', 'crypto', 'crypto_markets', 'crypto_history', 'forex', 'fx_banks', 'fx_history', 'stock_board', 'stock_history', 'gold', 'gold_history', 'macro', 'defi', 'rates', 'rates_sbv', 'rates_history', 'commodities', 'commodity_history', 'fuel_vn', 'macro_vn', 'source_check', 'defi_overview', 'defi_chain_history', 'defi_activity', 'defi_stablecoins', 'defi_yields', 'onchain_network'];
 if (!in_array($feed, $allowedFeeds, true)) {
     vneJsonError('Invalid feed parameter.', 400);
 }
@@ -273,63 +280,7 @@ function vneGetGoldFeed(array $cryptoFeed, array $forexFeed): array {
 }
 
 function vneGetDefiFeed(): array {
-    $cached = vneCacheGet('market_defi_v2', 300, 'market');
-    if (is_array($cached)) {
-        return $cached;
-    }
-
-    $chainsRaw = vneFetchJson('https://api.llama.fi/v2/chains', 8);
-    $topChains = [];
-    $totalDefiTvl = 0.0;
-    if (is_array($chainsRaw)) {
-        usort($chainsRaw, fn($a, $b) => ($b['tvl'] ?? 0) <=> ($a['tvl'] ?? 0));
-        foreach ($chainsRaw as $c) {
-            $tvl = (float)($c['tvl'] ?? 0);
-            $totalDefiTvl += $tvl;
-            if (count($topChains) < 12) {
-                $topChains[] = [
-                    'name' => (string)($c['name'] ?? ''),
-                    'tokenSymbol' => (string)($c['tokenSymbol'] ?? ''),
-                    'tvl' => $tvl,
-                ];
-            }
-        }
-    }
-
-    $protocolsRaw = vneFetchJson('https://api.llama.fi/protocols', 10);
-    $topProtocols = [];
-    if (is_array($protocolsRaw)) {
-        usort($protocolsRaw, fn($a, $b) => ($b['tvl'] ?? 0) <=> ($a['tvl'] ?? 0));
-        foreach ($protocolsRaw as $p) {
-            $tvl = (float)($p['tvl'] ?? 0);
-            if ($tvl <= 0) continue;
-            $chains = is_array($p['chains'] ?? null) ? $p['chains'] : [];
-            $topProtocols[] = [
-                'name' => (string)($p['name'] ?? ''),
-                'category' => (string)($p['category'] ?? 'DeFi'),
-                'chain' => (string)($p['chain'] ?? ($chains[0] ?? 'Multi-Chain')),
-                'chains' => array_slice($chains, 0, 5),
-                'tvl' => $tvl,
-                'change1d' => (float)($p['change_1d'] ?? 0),
-                'change7d' => (float)($p['change_7d'] ?? 0),
-                'symbol' => (string)($p['symbol'] ?? ''),
-            ];
-            if (count($topProtocols) >= 20) break;
-        }
-    }
-
-    $payload = [
-        'totalDefiTvlUsd' => $totalDefiTvl,
-        'topChains' => $topChains,
-        'topProtocols' => $topProtocols,
-        'updatedAt' => gmdate('c'),
-        'source' => 'DeFiLlama Open API (v2)',
-    ];
-
-    if (!empty($topChains)) {
-        vneCacheSet('market_defi_v2', $payload, 'market');
-    }
-    return $payload;
+    return vneDefiLegacyFeed(true);
 }
 
 function vneGetMacroFeed(): array {
@@ -418,6 +369,24 @@ if ($feed === 'gold_history') {
 }
 if ($feed === 'defi') {
     vneJsonSuccess(vneGetDefiFeed());
+}
+if ($feed === 'defi_overview') {
+    vneJsonSuccess(vneGetDefiOverview(true));
+}
+if ($feed === 'defi_chain_history') {
+    vneJsonSuccess(vneGetDefiChainHistory((string)($_GET['chain'] ?? 'Ethereum')));
+}
+if ($feed === 'defi_activity') {
+    vneJsonSuccess(vneGetDefiActivity(true));
+}
+if ($feed === 'defi_stablecoins') {
+    vneJsonSuccess(vneGetDefiStablecoins(true));
+}
+if ($feed === 'defi_yields') {
+    vneJsonSuccess(vneGetDefiYields(true));
+}
+if ($feed === 'onchain_network') {
+    vneJsonSuccess(vneGetOnchainNetwork(true));
 }
 if ($feed === 'macro') {
     vneJsonSuccess(vneGetMacroFeed());

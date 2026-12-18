@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
   ArrowLeft,
-  Layers,
   RefreshCw,
   Sparkles,
 } from 'lucide-react';
@@ -43,19 +42,39 @@ import { buildMacroFaq } from './macro/macroContent.ts';
 import { fetchCommodities, fetchFuel, fetchMacroVn, getCachedCommodities, getCachedFuel, getCachedMacroVn } from './macro/macroService.ts';
 import { formatNum as formatMacroNum, formatPct as formatMacroPct, imfSeries, toUsd, valueAt, vnDateTime, type CommoditiesData, type FuelData, type MacroVnData } from './macro/macroModel.ts';
 import { fetchStockBoard, getCachedStockBoard } from './stock/stockService.ts';
+import { DefiSection } from './defi/DefiSection.tsx';
+import { buildDefiFaq } from './defi/defiContent.ts';
+import {
+  fetchDefiActivity,
+  fetchDefiOverview,
+  fetchDefiStablecoins,
+  fetchDefiYields,
+  fetchOnchainNetwork,
+  getCachedDefiActivity,
+  getCachedDefiOverview,
+  getCachedDefiStablecoins,
+  getCachedDefiYields,
+  getCachedOnchainNetwork,
+} from './defi/defiService.ts';
+import {
+  GAS_UNITS,
+  btcCostUsd,
+  ethCostUsd,
+  formatPct as formatDefiPct,
+  formatUsdCompact as formatDefiUsd,
+  peakInfo,
+  vnDateTime as defiDateTime,
+  type DefiActivity,
+  type DefiOverview,
+  type DefiStablecoins,
+  type DefiYields,
+  type OnchainNetwork,
+} from './defi/defiModel.ts';
 import { breadth as stockBreadth, foreignFlow as stockForeignFlow, formatMoneyMn, formatPct as formatStockPct, formatPoints, formatSigned as formatStockSigned, isLivePhase, sessionPhase, vnClock, type StockBoard } from './stock/stockModel.ts';
 
 function formatUsd(val: number, decimals = 2): string {
   if (!Number.isFinite(val)) return '$0.00';
   return `$${val.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}`;
-}
-
-function formatCompactUsd(val: number): string {
-  if (!Number.isFinite(val) || val <= 0) return '$0';
-  if (val >= 1e12) return `$${(val / 1e12).toFixed(2)}T`;
-  if (val >= 1e9) return `$${(val / 1e9).toFixed(2)}B`;
-  if (val >= 1e6) return `$${(val / 1e6).toFixed(1)}M`;
-  return `$${val.toLocaleString('en-US')}`;
 }
 
 export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketType }) => {
@@ -79,7 +98,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
   const [bundle, setBundle] = useState<MarketBundle>(() => getCachedMarketBundle());
   const todayLabel = vnTodayLabel();
   const baseTitle = lang === 'zh' ? activeSpec.titleZh : isEn ? activeSpec.titleEn : activeSpec.titleVi;
-  const specTitle = activeType === 'macro' || activeType === 'gold' || activeType === 'crypto' || activeType === 'stock' || activeType === 'interest_rate' || activeType === 'forex' ? `${baseTitle} ${todayLabel}` : baseTitle;
+  const specTitle = activeType === 'defi' || activeType === 'macro' || activeType === 'gold' || activeType === 'crypto' || activeType === 'stock' || activeType === 'interest_rate' || activeType === 'forex' ? `${baseTitle} ${todayLabel}` : baseTitle;
   const specDesc = lang === 'zh' ? activeSpec.descZh : isEn ? activeSpec.descEn : activeSpec.descVi;
 
   // Live gold figures shared by the FAQ (visible + JSON-LD) and the SEO description
@@ -305,12 +324,91 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
     };
   }, [commodities, fuel, macroVn, bundle.forex.usdVnd, todayLabel]);
   const macroFaq = useMemo(() => buildMacroFaq(lang, macroFaqInput), [lang, macroFaqInput]);
+  // DeFi & on-chain: DefiLlama TVL/DEX/fees/stablecoins/yields + Bitcoin/Ethereum network fees
+  const [defiOverview, setDefiOverview] = useState<DefiOverview | null>(() => getCachedDefiOverview());
+  const [defiActivity, setDefiActivity] = useState<DefiActivity | null>(() => getCachedDefiActivity());
+  const [defiStable, setDefiStable] = useState<DefiStablecoins | null>(() => getCachedDefiStablecoins());
+  const [defiYields, setDefiYields] = useState<DefiYields | null>(() => getCachedDefiYields());
+  const [onchainNet, setOnchainNet] = useState<OnchainNetwork | null>(() => getCachedOnchainNetwork());
+  const [defiRefreshing, setDefiRefreshing] = useState(false);
+  const loadDefi = async (force = false) => {
+    setDefiRefreshing(true);
+    try {
+      const [o, a, st, y, n] = await Promise.all([
+        fetchDefiOverview(force),
+        fetchDefiActivity(force),
+        fetchDefiStablecoins(force),
+        fetchDefiYields(force),
+        fetchOnchainNetwork(force),
+      ]);
+      if (o) setDefiOverview(o);
+      if (a) setDefiActivity(a);
+      if (st) setDefiStable(st);
+      if (y) setDefiYields(y);
+      if (n) setOnchainNet(n);
+    } finally {
+      setDefiRefreshing(false);
+    }
+  };
+  useEffect(() => {
+    if (activeType !== 'defi') return;
+    void loadDefi(false);
+    // Gas and Bitcoin fees move fast; DefiLlama figures are cached for 10–45 minutes
+    const id = window.setInterval(() => {
+      if (document.visibilityState !== 'visible') return;
+      void fetchOnchainNetwork(true).then((n) => n && setOnchainNet(n));
+    }, 90_000);
+    const id2 = window.setInterval(() => {
+      if (document.visibilityState === 'visible') void loadDefi(false);
+    }, 10 * 60_000);
+    return () => {
+      window.clearInterval(id);
+      window.clearInterval(id2);
+    };
+  }, [activeType]);
+  const defiEthUsd = bundle.crypto.tickers.ETHUSDT?.price || 0;
+  const defiBtcUsd = bundle.crypto.tickers.BTCUSDT?.price || 0;
+  const defiUsdVnd = bundle.forex.usdVnd > 10000 ? bundle.forex.usdVnd : 26000;
+  const defiBankRate12 = useMemo(() => termStats(bundle.rates.banks || [], 'm12', 'counter').avg || 0, [bundle.rates.banks]);
+  const defiFaqInput = useMemo(() => {
+    const o = defiOverview;
+    const peak = peakInfo(o?.history || []);
+    const top = o?.protocols?.[0];
+    const eth = onchainNet?.eth;
+    const btc = onchainNet?.btc;
+    return {
+      updatedLabel: defiDateTime(o?.updatedAt) || todayLabel,
+      totalTvl: o?.totalTvl || 0,
+      ch1d: o?.ch1d ?? null,
+      ch30d: o?.ch30d ?? null,
+      peakTvl: peak.peak,
+      peakT: peak.peakT,
+      drawdown: peak.drawdown,
+      topChains: (o?.chains || []).slice(0, 4).map((c) => ({ name: c.name, share: c.share })),
+      topProtocol: top ? { name: top.name, tvl: top.tvl, category: top.category } : null,
+      protocolCount: o?.protocolCount || 0,
+      stableTotal: defiStable?.total || 0,
+      stableCh30d: defiStable?.ch30d ?? null,
+      usdtShare: defiStable?.top.find((s) => s.symbol === 'USDT')?.share || 0,
+      dexVol24h: defiActivity?.dexs?.totals.total24h || 0,
+      fees24h: defiActivity?.fees?.totals.total24h || 0,
+      stableAvgApy: defiYields?.stableAvgApy ?? null,
+      bankRate12: defiBankRate12,
+      ethGwei: eth?.standardGwei || 0,
+      ethTransferUsd: eth ? ethCostUsd(eth.standardGwei, defiEthUsd, GAS_UNITS.transfer) : 0,
+      btcSatVb: btc?.halfHour || 0,
+      btcTxUsd: btc?.halfHour ? btcCostUsd(btc.halfHour, defiBtcUsd) : 0,
+      usdVnd: defiUsdVnd,
+    };
+    // Prices tick every second; the FAQ only needs a fresh snapshot per minute
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [defiOverview, defiStable, defiActivity, defiYields, onchainNet, defiBankRate12, defiUsdVnd, todayLabel, Math.floor(Date.now() / 60000)]);
+  const defiFaq = useMemo(() => buildDefiFaq(lang, defiFaqInput), [lang, defiFaqInput]);
   const [cryptoExtraTicker, setCryptoExtraTicker] = useState<{ symbol: string; price: number; ch: number } | null>(null);
 
   const [refreshing, setRefreshing] = useState(false);
   const [wsLive, setWsLive] = useState(false);
   const [selectedCryptoSymbol, setSelectedCryptoSymbol] = useState('BTCUSDT');
-  const [defiChainFilter, setDefiChainFilter] = useState<string>('All');
 
 
   // Compound Interest Calculator & Loan Decision Simulator state
@@ -448,6 +546,29 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
         },
       ];
     }
+    if (activeType === 'defi') {
+      return [
+        { ...datasetSchema, isAccessibleForFree: true, temporalCoverage: todayLabel, license: 'https://defillama.com/docs/api' },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: defiFaq.map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: { '@type': 'Answer', text: f.a },
+          })),
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'VNEconomics', item: 'https://vneconomics.com/' },
+            { '@type': 'ListItem', position: 2, name: tx({ vi: 'Thị trường', en: 'Markets', zh: '市场' }), item: 'https://vneconomics.com/thi-truong/' },
+            { '@type': 'ListItem', position: 3, name: baseTitle, item: 'https://vneconomics.com/thi-truong/defi-onchain/' },
+          ],
+        },
+      ];
+    }
     if (activeType === 'stock') {
       return [
         datasetSchema,
@@ -495,7 +616,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
         },
       },
     ];
-  }, [activeType, activeSpec.path, isEn, specDesc, specTitle, goldFaq, cryptoFaq, fxFaq, stockFaq, ratesFaq, macroFaq, todayLabel, baseTitle]);
+  }, [activeType, activeSpec.path, isEn, specDesc, specTitle, goldFaq, cryptoFaq, fxFaq, stockFaq, ratesFaq, macroFaq, defiFaq, todayLabel, baseTitle]);
 
   const goldSeoDesc = (() => {
     if (activeType === 'crypto') {
@@ -551,6 +672,17 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
       if (isEn) return `Commodities ${todayLabel}: Brent $${brent}/bbl${ch}, gold $${gold}/oz${ron ? `, Vietnam RON 95 petrol ${ron} VND/litre` : ''}${gdp ? `, IMF sees Vietnam GDP growth of ${gdp}% in ${d.thisYear}` : ''}. 20 commodity prices in USD and dong, charts, Vietnam macro data and an ASEAN comparison.`;
       return `Giá hàng hóa hôm nay ${todayLabel}: dầu Brent ${brent} USD/thùng${ch}, vàng ${gold} USD/ounce${ron ? `, xăng RON 95 ${ron} đ/lít` : ''}${gdp ? `, IMF dự báo GDP Việt Nam ${d.thisYear} tăng ${gdp}%` : ''}. Bảng giá 20 hàng hóa quy đổi tiền đồng, biểu đồ, số liệu vĩ mô Việt Nam và so sánh ASEAN.`;
     }
+    if (activeType === 'defi') {
+      const d = defiFaqInput;
+      if (!d.totalTvl) return specDesc;
+      const tvl = formatDefiUsd(d.totalTvl, lang);
+      const ch = d.ch1d === null ? '' : ` (${formatDefiPct(d.ch1d, lang, 1)})`;
+      const st = d.stableTotal ? formatDefiUsd(d.stableTotal, lang) : '';
+      const dex = d.dexVol24h ? formatDefiUsd(d.dexVol24h, lang) : '';
+      if (lang === 'zh') return `${todayLabel} DeFi 总锁仓量 ${tvl}${ch}${st ? `，稳定币供应 ${st}` : ''}${dex ? `，DEX 24 小时成交 ${dex}` : ''}。60 条区块链与 150 个协议排名、TVL 走势、协议费用、DeFi 收益对比越南存款利率、以太坊 gas 与比特币手续费。`;
+      if (isEn) return `DeFi TVL today ${todayLabel}: ${tvl}${ch}${st ? `, stablecoin supply ${st}` : ''}${dex ? `, DEX volume ${dex} in 24h` : ''}. Rankings of 60 chains and 150 protocols, TVL charts, fees, DeFi yields vs Vietnamese deposit rates, Ethereum gas and Bitcoin fees.`;
+      return `TVL DeFi hôm nay ${todayLabel}: ${tvl}${ch}${st ? `, cung stablecoin ${st}` : ''}${dex ? `, khối lượng DEX 24h ${dex}` : ''}. Xếp hạng 60 blockchain, 150 giao thức, biểu đồ TVL, phí giao thức, lợi suất DeFi so với lãi tiết kiệm, phí gas Ethereum và phí Bitcoin.`;
+    }
     if (activeType !== 'gold') return specDesc;
     const sell = formatThousands(goldFaqInput.sjcSell, lang);
     const buy = formatThousands(goldFaqInput.sjcBuy, lang);
@@ -570,6 +702,8 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
           ? `${specTitle}: ${tx({ vi: 'VN-Index, VN30, bảng giá cổ phiếu', en: 'VN-Index, VN30, live price board', zh: 'VN-Index、VN30、股票行情表' })} | VNEconomics`
         : activeType === 'macro'
           ? `${specTitle}: ${tx({ vi: 'dầu Brent, vàng, cà phê, xăng, GDP, CPI', en: 'Brent, gold, coffee, fuel, GDP, CPI', zh: '布伦特原油、黄金、咖啡、油价、GDP、CPI' })} | VNEconomics`
+        : activeType === 'defi'
+          ? `${specTitle}: ${tx({ vi: 'TVL, stablecoin, DEX, lợi suất, phí gas', en: 'TVL, stablecoins, DEX, yields, gas', zh: 'TVL、稳定币、DEX、收益率、Gas' })} | VNEconomics`
         : activeType === 'interest_rate'
           ? `${specTitle}: ${tx({ vi: `tiết kiệm 1–36 tháng, so sánh ${bundle.rates.banks.length} ngân hàng`, en: `1–36 month deposits, ${bundle.rates.banks.length} banks compared`, zh: `1–36 个月存款，${bundle.rates.banks.length} 家银行比较` })} | VNEconomics`
         : isEn ? `${specTitle} | VNEconomics Market Data` : `${specTitle} | Dữ liệu Thị trường VNEconomics`,
@@ -894,108 +1028,24 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
             />
           )}
 
-          {/* 8. GLOBAL ON-CHAIN DEFI (CROSS-CHAIN TVL & PROTOCOLS) */}
-          {activeType === 'defi' && (() => {
-            const protocols =
-              Array.isArray(bundle.defi.topProtocols) && bundle.defi.topProtocols.length > 0
-                ? bundle.defi.topProtocols
-                : FALLBACK_MARKET_BUNDLE.defi.topProtocols;
-            const filteredProtocols =
-              defiChainFilter === 'All'
-                ? protocols
-                : protocols.filter(
-                    (p) => p.chain === defiChainFilter || (p.chains || []).includes(defiChainFilter),
-                  );
-            return (
-              <div className="space-y-6">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="p-5 rounded-2xl border border-sky-300/60 dark:border-sky-800 bg-sky-50/40 dark:bg-sky-950/20 space-y-1">
-                    <div className="text-xs font-semibold text-sky-700 dark:text-sky-400">
-                      {tx({ vi: "Tổng giá trị khóa DeFi Toàn cầu (Đa chuỗi)", en: "Global DeFi Total Value Locked (All Chains)", zh: "全球 DeFi 总锁仓量 (全链)" })}
-                    </div>
-                    <div className="text-2xl font-bold tabular-nums">{formatCompactUsd(bundle.defi.totalDefiTvlUsd || 0)}</div>
-                    <div className="text-xs text-ink-500">DeFiLlama Real-time Multi-Chain Feed</div>
-                  </div>
-                  <div className="p-5 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-1">
-                    <div className="text-xs font-semibold text-ink-500">
-                      {tx({ vi: "Hệ sinh thái DeFi dẫn đầu", en: "Leading DeFi Chain", zh: "领先 DeFi 链" })}
-                    </div>
-                    <div className="text-2xl font-bold tabular-nums">
-                      {bundle.defi.topChains[0]?.name || 'Ethereum'} • {formatCompactUsd(bundle.defi.topChains[0]?.tvl || 0)}
-                    </div>
-                    <div className="text-xs text-ink-500">Liquid Staking • Lending • DEX • Restaking</div>
-                  </div>
-                </div>
-
-                <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-3">
-                  <h2 className="font-bold text-sm">{tx({ vi: "Xếp hạng Blockchain theo Tổng TVL", en: "Top Blockchains by DeFi TVL", zh: "按 DeFi TVL 排名区块链" })}</h2>
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-                    {bundle.defi.topChains.slice(0, 8).map((c) => (
-                      <div key={c.name} className="p-3 rounded-xl border border-paper-200 dark:border-ink-800 bg-paper-100/60 dark:bg-ink-950">
-                        <div className="font-bold">{c.name}</div>
-                        <div className="text-editorial-teal font-semibold tabular-nums">{formatCompactUsd(c.tvl)}</div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h2 className="font-bold text-sm flex items-center gap-2">
-                      <Layers className="w-4 h-4 text-sky-600" />
-                      {tx({ vi: "Top Giao thức DeFi Toàn cầu (TVL)", en: "Top Global DeFi Protocols (Live TVL)", zh: "全球顶尖 DeFi 协议 (实时 TVL)" })}
-                    </h2>
-                    <div className="flex flex-wrap gap-1.5 text-[11px]">
-                      {['All', 'Ethereum', 'Solana', 'Base', 'Arbitrum', 'Cardano'].map((chain) => (
-                        <button
-                          key={chain}
-                          type="button"
-                          onClick={() => setDefiChainFilter(chain)}
-                          className={`px-2.5 py-1 rounded-lg font-bold border transition-colors ${
-                            defiChainFilter === chain
-                              ? 'bg-[#146EBE] text-white border-[#146EBE]'
-                              : 'border-paper-300 dark:border-ink-700 text-ink-600 dark:text-ink-300 hover:border-[#146EBE]'
-                          }`}
-                        >
-                          {chain === 'All' ? (tx({ vi: "Tất cả", en: "All Chains", zh: "全部链" })) : chain}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                  <div className="overflow-x-auto">
-                    <table className="w-full text-xs text-left">
-                      <thead>
-                        <tr className="border-b border-paper-200 dark:border-ink-800 text-ink-500">
-                          <th className="py-2">{tx({ vi: "Giao thức", en: "Protocol", zh: "协议" })}</th>
-                          <th className="py-2">{tx({ vi: "Mạng chính", en: "Chain", zh: "链" })}</th>
-                          <th className="py-2">{tx({ vi: "Phân loại", en: "Category", zh: "分类" })}</th>
-                          <th className="py-2 text-right">TVL (USD)</th>
-                          <th className="py-2 text-right">1D %</th>
-                          <th className="py-2 text-right">7D %</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-paper-200 dark:divide-ink-800 tabular-nums">
-                        {filteredProtocols.map((p) => (
-                          <tr key={p.name}>
-                            <td className="py-2.5 font-bold">{p.name}</td>
-                            <td className="py-2.5 text-[#146EBE] font-semibold">{p.chain}</td>
-                            <td className="py-2.5 text-ink-500">{p.category}</td>
-                            <td className="py-2.5 text-right font-semibold">{formatCompactUsd(p.tvl)}</td>
-                            <td className={`py-2.5 text-right font-semibold ${p.change1d >= 0 ? 'text-emerald-600' : 'text-rose-600'}`}>
-                              {p.change1d >= 0 ? '+' : ''}{p.change1d.toFixed(2)}%
-                            </td>
-                            <td className={`py-2.5 text-right font-semibold ${p.change7d >= 0 ? 'text-emerald-600' : 'text-rose-600'}`}>
-                              {p.change7d >= 0 ? '+' : ''}{p.change7d.toFixed(2)}%
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-              </div>
-            );
-          })()}
+          {/* 8. DEFI & ON-CHAIN: TVL history, chains, protocols, DEX, fees, stablecoins, yields, network fees, FAQ */}
+          {activeType === 'defi' && (
+            <DefiSection
+              lang={lang}
+              faq={defiFaq}
+              overview={defiOverview}
+              activity={defiActivity}
+              stable={defiStable}
+              yields={defiYields}
+              network={onchainNet}
+              ethUsd={defiEthUsd}
+              btcUsd={defiBtcUsd}
+              usdVnd={defiUsdVnd}
+              bankRate12={defiBankRate12}
+              refreshing={defiRefreshing}
+              onRefresh={() => void loadDefi(true)}
+            />
+          )}
           </section>
 
           <MarketSidebarWidgets
