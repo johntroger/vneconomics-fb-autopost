@@ -11,6 +11,7 @@ require_once __DIR__ . '/core/gold_prices.php';
 require_once __DIR__ . '/core/crypto_prices.php';
 require_once __DIR__ . '/core/fx_rates.php';
 require_once __DIR__ . '/core/stock_prices.php';
+require_once __DIR__ . '/core/interest_rates.php';
 
 $baseUrl = 'https://vneconomics.com';
 $rawRoute = trim((string)($_GET['route'] ?? ''), '/');
@@ -472,8 +473,8 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
                 'desc' => 'VN-Index, VN30, HNX, UPCoM trực tiếp; bảng giá toàn bộ cổ phiếu HOSE và HNX, top tăng giảm, khối ngoại mua bán, bản đồ nhiệt theo ngành, biểu đồ 1 ngày đến 5 năm và máy tính lãi lỗ sau phí.',
             ],
             '/lai-suat-ngan-hang/' => [
-                'name' => 'Lãi suất Ngân hàng & Mô phỏng Quyết định Vay',
-                'desc' => 'So sánh lãi suất tiết kiệm Online & Tại quầy hơn 30 ngân hàng Việt Nam, tính lãi thực dương và mô phỏng Stress-Test vay mua nhà.',
+                'name' => 'Lãi suất ngân hàng hôm nay',
+                'desc' => 'So sánh lãi suất tiết kiệm hơn 30 ngân hàng kỳ hạn 1 đến 36 tháng tại quầy và online, xếp hạng theo kỳ hạn, máy tính tiền lãi, lãi suất điều hành và liên ngân hàng của NHNN, mô phỏng vay mua nhà.',
             ],
             '/thi-truong/vi-mo-hang-hoa/' => [
                 'name' => 'Hàng hóa Quốc tế & Vĩ mô Việt Nam (World Bank)',
@@ -794,6 +795,83 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
                 'description' => $desc,
                 'creator' => ['@type' => 'Organization', 'name' => 'VNEconomics'],
                 'url' => $canonical,
+                'isAccessibleForFree' => true,
+                'temporalCoverage' => $todayVn,
+            ];
+        } elseif ($baseCleanPath === '/lai-suat-ngan-hang/' || $baseCleanPath === '/lai-suat-vay-ngan-hang/') {
+            // Trang Lãi suất: bảng 30+ ngân hàng, lãi suất NHNN cho bot (chỉ đọc cache, không gọi mạng khi SSR)
+            $todayVn = (new DateTimeImmutable('now', new DateTimeZone('Asia/Ho_Chi_Minh')))->format('d/m/Y');
+            $rf = vneGetBankRatesFeed(false);
+            $sbvR = vneGetSbvRates(false);
+            $rBanks = is_array($rf['banks'] ?? null) ? $rf['banks'] : [];
+            [$sepT, $sepD] = $isEn || $isZh ? [',', '.'] : ['.', ','];
+            $fmtR = static fn($v) => ((float)$v > 0) ? number_format((float)$v, 2, $sepD, $sepT) . '%' : '—';
+            $best12 = null;
+            $sum12 = 0.0; $n12 = 0; $sumB4 = 0.0; $nB4 = 0;
+            foreach ($rBanks as $rb) {
+                $v = (float)($rb['m12'] ?? 0);
+                if ($v <= 0) continue;
+                $sum12 += $v; $n12++;
+                if (($rb['group'] ?? '') === 'Big4') { $sumB4 += $v; $nB4++; }
+                if ($best12 === null || $v > (float)$best12['m12']) $best12 = $rb;
+            }
+            $avg12 = $n12 ? $sum12 / $n12 : 0;
+            $big4 = $nB4 ? $sumB4 / $nB4 : 0;
+            $cnt = count($rBanks);
+            $bestTxt = $best12 ? $fmtR($best12['m12']) . ' (' . $best12['bank'] . ')' : '';
+            if ($isZh) {
+                $h1 = '今日越南银行利率 ' . $todayVn;
+                $title = $h1 . '：1–36 个月存款，' . $cnt . ' 家银行比较 | VNEconomics';
+                $desc = $best12
+                    ? $todayVn . ' 越南银行存款利率：12 个月最高 ' . $bestTxt . '，市场平均 ' . $fmtR($avg12) . '，Big4 ' . $fmtR($big4) . '。比较 ' . $cnt . ' 家银行 1–36 个月柜台与线上利率、国家银行利率与房贷模拟。'
+                    : '比较 30 多家越南银行 1 至 36 个月存款利率、国家银行政策利率与银行间利率。';
+                $labels = ['bank' => '银行', 'caption' => '柜台存款利率（%/年）', 'policy' => '国家银行政策利率', 'ib' => '银行间平均利率', 'term' => '期限', 'back' => '← 返回市场全景'];
+                $terms = ['1个月', '3个月', '6个月', '12个月', '18个月', '24个月', '36个月'];
+            } elseif ($isEn) {
+                $h1 = 'Bank Interest Rates Today ' . $todayVn;
+                $title = $h1 . ': 1–36 month deposits, ' . $cnt . ' banks compared | VNEconomics';
+                $desc = $best12
+                    ? 'Vietnam bank deposit rates ' . $todayVn . ': best 12-month ' . $bestTxt . ', market average ' . $fmtR($avg12) . ', Big4 ' . $fmtR($big4) . '. Compare ' . $cnt . ' banks from 1 to 36 months at the counter and online, SBV rates and a mortgage simulator.'
+                    : 'Compare 30+ Vietnam bank deposit rates from 1 to 36 months, SBV policy and interbank rates.';
+                $labels = ['bank' => 'Bank', 'caption' => 'Counter deposit rates (%/yr)', 'policy' => 'SBV policy rates', 'ib' => 'Average interbank rates', 'term' => 'Term', 'back' => '← Back to Market Hub'];
+                $terms = ['1M', '3M', '6M', '12M', '18M', '24M', '36M'];
+            } else {
+                $h1 = 'Lãi suất ngân hàng hôm nay ' . $todayVn;
+                $title = $h1 . ': tiết kiệm 1–36 tháng, so sánh ' . $cnt . ' ngân hàng | VNEconomics';
+                $desc = $best12
+                    ? 'Lãi suất ngân hàng hôm nay ' . $todayVn . ': cao nhất 12 tháng ' . $bestTxt . ', bình quân ' . $fmtR($avg12) . ', Big4 ' . $fmtR($big4) . '. So sánh lãi suất tiết kiệm ' . $cnt . ' ngân hàng kỳ hạn 1 đến 36 tháng tại quầy và online, lãi suất NHNN, mô phỏng vay mua nhà.'
+                    : 'So sánh lãi suất tiết kiệm hơn 30 ngân hàng kỳ hạn 1 đến 36 tháng, lãi suất điều hành và liên ngân hàng của NHNN.';
+                $labels = ['bank' => 'Ngân hàng', 'caption' => 'Lãi suất tiết kiệm tại quầy (%/năm)', 'policy' => 'Lãi suất điều hành NHNN', 'ib' => 'Lãi suất bình quân liên ngân hàng', 'term' => 'Kỳ hạn', 'back' => '← Quay về Tổng quan Thị trường VNEconomics'];
+                $terms = ['1 tháng', '3 tháng', '6 tháng', '12 tháng', '18 tháng', '24 tháng', '36 tháng'];
+            }
+            $escR = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
+            $rows = '';
+            foreach ($rBanks as $rb) {
+                $rows .= '<tr><td>' . $escR($rb['bank'] ?? '') . '</td>';
+                foreach (VNE_RATES_TERMS as $t) $rows .= '<td>' . $fmtR($rb[$t] ?? 0) . '</td>';
+                $rows .= '</tr>';
+            }
+            $head = '<thead><tr><th>' . $escR($labels['bank']) . '</th>' . implode('', array_map(static fn($t) => '<th>' . htmlspecialchars($t, ENT_QUOTES, 'UTF-8') . '</th>', $terms)) . '</tr></thead>';
+            $polRows = '';
+            foreach (($sbvR['policy'] ?? []) as $pr) {
+                $polRows .= '<tr><td>' . $escR($pr['name'] ?? '') . '</td><td>' . $fmtR($pr['rate'] ?? 0) . '</td></tr>';
+            }
+            $ibRows = '';
+            foreach (($sbvR['interbank'] ?? []) as $ir) {
+                $ibRows .= '<tr><td>' . $escR($ir['label'] ?? '') . '</td><td>' . $fmtR($ir['rate'] ?? 0) . '</td></tr>';
+            }
+            $bodyHtml = '<section><h1>' . $escR($h1) . '</h1><p>' . $escR($desc) . '</p>'
+                . ($rows !== '' ? '<table><caption>' . $escR($labels['caption']) . (!empty($rf['sourceDate']) ? ' · ' . $escR($rf['sourceDate']) : '') . '</caption>' . $head . '<tbody>' . $rows . '</tbody></table>' : '')
+                . ($polRows !== '' ? '<table><caption>' . $escR($labels['policy']) . '</caption><tbody>' . $polRows . '</tbody></table>' : '')
+                . ($ibRows !== '' ? '<table><caption>' . $escR($labels['ib']) . (!empty($sbvR['interbankDate']) ? ' · ' . $escR($sbvR['interbankDate']) : '') . '</caption><thead><tr><th>' . $escR($labels['term']) . '</th><th>%</th></tr></thead><tbody>' . $ibRows . '</tbody></table>' : '')
+                . '<p><a href="' . $escR($baseUrl . $localePrefix . '/thi-truong/') . '">' . $escR($labels['back']) . '</a></p></section>';
+            $schemas[] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'Dataset',
+                'name' => $h1,
+                'description' => $desc,
+                'creator' => ['@type' => 'Organization', 'name' => 'VNEconomics'],
+                'url' => $baseUrl . $localePrefix . '/lai-suat-ngan-hang/',
                 'isAccessibleForFree' => true,
                 'temporalCoverage' => $todayVn,
             ];

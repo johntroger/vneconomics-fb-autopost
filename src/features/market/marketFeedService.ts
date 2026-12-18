@@ -102,13 +102,13 @@ export const MARKET_MENU_ITEMS: MarketMenuItem[] = [
   {
     type: 'interest_rate',
     path: '/lai-suat-ngan-hang/',
-    titleVi: 'Lãi suất Ngân hàng & Quyết định Vay',
-    titleEn: 'Bank Deposit Rates & Loan Decision Advisor',
-    titleZh: '银行利率与贷款决策顾问',
-    descVi: 'Lãi suất tiết kiệm 30+ ngân hàng VN + Mô phỏng khoản vay ưu đãi/thả nổi, đánh giá DTI & Stress Test lãi suất',
-    descEn: 'Compare 30+ Vietnam bank deposit rates + Promo/floating loan simulator, DTI health & rate-shock stress test',
-    descZh: '对比 30+ 银行存款利率，模拟优惠/浮动利率贷款、DTI 负债率与利率压力测试',
-    sourceLabel: 'Techcombank Market Aggregator (30+ Banks) • VNE Credit Engine',
+    titleVi: 'Lãi suất ngân hàng hôm nay',
+    titleEn: 'Bank Interest Rates Today',
+    titleZh: '今日越南银行利率',
+    descVi: 'So sánh lãi suất tiết kiệm hơn 30 ngân hàng kỳ hạn 1 đến 36 tháng tại quầy và online, xếp hạng theo kỳ hạn, máy tính tiền lãi, đường cong lãi suất, lãi suất điều hành và liên ngân hàng của NHNN, mô phỏng vay mua nhà.',
+    descEn: 'Compare 30+ Vietnam bank deposit rates from 1 to 36 months at the counter and online: rankings by term, savings calculator, yield curve, SBV policy and interbank rates, and a mortgage simulator.',
+    descZh: '比较 30 多家越南银行 1 至 36 个月柜台与线上存款利率：按期限排名、利息计算器、收益率曲线、国家银行政策利率与银行间利率及房贷模拟器。',
+    sourceLabel: 'Techcombank • NHNN (SBV)',
     accentColor: '#059669',
   },
   {
@@ -166,6 +166,8 @@ export interface BankDepositTerms {
 
 export interface BankRateItem extends BankDepositTerms {
   bank: string;
+  /** Normalised id from the server (vietcombank, mbbank, cbbank…). */
+  key?: string;
   group: string;
   loanAvg?: number | null;
   online?: BankDepositTerms | null;
@@ -246,6 +248,9 @@ export interface MarketBundle {
     updatedAt: string;
     sourceDate?: string | null;
     source: string;
+    sourceUrl?: string;
+    /** false when the server fell back to its last good or built-in table. */
+    live?: boolean;
     banks: BankRateItem[];
   };
   updatedAt: string;

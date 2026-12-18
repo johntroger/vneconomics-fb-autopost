@@ -3,7 +3,6 @@ import { Link, useLocation } from 'react-router-dom';
 import {
   ArrowLeft,
   Globe2,
-  Landmark,
   Layers,
   RefreshCw,
   Sparkles,
@@ -20,7 +19,6 @@ import {
   subscribeBinanceRealtime,
   type MarketBundle,
 } from './marketFeedService.ts';
-import { LoanDecisionSimulator } from './LoanDecisionSimulator.tsx';
 import { MarketOverviewShowcase } from './MarketOverviewShowcase.tsx';
 import { MarketSidebarWidgets } from './MarketSidebarWidgets.tsx';
 import { getLanguage, tx } from '../../core/i18n/i18nService.ts';
@@ -36,6 +34,10 @@ import { buildFxFaq } from './fx/fxContent.ts';
 import { fetchFxBanks, getCachedFxBanks } from './fx/fxService.ts';
 import { compareBanks, formatRate, type FxBanksData } from './fx/fxModel.ts';
 import { StockMarketSection } from './stock/StockMarketSection.tsx';
+import { RatesSection } from './rates/RatesSection.tsx';
+import { buildRatesFaq } from './rates/ratesContent.ts';
+import { fetchSbvRates, getCachedSbvRates } from './rates/ratesService.ts';
+import { countAtCap, formatRatePct, onlineBonus, termStats, type SbvRates } from './rates/ratesModel.ts';
 import { buildStockFaq } from './stock/stockContent.ts';
 import { fetchStockBoard, getCachedStockBoard } from './stock/stockService.ts';
 import { breadth as stockBreadth, foreignFlow as stockForeignFlow, formatMoneyMn, formatPct as formatStockPct, formatPoints, formatSigned as formatStockSigned, isLivePhase, sessionPhase, vnClock, type StockBoard } from './stock/stockModel.ts';
@@ -74,7 +76,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
   const [bundle, setBundle] = useState<MarketBundle>(() => getCachedMarketBundle());
   const todayLabel = vnTodayLabel();
   const baseTitle = lang === 'zh' ? activeSpec.titleZh : isEn ? activeSpec.titleEn : activeSpec.titleVi;
-  const specTitle = activeType === 'gold' || activeType === 'crypto' || activeType === 'stock' || activeType === 'forex' ? `${baseTitle} ${todayLabel}` : baseTitle;
+  const specTitle = activeType === 'gold' || activeType === 'crypto' || activeType === 'stock' || activeType === 'interest_rate' || activeType === 'forex' ? `${baseTitle} ${todayLabel}` : baseTitle;
   const specDesc = lang === 'zh' ? activeSpec.descZh : isEn ? activeSpec.descEn : activeSpec.descVi;
 
   // Live gold figures shared by the FAQ (visible + JSON-LD) and the SEO description
@@ -201,6 +203,45 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
     };
   }, [stockBoard, todayLabel]);
   const stockFaq = useMemo(() => buildStockFaq(lang, stockFaqInput), [lang, stockFaqInput]);
+  // Interest rates: SBV policy/interbank feed + live FAQ figures (visible + JSON-LD) and SEO description
+  const [sbvRates, setSbvRates] = useState<SbvRates | null>(() => getCachedSbvRates());
+  useEffect(() => {
+    if (activeType !== 'interest_rate') return;
+    let alive = true;
+    void fetchSbvRates().then((d) => {
+      if (alive && d) setSbvRates(d);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [activeType]);
+  const ratesFaqInput = useMemo(() => {
+    const banks = bundle.rates.banks || [];
+    const c12 = termStats(banks, 'm12', 'counter');
+    const o12 = termStats(banks, 'm12', 'online');
+    const c6 = termStats(banks, 'm6', 'counter');
+    const bonuses = banks.map((b) => onlineBonus(b, 'm12')).filter((v) => v > 0);
+    const cpiLatest = bundle.macro?.indicators?.cpiInflation?.latest?.value;
+    return {
+      updatedLabel: bundle.rates.sourceDate || todayLabel,
+      bankCount: banks.length,
+      best12Bank: c12.best.map((b) => b.bank).join(', '),
+      best12Rate: c12.max,
+      best12OnlineBank: o12.best.map((b) => b.bank).join(', '),
+      best12OnlineRate: o12.max > c12.max || bonuses.length ? o12.max : 0,
+      avg12: c12.avg,
+      big4Avg12: c12.big4Avg,
+      best6Bank: c6.best.map((b) => b.bank).join(', '),
+      best6Rate: c6.max,
+      avgOnlineBonus12: bonuses.length ? bonuses.reduce((a, v) => a + v, 0) / banks.length : 0,
+      capCount: countAtCap(banks, 'm3', 'counter'),
+      interbankOn: sbvRates?.interbank.find((r) => r.term === 'on')?.rate || 0,
+      interbankDate: sbvRates?.interbankDate || '',
+      refinancing: sbvRates?.policy.find((p) => p.id === 'refinancing')?.rate || 4.5,
+      cpi: typeof cpiLatest === 'number' && cpiLatest > 0 ? cpiLatest : 3.3,
+    };
+  }, [bundle.rates, bundle.macro, sbvRates, todayLabel]);
+  const ratesFaq = useMemo(() => buildRatesFaq(lang, ratesFaqInput), [lang, ratesFaqInput]);
   const [cryptoExtraTicker, setCryptoExtraTicker] = useState<{ symbol: string; price: number; ch: number } | null>(null);
 
   const [refreshing, setRefreshing] = useState(false);
@@ -212,9 +253,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
   // Compound Interest Calculator & Loan Decision Simulator state
   const [rateChannel, setRateChannel] = useState<'counter' | 'online'>('counter');
   const [selectedLoanBank, setSelectedLoanBank] = useState<string>('Vietcombank');
-  const [bankGroupFilter, setBankGroupFilter] = useState<'All' | 'Big4' | 'TMCP'>('All');
   const [principal, setPrincipal] = useState(100000000);
-  const [annualRate, setAnnualRate] = useState(5.2);
   const [years, setYears] = useState(5);
 
   // AI BYOK analysis
@@ -300,6 +339,29 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
         },
       ];
     }
+    if (activeType === 'interest_rate') {
+      return [
+        { ...datasetSchema, isAccessibleForFree: true, temporalCoverage: todayLabel, url: 'https://vneconomics.com/lai-suat-ngan-hang/' },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: ratesFaq.map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: { '@type': 'Answer', text: f.a },
+          })),
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'VNEconomics', item: 'https://vneconomics.com/' },
+            { '@type': 'ListItem', position: 2, name: tx({ vi: 'Thị trường', en: 'Markets', zh: '市场' }), item: 'https://vneconomics.com/thi-truong/' },
+            { '@type': 'ListItem', position: 3, name: baseTitle, item: 'https://vneconomics.com/lai-suat-ngan-hang/' },
+          ],
+        },
+      ];
+    }
     if (activeType === 'stock') {
       return [
         datasetSchema,
@@ -347,7 +409,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
         },
       },
     ];
-  }, [activeType, activeSpec.path, isEn, specDesc, specTitle, goldFaq, cryptoFaq, fxFaq, stockFaq, baseTitle]);
+  }, [activeType, activeSpec.path, isEn, specDesc, specTitle, goldFaq, cryptoFaq, fxFaq, stockFaq, ratesFaq, todayLabel, baseTitle]);
 
   const goldSeoDesc = (() => {
     if (activeType === 'crypto') {
@@ -369,6 +431,17 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
       if (lang === 'zh') return `${todayLabel} 美元兑越南盾汇率：Vietcombank 买入 ${buy}、卖出 ${usd}，欧元 ${eur}。比较 Vietcombank、BIDV、Techcombank、Eximbank 牌价，查看 7 天至 1 年走势并换算 20 多种外币。`;
       if (isEn) return `USD to VND today ${todayLabel}: Vietcombank buys at ${buy} and sells at ${usd}, EUR ${eur}. Compare Vietcombank, BIDV, Techcombank and Eximbank, see 7-day to 1-year charts and convert 20+ currencies.`;
       return `Tỷ giá USD hôm nay ${todayLabel}: Vietcombank mua ${buy}, bán ${usd}; Euro ${eur}. So sánh tỷ giá Vietcombank, BIDV, Techcombank, Eximbank, biểu đồ 7 ngày đến 1 năm, quy đổi hơn 20 ngoại tệ.`;
+    }
+    if (activeType === 'interest_rate') {
+      const d = ratesFaqInput;
+      if (!d.best12Rate) return specDesc;
+      const best = formatRatePct(d.best12Rate, lang);
+      const avg = formatRatePct(d.avg12, lang);
+      const big4 = formatRatePct(d.big4Avg12, lang);
+      const firstBest = d.best12Bank.split(', ')[0];
+      if (lang === 'zh') return `${todayLabel} 越南银行存款利率：12 个月最高 ${best}（${firstBest}），市场平均 ${avg}，Big4 ${big4}。比较 ${d.bankCount} 家银行 1–36 个月柜台与线上利率，利息计算器、收益率曲线、国家银行利率与房贷模拟。`;
+      if (isEn) return `Vietnam bank deposit rates ${todayLabel}: best 12-month ${best} (${firstBest}), market average ${avg}, Big4 ${big4}. Compare ${d.bankCount} banks from 1 to 36 months at the counter and online, with a savings calculator, yield curve, SBV rates and a mortgage simulator.`;
+      return `Lãi suất ngân hàng hôm nay ${todayLabel}: cao nhất 12 tháng ${best} (${firstBest}), bình quân ${avg}, Big4 ${big4}. So sánh lãi suất tiết kiệm ${d.bankCount} ngân hàng kỳ hạn 1 đến 36 tháng tại quầy và online, máy tính tiền lãi, lãi suất NHNN, mô phỏng vay mua nhà.`;
     }
     if (activeType === 'stock') {
       const d = stockFaqInput;
@@ -397,6 +470,8 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
           ? `${specTitle}: ${tx({ vi: 'USD, Euro, Yên, so sánh ngân hàng', en: 'USD, EUR, JPY, bank comparison', zh: '美元、欧元、日元、银行比较' })} | VNEconomics`
         : activeType === 'stock'
           ? `${specTitle}: ${tx({ vi: 'VN-Index, VN30, bảng giá cổ phiếu', en: 'VN-Index, VN30, live price board', zh: 'VN-Index、VN30、股票行情表' })} | VNEconomics`
+        : activeType === 'interest_rate'
+          ? `${specTitle}: ${tx({ vi: `tiết kiệm 1–36 tháng, so sánh ${bundle.rates.banks.length} ngân hàng`, en: `1–36 month deposits, ${bundle.rates.banks.length} banks compared`, zh: `1–36 个月存款，${bundle.rates.banks.length} 家银行比较` })} | VNEconomics`
         : isEn ? `${specTitle} | VNEconomics Market Data` : `${specTitle} | Dữ liệu Thị trường VNEconomics`,
     description: goldSeoDesc,
     canonicalPath: location.pathname,
@@ -680,203 +755,19 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
           {/* 4. FOREX: bank comparison, Vietcombank history chart, converter, full table, FAQ */}
           {activeType === 'forex' && <FxRateSection bundle={bundle} banksData={fxBanks} lang={lang} faq={fxFaq} />}
 
-          {/* 5. INTEREST RATES */}
-          {activeType === 'interest_rate' && (() => {
-            const getBankM12 = (b: MarketBundle['rates']['banks'][number]) =>
-              rateChannel === 'online' && b.online?.m12 ? b.online.m12 : b.m12;
-            const topDepositBank = [...bundle.rates.banks].sort((a, b) => getBankM12(b) - getBankM12(a))[0];
-            const big4Banks = bundle.rates.banks.filter((b) => b.group === 'Big4');
-            const big4Avg12m =
-              big4Banks.length > 0
-                ? big4Banks.reduce((sum, b) => sum + getBankM12(b), 0) / big4Banks.length
-                : 4.7;
-            const avgMarket12m =
-              bundle.rates.banks.length > 0
-                ? bundle.rates.banks.reduce((sum, b) => sum + getBankM12(b), 0) / bundle.rates.banks.length
-                : 5.2;
-            const filteredBanks =
-              bankGroupFilter === 'All'
-                ? bundle.rates.banks
-                : bundle.rates.banks.filter((b) => b.group === bankGroupFilter);
-
-            return (
-              <div className="space-y-6">
-                {/* Market Rate Pulse Summary */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div className="p-4 rounded-2xl border border-emerald-300/60 dark:border-emerald-800 bg-emerald-50/40 dark:bg-emerald-950/20 space-y-1">
-                    <div className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">
-                      {tx({ vi: "Lãi tiết kiệm 12T cao nhất", en: "Highest 12M Deposit Rate", zh: "最高 12M 存款利率" })}
-                    </div>
-                    <div className="text-xl font-bold tabular-nums">
-                      {topDepositBank ? `${getBankM12(topDepositBank).toFixed(2)}% • ${topDepositBank.bank}` : '—'}
-                    </div>
-                    <div className="text-[11px] text-ink-500">
-                      {rateChannel === 'online'
-                        ? tx({ vi: "Kênh gửi Online", en: "Online channel", zh: "线上渠道" })
-                        : tx({ vi: "Kênh gửi Tại quầy", en: "Counter channel", zh: "柜台渠道" })}
-                    </div>
-                  </div>
-
-                  <div className="p-4 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-1">
-                    <div className="text-xs font-semibold text-ink-500">
-                      {tx({ vi: "Trung bình 12T nhóm Big4", en: "Big4 Average 12M Base", zh: "Big4 12M 基准均值" })}
-                    </div>
-                    <div className="text-xl font-bold tabular-nums text-[#146EBE] dark:text-sky-400">
-                      {big4Avg12m.toFixed(2)}%/yr
-                    </div>
-                    <div className="text-[11px] text-ink-500">
-                      {tx({ vi: "Mốc cơ sở vay mua nhà lãi thấp", en: "Low-cost mortgage benchmark", zh: "低成本房贷基准" })}
-                    </div>
-                  </div>
-
-                  <div className="p-4 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-1">
-                    <div className="text-xs font-semibold text-ink-500">
-                      {tx({ vi: "Lãi vay thả nổi dự kiến (+3.5%)", en: "Est. Floating Loan Rate (+3.5%)", zh: "预计浮动贷款利率 (+3.5%)" })}
-                    </div>
-                    <div className="text-xl font-bold tabular-nums text-amber-600 dark:text-amber-400">
-                      {(big4Avg12m + 3.5).toFixed(2)}% – {(avgMarket12m + 3.5).toFixed(2)}%
-                    </div>
-                    <div className="text-[11px] text-ink-500">
-                      {tx({ vi: "Biên tham chiếu Big4 → TMCP", en: "Big4 vs Commercial Bank range", zh: "Big4 与商业银行区间" })}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Interactive Loan Decision & Stress-Test Simulator */}
-                <LoanDecisionSimulator
-                  banks={bundle.rates.banks}
-                  rateChannel={rateChannel}
-                  selectedBankName={selectedLoanBank}
-                  onSelectBankName={setSelectedLoanBank}
-                  isEn={isEn}
-                />
-
-                {/* Full 30+ Bank Deposit & Reference Loan Table */}
-                <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-4">
-                  <div className="flex items-center justify-between flex-wrap gap-3">
-                    <div className="space-y-1">
-                      <h2 className="font-bold text-sm flex items-center gap-2">
-                        <Landmark className="w-4 h-4 text-emerald-600" />
-                        {isEn
-                          ? `Vietnam Commercial Bank Deposit Rates (%/year) — ${bundle.rates.banks.length} Banks`
-                          : `Bảng Lãi suất Tiết kiệm ${bundle.rates.banks.length} Ngân hàng Việt Nam (%/năm)`}
-                      </h2>
-                      <div className="text-[11px] text-ink-500">
-                        {bundle.rates.source}
-                        {bundle.rates.sourceDate ? ` • ${tx({ vi: "Cập nhật", en: "Updated", zh: "已更新" })} ${bundle.rates.sourceDate}` : ''}
-                        {' • '}
-                        {tx({ vi: "Bấm vào ngân hàng bất kỳ để nạp vào Bộ Mô phỏng Vay & Máy tính Lãi kép", en: "Click any bank row to sync with Loan Simulator & Compound Calculator", zh: "点击任意银行行同步至贷款模拟器与复利计算器" })}
-                      </div>
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-2">
-                      <div className="inline-flex rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-800 p-0.5 text-xs font-semibold">
-                        {(['All', 'Big4', 'TMCP'] as const).map((grp) => (
-                          <button
-                            key={grp}
-                            type="button"
-                            onClick={() => setBankGroupFilter(grp)}
-                            className={`px-2.5 py-1.5 rounded-lg transition-colors ${
-                              bankGroupFilter === grp
-                                ? 'bg-[#146EBE] text-white shadow-sm'
-                                : 'text-ink-600 dark:text-ink-300 hover:text-ink-900 dark:hover:text-white'
-                            }`}
-                          >
-                            {grp === 'All' ? (tx({ vi: "Tất cả", en: "All", zh: "全部" })) : grp}
-                          </button>
-                        ))}
-                      </div>
-
-                      <div className="inline-flex rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-800 p-0.5 text-xs font-semibold">
-                        <button
-                          type="button"
-                          onClick={() => setRateChannel('counter')}
-                          className={`px-3 py-1.5 rounded-lg transition-colors ${
-                            rateChannel === 'counter'
-                              ? 'bg-emerald-600 text-white shadow-sm'
-                              : 'text-ink-600 dark:text-ink-300 hover:text-ink-900 dark:hover:text-white'
-                          }`}
-                        >
-                          {tx({ vi: "Tại quầy", en: "At Counter", zh: "柜台" })}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setRateChannel('online')}
-                          className={`px-3 py-1.5 rounded-lg transition-colors ${
-                            rateChannel === 'online'
-                              ? 'bg-emerald-600 text-white shadow-sm'
-                              : 'text-ink-600 dark:text-ink-300 hover:text-ink-900 dark:hover:text-white'
-                          }`}
-                        >
-                          {tx({ vi: "Gửi Online", en: "Online", zh: "线上" })}
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="overflow-x-auto">
-                    <table className="w-full text-xs text-left">
-                      <thead>
-                        <tr className="border-b border-paper-200 dark:border-ink-800 text-ink-500">
-                          <th className="py-2 pr-3">{tx({ vi: "Ngân hàng", en: "Bank", zh: "银行" })}</th>
-                          <th className="py-2 pr-2">{tx({ vi: "Nhóm", en: "Group", zh: "组别" })}</th>
-                          <th className="py-2 text-right">1M</th>
-                          <th className="py-2 text-right">3M</th>
-                          <th className="py-2 text-right">6M</th>
-                          <th className="py-2 text-right">12M</th>
-                          <th className="py-2 text-right">18M</th>
-                          <th className="py-2 text-right">24M</th>
-                          <th className="py-2 text-right">36M</th>
-                          <th className="py-2 pl-3 text-right">{tx({ vi: "Vay TB", en: "Avg Loan", zh: "平均贷款" })}</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-paper-200 dark:divide-ink-800 tabular-nums">
-                        {filteredBanks.map((b) => {
-                          const rowRates = rateChannel === 'online' && b.online ? b.online : b;
-                          const fmtRate = (v?: number) => (typeof v === 'number' && v > 0 ? `${v.toFixed(2)}%` : '—');
-                          const isSelected = b.bank === selectedLoanBank;
-                          return (
-                            <tr
-                              key={b.bank}
-                              onClick={() => {
-                                setAnnualRate(rowRates.m12 || b.m12);
-                                setSelectedLoanBank(b.bank);
-                              }}
-                              className={`cursor-pointer transition-colors ${
-                                isSelected
-                                  ? 'bg-emerald-50/80 dark:bg-emerald-950/30'
-                                  : 'hover:bg-paper-100 dark:hover:bg-ink-800/50'
-                              }`}
-                            >
-                              <td className="py-2.5 pr-3 font-bold whitespace-nowrap">
-                                {b.bank}
-                                {isSelected && (
-                                  <span className="ml-1.5 text-[10px] px-1.5 py-0.5 rounded bg-emerald-600 text-white font-semibold">
-                                    {tx({ vi: "Đang chọn", en: "Active", zh: "当前选中" })}
-                                  </span>
-                                )}
-                              </td>
-                              <td className="py-2.5 pr-2 text-ink-500">{b.group}</td>
-                              <td className="py-2.5 text-right">{fmtRate(rowRates.m1)}</td>
-                              <td className="py-2.5 text-right">{fmtRate(rowRates.m3)}</td>
-                              <td className="py-2.5 text-right">{fmtRate(rowRates.m6)}</td>
-                              <td className="py-2.5 text-right font-bold text-emerald-600">{fmtRate(rowRates.m12)}</td>
-                              <td className="py-2.5 text-right">{fmtRate(rowRates.m18)}</td>
-                              <td className="py-2.5 text-right">{fmtRate(rowRates.m24)}</td>
-                              <td className="py-2.5 text-right">{fmtRate(rowRates.m36)}</td>
-                              <td className="py-2.5 pl-3 text-right text-amber-600 font-semibold">
-                                {typeof b.loanAvg === 'number' ? `${b.loanAvg.toFixed(2)}%` : '—'}
-                              </td>
-                            </tr>
-                          );
-                        })}
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-              </div>
-            );
-          })()}
+          {/* 5. INTEREST RATES: headline, ranking by term, calculator, full table, yield curve, history, SBV, loan simulator, FAQ */}
+          {activeType === 'interest_rate' && (
+            <RatesSection
+              bundle={bundle}
+              lang={lang}
+              faq={ratesFaq}
+              sbv={sbvRates}
+              channel={rateChannel}
+              onChannel={setRateChannel}
+              selectedBank={selectedLoanBank}
+              onSelectBank={setSelectedLoanBank}
+            />
+          )}
 
           {/* 6. STOCK MARKET: indices, chart, breadth, heatmap, movers, foreign flows, price board, calculator, FAQ */}
           {activeType === 'stock' && (
@@ -1042,7 +933,6 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
             rateChannel={rateChannel}
             principal={principal}
             setPrincipal={setPrincipal}
-            annualRate={annualRate}
             years={years}
             setYears={setYears}
             isEn={isEn}
