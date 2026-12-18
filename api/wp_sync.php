@@ -112,6 +112,56 @@ function extractViteBundleArticles(string $baseUrl, array $siteConf = []): array
 
     $js = $bundle['body'];
     $articles = [];
+
+    // Hỗ trợ định dạng mới của Vite: JSON.parse('...')
+    if (preg_match('/JSON\.parse\(\'([^\']+(?:\\\\\'[^\']*)*)\'\)/', $js, $jm)) {
+        $decodedList = json_decode(stripcslashes($jm[1]), true);
+        if (is_array($decodedList)) {
+            foreach ($decodedList as $row) {
+                $slug = trim((string)($row['slug'] ?? ''));
+                $title = trim((string)($row['title'] ?? ''));
+                if ($slug === '' || $title === '') continue;
+
+                $wpId = (int)($row['wpId'] ?? $row['id'] ?? crc32($slug));
+                $catLabel = trim((string)($row['category'] ?? 'Tổng Hợp'));
+                $catSlug  = trim((string)($row['categorySlug'] ?? ''));
+                if ($catSlug === '' && $catLabel !== '') {
+                    $catSlug = slugifyVietnamese($catLabel);
+                }
+                $featuredImg = trim((string)($row['featuredImage'] ?? $row['image'] ?? ''));
+                if ($featuredImg === '' && !empty($siteConf['default_image'])) {
+                    $featuredImg = trim($siteConf['default_image']);
+                }
+                $publishedAt = trim((string)($row['publishedAt'] ?? $row['observed_at'] ?? ''));
+                $contentHtml = (string)($row['content'] ?? '');
+                if ($isLibraryBundle) {
+                    $extraMeta = [];
+                    if (!empty($row['license'])) $extraMeta[] = "<p><strong>Giấy phép:</strong> {$row['license']}</p>";
+                    if (!empty($row['requirements'])) $extraMeta[] = "<p><strong>Yêu cầu:</strong> {$row['requirements']}</p>";
+                    if (!empty($extraMeta)) {
+                        $contentHtml .= "\n" . implode("\n", $extraMeta);
+                    }
+                }
+                $itemPath = $isLibraryBundle ? ('san-pham/' . ltrim($slug, '/')) : ltrim($slug, '/');
+                $articles[] = [
+                    'wp_id'          => $wpId,
+                    'slug'           => $slug,
+                    'title'          => html_entity_decode(strip_tags($title), ENT_QUOTES | ENT_HTML5, 'UTF-8'),
+                    'link'           => $baseUrl . '/' . $itemPath,
+                    'category_slug'  => $catSlug ?: 'general',
+                    'category_label' => $catLabel ?: 'Tổng Hợp',
+                    'image_url'      => $featuredImg,
+                    'excerpt_html'   => (string)($row['excerpt'] ?? ''),
+                    'content_html'   => $contentHtml,
+                    'published_at'   => !empty($publishedAt) ? date('Y-m-d H:i:s', strtotime($publishedAt)) : null
+                ];
+            }
+            if (!empty($articles)) {
+                return ['ok' => true, 'error' => null, 'articles' => $articles];
+            }
+        }
+    }
+
     $offset = 0;
 
     // Quét tuần tự từng item có dạng {id:...,[wpId:...,]slug:"..."
