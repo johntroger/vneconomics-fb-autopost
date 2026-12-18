@@ -41,6 +41,14 @@ interface Props {
   /** price picked from the book; nonce makes repeated clicks on the same price work */
   picked: { priceVne: number; nonce: number } | null;
   onSubmit: (order: OrderSubmit) => void;
+  /** taker fee for market orders (default: crypto 0.1%) */
+  feeRate?: number;
+  /** unit shown after the position quantity (default: the base coin) */
+  qtyLabel?: string;
+  /** when set, market orders are disabled and this reason is shown (limit orders still queue) */
+  marketBlockedReason?: string;
+  /** extra rows rendered at the end of the order preview */
+  extraPreview?: (p: { notionalVne: number; qty: number; entryVne: number }) => React.ReactNode;
 }
 
 const MIN_MARGIN = 10;
@@ -51,7 +59,7 @@ export function tpSlIssueText(issue: TpSlIssue): string {
   return tx({ vi: "Cắt lỗ nằm sau giá thanh lý nên sẽ không kịp chạy: hãy kéo SL gần giá vào hơn hoặc giảm đòn bẩy.", en: "The stop sits beyond the liquidation price and would never fire: move it closer or lower the leverage.", zh: "止损位于强平价之外，永远不会触发：请调近止损或降低杠杆。" });
 }
 
-export const CryptoOrderForm: React.FC<Props> = ({ lang, base, pairLabel, markVne, book, balanceVne, picked, onSubmit }) => {
+export const CryptoOrderForm: React.FC<Props> = ({ lang, base, pairLabel, markVne, book, balanceVne, picked, onSubmit, feeRate = CRYPTO_FEE_RATE, qtyLabel, marketBlockedReason, extraPreview }) => {
   const [side, setSide] = useState<OrderSide>('long');
   const [orderType, setOrderType] = useState<OrderType>('market');
   const [leverage, setLeverage] = useState<1 | 2 | 5>(1);
@@ -88,7 +96,7 @@ export const CryptoOrderForm: React.FC<Props> = ({ lang, base, pairLabel, markVn
     marginVne,
     leverage,
     entryVne,
-    feeRate: orderType === 'limit' ? -MAKER_REBATE_RATE : CRYPTO_FEE_RATE,
+    feeRate: orderType === 'limit' ? -MAKER_REBATE_RATE : feeRate,
     tpVne,
     slVne,
   });
@@ -102,9 +110,12 @@ export const CryptoOrderForm: React.FC<Props> = ({ lang, base, pairLabel, markVn
   const limitWillFillNow =
     orderType === 'limit' && limitVne > 0 && ((side === 'long' && limitVne >= markVne) || (side === 'short' && limitVne <= markVne));
 
+  const marketBlocked = orderType === 'market' && Boolean(marketBlockedReason);
+  const feePctText = `${(feeRate * 100).toLocaleString(lang === 'vi' ? 'vi-VN' : 'en-US', { maximumFractionDigits: 3 })}%`;
+
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (marginError || issues.length > 0) return;
+    if (marginError || issues.length > 0 || marketBlocked) return;
     onSubmit({
       side,
       orderType,
@@ -249,7 +260,7 @@ export const CryptoOrderForm: React.FC<Props> = ({ lang, base, pairLabel, markVn
         <dl className="p-2.5 rounded-xl bg-paper-100 dark:bg-ink-950 border border-paper-200 dark:border-ink-800 space-y-1 text-[11px] tabular-nums">
           <div className="flex justify-between gap-2">
             <dt className="text-ink-500">{tx({ vi: "Giá trị vị thế", en: "Position value", zh: "仓位价值" })}</dt>
-            <dd className="font-bold">{formatVne(preview.notionalVne, lang, 0)} VNE ≈ {formatQty(preview.qty, lang)} {base}</dd>
+            <dd className="font-bold">{formatVne(preview.notionalVne, lang, 0)} VNE ≈ {formatQty(preview.qty, lang)} {qtyLabel ?? base}</dd>
           </div>
           <div className="flex justify-between gap-2">
             <dt className="text-ink-500">{orderType === 'limit' ? tx({ vi: "Giá vào (giới hạn)", en: "Entry (limit)", zh: "开仓价（限价）" }) : tx({ vi: "Giá khớp dự kiến", en: "Est. fill price", zh: "预估成交价" })}</dt>
@@ -264,7 +275,7 @@ export const CryptoOrderForm: React.FC<Props> = ({ lang, base, pairLabel, markVn
             </div>
           )}
           <div className="flex justify-between gap-2">
-            <dt className="text-ink-500">{orderType === 'limit' ? tx({ vi: "Hoàn phí maker", en: "Maker rebate", zh: "挂单返佣" }) : tx({ vi: "Phí taker 0,1%", en: "Taker fee 0.1%", zh: "吃单费 0.1%" })}</dt>
+            <dt className="text-ink-500">{orderType === 'limit' ? tx({ vi: "Hoàn phí maker", en: "Maker rebate", zh: "挂单返佣" }) : tx({ vi: `Phí taker ${feePctText}`, en: `Taker fee ${feePctText}`, zh: `吃单费 ${feePctText}` })}</dt>
             <dd className="font-bold">{orderType === 'limit' ? '+' : '−'}{formatVne(Math.abs(preview.feeVne), lang, 3)} VNE</dd>
           </div>
           <div className="flex justify-between gap-2">
@@ -291,7 +302,15 @@ export const CryptoOrderForm: React.FC<Props> = ({ lang, base, pairLabel, markVn
               </div>
             </>
           )}
+          {extraPreview?.({ notionalVne: preview.notionalVne, qty: preview.qty, entryVne })}
         </dl>
+
+        {marketBlocked && (
+          <p className="flex gap-1 p-2 rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-900 text-[10px] text-amber-800 dark:text-amber-300">
+            <Info className="w-3 h-3 shrink-0 mt-px" />
+            {marketBlockedReason}
+          </p>
+        )}
 
         {leverage === 5 && (
           <p className="flex gap-1 text-[10px] text-amber-700 dark:text-amber-400">
@@ -302,7 +321,7 @@ export const CryptoOrderForm: React.FC<Props> = ({ lang, base, pairLabel, markVn
 
         <button
           type="submit"
-          disabled={Boolean(marginError) || issues.length > 0}
+          disabled={Boolean(marginError) || issues.length > 0 || marketBlocked}
           className={`w-full py-2.5 rounded-xl text-white font-bold transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${
             side === 'long' ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-rose-600 hover:bg-rose-700'
           }`}

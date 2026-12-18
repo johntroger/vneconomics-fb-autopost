@@ -13,6 +13,7 @@ require_once __DIR__ . '/core/fx_rates.php';
 require_once __DIR__ . '/core/stock_prices.php';
 require_once __DIR__ . '/core/interest_rates.php';
 require_once __DIR__ . '/core/macro_commodities.php';
+require_once __DIR__ . '/core/commodity_sim.php';
 require_once __DIR__ . '/core/defi_onchain.php';
 
 $baseUrl = 'https://vneconomics.com';
@@ -463,6 +464,63 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             'applicationCategory' => 'EducationalApplication',
             'operatingSystem' => 'Web',
             'url' => $baseUrl . $localePrefix . '/mo-phong/san-chung-khoan/',
+            'description' => $desc,
+        ];
+        $schemas[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faqEntities];
+    }
+    // 4c4. Sàn Hàng hóa Mô phỏng (/mo-phong/san-hang-hoa/)
+    elseif (count($segments) >= 2 && $segments[0] === 'mo-phong' && $segments[1] === 'san-hang-hoa') {
+        $title = $isZh
+            ? '大宗商品模拟交易所：黄金、原油、咖啡、玉米真实期货价格 | VNEconomics'
+            : ($isEn
+                ? 'Commodity Exchange Simulator: real gold, oil, coffee and corn futures | VNEconomics'
+                : 'Sàn Hàng hóa Mô phỏng: giá vàng, dầu, cà phê, ngô thật | VNEconomics');
+        $desc = $isZh
+            ? '使用 VNE 积分在 CME、ICE 真实价格上练习交易 23 种商品期货（黄金、白银、布伦特、WTI、天然气、铜、咖啡、可可、玉米、大豆、小麦……）：越南时间交易时段、MXV 合约代码、最小变动价位、保证金、杠杆、止盈止损。'
+            : ($isEn
+                ? 'Practise trading 23 commodity futures (gold, silver, Brent, WTI, gas, copper, coffee, cocoa, corn, soybeans, wheat…) with VNE Points on real CME and ICE prices: Vietnam-time sessions, MXV contract codes, tick sizes, margin, leverage, take-profit and stop-loss.'
+                : 'Luyện giao dịch 23 hợp đồng tương lai hàng hóa (vàng, bạc, dầu Brent, WTI, khí, đồng, cà phê, ca cao, ngô, đậu tương, lúa mì…) bằng VNE Points trên giá thật CME, ICE: giờ giao dịch theo giờ Việt Nam, mã hợp đồng MXV, bước giá, ký quỹ, đòn bẩy, chốt lời, cắt lỗ.');
+        $faqSsr = $isZh ? [
+            ['大宗商品模拟交易所使用真钱吗？', '不使用。您用 VNE 积分（学习积分，约定 1 VNE = 1,000 越南盾）交易，不能充值或提现真钱。价格是国际交易所期货合约的真实价格。'],
+            ['价格来自哪里，有延迟吗？', '价格为 CME、NYMEX、COMEX、CBOT 和 ICE US 的近月合约，经 Yahoo Finance 获取，每分钟更新。这些交易所的免费数据比实时行情延迟约 10 分钟。'],
+            ['VNE 价格如何计算？', '一个单位（盎司、桶、蒲式耳、磅……）的 VNE 价格 = 美元价格 × 美元兑越南盾汇率 ÷ 1,000。以美分报价的咖啡、玉米、糖等先换算成美元。'],
+            ['在越南哪里交易商品期货？', '通过越南商品交易所（MXV，隶属工贸部）及其经纪会员。根据经第 51/2018/ND-CP 号议定修订的第 158/2006/ND-CP 号议定，MXV 与 CME、ICE 等国际交易所联通。'],
+        ] : ($isEn ? [
+            ['Does the commodity simulator use real money?', 'No. You trade with VNE Points (learning points, 1 VNE = 1,000 VND by convention) and cannot deposit or withdraw real money. Prices are real futures prices from international exchanges.'],
+            ['Where do prices come from, and are they delayed?', 'Prices are the front-month contracts on CME, NYMEX, COMEX, CBOT and ICE US, taken from Yahoo Finance and refreshed every minute. Free data from these exchanges runs about 10 minutes behind real time.'],
+            ['How is the VNE price calculated?', 'The VNE price of one unit (ounce, barrel, bushel, pound…) = USD price × USD/VND ÷ 1,000. Coffee, corn, sugar and other products quoted in US cents are converted to dollars first.'],
+            ['Where are commodity futures traded in Vietnam?', 'Through the Mercantile Exchange of Vietnam (MXV, under the Ministry of Industry and Trade) and its brokerage members. MXV is linked to CME, ICE and other exchanges under Decree 158/2006/ND-CP as amended by Decree 51/2018/ND-CP.'],
+        ] : [
+            ['Sàn hàng hóa mô phỏng có dùng tiền thật không?', 'Không. Bạn giao dịch bằng VNE Points (điểm học tập, quy ước 1 VNE = 1.000 VNĐ) và không thể nạp hay rút tiền thật. Giá là giá thật của hợp đồng tương lai trên các sàn quốc tế.'],
+            ['Giá lấy từ đâu, có trễ không?', 'Giá là hợp đồng tháng gần nhất trên CME, NYMEX, COMEX, CBOT và ICE US, lấy qua Yahoo Finance và cập nhật mỗi phút. Dữ liệu miễn phí của các sàn này trễ khoảng 10 phút so với thời gian thực.'],
+            ['Giá VNE được tính thế nào?', 'Giá VNE của một đơn vị hàng hóa (ounce, thùng, giạ, pound…) = giá USD × tỷ giá USD/VND ÷ 1.000. Giá cà phê, ngô, đường… niêm yết bằng cent Mỹ được đổi sang USD trước.'],
+            ['Ở Việt Nam giao dịch hàng hóa phái sinh ở đâu?', 'Qua Sở Giao dịch Hàng hóa Việt Nam (MXV, thuộc Bộ Công Thương) và các thành viên kinh doanh của MXV. MXV liên thông với CME, ICE và các sàn quốc tế khác, theo Nghị định 158/2006/NĐ-CP được sửa đổi bởi Nghị định 51/2018/NĐ-CP.'],
+        ]);
+        $bodyHtml = '<section><h1>' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . '</h1><p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p>';
+        $simQuotes = function_exists('vneGetCommodityQuotes') ? vneGetCommodityQuotes(false) : [];
+        if (!empty($simQuotes['items']) && is_array($simQuotes['items'])) {
+            $bodyHtml .= '<ul>';
+            foreach (array_slice($simQuotes['items'], 0, 23) as $it) {
+                $px = (float)($it['price'] ?? 0);
+                $prev = (float)($it['prevClose'] ?? 0);
+                $pct = $prev > 0 ? ($px - $prev) / $prev * 100 : 0;
+                $bodyHtml .= '<li>' . htmlspecialchars((string)($it['contract'] ?: $it['symbol']), ENT_QUOTES, 'UTF-8') . ': ' . number_format($px, $px < 10 ? 4 : 2, '.', ',') . ' ' . htmlspecialchars((string)($it['currency'] ?? 'USD'), ENT_QUOTES, 'UTF-8') . ' (' . sprintf('%+.2f', $pct) . '%)</li>';
+            }
+            $bodyHtml .= '</ul>';
+        }
+        $faqEntities = [];
+        foreach ($faqSsr as [$q, $a]) {
+            $bodyHtml .= '<h2>' . htmlspecialchars($q, ENT_QUOTES, 'UTF-8') . '</h2><p>' . htmlspecialchars($a, ENT_QUOTES, 'UTF-8') . '</p>';
+            $faqEntities[] = ['@type' => 'Question', 'name' => $q, 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $a]];
+        }
+        $bodyHtml .= '</section>';
+        $schemas[] = [
+            '@context' => 'https://schema.org',
+            '@type' => 'WebApplication',
+            'name' => 'VNEconomics Commodity Exchange Simulator',
+            'applicationCategory' => 'EducationalApplication',
+            'operatingSystem' => 'Web',
+            'url' => $baseUrl . $localePrefix . '/mo-phong/san-hang-hoa/',
             'description' => $desc,
         ];
         $schemas[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faqEntities];
