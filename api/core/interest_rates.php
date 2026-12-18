@@ -365,14 +365,15 @@ function vneGetSbvRates(bool $allowNetwork = true): array {
     $cached = vneCacheGet('market_rates_sbv_v1', VNE_RATES_SBV_TTL, 'market');
     if (is_array($cached) && !empty($cached['policy'])) return $cached;
 
-    // Lần thử lỗi gần đây: không gọi lại NHNN trong 30 phút để trang không phải chờ hết thời gian chờ
-    $recentFail = $allowNetwork ? vneCacheGet('market_rates_sbv_fail', 1800, 'market') : null;
+    // sbv.gov.vn đặt lớp chống bot (F5 TSPD) nên máy chủ thường chỉ nhận trang thử thách ~250 byte.
+    // Không vượt lớp này; lỗi được nhớ 6 giờ rồi mới thử lại, trong lúc đó dùng mức điều hành mặc định.
+    $recentFail = $allowNetwork ? vneCacheGet('market_rates_sbv_fail', 21600, 'market') : null;
     if ($allowNetwork && !is_array($recentFail)) {
         $html = vneRatesFetch(VNE_RATES_SBV_URL, 10);
         $parsed = $html !== null ? vneParseSbvRates($html) : null;
         if (!is_array($parsed)) {
             $recentFail = ['at' => gmdate('c'), 'error' => $html === null ? (string)$GLOBALS['vneRatesLastError'] : 'parse: ' . strlen($html) . ' bytes'];
-            vneCacheSet('market_rates_sbv_fail', $recentFail, 'market', 1800);
+            vneCacheSet('market_rates_sbv_fail', $recentFail, 'market', 21600);
         }
         if (is_array($parsed)) {
             $out = [

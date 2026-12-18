@@ -795,7 +795,11 @@ export const RatesSection: React.FC<Props> = ({ bundle, lang, faq, sbv, channel,
               </table>
             ) : (
               <p className="text-xs text-ink-500">
-                {tx({ vi: 'Chưa lấy được lãi suất liên ngân hàng từ NHNN, sẽ thử lại sau.', en: 'Interbank rates from the SBV are not available yet; retrying later.', zh: '暂未获取国家银行银行间利率，稍后重试。' })}
+                {tx({
+                  vi: 'NHNN công bố lãi suất bình quân liên ngân hàng (qua đêm đến 12 tháng) mỗi ngày làm việc trên sbv.gov.vn. Khi lãi suất này neo cao nhiều tuần, lãi suất tiết kiệm thường tăng theo.',
+                  en: 'The SBV publishes average interbank rates (overnight to 12 months) every business day on sbv.gov.vn. When they stay high for weeks, deposit rates usually follow.',
+                  zh: '国家银行每个工作日在 sbv.gov.vn 公布银行间平均利率（隔夜至 12 个月）。若该利率持续数周走高，存款利率通常随之上调。',
+                })}
               </p>
             )}
           </div>
