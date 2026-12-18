@@ -8,6 +8,7 @@
 require_once __DIR__ . '/core/bootstrap.php';
 require_once __DIR__ . '/ssr/helpers.php';
 require_once __DIR__ . '/core/gold_prices.php';
+require_once __DIR__ . '/core/crypto_prices.php';
 
 $baseUrl = 'https://vneconomics.com';
 $rawRoute = trim((string)($_GET['route'] ?? ''), '/');
@@ -457,8 +458,8 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
                 'desc' => 'Giá vàng SJC, nhẫn 9999, PNJ từ nguồn chính thức, biểu đồ 7 ngày đến 1 năm so với vàng thế giới quy đổi, máy tính hòa vốn mua vàng.',
             ],
             '/gia-crypto/' => [
-                'name' => 'Giá Crypto & Tài sản số Realtime',
-                'desc' => 'Bảng giá BTC, ETH, ADA, SOL, BNB, XRP realtime qua Binance WebSocket, vốn hóa toàn cầu, Fear & Greed Index và bộ tính cắt lỗ R:R.',
+                'name' => 'Giá Bitcoin & tiền mã hóa hôm nay',
+                'desc' => 'Giá Bitcoin, Ethereum và 100 đồng lớn nhất cập nhật từng giây, quy đổi ra tiền đồng, giá USDT P2P, biểu đồ 24 giờ đến 1 năm, bản đồ nhiệt và chỉ số Sợ hãi & Tham lam.',
             ],
             '/ty-gia-ngoai-te/' => [
                 'name' => 'Tỷ giá Ngoại tệ Vietcombank & Máy tính Quy đổi',
@@ -569,6 +570,80 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             $bodyHtml = '<section><h1>' . htmlspecialchars($h1, ENT_QUOTES, 'UTF-8') . '</h1>'
                 . '<p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p>'
                 . $tablesHtml
+                . '<p><a href="' . htmlspecialchars($baseUrl . $localePrefix . '/thi-truong/', ENT_QUOTES, 'UTF-8') . '">' . htmlspecialchars($labels['back'], ENT_QUOTES, 'UTF-8') . '</a></p></section>';
+            $schemas[] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'Dataset',
+                'name' => $h1,
+                'description' => $desc,
+                'creator' => ['@type' => 'Organization', 'name' => 'VNEconomics'],
+                'url' => $canonical,
+                'isAccessibleForFree' => true,
+                'temporalCoverage' => $todayVn,
+            ];
+        } elseif ($baseCleanPath === '/gia-crypto/') {
+            // Trang Giá crypto: bảng top 20 thật cho bot (chỉ đọc cache, không gọi mạng khi SSR)
+            $todayVn = (new DateTimeImmutable('now', new DateTimeZone('Asia/Ho_Chi_Minh')))->format('d/m/Y');
+            $cm = vneGetCryptoMarkets(false);
+            $cmCoins = array_slice(is_array($cm['coins'] ?? null) ? $cm['coins'] : [], 0, 20);
+            $btcRow = null;
+            $ethRow = null;
+            foreach ($cmCoins as $cc) {
+                if (($cc['id'] ?? '') === 'bitcoin') $btcRow = $cc;
+                if (($cc['id'] ?? '') === 'ethereum') $ethRow = $cc;
+            }
+            $fmtUsd = static function ($v): string {
+                $v = (float)$v;
+                if ($v <= 0) return '—';
+                $d = $v >= 100 ? 2 : ($v >= 1 ? 3 : min(10, (int)floor(-log10($v)) + 4));
+                return '$' . rtrim(rtrim(number_format($v, $d, '.', ','), '0'), '.');
+            };
+            $fmtPct = static fn($v) => $v === null ? '—' : (($v > 0 ? '+' : '') . number_format((float)$v, 2, '.', '') . '%');
+            $fmtCap = static function ($v): string {
+                $v = (float)$v;
+                if ($v >= 1e12) return '$' . number_format($v / 1e12, 2) . 'T';
+                if ($v >= 1e9) return '$' . number_format($v / 1e9, 2) . 'B';
+                if ($v >= 1e6) return '$' . number_format($v / 1e6, 1) . 'M';
+                return $v > 0 ? '$' . number_format($v) : '—';
+            };
+            $btcTxt = $btcRow ? $fmtUsd($btcRow['price']) : '';
+            $ethTxt = $ethRow ? $fmtUsd($ethRow['price']) : '';
+            if ($isZh) {
+                $h1 = '今日比特币与加密货币价格 ' . $todayVn;
+                $title = $h1 . '：BTC、ETH、USDT/越南盾、前100 | VNEconomics';
+                $desc = $btcRow
+                    ? $todayVn . ' 比特币价格 ' . $btcTxt . '（24 小时 ' . $fmtPct($btcRow['ch24h']) . '），以太坊 ' . $ethTxt . '。前 100 大币种实时行情、越南盾换算、USDT P2P 价格、走势图、热力图与恐慌贪婪指数。'
+                    : '比特币、以太坊及前 100 大币种实时价格，越南盾换算、USDT P2P 价格、24 小时至 1 年走势、热力图与恐慌贪婪指数。';
+                $labels = ['rank' => '#', 'coin' => '币种', 'price' => '价格 (USD)', 'ch' => '24小时', 'cap' => '市值', 'caption' => '市值前 20 加密货币', 'back' => '← 返回市场全景'];
+            } elseif ($isEn) {
+                $h1 = 'Bitcoin & Crypto Prices Today ' . $todayVn;
+                $title = $h1 . ': BTC, ETH, USDT/VND, top 100 | VNEconomics';
+                $desc = $btcRow
+                    ? 'Bitcoin price ' . $todayVn . ': ' . $btcTxt . ' (' . $fmtPct($btcRow['ch24h']) . ' in 24h), Ethereum ' . $ethTxt . '. Live top-100 coin prices in USD and VND, USDT P2P rate, charts, heatmap and the Fear & Greed Index.'
+                    : 'Live Bitcoin, Ethereum and top-100 coin prices with VND conversion, USDT P2P rate, 24-hour to 1-year charts, a market heatmap and the Fear & Greed Index.';
+                $labels = ['rank' => '#', 'coin' => 'Coin', 'price' => 'Price (USD)', 'ch' => '24h', 'cap' => 'Market cap', 'caption' => 'Top 20 cryptocurrencies by market cap', 'back' => '← Back to Market Hub'];
+            } else {
+                $h1 = 'Giá Bitcoin & tiền mã hóa hôm nay ' . $todayVn;
+                $title = $h1 . ': BTC, ETH, USDT/VND, top 100 | VNEconomics';
+                $desc = $btcRow
+                    ? 'Giá Bitcoin hôm nay ' . $todayVn . ': ' . $btcTxt . ' (' . $fmtPct($btcRow['ch24h']) . ' trong 24 giờ), Ethereum ' . $ethTxt . '. Bảng giá 100 đồng lớn nhất theo USD và tiền đồng, giá USDT P2P, biểu đồ, bản đồ nhiệt, chỉ số Sợ hãi & Tham lam.'
+                    : 'Giá Bitcoin, Ethereum và 100 đồng lớn nhất cập nhật từng giây, quy đổi ra tiền đồng, giá USDT P2P, biểu đồ 24 giờ đến 1 năm, bản đồ nhiệt và chỉ số Sợ hãi & Tham lam.';
+                $labels = ['rank' => '#', 'coin' => 'Đồng', 'price' => 'Giá (USD)', 'ch' => '24h', 'cap' => 'Vốn hóa', 'caption' => '20 đồng tiền mã hóa vốn hóa lớn nhất', 'back' => '← Quay về Tổng quan Thị trường VNEconomics'];
+            }
+            $rowsHtml = '';
+            foreach ($cmCoins as $cc) {
+                $rowsHtml .= '<tr><td>' . (int)($cc['rank'] ?? 0) . '</td><td>'
+                    . htmlspecialchars((string)$cc['name'] . ' (' . (string)$cc['symbol'] . ')', ENT_QUOTES, 'UTF-8') . '</td><td>'
+                    . $fmtUsd($cc['price'] ?? 0) . '</td><td>' . $fmtPct($cc['ch24h'] ?? null) . '</td><td>' . $fmtCap($cc['marketCap'] ?? 0) . '</td></tr>';
+            }
+            $tableHtml = $rowsHtml !== ''
+                ? '<table><caption>' . htmlspecialchars($labels['caption'], ENT_QUOTES, 'UTF-8') . '</caption><thead><tr><th>' . $labels['rank'] . '</th><th>'
+                    . htmlspecialchars($labels['coin'], ENT_QUOTES, 'UTF-8') . '</th><th>' . htmlspecialchars($labels['price'], ENT_QUOTES, 'UTF-8') . '</th><th>'
+                    . $labels['ch'] . '</th><th>' . htmlspecialchars($labels['cap'], ENT_QUOTES, 'UTF-8') . '</th></tr></thead><tbody>' . $rowsHtml . '</tbody></table>'
+                : '';
+            $bodyHtml = '<section><h1>' . htmlspecialchars($h1, ENT_QUOTES, 'UTF-8') . '</h1>'
+                . '<p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p>'
+                . $tableHtml
                 . '<p><a href="' . htmlspecialchars($baseUrl . $localePrefix . '/thi-truong/', ENT_QUOTES, 'UTF-8') . '">' . htmlspecialchars($labels['back'], ENT_QUOTES, 'UTF-8') . '</a></p></section>';
             $schemas[] = [
                 '@context' => 'https://schema.org',
