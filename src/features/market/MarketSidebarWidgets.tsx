@@ -5,7 +5,6 @@ import {
   Calculator,
   Coins,
   Flame,
-  Landmark,
   Layers,
   PieChart,
   ShieldAlert,
@@ -13,7 +12,8 @@ import {
 } from 'lucide-react';
 import type { MarketType } from '../../core/types/index.ts';
 import { localizeGoldProductName, type MarketBundle } from './marketFeedService.ts';
-import { tx } from '../../core/i18n/i18nService.ts';
+import { getLanguage, tx } from '../../core/i18n/i18nService.ts';
+import { RatesSidebarCard } from './rates/RatesSidebarCard.tsx';
 
 interface MarketSidebarWidgetsProps {
   activeType: MarketType;
@@ -23,7 +23,6 @@ interface MarketSidebarWidgetsProps {
   rateChannel: 'counter' | 'online';
   principal: number;
   setPrincipal: (val: number) => void;
-  annualRate: number;
   years: number;
   setYears: (val: number) => void;
   isEn: boolean;
@@ -46,7 +45,6 @@ export const MarketSidebarWidgets: React.FC<MarketSidebarWidgetsProps> = ({
   rateChannel,
   principal,
   setPrincipal,
-  annualRate,
   years,
   setYears,
   isEn,
@@ -73,7 +71,6 @@ export const MarketSidebarWidgets: React.FC<MarketSidebarWidgetsProps> = ({
   const [stockCagrPct, setStockCagrPct] = useState(12);
 
   // 6. Interest Rate: Term selector (months)
-  const [depositMonths, setDepositMonths] = useState<1 | 3 | 6 | 12 | 24>(12);
 
   // 7. Macro: Inflation rate override (seeded from World Bank CPI)
   const wbCpi = bundle.macro.indicators.cpiInflation?.latest?.value;
@@ -162,31 +159,6 @@ export const MarketSidebarWidgets: React.FC<MarketSidebarWidgetsProps> = ({
     const compoundGain = Math.max(0, totalValue - totalContributed);
     return { totalValue, totalContributed, compoundGain };
   }, [principal, monthlyDcaVnd, stockCagrPct, years]);
-
-  // Computed: Interest rate deposit vs inflation
-  const depositCalc = useMemo(() => {
-    const matchedBank =
-      bundle.rates.banks.find((b) => b.bank === selectedLoanBank) || bundle.rates.banks[0];
-    const sourceRates = rateChannel === 'online' && matchedBank?.online ? matchedBank.online : matchedBank;
-    const rateMap: Record<1 | 3 | 6 | 12 | 24, number> = {
-      1: sourceRates?.m1 || annualRate,
-      3: sourceRates?.m3 || annualRate,
-      6: sourceRates?.m6 || annualRate,
-      12: sourceRates?.m12 || annualRate,
-      24: sourceRates?.m24 || annualRate,
-    };
-    const effectiveRate = rateMap[depositMonths] || annualRate;
-    const grossInterest = Math.round(principal * (effectiveRate / 100) * (depositMonths / 12));
-    const monthlyAvgInterest = Math.round(grossInterest / depositMonths);
-    const realRate = effectiveRate - effectiveInflationPct;
-    return {
-      bankName: matchedBank?.bank || selectedLoanBank,
-      effectiveRate,
-      grossInterest,
-      monthlyAvgInterest,
-      realRate,
-    };
-  }, [bundle.rates.banks, selectedLoanBank, rateChannel, depositMonths, principal, annualRate, effectiveInflationPct]);
 
   // Computed: Macro inflation erosion
   const macroCalc = useMemo(() => {
@@ -681,67 +653,7 @@ export const MarketSidebarWidgets: React.FC<MarketSidebarWidgetsProps> = ({
 
         {/* 6. INTEREST RATE */}
         {activeType === 'interest_rate' && (
-          <>
-            <h2 className="font-serif text-lg font-bold flex items-center gap-2">
-              <Landmark className="w-4 h-4 text-emerald-600" />
-              {tx({ vi: "Tính Tiền gửi Tiết kiệm & Lãi thực dương", en: "Deposit Yield & Real Return (vs CPI)", zh: "存款收益与实际回报 (对比 CPI)" })}
-            </h2>
-            <div className="space-y-3 text-xs">
-              <div className="px-3 py-2 rounded-lg bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900 flex items-center justify-between">
-                <span className="font-semibold text-emerald-800 dark:text-emerald-300">
-                  {depositCalc.bankName} ({rateChannel === 'online' ? 'Online' : tx({ vi: "Tại quầy", en: "Counter", zh: "柜台" })})
-                </span>
-                <span className="font-bold text-emerald-700 dark:text-emerald-300 tabular-nums">
-                  {depositCalc.effectiveRate.toFixed(2)}%/yr
-                </span>
-              </div>
-              <div>
-                <label className="font-semibold block mb-1">{tx({ vi: "Số tiền gửi (VND)", en: "Deposit Amount (VND)", zh: "存款金额 (VND)" })}</label>
-                <input
-                  type="number"
-                  step={10000000}
-                  value={principal}
-                  onChange={(e) => setPrincipal(Math.max(0, Number(e.target.value) || 0))}
-                  className={inputClass}
-                />
-              </div>
-              <div>
-                <label className="font-semibold block mb-1">{tx({ vi: "Kỳ hạn gửi", en: "Term (Months)", zh: "存款期限 (月)" })}</label>
-                <div className="grid grid-cols-5 gap-1">
-                  {([1, 3, 6, 12, 24] as const).map((m) => (
-                    <button
-                      key={m}
-                      type="button"
-                      onClick={() => setDepositMonths(m)}
-                      className={`py-1.5 rounded-lg font-semibold border transition-colors ${
-                        depositMonths === m
-                          ? 'bg-emerald-600 text-white border-emerald-600'
-                          : 'border-paper-300 dark:border-ink-700 text-ink-600 dark:text-ink-300'
-                      }`}
-                    >
-                      {m}T
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <div className="p-3.5 rounded-xl bg-paper-100 dark:bg-ink-950 border border-paper-200 dark:border-ink-800 space-y-1.5 tabular-nums">
-                <div className="flex justify-between">
-                  <span className="text-ink-500">{tx({ vi: "Tổng tiền lãi cuối kỳ", en: "Total Interest Earned", zh: "到期总利息" })}</span>
-                  <strong className="text-emerald-600 text-sm">+{fmtVnd(depositCalc.grossInterest, isEn)}</strong>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-ink-500">{tx({ vi: "Bình quân mỗi tháng", en: "Avg. Monthly Interest", zh: "月均利息" })}</span>
-                  <strong>{fmtVnd(depositCalc.monthlyAvgInterest, isEn)}</strong>
-                </div>
-                <div className="flex justify-between pt-1 border-t border-paper-200 dark:border-ink-800">
-                  <span className="text-ink-500">{isEn ? `Real Yield (after ${effectiveInflationPct.toFixed(1)}% CPI)` : `Lãi thực dương (trừ CPI ${effectiveInflationPct.toFixed(1)}%)`}</span>
-                  <strong className={depositCalc.realRate >= 0 ? 'text-emerald-600' : 'text-rose-600'}>
-                    {depositCalc.realRate >= 0 ? '+' : ''}{depositCalc.realRate.toFixed(2)}%/yr
-                  </strong>
-                </div>
-              </div>
-            </div>
-          </>
+          <RatesSidebarCard banks={bundle.rates.banks} channel={rateChannel} selectedBank={selectedLoanBank} lang={getLanguage()} />
         )}
 
         {/* 7. MACRO */}
