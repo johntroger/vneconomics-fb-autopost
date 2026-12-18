@@ -29,6 +29,8 @@ interface Props {
   onCloseAll: () => void;
   onCancelLimit: (id: string) => void;
   onUpdateTpSl: (pos: SimExchangePosition, tp?: number, sl?: number) => void;
+  /** CSV file name prefix (default: vneconomics-san-crypto) */
+  csvName?: string;
 }
 
 function reasonLabel(reason: SimTradeSettlement['reason']): string {
@@ -57,7 +59,7 @@ const Sparkline: React.FC<{ values: number[] }> = ({ values }) => {
   );
 };
 
-export const CryptoPortfolio: React.FC<Props> = ({ lang, positions, limits, history, markVne, onClose, onCloseAll, onCancelLimit, onUpdateTpSl }) => {
+export const CryptoPortfolio: React.FC<Props> = ({ lang, positions, limits, history, markVne, onClose, onCloseAll, onCancelLimit, onUpdateTpSl, csvName = 'vneconomics-san-crypto' }) => {
   const [tab, setTab] = useState<Tab>('positions');
   const [editing, setEditing] = useState<string | null>(null);
   const [tpText, setTpText] = useState('');
@@ -88,7 +90,7 @@ export const CryptoPortfolio: React.FC<Props> = ({ lang, positions, limits, hist
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `vneconomics-san-crypto-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `${csvName}-${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
