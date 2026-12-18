@@ -561,7 +561,7 @@ export const DefiSection: React.FC<Props> = ({ lang, faq, overview, activity, st
                     <td className={`${td} text-right hidden sm:table-cell`}>
                       <Pct v={p.ch7d} lang={lang} />
                     </td>
-                    <td className={`${td} text-right hidden lg:table-cell text-ink-600 dark:text-ink-300`}>{ratio !== null ? formatNum(ratio, lang, 2) : '—'}</td>
+                    <td className={`${td} text-right hidden lg:table-cell text-ink-600 dark:text-ink-300`}>{ratio === null ? '—' : ratio < 0.01 ? (lang === 'vi' ? '< 0,01' : '< 0.01') : formatNum(ratio, lang, 2)}</td>
                   </tr>
                 );
               })}
