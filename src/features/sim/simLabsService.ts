@@ -81,9 +81,9 @@ export const SIM_MENU_ITEMS: SimMenuEntry[] = [
     titleVi: 'Sàn Chứng khoán Mô phỏng (*/VNE)',
     titleEn: 'Stock Exchange Simulator (*/VNE)',
     titleZh: '股票模拟交易所 (*/VNE)',
-    descVi: 'Bảng điện 5 màu VN30 & NASDAQ • 1 VNE = 1.000 VNĐ & Cổ tức',
-    descEn: '5-color HOSE VN30 & NASDAQ board • 1 VNE = 1,000 VND & Dividends',
-    descZh: 'VN30 与纳斯达克行情看板 • 1 VNE = 1,000 VND 及分红模拟',
+    descVi: 'Giá & sổ lệnh HOSE, HNX thật, LO/MP/ATO/ATC, T+2 • 1 VNE = 1.000 VNĐ',
+    descEn: 'Real HOSE & HNX prices and order book, LO/MP/ATO/ATC, T+2 • 1 VNE = 1,000 VND',
+    descZh: 'HOSE、HNX 真实行情与盘口，LO/MP/ATO/ATC，T+2 • 1 VNE = 1,000 VND',
     accentColor: '#059669',
   },
   {

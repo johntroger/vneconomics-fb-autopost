@@ -173,6 +173,10 @@ export interface SimExchangePosition {
   stopLossVne?: number;
   liquidationPriceVne?: number;
   openedAt: string;
+  /** Stock lots: buy fee paid on top of marginVne (= shares × price) */
+  buyFeeVne?: number;
+  /** Stock lots: Vietnam date (YYYY-MM-DD) the shares arrive (T+2), sellable from 13:00 */
+  settleDate?: string;
 }
 
 export interface SimLimitOrder {
@@ -203,11 +207,14 @@ export interface SimTradeSettlement {
   feeVne: number;
   reason: 'manual' | 'take_profit' | 'stop_loss' | 'liquidated';
   settledAt: string;
+  /** Stock sales: shares sold and the 0.1% sell tax */
+  qty?: number;
+  taxVne?: number;
 }
 
-const KEY_OPEN_POS = 'vne_sim_ex_positions_v1';
+export const KEY_OPEN_POS = 'vne_sim_ex_positions_v1';
 const KEY_LIMIT_ORDERS = 'vne_sim_ex_limits_v1';
-const KEY_TRADE_HISTORY = 'vne_sim_ex_history_v1';
+export const KEY_TRADE_HISTORY = 'vne_sim_ex_history_v1';
 const KEY_DIVIDEND_CLAIM = 'vne_sim_stock_div_day_v1';
 const KEY_MM_INVENTORY = 'vne_sim_mm_inventory_v1';
 
@@ -321,7 +328,7 @@ export function estimateOrderBookExecution(params: {
   return { execPriceVne, slippagePct, levelsSwept };
 }
 
-function readJson<T>(key: string, fallback: T): T {
+export function readJson<T>(key: string, fallback: T): T {
   try {
     const raw = localStorage.getItem(key);
     return raw ? (JSON.parse(raw) as T) : fallback;
@@ -330,7 +337,7 @@ function readJson<T>(key: string, fallback: T): T {
   }
 }
 
-function writeJson(key: string, val: unknown): void {
+export function writeJson(key: string, val: unknown): void {
   try {
     localStorage.setItem(key, JSON.stringify(val));
   } catch {
@@ -510,6 +517,28 @@ export function placeExchangeOrder(params: {
   };
 }
 
+/** Event-driven server sync: fires only on an actual settlement, never on price ticks. */
+export function syncSettlementToServer(st: SimTradeSettlement): void {
+  void getFirebaseIdToken().then((token) => {
+    if (!token) return;
+    return fetch('/api/game.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      body: JSON.stringify({
+        action: 'sim_exchange_settle',
+        market_kind: st.marketKind,
+        symbol: st.symbol,
+        side: st.side,
+        margin_vne: st.marginVne,
+        entry_price_vne: st.entryPriceVne,
+        exit_price_vne: st.exitPriceVne,
+        pnl_vne: st.pnlVne,
+        fee_vne: st.feeVne + (st.taxVne ?? 0),
+      }),
+    });
+  }).catch(() => {});
+}
+
 export function closeExchangePosition(params: {
   positionId: string;
   exitPriceVne: number;
@@ -580,25 +609,7 @@ export function closeExchangePosition(params: {
   const hist = readJson<SimTradeSettlement[]>(KEY_TRADE_HISTORY, []);
   writeJson(KEY_TRADE_HISTORY, [settlement, ...hist].slice(0, 60));
 
-  // Event-Driven Server Sync (only fires on actual trade settlement, not on price ticks -> 10,000+ CCU safe)
-  void getFirebaseIdToken().then((token) => {
-    if (!token) return;
-    return fetch('/api/game.php', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-      body: JSON.stringify({
-        action: 'sim_exchange_settle',
-        market_kind: target.marketKind,
-        symbol: target.symbol,
-        side: target.side,
-        margin_vne: target.marginVne,
-        entry_price_vne: target.entryPriceVne,
-        exit_price_vne: params.exitPriceVne,
-        pnl_vne: Math.round(cappedProfit),
-        fee_vne: feeVne,
-      }),
-    });
-  }).catch(() => {});
+  syncSettlementToServer(settlement);
 
   return {
     ok: true,

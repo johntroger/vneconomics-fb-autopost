@@ -17,6 +17,7 @@
  *   - ?feed=fx_history&code=USD&days=7|30|90|365 : lịch sử Vietcombank (mua TM/CK, bán) + đường quốc tế
  *   - ?feed=stock_board : VN-Index, VN30, HNX, UPCoM + bảng giá toàn bộ mã HOSE/HNX (VPS), khối ngoại
  *   - ?feed=stock_history&symbol=VNINDEX&range=1d|1w|1m|3m|6m|1y|5y : nến chỉ số/cổ phiếu (VPS, dự phòng DNSE)
+ *   - ?feed=stock_quote&symbols=FPT,HPG : giá + 3 bước giá mua/bán của tối đa 20 mã (VPS), cho sàn mô phỏng
  *   - ?feed=macro   : World Bank Vietnam GDP, CPI, FDI, Export/GDP
  *   - ?feed=defi    : DeFiLlama TVL chuỗi + top giao thức DeFi (dạng cũ, lấy từ defi_overview)
  *   - ?feed=defi_overview : tổng TVL, lịch sử, 60 chuỗi, 150 giao thức (bỏ CEX), nhóm ngành
@@ -47,7 +48,7 @@ vneBootstrapApi();
 header('Cache-Control: public, max-age=60, stale-while-revalidate=120');
 
 $feed = strtolower(trim((string)($_GET['feed'] ?? 'all')));
-$allowedFeeds = ['all', 'crypto', 'crypto_markets', 'crypto_history', 'forex', 'fx_banks', 'fx_history', 'stock_board', 'stock_history', 'gold', 'gold_history', 'macro', 'defi', 'rates', 'rates_sbv', 'rates_history', 'commodities', 'commodity_history', 'fuel_vn', 'macro_vn', 'source_check', 'defi_overview', 'defi_chain_history', 'defi_activity', 'defi_stablecoins', 'defi_yields', 'onchain_network'];
+$allowedFeeds = ['all', 'crypto', 'crypto_markets', 'crypto_history', 'forex', 'fx_banks', 'fx_history', 'stock_board', 'stock_history', 'stock_quote', 'gold', 'gold_history', 'macro', 'defi', 'rates', 'rates_sbv', 'rates_history', 'commodities', 'commodity_history', 'fuel_vn', 'macro_vn', 'source_check', 'defi_overview', 'defi_chain_history', 'defi_activity', 'defi_stablecoins', 'defi_yields', 'onchain_network'];
 if (!in_array($feed, $allowedFeeds, true)) {
     vneJsonError('Invalid feed parameter.', 400);
 }
@@ -353,6 +354,10 @@ if ($feed === 'fx_history') {
 }
 if ($feed === 'stock_board') {
     vneJsonSuccess(vneGetStockBoard(true));
+}
+if ($feed === 'stock_quote') {
+    header('Cache-Control: public, max-age=3, stale-while-revalidate=10');
+    vneJsonSuccess(vneGetStockQuotes((string)($_GET['symbols'] ?? '')));
 }
 if ($feed === 'stock_history') {
     vneJsonSuccess(vneGetStockHistory((string)($_GET['symbol'] ?? 'VNINDEX'), strtolower((string)($_GET['range'] ?? '3m'))));
