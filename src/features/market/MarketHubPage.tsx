@@ -4,13 +4,11 @@ import {
   Activity,
   ArrowLeft,
   ArrowRightLeft,
-  Coins,
   Globe2,
   Landmark,
   Layers,
   RefreshCw,
   Sparkles,
-  TrendingDown,
   TrendingUp,
   DollarSign,
 } from 'lucide-react';
@@ -34,6 +32,10 @@ import { getLanguage, tx } from '../../core/i18n/i18nService.ts';
 import { GoldPriceSection } from './gold/GoldPriceSection.tsx';
 import { buildGoldFaq } from './gold/goldContent.ts';
 import { findBoardItem, formatThousands, pct, vnTodayLabel, worldVndPerTael } from './gold/goldModel.ts';
+import { CryptoPriceSection } from './crypto/CryptoPriceSection.tsx';
+import { buildCryptoFaq } from './crypto/cryptoContent.ts';
+import { getCachedCryptoMarkets } from './crypto/cryptoMarketsService.ts';
+import { formatUsdPrice as formatCoinUsd, vnTimeLabel, type CryptoMarkets } from './crypto/cryptoModel.ts';
 
 const SIMPLIZE_VN_INDICES: SimplizeTicker[] = [
   { ticker: 'VNINDEX', type: 'index' },
@@ -62,10 +64,6 @@ function formatCompactUsd(val: number): string {
   return `$${val.toLocaleString('en-US')}`;
 }
 
-function formatVnd(val: number, _isEn: boolean): string {
-  return `${Math.round(val).toLocaleString(tx({ vi: "vi-VN", en: "en-US", zh: "zh-CN" }))} ${tx({ vi: "₫", en: "VND", zh: "越南盾" })}`;
-}
-
 export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketType }) => {
   const { isEn } = useTranslation();
   const location = useLocation();
@@ -87,7 +85,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
   const [bundle, setBundle] = useState<MarketBundle>(() => getCachedMarketBundle());
   const todayLabel = vnTodayLabel();
   const baseTitle = lang === 'zh' ? activeSpec.titleZh : isEn ? activeSpec.titleEn : activeSpec.titleVi;
-  const specTitle = activeType === 'gold' ? `${baseTitle} ${todayLabel}` : baseTitle;
+  const specTitle = activeType === 'gold' || activeType === 'crypto' ? `${baseTitle} ${todayLabel}` : baseTitle;
   const specDesc = lang === 'zh' ? activeSpec.descZh : isEn ? activeSpec.descEn : activeSpec.descVi;
 
   // Live gold figures shared by the FAQ (visible + JSON-LD) and the SEO description
@@ -114,6 +112,32 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
     };
   }, [bundle.gold, bundle.forex.usdVnd, todayLabel]);
   const goldFaq = useMemo(() => buildGoldFaq(lang, goldFaqInput), [lang, goldFaqInput]);
+  // Live crypto figures shared by the FAQ (visible + JSON-LD) and the SEO description
+  const [cryptoMarkets, setCryptoMarkets] = useState<CryptoMarkets | null>(() => getCachedCryptoMarkets());
+  const cryptoFaqInput = useMemo(() => {
+    const coins = cryptoMarkets?.coins || [];
+    const btcCoin = coins.find((c) => c.id === 'bitcoin');
+    const ethCoin = coins.find((c) => c.id === 'ethereum');
+    const btcT = bundle.crypto.tickers.BTCUSDT;
+    const ethT = bundle.crypto.tickers.ETHUSDT;
+    return {
+      btcUsd: btcT?.price || btcCoin?.price || 0,
+      btcCh24h: btcT?.changePercent24h ?? btcCoin?.ch24h ?? 0,
+      ethUsd: ethT?.price || ethCoin?.price || 0,
+      usdVnd: bundle.forex.usdVnd > 10000 ? bundle.forex.usdVnd : 25450,
+      totalMarketCapUsd: bundle.crypto.global?.totalMarketCapUsd || 0,
+      btcDominance: bundle.crypto.global?.btcDominance || 0,
+      fearGreed: bundle.crypto.fearAndGreed?.[0]?.value ?? 50,
+      usdtBuy: cryptoMarkets?.usdtVnd?.buy || 0,
+      usdtSell: cryptoMarkets?.usdtVnd?.sell || 0,
+      updatedLabel: vnTimeLabel(bundle.crypto.updatedAt) || todayLabel,
+    };
+    // Prices tick every second; the FAQ only needs a fresh snapshot per minute
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cryptoMarkets, bundle.crypto.updatedAt, bundle.crypto.global, bundle.forex.usdVnd, todayLabel, Math.floor(Date.now() / 60000)]);
+  const cryptoFaq = useMemo(() => buildCryptoFaq(lang, cryptoFaqInput), [lang, cryptoFaqInput]);
+  const [cryptoExtraTicker, setCryptoExtraTicker] = useState<{ symbol: string; price: number; ch: number } | null>(null);
+
   const [refreshing, setRefreshing] = useState(false);
   const [wsLive, setWsLive] = useState(false);
   const [selectedCryptoSymbol, setSelectedCryptoSymbol] = useState('BTCUSDT');
@@ -169,6 +193,29 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
         },
       ];
     }
+    if (activeType === 'crypto') {
+      return [
+        datasetSchema,
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: cryptoFaq.map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: { '@type': 'Answer', text: f.a },
+          })),
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'VNEconomics', item: 'https://vneconomics.com/' },
+            { '@type': 'ListItem', position: 2, name: tx({ vi: 'Thị trường', en: 'Markets', zh: '市场' }), item: 'https://vneconomics.com/thi-truong/' },
+            { '@type': 'ListItem', position: 3, name: baseTitle, item: 'https://vneconomics.com/gia-crypto/' },
+          ],
+        },
+      ];
+    }
     if (activeType !== 'overview') {
       return datasetSchema;
     }
@@ -193,9 +240,19 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
         },
       },
     ];
-  }, [activeType, activeSpec.path, isEn, specDesc, specTitle, goldFaq, baseTitle]);
+  }, [activeType, activeSpec.path, isEn, specDesc, specTitle, goldFaq, cryptoFaq, baseTitle]);
 
   const goldSeoDesc = (() => {
+    if (activeType === 'crypto') {
+      const d = cryptoFaqInput;
+      if (!d.btcUsd) return specDesc;
+      const btcTxt = formatCoinUsd(d.btcUsd);
+      const ethTxt = formatCoinUsd(d.ethUsd);
+      const chTxt = `${d.btcCh24h >= 0 ? '+' : ''}${d.btcCh24h.toFixed(1)}%`;
+      if (lang === 'zh') return `${todayLabel} 比特币价格 ${btcTxt}（24 小时 ${chTxt}），以太坊 ${ethTxt}。前 100 大币种实时行情、越南盾换算、USDT P2P 价格、走势图、热力图与恐慌贪婪指数。`;
+      if (isEn) return `Bitcoin price ${todayLabel}: ${btcTxt} (${chTxt} in 24h), Ethereum ${ethTxt}. Live top-100 coin prices in USD and VND, USDT P2P rate, charts, heatmap and the Fear & Greed Index.`;
+      return `Giá Bitcoin hôm nay ${todayLabel}: ${btcTxt} (${chTxt} trong 24 giờ), Ethereum ${ethTxt}. Bảng giá 100 đồng lớn nhất theo USD và tiền đồng, giá USDT P2P, biểu đồ, bản đồ nhiệt, chỉ số Sợ hãi & Tham lam.`;
+    }
     if (activeType !== 'gold') return specDesc;
     const sell = formatThousands(goldFaqInput.sjcSell, lang);
     const buy = formatThousands(goldFaqInput.sjcBuy, lang);
@@ -207,7 +264,9 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
   useSEO({
     title: activeType === 'gold'
       ? `${specTitle}: ${tx({ vi: 'SJC, nhẫn 9999, PNJ, thế giới', en: 'SJC, 9999 rings, PNJ, world gold', zh: 'SJC、9999 金戒指、PNJ、国际金价' })} | VNEconomics`
-      : isEn ? `${specTitle} | VNEconomics Market Data` : `${specTitle} | Dữ liệu Thị trường VNEconomics`,
+      : activeType === 'crypto'
+        ? `${specTitle}: ${tx({ vi: 'BTC, ETH, USDT/VND, top 100', en: 'BTC, ETH, USDT/VND, top 100', zh: 'BTC、ETH、USDT/越南盾、前100' })} | VNEconomics`
+        : isEn ? `${specTitle} | VNEconomics Market Data` : `${specTitle} | Dữ liệu Thị trường VNEconomics`,
     description: goldSeoDesc,
     canonicalPath: location.pathname,
     jsonLd: seoJsonLd,
@@ -322,14 +381,23 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
     return (fxAmount / fromRate) * toRate;
   }, [bundle.forex, fxAmount, fxFrom, fxTo]);
 
-  const cryptoList = useMemo(() => {
-    const order = ['BTCUSDT', 'ETHUSDT', 'ADAUSDT', 'SOLUSDT', 'BNBUSDT', 'XRPUSDT'];
-    return order
-      .map((sym) => bundle.crypto.tickers[sym])
-      .filter((t): t is NonNullable<typeof t> => Boolean(t));
-  }, [bundle.crypto.tickers]);
-
   const fngLatest = bundle.crypto.fearAndGreed?.[0];
+
+  // Coins outside the 7 streamed tickers still feed the sidebar position calculator
+  const sidebarBundle = useMemo(() => {
+    if (!cryptoExtraTicker || bundle.crypto.tickers[cryptoExtraTicker.symbol]) return bundle;
+    const { symbol, price, ch } = cryptoExtraTicker;
+    return {
+      ...bundle,
+      crypto: {
+        ...bundle.crypto,
+        tickers: {
+          ...bundle.crypto.tickers,
+          [symbol]: { symbol, price, changePercent24h: ch, high24h: price, low24h: price, quoteVolume: 0 },
+        },
+      },
+    };
+  }, [bundle, cryptoExtraTicker]);
 
   return (
     <div className="w-full px-4 sm:px-6 lg:px-8 py-6 space-y-6">
@@ -472,100 +540,18 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
             {/* 2. GOLD PRICES: official SJC/PNJ boards, history chart, converter, FAQ */}
             {activeType === 'gold' && <GoldPriceSection bundle={bundle} lang={lang} faq={goldFaq} />}
 
-          {/* 3. CRYPTO & DIGITAL ASSETS */}
+          {/* 3. CRYPTO & DIGITAL ASSETS: top 100, per-coin chart, heatmap, converter, FAQ */}
           {activeType === 'crypto' && (
-            <div className="space-y-6">
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div className="p-5 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-1">
-                  <div className="text-xs font-semibold text-ink-500">{tx({ vi: "Tổng vốn hóa Thị trường", en: "Global Market Cap", zh: "全球总市值" })}</div>
-                  <div className="text-2xl font-bold tabular-nums">
-                    {formatCompactUsd(bundle.crypto.global?.totalMarketCapUsd || 3240000000000)}
-                  </div>
-                  <div className="text-xs text-ink-500">
-                    BTC.D: <strong>{(bundle.crypto.global?.btcDominance || 57.4).toFixed(1)}%</strong> • ETH.D:{' '}
-                    <strong>{(bundle.crypto.global?.ethDominance || 12.6).toFixed(1)}%</strong>
-                  </div>
-                </div>
-
-                <div className="p-5 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-1">
-                  <div className="text-xs font-semibold text-ink-500">{tx({ vi: "Khối lượng GD 24h", en: "24h Global Volume", zh: "24小时全球交易量" })}</div>
-                  <div className="text-2xl font-bold tabular-nums">
-                    {formatCompactUsd(bundle.crypto.global?.totalVolume24hUsd || 145000000000)}
-                  </div>
-                  <div className="text-xs text-ink-500">CoinGecko Global Feed</div>
-                </div>
-
-                <div className="p-5 rounded-2xl border border-amber-300/60 dark:border-amber-800 bg-amber-50/40 dark:bg-amber-950/20 space-y-1">
-                  <div className="text-xs font-semibold text-amber-700 dark:text-amber-400">
-                    {tx({ vi: "Chỉ số Tham lam & Sợ hãi", en: "Crypto Fear & Greed Index", zh: "加密货币恐慌与贪婪指数" })}
-                  </div>
-                  <div className="text-2xl font-bold tabular-nums">
-                    {fngLatest?.value ?? 72} / 100
-                  </div>
-                  <div className="text-xs font-semibold text-amber-700 dark:text-amber-300">
-                    {fngLatest?.classification ?? 'Greed'} (Alternative.me)
-                  </div>
-                </div>
-              </div>
-
-              <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-3">
-                <div className="flex items-center justify-between flex-wrap gap-2">
-                  <h2 className="font-bold text-sm flex items-center gap-2">
-                    <Coins className="w-4 h-4 text-amber-500" />
-                    {tx({ vi: "Bảng giá Spot Realtime (Bấm vào mã để đổi biểu đồ)", en: "Real-time Spot Prices (Click row to switch chart)", zh: "实时现货价格（点击行切换图表）" })}
-                  </h2>
-                </div>
-                <div className="overflow-x-auto">
-                  <table className="w-full text-xs text-left">
-                    <thead>
-                      <tr className="border-b border-paper-200 dark:border-ink-800 text-ink-500">
-                        <th className="py-2">{tx({ vi: "Cặp tiền", en: "Pair", zh: "交易对" })}</th>
-                        <th className="py-2 text-right">{tx({ vi: "Giá khớp", en: "Last Price", zh: "最新价" })}</th>
-                        <th className="py-2 text-right">{tx({ vi: "Quy đổi VNĐ", en: "VND Equiv.", zh: "越南盾等值" })}</th>
-                        <th className="py-2 text-right">24h %</th>
-                        <th className="py-2 text-right">24h Vol</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-paper-200 dark:divide-ink-800 tabular-nums">
-                      {cryptoList.map((t) => {
-                        const pos = t.changePercent24h >= 0;
-                        const active = selectedCryptoSymbol === t.symbol;
-                        return (
-                          <tr
-                            key={t.symbol}
-                            onClick={() => setSelectedCryptoSymbol(t.symbol)}
-                            className={`cursor-pointer transition-colors ${active ? 'bg-[#146EBE]/10' : 'hover:bg-paper-100 dark:hover:bg-ink-800/50'}`}
-                          >
-                            <td className="py-2.5 font-bold">{t.symbol.replace('USDT', '')}/USDT</td>
-                            <td className="py-2.5 text-right font-semibold">{formatUsd(t.price, t.price < 5 ? 4 : 2)}</td>
-                            <td className="py-2.5 text-right text-ink-600 dark:text-ink-300">{formatVnd(t.price * bundle.forex.usdVnd, isEn)}</td>
-                            <td className={`py-2.5 text-right font-bold ${pos ? 'text-emerald-600' : 'text-rose-600'}`}>
-                              <span className="inline-flex items-center gap-0.5">
-                                {pos ? <TrendingUp className="w-3 h-3" /> : <TrendingDown className="w-3 h-3" />}
-                                {pos ? '+' : ''}{t.changePercent24h.toFixed(2)}%
-                              </span>
-                            </td>
-                            <td className="py-2.5 text-right text-ink-500">{formatCompactUsd(t.quoteVolume)}</td>
-                          </tr>
-                        );
-                      })}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-
-              <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-3">
-                <div className="font-bold text-sm">
-                  TradingView: BINANCE:{selectedCryptoSymbol}
-                </div>
-                <iframe
-                  title="TradingView Crypto Chart"
-                  src={`https://s.tradingview.com/widgetembed/?symbol=BINANCE%3A${selectedCryptoSymbol}&interval=D&theme=light&style=1&locale=${tx({ vi: "vi_VN", en: "en", zh: "zh" })}`}
-                  className="w-full h-[460px] rounded-xl border border-paper-200 dark:border-ink-800"
-                  loading="lazy"
-                />
-              </div>
-            </div>
+            <CryptoPriceSection
+              bundle={bundle}
+              lang={lang}
+              faq={cryptoFaq}
+              onMarkets={setCryptoMarkets}
+              onSelectCoin={(pair, price, ch) => {
+                setSelectedCryptoSymbol(pair);
+                setCryptoExtraTicker({ symbol: pair, price, ch });
+              }}
+            />
           )}
 
           {/* 4. FOREX & CONVERTER */}
@@ -1057,7 +1043,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
 
           <MarketSidebarWidgets
             activeType={activeType}
-            bundle={bundle}
+            bundle={sidebarBundle}
             selectedCryptoSymbol={selectedCryptoSymbol}
             selectedLoanBank={selectedLoanBank}
             rateChannel={rateChannel}

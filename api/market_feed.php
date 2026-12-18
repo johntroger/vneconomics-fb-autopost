@@ -11,6 +11,8 @@
  *   - ?feed=forex   : Vietcombank official FX XML + Open ExchangeRate cross rates
  *   - ?feed=gold    : Spot XAU (via PAXGUSDT) + VND conversion + SJC/PNJ official boards
  *   - ?feed=gold_history&days=7|30|90|365 : SJC bar/ring history + world gold converted to VND/tael
+ *   - ?feed=crypto_markets : CoinGecko top 100 (sparkline 7d, 1h/24h/7d/30d/1y) + Binance P2P USDT/VND
+ *   - ?feed=crypto_history&symbol=BTC&id=bitcoin&range=1d|7d|30d|90d|365d : Binance klines (CoinGecko fallback)
  *   - ?feed=macro   : World Bank Vietnam GDP, CPI, FDI, Export/GDP
  *   - ?feed=defi    : DeFiLlama Chains TVL + Cardano top protocols
  *   - ?feed=rates   : Aggregated Vietnam bank deposit & loan reference rates
@@ -18,11 +20,12 @@
 
 require_once __DIR__ . '/core/bootstrap.php';
 require_once __DIR__ . '/core/gold_prices.php';
+require_once __DIR__ . '/core/crypto_prices.php';
 vneBootstrapApi();
 header('Cache-Control: public, max-age=60, stale-while-revalidate=120');
 
 $feed = strtolower(trim((string)($_GET['feed'] ?? 'all')));
-$allowedFeeds = ['all', 'crypto', 'forex', 'gold', 'gold_history', 'macro', 'defi', 'rates'];
+$allowedFeeds = ['all', 'crypto', 'crypto_markets', 'crypto_history', 'forex', 'gold', 'gold_history', 'macro', 'defi', 'rates'];
 if (!in_array($feed, $allowedFeeds, true)) {
     vneJsonError('Invalid feed parameter.', 400);
 }
@@ -65,7 +68,7 @@ function vneFetchJson(string $url, int $timeout = 8): ?array {
 }
 
 function vneGetCryptoFeed(): array {
-    $cached = vneCacheGet('market_crypto_v1', 60, 'market');
+    $cached = vneCacheGet('market_crypto_v2', 60, 'market');
     if (is_array($cached)) {
         return $cached;
     }
@@ -89,7 +92,7 @@ function vneGetCryptoFeed(): array {
         }
     }
 
-    $fngRaw = vneFetchJson('https://api.alternative.me/fng/?limit=7', 5);
+    $fngRaw = vneFetchJson('https://api.alternative.me/fng/?limit=31', 5);
     $fng = [];
     if (isset($fngRaw['data']) && is_array($fngRaw['data'])) {
         foreach ($fngRaw['data'] as $item) {
@@ -101,17 +104,27 @@ function vneGetCryptoFeed(): array {
         }
     }
 
-    $globalRaw = vneFetchJson('https://api.coingecko.com/api/v3/global', 6);
-    $global = null;
-    if (isset($globalRaw['data']) && is_array($globalRaw['data'])) {
-        $g = $globalRaw['data'];
-        $global = [
-            'totalMarketCapUsd' => (float)($g['total_market_cap']['usd'] ?? 0),
-            'totalVolume24hUsd' => (float)($g['total_volume']['usd'] ?? 0),
-            'btcDominance' => (float)($g['market_cap_percentage']['btc'] ?? 0),
-            'ethDominance' => (float)($g['market_cap_percentage']['eth'] ?? 0),
-            'marketCapChange24h' => (float)($g['market_cap_change_percentage_24h_usd'] ?? 0),
-        ];
+    // CoinGecko keyless ~5 lượt/phút/IP: số liệu toàn cầu giữ 5 phút, lỗi thì dùng bản gần nhất (1 ngày)
+    $global = vneCacheGet('crypto_global_v1', 300, 'market');
+    if (!is_array($global)) {
+        $globalRaw = vneFetchJson('https://api.coingecko.com/api/v3/global', 6);
+        if (isset($globalRaw['data']) && is_array($globalRaw['data'])) {
+            $g = $globalRaw['data'];
+            $global = [
+                'totalMarketCapUsd' => (float)($g['total_market_cap']['usd'] ?? 0),
+                'totalVolume24hUsd' => (float)($g['total_volume']['usd'] ?? 0),
+                'btcDominance' => (float)($g['market_cap_percentage']['btc'] ?? 0),
+                'ethDominance' => (float)($g['market_cap_percentage']['eth'] ?? 0),
+                'marketCapChange24h' => (float)($g['market_cap_change_percentage_24h_usd'] ?? 0),
+                'activeCryptocurrencies' => (int)($g['active_cryptocurrencies'] ?? 0),
+                'markets' => (int)($g['markets'] ?? 0),
+            ];
+            vneCacheSet('crypto_global_v1', $global, 'market', 300);
+            vneCacheSet('crypto_global_last', $global, 'market', 86400);
+        } else {
+            $last = vneCacheGet('crypto_global_last', 86400, 'market');
+            $global = is_array($last) ? $last : null;
+        }
     }
 
     $payload = [
@@ -123,7 +136,7 @@ function vneGetCryptoFeed(): array {
     ];
 
     if (!empty($tickers)) {
-        vneCacheSet('market_crypto_v1', $payload, 'market');
+        vneCacheSet('market_crypto_v2', $payload, 'market');
     }
     return $payload;
 }
@@ -581,6 +594,16 @@ function vneGetBankRatesFeed(): array {
 
 if ($feed === 'crypto') {
     vneJsonSuccess(vneGetCryptoFeed());
+}
+if ($feed === 'crypto_markets') {
+    vneJsonSuccess(vneGetCryptoMarkets(true));
+}
+if ($feed === 'crypto_history') {
+    vneJsonSuccess(vneGetCryptoHistory(
+        (string)($_GET['symbol'] ?? 'BTC'),
+        (string)($_GET['range'] ?? '7d'),
+        (string)($_GET['id'] ?? '')
+    ));
 }
 if ($feed === 'forex') {
     vneJsonSuccess(vneGetForexFeed());
