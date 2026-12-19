@@ -1,29 +1,17 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  Activity,
-  ArrowLeft,
-  BookOpen,
-  Coins,
-  History,
-  Layers,
-  Leaf,
-  Trees,
-  X,
-} from 'lucide-react';
+import { ArrowLeft, CheckCircle2, Coins, ExternalLink, Info, Leaf, TriangleAlert, X } from 'lucide-react';
 import { useTranslation } from '../../core/i18n/index.ts';
 import { useSEO } from '../../core/seo/useSEO.ts';
-import { getPointsState, POINTS_UPDATED_EVENT } from '../game/vneGameService.ts';
+import { tx } from '../../core/i18n/i18nService.ts';
+import { getPointsState, hasRegisteredAccount, POINTS_UPDATED_EVENT } from '../game/vneGameService.ts';
 import {
-  CARBON_EXCHANGE_PAIRS,
   DAILY_EXCHANGE_PROFIT_CAP_VNE,
   VNE_PEG_VND,
-  calculateUnrealizedPnlVne,
   cancelLimitOrder,
   closeExchangePosition,
-  computeMarketMakerQuote,
-  estimateOrderBookExecution,
   getCarbonRetirementStats,
+  getCarbonRetirements,
   getExchangeHistory,
   getExchangeLimitOrders,
   getExchangePositions,
@@ -31,625 +19,523 @@ import {
   placeExchangeOrder,
   processAutomatedTriggers,
   retireCarbonPosition,
-  type OrderSide,
-  type OrderType,
+  updateExchangePositionTpSl,
+  type SimExchangePosition,
 } from './simExchangeService.ts';
-import { tx } from '../../core/i18n/i18nService.ts';
+import { computeAccountSummary, formatVne } from './crypto/cryptoTerminalModel.ts';
+import { CryptoPortfolio } from './crypto/CryptoPortfolio.tsx';
+import {
+  CARBON_INSTRUMENTS,
+  allQuotes,
+  dealerBook,
+  feedById,
+  formatDate,
+  formatNative,
+  formatVnd,
+  fxVnd,
+  instrumentOf,
+  isLegacySymbol,
+  isTradable,
+  locOf,
+  pick,
+  sessionOf,
+  type CarbonBook,
+  type CarbonLang,
+  type CarbonRange,
+} from './carbon/carbonSimModel.ts';
+import { FAQ } from './carbon/carbonSimContent.ts';
+import { useCarbonFeed } from './carbon/useCarbonFeed.ts';
+import { CarbonBoard, CarbonPriceMap, KindBadge } from './carbon/CarbonBoard.tsx';
+import { CarbonChartPanel } from './carbon/CarbonChartPanel.tsx';
+import { CarbonBookPanel, CarbonOrderTicket, type CarbonOrderSubmit } from './carbon/CarbonOrderTicket.tsx';
+import { CarbonRetirePanel } from './carbon/CarbonRetirePanel.tsx';
+import { CarbonCompliance } from './carbon/CarbonCompliance.tsx';
+import { CarbonCbam } from './carbon/CarbonCbam.tsx';
+import { CarbonLearn } from './carbon/CarbonLearn.tsx';
+import { vnTimeLabel } from './commodity/CommodityContractCard.tsx';
 
-interface CarbonLiveQuote {
-  symbol: string;
-  vnePrice: number;
-  refVne: number;
-  changePct: number;
+const SELECTED_KEY = 'vne_sim_carbon_selected_v2';
+
+function readSelected(): string {
+  try {
+    const s = localStorage.getItem(SELECTED_KEY);
+    if (s && instrumentOf(s)) return s;
+  } catch {
+    // ignore
+  }
+  return 'CO2:VN25';
 }
 
+const SECTIONS = [
+  { id: 'giao-dich', label: { vi: 'Giao dịch', en: 'Trade', zh: '交易' } },
+  { id: 'khu-tin-chi', label: { vi: 'Khử tín chỉ', en: 'Retire', zh: '注销' } },
+  { id: 'nha-may', label: { vi: 'Nhà máy tuân thủ', en: 'Plant compliance', zh: '工厂履约' } },
+  { id: 'cbam', label: { vi: 'Máy tính CBAM', en: 'CBAM calculator', zh: 'CBAM 计算器' } },
+  { id: 'kien-thuc', label: { vi: 'Kiến thức', en: 'Learn', zh: '知识' } },
+];
+
 export const CarbonExchangePage: React.FC = () => {
-  const { isEn } = useTranslation();
+  const { lang: rawLang } = useTranslation();
+  const lang: CarbonLang = rawLang === 'zh' ? 'zh' : rawLang === 'en' ? 'en' : 'vi';
+
+  const jsonLd = useMemo(
+    () => [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'WebApplication',
+        name: 'VNEconomics Carbon Credit Exchange Simulator',
+        applicationCategory: 'EducationalApplication',
+        operatingSystem: 'Web',
+        url: 'https://vneconomics.com/mo-phong/san-tin-chi-carbon/',
+        offers: { '@type': 'Offer', price: 0, priceCurrency: 'VND' },
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: pick(f.q, lang), acceptedAnswer: { '@type': 'Answer', text: pick(f.a, lang) } })),
+      },
+    ],
+    [lang],
+  );
 
   useSEO({
-    title: tx({ vi: "Sàn Giao dịch Tín chỉ Carbon (Kết nối Yêu Trồng Cây • 1 VNE = 1.000 VNĐ) | VNEconomics", en: "Carbon Credit Exchange (YeuTrongCay Bridge • 1 VNE = 1,000 VND) | VNEconomics", zh: "碳信用交易所 (YeuTrongCay 桥接 • 1 VNE = 1,000 VND) | VNEconomics" }),
-    description: tx({ vi: "Giao dịch tín chỉ Carbon VNE-TREE/VNE, MANGROVE-VN/VNE, Verra VCS, Gold Standard & EU-ETS với Market Maker và khử Carbon (Retire) cho dự án Yêu Trồng Cây.", en: "Trade VNE-TREE/VNE, MANGROVE-VN/VNE, Verra VCS, Gold Standard & EU-ETS Carbon Credits with Market Maker Order Book and Retire tCO2e for tree planting.", zh: "使用做市商订单簿交易 VNE-TREE/VNE、MANGROVE-VN/VNE、Verra VCS、Gold Standard 与 EU-ETS 碳信用，并注销 tCO2e 以用于植树。" }),
+    title: tx({
+      vi: 'Sàn Tín chỉ Carbon Mô phỏng: hạn ngạch VN2025, giá EU ETS thật, máy tính CBAM | VNEconomics',
+      en: 'Carbon Credit Exchange Simulator: Vietnam VN2025, live EU ETS price, CBAM calculator | VNEconomics',
+      zh: '碳信用模拟交易所：越南 VN2025、欧盟 EUA 实时碳价、CBAM 计算器 | VNEconomics',
+    }),
+    description: tx({
+      vi: 'Luyện giao dịch carbon bằng VNE Points: hạn ngạch VN2025 trên sàn HNX, giá hạn ngạch châu Âu (EUA) thật, giá carbon Anh, California, Trung Quốc và tín chỉ tự nguyện (ARR, REDD+, CORSIA, biochar); mô phỏng nhà máy nhiệt điện, thép, xi măng tuân thủ hạn ngạch, tính chi phí CBAM khi xuất khẩu sang EU và thực hành khử tín chỉ.',
+      en: 'Practise carbon trading with VNE Points: Vietnam’s VN2025 allowance on HNX, the live EU allowance price, UK, California and China carbon prices and voluntary credits (ARR, REDD+, CORSIA, biochar); simulate quota compliance for a Vietnamese power, steel or cement plant, estimate CBAM costs on EU exports and practise retiring credits.',
+      zh: '用 VNE 积分练习碳交易：越南河内证券交易所 VN2025 配额、欧盟 EUA 实时价、英国、加州、中国碳价及自愿市场信用（ARR、REDD+、CORSIA、生物炭）；模拟越南火电、钢铁、水泥企业配额履约，计算出口欧盟的 CBAM 成本，并练习注销碳信用。',
+    }),
     canonicalPath: '/mo-phong/san-tin-chi-carbon/',
+    jsonLd,
   });
+
+  const [selected, setSelected] = useState(readSelected);
+  const [range, setRange] = useState<CarbonRange>('1y');
+  const [picked, setPicked] = useState<{ price: number; nonce: number } | null>(null);
+  const [notice, setNotice] = useState<{ ok: boolean; msg: string } | null>(null);
+  const [nowMs, setNowMs] = useState(() => Date.now());
 
   const [points, setPoints] = useState(() => getPointsState().totalPoints);
-  const [selectedSymbol, setSelectedSymbol] = useState('VNETREE');
-
-  const [quotes, setQuotes] = useState<Record<string, CarbonLiveQuote>>(() => {
-    const init: Record<string, CarbonLiveQuote> = {};
-    for (const c of CARBON_EXCHANGE_PAIRS) {
-      init[c.symbol] = {
-        symbol: c.symbol,
-        vnePrice: c.defaultVne,
-        refVne: c.defaultVne,
-        changePct: 0,
-      };
-    }
-    return init;
-  });
-
-  const [side, setSide] = useState<OrderSide>('long');
-  const [orderType, setOrderType] = useState<OrderType>('market');
-  const [leverage, setLeverage] = useState<1 | 2 | 5>(1);
-  const [marginVne, setMarginVne] = useState(25);
-  const [limitPriceVne, setLimitPriceVne] = useState('');
-  const [tpPriceVne, setTpPriceVne] = useState('');
-  const [slPriceVne, setSlPriceVne] = useState('');
-
   const [positions, setPositions] = useState(() => getExchangePositions('carbon'));
   const [limits, setLimits] = useState(() => getExchangeLimitOrders('carbon'));
   const [history, setHistory] = useState(() => getExchangeHistory('carbon'));
   const [todayProfit, setTodayProfit] = useState(() => getTodayExchangeProfitVne());
   const [retiredStats, setRetiredStats] = useState(() => getCarbonRetirementStats());
-  const [activeTab, setActiveTab] = useState<'positions' | 'limits' | 'history'>('positions');
-  const [notice, setNotice] = useState<{ ok: boolean; msg: string } | null>(null);
+  const [records, setRecords] = useState(() => getCarbonRetirements());
+  const [signedIn, setSignedIn] = useState(() => hasRegisteredAccount());
 
-  const syncAll = () => {
+  const syncAll = useCallback(() => {
     setPoints(getPointsState().totalPoints);
     setPositions(getExchangePositions('carbon'));
     setLimits(getExchangeLimitOrders('carbon'));
     setHistory(getExchangeHistory('carbon'));
     setTodayProfit(getTodayExchangeProfitVne());
     setRetiredStats(getCarbonRetirementStats());
-  };
+    setRecords(getCarbonRetirements());
+    setSignedIn(hasRegisteredAccount());
+  }, []);
 
   useEffect(() => {
     window.addEventListener(POINTS_UPDATED_EVENT, syncAll);
     return () => window.removeEventListener(POINTS_UPDATED_EVENT, syncAll);
+  }, [syncAll]);
+
+  useEffect(() => {
+    const t = setInterval(() => setNowMs(Date.now()), 30_000);
+    return () => clearInterval(t);
   }, []);
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setQuotes((prev) => {
-        const next: Record<string, CarbonLiveQuote> = { ...prev };
-        const pMap: Record<string, number> = {};
-        for (const c of CARBON_EXCHANGE_PAIRS) {
-          const cur = prev[c.symbol];
-          const nextVne = Number(Math.max(50, cur.vnePrice * (1 + (Math.random() - 0.495) * 0.005)).toFixed(2));
-          const changePct = Number((((nextVne - cur.refVne) / cur.refVne) * 100).toFixed(2));
-          next[c.symbol] = { ...cur, vnePrice: nextVne, changePct };
-          pMap[c.symbol] = nextVne;
-        }
-        const autoNotice = processAutomatedTriggers('carbon', pMap);
-        if (autoNotice) {
-          setNotice({ ok: true, msg: autoNotice });
-          syncAll();
-        }
-        return next;
-      });
-    }, 3500);
-    return () => clearInterval(timer);
-  }, []);
+    try {
+      localStorage.setItem(SELECTED_KEY, selected);
+    } catch {
+      // ignore
+    }
+  }, [selected]);
 
-  const activePair = CARBON_EXCHANGE_PAIRS.find((c) => c.symbol === selectedSymbol) || CARBON_EXCHANGE_PAIRS[0];
-  const activeQuote = quotes[activePair.symbol];
+  useEffect(() => {
+    if (!notice) return undefined;
+    const t = setTimeout(() => setNotice(null), 9000);
+    return () => clearTimeout(t);
+  }, [notice]);
 
-  const mmQuote = useMemo(
-    () =>
-      computeMarketMakerQuote({
-        symbol: activePair.symbol,
-        midPriceVne: activeQuote.vnePrice,
-        volatilityPct: activeQuote.changePct,
-        marketKind: 'carbon',
-      }),
-    [activePair.symbol, activeQuote.vnePrice, activeQuote.changePct, positions.length, history.length],
-  );
+  const feed = useCarbonFeed();
+  const feedQuotes = useMemo(() => feedById(feed.data), [feed.data]);
+  const fx = useMemo(() => fxVnd(feedQuotes), [feedQuotes]);
+  const quotes = useMemo(() => allQuotes(feedQuotes, fx), [feedQuotes, fx]);
+  const minuteKey = Math.floor(nowMs / 60000);
+  const now = useMemo(() => new Date(minuteKey * 60000), [minuteKey]);
 
-  const mmExec = useMemo(
-    () =>
-      estimateOrderBookExecution({
-        side,
-        notionalVne: marginVne * leverage,
-        quote: mmQuote,
-      }),
-    [side, marginVne, leverage, mmQuote],
-  );
+  const tradable = useMemo(() => {
+    const out: Record<string, boolean> = {};
+    for (const c of CARBON_INSTRUMENTS) out[c.symbol] = isTradable(c, quotes[c.symbol], now, feed.fresh);
+    return out;
+  }, [quotes, now, feed.fresh]);
 
-  const livePriceMap = useMemo(() => {
+  const priceMap = useMemo(() => {
     const map: Record<string, number> = {};
-    Object.keys(quotes).forEach((k) => {
-      map[k] = quotes[k].vnePrice;
-    });
+    for (const c of CARBON_INSTRUMENTS) if (quotes[c.symbol]?.vne > 0) map[c.symbol] = quotes[c.symbol].vne;
     return map;
   }, [quotes]);
 
-  const handleSubmitOrder = (e: React.FormEvent) => {
-    e.preventDefault();
+  const bookFor = useCallback(
+    (symbol: string): CarbonBook | null => {
+      const c = instrumentOf(symbol);
+      const q = quotes[symbol];
+      return c && q && q.vne > 0 ? dealerBook(c, q.vne, `${symbol}-${minuteKey}`) : null;
+    },
+    [quotes, minuteKey],
+  );
+
+  // Limits, TP/SL and liquidation only run on live prices while their exchange is open.
+  useEffect(() => {
+    const live: Record<string, number> = {};
+    for (const c of CARBON_INSTRUMENTS) if (c.kind !== 'reference' && tradable[c.symbol]) live[c.symbol] = priceMap[c.symbol];
+    if (Object.keys(live).length === 0) return;
+    const msg = processAutomatedTriggers('carbon', live);
+    if (msg) {
+      setNotice({ ok: true, msg });
+      syncAll();
+    }
+  }, [priceMap, tradable, syncAll]);
+
+  const c = instrumentOf(selected) || CARBON_INSTRUMENTS[0];
+  const q = quotes[c.symbol];
+  const book = bookFor(c.symbol);
+  const session = sessionOf(c, now);
+
+  const limitLocked = limits.reduce((s, o) => s + o.marginVne, 0);
+  const account = computeAccountSummary(points, positions, limitLocked, priceMap);
+  const capPct = Math.min(100, Math.max(0, (todayProfit / DAILY_EXCHANGE_PROFIT_CAP_VNE) * 100));
+  const legacyCount = positions.filter((p) => isLegacySymbol(p.symbol)).length + limits.filter((o) => isLegacySymbol(o.symbol)).length;
+
+  const blockedReason = (symbol: string): string | undefined => {
+    if (tradable[symbol]) return undefined;
+    const inst = instrumentOf(symbol);
+    const s = inst ? sessionOf(inst, now) : null;
+    if (s && !s.open) {
+      return tx({
+        vi: `Sàn ${inst?.code === 'EUA' ? 'London' : 'New York'} đang nghỉ, mở lại ${vnTimeLabel(s.nextChange, lang)} (giờ VN). Lệnh giới hạn vẫn đặt được.`,
+        en: `The ${inst?.code === 'EUA' ? 'London' : 'New York'} market is closed and reopens ${vnTimeLabel(s.nextChange, lang)} (Vietnam time). Limit orders can still be placed.`,
+        zh: `${inst?.code === 'EUA' ? '伦敦' : '纽约'}市场休市，将于越南时间${vnTimeLabel(s.nextChange, lang)}开市。仍可挂限价单。`,
+      });
+    }
+    return tx({ vi: 'Đang chờ giá mới (giá hiện có đã cũ hoặc chưa tải xong). Lệnh giới hạn vẫn đặt được.', en: 'Waiting for a fresh price (the current one is old or still loading). Limit orders can still be placed.', zh: '正在等待最新价格（当前价格已过时或尚未加载）。仍可挂限价单。' });
+  };
+
+  const submitOrder = (o: CarbonOrderSubmit) => {
+    if (o.orderType === 'market' && !tradable[c.symbol]) {
+      setNotice({ ok: false, msg: blockedReason(c.symbol) || '' });
+      return;
+    }
     const res = placeExchangeOrder({
       marketKind: 'carbon',
-      symbol: activePair.symbol,
-      pairLabel: activePair.pairLabel,
-      side,
-      orderType,
-      leverage,
-      marginVne,
-      currentPriceVne: mmExec.execPriceVne,
-      limitPriceVne: orderType === 'limit' ? Number(limitPriceVne) || activeQuote.vnePrice : undefined,
-      takeProfitVne: Number(tpPriceVne) > 0 ? Number(tpPriceVne) : undefined,
-      stopLossVne: Number(slPriceVne) > 0 ? Number(slPriceVne) : undefined,
+      symbol: c.symbol,
+      pairLabel: `${c.code}/VNE`,
+      side: o.side,
+      orderType: o.orderType,
+      leverage: o.leverage,
+      marginVne: o.marginVne,
+      currentPriceVne: o.fillPrice,
+      limitPriceVne: o.limitPrice,
+      takeProfitVne: o.tp,
+      stopLossVne: o.sl,
     });
     setNotice({ ok: res.ok, msg: res.message });
     syncAll();
   };
 
+  /** Sell a long at the bid, buy back a short at the ask; old board positions at entry. */
+  const exitPrice = (p: SimExchangePosition): number | null => {
+    if (isLegacySymbol(p.symbol)) return p.entryPriceVne;
+    if (!tradable[p.symbol]) return null;
+    const b = bookFor(p.symbol);
+    return b ? (p.side === 'long' ? b.bid : b.ask) : null;
+  };
+
+  const closePos = (p: SimExchangePosition) => {
+    const exit = exitPrice(p);
+    if (exit === null) {
+      setNotice({ ok: false, msg: blockedReason(p.symbol) || '' });
+      return;
+    }
+    const res = closeExchangePosition({ positionId: p.id, exitPriceVne: exit });
+    setNotice({ ok: res.ok, msg: res.message });
+    syncAll();
+  };
+
+  const closeAll = () => {
+    let done = 0;
+    let skipped = 0;
+    for (const p of getExchangePositions('carbon')) {
+      const exit = exitPrice(p);
+      if (exit === null) {
+        skipped++;
+        continue;
+      }
+      if (closeExchangePosition({ positionId: p.id, exitPriceVne: exit }).ok) done++;
+    }
+    setNotice({
+      ok: true,
+      msg: tx({
+        vi: `Đã đóng ${done} vị thế${skipped ? `; ${skipped} vị thế phải chờ sàn mở cửa` : ''}.`,
+        en: `Closed ${done} positions${skipped ? `; ${skipped} must wait for the market to open` : ''}.`,
+        zh: `已平仓 ${done} 个仓位${skipped ? `；${skipped} 个须等待开市` : ''}。`,
+      }),
+    });
+    syncAll();
+  };
+
+  const retire = (p: SimExchangePosition, beneficiary: string, purpose: string) => {
+    const res = retireCarbonPosition(p.id, { beneficiary, purpose });
+    setNotice({ ok: res.ok, msg: res.message });
+    syncAll();
+  };
+
+  const loc = locOf(lang);
+  const live = feed.fresh;
+  const eua = quotes['CO2:EUA'];
+  const krbn = feedQuotes.KRBN;
+  const chg = q?.changePct ?? 0;
+  const vn25Vnd = quotes['CO2:VN25']?.vnd ?? 130000;
+  const reddVnd = quotes['CO2:REDD']?.vnd ?? 92000;
+  const updated = q?.time ? new Intl.DateTimeFormat(loc, { timeZone: 'Asia/Ho_Chi_Minh', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(q.time * 1000)) : '—';
+
   return (
-    <div className="w-full px-4 sm:px-6 lg:px-8 py-6 space-y-5">
-      {/* Header Banner */}
-      <section className="rounded-2xl bg-gradient-to-r from-[#052E16] via-[#15803D] to-[#10B981] text-white p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div className="space-y-1.5">
+    <div className="w-full px-3 sm:px-6 lg:px-8 py-5 space-y-4">
+      {/* Header + account */}
+      <section className="rounded-2xl bg-gradient-to-r from-[#052E16] via-[#15803D] to-[#10B981] text-white p-4 sm:p-6 flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+        <div className="space-y-1.5 min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <Link
-              to="/learn-and-earn/"
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] font-bold"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" /> {tx({ vi: "Trung tâm Mô phỏng", en: "Sim Hub", zh: "模拟中心" })}
+            <Link to="/learn-and-earn/" className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] font-bold">
+              <ArrowLeft className="w-3.5 h-3.5" /> {tx({ vi: 'Trung tâm Mô phỏng', en: 'Sim Hub', zh: '模拟中心' })}
             </Link>
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/15 text-emerald-100 text-[11px] font-bold">
-              <Trees className="w-3.5 h-3.5" />
-              {tx({ vi: "Sẵn sàng kết nối Dự án Yêu Trồng Cây", en: "YeuTrongCay Bridge Ready", zh: "YeuTrongCay 桥接已就绪" })}
+            <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-bold ${live ? 'bg-emerald-500/20 border-emerald-300/30 text-emerald-50' : 'bg-amber-500/20 border-amber-300/30 text-amber-100'}`}>
+              <span className={`w-2 h-2 rounded-full ${live ? 'bg-emerald-300 animate-pulse' : 'bg-amber-300'}`} />
+              {live ? tx({ vi: 'GIÁ EU ETS THẬT · MỖI PHÚT', en: 'LIVE EU ETS · EVERY MINUTE', zh: '欧盟碳价实时 · 每分钟' }) : feed.loading ? tx({ vi: 'ĐANG TẢI GIÁ', en: 'LOADING PRICES', zh: '正在加载价格' }) : tx({ vi: 'ẢNH CHỤP GIÁ', en: 'PRICE SNAPSHOT', zh: '价格快照' })}
             </span>
-            <span className="px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-200 text-[11px] font-bold">
-              1 VNE = {VNE_PEG_VND.toLocaleString('en-US')} {tx({ vi: "VNĐ", en: "VND", zh: "VND" })}
-            </span>
+            <span className="px-2.5 py-1 rounded-full bg-white/10 text-emerald-50 text-[11px] font-bold">1 VNE = {VNE_PEG_VND.toLocaleString(loc)} {tx({ vi: 'đồng', en: 'VND', zh: '越南盾' })}</span>
+            {eua && (
+              <span className="px-2.5 py-1 rounded-full bg-white/10 text-emerald-50 text-[11px] font-bold tabular-nums">
+                EUA €{eua.native.toLocaleString(loc, { maximumFractionDigits: 2 })} ({eua.changePct >= 0 ? '+' : ''}
+                {eua.changePct.toLocaleString(loc, { maximumFractionDigits: 2 })}%)
+              </span>
+            )}
+            {krbn && (
+              <span className="px-2.5 py-1 rounded-full bg-white/10 text-emerald-50 text-[11px] font-bold tabular-nums" title={tx({ vi: 'Quỹ KraneShares Global Carbon (KRBN)', en: 'KraneShares Global Carbon ETF (KRBN)', zh: 'KraneShares 全球碳 ETF（KRBN）' })}>
+                KRBN ${krbn.price.toLocaleString(loc, { maximumFractionDigits: 2 })} ({krbn.prev > 0 ? `${krbn.price >= krbn.prev ? '+' : ''}${(((krbn.price - krbn.prev) / krbn.prev) * 100).toLocaleString(loc, { maximumFractionDigits: 2 })}%` : '—'})
+              </span>
+            )}
           </div>
-          <h1 className="font-serif text-2xl sm:text-3xl font-bold">
-            {tx({ vi: "Sàn Giao dịch Tín chỉ Carbon (*/VNE)", en: "Carbon Credit Exchange (*/VNE)", zh: "碳信用交易所 (*/VNE)" })}
-          </h1>
-          <p className="text-xs text-emerald-100">
-            {tx({ vi: "Giao dịch tín chỉ VNE-TREE, Rừng ngập mặn ĐBSCL, Verra VCS & EU-ETS (tCO2e) • Khử Carbon (Retire) cho dự án Yêu Trồng Cây nhận +15 VNE ESG.", en: "Trade VNE-TREE, Mekong Mangrove, Verra VCS & EU-ETS (tCO2e) • Retire credits for YeuTrongCay to earn +15 VNE ESG Bonus.", zh: "交易 VNE-TREE、湄公河红树林、Verra VCS 与 EU-ETS (tCO2e) • 为 YeuTrongCay 注销碳信用以获得 +15 VNE ESG 奖励。" })}
+          <h1 className="font-serif text-2xl sm:text-3xl font-bold">{tx({ vi: 'Sàn Giao dịch Tín chỉ Carbon Mô phỏng', en: 'Carbon Credit Exchange Simulator', zh: '碳信用模拟交易所' })}</h1>
+          <p className="text-xs text-emerald-50/90 max-w-3xl">
+            {tx({
+              vi: 'Hạn ngạch Việt Nam VN2025 (sàn HNX khai trương 29/06/2026), giá EU ETS thật, giá carbon Anh, California, Trung Quốc và tín chỉ tự nguyện, quy đổi sang đồng theo tỷ giá thật. Thực hành tuân thủ hạn ngạch cho nhà máy, tính chi phí CBAM và khử tín chỉ cho dự án Yêu Trồng Cây.',
+              en: 'Vietnam’s VN2025 allowance (HNX exchange opened 29 Jun 2026), the live EU ETS price, UK, California and China carbon prices and voluntary credits, converted to VND at live FX. Practise plant compliance, estimate CBAM costs and retire credits for the Yeu Trong Cay project.',
+              zh: '越南 VN2025 配额（HNX 平台于 2026 年 6 月 29 日启动）、欧盟碳价实时行情、英国、加州、中国碳价及自愿信用，按实时汇率折算越南盾。练习工厂配额履约、估算 CBAM 成本，并为 Yeu Trong Cay 项目注销信用。',
+            })}
           </p>
+          <nav className="flex flex-wrap gap-1.5 pt-1" aria-label={tx({ vi: 'Mục trên trang', en: 'On this page', zh: '页面目录' })}>
+            {SECTIONS.map((s) => (
+              <a key={s.id} href={`#${s.id}`} className="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold">
+                {pick(s.label, lang)}
+              </a>
+            ))}
+          </nav>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 shrink-0">
-          <div className="px-4 py-2.5 rounded-xl bg-white/10 border border-white/15">
-            <div className="text-[10px] text-emerald-100/80">{tx({ vi: "Ví VNE khả dụng", en: "VNE Balance", zh: "VNE 余额" })}</div>
-            <div className="text-xl font-extrabold tabular-nums text-amber-300 inline-flex items-center gap-1">
-              <Coins className="w-4 h-4" /> {points} VNE
+        <div className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-2 2xl:grid-cols-4 gap-2 shrink-0 text-left">
+          <div className="px-3 py-2 rounded-xl bg-white/10 border border-white/15">
+            <div className="text-[10px] text-emerald-50/80">{tx({ vi: 'Số dư khả dụng', en: 'Available', zh: '可用余额' })}</div>
+            <div className="text-lg font-extrabold tabular-nums text-amber-300 inline-flex items-center gap-1">
+              <Coins className="w-4 h-4" /> {formatVne(points, lang, 0)}
             </div>
           </div>
-          <div className="px-4 py-2.5 rounded-xl bg-white/10 border border-white/15">
-            <div className="text-[10px] text-emerald-100/80">{tx({ vi: "Đã khử / Cây xanh", en: "Retired / Trees", zh: "已注销 / 树木" })}</div>
-            <div className="text-base font-extrabold tabular-nums text-emerald-100">
-              {retiredStats.totalTonsRetired} tCO2e • {retiredStats.totalTreesEquivalent} {tx({ vi: "cây", en: "trees", zh: "棵" })}
+          <div className="px-3 py-2 rounded-xl bg-white/10 border border-white/15">
+            <div className="text-[10px] text-emerald-50/80">{tx({ vi: 'Tài sản ròng', en: 'Equity', zh: '账户净值' })}</div>
+            <div className="text-lg font-extrabold tabular-nums">{formatVne(account.equityVne, lang, 0)}</div>
+          </div>
+          <div className="px-3 py-2 rounded-xl bg-white/10 border border-white/15">
+            <div className="text-[10px] text-emerald-50/80">{tx({ vi: 'Lời/lỗ tạm tính', en: 'Unrealised PnL', zh: '未实现盈亏' })}</div>
+            <div className={`text-lg font-extrabold tabular-nums ${account.unrealizedVne >= 0 ? 'text-emerald-200' : 'text-rose-200'}`}>
+              {account.unrealizedVne >= 0 ? '+' : ''}
+              {formatVne(account.unrealizedVne, lang, 2)}
             </div>
           </div>
-          <Link
-            to="/mo-phong/san-hang-hoa/"
-            className="px-3 py-2 rounded-xl bg-white text-ink-950 text-xs font-bold hover:bg-emerald-50"
-          >
-            {tx({ vi: "Sàn Hàng hóa", en: "Commodities", zh: "大宗商品" })}
-          </Link>
+          <div className="px-3 py-2 rounded-xl bg-white/10 border border-white/15">
+            <div className="text-[10px] text-emerald-50/80">{tx({ vi: 'Đã khử', en: 'Retired', zh: '已注销' })}</div>
+            <div className="text-lg font-extrabold tabular-nums inline-flex items-center gap-1">
+              <Leaf className="w-4 h-4 text-emerald-200" />
+              {retiredStats.totalTonsRetired.toLocaleString(loc, { maximumFractionDigits: 2 })} t
+            </div>
+            <div className="mt-1 h-1 rounded-full bg-white/15 overflow-hidden" title={tx({ vi: 'Lãi hôm nay so với trần ngày', en: 'Today’s profit vs daily cap', zh: '今日盈利占每日上限' })}>
+              <div className="h-full bg-emerald-300" style={{ width: `${capPct}%` }} />
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Carbon Credit Pair Selector */}
-      <div className="flex flex-wrap gap-2">
-        {CARBON_EXCHANGE_PAIRS.map((c) => {
-          const q = quotes[c.symbol];
-          const active = c.symbol === selectedSymbol;
-          return (
-            <button
-              key={c.symbol}
-              type="button"
-              onClick={() => setSelectedSymbol(c.symbol)}
-              className={`px-3 py-2 rounded-xl border text-left text-xs transition-colors tabular-nums ${
-                active
-                  ? 'bg-emerald-700 text-white border-emerald-700'
-                  : 'bg-paper-50 dark:bg-ink-900 border-paper-300 dark:border-ink-800 hover:border-emerald-600'
-              }`}
-            >
-              <div className="font-bold flex items-center gap-1.5">
-                <span>{c.pairLabel}</span>
-                {c.isTreeProjectLinked && (
-                  <Leaf className={`w-3.5 h-3.5 ${active ? 'text-emerald-200' : 'text-emerald-600'}`} />
-                )}
-                <span className={active ? 'text-emerald-100' : q.changePct >= 0 ? 'text-emerald-600' : 'text-rose-600'}>
-                  {q.changePct >= 0 ? '+' : ''}{q.changePct.toFixed(2)}%
-                </span>
-              </div>
-              <div className={`text-[11px] ${active ? 'text-emerald-100' : 'text-ink-500'}`}>
-                {q.vnePrice.toLocaleString('en-US')} VNE/tCO2e • {c.standard}
-              </div>
-            </button>
-          );
-        })}
-      </div>
-
-      {notice && (
-        <div
-          className={`p-3.5 rounded-xl border text-xs font-semibold flex flex-wrap items-center justify-between gap-2 ${
-            notice.ok
-              ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300'
-              : 'bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-300'
-          }`}
-        >
-          <span>{notice.msg}</span>
-          {!notice.ok && (
-            <Link to="/mo-phong/testnet-swap/" className="underline font-bold text-[#146EBE]">
-              {tx({ vi: "Nạp thêm VNE từ Testnet →", en: "Swap Testnet → VNE", zh: "测试网 → VNE 兑换" })}
-            </Link>
-          )}
+      {!signedIn && (
+        <div className="p-3 rounded-xl border border-amber-200 dark:border-amber-900 bg-amber-50 dark:bg-amber-950/40 text-xs text-amber-800 dark:text-amber-200">
+          {tx({ vi: 'Bạn có thể xem bảng giá, dùng mô phỏng nhà máy và máy tính CBAM ngay. Để đặt lệnh và khử tín chỉ bằng VNE Points, hãy đăng nhập hoặc đăng ký tài khoản miễn phí (nút tài khoản trên thanh menu).', en: 'You can browse prices and use the plant simulator and CBAM calculator right away. To trade and retire credits with VNE Points, sign in or register a free account (account button in the menu bar).', zh: '您可以立即浏览价格、使用工厂模拟和 CBAM 计算器。如需用 VNE 积分交易和注销信用，请登录或免费注册（菜单栏中的账户按钮）。' })}
         </div>
       )}
 
-      {/* 3-Column Trading Terminal */}
-      <div className="grid grid-cols-1 xl:grid-cols-12 gap-5">
-        <section className="xl:col-span-6 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-4 space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <div className="flex items-center gap-2">
-              <span className="text-base font-extrabold">{activePair.pairLabel}</span>
-              <span className="text-ink-500">• {isEn ? activePair.nameEn : activePair.nameVi}</span>
-              <span className="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-semibold tabular-nums">
-                {activeQuote.vnePrice.toLocaleString('en-US')} VNE/tCO2e
-              </span>
-            </div>
-            <span className="text-[11px] font-semibold text-ink-500">
-              1 tCO2e ≈ {activePair.treesPerTon} {tx({ vi: "cây xanh", en: "trees", zh: "棵树" })}
+      {legacyCount > 0 && (
+        <div className="p-3 rounded-xl border border-sky-200 dark:border-sky-900 bg-sky-50 dark:bg-sky-950/40 text-xs text-sky-800 dark:text-sky-200 flex gap-1.5">
+          <Info className="w-4 h-4 shrink-0" />
+          {tx({
+            vi: `Bạn còn ${legacyCount} lệnh từ phiên bản cũ của sàn (VNE-TREE/VNE, EU-ETS/VNE… khi đó giá là số ngẫu nhiên). Vị thế cũ đóng đúng bằng giá vào để hoàn ký quỹ, hoặc khử được nếu là lệnh Mua 1x; lệnh chờ cũ chỉ hủy được.`,
+            en: `You still have ${legacyCount} orders from the old board (VNE-TREE/VNE, EU-ETS/VNE… used random prices then). Old positions close at their entry price to refund the margin, or can be retired if they are 1x Buys; old pending orders can only be cancelled.`,
+            zh: `您还有 ${legacyCount} 笔旧版订单（当时 VNE-TREE/VNE、EU-ETS/VNE 等为随机价格）。旧仓位按开仓价平仓退还保证金，若为 1 倍买入也可注销；旧挂单只能取消。`,
+          })}
+        </div>
+      )}
+
+      <div id="giao-dich" className="scroll-mt-20 space-y-4">
+        <CarbonBoard lang={lang} quotes={quotes} tradable={tradable} selected={c.symbol} onSelect={setSelected} />
+
+        {/* Selected instrument */}
+        <section className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 px-4 py-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs tabular-nums">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="w-8 h-8 rounded-full grid place-items-center text-[9px] font-extrabold text-white shrink-0" style={{ background: c.color }}>
+              CO2
             </span>
-          </div>
-          <iframe
-            title={`TradingView ${activePair.pairLabel}`}
-            src={`https://s.tradingview.com/widgetembed/?symbol=${encodeURIComponent(activePair.tvSymbol)}&interval=D&theme=light&style=1&locale=${tx({ vi: "vi_VN", en: "en", zh: "zh" })}`}
-            className="w-full h-[430px] rounded-xl border border-paper-200 dark:border-ink-800"
-            loading="lazy"
-          />
-        </section>
-
-        {/* Market Maker Order Book */}
-        <section className="xl:col-span-3 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-4 space-y-3">
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="font-bold text-xs uppercase tracking-wider text-ink-500 flex items-center gap-1.5">
-              <Layers className="w-4 h-4 text-emerald-600" />
-              {tx({ vi: "Sổ lệnh Market Maker", en: "MM Order Book (VNE)", zh: "做市商订单簿 (VNE)" })}
-            </h2>
-            <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 tabular-nums">
-              Spread: {mmQuote.spreadPct}%
-            </span>
-          </div>
-          <div className="space-y-1 text-xs tabular-nums">
-            <div className="flex justify-between text-[11px] text-ink-400 pb-1 border-b border-paper-200 dark:border-ink-800">
-              <span>{tx({ vi: "Giá (VNE)", en: "Price (VNE)", zh: "价格 (VNE)" })}</span>
-              <span>{tx({ vi: "Thanh khoản", en: "Depth (VNE)", zh: "深度 (VNE)" })}</span>
+            <div className="min-w-0">
+              <div className="text-base font-extrabold">{c.code}</div>
+              <div className="text-[11px] text-ink-500 truncate">{pick(c.market, lang)}</div>
             </div>
-            {mmQuote.asks.map((a, idx) => (
-              <button
-                key={`ask-${idx}`}
-                type="button"
-                onClick={() => {
-                  setOrderType('limit');
-                  setLimitPriceVne(String(a.priceVne));
-                }}
-                className="w-full flex justify-between py-1 px-1.5 rounded hover:bg-rose-500/10 text-rose-600 font-semibold"
-              >
-                <span>{a.priceVne.toLocaleString('en-US')}</span>
-                <span className="text-ink-600 dark:text-ink-300">{a.sizeVne} VNE</span>
-              </button>
-            ))}
-
-            <div className="py-2 my-1 text-center font-extrabold text-sm bg-paper-100 dark:bg-ink-950 rounded-lg border border-paper-200 dark:border-ink-800">
-              {activeQuote.vnePrice.toLocaleString('en-US')} VNE
-              <div className="text-[10px] font-normal text-ink-500">
-                MM Skew: {mmQuote.skewBps > 0 ? `+${mmQuote.skewBps}` : mmQuote.skewBps} bps
-              </div>
-            </div>
-
-            {mmQuote.bids.map((b, idx) => (
-              <button
-                key={`bid-${idx}`}
-                type="button"
-                onClick={() => {
-                  setOrderType('limit');
-                  setLimitPriceVne(String(b.priceVne));
-                }}
-                className="w-full flex justify-between py-1 px-1.5 rounded hover:bg-emerald-500/10 text-emerald-600 font-semibold"
-              >
-                <span>{b.priceVne.toLocaleString('en-US')}</span>
-                <span className="text-ink-600 dark:text-ink-300">{b.sizeVne} VNE</span>
-              </button>
-            ))}
           </div>
-          <div className="text-[11px] text-ink-500 pt-1">
-            {tx({ vi: "Lệnh Limit được hoàn phí Maker +0.02%.", en: "Limit orders earn +0.02% Maker Rebate.", zh: "限价单可赚取 +0.02% 做市商返佣。" })}
+          <div>
+            <div className={`text-xl font-extrabold ${chg > 0 ? 'text-emerald-600' : chg < 0 ? 'text-rose-600' : ''}`}>{q ? formatNative(q.native, c.currency, lang) : '—'}</div>
+            <div className="text-[11px] text-ink-500">{q ? `${c.currency !== 'VND' ? `${formatVnd(q.vnd, lang)} · ` : ''}${q.vne.toLocaleString(loc, { maximumFractionDigits: 2 })} VNE / tCO2e` : ''}</div>
           </div>
-        </section>
-
-        {/* Order Ticket */}
-        <section className="xl:col-span-3 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-4 space-y-4">
-          <form onSubmit={handleSubmitOrder} className="space-y-3 text-xs">
-            <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-paper-200 dark:bg-ink-950">
-              <button
-                type="button"
-                onClick={() => setSide('long')}
-                className={`py-2 rounded-lg font-bold transition-colors ${side === 'long' ? 'bg-emerald-600 text-white' : 'text-ink-600 dark:text-ink-300'}`}
-              >
-                {tx({ vi: "Mua / Long", en: "Buy / Long", zh: "买入 / 做多" })}
-              </button>
-              <button
-                type="button"
-                onClick={() => setSide('short')}
-                className={`py-2 rounded-lg font-bold transition-colors ${side === 'short' ? 'bg-rose-600 text-white' : 'text-ink-600 dark:text-ink-300'}`}
-              >
-                {tx({ vi: "Bán / Short", en: "Sell / Short", zh: "卖出 / 做空" })}
-              </button>
-            </div>
-
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex gap-1.5">
-                {(['market', 'limit'] as OrderType[]).map((ot) => (
-                  <button
-                    key={ot}
-                    type="button"
-                    onClick={() => setOrderType(ot)}
-                    className={`px-3 py-1 rounded-lg font-bold border ${
-                      orderType === ot ? 'bg-emerald-700 text-white border-emerald-700' : 'border-paper-300 dark:border-ink-700'
-                    }`}
-                  >
-                    {ot === 'market' ? 'Market' : 'Limit'}
-                  </button>
-                ))}
-              </div>
-
-              <div className="flex gap-1">
-                {([1, 2, 5] as const).map((lev) => (
-                  <button
-                    key={lev}
-                    type="button"
-                    onClick={() => setLeverage(lev)}
-                    className={`px-2 py-1 rounded-lg font-bold border ${
-                      leverage === lev ? 'bg-amber-500 text-white border-amber-500' : 'border-paper-300 dark:border-ink-700'
-                    }`}
-                  >
-                    {lev}x
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {orderType === 'limit' && (
-              <div>
-                <label className="font-semibold block mb-1">{tx({ vi: "Giá đặt chờ Limit (VNE)", en: "Limit Price (VNE)", zh: "限价 (VNE)" })}</label>
-                <input
-                  type="number"
-                  step="any"
-                  value={limitPriceVne}
-                  onChange={(e) => setLimitPriceVne(e.target.value)}
-                  placeholder={String(activeQuote.vnePrice)}
-                  className="w-full px-3 py-2 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950 tabular-nums"
-                />
-              </div>
-            )}
-
+          {q?.fromFeed && (
+            <>
+              {[
+                [tx({ vi: 'Thay đổi', en: 'Change', zh: '涨跌' }), `${chg > 0 ? '+' : ''}${chg.toLocaleString(loc, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`],
+                [tx({ vi: 'Cao / thấp', en: 'High / low', zh: '最高 / 最低' }), `${formatNative(q.highNative, c.currency, lang)} / ${formatNative(q.lowNative, c.currency, lang)}`],
+                [tx({ vi: 'Giá lúc (giờ VN)', en: 'Price time (VN)', zh: '价格时间（越南）' }), updated],
+              ].map(([k, v]) => (
+                <div key={k}>
+                  <div className="text-[10px] text-ink-500">{k}</div>
+                  <div className="font-bold">{v}</div>
+                </div>
+              ))}
+            </>
+          )}
+          {!q?.fromFeed && c.group !== 'project' && (
             <div>
-              <div className="flex justify-between mb-1">
-                <label className="font-semibold">{tx({ vi: "Vốn vào lệnh (VNE)", en: "Order Margin (VNE)", zh: "订单保证金 (VNE)" })}</label>
-                <span className="text-ink-500 tabular-nums">{tx({ vi: "Có:", en: "Avail:", zh: "可用：" })} {points} VNE</span>
-              </div>
-              <input
-                type="number"
-                min={10}
-                value={marginVne}
-                onChange={(e) => setMarginVne(Math.max(10, Number(e.target.value) || 10))}
-                className="w-full px-3 py-2 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950 tabular-nums font-bold"
-              />
-              <div className="flex gap-1.5 mt-1.5">
-                {[10, 25, 50, 100].map((v) => (
-                  <button
-                    key={v}
-                    type="button"
-                    onClick={() => setMarginVne(v)}
-                    className="flex-1 py-1 rounded bg-paper-200 dark:bg-ink-800 hover:bg-emerald-500/15 font-bold"
-                  >
-                    {v}
-                  </button>
-                ))}
-              </div>
+              <div className="text-[10px] text-ink-500">{tx({ vi: 'Ngày của giá', en: 'Price date', zh: '价格日期' })}</div>
+              <div className="font-bold">{formatDate(c.refAsOf, lang)}</div>
             </div>
-
-            <div className="grid grid-cols-2 gap-2">
-              <div>
-                <label className="font-semibold block mb-1 text-[11px]">Take Profit (VNE)</label>
-                <input
-                  type="number"
-                  step="any"
-                  value={tpPriceVne}
-                  onChange={(e) => setTpPriceVne(e.target.value)}
-                  placeholder={tx({ vi: "Tùy chọn", en: "Optional", zh: "可选" })}
-                  className="w-full px-2.5 py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950 tabular-nums"
-                />
-              </div>
-              <div>
-                <label className="font-semibold block mb-1 text-[11px]">Stop Loss (VNE)</label>
-                <input
-                  type="number"
-                  step="any"
-                  value={slPriceVne}
-                  onChange={(e) => setSlPriceVne(e.target.value)}
-                  placeholder={tx({ vi: "Tùy chọn", en: "Optional", zh: "可选" })}
-                  className="w-full px-2.5 py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950 tabular-nums"
-                />
-              </div>
+          )}
+          {session && (
+            <div>
+              <div className="text-[10px] text-ink-500">{session.open ? tx({ vi: 'Sàn đóng cửa lúc', en: 'Closes', zh: '收盘时间' }) : tx({ vi: 'Sàn mở lại', en: 'Reopens', zh: '开市时间' })}</div>
+              <div className="font-bold">{vnTimeLabel(session.nextChange, lang)}</div>
             </div>
-
-            <div className="p-2.5 rounded-xl bg-paper-100 dark:bg-ink-950 border border-paper-200 dark:border-ink-800 space-y-1 text-[11px] tabular-nums">
-              <div className="flex justify-between">
-                <span className="text-ink-500">{tx({ vi: "Giá khớp dự kiến (MM):", en: "Est. Exec Price (MM):", zh: "预估执行价 (MM)：" })}</span>
-                <strong>{mmExec.execPriceVne.toLocaleString('en-US')} VNE</strong>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-ink-500">{tx({ vi: "Trượt giá (Slippage):", en: "Order Book Slippage:", zh: "滑点：" })}</span>
-                <strong className="text-emerald-600">
-                  {orderType === 'limit' ? '0% (+0.02% Maker Rebate)' : `${mmExec.slippagePct}% (${mmExec.levelsSwept} lvl)`}
-                </strong>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-ink-500">{tx({ vi: "Lãi hôm nay:", en: "Today Profit Cap:", zh: "今日盈利上限：" })}</span>
-                <strong>{Math.round(todayProfit)} / {DAILY_EXCHANGE_PROFIT_CAP_VNE} VNE</strong>
-              </div>
-            </div>
-
-            <button
-              type="submit"
-              className={`w-full py-2.5 rounded-xl text-white font-bold transition-colors ${
-                side === 'long' ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-rose-600 hover:bg-rose-700'
-              }`}
-            >
-              {side === 'long'
-                ? isEn ? `Buy ${activePair.code}` : `Đặt lệnh MUA ${activePair.code}`
-                : isEn ? `Sell / Short ${activePair.code}` : `Đặt lệnh BÁN ${activePair.code}`}
-            </button>
-          </form>
+          )}
+          <span className="ml-auto inline-flex items-center gap-2">
+            <KindBadge c={c} q={q} tradable={Boolean(tradable[c.symbol])} />
+            {c.group !== 'project' && (
+              <a href={c.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-0.5 text-[11px] text-[#146EBE] hover:underline">
+                <ExternalLink className="w-3 h-3" /> {tx({ vi: 'Nguồn', en: 'Source', zh: '来源' })}
+              </a>
+            )}
+          </span>
         </section>
-      </div>
 
-      {/* Bottom Positions (with Retire Carbon for Yêu Trồng Cây), Limits & History */}
-      <section className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-4">
-        <div className="flex flex-wrap items-center gap-2 border-b border-paper-200 dark:border-ink-800 pb-3 text-xs">
-          <button
-            type="button"
-            onClick={() => setActiveTab('positions')}
-            className={`px-3.5 py-1.5 rounded-lg font-bold inline-flex items-center gap-1.5 ${
-              activeTab === 'positions' ? 'bg-emerald-700 text-white' : 'text-ink-600 dark:text-ink-300'
+        {notice && (
+          <div
+            role="status"
+            className={`p-3 rounded-xl border text-xs font-semibold flex items-center justify-between gap-2 ${
+              notice.ok
+                ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300'
+                : 'bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-300'
             }`}
           >
-            <Activity className="w-3.5 h-3.5" />
-            {isEn ? `Carbon Holdings (${positions.length})` : `Tín chỉ đang giữ (${positions.length})`}
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab('limits')}
-            className={`px-3.5 py-1.5 rounded-lg font-bold inline-flex items-center gap-1.5 ${
-              activeTab === 'limits' ? 'bg-emerald-700 text-white' : 'text-ink-600 dark:text-ink-300'
-            }`}
-          >
-            <BookOpen className="w-3.5 h-3.5" />
-            {isEn ? `Limit Orders (${limits.length})` : `Lệnh chờ Limit (${limits.length})`}
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab('history')}
-            className={`px-3.5 py-1.5 rounded-lg font-bold inline-flex items-center gap-1.5 ${
-              activeTab === 'history' ? 'bg-emerald-700 text-white' : 'text-ink-600 dark:text-ink-300'
-            }`}
-          >
-            <History className="w-3.5 h-3.5" />
-            {isEn ? `Trade History (${history.length})` : `Lịch sử Giao dịch (${history.length})`}
-          </button>
+            <span className="inline-flex items-center gap-1.5">
+              {notice.ok ? <CheckCircle2 className="w-4 h-4 shrink-0" /> : <TriangleAlert className="w-4 h-4 shrink-0" />}
+              {notice.msg}
+            </span>
+            <button type="button" onClick={() => setNotice(null)} aria-label={tx({ vi: 'Đóng thông báo', en: 'Dismiss', zh: '关闭' })}>
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+        )}
+
+        {/* Terminal: chart | ticket | book */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-12 gap-4 items-start">
+          <div className="lg:col-span-2 xl:col-span-6">
+            <CarbonChartPanel lang={lang} c={c} q={q} range={range} onRange={setRange} />
+          </div>
+          <div className="xl:col-span-3">
+            {book ? (
+              <CarbonOrderTicket lang={lang} c={c} book={book} balanceVne={points} picked={picked} marketBlockedReason={blockedReason(c.symbol)} onSubmit={submitOrder} />
+            ) : (
+              <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-6 text-xs text-ink-500 text-center">{tx({ vi: 'Đang tải giá…', en: 'Loading price…', zh: '正在加载价格…' })}</div>
+            )}
+          </div>
+          <div className="xl:col-span-3">{book && <CarbonBookPanel lang={lang} c={c} book={book} onPick={(price) => setPicked({ price, nonce: Date.now() })} />}</div>
         </div>
 
-        {activeTab === 'positions' && (
-          positions.length === 0 ? (
-            <div className="text-xs text-ink-500 py-4 text-center">
-              {tx({ vi: "Chưa có tín chỉ Carbon nào. Hãy mua VNE-TREE/VNE ở trên để giao dịch hoặc khử Carbon trồng cây!", en: "No Carbon Credit positions yet. Buy VNE-TREE/VNE above to trade or retire credits for YeuTrongCay!", zh: "暂无碳信用持仓。在上方购买 VNE-TREE/VNE 以进行交易或为 YeuTrongCay 注销碳信用！" })}
-            </div>
-          ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-xs text-left tabular-nums">
-                <thead>
-                  <tr className="border-b border-paper-200 dark:border-ink-800 text-ink-500">
-                    <th className="py-2">{tx({ vi: "Loại tín chỉ", en: "Credit", zh: "信用" })}</th>
-                    <th className="py-2 text-right">tCO2e</th>
-                    <th className="py-2 text-right">{tx({ vi: "Giá vào", en: "Entry (VNE)", zh: "开仓价 (VNE)" })}</th>
-                    <th className="py-2 text-right">{tx({ vi: "Thị giá", en: "Mark (VNE)", zh: "标记价 (VNE)" })}</th>
-                    <th className="py-2 text-right">{tx({ vi: "Lời / Lỗ", en: "Unrealized PnL", zh: "未实现盈亏" })}</th>
-                    <th className="py-2 text-right">{tx({ vi: "Thao tác", en: "Actions", zh: "操作" })}</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-paper-200 dark:divide-ink-800">
-                  {positions.map((pos) => {
-                    const mark = livePriceMap[pos.symbol] || pos.entryPriceVne;
-                    const { pnlVne, roePct } = calculateUnrealizedPnlVne(pos, mark);
-                    return (
-                      <tr key={pos.id}>
-                        <td className="py-2.5 font-bold">{pos.pairLabel} ({pos.leverage}x)</td>
-                        <td className="py-2.5 text-right">{pos.units.toFixed(4)}</td>
-                        <td className="py-2.5 text-right">{pos.entryPriceVne.toLocaleString('en-US')}</td>
-                        <td className="py-2.5 text-right font-semibold">{mark.toLocaleString('en-US')}</td>
-                        <td className={`py-2.5 text-right font-bold ${pnlVne >= 0 ? 'text-emerald-600' : 'text-rose-600'}`}>
-                          {pnlVne >= 0 ? '+' : ''}{pnlVne} VNE ({roePct >= 0 ? '+' : ''}{roePct}%)
-                        </td>
-                        <td className="py-2.5 text-right space-x-1.5 whitespace-nowrap">
-                          <button
-                            type="button"
-                            onClick={() => {
-                              const res = closeExchangePosition({ positionId: pos.id, exitPriceVne: mark });
-                              setNotice({ ok: res.ok, msg: res.message });
-                              syncAll();
-                            }}
-                            className="px-2.5 py-1 rounded-lg bg-[#146EBE] hover:bg-[#0f5ba0] text-white font-bold"
-                          >
-                            {tx({ vi: "Chốt lệnh", en: "Close", zh: "平仓" })}
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              const res = retireCarbonPosition(pos.id);
-                              setNotice({ ok: res.ok, msg: res.message });
-                              syncAll();
-                            }}
-                            className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold inline-flex items-center gap-1"
-                          >
-                            <Trees className="w-3 h-3" /> {tx({ vi: "Khử Carbon (+15 VNE)", en: "Retire (+15 VNE)", zh: "注销 (+15 VNE)" })}
-                          </button>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-          )
-        )}
+        <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+          <div className="xl:col-span-7">
+            <CryptoPortfolio
+              lang={lang}
+              positions={positions}
+              limits={limits}
+              history={history}
+              markVne={priceMap}
+              onClose={(p) => closePos(p)}
+              onCloseAll={closeAll}
+              onCancelLimit={(id) => {
+                const res = cancelLimitOrder(id);
+                setNotice({ ok: res.ok, msg: res.message });
+                syncAll();
+              }}
+              onUpdateTpSl={(p, tp, sl) => {
+                const res = updateExchangePositionTpSl({ positionId: p.id, takeProfitVne: tp, stopLossVne: sl });
+                setNotice({ ok: res.ok, msg: res.message });
+                syncAll();
+              }}
+              csvName="vneconomics-san-tin-chi-carbon"
+            />
+          </div>
+          <div className="xl:col-span-5">
+            <CarbonPriceMap lang={lang} quotes={quotes} eurVnd={fx.EUR} />
+          </div>
+        </div>
+      </div>
 
-        {activeTab === 'limits' && (
-          limits.length === 0 ? (
-            <div className="text-xs text-ink-500 py-4 text-center">
-              {tx({ vi: "Không có lệnh chờ Limit nào.", en: "No pending Limit orders.", zh: "暂无挂单限价单。" })}
-            </div>
-          ) : (
-            <div className="space-y-2 text-xs">
-              {limits.map((o) => (
-                <div key={o.id} className="p-3 rounded-xl border border-paper-200 dark:border-ink-800 flex items-center justify-between">
-                  <div>
-                    <strong>{o.pairLabel}</strong> • {o.side.toUpperCase()} {o.leverage}x @ <strong>{o.limitPriceVne} VNE</strong> ({o.marginVne} VNE)
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const res = cancelLimitOrder(o.id);
-                      setNotice({ ok: res.ok, msg: res.message });
-                      syncAll();
-                    }}
-                    className="px-2.5 py-1 rounded-lg border border-rose-300 text-rose-600 font-bold inline-flex items-center gap-1"
-                  >
-                    <X className="w-3.5 h-3.5" /> {tx({ vi: "Hủy lệnh", en: "Cancel", zh: "取消" })}
-                  </button>
-                </div>
-              ))}
-            </div>
-          )
-        )}
+      <div id="khu-tin-chi" className="scroll-mt-20">
+        <CarbonRetirePanel lang={lang} positions={positions} records={records} stats={retiredStats} onRetire={retire} />
+      </div>
 
-        {activeTab === 'history' && (
-          history.length === 0 ? (
-            <div className="text-xs text-ink-500 py-4 text-center">
-              {tx({ vi: "Chưa có lịch sử giao dịch tín chỉ Carbon nào.", en: "No settled Carbon trades yet.", zh: "暂无已结算的碳交易。" })}
-            </div>
-          ) : (
-            <div className="space-y-2 text-xs tabular-nums">
-              {history.slice(0, 15).map((h) => (
-                <div key={h.id} className="p-3 rounded-xl border border-paper-200 dark:border-ink-800 flex flex-wrap items-center justify-between gap-2">
-                  <div>
-                    <strong>{h.pairLabel}</strong> ({h.side.toUpperCase()} {h.leverage}x) • {h.entryPriceVne} → {h.exitPriceVne} VNE
-                  </div>
-                  <span className={`font-bold ${h.pnlVne >= 0 ? 'text-emerald-600' : 'text-rose-600'}`}>
-                    {h.pnlVne >= 0 ? '+' : ''}{h.pnlVne} VNE
-                  </span>
-                </div>
-              ))}
-            </div>
-          )
-        )}
-      </section>
+      <div id="nha-may" className="scroll-mt-20">
+        <CarbonCompliance lang={lang} vn25Vnd={vn25Vnd} euaVnd={eua?.vnd ?? 0} offsetDefaultVnd={reddVnd} />
+      </div>
+
+      <div id="cbam" className="scroll-mt-20">
+        <CarbonCbam lang={lang} euaEur={eua?.native ?? 0} eurVnd={fx.EUR} vn25Vnd={vn25Vnd} />
+      </div>
+
+      <div id="kien-thuc" className="scroll-mt-20">
+        <CarbonLearn lang={lang} />
+      </div>
+
+      <p className="text-[10px] text-ink-500 text-center">
+        {tx({
+          vi: 'Dữ liệu: Yahoo Finance (SparkChange EUA ETC, KraneShares KCCA/KRBN, tỷ giá; cập nhật mỗi phút), HNX, UK ETS Authority, Ủy ban châu Âu, Sylvera, Fastmarkets, Nasdaq/Puro.earth. Sàn mô phỏng phục vụ học tập, không phải lời khuyên đầu tư; giai đoạn thí điểm cá nhân chưa được giao dịch trên sàn carbon HNX.',
+          en: 'Data: Yahoo Finance (SparkChange EUA ETC, KraneShares KCCA/KRBN, FX; refreshed every minute), HNX, UK ETS Authority, European Commission, Sylvera, Fastmarkets, Nasdaq/Puro.earth. For learning only, not investment advice; individuals cannot trade on the HNX carbon exchange during the pilot.',
+          zh: '数据：Yahoo Finance（SparkChange EUA ETC、KraneShares KCCA/KRBN、汇率；每分钟更新）、HNX、英国碳市场管理局、欧盟委员会、Sylvera、Fastmarkets、纳斯达克/Puro.earth。仅供学习，不构成投资建议；试点期间个人不能在 HNX 碳交易平台交易。',
+        })}
+      </p>
     </div>
   );
 };
