@@ -1,0 +1,356 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-tai-san-so-ngay-2026-12-19",
+  "pillar_slug": "tin-tai-san-so",
+  "published_at": "2026-12-19T09:17:00+07:00",
+  "reading_minutes": 4,
+  "title": {
+    "vi": "Tài sản số 19/12 – Bitcoin lên 45.737 USD, Ether tăng 5,61%",
+    "en": "Digital assets, Dec 19 – Bitcoin rises to $45,737, Ether gains 5.61%",
+    "zh": "12月19日数字资产早报：比特币升至45,737美元，以太币上涨5.61%"
+  },
+  "excerpt": {
+    "vi": "Cả bốn tài sản được theo dõi đều tăng giá. Việt Nam áp dụng yêu cầu kiểm toán báo cáo tài chính của tổ chức cung cấp dịch vụ tài sản mã hóa.",
+    "en": "All four tracked assets gained. Vietnam has introduced financial statement audit requirements for crypto asset service providers.",
+    "zh": "四种跟踪资产均上涨，以太币领涨。越南开始实施加密资产服务提供商财务报表的审计相关要求。"
+  },
+  "tldr": {
+    "vi": "Ether dẫn đầu về tỷ lệ tăng, còn SOL là đồng duy nhất trong nhóm có giá trị giao dịch tăng. Nhân viên SEC trả lời WisdomTree về chứng chỉ ETF mã hóa.",
+    "en": "Ether led gains while SOL was the only asset with higher turnover. SEC staff addressed WisdomTree’s proposed tokenized ETF shares.",
+    "zh": "以太币领涨，索拉纳币是唯一成交额上升的资产。美国证交会工作人员就WisdomTree的代币化基金份额提案作出回复。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Tài sản số 19/12 – Bitcoin lên 45.737 USD, Ether tăng 5,61%",
+      "en": "Digital assets, Dec 19 – Bitcoin rises to $45,737, Ether gains 5.61%",
+      "zh": "12月19日数字资产早报：比特币升至45,737美元，以太币上涨5.61%"
+    },
+    "description": {
+      "vi": "Cả bốn tài sản được theo dõi đều tăng giá. Việt Nam áp dụng yêu cầu kiểm toán báo cáo tài chính của tổ chức cung cấp dịch vụ tài sản mã hóa.",
+      "en": "All four tracked assets gained. Vietnam has introduced financial statement audit requirements for crypto asset service providers.",
+      "zh": "四种跟踪资产均上涨，以太币领涨。越南开始实施加密资产服务提供商财务报表的审计相关要求。"
+    }
+  },
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-19",
+    "period_range": {
+      "from": "2026-12-19",
+      "to": "2026-12-19"
+    },
+    "focus_tags": [
+      "thi-truong-btc-eth",
+      "rwa-tokenization",
+      "phap-ly-tai-san-so",
+      "cardano-he-sinh-thai"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "BTC chốt 18/12",
+          "en": "BTC Dec 18 close",
+          "zh": "BTC 12月18日收盘"
+        },
+        "value": "$45,737.54",
+        "trend": "up",
+        "change": {
+          "vi": "+2,27% trong ngày",
+          "en": "+2.27% daily",
+          "zh": "当日 +2.27%"
+        }
+      },
+      {
+        "label": {
+          "vi": "ETH chốt 18/12",
+          "en": "ETH Dec 18 close",
+          "zh": "ETH 12月18日收盘"
+        },
+        "value": "$1,515.91",
+        "trend": "up",
+        "change": {
+          "vi": "+5,61% trong ngày",
+          "en": "+5.61% daily",
+          "zh": "当日 +5.61%"
+        }
+      },
+      {
+        "label": {
+          "vi": "SOL chốt 18/12",
+          "en": "SOL Dec 18 close",
+          "zh": "SOL 12月18日收盘"
+        },
+        "value": "$57.6986",
+        "trend": "up",
+        "change": {
+          "vi": "+3,06% trong ngày",
+          "en": "+3.06% daily",
+          "zh": "当日 +3.06%"
+        }
+      },
+      {
+        "label": {
+          "vi": "ADA chốt 18/12",
+          "en": "ADA Dec 18 close",
+          "zh": "ADA 12月18日收盘"
+        },
+        "value": "$0.131032",
+        "trend": "up",
+        "change": {
+          "vi": "+3,22% trong ngày",
+          "en": "+3.22% daily",
+          "zh": "当日 +3.22%"
+        }
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "bien-dong-chot-18-12",
+      "type": "bar",
+      "title": {
+        "vi": "Biến động giá chốt ngày 18/12",
+        "en": "Price changes at the December 18 close",
+        "zh": "12月18日收盘涨跌幅"
+      },
+      "unit": {
+        "vi": "%",
+        "en": "%",
+        "zh": "百分比"
+      },
+      "x_labels": {
+        "vi": [
+          "BTC",
+          "ETH",
+          "SOL",
+          "ADA"
+        ],
+        "en": [
+          "BTC",
+          "ETH",
+          "SOL",
+          "ADA"
+        ],
+        "zh": [
+          "比特币",
+          "以太币",
+          "索拉纳币",
+          "艾达币"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "So với 17/12",
+            "en": "From Dec 17",
+            "zh": "较12月17日"
+          },
+          "values": [
+            2.27,
+            5.61,
+            3.06,
+            3.22
+          ]
+        }
+      ],
+      "source": {
+        "vi": "VNEconomics tính từ giá chốt UTC của CoinPaprika",
+        "en": "VNEconomics calculations from CoinPaprika UTC closes",
+        "zh": "VNEconomics 根据 CoinPaprika 世界时收盘价计算"
+      },
+      "as_of": "2026-12-18"
+    }
+  ],
+  "images": [],
+  "citations": {
+    "vi": [
+      {
+        "publisher": "CoinPaprika",
+        "title": "Lịch sử giá BTC",
+        "url": "https://coinpaprika.com/coin/btc-bitcoin",
+        "accessed_at": "2026-12-19"
+      },
+      {
+        "publisher": "CoinPaprika",
+        "title": "Lịch sử giá ETH",
+        "url": "https://coinpaprika.com/coin/eth-ethereum",
+        "accessed_at": "2026-12-19"
+      },
+      {
+        "publisher": "CoinPaprika",
+        "title": "Lịch sử giá SOL",
+        "url": "https://coinpaprika.com/coin/sol-solana",
+        "accessed_at": "2026-12-19"
+      },
+      {
+        "publisher": "CoinPaprika",
+        "title": "Lịch sử giá ADA",
+        "url": "https://coinpaprika.com/coin/ada-cardano",
+        "accessed_at": "2026-12-19"
+      },
+      {
+        "url": "https://www.sec.gov/rules-regulations/no-action-interpretive-exemptive-letters/division-investment-management-staff-no-action-interpretive-letters/wt-tok-etf-response-121526",
+        "title": "Thư trả lời WisdomTree về chứng chỉ ETF mã hóa",
+        "publisher": "Nhân viên SEC",
+        "published_at": "2026-12-15",
+        "accessed_at": "2026-12-19"
+      },
+      {
+        "url": "https://vanban.chinhphu.vn/?docid=220182&pageid=27160",
+        "title": "Thông tư 165/2026/TT-BTC",
+        "publisher": "Bộ Tài chính",
+        "published_at": "2026-10-31",
+        "accessed_at": "2026-12-19"
+      },
+      {
+        "url": "https://vanban.org/van-ban/thong-tu-165-2026-tt-btc-che-do-bao-cao-cong-bo-thong-tin-thi-truong-tai-san-ma/dieu-8",
+        "title": "Điều 8 về công bố thông tin định kỳ",
+        "publisher": "Cơ sở dữ liệu văn bản",
+        "accessed_at": "2026-12-19"
+      }
+    ],
+    "en": [
+      {
+        "publisher": "CoinPaprika",
+        "title": "Historical prices for BTC",
+        "url": "https://coinpaprika.com/coin/btc-bitcoin",
+        "accessed_at": "2026-12-19"
+      },
+      {
+        "publisher": "CoinPaprika",
+        "title": "Historical prices for ETH",
+        "url": "https://coinpaprika.com/coin/eth-ethereum",
+        "accessed_at": "2026-12-19"
+      },
+      {
+        "publisher": "CoinPaprika",
+        "title": "Historical prices for SOL",
+        "url": "https://coinpaprika.com/coin/sol-solana",
+        "accessed_at": "2026-12-19"
+      },
+      {
+        "publisher": "CoinPaprika",
+        "title": "Historical prices for ADA",
+        "url": "https://coinpaprika.com/coin/ada-cardano",
+        "accessed_at": "2026-12-19"
+      },
+      {
+        "url": "https://www.sec.gov/rules-regulations/no-action-interpretive-exemptive-letters/division-investment-management-staff-no-action-interpretive-letters/wt-tok-etf-response-121526",
+        "title": "SEC staff response on tokenized ETF shares",
+        "publisher": "SEC staff",
+        "published_at": "2026-12-15",
+        "accessed_at": "2026-12-19"
+      },
+      {
+        "url": "https://vanban.chinhphu.vn/?docid=220182&pageid=27160",
+        "title": "Circular 165/2026/TT-BTC",
+        "publisher": "Vietnam Ministry of Finance",
+        "published_at": "2026-10-31",
+        "accessed_at": "2026-12-19"
+      },
+      {
+        "url": "https://vanban.org/van-ban/thong-tu-165-2026-tt-btc-che-do-bao-cao-cong-bo-thong-tin-thi-truong-tai-san-ma/dieu-8",
+        "title": "Article 8 on periodic disclosure",
+        "publisher": "Legal documents database",
+        "accessed_at": "2026-12-19"
+      }
+    ],
+    "zh": [
+      {
+        "publisher": "CoinPaprika",
+        "title": "历史价格：BTC",
+        "url": "https://coinpaprika.com/coin/btc-bitcoin",
+        "accessed_at": "2026-12-19"
+      },
+      {
+        "publisher": "CoinPaprika",
+        "title": "历史价格：ETH",
+        "url": "https://coinpaprika.com/coin/eth-ethereum",
+        "accessed_at": "2026-12-19"
+      },
+      {
+        "publisher": "CoinPaprika",
+        "title": "历史价格：SOL",
+        "url": "https://coinpaprika.com/coin/sol-solana",
+        "accessed_at": "2026-12-19"
+      },
+      {
+        "publisher": "CoinPaprika",
+        "title": "历史价格：ADA",
+        "url": "https://coinpaprika.com/coin/ada-cardano",
+        "accessed_at": "2026-12-19"
+      },
+      {
+        "url": "https://www.sec.gov/rules-regulations/no-action-interpretive-exemptive-letters/division-investment-management-staff-no-action-interpretive-letters/wt-tok-etf-response-121526",
+        "title": "美国证交会工作人员关于代币化基金份额的回函",
+        "publisher": "美国证交会工作人员",
+        "published_at": "2026-12-15",
+        "accessed_at": "2026-12-19"
+      },
+      {
+        "url": "https://vanban.chinhphu.vn/?docid=220182&pageid=27160",
+        "title": "第165/2026/TT-BTC号通知",
+        "publisher": "越南财政部",
+        "published_at": "2026-10-31",
+        "accessed_at": "2026-12-19"
+      },
+      {
+        "url": "https://vanban.org/van-ban/thong-tu-165-2026-tt-btc-che-do-bao-cao-cong-bo-thong-tin-thi-truong-tai-san-ma/dieu-8",
+        "title": "第8条定期信息披露规定",
+        "publisher": "法律文件数据库",
+        "accessed_at": "2026-12-19"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Đồng nào tăng giá mạnh nhất trong nhóm ngày 18/12?",
+      "options": [
+        "BTC",
+        "ETH",
+        "SOL",
+        "ADA"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ether tăng 5,61%, cao nhất trong bốn tài sản được theo dõi.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "Which tracked asset rose the most on December 18?",
+      "options": [
+        "BTC",
+        "ETH",
+        "SOL",
+        "ADA"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ether gained 5.61%, the largest gain among the four tracked assets.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "12月18日哪种跟踪资产涨幅最大？",
+      "options": [
+        "比特币",
+        "以太币",
+        "索拉纳币",
+        "艾达币"
+      ],
+      "correctIndex": 1,
+      "explanation": "以太币上涨5.61%，在四种跟踪资产中涨幅最大。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  },
+  "featured_image": {
+    "file": "tin-tai-san-so-ngay-2026-12-19-bitcoin.jpg",
+    "alt": {
+      "vi": "Đồng xu Bitcoin màu vàng trước mạng lưới kết nối toàn cầu",
+      "en": "A gold Bitcoin coin in front of a global network",
+      "zh": "全球互联网络前的一枚金色比特币硬币"
+    },
+    "caption": {
+      "vi": "Minh họa thị trường tài sản số toàn cầu.",
+      "en": "Illustration of the global digital asset market.",
+      "zh": "全球数字资产市场示意图。"
+    }
+  }
+}
