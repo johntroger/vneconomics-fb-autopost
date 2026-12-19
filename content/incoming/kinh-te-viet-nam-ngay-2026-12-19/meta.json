@@ -1,0 +1,419 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "kinh-te-viet-nam-ngay-2026-12-19",
+  "pillar_slug": "tin-kinh-te-viet-nam",
+  "published_at": "2026-12-19T09:13:00+07:00",
+  "reading_minutes": 4,
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-19",
+    "period_range": {
+      "from": "2026-12-19",
+      "to": "2026-12-19"
+    },
+    "focus_tags": [
+      "thuong-mai-fdi",
+      "chung-khoan-bds",
+      "tien-te-ngan-hang",
+      "lam-phat-gia-ca"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "Hạn ngạch thép riêng tại EU",
+          "en": "EU steel quota for Vietnam",
+          "zh": "欧盟对越南钢材单列配额"
+        },
+        "value": "+11.55%",
+        "change": {
+          "vi": "Áp dụng từ 1/1/2027",
+          "en": "Applies from 1 January 2027",
+          "zh": "2027年1月1日起适用"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "VN-Index chốt 18/12",
+          "en": "VN-Index, 18 Dec close",
+          "zh": "VN指数12月18日收盘"
+        },
+        "value": "1,643.33",
+        "change": {
+          "vi": "Giảm 5,30 điểm",
+          "en": "Down 5.30 points",
+          "zh": "下跌5.30点"
+        },
+        "trend": "down"
+      },
+      {
+        "label": {
+          "vi": "Vàng SJC bán lúc 09:10",
+          "en": "SJC offer at 09:10",
+          "zh": "09:10 SJC金条卖价"
+        },
+        "value": "135.5M VND"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "han-ngach-thep-eu",
+      "type": "horizontal_bar",
+      "title": {
+        "vi": "Hạn ngạch riêng của EU cho sáu nhóm thép Việt Nam",
+        "en": "EU quotas for six Vietnamese steel groups",
+        "zh": "欧盟对六类越南钢材的单列配额"
+      },
+      "unit": {
+        "vi": "Tấn mỗi quý",
+        "en": "Tonnes per quarter",
+        "zh": "每季度吨数"
+      },
+      "x_labels": {
+        "vi": [
+          "Mức trước đây",
+          "Từ 1/1/2027"
+        ],
+        "en": [
+          "Previous quota",
+          "From 1 January 2027"
+        ],
+        "zh": [
+          "此前配额",
+          "自2027年1月1日起"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Hạn ngạch",
+            "en": "Quota",
+            "zh": "单列配额"
+          },
+          "values": [
+            276006,
+            307889
+          ]
+        }
+      ],
+      "source": {
+        "vi": "TTXVN, tính từ phụ lục các quy định của EU",
+        "en": "Vietnam News Agency calculations from EU annexes",
+        "zh": "越通社根据欧盟法规附件计算"
+      },
+      "as_of": "2026-12-18"
+    },
+    {
+      "id": "vnindex-14-18-12",
+      "type": "line",
+      "title": {
+        "vi": "VN-Index qua năm phiên từ 14 đến 18/12",
+        "en": "Five VN-Index closes from 14 to 18 December",
+        "zh": "12月14日至18日五个交易日的VN指数收盘走势"
+      },
+      "unit": {
+        "vi": "Điểm",
+        "en": "Points",
+        "zh": "指数点位"
+      },
+      "x_labels": {
+        "vi": [
+          "14/12",
+          "15/12",
+          "16/12",
+          "17/12",
+          "18/12"
+        ],
+        "en": [
+          "14 Dec",
+          "15 Dec",
+          "16 Dec",
+          "17 Dec",
+          "18 Dec"
+        ],
+        "zh": [
+          "12月14日",
+          "12月15日",
+          "12月16日",
+          "12月17日",
+          "12月18日"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Đóng cửa",
+            "en": "Closing level",
+            "zh": "收盘点位"
+          },
+          "values": [
+            1662.02,
+            1659.18,
+            1657.6,
+            1648.63,
+            1643.33
+          ]
+        }
+      ],
+      "source": {
+        "vi": "VNSignal, đối chiếu phiên 18/12 với ACBS",
+        "en": "VNSignal, 18 December checked against ACBS",
+        "zh": "VNSignal数据，12月18日与ACBS核对"
+      },
+      "as_of": "2026-12-18"
+    }
+  ],
+  "title": {
+    "vi": "Kinh tế 19/12: EU tăng hạn ngạch cho sáu nhóm thép Việt",
+    "en": "Vietnam, 19 December: EU raises quotas for six steel groups",
+    "zh": "越南12月19日经济晨报：欧盟提高六类越南钢材配额"
+  },
+  "excerpt": {
+    "vi": "Hạn ngạch riêng cho sáu nhóm thép Việt Nam tại EU tăng 11,55% từ 1/1/2027. VN-Index chốt tuần ở 1.643,33 điểm. Cập nhật vàng, USD và dầu.",
+    "en": "EU quotas for six groups of Vietnamese steel rise by 11.55% from 1 January. The VN-Index ends the week at 1,643.33. Plus gold, USD and oil prices.",
+    "zh": "2027年1月1日起，欧盟对六类越南钢材的单列配额增加11.55%。VN指数本周收于1,643.33点，另附黄金、美元和油价。"
+  },
+  "tldr": {
+    "vi": "EU nâng hạn ngạch thép dành riêng cho Việt Nam lên khoảng 307.889 tấn mỗi quý từ 1/1/2027. VN-Index giảm 5,30 điểm phiên thứ Sáu. Vàng miếng SJC tại TP.HCM bán 135,5 triệu đồng/lượng sáng thứ Bảy.",
+    "en": "The EU expands its quarterly quota for Vietnamese steel to about 307,889 tonnes from 1 January 2027. The VN-Index lost 5.30 points on Friday. SJC gold in Ho Chi Minh City was offered at VND 135.5 million per tael on Saturday morning.",
+    "zh": "欧盟自2027年1月1日起把越南钢材单列配额提高到每季度约307,889吨。周五VN指数跌5.30点，周六早间胡志明市SJC金条每越南两卖价为1.355亿越南盾。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Kinh tế 19/12: EU tăng hạn ngạch cho sáu nhóm thép Việt",
+      "en": "Vietnam, 19 December: EU raises quotas for six steel groups",
+      "zh": "越南12月19日经济晨报：欧盟提高六类越南钢材配额"
+    },
+    "description": {
+      "vi": "Hạn ngạch riêng cho sáu nhóm thép Việt Nam tại EU tăng 11,55% từ 1/1/2027. VN-Index chốt tuần ở 1.643,33 điểm. Cập nhật vàng, USD và dầu.",
+      "en": "EU quotas for six groups of Vietnamese steel rise by 11.55% from 1 January. The VN-Index ends the week at 1,643.33. Plus gold, USD and oil prices.",
+      "zh": "2027年1月1日起，欧盟对六类越南钢材的单列配额增加11.55%。VN指数本周收于1,643.33点，另附黄金、美元和油价。"
+    }
+  },
+  "featured_image": {
+    "file": "kinh-te-viet-nam-ngay-2026-12-19-cover.png",
+    "alt": {
+      "vi": "Minh họa khái niệm đô thị, cầu và cảng hàng hóa cho bản tin kinh tế Việt Nam.",
+      "en": "Conceptual illustration of a city, bridge and cargo port for a Vietnam economy briefing.",
+      "zh": "越南经济简报的城市、桥梁与货运港口概念插图。"
+    },
+    "caption": {
+      "vi": "Minh họa đồ họa: VNEconomics; không mô tả một dự án thực tế và không chứa số liệu.",
+      "en": "Graphic illustration by VNEconomics; not a depiction of an actual project and contains no data.",
+      "zh": "VNEconomics绘制的概念插图，不代表实际项目，也不包含统计数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Giá vàng và tỷ giá được đọc theo chiều nào?",
+        "a": "Mua vào là doanh nghiệp hoặc ngân hàng mua từ khách hàng; bán ra là họ bán cho khách hàng. Một lượng vàng Việt Nam tương đương 37,5 gram."
+      }
+    ],
+    "en": [
+      {
+        "q": "Whose perspective do buying and selling quotes use?",
+        "a": "Buying means the dealer or bank buys from the customer; selling means it sells to the customer. One Vietnamese gold tael equals 37.5 grams."
+      }
+    ],
+    "zh": [
+      {
+        "q": "买入价和卖出价采用谁的视角？",
+        "a": "买入是商家或银行向客户买入；卖出是向客户出售。一越南两黄金等于37.5克。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "url": "https://www.vietnamplus.vn/eu-tang-1155-han-ngach-rieng-cho-thep-viet-nam-post1155499.vnp",
+        "publisher": "VietnamPlus",
+        "title": "EU tăng hạn ngạch thép riêng cho Việt Nam",
+        "accessed_at": "2026-12-19"
+      },
+      {
+        "url": "https://vnsignal.vn/chi-so/vnindex/lich-su-gia",
+        "publisher": "VNSignal",
+        "title": "Lịch sử VN-Index",
+        "accessed_at": "2026-12-19"
+      },
+      {
+        "url": "https://acbs.com.vn/trung-tam-phan-tich/chi-tiet/chatty-stock-18-12-vn-index-giam-nhe-trong-tuan-khoi-ngoai-ban-rong-hon-1-500-ty-dong",
+        "publisher": "ACBS",
+        "title": "Tổng kết phiên 18/12",
+        "accessed_at": "2026-12-19"
+      },
+      {
+        "url": "https://webgia.com/gia-vang/sjc/19-12-2026.html",
+        "publisher": "Webgia",
+        "title": "Vàng SJC lúc 09:10",
+        "accessed_at": "2026-12-19"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "publisher": "Vietcombank",
+        "title": "Tỷ giá USD lúc 09:03",
+        "accessed_at": "2026-12-19"
+      },
+      {
+        "url": "https://www.thestar.com.my/news/world/2026/12/19/crude-futures-settle-mixed",
+        "publisher": "Xinhua / The Star",
+        "title": "Giá kết toán dầu thô 18/12",
+        "accessed_at": "2026-12-19"
+      },
+      {
+        "url": "https://moit.gov.vn/tin-tuc/cong-thuong-cong-luan/mot-so-thong-tin-ve-viec-dieu-hanh-gia-xang-dau.html",
+        "publisher": "Bộ Công Thương",
+        "title": "Kỳ điều hành giá xăng dầu 17/12",
+        "accessed_at": "2026-12-19"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/tang-cuong-ket-noi-doanh-nghiep-va-khai-thac-co-hoi-tu-hiep-dinh-viet-nam-efta-post1155528.vnp",
+        "publisher": "VietnamPlus",
+        "title": "Kết nối doanh nghiệp Việt Nam và EFTA",
+        "accessed_at": "2026-12-19"
+      }
+    ],
+    "en": [
+      {
+        "url": "https://www.vietnamplus.vn/eu-tang-1155-han-ngach-rieng-cho-thep-viet-nam-post1155499.vnp",
+        "publisher": "VietnamPlus",
+        "title": "EU raises Vietnam steel quotas",
+        "accessed_at": "2026-12-19"
+      },
+      {
+        "url": "https://vnsignal.vn/chi-so/vnindex/lich-su-gia",
+        "publisher": "VNSignal",
+        "title": "VN-Index history",
+        "accessed_at": "2026-12-19"
+      },
+      {
+        "url": "https://acbs.com.vn/trung-tam-phan-tich/chi-tiet/chatty-stock-18-12-vn-index-giam-nhe-trong-tuan-khoi-ngoai-ban-rong-hon-1-500-ty-dong",
+        "publisher": "ACBS",
+        "title": "18 December session recap",
+        "accessed_at": "2026-12-19"
+      },
+      {
+        "url": "https://webgia.com/gia-vang/sjc/19-12-2026.html",
+        "publisher": "Webgia",
+        "title": "SJC gold at 09:10",
+        "accessed_at": "2026-12-19"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "publisher": "Vietcombank",
+        "title": "USD quotes at 09:03",
+        "accessed_at": "2026-12-19"
+      },
+      {
+        "url": "https://www.thestar.com.my/news/world/2026/12/19/crude-futures-settle-mixed",
+        "publisher": "Xinhua / The Star",
+        "title": "Crude futures settlements on 18 December",
+        "accessed_at": "2026-12-19"
+      },
+      {
+        "url": "https://moit.gov.vn/tin-tuc/cong-thuong-cong-luan/mot-so-thong-tin-ve-viec-dieu-hanh-gia-xang-dau.html",
+        "publisher": "Ministry of Industry and Trade",
+        "title": "17 December fuel review",
+        "accessed_at": "2026-12-19"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/tang-cuong-ket-noi-doanh-nghiep-va-khai-thac-co-hoi-tu-hiep-dinh-viet-nam-efta-post1155528.vnp",
+        "publisher": "VietnamPlus",
+        "title": "Vietnam and EFTA business ties",
+        "accessed_at": "2026-12-19"
+      }
+    ],
+    "zh": [
+      {
+        "url": "https://www.vietnamplus.vn/eu-tang-1155-han-ngach-rieng-cho-thep-viet-nam-post1155499.vnp",
+        "publisher": "VietnamPlus",
+        "title": "欧盟提高越南钢材配额",
+        "accessed_at": "2026-12-19"
+      },
+      {
+        "url": "https://vnsignal.vn/chi-so/vnindex/lich-su-gia",
+        "publisher": "VNSignal",
+        "title": "VN指数历史数据",
+        "accessed_at": "2026-12-19"
+      },
+      {
+        "url": "https://acbs.com.vn/trung-tam-phan-tich/chi-tiet/chatty-stock-18-12-vn-index-giam-nhe-trong-tuan-khoi-ngoai-ban-rong-hon-1-500-ty-dong",
+        "publisher": "ACBS",
+        "title": "12月18日股市综述",
+        "accessed_at": "2026-12-19"
+      },
+      {
+        "url": "https://webgia.com/gia-vang/sjc/19-12-2026.html",
+        "publisher": "Webgia",
+        "title": "09:10 SJC金价",
+        "accessed_at": "2026-12-19"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "publisher": "Vietcombank",
+        "title": "09:03美元报价",
+        "accessed_at": "2026-12-19"
+      },
+      {
+        "url": "https://www.thestar.com.my/news/world/2026/12/19/crude-futures-settle-mixed",
+        "publisher": "Xinhua / The Star",
+        "title": "12月18日原油期货结算价",
+        "accessed_at": "2026-12-19"
+      },
+      {
+        "url": "https://moit.gov.vn/tin-tuc/cong-thuong-cong-luan/mot-so-thong-tin-ve-viec-dieu-hanh-gia-xang-dau.html",
+        "publisher": "越南工贸部",
+        "title": "12月17日成品油调价",
+        "accessed_at": "2026-12-19"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/tang-cuong-ket-noi-doanh-nghiep-va-khai-thac-co-hoi-tu-hiep-dinh-viet-nam-efta-post1155528.vnp",
+        "publisher": "VietnamPlus",
+        "title": "越南与欧洲自由贸易联盟企业对接",
+        "accessed_at": "2026-12-19"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Hai nhóm nào chiếm gần bốn phần năm hạn ngạch tăng thêm?",
+      "options": [
+        "Thép tấm mạ kim loại và thép cán nóng dạng tấm, dải",
+        "Thép dây cuộn và thép không gỉ cán nguội",
+        "Thép tấm kỹ thuật điện và thép tấm phủ hữu cơ",
+        "Thép dây cuộn và thép tấm kỹ thuật điện"
+      ],
+      "correctIndex": 0,
+      "explanation": "Hai nhóm này chiếm khoảng 78,4% tổng mức tăng theo tính toán của TTXVN.",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    },
+    "en": {
+      "prompt": "Which two groups account for nearly four fifths of the quota increase?",
+      "options": [
+        "Metal-coated sheets and hot-rolled sheets and strips",
+        "Wire rod and cold-rolled stainless steel",
+        "Electrical sheets and organically coated sheets",
+        "Wire rod and electrical sheets"
+      ],
+      "correctIndex": 0,
+      "explanation": "These groups account for about 78.4% of the increase, according to Vietnam News Agency calculations.",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    },
+    "zh": {
+      "prompt": "哪两类产品占配额增量的近五分之四？",
+      "options": [
+        "金属镀层钢板和热轧钢板带",
+        "盘条和冷轧不锈钢",
+        "电工钢板和有机涂层钢板",
+        "盘条和电工钢板"
+      ],
+      "correctIndex": 0,
+      "explanation": "据越通社计算，这两类约占总增量的78.4%。",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    }
+  }
+}
