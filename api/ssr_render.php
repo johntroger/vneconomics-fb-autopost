@@ -350,28 +350,121 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             }
         }
     }
-    // 4c. Hồ sơ Công khai cá nhân (/u/<handle>)
-    elseif (count($segments) >= 2 && $segments[0] === 'u') {
-        $handle = strtolower(preg_replace('/[^a-z0-9_-]/i', '', $segments[1]));
-        $profileRow = null;
-        try {
-            $pStmt = $pdo->prepare("SELECT * FROM vne_public_profiles WHERE original_handle = :h1 OR custom_handle = :h2 LIMIT 1");
-            $pStmt->execute([':h1' => $handle, ':h2' => $handle]);
-            $profileRow = $pStmt->fetch() ?: null;
-        } catch (\Throwable $e) {}
-        if ($profileRow) {
-            $title = 'Hồ sơ ' . $profileRow['display_name'] . ' (@' . $profileRow['custom_handle'] . ') | VNEconomics';
-            $desc = $profileRow['bio'] ?: $desc;
-            if (!empty($profileRow['avatar_url'])) {
-                $ogImage = str_starts_with($profileRow['avatar_url'], 'http') ? $profileRow['avatar_url'] : $baseUrl . $profileRow['avatar_url'];
+    // 4c. Hồ sơ Công khai cá nhân (/user/, /user/<handle> và legacy /u/<handle>)
+    elseif (count($segments) >= 1 && ($segments[0] === 'user' || $segments[0] === 'u')) {
+        if (count($segments) === 1) {
+            $title = $isZh
+                ? '个人中心与学习档案 | VNEconomics'
+                : ($isEn
+                    ? 'Personal Profile & Learning Hub | VNEconomics'
+                    : 'Trang Cá Nhân & Hồ Sơ Học Tập | VNEconomics');
+            $desc = $isZh
+                ? '管理您的 VNE 积分、专属 /user 链接、个人书架、1/1 图书 NFT 收藏、错题本与学习进度。'
+                : ($isEn
+                    ? 'Manage your VNE Points, dedicated /user profile URL, personal bookshelf, 1-of-1 Book NFTs, mistake vault, and learning progress.'
+                    : 'Quản lý VNE Points, đường dẫn /user riêng theo email, Tủ sách cá nhân, NFT Sách 1/1, Kho Lỗi sai và tiến độ học tập Kinh tế số, Blockchain & AI.');
+            $bodyHtml = '<main><h1>' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . '</h1><p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p></main>';
+        } else {
+            $handle = strtolower((string)preg_replace('/[^a-z0-9_-]/i', '', ltrim($segments[1], '@')));
+            $profileRow = null;
+            if ($pdo && $handle !== '') {
+                try {
+                    $pStmt = $pdo->prepare("SELECT * FROM vne_public_profiles WHERE original_handle = :h1 OR custom_handle = :h2 LIMIT 1");
+                    $pStmt->execute([':h1' => $handle, ':h2' => $handle]);
+                    $profileRow = $pStmt->fetch() ?: null;
+                } catch (\Throwable $e) {}
             }
-            $schemas[] = [
-                '@context' => 'https://schema.org',
-                '@type'    => 'Person',
-                'name'     => $profileRow['display_name'],
-                'url'      => $baseUrl . '/' . $profileRow['custom_handle'],
-                'description' => $desc,
-            ];
+            $jsonProfilesPath = dirname(__DIR__) . '/data/public_profiles.json';
+            $jsonProfilesData = file_exists($jsonProfilesPath)
+                ? json_decode((string)@file_get_contents($jsonProfilesPath), true)
+                : null;
+            if (is_array($jsonProfilesData) && $handle !== '') {
+                foreach ($jsonProfilesData as $cfg) {
+                    if (is_array($cfg) && (
+                        strtolower((string)($cfg['custom_handle'] ?? '')) === $handle ||
+                        strtolower((string)($cfg['original_handle'] ?? '')) === $handle
+                    )) {
+                        $profileRow = is_array($profileRow) ? array_merge($cfg, $profileRow) : $cfg;
+                        break;
+                    }
+                }
+            }
+            $canonicalHandle = $profileRow && !empty($profileRow['custom_handle'])
+                ? strtolower((string)$profileRow['custom_handle'])
+                : $handle;
+            $baseCleanPath = '/user/' . $canonicalHandle;
+            $canonical = $baseUrl . $localePrefix . $baseCleanPath;
+            $hrefVi = $baseUrl . $baseCleanPath;
+            $hrefEn = $baseUrl . '/en' . $baseCleanPath;
+            $hrefZh = $baseUrl . '/zh' . $baseCleanPath;
+
+            if ($profileRow && (!array_key_exists('is_public', $profileRow) || !empty($profileRow['is_public']))) {
+                $pName = (string)($profileRow['display_name'] ?: $canonicalHandle);
+                $pBio = (string)($profileRow['bio'] ?: $desc);
+                $pSpec = (string)($profileRow['specialty_tag'] ?? 'VNEconomics Reader');
+                $pRole = (string)($profileRow['role_label'] ?? '');
+                $pOrg = (string)($profileRow['organization'] ?? '');
+                $pLoc = (string)($profileRow['location'] ?? '');
+                $title = $isZh
+                    ? "{$pName} (@{$canonicalHandle}) — 个人主页 | VNEconomics"
+                    : ($isEn
+                        ? "{$pName} (@{$canonicalHandle}) — Profile | VNEconomics"
+                        : "Hồ sơ {$pName} (@{$canonicalHandle}) | VNEconomics");
+                $desc = $pBio;
+                if (!empty($profileRow['avatar_url'])) {
+                    $av = (string)$profileRow['avatar_url'];
+                    $ogImage = str_starts_with($av, 'http') ? $av : $baseUrl . $av;
+                }
+                $h = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
+                $metaParts = array_filter([$pSpec, $pRole, $pOrg, $pLoc]);
+                $bodyHtml = '<article>'
+                    . '<h1>' . $h($pName) . ' (@' . $h($canonicalHandle) . ')</h1>'
+                    . (!empty($metaParts) ? '<p><strong>' . $h(implode(' • ', $metaParts)) . '</strong></p>' : '')
+                    . '<p>' . $h($pBio) . '</p>'
+                    . '<p><a href="' . $h($baseUrl . '/tu-sach-cua-toi/' . $canonicalHandle) . '">Tủ sách công khai của ' . $h($pName) . '</a></p>'
+                    . '</article>';
+
+                $sameAs = [];
+                $rawLinks = $profileRow['social_links'] ?? ($profileRow['social_links_json'] ?? null);
+                if (is_string($rawLinks) && $rawLinks !== '') {
+                    $rawLinks = json_decode($rawLinks, true);
+                }
+                if (is_array($rawLinks)) {
+                    foreach ($rawLinks as $lnk) {
+                        if (is_string($lnk) && str_starts_with($lnk, 'https://')) {
+                            $sameAs[] = $lnk;
+                        }
+                    }
+                }
+                $personEntity = [
+                    '@type' => 'Person',
+                    'name' => $pName,
+                    'alternateName' => '@' . $canonicalHandle,
+                    'url' => $baseUrl . '/user/' . $canonicalHandle,
+                    'description' => $pBio,
+                ];
+                if (!empty($profileRow['avatar_url'])) {
+                    $personEntity['image'] = $ogImage;
+                }
+                if ($pOrg !== '') {
+                    $personEntity['affiliation'] = ['@type' => 'Organization', 'name' => $pOrg];
+                }
+                if (!empty($sameAs)) {
+                    $personEntity['sameAs'] = array_values(array_unique($sameAs));
+                }
+                $schemas[] = [
+                    '@context' => 'https://schema.org',
+                    '@type' => 'ProfilePage',
+                    'url' => $baseUrl . '/user/' . $canonicalHandle,
+                    'mainEntity' => $personEntity,
+                ];
+            } else {
+                $title = $isZh
+                    ? "成员档案 @{$handle} | VNEconomics"
+                    : ($isEn
+                        ? "Member Profile @{$handle} | VNEconomics"
+                        : "Hồ sơ thành viên @{$handle} | VNEconomics");
+            }
         }
     }
     // 4c2. Sàn Crypto Mô phỏng (/mo-phong/san-crypto/)
@@ -1759,7 +1852,7 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
                 'kinh-te-so', 'blockchain-tai-san-so', 'ai-cong-nghe', 'digital-marketing', 'nghien-cuu-khoa-hoc', 'tin-kinh-te-viet-nam', 'tin-tai-san-so', 'tin-tri-tue-nhan-tao',
                 'thu-vien-sach', 'nguon-hoc-lieu-mo', 'tu-sach-cong-cong', 'tu-sach-cua-toi', 'hoc-vien', 'tu-dien', 'thi-truong', 'du-bao', 'mo-phong', 'tin-quoc-te',
                 'gia-vang', 'gia-crypto', 'ty-gia-ngoai-te', 'lai-suat-ngan-hang', 'lai-suat-vay-ngan-hang', 'gia-chung-khoan',
-                'learn-and-earn', 'luyen-tap', 'tai-khoan', 'cardano-hub', 'ai-lab', 'ai-skills',
+                'learn-and-earn', 'luyen-tap', 'tai-khoan', 'user', 'cardano-hub', 'ai-lab', 'ai-skills',
                 've-chung-toi', 'contact', 'hop-tac-dang-bai', 'bao-gia-quang-cao', 'terms-of-use', 'privacy-and-cookie-policy', 'founder',
             ];
 
@@ -1790,8 +1883,10 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
                     ],
                 ];
             } elseif ($profileRow) {
-                $title = 'Hồ sơ ' . $profileRow['display_name'] . ' (@' . $profileRow['custom_handle'] . ') | VNEconomics';
+                $pHandle = (string)$profileRow['custom_handle'];
+                $title = 'Hồ sơ ' . $profileRow['display_name'] . ' (@' . $pHandle . ') | VNEconomics';
                 $desc = $profileRow['bio'] ?: $desc;
+                $canonical = $baseUrl . '/user/' . $pHandle;
                 if (!empty($profileRow['avatar_url'])) {
                     $ogImage = str_starts_with($profileRow['avatar_url'], 'http') ? $profileRow['avatar_url'] : $baseUrl . $profileRow['avatar_url'];
                 }
@@ -1799,7 +1894,7 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
                     '@context'    => 'https://schema.org',
                     '@type'       => 'Person',
                     'name'        => $profileRow['display_name'],
-                    'url'         => $baseUrl . '/' . $profileRow['custom_handle'],
+                    'url'         => $baseUrl . '/user/' . $pHandle,
                     'description' => $desc,
                 ];
             } elseif (!in_array($slug, $knownRoutes, true)) {

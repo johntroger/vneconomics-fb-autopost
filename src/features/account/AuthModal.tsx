@@ -11,6 +11,10 @@ import {
   type UserAccountProfile,
 } from './accountService.ts';
 import { tx } from '../../core/i18n/i18nService.ts';
+import {
+  deriveHandleFromEmail,
+  ensureUserProfileRegistered,
+} from './publicProfileService.ts';
 
 interface AuthModalProps {
   isOpen: boolean;
@@ -60,9 +64,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onSuccess
       if (mode === 'register') {
         profile = await registerWithEmail(email, password || 'local123', displayName);
         profile = saveLocalProfile({ ...profile, role });
+        void ensureUserProfileRegistered(profile);
         setSuccessMsg(tx({ vi: "Đăng ký tài khoản thành công!", en: "Account created successfully!", zh: "账户创建成功！" }));
       } else {
         profile = await loginWithEmail(email, password || 'local123');
+        void ensureUserProfileRegistered(profile);
         setSuccessMsg(tx({ vi: "Đăng nhập thành công!", en: "Signed in successfully!", zh: "登录成功！" }));
       }
       onSuccess?.(profile);
@@ -83,6 +89,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onSuccess
     setLoading(true);
     try {
       const profile = await loginWithGoogleAccount();
+      void ensureUserProfileRegistered(profile);
       onSuccess?.(profile);
       onClose();
     } catch (err) {
@@ -103,6 +110,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onSuccess
       role,
       provider: 'local',
     });
+    void ensureUserProfileRegistered(profile);
     onSuccess?.(profile);
     onClose();
   };
@@ -232,6 +240,20 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onSuccess
                   className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 dark:border-ink-700 bg-slate-50 dark:bg-ink-950 text-xs"
                 />
               </div>
+              {mode === 'register' && email.includes('@') && (
+                <div className="mt-1.5 px-2.5 py-1.5 rounded-lg bg-[#146EBE]/10 text-[#146EBE] dark:text-sky-300 text-[11px] font-medium flex items-center gap-1.5">
+                  <span className="shrink-0">
+                    {tx({
+                      vi: 'URL cá nhân:',
+                      en: 'Personal URL:',
+                      zh: '个人链接：',
+                    })}
+                  </span>
+                  <span className="font-mono font-bold truncate">
+                    vneconomics.com/user/{deriveHandleFromEmail(email, displayName)}
+                  </span>
+                </div>
+              )}
             </div>
 
             <div>

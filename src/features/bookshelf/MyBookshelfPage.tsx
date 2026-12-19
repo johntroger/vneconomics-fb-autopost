@@ -40,6 +40,7 @@ import {
   getCurrentUserOriginalHandle,
   getCurrentUserPublicHandle,
   getPublicProfile,
+  getPublicProfilePath,
   normalizeHandle,
 } from '../account/publicProfileService.ts';
 import { getPointsState, POINTS_UPDATED_EVENT } from '../game/vneGameService.ts';
@@ -522,7 +523,14 @@ export const MyBookshelfPage: React.FC = () => {
                 {ownerDisplay.displayName}
               </h1>
               {ownerDisplay.handle && (
-                <div className="text-xs font-mono font-bold text-amber-300">@{ownerDisplay.handle}</div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <Link
+                    to={getPublicProfilePath(ownerDisplay.handle)}
+                    className="text-xs font-mono font-bold text-amber-300 hover:underline"
+                  >
+                    @{ownerDisplay.handle} • /user/{ownerDisplay.handle}
+                  </Link>
+                </div>
               )}
               <p className="text-xs sm:text-sm text-sky-100/90 leading-relaxed pt-0.5">
                 {ownerDisplay.bio}

@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { Navigate, Routes, Route } from 'react-router-dom';
+import { Navigate, Routes, Route, useParams } from 'react-router-dom';
 import { ThemeProvider } from './core/context/ThemeContext.tsx';
 import { LanguageProvider } from './core/i18n/index.ts';
 import { Layout } from './core/ui/Layout.tsx';
@@ -102,6 +102,11 @@ const LEGACY_PAGE_REDIRECTS: ReadonlyArray<[string, string]> = [
   ['learn-check-out', '/learn-and-earn/'],
 ];
 
+const LegacyUserRedirect: React.FC = () => {
+  const { username } = useParams<{ username?: string }>();
+  return <Navigate to={username ? `/user/${username}` : '/user/'} replace />;
+};
+
 export default function App() {
   return (
     <LanguageProvider>
@@ -181,7 +186,10 @@ export default function App() {
             <Route path="/mo-phong/:labSlug/*" element={<SimLabsPage />} />
             <Route path="/luyen-tap/*" element={<PracticeArenaPage />} />
             <Route path="/tai-khoan/*" element={<AccountPage />} />
-            <Route path="/u/:username/*" element={<PublicProfilePage />} />
+            <Route path="/user" element={<PublicProfilePage />} />
+            <Route path="/user/" element={<PublicProfilePage />} />
+            <Route path="/user/:username/*" element={<PublicProfilePage />} />
+            <Route path="/u/:username/*" element={<LegacyUserRedirect />} />
             <Route path="/cardano-hub/*" element={<CardanoHubPage />} />
             <Route path="/verify/:id" element={<VerifyNftPage />} />
             <Route path="/ai-lab/*" element={<AILabPage />} />

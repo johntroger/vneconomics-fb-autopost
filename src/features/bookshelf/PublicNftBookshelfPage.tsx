@@ -27,6 +27,7 @@ import { getSavedProfile } from '../account/accountService.ts';
 import {
   getAllPublicProfiles,
   getCurrentUserPublicHandle,
+  getPublicProfilePath,
   normalizeHandle,
 } from '../account/publicProfileService.ts';
 import {
@@ -582,17 +583,23 @@ export const PublicNftBookshelfPage: React.FC = () => {
                           </div>
 
                           {matchedHandle && (
-                            <Link
-                              to={getPublicBookshelfPath(matchedHandle)}
-                              className="w-full py-1.5 px-2.5 rounded-lg bg-[#146EBE]/10 hover:bg-[#146EBE]/20 text-[#146EBE] dark:text-sky-300 font-bold inline-flex items-center justify-center gap-1.5 transition-colors"
-                            >
-                              <User className="w-3.5 h-3.5" />
-                              <span>
-                                {isEn
-                                  ? `Visit @${matchedHandle}'s Personal Shelf →`
-                                  : `Xem Tủ sách & Cảm nhận của @${matchedHandle} →`}
-                              </span>
-                            </Link>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                              <Link
+                                to={getPublicProfilePath(matchedHandle)}
+                                className="py-1.5 px-2.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-bold inline-flex items-center justify-center gap-1 transition-colors"
+                              >
+                                <User className="w-3.5 h-3.5" />
+                                <span className="truncate">/user/{matchedHandle}</span>
+                              </Link>
+                              <Link
+                                to={getPublicBookshelfPath(matchedHandle)}
+                                className="py-1.5 px-2.5 rounded-lg bg-[#146EBE]/10 hover:bg-[#146EBE]/20 text-[#146EBE] dark:text-sky-300 font-bold inline-flex items-center justify-center gap-1 transition-colors"
+                              >
+                                <span className="truncate">
+                                  {isEn ? 'Personal Shelf →' : 'Xem Tủ sách →'}
+                                </span>
+                              </Link>
+                            </div>
                           )}
                         </div>
 

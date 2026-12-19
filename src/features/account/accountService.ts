@@ -217,6 +217,9 @@ export function exportFullLearnerBackup(): string {
   const keys = [
     KEY_LOCAL_PROFILE,
     KEY_MASTERED_SLUGS,
+    'vne_public_profiles_v1',
+    'vne_bookshelf_books_v1',
+    'vne_bookshelf_notes_v1',
     'vne_points_total',
     'vne_point_events',
     'vne_daily_streak',

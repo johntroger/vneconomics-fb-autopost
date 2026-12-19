@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { ChevronDown, Coins, Sparkles, Wallet, X } from 'lucide-react';
+import { ChevronDown, Coins, Sparkles, User, Wallet, X } from 'lucide-react';
 import { getLocalizedPillar, NEWS_MENU_LINKS, TOPIC_MENU_COLUMN_TITLES, TOPIC_PILLARS } from '../config/pillars.ts';
 import { useTranslation } from '../i18n/index.ts';
 import { MARKET_MENU_ITEMS } from '../../features/market/marketFeedService.ts';
@@ -23,6 +23,7 @@ interface MobileMenuDrawerProps {
   walletConnected?: boolean;
   walletMainnetDanger?: boolean;
   walletLabel?: string;
+  profilePath?: string;
 }
 
 interface DrawerLink {
@@ -48,6 +49,7 @@ export const MobileMenuDrawer: React.FC<MobileMenuDrawerProps> = ({
   walletConnected = false,
   walletMainnetDanger = false,
   walletLabel,
+  profilePath = '/user/',
 }) => {
   const { lang, isEn, t } = useTranslation();
   const location = useLocation();
@@ -228,6 +230,13 @@ export const MobileMenuDrawer: React.FC<MobileMenuDrawerProps> = ({
                   walletMainnetDanger ? 'bg-red-500' : walletConnected ? 'bg-emerald-500' : 'bg-ink-400/50'
                 }`}
               />
+            </Link>
+            <Link
+              to={profilePath}
+              className="col-span-2 flex items-center justify-center gap-1.5 py-2.5 rounded-xl border border-[#146EBE]/40 bg-[#146EBE]/5 text-[#146EBE] dark:text-sky-300 text-xs font-bold"
+            >
+              <User className="w-4 h-4" />
+              <span>{tx({ vi: 'Trang cá nhân (/user)', en: 'Personal Profile (/user)', zh: '个人主页 (/user)' })}</span>
             </Link>
           </div>
 

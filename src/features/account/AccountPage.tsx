@@ -6,7 +6,7 @@ import { useSEO } from '../../core/seo/useSEO.ts';
 import { getPointsState, POINTS_UPDATED_EVENT } from '../game/vneGameService.ts';
 import { ACCOUNT_UPDATED_EVENT, getSavedProfile, type UserAccountProfile } from './accountService.ts';
 import { AuthModal } from './AuthModal.tsx';
-import { getCurrentUserPublicHandle, getPublicProfileUrl } from './publicProfileService.ts';
+import { getCurrentUserPublicHandle, getPublicProfilePath, getPublicProfileUrl } from './publicProfileService.ts';
 import { tx } from '../../core/i18n/i18nService.ts';
 
 export const AccountPage: React.FC = () => {
@@ -114,7 +114,7 @@ export const AccountPage: React.FC = () => {
                     {copiedUrl ? (tx({ vi: "Đã sao chép", en: "Copied", zh: "已复制" })) : tx({ vi: "Sao chép URL", en: "Copy URL", zh: "复制链接" })}
                   </button>
                   <Link
-                    to={`/${personalHandle}`}
+                    to={getPublicProfilePath(personalHandle)}
                     className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white font-bold"
                   >
                     {tx({ vi: "Mở Trang cá nhân", en: "Open Public Profile", zh: "打开公开主页" })}
@@ -134,6 +134,12 @@ export const AccountPage: React.FC = () => {
               <UserPlus className="w-4 h-4" />
               {tx({ vi: "Đăng ký / Đăng nhập Miễn phí (0đ)", en: "Register / Sign In Free ($0)", zh: "免费注册 / 登录（¥0）" })}
             </button>
+            <Link
+              to="/user/"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-[#146EBE]/40 bg-[#146EBE]/5 text-[#146EBE] dark:text-sky-300 text-sm font-semibold hover:border-[#146EBE]"
+            >
+              {tx({ vi: "Mở Trang Cá Nhân (/user)", en: "Open Personal Hub (/user)", zh: "打开个人主页 (/user)" })}
+            </Link>
             <Link
               to="/luyen-tap/"
               className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950 text-sm font-semibold hover:border-[#146EBE]"

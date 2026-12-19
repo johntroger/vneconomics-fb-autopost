@@ -36,6 +36,11 @@ import {
   type UserAccountProfile,
 } from './accountService.ts';
 import { tx } from '../../core/i18n/i18nService.ts';
+import {
+  getCurrentUserPublicHandle,
+  getPublicProfilePath,
+  getPublicProfileUrl,
+} from './publicProfileService.ts';
 
 interface UserProfileModalProps {
   isOpen: boolean;
@@ -70,6 +75,9 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
   );
   const [statusMsg, setStatusMsg] = useState('');
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const personalHandle = profile ? getCurrentUserPublicHandle() : '';
+  const personalPath = personalHandle ? getPublicProfilePath(personalHandle) : '/user/';
+  const personalUrl = personalHandle ? getPublicProfileUrl(personalHandle) : 'https://vneconomics.com/user/';
 
   const pointsState = useMemo(() => getPointsState(), [isOpen]);
   const srsMap = useMemo(() => getSrsMap(), [isOpen]);
@@ -236,6 +244,23 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
           </div>
 
           <div className="pt-4 border-t border-white/15 space-y-2">
+            <Link
+              to={personalPath}
+              onClick={onClose}
+              className="w-full py-2.5 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-bold flex items-center justify-center gap-1.5"
+            >
+              <User className="w-3.5 h-3.5" />
+              {tx({
+                vi: 'Mở Trang Cá Nhân Đầy Đủ →',
+                en: 'Open Full Profile Page →',
+                zh: '打开完整个人主页 →',
+              })}
+            </Link>
+            {profile && (
+              <div className="px-2.5 py-1.5 rounded-lg bg-black/25 text-[10px] font-mono text-sky-200 truncate text-center">
+                {personalUrl}
+              </div>
+            )}
             <Link
               to="/luyen-tap/"
               onClick={onClose}

@@ -13,12 +13,14 @@ import {
   subscribeAccountAuth,
   type UserAccountProfile,
 } from '../../features/account/accountService.ts';
-const AuthModal = lazy(() =>
-  import('../../features/account/AuthModal.tsx').then((m) => ({ default: m.AuthModal })),
-);
-const UserProfileModal = lazy(() =>
-  import('../../features/account/UserProfileModal.tsx').then((m) => ({ default: m.UserProfileModal })),
-);
+import {
+  ensureUserProfileRegistered,
+  getCurrentUserPublicHandle,
+  getPublicProfile,
+  getPublicProfilePath,
+  PUBLIC_PROFILE_UPDATED_EVENT,
+} from '../../features/account/publicProfileService.ts';
+import { cleanDisplayName } from '../../features/account/profileHelpers.ts';
 const CommandPalette = lazy(() =>
   import('./CommandPalette.tsx').then((m) => ({ default: m.CommandPalette })),
 );
@@ -98,8 +100,7 @@ export const Header: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
   const [profile, setProfile] = useState<UserAccountProfile | null>(() => getSavedProfile());
-  const [authModalOpen, setAuthModalOpen] = useState(false);
-  const [profileModalOpen, setProfileModalOpen] = useState(false);
+  const [profileTick, setProfileTick] = useState(0);
   const topicsRef = useRef<HTMLDivElement>(null);
   const marketsRef = useRef<HTMLDivElement>(null);
   const techRef = useRef<HTMLDivElement>(null);
@@ -132,9 +133,17 @@ export const Header: React.FC = () => {
   useEffect(() => {
     const syncPoints = () => setPoints(getPointsState().totalPoints);
     const syncAi = () => setHasAiKey(Boolean(getUserAIConfig().apiKey));
-    const syncAccount = () => setProfile(getSavedProfile());
+    const syncAccount = () => {
+      setProfile(getSavedProfile());
+      setProfileTick((v) => v + 1);
+    };
+    const syncPublicProfile = () => setProfileTick((v) => v + 1);
     const unsubAuth = subscribeAccountAuth((p) => {
       setProfile(p);
+      setProfileTick((v) => v + 1);
+      if (p) {
+        void ensureUserProfileRegistered(p);
+      }
       if (p?.provider === 'firebase') {
         void syncPointsAndUnlocksFromServer();
       }
@@ -142,12 +151,14 @@ export const Header: React.FC = () => {
     window.addEventListener(POINTS_UPDATED_EVENT, syncPoints);
     window.addEventListener(AI_UPDATED_EVENT, syncAi);
     window.addEventListener(ACCOUNT_UPDATED_EVENT, syncAccount);
+    window.addEventListener(PUBLIC_PROFILE_UPDATED_EVENT, syncPublicProfile);
     window.addEventListener('storage', syncPoints);
     return () => {
       unsubAuth();
       window.removeEventListener(POINTS_UPDATED_EVENT, syncPoints);
       window.removeEventListener(AI_UPDATED_EVENT, syncAi);
       window.removeEventListener(ACCOUNT_UPDATED_EVENT, syncAccount);
+      window.removeEventListener(PUBLIC_PROFILE_UPDATED_EVENT, syncPublicProfile);
       window.removeEventListener('storage', syncPoints);
     };
   }, []);
@@ -743,17 +754,38 @@ export const Header: React.FC = () => {
               <span className="tabular-nums">{points} VNE</span>
             </Link>
 
-            <button
-              type="button"
-              onClick={() => setProfileModalOpen(true)}
-              title={profile ? profile.displayName : t('nav.account')}
-              className="inline-flex items-center gap-1.5 p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-900 text-xs font-medium text-ink-800 dark:text-paper-200 hover:border-[#146EBE] transition-colors"
-            >
-              <User className="w-3.5 h-3.5 text-[#146EBE]" />
-              <span className="hidden xl:inline max-w-[90px] truncate">
-                {profile ? profile.displayName.split(' ').slice(-1)[0] : t('nav.account')}
-              </span>
-            </button>
+            {(() => {
+              const handle = profile ? getCurrentUserPublicHandle() : '';
+              const publicCfg = handle ? getPublicProfile(handle) : null;
+              const profilePath = profile ? getPublicProfilePath(handle) : '/user/';
+              const isProfileActive = location.pathname.startsWith('/user');
+              const shortName = profile
+                ? cleanDisplayName(publicCfg?.display_name || profile.displayName).split(' ').slice(-1)[0]
+                : t('nav.account');
+              return (
+                <Link
+                  to={profilePath}
+                  data-profile-tick={profileTick}
+                  title={profile ? `${cleanDisplayName(publicCfg?.display_name || profile.displayName)} (/user/${handle})` : t('nav.account')}
+                  className={`inline-flex items-center gap-1.5 p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg border text-xs font-medium transition-colors ${
+                    isProfileActive
+                      ? 'border-[#146EBE] bg-[#146EBE]/10 text-[#146EBE] dark:text-sky-300 font-bold'
+                      : 'border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-900 text-ink-800 dark:text-paper-200 hover:border-[#146EBE]'
+                  }`}
+                >
+                  {publicCfg?.avatar_url ? (
+                    <img
+                      src={publicCfg.avatar_url}
+                      alt={shortName}
+                      className="w-4 h-4 rounded-full object-cover shrink-0"
+                    />
+                  ) : (
+                    <User className="w-3.5 h-3.5 text-[#146EBE] shrink-0" />
+                  )}
+                  <span className="hidden xl:inline max-w-[90px] truncate">{shortName}</span>
+                </Link>
+              );
+            })()}
 
             <button
               type="button"
@@ -777,32 +809,15 @@ export const Header: React.FC = () => {
         walletConnected={walletConnected}
         walletMainnetDanger={walletMainnetDanger}
         walletLabel={walletShortLabel}
+        profilePath={profile ? getPublicProfilePath(getCurrentUserPublicHandle()) : '/user/'}
       />
 
-      {(authModalOpen || profileModalOpen || commandPaletteOpen) && (
+      {commandPaletteOpen && (
         <Suspense fallback={null}>
-          {commandPaletteOpen && (
-            <CommandPalette
-              open={commandPaletteOpen}
-              onClose={() => setCommandPaletteOpen(false)}
-            />
-          )}
-          {authModalOpen && (
-            <AuthModal
-              isOpen={authModalOpen}
-              onClose={() => setAuthModalOpen(false)}
-              onSuccess={(p) => setProfile(p)}
-            />
-          )}
-          {profileModalOpen && (
-            <UserProfileModal
-              isOpen={profileModalOpen}
-              onClose={() => setProfileModalOpen(false)}
-              profile={profile}
-              onOpenAuth={() => setAuthModalOpen(true)}
-              onProfileChange={(p) => setProfile(p)}
-            />
-          )}
+          <CommandPalette
+            open={commandPaletteOpen}
+            onClose={() => setCommandPaletteOpen(false)}
+          />
         </Suspense>
       )}
     </>
