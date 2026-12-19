@@ -11,6 +11,8 @@ import {
   type EvmWalletState,
   type OnChainTestnetProof,
 } from '../web3/multiChainWalletService.ts';
+import { HOUSE_MARKETS, LEGACY_MARKETS } from './houseMarkets.ts';
+import type { MarketReference } from './live/predictionLiveModel.ts';
 
 export type PredictionCategory = 'macro' | 'crypto' | 'ai-tech' | 'policy' | 'climate' | (string & {});
 export type CategoryProposalStatus = 'pending_review' | 'approved' | 'rejected';
@@ -65,6 +67,7 @@ export interface PredictionOutcome {
   id: string;
   labelVi: string;
   labelEn: string;
+  labelZh?: string;
   yesPct: number; // 1 - 99
   yesPool: number; // simulated AMM depth in VNE units
   noPool: number;
@@ -80,10 +83,17 @@ export interface PredictionMarket {
   status: PredictionStatus;
   titleVi: string;
   titleEn: string;
+  titleZh?: string;
   subtitleVi: string;
   subtitleEn: string;
+  subtitleZh?: string;
   rulesVi: string;
   rulesEn: string;
+  rulesZh?: string;
+  /** Real indicator / world market used to check this simulated market (house markets only). */
+  reference?: MarketReference;
+  /** Retired market kept only for visitors who still hold a position in it. */
+  legacy?: boolean;
   resolutionSourceLabel: string;
   resolutionSourceUrl: string;
   endDate: string; // YYYY-MM-DD
@@ -178,263 +188,32 @@ export const PREDICTION_CATEGORIES: Array<{
   id: PredictionCategory | 'all';
   labelVi: string;
   labelEn: string;
+  labelZh?: string;
 }> = [
-  { id: 'all', labelVi: 'Tất cả Sự kiện', labelEn: 'All Markets' },
-  { id: 'macro', labelVi: 'Kinh tế Vĩ mô & Lãi suất', labelEn: 'Macro & Interest Rates' },
-  { id: 'crypto', labelVi: 'Crypto & Blockchain', labelEn: 'Crypto & Blockchain' },
-  { id: 'ai-tech', labelVi: 'AI & Công nghệ', labelEn: 'AI & Tech' },
-  { id: 'policy', labelVi: 'Chính sách & Thương mại', labelEn: 'Policy & Trade' },
-  { id: 'climate', labelVi: 'Khí hậu & Tín chỉ Carbon', labelEn: 'Climate & Carbon' },
+  { id: 'all', labelVi: 'Tất cả sự kiện', labelEn: 'All markets', labelZh: '全部市场' },
+  { id: 'macro', labelVi: 'Vĩ mô, lãi suất & tài sản', labelEn: 'Macro, rates & assets', labelZh: '宏观、利率与资产' },
+  { id: 'crypto', labelVi: 'Crypto & Blockchain', labelEn: 'Crypto & Blockchain', labelZh: '加密货币与区块链' },
+  { id: 'ai-tech', labelVi: 'AI & Công nghệ', labelEn: 'AI & Tech', labelZh: 'AI 与科技' },
+  { id: 'policy', labelVi: 'Chính sách & Pháp lý', labelEn: 'Policy & Regulation', labelZh: '政策与监管' },
+  { id: 'climate', labelVi: 'Khí hậu & Tín chỉ carbon', labelEn: 'Climate & Carbon', labelZh: '气候与碳信用' },
 ];
 
-const DEFAULT_MARKETS: PredictionMarket[] = [
-  {
-    id: 'pm_fed_rate_q2',
-    slug: 'fed-rate-cut-q2',
-    type: 'binary',
-    category: 'macro',
-    status: 'active',
-    titleVi: 'Fed có cắt giảm lãi suất điều hành thêm ít nhất 25 bps trước tháng 06/2027?',
-    titleEn: 'Will the Federal Reserve cut policy rates by at least 25 bps before June 2027?',
-    subtitleVi: 'Theo dõi kỳ vọng chính sách tiền tệ FOMC và tác động lên dòng vốn toàn cầu.',
-    subtitleEn: 'Track FOMC monetary policy expectations and global liquidity impact.',
-    rulesVi:
-      'Thị trường phân xử YES nếu biên bản chính thức của FOMC công bố mức giảm tối thiểu 0.25% (25 điểm cơ bản) đối với lãi suất quỹ liên bang trước 23:59 UTC ngày 31/05/2027.',
-    rulesEn:
-      'Resolves YES if the official FOMC statement announces a cut of at least 25 bps to the target federal funds rate before May 31, 2027 23:59 UTC.',
-    resolutionSourceLabel: 'Federal Reserve FOMC',
-    resolutionSourceUrl: 'https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm',
-    endDate: '2027-05-31',
-    volumeVne: 148200,
-    liquidityVne: 42500,
-    supportedChains: ['evm', 'cardano'],
-    outcomes: [
-      {
-        id: 'fed_yes',
-        labelVi: 'Fed cắt giảm ≥ 25 bps',
-        labelEn: 'Fed cuts ≥ 25 bps',
-        yesPct: 64,
-        yesPool: 18000,
-        noPool: 32000,
-        color: '#10B981',
-        history: [48, 51, 50, 54, 57, 55, 59, 61, 60, 63, 62, 64],
-      },
-    ],
-    createdAt: '2026-11-10T08:00:00.000Z',
-  },
-  {
-    id: 'pm_btc_target_2027',
-    slug: 'bitcoin-price-milestone-2027',
-    type: 'multi',
-    category: 'crypto',
-    status: 'active',
-    titleVi: 'Mốc giá nào Bitcoin (BTC) sẽ chạm tới đầu tiên trong nửa đầu 2027?',
-    titleEn: 'Which price milestone will Bitcoin (BTC) reach first in H1 2027?',
-    subtitleVi: 'Tham chiếu giá giao ngay trung bình trên Coinbase & Binance (BTC/USDT).',
-    subtitleEn: 'Referenced against spot index across Coinbase & Binance (BTC/USDT).',
-    rulesVi:
-      'Mỗi kịch bản được phân xử YES nếu giá đóng cửa nến 1H trên Binance Spot đạt hoặc vượt ngưỡng tương ứng (hoặc giảm xuống dưới ngưỡng đối với kịch bản giảm) trong giai đoạn hiệu lực.',
-    rulesEn:
-      'Each outcome resolves YES if a 1H candle close on Binance Spot reaches or crosses the stated threshold during the market window.',
-    resolutionSourceLabel: 'CoinGecko / Binance Spot',
-    resolutionSourceUrl: 'https://www.coingecko.com/en/coins/bitcoin',
-    endDate: '2027-06-30',
-    volumeVne: 294600,
-    liquidityVne: 78000,
-    supportedChains: ['evm', 'cardano'],
-    outcomes: [
-      {
-        id: 'btc_120k',
-        labelVi: '↑ Vượt mốc $120,000',
-        labelEn: '↑ Above $120,000',
-        yesPct: 58,
-        yesPool: 21000,
-        noPool: 29000,
-        color: '#146EBE',
-        history: [41, 44, 46, 49, 48, 52, 54, 53, 55, 57, 56, 58],
-      },
-      {
-        id: 'btc_150k',
-        labelVi: '↑ Vượt mốc $150,000',
-        labelEn: '↑ Above $150,000',
-        yesPct: 31,
-        yesPool: 34500,
-        noPool: 15500,
-        color: '#F59E0B',
-        history: [22, 24, 23, 25, 27, 26, 28, 29, 30, 29, 30, 31],
-      },
-      {
-        id: 'btc_85k',
-        labelVi: '↓ Kiểm định lại $85,000',
-        labelEn: '↓ Retest $85,000',
-        yesPct: 19,
-        yesPool: 40500,
-        noPool: 9500,
-        color: '#EF4444',
-        history: [28, 26, 25, 24, 22, 23, 21, 20, 21, 19, 20, 19],
-      },
-    ],
-    createdAt: '2026-11-12T10:30:00.000Z',
-  },
-  {
-    id: 'pm_vn_gdp_growth',
-    slug: 'vietnam-gdp-growth-target',
-    type: 'multi',
-    category: 'macro',
-    status: 'active',
-    titleVi: 'Tăng trưởng GDP Việt Nam cả năm 2026 đạt vùng nào theo Tổng cục Thống kê?',
-    titleEn: 'What range will Vietnam full-year 2026 GDP growth fall into (GSO)?',
-    subtitleVi: 'Dự báo chỉ tiêu vĩ mô Việt Nam dựa trên số liệu xuất khẩu, FDI và tiêu dùng nội địa.',
-    subtitleEn: 'Vietnam macro forecast based on exports, FDI disbursement, and domestic demand.',
-    rulesVi:
-      'Phân xử dựa trên Thông cáo báo chí Tình hình kinh tế - xã hội Quý IV và cả năm 2026 do Tổng cục Thống kê (GSO) công bố chính thức.',
-    rulesEn:
-      'Resolved according to the official Q4 and Full-Year 2026 Socio-Economic Report published by the General Statistics Office of Vietnam (GSO).',
-    resolutionSourceLabel: 'General Statistics Office (GSO)',
-    resolutionSourceUrl: 'https://www.gso.gov.vn/',
-    endDate: '2027-01-15',
-    volumeVne: 96400,
-    liquidityVne: 31200,
-    supportedChains: ['evm', 'cardano'],
-    outcomes: [
-      {
-        id: 'gdp_65_70',
-        labelVi: 'Từ 6.5% – 7.0%',
-        labelEn: '6.5% – 7.0%',
-        yesPct: 52,
-        yesPool: 14400,
-        noPool: 15600,
-        color: '#059669',
-        history: [45, 46, 48, 47, 49, 50, 51, 50, 52, 51, 52, 52],
-      },
-      {
-        id: 'gdp_above_70',
-        labelVi: 'Trên 7.0%',
-        labelEn: 'Above 7.0%',
-        yesPct: 34,
-        yesPool: 19800,
-        noPool: 10200,
-        color: '#146EBE',
-        history: [29, 30, 31, 32, 31, 33, 32, 34, 33, 34, 34, 34],
-      },
-      {
-        id: 'gdp_below_65',
-        labelVi: 'Dưới 6.5%',
-        labelEn: 'Below 6.5%',
-        yesPct: 14,
-        yesPool: 25800,
-        noPool: 4200,
-        color: '#F97316',
-        history: [26, 24, 21, 21, 20, 17, 17, 16, 15, 15, 14, 14],
-      },
-    ],
-    createdAt: '2026-11-15T09:00:00.000Z',
-  },
-  {
-    id: 'pm_carbon_tree_offset',
-    slug: 'carbon-credit-verra-price-2027',
-    type: 'binary',
-    category: 'climate',
-    status: 'active',
-    titleVi: 'Giá tín chỉ Carbon tự nguyện (VCS Nature-Based) có vượt $18/tCO2e trong Q1/2027?',
-    titleEn: 'Will Voluntary Nature-Based Carbon Credits (VCS) trade above $18/tCO2e in Q1 2027?',
-    subtitleVi: 'Liên kết dữ liệu Sàn Tín chỉ Carbon & Dự án Yêu Trồng Cây.',
-    subtitleEn: 'Linked with VNE Carbon Credit Exchange & Tree Planting Initiative.',
-    rulesVi:
-      'Phân xử YES nếu chỉ số tham chiếu Nature-Based Carbon Standard (Verra VCS) ghi nhận mức giao dịch đóng cửa ≥ $18.00/tCO2e trong tối thiểu 5 ngày giao dịch liên tiếp.',
-    rulesEn:
-      'Resolves YES if the Nature-Based Carbon Standard (Verra VCS) benchmark closes at or above $18.00/tCO2e for at least 5 consecutive trading days.',
-    resolutionSourceLabel: 'Verra / Carbon Benchmark',
-    resolutionSourceUrl: 'https://verra.org/',
-    endDate: '2027-03-31',
-    volumeVne: 68400,
-    liquidityVne: 24000,
-    supportedChains: ['evm', 'cardano'],
-    outcomes: [
-      {
-        id: 'vcs_yes',
-        labelVi: 'Vượt $18 / tCO2e',
-        labelEn: 'Above $18 / tCO2e',
-        yesPct: 71,
-        yesPool: 8700,
-        noPool: 21300,
-        color: '#16A34A',
-        history: [55, 57, 60, 62, 61, 64, 66, 68, 67, 69, 70, 71],
-      },
-    ],
-    createdAt: '2026-11-18T11:20:00.000Z',
-  },
-  {
-    id: 'pm_ai_agent_enterprise',
-    slug: 'ai-agent-enterprise-adoption',
-    type: 'binary',
-    category: 'ai-tech',
-    status: 'active',
-    titleVi: 'Hơn 50% doanh nghiệp niêm yết VN30 công bố triển khai AI Agent nội bộ trước 09/2027?',
-    titleEn: 'Will over 50% of VN30 listed firms announce internal AI Agent deployment before Sep 2027?',
-    subtitleVi: 'Đo lường tốc độ chuyển đổi số doanh nghiệp bằng AI tự chủ & RAG.',
-    subtitleEn: 'Measuring enterprise adoption of autonomous AI Agents & RAG workflows.',
-    rulesVi:
-      'Tính theo báo cáo thường niên hoặc thông cáo chuyển đổi số chính thức của ít nhất 16/30 doanh nghiệp trong rổ chỉ số VN30.',
-    rulesEn:
-      'Verified via official annual reports or digital transformation releases by at least 16 out of 30 VN30 constituent companies.',
-    resolutionSourceLabel: 'HOSE / VN30 Annual Reports',
-    resolutionSourceUrl: 'https://www.hsx.vn/',
-    endDate: '2027-08-31',
-    volumeVne: 82300,
-    liquidityVne: 29500,
-    supportedChains: ['evm', 'cardano'],
-    outcomes: [
-      {
-        id: 'ai_yes',
-        labelVi: '≥ 16/30 DN VN30 triển khai',
-        labelEn: '≥ 16/30 VN30 firms adopt',
-        yesPct: 68,
-        yesPool: 9600,
-        noPool: 20400,
-        color: '#8B5CF6',
-        history: [52, 54, 56, 58, 60, 61, 63, 64, 65, 66, 67, 68],
-      },
-    ],
-    createdAt: '2026-11-20T07:45:00.000Z',
-  },
-  {
-    id: 'pm_digital_asset_sandbox',
-    slug: 'vn-digital-asset-legal-framework',
-    type: 'binary',
-    category: 'policy',
-    status: 'resolved',
-    resolvedOutcomeId: 'sandbox_yes',
-    resolvedSide: 'YES',
-    titleVi: 'Việt Nam ban hành khung pháp lý thí điểm (Sandbox) cho Tài sản số & Giao dịch Web3?',
-    titleEn: 'Did Vietnam enact a regulatory Sandbox framework for Digital Assets & Web3?',
-    subtitleVi: 'Kèo mẫu đã phân xử — người giữ cổ phần YES có thể Claim thưởng VNE Points.',
-    subtitleEn: 'Resolved benchmark market — YES shareholders can claim VNE Points payout.',
-    rulesVi:
-      'Phân xử YES khi Nghị quyết hoặc Luật Công nghiệp Công nghệ số quy định hành lang thí điểm tài sản số được ban hành chính thức.',
-    rulesEn:
-      'Resolved YES upon official enactment of the Digital Technology Industry Law / Digital Asset Sandbox resolution.',
-    resolutionSourceLabel: 'Cổng Thông tin Chính phủ',
-    resolutionSourceUrl: 'https://chinhphu.vn/',
-    endDate: '2026-11-01',
-    volumeVne: 112500,
-    liquidityVne: 35000,
-    supportedChains: ['evm', 'cardano'],
-    outcomes: [
-      {
-        id: 'sandbox_yes',
-        labelVi: 'Ban hành khung Sandbox',
-        labelEn: 'Sandbox Framework Enacted',
-        yesPct: 100,
-        yesPool: 1000,
-        noPool: 49000,
-        color: '#0EA5E9',
-        history: [68, 72, 75, 79, 83, 86, 89, 92, 95, 98, 99, 100],
-      },
-    ],
-    createdAt: '2026-10-01T08:00:00.000Z',
-  },
-];
+const DEFAULT_MARKETS: PredictionMarket[] = HOUSE_MARKETS;
+
+type TextField = 'title' | 'subtitle' | 'rules';
+
+/** Market text in the reader's language; Chinese falls back to English (community markets have no zh). */
+export function marketText(market: PredictionMarket, field: TextField, lang: 'vi' | 'en' | 'zh'): string {
+  if (lang === 'zh') return market[`${field}Zh`] || market[`${field}En`] || market[`${field}Vi`];
+  if (lang === 'en') return market[`${field}En`] || market[`${field}Vi`];
+  return market[`${field}Vi`];
+}
+
+export function outcomeText(o: Pick<PredictionOutcome, 'labelVi' | 'labelEn' | 'labelZh'>, lang: 'vi' | 'en' | 'zh'): string {
+  if (lang === 'zh') return o.labelZh || o.labelEn || o.labelVi;
+  if (lang === 'en') return o.labelEn || o.labelVi;
+  return o.labelVi;
+}
 
 function isEnLang(): boolean {
   return getLanguage() === 'en';
@@ -477,7 +256,9 @@ export function getPredictionMarkets(options?: { includePending?: boolean }): Pr
   const custom = safeReadJson<PredictionMarket[]>(KEY_CUSTOM_MARKETS, []);
   const overrides = safeReadJson<Record<string, MarketStateOverride>>(KEY_MARKET_OVERRIDES, {});
 
-  const merged = [...custom, ...DEFAULT_MARKETS].map((market) => {
+  const heldIds = new Set(safeReadJson<PredictionPosition[]>(KEY_POSITIONS, []).map((p) => p.marketId));
+  const legacy = LEGACY_MARKETS.filter((m) => heldIds.has(m.id));
+  const merged = [...custom, ...DEFAULT_MARKETS, ...legacy].map((market) => {
     const ov = overrides[market.id];
     if (!ov) return market;
     return {
@@ -1102,6 +883,7 @@ export function getPredictionCategories(options?: {
   id: PredictionCategory | 'all';
   labelVi: string;
   labelEn: string;
+  labelZh?: string;
   isCustom?: boolean;
   status?: CategoryProposalStatus;
 }> {
