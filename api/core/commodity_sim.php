@@ -37,7 +37,7 @@ function vneSimNum($v): ?float {
 }
 
 /** Pure: OHLCV bars [[t,o,h,l,c,v], ...] from a Yahoo chart payload; bars without a close are dropped. */
-function vneParseYahooCandles(?string $raw): array {
+function vneParseYahooCandles(?string $raw, int $dp = 4): array {
     if ($raw === null || $raw === '') return [[], []];
     $j = json_decode($raw, true);
     $r = $j['chart']['result'][0] ?? null;
@@ -52,7 +52,7 @@ function vneParseYahooCandles(?string $raw): array {
         $h = vneSimNum($q['high'][$i] ?? null) ?? max($o, $c);
         $l = vneSimNum($q['low'][$i] ?? null) ?? min($o, $c);
         $v = is_numeric($q['volume'][$i] ?? null) ? (int)$q['volume'][$i] : 0;
-        $bars[] = [(int)$t, round($o, 4), round(max($h, $o, $c), 4), round(min($l, $o, $c), 4), round($c, 4), $v];
+        $bars[] = [(int)$t, round($o, $dp), round(max($h, $o, $c), $dp), round(min($l, $o, $c), $dp), round($c, $dp), $v];
     }
     return [$bars, is_array($r['meta'] ?? null) ? $r['meta'] : []];
 }
@@ -68,8 +68,8 @@ function vneSimSpark(array $vals, int $max): array {
 }
 
 /** Pure: one quote row from a Yahoo 1d/5m chart payload, null when there is no usable price. */
-function vneParseYahooQuote(string $symbol, ?string $raw, int $now): ?array {
-    [$bars, $meta] = vneParseYahooCandles($raw);
+function vneParseYahooQuote(string $symbol, ?string $raw, int $now, int $dp = 4): ?array {
+    [$bars, $meta] = vneParseYahooCandles($raw, $dp);
     $price = vneSimNum($meta['regularMarketPrice'] ?? null);
     if ($price === null && $bars) $price = $bars[count($bars) - 1][4];
     if ($price === null) return null;
@@ -89,11 +89,11 @@ function vneParseYahooQuote(string $symbol, ?string $raw, int $now): ?array {
         'contract' => trim((string)($meta['shortName'] ?? '')),
         'currency' => (string)($meta['currency'] ?? 'USD'),
         'exchange' => (string)($meta['fullExchangeName'] ?? $meta['exchangeName'] ?? ''),
-        'price' => round($price, 4),
-        'prevClose' => $prev !== null ? round($prev, 4) : null,
+        'price' => round($price, $dp),
+        'prevClose' => $prev !== null ? round($prev, $dp) : null,
         'open' => $bars ? $bars[0][1] : null,
-        'high' => round($high, 4),
-        'low' => round($low, 4),
+        'high' => round($high, $dp),
+        'low' => round($low, $dp),
         'volume' => isset($meta['regularMarketVolume']) ? (int)$meta['regularMarketVolume'] : array_sum(array_column($bars, 5)),
         'high52' => vneSimNum($meta['fiftyTwoWeekHigh'] ?? null),
         'low52' => vneSimNum($meta['fiftyTwoWeekLow'] ?? null),

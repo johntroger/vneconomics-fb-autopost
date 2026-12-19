@@ -31,6 +31,10 @@ interface Props {
   onUpdateTpSl: (pos: SimExchangePosition, tp?: number, sl?: number) => void;
   /** CSV file name prefix (default: vneconomics-san-crypto) */
   csvName?: string;
+  /** Price formatter (default: VNE prices); forex passes exchange-rate formatting */
+  formatPrice?: (v: number) => string;
+  /** Unit after a limit price (default: VNE; empty for exchange rates) */
+  priceUnit?: string;
 }
 
 function reasonLabel(reason: SimTradeSettlement['reason']): string {
@@ -59,7 +63,8 @@ const Sparkline: React.FC<{ values: number[] }> = ({ values }) => {
   );
 };
 
-export const CryptoPortfolio: React.FC<Props> = ({ lang, positions, limits, history, markVne, onClose, onCloseAll, onCancelLimit, onUpdateTpSl, csvName = 'vneconomics-san-crypto' }) => {
+export const CryptoPortfolio: React.FC<Props> = ({ lang, positions, limits, history, markVne, onClose, onCloseAll, onCancelLimit, onUpdateTpSl, csvName = 'vneconomics-san-crypto', formatPrice, priceUnit = 'VNE' }) => {
+  const px = (v: number) => (formatPrice ? formatPrice(v) : formatVne(v, lang));
   const [tab, setTab] = useState<Tab>('positions');
   const [editing, setEditing] = useState<string | null>(null);
   const [tpText, setTpText] = useState('');
@@ -158,13 +163,13 @@ export const CryptoPortfolio: React.FC<Props> = ({ lang, positions, limits, hist
                           </div>
                         </td>
                         <td className="py-2.5 px-1 text-right">{formatVne(p.marginVne, lang, 2)}</td>
-                        <td className="py-2.5 px-1 text-right">{formatVne(p.entryPriceVne, lang)}</td>
-                        <td className="py-2.5 px-1 text-right font-semibold">{formatVne(mark, lang)}</td>
-                        <td className="py-2.5 px-1 text-right text-amber-600">{p.liquidationPriceVne ? formatVne(p.liquidationPriceVne, lang) : '—'}</td>
+                        <td className="py-2.5 px-1 text-right">{px(p.entryPriceVne)}</td>
+                        <td className="py-2.5 px-1 text-right font-semibold">{px(mark)}</td>
+                        <td className="py-2.5 px-1 text-right text-amber-600">{p.liquidationPriceVne ? px(p.liquidationPriceVne) : '—'}</td>
                         <td className="py-2.5 px-1 text-right text-[11px]">
-                          <span className="text-emerald-600">{p.takeProfitVne ? formatVne(p.takeProfitVne, lang) : '—'}</span>
+                          <span className="text-emerald-600">{p.takeProfitVne ? px(p.takeProfitVne) : '—'}</span>
                           {' / '}
-                          <span className="text-rose-600">{p.stopLossVne ? formatVne(p.stopLossVne, lang) : '—'}</span>
+                          <span className="text-rose-600">{p.stopLossVne ? px(p.stopLossVne) : '—'}</span>
                         </td>
                         <td className={`py-2.5 px-1 text-right font-bold ${pnlVne >= 0 ? 'text-emerald-600' : 'text-rose-600'}`}>
                           {signedVne(pnlVne)} VNE
@@ -235,7 +240,7 @@ export const CryptoPortfolio: React.FC<Props> = ({ lang, positions, limits, hist
                   <span className={`font-bold ${o.side === 'long' ? 'text-emerald-600' : 'text-rose-600'}`}>
                     {o.side === 'long' ? 'LONG' : 'SHORT'} {o.leverage}x
                   </span>{' '}
-                  @ <strong>{formatVne(o.limitPriceVne, lang)} VNE</strong> • {tx({ vi: "ký quỹ", en: "margin", zh: "保证金" })} {formatVne(o.marginVne, lang, 0)} VNE
+                  @ <strong>{px(o.limitPriceVne)}{priceUnit ? ` ${priceUnit}` : ''}</strong> • {tx({ vi: "ký quỹ", en: "margin", zh: "保证金" })} {formatVne(o.marginVne, lang, 0)} VNE
                   <span className="text-ink-500"> • {dateFmt.format(new Date(o.createdAt))}</span>
                 </div>
                 <button type="button" onClick={() => onCancelLimit(o.id)} className="px-2.5 py-1 rounded-lg border border-rose-300 text-rose-600 font-bold inline-flex items-center gap-1">
@@ -274,7 +279,7 @@ export const CryptoPortfolio: React.FC<Props> = ({ lang, positions, limits, hist
                       </span>
                     </td>
                     <td className="py-2 px-1 text-right">
-                      {formatVne(h.entryPriceVne, lang)} → {formatVne(h.exitPriceVne, lang)}
+                      {px(h.entryPriceVne)} → {px(h.exitPriceVne)}
                     </td>
                     <td className="py-2 px-1">
                       <span

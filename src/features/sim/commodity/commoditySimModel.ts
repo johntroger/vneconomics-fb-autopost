@@ -28,7 +28,8 @@ export interface SessionWindow {
 }
 
 export interface Schedule {
-  tz: 'America/Chicago' | 'America/New_York';
+  /** IANA time zone of the exchange */
+  tz: string;
   windows: SessionWindow[];
 }
 
@@ -100,7 +101,11 @@ export interface SessionStatus {
 }
 
 export function sessionStatus(key: ScheduleKey, now: Date): SessionStatus {
-  const s = SCHEDULES[key];
+  return scheduleStatus(SCHEDULES[key], now);
+}
+
+/** Open/closed now and the next change for any weekly schedule (also used by the forex simulator). */
+export function scheduleStatus(s: Schedule, now: Date): SessionStatus {
   const { weekday, minute } = zonedParts(now, s.tz);
   const open = isOpenLocal(s, weekday, minute);
   let w = weekday;

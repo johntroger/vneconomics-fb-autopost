@@ -14,6 +14,7 @@ require_once __DIR__ . '/core/stock_prices.php';
 require_once __DIR__ . '/core/interest_rates.php';
 require_once __DIR__ . '/core/macro_commodities.php';
 require_once __DIR__ . '/core/commodity_sim.php';
+require_once __DIR__ . '/core/forex_sim.php';
 require_once __DIR__ . '/core/defi_onchain.php';
 
 $baseUrl = 'https://vneconomics.com';
@@ -521,6 +522,65 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             'applicationCategory' => 'EducationalApplication',
             'operatingSystem' => 'Web',
             'url' => $baseUrl . $localePrefix . '/mo-phong/san-hang-hoa/',
+            'description' => $desc,
+        ];
+        $schemas[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faqEntities];
+    }
+    // 4c5. Sàn Ngoại hối Mô phỏng (/mo-phong/san-ngoai-hoi/)
+    elseif (count($segments) >= 2 && $segments[0] === 'mo-phong' && $segments[1] === 'san-ngoai-hoi') {
+        $title = $isZh
+            ? '外汇模拟交易所：欧元/美元、美元/日元、美元/越南盾真实汇率 | VNEconomics'
+            : ($isEn
+                ? 'Forex Exchange Simulator: real EUR/USD, USD/JPY, USD/VND rates | VNEconomics'
+                : 'Sàn Ngoại hối Mô phỏng: tỷ giá thật EUR/USD, USD/JPY, USD/VND | VNEconomics');
+        $desc = $isZh
+            ? '使用 VNE 积分在真实汇率上练习交易 21 个货币对（欧元/美元、英镑/美元、美元/日元、交叉盘、人民币、韩元、美元/越南盾、欧元/越南盾……）：买卖价、点差、点、手数、最高 30 倍杠杆、越南时间的悉尼–东京–伦敦–纽约时段、货币强弱及越南银行牌价。'
+            : ($isEn
+                ? 'Practise trading 21 currency pairs (EUR/USD, GBP/USD, USD/JPY, crosses, yuan, won, USD/VND, EUR/VND…) with VNE Points on real rates: bid/ask, spreads, pips, lots, leverage up to 30x, Sydney–Tokyo–London–New York sessions in Vietnam time, currency strength and Vietnamese bank quotes.'
+                : 'Luyện giao dịch 21 cặp tiền (EUR/USD, GBP/USD, USD/JPY, cặp chéo, nhân dân tệ, won, USD/VND, EUR/VND…) bằng VNE Points trên tỷ giá thật: bid/ask, spread, pip, lot, đòn bẩy đến 30x, phiên Sydney–Tokyo–London–New York theo giờ Việt Nam, sức mạnh tiền tệ, giá ngân hàng Việt Nam.');
+        $faqSsr = $isZh ? [
+            ['外汇模拟交易所使用真钱吗？', '不使用。您用 VNE 积分（学习积分，约定 1 VNE = 1,000 越南盾）交易，不能充值或提现真钱。汇率为国际银行间市场的真实汇率。在越南，个人不得通过在线外汇平台进行外汇保证金交易。'],
+            ['汇率来自哪里，多久更新一次？', '21 个货币对和美元指数来自 Yahoo Finance，VNEconomics 服务器每分钟更新。越南盾货币对还会显示越南外贸银行、BIDV、Techcombank 和 Eximbank 的真实买卖价以供比较。'],
+            ['什么是点（pip）和手（lot）？', '点是标准价格单位：大多数货币对为 0.0001，日元货币对为 0.01。标准手为 100,000 单位基础货币；欧元/美元 1 标准手每点价值 10 美元。'],
+            ['外汇市场什么时候开放？', '外汇市场在越南时间周一 05:00 至周六 05:00 连续 24 小时交易（美国夏令时期间为 04:00）。伦敦与纽约重叠时段流动性最高、点差最窄。'],
+        ] : ($isEn ? [
+            ['Does the forex simulator use real money?', 'No. You trade with VNE Points (learning points, 1 VNE = 1,000 VND by convention) and cannot deposit or withdraw real money. Rates are real international interbank rates. In Vietnam, individuals are not permitted to trade margin forex through online forex brokers.'],
+            ['Where do the rates come from and how often do they update?', 'The 21 pairs and the DXY index come from Yahoo Finance and are refreshed by the VNEconomics server every minute. For the dong pairs the page also shows real buy and sell rates from Vietcombank, BIDV, Techcombank and Eximbank.'],
+            ['What are pips and lots?', 'A pip is the standard price step: 0.0001 for most pairs, 0.01 for yen pairs. A standard lot is 100,000 units of the base currency; on EUR/USD one pip on one lot is worth 10 USD.'],
+            ['When is the forex market open?', 'The FX market runs 24 hours from 05:00 Monday to 05:00 Saturday Vietnam time (04:00 during US daylight saving). The London–New York overlap has the most liquidity and the tightest spreads.'],
+        ] : [
+            ['Sàn ngoại hối mô phỏng có dùng tiền thật không?', 'Không. Bạn giao dịch bằng VNE Points (điểm học tập, quy ước 1 VNE = 1.000 VNĐ) và không thể nạp hay rút tiền thật. Tỷ giá là tỷ giá thật trên thị trường liên ngân hàng quốc tế. Tại Việt Nam, cá nhân không được phép giao dịch ký quỹ ngoại hối qua các sàn forex trực tuyến.'],
+            ['Tỷ giá lấy từ đâu, bao lâu cập nhật một lần?', 'Tỷ giá 21 cặp tiền và chỉ số DXY lấy từ Yahoo Finance, máy chủ VNEconomics cập nhật mỗi phút. Với các cặp có VND, trang hiện thêm giá mua bán thật của Vietcombank, BIDV, Techcombank và Eximbank để so sánh.'],
+            ['Pip và lot là gì?', 'Pip là bước giá chuẩn: 0,0001 với hầu hết các cặp, 0,01 với cặp có yên Nhật. Lot chuẩn là 100.000 đơn vị đồng tiền cơ sở; với EUR/USD, mỗi pip của 1 lot chuẩn bằng 10 USD.'],
+            ['Thị trường ngoại hối mở cửa khi nào?', 'Thị trường ngoại hối mở 24 giờ từ 5:00 sáng thứ Hai đến 5:00 sáng thứ Bảy giờ Việt Nam (4:00 khi Mỹ áp dụng giờ mùa hè). Lúc London và New York cùng mở là thanh khoản cao nhất, spread hẹp nhất.'],
+        ]);
+        $bodyHtml = '<section><h1>' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . '</h1><p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p>';
+        $fxQuotes = function_exists('vneGetForexQuotes') ? vneGetForexQuotes(false) : [];
+        if (!empty($fxQuotes['items']) && is_array($fxQuotes['items'])) {
+            $bodyHtml .= '<ul>';
+            foreach ($fxQuotes['items'] as $it) {
+                $id = (string)($it['id'] ?? '');
+                $px = (float)($it['price'] ?? 0);
+                $prev = (float)($it['prevClose'] ?? 0);
+                $pct = $prev > 0 ? ($px - $prev) / $prev * 100 : 0;
+                $label = $id === 'DXY' ? 'DXY' : (strlen($id) === 9 ? substr($id, 3, 3) . '/' . substr($id, 6, 3) : $id);
+                $bodyHtml .= '<li>' . htmlspecialchars($label, ENT_QUOTES, 'UTF-8') . ': ' . number_format($px, $px >= 1000 ? 0 : ($px >= 100 ? 2 : ($px >= 10 ? 3 : 5)), '.', ',') . ' (' . sprintf('%+.2f', $pct) . '%)</li>';
+            }
+            $bodyHtml .= '</ul>';
+        }
+        $faqEntities = [];
+        foreach ($faqSsr as [$q, $a]) {
+            $bodyHtml .= '<h2>' . htmlspecialchars($q, ENT_QUOTES, 'UTF-8') . '</h2><p>' . htmlspecialchars($a, ENT_QUOTES, 'UTF-8') . '</p>';
+            $faqEntities[] = ['@type' => 'Question', 'name' => $q, 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $a]];
+        }
+        $bodyHtml .= '</section>';
+        $schemas[] = [
+            '@context' => 'https://schema.org',
+            '@type' => 'WebApplication',
+            'name' => 'VNEconomics Forex Exchange Simulator',
+            'applicationCategory' => 'EducationalApplication',
+            'operatingSystem' => 'Web',
+            'url' => $baseUrl . $localePrefix . '/mo-phong/san-ngoai-hoi/',
             'description' => $desc,
         ];
         $schemas[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faqEntities];

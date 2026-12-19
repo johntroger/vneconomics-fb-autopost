@@ -155,6 +155,9 @@ export const CARBON_EXCHANGE_PAIRS: CarbonCreditPairSpec[] = [
   { symbol: 'CORSIA', code: 'CORSIA', pairLabel: 'CORSIA/VNE', standard: 'ICAO CORSIA', nameVi: 'Tín chỉ Hàng không CORSIA', nameEn: 'ICAO CORSIA Aviation Credit', tvSymbol: 'AMEX:KRBN', defaultVne: 310.0, treesPerTon: 42 },
 ];
 
+/** Leverage choices: 1/2/5x on every board, up to 30x on forex (retail FX limits). */
+export type ExchangeLeverage = 1 | 2 | 5 | 10 | 20 | 30;
+
 export type ExchangeKind = 'crypto' | 'stock' | 'commodity' | 'forex' | 'carbon';
 export type OrderSide = 'long' | 'short';
 export type OrderType = 'market' | 'limit';
@@ -165,7 +168,7 @@ export interface SimExchangePosition {
   symbol: string;
   pairLabel: string;
   side: OrderSide;
-  leverage: 1 | 2 | 5;
+  leverage: ExchangeLeverage;
   marginVne: number;
   units: number;
   entryPriceVne: number;
@@ -185,7 +188,7 @@ export interface SimLimitOrder {
   symbol: string;
   pairLabel: string;
   side: OrderSide;
-  leverage: 1 | 2 | 5;
+  leverage: ExchangeLeverage;
   marginVne: number;
   limitPriceVne: number;
   takeProfitVne?: number;
@@ -199,7 +202,7 @@ export interface SimTradeSettlement {
   symbol: string;
   pairLabel: string;
   side: OrderSide;
-  leverage: 1 | 2 | 5;
+  leverage: ExchangeLeverage;
   marginVne: number;
   entryPriceVne: number;
   exitPriceVne: number;
@@ -390,13 +393,18 @@ export function calculateUnrealizedPnlVne(pos: SimExchangePosition, markPriceVne
 export function computeLiquidationPrice(
   entryPriceVne: number,
   side: OrderSide,
-  leverage: 1 | 2 | 5,
+  leverage: ExchangeLeverage,
 ): number | undefined {
   if (leverage <= 1) return undefined;
   const threshold = 0.9 / leverage; // 90% margin loss triggers liquidation
   return side === 'long'
-    ? Number((entryPriceVne * (1 - threshold)).toFixed(4))
-    : Number((entryPriceVne * (1 + threshold)).toFixed(4));
+    ? Number((entryPriceVne * (1 - threshold)).toPrecision(8))
+    : Number((entryPriceVne * (1 + threshold)).toPrecision(8));
+}
+
+/** Price text for notices: forex quotes are exchange rates (e.g. 1.04235), the other boards are VNE prices. */
+function pxLabel(kind: ExchangeKind, price: number): string {
+  return kind === 'forex' ? `${price}` : `${price} VNE`;
 }
 
 export function placeExchangeOrder(params: {
@@ -405,7 +413,7 @@ export function placeExchangeOrder(params: {
   pairLabel: string;
   side: OrderSide;
   orderType: OrderType;
-  leverage: 1 | 2 | 5;
+  leverage: ExchangeLeverage;
   marginVne: number;
   currentPriceVne: number;
   limitPriceVne?: number;
@@ -477,9 +485,9 @@ export function placeExchangeOrder(params: {
     return {
       ok: true,
       message: tx({
-        vi: `Đã đặt lệnh chờ Limit ${params.pairLabel} tại giá ${params.limitPriceVne} VNE (khóa ${margin} VNE).`,
-        en: `Limit order placed for ${params.pairLabel} @ ${params.limitPriceVne} VNE (${margin} VNE locked).`,
-        zh: `已挂限价单 ${params.pairLabel} @ ${params.limitPriceVne} VNE（冻结 ${margin} VNE）。`,
+        vi: `Đã đặt lệnh chờ Limit ${params.pairLabel} tại giá ${pxLabel(params.marketKind, params.limitPriceVne)} (khóa ${margin} VNE).`,
+        en: `Limit order placed for ${params.pairLabel} @ ${pxLabel(params.marketKind, params.limitPriceVne)} (${margin} VNE locked).`,
+        zh: `已挂限价单 ${params.pairLabel} @ ${pxLabel(params.marketKind, params.limitPriceVne)}（冻结 ${margin} VNE）。`,
       }),
     };
   }
@@ -510,9 +518,9 @@ export function placeExchangeOrder(params: {
   return {
     ok: true,
     message: tx({
-      vi: `Khớp lệnh ${params.side === 'long' ? 'MUA' : 'BÁN KHỐNG'} ${params.pairLabel} giá ${params.currentPriceVne} VNE (-${margin} VNE)!`,
-      en: `Filled ${params.side.toUpperCase()} ${params.pairLabel} @ ${params.currentPriceVne} VNE (${margin} VNE)!`,
-      zh: `已成交${params.side === 'long' ? '做多' : '做空'} ${params.pairLabel} @ ${params.currentPriceVne} VNE（${margin} VNE）！`,
+      vi: `Khớp lệnh ${params.side === 'long' ? 'MUA' : 'BÁN KHỐNG'} ${params.pairLabel} giá ${pxLabel(params.marketKind, params.currentPriceVne)} (-${margin} VNE)!`,
+      en: `Filled ${params.side.toUpperCase()} ${params.pairLabel} @ ${pxLabel(params.marketKind, params.currentPriceVne)} (${margin} VNE)!`,
+      zh: `已成交${params.side === 'long' ? '做多' : '做空'} ${params.pairLabel} @ ${pxLabel(params.marketKind, params.currentPriceVne)}（${margin} VNE）！`,
     }),
   };
 }
@@ -614,9 +622,9 @@ export function closeExchangePosition(params: {
   return {
     ok: true,
     message: tx({
-      vi: `Đã chốt lệnh ${target.pairLabel} tại ${params.exitPriceVne} VNE • Thu về ${returnVne} VNE (Lời/Lỗ: ${cappedProfit >= 0 ? '+' : ''}${Math.round(cappedProfit)} VNE).`,
-      en: `Closed ${target.pairLabel} @ ${params.exitPriceVne} VNE • Returned ${returnVne} VNE (PnL: ${cappedProfit >= 0 ? '+' : ''}${Math.round(cappedProfit)} VNE).`,
-      zh: `已平仓 ${target.pairLabel} @ ${params.exitPriceVne} VNE • 返还 ${returnVne} VNE（盈亏：${cappedProfit >= 0 ? '+' : ''}${Math.round(cappedProfit)} VNE）。`,
+      vi: `Đã chốt lệnh ${target.pairLabel} tại ${pxLabel(target.marketKind, params.exitPriceVne)} • Thu về ${returnVne} VNE (Lời/Lỗ: ${cappedProfit >= 0 ? '+' : ''}${Math.round(cappedProfit)} VNE).`,
+      en: `Closed ${target.pairLabel} @ ${pxLabel(target.marketKind, params.exitPriceVne)} • Returned ${returnVne} VNE (PnL: ${cappedProfit >= 0 ? '+' : ''}${Math.round(cappedProfit)} VNE).`,
+      zh: `已平仓 ${target.pairLabel} @ ${pxLabel(target.marketKind, params.exitPriceVne)} • 返还 ${returnVne} VNE（盈亏：${cappedProfit >= 0 ? '+' : ''}${Math.round(cappedProfit)} VNE）。`,
     }),
   };
 }
@@ -716,9 +724,9 @@ export function processAutomatedTriggers(
       });
       updateMmInventory(ord.symbol, ord.side === 'long' ? -(ord.marginVne * ord.leverage) : ord.marginVne * ord.leverage);
       notice = tx({
-        vi: `Khớp lệnh Maker Limit (+0.02% Hoàn phí): ${ord.pairLabel} tại ${price} VNE!`,
-        en: `Maker Limit filled (+0.02% Rebate): ${ord.pairLabel} @ ${price} VNE!`,
-        zh: `限价挂单已成交（+0.02% 返佣）：${ord.pairLabel} @ ${price} VNE！`,
+        vi: `Khớp lệnh Maker Limit (+0.02% Hoàn phí): ${ord.pairLabel} tại ${pxLabel(marketKind, price)}!`,
+        en: `Maker Limit filled (+0.02% Rebate): ${ord.pairLabel} @ ${pxLabel(marketKind, price)}!`,
+        zh: `限价挂单已成交（+0.02% 返佣）：${ord.pairLabel} @ ${pxLabel(marketKind, price)}！`,
       });
     } else {
       remainingLimits.push(ord);
@@ -743,9 +751,9 @@ export function processAutomatedTriggers(
     ) {
       closeExchangePosition({ positionId: pos.id, exitPriceVne: price, reason: 'liquidated' });
       notice = tx({
-        vi: `Cháy vị thế (Thanh lý): ${pos.pairLabel} tại ${price} VNE.`,
-        en: `Position LIQUIDATED: ${pos.pairLabel} @ ${price} VNE.`,
-        zh: `仓位已强制平仓：${pos.pairLabel} @ ${price} VNE。`,
+        vi: `Cháy vị thế (Thanh lý): ${pos.pairLabel} tại ${pxLabel(marketKind, price)}.`,
+        en: `Position LIQUIDATED: ${pos.pairLabel} @ ${pxLabel(marketKind, price)}.`,
+        zh: `仓位已强制平仓：${pos.pairLabel} @ ${pxLabel(marketKind, price)}。`,
       });
       continue;
     }
