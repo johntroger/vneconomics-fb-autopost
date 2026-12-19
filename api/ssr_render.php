@@ -1,0 +1,1943 @@
+<?php
+/**
+ * FULL PHP SSR / PRERENDER ENGINE CHO SEARCH BOT & AI CRAWLERS
+ * Phục vụ Googlebot, Bingbot, GPTBot, OAI-SearchBot, PerplexityBot, ClaudeBot, Facebook/Zalo.
+ * Bắt buộc gửi Vary: User-Agent để không cache nhầm với bản SPA của người dùng.
+ */
+
+require_once __DIR__ . '/core/bootstrap.php';
+require_once __DIR__ . '/ssr/helpers.php';
+require_once __DIR__ . '/core/gold_prices.php';
+require_once __DIR__ . '/core/crypto_prices.php';
+require_once __DIR__ . '/core/fx_rates.php';
+require_once __DIR__ . '/core/stock_prices.php';
+require_once __DIR__ . '/core/interest_rates.php';
+require_once __DIR__ . '/core/macro_commodities.php';
+require_once __DIR__ . '/core/commodity_sim.php';
+require_once __DIR__ . '/core/forex_sim.php';
+require_once __DIR__ . '/core/carbon_sim.php';
+require_once __DIR__ . '/core/defi_onchain.php';
+require_once __DIR__ . '/core/prediction_markets.php';
+
+$baseUrl = 'https://vneconomics.com';
+$rawRoute = trim((string)($_GET['route'] ?? ''), '/');
+$isZh = ($rawRoute === 'zh' || str_starts_with($rawRoute, 'zh/'));
+$isEn = !$isZh && ($rawRoute === 'en' || str_starts_with($rawRoute, 'en/'));
+$localePrefix = $isZh ? '/zh' : ($isEn ? '/en' : '');
+if ($isZh || $isEn) {
+    $rawRoute = trim(substr($rawRoute, 2), '/');
+}
+$baseCleanPath = '/' . ($rawRoute !== '' ? $rawRoute . '/' : '');
+$cleanPath = $localePrefix . $baseCleanPath;
+
+header('Content-Type: text/html; charset=utf-8');
+header('Vary: User-Agent');
+header('X-LiteSpeed-Cache-Control: no-cache');
+header('Cache-Control: public, max-age=1800');
+
+$pdo = getDbConnection();
+
+// 1. Kiểm tra bảng 301 Redirects trước
+if ($pdo && $rawRoute !== '') {
+    try {
+        $rStmt = $pdo->prepare("SELECT id, target_url, http_code FROM redirects WHERE source_path = :p AND is_active = 1 LIMIT 1");
+        $rStmt->execute([':p' => $baseCleanPath]);
+        $redir = $rStmt->fetch();
+        if ($redir) {
+            $pdo->prepare("UPDATE redirects SET hit_count = hit_count + 1 WHERE id = :id")->execute([':id' => $redir['id']]);
+            $target = str_starts_with($redir['target_url'], 'http')
+                ? $redir['target_url']
+                : ($baseUrl . $localePrefix . $redir['target_url']);
+            header("Location: {$target}", true, (int)$redir['http_code'] ?: 301);
+            exit;
+        }
+    } catch (\Throwable $e) {}
+}
+
+$title = $isZh
+    ? 'VNEconomics — 数字经济、区块链、人工智能与商业研究'
+    : ($isEn
+        ? 'VNEconomics — Digital Economy, Blockchain, AI & Quantitative Research'
+        : 'VNEconomics — Kinh tế số, Tài sản số, AI & Chuyển đổi số');
+$desc = $isZh
+    ? '聚焦数字经济、数字资产、人工智能、数字营销与定量科研的开放知识平台。'
+    : ($isEn
+        ? 'Open knowledge & simulation platform for Digital Economy, Digital Assets, Applied AI, Digital Marketing & Quantitative Research.'
+        : 'Chuyên trang Kinh tế số, Tài sản số, Trí tuệ nhân tạo, Digital Marketing & Nghiên cứu khoa học tại Việt Nam.');
+$canonical = $baseUrl . $cleanPath;
+$hrefVi = $baseUrl . $baseCleanPath;
+$hrefEn = $baseUrl . '/en' . $baseCleanPath;
+$hrefZh = $baseUrl . '/zh' . $baseCleanPath;
+$ogImage = $baseUrl . '/logo-vneconomics.png';
+$bodyHtml = '';
+$schemas = [];
+
+if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
+    $segments = $rawRoute === '' ? [] : explode('/', $rawRoute);
+
+    // 2. Chi tiết Sản phẩm (/product/<slug>/)
+    if (count($segments) >= 2 && $segments[0] === 'product') {
+        $resolved = vneSsrResolveProduct($pdo, vneSanitizeSlug($segments[1]), $baseUrl, $canonical, $desc);
+        if ($resolved) {
+            $title = $resolved['title'];
+            $desc = $resolved['desc'];
+            if (!empty($resolved['ogImage'])) $ogImage = $resolved['ogImage'];
+            $bodyHtml = $resolved['bodyHtml'];
+            $schemas[] = $resolved['schema'];
+        }
+    }
+    // 3. Chi tiết Khóa học (/course/<slug>/)
+    elseif (count($segments) >= 2 && $segments[0] === 'course') {
+        $resolved = vneSsrResolveCourse($pdo, vneSanitizeSlug($segments[1]));
+        if ($resolved) {
+            $title = $resolved['title'];
+            $bodyHtml = $resolved['bodyHtml'];
+            $schemas[] = $resolved['schema'];
+        }
+    }
+    // 4. Chi tiết Từ điển AEO (/tu-dien/<slug>/)
+    elseif (count($segments) >= 2 && $segments[0] === 'tu-dien') {
+        $resolved = vneSsrResolveGlossary($pdo, vneSanitizeSlug($segments[1]), $baseUrl);
+        if ($resolved) {
+            $title = $resolved['title'];
+            $desc = $resolved['desc'];
+            $bodyHtml = $resolved['bodyHtml'];
+            $schemas[] = $resolved['schema'];
+        }
+    }
+    // 4b. Sàn AI Skills (/ai-skills/ và /ai-skills/<slug>/)
+    elseif (count($segments) >= 1 && $segments[0] === 'ai-skills') {
+        $skillSlug = count($segments) >= 2 ? vneSanitizeSlug($segments[1]) : '';
+        $skillsJsonPath = dirname(__DIR__) . '/skills-seo-index.json';
+        $skillsIndex = file_exists($skillsJsonPath) ? json_decode((string)@file_get_contents($skillsJsonPath), true) : null;
+        $skillsList = is_array($skillsIndex['skills'] ?? null) ? $skillsIndex['skills'] : [];
+
+        if ($skillSlug !== '') {
+            $matchedSkill = null;
+            foreach ($skillsList as $sk) {
+                if (($sk['slug'] ?? '') === $skillSlug) {
+                    $matchedSkill = $sk;
+                    break;
+                }
+            }
+            if ($matchedSkill) {
+                $title = $matchedSkill['title'] . ' | Sàn AI Skills VNEconomics';
+                $desc = $matchedSkill['tldrAnswer'] ?: $matchedSkill['shortDesc'];
+                $h = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
+                $useCasesHtml = '';
+                foreach (($matchedSkill['useCases'] ?? []) as $uc) {
+                    $useCasesHtml .= '<li>' . $h((string)$uc) . '</li>';
+                }
+                $faqHtml = '';
+                $faqEntities = [];
+                foreach (($matchedSkill['faqs'] ?? []) as $fq) {
+                    $q = (string)($fq['q'] ?? '');
+                    $a = (string)($fq['a'] ?? '');
+                    if ($q !== '' && $a !== '') {
+                        $faqHtml .= '<h3>' . $h($q) . '</h3><p>' . $h($a) . '</p>';
+                        $faqEntities[] = [
+                            '@type' => 'Question',
+                            'name' => $q,
+                            'acceptedAnswer' => ['@type' => 'Answer', 'text' => $a],
+                        ];
+                    }
+                }
+                $starsSuffix = !empty($matchedSkill['githubStars'])
+                    ? ' (GitHub Stars: ' . $h((string)$matchedSkill['githubStars']) . (!empty($matchedSkill['githubStarsAsOf']) ? ', ' . $h((string)$matchedSkill['githubStarsAsOf']) : '') . ')'
+                    : '';
+                $sourceLine = !empty($matchedSkill['sourceUrl'])
+                    ? '<p><strong>Nguồn gốc chính thức:</strong> <a href="' . $h((string)$matchedSkill['sourceUrl']) . '" rel="noopener noreferrer">' . $h((string)$matchedSkill['sourceRepo']) . '</a>' . $starsSuffix . '</p>'
+                    : '';
+                $bodyHtml = '<article>'
+                    . '<h1>' . $h((string)$matchedSkill['title']) . '</h1>'
+                    . '<section aria-label="Tóm tắt nhanh TL;DR"><h2>Tóm tắt nhanh (TL;DR)</h2><p><strong>' . $h((string)$matchedSkill['tldrAnswer']) . '</strong></p></section>'
+                    . '<p>' . $h((string)$matchedSkill['summary']) . '</p>'
+                    . '<p><strong>Tác giả / Tổ chức:</strong> ' . $h((string)$matchedSkill['authorOrg']) . ' | <strong>Giấy phép:</strong> ' . $h((string)$matchedSkill['license']) . '</p>'
+                    . $sourceLine
+                    . ($useCasesHtml !== '' ? '<h2>Ứng dụng thực tế</h2><ul>' . $useCasesHtml . '</ul>' : '')
+                    . ($faqHtml !== '' ? '<section><h2>Câu hỏi thường gặp (FAQ)</h2>' . $faqHtml . '</section>' : '')
+                    . '</article>';
+
+                $skillSchema = [
+                    '@context'            => 'https://schema.org',
+                    '@type'               => 'SoftwareSourceCode',
+                    'name'                => $matchedSkill['title'],
+                    'description'         => $desc,
+                    'url'                 => $baseUrl . '/ai-skills/' . $skillSlug . '/',
+                    'license'             => $matchedSkill['license'],
+                    'author'              => ['@type' => 'Organization', 'name' => $matchedSkill['authorOrg']],
+                    'offers'              => ['@type' => 'Offer', 'price' => '0', 'priceCurrency' => 'VND'],
+                ];
+                if (!empty($matchedSkill['sourceUrl'])) {
+                    $skillSchema['codeRepository'] = $matchedSkill['sourceUrl'];
+                }
+                $schemas[] = $skillSchema;
+                if (!empty($faqEntities)) {
+                    $schemas[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faqEntities];
+                }
+            } else {
+                $title = ucwords(str_replace('-', ' ', $skillSlug)) . ' | Sàn AI Skills VNEconomics';
+                $desc = 'Kho AI Skills chuẩn học thuật & thực chiến dành cho Claude, Gemini, Cursor & AI Agents tại VNEconomics (mở khóa bằng 10 VNE Points, 0đ tiền thật).';
+            }
+        } else {
+            $makeInVneCount = 0;
+            $openSourceCount = 0;
+            foreach ($skillsList as $sk) {
+                if (!empty($sk['isMakeInVNE'])) {
+                    $makeInVneCount++;
+                } else {
+                    $openSourceCount++;
+                }
+            }
+            $title = 'Sàn AI Skills cho AI Agents — Kho SKILL.md Độc quyền & Top GitHub Uy tín | VNEconomics';
+            $desc = ($makeInVneCount > 0 || $openSourceCount > 0)
+                ? "Kho tuyển chọn {$makeInVneCount} gói kỹ năng SKILL.md độc quyền Make-in-VNE và {$openSourceCount} bộ mã nguồn mở uy tín nhất thị trường (Anthropic, Trail of Bits, Cardano Foundation, Vercel, obra/superpowers)."
+                : 'Kho tuyển chọn bộ kỹ năng SKILL.md độc quyền Make-in-VNE và các bộ mã nguồn mở uy tín nhất thị trường (Anthropic, Trail of Bits, Cardano Foundation, Vercel, obra/superpowers).';
+            $listItems = [];
+            $linksHtml = '';
+            foreach ($skillsList as $idx => $sk) {
+                $skUrl = $baseUrl . '/ai-skills/' . ($sk['slug'] ?? '') . '/';
+                $listItems[] = ['@type' => 'ListItem', 'position' => $idx + 1, 'name' => $sk['title'] ?? '', 'url' => $skUrl];
+                $linksHtml .= '<li><a href="' . htmlspecialchars($skUrl, ENT_QUOTES, 'UTF-8') . '">' . htmlspecialchars((string)($sk['title'] ?? ''), ENT_QUOTES, 'UTF-8') . '</a> — ' . htmlspecialchars((string)($sk['shortDesc'] ?? ''), ENT_QUOTES, 'UTF-8') . '</li>';
+            }
+            $bodyHtml = '<main><h1>Sàn AI Skills cho AI Agents — VNEconomics Marketplace</h1><p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p><ul>' . $linksHtml . '</ul></main>';
+            $schemas[] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'CollectionPage',
+                'name' => $title,
+                'description' => $desc,
+                'url' => $baseUrl . '/ai-skills/',
+                'mainEntity' => ['@type' => 'ItemList', 'numberOfItems' => count($listItems), 'itemListElement' => $listItems],
+            ];
+            $mFaqs = $skillsIndex['marketplace_faqs'] ?? [];
+            if (is_array($mFaqs) && !empty($mFaqs)) {
+                $schemas[] = [
+                    '@context' => 'https://schema.org',
+                    '@type' => 'FAQPage',
+                    'mainEntity' => array_map(static fn($f) => [
+                        '@type' => 'Question',
+                        'name' => $f['q'] ?? '',
+                        'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f['a'] ?? ''],
+                    ], $mFaqs),
+                ];
+            }
+        }
+    }
+    // 4b2. Sàn Công nghệ (/san-cong-nghe/ và /san-cong-nghe/<slug>/)
+    elseif (count($segments) >= 1 && $segments[0] === 'san-cong-nghe') {
+        $techSlug = count($segments) >= 2 ? vneSanitizeSlug($segments[1]) : '';
+        $techJsonPath = dirname(__DIR__) . '/tech-seo-index.json';
+        $techIndex = file_exists($techJsonPath) ? json_decode((string)@file_get_contents($techJsonPath), true) : null;
+        $techList = is_array($techIndex['items'] ?? null) ? $techIndex['items'] : [];
+        $h = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
+
+        if ($techSlug !== '') {
+            $techItem = null;
+            if ($pdo) {
+                try {
+                    $stmt = $pdo->prepare("SELECT * FROM tech_products WHERE slug = :s AND status = 'published' LIMIT 1");
+                    $stmt->execute([':s' => $techSlug]);
+                    $dbRow = $stmt->fetch() ?: null;
+                    if ($dbRow) {
+                        $payload = json_decode((string)($dbRow['payload_json'] ?? '{}'), true) ?: [];
+                        $techItem = [
+                            'slug' => $dbRow['slug'],
+                            'titleVi' => $dbRow['title_vi'],
+                            'vendor' => $dbRow['vendor'],
+                            'priceNoteVi' => $dbRow['price_note_vi'],
+                            'shortDescVi' => $dbRow['short_desc_vi'],
+                            'tldrVi' => $dbRow['tldr_vi'],
+                            'economicImpactVi' => $payload['economicImpactVi'] ?? '',
+                            'referenceUrl' => $dbRow['reference_url'],
+                            'referenceDomain' => $dbRow['reference_domain'],
+                            'specs' => array_map(static fn($s) => [
+                                'label' => $s['labelVi'] ?? ($s['label'] ?? ''),
+                                'value' => $s['valueVi'] ?? ($s['value'] ?? ''),
+                            ], $payload['specs'] ?? []),
+                        ];
+                    }
+                } catch (\Throwable $e) {}
+            }
+            if (!$techItem) {
+                foreach ($techList as $it) {
+                    if (($it['slug'] ?? '') === $techSlug) {
+                        $techItem = $it;
+                        break;
+                    }
+                }
+            }
+            if ($techItem) {
+                $itemTitle = (string)($techItem['titleVi'] ?? $techSlug);
+                $title = $itemTitle . ' | Sàn Công nghệ VNEconomics';
+                $desc = (string)($techItem['shortDescVi'] ?: $desc);
+                $tldr = (string)($techItem['tldrVi'] ?? $desc);
+                $specsHtml = '';
+                foreach (($techItem['specs'] ?? []) as $sp) {
+                    if (!empty($sp['label']) && !empty($sp['value'])) {
+                        $specsHtml .= '<li><strong>' . $h((string)$sp['label']) . ':</strong> ' . $h((string)$sp['value']) . '</li>';
+                    }
+                }
+                $bodyHtml = '<article>'
+                    . '<h1>' . $h($itemTitle) . '</h1>'
+                    . '<p><strong>Hãng / Tổ chức:</strong> ' . $h((string)($techItem['vendor'] ?? '')) . ' | <strong>Giá / Mô hình:</strong> ' . $h((string)($techItem['priceNoteVi'] ?? '')) . '</p>'
+                    . '<section><h2>Tóm tắt nhanh (TL;DR)</h2><p><strong>' . $h($tldr) . '</strong></p></section>'
+                    . '<p>' . $h($desc) . '</p>'
+                    . ($specsHtml !== '' ? '<h2>Thông số Kỹ thuật</h2><ul>' . $specsHtml . '</ul>' : '')
+                    . (!empty($techItem['economicImpactVi']) ? '<h2>Ứng dụng Kinh tế số</h2><p>' . $h((string)$techItem['economicImpactVi']) . '</p>' : '')
+                    . '<p><a href="' . $h((string)($techItem['referenceUrl'] ?? '')) . '" rel="noopener noreferrer">Xem thêm tại trang chính thức (' . $h((string)($techItem['referenceDomain'] ?? '')) . ')</a></p>'
+                    . '<p><small>Biên tập &amp; Kiểm chứng: VNEconomics Tech Research Desk • Cập nhật: T12/2026 (Không bán hàng trực tiếp).</small></p>'
+                    . '</article>';
+
+                $schemas[] = [
+                    '@context'    => 'https://schema.org',
+                    '@type'       => 'TechArticle',
+                    'headline'    => $itemTitle,
+                    'description' => $desc,
+                    'url'         => $canonical,
+                    'author'      => ['@type' => 'Organization', 'name' => 'VNEconomics Tech Research Desk'],
+                    'publisher'   => ['@type' => 'Organization', 'name' => 'VNEconomics'],
+                ];
+                $schemas[] = [
+                    '@context'   => 'https://schema.org',
+                    '@type'      => 'FAQPage',
+                    'mainEntity' => [
+                        [
+                            '@type' => 'Question',
+                            'name' => $itemTitle . ' là gì và dùng để làm gì?',
+                            'acceptedAnswer' => ['@type' => 'Answer', 'text' => $tldr],
+                        ],
+                        [
+                            '@type' => 'Question',
+                            'name' => 'Chi phí tham khảo hoặc mô hình thương mại của ' . $itemTitle . ' là gì?',
+                            'acceptedAnswer' => ['@type' => 'Answer', 'text' => (string)($techItem['priceNoteVi'] ?? '')],
+                        ],
+                    ],
+                ];
+            } else {
+                $title = ucwords(str_replace('-', ' ', $techSlug)) . ' | Sàn Công nghệ VNEconomics';
+                $desc = 'Thông số kỹ thuật, ứng dụng kinh tế số và link tham khảo chính thức tại Sàn Công nghệ VNEconomics.';
+            }
+        } else {
+            $title = 'Sàn Công nghệ — Phần cứng Thương mại & Giải pháp Công nghệ | VNEconomics';
+            $desc = 'Khám phá các thiết bị phần cứng đã thương mại hóa (Flycam, Robot, Ví cứng, Máy in 3D) và công nghệ giải pháp (DLT, Lượng tử, Đám mây, Zero Trust) kèm nguồn tham khảo chính thức.';
+            $listItems = [];
+            $linksHtml = '';
+            foreach ($techList as $idx => $it) {
+                $itUrl = $baseUrl . '/san-cong-nghe/' . ($it['slug'] ?? '') . '/';
+                $listItems[] = ['@type' => 'ListItem', 'position' => $idx + 1, 'name' => $it['titleVi'] ?? '', 'url' => $itUrl];
+                $linksHtml .= '<li><a href="' . $h($itUrl) . '">' . $h((string)($it['titleVi'] ?? '')) . '</a> — ' . $h((string)($it['shortDescVi'] ?? '')) . '</li>';
+            }
+            $bodyHtml = '<main><h1>Sàn Công nghệ VNEconomics — Phần cứng Thương mại &amp; Giải pháp</h1><p>' . $h($desc) . '</p><ul>' . $linksHtml . '</ul></main>';
+            $schemas[] = [
+                '@context'    => 'https://schema.org',
+                '@type'       => 'CollectionPage',
+                'name'        => $title,
+                'description' => $desc,
+                'url'         => $baseUrl . '/san-cong-nghe/',
+                'mainEntity'  => ['@type' => 'ItemList', 'numberOfItems' => count($listItems), 'itemListElement' => $listItems],
+            ];
+            $mFaqs = $techIndex['marketplace_faqs'] ?? [];
+            if (is_array($mFaqs) && !empty($mFaqs)) {
+                $schemas[] = [
+                    '@context' => 'https://schema.org',
+                    '@type' => 'FAQPage',
+                    'mainEntity' => array_map(static fn($f) => [
+                        '@type' => 'Question',
+                        'name' => $f['q'] ?? '',
+                        'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f['a'] ?? ''],
+                    ], $mFaqs),
+                ];
+            }
+        }
+    }
+    // 4c. Hồ sơ Công khai cá nhân (/user/, /user/<handle> và legacy /u/<handle>)
+    elseif (count($segments) >= 1 && ($segments[0] === 'user' || $segments[0] === 'u')) {
+        if (count($segments) === 1) {
+            $title = $isZh
+                ? '个人中心与学习档案 | VNEconomics'
+                : ($isEn
+                    ? 'Personal Profile & Learning Hub | VNEconomics'
+                    : 'Trang Cá Nhân & Hồ Sơ Học Tập | VNEconomics');
+            $desc = $isZh
+                ? '管理您的 VNE 积分、专属 /user 链接、个人书架、1/1 图书 NFT 收藏、错题本与学习进度。'
+                : ($isEn
+                    ? 'Manage your VNE Points, dedicated /user profile URL, personal bookshelf, 1-of-1 Book NFTs, mistake vault, and learning progress.'
+                    : 'Quản lý VNE Points, đường dẫn /user riêng theo email, Tủ sách cá nhân, NFT Sách 1/1, Kho Lỗi sai và tiến độ học tập Kinh tế số, Blockchain & AI.');
+            $bodyHtml = '<main><h1>' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . '</h1><p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p></main>';
+        } else {
+            $handle = strtolower((string)preg_replace('/[^a-z0-9_-]/i', '', ltrim($segments[1], '@')));
+            $profileRow = null;
+            if ($pdo && $handle !== '') {
+                try {
+                    $pStmt = $pdo->prepare("SELECT * FROM vne_public_profiles WHERE original_handle = :h1 OR custom_handle = :h2 LIMIT 1");
+                    $pStmt->execute([':h1' => $handle, ':h2' => $handle]);
+                    $profileRow = $pStmt->fetch() ?: null;
+                } catch (\Throwable $e) {}
+            }
+            $jsonProfilesPath = dirname(__DIR__) . '/data/public_profiles.json';
+            $jsonProfilesData = file_exists($jsonProfilesPath)
+                ? json_decode((string)@file_get_contents($jsonProfilesPath), true)
+                : null;
+            if (is_array($jsonProfilesData) && $handle !== '') {
+                foreach ($jsonProfilesData as $cfg) {
+                    if (is_array($cfg) && (
+                        strtolower((string)($cfg['custom_handle'] ?? '')) === $handle ||
+                        strtolower((string)($cfg['original_handle'] ?? '')) === $handle
+                    )) {
+                        $profileRow = is_array($profileRow) ? array_merge($cfg, $profileRow) : $cfg;
+                        break;
+                    }
+                }
+            }
+            $canonicalHandle = $profileRow && !empty($profileRow['custom_handle'])
+                ? strtolower((string)$profileRow['custom_handle'])
+                : $handle;
+            $baseCleanPath = '/user/' . $canonicalHandle;
+            $canonical = $baseUrl . $localePrefix . $baseCleanPath;
+            $hrefVi = $baseUrl . $baseCleanPath;
+            $hrefEn = $baseUrl . '/en' . $baseCleanPath;
+            $hrefZh = $baseUrl . '/zh' . $baseCleanPath;
+
+            if ($profileRow && (!array_key_exists('is_public', $profileRow) || !empty($profileRow['is_public']))) {
+                $pName = (string)($profileRow['display_name'] ?: $canonicalHandle);
+                $pBio = (string)($profileRow['bio'] ?: $desc);
+                $pSpec = (string)($profileRow['specialty_tag'] ?? 'VNEconomics Reader');
+                $pRole = (string)($profileRow['role_label'] ?? '');
+                $pOrg = (string)($profileRow['organization'] ?? '');
+                $pLoc = (string)($profileRow['location'] ?? '');
+                $title = $isZh
+                    ? "{$pName} (@{$canonicalHandle}) — 个人主页 | VNEconomics"
+                    : ($isEn
+                        ? "{$pName} (@{$canonicalHandle}) — Profile | VNEconomics"
+                        : "Hồ sơ {$pName} (@{$canonicalHandle}) | VNEconomics");
+                $desc = $pBio;
+                if (!empty($profileRow['avatar_url'])) {
+                    $av = (string)$profileRow['avatar_url'];
+                    $ogImage = str_starts_with($av, 'http') ? $av : $baseUrl . $av;
+                }
+                $h = static fn(string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
+                $metaParts = array_filter([$pSpec, $pRole, $pOrg, $pLoc]);
+                $bodyHtml = '<article>'
+                    . '<h1>' . $h($pName) . ' (@' . $h($canonicalHandle) . ')</h1>'
+                    . (!empty($metaParts) ? '<p><strong>' . $h(implode(' • ', $metaParts)) . '</strong></p>' : '')
+                    . '<p>' . $h($pBio) . '</p>'
+                    . '<p><a href="' . $h($baseUrl . '/tu-sach-cua-toi/' . $canonicalHandle) . '">Tủ sách công khai của ' . $h($pName) . '</a></p>'
+                    . '</article>';
+
+                $sameAs = [];
+                $rawLinks = $profileRow['social_links'] ?? ($profileRow['social_links_json'] ?? null);
+                if (is_string($rawLinks) && $rawLinks !== '') {
+                    $rawLinks = json_decode($rawLinks, true);
+                }
+                if (is_array($rawLinks)) {
+                    foreach ($rawLinks as $lnk) {
+                        if (is_string($lnk) && str_starts_with($lnk, 'https://')) {
+                            $sameAs[] = $lnk;
+                        }
+                    }
+                }
+                $personEntity = [
+                    '@type' => 'Person',
+                    'name' => $pName,
+                    'alternateName' => '@' . $canonicalHandle,
+                    'url' => $baseUrl . '/user/' . $canonicalHandle,
+                    'description' => $pBio,
+                ];
+                if (!empty($profileRow['avatar_url'])) {
+                    $personEntity['image'] = $ogImage;
+                }
+                if ($pOrg !== '') {
+                    $personEntity['affiliation'] = ['@type' => 'Organization', 'name' => $pOrg];
+                }
+                if (!empty($sameAs)) {
+                    $personEntity['sameAs'] = array_values(array_unique($sameAs));
+                }
+                $schemas[] = [
+                    '@context' => 'https://schema.org',
+                    '@type' => 'ProfilePage',
+                    'url' => $baseUrl . '/user/' . $canonicalHandle,
+                    'mainEntity' => $personEntity,
+                ];
+            } else {
+                $title = $isZh
+                    ? "成员档案 @{$handle} | VNEconomics"
+                    : ($isEn
+                        ? "Member Profile @{$handle} | VNEconomics"
+                        : "Hồ sơ thành viên @{$handle} | VNEconomics");
+            }
+        }
+    }
+    // 4c2. Sàn Crypto Mô phỏng (/mo-phong/san-crypto/)
+    elseif (count($segments) >= 2 && $segments[0] === 'mo-phong' && $segments[1] === 'san-crypto') {
+        $title = $isZh
+            ? '加密货币模拟交易所：Binance 真实订单簿、做多做空、止盈止损 | VNEconomics'
+            : ($isEn
+                ? 'Crypto Exchange Simulator: real Binance order book, Long/Short, TP/SL | VNEconomics'
+                : 'Sàn Crypto Mô phỏng: sổ lệnh Binance thật, Long/Short, TP/SL | VNEconomics');
+        $desc = $isZh
+            ? '使用 VNE 积分（1 VNE = 1,000 越南盾）在 Binance 实时价格、订单簿和成交数据上练习交易 14 个加密货币交易对：市价/限价单、杠杆、止盈止损、强平、绩效统计和 CSV 日志。'
+            : ($isEn
+                ? 'Practise trading 14 crypto pairs with VNE Points (1 VNE = 1,000 VND) on live Binance prices, order book and trades: market/limit orders, leverage, TP/SL, liquidation, performance stats and a CSV journal.'
+                : 'Luyện giao dịch 14 cặp crypto bằng VNE Points (1 VNE = 1.000 VNĐ) với giá, sổ lệnh và lệnh khớp thời gian thực từ Binance: lệnh thị trường/giới hạn, đòn bẩy, TP/SL, thanh lý, thống kê hiệu suất và nhật ký CSV.');
+        $faqSsr = $isZh ? [
+            ['这个模拟交易所使用真钱吗？', '不使用。您用 VNE 积分（学习积分，约定 1 VNE = 1,000 越南盾）交易，不能充值或提现真钱。价格、订单簿和最新成交均为 Binance 真实数据。'],
+            ['VNE 价格如何计算？', 'VNE 价格 = Binance USDT 价格 × 美元兑越南盾汇率 ÷ 1,000。'],
+            ['在越南交易加密货币合法吗？', '自 2025 年 9 月 9 日起，第 05/2025/NQ-CP 号决议开展为期五年的加密资产市场试点：只有获财政部许可的机构才能提供服务。本模拟器仅供学习，不构成投资建议。'],
+        ] : ($isEn ? [
+            ['Does this simulator use real money?', 'No. You trade with VNE Points (learning points, 1 VNE = 1,000 VND by convention) and cannot deposit or withdraw real money. Prices, the order book and recent trades are real Binance data.'],
+            ['How is the VNE price calculated?', 'VNE price = Binance USDT price × USD/VND rate ÷ 1,000.'],
+            ['Is crypto trading legal in Vietnam?', 'Since 9 Sep 2025, Resolution 05/2025/NQ-CP has run a five-year pilot crypto-asset market: only providers licensed by the Ministry of Finance may offer services. This simulator is for learning only and is not investment advice.'],
+        ] : [
+            ['Sàn mô phỏng này có dùng tiền thật không?', 'Không. Bạn giao dịch bằng VNE Points (điểm học tập, quy ước 1 VNE = 1.000 VNĐ) và không thể nạp hay rút tiền thật. Giá, sổ lệnh và lệnh khớp gần đây là dữ liệu thật từ Binance.'],
+            ['Giá VNE được tính thế nào?', 'Giá VNE = giá USDT trên Binance × tỷ giá USD/VND ÷ 1.000.'],
+            ['Giao dịch crypto ở Việt Nam có hợp pháp không?', 'Từ 9/9/2025, Nghị quyết 05/2025/NQ-CP cho thí điểm thị trường tài sản mã hóa trong 5 năm: chỉ tổ chức được Bộ Tài chính cấp phép mới được cung cấp dịch vụ. Sàn mô phỏng này chỉ phục vụ học tập, không phải lời khuyên đầu tư.'],
+        ]);
+        $bodyHtml = '<section><h1>' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . '</h1><p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p>';
+        $faqEntities = [];
+        foreach ($faqSsr as [$q, $a]) {
+            $bodyHtml .= '<h2>' . htmlspecialchars($q, ENT_QUOTES, 'UTF-8') . '</h2><p>' . htmlspecialchars($a, ENT_QUOTES, 'UTF-8') . '</p>';
+            $faqEntities[] = ['@type' => 'Question', 'name' => $q, 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $a]];
+        }
+        $bodyHtml .= '</section>';
+        $schemas[] = [
+            '@context' => 'https://schema.org',
+            '@type' => 'WebApplication',
+            'name' => 'VNEconomics Crypto Exchange Simulator',
+            'applicationCategory' => 'EducationalApplication',
+            'operatingSystem' => 'Web',
+            'url' => $baseUrl . $localePrefix . '/mo-phong/san-crypto/',
+            'description' => $desc,
+        ];
+        $schemas[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faqEntities];
+    }
+    // 4c3. Sàn Chứng khoán Mô phỏng (/mo-phong/san-chung-khoan/)
+    elseif (count($segments) >= 2 && $segments[0] === 'mo-phong' && $segments[1] === 'san-chung-khoan') {
+        $title = $isZh
+            ? '股票模拟交易所：HOSE、HNX 真实行情、盘口、T+2 | VNEconomics'
+            : ($isEn
+                ? 'Stock Exchange Simulator: real HOSE & HNX prices, order book, T+2 | VNEconomics'
+                : 'Sàn Chứng khoán Mô phỏng: giá HOSE, HNX thật, sổ lệnh, T+2 | VNEconomics');
+        $desc = $isZh
+            ? '使用 VNE 积分（1 VNE = 1,000 越南盾）在 700 多只 HOSE、HNX 股票的真实行情和盘口上练习投资越南股市：LO、MP、ATO、ATC 订单，最小变动单位，零股，T+2 交收，0.15% 手续费与 0.1% 税，止盈止损。'
+            : ($isEn
+                ? 'Practise investing in Vietnamese stocks with VNE Points (1 VNE = 1,000 VND) on real prices and order books of 700+ HOSE and HNX tickers: LO, MP, ATO, ATC orders, tick sizes, odd lots, T+2 settlement, 0.15% fee and 0.1% tax, take-profit and stop-loss.'
+                : 'Luyện đầu tư chứng khoán Việt Nam bằng VNE Points (1 VNE = 1.000 VNĐ) trên giá và sổ lệnh thật của hơn 700 mã HOSE, HNX: lệnh LO, MP, ATO, ATC, bước giá, lô lẻ, thanh toán T+2, phí 0,15% và thuế 0,1%, lệnh chốt lời, cắt lỗ.');
+        $faqSsr = $isZh ? [
+            ['股票模拟交易所使用真钱吗？', '不使用。您用 VNE 积分交易（约定 1 VNE = 1,000 越南盾），以千越南盾计的行情价格即为 VNE 价格。价格和盘口为经 VPS 获取的 HOSE、HNX 真实数据。'],
+            ['为什么刚买的股票不能卖？', '越南市场实行 T+2 交收：T 日买入的股票在其后第二个交易日到账，13:00 起可卖出。'],
+            ['手续费和税如何计算？', '买入 0.15% 手续费；卖出 0.15% 手续费加卖出金额 0.1% 的个人所得税。'],
+            ['涨跌停幅度是多少？', 'HOSE ±7%，HNX ±10%，UPCoM ±15%，以参考价（前一日收盘价）为基准。'],
+        ] : ($isEn ? [
+            ['Does the stock simulator use real money?', 'No. You trade with VNE Points (1 VNE = 1,000 VND by convention), so a board price in thousand VND is also its VNE price. Prices and the order book are real HOSE and HNX data via VPS.'],
+            ['Why can I not sell the shares I just bought?', 'Vietnam settles on T+2: shares bought on day T arrive on the second trading day after and can be sold from 13:00.'],
+            ['How are fees and tax charged?', 'Buy: 0.15% fee. Sell: 0.15% fee plus 0.1% personal income tax on the sale value.'],
+            ['How wide is the daily price band?', '±7% on HOSE, ±10% on HNX and ±15% on UPCoM around the reference price (the previous close).'],
+        ] : [
+            ['Sàn chứng khoán mô phỏng có dùng tiền thật không?', 'Không. Bạn giao dịch bằng VNE Points (quy ước 1 VNE = 1.000 VNĐ), nên giá trên bảng (nghìn đồng) cũng chính là giá VNE. Giá và sổ lệnh là dữ liệu thật của HOSE, HNX lấy qua VPS.'],
+            ['Vì sao tôi chưa bán được cổ phiếu vừa mua?', 'Thị trường Việt Nam thanh toán T+2: cổ phiếu mua ngày T về tài khoản vào ngày giao dịch thứ hai sau đó và bán được từ 13:00.'],
+            ['Phí và thuế được tính ra sao?', 'Mua: phí 0,15%. Bán: phí 0,15% và thuế thu nhập cá nhân 0,1% trên giá trị bán.'],
+            ['Biên độ giá trần, sàn là bao nhiêu?', '±7% trên HOSE, ±10% trên HNX, ±15% trên UPCoM, tính từ giá tham chiếu (giá đóng cửa phiên trước).'],
+        ]);
+        $bodyHtml = '<section><h1>' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . '</h1><p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p>';
+        $stockBoard = function_exists('vneGetStockBoard') ? vneGetStockBoard(false) : [];
+        if (!empty($stockBoard['indices']) && is_array($stockBoard['indices'])) {
+            $bodyHtml .= '<ul>';
+            foreach (array_slice($stockBoard['indices'], 0, 4) as $ix) {
+                $bodyHtml .= '<li>' . htmlspecialchars((string)($ix['symbol'] ?? ''), ENT_QUOTES, 'UTF-8') . ': ' . number_format((float)($ix['value'] ?? 0), 2, '.', ',') . ' (' . sprintf('%+.2f', (float)($ix['pct'] ?? 0)) . '%)</li>';
+            }
+            $bodyHtml .= '</ul>';
+        }
+        $faqEntities = [];
+        foreach ($faqSsr as [$q, $a]) {
+            $bodyHtml .= '<h2>' . htmlspecialchars($q, ENT_QUOTES, 'UTF-8') . '</h2><p>' . htmlspecialchars($a, ENT_QUOTES, 'UTF-8') . '</p>';
+            $faqEntities[] = ['@type' => 'Question', 'name' => $q, 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $a]];
+        }
+        $bodyHtml .= '</section>';
+        $schemas[] = [
+            '@context' => 'https://schema.org',
+            '@type' => 'WebApplication',
+            'name' => 'VNEconomics Stock Exchange Simulator',
+            'applicationCategory' => 'EducationalApplication',
+            'operatingSystem' => 'Web',
+            'url' => $baseUrl . $localePrefix . '/mo-phong/san-chung-khoan/',
+            'description' => $desc,
+        ];
+        $schemas[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faqEntities];
+    }
+    // 4c4. Sàn Hàng hóa Mô phỏng (/mo-phong/san-hang-hoa/)
+    elseif (count($segments) >= 2 && $segments[0] === 'mo-phong' && $segments[1] === 'san-hang-hoa') {
+        $title = $isZh
+            ? '大宗商品模拟交易所：黄金、原油、咖啡、玉米真实期货价格 | VNEconomics'
+            : ($isEn
+                ? 'Commodity Exchange Simulator: real gold, oil, coffee and corn futures | VNEconomics'
+                : 'Sàn Hàng hóa Mô phỏng: giá vàng, dầu, cà phê, ngô thật | VNEconomics');
+        $desc = $isZh
+            ? '使用 VNE 积分在 CME、ICE 真实价格上练习交易 23 种商品期货（黄金、白银、布伦特、WTI、天然气、铜、咖啡、可可、玉米、大豆、小麦……）：越南时间交易时段、MXV 合约代码、最小变动价位、保证金、杠杆、止盈止损。'
+            : ($isEn
+                ? 'Practise trading 23 commodity futures (gold, silver, Brent, WTI, gas, copper, coffee, cocoa, corn, soybeans, wheat…) with VNE Points on real CME and ICE prices: Vietnam-time sessions, MXV contract codes, tick sizes, margin, leverage, take-profit and stop-loss.'
+                : 'Luyện giao dịch 23 hợp đồng tương lai hàng hóa (vàng, bạc, dầu Brent, WTI, khí, đồng, cà phê, ca cao, ngô, đậu tương, lúa mì…) bằng VNE Points trên giá thật CME, ICE: giờ giao dịch theo giờ Việt Nam, mã hợp đồng MXV, bước giá, ký quỹ, đòn bẩy, chốt lời, cắt lỗ.');
+        $faqSsr = $isZh ? [
+            ['大宗商品模拟交易所使用真钱吗？', '不使用。您用 VNE 积分（学习积分，约定 1 VNE = 1,000 越南盾）交易，不能充值或提现真钱。价格是国际交易所期货合约的真实价格。'],
+            ['价格来自哪里，有延迟吗？', '价格为 CME、NYMEX、COMEX、CBOT 和 ICE US 的近月合约，经 Yahoo Finance 获取，每分钟更新。这些交易所的免费数据比实时行情延迟约 10 分钟。'],
+            ['VNE 价格如何计算？', '一个单位（盎司、桶、蒲式耳、磅……）的 VNE 价格 = 美元价格 × 美元兑越南盾汇率 ÷ 1,000。以美分报价的咖啡、玉米、糖等先换算成美元。'],
+            ['在越南哪里交易商品期货？', '通过越南商品交易所（MXV，隶属工贸部）及其经纪会员。根据经第 51/2018/ND-CP 号议定修订的第 158/2006/ND-CP 号议定，MXV 与 CME、ICE 等国际交易所联通。'],
+        ] : ($isEn ? [
+            ['Does the commodity simulator use real money?', 'No. You trade with VNE Points (learning points, 1 VNE = 1,000 VND by convention) and cannot deposit or withdraw real money. Prices are real futures prices from international exchanges.'],
+            ['Where do prices come from, and are they delayed?', 'Prices are the front-month contracts on CME, NYMEX, COMEX, CBOT and ICE US, taken from Yahoo Finance and refreshed every minute. Free data from these exchanges runs about 10 minutes behind real time.'],
+            ['How is the VNE price calculated?', 'The VNE price of one unit (ounce, barrel, bushel, pound…) = USD price × USD/VND ÷ 1,000. Coffee, corn, sugar and other products quoted in US cents are converted to dollars first.'],
+            ['Where are commodity futures traded in Vietnam?', 'Through the Mercantile Exchange of Vietnam (MXV, under the Ministry of Industry and Trade) and its brokerage members. MXV is linked to CME, ICE and other exchanges under Decree 158/2006/ND-CP as amended by Decree 51/2018/ND-CP.'],
+        ] : [
+            ['Sàn hàng hóa mô phỏng có dùng tiền thật không?', 'Không. Bạn giao dịch bằng VNE Points (điểm học tập, quy ước 1 VNE = 1.000 VNĐ) và không thể nạp hay rút tiền thật. Giá là giá thật của hợp đồng tương lai trên các sàn quốc tế.'],
+            ['Giá lấy từ đâu, có trễ không?', 'Giá là hợp đồng tháng gần nhất trên CME, NYMEX, COMEX, CBOT và ICE US, lấy qua Yahoo Finance và cập nhật mỗi phút. Dữ liệu miễn phí của các sàn này trễ khoảng 10 phút so với thời gian thực.'],
+            ['Giá VNE được tính thế nào?', 'Giá VNE của một đơn vị hàng hóa (ounce, thùng, giạ, pound…) = giá USD × tỷ giá USD/VND ÷ 1.000. Giá cà phê, ngô, đường… niêm yết bằng cent Mỹ được đổi sang USD trước.'],
+            ['Ở Việt Nam giao dịch hàng hóa phái sinh ở đâu?', 'Qua Sở Giao dịch Hàng hóa Việt Nam (MXV, thuộc Bộ Công Thương) và các thành viên kinh doanh của MXV. MXV liên thông với CME, ICE và các sàn quốc tế khác, theo Nghị định 158/2006/NĐ-CP được sửa đổi bởi Nghị định 51/2018/NĐ-CP.'],
+        ]);
+        $bodyHtml = '<section><h1>' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . '</h1><p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p>';
+        $simQuotes = function_exists('vneGetCommodityQuotes') ? vneGetCommodityQuotes(false) : [];
+        if (!empty($simQuotes['items']) && is_array($simQuotes['items'])) {
+            $bodyHtml .= '<ul>';
+            foreach (array_slice($simQuotes['items'], 0, 23) as $it) {
+                $px = (float)($it['price'] ?? 0);
+                $prev = (float)($it['prevClose'] ?? 0);
+                $pct = $prev > 0 ? ($px - $prev) / $prev * 100 : 0;
+                $bodyHtml .= '<li>' . htmlspecialchars((string)($it['contract'] ?: $it['symbol']), ENT_QUOTES, 'UTF-8') . ': ' . number_format($px, $px < 10 ? 4 : 2, '.', ',') . ' ' . htmlspecialchars((string)($it['currency'] ?? 'USD'), ENT_QUOTES, 'UTF-8') . ' (' . sprintf('%+.2f', $pct) . '%)</li>';
+            }
+            $bodyHtml .= '</ul>';
+        }
+        $faqEntities = [];
+        foreach ($faqSsr as [$q, $a]) {
+            $bodyHtml .= '<h2>' . htmlspecialchars($q, ENT_QUOTES, 'UTF-8') . '</h2><p>' . htmlspecialchars($a, ENT_QUOTES, 'UTF-8') . '</p>';
+            $faqEntities[] = ['@type' => 'Question', 'name' => $q, 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $a]];
+        }
+        $bodyHtml .= '</section>';
+        $schemas[] = [
+            '@context' => 'https://schema.org',
+            '@type' => 'WebApplication',
+            'name' => 'VNEconomics Commodity Exchange Simulator',
+            'applicationCategory' => 'EducationalApplication',
+            'operatingSystem' => 'Web',
+            'url' => $baseUrl . $localePrefix . '/mo-phong/san-hang-hoa/',
+            'description' => $desc,
+        ];
+        $schemas[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faqEntities];
+    }
+    // 4c5. Sàn Ngoại hối Mô phỏng (/mo-phong/san-ngoai-hoi/)
+    elseif (count($segments) >= 2 && $segments[0] === 'mo-phong' && $segments[1] === 'san-ngoai-hoi') {
+        $title = $isZh
+            ? '外汇模拟交易所：欧元/美元、美元/日元、美元/越南盾真实汇率 | VNEconomics'
+            : ($isEn
+                ? 'Forex Exchange Simulator: real EUR/USD, USD/JPY, USD/VND rates | VNEconomics'
+                : 'Sàn Ngoại hối Mô phỏng: tỷ giá thật EUR/USD, USD/JPY, USD/VND | VNEconomics');
+        $desc = $isZh
+            ? '使用 VNE 积分在真实汇率上练习交易 21 个货币对（欧元/美元、英镑/美元、美元/日元、交叉盘、人民币、韩元、美元/越南盾、欧元/越南盾……）：买卖价、点差、点、手数、最高 30 倍杠杆、越南时间的悉尼–东京–伦敦–纽约时段、货币强弱及越南银行牌价。'
+            : ($isEn
+                ? 'Practise trading 21 currency pairs (EUR/USD, GBP/USD, USD/JPY, crosses, yuan, won, USD/VND, EUR/VND…) with VNE Points on real rates: bid/ask, spreads, pips, lots, leverage up to 30x, Sydney–Tokyo–London–New York sessions in Vietnam time, currency strength and Vietnamese bank quotes.'
+                : 'Luyện giao dịch 21 cặp tiền (EUR/USD, GBP/USD, USD/JPY, cặp chéo, nhân dân tệ, won, USD/VND, EUR/VND…) bằng VNE Points trên tỷ giá thật: bid/ask, spread, pip, lot, đòn bẩy đến 30x, phiên Sydney–Tokyo–London–New York theo giờ Việt Nam, sức mạnh tiền tệ, giá ngân hàng Việt Nam.');
+        $faqSsr = $isZh ? [
+            ['外汇模拟交易所使用真钱吗？', '不使用。您用 VNE 积分（学习积分，约定 1 VNE = 1,000 越南盾）交易，不能充值或提现真钱。汇率为国际银行间市场的真实汇率。在越南，个人不得通过在线外汇平台进行外汇保证金交易。'],
+            ['汇率来自哪里，多久更新一次？', '21 个货币对和美元指数来自 Yahoo Finance，VNEconomics 服务器每分钟更新。越南盾货币对还会显示越南外贸银行、BIDV、Techcombank 和 Eximbank 的真实买卖价以供比较。'],
+            ['什么是点（pip）和手（lot）？', '点是标准价格单位：大多数货币对为 0.0001，日元货币对为 0.01。标准手为 100,000 单位基础货币；欧元/美元 1 标准手每点价值 10 美元。'],
+            ['外汇市场什么时候开放？', '外汇市场在越南时间周一 05:00 至周六 05:00 连续 24 小时交易（美国夏令时期间为 04:00）。伦敦与纽约重叠时段流动性最高、点差最窄。'],
+        ] : ($isEn ? [
+            ['Does the forex simulator use real money?', 'No. You trade with VNE Points (learning points, 1 VNE = 1,000 VND by convention) and cannot deposit or withdraw real money. Rates are real international interbank rates. In Vietnam, individuals are not permitted to trade margin forex through online forex brokers.'],
+            ['Where do the rates come from and how often do they update?', 'The 21 pairs and the DXY index come from Yahoo Finance and are refreshed by the VNEconomics server every minute. For the dong pairs the page also shows real buy and sell rates from Vietcombank, BIDV, Techcombank and Eximbank.'],
+            ['What are pips and lots?', 'A pip is the standard price step: 0.0001 for most pairs, 0.01 for yen pairs. A standard lot is 100,000 units of the base currency; on EUR/USD one pip on one lot is worth 10 USD.'],
+            ['When is the forex market open?', 'The FX market runs 24 hours from 05:00 Monday to 05:00 Saturday Vietnam time (04:00 during US daylight saving). The London–New York overlap has the most liquidity and the tightest spreads.'],
+        ] : [
+            ['Sàn ngoại hối mô phỏng có dùng tiền thật không?', 'Không. Bạn giao dịch bằng VNE Points (điểm học tập, quy ước 1 VNE = 1.000 VNĐ) và không thể nạp hay rút tiền thật. Tỷ giá là tỷ giá thật trên thị trường liên ngân hàng quốc tế. Tại Việt Nam, cá nhân không được phép giao dịch ký quỹ ngoại hối qua các sàn forex trực tuyến.'],
+            ['Tỷ giá lấy từ đâu, bao lâu cập nhật một lần?', 'Tỷ giá 21 cặp tiền và chỉ số DXY lấy từ Yahoo Finance, máy chủ VNEconomics cập nhật mỗi phút. Với các cặp có VND, trang hiện thêm giá mua bán thật của Vietcombank, BIDV, Techcombank và Eximbank để so sánh.'],
+            ['Pip và lot là gì?', 'Pip là bước giá chuẩn: 0,0001 với hầu hết các cặp, 0,01 với cặp có yên Nhật. Lot chuẩn là 100.000 đơn vị đồng tiền cơ sở; với EUR/USD, mỗi pip của 1 lot chuẩn bằng 10 USD.'],
+            ['Thị trường ngoại hối mở cửa khi nào?', 'Thị trường ngoại hối mở 24 giờ từ 5:00 sáng thứ Hai đến 5:00 sáng thứ Bảy giờ Việt Nam (4:00 khi Mỹ áp dụng giờ mùa hè). Lúc London và New York cùng mở là thanh khoản cao nhất, spread hẹp nhất.'],
+        ]);
+        $bodyHtml = '<section><h1>' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . '</h1><p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p>';
+        $fxQuotes = function_exists('vneGetForexQuotes') ? vneGetForexQuotes(false) : [];
+        if (!empty($fxQuotes['items']) && is_array($fxQuotes['items'])) {
+            $bodyHtml .= '<ul>';
+            foreach ($fxQuotes['items'] as $it) {
+                $id = (string)($it['id'] ?? '');
+                $px = (float)($it['price'] ?? 0);
+                $prev = (float)($it['prevClose'] ?? 0);
+                $pct = $prev > 0 ? ($px - $prev) / $prev * 100 : 0;
+                $label = $id === 'DXY' ? 'DXY' : (strlen($id) === 9 ? substr($id, 3, 3) . '/' . substr($id, 6, 3) : $id);
+                $bodyHtml .= '<li>' . htmlspecialchars($label, ENT_QUOTES, 'UTF-8') . ': ' . number_format($px, $px >= 1000 ? 0 : ($px >= 100 ? 2 : ($px >= 10 ? 3 : 5)), '.', ',') . ' (' . sprintf('%+.2f', $pct) . '%)</li>';
+            }
+            $bodyHtml .= '</ul>';
+        }
+        $faqEntities = [];
+        foreach ($faqSsr as [$q, $a]) {
+            $bodyHtml .= '<h2>' . htmlspecialchars($q, ENT_QUOTES, 'UTF-8') . '</h2><p>' . htmlspecialchars($a, ENT_QUOTES, 'UTF-8') . '</p>';
+            $faqEntities[] = ['@type' => 'Question', 'name' => $q, 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $a]];
+        }
+        $bodyHtml .= '</section>';
+        $schemas[] = [
+            '@context' => 'https://schema.org',
+            '@type' => 'WebApplication',
+            'name' => 'VNEconomics Forex Exchange Simulator',
+            'applicationCategory' => 'EducationalApplication',
+            'operatingSystem' => 'Web',
+            'url' => $baseUrl . $localePrefix . '/mo-phong/san-ngoai-hoi/',
+            'description' => $desc,
+        ];
+        $schemas[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faqEntities];
+    }
+    // 4c6. Sàn Tín chỉ Carbon Mô phỏng (/mo-phong/san-tin-chi-carbon/)
+    elseif (count($segments) >= 2 && $segments[0] === 'mo-phong' && $segments[1] === 'san-tin-chi-carbon') {
+        $title = $isZh
+            ? '碳信用模拟交易所：越南 VN2025、欧盟 EUA 实时碳价、CBAM 计算器 | VNEconomics'
+            : ($isEn
+                ? 'Carbon Credit Exchange Simulator: Vietnam VN2025, live EU ETS price, CBAM calculator | VNEconomics'
+                : 'Sàn Tín chỉ Carbon Mô phỏng: hạn ngạch VN2025, giá EU ETS thật, máy tính CBAM | VNEconomics');
+        $desc = $isZh
+            ? '用 VNE 积分练习碳交易：越南河内证券交易所 VN2025 配额、欧盟 EUA 实时价、英国、加州、中国碳价及自愿市场信用（ARR、REDD+、CORSIA、生物炭）；模拟越南火电、钢铁、水泥企业配额履约，计算出口欧盟的 CBAM 成本，并练习注销碳信用。'
+            : ($isEn
+                ? 'Practise carbon trading with VNE Points: Vietnam’s VN2025 allowance on HNX, the live EU allowance price, UK, California and China carbon prices and voluntary credits (ARR, REDD+, CORSIA, biochar); simulate quota compliance for a Vietnamese power, steel or cement plant, estimate CBAM costs on EU exports and practise retiring credits.'
+                : 'Luyện giao dịch carbon bằng VNE Points: hạn ngạch VN2025 trên sàn HNX, giá hạn ngạch châu Âu (EUA) thật, giá carbon Anh, California, Trung Quốc và tín chỉ tự nguyện (ARR, REDD+, CORSIA, biochar); mô phỏng nhà máy nhiệt điện, thép, xi măng tuân thủ hạn ngạch, tính chi phí CBAM khi xuất khẩu sang EU và thực hành khử tín chỉ.');
+        $faqSsr = $isZh ? [
+            ['碳信用模拟交易所使用真钱吗？', '不使用。您使用 VNE 积分（学习积分，约定 1 VNE = 1,000 越南盾）交易，不能充值或提现。欧盟碳价为每分钟更新的实时价格；其他价格为已公布的真实价格，并注明日期和来源。'],
+            ['越南已有碳交易平台吗？', '有。试点碳交易平台于 2026 年 6 月 29 日在河内证券交易所（HNX）启动，由越南证券存管结算公司负责存管和结算。110 家火电、钢铁和水泥设施获得 2025–2026 年逾 5.11 亿吨配额。首场交易 VN2025 约 1,200 吨，收盘价 130,000 越南盾/吨。'],
+            ['配额与碳信用有何不同？', '配额是政府在总量上限下发放的排放权，不足时必须购买。碳信用证明某项目减少或清除了 1 吨二氧化碳当量；在越南，设施可用合格信用抵消最多 30% 的配额。'],
+            ['CBAM 对越南出口企业有何影响？', '自 2026 年起，出口欧盟的钢铁、水泥、铝和化肥须按隐含排放承担 CBAM 证书成本。2026 年仅 2.5% 的排放需购买证书，2034 年逐步升至 100%。在越南实际支付的碳价可以扣除。'],
+        ] : ($isEn ? [
+            ['Does the carbon exchange simulator use real money?', 'No. You trade with VNE Points (learning points, 1 VNE = VND 1,000 by convention) and cannot deposit or withdraw money. The EU ETS price is live, refreshed every minute; the other prices are real published prices shown with their date and source.'],
+            ['Does Vietnam have a carbon exchange?', 'Yes. The pilot carbon exchange opened on 29 June 2026 at the Hanoi Stock Exchange (HNX), with VSDC handling custody and settlement. 110 power, steel and cement facilities received over 511 million tonnes of quota for 2025–2026. The first session traded about 1,200 t of VN2025, closing at VND 130,000 per tonne.'],
+            ['How do allowances differ from carbon credits?', 'An allowance is a government-issued right to emit under a cap; if you are short you must buy. A credit certifies that a project reduced or removed one tonne of CO2e; in Vietnam facilities may use eligible credits for up to 30% of their quota.'],
+            ['How does CBAM affect Vietnamese exporters?', 'From 2026, steel, cement, aluminium and fertiliser exported to the EU carry a CBAM certificate cost based on embedded emissions. In 2026 only 2.5% of those emissions need certificates, rising to 100% in 2034. Carbon prices actually paid in Vietnam are deducted.'],
+        ] : [
+            ['Sàn tín chỉ carbon mô phỏng có dùng tiền thật không?', 'Không. Bạn giao dịch bằng VNE Points (điểm học tập, quy ước 1 VNE = 1.000 đồng), không nạp hay rút được tiền thật. Giá EU ETS là giá thật cập nhật mỗi phút; các giá khác là giá thật đã công bố, có ghi ngày và nguồn.'],
+            ['Việt Nam đã có sàn giao dịch carbon chưa?', 'Có. Sàn giao dịch carbon thí điểm khai trương ngày 29/06/2026 tại Sở Giao dịch Chứng khoán Hà Nội (HNX), VSDC lưu ký và thanh toán. 110 cơ sở nhiệt điện, thép, xi măng được phân bổ hơn 511 triệu tấn hạn ngạch cho 2025–2026. Phiên đầu khớp khoảng 1.200 tấn mã VN2025, đóng cửa 130.000 đồng/tấn.'],
+            ['Hạn ngạch và tín chỉ carbon khác nhau thế nào?', 'Hạn ngạch là quyền phát thải do Nhà nước cấp trong hệ thống có trần; thiếu thì phải mua. Tín chỉ là chứng nhận một dự án đã giảm hoặc hấp thụ 1 tấn CO2e; ở Việt Nam cơ sở được dùng tín chỉ đủ điều kiện để bù trừ tối đa 30% hạn ngạch.'],
+            ['CBAM ảnh hưởng gì tới doanh nghiệp xuất khẩu Việt Nam?', 'Từ 2026, thép, xi măng, nhôm, phân bón xuất sang EU phải chịu chi phí chứng chỉ CBAM theo lượng phát thải ẩn. Năm 2026 chỉ 2,5% phát thải phải mua chứng chỉ, tăng dần tới 100% năm 2034. Giá carbon đã thực trả ở Việt Nam được trừ.'],
+        ]);
+        $bodyHtml = '<section><h1>' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . '</h1><p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p><ul>';
+        $co2 = function_exists('vneGetCarbonQuotes') ? vneGetCarbonQuotes(false) : [];
+        foreach (($co2['items'] ?? []) as $it) {
+            $id = (string)($it['id'] ?? '');
+            if (!in_array($id, ['EUA', 'KCCA', 'KRBN'], true)) continue;
+            $px = (float)($it['price'] ?? 0);
+            $prev = (float)($it['prevClose'] ?? 0);
+            $pct = $prev > 0 ? ($px - $prev) / $prev * 100 : 0;
+            $label = $id === 'EUA' ? 'EU ETS (EUA, EUR/t)' : ($id === 'KCCA' ? 'KCCA ETF (USD)' : 'KRBN ETF (USD)');
+            $bodyHtml .= '<li>' . htmlspecialchars($label, ENT_QUOTES, 'UTF-8') . ': ' . number_format($px, 2, '.', ',') . ' (' . sprintf('%+.2f', $pct) . '%)</li>';
+        }
+        $refs = [
+            ['VN2025 (HNX, 29/06/2026)', '130,000 VND/t'],
+            ['UK ETS (11/2026)', '£63.52/t'],
+            ['California CCA (18/11/2026)', '$32.88/t'],
+            ['China CEA (11/2026)', '¥91.33/t'],
+            ['CBAM Q3/2026', '€82.32/t'],
+            ['CORSIA (18/11/2026)', '$13.00/t'],
+        ];
+        foreach ($refs as [$k, $v]) {
+            $bodyHtml .= '<li>' . htmlspecialchars($k . ': ' . $v, ENT_QUOTES, 'UTF-8') . '</li>';
+        }
+        $bodyHtml .= '</ul>';
+        $faqEntities = [];
+        foreach ($faqSsr as [$q, $a]) {
+            $bodyHtml .= '<h2>' . htmlspecialchars($q, ENT_QUOTES, 'UTF-8') . '</h2><p>' . htmlspecialchars($a, ENT_QUOTES, 'UTF-8') . '</p>';
+            $faqEntities[] = ['@type' => 'Question', 'name' => $q, 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $a]];
+        }
+        $bodyHtml .= '</section>';
+        $schemas[] = [
+            '@context' => 'https://schema.org',
+            '@type' => 'WebApplication',
+            'name' => 'VNEconomics Carbon Credit Exchange Simulator',
+            'applicationCategory' => 'EducationalApplication',
+            'operatingSystem' => 'Web',
+            'url' => $baseUrl . $localePrefix . '/mo-phong/san-tin-chi-carbon/',
+            'description' => $desc,
+        ];
+        $schemas[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faqEntities];
+    }
+    // 4d. Phòng Thí nghiệm DeFi (/mo-phong/defi-lab/)
+    elseif (count($segments) >= 2 && $segments[0] === 'mo-phong' && $segments[1] === 'defi-lab') {
+        $title = 'Phòng Thí nghiệm DeFi Định lượng & On-chain Testnet | VNEconomics';
+        $desc = 'Mô phỏng AMM DEX (Uniswap v2/v3), Tổn thất Tạm thời (IL), Lãi suất Đường gấp khúc & Thanh lý Lending, Staking Kép (Sandbox + Testnet), MEV Sandwich và Flash Loan trên dữ liệu thực.';
+        $bodyHtml = '<section><h1>' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . '</h1><p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p></section>';
+        $schemas[] = [
+            '@context' => 'https://schema.org',
+            '@type' => 'WebApplication',
+            'name' => 'VNEconomics DeFi Protocol & Quantitative Lab',
+            'applicationCategory' => 'EducationalApplication',
+            'operatingSystem' => 'Web',
+            'url' => $baseUrl . '/mo-phong/defi-lab/',
+            'description' => $desc,
+        ];
+    }
+    // 4e. Phòng Thí nghiệm Kinh tế lượng Digital Marketing (/mo-phong/marketing-sim/)
+    elseif (count($segments) >= 2 && $segments[0] === 'mo-phong' && $segments[1] === 'marketing-sim') {
+        $title = 'Phòng Thí nghiệm Kinh tế lượng Digital Marketing & Đấu trường CMO | VNEconomics';
+        $desc = 'Mô phỏng đường cong bão hòa Hill & Adstock MMM trên 6 kênh, bẫy lợi nhuận ROAS vs. POAS, Cohort LTV:CAC, Kiểm định A/B thống kê, Phân bổ Shapley và 6 cú sốc thị trường Việt Nam.';
+        $bodyHtml = '<section><h1>' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . '</h1><p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p></section>';
+        $schemas[] = [
+            '@context' => 'https://schema.org',
+            '@type' => 'WebApplication',
+            'name' => 'VNEconomics Digital Marketing Econometrics & CMO Arena',
+            'applicationCategory' => 'EducationalApplication',
+            'operatingSystem' => 'Web',
+            'url' => $baseUrl . '/mo-phong/marketing-sim/',
+            'description' => $desc,
+        ];
+    }
+    // 4f. Phòng Thí nghiệm AI, Học máy Kinh tế & Pipeline Dữ liệu lớn (/mo-phong/ai-data-lab/)
+    elseif (count($segments) >= 2 && $segments[0] === 'mo-phong' && $segments[1] === 'ai-data-lab') {
+        $title = 'Phòng Thí nghiệm AI, Học máy Kinh tế & Pipeline Dữ liệu lớn | VNEconomics';
+        $desc = 'Mô phỏng Quy luật Mở rộng dữ liệu sạch (Scaling Laws), bẫy rò rỉ dữ liệu, ROC/AUC tối ưu ngưỡng lợi nhuận, ghép SKILL.md + RAG Tokenomics và kiểm định trôi dạt PSI.';
+        $bodyHtml = '<section><h1>' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . '</h1><p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p></section>';
+        $schemas[] = [
+            '@context' => 'https://schema.org',
+            '@type' => 'WebApplication',
+            'name' => 'VNEconomics AI, Econometric ML & Agentic Data Pipeline Lab',
+            'applicationCategory' => 'EducationalApplication',
+            'operatingSystem' => 'Web',
+            'url' => $baseUrl . '/mo-phong/ai-data-lab/',
+            'description' => $desc,
+        ];
+    }
+    // 4g. Hội đồng Phản biện Khoa học, Tâm trắc học & Liêm chính Q1 (/mo-phong/hoi-dong-khoa-hoc/)
+    elseif (count($segments) >= 2 && $segments[0] === 'mo-phong' && $segments[1] === 'hoi-dong-khoa-hoc') {
+        $title = 'Hội đồng Phản biện Khoa học, Tâm trắc học & Liêm chính Q1 | VNEconomics';
+        $desc = 'Thẩm định Research Gap trước bẫy Desk-Reject, mô phỏng Lực thống kê (1-Beta), CR/AVE/HTMT, kiểm toán trích dẫn APA 7 + Crossref DOI thật và đấu trường bình duyệt 4 vòng chuẩn Q1.';
+        $bodyHtml = '<section><h1>' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . '</h1><p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p></section>';
+        $schemas[] = [
+            '@context' => 'https://schema.org',
+            '@type' => 'WebApplication',
+            'name' => 'VNEconomics Academic Peer-Review Council & Research Integrity Lab',
+            'applicationCategory' => 'EducationalApplication',
+            'operatingSystem' => 'Web',
+            'url' => $baseUrl . '/mo-phong/hoi-dong-khoa-hoc/',
+            'description' => $desc,
+        ];
+    }
+    // 4g2. Mô phỏng Blockchain cho sinh viên (/mo-phong/blockchain/)
+    elseif (count($segments) >= 2 && $segments[0] === 'mo-phong' && $segments[1] === 'blockchain') {
+        $title = 'Mô phỏng Blockchain trực quan cho sinh viên: Hash, Khối, Đào, Chữ ký số | VNEconomics';
+        $desc = '7 bài thực hành trên trình duyệt giúp sinh viên hiểu blockchain vận hành thế nào: hàm băm SHA-256, khối và đào Proof of Work, chuỗi khối chống sửa, mạng phân tán, giao dịch, coinbase và chữ ký số.';
+        $bodyHtml = '<section><h1>' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . '</h1><p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p></section>';
+        $schemas[] = [
+            '@context' => 'https://schema.org',
+            '@type' => 'WebApplication',
+            'name' => 'VNEconomics Blockchain Simulator for Students',
+            'applicationCategory' => 'EducationalApplication',
+            'operatingSystem' => 'Web',
+            'url' => $baseUrl . '/mo-phong/blockchain/',
+            'description' => $desc,
+        ];
+    }
+    // 4g3. Trang Dự báo (/du-bao/): xác suất Polymarket + đường lãi suất Fed Kalshi cho bot (chỉ đọc cache)
+    elseif (count($segments) === 1 && $segments[0] === 'du-bao') {
+        $todayVn = (new DateTimeImmutable('now', new DateTimeZone('Asia/Ho_Chi_Minh')))->format('d/m/Y');
+        $pl = vneGetPredictionsLive(false);
+        [$sepT, $sepD] = $isEn || $isZh ? [',', '.'] : ['.', ','];
+        $escP = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
+        $L = static fn(string $vi, string $en, string $zh): string => $isZh ? $zh : ($isEn ? $en : $vi);
+        $pct = static fn($p): string => $p === null ? '—' : ((float)$p > 0 && (float)$p < 0.01 ? '<1%' : number_format((float)$p * 100, 0, $sepD, $sepT) . '%');
+        $h1 = $L('Dự báo kinh tế hôm nay ' . $todayVn . ': thị trường đang đặt cược điều gì?', 'Economic forecasts today ' . $todayVn . ': what are markets betting on?', '今日经济预测 ' . $todayVn . '：市场正在押注什么？');
+        $title = $L('Dự báo kinh tế: xác suất Fed, GDP, Bitcoin, vàng từ thị trường dự báo | VNEconomics', 'Economic forecasts: Fed, GDP, Bitcoin and gold odds from prediction markets | VNEconomics', '经济预测：来自预测市场的美联储、GDP、比特币与黄金概率 | VNEconomics');
+        $fed0 = $pl['fedPath'][0] ?? null;
+        $desc = $L(
+            'Xác suất thật từ Polymarket và Kalshi cho Fed, lạm phát, Bitcoin, vàng' . ($fed0 ? '; trần lãi suất Fed kỳ vọng sau cuộc họp ' . $fed0['date'] . ' là ' . number_format((float)$fed0['expectedUpper'], 2, $sepD, $sepT) . '%' : '') . '; dự báo GDP Việt Nam của WB (9,2%), ADB (9,0%), IMF; kèo mô phỏng GDP, CPI, VN-Index, vàng SJC, tỷ giá bằng token testnet 0 đồng.',
+            'Real odds from Polymarket and Kalshi on the Fed, inflation, Bitcoin and gold' . ($fed0 ? '; expected Fed upper bound after the ' . $fed0['date'] . ' meeting: ' . number_format((float)$fed0['expectedUpper'], 2) . '%' : '') . '; World Bank (9.2%), ADB (9.0%) and IMF forecasts for Vietnam; simulated markets on GDP, CPI, VN-Index, SJC gold and USD/VND with free testnet tokens.',
+            '来自 Polymarket 和 Kalshi 的美联储、通胀、比特币、黄金真实概率' . ($fed0 ? '；' . $fed0['date'] . ' 会议后美联储利率上限预期为 ' . number_format((float)$fed0['expectedUpper'], 2) . '%' : '') . '；世界银行 (9.2%)、亚开行 (9.0%)、IMF 对越南 GDP 的预测；用免费测试网代币交易的 GDP、CPI、VN 指数、SJC 金价、汇率模拟市场。'
+        );
+        $rowsW = '';
+        foreach (array_slice(is_array($pl['world'] ?? null) ? $pl['world'] : [], 0, 20) as $ev) {
+            $o = $ev['outcomes'][0] ?? null;
+            if (!$o) continue;
+            $label = $ev['kind'] === 'binary' ? $L('Có', 'Yes', '是') : (string)$o['label'];
+            $rowsW .= '<tr><td><a href="' . $escP($ev['url']) . '" rel="nofollow noopener">' . $escP($ev['title']) . '</a></td><td>' . $escP($label) . '</td><td>' . $pct($o['prob']) . '</td><td>$' . number_format((float)$ev['volume'] / 1e6, 1, $sepD, $sepT) . 'M</td><td>' . $escP($ev['endDate']) . '</td></tr>';
+        }
+        $rowsF = '';
+        foreach ((is_array($pl['fedPath'] ?? null) ? $pl['fedPath'] : []) as $m) {
+            $dist = [];
+            foreach ($m['distribution'] as $d) $dist[] = number_format((float)$d['upper'], 2, $sepD, $sepT) . '%: ' . $pct($d['prob']);
+            $rowsF .= '<tr><td>' . $escP($m['date']) . '</td><td>' . number_format((float)$m['expectedUpper'], 2, $sepD, $sepT) . '%</td><td>' . $escP(implode(' · ', $dist)) . '</td></tr>';
+        }
+        $bodyHtml = '<section><h1>' . $escP($h1) . '</h1><p>' . $escP($desc) . '</p>'
+            . ($rowsW !== '' ? '<table><caption>' . $escP($L('Thị trường dự báo thế giới (Polymarket): kinh tế, crypto, hàng hóa, công nghệ', 'World prediction markets (Polymarket): economy, crypto, commodities, tech', '全球预测市场 (Polymarket)：经济、加密、商品、科技')) . '</caption><thead><tr><th>' . $escP($L('Sự kiện', 'Event', '事件')) . '</th><th>' . $escP($L('Kịch bản dẫn đầu', 'Leading outcome', '领先结果')) . '</th><th>' . $escP($L('Xác suất', 'Probability', '概率')) . '</th><th>' . $escP($L('Khối lượng', 'Volume', '交易量')) . '</th><th>' . $escP($L('Chốt', 'Ends', '截止')) . '</th></tr></thead><tbody>' . $rowsW . '</tbody></table>' : '')
+            . ($rowsF !== '' ? '<table><caption>' . $escP($L('Trần lãi suất Fed kỳ vọng theo Kalshi', 'Expected Fed upper bound (Kalshi)', '美联储利率上限预期 (Kalshi)')) . '</caption><thead><tr><th>' . $escP($L('Cuộc họp', 'Meeting', '会议')) . '</th><th>' . $escP($L('Kỳ vọng', 'Expected', '预期')) . '</th><th>' . $escP($L('Phân phối', 'Distribution', '分布')) . '</th></tr></thead><tbody>' . $rowsF . '</tbody></table>' : '')
+            . '<p>' . $escP($L('Nguồn: Polymarket, Kalshi, Cục Thống kê, World Bank, ADB, IMF. Kèo trên VNEconomics dùng token testnet, không có giá trị tiền thật.', 'Sources: Polymarket, Kalshi, GSO, World Bank, ADB, IMF. Markets on VNEconomics use testnet tokens with no cash value.', '来源：Polymarket、Kalshi、越南统计局、世界银行、亚开行、IMF。VNEconomics 上的市场使用无现金价值的测试网代币。')) . '</p>'
+            . '<p><a href="' . $escP($baseUrl . $localePrefix . '/thi-truong/') . '">' . $escP($L('← Tổng quan thị trường', '← Market overview', '← 市场全景')) . '</a></p></section>';
+        $schemas[] = [
+            '@context' => 'https://schema.org',
+            '@type' => 'Dataset',
+            'name' => $h1,
+            'description' => $desc,
+            'creator' => ['@type' => 'Organization', 'name' => 'VNEconomics'],
+            'url' => $canonical,
+            'isAccessibleForFree' => true,
+            'temporalCoverage' => $todayVn,
+        ];
+    }
+    // 4h. Trung tâm Dữ liệu Thị trường (/thi-truong/) & 7 Chuyên trang Dữ liệu Con
+    elseif (in_array($baseCleanPath, [
+        '/thi-truong/',
+        '/gia-vang/',
+        '/gia-crypto/',
+        '/ty-gia-ngoai-te/',
+        '/gia-chung-khoan/',
+        '/lai-suat-ngan-hang/',
+        '/lai-suat-vay-ngan-hang/',
+        '/thi-truong/vi-mo-hang-hoa/',
+        '/thi-truong/defi-onchain/',
+    ], true)) {
+        $marketSubpages = [
+            '/gia-vang/' => [
+                'name' => 'Giá vàng hôm nay',
+                'desc' => 'Giá vàng SJC, nhẫn 9999, PNJ từ nguồn chính thức, biểu đồ 7 ngày đến 1 năm so với vàng thế giới quy đổi, máy tính hòa vốn mua vàng.',
+            ],
+            '/gia-crypto/' => [
+                'name' => 'Giá Bitcoin & tiền mã hóa hôm nay',
+                'desc' => 'Giá Bitcoin, Ethereum và 100 đồng lớn nhất cập nhật từng giây, quy đổi ra tiền đồng, giá USDT P2P, biểu đồ 24 giờ đến 1 năm, bản đồ nhiệt và chỉ số Sợ hãi & Tham lam.',
+            ],
+            '/ty-gia-ngoai-te/' => [
+                'name' => 'Tỷ giá ngoại tệ hôm nay',
+                'desc' => 'Tỷ giá USD, Euro, Yên và hơn 20 ngoại tệ tại Vietcombank, BIDV, Techcombank, Eximbank; tìm nơi mua bán được giá nhất, biểu đồ 7 ngày đến 1 năm và máy tính quy đổi.',
+            ],
+            '/gia-chung-khoan/' => [
+                'name' => 'Giá chứng khoán hôm nay',
+                'desc' => 'VN-Index, VN30, HNX, UPCoM trực tiếp; bảng giá toàn bộ cổ phiếu HOSE và HNX, top tăng giảm, khối ngoại mua bán, bản đồ nhiệt theo ngành, biểu đồ 1 ngày đến 5 năm và máy tính lãi lỗ sau phí.',
+            ],
+            '/lai-suat-ngan-hang/' => [
+                'name' => 'Lãi suất ngân hàng hôm nay',
+                'desc' => 'So sánh lãi suất tiết kiệm hơn 30 ngân hàng kỳ hạn 1 đến 36 tháng tại quầy và online, xếp hạng theo kỳ hạn, máy tính tiền lãi, lãi suất điều hành và liên ngân hàng của NHNN, mô phỏng vay mua nhà.',
+            ],
+            '/thi-truong/vi-mo-hang-hoa/' => [
+                'name' => 'Giá hàng hóa & vĩ mô Việt Nam hôm nay',
+                'desc' => 'Giá dầu Brent, WTI, vàng, đồng, cà phê, gạo và 20 hàng hóa thế giới quy đổi tiền đồng, giá xăng dầu Petrolimex, GDP, CPI, xuất khẩu, FDI mới nhất, dự báo IMF và so sánh ASEAN.',
+            ],
+            '/thi-truong/defi-onchain/' => [
+                'name' => 'DeFi & On-chain hôm nay',
+                'desc' => 'Tổng giá trị khóa (TVL) DeFi toàn cầu, xếp hạng 60 blockchain và 150 giao thức, khối lượng DEX, phí giao thức, cung stablecoin, lợi suất DeFi so với lãi tiết kiệm, phí gas Ethereum và phí Bitcoin.',
+            ],
+        ];
+
+        if ($baseCleanPath === '/thi-truong/') {
+            // Trang Tổng quan: bảng điện 8 thị trường cho bot (chỉ đọc cache, không gọi mạng khi SSR)
+            $todayVn = (new DateTimeImmutable('now', new DateTimeZone('Asia/Ho_Chi_Minh')))->format('d/m/Y');
+            [$sepT, $sepD] = $isEn || $isZh ? [',', '.'] : ['.', ','];
+            $escO = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
+            $fmtO = static fn($v, int $d = 0): string => number_format((float)$v, $d, $sepD, $sepT);
+            $pctO = static fn($v): string => $v === null ? '' : (((float)$v > 0 ? '+' : ((float)$v < 0 ? '−' : '')) . number_format(abs((float)$v), 2, $sepD, $sepT) . '%');
+            $L = static fn(string $vi, string $en, string $zh): string => $isZh ? $zh : ($isEn ? $en : $vi);
+            $ovRows = [];
+            $ovVni = null;
+            $ovSjc = null;
+            $ovBtc = null;
+            $ovUsd = null;
+            $ovBest12 = 0.0;
+            try {
+                $sb = vneGetStockBoard(false);
+                foreach ((is_array($sb['indices'] ?? null) ? $sb['indices'] : []) as $si) {
+                    if (($si['symbol'] ?? '') === 'VNINDEX' && (float)($si['value'] ?? 0) > 0) $ovVni = $si;
+                }
+                if ($ovVni) $ovRows[] = ['VN-Index', $fmtO($ovVni['value'], 2) . ' ' . $L('điểm', 'pts', '点'), $pctO($ovVni['pct'] ?? null), '/gia-chung-khoan/'];
+                $domestic = vneGetDomesticGoldBrands(false);
+                $ovSjc = vneFindGoldItem(is_array($domestic['brands'] ?? null) ? $domestic['brands'] : [], 'sjc', 'bar');
+                if ($ovSjc) $ovRows[] = [$L('Vàng miếng SJC (mua / bán)', 'SJC gold bar (buy / sell)', 'SJC 金条（买入/卖出）'), $fmtO($ovSjc['buyVnd'] / 1e6, 1) . ' / ' . $fmtO($ovSjc['sellVnd'] / 1e6, 1) . ' ' . $L('triệu đồng/lượng', 'million VND/tael', '百万越南盾/两'), '', '/gia-vang/'];
+                $cmk = vneGetCryptoMarkets(false);
+                foreach ((is_array($cmk['coins'] ?? null) ? $cmk['coins'] : []) as $cc) {
+                    if (($cc['id'] ?? '') === 'bitcoin') $ovBtc = $cc;
+                }
+                if ($ovBtc && (float)($ovBtc['price'] ?? 0) > 0) $ovRows[] = ['Bitcoin', '$' . $fmtO($ovBtc['price'], 0), $pctO($ovBtc['ch24h'] ?? null), '/gia-crypto/'];
+                $fxO = vneGetFxBanks(false);
+                foreach ((is_array($fxO['banks'] ?? null) ? $fxO['banks'] : []) as $fb) {
+                    if (($fb['id'] ?? '') === 'vcb' && !empty($fb['rates']['USD']['sell'])) $ovUsd = $fb['rates']['USD'];
+                }
+                if ($ovUsd) $ovRows[] = [$L('USD Vietcombank (mua / bán)', 'USD at Vietcombank (buy / sell)', 'Vietcombank 美元（买入/卖出）'), $fmtO($ovUsd['buyTransfer'] ?? 0) . ' / ' . $fmtO($ovUsd['sell']) . ' ' . $L('đồng', 'VND', '越南盾'), '', '/ty-gia-ngoai-te/'];
+                $rfO = vneGetBankRatesFeed(false);
+                $ovBestBank = '';
+                foreach ((is_array($rfO['banks'] ?? null) ? $rfO['banks'] : []) as $rb) {
+                    $v = max((float)($rb['m12'] ?? 0), (float)($rb['online']['m12'] ?? 0));
+                    if ($v > $ovBest12) { $ovBest12 = $v; $ovBestBank = (string)($rb['bank'] ?? ''); }
+                }
+                if ($ovBest12 > 0) $ovRows[] = [$L('Lãi tiết kiệm 12 tháng cao nhất', 'Best 12-month deposit rate', '12 个月存款最高利率'), $fmtO($ovBest12, 2) . '%' . ($ovBestBank !== '' ? ' (' . $ovBestBank . ')' : ''), '', '/lai-suat-ngan-hang/'];
+                $cmO = vneGetCommodities(false);
+                foreach ((is_array($cmO['items'] ?? null) ? $cmO['items'] : []) as $ci) {
+                    if (($ci['symbol'] ?? '') === 'GC=F') $ovRows[] = [$L('Vàng thế giới', 'World gold', '国际黄金'), '$' . $fmtO($ci['price'], 1) . $L('/ounce', '/oz', '/盎司'), $pctO($ci['ch1d'] ?? null), '/thi-truong/vi-mo-hang-hoa/'];
+                    if (($ci['symbol'] ?? '') === 'BZ=F') $ovRows[] = [$L('Dầu Brent', 'Brent crude', '布伦特原油'), '$' . $fmtO($ci['price'], 2) . $L('/thùng', '/bbl', '/桶'), $pctO($ci['ch1d'] ?? null), '/thi-truong/vi-mo-hang-hoa/'];
+                }
+                $fuO = vneGetFuelPrices(false);
+                foreach ((is_array($fuO['items'] ?? null) ? $fuO['items'] : []) as $fi) {
+                    if (preg_match('/95-V/i', (string)($fi['name'] ?? '')) && (float)($fi['zone1'] ?? 0) > 0) {
+                        $ovRows[] = [$L('Xăng RON 95-V', 'RON 95-V petrol', 'RON 95-V 汽油'), $fmtO($fi['zone1']) . ' ' . $L('đồng/lít', 'VND/litre', '越南盾/升'), '', '/thi-truong/vi-mo-hang-hoa/'];
+                        break;
+                    }
+                }
+                $dOv = vneGetDefiOverview(false);
+                if ((float)($dOv['totalTvl'] ?? 0) > 0) $ovRows[] = [$L('Tổng giá trị khóa DeFi', 'DeFi total value locked', 'DeFi 总锁仓量'), '$' . $fmtO($dOv['totalTvl'] / 1e9, 1) . 'B', $pctO($dOv['ch1d'] ?? null), '/thi-truong/defi-onchain/'];
+            } catch (Throwable $e) {
+                // Bot vẫn nhận phần mô tả và danh sách chuyên trang khi cache lỗi
+            }
+            $h1 = $L('Thị trường hôm nay ', 'Markets Today ', '今日市场 ') . $todayVn;
+            $title = $h1 . $L(': VN-Index, giá vàng, Bitcoin, tỷ giá, lãi suất | VNEconomics', ': VN-Index, gold, Bitcoin, FX, deposit rates | VNEconomics', '：VN-Index、金价、比特币、汇率、利率 | VNEconomics');
+            $parts = [];
+            if ($ovVni) $parts[] = 'VN-Index ' . $fmtO($ovVni['value'], 2) . ' (' . $pctO($ovVni['pct'] ?? 0) . ')';
+            if ($ovSjc) $parts[] = $L('vàng SJC ', 'SJC gold ', 'SJC 金价 ') . $fmtO($ovSjc['sellVnd'] / 1e6, 1) . $L(' triệu đồng/lượng', 'M VND/tael', ' 百万越南盾/两');
+            if ($ovBtc && (float)($ovBtc['price'] ?? 0) > 0) $parts[] = 'Bitcoin $' . $fmtO($ovBtc['price'], 0);
+            if ($ovUsd) $parts[] = 'USD ' . $fmtO($ovUsd['sell']) . $L(' đồng', ' VND', ' 越南盾');
+            if ($ovBest12 > 0) $parts[] = $L('lãi 12 tháng cao nhất ', 'best 12-month deposit ', '12 个月存款最高 ') . $fmtO($ovBest12, 2) . '%';
+            $tail = $L(
+                'Chứng khoán, vàng, crypto, tỷ giá, lãi suất, hàng hóa và DeFi trên một trang, kèm bảng so sánh hiệu suất các kênh đầu tư.',
+                'Stocks, gold, crypto, exchange rates, deposit rates, commodities and DeFi on one page, with a cross-asset performance table.',
+                '股票、黄金、加密货币、汇率、存款利率、大宗商品与 DeFi 一页看全，并附各类资产收益对比。'
+            );
+            $desc = $parts
+                ? $L('Thị trường hôm nay ' . $todayVn . ': ', 'Markets today ' . $todayVn . ': ', $todayVn . ' 市场概况：') . implode($isZh ? '，' : ', ', $parts) . ($isZh ? '。' : '. ') . $tail
+                : $tail;
+            $listItems = [];
+            $linksHtml = '';
+            $pos = 1;
+            foreach ($marketSubpages as $subPath => $meta) {
+                $subUrl = $baseUrl . $localePrefix . $subPath;
+                $listItems[] = [
+                    '@type' => 'ListItem',
+                    'position' => $pos++,
+                    'name' => $meta['name'],
+                    'url' => $baseUrl . $subPath,
+                ];
+                $linksHtml .= '<li><a href="' . $escO($subUrl) . '">' . $escO($meta['name']) . '</a> — ' . $escO($meta['desc']) . '</li>';
+            }
+            $rowsHtml = '';
+            foreach ($ovRows as [$label, $value, $change, $path]) {
+                $rowsHtml .= '<tr><td><a href="' . $escO($baseUrl . $localePrefix . $path) . '">' . $escO($label) . '</a></td><td>' . $escO($value) . '</td><td>' . $escO($change) . '</td></tr>';
+            }
+            $tableHtml = $rowsHtml !== ''
+                ? '<table><caption>' . $escO($L('Bảng điện thị trường ', 'Market board ', '市场速览 ') . $todayVn) . '</caption><thead><tr><th>'
+                    . $escO($L('Chỉ số', 'Indicator', '指标')) . '</th><th>' . $escO($L('Giá trị', 'Value', '数值')) . '</th><th>' . $escO($L('Thay đổi', 'Change', '涨跌')) . '</th></tr></thead><tbody>' . $rowsHtml . '</tbody></table>'
+                : '';
+            $bodyHtml = '<section><h1>' . $escO($h1) . '</h1>'
+                . '<p>' . $escO($desc) . '</p>'
+                . $tableHtml
+                . '<h2>' . $escO($L('7 chuyên trang dữ liệu thị trường', 'Seven market data pages', '七个市场数据专页')) . '</h2><ul>' . $linksHtml . '</ul></section>';
+            $schemas[] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'CollectionPage',
+                'name' => $title,
+                'description' => $desc,
+                'url' => $canonical,
+                'mainEntity' => [
+                    '@type' => 'ItemList',
+                    'numberOfItems' => count($listItems),
+                    'itemListElement' => $listItems,
+                ],
+            ];
+            $schemas[] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'Dataset',
+                'name' => $h1,
+                'description' => $desc,
+                'creator' => ['@type' => 'Organization', 'name' => 'VNEconomics'],
+                'url' => $canonical,
+                'isAccessibleForFree' => true,
+                'temporalCoverage' => $todayVn,
+            ];
+        } elseif ($baseCleanPath === '/gia-vang/') {
+            // Trang Giá vàng: bảng giá SJC/PNJ thật cho bot (chỉ đọc cache, không gọi mạng khi SSR)
+            $todayVn = (new DateTimeImmutable('now', new DateTimeZone('Asia/Ho_Chi_Minh')))->format('d/m/Y');
+            $domestic = vneGetDomesticGoldBrands(false);
+            $goldBrands = is_array($domestic['brands'] ?? null) ? $domestic['brands'] : [];
+            $sjcBarItem = vneFindGoldItem($goldBrands, 'sjc', 'bar');
+            $fmtK = static fn($v) => number_format(((float)$v) / 1000, 0, ',', '.');
+            if ($isZh) {
+                $h1 = '越南今日金价 ' . $todayVn;
+                $title = $h1 . '：SJC、9999 金戒指、PNJ、国际金价 | VNEconomics';
+                $desc = $sjcBarItem
+                    ? $todayVn . ' 越南金价：SJC 金条买入 ' . $fmtK($sjcBarItem['buyVnd']) . '、卖出 ' . $fmtK($sjcBarItem['sellVnd']) . '（千越南盾/两），9999 金戒指、PNJ 报价，国际金价换算与国内溢价走势图。'
+                    : 'SJC 金条、9999 金戒指与 PNJ 官方金价，7 天至 1 年走势对比国际金价换算及国内溢价。';
+                $labels = ['product' => '品种', 'buy' => '买入', 'sell' => '卖出', 'unit' => '单位：千越南盾/两', 'updated' => '更新', 'back' => '← 返回市场全景'];
+            } elseif ($isEn) {
+                $h1 = 'Gold Price Today in Vietnam ' . $todayVn;
+                $title = $h1 . ': SJC, 9999 rings, PNJ, world gold | VNEconomics';
+                $desc = $sjcBarItem
+                    ? 'Vietnam gold price ' . $todayVn . ': SJC bars buy ' . $fmtK($sjcBarItem['buyVnd']) . ', sell ' . $fmtK($sjcBarItem['sellVnd']) . ' (thousand VND/tael), 9999 rings, PNJ board, world gold converted to VND and the domestic premium chart.'
+                    : 'Official SJC bar, 9999 ring and PNJ gold prices with 7-day to 1-year charts against world gold converted to VND, plus the domestic premium.';
+                $labels = ['product' => 'Product', 'buy' => 'Buy', 'sell' => 'Sell', 'unit' => 'Unit: thousand VND per tael', 'updated' => 'Updated', 'back' => '← Back to Market Hub'];
+            } else {
+                $h1 = 'Giá vàng hôm nay ' . $todayVn;
+                $title = $h1 . ': SJC, nhẫn 9999, PNJ, thế giới | VNEconomics';
+                $desc = $sjcBarItem
+                    ? 'Giá vàng hôm nay ' . $todayVn . ': SJC mua ' . $fmtK($sjcBarItem['buyVnd']) . ', bán ' . $fmtK($sjcBarItem['sellVnd']) . ' (nghìn đồng/lượng), nhẫn 9999, bảng giá PNJ, vàng thế giới quy đổi và biểu đồ chênh lệch trong nước.'
+                    : 'Giá vàng SJC, nhẫn 9999, PNJ cập nhật từ nguồn chính thức; biểu đồ 7 ngày đến 1 năm so với vàng thế giới quy đổi và chênh lệch trong nước.';
+                $labels = ['product' => 'Loại vàng', 'buy' => 'Mua vào', 'sell' => 'Bán ra', 'unit' => 'Đơn vị: nghìn đồng/lượng', 'updated' => 'Cập nhật', 'back' => '← Quay về Tổng quan Thị trường VNEconomics'];
+            }
+            $tablesHtml = '';
+            foreach ($goldBrands as $gb) {
+                if (empty($gb['items'])) continue;
+                $rowsHtml = '';
+                foreach ($gb['items'] as $gi) {
+                    $rowsHtml .= '<tr><td>' . htmlspecialchars((string)$gi['name'], ENT_QUOTES, 'UTF-8') . '</td><td>'
+                        . $fmtK($gi['buyVnd']) . '</td><td>' . $fmtK($gi['sellVnd']) . '</td></tr>';
+                }
+                $tablesHtml .= '<h2>' . htmlspecialchars((string)$gb['name'], ENT_QUOTES, 'UTF-8') . '</h2>'
+                    . '<table><caption>' . htmlspecialchars($labels['unit'], ENT_QUOTES, 'UTF-8')
+                    . (!empty($gb['updatedAt']) ? ' · ' . htmlspecialchars($labels['updated'] . ' ' . $gb['updatedAt'], ENT_QUOTES, 'UTF-8') : '')
+                    . '</caption><thead><tr><th>' . $labels['product'] . '</th><th>' . $labels['buy'] . '</th><th>' . $labels['sell'] . '</th></tr></thead><tbody>'
+                    . $rowsHtml . '</tbody></table>';
+            }
+            $bodyHtml = '<section><h1>' . htmlspecialchars($h1, ENT_QUOTES, 'UTF-8') . '</h1>'
+                . '<p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p>'
+                . $tablesHtml
+                . '<p><a href="' . htmlspecialchars($baseUrl . $localePrefix . '/thi-truong/', ENT_QUOTES, 'UTF-8') . '">' . htmlspecialchars($labels['back'], ENT_QUOTES, 'UTF-8') . '</a></p></section>';
+            $schemas[] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'Dataset',
+                'name' => $h1,
+                'description' => $desc,
+                'creator' => ['@type' => 'Organization', 'name' => 'VNEconomics'],
+                'url' => $canonical,
+                'isAccessibleForFree' => true,
+                'temporalCoverage' => $todayVn,
+            ];
+        } elseif ($baseCleanPath === '/gia-crypto/') {
+            // Trang Giá crypto: bảng top 20 thật cho bot (chỉ đọc cache, không gọi mạng khi SSR)
+            $todayVn = (new DateTimeImmutable('now', new DateTimeZone('Asia/Ho_Chi_Minh')))->format('d/m/Y');
+            $cm = vneGetCryptoMarkets(false);
+            $cmCoins = array_slice(is_array($cm['coins'] ?? null) ? $cm['coins'] : [], 0, 20);
+            $btcRow = null;
+            $ethRow = null;
+            foreach ($cmCoins as $cc) {
+                if (($cc['id'] ?? '') === 'bitcoin') $btcRow = $cc;
+                if (($cc['id'] ?? '') === 'ethereum') $ethRow = $cc;
+            }
+            $fmtUsd = static function ($v): string {
+                $v = (float)$v;
+                if ($v <= 0) return '—';
+                $d = $v >= 100 ? 2 : ($v >= 1 ? 3 : min(10, (int)floor(-log10($v)) + 4));
+                return '$' . rtrim(rtrim(number_format($v, $d, '.', ','), '0'), '.');
+            };
+            $fmtPct = static fn($v) => $v === null ? '—' : (($v > 0 ? '+' : '') . number_format((float)$v, 2, '.', '') . '%');
+            $fmtCap = static function ($v): string {
+                $v = (float)$v;
+                if ($v >= 1e12) return '$' . number_format($v / 1e12, 2) . 'T';
+                if ($v >= 1e9) return '$' . number_format($v / 1e9, 2) . 'B';
+                if ($v >= 1e6) return '$' . number_format($v / 1e6, 1) . 'M';
+                return $v > 0 ? '$' . number_format($v) : '—';
+            };
+            $btcTxt = $btcRow ? $fmtUsd($btcRow['price']) : '';
+            $ethTxt = $ethRow ? $fmtUsd($ethRow['price']) : '';
+            if ($isZh) {
+                $h1 = '今日比特币与加密货币价格 ' . $todayVn;
+                $title = $h1 . '：BTC、ETH、USDT/越南盾、前100 | VNEconomics';
+                $desc = $btcRow
+                    ? $todayVn . ' 比特币价格 ' . $btcTxt . '（24 小时 ' . $fmtPct($btcRow['ch24h']) . '），以太坊 ' . $ethTxt . '。前 100 大币种实时行情、越南盾换算、USDT P2P 价格、走势图、热力图与恐慌贪婪指数。'
+                    : '比特币、以太坊及前 100 大币种实时价格，越南盾换算、USDT P2P 价格、24 小时至 1 年走势、热力图与恐慌贪婪指数。';
+                $labels = ['rank' => '#', 'coin' => '币种', 'price' => '价格 (USD)', 'ch' => '24小时', 'cap' => '市值', 'caption' => '市值前 20 加密货币', 'back' => '← 返回市场全景'];
+            } elseif ($isEn) {
+                $h1 = 'Bitcoin & Crypto Prices Today ' . $todayVn;
+                $title = $h1 . ': BTC, ETH, USDT/VND, top 100 | VNEconomics';
+                $desc = $btcRow
+                    ? 'Bitcoin price ' . $todayVn . ': ' . $btcTxt . ' (' . $fmtPct($btcRow['ch24h']) . ' in 24h), Ethereum ' . $ethTxt . '. Live top-100 coin prices in USD and VND, USDT P2P rate, charts, heatmap and the Fear & Greed Index.'
+                    : 'Live Bitcoin, Ethereum and top-100 coin prices with VND conversion, USDT P2P rate, 24-hour to 1-year charts, a market heatmap and the Fear & Greed Index.';
+                $labels = ['rank' => '#', 'coin' => 'Coin', 'price' => 'Price (USD)', 'ch' => '24h', 'cap' => 'Market cap', 'caption' => 'Top 20 cryptocurrencies by market cap', 'back' => '← Back to Market Hub'];
+            } else {
+                $h1 = 'Giá Bitcoin & tiền mã hóa hôm nay ' . $todayVn;
+                $title = $h1 . ': BTC, ETH, USDT/VND, top 100 | VNEconomics';
+                $desc = $btcRow
+                    ? 'Giá Bitcoin hôm nay ' . $todayVn . ': ' . $btcTxt . ' (' . $fmtPct($btcRow['ch24h']) . ' trong 24 giờ), Ethereum ' . $ethTxt . '. Bảng giá 100 đồng lớn nhất theo USD và tiền đồng, giá USDT P2P, biểu đồ, bản đồ nhiệt, chỉ số Sợ hãi & Tham lam.'
+                    : 'Giá Bitcoin, Ethereum và 100 đồng lớn nhất cập nhật từng giây, quy đổi ra tiền đồng, giá USDT P2P, biểu đồ 24 giờ đến 1 năm, bản đồ nhiệt và chỉ số Sợ hãi & Tham lam.';
+                $labels = ['rank' => '#', 'coin' => 'Đồng', 'price' => 'Giá (USD)', 'ch' => '24h', 'cap' => 'Vốn hóa', 'caption' => '20 đồng tiền mã hóa vốn hóa lớn nhất', 'back' => '← Quay về Tổng quan Thị trường VNEconomics'];
+            }
+            $rowsHtml = '';
+            foreach ($cmCoins as $cc) {
+                $rowsHtml .= '<tr><td>' . (int)($cc['rank'] ?? 0) . '</td><td>'
+                    . htmlspecialchars((string)$cc['name'] . ' (' . (string)$cc['symbol'] . ')', ENT_QUOTES, 'UTF-8') . '</td><td>'
+                    . $fmtUsd($cc['price'] ?? 0) . '</td><td>' . $fmtPct($cc['ch24h'] ?? null) . '</td><td>' . $fmtCap($cc['marketCap'] ?? 0) . '</td></tr>';
+            }
+            $tableHtml = $rowsHtml !== ''
+                ? '<table><caption>' . htmlspecialchars($labels['caption'], ENT_QUOTES, 'UTF-8') . '</caption><thead><tr><th>' . $labels['rank'] . '</th><th>'
+                    . htmlspecialchars($labels['coin'], ENT_QUOTES, 'UTF-8') . '</th><th>' . htmlspecialchars($labels['price'], ENT_QUOTES, 'UTF-8') . '</th><th>'
+                    . $labels['ch'] . '</th><th>' . htmlspecialchars($labels['cap'], ENT_QUOTES, 'UTF-8') . '</th></tr></thead><tbody>' . $rowsHtml . '</tbody></table>'
+                : '';
+            $bodyHtml = '<section><h1>' . htmlspecialchars($h1, ENT_QUOTES, 'UTF-8') . '</h1>'
+                . '<p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p>'
+                . $tableHtml
+                . '<p><a href="' . htmlspecialchars($baseUrl . $localePrefix . '/thi-truong/', ENT_QUOTES, 'UTF-8') . '">' . htmlspecialchars($labels['back'], ENT_QUOTES, 'UTF-8') . '</a></p></section>';
+            $schemas[] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'Dataset',
+                'name' => $h1,
+                'description' => $desc,
+                'creator' => ['@type' => 'Organization', 'name' => 'VNEconomics'],
+                'url' => $canonical,
+                'isAccessibleForFree' => true,
+                'temporalCoverage' => $todayVn,
+            ];
+        } elseif ($baseCleanPath === '/ty-gia-ngoai-te/') {
+            // Trang Tỷ giá: bảng Vietcombank + so sánh USD các ngân hàng cho bot (chỉ đọc cache, không gọi mạng khi SSR)
+            $todayVn = (new DateTimeImmutable('now', new DateTimeZone('Asia/Ho_Chi_Minh')))->format('d/m/Y');
+            $fx = vneGetFxBanks(false);
+            $fxBanks = is_array($fx['banks'] ?? null) ? $fx['banks'] : [];
+            $fxVcb = null;
+            foreach ($fxBanks as $fb) {
+                if (($fb['id'] ?? '') === 'vcb') $fxVcb = $fb;
+            }
+            $fmtFx = static function ($v, string $sep, string $dec): string {
+                $v = (float)$v;
+                if ($v <= 0) return '—';
+                return number_format($v, $v < 1000 ? 2 : 0, $dec, $sep);
+            };
+            [$sepT, $sepD] = $isEn || $isZh ? [',', '.'] : ['.', ','];
+            $usdRow = $fxVcb['rates']['USD'] ?? null;
+            $usdSellTxt = $usdRow ? $fmtFx($usdRow['sell'], $sepT, $sepD) : '';
+            $usdBuyTxt = $usdRow ? $fmtFx($usdRow['buyTransfer'], $sepT, $sepD) : '';
+            if ($isZh) {
+                $h1 = '今日外汇汇率 ' . $todayVn;
+                $title = $h1 . '：美元、欧元、日元、银行比较 | VNEconomics';
+                $desc = $usdRow
+                    ? $todayVn . ' 美元兑越南盾汇率：Vietcombank 买入 ' . $usdBuyTxt . '、卖出 ' . $usdSellTxt . '。比较 Vietcombank、BIDV、Techcombank、Eximbank 牌价，查看 7 天至 1 年走势并换算 20 多种外币。'
+                    : 'Vietcombank、BIDV、Techcombank、Eximbank 的美元、欧元、日元等 20 多种外币牌价，7 天至 1 年走势与货币换算。';
+                $labels = ['code' => '货币', 'bank' => '银行', 'cash' => '现钞买入', 'transfer' => '现汇买入', 'sell' => '卖出', 'vcbCaption' => 'Vietcombank 牌价（越南盾/1 单位外币）', 'usdCaption' => '各银行美元汇率比较', 'back' => '← 返回市场全景'];
+            } elseif ($isEn) {
+                $h1 = 'Exchange Rates Today ' . $todayVn;
+                $title = $h1 . ': USD, EUR, JPY, bank comparison | VNEconomics';
+                $desc = $usdRow
+                    ? 'USD to VND today ' . $todayVn . ': Vietcombank buys at ' . $usdBuyTxt . ' and sells at ' . $usdSellTxt . '. Compare Vietcombank, BIDV, Techcombank and Eximbank, see 7-day to 1-year charts and convert 20+ currencies.'
+                    : 'USD, EUR, JPY and 20+ currencies at Vietcombank, BIDV, Techcombank and Eximbank, with 7-day to 1-year charts and a converter.';
+                $labels = ['code' => 'Currency', 'bank' => 'Bank', 'cash' => 'Buy cash', 'transfer' => 'Buy transfer', 'sell' => 'Sell', 'vcbCaption' => 'Vietcombank rates (VND per unit)', 'usdCaption' => 'USD rates by bank', 'back' => '← Back to Market Hub'];
+            } else {
+                $h1 = 'Tỷ giá ngoại tệ hôm nay ' . $todayVn;
+                $title = $h1 . ': USD, Euro, Yên, so sánh ngân hàng | VNEconomics';
+                $desc = $usdRow
+                    ? 'Tỷ giá USD hôm nay ' . $todayVn . ': Vietcombank mua ' . $usdBuyTxt . ', bán ' . $usdSellTxt . '. So sánh tỷ giá Vietcombank, BIDV, Techcombank, Eximbank, biểu đồ 7 ngày đến 1 năm, quy đổi hơn 20 ngoại tệ.'
+                    : 'Tỷ giá USD, Euro, Yên và hơn 20 ngoại tệ tại Vietcombank, BIDV, Techcombank, Eximbank; biểu đồ 7 ngày đến 1 năm và máy tính quy đổi.';
+                $labels = ['code' => 'Ngoại tệ', 'bank' => 'Ngân hàng', 'cash' => 'Mua tiền mặt', 'transfer' => 'Mua chuyển khoản', 'sell' => 'Bán ra', 'vcbCaption' => 'Tỷ giá Vietcombank (đồng/1 đơn vị ngoại tệ)', 'usdCaption' => 'So sánh tỷ giá USD giữa các ngân hàng', 'back' => '← Quay về Tổng quan Thị trường VNEconomics'];
+            }
+            $escFx = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
+            $thead = '<thead><tr><th>%s</th><th>' . $escFx($labels['cash']) . '</th><th>' . $escFx($labels['transfer']) . '</th><th>' . $escFx($labels['sell']) . '</th></tr></thead>';
+            $usdRowsHtml = '';
+            foreach ($fxBanks as $fb) {
+                $r = $fb['rates']['USD'] ?? null;
+                if (!$r) continue;
+                $usdRowsHtml .= '<tr><td>' . $escFx($fb['name'] ?? '') . '</td><td>' . $fmtFx($r['buyCash'], $sepT, $sepD) . '</td><td>'
+                    . $fmtFx($r['buyTransfer'], $sepT, $sepD) . '</td><td>' . $fmtFx($r['sell'], $sepT, $sepD) . '</td></tr>';
+            }
+            $vcbRowsHtml = '';
+            foreach (($fxVcb['rates'] ?? []) as $code => $r) {
+                $vcbRowsHtml .= '<tr><td>' . $escFx($code) . '</td><td>' . $fmtFx($r['buyCash'], $sepT, $sepD) . '</td><td>'
+                    . $fmtFx($r['buyTransfer'], $sepT, $sepD) . '</td><td>' . $fmtFx($r['sell'], $sepT, $sepD) . '</td></tr>';
+            }
+            $tablesHtml = ($usdRowsHtml !== '' ? '<table><caption>' . $escFx($labels['usdCaption']) . '</caption>' . sprintf($thead, $escFx($labels['bank'])) . '<tbody>' . $usdRowsHtml . '</tbody></table>' : '')
+                . ($vcbRowsHtml !== '' ? '<table><caption>' . $escFx($labels['vcbCaption']) . (!empty($fxVcb['updatedAt']) ? ' · ' . $escFx($fxVcb['updatedAt']) : '') . '</caption>' . sprintf($thead, $escFx($labels['code'])) . '<tbody>' . $vcbRowsHtml . '</tbody></table>' : '');
+            $bodyHtml = '<section><h1>' . $escFx($h1) . '</h1>'
+                . '<p>' . $escFx($desc) . '</p>'
+                . $tablesHtml
+                . '<p><a href="' . $escFx($baseUrl . $localePrefix . '/thi-truong/') . '">' . $escFx($labels['back']) . '</a></p></section>';
+            $schemas[] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'Dataset',
+                'name' => $h1,
+                'description' => $desc,
+                'creator' => ['@type' => 'Organization', 'name' => 'VNEconomics'],
+                'url' => $canonical,
+                'isAccessibleForFree' => true,
+                'temporalCoverage' => $todayVn,
+            ];
+        } elseif ($baseCleanPath === '/gia-chung-khoan/') {
+            // Trang Giá chứng khoán: chỉ số + VN30 + top giá trị cho bot (chỉ đọc cache, không gọi mạng khi SSR)
+            $todayVn = (new DateTimeImmutable('now', new DateTimeZone('Asia/Ho_Chi_Minh')))->format('d/m/Y');
+            $sb = vneGetStockBoard(false);
+            $sbIdx = [];
+            foreach ((is_array($sb['indices'] ?? null) ? $sb['indices'] : []) as $si) {
+                if (isset($si['symbol'])) $sbIdx[$si['symbol']] = $si;
+            }
+            $sbStocks = is_array($sb['stocks'] ?? null) ? $sb['stocks'] : [];
+            [$sepT, $sepD] = $isEn || $isZh ? [',', '.'] : ['.', ','];
+            $fmtP = static fn($v): string => (float)$v > 0 ? number_format((float)$v, 2, $sepD, $sepT) : '—';
+            $fmtS = static fn($v): string => ((float)$v > 0 ? '+' : ((float)$v < 0 ? '−' : '')) . number_format(abs((float)$v), 2, $sepD, $sepT);
+            $fmtBn = static fn($mn): string => number_format((float)$mn / 1000, (float)$mn >= 100000 ? 0 : 1, $sepD, $sepT);
+            $vni = $sbIdx['VNINDEX'] ?? null;
+            $idxNames = ['VNINDEX' => 'VN-Index', 'VN30' => 'VN30', 'HNXINDEX' => 'HNX-Index', 'UPCOMINDEX' => 'UPCoM-Index'];
+            $vniTxt = $vni ? $fmtP($vni['value']) . ' (' . $fmtS($vni['change']) . ', ' . $fmtS($vni['pct']) . '%)' : '';
+            if ($isZh) {
+                $h1 = '今日越南股市行情 ' . $todayVn;
+                $title = $h1 . '：VN-Index、VN30、股票行情表 | VNEconomics';
+                $desc = $vni
+                    ? $todayVn . ' VN-Index ' . $vniTxt . '。HOSE、HNX 全部股票实时行情、涨跌榜、外资买卖、行业热力图与 1 日至 5 年走势图。'
+                    : '实时 VN-Index、VN30、HNX、UPCoM；HOSE 与 HNX 全部股票行情、涨跌榜、外资买卖、行业热力图与走势图。';
+                $labels = ['index' => '指数', 'point' => '点位', 'change' => '涨跌', 'value' => '成交额（十亿越南盾）', 'ticker' => '代码', 'price' => '价格（千越南盾）', 'pct' => '涨跌幅', 'idxCaption' => '越南股市指数', 'stkCaption' => '成交额最高的股票', 'vn30Caption' => 'VN30 成分股', 'back' => '← 返回市场全景'];
+            } elseif ($isEn) {
+                $h1 = 'Vietnam Stock Market Today ' . $todayVn;
+                $title = $h1 . ': VN-Index, VN30, live price board | VNEconomics';
+                $desc = $vni
+                    ? 'VN-Index today ' . $todayVn . ': ' . $vniTxt . '. Live prices for every HOSE and HNX stock, top movers, foreign flows, sector heatmap and 1-day to 5-year charts.'
+                    : 'Live VN-Index, VN30, HNX and UPCoM; prices for every HOSE and HNX stock, top movers, foreign flows, sector heatmap and charts.';
+                $labels = ['index' => 'Index', 'point' => 'Points', 'change' => 'Change', 'value' => 'Value (VND bn)', 'ticker' => 'Ticker', 'price' => 'Price (VND k)', 'pct' => 'Change %', 'idxCaption' => 'Vietnam stock indices', 'stkCaption' => 'Most traded stocks', 'vn30Caption' => 'VN30 constituents', 'back' => '← Back to Market Hub'];
+            } else {
+                $h1 = 'Giá chứng khoán hôm nay ' . $todayVn;
+                $title = $h1 . ': VN-Index, VN30, bảng giá cổ phiếu | VNEconomics';
+                $desc = $vni
+                    ? 'VN-Index hôm nay ' . $todayVn . ': ' . $fmtP($vni['value']) . ' điểm (' . $fmtS($vni['change']) . ', ' . $fmtS($vni['pct']) . '%). Bảng giá toàn bộ cổ phiếu HOSE, HNX, top tăng giảm, khối ngoại, bản đồ nhiệt ngành, biểu đồ 1 ngày đến 5 năm.'
+                    : 'VN-Index, VN30, HNX, UPCoM trực tiếp; bảng giá toàn bộ cổ phiếu HOSE và HNX, top tăng giảm, khối ngoại, bản đồ nhiệt ngành và biểu đồ.';
+                $labels = ['index' => 'Chỉ số', 'point' => 'Điểm', 'change' => 'Thay đổi', 'value' => 'Giá trị (tỷ đồng)', 'ticker' => 'Mã', 'price' => 'Giá (nghìn đồng)', 'pct' => '+/− %', 'idxCaption' => 'Chỉ số chứng khoán Việt Nam', 'stkCaption' => 'Cổ phiếu có giá trị khớp lớn nhất', 'vn30Caption' => 'Rổ VN30', 'back' => '← Quay về Tổng quan Thị trường VNEconomics'];
+            }
+            $escSb = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
+            $idxRows = '';
+            foreach ($sbIdx as $sym => $si) {
+                $idxRows .= '<tr><td>' . $escSb($idxNames[$sym] ?? $sym) . '</td><td>' . $fmtP($si['value']) . '</td><td>' . $fmtS($si['change']) . ' (' . $fmtS($si['pct']) . '%)</td><td>' . $fmtBn($si['valueMn'] ?? 0) . '</td></tr>';
+            }
+            $stockRow = static function (array $q) use ($escSb, $fmtP, $fmtS, $fmtBn): string {
+                $pct = ($q['p'] ?? 0) > 0 && ($q['r'] ?? 0) > 0 ? ($q['p'] - $q['r']) / $q['r'] * 100 : 0;
+                return '<tr><td>' . $escSb($q['s']) . '</td><td>' . $fmtP(($q['p'] ?? 0) > 0 ? $q['p'] : $q['r']) . '</td><td>' . $fmtS($pct) . '%</td><td>' . $fmtBn($q['val'] ?? 0) . '</td></tr>';
+            };
+            $byValue = $sbStocks;
+            usort($byValue, static fn($a, $b) => ($b['val'] ?? 0) <=> ($a['val'] ?? 0));
+            $topRows = implode('', array_map($stockRow, array_slice($byValue, 0, 20)));
+            $vn30Set = array_flip(is_array($sb['vn30'] ?? null) ? $sb['vn30'] : []);
+            $vn30Rows = implode('', array_map($stockRow, array_values(array_filter($sbStocks, static fn($q) => isset($vn30Set[$q['s'] ?? ''])))));
+            $stkHead = '<thead><tr><th>' . $escSb($labels['ticker']) . '</th><th>' . $escSb($labels['price']) . '</th><th>' . $escSb($labels['pct']) . '</th><th>' . $escSb($labels['value']) . '</th></tr></thead>';
+            $tablesHtml = ($idxRows !== '' ? '<table><caption>' . $escSb($labels['idxCaption']) . '</caption><thead><tr><th>' . $escSb($labels['index']) . '</th><th>' . $escSb($labels['point']) . '</th><th>' . $escSb($labels['change']) . '</th><th>' . $escSb($labels['value']) . '</th></tr></thead><tbody>' . $idxRows . '</tbody></table>' : '')
+                . ($topRows !== '' ? '<table><caption>' . $escSb($labels['stkCaption']) . '</caption>' . $stkHead . '<tbody>' . $topRows . '</tbody></table>' : '')
+                . ($vn30Rows !== '' ? '<table><caption>' . $escSb($labels['vn30Caption']) . '</caption>' . $stkHead . '<tbody>' . $vn30Rows . '</tbody></table>' : '');
+            $bodyHtml = '<section><h1>' . $escSb($h1) . '</h1>'
+                . '<p>' . $escSb($desc) . '</p>'
+                . $tablesHtml
+                . '<p><a href="' . $escSb($baseUrl . $localePrefix . '/thi-truong/') . '">' . $escSb($labels['back']) . '</a></p></section>';
+            $schemas[] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'Dataset',
+                'name' => $h1,
+                'description' => $desc,
+                'creator' => ['@type' => 'Organization', 'name' => 'VNEconomics'],
+                'url' => $canonical,
+                'isAccessibleForFree' => true,
+                'temporalCoverage' => $todayVn,
+            ];
+        } elseif ($baseCleanPath === '/lai-suat-ngan-hang/' || $baseCleanPath === '/lai-suat-vay-ngan-hang/') {
+            // Trang Lãi suất: bảng 30+ ngân hàng, lãi suất NHNN cho bot (chỉ đọc cache, không gọi mạng khi SSR)
+            $todayVn = (new DateTimeImmutable('now', new DateTimeZone('Asia/Ho_Chi_Minh')))->format('d/m/Y');
+            $rf = vneGetBankRatesFeed(false);
+            $sbvR = vneGetSbvRates(false);
+            $rBanks = is_array($rf['banks'] ?? null) ? $rf['banks'] : [];
+            [$sepT, $sepD] = $isEn || $isZh ? [',', '.'] : ['.', ','];
+            $fmtR = static fn($v) => ((float)$v > 0) ? number_format((float)$v, 2, $sepD, $sepT) . '%' : '—';
+            $best12 = null;
+            $sum12 = 0.0; $n12 = 0; $sumB4 = 0.0; $nB4 = 0;
+            foreach ($rBanks as $rb) {
+                $v = (float)($rb['m12'] ?? 0);
+                if ($v <= 0) continue;
+                $sum12 += $v; $n12++;
+                if (($rb['group'] ?? '') === 'Big4') { $sumB4 += $v; $nB4++; }
+                if ($best12 === null || $v > (float)$best12['m12']) $best12 = $rb;
+            }
+            $avg12 = $n12 ? $sum12 / $n12 : 0;
+            $big4 = $nB4 ? $sumB4 / $nB4 : 0;
+            $cnt = count($rBanks);
+            $bestTxt = $best12 ? $fmtR($best12['m12']) . ' (' . $best12['bank'] . ')' : '';
+            if ($isZh) {
+                $h1 = '今日越南银行利率 ' . $todayVn;
+                $title = $h1 . '：1–36 个月存款，' . $cnt . ' 家银行比较 | VNEconomics';
+                $desc = $best12
+                    ? $todayVn . ' 越南银行存款利率：12 个月最高 ' . $bestTxt . '，市场平均 ' . $fmtR($avg12) . '，Big4 ' . $fmtR($big4) . '。比较 ' . $cnt . ' 家银行 1–36 个月柜台与线上利率、国家银行利率与房贷模拟。'
+                    : '比较 30 多家越南银行 1 至 36 个月存款利率、国家银行政策利率与银行间利率。';
+                $labels = ['bank' => '银行', 'caption' => '柜台存款利率（%/年）', 'policy' => '国家银行政策利率', 'ib' => '银行间平均利率', 'term' => '期限', 'back' => '← 返回市场全景'];
+                $terms = ['1个月', '3个月', '6个月', '12个月', '18个月', '24个月', '36个月'];
+            } elseif ($isEn) {
+                $h1 = 'Bank Interest Rates Today ' . $todayVn;
+                $title = $h1 . ': 1–36 month deposits, ' . $cnt . ' banks compared | VNEconomics';
+                $desc = $best12
+                    ? 'Vietnam bank deposit rates ' . $todayVn . ': best 12-month ' . $bestTxt . ', market average ' . $fmtR($avg12) . ', Big4 ' . $fmtR($big4) . '. Compare ' . $cnt . ' banks from 1 to 36 months at the counter and online, SBV rates and a mortgage simulator.'
+                    : 'Compare 30+ Vietnam bank deposit rates from 1 to 36 months, SBV policy and interbank rates.';
+                $labels = ['bank' => 'Bank', 'caption' => 'Counter deposit rates (%/yr)', 'policy' => 'SBV policy rates', 'ib' => 'Average interbank rates', 'term' => 'Term', 'back' => '← Back to Market Hub'];
+                $terms = ['1M', '3M', '6M', '12M', '18M', '24M', '36M'];
+            } else {
+                $h1 = 'Lãi suất ngân hàng hôm nay ' . $todayVn;
+                $title = $h1 . ': tiết kiệm 1–36 tháng, so sánh ' . $cnt . ' ngân hàng | VNEconomics';
+                $desc = $best12
+                    ? 'Lãi suất ngân hàng hôm nay ' . $todayVn . ': cao nhất 12 tháng ' . $bestTxt . ', bình quân ' . $fmtR($avg12) . ', Big4 ' . $fmtR($big4) . '. So sánh lãi suất tiết kiệm ' . $cnt . ' ngân hàng kỳ hạn 1 đến 36 tháng tại quầy và online, lãi suất NHNN, mô phỏng vay mua nhà.'
+                    : 'So sánh lãi suất tiết kiệm hơn 30 ngân hàng kỳ hạn 1 đến 36 tháng, lãi suất điều hành và liên ngân hàng của NHNN.';
+                $labels = ['bank' => 'Ngân hàng', 'caption' => 'Lãi suất tiết kiệm tại quầy (%/năm)', 'policy' => 'Lãi suất điều hành NHNN', 'ib' => 'Lãi suất bình quân liên ngân hàng', 'term' => 'Kỳ hạn', 'back' => '← Quay về Tổng quan Thị trường VNEconomics'];
+                $terms = ['1 tháng', '3 tháng', '6 tháng', '12 tháng', '18 tháng', '24 tháng', '36 tháng'];
+            }
+            $escR = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
+            $rows = '';
+            foreach ($rBanks as $rb) {
+                $rows .= '<tr><td>' . $escR($rb['bank'] ?? '') . '</td>';
+                foreach (VNE_RATES_TERMS as $t) $rows .= '<td>' . $fmtR($rb[$t] ?? 0) . '</td>';
+                $rows .= '</tr>';
+            }
+            $head = '<thead><tr><th>' . $escR($labels['bank']) . '</th>' . implode('', array_map(static fn($t) => '<th>' . htmlspecialchars($t, ENT_QUOTES, 'UTF-8') . '</th>', $terms)) . '</tr></thead>';
+            $polRows = '';
+            foreach (($sbvR['policy'] ?? []) as $pr) {
+                $polRows .= '<tr><td>' . $escR($pr['name'] ?? '') . '</td><td>' . $fmtR($pr['rate'] ?? 0) . '</td></tr>';
+            }
+            $ibRows = '';
+            foreach (($sbvR['interbank'] ?? []) as $ir) {
+                $ibRows .= '<tr><td>' . $escR($ir['label'] ?? '') . '</td><td>' . $fmtR($ir['rate'] ?? 0) . '</td></tr>';
+            }
+            $bodyHtml = '<section><h1>' . $escR($h1) . '</h1><p>' . $escR($desc) . '</p>'
+                . ($rows !== '' ? '<table><caption>' . $escR($labels['caption']) . (!empty($rf['sourceDate']) ? ' · ' . $escR($rf['sourceDate']) : '') . '</caption>' . $head . '<tbody>' . $rows . '</tbody></table>' : '')
+                . ($polRows !== '' ? '<table><caption>' . $escR($labels['policy']) . '</caption><tbody>' . $polRows . '</tbody></table>' : '')
+                . ($ibRows !== '' ? '<table><caption>' . $escR($labels['ib']) . (!empty($sbvR['interbankDate']) ? ' · ' . $escR($sbvR['interbankDate']) : '') . '</caption><thead><tr><th>' . $escR($labels['term']) . '</th><th>%</th></tr></thead><tbody>' . $ibRows . '</tbody></table>' : '')
+                . '<p><a href="' . $escR($baseUrl . $localePrefix . '/thi-truong/') . '">' . $escR($labels['back']) . '</a></p></section>';
+            $schemas[] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'Dataset',
+                'name' => $h1,
+                'description' => $desc,
+                'creator' => ['@type' => 'Organization', 'name' => 'VNEconomics'],
+                'url' => $baseUrl . $localePrefix . '/lai-suat-ngan-hang/',
+                'isAccessibleForFree' => true,
+                'temporalCoverage' => $todayVn,
+            ];
+        } elseif ($baseCleanPath === '/thi-truong/vi-mo-hang-hoa/') {
+            // Trang Vĩ mô & Hàng hóa: bảng giá hàng hóa, xăng dầu, IMF cho bot (chỉ đọc cache, không gọi mạng khi SSR)
+            $todayVn = (new DateTimeImmutable('now', new DateTimeZone('Asia/Ho_Chi_Minh')))->format('d/m/Y');
+            $cm = vneGetCommodities(false);
+            $fu = vneGetFuelPrices(false);
+            $mv = vneGetMacroVn(false);
+            [$sepT, $sepD] = $isEn || $isZh ? [',', '.'] : ['.', ','];
+            $escM = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
+            $fmtN = static fn($v, $d = 2) => number_format((float)$v, $d, $sepD, $sepT);
+            $fmtP = static fn($v) => $v === null ? '—' : (((float)$v > 0 ? '+' : '') . number_format((float)$v, 2, $sepD, $sepT) . '%');
+            $names = [
+                'BZ=F' => ['Dầu Brent', 'Brent crude', '布伦特原油'], 'CL=F' => ['Dầu WTI', 'WTI crude', 'WTI 原油'],
+                'NG=F' => ['Khí thiên nhiên', 'Natural gas', '天然气'], 'RB=F' => ['Xăng RBOB', 'RBOB gasoline', 'RBOB 汽油'],
+                'HO=F' => ['Dầu diesel', 'Diesel (ULSD)', '柴油'], 'GC=F' => ['Vàng', 'Gold', '黄金'], 'SI=F' => ['Bạc', 'Silver', '白银'],
+                'PL=F' => ['Bạch kim', 'Platinum', '铂金'], 'HG=F' => ['Đồng', 'Copper', '铜'], 'ALI=F' => ['Nhôm', 'Aluminium', '铝'],
+                'HRC=F' => ['Thép cán nóng', 'Hot-rolled steel', '热轧钢'], 'KC=F' => ['Cà phê Arabica', 'Arabica coffee', '阿拉比卡咖啡'],
+                'ZR=F' => ['Gạo thô', 'Rough rice', '糙米'], 'SB=F' => ['Đường thô', 'Raw sugar', '原糖'], 'CT=F' => ['Bông', 'Cotton', '棉花'],
+                'CC=F' => ['Ca cao', 'Cocoa', '可可'], 'ZW=F' => ['Lúa mì', 'Wheat', '小麦'], 'ZC=F' => ['Ngô', 'Corn', '玉米'],
+                'ZS=F' => ['Đậu tương', 'Soybeans', '大豆'], 'HE=F' => ['Heo nạc', 'Lean hogs', '瘦肉猪'],
+                'DX-Y.NYB' => ['Chỉ số USD (DXY)', 'US Dollar Index', '美元指数'], '^TNX' => ['Lợi suất Mỹ 10 năm', 'US 10Y yield', '美国10年期收益率'],
+                'USDVND=X' => ['USD/VND', 'USD/VND', '美元/越南盾'],
+            ];
+            $li = $isZh ? 2 : ($isEn ? 1 : 0);
+            $brent = null; $gold = null;
+            foreach (($cm['items'] ?? []) as $ci) {
+                if ($ci['symbol'] === 'BZ=F') $brent = $ci;
+                if ($ci['symbol'] === 'GC=F') $gold = $ci;
+            }
+            $ron = 0;
+            foreach (($fu['items'] ?? []) as $fi) {
+                if (stripos((string)$fi['name'], '95-V') !== false) $ron = (int)$fi['zone1'];
+            }
+            $cyM = (int)($mv['currentYear'] ?? (int)gmdate('Y'));
+            if ($isZh) {
+                $h1 = '今日大宗商品价格与越南宏观经济 ' . $todayVn;
+                $title = $h1 . '：布伦特原油、黄金、咖啡、油价、GDP、CPI | VNEconomics';
+                $desc = ($brent ? $todayVn . ' 布伦特原油 ' . $fmtN($brent['price']) . ' 美元/桶 (' . $fmtP($brent['ch1d']) . ')' . ($gold ? '，黄金 ' . $fmtN($gold['price'], 0) . ' 美元/盎司' : '') . ($ron ? '，RON 95 汽油 ' . $fmtN($ron, 0) . ' 越南盾/升' : '') . '。' : '')
+                    . '20 种国际大宗商品 (越南盾换算)、Petrolimex 油价、越南统计局最新数据、IMF 预测与东盟对比。';
+                $labels = ['item' => '品种', 'price' => '价格', 'd1' => '1日', 'm1' => '1月', 'y1' => '1年', 'cap' => '国际大宗商品期货', 'fuel' => 'Petrolimex 零售油价 (越南盾/升)', 'z1' => '一区', 'z2' => '二区', 'imf' => 'IMF 越南预测', 'gdp' => 'GDP 增长', 'cpi' => 'CPI 通胀', 'back' => '← 返回市场全景'];
+            } elseif ($isEn) {
+                $h1 = 'Commodity Prices & Vietnam Macro Today ' . $todayVn;
+                $title = $h1 . ': Brent, gold, coffee, fuel, GDP, CPI | VNEconomics';
+                $desc = ($brent ? 'Commodities ' . $todayVn . ': Brent $' . $fmtN($brent['price']) . '/bbl (' . $fmtP($brent['ch1d']) . ')' . ($gold ? ', gold $' . $fmtN($gold['price'], 0) . '/oz' : '') . ($ron ? ', Vietnam RON 95 petrol ' . $fmtN($ron, 0) . ' VND/litre' : '') . '. ' : '')
+                    . '20 world commodities converted to dong, Petrolimex fuel prices, the latest GSO figures, IMF forecasts and an ASEAN comparison.';
+                $labels = ['item' => 'Commodity', 'price' => 'Price', 'd1' => '1D', 'm1' => '1M', 'y1' => '1Y', 'cap' => 'World commodity futures', 'fuel' => 'Petrolimex pump prices (VND/litre)', 'z1' => 'Zone 1', 'z2' => 'Zone 2', 'imf' => 'IMF outlook for Vietnam', 'gdp' => 'GDP growth', 'cpi' => 'CPI inflation', 'back' => '← Back to Market Hub'];
+            } else {
+                $h1 = 'Giá hàng hóa & vĩ mô Việt Nam hôm nay ' . $todayVn;
+                $title = $h1 . ': dầu Brent, vàng, cà phê, xăng, GDP, CPI | VNEconomics';
+                $desc = ($brent ? 'Giá hàng hóa hôm nay ' . $todayVn . ': dầu Brent ' . $fmtN($brent['price']) . ' USD/thùng (' . $fmtP($brent['ch1d']) . ')' . ($gold ? ', vàng ' . $fmtN($gold['price'], 0) . ' USD/ounce' : '') . ($ron ? ', xăng RON 95 ' . $fmtN($ron, 0) . ' đ/lít' : '') . '. ' : '')
+                    . 'Bảng giá 20 hàng hóa thế giới quy đổi tiền đồng, giá xăng dầu Petrolimex, số liệu Cục Thống kê mới nhất, dự báo IMF và so sánh ASEAN.';
+                $labels = ['item' => 'Hàng hóa', 'price' => 'Giá', 'd1' => '1 ngày', 'm1' => '1 tháng', 'y1' => '1 năm', 'cap' => 'Giá hàng hóa thế giới (hợp đồng tương lai)', 'fuel' => 'Giá xăng dầu Petrolimex (đ/lít)', 'z1' => 'Vùng 1', 'z2' => 'Vùng 2', 'imf' => 'Dự báo IMF cho Việt Nam', 'gdp' => 'Tăng trưởng GDP', 'cpi' => 'Lạm phát CPI', 'back' => '← Quay về Tổng quan Thị trường VNEconomics'];
+            }
+            $rowsC = '';
+            foreach (($cm['items'] ?? []) as $ci) {
+                $nm = $names[$ci['symbol']][$li] ?? $ci['symbol'];
+                $px = ($ci['currency'] ?? '') === 'USX' ? $ci['price'] / 100 : $ci['price'];
+                $rowsC .= '<tr><td>' . $escM($nm) . '</td><td>' . $fmtN($px, $px >= 1000 ? 0 : 2) . '</td><td>' . $fmtP($ci['ch1d'] ?? null) . '</td><td>' . $fmtP($ci['ch1m'] ?? null) . '</td><td>' . $fmtP($ci['ch1y'] ?? null) . '</td></tr>';
+            }
+            $rowsF = '';
+            foreach (($fu['items'] ?? []) as $fi) {
+                $rowsF .= '<tr><td>' . $escM($isEn || $isZh ? $fi['nameEn'] : $fi['name']) . '</td><td>' . $fmtN($fi['zone1'], 0) . '</td><td>' . $fmtN($fi['zone2'], 0) . '</td></tr>';
+            }
+            $rowsI = '';
+            foreach ([$cyM - 1, $cyM, $cyM + 1] as $yy) {
+                $g = $mv['imf']['NGDP_RPCH']['countries']['VNM'][(string)$yy] ?? null;
+                $c = $mv['imf']['PCPIPCH']['countries']['VNM'][(string)$yy] ?? null;
+                if ($g === null && $c === null) continue;
+                $rowsI .= '<tr><td>' . $yy . '</td><td>' . ($g === null ? '—' : $fmtN($g, 1) . '%') . '</td><td>' . ($c === null ? '—' : $fmtN($c, 1) . '%') . '</td></tr>';
+            }
+            $bodyHtml = '<section><h1>' . $escM($h1) . '</h1><p>' . $escM($desc) . '</p>'
+                . ($rowsC !== '' ? '<table><caption>' . $escM($labels['cap']) . '</caption><thead><tr><th>' . $escM($labels['item']) . '</th><th>' . $escM($labels['price']) . '</th><th>' . $escM($labels['d1']) . '</th><th>' . $escM($labels['m1']) . '</th><th>' . $escM($labels['y1']) . '</th></tr></thead><tbody>' . $rowsC . '</tbody></table>' : '')
+                . ($rowsF !== '' ? '<table><caption>' . $escM($labels['fuel']) . '</caption><thead><tr><th></th><th>' . $escM($labels['z1']) . '</th><th>' . $escM($labels['z2']) . '</th></tr></thead><tbody>' . $rowsF . '</tbody></table>' : '')
+                . ($rowsI !== '' ? '<table><caption>' . $escM($labels['imf']) . '</caption><thead><tr><th></th><th>' . $escM($labels['gdp']) . '</th><th>' . $escM($labels['cpi']) . '</th></tr></thead><tbody>' . $rowsI . '</tbody></table>' : '')
+                . '<p><a href="' . $escM($baseUrl . $localePrefix . '/thi-truong/') . '">' . $escM($labels['back']) . '</a></p></section>';
+            $schemas[] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'Dataset',
+                'name' => $h1,
+                'description' => $desc,
+                'creator' => ['@type' => 'Organization', 'name' => 'VNEconomics'],
+                'url' => $canonical,
+                'isAccessibleForFree' => true,
+                'temporalCoverage' => $todayVn,
+            ];
+        } elseif ($baseCleanPath === '/thi-truong/defi-onchain/') {
+            // Trang DeFi & On-chain: TVL, chuỗi, giao thức, stablecoin thật cho bot (chỉ đọc cache, không gọi mạng khi SSR)
+            $todayVn = (new DateTimeImmutable('now', new DateTimeZone('Asia/Ho_Chi_Minh')))->format('d/m/Y');
+            $dO = vneGetDefiOverview(false);
+            $dS = vneGetDefiStablecoins(false);
+            $dA = vneGetDefiActivity(false);
+            [$sepT, $sepD] = $isEn || $isZh ? [',', '.'] : ['.', ','];
+            $escD = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
+            $fmtP = static fn($v) => $v === null ? '—' : (((float)$v > 0 ? '+' : '') . number_format((float)$v, 2, $sepD, $sepT) . '%');
+            $fmtB = static function ($v) use ($isZh, $isEn, $sepD, $sepT): string {
+                $v = (float)$v;
+                if ($v <= 0) return '—';
+                if ($isZh) return $v >= 1e8 ? number_format($v / 1e8, $v >= 1e10 ? 0 : 1, $sepD, $sepT) . '亿美元' : number_format($v / 1e4, 0, $sepD, $sepT) . '万美元';
+                if ($isEn) return $v >= 1e9 ? '$' . number_format($v / 1e9, 2, $sepD, $sepT) . 'B' : '$' . number_format($v / 1e6, 1, $sepD, $sepT) . 'M';
+                return $v >= 1e9 ? number_format($v / 1e9, 2, $sepD, $sepT) . ' tỷ USD' : number_format($v / 1e6, 1, $sepD, $sepT) . ' triệu USD';
+            };
+            $tvl = (float)($dO['totalTvl'] ?? 0);
+            $stTot = (float)($dS['total'] ?? 0);
+            $dexTot = (float)($dA['dexs']['totals']['total24h'] ?? 0);
+            if ($isZh) {
+                $h1 = '今日 DeFi 与链上数据 ' . $todayVn;
+                $title = $h1 . '：TVL、稳定币、DEX、收益率、Gas | VNEconomics';
+                $desc = ($tvl > 0 ? $todayVn . ' DeFi 总锁仓量 ' . $fmtB($tvl) . ' (' . $fmtP($dO['ch1d'] ?? null) . ')' . ($stTot > 0 ? '，稳定币供应 ' . $fmtB($stTot) : '') . ($dexTot > 0 ? '，DEX 24 小时成交 ' . $fmtB($dexTot) : '') . '。' : '')
+                    . '60 条区块链与 150 个协议排名、TVL 走势、协议费用、DeFi 收益对比越南存款利率、以太坊 gas 与比特币手续费。';
+                $labels = ['chain' => '区块链', 'proto' => '协议', 'cat' => '类别', 'share' => '份额', 'd1' => '24小时', 'd7' => '7天', 'capC' => '按 TVL 排名的区块链', 'capP' => 'DeFi 协议 TVL 排名（不含交易所储备）', 'capS' => '主要稳定币', 'supply' => '流通量', 'price' => '价格', 'src' => '数据来源：DefiLlama、mempool.space。', 'back' => '← 返回市场全景'];
+            } elseif ($isEn) {
+                $h1 = 'DeFi & On-chain Data Today ' . $todayVn;
+                $title = $h1 . ': TVL, stablecoins, DEX, yields, gas | VNEconomics';
+                $desc = ($tvl > 0 ? 'DeFi TVL today ' . $todayVn . ': ' . $fmtB($tvl) . ' (' . $fmtP($dO['ch1d'] ?? null) . ')' . ($stTot > 0 ? ', stablecoin supply ' . $fmtB($stTot) : '') . ($dexTot > 0 ? ', DEX volume ' . $fmtB($dexTot) . ' in 24h' : '') . '. ' : '')
+                    . 'Rankings of 60 chains and 150 protocols, TVL charts, fees, DeFi yields vs Vietnamese deposit rates, Ethereum gas and Bitcoin fees.';
+                $labels = ['chain' => 'Chain', 'proto' => 'Protocol', 'cat' => 'Category', 'share' => 'Share', 'd1' => '24h', 'd7' => '7d', 'capC' => 'Blockchains ranked by TVL', 'capP' => 'DeFi protocols by TVL (exchange reserves excluded)', 'capS' => 'Largest stablecoins', 'supply' => 'Supply', 'price' => 'Price', 'src' => 'Sources: DefiLlama, mempool.space.', 'back' => '← Back to Market Hub'];
+            } else {
+                $h1 = 'DeFi & On-chain hôm nay ' . $todayVn;
+                $title = $h1 . ': TVL, stablecoin, DEX, lợi suất, phí gas | VNEconomics';
+                $desc = ($tvl > 0 ? 'TVL DeFi hôm nay ' . $todayVn . ': ' . $fmtB($tvl) . ' (' . $fmtP($dO['ch1d'] ?? null) . ')' . ($stTot > 0 ? ', cung stablecoin ' . $fmtB($stTot) : '') . ($dexTot > 0 ? ', khối lượng DEX 24h ' . $fmtB($dexTot) : '') . '. ' : '')
+                    . 'Xếp hạng 60 blockchain, 150 giao thức, biểu đồ TVL, phí giao thức, lợi suất DeFi so với lãi tiết kiệm, phí gas Ethereum và phí Bitcoin.';
+                $labels = ['chain' => 'Blockchain', 'proto' => 'Giao thức', 'cat' => 'Nhóm', 'share' => 'Thị phần', 'd1' => '24 giờ', 'd7' => '7 ngày', 'capC' => 'Xếp hạng blockchain theo TVL', 'capP' => 'Xếp hạng giao thức DeFi theo TVL (không tính dự trữ sàn tập trung)', 'capS' => 'Stablecoin lớn nhất', 'supply' => 'Lưu hành', 'price' => 'Giá', 'src' => 'Nguồn: DefiLlama, mempool.space.', 'back' => '← Quay về Tổng quan Thị trường VNEconomics'];
+            }
+            $rowsCh = '';
+            foreach (array_slice($dO['chains'] ?? [], 0, 15) as $i => $c) {
+                $rowsCh .= '<tr><td>' . ($i + 1) . '</td><td>' . $escD($c['name']) . '</td><td>' . $fmtB($c['tvl']) . '</td><td>' . number_format((float)$c['share'], 2, $sepD, $sepT) . '%</td></tr>';
+            }
+            $rowsPr = '';
+            foreach (array_slice($dO['protocols'] ?? [], 0, 25) as $i => $pr) {
+                $rowsPr .= '<tr><td>' . ($i + 1) . '</td><td>' . $escD($pr['name']) . '</td><td>' . $escD($pr['category']) . '</td><td>' . $fmtB($pr['tvl']) . '</td><td>' . $fmtP($pr['ch1d'] ?? null) . '</td><td>' . $fmtP($pr['ch7d'] ?? null) . '</td></tr>';
+            }
+            $rowsSt = '';
+            foreach (array_slice($dS['top'] ?? [], 0, 10) as $st) {
+                $rowsSt .= '<tr><td>' . $escD($st['symbol'] . ' · ' . $st['name']) . '</td><td>' . $fmtB($st['supply']) . '</td><td>' . number_format((float)$st['share'], 2, $sepD, $sepT) . '%</td><td>' . ($st['price'] !== null ? '$' . number_format((float)$st['price'], 4, $sepD, $sepT) : '—') . '</td></tr>';
+            }
+            $bodyHtml = '<section><h1>' . $escD($h1) . '</h1><p>' . $escD($desc) . '</p>'
+                . ($rowsCh !== '' ? '<table><caption>' . $escD($labels['capC']) . '</caption><thead><tr><th>#</th><th>' . $escD($labels['chain']) . '</th><th>TVL</th><th>' . $escD($labels['share']) . '</th></tr></thead><tbody>' . $rowsCh . '</tbody></table>' : '')
+                . ($rowsPr !== '' ? '<table><caption>' . $escD($labels['capP']) . '</caption><thead><tr><th>#</th><th>' . $escD($labels['proto']) . '</th><th>' . $escD($labels['cat']) . '</th><th>TVL</th><th>' . $escD($labels['d1']) . '</th><th>' . $escD($labels['d7']) . '</th></tr></thead><tbody>' . $rowsPr . '</tbody></table>' : '')
+                . ($rowsSt !== '' ? '<table><caption>' . $escD($labels['capS']) . '</caption><thead><tr><th>Stablecoin</th><th>' . $escD($labels['supply']) . '</th><th>' . $escD($labels['share']) . '</th><th>' . $escD($labels['price']) . '</th></tr></thead><tbody>' . $rowsSt . '</tbody></table>' : '')
+                . '<p>' . $escD($labels['src']) . '</p>'
+                . '<p><a href="' . $escD($baseUrl . $localePrefix . '/thi-truong/') . '">' . $escD($labels['back']) . '</a></p></section>';
+            $schemas[] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'Dataset',
+                'name' => $h1,
+                'description' => $desc,
+                'creator' => ['@type' => 'Organization', 'name' => 'VNEconomics'],
+                'url' => $canonical,
+                'isAccessibleForFree' => true,
+                'temporalCoverage' => $todayVn,
+            ];
+        } else {
+            $lookupPath = $baseCleanPath === '/lai-suat-vay-ngan-hang/' ? '/lai-suat-ngan-hang/' : $baseCleanPath;
+            $subMeta = $marketSubpages[$lookupPath] ?? [
+                'name' => 'Dữ liệu Thị trường Realtime',
+                'desc' => $desc,
+            ];
+            $title = $subMeta['name'] . ' | Dữ liệu Thị trường VNEconomics';
+            $desc = $subMeta['desc'];
+            $bodyHtml = '<section><h1>' . htmlspecialchars($subMeta['name'], ENT_QUOTES, 'UTF-8') . '</h1>'
+                . '<p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p>'
+                . '<p><a href="' . htmlspecialchars($baseUrl . '/thi-truong/', ENT_QUOTES, 'UTF-8') . '">← Quay về Tổng quan Thị trường VNEconomics</a></p></section>';
+            $schemas[] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'Dataset',
+                'name' => $subMeta['name'],
+                'description' => $desc,
+                'creator' => ['@type' => 'Organization', 'name' => 'VNEconomics'],
+                'url' => $canonical,
+            ];
+        }
+    }
+    // 4i. Chuyên mục Tin tức Kinh tế Việt Nam (/tin-kinh-te-viet-nam/ và 4 chu kỳ con)
+    elseif (count($segments) >= 1 && $segments[0] === 'tin-kinh-te-viet-nam') {
+        $subCadence = $segments[1] ?? '';
+        $cadenceMap = [
+            'theo-ngay' => [
+                'vi' => 'Tin Kinh tế Việt Nam theo Ngày',
+                'en' => 'Vietnam Economic News — Daily Briefs',
+                'zh' => '越南经济新闻 — 每日简报',
+            ],
+            'theo-tuan' => [
+                'vi' => 'Tin Kinh tế Việt Nam theo Tuần',
+                'en' => 'Vietnam Economic News — Weekly Digests',
+                'zh' => '越南经济新闻 — 每周综述',
+            ],
+            'theo-thang' => [
+                'vi' => 'Tin Kinh tế Việt Nam theo Tháng',
+                'en' => 'Vietnam Economic News — Monthly Macro Reports',
+                'zh' => '越南经济新闻 — 月度宏观报告',
+            ],
+            'theo-nam' => [
+                'vi' => 'Toàn cảnh Kinh tế Việt Nam theo Năm',
+                'en' => 'Vietnam Economic Outlook — Annual Yearbooks',
+                'zh' => '越南经济全景 — 年度报告',
+            ],
+        ];
+        $subTitle = $cadenceMap[$subCadence] ?? [
+            'vi' => 'Tin tức Kinh tế Việt Nam — Tổng hợp Ngày, Tuần, Tháng, Năm',
+            'en' => 'Vietnam Economic News — Daily, Weekly, Monthly & Annual Reports',
+            'zh' => '越南经济新闻 — 按日、周、月、年汇总分析',
+        ];
+        $pageTitleBase = $isZh ? $subTitle['zh'] : ($isEn ? $subTitle['en'] : $subTitle['vi']);
+        $title = $pageTitleBase . ' | VNEconomics';
+        $desc = $isZh
+            ? '系统化汇总与深度解析越南宏观经济、货币汇率、通胀、进出口、FDI 与政策动态，提供交互式数据图表。'
+            : ($isEn
+                ? 'Structured synthesis and macro analysis of Vietnam’s GDP, inflation, monetary policy, FX, trade, and FDI across daily, weekly, monthly, and annual cadences.'
+                : 'Tổng hợp và phân tích kinh tế vĩ mô Việt Nam theo Ngày, Tuần, Tháng, Năm: GDP, lạm phát, tỷ giá, lãi suất, xuất nhập khẩu và FDI kèm biểu đồ số liệu chuẩn hóa.');
+        $bodyHtml = '<main><h1>' . htmlspecialchars($pageTitleBase, ENT_QUOTES, 'UTF-8') . '</h1><p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p></main>';
+        $schemas[] = [
+            '@context' => 'https://schema.org',
+            '@type' => 'CollectionPage',
+            'name' => $pageTitleBase,
+            'description' => $desc,
+            'url' => $canonical,
+            'publisher' => ['@type' => 'Organization', 'name' => 'VNEconomics'],
+        ];
+    }
+    // 4k. Chuyên mục Bản tin Trí tuệ nhân tạo (/tin-tri-tue-nhan-tao/ và 4 chu kỳ con)
+    elseif (count($segments) >= 1 && $segments[0] === 'tin-tri-tue-nhan-tao') {
+        $subCadence = $segments[1] ?? '';
+        $cadenceMap = [
+            'theo-ngay' => [
+                'vi' => 'Bản tin Trí tuệ nhân tạo theo Ngày',
+                'en' => 'AI News & Intelligence — Daily Briefs',
+                'zh' => '人工智能快讯 — 每日简报',
+            ],
+            'theo-tuan' => [
+                'vi' => 'Bản tin Trí tuệ nhân tạo theo Tuần',
+                'en' => 'AI News & Intelligence — Weekly Digests',
+                'zh' => '人工智能快讯 — 每周综述',
+            ],
+            'theo-thang' => [
+                'vi' => 'Bản tin Trí tuệ nhân tạo theo Tháng',
+                'en' => 'AI News & Intelligence — Monthly Reports',
+                'zh' => '人工智能快讯 — 月度报告',
+            ],
+            'theo-nam' => [
+                'vi' => 'Toàn cảnh Trí tuệ nhân tạo theo Năm',
+                'en' => 'AI Outlook — Annual Yearbooks',
+                'zh' => '人工智能全景 — 年度报告',
+            ],
+        ];
+        $subTitle = $cadenceMap[$subCadence] ?? [
+            'vi' => 'Bản tin Trí tuệ nhân tạo — Tổng hợp Ngày, Tuần, Tháng, Năm',
+            'en' => 'AI News & Intelligence — Daily, Weekly, Monthly & Annual Reports',
+            'zh' => '人工智能快讯 — 按日、周、月、年汇总分析',
+        ];
+        $pageTitleBase = $isZh ? $subTitle['zh'] : ($isEn ? $subTitle['en'] : $subTitle['vi']);
+        $title = $pageTitleBase . ' | VNEconomics';
+        $desc = $isZh
+            ? '按日、周、月、年系统汇总与深度解析人工智能前沿动态：基础模型、AI 智能体、算力芯片、投融资、开源生态与治理政策，配备交互式图表。'
+            : ($isEn
+                ? 'Structured synthesis of artificial intelligence across daily, weekly, monthly, and annual cadences: foundation models, AI agents, compute infrastructure, funding, open-source, and governance.'
+                : 'Tổng hợp và phân tích diễn biến Trí tuệ nhân tạo theo Ngày, Tuần, Tháng, Năm: mô hình nền tảng, AI Agent, hạ tầng GPU, đầu tư, mã nguồn mở và chính sách AI kèm biểu đồ chuẩn hóa.');
+        $bodyHtml = '<main><h1>' . htmlspecialchars($pageTitleBase, ENT_QUOTES, 'UTF-8') . '</h1><p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p></main>';
+        $schemas[] = [
+            '@context' => 'https://schema.org',
+            '@type' => 'CollectionPage',
+            'name' => $pageTitleBase,
+            'description' => $desc,
+            'url' => $canonical,
+            'publisher' => ['@type' => 'Organization', 'name' => 'VNEconomics'],
+        ];
+    }
+    // 4j. Chuyên mục Bản tin Tài sản số (/tin-tai-san-so/ và 4 chu kỳ con)
+    elseif (count($segments) >= 1 && $segments[0] === 'tin-tai-san-so') {
+        $subCadence = $segments[1] ?? '';
+        $cadenceMap = [
+            'theo-ngay' => [
+                'vi' => 'Bản tin Tài sản số theo Ngày',
+                'en' => 'Digital Asset News — Daily Briefs',
+                'zh' => '数字资产快讯 — 每日简报',
+            ],
+            'theo-tuan' => [
+                'vi' => 'Bản tin Tài sản số theo Tuần',
+                'en' => 'Digital Asset News — Weekly Digests',
+                'zh' => '数字资产快讯 — 每周综述',
+            ],
+            'theo-thang' => [
+                'vi' => 'Bản tin Tài sản số theo Tháng',
+                'en' => 'Digital Asset News — Monthly Reports',
+                'zh' => '数字资产快讯 — 月度报告',
+            ],
+            'theo-nam' => [
+                'vi' => 'Toàn cảnh Tài sản số theo Năm',
+                'en' => 'Digital Asset Outlook — Annual Yearbooks',
+                'zh' => '数字资产全景 — 年度报告',
+            ],
+        ];
+        $subTitle = $cadenceMap[$subCadence] ?? [
+            'vi' => 'Bản tin Tài sản số — Tổng hợp Ngày, Tuần, Tháng, Năm',
+            'en' => 'Digital Asset News — Daily, Weekly, Monthly & Annual Reports',
+            'zh' => '数字资产快讯 — 按日、周、月、年汇总分析',
+        ];
+        $pageTitleBase = $isZh ? $subTitle['zh'] : ($isEn ? $subTitle['en'] : $subTitle['vi']);
+        $title = $pageTitleBase . ' | VNEconomics';
+        $desc = $isZh
+            ? '按日、周、月、年系统汇总与深度解析数字资产市场：BTC、ETH、ETF 资金流、链上数据、DeFi TVL、稳定币、RWA 与监管政策，配备交互式图表。'
+            : ($isEn
+                ? 'Structured synthesis of digital asset markets across daily, weekly, monthly, and annual cadences: BTC, ETH, ETF flows, on-chain metrics, DeFi TVL, stablecoins, RWA, and regulation.'
+                : 'Tổng hợp và phân tích thị trường tài sản số theo Ngày, Tuần, Tháng, Năm: Bitcoin, Ethereum, dòng tiền ETF, DeFi TVL, Stablecoin, RWA và khung pháp lý kèm biểu đồ chuẩn hóa.');
+        $bodyHtml = '<main><h1>' . htmlspecialchars($pageTitleBase, ENT_QUOTES, 'UTF-8') . '</h1><p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p></main>';
+        $schemas[] = [
+            '@context' => 'https://schema.org',
+            '@type' => 'CollectionPage',
+            'name' => $pageTitleBase,
+            'description' => $desc,
+            'url' => $canonical,
+            'publisher' => ['@type' => 'Organization', 'name' => 'VNEconomics'],
+        ];
+    }
+    // 4k. Chuyên mục Bản tin Trí tuệ nhân tạo (/tin-tri-tue-nhan-tao/ và 4 chu kỳ con)
+    elseif (count($segments) >= 1 && $segments[0] === 'tin-tri-tue-nhan-tao') {
+        $subCadence = $segments[1] ?? '';
+        $cadenceMap = [
+            'theo-ngay' => [
+                'vi' => 'Bản tin Trí tuệ nhân tạo theo Ngày',
+                'en' => 'AI News & Intelligence — Daily Briefs',
+                'zh' => '人工智能快讯 — 每日简报',
+            ],
+            'theo-tuan' => [
+                'vi' => 'Bản tin Trí tuệ nhân tạo theo Tuần',
+                'en' => 'AI News & Intelligence — Weekly Digests',
+                'zh' => '人工智能快讯 — 每周综述',
+            ],
+            'theo-thang' => [
+                'vi' => 'Bản tin Trí tuệ nhân tạo theo Tháng',
+                'en' => 'AI News & Intelligence — Monthly Reports',
+                'zh' => '人工智能快讯 — 月度报告',
+            ],
+            'theo-nam' => [
+                'vi' => 'Toàn cảnh Trí tuệ nhân tạo theo Năm',
+                'en' => 'AI Outlook — Annual Yearbooks',
+                'zh' => '人工智能全景 — 年度报告',
+            ],
+        ];
+        $subTitle = $cadenceMap[$subCadence] ?? [
+            'vi' => 'Bản tin Trí tuệ nhân tạo — Tổng hợp Ngày, Tuần, Tháng, Năm',
+            'en' => 'AI News & Intelligence — Daily, Weekly, Monthly & Annual Reports',
+            'zh' => '人工智能快讯 — 按日、周、月、年汇总分析',
+        ];
+        $pageTitleBase = $isZh ? $subTitle['zh'] : ($isEn ? $subTitle['en'] : $subTitle['vi']);
+        $title = $pageTitleBase . ' | VNEconomics';
+        $desc = $isZh
+            ? '按日、周、月、年系统汇总与深度解析人工智能前沿动态：基础模型、AI 智能体、算力芯片、投融资、开源生态与治理政策，配备交互式图表。'
+            : ($isEn
+                ? 'Structured synthesis of artificial intelligence across daily, weekly, monthly, and annual cadences: foundation models, AI agents, compute infrastructure, funding, open-source, and governance.'
+                : 'Tổng hợp và phân tích diễn biến Trí tuệ nhân tạo theo Ngày, Tuần, Tháng, Năm: mô hình nền tảng, AI Agent, hạ tầng GPU, đầu tư, mã nguồn mở và chính sách AI kèm biểu đồ chuẩn hóa.');
+        $bodyHtml = '<main><h1>' . htmlspecialchars($pageTitleBase, ENT_QUOTES, 'UTF-8') . '</h1><p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p></main>';
+        $schemas[] = [
+            '@context' => 'https://schema.org',
+            '@type' => 'CollectionPage',
+            'name' => $pageTitleBase,
+            'description' => $desc,
+            'url' => $canonical,
+            'publisher' => ['@type' => 'Organization', 'name' => 'VNEconomics'],
+        ];
+    }
+    // 5. Bài viết / Trang tĩnh / Hồ sơ Công khai (/<slug>/)
+    elseif (count($segments) === 1) {
+        $slug = vneSanitizeSlug($segments[0]);
+        $post = null;
+        if ($pdo) {
+            $stmt = $pdo->prepare(
+                "SELECT p.*, u.display_name AS author_name FROM posts p LEFT JOIN users u ON p.author_id = u.id WHERE p.slug = :s AND p.status = 'published' LIMIT 1"
+            );
+            $stmt->execute([':s' => $slug]);
+            $post = $stmt->fetch() ?: null;
+        }
+        if (!$post) {
+            $fallbackPost = vneSsrFindInSeoIndex('posts', $slug);
+            if ($fallbackPost) {
+                $postFile = dirname(__DIR__) . '/posts-content/' . $slug . '.json';
+                $postContent = '';
+                if (file_exists($postFile)) {
+                    $pJson = json_decode((string)@file_get_contents($postFile), true);
+                    if (is_array($pJson)) {
+                        $postContent = (string)($pJson['content_html'] ?? '');
+                    }
+                }
+                $post = [
+                    'title' => $fallbackPost['title'] ?? $slug,
+                    'seo_title' => $fallbackPost['seo_title'] ?? '',
+                    'seo_desc' => $fallbackPost['seo_desc'] ?? '',
+                    'tldr_summary' => $fallbackPost['tldr_summary'] ?? ($fallbackPost['excerpt'] ?? ''),
+                    'featured_image' => $fallbackPost['featured_image'] ?? '',
+                    'author_name' => $fallbackPost['author_name'] ?? 'Ban Biên Tập VNEconomics',
+                    'published_at' => $fallbackPost['published_at'] ?? '2026-01-01T00:00:00Z',
+                    'updated_at' => $fallbackPost['published_at'] ?? '2026-01-01T00:00:00Z',
+                    'content_html' => $postContent,
+                ];
+            }
+        }
+        if ($post) {
+            $postSuffix = $isZh ? '.zh.json' : ($isEn ? '.en.json' : '.json');
+            $localizedPostFile = dirname(__DIR__) . '/posts-content/' . $slug . $postSuffix;
+            $localizedFileJson = file_exists($localizedPostFile)
+                ? json_decode((string)@file_get_contents($localizedPostFile), true)
+                : null;
+
+            if ($isZh) {
+                $pTitle = !empty($post['title_zh']) ? (string)$post['title_zh'] : (string)($localizedFileJson['title'] ?? $post['title_en'] ?? $post['title']);
+                $pSeoTitle = !empty($post['seo_title_zh']) ? (string)$post['seo_title_zh'] : ($pTitle . ' | VNEconomics');
+                $pTldr = !empty($post['tldr_summary_zh']) ? (string)$post['tldr_summary_zh'] : (string)($localizedFileJson['tldr_summary'] ?? $post['tldr_summary_en'] ?? '');
+                $pSeoDesc = !empty($post['seo_desc_zh']) ? (string)$post['seo_desc_zh'] : ($pTldr ?: $desc);
+                $pBody = !empty($post['content_html_zh']) ? (string)$post['content_html_zh'] : (string)($localizedFileJson['content_html'] ?? '');
+                $tldrHeading = '核心摘要';
+            } elseif ($isEn) {
+                $pTitle = !empty($post['title_en']) ? (string)$post['title_en'] : (string)($localizedFileJson['title'] ?? $post['title']);
+                $pSeoTitle = !empty($post['seo_title_en']) ? (string)$post['seo_title_en'] : ($pTitle . ' | VNEconomics');
+                $pTldr = !empty($post['tldr_summary_en']) ? (string)$post['tldr_summary_en'] : (string)($localizedFileJson['tldr_summary'] ?? '');
+                $pSeoDesc = !empty($post['seo_desc_en']) ? (string)$post['seo_desc_en'] : ($pTldr ?: $desc);
+                $pBody = !empty($post['content_html_en']) ? (string)$post['content_html_en'] : (string)($localizedFileJson['content_html'] ?? '');
+                $tldrHeading = 'Executive Summary (TL;DR)';
+            } else {
+                $pTitle = (string)$post['title'];
+                $pSeoTitle = !empty($post['seo_title']) ? (string)$post['seo_title'] : ($pTitle . ' | VNEconomics');
+                $pTldr = (string)($post['tldr_summary'] ?? '');
+                $pSeoDesc = !empty($post['seo_desc']) ? (string)$post['seo_desc'] : ($pTldr ?: $desc);
+                $pBody = (string)($post['content_html'] ?? '');
+                $tldrHeading = 'Tóm tắt cốt lõi';
+            }
+
+            $title = $pSeoTitle;
+            $desc = $pSeoDesc;
+            if (!empty($post['featured_image'])) {
+                $ogImage = str_starts_with($post['featured_image'], 'http') ? $post['featured_image'] : $baseUrl . $post['featured_image'];
+            }
+            $tldr = $pTldr !== ''
+                ? '<section aria-label="' . $tldrHeading . '"><h2>' . $tldrHeading . '</h2><p>' . htmlspecialchars($pTldr, ENT_QUOTES, 'UTF-8') . '</p></section>'
+                : '';
+            $bodyHtml = '<article><h1>' . htmlspecialchars($pTitle, ENT_QUOTES, 'UTF-8') . '</h1>'
+                . $tldr . vneSanitizeHtml($pBody) . '</article>';
+
+            $schemas[] = [
+                '@context'      => 'https://schema.org',
+                '@type'         => 'Article',
+                'headline'      => $pTitle,
+                'description'   => $desc,
+                'datePublished' => $post['published_at'],
+                'dateModified'  => $post['updated_at'],
+                'author'        => ['@type' => 'Person', 'name' => $post['author_name'] ?: 'Ban Biên Tập VNEconomics'],
+                'publisher'     => ['@type' => 'Organization', 'name' => 'VNEconomics'],
+            ];
+
+            if (!empty($post['faq_json'])) {
+                $faqs = json_decode((string)$post['faq_json'], true);
+                if (is_array($faqs) && !empty($faqs)) {
+                    $mainEntity = array_map(static fn($f) => [
+                        '@type'          => 'Question',
+                        'name'           => $f['q'] ?? '',
+                        'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f['a'] ?? ''],
+                    ], $faqs);
+                    $schemas[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $mainEntity];
+                }
+            }
+        } else {
+            // Kiểm tra Hồ sơ công khai cá nhân ở root (/<custom_handle>)
+            $profileRow = null;
+            $cleanHandle = strtolower(preg_replace('/[^a-z0-9_-]/i', '', ltrim($segments[0], '@')));
+            if ($cleanHandle !== '') {
+                try {
+                    $pStmt = $pdo->prepare("SELECT * FROM vne_public_profiles WHERE original_handle = :h1 OR custom_handle = :h2 LIMIT 1");
+                    $pStmt->execute([':h1' => $cleanHandle, ':h2' => $cleanHandle]);
+                    $profileRow = $pStmt->fetch() ?: null;
+                } catch (\Throwable $e) {}
+            }
+
+            $knownRoutes = [
+                'kinh-te-so', 'blockchain-tai-san-so', 'ai-cong-nghe', 'digital-marketing', 'nghien-cuu-khoa-hoc', 'tin-kinh-te-viet-nam', 'tin-tai-san-so', 'tin-tri-tue-nhan-tao',
+                'thu-vien-sach', 'nguon-hoc-lieu-mo', 'tu-sach-cong-cong', 'tu-sach-cua-toi', 'hoc-vien', 'tu-dien', 'thi-truong', 'du-bao', 'mo-phong', 'tin-quoc-te',
+                'gia-vang', 'gia-crypto', 'ty-gia-ngoai-te', 'lai-suat-ngan-hang', 'lai-suat-vay-ngan-hang', 'gia-chung-khoan',
+                'learn-and-earn', 'luyen-tap', 'tai-khoan', 'user', 'cardano-hub', 'ai-lab', 'ai-skills',
+                've-chung-toi', 'contact', 'hop-tac-dang-bai', 'bao-gia-quang-cao', 'terms-of-use', 'privacy-and-cookie-policy', 'founder',
+            ];
+
+            if ($slug === 'founder') {
+                if ($isZh) {
+                    $title = '陈青松硕士 (MBA) — 创始人兼管理员 | VNEconomics';
+                    $desc = '陈青松硕士 (Tran Thanh Tung, MBA) 的学术与行业履历 — 阮必成大学 (NTTU) 数字经济系副主任兼 VNEconomics 创始人 (ORCID: 0009-0003-9206-916X)。';
+                } elseif ($isEn) {
+                    $title = 'Tran Thanh Tung, MBA — Founder & Admin | VNEconomics';
+                    $desc = 'Academic & industry profile of Tran Thanh Tung, MBA — Deputy Head of Digital Economics Department at NTTU and Founder of VNEconomics (ORCID: 0009-0003-9206-916X).';
+                } else {
+                    $title = 'ThS. Trần Thanh Tùng (MBA) — Nhà sáng lập & Quản trị | VNEconomics';
+                    $desc = 'Hồ sơ học thuật & chuyên môn của ThS. Trần Thanh Tùng — Phó Trưởng Bộ môn Kinh tế số (ĐH Nguyễn Tất Thành) và Nhà sáng lập nền tảng VNEconomics (ORCID: 0009-0003-9206-916X).';
+                }
+                $ogImage = $baseUrl . '/founder-tran-thanh-tung.jpg';
+                $schemas[] = [
+                    '@context'    => 'https://schema.org',
+                    '@type'       => 'Person',
+                    'name'        => 'Tran Thanh Tung',
+                    'alternateName' => 'Trần Thanh Tùng',
+                    'jobTitle'    => 'Deputy Head of Digital Economics Department & Founder of VNEconomics',
+                    'url'         => $baseUrl . '/founder/',
+                    'image'       => $ogImage,
+                    'sameAs'      => [
+                        'https://orcid.org/0009-0003-9206-916X',
+                        'https://scholar.google.com/citations?user=e-69HSYAAAAJ&hl=en',
+                        'https://www.linkedin.com/in/tranthanhtung37/',
+                    ],
+                ];
+            } elseif ($profileRow) {
+                $pHandle = (string)$profileRow['custom_handle'];
+                $title = 'Hồ sơ ' . $profileRow['display_name'] . ' (@' . $pHandle . ') | VNEconomics';
+                $desc = $profileRow['bio'] ?: $desc;
+                $canonical = $baseUrl . '/user/' . $pHandle;
+                if (!empty($profileRow['avatar_url'])) {
+                    $ogImage = str_starts_with($profileRow['avatar_url'], 'http') ? $profileRow['avatar_url'] : $baseUrl . $profileRow['avatar_url'];
+                }
+                $schemas[] = [
+                    '@context'    => 'https://schema.org',
+                    '@type'       => 'Person',
+                    'name'        => $profileRow['display_name'],
+                    'url'         => $baseUrl . '/user/' . $pHandle,
+                    'description' => $desc,
+                ];
+            } elseif (!in_array($slug, $knownRoutes, true)) {
+                try {
+                    $pdo->prepare("INSERT INTO not_found_logs (request_path, user_agent) VALUES (:p, :ua) ON DUPLICATE KEY UPDATE hit_count = hit_count + 1")
+                        ->execute([':p' => $cleanPath, ':ua' => substr((string)($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 250)]);
+                } catch (\Throwable $e) {}
+                http_response_code(404);
+            }
+        }
+    }
+}
+
+$safeTitle = htmlspecialchars($title, ENT_QUOTES, 'UTF-8');
+$safeDesc = htmlspecialchars(mb_substr(strip_tags($desc), 0, 300, 'UTF-8'), ENT_QUOTES, 'UTF-8');
+$safeCanonical = htmlspecialchars($canonical, ENT_QUOTES, 'UTF-8');
+$safeOgImg = htmlspecialchars($ogImage, ENT_QUOTES, 'UTF-8');
+?>
+<!DOCTYPE html>
+<html lang="<?php echo $isZh ? 'zh-CN' : ($isEn ? 'en' : 'vi'); ?>">
+<head>
+  <meta charset="UTF-8">
+  <title><?php echo $safeTitle; ?></title>
+  <meta name="description" content="<?php echo $safeDesc; ?>">
+  <link rel="canonical" href="<?php echo $safeCanonical; ?>">
+  <link rel="alternate" hreflang="vi" href="<?php echo htmlspecialchars($hrefVi, ENT_QUOTES, 'UTF-8'); ?>">
+  <link rel="alternate" hreflang="en" href="<?php echo htmlspecialchars($hrefEn, ENT_QUOTES, 'UTF-8'); ?>">
+  <link rel="alternate" hreflang="zh-Hans" href="<?php echo htmlspecialchars($hrefZh, ENT_QUOTES, 'UTF-8'); ?>">
+  <link rel="alternate" hreflang="x-default" href="<?php echo htmlspecialchars($hrefVi, ENT_QUOTES, 'UTF-8'); ?>">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="VNEconomics">
+  <meta property="og:url" content="<?php echo $safeCanonical; ?>">
+  <meta property="og:title" content="<?php echo $safeTitle; ?>">
+  <meta property="og:description" content="<?php echo $safeDesc; ?>">
+  <meta property="og:image" content="<?php echo $safeOgImg; ?>">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <?php foreach ($schemas as $sc): ?>
+  <script type="application/ld+json"><?php echo json_encode($sc, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES); ?></script>
+  <?php endforeach; ?>
+</head>
+<body>
+  <main><?php echo $bodyHtml ?: "<h1>{$safeTitle}</h1><p>{$safeDesc}</p>"; ?></main>
+</body>
+</html>

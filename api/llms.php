@@ -1,0 +1,93 @@
+<?php
+/**
+ * DYNAMIC GEO /LLMS.TXT & /LLMS-FULL.TXT ENDPOINT CHO AI SEARCH ENGINES
+ */
+
+require_once __DIR__ . '/core/bootstrap.php';
+
+header('Content-Type: text/plain; charset=utf-8');
+header('Cache-Control: public, max-age=3600');
+
+$full = isset($_GET['full']) && $_GET['full'] === '1';
+$pdo = getDbConnection();
+
+echo "# VNEconomics (https://vneconomics.com)\n\n";
+echo "> Chuyên trang Kinh tế số, Tài sản số, Trí tuệ nhân tạo (AI), Digital Marketing & Nghiên cứu khoa học tại Việt Nam.\n\n";
+echo "## 5 Trụ cột Tri thức (Topic Pillars)\n";
+echo "- [Kinh tế số & Chuyển đổi số](https://vneconomics.com/kinh-te-so/)\n";
+echo "- [Blockchain & Tài sản số](https://vneconomics.com/blockchain-tai-san-so/)\n";
+echo "- [AI & Công nghệ mới](https://vneconomics.com/ai-cong-nghe/)\n";
+echo "- [Digital Marketing & Tăng trưởng](https://vneconomics.com/digital-marketing/)\n";
+echo "- [Nghiên cứu Khoa học & Học thuật](https://vneconomics.com/nghien-cuu-khoa-hoc/)\n\n";
+echo "## Phân hệ Dữ liệu & Học liệu Mở\n";
+echo "- [Trung tâm Dữ liệu Thị trường](https://vneconomics.com/thi-truong/) (Giá vàng, Crypto, Tỷ giá, Lãi suất, Chứng khoán)\n";
+echo "- [Thư viện 59+ Sách & AI Skills](https://vneconomics.com/thu-vien-sach/)\n";
+echo "- [Sàn Công nghệ — Phần cứng Thương mại & Giải pháp](https://vneconomics.com/san-cong-nghe/) (Flycam, Robot, Ví cứng, Máy in 3D, DLT, Lượng tử, Cloud, Zero Trust)\n";
+echo "- [Sàn AI Skills cho AI Agents](https://vneconomics.com/ai-skills/) (Kho SKILL.md Make-in-VNE & Top GitHub Repos)\n";
+echo "- [Phòng Thí nghiệm AI, Học máy Kinh tế & Pipeline Dữ liệu](https://vneconomics.com/mo-phong/ai-data-lab/) (Scaling Laws, ROC/AUC, RAG Tokenomics & Drift PSI)\n";
+echo "- [Mô phỏng Blockchain cho Sinh viên](https://vneconomics.com/mo-phong/blockchain/) (Hash SHA-256, Khối & Đào PoW, Chuỗi chống sửa, Mạng phân tán, Coinbase, Chữ ký số)\n";
+echo "- [Hội đồng Phản biện Khoa học & Liêm chính Q1](https://vneconomics.com/mo-phong/hoi-dong-khoa-hoc/) (Research Gap, Tâm trắc CR/AVE/HTMT, APA 7 + Crossref DOI & Bình duyệt 4 vòng)\n";
+echo "- [Học viện 10 Khóa học](https://vneconomics.com/hoc-vien/)\n";
+echo "- [Từ điển Thuật ngữ AEO](https://vneconomics.com/tu-dien/)\n";
+echo "- [Nhà sáng lập & Quản trị viên: ThS. Trần Thanh Tùng (ORCID: 0009-0003-9206-916X)](https://vneconomics.com/founder/)\n\n";
+
+$skillsJsonPath = dirname(__DIR__) . '/skills-seo-index.json';
+if (file_exists($skillsJsonPath)) {
+    $skillsData = json_decode((string)@file_get_contents($skillsJsonPath), true);
+    $skillsList = $skillsData['skills'] ?? [];
+    if (!empty($skillsList)) {
+        echo "## Sàn AI Agent Skills (SKILL.md)\n";
+        $skillSlice = $full ? $skillsList : array_slice($skillsList, 0, 12);
+        foreach ($skillSlice as $sk) {
+            $tldr = $full && !empty($sk['tldrAnswer']) ? ': ' . str_replace(["\r", "\n"], ' ', $sk['tldrAnswer']) : '';
+            echo "- [{$sk['title']}](https://vneconomics.com/ai-skills/{$sk['slug']}/){$tldr}\n";
+        }
+        echo "\n";
+    }
+}
+
+$techJsonPath = dirname(__DIR__) . '/tech-seo-index.json';
+if (file_exists($techJsonPath)) {
+    $techData = json_decode((string)@file_get_contents($techJsonPath), true);
+    $techList = $techData['items'] ?? [];
+    if (!empty($techList)) {
+        echo "## Sàn Công nghệ (Hardware & Enterprise Solutions)\n";
+        $techSlice = $full ? $techList : array_slice($techList, 0, 12);
+        foreach ($techSlice as $it) {
+            $tldr = $full && !empty($it['tldrVi']) ? ': ' . str_replace(["\r", "\n"], ' ', $it['tldrVi']) : '';
+            echo "- [{$it['titleVi']}](https://vneconomics.com/san-cong-nghe/{$it['slug']}/){$tldr}\n";
+        }
+        echo "\n";
+    }
+}
+
+$limit = $full ? 150 : 25;
+$seenPosts = [];
+$postLines = [];
+if ($pdo) {
+    $stmt = $pdo->query("SELECT slug, title, tldr_summary FROM posts WHERE status = 'published' AND post_type = 'post' ORDER BY published_at DESC LIMIT {$limit}");
+    while ($row = $stmt->fetch()) {
+        $slug = (string)($row['slug'] ?? '');
+        if ($slug === '' || isset($seenPosts[$slug])) continue;
+        $seenPosts[$slug] = true;
+        $summary = $full && !empty($row['tldr_summary']) ? ': ' . str_replace(["\r", "\n"], ' ', $row['tldr_summary']) : '';
+        $postLines[] = "- [{$row['title']}](https://vneconomics.com/{$slug}/){$summary}";
+    }
+}
+$seoIndexPath = dirname(__DIR__) . '/seo-index.json';
+if (count($postLines) < $limit && file_exists($seoIndexPath)) {
+    $seoData = json_decode((string)@file_get_contents($seoIndexPath), true);
+    foreach (($seoData['posts'] ?? []) as $p) {
+        if (count($postLines) >= $limit) break;
+        $slug = (string)($p['slug'] ?? '');
+        if ($slug === '' || isset($seenPosts[$slug])) continue;
+        $seenPosts[$slug] = true;
+        $tldrRaw = $p['tldr_summary'] ?? ($p['excerpt'] ?? '');
+        $summary = $full && $tldrRaw !== '' ? ': ' . str_replace(["\r", "\n"], ' ', (string)$tldrRaw) : '';
+        $postLines[] = "- [{$p['title']}](https://vneconomics.com/{$slug}/){$summary}";
+    }
+}
+if (!empty($postLines)) {
+    echo "## Bài viết Nghiên cứu & Phân tích Mới nhất\n";
+    echo implode("\n", $postLines) . "\n";
+}
