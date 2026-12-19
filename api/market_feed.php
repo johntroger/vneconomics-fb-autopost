@@ -32,6 +32,8 @@
  *   - ?feed=commodities : 20 hàng hóa tương lai + DXY + lợi suất Mỹ 10 năm (Yahoo), đổi 1N/1T/1Th/YTD/1N
  *   - ?feed=commodity_quotes : 23 hợp đồng tương lai hàng hóa (Yahoo, cache 60 giây) cho sàn hàng hóa mô phỏng
  *   - ?feed=commodity_candles&symbol=GC=F&range=1d|5d|1mo|6mo|1y|5y : nến OHLCV một hợp đồng
+ *   - ?feed=forex_quotes : 21 cặp tiền + DXY (Yahoo, cache 60 giây) cho sàn ngoại hối mô phỏng
+ *   - ?feed=forex_candles&symbol=FX:EURUSD&range=1d|5d|1mo|6mo|1y|5y : nến OHLC một cặp tiền
  *   - ?feed=commodity_history&symbol=BZ=F&range=1mo|3mo|6mo|1y|5y|10y : lịch sử giá một hàng hóa
  *   - ?feed=fuel_vn : giá xăng dầu bán lẻ Petrolimex vùng 1/vùng 2 + các lần điều chỉnh đã lưu
  *   - ?feed=source_check : kiểm tra máy chủ gọi được Yahoo/IMF/World Bank/Petrolimex (cache 10 phút)
@@ -46,12 +48,13 @@ require_once __DIR__ . '/core/stock_prices.php';
 require_once __DIR__ . '/core/interest_rates.php';
 require_once __DIR__ . '/core/macro_commodities.php';
 require_once __DIR__ . '/core/commodity_sim.php';
+require_once __DIR__ . '/core/forex_sim.php';
 require_once __DIR__ . '/core/defi_onchain.php';
 vneBootstrapApi();
 header('Cache-Control: public, max-age=60, stale-while-revalidate=120');
 
 $feed = strtolower(trim((string)($_GET['feed'] ?? 'all')));
-$allowedFeeds = ['all', 'crypto', 'crypto_markets', 'crypto_history', 'forex', 'fx_banks', 'fx_history', 'stock_board', 'stock_history', 'stock_quote', 'gold', 'gold_history', 'macro', 'defi', 'rates', 'rates_sbv', 'rates_history', 'commodities', 'commodity_history', 'commodity_quotes', 'commodity_candles', 'fuel_vn', 'macro_vn', 'source_check', 'defi_overview', 'defi_chain_history', 'defi_activity', 'defi_stablecoins', 'defi_yields', 'onchain_network'];
+$allowedFeeds = ['all', 'crypto', 'crypto_markets', 'crypto_history', 'forex', 'fx_banks', 'fx_history', 'stock_board', 'stock_history', 'stock_quote', 'gold', 'gold_history', 'macro', 'defi', 'rates', 'rates_sbv', 'rates_history', 'commodities', 'commodity_history', 'commodity_quotes', 'commodity_candles', 'forex_quotes', 'forex_candles', 'fuel_vn', 'macro_vn', 'source_check', 'defi_overview', 'defi_chain_history', 'defi_activity', 'defi_stablecoins', 'defi_yields', 'onchain_network'];
 if (!in_array($feed, $allowedFeeds, true)) {
     vneJsonError('Invalid feed parameter.', 400);
 }
@@ -407,6 +410,12 @@ if ($feed === 'commodity_quotes') {
 }
 if ($feed === 'commodity_candles') {
     vneJsonSuccess(vneGetCommodityCandles((string)($_GET['symbol'] ?? 'GC=F'), strtolower((string)($_GET['range'] ?? '1d'))));
+}
+if ($feed === 'forex_quotes') {
+    vneJsonSuccess(vneGetForexQuotes(true));
+}
+if ($feed === 'forex_candles') {
+    vneJsonSuccess(vneGetForexCandles((string)($_GET['symbol'] ?? 'FX:EURUSD'), strtolower((string)($_GET['range'] ?? '1d'))));
 }
 if ($feed === 'commodity_history') {
     vneJsonSuccess(vneGetCommodityHistory((string)($_GET['symbol'] ?? 'BZ=F'), strtolower((string)($_GET['range'] ?? '1y'))));

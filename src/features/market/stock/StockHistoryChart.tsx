@@ -16,13 +16,15 @@ interface Props {
   lang: StockLang;
   /** Previous close, drawn as a dashed reference line on the 1-day chart */
   refLine?: number;
+  /** Fixed price decimals (e.g. 5 for EUR/USD); default: stock/index formatting */
+  decimals?: number;
 }
 
 const UP = '#059669';
 const DOWN = '#E11D48';
 
 /** Price area with volume bars underneath and a hover crosshair showing OHLC and volume. */
-export const StockHistoryChart: React.FC<Props> = ({ history, lang, refLine }) => {
+export const StockHistoryChart: React.FC<Props> = ({ history, lang, refLine, decimals }) => {
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const [width, setWidth] = useState(720);
   const [hoverT, setHoverT] = useState<number | null>(null);
@@ -39,7 +41,12 @@ export const StockHistoryChart: React.FC<Props> = ({ history, lang, refLine }) =
   }, []);
 
   const bars = history.bars;
-  const fmt = history.isIndex ? formatPoints : formatPrice;
+  const fmt =
+    decimals !== undefined
+      ? (v: number, l: StockLang) => v.toLocaleString(l === 'vi' ? 'vi-VN' : 'en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })
+      : history.isIndex
+        ? formatPoints
+        : formatPrice;
   const base = refLine && history.range === '1d' ? refLine : bars[0]?.o || bars[0]?.c || 0;
   const last = bars[bars.length - 1]?.c ?? 0;
   const color = last >= base ? UP : DOWN;
@@ -93,7 +100,7 @@ export const StockHistoryChart: React.FC<Props> = ({ history, lang, refLine }) =
   const hi = hover ? bars.indexOf(hover) : -1;
   const hx = hi >= 0 ? x(hi) : 0;
   const tipLeft = hover ? Math.min(Math.max(hx + 10, m.left), width - 186) : 0;
-  const axis = (v: number) => v.toLocaleString(lang === 'vi' ? 'vi-VN' : 'en-US', { maximumFractionDigits: history.isIndex ? 0 : 2 });
+  const axis = (v: number) => v.toLocaleString(lang === 'vi' ? 'vi-VN' : 'en-US', { maximumFractionDigits: decimals ?? (history.isIndex ? 0 : 2) });
   const gid = `stg-${history.symbol}-${history.range}`;
 
   return (
