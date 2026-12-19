@@ -7,6 +7,7 @@ import {
   spendVnePoints,
 } from '../game/vneGameService.ts';
 import { tx } from '../../core/i18n/i18nService.ts';
+import { canRetire, instrumentOf, retireBonusVne, retirementSerial, treesForTons } from './carbon/carbonSimModel.ts';
 
 // Fixed Exchange Peg: 1 VNE Point = 1,000 VND (matches Vietnam Stock Board standard 1,000 VND unit)
 export const VNE_PEG_VND = 1000;
@@ -404,7 +405,7 @@ export function computeLiquidationPrice(
 
 /** Price text for notices: forex quotes are exchange rates (e.g. 1.04235), the other boards are VNE prices. */
 function pxLabel(kind: ExchangeKind, price: number): string {
-  return kind === 'forex' ? `${price}` : `${price} VNE`;
+  return kind === 'forex' ? `${price}` : kind === 'carbon' ? `${price} VNE/tCO2e` : `${price} VNE`;
 }
 
 export function placeExchangeOrder(params: {
@@ -836,7 +837,24 @@ export interface CarbonRetirementStats {
   retirementsCount: number;
 }
 
+/** One simulated retirement certificate (newest first in storage). */
+export interface CarbonRetirementRecord {
+  id: string;
+  serial: string;
+  symbol: string;
+  code: string;
+  pairLabel: string;
+  tons: number;
+  trees: number;
+  valueVne: number;
+  beneficiary: string;
+  purpose: string;
+  bonusVne: number;
+  retiredAt: string;
+}
+
 const KEY_CARBON_RETIRED = 'vne_sim_carbon_retired_v1';
+const KEY_CARBON_RETIREMENTS = 'vne_sim_carbon_retirements_v1';
 
 export function getCarbonRetirementStats(): CarbonRetirementStats {
   return readJson<CarbonRetirementStats>(KEY_CARBON_RETIRED, {
@@ -846,12 +864,29 @@ export function getCarbonRetirementStats(): CarbonRetirementStats {
   });
 }
 
-export function retireCarbonPosition(positionId: string): {
+export function getCarbonRetirements(): CarbonRetirementRecord[] {
+  const list = readJson<CarbonRetirementRecord[]>(KEY_CARBON_RETIREMENTS, []);
+  return Array.isArray(list) ? list : [];
+}
+
+function vnDateKey(iso: string): string {
+  return new Date(new Date(iso).getTime() + 7 * 3600 * 1000).toISOString().slice(0, 10);
+}
+
+/**
+ * Retire (cancel) a fully paid carbon long: the tonnes leave the portfolio for good and a
+ * certificate is recorded. Leveraged or short positions cannot be retired. The ESG bonus is
+ * 5% of the credit's value (at most 15 VNE, 3 bonuses a day) so retiring never pays more than it costs.
+ */
+export function retireCarbonPosition(
+  positionId: string,
+  opts: { beneficiary?: string; purpose?: string } = {},
+): {
   ok: boolean;
   message: string;
   stats: CarbonRetirementStats;
+  record?: CarbonRetirementRecord;
 } {
-  const isEn = getLanguage() !== 'vi';
   const allPos = readJson<SimExchangePosition[]>(KEY_OPEN_POS, []);
   const target = allPos.find((p) => p.id === positionId && p.marketKind === 'carbon');
   const currentStats = getCarbonRetirementStats();
@@ -862,11 +897,28 @@ export function retireCarbonPosition(positionId: string): {
       message: tx({ vi: "Không tìm thấy vị thế tín chỉ Carbon.", en: "Carbon credit position not found.", zh: "未找到碳信用持仓。" }),
     };
   }
+  if (!canRetire(target)) {
+    return {
+      ok: false,
+      stats: currentStats,
+      message: tx({
+        vi: "Chỉ khử được tín chỉ đã mua đủ tiền (lệnh Mua, đòn bẩy 1x). Vị thế bán khống hoặc dùng đòn bẩy phải đóng trước.",
+        en: "Only fully paid credits can be retired (Buy, 1x leverage). Close short or leveraged positions instead.",
+        zh: "只有全额买入的信用（买入、1 倍杠杆）才能注销。做空或杠杆仓位请先平仓。",
+      }),
+    };
+  }
 
-  const pairSpec = CARBON_EXCHANGE_PAIRS.find((c) => c.symbol === target.symbol);
-  const treesPerTon = pairSpec?.treesPerTon ?? 45;
+  const inst = instrumentOf(target.symbol);
+  const legacy = CARBON_EXCHANGE_PAIRS.find((c) => c.symbol === target.symbol);
+  const code = inst?.code ?? legacy?.code ?? target.symbol;
   const tons = Number(target.units.toFixed(4));
-  const treesEq = Math.max(1, Math.round(tons * treesPerTon));
+  const treesEq = treesForTons(tons);
+  const now = new Date().toISOString();
+  const today = vnDateKey(now);
+  const history = getCarbonRetirements();
+  const bonusesToday = history.filter((r) => r.bonusVne > 0 && vnDateKey(r.retiredAt) === today).length;
+  const bonus = hasRegisteredAccount() ? retireBonusVne(target.marginVne, bonusesToday) : 0;
 
   writeJson(
     KEY_OPEN_POS,
@@ -880,20 +932,41 @@ export function retireCarbonPosition(positionId: string): {
   };
   writeJson(KEY_CARBON_RETIRED, nextStats);
 
-  if (hasRegisteredAccount()) {
+  const record: CarbonRetirementRecord = {
+    id: `ret_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+    serial: retirementSerial(code, now, positionId),
+    symbol: target.symbol,
+    code,
+    pairLabel: target.pairLabel,
+    tons,
+    trees: treesEq,
+    valueVne: Number(target.marginVne.toFixed(2)),
+    beneficiary: (opts.beneficiary || '').trim().slice(0, 80),
+    purpose: (opts.purpose || '').trim().slice(0, 120),
+    bonusVne: bonus,
+    retiredAt: now,
+  };
+  writeJson(KEY_CARBON_RETIREMENTS, [record, ...history].slice(0, 100));
+
+  if (bonus > 0) {
     claimPracticePoints(
-      15,
-      isEn
-        ? `Carbon Offset ESG Bonus (${tons} tCO2e ≈ ${treesEq} trees)`
-        : `Thưởng ESG Khử Carbon (${tons} tCO2e ≈ ${treesEq} cây xanh)`,
+      bonus,
+      tx({
+        vi: `Thưởng ESG khử ${tons} tCO2e ${code}`,
+        en: `ESG bonus for retiring ${tons} tCO2e ${code}`,
+        zh: `注销 ${tons} 吨 ${code} 的 ESG 奖励`,
+      }),
     );
   }
 
   return {
     ok: true,
     stats: nextStats,
-    message: isEn
-      ? `Retired ${tons} tCO2e (≈ ${treesEq} trees for Yêu Trồng Cây)! Earned +15 VNE ESG Bonus.`
-      : `Đã khử ${tons} tCO2e (tương đương ${treesEq} cây xanh dự án Yêu Trồng Cây)! Thưởng +15 VNE ESG.`,
+    record,
+    message: tx({
+      vi: `Đã khử ${tons} tCO2e ${code} (số sê-ri ${record.serial}), tương đương lượng CO2 khoảng ${treesEq} cây trưởng thành hấp thụ trong một năm.${bonus > 0 ? ` Thưởng ESG +${bonus} VNE.` : ''}`,
+      en: `Retired ${tons} tCO2e ${code} (serial ${record.serial}), about what ${treesEq} mature trees absorb in a year.${bonus > 0 ? ` ESG bonus +${bonus} VNE.` : ''}`,
+      zh: `已注销 ${tons} 吨 ${code}（序列号 ${record.serial}），约相当于 ${treesEq} 棵成年树一年的吸收量。${bonus > 0 ? `ESG 奖励 +${bonus} VNE。` : ''}`,
+    }),
   };
 }

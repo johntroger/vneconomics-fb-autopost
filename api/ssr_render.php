@@ -15,6 +15,7 @@ require_once __DIR__ . '/core/interest_rates.php';
 require_once __DIR__ . '/core/macro_commodities.php';
 require_once __DIR__ . '/core/commodity_sim.php';
 require_once __DIR__ . '/core/forex_sim.php';
+require_once __DIR__ . '/core/carbon_sim.php';
 require_once __DIR__ . '/core/defi_onchain.php';
 
 $baseUrl = 'https://vneconomics.com';
@@ -581,6 +582,74 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             'applicationCategory' => 'EducationalApplication',
             'operatingSystem' => 'Web',
             'url' => $baseUrl . $localePrefix . '/mo-phong/san-ngoai-hoi/',
+            'description' => $desc,
+        ];
+        $schemas[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faqEntities];
+    }
+    // 4c6. Sàn Tín chỉ Carbon Mô phỏng (/mo-phong/san-tin-chi-carbon/)
+    elseif (count($segments) >= 2 && $segments[0] === 'mo-phong' && $segments[1] === 'san-tin-chi-carbon') {
+        $title = $isZh
+            ? '碳信用模拟交易所：越南 VN2025、欧盟 EUA 实时碳价、CBAM 计算器 | VNEconomics'
+            : ($isEn
+                ? 'Carbon Credit Exchange Simulator: Vietnam VN2025, live EU ETS price, CBAM calculator | VNEconomics'
+                : 'Sàn Tín chỉ Carbon Mô phỏng: hạn ngạch VN2025, giá EU ETS thật, máy tính CBAM | VNEconomics');
+        $desc = $isZh
+            ? '用 VNE 积分练习碳交易：越南河内证券交易所 VN2025 配额、欧盟 EUA 实时价、英国、加州、中国碳价及自愿市场信用（ARR、REDD+、CORSIA、生物炭）；模拟越南火电、钢铁、水泥企业配额履约，计算出口欧盟的 CBAM 成本，并练习注销碳信用。'
+            : ($isEn
+                ? 'Practise carbon trading with VNE Points: Vietnam’s VN2025 allowance on HNX, the live EU allowance price, UK, California and China carbon prices and voluntary credits (ARR, REDD+, CORSIA, biochar); simulate quota compliance for a Vietnamese power, steel or cement plant, estimate CBAM costs on EU exports and practise retiring credits.'
+                : 'Luyện giao dịch carbon bằng VNE Points: hạn ngạch VN2025 trên sàn HNX, giá hạn ngạch châu Âu (EUA) thật, giá carbon Anh, California, Trung Quốc và tín chỉ tự nguyện (ARR, REDD+, CORSIA, biochar); mô phỏng nhà máy nhiệt điện, thép, xi măng tuân thủ hạn ngạch, tính chi phí CBAM khi xuất khẩu sang EU và thực hành khử tín chỉ.');
+        $faqSsr = $isZh ? [
+            ['碳信用模拟交易所使用真钱吗？', '不使用。您使用 VNE 积分（学习积分，约定 1 VNE = 1,000 越南盾）交易，不能充值或提现。欧盟碳价为每分钟更新的实时价格；其他价格为已公布的真实价格，并注明日期和来源。'],
+            ['越南已有碳交易平台吗？', '有。试点碳交易平台于 2026 年 6 月 29 日在河内证券交易所（HNX）启动，由越南证券存管结算公司负责存管和结算。110 家火电、钢铁和水泥设施获得 2025–2026 年逾 5.11 亿吨配额。首场交易 VN2025 约 1,200 吨，收盘价 130,000 越南盾/吨。'],
+            ['配额与碳信用有何不同？', '配额是政府在总量上限下发放的排放权，不足时必须购买。碳信用证明某项目减少或清除了 1 吨二氧化碳当量；在越南，设施可用合格信用抵消最多 30% 的配额。'],
+            ['CBAM 对越南出口企业有何影响？', '自 2026 年起，出口欧盟的钢铁、水泥、铝和化肥须按隐含排放承担 CBAM 证书成本。2026 年仅 2.5% 的排放需购买证书，2034 年逐步升至 100%。在越南实际支付的碳价可以扣除。'],
+        ] : ($isEn ? [
+            ['Does the carbon exchange simulator use real money?', 'No. You trade with VNE Points (learning points, 1 VNE = VND 1,000 by convention) and cannot deposit or withdraw money. The EU ETS price is live, refreshed every minute; the other prices are real published prices shown with their date and source.'],
+            ['Does Vietnam have a carbon exchange?', 'Yes. The pilot carbon exchange opened on 29 June 2026 at the Hanoi Stock Exchange (HNX), with VSDC handling custody and settlement. 110 power, steel and cement facilities received over 511 million tonnes of quota for 2025–2026. The first session traded about 1,200 t of VN2025, closing at VND 130,000 per tonne.'],
+            ['How do allowances differ from carbon credits?', 'An allowance is a government-issued right to emit under a cap; if you are short you must buy. A credit certifies that a project reduced or removed one tonne of CO2e; in Vietnam facilities may use eligible credits for up to 30% of their quota.'],
+            ['How does CBAM affect Vietnamese exporters?', 'From 2026, steel, cement, aluminium and fertiliser exported to the EU carry a CBAM certificate cost based on embedded emissions. In 2026 only 2.5% of those emissions need certificates, rising to 100% in 2034. Carbon prices actually paid in Vietnam are deducted.'],
+        ] : [
+            ['Sàn tín chỉ carbon mô phỏng có dùng tiền thật không?', 'Không. Bạn giao dịch bằng VNE Points (điểm học tập, quy ước 1 VNE = 1.000 đồng), không nạp hay rút được tiền thật. Giá EU ETS là giá thật cập nhật mỗi phút; các giá khác là giá thật đã công bố, có ghi ngày và nguồn.'],
+            ['Việt Nam đã có sàn giao dịch carbon chưa?', 'Có. Sàn giao dịch carbon thí điểm khai trương ngày 29/06/2026 tại Sở Giao dịch Chứng khoán Hà Nội (HNX), VSDC lưu ký và thanh toán. 110 cơ sở nhiệt điện, thép, xi măng được phân bổ hơn 511 triệu tấn hạn ngạch cho 2025–2026. Phiên đầu khớp khoảng 1.200 tấn mã VN2025, đóng cửa 130.000 đồng/tấn.'],
+            ['Hạn ngạch và tín chỉ carbon khác nhau thế nào?', 'Hạn ngạch là quyền phát thải do Nhà nước cấp trong hệ thống có trần; thiếu thì phải mua. Tín chỉ là chứng nhận một dự án đã giảm hoặc hấp thụ 1 tấn CO2e; ở Việt Nam cơ sở được dùng tín chỉ đủ điều kiện để bù trừ tối đa 30% hạn ngạch.'],
+            ['CBAM ảnh hưởng gì tới doanh nghiệp xuất khẩu Việt Nam?', 'Từ 2026, thép, xi măng, nhôm, phân bón xuất sang EU phải chịu chi phí chứng chỉ CBAM theo lượng phát thải ẩn. Năm 2026 chỉ 2,5% phát thải phải mua chứng chỉ, tăng dần tới 100% năm 2034. Giá carbon đã thực trả ở Việt Nam được trừ.'],
+        ]);
+        $bodyHtml = '<section><h1>' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . '</h1><p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p><ul>';
+        $co2 = function_exists('vneGetCarbonQuotes') ? vneGetCarbonQuotes(false) : [];
+        foreach (($co2['items'] ?? []) as $it) {
+            $id = (string)($it['id'] ?? '');
+            if (!in_array($id, ['EUA', 'KCCA', 'KRBN'], true)) continue;
+            $px = (float)($it['price'] ?? 0);
+            $prev = (float)($it['prevClose'] ?? 0);
+            $pct = $prev > 0 ? ($px - $prev) / $prev * 100 : 0;
+            $label = $id === 'EUA' ? 'EU ETS (EUA, EUR/t)' : ($id === 'KCCA' ? 'KCCA ETF (USD)' : 'KRBN ETF (USD)');
+            $bodyHtml .= '<li>' . htmlspecialchars($label, ENT_QUOTES, 'UTF-8') . ': ' . number_format($px, 2, '.', ',') . ' (' . sprintf('%+.2f', $pct) . '%)</li>';
+        }
+        $refs = [
+            ['VN2025 (HNX, 29/06/2026)', '130,000 VND/t'],
+            ['UK ETS (11/2026)', '£63.52/t'],
+            ['California CCA (18/11/2026)', '$32.88/t'],
+            ['China CEA (11/2026)', '¥91.33/t'],
+            ['CBAM Q3/2026', '€82.32/t'],
+            ['CORSIA (18/11/2026)', '$13.00/t'],
+        ];
+        foreach ($refs as [$k, $v]) {
+            $bodyHtml .= '<li>' . htmlspecialchars($k . ': ' . $v, ENT_QUOTES, 'UTF-8') . '</li>';
+        }
+        $bodyHtml .= '</ul>';
+        $faqEntities = [];
+        foreach ($faqSsr as [$q, $a]) {
+            $bodyHtml .= '<h2>' . htmlspecialchars($q, ENT_QUOTES, 'UTF-8') . '</h2><p>' . htmlspecialchars($a, ENT_QUOTES, 'UTF-8') . '</p>';
+            $faqEntities[] = ['@type' => 'Question', 'name' => $q, 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $a]];
+        }
+        $bodyHtml .= '</section>';
+        $schemas[] = [
+            '@context' => 'https://schema.org',
+            '@type' => 'WebApplication',
+            'name' => 'VNEconomics Carbon Credit Exchange Simulator',
+            'applicationCategory' => 'EducationalApplication',
+            'operatingSystem' => 'Web',
+            'url' => $baseUrl . $localePrefix . '/mo-phong/san-tin-chi-carbon/',
             'description' => $desc,
         ];
         $schemas[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faqEntities];
