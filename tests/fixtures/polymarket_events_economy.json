@@ -1,0 +1,315 @@
+[
+ {
+  "slug": "how-many-fed-rate-cuts-in-2026",
+  "title": "How many Fed rate cuts in 2026?",
+  "endDate": "2027-01-01T04:59:00Z",
+  "volume": 57685129.467468,
+  "volume24hr": 9681.209782,
+  "liquidity": 3195181.647459,
+  "active": true,
+  "closed": false,
+  "tags": [
+   {
+    "slug": "rewards-200-4pt5-50"
+   },
+   {
+    "slug": "fed-rates"
+   },
+   {
+    "slug": "economic-policy"
+   },
+   {
+    "slug": "fed"
+   },
+   {
+    "slug": "business"
+   },
+   {
+    "slug": "economy"
+   },
+   {
+    "slug": "finance"
+   },
+   {
+    "slug": "kevin-warsh"
+   }
+  ],
+  "markets": [
+   {
+    "question": "Will no Fed rate cuts happen in 2026?",
+    "groupItemTitle": "0 (0 bps)",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcomePrices": "[\"0.9965\", \"0.0035\"]",
+    "bestBid": 0.996,
+    "bestAsk": 0.997,
+    "lastTradePrice": 0.996,
+    "oneWeekPriceChange": 0.002,
+    "active": true,
+    "closed": false
+   },
+   {
+    "question": "Will 1 Fed rate cut happen in 2026?",
+    "groupItemTitle": "1 (25 bps)",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcomePrices": "[\"0.0015\", \"0.9985\"]",
+    "bestBid": 0.001,
+    "bestAsk": 0.002,
+    "lastTradePrice": 0.001,
+    "active": true,
+    "closed": false
+   }
+  ]
+ },
+ {
+  "slug": "fed-decision-in-january-20260729233815502",
+  "title": "Fed Decision in January?",
+  "endDate": "2027-01-28T04:59:00Z",
+  "volume": 21522402.71866,
+  "volume24hr": 1354660.265837,
+  "liquidity": 3099266.738444721,
+  "active": true,
+  "closed": false,
+  "tags": [
+   {
+    "slug": "fed"
+   },
+   {
+    "slug": "fomc"
+   },
+   {
+    "slug": "trump"
+   },
+   {
+    "slug": "economy"
+   },
+   {
+    "slug": "fed-rates"
+   }
+  ],
+  "markets": [
+   {
+    "question": "Will the Fed decrease interest rates by 50+ bps after the January 2027 meeting?",
+    "groupItemTitle": "50+ bps decrease",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcomePrices": "[\"0.0065\", \"0.9935\"]",
+    "bestBid": 0.006,
+    "bestAsk": 0.007,
+    "lastTradePrice": 0.007,
+    "oneWeekPriceChange": -0.003,
+    "active": true,
+    "closed": false
+   },
+   {
+    "question": "Will the Fed decrease interest rates by 25 bps after the January 2027 meeting?",
+    "groupItemTitle": "25 bps decrease",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcomePrices": "[\"0.0035\", \"0.9965\"]",
+    "bestBid": 0.003,
+    "bestAsk": 0.004,
+    "lastTradePrice": 0.004,
+    "oneWeekPriceChange": -0.004,
+    "active": true,
+    "closed": false
+   },
+   {
+    "question": "Will there be no change in Fed interest rates after the January 2027 meeting?",
+    "groupItemTitle": "No change",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcomePrices": "[\"0.155\", \"0.845\"]",
+    "bestBid": 0.15,
+    "bestAsk": 0.16,
+    "lastTradePrice": 0.15,
+    "oneDayPriceChange": -0.01,
+    "oneWeekPriceChange": -0.08,
+    "active": true,
+    "closed": false
+   },
+   {
+    "question": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?",
+    "groupItemTitle": "25 bps increase",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcomePrices": "[\"0.825\", \"0.175\"]",
+    "bestBid": 0.82,
+    "bestAsk": 0.83,
+    "lastTradePrice": 0.82,
+    "oneWeekPriceChange": 0.08,
+    "active": true,
+    "closed": false
+   },
+   {
+    "question": "Will the Fed increase interest rates by 50+ bps after the January 2027 meeting?",
+    "groupItemTitle": "50+ bps increase",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcomePrices": "[\"0.0115\", \"0.9885\"]",
+    "bestBid": 0.011,
+    "bestAsk": 0.012,
+    "lastTradePrice": 0.012,
+    "oneDayPriceChange": 0.002,
+    "oneWeekPriceChange": -0.003,
+    "active": true,
+    "closed": false
+   }
+  ]
+ },
+ {
+  "slug": "strait-of-hormuz-traffic-returns-to-normal-by-december-31",
+  "title": "Strait of Hormuz traffic returns to normal by December 31?",
+  "endDate": "2027-01-01T04:59:00Z",
+  "volume": 19248471.428017,
+  "volume24hr": 8385.749768,
+  "liquidity": 434726.433432,
+  "active": true,
+  "closed": false,
+  "tags": [
+   {
+    "slug": "politics"
+   },
+   {
+    "slug": "geopolitics"
+   },
+   {
+    "slug": "economy"
+   },
+   {
+    "slug": "oil"
+   }
+  ],
+  "markets": [
+   {
+    "question": "Strait of Hormuz traffic returns to normal by December 31?",
+    "groupItemTitle": "",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcomePrices": "[\"0.0035\", \"0.9965\"]",
+    "bestBid": 0.003,
+    "bestAsk": 0.004,
+    "lastTradePrice": 0.003,
+    "active": true,
+    "closed": false
+   }
+  ]
+ },
+ {
+  "slug": "us-recession-by-end-of-2026",
+  "title": "US recession by end of 2026?",
+  "endDate": "2026-12-31T00:00:00Z",
+  "volume": 2649623.137422,
+  "volume24hr": 1895.557924,
+  "liquidity": 140205.536956012,
+  "active": true,
+  "closed": false,
+  "tags": [
+   {
+    "slug": "business"
+   },
+   {
+    "slug": "economy"
+   },
+   {
+    "slug": "economic-policy"
+   }
+  ],
+  "markets": [
+   {
+    "question": "US recession by end of 2026?",
+    "groupItemTitle": "",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcomePrices": "[\"0.0125\", \"0.9875\"]",
+    "bestBid": 0.012,
+    "bestAsk": 0.013,
+    "lastTradePrice": 0.013,
+    "oneWeekPriceChange": -0.0035,
+    "active": true,
+    "closed": false
+   }
+  ]
+ },
+ {
+  "slug": "bitcoin-above-on-december-21-2026",
+  "title": "Bitcoin above ___ on December 21?",
+  "endDate": "2026-12-21T17:00:00Z",
+  "volume": 900000,
+  "active": true,
+  "closed": false,
+  "tags": [
+   {
+    "slug": "crypto"
+   }
+  ],
+  "markets": [
+   {
+    "question": "Bitcoin above 46k on December 21?",
+    "groupItemTitle": "46,000",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcomePrices": "[\"0.6\", \"0.4\"]",
+    "bestBid": 0.59,
+    "bestAsk": 0.61,
+    "active": true,
+    "closed": false
+   }
+  ]
+ },
+ {
+  "slug": "will-the-us-invade-iran-before-2027",
+  "title": "Will the U.S. invade Iran before 2027?",
+  "endDate": "2027-01-01T04:59:00Z",
+  "volume": 83920000,
+  "active": true,
+  "closed": false,
+  "tags": [
+   {
+    "slug": "economy"
+   }
+  ],
+  "markets": [
+   {
+    "question": "Will the U.S. invade Iran before 2027?",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcomePrices": "[\"0.02\", \"0.98\"]",
+    "bestBid": 0.019,
+    "bestAsk": 0.021,
+    "active": true,
+    "closed": false
+   }
+  ]
+ },
+ {
+  "slug": "bitcoin-vs-gold-vs-sp-500-in-2026",
+  "title": "Bitcoin vs. Gold vs. S&P 500 in 2026",
+  "endDate": "2027-01-01T04:59:00Z",
+  "volume": 1128000,
+  "volume24hr": 5000,
+  "active": true,
+  "closed": false,
+  "tags": [
+   {
+    "slug": "crypto"
+   },
+   {
+    "slug": "commodities"
+   }
+  ],
+  "markets": [
+   {
+    "question": "Bitcoin best performer in 2026?",
+    "groupItemTitle": "Bitcoin",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcomePrices": "[\"0.02\", \"0.98\"]",
+    "bestBid": 0.01,
+    "bestAsk": 0.03,
+    "active": true,
+    "closed": false
+   },
+   {
+    "question": "Gold best performer in 2026?",
+    "groupItemTitle": "Gold",
+    "outcomes": "[\"Yes\", \"No\"]",
+    "outcomePrices": "[\"0.9\", \"0.1\"]",
+    "bestBid": 0.4,
+    "bestAsk": 0.95,
+    "lastTradePrice": 0.91,
+    "active": true,
+    "closed": false
+   }
+  ]
+ }
+]

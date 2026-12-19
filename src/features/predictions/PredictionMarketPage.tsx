@@ -36,6 +36,8 @@ import {
   getPredictionMarkets,
   getPredictionPositions,
   getPredictionWatchlist,
+  marketText,
+  outcomeText,
   placePredictionBetOnChain,
   PREDICTIONS_UPDATED_EVENT,
   quoteBuyShares,
@@ -56,6 +58,17 @@ import {
   type PredictionTxMode,
 } from './predictionMarketService.ts';
 import { validateNewMarketLocally } from './predictionOracleService.ts';
+import { usePredictionsLive } from './live/predictionLiveService.ts';
+import { inferCurrentFedUpper } from './live/predictionLiveModel.ts';
+import { buildPredictionFaq } from './live/predictionContent.ts';
+import {
+  FedPathCard,
+  LiveTicker,
+  PredictionGuide,
+  RealityStrip,
+  VnForecastCard,
+  WorldOddsSection,
+} from './live/PredictionLivePanels.tsx';
 import { tx } from '../../core/i18n/i18nService.ts';
 import {
   ProbabilityHistoryChart,
@@ -66,15 +79,35 @@ import {
 type SortMode = 'volume' | 'newest' | 'ending' | 'competitive';
 
 export const PredictionMarketPage: React.FC = () => {
-  const { isEn } = useTranslation();
+  const { isEn, lang } = useTranslation();
+  const { data: live, loading: liveLoading } = usePredictionsLive();
+  const [markets, setMarkets] = useState<PredictionMarket[]>(() => getPredictionMarkets());
+  const currentFedUpper = useMemo(() => (live ? inferCurrentFedUpper(live.fedPath, live.world) : null), [live]);
+  const houseCount = markets.filter((m) => m.status === 'active' && !m.legacy).length;
+  const faq = useMemo(
+    () => buildPredictionFaq({ world: live?.world ?? [], fedPath: live?.fedPath ?? [], currentFedUpper, anchors: live?.anchors ?? null, houseCount }, lang),
+    [live, currentFedUpper, houseCount, lang],
+  );
 
   useSEO({
-    title: tx({ vi: "Sàn Dự báo Kinh tế & Web3 (Token Testnet) | VNEconomics", en: "Prediction Market (Testnet Tokens) | VNEconomics", zh: "预测市场（测试网代币） | VNEconomics" }),
-    description: tx({ vi: "Thị trường dự báo chuẩn Polymarket về Vĩ mô, Crypto, AI & Tín chỉ Carbon chạy bằng Token Testnet (EVM Sepolia & Cardano Preprod).", en: "Polymarket-style prediction markets on Macro, Crypto, AI & Carbon Credits powered by EVM Sepolia & Cardano Preprod Testnet.", zh: "由 EVM Sepolia 和 Cardano Preprod 测试网驱动的宏观、加密货币、AI 与碳信用 Polymarket 风格预测市场。" }),
+    title: tx({
+      vi: 'Dự báo kinh tế: xác suất Fed, GDP, Bitcoin, vàng từ thị trường dự báo | VNEconomics',
+      en: 'Economic forecasts: Fed, GDP, Bitcoin and gold odds from prediction markets | VNEconomics',
+      zh: '经济预测：来自预测市场的美联储、GDP、比特币与黄金概率 | VNEconomics',
+    }),
+    description: tx({
+      vi: 'Xác suất thật từ Polymarket và Kalshi cho Fed, lạm phát, Bitcoin, vàng; đường lãi suất Fed kỳ vọng; dự báo GDP Việt Nam của WB, ADB, IMF; và kèo mô phỏng GDP, CPI, VN-Index, vàng SJC, tỷ giá bằng token testnet 0 đồng.',
+      en: 'Real odds from Polymarket and Kalshi on the Fed, inflation, Bitcoin and gold; the expected Fed path; World Bank, ADB and IMF forecasts for Vietnam; and simulated markets on GDP, CPI, VN-Index, SJC gold and USD/VND with free testnet tokens.',
+      zh: '来自 Polymarket 和 Kalshi 的美联储、通胀、比特币、黄金真实概率；市场预期的美联储利率路径；世界银行、亚开行、IMF 对越南 GDP 的预测；以及用免费测试网代币交易的越南 GDP、CPI、VN 指数、SJC 金价、汇率模拟市场。',
+    }),
     canonicalPath: '/du-bao/',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
   });
 
-  const [markets, setMarkets] = useState<PredictionMarket[]>(() => getPredictionMarkets());
   const [categories, setCategories] = useState(() => getPredictionCategories());
   const [pendingCategoryProposals, setPendingCategoryProposals] = useState<PredictionCategoryProposal[]>(() =>
     getPendingCategoryProposals(),
@@ -187,6 +220,12 @@ export const PredictionMarketPage: React.FC = () => {
     return counts;
   }, [markets, categories]);
 
+  const categoryLabel = (id: string): string => {
+    const c = categories.find((x) => x.id === id);
+    if (!c) return id;
+    return lang === 'zh' ? c.labelZh || c.labelEn : isEn ? c.labelEn : c.labelVi;
+  };
+
   const filteredMarkets = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     const list = markets.filter((m) => {
@@ -196,7 +235,7 @@ export const PredictionMarketPage: React.FC = () => {
       if (chainFilter.length > 0 && !chainFilter.some((c) => m.supportedChains.includes(c))) return false;
       if (watchlistOnly && !watchlist.includes(m.id)) return false;
       if (q) {
-        const hay = `${m.titleVi} ${m.titleEn} ${m.subtitleVi} ${m.subtitleEn}`.toLowerCase();
+        const hay = `${m.titleVi} ${m.titleEn} ${m.titleZh ?? ''} ${m.subtitleVi} ${m.subtitleEn}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -465,7 +504,7 @@ export const PredictionMarketPage: React.FC = () => {
                       : 'text-ink-700 dark:text-paper-300 hover:bg-paper-100 dark:hover:bg-ink-800 font-medium'
                   }`}
                 >
-                  <span className="truncate">{isEn ? cat.labelEn : cat.labelVi}</span>
+                  <span className="truncate">{lang === 'zh' ? cat.labelZh || cat.labelEn : isEn ? cat.labelEn : cat.labelVi}</span>
                   <span className="text-[11px] tabular-nums opacity-80">({categoryCounts[cat.id] ?? 0})</span>
                 </button>
               );
@@ -558,7 +597,7 @@ export const PredictionMarketPage: React.FC = () => {
                       key={p.id}
                       className="flex items-center justify-between gap-2 text-[11px] text-ink-600 dark:text-paper-300"
                     >
-                      <span className="truncate">{isEn ? p.labelEn : p.labelVi}</span>
+                      <span className="truncate">{isEn || lang === 'zh' ? p.labelEn : p.labelVi}</span>
                       <span className="shrink-0 px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 text-[10px] font-semibold">
                         {tx({ vi: "Chờ duyệt", en: "Pending", zh: "待处理" })}
                       </span>
@@ -700,30 +739,44 @@ export const PredictionMarketPage: React.FC = () => {
         {/* MAIN WORKSPACE */}
         <div className="flex-1 min-w-0 space-y-5">
           {/* Top Hero & Controls */}
-          <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div className="space-y-1">
-              <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-[#146EBE]">
-                <TrendingUp className="w-3.5 h-3.5" />
-                <span>{tx({ vi: "Sàn Dự báo Kinh tế & Web3 (Testnet 0đ)", en: "Polymarket-Style Testnet Sandbox", zh: "Polymarket 风格测试网沙盒" })}</span>
+          <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-4 sm:p-5 space-y-4">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div className="space-y-1.5">
+                <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-[#146EBE]">
+                  <TrendingUp className="w-3.5 h-3.5" />
+                  <span>{tx({ vi: 'Dự báo kinh tế · số liệu thật + kèo mô phỏng 0 đồng', en: 'Economic forecasts · live data + free simulated markets', zh: '经济预测 · 实时数据 + 零成本模拟市场' })}</span>
+                </div>
+                <h1 className="font-serif text-xl sm:text-2xl font-bold text-ink-950 dark:text-paper-50">
+                  {tx({ vi: 'Thị trường đang đặt cược điều gì cho kinh tế?', en: 'What are markets betting on for the economy?', zh: '市场正在为经济押注什么？' })}
+                </h1>
+                <p className="text-xs text-ink-600 dark:text-ink-400 max-w-3xl">
+                  {tx({
+                    vi: `Xác suất thật từ Polymarket và Kalshi, chỉ báo thị trường Việt Nam cập nhật liên tục, và ${houseCount} kèo mô phỏng để bạn tự dự báo GDP, CPI, VN-Index, vàng, tỷ giá bằng token testnet (không mất tiền).`,
+                    en: `Real odds from Polymarket and Kalshi, live Vietnamese market indicators, and ${houseCount} simulated markets where you forecast GDP, CPI, the VN-Index, gold and USD/VND with free testnet tokens.`,
+                    zh: `来自 Polymarket 和 Kalshi 的真实概率、持续更新的越南市场指标，以及 ${houseCount} 个模拟市场，用免费测试网代币预测 GDP、CPI、VN 指数、黄金与汇率。`,
+                  })}
+                </p>
               </div>
-              <h1 className="font-serif text-xl sm:text-2xl font-bold text-ink-950 dark:text-paper-50">
-                {tx({ vi: "Thị trường Dự báo — Đặt cược Xác suất bằng Token Testnet", en: "Prediction Markets — Trade Real-World Probabilities", zh: "预测市场 — 交易现实世界概率" })}
-              </h1>
-              <p className="text-xs text-ink-600 dark:text-ink-400">
-                {tx({ vi: "Chế độ Hybrid: Chọn gửi Token Testnet thật (tETH/tADA) hoặc ký xác thực 0đ tiết kiệm Faucet. Tự do tạo kèo dự báo mới.", en: "Hybrid Mode: Bet with real Testnet tokens (tETH/tADA) or 0-value gas signatures. Create community markets anytime.", zh: "混合模式：使用真实测试网代币 (tETH/tADA) 或零成本签名进行下注。随时创建社区市场。" })}
-              </p>
-            </div>
 
-            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-              <button
-                type="button"
-                onClick={() => setCreateOpen(true)}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-bold shadow-sm transition-colors"
-              >
-                <Plus className="w-4 h-4" />
-                <span>{tx({ vi: "Tạo dự báo mới", en: "Create Market", zh: "创建市场" })}</span>
-              </button>
+              <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                <a
+                  href="#du-bao-the-gioi"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#146EBE] text-[#146EBE] hover:bg-[#146EBE]/10 text-xs font-bold transition-colors"
+                >
+                  <Layers className="w-4 h-4" />
+                  <span>{tx({ vi: 'Dự báo thế giới', en: 'World odds', zh: '全球预测' })}</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setCreateOpen(true)}
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-bold shadow-sm transition-colors"
+                >
+                  <Plus className="w-4 h-4" />
+                  <span>{tx({ vi: 'Tạo dự báo mới', en: 'Create market', zh: '创建市场' })}</span>
+                </button>
+              </div>
             </div>
+            <LiveTicker live={live} lang={lang} currentFedUpper={currentFedUpper} />
           </div>
 
           {notice && (
@@ -777,7 +830,7 @@ export const PredictionMarketPage: React.FC = () => {
                   <div className="rounded-xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-4 space-y-2">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="px-2 py-0.5 rounded-full bg-[#146EBE]/10 text-[#146EBE] text-[10px] font-bold uppercase">
-                        {activeMarket.category}
+                        {categoryLabel(activeMarket.category)}
                       </span>
                       {activeMarket.isCommunityCreated && (
                         <span className="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 text-[10px] font-bold">
@@ -791,11 +844,17 @@ export const PredictionMarketPage: React.FC = () => {
                       )}
                     </div>
                     <h2 className="font-serif text-lg sm:text-xl font-bold text-ink-950 dark:text-paper-50">
-                      {isEn ? activeMarket.titleEn : activeMarket.titleVi}
+                      {marketText(activeMarket, 'title', lang)}
                     </h2>
                     <p className="text-xs text-ink-600 dark:text-ink-400">
-                      {isEn ? activeMarket.subtitleEn : activeMarket.subtitleVi}
+                      {marketText(activeMarket, 'subtitle', lang)}
                     </p>
+                    {activeMarket.legacy && (
+                      <p className="text-[11px] font-semibold text-amber-700 dark:text-amber-300">
+                        {tx({ vi: 'Kèo cũ đã ngừng: bạn vẫn bán được vị thế đang giữ.', en: 'Retired market: you can still sell the position you hold.', zh: '旧市场已停止：您仍可卖出持有的仓位。' })}
+                      </p>
+                    )}
+                    <RealityStrip market={activeMarket} live={live} lang={lang} />
                     {activeMarket.creatorExplorerUrl && (
                       <a
                         href={activeMarket.creatorExplorerUrl}
@@ -835,7 +894,7 @@ export const PredictionMarketPage: React.FC = () => {
                           >
                             <div className="flex items-center gap-2 min-w-0">
                               <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: o.color }} />
-                              <span className="text-xs sm:text-sm font-semibold truncate">{isEn ? o.labelEn : o.labelVi}</span>
+                              <span className="text-xs sm:text-sm font-semibold truncate">{outcomeText(o, lang)}</span>
                             </div>
                             <div className="flex items-center gap-2 shrink-0">
                               <span className="text-sm font-extrabold tabular-nums w-10 text-right">{o.yesPct}%</span>
@@ -873,7 +932,7 @@ export const PredictionMarketPage: React.FC = () => {
                     <div className="rounded-xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-4 space-y-3">
                       <div className="flex items-center justify-between">
                         <h3 className="text-xs font-extrabold uppercase tracking-wider text-ink-900 dark:text-paper-100">
-                          {tx({ vi: "Sổ lệnh (Order Book)", en: "Order Book", zh: "订单薄" })} — {isEn ? activeOutcome.labelEn : activeOutcome.labelVi}
+                          {tx({ vi: "Sổ lệnh (Order Book)", en: "Order Book", zh: "订单薄" })} — {outcomeText(activeOutcome, lang)}
                         </h3>
                         <div className="inline-flex rounded-lg bg-paper-100 dark:bg-ink-800 p-0.5 text-[11px] font-bold">
                           {(['YES', 'NO'] as PredictionSide[]).map((s) => (
@@ -887,7 +946,7 @@ export const PredictionMarketPage: React.FC = () => {
                                   : 'text-ink-500'
                               }`}
                             >
-                              {isEn ? `Trade ${s}` : `Cửa ${s}`}
+                              {tx({ vi: `Cửa ${s}`, en: `Trade ${s}`, zh: `交易 ${s}` })}
                             </button>
                           ))}
                         </div>
@@ -941,8 +1000,8 @@ export const PredictionMarketPage: React.FC = () => {
                     <div className="flex border-b border-paper-200 dark:border-ink-800 text-xs font-bold">
                       {[
                         { id: 'rules' as const, label: tx({ vi: "Quy tắc & Nguồn phân xử", en: "Rules & Oracle", zh: "规则与预言机" }) },
-                        { id: 'positions' as const, label: isEn ? `My Positions (${marketPositions.length})` : `Vị thế của tôi (${marketPositions.length})` },
-                        { id: 'activity' as const, label: isEn ? `Live Activity (${marketActivity.length})` : `Hoạt động (${marketActivity.length})` },
+                        { id: 'positions' as const, label: tx({ vi: `Vị thế của tôi (${marketPositions.length})`, en: `My Positions (${marketPositions.length})`, zh: `我的仓位 (${marketPositions.length})` }) },
+                        { id: 'activity' as const, label: tx({ vi: `Hoạt động (${marketActivity.length})`, en: `Live Activity (${marketActivity.length})`, zh: `实时动态 (${marketActivity.length})` }) },
                       ].map((tab) => (
                         <button
                           key={tab.id}
@@ -963,7 +1022,7 @@ export const PredictionMarketPage: React.FC = () => {
                       {detailTab === 'rules' && (
                         <div className="space-y-3">
                           <p className="text-ink-700 dark:text-paper-200 leading-relaxed">
-                            {isEn ? activeMarket.rulesEn : activeMarket.rulesVi}
+                            {marketText(activeMarket, 'rules', lang)}
                           </p>
                           <div className="flex flex-wrap items-center gap-4 pt-2 border-t border-paper-200 dark:border-ink-800 text-ink-500">
                             <span>
@@ -1011,7 +1070,7 @@ export const PredictionMarketPage: React.FC = () => {
                                       >
                                         {pos.side}
                                       </span>
-                                      <span>{isEn ? pos.outcomeLabelEn : pos.outcomeLabelVi}</span>
+                                      <span>{isEn || lang === 'zh' ? pos.outcomeLabelEn : pos.outcomeLabelVi}</span>
                                     </div>
                                     <div className="text-[11px] text-ink-500">
                                       {pos.shares} {tx({ vi: "cổ phần", en: "shares", zh: "份额" })} @ {pos.avgPriceCents}¢ •{' '}
@@ -1089,7 +1148,7 @@ export const PredictionMarketPage: React.FC = () => {
                                 <div className="min-w-0">
                                   <span className="font-mono font-bold text-ink-900 dark:text-paper-100">{act.actor}</span>{' '}
                                   <span className="text-ink-600 dark:text-ink-400">
-                                    {act.action} {act.shares} {act.side} ({isEn ? act.outcomeLabelEn : act.outcomeLabelVi}) @ {act.priceCents}¢
+                                    {act.action} {act.shares} {act.side} ({isEn || lang === 'zh' ? act.outcomeLabelEn : act.outcomeLabelVi}) @ {act.priceCents}¢
                                   </span>
                                 </div>
                                 <a
@@ -1149,7 +1208,7 @@ export const PredictionMarketPage: React.FC = () => {
                   <div className="text-xs font-semibold text-ink-600 dark:text-ink-400">
                     {tx({ vi: "Kịch bản", en: "Outcome", zh: "结果" })}:{' '}
                     <strong className="text-ink-950 dark:text-paper-50">
-                      {isEn ? activeOutcome.labelEn : activeOutcome.labelVi}
+                      {outcomeText(activeOutcome, lang)}
                     </strong>
                   </div>
 
@@ -1263,7 +1322,7 @@ export const PredictionMarketPage: React.FC = () => {
                             onClick={() => void handleConnectCardano(wid)}
                             className="flex-1 py-1.5 px-2 rounded-lg border border-[#146EBE]/50 text-[#146EBE] dark:text-sky-300 text-[11px] font-bold capitalize"
                           >
-                            {isEn ? `Connect ${wid}` : `Kết nối ${wid}`}
+                            {tx({ vi: `Kết nối ${wid}`, en: `Connect ${wid}`, zh: `连接 ${wid}` })}
                           </button>
                         ))}
                       </div>
@@ -1285,7 +1344,7 @@ export const PredictionMarketPage: React.FC = () => {
                             : 'border-transparent text-ink-500'
                         }`}
                       >
-                        {isEn ? `Send ${tokenSymbol}` : `Gửi ${tokenSymbol} thật`}
+                        {tx({ vi: `Gửi ${tokenSymbol} thật`, en: `Send ${tokenSymbol}`, zh: `发送 ${tokenSymbol}` })}
                       </button>
                       <button
                         type="button"
@@ -1431,7 +1490,7 @@ export const PredictionMarketPage: React.FC = () => {
                     }`}
                   >
                     <Bookmark className="w-3.5 h-3.5" />
-                    <span>{isEn ? `Watchlist (${watchlist.length})` : `Theo dõi (${watchlist.length})`}</span>
+                    <span>{tx({ vi: `Theo dõi (${watchlist.length})`, en: `Watchlist (${watchlist.length})`, zh: `关注 (${watchlist.length})` })}</span>
                   </button>
 
                   <select
@@ -1468,7 +1527,7 @@ export const PredictionMarketPage: React.FC = () => {
                             <div className="space-y-1.5 min-w-0">
                               <div className="flex flex-wrap items-center gap-1.5">
                                 <span className="px-2 py-0.5 rounded-full bg-[#146EBE]/10 text-[#146EBE] text-[10px] font-bold uppercase">
-                                  {market.category}
+                                  {categoryLabel(market.category)}
                                 </span>
                                 {market.isCommunityCreated && (
                                   <span className="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 text-[10px] font-bold">
@@ -1480,9 +1539,14 @@ export const PredictionMarketPage: React.FC = () => {
                                     {tx({ vi: "Đã chốt", en: "Resolved", zh: "已结算" })}
                                   </span>
                                 )}
+                                {market.legacy && (
+                                  <span className="px-2 py-0.5 rounded-full bg-slate-500/15 text-slate-600 dark:text-slate-300 text-[10px] font-bold">
+                                    {tx({ vi: 'Kèo cũ', en: 'Retired', zh: '旧市场' })}
+                                  </span>
+                                )}
                               </div>
                               <h3 className="text-sm font-bold text-ink-950 dark:text-paper-50 leading-snug line-clamp-2 group-hover:text-[#146EBE] transition-colors">
-                                {isEn ? market.titleEn : market.titleVi}
+                                {marketText(market, 'title', lang)}
                               </h3>
                             </div>
 
@@ -1490,6 +1554,8 @@ export const PredictionMarketPage: React.FC = () => {
                               <SemiGauge pct={primaryOutcome.yesPct} isEn={isEn} />
                             )}
                           </div>
+
+                          <RealityStrip market={market} live={live} lang={lang} compact />
 
                           {/* Binary Action Buttons */}
                           {market.type === 'binary' && primaryOutcome && (
@@ -1525,7 +1591,7 @@ export const PredictionMarketPage: React.FC = () => {
                               {market.outcomes.slice(0, 3).map((o) => (
                                 <div key={o.id} className="flex items-center justify-between gap-2 text-xs">
                                   <span className="truncate font-medium text-ink-700 dark:text-paper-200 flex-1">
-                                    {isEn ? o.labelEn : o.labelVi}
+                                    {outcomeText(o, lang)}
                                   </span>
                                   <span className="font-extrabold tabular-nums text-ink-950 dark:text-paper-50">
                                     {o.yesPct}%
@@ -1588,6 +1654,18 @@ export const PredictionMarketPage: React.FC = () => {
               )}
             </div>
           )}
+
+          {/* LIVE WORLD ODDS, FED PATH, VIETNAM FORECASTS, GUIDE */}
+          {!activeMarket && (
+            <div className="space-y-5">
+              <WorldOddsSection live={live} loading={liveLoading} lang={lang} />
+              <div className="grid grid-cols-1 xl:grid-cols-2 gap-5 items-start">
+                <FedPathCard live={live} lang={lang} currentFedUpper={currentFedUpper} />
+                <VnForecastCard live={live} lang={lang} />
+              </div>
+              <PredictionGuide lang={lang} faq={faq} />
+            </div>
+          )}
         </div>
       </div>
 
@@ -1648,7 +1726,7 @@ export const PredictionMarketPage: React.FC = () => {
                   >
                     {categories.filter((c) => c.id !== 'all').map((c) => (
                       <option key={c.id} value={c.id}>
-                        {isEn ? c.labelEn : c.labelVi}
+                        {lang === 'zh' ? c.labelZh || c.labelEn : isEn ? c.labelEn : c.labelVi}
                       </option>
                     ))}
                   </select>
@@ -1746,7 +1824,7 @@ export const PredictionMarketPage: React.FC = () => {
                         : 'border-transparent text-ink-500'
                     }`}
                   >
-                    {isEn ? `Seed ${tradeChain === 'evm' ? '0.0005 tETH' : '5 tADA'}` : `Nạp ${tradeChain === 'evm' ? '0.0005 tETH' : '5 tADA'}`}
+                    {tx({ vi: `Nạp ${tradeChain === 'evm' ? '0.0005 tETH' : '5 tADA'}`, en: `Seed ${tradeChain === 'evm' ? '0.0005 tETH' : '5 tADA'}`, zh: `领取 ${tradeChain === 'evm' ? '0.0005 tETH' : '5 tADA'}` })}
                   </button>
                 </div>
               </div>

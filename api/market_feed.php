@@ -39,6 +39,7 @@
  *   - ?feed=commodity_history&symbol=BZ=F&range=1mo|3mo|6mo|1y|5y|10y : lịch sử giá một hàng hóa
  *   - ?feed=fuel_vn : giá xăng dầu bán lẻ Petrolimex vùng 1/vùng 2 + các lần điều chỉnh đã lưu
  *   - ?feed=source_check : kiểm tra máy chủ gọi được Yahoo/IMF/World Bank/Petrolimex (cache 10 phút)
+ *   - ?feed=predictions_live : xác suất Polymarket (kinh tế, crypto, hàng hóa, AI) + đường lãi suất Fed Kalshi + chỉ báo thật cho trang /du-bao/
  *   - ?feed=macro_vn : IMF WEO (Việt Nam + 8 nước so sánh, có dự báo) + World Bank
  */
 
@@ -53,11 +54,12 @@ require_once __DIR__ . '/core/commodity_sim.php';
 require_once __DIR__ . '/core/forex_sim.php';
 require_once __DIR__ . '/core/carbon_sim.php';
 require_once __DIR__ . '/core/defi_onchain.php';
+require_once __DIR__ . '/core/prediction_markets.php';
 vneBootstrapApi();
 header('Cache-Control: public, max-age=60, stale-while-revalidate=120');
 
 $feed = strtolower(trim((string)($_GET['feed'] ?? 'all')));
-$allowedFeeds = ['all', 'crypto', 'crypto_markets', 'crypto_history', 'forex', 'fx_banks', 'fx_history', 'stock_board', 'stock_history', 'stock_quote', 'gold', 'gold_history', 'macro', 'defi', 'rates', 'rates_sbv', 'rates_history', 'commodities', 'commodity_history', 'commodity_quotes', 'commodity_candles', 'forex_quotes', 'forex_candles', 'carbon_quotes', 'carbon_candles', 'fuel_vn', 'macro_vn', 'source_check', 'defi_overview', 'defi_chain_history', 'defi_activity', 'defi_stablecoins', 'defi_yields', 'onchain_network'];
+$allowedFeeds = ['all', 'crypto', 'crypto_markets', 'crypto_history', 'forex', 'fx_banks', 'fx_history', 'stock_board', 'stock_history', 'stock_quote', 'gold', 'gold_history', 'macro', 'defi', 'rates', 'rates_sbv', 'rates_history', 'commodities', 'commodity_history', 'commodity_quotes', 'commodity_candles', 'forex_quotes', 'forex_candles', 'carbon_quotes', 'carbon_candles', 'fuel_vn', 'macro_vn', 'source_check', 'defi_overview', 'defi_chain_history', 'defi_activity', 'defi_stablecoins', 'defi_yields', 'onchain_network', 'predictions_live'];
 if (!in_array($feed, $allowedFeeds, true)) {
     vneJsonError('Invalid feed parameter.', 400);
 }
@@ -437,6 +439,9 @@ if ($feed === 'fuel_vn') {
 }
 if ($feed === 'macro_vn') {
     vneJsonSuccess(vneGetMacroVn(true));
+}
+if ($feed === 'predictions_live') {
+    vneJsonSuccess(vneGetPredictionsLive(true));
 }
 if ($feed === 'rates') {
     vneJsonSuccess(vneGetBankRatesFeed(true));

@@ -17,6 +17,7 @@ require_once __DIR__ . '/core/commodity_sim.php';
 require_once __DIR__ . '/core/forex_sim.php';
 require_once __DIR__ . '/core/carbon_sim.php';
 require_once __DIR__ . '/core/defi_onchain.php';
+require_once __DIR__ . '/core/prediction_markets.php';
 
 $baseUrl = 'https://vneconomics.com';
 $rawRoute = trim((string)($_GET['route'] ?? ''), '/');
@@ -727,6 +728,51 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             'operatingSystem' => 'Web',
             'url' => $baseUrl . '/mo-phong/blockchain/',
             'description' => $desc,
+        ];
+    }
+    // 4g3. Trang Dự báo (/du-bao/): xác suất Polymarket + đường lãi suất Fed Kalshi cho bot (chỉ đọc cache)
+    elseif (count($segments) === 1 && $segments[0] === 'du-bao') {
+        $todayVn = (new DateTimeImmutable('now', new DateTimeZone('Asia/Ho_Chi_Minh')))->format('d/m/Y');
+        $pl = vneGetPredictionsLive(false);
+        [$sepT, $sepD] = $isEn || $isZh ? [',', '.'] : ['.', ','];
+        $escP = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
+        $L = static fn(string $vi, string $en, string $zh): string => $isZh ? $zh : ($isEn ? $en : $vi);
+        $pct = static fn($p): string => $p === null ? '—' : ((float)$p > 0 && (float)$p < 0.01 ? '<1%' : number_format((float)$p * 100, 0, $sepD, $sepT) . '%');
+        $h1 = $L('Dự báo kinh tế hôm nay ' . $todayVn . ': thị trường đang đặt cược điều gì?', 'Economic forecasts today ' . $todayVn . ': what are markets betting on?', '今日经济预测 ' . $todayVn . '：市场正在押注什么？');
+        $title = $L('Dự báo kinh tế: xác suất Fed, GDP, Bitcoin, vàng từ thị trường dự báo | VNEconomics', 'Economic forecasts: Fed, GDP, Bitcoin and gold odds from prediction markets | VNEconomics', '经济预测：来自预测市场的美联储、GDP、比特币与黄金概率 | VNEconomics');
+        $fed0 = $pl['fedPath'][0] ?? null;
+        $desc = $L(
+            'Xác suất thật từ Polymarket và Kalshi cho Fed, lạm phát, Bitcoin, vàng' . ($fed0 ? '; trần lãi suất Fed kỳ vọng sau cuộc họp ' . $fed0['date'] . ' là ' . number_format((float)$fed0['expectedUpper'], 2, $sepD, $sepT) . '%' : '') . '; dự báo GDP Việt Nam của WB (9,2%), ADB (9,0%), IMF; kèo mô phỏng GDP, CPI, VN-Index, vàng SJC, tỷ giá bằng token testnet 0 đồng.',
+            'Real odds from Polymarket and Kalshi on the Fed, inflation, Bitcoin and gold' . ($fed0 ? '; expected Fed upper bound after the ' . $fed0['date'] . ' meeting: ' . number_format((float)$fed0['expectedUpper'], 2) . '%' : '') . '; World Bank (9.2%), ADB (9.0%) and IMF forecasts for Vietnam; simulated markets on GDP, CPI, VN-Index, SJC gold and USD/VND with free testnet tokens.',
+            '来自 Polymarket 和 Kalshi 的美联储、通胀、比特币、黄金真实概率' . ($fed0 ? '；' . $fed0['date'] . ' 会议后美联储利率上限预期为 ' . number_format((float)$fed0['expectedUpper'], 2) . '%' : '') . '；世界银行 (9.2%)、亚开行 (9.0%)、IMF 对越南 GDP 的预测；用免费测试网代币交易的 GDP、CPI、VN 指数、SJC 金价、汇率模拟市场。'
+        );
+        $rowsW = '';
+        foreach (array_slice(is_array($pl['world'] ?? null) ? $pl['world'] : [], 0, 20) as $ev) {
+            $o = $ev['outcomes'][0] ?? null;
+            if (!$o) continue;
+            $label = $ev['kind'] === 'binary' ? $L('Có', 'Yes', '是') : (string)$o['label'];
+            $rowsW .= '<tr><td><a href="' . $escP($ev['url']) . '" rel="nofollow noopener">' . $escP($ev['title']) . '</a></td><td>' . $escP($label) . '</td><td>' . $pct($o['prob']) . '</td><td>$' . number_format((float)$ev['volume'] / 1e6, 1, $sepD, $sepT) . 'M</td><td>' . $escP($ev['endDate']) . '</td></tr>';
+        }
+        $rowsF = '';
+        foreach ((is_array($pl['fedPath'] ?? null) ? $pl['fedPath'] : []) as $m) {
+            $dist = [];
+            foreach ($m['distribution'] as $d) $dist[] = number_format((float)$d['upper'], 2, $sepD, $sepT) . '%: ' . $pct($d['prob']);
+            $rowsF .= '<tr><td>' . $escP($m['date']) . '</td><td>' . number_format((float)$m['expectedUpper'], 2, $sepD, $sepT) . '%</td><td>' . $escP(implode(' · ', $dist)) . '</td></tr>';
+        }
+        $bodyHtml = '<section><h1>' . $escP($h1) . '</h1><p>' . $escP($desc) . '</p>'
+            . ($rowsW !== '' ? '<table><caption>' . $escP($L('Thị trường dự báo thế giới (Polymarket): kinh tế, crypto, hàng hóa, công nghệ', 'World prediction markets (Polymarket): economy, crypto, commodities, tech', '全球预测市场 (Polymarket)：经济、加密、商品、科技')) . '</caption><thead><tr><th>' . $escP($L('Sự kiện', 'Event', '事件')) . '</th><th>' . $escP($L('Kịch bản dẫn đầu', 'Leading outcome', '领先结果')) . '</th><th>' . $escP($L('Xác suất', 'Probability', '概率')) . '</th><th>' . $escP($L('Khối lượng', 'Volume', '交易量')) . '</th><th>' . $escP($L('Chốt', 'Ends', '截止')) . '</th></tr></thead><tbody>' . $rowsW . '</tbody></table>' : '')
+            . ($rowsF !== '' ? '<table><caption>' . $escP($L('Trần lãi suất Fed kỳ vọng theo Kalshi', 'Expected Fed upper bound (Kalshi)', '美联储利率上限预期 (Kalshi)')) . '</caption><thead><tr><th>' . $escP($L('Cuộc họp', 'Meeting', '会议')) . '</th><th>' . $escP($L('Kỳ vọng', 'Expected', '预期')) . '</th><th>' . $escP($L('Phân phối', 'Distribution', '分布')) . '</th></tr></thead><tbody>' . $rowsF . '</tbody></table>' : '')
+            . '<p>' . $escP($L('Nguồn: Polymarket, Kalshi, Cục Thống kê, World Bank, ADB, IMF. Kèo trên VNEconomics dùng token testnet, không có giá trị tiền thật.', 'Sources: Polymarket, Kalshi, GSO, World Bank, ADB, IMF. Markets on VNEconomics use testnet tokens with no cash value.', '来源：Polymarket、Kalshi、越南统计局、世界银行、亚开行、IMF。VNEconomics 上的市场使用无现金价值的测试网代币。')) . '</p>'
+            . '<p><a href="' . $escP($baseUrl . $localePrefix . '/thi-truong/') . '">' . $escP($L('← Tổng quan thị trường', '← Market overview', '← 市场全景')) . '</a></p></section>';
+        $schemas[] = [
+            '@context' => 'https://schema.org',
+            '@type' => 'Dataset',
+            'name' => $h1,
+            'description' => $desc,
+            'creator' => ['@type' => 'Organization', 'name' => 'VNEconomics'],
+            'url' => $canonical,
+            'isAccessibleForFree' => true,
+            'temporalCoverage' => $todayVn,
         ];
     }
     // 4h. Trung tâm Dữ liệu Thị trường (/thi-truong/) & 7 Chuyên trang Dữ liệu Con
