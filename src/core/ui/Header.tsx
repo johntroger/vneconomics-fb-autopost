@@ -29,6 +29,8 @@ import { MARKET_MENU_ITEMS } from '../../features/market/marketFeedService.ts';
 import { useWalletSession } from '../../features/web3/useWalletSession.ts';
 import { tx } from '../i18n/i18nService.ts';
 
+const KOFI_URL = 'https://ko-fi.com/N0X82CP8UB';
+
 const SOCIAL_LINKS = [
   {
     name: 'Facebook',
@@ -274,6 +276,24 @@ export const Header: React.FC = () => {
 
           {/* Right: VI | EN | 中文 Switcher + Quick Search Trigger (Ctrl+K) */}
           <div className="flex items-center justify-end gap-2 w-full lg:w-auto shrink-0">
+            {/* Ko-fi: Mời tôi cà phê (nhãn đổi theo VI / EN / 中文) */}
+            <a
+              href={KOFI_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={tx({ vi: 'Mời tôi cà phê trên Ko-fi', en: 'Buy me a coffee on Ko-fi', zh: '在 Ko-fi 上请我喝杯咖啡' })}
+              aria-label={tx({ vi: 'Mời tôi cà phê trên Ko-fi', en: 'Buy me a coffee on Ko-fi', zh: '在 Ko-fi 上请我喝杯咖啡' })}
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#FF5E5B] hover:bg-[#ff4744] text-white border border-white/30 pl-1 pr-1 sm:pr-3 py-1 text-[11px] font-bold shadow-sm whitespace-nowrap shrink-0 transition-colors"
+            >
+              <span className="w-5 h-5 rounded-full bg-white flex items-center justify-center shrink-0">
+                <svg viewBox="0 0 24 24" className="w-3.5 h-3.5" aria-hidden="true">
+                  <path fill="#29ABE0" d="M3 6h13.5a.5.5 0 0 1 .5.5V8h1.2A3.3 3.3 0 0 1 21.5 11.3a3.3 3.3 0 0 1-3.3 3.3H17A6 6 0 0 1 11 19H9a6 6 0 0 1-6-6V6.5A.5.5 0 0 1 3 6Zm14 3.8v3h1.2a1.5 1.5 0 0 0 0-3Z" />
+                  <path fill="#FF5E5B" d="M10 16.2 7.4 13.6a1.7 1.7 0 0 1 2.4-2.4l.2.2.2-.2a1.7 1.7 0 0 1 2.4 2.4Z" />
+                </svg>
+              </span>
+              <span className="hidden sm:inline">{tx({ vi: 'Mời tôi cà phê', en: 'Buy me a coffee', zh: '请我喝杯咖啡' })}</span>
+            </a>
+
             <div
               role="group"
               aria-label={tx({
