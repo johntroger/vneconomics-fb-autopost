@@ -1,0 +1,275 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-ai-ngay-2026-12-19",
+  "pillar_slug": "tin-tri-tue-nhan-tao",
+  "published_at": "2026-12-19T09:16:36+07:00",
+  "reading_minutes": 4,
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-19",
+    "period_range": {
+      "from": "2026-12-19",
+      "to": "2026-12-19"
+    },
+    "focus_tags": [
+      "mo-hinh-nen-tang",
+      "ai-agent-tu-dong-hoa",
+      "ai-doanh-nghiep-ung-dung"
+    ],
+    "kpi_strip": [
+      {
+        "value": "86.8%",
+        "label": {
+          "vi": "Điểm Helium trên GraphWalks",
+          "en": "Helium score on GraphWalks",
+          "zh": "Helium长上下文测试得分"
+        },
+        "trend": "neutral"
+      },
+      {
+        "value": "$1.50",
+        "label": {
+          "vi": "Helium mỗi triệu token đầu vào",
+          "en": "Helium per million input tokens",
+          "zh": "Helium每百万输入词元价格"
+        },
+        "trend": "neutral"
+      },
+      {
+        "value": "41",
+        "label": {
+          "vi": "Số giọng trong ChatGPT",
+          "en": "Voice count in ChatGPT",
+          "zh": "ChatGPT可选声音数量"
+        },
+        "trend": "neutral"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "helium-graphwalks",
+      "type": "bar",
+      "title": {
+        "vi": "Điểm GraphWalks của Gemini Hydrogen và Helium",
+        "en": "Gemini Hydrogen and Helium scores on GraphWalks",
+        "zh": "Gemini Hydrogen与Helium的GraphWalks得分"
+      },
+      "subtitle": {
+        "vi": "Đánh giá do Google công bố, với ngữ cảnh từ 256.000 đến một triệu token",
+        "en": "Google-reported evaluation with contexts from 256,000 to one million tokens",
+        "zh": "谷歌公布的评测，上下文长度为25.6万至100万个词元"
+      },
+      "unit": {
+        "vi": "Điểm (%)",
+        "en": "Score (%)",
+        "zh": "得分百分比"
+      },
+      "source": {
+        "vi": "Google, giới thiệu Gemini Helium ngày 18/12/2026",
+        "en": "Google, Introducing Gemini Helium, December 18, 2026",
+        "zh": "谷歌，2026年12月18日Gemini Helium发布公告"
+      },
+      "as_of": "2026-12-18",
+      "x_labels": {
+        "vi": [
+          "Gemini Hydrogen",
+          "Gemini Helium"
+        ],
+        "en": [
+          "Gemini Hydrogen",
+          "Gemini Helium"
+        ],
+        "zh": [
+          "Hydrogen模型",
+          "Helium模型"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Điểm GraphWalks",
+            "en": "GraphWalks score",
+            "zh": "GraphWalks测试得分"
+          },
+          "values": [
+            58.5,
+            86.8
+          ]
+        }
+      ]
+    }
+  ],
+  "title": {
+    "vi": "Bản tin AI 19/12/2026: Google ra mắt Gemini Helium, OpenAI đưa video vào ChatGPT Voice",
+    "en": "AI News December 19, 2026: Gemini Helium Launches, ChatGPT Voice Adds Live Video",
+    "zh": "2026年12月19日AI晨报：谷歌推出Gemini Helium，ChatGPT语音加入实时视频"
+  },
+  "excerpt": {
+    "vi": "Gemini Helium đạt 86,8% trong thử nghiệm ngữ cảnh dài do Google công bố. OpenAI bổ sung video cho ChatGPT Voice và giới thiệu bộ công cụ marketing.",
+    "en": "Gemini Helium scored 86.8% in a Google-reported long-context test. OpenAI added live video to ChatGPT Voice and launched its marketing toolkit.",
+    "zh": "Gemini Helium在谷歌公布的长上下文测试中获得86.8%。OpenAI为ChatGPT语音加入实时视频，并推出营销工具。"
+  },
+  "tldr": {
+    "vi": "Google định giá Helium ở mức 1,50 USD đầu vào và 7,50 USD đầu ra mỗi triệu token. GPT-Live-1.2 có thể tiếp tục nhận hình ảnh trong lúc trả lời bằng giọng nói.",
+    "en": "Helium costs $1.50 per million input tokens and $7.50 per million output tokens. GPT-Live-1.2 can keep receiving images while speaking.",
+    "zh": "Helium每百万输入词元收费1.50美元，每百万输出词元收费7.50美元。GPT-Live-1.2在语音回答时仍能接收画面。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Bản tin AI 19/12/2026: Gemini Helium và GPT-Live-1.2",
+      "en": "AI News December 19, 2026: Gemini Helium and GPT-Live-1.2",
+      "zh": "2026年12月19日AI晨报：Gemini Helium与GPT-Live-1.2"
+    },
+    "description": {
+      "vi": "Gemini Helium đạt 86,8% trong thử nghiệm ngữ cảnh dài do Google công bố. OpenAI bổ sung video cho ChatGPT Voice và giới thiệu bộ công cụ marketing.",
+      "en": "Gemini Helium scored 86.8% in a Google-reported long-context test. OpenAI added live video to ChatGPT Voice and launched its marketing toolkit.",
+      "zh": "Gemini Helium在谷歌公布的长上下文测试中获得86.8%。OpenAI为ChatGPT语音加入实时视频，并推出营销工具。"
+    }
+  },
+  "featured_image": {
+    "file": "tin-ai-ngay-2026-12-19-helium-va-video.webp",
+    "alt": {
+      "vi": "Các lớp tài liệu và khung camera nối với sóng âm trên nền xanh đậm.",
+      "en": "Document layers and a camera frame linked to an audio waveform on dark blue.",
+      "zh": "深蓝背景上，多层文档与摄像画面通过声波相连。"
+    },
+    "caption": {
+      "vi": "VNEconomics minh họa AI xử lý tài liệu và video trực tiếp.",
+      "en": "VNEconomics illustration of AI handling documents and live video.",
+      "zh": "VNEconomics绘制的文档处理与实时视频示意图。"
+    }
+  },
+  "images": [],
+  "citations": {
+    "vi": [
+      {
+        "publisher": "Google",
+        "title": "Google giới thiệu Gemini Helium",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+        "accessed_at": "2026-12-19",
+        "published_at": "2026-12-18"
+      },
+      {
+        "publisher": "GitHub",
+        "title": "Gemini Helium có trên GitHub Copilot",
+        "url": "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/",
+        "accessed_at": "2026-12-19",
+        "published_at": "2026-12-18"
+      },
+      {
+        "publisher": "OpenAI",
+        "title": "OpenAI giới thiệu GPT-Live-1.2",
+        "url": "https://community.openai.com/t/introducing-gpt-live-1-2-with-full-duplex-video/1439661",
+        "accessed_at": "2026-12-19",
+        "published_at": "2026-12-18"
+      },
+      {
+        "publisher": "OpenAI",
+        "title": "OpenAI giới thiệu ChatGPT for Marketing",
+        "url": "https://openai.com/index/market-beyond-your-means/",
+        "accessed_at": "2026-12-19",
+        "published_at": "2026-12-18"
+      }
+    ],
+    "en": [
+      {
+        "publisher": "Google",
+        "title": "Introducing Gemini Helium",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+        "accessed_at": "2026-12-19",
+        "published_at": "2026-12-18"
+      },
+      {
+        "publisher": "GitHub",
+        "title": "Gemini Helium in GitHub Copilot",
+        "url": "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/",
+        "accessed_at": "2026-12-19",
+        "published_at": "2026-12-18"
+      },
+      {
+        "publisher": "OpenAI",
+        "title": "Introducing GPT-Live-1.2 with full-duplex video",
+        "url": "https://community.openai.com/t/introducing-gpt-live-1-2-with-full-duplex-video/1439661",
+        "accessed_at": "2026-12-19",
+        "published_at": "2026-12-18"
+      },
+      {
+        "publisher": "OpenAI",
+        "title": "Market beyond your means",
+        "url": "https://openai.com/index/market-beyond-your-means/",
+        "accessed_at": "2026-12-19",
+        "published_at": "2026-12-18"
+      }
+    ],
+    "zh": [
+      {
+        "publisher": "Google",
+        "title": "谷歌发布Gemini Helium",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+        "accessed_at": "2026-12-19",
+        "published_at": "2026-12-18"
+      },
+      {
+        "publisher": "GitHub",
+        "title": "GitHub Copilot支持Gemini Helium",
+        "url": "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/",
+        "accessed_at": "2026-12-19",
+        "published_at": "2026-12-18"
+      },
+      {
+        "publisher": "OpenAI",
+        "title": "OpenAI介绍支持全双工视频的GPT-Live-1.2",
+        "url": "https://community.openai.com/t/introducing-gpt-live-1-2-with-full-duplex-video/1439661",
+        "accessed_at": "2026-12-19",
+        "published_at": "2026-12-18"
+      },
+      {
+        "publisher": "OpenAI",
+        "title": "OpenAI发布ChatGPT营销工具",
+        "url": "https://openai.com/index/market-beyond-your-means/",
+        "accessed_at": "2026-12-19",
+        "published_at": "2026-12-18"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Helium hơn Hydrogen bao nhiêu điểm phần trăm trên GraphWalks?",
+      "options": [
+        "20 điểm phần trăm",
+        "28,3 điểm phần trăm",
+        "58,5 điểm phần trăm",
+        "86,8 điểm phần trăm"
+      ],
+      "correctIndex": 1,
+      "explanation": "Trừ 58,5% của Hydrogen khỏi 86,8% của Helium cho kết quả 28,3 điểm phần trăm.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "How many percentage points did Helium lead Hydrogen by on GraphWalks?",
+      "options": [
+        "20 percentage points",
+        "28.3 percentage points",
+        "58.5 percentage points",
+        "86.8 percentage points"
+      ],
+      "correctIndex": 1,
+      "explanation": "Subtracting Hydrogen’s 58.5% from Helium’s 86.8% gives 28.3 percentage points.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "Helium在GraphWalks测试中比Hydrogen高多少个百分点？",
+      "options": [
+        "20个百分点",
+        "28.3个百分点",
+        "58.5个百分点",
+        "86.8个百分点"
+      ],
+      "correctIndex": 1,
+      "explanation": "用Helium的86.8%减去Hydrogen的58.5%，得到28.3个百分点。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}
