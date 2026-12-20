@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-ai-ngay-2026-12-20",
+  "pillar_slug": "tin-tri-tue-nhan-tao",
+  "published_at": "2026-12-20T09:16:00+07:00",
+  "reading_minutes": 4,
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-20",
+    "period_range": {
+      "from": "2026-12-20",
+      "to": "2026-12-20"
+    },
+    "focus_tags": [
+      "ai-agent-tu-dong-hoa",
+      "phap-ly-an-toan-ai"
+    ],
+    "kpi_strip": [
+      {
+        "value": "51%",
+        "label": {
+          "vi": "Đáp án đúng cho quyết định quan trọng",
+          "en": "Correct answers on important decisions",
+          "zh": "重要决策的正确回答率"
+        },
+        "trend": "neutral"
+      },
+      {
+        "value": "150,000",
+        "label": {
+          "vi": "Đoạn ngữ cảnh trong nghiên cứu OpenAI",
+          "en": "Context windows in OpenAI research",
+          "zh": "OpenAI研究的上下文片段数"
+        },
+        "trend": "neutral"
+      },
+      {
+        "value": "16×",
+        "label": {
+          "vi": "Số quyết định thiết kế từ tháng 4 đến tháng 11",
+          "en": "Change in design decisions from April to November",
+          "zh": "研究设计决定四月至十一月增幅"
+        },
+        "trend": "neutral"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "giam-sat-quyet-dinh",
+      "type": "bar",
+      "title": {
+        "vi": "Nhà nghiên cứu trả lời đúng về quyết định của tác nhân",
+        "en": "Researchers’ correct answers about agent decisions",
+        "zh": "研究人员正确回答智能体决策的比例"
+      },
+      "subtitle": {
+        "vi": "Những quyết định người tham gia tự đánh giá là quan trọng nhất",
+        "en": "Decisions participants rated most important",
+        "zh": "参与者自行评为最重要的决定"
+      },
+      "unit": {
+        "vi": "Tỷ lệ trả lời đúng (%)",
+        "en": "Correct answers (%)",
+        "zh": "正确回答比例（%）"
+      },
+      "source": {
+        "vi": "OpenAI, nghiên cứu giám sát tác nhân công bố 18/12/2026",
+        "en": "OpenAI, agent oversight research published December 18, 2026",
+        "zh": "OpenAI于2026年12月18日发布的智能体监督研究"
+      },
+      "as_of": "2026-12-18",
+      "x_labels": {
+        "vi": [
+          "Nhà nghiên cứu tham gia",
+          "Chọn ngẫu nhiên"
+        ],
+        "en": [
+          "Researchers surveyed",
+          "Random choice"
+        ],
+        "zh": [
+          "参与调查的研究人员",
+          "随机选择答案"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Tỷ lệ đúng",
+            "en": "Correct share",
+            "zh": "正确回答比例"
+          },
+          "values": [
+            51,
+            33
+          ]
+        }
+      ]
+    }
+  ],
+  "title": {
+    "vi": "Bản tin AI 20/12/2026: LangChain giới thiệu tác nhân duy trì công việc qua nhiều phiên",
+    "en": "AI News December 20, 2026: LangChain Outlines Persistent Agents",
+    "zh": "2026年12月20日AI晨报：LangChain介绍跨会话持续工作的智能体"
+  },
+  "excerpt": {
+    "vi": "LangChain mô tả cách tác nhân lưu mục tiêu và kiểm tra tiến độ định kỳ. Nghiên cứu OpenAI đặt câu hỏi về khả năng giám sát quyết định của tác nhân.",
+    "en": "LangChain outlines how agents retain goals and check progress. OpenAI research examines human oversight of agent decisions.",
+    "zh": "LangChain介绍智能体保存目标和定期检查进度的方法。OpenAI研究考察人类对智能体决定的监督。"
+  },
+  "tldr": {
+    "vi": "LangChain giới thiệu các thành phần cho tác nhân chạy liên tục. Trong nghiên cứu nội bộ của OpenAI, nhà nghiên cứu chọn đúng 51% câu hỏi về quyết định quan trọng của tác nhân.",
+    "en": "LangChain describes components for persistent agents. In an OpenAI internal study, researchers answered 51% of questions about important agent decisions correctly.",
+    "zh": "LangChain介绍持续运行智能体的组成方式。OpenAI内部研究中，研究人员对重要智能体决定的正确回答率为51%。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Bản tin AI 20/12/2026: Tác nhân chạy liên tục và giám sát",
+      "en": "AI News December 20, 2026: Persistent Agents and Oversight",
+      "zh": "2026年12月20日AI晨报：持续运行智能体与监督"
+    },
+    "description": {
+      "vi": "LangChain mô tả cách tác nhân lưu mục tiêu và kiểm tra tiến độ định kỳ. Nghiên cứu OpenAI đặt câu hỏi về khả năng giám sát quyết định của tác nhân.",
+      "en": "LangChain outlines how agents retain goals and check progress. OpenAI research examines human oversight of agent decisions.",
+      "zh": "LangChain介绍智能体保存目标和定期检查进度的方法。OpenAI研究考察人类对智能体决定的监督。"
+    }
+  },
+  "featured_image": {
+    "file": "tin-ai-ngay-2026-12-20-tac-nhan-va-giam-sat.webp",
+    "alt": {
+      "vi": "Bộ xử lý nối với đồng hồ và dấu kiểm trên nền xanh đậm.",
+      "en": "A processor connected to a clock and check mark on dark blue.",
+      "zh": "深蓝背景上的处理器连接时钟和勾选标记。"
+    },
+    "caption": {
+      "vi": "Minh họa tác nhân AI và việc theo dõi tiến độ của VNEconomics.",
+      "en": "VNEconomics illustration of AI agents and progress monitoring.",
+      "zh": "VNEconomics绘制的人工智能智能体与进度跟踪示意图。"
+    }
+  },
+  "images": [],
+  "citations": {
+    "vi": [
+      {
+        "publisher": "LangChain",
+        "url": "https://www.langchain.com/blog/patterns-for-building-persistent-agents",
+        "title": "Các cách xây dựng tác nhân duy trì hoạt động",
+        "published_at": "2026-12-19",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "publisher": "OpenAI",
+        "url": "https://openai.com/index/human-oversight-of-ai-research/",
+        "title": "Đo lường sự giám sát của con người đối với nghiên cứu dùng tác nhân",
+        "published_at": "2026-12-18",
+        "accessed_at": "2026-12-20"
+      }
+    ],
+    "en": [
+      {
+        "publisher": "LangChain",
+        "url": "https://www.langchain.com/blog/patterns-for-building-persistent-agents",
+        "title": "Patterns for building persistent agents",
+        "published_at": "2026-12-19",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "publisher": "OpenAI",
+        "url": "https://openai.com/index/human-oversight-of-ai-research/",
+        "title": "Measuring human oversight of agent-mediated AI research",
+        "published_at": "2026-12-18",
+        "accessed_at": "2026-12-20"
+      }
+    ],
+    "zh": [
+      {
+        "publisher": "LangChain",
+        "url": "https://www.langchain.com/blog/patterns-for-building-persistent-agents",
+        "title": "持续运行智能体的构建方式",
+        "published_at": "2026-12-19",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "publisher": "OpenAI",
+        "url": "https://openai.com/index/human-oversight-of-ai-research/",
+        "title": "衡量人类对智能体研究的监督",
+        "published_at": "2026-12-18",
+        "accessed_at": "2026-12-20"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Tỷ lệ 51% trong nghiên cứu OpenAI đo điều gì?",
+      "options": [
+        "Tỷ lệ đáp án đúng về các quyết định quan trọng",
+        "Tỷ lệ tác nhân hoàn thành mọi công việc",
+        "Tỷ lệ tiết kiệm chi phí",
+        "Tỷ lệ người dùng Slack dùng AI"
+      ],
+      "correctIndex": 0,
+      "explanation": "Đây là kết quả câu hỏi trắc nghiệm về các quyết định người tham gia đánh giá là quan trọng nhất.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "What does the 51% figure in OpenAI’s study measure?",
+      "options": [
+        "Correct answers about important agent decisions",
+        "Agents completing every task",
+        "Cost savings",
+        "Slack users using AI"
+      ],
+      "correctIndex": 0,
+      "explanation": "The figure comes from multiple-choice questions about decisions participants rated most important.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "OpenAI研究中的51%衡量什么？",
+      "options": [
+        "对重要智能体决定的正确回答率",
+        "完成全部任务的智能体比例",
+        "成本节省比例",
+        "使用AI的Slack用户比例"
+      ],
+      "correctIndex": 0,
+      "explanation": "该数值来自对参与者认为最重要决定的选择题调查。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}
