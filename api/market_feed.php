@@ -26,6 +26,7 @@
  *   - ?feed=defi_stablecoins : cung stablecoin USD, top đồng, theo chuỗi, lịch sử
  *   - ?feed=defi_yields : lợi suất bể stablecoin và bể tài sản đơn lớn
  *   - ?feed=onchain_network : phí gas Ethereum, phí/khối/hashrate Bitcoin
+ *   - ?feed=btc_live : 8 khối Bitcoin mới nhất + số liệu mạng (trang Mô phỏng Blockchain)
  *   - ?feed=rates   : Lãi suất tiết kiệm 30+ ngân hàng (Tại quầy + Online, bảng so sánh Techcombank)
  *   - ?feed=rates_sbv : lãi suất điều hành NHNN + lãi suất liên ngân hàng (qua đêm → 12 tháng)
  *   - ?feed=rates_history&days=30|90|180|365|730&bank=vietcombank : diễn biến từ ảnh chụp hằng ngày
@@ -59,7 +60,7 @@ vneBootstrapApi();
 header('Cache-Control: public, max-age=60, stale-while-revalidate=120');
 
 $feed = strtolower(trim((string)($_GET['feed'] ?? 'all')));
-$allowedFeeds = ['all', 'crypto', 'crypto_markets', 'crypto_history', 'forex', 'fx_banks', 'fx_history', 'stock_board', 'stock_history', 'stock_quote', 'gold', 'gold_history', 'macro', 'defi', 'rates', 'rates_sbv', 'rates_history', 'commodities', 'commodity_history', 'commodity_quotes', 'commodity_candles', 'forex_quotes', 'forex_candles', 'carbon_quotes', 'carbon_candles', 'fuel_vn', 'macro_vn', 'source_check', 'defi_overview', 'defi_chain_history', 'defi_activity', 'defi_stablecoins', 'defi_yields', 'onchain_network', 'predictions_live'];
+$allowedFeeds = ['all', 'crypto', 'crypto_markets', 'crypto_history', 'forex', 'fx_banks', 'fx_history', 'stock_board', 'stock_history', 'stock_quote', 'gold', 'gold_history', 'macro', 'defi', 'rates', 'rates_sbv', 'rates_history', 'commodities', 'commodity_history', 'commodity_quotes', 'commodity_candles', 'forex_quotes', 'forex_candles', 'carbon_quotes', 'carbon_candles', 'fuel_vn', 'macro_vn', 'source_check', 'defi_overview', 'defi_chain_history', 'defi_activity', 'defi_stablecoins', 'defi_yields', 'onchain_network', 'btc_live', 'predictions_live'];
 if (!in_array($feed, $allowedFeeds, true)) {
     vneJsonError('Invalid feed parameter.', 400);
 }
@@ -403,6 +404,10 @@ if ($feed === 'defi_yields') {
 }
 if ($feed === 'onchain_network') {
     vneJsonSuccess(vneGetOnchainNetwork(true));
+}
+if ($feed === 'btc_live') {
+    header('Cache-Control: public, max-age=30, stale-while-revalidate=60');
+    vneJsonSuccess(vneGetBitcoinLive(true));
 }
 if ($feed === 'macro') {
     vneJsonSuccess(vneGetMacroFeed());
