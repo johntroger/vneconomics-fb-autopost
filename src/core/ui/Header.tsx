@@ -248,7 +248,7 @@ export const Header: React.FC = () => {
     <>
       {/* Signature Blue Top Bar */}
       <div className="w-full bg-[#146EBE] text-white relative z-50">
-        <div className="w-full px-3 sm:px-6 lg:px-8 py-1.5 grid grid-cols-1 lg:grid-cols-[auto_1fr_auto] items-center gap-2 sm:gap-3">
+        <div className="w-full px-3 sm:px-6 lg:px-8 py-2 sm:py-1.5 grid grid-cols-1 lg:grid-cols-[auto_1fr_auto] items-center gap-2 sm:gap-3">
           {/* Social Icons */}
           <div className="hidden lg:flex items-center justify-start gap-1.5 shrink-0">
             {SOCIAL_LINKS.map((soc) => (
@@ -275,7 +275,7 @@ export const Header: React.FC = () => {
           </div>
 
           {/* Right: VI | EN | 中文 Switcher + Quick Search Trigger (Ctrl+K) */}
-          <div className="flex items-center justify-end gap-2 w-full lg:w-auto shrink-0">
+          <div className="flex items-center justify-end gap-1.5 sm:gap-2 w-full lg:w-auto min-w-0">
             {/* Ko-fi: Mời tôi cà phê (nhãn đổi theo VI / EN / 中文) */}
             <a
               href={KOFI_URL}
@@ -283,7 +283,7 @@ export const Header: React.FC = () => {
               rel="noopener noreferrer"
               title={tx({ vi: 'Mời tôi cà phê trên Ko-fi', en: 'Buy me a coffee on Ko-fi', zh: '在 Ko-fi 上请我喝杯咖啡' })}
               aria-label={tx({ vi: 'Mời tôi cà phê trên Ko-fi', en: 'Buy me a coffee on Ko-fi', zh: '在 Ko-fi 上请我喝杯咖啡' })}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#FF5E5B] hover:bg-[#ff4744] text-white border border-white/30 pl-1 pr-1 sm:pr-3 py-1 text-[11px] font-bold shadow-sm whitespace-nowrap shrink-0 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#FF5E5B] hover:bg-[#ff4744] text-white border border-white/30 pl-1 pr-2.5 sm:pr-3 py-1 text-[11px] font-bold shadow-sm whitespace-nowrap shrink-0 transition-colors"
             >
               <span className="w-5 h-5 rounded-full bg-white flex items-center justify-center shrink-0">
                 <svg viewBox="0 0 24 24" className="w-3.5 h-3.5" aria-hidden="true">
@@ -291,7 +291,7 @@ export const Header: React.FC = () => {
                   <path fill="#FF5E5B" d="M10 16.2 7.4 13.6a1.7 1.7 0 0 1 2.4-2.4l.2.2.2-.2a1.7 1.7 0 0 1 2.4 2.4Z" />
                 </svg>
               </span>
-              <span className="hidden sm:inline">{tx({ vi: 'Mời tôi cà phê', en: 'Buy me a coffee', zh: '请我喝杯咖啡' })}</span>
+              <span>{tx({ vi: 'Mời tôi cà phê', en: 'Buy me a coffee', zh: '请我喝杯咖啡' })}</span>
             </a>
 
             <div
@@ -306,29 +306,30 @@ export const Header: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setLanguage('vi')}
-                className={`px-2 py-1 rounded-full transition-colors ${
+                className={`px-1.5 sm:px-2 py-1 rounded-full transition-colors ${
                   lang === 'vi' ? 'bg-white text-[#146EBE] shadow-xs' : 'text-white/85 hover:text-white'
                 }`}
               >
-                🇻🇳 VI
+                <span className="hidden sm:inline">🇻🇳 </span>VI
               </button>
               <button
                 type="button"
                 onClick={() => setLanguage('en')}
-                className={`px-2 py-1 rounded-full transition-colors ${
+                className={`px-1.5 sm:px-2 py-1 rounded-full transition-colors ${
                   lang === 'en' ? 'bg-white text-[#146EBE] shadow-xs' : 'text-white/85 hover:text-white'
                 }`}
               >
-                🌐 EN
+                <span className="hidden sm:inline">🌐 </span>EN
               </button>
               <button
                 type="button"
                 onClick={() => setLanguage('zh')}
-                className={`px-2 py-1 rounded-full transition-colors ${
+                className={`px-1.5 sm:px-2 py-1 rounded-full transition-colors ${
                   lang === 'zh' ? 'bg-white text-[#146EBE] shadow-xs' : 'text-white/85 hover:text-white'
                 }`}
               >
-                🇨🇳 中文
+                <span className="sm:hidden">中</span>
+                <span className="hidden sm:inline">🇨🇳 中文</span>
               </button>
             </div>
 
@@ -336,12 +337,14 @@ export const Header: React.FC = () => {
                 type="button"
                 onClick={() => setCommandPaletteOpen(true)}
                 aria-label={tx({ vi: 'Tìm kiếm nhanh (Ctrl+K)', en: 'Quick Search (Ctrl+K)', zh: '快速搜索 (Ctrl+K)' })}
-                className="inline-flex items-center justify-between gap-2 rounded-full bg-white/95 hover:bg-white text-ink-700 border border-ink-950/15 px-3 py-1.5 text-xs shadow-sm w-full sm:w-56 transition-colors"
+                className="inline-flex items-center justify-between gap-2 rounded-full bg-white/95 hover:bg-white text-ink-700 border border-ink-950/15 px-3 py-1.5 text-xs shadow-sm flex-1 min-w-0 sm:flex-none sm:w-56 transition-colors"
               >
-                <span className="inline-flex items-center gap-1.5 truncate text-ink-500">
-                  <Search className="w-3.5 h-3.5 text-[#146EBE] shrink-0" />
-                  <span className="truncate">{t('common.searchPlaceholder')}</span>
+                <span className="inline-flex items-center gap-1.5 truncate text-ink-500 min-w-0">
+                  <Search className="hidden sm:block w-3.5 h-3.5 text-[#146EBE] shrink-0" />
+                  <span className="truncate sm:hidden">{tx({ vi: 'Tìm kiếm', en: 'Search', zh: '搜索' })}</span>
+                  <span className="truncate hidden sm:inline">{t('common.searchPlaceholder')}</span>
                 </span>
+                <Search className="sm:hidden w-4 h-4 text-ink-600 shrink-0" />
                 <kbd className="hidden md:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono rounded bg-paper-200 text-ink-600 shrink-0">
                   Ctrl+K
                 </kbd>
@@ -352,24 +355,15 @@ export const Header: React.FC = () => {
 
       {/* Main Sticky Navigation */}
       <header className="sticky top-0 z-40 border-b border-paper-300/90 dark:border-ink-800 bg-paper-50/95 dark:bg-ink-950/95 backdrop-blur">
-        <div className="w-full px-2 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-1.5 sm:gap-4">
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen(true)}
-            aria-label={tx({ vi: "Mở menu", en: "Open menu", zh: "打开菜单" })}
-            aria-expanded={mobileMenuOpen}
-            className="lg:hidden p-2 rounded-lg border border-paper-300 dark:border-ink-700 text-ink-800 dark:text-paper-200 shrink-0"
-          >
-            <Menu className="w-4 h-4" />
-          </button>
-          <Link to="/" className="flex items-center gap-1.5 sm:gap-2.5 shrink-0 min-w-0 mr-auto lg:mr-0">
+        <div className="w-full px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
+          <Link to="/" className="flex items-center gap-2 sm:gap-2.5 min-w-0 mr-auto lg:mr-0 lg:shrink-0">
             <img
               src="/logo-vneconomics.png"
               alt="Logo VNEconomics"
-              className="h-7 w-7 sm:h-10 sm:w-10 object-contain rounded-lg bg-white p-0.5 border border-paper-300 dark:border-ink-700 shrink-0"
+              className="h-10 w-10 object-contain rounded-xl bg-white p-0.5 border border-paper-300 dark:border-ink-700 shadow-xs shrink-0"
             />
             <div className="leading-tight min-w-0">
-              <span className="font-serif font-bold text-[15px] sm:text-lg tracking-tight text-ink-950 dark:text-paper-50 block truncate">
+              <span className="font-serif font-bold text-[17px] sm:text-lg tracking-tight text-ink-950 dark:text-paper-50 block truncate">
                 VNEconomics
               </span>
               <span className="text-[11px] uppercase tracking-wider text-ink-500 dark:text-ink-400 hidden 2xl:block">
@@ -707,7 +701,7 @@ export const Header: React.FC = () => {
             </div>
           </nav>
 
-          <div className="flex items-center gap-1 sm:gap-2 shrink-0 lg:pl-3 lg:border-l lg:border-paper-200 dark:lg:border-ink-800">
+          <div className="flex items-center gap-2 shrink-0 lg:pl-3 lg:border-l lg:border-paper-200 dark:lg:border-ink-800">
             <Link
               to="/ai-lab/"
               title={
@@ -768,9 +762,9 @@ export const Header: React.FC = () => {
             <Link
               to="/learn-and-earn/"
               title={tx({ vi: "VNE Points & VNE Mô phỏng", en: "VNE Points & VNE Economy Sim", zh: "VNE 积分与 VNE 模拟交易中心" })}
-              className="inline-flex items-center gap-1 px-1.5 py-1 sm:px-2.5 sm:py-1.5 rounded-lg bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-[11px] sm:text-xs font-semibold transition-colors shadow-xs whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 h-10 sm:h-auto px-3 sm:px-2.5 sm:py-1.5 rounded-xl sm:rounded-lg bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-sm sm:text-xs font-bold sm:font-semibold transition-colors shadow-sm sm:shadow-xs whitespace-nowrap"
             >
-              <Coins className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+              <Coins className="w-[18px] h-[18px] sm:w-3.5 sm:h-3.5 text-amber-300 shrink-0" />
               <span className="tabular-nums">{points} VNE</span>
             </Link>
 
@@ -787,7 +781,7 @@ export const Header: React.FC = () => {
                   to={profilePath}
                   data-profile-tick={profileTick}
                   title={profile ? `${cleanDisplayName(publicCfg?.display_name || profile.displayName)} (/user/${handle})` : t('nav.account')}
-                  className={`inline-flex items-center gap-1.5 p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg border text-xs font-medium transition-colors ${
+                  className={`inline-flex items-center justify-center gap-1.5 w-10 h-10 sm:w-auto sm:h-auto sm:p-1.5 xl:px-2.5 xl:py-1.5 rounded-xl sm:rounded-lg border text-xs font-medium transition-colors shrink-0 ${
                     isProfileActive
                       ? 'border-[#146EBE] bg-[#146EBE]/10 text-[#146EBE] dark:text-sky-300 font-bold'
                       : 'border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-900 text-ink-800 dark:text-paper-200 hover:border-[#146EBE]'
@@ -797,10 +791,10 @@ export const Header: React.FC = () => {
                     <img
                       src={publicCfg.avatar_url}
                       alt={shortName}
-                      className="w-4 h-4 rounded-full object-cover shrink-0"
+                      className="w-8 h-8 sm:w-4 sm:h-4 rounded-full object-cover shrink-0"
                     />
                   ) : (
-                    <User className="w-3.5 h-3.5 text-[#146EBE] shrink-0" />
+                    <User className="w-5 h-5 sm:w-3.5 sm:h-3.5 text-[#146EBE] shrink-0" />
                   )}
                   <span className="hidden xl:inline max-w-[90px] truncate">{shortName}</span>
                 </Link>
@@ -811,9 +805,20 @@ export const Header: React.FC = () => {
               type="button"
               onClick={toggleTheme}
               aria-label={tx({ vi: "Chuyển giao diện Sáng / Tối", en: "Toggle Light / Dark theme", zh: "切换浅色 / 深色主题" })}
-              className="p-1.5 sm:p-2 rounded-lg border border-paper-300 dark:border-ink-700 text-ink-700 dark:text-paper-200 hover:bg-paper-200 dark:hover:bg-ink-800 transition-colors"
+              className="hidden sm:inline-flex p-2 rounded-lg border border-paper-300 dark:border-ink-700 text-ink-700 dark:text-paper-200 hover:bg-paper-200 dark:hover:bg-ink-800 transition-colors"
             >
               {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
+            </button>
+
+            {/* Mobile: nút menu nằm cuối hàng, bên phải ảnh đại diện */}
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(true)}
+              aria-label={tx({ vi: "Mở menu", en: "Open menu", zh: "打开菜单" })}
+              aria-expanded={mobileMenuOpen}
+              className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 text-ink-800 dark:text-paper-200 shadow-xs shrink-0"
+            >
+              <Menu className="w-5 h-5" />
             </button>
           </div>
         </div>
