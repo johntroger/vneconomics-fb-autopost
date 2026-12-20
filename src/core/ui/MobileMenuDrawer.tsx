@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { ChevronDown, Coins, Sparkles, User, Wallet, X } from 'lucide-react';
+import { ChevronDown, Coins, Moon, Sparkles, Sun, User, Wallet, X } from 'lucide-react';
+import { useTheme } from '../context/ThemeContext.tsx';
 import { getLocalizedPillar, NEWS_MENU_LINKS, TOPIC_MENU_COLUMN_TITLES, TOPIC_PILLARS } from '../config/pillars.ts';
 import { useTranslation } from '../i18n/index.ts';
 import { MARKET_MENU_ITEMS } from '../../features/market/marketFeedService.ts';
@@ -52,6 +53,7 @@ export const MobileMenuDrawer: React.FC<MobileMenuDrawerProps> = ({
   profilePath = '/user/',
 }) => {
   const { lang, isEn, t } = useTranslation();
+  const { theme, toggleTheme } = useTheme();
   const location = useLocation();
   const [openGroup, setOpenGroup] = useState<string | null>(null);
 
@@ -166,7 +168,7 @@ export const MobileMenuDrawer: React.FC<MobileMenuDrawerProps> = ({
         className="absolute inset-0 bg-ink-950/55 backdrop-blur-[2px]"
       />
 
-      <aside className="absolute inset-y-0 left-0 w-[86%] max-w-sm bg-paper-50 dark:bg-ink-950 shadow-2xl flex flex-col">
+      <aside className="absolute inset-y-0 right-0 w-[86%] max-w-sm bg-paper-50 dark:bg-ink-950 shadow-2xl flex flex-col">
         <div className="flex items-center justify-between px-4 h-14 border-b border-paper-300 dark:border-ink-800 shrink-0">
           <Link to="/" className="flex items-center gap-2 min-w-0">
             <img
@@ -233,11 +235,23 @@ export const MobileMenuDrawer: React.FC<MobileMenuDrawerProps> = ({
             </Link>
             <Link
               to={profilePath}
-              className="col-span-2 flex items-center justify-center gap-1.5 py-2.5 rounded-xl border border-[#146EBE]/40 bg-[#146EBE]/5 text-[#146EBE] dark:text-sky-300 text-xs font-bold"
+              className="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl border border-[#146EBE]/40 bg-[#146EBE]/5 text-[#146EBE] dark:text-sky-300 text-xs font-bold"
             >
-              <User className="w-4 h-4" />
-              <span>{tx({ vi: 'Trang cá nhân (/user)', en: 'Personal Profile (/user)', zh: '个人主页 (/user)' })}</span>
+              <User className="w-4 h-4 shrink-0" />
+              <span className="truncate">{tx({ vi: 'Trang cá nhân', en: 'My profile', zh: '个人主页' })}</span>
             </Link>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl border border-paper-300 dark:border-ink-700 text-ink-800 dark:text-paper-200 text-xs font-semibold"
+            >
+              {theme === 'light' ? <Moon className="w-4 h-4 shrink-0" /> : <Sun className="w-4 h-4 shrink-0" />}
+              <span className="truncate">
+                {theme === 'light'
+                  ? tx({ vi: 'Giao diện tối', en: 'Dark mode', zh: '深色模式' })
+                  : tx({ vi: 'Giao diện sáng', en: 'Light mode', zh: '浅色模式' })}
+              </span>
+            </button>
           </div>
 
           {groups.map((group) => {
