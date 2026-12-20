@@ -1,0 +1,449 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "kinh-te-viet-nam-ngay-2026-12-20",
+  "pillar_slug": "tin-kinh-te-viet-nam",
+  "published_at": "2026-12-20T09:16:00+07:00",
+  "reading_minutes": 4,
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-20",
+    "period_range": {
+      "from": "2026-12-20",
+      "to": "2026-12-20"
+    },
+    "focus_tags": [
+      "thuong-mai-fdi",
+      "tien-te-ngan-hang",
+      "chung-khoan-bds",
+      "doanh-nghiep-chinh-sach"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "Công suất thiết kế điện gió Hướng Việt",
+          "en": "Huong Viet wind farm design capacity",
+          "zh": "向越风电项目设计装机容量"
+        },
+        "value": "26 MW"
+      },
+      {
+        "label": {
+          "vi": "Vốn quốc tế MB rút năm 2026",
+          "en": "MB international funding in 2026",
+          "zh": "MB银行2026年国际融资"
+        },
+        "value": "1.175B USD"
+      },
+      {
+        "label": {
+          "vi": "VN-Index chốt 18/12",
+          "en": "VN-Index, 18 Dec close",
+          "zh": "VN指数12月18日收盘"
+        },
+        "value": "1,643.33",
+        "change": {
+          "vi": "Giảm 5,30 điểm",
+          "en": "Down 5.30 points",
+          "zh": "下跌5.30点"
+        },
+        "trend": "down"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "mb-von-quoc-te-2025-2026",
+      "type": "bar",
+      "title": {
+        "vi": "Vốn quốc tế trung và dài hạn của MB",
+        "en": "MB medium- and long-term international funding",
+        "zh": "MB银行中长期国际融资"
+      },
+      "unit": {
+        "vi": "Triệu USD",
+        "en": "USD million",
+        "zh": "百万美元"
+      },
+      "x_labels": {
+        "vi": [
+          "2025",
+          "2026"
+        ],
+        "en": [
+          "2025",
+          "2026"
+        ],
+        "zh": [
+          "2025年",
+          "2026年"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Vốn huy động",
+            "en": "Funding",
+            "zh": "融资金额"
+          },
+          "values": [
+            700,
+            1175
+          ]
+        }
+      ],
+      "source": {
+        "vi": "VietnamPlus ngày 19/12. Số 2025 tính từ tổng hai năm trừ số 2026.",
+        "en": "VietnamPlus, 19 December. The 2025 figure is the two-year total minus 2026.",
+        "zh": "VietnamPlus 12月19日报道。2025年数据为两年合计减去2026年金额。"
+      },
+      "as_of": "2026-12-19"
+    },
+    {
+      "id": "vnindex-14-18-12",
+      "type": "line",
+      "title": {
+        "vi": "VN-Index qua năm phiên từ 14 đến 18/12",
+        "en": "Five VN-Index closes from 14 to 18 December",
+        "zh": "12月14日至18日五个交易日的VN指数收盘走势"
+      },
+      "unit": {
+        "vi": "Điểm",
+        "en": "Points",
+        "zh": "指数点位"
+      },
+      "x_labels": {
+        "vi": [
+          "14/12",
+          "15/12",
+          "16/12",
+          "17/12",
+          "18/12"
+        ],
+        "en": [
+          "14 Dec",
+          "15 Dec",
+          "16 Dec",
+          "17 Dec",
+          "18 Dec"
+        ],
+        "zh": [
+          "12月14日",
+          "12月15日",
+          "12月16日",
+          "12月17日",
+          "12月18日"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Đóng cửa",
+            "en": "Closing level",
+            "zh": "收盘点位"
+          },
+          "values": [
+            1662.02,
+            1659.18,
+            1657.6,
+            1648.63,
+            1643.33
+          ]
+        }
+      ],
+      "source": {
+        "vi": "VNSignal, đối chiếu phiên 18/12 với ACBS",
+        "en": "VNSignal, 18 December checked against ACBS",
+        "zh": "VNSignal数据，12月18日与ACBS核对"
+      },
+      "as_of": "2026-12-18"
+    }
+  ],
+  "title": {
+    "vi": "Kinh tế 20/12: Doanh nghiệp rà soát tài khoản hải quan",
+    "en": "Vietnam, 20 December: Firms face customs account deadline",
+    "zh": "越南12月20日经济晨报：企业需及时更新海关账户资料"
+  },
+  "excerpt": {
+    "vi": "Hải quan nhắc doanh nghiệp cập nhật tài khoản trước 31/12. MB rút 1,175 tỷ USD vốn quốc tế năm 2026. Cập nhật vàng, USD, dầu và chứng khoán.",
+    "en": "Customs urges firms to update accounts before 31 December. MB drew $1.175 billion in international funding in 2026. Plus gold, USD, oil and stocks.",
+    "zh": "越南海关提醒企业在12月31日前更新账户资料。MB银行2026年提取11.75亿美元国际融资，另附黄金、美元、原油和股票行情。"
+  },
+  "tldr": {
+    "vi": "Doanh nghiệp xuất nhập khẩu cần chuẩn hóa tài khoản khai hải quan trước 31/12. Quảng Trị khởi công dự án điện gió 26 MW. Sáng Chủ nhật, vàng SJC tại TP.HCM bán 135,5 triệu đồng/lượng.",
+    "en": "Importers and exporters must update customs accounts before 31 December. Quang Tri has started work on a 26 MW wind farm. SJC gold in Ho Chi Minh City was offered at VND 135.5 million per tael on Sunday.",
+    "zh": "进出口企业需在12月31日前更新电子报关账户资料。广治省一座26兆瓦风电项目开工。周日早间胡志明市SJC金条每越南两卖价为1.355亿越南盾。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Kinh tế 20/12: Doanh nghiệp rà soát tài khoản hải quan",
+      "en": "Vietnam, 20 December: Firms face customs account deadline",
+      "zh": "越南12月20日经济晨报：企业需及时更新海关账户资料"
+    },
+    "description": {
+      "vi": "Hải quan nhắc doanh nghiệp cập nhật tài khoản trước 31/12. MB rút 1,175 tỷ USD vốn quốc tế năm 2026. Cập nhật vàng, USD, dầu và chứng khoán.",
+      "en": "Customs urges firms to update accounts before 31 December. MB drew $1.175 billion in international funding in 2026. Plus gold, USD, oil and stocks.",
+      "zh": "越南海关提醒企业在12月31日前更新账户资料。MB银行2026年提取11.75亿美元国际融资，另附黄金、美元、原油和股票行情。"
+    }
+  },
+  "featured_image": {
+    "file": "kinh-te-viet-nam-ngay-2026-12-20-cover.png",
+    "alt": {
+      "vi": "Minh họa khái niệm đô thị, cầu và cảng hàng hóa cho bản tin kinh tế Việt Nam.",
+      "en": "Conceptual illustration of a city, bridge and cargo port for a Vietnam economy briefing.",
+      "zh": "越南经济简报的城市、桥梁与货运港口概念插图。"
+    },
+    "caption": {
+      "vi": "Minh họa đồ họa: VNEconomics; không mô tả một dự án thực tế và không chứa số liệu.",
+      "en": "Graphic illustration by VNEconomics; not a depiction of an actual project and contains no data.",
+      "zh": "VNEconomics绘制的概念插图，不代表实际项目，也不包含统计数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Giá vàng và tỷ giá được đọc theo chiều nào?",
+        "a": "Mua vào là doanh nghiệp hoặc ngân hàng mua từ khách hàng; bán ra là họ bán cho khách hàng. Một lượng vàng Việt Nam tương đương 37,5 gram."
+      }
+    ],
+    "en": [
+      {
+        "q": "Whose perspective do buying and selling quotes use?",
+        "a": "Buying means the dealer or bank buys from the customer; selling means it sells to the customer. One Vietnamese gold tael equals 37.5 grams."
+      }
+    ],
+    "zh": [
+      {
+        "q": "买入价和卖出价采用谁的视角？",
+        "a": "买入是商家或银行向客户买入；卖出是向客户出售。一越南两黄金等于37.5克。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "url": "https://www.vietnamplus.vn/cuc-hai-quan-yeu-cau-doanh-nghiep-lam-sach-du-lieu-tai-khoan-truoc-3112-post1155604.vnp",
+        "publisher": "VietnamPlus",
+        "title": "Hải quan nhắc hạn cập nhật tài khoản",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "url": "https://baochinhphu.vn/tai-khoan-khai-bao-hai-quan-se-bi-khoa-tu-1-1-2027-neu-chua-duoc-lam-sach-102261027165111976.htm",
+        "publisher": "Cổng Thông tin điện tử Chính phủ",
+        "title": "Hướng dẫn cập nhật tài khoản hải quan",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/mb-huy-dong-thanh-cong-1875-ty-usd-von-tu-thi-truong-quoc-te-post1155556.vnp",
+        "publisher": "VietnamPlus",
+        "title": "MB công bố kết quả huy động vốn quốc tế",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/quang-tri-khoi-cong-nha-may-dien-gio-von-dau-tu-hon-1300-ty-dong-post1155592.vnp",
+        "publisher": "VietnamPlus",
+        "title": "Khởi công điện gió SCI Hướng Việt",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "url": "https://vnsignal.vn/chi-so/vnindex/lich-su-gia",
+        "publisher": "VNSignal",
+        "title": "Lịch sử VN-Index",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "url": "https://acbs.com.vn/trung-tam-phan-tich/chi-tiet/chatty-stock-18-12-vn-index-giam-nhe-trong-tuan-khoi-ngoai-ban-rong-hon-1-500-ty-dong",
+        "publisher": "ACBS",
+        "title": "Tổng kết phiên 18/12",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "url": "https://webgia.com/gia-vang/sjc/20-12-2026.html",
+        "publisher": "Webgia",
+        "title": "Giá vàng SJC lúc 09:15",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "publisher": "Vietcombank",
+        "title": "Tỷ giá USD lúc 09:05",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "url": "https://www.thestar.com.my/news/world/2026/12/19/crude-futures-settle-mixed",
+        "publisher": "Xinhua / The Star",
+        "title": "Giá kết toán dầu thô 18/12",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "url": "https://moit.gov.vn/tin-tuc/cong-thuong-cong-luan/mot-so-thong-tin-ve-viec-dieu-hanh-gia-xang-dau.html",
+        "publisher": "Bộ Công Thương",
+        "title": "Kỳ điều hành giá xăng dầu 17/12",
+        "accessed_at": "2026-12-20"
+      }
+    ],
+    "en": [
+      {
+        "url": "https://www.vietnamplus.vn/cuc-hai-quan-yeu-cau-doanh-nghiep-lam-sach-du-lieu-tai-khoan-truoc-3112-post1155604.vnp",
+        "publisher": "VietnamPlus",
+        "title": "Customs reminds firms of account deadline",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "url": "https://baochinhphu.vn/tai-khoan-khai-bao-hai-quan-se-bi-khoa-tu-1-1-2027-neu-chua-duoc-lam-sach-102261027165111976.htm",
+        "publisher": "Vietnam Government Portal",
+        "title": "Customs account update guidance",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/mb-huy-dong-thanh-cong-1875-ty-usd-von-tu-thi-truong-quoc-te-post1155556.vnp",
+        "publisher": "VietnamPlus",
+        "title": "MB international funding results",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/quang-tri-khoi-cong-nha-may-dien-gio-von-dau-tu-hon-1300-ty-dong-post1155592.vnp",
+        "publisher": "VietnamPlus",
+        "title": "SCI Huong Viet wind farm breaks ground",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "url": "https://vnsignal.vn/chi-so/vnindex/lich-su-gia",
+        "publisher": "VNSignal",
+        "title": "VN-Index history",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "url": "https://acbs.com.vn/trung-tam-phan-tich/chi-tiet/chatty-stock-18-12-vn-index-giam-nhe-trong-tuan-khoi-ngoai-ban-rong-hon-1-500-ty-dong",
+        "publisher": "ACBS",
+        "title": "18 December session recap",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "url": "https://webgia.com/gia-vang/sjc/20-12-2026.html",
+        "publisher": "Webgia",
+        "title": "SJC gold at 09:15",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "publisher": "Vietcombank",
+        "title": "USD quotes at 09:05",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "url": "https://www.thestar.com.my/news/world/2026/12/19/crude-futures-settle-mixed",
+        "publisher": "Xinhua / The Star",
+        "title": "Crude futures settlements on 18 December",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "url": "https://moit.gov.vn/tin-tuc/cong-thuong-cong-luan/mot-so-thong-tin-ve-viec-dieu-hanh-gia-xang-dau.html",
+        "publisher": "Ministry of Industry and Trade",
+        "title": "17 December fuel price review",
+        "accessed_at": "2026-12-20"
+      }
+    ],
+    "zh": [
+      {
+        "url": "https://www.vietnamplus.vn/cuc-hai-quan-yeu-cau-doanh-nghiep-lam-sach-du-lieu-tai-khoan-truoc-3112-post1155604.vnp",
+        "publisher": "VietnamPlus",
+        "title": "海关提醒企业更新账户资料",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "url": "https://baochinhphu.vn/tai-khoan-khai-bao-hai-quan-se-bi-khoa-tu-1-1-2027-neu-chua-duoc-lam-sach-102261027165111976.htm",
+        "publisher": "越南政府门户网",
+        "title": "海关账户更新指引",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/mb-huy-dong-thanh-cong-1875-ty-usd-von-tu-thi-truong-quoc-te-post1155556.vnp",
+        "publisher": "VietnamPlus",
+        "title": "MB银行国际融资结果",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/quang-tri-khoi-cong-nha-may-dien-gio-von-dau-tu-hon-1300-ty-dong-post1155592.vnp",
+        "publisher": "VietnamPlus",
+        "title": "SCI向越风电项目开工",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "url": "https://vnsignal.vn/chi-so/vnindex/lich-su-gia",
+        "publisher": "VNSignal",
+        "title": "VN指数历史数据",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "url": "https://acbs.com.vn/trung-tam-phan-tich/chi-tiet/chatty-stock-18-12-vn-index-giam-nhe-trong-tuan-khoi-ngoai-ban-rong-hon-1-500-ty-dong",
+        "publisher": "ACBS",
+        "title": "12月18日股市综述",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "url": "https://webgia.com/gia-vang/sjc/20-12-2026.html",
+        "publisher": "Webgia",
+        "title": "09:15金条报价",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "publisher": "Vietcombank",
+        "title": "09:05美元报价",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "url": "https://www.thestar.com.my/news/world/2026/12/19/crude-futures-settle-mixed",
+        "publisher": "Xinhua / The Star",
+        "title": "12月18日原油期货结算价",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "url": "https://moit.gov.vn/tin-tuc/cong-thuong-cong-luan/mot-so-thong-tin-ve-viec-dieu-hanh-gia-xang-dau.html",
+        "publisher": "越南工贸部",
+        "title": "12月17日成品油调价",
+        "accessed_at": "2026-12-20"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Từ khi nào tài khoản chưa chuẩn hóa có thể bị khóa?",
+      "options": [
+        "Từ 20/12/2026",
+        "Từ 1/1/2027",
+        "Từ 1/2/2027",
+        "Từ 31/3/2027"
+      ],
+      "correctIndex": 1,
+      "explanation": "Theo thông báo đăng trên Cổng Thông tin điện tử Chính phủ, tài khoản chưa cập nhật đầy đủ sẽ bị khóa từ 1/1/2027.",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    },
+    "en": {
+      "prompt": "When can accounts with incomplete updates be locked?",
+      "options": [
+        "From 20 December 2026",
+        "From 1 January 2027",
+        "From 1 February 2027",
+        "From 31 March 2027"
+      ],
+      "correctIndex": 1,
+      "explanation": "According to the Vietnam Government Portal, accounts with incomplete updates will be locked from 1 January 2027.",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    },
+    "zh": {
+      "prompt": "尚未完成资料更新的账户何时可能被锁定？",
+      "options": [
+        "2026年12月20日起",
+        "2027年1月1日起",
+        "2027年2月1日起",
+        "2027年3月31日起"
+      ],
+      "correctIndex": 1,
+      "explanation": "据越南政府门户网消息，未完成资料更新的账户将于2027年1月1日起被锁定。",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    }
+  }
+}
