@@ -701,7 +701,7 @@ export const Header: React.FC = () => {
             </div>
           </nav>
 
-          <div className="flex items-center gap-2 shrink-0 lg:pl-3 lg:border-l lg:border-paper-200 dark:lg:border-ink-800">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 lg:pl-3 lg:border-l lg:border-paper-200 dark:lg:border-ink-800">
             <Link
               to="/ai-lab/"
               title={
@@ -762,9 +762,9 @@ export const Header: React.FC = () => {
             <Link
               to="/learn-and-earn/"
               title={tx({ vi: "VNE Points & VNE Mô phỏng", en: "VNE Points & VNE Economy Sim", zh: "VNE 积分与 VNE 模拟交易中心" })}
-              className="inline-flex items-center gap-1.5 h-10 sm:h-auto px-3 sm:px-2.5 sm:py-1.5 rounded-xl sm:rounded-lg bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-sm sm:text-xs font-bold sm:font-semibold transition-colors shadow-sm sm:shadow-xs whitespace-nowrap"
+              className="inline-flex items-center gap-1 h-8 sm:h-auto px-2 sm:px-2.5 sm:py-1.5 rounded-lg bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-bold sm:font-semibold transition-colors shadow-sm sm:shadow-xs whitespace-nowrap"
             >
-              <Coins className="w-[18px] h-[18px] sm:w-3.5 sm:h-3.5 text-amber-300 shrink-0" />
+              <Coins className="w-3.5 h-3.5 text-amber-300 shrink-0" />
               <span className="tabular-nums">{points} VNE</span>
             </Link>
 
@@ -781,7 +781,7 @@ export const Header: React.FC = () => {
                   to={profilePath}
                   data-profile-tick={profileTick}
                   title={profile ? `${cleanDisplayName(publicCfg?.display_name || profile.displayName)} (/user/${handle})` : t('nav.account')}
-                  className={`inline-flex items-center justify-center gap-1.5 w-10 h-10 sm:w-auto sm:h-auto sm:p-1.5 xl:px-2.5 xl:py-1.5 rounded-xl sm:rounded-lg border text-xs font-medium transition-colors shrink-0 ${
+                  className={`inline-flex items-center justify-center gap-1.5 w-8 h-8 sm:w-auto sm:h-auto sm:p-1.5 xl:px-2.5 xl:py-1.5 rounded-lg border text-xs font-medium transition-colors shrink-0 ${
                     isProfileActive
                       ? 'border-[#146EBE] bg-[#146EBE]/10 text-[#146EBE] dark:text-sky-300 font-bold'
                       : 'border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-900 text-ink-800 dark:text-paper-200 hover:border-[#146EBE]'
@@ -791,10 +791,10 @@ export const Header: React.FC = () => {
                     <img
                       src={publicCfg.avatar_url}
                       alt={shortName}
-                      className="w-8 h-8 sm:w-4 sm:h-4 rounded-full object-cover shrink-0"
+                      className="w-6 h-6 sm:w-4 sm:h-4 rounded-full object-cover shrink-0"
                     />
                   ) : (
-                    <User className="w-5 h-5 sm:w-3.5 sm:h-3.5 text-[#146EBE] shrink-0" />
+                    <User className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-[#146EBE] shrink-0" />
                   )}
                   <span className="hidden xl:inline max-w-[90px] truncate">{shortName}</span>
                 </Link>
@@ -816,9 +816,9 @@ export const Header: React.FC = () => {
               onClick={() => setMobileMenuOpen(true)}
               aria-label={tx({ vi: "Mở menu", en: "Open menu", zh: "打开菜单" })}
               aria-expanded={mobileMenuOpen}
-              className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 text-ink-800 dark:text-paper-200 shadow-xs shrink-0"
+              className="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-lg border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 text-ink-800 dark:text-paper-200 shadow-xs shrink-0"
             >
-              <Menu className="w-5 h-5" />
+              <Menu className="w-4 h-4" />
             </button>
           </div>
         </div>
