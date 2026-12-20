@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-tai-san-so-ngay-2026-12-20",
+  "pillar_slug": "tin-tai-san-so",
+  "published_at": "2026-12-20T09:20:00+07:00",
+  "reading_minutes": 4,
+  "title": {
+    "vi": "Tài sản số 20/12 – Bitcoin vượt 47.000 USD, SOL tăng 4,49%",
+    "en": "Digital assets, Dec 20 – Bitcoin tops $47,000, SOL gains 4.49%",
+    "zh": "12月20日数字资产早报：比特币突破47,000美元，索拉纳币上涨4.49%"
+  },
+  "excerpt": {
+    "vi": "Bitcoin, Ether và SOL cùng tăng trong phiên thứ Bảy. Việt Nam theo dõi nghĩa vụ thông báo trước khi đưa tài sản mã hóa vào giao dịch.",
+    "en": "Bitcoin, Ether and SOL rose on Saturday. Vietnam monitors advance disclosure requirements for crypto assets selected for trading.",
+    "zh": "比特币、以太币和索拉纳币周六上涨。越南关注加密资产纳入交易前的信息披露义务。"
+  },
+  "tldr": {
+    "vi": "Bitcoin chốt 47.068,83 USD, tăng 2,91%. SOL tăng mạnh nhất trong ba đồng được theo dõi, trong khi giá trị giao dịch cả ba cùng giảm.",
+    "en": "Bitcoin closed at $47,068.83, up 2.91%. SOL led the three assets while turnover fell across the group.",
+    "zh": "比特币收于47,068.83美元，上涨2.91%。索拉纳币在三种资产中领涨，三者成交额均下降。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Tài sản số 20/12 – Bitcoin vượt 47.000 USD, SOL tăng 4,49%",
+      "en": "Digital assets, Dec 20 – Bitcoin tops $47,000, SOL gains 4.49%",
+      "zh": "12月20日数字资产早报：比特币突破47,000美元，索拉纳币上涨4.49%"
+    },
+    "description": {
+      "vi": "Bitcoin, Ether và SOL cùng tăng trong phiên thứ Bảy. Việt Nam theo dõi nghĩa vụ thông báo trước khi đưa tài sản mã hóa vào giao dịch.",
+      "en": "Bitcoin, Ether and SOL rose on Saturday. Vietnam monitors advance disclosure requirements for crypto assets selected for trading.",
+      "zh": "比特币、以太币和索拉纳币周六上涨。越南关注加密资产纳入交易前的信息披露义务。"
+    }
+  },
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-20",
+    "period_range": {
+      "from": "2026-12-20",
+      "to": "2026-12-20"
+    },
+    "focus_tags": [
+      "thi-truong-btc-eth",
+      "onchain-defi-layer1",
+      "phap-ly-tai-san-so"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "BTC chốt 19/12",
+          "en": "BTC Dec 19 close",
+          "zh": "BTC 12月19日收盘"
+        },
+        "value": "$47,068.83",
+        "trend": "up",
+        "change": {
+          "vi": "+2,91% trong ngày",
+          "en": "+2.91% daily",
+          "zh": "当日 +2.91%"
+        }
+      },
+      {
+        "label": {
+          "vi": "ETH chốt 19/12",
+          "en": "ETH Dec 19 close",
+          "zh": "ETH 12月19日收盘"
+        },
+        "value": "$1,563.84",
+        "trend": "up",
+        "change": {
+          "vi": "+3,16% trong ngày",
+          "en": "+3.16% daily",
+          "zh": "当日 +3.16%"
+        }
+      },
+      {
+        "label": {
+          "vi": "SOL chốt 19/12",
+          "en": "SOL Dec 19 close",
+          "zh": "SOL 12月19日收盘"
+        },
+        "value": "$60.288",
+        "trend": "up",
+        "change": {
+          "vi": "+4,49% trong ngày",
+          "en": "+4.49% daily",
+          "zh": "当日 +4.49%"
+        }
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "bien-dong-chot-19-12",
+      "type": "bar",
+      "title": {
+        "vi": "Biến động giá chốt ngày 19/12",
+        "en": "Price changes at the December 19 close",
+        "zh": "12月19日收盘涨跌幅"
+      },
+      "unit": {
+        "vi": "%",
+        "en": "%",
+        "zh": "百分比"
+      },
+      "x_labels": {
+        "vi": [
+          "BTC",
+          "ETH",
+          "SOL"
+        ],
+        "en": [
+          "BTC",
+          "ETH",
+          "SOL"
+        ],
+        "zh": [
+          "比特币",
+          "以太币",
+          "索拉纳币"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "So với 18/12",
+            "en": "From Dec 18",
+            "zh": "较12月18日"
+          },
+          "values": [
+            2.91,
+            3.16,
+            4.49
+          ]
+        }
+      ],
+      "source": {
+        "vi": "VNEconomics tính từ giá chốt UTC của CoinPaprika",
+        "en": "VNEconomics calculations from CoinPaprika UTC closes",
+        "zh": "VNEconomics 根据 CoinPaprika 世界时收盘价计算"
+      },
+      "as_of": "2026-12-19"
+    }
+  ],
+  "images": [],
+  "citations": {
+    "vi": [
+      {
+        "publisher": "CoinPaprika",
+        "title": "Lịch sử giá BTC",
+        "url": "https://coinpaprika.com/coin/btc-bitcoin",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "publisher": "CoinPaprika",
+        "title": "Lịch sử giá ETH",
+        "url": "https://coinpaprika.com/coin/eth-ethereum",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "publisher": "CoinPaprika",
+        "title": "Lịch sử giá SOL",
+        "url": "https://coinpaprika.com/coin/sol-solana",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "url": "https://vanban.chinhphu.vn/?docid=220182&pageid=27160",
+        "title": "Thông tư 165/2026/TT-BTC",
+        "publisher": "Bộ Tài chính",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "url": "https://vanban.org/van-ban/thong-tu-165-2026-tt-btc-che-do-bao-cao-cong-bo-thong-tin-thi-truong-tai-san-ma/dieu-7",
+        "title": "Điều 7 về công bố thông tin",
+        "publisher": "Cơ sở dữ liệu văn bản",
+        "accessed_at": "2026-12-20"
+      }
+    ],
+    "en": [
+      {
+        "publisher": "CoinPaprika",
+        "title": "Historical prices for BTC",
+        "url": "https://coinpaprika.com/coin/btc-bitcoin",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "publisher": "CoinPaprika",
+        "title": "Historical prices for ETH",
+        "url": "https://coinpaprika.com/coin/eth-ethereum",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "publisher": "CoinPaprika",
+        "title": "Historical prices for SOL",
+        "url": "https://coinpaprika.com/coin/sol-solana",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "url": "https://vanban.chinhphu.vn/?docid=220182&pageid=27160",
+        "title": "Circular 165/2026/TT-BTC",
+        "publisher": "Vietnam Ministry of Finance",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "url": "https://vanban.org/van-ban/thong-tu-165-2026-tt-btc-che-do-bao-cao-cong-bo-thong-tin-thi-truong-tai-san-ma/dieu-7",
+        "title": "Article 7 on disclosure",
+        "publisher": "Legal documents database",
+        "accessed_at": "2026-12-20"
+      }
+    ],
+    "zh": [
+      {
+        "publisher": "CoinPaprika",
+        "title": "历史价格：BTC",
+        "url": "https://coinpaprika.com/coin/btc-bitcoin",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "publisher": "CoinPaprika",
+        "title": "历史价格：ETH",
+        "url": "https://coinpaprika.com/coin/eth-ethereum",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "publisher": "CoinPaprika",
+        "title": "历史价格：SOL",
+        "url": "https://coinpaprika.com/coin/sol-solana",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "url": "https://vanban.chinhphu.vn/?docid=220182&pageid=27160",
+        "title": "第165/2026/TT-BTC号通知",
+        "publisher": "越南财政部",
+        "accessed_at": "2026-12-20"
+      },
+      {
+        "url": "https://vanban.org/van-ban/thong-tu-165-2026-tt-btc-che-do-bao-cao-cong-bo-thong-tin-thi-truong-tai-san-ma/dieu-7",
+        "title": "第7条信息披露规定",
+        "publisher": "法律文件数据库",
+        "accessed_at": "2026-12-20"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Trong ba tài sản được theo dõi, đồng nào tăng mạnh nhất ngày 19/12?",
+      "options": [
+        "Bitcoin",
+        "Ether",
+        "SOL",
+        "Cả ba bằng nhau"
+      ],
+      "correctIndex": 2,
+      "explanation": "SOL tăng 4,49%, cao nhất trong ba tài sản.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "Which of the three tracked assets rose the most on December 19?",
+      "options": [
+        "Bitcoin",
+        "Ether",
+        "SOL",
+        "All three equally"
+      ],
+      "correctIndex": 2,
+      "explanation": "SOL rose 4.49%, the largest gain of the three.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "12月19日三种资产中哪种涨幅最大？",
+      "options": [
+        "比特币",
+        "以太币",
+        "索拉纳币",
+        "三者涨幅相同"
+      ],
+      "correctIndex": 2,
+      "explanation": "索拉纳币上涨4.49%，在三种资产中涨幅最大。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  },
+  "featured_image": {
+    "file": "tin-tai-san-so-ngay-2026-12-20-bitcoin.jpg",
+    "alt": {
+      "vi": "Đồng xu Bitcoin màu vàng trước mạng lưới kết nối toàn cầu",
+      "en": "A gold Bitcoin coin in front of a global network",
+      "zh": "全球互联网络前的一枚金色比特币硬币"
+    },
+    "caption": {
+      "vi": "Minh họa thị trường tài sản số toàn cầu.",
+      "en": "Illustration of the global digital asset market.",
+      "zh": "全球数字资产市场示意图。"
+    }
+  }
+}
+
