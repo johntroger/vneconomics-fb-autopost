@@ -45,18 +45,8 @@
  */
 
 require_once __DIR__ . '/core/bootstrap.php';
-require_once __DIR__ . '/core/gold_prices.php';
-require_once __DIR__ . '/core/crypto_prices.php';
-require_once __DIR__ . '/core/fx_rates.php';
-require_once __DIR__ . '/core/stock_prices.php';
-require_once __DIR__ . '/core/interest_rates.php';
-require_once __DIR__ . '/core/macro_commodities.php';
-require_once __DIR__ . '/core/commodity_sim.php';
-require_once __DIR__ . '/core/forex_sim.php';
-require_once __DIR__ . '/core/carbon_sim.php';
-require_once __DIR__ . '/core/defi_onchain.php';
-require_once __DIR__ . '/core/prediction_markets.php';
 vneBootstrapApi();
+vneEnforceRateLimit('market_feed', 150, 60);
 header('Cache-Control: public, max-age=60, stale-while-revalidate=120');
 
 $feed = strtolower(trim((string)($_GET['feed'] ?? 'all')));
@@ -64,6 +54,47 @@ $allowedFeeds = ['all', 'crypto', 'crypto_markets', 'crypto_history', 'forex', '
 if (!in_array($feed, $allowedFeeds, true)) {
     vneJsonError('Invalid feed parameter.', 400);
 }
+if ($feed === 'source_check') {
+    vneEnforceRateLimit('market_source_check', 10, 60);
+}
+
+// Lazy-load đúng các module core cần thiết cho từng feed thay vì nạp toàn bộ 11 tệp mỗi request
+function vneLoadMarketFeedModules(string $feed): void {
+    if (in_array($feed, ['all', 'gold', 'gold_history', 'predictions_live'], true)) {
+        require_once __DIR__ . '/core/gold_prices.php';
+    }
+    if (in_array($feed, ['crypto_markets', 'crypto_history', 'predictions_live'], true)) {
+        require_once __DIR__ . '/core/crypto_prices.php';
+    }
+    if (in_array($feed, ['fx_banks', 'fx_history', 'forex_quotes', 'forex_candles', 'carbon_quotes', 'carbon_candles', 'predictions_live'], true)) {
+        require_once __DIR__ . '/core/fx_rates.php';
+    }
+    if (in_array($feed, ['stock_board', 'stock_history', 'stock_quote', 'predictions_live'], true)) {
+        require_once __DIR__ . '/core/stock_prices.php';
+    }
+    if (in_array($feed, ['all', 'rates', 'rates_sbv', 'rates_history', 'predictions_live'], true)) {
+        require_once __DIR__ . '/core/interest_rates.php';
+    }
+    if (in_array($feed, ['commodities', 'commodity_history', 'fuel_vn', 'macro_vn', 'source_check', 'commodity_quotes', 'commodity_candles', 'forex_quotes', 'forex_candles', 'carbon_quotes', 'carbon_candles', 'predictions_live'], true)) {
+        require_once __DIR__ . '/core/macro_commodities.php';
+    }
+    if (in_array($feed, ['commodity_quotes', 'commodity_candles'], true)) {
+        require_once __DIR__ . '/core/commodity_sim.php';
+    }
+    if (in_array($feed, ['forex_quotes', 'forex_candles'], true)) {
+        require_once __DIR__ . '/core/forex_sim.php';
+    }
+    if (in_array($feed, ['carbon_quotes', 'carbon_candles', 'predictions_live'], true)) {
+        require_once __DIR__ . '/core/carbon_sim.php';
+    }
+    if (in_array($feed, ['all', 'defi', 'defi_overview', 'defi_chain_history', 'defi_activity', 'defi_stablecoins', 'defi_yields', 'onchain_network', 'predictions_live'], true)) {
+        require_once __DIR__ . '/core/defi_onchain.php';
+    }
+    if ($feed === 'predictions_live') {
+        require_once __DIR__ . '/core/prediction_markets.php';
+    }
+}
+vneLoadMarketFeedModules($feed);
 
 function vneFetchHttp(string $url, int $timeout = 8): ?string {
     if (function_exists('curl_init')) {

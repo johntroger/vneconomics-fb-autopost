@@ -169,7 +169,10 @@ export function useCryptoTerminalFeed(selectedSymbol: string): CryptoTerminalFee
       }
     };
     void loadDepth();
-    const depthTimer = setInterval(() => void loadDepth(), DEPTH_POLL_MS);
+    const depthTimer = setInterval(() => {
+      if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return;
+      void loadDepth();
+    }, DEPTH_POLL_MS);
 
     // Recent trades warm-up so the tape is never empty while the socket connects
     void fetch(`${BINANCE_REST}/aggTrades?symbol=${selectedSymbol}&limit=${MAX_TRADES}`)

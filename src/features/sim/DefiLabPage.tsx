@@ -143,7 +143,10 @@ export const DefiLabPage: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    const timer = window.setInterval(() => setNowTick(Date.now()), 5000);
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === 'hidden') return;
+      setNowTick(Date.now());
+    }, 5000);
     return () => window.clearInterval(timer);
   }, []);
 

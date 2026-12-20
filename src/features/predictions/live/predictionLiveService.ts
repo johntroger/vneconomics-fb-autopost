@@ -52,7 +52,10 @@ export function usePredictionsLive(): { data: PredictionsLive | null; loading: b
         setLoading(false);
       });
     void load(false);
-    const id = window.setInterval(() => void load(true), TTL);
+    const id = window.setInterval(() => {
+      if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return;
+      void load(true);
+    }, TTL);
     return () => {
       alive = false;
       window.clearInterval(id);

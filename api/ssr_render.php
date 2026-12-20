@@ -7,17 +7,6 @@
 
 require_once __DIR__ . '/core/bootstrap.php';
 require_once __DIR__ . '/ssr/helpers.php';
-require_once __DIR__ . '/core/gold_prices.php';
-require_once __DIR__ . '/core/crypto_prices.php';
-require_once __DIR__ . '/core/fx_rates.php';
-require_once __DIR__ . '/core/stock_prices.php';
-require_once __DIR__ . '/core/interest_rates.php';
-require_once __DIR__ . '/core/macro_commodities.php';
-require_once __DIR__ . '/core/commodity_sim.php';
-require_once __DIR__ . '/core/forex_sim.php';
-require_once __DIR__ . '/core/carbon_sim.php';
-require_once __DIR__ . '/core/defi_onchain.php';
-require_once __DIR__ . '/core/prediction_markets.php';
 
 $baseUrl = 'https://vneconomics.com';
 $rawRoute = trim((string)($_GET['route'] ?? ''), '/');
@@ -34,6 +23,36 @@ header('Content-Type: text/html; charset=utf-8');
 header('Vary: User-Agent');
 header('X-LiteSpeed-Cache-Control: no-cache');
 header('Cache-Control: public, max-age=1800');
+
+// Cache HTML SSR 5 phút (APCu + file cache) giúp Bot/Crawler nhận phản hồi < 10ms, tránh tải DB & parse JSON lớn lặp lại
+$ssrCacheKey = 'ssr_html_' . substr(hash('sha256', $cleanPath), 0, 24);
+$cachedHtml = vneCacheGet($ssrCacheKey, 300, 'ssr');
+if (is_string($cachedHtml) && $cachedHtml !== '') {
+    header('X-VNE-SSR-Cache: HIT');
+    echo $cachedHtml;
+    exit;
+}
+
+// Chỉ nạp 11 module thị trường / mô phỏng khi route thực sự cần dữ liệu thị trường
+$firstSeg = $rawRoute === '' ? '' : explode('/', $rawRoute)[0];
+$marketSsrPrefixes = [
+    'thi-truong', 'gia-vang', 'gia-crypto', 'ty-gia-ngoai-te',
+    'lai-suat-ngan-hang', 'lai-suat-vay-ngan-hang', 'gia-chung-khoan',
+    'du-bao', 'mo-phong',
+];
+if (in_array($firstSeg, $marketSsrPrefixes, true)) {
+    require_once __DIR__ . '/core/gold_prices.php';
+    require_once __DIR__ . '/core/crypto_prices.php';
+    require_once __DIR__ . '/core/fx_rates.php';
+    require_once __DIR__ . '/core/stock_prices.php';
+    require_once __DIR__ . '/core/interest_rates.php';
+    require_once __DIR__ . '/core/macro_commodities.php';
+    require_once __DIR__ . '/core/commodity_sim.php';
+    require_once __DIR__ . '/core/forex_sim.php';
+    require_once __DIR__ . '/core/carbon_sim.php';
+    require_once __DIR__ . '/core/defi_onchain.php';
+    require_once __DIR__ . '/core/prediction_markets.php';
+}
 
 $pdo = getDbConnection();
 
@@ -1997,6 +2016,7 @@ $safeTitle = htmlspecialchars($title, ENT_QUOTES, 'UTF-8');
 $safeDesc = htmlspecialchars(mb_substr(strip_tags($desc), 0, 300, 'UTF-8'), ENT_QUOTES, 'UTF-8');
 $safeCanonical = htmlspecialchars($canonical, ENT_QUOTES, 'UTF-8');
 $safeOgImg = htmlspecialchars($ogImage, ENT_QUOTES, 'UTF-8');
+ob_start();
 ?>
 <!DOCTYPE html>
 <html lang="<?php echo $isZh ? 'zh-CN' : ($isEn ? 'en' : 'vi'); ?>">
@@ -2026,3 +2046,10 @@ $safeOgImg = htmlspecialchars($ogImage, ENT_QUOTES, 'UTF-8');
   <main><?php echo $bodyHtml ?: "<h1>{$safeTitle}</h1><p>{$safeDesc}</p>"; ?></main>
 </body>
 </html>
+<?php
+$renderedHtml = (string)ob_get_clean();
+if (http_response_code() === 200 || http_response_code() === false) {
+    vneCacheSet($ssrCacheKey, $renderedHtml, 'ssr', 300);
+}
+header('X-VNE-SSR-Cache: MISS');
+echo $renderedHtml;

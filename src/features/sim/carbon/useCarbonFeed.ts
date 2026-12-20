@@ -100,7 +100,13 @@ export function useCarbonCandles(feedId: string | null, range: CarbonRange): { c
       if (next && Array.isArray(next.bars)) setCandles(next);
     };
     void load();
-    const timer = range === '1d' || range === '5d' ? setInterval(() => void load(), 60_000) : null;
+    const timer =
+      range === '1d' || range === '5d'
+        ? setInterval(() => {
+            if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return;
+            void load();
+          }, 60_000)
+        : null;
     return () => {
       cancelled = true;
       if (timer) clearInterval(timer);

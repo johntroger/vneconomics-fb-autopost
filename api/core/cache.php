@@ -64,14 +64,37 @@ function vneCacheSet(string $key, $value, string $sub = 'data', int $ttlSeconds 
         return false;
     }
 
+    $saved = false;
     $tmp = $path . '.' . getmypid() . '.tmp';
     if (@file_put_contents($tmp, $json, LOCK_EX) !== false) {
         if (@rename($tmp, $path)) {
-            return true;
+            $saved = true;
+        } else {
+            @unlink($tmp);
         }
-        @unlink($tmp);
     }
-    return @file_put_contents($path, $json, LOCK_EX) !== false;
+    if (!$saved) {
+        $saved = @file_put_contents($path, $json, LOCK_EX) !== false;
+    }
+
+    // Dọn rác định kỳ theo xác suất (1/300) để tránh phình số lượng file/inode trong api/cache/*
+    if ($saved && in_array($sub, ['market', 'data', 'ssr'], true)) {
+        try {
+            if (random_int(1, 300) === 1) {
+                $dir = vneGetCacheDir($sub);
+                $cutoff = time() - 259200; // 72 giờ
+                foreach (@glob($dir . '/*.json') ?: [] as $oldFile) {
+                    if (@filemtime($oldFile) < $cutoff) {
+                        @unlink($oldFile);
+                    }
+                }
+            }
+        } catch (\Throwable $e) {
+            // Không ảnh hưởng luồng ghi cache chính
+        }
+    }
+
+    return $saved;
 }
 
 /**

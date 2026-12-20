@@ -245,8 +245,12 @@ function saveAvatarFromDataUri(string $dataUri, string $handle): string {
     }
     $ext = strtolower($m[1]) === 'jpeg' ? 'jpg' : strtolower($m[1]);
     $bin = base64_decode($m[2], true);
-    if ($bin === false || strlen($bin) > 2 * 1024 * 1024) {
+    if ($bin === false || strlen($bin) < 64 || strlen($bin) > 2 * 1024 * 1024) {
         vneJsonError('Ảnh đại diện không hợp lệ hoặc vượt quá 2MB.', 400, 'INVALID_AVATAR');
+    }
+    $imgInfo = @getimagesizefromstring($bin);
+    if ($imgInfo === false || !in_array((int)($imgInfo[2] ?? 0), [IMAGETYPE_PNG, IMAGETYPE_JPEG, IMAGETYPE_WEBP], true)) {
+        vneJsonError('Nội dung tệp ảnh đại diện không hợp lệ (chỉ hỗ trợ PNG, JPG, WEBP).', 400, 'INVALID_AVATAR_CONTENT');
     }
     $avatarDir = dirname(__DIR__) . '/uploads/avatars';
     if (!is_dir($avatarDir)) {

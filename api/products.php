@@ -164,6 +164,10 @@ if ($method === 'POST') {
         if ($bin === false || strlen($bin) < 64 || strlen($bin) > 5 * 1024 * 1024) {
             vneJsonError('Dung lượng ảnh phải từ 64B đến 5MB.', 400, 'INVALID_IMAGE_SIZE');
         }
+        $imgInfo = @getimagesizefromstring($bin);
+        if ($imgInfo === false || !in_array((int)($imgInfo[2] ?? 0), [IMAGETYPE_PNG, IMAGETYPE_JPEG, IMAGETYPE_WEBP], true)) {
+            vneJsonError('Nội dung tệp ảnh không hợp lệ (chỉ hỗ trợ PNG, JPG, WEBP).', 400, 'INVALID_IMAGE_CONTENT');
+        }
         $ext = strtolower($m[1]) === 'jpeg' ? 'jpg' : strtolower($m[1]);
         $bookDir = dirname(__DIR__) . '/uploads/books';
         if (!is_dir($bookDir)) {

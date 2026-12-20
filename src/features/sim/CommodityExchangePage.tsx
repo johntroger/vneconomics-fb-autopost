@@ -160,7 +160,10 @@ export const CommodityExchangePage: React.FC = () => {
   }, [syncAll]);
 
   useEffect(() => {
-    const t = setInterval(() => setNowMs(Date.now()), 30_000);
+    const t = setInterval(() => {
+      if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return;
+      setNowMs(Date.now());
+    }, 30_000);
     return () => clearInterval(t);
   }, []);
 

@@ -150,3 +150,12 @@ jobs:
           else
             echo "No incoming import payload; skipping."
           fi
+
+      - name: 12. Post-Deploy Production Smoke Test
+        if: env.PLESK_FTP_SERVER != '' || env.PLESK_WEBHOOK != ''
+        run: |
+          sleep 3
+          curl -fsS --max-time 15 "https://vneconomics.com/api/health.php" | grep -q '"ok":true'
+          curl -fsS --max-time 20 "https://vneconomics.com/api/market_feed.php?feed=all" | grep -q '"ok":true'
+          curl -fsS --max-time 15 -A "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)" "https://vneconomics.com/" | grep -q 'application/ld+json'
+          echo "Production smoke tests passed."
