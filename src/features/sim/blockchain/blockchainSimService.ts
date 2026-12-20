@@ -226,3 +226,297 @@ export function mineTxChain(blocks: Omit<TxBlockInput, 'nonce'>[], difficulty: n
   }
   return out;
 }
+
+/* ------------------------------ Số ngẫu nhiên có hạt giống ------------------------------ */
+
+/** Bộ sinh số giả ngẫu nhiên mulberry32: cùng hạt giống cho cùng dãy số (dùng cho test, mô phỏng lặp lại). */
+export function seededRandom(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** Số chữ số 0 hex ở đầu một hash. */
+export function leadingZeros(hash: string): number {
+  const m = /^0*/.exec(hash);
+  return m ? m[0].length : 0;
+}
+
+/** Số lần thử trung bình để tìm được hash có `difficulty` chữ số 0 hex ở đầu. */
+export function expectedAttempts(difficulty: number): number {
+  return 16 ** Math.max(0, difficulty);
+}
+
+/* ---------------------------------- Merkle tree ---------------------------------- */
+
+/**
+ * Dựng cây Merkle từ danh sách giao dịch. Tầng 0 là hash từng giao dịch, tầng
+ * cuối là gốc Merkle. Giống Bitcoin: tầng lẻ thì nhân đôi phần tử cuối.
+ * (Bitcoin dùng SHA-256 kép trên byte nhị phân; ở đây dùng SHA-256 một lần
+ * trên chuỗi hex cho dễ quan sát.)
+ */
+export function buildMerkleTree(txs: string[]): string[][] {
+  if (txs.length === 0) return [[sha256Hex('')]];
+  const levels: string[][] = [txs.map((t) => sha256Hex(t))];
+  while (levels[levels.length - 1].length > 1) {
+    const cur = levels[levels.length - 1];
+    const next: string[] = [];
+    for (let i = 0; i < cur.length; i += 2) {
+      const left = cur[i];
+      const right = i + 1 < cur.length ? cur[i + 1] : cur[i];
+      next.push(sha256Hex(left + right));
+    }
+    levels.push(next);
+  }
+  return levels;
+}
+
+export function merkleRoot(txs: string[]): string {
+  const levels = buildMerkleTree(txs);
+  return levels[levels.length - 1][0];
+}
+
+export interface MerkleProofStep {
+  hash: string;
+  /** Vị trí của hash anh em so với nút đang xét. */
+  side: 'left' | 'right';
+}
+
+/** Bằng chứng Merkle: các hash anh em cần để đi từ lá `index` lên gốc. */
+export function merkleProof(levels: string[][], index: number): MerkleProofStep[] {
+  const proof: MerkleProofStep[] = [];
+  let i = index;
+  for (let lv = 0; lv < levels.length - 1; lv++) {
+    const row = levels[lv];
+    const isRight = i % 2 === 1;
+    const sibling = isRight ? row[i - 1] : i + 1 < row.length ? row[i + 1] : row[i];
+    proof.push({ hash: sibling, side: isRight ? 'left' : 'right' });
+    i = Math.floor(i / 2);
+  }
+  return proof;
+}
+
+export function verifyMerkleProof(leafHash: string, proof: MerkleProofStep[], root: string): boolean {
+  let h = leafHash;
+  for (const s of proof) h = s.side === 'left' ? sha256Hex(s.hash + h) : sha256Hex(h + s.hash);
+  return h === root;
+}
+
+/** Vị trí (tầng, chỉ số) của các nút nằm trên đường từ lá `index` lên gốc. */
+export function merklePath(levels: string[][], index: number): Array<[number, number]> {
+  const out: Array<[number, number]> = [];
+  let i = index;
+  for (let lv = 0; lv < levels.length; lv++) {
+    out.push([lv, i]);
+    i = Math.floor(i / 2);
+  }
+  return out;
+}
+
+/* ------------------------------ Mempool và phí giao dịch ------------------------------ */
+
+export interface MempoolTx {
+  id: string;
+  /** Kích thước ảo (vbyte). */
+  vsize: number;
+  /** Mức phí (satoshi mỗi vbyte). */
+  feeRate: number;
+  mine?: boolean;
+}
+
+export interface BlockTemplate {
+  included: string[];
+  usedVsize: number;
+  totalFees: number;
+  /** Mức phí thấp nhất trong khối (0 nếu khối rỗng). */
+  minFeeRate: number;
+}
+
+/**
+ * Thợ đào chọn giao dịch như Bitcoin Core (bản rút gọn): xếp theo mức phí
+ * giảm dần, lấy lần lượt cho tới khi đầy khối, bỏ qua giao dịch không vừa.
+ */
+export function selectBlockTemplate(txs: MempoolTx[], maxVsize: number): BlockTemplate {
+  const sorted = [...txs]
+    .filter((t) => t.vsize > 0 && t.feeRate >= 0)
+    .sort((a, b) => b.feeRate - a.feeRate || a.vsize - b.vsize || a.id.localeCompare(b.id));
+  const included: string[] = [];
+  let used = 0;
+  let fees = 0;
+  let minRate = 0;
+  for (const t of sorted) {
+    if (used + t.vsize > maxVsize) continue;
+    included.push(t.id);
+    used += t.vsize;
+    fees += t.vsize * t.feeRate;
+    minRate = t.feeRate;
+  }
+  return { included, usedVsize: used, totalFees: fees, minFeeRate: included.length ? minRate : 0 };
+}
+
+/** Phí của một giao dịch (satoshi) = kích thước × mức phí. */
+export function txFeeSats(vsize: number, feeRate: number): number {
+  return Math.round(vsize * feeRate);
+}
+
+/* ---------------------------- Fork, chuỗi dài nhất, tấn công 51% ---------------------------- */
+
+/**
+ * Xác suất kẻ tấn công (nắm tỷ lệ sức đào q) đuổi kịp chuỗi trung thực khi
+ * người bán đã chờ z xác nhận. Công thức mục 11 sách trắng Bitcoin
+ * (Satoshi Nakamoto, 2008).
+ */
+export function attackerSuccessProbability(q: number, z: number): number {
+  if (q <= 0) return 0;
+  const p = 1 - q;
+  if (q >= p) return 1;
+  const lambda = z * (q / p);
+  let sum = 1;
+  let poisson = Math.exp(-lambda);
+  for (let k = 0; k <= z; k++) {
+    if (k > 0) poisson *= lambda / k;
+    sum -= poisson * (1 - (q / p) ** (z - k));
+  }
+  return Math.min(1, Math.max(0, sum));
+}
+
+export interface RaceState {
+  honest: number;
+  attacker: number;
+  /** 'running' | 'attacker' (kẻ gian thắng) | 'honest' (kẻ gian bỏ cuộc). */
+  status: 'running' | 'attacker' | 'honest';
+}
+
+/**
+ * Một bước của cuộc đua: khối tiếp theo thuộc về kẻ tấn công với xác suất q.
+ * Kẻ gian thắng khi chuỗi bí mật dài hơn chuỗi trung thực sau khi người bán
+ * đã đủ z xác nhận; bỏ cuộc khi bị bỏ xa `giveUpGap` khối.
+ */
+export function raceStep(state: RaceState, q: number, z: number, r: number, giveUpGap = 12): RaceState {
+  if (state.status !== 'running') return state;
+  const next = r < q ? { ...state, attacker: state.attacker + 1 } : { ...state, honest: state.honest + 1 };
+  if (next.honest >= z && next.attacker >= next.honest) return { ...next, status: 'attacker' };
+  if (next.honest - next.attacker >= giveUpGap) return { ...next, status: 'honest' };
+  return next;
+}
+
+/** Chạy nhiều cuộc đua để ước lượng tỷ lệ thắng của kẻ tấn công. */
+export function monteCarloAttack(q: number, z: number, trials: number, rng: () => number, giveUpGap = 40): number {
+  let wins = 0;
+  for (let t = 0; t < trials; t++) {
+    let s: RaceState = { honest: 0, attacker: 0, status: 'running' };
+    for (let i = 0; i < 2000 && s.status === 'running'; i++) s = raceStep(s, q, z, rng(), giveUpGap);
+    if (s.status === 'attacker') wins++;
+  }
+  return trials > 0 ? wins / trials : 0;
+}
+
+/* ------------------------------ Halving và điều chỉnh độ khó ------------------------------ */
+
+export const SATS_PER_BTC = 100_000_000;
+export const HALVING_INTERVAL = 210_000;
+export const RETARGET_INTERVAL = 2016;
+export const TARGET_BLOCK_SECONDS = 600;
+/** Tổng cung tối đa thực tế của Bitcoin (satoshi), do phép chia làm tròn xuống. */
+export const BTC_MAX_SUPPLY_SATS = 2_099_999_997_690_000;
+
+/** Phần thưởng khối (satoshi) tại độ cao `height`: 50 BTC, giảm một nửa sau mỗi 210.000 khối. */
+export function blockSubsidySats(height: number): number {
+  const halvings = Math.floor(Math.max(0, height) / HALVING_INTERVAL);
+  if (halvings >= 64) return 0;
+  return Math.floor((50 * SATS_PER_BTC) / 2 ** halvings);
+}
+
+/** Tổng số BTC đã phát hành sau khi khối `height` được đào (tính cả khối 0). */
+export function totalSupplySats(height: number): number {
+  if (height < 0) return 0;
+  let total = 0;
+  let remaining = height + 1;
+  for (let era = 0; era < 64 && remaining > 0; era++) {
+    const n = Math.min(remaining, HALVING_INTERVAL);
+    total += n * Math.floor((50 * SATS_PER_BTC) / 2 ** era);
+    remaining -= n;
+  }
+  return total;
+}
+
+export function nextHalvingHeight(height: number): number {
+  return (Math.floor(Math.max(0, height) / HALVING_INTERVAL) + 1) * HALVING_INTERVAL;
+}
+
+/**
+ * Độ khó mới sau một kỳ 2016 khối: nhân theo tỷ lệ thời gian mục tiêu /
+ * thời gian thực tế, giới hạn thay đổi tối đa 4 lần mỗi kỳ (như Bitcoin).
+ */
+export function retargetDifficulty(oldDifficulty: number, actualSeconds: number): number {
+  const target = RETARGET_INTERVAL * TARGET_BLOCK_SECONDS;
+  const clamped = Math.min(target * 4, Math.max(target / 4, actualSeconds));
+  return oldDifficulty * (target / clamped);
+}
+
+export interface RetargetEpoch {
+  epoch: number;
+  hashrate: number;
+  difficulty: number;
+  avgBlockSeconds: number;
+  nextDifficulty: number;
+}
+
+/**
+ * Mô phỏng nhiều kỳ điều chỉnh. Đơn vị: sức đào 1 với độ khó 1 cho đúng
+ * 600 giây mỗi khối, nên thời gian khối = 600 × độ khó / sức đào.
+ */
+export function simulateRetarget(hashrates: number[], initialDifficulty = 1): RetargetEpoch[] {
+  const out: RetargetEpoch[] = [];
+  let d = initialDifficulty;
+  hashrates.forEach((h, epoch) => {
+    const avg = h > 0 ? (TARGET_BLOCK_SECONDS * d) / h : Infinity;
+    const next = Number.isFinite(avg) ? retargetDifficulty(d, avg * RETARGET_INTERVAL) : d / 4;
+    out.push({ epoch: epoch + 1, hashrate: h, difficulty: d, avgBlockSeconds: avg, nextDifficulty: next });
+    d = next;
+  });
+  return out;
+}
+
+/* ---------------------------------- Proof of Stake ---------------------------------- */
+
+export interface Validator {
+  name: string;
+  stake: number;
+  slashed?: boolean;
+}
+
+/** Chọn người đề xuất khối theo tỷ lệ cổ phần (stake). `r` nằm trong [0, 1). */
+export function pickValidator(validators: Validator[], r: number): number {
+  const active = validators.map((v) => (v.slashed ? 0 : Math.max(0, v.stake)));
+  const total = active.reduce((s, x) => s + x, 0);
+  if (total <= 0) return -1;
+  let acc = 0;
+  const target = r * total;
+  for (let i = 0; i < active.length; i++) {
+    acc += active[i];
+    if (target < acc) return i;
+  }
+  for (let i = active.length - 1; i >= 0; i--) if (active[i] > 0) return i;
+  return -1;
+}
+
+/** Chạy `rounds` lượt chọn, đếm số khối mỗi validator được đề xuất. */
+export function simulateStakeRounds(validators: Validator[], rounds: number, rng: () => number): number[] {
+  const counts = validators.map(() => 0);
+  for (let i = 0; i < rounds; i++) {
+    const k = pickValidator(validators, rng());
+    if (k >= 0) counts[k]++;
+  }
+  return counts;
+}
+
+/** Phạt (slashing): cắt `pct` phần trăm cổ phần và loại validator khỏi danh sách. */
+export function slashValidator(v: Validator, pct: number): Validator {
+  return { ...v, stake: Math.max(0, v.stake * (1 - pct / 100)), slashed: true };
+}

@@ -698,6 +698,61 @@ function vneGetOnchainNetwork(bool $allowNetwork = true): array {
     return $data ?? ['eth' => null, 'btc' => null, 'live' => false];
 }
 
+/**
+ * mempool.space /api/v1/blocks → 8 khối Bitcoin mới nhất (dùng cho trang Mô phỏng Blockchain).
+ * Chỉ giữ trường cần hiển thị, hash phải là 64 ký tự hex.
+ */
+function vneParseBitcoinBlocks($rows): array {
+    if (!is_array($rows)) return [];
+    $out = [];
+    foreach ($rows as $b) {
+        if (!is_array($b)) continue;
+        $hash = strtolower((string)($b['id'] ?? ''));
+        if (!preg_match('/^[0-9a-f]{64}$/', $hash) || !isset($b['height'])) continue;
+        $prev = strtolower((string)($b['previousblockhash'] ?? ''));
+        $merkle = strtolower((string)($b['merkle_root'] ?? ''));
+        $ex = is_array($b['extras'] ?? null) ? $b['extras'] : [];
+        $pool = is_array($ex['pool'] ?? null) ? trim((string)($ex['pool']['name'] ?? '')) : '';
+        $out[] = [
+            'height' => (int)$b['height'],
+            'hash' => $hash,
+            'prev' => preg_match('/^[0-9a-f]{64}$/', $prev) ? $prev : '',
+            'merkleRoot' => preg_match('/^[0-9a-f]{64}$/', $merkle) ? $merkle : '',
+            'time' => (int)($b['timestamp'] ?? 0),
+            'txCount' => (int)($b['tx_count'] ?? 0),
+            'size' => (int)($b['size'] ?? 0),
+            'weight' => (int)($b['weight'] ?? 0),
+            'nonce' => (int)($b['nonce'] ?? 0),
+            'difficulty' => (float)($b['difficulty'] ?? 0),
+            'pool' => mb_substr(preg_replace('/[^\p{L}\p{N} ._\-]/u', '', $pool) ?? '', 0, 40),
+            'reward' => isset($ex['reward']) ? (int)$ex['reward'] : null,
+            'fees' => isset($ex['totalFees']) ? (int)$ex['totalFees'] : null,
+            'medianFee' => isset($ex['medianFee']) ? round((float)$ex['medianFee'], 1) : null,
+        ];
+        if (count($out) >= 8) break;
+    }
+    usort($out, static fn($a, $b) => $b['height'] <=> $a['height']);
+    return $out;
+}
+
+/** ?feed=btc_live: khối Bitcoin mới nhất + số liệu mạng (độ khó, hashrate, phí, kỳ điều chỉnh). */
+function vneGetBitcoinLive(bool $allowNetwork = true): array {
+    $blocks = vneDefiCached('market_btc_blocks_v1', 90, $allowNetwork, static function () {
+        $raw = vneDefiFetchMany(['blocks' => 'https://mempool.space/api/v1/blocks'], 12);
+        $rows = vneParseBitcoinBlocks(vneDefiDecode($raw['blocks']));
+        if (!$rows) return null;
+        return ['blocks' => $rows, 'updatedAt' => gmdate('c'), 'source' => 'mempool.space'];
+    });
+    $net = vneGetOnchainNetwork($allowNetwork);
+    return [
+        'blocks' => is_array($blocks['blocks'] ?? null) ? $blocks['blocks'] : [],
+        'btc' => $net['btc'] ?? null,
+        'updatedAt' => (string)($blocks['updatedAt'] ?? ($net['updatedAt'] ?? gmdate('c'))),
+        'live' => (bool)($blocks['live'] ?? false),
+        'source' => 'mempool.space',
+    ];
+}
+
 /** Legacy shape kept for ?feed=defi and the Market Hub bundle (overview cards, sidebar). */
 function vneDefiLegacyFeed(bool $allowNetwork = true): array {
     $o = vneGetDefiOverview($allowNetwork);

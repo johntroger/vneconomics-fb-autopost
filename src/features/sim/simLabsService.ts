@@ -191,9 +191,9 @@ export const SIM_MENU_ITEMS: SimMenuEntry[] = [
     titleVi: 'Mô phỏng Blockchain cho Sinh viên',
     titleEn: 'Blockchain Simulator for Students',
     titleZh: '学生区块链模拟器',
-    descVi: '7 bài thực hành: Hash SHA-256, Khối & Đào PoW, Chuỗi chống sửa, Mạng phân tán, Giao dịch, Coinbase, Chữ ký số',
-    descEn: '7 hands-on lessons: SHA-256 hash, Blocks & PoW mining, tamper-evident chain, peers, transactions, coinbase, signatures',
-    descZh: '7 个动手实验：SHA-256 哈希、区块与 PoW 挖矿、防篡改链、分布式节点、交易、coinbase 与数字签名',
+    descVi: '12 bài thực hành: Hash, Đào PoW, Chuỗi chống sửa, Chữ ký số, Merkle, Phí, Tấn công 51%, Halving, Proof of Stake + Bitcoin thật',
+    descEn: '12 hands-on lessons: hashing, PoW mining, tamper-evident chain, signatures, Merkle, fees, 51% attacks, halving, Proof of Stake + live Bitcoin',
+    descZh: '12 个动手实验：哈希、PoW 挖矿、防篡改链、数字签名、Merkle、手续费、51% 攻击、减半、权益证明 + 实时比特币',
     accentColor: '#2563EB',
   },
   {
