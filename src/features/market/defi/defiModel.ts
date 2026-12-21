@@ -137,6 +137,7 @@ export interface YieldPool {
   il: string;
   exposure: string;
   pool: string;
+  volume1d?: number | null;
 }
 
 export interface DefiYields {
@@ -146,6 +147,8 @@ export interface DefiYields {
   stableMedianApy?: number | null;
   stable: YieldPool[];
   single: YieldPool[];
+  /** Bể ETH/BTC/SOL với USDC/USDT trên DEX lớn (có từ yields v2). */
+  lp?: YieldPool[];
   live?: boolean;
   updatedAt?: string;
 }

@@ -767,20 +767,78 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
         ];
         $schemas[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faqEntities];
     }
-    // 4d. Phòng Thí nghiệm DeFi (/mo-phong/defi-lab/)
+    // 4d. Phòng Thí nghiệm DeFi (/mo-phong/defi-lab/ và /mo-phong/defi-lab/<bài>/).
+    // Danh sách bài phải khớp src/features/sim/defi/defiLabContent.ts (tests/defi_lab.test.mjs kiểm).
     elseif (count($segments) >= 2 && $segments[0] === 'mo-phong' && $segments[1] === 'defi-lab') {
-        $title = 'Phòng Thí nghiệm DeFi Định lượng & On-chain Testnet | VNEconomics';
-        $desc = 'Mô phỏng AMM DEX (Uniswap v2/v3), Tổn thất Tạm thời (IL), Lãi suất Đường gấp khúc & Thanh lý Lending, Staking Kép (Sandbox + Testnet), MEV Sandwich và Flash Loan trên dữ liệu thực.';
-        $bodyHtml = '<section><h1>' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . '</h1><p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p></section>';
-        $schemas[] = [
-            '@context' => 'https://schema.org',
-            '@type' => 'WebApplication',
-            'name' => 'VNEconomics DeFi Protocol & Quantitative Lab',
-            'applicationCategory' => 'EducationalApplication',
-            'operatingSystem' => 'Web',
-            'url' => $baseUrl . '/mo-phong/defi-lab/',
-            'description' => $desc,
+        $L = static fn(string $vi, string $en, string $zh): string => $isZh ? $zh : ($isEn ? $en : $vi);
+        $li = $isZh ? 2 : ($isEn ? 1 : 0);
+        $escD = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
+        $dfModules = [
+            'amm-hoan-doi' => ['AMM và hoán đổi token', 'AMMs and token swaps', 'AMM 与代币兑换', 'Bể x·y = k định giá thế nào, trượt giá và tác động giá, vì sao Curve StableSwap hợp với stablecoin.', 'How an x·y = k pool sets prices, slippage and price impact, and why Curve StableSwap suits stablecoins.', 'x·y = k 资金池如何定价、滑点与价格影响，以及 Curve StableSwap 为何适合稳定币。'],
+            'thanh-khoan-lp' => ['Cung cấp thanh khoản: tổn thất tạm thời và Uniswap v3', 'Providing liquidity: impermanent loss and Uniswap v3', '提供流动性：无常损失与 Uniswap v3', 'Phí kiếm được có bù nổi tổn thất tạm thời không? Thanh khoản tập trung v3 tăng phí nhưng tăng rủi ro ra sao.', 'Do fees cover impermanent loss? How concentrated liquidity in v3 boosts fees but also risk.', '手续费能否弥补无常损失？v3 集中流动性如何提高收益也放大风险。'],
+            'cho-vay-thanh-ly' => ['Cho vay, lãi suất gấp khúc và thanh lý', 'Lending, kinked rates and liquidation', '借贷、拐点利率与清算', 'Lãi suất theo tỷ lệ sử dụng vốn, Health Factor, giá thanh lý, đòn bẩy vòng lặp và một lần thanh lý thật sự diễn ra.', 'Utilization-based rates, Health Factor, liquidation price, looping leverage and what happens in a liquidation.', '基于资金利用率的利率、健康因子、清算价、循环杠杆，以及一次清算的全过程。'],
+            'staking-lai-kep' => ['Staking, vault và lãi kép', 'Staking, vaults and compounding', '质押、金库与复利', 'APR khác APY thế nào, phí gas ăn mòn lãi kép ra sao. Thử stake bằng điểm VNE hoặc ví testnet 0 đồng.', 'APR versus APY and how gas eats into compounding. Try staking with VNE points or a free testnet wallet.', 'APR 与 APY 的区别，以及 Gas 如何侵蚀复利。可用 VNE 积分或免费测试网钱包体验质押。'],
+            'khung-hoang-defi' => ['Kiểm tra sức chịu đựng: 5 cú sốc có thật', 'Stress test: 5 real crises', '压力测试：5 次真实危机', 'Phát lại Black Thursday, Terra, Celsius, FTX và USDC mất chốt lên danh mục của bạn: bị thanh lý lúc nào, mất bao nhiêu.', 'Replay Black Thursday, Terra, Celsius, FTX and the USDC depeg on your portfolio: when you get liquidated and what you lose.', '把黑色星期四、Terra、Celsius、FTX 和 USDC 脱锚重放到你的组合上：何时被清算、损失多少。'],
+            'mev-flash-loan' => ['MEV sandwich và flash loan', 'MEV sandwiches and flash loans', 'MEV 三明治攻击与闪电贷', 'Bot kẹp lệnh của bạn kiếm lời thế nào và cách phòng. Vay nhanh không thế chấp để kinh doanh chênh lệch giá trong một giao dịch.', 'How bots sandwich your trade and how to avoid it. Borrow with no collateral to arbitrage two DEXs in one transaction.', '机器人如何夹击你的交易以及如何防范。无抵押闪电贷在一笔交易内完成两个 DEX 的套利。'],
         ];
+        $dfFaq = [
+            ['DeFi là gì, khác ngân hàng ở đâu?', 'What is DeFi and how is it different from a bank?', '什么是 DeFi，与银行有何不同？', 'DeFi (tài chính phi tập trung) là các dịch vụ đổi tiền, cho vay, gửi tiết kiệm chạy bằng hợp đồng thông minh trên blockchain. Luật nằm trong mã, ai cũng kiểm tra được, giao dịch 24/7. Đổi lại, không có bảo hiểm tiền gửi và lỗi mã hoặc cú sốc thị trường có thể làm mất tiền rất nhanh.', 'DeFi (decentralized finance) means swapping, lending and saving through smart contracts on a blockchain. The rules live in code anyone can audit, and it runs 24/7. In exchange there is no deposit insurance, and bugs or market shocks can wipe out money very quickly.', 'DeFi（去中心化金融）指通过区块链上的智能合约进行兑换、借贷和储蓄。规则写在任何人都能审计的代码里，全天候运行。代价是没有存款保险，代码漏洞或市场冲击可能迅速造成损失。'],
+            ['Tổn thất tạm thời (impermanent loss) là gì?', 'What is impermanent loss?', '什么是无常损失？', 'Là phần thiệt so với việc cứ giữ nguyên hai token, xuất hiện khi giá hai token lệch nhau. Với bể 50/50, giá lệch 2 lần mất khoảng 5,7%, lệch 4 lần mất 20%.', 'It is the shortfall versus simply holding both tokens, caused when their prices diverge. In a 50/50 pool a 2x divergence costs about 5.7% and a 4x divergence 20%.', '指相较于单纯持有两种代币所少赚的部分，源于两者价格背离。50/50 池中价格背离 2 倍约损失 5.7%，背离 4 倍损失 20%。'],
+            ['Health Factor là gì và nên giữ ở mức nào?', 'What is the Health Factor and what level is safe?', '什么是健康因子，保持多少比较安全？', 'Health Factor = giá trị thế chấp × ngưỡng thanh lý ÷ nợ. Dưới 1 là bị thanh lý. Nhiều người dùng giữ HF từ 1,5 đến 2 trở lên; HF 2 chịu được giá thế chấp giảm khoảng 50%.', 'Health Factor = collateral value × liquidation threshold ÷ debt. Below 1 you are liquidated. Many users keep HF at 1.5 to 2 or more; an HF of 2 survives roughly a 50% drop in collateral price.', '健康因子 = 抵押品价值 × 清算阈值 ÷ 债务。低于 1 即被清算。很多用户把 HF 保持在 1.5 到 2 以上；HF 为 2 可承受抵押品价格下跌约 50%。'],
+            ['MEV là gì, có ảnh hưởng tới người dùng thường không?', 'What is MEV and does it affect ordinary users?', '什么是 MEV，会影响普通用户吗？', 'MEV là lợi nhuận mà người sắp xếp giao dịch trong khối có thể lấy, ví dụ chen lệnh trước và sau lệnh của bạn (sandwich). Cách phòng: đặt trượt giá chặt, chia nhỏ lệnh, dùng kênh gửi riêng (private RPC).', 'MEV is the profit available to whoever orders transactions in a block, for example by placing orders right before and after yours (a sandwich). Defences: tight slippage, smaller orders and a private RPC.', 'MEV 是区块内交易排序者能获取的利润，例如在你的订单前后插单（三明治）。防范方法：收紧滑点、拆单、使用私有 RPC。'],
+        ];
+        $dfBase = $baseUrl . $localePrefix . '/mo-phong/defi-lab/';
+        $modSlug = $segments[2] ?? '';
+        $courseName = $L('Phòng Thí nghiệm DeFi', 'DeFi Lab', 'DeFi 实验室');
+        $listHtml = '<ol>';
+        foreach ($dfModules as $slug => $t) {
+            $listHtml .= '<li><a href="' . $escD($dfBase . $slug . '/') . '">' . $escD($t[$li]) . '</a>: ' . $escD($t[$li + 3]) . '</li>';
+        }
+        $listHtml .= '</ol>';
+        if ($modSlug !== '' && isset($dfModules[$modSlug])) {
+            $t = $dfModules[$modSlug];
+            $idx = array_search($modSlug, array_keys($dfModules), true) + 1;
+            $title = $t[$li] . ': ' . $L('bài ' . $idx . ' Phòng Thí nghiệm DeFi | VNEconomics', 'lesson ' . $idx . ' DeFi Lab | VNEconomics', '第 ' . $idx . ' 课 DeFi 实验室 | VNEconomics');
+            $desc = $t[$li + 3] . ' ' . $L('Mô phỏng tương tác với dữ liệu thật, có câu hỏi kiểm tra, miễn phí.', 'Interactive simulation with real data and a quick check, free.', '使用真实数据的互动模拟，附测验，免费。');
+            $bodyHtml = '<section><h1>' . $escD($t[$li]) . '</h1><p>' . $escD($desc) . '</p><h2>' . $escD($L('Các bài trong phòng thí nghiệm', 'Lessons in this lab', '实验室课程')) . '</h2>' . $listHtml
+                . '<p><a href="' . $escD($dfBase) . '">' . $escD('← ' . $courseName) . '</a></p></section>';
+            $schemas[] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'LearningResource',
+                'name' => $t[$li],
+                'description' => $desc,
+                'url' => $dfBase . $modSlug . '/',
+                'learningResourceType' => 'Interactive simulation',
+                'educationalLevel' => 'Intermediate',
+                'isAccessibleForFree' => true,
+                'isPartOf' => ['@type' => 'Course', 'name' => $courseName, 'url' => $dfBase],
+            ];
+        } else {
+            $title = $L('Phòng Thí nghiệm DeFi: AMM, Uniswap v3, cho vay Aave, thanh lý, khủng hoảng, MEV | VNEconomics', 'DeFi Lab: AMMs, Uniswap v3, Aave lending, liquidation, crises and MEV | VNEconomics', 'DeFi 实验室：AMM、Uniswap v3、Aave 借贷、清算、危机与 MEV | VNEconomics');
+            $desc = $L(
+                '6 bài thực hành DeFi trên trình duyệt: AMM x·y=k và Curve StableSwap, tổn thất tạm thời và Uniswap v3, lãi suất gấp khúc và thanh lý Aave, staking và lãi kép, phát lại Black Thursday, Terra, Celsius, FTX, USDC, MEV sandwich và flash loan. Dữ liệu Binance và DefiLlama.',
+                '6 hands-on DeFi lessons in your browser: x·y=k AMMs and Curve StableSwap, impermanent loss and Uniswap v3, kinked rates and Aave liquidation, staking and compounding, replays of Black Thursday, Terra, Celsius, FTX and USDC, MEV sandwiches and flash loans. Binance and DefiLlama data.',
+                '6 个浏览器内 DeFi 实验：x·y=k AMM 与 Curve StableSwap、无常损失与 Uniswap v3、拐点利率与 Aave 清算、质押与复利、重放黑色星期四、Terra、Celsius、FTX 与 USDC 事件、MEV 三明治与闪电贷。数据来自 Binance 和 DefiLlama。'
+            );
+            $faqHtml = '';
+            $faqEntities = [];
+            foreach ($dfFaq as $f) {
+                $faqHtml .= '<h3>' . $escD($f[$li]) . '</h3><p>' . $escD($f[$li + 3]) . '</p>';
+                $faqEntities[] = ['@type' => 'Question', 'name' => $f[$li], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[$li + 3]]];
+            }
+            $bodyHtml = '<section><h1>' . $escD($courseName) . '</h1><p>' . $escD($desc) . '</p><h2>' . $escD($L('Lộ trình 6 bài', 'The 6-lesson path', '6 课学习路线')) . '</h2>' . $listHtml
+                . '<h2>' . $escD($L('Câu hỏi thường gặp', 'Frequently asked questions', '常见问题')) . '</h2>' . $faqHtml . '</section>';
+            $schemas[] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'Course',
+                'name' => $courseName,
+                'description' => $desc,
+                'url' => $dfBase,
+                'isAccessibleForFree' => true,
+                'provider' => ['@type' => 'Organization', 'name' => 'VNEconomics', 'url' => $baseUrl . '/'],
+            ];
+            $schemas[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faqEntities];
+        }
     }
     // 4e. Phòng Thí nghiệm Kinh tế lượng Digital Marketing (/mo-phong/marketing-sim/)
     elseif (count($segments) >= 2 && $segments[0] === 'mo-phong' && $segments[1] === 'marketing-sim') {
