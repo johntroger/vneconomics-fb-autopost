@@ -166,12 +166,12 @@ export const SIM_MENU_ITEMS: SimMenuEntry[] = [
   {
     slug: 'ai-data-lab',
     to: '/mo-phong/ai-data-lab/',
-    titleVi: 'Phòng Thí nghiệm AI, Học máy & Big Data',
-    titleEn: 'AI, Econometric ML & Data Lab',
-    titleZh: 'AI、计量机器学习与大数据实验室',
-    descVi: 'Scaling Laws, ROC/AUC tối ưu lợi nhuận, ghép SKILL.md + RAG Tokenomics & Drift PSI',
-    descEn: 'Scaling Laws, Cost-Matrix ROC/AUC, SKILL.md + RAG Tokenomics & PSI Drift Arena',
-    descZh: '数据缩放定律、成本矩阵 ROC/AUC、SKILL.md + RAG 代币经济与 PSI 漂移测试',
+    titleVi: 'Phòng Thí nghiệm AI & Dữ liệu',
+    titleEn: 'AI & Data Lab',
+    titleZh: 'AI 与数据实验室',
+    descVi: '7 bài: làm sạch dữ liệu, quá khớp, logistic & ROC/AUC, cây & rừng ngẫu nhiên, rò rỉ chuỗi thời gian, RAG & chi phí token, PSI',
+    descEn: '7 lessons: data cleaning, overfitting, logistic & ROC/AUC, trees & forests, time-series leakage, RAG & token cost, PSI',
+    descZh: '7 课：数据清洗、过拟合、逻辑回归与 ROC/AUC、决策树与随机森林、时间序列泄漏、RAG 与 token 成本、PSI',
     accentColor: '#0D9488',
   },
   {
