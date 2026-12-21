@@ -61,6 +61,34 @@ function vneMacroLabDailyToMonthly(array $bars): array {
  * Ghép các chuỗi tháng thành trục chung từ $from đến tháng trước $nowYm (bỏ tháng chưa kết thúc).
  * @param array<string, array<string, float>> $maps
  */
+/** Khoảng giá hợp lý: Yahoo USDVND=X có tháng trả 3210 hay 2,27, phải bỏ. */
+const VNE_MACRO_LAB_RANGES = [
+    'vn' => [200, 10000],
+    'us' => [500, 50000],
+    'goldUsd' => [200, 20000],
+    'btcUsd' => [50, 10000000],
+    'usdVnd' => [15000, 45000],
+];
+
+/** Bỏ điểm ngoài khoảng rồi lấp chỗ trống ngắn (≤ $maxGap tháng) bằng giá tháng trước. */
+function vneMacroLabClean(array $values, array $range, int $maxGap = 2): array {
+    $out = [];
+    $last = null;
+    $gap = 0;
+    foreach ($values as $v) {
+        $ok = is_float($v) || is_int($v);
+        if ($ok && is_finite((float)$v) && $v >= $range[0] && $v <= $range[1]) {
+            $out[] = (float)$v;
+            $last = (float)$v;
+            $gap = 0;
+            continue;
+        }
+        if ($last !== null && ++$gap <= $maxGap) { $out[] = $last; continue; }
+        $out[] = null;
+    }
+    return $out;
+}
+
 function vneMacroLabAlign(array $maps, string $nowYm, string $from = VNE_MACRO_LAB_FROM): array {
     $months = [];
     $cur = DateTimeImmutable::createFromFormat('!Y-m', $from, new DateTimeZone('UTC'));
@@ -73,7 +101,7 @@ function vneMacroLabAlign(array $maps, string $nowYm, string $from = VNE_MACRO_L
     $series = [];
     foreach (['vn', 'us', 'goldUsd', 'btcUsd', 'usdVnd'] as $k) {
         $m = $maps[$k] ?? [];
-        $series[$k] = array_map(static fn($ym) => isset($m[$ym]) ? (float)$m[$ym] : null, $months);
+        $series[$k] = vneMacroLabClean(array_map(static fn($ym) => isset($m[$ym]) ? (float)$m[$ym] : null, $months), VNE_MACRO_LAB_RANGES[$k]);
     }
     // Cắt các tháng đầu mà mọi chuỗi đều trống.
     $first = 0;
@@ -103,7 +131,7 @@ function vneMacroLabCompleteMonths(array $payload): int {
 }
 
 function vneGetMacroLab(bool $allowNetwork = true): array {
-    $cached = vneCacheGet('market_macro_lab_v1', VNE_MACRO_LAB_TTL, 'market');
+    $cached = vneCacheGet('market_macro_lab_v2', VNE_MACRO_LAB_TTL, 'market');
     if (is_array($cached) && !empty($cached['months'])) return $cached;
 
     if ($allowNetwork && !is_array(vneCacheGet('market_macro_lab_fail', 900, 'market'))) {
@@ -140,13 +168,13 @@ function vneGetMacroLab(bool $allowNetwork = true): array {
             'live' => true,
         ];
         if (vneMacroLabCompleteMonths($payload) >= 36) {
-            vneCacheSet('market_macro_lab_v1', $payload, 'market', VNE_MACRO_LAB_TTL);
-            vneCacheSet('market_macro_lab_last_good', $payload, 'market', VNE_MACRO_LAB_LAST_GOOD_TTL);
+            vneCacheSet('market_macro_lab_v2', $payload, 'market', VNE_MACRO_LAB_TTL);
+            vneCacheSet('market_macro_lab_v2_last_good', $payload, 'market', VNE_MACRO_LAB_LAST_GOOD_TTL);
             return $payload;
         }
         vneCacheSet('market_macro_lab_fail', ['at' => gmdate('c'), 'counts' => $payload['counts']], 'market', 900);
     }
-    $last = vneCacheGet('market_macro_lab_last_good', VNE_MACRO_LAB_LAST_GOOD_TTL, 'market');
+    $last = vneCacheGet('market_macro_lab_v2_last_good', VNE_MACRO_LAB_LAST_GOOD_TTL, 'market');
     if (is_array($last) && !empty($last['months'])) return ['live' => false, 'stale' => true] + $last;
     return ['months' => [], 'series' => [], 'live' => false, 'updatedAt' => gmdate('c')];
 }

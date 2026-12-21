@@ -180,9 +180,35 @@ export function levelsFromFallback(): AssetLevels {
  * Dựng mức giá VND theo tháng từ feed. Chỉ giữ đoạn tháng liên tục mà mọi tài sản đều có giá
  * (BTC trên Yahoo bắt đầu 09/2014). Trả null khi không đủ 25 tháng.
  */
+/** Khoảng giá hợp lý cho từng chuỗi: điểm ngoài khoảng (vd. USDVND=X của Yahoo có lúc trả 3210 hay 2,27) bị coi là trống. */
+export const FEED_RANGES: Record<'vn' | 'us' | 'goldUsd' | 'btcUsd' | 'usdVnd', [number, number]> = {
+  vn: [200, 10000],
+  us: [500, 50000],
+  goldUsd: [200, 20000],
+  btcUsd: [50, 10000000],
+  usdVnd: [15000, 45000],
+};
+
+/** Bỏ điểm ngoài khoảng hợp lý rồi lấp chỗ trống ngắn (≤ maxGap tháng) bằng giá tháng trước. */
+export function cleanFeedSeries(values: (number | null)[], range: [number, number], maxGap = 2): (number | null)[] {
+  const out = values.map((v) => (typeof v === 'number' && Number.isFinite(v) && v >= range[0] && v <= range[1] ? v : null));
+  let last: number | null = null;
+  let gap = 0;
+  for (let i = 0; i < out.length; i++) {
+    if (out[i] !== null) { last = out[i]; gap = 0; continue; }
+    if (last === null) continue;
+    gap++;
+    if (gap <= maxGap) out[i] = last;
+  }
+  return out;
+}
+
 export function levelsFromFeed(feed: MacroLabFeed | null | undefined): AssetLevels | null {
   if (!feed || !Array.isArray(feed.months) || !feed.series) return null;
-  const { months, series } = feed;
+  const months = feed.months;
+  const series = Object.fromEntries(
+    (Object.keys(FEED_RANGES) as (keyof typeof FEED_RANGES)[]).map((k) => [k, cleanFeedSeries(Array.isArray(feed.series[k]) ? feed.series[k] : [], FEED_RANGES[k])]),
+  ) as Record<keyof typeof FEED_RANGES, (number | null)[]>;
   const n = months.length;
   const ok = (i: number) =>
     [series.vn[i], series.us[i], series.goldUsd[i], series.btcUsd[i], series.usdVnd[i]].every((v) => typeof v === 'number' && Number.isFinite(v) && v > 0);

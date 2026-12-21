@@ -6,7 +6,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { levelsFromFallback, levelsFromFeed, type AssetLevels, type MacroLabFeed } from './macroData.ts';
 
-const KEY = 'vne_macro_lab_feed_v1';
+const KEY = 'vne_macro_lab_feed_v2';
 const MAX_AGE = 3 * 24 * 3600_000;
 
 function readCache(): MacroLabFeed | null {
