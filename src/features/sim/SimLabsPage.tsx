@@ -5,11 +5,9 @@ import {
   ArrowLeft,
   Coins,
   ExternalLink,
-  Filter,
   Landmark,
   Loader2,
   ShieldCheck,
-  Vote,
   Wallet,
 } from 'lucide-react';
 import { MacroLabPanel } from './MacroLabPanel.tsx';
@@ -26,19 +24,13 @@ import {
 } from '../web3/multiChainWalletService.ts';
 import { useWalletSession } from '../web3/useWalletSession.ts';
 import {
-  DAO_PROPOSE_BONUS_VNE,
-  DAO_VOTE_BONUS_VNE,
   DEFI_HARVEST_BONUS_VNE,
   DEFI_STAKE_BONUS_VNE,
-  getDaoProposals,
   getDefiStakes,
   harvestOnChainDefiStake,
-  recordOnChainDaoProposal,
-  recordOnChainDaoVote,
   recordOnChainDefiStake,
   SIM_MENU_ITEMS,
   VNE_EVM_TREASURY_ADDRESS,
-  type GovActionType,
 } from './simLabsService.ts';
 import { tx } from '../../core/i18n/i18nService.ts';
 
@@ -57,16 +49,6 @@ export const SimLabsPage: React.FC = () => {
   const [activeChainMode, setActiveChainMode] = useState<'evm' | 'cardano'>('evm');
   const [onChainBusy, setOnChainBusy] = useState(false);
 
-  // 3. DAO On-chain Governance (Tempo.vote CIP-1694 Explorer)
-  const [proposals, setProposals] = useState(() => getDaoProposals());
-  const [govTypeFilter, setGovTypeFilter] = useState<'all' | GovActionType>('all');
-  const [govStatusFilter, setGovStatusFilter] = useState<'all' | 'active' | 'ratified'>('all');
-  const [govSearch, setGovSearch] = useState('');
-  const [voteRationale, setVoteRationale] = useState('');
-  const [newPropType, setNewPropType] = useState<GovActionType>('economy');
-  const [newPropTitle, setNewPropTitle] = useState('');
-  const [newPropDesc, setNewPropDesc] = useState('');
-
   const meta = SIM_MENU_ITEMS.find((m) => m.slug === labSlug) || SIM_MENU_ITEMS[2];
 
   useSEO({
@@ -79,7 +61,6 @@ export const SimLabsPage: React.FC = () => {
     setPoints(getPointsState().totalPoints);
     setNotice({ ok, msg });
   };
-  const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
 
   const handleConnectEvm = async () => {
     try {
@@ -395,318 +376,6 @@ export const SimLabsPage: React.FC = () => {
         </div>
       )}
 
-      {/* LAB 3: DAO GOVERNANCE EXPLORER (ECONOMY, BLOCKCHAIN, SOCIETY, ENVIRONMENT) */}
-      {labSlug === 'dao-drep' && (() => {
-        const actionTypeLabel = (t: GovActionType) => {
-          const map: Record<GovActionType, { vi: string; en: string }> = {
-            economy: { vi: 'Kinh tế & Tài chính', en: 'Economy & Finance' },
-            blockchain: { vi: 'Blockchain & Web3', en: 'Blockchain & Web3' },
-            society: { vi: 'Xã hội & Giáo dục', en: 'Society & Education' },
-            environment: { vi: 'Môi trường & ESG', en: 'Environment & ESG' },
-            governance: { vi: 'Chính sách & Quản trị', en: 'Policy & Governance' },
-          };
-          const entry = map[t] || map.governance;
-          return isEn ? entry.en : entry.vi;
-        };
-
-        const filteredProposals = proposals.filter((p) => {
-          if (govTypeFilter !== 'all' && p.actionType !== govTypeFilter) return false;
-          if (govStatusFilter !== 'all' && p.status !== govStatusFilter) return false;
-          if (govSearch.trim()) {
-            const q = govSearch.trim().toLowerCase();
-            const text = `${p.titleVi} ${p.titleEn} ${p.govActionId}`.toLowerCase();
-            if (!text.includes(q)) return false;
-          }
-          return true;
-        });
-
-        const handleCastVote = async (
-          proposalId: string,
-          choice: 'yes' | 'abstain' | 'no',
-        ) => {
-          setOnChainBusy(true);
-          try {
-            const proof = await runOnChainTestnetTx(`CIP1694_${choice.toUpperCase()}:${proposalId}`, '0x0');
-            const res = recordOnChainDaoVote({
-              proposalId,
-              support: choice === 'yes',
-              voteChoice: choice,
-              rationale: voteRationale,
-              network: proof.network,
-              txHash: proof.txHash,
-              explorerUrl: proof.explorerUrl,
-            });
-            setProposals(res.proposals);
-            if (res.ok) setVoteRationale('');
-            refreshPoints(res.ok, res.message);
-          } catch (err) {
-            refreshPoints(false, err instanceof Error ? err.message : 'On-chain vote cancelled.');
-          } finally {
-            setOnChainBusy(false);
-          }
-        };
-
-        return (
-          <section className="space-y-5">
-            {renderOnChainWalletBar()}
-
-            {/* E-Commerce Filter Sidebar (Left) + Governance Proposals Grid (Right) */}
-            <div className="flex flex-col lg:flex-row gap-4 sm:gap-6 items-start">
-              <button
-                type="button"
-                onClick={() => setMobileFilterOpen((v) => !v)}
-                className="lg:hidden inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 text-xs font-bold shadow-xs"
-              >
-                <Filter className="w-3.5 h-3.5 text-[#146EBE]" />
-                <span>{mobileFilterOpen ? (tx({ vi: "Thu gọn Bộ lọc", en: "Hide Filters", zh: "收起筛选" })) : (tx({ vi: "Bộ lọc Đề xuất DAO", en: "DAO Proposal Filters", zh: "DAO 提案过滤器" }))}</span>
-              </button>
-
-              <aside className={`${mobileFilterOpen ? 'block' : 'hidden'} lg:block w-full lg:w-72 shrink-0 lg:sticky lg:top-20 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-4 space-y-5 text-xs`}>
-                <div className="flex items-center gap-2 font-bold uppercase tracking-wider text-ink-900 dark:text-paper-50 pb-2 border-b border-paper-200 dark:border-ink-800">
-                  <Filter className="w-4 h-4 text-[#146EBE]" />
-                  <span>{tx({ vi: "Bộ lọc Đề xuất DAO", en: "DAO Proposal Filters", zh: "DAO 提案过滤器" })}</span>
-                </div>
-
-                {/* Category List with Counts */}
-                <div className="space-y-1">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-ink-500 px-2 pb-1">
-                    {tx({ vi: "Lĩnh vực Đề xuất", en: "Proposal Domains", zh: "提案领域" })}
-                  </div>
-                  {(['all', 'economy', 'blockchain', 'society', 'environment', 'governance'] as const).map((t) => {
-                    const count =
-                      t === 'all' ? proposals.length : proposals.filter((p) => p.actionType === t).length;
-                    const active = govTypeFilter === t;
-                    return (
-                      <button
-                        key={t}
-                        type="button"
-                        onClick={() => setGovTypeFilter(t)}
-                        className={`w-full flex items-center justify-between px-3 py-2 rounded-xl transition-colors ${
-                          active
-                            ? 'bg-[#146EBE]/10 text-[#146EBE] dark:text-sky-300 font-bold'
-                            : 'text-ink-700 dark:text-ink-300 hover:bg-paper-100 dark:hover:bg-ink-800 font-medium'
-                        }`}
-                      >
-                        <span className="truncate">
-                          {t === 'all' ? (tx({ vi: "Tất cả Đề xuất", en: "All Proposals", zh: "全部提案" })) : actionTypeLabel(t)}
-                        </span>
-                        <span className="tabular-nums text-[11px]">({count})</span>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {/* Status Radio/Check Filter */}
-                <div className="space-y-2 pt-3 border-t border-paper-200 dark:border-ink-800">
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-ink-500 px-1">
-                    {tx({ vi: "Trạng thái Biểu quyết", en: "Voting Status", zh: "投票状态" })}
-                  </div>
-                  {(['all', 'active', 'ratified'] as const).map((st) => (
-                    <label
-                      key={st}
-                      className="flex items-center gap-2.5 px-1 py-0.5 cursor-pointer text-ink-700 dark:text-ink-300"
-                    >
-                      <input
-                        type="checkbox"
-                        checked={govStatusFilter === st}
-                        onChange={() => setGovStatusFilter(st)}
-                        className="rounded border-paper-300 text-[#146EBE] focus:ring-[#146EBE]"
-                      />
-                      <span className="font-medium">
-                        {st === 'all' ? (tx({ vi: "Mọi trạng thái", en: "All Statuses", zh: "所有状态" })) : st === 'active' ? 'Active' : 'Ratified'}
-                      </span>
-                    </label>
-                  ))}
-                </div>
-
-                {/* Search & Rationale */}
-                <div className="space-y-2 pt-3 border-t border-paper-200 dark:border-ink-800">
-                  <input
-                    value={govSearch}
-                    onChange={(e) => setGovSearch(e.target.value)}
-                    placeholder={tx({ vi: "Tìm theo mã hoặc tiêu đề...", en: "Search ID or title...", zh: "搜索 ID 或标题..." })}
-                    className="w-full px-3 py-2 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950"
-                  />
-                  <input
-                    value={voteRationale}
-                    onChange={(e) => setVoteRationale(e.target.value)}
-                    placeholder={tx({ vi: "Lý do biểu quyết (tùy chọn)...", en: "Optional CIP-100 rationale...", zh: "可选的 CIP-100 理由..." })}
-                    className="w-full px-3 py-2 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950"
-                  />
-                </div>
-              </aside>
-
-              {/* Right Content: Governance Actions Grid + Submit Form */}
-              <div className="flex-1 min-w-0 w-full space-y-5">
-                <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
-              {filteredProposals.map((p) => (
-                <div key={p.id} className="p-5 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-3.5">
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                    <div className="flex items-center gap-1.5">
-                      <span className="px-2.5 py-0.5 rounded-full bg-blue-500/15 text-[#146EBE] font-bold inline-flex items-center gap-1">
-                        <Vote className="w-3 h-3" /> {actionTypeLabel(p.actionType)}
-                      </span>
-                      <span
-                        className={`px-2 py-0.5 rounded-full font-bold uppercase ${
-                          p.status === 'ratified'
-                            ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
-                            : 'bg-amber-500/15 text-amber-700 dark:text-amber-300'
-                        }`}
-                      >
-                        {p.status}
-                      </span>
-                    </div>
-                    <span className="font-mono text-ink-500">
-                      {isEn ? `Expires Epoch ${p.expiresEpoch}` : `Hết hạn Epoch ${p.expiresEpoch}`}
-                    </span>
-                  </div>
-
-                  <div>
-                    <h3 className="font-serif text-base font-bold leading-snug">{isEn ? p.titleEn : p.titleVi}</h3>
-                    <div className="font-mono text-[10px] text-ink-400 mt-0.5 truncate">{p.govActionId}</div>
-                  </div>
-                  <p className="text-xs text-ink-600 dark:text-ink-400 leading-relaxed">{isEn ? p.descEn : p.descVi}</p>
-
-                  {/* Tri-cameral CIP-1694 Progress Bars (DRep / SPO / CC) */}
-                  <div className="p-3 rounded-xl bg-paper-100 dark:bg-ink-950 border border-paper-200 dark:border-ink-800 space-y-2 text-[11px] tabular-nums">
-                    <div className="space-y-1">
-                      <div className="flex justify-between font-semibold">
-                        <span>{tx({ vi: "Cộng đồng / DReps", en: "Community / DReps", zh: "社区 / DRep" })} ({p.yesVotes} Yes / {p.abstainVotes} Abstain / {p.noVotes} No)</span>
-                        <span className="text-emerald-600">{p.drepYesPct}% Yes</span>
-                      </div>
-                      <div className="h-1.5 rounded-full bg-paper-300 dark:bg-ink-800 overflow-hidden">
-                        <div className="h-full bg-emerald-500 rounded-full" style={{ width: `${p.drepYesPct}%` }} />
-                      </div>
-                    </div>
-                    <div className="flex items-center justify-between text-ink-500 pt-0.5">
-                      <span>{tx({ vi: "Validators / SPOs:", en: "Validators / SPOs:", zh: "验证者 / SPO：" })} <strong className="text-ink-800 dark:text-paper-200">{p.spoYesPct}%</strong></span>
-                      <span>{tx({ vi: "Hội đồng Thẩm định:", en: "Review Council:", zh: "评审委员会：" })} <strong className="text-[#146EBE]">{p.ccApproved}</strong></span>
-                    </div>
-                  </div>
-
-                  {p.lastTxHash && (
-                    <div className="text-[11px] flex flex-wrap items-center gap-2 text-emerald-700 dark:text-emerald-300">
-                      <span className="font-semibold">
-                        {p.lastVoteChoice ? `[${p.lastVoteChoice.toUpperCase()}] ` : ''}
-                        {tx({ vi: "Bằng chứng On-chain:", en: "On-chain Proof:", zh: "链上证明：" })}
-                      </span>
-                      <a
-                        href={p.lastExplorerUrl || '#'}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="font-mono underline inline-flex items-center gap-0.5"
-                      >
-                        {p.lastTxHash.slice(0, 14)}... <ExternalLink className="w-3 h-3" />
-                      </a>
-                      {p.lastRationale && <span className="text-ink-500 italic">“{p.lastRationale}”</span>}
-                    </div>
-                  )}
-
-                  {/* 3-Choice CIP-1694 Voting Buttons: Yes / Abstain / No */}
-                  <div className="flex flex-wrap gap-2 pt-1">
-                    <button
-                      type="button"
-                      disabled={onChainBusy}
-                      onClick={() => void handleCastVote(p.id, 'yes')}
-                      className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white text-xs font-bold"
-                    >
-                      {isEn ? `Yes (+${DAO_VOTE_BONUS_VNE} VNE)` : `Tán thành / Yes (+${DAO_VOTE_BONUS_VNE} VNE)`}
-                    </button>
-                    <button
-                      type="button"
-                      disabled={onChainBusy}
-                      onClick={() => void handleCastVote(p.id, 'abstain')}
-                      className="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 disabled:opacity-60 text-white text-xs font-bold"
-                    >
-                      {tx({ vi: "Phiếu trắng (Abstain)", en: "Abstain", zh: "弃权" })}
-                    </button>
-                    <button
-                      type="button"
-                      disabled={onChainBusy}
-                      onClick={() => void handleCastVote(p.id, 'no')}
-                      className="px-3.5 py-2 rounded-xl border border-rose-300 dark:border-rose-800 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 disabled:opacity-60 text-xs font-bold"
-                    >
-                      {tx({ vi: "Phản đối / No", en: "No", zh: "反对" })}
-                    </button>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <form
-              onSubmit={async (e) => {
-                e.preventDefault();
-                if (!newPropTitle.trim()) return;
-                setOnChainBusy(true);
-                try {
-                  const proof = await runOnChainTestnetTx(`CIP1694_PROPOSE:${newPropType}`, '0x0');
-                  const res = recordOnChainDaoProposal({
-                    title: newPropTitle,
-                    desc: newPropDesc,
-                    actionType: newPropType,
-                    network: proof.network,
-                    txHash: proof.txHash,
-                    explorerUrl: proof.explorerUrl,
-                  });
-                  setProposals(res.proposals);
-                  if (res.ok) {
-                    setNewPropTitle('');
-                    setNewPropDesc('');
-                  }
-                  refreshPoints(res.ok, res.message);
-                } catch (err) {
-                  refreshPoints(false, err instanceof Error ? err.message : 'On-chain proposal cancelled.');
-                } finally {
-                  setOnChainBusy(false);
-                }
-              }}
-              className="p-5 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-3"
-            >
-              <h3 className="font-serif text-base font-bold">
-                {isEn
-                  ? `Submit On-chain CIP-1694 Governance Action (Bonus +${DAO_PROPOSE_BONUS_VNE} VNE)`
-                  : `Đệ trình Governance Action CIP-1694 On-chain (Thưởng Bonus +${DAO_PROPOSE_BONUS_VNE} VNE)`}
-              </h3>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                <select
-                  value={newPropType}
-                  onChange={(e) => setNewPropType(e.target.value as GovActionType)}
-                  className="px-3 py-2 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950 text-xs font-semibold"
-                >
-                  <option value="economy">{actionTypeLabel('economy')}</option>
-                  <option value="blockchain">{actionTypeLabel('blockchain')}</option>
-                  <option value="society">{actionTypeLabel('society')}</option>
-                  <option value="environment">{actionTypeLabel('environment')}</option>
-                  <option value="governance">{actionTypeLabel('governance')}</option>
-                </select>
-                <input
-                  required
-                  value={newPropTitle}
-                  onChange={(e) => setNewPropTitle(e.target.value)}
-                  placeholder={tx({ vi: "Tiêu đề Governance Action...", en: "Governance action title...", zh: "治理行动标题..." })}
-                  className="px-3 py-2 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950 text-xs"
-                />
-                <input
-                  value={newPropDesc}
-                  onChange={(e) => setNewPropDesc(e.target.value)}
-                  placeholder={tx({ vi: "Tóm tắt mục tiêu CIP-100...", en: "CIP-100 abstract / rationale...", zh: "CIP-100 摘要 / 理由..." })}
-                  className="px-3 py-2 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950 text-xs"
-                />
-              </div>
-              <button
-                type="submit"
-                disabled={onChainBusy}
-                className="px-5 py-2 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] disabled:opacity-60 text-white text-xs font-bold inline-flex items-center gap-1.5"
-              >
-                {onChainBusy && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
-                {isEn ? `Submit Action On-chain (+${DAO_PROPOSE_BONUS_VNE} VNE)` : `Gửi Governance Action On-chain (+${DAO_PROPOSE_BONUS_VNE} VNE)`}
-              </button>
-            </form>
-              </div>
-            </div>
-          </section>
-        );
-      })()}
     </div>
   );
 };
