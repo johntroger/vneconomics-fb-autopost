@@ -990,20 +990,81 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             $schemas[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faqEntities];
         }
     }
-    // 4e. Phòng Thí nghiệm Kinh tế lượng Digital Marketing (/mo-phong/marketing-sim/)
+    // 4e. Phòng Thí nghiệm Marketing (/mo-phong/marketing-sim/ và /mo-phong/marketing-sim/<bài>/).
+    // Danh sách bài phải khớp src/features/sim/marketing/mkContent.ts (tests/marketing_sim.test.mjs kiểm).
     elseif (count($segments) >= 2 && $segments[0] === 'mo-phong' && $segments[1] === 'marketing-sim') {
-        $title = 'Phòng Thí nghiệm Kinh tế lượng Digital Marketing & Đấu trường CMO | VNEconomics';
-        $desc = 'Mô phỏng đường cong bão hòa Hill & Adstock MMM trên 6 kênh, bẫy lợi nhuận ROAS vs. POAS, Cohort LTV:CAC, Kiểm định A/B thống kê, Phân bổ Shapley và 6 cú sốc thị trường Việt Nam.';
-        $bodyHtml = '<section><h1>' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . '</h1><p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p></section>';
-        $schemas[] = [
-            '@context' => 'https://schema.org',
-            '@type' => 'WebApplication',
-            'name' => 'VNEconomics Digital Marketing Econometrics & CMO Arena',
-            'applicationCategory' => 'EducationalApplication',
-            'operatingSystem' => 'Web',
-            'url' => $baseUrl . '/mo-phong/marketing-sim/',
-            'description' => $desc,
+        $L = static fn(string $vi, string $en, string $zh): string => $isZh ? $zh : ($isEn ? $en : $vi);
+        $li = $isZh ? 2 : ($isEn ? 1 : 0);
+        $escM = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
+        $mkModules = [
+            'kinh-te-don-vi-roas-poas' => ['Kinh tế đơn vị trên sàn: phí sàn, ROAS hòa vốn và POAS', 'Marketplace unit economics: fees, break-even ROAS and POAS', '平台单位经济：平台费、保本 ROAS 与 POAS', 'Tính từng đồng của một đơn hàng trên Shopee, TikTok Shop, Lazada và website riêng theo biểu phí 2026: phí cố định, phí giao dịch, voucher, affiliate, hoàn hàng. Tìm ROAS hòa vốn và thấy vì sao ROAS 4 vẫn có thể lỗ.', 'Trace every dong of one order on Shopee, TikTok Shop, Lazada and your own site with 2026 fee schedules: fixed fees, transaction fees, vouchers, affiliates and returns. Find the break-even ROAS and see why a ROAS of 4 can still lose money.', '按 2026 年费率逐项拆解 Shopee、TikTok Shop、Lazada 与自有网站上一笔订单的每一分钱：固定费、交易费、优惠券、联盟佣金与退货。求出保本 ROAS，看清为何 ROAS 为 4 仍可能亏损。'],
+            'dau-gia-quang-cao-gsp' => ['Đấu giá quảng cáo: GSP, điểm chất lượng và giá thầu tối ưu', 'Ad auctions: GSP, quality score and the optimal bid', '广告竞价：GSP、质量得分与最优出价', 'Vào phiên đấu giá từ khóa với 5 đối thủ: hạng quảng cáo = giá thầu × điểm chất lượng, giá mỗi click theo luật GSP so với VCG. Dò giá thầu đem lại lợi nhuận cao nhất và thấy vì sao đặt đúng giá trị click không phải là tối ưu.', 'Enter a keyword auction against five rivals: ad rank = bid × quality score, cost per click under GSP versus VCG. Search for the most profitable bid and see why bidding your true click value is not optimal.', '与 5 个对手参加关键词竞价：广告排名 = 出价 × 质量得分，比较 GSP 与 VCG 规则下的单次点击费用。搜索利润最高的出价，理解为何按真实点击价值出价并非最优。'],
+            'thu-nghiem-ab-email' => ['Thử nghiệm A/B trên 64.000 khách thật: ý nghĩa thống kê, cỡ mẫu, bẫy nhìn trộm', 'A/B testing on 64,000 real customers: significance, sample size and peeking', '基于 64,000 名真实客户的 A/B 测试：显著性、样本量与偷看陷阱', 'Phân tích thí nghiệm email Hillstrom: kiểm định z và khoảng tin cậy cho tỷ lệ ghé web, mua hàng; kiểm định Welch cho doanh thu; kiểm tra lệch chia mẫu (SRM); xác suất Bayes. Rồi mô phỏng thói quen "xem kết quả mỗi ngày" để thấy dương tính giả tăng vọt.', 'Analyse the Hillstrom e-mail experiment: z-tests and confidence intervals for visits and purchases, a Welch test for revenue, a sample-ratio-mismatch check and Bayesian probabilities. Then simulate checking results every day and watch false positives soar.', '分析 Hillstrom 邮件实验：访问率与购买率的 z 检验与置信区间、收入的 Welch 检验、样本比例失衡（SRM）检查与贝叶斯概率。再模拟"每天看结果"的习惯，看假阳性如何飙升。'],
+            'uplift-nham-dung-khach' => ['Uplift: gửi cho ai thì thật sự tăng doanh số?', 'Uplift: who actually buys more because you contacted them?', 'Uplift：联系谁才真正带来增量？', 'Tách hiệu quả tăng thêm của email theo từng nhóm khách thật, xếp hạng trên một nửa dữ liệu và kiểm tra trên nửa còn lại bằng đường Qini. So với cách quen thuộc "gửi cho khách hay mua nhất" và tính lợi nhuận theo chi phí mỗi lần gửi.', 'Split the incremental effect of e-mail by real customer group, rank on one half of the data and verify on the other with a Qini curve. Compare with the familiar "target the likeliest buyers" approach and price it per message sent.', '按真实客户群拆分邮件的增量效果，在一半数据上排序、在另一半上用 Qini 曲线检验。与常见的"只发给最可能购买的人"做法比较，并按每次发送成本计算利润。'],
+            'mmm-adstock-bao-hoa' => ['Marketing Mix Modeling: adstock, bão hòa và bài toán nhận dạng', 'Marketing mix modelling: adstock, saturation and identification', '营销组合模型：广告存量、饱和与识别问题', 'Ước lượng một MMM thật (ridge + dò lưới độ trễ và ngưỡng bão hòa) trên 3 năm số liệu tuần của một thương hiệu mô phỏng có sẵn đáp án. Đổi nhiễu, độ tương quan giữa các kênh, bỏ biến mùa sự kiện để thấy khi nào mô hình tìm lại đúng sự thật và khi nào thì không.', 'Estimate a real MMM (ridge plus a grid search over carry-over and saturation) on three years of weekly data from a simulated brand whose true answer is known. Change the noise, channel correlation and event controls to see when the model recovers the truth and when it does not.', '在一个已知真实答案的模拟品牌 3 年周度数据上估计真正的 MMM（岭回归 + 网格搜索衰减与饱和参数）。调整噪声、渠道相关性和节日控制变量，看模型何时能找回真相、何时不能。'],
+            'toi-uu-ngan-sach-dau-truong-cmo' => ['Tối ưu ngân sách theo ROAS biên và Đấu trường CMO', 'Budget optimisation by marginal ROAS and the CMO Arena', '按边际 ROAS 优化预算与 CMO 竞技场', 'Chia ngân sách 6 kênh cho 5 ngành hàng theo đường cong bão hòa: kênh nào đã "no", kênh nào còn đói. Trình tối ưu cân bằng ROAS biên; sau đó chạy chiến dịch 4 tuần qua 7 cú sốc thị trường (Mega Sale, iOS, tăng phí sàn, khủng hoảng KOL) để nhận điểm VNE.', 'Split a six-channel budget for five industries along saturation curves: which channels are full and which are still hungry. The optimiser equalises marginal ROAS; then run a four-week campaign through seven market shocks (mega sale, iOS, fee hikes, KOL crisis) to earn VNE points.', '按饱和曲线为 5 个行业分配 6 个渠道的预算：哪些渠道已"吃饱"、哪些仍有空间。优化器使边际 ROAS 相等；再在 7 种市场冲击（大促、iOS、平台涨费、KOL 危机）下运行 4 周活动赚取 VNE 积分。'],
+            'phan-bo-da-diem-cham' => ['Phân bổ đa điểm chạm: last-click, Markov, Shapley so với sự thật', 'Multi-touch attribution: last-click, Markov and Shapley versus the truth', '多触点归因：末次点击、马尔可夫、Shapley 与真相对比', 'Sinh 40.000 hành trình khách hàng qua 5 kênh với đóng góp tăng thêm thật đã biết, rồi chấm điểm 7 mô hình phân bổ. Thấy last-click "cướp công" của kênh đầu phễu ra sao và vì sao muốn biết sự thật vẫn phải thử nghiệm.', 'Generate 40,000 customer journeys across five channels with known true incremental effects, then score seven attribution models. See how last-click steals credit from upper-funnel channels and why only experiments reveal the truth.', '生成 40,000 条经过 5 个渠道、真实增量贡献已知的客户旅程，再为 7 种归因模型打分。看末次点击如何"抢走"上层漏斗渠道的功劳，以及为何只有实验才能揭示真相。'],
+            'cohort-ltv-rfm' => ['Cohort, giữ chân khách, LTV và phân khúc RFM', 'Cohorts, retention, LTV and RFM segments', '同期群、留存、LTV 与 RFM 分群', 'Ước lượng mô hình sBG (Fader & Hardie) từ bảng cohort để dự báo khách còn ở lại và tính LTV đúng cách, so với công thức "tỷ lệ giữ chân không đổi" hay dùng. Tải CSV đơn hàng của bạn để dựng bảng cohort và phân khúc RFM ngay trên máy.', 'Fit the shifted-beta-geometric (sBG) model of Fader and Hardie to a cohort table to forecast survival and compute LTV properly, versus the common constant-retention formula. Upload your own order CSV to build cohorts and RFM segments on your device.', '用同期群表拟合 Fader 与 Hardie 的 sBG 模型，预测留存并正确计算 LTV，与常用的"固定留存率"公式对比。上传你的订单 CSV，在本机生成同期群与 RFM 分群。'],
         ];
+        $mkFaq = [
+            ['Phòng Thí nghiệm Marketing dùng dữ liệu gì?', 'What data does the Marketing Lab use?', '营销实验室使用哪些数据？', 'Bài A/B và uplift dùng dữ liệu thật của thí nghiệm email Hillstrom (64.000 khách, MineThatData 2008). Bài kinh tế đơn vị dùng biểu phí Shopee, TikTok Shop, Lazada năm 2026. Bài MMM, phân bổ đa điểm chạm và cohort dùng dữ liệu mô phỏng có đáp án đúng, để bạn kiểm tra mô hình có tìm lại được sự thật hay không; bài cohort còn cho tải CSV đơn hàng của chính bạn.', 'The A/B and uplift lessons use real data from the Hillstrom e-mail experiment (64,000 customers, MineThatData 2008). The unit-economics lesson uses 2026 fee schedules from Shopee, TikTok Shop and Lazada. The MMM, attribution and cohort lessons use simulated data with a known answer so you can check whether a model recovers the truth; the cohort lesson also accepts your own order CSV.', 'A/B 与 uplift 课程使用 Hillstrom 邮件实验的真实数据（64,000 名客户，MineThatData 2008）。单位经济课程使用 Shopee、TikTok Shop、Lazada 的 2026 年费率。MMM、归因与同期群课程使用已知答案的模拟数据，以检验模型能否找回真相；同期群课程还支持上传你自己的订单 CSV。'],
+            ['Vì sao MMM và phân bổ đa điểm chạm lại dùng dữ liệu mô phỏng?', 'Why do the MMM and attribution lessons use simulated data?', '为什么 MMM 与归因课程使用模拟数据？', 'Với dữ liệu thật, không ai biết đóng góp thật của từng kênh nên không thể chấm mô hình đúng hay sai. Google Meridian và Meta Robyn cũng kiểm định phương pháp bằng dữ liệu mô phỏng có đáp án. Ở đây bạn thấy rõ khi nào mô hình đúng, khi nào nó sai vì nhiễu, đa cộng tuyến hoặc thiếu biến.', 'With real data nobody knows each channel’s true contribution, so a model cannot be graded. Google Meridian and Meta Robyn also validate methods on simulated data with a known answer. Here you can see when a model is right and when noise, multicollinearity or a missing variable make it wrong.', '真实数据中无人知道各渠道的真实贡献，因而无法评判模型对错。Google Meridian 与 Meta Robyn 也用已知答案的模拟数据验证方法。在这里你能清楚看到模型何时正确，何时因噪声、多重共线性或遗漏变量而出错。'],
+            ['Biểu phí sàn có chính xác cho shop của tôi không?', 'Are the marketplace fees exact for my shop?', '平台费率对我的店铺准确吗？', 'Chỉ là mức tham khảo tại tháng 12/2026. Phí thay đổi theo ngành hàng cấp 3, loại shop (Mall hay thường), chương trình tham gia và thường được điều chỉnh vài lần mỗi năm. Mọi ô phí trên trang đều sửa được để bạn nhập đúng con số trong Seller Center.', 'They are reference values as of December 2026. Fees vary by level-3 category, shop type (Mall or regular) and enrolled programmes, and change several times a year. Every fee on the page is editable so you can enter your Seller Center numbers.', '仅为 2026 年 12 月的参考值。费率因三级类目、店铺类型（商城或普通）与参与的活动而异，每年会调整数次。页面上每项费用都可修改，以便你填入卖家中心的实际数字。'],
+            ['Các mô hình có chạy thật không?', 'Do the models really run?', '模型是真的在运行吗？', 'Có, ngay trên trình duyệt: kiểm định z, Welch và SRM trên số liệu thật; uplift và đường Qini; ridge với dò lưới adstock và Hill; Markov với hiệu ứng loại bỏ; Shapley trên 32 liên minh kênh; ước lượng hợp lý cực đại cho mô hình sBG. Đổi tham số là tính lại từ đầu.', 'Yes, in your browser: z, Welch and SRM tests on real data; uplift and Qini curves; ridge regression with an adstock and Hill grid search; Markov removal effects; Shapley values over 32 channel coalitions; maximum-likelihood fitting of the sBG model. Every change recomputes from scratch.', '是的，就在浏览器里：基于真实数据的 z 检验、Welch 检验与 SRM 检查；uplift 与 Qini 曲线；带广告存量与 Hill 网格搜索的岭回归；马尔可夫移除效应；32 个渠道联盟上的 Shapley 值；sBG 模型的极大似然估计。每次改参数都会重新计算。'],
+            ['Tệp CSV đơn hàng của tôi có bị gửi lên máy chủ không?', 'Is my order CSV uploaded to a server?', '我的订单 CSV 会上传到服务器吗？', 'Không. Tệp được đọc và phân tích ngay trên máy bạn. Chỉ khi bạn bấm hỏi Cố vấn AI, các con số tóm tắt mới được gửi tới nhà cung cấp AI bằng khóa cá nhân (BYOK) của bạn.', 'No. The file is read and analysed on your device. Only when you ask the AI advisor are summary numbers sent to your AI provider with your own key (BYOK).', '不会。文件在你的设备上读取和分析。只有当你向 AI 顾问提问时，摘要数字才会用你自己的密钥（BYOK）发送给 AI 服务商。'],
+        ];
+        $mkBase = $baseUrl . $localePrefix . '/mo-phong/marketing-sim/';
+        $modSlug = $segments[2] ?? '';
+        $courseName = $L('Phòng Thí nghiệm Marketing', 'Marketing Lab', '营销实验室');
+        $listHtml = '<ol>';
+        foreach ($mkModules as $slug => $t) {
+            $listHtml .= '<li><a href="' . $escM($mkBase . $slug . '/') . '">' . $escM($t[$li]) . '</a>: ' . $escM($t[$li + 3]) . '</li>';
+        }
+        $listHtml .= '</ol>';
+        if ($modSlug !== '' && isset($mkModules[$modSlug])) {
+            $t = $mkModules[$modSlug];
+            $idx = array_search($modSlug, array_keys($mkModules), true) + 1;
+            $title = $t[$li] . ': ' . $L('bài ' . $idx . ' Phòng Thí nghiệm Marketing | VNEconomics', 'lesson ' . $idx . ' Marketing Lab | VNEconomics', '第 ' . $idx . ' 课 营销实验室 | VNEconomics');
+            $desc = $t[$li + 3] . ' ' . $L('Mô hình chạy thật trên trình duyệt, miễn phí.', 'Real models running in your browser, free.', '真实模型在浏览器中运行，免费。');
+            $bodyHtml = '<section><h1>' . $escM($t[$li]) . '</h1><p>' . $escM($desc) . '</p><h2>' . $escM($L('Các bài trong phòng thí nghiệm', 'Lessons in this lab', '实验室课程')) . '</h2>' . $listHtml
+                . '<p><a href="' . $escM($mkBase) . '">' . $escM('← ' . $courseName) . '</a></p></section>';
+            $schemas[] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'LearningResource',
+                'name' => $t[$li],
+                'description' => $desc,
+                'url' => $mkBase . $modSlug . '/',
+                'learningResourceType' => 'Interactive simulation',
+                'educationalLevel' => 'Intermediate',
+                'isAccessibleForFree' => true,
+                'isPartOf' => ['@type' => 'Course', 'name' => $courseName, 'url' => $mkBase],
+            ];
+        } else {
+            $title = $L('Phòng Thí nghiệm Marketing: ROAS/POAS, đấu giá quảng cáo, A/B, uplift, MMM, phân bổ đa điểm chạm, LTV | VNEconomics', 'Marketing Lab: ROAS/POAS, ad auctions, A/B tests, uplift, MMM, attribution and LTV | VNEconomics', '营销实验室：ROAS/POAS、广告竞价、A/B 测试、uplift、MMM、多触点归因与 LTV | VNEconomics');
+            $desc = $L(
+                '8 bài thực hành khoa học marketing với mô hình chạy thật trên trình duyệt: phí Shopee, TikTok Shop, Lazada 2026 và ROAS hòa vốn, đấu giá quảng cáo GSP, thử nghiệm A/B và uplift trên 64.000 khách thật của thí nghiệm email Hillstrom, Marketing Mix Modeling với adstock và bão hòa, tối ưu ngân sách và Đấu trường CMO, phân bổ đa điểm chạm Markov và Shapley, cohort, LTV và RFM.',
+                '8 hands-on marketing-science lessons with real models running in your browser: 2026 Shopee, TikTok Shop and Lazada fees and break-even ROAS, GSP ad auctions, A/B testing and uplift on 64,000 real customers from the Hillstrom e-mail experiment, marketing mix modelling with adstock and saturation, budget optimisation and the CMO Arena, Markov and Shapley attribution, cohorts, LTV and RFM.',
+                '8 个在浏览器中运行真实模型的营销科学实验：Shopee、TikTok Shop、Lazada 2026 年费率与保本 ROAS，GSP 广告竞价，基于 Hillstrom 邮件实验 64,000 名真实客户的 A/B 测试与 uplift，带广告存量与饱和的营销组合模型，预算优化与 CMO 竞技场，马尔可夫与 Shapley 归因，同期群、LTV 与 RFM。'
+            );
+            $faqHtml = '';
+            $faqEntities = [];
+            foreach ($mkFaq as $f) {
+                $faqHtml .= '<h3>' . $escM($f[$li]) . '</h3><p>' . $escM($f[$li + 3]) . '</p>';
+                $faqEntities[] = ['@type' => 'Question', 'name' => $f[$li], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[$li + 3]]];
+            }
+            $bodyHtml = '<section><h1>' . $escM($courseName) . '</h1><p>' . $escM($desc) . '</p><h2>' . $escM($L('Lộ trình 8 bài', 'The 8-lesson path', '8 课学习路线')) . '</h2>' . $listHtml
+                . '<h2>' . $escM($L('Câu hỏi thường gặp', 'Frequently asked questions', '常见问题')) . '</h2>' . $faqHtml . '</section>';
+            $schemas[] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'Course',
+                'name' => $courseName,
+                'description' => $desc,
+                'url' => $mkBase,
+                'isAccessibleForFree' => true,
+                'provider' => ['@type' => 'Organization', 'name' => 'VNEconomics', 'url' => $baseUrl . '/'],
+            ];
+            $schemas[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faqEntities];
+        }
     }
     // 4f. Phòng Thí nghiệm AI & Dữ liệu (/mo-phong/ai-data-lab/ và /mo-phong/ai-data-lab/<bài>/).
     // Danh sách bài phải khớp src/features/sim/aidata/aiContent.ts (tests/ai_data_lab.test.mjs kiểm).

@@ -243,9 +243,9 @@ export const HomeInteractiveLabsBento: React.FC<{ isEn: boolean }> = ({ isEn }) 
             {
               to: '/mo-phong/marketing-sim/',
               icon: Layers,
-              tag: 'MMM · Shapley 归因',
-              title: '数字营销 ROI 竞技场',
-              desc: '按饱和曲线分配 5000 万虚拟广告预算、运行 A/B 测试并规避 POAS 利润陷阱。',
+              tag: '8 课 · MMM · Uplift',
+              title: '营销实验室与 CMO 竞技场',
+              desc: '平台费与保本 ROAS、广告竞价、A/B 与 uplift（真实 Hillstrom 数据）、MMM、归因与 LTV，模型真实运行。',
             },
             {
               to: '/du-bao/',
@@ -288,9 +288,9 @@ export const HomeInteractiveLabsBento: React.FC<{ isEn: boolean }> = ({ isEn }) 
             {
               to: '/mo-phong/marketing-sim/',
               icon: Layers,
-              tag: 'MMM · Shapley MTA',
-              title: 'Digital Marketing ROI Arena',
-              desc: 'Allocate 50M virtual ad spend across saturation curves, run A/B tests & avoid POAS margin traps.',
+              tag: '8 lessons · MMM · Uplift',
+              title: 'Marketing Lab & CMO Arena',
+              desc: 'Marketplace fees & break-even ROAS, ad auctions, A/B and uplift on real Hillstrom data, MMM, attribution and LTV, with live models.',
             },
             {
               to: '/du-bao/',
@@ -332,9 +332,9 @@ export const HomeInteractiveLabsBento: React.FC<{ isEn: boolean }> = ({ isEn }) 
             {
               to: '/mo-phong/marketing-sim/',
               icon: Layers,
-              tag: 'MMM · Shapley MTA',
-              title: 'Đấu trường Digital Marketing (ROI)',
-              desc: 'Phân bổ ngân sách quảng cáo theo đường cong bão hòa Hill, kiểm định A/B thống kê và tối ưu POAS.',
+              tag: '8 bài · MMM · Uplift',
+              title: 'Phòng Thí nghiệm Marketing & Đấu trường CMO',
+              desc: 'Phí sàn & ROAS hòa vốn, đấu giá quảng cáo, A/B và uplift trên dữ liệu Hillstrom thật, MMM, phân bổ đa điểm chạm và LTV.',
             },
             {
               to: '/du-bao/',
