@@ -155,7 +155,27 @@ jobs:
         if: env.PLESK_FTP_SERVER != '' || env.PLESK_WEBHOOK != ''
         run: |
           sleep 3
-          curl -fsS --max-time 15 "https://vneconomics.com/api/health.php" | grep -q '"ok":true'
-          curl -fsS --max-time 20 "https://vneconomics.com/api/market_feed.php?feed=all" | grep -q '"ok":true'
-          curl -fsS --max-time 15 -A "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)" "https://vneconomics.com/" | grep -q 'application/ld+json'
+          check() {
+            local name="$1" url="$2" needle="$3" ua="$4" code body
+            for attempt in 1 2 3; do
+              body=$(curl -sS --max-time 25 -A "$ua" -w '\n__HTTP_%{http_code}' "$url" 2>&1 || true)
+              code=$(printf '%s' "$body" | sed -n 's/^__HTTP_//p' | tail -1)
+              if printf '%s' "$body" | grep -q "$needle"; then
+                echo "OK   $name (HTTP $code, attempt $attempt)"
+                return 0
+              fi
+              echo "WAIT $name: HTTP ${code:-none}, attempt $attempt. Body starts: $(printf '%s' "$body" | head -c 300 | tr '\n' ' ')"
+              sleep $((attempt * 10))
+            done
+            echo "::error::Smoke check failed: $name ($url)"
+            return 1
+          }
+          UA_BROWSER="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36 VNE-Deploy-Smoke"
+          UA_BOT="Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"
+          fail=0
+          check "health" "https://vneconomics.com/api/health.php" '"ok":true' "$UA_BROWSER" || fail=1
+          check "market_feed all" "https://vneconomics.com/api/market_feed.php?feed=all" '"ok":true' "$UA_BROWSER" || fail=1
+          check "homepage SSR" "https://vneconomics.com/" 'application/ld+json' "$UA_BOT" || fail=1
+          check "DeFi Lab SSR" "https://vneconomics.com/mo-phong/defi-lab/" 'application/ld+json' "$UA_BOT" || fail=1
+          [ "$fail" = 0 ] || exit 1
           echo "Production smoke tests passed."
