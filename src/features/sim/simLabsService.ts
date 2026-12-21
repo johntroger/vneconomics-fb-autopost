@@ -144,12 +144,12 @@ export const SIM_MENU_ITEMS: SimMenuEntry[] = [
   {
     slug: 'dao-drep',
     to: '/mo-phong/dao-drep/',
-    titleVi: 'Nghị trường Quản trị DAO (On-chain)',
-    titleEn: 'DAO Governance & Voting (On-chain)',
-    titleZh: 'DAO 链上治理与投票议会',
-    descVi: 'Biểu quyết đề xuất Kinh tế, Blockchain, Xã hội & Môi trường trên Testnet',
-    descEn: 'Vote on Economy, Blockchain, Society & Environment proposals on Testnet',
-    descZh: '在测试网上对经济、区块链、社会与环境治理提案进行投票',
+    titleVi: 'Phòng Thí nghiệm DAO & DRep',
+    titleEn: 'DAO & DRep Lab',
+    titleZh: 'DAO 与 DRep 实验室',
+    descVi: '7 bài: luật biểu quyết, ủy quyền DRep, ngưỡng CIP-1694, vòng đời đề xuất, ngân khố, tấn công quản trị, nghị trường',
+    descEn: '7 lessons: voting rules, DRep delegation, CIP-1694 thresholds, proposal lifecycle, treasury, governance attacks, parliament',
+    descZh: '7 课：投票规则、DRep 委托、CIP-1694 门槛、提案生命周期、国库、治理攻击、议会',
     accentColor: '#2563EB',
   },
   {

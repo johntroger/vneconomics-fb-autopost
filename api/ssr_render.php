@@ -840,6 +840,81 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             $schemas[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faqEntities];
         }
     }
+    // 4d2. Phòng Thí nghiệm DAO & DRep (/mo-phong/dao-drep/ và /mo-phong/dao-drep/<bài>/).
+    // Danh sách bài phải khớp src/features/sim/dao/daoContent.ts (tests/dao_lab.test.mjs kiểm).
+    elseif (count($segments) >= 2 && $segments[0] === 'mo-phong' && $segments[1] === 'dao-drep') {
+        $L = static fn(string $vi, string $en, string $zh): string => $isZh ? $zh : ($isEn ? $en : $vi);
+        $li = $isZh ? 2 : ($isEn ? 1 : 0);
+        $escG = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
+        $gvModules = [
+            'dao-va-luat-bieu-quyet' => ['DAO và các luật biểu quyết', 'DAOs and voting rules', 'DAO 与投票规则', 'Cùng một cuộc bỏ phiếu nhưng đổi luật (theo token, một người một phiếu, bậc hai) là đổi kết quả. Đo độ tập trung bằng Gini và hệ số Nakamoto.', 'Same vote, different rule (token-weighted, one person one vote, quadratic), different outcome. Measure concentration with Gini and the Nakamoto coefficient.', '同一场投票，换一种规则（按代币、一人一票、二次方投票）结果就不同。用基尼系数和中本聪系数衡量集中度。'],
+            'uy-quyen-drep' => ['Ủy quyền và DRep', 'Delegation and DReps', '委托与 DRep', 'Người giữ ADA ủy quyền phiếu cho Đại diện (DRep) mà không mất quyền sở hữu. Thử chọn DRep, Always Abstain, Always No Confidence và xem DRep "ngủ quên" bị loại ra sao.', 'ADA holders delegate their vote to a representative (DRep) without giving up custody. Pick DReps, try Always Abstain and Always No Confidence, and see how dormant DReps drop out.', 'ADA 持有者把投票权委托给代表（DRep），而无需交出资产。选择 DRep，试试“始终弃权”和“始终不信任”，看看不活跃的 DRep 如何被排除。'],
+            'ba-co-quan-cip-1694' => ['Ba cơ quan và ngưỡng phê chuẩn CIP-1694', 'Three bodies and CIP-1694 thresholds', '三方机构与 CIP-1694 批准门槛', 'DRep, nhà vận hành pool (SPO) và Ủy ban Hiến pháp cùng kiểm soát 7 loại hành động. Bộ kiểm phiếu đúng luật: phiếu trắng, người không bỏ phiếu và DRep mặc định được tính thế nào.', 'DReps, stake pool operators (SPOs) and the Constitutional Committee jointly control 7 action types. A rule-exact tally: how abstentions, non-voters and the default DReps are counted.', 'DRep、权益池运营者（SPO）与宪法委员会共同把关 7 类治理行动。按规则精确计票：弃权、未投票者和默认 DRep 如何计算。'],
+            'vong-doi-de-xuat' => ['Vòng đời một đề xuất: cọc, epoch, ban hành', 'Life of a proposal: deposit, epochs, enactment', '提案的生命周期：押金、纪元与生效', 'Cọc 100.000 ADA, 6 epoch để bỏ phiếu, phê chuẩn ở ranh giới epoch, ban hành epoch sau. Thứ tự ưu tiên, hành động trì hoãn và hai đề xuất tranh nhau một "hành động trước".', 'A 100,000 ADA deposit, 6 epochs to vote, ratification at the epoch boundary, enactment one epoch later. Priority order, delaying actions and two proposals racing for the same previous action.', '10 万 ADA 押金、6 个纪元投票期、在纪元边界批准、下一纪元生效。优先顺序、延迟类行动，以及两个提案争夺同一“前序行动”。'],
+            'ngan-kho-ngan-sach' => ['Ngân khố và ngân sách cộng đồng', 'Treasury and the community budget', '国库与社区预算', 'Tiền vào ngân khố từ đâu (ρ, τ, phí giao dịch), dự phóng nhiều năm, và tự phân bổ ngân sách trong Giới hạn Thay đổi Ròng như một DRep thật.', 'Where treasury money comes from (ρ, τ, fees), a multi-year projection, and allocating a budget within the Net Change Limit like a real DRep.', '国库资金从哪里来（ρ、τ、交易费）、多年预测，并像真正的 DRep 一样在净变动上限内分配预算。'],
+            'tan-cong-quan-tri' => ['Tấn công quản trị và cách phòng thủ', 'Governance attacks and defences', '治理攻击与防御', 'Beanstalk mất 182 triệu USD vì một khoản vay chớp nhoáng. Tính chi phí chiếm đa số của một DAO và xem ảnh chụp số dư, khóa thời gian, Ủy ban Hiến pháp chặn được gì.', 'Beanstalk lost $182M to a single flash loan. Compute what it costs to capture a DAO and see what balance snapshots, timelocks and a Constitutional Committee stop.', 'Beanstalk 因一笔闪电贷损失 1.82 亿美元。计算控制一个 DAO 的成本，看看余额快照、时间锁和宪法委员会能挡住什么。'],
+            'nghi-truong-mo-phong' => ['Nghị trường mô phỏng: bỏ phiếu và đệ trình', 'Simulated parliament: vote and propose', '模拟议会：投票与提案', 'Đóng vai DRep: đọc đề xuất, bỏ phiếu Có / Không / Trắng kèm lý do CIP-100, đệ trình hành động mới. Ghi nhận bằng giao dịch testnet 0 đồng và nhận điểm VNE.', 'Play a DRep: read proposals, vote Yes / No / Abstain with a CIP-100 rationale and submit new actions. Each one is recorded with a free testnet transaction and earns VNE points.', '扮演 DRep：阅读提案，附 CIP-100 理由投赞成/反对/弃权，并提交新行动。每次操作都以免费测试网交易记录，并获得 VNE 积分。'],
+        ];
+        $gvFaq = [
+            ['DAO là gì?', 'What is a DAO?', '什么是 DAO？', 'DAO (tổ chức tự trị phi tập trung) là một nhóm ra quyết định bằng bỏ phiếu trên blockchain thay vì ban giám đốc. Luật nằm trong hợp đồng thông minh hoặc trong giao thức, kết quả công khai và có thể tự thực thi, ví dụ chi tiền từ ngân khố.', 'A DAO (decentralized autonomous organization) is a group that decides by voting on a blockchain instead of a board. Rules live in smart contracts or the protocol, results are public and can execute themselves, such as paying out from a treasury.', 'DAO（去中心化自治组织）是在区块链上投票决策、而非由董事会决策的群体。规则写在智能合约或协议中，结果公开且可自动执行，例如从国库拨款。'],
+            ['DRep là ai, ai cũng làm DRep được không?', 'Who are DReps, and can anyone become one?', 'DRep 是谁？任何人都能成为 DRep 吗？', 'DRep (Delegated Representative) là đại diện được người giữ ADA ủy quyền bỏ phiếu quản trị Cardano. Ai cũng đăng ký được với khoản cọc 500 ADA (trả lại khi hủy đăng ký) và nên công bố hồ sơ, quan điểm theo CIP-119.', 'A DRep (Delegated Representative) votes on Cardano governance on behalf of ADA holders who delegate to them. Anyone can register with a 500 ADA deposit (refunded on retirement) and should publish a profile and positions under CIP-119.', 'DRep（委托代表）代表委托他们的 ADA 持有者参与 Cardano 治理投票。任何人都可缴纳 500 ADA 押金（注销时退还）注册，并应按 CIP-119 公布个人资料与立场。'],
+            ['Ủy quyền có mất ADA hay ảnh hưởng phần thưởng staking không?', 'Does delegating cost ADA or affect staking rewards?', '委托会损失 ADA 或影响质押奖励吗？', 'Không. ADA vẫn ở trong ví, tiêu được bất cứ lúc nào. Ủy quyền cho DRep tách biệt với ủy quyền stake pool; từ kỷ nguyên Conway, ví phải ủy quyền cho một DRep (hoặc Always Abstain / Always No Confidence) mới rút được phần thưởng staking.', 'No. ADA stays in your wallet and can be spent at any time. DRep delegation is separate from stake pool delegation; since the Conway era, a wallet must delegate to a DRep (or Always Abstain / Always No Confidence) to withdraw staking rewards.', '不会。ADA 仍在你的钱包中，可随时使用。DRep 委托与权益池委托相互独立；自 Conway 纪元起，钱包须委托给某个 DRep（或“始终弃权”/“始终不信任”）才能提取质押奖励。'],
+            ['Số liệu trong trang lấy từ đâu?', 'Where does the data on this page come from?', '页面数据来自哪里？', 'Đề xuất, kết quả bỏ phiếu, DRep và ngân khố Cardano lấy từ Koios (API công khai đọc trực tiếp sổ cái mainnet); bỏ phiếu của các DAO Ethereum lấy từ Snapshot. Máy chủ VNEconomics đệm 10 phút. Khi nguồn lỗi, trang hiện số liệu đã kiểm chứng gần nhất và ghi rõ ngày.', 'Cardano proposals, vote tallies, DReps and treasury come from Koios (a public API reading the mainnet ledger); Ethereum DAO votes come from Snapshot. The VNEconomics server caches for 10 minutes. If a source fails, the page shows the last verified figures with their date.', 'Cardano 提案、计票、DRep 与国库数据来自 Koios（直接读取主网账本的公共 API）；以太坊 DAO 投票来自 Snapshot。VNEconomics 服务器缓存 10 分钟。数据源故障时，页面显示最近一次核实的数据并注明日期。'],
+            ['Bỏ phiếu trong Nghị trường mô phỏng có ảnh hưởng tới Cardano thật không?', 'Do votes in the simulated parliament affect the real Cardano?', '模拟议会中的投票会影响真实的 Cardano 吗？', 'Không. Lá phiếu được ghi bằng một giao dịch trên testnet (Base Sepolia hoặc Cardano Preprod), token không có giá trị. Muốn bỏ phiếu thật, hãy ủy quyền cho một DRep hoặc tự đăng ký DRep bằng ví Cardano mainnet.', 'No. Votes are recorded with a testnet transaction (Base Sepolia or Cardano Preprod) whose tokens have no value. To vote for real, delegate to a DRep or register as one with a Cardano mainnet wallet.', '不会。投票通过测试网（Base Sepolia 或 Cardano Preprod）交易记录，代币没有价值。若要真实投票，请委托给 DRep 或用 Cardano 主网钱包注册成为 DRep。'],
+        ];
+        $gvBase = $baseUrl . $localePrefix . '/mo-phong/dao-drep/';
+        $modSlug = $segments[2] ?? '';
+        $courseName = $L('Phòng Thí nghiệm DAO & DRep', 'DAO & DRep Lab', 'DAO 与 DRep 实验室');
+        $listHtml = '<ol>';
+        foreach ($gvModules as $slug => $t) {
+            $listHtml .= '<li><a href="' . $escG($gvBase . $slug . '/') . '">' . $escG($t[$li]) . '</a>: ' . $escG($t[$li + 3]) . '</li>';
+        }
+        $listHtml .= '</ol>';
+        if ($modSlug !== '' && isset($gvModules[$modSlug])) {
+            $t = $gvModules[$modSlug];
+            $idx = array_search($modSlug, array_keys($gvModules), true) + 1;
+            $title = $t[$li] . ': ' . $L('bài ' . $idx . ' Phòng Thí nghiệm DAO & DRep | VNEconomics', 'lesson ' . $idx . ' DAO & DRep Lab | VNEconomics', '第 ' . $idx . ' 课 DAO 与 DRep 实验室 | VNEconomics');
+            $desc = $t[$li + 3] . ' ' . $L('Mô phỏng tương tác với dữ liệu quản trị thật, có câu hỏi kiểm tra, miễn phí.', 'Interactive simulation with real governance data and a quick check, free.', '使用真实治理数据的互动模拟，附测验，免费。');
+            $bodyHtml = '<section><h1>' . $escG($t[$li]) . '</h1><p>' . $escG($desc) . '</p><h2>' . $escG($L('Các bài trong phòng thí nghiệm', 'Lessons in this lab', '实验室课程')) . '</h2>' . $listHtml
+                . '<p><a href="' . $escG($gvBase) . '">' . $escG('← ' . $courseName) . '</a></p></section>';
+            $schemas[] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'LearningResource',
+                'name' => $t[$li],
+                'description' => $desc,
+                'url' => $gvBase . $modSlug . '/',
+                'learningResourceType' => 'Interactive simulation',
+                'educationalLevel' => 'Intermediate',
+                'isAccessibleForFree' => true,
+                'isPartOf' => ['@type' => 'Course', 'name' => $courseName, 'url' => $gvBase],
+            ];
+        } else {
+            $title = $L('Phòng Thí nghiệm DAO & DRep: quản trị Cardano CIP-1694, ủy quyền DRep, ngân khố, bỏ phiếu DAO | VNEconomics', 'DAO & DRep Lab: Cardano CIP-1694 governance, DRep delegation, treasury and DAO voting | VNEconomics', 'DAO 与 DRep 实验室：Cardano CIP-1694 治理、DRep 委托、国库与 DAO 投票 | VNEconomics');
+            $desc = $L(
+                '7 bài thực hành quản trị phi tập trung: luật biểu quyết DAO (theo token, một người một phiếu, bậc hai), ủy quyền DRep, ba cơ quan và ngưỡng CIP-1694, vòng đời đề xuất, ngân khố Cardano, tấn công quản trị Beanstalk, nghị trường mô phỏng. Số liệu Koios và Snapshot.',
+                '7 hands-on decentralized governance lessons: DAO voting rules (token, one person one vote, quadratic), DRep delegation, the three bodies and CIP-1694 thresholds, proposal lifecycle, the Cardano treasury, the Beanstalk governance attack, and a simulated parliament. Koios and Snapshot data.',
+                '7 个去中心化治理动手实验：DAO 投票规则（按代币、一人一票、二次方）、DRep 委托、三方机构与 CIP-1694 门槛、提案生命周期、Cardano 国库、Beanstalk 治理攻击与模拟议会。数据来自 Koios 和 Snapshot。'
+            );
+            $faqHtml = '';
+            $faqEntities = [];
+            foreach ($gvFaq as $f) {
+                $faqHtml .= '<h3>' . $escG($f[$li]) . '</h3><p>' . $escG($f[$li + 3]) . '</p>';
+                $faqEntities[] = ['@type' => 'Question', 'name' => $f[$li], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[$li + 3]]];
+            }
+            $bodyHtml = '<section><h1>' . $escG($courseName) . '</h1><p>' . $escG($desc) . '</p><h2>' . $escG($L('Lộ trình 7 bài', 'The 7-lesson path', '7 课学习路线')) . '</h2>' . $listHtml
+                . '<h2>' . $escG($L('Câu hỏi thường gặp', 'Frequently asked questions', '常见问题')) . '</h2>' . $faqHtml . '</section>';
+            $schemas[] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'Course',
+                'name' => $courseName,
+                'description' => $desc,
+                'url' => $gvBase,
+                'isAccessibleForFree' => true,
+                'provider' => ['@type' => 'Organization', 'name' => 'VNEconomics', 'url' => $baseUrl . '/'],
+            ];
+            $schemas[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faqEntities];
+        }
+    }
     // 4e. Phòng Thí nghiệm Kinh tế lượng Digital Marketing (/mo-phong/marketing-sim/)
     elseif (count($segments) >= 2 && $segments[0] === 'mo-phong' && $segments[1] === 'marketing-sim') {
         $title = 'Phòng Thí nghiệm Kinh tế lượng Digital Marketing & Đấu trường CMO | VNEconomics';
