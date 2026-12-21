@@ -125,9 +125,9 @@ export const SIM_MENU_ITEMS: SimMenuEntry[] = [
     titleVi: 'Phòng Định lượng & Danh mục Vĩ mô',
     titleEn: 'Quantitative Macro Portfolio Lab',
     titleZh: '量化宏观投资组合实验室',
-    descVi: 'Stress-test cú sốc vĩ mô với 6 mô hình chuẩn quốc tế (MPT, VaR, Monte Carlo, Risk Parity)',
-    descEn: 'Stress-test portfolios with 6 global quant models (MPT, VaR, Monte Carlo, Risk Parity)',
-    descZh: '运用 6 种国际量化模型（MPT、VaR、蒙特卡洛、风险平价）进行压力测试',
+    descVi: '7 bài trên dữ liệu thật VN-Index, vàng, BTC, USD, tiết kiệm: Markowitz, Risk Parity, Kelly, VaR, Monte Carlo, cú sốc, tái cân bằng',
+    descEn: '7 lessons on real VN-Index, gold, BTC, USD and deposit data: Markowitz, risk parity, Kelly, VaR, Monte Carlo, shocks, rebalancing',
+    descZh: '7 课，基于 VN 指数、黄金、比特币、美元与存款真实数据：马科维茨、风险平价、凯利、VaR、蒙特卡洛、冲击、再平衡',
     accentColor: '#10B981',
   },
   {

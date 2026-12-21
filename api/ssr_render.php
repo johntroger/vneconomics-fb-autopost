@@ -915,6 +915,81 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             $schemas[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faqEntities];
         }
     }
+    // 4d3. Phòng Định lượng & Danh mục Vĩ mô (/mo-phong/san-vi-mo/ và /mo-phong/san-vi-mo/<bài>/).
+    // Danh sách bài phải khớp src/features/sim/macro/macroContent.ts (tests/macro_lab.test.mjs kiểm).
+    elseif (count($segments) >= 2 && $segments[0] === 'mo-phong' && $segments[1] === 'san-vi-mo') {
+        $L = static fn(string $vi, string $en, string $zh): string => $isZh ? $zh : ($isEn ? $en : $vi);
+        $li = $isZh ? 2 : ($isEn ? 1 : 0);
+        $escM = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
+        $mlModules = [
+            'loi-suat-rui-ro-tuong-quan' => ['Lợi suất, rủi ro và tương quan thật', 'Real returns, risk and correlation', '真实收益、风险与相关性', '6 kênh đầu tư của người Việt qua dữ liệu thật: tăng bao nhiêu mỗi năm, dao động mạnh cỡ nào, từng sụt sâu nhất bao nhiêu và đi cùng chiều hay ngược chiều nhau.', 'Six asset classes open to Vietnamese investors, on real data: yearly growth, volatility, worst drawdown and whether they move together.', '用真实数据看越南投资者的 6 类资产：年均涨幅、波动幅度、最大回撤，以及彼此同涨同跌还是此消彼长。'],
+            'bien-hieu-qua-markowitz' => ['Biên hiệu quả Markowitz và tỷ số Sharpe', 'The Markowitz efficient frontier and the Sharpe ratio', '马科维茨有效前沿与夏普比率', 'Vì sao đa dạng hóa giảm rủi ro mà không giảm lời; tìm danh mục rủi ro thấp nhất, danh mục Sharpe cao nhất và xem danh mục của bạn nằm ở đâu.', 'Why diversification cuts risk without cutting return; find the minimum-risk and maximum-Sharpe portfolios and see where yours sits.', '为何分散投资能降低风险而不降低收益；找出最小风险组合与最高夏普组合，看看你的组合位于何处。'],
+            'ngang-bang-rui-ro-kelly' => ['Ngang bằng rủi ro và tiêu chuẩn Kelly', 'Risk parity and the Kelly criterion', '风险平价与凯利公式', 'Tỷ trọng tiền khác tỷ trọng rủi ro: đo mỗi tài sản gánh bao nhiêu phần rủi ro, dựng danh mục ngang bằng rủi ro và tính mức vốn tối ưu theo Kelly.', 'Money weights are not risk weights: measure how much risk each asset carries, build an equal-risk portfolio and size it with Kelly.', '资金权重不等于风险权重：衡量每类资产承担多少风险，构建风险平价组合，并用凯利公式确定仓位。'],
+            'var-cvar-kiem-dinh' => ['VaR, CVaR và kiểm định lại', 'VaR, CVaR and backtesting', 'VaR、CVaR 与回测检验', 'Ba cách tính mức lỗ tối đa ở độ tin cậy 95% và 99% theo chuẩn Basel, rồi kiểm tra mô hình có đánh giá thấp rủi ro không bằng kiểm định Kupiec.', 'Three ways to compute the worst loss at 95% and 99% confidence as in Basel, then test whether the model understates risk with the Kupiec test.', '按巴塞尔标准用三种方法计算 95% 与 99% 置信度下的最大损失，再用 Kupiec 检验判断模型是否低估风险。'],
+            'monte-carlo-muc-tieu' => ['Monte Carlo: kế hoạch tích sản và mục tiêu', 'Monte Carlo: saving plans and goals', '蒙特卡洛：储蓄计划与目标', 'Mô phỏng 2.000 tương lai cho kế hoạch góp vốn hằng tháng: dải kết quả xấu, trung bình, tốt, xác suất đạt mục tiêu và tác động của lạm phát.', 'Simulate 2,000 futures for a monthly saving plan: bad, typical and good outcomes, the chance of reaching a goal and the bite of inflation.', '为每月定投计划模拟 2,000 种未来：差、中、好三档结果，达成目标的概率，以及通胀的侵蚀。'],
+            'kich-ban-cu-soc-vi-mo' => ['Kiểm tra sức chịu đựng: cú sốc vĩ mô', 'Stress testing: macro shocks', '压力测试：宏观冲击', 'Phát lại COVID-19, năm 2018, năm 2022 lên danh mục của bạn, rồi tự tạo cú sốc lãi suất, tỷ giá, lạm phát bằng mô hình nhân tố.', 'Replay COVID-19, 2018 and 2022 on your portfolio, then build your own rate, currency and inflation shock with a factor model.', '把新冠疫情、2018 年和 2022 年重放到你的组合上，再用因子模型自建利率、汇率与通胀冲击。'],
+            'kiem-dinh-tai-can-bang' => ['Kiểm định lại và tái cân bằng', 'Backtesting and rebalancing', '回测与再平衡', 'Chạy danh mục qua lịch sử thật với các quy tắc tái cân bằng khác nhau, so với chỉ gửi tiết kiệm hay chỉ mua VN-Index, có tính phí giao dịch.', 'Run your portfolio through real history under different rebalancing rules and compare it with deposits only or VN-Index only, net of trading costs.', '在真实历史中按不同再平衡规则运行你的组合，并与只存款或只买 VN 指数比较，已扣交易成本。'],
+        ];
+        $mlFaq = [
+            ['Phòng Định lượng & Danh mục Vĩ mô dùng dữ liệu gì?', 'What data does the Quantitative Macro Portfolio Lab use?', '量化宏观投资组合实验室使用哪些数据？', 'Giá cuối tháng thật của VN-Index (VPS), S&P 500, vàng, Bitcoin và tỷ giá USD/VND (Yahoo Finance) từ năm 2014, cùng lãi suất tiết kiệm 12 tháng theo năm. Mọi tài sản quy về đồng Việt Nam. Khi chưa tải được, trang dùng bảng giá cuối năm 2013–2025.', 'Real month-end prices for the VN-Index (VPS), S&P 500, gold, Bitcoin and USD/VND (Yahoo Finance) since 2014, plus the 12-month deposit rate by year. Everything is converted to Vietnamese dong. If loading fails the page falls back to year-end prices for 2013–2025.', '自 2014 年起 VN 指数（VPS）、标普 500、黄金、比特币及美元/越南盾（Yahoo Finance）的真实月末价格，以及各年 12 个月定存利率，全部折合越南盾。若加载失败，页面改用 2013–2025 年的年末价格。'],
+            ['Có nên dùng kết quả ở đây để đầu tư thật không?', 'Should I invest real money based on these results?', '可以据此进行真实投资吗？', 'Không. Đây là công cụ học tập: lợi suất quá khứ không bảo đảm tương lai, và mô hình nào cũng có giả định. Hãy dùng để hiểu đánh đổi giữa lời và rủi ro, rồi tham khảo chuyên gia được cấp phép trước khi quyết định.', 'No. It is a learning tool: past returns do not guarantee the future and every model rests on assumptions. Use it to understand the risk–return trade-off and consult a licensed adviser before deciding.', '不可以。这是学习工具：过往收益不代表未来，任何模型都有假设。请用它理解风险与收益的权衡，决策前咨询持牌顾问。'],
+            ['Vì sao vàng ở đây khác giá vàng SJC?', 'Why does gold here differ from the SJC price?', '为什么这里的黄金与 SJC 金价不同？', 'Trang dùng giá vàng thế giới quy đổi VND để có chuỗi dài, đều tháng. Vàng miếng SJC còn cộng phần chênh lệch trong nước, có lúc lên tới 15–20 triệu đồng/lượng (2022–2024) rồi thu hẹp. Xem giá SJC từng ngày tại trang Giá vàng.', 'The page uses the world gold price in dong for a long, regular monthly series. SJC bars add a domestic premium that reached 15–20 million dong per tael in 2022–2024 before narrowing. See daily SJC prices on the Gold page.', '本页使用折合越南盾的国际金价，以获得长期、规则的月度序列。SJC 金条另含国内溢价，2022–2024 年曾达每两 1,500–2,000 万越南盾后收窄。每日 SJC 金价见金价页面。'],
+            ['Sharpe, VaR, Risk Parity, Kelly học ở đâu thêm?', 'Where can I learn more about Sharpe, VaR, risk parity and Kelly?', '在哪里进一步学习夏普、VaR、风险平价和凯利？', 'Bài gốc: Markowitz (1952) Journal of Finance; Sharpe (1966) Journal of Business; RiskMetrics Technical Document (1996); Kupiec (1995) Journal of Derivatives; Maillard, Roncalli & Teïletche (2010) Journal of Portfolio Management; Kelly (1956) Bell System Technical Journal. Giáo trình CFA Level I–III phần Portfolio Management.', 'Original papers: Markowitz (1952) Journal of Finance; Sharpe (1966) Journal of Business; the RiskMetrics Technical Document (1996); Kupiec (1995) Journal of Derivatives; Maillard, Roncalli & Teïletche (2010) Journal of Portfolio Management; Kelly (1956) Bell System Technical Journal. The CFA Level I–III portfolio management readings.', '原始文献：Markowitz（1952）《金融学杂志》；Sharpe（1966）《商业杂志》；RiskMetrics 技术文档（1996）；Kupiec（1995）《衍生品杂志》；Maillard、Roncalli 与 Teïletche（2010）《投资组合管理杂志》；Kelly（1956）《贝尔系统技术杂志》。以及 CFA 一至三级投资组合管理教材。'],
+            ['Danh mục và tiến độ của tôi có được lưu không?', 'Are my portfolio and progress saved?', '我的组合与进度会保存吗？', 'Có, lưu ngay trên trình duyệt của bạn (không gửi lên máy chủ). Danh mục bạn chỉnh ở một bài sẽ dùng chung cho cả 7 bài. Báo cáo kiểm tra sức chịu đựng có thể lưu lại bằng 15 điểm VNE.', 'Yes, in your own browser (nothing is sent to a server). The portfolio you set in one lesson is shared by all seven. Stress-test reports can be saved for 15 VNE points.', '会，保存在你的浏览器中（不上传服务器）。你在任一课设置的组合在全部 7 课中共享。压力测试报告可花 15 VNE 积分保存。'],
+        ];
+        $mlBase = $baseUrl . $localePrefix . '/mo-phong/san-vi-mo/';
+        $modSlug = $segments[2] ?? '';
+        $courseName = $L('Phòng Định lượng & Danh mục Vĩ mô', 'Quantitative Macro Portfolio Lab', '量化宏观投资组合实验室');
+        $listHtml = '<ol>';
+        foreach ($mlModules as $slug => $t) {
+            $listHtml .= '<li><a href="' . $escM($mlBase . $slug . '/') . '">' . $escM($t[$li]) . '</a>: ' . $escM($t[$li + 3]) . '</li>';
+        }
+        $listHtml .= '</ol>';
+        if ($modSlug !== '' && isset($mlModules[$modSlug])) {
+            $t = $mlModules[$modSlug];
+            $idx = array_search($modSlug, array_keys($mlModules), true) + 1;
+            $title = $t[$li] . ': ' . $L('bài ' . $idx . ' Phòng Định lượng & Danh mục Vĩ mô | VNEconomics', 'lesson ' . $idx . ' Quantitative Macro Portfolio Lab | VNEconomics', '第 ' . $idx . ' 课 量化宏观投资组合实验室 | VNEconomics');
+            $desc = $t[$li + 3] . ' ' . $L('Mô phỏng tương tác với dữ liệu thật của VN-Index, vàng, Bitcoin, USD, tiết kiệm, miễn phí.', 'Interactive simulation on real VN-Index, gold, Bitcoin, USD and deposit data, free.', '基于 VN 指数、黄金、比特币、美元与存款真实数据的互动模拟，免费。');
+            $bodyHtml = '<section><h1>' . $escM($t[$li]) . '</h1><p>' . $escM($desc) . '</p><h2>' . $escM($L('Các bài trong phòng thí nghiệm', 'Lessons in this lab', '实验室课程')) . '</h2>' . $listHtml
+                . '<p><a href="' . $escM($mlBase) . '">' . $escM('← ' . $courseName) . '</a></p></section>';
+            $schemas[] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'LearningResource',
+                'name' => $t[$li],
+                'description' => $desc,
+                'url' => $mlBase . $modSlug . '/',
+                'learningResourceType' => 'Interactive simulation',
+                'educationalLevel' => 'Intermediate',
+                'isAccessibleForFree' => true,
+                'isPartOf' => ['@type' => 'Course', 'name' => $courseName, 'url' => $mlBase],
+            ];
+        } else {
+            $title = $L('Phòng Định lượng & Danh mục Vĩ mô: Markowitz, Risk Parity, VaR, Monte Carlo với dữ liệu thật | VNEconomics', 'Quantitative Macro Portfolio Lab: Markowitz, risk parity, VaR and Monte Carlo on real data | VNEconomics', '量化宏观投资组合实验室：用真实数据学马科维茨、风险平价、VaR 与蒙特卡洛 | VNEconomics');
+            $desc = $L(
+                '7 bài thực hành quản lý danh mục trên dữ liệu thật của VN-Index, S&P 500, vàng, Bitcoin, USD và tiết kiệm quy về VND: biên hiệu quả Markowitz, Sharpe, ngang bằng rủi ro, Kelly, VaR và kiểm định Kupiec, Monte Carlo tích sản, phát lại COVID-19 và năm 2022, kiểm định lại và tái cân bằng.',
+                '7 hands-on portfolio lessons on real VN-Index, S&P 500, gold, Bitcoin, USD and deposit data in VND: the Markowitz frontier, Sharpe, risk parity, Kelly, VaR with the Kupiec test, Monte Carlo saving plans, COVID-19 and 2022 replays, backtesting and rebalancing.',
+                '7 个基于真实数据的投资组合实验（VN 指数、标普 500、黄金、比特币、美元与存款，折合越南盾）：马科维茨有效前沿、夏普比率、风险平价、凯利公式、VaR 与 Kupiec 检验、蒙特卡洛储蓄计划、新冠与 2022 年重放、回测与再平衡。'
+            );
+            $faqHtml = '';
+            $faqEntities = [];
+            foreach ($mlFaq as $f) {
+                $faqHtml .= '<h3>' . $escM($f[$li]) . '</h3><p>' . $escM($f[$li + 3]) . '</p>';
+                $faqEntities[] = ['@type' => 'Question', 'name' => $f[$li], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[$li + 3]]];
+            }
+            $bodyHtml = '<section><h1>' . $escM($courseName) . '</h1><p>' . $escM($desc) . '</p><h2>' . $escM($L('Lộ trình 7 bài', 'The 7-lesson path', '7 课学习路线')) . '</h2>' . $listHtml
+                . '<h2>' . $escM($L('Câu hỏi thường gặp', 'Frequently asked questions', '常见问题')) . '</h2>' . $faqHtml . '</section>';
+            $schemas[] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'Course',
+                'name' => $courseName,
+                'description' => $desc,
+                'url' => $mlBase,
+                'isAccessibleForFree' => true,
+                'provider' => ['@type' => 'Organization', 'name' => 'VNEconomics', 'url' => $baseUrl . '/'],
+            ];
+            $schemas[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faqEntities];
+        }
+    }
     // 4e. Phòng Thí nghiệm Kinh tế lượng Digital Marketing (/mo-phong/marketing-sim/)
     elseif (count($segments) >= 2 && $segments[0] === 'mo-phong' && $segments[1] === 'marketing-sim') {
         $title = 'Phòng Thí nghiệm Kinh tế lượng Digital Marketing & Đấu trường CMO | VNEconomics';

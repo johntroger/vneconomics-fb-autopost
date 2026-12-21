@@ -10,7 +10,6 @@ import {
   ShieldCheck,
   Wallet,
 } from 'lucide-react';
-import { MacroLabPanel } from './MacroLabPanel.tsx';
 import { useTranslation } from '../../core/i18n/index.ts';
 import { useSEO } from '../../core/seo/useSEO.ts';
 import { getPointsState } from '../game/vneGameService.ts';
@@ -247,7 +246,6 @@ export const SimLabsPage: React.FC = () => {
       )}
 
       {/* LAB 1: SAN VI MO */}
-      {labSlug === 'san-vi-mo' && <MacroLabPanel onPointsChanged={refreshPoints} />}
 
       {/* LAB 2: DEFI STAKING & IMPERMANENT LOSS (ON-CHAIN TESTNET) */}
       {labSlug === 'defi-lab' && (
