@@ -1005,20 +1005,80 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             'description' => $desc,
         ];
     }
-    // 4f. Phòng Thí nghiệm AI, Học máy Kinh tế & Pipeline Dữ liệu lớn (/mo-phong/ai-data-lab/)
+    // 4f. Phòng Thí nghiệm AI & Dữ liệu (/mo-phong/ai-data-lab/ và /mo-phong/ai-data-lab/<bài>/).
+    // Danh sách bài phải khớp src/features/sim/aidata/aiContent.ts (tests/ai_data_lab.test.mjs kiểm).
     elseif (count($segments) >= 2 && $segments[0] === 'mo-phong' && $segments[1] === 'ai-data-lab') {
-        $title = 'Phòng Thí nghiệm AI, Học máy Kinh tế & Pipeline Dữ liệu lớn | VNEconomics';
-        $desc = 'Mô phỏng Quy luật Mở rộng dữ liệu sạch (Scaling Laws), bẫy rò rỉ dữ liệu, ROC/AUC tối ưu ngưỡng lợi nhuận, ghép SKILL.md + RAG Tokenomics và kiểm định trôi dạt PSI.';
-        $bodyHtml = '<section><h1>' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . '</h1><p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p></section>';
-        $schemas[] = [
-            '@context' => 'https://schema.org',
-            '@type' => 'WebApplication',
-            'name' => 'VNEconomics AI, Econometric ML & Agentic Data Pipeline Lab',
-            'applicationCategory' => 'EducationalApplication',
-            'operatingSystem' => 'Web',
-            'url' => $baseUrl . '/mo-phong/ai-data-lab/',
-            'description' => $desc,
+        $L = static fn(string $vi, string $en, string $zh): string => $isZh ? $zh : ($isEn ? $en : $vi);
+        $li = $isZh ? 2 : ($isEn ? 1 : 0);
+        $escA = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
+        $aiModules = [
+            'du-lieu-ban-lam-sach' => ['Dữ liệu bẩn và làm sạch dữ liệu', 'Dirty data and data cleaning', '脏数据与数据清洗', 'Làm bẩn 1.000 hồ sơ vay thật bằng ô trống, lỗi nhập, dòng trùng; tự chọn cách làm sạch và đo xem mô hình chấm điểm tốt lên hay tệ đi. Có công cụ soi CSV của bạn ngay trên trình duyệt.', 'Corrupt 1,000 real loan files with blanks, typos and duplicates, pick a cleaning recipe and measure whether the credit model gets better or worse. Includes a CSV profiler that runs in your browser.', '给 1,000 份真实贷款档案制造空值、录入错误与重复行，自选清洗方法，测量信用评分模型是变好还是变差。附带在浏览器内运行的 CSV 体检工具。'],
+            'qua-khop-bias-variance' => ['Quá khớp, độ chệch – phương sai và kiểm định chéo', 'Overfitting, bias–variance and cross-validation', '过拟合、偏差–方差与交叉验证', 'Khớp đường cong bậc 1 đến 15 vào dữ liệu nhiễu: sai số trên tập huấn luyện luôn giảm, sai số trên dữ liệu mới thì không. Dùng ridge và kiểm định chéo 5 lớp để chọn mô hình.', 'Fit polynomials of degree 1 to 15 to noisy data: training error always falls, error on new data does not. Use ridge and 5-fold cross-validation to choose.', '用 1 到 15 次多项式拟合带噪数据：训练误差一直下降，新数据上的误差却不然。用岭回归与 5 折交叉验证选模型。'],
+            'cham-diem-tin-dung-roc' => ['Chấm điểm tín dụng: logistic, ROC/AUC và ma trận chi phí', 'Credit scoring: logistic regression, ROC/AUC and the cost matrix', '信用评分：逻辑回归、ROC/AUC 与成本矩阵', 'Huấn luyện hồi quy logistic thật trên dữ liệu tín dụng, đọc tỷ số odds, vẽ ROC, tính AUC, thấy "nghịch lý độ chính xác" và chọn ngưỡng duyệt vay theo chi phí thật của ngân hàng.', 'Train a real logistic regression on credit data, read the odds ratios, draw the ROC curve, compute AUC, meet the accuracy paradox and set the approval cut-off by the bank’s real costs.', '在信用数据上训练真实的逻辑回归，解读优势比，绘制 ROC 曲线、计算 AUC，认识“准确率悖论”，并按银行真实成本设定审批阈值。'],
+            'cay-quyet-dinh-rung-ngau-nhien' => ['Cây quyết định, rừng ngẫu nhiên và giải thích mô hình', 'Decision trees, random forests and model explanation', '决策树、随机森林与模型解释', 'Trồng cây CART đọc được bằng mắt, xem cây sâu quá thì học vẹt; ghép trăm cây thành rừng ngẫu nhiên và đo biến nào quan trọng bằng phép hoán vị.', 'Grow a CART tree you can read, see a deep tree memorise; combine a hundred trees into a random forest and measure which variables matter by permutation.', '训练一棵肉眼可读的 CART 决策树，看树太深时如何死记硬背；把上百棵树组成随机森林，并用置换法衡量哪些变量重要。'],
+            'chuoi-thoi-gian-ro-ri' => ['Dự báo chuỗi thời gian và bẫy rò rỉ dữ liệu', 'Time-series forecasting and data leakage', '时间序列预测与数据泄漏陷阱', 'Dự báo VN-Index và Bitcoin ngày mai tăng hay giảm trên giá thật. So chia ngẫu nhiên với kiểm định trượt, cài thử một đặc trưng "nhìn trộm tương lai" và chạy chiến lược có phí giao dịch.', 'Forecast whether the VN-Index and Bitcoin rise tomorrow on real prices. Compare a random split with walk-forward testing, plant a feature that peeks into the future and run the strategy with trading costs.', '基于真实价格预测 VN 指数与比特币明天涨跌。比较随机划分与滚动前推检验，植入一个“偷看未来”的特征，并在计入交易费用后运行策略。'],
+            'rag-truy-hoi-chi-phi-token' => ['RAG: truy hồi tài liệu, chấm điểm và chi phí token', 'RAG: retrieval, evaluation and token cost', 'RAG：文档检索、评测与 token 成本', 'Dựng bộ máy truy hồi BM25 trên kho AI Skills của VNEconomics, chấm Recall@k và MRR với 12 câu hỏi có đáp án, rồi tính chi phí 1.000 câu hỏi theo bảng giá mô hình ngôn ngữ hôm nay.', 'Build a BM25 retriever over the VNEconomics AI Skills library, score Recall@k and MRR on 12 answered questions, then price 1,000 queries with today’s language-model rates.', '在 VNEconomics AI Skills 库上构建 BM25 检索器，用 12 道带答案的问题评测 Recall@k 与 MRR，再按今日大模型价格计算 1,000 次提问的成本。'],
+            'giam-sat-drift-mlops' => ['MLOps: giám sát trôi dạt (PSI) và tái huấn luyện', 'MLOps: drift monitoring (PSI) and retraining', 'MLOps：漂移监控（PSI）与再训练', 'Đo PSI trên dữ liệu thị trường thật theo từng quý, giả lập khách vay thay đổi sau lạm phát để xem AUC rơi, và so mô hình "huấn luyện một lần" với "tái huấn luyện định kỳ".', 'Measure PSI on real market data quarter by quarter, simulate borrowers changing after inflation to watch AUC fall, and compare a train-once model with periodic retraining.', '按季度在真实市场数据上测量 PSI，模拟通胀后借款人画像变化并观察 AUC 下滑，比较“只训练一次”与“定期再训练”。'],
         ];
+        $aiFaq = [
+            ['Phòng Thí nghiệm AI & Dữ liệu dùng dữ liệu gì?', 'What data does the AI & Data Lab use?', 'AI 与数据实验室使用哪些数据？', 'Bộ hồ sơ tín dụng thật UCI Statlog German Credit (1.000 hồ sơ, 30% nợ xấu, giấy phép CC BY 4.0); giá đóng cửa ngày thật của VN-Index (VPS) và Bitcoin (Yahoo Finance); bảng giá mô hình ngôn ngữ từ OpenRouter; kho AI Skills của VNEconomics làm tài liệu cho RAG. Khi chưa tải được, trang dùng dữ liệu tổng hợp và ghi rõ.', 'The real UCI Statlog German Credit data (1,000 files, 30% defaults, CC BY 4.0); real daily closes of the VN-Index (VPS) and Bitcoin (Yahoo Finance); language-model prices from OpenRouter; and the VNEconomics AI Skills library as the RAG corpus. If loading fails the page uses clearly labelled synthetic data.', '真实的 UCI Statlog 德国信用数据（1,000 份档案，30% 违约，CC BY 4.0 许可）；VN 指数（VPS）与比特币（Yahoo Finance）的真实日收盘价；来自 OpenRouter 的大模型价格；以及作为 RAG 语料的 VNEconomics AI Skills 库。加载失败时使用明确标注的合成数据。'],
+            ['Các mô hình có chạy thật không hay chỉ là công thức minh họa?', 'Do the models really run, or are they illustrative formulas?', '模型是真的在运行，还是示意公式？', 'Chạy thật ngay trên trình duyệt của bạn: hồi quy logistic giải bằng Newton–IRLS, cây CART chia theo Gini, rừng ngẫu nhiên bootstrap, BM25, PSI, kiểm định trượt. Mỗi lần đổi tham số là một lần huấn luyện lại; mọi con số trên trang đều tính từ dữ liệu.', 'They really run in your browser: logistic regression solved by Newton–IRLS, CART trees split on Gini, bootstrap random forests, BM25, PSI and walk-forward testing. Every parameter change retrains; every number on the page is computed from data.', '真实地在你的浏览器中运行：用 Newton–IRLS 求解的逻辑回归、按 Gini 分裂的 CART 树、自助法随机森林、BM25、PSI 与滚动前推检验。每次改参数都会重新训练，页面上每个数字都由数据计算得出。'],
+            ['Vì sao bỏ biến giới tính và quốc tịch trong dữ liệu tín dụng?', 'Why are sex and foreign-worker status removed from the credit data?', '为什么在信用数据中去掉性别与外籍劳工变量？', 'Bộ dữ liệu gốc có hai biến này, nhưng dùng chúng để xét duyệt vay là phân biệt đối xử và trái nguyên tắc AI có trách nhiệm. Lưu ý: bỏ biến chưa đủ bảo đảm công bằng vì các biến khác có thể "đại diện" cho chúng; cần kiểm tra kết quả theo nhóm.', 'The original data includes them, but using them to approve loans is discriminatory and against responsible-AI principles. Note that dropping a variable is not enough for fairness, since other variables can proxy for it; outcomes should be checked by group.', '原始数据包含这两个变量，但用它们审批贷款属于歧视，违背负责任 AI 原则。注意：删除变量不足以保证公平，其他变量可能成为其代理，应按群体检查结果。'],
+            ['Có thể dự báo giá chứng khoán hay Bitcoin để kiếm lời bằng mô hình ở bài 5 không?', 'Can the lesson 5 model forecast stocks or Bitcoin for profit?', '第 5 课的模型能预测股票或比特币来赚钱吗？', 'Không nên kỳ vọng. Bài 5 cho thấy độ chính xác thật thường chỉ quanh 50–55% và lợi thế nhỏ dễ bị phí giao dịch xóa sạch; kết quả rất cao gần như luôn do rò rỉ dữ liệu. Đây là công cụ học tập, không phải khuyến nghị đầu tư.', 'Do not expect to. Lesson 5 shows honest accuracy usually sits around 50–55% and small edges vanish after costs; very high scores almost always come from leakage. It is a learning tool, not investment advice.', '不要抱此期望。第 5 课表明真实准确率通常只有 50–55%，微小优势很容易被交易费用抹平；极高的分数几乎都来自数据泄漏。这是学习工具，不构成投资建议。'],
+            ['Tiến độ và CSV của tôi có bị gửi lên máy chủ không?', 'Are my progress and CSV sent to a server?', '我的进度与 CSV 会上传服务器吗？', 'Không. Tiến độ lưu trên trình duyệt; tệp CSV được đọc và phân tích ngay trên máy bạn. Chỉ khi bạn bấm hỏi Cố vấn AI, các con số tóm tắt mới được gửi tới nhà cung cấp AI bằng khóa cá nhân (BYOK) của bạn.', 'No. Progress stays in your browser and CSV files are read and analysed on your device. Only when you ask the AI advisor are summary numbers sent to your AI provider with your own key (BYOK).', '不会。进度保存在浏览器中，CSV 文件在你的设备上读取和分析。只有当你向 AI 顾问提问时，摘要数字才会用你自己的密钥（BYOK）发送给 AI 服务商。'],
+        ];
+        $aiBase = $baseUrl . $localePrefix . '/mo-phong/ai-data-lab/';
+        $modSlug = $segments[2] ?? '';
+        $courseName = $L('Phòng Thí nghiệm AI & Dữ liệu', 'AI & Data Lab', 'AI 与数据实验室');
+        $listHtml = '<ol>';
+        foreach ($aiModules as $slug => $t) {
+            $listHtml .= '<li><a href="' . $escA($aiBase . $slug . '/') . '">' . $escA($t[$li]) . '</a>: ' . $escA($t[$li + 3]) . '</li>';
+        }
+        $listHtml .= '</ol>';
+        if ($modSlug !== '' && isset($aiModules[$modSlug])) {
+            $t = $aiModules[$modSlug];
+            $idx = array_search($modSlug, array_keys($aiModules), true) + 1;
+            $title = $t[$li] . ': ' . $L('bài ' . $idx . ' Phòng Thí nghiệm AI & Dữ liệu | VNEconomics', 'lesson ' . $idx . ' AI & Data Lab | VNEconomics', '第 ' . $idx . ' 课 AI 与数据实验室 | VNEconomics');
+            $desc = $t[$li + 3] . ' ' . $L('Mô hình chạy thật trên trình duyệt với dữ liệu thật, miễn phí.', 'Real models running in your browser on real data, free.', '真实模型在浏览器中基于真实数据运行，免费。');
+            $bodyHtml = '<section><h1>' . $escA($t[$li]) . '</h1><p>' . $escA($desc) . '</p><h2>' . $escA($L('Các bài trong phòng thí nghiệm', 'Lessons in this lab', '实验室课程')) . '</h2>' . $listHtml
+                . '<p><a href="' . $escA($aiBase) . '">' . $escA('← ' . $courseName) . '</a></p></section>';
+            $schemas[] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'LearningResource',
+                'name' => $t[$li],
+                'description' => $desc,
+                'url' => $aiBase . $modSlug . '/',
+                'learningResourceType' => 'Interactive simulation',
+                'educationalLevel' => 'Intermediate',
+                'isAccessibleForFree' => true,
+                'isPartOf' => ['@type' => 'Course', 'name' => $courseName, 'url' => $aiBase],
+            ];
+        } else {
+            $title = $L('Phòng Thí nghiệm AI & Dữ liệu: học máy, chấm điểm tín dụng, RAG và MLOps trên dữ liệu thật | VNEconomics', 'AI & Data Lab: machine learning, credit scoring, RAG and MLOps on real data | VNEconomics', 'AI 与数据实验室：基于真实数据的机器学习、信用评分、RAG 与 MLOps | VNEconomics');
+            $desc = $L(
+                '7 bài thực hành khoa học dữ liệu với mô hình chạy thật trên trình duyệt: làm sạch 1.000 hồ sơ tín dụng UCI, quá khớp và kiểm định chéo, hồi quy logistic với ROC/AUC và ma trận chi phí, cây quyết định và rừng ngẫu nhiên, dự báo VN-Index và Bitcoin với bẫy rò rỉ dữ liệu, RAG với BM25 và chi phí token, giám sát trôi dạt PSI.',
+                '7 hands-on data-science lessons with real models running in your browser: clean 1,000 UCI credit files, overfitting and cross-validation, logistic regression with ROC/AUC and a cost matrix, decision trees and random forests, VN-Index and Bitcoin forecasting with the leakage trap, RAG with BM25 and token costs, and PSI drift monitoring.',
+                '7 个在浏览器中运行真实模型的数据科学实验：清洗 1,000 份 UCI 信用档案、过拟合与交叉验证、带 ROC/AUC 与成本矩阵的逻辑回归、决策树与随机森林、VN 指数与比特币预测及数据泄漏陷阱、BM25 检索与 token 成本的 RAG、PSI 漂移监控。'
+            );
+            $faqHtml = '';
+            $faqEntities = [];
+            foreach ($aiFaq as $f) {
+                $faqHtml .= '<h3>' . $escA($f[$li]) . '</h3><p>' . $escA($f[$li + 3]) . '</p>';
+                $faqEntities[] = ['@type' => 'Question', 'name' => $f[$li], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[$li + 3]]];
+            }
+            $bodyHtml = '<section><h1>' . $escA($courseName) . '</h1><p>' . $escA($desc) . '</p><h2>' . $escA($L('Lộ trình 7 bài', 'The 7-lesson path', '7 课学习路线')) . '</h2>' . $listHtml
+                . '<h2>' . $escA($L('Câu hỏi thường gặp', 'Frequently asked questions', '常见问题')) . '</h2>' . $faqHtml . '</section>';
+            $schemas[] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'Course',
+                'name' => $courseName,
+                'description' => $desc,
+                'url' => $aiBase,
+                'isAccessibleForFree' => true,
+                'provider' => ['@type' => 'Organization', 'name' => 'VNEconomics', 'url' => $baseUrl . '/'],
+            ];
+            $schemas[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faqEntities];
+        }
     }
     // 4g. Hội đồng Phản biện Khoa học, Tâm trắc học & Liêm chính Q1 (/mo-phong/hoi-dong-khoa-hoc/)
     elseif (count($segments) >= 2 && $segments[0] === 'mo-phong' && $segments[1] === 'hoi-dong-khoa-hoc') {

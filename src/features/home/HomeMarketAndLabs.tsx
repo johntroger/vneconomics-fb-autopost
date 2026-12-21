@@ -236,9 +236,9 @@ export const HomeInteractiveLabsBento: React.FC<{ isEn: boolean }> = ({ isEn }) 
             {
               to: '/mo-phong/ai-data-lab/',
               icon: BrainCircuit,
-              tag: 'MLOps · Agentic RAG',
-              title: 'AI 智能体与计量数据实验室',
-              desc: '识别时间序列前视泄漏、优化 ROC/AUC 利润阈值并落地 AI 技能包。',
+              tag: '真实模型 · 真实数据',
+              title: 'AI 与数据实验室',
+              desc: '在浏览器中训练逻辑回归、随机森林与 RAG：UCI 信用数据、VN 指数与比特币、PSI 漂移监控，共 7 课。',
             },
             {
               to: '/mo-phong/marketing-sim/',
@@ -281,9 +281,9 @@ export const HomeInteractiveLabsBento: React.FC<{ isEn: boolean }> = ({ isEn }) 
             {
               to: '/mo-phong/ai-data-lab/',
               icon: BrainCircuit,
-              tag: 'MLOps · Agentic RAG',
-              title: 'AI Agent & Econometric Data Lab',
-              desc: 'Detect look-ahead leakage, optimize ROC/AUC profit thresholds, and ground AI Skills.',
+              tag: 'Real models · real data',
+              title: 'AI & Data Lab',
+              desc: 'Train logistic regression, random forests and RAG in your browser on UCI credit data, VN-Index and Bitcoin, with PSI drift monitoring. 7 lessons.',
             },
             {
               to: '/mo-phong/marketing-sim/',
@@ -325,9 +325,9 @@ export const HomeInteractiveLabsBento: React.FC<{ isEn: boolean }> = ({ isEn }) 
             {
               to: '/mo-phong/ai-data-lab/',
               icon: BrainCircuit,
-              tag: 'Econometric ML · RAG',
-              title: 'Phòng Thí nghiệm AI & Dữ liệu lớn',
-              desc: 'Phát hiện rò rỉ dữ liệu chuỗi thời gian, tối ưu ngưỡng lợi nhuận ROC/AUC và huấn luyện AI Agent.',
+              tag: 'Mô hình thật · dữ liệu thật',
+              title: 'Phòng Thí nghiệm AI & Dữ liệu',
+              desc: 'Tự huấn luyện logistic, rừng ngẫu nhiên, RAG ngay trên trình duyệt với dữ liệu tín dụng UCI, VN-Index, Bitcoin và giám sát PSI. 7 bài.',
             },
             {
               to: '/mo-phong/marketing-sim/',
