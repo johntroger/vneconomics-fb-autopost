@@ -1,0 +1,350 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "kinh-te-viet-nam-ngay-2026-12-21",
+  "pillar_slug": "tin-kinh-te-viet-nam",
+  "published_at": "2026-12-21T08:24:00+07:00",
+  "reading_minutes": 4,
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-21",
+    "period_range": {
+      "from": "2026-12-21",
+      "to": "2026-12-21"
+    },
+    "focus_tags": [
+      "thuong-mai-fdi",
+      "vi-mo-gdp",
+      "lam-phat-gia-ca",
+      "chung-khoan-bds"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "Thương mại 2026, ước tính",
+          "en": "Estimated 2026 goods trade",
+          "zh": "2026年货物贸易额估算"
+        },
+        "value": "1.255T USD",
+        "change": {
+          "vi": "Tăng 34,9%",
+          "en": "Up 34.9%",
+          "zh": "同比增长34.9%"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "Brent lúc 07:38",
+          "en": "Brent at 07:38",
+          "zh": "07:38布伦特原油"
+        },
+        "value": "90.73 USD/bbl"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "tang-truong-cong-thuong-2026",
+      "type": "horizontal_bar",
+      "title": {
+        "vi": "Ước tính tăng trưởng năm 2026 so với 2025",
+        "en": "Estimated 2026 growth from 2025",
+        "zh": "2026年较2025年增幅估算"
+      },
+      "unit": {
+        "vi": "Phần trăm",
+        "en": "Percent",
+        "zh": "百分比"
+      },
+      "x_labels": {
+        "vi": [
+          "Xuất nhập khẩu hàng hóa",
+          "Sản xuất công nghiệp",
+          "Bán lẻ và dịch vụ tiêu dùng"
+        ],
+        "en": [
+          "Goods trade",
+          "Industrial production",
+          "Retail and consumer services"
+        ],
+        "zh": [
+          "货物贸易",
+          "工业生产",
+          "零售及消费服务"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Tăng trưởng",
+            "en": "Growth",
+            "zh": "同比增幅"
+          },
+          "values": [
+            34.9,
+            13.07,
+            14.3
+          ]
+        }
+      ],
+      "source": {
+        "vi": "Bộ Công Thương",
+        "en": "Ministry of Industry and Trade",
+        "zh": "越南工贸部"
+      },
+      "as_of": "2026-12-20"
+    }
+  ],
+  "title": {
+    "vi": "Kinh tế 21/12: Thương mại hàng hóa ước đạt 1.255 tỷ USD",
+    "en": "Vietnam, 21 December: Goods trade estimated at $1.255 trillion",
+    "zh": "越南12月21日经济晨报：货物贸易额预计达1.255万亿美元"
+  },
+  "excerpt": {
+    "vi": "Bộ Công Thương ước kim ngạch xuất nhập khẩu tăng 34,9% năm 2026. Cập nhật chứng khoán, vàng, USD, dầu quốc tế và giá nhiên liệu trong nước.",
+    "en": "Vietnam estimates goods trade grew 34.9% in 2026. The briefing also covers stocks, gold, the dollar, crude oil and domestic fuel.",
+    "zh": "越南工贸部预计2026年货物贸易增长34.9%。晨报同时更新股市、黄金、美元、国际原油和国内成品油价格。"
+  },
+  "tldr": {
+    "vi": "Bộ Công Thương ước kim ngạch xuất nhập khẩu tăng 34,9% năm 2026. Cập nhật chứng khoán, vàng, USD, dầu quốc tế và giá nhiên liệu trong nước.",
+    "en": "Vietnam estimates goods trade grew 34.9% in 2026. The briefing also covers stocks, gold, the dollar, crude oil and domestic fuel.",
+    "zh": "越南工贸部预计2026年货物贸易增长34.9%。晨报同时更新股市、黄金、美元、国际原油和国内成品油价格。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Kinh tế 21/12: Thương mại hàng hóa ước đạt 1.255 tỷ USD",
+      "en": "Vietnam, 21 December: Goods trade estimated at $1.255 trillion",
+      "zh": "越南12月21日经济晨报：货物贸易额预计达1.255万亿美元"
+    },
+    "description": {
+      "vi": "Bộ Công Thương ước kim ngạch xuất nhập khẩu tăng 34,9% năm 2026. Cập nhật chứng khoán, vàng, USD, dầu quốc tế và giá nhiên liệu trong nước.",
+      "en": "Vietnam estimates goods trade grew 34.9% in 2026. The briefing also covers stocks, gold, the dollar, crude oil and domestic fuel.",
+      "zh": "越南工贸部预计2026年货物贸易增长34.9%。晨报同时更新股市、黄金、美元、国际原油和国内成品油价格。"
+    }
+  },
+  "featured_image": {
+    "file": "kinh-te-viet-nam-ngay-2026-12-21-cover.png",
+    "alt": {
+      "vi": "Minh họa khái niệm đô thị, cầu và cảng hàng hóa cho bản tin kinh tế Việt Nam.",
+      "en": "Conceptual illustration of a city, bridge and cargo port for a Vietnam economy briefing.",
+      "zh": "越南经济简报的城市、桥梁与货运港口概念插图。"
+    },
+    "caption": {
+      "vi": "Minh họa đồ họa: VNEconomics; không mô tả một dự án thực tế và không chứa số liệu.",
+      "en": "Graphic illustration by VNEconomics; not a depiction of an actual project and contains no data.",
+      "zh": "VNEconomics绘制的概念插图，不代表实际项目，也不包含统计数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Giá vàng và tỷ giá được đọc theo chiều nào?",
+        "a": "Mua vào là doanh nghiệp hoặc ngân hàng mua từ khách hàng; bán ra là họ bán cho khách hàng. Một lượng vàng Việt Nam tương đương 37,5 gram."
+      }
+    ],
+    "en": [
+      {
+        "q": "Whose perspective do buying and selling quotes use?",
+        "a": "Buying means the dealer or bank buys from the customer; selling means it sells to the customer. One Vietnamese gold tael equals 37.5 grams."
+      }
+    ],
+    "zh": [
+      {
+        "q": "买入价和卖出价采用谁的视角？",
+        "a": "买入是商家或银行向客户买入；卖出是向客户出售。一越南两黄金等于37.5克。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "url": "https://moit.gov.vn/tin-tuc/nganh-cong-thuong-doi-moi-cong-tac-to-chuc-hoi-nghi-tong-ket-nam-2026.html",
+        "publisher": "Bộ Công Thương",
+        "title": "Ước tính ngành Công Thương",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/xuat-nhap-khau-viet-nam-cham-moc-1255-ty-usd-trong-nam-2026-post1155778.vnp",
+        "publisher": "VietnamPlus",
+        "title": "Xuất nhập khẩu năm 2026",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/hiep-dinh-art-viet-my-doanh-nghiep-viet-can-tang-gia-tri-noi-dia-trong-hang-xuat-khau-post1155822.vnp",
+        "publisher": "VietnamPlus",
+        "title": "Giá trị nội địa trong hàng xuất khẩu",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://acbs.com.vn/trung-tam-phan-tich/chi-tiet/chatty-stock-18-12-vn-index-giam-nhe-trong-tuan-khoi-ngoai-ban-rong-hon-1-500-ty-dong",
+        "publisher": "ACBS",
+        "title": "Tổng kết phiên 18/12",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://webgia.com/gia-vang/sjc/21-12-2026.html",
+        "publisher": "Webgia",
+        "title": "Giá SJC lúc 08:20",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "publisher": "Vietcombank",
+        "title": "Giá USD lúc 08:12",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://dantocphattrien.vietnamnet.vn/gia-xang-dau/the-gioi",
+        "publisher": "VietNamNet",
+        "title": "Dầu lúc 07:38",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://moit.gov.vn/tin-tuc/cong-thuong-cong-luan/mot-so-thong-tin-ve-viec-dieu-hanh-gia-xang-dau.html",
+        "publisher": "Bộ Công Thương",
+        "title": "Giá xăng dầu kỳ 17/12",
+        "accessed_at": "2026-12-21"
+      }
+    ],
+    "en": [
+      {
+        "url": "https://moit.gov.vn/tin-tuc/nganh-cong-thuong-doi-moi-cong-tac-to-chuc-hoi-nghi-tong-ket-nam-2026.html",
+        "publisher": "Ministry of Industry and Trade",
+        "title": "Industry and trade estimates",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/xuat-nhap-khau-viet-nam-cham-moc-1255-ty-usd-trong-nam-2026-post1155778.vnp",
+        "publisher": "VietnamPlus",
+        "title": "Goods trade in 2026",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/hiep-dinh-art-viet-my-doanh-nghiep-viet-can-tang-gia-tri-noi-dia-trong-hang-xuat-khau-post1155822.vnp",
+        "publisher": "VietnamPlus",
+        "title": "Domestic value added in exports",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://acbs.com.vn/trung-tam-phan-tich/chi-tiet/chatty-stock-18-12-vn-index-giam-nhe-trong-tuan-khoi-ngoai-ban-rong-hon-1-500-ty-dong",
+        "publisher": "ACBS",
+        "title": "18 December recap",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://webgia.com/gia-vang/sjc/21-12-2026.html",
+        "publisher": "Webgia",
+        "title": "SJC gold at 08:20",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "publisher": "Vietcombank",
+        "title": "Dollar quotes at 08:12",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://dantocphattrien.vietnamnet.vn/gia-xang-dau/the-gioi",
+        "publisher": "VietNamNet",
+        "title": "Crude prices at 07:38",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://moit.gov.vn/tin-tuc/cong-thuong-cong-luan/mot-so-thong-tin-ve-viec-dieu-hanh-gia-xang-dau.html",
+        "publisher": "Ministry of Industry and Trade",
+        "title": "Fuel price review on 17 December",
+        "accessed_at": "2026-12-21"
+      }
+    ],
+    "zh": [
+      {
+        "url": "https://moit.gov.vn/tin-tuc/nganh-cong-thuong-doi-moi-cong-tac-to-chuc-hoi-nghi-tong-ket-nam-2026.html",
+        "publisher": "越南工贸部",
+        "title": "工贸行业年度估算",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/xuat-nhap-khau-viet-nam-cham-moc-1255-ty-usd-trong-nam-2026-post1155778.vnp",
+        "publisher": "VietnamPlus",
+        "title": "2026年货物贸易",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/hiep-dinh-art-viet-my-doanh-nghiep-viet-can-tang-gia-tri-noi-dia-trong-hang-xuat-khau-post1155822.vnp",
+        "publisher": "VietnamPlus",
+        "title": "出口产品的国内附加值",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://acbs.com.vn/trung-tam-phan-tich/chi-tiet/chatty-stock-18-12-vn-index-giam-nhe-trong-tuan-khoi-ngoai-ban-rong-hon-1-500-ty-dong",
+        "publisher": "ACBS",
+        "title": "12月18日股市综述",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://webgia.com/gia-vang/sjc/21-12-2026.html",
+        "publisher": "Webgia",
+        "title": "08:20 SJC金价",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "publisher": "Vietcombank",
+        "title": "08:12美元牌价",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://dantocphattrien.vietnamnet.vn/gia-xang-dau/the-gioi",
+        "publisher": "VietNamNet",
+        "title": "07:38原油报价",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://moit.gov.vn/tin-tuc/cong-thuong-cong-luan/mot-so-thong-tin-ve-viec-dieu-hanh-gia-xang-dau.html",
+        "publisher": "越南工贸部",
+        "title": "12月17日成品油调价",
+        "accessed_at": "2026-12-21"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Ước tính 1.255 tỷ USD đo chỉ tiêu nào?",
+      "options": [
+        "Xuất khẩu hàng hóa",
+        "Tổng xuất khẩu và nhập khẩu hàng hóa",
+        "Vốn FDI thực hiện",
+        "Thặng dư thương mại"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tổng kim ngạch cộng giá trị hàng xuất khẩu và nhập khẩu.",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    },
+    "en": {
+      "prompt": "What does the $1.255 trillion estimate measure?",
+      "options": [
+        "Goods exports",
+        "Goods exports plus imports",
+        "Realised foreign direct investment",
+        "Trade surplus"
+      ],
+      "correctIndex": 1,
+      "explanation": "The total adds the value of goods exports and imports.",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    },
+    "zh": {
+      "prompt": "1.255万亿美元的估算衡量什么？",
+      "options": [
+        "货物出口额",
+        "货物进出口总额",
+        "实际使用外资",
+        "贸易顺差"
+      ],
+      "correctIndex": 1,
+      "explanation": "该总额为货物出口额与进口额之和。",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    }
+  }
+}

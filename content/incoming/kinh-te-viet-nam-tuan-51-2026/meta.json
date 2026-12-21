@@ -1,0 +1,505 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "kinh-te-viet-nam-tuan-51-2026",
+  "pillar_slug": "tin-kinh-te-viet-nam",
+  "published_at": "2026-12-21T08:24:00+07:00",
+  "reading_minutes": 7,
+  "news_meta": {
+    "cadence": "weekly",
+    "period_key": "2026-W51",
+    "period_range": {
+      "from": "2026-12-14",
+      "to": "2026-12-20"
+    },
+    "focus_tags": [
+      "thuong-mai-fdi",
+      "tai-khoa-dau-tu-cong",
+      "lam-phat-gia-ca",
+      "chung-khoan-bds"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "VN-Index cuối tuần",
+          "en": "VN-Index weekly close",
+          "zh": "VN指数周收盘"
+        },
+        "value": "1,643.33",
+        "change": {
+          "vi": "Giảm 1,01%",
+          "en": "Down 1.01%",
+          "zh": "周跌1.01%"
+        },
+        "trend": "down"
+      },
+      {
+        "label": {
+          "vi": "Hai khoản vay IBRD",
+          "en": "Two IBRD loans",
+          "zh": "两笔IBRD贷款"
+        },
+        "value": "511.22M USD"
+      },
+      {
+        "label": {
+          "vi": "Trần diesel 0.05S",
+          "en": "0.05S diesel ceiling",
+          "zh": "0.05S柴油零售限价"
+        },
+        "value": "22,188 VND/L"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "vnindex-14-18-12",
+      "type": "line",
+      "title": {
+        "vi": "VN-Index tuần 51 và phiên chốt tuần trước",
+        "en": "VN-Index in week 51 and the preceding Friday close",
+        "zh": "第51周VN指数及前一周五收盘"
+      },
+      "unit": {
+        "vi": "Điểm",
+        "en": "Points",
+        "zh": "指数点位"
+      },
+      "x_labels": {
+        "vi": [
+          "11/12",
+          "14/12",
+          "15/12",
+          "16/12",
+          "17/12",
+          "18/12"
+        ],
+        "en": [
+          "11 Dec",
+          "14 Dec",
+          "15 Dec",
+          "16 Dec",
+          "17 Dec",
+          "18 Dec"
+        ],
+        "zh": [
+          "12月11日",
+          "12月14日",
+          "12月15日",
+          "12月16日",
+          "12月17日",
+          "12月18日"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Đóng cửa",
+            "en": "Closing level",
+            "zh": "收盘点位"
+          },
+          "values": [
+            1660.1,
+            1662.02,
+            1659.18,
+            1657.6,
+            1648.63,
+            1643.33
+          ]
+        }
+      ],
+      "source": {
+        "vi": "VNSignal, đối chiếu phiên 18/12 với ACBS",
+        "en": "VNSignal, 18 December checked against ACBS",
+        "zh": "VNSignal数据，12月18日与ACBS核对"
+      },
+      "as_of": "2026-12-18"
+    },
+    {
+      "id": "gia-tran-nhien-lieu-w51",
+      "type": "grouped_bar",
+      "title": {
+        "vi": "Giá trần nhiên liệu trước và sau kỳ điều hành 17/12",
+        "en": "Fuel ceilings before and after the 17 December review",
+        "zh": "12月17日调价前后的成品油零售限价"
+      },
+      "unit": {
+        "vi": "Đồng/lít",
+        "en": "VND per litre",
+        "zh": "越南盾每升"
+      },
+      "x_labels": {
+        "vi": [
+          "E5 RON92",
+          "E10 RON95-III",
+          "Diesel 0.05S"
+        ],
+        "en": [
+          "E5 RON92",
+          "E10 RON95-III",
+          "0.05S diesel"
+        ],
+        "zh": [
+          "E5 RON92汽油",
+          "E10 RON95-III汽油",
+          "0.05S柴油"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Trước kỳ 17/12",
+            "en": "Before the review",
+            "zh": "调价前限价"
+          },
+          "values": [
+            17928,
+            18733,
+            23805
+          ]
+        },
+        {
+          "name": {
+            "vi": "Từ 15 giờ ngày 17/12",
+            "en": "From 15:00 on 17 Dec",
+            "zh": "12月17日15时起"
+          },
+          "values": [
+            17342,
+            18044,
+            22188
+          ]
+        }
+      ],
+      "source": {
+        "vi": "Bộ Công Thương",
+        "en": "Ministry of Industry and Trade",
+        "zh": "越南工贸部"
+      },
+      "as_of": "2026-12-17"
+    }
+  ],
+  "title": {
+    "vi": "Kinh tế tuần 51: Thương mại đổi nhịp, VN-Index giảm 1,01%",
+    "en": "Vietnam week 51: Trade milestones and a 1.01% index fall",
+    "zh": "越南第51周经济周报：贸易新进展与VN指数下跌1.01%"
+  },
+  "excerpt": {
+    "vi": "Tuần 14–20/12 có tuyên bố chung Việt–Mỹ, hạn ngạch thép EU tăng, hai khoản vay hạ tầng và giá trần diesel giảm 1.617 đồng/lít.",
+    "en": "The 14–20 December roundup covers the Vietnam-US statement, EU steel quotas, two infrastructure loans and a VND 1,617 per litre diesel cap cut.",
+    "zh": "12月14日至20日，越美签署联合声明，欧盟提高越南钢材配额，两项基建贷款协议交换，柴油限价每升下调1,617越南盾。"
+  },
+  "tldr": {
+    "vi": "Tuần 14–20/12 có tuyên bố chung Việt–Mỹ, hạn ngạch thép EU tăng, hai khoản vay hạ tầng và giá trần diesel giảm 1.617 đồng/lít.",
+    "en": "The 14–20 December roundup covers the Vietnam-US statement, EU steel quotas, two infrastructure loans and a VND 1,617 per litre diesel cap cut.",
+    "zh": "12月14日至20日，越美签署联合声明，欧盟提高越南钢材配额，两项基建贷款协议交换，柴油限价每升下调1,617越南盾。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Kinh tế tuần 51: Thương mại đổi nhịp, VN-Index giảm 1,01%",
+      "en": "Vietnam week 51: Trade milestones and a 1.01% index fall",
+      "zh": "越南第51周经济周报：贸易新进展与VN指数下跌1.01%"
+    },
+    "description": {
+      "vi": "Tuần 14–20/12 có tuyên bố chung Việt–Mỹ, hạn ngạch thép EU tăng, hai khoản vay hạ tầng và giá trần diesel giảm 1.617 đồng/lít.",
+      "en": "The 14–20 December roundup covers the Vietnam-US statement, EU steel quotas, two infrastructure loans and a VND 1,617 per litre diesel cap cut.",
+      "zh": "12月14日至20日，越美签署联合声明，欧盟提高越南钢材配额，两项基建贷款协议交换，柴油限价每升下调1,617越南盾。"
+    }
+  },
+  "featured_image": {
+    "file": "kinh-te-viet-nam-tuan-51-2026-cover.png",
+    "alt": {
+      "vi": "Minh họa khái niệm đô thị, cầu và cảng hàng hóa cho bản tin kinh tế Việt Nam.",
+      "en": "Conceptual illustration of a city, bridge and cargo port for a Vietnam economy briefing.",
+      "zh": "越南经济简报的城市、桥梁与货运港口概念插图。"
+    },
+    "caption": {
+      "vi": "Minh họa đồ họa: VNEconomics; không mô tả một dự án thực tế và không chứa số liệu.",
+      "en": "Graphic illustration by VNEconomics; not a depiction of an actual project and contains no data.",
+      "zh": "VNEconomics绘制的概念插图，不代表实际项目，也不包含统计数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Giá vàng và tỷ giá được đọc theo chiều nào?",
+        "a": "Mua vào là doanh nghiệp hoặc ngân hàng mua từ khách hàng; bán ra là họ bán cho khách hàng. Một lượng vàng Việt Nam tương đương 37,5 gram."
+      }
+    ],
+    "en": [
+      {
+        "q": "Whose perspective do buying and selling quotes use?",
+        "a": "Buying means the dealer or bank buys from the customer; selling means it sells to the customer. One Vietnamese gold tael equals 37.5 grams."
+      }
+    ],
+    "zh": [
+      {
+        "q": "买入价和卖出价采用谁的视角？",
+        "a": "买入是商家或银行向客户买入；卖出是向客户出售。一越南两黄金等于37.5克。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "url": "https://moit.gov.vn/tin-tuc/viet-nam-hoa-ky-ky-tuyen-bo-chung-ket-thuc-dam-phan-noi-dung-hiep-dinh-thuong-mai-doi-ung-cong-bang-va-can-bang-viet-nam.html",
+        "publisher": "Bộ Công Thương",
+        "title": "Tuyên bố chung Việt Nam và Hoa Kỳ",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://moit.gov.vn/tin-tuc/nganh-cong-thuong-doi-moi-cong-tac-to-chuc-hoi-nghi-tong-ket-nam-2026.html",
+        "publisher": "Bộ Công Thương",
+        "title": "Ước tính ngành Công Thương",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/eu-tang-1155-han-ngach-rieng-cho-thep-viet-nam-post1155499.vnp",
+        "publisher": "VietnamPlus",
+        "title": "Hạn ngạch thép EU",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://baochinhphu.vn/wb-ho-tro-tin-dung-cho-2-du-an-ha-tang-lon-tai-viet-nam-102261216205443761.htm",
+        "publisher": "Cổng Thông tin điện tử Chính phủ",
+        "title": "Hai hiệp định vay hạ tầng",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://vnsignal.vn/chi-so/vnindex/lich-su-gia",
+        "publisher": "VNSignal",
+        "title": "Lịch sử VN-Index",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://acbs.com.vn/trung-tam-phan-tich/chi-tiet/chatty-stock-18-12-vn-index-giam-nhe-trong-tuan-khoi-ngoai-ban-rong-hon-1-500-ty-dong",
+        "publisher": "ACBS",
+        "title": "Tổng kết phiên 18/12",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://moit.gov.vn/tin-tuc/cong-thuong-cong-luan/mot-so-thong-tin-ve-viec-dieu-hanh-gia-xang-dau.html",
+        "publisher": "Bộ Công Thương",
+        "title": "Giá xăng dầu kỳ 17/12",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://www.thestar.com.my/news/world/2026/12/19/crude-futures-settle-mixed",
+        "publisher": "Xinhua / The Star",
+        "title": "Giá kết toán dầu thô 18/12",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://webgia.com/gia-vang/sjc/20-12-2026.html",
+        "publisher": "Webgia",
+        "title": "Giá vàng SJC lúc 09:15",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "publisher": "Vietcombank",
+        "title": "Tỷ giá USD lúc 09:05",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/cuc-hai-quan-yeu-cau-doanh-nghiep-lam-sach-du-lieu-tai-khoan-truoc-3112-post1155604.vnp",
+        "publisher": "VietnamPlus",
+        "title": "Hải quan nhắc hạn cập nhật tài khoản",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/mb-huy-dong-thanh-cong-1875-ty-usd-von-tu-thi-truong-quoc-te-post1155556.vnp",
+        "publisher": "VietnamPlus",
+        "title": "MB công bố kết quả huy động vốn quốc tế",
+        "accessed_at": "2026-12-21"
+      }
+    ],
+    "en": [
+      {
+        "url": "https://moit.gov.vn/tin-tuc/viet-nam-hoa-ky-ky-tuyen-bo-chung-ket-thuc-dam-phan-noi-dung-hiep-dinh-thuong-mai-doi-ung-cong-bang-va-can-bang-viet-nam.html",
+        "publisher": "Ministry of Industry and Trade",
+        "title": "Vietnam and US joint statement",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://moit.gov.vn/tin-tuc/nganh-cong-thuong-doi-moi-cong-tac-to-chuc-hoi-nghi-tong-ket-nam-2026.html",
+        "publisher": "Ministry of Industry and Trade",
+        "title": "Industry and trade estimates",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/eu-tang-1155-han-ngach-rieng-cho-thep-viet-nam-post1155499.vnp",
+        "publisher": "VietnamPlus",
+        "title": "EU steel quotas",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://baochinhphu.vn/wb-ho-tro-tin-dung-cho-2-du-an-ha-tang-lon-tai-viet-nam-102261216205443761.htm",
+        "publisher": "Vietnam Government Portal",
+        "title": "Two infrastructure loan agreements",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://vnsignal.vn/chi-so/vnindex/lich-su-gia",
+        "publisher": "VNSignal",
+        "title": "VN-Index history",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://acbs.com.vn/trung-tam-phan-tich/chi-tiet/chatty-stock-18-12-vn-index-giam-nhe-trong-tuan-khoi-ngoai-ban-rong-hon-1-500-ty-dong",
+        "publisher": "ACBS",
+        "title": "18 December recap",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://moit.gov.vn/tin-tuc/cong-thuong-cong-luan/mot-so-thong-tin-ve-viec-dieu-hanh-gia-xang-dau.html",
+        "publisher": "Ministry of Industry and Trade",
+        "title": "Fuel price review on 17 December",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://www.thestar.com.my/news/world/2026/12/19/crude-futures-settle-mixed",
+        "publisher": "Xinhua / The Star",
+        "title": "Crude futures settlements on 18 December",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://webgia.com/gia-vang/sjc/20-12-2026.html",
+        "publisher": "Webgia",
+        "title": "SJC gold at 09:15",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "publisher": "Vietcombank",
+        "title": "USD quotes at 09:05",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/cuc-hai-quan-yeu-cau-doanh-nghiep-lam-sach-du-lieu-tai-khoan-truoc-3112-post1155604.vnp",
+        "publisher": "VietnamPlus",
+        "title": "Customs reminds firms of account deadline",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/mb-huy-dong-thanh-cong-1875-ty-usd-von-tu-thi-truong-quoc-te-post1155556.vnp",
+        "publisher": "VietnamPlus",
+        "title": "MB international funding results",
+        "accessed_at": "2026-12-21"
+      }
+    ],
+    "zh": [
+      {
+        "url": "https://moit.gov.vn/tin-tuc/viet-nam-hoa-ky-ky-tuyen-bo-chung-ket-thuc-dam-phan-noi-dung-hiep-dinh-thuong-mai-doi-ung-cong-bang-va-can-bang-viet-nam.html",
+        "publisher": "越南工贸部",
+        "title": "越美联合声明",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://moit.gov.vn/tin-tuc/nganh-cong-thuong-doi-moi-cong-tac-to-chuc-hoi-nghi-tong-ket-nam-2026.html",
+        "publisher": "越南工贸部",
+        "title": "工贸行业年度估算",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/eu-tang-1155-han-ngach-rieng-cho-thep-viet-nam-post1155499.vnp",
+        "publisher": "VietnamPlus",
+        "title": "欧盟钢材配额",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://baochinhphu.vn/wb-ho-tro-tin-dung-cho-2-du-an-ha-tang-lon-tai-viet-nam-102261216205443761.htm",
+        "publisher": "越南政府门户网",
+        "title": "两份基础设施贷款协议",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://vnsignal.vn/chi-so/vnindex/lich-su-gia",
+        "publisher": "VNSignal",
+        "title": "越南股指历史数据",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://acbs.com.vn/trung-tam-phan-tich/chi-tiet/chatty-stock-18-12-vn-index-giam-nhe-trong-tuan-khoi-ngoai-ban-rong-hon-1-500-ty-dong",
+        "publisher": "ACBS",
+        "title": "12月18日股市综述",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://moit.gov.vn/tin-tuc/cong-thuong-cong-luan/mot-so-thong-tin-ve-viec-dieu-hanh-gia-xang-dau.html",
+        "publisher": "越南工贸部",
+        "title": "12月17日成品油调价",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://www.thestar.com.my/news/world/2026/12/19/crude-futures-settle-mixed",
+        "publisher": "Xinhua / The Star",
+        "title": "12月18日原油期货结算价",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://webgia.com/gia-vang/sjc/20-12-2026.html",
+        "publisher": "Webgia",
+        "title": "09:15金条报价",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "publisher": "Vietcombank",
+        "title": "09:05美元报价",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/cuc-hai-quan-yeu-cau-doanh-nghiep-lam-sach-du-lieu-tai-khoan-truoc-3112-post1155604.vnp",
+        "publisher": "VietnamPlus",
+        "title": "海关提醒企业更新账户资料",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/mb-huy-dong-thanh-cong-1875-ty-usd-von-tu-thi-truong-quoc-te-post1155556.vnp",
+        "publisher": "VietnamPlus",
+        "title": "MB银行国际融资结果",
+        "accessed_at": "2026-12-21"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Văn kiện Việt Nam và Hoa Kỳ ký trong tuần 51 ghi nhận điều gì?",
+      "options": [
+        "Hiệp định ART đã có hiệu lực",
+        "Chấm dứt thương mại song phương",
+        "Kết thúc đàm phán nội dung ART",
+        "Hạn ngạch thép của EU"
+      ],
+      "correctIndex": 2,
+      "explanation": "Hai nước ký tuyên bố chung về việc kết thúc đàm phán nội dung hiệp định.",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    },
+    "en": {
+      "prompt": "What did the document signed by Vietnam and the US in week 51 record?",
+      "options": [
+        "ART entered into force",
+        "An end to bilateral trade",
+        "Conclusion of ART negotiations",
+        "The EU steel quota"
+      ],
+      "correctIndex": 2,
+      "explanation": "The two countries signed a joint statement marking the conclusion of negotiations.",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    },
+    "zh": {
+      "prompt": "越美在第51周签署的文件确认了什么？",
+      "options": [
+        "ART已经生效",
+        "双边贸易终止",
+        "ART文本谈判结束",
+        "欧盟钢材配额"
+      ],
+      "correctIndex": 2,
+      "explanation": "两国签署联合声明，确认协定文本谈判结束。",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    }
+  }
+}
