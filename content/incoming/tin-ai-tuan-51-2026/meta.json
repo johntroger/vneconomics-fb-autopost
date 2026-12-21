@@ -1,0 +1,488 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-ai-tuan-51-2026",
+  "pillar_slug": "tin-tri-tue-nhan-tao",
+  "published_at": "2026-12-21T08:26:00+07:00",
+  "reading_minutes": 7,
+  "news_meta": {
+    "cadence": "weekly",
+    "period_key": "2026-W51",
+    "period_range": {
+      "from": "2026-12-14",
+      "to": "2026-12-20"
+    },
+    "focus_tags": [
+      "ai-agent-tu-dong-hoa",
+      "mo-hinh-nen-tang",
+      "ai-ma-nguon-mo-nghien-cuu",
+      "phap-ly-an-toan-ai"
+    ],
+    "kpi_strip": [
+      {
+        "value": "40",
+        "label": {
+          "vi": "Điểm Flash trên Artificial Analysis",
+          "en": "Flash score on Artificial Analysis",
+          "zh": "Flash综合评测得分"
+        },
+        "trend": "neutral"
+      },
+      {
+        "value": "36",
+        "label": {
+          "vi": "Điểm Nano trên Artificial Analysis",
+          "en": "Nano score on Artificial Analysis",
+          "zh": "Nano综合评测得分"
+        },
+        "trend": "neutral"
+      },
+      {
+        "value": "86.8%",
+        "label": {
+          "vi": "Điểm Helium trên GraphWalks",
+          "en": "Helium score on GraphWalks",
+          "zh": "Helium长上下文测试得分"
+        },
+        "trend": "neutral"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "gia-api-mistral-5",
+      "type": "grouped_bar",
+      "title": {
+        "vi": "Giá API của Mistral 5 Nano và Flash",
+        "en": "Mistral 5 Nano and Flash API pricing",
+        "zh": "Mistral 5 Nano与Flash的API单价"
+      },
+      "subtitle": {
+        "vi": "Đơn giá ở giai đoạn xem trước, công bố ngày 17/12/2026",
+        "en": "Preview prices announced December 17, 2026",
+        "zh": "2026年12月17日公布的预览期单价"
+      },
+      "unit": {
+        "vi": "USD mỗi triệu token",
+        "en": "USD per million tokens",
+        "zh": "美元每百万词元"
+      },
+      "source": {
+        "vi": "Mistral AI, công bố Mistral 5 ngày 17/12/2026",
+        "en": "Mistral AI, Mistral 5 announcement, December 17, 2026",
+        "zh": "Mistral AI于2026年12月17日发布的Mistral 5公告"
+      },
+      "as_of": "2026-12-17",
+      "x_labels": {
+        "vi": [
+          "Đầu vào mới",
+          "Đầu vào lưu đệm",
+          "Đầu ra"
+        ],
+        "en": [
+          "Standard input",
+          "Cached input",
+          "Output"
+        ],
+        "zh": [
+          "标准输入",
+          "缓存输入",
+          "输出词元"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Mistral 5 Nano",
+            "en": "Mistral 5 Nano",
+            "zh": "Nano模型"
+          },
+          "values": [
+            0.105,
+            0.0125,
+            0.3
+          ]
+        },
+        {
+          "name": {
+            "vi": "Mistral 5 Flash",
+            "en": "Mistral 5 Flash",
+            "zh": "Flash模型"
+          },
+          "values": [
+            0.21,
+            0.025,
+            0.6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "helium-graphwalks",
+      "type": "bar",
+      "title": {
+        "vi": "Điểm GraphWalks của Gemini Hydrogen và Helium",
+        "en": "Gemini Hydrogen and Helium scores on GraphWalks",
+        "zh": "Gemini Hydrogen与Helium的GraphWalks得分"
+      },
+      "subtitle": {
+        "vi": "Đánh giá do Google công bố, với ngữ cảnh từ 256.000 đến một triệu token",
+        "en": "Google-reported evaluation with contexts from 256,000 to one million tokens",
+        "zh": "谷歌公布的评测，上下文长度为25.6万至100万个词元"
+      },
+      "unit": {
+        "vi": "Điểm (%)",
+        "en": "Score (%)",
+        "zh": "得分百分比"
+      },
+      "source": {
+        "vi": "Google, giới thiệu Gemini Helium ngày 18/12/2026",
+        "en": "Google, Introducing Gemini Helium, December 18, 2026",
+        "zh": "谷歌，2026年12月18日Gemini Helium发布公告"
+      },
+      "as_of": "2026-12-18",
+      "x_labels": {
+        "vi": [
+          "Gemini Hydrogen",
+          "Gemini Helium"
+        ],
+        "en": [
+          "Gemini Hydrogen",
+          "Gemini Helium"
+        ],
+        "zh": [
+          "Hydrogen模型",
+          "Helium模型"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Điểm GraphWalks",
+            "en": "GraphWalks score",
+            "zh": "GraphWalks测试得分"
+          },
+          "values": [
+            58.5,
+            86.8
+          ]
+        }
+      ]
+    }
+  ],
+  "title": {
+    "vi": "Bản tin AI tuần 51: Mistral mở bản xem trước, Google ra mắt Gemini Helium",
+    "en": "AI Week 51: Mistral Previews New Models and Google Launches Gemini Helium",
+    "zh": "第51周AI周报：Mistral开放模型预览，谷歌推出Gemini Helium"
+  },
+  "excerpt": {
+    "vi": "Tuần 14–20/12, Mistral công bố Nano và Flash, Google ra mắt Gemini Helium, Databricks huy động 4 tỷ USD và Anthropic giới hạn nghiên cứu AI.",
+    "en": "December 14–20: Mistral previews Nano and Flash, Google releases Helium, Databricks raises $4 billion and Anthropic limits AI research.",
+    "zh": "12月14日至20日，Mistral发布模型预览，谷歌推出Helium，Databricks融资40亿美元，Anthropic限制部分研究。"
+  },
+  "tldr": {
+    "vi": "Mistral công bố giá API của hai mô hình trọng số công khai. Google công bố kết quả GraphWalks của Helium; Databricks huy động 4 tỷ USD.",
+    "en": "Mistral announced API prices for two open-weight models. Google reported Helium GraphWalks results; Databricks raised $4 billion.",
+    "zh": "Mistral公布两款开放权重模型的API价格，谷歌公布Helium测试结果，Databricks融资40亿美元。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Bản tin AI tuần 51/2026: Mistral, Gemini và tác nhân AI",
+      "en": "AI Week 51, 2026: Mistral, Gemini and AI Agents",
+      "zh": "2026年第51周AI周报：Mistral、Gemini与智能体"
+    },
+    "description": {
+      "vi": "Tuần 14–20/12, Mistral công bố Nano và Flash, Google ra mắt Gemini Helium, Databricks huy động 4 tỷ USD và Anthropic giới hạn nghiên cứu AI.",
+      "en": "December 14–20: Mistral previews Nano and Flash, Google releases Helium, Databricks raises $4 billion and Anthropic limits AI research.",
+      "zh": "12月14日至20日，Mistral发布模型预览，谷歌推出Helium，Databricks融资40亿美元，Anthropic限制部分研究。"
+    }
+  },
+  "featured_image": {
+    "file": "tin-ai-tuan-51-2026-cac-mo-hinh-ai.webp",
+    "alt": {
+      "vi": "Hai bộ xử lý với các cụm điểm sáng nối nhau trên nền xanh đậm.",
+      "en": "Two processors with clusters of illuminated nodes on a dark blue background.",
+      "zh": "深蓝背景上，两枚处理器由发光节点相连。"
+    },
+    "caption": {
+      "vi": "VNEconomics minh họa hai mô hình AI.",
+      "en": "VNEconomics illustration of two AI models.",
+      "zh": "VNEconomics绘制的两款人工智能模型示意图。"
+    }
+  },
+  "images": [],
+  "quiz": {
+    "vi": {
+      "prompt": "Theo bảng giá xem trước, mỗi triệu token đầu ra của Nano có giá bao nhiêu?",
+      "options": [
+        "0,105 USD",
+        "0,30 USD",
+        "0,60 USD",
+        "0,025 USD"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mistral công bố giá 0,30 USD cho Nano và 0,60 USD cho Flash mỗi triệu token đầu ra.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "At preview prices, what does Nano charge per million output tokens?",
+      "options": [
+        "$0.105 per million",
+        "$0.30 per million",
+        "$0.60 per million",
+        "$0.025 per million"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mistral lists output at $0.30 per million tokens for Nano and $0.60 for Flash.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "预览期间，Nano每百万输出词元收费多少？",
+      "options": [
+        "0.105美元",
+        "0.30美元",
+        "0.60美元",
+        "0.025美元"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mistral公布的每百万输出词元价格为Nano 0.30美元、Flash 0.60美元。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  },
+  "citations": {
+    "vi": [
+      {
+        "publisher": "Mistral AI",
+        "url": "https://mistral.ai/news/mistral-5/",
+        "title": "Mistral 5 Nano và Flash",
+        "published_at": "2026-12-17",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "publisher": "Artificial Analysis",
+        "url": "https://artificialanalysis.ai/models/comparisons/mistral-5-0-flash-vs-mistral-5-0-nano",
+        "title": "So sánh Nano và Flash",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "publisher": "Google",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+        "title": "Google giới thiệu Gemini Helium",
+        "published_at": "2026-12-18",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "publisher": "GitHub",
+        "url": "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/",
+        "title": "Chi phí và năng lượng của Copilot Fusion",
+        "published_at": "2026-12-15",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "publisher": "LangChain",
+        "url": "https://www.langchain.com/blog/patterns-for-building-persistent-agents",
+        "title": "Các cách xây dựng tác nhân duy trì hoạt động",
+        "published_at": "2026-12-19",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "publisher": "OpenAI",
+        "url": "https://openai.com/index/human-oversight-of-ai-research/",
+        "title": "Giám sát quyết định nghiên cứu của tác nhân",
+        "published_at": "2026-12-18",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "publisher": "Databricks",
+        "url": "https://www.databricks.com/company/newsroom/press-releases/databricks-surpasses-8-billion-revenue-run-rate-growing-70-year",
+        "title": "Databricks huy động 4 tỷ USD",
+        "published_at": "2026-12-16",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "publisher": "Anthropic",
+        "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+        "title": "Anthropic giới hạn nghiên cứu AI",
+        "published_at": "2026-12-18",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "publisher": "Axios",
+        "url": "https://www.axios.com/2026/12/20/anthropic-claude-research-nvidia-musk-ai",
+        "title": "Phản ứng với hạn chế nghiên cứu Claude",
+        "published_at": "2026-12-20",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "publisher": "Google",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+        "title": "Gemini Live Duplex 1",
+        "published_at": "2026-12-16",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "publisher": "OpenAI",
+        "url": "https://community.openai.com/t/introducing-gpt-live-1-2-with-full-duplex-video/1439661",
+        "title": "OpenAI giới thiệu GPT-Live-1.2",
+        "published_at": "2026-12-18",
+        "accessed_at": "2026-12-21"
+      }
+    ],
+    "en": [
+      {
+        "publisher": "Mistral AI",
+        "url": "https://mistral.ai/news/mistral-5/",
+        "title": "Mistral 5 Nano and Flash",
+        "published_at": "2026-12-17",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "publisher": "Artificial Analysis",
+        "url": "https://artificialanalysis.ai/models/comparisons/mistral-5-0-flash-vs-mistral-5-0-nano",
+        "title": "Nano and Flash comparison",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "publisher": "Google",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+        "title": "Introducing Gemini Helium",
+        "published_at": "2026-12-18",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "publisher": "GitHub",
+        "url": "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/",
+        "title": "Copilot Fusion cost and energy",
+        "published_at": "2026-12-15",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "publisher": "LangChain",
+        "url": "https://www.langchain.com/blog/patterns-for-building-persistent-agents",
+        "title": "Patterns for building persistent agents",
+        "published_at": "2026-12-19",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "publisher": "OpenAI",
+        "url": "https://openai.com/index/human-oversight-of-ai-research/",
+        "title": "Measuring human oversight of agent-mediated AI research",
+        "published_at": "2026-12-18",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "publisher": "Databricks",
+        "url": "https://www.databricks.com/company/newsroom/press-releases/databricks-surpasses-8-billion-revenue-run-rate-growing-70-year",
+        "title": "Databricks announces $4 billion funding",
+        "published_at": "2026-12-16",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "publisher": "Anthropic",
+        "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+        "title": "Expanding safeguards on AI research",
+        "published_at": "2026-12-18",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "publisher": "Axios",
+        "url": "https://www.axios.com/2026/12/20/anthropic-claude-research-nvidia-musk-ai",
+        "title": "Response to Claude research limits",
+        "published_at": "2026-12-20",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "publisher": "Google",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+        "title": "Gemini Live Duplex 1",
+        "published_at": "2026-12-16",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "publisher": "OpenAI",
+        "url": "https://community.openai.com/t/introducing-gpt-live-1-2-with-full-duplex-video/1439661",
+        "title": "Introducing GPT-Live-1.2",
+        "published_at": "2026-12-18",
+        "accessed_at": "2026-12-21"
+      }
+    ],
+    "zh": [
+      {
+        "publisher": "Mistral AI",
+        "url": "https://mistral.ai/news/mistral-5/",
+        "title": "Mistral 5 Nano与Flash",
+        "published_at": "2026-12-17",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "publisher": "Artificial Analysis",
+        "url": "https://artificialanalysis.ai/models/comparisons/mistral-5-0-flash-vs-mistral-5-0-nano",
+        "title": "Nano与Flash模型对比",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "publisher": "Google",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+        "title": "谷歌发布Gemini Helium",
+        "published_at": "2026-12-18",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "publisher": "GitHub",
+        "url": "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/",
+        "title": "Copilot Fusion成本与能耗",
+        "published_at": "2026-12-15",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "publisher": "LangChain",
+        "url": "https://www.langchain.com/blog/patterns-for-building-persistent-agents",
+        "title": "持续运行智能体的构建方式",
+        "published_at": "2026-12-19",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "publisher": "OpenAI",
+        "url": "https://openai.com/index/human-oversight-of-ai-research/",
+        "title": "衡量人类对智能体研究的监督",
+        "published_at": "2026-12-18",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "publisher": "Databricks",
+        "url": "https://www.databricks.com/company/newsroom/press-releases/databricks-surpasses-8-billion-revenue-run-rate-growing-70-year",
+        "title": "Databricks宣布融资40亿美元",
+        "published_at": "2026-12-16",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "publisher": "Anthropic",
+        "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+        "title": "Anthropic扩大人工智能研究保护措施",
+        "published_at": "2026-12-18",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "publisher": "Axios",
+        "url": "https://www.axios.com/2026/12/20/anthropic-claude-research-nvidia-musk-ai",
+        "title": "各界回应Claude研究限制",
+        "published_at": "2026-12-20",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "publisher": "Google",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+        "title": "Gemini Live Duplex 1模型发布",
+        "published_at": "2026-12-16",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "publisher": "OpenAI",
+        "url": "https://community.openai.com/t/introducing-gpt-live-1-2-with-full-duplex-video/1439661",
+        "title": "OpenAI介绍GPT-Live-1.2",
+        "published_at": "2026-12-18",
+        "accessed_at": "2026-12-21"
+      }
+    ]
+  }
+}

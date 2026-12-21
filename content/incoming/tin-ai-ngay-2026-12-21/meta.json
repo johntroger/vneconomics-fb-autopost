@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-ai-ngay-2026-12-21",
+  "pillar_slug": "tin-tri-tue-nhan-tao",
+  "published_at": "2026-12-21T08:26:00+07:00",
+  "reading_minutes": 4,
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-21",
+    "period_range": {
+      "from": "2026-12-21",
+      "to": "2026-12-21"
+    },
+    "focus_tags": [
+      "ai-agent-tu-dong-hoa",
+      "phap-ly-an-toan-ai"
+    ],
+    "kpi_strip": [
+      {
+        "value": "51%",
+        "label": {
+          "vi": "Đáp án đúng cho quyết định quan trọng",
+          "en": "Correct answers on important decisions",
+          "zh": "重要决策的正确回答率"
+        },
+        "trend": "neutral"
+      },
+      {
+        "value": "150,000",
+        "label": {
+          "vi": "Đoạn ngữ cảnh trong nghiên cứu OpenAI",
+          "en": "Context windows in OpenAI research",
+          "zh": "OpenAI研究的上下文片段数"
+        },
+        "trend": "neutral"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "giam-sat-tac-nhan",
+      "type": "bar",
+      "title": {
+        "vi": "Nhà nghiên cứu trả lời đúng về quyết định của tác nhân",
+        "en": "Researchers’ correct answers about agent decisions",
+        "zh": "研究人员正确回答智能体决策的比例"
+      },
+      "subtitle": {
+        "vi": "Những quyết định người tham gia tự đánh giá là quan trọng nhất",
+        "en": "Decisions participants rated most important",
+        "zh": "参与者自行评为最重要的决定"
+      },
+      "unit": {
+        "vi": "Tỷ lệ trả lời đúng (%)",
+        "en": "Correct answers (%)",
+        "zh": "正确回答比例（%）"
+      },
+      "source": {
+        "vi": "OpenAI, nghiên cứu giám sát tác nhân công bố 18/12/2026",
+        "en": "OpenAI, agent oversight research published December 18, 2026",
+        "zh": "OpenAI于2026年12月18日发布的智能体监督研究"
+      },
+      "as_of": "2026-12-18",
+      "x_labels": {
+        "vi": [
+          "Nhà nghiên cứu tham gia",
+          "Chọn ngẫu nhiên"
+        ],
+        "en": [
+          "Researchers surveyed",
+          "Random choice"
+        ],
+        "zh": [
+          "参与调查的研究人员",
+          "随机选择答案"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Tỷ lệ đúng",
+            "en": "Correct share",
+            "zh": "正确回答比例"
+          },
+          "values": [
+            51,
+            33
+          ]
+        }
+      ]
+    }
+  ],
+  "title": {
+    "vi": "Bản tin AI 21/12/2026: Anthropic hạn chế nghiên cứu tiền huấn luyện, NVIDIA phản đối",
+    "en": "AI News December 21, 2026: Anthropic Research Limits Draw NVIDIA Criticism",
+    "zh": "2026年12月21日AI晨报：Anthropic限制预训练研究引发英伟达批评"
+  },
+  "excerpt": {
+    "vi": "NVIDIA và các lãnh đạo công nghệ phản ứng với chính sách nghiên cứu AI mới của Anthropic. OpenAI công bố nghiên cứu về việc giám sát tác nhân.",
+    "en": "NVIDIA and technology leaders respond to Anthropic’s AI research policy. OpenAI reports findings on oversight of agent decisions.",
+    "zh": "英伟达和科技界人士回应Anthropic的新研究政策，OpenAI发布有关智能体决策监督的研究。"
+  },
+  "tldr": {
+    "vi": "Anthropic cho biết sẽ chặn nghiên cứu tiền huấn luyện mô hình ngôn ngữ lớn từ phiên bản Opus kế tiếp. NVIDIA đã chỉ trích quyết định này.",
+    "en": "Anthropic plans to block large language model pretraining research from its next Opus model. NVIDIA has criticised the decision.",
+    "zh": "Anthropic计划从下一代Opus开始阻止大型语言模型预训练研究，英伟达对此提出批评。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Bản tin AI 21/12/2026: Tranh luận về nghiên cứu AI",
+      "en": "AI News December 21, 2026: Debate Over Research Limits",
+      "zh": "2026年12月21日AI晨报：人工智能研究限制引发讨论"
+    },
+    "description": {
+      "vi": "NVIDIA và các lãnh đạo công nghệ phản ứng với chính sách nghiên cứu AI mới của Anthropic. OpenAI công bố nghiên cứu về việc giám sát tác nhân.",
+      "en": "NVIDIA and technology leaders respond to Anthropic’s AI research policy. OpenAI reports findings on oversight of agent decisions.",
+      "zh": "英伟达和科技界人士回应Anthropic的新研究政策，OpenAI发布有关智能体决策监督的研究。"
+    }
+  },
+  "featured_image": {
+    "file": "tin-ai-ngay-2026-12-21-tac-nhan-va-giam-sat.webp",
+    "alt": {
+      "vi": "Bộ xử lý nối với đồng hồ và dấu kiểm trên nền xanh đậm.",
+      "en": "A processor connected to a clock and check mark on dark blue.",
+      "zh": "深蓝背景上的处理器连接时钟和勾选标记。"
+    },
+    "caption": {
+      "vi": "Minh họa tác nhân AI và việc theo dõi tiến độ của VNEconomics.",
+      "en": "VNEconomics illustration of AI agents and progress monitoring.",
+      "zh": "VNEconomics绘制的人工智能智能体与进度跟踪示意图。"
+    }
+  },
+  "images": [],
+  "citations": {
+    "vi": [
+      {
+        "publisher": "Anthropic",
+        "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+        "title": "Anthropic mở rộng biện pháp bảo vệ nghiên cứu AI",
+        "published_at": "2026-12-18",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "publisher": "Axios",
+        "url": "https://www.axios.com/2026/12/20/anthropic-claude-research-nvidia-musk-ai",
+        "title": "NVIDIA phản ứng với hạn chế nghiên cứu Claude",
+        "published_at": "2026-12-20",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "publisher": "OpenAI",
+        "url": "https://openai.com/index/human-oversight-of-ai-research/",
+        "title": "Giám sát quyết định nghiên cứu của tác nhân",
+        "published_at": "2026-12-18",
+        "accessed_at": "2026-12-21"
+      }
+    ],
+    "en": [
+      {
+        "publisher": "Anthropic",
+        "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+        "title": "Expanding our safeguards on AI research",
+        "published_at": "2026-12-18",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "publisher": "Axios",
+        "url": "https://www.axios.com/2026/12/20/anthropic-claude-research-nvidia-musk-ai",
+        "title": "Anthropic research block draws NVIDIA backlash",
+        "published_at": "2026-12-20",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "publisher": "OpenAI",
+        "url": "https://openai.com/index/human-oversight-of-ai-research/",
+        "title": "Measuring human oversight of agent-mediated AI research",
+        "published_at": "2026-12-18",
+        "accessed_at": "2026-12-21"
+      }
+    ],
+    "zh": [
+      {
+        "publisher": "Anthropic",
+        "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+        "title": "Anthropic扩大人工智能研究保护措施",
+        "published_at": "2026-12-18",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "publisher": "Axios",
+        "url": "https://www.axios.com/2026/12/20/anthropic-claude-research-nvidia-musk-ai",
+        "title": "英伟达回应Anthropic研究限制",
+        "published_at": "2026-12-20",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "publisher": "OpenAI",
+        "url": "https://openai.com/index/human-oversight-of-ai-research/",
+        "title": "衡量人类对智能体研究的监督",
+        "published_at": "2026-12-18",
+        "accessed_at": "2026-12-21"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Tỷ lệ 51% trong nghiên cứu OpenAI đo điều gì?",
+      "options": [
+        "Tỷ lệ đáp án đúng về các quyết định quan trọng",
+        "Tỷ lệ tác nhân hoàn thành mọi công việc",
+        "Tỷ lệ tiết kiệm chi phí",
+        "Tỷ lệ người dùng Slack dùng AI"
+      ],
+      "correctIndex": 0,
+      "explanation": "Đây là kết quả câu hỏi trắc nghiệm về các quyết định người tham gia đánh giá là quan trọng nhất.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "What does the 51% figure in OpenAI’s study measure?",
+      "options": [
+        "Correct answers about important agent decisions",
+        "Agents completing every task",
+        "Cost savings",
+        "Slack users using AI"
+      ],
+      "correctIndex": 0,
+      "explanation": "The figure comes from multiple-choice questions about decisions participants rated most important.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "OpenAI研究中的51%衡量什么？",
+      "options": [
+        "对重要智能体决定的正确回答率",
+        "完成全部任务的智能体比例",
+        "成本节省比例",
+        "使用AI的Slack用户比例"
+      ],
+      "correctIndex": 0,
+      "explanation": "该数值来自对参与者认为最重要决定的选择题调查。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

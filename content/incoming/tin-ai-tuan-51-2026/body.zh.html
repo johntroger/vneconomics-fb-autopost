@@ -1,0 +1,19 @@
+<p><strong>12月14日至20日，Mistral推出两款开放权重模型预览版，谷歌发布Gemini Helium，OpenAI为ChatGPT语音加入实时视频。新的研究还考察了人工智能智能体的成本及人类监督。</strong></p>
+<h2>Mistral推出Nano与Flash预览版</h2>
+<p>据<a href="https://mistral.ai/news/mistral-5/">Mistral AI</a>介绍，Mistral 5 Nano共有950亿参数，每个词元约激活70亿；Flash共有4220亿参数，约240亿处于激活状态。两款模型均采用混合专家架构，每一步只调用部分网络。</p>
+<p>权重按Mistral基于MIT修改的许可证公开，部分商业用途附有条件。两款模型均处于预览阶段。<a href="https://artificialanalysis.ai/models/comparisons/mistral-5-0-flash-vs-mistral-5-0-nano">Artificial Analysis</a>在最高推理强度下，给Flash和Nano的Intelligence Index分别评为40分和36分。</p>
+<p>Nano每百万标准输入词元收费0.105美元，为Flash的0.21美元的一半。每百万输出词元分别收费0.30美元和0.60美元，缓存输入另有单价。</p>
+<figure data-vne-chart="gia-api-mistral-5"></figure>
+<p>单价只是成本的一部分。完成相同任务时，两款模型可能使用不同数量的词元，也可能需要不同次数的尝试。</p>
+<h2>谷歌与OpenAI扩展交互能力</h2>
+<p><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/">谷歌</a>发布上下文窗口最多为100万个词元的Gemini Helium。在公司公布的GraphWalks测试中，Helium得分为86.8%，Gemini Hydrogen为58.5%。测试使用25.6万至100万个词元的上下文。</p>
+<figure data-vne-chart="helium-graphwalks"></figure>
+<p>谷歌估算，在中等推理强度的内部交互编程测试中，Helium使成本降低20%至30%。公布的API价格为每百万输入词元1.50美元、每百万输出词元7.50美元。</p>
+<p>谷歌还推出Gemini Live Duplex 1，模型说话时仍能听取和观察。OpenAI发布GPT-Live-1.2，允许用户在语音通话中共享摄像头或手机屏幕。</p>
+<h2>智能体成本与监督</h2>
+<p><a href="https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/">GitHub与微软AI for Good实验室的分析</a>显示，Copilot Fusion Max在Terminal-Bench 4.1的330次尝试中完成235次，成功率为71.2%，每次平均花费6.02美元。搭配Opus 5.5 Max的Claude Code成功217次，成功率为65.8%，每次花费14.30美元。</p>
+<p>平均成本包含失败尝试。研究人员根据词元用量和基础设施假设估算耗电，没有直接测量每次尝试的服务器用电量。阅读结果时需要考虑测试范围和方法。</p>
+<p>12月19日，<a href="https://www.langchain.com/blog/patterns-for-building-persistent-agents">LangChain</a>介绍可以保存目标并定期检查进度的智能体。OpenAI内部研究发现，对于参与者认为最重要的智能体决定，正确回答率为51%，随机选择参照水平为33%。</p>
+<h2>融资与研究限制</h2>
+<p>12月16日，<a href="https://www.databricks.com/company/newsroom/press-releases/databricks-surpasses-8-billion-revenue-run-rate-growing-70-year">Databricks</a>宣布以2360亿美元估值融资40亿美元，由TPG领投。公司表示将投资Genie智能体及企业上下文层Unity Ontology。</p>
+<p>12月18日，<a href="https://www.anthropic.com/news/expanding-safeguards-ai-research">Anthropic</a>宣布从下一代Opus起限制使用Claude开展大型语言模型预训练研究。公司承认过滤措施可能影响合法工作。Axios于12月20日报道了英伟达和其他行业人士的批评。</p>
