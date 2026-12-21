@@ -6,6 +6,7 @@ import path from 'node:path';
 import test from 'node:test';
 import {
   ASSET_KEYS,
+  cleanFeedSeries,
   FALLBACK_YEARS,
   levelsFromFallback,
   levelsFromFeed,
@@ -85,6 +86,17 @@ test('fallback year table: monotone years, VND conversion, deposit index accrues
   const row = R[l.labels.indexOf('2022') - 1];
   close(row[ASSET_KEYS.indexOf('vn')], 1007.09 / 1498.28 - 1, 1e-9);
   close(row[ASSET_KEYS.indexOf('dep')], 0.072, 1e-9);
+});
+
+test('feed cleaning: drops implausible USD/VND points and fills short gaps', () => {
+  assert.deepEqual(cleanFeedSeries([null, 25000, 3210, 2.27, null, 25100, null, null, null], [15000, 45000]), [null, 25000, 25000, 25000, null, 25100, 25100, 25100, null]);
+  const feed = syntheticFeed(60, 0);
+  feed.series.usdVnd[30] = 3210;
+  feed.series.goldUsd[59] = null;
+  const l = levelsFromFeed(feed);
+  assert.equal(l.labels.length, 60); // không bị cắt đôi, tháng cuối vẫn giữ
+  assert.equal(l.levels.usd[30], feed.series.usdVnd[29]);
+  assert.ok(Math.max(...returnsMatrix(l).map((r) => Math.abs(r[ASSET_KEYS.indexOf('usd')]))) < 0.2);
 });
 
 test('monthly feed: keeps the longest complete run, converts to VND, slices windows', () => {
@@ -303,13 +315,14 @@ $bars = [
 ];
 $d = vneMacroLabDailyToMonthly($bars);
 $al = vneMacroLabAlign(['vn' => $d, 'us' => ['2024-01' => 4845.65, '2024-04' => 5035.69], 'goldUsd' => [], 'btcUsd' => [], 'usdVnd' => $m], '2024-04', '2023-11');
-echo json_encode(['m' => $m, 'd' => $d, 'al' => $al, 'complete' => vneMacroLabCompleteMonths($al), 'bad' => vneMacroLabYahooMonthly('not json')]);
+echo json_encode(['m' => $m, 'd' => $d, 'al' => $al, 'complete' => vneMacroLabCompleteMonths($al), 'bad' => vneMacroLabYahooMonthly('not json'), 'clean' => vneMacroLabClean([null, 25000, 3210.0, 2.27, null, 25100, null, null, null], [15000, 45000])]);
 `);
   assert.deepEqual(r.m, { '2024-06': 25450.5, '2024-08': 25300 });
   assert.deepEqual(r.d, { '2024-01': 1164.3, '2024-02': 1252.7, '2024-03': 1284.1 });
   assert.deepEqual(r.al.months, ['2024-01', '2024-02', '2024-03']); // bỏ 2023-11/12 trống và tháng 04 đang chạy
   assert.deepEqual(r.al.series.vn, [1164.3, 1252.7, 1284.1]);
-  assert.deepEqual(r.al.series.us, [4845.65, null, null]);
+  assert.deepEqual(r.al.series.us, [4845.65, 4845.65, 4845.65]); // lấp ≤ 2 tháng trống
+  assert.deepEqual(r.clean, [null, 25000, 25000, 25000, null, 25100, 25100, 25100, null]);
   assert.equal(r.complete, 0);
   assert.deepEqual(r.bad, []);
 });
