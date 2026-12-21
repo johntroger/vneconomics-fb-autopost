@@ -322,6 +322,12 @@
         "title": "Công bố của tZERO",
         "publisher": "tZERO",
         "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://vanban.org/van-ban/thong-tu-165-2026-tt-btc-che-do-bao-cao-cong-bo-thong-tin-thi-truong-tai-san-ma/dieu-7",
+        "title": "Điều 7 về công bố thay đổi giao dịch",
+        "publisher": "Cơ sở dữ liệu văn bản",
+        "accessed_at": "2026-12-21"
       }
     ],
     "en": [
@@ -372,6 +378,12 @@
         "title": "tZERO announcement",
         "publisher": "tZERO",
         "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://vanban.org/van-ban/thong-tu-165-2026-tt-btc-che-do-bao-cao-cong-bo-thong-tin-thi-truong-tai-san-ma/dieu-7",
+        "title": "Article 7 on trading disclosure",
+        "publisher": "Legal documents database",
+        "accessed_at": "2026-12-21"
       }
     ],
     "zh": [
@@ -421,6 +433,12 @@
         "url": "https://www.sec.gov/Archives/edgar/data/1726726/000121390026130559/ea0315937-425_tzero.htm",
         "title": "tZERO公告",
         "publisher": "tZERO",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://vanban.org/van-ban/thong-tu-165-2026-tt-btc-che-do-bao-cao-cong-bo-thong-tin-thi-truong-tai-san-ma/dieu-7",
+        "title": "第7条交易信息披露",
+        "publisher": "法律文件数据库",
         "accessed_at": "2026-12-21"
       }
     ]
@@ -477,4 +495,3 @@
     }
   }
 }
-
