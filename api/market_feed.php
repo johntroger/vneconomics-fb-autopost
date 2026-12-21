@@ -27,6 +27,7 @@
  *   - ?feed=defi_yields : lợi suất bể stablecoin và bể tài sản đơn lớn
  *   - ?feed=onchain_network : phí gas Ethereum, phí/khối/hashrate Bitcoin
  *   - ?feed=btc_live : 8 khối Bitcoin mới nhất + số liệu mạng (trang Mô phỏng Blockchain)
+ *   - ?feed=macro_lab : giá cuối tháng VN-Index (VPS), S&P 500, vàng, BTC, USD/VND (Yahoo) cho Phòng Định lượng & Danh mục Vĩ mô
  *   - ?feed=governance_live : quản trị Cardano CIP-1694 (Koios: đề xuất, kiểm phiếu, DRep, ngân khố, Ủy ban) + DAO Ethereum (Snapshot)
  *   - ?feed=rates   : Lãi suất tiết kiệm 30+ ngân hàng (Tại quầy + Online, bảng so sánh Techcombank)
  *   - ?feed=rates_sbv : lãi suất điều hành NHNN + lãi suất liên ngân hàng (qua đêm → 12 tháng)
@@ -51,7 +52,7 @@ vneEnforceRateLimit('market_feed', 150, 60);
 header('Cache-Control: public, max-age=60, stale-while-revalidate=120');
 
 $feed = strtolower(trim((string)($_GET['feed'] ?? 'all')));
-$allowedFeeds = ['all', 'crypto', 'crypto_markets', 'crypto_history', 'forex', 'fx_banks', 'fx_history', 'stock_board', 'stock_history', 'stock_quote', 'gold', 'gold_history', 'macro', 'defi', 'rates', 'rates_sbv', 'rates_history', 'commodities', 'commodity_history', 'commodity_quotes', 'commodity_candles', 'forex_quotes', 'forex_candles', 'carbon_quotes', 'carbon_candles', 'fuel_vn', 'macro_vn', 'source_check', 'defi_overview', 'defi_chain_history', 'defi_activity', 'defi_stablecoins', 'defi_yields', 'onchain_network', 'btc_live', 'predictions_live', 'governance_live'];
+$allowedFeeds = ['all', 'crypto', 'crypto_markets', 'crypto_history', 'forex', 'fx_banks', 'fx_history', 'stock_board', 'stock_history', 'stock_quote', 'gold', 'gold_history', 'macro', 'defi', 'rates', 'rates_sbv', 'rates_history', 'commodities', 'commodity_history', 'commodity_quotes', 'commodity_candles', 'forex_quotes', 'forex_candles', 'carbon_quotes', 'carbon_candles', 'fuel_vn', 'macro_vn', 'source_check', 'defi_overview', 'defi_chain_history', 'defi_activity', 'defi_stablecoins', 'defi_yields', 'onchain_network', 'btc_live', 'predictions_live', 'governance_live', 'macro_lab'];
 if (!in_array($feed, $allowedFeeds, true)) {
     vneJsonError('Invalid feed parameter.', 400);
 }
@@ -96,6 +97,11 @@ function vneLoadMarketFeedModules(string $feed): void {
     }
     if ($feed === 'governance_live') {
         require_once __DIR__ . '/core/governance.php';
+    }
+    if ($feed === 'macro_lab') {
+        require_once __DIR__ . '/core/fx_rates.php';
+        require_once __DIR__ . '/core/stock_prices.php';
+        require_once __DIR__ . '/core/macro_lab.php';
     }
 }
 vneLoadMarketFeedModules($feed);
@@ -447,6 +453,10 @@ if ($feed === 'btc_live') {
 if ($feed === 'governance_live') {
     header('Cache-Control: public, max-age=120, stale-while-revalidate=300');
     vneJsonSuccess(vneGetGovernanceLive(true));
+}
+if ($feed === 'macro_lab') {
+    header('Cache-Control: public, max-age=3600, stale-while-revalidate=7200');
+    vneJsonSuccess(vneGetMacroLab(true));
 }
 if ($feed === 'macro') {
     vneJsonSuccess(vneGetMacroFeed());
