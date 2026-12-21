@@ -1,0 +1,480 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-tai-san-so-tuan-51-2026",
+  "pillar_slug": "tin-tai-san-so",
+  "published_at": "2026-12-21T08:30:00+07:00",
+  "reading_minutes": 4,
+  "title": {
+    "vi": "Tài sản số tuần 51 – Bitcoin giảm 2,48%, Ether tăng 4,84%",
+    "en": "Digital assets week 51 – Bitcoin falls 2.48%, Ether gains 4.84%",
+    "zh": "数字资产第51周：比特币下跌2.48%，以太币上涨4.84%"
+  },
+  "excerpt": {
+    "vi": "Bitcoin giảm trong tuần 14–20/12, trong khi Ether, SOL và ADA tăng. Việt Nam áp dụng hướng dẫn mới về công bố thông tin.",
+    "en": "Bitcoin fell during December 14–20 while Ether, SOL and ADA gained. Vietnam implemented new disclosure guidance.",
+    "zh": "12月14日至20日比特币下跌，以太币、索拉纳币和艾达币上涨。越南开始实施新的信息披露指引。"
+  },
+  "tldr": {
+    "vi": "Bitcoin chốt tuần giảm 2,48%, Ether tăng 4,84%. SEC công bố phản hồi của nhân viên về chứng chỉ ETF mã hóa.",
+    "en": "Bitcoin ended the week down 2.48% and Ether gained 4.84%. SEC staff responded to a tokenized ETF proposal.",
+    "zh": "比特币全周下跌2.48%，以太币上涨4.84%。美国证交会工作人员回复了代币化基金提案。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Tài sản số tuần 51 – Bitcoin giảm 2,48%, Ether tăng 4,84%",
+      "en": "Digital assets week 51 – Bitcoin falls 2.48%, Ether gains 4.84%",
+      "zh": "数字资产第51周：比特币下跌2.48%，以太币上涨4.84%"
+    },
+    "description": {
+      "vi": "Bitcoin giảm trong tuần 14–20/12, trong khi Ether, SOL và ADA tăng. Việt Nam áp dụng hướng dẫn mới về công bố thông tin.",
+      "en": "Bitcoin fell during December 14–20 while Ether, SOL and ADA gained. Vietnam implemented new disclosure guidance.",
+      "zh": "12月14日至20日比特币下跌，以太币、索拉纳币和艾达币上涨。越南开始实施新的信息披露指引。"
+    }
+  },
+  "news_meta": {
+    "cadence": "weekly",
+    "period_key": "2026-W51",
+    "period_range": {
+      "from": "2026-12-14",
+      "to": "2026-12-20"
+    },
+    "focus_tags": [
+      "thi-truong-btc-eth",
+      "phap-ly-tai-san-so",
+      "rwa-tokenization",
+      "cardano-he-sinh-thai"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "BTC chốt 20/12",
+          "en": "BTC Dec 20 close",
+          "zh": "BTC 12月20日收盘"
+        },
+        "value": "$46,436.75",
+        "change": {
+          "vi": "-2.48%",
+          "en": "-2.48%",
+          "zh": "涨跌 -2.48%"
+        },
+        "trend": "down"
+      },
+      {
+        "label": {
+          "vi": "ETH chốt 20/12",
+          "en": "ETH Dec 20 close",
+          "zh": "ETH 12月20日收盘"
+        },
+        "value": "$1,541.40",
+        "change": {
+          "vi": "4.84%",
+          "en": "4.84%",
+          "zh": "涨跌 4.84%"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "SOL chốt 20/12",
+          "en": "SOL Dec 20 close",
+          "zh": "SOL 12月20日收盘"
+        },
+        "value": "$59.4908",
+        "change": {
+          "vi": "3.45%",
+          "en": "3.45%",
+          "zh": "涨跌 3.45%"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "ADA chốt 20/12",
+          "en": "ADA Dec 20 close",
+          "zh": "ADA 12月20日收盘"
+        },
+        "value": "$0.132505",
+        "change": {
+          "vi": "7.08%",
+          "en": "7.08%",
+          "zh": "涨跌 7.08%"
+        },
+        "trend": "up"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "tuan-51-gia",
+      "type": "line",
+      "title": {
+        "vi": "Giá chốt trong tuần so với 13/12",
+        "en": "Weekly closes relative to Dec 13",
+        "zh": "每日报价相对12月13日的变化"
+      },
+      "unit": {
+        "vi": "Chốt 13/12 = 100",
+        "en": "Dec 13 close = 100",
+        "zh": "12月13日收盘为100"
+      },
+      "x_labels": {
+        "vi": [
+          "14/12",
+          "15/12",
+          "16/12",
+          "17/12",
+          "18/12",
+          "19/12",
+          "20/12"
+        ],
+        "en": [
+          "Dec 14",
+          "Dec 15",
+          "Dec 16",
+          "Dec 17",
+          "Dec 18",
+          "Dec 19",
+          "Dec 20"
+        ],
+        "zh": [
+          "12月14日",
+          "12月15日",
+          "12月16日",
+          "12月17日",
+          "12月18日",
+          "12月19日",
+          "12月20日"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Bitcoin",
+            "en": "Bitcoin",
+            "zh": "比特币"
+          },
+          "values": [
+            95.98,
+            92.92,
+            92.43,
+            93.92,
+            96.05,
+            98.84,
+            97.52
+          ]
+        },
+        {
+          "name": {
+            "vi": "Ether",
+            "en": "Ether",
+            "zh": "以太币"
+          },
+          "values": [
+            94.13,
+            93.85,
+            92.43,
+            97.63,
+            103.11,
+            106.37,
+            104.84
+          ]
+        }
+      ],
+      "source": {
+        "vi": "VNEconomics tính từ giá chốt UTC của CoinPaprika",
+        "en": "VNEconomics calculations from CoinPaprika UTC closes",
+        "zh": "VNEconomics 根据 CoinPaprika 世界时收盘价计算"
+      },
+      "as_of": "2026-12-20"
+    },
+    {
+      "id": "tuan-51-doanh-so",
+      "type": "grouped_bar",
+      "title": {
+        "vi": "Giá trị giao dịch Bitcoin và Ether trong tuần",
+        "en": "Bitcoin and Ether daily turnover",
+        "zh": "比特币与以太币每日成交额"
+      },
+      "unit": {
+        "vi": "Tỷ USD",
+        "en": "USD billions",
+        "zh": "十亿美元"
+      },
+      "x_labels": {
+        "vi": [
+          "14/12",
+          "15/12",
+          "16/12",
+          "17/12",
+          "18/12",
+          "19/12",
+          "20/12"
+        ],
+        "en": [
+          "Dec 14",
+          "Dec 15",
+          "Dec 16",
+          "Dec 17",
+          "Dec 18",
+          "Dec 19",
+          "Dec 20"
+        ],
+        "zh": [
+          "12月14日",
+          "12月15日",
+          "12月16日",
+          "12月17日",
+          "12月18日",
+          "12月19日",
+          "12月20日"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Bitcoin",
+            "en": "Bitcoin",
+            "zh": "比特币"
+          },
+          "values": [
+            13.8,
+            21.27,
+            18.34,
+            15.97,
+            14.16,
+            9.68,
+            8.76
+          ]
+        },
+        {
+          "name": {
+            "vi": "Ether",
+            "en": "Ether",
+            "zh": "以太币"
+          },
+          "values": [
+            5.47,
+            6.57,
+            6.37,
+            8.1,
+            6.77,
+            4.99,
+            4
+          ]
+        }
+      ],
+      "source": {
+        "vi": "VNEconomics tính từ giá chốt UTC của CoinPaprika",
+        "en": "VNEconomics calculations from CoinPaprika UTC closes",
+        "zh": "VNEconomics 根据 CoinPaprika 世界时收盘价计算"
+      },
+      "as_of": "2026-12-20"
+    }
+  ],
+  "images": [],
+  "citations": {
+    "vi": [
+      {
+        "url": "https://coinpaprika.com/coin/btc-bitcoin/",
+        "title": "Lịch sử giá Bitcoin",
+        "publisher": "CoinPaprika",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://coinpaprika.com/coin/eth-ethereum/",
+        "title": "Lịch sử giá Ether",
+        "publisher": "CoinPaprika",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://coinpaprika.com/coin/sol-solana/",
+        "title": "Lịch sử giá SOL",
+        "publisher": "CoinPaprika",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://coinpaprika.com/coin/ada-cardano/",
+        "title": "Lịch sử giá ADA",
+        "publisher": "CoinPaprika",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://vanban.chinhphu.vn/?docid=220182&pageid=27160",
+        "title": "Thông tư 165/2026/TT-BTC",
+        "publisher": "Bộ Tài chính",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://vanban.org/van-ban/thong-tu-165-2026-tt-btc-che-do-bao-cao-cong-bo-thong-tin-thi-truong-tai-san-ma/dieu-8",
+        "title": "Điều 8 về báo cáo tài chính",
+        "publisher": "Cơ sở dữ liệu văn bản",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://www.sec.gov/rules-regulations/no-action-interpretive-exemptive-letters/division-investment-management-staff-no-action-interpretive-letters/wt-tok-etf-response-121526",
+        "title": "Thư nhân viên SEC về ETF",
+        "publisher": "Nhân viên SEC",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1726726/000121390026130559/ea0315937-425_tzero.htm",
+        "title": "Công bố của tZERO",
+        "publisher": "tZERO",
+        "accessed_at": "2026-12-21"
+      }
+    ],
+    "en": [
+      {
+        "url": "https://coinpaprika.com/coin/btc-bitcoin/",
+        "title": "Bitcoin historical prices",
+        "publisher": "CoinPaprika",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://coinpaprika.com/coin/eth-ethereum/",
+        "title": "Ether historical prices",
+        "publisher": "CoinPaprika",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://coinpaprika.com/coin/sol-solana/",
+        "title": "SOL historical prices",
+        "publisher": "CoinPaprika",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://coinpaprika.com/coin/ada-cardano/",
+        "title": "ADA historical prices",
+        "publisher": "CoinPaprika",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://vanban.chinhphu.vn/?docid=220182&pageid=27160",
+        "title": "Circular 165/2026/TT-BTC",
+        "publisher": "Vietnam Ministry of Finance",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://vanban.org/van-ban/thong-tu-165-2026-tt-btc-che-do-bao-cao-cong-bo-thong-tin-thi-truong-tai-san-ma/dieu-8",
+        "title": "Article 8 on financial statements",
+        "publisher": "Legal documents database",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://www.sec.gov/rules-regulations/no-action-interpretive-exemptive-letters/division-investment-management-staff-no-action-interpretive-letters/wt-tok-etf-response-121526",
+        "title": "SEC staff letter on ETF",
+        "publisher": "SEC staff",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1726726/000121390026130559/ea0315937-425_tzero.htm",
+        "title": "tZERO announcement",
+        "publisher": "tZERO",
+        "accessed_at": "2026-12-21"
+      }
+    ],
+    "zh": [
+      {
+        "url": "https://coinpaprika.com/coin/btc-bitcoin/",
+        "title": "比特币历史价格",
+        "publisher": "CoinPaprika",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://coinpaprika.com/coin/eth-ethereum/",
+        "title": "以太币历史价格",
+        "publisher": "CoinPaprika",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://coinpaprika.com/coin/sol-solana/",
+        "title": "索拉纳币历史价格",
+        "publisher": "CoinPaprika",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://coinpaprika.com/coin/ada-cardano/",
+        "title": "艾达币历史价格",
+        "publisher": "CoinPaprika",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://vanban.chinhphu.vn/?docid=220182&pageid=27160",
+        "title": "第165/2026/TT-BTC号通知",
+        "publisher": "越南财政部",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://vanban.org/van-ban/thong-tu-165-2026-tt-btc-che-do-bao-cao-cong-bo-thong-tin-thi-truong-tai-san-ma/dieu-8",
+        "title": "第8条财务报表规定",
+        "publisher": "法律文件数据库",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://www.sec.gov/rules-regulations/no-action-interpretive-exemptive-letters/division-investment-management-staff-no-action-interpretive-letters/wt-tok-etf-response-121526",
+        "title": "美国证交会工作人员基金回函",
+        "publisher": "美国证交会工作人员",
+        "accessed_at": "2026-12-21"
+      },
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/1726726/000121390026130559/ea0315937-425_tzero.htm",
+        "title": "tZERO公告",
+        "publisher": "tZERO",
+        "accessed_at": "2026-12-21"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Đồng nào giảm ít nhất trong ngày 20/12?",
+      "options": [
+        "BTC",
+        "ETH",
+        "SOL",
+        "ADA"
+      ],
+      "correctIndex": 3,
+      "explanation": "ADA giảm 0,81%, ít hơn ba đồng còn lại.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "Which asset fell least on December 20?",
+      "options": [
+        "BTC",
+        "ETH",
+        "SOL",
+        "ADA"
+      ],
+      "correctIndex": 3,
+      "explanation": "ADA fell 0.81%, less than the other three assets.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "12月20日哪种资产跌幅最小？",
+      "options": [
+        "比特币",
+        "以太币",
+        "索拉纳币",
+        "艾达币"
+      ],
+      "correctIndex": 3,
+      "explanation": "艾达币下跌0.81%，跌幅小于其他三种资产。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  },
+  "featured_image": {
+    "file": "tin-tai-san-so-tuan-51-2026-bitcoin.jpg",
+    "alt": {
+      "vi": "Đồng xu Bitcoin màu vàng trước mạng lưới kết nối toàn cầu",
+      "en": "A gold Bitcoin coin in front of a global network",
+      "zh": "全球互联网络前的一枚金色比特币硬币"
+    },
+    "caption": {
+      "vi": "Minh họa thị trường tài sản số toàn cầu.",
+      "en": "Illustration of the global digital asset market.",
+      "zh": "全球数字资产市场示意图。"
+    }
+  }
+}
+
