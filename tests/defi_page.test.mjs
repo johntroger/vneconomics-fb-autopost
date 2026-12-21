@@ -209,6 +209,8 @@ $y = vneDefiParseYields(['data'=>[
   ['chain'=>'Base','project'=>'scam','symbol'=>'USDC','tvlUsd'=>2e7,'apy'=>900,'stablecoin'=>true],
   ['chain'=>'Base','project'=>'x','symbol'=>'USDC','tvlUsd'=>2e7,'apy'=>10,'stablecoin'=>true,'outlier'=>true],
   ['chain'=>'Ethereum','project'=>'lido','symbol'=>'STETH','tvlUsd'=>1e10,'apy'=>2.6,'stablecoin'=>false,'exposure'=>'single'],
+  ['chain'=>'Ethereum','project'=>'uniswap-v3','symbol'=>'USDC-WETH','poolMeta'=>'0.05%','tvlUsd'=>2e8,'apy'=>14,'apyBase'=>14,'volumeUsd1d'=>1.5e8,'stablecoin'=>false,'exposure'=>'multi','pool'=>'88e0f6d1-9b6f-4b1d-a8c7-0f1f3e3b4c5d'],
+  ['chain'=>'Ethereum','project'=>'uniswap-v3','symbol'=>'PEPE-WETH','tvlUsd'=>5e7,'apy'=>30,'stablecoin'=>false,'exposure'=>'multi'],
 ]]);
 $eth = vneDefiParseEthFees(['result'=>'0x751827d'], ['result'=>['baseFeePerGas'=>['0x6fc7d75','0x7518275'],'reward'=>[['0xf4240','0x989680','0x1dcd6500']],'gasUsedRatio'=>[0.5,0.7]]], ['result'=>'0x10']);
 echo json_encode(['p'=>$p,'h'=>['n'=>count($h),'first'=>$h[0],'last'=>end($h)],'dex'=>$dex,'st'=>$st,'y'=>$y,'eth'=>$eth,'ch'=>vneDefiSeriesChange([[0,100],[86400,110]],1)]);
@@ -235,6 +237,9 @@ echo json_encode(['p'=>$p,'h'=>['n'=>count($h),'first'=>$h[0],'last'=>end($h)],'
   assert.equal(r.y.stable.length, 2);
   assert.equal(r.y.stableAvgApy, 3.5);
   assert.equal(r.y.single[0].project, 'lido');
+  assert.equal(r.y.lp.length, 1);
+  assert.equal(r.y.lp[0].symbol, 'USDC-WETH');
+  assert.equal(r.y.lp[0].volume1d, 1.5e8);
   assert.equal(r.eth.block, 16);
   assert.equal(r.eth.utilization, 60);
   assert.ok(r.eth.standardGwei > 0.12 && r.eth.standardGwei < 0.14, String(r.eth.standardGwei));

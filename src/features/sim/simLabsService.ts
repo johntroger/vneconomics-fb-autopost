@@ -133,12 +133,12 @@ export const SIM_MENU_ITEMS: SimMenuEntry[] = [
   {
     slug: 'defi-lab',
     to: '/mo-phong/defi-lab/',
-    titleVi: 'Phòng Thí nghiệm DeFi (On-chain Testnet)',
-    titleEn: 'DeFi Staking & Liquidity (On-chain Testnet)',
-    titleZh: 'DeFi 质押与流动性实验室 (链上测试网)',
-    descVi: 'Staking & Harvest trực tiếp trên Testnet • Nhận thưởng bonus VNE Points',
-    descEn: 'Stake & Harvest directly on Testnet • Earn bonus VNE Points',
-    descZh: '直接在测试网上进行质押与收益收割，赚取额外 VNE 积分',
+    titleVi: 'Phòng Thí nghiệm DeFi',
+    titleEn: 'DeFi Lab',
+    titleZh: 'DeFi 实验室',
+    descVi: '6 bài: AMM & Curve, Uniswap v3, cho vay & thanh lý Aave, staking, 5 khủng hoảng thật, MEV & flash loan',
+    descEn: '6 lessons: AMMs & Curve, Uniswap v3, Aave lending & liquidation, staking, 5 real crises, MEV & flash loans',
+    descZh: '6 课：AMM 与 Curve、Uniswap v3、Aave 借贷与清算、质押、5 次真实危机、MEV 与闪电贷',
     accentColor: '#8B5CF6',
   },
   {
@@ -464,6 +464,7 @@ export interface DefiPoolSpec {
   onChainLabel: string;
   descVi: string;
   descEn: string;
+  descZh?: string;
 }
 
 export const DEFI_POOL_CATALOG: DefiPoolSpec[] = [
@@ -480,6 +481,7 @@ export const DEFI_POOL_CATALOG: DefiPoolSpec[] = [
     onChainLabel: '0.0001 Testnet ETH / Preprod Proof',
     descVi: 'Ủy quyền thanh khoản tự do (0 khóa gốc, 0 Slashing), nhận thưởng mỗi Epoch.',
     descEn: 'Liquid native delegation (0 lockup, 0 slashing), rewards distributed per Epoch.',
+    descZh: '原生流动委托（无锁定、无罚没），每个周期发放奖励。',
   },
   {
     id: 'evm_lst',
@@ -494,6 +496,7 @@ export const DEFI_POOL_CATALOG: DefiPoolSpec[] = [
     onChainLabel: '0.0001 Testnet ETH / Preprod Proof',
     descVi: 'Nhận token đại diện stETH có thể đem thế chấp Lending; chịu rủi ro Slashing & hàng đợi rút.',
     descEn: 'Receive liquid stETH usable as Lending collateral; carries validator slashing & unbonding queue risk.',
+    descZh: '获得可作为借贷抵押品的流动性 stETH；存在验证者罚没与赎回排队风险。',
   },
   {
     id: 'stable_vault',
@@ -508,6 +511,7 @@ export const DEFI_POOL_CATALOG: DefiPoolSpec[] = [
     onChainLabel: '0.0005 Testnet ETH / Preprod Proof',
     descVi: 'Lãi suất biến động theo Utilization Rate; tự động gộp lãi hàng ngày.',
     descEn: 'Variable yield driven by pool Utilization Rate; daily auto-compounding.',
+    descZh: '收益随资金池利用率浮动；每日自动复利。',
   },
   {
     id: 'lp_autovault',
@@ -522,6 +526,7 @@ export const DEFI_POOL_CATALOG: DefiPoolSpec[] = [
     onChainLabel: '0.0005 Testnet ETH / Preprod Proof',
     descVi: 'Lợi suất cao từ phí giao dịch AMM + Farming, nhưng chịu rủi ro Impermanent Loss.',
     descEn: 'High yield from AMM swap fees + farming incentives, exposed to Impermanent Loss.',
+    descZh: '来自 AMM 交易手续费与流动性挖矿的高收益，但面临无常损失风险。',
   },
 ];
 

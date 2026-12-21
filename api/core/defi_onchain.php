@@ -469,8 +469,12 @@ function vneDefiParseYields(array $raw, int $limit = 40): array {
             'il' => (string)($p['ilRisk'] ?? ''),
             'exposure' => (string)($p['exposure'] ?? ''),
             'pool' => preg_match('/^[a-z0-9-]{8,80}$/i', $id) ? $id : '',
+            'volume1d' => is_numeric($p['volumeUsd1d'] ?? null) ? round((float)$p['volumeUsd1d']) : null,
         ];
     };
+    // Bể thanh khoản ETH/BTC với USDC/USDT trên các DEX lớn (dùng cho Phòng Thí nghiệm DeFi, bài LP).
+    $lpProjects = ['uniswap-v3', 'uniswap-v2', 'uniswap-v4', 'curve-dex', 'aerodrome-slipstream', 'aerodrome-v1', 'pancakeswap-amm-v3', 'sushiswap', 'balancer-v2', 'orca-dex', 'raydium-amm'];
+    $lp = [];
     foreach ($pools as $p) {
         if (!is_array($p) || !empty($p['outlier'])) continue;
         $tvl = vneDefiNum($p['tvlUsd'] ?? 0);
@@ -487,8 +491,19 @@ function vneDefiParseYields(array $raw, int $limit = 40): array {
             $single[] = $row($p);
         }
     }
+    foreach ($pools as $p) {
+        if (!is_array($p) || !empty($p['outlier']) || ($p['exposure'] ?? '') !== 'multi') continue;
+        $tvl = vneDefiNum($p['tvlUsd'] ?? 0);
+        $apy = vneDefiNum($p['apy'] ?? 0);
+        if ($tvl < 1e7 || $apy <= 0 || $apy > 200) continue;
+        if (!in_array((string)($p['project'] ?? ''), $lpProjects, true)) continue;
+        $sym = strtoupper((string)($p['symbol'] ?? ''));
+        if (!preg_match('/(^|-)(W?ETH|W?BTC|CBBTC|SOL|WSOL)(-|$)/', $sym) || !preg_match('/(^|-)(USDC|USDT|USDC\.E)(-|$)/', $sym)) continue;
+        $lp[] = $row($p);
+    }
     usort($stable, static fn($a, $b) => $b['tvl'] <=> $a['tvl']);
     usort($single, static fn($a, $b) => $b['tvl'] <=> $a['tvl']);
+    usort($lp, static fn($a, $b) => $b['tvl'] <=> $a['tvl']);
     sort($apys);
     $n = count($apys);
     $median = $n ? ($n % 2 ? $apys[intdiv($n, 2)] : ($apys[$n / 2 - 1] + $apys[$n / 2]) / 2) : null;
@@ -499,6 +514,7 @@ function vneDefiParseYields(array $raw, int $limit = 40): array {
         'stableMedianApy' => $median === null ? null : round($median, 2),
         'stable' => array_slice($stable, 0, $limit),
         'single' => array_slice($single, 0, 20),
+        'lp' => array_slice($lp, 0, 15),
     ];
 }
 
@@ -638,7 +654,7 @@ function vneGetDefiStablecoins(bool $allowNetwork = true): array {
 }
 
 function vneGetDefiYields(bool $allowNetwork = true): array {
-    $data = vneDefiCached('market_defi_yields_v1', VNE_DEFI_YIELDS_TTL, $allowNetwork, static function () {
+    $data = vneDefiCached('market_defi_yields_v2', VNE_DEFI_YIELDS_TTL, $allowNetwork, static function () {
         vneDefiRaiseMemory();
         $raw = vneDefiFetchMany(['pools' => 'https://yields.llama.fi/pools'], 35);
         $pools = vneDefiDecode($raw['pools']);
@@ -651,7 +667,7 @@ function vneGetDefiYields(bool $allowNetwork = true): array {
         $out['source'] = 'DefiLlama Yields';
         return $out;
     });
-    return $data ?? ['stable' => [], 'single' => [], 'live' => false];
+    return $data ?? ['stable' => [], 'single' => [], 'lp' => [], 'live' => false];
 }
 
 function vneGetOnchainNetwork(bool $allowNetwork = true): array {
