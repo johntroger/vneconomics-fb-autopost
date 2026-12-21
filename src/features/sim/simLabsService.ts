@@ -155,12 +155,12 @@ export const SIM_MENU_ITEMS: SimMenuEntry[] = [
   {
     slug: 'marketing-sim',
     to: '/mo-phong/marketing-sim/',
-    titleVi: 'Kinh tế lượng Digital Marketing & Đấu trường CMO',
-    titleEn: 'Digital Marketing Econometrics & CMO Arena',
-    titleZh: '数字营销计量经济学与 CMO 竞技场',
-    descVi: 'Mô phỏng MMM (Hill & Adstock), Cohort LTV:CAC vs. POAS, Kiểm định A/B, Shapley & 6 cú sốc thị trường',
-    descEn: 'Simulate Hill & Adstock MMM, Cohort LTV:CAC vs. POAS, Statistical A/B, Shapley MTA & 6 market shocks',
-    descZh: '模拟 Hill & Adstock 营销归因、LTV:CAC 与 POAS、A/B 检验、Shapley 值与市场冲击',
+    titleVi: 'Phòng Thí nghiệm Marketing & Đấu trường CMO',
+    titleEn: 'Marketing Lab & CMO Arena',
+    titleZh: '营销实验室与 CMO 竞技场',
+    descVi: '8 bài: phí sàn & ROAS hòa vốn, đấu giá GSP, A/B và uplift trên 64.000 khách thật, MMM, tối ưu ngân sách, đa điểm chạm, LTV/RFM',
+    descEn: '8 lessons: marketplace fees & break-even ROAS, GSP auctions, A/B and uplift on 64,000 real customers, MMM, budgets, attribution, LTV/RFM',
+    descZh: '8 课：平台费与保本 ROAS、GSP 竞价、基于 64,000 名真实客户的 A/B 与 uplift、MMM、预算优化、多触点归因、LTV/RFM',
     accentColor: '#F59E0B',
   },
   {
