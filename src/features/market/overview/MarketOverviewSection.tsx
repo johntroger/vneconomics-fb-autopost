@@ -794,6 +794,7 @@ export const MarketOverviewSection: React.FC<Props> = (p) => {
                 </div>
               </div>
             )}
+            <MoreLink to={'/gia-xang-dau/'} label={t({ vi: 'Giá xăng dầu từng kỳ và máy tính chi phí', en: 'Fuel price reviews and cost calculator', zh: '历次油价与油费计算器' })} />
             {(s.gdpThisYear !== null || s.cpi !== null) && (
               <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-600 dark:text-ink-300">
                 {s.gdpThisYear !== null && <span>{t({ vi: `GDP ${s.thisYear} (IMF)`, en: `GDP ${s.thisYear} (IMF)`, zh: `${s.thisYear} 年 GDP（IMF）` })}: <strong>{formatPct(s.gdpThisYear, lang, 1)}</strong></span>}
