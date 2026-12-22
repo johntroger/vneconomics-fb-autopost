@@ -12,7 +12,7 @@
  *       "Lãi suất thị trường liên ngân hàng" (qua đêm → 12 tháng, doanh số tỷ đồng).
  *
  * Lịch sử: mỗi lần lấy được bảng mới, máy chủ lưu một ảnh chụp theo ngày (giờ Việt Nam)
- * vào cache/market/rates_history_v1.json, giữ tối đa 800 ngày. Biểu đồ diễn biến đọc từ đây.
+ * vào cache/history/rates_history_v1.json, giữ tối đa 800 ngày. Biểu đồ diễn biến đọc từ đây.
  */
 
 defined('VNE_APP') or die('Truy cập trực tiếp bị từ chối.');
@@ -24,7 +24,6 @@ const VNE_RATES_LAST_GOOD_TTL = 1209600; // 14 ngày
 const VNE_RATES_SBV_TTL = 10800;         // 3 giờ
 const VNE_RATES_SBV_LAST_GOOD_TTL = 604800;
 const VNE_RATES_HISTORY_KEY = 'rates_history_v1';
-const VNE_RATES_HISTORY_TTL = 315360000; // 10 năm (thực chất là lưu vĩnh viễn)
 const VNE_RATES_HISTORY_KEEP = 800;
 const VNE_RATES_HISTORY_DAYS = [30, 90, 180, 365, 730];
 const VNE_RATES_TERMS = ['m1', 'm3', 'm6', 'm12', 'm18', 'm24', 'm36'];
@@ -436,7 +435,7 @@ function vneRatesDayStats(array $banks, string $channel): array {
 /** Ghi ảnh chụp hôm nay (bảng ngân hàng và/hoặc liên ngân hàng) vào file lịch sử. */
 function vneRatesRecordHistory(?array $deposit, ?array $sbv): void {
     $day = vneRatesNow()->format('Y-m-d');
-    $hist = vneCacheGet(VNE_RATES_HISTORY_KEY, VNE_RATES_HISTORY_TTL, 'market');
+    $hist = vneHistoryGet(VNE_RATES_HISTORY_KEY);
     if (!is_array($hist) || !is_array($hist['days'] ?? null)) $hist = ['days' => []];
     $entry = is_array($hist['days'][$day] ?? null) ? $hist['days'][$day] : [];
 
@@ -467,14 +466,14 @@ function vneRatesRecordHistory(?array $deposit, ?array $sbv): void {
     if (count($hist['days']) > VNE_RATES_HISTORY_KEEP) {
         $hist['days'] = array_slice($hist['days'], -VNE_RATES_HISTORY_KEEP, null, true);
     }
-    vneCacheSet(VNE_RATES_HISTORY_KEY, $hist, 'market', VNE_RATES_HISTORY_TTL);
+    vneHistorySet(VNE_RATES_HISTORY_KEY, $hist);
 }
 
 /** Diễn biến theo ngày: trung bình/Big4/cao nhất từng kỳ hạn hai kênh, liên ngân hàng qua đêm, và (tuỳ chọn) một ngân hàng. */
 function vneGetRatesHistory(int $days, string $bankKey = ''): array {
     if (!in_array($days, VNE_RATES_HISTORY_DAYS, true)) $days = 365;
     $bankKey = preg_replace('/[^a-z0-9]/', '', strtolower($bankKey)) ?? '';
-    $hist = vneCacheGet(VNE_RATES_HISTORY_KEY, VNE_RATES_HISTORY_TTL, 'market');
+    $hist = vneHistoryGet(VNE_RATES_HISTORY_KEY);
     $all = is_array($hist['days'] ?? null) ? $hist['days'] : [];
     $from = vneRatesNow()->modify('-' . $days . ' days')->format('Y-m-d');
 

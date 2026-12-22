@@ -98,6 +98,26 @@ function vneCacheSet(string $key, $value, string $sub = 'data', int $ttlSeconds 
 }
 
 /**
+ * Lịch sử giá/lãi suất phải giữ lâu dài: lưu ở thư mục 'history', nơi không bị dọn rác 72 giờ như 'market'.
+ * Lần đọc đầu tiên chuyển dữ liệu cũ từ 'market' sang.
+ */
+const VNE_HISTORY_SUB = 'history';
+const VNE_HISTORY_KEEP = 20 * 365 * 86400;
+
+function vneHistoryGet(string $key): ?array {
+    $hist = vneCacheGet($key, VNE_HISTORY_KEEP, VNE_HISTORY_SUB);
+    if (is_array($hist)) return $hist;
+    $old = vneCacheGet($key, VNE_HISTORY_KEEP, 'market');
+    if (!is_array($old)) return null;
+    vneHistorySet($key, $old);
+    return $old;
+}
+
+function vneHistorySet(string $key, array $hist): bool {
+    return vneCacheSet($key, $hist, VNE_HISTORY_SUB, VNE_HISTORY_KEEP);
+}
+
+/**
  * Single-Flight Stale-While-Revalidate:
  * - Nếu cache còn hạn: trả về ngay.
  * - Nếu hết hạn: chỉ 1 worker giữ lock (LOCK_EX | LOCK_NB) đi rebuild;

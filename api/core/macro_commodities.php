@@ -44,7 +44,6 @@ const VNE_COMMODITY_HISTORY_RANGES = [
 const VNE_FUEL_TTL = 3600;
 const VNE_FUEL_LAST_GOOD_TTL = 30 * 86400;
 const VNE_FUEL_HISTORY_KEY = 'market_fuel_history_v1';
-const VNE_FUEL_HISTORY_TTL = 20 * 365 * 86400;
 
 const VNE_MACRO_VN_TTL = 86400;
 const VNE_MACRO_VN_LAST_GOOD_TTL = 60 * 86400;
@@ -425,7 +424,7 @@ function vneParsePetrolimex(?string $raw): ?array {
 
 /** Append a snapshot when Petrolimex publishes new prices; returns the full history. */
 function vneRecordFuelHistory(array $items, string $effectiveAt): array {
-    $hist = vneCacheGet(VNE_FUEL_HISTORY_KEY, VNE_FUEL_HISTORY_TTL, 'market');
+    $hist = vneHistoryGet(VNE_FUEL_HISTORY_KEY);
     if (!is_array($hist)) $hist = [];
     $prices = [];
     foreach ($items as $it) $prices[$it['id']] = $it['zone1'];
@@ -433,7 +432,7 @@ function vneRecordFuelHistory(array $items, string $effectiveAt): array {
     if (!$last || ($last['prices'] ?? []) != $prices) {
         $hist[] = ['at' => $effectiveAt ?: gmdate('c'), 'prices' => $prices];
         $hist = array_slice($hist, -400);
-        vneCacheSet(VNE_FUEL_HISTORY_KEY, $hist, 'market', VNE_FUEL_HISTORY_TTL);
+        vneHistorySet(VNE_FUEL_HISTORY_KEY, $hist);
     }
     return $hist;
 }
