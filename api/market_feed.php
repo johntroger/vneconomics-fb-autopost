@@ -45,6 +45,12 @@
  *   - ?feed=fuel_vn : giá xăng dầu bán lẻ Petrolimex vùng 1/vùng 2 + các lần điều chỉnh đã lưu
  *   - ?feed=source_check : kiểm tra máy chủ gọi được Yahoo/IMF/World Bank/Petrolimex (cache 10 phút)
  *   - ?feed=predictions_live : xác suất Polymarket (kinh tế, crypto, hàng hóa, AI) + đường lãi suất Fed Kalshi + chỉ báo thật cho trang /du-bao/
+ *   - ?feed=funds_open : hơn 70 quỹ mở (Fmarket): NAV, phí quản lý, tăng trưởng 1 tháng đến 5 năm
+ *   - ?feed=fund_history&id=28 / fund_detail&id=28 : lịch sử NAV / danh mục, ngành, biểu phí một quỹ
+ *   - ?feed=etf_board : 21 ETF nội địa trên HOSE (VPS): giá, thanh khoản, khối ngoại, hiệu suất
+ *   - ?feed=bond_curve : đường cong lợi suất trái phiếu Chính phủ (HNX) + lịch sử 5 năm tự lấy bù
+ *   - ?feed=bond_market : kết quả đấu thầu TPCP + trái phiếu doanh nghiệp mới (HNX)
+ *   - ?feed=funds_source_check : máy chủ gọi được Fmarket/HNX không (cache 10 phút)
  *   - ?feed=macro_vn : IMF WEO (Việt Nam + 8 nước so sánh, có dự báo) + World Bank
  */
 
@@ -54,11 +60,11 @@ vneEnforceRateLimit('market_feed', 150, 60);
 header('Cache-Control: public, max-age=60, stale-while-revalidate=120');
 
 $feed = strtolower(trim((string)($_GET['feed'] ?? 'all')));
-$allowedFeeds = ['all', 'crypto', 'crypto_markets', 'crypto_history', 'forex', 'fx_banks', 'fx_history', 'stock_board', 'stock_history', 'stock_quote', 'gold', 'gold_history', 'macro', 'defi', 'rates', 'rates_sbv', 'rates_history', 'commodities', 'commodity_history', 'commodity_quotes', 'commodity_candles', 'forex_quotes', 'forex_candles', 'carbon_quotes', 'carbon_candles', 'fuel_vn', 'macro_vn', 'source_check', 'defi_overview', 'defi_chain_history', 'defi_activity', 'defi_stablecoins', 'defi_yields', 'onchain_network', 'btc_live', 'predictions_live', 'governance_live', 'ai_lab', 'marketing_lab', 'macro_lab'];
+$allowedFeeds = ['all', 'crypto', 'crypto_markets', 'crypto_history', 'forex', 'fx_banks', 'fx_history', 'stock_board', 'stock_history', 'stock_quote', 'gold', 'gold_history', 'macro', 'defi', 'rates', 'rates_sbv', 'rates_history', 'commodities', 'commodity_history', 'commodity_quotes', 'commodity_candles', 'forex_quotes', 'forex_candles', 'carbon_quotes', 'carbon_candles', 'fuel_vn', 'macro_vn', 'source_check', 'defi_overview', 'defi_chain_history', 'defi_activity', 'defi_stablecoins', 'defi_yields', 'onchain_network', 'btc_live', 'predictions_live', 'governance_live', 'ai_lab', 'funds_open', 'fund_history', 'fund_detail', 'etf_board', 'bond_curve', 'bond_market', 'funds_source_check', 'marketing_lab', 'macro_lab'];
 if (!in_array($feed, $allowedFeeds, true)) {
     vneJsonError('Invalid feed parameter.', 400);
 }
-if ($feed === 'source_check') {
+if ($feed === 'source_check' || $feed === 'funds_source_check') {
     vneEnforceRateLimit('market_source_check', 10, 60);
 }
 
@@ -96,6 +102,9 @@ function vneLoadMarketFeedModules(string $feed): void {
     }
     if ($feed === 'predictions_live') {
         require_once __DIR__ . '/core/prediction_markets.php';
+    }
+    if (in_array($feed, ['funds_open', 'fund_history', 'fund_detail', 'etf_board', 'bond_curve', 'bond_market', 'funds_source_check'], true)) {
+        require_once __DIR__ . '/core/funds_bonds.php';
     }
     if ($feed === 'governance_live') {
         require_once __DIR__ . '/core/governance.php';
@@ -516,6 +525,27 @@ if ($feed === 'macro_vn') {
 }
 if ($feed === 'predictions_live') {
     vneJsonSuccess(vneGetPredictionsLive(true));
+}
+if ($feed === 'funds_open') {
+    vneJsonSuccess(vneGetOpenFunds(true));
+}
+if ($feed === 'fund_history') {
+    vneJsonSuccess(vneGetFundHistory((int)($_GET['id'] ?? 0)));
+}
+if ($feed === 'fund_detail') {
+    vneJsonSuccess(vneGetFundDetail((int)($_GET['id'] ?? 0)));
+}
+if ($feed === 'etf_board') {
+    vneJsonSuccess(vneGetEtfBoard(true));
+}
+if ($feed === 'bond_curve') {
+    vneJsonSuccess(vneGetBondCurve(true));
+}
+if ($feed === 'bond_market') {
+    vneJsonSuccess(vneGetBondMarket(true));
+}
+if ($feed === 'funds_source_check') {
+    vneJsonSuccess(vneFbSourceCheck());
 }
 if ($feed === 'rates') {
     vneJsonSuccess(vneGetBankRatesFeed(true));
