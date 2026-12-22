@@ -81,12 +81,7 @@ export const en: LocaleDictionary = {
       'VNECONOMICS is a knowledge-sharing initiative dedicated to the Digital Economy and Technology, focusing on Blockchain, AI, and Big Data applications in Economics and Business.',
   },
   practice: {
-    badge: 'ACTIVE RECALL TRAINING • SM-2 & MISTAKE VAULT',
-    title: 'Digital Economy, Blockchain & AI Practice Arena',
-    desc: 'Combines SM-2 Spaced Repetition flashcards, timed diagnostic quizzes, and a persistent Mistake Vault to close conceptual gaps.',
-    tabArena: 'Quiz Arena',
-    tabFlashcards: 'SM-2 Flashcards',
-    tabMistakes: 'Mistake Vault ({count})',
-    tabQuests: 'Daily Quests',
+    title: 'Practise until you remember it and can use it',
+    desc: 'Free practice in 5 fields: digital economy, blockchain, AI, digital marketing and academic research. Over 250 quiz questions, 25 calculation problem types, FSRS flashcards and timed mock exams.',
   },
 };

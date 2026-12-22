@@ -108,6 +108,7 @@ Quy tắc:
 }
 - diagnosticTag chỉ được chọn 1 trong 4 giá trị: "nham-lan-khai-niem", "bay-ky-thuat", "ngu-canh-vi-mo", "ao-giac-ai".
 - Đáp án đúng phải nằm ở correctIndex (0..3), 3 đáp án còn lại sai nhưng hợp lý, không quá lộ liễu.
+- Đổi vị trí đáp án đúng giữa các câu (đừng luôn đặt ở vị trí thứ hai) và viết bốn đáp án dài xấp xỉ nhau; đáp án đúng không được dài hơn hẳn các đáp án sai.
 - Phần "en" phải hoàn toàn bằng tiếng Anh tự nhiên, không có bất kỳ ký tự tiếng Việt nào.
 
 Tiêu đề VI: ${post.title}

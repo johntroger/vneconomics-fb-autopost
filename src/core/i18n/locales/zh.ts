@@ -81,12 +81,7 @@ export const zh: LocaleDictionary = {
       'VNECONOMICS 致力于传播数字经济与前沿科技知识，重点深耕区块链、人工智能与大数据在经济金融、企业管理及定量科研中的实际应用。',
   },
   practice: {
-    badge: '主动回忆训练 · SM-2 记忆曲线与错题库',
-    title: '数字经济、区块链与 AI 实战竞技场',
-    desc: '结合 SM-2 间隔重复闪卡、限时诊断测验与错题巩固库，系统性夯实核心概念与定量分析能力。',
-    tabArena: '测验竞技场',
-    tabFlashcards: 'SM-2 闪卡',
-    tabMistakes: '错题库（{count}）',
-    tabQuests: '每日任务',
+    title: '练到记得牢、用得上',
+    desc: '免费覆盖 5 个领域：数字经济、区块链、AI、数字营销与学术研究。50 道精编测验题、200 多道文章题（英文）、25 类计算题、FSRS 记忆卡与限时模拟考试。',
   },
 };

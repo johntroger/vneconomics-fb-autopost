@@ -28,7 +28,7 @@ test('LibraryPage, AcademyPage, and SkillsMarketplacePage require VNE Points to 
   assert.match(skillsSrc, /const canDownloadDirectly = unlocked;/);
   assert.match(skillsSrc, /getResourcePointCost\(skill\.pointsCost\)/);
 
-  const practiceSrc = fs.readFileSync(path.join(ROOT, 'src/features/practice/PracticeArenaPage.tsx'), 'utf8');
+  const practiceSrc = fs.readFileSync(path.join(ROOT, 'src/features/practice/sections/practiceUi.tsx'), 'utf8');
   assert.match(practiceSrc, /claimPracticePoints\(/);
   assert.match(practiceSrc, /!hasRegisteredAccount\(\)/);
 });

@@ -79,13 +79,8 @@ export const vi = {
       'VNECONOMICS là một dự án với mục đích chia sẻ những tri thức hữu ích về Kinh tế số và Công nghệ, đặc biệt là những kiến thức về công nghệ Blockchain, AI, & Big Data & ứng dụng của công nghệ trong Kinh tế & Kinh doanh.',
   },
   practice: {
-    badge: 'PHƯƠNG PHÁP LUYỆN TẬP CHỦ ĐỘNG • SM-2 & MISTAKE VAULT',
-    title: 'Đấu trường Luyện tập Kinh tế số, Blockchain & AI',
-    desc: 'Kết hợp khoa học ghi nhớ Spaced Repetition (SM-2), Đấu trường Trắc nghiệm giải thích chuyên sâu và Mistake Vault để vá triệt để lỗ hổng kiến thức.',
-    tabArena: 'Đấu trường Trắc nghiệm',
-    tabFlashcards: 'Flashcard SM-2',
-    tabMistakes: 'Kho Lỗi sai ({count})',
-    tabQuests: 'Nhiệm vụ Hằng ngày',
+    title: 'Luyện tập để nhớ lâu và làm được',
+    desc: 'Miễn phí 5 lĩnh vực: kinh tế số, blockchain, AI, digital marketing, nghiên cứu khoa học. Hơn 250 câu trắc nghiệm, 25 dạng bài tính toán, thẻ ghi nhớ FSRS và thi thử có tính giờ.',
   },
 };
 

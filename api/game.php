@@ -182,6 +182,22 @@ if ($method === 'POST') {
         $points = max(1, min(60, (int)($body['points'] ?? 0)));
         $reason = vneSanitizePlainText((string)($body['reason'] ?? 'Luyện tập VNEconomics'), 180);
         $idem = vneSanitizePlainText((string)($body['idempotency_key'] ?? ''), 120);
+        // Trang Luyện tập: 40 điểm/ngày từ câu trả lời, mỗi nhiệm vụ một lần/ngày (khớp practiceContent.ts và practiceEngine.ts)
+        $arenaAnswerCap = 40;
+        $arenaQuests = ['arena_sprint' => 30, 'srs_review' => 25, 'revenge_mistake' => 35];
+        $arenaKind = ($body['source'] ?? '') === 'arena' ? (string)($body['kind'] ?? '') : null;
+        $arenaPrefix = "arena_{$userId}_" . vneLearnToday() . '_';
+        if ($arenaKind !== null) {
+            $clientKey = substr(preg_replace('/[^a-z0-9]/', '', strtolower((string)($body['key'] ?? ''))), 0, 24);
+            if (isset($arenaQuests[$arenaKind])) {
+                $points = $arenaQuests[$arenaKind];
+                $idem = $arenaPrefix . $arenaKind;
+            } elseif ($arenaKind === 'answers' && $clientKey !== '') {
+                $idem = $arenaPrefix . 'ans_' . $clientKey;
+            } else {
+                vneJsonError('Loại thưởng không hợp lệ.', 400, 'INVALID_REWARD');
+            }
+        }
         if ($idem === '') {
             $idem = 'practice_' . $userId . '_' . gmdate('YmdHi') . '_' . substr(hash('sha256', $reason), 0, 8);
         }
@@ -189,6 +205,17 @@ if ($method === 'POST') {
         $pdo->beginTransaction();
         try {
             ensureServerDailyPointsReset($pdo, $userId);
+            if ($arenaKind === 'answers') {
+                // Khóa dòng điểm để hai yêu cầu đồng thời không cùng vượt trần
+                $pdo->prepare("SELECT total_points FROM user_points WHERE user_id = :u FOR UPDATE")->execute([':u' => $userId]);
+                $capStmt = $pdo->prepare("SELECT COALESCE(SUM(points_delta), 0) FROM user_point_events WHERE user_id = :u AND LEFT(idempotency_key, CHAR_LENGTH(:p1)) = :p2");
+                $capStmt->execute([':u' => $userId, ':p1' => $arenaPrefix . 'ans_', ':p2' => $arenaPrefix . 'ans_']);
+                $points = min($points, $arenaAnswerCap - (int)$capStmt->fetchColumn());
+                if ($points <= 0) {
+                    $pdo->rollBack();
+                    vneJsonError('Đã đạt trần điểm luyện tập hôm nay.', 429, 'DAILY_PRACTICE_CAP');
+                }
+            }
             $ins = $pdo->prepare("INSERT IGNORE INTO user_point_events (user_id, points_delta, action_type, reason, idempotency_key) VALUES (:u, :p, 'complete_lesson', :r, :k)");
             $ins->execute([':u' => $userId, ':p' => $points, ':r' => $reason, ':k' => $idem]);
             if ($ins->rowCount() === 0) {
@@ -200,7 +227,7 @@ if ($method === 'POST') {
             $pdo->commit();
             vneJsonSuccess(['points_added' => $points]);
         } catch (\Throwable $e) {
-            $pdo->rollBack();
+            if ($pdo->inTransaction()) $pdo->rollBack();
             vneJsonError('Không thể cộng điểm luyện tập lúc này.', 500);
         }
     }

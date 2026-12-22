@@ -109,8 +109,8 @@ export function getHubQuests(streak: StreakState = getStreakState(), today = vnD
     q('checkin', { vi: 'Điểm danh', en: 'Check in', zh: '签到' }, { vi: '+20 VNE, giữ chuỗi học', en: '+20 VNE, keeps your streak', zh: '+20 VNE，保持连胜' }, '', streak.checkedToday ? 1 : 0, 1),
     q('lab', { vi: 'Học xong 1 bài thực hành', en: 'Finish 1 hands-on lesson', zh: '完成 1 节实践课' }, { vi: 'Trả lời đúng câu hỏi cuối bài', en: 'Pass the quiz at the end', zh: '通过课末小测' }, '/learn-and-earn/lo-trinh/', a.lab ?? 0, 1),
     q('read', { vi: 'Đọc hiểu 1 bài viết', en: 'Read 1 article', zh: '阅读 1 篇文章' }, { vi: '+10 VNE mỗi bài mới', en: '+10 VNE per new article', zh: '每篇新文章 +10 VNE' }, '/tin-kinh-te-viet-nam/', a.read ?? 0, 1),
-    q('practice', { vi: 'Làm 1 lượt trắc nghiệm', en: 'Complete 1 quiz round', zh: '完成 1 轮测验' }, { vi: 'Đấu trường Luyện tập', en: 'Practice Arena', zh: '实战竞技场' }, '/luyen-tap/', practice, 1),
-    q('srs', { vi: 'Ôn 5 thẻ ghi nhớ', en: 'Review 5 flashcards', zh: '复习 5 张闪卡' }, { vi: 'Lặp lại ngắt quãng để nhớ lâu', en: 'Spaced repetition for lasting memory', zh: '间隔重复，记得更久' }, '/luyen-tap/', srs, 5),
+    q('practice', { vi: 'Làm 1 lượt trắc nghiệm', en: 'Complete 1 quiz round', zh: '完成 1 轮测验' }, { vi: 'Mười câu trang chọn sẵn cho bạn', en: 'Ten questions picked for you', zh: '为你挑选的十道题' }, '/luyen-tap/phien-hom-nay/', practice, 1),
+    q('srs', { vi: 'Ôn 5 thẻ ghi nhớ', en: 'Review 5 flashcards', zh: '复习 5 张闪卡' }, { vi: 'Lặp lại ngắt quãng để nhớ lâu', en: 'Spaced repetition for lasting memory', zh: '间隔重复，记得更久' }, '/luyen-tap/the-ghi-nho/', srs, 5),
   ];
 }
 

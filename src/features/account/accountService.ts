@@ -232,6 +232,9 @@ export function exportFullLearnerBackup(): string {
     'vne_srs_progress_v1',
     'vne_mistake_vault_v1',
     'vne_practice_history_v1',
+    'vne_practice_attempts_v1',
+    'vne_practice_exams_v1',
+    'vne_card_settings_v1',
   ];
   const dump: Record<string, unknown> = { exportedAt: new Date().toISOString(), app: 'VNEconomics' };
   for (const k of keys) {

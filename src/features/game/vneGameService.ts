@@ -512,7 +512,11 @@ export function spendVnePoints(cost: number, reason: string): { ok: boolean; mes
   return { ok: true, message: tx({ vi: `Đã sử dụng ${cost} VNE Points.`, en: `Spent ${cost} VNE Points.`, zh: `已使用 ${cost} VNE 积分。` }), state: next };
 }
 
-export function claimPracticePoints(points: number, reason: string): {
+/**
+ * `arena` là phần thưởng của trang Luyện tập: máy chủ tự áp mức thưởng nhiệm vụ và trần mỗi ngày.
+ * Các trang mô phỏng gọi hàm này để trả vốn và lãi nên không mang trần đó.
+ */
+export function claimPracticePoints(points: number, reason: string, arena?: { kind: 'answers' | 'arena_sprint' | 'srs_review' | 'revenge_mistake'; key: string }): {
   ok: boolean;
   requiresAccount: boolean;
   message: string;
@@ -540,7 +544,7 @@ export function claimPracticePoints(points: number, reason: string): {
     return fetch('/api/game.php', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-      body: JSON.stringify({ action: 'practice_reward', points, reason }),
+      body: JSON.stringify({ action: 'practice_reward', points, reason, ...(arena ? { source: 'arena', ...arena } : {}) }),
     });
   }).catch(() => {});
   return {
