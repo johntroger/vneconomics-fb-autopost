@@ -229,9 +229,9 @@ export const HomeInteractiveLabsBento: React.FC<{ isEn: boolean }> = ({ isEn }) 
             {
               to: '/mo-phong/hoi-dong-khoa-hoc/',
               icon: Scale,
-              tag: 'Q1 同行评审 · APA 7',
+              tag: '9 课 · Crossref',
               title: '学术同行评审委员会',
-              desc: '审计参考文献、检验心理测量效度 (CR、AVE、HTMT)，并模拟 4 轮国际期刊审稿。',
+              desc: '9 课：研究空白、样本量、CR/AVE/HTMT、p 值操纵、撤稿核查，并担任审稿人评审 6 份稿件。',
             },
             {
               to: '/mo-phong/ai-data-lab/',
@@ -274,9 +274,9 @@ export const HomeInteractiveLabsBento: React.FC<{ isEn: boolean }> = ({ isEn }) 
             {
               to: '/mo-phong/hoi-dong-khoa-hoc/',
               icon: Scale,
-              tag: 'Q1 Peer-Review · APA 7',
+              tag: '9 lessons · Crossref',
               title: 'Academic Peer-Review Council',
-              desc: 'Audit citations, test psychometric power (CR, AVE, HTMT), and simulate 4-round journal review.',
+              desc: '9 lessons: research gaps, sample size, CR/AVE/HTMT, p-hacking, retraction checks, and six manuscripts to review.',
             },
             {
               to: '/mo-phong/ai-data-lab/',
@@ -318,9 +318,9 @@ export const HomeInteractiveLabsBento: React.FC<{ isEn: boolean }> = ({ isEn }) 
             {
               to: '/mo-phong/hoi-dong-khoa-hoc/',
               icon: Scale,
-              tag: 'Chuẩn Q1 · APA 7',
+              tag: '9 bài · Crossref',
               title: 'Hội đồng Phản biện Khoa học',
-              desc: 'Rà soát trích dẫn APA 7, kiểm định độ tin cậy thang đo (CR, AVE, HTMT) & mô phỏng 4 vòng phản biện.',
+              desc: '9 bài: khoảng trống, cỡ mẫu, thang đo CR/AVE/HTMT, p-hacking, kiểm trích dẫn và 6 hồ sơ để tập phản biện.',
             },
             {
               to: '/mo-phong/ai-data-lab/',

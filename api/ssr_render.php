@@ -1228,20 +1228,78 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             $schemas[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faqEntities];
         }
     }
-    // 4g. Hội đồng Phản biện Khoa học, Tâm trắc học & Liêm chính Q1 (/mo-phong/hoi-dong-khoa-hoc/)
+    // 4g. Phòng Thí nghiệm Phản biện Khoa học (/mo-phong/hoi-dong-khoa-hoc/ và /mo-phong/hoi-dong-khoa-hoc/<bài>/).
+    // Danh sách bài phải khớp src/features/sim/council/acContent.ts (tests/academic_council.test.mjs kiểm).
     elseif (count($segments) >= 2 && $segments[0] === 'mo-phong' && $segments[1] === 'hoi-dong-khoa-hoc') {
-        $title = 'Hội đồng Phản biện Khoa học, Tâm trắc học & Liêm chính Q1 | VNEconomics';
-        $desc = 'Thẩm định Research Gap trước bẫy Desk-Reject, mô phỏng Lực thống kê (1-Beta), CR/AVE/HTMT, kiểm toán trích dẫn APA 7 + Crossref DOI thật và đấu trường bình duyệt 4 vòng chuẩn Q1.';
-        $bodyHtml = '<section><h1>' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . '</h1><p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p></section>';
-        $schemas[] = [
-            '@context' => 'https://schema.org',
-            '@type' => 'WebApplication',
-            'name' => 'VNEconomics Academic Peer-Review Council & Research Integrity Lab',
-            'applicationCategory' => 'EducationalApplication',
-            'operatingSystem' => 'Web',
-            'url' => $baseUrl . '/mo-phong/hoi-dong-khoa-hoc/',
-            'description' => $desc,
+        $L = static fn(string $vi, string $en, string $zh): string => $isZh ? $zh : ($isEn ? $en : $vi);
+        $li = $isZh ? 2 : ($isEn ? 1 : 0);
+        $escC = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
+        $acModules = [
+            'khoang-trong-nghien-cuu' => ['Khoảng trống nghiên cứu: "chưa ai làm ở Việt Nam" có đúng không?', 'Research gaps: is "nobody has studied this in Vietnam" true?', '研究空白："越南还没人研究过"是真的吗？', 'Gõ từ khóa đề tài, quét bài báo thật trên Crossref để xem ai đã làm, đăng ở đâu, năm nào, và đã có bài nào về Việt Nam. Sau đó chấm khoảng trống theo ba cấp hội đồng và tạo câu truy vấn Scopus, Web of Science.', 'Type your topic keywords and scan real papers on Crossref to see who has done it, where, when, and whether Vietnam is already covered. Then grade your gap at three council levels and generate Scopus and Web of Science queries.', '输入选题关键词，在 Crossref 上扫描真实论文，看谁做过、发表在哪、哪一年、是否已有关于越南的研究。然后按三个评审级别给研究空白打分，并生成 Scopus 与 Web of Science 检索式。'],
+            'co-mau-luc-thong-ke' => ['Cỡ mẫu và lực thống kê: vì sao "10 lần số mũi tên" không đủ', 'Sample size and power: why the "10-times rule" is not enough', '样本量与统计功效：为什么"10 倍法则"不够', 'Tính cỡ mẫu bằng phân phối F phi trung tâm như G*Power, so với căn bậc hai nghịch đảo của PLS-SEM và quy tắc 10 lần. Chạy 400 nghiên cứu giả lập để tự kiểm chứng con số và thấy nghiên cứu thiếu lực thổi phồng hiệu ứng ra sao.', 'Compute sample size with the noncentral F distribution, as G*Power does, and compare it with the PLS-SEM inverse square root method and the 10-times rule. Run 400 simulated studies to verify the number and see how underpowered studies inflate effects.', '像 G*Power 一样用非中心 F 分布计算样本量，并与 PLS-SEM 的平方根倒数法和 10 倍法则比较。运行 400 个模拟研究来验证结果，看功效不足的研究如何夸大效应。'],
+            'thang-do-cr-ave-htmt' => ['Kiểm định thang đo: Alpha, CR, AVE, HTMT trên dữ liệu của bạn', 'Scale validation: alpha, CR, AVE and HTMT on your own data', '量表检验：用你自己的数据计算 Alpha、CR、AVE、HTMT', 'Tải tệp CSV khảo sát Likert hoặc dùng bộ mẫu để tính hệ số tải, Cronbach alpha, CR, AVE, Fornell–Larcker, HTMT kèm khoảng tin cậy bootstrap và kiểm tra Harman. Thử thêm mục hỏi hỏng, sai lệch phương pháp chung để thấy chỉ số nào bắt được lỗi.', 'Upload a Likert survey CSV or use the sample to compute loadings, Cronbach’s alpha, CR, AVE, Fornell–Larcker, HTMT with bootstrap intervals and Harman’s test. Add broken items or common method bias and see which index catches the problem.', '上传李克特量表 CSV 或使用示例数据，计算因子载荷、Cronbach α、CR、AVE、Fornell–Larcker、带自助法区间的 HTMT 以及 Harman 检验。加入有问题的题项或共同方法偏差，看哪个指标能发现问题。'],
+            'noi-sinh-nhan-qua' => ['Nội sinh và nhân quả: OLS, biến công cụ, khác biệt trong khác biệt', 'Endogeneity and causality: OLS, instruments and difference-in-differences', '内生性与因果：OLS、工具变量与双重差分', 'Dữ liệu mô phỏng có sẵn đáp án: bỏ sót một biến là OLS sai có hệ thống, tăng mẫu không cứu được. Thử biến công cụ mạnh, yếu, vi phạm loại trừ; thử DiD khi xu hướng song song đúng và sai.', 'Simulated data with a known answer: omit one variable and OLS is systematically wrong, no matter how large the sample. Try strong, weak and invalid instruments, then DiD with and without parallel trends.', '已知答案的模拟数据：遗漏一个变量，OLS 就会系统性出错，加大样本也无济于事。试用强、弱、无效的工具变量，再看平行趋势成立与不成立时的双重差分。'],
+            'p-hacking-tai-lap' => ['P-hacking và khủng hoảng tái lập: nhào nặn đến khi p < 0,05', 'P-hacking and the replication crisis: torturing data until p < 0.05', 'P 值操纵与可重复性危机：把数据折腾到 p < 0.05', 'Bật từng thủ thuật (đo hai biến phụ thuộc, thu thêm mẫu, tách nhóm, bỏ điều kiện, loại ngoại lai) trên dữ liệu không có hiệu ứng nào và xem tỷ lệ "phát hiện" giả tăng từ 5% lên hơn 80%. Tính xác suất một kết quả có ý nghĩa là thật.', 'Switch on each trick (two outcomes, adding participants, subgroups, dropping a condition, removing outliers) on data with no effect at all and watch false discoveries climb from 5% to over 80%. Then compute the chance that a significant result is true.', '在完全没有效应的数据上逐一开启各种手法（两个因变量、追加样本、分组、删除条件、剔除离群值），看假"发现"率如何从 5% 升到 80% 以上。再计算显著结果为真的概率。'],
+            'thanh-tra-so-lieu-grim-statcheck' => ['Thanh tra số liệu: GRIM, giới hạn SD và statcheck', 'Data forensics: GRIM, SD bounds and statcheck', '数据核查：GRIM、标准差界限与 statcheck', 'Dán đoạn kết quả thống kê, trang tính lại từng p-value và chỉ ra chỗ khai sai. Kiểm tra trung bình trong bảng có thể tồn tại với cỡ mẫu đó không. Đây là hai phép kiểm người bình duyệt làm được chỉ từ bản PDF.', 'Paste a results paragraph and the page recomputes every p-value and flags misreporting. Check whether a reported mean can exist at that sample size. Both checks need nothing but the PDF.', '粘贴结果段落，页面会重新计算每个 p 值并标出误报。检查所报告的均值在该样本量下是否可能存在。审稿人只凭 PDF 就能做这两项检查。'],
+            'trich-dan-apa-bai-bi-rut' => ['Kiểm toán trích dẫn: APA 7, DOI giả và bài đã bị rút', 'Citation audit: APA 7, fake DOIs and retracted papers', '引文审计：APA 7、虚假 DOI 与被撤稿论文', 'Dán bài và danh mục tài liệu: tìm trích dẫn mồ côi, tài liệu thừa, lỗi APA 7, câu chữ sáo rỗng. Đối chiếu từng mục với Crossref để bắt DOI không tồn tại, DOI trỏ sang bài khác, bài đã bị rút và gợi ý DOI còn thiếu.', 'Paste your text and reference list to find orphan citations, unused entries, APA 7 errors and clichés. Each entry is checked against Crossref to catch non-existent DOIs, DOIs pointing to another paper, retracted papers and missing DOIs.', '粘贴正文与参考文献：查找孤立引用、多余条目、APA 7 错误与套话。逐条与 Crossref 核对，发现不存在的 DOI、指向其他论文的 DOI、已撤稿论文，并建议缺失的 DOI。'],
+            'khai-bao-ai-liem-chinh' => ['Khai báo AI và liêm chính: làm gì được, gì phải khai, gì bị cấm', 'AI disclosure and integrity: allowed, disclosed or forbidden', 'AI 披露与诚信：可做、须披露、被禁止', '10 tình huống thật của sinh viên và giảng viên theo Thông tư 49/2026/TT-BGDĐT, hướng dẫn liêm chính của Bộ Khoa học và Công nghệ và thông lệ COPE. Tạo sẵn đoạn khai báo dùng AI và bảng đóng góp tác giả CRediT.', 'Ten realistic student and faculty cases under Vietnam’s Circular 49/2026/TT-BGDDT, the Ministry of Science and Technology integrity guidance and COPE practice. Generate an AI-use statement and a CRediT author contribution statement.', '依据越南第 49/2026/TT-BGDDT 号通知、科技部诚信指引与 COPE 惯例，判断 10 个师生真实情境。自动生成 AI 使用声明与 CRediT 作者贡献声明。'],
+            'dau-truong-phan-bien' => ['Đấu trường phản biện: bạn ngồi ghế Reviewer #2', 'Peer-review arena: you are Reviewer #2', '评审竞技场：你就是审稿人 #2', 'Nhận một hồ sơ bản thảo có lỗi cài sẵn, qua 4 vòng: sàng lọc, tìm lỗi, ra quyết định, trả lời phản biện. Chấm điểm theo đáp án, đạt từ 75/100 nhận VNE. Hoặc đưa hồ sơ của chính bạn ra 4 vòng hội đồng với 6 kiểu phản biện.', 'Receive a manuscript file with planted flaws and go through four rounds: screening, finding flaws, recommending a decision, answering reviewers. Score 75/100 against the answer key to earn VNE. Or put your own project through a four-round council with six reviewer types.', '接收一份预埋缺陷的稿件档案，经历四轮：初审、找错、给出决定、回复审稿意见。按答案评分，达到 75/100 可获 VNE。也可让自己的课题接受六类审稿人的四轮评审。'],
         ];
+        $acFaq = [
+            ['Bản thảo và dữ liệu khảo sát của tôi có bị gửi đi đâu không?', 'Are my manuscript and survey data sent anywhere?', '我的稿件和问卷数据会被发送到别处吗？', 'Tệp CSV và phần thân bài được xử lý ngay trên trình duyệt, không tải lên máy chủ VNEconomics. Khi bạn bấm đối chiếu Crossref, từng dòng tài liệu tham khảo hoặc từ khóa đề tài được gửi tới Crossref để tra cứu. Khi bạn bấm hỏi Cố vấn AI, các con số tóm tắt được gửi tới nhà cung cấp AI bằng khóa của bạn.', 'The CSV and body text are processed in your browser and are not uploaded to VNEconomics. When you press the Crossref check, reference lines or topic keywords are sent to Crossref. When you ask the AI advisor, summary numbers are sent to your AI provider with your own key.', 'CSV 与正文都在浏览器中处理，不会上传到 VNEconomics。点击 Crossref 核对时，参考文献条目或选题关键词会发送给 Crossref。向 AI 顾问提问时，摘要数字会用你自己的密钥发送给 AI 服务商。'],
+            ['Các chỉ số có giống SmartPLS, SPSS, G*Power không?', 'Do the numbers match SmartPLS, SPSS and G*Power?', '计算结果与 SmartPLS、SPSS、G*Power 一致吗？', 'Cỡ mẫu dùng cùng công thức F phi trung tâm với G*Power (f² = 0,15, 1 biến: N = 55; 5 biến, kiểm định cả mô hình: N = 92). Cronbach alpha (chuẩn hóa) và HTMT tính từ ma trận tương quan như định nghĩa. Hệ số tải dùng thành phần chính của từng khái niệm nên gần PLS nhưng không trùng khít, và cao hơn CFA một chút. Dùng để học và kiểm nhanh; báo cáo chính thức nên chạy lại bằng phần mềm chuyên dụng.', 'Sample size uses the same noncentral F formula as G*Power (f² = 0.15, one predictor: N = 55; five predictors, whole-model test: N = 92). Standardised Cronbach’s alpha and HTMT come from the correlation matrix by definition. Loadings use each construct’s principal component, so they are close to but not identical to PLS, and slightly higher than CFA. Use it for learning and quick checks; rerun in dedicated software for formal reporting.', '样本量使用与 G*Power 相同的非中心 F 公式（f² = 0.15，1 个预测变量：N = 55；5 个预测变量整体检验：N = 92）。Cronbach α（标准化）与 HTMT 按定义由相关矩阵计算。载荷使用各构念的主成分，因此接近但不等同于 PLS，且略高于 CFA。适合学习与快速检查；正式报告请用专业软件重新计算。'],
+            ['Crossref báo không tìm thấy DOI thì có chắc là tài liệu giả không?', 'If Crossref cannot find a DOI, is the reference certainly fake?', 'Crossref 找不到 DOI，就一定是假文献吗？', 'Không chắc. Một số DOI do DataCite hoặc cơ quan khác cấp, và nhiều tạp chí Việt Nam chưa đăng ký DOI. Hãy mở https://doi.org/ kèm mã DOI và tìm tiêu đề trên Google Scholar trước khi kết luận.', 'Not necessarily. Some DOIs are registered with DataCite or other agencies, and many Vietnamese journals have no DOI. Open https://doi.org/ with the DOI and search the title on Google Scholar before concluding.', '不一定。部分 DOI 由 DataCite 等机构注册，许多越南期刊没有 DOI。下结论前请打开 https://doi.org/ 加 DOI，并在 Google Scholar 上搜索标题。'],
+            ['Điểm hội đồng ở đây có thay được phản biện thật không?', 'Does the council score replace real peer review?', '这里的评审分数能取代真实的同行评审吗？', 'Không. Phần chấm khoảng trống và 4 vòng hội đồng là quy tắc sư phạm do VNEconomics đặt ra để luyện tập, không dự báo khả năng được nhận đăng. Các phép tính thống kê thì là thật.', 'No. The gap score and four-round council follow teaching rules written by VNEconomics for practice; they do not predict acceptance. The statistical calculations are real.', '不能。研究空白评分与四轮评审是 VNEconomics 为练习而设的教学规则，不能预测录用结果。统计计算则是真实的。'],
+            ['Công cụ này có phát hiện bài viết bằng AI không?', 'Can this tool detect AI-written text?', '该工具能检测 AI 撰写的文本吗？', 'Không, và trang không khẳng định điều đó. Phần kiểm tra văn phong chỉ đánh dấu cụm từ sáo rỗng hay gặp, người viết cũng dùng. Không nên dùng nó làm bằng chứng buộc tội sinh viên.', 'No, and it does not claim to. The style check only marks common clichés that people also write. Do not use it as evidence against a student.', '不能，本页也不作此声称。文风检查只标记常见套话，人类作者也会使用。不应将其作为指控学生的证据。'],
+        ];
+        $acBase = $baseUrl . $localePrefix . '/mo-phong/hoi-dong-khoa-hoc/';
+        $modSlug = $segments[2] ?? '';
+        $courseName = $L('Phòng Thí nghiệm Phản biện Khoa học', 'Peer Review Lab', '同行评审实验室');
+        $listHtml = '<ol>';
+        foreach ($acModules as $slug => $t) {
+            $listHtml .= '<li><a href="' . $escC($acBase . $slug . '/') . '">' . $escC($t[$li]) . '</a>: ' . $escC($t[$li + 3]) . '</li>';
+        }
+        $listHtml .= '</ol>';
+        if ($modSlug !== '' && isset($acModules[$modSlug])) {
+            $t = $acModules[$modSlug];
+            $idx = array_search($modSlug, array_keys($acModules), true) + 1;
+            $title = $t[$li] . ': ' . $L('bài ' . $idx . ' Phòng Thí nghiệm Phản biện Khoa học | VNEconomics', 'lesson ' . $idx . ' Peer Review Lab | VNEconomics', '第 ' . $idx . ' 课 同行评审实验室 | VNEconomics');
+            $desc = $t[$li + 3] . ' ' . $L('Tính thật trên trình duyệt, miễn phí.', 'Computed in your browser, free.', '在浏览器中真实计算，免费。');
+            $bodyHtml = '<section><h1>' . $escC($t[$li]) . '</h1><p>' . $escC($desc) . '</p><h2>' . $escC($L('Các bài trong phòng thí nghiệm', 'Lessons in this lab', '实验室课程')) . '</h2>' . $listHtml
+                . '<p><a href="' . $escC($acBase) . '">' . $escC('← ' . $courseName) . '</a></p></section>';
+            $schemas[] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'LearningResource',
+                'name' => $t[$li],
+                'description' => $desc,
+                'url' => $acBase . $modSlug . '/',
+                'learningResourceType' => 'Interactive simulation',
+                'educationalLevel' => 'Intermediate',
+                'isAccessibleForFree' => true,
+                'isPartOf' => ['@type' => 'Course', 'name' => $courseName, 'url' => $acBase],
+            ];
+        } else {
+            $title = $L('Hội đồng Khoa học mô phỏng: khoảng trống, cỡ mẫu, HTMT, nhân quả, p-hacking, kiểm trích dẫn, phản biện | VNEconomics', 'Academic Council simulator: research gaps, sample size, HTMT, causality, p-hacking, citation checks, peer review | VNEconomics', '学术评审模拟：研究空白、样本量、HTMT、因果、p 值操纵、引文核查与同行评审 | VNEconomics');
+            $desc = $L('9 bài thực hành cho sinh viên, học viên cao học và nhà nghiên cứu trẻ: quét khoảng trống trên Crossref, tính cỡ mẫu và lực thống kê, kiểm thang đo bằng CR, AVE, HTMT trên dữ liệu của bạn, nội sinh với biến công cụ và khác biệt trong khác biệt, p-hacking, thanh tra số liệu GRIM và statcheck, kiểm trích dẫn và bài bị rút, khai báo dùng AI, đấu trường phản biện.', '9 hands-on lessons for students and early-career researchers: scan research gaps on Crossref, compute sample size and power, test scales with CR, AVE and HTMT on your own data, handle endogeneity with instrumental variables and difference-in-differences, see p-hacking, audit numbers with GRIM and statcheck, check citations and retractions, declare AI use, and review manuscripts in the arena.', '面向学生与青年研究者的 9 个动手实验：在 Crossref 扫描研究空白，计算样本量与功效，用你的数据检验 CR、AVE、HTMT，用工具变量与双重差分处理内生性，了解 p 值操纵，用 GRIM 与 statcheck 核查数字，核对引文与撤稿，披露 AI 使用，并在竞技场评审稿件。');
+            $faqHtml = '';
+            $faqEntities = [];
+            foreach ($acFaq as $f) {
+                $faqHtml .= '<h3>' . $escC($f[$li]) . '</h3><p>' . $escC($f[$li + 3]) . '</p>';
+                $faqEntities[] = ['@type' => 'Question', 'name' => $f[$li], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[$li + 3]]];
+            }
+            $bodyHtml = '<section><h1>' . $escC($courseName) . '</h1><p>' . $escC($desc) . '</p><h2>' . $escC($L('Lộ trình 9 bài', 'The 9-lesson path', '9 课学习路线')) . '</h2>' . $listHtml
+                . '<h2>' . $escC($L('Câu hỏi thường gặp', 'Frequently asked questions', '常见问题')) . '</h2>' . $faqHtml . '</section>';
+            $schemas[] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'Course',
+                'name' => $courseName,
+                'description' => $desc,
+                'url' => $acBase,
+                'isAccessibleForFree' => true,
+                'provider' => ['@type' => 'Organization', 'name' => 'VNEconomics', 'url' => $baseUrl . '/'],
+            ];
+            $schemas[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faqEntities];
+        }
     }
     // 4g2. Mô phỏng Blockchain cho sinh viên (/mo-phong/blockchain/ và /mo-phong/blockchain/<bài>/).
     // Danh sách bài phải khớp src/features/sim/blockchain/blockchainContent.ts (tests/blockchain_sim.test.mjs kiểm).

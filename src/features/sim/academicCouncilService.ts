@@ -1,3 +1,5 @@
+import { regressionPower } from './council/acModels.ts';
+
 export type CouncilTierId = 'undergrad_thesis' | 'institutional_grant' | 'q1_journal';
 
 export type ResearchTopicId =
@@ -433,7 +435,7 @@ export function buildAcademicDatabaseQueries(topicKeywords: string, yearFrom = 2
   const coreExpr = quoted.length === 1 ? quoted[0] : `${quoted[0]} AND (${quoted.slice(1).join(' OR ')})`;
 
   const scopusQuery = `TITLE-ABS-KEY(${coreExpr}) AND PUBYEAR > ${yearFrom - 1} AND DOCTYPE(ar) AND (LIMIT-TO(SUBJAREA, "BUSI") OR LIMIT-TO(SUBJAREA, "ECON"))`;
-  const wosQuery = `TS=(${coreExpr}) AND PY=(${yearFrom}-2026) AND DT=(Article OR Early Access)`;
+  const wosQuery = `TS=(${coreExpr}) AND PY=(${yearFrom}-${new Date().getFullYear()}) AND DT=(Article OR Early Access)`;
   return { scopusQuery, wosQuery };
 }
 
@@ -478,29 +480,9 @@ export interface PsychometricResult {
   diagnosticsEn: string[];
 }
 
-/** Standard normal CDF approximation (Abramowitz & Stegun) */
-function normalCdf(z: number): number {
-  const t = 1 / (1 + 0.2316419 * Math.abs(z));
-  const d = 0.3989422804014327 * Math.exp((-z * z) / 2);
-  const p =
-    d *
-    t *
-    (0.31938153 +
-      t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
-  return z > 0 ? 1 - p : p;
-}
-
-/**
- * Approximates statistical power (1 - beta) for multiple regression / PLS path
- * using Cohen's f^2 and non-centrality parameter lambda = f^2 * N.
- */
+/** Lực thống kê thật của một hệ số đường dẫn: F phi trung tâm, bậc tự do (1, N − k − 1), α = 5%. */
 export function computeStatisticalPowerPct(sampleN: number, effectF2: number, arrowsK: number): number {
-  const dfPenalty = Math.max(0, arrowsK - 1) * 0.12;
-  const ncp = Math.max(0.01, effectF2 * Math.max(20, sampleN - arrowsK - 1));
-  const zCrit = 1.96 + dfPenalty; // two-tailed alpha = 0.05 adjusted for predictors
-  const zEffect = Math.sqrt(ncp);
-  const power = normalCdf(zEffect - zCrit);
-  return Math.round(clamp(power * 100, 8, 99.9) * 10) / 10;
+  return Math.round(regressionPower(sampleN, effectF2, arrowsK) * 1000) / 10;
 }
 
 export function evaluatePsychometrics(input: PsychometricInput): PsychometricResult {
@@ -519,9 +501,8 @@ export function evaluatePsychometrics(input: PsychometricInput): PsychometricRes
   const compositeReliability = Math.round(((sumL * sumL) / (sumL * sumL + sumErr)) * 1000) / 1000;
   const ave = Math.round((l * l) * 1000) / 1000;
 
-  // HTMT approximation: inter-construct correlation / sqrt(reliability_i * reliability_j)
-  const htmtRatio =
-    Math.round((input.interConstructCorr / Math.max(0.5, compositeReliability * 0.95)) * 1000) / 1000;
+  // HTMT ≈ tương quan giữa hai biến tổng hợp đã hiệu chỉnh độ tin cậy (hai khái niệm cùng độ tin cậy CR)
+  const htmtRatio = Math.round((input.interConstructCorr / Math.max(0.5, compositeReliability)) * 1000) / 1000;
 
   const cmbBaseMap: Record<DataDesignStrategy, number> = {
     cross_sectional_single: 64,
@@ -735,10 +716,10 @@ function extractCitationKeys(text: string): { display: string; authorToken: stri
     }
   }
   // Match narrative citations like Kotler (2012) or Nguyễn Văn An (2021)
-  const narrRegex = /\b([A-ZÀ-ỸĐ][A-Za-zÀ-ỹĐđ.-]+(?:\s+(?:&|and|và|et al\.|[A-ZÀ-ỸĐ][A-Za-zÀ-ỹĐđ.-]+)){0,3})\s+\(((?:19|20)\d{2}[a-z]?)\)/g;
+  const narrRegex = /(?<!\p{L})(\p{Lu}[\p{L}.-]+(?:\s+(?:&|and|và|cộng sự|et al\.|\p{Lu}[\p{L}.-]+)){0,4})\s+\(((?:19|20)\d{2}[a-z]?)\)/gu;
   let nm: RegExpExecArray | null;
   while ((nm = narrRegex.exec(text)) !== null) {
-    const rawAuthor = nm[1].trim();
+    const rawAuthor = nm[1].replace(/^(?:Theo|Như|Của|Và|Khi|Tuy nhiên|However|While|As|In|See|Following|And)\s+/u, '').trim();
     const firstWord = rawAuthor.split(/[\s,&]+/)[0]?.toLowerCase() || '';
     if (firstWord && !results.some((r) => r.authorToken === firstWord && r.year === nm![2])) {
       results.push({ display: `${rawAuthor} (${nm[2]})`, authorToken: firstWord, year: nm[2] });
@@ -960,56 +941,6 @@ export function auditAcademicManuscript(params: {
     academicToneScore,
     findings,
   };
-}
-
-export interface CrossrefVerificationEntry {
-  doi: string;
-  exists: boolean;
-  title?: string;
-  journal?: string;
-  year?: number;
-  authors?: string;
-  error?: string;
-}
-
-export async function verifyDoiViaCrossref(doi: string): Promise<CrossrefVerificationEntry> {
-  const cleanDoi = doi.trim().replace(/^https?:\/\/doi\.org\//i, '');
-  try {
-    const res = await fetch(`https://api.crossref.org/works/${encodeURIComponent(cleanDoi)}`, {
-      headers: { Accept: 'application/json' },
-    });
-    if (res.status === 404) {
-      return { doi: cleanDoi, exists: false, error: 'DOI not found in Crossref registry' };
-    }
-    if (!res.ok) {
-      return { doi: cleanDoi, exists: false, error: `Crossref HTTP ${res.status}` };
-    }
-    const json = await res.json();
-    const msg = json?.message || {};
-    const title = Array.isArray(msg.title) ? String(msg.title[0] || '') : '';
-    const journal = Array.isArray(msg['container-title']) ? String(msg['container-title'][0] || '') : '';
-    const year = msg?.issued?.['date-parts']?.[0]?.[0];
-    const authors = Array.isArray(msg.author)
-      ? msg.author
-          .slice(0, 3)
-          .map((a: { family?: string; given?: string }) => [a.family, a.given].filter(Boolean).join(', '))
-          .join('; ')
-      : '';
-    return {
-      doi: cleanDoi,
-      exists: true,
-      title,
-      journal,
-      year: typeof year === 'number' ? year : undefined,
-      authors,
-    };
-  } catch (err) {
-    return {
-      doi: cleanDoi,
-      exists: false,
-      error: err instanceof Error ? err.message : 'Network error',
-    };
-  }
 }
 
 // ============================================================================
