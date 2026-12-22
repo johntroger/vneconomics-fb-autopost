@@ -182,6 +182,17 @@ export const SIM_MENU_ITEMS: SimMenuEntry[] = [
     accentColor: '#2563EB',
   },
   {
+    slug: 'an-toan-so',
+    to: '/mo-phong/an-toan-so/',
+    titleVi: 'Phòng An toàn số & Chống lừa đảo',
+    titleEn: 'Digital Safety & Scam Lab',
+    titleZh: '数字安全与反诈实验室',
+    descVi: '8 bài: đọc đường link, hộp thư giả, Ponzi, sàn đầu tư giả, cuộc gọi lừa đảo, mật khẩu, giờ đầu sau khi bị lừa',
+    descEn: '8 lessons: reading links, phishing inbox, Ponzi schemes, fake brokers, scam calls, passwords, the first hour',
+    descZh: '8 课：读懂链接、钓鱼信息、庞氏骗局、假投资平台、诈骗电话、密码、被骗后第一小时',
+    accentColor: '#9F1239',
+  },
+  {
     slug: 'kinh-te-hoc-hanh-vi',
     to: '/mo-phong/kinh-te-hoc-hanh-vi/',
     titleVi: 'Phòng Kinh tế học hành vi',
@@ -314,7 +325,7 @@ export const SIM_MENU_GROUPS: SimMenuGroup[] = [
     titleVi: 'Kinh tế & Tài chính',
     titleEn: 'Economics & Finance',
     titleZh: '经济与金融',
-    slugs: ['tai-chinh-ca-nhan', 'kinh-te-hoc-hanh-vi', 'san-vi-mo', 'chinh-sach-tien-te', 'kinh-te-nen-tang', 'khoi-nghiep-goi-von'],
+    slugs: ['tai-chinh-ca-nhan', 'kinh-te-hoc-hanh-vi', 'an-toan-so', 'san-vi-mo', 'chinh-sach-tien-te', 'kinh-te-nen-tang', 'khoi-nghiep-goi-von'],
   },
   {
     id: 'academic',

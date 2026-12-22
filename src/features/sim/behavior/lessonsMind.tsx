@@ -115,7 +115,7 @@ export const AnchorLesson: React.FC<LessonProps> = ({ done, onPass, onSummary })
           head={[t3('Câu hỏi', 'Question', '问题'), t3('Mốc cho sẵn', 'Given number', '参考数'), t3('Bạn đoán', 'Your guess', '你的估计'), t3('Đáp án', 'Answer', '答案'), t3('Vị trí giữa hai mốc', 'Position between the two', '两参考数间的位置')]}
           rows={full(answers).map((a, i) => {
             const it = anchorItem(answers[i].id) as (typeof ANCHOR_ITEMS)[number];
-            return [tx(it.q), `${a.isHigh ? '↑' : '↓'} ${fmtNum(a.isHigh ? a.high : a.low)}`, fmtNum(a.estimate), `${fmtNum(it.truth)} ${tx(it.unit)}`, p100(anchorPosition(a), 0)];
+            return [<span className="block whitespace-normal min-w-[9rem]">{tx(it.q)}</span>, `${a.isHigh ? '↑' : '↓'} ${fmtNum(a.isHigh ? a.high : a.low)}`, fmtNum(a.estimate), `${fmtNum(it.truth)} ${tx(it.unit)}`, p100(anchorPosition(a), 0)];
           })}
         />
       </ResultCard>

@@ -91,7 +91,7 @@ let catalogCache: LessonCatalog | null = null;
 
 async function loadCatalog(): Promise<LessonCatalog> {
   if (catalogCache) return catalogCache;
-  const [startup, finance, blockchain, defi, dao, macro, monetary, ai, marketing, seo, ecomops, behavior, platform] = await Promise.all([
+  const [startup, finance, blockchain, defi, dao, macro, monetary, ai, marketing, seo, ecomops, safety, behavior, platform] = await Promise.all([
     import('../../sim/startup/suContent.ts').then((m) => m.SU_MODULES),
     import('../../sim/finance/pfContent.ts').then((m) => m.PF_MODULES),
     import('../../sim/blockchain/blockchainContent.ts').then((m) => m.BLOCKCHAIN_LESSONS),
@@ -103,10 +103,11 @@ async function loadCatalog(): Promise<LessonCatalog> {
     import('../../sim/marketing/mkContent.ts').then((m) => m.MK_MODULES),
     import('../../sim/seo/seContent.ts').then((m) => m.SE_MODULES),
     import('../../sim/ecomops/opContent.ts').then((m) => m.OP_MODULES),
+    import('../../sim/safety/saContent.ts').then((m) => m.SA_MODULES),
     import('../../sim/behavior/bhContent.ts').then((m) => m.BH_MODULES),
     import('../../sim/platform/pfContent.ts').then((m) => m.PF_MODULES),
   ]);
-  catalogCache = { startup, finance, blockchain, defi, dao, macro, monetary, ai, marketing, seo, ecomops, behavior, platform };
+  catalogCache = { startup, finance, blockchain, defi, dao, macro, monetary, ai, marketing, seo, ecomops, safety, behavior, platform };
   return catalogCache;
 }
 

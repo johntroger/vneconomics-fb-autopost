@@ -57,9 +57,9 @@ export const GameHubPage: React.FC = () => {
   const desc = section
     ? tx(section.summary)
     : tx({
-        vi: 'Trung tâm học thực hành miễn phí: 101 bài ở 13 phòng thí nghiệm, 7 lộ trình, nhiệm vụ mỗi ngày, danh mục đầu tư giả lập theo giá thật và VNE Points để mở khóa sách, khóa học, AI Skills.',
-        en: 'A free hands-on learning hub: 101 lessons in 13 labs, 7 paths, daily quests, a paper portfolio at real prices and VNE Points that unlock books, courses and AI Skills.',
-        zh: '免费的动手学习中心：13 个实验室 101 课、7 条路线、每日任务、按真实价格的模拟组合，以及可解锁图书、课程与 AI Skills 的 VNE 积分。',
+        vi: 'Trung tâm học thực hành miễn phí: 109 bài ở 14 phòng thí nghiệm, 7 lộ trình, nhiệm vụ mỗi ngày, danh mục đầu tư giả lập theo giá thật và VNE Points để mở khóa sách, khóa học, AI Skills.',
+        en: 'A free hands-on learning hub: 109 lessons in 14 labs, 7 paths, daily quests, a paper portfolio at real prices and VNE Points that unlock books, courses and AI Skills.',
+        zh: '免费的动手学习中心：14 个实验室 109 课、7 条路线、每日任务、按真实价格的模拟组合，以及可解锁图书、课程与 AI Skills 的 VNE 积分。',
       });
   const jsonLd = useMemo(() => {
     const url = `https://vneconomics.com${HUB_BASE}${section ? `${section.slug}/` : ''}`;
@@ -92,9 +92,9 @@ export const GameHubPage: React.FC = () => {
             {section
               ? tx(section.summary)
               : tx({
-                  vi: '101 bài thực hành về tiền bạc cá nhân, blockchain, AI, marketing và đầu tư. Mỗi việc học đem lại VNE Points để mở khóa sách, khóa học, AI Skills. Không dùng tiền thật.',
-                  en: '101 hands-on lessons on personal finance, blockchain, AI, marketing and investing. Studying earns VNE Points that unlock books, courses and AI Skills. No real money involved.',
-                  zh: '101 节关于个人理财、区块链、AI、营销与投资的实践课。学习可获得 VNE 积分，用于解锁图书、课程与 AI Skills。不涉及真实资金。',
+                  vi: '109 bài thực hành về tiền bạc cá nhân, blockchain, AI, marketing và đầu tư. Mỗi việc học đem lại VNE Points để mở khóa sách, khóa học, AI Skills. Không dùng tiền thật.',
+                  en: '109 hands-on lessons on personal finance, blockchain, AI, marketing and investing. Studying earns VNE Points that unlock books, courses and AI Skills. No real money involved.',
+                  zh: '109 节关于个人理财、区块链、AI、营销与投资的实践课。学习可获得 VNE 积分，用于解锁图书、课程与 AI Skills。不涉及真实资金。',
                 })}
           </p>
         </div>
