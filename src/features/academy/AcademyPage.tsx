@@ -616,7 +616,7 @@ export const AcademyPage: React.FC = () => {
                   </p>
                   <div className="flex flex-wrap gap-3">
                     <Link
-                      to="/cardano-hub/"
+                      to="/web3-hub/"
                       className="px-5 py-2.5 rounded-xl bg-[#146EBE] text-white text-xs font-bold inline-flex items-center gap-1.5"
                     >
                       <Award className="w-4 h-4" /> {tx({ vi: "Mở Studio Đúc Chứng chỉ NFT", en: "Open NFT Certificate Mint Studio", zh: "打开 NFT 证书铸造工作室" })}

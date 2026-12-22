@@ -846,7 +846,7 @@ export const HomePage: React.FC = () => {
               </Link>
 
               <Link
-                to="/cardano-hub/"
+                to="/web3-hub/"
                 className="group p-3 sm:p-4 rounded-xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 hover:border-editorial-teal transition-all flex flex-col justify-between gap-2"
               >
                 <div className="flex items-center justify-between">
@@ -855,10 +855,10 @@ export const HomePage: React.FC = () => {
                 </div>
                 <div>
                   <div className="text-xs font-bold leading-snug text-ink-950 dark:text-paper-50">
-                    {tx({ vi: "Cardano & Chứng chỉ NFT 0đ", en: "Testnet & Cardano Hub", zh: "测试网与 Cardano 中心" })}
+                    {tx({ vi: "Web3 Hub: đúc NFT & chứng chỉ số", en: "Web3 Hub: NFTs & credentials", zh: "Web3 Hub：NFT 与数字凭证" })}
                   </div>
                   <p className="text-[11px] text-ink-600 dark:text-ink-400 mt-0.5 line-clamp-2">
-                    {tx({ vi: "Ví CIP-30 & EVM Testnet, quản trị dRep và đúc chứng chỉ học thuật.", en: "CIP-30 & EVM Testnet wallets, dRep governance & verifiable NFTs.", zh: "CIP-30 与 EVM 测试网钱包、dRep 治理及可验证 NFT。" })}
+                    {tx({ vi: "Đúc NFT thật trên mạng thử Ethereum và Cardano, kèm 7 bài thực hành.", en: "Mint real NFTs on Ethereum and Cardano testnets, plus 7 hands-on lessons.", zh: "在 Ethereum 与 Cardano 测试网真实铸造 NFT，附 7 个动手实验。" })}
                   </p>
                 </div>
               </Link>

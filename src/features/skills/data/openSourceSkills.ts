@@ -603,7 +603,7 @@ export const OPEN_SOURCE_SKILLS: AISkillItem[] = [
     isMakeInVNE: false,
     isAcademicEEAT: true,
     adviceStudent:
-      'Kết hợp đồng bộ với Từ điển 219 thuật ngữ Cardano và Cardano Hub Testnet trên VNEconomics để thực hành an toàn.',
+      'Kết hợp đồng bộ với Từ điển 219 thuật ngữ Cardano và Web3 Hub trên VNEconomics để thực hành an toàn.',
     benefitNote: 'Mở khóa link GitHub chính chủ Cardano Foundation & MeshJS bằng 10 VNE Points.',
     useCases: [
       'Khởi tạo dự án Aiken validator + off-chain TypeScript với MeshTxBuilder.',

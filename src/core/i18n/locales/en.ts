@@ -41,7 +41,7 @@ export const en: LocaleDictionary = {
     libraryLink: '59 Books & AI Skills Library',
     academyLink: '10 Free Academy Courses',
     glossaryLink: 'AEO Terminology Lexicon',
-    cardanoLink: 'Cardano & dRep Hub',
+    web3HubLink: 'Web3 Hub',
     simLink: 'VNE Economy Sim & Testnet NFT',
     privacyLink: 'Privacy Policy',
     termsLink: 'Terms of Use',

@@ -529,8 +529,8 @@ async function main() {
     ['/tu-dien-cardano/', '/tu-dien/'],
     ['/vne-blogs/', '/'],
     ['/blog/', '/'],
-    ['/cardano-ada/', '/cardano-hub/'],
-    ['/vietnam-cardano-blockchain-map/', '/cardano-hub/'],
+    ['/cardano-ada/', '/web3-hub/'],
+    ['/vietnam-cardano-blockchain-map/', '/web3-hub/'],
   ];
   for (const [source_path, target_url] of staticRedirects) {
     redirects.push({ source_path, target_url });

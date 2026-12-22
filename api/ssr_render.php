@@ -54,6 +54,12 @@ if (in_array($firstSeg, $marketSsrPrefixes, true)) {
     require_once __DIR__ . '/core/prediction_markets.php';
 }
 
+// Cardano Hub đổi tên thành Web3 Hub (12/2026); .htaccess đã chuyển hướng, đây là lớp dự phòng
+if ($firstSeg === 'cardano-hub') {
+    header("Location: {$baseUrl}{$localePrefix}/web3-hub/", true, 301);
+    exit;
+}
+
 $pdo = getDbConnection();
 
 // 1. Kiểm tra bảng 301 Redirects trước
@@ -942,6 +948,77 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
                 'name' => $courseName,
                 'description' => $desc,
                 'url' => $tnBase,
+                'isAccessibleForFree' => true,
+                'provider' => ['@type' => 'Organization', 'name' => 'VNEconomics', 'url' => $baseUrl . '/'],
+            ];
+            $schemas[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faqEntities];
+        }
+    }
+    // 4w3. Web3 Hub (/web3-hub/ và /web3-hub/<bài>/), trước đây là /cardano-hub/.
+    // Danh sách bài phải khớp src/features/web3/hub/hubContent.ts (tests/web3_hub.test.mjs kiểm).
+    elseif (($segments[0] ?? '') === 'web3-hub') {
+        $L = static fn(string $vi, string $en, string $zh): string => $isZh ? $zh : ($isEn ? $en : $vi);
+        $li = $isZh ? 2 : ($isEn ? 1 : 0);
+        $escT = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
+        $w3Modules = [
+            'chuan-nft-da-chuoi' => ['Một NFT, năm chuẩn: ERC-721, ERC-1155, CIP-25, CIP-68 và Solana Core', 'One NFT, five standards: ERC-721, ERC-1155, CIP-25, CIP-68 and Solana Core', '一个 NFT，五种标准：ERC-721、ERC-1155、CIP-25、CIP-68 与 Solana Core', 'Soạn một NFT rồi xem metadata của nó đổi hình dạng ra sao trên Ethereum, Cardano và Solana, chuẩn nào sửa được sau khi đúc và lỗi nào hay gặp.', 'Write one NFT and watch its metadata change shape across Ethereum, Cardano and Solana, see which standards stay editable after minting and which mistakes are common.', '编写一个 NFT，观察其元数据在 Ethereum、Cardano 与 Solana 上的不同形态，了解哪些标准铸造后仍可修改以及常见错误。'],
+            'luu-tru-metadata-ipfs' => ['Ảnh NFT nằm ở đâu: IPFS, Arweave, máy chủ hay trên chuỗi', 'Where the NFT image lives: IPFS, Arweave, a server or on-chain', 'NFT 图片存在哪里：IPFS、Arweave、服务器还是链上', 'Tính mã CID thật của một tệp ngay trên trình duyệt, sửa một ký tự để thấy địa chỉ đổi hẳn, rồi cho công ty phá sản và xem NFT nào còn ảnh.', 'Compute the real CID of a file in your browser, change one character and watch the address change completely, then bankrupt the company and see which NFTs keep their image.', '在浏览器中计算文件的真实 CID，改动一个字符看地址彻底变化，再让公司破产，看哪些 NFT 还留得住图片。'],
+            'soi-nft-that' => ['Soi một NFT thật: ai sở hữu, ảnh ở đâu, bản quyền bao nhiêu', 'Inspect a real NFT: who owns it, where the image is, what royalty it asks', '检视真实 NFT：谁拥有、图片在哪、版税多少', 'Đọc trực tiếp hợp đồng của BAYC, Azuki, Nouns, Loot hoặc địa chỉ bạn dán vào, để thấy chủ sở hữu, đường dẫn metadata, tiền bản quyền và những gì hợp đồng không hứa.', 'Read the live contracts of BAYC, Azuki, Nouns, Loot or any address you paste to see the owner, the metadata link, the royalty and what the contract does not promise.', '直接读取 BAYC、Azuki、Nouns、Loot 或你粘贴的合约，查看所有者、元数据链接、版税，以及合约没有承诺的内容。'],
+            'cap-van-bang-merkle' => ['Cấp văn bằng cho cả khóa bằng một dấu vân tay', 'Issue diplomas for a whole class with one fingerprint', '用一个指纹为整届学生颁发证书', 'Gom cả danh sách tốt nghiệp vào một gốc Merkle, xác minh từng bằng, thử sửa điểm, và đóng vai kẻ tò mò dò ra điểm của bạn học khi trường quên thêm muối.', 'Fold a graduation list into one Merkle root, verify each diploma, try to change a grade, then play the snoop who recovers a classmate’s GPA because the school forgot to add salt.', '把毕业名单汇成一个 Merkle 根，逐张验证证书，尝试改成绩，再扮演窥探者：学校忘了加盐时如何猜出同学的绩点。'],
+            'chung-chi-xac-minh-did' => ['Chứng chỉ xác minh được: chứng minh mà không khai hết', 'Verifiable credentials: prove it without telling everything', '可验证凭证：证明而不全盘托出', 'Tự ký một chứng chỉ số, chọn chỉ tiết lộ điều nhà tuyển dụng cần, rồi thử giả mạo, thu hồi và so với NFT gắn chặt vào ví (ERC-5192).', 'Sign a digital credential yourself, reveal only what an employer needs, then try forging and revoking it and compare it with wallet-bound NFTs (ERC-5192).', '亲手签发一张数字凭证，只披露雇主需要的内容，再尝试伪造与撤销，并与绑定钱包的 NFT（ERC-5192）比较。'],
+            'chon-blockchain' => ['Chọn blockchain nào cho dự án: phí, tốc độ, bảo mật, hệ sinh thái', 'Which blockchain for your project: fees, speed, security, ecosystem', '项目该选哪条区块链：费用、速度、安全、生态', 'Phí đúc một NFT tính từ giá gas đang chạy trên 6 mạng, thêm Solana và Cardano. Kéo trọng số theo dự án của bạn để xem bảng xếp hạng đổi ngôi.', 'The cost of minting one NFT from live gas prices on 6 networks, plus Solana and Cardano. Set weights for your own project and watch the ranking change.', '根据 6 个网络的实时 Gas 价格计算铸造一个 NFT 的费用，并加入 Solana 与 Cardano。按你的项目调整权重，看排名如何变化。'],
+            'phap-ly-tai-san-so-viet-nam' => ['Pháp lý tài sản số ở Việt Nam: token của bạn thuộc loại nào', 'Digital asset law in Vietnam: which category is your token', '越南数字资产法律：你的代币属于哪一类', 'Phân loại 6 tình huống theo Luật Công nghiệp công nghệ số, xem mốc thí điểm sàn tài sản mã hóa, mức phạt và thuế, kèm chỗ nào các nguồn còn nói khác nhau.', 'Classify 6 cases under the Law on Digital Technology Industry, follow the crypto-exchange pilot, fines and tax, and see where sources still disagree.', '依据《数字技术产业法》为 6 个案例分类，了解加密资产交易所试点、罚款与税收，以及各来源仍有分歧之处。'],
+        ];
+        $w3Faq = [
+            ['Đúc NFT ở đây có mất tiền không?', 'Does minting here cost money?', '在这里铸造 NFT 要花钱吗？', 'Không. Trang chỉ dùng mạng thử, phí gas trả bằng token thử xin miễn phí ở vòi nước. NFT đúc ra cũng không có giá trị mua bán. Nếu ví đang ở mạng chính, nút đúc sẽ yêu cầu chuyển mạng trước.', 'No. The page uses testnets only, and gas is paid with test tokens that faucets give away. The NFTs have no resale value either. If your wallet is on a mainnet, the mint button asks you to switch first.', '不用。本页只使用测试网，Gas 用水龙头免费领取的测试代币支付，铸造出的 NFT 也没有买卖价值。如果钱包处于主网，铸造按钮会要求先切换网络。'],
+            ['NFT chứng nhận này có phải bằng cấp do VNEconomics cấp không?', 'Is the certificate NFT a qualification issued by VNEconomics?', '这个证书 NFT 是 VNEconomics 颁发的资质吗？', 'Không. Đây là NFT bạn tự đúc và tự đặt tên để thực hành. Blockchain chứng minh ví nào đã đúc, vào lúc nào, nội dung gì. Nó không chứng minh nội dung đó đúng. Bài 4 và bài 5 giải thích vì sao văn bằng thật cần chữ ký của nơi cấp.', 'No. You mint and name it yourself as practice. The blockchain proves which wallet minted it, when, and with what content. It does not prove the content is true. Lessons 4 and 5 explain why a real diploma needs the issuer’s signature.', '不是。这是你自己铸造、自己命名的练习 NFT。区块链能证明哪个钱包、何时、以什么内容铸造，但不能证明内容属实。第 4、5 课解释为什么真正的证书需要颁发方签名。'],
+            ['Tôi có NFT đúc ở trang Cardano Hub cũ, sao giờ báo chưa có trên blockchain?', 'I minted on the old Cardano Hub page. Why does it now say the NFT is not on a blockchain?', '我在旧版 Cardano Hub 铸造过 NFT，为什么现在显示不在区块链上？', 'Bản cũ chỉ lưu bản ghi trong trình duyệt ở phần lớn trường hợp, chưa gửi giao dịch lên mạng. Bản mới chỉ báo thành công khi đọc được NFT trên chuỗi. Bạn có thể đúc lại, vẫn miễn phí.', 'In most cases the old version only saved a record in your browser and never sent a transaction. The new version reports success only after it reads the NFT from the chain. You can mint again, still free.', '旧版在大多数情况下只在浏览器中保存记录，并未向网络发送交易。新版只有从链上读到 NFT 后才显示成功。你可以重新铸造，依然免费。'],
+            ['Đúc loại bằng chứng tài liệu thì tệp của tôi có bị gửi đi không?', 'If I mint a document proof, is my file uploaded?', '铸造文件证明时，我的文件会被上传吗？', 'Không. Trình duyệt tính mã SHA-256 của tệp ngay trên máy bạn và chỉ ghi mã đó lên chuỗi. Sau này ai có đúng tệp gốc thì tính lại được cùng mã, còn từ mã không suy ngược ra nội dung. Tên bạn đặt cho NFT thì công khai, nên đừng ghi thông tin riêng tư.', 'No. Your browser computes the file’s SHA-256 locally and only that code goes on-chain. Anyone holding the original file can recompute the same code, but nobody can work back from the code to the content. The title you type is public, so keep private details out of it.', '不会。浏览器在你的设备上计算文件的 SHA-256，只把该代码写入链上。日后持有原文件的人能算出同样的代码，但无法由代码反推内容。你填写的标题是公开的，请勿写入隐私信息。'],
+            ['Không có ví thì dùng trang này được không?', 'Can I use this page without a wallet?', '没有钱包能使用本页吗？', 'Được. Cả 7 bài chạy trên trình duyệt và không cần ví. Ví chỉ cần khi bạn muốn đúc NFT. Bài Ví, khóa và địa chỉ ở trang Testnet Swap hướng dẫn từ đầu.', 'Yes. All 7 lessons run in the browser with no wallet. You only need one to mint. The wallets, keys and addresses lesson on the Testnet Swap page starts from zero.', '可以。7 课都在浏览器中运行，无需钱包，只有铸造 NFT 时才需要。测试网兑换页的「钱包、密钥与地址」一课从零讲起。'],
+        ];
+        $w3Base = $baseUrl . $localePrefix . '/web3-hub/';
+        $modSlug = $segments[1] ?? '';
+        $courseName = 'Web3 Hub';
+        $listHtml = '<ol>';
+        foreach ($w3Modules as $slug => $t) {
+            $listHtml .= '<li><a href="' . $escT($w3Base . $slug . '/') . '">' . $escT($t[$li]) . '</a>: ' . $escT($t[$li + 3]) . '</li>';
+        }
+        $listHtml .= '</ol>';
+        if ($modSlug !== '' && isset($w3Modules[$modSlug])) {
+            $t = $w3Modules[$modSlug];
+            $idx = array_search($modSlug, array_keys($w3Modules), true) + 1;
+            $title = $t[$li] . ': ' . $L('bài ' . $idx . ' Web3 Hub | VNEconomics', 'lesson ' . $idx . ' Web3 Hub | VNEconomics', '第 ' . $idx . ' 课 Web3 Hub | VNEconomics');
+            $desc = $t[$li + 3] . ' ' . $L('Bài thực hành miễn phí trên trình duyệt, có câu hỏi kiểm tra.', 'Free hands-on lesson in your browser with a quick check.', '浏览器内免费动手实验，附测验。');
+            $bodyHtml = '<section><h1>' . $escT($t[$li]) . '</h1><p>' . $escT($desc) . '</p><h2>' . $escT($L('Các bài trong Web3 Hub', 'Lessons in Web3 Hub', 'Web3 Hub 课程')) . '</h2>' . $listHtml
+                . '<p><a href="' . $escT($w3Base) . '">' . $escT('← ' . $courseName) . '</a></p></section>';
+            $schemas[] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'LearningResource',
+                'name' => $t[$li],
+                'description' => $desc,
+                'url' => $w3Base . $modSlug . '/',
+                'learningResourceType' => 'Interactive simulation',
+                'educationalLevel' => 'Beginner',
+                'isAccessibleForFree' => true,
+                'isPartOf' => ['@type' => 'Course', 'name' => $courseName, 'url' => $w3Base],
+            ];
+        } else {
+            $title = $L('Web3 Hub: đúc NFT thật trên mạng thử, ví đa chuỗi và 7 bài thực hành | VNEconomics', 'Web3 Hub: mint real testnet NFTs, multi-chain wallets and 7 hands-on lessons | VNEconomics', 'Web3 Hub：在测试网铸造真实 NFT、多链钱包与 7 个动手实验 | VNEconomics');
+            $desc = $L('Đúc hộ chiếu số, chứng nhận tự học hoặc bằng chứng tài liệu thành NFT thật trên Ethereum Sepolia và Cardano Preprod, miễn phí và ai cũng kiểm được. Kèm 7 bài về chuẩn NFT, IPFS, văn bằng số, chứng chỉ xác minh được, chọn blockchain và pháp lý tài sản số Việt Nam.', 'Mint a digital passport, a self-study certificate or a document proof as a real NFT on Ethereum Sepolia or Cardano Preprod, free and checkable by anyone. Includes 7 lessons on NFT standards, IPFS, digital diplomas, verifiable credentials, choosing a blockchain and Vietnamese digital asset law.', '在 Ethereum Sepolia 与 Cardano Preprod 上把数字通行证、自学证书或文件证明铸造成真实 NFT，免费且人人可验证。附 7 个实验：NFT 标准、IPFS、数字证书、可验证凭证、区块链选型与越南数字资产法律。');
+            $faqHtml = '';
+            $faqEntities = [];
+            foreach ($w3Faq as $f) {
+                $faqHtml .= '<h3>' . $escT($f[$li]) . '</h3><p>' . $escT($f[$li + 3]) . '</p>';
+                $faqEntities[] = ['@type' => 'Question', 'name' => $f[$li], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[$li + 3]]];
+            }
+            $bodyHtml = '<section><h1>' . $escT($courseName) . '</h1><p>' . $escT($desc) . '</p><h2>' . $escT($L('Lộ trình 7 bài', 'The 7-lesson path', '7 课学习路线')) . '</h2>' . $listHtml
+                . '<h2>' . $escT($L('Câu hỏi thường gặp', 'Frequently asked questions', '常见问题')) . '</h2>' . $faqHtml . '</section>';
+            $schemas[] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'Course',
+                'name' => $courseName,
+                'description' => $desc,
+                'url' => $w3Base,
                 'isAccessibleForFree' => true,
                 'provider' => ['@type' => 'Organization', 'name' => 'VNEconomics', 'url' => $baseUrl . '/'],
             ];
@@ -2538,7 +2615,7 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
                 'kinh-te-so', 'blockchain-tai-san-so', 'ai-cong-nghe', 'digital-marketing', 'nghien-cuu-khoa-hoc', 'tin-kinh-te-viet-nam', 'tin-tai-san-so', 'tin-tri-tue-nhan-tao',
                 'thu-vien-sach', 'nguon-hoc-lieu-mo', 'tu-sach-cong-cong', 'tu-sach-cua-toi', 'hoc-vien', 'tu-dien', 'thi-truong', 'du-bao', 'mo-phong', 'tin-quoc-te',
                 'gia-vang', 'gia-crypto', 'ty-gia-ngoai-te', 'lai-suat-ngan-hang', 'lai-suat-vay-ngan-hang', 'gia-chung-khoan',
-                'learn-and-earn', 'luyen-tap', 'tai-khoan', 'user', 'cardano-hub', 'ai-lab', 'ai-skills',
+                'learn-and-earn', 'luyen-tap', 'tai-khoan', 'user', 'web3-hub', 'ai-lab', 'ai-skills',
                 've-chung-toi', 'contact', 'hop-tac-dang-bai', 'bao-gia-quang-cao', 'terms-of-use', 'privacy-and-cookie-policy', 'founder',
             ];
 

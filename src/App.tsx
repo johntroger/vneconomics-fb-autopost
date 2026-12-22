@@ -42,7 +42,7 @@ const DigitalAssetNewsPage = lazy(() => import('./features/news/DigitalAssetNews
 const AiNewsPage = lazy(() => import('./features/news/AiNewsPage.tsx').then((m) => ({ default: m.AiNewsPage })));
 const StaticContentPage = lazy(() => import('./features/pages/StaticContentPage.tsx').then((m) => ({ default: m.StaticContentPage })));
 const FounderPage = lazy(() => import('./features/pages/FounderPage.tsx').then((m) => ({ default: m.FounderPage })));
-const CardanoHubPage = lazy(() => import('./features/web3/CardanoHubPage.tsx').then((m) => ({ default: m.CardanoHubPage })));
+const Web3HubPage = lazy(() => import('./features/web3/hub/Web3HubPage.tsx').then((m) => ({ default: m.Web3HubPage })));
 const VerifyNftPage = lazy(() => import('./features/web3/VerifyNftPage.tsx').then((m) => ({ default: m.VerifyNftPage })));
 const AccountPage = lazy(() => import('./features/account/AccountPage.tsx').then((m) => ({ default: m.AccountPage })));
 const PublicProfilePage = lazy(() => import('./features/account/PublicProfilePage.tsx').then((m) => ({ default: m.PublicProfilePage })));
@@ -194,7 +194,8 @@ export default function App() {
             <Route path="/user/" element={<PublicProfilePage />} />
             <Route path="/user/:username/*" element={<PublicProfilePage />} />
             <Route path="/u/:username/*" element={<LegacyUserRedirect />} />
-            <Route path="/cardano-hub/*" element={<CardanoHubPage />} />
+            <Route path="/web3-hub/*" element={<Web3HubPage />} />
+            <Route path="/cardano-hub/*" element={<Navigate to="/web3-hub/" replace />} />
             <Route path="/verify/:id" element={<VerifyNftPage />} />
             <Route path="/ai-lab/*" element={<AILabPage />} />
             <Route path="/admin/*" element={<AdminPage />} />

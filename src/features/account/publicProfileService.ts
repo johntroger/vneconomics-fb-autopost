@@ -87,6 +87,7 @@ export const RESERVED_VNE_ROUTES = [
   'luyen-tap',
   'tai-khoan',
   'cardano-hub',
+  'web3-hub',
   'verify',
   'ai-lab',
   'admin',

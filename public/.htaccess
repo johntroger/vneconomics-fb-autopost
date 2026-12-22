@@ -28,6 +28,9 @@
   RewriteRule ^llms\.txt$ api/llms.php [L]
   RewriteRule ^llms-full\.txt$ api/llms.php?full=1 [L,QSA]
 
+  # Cardano Hub đổi tên thành Web3 Hub (12/2026): giữ link cũ sống, đi trước SSR và SPA
+  RewriteRule ^((?:en|zh)/)?cardano-hub(?:/.*)?$ /$1web3-hub/ [R=301,L]
+
   # ========================================================================
   # 3. FULL PHP SSR PRERENDERING CHO SEARCH BOT & AI CRAWLERS
   # ========================================================================

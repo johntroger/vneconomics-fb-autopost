@@ -286,9 +286,9 @@ export const MarketSidebarWidgets: React.FC<MarketSidebarWidgetsProps> = ({
           primaryTo: '/mo-phong/defi-lab/',
           primaryVi: 'Mở DeFi Lab On-chain →',
           primaryEn: 'Open DeFi Lab →',
-          secondaryTo: '/cardano-hub/',
-          secondaryVi: 'Cardano & Web3 Hub',
-          secondaryEn: 'Cardano & Web3 Hub',
+          secondaryTo: '/web3-hub/',
+          secondaryVi: 'Web3 Hub',
+          secondaryEn: 'Web3 Hub',
         };
       case 'overview':
       default:

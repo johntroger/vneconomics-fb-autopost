@@ -53,7 +53,7 @@ function vneReservedProfileHandles(): array {
         'user', 'u', 'admin', 'api', 'tai-khoan', 'tu-sach-cua-toi', 'tu-sach-cong-cong',
         'thu-vien-sach', 'nguon-hoc-lieu-mo', 'product', 'hoc-vien', 'course', 'luyen-tap',
         'tu-dien', 'ai-skills', 'san-cong-nghe', 'thi-truong', 'mo-phong', 'du-bao',
-        'learn-and-earn', 'cardano-hub', 'verify', 'ai-lab', 'founder', 'blog', 'shop',
+        'learn-and-earn', 'cardano-hub', 'web3-hub', 'verify', 'ai-lab', 'founder', 'blog', 'shop',
         'login', 'register', 'settings', 'profile', 'kinh-te-so', 'blockchain-tai-san-so',
         'ai-cong-nghe', 'digital-marketing', 'nghien-cuu-khoa-hoc', 'tin-quoc-te',
         'tin-kinh-te-viet-nam', 'tin-tai-san-so', 'tin-tri-tue-nhan-tao',
