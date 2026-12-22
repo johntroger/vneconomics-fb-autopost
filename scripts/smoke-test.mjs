@@ -12,6 +12,9 @@ const BOT = { 'User-Agent': 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www
 const checks = [
   ['API health', '/api/health.php', '"ok":true'],
   ['Dữ liệu thị trường', '/api/market_feed.php?feed=all', '"ok":true'],
+  ['Tỷ giá Sàn Ngoại hối', '/api/market_feed.php?feed=forex_quotes', '"ok":true'],
+  ['Giá Sàn Tín chỉ Carbon', '/api/market_feed.php?feed=carbon_quotes', '"ok":true'],
+  ['Bitcoin trực tiếp', '/api/market_feed.php?feed=btc_live', '"ok":true'],
   ['Trang chủ cho bot tìm kiếm', '/', 'application/ld+json', BOT],
 ];
 
