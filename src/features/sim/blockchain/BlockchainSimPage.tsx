@@ -218,7 +218,7 @@ const Overview: React.FC<{ done: Set<LessonId>; onReset: () => void; live: Retur
             <p className="font-bold">{tx({ vi: 'Chúc mừng! Bạn đã hoàn thành cả 12 bài.', en: 'Congratulations! You have finished all 12 lessons.', zh: '恭喜！你已完成全部 12 课。' })}</p>
             <p className="text-xs text-ink-600 dark:text-ink-400">{tx({ vi: 'Thử áp dụng trên mạng thử nghiệm: đúc chứng chỉ NFT 0 đồng hoặc giao dịch token testnet.', en: 'Put it into practice on a testnet: mint a free certificate NFT or trade testnet tokens.', zh: '到测试网实践一下：免费铸造证书 NFT 或交易测试网代币。' })}</p>
           </div>
-          <Link to="/cardano-hub/" className="text-xs font-bold text-[#146EBE]">{tx({ vi: 'Xưởng đúc NFT testnet', en: 'Testnet NFT studio', zh: '测试网 NFT 工坊' })} →</Link>
+          <Link to="/web3-hub/" className="text-xs font-bold text-[#146EBE]">{tx({ vi: 'Xưởng đúc NFT testnet', en: 'Testnet NFT studio', zh: '测试网 NFT 工坊' })} →</Link>
           <Link to="/mo-phong/defi-lab/" className="text-xs font-bold text-[#146EBE]">DeFi Lab →</Link>
         </div>
       )}

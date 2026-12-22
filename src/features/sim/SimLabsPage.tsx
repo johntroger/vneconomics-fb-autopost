@@ -178,7 +178,7 @@ export const SimLabsPage: React.FC = () => {
             </button>
           ))
         ) : (
-          <Link to="/cardano-hub/" className="px-3 py-2 rounded-xl border border-paper-300 dark:border-ink-700 bg-white dark:bg-ink-900 font-semibold">
+          <Link to="/web3-hub/" className="px-3 py-2 rounded-xl border border-paper-300 dark:border-ink-700 bg-white dark:bg-ink-900 font-semibold">
             {tx({ vi: "Hướng dẫn ví Cardano Preprod →", en: "Setup Cardano Preprod Wallet →", zh: "配置 Cardano Preprod 钱包 →" })}
           </Link>
         )}

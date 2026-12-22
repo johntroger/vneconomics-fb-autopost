@@ -39,7 +39,7 @@ export const vi = {
     libraryLink: 'Thư viện 59 Sách & AI Skills',
     academyLink: 'Học viện 10 Khóa học',
     glossaryLink: 'Từ điển Thuật ngữ AEO',
-    cardanoLink: 'Cardano & dRep Hub',
+    web3HubLink: 'Web3 Hub',
     simLink: 'VNE Mô phỏng & NFT Testnet',
     privacyLink: 'Chính sách Bảo mật',
     termsLink: 'Điều khoản Sử dụng',

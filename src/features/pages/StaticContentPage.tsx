@@ -209,16 +209,16 @@ export const StaticContentPage: React.FC<{ forcedSlug?: string }> = ({ forcedSlu
   const sidebarCta =
     page.category === 'cardano-web3' || page.category === 'crypto-guides'
       ? {
-          to: '/cardano-hub/',
+          to: '/web3-hub/',
           title: tx({
-            vi: 'Thực hành Ví Cardano CIP-30 & Đúc NFT Testnet',
-            en: 'Try Cardano CIP-30 Wallet & Testnet NFT Studio',
-            zh: '体验 Cardano CIP-30 钱包与测试网 NFT 工坊',
+            vi: 'Đúc NFT thật trên mạng thử ở Web3 Hub',
+            en: 'Mint a real testnet NFT in Web3 Hub',
+            zh: '在 Web3 Hub 铸造真实测试网 NFT',
           }),
           desc: tx({
-            vi: 'Kết nối ví Eternl / Lace / MetaMask trên Testnet 0đ và xem bản đồ sinh thái Web3.',
-            en: 'Connect Eternl, Lace, or MetaMask wallets in our $0 Testnet playground.',
-            zh: '在免费测试网沙盒中连接 Eternl、Lace 或 MetaMask 钱包并探索 Web3 生态。',
+            vi: 'Kết nối Eternl, Lace hoặc MetaMask, đúc miễn phí và học 7 bài thực hành.',
+            en: 'Connect Eternl, Lace or MetaMask, mint for free and take 7 hands-on lessons.',
+            zh: '连接 Eternl、Lace 或 MetaMask，免费铸造并学习 7 个动手实验。',
           }),
           btn: tx({
             vi: 'Mở Cardano & Web3 Hub →',

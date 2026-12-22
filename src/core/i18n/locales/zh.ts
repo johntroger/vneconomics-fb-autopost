@@ -41,7 +41,7 @@ export const zh: LocaleDictionary = {
     libraryLink: '数字图书馆（59 本电子书与 AI 技能）',
     academyLink: '学院（10 门精选课程）',
     glossaryLink: 'AEO 专业术语词典',
-    cardanoLink: 'Cardano 与 dRep 治理中心',
+    web3HubLink: 'Web3 Hub',
     simLink: 'VNE 模拟交易与 NFT 测试网',
     privacyLink: '隐私政策',
     termsLink: '使用条款',

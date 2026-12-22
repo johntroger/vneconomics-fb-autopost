@@ -84,7 +84,7 @@ export const Footer: React.FC = () => {
             <li><Link to="/thu-vien-sach/" className="hover:text-editorial-teal">{t('footer.libraryLink')}</Link></li>
             <li><Link to="/hoc-vien/" className="hover:text-editorial-teal">{t('footer.academyLink')}</Link></li>
             <li><Link to="/tu-dien/" className="hover:text-editorial-teal">{t('footer.glossaryLink')}</Link></li>
-            <li><Link to="/cardano-hub/" className="hover:text-editorial-teal">{t('footer.cardanoLink')}</Link></li>
+            <li><Link to="/web3-hub/" className="hover:text-editorial-teal">{t('footer.web3HubLink')}</Link></li>
             <li><Link to="/drep/" className="hover:text-editorial-teal">{tx({ vi: "Cổng Quản trị dRep", en: "Cardano dRep Portal", zh: "卡尔达诺 dRep 门户" })}</Link></li>
             <li><Link to="/giao-duc-mo/" className="hover:text-editorial-teal">{tx({ vi: "Giáo dục Mở (OER)", en: "Open Education (OER)", zh: "开放教育 (OER)" })}</Link></li>
           </ul>

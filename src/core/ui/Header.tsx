@@ -218,7 +218,7 @@ export const Header: React.FC = () => {
     location.pathname.startsWith('/learn-and-earn') ||
     location.pathname.startsWith('/mo-phong') ||
     location.pathname.startsWith('/du-bao') ||
-    location.pathname.startsWith('/cardano-hub') ||
+    location.pathname.startsWith('/web3-hub') ||
     SIM_MENU_ITEMS.some((m) => location.pathname.startsWith(m.to));
   const simGroups = getSimMenuGroups();
   const pickLang = (o: { vi: string; en: string; zh: string }) => (lang === 'zh' ? o.zh : isEn ? o.en : o.vi);
@@ -726,7 +726,7 @@ export const Header: React.FC = () => {
             </Link>
 
             <Link
-              to="/cardano-hub/"
+              to="/web3-hub/"
               title={walletTooltip}
               className={`hidden sm:inline-flex items-center gap-1.5 p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg border text-xs font-medium transition-colors ${
                 walletMainnetDanger

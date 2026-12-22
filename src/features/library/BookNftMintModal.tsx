@@ -288,7 +288,7 @@ export const BookNftMintModal: React.FC<BookNftMintModalProps> = ({
                   </button>
                 ) : (
                   <Link
-                    to="/cardano-hub/"
+                    to="/web3-hub/"
                     onClick={onClose}
                     className="w-full py-2.5 px-3 rounded-xl border border-slate-300 dark:border-ink-700 bg-slate-50 dark:bg-ink-800 hover:border-[#146EBE] text-xs font-semibold inline-flex items-center justify-center gap-1.5"
                   >

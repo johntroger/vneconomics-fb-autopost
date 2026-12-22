@@ -8,7 +8,7 @@ import {
   VNE_CONTRACT_ADDRESSES,
 } from './contractsAbi.ts';
 import type { UserNft } from '../../core/types/index.ts';
-import { getLanguage } from '../../core/i18n/i18nService.ts';
+import { getLanguage, tx } from '../../core/i18n/i18nService.ts';
 
 const isEnLang = () => getLanguage() === 'en';
 
@@ -26,6 +26,9 @@ interface Cip30Api {
   getUsedAddresses: () => Promise<string[]>;
   getChangeAddress: () => Promise<string>;
   getBalance: () => Promise<string>;
+  getUtxos?: () => Promise<string[] | null | undefined>;
+  signTx?: (txHex: string, partialSign: boolean) => Promise<string>;
+  submitTx?: (txHex: string) => Promise<string>;
   signData?: (addr: string, payloadHex: string) => Promise<{ signature: string; key: string }>;
 }
 
@@ -232,95 +235,36 @@ export function getNftByVerifyCode(code: string): UserNft | undefined {
   return getMintedNfts().find((n) => n.verifyCode.toLowerCase() === code.toLowerCase());
 }
 
+/**
+ * Gửi giao dịch đúc thật tới hợp đồng VNECertificateNFT và trả về txHash.
+ * Không có hợp đồng trên mạng đang chọn thì báo lỗi, không bao giờ tự tạo bản ghi giả.
+ */
 export async function mintTestnetNft(params: {
+  evm: EvmWalletState;
   nftType: 'passport' | 'certificate' | 'proof';
   title: string;
-  milestoneStage: number;
-  chainFamily: 'evm' | 'cardano';
-  evmState?: EvmWalletState | null;
-  cardanoState?: CardanoWalletState | null;
-}): Promise<UserNft> {
-  const en = isEnLang();
-  if (params.chainFamily === 'evm') {
-    if (!params.evmState?.connected) {
-      throw new Error(en ? 'Please connect an EVM Testnet wallet first.' : 'Vui lòng kết nối ví EVM Testnet trước.');
-    }
-    if (params.evmState.isMainnetDanger || !params.evmState.isTestnet) {
-      throw new Error(
-        en
-          ? 'TESTNET SAFETY: Switch to Base Sepolia or Ethereum Sepolia (Mainnet is blocked).'
-          : 'AN TOÀN TESTNET: Vui lòng chuyển sang Base Sepolia hoặc Ethereum Sepolia (chặn Mainnet).',
-      );
-    }
-  } else {
-    if (!params.cardanoState?.connected) {
-      throw new Error(
-        en ? 'Please connect a Cardano (CIP-30) wallet first.' : 'Vui lòng kết nối ví Cardano (CIP-30) trước.',
-      );
-    }
-    if (params.cardanoState.isMainnetDanger) {
-      throw new Error(
-        en
-          ? 'TESTNET SAFETY: Cardano wallet is on Mainnet. Please switch to Preprod/Preview Testnet.'
-          : 'AN TOÀN TESTNET: Ví Cardano đang ở Mainnet. Vui lòng chuyển sang Preprod/Preview Testnet.',
-      );
-    }
+  stage: number;
+  sha256Proof: string;
+  uri: string;
+}): Promise<string> {
+  const eth = window.ethereum;
+  const contract = VNE_CONTRACT_ADDRESSES[params.evm.chainId]?.nft || '';
+  if (!eth || !params.evm.isTestnet || !/^0x[0-9a-f]{40}$/i.test(contract)) {
+    throw new Error(
+      tx({
+        vi: 'Mạng này chưa có hợp đồng NFT của VNEconomics. Hãy chọn Ethereum Sepolia.',
+        en: 'VNEconomics has no NFT contract on this network. Please choose Ethereum Sepolia.',
+        zh: '该网络尚无 VNEconomics NFT 合约，请选择 Ethereum Sepolia。',
+      }),
+    );
   }
-
-  const verifyCode = `VNE-${params.nftType.toUpperCase()}-${Date.now().toString(36).toUpperCase()}`;
-  const sha256Proof = await computeSha256Hex(`${verifyCode}|${params.title}|${params.milestoneStage}`);
-  const metadataUri = `https://vneconomics.com/api/nft_metadata.php?code=${encodeURIComponent(verifyCode)}`;
-
-  let txHash = `0x${sha256Proof.slice(0, 64)}`;
-  const tokenId = String(Math.floor(1000 + Math.random() * 8999));
-
-  // Nếu đã cấu hình Contract Address thật trên Testnet, thực hiện gửi giao dịch on-chain qua EIP-1193
-  if (params.chainFamily === 'evm' && params.evmState && window.ethereum) {
-    const contractAddr = VNE_CONTRACT_ADDRESSES[params.evmState.chainId]?.nft;
-    if (contractAddr && contractAddr.startsWith('0x')) {
-      const data = encodeFunctionData({
-        abi: VNE_CERTIFICATE_NFT_ABI,
-        functionName: 'mintCertificate',
-        args: [
-          params.evmState.address as `0x${string}`,
-          params.nftType,
-          params.title,
-          params.milestoneStage,
-          sha256Proof,
-          metadataUri,
-        ],
-      });
-      txHash = (await window.ethereum.request({
-        method: 'eth_sendTransaction',
-        params: [{ from: params.evmState.address, to: contractAddr, data }],
-      })) as string;
-    }
-  }
-
-  const record: UserNft = {
-    verifyCode,
-    nftType: params.nftType,
-    title: params.title,
-    chainFamily: params.chainFamily,
-    network:
-      params.chainFamily === 'evm'
-        ? params.evmState?.networkName || 'Base Sepolia Testnet'
-        : `Cardano Preprod Testnet (${params.cardanoState?.walletId})`,
-    tokenId,
-    txHash,
-    sha256Proof,
-    mintedAt: new Date().toISOString(),
-  };
-
-  const list = getMintedNfts();
-  list.unshift(record);
-  try {
-    localStorage.setItem(KEY_MINTED_NFTS, JSON.stringify(list));
-  } catch {
-    // Ignore
-  }
-
-  return record;
+  const data = encodeFunctionData({
+    abi: VNE_CERTIFICATE_NFT_ABI,
+    functionName: 'mintCertificate',
+    args: [params.evm.address as `0x${string}`, params.nftType, params.title, params.stage, params.sha256Proof, params.uri],
+  });
+  const hash = await eth.request({ method: 'eth_sendTransaction', params: [{ from: params.evm.address, to: contract, data, chainId: params.evm.chainId }] });
+  return String(hash).toLowerCase();
 }
 
 export interface OnChainTestnetProof {

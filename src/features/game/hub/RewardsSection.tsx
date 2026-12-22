@@ -23,7 +23,7 @@ const fold = (s: string): string => s.normalize('NFD').replace(/[\u0300-\u036f]/
 
 const MORE: { to: string; icon: React.FC<{ className?: string }>; title: Tri; body: Tri }[] = [
   { to: '/ai-skills/', icon: Bot, title: { vi: 'AI Skills', en: 'AI Skills', zh: 'AI Skills' }, body: { vi: 'Bộ kỹ năng cho trợ lý AI, từ 10 VNE mỗi bộ.', en: 'Skill packs for AI assistants, from 10 VNE each.', zh: 'AI 助手技能包，每个 10 VNE 起。' } },
-  { to: '/cardano-hub/', icon: Award, title: { vi: 'Hộ chiếu và chứng chỉ NFT', en: 'Passport and certificate NFTs', zh: '通行证与证书 NFT' }, body: { vi: 'Đúc trên mạng thử nghiệm, không tốn tiền thật.', en: 'Mint on a testnet at no real cost.', zh: '在测试网铸造，无需真实资金。' } },
+  { to: '/web3-hub/', icon: Award, title: { vi: 'Hộ chiếu và chứng chỉ NFT', en: 'Passport and certificate NFTs', zh: '通行证与证书 NFT' }, body: { vi: 'Đúc thật trên mạng thử, miễn phí, ai cũng kiểm được.', en: 'Real mints on a testnet: free and checkable by anyone.', zh: '在测试网真实铸造，免费且人人可验证。' } },
   { to: '/du-bao/', icon: LineChart, title: { vi: 'Thị trường dự báo', en: 'Prediction market', zh: '预测市场' }, body: { vi: 'Đặt điểm vào xác suất của sự kiện kinh tế thật.', en: 'Stake points on the odds of real economic events.', zh: '用积分押注真实经济事件的概率。' } },
 ];
 

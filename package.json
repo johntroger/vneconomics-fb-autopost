@@ -16,6 +16,7 @@
     "sync:plesk": "powershell -ExecutionPolicy Bypass -File scripts/sync-plesk-git.ps1"
   },
   "dependencies": {
+    "@noble/hashes": "1.8.0",
     "clsx": "^2.1.1",
     "dompurify": "^3.2.4",
     "firebase": "^11.3.1",

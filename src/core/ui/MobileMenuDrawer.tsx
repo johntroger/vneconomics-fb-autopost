@@ -216,7 +216,7 @@ export const MobileMenuDrawer: React.FC<MobileMenuDrawerProps> = ({
               <span className={`w-2 h-2 rounded-full ${hasAiKey ? 'bg-emerald-500' : 'bg-ink-400/50'}`} />
             </Link>
             <Link
-              to="/cardano-hub/"
+              to="/web3-hub/"
               className={`flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl border text-xs font-semibold ${
                 walletMainnetDanger
                   ? 'border-red-500/60 bg-red-500/10 text-red-700 dark:text-red-300'

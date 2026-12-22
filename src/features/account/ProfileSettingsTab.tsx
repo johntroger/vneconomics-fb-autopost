@@ -689,7 +689,7 @@ export const ProfileSettingsTab: React.FC<ProfileSettingsTabProps> = ({
                 <Wallet className="w-3.5 h-3.5 text-[#146EBE]" />
                 {tx({ vi: 'Ví Testnet đã kết nối', en: 'Connected Testnet Wallets', zh: '已连接的测试网钱包' })}
               </span>
-              <Link to="/cardano-hub/" className="font-bold text-[#146EBE] hover:underline">
+              <Link to="/web3-hub/" className="font-bold text-[#146EBE] hover:underline">
                 {tx({ vi: 'Quản lý ví →', en: 'Manage →', zh: '管理 →' })}
               </Link>
             </div>

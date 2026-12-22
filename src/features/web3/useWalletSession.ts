@@ -16,7 +16,7 @@ interface WalletSessionFlags {
   cardanoId: string | null;
 }
 
-// Bộ nhớ dùng chung giữa các trang trong cùng phiên SPA (Sàn Dự báo, Cardano Hub, Header...)
+// Bộ nhớ dùng chung giữa các trang trong cùng phiên SPA (Sàn Dự báo, Web3 Hub, Header...)
 let sharedEvm: EvmWalletState | null = null;
 let sharedCardano: CardanoWalletState | null = null;
 
