@@ -47,6 +47,7 @@ import {
   POINTS_UPDATED_EVENT,
 } from '../game/vneGameService.ts';
 import { getLexiconEntries } from '../glossary/glossaryEnrichment.ts';
+import { canonicalTermSlug } from '../glossary/glossaryMeta.ts';
 import {
   BOOK_NFTS_UPDATED_EVENT,
   formatShortWallet,
@@ -261,7 +262,7 @@ export const PublicProfilePage: React.FC<PublicProfilePageProps> = ({ forcedHand
     try {
       const raw = localStorage.getItem('vne_lexicon_bookmarks');
       const slugs = raw ? (JSON.parse(raw) as string[]) : [];
-      return getLexiconEntries(lang).filter((e) => slugs.includes(e.slug));
+      return getLexiconEntries(lang).filter((e) => slugs.some((s) => canonicalTermSlug(s) === e.slug));
     } catch {
       return [];
     }

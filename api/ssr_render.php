@@ -154,14 +154,20 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             $schemas[] = $resolved['schema'];
         }
     }
-    // 4. Chi tiết Từ điển AEO (/tu-dien/<slug>/)
-    elseif (count($segments) >= 2 && $segments[0] === 'tu-dien') {
-        $resolved = vneSsrResolveGlossary($pdo, vneSanitizeSlug($segments[1]), $baseUrl);
-        if ($resolved) {
-            $title = $resolved['title'];
-            $desc = $resolved['desc'];
-            $bodyHtml = $resolved['bodyHtml'];
-            $schemas[] = $resolved['schema'];
+    // 4. Từ điển (/tu-dien/ và mọi trang con), nội dung đọc từ glossary-content/*.json
+    elseif (count($segments) >= 1 && $segments[0] === 'tu-dien') {
+        require_once __DIR__ . '/ssr/glossary.php';
+        $gl = vneSsrGlossary($segments, $isZh ? 'zh' : ($isEn ? 'en' : 'vi'), $baseUrl . $localePrefix);
+        if (!empty($gl['redirect'])) {
+            header('Location: ' . $gl['redirect'], true, 301);
+            exit;
+        }
+        $title = $gl['title'] ?? $title;
+        $desc = $gl['desc'] ?? $desc;
+        $bodyHtml = $gl['body'] ?? '';
+        array_push($schemas, ...($gl['schemas'] ?? []));
+        if (!empty($gl['notFound'])) {
+            http_response_code(404);
         }
     }
     // 4b. Sàn AI Skills (/ai-skills/ và /ai-skills/<slug>/)
@@ -1261,7 +1267,7 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             'phien-hom-nay' => ['Phiên luyện tập hôm nay', 'Today\'s practice session', '今日练习', 'Mười câu do trang chọn cho bạn: câu sai đến hạn làm lại, lĩnh vực đang yếu, bài tính toán và câu mới, trộn xen kẽ các chủ đề.', 'Ten questions chosen for you: mistakes due for another try, your weaker fields, calculation problems and new questions, with topics interleaved.', '为你挑选的十道题：到期重做的错题、较弱的领域、计算题与新题，并交错安排不同主题。'],
             'trac-nghiem' => ['Trắc nghiệm có khai mức tự tin', 'Quiz with confidence ratings', '带自信度评估的测验', 'Chọn lĩnh vực và độ khó, trả lời kèm mức tự tin rồi đọc giải thích. Có lượt tốc độ 60 giây và câu hỏi rút từ hơn 200 bài viết trên trang.', 'Pick a field and level, answer with a confidence rating, then read the explanation. Includes a 60-second sprint and questions from more than 200 site articles.', '选择领域与难度，作答时标注自信度，再阅读解析。另有 60 秒速答，以及来自站内 200 多篇文章的题目（英文）。'],
             'bai-tap-tinh-toan' => ['Bài tập tính toán, số mới mỗi lần', 'Calculation problems with new numbers every time', '每次换新数字的计算题', 'Hai mươi lăm dạng bài từ ROAS hòa vốn, trượt giá AMM, F1, Bayes tới cỡ mẫu và CR/AVE. Tự gõ đáp án, có gợi ý công thức, lời giải từng bước và lỗi hay mắc.', 'Twenty-five problem types from break-even ROAS, AMM slippage, F1 and Bayes to sample size and CR/AVE. Type your own answer, with a formula hint, step-by-step solution and the usual trap.', '二十五类题目，涵盖盈亏平衡 ROAS、AMM 滑点、F1、贝叶斯、样本量与 CR/AVE。自行输入答案，附公式提示、分步解答与常见错误。'],
-            'the-ghi-nho' => ['Thẻ ghi nhớ xếp lịch bằng FSRS', 'Flashcards scheduled with FSRS', '由 FSRS 安排复习的记忆卡', 'Hơn 230 thuật ngữ, mỗi thẻ có lịch ôn riêng theo thuật toán FSRS-6. Nhìn thuật ngữ nhớ nghĩa, hoặc đọc nghĩa rồi tự gõ thuật ngữ.', 'More than 230 terms, each with its own FSRS-6 review schedule. See the term and recall the meaning, or read the meaning and type the term.', '230 多个术语，每张卡按 FSRS-6 算法单独安排复习。可看术语回忆释义，也可看释义输入术语。'],
+            'the-ghi-nho' => ['Thẻ ghi nhớ xếp lịch bằng FSRS', 'Flashcards scheduled with FSRS', '由 FSRS 安排复习的记忆卡', 'Gần 490 thuật ngữ, mỗi thẻ có lịch ôn riêng theo thuật toán FSRS-6. Nhìn thuật ngữ nhớ nghĩa, hoặc đọc nghĩa rồi tự gõ thuật ngữ.', 'Nearly 490 terms, each with its own FSRS-6 review schedule. See the term and recall the meaning, or read the meaning and type the term.', '近 490 个术语，每张卡按 FSRS-6 算法单独安排复习。可看术语回忆释义，也可看释义输入术语。'],
             'cau-sai' => ['Làm lại câu sai cho đến khi chắc', 'Redo mistakes until they stick', '反复重做错题直到掌握', 'Câu sai tự vào kho và phải làm đúng hai lần, cách nhau ít nhất 3 ngày, mới được gỡ. Đúng ngay sau khi xem đáp án chưa tính là đã nhớ.', 'Wrong answers are collected here and leave only after two correct tries at least 3 days apart. Getting it right just after seeing the answer does not count as remembering.', '答错的题会自动收录，须间隔至少 3 天答对两次才会移除。刚看过答案就答对，不算真正记住。'],
             'thi-thu' => ['Thi thử có tính giờ và phiếu điểm', 'Timed mock exam with a score report', '限时模拟考试与成绩单', 'Đề 10, 20 hoặc 30 câu trộn trắc nghiệm và tính toán. Không báo đúng sai khi đang làm, được đánh dấu câu xem lại, nộp bài mới có điểm thang 10 và lời giải.', 'Papers of 10, 20 or 30 questions mixing quiz and calculation. No feedback while you work, flags for review, then a mark out of 10 with full solutions after you submit.', '10、20 或 30 题的试卷，混合选择题与计算题。作答中不提示对错，可标记待检查，交卷后给出十分制成绩与完整解答。'],
             'phan-tich' => ['Bạn đang mạnh, yếu và tự tin đúng chỗ chưa', 'Where you are strong, weak and overconfident', '你的强项、弱项与自信是否准确', 'Tỷ lệ đúng theo lĩnh vực kèm khoảng tin cậy, so mức tự tin với kết quả thật, lịch thẻ đến hạn 14 ngày, điểm thi qua các lần và tệp sao lưu để chuyển máy.', 'Accuracy by field with confidence intervals, stated confidence against real results, cards due over 14 days, exam marks over time and a backup file for moving devices.', '各领域正确率及置信区间、自信度与实际结果对比、未来 14 天到期卡片、历次考试成绩，以及用于更换设备的备份文件。'],

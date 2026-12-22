@@ -70,9 +70,9 @@ export const PRACTICE_SECTIONS: PracticeSectionMeta[] = [
     tab: { vi: 'Thẻ ghi nhớ', en: 'Flashcards', zh: '记忆卡' },
     title: { vi: 'Thẻ ghi nhớ xếp lịch bằng FSRS', en: 'Flashcards scheduled with FSRS', zh: '由 FSRS 安排复习的记忆卡' },
     summary: {
-      vi: 'Hơn 230 thuật ngữ, mỗi thẻ có lịch ôn riêng theo thuật toán FSRS-6. Nhìn thuật ngữ nhớ nghĩa, hoặc đọc nghĩa rồi tự gõ thuật ngữ.',
-      en: 'More than 230 terms, each with its own FSRS-6 review schedule. See the term and recall the meaning, or read the meaning and type the term.',
-      zh: '230 多个术语，每张卡按 FSRS-6 算法单独安排复习。可看术语回忆释义，也可看释义输入术语。',
+      vi: 'Gần 490 thuật ngữ, mỗi thẻ có lịch ôn riêng theo thuật toán FSRS-6. Nhìn thuật ngữ nhớ nghĩa, hoặc đọc nghĩa rồi tự gõ thuật ngữ.',
+      en: 'Nearly 490 terms, each with its own FSRS-6 review schedule. See the term and recall the meaning, or read the meaning and type the term.',
+      zh: '近 490 个术语，每张卡按 FSRS-6 算法单独安排复习。可看术语回忆释义，也可看释义输入术语。',
     },
   },
   {

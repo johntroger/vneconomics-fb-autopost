@@ -4,6 +4,7 @@
  */
 
 require_once __DIR__ . '/core/bootstrap.php';
+require_once __DIR__ . '/ssr/glossary.php';
 
 header('Content-Type: application/xml; charset=utf-8');
 header('Cache-Control: public, max-age=1800');
@@ -64,6 +65,8 @@ if ($type === 'en' || $type === 'zh') {
         '/luyen-tap/thi-thu/',
         '/luyen-tap/phan-tich/',
         '/tu-dien/',
+        ...vneGlossaryPaths(false),
+        ...vneGlossaryPaths(true),
         '/ai-lab/',
         '/thi-truong/',
         '/du-bao/',
@@ -221,6 +224,7 @@ if ($type === 'market') {
         '/luyen-tap/thi-thu/',
         '/luyen-tap/phan-tich/',
         '/tu-dien/',
+        ...vneGlossaryPaths(false),
         '/ai-lab/',
         '/tin-kinh-te-viet-nam/',
         '/tin-kinh-te-viet-nam/theo-ngay/',
@@ -414,19 +418,8 @@ if ($type === 'market') {
             echo "  <url><loc>{$baseUrl}/course/{$slug}/</loc></url>\n";
         }
     } elseif ($type === 'glossary') {
-        $seen = [];
-        $rows = $pdo ? $pdo->query("SELECT slug, updated_at FROM glossary_terms ORDER BY id ASC")->fetchAll() : [];
-        foreach ($rows as $r) {
-            $slug = (string)($r['slug'] ?? '');
-            if ($slug === '' || isset($seen[$slug])) continue;
-            $seen[$slug] = true;
-            echo "  <url><loc>{$baseUrl}/tu-dien/{$slug}/</loc><lastmod>" . gmdate('c', strtotime($r['updated_at'])) . "</lastmod></url>\n";
-        }
-        foreach (($loadSeoJson()['glossary'] ?? []) as $g) {
-            $slug = (string)($g['slug'] ?? '');
-            if ($slug === '' || isset($seen[$slug])) continue;
-            $seen[$slug] = true;
-            echo "  <url><loc>{$baseUrl}/tu-dien/{$slug}/</loc></url>\n";
+        foreach (vneGlossaryPaths(true) as $p) {
+            echo "  <url><loc>{$baseUrl}{$p}</loc></url>\n";
         }
     }
 }

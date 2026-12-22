@@ -649,6 +649,7 @@ export const HomePage: React.FC = () => {
     const glossary = allGlossary
       .filter(
         (g) =>
+          (g.name ?? '').toLowerCase().includes(q) ||
           g.term.toLowerCase().includes(q) ||
           g.short_definition.toLowerCase().includes(q),
       )
@@ -709,7 +710,7 @@ export const HomePage: React.FC = () => {
               </span>
               <span aria-hidden="true">·</span>
               <span>
-                {stats.glossary_terms} {tx({ vi: "thuật ngữ AEO", en: "AEO terms", zh: "AEO 术语" })}
+                {stats.glossary_terms} {tx({ vi: "thuật ngữ", en: "glossary terms", zh: "术语" })}
               </span>
             </div>
 
@@ -964,7 +965,7 @@ export const HomePage: React.FC = () => {
                   <div className="space-y-2">
                     <h3 className="text-xs font-bold text-ink-700 dark:text-ink-300 flex items-center gap-1.5">
                       <Layers className="w-3.5 h-3.5" />{' '}
-                      {tx({ vi: "Thuật ngữ AEO", en: "AEO Lexicon", zh: "AEO 词典" })} ({unifiedSearch.glossary.length})
+                      {tx({ vi: "Thuật ngữ", en: "Glossary", zh: "词典" })} ({unifiedSearch.glossary.length})
                     </h3>
                     <div className="space-y-1.5">
                       {unifiedSearch.glossary.map((g) => (
@@ -973,7 +974,7 @@ export const HomePage: React.FC = () => {
                           to={`/tu-dien/${g.slug}/`}
                           className="block p-2.5 rounded-lg bg-paper-100 dark:bg-ink-950 border border-paper-200 dark:border-ink-800 hover:border-editorial-teal text-xs font-medium text-ink-900 dark:text-paper-100 line-clamp-2"
                         >
-                          {g.term}
+                          {g.name ?? g.term}
                         </Link>
                       ))}
                     </div>

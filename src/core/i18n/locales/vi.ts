@@ -38,7 +38,7 @@ export const vi = {
     techMallLink: 'Sàn Công nghệ (Hardware & Tech)',
     libraryLink: 'Thư viện 59 Sách & AI Skills',
     academyLink: 'Học viện 10 Khóa học',
-    glossaryLink: 'Từ điển Thuật ngữ AEO',
+    glossaryLink: 'Từ điển thuật ngữ',
     web3HubLink: 'Web3 Hub',
     simLink: 'VNE Mô phỏng & NFT Testnet',
     privacyLink: 'Chính sách Bảo mật',
@@ -64,7 +64,7 @@ export const vi = {
     ctaSim: 'VNE Mô phỏng & NFT',
     searchHeading: 'Tìm kiếm tất cả thông tin trên trang',
     searchSub:
-      'Tra cứu đồng thời {posts} bài viết, {courses} khóa học, {products} sách/AI Skills & {glossary} thuật ngữ Cardano.',
+      'Tra cứu đồng thời {posts} bài viết, {courses} khóa học, {products} sách/AI Skills & {glossary} thuật ngữ.',
     latestPostsHeading: 'Blog VNEconomics — Bài viết Phân tích Mới nhất',
     blockchainHeading: 'Kiến thức về Blockchain & Tiền mã hóa',
     coursesHeading: 'Các khóa học MIỄN PHÍ do VNECONOMICS tổng hợp',

@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { getPointsState, getUnlockedItemKeys } from '../game/vneGameService.ts';
 import { getLexiconEntries } from '../glossary/glossaryEnrichment.ts';
+import { canonicalTermSlug } from '../glossary/glossaryMeta.ts';
 import { useTranslation } from '../../core/i18n/index.ts';
 import {
   getDailyQuests,
@@ -93,7 +94,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
       const raw = localStorage.getItem('vne_lexicon_bookmarks');
       const slugs = raw ? (JSON.parse(raw) as string[]) : [];
       const entries = getLexiconEntries(lang);
-      return entries.filter((e) => slugs.includes(e.slug));
+      return entries.filter((e) => slugs.some((s) => canonicalTermSlug(s) === e.slug));
     } catch {
       return [];
     }
