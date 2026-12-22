@@ -177,12 +177,12 @@ export const SIM_MENU_ITEMS: SimMenuEntry[] = [
   {
     slug: 'hoi-dong-khoa-hoc',
     to: '/mo-phong/hoi-dong-khoa-hoc/',
-    titleVi: 'Hội đồng Phản biện Khoa học & Liêm chính Q1',
-    titleEn: 'Academic Peer-Review Council & APA 7 Lab',
-    titleZh: 'Q1 学术同行评审委员会与 APA 7 实验室',
-    descVi: 'Thẩm định Research Gap, Lực thống kê (1-β), CR/AVE/HTMT, Kiểm toán APA 7 + Crossref DOI & Đấu trường Bình duyệt',
-    descEn: 'Stress-test Research Gaps, Statistical Power (1-β), CR/AVE/HTMT, APA 7 + Crossref DOI & 4-Round Peer Review',
-    descZh: '压力测试研究空白、统计检验力 (1-β)、CR/AVE/HTMT、APA 7 + Crossref DOI 审计与 4 轮同行评审',
+    titleVi: 'Hội đồng Khoa học: Phòng Thí nghiệm Phản biện',
+    titleEn: 'Academic Council: Peer Review Lab',
+    titleZh: '学术评审会：同行评审实验室',
+    descVi: '9 bài: khoảng trống nghiên cứu trên Crossref, cỡ mẫu, CR/AVE/HTMT, nhân quả, p-hacking, GRIM, bài bị rút, khai báo AI, đấu trường phản biện',
+    descEn: '9 lessons: research gaps on Crossref, sample size, CR/AVE/HTMT, causality, p-hacking, GRIM, retractions, AI disclosure, reviewer arena',
+    descZh: '9 课：Crossref 研究空白、样本量、CR/AVE/HTMT、因果、p 值操纵、GRIM、撤稿、AI 披露、评审竞技场',
     accentColor: '#14B8A6',
   },
   {
