@@ -1,0 +1,314 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-tai-san-so-ngay-2026-12-22",
+  "pillar_slug": "tin-tai-san-so",
+  "published_at": "2026-12-22T07:55:00+07:00",
+  "reading_minutes": 4,
+  "title": {
+    "vi": "Tài sản số 22/12 – Bitcoin lùi về 44.996 USD, Strategy mua thêm",
+    "en": "Digital assets Dec 22 – Bitcoin falls to $44,996 as Strategy buys",
+    "zh": "12月22日数字资产早报：比特币跌至44,996美元，Strategy增持"
+  },
+  "excerpt": {
+    "vi": "Bitcoin giảm 3,10% trong ngày 21/12. Strategy công bố mua 1.500 Bitcoin, còn Việt Nam tiếp tục áp dụng hướng dẫn công bố thông tin.",
+    "en": "Bitcoin fell 3.10% on December 21. Strategy disclosed buying 1,500 Bitcoin as Vietnam implements market disclosure rules.",
+    "zh": "比特币12月21日下跌3.10%。Strategy披露购买1,500枚比特币，越南继续实施市场信息披露指引。"
+  },
+  "tldr": {
+    "vi": "Bitcoin chốt tại 44.996,03 USD. Strategy báo cáo nắm giữ 855.000 Bitcoin sau đợt mua ngày 14–20/12.",
+    "en": "Bitcoin closed at $44,996.03. Strategy reported holding 855,000 Bitcoin after purchases from December 14 to 20.",
+    "zh": "比特币收于44,996.03美元。Strategy完成12月14日至20日的购买后报告持有855,000枚比特币。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Tài sản số 22/12 – Bitcoin lùi về 44.996 USD, Strategy mua thêm",
+      "en": "Digital assets Dec 22 – Bitcoin falls to $44,996 as Strategy buys",
+      "zh": "12月22日数字资产早报：比特币跌至44,996美元，Strategy增持"
+    },
+    "description": {
+      "vi": "Bitcoin giảm 3,10% trong ngày 21/12. Strategy công bố mua 1.500 Bitcoin, còn Việt Nam tiếp tục áp dụng hướng dẫn công bố thông tin.",
+      "en": "Bitcoin fell 3.10% on December 21. Strategy disclosed buying 1,500 Bitcoin as Vietnam implements market disclosure rules.",
+      "zh": "比特币12月21日下跌3.10%。Strategy披露购买1,500枚比特币，越南继续实施市场信息披露指引。"
+    }
+  },
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-22",
+    "period_range": {
+      "from": "2026-12-22",
+      "to": "2026-12-22"
+    },
+    "focus_tags": [
+      "thi-truong-btc-eth",
+      "phap-ly-tai-san-so",
+      "cardano-he-sinh-thai"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "BTC chốt 21/12",
+          "en": "BTC Dec 21 close",
+          "zh": "BTC 12月21日收盘"
+        },
+        "value": "$44,996.03",
+        "change": {
+          "vi": "-3,10% trong ngày",
+          "en": "-3.10% daily",
+          "zh": "当日 -3.10%"
+        },
+        "trend": "down"
+      },
+      {
+        "label": {
+          "vi": "SOL chốt 21/12",
+          "en": "SOL Dec 21 close",
+          "zh": "SOL 12月21日收盘"
+        },
+        "value": "$57.9938",
+        "change": {
+          "vi": "-2,52% trong ngày",
+          "en": "-2.52% daily",
+          "zh": "当日 -2.52%"
+        },
+        "trend": "down"
+      },
+      {
+        "label": {
+          "vi": "ADA chốt 21/12",
+          "en": "ADA Dec 21 close",
+          "zh": "ADA 12月21日收盘"
+        },
+        "value": "$0.126059",
+        "change": {
+          "vi": "-4,86% trong ngày",
+          "en": "-4.86% daily",
+          "zh": "当日 -4.86%"
+        },
+        "trend": "down"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "bien-dong-21-12",
+      "type": "bar",
+      "title": {
+        "vi": "Giá chốt 21/12 so với 20/12",
+        "en": "December 21 close versus December 20",
+        "zh": "12月21日收盘价较前日变化"
+      },
+      "unit": {
+        "vi": "%",
+        "en": "%",
+        "zh": "百分比"
+      },
+      "x_labels": {
+        "vi": [
+          "BTC",
+          "SOL",
+          "ADA"
+        ],
+        "en": [
+          "BTC",
+          "SOL",
+          "ADA"
+        ],
+        "zh": [
+          "比特币",
+          "索拉纳币",
+          "艾达币"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Biến động ngày",
+            "en": "Daily change",
+            "zh": "单日涨跌幅"
+          },
+          "values": [
+            -3.1,
+            -2.52,
+            -4.86
+          ]
+        }
+      ],
+      "source": {
+        "vi": "VNEconomics tính từ giá chốt UTC của CoinPaprika",
+        "en": "VNEconomics calculations from CoinPaprika UTC closes",
+        "zh": "VNEconomics 根据 CoinPaprika 世界时收盘价计算"
+      },
+      "as_of": "2026-12-21"
+    }
+  ],
+  "images": [],
+  "citations": {
+    "vi": [
+      {
+        "url": "https://coinpaprika.com/coin/btc-bitcoin/",
+        "title": "Lịch sử giá Bitcoin",
+        "publisher": "CoinPaprika",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://coinpaprika.com/coin/sol-solana/",
+        "title": "Lịch sử giá SOL",
+        "publisher": "CoinPaprika",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://coinpaprika.com/coin/ada-cardano/",
+        "title": "Lịch sử giá ADA",
+        "publisher": "CoinPaprika",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://www.stocktitan.net/sec-filings/STRF/8-k-strategy-inc-reports-material-event-fedf6d19a145.html",
+        "title": "Hồ sơ Strategy về giao dịch Bitcoin",
+        "publisher": "Strategy / Stock Titan",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://vanban.chinhphu.vn/?docid=220182&pageid=27160",
+        "title": "Thông tư 165/2026/TT-BTC",
+        "publisher": "Bộ Tài chính",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://vanban.org/van-ban/thong-tu-165-2026-tt-btc-che-do-bao-cao-cong-bo-thong-tin-thi-truong-tai-san-ma/dieu-7",
+        "title": "Điều 7 về công bố thông tin giao dịch",
+        "publisher": "Cơ sở dữ liệu văn bản",
+        "accessed_at": "2026-12-22"
+      }
+    ],
+    "en": [
+      {
+        "url": "https://coinpaprika.com/coin/btc-bitcoin/",
+        "title": "Bitcoin historical prices",
+        "publisher": "CoinPaprika",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://coinpaprika.com/coin/sol-solana/",
+        "title": "SOL historical prices",
+        "publisher": "CoinPaprika",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://coinpaprika.com/coin/ada-cardano/",
+        "title": "ADA historical prices",
+        "publisher": "CoinPaprika",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://www.stocktitan.net/sec-filings/STRF/8-k-strategy-inc-reports-material-event-fedf6d19a145.html",
+        "title": "Strategy filing on Bitcoin purchases",
+        "publisher": "Strategy / Stock Titan",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://vanban.chinhphu.vn/?docid=220182&pageid=27160",
+        "title": "Circular 165/2026/TT-BTC",
+        "publisher": "Vietnam Ministry of Finance",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://vanban.org/van-ban/thong-tu-165-2026-tt-btc-che-do-bao-cao-cong-bo-thong-tin-thi-truong-tai-san-ma/dieu-7",
+        "title": "Article 7 on trading disclosures",
+        "publisher": "Legal documents database",
+        "accessed_at": "2026-12-22"
+      }
+    ],
+    "zh": [
+      {
+        "url": "https://coinpaprika.com/coin/btc-bitcoin/",
+        "title": "比特币历史价格",
+        "publisher": "CoinPaprika",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://coinpaprika.com/coin/sol-solana/",
+        "title": "索拉纳币历史价格",
+        "publisher": "CoinPaprika",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://coinpaprika.com/coin/ada-cardano/",
+        "title": "艾达币历史价格",
+        "publisher": "CoinPaprika",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://www.stocktitan.net/sec-filings/STRF/8-k-strategy-inc-reports-material-event-fedf6d19a145.html",
+        "title": "Strategy比特币交易文件",
+        "publisher": "Strategy / Stock Titan",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://vanban.chinhphu.vn/?docid=220182&pageid=27160",
+        "title": "第165/2026/TT-BTC号通知",
+        "publisher": "越南财政部",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://vanban.org/van-ban/thong-tu-165-2026-tt-btc-che-do-bao-cao-cong-bo-thong-tin-thi-truong-tai-san-ma/dieu-7",
+        "title": "第7条交易信息披露",
+        "publisher": "法律文件数据库",
+        "accessed_at": "2026-12-22"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Strategy báo cáo mua bao nhiêu Bitcoin trong kỳ 14–20/12?",
+      "options": [
+        "150 đồng",
+        "500 đồng",
+        "1.500 đồng",
+        "15.000 đồng"
+      ],
+      "correctIndex": 2,
+      "explanation": "Hồ sơ cho biết công ty mua 1.500 Bitcoin trong kỳ.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "How many Bitcoin did Strategy report buying from December 14 to 20?",
+      "options": [
+        "150 Bitcoin",
+        "500 Bitcoin",
+        "1,500 Bitcoin",
+        "15,000 Bitcoin"
+      ],
+      "correctIndex": 2,
+      "explanation": "The filing reports purchases of 1,500 Bitcoin during the period.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "Strategy报告12月14日至20日购买了多少枚比特币？",
+      "options": [
+        "150枚",
+        "500枚",
+        "1,500枚",
+        "15,000枚"
+      ],
+      "correctIndex": 2,
+      "explanation": "文件显示公司在该期间购买了1,500枚比特币。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  },
+  "featured_image": {
+    "file": "tin-tai-san-so-ngay-2026-12-22-bitcoin.jpg",
+    "alt": {
+      "vi": "Đồng xu Bitcoin màu vàng trước mạng lưới kết nối toàn cầu",
+      "en": "A gold Bitcoin coin in front of a global network",
+      "zh": "全球互联网络前的一枚金色比特币硬币"
+    },
+    "caption": {
+      "vi": "Minh họa thị trường tài sản số toàn cầu.",
+      "en": "Illustration of the global digital asset market.",
+      "zh": "全球数字资产市场示意图。"
+    }
+  }
+}
+
