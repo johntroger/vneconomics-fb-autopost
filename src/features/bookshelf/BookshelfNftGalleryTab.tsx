@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Award, Check, Copy, ExternalLink, Eye, Layers, ShieldCheck } from 'lucide-react';
-import { getProductBySlug, handleCoverImageError, resolveCoverOrLogo } from '../../core/data/catalogService.ts';
+import { handleCoverImageError, resolveCoverOrLogo } from '../../core/data/media.ts';
+import { getProductBySlug } from '../../core/data/products.ts';
 import type { SupportedLanguage } from '../../core/i18n/i18nService.ts';
 import { formatShortWallet, type BookNftRecord } from '../library/bookNftRegistryService.ts';
 import { tx } from '../../core/i18n/i18nService.ts';

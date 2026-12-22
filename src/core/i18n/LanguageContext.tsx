@@ -1,10 +1,5 @@
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
-import {
-  CATALOG_EN_LOADED_EVENT,
-  CATALOG_ZH_LOADED_EVENT,
-  ensureChineseCatalogLoaded,
-  ensureEnglishCatalogLoaded,
-} from '../data/catalogService.ts';
+import { CATALOG_EN_LOADED_EVENT, CATALOG_ZH_LOADED_EVENT, ensureChineseCatalogLoaded, ensureEnglishCatalogLoaded } from '../data/catalogLoader.ts';
 import {
   getLanguage,
   setLanguage as setLangService,

@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronRight, ExternalLink, Globe, KeyRound, Radio, RefreshCw } from 'lucide-react';
-import { getPosts } from '../../core/data/catalogService.ts';
+import { getPosts } from '../../core/data/posts.ts';
 import { useTranslation } from '../../core/i18n/index.ts';
 import { useSEO } from '../../core/seo/useSEO.ts';
 import { PrNewswireWidget } from './PrNewswireWidget.tsx';

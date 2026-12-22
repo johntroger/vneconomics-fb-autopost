@@ -1,16 +1,4 @@
-import { initializeApp, getApps, type FirebaseApp } from 'firebase/app';
-import {
-  createUserWithEmailAndPassword,
-  getAuth,
-  GoogleAuthProvider,
-  onAuthStateChanged,
-  signInWithEmailAndPassword,
-  signInWithPopup,
-  signOut,
-  updateProfile,
-  type Auth,
-  type User,
-} from 'firebase/auth';
+import type { Auth, User } from 'firebase/auth';
 import { getLanguage } from '../../core/i18n/i18nService.ts';
 
 const isEnLang = () => getLanguage() === 'en';
@@ -40,22 +28,29 @@ const firebaseConfig = {
   projectId: viteEnv.VITE_FIREBASE_PROJECT_ID || '',
 };
 
-let cachedApp: FirebaseApp | null = null;
-let cachedAuth: Auth | null = null;
+interface FirebaseHandle {
+  auth: Auth;
+  sdk: typeof import('./firebaseClient.ts');
+}
+
+let firebaseHandle: Promise<FirebaseHandle | null> | null = null;
 
 export function isFirebaseConfigured(): boolean {
   return Boolean(firebaseConfig.apiKey && firebaseConfig.projectId);
 }
 
-function getFirebaseAuth(): Auth | null {
-  if (!isFirebaseConfigured()) return null;
-  if (!cachedApp) {
-    cachedApp = getApps().length > 0 ? getApps()[0] : initializeApp(firebaseConfig);
+/** Tải Firebase khi cần, tách khỏi gói tải đầu trang (khoảng 36 KB nén). */
+function loadFirebase(): Promise<FirebaseHandle | null> {
+  if (!isFirebaseConfigured()) return Promise.resolve(null);
+  if (!firebaseHandle) {
+    firebaseHandle = import('./firebaseClient.ts')
+      .then((sdk) => ({ auth: sdk.openAuth(firebaseConfig), sdk }))
+      .catch((err) => {
+        firebaseHandle = null;
+        throw err;
+      });
   }
-  if (!cachedAuth) {
-    cachedAuth = getAuth(cachedApp);
-  }
-  return cachedAuth;
+  return firebaseHandle;
 }
 
 function notifyAccountUpdated(): void {
@@ -104,31 +99,44 @@ function syncFirebaseUserToProfile(user: User): UserAccountProfile {
 }
 
 export function subscribeAccountAuth(cb: (profile: UserAccountProfile | null) => void): () => void {
-  const auth = getFirebaseAuth();
-  if (!auth) {
+  if (!isFirebaseConfigured()) {
     cb(getSavedProfile());
     return () => {};
   }
-  return onAuthStateChanged(auth, (user) => {
-    if (user) {
-      cb(syncFirebaseUserToProfile(user));
-    } else {
-      const local = getSavedProfile();
-      cb(local?.provider === 'local' ? local : null);
-    }
-  });
+  let cancelled = false;
+  let unsubscribe: () => void = () => {};
+  loadFirebase()
+    .then((fb) => {
+      if (cancelled || !fb) return;
+      unsubscribe = fb.sdk.onAuthStateChanged(fb.auth, (user) => {
+        if (user) {
+          cb(syncFirebaseUserToProfile(user));
+        } else {
+          const local = getSavedProfile();
+          cb(local?.provider === 'local' ? local : null);
+        }
+      });
+    })
+    .catch(() => {
+      // Mất mạng khi tải Firebase: giữ hồ sơ đã lưu, lần gọi sau sẽ thử lại
+      if (!cancelled) cb(getSavedProfile());
+    });
+  return () => {
+    cancelled = true;
+    unsubscribe();
+  };
 }
 
 export async function loginWithEmail(email: string, password: string): Promise<UserAccountProfile> {
-  const auth = getFirebaseAuth();
-  if (!auth) {
+  const fb = await loadFirebase();
+  if (!fb) {
     return saveLocalProfile({
       displayName: email.split('@')[0],
       email,
       provider: 'local',
     });
   }
-  const cred = await signInWithEmailAndPassword(auth, email.trim(), password);
+  const cred = await fb.sdk.signInWithEmailAndPassword(fb.auth, email.trim(), password);
   return syncFirebaseUserToProfile(cred.user);
 }
 
@@ -137,49 +145,51 @@ export async function registerWithEmail(
   password: string,
   displayName: string,
 ): Promise<UserAccountProfile> {
-  const auth = getFirebaseAuth();
-  if (!auth) {
+  const fb = await loadFirebase();
+  if (!fb) {
     return saveLocalProfile({
       displayName: displayName || email.split('@')[0],
       email,
       provider: 'local',
     });
   }
-  const cred = await createUserWithEmailAndPassword(auth, email.trim(), password);
+  const cred = await fb.sdk.createUserWithEmailAndPassword(fb.auth, email.trim(), password);
   if (displayName.trim()) {
-    await updateProfile(cred.user, { displayName: displayName.trim() });
+    await fb.sdk.updateProfile(cred.user, { displayName: displayName.trim() });
   }
   return syncFirebaseUserToProfile(cred.user);
 }
 
 export async function loginWithGoogleAccount(): Promise<UserAccountProfile> {
-  const auth = getFirebaseAuth();
-  if (!auth) {
+  const fb = await loadFirebase();
+  if (!fb) {
     throw new Error(
       isEnLang()
         ? 'Firebase is not configured in this environment. Use Quick Create Local Profile below.'
         : 'Firebase chưa được cấu hình trên môi trường này. Hãy dùng đăng nhập nhanh Local Profile bên dưới.',
     );
   }
-  const provider = new GoogleAuthProvider();
-  const cred = await signInWithPopup(auth, provider);
+  const provider = new fb.sdk.GoogleAuthProvider();
+  const cred = await fb.sdk.signInWithPopup(fb.auth, provider);
   return syncFirebaseUserToProfile(cred.user);
 }
 
 export async function getFirebaseIdToken(): Promise<string | null> {
-  const auth = getFirebaseAuth();
-  if (!auth?.currentUser) return null;
   try {
-    return await auth.currentUser.getIdToken();
+    const fb = await loadFirebase();
+    if (!fb) return null;
+    // Chờ Firebase khôi phục phiên, nếu không lần gọi ngay khi mở trang sẽ bị coi là chưa đăng nhập
+    await fb.auth.authStateReady();
+    return (await fb.auth.currentUser?.getIdToken()) ?? null;
   } catch {
     return null;
   }
 }
 
 export async function signOutAccount(): Promise<void> {
-  const auth = getFirebaseAuth();
-  if (auth) {
-    await signOut(auth).catch(() => {});
+  const fb = await loadFirebase().catch(() => null);
+  if (fb) {
+    await fb.sdk.signOut(fb.auth).catch(() => {});
   }
   try {
     localStorage.removeItem(KEY_LOCAL_PROFILE);

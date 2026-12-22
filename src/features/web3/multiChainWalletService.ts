@@ -1,4 +1,3 @@
-import { encodeFunctionData } from 'viem';
 import {
   BASE_SEPOLIA_CHAIN_ID_HEX,
   KNOWN_MAINNET_CHAIN_IDS,
@@ -258,6 +257,8 @@ export async function mintTestnetNft(params: {
       }),
     );
   }
+  // viem nặng khoảng 40 KB nén: chỉ tải khi thực sự đúc NFT
+  const { encodeFunctionData } = await import('viem');
   const data = encodeFunctionData({
     abi: VNE_CERTIFICATE_NFT_ABI,
     functionName: 'mintCertificate',

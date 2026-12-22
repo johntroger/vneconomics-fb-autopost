@@ -24,15 +24,9 @@ import {
   Users,
   Video,
 } from 'lucide-react';
-import {
-  getCourses,
-  handleCoverImageError,
-  resolveCoverOrLogo,
-  resolveMediaUrl,
-  type CatalogCourse,
-  type CourseAttachment,
-  type CourseLessonItem,
-} from '../../core/data/catalogService.ts';
+import type { CatalogCourse, CourseAttachment, CourseLessonItem } from '../../core/data/catalogTypes.ts';
+import { getCourses } from '../../core/data/courses.ts';
+import { handleCoverImageError, resolveCoverOrLogo, resolveMediaUrl } from '../../core/data/media.ts';
 import { useTranslation } from '../../core/i18n/index.ts';
 import { sanitizeHtmlContent } from '../../core/utils/sanitize.ts';
 import { useSEO } from '../../core/seo/useSEO.ts';

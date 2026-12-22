@@ -26,6 +26,7 @@ import {
   type LearnerRole,
   type UserAccountProfile,
 } from './accountService.ts';
+import { getPostBySlug } from '../../core/data/posts.ts';
 import { getProfileCoverThemes } from './profileHelpers.ts';
 import {
   getPublicProfileUrl,
@@ -172,7 +173,7 @@ export const ProfileSettingsTab: React.FC<ProfileSettingsTabProps> = ({
       social_links: socialLinks,
       stats: liveStats,
       is_public: isPublic,
-    });
+    }, (slug) => Boolean(getPostBySlug(slug)));
     if (!res.success || !res.profile) {
       setHandleError(
         res.error ||

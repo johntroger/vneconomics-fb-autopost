@@ -19,14 +19,9 @@ import {
   UserCheck,
   X,
 } from 'lucide-react';
-import {
-  getProductBySlug,
-  getProducts,
-  handleCoverImageError,
-  resolveCoverOrLogo,
-  resolveMediaUrl,
-  type CatalogProduct,
-} from '../../core/data/catalogService.ts';
+import type { CatalogProduct } from '../../core/data/catalogTypes.ts';
+import { handleCoverImageError, resolveCoverOrLogo, resolveMediaUrl } from '../../core/data/media.ts';
+import { getProductBySlug, getProducts } from '../../core/data/products.ts';
 import { useTranslation } from '../../core/i18n/index.ts';
 import { sanitizeHtmlContent } from '../../core/utils/sanitize.ts';
 import { useSEO } from '../../core/seo/useSEO.ts';

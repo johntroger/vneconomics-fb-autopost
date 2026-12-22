@@ -12,8 +12,8 @@ import {
   Wallet,
   X,
 } from 'lucide-react';
-import type { CatalogProduct } from '../../core/data/catalogService.ts';
-import { handleCoverImageError, resolveCoverOrLogo } from '../../core/data/catalogService.ts';
+import type { CatalogProduct } from '../../core/data/catalogTypes.ts';
+import { handleCoverImageError, resolveCoverOrLogo } from '../../core/data/media.ts';
 import { useTranslation } from '../../core/i18n/index.ts';
 import { getSavedProfile } from '../account/accountService.ts';
 import { detectCardanoWallets, formatWalletError } from '../web3/multiChainWalletService.ts';

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -18,16 +18,11 @@ import {
   X,
 } from 'lucide-react';
 import { getLocalizedPillar, TOPIC_PILLARS } from '../../core/config/pillars.ts';
-import {
-  getCatalogStats,
-  getCourses,
-  getGlossaryTerms,
-  getPosts,
-  getProducts,
-  handleCoverImageError,
-  resolveCoverOrLogo,
-  resolveMediaUrl,
-} from '../../core/data/catalogService.ts';
+import { getCatalogStats } from '../../core/data/catalogStats.ts';
+import { getCourses } from '../../core/data/courses.ts';
+import { handleCoverImageError, resolveCoverOrLogo, resolveMediaUrl } from '../../core/data/media.ts';
+import { getPosts } from '../../core/data/posts.ts';
+import { getProducts } from '../../core/data/products.ts';
 import { useTranslation } from '../../core/i18n/index.ts';
 import { useSEO } from '../../core/seo/useSEO.ts';
 import { getResourcePointCost } from '../game/vneGameService.ts';
@@ -60,7 +55,18 @@ export const HomePage: React.FC = () => {
   const allPosts = getPosts(undefined, lang);
   const allProducts = getProducts(lang);
   const allCourses = getCourses(lang);
-  const allGlossary = getGlossaryTerms(lang);
+  // Từ điển nặng hơn 40 KB nén mà trang chủ chỉ cần khi có người gõ vào ô tìm kiếm
+  const [glossary, setGlossary] = useState<typeof import('../../core/data/glossary.ts') | null>(null);
+  const wantsGlossary = globalQuery.trim() !== '';
+  useEffect(() => {
+    if (!wantsGlossary) return;
+    let alive = true;
+    void import('../../core/data/glossary.ts').then((m) => alive && setGlossary(m)).catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [wantsGlossary]);
+  const allGlossary = useMemo(() => glossary?.getGlossaryTerms(lang) ?? [], [glossary, lang]);
 
   const leadCoverPost = allPosts[0];
   const vnEconomicNewsPosts = useMemo(

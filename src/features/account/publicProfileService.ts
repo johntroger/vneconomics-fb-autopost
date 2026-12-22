@@ -1,4 +1,3 @@
-import { getPostBySlug } from '../../core/data/catalogService.ts';
 import { getLanguage, tx } from '../../core/i18n/i18nService.ts';
 import {
   getFirebaseIdToken,
@@ -642,6 +641,7 @@ export function saveOneTimeProfileEdit(
     stats?: ProfilePublicStats;
     is_public?: boolean;
   },
+  isArticleSlug: (slug: string) => boolean,
 ): {
   success: boolean;
   error?: string;
@@ -672,7 +672,7 @@ export function saveOneTimeProfileEdit(
     };
   }
 
-  if (RESERVED_VNE_ROUTES.includes(cleanCustomHandle) || Boolean(getPostBySlug(cleanCustomHandle))) {
+  if (RESERVED_VNE_ROUTES.includes(cleanCustomHandle) || isArticleSlug(cleanCustomHandle)) {
     return {
       success: false,
       error: tx({

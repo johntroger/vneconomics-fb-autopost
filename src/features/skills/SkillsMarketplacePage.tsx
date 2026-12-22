@@ -27,7 +27,7 @@ import {
   Unlock,
   X,
 } from 'lucide-react';
-import { resolveMediaUrl } from '../../core/data/catalogService.ts';
+import { resolveMediaUrl } from '../../core/data/media.ts';
 import { useTranslation } from '../../core/i18n/index.ts';
 import { useSEO } from '../../core/seo/useSEO.ts';
 import { getPointsState, getResourcePointCost, isItemUnlocked, unlockItemWithPoints } from '../game/vneGameService.ts';

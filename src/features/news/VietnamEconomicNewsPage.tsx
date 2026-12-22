@@ -1,7 +1,9 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, BarChart3, Calendar, ChevronRight, Clock, Search, TrendingDown, TrendingUp } from 'lucide-react';
-import { getPosts, resolveMediaUrl, type CatalogPost } from '../../core/data/catalogService.ts';
+import type { CatalogPost } from '../../core/data/catalogTypes.ts';
+import { resolveMediaUrl } from '../../core/data/media.ts';
+import { getPosts } from '../../core/data/posts.ts';
 import { useTranslation } from '../../core/i18n/index.ts';
 import { tx } from '../../core/i18n/i18nService.ts';
 import { useSEO } from '../../core/seo/useSEO.ts';

@@ -16,11 +16,8 @@ import {
   ShieldCheck,
   User,
 } from 'lucide-react';
-import {
-  getProductBySlug,
-  handleCoverImageError,
-  resolveCoverOrLogo,
-} from '../../core/data/catalogService.ts';
+import { handleCoverImageError, resolveCoverOrLogo } from '../../core/data/media.ts';
+import { getProductBySlug } from '../../core/data/products.ts';
 import { useTranslation } from '../../core/i18n/index.ts';
 import { useSEO } from '../../core/seo/useSEO.ts';
 import { getSavedProfile } from '../account/accountService.ts';

@@ -8,7 +8,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Award, CheckCircle2, FileSearch, Loader2, RefreshCw, ShieldAlert, ShieldCheck, Sparkles, UserCheck } from 'lucide-react';
 import { bytesToHex, sha256 } from 'viem';
-import { getProductBySlug } from '../../core/data/catalogService.ts';
+import { getProductBySlug } from '../../core/data/products.ts';
 import { getNftByVerifyCode } from './multiChainWalletService.ts';
 import { formatShortWallet, getBookNftByVerifyCode } from '../library/bookNftRegistryService.ts';
 import { useTranslation } from '../../core/i18n/index.ts';

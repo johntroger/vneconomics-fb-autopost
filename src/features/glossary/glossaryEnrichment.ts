@@ -3,7 +3,7 @@
  * Nội dung đầy đủ của từng mục nằm ở public/glossary-content (xem glossaryData.ts).
  */
 import { getLanguage, type SupportedLanguage } from '../../core/i18n/i18nService.ts';
-import { getGlossaryTerms } from '../../core/data/catalogService.ts';
+import { getGlossaryTerms } from '../../core/data/glossary.ts';
 import type { TermDomain } from './data/types.ts';
 import { canonicalTermSlug, DOMAINS, domainMeta } from './glossaryMeta.ts';
 

@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { vcbBankFromBundle } from './fxBundle.ts';
 import { ArrowDownRight, ArrowRightLeft, ArrowUpDown, ArrowUpRight, Building2, Globe2, LineChart, Search, Table2, Trophy } from 'lucide-react';
 import { tx } from '../../../core/i18n/i18nService.ts';
 import type { MarketBundle } from '../marketFeedService.ts';
@@ -51,17 +52,6 @@ const ROW_PREVIEW = 10;
 const MATRIX_CODES = ['USD', 'EUR', 'JPY', 'GBP', 'CNY', 'KRW', 'SGD', 'AUD'];
 
 /** Vietcombank table from the main market bundle, used until the bank feed answers. */
-export function vcbBankFromBundle(bundle: MarketBundle): FxBank | null {
-  const rows = bundle.forex?.vcbRates || [];
-  if (!rows.length) return null;
-  return {
-    id: 'vcb',
-    name: 'Vietcombank',
-    updatedAt: bundle.forex.vcbDate || '',
-    rates: Object.fromEntries(rows.map((r) => [r.code, { buyCash: r.buyCash, buyTransfer: r.buyTransfer, sell: r.sell }])),
-  };
-}
-
 /** Four significant digits, whole numbers from 1,000 up: 0,9334 · 6,713 · 161,6 · 1.343. */
 function formatCrossValue(v: number, lang: FxLang): string {
   const loc = lang === 'vi' ? 'vi-VN' : lang === 'zh' ? 'zh-CN' : 'en-US';

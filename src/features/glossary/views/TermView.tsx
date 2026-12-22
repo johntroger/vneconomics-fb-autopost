@@ -3,7 +3,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Bookmark, BookmarkCheck, Check, Link2, Quote, Volume2 } from 'lucide-react';
 import { tx } from '../../../core/i18n/i18nService.ts';
-import { getPosts } from '../../../core/data/catalogService.ts';
+import { getPosts } from '../../../core/data/posts.ts';
 import { BTN_GHOST, CARD, Heading } from '../../game/hub/hubUi.tsx';
 import type { LexiconEntry } from '../glossaryEnrichment.ts';
 import { calculatorFor } from '../glossaryCalculators.ts';

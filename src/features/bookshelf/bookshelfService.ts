@@ -1,4 +1,5 @@
-import { getProducts, type CatalogProduct } from '../../core/data/catalogService.ts';
+import type { CatalogProduct } from '../../core/data/catalogTypes.ts';
+import { getProducts } from '../../core/data/products.ts';
 import { getLanguage, type SupportedLanguage } from '../../core/i18n/i18nService.ts';
 import { getFirebaseIdToken, getSavedProfile } from '../account/accountService.ts';
 import {

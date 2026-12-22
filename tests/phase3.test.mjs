@@ -7,7 +7,7 @@ const ROOT = path.resolve(import.meta.dirname, '..');
 
 test('Phase 3 frontend modules and PHP REST endpoints exist', () => {
   const required = [
-    'src/core/data/catalogService.ts',
+    'src/core/data/catalogLoader.ts',
     'src/features/ai/userAIService.ts',
     'src/features/ai/AILabPage.tsx',
     'src/features/game/vneGameService.ts',
