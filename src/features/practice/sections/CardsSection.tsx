@@ -4,11 +4,11 @@ import { Link } from 'react-router-dom';
 import { Eye, Volume2 } from 'lucide-react';
 import { tx } from '../../../core/i18n/i18nService.ts';
 import { markTermMastered } from '../../account/accountService.ts';
-import { getLexiconEntries, type GlossaryDomain, type LexiconEntry } from '../../glossary/glossaryEnrichment.ts';
+import { getLexiconEntries, LEXICON_DOMAINS, type GlossaryDomain, type LexiconEntry } from '../../glossary/glossaryEnrichment.ts';
 import { Bar, BTN, BTN_GHOST, CARD } from '../../game/hub/hubUi.tsx';
-import { coreDomainOf, getCardSettings, getSrsMap, isSrsDue, newCardsToday, nextCardInterval, recallNow, saveCardSettings, submitCardReview, type CardSettings } from '../practiceEngine.ts';
+import { getCardSettings, getSrsMap, isSrsDue, newCardsToday, nextCardInterval, recallNow, saveCardSettings, submitCardReview, type CardSettings } from '../practiceEngine.ts';
 import { maskTerm, shuffled, termMatches, type FsrsGrade } from '../practiceModels.ts';
-import { Choice, domainName, Quests, Stat, type SectionProps } from './practiceUi.tsx';
+import { Choice, Quests, Stat, type SectionProps } from './practiceUi.tsx';
 
 type Mode = 'read' | 'type';
 
@@ -57,7 +57,7 @@ export const CardsSection: React.FC<SectionProps> = (p) => {
   const card = all.find((e) => e.slug === queue[0]);
   const map = getSrsMap();
   const record = card ? map[card.slug] : undefined;
-  const right = !!card && termMatches(typed, card.term);
+  const right = !!card && (termMatches(typed, card.term) || termMatches(typed, card.name));
 
   const grade = (g: FsrsGrade) => {
     if (!card || !flipped) return;
@@ -109,18 +109,19 @@ export const CardsSection: React.FC<SectionProps> = (p) => {
               <span className="text-sm font-semibold tabular-nums">{tx({ vi: `còn ${queue.length}`, en: `${queue.length} left`, zh: `剩 ${queue.length}` })}</span>
             </div>
             <p className="text-xs font-semibold text-ink-600 dark:text-ink-400">
-              {domainName(coreDomainOf(card.domain))} · {record ? tx({ vi: `ôn lại, khả năng còn nhớ ước tính ${Math.round(recallNow(record) * 100)}%`, en: `review, estimated recall ${Math.round(recallNow(record) * 100)}%`, zh: `复习，估计记忆概率 ${Math.round(recallNow(record) * 100)}%` }) : tx({ vi: 'thẻ mới', en: 'new card', zh: '新卡' })}
+              {card.domainLabel} · {record ? tx({ vi: `ôn lại, khả năng còn nhớ ước tính ${Math.round(recallNow(record) * 100)}%`, en: `review, estimated recall ${Math.round(recallNow(record) * 100)}%`, zh: `复习，估计记忆概率 ${Math.round(recallNow(record) * 100)}%` }) : tx({ vi: 'thẻ mới', en: 'new card', zh: '新卡' })}
             </p>
             {mode === 'read' || flipped ? (
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                <h2 className="font-serif text-2xl sm:text-3xl font-bold">{card.term}</h2>
+                <h2 className="font-serif text-2xl sm:text-3xl font-bold">{card.name}</h2>
+                {card.term !== card.name && <span className="text-ink-600 dark:text-ink-400">{card.term}</span>}
                 {card.ipa && <span className="text-sm text-ink-600 dark:text-ink-400">{card.ipa}</span>}
                 <button type="button" onClick={() => speak(card.term)} aria-label={tx({ vi: 'Nghe phát âm', en: 'Hear it', zh: '听发音' })} className="p-2 rounded-lg hover:bg-paper-200 dark:hover:bg-ink-800">
                   <Volume2 className="w-5 h-5" />
                 </button>
               </div>
             ) : (
-              <p className="font-serif text-lg leading-relaxed">{maskTerm(card.coreDefinition, card.term)}</p>
+              <p className="font-serif text-lg leading-relaxed">{maskTerm(maskTerm(card.coreDefinition, card.name), card.term)}</p>
             )}
 
             {!flipped && mode === 'type' && (
@@ -131,7 +132,7 @@ export const CardsSection: React.FC<SectionProps> = (p) => {
                   setFlipped(true);
                 }}
               >
-                <input value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" aria-label={tx({ vi: 'Gõ thuật ngữ', en: 'Type the term', zh: '输入术语' })} placeholder={tx({ vi: 'Gõ thuật ngữ tiếng Anh', en: 'Type the term', zh: '输入术语（英文）' })} className="flex-1 min-w-[12rem] rounded-xl border border-paper-300 dark:border-ink-700 bg-white dark:bg-ink-950 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#146EBE]" />
+                <input value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" aria-label={tx({ vi: 'Gõ thuật ngữ', en: 'Type the term', zh: '输入术语' })} placeholder={tx({ vi: 'Gõ thuật ngữ, tiếng Việt hoặc tiếng Anh', en: 'Type the term', zh: '输入术语（中文或英文）' })} className="flex-1 min-w-[12rem] rounded-xl border border-paper-300 dark:border-ink-700 bg-white dark:bg-ink-950 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-[#146EBE]" />
                 <button type="submit" className={BTN}>{typed ? tx({ vi: 'Kiểm tra', en: 'Check', zh: '检查' }) : tx({ vi: 'Chịu, xem đáp án', en: 'Show answer', zh: '显示答案' })}</button>
               </form>
             )}
@@ -152,7 +153,6 @@ export const CardsSection: React.FC<SectionProps> = (p) => {
                   </p>
                 )}
                 <div className="space-y-2 leading-relaxed">
-                  {card.vietnamese && card.vietnamese !== card.term && <p className="font-semibold">{card.vietnamese}</p>}
                   <p>{card.coreDefinition}</p>
                   {card.pitfalls && (
                     <p className="text-sm">
@@ -219,12 +219,7 @@ export const CardsSection: React.FC<SectionProps> = (p) => {
           <Choice<'all' | GlossaryDomain>
             label={tx({ vi: 'Lĩnh vực', en: 'Field', zh: '领域' })}
             value={domain}
-            options={[
-              { v: 'all', label: tx({ vi: 'Tất cả', en: 'All', zh: '全部' }) },
-              { v: 'kinh-te-so', label: domainName('kinh-te-so') },
-              { v: 'blockchain', label: domainName('blockchain-tai-san-so') },
-              { v: 'ai', label: domainName('ai-cong-nghe') },
-            ]}
+            options={LEXICON_DOMAINS.map((d) => ({ v: d.key, label: tx({ vi: d.label, en: d.labelEn, zh: d.labelZh }) }))}
             onChange={(d) => {
               setDomain(d);
               reset(all.filter((e) => d === 'all' || e.domain === d));

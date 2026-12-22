@@ -20,7 +20,7 @@ test('Phase 5 100% migrated URLs have valid slugs and non-empty targets', () => 
   assert.equal(catalog.posts.length, 216, 'Expected 216 migrated posts');
   assert.ok(catalog.products.length >= 59, 'Expected at least 59 migrated products');
   assert.equal(catalog.courses.length, 10, 'Expected 10 migrated courses');
-  assert.equal(catalog.glossary.length, 219, 'Expected 219 glossary terms');
+  assert.equal(catalog.glossary.length, 487, 'Expected 487 glossary terms');
 
   for (const p of catalog.posts) {
     assert.ok(/^[a-z0-9\-_%]+$/i.test(p.slug), `Invalid post slug: ${p.slug}`);

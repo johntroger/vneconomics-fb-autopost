@@ -1,0 +1,166 @@
+/** Kinh tế số, fintech, thương mại điện tử, kinh tế xanh. */
+import type { TermSource } from './types.ts';
+
+export const DIGITAL_TERMS: TermSource[] = [
+  {
+    s: 'digital-economy', en: 'Digital economy', vi: 'Kinh tế số', zh: '数字经济', star: true,
+    def: ['Kinh tế số là phần hoạt động kinh tế dựa trên công nghệ số và dữ liệu số làm yếu tố đầu vào chính, diễn ra chủ yếu trên môi trường mạng.', 'The digital economy is economic activity that relies on digital technology and data as key inputs and takes place largely online.', '数字经济是以数字技术和数据为关键投入、主要在网络环境中开展的经济活动。'],
+    more: ['Thường chia ba lớp: kinh tế số ICT (phần cứng, phần mềm, viễn thông), kinh tế số nền tảng (sàn thương mại, gọi xe, nội dung số) và kinh tế số ngành (công nghệ số trong nông nghiệp, sản xuất, tài chính).', 'It is often split into three layers: core ICT (hardware, software, telecoms), platforms (marketplaces, ride-hailing, digital content) and digital activity inside other industries such as farming, manufacturing and finance.', '通常分三层：ICT 核心产业（硬件、软件、电信）、平台经济（电商、网约车、数字内容）以及农业、制造、金融等行业的数字化。'],
+    mix: ['Kinh tế số rộng hơn thương mại điện tử. Nhà máy dùng cảm biến và phân tích dữ liệu cũng đóng góp vào kinh tế số.', 'It is broader than e-commerce. A factory using sensors and analytics also contributes.', '数字经济比电子商务范围更广，使用传感器和数据分析的工厂也属于其中。'],
+    rel: ['platform-economy', 'digital-transformation', 'e-commerce', 'network-effects'], src: ['oecd-digital', 'nso'],
+  },
+  {
+    s: 'platform-economy', en: 'Platform economy', vi: 'Kinh tế nền tảng', zh: '平台经济', star: true,
+    def: ['Kinh tế nền tảng là mô hình tạo giá trị bằng cách kết nối trực tiếp nhiều nhóm người dùng qua hạ tầng số, thay vì tự sở hữu hàng hóa hay tài sản.', 'The platform economy creates value by connecting different groups of users through digital infrastructure instead of owning the goods or assets itself.', '平台经济通过数字基础设施直接连接多类用户来创造价值，而非自身拥有商品或资产。'],
+    more: ['Nền tảng mạnh lên nhờ hiệu ứng mạng lưới và chi phí phục vụ thêm một người gần bằng 0. Doanh thu đến từ phí giao dịch, quảng cáo và dịch vụ đi kèm như thanh toán, giao hàng.', 'Platforms grow through network effects and a near-zero cost of serving one more user. Revenue comes from commissions, advertising and add-ons such as payments and delivery.', '平台依靠网络效应和接近零的边际服务成本成长，收入来自佣金、广告以及支付、配送等附加服务。'],
+    mix: ['Cửa hàng trực tuyến tự nhập hàng về bán là bán lẻ, không phải nền tảng. Nền tảng để người khác bán và thu phí.', 'An online shop that buys and resells stock is a retailer, not a platform. A platform lets others sell and charges a fee.', '自行进货销售的网店是零售商，不是平台。平台让他人销售并收取费用。'],
+    rel: ['network-effects', 'two-sided-market', 'take-rate', 'gmv'], src: ['parker2016', 'rochet2003'],
+  },
+  {
+    s: 'network-effects', en: 'Network effects', vi: 'Hiệu ứng mạng lưới', zh: '网络效应', star: true,
+    def: ['Hiệu ứng mạng lưới là hiện tượng một sản phẩm trở nên có giá trị hơn với mỗi người dùng khi có thêm người khác cùng dùng.', 'Network effects occur when a product becomes more valuable to each user as more people use it.', '网络效应是指使用某产品的人越多，它对每个用户的价值就越大。'],
+    more: ['Trực tiếp: càng nhiều bạn bè dùng Zalo thì Zalo càng hữu ích. Gián tiếp: càng nhiều người mua trên sàn thì càng nhiều người bán, và ngược lại. Nền tảng phải vượt "khối lượng tới hạn" thì vòng tăng trưởng mới tự chạy.', 'Direct: the more friends on Zalo, the more useful it is. Indirect: more buyers on a marketplace attract more sellers, and vice versa. A platform must pass critical mass before growth sustains itself.', '直接效应：越多朋友使用 Zalo，它就越有用。间接效应：买家越多越吸引卖家，反之亦然。平台须越过临界规模，增长才能自我维持。'],
+    mix: ['Có cả hiệu ứng âm: quá đông gây spam, tắc nghẽn. "Giá trị tỷ lệ với bình phương số người dùng" (luật Metcalfe) là xấp xỉ, không phải định luật chính xác.', 'Effects can be negative: crowding brings spam and congestion. “Value grows with the square of users” (Metcalfe’s law) is an approximation, not an exact law.', '也存在负效应：过度拥挤带来垃圾信息和拥堵。“价值与用户数平方成正比”（梅特卡夫定律）只是近似。'],
+    rel: ['platform-economy', 'two-sided-market', 'economies-of-scale'], src: ['katz1985'],
+  },
+  {
+    s: 'two-sided-market', en: 'Two-sided market', vi: 'Thị trường hai phía', zh: '双边市场', star: true,
+    def: ['Thị trường hai phía là nơi một bên trung gian phục vụ hai nhóm khách phụ thuộc lẫn nhau, và cách chia giá giữa hai nhóm quyết định lượng giao dịch.', 'A two-sided market is one where an intermediary serves two interdependent groups, and how the price is split between them determines the volume of transactions.', '双边市场由中介服务两个相互依存的群体，价格在两者间的分配决定交易量。'],
+    ex: ['Mạng xã hội cho người dùng miễn phí và thu tiền nhà quảng cáo. Thẻ ngân hàng ưu đãi người mua và thu phí cửa hàng.', 'Social networks are free for users and charge advertisers. Bank cards reward shoppers and charge merchants.', '社交网络对用户免费、向广告主收费；银行卡优惠消费者、向商家收费。'],
+    mix: ['Bài toán khó nhất là "con gà và quả trứng": không có người bán thì không có người mua và ngược lại. Nền tảng thường trợ giá một phía để khởi động.', 'The hardest part is the chicken-and-egg problem: no sellers, no buyers. Platforms often subsidise one side to get started.', '最难的是“鸡生蛋”问题：没有卖家就没有买家。平台常补贴一方以启动市场。'],
+    rel: ['platform-economy', 'network-effects', 'price-discrimination'], src: ['rochet2003'],
+  },
+  {
+    s: 'zero-marginal-cost', en: 'Zero marginal cost', vi: 'Chi phí cận biên bằng không', zh: '零边际成本',
+    def: ['Chi phí cận biên bằng không là đặc điểm của hàng hóa số: sau khi làm xong bản đầu, tạo thêm một bản sao gần như không tốn gì.', 'Zero marginal cost is a trait of digital goods: once the first copy exists, making another costs almost nothing.', '零边际成本是数字产品的特征：首份制作完成后，再复制一份几乎没有成本。'],
+    more: ['Vì vậy chi phí trung bình giảm mãi theo số người dùng, dễ tạo thị trường "người thắng lấy gần hết" và mô hình miễn phí kèm gói trả tiền.', 'Average cost therefore keeps falling with scale, which favours winner-takes-most markets and freemium pricing.', '因此平均成本随用户增加持续下降，容易形成“赢家通吃”和免费增值模式。'],
+    mix: ['Chi phí ban đầu không hề bằng 0. Với AI tạo sinh, mỗi câu trả lời còn tốn tiền tính toán nên chi phí cận biên cũng không bằng 0.', 'The upfront cost is far from zero. With generative AI each answer also uses paid computing, so marginal cost is not zero either.', '前期成本绝非为零。生成式 AI 的每次回答都消耗算力，边际成本也不为零。'],
+    rel: ['economies-of-scale', 'saas', 'sunk-cost'], src: ['rifkin2014'],
+  },
+  {
+    s: 'digital-transformation', en: 'Digital transformation', vi: 'Chuyển đổi số', zh: '数字化转型', star: true,
+    def: ['Chuyển đổi số là việc tổ chức thay đổi cách vận hành, mô hình kinh doanh và văn hóa nhờ công nghệ số và dữ liệu.', 'Digital transformation is an organization changing how it operates, its business model and its culture through digital technology and data.', '数字化转型是组织借助数字技术和数据改变运营方式、商业模式和文化。'],
+    mix: ['Có ba bậc: số hóa dữ liệu (scan giấy tờ), số hóa quy trình (ký duyệt trực tuyến), và chuyển đổi số (đổi cả mô hình). Mua phần mềm mới chỉ là bậc đầu.', 'There are three steps: digitisation (scanning paper), digitalisation (online approval) and transformation (a new model). Buying software is only the first.', '分三个层次：数据数字化（扫描文件）、流程数字化（在线审批）和数字化转型（改变模式）。购买软件只是第一步。'],
+    rel: ['digital-economy', 'big-data', 'creative-destruction'], src: ['oecd-digital'],
+  },
+  {
+    s: 'e-commerce', en: 'E-commerce', vi: 'Thương mại điện tử', zh: '电子商务',
+    def: ['Thương mại điện tử là mua bán hàng hóa, dịch vụ qua mạng, gồm các dạng B2C, B2B, C2C và bán hàng qua mạng xã hội, livestream.', 'E-commerce is buying and selling goods and services online, including B2C, B2B, C2C, social and livestream selling.', '电子商务是通过网络买卖商品和服务，包括 B2C、B2B、C2C 以及社交和直播电商。'],
+    rel: ['gmv', 'take-rate', 'platform-economy', 'conversion-rate'], src: ['oecd-digital'],
+  },
+  {
+    s: 'gmv', en: 'GMV (Gross Merchandise Value)', vi: 'Tổng giá trị giao dịch (GMV)', zh: '商品交易总额（GMV）',
+    def: ['GMV là tổng giá trị hàng hóa bán qua một nền tảng trong một kỳ, chưa trừ phí, giảm giá, hủy và hoàn hàng.', 'GMV is the total value of goods sold through a platform in a period, before fees, discounts, cancellations and returns.', 'GMV 是平台在一定时期内售出的商品总值，未扣除费用、折扣、取消和退货。'],
+    mix: ['GMV không phải doanh thu của sàn. Sàn có GMV 1.000 tỷ và phí 8% chỉ thu về 80 tỷ.', 'GMV is not the platform’s revenue. With GMV of VND 1,000 billion and an 8% fee it earns 80 billion.', 'GMV 不是平台收入。GMV 为 1 万亿越南盾、费率 8% 时，平台收入仅 800 亿。'],
+    f: ['GMV = Số đơn hàng × Giá trị trung bình mỗi đơn', 'GMV = Orders × Average order value', 'GMV = 订单数 × 平均订单金额'],
+    rel: ['take-rate', 'platform-economy', 'e-commerce'], src: ['parker2016'],
+  },
+  {
+    s: 'take-rate', en: 'Take rate', vi: 'Tỷ lệ phí nền tảng', zh: '平台抽成率',
+    def: ['Tỷ lệ phí nền tảng là phần trăm GMV mà nền tảng giữ lại làm doanh thu, gồm hoa hồng, phí thanh toán và phí dịch vụ.', 'The take rate is the share of GMV a platform keeps as revenue through commissions, payment fees and services.', '平台抽成率是平台以佣金、支付费和服务费形式留存为收入的 GMV 比例。'],
+    f: ['Tỷ lệ phí = (Doanh thu nền tảng) / GMV × 100%', 'Take rate = (Platform revenue) / GMV × 100%', '抽成率 = (平台收入) / GMV × 100%'],
+    rel: ['gmv', 'platform-economy', 'two-sided-market'], src: ['parker2016'],
+  },
+  {
+    s: 'gig-economy', en: 'Gig economy', vi: 'Kinh tế việc làm tự do', zh: '零工经济',
+    def: ['Kinh tế việc làm tự do là thị trường của các công việc ngắn hạn, theo từng việc, thường nhận qua ứng dụng thay vì hợp đồng lao động dài hạn.', 'The gig economy is the market for short, task-based work, often found through apps rather than long-term employment.', '零工经济是以短期、按件为主的工作市场，通常通过应用接单，而非长期雇佣。'],
+    ex: ['Tài xế công nghệ và người giao hàng là ví dụ quen thuộc. Tranh luận chính là họ nên được coi là người lao động hay đối tác, và ai lo bảo hiểm.', 'Ride-hailing drivers and couriers are familiar examples. The main debate is whether they are employees or partners, and who pays for insurance.', '网约车司机和外卖骑手是常见例子。争论焦点在于他们是雇员还是合作伙伴，以及谁承担保险。'],
+    rel: ['platform-economy', 'sharing-economy', 'unemployment-rate'], src: ['oecd-digital'],
+  },
+  {
+    s: 'sharing-economy', en: 'Sharing economy', vi: 'Kinh tế chia sẻ', zh: '共享经济',
+    def: ['Kinh tế chia sẻ là mô hình cho người khác dùng tài sản nhàn rỗi như phòng, xe, công cụ qua nền tảng số để lấy phí.', 'The sharing economy lets people rent out idle assets such as rooms, cars or tools through a digital platform.', '共享经济是通过数字平台有偿出让闲置资产（房间、汽车、工具等）的使用权。'],
+    rel: ['gig-economy', 'platform-economy', 'circular-economy'], src: ['parker2016'],
+  },
+  {
+    s: 'fintech', en: 'Fintech', vi: 'Công nghệ tài chính (Fintech)', zh: '金融科技（Fintech）', star: true,
+    def: ['Fintech là việc dùng công nghệ để tạo ra hoặc cải tiến dịch vụ tài chính như thanh toán, cho vay, đầu tư, bảo hiểm.', 'Fintech is the use of technology to create or improve financial services such as payments, lending, investing and insurance.', '金融科技是运用技术创造或改进支付、借贷、投资、保险等金融服务。'],
+    mix: ['Fintech không đồng nghĩa với tiền mã hóa. Ví điện tử, chấm điểm tín dụng, bảo hiểm trực tuyến đều là fintech mà không cần blockchain.', 'Fintech does not mean cryptocurrency. E-wallets, credit scoring and online insurance are all fintech without any blockchain.', '金融科技不等于加密货币。电子钱包、信用评分、在线保险都是金融科技，却不需要区块链。'],
+    rel: ['digital-payment', 'open-banking', 'p2p-lending', 'regulatory-sandbox'], src: ['fsb'],
+  },
+  {
+    s: 'digital-payment', en: 'Digital payment', vi: 'Thanh toán số', zh: '数字支付',
+    def: ['Thanh toán số là chuyển tiền bằng phương tiện điện tử như chuyển khoản, mã QR, ví điện tử, thẻ, thay cho tiền mặt.', 'Digital payment moves money electronically by bank transfer, QR code, e-wallet or card instead of cash.', '数字支付是通过转账、二维码、电子钱包、银行卡等电子方式付款，取代现金。'],
+    ex: ['Ở Việt Nam, VietQR cho phép quét một mã để chuyển tiền nhanh 24/7 giữa các ngân hàng qua hạ tầng NAPAS.', 'In Vietnam, VietQR lets people scan one code to send instant 24/7 transfers between banks over the NAPAS network.', '在越南，VietQR 可扫码通过 NAPAS 网络实现跨行 24/7 即时转账。'],
+    rel: ['fintech', 'ekyc', 'cbdc-central-bank-digital-currency', 'casa'], src: ['napas', 'sbv'],
+  },
+  {
+    s: 'open-banking', en: 'Open banking', vi: 'Ngân hàng mở', zh: '开放银行',
+    def: ['Ngân hàng mở là cách ngân hàng chia sẻ dữ liệu và chức năng cho bên thứ ba qua API, khi khách hàng đồng ý.', 'Open banking lets banks share data and functions with third parties through APIs when the customer agrees.', '开放银行是银行在客户同意下，通过 API 与第三方共享数据和功能。'],
+    rel: ['fintech', 'embedded-finance', 'ekyc'], src: ['bis'],
+  },
+  {
+    s: 'embedded-finance', en: 'Embedded finance', vi: 'Tài chính nhúng', zh: '嵌入式金融',
+    def: ['Tài chính nhúng là đưa thanh toán, vay hoặc bảo hiểm vào ngay trong ứng dụng phi tài chính, tại lúc khách cần.', 'Embedded finance puts payments, credit or insurance inside a non-financial app at the moment the customer needs it.', '嵌入式金融是在非金融应用中、于客户需要之时直接提供支付、贷款或保险。'],
+    rel: ['bnpl', 'open-banking', 'super-app'], src: ['bis'],
+  },
+  {
+    s: 'bnpl', en: 'BNPL (Buy Now, Pay Later)', vi: 'Mua trước trả sau (BNPL)', zh: '先买后付（BNPL）',
+    def: ['BNPL là hình thức tín dụng ngắn hạn cho nhận hàng ngay và trả tiền sau, thường chia vài kỳ.', 'BNPL is short-term credit that lets shoppers take goods now and pay later, often in a few instalments.', 'BNPL 是一种短期信贷，先取货后付款，通常分几期支付。'],
+    mix: ['"Lãi suất 0%" chỉ đúng khi trả đúng hạn. Trễ hạn có thể phát sinh phí cao và ảnh hưởng lịch sử tín dụng.', '“0% interest” holds only if you pay on time. Late payment can bring high fees and hurt your credit record.', '“0 利息”仅在按时还款时成立，逾期可能产生高额费用并影响信用记录。'],
+    rel: ['credit-score', 'embedded-finance', 'fintech'], src: ['bis'],
+  },
+  {
+    s: 'p2p-lending', en: 'P2P lending', vi: 'Cho vay ngang hàng', zh: '点对点借贷（P2P）',
+    def: ['Cho vay ngang hàng là kết nối trực tiếp người cho vay và người vay qua nền tảng số, không qua ngân hàng.', 'P2P lending matches lenders and borrowers directly through an online platform instead of a bank.', 'P2P 借贷是通过网络平台直接撮合出借人与借款人，不经银行。'],
+    mix: ['Tiền cho vay qua nền tảng không phải tiền gửi và không được bảo hiểm tiền gửi. Người cho vay tự chịu rủi ro vỡ nợ.', 'Money lent this way is not a deposit and has no deposit insurance. Lenders bear the default risk.', '通过平台出借的资金不是存款，没有存款保险，出借人自担违约风险。'],
+    rel: ['fintech', 'regulatory-sandbox', 'defi-decentralized-finance'], src: ['fsb'],
+  },
+  {
+    s: 'ekyc', en: 'eKYC (Electronic Know Your Customer)', vi: 'Định danh khách hàng điện tử (eKYC)', zh: '电子身份识别（eKYC）',
+    def: ['eKYC là xác minh danh tính khách hàng từ xa bằng giấy tờ, khuôn mặt và dữ liệu số, không cần đến quầy.', 'eKYC verifies a customer’s identity remotely using documents, face matching and digital data, with no branch visit.', 'eKYC 通过证件、人脸和数字数据远程核验客户身份，无需到柜台。'],
+    ex: ['Mở tài khoản ngân hàng ở Việt Nam bằng cách quét chip căn cước công dân và chụp khuôn mặt là eKYC.', 'Opening a Vietnamese bank account by scanning the ID card chip and taking a selfie is eKYC.', '在越南扫描身份证芯片并拍摄人脸来开户，就是 eKYC。'],
+    rel: ['aml-anti-money-laundering', 'digital-payment', 'decentralized-identity'], src: ['fatf'],
+  },
+  {
+    s: 'regulatory-sandbox', en: 'Regulatory sandbox', vi: 'Cơ chế thử nghiệm có kiểm soát (Sandbox)', zh: '监管沙盒',
+    def: ['Sandbox là cơ chế cho phép thử sản phẩm mới trong phạm vi, thời gian và số khách giới hạn dưới sự giám sát của cơ quan quản lý.', 'A regulatory sandbox lets firms test new products with limited scope, time and customers under a regulator’s watch.', '监管沙盒允许企业在限定范围、时间和客户数内，在监管下测试新产品。'],
+    ex: ['Việt Nam ban hành Nghị định 94/2025/NĐ-CP về cơ chế thử nghiệm có kiểm soát trong ngân hàng, gồm chấm điểm tín dụng, chia sẻ dữ liệu qua Open API và cho vay ngang hàng.', 'Vietnam’s Decree 94/2025/ND-CP set up a banking sandbox covering credit scoring, data sharing through open APIs and P2P lending.', '越南第 94/2025/ND-CP 号法令设立银行业监管沙盒，涵盖信用评分、开放 API 数据共享和 P2P 借贷。'],
+    rel: ['fintech', 'p2p-lending', 'open-banking'], src: ['sbv'],
+  },
+  {
+    s: 'super-app', en: 'Super app', vi: 'Siêu ứng dụng', zh: '超级应用',
+    def: ['Siêu ứng dụng gom nhiều dịch vụ như nhắn tin, gọi xe, giao đồ ăn, thanh toán vào một ứng dụng.', 'A super app bundles many services such as chat, rides, food delivery and payments in one app.', '超级应用将聊天、打车、外卖、支付等多种服务整合于一个应用。'],
+    rel: ['platform-economy', 'embedded-finance', 'network-effects'], src: ['parker2016'],
+  },
+  {
+    s: 'saas', en: 'SaaS (Software as a Service)', vi: 'Phần mềm dạng dịch vụ (SaaS)', zh: '软件即服务（SaaS）',
+    def: ['SaaS là phần mềm chạy trên đám mây, khách trả phí thuê bao theo tháng hoặc năm thay vì mua đứt.', 'SaaS is cloud software that customers subscribe to monthly or yearly instead of buying outright.', 'SaaS 是运行在云端、按月或按年订阅而非一次性买断的软件。'],
+    rel: ['zero-marginal-cost', 'churn-rate', 'customer-lifetime-value'], src: ['nist-cloud'],
+  },
+  {
+    s: 'digital-divide', en: 'Digital divide', vi: 'Khoảng cách số', zh: '数字鸿沟',
+    def: ['Khoảng cách số là chênh lệch giữa các nhóm người về khả năng tiếp cận, kỹ năng và lợi ích từ công nghệ số.', 'The digital divide is the gap between groups in access to, skills with and benefits from digital technology.', '数字鸿沟是不同群体在数字技术的接入、技能和受益方面的差距。'],
+    rel: ['digital-economy', 'digital-transformation'], src: ['oecd-digital'],
+  },
+  {
+    s: 'cbdc-central-bank-digital-currency', en: 'CBDC (Central Bank Digital Currency)', vi: 'Tiền kỹ thuật số của ngân hàng trung ương (CBDC)', zh: '央行数字货币（CBDC）', star: true,
+    def: ['CBDC là tiền pháp định ở dạng số do ngân hàng trung ương trực tiếp phát hành và chịu trách nhiệm.', 'A CBDC is a digital form of a country’s official money, issued by and a direct liability of the central bank.', 'CBDC 是由中央银行直接发行并承担负债的数字形式法定货币。'],
+    more: ['CBDC bán lẻ dành cho người dân thanh toán hằng ngày. CBDC bán buôn dành cho thanh toán giữa các ngân hàng và xuyên biên giới. Rủi ro lớn nhất được bàn đến là người dân rút tiền khỏi ngân hàng thương mại để giữ CBDC.', 'Retail CBDC is for everyday payments; wholesale CBDC is for settlement between banks and across borders. The most discussed risk is people moving deposits out of commercial banks.', '零售型 CBDC 供公众日常支付，批发型用于银行间和跨境结算。最受关注的风险是公众将存款从商业银行转出。'],
+    mix: ['CBDC không phải tiền mã hóa phi tập trung như Bitcoin, cũng không phải stablecoin do công ty tư nhân phát hành.', 'It is not decentralized crypto like Bitcoin, nor a stablecoin issued by a private firm.', 'CBDC 不是比特币那样的去中心化加密货币，也不是私营公司发行的稳定币。'],
+    rel: ['stablecoin', 'digital-payment', 'fiat-currency'], src: ['bis-cbdc'],
+  },
+  {
+    s: 'esg', en: 'ESG', vi: 'Môi trường, Xã hội, Quản trị (ESG)', zh: '环境、社会与治理（ESG）',
+    def: ['ESG là bộ tiêu chí đánh giá doanh nghiệp về tác động môi trường, trách nhiệm xã hội và chất lượng quản trị, bên cạnh kết quả tài chính.', 'ESG is a set of criteria for judging a company on environmental impact, social responsibility and governance alongside its finances.', 'ESG 是在财务表现之外，从环境影响、社会责任和治理质量评价企业的标准。'],
+    mix: ['Các tổ chức chấm ESG dùng phương pháp khác nhau nên điểm của cùng một công ty có thể lệch nhiều. Cảnh giác với "tẩy xanh" (greenwashing).', 'Rating agencies use different methods, so scores for one company can differ widely. Watch for greenwashing.', '各评级机构方法不同，同一公司得分可能差异很大，需警惕“漂绿”。'],
+    rel: ['carbon-credit', 'cbam', 'circular-economy'], src: ['unpri'],
+  },
+  {
+    s: 'carbon-credit', en: 'Carbon credit', vi: 'Tín chỉ carbon', zh: '碳信用', star: true,
+    def: ['Tín chỉ carbon là chứng nhận đã giảm hoặc hấp thụ một tấn CO₂ tương đương, có thể mua bán để bù cho phát thải.', 'A carbon credit certifies that one tonne of CO₂ equivalent was cut or removed. It can be traded to offset emissions.', '碳信用证明减少或清除了一吨二氧化碳当量，可交易以抵消排放。'],
+    mix: ['Khác với hạn ngạch phát thải. Hạn ngạch là quyền được thải do nhà nước cấp trong thị trường bắt buộc. Tín chỉ đến từ dự án giảm phát thải.', 'It differs from an emission allowance, which is a permit to emit issued by a government in a compliance market. Credits come from reduction projects.', '不同于排放配额：配额是强制市场中政府发放的排放权，碳信用则来自减排项目。'],
+    rel: ['cbam', 'externality', 'esg'], src: ['worldbank-carbon'],
+  },
+  {
+    s: 'cbam', en: 'CBAM (Carbon Border Adjustment Mechanism)', vi: 'Cơ chế điều chỉnh biên giới carbon (CBAM)', zh: '碳边境调节机制（CBAM）',
+    def: ['CBAM là cơ chế của EU buộc nhà nhập khẩu trả chi phí carbon cho một số hàng hóa phát thải cao như thép, nhôm, xi măng, phân bón, điện và hydro.', 'CBAM is the EU scheme that makes importers pay a carbon cost on emission-heavy goods: steel, aluminium, cement, fertiliser, electricity and hydrogen.', 'CBAM 是欧盟机制，要求进口商为钢铁、铝、水泥、化肥、电力和氢等高排放商品支付碳成本。'],
+    ex: ['Giai đoạn báo cáo bắt đầu từ tháng 10/2023, giai đoạn chính thức từ 1/1/2026. Doanh nghiệp thép và nhôm Việt Nam xuất sang EU chịu ảnh hưởng trực tiếp.', 'Reporting began in October 2023 and the definitive phase on 1 January 2026. Vietnamese steel and aluminium exporters to the EU are directly affected.', '报告阶段始于 2023 年 10 月，正式阶段始于 2026 年 1 月 1 日。越南对欧出口的钢铝企业直接受影响。'],
+    rel: ['carbon-credit', 'esg', 'trade-balance'], src: ['eu-cbam'],
+  },
+  {
+    s: 'circular-economy', en: 'Circular economy', vi: 'Kinh tế tuần hoàn', zh: '循环经济',
+    def: ['Kinh tế tuần hoàn thiết kế sản xuất và tiêu dùng để vật liệu được dùng lại, sửa chữa, tái chế thay vì bỏ đi.', 'A circular economy designs production and consumption so that materials are reused, repaired and recycled instead of thrown away.', '循环经济通过设计使材料得以再利用、维修和回收，而不是被丢弃。'],
+    rel: ['sharing-economy', 'esg'], src: ['emf'],
+  },
+];

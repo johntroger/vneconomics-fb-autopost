@@ -80,10 +80,21 @@ function writeJson(key: string, value: unknown): void {
   }
 }
 
+/** Chín lĩnh vực của Từ điển gom về năm lĩnh vực luyện tập. */
+const GLOSSARY_TO_PILLAR: Record<GlossaryDomain, PracticeDomain> = {
+  'vi-mo': 'kinh-te-so',
+  'kinh-te-hoc': 'kinh-te-so',
+  'tai-chinh': 'kinh-te-so',
+  'kinh-te-so': 'kinh-te-so',
+  ai: 'ai-cong-nghe',
+  marketing: 'digital-marketing',
+  'nghien-cuu': 'nghien-cuu-khoa-hoc',
+  blockchain: 'blockchain-tai-san-so',
+  cardano: 'blockchain-tai-san-so',
+};
+
 export function normalizePracticeDomain(domain: GlossaryDomain | PracticeDomain): PracticeDomain {
-  if (domain === 'blockchain') return 'blockchain-tai-san-so';
-  if (domain === 'ai') return 'ai-cong-nghe';
-  return domain;
+  return GLOSSARY_TO_PILLAR[domain as GlossaryDomain] ?? (domain as PracticeDomain);
 }
 
 /** Gom ba chuyên mục tin tức về lĩnh vực gốc để thống kê. */

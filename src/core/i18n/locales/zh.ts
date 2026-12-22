@@ -40,7 +40,7 @@ export const zh: LocaleDictionary = {
     techMallLink: '科技严选商城（硬件与科技）',
     libraryLink: '数字图书馆（59 本电子书与 AI 技能）',
     academyLink: '学院（10 门精选课程）',
-    glossaryLink: 'AEO 专业术语词典',
+    glossaryLink: '术语词典',
     web3HubLink: 'Web3 Hub',
     simLink: 'VNE 模拟交易与 NFT 测试网',
     privacyLink: '隐私政策',

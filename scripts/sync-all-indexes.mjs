@@ -51,7 +51,8 @@ export function syncAllIndexes(rootDir = ROOT) {
     if (!g.slug || !g.term) continue;
     searchIndex.push({
       k: 'glossary',
-      t: g.term,
+      // Tên tiếng Việt kèm tên tiếng Anh để gõ kiểu nào cũng ra.
+      t: g.name && g.name !== g.term ? `${g.name} · ${g.term}` : g.term,
       te: enGlossary.get(g.slug)?.term || g.term,
       u: `/tu-dien/${g.slug}/`,
     });
@@ -83,8 +84,9 @@ export function syncAllIndexes(rootDir = ROOT) {
     })),
     glossary: (catVi.glossary || []).map((g) => ({
       slug: g.slug,
-      term: g.term,
+      term: g.name || g.term,
       short_definition: g.short_definition || '',
+      ...(g.domain ? { domain: g.domain } : {}),
     })),
   };
 

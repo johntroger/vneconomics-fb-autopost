@@ -989,7 +989,7 @@ export const AdminPage: React.FC = () => {
               {tx({ vi: "Kiểm tra Thư viện Sách", en: "Inspect Ebook Library", zh: "检查电子书库" })}
             </Link>
             <Link to="/tu-dien/" className="px-3 py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 font-semibold">
-              {tx({ vi: "Kiểm tra Từ điển AEO", en: "Inspect AEO Lexicon", zh: "检查 AEO 词库" })}
+              {tx({ vi: "Mở Từ điển", en: "Open the glossary", zh: "打开词典" })}
             </Link>
           </div>
         </div>

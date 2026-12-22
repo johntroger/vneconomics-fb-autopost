@@ -135,7 +135,6 @@ export default function App() {
             <Route path="/hoc-vien/*" element={<AcademyPage />} />
             <Route path="/course/:slug/*" element={<AcademyPage />} />
             <Route path="/tu-dien/*" element={<GlossaryPage />} />
-            <Route path="/tu-dien/:slug/*" element={<GlossaryPage />} />
             <Route path="/ai-skills" element={<SkillsMarketplacePage />} />
             <Route path="/ai-skills/*" element={<SkillsMarketplacePage />} />
             <Route path="/san-cong-nghe" element={<TechMallPage />} />

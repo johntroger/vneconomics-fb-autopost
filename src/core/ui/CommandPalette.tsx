@@ -26,7 +26,7 @@ const KIND_LABELS: Record<HeaderSearchItem['kind'], { vi: string; en: string; zh
   product: { vi: 'Sách & Tài liệu', en: 'Books & Library', zh: '电子书与资料' },
   course: { vi: 'Khóa học', en: 'Courses', zh: '课程' },
   tech: { vi: 'Sàn Công nghệ', en: 'Tech Mall', zh: '科技广场' },
-  glossary: { vi: 'Từ điển AEO', en: 'Glossary', zh: '术语词典' },
+  glossary: { vi: 'Từ điển', en: 'Glossary', zh: '术语词典' },
 };
 
 const QUICK_DESTINATIONS = [

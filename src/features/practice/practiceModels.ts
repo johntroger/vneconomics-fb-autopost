@@ -236,5 +236,10 @@ export function maskTerm(text: string, term: string): string {
   const raw = [term, term.replace(/\([^)]*\)/g, ' ').trim(), ...[...term.matchAll(/\(([^)]+)\)/g)].map((m) => m[1])].filter((x) => x.length >= 2);
   return raw
     .sort((a, b) => b.length - a.length)
-    .reduce((s, r) => s.replace(new RegExp(`(?<![\\p{L}\\p{N}])${r.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}])`, 'giu'), '____'), text);
+    .reduce((s, r) => {
+      const esc = r.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      // Chữ Hán viết liền nên không xét ranh giới từ.
+      const re = /[\u4e00-\u9fff]/.test(r) ? esc : `(?<![\\p{L}\\p{N}])${esc}(?![\\p{L}\\p{N}])`;
+      return s.replace(new RegExp(re, 'giu'), '____');
+    }, text);
 }

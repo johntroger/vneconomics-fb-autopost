@@ -83,32 +83,3 @@ function vneSsrResolveCourse(?PDO $pdo, string $slug): ?array {
         ],
     ];
 }
-
-function vneSsrResolveGlossary(?PDO $pdo, string $slug, string $baseUrl): ?array {
-    $term = null;
-    if ($pdo) {
-        $stmt = $pdo->prepare("SELECT * FROM glossary_terms WHERE slug = :s LIMIT 1");
-        $stmt->execute([':s' => $slug]);
-        $term = $stmt->fetch() ?: null;
-    }
-    if (!$term) {
-        $term = vneSsrFindInSeoIndex('glossary', $slug);
-    }
-    if (!$term) {
-        return null;
-    }
-    return [
-        'title' => $term['term'] . ' là gì? | Từ điển VNEconomics',
-        'desc' => $term['short_definition'],
-        'bodyHtml' => '<article><h1>' . htmlspecialchars($term['term'], ENT_QUOTES, 'UTF-8') . ' là gì?</h1>'
-            . '<p><strong>' . htmlspecialchars($term['short_definition'], ENT_QUOTES, 'UTF-8') . '</strong></p>'
-            . vneSanitizeHtml((string)($term['full_explanation'] ?? '')) . '</article>',
-        'schema' => [
-            '@context' => 'https://schema.org',
-            '@type' => 'DefinedTerm',
-            'name' => $term['term'],
-            'description' => $term['short_definition'],
-            'inDefinedTermSet' => $baseUrl . '/tu-dien/',
-        ],
-    ];
-}

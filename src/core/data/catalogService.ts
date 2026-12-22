@@ -140,7 +140,15 @@ export interface CatalogCourse {
 
 export interface CatalogGlossaryTerm {
   slug: string;
+  /** Tên tiếng Anh, giống nhau ở cả ba ngôn ngữ */
   term: string;
+  /** Tên theo ngôn ngữ đang xem */
+  name?: string;
+  domain?: string;
+  /** 1 = nên học trước */
+  star?: number;
+  /** Chỗ hay nhầm, chỉ có ở mục nên học trước */
+  mix?: string;
   short_definition: string;
   full_explanation: string;
   related_pillar_slug: PillarSlug;
@@ -441,16 +449,16 @@ export function searchCatalogContext(query: string, limit = 5, lang?: SupportedL
   }
 
   for (const g of catalog.glossary) {
-    const score = scoreText(g.term, 3) + scoreText(g.short_definition, 1);
+    const score = Math.max(scoreText(g.term, 3), scoreText(g.name ?? '', 3)) + scoreText(g.short_definition, 1);
     if (score > 0) {
       results.push({
         kind: 'glossary',
         title:
           active === 'zh'
-            ? `${g.term}（词典）`
+            ? `${g.name ?? g.term}（词典）`
             : active === 'en'
-              ? `${g.term} (Lexicon)`
-              : `${g.term} (Từ điển)`,
+              ? `${g.name ?? g.term} (Glossary)`
+              : `${g.name ?? g.term} (Từ điển)`,
         url: `/tu-dien/${g.slug}/`,
         snippet: g.short_definition,
         score,

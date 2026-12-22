@@ -33,7 +33,7 @@ echo "- [Testnet Swap](https://vneconomics.com/mo-phong/testnet-swap/) (gửi to
 echo "- [Mô phỏng Blockchain cho Sinh viên](https://vneconomics.com/mo-phong/blockchain/) (12 bài: Hash SHA-256, Khối & Đào PoW, Chuỗi chống sửa, Mạng phân tán, Giao dịch, Coinbase, Chữ ký số, Cây Merkle, Mempool & phí, Fork & tấn công 51%, Halving & độ khó, Proof of Stake; kèm dữ liệu Bitcoin thật)\n";
 echo "- [Hội đồng Khoa học: Phòng Thí nghiệm Phản biện](https://vneconomics.com/mo-phong/hoi-dong-khoa-hoc/) (9 bài: khoảng trống nghiên cứu với Crossref, cỡ mẫu & lực thống kê, CR/AVE/HTMT từ CSV khảo sát, nội sinh IV/DiD, p-hacking, GRIM & statcheck, kiểm trích dẫn APA 7 và bài bị rút, khai báo dùng AI, đấu trường phản biện)\n";
 echo "- [Học viện 10 Khóa học](https://vneconomics.com/hoc-vien/)\n";
-echo "- [Từ điển Thuật ngữ AEO](https://vneconomics.com/tu-dien/)\n";
+echo "- [Từ điển Kinh tế số](https://vneconomics.com/tu-dien/) (gần 490 thuật ngữ kinh tế, tài chính, blockchain, AI, marketing, nghiên cứu khoa học bằng tiếng Việt, Anh, Trung; mỗi thuật ngữ một trang có định nghĩa ngắn, ví dụ, chỗ hay nhầm và nguồn; [so sánh cặp dễ nhầm](https://vneconomics.com/tu-dien/so-sanh/), [công thức kèm máy tính](https://vneconomics.com/tu-dien/cong-thuc/))\n";
 echo "- [Nhà sáng lập & Quản trị viên: ThS. Trần Thanh Tùng (ORCID: 0009-0003-9206-916X)](https://vneconomics.com/founder/)\n\n";
 
 $skillsJsonPath = dirname(__DIR__) . '/skills-seo-index.json';
