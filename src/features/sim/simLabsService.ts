@@ -149,6 +149,17 @@ export const SIM_MENU_ITEMS: SimMenuEntry[] = [
     accentColor: '#2563EB',
   },
   {
+    slug: 'kinh-te-nen-tang',
+    to: '/mo-phong/kinh-te-nen-tang/',
+    titleVi: 'Phòng Thí nghiệm Kinh tế nền tảng',
+    titleEn: 'Platform Economics Lab',
+    titleZh: '平台经济实验室',
+    descVi: '7 bài: hiệu ứng mạng lưới, định giá hai phía, trợ giá, giá động gọi xe, cuộc đua hai sàn, chiết khấu, 12 quý làm CEO',
+    descEn: '7 lessons: network effects, two-sided pricing, subsidies, surge pricing, platform races, take rates, 12 quarters as CEO',
+    descZh: '7 课：网络效应、双边定价、补贴、动态定价、平台竞赛、抽成、12 个季度 CEO',
+    accentColor: '#0F766E',
+  },
+  {
     slug: 'marketing-sim',
     to: '/mo-phong/marketing-sim/',
     titleVi: 'Phòng Thí nghiệm Marketing & Đấu trường CMO',
@@ -237,7 +248,7 @@ export const SIM_MENU_GROUPS: SimMenuGroup[] = [
     titleVi: 'Kinh tế & Tài chính',
     titleEn: 'Economics & Finance',
     titleZh: '经济与金融',
-    slugs: ['san-vi-mo'],
+    slugs: ['san-vi-mo', 'kinh-te-nen-tang'],
   },
   {
     id: 'academic',
