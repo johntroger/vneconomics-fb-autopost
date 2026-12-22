@@ -33,6 +33,11 @@ import { FxRateSection, vcbBankFromBundle } from './fx/FxRateSection.tsx';
 import { buildFxFaq } from './fx/fxContent.ts';
 import { fetchFxBanks, getCachedFxBanks } from './fx/fxService.ts';
 import { compareBanks, formatRate, type FxBanksData } from './fx/fxModel.ts';
+import { FundsSection } from './funds/FundsSection.tsx';
+import { FundsSidebarCard } from './funds/FundsSidebarCard.tsx';
+import { buildFundsFaq } from './funds/fundsContent.ts';
+import { fetchBondCurve, fetchBondMarket, fetchEtfBoard, fetchOpenFunds, getCachedBondCurve, getCachedBondMarket, getCachedEtfBoard, getCachedOpenFunds } from './funds/fundsService.ts';
+import { formatGrowth, formatNum as formatFundNum, mainCorpRates, sortEtfs, tenorLabel, typeStats, type BondCurve, type BondMarket, type EtfBoard, type OpenFundsData, type Tenor } from './funds/fundsModel.ts';
 import { StockMarketSection } from './stock/StockMarketSection.tsx';
 import { RatesSection } from './rates/RatesSection.tsx';
 import { buildRatesFaq } from './rates/ratesContent.ts';
@@ -97,6 +102,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
     if (location.pathname.includes('gia-crypto')) return 'crypto';
     if (location.pathname.includes('ty-gia')) return 'forex';
     if (location.pathname.includes('lai-suat')) return 'interest_rate';
+    if (location.pathname.includes('quy-mo-etf')) return 'funds';
     if (location.pathname.includes('gia-xang-dau')) return 'fuel';
     if (location.pathname.includes('chung-khoan')) return 'stock';
     return 'overview';
@@ -109,7 +115,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
   const baseTitle = activeType === 'overview'
     ? tx({ vi: 'Thị trường hôm nay', en: 'Markets Today', zh: '今日市场' })
     : lang === 'zh' ? activeSpec.titleZh : isEn ? activeSpec.titleEn : activeSpec.titleVi;
-  const specTitle = activeType === 'agri' || activeType === 'overview' || activeType === 'defi' || activeType === 'fuel' || activeType === 'macro' || activeType === 'gold' || activeType === 'crypto' || activeType === 'stock' || activeType === 'interest_rate' || activeType === 'forex' ? `${baseTitle} ${todayLabel}` : baseTitle;
+  const specTitle = activeType === 'agri' || activeType === 'overview' || activeType === 'defi' || activeType === 'fuel' || activeType === 'macro' || activeType === 'gold' || activeType === 'crypto' || activeType === 'stock' || activeType === 'funds' || activeType === 'interest_rate' || activeType === 'forex' ? `${baseTitle} ${todayLabel}` : baseTitle;
   const specDesc = lang === 'zh' ? activeSpec.descZh : isEn ? activeSpec.descEn : activeSpec.descVi;
 
   // Live gold figures shared by the FAQ (visible + JSON-LD) and the SEO description
@@ -453,6 +459,53 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [defiOverview, defiStable, defiActivity, defiYields, onchainNet, defiBankRate12, defiUsdVnd, todayLabel, Math.floor(Date.now() / 60000)]);
   const defiFaq = useMemo(() => buildDefiFaq(lang, defiFaqInput), [lang, defiFaqInput]);
+  // Open-end funds, ETFs and bonds (/quy-mo-etf-trai-phieu/)
+  const [openFunds, setOpenFunds] = useState<OpenFundsData | null>(() => getCachedOpenFunds());
+  const [etfBoard, setEtfBoard] = useState<EtfBoard | null>(() => getCachedEtfBoard());
+  const [bondCurve, setBondCurve] = useState<BondCurve | null>(() => getCachedBondCurve());
+  const [bondMarket, setBondMarket] = useState<BondMarket | null>(() => getCachedBondMarket());
+  useEffect(() => {
+    if (activeType !== 'funds') return;
+    let alive = true;
+    void fetchOpenFunds().then((d) => alive && d && setOpenFunds(d));
+    void fetchEtfBoard().then((d) => alive && d && setEtfBoard(d));
+    void fetchBondCurve().then((d) => alive && d && setBondCurve(d));
+    void fetchBondMarket().then((d) => alive && d && setBondMarket(d));
+    // ETF prices move only while the exchange trades
+    const id = window.setInterval(() => {
+      if (isLivePhase(sessionPhase()) && document.visibilityState === 'visible') void fetchEtfBoard(true).then((d) => alive && d && setEtfBoard(d));
+    }, 60_000);
+    return () => {
+      alive = false;
+      window.clearInterval(id);
+    };
+  }, [activeType]);
+  const fundsFaqInput = useMemo(() => {
+    const list = openFunds?.funds || [];
+    const stock = typeStats(list, 'STOCK', 'y1');
+    const bond = typeStats(list, 'BOND', 'y1');
+    const corp = mainCorpRates(bondMarket?.corpRates || []);
+    const govTenor: Tenor = 'y10';
+    return {
+      dateLabel: todayLabel,
+      fundCount: list.length,
+      stockMedianY1: stock.median,
+      stockCountY1: stock.count,
+      stockPositiveY1: stock.positive,
+      bondMedianY1: bond.median,
+      bestBondCode: bond.best?.code || '',
+      bestBondY1: bond.best?.y1 ?? null,
+      vnindexY1: etfBoard?.benchmarks.VNINDEX?.y1 ?? null,
+      etfCount: etfBoard?.etfs.length || 21,
+      topEtf: sortEtfs(etfBoard?.etfs || [], 'avgValMn', 'desc')[0]?.s || '',
+      gov10: bondCurve?.curve[govTenor] ?? null,
+      govTenor,
+      deposit12: defiBankRate12,
+      corpLo: corp.length ? Math.min(...corp.map((r) => r.lo as number)) : null,
+      corpHi: corp.length ? Math.max(...corp.map((r) => r.hi as number)) : null,
+    };
+  }, [openFunds, etfBoard, bondCurve, bondMarket, defiBankRate12, todayLabel]);
+  const fundsFaq = useMemo(() => buildFundsFaq(lang, fundsFaqInput), [lang, fundsFaqInput]);
   // Overview (/thi-truong/): the crypto top-100 feed is normally loaded by CryptoPriceSection
   useEffect(() => {
     if (activeType !== 'overview') return;
@@ -651,6 +704,29 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
         },
       ];
     }
+    if (activeType === 'funds') {
+      return [
+        { ...datasetSchema, isAccessibleForFree: true, temporalCoverage: todayLabel, url: 'https://vneconomics.com/quy-mo-etf-trai-phieu/' },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: fundsFaq.map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: { '@type': 'Answer', text: f.a },
+          })),
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'VNEconomics', item: 'https://vneconomics.com/' },
+            { '@type': 'ListItem', position: 2, name: tx({ vi: 'Thị trường', en: 'Markets', zh: '市场' }), item: 'https://vneconomics.com/thi-truong/' },
+            { '@type': 'ListItem', position: 3, name: baseTitle, item: 'https://vneconomics.com/quy-mo-etf-trai-phieu/' },
+          ],
+        },
+      ];
+    }
     if (activeType === 'macro') {
       return [
         { ...datasetSchema, isAccessibleForFree: true, temporalCoverage: todayLabel },
@@ -807,7 +883,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
         },
       },
     ];
-  }, [activeType, activeSpec.path, isEn, lang, specDesc, specTitle, goldFaq, cryptoFaq, fxFaq, stockFaq, ratesFaq, macroFaq, fuelFaq, agri.faq, defiFaq, overviewFaq, todayLabel, baseTitle]);
+  }, [activeType, activeSpec.path, isEn, lang, specDesc, specTitle, goldFaq, cryptoFaq, fxFaq, stockFaq, ratesFaq, macroFaq, fuelFaq, agri.faq, defiFaq, fundsFaq, overviewFaq, todayLabel, baseTitle]);
 
   const goldSeoDesc = (() => {
     if (activeType === 'agri') return agri.seoDesc;
@@ -842,6 +918,17 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
       if (lang === 'zh') return `${todayLabel} 越南银行存款利率：12 个月最高 ${best}（${firstBest}），市场平均 ${avg}，Big4 ${big4}。比较 ${d.bankCount} 家银行 1–36 个月柜台与线上利率，利息计算器、收益率曲线、国家银行利率与房贷模拟。`;
       if (isEn) return `Vietnam bank deposit rates ${todayLabel}: best 12-month ${best} (${firstBest}), market average ${avg}, Big4 ${big4}. Compare ${d.bankCount} banks from 1 to 36 months at the counter and online, with a savings calculator, yield curve, SBV rates and a mortgage simulator.`;
       return `Lãi suất ngân hàng hôm nay ${todayLabel}: cao nhất 12 tháng ${best} (${firstBest}), bình quân ${avg}, Big4 ${big4}. So sánh lãi suất tiết kiệm ${d.bankCount} ngân hàng kỳ hạn 1 đến 36 tháng tại quầy và online, máy tính tiền lãi, lãi suất NHNN, mô phỏng vay mua nhà.`;
+    }
+    if (activeType === 'funds') {
+      const d = fundsFaqInput;
+      if (d.stockMedianY1 === null || d.bondMedianY1 === null) return specDesc;
+      const eq = formatGrowth(d.stockMedianY1, lang);
+      const bd = formatGrowth(d.bondMedianY1, lang);
+      const gov = d.gov10 === null ? '' : `${formatFundNum(d.gov10, lang)}%`;
+      const ten = tenorLabel(d.govTenor, lang);
+      if (lang === 'zh') return `${todayLabel} 越南基金：债券型 1 年中位数 ${bd}，股票型 ${eq}${gov ? `，${ten} 期政府债收益率 ${gov}` : ''}。比较 ${d.fundCount} 只开放式基金与 ${d.etfCount} 只 ETF 的收益、费用、流动性，并计算费税后收益。`;
+      if (isEn) return `Vietnam funds ${todayLabel}: median bond fund ${bd} and equity fund ${eq} over 1 year${gov ? `, ${ten} government bond ${gov}` : ''}. Compare ${d.fundCount} open-end funds and ${d.etfCount} ETFs by return, fees and liquidity, with an after-tax calculator.`;
+      return `Quỹ mở, ETF, trái phiếu ${todayLabel}: quỹ trái phiếu 1 năm ${bd}, quỹ cổ phiếu ${eq} (trung vị)${gov ? `, trái phiếu Chính phủ ${ten} ${gov}` : ''}. So sánh ${d.fundCount} quỹ mở và ${d.etfCount} ETF theo lãi lỗ, phí, thanh khoản, tính tiền nhận về sau thuế.`;
     }
     if (activeType === 'stock') {
       const d = stockFaqInput;
@@ -901,6 +988,8 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
           ? `${specTitle}: ${tx({ vi: 'USD, Euro, Yên, so sánh ngân hàng', en: 'USD, EUR, JPY, bank comparison', zh: '美元、欧元、日元、银行比较' })} | VNEconomics`
         : activeType === 'stock'
           ? `${specTitle}: ${tx({ vi: 'VN-Index, VN30, bảng giá cổ phiếu', en: 'VN-Index, VN30, live price board', zh: 'VN-Index、VN30、股票行情表' })} | VNEconomics`
+        : activeType === 'funds'
+          ? `${specTitle}: ${tx({ vi: 'so sánh lãi lỗ, phí, lợi suất', en: 'returns, fees and yields compared', zh: '收益、费用与收益率对比' })} | VNEconomics`
         : activeType === 'macro'
           ? `${specTitle}: ${tx({ vi: 'dầu Brent, vàng, cà phê, xăng, GDP, CPI', en: 'Brent, gold, coffee, fuel, GDP, CPI', zh: '布伦特原油、黄金、咖啡、油价、GDP、CPI' })} | VNEconomics`
         : activeType === 'fuel'
@@ -1126,7 +1215,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
           </button>
         </div>
 
-        {/* 8-Tab Sub-Navigation across Overview + 7 Specialized Market Pages */}
+        {/* Sub-navigation across the overview and every market page */}
         <nav
           aria-label={tx({ vi: "Chuyên mục dữ liệu thị trường", en: "Market data categories", zh: "市场数据分类" })}
           className="pt-4 border-t border-paper-200 dark:border-ink-800 flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5"
@@ -1139,6 +1228,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
               crypto: { vi: 'Giá Crypto', en: 'Crypto', zh: '加密货币' },
               forex: { vi: 'Tỷ giá FX', en: 'FX Rates', zh: '汇率' },
               stock: { vi: 'Chứng khoán', en: 'Equities', zh: '股票' },
+              funds: { vi: 'Quỹ, ETF & Trái phiếu', en: 'Funds & Bonds', zh: '基金与债券' },
               interest_rate: { vi: 'Lãi suất & Vay', en: 'Bank Rates & Loan', zh: '利率与贷款' },
               agri: { vi: 'Nông sản', en: 'Farm Prices', zh: '农产品' },
               macro: { vi: 'Vĩ mô & Hàng hóa', en: 'Macro & Oil', zh: '宏观与大宗商品' },
@@ -1243,6 +1333,9 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
             />
           )}
 
+          {/* OPEN-END FUNDS, ETFS, BONDS: comparison, fund table and detail, ETFs, yields, corporate bonds, calculator, FAQ */}
+          {activeType === 'funds' && <FundsSection lang={lang} faq={fundsFaq} funds={openFunds} etf={etfBoard} curve={bondCurve} bonds={bondMarket} deposit12={defiBankRate12} />}
+
           {/* 6. STOCK MARKET: indices, chart, breadth, heatmap, movers, foreign flows, price board, calculator, FAQ */}
           {activeType === 'stock' && (
             <StockMarketSection
@@ -1326,6 +1419,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
             years={years}
             setYears={setYears}
             isEn={isEn}
+            fundsCard={activeType === 'funds' ? <FundsSidebarCard funds={openFunds} etf={etfBoard} curve={bondCurve} deposit12={defiBankRate12} lang={lang} /> : null}
           />
         </div>
       )}

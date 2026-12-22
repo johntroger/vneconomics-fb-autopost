@@ -37,7 +37,7 @@ if (is_string($cachedHtml) && $cachedHtml !== '') {
 $firstSeg = $rawRoute === '' ? '' : explode('/', $rawRoute)[0];
 $marketSsrPrefixes = [
     'thi-truong', 'gia-vang', 'gia-crypto', 'ty-gia-ngoai-te',
-    'lai-suat-ngan-hang', 'lai-suat-vay-ngan-hang', 'gia-chung-khoan', 'gia-xang-dau', 'gia-nong-san',
+    'lai-suat-ngan-hang', 'lai-suat-vay-ngan-hang', 'gia-chung-khoan', 'quy-mo-etf-trai-phieu', 'gia-xang-dau', 'gia-nong-san',
     'du-bao', 'mo-phong',
 ];
 if (in_array($firstSeg, $marketSsrPrefixes, true)) {
@@ -46,6 +46,7 @@ if (in_array($firstSeg, $marketSsrPrefixes, true)) {
     require_once __DIR__ . '/core/fx_rates.php';
     require_once __DIR__ . '/core/stock_prices.php';
     require_once __DIR__ . '/core/interest_rates.php';
+    require_once __DIR__ . '/core/funds_bonds.php';
     require_once __DIR__ . '/core/macro_commodities.php';
     require_once __DIR__ . '/core/agri_prices.php';
     require_once __DIR__ . '/core/commodity_sim.php';
@@ -1745,6 +1746,7 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
         '/gia-crypto/',
         '/ty-gia-ngoai-te/',
         '/gia-chung-khoan/',
+        '/quy-mo-etf-trai-phieu/',
         '/lai-suat-ngan-hang/',
         '/lai-suat-vay-ngan-hang/',
         '/gia-xang-dau/',
@@ -1772,6 +1774,10 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             '/gia-chung-khoan/' => [
                 'name' => 'Giá chứng khoán hôm nay',
                 'desc' => 'VN-Index, VN30, HNX, UPCoM trực tiếp; bảng giá toàn bộ cổ phiếu HOSE và HNX, top tăng giảm, khối ngoại mua bán, bản đồ nhiệt theo ngành, biểu đồ 1 ngày đến 5 năm và máy tính lãi lỗ sau phí.',
+            ],
+            '/quy-mo-etf-trai-phieu/' => [
+                'name' => 'Quỹ mở, ETF và trái phiếu hôm nay',
+                'desc' => 'So sánh hơn 70 quỹ mở và 21 ETF Việt Nam theo mức tăng giảm, phí và thanh khoản; lợi suất trái phiếu Chính phủ, lãi suất trái phiếu doanh nghiệp.',
             ],
             '/lai-suat-ngan-hang/' => [
                 'name' => 'Lãi suất ngân hàng hôm nay',
@@ -2172,6 +2178,26 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
                 . '<p>' . $escSb($desc) . '</p>'
                 . $tablesHtml
                 . '<p><a href="' . $escSb($baseUrl . $localePrefix . '/thi-truong/') . '">' . $escSb($labels['back']) . '</a></p></section>';
+            $schemas[] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'Dataset',
+                'name' => $h1,
+                'description' => $desc,
+                'creator' => ['@type' => 'Organization', 'name' => 'VNEconomics'],
+                'url' => $canonical,
+                'isAccessibleForFree' => true,
+                'temporalCoverage' => $todayVn,
+            ];
+        } elseif ($baseCleanPath === '/quy-mo-etf-trai-phieu/') {
+            // Trang Quỹ mở, ETF, trái phiếu (chỉ đọc cache, không gọi mạng khi SSR)
+            $todayVn = (new DateTimeImmutable('now', new DateTimeZone('Asia/Ho_Chi_Minh')))->format('d/m/Y');
+            $fbPage = vneFundsSsr($isZh ? 'zh' : ($isEn ? 'en' : 'vi'), $todayVn, vneGetOpenFunds(false), vneGetEtfBoard(false), vneGetBondCurve(false), vneGetBondMarket(false));
+            $h1 = $fbPage['h1'];
+            $title = $fbPage['title'];
+            $desc = $fbPage['desc'];
+            $bodyHtml = '<section><h1>' . htmlspecialchars($h1, ENT_QUOTES, 'UTF-8') . '</h1><p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p>'
+                . $fbPage['tables']
+                . '<p><a href="' . htmlspecialchars($baseUrl . $localePrefix . '/thi-truong/', ENT_QUOTES, 'UTF-8') . '">' . htmlspecialchars($fbPage['back'], ENT_QUOTES, 'UTF-8') . '</a></p></section>';
             $schemas[] = [
                 '@context' => 'https://schema.org',
                 '@type' => 'Dataset',
@@ -2800,7 +2826,7 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             $knownRoutes = [
                 'kinh-te-so', 'blockchain-tai-san-so', 'ai-cong-nghe', 'digital-marketing', 'nghien-cuu-khoa-hoc', 'tin-kinh-te-viet-nam', 'tin-tai-san-so', 'tin-tri-tue-nhan-tao',
                 'thu-vien-sach', 'nguon-hoc-lieu-mo', 'tu-sach-cong-cong', 'tu-sach-cua-toi', 'hoc-vien', 'tu-dien', 'thi-truong', 'du-bao', 'mo-phong', 'tin-quoc-te',
-                'gia-vang', 'gia-crypto', 'ty-gia-ngoai-te', 'lai-suat-ngan-hang', 'lai-suat-vay-ngan-hang', 'gia-chung-khoan', 'gia-xang-dau', 'gia-nong-san',
+                'gia-vang', 'gia-crypto', 'ty-gia-ngoai-te', 'lai-suat-ngan-hang', 'lai-suat-vay-ngan-hang', 'gia-chung-khoan', 'quy-mo-etf-trai-phieu', 'gia-xang-dau', 'gia-nong-san',
                 'learn-and-earn', 'luyen-tap', 'tai-khoan', 'user', 'web3-hub', 'ai-lab', 'ai-skills',
                 've-chung-toi', 'contact', 'hop-tac-dang-bai', 'bao-gia-quang-cao', 'terms-of-use', 'privacy-and-cookie-policy', 'founder',
             ];

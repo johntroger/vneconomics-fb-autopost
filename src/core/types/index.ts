@@ -220,6 +220,7 @@ export type MarketType =
   | 'forex'
   | 'interest_rate'
   | 'stock'
+  | 'funds'
   | 'macro'
   | 'fuel'
   | 'agri'

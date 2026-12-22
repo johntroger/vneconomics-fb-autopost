@@ -754,6 +754,7 @@ export const MarketOverviewSection: React.FC<Props> = (p) => {
               {interbank.length > 0 && s.interbankOn > 0 && <span>{t({ vi: 'Liên NH qua đêm', en: 'Interbank O/N', zh: '银行间隔夜' })}: <strong className="tabular-nums">{formatRate(s.interbankOn, lang)}</strong></span>}
             </div>
             <MoreLink to="/lai-suat-ngan-hang/" label={t({ vi: 'So sánh mọi kỳ hạn và máy tính tiền lãi', en: 'All terms and savings calculator', zh: '全部期限与利息计算器' })} />
+            <MoreLink to='/quy-mo-etf-trai-phieu/' label={t({ vi: 'Quỹ mở, ETF và trái phiếu: năm qua lãi hay lỗ', en: 'Funds, ETFs and bonds: who gained this year', zh: '基金、ETF 与债券：过去一年盈亏' })} />
           </article>
 
           {/* Macro & commodities */}

@@ -30,6 +30,8 @@ interface MarketSidebarWidgetsProps {
   years: number;
   setYears: (val: number) => void;
   isEn: boolean;
+  /** Card for /quy-mo-etf-trai-phieu/, built by the page that owns the fund data */
+  fundsCard?: React.ReactNode;
 }
 
 function fmtVnd(val: number, _isEn: boolean): string {
@@ -53,6 +55,7 @@ export const MarketSidebarWidgets: React.FC<MarketSidebarWidgetsProps> = ({
   years,
   setYears,
   isEn,
+  fundsCard,
 }) => {
   // 1. Overview: Risk profile allocation
   const [riskProfile, setRiskProfile] = useState<'safe' | 'balanced' | 'growth'>('balanced');
@@ -250,6 +253,21 @@ export const MarketSidebarWidgets: React.FC<MarketSidebarWidgetsProps> = ({
           secondaryTo: '/mo-phong/san-vi-mo/',
           secondaryVi: 'Tối ưu Danh mục MPT',
           secondaryEn: 'MPT Portfolio Lab',
+        };
+      case 'funds':
+        return {
+          titleVi: 'Tập xây danh mục trước khi bỏ tiền thật',
+          titleEn: 'Build a Portfolio Before Using Real Money',
+          descVi:
+            'Phối cổ phiếu, trái phiếu, vàng và tiền gửi, xem mức lỗ có thể gặp theo dữ liệu quá khứ, không tốn đồng nào.',
+          descEn:
+            'Mix shares, bonds, gold and deposits, and see how much you could lose based on past data, at no cost.',
+          primaryTo: '/mo-phong/san-vi-mo/',
+          primaryVi: 'Mở phòng danh mục →',
+          primaryEn: 'Open the Portfolio Lab →',
+          secondaryTo: '/lai-suat-ngan-hang/',
+          secondaryVi: 'So lãi tiết kiệm',
+          secondaryEn: 'Deposit rates',
         };
       case 'interest_rate':
         return {
@@ -682,6 +700,8 @@ export const MarketSidebarWidgets: React.FC<MarketSidebarWidgetsProps> = ({
             </div>
           </>
         )}
+
+        {activeType === 'funds' && fundsCard}
 
         {/* 6. INTEREST RATE */}
         {activeType === 'interest_rate' && (

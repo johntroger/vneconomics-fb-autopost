@@ -48,6 +48,7 @@ test('Phase 5 100% migrated URLs have valid slugs and non-empty targets', () => 
     '/ty-gia-ngoai-te/*',
     '/lai-suat-ngan-hang/*',
     '/gia-chung-khoan/*',
+    '/quy-mo-etf-trai-phieu/*',
     '/learn-and-earn/*',
     '/web3-hub/*',
     '/cardano-hub/*',

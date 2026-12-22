@@ -114,7 +114,7 @@ export const RatesLineChart: React.FC<LineChartProps> = ({ labels, series, lang,
           </g>
         ))}
         {labels.map((l, i) =>
-          i % labelEvery === 0 || i === n - 1 ? (
+          (i % labelEvery === 0 && n - 1 - i >= labelEvery / 2) || i === n - 1 ? (
             <text key={`${l}-${i}`} x={x(i)} y={h - 8} textAnchor={i === 0 && n > 1 ? 'start' : i === n - 1 && n > 1 ? 'end' : 'middle'} className="fill-ink-500 text-[10px]">
               {l}
             </text>

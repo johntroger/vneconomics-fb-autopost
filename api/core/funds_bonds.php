@@ -21,6 +21,7 @@ require_once __DIR__ . '/stock_prices.php';
 const VNE_FB_FMARKET = 'https://api.fmarket.vn/res/';
 const VNE_FB_HNX = 'https://www.hnx.vn/ModuleReportBonds/';
 const VNE_FB_CBONDS = 'https://cbonds.hnx.vn/';
+const VNE_FB_ADB = 'https://asianbondsonline.adb.org/vietnam/';
 const VNE_FB_LAST_GOOD_TTL = 1209600; // 14 ngày
 const VNE_FB_STORE_TTL = 63072000; // 2 năm (kho lịch sử tự lưu)
 
@@ -86,6 +87,7 @@ function vneFbFetchMany(array $reqs, int $timeout = 12): array {
                 CURLOPT_ENCODING => '',
                 CURLOPT_HTTPHEADER => $r['headers'] ?? [],
             ];
+            if (isset($r['cainfo'])) $opt[CURLOPT_CAINFO] = $r['cainfo'];
             if (isset($r['post'])) {
                 $opt[CURLOPT_POST] = true;
                 $opt[CURLOPT_POSTFIELDS] = $r['post'];
@@ -111,6 +113,7 @@ function vneFbFetchMany(array $reqs, int $timeout = 12): array {
             $out[$k] = [
                 'code' => $code,
                 'body' => $ok ? $b : null,
+                'errno' => curl_errno($ch) ?: (int)($why[(int)curl_getinfo($ch, CURLINFO_PRIVATE)] ?? 0),
                 'err' => curl_error($ch) ?: ($why[(int)curl_getinfo($ch, CURLINFO_PRIVATE)] ?? ($ok ? '' : 'HTTP ' . $code)),
                 'ms' => (int)round(curl_getinfo($ch, CURLINFO_TOTAL_TIME) * 1000),
             ];
@@ -119,6 +122,79 @@ function vneFbFetchMany(array $reqs, int $timeout = 12): array {
         }
         curl_multi_close($mh);
     }
+    return $out;
+}
+
+/** Nơi các tổ chức cấp chứng chỉ công bố chứng chỉ trung gian (AIA). Ngoài danh sách này thì không tải. */
+const VNE_FB_AIA_HOSTS = ['secure.globalsign.com', 'cacerts.digicert.com', 'crt.sectigo.com', 'cacerts.geotrust.com', 'cacerts.rapidssl.com', 'cacerts.thawte.com'];
+
+/** Pure: địa chỉ "CA Issuers" trong chứng chỉ máy chủ, chỉ nhận tên miền trong $hosts. */
+function vneFbAiaUrl(array $parsed, array $hosts = VNE_FB_AIA_HOSTS): ?string {
+    $aia = (string)($parsed['extensions']['authorityInfoAccess'] ?? '');
+    if (!preg_match('~CA Issuers - URI:(https?://\S+)~', $aia, $m)) return null;
+    return in_array(strtolower((string)parse_url($m[1], PHP_URL_HOST)), $hosts, true) ? $m[1] : null;
+}
+
+/** Chỉ nhận chứng chỉ trung gian nối được về gốc mà hệ thống đã tin. */
+function vneFbTrustedIntermediate(string $raw, array $roots): ?string {
+    $pem = str_contains($raw, 'BEGIN CERTIFICATE') ? $raw : "-----BEGIN CERTIFICATE-----\n" . chunk_split(base64_encode($raw), 64, "\n") . "-----END CERTIFICATE-----\n";
+    if (@openssl_x509_read($pem) === false) return null;
+    return @openssl_x509_checkpurpose($pem, X509_PURPOSE_ANY, $roots) === true ? $pem : null;
+}
+
+function vneFbSystemRoots(): array {
+    $loc = openssl_get_cert_locations();
+    $try = [ini_get('curl.cainfo'), ini_get('openssl.cafile'), $loc['default_cert_file'] ?? '', $loc['default_cert_dir'] ?? '', '/etc/ssl/certs/ca-certificates.crt', '/etc/pki/tls/certs/ca-bundle.crt'];
+    return array_values(array_unique(array_filter($try, static fn($p) => is_string($p) && $p !== '' && @file_exists($p))));
+}
+
+/**
+ * www.hnx.vn quên gửi chứng chỉ trung gian nên curl không nối được về gốc (trình duyệt tự tải phần thiếu).
+ * Làm như trình duyệt: đọc địa chỉ AIA trong chứng chỉ, tải chứng chỉ trung gian, kiểm nó nối về gốc tin cậy.
+ * Kết nối đọc chứng chỉ không gửi hay nhận dữ liệu; mọi lần lấy số liệu vẫn kiểm chứng chỉ đầy đủ.
+ */
+function vneFbIntermediateFor(string $host): ?string {
+    if (!function_exists('openssl_x509_parse')) return null;
+    $key = 'fb_intermediate_' . preg_replace('/[^a-z0-9]/', '_', $host);
+    $hit = vneCacheGet($key, 604800, 'market');
+    if (is_array($hit) && ($hit['pem'] !== '' || $hit['at'] > time() - 3600)) return $hit['pem'] ?: null;
+    $pem = null;
+    $ctx = stream_context_create(['ssl' => ['capture_peer_cert' => true, 'verify_peer' => false, 'verify_peer_name' => false, 'peer_name' => $host, 'SNI_enabled' => true]]);
+    $sock = @stream_socket_client("ssl://{$host}:443", $eno, $estr, 8, STREAM_CLIENT_CONNECT, $ctx);
+    if ($sock) {
+        $cert = stream_context_get_params($sock)['options']['ssl']['peer_certificate'] ?? null;
+        fclose($sock);
+        $url = $cert ? vneFbAiaUrl(openssl_x509_parse($cert) ?: []) : null;
+        if ($url !== null) {
+            $raw = vneFbFetchMany(['ca' => ['url' => $url]], 8)['ca']['body'];
+            if ($raw !== null) $pem = vneFbTrustedIntermediate($raw, vneFbSystemRoots());
+        }
+    }
+    // Không tìm được thì 1 giờ sau mới thử lại
+    vneCacheSet($key, ['pem' => (string)$pem, 'at' => time()], 'market', 604800);
+    return $pem;
+}
+
+/** Như vneFbFetchMany, thêm một lần thử lại khi máy chủ HNX thiếu chứng chỉ trung gian (lỗi curl 60). */
+function vneFbFetchHnx(array $reqs, int $timeout = 12): array {
+    $tmp = null;
+    $pem = vneCacheGet('fb_intermediate_www_hnx_vn', 604800, 'market')['pem'] ?? '';
+    $withCa = static function (array $list, string $pem) use (&$tmp): array {
+        $tmp = tempnam(sys_get_temp_dir(), 'vnefb');
+        if ($tmp === false) return $list;
+        file_put_contents($tmp, $pem);
+        foreach ($list as $k => $r) if (str_starts_with($r['url'], VNE_FB_HNX)) $list[$k]['cainfo'] = $tmp;
+        return $list;
+    };
+    $out = vneFbFetchMany($pem !== '' ? $withCa($reqs, $pem) : $reqs, $timeout);
+    $bad = array_filter($reqs, static fn($r, $k) => str_starts_with($r['url'], VNE_FB_HNX) && ($out[$k]['errno'] ?? 0) === 60, ARRAY_FILTER_USE_BOTH);
+    if ($bad) {
+        if ($tmp) @unlink($tmp);
+        if ($pem !== '') vneCacheInvalidatePrefix('fb_intermediate_www_hnx_vn', 'market');
+        $pem = vneFbIntermediateFor('www.hnx.vn');
+        if ($pem) $out = array_replace($out, vneFbFetchMany($withCa($bad, $pem), $timeout));
+    }
+    if ($tmp) @unlink($tmp);
     return $out;
 }
 
@@ -355,23 +431,27 @@ function vneGetFundDetail(int $id): array {
 }
 
 /** Tăng trưởng và thanh khoản từ nến ngày. Thiếu lịch sử cho một mốc → null. */
-function vneFbSummariseBars(array $bars, int $now): ?array {
+/** Quỹ hiếm khớp lệnh: giá cũ hơn 45 ngày so với mốc không dùng để tính mức tăng giảm. */
+const VNE_FB_STALE_BAR = 45 * 86400;
+
+function vneFbSummariseBars(array $bars, int $now, int $sessions = 20): ?array {
     if (count($bars) < 2) return null;
     $last = $bars[count($bars) - 1];
     $tz = new DateTimeZone('Asia/Ho_Chi_Minh');
     $local = (new DateTimeImmutable('@' . $now))->setTimezone($tz);
-    $at = static function (int $t) use ($bars, $last): ?float {
+    $fresh = $last['t'] >= $now - VNE_FB_STALE_BAR;
+    $at = static function (int $t) use ($bars, $last, $fresh): ?float {
         $base = null;
         foreach ($bars as $b) {
-            if ($b['t'] <= $t) $base = $b['c'];
+            if ($b['t'] <= $t) $base = $b;
             else break;
         }
-        return $base ? round(($last['c'] - $base) / $base * 100, 2) : null;
+        if (!$fresh || !$base || !$base['c'] || $base['t'] < $t - VNE_FB_STALE_BAR) return null;
+        return round(($last['c'] - $base['c']) / $base['c'] * 100, 2);
     };
     $yearStart = $local->setDate((int)$local->format('Y'), 1, 1)->setTime(0, 0)->getTimestamp() - 1;
-    $recent = array_slice($bars, -20);
     $val = 0.0;
-    foreach ($recent as $b) $val += $b['c'] * $b['v'] / 1000;
+    foreach ($bars as $b) if ($b['t'] >= $now - 28 * 86400) $val += $b['c'] * $b['v'] / 1000;
     $weekly = array_slice(vneStockWeekly(array_values(array_filter($bars, static fn($b) => $b['t'] >= $now - 372 * 86400))), -53);
     return [
         'm1' => $at($local->modify('-1 month')->getTimestamp()),
@@ -380,15 +460,15 @@ function vneFbSummariseBars(array $bars, int $now): ?array {
         'ytd' => $at($yearStart),
         'y1' => $at($local->modify('-1 year')->getTimestamp()),
         'y3' => $at($local->modify('-3 years')->getTimestamp()),
-        // Giá trị khớp lệnh bình quân 20 phiên, triệu đồng
-        'avgValMn' => round($val / count($recent), 1),
+        // Giá trị khớp lệnh 28 ngày chia đều cho số phiên của thị trường, triệu đồng: phiên không ai mua bán tính là 0
+        'avgValMn' => round($val / max(1, $sessions), 1),
         'spark' => array_map(static fn($b) => $b['c'], $weekly),
     ];
 }
 
 /** Hiệu suất ETF + VN-Index, VN30 từ lịch sử VPS, cache 3 giờ. */
 function vneFbEtfPerf(): array {
-    $cached = vneCacheGet('fb_etf_perf_v1', 10800, 'market');
+    $cached = vneCacheGet('fb_etf_perf_v2', 10800, 'market');
     if (is_array($cached)) return $cached;
     $now = time();
     $urls = [];
@@ -396,15 +476,17 @@ function vneFbEtfPerf(): array {
         $urls[$s] = ['url' => VNE_STOCK_HIST_API . '?' . http_build_query(['symbol' => $s, 'resolution' => 'D', 'from' => $now - 1130 * 86400, 'to' => $now])];
     }
     $out = [];
-    foreach (vneFbFetchMany($urls, 10) as $s => $r) {
-        $sum = vneFbSummariseBars(vneStockParseUdf($r['body']), $now);
+    $raw = array_map(static fn($r) => vneStockParseUdf($r['body']), vneFbFetchMany($urls, 10));
+    $sessions = count(array_filter($raw['VNINDEX'] ?? [], static fn($b) => $b['t'] >= $now - 28 * 86400)) ?: 20;
+    foreach ($raw as $s => $bars) {
+        $sum = vneFbSummariseBars($bars, $now, $sessions);
         if ($sum !== null) $out[$s] = $sum;
     }
-    $last = vneCacheGet('fb_etf_perf_last_v1', VNE_FB_LAST_GOOD_TTL, 'market');
+    $last = vneCacheGet('fb_etf_perf_last_v2', VNE_FB_LAST_GOOD_TTL, 'market');
     if (is_array($last)) $out += $last;
     if (count($out) >= 5) {
-        vneCacheSet('fb_etf_perf_v1', $out, 'market', 10800);
-        vneCacheSet('fb_etf_perf_last_v1', $out, 'market', VNE_FB_LAST_GOOD_TTL);
+        vneCacheSet('fb_etf_perf_v2', $out, 'market', 10800);
+        vneCacheSet('fb_etf_perf_last_v2', $out, 'market', VNE_FB_LAST_GOOD_TTL);
     }
     return $out;
 }
@@ -473,7 +555,11 @@ function vneFbCurveDates(DateTimeImmutable $today): array {
 function vneGetBondCurve(bool $allowNetwork = true): array {
     $store = vneCacheGet('fb_curve_store_v1', VNE_FB_STORE_TTL, 'market');
     $store = is_array($store) ? $store : [];
-    if (!$allowNetwork) return vneFbCurvePayload($store, 0, true);
+    if (!$allowNetwork) {
+        if (!vneFbCurveTooOld($store, vneStockNow())) return vneFbCurvePayload($store, 0, true);
+        $adb = vneCacheGet('fb_adb_store_v1', VNE_FB_STORE_TTL, 'market');
+        return vneFbCurvePayload(is_array($adb) ? $adb + $store : $store, 0, true);
+    }
     $built = vneCacheGetOrBuild('fb_curve_v1', 1800, static function () use ($store) {
         $today = vneStockNow();
         $ymd = $today->format('Y-m-d');
@@ -486,7 +572,7 @@ function vneGetBondCurve(bool $allowNetwork = true): array {
         $reqs = [];
         foreach (array_slice($missing, 0, 12) as $d) $reqs[$d] = vneFbCurveReq($d);
         $ok = 0;
-        foreach (vneFbFetchMany($reqs) as $d => $r) {
+        foreach (vneFbFetchHnx($reqs) as $d => $r) {
             if ($r['body'] === null) continue;
             $c = vneFbParseCurve($r['body']);
             if ($c) {
@@ -498,6 +584,10 @@ function vneGetBondCurve(bool $allowNetwork = true): array {
         }
         krsort($store);
         if ($store) vneCacheSet('fb_curve_store_v1', $store, 'market', VNE_FB_STORE_TTL);
+        if ($ok === 0 && vneFbCurveTooOld($store, $today)) {
+            $adb = vneFbAdbCurve(vneFbFetchMany(['adb' => ['url' => VNE_FB_ADB]])['adb']['body']);
+            if ($adb) return $adb;
+        }
         return vneFbCurvePayload($store, max(0, count($missing) - count($reqs)), $reqs && $ok === 0);
     }, 'market');
     $built = is_array($built) ? $built : vneFbCurvePayload($store, 0, true);
@@ -506,6 +596,55 @@ function vneGetBondCurve(bool $allowNetwork = true): array {
         vneCacheInvalidatePrefix('fb_curve_v1', 'market');
     }
     return $built;
+}
+
+/** Kho HNX trống hoặc cũ hơn 6 ngày thì phải nhờ nguồn dự phòng. */
+function vneFbCurveTooOld(array $store, DateTimeImmutable $today): bool {
+    $dates = array_keys(array_filter($store));
+    return !$dates || max($dates) < $today->modify('-6 days')->format('Y-m-d');
+}
+
+/**
+ * Bảng "Market Watch" của ADB AsianBondsOnline: lợi suất 2, 5, 10 năm và mức thay đổi (điểm cơ bản)
+ * so với hôm trước, tuần trước, đầu năm. Trả về [] nếu trang đổi cấu trúc.
+ */
+function vneFbParseAdb(?string $html): array {
+    if ($html === null || !preg_match('~Close of\s*(?:<br\s*/?>)?\s*([A-Z][a-z]+ \d{1,2}, \d{4})~', $html, $m)) return [];
+    $date = DateTimeImmutable::createFromFormat('!F j, Y', $m[1]);
+    if (!$date) return [];
+    $out = ['date' => $date->format('Y-m-d'), 'curve' => [], 'change' => ['d1' => [], 'w1' => [], 'ytd' => []]];
+    foreach (vneFbTableRows($html) as $c) {
+        if (count($c) < 5 || !preg_match('/^(2|5|10) Year$/', $c[0], $t) || !is_numeric($c[1])) continue;
+        $k = 'y' . $t[1];
+        if (isset($out['curve'][$k])) continue;
+        $out['curve'][$k] = (float)$c[1];
+        foreach (['d1', 'w1', 'ytd'] as $i => $p) {
+            if (preg_match('/([▲▼◆])\s*([\d.]+)/u', $c[2 + $i], $v)) $out['change'][$p][$k] = ($v[1] === '▼' ? -1 : 1) * (float)$v[2] / 100;
+        }
+    }
+    return count($out['curve']) === 3 ? $out : [];
+}
+
+/** Payload cùng dạng với vneFbCurvePayload, chỉ có 3 kỳ hạn; lịch sử 2/5/10 năm tự tích lũy mỗi ngày. */
+function vneFbAdbCurve(?string $html): ?array {
+    $a = vneFbParseAdb($html);
+    if (!$a) return null;
+    $store = vneCacheGet('fb_adb_store_v1', VNE_FB_STORE_TTL, 'market');
+    $store = is_array($store) ? $store : [];
+    $store[$a['date']] = $a['curve'];
+    vneCacheSet('fb_adb_store_v1', $store, 'market', VNE_FB_STORE_TTL);
+    $p = vneFbCurvePayload($store, 0, false);
+    $p['source'] = 'ADB AsianBondsOnline';
+    $base = new DateTimeImmutable($a['date']);
+    $when = ['d1' => $base->modify('-1 weekday'), 'w1' => $base->modify('-7 days'), 'ytd' => $base->modify('first day of january this year')->modify('-1 day')];
+    $p['compare'] = [];
+    foreach ($a['change'] as $k => $ch) {
+        if (!$ch) continue;
+        $curve = [];
+        foreach ($ch as $t => $v) $curve[$t] = round($a['curve'][$t] - $v, 3);
+        $p['compare'][$k] = ['date' => $when[$k]->format('Y-m-d'), 'curve' => $curve];
+    }
+    return $p;
 }
 
 /** Pure: kho ngày => đường cong → payload (mới nhất, các mốc so sánh, chuỗi 2/5/10/20 năm). */
@@ -619,7 +758,7 @@ function vneGetBondMarket(bool $allowNetwork = true): array {
     $last = vneCacheGet('fb_bond_market_store_v1', VNE_FB_STORE_TTL, 'market');
     if (!$allowNetwork) return is_array($last) ? $last : $empty;
     $built = vneCacheGetOrBuild('fb_bond_market_v1', 3600, static function () use ($last, $empty) {
-        $r = vneFbFetchMany([
+        $r = vneFbFetchHnx([
             'auction' => vneFbAuctionReq(),
             'home' => ['url' => VNE_FB_CBONDS],
             'rates' => ['url' => VNE_FB_CBONDS . 'thong-ke/bien-dong-lai-suat'],
@@ -643,9 +782,69 @@ function vneGetBondMarket(bool $allowNetwork = true): array {
     return is_array($built) ? $built : $empty;
 }
 
+/** Pure: tiêu đề, mô tả và bảng số liệu của trang /quy-mo-etf-trai-phieu/ cho bot tìm kiếm. */
+function vneFundsSsr(string $lang, string $today, array $open, array $etf, array $curve, array $bonds): array {
+    $L = static fn(string $vi, string $en, string $zh): string => ['vi' => $vi, 'en' => $en, 'zh' => $zh][$lang] ?? $vi;
+    [$sepT, $sepD] = $lang === 'vi' ? ['.', ','] : [',', '.'];
+    $esc = static fn($v): string => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
+    $num = static fn($v, int $d = 2): string => is_numeric($v) ? number_format((float)$v, $d, $sepD, $sepT) : '—';
+    $pct = static fn($v): string => is_numeric($v) ? ((float)$v > 0 ? '+' : ((float)$v < 0 ? '−' : '')) . number_format(abs((float)$v), 1, $sepD, $sepT) . '%' : '—';
+    $table = static function (string $cap, array $head, array $rows) use ($esc): string {
+        if (!$rows) return '';
+        $tr = static fn(array $r, string $tag): string => '<tr>' . implode('', array_map(static fn($c) => "<{$tag}>" . $esc($c) . "</{$tag}>", $r)) . '</tr>';
+        return '<table><caption>' . $esc($cap) . '</caption><thead>' . $tr($head, 'th') . '</thead><tbody>' . implode('', array_map(static fn($r) => $tr($r, 'td'), $rows)) . '</tbody></table>';
+    };
+    $median = static function (string $type) use ($open): ?float {
+        $v = [];
+        foreach ($open['funds'] ?? [] as $f) if ($f['type'] === $type && $f['y1'] !== null) $v[] = (float)$f['y1'];
+        sort($v);
+        $n = count($v);
+        return $n ? ($n % 2 ? $v[intdiv($n, 2)] : ($v[$n / 2 - 1] + $v[$n / 2]) / 2) : null;
+    };
+    $funds = $open['funds'] ?? [];
+    usort($funds, static fn($a, $b) => ($b['y1'] ?? -999) <=> ($a['y1'] ?? -999));
+    $etfs = $etf['etfs'] ?? [];
+    usort($etfs, static fn($a, $b) => ($b['avgValMn'] ?? 0) <=> ($a['avgValMn'] ?? 0));
+    $types = ['STOCK' => $L('Cổ phiếu', 'Equity', '股票型'), 'BALANCED' => $L('Cân bằng', 'Balanced', '平衡型'), 'BOND' => $L('Trái phiếu', 'Bond', '债券型')];
+    $y = (array)($curve['curve'] ?? []);
+    $eq = $median('STOCK');
+    $bd = $median('BOND');
+    $h1 = $L('Quỹ mở, ETF và trái phiếu hôm nay ', 'Vietnam Funds, ETFs and Bonds Today ', '今日越南基金、ETF 与债券 ') . $today;
+    $gov = isset($y['y10']) ? $L(', trái phiếu Chính phủ 10 năm ', ', 10-year government bond ', '，10 年期政府债 ') . $num($y['y10']) . '%' : '';
+    $lead = $eq !== null && $bd !== null
+        ? $L('Quỹ trái phiếu 1 năm ' . $pct($bd) . ', quỹ cổ phiếu ' . $pct($eq) . ' (trung vị)', 'Median bond fund ' . $pct($bd) . ' and equity fund ' . $pct($eq) . ' over 1 year', '债券型基金 1 年中位数 ' . $pct($bd) . '，股票型 ' . $pct($eq)) . $gov . $L('. ', '. ', '。')
+        : '';
+    $desc = $lead . $L(
+        'So sánh quỹ mở và ETF Việt Nam theo lãi lỗ, phí, thanh khoản, lợi suất trái phiếu và tiền nhận về sau thuế.',
+        'Compare Vietnamese open-end funds and ETFs by return, fees and liquidity, with bond yields and an after-tax calculator.',
+        '比较越南开放式基金与 ETF 的收益、费用、流动性，查看债券收益率并计算税后收益。'
+    );
+    $m1 = $L('1 tháng', '1M', '1个月'); $y1 = $L('1 năm', '1Y', '1年'); $y3 = $L('3 năm', '3Y', '3年');
+    $yRows = [];
+    foreach (['y1' => 1, 'y2' => 2, 'y3' => 3, 'y5' => 5, 'y7' => 7, 'y10' => 10, 'y15' => 15, 'y20' => 20] as $k => $n) {
+        if (isset($y[$k])) $yRows[] = [$L("{$n} năm", "{$n}Y", "{$n}年"), $num($y[$k]) . '%'];
+    }
+    $cRows = [];
+    foreach ($bonds['corpRates'] ?? [] as $r) {
+        if ($r['lo'] !== null && $r['valueBn'] >= 1000) $cRows[] = [$L("{$r['months']} tháng", "{$r['months']}M", "{$r['months']}个月"), $num($r['lo'], 1) . '–' . $num($r['hi'], 1) . '%'];
+    }
+    return [
+        'h1' => $h1,
+        'title' => $h1 . $L(': so sánh lãi lỗ, phí, lợi suất', ': returns, fees and yields compared', '：收益、费用与收益率对比') . ' | VNEconomics',
+        'desc' => $desc,
+        'back' => $L('← Quay về Tổng quan Thị trường VNEconomics', '← Back to Market Hub', '← 返回市场全景'),
+        'tables' => $table($L('Quỹ mở', 'Open-end funds', '开放式基金'), [$L('Quỹ', 'Fund', '基金'), $L('Loại', 'Type', '类型'), 'NAV', $m1, $y1, $y3, $L('Phí/năm', 'Fee/yr', '年费')],
+                array_map(static fn($f) => [$f['code'], $types[$f['type']] ?? '', $num($f['nav'], 0), $pct($f['m1']), $pct($f['y1']), $pct($f['y3']), $f['fee'] === null ? '—' : $num($f['fee']) . '%'], $funds))
+            . $table('ETF', ['ETF', $L('Chỉ số', 'Index', '指数'), $L('Giá (đồng)', 'Price (VND)', '价格（越南盾）'), $m1, $y1, $y3],
+                array_map(static fn($e) => [$e['s'], $e['index'], $num($e['price'] * 1000, 0), $pct($e['m1']), $pct($e['y1']), $pct($e['y3'])], $etfs))
+            . $table($L('Lợi suất trái phiếu Chính phủ', 'Government bond yields', '政府债券收益率') . (!empty($curve['date']) ? ' · ' . $curve['date'] : ''), [$L('Kỳ hạn', 'Maturity', '期限'), '%'], $yRows)
+            . $table($L('Lãi suất trái phiếu doanh nghiệp', 'Corporate bond coupons', '企业债票面利率') . (!empty($bonds['corpYear']) ? ' · ' . $bonds['corpYear'] : ''), [$L('Kỳ hạn', 'Maturity', '期限'), '%'], $cRows),
+    ];
+}
+
 /** Máy chủ gọi được từng nguồn không (cho ?feed=funds_source_check), cache 10 phút. */
 function vneFbSourceCheck(): array {
-    $cached = vneCacheGet('fb_source_check_v2', 600, 'market');
+    $cached = vneCacheGet('fb_source_check_v3', 600, 'market');
     if (is_array($cached)) return $cached;
     $out = ['checkedAt' => gmdate('c'), 'sources' => []];
     $parsers = [
@@ -654,19 +853,19 @@ function vneFbSourceCheck(): array {
         'hnx_auction' => static fn($b) => count(vneFbParseAuctions($b)),
         'cbonds_home' => static fn($b) => count(vneFbParseReleases($b)),
         'cbonds_rates' => static fn($b) => count(vneFbParseCorpRates($b)),
-        'adb_yields' => static fn($b) => preg_match_all('/\b(2|5|10) Year\b/', (string)$b),
+        'adb_yields' => static fn($b) => count(vneFbParseAdb($b)['curve'] ?? []),
     ];
-    $res = vneFbFetchMany([
+    $res = vneFbFetchHnx([
         'fmarket' => vneFbFundListReq(),
         'hnx_curve' => vneFbCurveReq('2026-12-21'),
         'hnx_auction' => vneFbAuctionReq(),
         'cbonds_home' => ['url' => VNE_FB_CBONDS],
         'cbonds_rates' => ['url' => VNE_FB_CBONDS . 'thong-ke/bien-dong-lai-suat'],
-        'adb_yields' => ['url' => 'https://asianbondsonline.adb.org/vietnam/'],
+        'adb_yields' => ['url' => VNE_FB_ADB],
     ], 15);
     foreach ($res as $k => $r) {
         $out['sources'][$k] = ['ok' => $r['body'] !== null, 'code' => $r['code'], 'ms' => $r['ms'], 'bytes' => strlen((string)$r['body']), 'rows' => $parsers[$k]($r['body']), 'err' => substr($r['err'], 0, 120)];
     }
-    vneCacheSet('fb_source_check_v2', $out, 'market', 600);
+    vneCacheSet('fb_source_check_v3', $out, 'market', 600);
     return $out;
 }
