@@ -181,6 +181,9 @@ export const LineChart: React.FC<{
   if (!series.length || !series[0].points.length) return null;
   const path = (pts: [number, number][]) => pts.map((p, i) => `${i ? 'L' : 'M'}${geo.sx(p[0]).toFixed(1)},${geo.sy(p[1]).toFixed(1)}`).join(' ');
 
+  // Nhãn sát mép phải thì viết ngược về bên trái để không bị cắt
+  const nearRight = (x: number) => geo.sx(x) > W - padR - 50;
+
   return (
     <figure className="space-y-1.5">
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" role="img" aria-label={ariaLabel}>
@@ -211,7 +214,7 @@ export const LineChart: React.FC<{
           <g key={`v${i}`}>
             <line x1={geo.sx(m.x)} x2={geo.sx(m.x)} y1={padT} y2={H - padB} stroke={m.color ?? '#94A3B8'} strokeDasharray="3 3" strokeWidth={1.2} />
             {m.label && (
-              <text x={geo.sx(m.x) + 4} y={padT + 10 + (i % 3) * 12} fill={m.color ?? '#64748B'} className="text-[10px] font-bold">
+              <text x={geo.sx(m.x) + (nearRight(m.x) ? -4 : 4)} textAnchor={nearRight(m.x) ? 'end' : 'start'} y={padT + 10 + (i % 3) * 12} fill={m.color ?? '#64748B'} className="text-[10px] font-bold">
                 {m.label}
               </text>
             )}
@@ -224,7 +227,7 @@ export const LineChart: React.FC<{
           <g key={`d${i}`}>
             <circle cx={geo.sx(d.x)} cy={geo.sy(d.y)} r={5} fill={d.color} stroke="white" strokeWidth={1.5} />
             {d.label && (
-              <text x={geo.sx(d.x) + 7} y={geo.sy(d.y) - 7} fill={d.color} className="text-[10px] font-bold">
+              <text x={geo.sx(d.x) + (nearRight(d.x) ? -7 : 7)} textAnchor={nearRight(d.x) ? 'end' : 'start'} y={geo.sy(d.y) - 7} fill={d.color} className="text-[10px] font-bold">
                 {d.label}
               </text>
             )}
