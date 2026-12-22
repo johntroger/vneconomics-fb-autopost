@@ -127,6 +127,17 @@ export const SIM_MENU_ITEMS: SimMenuEntry[] = [
     accentColor: '#0E7490',
   },
   {
+    slug: 'khoi-nghiep-goi-von',
+    to: '/mo-phong/khoi-nghiep-goi-von/',
+    titleVi: 'Phòng Thí nghiệm Khởi nghiệp & Gọi vốn',
+    titleEn: 'Startup & Fundraising Lab',
+    titleZh: '创业与融资实验室',
+    descVi: '8 bài: dòng tiền, chia cổ phần, định giá, SAFE, pha loãng, bán công ty, góc nhìn quỹ đầu tư, trò chơi 12 quý làm CEO',
+    descEn: '8 lessons: cash flow, founder splits, valuation, SAFEs, dilution, exits, how funds think, 12-quarter CEO game',
+    descZh: '8 课：现金流、股权分配、估值、SAFE、稀释、退出、基金视角、12 季度 CEO 游戏',
+    accentColor: '#0F766E',
+  },
+  {
     slug: 'san-vi-mo',
     to: '/mo-phong/san-vi-mo/',
     titleVi: 'Phòng Định lượng & Danh mục Vĩ mô',
@@ -281,7 +292,7 @@ export const SIM_MENU_GROUPS: SimMenuGroup[] = [
     titleVi: 'Kinh tế & Tài chính',
     titleEn: 'Economics & Finance',
     titleZh: '经济与金融',
-    slugs: ['tai-chinh-ca-nhan', 'san-vi-mo', 'chinh-sach-tien-te', 'kinh-te-nen-tang'],
+    slugs: ['tai-chinh-ca-nhan', 'san-vi-mo', 'chinh-sach-tien-te', 'kinh-te-nen-tang', 'khoi-nghiep-goi-von'],
   },
   {
     id: 'academic',

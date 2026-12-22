@@ -1,5 +1,5 @@
 /**
- * Nội dung tĩnh của Trung tâm Learn & Earn (/learn-and-earn/): 7 mục, 10 phòng thí nghiệm, 6 lộ trình, bảng kiếm điểm, FAQ.
+ * Nội dung tĩnh của Trung tâm Learn & Earn (/learn-and-earn/): 7 mục, 11 phòng thí nghiệm, 7 lộ trình, bảng kiếm điểm, FAQ.
  * api/ssr_render.php và api/sitemap.php liệt kê cùng slug (tests/learn_earn_hub.test.mjs kiểm).
  */
 export interface Tri {
@@ -38,9 +38,9 @@ export const HUB_SECTIONS: HubSectionMeta[] = [
     tab: { vi: 'Lộ trình', en: 'Paths', zh: '路线' },
     title: { vi: 'Lộ trình học theo mục tiêu', en: 'Learning paths by goal', zh: '按目标选择学习路线' },
     summary: {
-      vi: 'Sáu lộ trình ghép từ 76 bài thực hành của 10 phòng thí nghiệm: tài chính cá nhân, đầu tư hiểu rủi ro, blockchain đến DeFi, marketing dựa trên dữ liệu, AI ứng dụng, quản trị DAO. Tiến độ tự cập nhật.',
-      en: 'Six paths built from the 76 hands-on lessons of 10 labs: personal finance, risk-aware investing, blockchain to DeFi, data-driven marketing, applied AI and DAO governance. Progress updates by itself.',
-      zh: '由 10 个实验室的 76 节实践课组成的六条路线：个人理财、理解风险的投资、从区块链到 DeFi、数据驱动营销、应用 AI、DAO 治理。进度自动更新。',
+      vi: 'Bảy lộ trình ghép từ 84 bài thực hành của 11 phòng thí nghiệm: tài chính cá nhân, khởi nghiệp và gọi vốn, đầu tư hiểu rủi ro, blockchain đến DeFi, marketing dựa trên dữ liệu, AI ứng dụng, quản trị DAO. Tiến độ tự cập nhật.',
+      en: 'Seven paths built from the 84 hands-on lessons of 11 labs: personal finance, startups and fundraising, risk-aware investing, blockchain to DeFi, data-driven marketing, applied AI and DAO governance. Progress updates by itself.',
+      zh: '由 11 个实验室的 84 节实践课组成的七条路线：个人理财、创业与融资、理解风险的投资、从区块链到 DeFi、数据驱动营销、应用 AI、DAO 治理。进度自动更新。',
     },
   },
   {
@@ -93,7 +93,7 @@ export const sectionBySlug = (slug?: string): HubSectionMeta | undefined => HUB_
 
 /* ─────────────── Phòng thí nghiệm ─────────────── */
 
-export type LabId = 'finance' | 'blockchain' | 'defi' | 'dao' | 'macro' | 'monetary' | 'ai' | 'marketing' | 'seo' | 'platform';
+export type LabId = 'startup' | 'finance' | 'blockchain' | 'defi' | 'dao' | 'macro' | 'monetary' | 'ai' | 'marketing' | 'seo' | 'platform';
 
 export interface LabMeta {
   id: LabId;
@@ -107,6 +107,7 @@ export interface LabMeta {
 
 export const LABS: LabMeta[] = [
   { id: 'finance', path: '/mo-phong/tai-chinh-ca-nhan/', progressKey: 'vne_personal_finance_progress_v1', lessons: 8, color: '#0E7490', name: { vi: 'Tài chính cá nhân', en: 'Personal Finance Lab', zh: '个人理财实验室' } },
+  { id: 'startup', path: '/mo-phong/khoi-nghiep-goi-von/', progressKey: 'vne_startup_lab_progress_v1', lessons: 8, color: '#115E59', name: { vi: 'Khởi nghiệp & Gọi vốn', en: 'Startup & Fundraising Lab', zh: '创业与融资实验室' } },
   { id: 'blockchain', path: '/mo-phong/blockchain/', progressKey: 'vne_blockchain_progress_v1', lessons: 12, color: '#2563EB', name: { vi: 'Mô phỏng Blockchain', en: 'Blockchain Simulator', zh: '区块链模拟器' } },
   { id: 'defi', path: '/mo-phong/defi-lab/', progressKey: 'vne_defi_lab_progress_v1', lessons: 6, color: '#7C3AED', name: { vi: 'Phòng Thí nghiệm DeFi', en: 'DeFi Lab', zh: 'DeFi 实验室' } },
   { id: 'dao', path: '/mo-phong/dao-drep/', progressKey: 'vne_dao_lab_progress_v1', lessons: 7, color: '#0369A1', name: { vi: 'DAO & DRep', en: 'DAO & DRep Lab', zh: 'DAO 与 DRep 实验室' } },
@@ -148,6 +149,18 @@ export const PATHS: PathMeta[] = [
     },
     steps: steps('finance', 'salary', 'emergency', 'inflation', 'credit', 'mortgage', 'rentbuy', 'retire', 'life'),
     practice: { to: '/lai-suat-ngan-hang/', label: { vi: 'So lãi tiết kiệm các ngân hàng', en: 'Compare bank deposit rates', zh: '比较各银行存款利率' } },
+  },
+  {
+    id: 'founder',
+    color: '#115E59',
+    title: { vi: 'Nhà sáng lập startup', en: 'The startup founder', zh: '初创公司创始人' },
+    goal: {
+      vi: 'Quản được dòng tiền, định giá có cơ sở, hiểu mình còn bao nhiêu sau mỗi vòng gọi vốn và biết lãi lỗ trên từng khách.',
+      en: 'Manage cash, defend a valuation, know what you keep after each round and see the profit on each customer.',
+      zh: '管好现金流、有依据地估值、清楚每轮融资后还剩多少，并看懂单客盈亏。',
+    },
+    steps: [...steps('startup', 'runway', 'split', 'valuation', 'safe', 'dilution', 'exit', 'fund', 'ceo'), ...steps('marketing', 'unit')],
+    practice: { to: '/luyen-tap/', label: { vi: 'Luyện tập kiến thức kinh doanh', en: 'Practise business knowledge', zh: '练习商业知识' } },
   },
   {
     id: 'investor',

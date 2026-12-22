@@ -12,6 +12,7 @@
     "etl": "node scripts/etl-wordpress.mjs",
     "sync:tech-seo": "node scripts/sync-tech-seo-index.mjs",
     "sync:finance-ssr": "node scripts/sync-finance-ssr.mjs",
+    "sync:startup-ssr": "node scripts/sync-startup-ssr.mjs",
     "sync:glossary": "node scripts/sync-glossary.mjs",
     "sync:skills-seo": "node scripts/sync-skills-seo-index.mjs",
     "export:plesk": "powershell -ExecutionPolicy Bypass -File scripts/prepare-plesk-package.ps1",
