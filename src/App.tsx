@@ -30,6 +30,7 @@ const PlatformLabPage = lazy(() => import('./features/sim/PlatformLabPage.tsx').
 const MarketingSimPage = lazy(() => import('./features/sim/MarketingSimPage.tsx').then((m) => ({ default: m.MarketingSimPage })));
 const StartupLabPage = lazy(() => import('./features/sim/StartupLabPage.tsx').then((m) => ({ default: m.StartupLabPage })));
 const PersonalFinancePage = lazy(() => import('./features/sim/PersonalFinancePage.tsx').then((m) => ({ default: m.PersonalFinancePage })));
+const TokenomicsPage = lazy(() => import('./features/sim/TokenomicsPage.tsx').then((m) => ({ default: m.TokenomicsPage })));
 const EcomOpsPage = lazy(() => import('./features/sim/EcomOpsPage.tsx').then((m) => ({ default: m.EcomOpsPage })));
 const SafetyLabPage = lazy(() => import('./features/sim/SafetyLabPage.tsx').then((m) => ({ default: m.SafetyLabPage })));
 const BehaviorLabPage = lazy(() => import('./features/sim/BehaviorLabPage.tsx').then((m) => ({ default: m.BehaviorLabPage })));
@@ -198,6 +199,7 @@ export default function App() {
             <Route path="/mo-phong/marketing-sim/*" element={<MarketingSimPage />} />
             <Route path="/mo-phong/khoi-nghiep-goi-von/*" element={<StartupLabPage />} />
             <Route path="/mo-phong/tai-chinh-ca-nhan/*" element={<PersonalFinancePage />} />
+            <Route path="/mo-phong/tokenomics/*" element={<TokenomicsPage />} />
             <Route path="/mo-phong/van-hanh-thuong-mai-dien-tu/*" element={<EcomOpsPage />} />
             <Route path="/mo-phong/an-toan-so/*" element={<SafetyLabPage />} />
             <Route path="/mo-phong/kinh-te-hoc-hanh-vi/*" element={<BehaviorLabPage />} />
