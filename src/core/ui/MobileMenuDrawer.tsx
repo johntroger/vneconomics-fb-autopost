@@ -126,7 +126,6 @@ export const MobileMenuDrawer: React.FC<MobileMenuDrawerProps> = ({
         { to: '/nguon-hoc-lieu-mo/', label: tx({ vi: "Nguồn Học liệu Mở", en: "Open Educational Resources", zh: "开放教育资源" }), color: '#0EA5E9' },
         { to: '/tu-sach-cong-cong/', label: tx({ vi: "Tủ sách Công cộng (NFT)", en: "Public NFT Bookshelf", zh: "公共 NFT 书架" }), color: '#F59E0B' },
         { to: '/tu-sach-cua-toi/', label: tx({ vi: "Tủ sách Cá nhân", en: "Personal Bookshelf", zh: "个人书架" }), color: '#10B981' },
-        { to: '/ai-skills/', label: t('nav.aiSkills'), color: '#8B5CF6' },
       ],
     },
     {
@@ -202,6 +201,13 @@ export const MobileMenuDrawer: React.FC<MobileMenuDrawerProps> = ({
               className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl border border-[#146EBE]/40 text-[#146EBE] dark:text-sky-300 text-xs font-bold"
             >
               {t('nav.predictions')}
+            </Link>
+            <Link
+              to="/ai-skills/"
+              className="col-span-2 flex items-center justify-center gap-1.5 py-2.5 rounded-xl border border-violet-500/40 bg-violet-500/10 text-violet-700 dark:text-violet-300 text-xs font-bold"
+            >
+              <Sparkles className="w-4 h-4" />
+              <span>{t('nav.aiSkills')}</span>
             </Link>
             <Link
               to="/ai-lab/"

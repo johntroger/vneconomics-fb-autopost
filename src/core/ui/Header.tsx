@@ -208,8 +208,7 @@ export const Header: React.FC = () => {
     location.pathname.startsWith('/thu-vien-sach') ||
     location.pathname.startsWith('/nguon-hoc-lieu-mo') ||
     location.pathname.startsWith('/tu-sach-cong-cong') ||
-    location.pathname.startsWith('/tu-sach-cua-toi') ||
-    location.pathname.startsWith('/ai-skills');
+    location.pathname.startsWith('/tu-sach-cua-toi');
   const isAcademyActive =
     location.pathname.startsWith('/hoc-vien') ||
     location.pathname.startsWith('/luyen-tap') ||
@@ -544,6 +543,20 @@ export const Header: React.FC = () => {
               )}
             </div>
 
+            {/* Top-level Link: Sàn AI Skills */}
+            <NavLink
+              to="/ai-skills/"
+              className={({ isActive }) =>
+                `whitespace-nowrap text-xs font-medium px-1.5 xl:px-2 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1 ${
+                  isActive
+                    ? 'bg-[#146EBE]/10 text-[#146EBE] dark:bg-sky-500/15 dark:text-sky-300 font-semibold'
+                    : 'text-ink-700 hover:text-ink-950 dark:text-ink-400 dark:hover:text-paper-100'
+                }`
+              }
+            >
+              <span>{t('nav.aiSkills')}</span>
+            </NavLink>
+
             {/* Dropdown Thư viện & Tài nguyên */}
             <div ref={libraryRef} className="relative">
               <button
@@ -571,7 +584,6 @@ export const Header: React.FC = () => {
                     { to: '/nguon-hoc-lieu-mo/', label: tx({ vi: "Nguồn Học liệu Mở", en: "Open Educational Resources", zh: "开放教育资源" }), color: '#0EA5E9' },
                     { to: '/tu-sach-cong-cong/', label: tx({ vi: "Tủ sách Công cộng (NFT)", en: "Public NFT Bookshelf", zh: "公共 NFT 书架" }), color: '#F59E0B' },
                     { to: '/tu-sach-cua-toi/', label: tx({ vi: "Tủ sách Cá nhân", en: "Personal Bookshelf", zh: "个人书架" }), color: '#10B981' },
-                    { to: '/ai-skills/', label: t('nav.aiSkills'), color: '#8B5CF6' },
                   ].map((item) => (
                     <NavLink
                       key={item.to}
