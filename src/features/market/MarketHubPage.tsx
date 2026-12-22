@@ -39,10 +39,13 @@ import { buildRatesFaq } from './rates/ratesContent.ts';
 import { fetchSbvRates, getCachedSbvRates } from './rates/ratesService.ts';
 import { countAtCap, formatRatePct, onlineBonus, termStats, type SbvRates } from './rates/ratesModel.ts';
 import { buildStockFaq } from './stock/stockContent.ts';
+import { FuelSection } from './fuel/FuelSection.tsx';
+import { buildFuelFaq } from './fuel/fuelContent.ts';
+import { priceOf as fuelPriceOf, reviewRows, yearStats as fuelYearStats } from './fuel/fuelModel.ts';
 import { MacroSection } from './macro/MacroSection.tsx';
 import { buildMacroFaq } from './macro/macroContent.ts';
 import { fetchCommodities, fetchFuel, fetchMacroVn, getCachedCommodities, getCachedFuel, getCachedMacroVn } from './macro/macroService.ts';
-import { formatNum as formatMacroNum, formatPct as formatMacroPct, imfSeries, toUsd, valueAt, vnDateTime, type CommoditiesData, type FuelData, type MacroVnData } from './macro/macroModel.ts';
+import { formatNum as formatMacroNum, formatFullDate as formatMacroDate, formatPct as formatMacroPct, imfSeries, toUsd, valueAt, vnDateTime, type CommoditiesData, type FuelData, type MacroVnData } from './macro/macroModel.ts';
 import { fetchStockBoard, getCachedStockBoard } from './stock/stockService.ts';
 import { DefiSection } from './defi/DefiSection.tsx';
 import { buildDefiFaq } from './defi/defiContent.ts';
@@ -91,6 +94,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
     if (location.pathname.includes('gia-crypto')) return 'crypto';
     if (location.pathname.includes('ty-gia')) return 'forex';
     if (location.pathname.includes('lai-suat')) return 'interest_rate';
+    if (location.pathname.includes('gia-xang-dau')) return 'fuel';
     if (location.pathname.includes('chung-khoan')) return 'stock';
     return 'overview';
   }, [marketType, location.pathname]);
@@ -102,7 +106,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
   const baseTitle = activeType === 'overview'
     ? tx({ vi: 'Thị trường hôm nay', en: 'Markets Today', zh: '今日市场' })
     : lang === 'zh' ? activeSpec.titleZh : isEn ? activeSpec.titleEn : activeSpec.titleVi;
-  const specTitle = activeType === 'overview' || activeType === 'defi' || activeType === 'macro' || activeType === 'gold' || activeType === 'crypto' || activeType === 'stock' || activeType === 'interest_rate' || activeType === 'forex' ? `${baseTitle} ${todayLabel}` : baseTitle;
+  const specTitle = activeType === 'overview' || activeType === 'defi' || activeType === 'fuel' || activeType === 'macro' || activeType === 'gold' || activeType === 'crypto' || activeType === 'stock' || activeType === 'interest_rate' || activeType === 'forex' ? `${baseTitle} ${todayLabel}` : baseTitle;
   const specDesc = lang === 'zh' ? activeSpec.descZh : isEn ? activeSpec.descEn : activeSpec.descVi;
 
   // Live gold figures shared by the FAQ (visible + JSON-LD) and the SEO description
@@ -283,7 +287,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
     }
   };
   useEffect(() => {
-    if (activeType !== 'macro' && activeType !== 'overview') return;
+    if (activeType !== 'macro' && activeType !== 'fuel' && activeType !== 'overview') return;
     let alive = true;
     void loadCommodities(false);
     void fetchFuel().then((d) => {
@@ -304,8 +308,6 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
   const macroFaqInput = useMemo(() => {
     const q = (s: string) => commodities?.items.find((i) => i.symbol === s);
     const brent = q('BZ=F');
-    const fuelItems = fuel?.items || [];
-    const find = (re: RegExp) => fuelItems.find((f) => re.test(f.name))?.zone1 || 0;
     const cy = macroVn?.currentYear || new Date().getFullYear();
     const gdp = imfSeries(macroVn, 'NGDP_RPCH');
     return {
@@ -314,9 +316,9 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
       wtiUsd: q('CL=F')?.price || 0,
       goldUsd: q('GC=F')?.price || 0,
       usdVnd: q('USDVND=X')?.price || bundle.forex.usdVnd || 26000,
-      ron95: find(/95-V/i),
-      e5: find(/E5 RON 92/i),
-      diesel: find(/0,001S/i),
+      ron95: fuelPriceOf(fuel, 'ron95-v'),
+      e5: fuelPriceOf(fuel, 'ron92'),
+      diesel: fuelPriceOf(fuel, 'do-0001s'),
       fuelEffective: fuel?.effectiveAt ? vnDateTime(fuel.effectiveAt) : '',
       gdpThisYear: valueAt(gdp, cy),
       gdpNextYear: valueAt(gdp, cy + 1),
@@ -328,6 +330,42 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
     };
   }, [commodities, fuel, macroVn, bundle.forex.usdVnd, todayLabel]);
   const macroFaq = useMemo(() => buildMacroFaq(lang, macroFaqInput), [lang, macroFaqInput]);
+  // Fuel page: Petrolimex list + every price review since 02/2025
+  const [fuelRefreshing, setFuelRefreshing] = useState(false);
+  const refreshFuel = async () => {
+    setFuelRefreshing(true);
+    try {
+      const d = await fetchFuel(true);
+      if (d) setFuel(d);
+    } finally {
+      setFuelRefreshing(false);
+    }
+  };
+  const fuelFaqInput = useMemo(() => {
+    const history = fuel?.history || [];
+    const last = reviewRows(history)[0];
+    const year = new Date(Date.now() + 7 * 3600_000).getUTCFullYear();
+    const st = fuelYearStats(history, 'ron95-iii', year);
+    const day = (t?: number) => (t ? formatMacroDate(t + 7 * 3600, lang) : '');
+    return {
+      todayLabel,
+      reviewLabel: day(last?.t),
+      ron95: fuelPriceOf(fuel, 'ron95-iii'),
+      ron95Change: last?.changes['ron95-iii'] ?? null,
+      e5: fuelPriceOf(fuel, 'ron92'),
+      diesel: fuelPriceOf(fuel, 'do-005s'),
+      dieselChange: last?.changes['do-005s'] ?? null,
+      ron95Zone2: fuelPriceOf(fuel, 'ron95-iii', 2),
+      year,
+      ups: st?.ups || 0,
+      downs: st?.downs || 0,
+      high: st?.high.v || 0,
+      highLabel: day(st?.high.t),
+      low: st?.low.v || 0,
+      lowLabel: day(st?.low.t),
+    };
+  }, [fuel, lang, todayLabel]);
+  const fuelFaq = useMemo(() => buildFuelFaq(lang, fuelFaqInput), [lang, fuelFaqInput]);
   // DeFi & on-chain: DefiLlama TVL/DEX/fees/stablecoins/yields + Bitcoin/Ethereum network fees
   const [defiOverview, setDefiOverview] = useState<DefiOverview | null>(() => getCachedDefiOverview());
   const [defiActivity, setDefiActivity] = useState<DefiActivity | null>(() => getCachedDefiActivity());
@@ -629,6 +667,29 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
         },
       ];
     }
+    if (activeType === 'fuel') {
+      return [
+        { ...datasetSchema, isAccessibleForFree: true, temporalCoverage: todayLabel },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: fuelFaq.map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: { '@type': 'Answer', text: f.a },
+          })),
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'VNEconomics', item: 'https://vneconomics.com/' },
+            { '@type': 'ListItem', position: 2, name: tx({ vi: 'Thị trường', en: 'Markets', zh: '市场' }), item: 'https://vneconomics.com/thi-truong/' },
+            { '@type': 'ListItem', position: 3, name: baseTitle, item: 'https://vneconomics.com/gia-xang-dau/' },
+          ],
+        },
+      ];
+    }
     if (activeType === 'defi') {
       return [
         { ...datasetSchema, isAccessibleForFree: true, temporalCoverage: todayLabel, license: 'https://defillama.com/docs/api' },
@@ -761,6 +822,14 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
       if (isEn) return `VN-Index today ${todayLabel}: ${vni} points ${ch}, VN30 ${formatPoints(d.vn30, lang)}, HNX ${formatPoints(d.hnx, lang)}${val ? `, HOSE turnover ${val}` : ''}. Live prices for every HOSE and HNX stock, top movers, foreign flows, sector heatmap and 1-day to 5-year charts.`;
       return `VN-Index hôm nay ${todayLabel}: ${vni} điểm ${ch}, VN30 ${formatPoints(d.vn30, lang)}, HNX ${formatPoints(d.hnx, lang)}${val ? `, thanh khoản HOSE ${val} đồng` : ''}. Bảng giá toàn bộ cổ phiếu HOSE, HNX, top tăng giảm, khối ngoại, bản đồ nhiệt ngành, biểu đồ 1 ngày đến 5 năm.`;
     }
+    if (activeType === 'fuel') {
+      const d = fuelFaqInput;
+      if (!d.ron95) return specDesc;
+      const [r, e, o] = [d.ron95, d.e5, d.diesel].map((v) => formatMacroNum(v, lang, 0));
+      if (lang === 'zh') return `${todayLabel} 越南油价：E10 RON 95-III 每升 ${r} 越南盾，E5 RON 92 ${e}，柴油 ${o}。历次调价涨跌、近两年走势图、每月油费计算器与 2027 年税收测算。`;
+      if (isEn) return `Vietnam fuel prices ${todayLabel}: E10 RON 95-III ${r} VND/litre, E5 RON 92 ${e}, diesel ${o}. Every price review, a chart of nearly two years, a monthly cost calculator and a 2027 tax what-if.`;
+      return `Giá xăng dầu hôm nay ${todayLabel}: xăng E10 RON 95-III ${r} đồng/lít, E5 RON 92 ${e}, dầu diesel ${o}. Mức tăng giảm từng kỳ, biểu đồ gần 2 năm, máy tính tiền xăng và tính thử thuế từ 1/1/2027.`;
+    }
     if (activeType === 'macro') {
       const d = macroFaqInput;
       if (!d.brentUsd) return specDesc;
@@ -803,6 +872,8 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
           ? `${specTitle}: ${tx({ vi: 'VN-Index, VN30, bảng giá cổ phiếu', en: 'VN-Index, VN30, live price board', zh: 'VN-Index、VN30、股票行情表' })} | VNEconomics`
         : activeType === 'macro'
           ? `${specTitle}: ${tx({ vi: 'dầu Brent, vàng, cà phê, xăng, GDP, CPI', en: 'Brent, gold, coffee, fuel, GDP, CPI', zh: '布伦特原油、黄金、咖啡、油价、GDP、CPI' })} | VNEconomics`
+        : activeType === 'fuel'
+          ? `${specTitle}: ${tx({ vi: 'E10 RON 95, E5 RON 92, dầu diesel', en: 'E10 RON 95, E5 RON 92, diesel', zh: 'E10 RON 95、E5 RON 92、柴油' })} | VNEconomics`
         : activeType === 'defi'
           ? `${specTitle}: ${tx({ vi: 'TVL, stablecoin, DEX, lợi suất, phí gas', en: 'TVL, stablecoins, DEX, yields, gas', zh: 'TVL、稳定币、DEX、收益率、Gas' })} | VNEconomics`
         : activeType === 'interest_rate'
@@ -1037,6 +1108,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
               stock: { vi: 'Chứng khoán', en: 'Equities', zh: '股票' },
               interest_rate: { vi: 'Lãi suất & Vay', en: 'Bank Rates & Loan', zh: '利率与贷款' },
               macro: { vi: 'Vĩ mô & Hàng hóa', en: 'Macro & Oil', zh: '宏观与大宗商品' },
+              fuel: { vi: 'Xăng dầu', en: 'Fuel', zh: '油价' },
               defi: { vi: 'DeFi On-chain', en: 'On-chain DeFi', zh: '链上 DeFi' },
             };
             const tabLabel = lang === 'zh' ? shortLabels[item.type].zh : isEn ? shortLabels[item.type].en : shortLabels[item.type].vi;
@@ -1159,6 +1231,19 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
               usdVndFallback={bundle.forex.usdVnd}
               refreshing={commRefreshing}
               onRefresh={() => void loadCommodities(true)}
+            />
+          )}
+
+          {/* 7b. FUEL: Petrolimex prices, reviews, chart, cost calculator, tax what-if, FAQ */}
+          {activeType === 'fuel' && (
+            <FuelSection
+              lang={lang}
+              faq={fuelFaq}
+              fuel={fuel}
+              commodities={commodities}
+              usdVndFallback={bundle.forex.usdVnd}
+              refreshing={fuelRefreshing}
+              onRefresh={() => void refreshFuel()}
             />
           )}
 

@@ -81,7 +81,7 @@ export const RESERVED_VNE_ROUTES = [
   'ty-gia-ngoai-te',
   'lai-suat-ngan-hang',
   'lai-suat-vay-ngan-hang',
-  'gia-chung-khoan',
+  'gia-chung-khoan', 'gia-xang-dau',
   'learn-and-earn',
   'mo-phong',
   'luyen-tap',

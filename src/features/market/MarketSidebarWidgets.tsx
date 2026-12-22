@@ -10,6 +10,7 @@ import {
   ShieldAlert,
   TrendingUp,
 } from 'lucide-react';
+import { FuelSidebarCard } from './fuel/FuelSidebarCard.tsx';
 import type { MarketType } from '../../core/types/index.ts';
 import { localizeGoldProductName, type MarketBundle } from './marketFeedService.ts';
 import { getLanguage, tx } from '../../core/i18n/i18nService.ts';
@@ -183,6 +184,7 @@ export const MarketSidebarWidgets: React.FC<MarketSidebarWidgetsProps> = ({
     'w-full px-3 py-2 rounded-lg border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950 tabular-nums text-xs';
 
   // CTA Spec tailored per market subpage
+  const zh = getLanguage() === 'zh';
   const ctaSpec = useMemo(() => {
     switch (activeType) {
       case 'gold':
@@ -275,6 +277,19 @@ export const MarketSidebarWidgets: React.FC<MarketSidebarWidgetsProps> = ({
           secondaryVi: 'Sàn Tín chỉ Carbon',
           secondaryEn: 'Carbon Exchange',
         };
+      case 'fuel':
+        return {
+          titleVi: 'Thực hành giao dịch dầu Brent',
+          titleEn: zh ? '模拟交易布伦特原油' : 'Practise trading Brent crude',
+          descVi: 'Đặt lệnh dầu Brent, WTI và xăng RBOB theo giá thật bằng điểm VNE trên Sàn Hàng hóa mô phỏng.',
+          descEn: zh ? '在模拟商品交易所用 VNE 积分按实时价格交易布伦特、WTI 原油和 RBOB 汽油。' : 'Place Brent, WTI and RBOB petrol orders at live prices with VNE points on the simulated commodity exchange.',
+          primaryTo: '/mo-phong/san-hang-hoa/',
+          primaryVi: 'Mở Sàn Hàng hóa →',
+          primaryEn: zh ? '打开商品交易所 →' : 'Open Commodities →',
+          secondaryTo: '/thi-truong/vi-mo-hang-hoa/',
+          secondaryVi: 'Hàng hóa & Vĩ mô',
+          secondaryEn: zh ? '大宗商品与宏观' : 'Commodities & Macro',
+        };
       case 'defi':
         return {
           titleVi: 'Thực hành Staking & DAO On-chain (0đ)',
@@ -307,7 +322,7 @@ export const MarketSidebarWidgets: React.FC<MarketSidebarWidgetsProps> = ({
           secondaryEn: 'Quant Macro Lab',
         };
     }
-  }, [activeType]);
+  }, [activeType, zh]);
 
   return (
     <aside className="lg:col-span-4 lg:sticky lg:top-20 self-start space-y-5">
@@ -710,6 +725,9 @@ export const MarketSidebarWidgets: React.FC<MarketSidebarWidgetsProps> = ({
             </div>
           </>
         )}
+
+        {/* 7b. FUEL */}
+        {activeType === 'fuel' && <FuelSidebarCard lang={getLanguage()} />}
 
         {/* 8. DEFI */}
         {activeType === 'defi' && (
