@@ -233,11 +233,18 @@ export const SIM_MENU_GROUPS: SimMenuGroup[] = [
     slugs: ['blockchain', 'defi-lab', 'dao-drep'],
   },
   {
+    id: 'economy',
+    titleVi: 'Kinh tế & Tài chính',
+    titleEn: 'Economics & Finance',
+    titleZh: '经济与金融',
+    slugs: ['san-vi-mo'],
+  },
+  {
     id: 'academic',
     titleVi: 'Học thuật & Phân tích',
     titleEn: 'Research & Analytics',
     titleZh: '学术与分析',
-    slugs: ['san-vi-mo', 'ai-data-lab', 'marketing-sim', 'hoi-dong-khoa-hoc'],
+    slugs: ['ai-data-lab', 'marketing-sim', 'hoi-dong-khoa-hoc'],
   },
   {
     id: 'hub',
@@ -248,6 +255,9 @@ export const SIM_MENU_GROUPS: SimMenuGroup[] = [
   },
 ];
 
+/** Cột của mega menu trên máy tính: nhóm ngắn xếp chồng trong một cột để không cột nào quá dài. */
+const SIM_MENU_COLUMNS: string[][] = [['exchanges'], ['economy'], ['onchain', 'hub'], ['academic']];
+
 export function getSimMenuGroups(): Array<SimMenuGroup & { items: SimMenuEntry[] }> {
   return SIM_MENU_GROUPS.map((g) => ({
     ...g,
@@ -255,6 +265,11 @@ export function getSimMenuGroups(): Array<SimMenuGroup & { items: SimMenuEntry[]
       .map((slug) => SIM_MENU_ITEMS.find((m) => m.slug === slug))
       .filter((m): m is SimMenuEntry => Boolean(m)),
   }));
+}
+
+export function getSimMenuColumns() {
+  const groups = getSimMenuGroups();
+  return SIM_MENU_COLUMNS.map((ids) => groups.filter((g) => ids.includes(g.id)));
 }
 
 function safeRead<T>(key: string, fallback: T): T {
