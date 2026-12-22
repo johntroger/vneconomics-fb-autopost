@@ -35,8 +35,9 @@ import { useTranslation } from '../../core/i18n/index.ts';
 import { tx } from '../../core/i18n/i18nService.ts';
 import { useSEO } from '../../core/seo/useSEO.ts';
 import { callUserAI } from '../ai/userAIService.ts';
-import { getPointsState, placePaperTrade, POINTS_UPDATED_EVENT, updateLiveMarketPrices } from '../game/vneGameService.ts';
-import { computeLivePaperPrices, fetchMarketBundle, getCachedMarketBundle, subscribeBinanceRealtime, type MarketBundle } from '../market/marketFeedService.ts';
+import { getPointsState, placePaperTrade, POINTS_UPDATED_EVENT, recordLearningActivity } from '../game/vneGameService.ts';
+import { loadPaperPrices } from '../game/paperPrices.ts';
+import { fetchMarketBundle, getCachedMarketBundle, subscribeBinanceRealtime, type MarketBundle } from '../market/marketFeedService.ts';
 import { ASSET_KEYS, ASSET_META, DEFAULT_WEIGHTS, weightsToVec, type Weights } from './macro/macroData.ts';
 import { analyse, windowOptions } from './macro/macroAnalysis.ts';
 import { backtestPortfolio, portfolioReturns, portfolioStats, shockReturn, valueAtRisk } from './macro/macroModels.ts';
@@ -95,6 +96,7 @@ function useProgress() {
       const next = new Set(s);
       next.add(id);
       save(next);
+      recordLearningActivity('lab');
       return next;
     });
   }, []);
@@ -150,7 +152,7 @@ function useLiveBundle(): { bundle: MarketBundle; wsLive: boolean } {
   useEffect(() => {
     void fetchMarketBundle(false).then((next) => {
       setBundle(next);
-      updateLiveMarketPrices(computeLivePaperPrices(next));
+      void loadPaperPrices();
     });
     const unsub = subscribeBinanceRealtime(['BTCUSDT', 'PAXGUSDT'], (sym, price, pct24) => {
       setWsLive(true);
@@ -394,16 +396,16 @@ const ProfileCard: React.FC<{ ctx: Omit<LessonProps, 'done' | 'onPass' | 'onSumm
 
 /* ─────────────── Đặt lệnh giấy ─────────────── */
 
-const PaperTrades: React.FC<{ bundle: MarketBundle; notify: (ok: boolean, msg: string) => void }> = ({ bundle, notify }) => (
+const PaperTrades: React.FC<{ notify: (ok: boolean, msg: string) => void }> = ({ notify }) => (
   <section className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-4 space-y-2">
-    <h2 className="font-bold text-sm">{tx({ vi: 'Thử với tiền ảo: đặt lệnh giấy 10 triệu theo giá thật (+5 VNE)', en: 'Try with play money: a 10M paper trade at live prices (+5 VNE)', zh: '用虚拟资金试试：按实时价格下 1,000 万纸面单（+5 VNE）' })}</h2>
+    <h2 className="font-bold text-sm">{tx({ vi: 'Thử với tiền ảo: đặt lệnh giấy 10 triệu theo giá thật (+5 VNE cho lệnh đầu tiên trong ngày)', en: 'Try with play money: a 10M paper trade at live prices (+5 VNE for the first trade of the day)', zh: '用虚拟资金试试：按实时价格下 1,000 万纸面单（当日首单 +5 VNE）' })}</h2>
     <div className="flex flex-wrap gap-2">
       {ASSET_KEYS.filter((k) => ASSET_META[k].paper).map((k) => (
         <button
           key={k}
           type="button"
-          onClick={() => {
-            updateLiveMarketPrices(computeLivePaperPrices(bundle));
+          onClick={async () => {
+            await loadPaperPrices();
             const res = placePaperTrade(ASSET_META[k].paper as 'VNINDEX' | 'SJC' | 'BTC', 10_000_000);
             notify(res.ok, res.message);
           }}
@@ -705,7 +707,7 @@ export const MacroLabPage: React.FC = () => {
         </div>
       </section>
 
-      <PaperTrades bundle={bundle} notify={notify} />
+      <PaperTrades notify={notify} />
       <Faq />
       <Sources hist={hist} />
       {toast}

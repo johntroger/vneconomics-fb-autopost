@@ -172,6 +172,8 @@ export interface VnePointsState {
   tierLevel: 1 | 2 | 3 | 4;
   tierTitle: string;
   dailyStreak: number;
+  /** Tổng điểm đã tự kiếm, không giảm khi tiêu. */
+  lifetimeEarned: number;
 }
 
 export type SimAssetKind =

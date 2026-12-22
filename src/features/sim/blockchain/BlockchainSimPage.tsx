@@ -31,6 +31,7 @@ import {
 import { useTranslation } from '../../../core/i18n/index.ts';
 import { tx } from '../../../core/i18n/i18nService.ts';
 import { useSEO } from '../../../core/seo/useSEO.ts';
+import { recordLearningActivity } from '../../game/vneGameService.ts';
 import { DEFAULT_DIFFICULTY, MAX_DIFFICULTY, MIN_DIFFICULTY } from './blockchainSimService.ts';
 import { BLOCKCHAIN_FAQ, BLOCKCHAIN_LESSONS, LESSON_GROUPS, lessonBySlug, lessonIndex, type LessonId, type LessonMeta } from './blockchainContent.ts';
 import { useMiner } from './blockchainUi.tsx';
@@ -99,6 +100,7 @@ function useProgress() {
       const next = new Set(s);
       next.add(id);
       save(next);
+      recordLearningActivity('lab');
       return next;
     });
   }, []);

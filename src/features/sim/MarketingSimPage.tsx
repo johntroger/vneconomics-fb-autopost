@@ -37,7 +37,7 @@ import { useTranslation } from '../../core/i18n/index.ts';
 import { tx } from '../../core/i18n/i18nService.ts';
 import { useSEO } from '../../core/seo/useSEO.ts';
 import { callUserAI } from '../ai/userAIService.ts';
-import { getPointsState, POINTS_UPDATED_EVENT } from '../game/vneGameService.ts';
+import { getPointsState, POINTS_UPDATED_EVENT, recordLearningActivity } from '../game/vneGameService.ts';
 import { MK_DISCLAIMER, MK_FAQ, MK_MODULES, moduleBySlug, moduleIndex, type MkModuleId, type MkModuleMeta } from './marketing/mkContent.ts';
 import { ARM_NAMES, FEE_UPDATED, PLATFORM_PRESETS } from './marketing/mkData.ts';
 import { aggregateArm, twoPropTest, unitEconomics } from './marketing/mkModels.ts';
@@ -95,6 +95,7 @@ function useProgress() {
       const next = new Set(s);
       next.add(id);
       save(next);
+      recordLearningActivity('lab');
       return next;
     });
   }, []);
