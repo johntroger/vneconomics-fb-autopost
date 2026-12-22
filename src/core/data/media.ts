@@ -29,6 +29,23 @@ export function resolveCoverOrLogo(coverImage?: string | null): {
 export function handleCoverImageError(e: { currentTarget: HTMLImageElement }) {
   if (e.currentTarget.dataset.fallbackApplied === '1') return;
   e.currentTarget.dataset.fallbackApplied = '1';
+  e.currentTarget.removeAttribute('srcset'); // còn srcset thì trình duyệt bỏ qua src
   e.currentTarget.src = VNECONOMICS_LOGO_FALLBACK;
   e.currentTarget.className = 'w-full h-full object-contain p-5';
+}
+
+const COVER_WIDTHS = [400, 800, 1200];
+
+/**
+ * Thuộc tính ảnh nhiều kích cỡ cho thẻ <img>, trình duyệt tự chọn bản vừa với `sizes`.
+ * Ảnh ngoài kho của trang (Wikimedia, YouTube...) và ảnh nhỏ sẵn của WordPress giữ nguyên.
+ * `priority` dành cho đúng một ảnh lớn đầu trang.
+ */
+export function coverImageProps(src: string | undefined, sizes: string, priority = false) {
+  const loading = priority ? ({ fetchpriority: 'high' } as object) : ({ loading: 'lazy' } as const);
+  const m = src?.match(/^(https:\/\/vneconomics\.com)?(\/(?:wp-content\/uploads|book-covers)\/.+\.(?:webp|jpe?g|png))$/i);
+  if (!src || !m || /-\d+x\d+\.\w+$/.test(m[2])) return { src, ...loading };
+  const path = m[2].replace(/ /g, '%20').replace(/,/g, '%2C');
+  const srcSet = COVER_WIDTHS.map((w) => `${m[1] ?? ''}/img/w${w}${path} ${w}w`).join(', ');
+  return { sizes, srcSet, src, ...loading };
 }

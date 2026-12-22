@@ -20,7 +20,7 @@ import {
   X,
 } from 'lucide-react';
 import type { CatalogProduct } from '../../core/data/catalogTypes.ts';
-import { handleCoverImageError, resolveCoverOrLogo, resolveMediaUrl } from '../../core/data/media.ts';
+import { coverImageProps, handleCoverImageError, resolveCoverOrLogo, resolveMediaUrl } from '../../core/data/media.ts';
 import { getProductBySlug, getProducts } from '../../core/data/products.ts';
 import { useTranslation } from '../../core/i18n/index.ts';
 import { sanitizeHtmlContent } from '../../core/utils/sanitize.ts';
@@ -322,7 +322,7 @@ export const LibraryPage: React.FC = () => {
           <div className="lg:col-span-4 space-y-4">
             <div className="aspect-[3/4] rounded-xl border border-paper-300 dark:border-ink-800 bg-paper-100 dark:bg-ink-950 overflow-hidden flex items-center justify-center p-4">
               <img
-                src={coverSrc}
+                {...coverImageProps(coverSrc, '(min-width: 1024px) 380px, 90vw', true)}
                 alt={activeProduct.title}
                 onError={handleCoverImageError}
                 className={isFallbackLogo ? 'w-full h-full object-contain p-6' : 'w-full h-full object-contain'}
@@ -615,9 +615,8 @@ export const LibraryPage: React.FC = () => {
                   >
                     <div className="aspect-[3/4] bg-paper-100 dark:bg-ink-950 p-2 flex items-center justify-center">
                       <img
-                        src={relatedSrc}
+                        {...coverImageProps(relatedSrc, '(min-width: 640px) 220px, 46vw')}
                         alt={item.title}
-                        loading="lazy"
                         onError={handleCoverImageError}
                         className={relatedFallback ? 'w-full h-full object-contain p-4' : 'w-full h-full object-contain'}
                       />
@@ -854,9 +853,8 @@ export const LibraryPage: React.FC = () => {
                     {/* Book Cover Aspect 3:4 + Badges */}
                     <div className="relative aspect-[3/4] bg-paper-100 dark:bg-ink-950 p-3 flex items-center justify-center overflow-hidden">
                       <img
-                        src={coverSrc}
+                        {...coverImageProps(coverSrc, '(min-width: 1024px) 260px, (min-width: 640px) 46vw, 92vw')}
                         alt={item.title}
-                        loading="lazy"
                         onError={handleCoverImageError}
                         className={
                           isFallbackLogo

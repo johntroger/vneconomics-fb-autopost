@@ -4,7 +4,7 @@ import { ArrowRight, Award, Bot, Gift, LineChart, Search, Unlock } from 'lucide-
 import { tx, getLanguage } from '../../../core/i18n/i18nService.ts';
 import { ensureChineseCatalogLoaded, ensureEnglishCatalogLoaded } from '../../../core/data/catalogLoader.ts';
 import { getCourses } from '../../../core/data/courses.ts';
-import { handleCoverImageError, resolveMediaUrl } from '../../../core/data/media.ts';
+import { coverImageProps, handleCoverImageError, resolveMediaUrl } from '../../../core/data/media.ts';
 import { getProducts } from '../../../core/data/products.ts';
 import { resolveUnlockedResource } from '../../account/profileHelpers.ts';
 import type { Tri } from '../hubContent.ts';
@@ -83,7 +83,7 @@ export const RewardsSection: React.FC<SectionProps> = ({ hub }) => {
           {list.slice(0, limit).map((i) => (
             <Link key={i.key} to={i.to} className={`${CARD} !p-3 flex gap-3 hover:border-[#146EBE] transition-colors`}>
               <span className="w-14 h-20 shrink-0 rounded-lg overflow-hidden bg-paper-200 dark:bg-ink-800">
-                {i.cover && <img src={i.cover} alt="" loading="lazy" onError={handleCoverImageError} className="w-full h-full object-cover" />}
+                {i.cover && <img {...coverImageProps(i.cover, '56px')} alt="" onError={handleCoverImageError} className="w-full h-full object-cover" />}
               </span>
               <span className="min-w-0 flex flex-col gap-1">
                 <span className="text-sm font-bold line-clamp-2">{i.title}</span>

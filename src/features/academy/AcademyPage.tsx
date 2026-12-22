@@ -26,7 +26,7 @@ import {
 } from 'lucide-react';
 import type { CatalogCourse, CourseAttachment, CourseLessonItem } from '../../core/data/catalogTypes.ts';
 import { getCourses } from '../../core/data/courses.ts';
-import { handleCoverImageError, resolveCoverOrLogo, resolveMediaUrl } from '../../core/data/media.ts';
+import { coverImageProps, handleCoverImageError, resolveCoverOrLogo, resolveMediaUrl } from '../../core/data/media.ts';
 import { useTranslation } from '../../core/i18n/index.ts';
 import { sanitizeHtmlContent } from '../../core/utils/sanitize.ts';
 import { useSEO } from '../../core/seo/useSEO.ts';
@@ -1095,9 +1095,8 @@ export const AcademyPage: React.FC = () => {
                   <div>
                     <div className="relative aspect-video bg-paper-100 dark:bg-ink-950 overflow-hidden flex items-center justify-center p-2">
                       <img
-                        src={coverSrc}
+                        {...coverImageProps(coverSrc, '(min-width: 1024px) 380px, (min-width: 640px) 46vw, 92vw')}
                         alt={c.title}
-                        loading="lazy"
                         onError={handleCoverImageError}
                         className={
                           isFallbackLogo

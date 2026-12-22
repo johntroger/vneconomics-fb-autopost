@@ -60,3 +60,16 @@ test('img.php thu nhỏ đúng tỷ lệ và không phóng to ảnh nhỏ', () =
     echo json_encode([$s[0], $s[1], $s['mime'], strlen($o) < filesize($f) / 4, vneImgResize($f, 1600)]); unlink($f);`);
   assert.deepEqual(r, [400, 225, 'image/webp', true, null]);
 });
+
+test('coverImageProps: chỉ ảnh trong kho của trang có srcset, một ảnh đầu trang được ưu tiên', async () => {
+  const js = execFileSync('npx', ['esbuild', 'src/core/data/media.ts', '--format=esm'], { cwd: ROOT, encoding: 'utf8' });
+  const { coverImageProps } = await import(`data:text/javascript,${encodeURIComponent(js)}`);
+  const a = coverImageProps('/wp-content/uploads/2026/11/a b,c.webp', '100vw', true);
+  assert.equal(a.srcSet.split(', ')[0], '/img/w400/wp-content/uploads/2026/11/a%20b%2Cc.webp 400w');
+  assert.equal(a.fetchpriority, 'high');
+  assert.equal(a.loading, undefined);
+  for (const same of ['https://i.ytimg.com/vi/x/hqdefault.jpg', '/logo-vneconomics.png', '/wp-content/uploads/a-300x169.jpg']) {
+    const p = coverImageProps(same, '100vw');
+    assert.deepEqual(p, { src: same, loading: 'lazy' });
+  }
+});

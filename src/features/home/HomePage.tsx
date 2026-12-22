@@ -20,7 +20,7 @@ import {
 import { getLocalizedPillar, TOPIC_PILLARS } from '../../core/config/pillars.ts';
 import { getCatalogStats } from '../../core/data/catalogStats.ts';
 import { getCourses } from '../../core/data/courses.ts';
-import { handleCoverImageError, resolveCoverOrLogo, resolveMediaUrl } from '../../core/data/media.ts';
+import { coverImageProps, handleCoverImageError, resolveCoverOrLogo, resolveMediaUrl } from '../../core/data/media.ts';
 import { getPosts } from '../../core/data/posts.ts';
 import { getProducts } from '../../core/data/products.ts';
 import { useTranslation } from '../../core/i18n/index.ts';
@@ -801,7 +801,7 @@ export const HomePage: React.FC = () => {
                 {leadCoverImg && (
                   <div className="relative aspect-[16/9] bg-paper-200 dark:bg-ink-800 overflow-hidden">
                     <img
-                      src={leadCoverImg}
+                      {...coverImageProps(leadCoverImg, '(min-width: 1024px) 560px, 94vw', true)}
                       alt={leadCoverPost.title}
                       className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500"
                     />
@@ -1387,9 +1387,8 @@ export const HomePage: React.FC = () => {
                 {resolveMediaUrl(spotlightArticle.featured_image) && (
                   <div className="aspect-[16/10] rounded-2xl bg-paper-200 dark:bg-ink-800 overflow-hidden border border-paper-300 dark:border-ink-800">
                     <img
-                      src={resolveMediaUrl(spotlightArticle.featured_image)}
+                      {...coverImageProps(resolveMediaUrl(spotlightArticle.featured_image), '(min-width: 1024px) 560px, 94vw')}
                       alt={spotlightArticle.title}
-                      loading="lazy"
                       className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
                     />
                   </div>
@@ -1432,9 +1431,8 @@ export const HomePage: React.FC = () => {
                   {thumb && (
                     <div className="row-span-3 aspect-square sm:aspect-[16/9] rounded-xl bg-paper-200 dark:bg-ink-800 overflow-hidden border border-paper-200 dark:border-ink-800">
                       <img
-                        src={thumb}
+                        {...coverImageProps(thumb, '(min-width: 640px) 380px, 96px')}
                         alt={post.title}
-                        loading="lazy"
                         className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
                       />
                     </div>
@@ -1535,9 +1533,8 @@ export const HomePage: React.FC = () => {
                   >
                     <div className="h-32 sm:h-40 bg-paper-200 dark:bg-ink-800 overflow-hidden flex items-center justify-center">
                       <img
-                        src={coverSrc}
+                        {...coverImageProps(coverSrc, '(min-width: 640px) 300px, 74vw')}
                         alt={course.title}
-                        loading="lazy"
                         onError={handleCoverImageError}
                         className={
                           isFallbackLogo
@@ -1615,9 +1612,8 @@ export const HomePage: React.FC = () => {
                   >
                     <div className="h-40 sm:h-52 bg-paper-100 dark:bg-ink-950/70 p-4 flex items-center justify-center border-b border-paper-200 dark:border-ink-800">
                       <img
-                        src={coverSrc}
+                        {...coverImageProps(coverSrc, '(min-width: 640px) 260px, 50vw')}
                         alt={book.title}
-                        loading="lazy"
                         onError={handleCoverImageError}
                         className="max-h-full max-w-full object-contain rounded shadow-sm group-hover:scale-[1.03] transition-transform duration-300"
                       />
