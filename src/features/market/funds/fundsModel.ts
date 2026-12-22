@@ -290,6 +290,13 @@ export function rateTypeLabel(s: string, lang: FundsLang): string {
   if (k.includes('ket hop')) return ['Fixed then floating', '先固定后浮动'][i];
   return plainLatin(s);
 }
+/** Short issuer name for the auction table. */
+export function auctionIssuer(s: string, lang: FundsLang): string {
+  if (/kho bạc/i.test(s)) return { vi: 'Kho bạc', en: 'State Treasury', zh: '国库' }[lang];
+  if (/chính sách xã hội/i.test(s)) return { vi: 'NH Chính sách Xã hội', en: 'Social Policy Bank', zh: '社会政策银行' }[lang];
+  if (/phát triển/i.test(s)) return { vi: 'NH Phát triển', en: 'Development Bank', zh: '开发银行' }[lang];
+  return issuerLabel(s, lang);
+}
 export function issuerLabel(s: string, lang: FundsLang): string {
   return lang === 'vi' ? s : plainLatin(s);
 }

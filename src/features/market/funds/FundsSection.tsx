@@ -48,6 +48,7 @@ import {
   growthTone,
   industryLabel,
   investCalc,
+  auctionIssuer,
   issuerLabel,
   liquidity,
   mainCorpRates,
@@ -845,6 +846,7 @@ export const FundsSection: React.FC<Props> = ({ lang, faq, funds, etf, curve, bo
           {auctions.length > 0 && (
             <div className="space-y-2 border-t border-paper-200 dark:border-ink-800 pt-4">
               <h3 className="text-sm font-bold text-ink-900 dark:text-paper-100">{tx({ vi: 'Đấu thầu gần nhất', en: 'Latest auctions', zh: '最近拍卖' })}</h3>
+              <p className="text-[11px] text-ink-500 dark:text-ink-400">{tx({ vi: 'Gồm trái phiếu Kho bạc và trái phiếu ngân hàng chính sách được Chính phủ bảo lãnh.', en: 'Includes State Treasury bonds and policy bank bonds guaranteed by the Government.', zh: '包括国库债券和由政府担保的政策性银行债券。' })}</p>
               <div className="overflow-x-auto">
                 <table className="w-full text-xs tabular-nums text-right">
                   <thead>
@@ -862,7 +864,7 @@ export const FundsSection: React.FC<Props> = ({ lang, faq, funds, etf, curve, bo
                         <td className="py-1.5 px-1.5 sm:px-2 text-left whitespace-nowrap">{formatDay(a.date, lang, false)}</td>
                         <td className="py-1.5 px-1.5 sm:px-2 text-left font-semibold">
                           {a.years ? monthsLabel(a.years * 12, lang) : '—'}
-                          <span className="block text-[10px] font-normal text-ink-500">{a.code}</span>
+                          <span className="block text-[10px] font-normal text-ink-500 dark:text-ink-400">{auctionIssuer(a.issuer, lang)} · {a.code}</span>
                         </td>
                         <td className="py-1.5 px-1.5 sm:px-2">{formatBn(a.offered, lang)}</td>
                         <td className="py-1.5 px-1.5 sm:px-2">{a.won > 0 ? formatBn(a.won, lang) : tx({ vi: 'Không bán được', en: 'Unsold', zh: '流标' })}</td>
