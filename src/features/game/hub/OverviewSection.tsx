@@ -77,7 +77,7 @@ export const OverviewSection: React.FC<SectionProps> = ({ hub }) => {
           icon={<FlaskConical className="w-5 h-5 text-[#146EBE]" />}
           right={<span className="text-sm text-ink-600 dark:text-ink-400 tabular-nums">{done}/{TOTAL_LESSONS} {tx({ vi: 'bài đã xong', en: 'lessons done', zh: '课已完成' })}</span>}
         >
-          {tx({ vi: '7 phòng thí nghiệm', en: '7 labs', zh: '7 个实验室' })}
+          {tx({ vi: '9 phòng thí nghiệm', en: '9 labs', zh: '9 个实验室' })}
         </Heading>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {LABS.map((l) => {

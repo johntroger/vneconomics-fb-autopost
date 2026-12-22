@@ -21,9 +21,11 @@ const StockExchangePage = lazy(() => import('./features/sim/StockExchangePage.ts
 const CommodityExchangePage = lazy(() => import('./features/sim/CommodityExchangePage.tsx').then((m) => ({ default: m.CommodityExchangePage })));
 const ForexExchangePage = lazy(() => import('./features/sim/ForexExchangePage.tsx').then((m) => ({ default: m.ForexExchangePage })));
 const CarbonExchangePage = lazy(() => import('./features/sim/CarbonExchangePage.tsx').then((m) => ({ default: m.CarbonExchangePage })));
+const MonetaryPolicyPage = lazy(() => import('./features/sim/MonetaryPolicyPage.tsx').then((m) => ({ default: m.MonetaryPolicyPage })));
 const MacroLabPage = lazy(() => import('./features/sim/MacroLabPage.tsx').then((m) => ({ default: m.MacroLabPage })));
 const DefiLabPage = lazy(() => import('./features/sim/DefiLabPage.tsx').then((m) => ({ default: m.DefiLabPage })));
 const DaoLabPage = lazy(() => import('./features/sim/DaoLabPage.tsx').then((m) => ({ default: m.DaoLabPage })));
+const PlatformLabPage = lazy(() => import('./features/sim/PlatformLabPage.tsx').then((m) => ({ default: m.PlatformLabPage })));
 const MarketingSimPage = lazy(() => import('./features/sim/MarketingSimPage.tsx').then((m) => ({ default: m.MarketingSimPage })));
 const PersonalFinancePage = lazy(() => import('./features/sim/PersonalFinancePage.tsx').then((m) => ({ default: m.PersonalFinancePage })));
 const AIDataLabPage = lazy(() => import('./features/sim/AIDataLabPage.tsx').then((m) => ({ default: m.AIDataLabPage })));
@@ -183,8 +185,10 @@ export default function App() {
             <Route path="/mo-phong/san-ngoai-hoi/*" element={<ForexExchangePage />} />
             <Route path="/mo-phong/san-tin-chi-carbon/*" element={<CarbonExchangePage />} />
             <Route path="/mo-phong/san-vi-mo/*" element={<MacroLabPage />} />
+            <Route path="/mo-phong/chinh-sach-tien-te/*" element={<MonetaryPolicyPage />} />
             <Route path="/mo-phong/defi-lab/*" element={<DefiLabPage />} />
             <Route path="/mo-phong/dao-drep/*" element={<DaoLabPage />} />
+            <Route path="/mo-phong/kinh-te-nen-tang/*" element={<PlatformLabPage />} />
             <Route path="/mo-phong/marketing-sim/*" element={<MarketingSimPage />} />
             <Route path="/mo-phong/tai-chinh-ca-nhan/*" element={<PersonalFinancePage />} />
             <Route path="/mo-phong/ai-data-lab/*" element={<AIDataLabPage />} />

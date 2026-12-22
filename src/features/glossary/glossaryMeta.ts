@@ -37,7 +37,7 @@ export const DOMAINS: readonly DomainMeta[] = [
     id: 'kinh-te-so', color: '#146EBE', pillar: 'kinh-te-so',
     name: ['Kinh tế số', 'Digital economy', '数字经济'],
     desc: ['Nền tảng, thương mại điện tử, fintech, thanh toán số và kinh tế xanh.', 'Platforms, e-commerce, fintech, digital payments and the green economy.', '平台、电商、金融科技、数字支付与绿色经济。'],
-    links: [['/kinh-te-so/', ['Bài viết Kinh tế số', 'Digital economy articles', '数字经济文章']], ['/mo-phong/san-tin-chi-carbon/', ['Sàn tín chỉ carbon', 'Carbon credit exchange', '碳信用交易所']]],
+    links: [['/kinh-te-so/', ['Bài viết Kinh tế số', 'Digital economy articles', '数字经济文章']], ['/mo-phong/kinh-te-nen-tang/', ['Phòng thí nghiệm Kinh tế nền tảng', 'Platform economics lab', '平台经济实验室']], ['/mo-phong/san-tin-chi-carbon/', ['Sàn tín chỉ carbon', 'Carbon credit exchange', '碳信用交易所']]],
   },
   {
     id: 'blockchain', color: '#0E7490', pillar: 'blockchain-tai-san-so',
