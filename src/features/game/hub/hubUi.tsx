@@ -91,7 +91,8 @@ let catalogCache: LessonCatalog | null = null;
 
 async function loadCatalog(): Promise<LessonCatalog> {
   if (catalogCache) return catalogCache;
-  const [finance, blockchain, defi, dao, macro, monetary, ai, marketing, platform] = await Promise.all([
+  const [startup, finance, blockchain, defi, dao, macro, monetary, ai, marketing, platform] = await Promise.all([
+    import('../../sim/startup/suContent.ts').then((m) => m.SU_MODULES),
     import('../../sim/finance/pfContent.ts').then((m) => m.PF_MODULES),
     import('../../sim/blockchain/blockchainContent.ts').then((m) => m.BLOCKCHAIN_LESSONS),
     import('../../sim/defi/defiLabContent.ts').then((m) => m.DEFI_MODULES),
@@ -102,7 +103,7 @@ async function loadCatalog(): Promise<LessonCatalog> {
     import('../../sim/marketing/mkContent.ts').then((m) => m.MK_MODULES),
     import('../../sim/platform/pfContent.ts').then((m) => m.PF_MODULES),
   ]);
-  catalogCache = { finance, blockchain, defi, dao, macro, monetary, ai, marketing, platform };
+  catalogCache = { startup, finance, blockchain, defi, dao, macro, monetary, ai, marketing, platform };
   return catalogCache;
 }
 

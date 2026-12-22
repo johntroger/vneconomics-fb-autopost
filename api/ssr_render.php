@@ -1183,6 +1183,64 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             $schemas[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faqEntities];
         }
     }
+    // 4d5. Phòng Thí nghiệm Khởi nghiệp & Gọi vốn (/mo-phong/khoi-nghiep-goi-von/ và từng bài).
+    // Nội dung sinh từ src/features/sim/startup/suContent.ts bằng `npm run sync:startup-ssr`.
+    elseif (count($segments) >= 2 && $segments[0] === 'mo-phong' && $segments[1] === 'khoi-nghiep-goi-von') {
+        $su = require __DIR__ . '/core/startup_lab_ssr.php';
+        $li = $isZh ? 2 : ($isEn ? 1 : 0);
+        $L = static fn(string $vi, string $en, string $zh): string => [$vi, $en, $zh][$li];
+        $escS = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
+        $suBase = $baseUrl . $localePrefix . $su['base'];
+        $suName = $su['name'][$li];
+        $suSlug = $segments[2] ?? '';
+        $listHtml = '<ol>';
+        foreach ($su['modules'] as $slug => $m) {
+            $listHtml .= '<li><a href="' . $escS($suBase . $slug . '/') . '">' . $escS($m['title'][$li]) . '</a>: ' . $escS($m['summary'][$li]) . '</li>';
+        }
+        $listHtml .= '</ol>';
+        $note = '<p>' . $escS($su['disclaimer'][$li]) . '</p>';
+        if ($suSlug !== '' && isset($su['modules'][$suSlug])) {
+            $m = $su['modules'][$suSlug];
+            $idx = array_search($suSlug, array_keys($su['modules']), true) + 1;
+            $title = $m['title'][$li] . ' | ' . $L('bài ' . $idx, 'lesson ' . $idx, '第 ' . $idx . ' 课') . ' ' . $suName . ' | VNEconomics';
+            $desc = $m['summary'][$li];
+            $bodyHtml = '<section><h1>' . $escS($m['title'][$li]) . '</h1><p>' . $escS($desc) . '</p><h2>' . $escS($L('Các bài trong phòng thí nghiệm', 'Lessons in this lab', '实验室课程')) . '</h2>' . $listHtml . $note
+                . '<p><a href="' . $escS($suBase) . '">← ' . $escS($suName) . '</a></p></section>';
+            $schemas[] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'LearningResource',
+                'name' => $m['title'][$li],
+                'description' => $desc,
+                'url' => $suBase . $suSlug . '/',
+                'learningResourceType' => 'Interactive simulation',
+                'educationalLevel' => 'Intermediate',
+                'timeRequired' => 'PT' . $m['minutes'] . 'M',
+                'isAccessibleForFree' => true,
+                'isPartOf' => ['@type' => 'Course', 'name' => $suName, 'url' => $suBase],
+            ];
+        } else {
+            $title = $su['title'][$li];
+            $desc = $su['desc'][$li];
+            $faqHtml = '';
+            $faqEntities = [];
+            foreach ($su['faq'] as $f) {
+                $faqHtml .= '<h3>' . $escS($f['q'][$li]) . '</h3><p>' . $escS($f['a'][$li]) . '</p>';
+                $faqEntities[] = ['@type' => 'Question', 'name' => $f['q'][$li], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f['a'][$li]]];
+            }
+            $bodyHtml = '<section><h1>' . $escS($suName) . '</h1><p>' . $escS($desc) . '</p><h2>' . $escS($L('Lộ trình 8 bài', 'The 8-lesson path', '8 课学习路线')) . '</h2>' . $listHtml
+                . '<h2>' . $escS($L('Câu hỏi thường gặp', 'Frequently asked questions', '常见问题')) . '</h2>' . $faqHtml . $note . '</section>';
+            $schemas[] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'Course',
+                'name' => $suName,
+                'description' => $desc,
+                'url' => $suBase,
+                'isAccessibleForFree' => true,
+                'provider' => ['@type' => 'Organization', 'name' => 'VNEconomics', 'url' => $baseUrl . '/'],
+            ];
+            $schemas[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faqEntities];
+        }
+    }
     // 4d4. Phòng Thí nghiệm Tài chính cá nhân (/mo-phong/tai-chinh-ca-nhan/ và từng bài).
     // Nội dung sinh từ src/features/sim/finance/pfContent.ts bằng `npm run sync:finance-ssr`.
     elseif (count($segments) >= 2 && $segments[0] === 'mo-phong' && $segments[1] === 'tai-chinh-ca-nhan') {
@@ -1475,7 +1533,7 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
         $escH = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
         $hubSections = [
             'nhiem-vu' => ['Nhiệm vụ hôm nay và chuỗi học', 'Today\'s quests and your streak', '今日任务与学习连胜', 'Năm nhiệm vụ nhỏ mỗi ngày, mục tiêu tuần tự chọn, chuỗi học có thẻ giữ chuỗi và lịch 12 tuần cho thấy bạn học đều đến đâu.', 'Five small quests a day, a weekly goal you choose, a streak with freeze cards and a 12-week calendar of how steadily you study.', '每天五个小任务、自选的每周目标、带保护卡的学习连胜，以及展示学习规律性的 12 周日历。'],
-            'lo-trinh' => ['Lộ trình học theo mục tiêu', 'Learning paths by goal', '按目标选择学习路线', 'Sáu lộ trình ghép từ 69 bài thực hành của 9 phòng thí nghiệm: tài chính cá nhân, đầu tư hiểu rủi ro, blockchain đến DeFi, marketing dựa trên dữ liệu, AI ứng dụng, quản trị DAO. Tiến độ tự cập nhật.', 'Six paths built from the 69 hands-on lessons of 9 labs: personal finance, risk-aware investing, blockchain to DeFi, data-driven marketing, applied AI and DAO governance. Progress updates by itself.', '由 9 个实验室的 69 节实践课组成的六条路线：个人理财、理解风险的投资、从区块链到 DeFi、数据驱动营销、应用 AI、DAO 治理。进度自动更新。'],
+            'lo-trinh' => ['Lộ trình học theo mục tiêu', 'Learning paths by goal', '按目标选择学习路线', 'Bảy lộ trình ghép từ 77 bài thực hành của 10 phòng thí nghiệm: tài chính cá nhân, khởi nghiệp và gọi vốn, đầu tư hiểu rủi ro, blockchain đến DeFi, marketing dựa trên dữ liệu, AI ứng dụng, quản trị DAO. Tiến độ tự cập nhật.', 'Seven paths built from the 77 hands-on lessons of 10 labs: personal finance, startups and fundraising, risk-aware investing, blockchain to DeFi, data-driven marketing, applied AI and DAO governance. Progress updates by itself.', '由 10 个实验室的 77 节实践课组成的七条路线：个人理财、创业与融资、理解风险的投资、从区块链到 DeFi、数据驱动营销、应用 AI、DAO 治理。进度自动更新。'],
             'van-hanh-tai-san' => ['Vận hành tài sản số: hao mòn, bảo trì, hoàn vốn', 'Run digital assets: wear, upkeep, payback', '数字资产运营：损耗、维护与回本', 'Dùng VNE Points triển khai node, cụm GPU, gian hàng tri thức hay trái phiếu xanh. Tài sản sinh điểm theo thời gian và hao mòn dần, nên phải tính khi nào bảo trì và bao lâu hoàn vốn.', 'Spend VNE Points on nodes, GPU clusters, a knowledge store or green bonds. Assets earn over time and wear down, so you work out when to maintain them and how long they take to pay back.', '用 VNE 积分部署节点、GPU 集群、知识商店或绿色债券。资产随时间产生积分并逐渐损耗，需要计算何时维护、多久回本。'],
             'danh-muc-gia-lap' => ['Danh mục đầu tư giả lập 100 triệu đồng', 'A 100-million-dong paper portfolio', '一亿越南盾模拟投资组合', 'Mua bán vàng SJC, quỹ ETF VN30, Bitcoin và Cardano bằng tiền ảo theo giá thị trường thật, có phí và chênh lệch mua bán. So kết quả với gửi tiết kiệm và xem danh mục có dồn quá nhiều vào một chỗ không.', 'Trade SJC gold, the VN30 ETF, Bitcoin and Cardano with virtual cash at real market prices, including fees and the buy–sell spread. Compare with a bank deposit and check how concentrated you are.', '用虚拟资金按真实市场价格买卖 SJC 黄金、VN30 ETF、比特币与 Cardano，计入手续费与买卖价差。与银行存款对比，并检查组合是否过度集中。'],
             'doi-thuong' => ['Đổi VNE Points lấy sách, khóa học, AI Skills', 'Redeem VNE Points for books, courses and AI Skills', '用 VNE 积分兑换图书、课程与 AI Skills', 'Tìm sách và khóa học đang đủ điểm mở khóa, xem những gì đã mở và các quyền lợi khác của điểm VNE. Điểm không quy đổi ra tiền.', 'Find books and courses you can unlock right now, see what you already own and what else points are good for. Points cannot be exchanged for money.', '查找当前积分可解锁的图书与课程，查看已解锁内容以及积分的其他用途。积分不能兑换现金。'],
@@ -1483,6 +1541,7 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
         ];
         $hubPaths = [
             ['Làm chủ tiền của mình', 'Take charge of your money', '掌控自己的钱', 'Biết lương thực nhận, giữ quỹ dự phòng, bóc lãi thật của trả góp và tính trước khoản vay nhà, lương hưu.', 'Know your take-home pay, keep a reserve, uncover the real cost of credit and plan ahead for a home loan and a pension.', '了解到手工资、留足应急基金、看清分期的真实利率，并提前规划房贷与养老金。'],
+            ['Nhà sáng lập startup', 'The startup founder', '初创公司创始人', 'Quản được dòng tiền, định giá có cơ sở, hiểu mình còn bao nhiêu sau mỗi vòng gọi vốn và biết lãi lỗ trên từng khách.', 'Manage cash, defend a valuation, know what you keep after each round and see the profit on each customer.', '管好现金流、有依据地估值、清楚每轮融资后还剩多少，并看懂单客盈亏。'],
             ['Nhà đầu tư hiểu rủi ro', 'The risk-aware investor', '理解风险的投资者', 'Biết đo rủi ro, chia vốn và thử sức chịu đựng của danh mục trước khi bỏ tiền thật.', 'Measure risk, split capital and stress-test a portfolio before using real money.', '在投入真实资金前学会衡量风险、分配资金并对组合做压力测试。'],
             ['Từ blockchain đến DeFi', 'From blockchain to DeFi', '从区块链到 DeFi', 'Hiểu khối, chữ ký, đồng thuận rồi mới bước vào AMM, cho vay và thanh lý.', 'Understand blocks, signatures and consensus first, then AMMs, lending and liquidation.', '先理解区块、签名与共识，再进入 AMM、借贷与清算。'],
             ['Marketing dựa trên dữ liệu', 'Data-driven marketing', '数据驱动的营销', 'Từ lãi lỗ một đơn hàng tới thử nghiệm A/B, chia ngân sách và giá trị vòng đời khách.', 'From the profit on one order to A/B tests, budget allocation and customer lifetime value.', '从单笔订单盈亏到 A/B 测试、预算分配与客户终身价值。'],
@@ -1494,6 +1553,7 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             '/mo-phong/defi-lab/' => ['Phòng Thí nghiệm DeFi', 'DeFi Lab', 'DeFi 实验室', 6],
             '/mo-phong/dao-drep/' => ['DAO & DRep', 'DAO & DRep Lab', 'DAO 与 DRep 实验室', 7],
             '/mo-phong/tai-chinh-ca-nhan/' => ['Tài chính cá nhân', 'Personal Finance Lab', '个人理财实验室', 8],
+            '/mo-phong/khoi-nghiep-goi-von/' => ['Khởi nghiệp & Gọi vốn', 'Startup & Fundraising Lab', '创业与融资实验室', 8],
             '/mo-phong/san-vi-mo/' => ['Danh mục Vĩ mô', 'Macro Portfolio Lab', '宏观组合实验室', 7],
             '/mo-phong/chinh-sach-tien-te/' => ['Chính sách Tiền tệ', 'Monetary Policy Lab', '货币政策实验室', 7],
             '/mo-phong/ai-data-lab/' => ['AI & Dữ liệu', 'AI & Data Lab', 'AI 与数据实验室', 7],
@@ -1539,9 +1599,9 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
         } else {
             $title = $L('Learn & Earn: học kinh tế số bằng thực hành, tích VNE Points | VNEconomics', 'Learn & Earn: learn the digital economy by doing, collect VNE Points | VNEconomics', '边学边赚：动手学习数字经济，积累 VNE 积分 | VNEconomics');
             $desc = $L(
-                'Trung tâm học thực hành miễn phí: 69 bài ở 9 phòng thí nghiệm, 6 lộ trình, nhiệm vụ mỗi ngày, danh mục đầu tư giả lập theo giá thật và VNE Points để mở khóa sách, khóa học, AI Skills.',
-                'A free hands-on learning hub: 69 lessons in 9 labs, 6 paths, daily quests, a paper portfolio at real prices and VNE Points that unlock books, courses and AI Skills.',
-                '免费的动手学习中心：9 个实验室 69 课、6 条路线、每日任务、按真实价格的模拟组合，以及可解锁图书、课程与 AI Skills 的 VNE 积分。'
+                'Trung tâm học thực hành miễn phí: 77 bài ở 10 phòng thí nghiệm, 7 lộ trình, nhiệm vụ mỗi ngày, danh mục đầu tư giả lập theo giá thật và VNE Points để mở khóa sách, khóa học, AI Skills.',
+                'A free hands-on learning hub: 77 lessons in 10 labs, 7 paths, daily quests, a paper portfolio at real prices and VNE Points that unlock books, courses and AI Skills.',
+                '免费的动手学习中心：10 个实验室 77 课、7 条路线、每日任务、按真实价格的模拟组合，以及可解锁图书、课程与 AI Skills 的 VNE 积分。'
             );
             $faqHtml = '';
             $faqEntities = [];
