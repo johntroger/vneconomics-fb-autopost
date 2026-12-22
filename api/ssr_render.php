@@ -1299,6 +1299,64 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             $schemas[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faqEntities];
         }
     }
+    // 4d5. Phòng Vận hành Thương mại điện tử (/mo-phong/van-hanh-thuong-mai-dien-tu/ và từng bài).
+    // Nội dung sinh từ src/features/sim/ecomops/opContent.ts bằng `npm run sync:ecom-ops-ssr`.
+    elseif (count($segments) >= 2 && $segments[0] === 'mo-phong' && $segments[1] === 'van-hanh-thuong-mai-dien-tu') {
+        $op = require __DIR__ . '/core/ecom_ops_ssr.php';
+        $li = $isZh ? 2 : ($isEn ? 1 : 0);
+        $L = static fn(string $vi, string $en, string $zh): string => [$vi, $en, $zh][$li];
+        $escO = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
+        $opBase = $baseUrl . $localePrefix . $op['base'];
+        $opName = $op['name'][$li];
+        $opSlug = $segments[2] ?? '';
+        $listHtml = '<ol>';
+        foreach ($op['modules'] as $slug => $m) {
+            $listHtml .= '<li><a href="' . $escO($opBase . $slug . '/') . '">' . $escO($m['title'][$li]) . '</a>: ' . $escO($m['summary'][$li]) . '</li>';
+        }
+        $listHtml .= '</ol>';
+        $note = '<p>' . $escO($op['disclaimer'][$li]) . '</p>';
+        if ($opSlug !== '' && isset($op['modules'][$opSlug])) {
+            $m = $op['modules'][$opSlug];
+            $idx = array_search($opSlug, array_keys($op['modules']), true) + 1;
+            $title = $m['title'][$li] . ' | ' . $L('bài ' . $idx, 'lesson ' . $idx, '第 ' . $idx . ' 课') . ' ' . $opName . ' | VNEconomics';
+            $desc = $m['summary'][$li];
+            $bodyHtml = '<section><h1>' . $escO($m['title'][$li]) . '</h1><p>' . $escO($desc) . '</p><h2>' . $escO($L('Các bài trong phòng thí nghiệm', 'Lessons in this lab', '实验室课程')) . '</h2>' . $listHtml . $note
+                . '<p><a href="' . $escO($opBase) . '">← ' . $escO($opName) . '</a></p></section>';
+            $schemas[] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'LearningResource',
+                'name' => $m['title'][$li],
+                'description' => $desc,
+                'url' => $opBase . $opSlug . '/',
+                'learningResourceType' => 'Interactive simulation',
+                'educationalLevel' => 'Beginner',
+                'timeRequired' => 'PT' . $m['minutes'] . 'M',
+                'isAccessibleForFree' => true,
+                'isPartOf' => ['@type' => 'Course', 'name' => $opName, 'url' => $opBase],
+            ];
+        } else {
+            $title = $op['title'][$li];
+            $desc = $op['desc'][$li];
+            $faqHtml = '';
+            $faqEntities = [];
+            foreach ($op['faq'] as $f) {
+                $faqHtml .= '<h3>' . $escO($f['q'][$li]) . '</h3><p>' . $escO($f['a'][$li]) . '</p>';
+                $faqEntities[] = ['@type' => 'Question', 'name' => $f['q'][$li], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f['a'][$li]]];
+            }
+            $bodyHtml = '<section><h1>' . $escO($opName) . '</h1><p>' . $escO($desc) . '</p><h2>' . $escO($L('Lộ trình 8 bài', 'The 8-lesson path', '8 课学习路线')) . '</h2>' . $listHtml
+                . '<h2>' . $escO($L('Câu hỏi thường gặp', 'Frequently asked questions', '常见问题')) . '</h2>' . $faqHtml . $note . '</section>';
+            $schemas[] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'Course',
+                'name' => $opName,
+                'description' => $desc,
+                'url' => $opBase,
+                'isAccessibleForFree' => true,
+                'provider' => ['@type' => 'Organization', 'name' => 'VNEconomics', 'url' => $baseUrl . '/'],
+            ];
+            $schemas[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faqEntities];
+        }
+    }
     // 4e. Phòng Thí nghiệm Marketing (/mo-phong/marketing-sim/ và /mo-phong/marketing-sim/<bài>/).
     // Danh sách bài phải khớp src/features/sim/marketing/mkContent.ts (tests/marketing_sim.test.mjs kiểm).
     elseif (count($segments) >= 2 && $segments[0] === 'mo-phong' && $segments[1] === 'marketing-sim') {
@@ -1583,7 +1641,7 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
         $escH = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
         $hubSections = [
             'nhiem-vu' => ['Nhiệm vụ hôm nay và chuỗi học', 'Today\'s quests and your streak', '今日任务与学习连胜', 'Năm nhiệm vụ nhỏ mỗi ngày, mục tiêu tuần tự chọn, chuỗi học có thẻ giữ chuỗi và lịch 12 tuần cho thấy bạn học đều đến đâu.', 'Five small quests a day, a weekly goal you choose, a streak with freeze cards and a 12-week calendar of how steadily you study.', '每天五个小任务、自选的每周目标、带保护卡的学习连胜，以及展示学习规律性的 12 周日历。'],
-            'lo-trinh' => ['Lộ trình học theo mục tiêu', 'Learning paths by goal', '按目标选择学习路线', 'Bảy lộ trình ghép từ 84 bài thực hành của 11 phòng thí nghiệm: tài chính cá nhân, khởi nghiệp và gọi vốn, đầu tư hiểu rủi ro, blockchain đến DeFi, marketing dựa trên dữ liệu, AI ứng dụng, quản trị DAO. Tiến độ tự cập nhật.', 'Seven paths built from the 84 hands-on lessons of 11 labs: personal finance, startups and fundraising, risk-aware investing, blockchain to DeFi, data-driven marketing, applied AI and DAO governance. Progress updates by itself.', '由 11 个实验室的 84 节实践课组成的七条路线：个人理财、创业与融资、理解风险的投资、从区块链到 DeFi、数据驱动营销、应用 AI、DAO 治理。进度自动更新。'],
+            'lo-trinh' => ['Lộ trình học theo mục tiêu', 'Learning paths by goal', '按目标选择学习路线', 'Bảy lộ trình ghép từ 92 bài thực hành của 12 phòng thí nghiệm: tài chính cá nhân, khởi nghiệp và gọi vốn, đầu tư hiểu rủi ro, blockchain đến DeFi, marketing dựa trên dữ liệu, AI ứng dụng, quản trị DAO. Tiến độ tự cập nhật.', 'Seven paths built from the 92 hands-on lessons of 12 labs: personal finance, startups and fundraising, risk-aware investing, blockchain to DeFi, data-driven marketing, applied AI and DAO governance. Progress updates by itself.', '由 12 个实验室的 92 节实践课组成的七条路线：个人理财、创业与融资、理解风险的投资、从区块链到 DeFi、数据驱动营销、应用 AI、DAO 治理。进度自动更新。'],
             'van-hanh-tai-san' => ['Vận hành tài sản số: hao mòn, bảo trì, hoàn vốn', 'Run digital assets: wear, upkeep, payback', '数字资产运营：损耗、维护与回本', 'Dùng VNE Points triển khai node, cụm GPU, gian hàng tri thức hay trái phiếu xanh. Tài sản sinh điểm theo thời gian và hao mòn dần, nên phải tính khi nào bảo trì và bao lâu hoàn vốn.', 'Spend VNE Points on nodes, GPU clusters, a knowledge store or green bonds. Assets earn over time and wear down, so you work out when to maintain them and how long they take to pay back.', '用 VNE 积分部署节点、GPU 集群、知识商店或绿色债券。资产随时间产生积分并逐渐损耗，需要计算何时维护、多久回本。'],
             'danh-muc-gia-lap' => ['Danh mục đầu tư giả lập 100 triệu đồng', 'A 100-million-dong paper portfolio', '一亿越南盾模拟投资组合', 'Mua bán vàng SJC, quỹ ETF VN30, Bitcoin và Cardano bằng tiền ảo theo giá thị trường thật, có phí và chênh lệch mua bán. So kết quả với gửi tiết kiệm và xem danh mục có dồn quá nhiều vào một chỗ không.', 'Trade SJC gold, the VN30 ETF, Bitcoin and Cardano with virtual cash at real market prices, including fees and the buy–sell spread. Compare with a bank deposit and check how concentrated you are.', '用虚拟资金按真实市场价格买卖 SJC 黄金、VN30 ETF、比特币与 Cardano，计入手续费与买卖价差。与银行存款对比，并检查组合是否过度集中。'],
             'doi-thuong' => ['Đổi VNE Points lấy sách, khóa học, AI Skills', 'Redeem VNE Points for books, courses and AI Skills', '用 VNE 积分兑换图书、课程与 AI Skills', 'Tìm sách và khóa học đang đủ điểm mở khóa, xem những gì đã mở và các quyền lợi khác của điểm VNE. Điểm không quy đổi ra tiền.', 'Find books and courses you can unlock right now, see what you already own and what else points are good for. Points cannot be exchanged for money.', '查找当前积分可解锁的图书与课程，查看已解锁内容以及积分的其他用途。积分不能兑换现金。'],
@@ -1609,6 +1667,7 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             '/mo-phong/ai-data-lab/' => ['AI & Dữ liệu', 'AI & Data Lab', 'AI 与数据实验室', 7],
             '/mo-phong/marketing-sim/' => ['Phòng Thí nghiệm Marketing', 'Marketing Lab', '营销实验室', 8],
             '/mo-phong/seo-tim-kiem-ai/' => ['SEO & Tìm kiếm AI', 'SEO & AI Search Lab', 'SEO 与 AI 搜索实验室', 7],
+            '/mo-phong/van-hanh-thuong-mai-dien-tu/' => ['Vận hành TMĐT', 'E-commerce Operations Lab', '电商运营实验室', 8],
             '/mo-phong/kinh-te-nen-tang/' => ['Kinh tế nền tảng', 'Platform Economics Lab', '平台经济实验室', 7],
         ];
         $hubFaq = [
@@ -1650,9 +1709,9 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
         } else {
             $title = $L('Learn & Earn: học kinh tế số bằng thực hành, tích VNE Points | VNEconomics', 'Learn & Earn: learn the digital economy by doing, collect VNE Points | VNEconomics', '边学边赚：动手学习数字经济，积累 VNE 积分 | VNEconomics');
             $desc = $L(
-                'Trung tâm học thực hành miễn phí: 84 bài ở 11 phòng thí nghiệm, 7 lộ trình, nhiệm vụ mỗi ngày, danh mục đầu tư giả lập theo giá thật và VNE Points để mở khóa sách, khóa học, AI Skills.',
-                'A free hands-on learning hub: 84 lessons in 11 labs, 7 paths, daily quests, a paper portfolio at real prices and VNE Points that unlock books, courses and AI Skills.',
-                '免费的动手学习中心：11 个实验室 84 课、7 条路线、每日任务、按真实价格的模拟组合，以及可解锁图书、课程与 AI Skills 的 VNE 积分。'
+                'Trung tâm học thực hành miễn phí: 92 bài ở 12 phòng thí nghiệm, 7 lộ trình, nhiệm vụ mỗi ngày, danh mục đầu tư giả lập theo giá thật và VNE Points để mở khóa sách, khóa học, AI Skills.',
+                'A free hands-on learning hub: 92 lessons in 12 labs, 7 paths, daily quests, a paper portfolio at real prices and VNE Points that unlock books, courses and AI Skills.',
+                '免费的动手学习中心：12 个实验室 92 课、7 条路线、每日任务、按真实价格的模拟组合，以及可解锁图书、课程与 AI Skills 的 VNE 积分。'
             );
             $faqHtml = '';
             $faqEntities = [];

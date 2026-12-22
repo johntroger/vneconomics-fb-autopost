@@ -182,6 +182,17 @@ export const SIM_MENU_ITEMS: SimMenuEntry[] = [
     accentColor: '#2563EB',
   },
   {
+    slug: 'van-hanh-thuong-mai-dien-tu',
+    to: '/mo-phong/van-hanh-thuong-mai-dien-tu/',
+    titleVi: 'Phòng Vận hành Thương mại điện tử',
+    titleEn: 'E-commerce Operations Lab',
+    titleZh: '电商运营实验室',
+    descVi: '8 bài: dự báo nhu cầu, tồn kho, hàng ngày sale, ABC–XYZ, đóng gói, cước giao hàng, đơn hoàn COD, trò chơi 12 tuần',
+    descEn: '8 lessons: forecasting, safety stock, sale-day buying, ABC–XYZ, packing, delivery fees, COD returns, 12-week game',
+    descZh: '8 课：需求预测、安全库存、大促备货、ABC–XYZ、打包、运费、货到付款拒收、12 周游戏',
+    accentColor: '#C2410C',
+  },
+  {
     slug: 'kinh-te-nen-tang',
     to: '/mo-phong/kinh-te-nen-tang/',
     titleVi: 'Phòng Thí nghiệm Kinh tế nền tảng',
@@ -299,7 +310,7 @@ export const SIM_MENU_GROUPS: SimMenuGroup[] = [
     titleVi: 'Học thuật & Phân tích',
     titleEn: 'Research & Analytics',
     titleZh: '学术与分析',
-    slugs: ['ai-data-lab', 'marketing-sim', 'seo-tim-kiem-ai', 'hoi-dong-khoa-hoc'],
+    slugs: ['ai-data-lab', 'marketing-sim', 'seo-tim-kiem-ai', 'van-hanh-thuong-mai-dien-tu', 'hoi-dong-khoa-hoc'],
   },
   {
     id: 'hub',
