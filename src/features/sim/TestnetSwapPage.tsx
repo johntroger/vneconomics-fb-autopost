@@ -1,473 +1,455 @@
-import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import {
-  AlertTriangle,
-  ArrowLeftRight,
-  Check,
-  Coins,
-  Copy,
-  ExternalLink,
-  Fuel,
-  Loader2,
-  ShieldCheck,
-  Wallet,
-} from 'lucide-react';
+/**
+ * Testnet Swap (/mo-phong/testnet-swap/).
+ * - /mo-phong/testnet-swap/            : quầy đổi token testnet lấy VNE Points, lịch sử, lộ trình 6 bài, FAQ
+ * - /mo-phong/testnet-swap/<slug-bài>/ : ví và địa chỉ, mạng thử, giao dịch, phí gas, ký ví an toàn, HTLC
+ * Máy chủ (api/testnet.php, api/game.php) đọc blockchain thật rồi mới cộng điểm; trình duyệt không tự quyết.
+ */
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
+import { ArrowLeft, ArrowRight, Award, BookOpen, Bot, CheckCircle2, ChevronDown, Coins, Droplets, Fuel, KeyRound, Loader2, RotateCcw, ScanSearch, ShieldAlert, ShieldCheck, Shuffle, Sparkles } from 'lucide-react';
 import { useTranslation } from '../../core/i18n/index.ts';
-import { useSEO } from '../../core/seo/useSEO.ts';
-import { hasRegisteredAccount, POINTS_UPDATED_EVENT } from '../game/vneGameService.ts';
-import {
-  connectCardanoWallet,
-  connectEvmTestnetWallet,
-  detectCardanoWallets,
-  switchToBaseSepolia,
-  type CardanoWalletState,
-  type EvmWalletState,
-} from '../web3/multiChainWalletService.ts';
-import {
-  DAILY_SWAP_CAP_VNE,
-  executeTestnetSwap,
-  getSimPointsBalance,
-  getSwapHistory,
-  getTodaySwappedVne,
-  TESTNET_SWAP_PACKAGES,
-  VNE_CARDANO_TESTNET_TREASURY,
-  VNE_EVM_TREASURY_ADDRESS,
-  type TestnetSwapPackage,
-} from './simLabsService.ts';
 import { tx } from '../../core/i18n/i18nService.ts';
+import { useSEO } from '../../core/seo/useSEO.ts';
+import { callUserAI } from '../ai/userAIService.ts';
+import { getPointsState, POINTS_UPDATED_EVENT } from '../game/vneGameService.ts';
+import { TN_FAQ, TN_MODULES, moduleBySlug, moduleIndex, type TnModuleId, type TnModuleMeta } from './testnet/tnContent.ts';
+import { chainById } from './testnet/tnModels.ts';
+import { getHistory, type SwapRecord } from './testnet/tnService.ts';
+import { Out, short, useNetworkStatus, type TnLessonProps } from './testnet/tnUi.tsx';
+import { SwapDesk } from './testnet/SwapDesk.tsx';
+import { NetworkLesson, TxLesson, WalletLesson } from './testnet/lessonsCore.tsx';
+import { GasLesson, HtlcLesson, SignLesson } from './testnet/lessonsSafety.tsx';
 
-interface Eip1193Provider {
-  request: (args: { method: string; params?: unknown[] }) => Promise<unknown>;
+const BASE = '/mo-phong/testnet-swap/';
+const PROGRESS_KEY = 'vne_testnet_lab_progress_v1';
+
+const MODULE_ICONS: Record<TnModuleId, React.ComponentType<{ className?: string }>> = {
+  wallet: KeyRound,
+  network: Droplets,
+  tx: ScanSearch,
+  gas: Fuel,
+  sign: ShieldAlert,
+  htlc: Shuffle,
+};
+
+const MODULE_COMPONENTS: Record<TnModuleId, React.FC<TnLessonProps>> = {
+  wallet: WalletLesson,
+  network: NetworkLesson,
+  tx: TxLesson,
+  gas: GasLesson,
+  sign: SignLesson,
+  htlc: HtlcLesson,
+};
+
+function useProgress() {
+  const [done, setDone] = useState<Set<TnModuleId>>(() => {
+    try {
+      const arr = JSON.parse(localStorage.getItem(PROGRESS_KEY) || '[]') as string[];
+      return new Set(arr.filter((id): id is TnModuleId => TN_MODULES.some((m) => m.id === id)));
+    } catch {
+      return new Set();
+    }
+  });
+  const save = (next: Set<TnModuleId>) => {
+    try {
+      localStorage.setItem(PROGRESS_KEY, JSON.stringify([...next]));
+    } catch {
+      // bỏ qua lỗi bộ nhớ
+    }
+  };
+  const mark = useCallback((id: TnModuleId) => {
+    setDone((s) => {
+      if (s.has(id)) return s;
+      const next = new Set(s);
+      next.add(id);
+      save(next);
+      return next;
+    });
+  }, []);
+  const reset = useCallback(() => {
+    setDone(new Set());
+    save(new Set());
+  }, []);
+  return { done, mark, reset };
 }
 
-export const TestnetSwapPage: React.FC = () => {
-  const { isEn } = useTranslation();
-
-  useSEO({
-    title: tx({ vi: "Đổi Token Testnet → VNE Points (0đ Tiền thật) | VNEconomics", en: "Testnet Token Swap → VNE Points ($0 Real Money) | VNEconomics", zh: "测试网代币兑换 → VNE 积分（¥0 真金白银）| VNEconomics" }),
-    description: tx({ vi: "Chuyển Token Testnet (ETH Sepolia / tADA Preprod) vào ví trung gian VNEconomics để đổi lấy VNE Points học tập.", en: "Send Base/Ethereum Sepolia ETH or Cardano Preprod tADA to the official VNEconomics Testnet treasury to earn VNE Points.", zh: "向官方 VNEconomics 测试网金库发送 Base/Ethereum Sepolia ETH 或 Cardano Preprod tADA 以赚取 VNE 积分。" }),
-    canonicalPath: '/mo-phong/testnet-swap/',
-  });
-
-  const [points, setPoints] = useState(() => getSimPointsBalance());
-  const [todaySwapped, setTodaySwapped] = useState(() => getTodaySwappedVne());
-  const [history, setHistory] = useState(() => getSwapHistory());
-  const [evm, setEvm] = useState<EvmWalletState | null>(null);
-  const [cardano, setCardano] = useState<CardanoWalletState | null>(null);
-  const [cardanoWallets] = useState<string[]>(() => detectCardanoWallets());
-  const [selectedPkgId, setSelectedPkgId] = useState<string>('evm_starter');
-  const [manualTxHash, setManualTxHash] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [copiedAddr, setCopiedAddr] = useState<'evm' | 'cardano' | null>(null);
-  const [notice, setNotice] = useState<{ ok: boolean; msg: string } | null>(null);
-
+function useVnePoints() {
+  const [points, setPoints] = useState(() => getPointsState().totalPoints);
   useEffect(() => {
-    const sync = () => {
-      setPoints(getSimPointsBalance());
-      setTodaySwapped(getTodaySwappedVne());
-      setHistory(getSwapHistory());
-    };
+    const sync = () => setPoints(getPointsState().totalPoints);
     window.addEventListener(POINTS_UPDATED_EVENT, sync);
     return () => window.removeEventListener(POINTS_UPDATED_EVENT, sync);
   }, []);
+  return points;
+}
 
-  const selectedPkg: TestnetSwapPackage =
-    TESTNET_SWAP_PACKAGES.find((p) => p.id === selectedPkgId) || TESTNET_SWAP_PACKAGES[0];
+/* ─────────────── Thành phần chung ─────────────── */
 
-  const handleCopy = (type: 'evm' | 'cardano', value: string) => {
-    navigator.clipboard?.writeText(value);
-    setCopiedAddr(type);
-    setTimeout(() => setCopiedAddr(null), 1800);
-  };
+const HERO = 'rounded-2xl bg-gradient-to-r from-[#0F172A] via-[#1E3A8A] to-[#146EBE] text-white';
 
-  const handleConnectEvm = async () => {
-    try {
-      const state = await connectEvmTestnetWallet();
-      setEvm(state);
-      setNotice({
-        ok: !state.isMainnetDanger,
-        msg: state.isMainnetDanger
-          ? tx({ vi: "Phát hiện mạng Mainnet! Hãy chuyển sang Base Sepolia Testnet trước khi đổi điểm.", en: "Mainnet detected! Switch to Base Sepolia Testnet before swapping.", zh: "检测到主网！兑换前请先切换至 Base Sepolia 测试网。" })
-          : isEn
-            ? `Connected ${state.walletName} (${state.networkName}).`
-            : `Đã kết nối ${state.walletName} (${state.networkName}).`,
-      });
-    } catch (err) {
-      setNotice({ ok: false, msg: err instanceof Error ? err.message : 'EVM connection failed.' });
-    }
-  };
+const ProgressBar: React.FC<{ done: number; total: number }> = ({ done, total }) => (
+  <div className="space-y-1">
+    <div className="flex justify-between text-[11px] font-semibold text-sky-50">
+      <span>{tx({ vi: 'Tiến độ của bạn', en: 'Your progress', zh: '你的进度' })}</span>
+      <span className="tabular-nums">
+        {done}/{total} {tx({ vi: 'bài', en: 'lessons', zh: '课' })}
+      </span>
+    </div>
+    <div className="h-2 rounded-full overflow-hidden bg-white/20">
+      <div className="h-full rounded-full bg-amber-300 transition-all" style={{ width: `${(done / total) * 100}%` }} />
+    </div>
+  </div>
+);
 
-  const handleConnectCardano = async (walletId: string) => {
-    try {
-      const state = await connectCardanoWallet(walletId);
-      setCardano(state);
-      setNotice({
-        ok: state.isTestnet,
-        msg: state.isMainnetDanger
-          ? tx({ vi: "Ví Cardano đang ở Mainnet. Vui lòng chuyển sang Preprod Testnet.", en: "Cardano wallet is on Mainnet. Please switch to Preprod Testnet.", zh: "Cardano 钱包位于主网。请切换至 Preprod 测试网。" })
-          : isEn
-            ? `Connected Cardano ${walletId.toUpperCase()} (Preprod Testnet).`
-            : `Đã kết nối ví Cardano ${walletId.toUpperCase()} (Preprod Testnet).`,
-      });
-    } catch (err) {
-      setNotice({ ok: false, msg: err instanceof Error ? err.message : 'Cardano connection failed.' });
-    }
-  };
-
-  const handleDirectEvmSend = async () => {
-    if (!hasRegisteredAccount()) {
-      setNotice({
-        ok: false,
-        msg: tx({ vi: "Vui lòng đăng ký tài khoản VNEconomics trước để nhận VNE Points vào ví.", en: "Please register a VNEconomics account first to credit swapped VNE Points.", zh: "请先注册 VNEconomics 账户以存入兑换的 VNE 积分。" }),
-      });
-      return;
-    }
-    if (!evm || evm.isMainnetDanger) {
-      setNotice({
-        ok: false,
-        msg: tx({ vi: "Hãy kết nối ví EVM Testnet (không phải Mainnet) trước.", en: "Connect an EVM Testnet wallet (non-Mainnet) first.", zh: "请先连接 EVM 测试网钱包（非主网）。" }),
-      });
-      return;
-    }
-    const eth = (window as unknown as { ethereum?: Eip1193Provider }).ethereum;
-    if (!eth) return;
-
+const AiAdvisor: React.FC<{ summary: string; moduleTitle: string }> = ({ summary, moduleTitle }) => {
+  const [advice, setAdvice] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState('');
+  useEffect(() => {
+    setAdvice('');
+    setErr('');
+  }, [moduleTitle]);
+  const ask = async () => {
     setBusy(true);
+    setAdvice('');
+    setErr('');
     try {
-      const txHash = (await eth.request({
-        method: 'eth_sendTransaction',
-        params: [
-          {
-            from: evm.address,
-            to: VNE_EVM_TREASURY_ADDRESS,
-            value: selectedPkg.amountWeiHex || '0x38d7ea4c68000',
-          },
-        ],
-      })) as string;
-
-      const res = executeTestnetSwap({
-        pkg: selectedPkg,
-        network: evm.networkName,
-        fromAddress: evm.address,
-        txHash,
-      });
-      setNotice({ ok: res.ok, msg: res.message });
-      setPoints(getSimPointsBalance());
-      setTodaySwapped(getTodaySwappedVne());
-      setHistory(getSwapHistory());
-    } catch (err) {
-      setNotice({
-        ok: false,
-        msg: err instanceof Error ? err.message : tx({ vi: "Giao dịch đã bị hủy.", en: "Transaction rejected.", zh: "交易已被拒绝。" }),
-      });
+      const lang = tx({ vi: 'tiếng Việt', en: 'English', zh: '简体中文' });
+      const prompt = `You are a blockchain security instructor coaching Vietnamese university students in a hands-on testnet lab. Reply in ${lang}, under 220 words, plain text with short numbered points.
+Lesson: ${moduleTitle}.
+The student's current experiment (numbers computed live by the VNEconomics Testnet Lab):
+${summary || '(no data yet)'}
+1) Interpret these numbers in one or two sentences, in plain terms.
+2) Name the single biggest safety risk or misunderstanding in this set-up.
+3) Suggest 3 concrete next things to try on a testnet, with reasons.
+Be precise, do not invent numbers, and never ask for a private key or recovery phrase.`;
+      setAdvice(await callUserAI({ prompt }));
+    } catch (e) {
+      setErr(e instanceof Error ? e.message : tx({ vi: 'Hãy kết nối khóa AI cá nhân tại Trợ lý AI để dùng Cố vấn.', en: 'Connect your personal AI key in the AI Lab to use the Advisor.', zh: '请在 AI 实验室连接个人 AI 密钥以使用顾问。' }));
     } finally {
       setBusy(false);
     }
   };
+  return (
+    <section className="rounded-2xl border border-violet-200 dark:border-violet-900 bg-violet-50/60 dark:bg-violet-950/20 p-4 sm:p-5 space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 className="font-serif text-base font-bold inline-flex items-center gap-2">
+            <Bot className="w-5 h-5 text-violet-600" /> {tx({ vi: 'Cố vấn AI cho bài này', en: 'AI coach for this lesson', zh: '本课 AI 教练' })}
+          </h2>
+          <p className="text-xs text-ink-700 dark:text-ink-400">
+            {tx({ vi: 'Gửi đúng các con số thí nghiệm bạn đang xem cho AI nhận xét, bằng khóa AI cá nhân của bạn (BYOK).', en: 'Sends the exact experiment numbers on screen to an AI for feedback, using your own AI key (BYOK).', zh: '用你自己的 AI 密钥（BYOK），把屏幕上的实验数字发送给 AI 点评。' })}
+          </p>
+        </div>
+        <button type="button" onClick={ask} disabled={busy} className="inline-flex items-center gap-1.5 rounded-xl bg-violet-600 hover:bg-violet-700 disabled:opacity-60 text-white text-xs font-bold px-4 py-2.5">
+          {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
+          {tx({ vi: 'Nhận xét thí nghiệm của tôi', en: 'Review my experiment', zh: '点评我的实验' })}
+        </button>
+      </div>
+      {err && (
+        <p className="text-xs text-amber-800 dark:text-amber-300">
+          {err}{' '}
+          <Link to="/ai-lab/" className="underline font-bold">
+            {tx({ vi: 'Mở Trợ lý AI', en: 'Open AI Lab', zh: '打开 AI 实验室' })}
+          </Link>
+        </p>
+      )}
+      {advice && <div className="rounded-xl bg-white dark:bg-ink-950 border border-violet-200 dark:border-violet-900 p-3 text-sm whitespace-pre-wrap leading-relaxed">{advice}</div>}
+    </section>
+  );
+};
 
-  const handleManualTxVerify = (e: React.FormEvent) => {
-    e.preventDefault();
-    const fromAddr =
-      selectedPkg.chainFamily === 'evm'
-        ? evm?.address || '0xTestnetSender'
-        : cardano?.addressHex || 'addr_test1_sender';
-    const net =
-      selectedPkg.chainFamily === 'evm'
-        ? evm?.networkName || 'EVM Sepolia Testnet'
-        : 'Cardano Preprod Testnet';
+const Faq: React.FC = () => {
+  const [open, setOpen] = useState<number | null>(0);
+  return (
+    <section className="space-y-2" aria-labelledby="tn-faq">
+      <h2 id="tn-faq" className="font-bold text-lg">
+        {tx({ vi: 'Câu hỏi thường gặp', en: 'Frequently asked questions', zh: '常见问题' })}
+      </h2>
+      {TN_FAQ.map((f, i) => (
+        <div key={i} className="rounded-xl border border-paper-300 dark:border-ink-700 bg-white dark:bg-ink-950">
+          <button type="button" onClick={() => setOpen(open === i ? null : i)} className="w-full flex items-center justify-between gap-2 px-4 py-3 text-left text-sm font-semibold" aria-expanded={open === i}>
+            {tx(f.q)}
+            <ChevronDown className={`w-4 h-4 shrink-0 transition-transform ${open === i ? 'rotate-180' : ''}`} />
+          </button>
+          {open === i && <p className="px-4 pb-3 text-sm text-ink-700 dark:text-ink-400 leading-relaxed">{tx(f.a)}</p>}
+        </div>
+      ))}
+    </section>
+  );
+};
 
-    const res = executeTestnetSwap({
-      pkg: selectedPkg,
-      network: net,
-      fromAddress: fromAddr,
-      txHash: manualTxHash,
-    });
-    setNotice({ ok: res.ok, msg: res.message });
-    if (res.ok) {
-      setManualTxHash('');
-      setPoints(getSimPointsBalance());
-      setTodaySwapped(getTodaySwappedVne());
-      setHistory(getSwapHistory());
+const Sources: React.FC = () => (
+  <p className="text-[11px] text-ink-500 border-t border-paper-200 dark:border-ink-800 pt-3 leading-relaxed">
+    {tx({
+      vi: 'Nội dung để học, không phải lời khuyên đầu tư. Khóa thử được tạo trên trình duyệt và không gửi đi đâu.',
+      en: 'For learning only, not investment advice. Practice keys are created in your browser and never sent anywhere.',
+      zh: '仅供学习，不构成投资建议。练习密钥在你的浏览器中生成，不会发送到任何地方。',
+    })}{' '}
+    {tx({ vi: 'Tài liệu:', en: 'References:', zh: '参考：' })} EIP-55, EIP-155, EIP-1559, EIP-2612, BIP-199 (HTLC), Scam Sniffer. {tx({ vi: 'Dữ liệu chuỗi:', en: 'Chain data:', zh: '链上数据：' })} JSON-RPC (Base, Ethereum, Arbitrum, Polygon, BNB Chain), Koios (Cardano Preprod).
+  </p>
+);
+
+const ModuleCard: React.FC<{ m: TnModuleMeta; index: number; done: boolean }> = ({ m, index, done }) => {
+  const Icon = MODULE_ICONS[m.id];
+  return (
+    <Link
+      to={`${BASE}${m.slug}/`}
+      className={`group rounded-xl border p-3.5 flex gap-3 items-start transition-colors hover:border-[#146EBE] ${done ? 'border-emerald-300 dark:border-emerald-800 bg-emerald-50/60 dark:bg-emerald-950/20' : 'border-paper-300 dark:border-ink-700 bg-white dark:bg-ink-950'}`}
+    >
+      <span className={`shrink-0 w-10 h-10 rounded-lg flex items-center justify-center ${done ? 'bg-emerald-500 text-white' : 'bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300'}`}>
+        {done ? <CheckCircle2 className="w-5 h-5" /> : <Icon className="w-5 h-5" />}
+      </span>
+      <span className="min-w-0 space-y-0.5">
+        <span className="block text-[10px] font-semibold text-ink-500">
+          {tx({ vi: 'Bài', en: 'Lesson', zh: '第' })} {index + 1}
+          {tx({ vi: '', en: '', zh: ' 课' })} · {m.minutes} {tx({ vi: 'phút', en: 'min', zh: '分钟' })}
+        </span>
+        <span className="block text-sm font-bold group-hover:text-[#146EBE]">{tx(m.title)}</span>
+        <span className="block text-xs text-ink-700 dark:text-ink-400">{tx(m.summary)}</span>
+      </span>
+    </Link>
+  );
+};
+
+const History: React.FC<{ list: SwapRecord[] }> = ({ list }) => (
+  <section className="space-y-2" aria-labelledby="tn-history">
+    <h2 id="tn-history" className="font-bold text-lg">
+      {tx({ vi: 'Lịch sử đổi của bạn', en: 'Your swap history', zh: '你的兑换记录' })}
+    </h2>
+    <ul className="rounded-xl border border-paper-300 dark:border-ink-700 bg-white dark:bg-ink-950 divide-y divide-paper-200 dark:divide-ink-800">
+      {list.slice(0, 10).map((h) => (
+        <li key={h.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2.5 text-sm">
+          <strong className="text-emerald-700 dark:text-emerald-400 tabular-nums">+{h.vneCredited} VNE</strong>
+          <span className="tabular-nums">{h.amountLabel}</span>
+          <span className="text-xs text-ink-500">
+            {h.network} · {new Date(h.createdAt).toLocaleString(tx({ vi: 'vi-VN', en: 'en-GB', zh: 'zh-CN' }), { dateStyle: 'short', timeStyle: 'short' })}
+          </span>
+          {h.chain ? (
+            <Out href={`${chainById(h.chain).txUrl}${h.txHash}`} className="ml-auto text-xs">
+              {short(h.txHash, 8, 6)}
+            </Out>
+          ) : (
+            <code className="ml-auto text-xs text-ink-500">{short(h.txHash, 8, 6)}</code>
+          )}
+        </li>
+      ))}
+    </ul>
+  </section>
+);
+
+/* ─────────────── Trang chính ─────────────── */
+
+export const TestnetSwapPage: React.FC = () => {
+  useTranslation();
+  const params = useParams();
+  const navigate = useNavigate();
+  const slug = (params['*'] || '').split('/').filter(Boolean)[0];
+  const mod = moduleBySlug(slug);
+  const { done, mark, reset } = useProgress();
+  const points = useVnePoints();
+  const { status } = useNetworkStatus();
+  const [summary, setSummary] = useState('');
+  const [history, setHistory] = useState<SwapRecord[]>(() => getHistory());
+
+  useEffect(() => {
+    window.scrollTo({ top: 0 });
+    setSummary('');
+  }, [mod?.id]);
+
+  const labName = tx({ vi: 'Testnet Swap', en: 'Testnet Swap', zh: '测试网兑换' });
+  const seoTitle = mod
+    ? `${tx(mod.title)} | ${labName} | VNEconomics`
+    : tx({
+        vi: 'Testnet Swap: đổi token thử lấy VNE Points, học ví, gas và chống lừa ký | VNEconomics',
+        en: 'Testnet Swap: trade test tokens for VNE Points and learn wallets, gas and signing scams | VNEconomics',
+        zh: '测试网兑换：用测试代币换 VNE 积分，学习钱包、Gas 与签名防骗 | VNEconomics',
+      });
+  const seoDesc = mod
+    ? tx(mod.summary)
+    : tx({
+        vi: 'Đổi token miễn phí trên Base, Ethereum, Arbitrum Sepolia, Polygon Amoy, BNB Testnet và Cardano Preprod lấy VNE Points, xác minh trực tiếp trên blockchain. Kèm 6 bài thực hành về ví, vòi nước, giao dịch, phí gas, ký an toàn và hoán đổi xuyên chuỗi.',
+        en: 'Swap free tokens on Base, Ethereum and Arbitrum Sepolia, Polygon Amoy, BNB Testnet and Cardano Preprod for VNE Points, verified directly on-chain. Includes 6 hands-on lessons on wallets, faucets, transactions, gas, safe signing and cross-chain swaps.',
+        zh: '将 Base、Ethereum、Arbitrum Sepolia、Polygon Amoy、BNB 测试网与 Cardano Preprod 上的免费代币兑换为 VNE 积分，直接在区块链上验证。附 6 个动手实验：钱包、水龙头、交易、Gas、安全签名与跨链兑换。',
+      });
+  const canonical = mod ? `${BASE}${mod.slug}/` : BASE;
+  const jsonLd = useMemo(() => {
+    const url = `https://vneconomics.com${BASE}`;
+    const inLanguage = tx({ vi: 'vi', en: 'en', zh: 'zh' });
+    if (mod) {
+      return [
+        {
+          '@context': 'https://schema.org',
+          '@type': 'LearningResource',
+          name: tx(mod.title),
+          description: tx(mod.summary),
+          url: `${url}${mod.slug}/`,
+          learningResourceType: 'Interactive simulation',
+          educationalLevel: 'Beginner',
+          timeRequired: `PT${mod.minutes}M`,
+          isAccessibleForFree: true,
+          inLanguage,
+          isPartOf: { '@type': 'Course', name: labName, url },
+        },
+      ];
     }
-  };
+    return [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Course',
+        name: labName,
+        description: seoDesc,
+        url,
+        isAccessibleForFree: true,
+        inLanguage,
+        provider: { '@type': 'Organization', name: 'VNEconomics', url: 'https://vneconomics.com/' },
+        hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'online', courseWorkload: `PT${TN_MODULES.reduce((s, m) => s + m.minutes, 0)}M` },
+        syllabusSections: TN_MODULES.map((m) => ({ '@type': 'Syllabus', name: tx(m.title), description: tx(m.summary), url: `${url}${m.slug}/` })),
+      },
+      { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: TN_FAQ.map((f) => ({ '@type': 'Question', name: tx(f.q), acceptedAnswer: { '@type': 'Answer', text: tx(f.a) } })) },
+    ];
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mod?.id, seoDesc]);
+  useSEO({ title: seoTitle, description: seoDesc, canonicalPath: canonical, jsonLd });
 
+  if (slug && !mod) return <Navigate to={BASE} replace />;
+
+  if (mod) {
+    const idx = moduleIndex(mod.id);
+    const prev = TN_MODULES[idx - 1];
+    const next = TN_MODULES[idx + 1];
+    const Body = MODULE_COMPONENTS[mod.id];
+    return (
+      <div className="w-full px-4 sm:px-6 lg:px-8 py-6 space-y-4">
+        <div className={`${HERO} p-4 sm:p-5 space-y-3`}>
+          <div className="flex flex-wrap items-center gap-2 text-[11px]">
+            <Link to={BASE} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 font-bold">
+              <ArrowLeft className="w-3.5 h-3.5" /> {labName}
+            </Link>
+            <span className="text-sky-50/80">
+              {tx({ vi: 'Bài', en: 'Lesson', zh: '第' })} {idx + 1}/{TN_MODULES.length}
+              {tx({ vi: '', en: '', zh: ' 课' })} · {mod.minutes} {tx({ vi: 'phút', en: 'min', zh: '分钟' })}
+            </span>
+            <span className="ml-auto inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white/10 font-bold text-amber-300 tabular-nums">
+              <Coins className="w-3.5 h-3.5" /> {points} VNE
+            </span>
+          </div>
+          <h1 className="font-serif text-xl sm:text-3xl font-bold leading-tight">{tx(mod.title)}</h1>
+          <p className="text-sm text-sky-50/90 max-w-3xl">{tx(mod.summary)}</p>
+          <ProgressBar done={done.size} total={TN_MODULES.length} />
+          <nav aria-label={tx({ vi: 'Danh sách bài', en: 'Lesson list', zh: '课程列表' })} className="flex gap-1.5 overflow-x-auto pb-1 -mx-1 px-1">
+            {TN_MODULES.map((x, i) => {
+              const Icon = MODULE_ICONS[x.id];
+              const active = x.id === mod.id;
+              return (
+                <Link
+                  key={x.id}
+                  to={`${BASE}${x.slug}/`}
+                  title={tx(x.title)}
+                  aria-current={active ? 'page' : undefined}
+                  className={`shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border transition-colors ${active ? 'bg-white text-[#0f5a9c] border-white' : done.has(x.id) ? 'bg-emerald-400/25 border-emerald-200/40 text-white' : 'bg-white/10 border-white/20 hover:bg-white/20'}`}
+                >
+                  {done.has(x.id) && !active ? <CheckCircle2 className="w-3.5 h-3.5" /> : <Icon className="w-3.5 h-3.5" />}
+                  <span className={active ? 'max-w-[16rem] truncate' : 'hidden 2xl:inline max-w-[10rem] truncate'}>
+                    {i + 1}. {tx(x.title)}
+                  </span>
+                  {!active && <span className="2xl:hidden">{i + 1}</span>}
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
+        <Body done={done.has(mod.id)} onPass={() => mark(mod.id)} onSummary={setSummary} status={status} />
+        <AiAdvisor summary={summary} moduleTitle={tx(mod.title)} />
+        <div className="flex flex-wrap items-center gap-2 pt-1">
+          {prev ? (
+            <button type="button" onClick={() => navigate(`${BASE}${prev.slug}/`)} className="inline-flex items-center gap-1.5 rounded-xl border border-paper-300 dark:border-ink-700 hover:border-[#146EBE] px-4 py-2.5 text-sm font-semibold max-w-full">
+              <ArrowLeft className="w-4 h-4 shrink-0" /> <span className="hidden sm:inline">{tx({ vi: 'Bài trước:', en: 'Previous:', zh: '上一课：' })}</span> <span className="truncate">{tx(prev.title)}</span>
+            </button>
+          ) : (
+            <span />
+          )}
+          {next ? (
+            <button type="button" onClick={() => navigate(`${BASE}${next.slug}/`)} className="ml-auto inline-flex items-center gap-1.5 rounded-xl bg-[#146EBE] hover:bg-[#0f5a9c] text-white px-4 py-2.5 text-sm font-bold max-w-full">
+              <span className="hidden sm:inline">{tx({ vi: 'Bài tiếp:', en: 'Next:', zh: '下一课：' })}</span> <span className="truncate">{tx(next.title)}</span> <ArrowRight className="w-4 h-4 shrink-0" />
+            </button>
+          ) : (
+            <Link to={BASE} className="ml-auto inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 text-sm font-bold">
+              <Award className="w-4 h-4" /> {tx({ vi: 'Xem tổng kết', en: 'See your summary', zh: '查看总结' })}
+            </Link>
+          )}
+        </div>
+        <Sources />
+      </div>
+    );
+  }
+
+  const totalMin = TN_MODULES.reduce((s, m) => s + m.minutes, 0);
+  const all = done.size >= TN_MODULES.length;
   return (
     <div className="w-full px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-      {/* Header */}
-      <section className="rounded-2xl bg-gradient-to-r from-[#0F172A] via-[#1E3A8A] to-[#146EBE] text-white p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-        <div className="space-y-2 max-w-2xl">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-[11px] font-bold uppercase tracking-wider">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-300" />
-            {tx({ vi: "Cổng Quy đổi Testnet 0đ • Chống lặp txHash", en: "0-Cost Testnet Bridge • Anti-Replay", zh: "零成本测试网桥 • 防重放" })}
-          </span>
-          <h1 className="font-serif text-2xl sm:text-3xl font-bold">
-            {tx({ vi: "Đổi Token Testnet → VNE Points", en: "Swap Testnet Tokens → VNE Points", zh: "兑换测试网代币 → VNE 积分" })}
-          </h1>
-          <p className="text-xs sm:text-sm text-sky-100 leading-relaxed">
-            {tx({ vi: "Chuyển Token Testnet miễn phí (ETH Sepolia hoặc tADA Cardano Preprod) vào ví trung gian chính thức của VNEconomics bên dưới để đổi VNE Points vào tài khoản.", en: "Transfer free Testnet ETH (Sepolia) or tADA (Cardano Preprod) to the official VNEconomics treasury wallet below to receive VNE Points immediately.", zh: "将免费的测试网 ETH (Sepolia) 或 tADA (Cardano Preprod) 转移至下方官方 VNEconomics 金库钱包，即可立即获得 VNE 积分。" })}
-          </p>
-        </div>
-
-        <div className="flex flex-wrap gap-3 shrink-0">
-          <div className="px-4 py-3 rounded-xl bg-white/10 border border-white/15">
-            <div className="text-[11px] text-sky-100/80">{tx({ vi: "Số dư Ví VNE", en: "Your Balance", zh: "您的余额" })}</div>
-            <div className="text-2xl font-extrabold tabular-nums text-amber-300 inline-flex items-center gap-1.5">
-              <Coins className="w-5 h-5" /> {points} VNE
-            </div>
-          </div>
-          <div className="px-4 py-3 rounded-xl bg-white/10 border border-white/15">
-            <div className="text-[11px] text-sky-100/80">{tx({ vi: "Hạn mức hôm nay", en: "Daily Swap Limit", zh: "每日兑换限额" })}</div>
-            <div className="text-2xl font-extrabold tabular-nums">
-              {todaySwapped}/{DAILY_SWAP_CAP_VNE}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Prominent Testnet-Only Warning */}
-      <div className="p-4 sm:p-5 rounded-2xl bg-rose-50 dark:bg-rose-950/35 border-2 border-rose-300 dark:border-rose-800 flex items-start gap-3 text-xs sm:text-sm text-rose-900 dark:text-rose-200">
-        <AlertTriangle className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
-        <div className="space-y-1">
-          <div className="font-extrabold uppercase tracking-wide">
-            {tx({ vi: "Lưu ý quan trọng: Bắt buộc kết nối hoặc chuyển sang Ví Testnet!", en: "Important: Connect or Switch to a Testnet Wallet First!", zh: "重要提示：请先连接或切换至测试网钱包！" })}
-          </div>
-          <p className="text-xs leading-relaxed">
-            {tx({ vi: "Vui lòng kiểm tra và chuyển ví của bạn sang mạng Testnet (Base Sepolia, Ethereum Sepolia, Polygon Amoy hoặc Cardano Preprod Testnet — 0đ tiền thật) trước khi thực hiện giao dịch. Tuyệt đối KHÔNG gửi ETH/ADA Mainnet thật.", en: "Only use Testnet networks (Base Sepolia, Ethereum Sepolia, Polygon Amoy, or Cardano Preprod Testnet) with $0 real money. Do NOT send real Mainnet ETH or Mainnet ADA to these treasury addresses.", zh: "仅可使用测试网网络（Base Sepolia、Ethereum Sepolia、Polygon Amoy 或 Cardano Preprod 测试网），零成本（¥0）。切勿向这些金库地址发送真实的主网 ETH 或主网 ADA。" })}
-          </p>
-        </div>
-      </div>
-
-      {!hasRegisteredAccount() && (
-        <div className="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-300 dark:border-amber-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-          <span className="font-semibold text-amber-900 dark:text-amber-200">
-            {tx({ vi: "Cần đăng ký tài khoản VNEconomics để nhận VNE Points quy đổi từ Token Testnet vào ví.", en: "Account registration is required so swapped VNE Points can be credited to your wallet.", zh: "需要注册 VNEconomics 账户，以便将兑换的 VNE 积分存入您的钱包。" })}
-          </span>
-          <Link to="/tai-khoan/" className="px-4 py-2 rounded-xl bg-[#146EBE] text-white font-bold shrink-0">
-            {tx({ vi: "Đăng ký tài khoản →", en: "Register Account →", zh: "注册账户 →" })}
+      <section className={`${HERO} p-5 sm:p-6 space-y-3`}>
+        <div className="flex flex-wrap items-center gap-2">
+          <Link to="/learn-and-earn/" className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] font-bold">
+            <ArrowLeft className="w-3.5 h-3.5" /> {tx({ vi: 'Trung tâm Mô phỏng', en: 'Sim Hub', zh: '模拟中心' })}
           </Link>
+          <span className="ml-auto inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/10 text-xs font-bold text-amber-300 tabular-nums">
+            <Coins className="w-3.5 h-3.5" /> {points} VNE
+          </span>
         </div>
-      )}
-
-      {/* Official VNEconomics Treasury Wallets */}
-      <section className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div className="p-5 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-3">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#146EBE] dark:text-sky-400">
-              {tx({ vi: "Ví Trung gian EVM Testnet (Sepolia / Base / Amoy)", en: "EVM Testnet Treasury (Sepolia / Base / Amoy)", zh: "EVM 测试网国库 (Sepolia / Base / Amoy)" })}
-            </span>
-            <button
-              type="button"
-              onClick={() => handleCopy('evm', VNE_EVM_TREASURY_ADDRESS)}
-              className="px-2.5 py-1 rounded-lg bg-paper-200 dark:bg-ink-800 text-xs font-bold inline-flex items-center gap-1"
-            >
-              {copiedAddr === 'evm' ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
-              {copiedAddr === 'evm' ? (tx({ vi: "Đã chép", en: "Copied", zh: "已复制" })) : tx({ vi: "Sao chép", en: "Copy", zh: "复制" })}
-            </button>
-          </div>
-          <div className="p-3 rounded-xl bg-paper-100 dark:bg-ink-950 font-mono text-xs break-all border border-paper-200 dark:border-ink-800">
-            {VNE_EVM_TREASURY_ADDRESS}
-          </div>
-          <div className="flex flex-wrap gap-2 text-xs">
-            <a
-              href="https://www.alchemy.com/faucets/base-sepolia"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-[#146EBE] font-semibold hover:underline"
-            >
-              <Fuel className="w-3.5 h-3.5" /> Base Sepolia Faucet <ExternalLink className="w-3 h-3" />
-            </a>
-            <span>•</span>
-            <a
-              href={`https://sepolia.basescan.org/address/${VNE_EVM_TREASURY_ADDRESS}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400 font-semibold hover:underline"
-            >
-              BaseScan Explorer <ExternalLink className="w-3 h-3" />
-            </a>
-          </div>
-        </div>
-
-        <div className="p-5 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-3">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-              {tx({ vi: "Ví Trung gian Cardano Preprod Testnet (tADA)", en: "Cardano Preprod Treasury (tADA)", zh: "Cardano Preprod 国库 (tADA)" })}
-            </span>
-            <button
-              type="button"
-              onClick={() => handleCopy('cardano', VNE_CARDANO_TESTNET_TREASURY)}
-              className="px-2.5 py-1 rounded-lg bg-paper-200 dark:bg-ink-800 text-xs font-bold inline-flex items-center gap-1"
-            >
-              {copiedAddr === 'cardano' ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
-              {copiedAddr === 'cardano' ? (tx({ vi: "Đã chép", en: "Copied", zh: "已复制" })) : tx({ vi: "Sao chép", en: "Copy", zh: "复制" })}
-            </button>
-          </div>
-          <div className="p-3 rounded-xl bg-paper-100 dark:bg-ink-950 font-mono text-[11px] break-all border border-paper-200 dark:border-ink-800">
-            {VNE_CARDANO_TESTNET_TREASURY}
-          </div>
-          <div className="flex flex-wrap gap-2 text-xs">
-            <a
-              href="https://docs.cardano.org/cardano-testnets/tools/faucet/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-indigo-600 dark:text-indigo-400 font-semibold hover:underline"
-            >
-              <Fuel className="w-3.5 h-3.5" /> Cardano Preprod Faucet <ExternalLink className="w-3 h-3" />
-            </a>
-            <span>•</span>
-            <a
-              href={`https://preprod.cardanoscan.io/address/${VNE_CARDANO_TESTNET_TREASURY}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400 font-semibold hover:underline"
-            >
-              Preprod CardanoScan <ExternalLink className="w-3 h-3" />
-            </a>
-          </div>
-        </div>
+        <h1 className="font-serif text-2xl sm:text-4xl font-bold leading-tight">
+          {tx({ vi: 'Gửi token thử, nhận VNE Points', en: 'Send test tokens, get VNE Points', zh: '发送测试代币，获得 VNE 积分' })}
+        </h1>
+        <p className="text-sm sm:text-base text-sky-50/90 max-w-3xl">
+          {tx({
+            vi: 'Tập gửi một giao dịch blockchain thật mà không tốn đồng nào. Máy chủ đọc thẳng từ 6 mạng thử, thấy đúng giao dịch của bạn mới cộng điểm.',
+            en: 'Practise sending a real blockchain transaction at no cost. The server reads 6 testnets directly and credits you only when it finds your transaction.',
+            zh: '零成本练习发送一笔真实的区块链交易。服务器直接读取 6 个测试网，确认是你的交易后才记分。',
+          })}
+        </p>
+        <p className="inline-flex items-start gap-1.5 text-xs text-sky-50/90">
+          <ShieldCheck className="w-4 h-4 shrink-0 text-emerald-300" />
+          {tx({ vi: 'Chỉ dùng mạng thử. Trang không bao giờ hỏi khóa riêng hay 12 từ khôi phục.', en: 'Testnets only. This page never asks for a private key or recovery words.', zh: '仅限测试网。本页绝不索要私钥或助记词。' })}
+        </p>
       </section>
 
-      {notice && (
-        <div
-          className={`p-3.5 rounded-xl border text-xs font-semibold ${
-            notice.ok
-              ? 'bg-emerald-50 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300'
-              : 'bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-300'
-          }`}
-        >
-          {notice.msg}
-        </div>
-      )}
+      <SwapDesk status={status} onHistory={setHistory} />
 
-      {/* Swap Packages & Execution */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-7 p-6 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-4">
-          <h2 className="font-serif text-lg font-bold flex items-center gap-2">
-            <ArrowLeftRight className="w-5 h-5 text-[#146EBE]" />
-            {tx({ vi: "1. Chọn gói quy đổi Token Testnet", en: "1. Choose Swap Package", zh: "1. 选择测试网代币兑换包" })}
+      {history.length > 0 && <History list={history} />}
+
+      <section className="space-y-3" aria-labelledby="tn-path">
+        <div className="flex flex-wrap items-center gap-2">
+          <h2 id="tn-path" className="font-bold text-lg inline-flex items-center gap-2">
+            <BookOpen className="w-5 h-5 text-[#146EBE]" /> {tx({ vi: `6 bài thực hành, khoảng ${totalMin} phút`, en: `6 hands-on lessons, about ${totalMin} minutes`, zh: `6 个动手实验，约 ${totalMin} 分钟` })}
           </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {TESTNET_SWAP_PACKAGES.map((pkg) => (
-              <button
-                key={pkg.id}
-                type="button"
-                onClick={() => setSelectedPkgId(pkg.id)}
-                className={`p-4 rounded-xl border text-left transition-all space-y-1 ${
-                  selectedPkgId === pkg.id
-                    ? 'border-[#146EBE] bg-[#146EBE]/10 dark:bg-sky-950/40'
-                    : 'border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950 hover:border-[#146EBE]'
-                }`}
-              >
-                <div className="text-[11px] font-bold uppercase text-[#146EBE] dark:text-sky-400">
-                  {pkg.chainFamily === 'evm' ? 'EVM Testnet' : 'Cardano Preprod'}
-                </div>
-                <div className="text-xs font-bold text-ink-950 dark:text-paper-50">
-                  {isEn ? pkg.titleEn : pkg.titleVi}
-                </div>
-              </button>
-            ))}
-          </div>
-
-          <div className="pt-2 space-y-3 border-t border-paper-200 dark:border-ink-800">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-ink-500">
-              {tx({ vi: "2. Kết nối / Chuyển sang Ví Testnet & Gửi trực tiếp", en: "2. Connect Testnet Wallet & Send Directly", zh: "2. 连接测试网钱包并直接转账" })}
-            </h3>
-            {selectedPkg.chainFamily === 'evm' ? (
-              <div className="flex flex-wrap items-center gap-2.5">
-                <button
-                  type="button"
-                  onClick={handleConnectEvm}
-                  className="px-4 py-2.5 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950 text-xs font-bold inline-flex items-center gap-1.5"
-                >
-                  <Wallet className="w-4 h-4 text-[#146EBE]" />
-                  {evm ? `${evm.address.slice(0, 6)}...${evm.address.slice(-4)}` : tx({ vi: "Kết nối Ví EVM", en: "Connect EVM Wallet", zh: "连接 EVM 钱包" })}
-                </button>
-                {evm?.isMainnetDanger && (
-                  <button
-                    type="button"
-                    onClick={() => switchToBaseSepolia().then(handleConnectEvm)}
-                    className="px-4 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-bold"
-                  >
-                    {tx({ vi: "Chuyển sang Base Sepolia", en: "Switch to Base Sepolia", zh: "切换至 Base Sepolia" })}
-                  </button>
-                )}
-                <button
-                  type="button"
-                  disabled={busy}
-                  onClick={handleDirectEvmSend}
-                  className="px-5 py-2.5 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-bold inline-flex items-center gap-1.5"
-                >
-                  {busy && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
-                  {isEn ? `Send ${selectedPkg.amountLabel} & Claim +${selectedPkg.vneReward} VNE` : `Gửi ${selectedPkg.amountLabel} & Nhận +${selectedPkg.vneReward} VNE`}
-                </button>
-              </div>
-            ) : (
-              <div className="flex flex-wrap items-center gap-2">
-                {(cardanoWallets.length > 0 ? cardanoWallets : ['eternl', 'lace', 'vespr']).map((w) => (
-                  <button
-                    key={w}
-                    type="button"
-                    onClick={() => handleConnectCardano(w)}
-                    className="px-3.5 py-2 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950 text-xs font-bold uppercase"
-                  >
-                    {cardano?.walletId === w ? `${w} ✓` : w}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
+          <span className="text-xs text-ink-500 tabular-nums">
+            {tx({ vi: 'Đã xong', en: 'Done', zh: '已完成' })} {done.size}/{TN_MODULES.length}
+          </span>
+          {done.size > 0 && (
+            <button type="button" onClick={reset} className="ml-auto inline-flex items-center gap-1 text-[11px] font-semibold text-ink-500 hover:text-red-600">
+              <RotateCcw className="w-3.5 h-3.5" /> {tx({ vi: 'Xóa tiến độ', en: 'Clear progress', zh: '清除进度' })}
+            </button>
+          )}
         </div>
-
-        {/* Verify txHash Form */}
-        <form
-          onSubmit={handleManualTxVerify}
-          className="lg:col-span-5 p-6 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-4"
-        >
-          <h2 className="font-serif text-lg font-bold">
-            {tx({ vi: "3. Xác nhận mã giao dịch (txHash) đã chuyển", en: "3. Verify Submitted Testnet txHash", zh: "3. 验证提交的测试网 txHash" })}
-          </h2>
-          <p className="text-xs text-ink-600 dark:text-ink-400 leading-relaxed">
-            {tx({ vi: "Nếu bạn đã chuyển Testnet ETH hoặc tADA trực tiếp từ ví vào địa chỉ ví trung gian VNEconomics ở trên, dán mã giao dịch (txHash) vào đây để quy đổi VNE Points (mỗi txHash chỉ dùng 1 lần).", en: "If you transferred Testnet ETH or tADA directly from your wallet to the VNEconomics treasury address above, paste the txHash here to redeem VNE Points (1 redemption per txHash).", zh: "如果您已直接从钱包将测试网 ETH 或 tADA 转入上述 VNEconomics 国库地址，请在此处粘贴 txHash 以兑换 VNE 积分（每个 txHash 仅限兑换一次）。" })}
+        <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-2.5">
+          {TN_MODULES.map((m, i) => (
+            <ModuleCard key={m.id} m={m} index={i} done={done.has(m.id)} />
+          ))}
+        </div>
+        {all && (
+          <p className="flex flex-wrap items-center gap-2 rounded-xl border border-amber-300 bg-amber-50 dark:bg-amber-950/30 px-4 py-3 text-sm font-semibold">
+            <Award className="w-5 h-5 text-amber-600" /> {tx({ vi: 'Bạn đã xong cả 6 bài.', en: 'You have finished all 6 lessons.', zh: '你已完成全部 6 课。' })}
+            <Link to="/mo-phong/defi-lab/" className="text-[#146EBE] dark:text-sky-400 underline">
+              {tx({ vi: 'Học tiếp ở Phòng Thí nghiệm DeFi', en: 'Continue in the DeFi Lab', zh: '前往 DeFi 实验室继续学习' })}
+            </Link>
           </p>
-          <input
-            required
-            type="text"
-            value={manualTxHash}
-            onChange={(e) => setManualTxHash(e.target.value)}
-            placeholder="0x... or Cardano txHash"
-            className="w-full px-3.5 py-2.5 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950 font-mono text-xs"
-          />
-          <button
-            type="submit"
-            className="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold"
-          >
-            {isEn ? `Verify txHash & Credit +${selectedPkg.vneReward} VNE` : `Xác thực txHash & Cộng +${selectedPkg.vneReward} VNE`}
-          </button>
-        </form>
+        )}
       </section>
 
-      {/* Swap History */}
-      {history.length > 0 && (
-        <section className="p-6 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 space-y-3">
-          <h2 className="font-serif text-lg font-bold">
-            {tx({ vi: "Lịch sử Quy đổi Token Testnet", en: "Recent Testnet Swap Receipts", zh: "近期测试网兑换记录" })}
-          </h2>
-          <div className="space-y-2">
-            {history.map((item) => (
-              <div
-                key={item.id}
-                className="p-3 rounded-xl border border-paper-200 dark:border-ink-800 bg-paper-100 dark:bg-ink-950 flex flex-wrap items-center justify-between gap-2 text-xs"
-              >
-                <div>
-                  <strong className="text-emerald-700 dark:text-emerald-400">+{item.vneCredited} VNE</strong> •{' '}
-                  <span>{item.amountLabel}</span> • <span className="text-ink-500">{item.network}</span>
-                </div>
-                <span className="font-mono text-[11px] text-ink-500 truncate max-w-xs">{item.txHash}</span>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
+      <Faq />
+      <Sources />
     </div>
   );
 };
+
+export default TestnetSwapPage;

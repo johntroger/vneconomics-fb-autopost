@@ -874,6 +874,80 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             $schemas[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faqEntities];
         }
     }
+    // 4d-tn. Testnet Swap (/mo-phong/testnet-swap/ và /mo-phong/testnet-swap/<bài>/).
+    // Danh sách bài phải khớp src/features/sim/testnet/tnContent.ts (tests/testnet_lab.test.mjs kiểm).
+    elseif (count($segments) >= 2 && $segments[0] === 'mo-phong' && $segments[1] === 'testnet-swap') {
+        $L = static fn(string $vi, string $en, string $zh): string => $isZh ? $zh : ($isEn ? $en : $vi);
+        $li = $isZh ? 2 : ($isEn ? 1 : 0);
+        $escT = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
+        $tnModules = [
+            'vi-khoa-dia-chi' => ['Ví, khóa và địa chỉ: vì sao sai một ký tự là mất tiền', 'Wallets, keys and addresses: why one wrong character costs you', '钱包、密钥与地址：为什么错一个字符就会丢钱', 'Tạo khóa thử ngay trên trình duyệt, xem khóa công khai băm ra địa chỉ, để mã kiểm EIP-55 bắt lỗi gõ và thử nhận ra địa chỉ giả trong lịch sử ví.', 'Create a throwaway key in your browser, watch the public key hash into an address, let the EIP-55 checksum catch typos and try to spot a fake address in a wallet history.', '在浏览器中生成一次性密钥，观察公钥如何哈希成地址，用 EIP-55 校验捕捉输入错误，并尝试识别钱包历史中的假地址。'],
+            'mang-thu-va-faucet' => ['Mạng thử, chain ID và vòi nước: nhận token miễn phí đúng chỗ', 'Testnets, chain IDs and faucets: get free tokens the right way', '测试网、链 ID 与水龙头：正确领取免费代币', 'So sánh 6 mạng thử đang chạy bằng số liệu trực tiếp, chọn vòi nước hợp điều kiện của bạn, và luyện phản xạ phân biệt mạng thử với mạng tiền thật.', 'Compare 6 running testnets with live figures, pick a faucet that fits your situation, and train yourself to tell testnets from real-money networks.', '用实时数据比较 6 个运行中的测试网，挑选符合你条件的水龙头，并练习区分测试网与真钱网络。'],
+            'giai-phau-giao-dich' => ['Giải phẫu một giao dịch thật và chữ ký của nó', 'Anatomy of a real transaction and its signature', '解剖一笔真实交易及其签名', 'Dán txHash bất kỳ hoặc lấy giao dịch vừa xảy ra để soi từng trường. Sau đó tự ký một giao dịch, sửa một con số và xem chữ ký tố cáo ra sao.', 'Paste any txHash or grab one that just happened and inspect every field. Then sign a transaction yourself, change one number and see how the signature gives it away.', '粘贴任意 txHash 或抓取刚发生的交易，逐个字段查看。然后亲自签署一笔交易，改动一个数字，看签名如何揭穿它。'],
+            'phi-gas-eip-1559' => ['Phí gas và EIP-1559: đặt phí sao cho không kẹt, không phí', 'Gas and EIP-1559: set a fee that neither sticks nor overpays', 'Gas 与 EIP-1559：费用如何设置才不卡单也不浪费', 'Kéo độ đầy của khối để thấy phí cơ sở leo thang, đặt phí tối đa và tiền boa rồi xem giao dịch được nhận hay bị kẹt, phần nào bị đốt, phần nào hoàn lại.', 'Drag block fullness to see the base fee climb, set a max fee and tip, then see whether the transaction lands or sticks, what is burned and what comes back.', '拖动区块占用率，观察基础费上升；设置最高费用与小费，看交易是被打包还是卡住，多少被销毁、多少退回。'],
+            'chu-ky-phe-duyet-lua-dao' => ['Ký hay từ chối: phê duyệt vô hạn và 8 yêu cầu ký', 'Sign or reject: unlimited approvals and 8 wallet requests', '签还是拒：无限授权与8 个钱包请求', 'Giải mã dữ liệu giao dịch để đọc được approve, permit, setApprovalForAll đang xin gì. Sau đó bước vào đấu trường 8 cửa sổ ví và quyết định ký hay từ chối.', 'Decode transaction data to read what approve, permit and setApprovalForAll really ask for. Then enter an arena of 8 wallet pop-ups and decide whether to sign.', '解码交易数据，读懂 approve、permit、setApprovalForAll 究竟在索要什么。然后进入 8 个钱包弹窗的竞技场，决定签还是拒。'],
+            'hoan-doi-xuyen-chuoi-htlc' => ['Hoán đổi xuyên chuỗi: HTLC và cầu nối', 'Cross-chain swaps: HTLCs and bridges', '跨链兑换：HTLC 与跨链桥', 'Hai người không tin nhau đổi ETH lấy ADA thế nào mà không cần trung gian? Chỉnh thời hạn khóa, cho một bên bỏ chạy và tìm ra cấu hình khiến một người mất trắng.', 'How can two strangers swap ETH for ADA without a middleman? Tune the timelocks, let one side walk away and find the setting that leaves someone with nothing.', '两个互不信任的人如何在没有中介的情况下用 ETH 换 ADA？调整时间锁，让一方逃跑，找出会让某人血本无归的设置。'],
+        ];
+        $tnFaq = [
+            ['Đổi token testnet lấy VNE Points có mất tiền không?', 'Does swapping testnet tokens for VNE Points cost money?', '用测试网代币兑换 VNE 积分要花钱吗？', 'Không. Token thử được phát miễn phí ở vòi nước và không có giá trị. VNE Points là điểm học tập, không đổi ra tiền. Chỉ gửi trên mạng thử, tuyệt đối không gửi ETH, POL, BNB hay ADA thật vào địa chỉ nhận.', 'No. Test tokens are free from faucets and have no value. VNE Points are learning points and cannot be cashed out. Send on testnets only, never real ETH, POL, BNB or ADA.', '不用。测试代币由水龙头免费发放，没有价值。VNE 积分是学习积分，不能兑现。只在测试网发送，切勿发送真实的 ETH、POL、BNB 或 ADA。'],
+            ['Vì sao số tiền phải gửi lại lẻ như 0.001000482913?', 'Why is the amount so odd, like 0.001000482913?', '为什么金额这么零碎，例如 0.001000482913？', 'Sáu chữ số cuối là mã riêng của tài khoản bạn. Ai cũng xem được giao dịch trên blockchain, nên mã này giúp máy chủ biết chính bạn đã gửi. Gửi số tròn thì giao dịch vẫn thành công trên mạng nhưng trang không cộng điểm được.', 'The last six digits are your account’s personal code. Anyone can see transactions on a blockchain, so the code tells the server that you were the sender. A round amount still goes through on-chain, but the page cannot credit it.', '最后六位数字是你账户的专属代码。区块链上的交易人人可见，代码让服务器知道确实是你发送的。发送整数金额在链上仍会成功，但本页无法记分。'],
+            ['Phải chờ bao lâu mới được cộng điểm?', 'How long until the points arrive?', '多久才能到账？', 'Trang chờ 3 đến 10 xác nhận tùy mạng, thường dưới một phút trên Base, Arbitrum, Polygon, BNB và khoảng một phút trên Sepolia. Cardano Preprod có thể mất vài phút. Bạn đóng trang rồi quay lại vẫn được, tiến trình được giữ trên trình duyệt.', 'The page waits for 3 to 10 confirmations depending on the network: usually under a minute on Base, Arbitrum, Polygon and BNB, about a minute on Sepolia, and a few minutes on Cardano Preprod. You can close the page and return; progress is kept in your browser.', '本页按网络等待 3 至 10 次确认：Base、Arbitrum、Polygon、BNB 通常不到一分钟，Sepolia 约一分钟，Cardano Preprod 可能需要几分钟。可以关闭页面稍后回来，进度保存在浏览器中。'],
+            ['Mạng Sepolia có sắp ngừng không?', 'Is Sepolia about to shut down?', 'Sepolia 快要停用了吗？', 'Kế hoạch ban đầu là ngừng vào 30/9/2026, nhưng tới tháng 12/2026 mạng vẫn chạy vì mạng thay thế chưa ra mắt. Đề xuất mới nhất là duy trì tới giữa hoặc cuối năm 2027. Khi có mạng mới, trang sẽ bổ sung.', 'The original plan was to retire it on 30 September 2026, but it is still running in December 2026 because its replacement has not launched. The latest proposal keeps it until mid to late 2027. New networks will be added here when they arrive.', '原计划于 2026 年 9 月 30 日停用，但由于替代网络尚未上线，2026 年 12 月仍在运行。最新提案是维持到 2027 年中后期。新网络上线后本页会补充。'],
+            ['Không có ví thì học được không?', 'Can I learn without a wallet?', '没有钱包也能学吗？', 'Được. Cả 6 bài chạy ngay trên trình duyệt, khóa thử được tạo tại chỗ và không gửi đi đâu. Bài 3 cho bạn soi giao dịch thật đang diễn ra mà không cần ví.', 'Yes. All 6 lessons run in the browser, and practice keys are created locally and never sent anywhere. Lesson 3 lets you inspect real transactions as they happen, no wallet needed.', '可以。6 课都在浏览器中运行，练习密钥在本地生成，不会发送到任何地方。第 3 课无需钱包即可查看正在发生的真实交易。'],
+        ];
+        $tnBase = $baseUrl . $localePrefix . '/mo-phong/testnet-swap/';
+        $modSlug = $segments[2] ?? '';
+        $courseName = $L('Testnet Swap', 'Testnet Swap', '测试网兑换');
+        $listHtml = '<ol>';
+        foreach ($tnModules as $slug => $t) {
+            $listHtml .= '<li><a href="' . $escT($tnBase . $slug . '/') . '">' . $escT($t[$li]) . '</a>: ' . $escT($t[$li + 3]) . '</li>';
+        }
+        $listHtml .= '</ol>';
+        if ($modSlug !== '' && isset($tnModules[$modSlug])) {
+            $t = $tnModules[$modSlug];
+            $idx = array_search($modSlug, array_keys($tnModules), true) + 1;
+            $title = $t[$li] . ': ' . $L('bài ' . $idx . ' Testnet Swap | VNEconomics', 'lesson ' . $idx . ' Testnet Swap | VNEconomics', '第 ' . $idx . ' 课 测试网兑换 | VNEconomics');
+            $desc = $t[$li + 3] . ' ' . $L('Bài thực hành miễn phí trên trình duyệt, có câu hỏi kiểm tra.', 'Free hands-on lesson in your browser with a quick check.', '浏览器内免费动手实验，附测验。');
+            $bodyHtml = '<section><h1>' . $escT($t[$li]) . '</h1><p>' . $escT($desc) . '</p><h2>' . $escT($L('Các bài trong phòng thí nghiệm', 'Lessons in this lab', '实验室课程')) . '</h2>' . $listHtml
+                . '<p><a href="' . $escT($tnBase) . '">' . $escT('← ' . $courseName) . '</a></p></section>';
+            $schemas[] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'LearningResource',
+                'name' => $t[$li],
+                'description' => $desc,
+                'url' => $tnBase . $modSlug . '/',
+                'learningResourceType' => 'Interactive simulation',
+                'educationalLevel' => 'Beginner',
+                'isAccessibleForFree' => true,
+                'isPartOf' => ['@type' => 'Course', 'name' => $courseName, 'url' => $tnBase],
+            ];
+        } else {
+            $title = $L('Testnet Swap: đổi token thử lấy VNE Points, học ví, gas và chống lừa ký | VNEconomics', 'Testnet Swap: trade test tokens for VNE Points and learn wallets, gas and signing scams | VNEconomics', '测试网兑换：用测试代币换 VNE 积分，学习钱包、Gas 与签名防骗 | VNEconomics');
+            $desc = $L(
+                'Đổi token miễn phí trên Base, Ethereum, Arbitrum Sepolia, Polygon Amoy, BNB Testnet và Cardano Preprod lấy VNE Points, xác minh trực tiếp trên blockchain. Kèm 6 bài thực hành về ví, vòi nước, giao dịch, phí gas, ký an toàn và hoán đổi xuyên chuỗi.',
+                'Swap free tokens on Base, Ethereum and Arbitrum Sepolia, Polygon Amoy, BNB Testnet and Cardano Preprod for VNE Points, verified directly on-chain. Includes 6 hands-on lessons on wallets, faucets, transactions, gas, safe signing and cross-chain swaps.',
+                '将 Base、Ethereum、Arbitrum Sepolia、Polygon Amoy、BNB 测试网与 Cardano Preprod 上的免费代币兑换为 VNE 积分，直接在区块链上验证。附 6 个动手实验：钱包、水龙头、交易、Gas、安全签名与跨链兑换。'
+            );
+            $faqHtml = '';
+            $faqEntities = [];
+            foreach ($tnFaq as $f) {
+                $faqHtml .= '<h3>' . $escT($f[$li]) . '</h3><p>' . $escT($f[$li + 3]) . '</p>';
+                $faqEntities[] = ['@type' => 'Question', 'name' => $f[$li], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[$li + 3]]];
+            }
+            $bodyHtml = '<section><h1>' . $escT($courseName) . '</h1><p>' . $escT($desc) . '</p><h2>' . $escT($L('Lộ trình 6 bài', 'The 6-lesson path', '6 课学习路线')) . '</h2>' . $listHtml
+                . '<h2>' . $escT($L('Câu hỏi thường gặp', 'Frequently asked questions', '常见问题')) . '</h2>' . $faqHtml . '</section>';
+            $schemas[] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'Course',
+                'name' => $courseName,
+                'description' => $desc,
+                'url' => $tnBase,
+                'isAccessibleForFree' => true,
+                'provider' => ['@type' => 'Organization', 'name' => 'VNEconomics', 'url' => $baseUrl . '/'],
+            ];
+            $schemas[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faqEntities];
+        }
+    }
     // 4d2. Phòng Thí nghiệm DAO & DRep (/mo-phong/dao-drep/ và /mo-phong/dao-drep/<bài>/).
     // Danh sách bài phải khớp src/features/sim/dao/daoContent.ts (tests/dao_lab.test.mjs kiểm).
     elseif (count($segments) >= 2 && $segments[0] === 'mo-phong' && $segments[1] === 'dao-drep') {

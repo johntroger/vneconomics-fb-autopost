@@ -285,23 +285,41 @@ if ($method === 'POST') {
         }
     }
 
+    // Đổi token testnet lấy điểm: máy chủ tự đọc blockchain và tự quyết số điểm, không tin số trình duyệt gửi lên
     if ($action === 'testnet_swap') {
-        $txHash = strtolower(vneSanitizePlainText((string)($body['tx_hash'] ?? ''), 120));
-        $points = max(10, min(250, (int)($body['points'] ?? 50)));
-        $network = vneSanitizePlainText((string)($body['network'] ?? 'Testnet'), 80);
-        $amountLabel = vneSanitizePlainText((string)($body['amount_label'] ?? ''), 80);
-        if (strlen($txHash) < 16) {
+        require_once __DIR__ . '/core/testnet_chain.php';
+        vneEnforceRateLimit('testnet_swap', 12, 60);
+        $chain = (string)($body['chain'] ?? '');
+        $txHash = strtolower(trim((string)($body['tx_hash'] ?? '')));
+        if (!isset(VNE_TN_CHAINS[$chain])) {
+            vneJsonError('Mạng không được hỗ trợ.', 400, 'INVALID_CHAIN');
+        }
+        if (!vneTnValidTx($chain, $txHash)) {
             vneJsonError('Mã giao dịch Testnet (txHash) không hợp lệ.', 400, 'INVALID_TX_HASH');
         }
+        $verdict = vneTnJudge($chain, vneTnReadTx($chain, $txHash), vneTnCode($uid));
+        if ($verdict['state'] !== 'confirmed') {
+            vneJsonError('Giao dịch chưa đạt điều kiện đổi điểm.', 422, 'TX_NOT_VERIFIED', $verdict);
+        }
+        $points = (int)$verdict['vne'];
+        $network = VNE_TN_CHAINS[$chain]['name'];
 
         $idem = "swap_{$txHash}";
-        $dayStart = gmdate('Y-m-d 00:00:00');
-        $dayEnd = gmdate('Y-m-d 00:00:00', strtotime('+1 day'));
+        // Ngày tính theo giờ Việt Nam, khớp với hạn mức hiển thị trên trang
+        $dayStart = gmdate('Y-m-d H:i:s', strtotime(vneLearnToday() . ' 00:00:00 UTC') - 7 * 3600);
         $pdo->beginTransaction();
         try {
             ensureServerDailyPointsReset($pdo, $userId);
-            $capStmt = $pdo->prepare("SELECT COALESCE(SUM(points_delta), 0) FROM user_point_events WHERE user_id = :u AND action_type = 'testnet_tx' AND created_at >= :ds AND created_at < :de");
-            $capStmt->execute([':u' => $userId, ':ds' => $dayStart, ':de' => $dayEnd]);
+            // Khóa dòng điểm để hai yêu cầu đồng thời không cùng vượt hạn mức
+            $pdo->prepare("SELECT total_points FROM user_points WHERE user_id = :u FOR UPDATE")->execute([':u' => $userId]);
+            $dup = $pdo->prepare("SELECT 1 FROM user_point_events WHERE idempotency_key = :k LIMIT 1");
+            $dup->execute([':k' => $idem]);
+            if ($dup->fetch()) {
+                $pdo->rollBack();
+                vneJsonError('Giao dịch Testnet này đã được quy đổi trước đó.', 409, 'TX_ALREADY_REDEEMED');
+            }
+            $capStmt = $pdo->prepare("SELECT COALESCE(SUM(points_delta), 0) FROM user_point_events WHERE user_id = :u AND action_type = 'testnet_tx' AND created_at >= :ds");
+            $capStmt->execute([':u' => $userId, ':ds' => $dayStart]);
             $todayTotal = (int)$capStmt->fetchColumn();
             if ($todayTotal + $points > 500) {
                 $pdo->rollBack();
@@ -312,7 +330,7 @@ if ($method === 'POST') {
             $ins->execute([
                 ':u'  => $userId,
                 ':p'  => $points,
-                ':r'  => "Testnet Swap ({$network} • {$amountLabel})",
+                ':r'  => "Testnet Swap ({$network})",
                 ':k'  => $idem,
                 ':tx' => $txHash,
             ]);
@@ -326,7 +344,7 @@ if ($method === 'POST') {
             $pdo->commit();
             vneJsonSuccess(['points_added' => $points, 'tx_hash' => $txHash]);
         } catch (\Throwable $e) {
-            $pdo->rollBack();
+            if ($pdo->inTransaction()) $pdo->rollBack();
             vneJsonError('Không thể xác nhận quy đổi Testnet lúc này.', 500);
         }
     }

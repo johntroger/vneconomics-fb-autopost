@@ -551,6 +551,12 @@ export function claimPracticePoints(points: number, reason: string): {
   };
 }
 
+/** Cộng điểm đã được máy chủ xác minh và ghi nhận riêng (đổi testnet): chỉ cập nhật ví trên trình duyệt. */
+export function creditVerifiedPoints(points: number, reason: string): VnePointsState {
+  recordLearningActivity('practice');
+  return mutatePoints(points, reason, 'practice');
+}
+
 export async function syncPointsAndUnlocksFromServer(): Promise<void> {
   try {
     const token = await getFirebaseIdToken();

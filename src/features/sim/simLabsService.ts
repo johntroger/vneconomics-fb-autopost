@@ -1,5 +1,4 @@
 import { getLanguage } from '../../core/i18n/i18nService.ts';
-import { getFirebaseIdToken } from '../account/accountService.ts';
 import {
   claimPracticePoints,
   getPointsState,
@@ -12,9 +11,6 @@ export const VNE_EVM_TREASURY_ADDRESS = '0x1A81221CF769d8C3398b168Dc974D945ef9F0
 export const VNE_CARDANO_TESTNET_TREASURY =
   'addr_test1qqseqvzja43nym3lgx5axlan8vx6s4eefrz49d4j5058up88qycgf9g0klaaf4v02hg2neq4njqp8u670hg27nel52eql9d023';
 
-export const DAILY_SWAP_CAP_VNE = 500;
-
-const KEY_SWAP_HISTORY = 'vne_testnet_swaps_v1';
 const KEY_DEFI_STAKES = 'vne_sim_defi_stakes_v1';
 const KEY_DAO_PROPOSALS = 'vne_sim_dao_proposals_v1';
 
@@ -59,9 +55,9 @@ export const SIM_MENU_ITEMS: SimMenuEntry[] = [
     titleVi: 'Đổi Token Testnet → VNE Points',
     titleEn: 'Swap Testnet Tokens → VNE Points',
     titleZh: '测试网代币兑换 → VNE 积分',
-    descVi: 'Chuyển Testnet ETH / tADA vào ví VNEconomics nhận điểm',
-    descEn: 'Send Testnet ETH / tADA to VNEconomics treasury for points',
-    descZh: '将测试网 ETH / tADA 转入 VNEconomics 金库获取积分',
+    descVi: '6 mạng thử, xác minh thật trên blockchain, 6 bài về ví, gas, chống lừa ký',
+    descEn: '6 testnets, real on-chain checks, 6 lessons on wallets, gas and signing scams',
+    descZh: '6 个测试网、真实链上验证，6 课讲钱包、Gas 与签名骗局',
     accentColor: '#0EA5E9',
   },
   {
@@ -261,66 +257,6 @@ export function getSimMenuGroups(): Array<SimMenuGroup & { items: SimMenuEntry[]
   }));
 }
 
-export interface TestnetSwapPackage {
-  id: string;
-  chainFamily: 'evm' | 'cardano';
-  amountLabel: string;
-  amountWeiHex?: string;
-  vneReward: number;
-  titleVi: string;
-  titleEn: string;
-}
-
-export const TESTNET_SWAP_PACKAGES: TestnetSwapPackage[] = [
-  {
-    id: 'evm_starter',
-    chainFamily: 'evm',
-    amountLabel: '0.001 Testnet ETH',
-    amountWeiHex: '0x38d7ea4c68000', // 0.001 ETH = 10^15 wei
-    vneReward: 50,
-    titleVi: 'Gói EVM Khởi đầu (0.001 Testnet ETH → +50 VNE)',
-    titleEn: 'EVM Starter Pack (0.001 Testnet ETH → +50 VNE)',
-  },
-  {
-    id: 'evm_pro',
-    chainFamily: 'evm',
-    amountLabel: '0.005 Testnet ETH',
-    amountWeiHex: '0x11c37937e08000', // 0.005 ETH = 5 * 10^15 wei
-    vneReward: 250,
-    titleVi: 'Gói EVM Nâng cao (0.005 Testnet ETH → +250 VNE)',
-    titleEn: 'EVM Pro Pack (0.005 Testnet ETH → +250 VNE)',
-  },
-  {
-    id: 'cardano_starter',
-    chainFamily: 'cardano',
-    amountLabel: '5 tADA (Preprod)',
-    vneReward: 50,
-    titleVi: 'Gói Cardano Preprod (5 tADA → +50 VNE)',
-    titleEn: 'Cardano Preprod Pack (5 tADA → +50 VNE)',
-  },
-  {
-    id: 'cardano_pro',
-    chainFamily: 'cardano',
-    amountLabel: '20 tADA (Preprod)',
-    vneReward: 200,
-    titleVi: 'Gói Cardano Nâng cao (20 tADA → +200 VNE)',
-    titleEn: 'Cardano Pro Pack (20 tADA → +200 VNE)',
-  },
-];
-
-export interface TestnetSwapRecord {
-  id: string;
-  packageId: string;
-  chainFamily: 'evm' | 'cardano';
-  network: string;
-  fromAddress: string;
-  treasuryAddress: string;
-  txHash: string;
-  amountLabel: string;
-  vneCredited: number;
-  createdAt: string;
-}
-
 function safeRead<T>(key: string, fallback: T): T {
   try {
     const raw = localStorage.getItem(key);
@@ -336,110 +272,6 @@ function safeWrite(key: string, val: unknown): void {
   } catch {
     // Ignore storage errors
   }
-}
-
-export function getSwapHistory(): TestnetSwapRecord[] {
-  return safeRead<TestnetSwapRecord[]>(KEY_SWAP_HISTORY, []);
-}
-
-export function getTodaySwappedVne(): number {
-  const today = new Date().toLocaleDateString('en-CA');
-  return getSwapHistory()
-    .filter((s) => s.createdAt.slice(0, 10) === today)
-    .reduce((sum, s) => sum + s.vneCredited, 0);
-}
-
-export function executeTestnetSwap(params: {
-  pkg: TestnetSwapPackage;
-  network: string;
-  fromAddress: string;
-  txHash: string;
-}): { ok: boolean; message: string; record?: TestnetSwapRecord } {
-  const isEn = getLanguage() !== 'vi';
-  if (!hasRegisteredAccount()) {
-    return {
-      ok: false,
-      message: tx({ vi: "Vui lòng đăng ký tài khoản VNEconomics trước khi quy đổi Token Testnet lấy VNE Points vào ví.", en: "Please register a VNEconomics account before swapping Testnet tokens into VNE Points.", zh: "将测试网代币兑换为 VNE 积分前，请先注册 VNEconomics 账户。" }),
-    };
-  }
-
-  const cleanTx = params.txHash.trim();
-  if (cleanTx.length < 16) {
-    return {
-      ok: false,
-      message: tx({ vi: "Mã giao dịch (txHash) không hợp lệ.", en: "Invalid transaction hash (txHash).", zh: "无效的交易哈希 (txHash)。" }),
-    };
-  }
-
-  const history = getSwapHistory();
-  if (history.some((h) => h.txHash.toLowerCase() === cleanTx.toLowerCase())) {
-    return {
-      ok: false,
-      message: tx({ vi: "Mã giao dịch (txHash) này đã được sử dụng để quy đổi VNE Points trước đó.", en: "This transaction hash has already been redeemed for VNE Points.", zh: "该交易哈希已被用于兑换 VNE 积分。" }),
-    };
-  }
-
-  const todayTotal = getTodaySwappedVne();
-  if (todayTotal + params.pkg.vneReward > DAILY_SWAP_CAP_VNE) {
-    return {
-      ok: false,
-      message: isEn
-        ? `Daily Testnet Swap limit (${DAILY_SWAP_CAP_VNE} VNE/day) reached. Remaining today: ${Math.max(0, DAILY_SWAP_CAP_VNE - todayTotal)} VNE.`
-        : `Đã đạt hạn mức quy đổi Testnet trong ngày (${DAILY_SWAP_CAP_VNE} VNE/ngày). Hạn mức còn lại hôm nay: ${Math.max(0, DAILY_SWAP_CAP_VNE - todayTotal)} VNE.`,
-    };
-  }
-
-  const treasuryAddress =
-    params.pkg.chainFamily === 'evm' ? VNE_EVM_TREASURY_ADDRESS : VNE_CARDANO_TESTNET_TREASURY;
-
-  const rewardRes = claimPracticePoints(
-    params.pkg.vneReward,
-    isEn
-      ? `Testnet Swap (${params.pkg.amountLabel}) • ${cleanTx.slice(0, 12)}...`
-      : `Quy đổi Testnet (${params.pkg.amountLabel}) • ${cleanTx.slice(0, 12)}...`,
-  );
-
-  if (!rewardRes.ok) {
-    return { ok: false, message: rewardRes.message };
-  }
-
-  const record: TestnetSwapRecord = {
-    id: `swap_${Date.now()}`,
-    packageId: params.pkg.id,
-    chainFamily: params.pkg.chainFamily,
-    network: params.network,
-    fromAddress: params.fromAddress,
-    treasuryAddress,
-    txHash: cleanTx,
-    amountLabel: params.pkg.amountLabel,
-    vneCredited: params.pkg.vneReward,
-    createdAt: new Date().toISOString(),
-  };
-  safeWrite(KEY_SWAP_HISTORY, [record, ...history].slice(0, 50));
-
-  // Sync to backend game.php if Firebase JWT is active
-  void getFirebaseIdToken().then((token) => {
-    if (!token) return;
-    return fetch('/api/game.php', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-      body: JSON.stringify({
-        action: 'testnet_swap',
-        tx_hash: cleanTx,
-        points: params.pkg.vneReward,
-        network: params.network,
-        amount_label: params.pkg.amountLabel,
-      }),
-    });
-  }).catch(() => {});
-
-  return {
-    ok: true,
-    record,
-    message: isEn
-      ? `Verified txHash! +${params.pkg.vneReward} VNE Points credited to your wallet.`
-      : `Đã xác nhận giao dịch Testnet! Cộng +${params.pkg.vneReward} VNE Points vào ví của bạn.`,
-  };
 }
 
 // ============================================================================
