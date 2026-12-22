@@ -1,5 +1,5 @@
 /**
- * Nội dung tĩnh của Trung tâm Learn & Earn (/learn-and-earn/): 7 mục, 9 phòng thí nghiệm, 6 lộ trình, bảng kiếm điểm, FAQ.
+ * Nội dung tĩnh của Trung tâm Learn & Earn (/learn-and-earn/): 7 mục, 10 phòng thí nghiệm, 6 lộ trình, bảng kiếm điểm, FAQ.
  * api/ssr_render.php và api/sitemap.php liệt kê cùng slug (tests/learn_earn_hub.test.mjs kiểm).
  */
 export interface Tri {
@@ -38,9 +38,9 @@ export const HUB_SECTIONS: HubSectionMeta[] = [
     tab: { vi: 'Lộ trình', en: 'Paths', zh: '路线' },
     title: { vi: 'Lộ trình học theo mục tiêu', en: 'Learning paths by goal', zh: '按目标选择学习路线' },
     summary: {
-      vi: 'Sáu lộ trình ghép từ 69 bài thực hành của 9 phòng thí nghiệm: tài chính cá nhân, đầu tư hiểu rủi ro, blockchain đến DeFi, marketing dựa trên dữ liệu, AI ứng dụng, quản trị DAO. Tiến độ tự cập nhật.',
-      en: 'Six paths built from the 69 hands-on lessons of 9 labs: personal finance, risk-aware investing, blockchain to DeFi, data-driven marketing, applied AI and DAO governance. Progress updates by itself.',
-      zh: '由 9 个实验室的 69 节实践课组成的六条路线：个人理财、理解风险的投资、从区块链到 DeFi、数据驱动营销、应用 AI、DAO 治理。进度自动更新。',
+      vi: 'Sáu lộ trình ghép từ 76 bài thực hành của 10 phòng thí nghiệm: tài chính cá nhân, đầu tư hiểu rủi ro, blockchain đến DeFi, marketing dựa trên dữ liệu, AI ứng dụng, quản trị DAO. Tiến độ tự cập nhật.',
+      en: 'Six paths built from the 76 hands-on lessons of 10 labs: personal finance, risk-aware investing, blockchain to DeFi, data-driven marketing, applied AI and DAO governance. Progress updates by itself.',
+      zh: '由 10 个实验室的 76 节实践课组成的六条路线：个人理财、理解风险的投资、从区块链到 DeFi、数据驱动营销、应用 AI、DAO 治理。进度自动更新。',
     },
   },
   {
@@ -93,7 +93,7 @@ export const sectionBySlug = (slug?: string): HubSectionMeta | undefined => HUB_
 
 /* ─────────────── Phòng thí nghiệm ─────────────── */
 
-export type LabId = 'finance' | 'blockchain' | 'defi' | 'dao' | 'macro' | 'monetary' | 'ai' | 'marketing' | 'platform';
+export type LabId = 'finance' | 'blockchain' | 'defi' | 'dao' | 'macro' | 'monetary' | 'ai' | 'marketing' | 'seo' | 'platform';
 
 export interface LabMeta {
   id: LabId;
@@ -114,6 +114,7 @@ export const LABS: LabMeta[] = [
   { id: 'monetary', path: '/mo-phong/chinh-sach-tien-te/', progressKey: 'vne_monetary_lab_progress_v1', lessons: 7, color: '#1D4ED8', name: { vi: 'Chính sách Tiền tệ', en: 'Monetary Policy Lab', zh: '货币政策实验室' } },
   { id: 'ai', path: '/mo-phong/ai-data-lab/', progressKey: 'vne_ai_data_lab_progress_v2', lessons: 7, color: '#0F766E', name: { vi: 'AI & Dữ liệu', en: 'AI & Data Lab', zh: 'AI 与数据实验室' } },
   { id: 'marketing', path: '/mo-phong/marketing-sim/', progressKey: 'vne_marketing_lab_progress_v1', lessons: 8, color: '#BE185D', name: { vi: 'Phòng Thí nghiệm Marketing', en: 'Marketing Lab', zh: '营销实验室' } },
+  { id: 'seo', path: '/mo-phong/seo-tim-kiem-ai/', progressKey: 'vne_seo_lab_progress_v1', lessons: 7, color: '#4338CA', name: { vi: 'SEO & Tìm kiếm AI', en: 'SEO & AI Search Lab', zh: 'SEO 与 AI 搜索实验室' } },
   { id: 'platform', path: '/mo-phong/kinh-te-nen-tang/', progressKey: 'vne_platform_lab_progress_v1', lessons: 7, color: '#134E4A', name: { vi: 'Kinh tế nền tảng', en: 'Platform Economics Lab', zh: '平台经济实验室' } },
 ];
 
@@ -177,11 +178,11 @@ export const PATHS: PathMeta[] = [
     color: '#BE185D',
     title: { vi: 'Marketing dựa trên dữ liệu', en: 'Data-driven marketing', zh: '数据驱动的营销' },
     goal: {
-      vi: 'Từ lãi lỗ một đơn hàng tới thử nghiệm A/B, chia ngân sách và giá trị vòng đời khách.',
-      en: 'From the profit on one order to A/B tests, budget allocation and customer lifetime value.',
-      zh: '从单笔订单盈亏到 A/B 测试、预算分配与客户终身价值。',
+      vi: 'Từ lãi lỗ một đơn hàng tới thử nghiệm A/B, chia ngân sách, giá trị vòng đời khách, SEO và tìm kiếm AI.',
+      en: 'From the profit on one order to A/B tests, budget allocation, customer lifetime value, SEO and AI search.',
+      zh: '从单笔订单盈亏到 A/B 测试、预算分配、客户终身价值、SEO 与 AI 搜索。',
     },
-    steps: steps('marketing', 'unit', 'ab', 'uplift', 'attribution', 'mmm', 'budget', 'cohort'),
+    steps: [...steps('marketing', 'unit', 'ab', 'uplift', 'attribution', 'mmm', 'budget', 'cohort'), ...steps('seo', 'keywords', 'traffic', 'geo')],
     practice: { to: '/ai-skills/', label: { vi: 'Chọn AI Skills cho marketing', en: 'Pick AI Skills for marketing', zh: '挑选营销 AI Skills' } },
   },
   {
