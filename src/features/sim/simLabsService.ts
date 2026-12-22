@@ -127,6 +127,17 @@ export const SIM_MENU_ITEMS: SimMenuEntry[] = [
     accentColor: '#10B981',
   },
   {
+    slug: 'chinh-sach-tien-te',
+    to: '/mo-phong/chinh-sach-tien-te/',
+    titleVi: 'Phòng Điều hành Chính sách Tiền tệ',
+    titleEn: 'Monetary Policy Lab',
+    titleZh: '货币政策实验室',
+    descVi: '7 bài: truyền dẫn lãi suất, quy tắc Taylor, bộ ba bất khả thi, tạo tiền, cú sốc, kỳ vọng lạm phát và 12 quý ngồi ghế Thống đốc',
+    descEn: '7 lessons: rate transmission, the Taylor rule, the impossible trinity, money creation, shocks, inflation expectations and 12 quarters as Governor',
+    descZh: '7 课：利率传导、泰勒规则、不可能三角、货币创造、冲击、通胀预期，以及执掌行长之位 12 个季度',
+    accentColor: '#1D4ED8',
+  },
+  {
     slug: 'defi-lab',
     to: '/mo-phong/defi-lab/',
     titleVi: 'Phòng Thí nghiệm DeFi',
@@ -248,7 +259,7 @@ export const SIM_MENU_GROUPS: SimMenuGroup[] = [
     titleVi: 'Kinh tế & Tài chính',
     titleEn: 'Economics & Finance',
     titleZh: '经济与金融',
-    slugs: ['san-vi-mo', 'kinh-te-nen-tang'],
+    slugs: ['san-vi-mo', 'chinh-sach-tien-te', 'kinh-te-nen-tang'],
   },
   {
     id: 'academic',

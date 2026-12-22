@@ -1417,7 +1417,7 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
         $escH = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
         $hubSections = [
             'nhiem-vu' => ['Nhiệm vụ hôm nay và chuỗi học', 'Today\'s quests and your streak', '今日任务与学习连胜', 'Năm nhiệm vụ nhỏ mỗi ngày, mục tiêu tuần tự chọn, chuỗi học có thẻ giữ chuỗi và lịch 12 tuần cho thấy bạn học đều đến đâu.', 'Five small quests a day, a weekly goal you choose, a streak with freeze cards and a 12-week calendar of how steadily you study.', '每天五个小任务、自选的每周目标、带保护卡的学习连胜，以及展示学习规律性的 12 周日历。'],
-            'lo-trinh' => ['Lộ trình học theo mục tiêu', 'Learning paths by goal', '按目标选择学习路线', 'Năm lộ trình ghép từ 54 bài thực hành của 7 phòng thí nghiệm: đầu tư hiểu rủi ro, blockchain đến DeFi, marketing dựa trên dữ liệu, AI ứng dụng, quản trị DAO. Tiến độ tự cập nhật.', 'Five paths built from the 54 hands-on lessons of 7 labs: risk-aware investing, blockchain to DeFi, data-driven marketing, applied AI and DAO governance. Progress updates by itself.', '由 7 个实验室的 54 节实践课组成的五条路线：理解风险的投资、从区块链到 DeFi、数据驱动营销、应用 AI、DAO 治理。进度自动更新。'],
+            'lo-trinh' => ['Lộ trình học theo mục tiêu', 'Learning paths by goal', '按目标选择学习路线', 'Năm lộ trình ghép từ 61 bài thực hành của 8 phòng thí nghiệm: đầu tư hiểu rủi ro, blockchain đến DeFi, marketing dựa trên dữ liệu, AI ứng dụng, quản trị DAO. Tiến độ tự cập nhật.', 'Five paths built from the 61 hands-on lessons of 8 labs: risk-aware investing, blockchain to DeFi, data-driven marketing, applied AI and DAO governance. Progress updates by itself.', '由 8 个实验室的 61 节实践课组成的五条路线：理解风险的投资、从区块链到 DeFi、数据驱动营销、应用 AI、DAO 治理。进度自动更新。'],
             'van-hanh-tai-san' => ['Vận hành tài sản số: hao mòn, bảo trì, hoàn vốn', 'Run digital assets: wear, upkeep, payback', '数字资产运营：损耗、维护与回本', 'Dùng VNE Points triển khai node, cụm GPU, gian hàng tri thức hay trái phiếu xanh. Tài sản sinh điểm theo thời gian và hao mòn dần, nên phải tính khi nào bảo trì và bao lâu hoàn vốn.', 'Spend VNE Points on nodes, GPU clusters, a knowledge store or green bonds. Assets earn over time and wear down, so you work out when to maintain them and how long they take to pay back.', '用 VNE 积分部署节点、GPU 集群、知识商店或绿色债券。资产随时间产生积分并逐渐损耗，需要计算何时维护、多久回本。'],
             'danh-muc-gia-lap' => ['Danh mục đầu tư giả lập 100 triệu đồng', 'A 100-million-dong paper portfolio', '一亿越南盾模拟投资组合', 'Mua bán vàng SJC, quỹ ETF VN30, Bitcoin và Cardano bằng tiền ảo theo giá thị trường thật, có phí và chênh lệch mua bán. So kết quả với gửi tiết kiệm và xem danh mục có dồn quá nhiều vào một chỗ không.', 'Trade SJC gold, the VN30 ETF, Bitcoin and Cardano with virtual cash at real market prices, including fees and the buy–sell spread. Compare with a bank deposit and check how concentrated you are.', '用虚拟资金按真实市场价格买卖 SJC 黄金、VN30 ETF、比特币与 Cardano，计入手续费与买卖价差。与银行存款对比，并检查组合是否过度集中。'],
             'doi-thuong' => ['Đổi VNE Points lấy sách, khóa học, AI Skills', 'Redeem VNE Points for books, courses and AI Skills', '用 VNE 积分兑换图书、课程与 AI Skills', 'Tìm sách và khóa học đang đủ điểm mở khóa, xem những gì đã mở và các quyền lợi khác của điểm VNE. Điểm không quy đổi ra tiền.', 'Find books and courses you can unlock right now, see what you already own and what else points are good for. Points cannot be exchanged for money.', '查找当前积分可解锁的图书与课程，查看已解锁内容以及积分的其他用途。积分不能兑换现金。'],
@@ -1435,6 +1435,7 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             '/mo-phong/defi-lab/' => ['Phòng Thí nghiệm DeFi', 'DeFi Lab', 'DeFi 实验室', 6],
             '/mo-phong/dao-drep/' => ['DAO & DRep', 'DAO & DRep Lab', 'DAO 与 DRep 实验室', 7],
             '/mo-phong/san-vi-mo/' => ['Danh mục Vĩ mô', 'Macro Portfolio Lab', '宏观组合实验室', 7],
+            '/mo-phong/chinh-sach-tien-te/' => ['Chính sách Tiền tệ', 'Monetary Policy Lab', '货币政策实验室', 7],
             '/mo-phong/ai-data-lab/' => ['AI & Dữ liệu', 'AI & Data Lab', 'AI 与数据实验室', 7],
             '/mo-phong/marketing-sim/' => ['Phòng Thí nghiệm Marketing', 'Marketing Lab', '营销实验室', 8],
             '/mo-phong/kinh-te-nen-tang/' => ['Kinh tế nền tảng', 'Platform Economics Lab', '平台经济实验室', 7],
@@ -1478,9 +1479,9 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
         } else {
             $title = $L('Learn & Earn: học kinh tế số bằng thực hành, tích VNE Points | VNEconomics', 'Learn & Earn: learn the digital economy by doing, collect VNE Points | VNEconomics', '边学边赚：动手学习数字经济，积累 VNE 积分 | VNEconomics');
             $desc = $L(
-                'Trung tâm học thực hành miễn phí: 54 bài ở 7 phòng thí nghiệm, 5 lộ trình, nhiệm vụ mỗi ngày, danh mục đầu tư giả lập theo giá thật và VNE Points để mở khóa sách, khóa học, AI Skills.',
-                'A free hands-on learning hub: 54 lessons in 7 labs, 5 paths, daily quests, a paper portfolio at real prices and VNE Points that unlock books, courses and AI Skills.',
-                '免费的动手学习中心：7 个实验室 54 课、5 条路线、每日任务、按真实价格的模拟组合，以及可解锁图书、课程与 AI Skills 的 VNE 积分。'
+                'Trung tâm học thực hành miễn phí: 61 bài ở 8 phòng thí nghiệm, 5 lộ trình, nhiệm vụ mỗi ngày, danh mục đầu tư giả lập theo giá thật và VNE Points để mở khóa sách, khóa học, AI Skills.',
+                'A free hands-on learning hub: 61 lessons in 8 labs, 5 paths, daily quests, a paper portfolio at real prices and VNE Points that unlock books, courses and AI Skills.',
+                '免费的动手学习中心：8 个实验室 61 课、5 条路线、每日任务、按真实价格的模拟组合，以及可解锁图书、课程与 AI Skills 的 VNE 积分。'
             );
             $faqHtml = '';
             $faqEntities = [];
@@ -1639,6 +1640,77 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
                 'name' => $courseName,
                 'description' => $desc,
                 'url' => $acBase,
+                'isAccessibleForFree' => true,
+                'provider' => ['@type' => 'Organization', 'name' => 'VNEconomics', 'url' => $baseUrl . '/'],
+            ];
+            $schemas[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faqEntities];
+        }
+    }
+    // 4g1b. Phòng Điều hành Chính sách Tiền tệ (/mo-phong/chinh-sach-tien-te/ và /mo-phong/chinh-sach-tien-te/<bài>/).
+    // Danh sách bài phải khớp src/features/sim/monetary/mpContent.ts (tests/monetary_lab.test.mjs kiểm).
+    elseif (count($segments) >= 2 && $segments[0] === 'mo-phong' && $segments[1] === 'chinh-sach-tien-te') {
+        $L = static fn(string $vi, string $en, string $zh): string => $isZh ? $zh : ($isEn ? $en : $vi);
+        $li = $isZh ? 2 : ($isEn ? 1 : 0);
+        $escM = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
+        $mpModules = [
+            'truyen-dan-lai-suat' => ['Đổi lãi suất điều hành rồi chờ bao lâu?', 'You change the policy rate. How long until it works?', '调整政策利率后，要等多久才见效？', 'Tăng hoặc giảm lãi suất điều hành, theo dõi nó đi qua lãi vay, tổng cầu, GDP rồi lạm phát. Đo độ trễ và độ mạnh của từng chặng, so hệ số IMF ước cho Việt Nam với nền kinh tế có truyền dẫn mạnh.', 'Raise or cut the policy rate and follow it through lending rates, demand, GDP and inflation. Measure the lag and strength of each link, and compare the IMF’s Vietnam calibration with a strong-transmission economy.', '上调或下调政策利率，观察它如何经过贷款利率、总需求、GDP 再到通胀。测量每一环的时滞与强度，并把 IMF 对越南的校准与传导较强的经济体作对比。'],
+            'quy-tac-taylor-viet-nam' => ['Quy tắc Taylor chấm 15 năm lãi suất Việt Nam', 'A Taylor rule grades 15 years of Vietnamese rates', '用泰勒规则评估越南 15 年利率', 'Dùng GDP, CPI và lãi suất tái cấp vốn từ 2011 đến 2025 để dựng quy tắc Taylor. Chỉnh hệ số, tìm năm lãi suất thật lệch xa quy tắc nhất và bàn vì sao.', 'Build a Taylor rule from GDP, CPI and the refinancing rate for 2011 to 2025. Tune the coefficients, find the years when the actual rate strayed furthest and discuss why.', '用 2011 至 2025 年的 GDP、CPI 与再融资利率构建泰勒规则。调整系数，找出实际利率偏离规则最远的年份并讨论原因。'],
+            'bo-ba-bat-kha-thi-ty-gia' => ['Bộ ba bất khả thi: tỷ giá, dòng vốn, lãi suất', 'The impossible trinity: exchange rate, capital, interest rate', '不可能三角：汇率、资本与利率', 'Thử giữ cứng tỷ giá trong khi lãi suất thấp hơn Mỹ và xem dự trữ ngoại hối cạn sau mấy tháng. Tính trần, sàn tỷ giá từ tỷ giá trung tâm và biên độ 5% để hiểu lối đi giữa của Việt Nam.', 'Try to hold the exchange rate while rates sit below the US and see how many months the reserves last. Work out the ceiling and floor from the central rate and the 5% band to understand Vietnam’s middle road.', '尝试在利率低于美国时死守汇率，看外汇储备能撑几个月。用中心汇率与 5% 波幅计算上下限，理解越南的中间道路。'],
+            'tao-tien-tin-dung' => ['Tiền sinh ra từ đâu: dự trữ bắt buộc, OMO và room tín dụng', 'Where money comes from: reserves, open market operations and credit ceilings', '货币从何而来：准备金、公开市场操作与信贷额度', 'Bơm một khoản tiền qua thị trường mở và xem nó nhân lên qua từng vòng cho vay. Đổi dự trữ bắt buộc, tỷ lệ giữ tiền mặt, rồi nới chỉ tiêu tín dụng để thấy tăng trưởng và lạm phát phản ứng.', 'Inject money through open market operations and watch it multiply through rounds of lending. Change the reserve requirement and cash ratio, then loosen the credit target and see growth and inflation respond.', '通过公开市场操作投放一笔资金，看它如何在一轮轮放贷中倍增。改变准备金率与现金比率，再放宽信贷目标，观察增长与通胀的反应。'],
+            'cu-soc-cung-cau' => ['Giá tăng vì cầu nóng hay vì giá dầu? Hai cách xử lý', 'Is inflation from hot demand or from oil? Two different responses', '涨价是因为需求过热还是油价？两种应对', 'Cho nền kinh tế một cú sốc cầu, giá dầu, tỷ giá hoặc xuất khẩu rồi so ba cách phản ứng: đứng yên, theo quy tắc, mạnh tay. Cùng một mức lạm phát nhưng đáp án khác nhau.', 'Hit the economy with a demand, oil, currency or export shock and compare three responses: hold, follow a rule, or act hard. The same inflation can call for different answers.', '给经济一个需求、油价、汇率或出口冲击，比较三种反应：按兵不动、遵循规则、强力出手。相同的通胀可能需要不同的答案。'],
+            'ky-vong-lam-phat-do-tin-cay' => ['Lời nói của Thống đốc đáng giá bao nhiêu điểm GDP?', 'How many points of GDP is a governor’s word worth?', '央行行长的一句话值多少个 GDP 百分点？', 'Chỉnh mức độ người dân tin vào mục tiêu lạm phát rồi hạ lạm phát từ mức cao. Đo sản lượng phải hy sinh khi kỳ vọng được neo và khi không ai tin.', 'Set how much people believe the inflation target, then bring inflation down from a high level. Measure the output sacrificed when expectations are anchored and when nobody believes you.', '设定公众对通胀目标的信任程度，再把高通胀降下来。衡量预期被锚定与无人相信时各自牺牲多少产出。'],
+            'ghe-thong-doc' => ['Ghế Thống đốc: 12 quý điều hành', 'The Governor’s chair: 12 quarters in charge', '行长之位：执掌 12 个季度', 'Nhận nhiệm kỳ 3 năm với số liệu cuối 2026. Mỗi quý đọc tin, chỉnh lãi suất, tỷ giá trung tâm, mua bán ngoại tệ và chỉ tiêu tín dụng. Năm kịch bản, từ áp lực tăng trưởng đến lạm phát kiểu 2011, có chấm điểm và so với điều hành theo quy tắc.', 'Take a 3-year term starting from end-2026 data. Each quarter read the news and set the policy rate, central exchange rate, dollar sales and credit target. Five scenarios, from the growth push to 2011-style inflation, scored and compared with a rule.', '以 2026 年末数据为起点，开始 3 年任期。每季阅读新闻，设定利率、中心汇率、外汇买卖与信贷目标。五个情景，从增长压力到 2011 年式通胀，均有评分并与规则对比。'],
+        ];
+        $mpFaq = [
+            ['Phòng này khác gì Phòng Danh mục Vĩ mô?', 'How is this different from the Macro Portfolio Lab?', '这里与宏观组合实验室有何不同？', 'Phòng Danh mục Vĩ mô đứng ở phía nhà đầu tư: chia vốn, đo rủi ro. Phòng này đứng ở phía Ngân hàng Nhà nước: chọn lãi suất, tỷ giá, tín dụng và chịu trách nhiệm về lạm phát, tăng trưởng.', 'The Macro Portfolio Lab takes the investor’s side: allocating capital and measuring risk. This lab takes the State Bank’s side: setting rates, the exchange rate and credit, and answering for inflation and growth.', '宏观组合实验室站在投资者一方：分配资金、衡量风险。本实验室站在越南央行一方：决定利率、汇率与信贷，并对通胀和增长负责。'],
+            ['Mô hình dựa trên cơ sở nào?', 'What is the model based on?', '模型的依据是什么？', 'Khung chính rút gọn từ mô hình dự báo theo quý cho Việt Nam của IMF (WP/22/125, 2022), gồm đường IS, đường Phillips và quy tắc lãi suất. Phần thị trường ngoại hối, dự trữ, nợ xấu và độ tin cậy do VNEconomics đơn giản hóa để dạy học. Tác động của lãi suất lên cầu được đặt gấp đôi giá trị IMF để thấy rõ trong 12 quý, và bạn đổi lại được ở bài 1.', 'The core is simplified from the IMF’s Quarterly Projection Model for Vietnam (WP/22/125, 2022): an IS curve, a Phillips curve and an interest rate rule. The currency market, reserves, bad debt and credibility blocks are VNEconomics simplifications for teaching. The effect of rates on demand is set at twice the IMF value so it is visible within 12 quarters; you can switch back in lesson 1.', '核心部分简化自 IMF 的越南季度预测模型（WP/22/125，2022），包括 IS 曲线、菲利普斯曲线与利率规则。外汇市场、储备、不良贷款与公信力模块是 VNEconomics 为教学所作的简化。利率对需求的影响设为 IMF 数值的两倍，以便在 12 个季度内看清；第 1 课可以切换回来。'],
+            ['Kết quả có dùng để dự báo hay đầu tư được không?', 'Can I use the results for forecasting or investing?', '结果可以用于预测或投资吗？', 'Không. Mô hình cho thấy chiều hướng, độ trễ và sự đánh đổi. Nó bỏ qua nhiều thứ như tài khóa, thị trường bất động sản hay từng ngân hàng, và không phải quan điểm của Ngân hàng Nhà nước.', 'No. The model shows direction, lags and trade-offs. It leaves out much, including fiscal policy, real estate and individual banks, and does not represent the State Bank’s views.', '不可以。模型展示的是方向、时滞与权衡，忽略了财政、房地产和单个银行等诸多因素，也不代表越南央行的观点。'],
+            ['Số liệu xuất phát lấy từ đâu?', 'Where do the starting figures come from?', '起始数据来自哪里？', 'Lãi suất tái cấp vốn, tỷ giá trung tâm, CPI, GDP, tín dụng và lãi suất Fed lấy từ nguồn công bố đến 22/12/2026, có đường dẫn trên trang. Dự trữ ngoại hối, tỷ lệ nợ xấu, lãi cho vay bình quân và lãi suất trung lập là giả định, vì không có số chính thức kịp thời.', 'The refinancing rate, central exchange rate, CPI, GDP, credit and the Fed rate come from sources published up to 22 December 2026, linked on the page. Foreign reserves, the bad-debt ratio, the average lending rate and the neutral rate are assumptions, as no timely official figures are available.', '再融资利率、中心汇率、CPI、GDP、信贷与美联储利率来自截至 2026 年 12 月 22 日的公开资料，页面附有链接。外汇储备、不良率、平均贷款利率与中性利率为假设值，因为没有及时的官方数据。'],
+            ['Giảng viên dùng trong lớp thế nào?', 'How can lecturers use it in class?', '教师如何在课堂上使用？', 'Cho mỗi nhóm nhận cùng một kịch bản ở bài 7, chơi 12 quý rồi tải nhật ký quyết định dạng CSV để so sánh. Tin tức trong một kịch bản luôn giống nhau nên điểm giữa các nhóm so được với nhau.', 'Give each group the same scenario in lesson 7, play 12 quarters, then download the decision log as CSV and compare. News within a scenario is always the same, so scores are comparable across groups.', '让各组在第 7 课选择同一情景，完成 12 个季度后下载 CSV 决策记录进行比较。同一情景中的新闻始终相同，因此各组得分可以比较。'],
+        ];
+        $mpBase = $baseUrl . $localePrefix . '/mo-phong/chinh-sach-tien-te/';
+        $modSlug = $segments[2] ?? '';
+        $courseName = $L('Phòng Điều hành Chính sách Tiền tệ', 'Monetary Policy Lab', '货币政策实验室');
+        $listHtml = '<ol>';
+        foreach ($mpModules as $slug => $t) {
+            $listHtml .= '<li><a href="' . $escM($mpBase . $slug . '/') . '">' . $escM($t[$li]) . '</a>: ' . $escM($t[$li + 3]) . '</li>';
+        }
+        $listHtml .= '</ol>';
+        if ($modSlug !== '' && isset($mpModules[$modSlug])) {
+            $t = $mpModules[$modSlug];
+            $idx = array_search($modSlug, array_keys($mpModules), true) + 1;
+            $title = $t[$li] . ': ' . $L('bài ' . $idx . ' Phòng Điều hành Chính sách Tiền tệ | VNEconomics', 'lesson ' . $idx . ' Monetary Policy Lab | VNEconomics', '第 ' . $idx . ' 课 货币政策实验室 | VNEconomics');
+            $desc = $t[$li + 3] . ' ' . $L('Tính thật trên trình duyệt, miễn phí.', 'Computed in your browser, free.', '在浏览器中真实计算，免费。');
+            $bodyHtml = '<section><h1>' . $escM($t[$li]) . '</h1><p>' . $escM($desc) . '</p><h2>' . $escM($L('Các bài trong phòng thí nghiệm', 'Lessons in this lab', '实验室课程')) . '</h2>' . $listHtml
+                . '<p><a href="' . $escM($mpBase) . '">' . $escM('← ' . $courseName) . '</a></p></section>';
+            $schemas[] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'LearningResource',
+                'name' => $t[$li],
+                'description' => $desc,
+                'url' => $mpBase . $modSlug . '/',
+                'learningResourceType' => 'Interactive simulation',
+                'educationalLevel' => 'Intermediate',
+                'isAccessibleForFree' => true,
+                'isPartOf' => ['@type' => 'Course', 'name' => $courseName, 'url' => $mpBase],
+            ];
+        } else {
+            $title = $L('Mô phỏng Điều hành chính sách tiền tệ: đóng vai Thống đốc Ngân hàng Nhà nước | VNEconomics', 'Monetary policy simulator: play the Governor of the State Bank of Vietnam | VNEconomics', '货币政策模拟：扮演越南国家银行行长 | VNEconomics');
+            $desc = $L('7 bài thực hành cho sinh viên kinh tế: truyền dẫn lãi suất, quy tắc Taylor trên số liệu Việt Nam 2011–2025, bộ ba bất khả thi và biên độ tỷ giá, tạo tiền và room tín dụng, cú sốc cung cầu, kỳ vọng lạm phát, rồi 12 quý ngồi ghế Thống đốc với 5 kịch bản.', '7 hands-on lessons for economics students: interest rate transmission, a Taylor rule on Vietnamese data for 2011–2025, the impossible trinity and the exchange rate band, money creation and credit ceilings, demand and supply shocks, inflation expectations, then 12 quarters in the Governor’s chair across 5 scenarios.', '面向经济类学生的 7 个动手实验：利率传导、基于越南 2011–2025 年数据的泰勒规则、不可能三角与汇率波幅、货币创造与信贷额度、供需冲击、通胀预期，以及在 5 个情景中执掌行长之位 12 个季度。');
+            $faqHtml = '';
+            $faqEntities = [];
+            foreach ($mpFaq as $f) {
+                $faqHtml .= '<h3>' . $escM($f[$li]) . '</h3><p>' . $escM($f[$li + 3]) . '</p>';
+                $faqEntities[] = ['@type' => 'Question', 'name' => $f[$li], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[$li + 3]]];
+            }
+            $bodyHtml = '<section><h1>' . $escM($courseName) . '</h1><p>' . $escM($desc) . '</p><h2>' . $escM($L('Lộ trình 7 bài', 'The 7-lesson path', '7 课学习路线')) . '</h2>' . $listHtml
+                . '<h2>' . $escM($L('Câu hỏi thường gặp', 'Frequently asked questions', '常见问题')) . '</h2>' . $faqHtml . '</section>';
+            $schemas[] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'Course',
+                'name' => $courseName,
+                'description' => $desc,
+                'url' => $mpBase,
                 'isAccessibleForFree' => true,
                 'provider' => ['@type' => 'Organization', 'name' => 'VNEconomics', 'url' => $baseUrl . '/'],
             ];
