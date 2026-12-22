@@ -1,5 +1,5 @@
 /**
- * Nội dung tĩnh của Trung tâm Learn & Earn (/learn-and-earn/): 7 mục, 7 phòng thí nghiệm, 5 lộ trình, bảng kiếm điểm, FAQ.
+ * Nội dung tĩnh của Trung tâm Learn & Earn (/learn-and-earn/): 7 mục, 8 phòng thí nghiệm, 5 lộ trình, bảng kiếm điểm, FAQ.
  * api/ssr_render.php và api/sitemap.php liệt kê cùng slug (tests/learn_earn_hub.test.mjs kiểm).
  */
 export interface Tri {
@@ -38,9 +38,9 @@ export const HUB_SECTIONS: HubSectionMeta[] = [
     tab: { vi: 'Lộ trình', en: 'Paths', zh: '路线' },
     title: { vi: 'Lộ trình học theo mục tiêu', en: 'Learning paths by goal', zh: '按目标选择学习路线' },
     summary: {
-      vi: 'Năm lộ trình ghép từ 54 bài thực hành của 7 phòng thí nghiệm: đầu tư hiểu rủi ro, blockchain đến DeFi, marketing dựa trên dữ liệu, AI ứng dụng, quản trị DAO. Tiến độ tự cập nhật.',
-      en: 'Five paths built from the 54 hands-on lessons of 7 labs: risk-aware investing, blockchain to DeFi, data-driven marketing, applied AI and DAO governance. Progress updates by itself.',
-      zh: '由 7 个实验室的 54 节实践课组成的五条路线：理解风险的投资、从区块链到 DeFi、数据驱动营销、应用 AI、DAO 治理。进度自动更新。',
+      vi: 'Năm lộ trình ghép từ 61 bài thực hành của 8 phòng thí nghiệm: đầu tư hiểu rủi ro, blockchain đến DeFi, marketing dựa trên dữ liệu, AI ứng dụng, quản trị DAO. Tiến độ tự cập nhật.',
+      en: 'Five paths built from the 61 hands-on lessons of 8 labs: risk-aware investing, blockchain to DeFi, data-driven marketing, applied AI and DAO governance. Progress updates by itself.',
+      zh: '由 8 个实验室的 61 节实践课组成的五条路线：理解风险的投资、从区块链到 DeFi、数据驱动营销、应用 AI、DAO 治理。进度自动更新。',
     },
   },
   {
@@ -93,7 +93,7 @@ export const sectionBySlug = (slug?: string): HubSectionMeta | undefined => HUB_
 
 /* ─────────────── Phòng thí nghiệm ─────────────── */
 
-export type LabId = 'blockchain' | 'defi' | 'dao' | 'macro' | 'ai' | 'marketing' | 'platform';
+export type LabId = 'blockchain' | 'defi' | 'dao' | 'macro' | 'monetary' | 'ai' | 'marketing' | 'platform';
 
 export interface LabMeta {
   id: LabId;
@@ -110,6 +110,7 @@ export const LABS: LabMeta[] = [
   { id: 'defi', path: '/mo-phong/defi-lab/', progressKey: 'vne_defi_lab_progress_v1', lessons: 6, color: '#7C3AED', name: { vi: 'Phòng Thí nghiệm DeFi', en: 'DeFi Lab', zh: 'DeFi 实验室' } },
   { id: 'dao', path: '/mo-phong/dao-drep/', progressKey: 'vne_dao_lab_progress_v1', lessons: 7, color: '#0369A1', name: { vi: 'DAO & DRep', en: 'DAO & DRep Lab', zh: 'DAO 与 DRep 实验室' } },
   { id: 'macro', path: '/mo-phong/san-vi-mo/', progressKey: 'vne_macro_lab_progress_v1', lessons: 7, color: '#047857', name: { vi: 'Danh mục Vĩ mô', en: 'Macro Portfolio Lab', zh: '宏观组合实验室' } },
+  { id: 'monetary', path: '/mo-phong/chinh-sach-tien-te/', progressKey: 'vne_monetary_lab_progress_v1', lessons: 7, color: '#1D4ED8', name: { vi: 'Chính sách Tiền tệ', en: 'Monetary Policy Lab', zh: '货币政策实验室' } },
   { id: 'ai', path: '/mo-phong/ai-data-lab/', progressKey: 'vne_ai_data_lab_progress_v2', lessons: 7, color: '#0F766E', name: { vi: 'AI & Dữ liệu', en: 'AI & Data Lab', zh: 'AI 与数据实验室' } },
   { id: 'marketing', path: '/mo-phong/marketing-sim/', progressKey: 'vne_marketing_lab_progress_v1', lessons: 8, color: '#BE185D', name: { vi: 'Phòng Thí nghiệm Marketing', en: 'Marketing Lab', zh: '营销实验室' } },
   { id: 'platform', path: '/mo-phong/kinh-te-nen-tang/', progressKey: 'vne_platform_lab_progress_v1', lessons: 7, color: '#134E4A', name: { vi: 'Kinh tế nền tảng', en: 'Platform Economics Lab', zh: '平台经济实验室' } },
