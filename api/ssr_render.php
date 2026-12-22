@@ -1433,6 +1433,56 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             $schemas[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faqEntities];
         }
     }
+    // 4e4-seo. Phòng Thí nghiệm SEO & Tìm kiếm AI. Khối này do scripts/sync-seo-lab-ssr.mjs sinh ra, đừng sửa tay.
+    elseif (count($segments) >= 2 && $segments[0] === 'mo-phong' && $segments[1] === 'seo-tim-kiem-ai') {
+        $li = $isZh ? 2 : ($isEn ? 1 : 0);
+        $escS = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
+        $seModules = [
+            'bm25-xep-hang-tu-khoa' => ['Máy tìm kiếm chấm điểm một trang thế nào?', 'How does a search engine score a page?', '搜索引擎如何给网页打分？', 'Tự viết tiêu đề và nội dung, rồi xem BM25 cộng điểm từng từ và xếp bạn với 5 trang khác. Thử nhồi từ khóa để thấy điểm bão hòa ra sao.', 'Write a title and body, watch BM25 add up points word by word and rank you against 5 other pages. Try keyword stuffing and see the score saturate.', '自己写标题和正文，观察 BM25 逐词加分并与另外 5 个网页排名。试试堆砌关键词，看分数如何饱和。'],
+            'chon-tu-khoa-theo-loi-nhuan' => ['60 giờ viết bài: chọn từ khóa nào?', '60 hours of writing: which keywords?', '60 小时写作：选哪些关键词？', 'Chọn trong 10 từ khóa của một cửa hàng máy pha cà phê. Lượt tìm, độ khó, AI Overview và ý định mua cùng quyết định lợi nhuận.', 'Pick from 10 keywords for a coffee-machine shop. Volume, difficulty, AI Overviews and buying intent together decide the profit.', '为一家咖啡机商店从 10 个关键词中选择。搜索量、难度、AI 概览与购买意图共同决定利润。'],
+            'lien-ket-noi-bo-pagerank' => ['Liên kết nội bộ đưa sức mạnh về đâu?', 'Where do internal links send authority?', '内部链接把权重送往何处？', 'Nối hoặc cắt liên kết giữa 10 trang, PageRank và số lần click từ trang chủ được tính lại ngay. Nhiệm vụ: cứu trang bán hàng bị chôn sâu với tối đa 4 liên kết.', 'Add or cut links between 10 pages while PageRank and click depth recalculate at once. Your task: rescue a buried sales page with at most 4 new links.', '在 10 个页面之间增删链接，PageRank 与点击深度即时重算。任务：最多新增 4 个链接，救出被埋没的销售页。'],
+            'robots-noindex-bot-ai' => ['Google và AI có được đọc trang này không?', 'May Google and AI read this page?', 'Google 与 AI 能读取这个页面吗？', 'Sửa robots.txt và thẻ meta thật để đạt 4 yêu cầu: chặn huấn luyện mà vẫn được trích dẫn, gỡ trang khỏi Google đúng cách, tắt riêng phần AI của Google.', 'Edit a real robots.txt and meta tag to meet 4 briefs: block training but stay citable, remove a page from Google properly, opt out of Google’s AI features only.', '编辑真实的 robots.txt 与 meta 标签完成 4 项要求：禁止训练但仍可被引用，正确地从 Google 移除页面，仅退出 Google 的 AI 功能。'],
+            'ai-overviews-mat-click-chan-doan' => ['Mất click: do AI Overviews hay do mình?', 'Lost clicks: AI Overviews or your own site?', '点击流失：是 AI 概览还是自身问题？', 'Ước tính số click mất vì AI Overviews theo số liệu Ahrefs và Seer, rồi chẩn đoán 4 website qua số Search Console được tách thành nhu cầu, vị trí và CTR.', 'Estimate clicks lost to AI Overviews with Ahrefs and Seer data, then diagnose 4 sites whose Search Console numbers are split into demand, position and CTR.', '用 Ahrefs 与 Seer 数据估算 AI 概览造成的点击损失，再把 Search Console 数据拆成需求、排名与点击率，诊断 4 个网站。'],
+            'duoc-ai-trich-dan-geo' => ['Viết gì để AI trích dẫn?', 'What should you write to be cited by AI?', '写什么才会被 AI 引用？', 'Một máy trả lời AI thu nhỏ tách câu hỏi thành 5 câu con, tìm đoạn văn và trích nguồn. Chọn nội dung cho trang của bạn rồi xem đoạn nào được trích.', 'A miniature AI answer engine splits a question into 5 sub-questions, retrieves passages and cites sources. Choose your page’s content and see which passages get cited.', '一个微型 AI 回答引擎把问题拆成 5 个子问题，检索段落并标注来源。为你的页面挑选内容，看哪些段落被引用。'],
+            'dau-truong-truong-phong-seo' => ['Đấu trường: 12 tháng làm trưởng phòng SEO', 'Arena: 12 months as head of SEO', '竞技场：担任 12 个月 SEO 主管', 'Mỗi tháng chia 160 giờ cho kỹ thuật, bài mới, nâng cấp nội dung và uy tín. Vượt qua core update, chuyển website và làn sóng AI Overviews.', 'Split 160 hours a month between technical work, new pages, content upgrades and authority. Survive core updates, a site migration and the AI Overviews wave.', '每月把 160 小时分配给技术、新内容、内容升级与权威建设。挺过核心更新、网站迁移与 AI 概览浪潮。'],
+        ];
+        $seFaq = [
+            ['Mô phỏng này có giống thuật toán thật của Google không?', 'Is this the real Google algorithm?', '这是 Google 的真实算法吗？', 'Không. Google không công bố công thức xếp hạng. Phòng này dùng các thuật toán đã công bố như BM25 và PageRank gốc, để bạn hiểu cơ chế. Đấu trường 12 tháng và hàm độ khó từ khóa là mô hình minh họa do VNEconomics dựng.', 'No. Google does not publish its ranking formula. This lab uses published algorithms such as BM25 and the original PageRank so you can understand the mechanisms. The 12-month arena and the difficulty curve are illustrative models built by VNEconomics.', '不是。Google 未公开排名公式。本实验室使用 BM25、原始 PageRank 等已公开的算法帮助理解机制。12 个月竞技场与关键词难度函数是 VNEconomics 构建的示意模型。'],
+            ['SEO còn cần thiết khi đã có AI Overviews và ChatGPT không?', 'Is SEO still needed with AI Overviews and ChatGPT?', '有了 AI 概览和 ChatGPT，还需要 SEO 吗？', 'Còn. Google cho biết các tính năng AI dựa trên hệ thống xếp hạng cốt lõi, và trang phải được lập chỉ mục, đủ điều kiện hiện đoạn trích mới có thể xuất hiện. Điều thay đổi là click ít hơn với truy vấn hỏi đáp, nên cần đo thêm lượt trích dẫn và đơn hàng.', 'Yes. Google says its AI features rely on core ranking systems, and a page must be indexed and eligible for a snippet to appear. What changes is that question-type searches bring fewer clicks, so citations and orders need measuring too.', '需要。Google 表示其 AI 功能依赖核心排名系统，页面必须已编入索引且有资格显示摘要才可能出现。变化在于问答类搜索带来的点击减少，因此还需衡量引用次数与订单。'],
+            ['GEO và AEO khác SEO ở đâu?', 'How do GEO and AEO differ from SEO?', 'GEO、AEO 与 SEO 有何不同？', 'GEO và AEO là tên gọi việc tối ưu để xuất hiện trong câu trả lời của AI. Theo Google, với Tìm kiếm thì đó vẫn là SEO. Phần mới đáng học là câu hỏi con, đoạn văn tự trả lời trọn một ý và cách đo lượt trích dẫn.', 'GEO and AEO are names for optimising to appear in AI answers. Google says that, for Search, this is still SEO. What is worth learning is sub-questions, passages that fully answer one point and how to measure citations.', 'GEO 与 AEO 指为出现在 AI 回答中而做的优化。Google 表示就搜索而言这仍是 SEO。值得学习的新内容是子问题、能完整回答一个要点的段落，以及如何衡量引用。'],
+            ['Số liệu CTR và trích dẫn lấy từ đâu?', 'Where do the CTR and citation figures come from?', '点击率与引用数据来自哪里？', 'Từ SE Ranking, Ahrefs, Seer Interactive, Conductor, Pew Research và bài báo GEO tại KDD 2024, đường dẫn ở cuối trang. Phần lớn là số ở Mỹ và châu Âu, chưa có số riêng cho Việt Nam, nên hãy thay bằng số Search Console của bạn khi làm thật.', 'From SE Ranking, Ahrefs, Seer Interactive, Conductor, Pew Research and the GEO paper at KDD 2024, linked at the bottom. Most cover the US and Europe, with none specific to Vietnam, so use your own Search Console data in practice.', '来自 SE Ranking、Ahrefs、Seer Interactive、Conductor、Pew Research 以及 KDD 2024 的 GEO 论文，链接见页底。数据多为美国与欧洲，没有越南专项数据，实际工作请换用你自己的 Search Console 数据。'],
+            ['Giảng viên dùng trên lớp như thế nào?', 'How can lecturers use it in class?', '教师如何在课堂上使用？', 'Mỗi bài 10 đến 15 phút, có đường dẫn riêng và câu hỏi cuối bài. Bài robots.txt có 4 yêu cầu tự chấm. Đấu trường luôn chạy cùng chuỗi sự kiện trong một kịch bản, nên cả lớp có thể so điểm.', 'Each lesson takes 10 to 15 minutes and has its own link and closing questions. The robots.txt lesson grades 4 briefs by itself. The arena plays the same events within a scenario, so a class can compare scores.', '每课 10 至 15 分钟，有独立链接与课后问题。robots.txt 课自动批改 4 项要求。竞技场在同一情景中事件顺序固定，全班可比较分数。'],
+        ];
+        $seBase = $baseUrl . $localePrefix . '/mo-phong/seo-tim-kiem-ai/';
+        $seName = ['Phòng Thí nghiệm SEO & Tìm kiếm AI', 'SEO & AI Search Lab', 'SEO 与 AI 搜索实验室'][$li];
+        $seSlug = $segments[2] ?? '';
+        $listHtml = '<ol>';
+        foreach ($seModules as $slug => $t) {
+            $listHtml .= '<li><a href="' . $escS($seBase . $slug . '/') . '">' . $escS($t[$li]) . '</a>: ' . $escS($t[$li + 3]) . '</li>';
+        }
+        $listHtml .= '</ol>';
+        if ($seSlug !== '' && isset($seModules[$seSlug])) {
+            $t = $seModules[$seSlug];
+            $title = $t[$li] . ' | ' . $seName . ' | VNEconomics';
+            $desc = $t[$li + 3];
+            $bodyHtml = '<section><h1>' . $escS($t[$li]) . '</h1><p>' . $escS($desc) . '</p><h2>' . $escS($seName) . '</h2>' . $listHtml
+                . '<p><a href="' . $escS($seBase) . '">' . $escS('← ' . $seName) . '</a></p></section>';
+            $schemas[] = ['@context' => 'https://schema.org', '@type' => 'LearningResource', 'name' => $t[$li], 'description' => $desc, 'url' => $seBase . $seSlug . '/', 'learningResourceType' => 'Interactive simulation', 'educationalLevel' => 'Intermediate', 'isAccessibleForFree' => true, 'isPartOf' => ['@type' => 'Course', 'name' => $seName, 'url' => $seBase]];
+        } else {
+            $title = ['Mô phỏng SEO và tìm kiếm AI: xếp hạng, liên kết nội bộ, được AI trích dẫn', 'SEO and AI search simulator: ranking, internal links, getting cited by AI', 'SEO 与 AI 搜索模拟：排名、内部链接、被 AI 引用'][$li] . ' | VNEconomics';
+            $desc = ['7 bài thực hành miễn phí: chấm điểm trang bằng BM25, chọn từ khóa theo lợi nhuận, chia PageRank nội bộ, viết robots.txt cho Googlebot và bot AI, tìm nguyên nhân mất click vì AI Overviews, tối ưu để AI trích dẫn và 12 tháng làm trưởng phòng SEO.', '7 free hands-on lessons: score pages with BM25, pick keywords by profit, route internal PageRank, write robots.txt for Googlebot and AI bots, diagnose clicks lost to AI Overviews, earn AI citations and run an SEO team for 12 months.', '7 节免费实践课：用 BM25 给网页评分，按利润选关键词，分配站内 PageRank，为 Googlebot 与 AI 爬虫编写 robots.txt，诊断 AI 概览造成的点击流失，争取 AI 引用，并担任 12 个月的 SEO 主管。'][$li];
+            $faqHtml = '';
+            $faqEntities = [];
+            foreach ($seFaq as $f) {
+                $faqHtml .= '<h3>' . $escS($f[$li]) . '</h3><p>' . $escS($f[$li + 3]) . '</p>';
+                $faqEntities[] = ['@type' => 'Question', 'name' => $f[$li], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[$li + 3]]];
+            }
+            $bodyHtml = '<section><h1>' . $escS($seName) . '</h1><p>' . $escS($desc) . '</p>' . $listHtml . '<h2>FAQ</h2>' . $faqHtml . '</section>';
+            $schemas[] = ['@context' => 'https://schema.org', '@type' => 'Course', 'name' => $seName, 'description' => $desc, 'url' => $seBase, 'isAccessibleForFree' => true, 'provider' => ['@type' => 'Organization', 'name' => 'VNEconomics', 'url' => $baseUrl . '/']];
+            $schemas[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faqEntities];
+        }
+    }
+    // hết 4e4-seo
     // 4e4. Phòng Thí nghiệm Kinh tế nền tảng. Khối này do scripts/sync-platform-lab-ssr.mjs sinh ra, đừng sửa tay.
     elseif (count($segments) >= 2 && $segments[0] === 'mo-phong' && $segments[1] === 'kinh-te-nen-tang') {
         $li = $isZh ? 2 : ($isEn ? 1 : 0);
@@ -1591,7 +1641,7 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
         $escH = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
         $hubSections = [
             'nhiem-vu' => ['Nhiệm vụ hôm nay và chuỗi học', 'Today\'s quests and your streak', '今日任务与学习连胜', 'Năm nhiệm vụ nhỏ mỗi ngày, mục tiêu tuần tự chọn, chuỗi học có thẻ giữ chuỗi và lịch 12 tuần cho thấy bạn học đều đến đâu.', 'Five small quests a day, a weekly goal you choose, a streak with freeze cards and a 12-week calendar of how steadily you study.', '每天五个小任务、自选的每周目标、带保护卡的学习连胜，以及展示学习规律性的 12 周日历。'],
-            'lo-trinh' => ['Lộ trình học theo mục tiêu', 'Learning paths by goal', '按目标选择学习路线', 'Bảy lộ trình ghép từ 85 bài thực hành của 11 phòng thí nghiệm: tài chính cá nhân, khởi nghiệp và gọi vốn, đầu tư hiểu rủi ro, blockchain đến DeFi, marketing dựa trên dữ liệu, AI ứng dụng, quản trị DAO. Tiến độ tự cập nhật.', 'Seven paths built from the 85 hands-on lessons of 11 labs: personal finance, startups and fundraising, risk-aware investing, blockchain to DeFi, data-driven marketing, applied AI and DAO governance. Progress updates by itself.', '由 11 个实验室的 85 节实践课组成的七条路线：个人理财、创业与融资、理解风险的投资、从区块链到 DeFi、数据驱动营销、应用 AI、DAO 治理。进度自动更新。'],
+            'lo-trinh' => ['Lộ trình học theo mục tiêu', 'Learning paths by goal', '按目标选择学习路线', 'Bảy lộ trình ghép từ 92 bài thực hành của 12 phòng thí nghiệm: tài chính cá nhân, khởi nghiệp và gọi vốn, đầu tư hiểu rủi ro, blockchain đến DeFi, marketing dựa trên dữ liệu, AI ứng dụng, quản trị DAO. Tiến độ tự cập nhật.', 'Seven paths built from the 92 hands-on lessons of 12 labs: personal finance, startups and fundraising, risk-aware investing, blockchain to DeFi, data-driven marketing, applied AI and DAO governance. Progress updates by itself.', '由 12 个实验室的 92 节实践课组成的七条路线：个人理财、创业与融资、理解风险的投资、从区块链到 DeFi、数据驱动营销、应用 AI、DAO 治理。进度自动更新。'],
             'van-hanh-tai-san' => ['Vận hành tài sản số: hao mòn, bảo trì, hoàn vốn', 'Run digital assets: wear, upkeep, payback', '数字资产运营：损耗、维护与回本', 'Dùng VNE Points triển khai node, cụm GPU, gian hàng tri thức hay trái phiếu xanh. Tài sản sinh điểm theo thời gian và hao mòn dần, nên phải tính khi nào bảo trì và bao lâu hoàn vốn.', 'Spend VNE Points on nodes, GPU clusters, a knowledge store or green bonds. Assets earn over time and wear down, so you work out when to maintain them and how long they take to pay back.', '用 VNE 积分部署节点、GPU 集群、知识商店或绿色债券。资产随时间产生积分并逐渐损耗，需要计算何时维护、多久回本。'],
             'danh-muc-gia-lap' => ['Danh mục đầu tư giả lập 100 triệu đồng', 'A 100-million-dong paper portfolio', '一亿越南盾模拟投资组合', 'Mua bán vàng SJC, quỹ ETF VN30, Bitcoin và Cardano bằng tiền ảo theo giá thị trường thật, có phí và chênh lệch mua bán. So kết quả với gửi tiết kiệm và xem danh mục có dồn quá nhiều vào một chỗ không.', 'Trade SJC gold, the VN30 ETF, Bitcoin and Cardano with virtual cash at real market prices, including fees and the buy–sell spread. Compare with a bank deposit and check how concentrated you are.', '用虚拟资金按真实市场价格买卖 SJC 黄金、VN30 ETF、比特币与 Cardano，计入手续费与买卖价差。与银行存款对比，并检查组合是否过度集中。'],
             'doi-thuong' => ['Đổi VNE Points lấy sách, khóa học, AI Skills', 'Redeem VNE Points for books, courses and AI Skills', '用 VNE 积分兑换图书、课程与 AI Skills', 'Tìm sách và khóa học đang đủ điểm mở khóa, xem những gì đã mở và các quyền lợi khác của điểm VNE. Điểm không quy đổi ra tiền.', 'Find books and courses you can unlock right now, see what you already own and what else points are good for. Points cannot be exchanged for money.', '查找当前积分可解锁的图书与课程，查看已解锁内容以及积分的其他用途。积分不能兑换现金。'],
@@ -1602,7 +1652,7 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             ['Nhà sáng lập startup', 'The startup founder', '初创公司创始人', 'Quản được dòng tiền, định giá có cơ sở, hiểu mình còn bao nhiêu sau mỗi vòng gọi vốn và biết lãi lỗ trên từng khách.', 'Manage cash, defend a valuation, know what you keep after each round and see the profit on each customer.', '管好现金流、有依据地估值、清楚每轮融资后还剩多少，并看懂单客盈亏。'],
             ['Nhà đầu tư hiểu rủi ro', 'The risk-aware investor', '理解风险的投资者', 'Biết đo rủi ro, chia vốn và thử sức chịu đựng của danh mục trước khi bỏ tiền thật.', 'Measure risk, split capital and stress-test a portfolio before using real money.', '在投入真实资金前学会衡量风险、分配资金并对组合做压力测试。'],
             ['Từ blockchain đến DeFi', 'From blockchain to DeFi', '从区块链到 DeFi', 'Hiểu khối, chữ ký, đồng thuận rồi mới bước vào AMM, cho vay và thanh lý.', 'Understand blocks, signatures and consensus first, then AMMs, lending and liquidation.', '先理解区块、签名与共识，再进入 AMM、借贷与清算。'],
-            ['Marketing dựa trên dữ liệu', 'Data-driven marketing', '数据驱动的营销', 'Từ lãi lỗ một đơn hàng tới thử nghiệm A/B, chia ngân sách và giá trị vòng đời khách.', 'From the profit on one order to A/B tests, budget allocation and customer lifetime value.', '从单笔订单盈亏到 A/B 测试、预算分配与客户终身价值。'],
+            ['Marketing dựa trên dữ liệu', 'Data-driven marketing', '数据驱动的营销', 'Từ lãi lỗ một đơn hàng tới thử nghiệm A/B, chia ngân sách, giá trị vòng đời khách, SEO và tìm kiếm AI.', 'From the profit on one order to A/B tests, budget allocation, customer lifetime value, SEO and AI search.', '从单笔订单盈亏到 A/B 测试、预算分配、客户终身价值、SEO 与 AI 搜索。'],
             ['AI ứng dụng trong kinh doanh', 'Applied AI for business', '商业应用 AI', 'Làm sạch dữ liệu, dựng mô hình, chấm điểm trung thực và giám sát khi đưa vào dùng.', 'Clean data, build models, score them honestly and monitor them in production.', '清洗数据、建立模型、诚实评估，并在上线后持续监控。'],
             ['Quản trị phi tập trung', 'Decentralised governance', '去中心化治理', 'Hiểu luật biểu quyết, ủy quyền DRep, ngân khố và cách chống tấn công quản trị.', 'Understand voting rules, DRep delegation, treasuries and defences against governance attacks.', '理解投票规则、DRep 委托、国库以及如何防御治理攻击。'],
         ];
@@ -1616,6 +1666,7 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             '/mo-phong/chinh-sach-tien-te/' => ['Chính sách Tiền tệ', 'Monetary Policy Lab', '货币政策实验室', 7],
             '/mo-phong/ai-data-lab/' => ['AI & Dữ liệu', 'AI & Data Lab', 'AI 与数据实验室', 7],
             '/mo-phong/marketing-sim/' => ['Phòng Thí nghiệm Marketing', 'Marketing Lab', '营销实验室', 8],
+            '/mo-phong/seo-tim-kiem-ai/' => ['SEO & Tìm kiếm AI', 'SEO & AI Search Lab', 'SEO 与 AI 搜索实验室', 7],
             '/mo-phong/van-hanh-thuong-mai-dien-tu/' => ['Vận hành TMĐT', 'E-commerce Operations Lab', '电商运营实验室', 8],
             '/mo-phong/kinh-te-nen-tang/' => ['Kinh tế nền tảng', 'Platform Economics Lab', '平台经济实验室', 7],
         ];
@@ -1658,9 +1709,9 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
         } else {
             $title = $L('Learn & Earn: học kinh tế số bằng thực hành, tích VNE Points | VNEconomics', 'Learn & Earn: learn the digital economy by doing, collect VNE Points | VNEconomics', '边学边赚：动手学习数字经济，积累 VNE 积分 | VNEconomics');
             $desc = $L(
-                'Trung tâm học thực hành miễn phí: 85 bài ở 11 phòng thí nghiệm, 7 lộ trình, nhiệm vụ mỗi ngày, danh mục đầu tư giả lập theo giá thật và VNE Points để mở khóa sách, khóa học, AI Skills.',
-                'A free hands-on learning hub: 85 lessons in 11 labs, 7 paths, daily quests, a paper portfolio at real prices and VNE Points that unlock books, courses and AI Skills.',
-                '免费的动手学习中心：11 个实验室 85 课、7 条路线、每日任务、按真实价格的模拟组合，以及可解锁图书、课程与 AI Skills 的 VNE 积分。'
+                'Trung tâm học thực hành miễn phí: 92 bài ở 12 phòng thí nghiệm, 7 lộ trình, nhiệm vụ mỗi ngày, danh mục đầu tư giả lập theo giá thật và VNE Points để mở khóa sách, khóa học, AI Skills.',
+                'A free hands-on learning hub: 92 lessons in 12 labs, 7 paths, daily quests, a paper portfolio at real prices and VNE Points that unlock books, courses and AI Skills.',
+                '免费的动手学习中心：12 个实验室 92 课、7 条路线、每日任务、按真实价格的模拟组合，以及可解锁图书、课程与 AI Skills 的 VNE 积分。'
             );
             $faqHtml = '';
             $faqEntities = [];

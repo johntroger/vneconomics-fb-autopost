@@ -152,10 +152,11 @@ test('labs and paths match the lab content files', async () => {
     ai: 'src/features/sim/aidata',
     marketing: 'src/features/sim/marketing',
     ecomops: 'src/features/sim/ecomops',
+    seo: 'src/features/sim/seo',
     platform: 'src/features/sim/platform',
   };
-  assert.equal(C.TOTAL_LESSONS, 85);
-  assert.equal(C.LABS.length, 11);
+  assert.equal(C.TOTAL_LESSONS, 92);
+  assert.equal(C.LABS.length, 12);
   for (const lab of C.LABS) {
     const dir = path.join(ROOT, files[lab.id]);
     const src = fs.readdirSync(dir).filter((f) => /\.tsx?$/.test(f)).map((f) => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n');

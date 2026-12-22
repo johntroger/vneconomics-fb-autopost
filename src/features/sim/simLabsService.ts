@@ -215,6 +215,17 @@ export const SIM_MENU_ITEMS: SimMenuEntry[] = [
     accentColor: '#F59E0B',
   },
   {
+    slug: 'seo-tim-kiem-ai',
+    to: '/mo-phong/seo-tim-kiem-ai/',
+    titleVi: 'Phòng Thí nghiệm SEO & Tìm kiếm AI',
+    titleEn: 'SEO & AI Search Lab',
+    titleZh: 'SEO 与 AI 搜索实验室',
+    descVi: '7 bài: BM25, chọn từ khóa theo lợi nhuận, liên kết nội bộ, robots.txt và bot AI, AI Overviews, được AI trích dẫn, đấu trường 12 tháng',
+    descEn: '7 lessons: BM25, keywords by profit, internal links, robots.txt and AI bots, AI Overviews, getting cited by AI, a 12-month arena',
+    descZh: '7 课：BM25、按利润选关键词、内部链接、robots.txt 与 AI 爬虫、AI 概览、被 AI 引用、12 个月竞技场',
+    accentColor: '#4338CA',
+  },
+  {
     slug: 'ai-data-lab',
     to: '/mo-phong/ai-data-lab/',
     titleVi: 'Phòng Thí nghiệm AI & Dữ liệu',
@@ -299,7 +310,7 @@ export const SIM_MENU_GROUPS: SimMenuGroup[] = [
     titleVi: 'Học thuật & Phân tích',
     titleEn: 'Research & Analytics',
     titleZh: '学术与分析',
-    slugs: ['ai-data-lab', 'marketing-sim', 'van-hanh-thuong-mai-dien-tu', 'hoi-dong-khoa-hoc'],
+    slugs: ['ai-data-lab', 'marketing-sim', 'seo-tim-kiem-ai', 'van-hanh-thuong-mai-dien-tu', 'hoi-dong-khoa-hoc'],
   },
   {
     id: 'hub',
