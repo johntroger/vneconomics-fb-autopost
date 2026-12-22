@@ -16,12 +16,9 @@ import {
   X,
   XCircle,
 } from 'lucide-react';
-import {
-  getProducts,
-  handleCoverImageError,
-  resolveMediaUrl,
-  type CatalogProduct,
-} from '../../core/data/catalogService.ts';
+import type { CatalogProduct } from '../../core/data/catalogTypes.ts';
+import { handleCoverImageError, resolveMediaUrl } from '../../core/data/media.ts';
+import { getProducts } from '../../core/data/products.ts';
 import type { SupportedLanguage } from '../../core/i18n/index.ts';
 import { tx } from '../../core/i18n/i18nService.ts';
 import { AdminMediaAuditPanel } from './AdminMediaAuditPanel.tsx';

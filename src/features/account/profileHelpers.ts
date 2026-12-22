@@ -1,9 +1,11 @@
-import { getCourses, getProductBySlug } from '../../core/data/catalogService.ts';
+import { getCourses } from '../../core/data/courses.ts';
+import { getProductBySlug } from '../../core/data/products.ts';
 import { tx, type SupportedLanguage } from '../../core/i18n/i18nService.ts';
 import { getBookshelfBooks } from '../bookshelf/bookshelfService.ts';
 import { getPointsState, getUnlockedItemKeys } from '../game/vneGameService.ts';
 import type { BookNftRecord } from '../library/bookNftRegistryService.ts';
 import { getMistakeVault, getPracticeHistory, getSrsMap } from '../practice/practiceEngine.ts';
+export { cleanDisplayName } from './displayName.ts';
 import { getMasteredSlugs } from './accountService.ts';
 import {
   normalizeHandle,
@@ -306,14 +308,4 @@ export function collectLocalProfileStats(opts: { ownedNftCount: number }): Profi
 
 export function getUnresolvedMistakeCount(): number {
   return getMistakeVault().filter((m) => !m.resolved).length;
-}
-
-/**
- * Loại bỏ phần "(email@...)" dài do một số cấu hình OAuth tự gắn vào tên hiển thị.
- */
-export function cleanDisplayName(rawName?: string | null, fallback = 'VNEconomics Member'): string {
-  const raw = (rawName || '').trim();
-  if (!raw) return fallback;
-  const stripped = raw.replace(/\s*\([^)]*[-@.][^)]*\)\s*$/, '').trim();
-  return stripped || raw;
 }

@@ -18,7 +18,8 @@ test('Public profile service, page, and PHP API implement /user/:handle URLs wit
   assert.match(svc, /has_edited_once/);
   assert.match(svc, /RESERVED_VNE_ROUTES/);
   assert.match(svc, /'user'/);
-  assert.match(svc, /getPostBySlug/);
+  assert.match(svc, /isArticleSlug\(cleanCustomHandle\)/);
+  assert.match(fs.readFileSync(path.join(ROOT, 'src/features/account/ProfileSettingsTab.tsx'), 'utf8'), /getPostBySlug\(slug\)/);
   assert.match(svc, /https:\/\/vneconomics\.com\/user\//);
   assert.match(svc, /json\?\.data\?\.profiles/);
 
@@ -70,7 +71,7 @@ test('profileHelpers, App routes, Header, AuthModal, and AccountPage are properl
   assert.match(helpers, /export function computeTierProgress/);
   assert.match(helpers, /export function computeProfileBadges/);
   assert.match(helpers, /export function collectLocalProfileStats/);
-  assert.match(helpers, /export function cleanDisplayName/);
+  assert.match(helpers, /export \{ cleanDisplayName \} from/);
   assert.match(helpers, /\/ai-skills\/\$\{slug\}\//);
   assert.match(helpers, /\/product\/\$\{slug\}\//);
   assert.match(helpers, /\/course\/\$\{slug\}\//);

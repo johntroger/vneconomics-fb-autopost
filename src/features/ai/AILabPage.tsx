@@ -21,7 +21,7 @@ import {
   saveUserAIConfig,
   testUserAIKey,
 } from './userAIService.ts';
-import { searchCatalogContext, type RagContextItem } from '../../core/data/catalogService.ts';
+import { searchCatalogContext, type RagContextItem } from '../../core/data/catalogSearch.ts';
 import { useTranslation } from '../../core/i18n/index.ts';
 import { useSEO } from '../../core/seo/useSEO.ts';
 import type { AIProvider, UserAIConfig } from '../../core/types/index.ts';

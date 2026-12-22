@@ -39,7 +39,7 @@ test('Phase 1 security hardening closes fail-open auth, proxy spoofing, fallback
 });
 
 test('Phase 1 bundle splitting extracts lesson HTML and lazy-loads English catalog', () => {
-  const catalogSvc = fs.readFileSync(path.join(ROOT, 'src/core/data/catalogService.ts'), 'utf8');
+  const catalogSvc = fs.readFileSync(path.join(ROOT, 'src/core/data/catalogLoader.ts'), 'utf8');
   assert.match(catalogSvc, /import\('\.\.\/\.\.\/data\/catalog\.en\.json'\)/);
   assert.doesNotMatch(catalogSvc, /^import rawCatalogEn from/m);
 

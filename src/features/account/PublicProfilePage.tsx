@@ -26,11 +26,8 @@ import {
   Sparkles,
   UserPlus,
 } from 'lucide-react';
-import {
-  getProductBySlug,
-  handleCoverImageError,
-  resolveCoverOrLogo,
-} from '../../core/data/catalogService.ts';
+import { handleCoverImageError, resolveCoverOrLogo } from '../../core/data/media.ts';
+import { getProductBySlug } from '../../core/data/products.ts';
 import { useTranslation } from '../../core/i18n/index.ts';
 import { tx } from '../../core/i18n/i18nService.ts';
 import { useSEO } from '../../core/seo/useSEO.ts';

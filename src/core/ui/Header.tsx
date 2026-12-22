@@ -20,7 +20,7 @@ import {
   getPublicProfilePath,
   PUBLIC_PROFILE_UPDATED_EVENT,
 } from '../../features/account/publicProfileService.ts';
-import { cleanDisplayName } from '../../features/account/profileHelpers.ts';
+import { cleanDisplayName } from '../../features/account/displayName.ts';
 const CommandPalette = lazy(() =>
   import('./CommandPalette.tsx').then((m) => ({ default: m.CommandPalette })),
 );

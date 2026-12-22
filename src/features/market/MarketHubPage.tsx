@@ -1,10 +1,11 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import {
   ArrowLeft,
   RefreshCw,
   Sparkles,
 } from 'lucide-react';
+import { PageSkeleton } from '../../core/ui/Skeleton.tsx';
 import { useSEO } from '../../core/seo/useSEO.ts';
 import { useTranslation } from '../../core/i18n/index.ts';
 import { callUserAI } from '../ai/userAIService.ts';
@@ -17,42 +18,33 @@ import {
   subscribeBinanceRealtime,
   type MarketBundle,
 } from './marketFeedService.ts';
-import { MarketOverviewSection } from './overview/MarketOverviewSection.tsx';
 import { buildOverviewFaq } from './overview/overviewContent.ts';
 import { EMPTY_SNAPSHOT, overviewSeoDescription, type OverviewSnapshot } from './overview/overviewModel.ts';
 import { MarketSidebarWidgets } from './MarketSidebarWidgets.tsx';
 import { getLanguage, tx } from '../../core/i18n/i18nService.ts';
-import { GoldPriceSection } from './gold/GoldPriceSection.tsx';
 import { buildGoldFaq } from './gold/goldContent.ts';
 import { findBoardItem, formatThousands, pct, vnTodayLabel, worldVndPerTael } from './gold/goldModel.ts';
-import { CryptoPriceSection } from './crypto/CryptoPriceSection.tsx';
 import { buildCryptoFaq } from './crypto/cryptoContent.ts';
 import { fetchCryptoMarkets, getCachedCryptoMarkets } from './crypto/cryptoMarketsService.ts';
 import { formatUsdPrice as formatCoinUsd, vnTimeLabel, type CryptoMarkets } from './crypto/cryptoModel.ts';
-import { FxRateSection, vcbBankFromBundle } from './fx/FxRateSection.tsx';
+import { vcbBankFromBundle } from './fx/fxBundle.ts';
 import { buildFxFaq } from './fx/fxContent.ts';
 import { fetchFxBanks, getCachedFxBanks } from './fx/fxService.ts';
 import { compareBanks, formatRate, type FxBanksData } from './fx/fxModel.ts';
-import { FundsSection } from './funds/FundsSection.tsx';
 import { FundsSidebarCard } from './funds/FundsSidebarCard.tsx';
 import { buildFundsFaq } from './funds/fundsContent.ts';
 import { fetchBondCurve, fetchBondMarket, fetchEtfBoard, fetchOpenFunds, getCachedBondCurve, getCachedBondMarket, getCachedEtfBoard, getCachedOpenFunds } from './funds/fundsService.ts';
 import { formatGrowth, formatNum as formatFundNum, mainCorpRates, sortEtfs, tenorLabel, typeStats, type BondCurve, type BondMarket, type EtfBoard, type OpenFundsData, type Tenor } from './funds/fundsModel.ts';
-import { StockMarketSection } from './stock/StockMarketSection.tsx';
-import { RatesSection } from './rates/RatesSection.tsx';
 import { buildRatesFaq } from './rates/ratesContent.ts';
 import { fetchSbvRates, getCachedSbvRates } from './rates/ratesService.ts';
 import { countAtCap, formatRatePct, onlineBonus, termStats, type SbvRates } from './rates/ratesModel.ts';
 import { buildStockFaq } from './stock/stockContent.ts';
-import { FuelSection } from './fuel/FuelSection.tsx';
 import { buildFuelFaq } from './fuel/fuelContent.ts';
 import { priceOf as fuelPriceOf, reviewRows, yearStats as fuelYearStats } from './fuel/fuelModel.ts';
-import { MacroSection } from './macro/MacroSection.tsx';
 import { buildMacroFaq } from './macro/macroContent.ts';
 import { fetchCommodities, fetchFuel, fetchMacroVn, getCachedCommodities, getCachedFuel, getCachedMacroVn } from './macro/macroService.ts';
 import { formatNum as formatMacroNum, formatFullDate as formatMacroDate, formatPct as formatMacroPct, imfSeries, toUsd, valueAt, vnDateTime, type CommoditiesData, type FuelData, type MacroVnData } from './macro/macroModel.ts';
 import { fetchStockBoard, getCachedStockBoard } from './stock/stockService.ts';
-import { DefiSection } from './defi/DefiSection.tsx';
 import { buildDefiFaq } from './defi/defiContent.ts';
 import {
   fetchDefiActivity,
@@ -66,7 +58,6 @@ import {
   getCachedDefiYields,
   getCachedOnchainNetwork,
 } from './defi/defiService.ts';
-import { AgriSection } from './agri/AgriSection.tsx';
 import { useAgriPrices } from './agri/useAgriPrices.ts';
 import {
   GAS_UNITS,
@@ -83,6 +74,19 @@ import {
   type OnchainNetwork,
 } from './defi/defiModel.ts';
 import { breadth as stockBreadth, foreignFlow as stockForeignFlow, formatMoneyMn, formatPct as formatStockPct, formatPoints, formatSigned as formatStockSigned, isLivePhase, sessionPhase, vnClock, type StockBoard } from './stock/stockModel.ts';
+
+// Mỗi trang con là một gói riêng: mở Giá vàng thì không tải Cổ phiếu, DeFi, Quỹ...
+const MarketOverviewSection = lazy(() => import('./overview/MarketOverviewSection.tsx').then((m) => ({ default: m.MarketOverviewSection })));
+const GoldPriceSection = lazy(() => import('./gold/GoldPriceSection.tsx').then((m) => ({ default: m.GoldPriceSection })));
+const CryptoPriceSection = lazy(() => import('./crypto/CryptoPriceSection.tsx').then((m) => ({ default: m.CryptoPriceSection })));
+const FxRateSection = lazy(() => import('./fx/FxRateSection.tsx').then((m) => ({ default: m.FxRateSection })));
+const FundsSection = lazy(() => import('./funds/FundsSection.tsx').then((m) => ({ default: m.FundsSection })));
+const StockMarketSection = lazy(() => import('./stock/StockMarketSection.tsx').then((m) => ({ default: m.StockMarketSection })));
+const RatesSection = lazy(() => import('./rates/RatesSection.tsx').then((m) => ({ default: m.RatesSection })));
+const FuelSection = lazy(() => import('./fuel/FuelSection.tsx').then((m) => ({ default: m.FuelSection })));
+const MacroSection = lazy(() => import('./macro/MacroSection.tsx').then((m) => ({ default: m.MacroSection })));
+const DefiSection = lazy(() => import('./defi/DefiSection.tsx').then((m) => ({ default: m.DefiSection })));
+const AgriSection = lazy(() => import('./agri/AgriSection.tsx').then((m) => ({ default: m.AgriSection })));
 
 function formatUsd(val: number, decimals = 2): string {
   if (!Number.isFinite(val)) return '$0.00';
@@ -1276,6 +1280,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
 
       {/* 1. OVERVIEW HUB (Full-width Asymmetric Bento Showcase of All 7 Subpages + CTAs) */}
       {activeType === 'overview' ? (
+        <Suspense fallback={<PageSkeleton />}>
         <MarketOverviewSection
           lang={lang}
           todayLabel={todayLabel}
@@ -1295,10 +1300,12 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
           defiActivity={defiActivity}
           onchainNet={onchainNet}
         />
+        </Suspense>
       ) : (
         /* Main Content Grid for Dedicated Subpages */
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <section className="lg:col-span-8 space-y-6">
+            <Suspense fallback={<PageSkeleton />}>
             {/* 2. GOLD PRICES: official SJC/PNJ boards, history chart, converter, FAQ */}
             {activeType === 'gold' && <GoldPriceSection bundle={bundle} lang={lang} faq={goldFaq} />}
 
@@ -1405,6 +1412,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
               onRefresh={() => void loadDefi(true)}
             />
           )}
+            </Suspense>
           </section>
 
           <MarketSidebarWidgets

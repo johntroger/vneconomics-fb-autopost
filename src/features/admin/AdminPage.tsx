@@ -22,7 +22,8 @@ import {
   X,
   XCircle,
 } from 'lucide-react';
-import { getCatalogStats, getPosts } from '../../core/data/catalogService.ts';
+import { getCatalogStats } from '../../core/data/catalogStats.ts';
+import { getPosts } from '../../core/data/posts.ts';
 import { useTranslation } from '../../core/i18n/index.ts';
 import { useSEO } from '../../core/seo/useSEO.ts';
 import {
