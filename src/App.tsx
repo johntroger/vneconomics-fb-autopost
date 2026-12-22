@@ -166,6 +166,7 @@ export default function App() {
             <Route path="/gia-vang/*" element={<MarketHubPage marketType="gold" />} />
             <Route path="/gia-crypto/*" element={<MarketHubPage marketType="crypto" />} />
             <Route path="/ty-gia-ngoai-te/*" element={<MarketHubPage marketType="forex" />} />
+            <Route path="/quy-mo-etf-trai-phieu/*" element={<MarketHubPage marketType="funds" />} />
             <Route path="/lai-suat-ngan-hang/*" element={<MarketHubPage marketType="interest_rate" />} />
             <Route path="/lai-suat-vay-ngan-hang/*" element={<MarketHubPage marketType="interest_rate" />} />
             <Route path="/gia-xang-dau/*" element={<MarketHubPage marketType="fuel" />} />

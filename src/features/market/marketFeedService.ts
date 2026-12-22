@@ -100,6 +100,18 @@ export const MARKET_MENU_ITEMS: MarketMenuItem[] = [
     accentColor: '#2563EB',
   },
   {
+    type: 'funds',
+    path: '/quy-mo-etf-trai-phieu/',
+    titleVi: 'Quỹ mở, ETF và trái phiếu hôm nay',
+    titleEn: 'Vietnam Funds, ETFs and Bonds Today',
+    titleZh: '今日越南基金、ETF 与债券',
+    descVi: 'So sánh hơn 70 quỹ mở và 21 ETF Việt Nam theo mức tăng giảm 1 tháng đến 5 năm, phí và thanh khoản; lợi suất trái phiếu Chính phủ, lãi suất trái phiếu doanh nghiệp và máy tính tiền nhận về sau phí, thuế.',
+    descEn: 'Compare 70+ Vietnamese open-end funds and 21 ETFs by 1-month to 5-year returns, fees and liquidity, with government bond yields, corporate bond coupons and an after-fee, after-tax calculator.',
+    descZh: '比较 70 多只越南开放式基金与 21 只 ETF 的 1 个月至 5 年收益、费用与流动性，并提供政府债券收益率、企业债利率及费税后收益计算器。',
+    sourceLabel: 'Fmarket • VPS • HNX',
+    accentColor: '#4F46E5',
+  },
+  {
     type: 'interest_rate',
     path: '/lai-suat-ngan-hang/',
     titleVi: 'Lãi suất ngân hàng hôm nay',
@@ -179,7 +191,7 @@ export const MARKET_MENU_GROUPS: MarketMenuGroup[] = [
     titleVi: 'Đầu tư & Tiết kiệm',
     titleEn: 'Investing & Savings',
     titleZh: '投资与储蓄',
-    types: ['stock', 'gold', 'interest_rate'],
+    types: ['stock', 'funds', 'gold', 'interest_rate'],
   },
   {
     id: 'currency',
