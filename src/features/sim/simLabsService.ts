@@ -182,6 +182,17 @@ export const SIM_MENU_ITEMS: SimMenuEntry[] = [
     accentColor: '#2563EB',
   },
   {
+    slug: 'tokenomics',
+    to: '/mo-phong/tokenomics/',
+    titleVi: 'Phòng Thí nghiệm Tokenomics',
+    titleEn: 'Tokenomics Lab',
+    titleZh: '代币经济学实验室',
+    descVi: '8 bài: phân bổ, lịch mở khóa ARB thật, FDV, lạm phát, áp lực bán, trò chơi 12 quý',
+    descEn: '8 lessons: allocation, the real ARB unlock, FDV, inflation, sell pressure, 12-quarter game',
+    descZh: '8 课：分配、真实 ARB 解锁、FDV、通胀、抛压、12 季度游戏',
+    accentColor: '#854D0E',
+  },
+  {
     slug: 'an-toan-so',
     to: '/mo-phong/an-toan-so/',
     titleVi: 'Phòng An toàn số & Chống lừa đảo',
@@ -318,7 +329,7 @@ export const SIM_MENU_GROUPS: SimMenuGroup[] = [
     titleVi: 'Phòng thí nghiệm On-chain & Web3',
     titleEn: 'On-chain & Web3 Labs',
     titleZh: '链上与 Web3 实验室',
-    slugs: ['blockchain', 'defi-lab', 'dao-drep'],
+    slugs: ['blockchain', 'defi-lab', 'dao-drep', 'tokenomics'],
   },
   {
     id: 'economy',
