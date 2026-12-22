@@ -37,7 +37,7 @@ if (is_string($cachedHtml) && $cachedHtml !== '') {
 $firstSeg = $rawRoute === '' ? '' : explode('/', $rawRoute)[0];
 $marketSsrPrefixes = [
     'thi-truong', 'gia-vang', 'gia-crypto', 'ty-gia-ngoai-te',
-    'lai-suat-ngan-hang', 'lai-suat-vay-ngan-hang', 'gia-chung-khoan', 'gia-nong-san',
+    'lai-suat-ngan-hang', 'lai-suat-vay-ngan-hang', 'gia-chung-khoan', 'gia-xang-dau', 'gia-nong-san',
     'du-bao', 'mo-phong',
 ];
 if (in_array($firstSeg, $marketSsrPrefixes, true)) {
@@ -1747,6 +1747,7 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
         '/gia-chung-khoan/',
         '/lai-suat-ngan-hang/',
         '/lai-suat-vay-ngan-hang/',
+        '/gia-xang-dau/',
         '/gia-nong-san/',
         '/thi-truong/vi-mo-hang-hoa/',
         '/thi-truong/defi-onchain/',
@@ -1755,6 +1756,10 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             '/gia-vang/' => [
                 'name' => 'Giá vàng hôm nay',
                 'desc' => 'Giá vàng SJC, nhẫn 9999, PNJ từ nguồn chính thức, biểu đồ 7 ngày đến 1 năm so với vàng thế giới quy đổi, máy tính hòa vốn mua vàng.',
+            ],
+            '/gia-xang-dau/' => [
+                'name' => 'Giá xăng dầu hôm nay',
+                'desc' => 'Giá xăng E10 RON 95, E5 RON 92, dầu diesel, dầu hỏa Petrolimex vùng 1 và vùng 2, mức tăng giảm từng kỳ điều hành, biểu đồ gần 2 năm, máy tính tiền xăng hằng tháng và tính thử thuế từ 1/1/2027.',
             ],
             '/gia-crypto/' => [
                 'name' => 'Giá Bitcoin & tiền mã hóa hôm nay',
@@ -1833,8 +1838,8 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
                 }
                 $fuO = vneGetFuelPrices(false);
                 foreach ((is_array($fuO['items'] ?? null) ? $fuO['items'] : []) as $fi) {
-                    if (preg_match('/95-V/i', (string)($fi['name'] ?? '')) && (float)($fi['zone1'] ?? 0) > 0) {
-                        $ovRows[] = [$L('Xăng RON 95-V', 'RON 95-V petrol', 'RON 95-V 汽油'), $fmtO($fi['zone1']) . ' ' . $L('đồng/lít', 'VND/litre', '越南盾/升'), '', '/thi-truong/vi-mo-hang-hoa/'];
+                    if (($fi['id'] ?? '') === 'ron95-iii' && (float)($fi['zone1'] ?? 0) > 0) {
+                        $ovRows[] = [$L('Xăng E10 RON 95-III', 'E10 RON 95-III petrol', 'E10 RON 95-III 汽油'), $fmtO($fi['zone1']) . ' ' . $L('đồng/lít', 'VND/litre', '越南盾/升'), '', '/gia-xang-dau/'];
                         break;
                     }
                 }
@@ -2254,6 +2259,58 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
                 'isAccessibleForFree' => true,
                 'temporalCoverage' => $todayVn,
             ];
+        } elseif ($baseCleanPath === '/gia-xang-dau/') {
+            // Trang Giá xăng dầu: bảng giá và các kỳ điều chỉnh cho bot (chỉ đọc cache, không gọi mạng khi SSR)
+            $todayVn = (new DateTimeImmutable('now', new DateTimeZone('Asia/Ho_Chi_Minh')))->format('d/m/Y');
+            $fp = vneGetFuelPrices(false);
+            $sepT = $isEn || $isZh ? ',' : '.';
+            $escF = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
+            $fmtF = static fn($v) => (int)$v > 0 ? number_format((int)$v, 0, '', $sepT) : '—';
+            $LF = static fn(string $vi, string $en, string $zh) => $isZh ? $zh : ($isEn ? $en : $vi);
+            $histF = $fp['history'];
+            $lastF = $histF[count($histF) - 1]['prices'] ?? [];
+            // Khi cache trống, kỳ gần nhất trong lịch sử vẫn cho bot giá vùng 1
+            $curF = [];
+            foreach (($fp['items'] ?? []) as $fi) $curF[$fi['id']] = (int)$fi['zone1'];
+            $curF += $lastF;
+            $h1 = $LF('Giá xăng dầu hôm nay ', 'Fuel Prices in Vietnam Today ', '越南今日油价 ') . $todayVn;
+            $title = $h1 . $LF(': E10 RON 95, E5 RON 92, dầu diesel', ': E10 RON 95, E5 RON 92, diesel', '：E10 RON 95、E5 RON 92、柴油') . ' | VNEconomics';
+            $desc = $LF(
+                'Xăng E10 RON 95-III ' . $fmtF($curF['ron95-iii'] ?? 0) . ' đồng/lít, E5 RON 92 ' . $fmtF($curF['ron92'] ?? 0) . ', dầu diesel ' . $fmtF($curF['do-005s'] ?? 0) . '. Mức tăng giảm từng kỳ, biểu đồ gần 2 năm, máy tính tiền xăng và tính thử thuế từ 1/1/2027.',
+                'E10 RON 95-III ' . $fmtF($curF['ron95-iii'] ?? 0) . ' VND/litre, E5 RON 92 ' . $fmtF($curF['ron92'] ?? 0) . ', diesel ' . $fmtF($curF['do-005s'] ?? 0) . '. Every price review, a chart of nearly two years, a monthly cost calculator and a 2027 tax what-if.',
+                'E10 RON 95-III 每升 ' . $fmtF($curF['ron95-iii'] ?? 0) . ' 越南盾，E5 RON 92 ' . $fmtF($curF['ron92'] ?? 0) . '，柴油 ' . $fmtF($curF['do-005s'] ?? 0) . '。历次调价涨跌、近两年走势图、每月油费计算器与 2027 年税收测算。'
+            );
+            $fuelNames = [
+                'ron95-v' => $LF('Xăng E10 RON 95-V', 'E10 RON 95-V petrol', 'E10 RON 95-V 汽油'),
+                'ron95-iii' => $LF('Xăng E10 RON 95-III', 'E10 RON 95-III petrol', 'E10 RON 95-III 汽油'),
+                'ron92' => $LF('Xăng E5 RON 92-II', 'E5 RON 92-II petrol', 'E5 RON 92-II 汽油'),
+                'do-0001s' => $LF('Dầu diesel DO 0,001S-V', 'Diesel 0.001S-V', '柴油 0.001S-V'),
+                'do-005s' => $LF('Dầu diesel DO 0,05S-II', 'Diesel 0.05S-II', '柴油 0.05S-II'),
+                'kerosene' => $LF('Dầu hỏa 2-K', 'Kerosene 2-K', '煤油 2-K'),
+            ];
+            $rowsNow = '';
+            foreach (($fp['items'] ?? []) as $fi) {
+                $rowsNow .= '<tr><td>' . $escF($fuelNames[$fi['id']] ?? $fi['name']) . '</td><td>' . $fmtF($fi['zone1']) . '</td><td>' . $fmtF($fi['zone2']) . '</td></tr>';
+            }
+            $rowsHist = '';
+            foreach (array_slice(array_reverse($histF), 0, 20) as $hr) {
+                $dayF = (new DateTimeImmutable($hr['at']))->setTimezone(new DateTimeZone('Asia/Ho_Chi_Minh'))->format('d/m/Y');
+                $rowsHist .= '<tr><td>' . $dayF . '</td><td>' . $fmtF($hr['prices']['ron95-iii'] ?? 0) . '</td><td>' . $fmtF($hr['prices']['ron92'] ?? 0) . '</td><td>' . $fmtF($hr['prices']['do-005s'] ?? 0) . '</td></tr>';
+            }
+            $bodyHtml = '<section><h1>' . $escF($h1) . '</h1><p>' . $escF($desc) . '</p>'
+                . ($rowsNow !== '' ? '<table><caption>' . $LF('Giá bán lẻ Petrolimex (đồng/lít)', 'Petrolimex pump prices (VND/litre)', 'Petrolimex 零售油价（越南盾/升）') . '</caption><thead><tr><th></th><th>' . $LF('Vùng 1', 'Zone 1', '一区') . '</th><th>' . $LF('Vùng 2', 'Zone 2', '二区') . '</th></tr></thead><tbody>' . $rowsNow . '</tbody></table>' : '')
+                . '<table><caption>' . $LF('20 kỳ điều chỉnh gần nhất, vùng 1 (đồng/lít)', 'Last 20 price reviews, zone 1 (VND/litre)', '最近 20 期调价，一区（越南盾/升）') . '</caption><thead><tr><th>' . $LF('Ngày', 'Date', '日期') . '</th><th>RON 95-III</th><th>E5 RON 92</th><th>DO 0,05S</th></tr></thead><tbody>' . $rowsHist . '</tbody></table>'
+                . '<p><a href="' . $escF($baseUrl . $localePrefix . '/thi-truong/') . '">' . $LF('← Quay về Tổng quan Thị trường VNEconomics', '← Back to Market Hub', '← 返回市场全景') . '</a></p></section>';
+            $schemas[] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'Dataset',
+                'name' => $h1,
+                'description' => $desc,
+                'creator' => ['@type' => 'Organization', 'name' => 'VNEconomics'],
+                'url' => $canonical,
+                'isAccessibleForFree' => true,
+                'temporalCoverage' => $todayVn,
+            ];
         } elseif ($baseCleanPath === '/gia-nong-san/') {
             // Trang Giá nông sản: bảng giá cho bot (chỉ đọc cache hoặc seed, không gọi mạng khi SSR)
             $todayVn = (new DateTimeImmutable('now', new DateTimeZone('Asia/Ho_Chi_Minh')))->format('d/m/Y');
@@ -2301,7 +2358,7 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             }
             $ron = 0;
             foreach (($fu['items'] ?? []) as $fi) {
-                if (stripos((string)$fi['name'], '95-V') !== false) $ron = (int)$fi['zone1'];
+                if (($fi['id'] ?? '') === 'ron95-v') $ron = (int)$fi['zone1'];
             }
             $cyM = (int)($mv['currentYear'] ?? (int)gmdate('Y'));
             if ($isZh) {
@@ -2743,7 +2800,7 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             $knownRoutes = [
                 'kinh-te-so', 'blockchain-tai-san-so', 'ai-cong-nghe', 'digital-marketing', 'nghien-cuu-khoa-hoc', 'tin-kinh-te-viet-nam', 'tin-tai-san-so', 'tin-tri-tue-nhan-tao',
                 'thu-vien-sach', 'nguon-hoc-lieu-mo', 'tu-sach-cong-cong', 'tu-sach-cua-toi', 'hoc-vien', 'tu-dien', 'thi-truong', 'du-bao', 'mo-phong', 'tin-quoc-te',
-                'gia-vang', 'gia-crypto', 'ty-gia-ngoai-te', 'lai-suat-ngan-hang', 'lai-suat-vay-ngan-hang', 'gia-chung-khoan', 'gia-nong-san',
+                'gia-vang', 'gia-crypto', 'ty-gia-ngoai-te', 'lai-suat-ngan-hang', 'lai-suat-vay-ngan-hang', 'gia-chung-khoan', 'gia-xang-dau', 'gia-nong-san',
                 'learn-and-earn', 'luyen-tap', 'tai-khoan', 'user', 'web3-hub', 'ai-lab', 'ai-skills',
                 've-chung-toi', 'contact', 'hop-tac-dang-bai', 'bao-gia-quang-cao', 'terms-of-use', 'privacy-and-cookie-policy', 'founder',
             ];

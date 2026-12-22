@@ -221,6 +221,7 @@ export type MarketType =
   | 'interest_rate'
   | 'stock'
   | 'macro'
+  | 'fuel'
   | 'agri'
   | 'defi';
 

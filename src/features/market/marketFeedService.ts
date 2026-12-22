@@ -136,6 +136,18 @@ export const MARKET_MENU_ITEMS: MarketMenuItem[] = [
     accentColor: '#7C3AED',
   },
   {
+    type: 'fuel',
+    path: '/gia-xang-dau/',
+    titleVi: 'Giá xăng dầu hôm nay',
+    titleEn: 'Fuel Prices in Vietnam Today',
+    titleZh: '越南今日油价',
+    descVi: 'Giá xăng E10 RON 95, E5 RON 92, dầu diesel và dầu hỏa Petrolimex vùng 1, vùng 2; mức tăng giảm từng kỳ điều hành, biểu đồ gần 2 năm so với giá thế giới, máy tính tiền xăng hằng tháng và tính thử giá khi hết ưu đãi thuế.',
+    descEn: 'Petrolimex prices for E10 RON 95, E5 RON 92, diesel and kerosene in zones 1 and 2: the change at every review, a chart of nearly two years against world prices, a monthly fuel cost calculator and a what-if for the end of the tax relief.',
+    descZh: 'Petrolimex 一区与二区 E10 RON 95、E5 RON 92 汽油、柴油与煤油价格：每期调价涨跌、近两年走势与国际价格对比、每月油费计算器及税收优惠到期后的价格测算。',
+    sourceLabel: 'Petrolimex • Bộ Công Thương • Yahoo Finance',
+    accentColor: '#EA580C',
+  },
+  {
     type: 'defi',
     path: '/thi-truong/defi-onchain/',
     titleVi: 'DeFi & On-chain hôm nay',
@@ -181,7 +193,7 @@ export const MARKET_MENU_GROUPS: MarketMenuGroup[] = [
     titleVi: 'Hàng hóa & Vĩ mô',
     titleEn: 'Commodities & Macro',
     titleZh: '大宗商品与宏观',
-    types: ['agri', 'macro'],
+    types: ['fuel', 'agri', 'macro'],
   },
 ];
 

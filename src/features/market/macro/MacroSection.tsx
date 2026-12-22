@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Activity,
   AlertTriangle,
@@ -43,8 +44,6 @@ import {
   formatPct,
   formatVnd,
   fuelChanges,
-  fuelKind,
-  fuelSeries,
   groupAverage,
   heatColor,
   historyStats,
@@ -64,7 +63,6 @@ import {
   valueAt,
   vnDateTime,
   wbSeries,
-  worldCostShare,
 } from './macroModel.ts';
 
 interface Props {
@@ -167,12 +165,6 @@ export const MacroSection: React.FC<Props> = ({ lang, faq, commodities, fuel, ma
   const fuelItems = fuel?.items || [];
   const fChanges = fuel ? fuelChanges(fuel.history) : {};
   const hasFuelChanges = Object.keys(fChanges).length > 0;
-  const ron95 = fuelItems.find((f) => /95-V/i.test(f.name)) || fuelItems.find((f) => fuelKind(f) === 'gasoline');
-  const dieselV = fuelItems.find((f) => /0,001S/i.test(f.name)) || fuelItems.find((f) => fuelKind(f) === 'diesel');
-  const rb = quote('RB=F');
-  const ho = quote('HO=F');
-  const [fuelPick, setFuelPick] = useState('');
-  const fuelHist = fuel && fuelPick ? fuelSeries(fuel.history, fuelPick) : [];
 
   const updatedLabel = commodities?.updatedAt ? vnDateTime(commodities.updatedAt) : '';
   const yearsTable = [cy - 3, cy - 2, cy - 1, cy, cy + 1, cy + 2];
@@ -562,7 +554,7 @@ export const MacroSection: React.FC<Props> = ({ lang, faq, commodities, fuel, ma
                 {fuelItems.map((f) => {
                   const d = fChanges[f.id];
                   return (
-                    <tr key={f.id} className={`text-right cursor-pointer ${fuelPick === f.id ? 'bg-violet-50 dark:bg-violet-950/30' : 'hover:bg-paper-100 dark:hover:bg-ink-950'}`} onClick={() => setFuelPick(fuelPick === f.id ? '' : f.id)}>
+                    <tr key={f.id} className="text-right">
                       <td className="py-2.5 text-left font-semibold">{lang === 'vi' ? f.name : f.nameEn}</td>
                       <td className="py-2.5 font-bold">{formatVnd(f.zone1, lang)}</td>
                       <td className="py-2.5">{f.zone2 > 0 ? formatVnd(f.zone2, lang) : '—'}</td>
@@ -586,54 +578,9 @@ export const MacroSection: React.FC<Props> = ({ lang, faq, commodities, fuel, ma
             )}
           </p>
         )}
-        {fuelPick && fuelHist.length >= 2 && (
-          <PriceLineChart points={fuelHist} range="1y" lang={lang} color={ACCENT} decimals={0} unitLabel={tx({ vi: 'đ/lít', en: 'VND/l', zh: '越南盾/升' })} />
-        )}
-        {fuelPick && fuelHist.length < 2 && (
-          <p className="text-[11px] text-ink-500">
-            {tx({
-              vi: 'VNEconomics bắt đầu lưu các lần điều chỉnh giá từ 18/12/2026; biểu đồ sẽ hiện sau kỳ điều chỉnh tiếp theo.',
-              en: 'VNEconomics started recording price changes on 18/12/2026; the chart appears after the next adjustment.',
-              zh: 'VNEconomics 自 2026 年 12 月 18 日起记录调价；下次调价后将显示图表。',
-            })}
-          </p>
-        )}
-        {(ron95 || dieselV) && (rb || ho) && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {[
-              { pump: ron95, world: rb, label: tx({ vi: 'Xăng RON 95 so với xăng thế giới (RBOB)', en: 'RON 95 vs world gasoline (RBOB)', zh: 'RON 95 与国际汽油 (RBOB)' }) },
-              { pump: dieselV, world: ho, label: tx({ vi: 'Dầu DO so với diesel thế giới (ULSD)', en: 'Diesel vs world diesel (ULSD)', zh: '柴油与国际柴油 (ULSD)' }) },
-            ].map((r) => {
-              if (!r.pump || !r.world) return null;
-              const worldVnd = (r.world.price / 3.785411784) * usdVnd;
-              const share = worldCostShare(r.pump.zone1, r.world.price, usdVnd);
-              return (
-                <div key={r.label} className="p-3 rounded-xl border border-paper-200 dark:border-ink-800 space-y-2 text-xs">
-                  <div className="font-bold">{r.label}</div>
-                  <div className="flex justify-between tabular-nums">
-                    <span className="text-ink-500">{tx({ vi: 'Giá bán lẻ vùng 1', en: 'Zone 1 pump price', zh: '一区零售价' })}</span>
-                    <span className="font-semibold">{formatVnd(r.pump.zone1, lang)} {tx({ vi: 'đ/lít', en: 'VND/l', zh: '越南盾/升' })}</span>
-                  </div>
-                  <div className="flex justify-between tabular-nums">
-                    <span className="text-ink-500">{tx({ vi: 'Giá thế giới quy đổi', en: 'World price in dong', zh: '国际价格换算' })}</span>
-                    <span className="font-semibold">{formatVnd(worldVnd, lang)} {tx({ vi: 'đ/lít', en: 'VND/l', zh: '越南盾/升' })}</span>
-                  </div>
-                  <div className="h-2 rounded-full bg-paper-200 dark:bg-ink-800 overflow-hidden">
-                    <div className="h-full bg-[#7C3AED]" style={{ width: `${Math.min(100, share)}%` }} />
-                  </div>
-                  <div className="text-[11px] text-ink-500">
-                    {tx({ vi: 'Giá thế giới chiếm khoảng', en: 'World cost is about', zh: '国际成本约占' })} <strong>{formatNum(share, lang, 0)}%</strong>{' '}
-                    {tx({
-                      vi: 'giá bán lẻ; phần còn lại là thuế, phí, quỹ bình ổn, vận chuyển và chi phí kinh doanh (ước tính giảng dạy).',
-                      en: 'of the pump price; the rest is taxes, fees, the stabilisation fund, freight and retail costs (teaching estimate).',
-                      zh: '零售价；其余为税费、平准基金、运费与经营成本 (教学估算)。',
-                    })}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        )}
+        <Link to="/gia-xang-dau/" className="flex w-fit items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#7C3AED] text-white text-xs font-semibold hover:bg-[#6D28D9]">
+          {tx({ vi: 'Xem trang Giá xăng dầu: biểu đồ, các kỳ điều chỉnh, máy tính chi phí →', en: 'Open the fuel page: chart, reviews, cost calculator →', zh: '打开油价页：走势图、历次调价、油费计算器 →' })}
+        </Link>
         <a href={fuel?.sourceUrl || 'https://www.petrolimex.com.vn/'} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[11px] text-[#7C3AED] font-semibold hover:underline">
           {tx({ vi: 'Nguồn: Petrolimex', en: 'Source: Petrolimex', zh: '来源：Petrolimex' })}
           <ExternalLink className="w-3 h-3" />

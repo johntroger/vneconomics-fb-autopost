@@ -22,6 +22,8 @@
  *   ?feed=macro_vn                                 IMF (Việt Nam + 8 nước so sánh) + World Bank
  */
 
+require_once __DIR__ . '/fuel_history.php';
+
 const VNE_COMMODITY_SYMBOLS = [
     'BZ=F', 'CL=F', 'NG=F', 'RB=F', 'HO=F',
     'GC=F', 'SI=F', 'PL=F', 'HG=F', 'ALI=F', 'HRC=F',
@@ -436,7 +438,14 @@ function vneRecordFuelHistory(array $items, string $effectiveAt): array {
     return $hist;
 }
 
+/** Current Petrolimex list + full history (seed table and recorded changes). */
 function vneGetFuelPrices(bool $allowNetwork = true): array {
+    $out = vneLoadFuelPrices($allowNetwork);
+    $out['history'] = vneMergeFuelHistory(is_array($out['history'] ?? null) ? $out['history'] : []);
+    return $out;
+}
+
+function vneLoadFuelPrices(bool $allowNetwork): array {
     $cached = vneCacheGet('market_fuel_v1', VNE_FUEL_TTL, 'market');
     if (is_array($cached) && !empty($cached['items'])) return $cached;
     $recentFail = $allowNetwork ? vneCacheGet('market_fuel_fail', 900, 'market') : null;
