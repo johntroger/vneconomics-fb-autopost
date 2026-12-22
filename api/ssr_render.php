@@ -91,6 +91,40 @@ $ogImage = $baseUrl . '/logo-vneconomics.png';
 $bodyHtml = '';
 $schemas = [];
 
+// Trang chủ: dữ liệu có cấu trúc và liên kết tới các phân hệ chính cho bot
+if ($rawRoute === '') {
+    $homeUrl = $baseUrl . $localePrefix . '/';
+    $schemas[] = [
+        '@context' => 'https://schema.org',
+        '@type' => 'WebSite',
+        'name' => 'VNEconomics',
+        'url' => $homeUrl,
+        'description' => $desc,
+        'inLanguage' => $isZh ? 'zh-Hans' : ($isEn ? 'en' : 'vi'),
+        'publisher' => [
+            '@type' => 'Organization',
+            'name' => 'VNEconomics',
+            'url' => $baseUrl . '/',
+            'logo' => $ogImage,
+            'sameAs' => ['https://www.facebook.com/vneconomics/', 'https://www.youtube.com/@vn-economics'],
+        ],
+    ];
+    $homeLinks = [
+        'learn-and-earn/' => ['Learn & Earn: lộ trình học thực hành', 'Learn & Earn: hands-on learning paths', '边学边赚：动手学习路线'],
+        'thi-truong/' => ['Dữ liệu thị trường', 'Market data', '市场数据'],
+        'thu-vien-sach/' => ['Thư viện sách', 'Library', '图书馆'],
+        'hoc-vien/' => ['Học viện', 'Academy', '学院'],
+        'san-cong-nghe/' => ['Sàn Công nghệ', 'Tech Mall', '科技商城'],
+        'ai-skills/' => ['Sàn AI Skills', 'AI Skills', 'AI Skills'],
+        'tu-dien/' => ['Từ điển thuật ngữ', 'Glossary', '术语词典'],
+    ];
+    $bodyHtml = '<h1>' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . '</h1><p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p><ul>';
+    foreach ($homeLinks as $path => $t) {
+        $bodyHtml .= '<li><a href="' . $homeUrl . $path . '">' . htmlspecialchars($t[$isZh ? 2 : ($isEn ? 1 : 0)], ENT_QUOTES, 'UTF-8') . '</a></li>';
+    }
+    $bodyHtml .= '</ul>';
+}
+
 if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
     $segments = $rawRoute === '' ? [] : explode('/', $rawRoute);
 

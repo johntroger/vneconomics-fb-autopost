@@ -38,3 +38,8 @@ test('Frontend polling & timers pause when tab is hidden', () => {
     assert.match(content, /visibilityState === 'hidden'/, `${rel} should pause background intervals when tab is hidden`);
   }
 });
+
+test('Homepage served to bots carries structured data, which the deploy smoke test looks for', () => {
+  const ssr = fs.readFileSync(path.join(ROOT, 'api/ssr_render.php'), 'utf8');
+  assert.match(ssr, /if \(\$rawRoute === ''\) \{[\s\S]{0,300}'@type' => 'WebSite'/);
+});
