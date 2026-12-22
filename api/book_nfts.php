@@ -7,6 +7,7 @@
  */
 
 require_once __DIR__ . '/core/bootstrap.php';
+require_once __DIR__ . '/core/nft_chain.php';
 
 $config = vneBootstrapApi();
 $pdo = getDbConnection();
@@ -75,58 +76,38 @@ if ($method === 'POST') {
         vneJsonError('Invalid book NFT claim payload.', 400);
     }
 
-    $book = $body['book'];
-    $projectId = trim((string)($config['firebase']['project_id'] ?? ''));
-    if ($projectId !== '' && $projectId !== 'YOUR_FIREBASE_PROJECT_ID') {
-        $bearer = vneGetBearerToken();
-        if ($bearer !== '') {
-            vneRequireAuth();
-        } else {
-            // Cho phep ghi nhan so cai neu giao dich on-chain Sepolia da xac nhan that (status = 0x1)
-            $txHash = strtolower(trim((string)($book['tx_hash'] ?? '')));
-            $contractAddr = strtolower(trim((string)($book['contract_address'] ?? '')));
-            $ownerAddr = strtolower(trim((string)($book['owner_address'] ?? '')));
-            $isOnChain = !empty($book['is_onchain'])
-                && preg_match('/^0x[0-9a-f]{64}$/', $txHash)
-                && preg_match('/^0x[0-9a-f]{40}$/', $contractAddr);
-            $verifiedOnChain = false;
-            if ($isOnChain) {
-                $rpcPayload = json_encode([
-                    'jsonrpc' => '2.0',
-                    'id' => 1,
-                    'method' => 'eth_getTransactionReceipt',
-                    'params' => [$txHash],
-                ]);
-                $ctx = stream_context_create([
-                    'http' => [
-                        'method' => 'POST',
-                        'header' => "Content-Type: application/json\r\n",
-                        'content' => $rpcPayload,
-                        'timeout' => 6,
-                    ],
-                ]);
-                $rpcRaw = @file_get_contents('https://ethereum-sepolia-rpc.publicnode.com', false, $ctx);
-                $rpcJson = $rpcRaw ? json_decode($rpcRaw, true) : null;
-                $receipt = $rpcJson['result'] ?? null;
-                if (
-                    is_array($receipt)
-                    && strtolower((string)($receipt['status'] ?? '')) === '0x1'
-                    && strtolower((string)($receipt['to'] ?? '')) === $contractAddr
-                    && ($ownerAddr === '' || strtolower((string)($receipt['from'] ?? '')) === $ownerAddr)
-                ) {
-                    $verifiedOnChain = true;
-                }
-            }
-            if (!$verifiedOnChain) {
-                vneRequireAuth();
-            }
-        }
+    // Chỉ giữ các trường đã biết, dạng chữ; máy chủ tự quyết is_onchain sau khi đọc blockchain
+    $raw = $body['book'];
+    $book = [];
+    foreach (['book_key' => 190, 'book_slug' => 190, 'book_title' => 255, 'cover_image' => 512, 'verify_code' => 64, 'token_id' => 80, 'owner_address' => 160, 'owner_name' => 120, 'creator_wallet' => 160, 'chain_family' => 16, 'network' => 80, 'contract_address' => 160, 'tx_hash' => 128, 'sha256_proof' => 80, 'minted_at' => 40] as $field => $max) {
+        $book[$field] = is_scalar($raw[$field] ?? null) ? vneSanitizePlainText((string)$raw[$field], $max) : '';
     }
-    $bookKey = strtolower(vneSanitizePlainText((string)($book['book_key'] ?? $book['book_slug'] ?? ''), 190));
-    $bookSlug = vneSanitizePlainText((string)($book['book_slug'] ?? $bookKey), 190);
-    $verifyCode = vneSanitizePlainText((string)($book['verify_code'] ?? ''), 64);
-    $ownerAddress = vneSanitizePlainText((string)($book['owner_address'] ?? ''), 160);
-    $ownerName = vneSanitizePlainText((string)($book['owner_name'] ?? 'VNEconomics Reader'), 120);
+    $mint = null;
+    if (!empty($raw['is_onchain']) && $book['chain_family'] !== 'sandbox') {
+        $mint = vneNftVerifyMint($book['chain_family'] === 'cardano' ? 'cardano' : 'evm', $book['network'], $book['tx_hash'], $book['owner_address']);
+        if ($mint !== null && $book['contract_address'] !== '' && strtolower($book['contract_address']) !== $mint['contract']) $mint = null;
+    }
+    $book['is_onchain'] = $mint !== null;
+    $book['status'] = 'ACTIVE_ORIGINAL';
+    if ($mint !== null) {
+        $book['contract_address'] = $mint['contract'];
+        $book['token_id'] = $mint['tokenId'];
+    }
+
+    // Không đăng nhập chỉ được ghi khi giao dịch đúc đã xác nhận thật trên chuỗi
+    $projectId = trim((string)($config['firebase']['project_id'] ?? ''));
+    if ($projectId !== '' && $projectId !== 'YOUR_FIREBASE_PROJECT_ID' && ($mint === null || vneGetBearerToken() !== '')) {
+        vneRequireAuth();
+    }
+
+    $bookKey = strtolower($book['book_key'] !== '' ? $book['book_key'] : $book['book_slug']);
+    $book['book_key'] = $bookKey;
+    $bookSlug = $book['book_slug'] !== '' ? $book['book_slug'] : $bookKey;
+    $book['book_slug'] = $bookSlug;
+    $verifyCode = $book['verify_code'];
+    $ownerAddress = $book['owner_address'];
+    $ownerName = $book['owner_name'] !== '' ? $book['owner_name'] : 'VNEconomics Reader';
+    $book['owner_name'] = $ownerName;
 
     if ($bookKey === '' || $verifyCode === '' || $ownerAddress === '') {
         vneJsonError('Missing required book NFT ownership fields.', 400);
@@ -153,7 +134,7 @@ if ($method === 'POST') {
                 ':bk'   => $bookKey,
                 ':bs'   => $bookSlug,
                 ':vc'   => $verifyCode,
-                ':tid'  => vneSanitizePlainText((string)($book['token_id'] ?? '1'), 64),
+                ':tid'  => substr($book['token_id'], 0, 64) ?: '1',
                 ':oa'   => $ownerAddress,
                 ':on'   => $ownerName,
                 ':json' => json_encode($book, JSON_UNESCAPED_UNICODE),

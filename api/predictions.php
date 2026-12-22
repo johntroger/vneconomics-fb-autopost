@@ -4,6 +4,8 @@
  * - Public GET: list active/resolved markets with TTL cache (pass ?include_pending=1 with valid X-Admin-Token).
  * - Community POST (action=submit_market | place_bet):
  *   - Uses MySQL InnoDB row-level transactions + atomic outcome pools + UNIQUE(tx_hash) anti-replay.
+ *   - Both require a signed-in user. A submission never overwrites an existing market; pools, volume and
+ *     probabilities are computed here, never taken from the browser.
  *   - Only touches JSON fallback file when $pdo === null (zero-DB local/sandbox mode).
  * - Admin POST (action=approve_market | reject_market | resolve_market):
  *   - Protected by X-Admin-Token (hash_equals) + cache prefix invalidation.
@@ -134,13 +136,17 @@ if ($method === 'GET') {
         $markets = vneCacheGetOrBuild($cacheKey, 20, static function () use ($pdo, $includePending) {
             try {
                 $sql = $includePending
-                    ? "SELECT payload_json FROM vne_prediction_markets ORDER BY created_at DESC LIMIT 200"
-                    : "SELECT payload_json FROM vne_prediction_markets WHERE status IN ('active', 'resolved') ORDER BY created_at DESC LIMIT 200";
+                    ? "SELECT payload_json, status, volume_vne, outcome_results_json FROM vne_prediction_markets ORDER BY created_at DESC LIMIT 200"
+                    : "SELECT payload_json, status, volume_vne, outcome_results_json FROM vne_prediction_markets WHERE status IN ('active', 'resolved') ORDER BY created_at DESC LIMIT 200";
                 $stmt = $pdo->query($sql);
                 $rows = [];
                 while ($row = $stmt->fetch()) {
                     $item = json_decode((string)$row['payload_json'], true);
                     if (is_array($item)) {
+                        $item['status'] = $row['status'];
+                        $item['volumeVne'] = (float)$row['volume_vne'];
+                        $results = json_decode((string)($row['outcome_results_json'] ?? ''), true);
+                        if (is_array($results)) $item['outcomeResults'] = $results;
                         $rows[] = $item;
                     }
                 }
@@ -177,20 +183,29 @@ if ($method === 'POST') {
     $action = vneSanitizePlainText((string)($body['action'] ?? ''), 48);
 
     if ($action === 'submit_market') {
+        $claims = vneRequireAuth();
+        vneEnforceRateLimit('predictions_submit', 5, 600);
         $market = $body['market'] ?? null;
         if (!is_array($market) || empty($market['id']) || empty($market['titleVi'])) {
             vneJsonError('Invalid prediction market payload.', 400);
         }
-        $market['status'] = 'pending_review';
         $marketId = vneSanitizePlainText((string)$market['id'], 96);
+        $market['id'] = $marketId;
+        $market['status'] = 'pending_review';
+        $market['volumeVne'] = 0;
+        $market['submittedByUid'] = substr(hash('sha256', (string)$claims['sub']), 0, 16);
+        unset($market['outcomeResults'], $market['resolvedAt']);
+        $payload = json_encode($market, JSON_UNESCAPED_UNICODE);
+        if ($marketId === '' || $payload === false || strlen($payload) > 40000) {
+            vneJsonError('Invalid prediction market payload.', 400);
+        }
 
         if ($pdo) {
             $pdo->beginTransaction();
             try {
                 $stmt = $pdo->prepare(
                     "INSERT INTO vne_prediction_markets (id, slug, market_type, category, status, title_vi, title_en, resolution_source_url, end_date, volume_vne, liquidity_vne, payload_json)
-                     VALUES (:id, :slug, :mtype, :cat, 'pending_review', :tvi, :ten, :src, :edate, :vol, :liq, :payload)
-                     ON DUPLICATE KEY UPDATE payload_json = VALUES(payload_json)"
+                     VALUES (:id, :slug, :mtype, :cat, 'pending_review', :tvi, :ten, :src, :edate, 0, 10000, :payload)"
                 );
                 $stmt->execute([
                     ':id' => $marketId,
@@ -201,9 +216,7 @@ if ($method === 'POST') {
                     ':ten' => vneSanitizePlainText((string)($market['titleEn'] ?? $market['titleVi']), 500),
                     ':src' => vneSanitizePlainText((string)($market['resolutionSourceUrl'] ?? 'https://vneconomics.com/'), 500),
                     ':edate' => vneSanitizePlainText((string)($market['endDate'] ?? date('Y-m-d')), 10),
-                    ':vol' => (float)($market['volumeVne'] ?? 0),
-                    ':liq' => (float)($market['liquidityVne'] ?? 10000),
-                    ':payload' => json_encode($market, JSON_UNESCAPED_UNICODE),
+                    ':payload' => $payload,
                 ]);
 
                 if (!empty($market['outcomes']) && is_array($market['outcomes'])) {
@@ -211,15 +224,16 @@ if ($method === 'POST') {
                         "INSERT IGNORE INTO vne_prediction_outcomes (id, market_id, label_vi, label_en, yes_pct, yes_pool, no_pool, history_json)
                          VALUES (:oid, :mid, :lvi, :len, :ypct, :ypool, :npool, :hist)"
                     );
-                    foreach ($market['outcomes'] as $o) {
+                    foreach (array_slice($market['outcomes'], 0, 12) as $o) {
+                        if (!is_array($o)) continue;
                         $outStmt->execute([
                             ':oid' => vneSanitizePlainText((string)($o['id'] ?? ''), 112),
                             ':mid' => $marketId,
                             ':lvi' => vneSanitizePlainText((string)($o['labelVi'] ?? ''), 255),
                             ':len' => vneSanitizePlainText((string)($o['labelEn'] ?? ''), 255),
                             ':ypct' => max(1, min(99, (int)($o['yesPct'] ?? 50))),
-                            ':ypool' => (float)($o['yesPool'] ?? 5000),
-                            ':npool' => (float)($o['noPool'] ?? 5000),
+                            ':ypool' => 100 * max(1, min(99, (int)($o['yesPct'] ?? 50))),
+                            ':npool' => 100 * (100 - max(1, min(99, (int)($o['yesPct'] ?? 50)))),
                             ':hist' => json_encode($o['history'] ?? [50], JSON_UNESCAPED_UNICODE),
                         ]);
                     }
@@ -228,6 +242,9 @@ if ($method === 'POST') {
                 vneCacheInvalidatePrefix('pred_markets_', 'predictions');
             } catch (PDOException $e) {
                 $pdo->rollBack();
+                if ((string)$e->getCode() === '23000') {
+                    vneJsonError('Thị trường này đã tồn tại.', 409, 'MARKET_EXISTS');
+                }
                 error_log('POST submit_market DB error: ' . $e->getMessage());
                 vneJsonError('Database error submitting market.', 500);
             }
@@ -236,6 +253,11 @@ if ($method === 'POST') {
             $fp = fopen($storeFile, 'c+');
             if ($fp && flock($fp, LOCK_EX)) {
                 $store = readPredictionsJsonStore($fp);
+                if (isset($store['markets'][$marketId])) {
+                    flock($fp, LOCK_UN);
+                    fclose($fp);
+                    vneJsonError('Thị trường này đã tồn tại.', 409, 'MARKET_EXISTS');
+                }
                 $store['markets'][$marketId] = $market;
                 ftruncate($fp, 0);
                 rewind($fp);
@@ -250,14 +272,14 @@ if ($method === 'POST') {
     }
 
     if ($action === 'place_bet' && $pdo) {
+        vneRequireAuth();
         $marketId = vneSanitizePlainText((string)($body['market_id'] ?? ''), 96);
         $outcomeId = vneSanitizePlainText((string)($body['outcome_id'] ?? ''), 112);
         $actor = vneSanitizePlainText((string)($body['actor_address'] ?? ''), 160);
         $side = ((string)($body['side'] ?? 'YES')) === 'NO' ? 'NO' : 'YES';
         $shares = max(0.01, (float)($body['shares'] ?? 0));
         $avgPriceCents = max(0.5, min(99.5, (float)($body['avg_price_cents'] ?? 50)));
-        $costVne = max(0.1, (float)($body['cost_vne'] ?? 1));
-        $newYesPct = max(1, min(99, (int)($body['new_yes_pct'] ?? 50)));
+        $costVne = max(0.1, min(10000, (float)($body['cost_vne'] ?? 1)));
         $txHash = strtolower(vneSanitizePlainText((string)($body['tx_hash'] ?? ''), 128));
 
         if ($marketId === '' || $outcomeId === '' || strlen($txHash) < 16) {
@@ -266,6 +288,16 @@ if ($method === 'POST') {
 
         $pdo->beginTransaction();
         try {
+            $open = $pdo->prepare(
+                "SELECT 1 FROM vne_prediction_outcomes o JOIN vne_prediction_markets m ON m.id = o.market_id
+                 WHERE o.id = :oid AND m.id = :mid AND m.status = 'active' FOR UPDATE"
+            );
+            $open->execute([':oid' => $outcomeId, ':mid' => $marketId]);
+            if (!$open->fetch()) {
+                $pdo->rollBack();
+                vneJsonError('Thị trường không tồn tại hoặc chưa mở.', 409, 'MARKET_NOT_OPEN');
+            }
+
             $ins = $pdo->prepare(
                 "INSERT IGNORE INTO vne_prediction_positions
                  (market_id, outcome_id, actor_address, side, shares, avg_price_cents, cost_vne, token_amount, token_symbol, tx_mode, chain_family, tx_hash)
@@ -296,8 +328,10 @@ if ($method === 'POST') {
                 ->execute([':c' => $costVne, ':mid' => $marketId]);
 
             $poolCol = $side === 'YES' ? 'yes_pool' : 'no_pool';
-            $pdo->prepare("UPDATE vne_prediction_outcomes SET {$poolCol} = {$poolCol} + :c, yes_pct = :yp WHERE id = :oid")
-                ->execute([':c' => $costVne, ':yp' => $newYesPct, ':oid' => $outcomeId]);
+            $pdo->prepare("UPDATE vne_prediction_outcomes SET {$poolCol} = {$poolCol} + :c WHERE id = :oid")
+                ->execute([':c' => $costVne, ':oid' => $outcomeId]);
+            $pdo->prepare("UPDATE vne_prediction_outcomes SET yes_pct = LEAST(99, GREATEST(1, ROUND(100 * yes_pool / (yes_pool + no_pool)))) WHERE id = :oid")
+                ->execute([':oid' => $outcomeId]);
 
             $pdo->commit();
             vneCacheInvalidatePrefix('pred_markets_', 'predictions');
@@ -325,14 +359,20 @@ if ($method === 'POST') {
                     "UPDATE vne_prediction_markets
                      SET status = :status,
                          outcome_results_json = COALESCE(:outcomes, outcome_results_json),
-                         resolved_at = CASE WHEN :status = 'resolved' THEN NOW() ELSE resolved_at END
+                         resolved_at = CASE WHEN :is_resolved = 1 THEN NOW() ELSE resolved_at END
                      WHERE id = :id"
                 );
                 $stmt->execute([
                     ':status' => $nextStatus,
+                    ':is_resolved' => $nextStatus === 'resolved' ? 1 : 0,
                     ':outcomes' => $outcomeResults ? json_encode($outcomeResults, JSON_UNESCAPED_UNICODE) : null,
                     ':id' => $marketId,
                 ]);
+                if ($stmt->rowCount() === 0) {
+                    $found = $pdo->prepare("SELECT 1 FROM vne_prediction_markets WHERE id = :id");
+                    $found->execute([':id' => $marketId]);
+                    if (!$found->fetch()) vneJsonError('Không tìm thấy thị trường.', 404, 'NOT_FOUND');
+                }
                 vneCacheInvalidatePrefix('pred_markets_', 'predictions');
             } catch (PDOException $e) {
                 error_log('Admin prediction action DB error: ' . $e->getMessage());
@@ -365,6 +405,7 @@ if ($method === 'POST') {
     }
 
     if ($action === 'submit_category') {
+        vneEnforceRateLimit('predictions_category', 5, 600);
         $cat = $body['category'] ?? null;
         if (!is_array($cat) || empty($cat['id']) || empty($cat['labelVi'])) {
             vneJsonError('Invalid category proposal payload.', 400);
@@ -396,12 +437,8 @@ if ($method === 'POST') {
             try {
                 ensurePredictionCategoryTable($pdo);
                 $stmt = $pdo->prepare(
-                    "INSERT INTO vne_prediction_categories (id, label_vi, label_en, reason, proposer_name, status)
-                     VALUES (:id, :lvi, :len, :reason, :proposer, 'pending_review')
-                     ON DUPLICATE KEY UPDATE
-                       label_vi = IF(status = 'pending_review', VALUES(label_vi), label_vi),
-                       label_en = IF(status = 'pending_review', VALUES(label_en), label_en),
-                       reason = IF(status = 'pending_review', VALUES(reason), reason)"
+                    "INSERT IGNORE INTO vne_prediction_categories (id, label_vi, label_en, reason, proposer_name, status)
+                     VALUES (:id, :lvi, :len, :reason, :proposer, 'pending_review')"
                 );
                 $stmt->execute([
                     ':id' => $catId,

@@ -155,6 +155,24 @@ function vneNftMintAda(string $tx): array {
     return $out;
 }
 
+/**
+ * Giao dịch có thật sự đúc NFT về ví $owner không. Trả hợp đồng và token đọc từ chuỗi, hoặc null khi chưa xác minh được.
+ */
+function vneNftVerifyMint(string $family, string $network, string $tx, string $owner): ?array {
+    $chain = $family === 'cardano' ? 'preprod' : (stripos($network, 'base') !== false ? 'base' : 'sepolia');
+    $tx = strtolower(trim($tx));
+    if ($owner === '' || !vneTnValidTx($chain, $tx)) return null;
+    if ($chain === 'preprod') {
+        $m = vneNftMintAda($tx);
+        $holder = $m['owner'] ?? $m['to'] ?? '';
+        if ($m['state'] !== 'minted' || $holder !== $owner) return null;
+        return ['contract' => $m['minted'][0]['policy'], 'tokenId' => $m['minted'][0]['name']];
+    }
+    $m = vneNftMintEvm($chain, $tx);
+    if ($m['state'] !== 'minted' || $m['tokenId'] === null || $m['to'] !== strtolower($owner)) return null;
+    return ['contract' => $m['contract'], 'tokenId' => $m['tokenId']];
+}
+
 /** Phí và nhịp khối của 6 mạng chính, kèm giá coin để quy ra USD. */
 function vneHubChains(): ?array {
     $reqs = ['price' => 'https://coins.llama.fi/prices/current/coingecko:ethereum,coingecko:polygon-ecosystem-token,coingecko:binancecoin,coingecko:avalanche-2,coingecko:solana,coingecko:cardano'];

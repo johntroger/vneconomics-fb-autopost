@@ -4,6 +4,7 @@
  */
 
 require_once __DIR__ . '/core/bootstrap.php';
+require_once __DIR__ . '/core/nft_chain.php';
 
 vneBootstrapApi();
 $pdo = getDbConnection();
@@ -76,10 +77,26 @@ if ($method === 'POST') {
 
     if ($action === 'confirm_mint') {
         $nonce = vneSanitizePlainText((string)($body['nonce'] ?? ''), 64);
-        $txHash = vneSanitizePlainText((string)($body['tx_hash'] ?? ''), 120);
-        $tokenId = vneSanitizePlainText((string)($body['token_id'] ?? ''), 120);
+        $txHash = strtolower(trim((string)($body['tx_hash'] ?? '')));
         $title = vneSanitizePlainText((string)($body['title'] ?? 'VNEconomics NFT'), 250);
         $network = vneSanitizePlainText((string)($body['network'] ?? 'Base Sepolia Testnet'), 60);
+
+        // Đọc giao dịch trên blockchain trước khi ghi: NFT phải được đúc thật, về đúng ví đã xin voucher
+        $pre = $pdo->prepare("SELECT chain_family, recipient_address FROM nft_mint_vouchers WHERE nonce = :n AND user_id = :u AND is_claimed = 0");
+        $pre->execute([':n' => $nonce, ':u' => $userId]);
+        $want = $pre->fetch();
+        if (!$want) {
+            vneJsonError('Voucher không hợp lệ, đã sử dụng hoặc đã hết hạn.', 400, 'INVALID_VOUCHER');
+        }
+        $mint = vneNftVerifyMint($want['chain_family'], $network, $txHash, $want['recipient_address']);
+        if ($mint === null) {
+            vneJsonError('Chưa xác minh được giao dịch đúc NFT trên blockchain.', 422, 'TX_NOT_VERIFIED');
+        }
+        $used = $pdo->prepare("SELECT 1 FROM user_nfts WHERE tx_hash = :tx LIMIT 1");
+        $used->execute([':tx' => $txHash]);
+        if ($used->fetch()) {
+            vneJsonError('Giao dịch này đã được ghi nhận.', 409, 'TX_ALREADY_USED');
+        }
 
         $pdo->beginTransaction();
         try {
@@ -103,8 +120,8 @@ if ($method === 'POST') {
                 ':title' => $title,
                 ':cf'    => $voucher['chain_family'],
                 ':net'   => $network,
-                ':ca'    => vneSanitizePlainText((string)($body['contract_address'] ?? ''), 160),
-                ':tid'   => $tokenId ?: '1',
+                ':ca'    => substr($mint['contract'], 0, 160),
+                ':tid'   => substr($mint['tokenId'], 0, 120),
                 ':tx'    => $txHash,
                 ':sha'   => $voucher['sha256_proof'],
                 ':st'    => max(1, (int)($body['milestone_stage'] ?? 1)),
