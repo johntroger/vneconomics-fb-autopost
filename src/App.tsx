@@ -162,6 +162,7 @@ export default function App() {
             <Route path="/thi-truong/defi-onchain/*" element={<MarketHubPage marketType="defi" />} />
             <Route path="/thi-truong/defi-cardano/*" element={<Navigate to="/thi-truong/defi-onchain/" replace />} />
             <Route path="/thi-truong/*" element={<MarketHubPage marketType="overview" />} />
+            <Route path="/gia-nong-san/*" element={<MarketHubPage marketType="agri" />} />
             <Route path="/gia-vang/*" element={<MarketHubPage marketType="gold" />} />
             <Route path="/gia-crypto/*" element={<MarketHubPage marketType="crypto" />} />
             <Route path="/ty-gia-ngoai-te/*" element={<MarketHubPage marketType="forex" />} />

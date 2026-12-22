@@ -58,7 +58,7 @@ function vneReservedProfileHandles(): array {
         'ai-cong-nghe', 'digital-marketing', 'nghien-cuu-khoa-hoc', 'tin-quoc-te',
         'tin-kinh-te-viet-nam', 'tin-tai-san-so', 'tin-tri-tue-nhan-tao',
         'gia-vang', 'gia-crypto', 'ty-gia-ngoai-te', 'lai-suat-ngan-hang',
-        'lai-suat-vay-ngan-hang', 'gia-chung-khoan', 'gia-xang-dau', 've-chung-toi', 'contact',
+        'lai-suat-vay-ngan-hang', 'gia-chung-khoan', 'gia-xang-dau', 'gia-nong-san', 've-chung-toi', 'contact',
         'hop-tac-dang-bai', 'bao-gia-quang-cao', 'terms-of-use', 'privacy-and-cookie-policy',
     ];
 }

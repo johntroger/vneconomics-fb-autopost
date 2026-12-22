@@ -802,6 +802,7 @@ export const MarketOverviewSection: React.FC<Props> = (p) => {
               </div>
             )}
             <MoreLink to="/thi-truong/vi-mo-hang-hoa/" label={t({ vi: '20 hàng hóa và số liệu vĩ mô', en: '20 commodities and macro data', zh: '20 种商品与宏观数据' })} />
+            <MoreLink to={'/gia-nong-san/'} label={t({ vi: 'Giá cà phê, hồ tiêu, lúa gạo, sầu riêng trong nước', en: 'Vietnamese coffee, pepper, rice and durian prices', zh: '越南国内咖啡、胡椒、大米与榴莲价格' })} />
           </article>
 
           {/* DeFi */}

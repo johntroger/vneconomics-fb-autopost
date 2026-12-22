@@ -76,6 +76,7 @@ if ($type === 'en' || $type === 'zh') {
         '/lai-suat-ngan-hang/',
         '/gia-chung-khoan/',
         '/gia-xang-dau/',
+        '/gia-nong-san/',
         '/mo-phong/san-vi-mo/',
         '/mo-phong/san-vi-mo/loi-suat-rui-ro-tuong-quan/',
         '/mo-phong/san-vi-mo/bien-hieu-qua-markowitz/',
@@ -183,6 +184,7 @@ if ($type === 'market') {
         '/lai-suat-vay-ngan-hang/',
         '/gia-chung-khoan/',
         '/gia-xang-dau/',
+        '/gia-nong-san/',
         '/thi-truong/vi-mo-hang-hoa/',
         '/thi-truong/defi-onchain/',
     ];

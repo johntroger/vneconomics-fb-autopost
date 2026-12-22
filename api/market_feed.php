@@ -45,6 +45,8 @@
  *   - ?feed=fuel_vn : giá xăng dầu bán lẻ Petrolimex vùng 1/vùng 2 + các lần điều chỉnh đã lưu
  *   - ?feed=source_check : kiểm tra máy chủ gọi được Yahoo/IMF/World Bank/Petrolimex (cache 10 phút)
  *   - ?feed=predictions_live : xác suất Polymarket (kinh tế, crypto, hàng hóa, AI) + đường lãi suất Fed Kalshi + chỉ báo thật cho trang /du-bao/
+ *   - ?feed=agri_prices : giá nông sản trong nước (Bộ NN&MT, chocaphe.vn, giatieu.com, VFA)
+ *   - ?feed=agri_history&series=cf-dak-lak&range=3mo|1y|5y|max : lịch sử một chuỗi giá nông sản + mùa vụ
  *   - ?feed=funds_open : hơn 70 quỹ mở (Fmarket): NAV, phí quản lý, tăng trưởng 1 tháng đến 5 năm
  *   - ?feed=fund_history&id=28 / fund_detail&id=28 : lịch sử NAV / danh mục, ngành, biểu phí một quỹ
  *   - ?feed=etf_board : 21 ETF nội địa trên HOSE (VPS): giá, thanh khoản, khối ngoại, hiệu suất
@@ -60,7 +62,7 @@ vneEnforceRateLimit('market_feed', 150, 60);
 header('Cache-Control: public, max-age=60, stale-while-revalidate=120');
 
 $feed = strtolower(trim((string)($_GET['feed'] ?? 'all')));
-$allowedFeeds = ['all', 'crypto', 'crypto_markets', 'crypto_history', 'forex', 'fx_banks', 'fx_history', 'stock_board', 'stock_history', 'stock_quote', 'gold', 'gold_history', 'macro', 'defi', 'rates', 'rates_sbv', 'rates_history', 'commodities', 'commodity_history', 'commodity_quotes', 'commodity_candles', 'forex_quotes', 'forex_candles', 'carbon_quotes', 'carbon_candles', 'fuel_vn', 'macro_vn', 'source_check', 'defi_overview', 'defi_chain_history', 'defi_activity', 'defi_stablecoins', 'defi_yields', 'onchain_network', 'btc_live', 'predictions_live', 'governance_live', 'ai_lab', 'funds_open', 'fund_history', 'fund_detail', 'etf_board', 'bond_curve', 'bond_market', 'funds_source_check', 'marketing_lab', 'macro_lab'];
+$allowedFeeds = ['all', 'crypto', 'crypto_markets', 'crypto_history', 'forex', 'fx_banks', 'fx_history', 'stock_board', 'stock_history', 'stock_quote', 'gold', 'gold_history', 'macro', 'defi', 'rates', 'rates_sbv', 'rates_history', 'commodities', 'commodity_history', 'commodity_quotes', 'commodity_candles', 'forex_quotes', 'forex_candles', 'carbon_quotes', 'carbon_candles', 'fuel_vn', 'macro_vn', 'source_check', 'defi_overview', 'defi_chain_history', 'defi_activity', 'defi_stablecoins', 'defi_yields', 'onchain_network', 'btc_live', 'predictions_live', 'governance_live', 'ai_lab', 'funds_open', 'fund_history', 'fund_detail', 'etf_board', 'bond_curve', 'bond_market', 'funds_source_check', 'agri_prices', 'agri_history', 'marketing_lab', 'macro_lab'];
 if (!in_array($feed, $allowedFeeds, true)) {
     vneJsonError('Invalid feed parameter.', 400);
 }
@@ -99,6 +101,10 @@ function vneLoadMarketFeedModules(string $feed): void {
     }
     if (in_array($feed, ['all', 'defi', 'defi_overview', 'defi_chain_history', 'defi_activity', 'defi_stablecoins', 'defi_yields', 'onchain_network', 'predictions_live'], true)) {
         require_once __DIR__ . '/core/defi_onchain.php';
+    }
+    if (in_array($feed, ['agri_prices', 'agri_history'], true)) {
+        require_once __DIR__ . '/core/fx_rates.php';
+        require_once __DIR__ . '/core/agri_prices.php';
     }
     if ($feed === 'predictions_live') {
         require_once __DIR__ . '/core/prediction_markets.php';
@@ -520,6 +526,16 @@ if ($feed === 'source_check') {
 if ($feed === 'fuel_vn') {
     vneJsonSuccess(vneGetFuelPrices(true));
 }
+if ($feed === 'agri_prices') {
+    vneJsonSuccess(vneGetAgriPrices(true));
+}
+if ($feed === 'agri_history') {
+    $series = strtolower((string)($_GET['series'] ?? ''));
+    $hist = preg_match('/^[a-z0-9-]{4,90}$/', $series) ? vneGetAgriHistory($series, (string)($_GET['range'] ?? '1y')) : null;
+    if ($hist === null) vneJsonError('Invalid series or range.', 400);
+    vneJsonSuccess($hist);
+}
+
 if ($feed === 'macro_vn') {
     vneJsonSuccess(vneGetMacroVn(true));
 }

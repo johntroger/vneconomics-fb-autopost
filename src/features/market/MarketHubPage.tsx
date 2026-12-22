@@ -61,6 +61,8 @@ import {
   getCachedDefiYields,
   getCachedOnchainNetwork,
 } from './defi/defiService.ts';
+import { AgriSection } from './agri/AgriSection.tsx';
+import { useAgriPrices } from './agri/useAgriPrices.ts';
 import {
   GAS_UNITS,
   btcCostUsd,
@@ -90,6 +92,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
     if (marketType) return marketType;
     if (location.pathname.includes('vi-mo-hang-hoa')) return 'macro';
     if (location.pathname.includes('defi-onchain') || location.pathname.includes('defi-cardano')) return 'defi';
+    if (location.pathname.includes('gia-nong-san')) return 'agri';
     if (location.pathname.includes('gia-vang')) return 'gold';
     if (location.pathname.includes('gia-crypto')) return 'crypto';
     if (location.pathname.includes('ty-gia')) return 'forex';
@@ -106,7 +109,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
   const baseTitle = activeType === 'overview'
     ? tx({ vi: 'Thị trường hôm nay', en: 'Markets Today', zh: '今日市场' })
     : lang === 'zh' ? activeSpec.titleZh : isEn ? activeSpec.titleEn : activeSpec.titleVi;
-  const specTitle = activeType === 'overview' || activeType === 'defi' || activeType === 'fuel' || activeType === 'macro' || activeType === 'gold' || activeType === 'crypto' || activeType === 'stock' || activeType === 'interest_rate' || activeType === 'forex' ? `${baseTitle} ${todayLabel}` : baseTitle;
+  const specTitle = activeType === 'agri' || activeType === 'overview' || activeType === 'defi' || activeType === 'fuel' || activeType === 'macro' || activeType === 'gold' || activeType === 'crypto' || activeType === 'stock' || activeType === 'interest_rate' || activeType === 'forex' ? `${baseTitle} ${todayLabel}` : baseTitle;
   const specDesc = lang === 'zh' ? activeSpec.descZh : isEn ? activeSpec.descEn : activeSpec.descVi;
 
   // Live gold figures shared by the FAQ (visible + JSON-LD) and the SEO description
@@ -366,6 +369,10 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
     };
   }, [fuel, lang, todayLabel]);
   const fuelFaq = useMemo(() => buildFuelFaq(lang, fuelFaqInput), [lang, fuelFaqInput]);
+  // Vietnamese farm prices (/gia-nong-san/)
+  const agriUsdVnd = fxFaqInput.worldUsd || bundle.forex.usdVnd || 0;
+  const agriCnyVnd = bundle.forex.crossUsd?.CNY > 0 ? agriUsdVnd / bundle.forex.crossUsd.CNY : 0;
+  const agri = useAgriPrices(activeType === 'agri', lang, agriUsdVnd, todayLabel, specDesc);
   // DeFi & on-chain: DefiLlama TVL/DEX/fees/stablecoins/yields + Bitcoin/Ethereum network fees
   const [defiOverview, setDefiOverview] = useState<DefiOverview | null>(() => getCachedDefiOverview());
   const [defiActivity, setDefiActivity] = useState<DefiActivity | null>(() => getCachedDefiActivity());
@@ -690,6 +697,29 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
         },
       ];
     }
+    if (activeType === 'agri') {
+      return [
+        { ...datasetSchema, isAccessibleForFree: true, temporalCoverage: todayLabel },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: agri.faq.map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: { '@type': 'Answer', text: f.a },
+          })),
+        },
+        {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'VNEconomics', item: 'https://vneconomics.com/' },
+            { '@type': 'ListItem', position: 2, name: tx({ vi: 'Thị trường', en: 'Markets', zh: '市场' }), item: 'https://vneconomics.com/thi-truong/' },
+            { '@type': 'ListItem', position: 3, name: baseTitle, item: 'https://vneconomics.com/gia-nong-san/' },
+          ],
+        },
+      ];
+    }
     if (activeType === 'defi') {
       return [
         { ...datasetSchema, isAccessibleForFree: true, temporalCoverage: todayLabel, license: 'https://defillama.com/docs/api' },
@@ -777,9 +807,10 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
         },
       },
     ];
-  }, [activeType, activeSpec.path, isEn, lang, specDesc, specTitle, goldFaq, cryptoFaq, fxFaq, stockFaq, ratesFaq, macroFaq, defiFaq, overviewFaq, todayLabel, baseTitle]);
+  }, [activeType, activeSpec.path, isEn, lang, specDesc, specTitle, goldFaq, cryptoFaq, fxFaq, stockFaq, ratesFaq, macroFaq, fuelFaq, agri.faq, defiFaq, overviewFaq, todayLabel, baseTitle]);
 
   const goldSeoDesc = (() => {
+    if (activeType === 'agri') return agri.seoDesc;
     if (activeType === 'overview') return overviewSeoDescription(overviewSnapshot, lang, todayLabel, specDesc);
     if (activeType === 'crypto') {
       const d = cryptoFaqInput;
@@ -874,6 +905,8 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
           ? `${specTitle}: ${tx({ vi: 'dầu Brent, vàng, cà phê, xăng, GDP, CPI', en: 'Brent, gold, coffee, fuel, GDP, CPI', zh: '布伦特原油、黄金、咖啡、油价、GDP、CPI' })} | VNEconomics`
         : activeType === 'fuel'
           ? `${specTitle}: ${tx({ vi: 'E10 RON 95, E5 RON 92, dầu diesel', en: 'E10 RON 95, E5 RON 92, diesel', zh: 'E10 RON 95、E5 RON 92、柴油' })} | VNEconomics`
+        : activeType === 'agri'
+          ? `${specTitle}: ${tx({ vi: 'cà phê, hồ tiêu, lúa gạo, sầu riêng', en: 'coffee, pepper, rice, durian', zh: '咖啡、胡椒、大米、榴莲' })} | VNEconomics`
         : activeType === 'defi'
           ? `${specTitle}: ${tx({ vi: 'TVL, stablecoin, DEX, lợi suất, phí gas', en: 'TVL, stablecoins, DEX, yields, gas', zh: 'TVL、稳定币、DEX、收益率、Gas' })} | VNEconomics`
         : activeType === 'interest_rate'
@@ -1107,6 +1140,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
               forex: { vi: 'Tỷ giá FX', en: 'FX Rates', zh: '汇率' },
               stock: { vi: 'Chứng khoán', en: 'Equities', zh: '股票' },
               interest_rate: { vi: 'Lãi suất & Vay', en: 'Bank Rates & Loan', zh: '利率与贷款' },
+              agri: { vi: 'Nông sản', en: 'Farm Prices', zh: '农产品' },
               macro: { vi: 'Vĩ mô & Hàng hóa', en: 'Macro & Oil', zh: '宏观与大宗商品' },
               fuel: { vi: 'Xăng dầu', en: 'Fuel', zh: '油价' },
               defi: { vi: 'DeFi On-chain', en: 'On-chain DeFi', zh: '链上 DeFi' },
@@ -1247,6 +1281,19 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
             />
           )}
 
+          {/* FARM PRICES: coffee, pepper, rice, durian, fruit, history and seasonality, FAQ */}
+          {activeType === 'agri' && (
+            <AgriSection
+              lang={lang}
+              data={agri.data}
+              faq={agri.faq}
+              usdVnd={agriUsdVnd}
+              cnyVnd={agriCnyVnd}
+              loading={agri.loading}
+              onRefresh={agri.refresh}
+            />
+          )}
+
           {/* 8. DEFI & ON-CHAIN: TVL history, chains, protocols, DEX, fees, stablecoins, yields, network fees, FAQ */}
           {activeType === 'defi' && (
             <DefiSection
@@ -1269,6 +1316,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
 
           <MarketSidebarWidgets
             activeType={activeType}
+            agriItems={agri.data?.items}
             bundle={sidebarBundle}
             selectedCryptoSymbol={selectedCryptoSymbol}
             selectedLoanBank={selectedLoanBank}
