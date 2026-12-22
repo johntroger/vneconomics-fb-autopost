@@ -34,6 +34,7 @@ const TokenomicsPage = lazy(() => import('./features/sim/TokenomicsPage.tsx').th
 const EcomOpsPage = lazy(() => import('./features/sim/EcomOpsPage.tsx').then((m) => ({ default: m.EcomOpsPage })));
 const GameTheoryPage = lazy(() => import('./features/sim/GameTheoryPage.tsx').then((m) => ({ default: m.GameTheoryPage })));
 const SafetyLabPage = lazy(() => import('./features/sim/SafetyLabPage.tsx').then((m) => ({ default: m.SafetyLabPage })));
+const BehaviorLabPage = lazy(() => import('./features/sim/BehaviorLabPage.tsx').then((m) => ({ default: m.BehaviorLabPage })));
 const AIDataLabPage = lazy(() => import('./features/sim/AIDataLabPage.tsx').then((m) => ({ default: m.AIDataLabPage })));
 const BlockchainSimPage = lazy(() => import('./features/sim/blockchain/BlockchainSimPage.tsx').then((m) => ({ default: m.BlockchainSimPage })));
 const AcademicCouncilPage = lazy(() => import('./features/sim/AcademicCouncilPage.tsx').then((m) => ({ default: m.AcademicCouncilPage })));
@@ -203,6 +204,7 @@ export default function App() {
             <Route path="/mo-phong/van-hanh-thuong-mai-dien-tu/*" element={<EcomOpsPage />} />
             <Route path="/mo-phong/ly-thuyet-tro-choi-dau-gia/*" element={<GameTheoryPage />} />
             <Route path="/mo-phong/an-toan-so/*" element={<SafetyLabPage />} />
+            <Route path="/mo-phong/kinh-te-hoc-hanh-vi/*" element={<BehaviorLabPage />} />
             <Route path="/mo-phong/ai-data-lab/*" element={<AIDataLabPage />} />
             <Route path="/mo-phong/hoi-dong-khoa-hoc/*" element={<AcademicCouncilPage />} />
             <Route path="/mo-phong/blockchain/*" element={<BlockchainSimPage />} />

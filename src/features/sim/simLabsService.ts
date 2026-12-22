@@ -204,6 +204,17 @@ export const SIM_MENU_ITEMS: SimMenuEntry[] = [
     accentColor: '#9F1239',
   },
   {
+    slug: 'kinh-te-hoc-hanh-vi',
+    to: '/mo-phong/kinh-te-hoc-hanh-vi/',
+    titleVi: 'Phòng Kinh tế học hành vi',
+    titleEn: 'Behavioral Economics Lab',
+    titleZh: '行为经济学实验室',
+    descVi: '9 bài: tự làm thí nghiệm neo giá, sợ mất mát, bán lời giữ lỗ, bẫy mua sắm, chi phí chìm rồi xem hồ sơ của mình',
+    descEn: '9 lessons: take experiments on anchoring, loss aversion, selling winners, shopping traps and sunk costs, then see your profile',
+    descZh: '9 课：亲自参与锚定、损失厌恶、卖盈持亏、购物陷阱、沉没成本实验，再查看你的档案',
+    accentColor: '#86198F',
+  },
+  {
     slug: 'van-hanh-thuong-mai-dien-tu',
     to: '/mo-phong/van-hanh-thuong-mai-dien-tu/',
     titleVi: 'Phòng Vận hành Thương mại điện tử',
@@ -336,7 +347,7 @@ export const SIM_MENU_GROUPS: SimMenuGroup[] = [
     titleVi: 'Kinh tế & Tài chính',
     titleEn: 'Economics & Finance',
     titleZh: '经济与金融',
-    slugs: ['tai-chinh-ca-nhan', 'an-toan-so', 'san-vi-mo', 'chinh-sach-tien-te', 'kinh-te-nen-tang', 'ly-thuyet-tro-choi-dau-gia', 'khoi-nghiep-goi-von'],
+    slugs: ['tai-chinh-ca-nhan', 'kinh-te-hoc-hanh-vi', 'an-toan-so', 'san-vi-mo', 'chinh-sach-tien-te', 'kinh-te-nen-tang', 'ly-thuyet-tro-choi-dau-gia', 'khoi-nghiep-goi-von'],
   },
   {
     id: 'academic',
