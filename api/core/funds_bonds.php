@@ -90,6 +90,7 @@ function vneFbFetchMany(array $reqs, int $timeout = 12): array {
                 $opt[CURLOPT_POST] = true;
                 $opt[CURLOPT_POSTFIELDS] = $r['post'];
             }
+            $opt[CURLOPT_PRIVATE] = (string)count($handles);
             curl_setopt_array($ch, $opt);
             curl_multi_add_handle($mh, $ch);
             $handles[$k] = $ch;
@@ -98,6 +99,11 @@ function vneFbFetchMany(array $reqs, int $timeout = 12): array {
             $status = curl_multi_exec($mh, $running);
             if ($running > 0) curl_multi_select($mh, 0.5);
         } while ($running > 0 && $status === CURLM_OK);
+        // curl_multi chỉ báo lý do lỗi kết nối (DNS, chứng chỉ...) qua curl_multi_info_read
+        $why = [];
+        while ($info = curl_multi_info_read($mh)) {
+            if ($info['result'] !== CURLE_OK) $why[(int)curl_getinfo($info['handle'], CURLINFO_PRIVATE)] = $info['result'] . ' ' . curl_strerror($info['result']);
+        }
         foreach ($handles as $k => $ch) {
             $b = curl_multi_getcontent($ch);
             $code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
@@ -105,7 +111,7 @@ function vneFbFetchMany(array $reqs, int $timeout = 12): array {
             $out[$k] = [
                 'code' => $code,
                 'body' => $ok ? $b : null,
-                'err' => curl_error($ch) ?: ($ok ? '' : 'HTTP ' . $code),
+                'err' => curl_error($ch) ?: ($why[(int)curl_getinfo($ch, CURLINFO_PRIVATE)] ?? ($ok ? '' : 'HTTP ' . $code)),
                 'ms' => (int)round(curl_getinfo($ch, CURLINFO_TOTAL_TIME) * 1000),
             ];
             curl_multi_remove_handle($mh, $ch);
@@ -639,7 +645,7 @@ function vneGetBondMarket(bool $allowNetwork = true): array {
 
 /** Máy chủ gọi được từng nguồn không (cho ?feed=funds_source_check), cache 10 phút. */
 function vneFbSourceCheck(): array {
-    $cached = vneCacheGet('fb_source_check_v1', 600, 'market');
+    $cached = vneCacheGet('fb_source_check_v2', 600, 'market');
     if (is_array($cached)) return $cached;
     $out = ['checkedAt' => gmdate('c'), 'sources' => []];
     $parsers = [
@@ -648,6 +654,7 @@ function vneFbSourceCheck(): array {
         'hnx_auction' => static fn($b) => count(vneFbParseAuctions($b)),
         'cbonds_home' => static fn($b) => count(vneFbParseReleases($b)),
         'cbonds_rates' => static fn($b) => count(vneFbParseCorpRates($b)),
+        'adb_yields' => static fn($b) => preg_match_all('/\b(2|5|10) Year\b/', (string)$b),
     ];
     $res = vneFbFetchMany([
         'fmarket' => vneFbFundListReq(),
@@ -655,10 +662,11 @@ function vneFbSourceCheck(): array {
         'hnx_auction' => vneFbAuctionReq(),
         'cbonds_home' => ['url' => VNE_FB_CBONDS],
         'cbonds_rates' => ['url' => VNE_FB_CBONDS . 'thong-ke/bien-dong-lai-suat'],
+        'adb_yields' => ['url' => 'https://asianbondsonline.adb.org/vietnam/'],
     ], 15);
     foreach ($res as $k => $r) {
         $out['sources'][$k] = ['ok' => $r['body'] !== null, 'code' => $r['code'], 'ms' => $r['ms'], 'bytes' => strlen((string)$r['body']), 'rows' => $parsers[$k]($r['body']), 'err' => substr($r['err'], 0, 120)];
     }
-    vneCacheSet('fb_source_check_v1', $out, 'market', 600);
+    vneCacheSet('fb_source_check_v2', $out, 'market', 600);
     return $out;
 }
