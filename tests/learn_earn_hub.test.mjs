@@ -142,6 +142,7 @@ test('spending points does not lower the tier', () => {
 
 test('labs and paths match the lab content files', async () => {
   const files = {
+    finance: 'src/features/sim/finance',
     blockchain: 'src/features/sim/blockchain',
     defi: 'src/features/sim/defi',
     dao: 'src/features/sim/dao',
@@ -151,8 +152,8 @@ test('labs and paths match the lab content files', async () => {
     marketing: 'src/features/sim/marketing',
     platform: 'src/features/sim/platform',
   };
-  assert.equal(C.TOTAL_LESSONS, 61);
-  assert.equal(C.LABS.length, 8);
+  assert.equal(C.TOTAL_LESSONS, 69);
+  assert.equal(C.LABS.length, 9);
   for (const lab of C.LABS) {
     const dir = path.join(ROOT, files[lab.id]);
     const src = fs.readdirSync(dir).filter((f) => /\.tsx?$/.test(f)).map((f) => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n');

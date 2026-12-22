@@ -116,6 +116,17 @@ export const SIM_MENU_ITEMS: SimMenuEntry[] = [
     accentColor: '#16A34A',
   },
   {
+    slug: 'tai-chinh-ca-nhan',
+    to: '/mo-phong/tai-chinh-ca-nhan/',
+    titleVi: 'Phòng Thí nghiệm Tài chính cá nhân',
+    titleEn: 'Personal Finance Lab',
+    titleZh: '个人理财实验室',
+    descVi: '8 bài: lương thực nhận, quỹ khẩn cấp, lạm phát, trả góp & thẻ, vay mua nhà, thuê hay mua, hưu trí, trò chơi 30 năm',
+    descEn: '8 lessons: take-home pay, emergency fund, inflation, installments & cards, home loans, rent or buy, retirement, 30-year game',
+    descZh: '8 课：到手工资、应急基金、通胀、分期与信用卡、房贷、租房还是买房、退休、30 年人生游戏',
+    accentColor: '#0E7490',
+  },
+  {
     slug: 'san-vi-mo',
     to: '/mo-phong/san-vi-mo/',
     titleVi: 'Phòng Định lượng & Danh mục Vĩ mô',
@@ -259,7 +270,7 @@ export const SIM_MENU_GROUPS: SimMenuGroup[] = [
     titleVi: 'Kinh tế & Tài chính',
     titleEn: 'Economics & Finance',
     titleZh: '经济与金融',
-    slugs: ['san-vi-mo', 'chinh-sach-tien-te', 'kinh-te-nen-tang'],
+    slugs: ['tai-chinh-ca-nhan', 'san-vi-mo', 'chinh-sach-tien-te', 'kinh-te-nen-tang'],
   },
   {
     id: 'academic',
