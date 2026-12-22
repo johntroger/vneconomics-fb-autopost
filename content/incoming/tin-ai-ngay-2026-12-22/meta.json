@@ -1,0 +1,266 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-ai-ngay-2026-12-22",
+  "pillar_slug": "tin-tri-tue-nhan-tao",
+  "published_at": "2026-12-22T07:50:00+07:00",
+  "reading_minutes": 4,
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-22",
+    "period_range": {
+      "from": "2026-12-22",
+      "to": "2026-12-22"
+    },
+    "focus_tags": [
+      "mo-hinh-nen-tang",
+      "ai-agent-tu-dong-hoa",
+      "phap-ly-an-toan-ai"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "Chi phí phần cứng trong kịch bản gốc",
+          "en": "Hardware cost in baseline scenario",
+          "zh": "原始情景中的硬件成本"
+        },
+        "value": "$100M",
+        "trend": "neutral"
+      },
+      {
+        "label": {
+          "vi": "Chi phí thấp nhất trong thử nghiệm Ada",
+          "en": "Lowest Ada scenario hardware cost",
+          "zh": "Ada测试情景中的最低硬件成本"
+        },
+        "value": "$28M",
+        "trend": "neutral"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "chi-phi-phan-cung-ada",
+      "type": "bar",
+      "title": {
+        "vi": "Chi phí phần cứng trong kịch bản tối ưu của OpenAI",
+        "en": "Hardware cost in OpenAI optimisation scenario",
+        "zh": "OpenAI优化情景中的硬件成本"
+      },
+      "subtitle": {
+        "vi": "Ước tính cho cùng lưu lượng; mức thấp nhất phụ thuộc tốc độ sinh dữ liệu",
+        "en": "Estimated for the same traffic; lowest figure depends on generation speed",
+        "zh": "相同流量下的估算，最低值取决于生成速度"
+      },
+      "unit": {
+        "vi": "Triệu USD",
+        "en": "USD million",
+        "zh": "百万美元"
+      },
+      "source": {
+        "vi": "OpenAI, giới thiệu Voyager ngày 21/12/2026",
+        "en": "OpenAI, Introducing Voyager, December 21, 2026",
+        "zh": "OpenAI，2026年12月21日Voyager发布公告"
+      },
+      "as_of": "2026-12-21",
+      "x_labels": {
+        "vi": [
+          "Kịch bản gốc",
+          "Kịch bản tối ưu thấp nhất"
+        ],
+        "en": [
+          "Baseline scenario",
+          "Lowest optimised scenario"
+        ],
+        "zh": [
+          "原始情景",
+          "优化后的最低情景"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Chi phí phần cứng",
+            "en": "Hardware cost",
+            "zh": "硬件成本"
+          },
+          "values": [
+            100,
+            28
+          ]
+        }
+      ]
+    }
+  ],
+  "title": {
+    "vi": "Bản tin AI 22/12/2026: OpenAI giới thiệu Voyager, GPT-Ada thử nghiệm kín trên Copilot",
+    "en": "AI News December 22, 2026: OpenAI Introduces Voyager and GPT-Ada Preview",
+    "zh": "2026年12月22日AI晨报：OpenAI推出Voyager，GPT-Ada开放私密预览"
+  },
+  "excerpt": {
+    "vi": "OpenAI giới thiệu Voyager và thử nghiệm GPT-Ada với một nhóm khách hàng Copilot. Anthropic công bố hai báo cáo về phương pháp huấn luyện Claude.",
+    "en": "OpenAI introduces Voyager and previews GPT-Ada with a limited group of Copilot customers. Anthropic publishes two reports on Claude training.",
+    "zh": "OpenAI推出Voyager并向部分Copilot客户预览GPT-Ada，Anthropic公布两份Claude训练方法报告。"
+  },
+  "tldr": {
+    "vi": "GPT-Ada là mô hình đầu tiên trong Voyager và đang ở giai đoạn xem trước riêng tư trên Copilot. Anthropic mô tả ba giai đoạn huấn luyện Claude.",
+    "en": "GPT-Ada is Voyager’s first model and is in private preview on Copilot. Anthropic describes three stages of Claude training.",
+    "zh": "GPT-Ada是Voyager首款模型，正于Copilot私密预览。Anthropic介绍Claude训练的三个阶段。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Bản tin AI 22/12/2026: Voyager và GPT-Ada",
+      "en": "AI News December 22, 2026: Voyager and GPT-Ada",
+      "zh": "2026年12月22日AI晨报：Voyager与GPT-Ada"
+    },
+    "description": {
+      "vi": "OpenAI giới thiệu Voyager và thử nghiệm GPT-Ada với một nhóm khách hàng Copilot. Anthropic công bố hai báo cáo về phương pháp huấn luyện Claude.",
+      "en": "OpenAI introduces Voyager and previews GPT-Ada with a limited group of Copilot customers. Anthropic publishes two reports on Claude training.",
+      "zh": "OpenAI推出Voyager并向部分Copilot客户预览GPT-Ada，Anthropic公布两份Claude训练方法报告。"
+    }
+  },
+  "featured_image": {
+    "file": "tin-ai-ngay-2026-12-22-tac-nhan-va-giam-sat.webp",
+    "alt": {
+      "vi": "Bộ xử lý nối với đồng hồ và dấu kiểm trên nền xanh đậm.",
+      "en": "A processor connected to a clock and check mark on dark blue.",
+      "zh": "深蓝背景上的处理器连接时钟和勾选标记。"
+    },
+    "caption": {
+      "vi": "Minh họa tác nhân AI và việc theo dõi tiến độ của VNEconomics.",
+      "en": "VNEconomics illustration of AI agents and progress monitoring.",
+      "zh": "VNEconomics绘制的人工智能智能体与进度跟踪示意图。"
+    }
+  },
+  "images": [],
+  "citations": {
+    "vi": [
+      {
+        "publisher": "OpenAI",
+        "url": "https://openai.com/index/voyager/",
+        "title": "OpenAI giới thiệu Voyager",
+        "published_at": "2026-12-21",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "publisher": "GitHub",
+        "url": "https://blog.github.com/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot/",
+        "title": "GPT-Ada thử nghiệm kín trên Copilot",
+        "published_at": "2026-12-21",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "publisher": "Anthropic",
+        "url": "https://www.anthropic.com/research/aligning-claude",
+        "title": "Phương pháp huấn luyện Claude",
+        "published_at": "2026-12-21",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "publisher": "OpenAI",
+        "url": "https://openai.com/safety-alignment/misalignment-reports/",
+        "title": "Báo cáo sự cố mô hình nội bộ",
+        "published_at": "2026-12-20",
+        "accessed_at": "2026-12-22"
+      }
+    ],
+    "en": [
+      {
+        "publisher": "OpenAI",
+        "url": "https://openai.com/index/voyager/",
+        "title": "Introducing OpenAI Voyager",
+        "published_at": "2026-12-21",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "publisher": "GitHub",
+        "url": "https://blog.github.com/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot/",
+        "title": "GPT-Ada in private preview for Copilot",
+        "published_at": "2026-12-21",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "publisher": "Anthropic",
+        "url": "https://www.anthropic.com/research/aligning-claude",
+        "title": "Sharing our current approach to aligning Claude",
+        "published_at": "2026-12-21",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "publisher": "OpenAI",
+        "url": "https://openai.com/safety-alignment/misalignment-reports/",
+        "title": "Internal model incident report",
+        "published_at": "2026-12-20",
+        "accessed_at": "2026-12-22"
+      }
+    ],
+    "zh": [
+      {
+        "publisher": "OpenAI",
+        "url": "https://openai.com/index/voyager/",
+        "title": "OpenAI推出Voyager",
+        "published_at": "2026-12-21",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "publisher": "GitHub",
+        "url": "https://blog.github.com/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot/",
+        "title": "GPT-Ada在Copilot开放私密预览",
+        "published_at": "2026-12-21",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "publisher": "Anthropic",
+        "url": "https://www.anthropic.com/research/aligning-claude",
+        "title": "Anthropic介绍Claude训练方法",
+        "published_at": "2026-12-21",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "publisher": "OpenAI",
+        "url": "https://openai.com/safety-alignment/misalignment-reports/",
+        "title": "内部模型事件记录",
+        "published_at": "2026-12-20",
+        "accessed_at": "2026-12-22"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Mức 28 triệu USD của GPT-Ada cần được hiểu thế nào?",
+      "options": [
+        "Ước tính thấp nhất trong kịch bản cùng lưu lượng",
+        "Giá thuê bao cá nhân",
+        "Doanh thu thực tế",
+        "Giá niêm yết cố định"
+      ],
+      "correctIndex": 0,
+      "explanation": "OpenAI công bố ước tính theo kịch bản; kết quả phụ thuộc tốc độ và hệ thống.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "How should the $28 million GPT-Ada figure be understood?",
+      "options": [
+        "Lowest scenario estimate for the same traffic",
+        "Personal subscription price",
+        "Actual revenue",
+        "Fixed list price"
+      ],
+      "correctIndex": 0,
+      "explanation": "OpenAI reports a scenario estimate dependent on speed and system configuration.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "如何理解GPT-Ada的2800万美元数据？",
+      "options": [
+        "相同流量下情景估算的最低值",
+        "个人订阅费",
+        "实际营收",
+        "固定标价"
+      ],
+      "correctIndex": 0,
+      "explanation": "OpenAI公布的是情景估算，结果取决于速度及系统配置。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}
