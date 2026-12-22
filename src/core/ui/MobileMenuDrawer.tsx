@@ -4,7 +4,7 @@ import { ChevronDown, Coins, Moon, Sparkles, Sun, User, Wallet, X } from 'lucide
 import { useTheme } from '../context/ThemeContext.tsx';
 import { getLocalizedPillar, NEWS_MENU_LINKS, TOPIC_MENU_COLUMN_TITLES, TOPIC_PILLARS } from '../config/pillars.ts';
 import { useTranslation } from '../i18n/index.ts';
-import { MARKET_MENU_ITEMS } from '../../features/market/marketFeedService.ts';
+import { MARKET_MENU_ITEMS, getMarketMenuGroups, type MarketMenuItem } from '../../features/market/marketFeedService.ts';
 import { getSimMenuGroups } from '../../features/sim/simLabsService.ts';
 import { tx } from '../i18n/i18nService.ts';
 
@@ -80,6 +80,14 @@ export const MobileMenuDrawer: React.FC<MobileMenuDrawerProps> = ({
 
   const pickLang = (o: { vi: string; en: string; zh: string }) => (lang === 'zh' ? o.zh : isEn ? o.en : o.vi);
 
+  const marketLink = (item: MarketMenuItem, section?: string): DrawerLink => ({
+    to: item.path,
+    label: lang === 'zh' ? item.titleZh : isEn ? item.titleEn : item.titleVi,
+    color: item.accentColor,
+    end: item.type === 'overview',
+    section,
+  });
+
   const groups: DrawerGroup[] = [
     {
       id: 'topics',
@@ -102,12 +110,12 @@ export const MobileMenuDrawer: React.FC<MobileMenuDrawerProps> = ({
     {
       id: 'market',
       label: t('nav.market'),
-      links: MARKET_MENU_ITEMS.map((item) => ({
-        to: item.path,
-        label: lang === 'zh' ? item.titleZh : isEn ? item.titleEn : item.titleVi,
-        color: item.accentColor,
-        end: item.type === 'overview',
-      })),
+      links: [
+        ...MARKET_MENU_ITEMS.filter((item) => item.type === 'overview').map((item) => marketLink(item)),
+        ...getMarketMenuGroups().flatMap((g) =>
+          g.items.map((item) => marketLink(item, lang === 'zh' ? g.titleZh : isEn ? g.titleEn : g.titleVi)),
+        ),
+      ],
     },
     {
       id: 'techMall',

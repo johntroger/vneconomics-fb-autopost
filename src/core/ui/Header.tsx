@@ -25,7 +25,7 @@ const CommandPalette = lazy(() =>
   import('./CommandPalette.tsx').then((m) => ({ default: m.CommandPalette })),
 );
 import { SIM_MENU_ITEMS, getSimMenuGroups } from '../../features/sim/simLabsService.ts';
-import { MARKET_MENU_ITEMS } from '../../features/market/marketFeedService.ts';
+import { MARKET_MENU_ITEMS, getMarketMenuGroups } from '../../features/market/marketFeedService.ts';
 import { useWalletSession } from '../../features/web3/useWalletSession.ts';
 import { tx } from '../i18n/i18nService.ts';
 
@@ -70,6 +70,28 @@ const SOCIAL_LINKS = [
   },
 ];
 
+/** Menu nhiều cột rộng hơn nút gốc: dịch ngang để luôn nằm trọn trong màn hình. */
+function useFitPanelInViewport(open: boolean, panelRef: React.RefObject<HTMLDivElement>) {
+  useLayoutEffect(() => {
+    if (!open) return;
+    const fit = () => {
+      const el = panelRef.current;
+      if (!el) return;
+      el.style.transform = '';
+      const rect = el.getBoundingClientRect();
+      const margin = 16;
+      const vw = document.documentElement.clientWidth;
+      let shift = 0;
+      if (rect.left < margin) shift = margin - rect.left;
+      else if (rect.right > vw - margin) shift = vw - margin - rect.right;
+      el.style.transform = shift ? `translateX(${shift}px)` : '';
+    };
+    fit();
+    window.addEventListener('resize', fit);
+    return () => window.removeEventListener('resize', fit);
+  }, [open, panelRef]);
+}
+
 export const Header: React.FC = () => {
   const { theme, toggleTheme } = useTheme();
   const { lang, isEn, setLanguage, t } = useTranslation();
@@ -110,7 +132,7 @@ export const Header: React.FC = () => {
   const academyRef = useRef<HTMLDivElement>(null);
   const simRef = useRef<HTMLDivElement>(null);
   const simPanelRef = useRef<HTMLDivElement>(null);
-  const [simShift, setSimShift] = useState(0);
+  const marketsPanelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onGlobalKey = (e: KeyboardEvent) => {
@@ -196,13 +218,7 @@ export const Header: React.FC = () => {
     location.pathname.startsWith('/tin-tai-san-so') ||
     location.pathname.startsWith('/tin-tri-tue-nhan-tao') ||
     location.pathname.startsWith('/tin-quoc-te');
-  const isMarketActive =
-    location.pathname.startsWith('/thi-truong') ||
-    location.pathname.startsWith('/gia-vang') ||
-    location.pathname.startsWith('/gia-crypto') ||
-    location.pathname.startsWith('/ty-gia-ngoai-te') ||
-    location.pathname.startsWith('/lai-suat') ||
-    location.pathname.startsWith('/gia-chung-khoan');
+  const isMarketActive = MARKET_MENU_ITEMS.some((m) => location.pathname.startsWith(m.path));
   const isTechActive = location.pathname.startsWith('/san-cong-nghe');
   const isLibraryActive =
     location.pathname.startsWith('/thu-vien-sach') ||
@@ -220,28 +236,11 @@ export const Header: React.FC = () => {
     location.pathname.startsWith('/web3-hub') ||
     SIM_MENU_ITEMS.some((m) => location.pathname.startsWith(m.to));
   const simGroups = getSimMenuGroups();
+  const marketOverview = MARKET_MENU_ITEMS.find((m) => m.type === 'overview');
   const pickLang = (o: { vi: string; en: string; zh: string }) => (lang === 'zh' ? o.zh : isEn ? o.en : o.vi);
 
-  // Mega menu Mô phỏng & NFT rộng hơn nút gốc: dịch ngang để luôn nằm trọn trong màn hình.
-  useLayoutEffect(() => {
-    if (!simOpen) return;
-    const fit = () => {
-      const el = simPanelRef.current;
-      if (!el) return;
-      el.style.transform = '';
-      const rect = el.getBoundingClientRect();
-      const margin = 16;
-      const vw = document.documentElement.clientWidth;
-      let shift = 0;
-      if (rect.left < margin) shift = margin - rect.left;
-      else if (rect.right > vw - margin) shift = vw - margin - rect.right;
-      el.style.transform = shift ? `translateX(${shift}px)` : '';
-      setSimShift(shift);
-    };
-    fit();
-    window.addEventListener('resize', fit);
-    return () => window.removeEventListener('resize', fit);
-  }, [simOpen]);
+  useFitPanelInViewport(marketsOpen, marketsPanelRef);
+  useFitPanelInViewport(simOpen, simPanelRef);
 
   return (
     <>
@@ -439,7 +438,7 @@ export const Header: React.FC = () => {
               )}
             </div>
 
-            {/* Dropdown Thị trường (8 chuyên trang Dữ liệu Realtime) */}
+            {/* Dropdown Thị trường: hàng Tổng quan + các cột theo MARKET_MENU_GROUPS */}
             <div ref={marketsRef} className="relative">
               <button
                 type="button"
@@ -458,31 +457,62 @@ export const Header: React.FC = () => {
 
               {marketsOpen && (
                 <div
+                  ref={marketsPanelRef}
                   role="menu"
-                  className="absolute left-0 mt-2 w-80 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 shadow-xl py-1.5 z-50"
+                  className="absolute left-0 mt-2 w-[min(calc(100vw-2rem),46rem)] max-h-[calc(100vh-6rem)] overflow-y-auto rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 shadow-xl p-3 z-50"
                 >
-                  {MARKET_MENU_ITEMS.map((item) => (
+                  {marketOverview && (
                     <NavLink
-                      key={item.type}
-                      to={item.path}
-                      end={item.type === 'overview'}
+                      to={marketOverview.path}
+                      end
+                      role="menuitem"
+                      onClick={() => setMarketsOpen(false)}
                       className={({ isActive }) =>
-                        `flex items-center gap-2.5 px-3.5 py-2 text-xs transition-colors ${
+                        `flex items-center gap-2 px-2.5 py-2 mb-3 text-xs rounded-lg transition-colors ${
                           isActive
                             ? 'bg-[#146EBE]/10 text-[#146EBE] dark:text-sky-300 font-bold'
-                            : 'text-ink-800 dark:text-paper-200 hover:bg-paper-100 dark:hover:bg-ink-800'
+                            : 'bg-paper-100 dark:bg-ink-800/60 text-ink-800 dark:text-paper-200 hover:bg-paper-200 dark:hover:bg-ink-800'
                         }`
                       }
                     >
-                      <span
-                        className="w-2 h-2 rounded-full shrink-0"
-                        style={{ backgroundColor: item.accentColor }}
-                      />
+                      <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: marketOverview.accentColor }} />
                       <span className="font-semibold">
-                        {lang === 'zh' ? item.titleZh : isEn ? item.titleEn : item.titleVi}
+                        {lang === 'zh' ? marketOverview.titleZh : isEn ? marketOverview.titleEn : marketOverview.titleVi}
                       </span>
                     </NavLink>
-                  ))}
+                  )}
+                  <div className="grid grid-cols-3 gap-x-3">
+                    {getMarketMenuGroups().map((group) => (
+                      <div key={group.id} role="group" aria-labelledby={`market-group-${group.id}`} className="min-w-0">
+                        <p
+                          id={`market-group-${group.id}`}
+                          className="px-2.5 pb-1.5 mb-1 border-b border-paper-200 dark:border-ink-800 text-[10.5px] font-bold uppercase tracking-wide text-ink-500 dark:text-ink-400"
+                        >
+                          {lang === 'zh' ? group.titleZh : isEn ? group.titleEn : group.titleVi}
+                        </p>
+                        {group.items.map((item) => (
+                          <NavLink
+                            key={item.type}
+                            to={item.path}
+                            role="menuitem"
+                            onClick={() => setMarketsOpen(false)}
+                            className={({ isActive }) =>
+                              `flex items-start gap-2 px-2.5 py-1.5 text-xs leading-snug rounded-lg transition-colors ${
+                                isActive
+                                  ? 'bg-[#146EBE]/10 text-[#146EBE] dark:text-sky-300 font-bold'
+                                  : 'text-ink-800 dark:text-paper-200 hover:bg-paper-100 dark:hover:bg-ink-800'
+                              }`
+                            }
+                          >
+                            <span className="mt-[5px] w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: item.accentColor }} />
+                            <span className="font-semibold">
+                              {lang === 'zh' ? item.titleZh : isEn ? item.titleEn : item.titleVi}
+                            </span>
+                          </NavLink>
+                        ))}
+                      </div>
+                    ))}
+                  </div>
                 </div>
               )}
             </div>
@@ -670,7 +700,6 @@ export const Header: React.FC = () => {
                 <div
                   ref={simPanelRef}
                   role="menu"
-                  style={simShift ? { transform: `translateX(${simShift}px)` } : undefined}
                   className="absolute right-0 mt-2 w-[min(calc(100vw-2rem),38rem)] xl:w-[min(calc(100vw-2rem),60rem)] max-h-[calc(100vh-6rem)] overflow-y-auto rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 shadow-xl p-3 z-50"
                 >
                   <div className="grid grid-cols-2 xl:grid-cols-4 gap-x-3 gap-y-4">
