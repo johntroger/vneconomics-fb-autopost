@@ -13,6 +13,7 @@
     "sync:tech-seo": "node scripts/sync-tech-seo-index.mjs",
     "sync:finance-ssr": "node scripts/sync-finance-ssr.mjs",
     "sync:ecom-ops-ssr": "node scripts/sync-ecom-ops-ssr.mjs",
+    "sync:safety-ssr": "node scripts/sync-safety-ssr.mjs",
     "sync:startup-ssr": "node scripts/sync-startup-ssr.mjs",
     "sync:glossary": "node scripts/sync-glossary.mjs",
     "sync:skills-seo": "node scripts/sync-skills-seo-index.mjs",
