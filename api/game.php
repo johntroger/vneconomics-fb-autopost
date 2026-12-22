@@ -68,6 +68,10 @@ function vneCheckinDates(PDO $pdo, int $userId): array {
     return array_slice($dates, 0, 400);
 }
 
+/** Trần mỗi ngày (giờ Việt Nam) cho các khoản thưởng mà máy chủ không tự kiểm chứng được nội dung. */
+const VNE_DAILY_SIM_REWARD_CAP = 200;
+const VNE_DAILY_READ_REWARDS = 30;
+
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 if ($method === 'GET') {
     $pts = ensureServerDailyPointsReset($pdo, $userId);
@@ -135,8 +139,13 @@ if ($method === 'POST') {
                 vneJsonError("Cần {$cost} VNE Points (bạn đang có {$pts['total_points']} VNE).", 402, 'INSUFFICIENT_POINTS');
             }
 
-            $pdo->prepare("UPDATE user_points SET total_points = total_points - :c WHERE user_id = :u AND total_points >= :c2")
-                ->execute([':c' => $cost, ':u' => $userId, ':c2' => $cost]);
+            $paid = $pdo->prepare("UPDATE user_points SET total_points = total_points - :c WHERE user_id = :u AND total_points >= :c2");
+            $paid->execute([':c' => $cost, ':u' => $userId, ':c2' => $cost]);
+            if ($paid->rowCount() === 0) {
+                // Một yêu cầu khác vừa tiêu hết điểm
+                $pdo->rollBack();
+                vneJsonError("Cần {$cost} VNE Points.", 402, 'INSUFFICIENT_POINTS');
+            }
             $pdo->prepare("INSERT IGNORE INTO user_unlocked_items (user_id, item_key, points_spent) VALUES (:u, :k, :c)")
                 ->execute([':u' => $userId, ':k' => $itemKey, ':c' => $cost]);
             $pdo->prepare("INSERT IGNORE INTO user_point_events (user_id, points_delta, action_type, reason, idempotency_key) VALUES (:u, :d, 'unlock_item', :r, :idem)")
@@ -162,6 +171,13 @@ if ($method === 'POST') {
         $pdo->beginTransaction();
         try {
             ensureServerDailyPointsReset($pdo, $userId);
+            $pdo->prepare("SELECT total_points FROM user_points WHERE user_id = :u FOR UPDATE")->execute([':u' => $userId]);
+            $readStmt = $pdo->prepare("SELECT COUNT(*) FROM user_point_events WHERE user_id = :u AND action_type = 'read_post' AND created_at >= :ds");
+            $readStmt->execute([':u' => $userId, ':ds' => gmdate('Y-m-d H:i:s', strtotime(vneLearnToday() . ' 00:00:00 UTC') - 7 * 3600)]);
+            if ((int)$readStmt->fetchColumn() >= VNE_DAILY_READ_REWARDS) {
+                $pdo->rollBack();
+                vneJsonError('Đã đạt trần điểm đọc bài hôm nay.', 429, 'DAILY_READ_CAP');
+            }
             $ins = $pdo->prepare("INSERT IGNORE INTO user_point_events (user_id, points_delta, action_type, reason, idempotency_key) VALUES (:u, :p, 'read_post', :r, :k)");
             $ins->execute([':u' => $userId, ':p' => $points, ':r' => "Đọc hiểu bài viết: {$title}", ':k' => $idem]);
             if ($ins->rowCount() === 0) {
@@ -181,7 +197,10 @@ if ($method === 'POST') {
     if ($action === 'practice_reward') {
         $points = max(1, min(60, (int)($body['points'] ?? 0)));
         $reason = vneSanitizePlainText((string)($body['reason'] ?? 'Luyện tập VNEconomics'), 180);
-        $idem = vneSanitizePlainText((string)($body['idempotency_key'] ?? ''), 120);
+        // Khóa chống trùng luôn do máy chủ tạo và gắn mã người dùng: khóa do trình duyệt gửi từng cho phép
+        // cày điểm không giới hạn và chiếm trước khóa điểm danh của người khác.
+        $simPrefix = "practice_{$userId}_" . vneLearnToday() . '_';
+        $idem = $simPrefix . gmdate('Hi') . '_' . substr(hash('sha256', $reason), 0, 8);
         // Trang Luyện tập: 40 điểm/ngày từ câu trả lời, mỗi nhiệm vụ một lần/ngày (khớp practiceContent.ts và practiceEngine.ts)
         $arenaAnswerCap = 40;
         $arenaQuests = ['arena_sprint' => 30, 'srs_review' => 25, 'revenge_mistake' => 35];
@@ -198,19 +217,17 @@ if ($method === 'POST') {
                 vneJsonError('Loại thưởng không hợp lệ.', 400, 'INVALID_REWARD');
             }
         }
-        if ($idem === '') {
-            $idem = 'practice_' . $userId . '_' . gmdate('YmdHi') . '_' . substr(hash('sha256', $reason), 0, 8);
-        }
 
         $pdo->beginTransaction();
         try {
             ensureServerDailyPointsReset($pdo, $userId);
-            if ($arenaKind === 'answers') {
+            if ($arenaKind === 'answers' || $arenaKind === null) {
+                [$capPrefix, $cap] = $arenaKind === null ? [$simPrefix, VNE_DAILY_SIM_REWARD_CAP] : [$arenaPrefix . 'ans_', $arenaAnswerCap];
                 // Khóa dòng điểm để hai yêu cầu đồng thời không cùng vượt trần
                 $pdo->prepare("SELECT total_points FROM user_points WHERE user_id = :u FOR UPDATE")->execute([':u' => $userId]);
                 $capStmt = $pdo->prepare("SELECT COALESCE(SUM(points_delta), 0) FROM user_point_events WHERE user_id = :u AND LEFT(idempotency_key, CHAR_LENGTH(:p1)) = :p2");
-                $capStmt->execute([':u' => $userId, ':p1' => $arenaPrefix . 'ans_', ':p2' => $arenaPrefix . 'ans_']);
-                $points = min($points, $arenaAnswerCap - (int)$capStmt->fetchColumn());
+                $capStmt->execute([':u' => $userId, ':p1' => $capPrefix, ':p2' => $capPrefix]);
+                $points = min($points, $cap - (int)$capStmt->fetchColumn());
                 if ($points <= 0) {
                     $pdo->rollBack();
                     vneJsonError('Đã đạt trần điểm luyện tập hôm nay.', 429, 'DAILY_PRACTICE_CAP');

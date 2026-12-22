@@ -5,6 +5,11 @@
  * chỉ bổ sung nguồn đọc trực tiếp từ bảng `posts` của VNEconomics v2.
  */
 
+if (PHP_SAPI !== 'cli' && realpath((string)($_SERVER['SCRIPT_FILENAME'] ?? '')) === __FILE__) {
+    http_response_code(404); // Chỉ chạy từ dòng lệnh hoặc cron
+    exit;
+}
+
 defined('VNE_APP') or define('VNE_APP', true);
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/core/sanitizer.php';
@@ -60,7 +65,7 @@ function syncVneconomicsLocalPostsToAutopostQueue(PDO $pdo, int $limit = 100): a
     return ['ok' => true, 'synced' => $synced];
 }
 
-if (php_sapi_name() === 'cli' || basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'local_autopost_sync.php') {
+if (PHP_SAPI === 'cli' && basename($_SERVER['SCRIPT_FILENAME'] ?? '') === 'local_autopost_sync.php') {
     $pdo = getDbConnection();
     if (!$pdo) {
         fwrite(STDERR, "DB connection unavailable.\n");
