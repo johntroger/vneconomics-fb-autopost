@@ -9,8 +9,8 @@ test('Sim ecosystem configures official EVM & Cardano Testnet treasury wallets a
   const svc = fs.readFileSync(path.join(ROOT, 'src/features/sim/simLabsService.ts'), 'utf8');
   assert.ok(svc.includes('0x1A81221CF769d8C3398b168Dc974D945ef9F0C26'));
   assert.ok(svc.includes('addr_test1qqseqvzja43nym3lgx5axlan8vx6s4eefrz49d4j5058up88qycgf9g0klaaf4v02hg2neq4njqp8u670hg27nel52eql9d023'));
-  assert.match(svc, /executeTestnetSwap/);
-  assert.match(svc, /DAILY_SWAP_CAP_VNE = 500/);
+  assert.match(fs.readFileSync(path.join(ROOT, 'src/features/sim/testnet/tnService.ts'), 'utf8'), /creditSwap/);
+  assert.match(fs.readFileSync(path.join(ROOT, 'src/features/sim/testnet/tnModels.ts'), 'utf8'), /DAILY_CAP = 500/);
 
   const gamePhp = fs.readFileSync(path.join(ROOT, 'api/game.php'), 'utf8');
   assert.match(gamePhp, /action === 'testnet_swap'/);
