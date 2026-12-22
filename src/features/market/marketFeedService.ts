@@ -112,6 +112,18 @@ export const MARKET_MENU_ITEMS: MarketMenuItem[] = [
     accentColor: '#059669',
   },
   {
+    type: 'agri',
+    path: '/gia-nong-san/',
+    titleVi: 'Giá nông sản hôm nay',
+    titleEn: 'Vietnam Farm Prices Today',
+    titleZh: '今日越南农产品价格',
+    descVi: 'Giá cà phê, hồ tiêu theo tỉnh, lúa gạo, sầu riêng, trái cây và rau củ trong nước; biểu đồ nhiều năm, tháng nào thường được giá, so với cà phê London và máy tính doanh thu một vụ.',
+    descEn: 'Vietnamese coffee and pepper prices by province, paddy and rice, durian, fruit and vegetables, with multi-year charts, seasonality, a London coffee comparison and a harvest revenue calculator.',
+    descZh: '越南各省咖啡与胡椒价格、稻谷大米、榴莲、水果与蔬菜，附多年走势、季节规律、伦敦咖啡对比及一季收入计算器。',
+    sourceLabel: 'thitruongnongsan.gov.vn • VFA • chocaphe.vn • giatieu.com',
+    accentColor: '#4D7C0F',
+  },
+  {
     type: 'macro',
     path: '/thi-truong/vi-mo-hang-hoa/',
     titleVi: 'Giá hàng hóa & vĩ mô Việt Nam hôm nay',
@@ -169,7 +181,7 @@ export const MARKET_MENU_GROUPS: MarketMenuGroup[] = [
     titleVi: 'Hàng hóa & Vĩ mô',
     titleEn: 'Commodities & Macro',
     titleZh: '大宗商品与宏观',
-    types: ['macro'],
+    types: ['agri', 'macro'],
   },
 ];
 

@@ -37,7 +37,7 @@ if (is_string($cachedHtml) && $cachedHtml !== '') {
 $firstSeg = $rawRoute === '' ? '' : explode('/', $rawRoute)[0];
 $marketSsrPrefixes = [
     'thi-truong', 'gia-vang', 'gia-crypto', 'ty-gia-ngoai-te',
-    'lai-suat-ngan-hang', 'lai-suat-vay-ngan-hang', 'gia-chung-khoan',
+    'lai-suat-ngan-hang', 'lai-suat-vay-ngan-hang', 'gia-chung-khoan', 'gia-nong-san',
     'du-bao', 'mo-phong',
 ];
 if (in_array($firstSeg, $marketSsrPrefixes, true)) {
@@ -47,6 +47,7 @@ if (in_array($firstSeg, $marketSsrPrefixes, true)) {
     require_once __DIR__ . '/core/stock_prices.php';
     require_once __DIR__ . '/core/interest_rates.php';
     require_once __DIR__ . '/core/macro_commodities.php';
+    require_once __DIR__ . '/core/agri_prices.php';
     require_once __DIR__ . '/core/commodity_sim.php';
     require_once __DIR__ . '/core/forex_sim.php';
     require_once __DIR__ . '/core/carbon_sim.php';
@@ -1746,6 +1747,7 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
         '/gia-chung-khoan/',
         '/lai-suat-ngan-hang/',
         '/lai-suat-vay-ngan-hang/',
+        '/gia-nong-san/',
         '/thi-truong/vi-mo-hang-hoa/',
         '/thi-truong/defi-onchain/',
     ], true)) {
@@ -1769,6 +1771,10 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             '/lai-suat-ngan-hang/' => [
                 'name' => 'Lãi suất ngân hàng hôm nay',
                 'desc' => 'So sánh lãi suất tiết kiệm hơn 30 ngân hàng kỳ hạn 1 đến 36 tháng tại quầy và online, xếp hạng theo kỳ hạn, máy tính tiền lãi, lãi suất điều hành và liên ngân hàng của NHNN, mô phỏng vay mua nhà.',
+            ],
+            '/gia-nong-san/' => [
+                'name' => 'Giá nông sản hôm nay',
+                'desc' => 'Giá cà phê, hồ tiêu theo tỉnh, lúa gạo, sầu riêng, trái cây và rau củ trong nước, biểu đồ nhiều năm và so với giá thế giới.',
             ],
             '/thi-truong/vi-mo-hang-hoa/' => [
                 'name' => 'Giá hàng hóa & vĩ mô Việt Nam hôm nay',
@@ -2248,6 +2254,23 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
                 'isAccessibleForFree' => true,
                 'temporalCoverage' => $todayVn,
             ];
+        } elseif ($baseCleanPath === '/gia-nong-san/') {
+            // Trang Giá nông sản: bảng giá cho bot (chỉ đọc cache hoặc seed, không gọi mạng khi SSR)
+            $todayVn = (new DateTimeImmutable('now', new DateTimeZone('Asia/Ho_Chi_Minh')))->format('d/m/Y');
+            $agri = vneAgriSsr($isZh ? 2 : ($isEn ? 1 : 0), $todayVn, $baseUrl . $localePrefix . '/thi-truong/');
+            $title = $agri['title'];
+            $desc = $agri['desc'];
+            $bodyHtml = $agri['html'];
+            $schemas[] = [
+                '@context' => 'https://schema.org',
+                '@type' => 'Dataset',
+                'name' => $agri['h1'],
+                'description' => $desc,
+                'creator' => ['@type' => 'Organization', 'name' => 'VNEconomics'],
+                'url' => $canonical,
+                'isAccessibleForFree' => true,
+                'temporalCoverage' => $todayVn,
+            ];
         } elseif ($baseCleanPath === '/thi-truong/vi-mo-hang-hoa/') {
             // Trang Vĩ mô & Hàng hóa: bảng giá hàng hóa, xăng dầu, IMF cho bot (chỉ đọc cache, không gọi mạng khi SSR)
             $todayVn = (new DateTimeImmutable('now', new DateTimeZone('Asia/Ho_Chi_Minh')))->format('d/m/Y');
@@ -2720,7 +2743,7 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             $knownRoutes = [
                 'kinh-te-so', 'blockchain-tai-san-so', 'ai-cong-nghe', 'digital-marketing', 'nghien-cuu-khoa-hoc', 'tin-kinh-te-viet-nam', 'tin-tai-san-so', 'tin-tri-tue-nhan-tao',
                 'thu-vien-sach', 'nguon-hoc-lieu-mo', 'tu-sach-cong-cong', 'tu-sach-cua-toi', 'hoc-vien', 'tu-dien', 'thi-truong', 'du-bao', 'mo-phong', 'tin-quoc-te',
-                'gia-vang', 'gia-crypto', 'ty-gia-ngoai-te', 'lai-suat-ngan-hang', 'lai-suat-vay-ngan-hang', 'gia-chung-khoan',
+                'gia-vang', 'gia-crypto', 'ty-gia-ngoai-te', 'lai-suat-ngan-hang', 'lai-suat-vay-ngan-hang', 'gia-chung-khoan', 'gia-nong-san',
                 'learn-and-earn', 'luyen-tap', 'tai-khoan', 'user', 'web3-hub', 'ai-lab', 'ai-skills',
                 've-chung-toi', 'contact', 'hop-tac-dang-bai', 'bao-gia-quang-cao', 'terms-of-use', 'privacy-and-cookie-policy', 'founder',
             ];

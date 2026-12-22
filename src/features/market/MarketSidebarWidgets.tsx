@@ -14,6 +14,8 @@ import type { MarketType } from '../../core/types/index.ts';
 import { localizeGoldProductName, type MarketBundle } from './marketFeedService.ts';
 import { getLanguage, tx } from '../../core/i18n/i18nService.ts';
 import { RatesSidebarCard } from './rates/RatesSidebarCard.tsx';
+import { AgriHarvestCard } from './agri/AgriHarvestCard.tsx';
+import type { AgriItem } from './agri/agriModel.ts';
 
 interface MarketSidebarWidgetsProps {
   activeType: MarketType;
@@ -21,6 +23,7 @@ interface MarketSidebarWidgetsProps {
   selectedCryptoSymbol: string;
   selectedLoanBank: string;
   rateChannel: 'counter' | 'online';
+  agriItems?: AgriItem[];
   principal: number;
   setPrincipal: (val: number) => void;
   years: number;
@@ -43,6 +46,7 @@ export const MarketSidebarWidgets: React.FC<MarketSidebarWidgetsProps> = ({
   selectedCryptoSymbol,
   selectedLoanBank,
   rateChannel,
+  agriItems,
   principal,
   setPrincipal,
   years,
@@ -274,6 +278,19 @@ export const MarketSidebarWidgets: React.FC<MarketSidebarWidgetsProps> = ({
           secondaryTo: '/mo-phong/san-tin-chi-carbon/',
           secondaryVi: 'Sàn Tín chỉ Carbon',
           secondaryEn: 'Carbon Exchange',
+        };
+      case 'agri':
+        return {
+          titleVi: 'Tập giao dịch cà phê thế giới',
+          titleEn: tx({ vi: '', en: 'Practise trading world coffee', zh: '模拟交易国际咖啡' }),
+          descVi: 'Đặt lệnh mô phỏng cà phê, gạo, đường theo giá sàn quốc tế thật, không dùng tiền thật.',
+          descEn: tx({ vi: '', en: 'Place simulated coffee, rice and sugar orders at real exchange prices, with no real money.', zh: '按国际交易所真实价格模拟买卖咖啡、大米与白糖，不使用真钱。' }),
+          primaryTo: '/mo-phong/san-hang-hoa/',
+          primaryVi: 'Mở Sàn Hàng hóa →',
+          primaryEn: tx({ vi: '', en: 'Open Commodities →', zh: '打开商品模拟盘 →' }),
+          secondaryTo: '/thi-truong/vi-mo-hang-hoa/',
+          secondaryVi: 'Giá hàng hóa thế giới',
+          secondaryEn: tx({ vi: '', en: 'World commodity prices', zh: '国际大宗商品价格' }),
         };
       case 'defi':
         return {
@@ -710,6 +727,8 @@ export const MarketSidebarWidgets: React.FC<MarketSidebarWidgetsProps> = ({
             </div>
           </>
         )}
+
+        {activeType === 'agri' && <AgriHarvestCard items={agriItems || []} lang={getLanguage()} />}
 
         {/* 8. DEFI */}
         {activeType === 'defi' && (
