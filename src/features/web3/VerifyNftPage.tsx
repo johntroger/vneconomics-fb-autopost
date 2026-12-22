@@ -101,7 +101,9 @@ const typeName = (t: string): string =>
       ? tx({ vi: 'Chứng nhận tự học', en: 'Self-study certificate', zh: '自学证书' })
       : t === 'proof'
         ? tx({ vi: 'Bằng chứng tài liệu', en: 'Document proof', zh: '文件证明' })
-        : t || 'NFT';
+        : t === 'book'
+          ? tx({ vi: 'Sách NFT', en: 'Book NFT', zh: '图书 NFT' })
+          : t || 'NFT';
 
 const FileCheck: React.FC<{ proof: string }> = ({ proof }) => {
   const [res, setRes] = useState<{ name: string; ok: boolean } | null>(null);
