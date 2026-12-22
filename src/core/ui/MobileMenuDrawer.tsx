@@ -167,7 +167,7 @@ export const MobileMenuDrawer: React.FC<MobileMenuDrawerProps> = ({
     }`;
 
   return (
-    <div className="lg:hidden fixed inset-0 z-[60]" role="dialog" aria-modal="true" aria-label={tx({ vi: "Menu trang", en: "Site menu", zh: "网站菜单" })}>
+    <div className="xl:hidden fixed inset-0 z-[60]" role="dialog" aria-modal="true" aria-label={tx({ vi: "Menu trang", en: "Site menu", zh: "网站菜单" })}>
       <button
         type="button"
         aria-label={tx({ vi: "Đóng menu", en: "Close menu", zh: "关闭菜单" })}
