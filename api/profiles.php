@@ -4,7 +4,8 @@ declare(strict_types=1);
 /**
  * VNEconomics Public Account Profile & /user/:handle API (Plesk PHP 8)
  * - Uses vneBootstrapApi() (strict CORS + security headers) & rate limiting.
- * - Requires Firebase JWT auth on POST when configured, matching email -> original_handle.
+ * - Requires Firebase JWT auth on POST when configured. A profile belongs to its Firebase UID
+ *   (core/profile_identity.php); the email prefix only suggests the first /user/<handle>.
  * - Supports 3 POST actions:
  *     1) 'ensure'       - Auto-provisions /user/<email-prefix> without consuming 1/1 handle edit.
  *     2) 'update_info'  - Unlimited edits to display name, bio, avatar, theme, links, stats, visibility.
@@ -15,6 +16,7 @@ declare(strict_types=1);
  */
 
 require_once __DIR__ . '/core/bootstrap.php';
+require_once __DIR__ . '/core/profile_identity.php';
 
 $config = vneBootstrapApi();
 $pdo = getDbConnection();
@@ -70,29 +72,6 @@ function vneAllowedCoverThemes(): array {
 function vneSanitizeCoverTheme(string $theme): string {
     $t = strtolower(trim($theme));
     return in_array($t, vneAllowedCoverThemes(), true) ? $t : 'navy';
-}
-
-function vneSanitizeProfileHandle(string $raw): string {
-    return strtolower((string)preg_replace('/[^a-z0-9_-]/i', '', $raw));
-}
-
-function vneDeriveHandleFromEmail(string $email, string $fallback = ''): string {
-    $prefix = '';
-    if ($email !== '' && str_contains($email, '@')) {
-        $prefix = vneSanitizeProfileHandle(explode('@', $email)[0]);
-    }
-    if (strlen($prefix) >= 3) {
-        return substr($prefix, 0, 32);
-    }
-    if ($prefix !== '') {
-        return substr('u-' . $prefix, 0, 32);
-    }
-    $cleanFallback = vneSanitizeProfileHandle($fallback);
-    if (strlen($cleanFallback) >= 3) {
-        return substr($cleanFallback, 0, 32);
-    }
-    $seed = $email !== '' ? $email : ($fallback !== '' ? $fallback : 'vne');
-    return 'member-' . substr(hash('sha256', $seed), 0, 6);
 }
 
 function vneSanitizeSocialLinks($raw): array {
@@ -185,6 +164,7 @@ function vneNormalizeProfileRow(array $row, ?array $jsonFallback = null): array 
     }
 
     return [
+        'firebase_uid'    => (string)(($row['firebase_uid'] ?? '') ?: ($jsonFallback['firebase_uid'] ?? '')),
         'original_handle' => strtolower((string)($merged['original_handle'] ?? '')),
         'custom_handle'   => strtolower((string)($merged['custom_handle'] ?? ($merged['original_handle'] ?? ''))),
         'display_name'    => (string)($merged['display_name'] ?? ''),
@@ -215,25 +195,55 @@ function vneUpsertFirebaseUser(?PDO $pdo, ?array $authClaims, string $displayNam
         return;
     }
     $uid = trim((string)$authClaims['sub']);
-    $email = isset($authClaims['email']) ? trim((string)$authClaims['email']) : null;
+    $email = trim((string)($authClaims['email'] ?? ''));
+    $emailVerified = ($authClaims['email_verified'] ?? false) === true;
     $safeName = vneSanitizePlainText($displayName !== '' ? $displayName : $handle, 150);
-    $safeSlug = substr(vneSanitizeProfileHandle($handle), 0, 160);
+    $slug = substr(vneSanitizeProfileHandle($handle), 0, 150);
     try {
-        $stmt = $pdo->prepare(
-            "INSERT INTO users (firebase_uid, email, display_name, slug, last_login_at)
-             VALUES (:uid, :email, :dn, :slug, NOW())
-             ON DUPLICATE KEY UPDATE
-                email = COALESCE(VALUES(email), email),
-                display_name = IF(display_name = '' OR display_name = 'Độc giả VNEconomics', VALUES(display_name), display_name),
-                slug = COALESCE(slug, VALUES(slug)),
-                last_login_at = NOW()"
-        );
-        $stmt->execute([
+        $find = static function (string $column, string $value) use ($pdo): ?array {
+            $stmt = $pdo->prepare("SELECT id, firebase_uid FROM users WHERE {$column} = :v LIMIT 1");
+            $stmt->execute([':v' => $value]);
+            return $stmt->fetch() ?: null;
+        };
+        $me = $find('firebase_uid', $uid);
+        $emailHolder = $email !== '' ? $find('email', $email) : null;
+        // Cùng email đã xác minh nhưng UID mới (tạo lại tài khoản): nối vào tài khoản cũ
+        if ($me === null && $emailHolder !== null && $emailVerified) {
+            $pdo->prepare("UPDATE users SET firebase_uid = :uid WHERE id = :id")
+                ->execute([':uid' => $uid, ':id' => $emailHolder['id']]);
+            if (!empty($emailHolder['firebase_uid']) && vneProfileHasExtendedColumns($pdo)) {
+                $pdo->prepare("UPDATE vne_public_profiles SET firebase_uid = :uid WHERE firebase_uid = :old")
+                    ->execute([':uid' => $uid, ':old' => $emailHolder['firebase_uid']]);
+            }
+            $me = $emailHolder;
+        }
+        $emailFree = $email !== '' && ($emailHolder === null || ($me !== null && (int)$emailHolder['id'] === (int)$me['id']));
+        $slugHolder = $slug !== '' ? $find('slug', $slug) : null;
+        if ($slugHolder !== null && ($me === null || (int)$slugHolder['id'] !== (int)$me['id'])) {
+            $slug .= '-' . substr(hash('sha256', $uid), 0, 6);
+        }
+        $values = [
             ':uid'   => $uid,
-            ':email' => $email !== '' ? $email : null,
+            ':email' => $emailFree ? $email : null,
             ':dn'    => $safeName !== '' ? $safeName : 'Độc giả VNEconomics',
-            ':slug'  => $safeSlug !== '' ? $safeSlug : null,
-        ]);
+            ':slug'  => $slug !== '' ? $slug : null,
+        ];
+        if ($me === null) {
+            $pdo->prepare(
+                "INSERT INTO users (firebase_uid, email, display_name, slug, last_login_at)
+                 VALUES (:uid, :email, :dn, :slug, NOW())"
+            )->execute($values);
+            return;
+        }
+        // Chỉ sửa đúng dòng của UID này, không bao giờ rơi sang dòng trùng email hoặc slug
+        $pdo->prepare(
+            "UPDATE users SET
+                email = COALESCE(:email, email),
+                display_name = IF(display_name = '' OR display_name = 'Độc giả VNEconomics', :dn, display_name),
+                slug = COALESCE(slug, :slug),
+                last_login_at = NOW()
+             WHERE firebase_uid = :uid"
+        )->execute($values);
     } catch (PDOException $e) {
         error_log('vneUpsertFirebaseUser error: ' . $e->getMessage());
     }
@@ -285,7 +295,7 @@ function vneSaveRecordToMySql(?PDO $pdo, array $record, ?string $firebaseUid, bo
                     :soc, :stats, :pub, :heo, :ed
                 )
                 ON DUPLICATE KEY UPDATE
-                    firebase_uid = COALESCE(VALUES(firebase_uid), firebase_uid),
+                    firebase_uid = COALESCE(NULLIF(firebase_uid, ''), VALUES(firebase_uid)),
                     custom_handle = " . ($isClaimHandle ? "VALUES(custom_handle)" : "custom_handle") . ",
                     display_name = VALUES(display_name),
                     bio = VALUES(bio),
@@ -357,12 +367,17 @@ function vneSaveRecordToMySql(?PDO $pdo, array $record, ?string $firebaseUid, bo
     }
 }
 
-function vneIsProfileOwner(?array $claims, string $origHandle): bool {
-    if (!$claims || empty($claims['email'])) {
-        return false;
+/** Handle của người gửi; trả 503 khi không đọc được dữ liệu thay vì đoán chủ hồ sơ. */
+function vneResolveOwnHandleOrFail(?PDO $pdo, array $claims, string $requested): string {
+    if (!$pdo) {
+        vneJsonError('Không thể kết nối cơ sở dữ liệu.', 503, 'DB_UNAVAILABLE');
     }
-    $derived = vneDeriveHandleFromEmail((string)$claims['email']);
-    return $derived !== '' && $derived === strtolower($origHandle);
+    try {
+        return vneResolveOwnHandle($pdo, $claims, $requested);
+    } catch (PDOException $e) {
+        error_log('vneResolveOwnHandle error: ' . $e->getMessage());
+        vneJsonError('Chưa kiểm tra được chủ hồ sơ. Vui lòng thử lại sau.', 503, 'DB_UNAVAILABLE');
+    }
 }
 
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
@@ -383,7 +398,7 @@ if ($method === 'GET') {
     if ($pdo) {
         $hasExt = vneProfileHasExtendedColumns($pdo);
         $cols = $hasExt
-            ? "original_handle, custom_handle, display_name, bio, location, specialty_tag, role_label, target_goal, organization, avatar_url, cover_theme, social_links_json, stats_json, is_public, has_edited_once, edited_at, created_at"
+            ? "original_handle, firebase_uid, custom_handle, display_name, bio, location, specialty_tag, role_label, target_goal, organization, avatar_url, cover_theme, social_links_json, stats_json, is_public, has_edited_once, edited_at, created_at"
             : "original_handle, custom_handle, display_name, bio, location, specialty_tag, avatar_url, has_edited_once, edited_at";
         try {
             if ($handle !== '') {
@@ -430,7 +445,12 @@ if ($method === 'GET') {
         if (empty($found['is_public'])) {
             $bearer = vneGetBearerToken();
             $viewerClaims = $bearer !== '' ? vneVerifyFirebaseToken($bearer) : null;
-            if (!vneIsProfileOwner($viewerClaims, (string)$found['original_handle'])) {
+            try {
+                $isOwner = vneClaimsOwnProfile($pdo, $viewerClaims, $found);
+            } catch (PDOException $e) {
+                $isOwner = false;
+            }
+            if (!$isOwner) {
                 vneJsonSuccess([
                     'profile' => [
                         'original_handle' => $found['original_handle'],
@@ -476,13 +496,15 @@ if ($method === 'POST') {
     if ($action === 'ensure') {
         $claimedEmail = ($authClaims && !empty($authClaims['email'])) ? (string)$authClaims['email'] : '';
         $rawOrig = (string)($input['original_handle'] ?? '');
-        $orig = $claimedEmail !== ''
-            ? vneDeriveHandleFromEmail($claimedEmail, $rawOrig)
-            : vneSanitizeProfileHandle($rawOrig);
-        if (strlen($orig) < 3) {
-            $orig = vneDeriveHandleFromEmail($claimedEmail, (string)($input['display_name'] ?? 'member'));
+        if ($authClaims) {
+            $orig = vneResolveOwnHandleOrFail($pdo, $authClaims, $rawOrig);
+        } else {
+            $orig = vneSanitizeProfileHandle($rawOrig);
+            if (strlen($orig) < 3) {
+                $orig = vneDeriveHandleFromEmail('', (string)($input['display_name'] ?? 'member'));
+            }
+            $orig = substr($orig, 0, 32);
         }
-        $orig = substr($orig, 0, 32);
 
         $inputDisplayName = vneSanitizePlainText((string)($input['display_name'] ?? $orig), 120);
         $inputRole = vneSanitizePlainText((string)($input['role_label'] ?? 'Sinh viên'), 80);
@@ -498,7 +520,7 @@ if ($method === 'POST') {
         if ($pdo) {
             $hasExt = vneProfileHasExtendedColumns($pdo);
             $cols = $hasExt
-                ? "original_handle, custom_handle, display_name, bio, location, specialty_tag, role_label, target_goal, organization, avatar_url, cover_theme, social_links_json, stats_json, is_public, has_edited_once, edited_at, created_at"
+                ? "original_handle, firebase_uid, custom_handle, display_name, bio, location, specialty_tag, role_label, target_goal, organization, avatar_url, cover_theme, social_links_json, stats_json, is_public, has_edited_once, edited_at, created_at"
                 : "original_handle, custom_handle, display_name, bio, location, specialty_tag, avatar_url, has_edited_once, edited_at";
             try {
                 $stmt = $pdo->prepare("SELECT {$cols} FROM vne_public_profiles WHERE original_handle = :o LIMIT 1");
@@ -514,6 +536,7 @@ if ($method === 'POST') {
 
         if ($existing !== null) {
             $record = $existing;
+            $record['firebase_uid'] = (string)($firebaseUid ?? $record['firebase_uid']);
             if ($record['display_name'] === '' && $inputDisplayName !== '') {
                 $record['display_name'] = $inputDisplayName;
             }
@@ -559,6 +582,7 @@ if ($method === 'POST') {
             }
 
             $record = [
+                'firebase_uid'    => (string)$firebaseUid,
                 'original_handle' => $orig,
                 'custom_handle'   => $initialCustom,
                 'display_name'    => $inputDisplayName !== '' ? $inputDisplayName : $orig,
@@ -606,15 +630,14 @@ if ($method === 'POST') {
         vneJsonError('Mã định danh gốc không hợp lệ.', 400, 'INVALID_HANDLE');
     }
 
-    if ($authClaims && !empty($authClaims['email'])) {
-        $emailPrefix = vneSanitizeProfileHandle(explode('@', (string)$authClaims['email'])[0]);
-        $derivedEmailHandle = vneDeriveHandleFromEmail((string)$authClaims['email']);
-        if (
-            $orig !== $emailPrefix &&
-            $orig !== $derivedEmailHandle
-        ) {
+    if ($authClaims) {
+        $own = vneResolveOwnHandleOrFail($pdo, $authClaims, $orig);
+        // Trình duyệt mở từ trước còn gửi đường dẫn suy từ email: ghi vào hồ sơ của chính người gửi
+        $suggested = empty($authClaims['email']) ? $orig : vneDeriveHandleFromEmail((string)$authClaims['email']);
+        if ($orig !== $own && $orig !== $suggested) {
             vneJsonError('Bạn không có quyền chỉnh sửa handle của tài khoản khác.', 403, 'FORBIDDEN_HANDLE');
         }
+        $orig = $own;
     }
 
     // Load current state from JSON + MySQL
@@ -626,7 +649,7 @@ if ($method === 'POST') {
     if ($pdo) {
         $hasExt = vneProfileHasExtendedColumns($pdo);
         $cols = $hasExt
-            ? "original_handle, custom_handle, display_name, bio, location, specialty_tag, role_label, target_goal, organization, avatar_url, cover_theme, social_links_json, stats_json, is_public, has_edited_once, edited_at, created_at"
+            ? "original_handle, firebase_uid, custom_handle, display_name, bio, location, specialty_tag, role_label, target_goal, organization, avatar_url, cover_theme, social_links_json, stats_json, is_public, has_edited_once, edited_at, created_at"
             : "original_handle, custom_handle, display_name, bio, location, specialty_tag, avatar_url, has_edited_once, edited_at";
         try {
             $checkStmt = $pdo->prepare("SELECT {$cols} FROM vne_public_profiles WHERE original_handle = :o LIMIT 1");
@@ -690,6 +713,7 @@ if ($method === 'POST') {
         }
 
         $record = [
+            'firebase_uid'    => (string)($firebaseUid ?? ($currentRecord['firebase_uid'] ?? '')),
             'original_handle' => $orig,
             'custom_handle'   => (string)$baseRecord['custom_handle'],
             'display_name'    => $displayName,
@@ -784,6 +808,7 @@ if ($method === 'POST') {
     }
 
     $record = [
+        'firebase_uid'    => (string)($firebaseUid ?? ($currentRecord['firebase_uid'] ?? '')),
         'original_handle' => $orig,
         'custom_handle'   => $custom,
         'display_name'    => vneSanitizePlainText((string)($input['display_name'] ?? ($baseRecord['display_name'] ?: $custom)), 120),

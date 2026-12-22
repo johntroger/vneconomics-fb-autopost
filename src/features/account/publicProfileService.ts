@@ -10,6 +10,7 @@ import {
 
 export const PUBLIC_PROFILE_UPDATED_EVENT = 'vne:public-profile-updated';
 const PROFILE_STORAGE_KEY = 'vne_public_profiles_v1';
+const ASSIGNED_HANDLE_KEY = 'vne_assigned_handles_v1';
 
 export type ProfileCoverTheme = 'navy' | 'emerald' | 'amber' | 'violet';
 
@@ -212,10 +213,36 @@ export function hasPublicProfile(handleOrUsername: string): boolean {
   );
 }
 
+/**
+ * Handle gốc máy chủ cấp cho từng email. Khác handle suy từ email khi phần trước @ đã có người khác dùng.
+ */
+function getAssignedHandles(): Record<string, string> {
+  try {
+    return JSON.parse(localStorage.getItem(ASSIGNED_HANDLE_KEY) || '{}') as Record<string, string>;
+  } catch {
+    return {};
+  }
+}
+
+function rememberAssignedHandle(email: string, handle: string): void {
+  try {
+    localStorage.setItem(
+      ASSIGNED_HANDLE_KEY,
+      JSON.stringify({ ...getAssignedHandles(), [email.trim().toLowerCase()]: handle }),
+    );
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+function resolveAccountHandle(account: UserAccountProfile): string {
+  const assigned = getAssignedHandles()[(account.email || '').trim().toLowerCase()];
+  return assigned || deriveHandleFromEmail(account.email, account.displayName, account.uid);
+}
+
 export function getCurrentUserOriginalHandle(): string {
   const profile = getSavedProfile();
-  if (!profile) return '';
-  return deriveHandleFromEmail(profile.email, profile.displayName, profile.uid);
+  return profile ? resolveAccountHandle(profile) : '';
 }
 
 export function getCurrentUserPublicHandle(): string {
@@ -383,7 +410,7 @@ export async function ensureUserProfileRegistered(
   account: UserAccountProfile,
   stats?: ProfilePublicStats,
 ): Promise<UserPublicProfileConfig | null> {
-  const origHandle = deriveHandleFromEmail(account.email, account.displayName, account.uid);
+  const origHandle = resolveAccountHandle(account);
   if (!origHandle) return null;
 
   const map = getAllPublicProfiles();
@@ -432,9 +459,10 @@ export async function ensureUserProfileRegistered(
       body: JSON.stringify({
         action: 'ensure',
         original_handle: origHandle,
-        display_name: localProfile.display_name,
-        role_label: localProfile.role_label,
-        target_goal: localProfile.target_goal,
+        // Thông tin của chính tài khoản, không lấy từ hồ sơ trùng handle trong bộ nhớ trình duyệt
+        display_name: account.displayName || origHandle,
+        role_label: account.role,
+        target_goal: account.targetGoal,
         stats,
       }),
     });
@@ -442,6 +470,13 @@ export async function ensureUserProfileRegistered(
       const json = await res.json();
       const remote = (json?.data?.profile ?? json?.profile) as UserPublicProfileConfig | undefined;
       if (remote && remote.original_handle) {
+        if (account.email) rememberAssignedHandle(account.email, remote.original_handle);
+        if (remote.original_handle !== origHandle) {
+          // Handle suy từ email là của người khác: bỏ bản tạm vừa ghi, lần đồng bộ sau sẽ nạp lại
+          const cached = getAllPublicProfiles();
+          delete cached[origHandle];
+          saveProfilesMap(cached);
+        }
         const merged = mergeRemoteProfileIntoCache(remote);
         notifyPublicProfileUpdated();
         return merged;

@@ -725,9 +725,10 @@ export async function fetchPublicBookshelf(handle: string): Promise<PublicBooksh
   };
 
   try {
-    const res = await fetch(`/api/bookshelf.php?handle=${encodeURIComponent(clean)}`, {
-      headers: { Accept: 'application/json' },
-    });
+    const headers: Record<string, string> = { Accept: 'application/json' };
+    const token = isMe ? await getFirebaseIdToken() : null;
+    if (token) headers.Authorization = `Bearer ${token}`;
+    const res = await fetch(`/api/bookshelf.php?handle=${encodeURIComponent(clean)}`, { headers });
     if (res.ok) {
       const json = await res.json();
       const data = json?.data;
