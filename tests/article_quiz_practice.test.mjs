@@ -20,15 +20,14 @@ test('vneGameService syncs read_post_reward to /api/game.php and exposes hasClai
   assert.match(src, /action:\s*'read_post_reward'/);
 });
 
-test('PracticeArenaPage loads article quizzes, balances 10 questions, and links source articles', () => {
+test('Practice page loads article quizzes, mixes them into 10-question rounds, and links source articles', () => {
   const engineSrc = fs.readFileSync(path.join(ROOT, 'src/features/practice/practiceEngine.ts'), 'utf8');
   assert.match(engineSrc, /export async function fetchArticlePracticeQuestions\(/);
-  assert.match(engineSrc, /export function buildBalancedQuizSession\(/);
+  assert.match(engineSrc, /export function buildQuizSession\(/);
   assert.match(engineSrc, /articleSlug\?:\s*string/);
 
-  const pageSrc = fs.readFileSync(path.join(ROOT, 'src/features/practice/PracticeArenaPage.tsx'), 'utf8');
-  assert.match(pageSrc, /fetchArticlePracticeQuestions\(lang\)/);
-  assert.match(pageSrc, /buildBalancedQuizSession\(localizedBank,\s*domainFilter,\s*sourceFilter,\s*shuffleSeed,\s*10\)/);
-  assert.match(pageSrc, /currentQuestion\.articleSlug/);
-  assert.match(pageSrc, /currentMistake\.question\.articleSlug/);
+  const read = (f) => fs.readFileSync(path.join(ROOT, 'src/features/practice', f), 'utf8');
+  assert.match(read('PracticeArenaPage.tsx'), /fetchArticlePracticeQuestions\(lang\)/);
+  assert.match(read('sections/QuizSection.tsx'), /buildQuizSession\([^;]*blitz \? 40 : 10/);
+  assert.match(read('sections/QuestionPlayer.tsx'), /q\.articleSlug[\s\S]*to=\{`\/\$\{q\.articleSlug\}\/`\}/);
 });

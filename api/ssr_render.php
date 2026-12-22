@@ -1251,6 +1251,106 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             $schemas[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faqEntities];
         }
     }
+    // 4e3. Trang Luyện tập (/luyen-tap/ và /luyen-tap/<mục>/).
+    // Nội dung phải khớp src/features/practice/practiceContent.ts (tests/practice_page.test.mjs kiểm).
+    elseif (count($segments) >= 1 && $segments[0] === 'luyen-tap') {
+        $L = static fn(string $vi, string $en, string $zh): string => $isZh ? $zh : ($isEn ? $en : $vi);
+        $li = $isZh ? 2 : ($isEn ? 1 : 0);
+        $escH = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
+        $prSections = [
+            'phien-hom-nay' => ['Phiên luyện tập hôm nay', 'Today\'s practice session', '今日练习', 'Mười câu do trang chọn cho bạn: câu sai đến hạn làm lại, lĩnh vực đang yếu, bài tính toán và câu mới, trộn xen kẽ các chủ đề.', 'Ten questions chosen for you: mistakes due for another try, your weaker fields, calculation problems and new questions, with topics interleaved.', '为你挑选的十道题：到期重做的错题、较弱的领域、计算题与新题，并交错安排不同主题。'],
+            'trac-nghiem' => ['Trắc nghiệm có khai mức tự tin', 'Quiz with confidence ratings', '带自信度评估的测验', 'Chọn lĩnh vực và độ khó, trả lời kèm mức tự tin rồi đọc giải thích. Có lượt tốc độ 60 giây và câu hỏi rút từ hơn 200 bài viết trên trang.', 'Pick a field and level, answer with a confidence rating, then read the explanation. Includes a 60-second sprint and questions from more than 200 site articles.', '选择领域与难度，作答时标注自信度，再阅读解析。另有 60 秒速答，以及来自站内 200 多篇文章的题目（英文）。'],
+            'bai-tap-tinh-toan' => ['Bài tập tính toán, số mới mỗi lần', 'Calculation problems with new numbers every time', '每次换新数字的计算题', 'Hai mươi lăm dạng bài từ ROAS hòa vốn, trượt giá AMM, F1, Bayes tới cỡ mẫu và CR/AVE. Tự gõ đáp án, có gợi ý công thức, lời giải từng bước và lỗi hay mắc.', 'Twenty-five problem types from break-even ROAS, AMM slippage, F1 and Bayes to sample size and CR/AVE. Type your own answer, with a formula hint, step-by-step solution and the usual trap.', '二十五类题目，涵盖盈亏平衡 ROAS、AMM 滑点、F1、贝叶斯、样本量与 CR/AVE。自行输入答案，附公式提示、分步解答与常见错误。'],
+            'the-ghi-nho' => ['Thẻ ghi nhớ xếp lịch bằng FSRS', 'Flashcards scheduled with FSRS', '由 FSRS 安排复习的记忆卡', 'Hơn 230 thuật ngữ, mỗi thẻ có lịch ôn riêng theo thuật toán FSRS-6. Nhìn thuật ngữ nhớ nghĩa, hoặc đọc nghĩa rồi tự gõ thuật ngữ.', 'More than 230 terms, each with its own FSRS-6 review schedule. See the term and recall the meaning, or read the meaning and type the term.', '230 多个术语，每张卡按 FSRS-6 算法单独安排复习。可看术语回忆释义，也可看释义输入术语。'],
+            'cau-sai' => ['Làm lại câu sai cho đến khi chắc', 'Redo mistakes until they stick', '反复重做错题直到掌握', 'Câu sai tự vào kho và phải làm đúng hai lần, cách nhau ít nhất 3 ngày, mới được gỡ. Đúng ngay sau khi xem đáp án chưa tính là đã nhớ.', 'Wrong answers are collected here and leave only after two correct tries at least 3 days apart. Getting it right just after seeing the answer does not count as remembering.', '答错的题会自动收录，须间隔至少 3 天答对两次才会移除。刚看过答案就答对，不算真正记住。'],
+            'thi-thu' => ['Thi thử có tính giờ và phiếu điểm', 'Timed mock exam with a score report', '限时模拟考试与成绩单', 'Đề 10, 20 hoặc 30 câu trộn trắc nghiệm và tính toán. Không báo đúng sai khi đang làm, được đánh dấu câu xem lại, nộp bài mới có điểm thang 10 và lời giải.', 'Papers of 10, 20 or 30 questions mixing quiz and calculation. No feedback while you work, flags for review, then a mark out of 10 with full solutions after you submit.', '10、20 或 30 题的试卷，混合选择题与计算题。作答中不提示对错，可标记待检查，交卷后给出十分制成绩与完整解答。'],
+            'phan-tich' => ['Bạn đang mạnh, yếu và tự tin đúng chỗ chưa', 'Where you are strong, weak and overconfident', '你的强项、弱项与自信是否准确', 'Tỷ lệ đúng theo lĩnh vực kèm khoảng tin cậy, so mức tự tin với kết quả thật, lịch thẻ đến hạn 14 ngày, điểm thi qua các lần và tệp sao lưu để chuyển máy.', 'Accuracy by field with confidence intervals, stated confidence against real results, cards due over 14 days, exam marks over time and a backup file for moving devices.', '各领域正确率及置信区间、自信度与实际结果对比、未来 14 天到期卡片、历次考试成绩，以及用于更换设备的备份文件。'],
+        ];
+        $prFaq = [
+            ['Nên bắt đầu từ đâu?', 'Where should I start?', '应该从哪里开始？', 'Vào Phiên hôm nay: mười câu, khoảng 10 phút. Trang tự trộn câu sai đến hạn, lĩnh vực đang yếu và câu mới. Sau đó ôn các thẻ đến hạn.', 'Open Today\'s session: ten questions, about 10 minutes. It mixes mistakes that are due, weaker fields and new questions. Then review the cards that are due.', '打开"今日练习"：十道题，约 10 分钟。系统会混合到期错题、薄弱领域与新题。之后再复习到期的卡片。'],
+            ['Vì sao phải chọn mức tự tin trước khi xem đáp án?', 'Why rate my confidence before seeing the answer?', '为什么看答案前要选择自信度？', 'Để phát hiện chỗ bạn tưởng mình biết. Sau khoảng 20 câu, mục Phân tích so mức tự tin đã khai với tỷ lệ đúng thật. Mức tự tin không ảnh hưởng tới điểm.', 'To reveal what you only think you know. After about 20 answers, Analytics compares your stated confidence with your real accuracy. Confidence never affects points.', '为了发现你"以为自己会"的地方。答完约 20 题后，"分析"会比较你标注的自信度与实际正确率。自信度不影响积分。'],
+            ['FSRS khác gì cách ôn SM-2 trước đây?', 'How does FSRS differ from the earlier SM-2 schedule?', 'FSRS 与之前的 SM-2 有什么不同？', 'SM-2 nhân khoảng ôn với một hệ số cố định. FSRS ước tính xác suất bạn còn nhớ từng thẻ và hẹn ôn khi xác suất đó xuống tới mức bạn chọn (mặc định 90%). Lịch ôn cũ của bạn được chuyển sang tự động.', 'SM-2 multiplies the interval by a fixed factor. FSRS estimates the probability that you still remember each card and schedules a review when it drops to the level you choose (90% by default). Your old schedule is converted automatically.', 'SM-2 用固定系数放大间隔。FSRS 会估计你仍记得每张卡片的概率，并在其降到你设定的水平（默认 90%）时安排复习。旧的复习计划会自动转换。'],
+            ['Luyện tập được bao nhiêu VNE Points?', 'How many VNE Points can I earn here?', '练习能获得多少 VNE 积分？', 'Mỗi câu đúng được 2 điểm, tối đa 40 điểm mỗi ngày. Ba nhiệm vụ ngày cộng thêm 30, 25 và 35 điểm. Cần tài khoản miễn phí để nhận điểm; không có tài khoản vẫn luyện tập đầy đủ.', 'Each correct answer earns 2 points, up to 40 a day. Three daily quests add 30, 25 and 35 points. A free account is needed to collect points; practice itself works fully without one.', '每答对一题得 2 分，每天最多 40 分。三项每日任务另加 30、25 与 35 分。领取积分需要免费账户；没有账户也可完整练习。'],
+            ['Kết quả luyện tập lưu ở đâu?', 'Where are my results stored?', '练习结果保存在哪里？', 'Trên trình duyệt đang dùng, không gửi lên máy chủ. Khi đổi máy hoặc trước khi xóa dữ liệu trình duyệt, hãy tải tệp sao lưu ở mục Phân tích rồi nạp lại. Riêng điểm VNE được lưu theo tài khoản.', 'In the browser you are using; they are not sent to the server. Before changing devices or clearing browser data, download the backup file in Analytics and load it again. VNE Points are stored with your account.', '保存在当前浏览器中，不会上传服务器。更换设备或清除浏览器数据之前，请在"分析"中下载备份文件并重新导入。VNE 积分随账户保存。'],
+        ];
+        $prEvidence = [
+            ['Tự nhớ lại tốt hơn đọc lại', 'Recalling beats rereading', '主动回忆优于重读', 'Tổng quan 50 thí nghiệm trong lớp học (5.374 người học): 57% kết quả cho thấy lợi ích từ vừa đến lớn khi học bằng cách tự truy hồi.', 'A review of 50 classroom experiments (5,374 learners) found medium or large benefits from retrieval practice in 57% of the effects.', '一项涵盖 50 个课堂实验（5,374 名学习者）的综述显示，57% 的结果表明提取练习带来中等至较大的收益。', 'Agarwal, Nunes & Blunt (2021), Educational Psychology Review', 'https://doi.org/10.1007/s10648-021-09595-9'],
+            ['Làm đúng lại vào nhiều ngày khác nhau', 'Get it right again on other days', '在不同日子里再次答对', 'Với 533 sinh viên, học lại tới khi đúng ở nhiều buổi cách nhau giúp nhớ lâu hơn rõ rệt mà tốn ít lượt luyện thêm. Kho câu sai của trang theo nguyên tắc này.', 'With 533 students, relearning to a correct answer over several spaced sessions clearly improved long-term retention at little extra cost. The mistake list here follows that rule.', '对 533 名学生的研究显示，在多次间隔学习中重新学到答对，能明显延长记忆，且额外练习很少。本页错题本遵循这一原则。', 'Rawson & Dunlosky (2011), Journal of Experimental Psychology: General', 'https://doi.org/10.1037/a0023956'],
+            ['Xen kẽ chủ đề, nhưng không phải lúc nào cũng hơn', 'Interleaving helps, though not always', '交错练习有益，但并非总是如此', 'Phân tích gộp 59 nghiên cứu: xen kẽ có lợi ở mức vừa (g = 0,42), với bài toán là g = 0,34, nhưng với học từ vựng thì học theo khối lại tốt hơn (g = −0,39). Vì thế trang xen kẽ câu hỏi và bài tính, còn thẻ thuật ngữ thì cho lọc theo lĩnh vực.', 'A meta-analysis of 59 studies found a moderate benefit (g = 0.42), g = 0.34 for maths, yet blocking worked better for words (g = −0.39). So questions and problems are interleaved here, while term cards can be filtered by field.', '一项涵盖 59 项研究的元分析发现，交错练习总体有中等收益（g = 0.42），数学任务为 g = 0.34，但词汇学习则是集中练习更好（g = −0.39）。因此本页对题目交错安排，而术语卡可按领域筛选。', 'Brunmair & Richter (2019), Psychological Bulletin', 'https://pubmed.ncbi.nlm.nih.gov/31556629/'],
+        ];
+        $prProblems = [
+            ['Doanh thu của sàn từ GMV', 'Marketplace revenue from GMV', '由 GMV 计算平台收入'],
+            ['Độ co giãn của cầu theo giá', 'Price elasticity of demand', '需求价格弹性'],
+            ['Điểm hòa vốn', 'Break-even point', '盈亏平衡点'],
+            ['Lãi suất thực (Fisher)', 'Real interest rate (Fisher)', '实际利率（费雪）'],
+            ['Mức tập trung thị trường HHI', 'HHI market concentration', 'HHI 市场集中度'],
+            ['Đổi token trên AMM x·y = k', 'Swap on an x·y = k AMM', '在 x·y = k AMM 上兑换'],
+            ['Tổn thất tạm thời khi cấp thanh khoản', 'Impermanent loss for liquidity providers', '流动性提供者的无常损失'],
+            ['Phí gas theo EIP-1559', 'Gas fee under EIP-1559', 'EIP-1559 下的 gas 费'],
+            ['Từ APR sang APY', 'From APR to APY', '从 APR 到 APY'],
+            ['Giá thanh lý khoản vay DeFi', 'DeFi loan liquidation price', 'DeFi 贷款清算价格'],
+            ['F1 từ ma trận nhầm lẫn', 'F1 from a confusion matrix', '由混淆矩阵计算 F1'],
+            ['Báo động đúng hay nhầm (Bayes)', 'True or false alarm (Bayes)', '真警报还是误报（贝叶斯）'],
+            ['Chi phí token của trợ lý AI', 'Token cost of an AI assistant', 'AI 助手的 token 成本'],
+            ['Độ tương tự cosine của hai vector', 'Cosine similarity of two vectors', '两个向量的余弦相似度'],
+            ['Ngưỡng duyệt vay theo chi phí', 'Cost-based approval threshold', '基于成本的审批阈值'],
+            ['ROAS hòa vốn', 'Break-even ROAS', '盈亏平衡 ROAS'],
+            ['CPA từ CPM, CTR và tỷ lệ chuyển đổi', 'CPA from CPM, CTR and conversion rate', '由 CPM、CTR 与转化率计算 CPA'],
+            ['Tỷ số LTV:CAC', 'LTV:CAC ratio', 'LTV:CAC 比率'],
+            ['Trị số z của A/B test', 'z-score of an A/B test', 'A/B 测试的 z 值'],
+            ['Thời gian hoàn vốn CAC', 'CAC payback period', 'CAC 回收期'],
+            ['Cỡ mẫu khảo sát (Cochran)', 'Survey sample size (Cochran)', '调查样本量（Cochran）'],
+            ['Độ tin cậy tổng hợp CR', 'Composite reliability (CR)', '组合信度 CR'],
+            ['Phương sai trích trung bình AVE', 'Average variance extracted (AVE)', '平均方差提取量 AVE'],
+            ['Quy mô tác động Cohen’s d', 'Cohen’s d effect size', 'Cohen’s d 效应量'],
+            ['Đa cộng tuyến qua VIF', 'Multicollinearity through VIF', '用 VIF 判断多重共线性'],
+        ];
+        $prBase = $baseUrl . $localePrefix . '/luyen-tap/';
+        $prSlug = $segments[1] ?? '';
+        $prName = $L('Luyện tập', 'Practice', '练习');
+        $secHtml = '<ul>';
+        foreach ($prSections as $slug => $t) {
+            $secHtml .= '<li><a href="' . $escH($prBase . $slug . '/') . '">' . $escH($t[$li]) . '</a>: ' . $escH($t[$li + 3]) . '</li>';
+        }
+        $secHtml .= '</ul>';
+        if ($prSlug !== '' && isset($prSections[$prSlug])) {
+            $t = $prSections[$prSlug];
+            $title = $t[$li] . ' | ' . $prName . ' VNEconomics';
+            $desc = $t[$li + 3];
+            $listHtml = '';
+            if ($prSlug === 'bai-tap-tinh-toan') {
+                $listHtml = '<h2>' . $escH($L('Các dạng bài', 'Problem types', '题型')) . '</h2><ul>';
+                foreach ($prProblems as $p) {
+                    $listHtml .= '<li>' . $escH($p[$li]) . '</li>';
+                }
+                $listHtml .= '</ul>';
+            }
+            $bodyHtml = '<section><h1>' . $escH($t[$li]) . '</h1><p>' . $escH($desc) . '</p>' . $listHtml
+                . '<h2>' . $escH($L('Các mục khác', 'Other sections', '其他栏目')) . '</h2>' . $secHtml
+                . '<p><a href="' . $escH($prBase) . '">← ' . $escH($prName) . '</a></p></section>';
+            $prUrl = $prBase . $prSlug . '/';
+        } else {
+            $title = $L('Luyện tập Kinh tế số, Blockchain, AI, Marketing: trắc nghiệm, bài tính, thi thử | VNEconomics', 'Practise the digital economy, blockchain, AI and marketing: quizzes, problems, mock exams | VNEconomics', '数字经济、区块链、AI 与营销练习：测验、计算题、模拟考试 | VNEconomics');
+            $desc = $L('Miễn phí 5 lĩnh vực: kinh tế số, blockchain, AI, digital marketing, nghiên cứu khoa học. Hơn 250 câu trắc nghiệm, 25 dạng bài tính toán, thẻ ghi nhớ FSRS và thi thử có tính giờ.', 'Free practice in 5 fields: digital economy, blockchain, AI, digital marketing and academic research. Over 250 quiz questions, 25 calculation problem types, FSRS flashcards and timed mock exams.', '免费覆盖 5 个领域：数字经济、区块链、AI、数字营销与学术研究。50 道精编测验题、200 多道文章题（英文）、25 类计算题、FSRS 记忆卡与限时模拟考试。');
+            $faqHtml = '';
+            $faqEntities = [];
+            foreach ($prFaq as $f) {
+                $faqHtml .= '<h3>' . $escH($f[$li]) . '</h3><p>' . $escH($f[$li + 3]) . '</p>';
+                $faqEntities[] = ['@type' => 'Question', 'name' => $f[$li], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[$li + 3]]];
+            }
+            $evHtml = '';
+            foreach ($prEvidence as $e) {
+                $evHtml .= '<h3>' . $escH($e[$li]) . '</h3><p>' . $escH($e[$li + 3]) . ' <a href="' . $escH($e[7]) . '" rel="noopener">' . $escH($e[6]) . '</a></p>';
+            }
+            $bodyHtml = '<section><h1>' . $escH($L('Luyện tập để nhớ lâu và làm được', 'Practise until you remember it and can use it', '练到记得牢、用得上')) . '</h1><p>' . $escH($desc) . '</p>'
+                . '<h2>' . $escH($L('Bảy cách luyện tập', 'Seven ways to practise', '七种练习方式')) . '</h2>' . $secHtml
+                . '<h2>' . $escH($L('Vì sao luyện theo cách này', 'Why practise this way', '为什么这样练习')) . '</h2>' . $evHtml
+                . '<h2>' . $escH($L('Câu hỏi thường gặp', 'Frequently asked questions', '常见问题')) . '</h2>' . $faqHtml . '</section>';
+            $prUrl = $prBase;
+            $schemas[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faqEntities];
+        }
+        $schemas[] = ['@context' => 'https://schema.org', '@type' => ['WebPage', 'LearningResource'], 'name' => $title, 'description' => $desc, 'url' => $prUrl, 'learningResourceType' => 'Practice problem', 'isAccessibleForFree' => true];
+    }
     // 4e2. Trung tâm Learn & Earn (/learn-and-earn/ và /learn-and-earn/<mục>/).
     // Nội dung phải khớp src/features/game/hubContent.ts (tests/learn_earn_hub.test.mjs kiểm).
     elseif (count($segments) >= 1 && $segments[0] === 'learn-and-earn') {
