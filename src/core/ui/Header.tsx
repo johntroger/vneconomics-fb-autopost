@@ -354,7 +354,7 @@ export const Header: React.FC = () => {
       {/* Main Sticky Navigation */}
       <header className="sticky top-0 z-40 border-b border-paper-300/90 dark:border-ink-800 bg-paper-50/95 dark:bg-ink-950/95 backdrop-blur">
         <div className="w-full px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
-          <Link to="/" className="flex items-center gap-2 sm:gap-2.5 mr-auto lg:mr-0 shrink-0">
+          <Link to="/" className="flex items-center gap-2 sm:gap-2.5 mr-auto xl:mr-0 shrink-0">
             <img
               src="/logo-vneconomics.png"
               alt="Logo VNEconomics"
@@ -364,13 +364,14 @@ export const Header: React.FC = () => {
               <span className="font-serif font-bold text-[17px] sm:text-lg tracking-tight text-ink-950 dark:text-paper-50 block whitespace-nowrap">
                 VNEconomics
               </span>
-              <span className="text-[10px] uppercase tracking-[0.04em] text-ink-500 dark:text-ink-400 hidden 2xl:block whitespace-nowrap">
+              <span className="text-[10px] uppercase tracking-[0.04em] text-ink-500 dark:text-ink-400 hidden min-[1680px]:block whitespace-nowrap">
                 {tx({ vi: "Kinh tế số • AI • Blockchain", en: "Digital Economy • AI • Blockchain", zh: "数字经济 • AI • 区块链" })}
               </span>
             </div>
           </Link>
 
-          <nav aria-label={tx({ vi: "Điều hướng chính", en: "Main navigation", zh: "主导航" })} className="hidden lg:flex flex-1 items-center justify-center gap-0.5 xl:gap-1 2xl:gap-1.5 min-w-0 px-1">
+          {/* Dưới 1280px dùng menu trượt; nhãn các nút bên phải chỉ hiện từ 1536px để menu không đè logo. */}
+          <nav aria-label={tx({ vi: "Điều hướng chính", en: "Main navigation", zh: "主导航" })} className="hidden xl:flex flex-1 items-center justify-center gap-1 2xl:gap-1.5 min-w-0 px-1">
             {/* Dropdown Chuyên mục (5 Trụ cột Tri thức) */}
             <div ref={topicsRef} className="relative">
               <button
@@ -742,7 +743,7 @@ export const Header: React.FC = () => {
             </div>
           </nav>
 
-          <div className="flex items-center gap-1.5 shrink-0 lg:pl-3 lg:border-l lg:border-paper-200 dark:lg:border-ink-800">
+          <div className="flex items-center gap-1.5 shrink-0 xl:pl-3 xl:border-l xl:border-paper-200 dark:xl:border-ink-800">
             <Link
               to="/ai-lab/"
               title={
@@ -757,7 +758,7 @@ export const Header: React.FC = () => {
               }`}
             >
               <Sparkles className="w-3.5 h-3.5 text-editorial-teal dark:text-emerald-400" />
-              <span className="hidden xl:inline">{t('nav.aiKey')}</span>
+              <span className="hidden 2xl:inline">{t('nav.aiKey')}</span>
               <span
                 className={`hidden sm:inline-block w-2 h-2 rounded-full ${
                   hasAiKey ? 'bg-emerald-500 ring-2 ring-emerald-500/25' : 'bg-ink-400/50'
@@ -786,7 +787,7 @@ export const Header: React.FC = () => {
                       : 'text-editorial-navy dark:text-sky-400'
                 }`}
               />
-              <span className={`hidden xl:inline ${walletConnected ? 'font-mono text-[11px] font-semibold' : ''}`}>
+              <span className={`hidden 2xl:inline ${walletConnected ? 'font-mono text-[11px] font-semibold' : ''}`}>
                 {walletMainnetDanger ? 'Mainnet!' : walletShortLabel}
               </span>
               <span
@@ -822,7 +823,7 @@ export const Header: React.FC = () => {
                   to={profilePath}
                   data-profile-tick={profileTick}
                   title={profile ? `${cleanDisplayName(publicCfg?.display_name || profile.displayName)} (/user/${handle})` : t('nav.account')}
-                  className={`inline-flex items-center justify-center gap-1.5 w-8 h-8 sm:w-auto sm:h-auto sm:p-1.5 xl:px-2.5 xl:py-1.5 rounded-lg border text-xs font-medium transition-colors shrink-0 ${
+                  className={`inline-flex items-center justify-center gap-1.5 w-8 h-8 sm:w-auto sm:h-auto sm:p-1.5 2xl:px-2.5 rounded-lg border text-xs font-medium transition-colors shrink-0 ${
                     isProfileActive
                       ? 'border-[#146EBE] bg-[#146EBE]/10 text-[#146EBE] dark:text-sky-300 font-bold'
                       : 'border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-900 text-ink-800 dark:text-paper-200 hover:border-[#146EBE]'
@@ -837,7 +838,7 @@ export const Header: React.FC = () => {
                   ) : (
                     <User className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-[#146EBE] shrink-0" />
                   )}
-                  <span className="hidden xl:inline max-w-[90px] truncate">{shortName}</span>
+                  <span className="hidden 2xl:inline max-w-[90px] truncate">{shortName}</span>
                 </Link>
               );
             })()}
@@ -857,7 +858,7 @@ export const Header: React.FC = () => {
               onClick={() => setMobileMenuOpen(true)}
               aria-label={tx({ vi: "Mở menu", en: "Open menu", zh: "打开菜单" })}
               aria-expanded={mobileMenuOpen}
-              className="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-lg border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 text-ink-800 dark:text-paper-200 shadow-xs shrink-0"
+              className="xl:hidden inline-flex items-center justify-center w-8 h-8 rounded-lg border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 text-ink-800 dark:text-paper-200 shadow-xs shrink-0"
             >
               <Menu className="w-4 h-4" />
             </button>
