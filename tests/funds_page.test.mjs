@@ -172,6 +172,8 @@ test('labels and numbers in three languages', () => {
   assert.deepEqual(['60 Tháng', '5 Năm', '725 ngày'].map(M.parseTermMonths), [60, 60, null]);
   assert.equal(M.rateTypeLabel('Kết hợp', 'en'), 'Fixed then floating');
   assert.equal(M.industryLabel('Ngân hàng', 'zh'), '银行');
+  assert.equal(M.auctionIssuer('Kho bạc Nhà nước', 'en'), 'State Treasury');
+  assert.equal(M.auctionIssuer('Ngân hàng Chính sách Xã hội', 'vi'), 'NH Chính sách Xã hội');
 });
 
 const VI_RE = /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i;
