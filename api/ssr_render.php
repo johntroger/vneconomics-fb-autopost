@@ -1066,6 +1066,93 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             $schemas[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faqEntities];
         }
     }
+    // 4e2. Trung tâm Learn & Earn (/learn-and-earn/ và /learn-and-earn/<mục>/).
+    // Nội dung phải khớp src/features/game/hubContent.ts (tests/learn_earn_hub.test.mjs kiểm).
+    elseif (count($segments) >= 1 && $segments[0] === 'learn-and-earn') {
+        $L = static fn(string $vi, string $en, string $zh): string => $isZh ? $zh : ($isEn ? $en : $vi);
+        $li = $isZh ? 2 : ($isEn ? 1 : 0);
+        $escH = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
+        $hubSections = [
+            'nhiem-vu' => ['Nhiệm vụ hôm nay và chuỗi học', 'Today\'s quests and your streak', '今日任务与学习连胜', 'Năm nhiệm vụ nhỏ mỗi ngày, mục tiêu tuần tự chọn, chuỗi học có thẻ giữ chuỗi và lịch 12 tuần cho thấy bạn học đều đến đâu.', 'Five small quests a day, a weekly goal you choose, a streak with freeze cards and a 12-week calendar of how steadily you study.', '每天五个小任务、自选的每周目标、带保护卡的学习连胜，以及展示学习规律性的 12 周日历。'],
+            'lo-trinh' => ['Lộ trình học theo mục tiêu', 'Learning paths by goal', '按目标选择学习路线', 'Năm lộ trình ghép từ 47 bài thực hành của 6 phòng thí nghiệm: đầu tư hiểu rủi ro, blockchain đến DeFi, marketing dựa trên dữ liệu, AI ứng dụng, quản trị DAO. Tiến độ tự cập nhật.', 'Five paths built from the 47 hands-on lessons of 6 labs: risk-aware investing, blockchain to DeFi, data-driven marketing, applied AI and DAO governance. Progress updates by itself.', '由 6 个实验室的 47 节实践课组成的五条路线：理解风险的投资、从区块链到 DeFi、数据驱动营销、应用 AI、DAO 治理。进度自动更新。'],
+            'van-hanh-tai-san' => ['Vận hành tài sản số: hao mòn, bảo trì, hoàn vốn', 'Run digital assets: wear, upkeep, payback', '数字资产运营：损耗、维护与回本', 'Dùng VNE Points triển khai node, cụm GPU, gian hàng tri thức hay trái phiếu xanh. Tài sản sinh điểm theo thời gian và hao mòn dần, nên phải tính khi nào bảo trì và bao lâu hoàn vốn.', 'Spend VNE Points on nodes, GPU clusters, a knowledge store or green bonds. Assets earn over time and wear down, so you work out when to maintain them and how long they take to pay back.', '用 VNE 积分部署节点、GPU 集群、知识商店或绿色债券。资产随时间产生积分并逐渐损耗，需要计算何时维护、多久回本。'],
+            'danh-muc-gia-lap' => ['Danh mục đầu tư giả lập 100 triệu đồng', 'A 100-million-dong paper portfolio', '一亿越南盾模拟投资组合', 'Mua bán vàng SJC, quỹ ETF VN30, Bitcoin và Cardano bằng tiền ảo theo giá thị trường thật, có phí và chênh lệch mua bán. So kết quả với gửi tiết kiệm và xem danh mục có dồn quá nhiều vào một chỗ không.', 'Trade SJC gold, the VN30 ETF, Bitcoin and Cardano with virtual cash at real market prices, including fees and the buy–sell spread. Compare with a bank deposit and check how concentrated you are.', '用虚拟资金按真实市场价格买卖 SJC 黄金、VN30 ETF、比特币与 Cardano，计入手续费与买卖价差。与银行存款对比，并检查组合是否过度集中。'],
+            'doi-thuong' => ['Đổi VNE Points lấy sách, khóa học, AI Skills', 'Redeem VNE Points for books, courses and AI Skills', '用 VNE 积分兑换图书、课程与 AI Skills', 'Tìm sách và khóa học đang đủ điểm mở khóa, xem những gì đã mở và các quyền lợi khác của điểm VNE. Điểm không quy đổi ra tiền.', 'Find books and courses you can unlock right now, see what you already own and what else points are good for. Points cannot be exchanged for money.', '查找当前积分可解锁的图书与课程，查看已解锁内容以及积分的其他用途。积分不能兑换现金。'],
+            'thanh-tich' => ['Huy hiệu và nhật ký điểm', 'Badges and points ledger', '徽章与积分账本', 'Huy hiệu gắn với việc học thật như hoàn thành phòng thí nghiệm, sửa câu sai, giữ danh mục cân bằng; kèm nhật ký từng lần cộng trừ điểm.', 'Badges tied to real learning such as finishing a lab, fixing wrong answers or keeping a balanced portfolio, plus a ledger of every point earned and spent.', '与真实学习挂钩的徽章，例如完成实验室、改正错题、保持组合均衡，并附每笔积分增减的账本。'],
+        ];
+        $hubPaths = [
+            ['Nhà đầu tư hiểu rủi ro', 'The risk-aware investor', '理解风险的投资者', 'Biết đo rủi ro, chia vốn và thử sức chịu đựng của danh mục trước khi bỏ tiền thật.', 'Measure risk, split capital and stress-test a portfolio before using real money.', '在投入真实资金前学会衡量风险、分配资金并对组合做压力测试。'],
+            ['Từ blockchain đến DeFi', 'From blockchain to DeFi', '从区块链到 DeFi', 'Hiểu khối, chữ ký, đồng thuận rồi mới bước vào AMM, cho vay và thanh lý.', 'Understand blocks, signatures and consensus first, then AMMs, lending and liquidation.', '先理解区块、签名与共识，再进入 AMM、借贷与清算。'],
+            ['Marketing dựa trên dữ liệu', 'Data-driven marketing', '数据驱动的营销', 'Từ lãi lỗ một đơn hàng tới thử nghiệm A/B, chia ngân sách và giá trị vòng đời khách.', 'From the profit on one order to A/B tests, budget allocation and customer lifetime value.', '从单笔订单盈亏到 A/B 测试、预算分配与客户终身价值。'],
+            ['AI ứng dụng trong kinh doanh', 'Applied AI for business', '商业应用 AI', 'Làm sạch dữ liệu, dựng mô hình, chấm điểm trung thực và giám sát khi đưa vào dùng.', 'Clean data, build models, score them honestly and monitor them in production.', '清洗数据、建立模型、诚实评估，并在上线后持续监控。'],
+            ['Quản trị phi tập trung', 'Decentralised governance', '去中心化治理', 'Hiểu luật biểu quyết, ủy quyền DRep, ngân khố và cách chống tấn công quản trị.', 'Understand voting rules, DRep delegation, treasuries and defences against governance attacks.', '理解投票规则、DRep 委托、国库以及如何防御治理攻击。'],
+        ];
+        $hubLabs = [
+            '/mo-phong/blockchain/' => ['Mô phỏng Blockchain', 'Blockchain Simulator', '区块链模拟器', 12],
+            '/mo-phong/defi-lab/' => ['Phòng Thí nghiệm DeFi', 'DeFi Lab', 'DeFi 实验室', 6],
+            '/mo-phong/dao-drep/' => ['DAO & DRep', 'DAO & DRep Lab', 'DAO 与 DRep 实验室', 7],
+            '/mo-phong/san-vi-mo/' => ['Danh mục Vĩ mô', 'Macro Portfolio Lab', '宏观组合实验室', 7],
+            '/mo-phong/ai-data-lab/' => ['AI & Dữ liệu', 'AI & Data Lab', 'AI 与数据实验室', 7],
+            '/mo-phong/marketing-sim/' => ['Phòng Thí nghiệm Marketing', 'Marketing Lab', '营销实验室', 8],
+        ];
+        $hubFaq = [
+            ['VNE Points có đổi ra tiền được không?', 'Can VNE Points be exchanged for money?', 'VNE 积分可以兑换现金吗？', 'Không. VNE Points là điểm học tập nội bộ, dùng để mở khóa sách, khóa học, AI Skills và chơi các sàn mô phỏng. Trang không thu tiền, không trả tiền và không bán điểm.', 'No. VNE Points are internal learning points used to unlock books, courses and AI Skills and to play the simulated exchanges. The site takes no money, pays no money and sells no points.', '不可以。VNE 积分是站内学习积分，用于解锁图书、课程、AI Skills 以及参与模拟交易所。本站不收费、不付款，也不出售积分。'],
+            ['Tôi có cần tài khoản không?', 'Do I need an account?', '需要注册账户吗？', 'Không bắt buộc. Tiến độ được lưu trên trình duyệt đang dùng. Đăng nhập thì điểm, chuỗi điểm danh và tài nguyên đã mở được lưu trên máy chủ; tiến độ bài học và danh mục giả lập vẫn nằm trên thiết bị.', 'No. Progress is stored in the browser you use. When you sign in, points, check-in streak and unlocked items are saved on the server; lesson progress and the paper portfolio stay on your device.', '不是必需的。进度保存在当前浏览器中。登录后，积分、签到连胜与已解锁内容会保存到服务器；课程进度与模拟组合仍保存在本设备。'],
+            ['Lỡ một ngày thì chuỗi học có mất không?', 'Do I lose my streak if I miss a day?', '错过一天会失去连胜吗？', 'Cứ 7 ngày liên tiếp bạn nhận một thẻ giữ chuỗi, giữ tối đa hai thẻ. Khi lỡ một ngày, thẻ tự dùng và chuỗi được giữ. Hết thẻ thì chuỗi bắt đầu lại. Ngày tính theo giờ Việt Nam.', 'Every 7 consecutive days earns a freeze card, up to two. A missed day uses one automatically and keeps the streak. With no cards left the streak restarts. Days follow Vietnam time.', '每连续 7 天获得一张保护卡，最多两张。错过一天时自动使用一张并保留连胜；没有保护卡则重新开始。日期按越南时间计算。'],
+            ['Giá trong danh mục giả lập lấy từ đâu?', 'Where do the paper-portfolio prices come from?', '模拟组合的价格来自哪里？', 'Bitcoin và Cardano theo Binance quy đổi sang tiền Việt, vàng theo bảng giá SJC (bán ra theo giá mua vào của SJC), quỹ VN30 theo mã E1VFVN30 trên HOSE. Khi không lấy được giá thật, trang tạm khóa đặt lệnh thay vì dùng giá mẫu.', 'Bitcoin and Cardano follow Binance converted to dong, gold follows the SJC board (you sell at the SJC buying price), and the VN30 fund follows E1VFVN30 on HOSE. When no real price is available, trading pauses instead of using sample prices.', '比特币与 Cardano 采用 Binance 价格并换算为越南盾，黄金采用 SJC 牌价（卖出按 SJC 回购价），VN30 基金采用 HOSE 的 E1VFVN30。无法获取真实价格时会暂停交易，而不会使用示例价格。'],
+            ['Đây có phải lời khuyên đầu tư không?', 'Is this investment advice?', '这是投资建议吗？', 'Không. Mọi giao dịch đều giả lập để học cách tính rủi ro, phí và phân bổ vốn. Kết quả trên tiền ảo không cho biết kết quả với tiền thật.', 'No. All trades are simulated so you can learn about risk, fees and allocation. Results with virtual cash say nothing about results with real money.', '不是。所有交易均为模拟，用于学习风险、费用与资金配置。虚拟资金的结果不代表真实资金的结果。'],
+        ];
+        $hubBase = $baseUrl . $localePrefix . '/learn-and-earn/';
+        $hubSlug = $segments[1] ?? '';
+        $hubName = $L('Learn & Earn', 'Learn & Earn', '边学边赚 Learn & Earn');
+        $secHtml = '<ul>';
+        foreach ($hubSections as $slug => $t) {
+            $secHtml .= '<li><a href="' . $escH($hubBase . $slug . '/') . '">' . $escH($t[$li]) . '</a>: ' . $escH($t[$li + 3]) . '</li>';
+        }
+        $secHtml .= '</ul>';
+        $pathHtml = '<ol>';
+        $pathItems = [];
+        foreach ($hubPaths as $i => $t) {
+            $pathHtml .= '<li><strong>' . $escH($t[$li]) . '</strong>: ' . $escH($t[$li + 3]) . '</li>';
+            $pathItems[] = ['@type' => 'ListItem', 'position' => $i + 1, 'name' => $t[$li], 'description' => $t[$li + 3]];
+        }
+        $pathHtml .= '</ol>';
+        $labHtml = '<ul>';
+        foreach ($hubLabs as $path => $t) {
+            $labHtml .= '<li><a href="' . $escH($baseUrl . $localePrefix . $path) . '">' . $escH($t[$li]) . '</a> (' . $t[3] . ' ' . $L('bài', 'lessons', '课') . ')</li>';
+        }
+        $labHtml .= '</ul>';
+        if ($hubSlug !== '' && isset($hubSections[$hubSlug])) {
+            $t = $hubSections[$hubSlug];
+            $title = $t[$li] . ' | ' . $hubName . ' VNEconomics';
+            $desc = $t[$li + 3];
+            $bodyHtml = '<section><h1>' . $escH($t[$li]) . '</h1><p>' . $escH($desc) . '</p>'
+                . ($hubSlug === 'lo-trinh' ? $pathHtml . $labHtml : '')
+                . '<h2>' . $escH($L('Các mục khác', 'Other sections', '其他栏目')) . '</h2>' . $secHtml
+                . '<p><a href="' . $escH($hubBase) . '">← ' . $escH($hubName) . '</a></p></section>';
+            $schemas[] = ['@context' => 'https://schema.org', '@type' => 'WebPage', 'name' => $title, 'description' => $desc, 'url' => $hubBase . $hubSlug . '/', 'isAccessibleForFree' => true];
+        } else {
+            $title = $L('Learn & Earn: học kinh tế số bằng thực hành, tích VNE Points | VNEconomics', 'Learn & Earn: learn the digital economy by doing, collect VNE Points | VNEconomics', '边学边赚：动手学习数字经济，积累 VNE 积分 | VNEconomics');
+            $desc = $L(
+                'Trung tâm học thực hành miễn phí: 47 bài ở 6 phòng thí nghiệm, 5 lộ trình, nhiệm vụ mỗi ngày, danh mục đầu tư giả lập theo giá thật và VNE Points để mở khóa sách, khóa học, AI Skills.',
+                'A free hands-on learning hub: 47 lessons in 6 labs, 5 paths, daily quests, a paper portfolio at real prices and VNE Points that unlock books, courses and AI Skills.',
+                '免费的动手学习中心：6 个实验室 47 课、5 条路线、每日任务、按真实价格的模拟组合，以及可解锁图书、课程与 AI Skills 的 VNE 积分。'
+            );
+            $faqHtml = '';
+            $faqEntities = [];
+            foreach ($hubFaq as $f) {
+                $faqHtml .= '<h3>' . $escH($f[$li]) . '</h3><p>' . $escH($f[$li + 3]) . '</p>';
+                $faqEntities[] = ['@type' => 'Question', 'name' => $f[$li], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[$li + 3]]];
+            }
+            $bodyHtml = '<section><h1>' . $escH($L('Học bằng cách làm, tích điểm để học tiếp', 'Learn by doing, earn points to learn more', '在实践中学习，用积分继续学习')) . '</h1><p>' . $escH($desc) . '</p>' . $secHtml
+                . '<h2>' . $escH($L('Lộ trình học', 'Learning paths', '学习路线')) . '</h2>' . $pathHtml
+                . '<h2>' . $escH($L('Phòng thí nghiệm', 'Labs', '实验室')) . '</h2>' . $labHtml
+                . '<h2>' . $escH($L('Câu hỏi thường gặp', 'Frequently asked questions', '常见问题')) . '</h2>' . $faqHtml . '</section>';
+            $schemas[] = ['@context' => 'https://schema.org', '@type' => 'WebPage', 'name' => $title, 'description' => $desc, 'url' => $hubBase, 'isAccessibleForFree' => true];
+            $schemas[] = ['@context' => 'https://schema.org', '@type' => 'ItemList', 'name' => $L('Lộ trình học', 'Learning paths', '学习路线'), 'itemListElement' => $pathItems];
+            $schemas[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faqEntities];
+        }
+    }
     // 4f. Phòng Thí nghiệm AI & Dữ liệu (/mo-phong/ai-data-lab/ và /mo-phong/ai-data-lab/<bài>/).
     // Danh sách bài phải khớp src/features/sim/aidata/aiContent.ts (tests/ai_data_lab.test.mjs kiểm).
     elseif (count($segments) >= 2 && $segments[0] === 'mo-phong' && $segments[1] === 'ai-data-lab') {

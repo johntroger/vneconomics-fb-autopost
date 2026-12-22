@@ -30,7 +30,7 @@ import { useTranslation } from '../../core/i18n/index.ts';
 import { tx } from '../../core/i18n/i18nService.ts';
 import { useSEO } from '../../core/seo/useSEO.ts';
 import { callUserAI } from '../ai/userAIService.ts';
-import { getPointsState, POINTS_UPDATED_EVENT } from '../game/vneGameService.ts';
+import { getPointsState, POINTS_UPDATED_EVENT, recordLearningActivity } from '../game/vneGameService.ts';
 import { DEFI_DISCLAIMER, DEFI_FAQ, DEFI_MODULES, moduleBySlug, moduleIndex, type DefiModuleId, type DefiModuleMeta } from './defi/defiLabContent.ts';
 import { fmtNum, fmtPct, fmtUsd, fmtUsdCompact, LiveBadge } from './defi/defiLabUi.tsx';
 import { AmmModule, LpModule, type ModuleProps } from './defi/modulesAmm.tsx';
@@ -83,6 +83,7 @@ function useProgress() {
       const next = new Set(s);
       next.add(id);
       save(next);
+      recordLearningActivity('lab');
       return next;
     });
   }, []);

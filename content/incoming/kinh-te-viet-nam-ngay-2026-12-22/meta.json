@@ -1,0 +1,402 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "kinh-te-viet-nam-ngay-2026-12-22",
+  "pillar_slug": "tin-kinh-te-viet-nam",
+  "published_at": "2026-12-22T07:51:00+07:00",
+  "reading_minutes": 4,
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-22",
+    "period_range": {
+      "from": "2026-12-22",
+      "to": "2026-12-22"
+    },
+    "focus_tags": [
+      "chung-khoan-bds",
+      "thuong-mai-fdi",
+      "vi-mo-gdp",
+      "tien-te-ngan-hang"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "VN-Index chốt 21/12",
+          "en": "VN-Index, 21 Dec close",
+          "zh": "VN指数12月21日收盘"
+        },
+        "value": "1,618.66",
+        "change": {
+          "vi": "Giảm 24,67 điểm",
+          "en": "Down 24.67 points",
+          "zh": "下跌24.67点"
+        },
+        "trend": "down"
+      },
+      {
+        "label": {
+          "vi": "USD bán tại Vietcombank",
+          "en": "Vietcombank USD offer",
+          "zh": "越南外贸银行美元卖出价"
+        },
+        "value": "26,340 VND"
+      },
+      {
+        "label": {
+          "vi": "Mục tiêu GRDP Cần Thơ 2027",
+          "en": "Can Tho 2027 GRDP target",
+          "zh": "芹苴2027年地区生产总值增长目标"
+        },
+        "value": "≥10.6%"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "vnindex-15-21-12",
+      "type": "line",
+      "title": {
+        "vi": "VN-Index qua năm phiên đến 21/12",
+        "en": "Five VN-Index closes through 21 December",
+        "zh": "截至12月21日的五个交易日VN指数收盘走势"
+      },
+      "unit": {
+        "vi": "Điểm",
+        "en": "Points",
+        "zh": "指数点位"
+      },
+      "x_labels": {
+        "vi": [
+          "15/12",
+          "16/12",
+          "17/12",
+          "18/12",
+          "21/12"
+        ],
+        "en": [
+          "15 Dec",
+          "16 Dec",
+          "17 Dec",
+          "18 Dec",
+          "21 Dec"
+        ],
+        "zh": [
+          "12月15日",
+          "12月16日",
+          "12月17日",
+          "12月18日",
+          "12月21日"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Đóng cửa",
+            "en": "Closing level",
+            "zh": "收盘点位"
+          },
+          "values": [
+            1659.18,
+            1657.6,
+            1648.63,
+            1643.33,
+            1618.66
+          ]
+        }
+      ],
+      "source": {
+        "vi": "VNSignal, đối chiếu phiên 21/12 với VNDIRECT",
+        "en": "VNSignal, 21 December checked against VNDIRECT",
+        "zh": "VNSignal数据，12月21日与VNDIRECT核对"
+      },
+      "as_of": "2026-12-21"
+    }
+  ],
+  "title": {
+    "vi": "Kinh tế 22/12: VN-Index mất gần 25 điểm, Pháp tiến thêm bước với EVIPA",
+    "en": "Vietnam, 22 December: VN-Index drops, France moves on EVIPA",
+    "zh": "越南12月22日经济晨报：VN指数跌近25点，法国推进投资协定"
+  },
+  "excerpt": {
+    "vi": "VN-Index giảm 1,50% trong phiên 21/12. Pháp hoàn tất bước lập pháp cho EVIPA. Cập nhật giá vàng, USD, dầu và mục tiêu tăng trưởng Cần Thơ.",
+    "en": "The VN-Index fell 1.50% on 21 December. France cleared a legislative step on EVIPA. Plus gold, USD, oil and Can Tho growth plans.",
+    "zh": "12月21日VN指数下跌1.50%。法国完成EVIPA批准所需的立法程序。另附黄金、美元、原油行情及芹苴增长目标。"
+  },
+  "tldr": {
+    "vi": "VN-Index chốt ở 1.618,66 điểm, giảm phiên thứ năm liên tiếp. Pháp đã ban hành luật cho phép phê chuẩn EVIPA. Sáng 22/12, Vietcombank bán USD ở mức 26.340 đồng.",
+    "en": "The VN-Index closed at 1,618.66, its fifth straight decline. France enacted a law authorising EVIPA ratification. Vietcombank offered dollars at VND 26,340 on 22 December.",
+    "zh": "VN指数收于1,618.66点，连续第五个交易日下跌。法国颁布授权批准EVIPA的法律。12月22日早间越南外贸银行美元卖出价为26,340越南盾。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Kinh tế 22/12: VN-Index mất gần 25 điểm, Pháp tiến thêm bước với EVIPA",
+      "en": "Vietnam, 22 December: VN-Index drops, France moves on EVIPA",
+      "zh": "越南12月22日经济晨报：VN指数跌近25点，法国推进投资协定"
+    },
+    "description": {
+      "vi": "VN-Index giảm 1,50% trong phiên 21/12. Pháp hoàn tất bước lập pháp cho EVIPA. Cập nhật giá vàng, USD, dầu và mục tiêu tăng trưởng Cần Thơ.",
+      "en": "The VN-Index fell 1.50% on 21 December. France cleared a legislative step on EVIPA. Plus gold, USD, oil and Can Tho growth plans.",
+      "zh": "12月21日VN指数下跌1.50%。法国完成EVIPA批准所需的立法程序。另附黄金、美元、原油行情及芹苴增长目标。"
+    }
+  },
+  "featured_image": {
+    "file": "kinh-te-viet-nam-ngay-2026-12-22-cover.png",
+    "alt": {
+      "vi": "Minh họa khái niệm đô thị, cầu và cảng hàng hóa cho bản tin kinh tế Việt Nam.",
+      "en": "Conceptual illustration of a city, bridge and cargo port for a Vietnam economy briefing.",
+      "zh": "越南经济简报的城市、桥梁与货运港口概念插图。"
+    },
+    "caption": {
+      "vi": "Minh họa đồ họa: VNEconomics; không mô tả một dự án thực tế và không chứa số liệu.",
+      "en": "Graphic illustration by VNEconomics; not a depiction of an actual project and contains no data.",
+      "zh": "VNEconomics绘制的概念插图，不代表实际项目，也不包含统计数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Giá vàng và tỷ giá được đọc theo chiều nào?",
+        "a": "Mua vào là doanh nghiệp hoặc ngân hàng mua từ khách hàng; bán ra là họ bán cho khách hàng. Một lượng vàng Việt Nam tương đương 37,5 gram."
+      }
+    ],
+    "en": [
+      {
+        "q": "Whose perspective do buying and selling quotes use?",
+        "a": "Buying means the dealer or bank buys from the customer; selling means it sells to the customer. One Vietnamese gold tael equals 37.5 grams."
+      }
+    ],
+    "zh": [
+      {
+        "q": "买入价和卖出价采用谁的视角？",
+        "a": "买入是商家或银行向客户买入；卖出是向客户出售。一越南两黄金等于37.5克。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "url": "https://vnsignal.vn/chi-so/vnindex/lich-su-gia",
+        "publisher": "VNSignal",
+        "title": "Lịch sử VN-Index",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://www.vndirect.com.vn/VIE_Vietnam_Daily_Market_Recap_December-21.pdf",
+        "publisher": "VNDIRECT",
+        "title": "Tổng kết phiên 21/12",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://webgia.com/gia-vang/sjc/22-12-2026.html",
+        "publisher": "Webgia",
+        "title": "Vàng SJC lúc 07:50",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "publisher": "Vietcombank",
+        "title": "Tỷ giá USD lúc 07:44",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://dantocphattrien.vietnamnet.vn/gia-xang-dau/the-gioi",
+        "publisher": "VietNamNet",
+        "title": "Dầu thô lúc 07:38",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://moit.gov.vn/tin-tuc/cong-thuong-cong-luan/mot-so-thong-tin-ve-viec-dieu-hanh-gia-xang-dau.html",
+        "publisher": "Bộ Công Thương",
+        "title": "Điều hành xăng dầu 17/12",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://www.legifrance.gouv.fr/eli/loi/2026/12/17/EAEJ2613054L/jo/texte",
+        "publisher": "Légifrance",
+        "title": "Luật Pháp cho phép phê chuẩn EVIPA",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/viet-nam_en",
+        "publisher": "Ủy ban châu Âu",
+        "title": "Điều kiện để EVIPA có hiệu lực",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/buoc-tien-trong-tien-trinh-phe-chuan-hiep-dinh-bao-ho-dau-tu-giua-viet-nam-va-eu-post1155949.vnp",
+        "publisher": "VietnamPlus",
+        "title": "Tiến trình phê chuẩn EVIPA",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://bnews.vn/can-tho-thong-nhat-kich-ban-tang-truong-grdp-nam-2027-dat-toi-thieu-10-6/468067.html",
+        "publisher": "Bnews",
+        "title": "Kịch bản GRDP Cần Thơ 2027",
+        "accessed_at": "2026-12-22"
+      }
+    ],
+    "en": [
+      {
+        "url": "https://vnsignal.vn/chi-so/vnindex/lich-su-gia",
+        "publisher": "VNSignal",
+        "title": "VN-Index history",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://www.vndirect.com.vn/VIE_Vietnam_Daily_Market_Recap_December-21.pdf",
+        "publisher": "VNDIRECT",
+        "title": "21 December market recap",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://webgia.com/gia-vang/sjc/22-12-2026.html",
+        "publisher": "Webgia",
+        "title": "SJC gold at 07:50",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "publisher": "Vietcombank",
+        "title": "USD quotes at 07:44",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://dantocphattrien.vietnamnet.vn/gia-xang-dau/the-gioi",
+        "publisher": "VietNamNet",
+        "title": "Crude quotes at 07:38",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://moit.gov.vn/tin-tuc/cong-thuong-cong-luan/mot-so-thong-tin-ve-viec-dieu-hanh-gia-xang-dau.html",
+        "publisher": "Ministry of Industry and Trade",
+        "title": "17 December fuel price review",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://www.legifrance.gouv.fr/eli/loi/2026/12/17/EAEJ2613054L/jo/texte",
+        "publisher": "French Official Journal",
+        "title": "French law authorising EVIPA ratification",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/viet-nam_en",
+        "publisher": "European Commission",
+        "title": "Conditions for EVIPA to take effect",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/buoc-tien-trong-tien-trinh-phe-chuan-hiep-dinh-bao-ho-dau-tu-giua-viet-nam-va-eu-post1155949.vnp",
+        "publisher": "VietnamPlus",
+        "title": "EVIPA ratification progress",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://bnews.vn/can-tho-thong-nhat-kich-ban-tang-truong-grdp-nam-2027-dat-toi-thieu-10-6/468067.html",
+        "publisher": "Bnews",
+        "title": "Can Tho growth scenario for 2027",
+        "accessed_at": "2026-12-22"
+      }
+    ],
+    "zh": [
+      {
+        "url": "https://vnsignal.vn/chi-so/vnindex/lich-su-gia",
+        "publisher": "VNSignal",
+        "title": "VN指数历史数据",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://www.vndirect.com.vn/VIE_Vietnam_Daily_Market_Recap_December-21.pdf",
+        "publisher": "VNDIRECT",
+        "title": "12月21日股市综述",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://webgia.com/gia-vang/sjc/22-12-2026.html",
+        "publisher": "Webgia",
+        "title": "07:50 SJC金价",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "publisher": "Vietcombank",
+        "title": "07:44美元牌价",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://dantocphattrien.vietnamnet.vn/gia-xang-dau/the-gioi",
+        "publisher": "VietNamNet",
+        "title": "07:38原油报价",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://moit.gov.vn/tin-tuc/cong-thuong-cong-luan/mot-so-thong-tin-ve-viec-dieu-hanh-gia-xang-dau.html",
+        "publisher": "越南工贸部",
+        "title": "12月17日成品油调价",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://www.legifrance.gouv.fr/eli/loi/2026/12/17/EAEJ2613054L/jo/texte",
+        "publisher": "法国官方公报",
+        "title": "法国授权批准EVIPA的法律",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/viet-nam_en",
+        "publisher": "欧盟委员会",
+        "title": "EVIPA生效条件",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/buoc-tien-trong-tien-trinh-phe-chuan-hiep-dinh-bao-ho-dau-tu-giua-viet-nam-va-eu-post1155949.vnp",
+        "publisher": "VietnamPlus",
+        "title": "EVIPA批准进展",
+        "accessed_at": "2026-12-22"
+      },
+      {
+        "url": "https://bnews.vn/can-tho-thong-nhat-kich-ban-tang-truong-grdp-nam-2027-dat-toi-thieu-10-6/468067.html",
+        "publisher": "Bnews",
+        "title": "芹苴2027年增长方案",
+        "accessed_at": "2026-12-22"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Luật của Pháp vừa có hiệu lực cho phép thực hiện bước nào?",
+      "options": [
+        "Phê chuẩn EVIPA",
+        "Áp dụng thuế nhập khẩu mới ngay",
+        "Thay đổi hạn ngạch thép EU",
+        "Ấn định tỷ giá USD tại Việt Nam"
+      ],
+      "correctIndex": 0,
+      "explanation": "Luật mở đường cho Pháp hoàn tất thủ tục phê chuẩn. EVIPA cần tất cả thành viên EU phê chuẩn để có hiệu lực.",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    },
+    "en": {
+      "prompt": "What does the new French law authorise?",
+      "options": [
+        "Ratify EVIPA",
+        "Apply new import tariffs immediately",
+        "Change the EU steel quota",
+        "Set Vietnam dollar exchange rates"
+      ],
+      "correctIndex": 0,
+      "explanation": "The law enables France to complete ratification. EVIPA requires ratification by all EU members to enter into force.",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    },
+    "zh": {
+      "prompt": "法国新生效的法律授权采取哪一步？",
+      "options": [
+        "批准EVIPA",
+        "立即实施新进口关税",
+        "调整欧盟钢材配额",
+        "确定越南美元汇率"
+      ],
+      "correctIndex": 0,
+      "explanation": "该法律为法国完成批准程序铺路。EVIPA须经欧盟所有成员国批准方可生效。",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    }
+  }
+}
