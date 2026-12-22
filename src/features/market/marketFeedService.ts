@@ -137,6 +137,51 @@ export const MARKET_MENU_ITEMS: MarketMenuItem[] = [
   },
 ];
 
+export interface MarketMenuGroup {
+  id: string;
+  titleVi: string;
+  titleEn: string;
+  titleZh: string;
+  types: MarketType[];
+}
+
+/**
+ * Các cột của menu Thị trường ('overview' nằm riêng ở hàng đầu menu).
+ * Thêm trang mới: thêm mục vào MARKET_MENU_ITEMS rồi thêm type vào đúng một nhóm dưới đây.
+ */
+export const MARKET_MENU_GROUPS: MarketMenuGroup[] = [
+  {
+    id: 'invest',
+    titleVi: 'Đầu tư & Tiết kiệm',
+    titleEn: 'Investing & Savings',
+    titleZh: '投资与储蓄',
+    types: ['stock', 'gold', 'interest_rate'],
+  },
+  {
+    id: 'currency',
+    titleVi: 'Tiền tệ & Tài sản số',
+    titleEn: 'Currencies & Digital Assets',
+    titleZh: '货币与数字资产',
+    types: ['forex', 'crypto', 'defi'],
+  },
+  {
+    id: 'commodity',
+    titleVi: 'Hàng hóa & Vĩ mô',
+    titleEn: 'Commodities & Macro',
+    titleZh: '大宗商品与宏观',
+    types: ['macro'],
+  },
+];
+
+export function getMarketMenuGroups(): Array<MarketMenuGroup & { items: MarketMenuItem[] }> {
+  return MARKET_MENU_GROUPS.map((g) => ({
+    ...g,
+    items: g.types
+      .map((type) => MARKET_MENU_ITEMS.find((m) => m.type === type))
+      .filter((m): m is MarketMenuItem => Boolean(m)),
+  }));
+}
+
 export interface CryptoTicker {
   symbol: string;
   price: number;

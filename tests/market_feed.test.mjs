@@ -5,6 +5,7 @@ import test from 'node:test';
 import {
   FALLBACK_MARKET_BUNDLE,
   MARKET_MENU_ITEMS,
+  MARKET_MENU_GROUPS,
   computeLivePaperPrices,
   localizeGoldProductName,
 } from '../src/features/market/marketFeedService.ts';
@@ -14,10 +15,10 @@ import {
 } from '../src/features/market/loanDecisionEngine.ts';
 import { REFERENCE_MARKET_PRICES, updateLiveMarketPrices } from '../src/features/game/vneGameService.ts';
 
-test('MARKET_MENU_ITEMS defines 8 distinct market data pages with SEO paths', () => {
-  assert.equal(MARKET_MENU_ITEMS.length, 8);
+test('MARKET_MENU_ITEMS defines distinct market data pages with SEO paths', () => {
+  assert.ok(MARKET_MENU_ITEMS.length >= 8);
   const paths = new Set(MARKET_MENU_ITEMS.map((m) => m.path));
-  assert.equal(paths.size, 8);
+  assert.equal(paths.size, MARKET_MENU_ITEMS.length);
   assert.ok(paths.has('/thi-truong/'));
   assert.ok(paths.has('/gia-vang/'));
   assert.ok(paths.has('/gia-crypto/'));
@@ -116,4 +117,11 @@ test('Market overview covers all 7 child market subpages with links, pure EN str
   for (const m of MARKET_MENU_ITEMS) {
     assert.ok(ssrSrc.includes(`'${m.path}'`), `Missing SSR route '${m.path}' in api/ssr_render.php`);
   }
+});
+
+test('Market menu columns cover every page except overview exactly once, in VI/EN/ZH', () => {
+  const grouped = MARKET_MENU_GROUPS.flatMap((g) => g.types);
+  const pages = MARKET_MENU_ITEMS.map((m) => m.type).filter((t) => t !== 'overview');
+  assert.deepEqual([...grouped].sort(), [...pages].sort());
+  for (const g of MARKET_MENU_GROUPS) assert.ok(g.titleVi && g.titleEn && g.titleZh);
 });
