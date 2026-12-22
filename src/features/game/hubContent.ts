@@ -1,5 +1,5 @@
 /**
- * Nội dung tĩnh của Trung tâm Learn & Earn (/learn-and-earn/): 7 mục, 13 phòng thí nghiệm, 7 lộ trình, bảng kiếm điểm, FAQ.
+ * Nội dung tĩnh của Trung tâm Learn & Earn (/learn-and-earn/): 7 mục, 14 phòng thí nghiệm, 7 lộ trình, bảng kiếm điểm, FAQ.
  * api/ssr_render.php và api/sitemap.php liệt kê cùng slug (tests/learn_earn_hub.test.mjs kiểm).
  */
 export interface Tri {
@@ -38,9 +38,9 @@ export const HUB_SECTIONS: HubSectionMeta[] = [
     tab: { vi: 'Lộ trình', en: 'Paths', zh: '路线' },
     title: { vi: 'Lộ trình học theo mục tiêu', en: 'Learning paths by goal', zh: '按目标选择学习路线' },
     summary: {
-      vi: 'Bảy lộ trình ghép từ 100 bài thực hành của 13 phòng thí nghiệm: tài chính cá nhân, khởi nghiệp và gọi vốn, đầu tư hiểu rủi ro, blockchain đến DeFi, marketing dựa trên dữ liệu, AI ứng dụng, quản trị DAO. Tiến độ tự cập nhật.',
-      en: 'Seven paths built from the 100 hands-on lessons of 13 labs: personal finance, startups and fundraising, risk-aware investing, blockchain to DeFi, data-driven marketing, applied AI and DAO governance. Progress updates by itself.',
-      zh: '由 13 个实验室的 100 节实践课组成的七条路线：个人理财、创业与融资、理解风险的投资、从区块链到 DeFi、数据驱动营销、应用 AI、DAO 治理。进度自动更新。',
+      vi: 'Bảy lộ trình ghép từ 108 bài thực hành của 14 phòng thí nghiệm: tài chính cá nhân, khởi nghiệp và gọi vốn, đầu tư hiểu rủi ro, blockchain đến DeFi, marketing dựa trên dữ liệu, AI ứng dụng, quản trị DAO. Tiến độ tự cập nhật.',
+      en: 'Seven paths built from the 108 hands-on lessons of 14 labs: personal finance, startups and fundraising, risk-aware investing, blockchain to DeFi, data-driven marketing, applied AI and DAO governance. Progress updates by itself.',
+      zh: '由 14 个实验室的 108 节实践课组成的七条路线：个人理财、创业与融资、理解风险的投资、从区块链到 DeFi、数据驱动营销、应用 AI、DAO 治理。进度自动更新。',
     },
   },
   {
@@ -93,7 +93,7 @@ export const sectionBySlug = (slug?: string): HubSectionMeta | undefined => HUB_
 
 /* ─────────────── Phòng thí nghiệm ─────────────── */
 
-export type LabId = 'startup' | 'finance' | 'blockchain' | 'defi' | 'dao' | 'tokenomics' | 'macro' | 'monetary' | 'ai' | 'marketing' | 'seo' | 'ecomops' | 'platform';
+export type LabId = 'startup' | 'finance' | 'blockchain' | 'defi' | 'dao' | 'tokenomics' | 'macro' | 'monetary' | 'ai' | 'marketing' | 'seo' | 'ecomops' | 'safety' | 'platform';
 
 export interface LabMeta {
   id: LabId;
@@ -107,6 +107,7 @@ export interface LabMeta {
 
 export const LABS: LabMeta[] = [
   { id: 'finance', path: '/mo-phong/tai-chinh-ca-nhan/', progressKey: 'vne_personal_finance_progress_v1', lessons: 8, color: '#0E7490', name: { vi: 'Tài chính cá nhân', en: 'Personal Finance Lab', zh: '个人理财实验室' } },
+  { id: 'safety', path: '/mo-phong/an-toan-so/', progressKey: 'vne_safety_lab_progress_v1', lessons: 8, color: '#9F1239', name: { vi: 'An toàn số & Chống lừa đảo', en: 'Digital Safety & Scam Lab', zh: '数字安全与反诈实验室' } },
   { id: 'startup', path: '/mo-phong/khoi-nghiep-goi-von/', progressKey: 'vne_startup_lab_progress_v1', lessons: 8, color: '#115E59', name: { vi: 'Khởi nghiệp & Gọi vốn', en: 'Startup & Fundraising Lab', zh: '创业与融资实验室' } },
   { id: 'blockchain', path: '/mo-phong/blockchain/', progressKey: 'vne_blockchain_progress_v1', lessons: 12, color: '#2563EB', name: { vi: 'Mô phỏng Blockchain', en: 'Blockchain Simulator', zh: '区块链模拟器' } },
   { id: 'defi', path: '/mo-phong/defi-lab/', progressKey: 'vne_defi_lab_progress_v1', lessons: 6, color: '#7C3AED', name: { vi: 'Phòng Thí nghiệm DeFi', en: 'DeFi Lab', zh: 'DeFi 实验室' } },
@@ -145,11 +146,11 @@ export const PATHS: PathMeta[] = [
     color: '#0E7490',
     title: { vi: 'Làm chủ tiền của mình', en: 'Take charge of your money', zh: '掌控自己的钱' },
     goal: {
-      vi: 'Biết lương thực nhận, giữ quỹ dự phòng, bóc lãi thật của trả góp và tính trước khoản vay nhà, lương hưu.',
-      en: 'Know your take-home pay, keep a reserve, uncover the real cost of credit and plan ahead for a home loan and a pension.',
-      zh: '了解到手工资、留足应急基金、看清分期的真实利率，并提前规划房贷与养老金。',
+      vi: 'Biết lương thực nhận, giữ quỹ dự phòng, bóc lãi thật của trả góp, tính trước khoản vay nhà, lương hưu và không mất tiền vì lừa đảo.',
+      en: 'Know your take-home pay, keep a reserve, uncover the real cost of credit, plan ahead for a home loan and a pension, and keep it all safe from scams.',
+      zh: '了解到手工资、留足应急基金、看清分期的真实利率，提前规划房贷与养老金，并防范诈骗。',
     },
-    steps: steps('finance', 'salary', 'emergency', 'inflation', 'credit', 'mortgage', 'rentbuy', 'retire', 'life'),
+    steps: [...steps('finance', 'salary', 'emergency', 'inflation', 'credit', 'mortgage', 'rentbuy', 'retire', 'life'), ...steps('safety', 'ponzi', 'broker', 'talk', 'hour')],
     practice: { to: '/lai-suat-ngan-hang/', label: { vi: 'So lãi tiết kiệm các ngân hàng', en: 'Compare bank deposit rates', zh: '比较各银行存款利率' } },
   },
   {
