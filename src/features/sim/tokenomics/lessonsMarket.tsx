@@ -5,7 +5,7 @@ import { tx } from '../../../core/i18n/i18nService.ts';
 import { TK_QUIZZES } from './tkContent.ts';
 import { HYPE, KEYROCK, SLP, T, type Tri, UNI_BURN } from './tkData.ts';
 import { biggestUnlock, FAUCET_DEFAULT, FAUCET_START_PRICE, FAUCET_WAGE, faucetSink, sellPressure, supplyPath, unlockTable, valueCapture, type FaucetInput, type SellInput } from './tkModels.ts';
-import { Assumption, big, btnGhost, C, CompareTable, Explain, fmtNum, Formula, type LessonProps, LineChart, month, Note, p100, Panel, pc, price, SectionCard, Seg, Slider, Stat, t3, TriQuiz, TryIt, usd, wholeTick } from './tkUi.tsx';
+import { Assumption, big, btnGhost, C, Explain, FactTable, fmtNum, Formula, type LessonProps, LineChart, month, Note, p100, Panel, pc, price, SectionCard, Seg, Slider, Stat, t3, TriQuiz, TryIt, usd, wholeTick } from './tkUi.tsx';
 
 const int = (v: number): string => wholeTick(v, (n) => fmtNum(n, 0));
 
@@ -71,7 +71,7 @@ export const PressureLesson: React.FC<LessonProps> = ({ design: d, done, onPass,
         <TryIt>{t3('Giữ nguyên đợt mở khóa, hạ khối lượng giao dịch mỗi ngày xuống 1 triệu USD. Cách bán nào vẫn giữ giá không rơi quá 10%?', 'Keep the unlock the same and cut daily volume to $1 million. Which way of selling still keeps the fall under 10%?', '保持解锁规模不变，把日成交量降到 100 万美元。哪种卖法仍能让跌幅不超过 10%？')}</TryIt>
       </SectionCard>
       <SectionCard title={t3('Dữ liệu thật nói gì?', 'What does real data say?', '真实数据怎么说？')}>
-        <CompareTable
+        <FactTable
           head={[t3('Keyrock, 12/2024', 'Keyrock, December 2024', 'Keyrock，2024 年 12 月'), t3('Kết quả', 'Finding', '结果')]}
           rows={[
             [t3('Số đợt mở khóa', 'Unlock events', '解锁次数'), t3(`hơn ${fmtNum(KEYROCK.events, 0)}, của ${KEYROCK.tokens} token`, `over ${fmtNum(KEYROCK.events, 0)}, from ${KEYROCK.tokens} tokens`, `超过 ${fmtNum(KEYROCK.events, 0)} 次，来自 ${KEYROCK.tokens} 个代币`)],
@@ -236,7 +236,7 @@ export const FaucetLesson: React.FC<LessonProps> = ({ done, onPass, onSummary })
         <TryIt>{t3('Từ mẫu “Để mặc”, chỉ được đổi một thanh kéo. Thanh nào giúp giá sau 24 tháng cao nhất?', 'From “Do nothing”, change a single slider. Which one leaves the highest price after 24 months?', '从“放任不管”开始，只改一个滑块。哪一个能让 24 个月后的价格最高？')}</TryIt>
       </SectionCard>
       <SectionCard title={t3('Bài học thật: SLP của Axie Infinity', 'The real case: Axie Infinity’s SLP', '真实案例：Axie Infinity 的 SLP')}>
-        <CompareTable
+        <FactTable
           head={[t3('Mốc', 'When', '时间'), t3('Chuyện gì', 'What happened', '事件')]}
           rows={[
             [t3('Tháng 7/2021', 'July 2021', '2021 年 7 月'), t3('SLP đạt đỉnh 0,39 USD', 'SLP peaks at $0.39', 'SLP 达到峰值 0.39 美元')],

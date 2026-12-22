@@ -73,7 +73,7 @@ export const AllocationLesson: React.FC<LessonProps> = ({ design: d, setDesign, 
         </div>
         <CompareTable
           head={[t3('Vòng', 'Round', '轮次'), t3('Giá mua', 'Price paid', '买入价'), t3('Gọi được', 'Raised', '募资额'), t3('FDV lúc mua', 'FDV at purchase', '买入时 FDV'), t3('Lúc lên sàn', 'At listing', '上市时'), t3(`Sau khi rơi ${fall}%`, `After −${fall}%`, `下跌 ${fall}% 后`), t3('Hòa vốn khi giá rơi', 'Breaks even at', '保本跌幅')]}
-          rows={rows.map((r) => [tx(ROUND_NAMES[r.id]), price(r.price), usd(r.raised), usd(r.fdv), times(r.multiple), <span key={r.id} className={now >= r.price ? 'text-emerald-700 dark:text-emerald-400 font-bold' : 'text-red-700 dark:text-red-400 font-bold'}>{times(now / r.price, 2)}</span>, `−${fmtNum(r.breakEvenDrop * 100, 0)}%`])}
+          rows={rows.map((r) => [tx(ROUND_NAMES[r.id]), price(r.price), usd(r.raised), usd(r.fdv), times(r.multiple), <span key={r.id} className={now >= r.price ? 'text-emerald-700 dark:text-emerald-400 font-bold' : 'text-red-700 dark:text-red-400 font-bold'}>{times(now / r.price, 2)}</span>, r.breakEvenDrop > 0 ? `−${fmtNum(r.breakEvenDrop * 100, 0)}%` : '0%'])}
         />
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
           <Stat label={t3('Tổng vốn gọi được', 'Total raised', '总募资额')} value={usd(raised)} />
@@ -152,7 +152,7 @@ export const VestingLesson: React.FC<LessonProps> = ({ design: d, setDesign, don
             ariaLabel={t3('Vùng chồng: token lưu hành của từng nhóm theo tháng', 'Stacked area: circulating tokens by group and month', '堆叠面积图：各群体每月流通代币')}
             tip={(i) => `${t3(`Tháng ${i}`, `Month ${i}`, `第 ${i} 个月`)}: ${big(rows[i].circ, 2)} · ${GROUP_IDS.filter((k) => rows[i].by[k] > 0).map((k) => `${groupName(k)} ${big(rows[i].by[k])}`).join(' · ')}`}
           />
-          <GroupLegend />
+          <GroupLegend only={(k) => rows[rows.length - 1].by[k] > 0} />
         </Panel>
         <Panel title={t3('Token mới mỗi tháng, so với lượng đang lưu hành', 'New tokens each month, as a share of circulating supply', '每月新增代币占流通量比例')}>
           <Bars

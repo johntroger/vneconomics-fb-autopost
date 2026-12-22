@@ -180,7 +180,7 @@ const Faq: React.FC = () => {
             {tx(f.q)}
             <ChevronDown className={`w-4 h-4 shrink-0 transition-transform ${open === i ? 'rotate-180' : ''}`} />
           </button>
-          {open === i && <p className="px-4 pb-3 text-sm text-ink-700 dark:text-ink-300 leading-relaxed">{tx(f.a)}</p>}
+          {open === i && <p className="px-4 pb-3 text-sm text-ink-700 dark:text-ink-400 leading-relaxed">{tx(f.a)}</p>}
         </div>
       ))}
     </section>

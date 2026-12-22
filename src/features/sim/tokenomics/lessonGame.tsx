@@ -120,8 +120,8 @@ export const GameLesson: React.FC<LessonProps> = ({ design, done, onPass, onSumm
                 <p className="font-bold">
                   {q(st.q + 1)}: {tx(EVENTS[event].title)}
                 </p>
-                <p className="text-ink-700 dark:text-ink-300">{tx(EVENTS[event].body)}</p>
-                <p className="text-ink-700 dark:text-ink-300">
+                <p className="text-ink-700 dark:text-ink-400">{tx(EVENTS[event].body)}</p>
+                <p className="text-ink-700 dark:text-ink-400">
                   {t3(`Mở khóa quý này: ${fmtNum(coming, 0)} triệu token, bằng ${p100(coming / st.circ, 0)} lượng lưu hành.`, `Unlocking this quarter: ${fmtNum(coming, 0)} million tokens, ${p100(coming / st.circ, 0)} of circulating supply.`, `本季度解锁：${fmtNum(coming, 0)} 百万枚，占流通量 ${p100(coming / st.circ, 0)}。`)}{' '}
                   {next && t3(`Quý sau theo lịch: ${fmtNum(next.inside + next.outside, 0)} triệu.`, `Scheduled next quarter: ${fmtNum(next.inside + next.outside, 0)} million.`, `下季度计划：${fmtNum(next.inside + next.outside, 0)} 百万枚。`)}
                 </p>

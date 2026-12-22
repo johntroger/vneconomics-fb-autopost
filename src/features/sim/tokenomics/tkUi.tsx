@@ -6,10 +6,32 @@ import { niceRange } from '../monetary/mpUi.tsx';
 import { T, type Tri } from './tkData.ts';
 import { clamp, DEFAULT_DESIGN, GROUP_IDS, type Design, type GroupId } from './tkModels.ts';
 
-export { btnGhost, btnPrimary, C, Explain, fmtNum, Formula, Note, Panel, pc, SectionCard, Seg, Slider, Stat, t3, TriQuiz, TryIt } from '../finance/pfUi.tsx';
+export { btnGhost, btnPrimary, C, Explain, fmtNum, Note, Panel, pc, SectionCard, Seg, Slider, Stat, t3, TriQuiz, TryIt } from '../finance/pfUi.tsx';
 export { LineChart, wholeTick } from '../monetary/mpUi.tsx';
 export { CompareTable } from '../platform/pfUi.tsx';
 export { CsvButton } from '../startup/suUi.tsx';
+
+/** Công thức xuống dòng trên màn hình hẹp thay vì bị cắt. */
+export const Formula: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <code className="block rounded-lg bg-ink-950 text-sky-200 font-mono text-[11px] sm:text-xs px-3 py-2 whitespace-pre-wrap break-words">{children}</code>
+);
+
+/** Bảng hai cột toàn chữ: cột phải được xuống dòng. */
+export const FactTable: React.FC<{ head: [string, string]; rows: [string, string][] }> = ({ head, rows }) => (
+  <table className="w-full text-xs">
+    <thead className="text-left text-ink-500">
+      <tr>{head.map((h) => <th key={h} className="py-1.5 pr-3 font-semibold">{h}</th>)}</tr>
+    </thead>
+    <tbody className="divide-y divide-paper-200 dark:divide-ink-800">
+      {rows.map((r) => (
+        <tr key={r[0]} className="align-top">
+          <td className="py-1.5 pr-3 w-2/5 sm:w-1/3 text-ink-600 dark:text-ink-400">{r[0]}</td>
+          <td className="py-1.5">{r[1]}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+);
 
 export interface LessonProps {
   design: Design;
@@ -127,7 +149,7 @@ export const Legend: React.FC<{ items: { label: string; color: string }[] }> = (
     ))}
   </ul>
 );
-export const GroupLegend: React.FC = () => <Legend items={GROUP_IDS.map((g) => ({ label: groupName(g), color: GROUP[g].color }))} />;
+export const GroupLegend: React.FC<{ only?: (g: GroupId) => boolean }> = ({ only = () => true }) => <Legend items={GROUP_IDS.filter(only).map((g) => ({ label: groupName(g), color: GROUP[g].color }))} />;
 
 /* ─────────────── Biểu đồ vùng chồng, biểu đồ cột ─────────────── */
 
@@ -172,7 +194,7 @@ const Plot: React.FC<PlotProps> = ({ n, max, height = 230, yFmt, xFmt = mTick, t
   const at = hover ?? null;
   return (
     <div ref={ref} className="min-w-0">
-      <p className="text-xs font-semibold tabular-nums min-h-[2.2em] leading-snug text-ink-700 dark:text-ink-300" aria-live="polite">
+      <p className="text-xs font-semibold tabular-nums min-h-[2.2em] leading-snug text-ink-700 dark:text-ink-400" aria-live="polite">
         {at === null ? t3('Trỏ hoặc chạm vào biểu đồ để xem từng mốc.', 'Point at or tap the chart to read each step.', '指向或点按图表查看各时点。') : tip(at)}
       </p>
       <svg
