@@ -4,6 +4,7 @@
 
   # Chặn truy cập trực tiếp vào thư mục data nội bộ
   RewriteRule ^data(/|$) - [F,L]
+  RewriteRule ^api/cache(/|$) - [F,L]
 
   # ========================================================================
   # 1. SECURITY HEADERS & CONTENT-SECURITY-POLICY (OWASP + BYOK + EMBEDS)

@@ -57,17 +57,18 @@
  */
 
 require_once __DIR__ . '/core/bootstrap.php';
-vneBootstrapApi();
-vneEnforceRateLimit('market_feed', 150, 60);
-header('Cache-Control: public, max-age=60, stale-while-revalidate=120');
-
 $feed = strtolower(trim((string)($_GET['feed'] ?? 'all')));
 $allowedFeeds = ['all', 'crypto', 'crypto_markets', 'crypto_history', 'forex', 'fx_banks', 'fx_history', 'stock_board', 'stock_history', 'stock_quote', 'gold', 'gold_history', 'macro', 'defi', 'rates', 'rates_sbv', 'rates_history', 'commodities', 'commodity_history', 'commodity_quotes', 'commodity_candles', 'forex_quotes', 'forex_candles', 'carbon_quotes', 'carbon_candles', 'fuel_vn', 'macro_vn', 'source_check', 'defi_overview', 'defi_chain_history', 'defi_activity', 'defi_stablecoins', 'defi_yields', 'onchain_network', 'btc_live', 'predictions_live', 'governance_live', 'ai_lab', 'funds_open', 'fund_history', 'fund_detail', 'etf_board', 'bond_curve', 'bond_market', 'funds_source_check', 'agri_prices', 'agri_history', 'marketing_lab', 'macro_lab'];
-if (!in_array($feed, $allowedFeeds, true)) {
-    vneJsonError('Invalid feed parameter.', 400);
-}
-if ($feed === 'source_check' || $feed === 'funds_source_check') {
-    vneEnforceRateLimit('market_source_check', 10, 60);
+
+if (!defined('VNE_FEED_WARM')) {
+    vneBootstrapApi();
+    vneEnforceRateLimit('market_feed', 150, 60);
+    if (!in_array($feed, $allowedFeeds, true)) {
+        vneJsonError('Invalid feed parameter.', 400);
+    }
+    if ($feed === 'source_check' || $feed === 'funds_source_check') {
+        vneEnforceRateLimit('market_source_check', 10, 60);
+    }
 }
 
 // Lazy-load đúng các module core cần thiết cho từng feed thay vì nạp toàn bộ 11 tệp mỗi request
@@ -132,7 +133,21 @@ function vneLoadMarketFeedModules(string $feed): void {
         require_once __DIR__ . '/core/macro_lab.php';
     }
 }
-vneLoadMarketFeedModules($feed);
+/** Feed không có tham số: [làm mới sau, tuổi tối đa được trả] (giây). Khách luôn nhận bản dựng sẵn, api/warm_cache.php làm mới theo lịch. */
+const VNE_FEED_SWR = [
+    // Báo giá trực tiếp: bản cũ không quá 7 phút
+    'all' => [30, 420], 'crypto' => [30, 420], 'stock_board' => [15, 420], 'btc_live' => [30, 420],
+    'commodity_quotes' => [30, 420], 'forex_quotes' => [30, 420], 'carbon_quotes' => [30, 420],
+    // Cập nhật vài phút một lần
+    'crypto_markets' => [60, 1800], 'forex' => [60, 1800], 'fx_banks' => [60, 1800], 'gold' => [60, 1800],
+    'onchain_network' => [60, 1800], 'predictions_live' => [60, 1800], 'etf_board' => [30, 1800],
+    'governance_live' => [120, 1800], 'commodities' => [60, 1800],
+    // Cập nhật theo giờ hoặc theo ngày
+    'agri_prices' => [300, 21600], 'fuel_vn' => [300, 21600], 'rates' => [300, 21600], 'rates_sbv' => [300, 21600],
+    'defi' => [300, 21600], 'defi_overview' => [300, 21600], 'defi_activity' => [300, 21600], 'defi_stablecoins' => [300, 21600],
+    'defi_yields' => [300, 21600], 'funds_open' => [300, 21600], 'bond_curve' => [300, 21600], 'bond_market' => [300, 21600],
+    'macro' => [600, 86400], 'macro_vn' => [600, 86400], 'macro_lab' => [600, 86400], 'ai_lab' => [600, 86400], 'marketing_lab' => [600, 86400],
+];
 
 function vneFetchHttp(string $url, int $timeout = 8): ?string {
     if (function_exists('curl_init')) {
@@ -411,186 +426,202 @@ function vneGetMacroFeed(): array {
 }
 
 
-if ($feed === 'crypto') {
-    vneJsonSuccess(vneGetCryptoFeed());
-}
-if ($feed === 'crypto_markets') {
-    vneJsonSuccess(vneGetCryptoMarkets(true));
-}
-if ($feed === 'crypto_history') {
-    vneJsonSuccess(vneGetCryptoHistory(
-        (string)($_GET['symbol'] ?? 'BTC'),
-        (string)($_GET['range'] ?? '7d'),
-        (string)($_GET['id'] ?? '')
-    ));
-}
-if ($feed === 'forex') {
-    vneJsonSuccess(vneGetForexFeed());
-}
-if ($feed === 'fx_banks') {
-    vneJsonSuccess(vneGetFxBanks(true));
-}
-if ($feed === 'fx_history') {
-    vneJsonSuccess(vneGetFxHistory((string)($_GET['code'] ?? 'USD'), (int)($_GET['days'] ?? 30)));
-}
-if ($feed === 'stock_board') {
-    vneJsonSuccess(vneGetStockBoard(true));
-}
-if ($feed === 'stock_quote') {
-    header('Cache-Control: public, max-age=3, stale-while-revalidate=10');
-    vneJsonSuccess(vneGetStockQuotes((string)($_GET['symbols'] ?? '')));
-}
-if ($feed === 'stock_history') {
-    vneJsonSuccess(vneGetStockHistory((string)($_GET['symbol'] ?? 'VNINDEX'), strtolower((string)($_GET['range'] ?? '3m'))));
-}
-if ($feed === 'gold') {
-    $c = vneGetCryptoFeed();
-    $f = vneGetForexFeed();
-    vneJsonSuccess(vneGetGoldFeed($c, $f));
-}
-if ($feed === 'gold_history') {
-    $f = vneGetForexFeed();
-    $days = (int)($_GET['days'] ?? 30);
-    vneJsonSuccess(vneGetGoldHistory($days, (float)($f['usdVnd'] ?? 25450.0)));
-}
-if ($feed === 'defi') {
-    vneJsonSuccess(vneGetDefiFeed());
-}
-if ($feed === 'defi_overview') {
-    vneJsonSuccess(vneGetDefiOverview(true));
-}
-if ($feed === 'defi_chain_history') {
-    vneJsonSuccess(vneGetDefiChainHistory((string)($_GET['chain'] ?? 'Ethereum')));
-}
-if ($feed === 'defi_activity') {
-    vneJsonSuccess(vneGetDefiActivity(true));
-}
-if ($feed === 'defi_stablecoins') {
-    vneJsonSuccess(vneGetDefiStablecoins(true));
-}
-if ($feed === 'defi_yields') {
-    vneJsonSuccess(vneGetDefiYields(true));
-}
-if ($feed === 'onchain_network') {
-    vneJsonSuccess(vneGetOnchainNetwork(true));
-}
-if ($feed === 'btc_live') {
-    header('Cache-Control: public, max-age=30, stale-while-revalidate=60');
-    vneJsonSuccess(vneGetBitcoinLive(true));
-}
-if ($feed === 'governance_live') {
-    header('Cache-Control: public, max-age=120, stale-while-revalidate=300');
-    vneJsonSuccess(vneGetGovernanceLive(true));
-}
-if ($feed === 'ai_lab') {
-    header('Cache-Control: public, max-age=3600, stale-while-revalidate=7200');
-    vneJsonSuccess(vneGetAiLab(true));
-}
-if ($feed === 'marketing_lab') {
-    header('Cache-Control: public, max-age=21600, stale-while-revalidate=86400');
-    vneJsonSuccess(vneGetMarketingLab(true));
-}
-if ($feed === 'macro_lab') {
-    header('Cache-Control: public, max-age=3600, stale-while-revalidate=7200');
-    vneJsonSuccess(vneGetMacroLab(true));
-}
-if ($feed === 'macro') {
-    vneJsonSuccess(vneGetMacroFeed());
-}
-if ($feed === 'commodities') {
-    vneJsonSuccess(vneGetCommodities(true));
-}
-if ($feed === 'commodity_quotes') {
-    vneJsonSuccess(vneGetCommodityQuotes(true));
-}
-if ($feed === 'commodity_candles') {
-    vneJsonSuccess(vneGetCommodityCandles((string)($_GET['symbol'] ?? 'GC=F'), strtolower((string)($_GET['range'] ?? '1d'))));
-}
-if ($feed === 'forex_quotes') {
-    vneJsonSuccess(vneGetForexQuotes(true));
-}
-if ($feed === 'forex_candles') {
-    vneJsonSuccess(vneGetForexCandles((string)($_GET['symbol'] ?? 'FX:EURUSD'), strtolower((string)($_GET['range'] ?? '1d'))));
-}
-if ($feed === 'carbon_quotes') {
-    vneJsonSuccess(vneGetCarbonQuotes(true));
-}
-if ($feed === 'carbon_candles') {
-    vneJsonSuccess(vneGetCarbonCandles((string)($_GET['symbol'] ?? 'EUA'), strtolower((string)($_GET['range'] ?? '1y'))));
-}
-if ($feed === 'commodity_history') {
-    vneJsonSuccess(vneGetCommodityHistory((string)($_GET['symbol'] ?? 'BZ=F'), strtolower((string)($_GET['range'] ?? '1y'))));
-}
-if ($feed === 'source_check') {
-    vneJsonSuccess(vneMacroSourceCheck());
-}
-if ($feed === 'fuel_vn') {
-    vneJsonSuccess(vneGetFuelPrices(true));
-}
-if ($feed === 'agri_prices') {
-    vneJsonSuccess(vneGetAgriPrices(true));
-}
-if ($feed === 'agri_history') {
-    $series = strtolower((string)($_GET['series'] ?? ''));
-    $hist = preg_match('/^[a-z0-9-]{4,90}$/', $series) ? vneGetAgriHistory($series, (string)($_GET['range'] ?? '1y')) : null;
-    if ($hist === null) vneJsonError('Invalid series or range.', 400);
-    vneJsonSuccess($hist);
+/** Dựng dữ liệu một feed. null = tham số không hợp lệ. */
+function vneBuildMarketFeed(string $feed, array $q): ?array {
+    vneLoadMarketFeedModules($feed);
+    if ($feed === 'crypto') {
+        return vneGetCryptoFeed();
+    }
+    if ($feed === 'crypto_markets') {
+        return vneGetCryptoMarkets(true);
+    }
+    if ($feed === 'crypto_history') {
+        return vneGetCryptoHistory(
+            (string)($q['symbol'] ?? 'BTC'),
+            (string)($q['range'] ?? '7d'),
+            (string)($q['id'] ?? '')
+        );
+    }
+    if ($feed === 'forex') {
+        return vneGetForexFeed();
+    }
+    if ($feed === 'fx_banks') {
+        return vneGetFxBanks(true);
+    }
+    if ($feed === 'fx_history') {
+        return vneGetFxHistory((string)($q['code'] ?? 'USD'), (int)($q['days'] ?? 30));
+    }
+    if ($feed === 'stock_board') {
+        return vneGetStockBoard(true);
+    }
+    if ($feed === 'stock_quote') {
+        return vneGetStockQuotes((string)($q['symbols'] ?? ''));
+    }
+    if ($feed === 'stock_history') {
+        return vneGetStockHistory((string)($q['symbol'] ?? 'VNINDEX'), strtolower((string)($q['range'] ?? '3m')));
+    }
+    if ($feed === 'gold') {
+        $c = vneGetCryptoFeed();
+        $f = vneGetForexFeed();
+        return vneGetGoldFeed($c, $f);
+    }
+    if ($feed === 'gold_history') {
+        $f = vneGetForexFeed();
+        $days = (int)($q['days'] ?? 30);
+        return vneGetGoldHistory($days, (float)($f['usdVnd'] ?? 25450.0));
+    }
+    if ($feed === 'defi') {
+        return vneGetDefiFeed();
+    }
+    if ($feed === 'defi_overview') {
+        return vneGetDefiOverview(true);
+    }
+    if ($feed === 'defi_chain_history') {
+        return vneGetDefiChainHistory((string)($q['chain'] ?? 'Ethereum'));
+    }
+    if ($feed === 'defi_activity') {
+        return vneGetDefiActivity(true);
+    }
+    if ($feed === 'defi_stablecoins') {
+        return vneGetDefiStablecoins(true);
+    }
+    if ($feed === 'defi_yields') {
+        return vneGetDefiYields(true);
+    }
+    if ($feed === 'onchain_network') {
+        return vneGetOnchainNetwork(true);
+    }
+    if ($feed === 'btc_live') {
+        return vneGetBitcoinLive(true);
+    }
+    if ($feed === 'governance_live') {
+        return vneGetGovernanceLive(true);
+    }
+    if ($feed === 'ai_lab') {
+        return vneGetAiLab(true);
+    }
+    if ($feed === 'marketing_lab') {
+        return vneGetMarketingLab(true);
+    }
+    if ($feed === 'macro_lab') {
+        return vneGetMacroLab(true);
+    }
+    if ($feed === 'macro') {
+        return vneGetMacroFeed();
+    }
+    if ($feed === 'commodities') {
+        return vneGetCommodities(true);
+    }
+    if ($feed === 'commodity_quotes') {
+        return vneGetCommodityQuotes(true);
+    }
+    if ($feed === 'commodity_candles') {
+        return vneGetCommodityCandles((string)($q['symbol'] ?? 'GC=F'), strtolower((string)($q['range'] ?? '1d')));
+    }
+    if ($feed === 'forex_quotes') {
+        return vneGetForexQuotes(true);
+    }
+    if ($feed === 'forex_candles') {
+        return vneGetForexCandles((string)($q['symbol'] ?? 'FX:EURUSD'), strtolower((string)($q['range'] ?? '1d')));
+    }
+    if ($feed === 'carbon_quotes') {
+        return vneGetCarbonQuotes(true);
+    }
+    if ($feed === 'carbon_candles') {
+        return vneGetCarbonCandles((string)($q['symbol'] ?? 'EUA'), strtolower((string)($q['range'] ?? '1y')));
+    }
+    if ($feed === 'commodity_history') {
+        return vneGetCommodityHistory((string)($q['symbol'] ?? 'BZ=F'), strtolower((string)($q['range'] ?? '1y')));
+    }
+    if ($feed === 'source_check') {
+        return vneMacroSourceCheck();
+    }
+    if ($feed === 'fuel_vn') {
+        return vneGetFuelPrices(true);
+    }
+    if ($feed === 'agri_prices') {
+        return vneGetAgriPrices(true);
+    }
+    if ($feed === 'agri_history') {
+        $series = strtolower((string)($q['series'] ?? ''));
+        $hist = preg_match('/^[a-z0-9-]{4,90}$/', $series) ? vneGetAgriHistory($series, (string)($q['range'] ?? '1y')) : null;
+        return $hist;
+    }
+
+    if ($feed === 'macro_vn') {
+        return vneGetMacroVn(true);
+    }
+    if ($feed === 'predictions_live') {
+        return vneGetPredictionsLive(true);
+    }
+    if ($feed === 'funds_open') {
+        return vneGetOpenFunds(true);
+    }
+    if ($feed === 'fund_history') {
+        return vneGetFundHistory((int)($q['id'] ?? 0));
+    }
+    if ($feed === 'fund_detail') {
+        return vneGetFundDetail((int)($q['id'] ?? 0));
+    }
+    if ($feed === 'etf_board') {
+        return vneGetEtfBoard(true);
+    }
+    if ($feed === 'bond_curve') {
+        return vneGetBondCurve(true);
+    }
+    if ($feed === 'bond_market') {
+        return vneGetBondMarket(true);
+    }
+    if ($feed === 'funds_source_check') {
+        return vneFbSourceCheck();
+    }
+    if ($feed === 'rates') {
+        return vneGetBankRatesFeed(true);
+    }
+    if ($feed === 'rates_sbv') {
+        return vneGetSbvRates(true);
+    }
+    if ($feed === 'rates_history') {
+        return vneGetRatesHistory((int)($q['days'] ?? 365), (string)($q['bank'] ?? ''));
+    }
+
+    // feed === 'all' (Single-Flight Stale-While-Revalidate prevents external API stampedes)
+    $bundle = vneCacheGetOrBuild('market_all_bundle_v2', 60, static function () {
+        $crypto = vneGetCryptoFeed();
+        $forex = vneGetForexFeed();
+        $gold = vneGetGoldFeed($crypto, $forex);
+        $defi = vneGetDefiFeed();
+        $macro = vneGetMacroFeed();
+        $rates = vneGetBankRatesFeed(true);
+        return [
+            'crypto' => $crypto,
+            'forex' => $forex,
+            'gold' => $gold,
+            'defi' => $defi,
+            'macro' => $macro,
+            'rates' => $rates,
+            'updatedAt' => gmdate('c'),
+        ];
+    }, 'market');
+
+    return $bundle;
 }
 
-if ($feed === 'macro_vn') {
-    vneJsonSuccess(vneGetMacroVn(true));
-}
-if ($feed === 'predictions_live') {
-    vneJsonSuccess(vneGetPredictionsLive(true));
-}
-if ($feed === 'funds_open') {
-    vneJsonSuccess(vneGetOpenFunds(true));
-}
-if ($feed === 'fund_history') {
-    vneJsonSuccess(vneGetFundHistory((int)($_GET['id'] ?? 0)));
-}
-if ($feed === 'fund_detail') {
-    vneJsonSuccess(vneGetFundDetail((int)($_GET['id'] ?? 0)));
-}
-if ($feed === 'etf_board') {
-    vneJsonSuccess(vneGetEtfBoard(true));
-}
-if ($feed === 'bond_curve') {
-    vneJsonSuccess(vneGetBondCurve(true));
-}
-if ($feed === 'bond_market') {
-    vneJsonSuccess(vneGetBondMarket(true));
-}
-if ($feed === 'funds_source_check') {
-    vneJsonSuccess(vneFbSourceCheck());
-}
-if ($feed === 'rates') {
-    vneJsonSuccess(vneGetBankRatesFeed(true));
-}
-if ($feed === 'rates_sbv') {
-    vneJsonSuccess(vneGetSbvRates(true));
-}
-if ($feed === 'rates_history') {
-    vneJsonSuccess(vneGetRatesHistory((int)($_GET['days'] ?? 365), (string)($_GET['bank'] ?? '')));
-}
+if (defined('VNE_FEED_WARM')) return;
 
-// feed === 'all' (Single-Flight Stale-While-Revalidate prevents external API stampedes)
-$bundle = vneCacheGetOrBuild('market_all_bundle_v2', 60, static function () {
-    $crypto = vneGetCryptoFeed();
-    $forex = vneGetForexFeed();
-    $gold = vneGetGoldFeed($crypto, $forex);
-    $defi = vneGetDefiFeed();
-    $macro = vneGetMacroFeed();
-    $rates = vneGetBankRatesFeed(true);
-    return [
-        'crypto' => $crypto,
-        'forex' => $forex,
-        'gold' => $gold,
-        'defi' => $defi,
-        'macro' => $macro,
-        'rates' => $rates,
-        'updatedAt' => gmdate('c'),
-    ];
-}, 'market');
-
-vneJsonSuccess($bundle);
+$feedCacheControl = [
+    'stock_quote' => 'public, max-age=3, stale-while-revalidate=10',
+    'btc_live' => 'public, max-age=30, stale-while-revalidate=60',
+    'governance_live' => 'public, max-age=120, stale-while-revalidate=300',
+    'ai_lab' => 'public, max-age=3600, stale-while-revalidate=7200',
+    'marketing_lab' => 'public, max-age=21600, stale-while-revalidate=86400',
+    'macro_lab' => 'public, max-age=3600, stale-while-revalidate=7200',
+];
+header('Cache-Control: ' . ($feedCacheControl[$feed] ?? 'public, max-age=60, stale-while-revalidate=120'));
+if (isset(VNE_FEED_SWR[$feed])) {
+    [$softTtl, $maxStale] = VNE_FEED_SWR[$feed];
+    vneRespondCached('feed_' . $feed, $softTtl, $maxStale, static fn() => vneBuildMarketFeed($feed, []));
+}
+$payload = vneBuildMarketFeed($feed, $_GET);
+if ($payload === null) vneJsonError('Invalid series or range.', 400);
+vneJsonSuccess($payload);

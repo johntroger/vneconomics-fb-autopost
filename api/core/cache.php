@@ -117,11 +117,82 @@ function vneHistorySet(string $key, array $hist): bool {
     return vneCacheSet($key, $hist, VNE_HISTORY_SUB, VNE_HISTORY_KEEP);
 }
 
+/** Có thể trả lời khách trước rồi làm tiếp không. Tác vụ định kỳ và phần đang chạy nền thì không cần. */
+function vneCanRefreshInBackground(): bool {
+    return empty($GLOBALS['vneInBackground'])
+        && (function_exists('fastcgi_finish_request') || function_exists('litespeed_finish_request'));
+}
+
+/** Đóng kết nối với khách; phần mã phía sau chạy nền. */
+function vneFinishResponse(): void {
+    $GLOBALS['vneInBackground'] = true;
+    ignore_user_abort(true);
+    @set_time_limit(90);
+    if (function_exists('fastcgi_finish_request')) {
+        fastcgi_finish_request();
+    } elseif (function_exists('litespeed_finish_request')) {
+        litespeed_finish_request();
+    }
+}
+
+/** Tên tệp phản hồi đã dựng sẵn; đổi theo mỗi lần triển khai để không trả cấu trúc dữ liệu của mã cũ. */
+function vneResponseCachePath(string $key): string {
+    $build = (int)@filemtime(__DIR__ . '/../../build-info.txt');
+    return vneCachePath("resp_{$key}_" . dechex($build), 'market');
+}
+
+function vneStoreResponse(string $key, $data): ?string {
+    $json = json_encode(['ok' => true, 'data' => $data], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    if ($json === false) return null;
+    $path = vneResponseCachePath($key);
+    $tmp = $path . '.' . getmypid() . '.tmp';
+    if (@file_put_contents($tmp, $json) !== false && !@rename($tmp, $path)) @unlink($tmp);
+    return $json;
+}
+
+/**
+ * Trả phản hồi JSON đã dựng sẵn ngay lập tức nếu chưa quá $maxStale giây, rồi mới làm mới ở phía sau khi quá $softTtl.
+ * Chưa có bản nào đủ mới thì dựng tại chỗ. Header X-VNE-Cache cho biết: hit | stale | miss.
+ */
+function vneRespondCached(string $key, int $softTtl, int $maxStale, callable $builder): void {
+    header('Content-Type: application/json; charset=utf-8');
+    $path = vneResponseCachePath($key);
+    clearstatcache(true, $path);
+    $age = is_file($path) ? time() - (int)@filemtime($path) : PHP_INT_MAX;
+    $body = $age <= $maxStale ? @file_get_contents($path) : false;
+
+    if ($body !== false && $body !== '') {
+        $lock = $age > $softTtl ? @fopen($path . '.lock', 'c') : false;
+        $mine = $lock && flock($lock, LOCK_EX | LOCK_NB);
+        if (!$mine || vneCanRefreshInBackground()) {
+            header('X-VNE-Cache: ' . ($age > $softTtl ? 'stale' : 'hit'));
+            header('X-VNE-Cache-Age: ' . $age);
+            echo $body;
+            if ($mine) {
+                vneFinishResponse();
+                try {
+                    vneStoreResponse($key, $builder());
+                } catch (\Throwable $e) {
+                    error_log('[VNE feed] ' . $key . ': ' . $e->getMessage());
+                }
+            }
+            exit;
+        }
+    }
+
+    header('X-VNE-Cache: miss');
+    $data = $builder();
+    echo vneStoreResponse($key, $data) ?? '{"ok":false}';
+    exit;
+}
+
 /**
  * Single-Flight Stale-While-Revalidate:
  * - Nếu cache còn hạn: trả về ngay.
  * - Nếu hết hạn: chỉ 1 worker giữ lock (LOCK_EX | LOCK_NB) đi rebuild;
  *   các request đồng thời khác nhận ngay dữ liệu stale cũ trong 0.5ms.
+ * - Máy chủ PHP-FPM và bản cũ chưa quá $maxStale giây: chính người giữ lock cũng nhận bản cũ ngay,
+ *   việc lấy bản mới chạy sau khi đã trả lời khách.
  */
 function vneCacheGetOrBuild(string $key, int $ttlSeconds, callable $builder, string $sub = 'data') {
     $fresh = vneCacheGet($key, $ttlSeconds, $sub);
@@ -131,6 +202,7 @@ function vneCacheGetOrBuild(string $key, int $ttlSeconds, callable $builder, str
 
     $path = vneCachePath($key, $sub);
     $stale = null;
+    $age = is_file($path) ? time() - (int)@filemtime($path) : PHP_INT_MAX;
     if (is_file($path)) {
         $raw = @file_get_contents($path);
         if ($raw !== false) {
@@ -142,6 +214,21 @@ function vneCacheGetOrBuild(string $key, int $ttlSeconds, callable $builder, str
     $lockPath = $path . '.lock';
     $lockFp = @fopen($lockPath, 'c');
     if ($lockFp && flock($lockFp, LOCK_EX | LOCK_NB)) {
+        if ($stale !== null && $age <= max(600, 4 * $ttlSeconds) && vneCanRefreshInBackground()) {
+            register_shutdown_function(static function () use ($lockFp, $builder, $key, $sub, $ttlSeconds): void {
+                try {
+                    vneFinishResponse();
+                    $built = $builder();
+                    if ($built !== null) vneCacheSet($key, $built, $sub, $ttlSeconds);
+                } catch (\Throwable $e) {
+                    error_log('[VNE cache] ' . $key . ': ' . $e->getMessage());
+                } finally {
+                    flock($lockFp, LOCK_UN);
+                    fclose($lockFp);
+                }
+            });
+            return $stale;
+        }
         try {
             $built = $builder();
             if ($built !== null) {
