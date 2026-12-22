@@ -12,6 +12,7 @@
     "etl": "node scripts/etl-wordpress.mjs",
     "sync:tech-seo": "node scripts/sync-tech-seo-index.mjs",
     "sync:finance-ssr": "node scripts/sync-finance-ssr.mjs",
+    "sync:tokenomics-ssr": "node scripts/sync-tokenomics-ssr.mjs",
     "sync:ecom-ops-ssr": "node scripts/sync-ecom-ops-ssr.mjs",
     "sync:safety-ssr": "node scripts/sync-safety-ssr.mjs",
     "sync:startup-ssr": "node scripts/sync-startup-ssr.mjs",

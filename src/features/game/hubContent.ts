@@ -1,5 +1,5 @@
 /**
- * Nội dung tĩnh của Trung tâm Learn & Earn (/learn-and-earn/): 7 mục, 13 phòng thí nghiệm, 7 lộ trình, bảng kiếm điểm, FAQ.
+ * Nội dung tĩnh của Trung tâm Learn & Earn (/learn-and-earn/): 7 mục, 14 phòng thí nghiệm, 7 lộ trình, bảng kiếm điểm, FAQ.
  * api/ssr_render.php và api/sitemap.php liệt kê cùng slug (tests/learn_earn_hub.test.mjs kiểm).
  */
 export interface Tri {
@@ -38,9 +38,9 @@ export const HUB_SECTIONS: HubSectionMeta[] = [
     tab: { vi: 'Lộ trình', en: 'Paths', zh: '路线' },
     title: { vi: 'Lộ trình học theo mục tiêu', en: 'Learning paths by goal', zh: '按目标选择学习路线' },
     summary: {
-      vi: 'Bảy lộ trình ghép từ 100 bài thực hành của 13 phòng thí nghiệm: tài chính cá nhân, khởi nghiệp và gọi vốn, đầu tư hiểu rủi ro, blockchain đến DeFi, marketing dựa trên dữ liệu, AI ứng dụng, quản trị DAO. Tiến độ tự cập nhật.',
-      en: 'Seven paths built from the 100 hands-on lessons of 13 labs: personal finance, startups and fundraising, risk-aware investing, blockchain to DeFi, data-driven marketing, applied AI and DAO governance. Progress updates by itself.',
-      zh: '由 13 个实验室的 100 节实践课组成的七条路线：个人理财、创业与融资、理解风险的投资、从区块链到 DeFi、数据驱动营销、应用 AI、DAO 治理。进度自动更新。',
+      vi: 'Bảy lộ trình ghép từ 108 bài thực hành của 14 phòng thí nghiệm: tài chính cá nhân, khởi nghiệp và gọi vốn, đầu tư hiểu rủi ro, blockchain đến DeFi, marketing dựa trên dữ liệu, AI ứng dụng, quản trị DAO. Tiến độ tự cập nhật.',
+      en: 'Seven paths built from the 108 hands-on lessons of 14 labs: personal finance, startups and fundraising, risk-aware investing, blockchain to DeFi, data-driven marketing, applied AI and DAO governance. Progress updates by itself.',
+      zh: '由 14 个实验室的 108 节实践课组成的七条路线：个人理财、创业与融资、理解风险的投资、从区块链到 DeFi、数据驱动营销、应用 AI、DAO 治理。进度自动更新。',
     },
   },
   {
@@ -93,7 +93,7 @@ export const sectionBySlug = (slug?: string): HubSectionMeta | undefined => HUB_
 
 /* ─────────────── Phòng thí nghiệm ─────────────── */
 
-export type LabId = 'startup' | 'finance' | 'blockchain' | 'defi' | 'dao' | 'macro' | 'monetary' | 'ai' | 'marketing' | 'seo' | 'ecomops' | 'safety' | 'platform';
+export type LabId = 'startup' | 'finance' | 'blockchain' | 'defi' | 'dao' | 'tokenomics' | 'macro' | 'monetary' | 'ai' | 'marketing' | 'seo' | 'ecomops' | 'safety' | 'platform';
 
 export interface LabMeta {
   id: LabId;
@@ -112,6 +112,7 @@ export const LABS: LabMeta[] = [
   { id: 'blockchain', path: '/mo-phong/blockchain/', progressKey: 'vne_blockchain_progress_v1', lessons: 12, color: '#2563EB', name: { vi: 'Mô phỏng Blockchain', en: 'Blockchain Simulator', zh: '区块链模拟器' } },
   { id: 'defi', path: '/mo-phong/defi-lab/', progressKey: 'vne_defi_lab_progress_v1', lessons: 6, color: '#7C3AED', name: { vi: 'Phòng Thí nghiệm DeFi', en: 'DeFi Lab', zh: 'DeFi 实验室' } },
   { id: 'dao', path: '/mo-phong/dao-drep/', progressKey: 'vne_dao_lab_progress_v1', lessons: 7, color: '#0369A1', name: { vi: 'DAO & DRep', en: 'DAO & DRep Lab', zh: 'DAO 与 DRep 实验室' } },
+  { id: 'tokenomics', path: '/mo-phong/tokenomics/', progressKey: 'vne_tokenomics_progress_v1', lessons: 8, color: '#854D0E', name: { vi: 'Tokenomics', en: 'Tokenomics Lab', zh: '代币经济学实验室' } },
   { id: 'macro', path: '/mo-phong/san-vi-mo/', progressKey: 'vne_macro_lab_progress_v1', lessons: 7, color: '#047857', name: { vi: 'Danh mục Vĩ mô', en: 'Macro Portfolio Lab', zh: '宏观组合实验室' } },
   { id: 'monetary', path: '/mo-phong/chinh-sach-tien-te/', progressKey: 'vne_monetary_lab_progress_v1', lessons: 7, color: '#1D4ED8', name: { vi: 'Chính sách Tiền tệ', en: 'Monetary Policy Lab', zh: '货币政策实验室' } },
   { id: 'ai', path: '/mo-phong/ai-data-lab/', progressKey: 'vne_ai_data_lab_progress_v2', lessons: 7, color: '#0F766E', name: { vi: 'AI & Dữ liệu', en: 'AI & Data Lab', zh: 'AI 与数据实验室' } },
@@ -181,11 +182,11 @@ export const PATHS: PathMeta[] = [
     color: '#2563EB',
     title: { vi: 'Từ blockchain đến DeFi', en: 'From blockchain to DeFi', zh: '从区块链到 DeFi' },
     goal: {
-      vi: 'Hiểu khối, chữ ký, đồng thuận rồi mới bước vào AMM, cho vay và thanh lý.',
-      en: 'Understand blocks, signatures and consensus first, then AMMs, lending and liquidation.',
-      zh: '先理解区块、签名与共识，再进入 AMM、借贷与清算。',
+      vi: 'Hiểu khối, chữ ký, đồng thuận rồi mới bước vào AMM, cho vay, thanh lý và cách đọc tokenomics.',
+      en: 'Understand blocks, signatures and consensus first, then AMMs, lending, liquidation and how to read tokenomics.',
+      zh: '先理解区块、签名与共识，再进入 AMM、借贷、清算以及如何读懂代币经济学。',
     },
-    steps: [...steps('blockchain', 'hash', 'block', 'chain', 'keys', 'mempool', 'pos'), ...steps('defi', 'amm', 'lp', 'lending', 'crisis')],
+    steps: [...steps('blockchain', 'hash', 'block', 'chain', 'keys', 'mempool', 'pos'), ...steps('defi', 'amm', 'lp', 'lending', 'crisis'), ...steps('tokenomics', 'allocation', 'vesting', 'fdv')],
     practice: { to: '/mo-phong/testnet-swap/', label: { vi: 'Giao dịch thử trên testnet', en: 'Try a testnet transaction', zh: '在测试网上试交易' } },
   },
   {
