@@ -32,7 +32,7 @@ import { useTranslation } from '../../core/i18n/index.ts';
 import { tx } from '../../core/i18n/i18nService.ts';
 import { useSEO } from '../../core/seo/useSEO.ts';
 import { callUserAI } from '../ai/userAIService.ts';
-import { getPointsState, POINTS_UPDATED_EVENT } from '../game/vneGameService.ts';
+import { getPointsState, POINTS_UPDATED_EVENT, recordLearningActivity } from '../game/vneGameService.ts';
 import { CARDANO_GOV_MILESTONES, DAO_BASE as BASE, DAO_DISCLAIMER, DAO_FAQ, DAO_MODULES, moduleBySlug, moduleIndex, type DaoModuleId, type DaoModuleMeta } from './dao/daoContent.ts';
 import { epochAt, epochStartDate } from './dao/daoModels.ts';
 import { CardanoActiveList, fmtAda, fmtDate, LiveBadge, SnapshotList, type ModuleProps } from './dao/daoUi.tsx';
@@ -87,6 +87,7 @@ function useProgress() {
       const next = new Set(s);
       next.add(id);
       save(next);
+      recordLearningActivity('lab');
       return next;
     });
   }, []);

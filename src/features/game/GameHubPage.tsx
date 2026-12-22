@@ -1,408 +1,175 @@
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Coins, Cpu, TrendingUp, Wrench, ArrowUpCircle, CheckCircle2, Award, ShieldCheck } from 'lucide-react';
-import {
-  buySimAsset,
-  claimDailyCheckin,
-  getEconomySimState,
-  getPointEvents,
-  getPointsState,
-  maintainAndHarvestAsset,
-  placePaperTrade,
-  REFERENCE_MARKET_PRICES,
-  SIM_ASSET_CATALOG,
-  updateLiveMarketPrices,
-  upgradeSimAsset,
-  type PaperPosition,
-} from './vneGameService.ts';
-import { computeLivePaperPrices, fetchMarketBundle } from '../market/marketFeedService.ts';
+/**
+ * Trung tâm Learn & Earn.
+ * - /learn-and-earn/          : tổng quan (học tiếp, nhiệm vụ hôm nay, phòng thí nghiệm, cách kiếm điểm, FAQ)
+ * - /learn-and-earn/<mục>/    : nhiệm vụ, lộ trình, vận hành tài sản, danh mục giả lập, đổi thưởng, thành tích
+ */
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { Link, Navigate, useParams } from 'react-router-dom';
+import { AlertCircle, CheckCircle2, Coins, Flame, LogIn, X } from 'lucide-react';
 import { useTranslation } from '../../core/i18n/index.ts';
-import { useSEO } from '../../core/seo/useSEO.ts';
 import { tx } from '../../core/i18n/i18nService.ts';
+import { useSEO } from '../../core/seo/useSEO.ts';
+import { AuthModal } from '../account/AuthModal.tsx';
+import { HUB_BASE, HUB_FAQ, HUB_SECTIONS, PATHS, sectionBySlug, type HubSectionId } from './hubContent.ts';
+import { AchievementsSection } from './hub/AchievementsSection.tsx';
+import { AssetsSection } from './hub/AssetsSection.tsx';
+import { OverviewSection } from './hub/OverviewSection.tsx';
+import { PathsSection } from './hub/PathsSection.tsx';
+import { PortfolioSection } from './hub/PortfolioSection.tsx';
+import { QuestsSection } from './hub/QuestsSection.tsx';
+import { RewardsSection } from './hub/RewardsSection.tsx';
+import { Bar, fmt, useHubState, type SectionProps } from './hub/hubUi.tsx';
+import { claimDailyCheckin, hasRegisteredAccount, TIER_THRESHOLDS } from './vneGameService.ts';
 
-const TIER_TITLES_EN: Record<number, string> = {
-  1: 'Digital Economy Learner',
-  2: 'On-chain Researcher',
-  3: 'Digital Asset Strategist',
-  4: 'VNE Master Architect',
-};
-
-const ASSET_NAMES_EN: Record<string, { name: string; desc: string }> = {
-  validator_node: {
-    name: 'Cardano / EVM Validator Node',
-    desc: 'Operate a Testnet transaction validator node and earn steady VNE Points per cycle.',
-  },
-  ai_gpu_cluster: {
-    name: 'AI Data Analytics GPU Cluster',
-    desc: 'Process economic & market forecast models with higher yield and faster wear.',
-  },
-  digital_store: {
-    name: 'Knowledge & E-Commerce Hub',
-    desc: 'Automate distribution of digital research publications and courses.',
-  },
-  green_bond: {
-    name: 'Green Economy Bond',
-    desc: 'Sustainable simulation asset with minimal efficiency decay.',
-  },
-};
-
-const MARKET_LABELS_EN: Record<PaperPosition['symbol'], string> = {
-  SJC: 'SJC Gold (Tael)',
-  BTC: 'Bitcoin (BTC)',
-  ADA: 'Cardano (ADA)',
-  VNINDEX: 'VN30 Index Fund (Cert)',
+const SECTION_COMPONENTS: Record<HubSectionId, React.FC<SectionProps>> = {
+  quests: QuestsSection,
+  paths: PathsSection,
+  assets: AssetsSection,
+  portfolio: PortfolioSection,
+  rewards: RewardsSection,
+  achievements: AchievementsSection,
 };
 
 export const GameHubPage: React.FC = () => {
-  const { isEn } = useTranslation();
+  useTranslation();
+  const params = useParams();
+  const slug = (params['*'] || '').split('/').filter(Boolean)[0];
+  const section = sectionBySlug(slug);
+  const hub = useHubState();
+  const [notice, setNotice] = useState<{ ok: boolean; msg: string; n: number } | null>(null);
+  const [authOpen, setAuthOpen] = useState(false);
+  const notify = useCallback((ok: boolean, msg: string) => setNotice((p) => ({ ok, msg, n: (p?.n ?? 0) + 1 })), []);
 
-  useSEO({
-    title: tx({ vi: "VNE Mô phỏng, VNE Points & Đúc NFT Testnet (0đ) | VNEconomics", en: "VNE Economy Sim, VNE Points & Testnet NFT Mint ($0) | VNEconomics", zh: "VNE 模拟交易中心、VNE 积分与测试网 NFT 铸造（¥0）| VNEconomics" }),
-    description: tx({ vi: "Tích lũy VNE Points từ đọc bài và học tập, vận hành tài sản số mô phỏng, Paper Trading theo giá thị trường thật và mở khóa tài liệu/NFT Testnet 0đ.", en: "Earn VNE Points from reading and practicing, operate simulated digital assets, Paper Trade at live market prices, and unlock books/Testnet NFTs for $0.", zh: "通过阅读与实践赚取 VNE 积分，操作数字资产模拟盘，按实时市场价格进行模拟交易，零成本（¥0）解锁图书/测试网 NFT。" }),
-    canonicalPath: '/learn-and-earn/',
-  });
+  useEffect(() => {
+    if (!notice) return;
+    const t = window.setTimeout(() => setNotice(null), 6000);
+    return () => window.clearTimeout(t);
+  }, [notice]);
 
-  const [points, setPoints] = useState(() => getPointsState());
-  const [events, setEvents] = useState(() => getPointEvents());
-  const [sim, setSim] = useState(() => getEconomySimState());
-  const [notice, setNotice] = useState<{ ok: boolean; msg: string } | null>(null);
-  const [tradeSymbol, setTradeSymbol] = useState<PaperPosition['symbol']>('BTC');
-  const [tradeAmount, setTradeAmount] = useState('10000000');
-  const [livePricesTick, setLivePricesTick] = useState(0);
+  const hubName = tx({ vi: 'Learn & Earn', en: 'Learn & Earn', zh: '边学边赚 Learn & Earn' });
+  const title = section
+    ? `${tx(section.title)} | ${hubName} VNEconomics`
+    : tx({
+        vi: 'Learn & Earn: học kinh tế số bằng thực hành, tích VNE Points | VNEconomics',
+        en: 'Learn & Earn: learn the digital economy by doing, collect VNE Points | VNEconomics',
+        zh: '边学边赚：动手学习数字经济，积累 VNE 积分 | VNEconomics',
+      });
+  const desc = section
+    ? tx(section.summary)
+    : tx({
+        vi: 'Trung tâm học thực hành miễn phí: 47 bài ở 6 phòng thí nghiệm, 5 lộ trình, nhiệm vụ mỗi ngày, danh mục đầu tư giả lập theo giá thật và VNE Points để mở khóa sách, khóa học, AI Skills.',
+        en: 'A free hands-on learning hub: 47 lessons in 6 labs, 5 paths, daily quests, a paper portfolio at real prices and VNE Points that unlock books, courses and AI Skills.',
+        zh: '免费的动手学习中心：6 个实验室 47 课、5 条路线、每日任务、按真实价格的模拟组合，以及可解锁图书、课程与 AI Skills 的 VNE 积分。',
+      });
+  const jsonLd = useMemo(() => {
+    const url = `https://vneconomics.com${HUB_BASE}${section ? `${section.slug}/` : ''}`;
+    const page = { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, url, isAccessibleForFree: true };
+    if (section) return [page];
+    return [
+      page,
+      { '@context': 'https://schema.org', '@type': 'ItemList', name: tx({ vi: 'Lộ trình học', en: 'Learning paths', zh: '学习路线' }), itemListElement: PATHS.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: tx(p.title), description: tx(p.goal) })) },
+      { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: HUB_FAQ.map((f) => ({ '@type': 'Question', name: tx(f.q), acceptedAnswer: { '@type': 'Answer', text: tx(f.a) } })) },
+    ];
+  }, [section, title, desc]);
+  useSEO({ title, description: desc, canonicalPath: `${HUB_BASE}${section ? `${section.slug}/` : ''}`, jsonLd });
 
-  React.useEffect(() => {
-    let active = true;
-    void fetchMarketBundle().then((bundle) => {
-      if (!active) return;
-      updateLiveMarketPrices(computeLivePaperPrices(bundle));
-      setLivePricesTick((v) => v + 1);
-    });
-    return () => {
-      active = false;
-    };
-  }, []);
+  if (slug && !section) return <Navigate to={HUB_BASE} replace />;
 
-  const refresh = (ok: boolean, msg: string) => {
-    setPoints(getPointsState());
-    setEvents(getPointEvents());
-    setSim(getEconomySimState());
-    setNotice({ ok, msg });
-  };
-
-  const handleCheckin = () => {
-    const res = claimDailyCheckin();
-    refresh(res.ok, res.message);
-  };
-
-  const handleTrade = (e: React.FormEvent) => {
-    e.preventDefault();
-    const res = placePaperTrade(tradeSymbol, Number(tradeAmount));
-    refresh(res.ok, res.message);
-  };
-
-  const portfolioValueVnd = sim.positions.reduce(
-    (sum, p) => sum + p.units * REFERENCE_MARKET_PRICES[p.symbol].priceVnd,
-    sim.simCashVnd,
-  );
-  const tierDisplayTitle = isEn ? TIER_TITLES_EN[points.tierLevel] || points.tierTitle : points.tierTitle;
+  const { points, streak } = hub;
+  const Body = section ? SECTION_COMPONENTS[section.id] : OverviewSection;
+  const nextAt = (TIER_THRESHOLDS as readonly number[])[points.tierLevel];
+  const tierBase = Math.max(points.lifetimeEarned, points.totalPoints);
+  const tabs = [{ slug: '', tab: tx({ vi: 'Tổng quan', en: 'Overview', zh: '概览' }) }, ...HUB_SECTIONS.map((s) => ({ slug: s.slug, tab: tx(s.tab) }))];
 
   return (
-    <div className="w-full px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-      {/* Top Status Banner */}
-      <section className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-        <div className="space-y-2">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300">
-            <ShieldCheck className="w-3.5 h-3.5" />
-            {tx({ vi: "100% Học tập & Testnet Sandbox — Không thu tiền thật", en: "100% Learning & Testnet Sandbox — Zero Real Money", zh: "100% 学习与测试网沙盒 — 零成本（¥0）" })}
-          </span>
-          <h1 className="font-serif text-3xl font-bold text-ink-950 dark:text-paper-50">
-            {tx({ vi: "VNE Mô phỏng & Trung tâm Learn-to-Earn", en: "VNE Economy Sim & Learn-to-Earn Hub", zh: "VNE 模拟交易中心与 Learn-to-Earn 中心" })}
+    <div className="w-full px-4 sm:px-6 lg:px-8 py-6 space-y-5">
+      <header className="rounded-2xl bg-[#0B1F3F] text-white p-5 sm:p-7 grid lg:grid-cols-[1fr_auto] gap-6 items-center">
+        <div className="space-y-2 max-w-2xl">
+          <h1 className={`font-serif font-bold leading-tight ${section ? 'text-2xl sm:text-3xl' : 'text-3xl sm:text-4xl'}`}>
+            {section ? tx(section.title) : tx({ vi: 'Học bằng cách làm, tích điểm để học tiếp', en: 'Learn by doing, earn points to learn more', zh: '在实践中学习，用积分继续学习' })}
           </h1>
-          <p className="text-sm text-ink-600 dark:text-ink-400 max-w-2xl">
-            {isEn ? (
-              <>
-                Earn <strong>VNE Points</strong> via daily check-ins, reading analyses, and running simulated digital assets to unlock research publications, AI Skills, and Testnet NFT Certificates.
-              </>
-            ) : (
-              <>
-                Kiếm <strong>VNE Points</strong> qua điểm danh, đọc bài phân tích và vận hành tài sản số để mở khóa tài liệu chuyên khảo, AI Skills và đúc Chứng chỉ NFT trên Testnet.
-              </>
-            )}
+          <p className="text-sm sm:text-base text-sky-100/90">
+            {section
+              ? tx(section.summary)
+              : tx({
+                  vi: '47 bài thực hành về blockchain, AI, marketing và đầu tư. Mỗi việc học đem lại VNE Points để mở khóa sách, khóa học, AI Skills. Không dùng tiền thật.',
+                  en: '47 hands-on lessons on blockchain, AI, marketing and investing. Studying earns VNE Points that unlock books, courses and AI Skills. No real money involved.',
+                  zh: '47 节关于区块链、AI、营销与投资的实践课。学习可获得 VNE 积分，用于解锁图书、课程与 AI Skills。不涉及真实资金。',
+                })}
           </p>
         </div>
-
-        <div className="flex flex-wrap items-center gap-4">
-          <div className="px-5 py-3 rounded-xl bg-paper-100 dark:bg-ink-950 border border-paper-300 dark:border-ink-800">
-            <div className="text-[11px] uppercase tracking-wider text-ink-500">
-              {tx({ vi: "Số dư hiện tại", en: "Current Balance", zh: "当前余额" })}
-            </div>
-            <div className="text-2xl font-bold tabular-nums text-ink-950 dark:text-paper-50 flex items-center gap-1.5">
-              <Coins className="w-5 h-5 text-amber-500" />
-              {points.totalPoints} VNE
-            </div>
-            <div className="text-xs text-editorial-teal font-semibold mt-0.5">
-              {isEn ? `Tier ${points.tierLevel}: ${tierDisplayTitle}` : `Cấp ${points.tierLevel}: ${points.tierTitle}`}
-            </div>
+        <div className="rounded-xl bg-white/10 p-4 space-y-3 lg:w-80">
+          <div className="flex items-end justify-between gap-3">
+            <p className="text-3xl font-bold tabular-nums inline-flex items-center gap-2">
+              <Coins className="w-6 h-6 text-amber-300" /> {fmt(points.totalPoints)} <span className="text-base font-semibold">VNE</span>
+            </p>
+            <p className="text-sm font-semibold inline-flex items-center gap-1 tabular-nums">
+              <Flame className="w-4 h-4 text-orange-300" /> {streak.current} {tx({ vi: 'ngày liên tiếp', en: 'day streak', zh: '天连胜' })}
+            </p>
           </div>
-
+          <div className="space-y-1.5">
+            <p className="text-xs text-sky-100 flex justify-between gap-2">
+              <span>{tx({ vi: `Cấp ${points.tierLevel}: ${points.tierTitle}`, en: `Tier ${points.tierLevel}: ${points.tierTitle}`, zh: `${points.tierLevel} 级：${points.tierTitle}` })}</span>
+              {nextAt && <span className="tabular-nums">{fmt(tierBase)}/{nextAt}</span>}
+            </p>
+            <Bar className="!bg-white/20" value={nextAt ? tierBase : 1} max={nextAt ?? 1} color="#FCD34D" label={tx({ vi: 'Tiến độ lên cấp', en: 'Tier progress', zh: '升级进度' })} />
+          </div>
           <button
             type="button"
-            onClick={handleCheckin}
-            className="px-5 py-3 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-bold transition-colors shadow-xs"
+            disabled={streak.checkedToday}
+            onClick={() => {
+              const r = claimDailyCheckin();
+              notify(r.ok, r.message);
+            }}
+            className="w-full rounded-xl bg-white text-[#0B1F3F] disabled:bg-white/15 disabled:text-white font-bold text-sm py-2.5 hover:bg-sky-50 transition-colors"
           >
-            {tx({ vi: "Điểm danh nhận +20 VNE", en: "Daily Check-in +20 VNE", zh: "每日签到 +20 VNE" })}
-            <span className="block text-[11px] font-normal opacity-80">
-              {isEn ? `Streak: ${points.dailyStreak} days` : `Chuỗi: ${points.dailyStreak} ngày`}
-            </span>
+            {streak.checkedToday ? tx({ vi: 'Hôm nay đã điểm danh', en: 'Checked in today', zh: '今日已签到' }) : tx({ vi: 'Điểm danh nhận 20 VNE', en: 'Check in for 20 VNE', zh: '签到领取 20 VNE' })}
           </button>
-
-          <Link
-            to="/luyen-tap/"
-            className="px-5 py-3 rounded-xl border border-[#146EBE] text-[#146EBE] dark:text-sky-300 dark:border-sky-500 hover:bg-[#146EBE]/10 text-xs font-bold transition-colors"
-          >
-            {tx({ vi: "Đấu trường Luyện tập", en: "Practice Arena", zh: "实战竞技场" })}
-            <span className="block text-[11px] font-normal opacity-80">Flashcard SM-2 • Quiz • Vault</span>
-          </Link>
         </div>
-      </section>
+      </header>
 
-      {notice && (
-        <div
-          className={`p-3.5 rounded-xl text-xs font-medium flex items-center gap-2 border ${
-            notice.ok
-              ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-900'
-              : 'bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-900'
-          }`}
-        >
-          <CheckCircle2 className="w-4 h-4 shrink-0" />
-          <span>{notice.msg}</span>
+      <nav aria-label={hubName} className="flex gap-1 overflow-x-auto border-b border-paper-300 dark:border-ink-800 -mx-4 px-4 sm:mx-0 sm:px-0">
+        {tabs.map((t) => {
+          const on = t.slug === (section?.slug ?? '');
+          return (
+            <Link
+              key={t.slug}
+              to={`${HUB_BASE}${t.slug ? `${t.slug}/` : ''}`}
+              aria-current={on ? 'page' : undefined}
+              ref={on ? (el) => el?.parentElement?.scrollTo?.({ left: Math.max(0, el.offsetLeft - 80) }) : undefined}
+              className={`shrink-0 px-3 py-2.5 text-sm font-semibold border-b-2 -mb-px ${on ? 'border-[#146EBE] text-[#146EBE] dark:text-sky-300' : 'border-transparent text-ink-700 dark:text-ink-400 hover:text-[#146EBE]'}`}
+            >
+              {t.tab}
+            </Link>
+          );
+        })}
+      </nav>
+
+      {!hasRegisteredAccount() && (
+        <div className="flex flex-wrap items-center gap-3 text-sm rounded-xl border border-paper-300 dark:border-ink-800 bg-white dark:bg-ink-900 px-4 py-3">
+          <span className="flex-1 min-w-[14rem]">
+            {tx({ vi: 'Điểm đang lưu trên trình duyệt này. Đăng nhập miễn phí để giữ điểm và chuỗi học khi đổi máy.', en: 'Your points live in this browser. Sign in for free to keep points and streak across devices.', zh: '积分保存在当前浏览器中。免费登录即可在不同设备间保留积分与连胜。' })}
+          </span>
+          <button type="button" onClick={() => setAuthOpen(true)} className="inline-flex items-center gap-1.5 font-bold text-[#146EBE] dark:text-sky-300 hover:underline">
+            <LogIn className="w-4 h-4" /> {tx({ vi: 'Đăng nhập', en: 'Sign in', zh: '登录' })}
+          </button>
         </div>
       )}
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Left: Digital Assets Sim (Lazy State Evaluation) */}
-        <section className="lg:col-span-7 space-y-5">
-          <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-6 space-y-4">
-            <div className="flex items-center justify-between">
-              <h2 className="font-serif text-xl font-bold flex items-center gap-2">
-                <Cpu className="w-5 h-5 text-editorial-teal" />
-                {isEn ? `Active Digital Assets (${sim.assets.length})` : `Tài sản Số đang vận hành (${sim.assets.length})`}
-              </h2>
-              <span className="text-xs text-ink-500 tabular-nums">
-                {isEn ? `Reputation EXP: ${sim.reputationExp}` : `EXP Uy tín: ${sim.reputationExp}`}
-              </span>
-            </div>
+      <Body hub={hub} notify={notify} />
 
-            <div className="space-y-3">
-              {sim.assets.map((asset) => {
-                const assetDisplayName = isEn ? ASSET_NAMES_EN[asset.kind]?.name || asset.name : asset.name;
-                return (
-                <div
-                  key={asset.id}
-                  className="p-4 rounded-xl border border-paper-300 dark:border-ink-800 bg-paper-100 dark:bg-ink-950/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-                >
-                  <div className="space-y-1">
-                    <div className="font-semibold text-sm text-ink-950 dark:text-paper-50">
-                      {assetDisplayName}{' '}
-                      <span className="text-xs px-2 py-0.5 rounded bg-editorial-teal/10 text-editorial-teal ml-1">
-                        Lv.{asset.level}
-                      </span>
-                    </div>
-                    <div className="text-xs text-ink-600 dark:text-ink-400 tabular-nums">
-                      {isEn
-                        ? `Efficiency: ${asset.efficiency}% • Yield: ${asset.baseYieldPerHour * asset.level} VNE/harvest`
-                        : `Hiệu suất: ${asset.efficiency}% • Sản lượng: ${asset.baseYieldPerHour * asset.level} VNE/lượt`}
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-2 shrink-0">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const r = maintainAndHarvestAsset(asset.id);
-                        refresh(r.ok, r.message);
-                      }}
-                      className="px-3 py-1.5 rounded-lg bg-editorial-teal text-white text-xs font-semibold inline-flex items-center gap-1"
-                    >
-                      <Wrench className="w-3.5 h-3.5" />
-                      {tx({ vi: "Thu hoạch & Bảo trì", en: "Harvest & Maintain", zh: "收获与维护" })}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const r = upgradeSimAsset(asset.id);
-                        refresh(r.ok, r.message);
-                      }}
-                      className="px-3 py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 text-xs font-semibold inline-flex items-center gap-1"
-                    >
-                      <ArrowUpCircle className="w-3.5 h-3.5" />
-                      {isEn ? `Upgrade (${asset.level * 25} VNE)` : `Nâng (${asset.level * 25} VNE)`}
-                    </button>
-                  </div>
-                </div>
-                );
-              })}
-            </div>
-
-            <div className="pt-3 border-t border-paper-200 dark:border-ink-800 space-y-2">
-              <div className="text-xs font-semibold text-ink-700 dark:text-ink-400">
-                {tx({ vi: "Triển khai thêm Tài sản Số:", en: "Deploy Additional Digital Assets:", zh: "部署更多数字资产：" })}
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {(Object.keys(SIM_ASSET_CATALOG) as Array<keyof typeof SIM_ASSET_CATALOG>).map((kind) => {
-                  const spec = SIM_ASSET_CATALOG[kind];
-                  const enSpec = ASSET_NAMES_EN[kind];
-                  return (
-                    <button
-                      key={kind}
-                      type="button"
-                      onClick={() => {
-                        const r = buySimAsset(kind);
-                        refresh(r.ok, r.message);
-                      }}
-                      className="p-3 rounded-xl border border-paper-300 dark:border-ink-800 text-left hover:border-editorial-teal transition-colors"
-                    >
-                      <div className="flex items-center justify-between text-xs font-bold text-ink-950 dark:text-paper-50">
-                        <span>{isEn && enSpec ? enSpec.name : spec.name}</span>
-                        <span className="text-amber-600 tabular-nums">{spec.costPoints} VNE</span>
-                      </div>
-                      <p className="text-[11px] text-ink-500 mt-1">{isEn && enSpec ? enSpec.desc : spec.desc}</p>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+      <div aria-live="polite" className="fixed inset-x-4 bottom-20 lg:bottom-6 z-40 flex justify-center pointer-events-none">
+        {notice && (
+          <div className={`pointer-events-auto flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold text-white shadow-lg ${notice.ok ? 'bg-emerald-700' : 'bg-amber-700'}`}>
+            {notice.ok ? <CheckCircle2 className="w-5 h-5 shrink-0" /> : <AlertCircle className="w-5 h-5 shrink-0" />}
+            {notice.msg}
+            <button type="button" onClick={() => setNotice(null)} aria-label={tx({ vi: 'Đóng', en: 'Close', zh: '关闭' })}>
+              <X className="w-4 h-4" />
+            </button>
           </div>
-
-          {/* Paper Trading */}
-          <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-6 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-serif text-xl font-bold flex items-center gap-2">
-                <TrendingUp className="w-5 h-5 text-editorial-navy dark:text-sky-400" />
-                {tx({ vi: "Đầu tư Mô phỏng (Paper Trading 0đ)", en: "Simulated Investing (Paper Trading $0)", zh: "模拟投资（零成本（¥0））" })}
-              </h2>
-              <span className="text-xs font-mono tabular-nums text-editorial-teal" data-live-tick={livePricesTick}>
-                {isEn
-                  ? `Virtual Portfolio: ${Math.round(portfolioValueVnd).toLocaleString('en-US')} VND (Sim)`
-                  : `Tổng tài sản ảo: ${Math.round(portfolioValueVnd).toLocaleString('vi-VN')} ₫`}
-              </span>
-            </div>
-
-            <form onSubmit={handleTrade} className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              <select
-                value={tradeSymbol}
-                onChange={(e) => setTradeSymbol(e.target.value as PaperPosition['symbol'])}
-                className="px-3 py-2 rounded-lg border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950 text-xs"
-              >
-                {(Object.keys(REFERENCE_MARKET_PRICES) as PaperPosition['symbol'][]).map((sym) => (
-                  <option key={sym} value={sym}>
-                    {isEn ? MARKET_LABELS_EN[sym] : REFERENCE_MARKET_PRICES[sym].label} — {REFERENCE_MARKET_PRICES[sym].priceVnd.toLocaleString(tx({ vi: "vi-VN", en: "en-US", zh: "zh-CN" }))} {tx({ vi: "₫", en: "VND", zh: "越南盾" })}
-                  </option>
-                ))}
-              </select>
-              <input
-                type="number"
-                min={100000}
-                step={1000000}
-                value={tradeAmount}
-                onChange={(e) => setTradeAmount(e.target.value)}
-                className="px-3 py-2 rounded-lg border border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-950 text-xs tabular-nums"
-              />
-              <button
-                type="submit"
-                className="px-4 py-2 rounded-lg bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-semibold transition-colors"
-              >
-                {tx({ vi: "Đặt lệnh (+5 VNE)", en: "Place Order (+5 VNE)", zh: "下单 (+5 VNE)" })}
-              </button>
-            </form>
-
-            <div className="text-xs text-ink-600 dark:text-ink-400 tabular-nums">
-              {tx({ vi: "Tiền mặt ảo khả dụng: ", en: "Available Virtual Cash: ", zh: "可用虚拟现金：" })}
-              <strong>
-                {sim.simCashVnd.toLocaleString(tx({ vi: "vi-VN", en: "en-US", zh: "zh-CN" }))} {tx({ vi: "₫", en: "VND (Sim)", zh: "CNY (模拟)" })}
-              </strong>
-            </div>
-
-            {sim.positions.length > 0 && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {sim.positions.map((pos) => (
-                  <div key={pos.symbol} className="p-3 rounded-lg bg-paper-100 dark:bg-ink-950/60 border border-paper-300 dark:border-ink-800 text-xs tabular-nums">
-                    <div className="font-bold">{isEn ? MARKET_LABELS_EN[pos.symbol] || pos.label : pos.label}</div>
-                    <div className="text-ink-600 dark:text-ink-400">
-                      {isEn
-                        ? `Units: ${pos.units} • Entry Price: ${pos.entryPriceVnd.toLocaleString('en-US')} VND`
-                        : `Số lượng: ${pos.units} • Giá vốn: ${pos.entryPriceVnd.toLocaleString('vi-VN')} ₫`}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        </section>
-
-        {/* Right: NFT Mint Gate + Points Ledger */}
-        <aside className="lg:col-span-5 space-y-5">
-          <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-6 space-y-3">
-            <div className="flex items-center gap-2 font-serif text-lg font-bold">
-              <Award className="w-5 h-5 text-amber-500" />
-              {tx({ vi: "Đúc NFT Hộ chiếu & Chứng chỉ Testnet", en: "Mint Testnet Passport & Certificate NFTs", zh: "铸造测试网护照与 NFT 证书" })}
-            </div>
-            <p className="text-xs text-ink-600 dark:text-ink-400 leading-relaxed">
-              {isEn ? (
-                <>
-                  Once you reach <strong>90 VNE Points</strong> or complete an Academy course, you qualify for a Voucher Nonce to mint your <strong>Digital Economy Passport NFT (VNE-PASSPORT)</strong> and <strong>Course Certificate NFT (VNE-CERT)</strong> on EVM Testnet / Cardano Preprod.
-                </>
-              ) : (
-                <>
-                  Khi đạt từ <strong>90 VNE Points</strong> trở lên hoặc hoàn thành khóa học trong Học viện, bạn đủ điều kiện nhận Voucher Nonce để đúc <strong>NFT Hộ chiếu Kinh tế số (VNE-PASSPORT)</strong> và <strong>NFT Chứng chỉ (VNE-CERT)</strong> trên EVM Testnet / Cardano Preprod (kết nối tại Giai đoạn 4).
-                </>
-              )}
-            </p>
-            <div className="flex flex-wrap gap-2 pt-1">
-              <Link
-                to="/thu-vien-sach/"
-                className="px-3.5 py-2 rounded-lg bg-editorial-teal text-white text-xs font-semibold"
-              >
-                {tx({ vi: "Dùng VNE mở khóa Sách & AI Skills", en: "Redeem VNE for Books & Skills", zh: "使用 VNE 兑换书籍与 Skills" })}
-              </Link>
-              <Link
-                to="/cardano-hub/"
-                className="px-3.5 py-2 rounded-lg border border-paper-300 dark:border-ink-700 text-xs font-semibold"
-              >
-                {tx({ vi: "Kết nối Ví Testnet →", en: "Connect Testnet Wallet →", zh: "连接测试网钱包 →" })}
-              </Link>
-            </div>
-          </div>
-
-          <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-6 space-y-3">
-            <h3 className="font-bold text-sm text-ink-950 dark:text-paper-50">
-              {tx({ vi: "Lịch sử VNE Points gần đây", en: "Recent VNE Points Activity", zh: "近期 VNE 积分动态" })}
-            </h3>
-            {events.length === 0 ? (
-              <p className="text-xs text-ink-500">
-                {tx({ vi: "Chưa có biến động. Hãy thử điểm danh hoặc thu hoạch Node!", en: "No activity yet. Try checking in or harvesting a Node!", zh: "暂无动态。快去签到或收获节点吧！" })}
-              </p>
-            ) : (
-              <ul className="space-y-2 max-h-80 overflow-y-auto pr-1">
-                {events.slice(0, 15).map((ev) => (
-                  <li
-                    key={ev.id}
-                    className="flex items-center justify-between gap-2 text-xs py-1.5 border-b border-paper-200 dark:border-ink-800 last:border-0"
-                  >
-                    <span className="text-ink-700 dark:text-ink-300 line-clamp-1">{ev.reason}</span>
-                    <span
-                      className={`font-mono font-bold tabular-nums shrink-0 ${
-                        ev.delta >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'
-                      }`}
-                    >
-                      {ev.delta >= 0 ? `+${ev.delta}` : ev.delta} VNE
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        </aside>
+        )}
       </div>
+      <AuthModal isOpen={authOpen} onClose={() => setAuthOpen(false)} onSuccess={() => { setAuthOpen(false); hub.refresh(); }} />
     </div>
   );
 };

@@ -37,9 +37,9 @@ export const SIM_MENU_ITEMS: SimMenuEntry[] = [
     titleVi: 'Trung tâm VNE Mô phỏng (Tổng quan)',
     titleEn: 'VNE Economy Sim Hub (Overview)',
     titleZh: 'VNE 经济模拟中心（概览）',
-    descVi: 'Điểm danh, tài sản số mô phỏng & nhật ký VNE Points',
-    descEn: 'Daily check-in, simulated assets & VNE Points ledger',
-    descZh: '每日签到、模拟数字资产与 VNE 积分账本',
+    descVi: 'Lộ trình học, nhiệm vụ ngày, danh mục giả lập & VNE Points',
+    descEn: 'Learning paths, daily quests, paper portfolio & VNE Points',
+    descZh: '学习路线、每日任务、模拟组合与 VNE 积分',
     accentColor: '#146EBE',
   },
   {

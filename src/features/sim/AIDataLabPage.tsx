@@ -35,7 +35,7 @@ import { useTranslation } from '../../core/i18n/index.ts';
 import { tx } from '../../core/i18n/i18nService.ts';
 import { useSEO } from '../../core/seo/useSEO.ts';
 import { callUserAI } from '../ai/userAIService.ts';
-import { getPointsState, POINTS_UPDATED_EVENT } from '../game/vneGameService.ts';
+import { getPointsState, POINTS_UPDATED_EVENT, recordLearningActivity } from '../game/vneGameService.ts';
 import { AI_DISCLAIMER, AI_FAQ, AI_MODULES, moduleBySlug, moduleIndex, type AiModuleId, type AiModuleMeta } from './aidata/aiContent.ts';
 import { costPer1k, SERIES_META } from './aidata/aiData.ts';
 import { fitLogistic, mean, pick, predictLogistic, roc, stratifiedSplit } from './aidata/aiModels.ts';
@@ -90,6 +90,7 @@ function useProgress() {
       const next = new Set(s);
       next.add(id);
       save(next);
+      recordLearningActivity('lab');
       return next;
     });
   }, []);

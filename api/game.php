@@ -6,6 +6,7 @@
  */
 
 require_once __DIR__ . '/core/bootstrap.php';
+require_once __DIR__ . '/core/learn_streak.php';
 
 vneBootstrapApi();
 vneEnforceRateLimit('game', 40, 60);
@@ -27,14 +28,14 @@ $userId = (int)$user['id'];
 
 function ensureServerDailyPointsReset(PDO $pdo, int $userId): array {
     $today = gmdate('Y-m-d');
-    $stmt = $pdo->prepare("SELECT total_points, tier_level, daily_streak, last_checkin_date, last_daily_reset_date FROM user_points WHERE user_id = :u LIMIT 1");
+    $stmt = $pdo->prepare("SELECT total_points, lifetime_earned, tier_level, daily_streak, last_checkin_date, last_daily_reset_date FROM user_points WHERE user_id = :u LIMIT 1");
     $stmt->execute([':u' => $userId]);
     $row = $stmt->fetch();
 
     if (!$row) {
         $pdo->prepare("INSERT IGNORE INTO user_points (user_id, total_points, lifetime_earned, last_daily_reset_date) VALUES (:u, 100, 100, :d)")
             ->execute([':u' => $userId, ':d' => $today]);
-        return ['total_points' => 100, 'tier_level' => 1, 'daily_streak' => 0, 'last_checkin_date' => null, 'last_daily_reset_date' => $today];
+        return ['total_points' => 100, 'lifetime_earned' => 0, 'tier_level' => 1, 'daily_streak' => 0, 'last_checkin_date' => null, 'last_daily_reset_date' => $today];
     }
 
     if ((string)($row['last_daily_reset_date'] ?? '') !== $today) {
@@ -55,6 +56,18 @@ function ensureServerDailyPointsReset(PDO $pdo, int $userId): array {
     return $row;
 }
 
+/** Các ngày đã điểm danh, đọc từ khóa chống trùng checkin_<user>_<ngày>. */
+function vneCheckinDates(PDO $pdo, int $userId): array {
+    $prefix = "checkin_{$userId}_";
+    $stmt = $pdo->prepare("SELECT idempotency_key FROM user_point_events WHERE user_id = :u AND action_type = 'checkin' ORDER BY id DESC LIMIT 800");
+    $stmt->execute([':u' => $userId]);
+    $dates = [];
+    foreach (array_column($stmt->fetchAll(), 'idempotency_key') as $key) {
+        if (str_starts_with((string)$key, $prefix)) $dates[] = substr((string)$key, strlen($prefix));
+    }
+    return array_slice($dates, 0, 400);
+}
+
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 if ($method === 'GET') {
     $pts = ensureServerDailyPointsReset($pdo, $userId);
@@ -67,6 +80,7 @@ if ($method === 'GET') {
         // Table may not be migrated yet
     }
     $pts['unlocked_items'] = $unlocked;
+    $pts['checkin_dates'] = vneCheckinDates($pdo, $userId);
     vneJsonSuccess($pts);
 }
 
@@ -75,7 +89,7 @@ if ($method === 'POST') {
     $action = (string)($body['action'] ?? '');
 
     if ($action === 'checkin') {
-        $today = gmdate('Y-m-d');
+        $today = vneLearnToday();
         $idem = "checkin_{$userId}_{$today}";
 
         $pdo->beginTransaction();
@@ -87,10 +101,11 @@ if ($method === 'POST') {
                 $pdo->rollBack();
                 vneJsonError('Hôm nay bạn đã điểm danh rồi.', 409, 'ALREADY_CLAIMED');
             }
-            $pdo->prepare("UPDATE user_points SET total_points = total_points + 20, lifetime_earned = lifetime_earned + 20, daily_streak = daily_streak + 1, last_checkin_date = :d WHERE user_id = :u")
-                ->execute([':d' => $today, ':u' => $userId]);
+            $streak = vneLearnStreak(vneCheckinDates($pdo, $userId), $today);
+            $pdo->prepare("UPDATE user_points SET total_points = total_points + 20, lifetime_earned = lifetime_earned + 20, daily_streak = :s, last_checkin_date = :d WHERE user_id = :u")
+                ->execute([':s' => $streak, ':d' => $today, ':u' => $userId]);
             $pdo->commit();
-            vneJsonSuccess(['points_added' => 20]);
+            vneJsonSuccess(['points_added' => 20, 'daily_streak' => $streak]);
         } catch (\Throwable $e) {
             $pdo->rollBack();
             vneJsonError('Không thể điểm danh lúc này.', 500);
@@ -187,6 +202,86 @@ if ($method === 'POST') {
         } catch (\Throwable $e) {
             $pdo->rollBack();
             vneJsonError('Không thể cộng điểm luyện tập lúc này.', 500);
+        }
+    }
+
+    // Thưởng của trung tâm Learn & Earn: mức thưởng và trần do máy chủ quyết định
+    if ($action === 'hub_reward') {
+        $kind = (string)($body['kind'] ?? '');
+        $asked = (int)($body['points'] ?? 0);
+        $today = vneLearnToday();
+        $week = gmdate('Y-m-d', strtotime($today . ' 00:00:00 UTC') - ((int)gmdate('N', strtotime($today . ' 00:00:00 UTC')) - 1) * 86400);
+        $clientKey = substr(preg_replace('/[^a-z0-9]/', '', strtolower((string)($body['key'] ?? ''))), 0, 24);
+        $harvestCap = 60;
+        $rules = [
+            'harvest'     => ['sim_harvest', max(1, min($harvestCap, $asked)), "hub_harvest_{$userId}_{$clientKey}", 'Thu hoạch tài sản số'],
+            'paper_trade' => ['complete_lesson', 5, "hub_paper_{$userId}_{$today}", 'Lệnh giả lập đầu tiên trong ngày'],
+            'daily_set'   => ['complete_lesson', 15, "hub_daily_{$userId}_{$today}", 'Hoàn thành bộ nhiệm vụ ngày'],
+            'weekly_goal' => ['complete_lesson', in_array($asked, [20, 30, 40], true) ? $asked : 20, "hub_weekly_{$userId}_{$week}", 'Đạt mục tiêu tuần'],
+        ];
+        if (!isset($rules[$kind]) || ($kind === 'harvest' && $clientKey === '')) {
+            vneJsonError('Loại thưởng không hợp lệ.', 400, 'INVALID_REWARD');
+        }
+        [$type, $points, $idem, $reason] = $rules[$kind];
+
+        $pdo->beginTransaction();
+        try {
+            ensureServerDailyPointsReset($pdo, $userId);
+            // Khóa dòng điểm để hai yêu cầu đồng thời không cùng vượt trần thu hoạch
+            $pdo->prepare("SELECT total_points FROM user_points WHERE user_id = :u FOR UPDATE")->execute([':u' => $userId]);
+            if ($kind === 'harvest') {
+                $capStmt = $pdo->prepare("SELECT COALESCE(SUM(points_delta), 0) FROM user_point_events WHERE user_id = :u AND action_type = 'sim_harvest' AND created_at >= :ds");
+                $capStmt->execute([':u' => $userId, ':ds' => gmdate('Y-m-d H:i:s', strtotime($today . ' 00:00:00 UTC') - 7 * 3600)]);
+                $points = min($points, $harvestCap - (int)$capStmt->fetchColumn());
+                if ($points <= 0) {
+                    $pdo->rollBack();
+                    vneJsonError('Đã đạt trần thu hoạch hôm nay.', 429, 'DAILY_HARVEST_CAP');
+                }
+            }
+            $ins = $pdo->prepare("INSERT IGNORE INTO user_point_events (user_id, points_delta, action_type, reason, idempotency_key) VALUES (:u, :p, :t, :r, :k)");
+            $ins->execute([':u' => $userId, ':p' => $points, ':t' => $type, ':r' => $reason, ':k' => $idem]);
+            if ($ins->rowCount() === 0) {
+                $pdo->rollBack();
+                vneJsonError('Phần thưởng này đã được ghi nhận.', 409, 'ALREADY_CLAIMED');
+            }
+            $pdo->prepare("UPDATE user_points SET total_points = total_points + :p, lifetime_earned = lifetime_earned + :p2 WHERE user_id = :u")
+                ->execute([':p' => $points, ':p2' => $points, ':u' => $userId]);
+            $pdo->commit();
+            vneJsonSuccess(['points_added' => $points]);
+        } catch (\Throwable $e) {
+            if ($pdo->inTransaction()) $pdo->rollBack();
+            vneJsonError('Không thể cộng thưởng lúc này.', 500);
+        }
+    }
+
+    // Tiêu điểm để triển khai hoặc nâng cấp tài sản số
+    if ($action === 'hub_spend') {
+        $cost = max(1, min(200, (int)($body['points'] ?? 0)));
+        $label = vneSanitizePlainText((string)($body['label'] ?? 'Tài sản số'), 180);
+        $clientKey = substr(preg_replace('/[^a-z0-9]/', '', strtolower((string)($body['key'] ?? ''))), 0, 24);
+        if ($clientKey === '') {
+            vneJsonError('Thiếu mã giao dịch.', 400, 'INVALID_KEY');
+        }
+        $pdo->beginTransaction();
+        try {
+            ensureServerDailyPointsReset($pdo, $userId);
+            $ins = $pdo->prepare("INSERT IGNORE INTO user_point_events (user_id, points_delta, action_type, reason, idempotency_key) VALUES (:u, :p, 'sim_upgrade', :r, :k)");
+            $ins->execute([':u' => $userId, ':p' => -$cost, ':r' => $label, ':k' => "hub_spend_{$userId}_{$clientKey}"]);
+            if ($ins->rowCount() === 0) {
+                $pdo->rollBack();
+                vneJsonError('Giao dịch này đã được ghi nhận.', 409, 'ALREADY_CLAIMED');
+            }
+            $upd = $pdo->prepare("UPDATE user_points SET total_points = total_points - :c WHERE user_id = :u AND total_points >= :c2");
+            $upd->execute([':c' => $cost, ':u' => $userId, ':c2' => $cost]);
+            if ($upd->rowCount() === 0) {
+                $pdo->rollBack();
+                vneJsonError('Không đủ VNE Points.', 402, 'INSUFFICIENT_POINTS');
+            }
+            $pdo->commit();
+            vneJsonSuccess(['points_spent' => $cost]);
+        } catch (\Throwable $e) {
+            if ($pdo->inTransaction()) $pdo->rollBack();
+            vneJsonError('Không thể trừ điểm lúc này.', 500);
         }
     }
 
