@@ -219,5 +219,6 @@ test('NFT art is valid SVG and ignores hostile input', { skip: !hasPhp }, () => 
   assert.match(a, /<svg[\s\S]+<\/svg>\s*$/);
   assert.equal(a, art('t=proof&s=3&h=0123456789abcdef'));
   assert.notEqual(a, art('t=proof&s=3&h=fedcba9876543210'));
+  assert.match(art('t=book&s=1&h=63346db5a48664ec'), /BOOK EDITION/);
   assert.doesNotMatch(art('t=<script>&s=9&h=<script>'), /<script/);
 });

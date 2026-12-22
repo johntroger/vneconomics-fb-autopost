@@ -1,17 +1,17 @@
 <?php
 /**
  * Ảnh NFT vẽ từ dấu vân tay SHA-256: cùng dấu vân tay luôn ra cùng một hoa văn.
- *   GET ?t=passport|certificate|proof&s=1..4&h=<16 đến 64 ký tự hex>
+ *   GET ?t=passport|certificate|proof|book&s=1..4&h=<16 đến 64 ký tự hex>
  */
-$type = in_array($_GET['t'] ?? '', ['passport', 'certificate', 'proof'], true) ? $_GET['t'] : 'passport';
+$type = in_array($_GET['t'] ?? '', ['passport', 'certificate', 'proof', 'book'], true) ? $_GET['t'] : 'passport';
 $stage = max(1, min(4, (int)($_GET['s'] ?? 1)));
 $h = strtolower((string)($_GET['h'] ?? ''));
 if (!preg_match('/^[0-9a-f]{16,64}$/', $h)) $h = str_repeat('0', 16);
 $b = array_map('hexdec', str_split(substr($h, 0, 16), 2));
 
-$hue = ['passport' => 215, 'certificate' => 168, 'proof' => 268][$type];
+$hue = ['passport' => 215, 'certificate' => 168, 'proof' => 268, 'book' => 28][$type];
 $hue2 = ($hue + 25 + $b[0] % 50) % 360;
-$label = ['passport' => 'DIGITAL PASSPORT', 'certificate' => 'LEARNING CERTIFICATE', 'proof' => 'DOCUMENT PROOF'][$type];
+$label = ['passport' => 'DIGITAL PASSPORT', 'certificate' => 'LEARNING CERTIFICATE', 'proof' => 'DOCUMENT PROOF', 'book' => 'BOOK EDITION'][$type];
 
 // Hoa văn guilloche: đường cong khép kín, tần số và biên độ lấy từ dấu vân tay
 $curve = static function (float $r, float $amp, int $k, float $phase): string {
