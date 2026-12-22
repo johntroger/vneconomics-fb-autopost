@@ -15,7 +15,8 @@ on:
 
 concurrency:
   group: deploy-plesk-vneconomics
-  cancel-in-progress: true
+  # Không ngắt lượt đang tải dở lên Plesk; lượt mới xếp hàng chờ
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -113,6 +114,8 @@ jobs:
           node scripts/prepare-ftps-delta.mjs ./dist "$PREV_DIR" ./dist-delta
           DELTA_COUNT=$(find ./dist-delta -type f | wc -l)
           echo "Uploading $DELTA_COUNT changed file(s) + index.html to Plesk..."
+          # FTPS của hosting thỉnh thoảng rớt mạng: thử lại tối đa 3 lượt (mirror bỏ qua tệp đã tải xong)
+          upload() {
           lftp -u "$PLESK_FTP_USERNAME","$PLESK_FTP_PASSWORD" "$PLESK_FTP_SERVER" <<LFTP_EOF
           set cmd:fail-exit true
           set ftp:ssl-allow true
@@ -126,6 +129,14 @@ jobs:
           put ./dist/index.html -o /index.html
           bye
           LFTP_EOF
+          }
+          for attempt in 1 2 3; do
+            if upload; then exit 0; fi
+            echo "FTPS lượt $attempt/3 không xong."
+            if [ "$attempt" -lt 3 ]; then sleep $((attempt * 20)); fi
+          done
+          echo "::error::Không tải được lên Plesk qua FTPS sau 3 lượt."
+          exit 1
 
       - name: 9. Sync 'production' Branch (Git Release Archive)
         run: |
@@ -142,20 +153,125 @@ jobs:
         run: |
           curl -fsS -k -X POST "$PLESK_WEBHOOK" > /dev/null && echo "Webhook triggered"
 
-      - name: 11. Import posts into MySQL & verify (needs VNE_ADMIN_TOKEN secret)
-        if: (env.PLESK_FTP_SERVER != '' || env.PLESK_WEBHOOK != '') && env.VNE_ADMIN_TOKEN != ''
+      - name: 11. Hand over import payload to the verify jobs
         run: |
-          if [ -f scripts/import-incoming.mjs ] && [ -f "$RUNNER_TEMP/import.json" ]; then
-            node scripts/import-incoming.mjs --file="$RUNNER_TEMP/import.json"
-          else
-            echo "No incoming import payload; skipping."
-          fi
+          mkdir -p payload
+          if [ -f "$RUNNER_TEMP/import.json" ]; then cp "$RUNNER_TEMP/import.json" payload/; else echo '{"posts":[]}' > payload/import.json; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: import-payload
+          path: payload/import.json
+          retention-days: 3
+          overwrite: true
 
-      - name: 12. Post-Deploy Production Smoke Test
+  # Nhập bài vào MySQL và kiểm tra trang thật. Tường lửa hosting đôi khi chặn IP của một máy GitHub
+  # (trang "One moment, please..."), khi đó phần này chạy lại trên máy khác thay vì báo đỏ cả lượt deploy.
+  verify:
+    name: Import & verify production
+    needs: build-and-verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      blocked: ${{ steps.check.outputs.blocked }}
+    env:
+      VNE_ADMIN_TOKEN: ${{ secrets.VNE_ADMIN_TOKEN }}
+      PLESK_FTP_SERVER: ${{ secrets.PLESK_FTP_SERVER }}
+      PLESK_WEBHOOK: ${{ secrets.PLESK_GIT_WEBHOOK_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: import-payload
+          path: payload
+      - name: Import posts into MySQL & smoke test production
+        id: check
         if: env.PLESK_FTP_SERVER != '' || env.PLESK_WEBHOOK != ''
         run: |
-          sleep 3
-          curl -fsS --max-time 15 "https://vneconomics.com/api/health.php" | grep -q '"ok":true'
-          curl -fsS --max-time 20 "https://vneconomics.com/api/market_feed.php?feed=all" | grep -q '"ok":true'
-          curl -fsS --max-time 15 -A "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)" "https://vneconomics.com/" | grep -q 'application/ld+json'
-          echo "Production smoke tests passed."
+          code=0
+          if [ -n "$VNE_ADMIN_TOKEN" ]; then
+            node scripts/import-incoming.mjs --file=payload/import.json --sha="${GITHUB_SHA::7}" || code=$?
+          fi
+          if [ "$code" = 0 ]; then
+            node scripts/smoke-test.mjs || code=$?
+          fi
+          if [ "$code" = 75 ]; then
+            echo "blocked=true" >> "$GITHUB_OUTPUT"
+            echo "Tường lửa hosting chặn IP máy này; chuyển sang máy khác."
+            exit 0
+          fi
+          exit "$code"
+
+  verify-retry-1:
+    name: Import & verify production (máy thứ 2)
+    needs: verify
+    if: needs.verify.outputs.blocked == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      blocked: ${{ steps.check.outputs.blocked }}
+    env:
+      VNE_ADMIN_TOKEN: ${{ secrets.VNE_ADMIN_TOKEN }}
+      PLESK_FTP_SERVER: ${{ secrets.PLESK_FTP_SERVER }}
+      PLESK_WEBHOOK: ${{ secrets.PLESK_GIT_WEBHOOK_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: import-payload
+          path: payload
+      - name: Import posts into MySQL & smoke test production
+        id: check
+        if: env.PLESK_FTP_SERVER != '' || env.PLESK_WEBHOOK != ''
+        run: |
+          code=0
+          if [ -n "$VNE_ADMIN_TOKEN" ]; then
+            node scripts/import-incoming.mjs --file=payload/import.json --sha="${GITHUB_SHA::7}" || code=$?
+          fi
+          if [ "$code" = 0 ]; then
+            node scripts/smoke-test.mjs || code=$?
+          fi
+          if [ "$code" = 75 ]; then
+            echo "blocked=true" >> "$GITHUB_OUTPUT"
+            echo "Tường lửa hosting chặn IP máy này; chuyển sang máy khác."
+            exit 0
+          fi
+          exit "$code"
+
+  verify-retry-2:
+    name: Import & verify production (máy thứ 3)
+    needs: verify-retry-1
+    if: needs.verify-retry-1.outputs.blocked == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    env:
+      VNE_ADMIN_TOKEN: ${{ secrets.VNE_ADMIN_TOKEN }}
+      PLESK_FTP_SERVER: ${{ secrets.PLESK_FTP_SERVER }}
+      PLESK_WEBHOOK: ${{ secrets.PLESK_GIT_WEBHOOK_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: import-payload
+          path: payload
+      - name: Import posts into MySQL & smoke test production
+        id: check
+        if: env.PLESK_FTP_SERVER != '' || env.PLESK_WEBHOOK != ''
+        run: |
+          code=0
+          if [ -n "$VNE_ADMIN_TOKEN" ]; then
+            node scripts/import-incoming.mjs --file=payload/import.json --sha="${GITHUB_SHA::7}" || code=$?
+          fi
+          if [ "$code" = 0 ]; then
+            node scripts/smoke-test.mjs || code=$?
+          fi
+          if [ "$code" = 75 ]; then
+            echo "::error::Tường lửa hosting chặn cả 3 máy kiểm tra; bài mới có thể chưa vào MySQL."
+            exit 1
+          fi
+          exit "$code"
