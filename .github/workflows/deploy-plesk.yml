@@ -5,6 +5,9 @@ on:
     branches:
       - master
       - main
+    paths-ignore:
+      - '**/*.md'
+      - 'handoff/**'
   workflow_dispatch:
     inputs:
       force_full_sync:
@@ -37,28 +40,70 @@ jobs:
     steps:
       - name: 1. Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: 1b. Detect PHP/API-only fast-path
+        id: scope
+        env:
+          FORCE_FULL_SYNC: ${{ inputs.force_full_sync || false }}
+        run: |
+          if [ "${{ github.event_name }}" != "push" ] || [ "$FORCE_FULL_SYNC" = "true" ]; then
+            echo "php_only=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          CHANGED=$(git diff --name-only HEAD~1 HEAD 2>/dev/null || true)
+          if [ -z "$CHANGED" ]; then
+            echo "php_only=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          NON_PHP=$(echo "$CHANGED" | grep -Ev '^(api/|public/\.htaccess$)' || true)
+          if [ -z "$NON_PHP" ]; then
+            echo "php_only=true" >> "$GITHUB_OUTPUT"
+            echo "$CHANGED" > "$RUNNER_TEMP/php-changed.txt"
+            echo "Fast-path PHP/API-only activated:"
+            cat "$RUNNER_TEMP/php-changed.txt"
+          else
+            echo "php_only=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: 2. Setup Node.js 24.x
+        if: steps.scope.outputs.php_only != 'true'
         uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: 'npm'
 
       - name: 3. Install dependencies
+        if: steps.scope.outputs.php_only != 'true'
         run: npm ci
 
       - name: 3b. Sync Tech Mall & AI Skills SEO indexes
+        if: steps.scope.outputs.php_only != 'true'
         run: |
           npm run sync:tech-seo
           npm run sync:skills-seo
 
-      - name: 4. Static typecheck, unit tests & PHP syntax check
+      - name: 4. Static typecheck, unit tests & PHP syntax check (Parallel)
         run: |
-          npm run typecheck
-          npm test
-          find api -name '*.php' -print0 | xargs -0 -n1 php -l
+          if [ "${{ steps.scope.outputs.php_only }}" = "true" ]; then
+            find api -name '*.php' -print0 | xargs -0 -n1 -P 4 php -l
+            exit 0
+          fi
+          npm run typecheck &
+          PID_TSC=$!
+          npm test &
+          PID_TEST=$!
+          (find api -name '*.php' -print0 | xargs -0 -n1 -P 4 php -l) &
+          PID_PHP=$!
+          FAIL=0
+          wait "$PID_TSC" || FAIL=1
+          wait "$PID_TEST" || FAIL=1
+          wait "$PID_PHP" || FAIL=1
+          exit "$FAIL"
 
       - name: 5. Validate & apply ready posts from content/incoming
+        if: steps.scope.outputs.php_only != 'true'
         run: |
           if [ -f scripts/publish-incoming.mjs ]; then
             node scripts/publish-incoming.mjs --apply --emit-import="$RUNNER_TEMP/import.json"
@@ -66,17 +111,34 @@ jobs:
             echo "scripts/publish-incoming.mjs not present; skipping."
           fi
 
-      - name: 6. Build Vite SPA
+      - name: 6. Build Vite SPA (skip redundant tsc)
+        if: steps.scope.outputs.php_only != 'true'
         env:
           VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}
           VITE_FIREBASE_AUTH_DOMAIN: ${{ secrets.VITE_FIREBASE_AUTH_DOMAIN }}
           VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
           VITE_VNE_NFT_CONTRACT_SEPOLIA: ${{ secrets.VITE_VNE_NFT_CONTRACT_SEPOLIA }}
           VITE_VNE_NFT_CONTRACT_BASE_SEPOLIA: ${{ secrets.VITE_VNE_NFT_CONTRACT_BASE_SEPOLIA }}
-        run: npm run build
+        run: npx vite build
 
       - name: 7. Assemble Production Payload
         run: |
+          if [ "${{ steps.scope.outputs.php_only }}" = "true" ]; then
+            rm -rf dist-delta && mkdir -p dist-delta
+            while IFS= read -r f; do
+              [ -z "$f" ] && continue
+              [ "$f" = "api/config.php" ] && continue
+              [ ! -f "$f" ] && continue
+              if [ "$f" = "public/.htaccess" ]; then
+                cp "$f" dist-delta/.htaccess
+              else
+                mkdir -p "dist-delta/$(dirname "$f")"
+                cp "$f" "dist-delta/$f"
+              fi
+            done < "$RUNNER_TEMP/php-changed.txt"
+            echo "vneconomics.com build completed at $(date -u) (${GITHUB_SHA::7})" > dist-delta/build-info.txt
+            exit 0
+          fi
           mkdir -p dist/api dist/uploads dist/migrations
           cp -r api/* dist/api/ 2>/dev/null || true
           rm -f dist/api/config.php
@@ -92,30 +154,58 @@ jobs:
           [ -d dist/products-content ] && cp -r dist/products-content dist-cdn/products-content || true
           [ -d dist/course-lessons ] && cp -r dist/course-lessons dist-cdn/course-lessons || true
 
-      - name: 7b. Deploy Static Assets to Cloudflare Workers Edge
-        if: env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: npx --yes wrangler@latest deploy
-
-      - name: 8. Deploy to Plesk via FTPS (SHA-256 Delta + Atomic Cutover)
+      - name: 8. Deploy to Plesk via Fast Parallel FTPS (+ Cloudflare Workers in parallel)
         if: env.PLESK_FTP_SERVER != '' && env.PLESK_FTP_USERNAME != '' && env.PLESK_FTP_PASSWORD != ''
         env:
           FORCE_FULL_SYNC: ${{ inputs.force_full_sync || false }}
+          PHP_ONLY: ${{ steps.scope.outputs.php_only }}
         run: |
-          command -v lftp >/dev/null 2>&1 || sudo apt-get install -y -qq --no-install-recommends lftp || (sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends lftp)
-          PREV_DIR="NONE"
-          if [ "$FORCE_FULL_SYNC" != "true" ] && git fetch origin production --depth=1 2>/dev/null; then
-            PREV_DIR="$RUNNER_TEMP/prev-production"
-            rm -rf "$PREV_DIR" && mkdir -p "$PREV_DIR"
-            git archive FETCH_HEAD | tar -x -C "$PREV_DIR"
+          CF_PID=""
+          if [ "$PHP_ONLY" != "true" ] && [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "Starting Cloudflare Workers static asset deploy in parallel..."
+            npx --yes wrangler@latest deploy > "$RUNNER_TEMP/wrangler.log" 2>&1 &
+            CF_PID=$!
           fi
-          node scripts/prepare-ftps-delta.mjs ./dist "$PREV_DIR" ./dist-delta
+
+          if [ "$PHP_ONLY" != "true" ]; then
+            PREV_DIR="NONE"
+            if [ "$FORCE_FULL_SYNC" != "true" ] && git fetch origin production --depth=1 2>/dev/null; then
+              PREV_DIR="$RUNNER_TEMP/prev-production"
+              rm -rf "$PREV_DIR" && mkdir -p "$PREV_DIR"
+              git archive FETCH_HEAD | tar -x -C "$PREV_DIR"
+            fi
+            node scripts/prepare-ftps-delta.mjs ./dist "$PREV_DIR" ./dist-delta
+          fi
+
           DELTA_COUNT=$(find ./dist-delta -type f | wc -l)
-          echo "Uploading $DELTA_COUNT changed file(s) + index.html to Plesk..."
-          # FTPS của hosting thỉnh thoảng rớt mạng: thử lại tối đa 3 lượt (mirror bỏ qua tệp đã tải xong)
-          upload() {
+          echo "Uploading $DELTA_COUNT changed file(s) to Plesk (php_only=$PHP_ONLY)..."
+
+          FTP_HOST="${PLESK_FTP_SERVER#ftp://}"
+          FTP_HOST="${FTP_HOST#ftps://}"
+          FTP_HOST="${FTP_HOST%/}"
+
+          upload_fast_curl() {
+            if [ "$DELTA_COUNT" -gt 0 ]; then
+              (cd ./dist-delta && find . -type f -printf '%P\n') \
+                | grep -Ev '^(api/config\.php|api/cache/|api/data/|uploads/|\.well-known/)' \
+                | xargs -r -n1 -P 4 -I{} bash -c '
+                    rel="$1"
+                    curl --silent --show-error --fail --ssl-reqd --insecure --ftp-create-dirs \
+                      --connect-timeout 20 --max-time 60 --retry 3 --retry-delay 3 \
+                      -u "$PLESK_FTP_USERNAME:$PLESK_FTP_PASSWORD" \
+                      -T "./dist-delta/$rel" "ftp://$FTP_HOST/$rel"
+                  ' _ {} || return 1
+            fi
+            if [ "$PHP_ONLY" != "true" ] && [ -f "./dist/index.html" ]; then
+              curl --silent --show-error --fail --ssl-reqd --insecure \
+                --connect-timeout 20 --max-time 60 --retry 3 --retry-delay 3 \
+                -u "$PLESK_FTP_USERNAME:$PLESK_FTP_PASSWORD" \
+                -T "./dist/index.html" "ftp://$FTP_HOST/index.html" || return 1
+            fi
+          }
+
+          upload_lftp() {
+            command -v lftp >/dev/null 2>&1 || sudo apt-get install -y -qq --no-install-recommends lftp || (sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends lftp)
           lftp -u "$PLESK_FTP_USERNAME","$PLESK_FTP_PASSWORD" "$PLESK_FTP_SERVER" <<LFTP_EOF
           set cmd:fail-exit true
           set ftp:ssl-allow true
@@ -125,20 +215,41 @@ jobs:
           set net:timeout 30
           set net:max-retries 5
           set net:reconnect-interval-base 3
-          $( [ "$DELTA_COUNT" -gt 0 ] && echo "mirror --reverse --no-perms --parallel=3 --verbose --exclude ^api/config\.php$ --exclude ^api/cache/ --exclude ^api/data/ --exclude ^uploads/ --exclude ^\.well-known/ ./dist-delta /" || echo "echo No non-index delta files" )
-          put ./dist/index.html -o /index.html
+          $( [ "$DELTA_COUNT" -gt 0 ] && echo "mirror --reverse --no-perms --parallel=4 --verbose --exclude ^api/config\.php$ --exclude ^api/cache/ --exclude ^api/data/ --exclude ^uploads/ --exclude ^\.well-known/ ./dist-delta /" || echo "echo No non-index delta files" )
+          $( [ "$PHP_ONLY" != "true" ] && echo "put ./dist/index.html -o /index.html" || echo "echo PHP-only mode: keeping index.html" )
           bye
           LFTP_EOF
           }
+
+          export FTP_HOST PLESK_FTP_USERNAME PLESK_FTP_PASSWORD
+          UPLOAD_OK=0
           for attempt in 1 2 3; do
-            if upload; then exit 0; fi
+            if [ "$DELTA_COUNT" -le 120 ]; then
+              if upload_fast_curl; then UPLOAD_OK=1; break; fi
+            else
+              if upload_lftp; then UPLOAD_OK=1; break; fi
+            fi
             echo "FTPS lượt $attempt/3 không xong."
-            if [ "$attempt" -lt 3 ]; then sleep $((attempt * 20)); fi
+            if [ "$attempt" -lt 3 ]; then sleep $((attempt * 15)); fi
           done
-          echo "::error::Không tải được lên Plesk qua FTPS sau 3 lượt."
-          exit 1
+
+          if [ -n "$CF_PID" ]; then
+            CF_STATUS=0
+            wait "$CF_PID" || CF_STATUS=$?
+            cat "$RUNNER_TEMP/wrangler.log" || true
+            if [ "$CF_STATUS" -ne 0 ]; then
+              echo "::error::Cloudflare Workers deploy failed."
+              exit 1
+            fi
+          fi
+
+          if [ "$UPLOAD_OK" -ne 1 ]; then
+            echo "::error::Không tải được lên Plesk qua FTPS sau 3 lượt."
+            exit 1
+          fi
 
       - name: 9. Sync 'production' Branch (Git Release Archive)
+        if: steps.scope.outputs.php_only != 'true'
         run: |
           cd dist
           git init -b production
