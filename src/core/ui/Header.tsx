@@ -355,23 +355,23 @@ export const Header: React.FC = () => {
       {/* Main Sticky Navigation */}
       <header className="sticky top-0 z-40 border-b border-paper-300/90 dark:border-ink-800 bg-paper-50/95 dark:bg-ink-950/95 backdrop-blur">
         <div className="w-full px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
-          <Link to="/" className="flex items-center gap-2 sm:gap-2.5 min-w-0 mr-auto lg:mr-0 lg:shrink-0">
+          <Link to="/" className="flex items-center gap-2 sm:gap-2.5 mr-auto lg:mr-0 shrink-0">
             <img
               src="/logo-vneconomics.png"
               alt="Logo VNEconomics"
               className="h-10 w-10 object-contain rounded-xl bg-white p-0.5 border border-paper-300 dark:border-ink-700 shadow-xs shrink-0"
             />
-            <div className="leading-tight min-w-0">
-              <span className="font-serif font-bold text-[17px] sm:text-lg tracking-tight text-ink-950 dark:text-paper-50 block truncate">
+            <div className="leading-tight shrink-0">
+              <span className="font-serif font-bold text-[17px] sm:text-lg tracking-tight text-ink-950 dark:text-paper-50 block whitespace-nowrap">
                 VNEconomics
               </span>
-              <span className="text-[11px] uppercase tracking-wider text-ink-500 dark:text-ink-400 hidden 2xl:block">
+              <span className="text-[10px] uppercase tracking-[0.04em] text-ink-500 dark:text-ink-400 hidden 2xl:block whitespace-nowrap">
                 {tx({ vi: "Kinh tế số • AI • Blockchain", en: "Digital Economy • AI • Blockchain", zh: "数字经济 • AI • 区块链" })}
               </span>
             </div>
           </Link>
 
-          <nav aria-label={tx({ vi: "Điều hướng chính", en: "Main navigation", zh: "主导航" })} className="hidden lg:flex flex-1 items-center justify-center gap-1.5 xl:gap-3.5 min-w-0">
+          <nav aria-label={tx({ vi: "Điều hướng chính", en: "Main navigation", zh: "主导航" })} className="hidden lg:flex flex-1 items-center justify-center gap-0.5 xl:gap-1 2xl:gap-1.5 min-w-0 px-1">
             {/* Dropdown Chuyên mục (5 Trụ cột Tri thức) */}
             <div ref={topicsRef} className="relative">
               <button
@@ -379,7 +379,7 @@ export const Header: React.FC = () => {
                 onClick={() => setTopicsOpen((v) => !v)}
                 aria-expanded={topicsOpen}
                 aria-haspopup="menu"
-                className={`whitespace-nowrap text-xs font-medium px-1.5 xl:px-2 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1 ${
+                className={`whitespace-nowrap text-xs font-medium px-2 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1 ${
                   isTopicActive
                     ? 'bg-[#146EBE]/10 text-[#146EBE] dark:bg-sky-500/15 dark:text-sky-300 font-semibold'
                     : 'text-ink-700 hover:text-ink-950 dark:text-ink-400 dark:hover:text-paper-100'
@@ -446,7 +446,7 @@ export const Header: React.FC = () => {
                 onClick={() => setMarketsOpen((v) => !v)}
                 aria-expanded={marketsOpen}
                 aria-haspopup="menu"
-                className={`whitespace-nowrap text-xs font-medium px-1.5 xl:px-2 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1 ${
+                className={`whitespace-nowrap text-xs font-medium px-2 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1 ${
                   isMarketActive
                     ? 'bg-[#146EBE]/10 text-[#146EBE] dark:bg-sky-500/15 dark:text-sky-300 font-semibold'
                     : 'text-ink-700 hover:text-ink-950 dark:text-ink-400 dark:hover:text-paper-100'
@@ -494,7 +494,7 @@ export const Header: React.FC = () => {
                 onClick={() => setTechOpen((v) => !v)}
                 aria-expanded={techOpen}
                 aria-haspopup="menu"
-                className={`whitespace-nowrap text-xs font-medium px-1.5 xl:px-2 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1 ${
+                className={`whitespace-nowrap text-xs font-medium px-2 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1 ${
                   isTechActive
                     ? 'bg-[#146EBE]/10 text-[#146EBE] dark:bg-sky-500/15 dark:text-sky-300 font-semibold'
                     : 'text-ink-700 hover:text-ink-950 dark:text-ink-400 dark:hover:text-paper-100'
@@ -547,7 +547,7 @@ export const Header: React.FC = () => {
             <NavLink
               to="/ai-skills/"
               className={({ isActive }) =>
-                `whitespace-nowrap text-xs font-medium px-1.5 xl:px-2 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1 ${
+                `whitespace-nowrap text-xs font-medium px-2 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1 ${
                   isActive
                     ? 'bg-[#146EBE]/10 text-[#146EBE] dark:bg-sky-500/15 dark:text-sky-300 font-semibold'
                     : 'text-ink-700 hover:text-ink-950 dark:text-ink-400 dark:hover:text-paper-100'
@@ -564,7 +564,7 @@ export const Header: React.FC = () => {
                 onClick={() => setLibraryOpen((v) => !v)}
                 aria-expanded={libraryOpen}
                 aria-haspopup="menu"
-                className={`whitespace-nowrap text-xs font-medium px-2 xl:px-2.5 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1 ${
+                className={`whitespace-nowrap text-xs font-medium px-2 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1 ${
                   isLibraryActive
                     ? 'bg-[#146EBE]/10 text-[#146EBE] dark:bg-sky-500/15 dark:text-sky-300 font-semibold'
                     : 'text-ink-700 hover:text-ink-950 dark:text-ink-400 dark:hover:text-paper-100'
@@ -611,7 +611,7 @@ export const Header: React.FC = () => {
                 onClick={() => setAcademyOpen((v) => !v)}
                 aria-expanded={academyOpen}
                 aria-haspopup="menu"
-                className={`whitespace-nowrap text-xs font-medium px-2 xl:px-2.5 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1 ${
+                className={`whitespace-nowrap text-xs font-medium px-2 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1 ${
                   isAcademyActive
                     ? 'bg-[#146EBE]/10 text-[#146EBE] dark:bg-sky-500/15 dark:text-sky-300 font-semibold'
                     : 'text-ink-700 hover:text-ink-950 dark:text-ink-400 dark:hover:text-paper-100'
@@ -656,7 +656,7 @@ export const Header: React.FC = () => {
                 onClick={() => setSimOpen((v) => !v)}
                 aria-expanded={simOpen}
                 aria-haspopup="menu"
-                className={`whitespace-nowrap text-xs font-medium px-1.5 xl:px-2 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1 ${
+                className={`whitespace-nowrap text-xs font-medium px-2 py-1.5 rounded-lg transition-colors inline-flex items-center gap-1 ${
                   isSimActive
                     ? 'bg-[#146EBE]/10 text-[#146EBE] dark:bg-sky-500/15 dark:text-sky-300 font-semibold'
                     : 'text-ink-700 hover:text-ink-950 dark:text-ink-400 dark:hover:text-paper-100'
@@ -713,7 +713,7 @@ export const Header: React.FC = () => {
             </div>
           </nav>
 
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 lg:pl-3 lg:border-l lg:border-paper-200 dark:lg:border-ink-800">
+          <div className="flex items-center gap-1.5 shrink-0 lg:pl-3 lg:border-l lg:border-paper-200 dark:lg:border-ink-800">
             <Link
               to="/ai-lab/"
               title={
@@ -721,7 +721,7 @@ export const Header: React.FC = () => {
                   ? tx({ vi: "Đã kết nối Trợ lý AI cá nhân", en: "Personal AI Assistant connected", zh: "已连接个人 AI 助手" })
                   : tx({ vi: "Kết nối Trợ lý AI cá nhân miễn phí (Gemini / OpenAI)", en: "Connect your free personal AI Assistant (Gemini / OpenAI)", zh: "连接免费个人 AI 助手 (Gemini / OpenAI)" })
               }
-              className={`hidden sm:inline-flex items-center gap-1.5 p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg border text-xs font-medium transition-colors ${
+              className={`hidden sm:inline-flex items-center gap-1.5 p-1.5 sm:px-2 sm:py-1.5 rounded-lg border text-xs font-medium transition-colors whitespace-nowrap ${
                 hasAiKey
                   ? 'border-emerald-500/50 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 hover:border-emerald-500'
                   : 'border-paper-300 dark:border-ink-700 bg-paper-100 dark:bg-ink-900 text-ink-800 dark:text-paper-200 hover:border-editorial-teal'
@@ -740,7 +740,7 @@ export const Header: React.FC = () => {
             <Link
               to="/web3-hub/"
               title={walletTooltip}
-              className={`hidden sm:inline-flex items-center gap-1.5 p-1.5 sm:px-2.5 sm:py-1.5 rounded-lg border text-xs font-medium transition-colors ${
+              className={`hidden sm:inline-flex items-center gap-1.5 p-1.5 sm:px-2 sm:py-1.5 rounded-lg border text-xs font-medium transition-colors whitespace-nowrap ${
                 walletMainnetDanger
                   ? 'border-red-500/60 bg-red-500/10 text-red-700 dark:text-red-300 hover:border-red-500'
                   : walletConnected
