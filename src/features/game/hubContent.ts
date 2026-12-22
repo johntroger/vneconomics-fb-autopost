@@ -1,5 +1,5 @@
 /**
- * Nội dung tĩnh của Trung tâm Learn & Earn (/learn-and-earn/): 7 mục, 14 phòng thí nghiệm, 7 lộ trình, bảng kiếm điểm, FAQ.
+ * Nội dung tĩnh của Trung tâm Learn & Earn (/learn-and-earn/): 7 mục, 15 phòng thí nghiệm, 7 lộ trình, bảng kiếm điểm, FAQ.
  * api/ssr_render.php và api/sitemap.php liệt kê cùng slug (tests/learn_earn_hub.test.mjs kiểm).
  */
 export interface Tri {
@@ -38,9 +38,9 @@ export const HUB_SECTIONS: HubSectionMeta[] = [
     tab: { vi: 'Lộ trình', en: 'Paths', zh: '路线' },
     title: { vi: 'Lộ trình học theo mục tiêu', en: 'Learning paths by goal', zh: '按目标选择学习路线' },
     summary: {
-      vi: 'Bảy lộ trình ghép từ 108 bài thực hành của 14 phòng thí nghiệm: tài chính cá nhân, khởi nghiệp và gọi vốn, đầu tư hiểu rủi ro, blockchain đến DeFi, marketing dựa trên dữ liệu, AI ứng dụng, quản trị DAO. Tiến độ tự cập nhật.',
-      en: 'Seven paths built from the 108 hands-on lessons of 14 labs: personal finance, startups and fundraising, risk-aware investing, blockchain to DeFi, data-driven marketing, applied AI and DAO governance. Progress updates by itself.',
-      zh: '由 14 个实验室的 108 节实践课组成的七条路线：个人理财、创业与融资、理解风险的投资、从区块链到 DeFi、数据驱动营销、应用 AI、DAO 治理。进度自动更新。',
+      vi: 'Bảy lộ trình ghép từ 116 bài thực hành của 15 phòng thí nghiệm: tài chính cá nhân, khởi nghiệp và gọi vốn, đầu tư hiểu rủi ro, blockchain đến DeFi, marketing dựa trên dữ liệu, AI ứng dụng, quản trị DAO. Tiến độ tự cập nhật.',
+      en: 'Seven paths built from the 116 hands-on lessons of 15 labs: personal finance, startups and fundraising, risk-aware investing, blockchain to DeFi, data-driven marketing, applied AI and DAO governance. Progress updates by itself.',
+      zh: '由 15 个实验室的 116 节实践课组成的七条路线：个人理财、创业与融资、理解风险的投资、从区块链到 DeFi、数据驱动营销、应用 AI、DAO 治理。进度自动更新。',
     },
   },
   {
@@ -93,7 +93,7 @@ export const sectionBySlug = (slug?: string): HubSectionMeta | undefined => HUB_
 
 /* ─────────────── Phòng thí nghiệm ─────────────── */
 
-export type LabId = 'startup' | 'finance' | 'blockchain' | 'defi' | 'dao' | 'tokenomics' | 'macro' | 'monetary' | 'ai' | 'marketing' | 'seo' | 'ecomops' | 'safety' | 'platform';
+export type LabId = 'startup' | 'finance' | 'blockchain' | 'defi' | 'dao' | 'tokenomics' | 'macro' | 'monetary' | 'ai' | 'marketing' | 'seo' | 'ecomops' | 'safety' | 'platform' | 'gametheory';
 
 export interface LabMeta {
   id: LabId;
@@ -120,6 +120,7 @@ export const LABS: LabMeta[] = [
   { id: 'seo', path: '/mo-phong/seo-tim-kiem-ai/', progressKey: 'vne_seo_lab_progress_v1', lessons: 7, color: '#4338CA', name: { vi: 'SEO & Tìm kiếm AI', en: 'SEO & AI Search Lab', zh: 'SEO 与 AI 搜索实验室' } },
   { id: 'ecomops', path: '/mo-phong/van-hanh-thuong-mai-dien-tu/', progressKey: 'vne_ecom_ops_progress_v1', lessons: 8, color: '#C2410C', name: { vi: 'Vận hành TMĐT', en: 'E-commerce Operations Lab', zh: '电商运营实验室' } },
   { id: 'platform', path: '/mo-phong/kinh-te-nen-tang/', progressKey: 'vne_platform_lab_progress_v1', lessons: 7, color: '#134E4A', name: { vi: 'Kinh tế nền tảng', en: 'Platform Economics Lab', zh: '平台经济实验室' } },
+  { id: 'gametheory', path: '/mo-phong/ly-thuyet-tro-choi-dau-gia/', progressKey: 'vne_game_theory_progress_v1', lessons: 8, color: '#BE123C', name: { vi: 'Lý thuyết trò chơi & Đấu giá', en: 'Game Theory & Auctions Lab', zh: '博弈论与拍卖实验室' } },
 ];
 
 export const TOTAL_LESSONS = LABS.reduce((s, l) => s + l.lessons, 0);

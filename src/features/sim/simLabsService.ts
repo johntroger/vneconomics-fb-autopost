@@ -215,6 +215,17 @@ export const SIM_MENU_ITEMS: SimMenuEntry[] = [
     accentColor: '#C2410C',
   },
   {
+    slug: 'ly-thuyet-tro-choi-dau-gia',
+    to: '/mo-phong/ly-thuyet-tro-choi-dau-gia/',
+    titleVi: 'Phòng Lý thuyết trò chơi & Đấu giá',
+    titleEn: 'Game Theory & Auctions Lab',
+    titleZh: '博弈论与拍卖实验室',
+    descVi: '8 bài chơi theo cặp hoặc cả lớp: tù nhân, giải đấu chiến lược, chiến tranh giá, đoán 2/3, mặc cả, đấu giá kín, đồng hồ giá, bỏ cọc đất',
+    descEn: '8 lessons for pairs or a class: prisoner’s dilemma, strategy tournament, price war, guess 2/3, bargaining, sealed bids, price clocks, land deposits',
+    descZh: '8 课，可双人或全班：囚徒困境、策略锦标赛、价格战、猜 2/3、讨价还价、密封拍卖、时钟拍卖、土地弃标',
+    accentColor: '#BE123C',
+  },
+  {
     slug: 'kinh-te-nen-tang',
     to: '/mo-phong/kinh-te-nen-tang/',
     titleVi: 'Phòng Thí nghiệm Kinh tế nền tảng',
@@ -325,7 +336,7 @@ export const SIM_MENU_GROUPS: SimMenuGroup[] = [
     titleVi: 'Kinh tế & Tài chính',
     titleEn: 'Economics & Finance',
     titleZh: '经济与金融',
-    slugs: ['tai-chinh-ca-nhan', 'an-toan-so', 'san-vi-mo', 'chinh-sach-tien-te', 'kinh-te-nen-tang', 'khoi-nghiep-goi-von'],
+    slugs: ['tai-chinh-ca-nhan', 'an-toan-so', 'san-vi-mo', 'chinh-sach-tien-te', 'kinh-te-nen-tang', 'ly-thuyet-tro-choi-dau-gia', 'khoi-nghiep-goi-von'],
   },
   {
     id: 'academic',
