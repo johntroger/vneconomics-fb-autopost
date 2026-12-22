@@ -90,7 +90,8 @@ function vneLoadMarketFeedModules(string $feed): void {
     if (in_array($feed, ['commodities', 'commodity_history', 'fuel_vn', 'macro_vn', 'source_check', 'commodity_quotes', 'commodity_candles', 'forex_quotes', 'forex_candles', 'carbon_quotes', 'carbon_candles', 'predictions_live'], true)) {
         require_once __DIR__ . '/core/macro_commodities.php';
     }
-    if (in_array($feed, ['commodity_quotes', 'commodity_candles'], true)) {
+    // forex_sim và carbon_sim dùng chung vneParseYahooQuote() và VNE_SIM_CANDLE_RANGES của commodity_sim
+    if (in_array($feed, ['commodity_quotes', 'commodity_candles', 'forex_quotes', 'forex_candles', 'carbon_quotes', 'carbon_candles'], true)) {
         require_once __DIR__ . '/core/commodity_sim.php';
     }
     if (in_array($feed, ['forex_quotes', 'forex_candles'], true)) {
@@ -99,7 +100,7 @@ function vneLoadMarketFeedModules(string $feed): void {
     if (in_array($feed, ['carbon_quotes', 'carbon_candles', 'predictions_live'], true)) {
         require_once __DIR__ . '/core/carbon_sim.php';
     }
-    if (in_array($feed, ['all', 'defi', 'defi_overview', 'defi_chain_history', 'defi_activity', 'defi_stablecoins', 'defi_yields', 'onchain_network', 'predictions_live'], true)) {
+    if (in_array($feed, ['all', 'defi', 'defi_overview', 'defi_chain_history', 'defi_activity', 'defi_stablecoins', 'defi_yields', 'onchain_network', 'btc_live', 'predictions_live'], true)) {
         require_once __DIR__ . '/core/defi_onchain.php';
     }
     if (in_array($feed, ['agri_prices', 'agri_history'], true)) {
