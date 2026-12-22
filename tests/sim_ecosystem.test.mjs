@@ -53,7 +53,12 @@ test('Sim & NFT mega menu groups cover every SIM_MENU_ITEMS slug exactly once, i
   }
 
   const header = fs.readFileSync(path.join(ROOT, 'src/core/ui/Header.tsx'), 'utf8');
-  assert.match(header, /getSimMenuGroups\(\)/);
+  assert.match(header, /getSimMenuColumns\(\)/);
+  const columns = svc.slice(svc.indexOf('const SIM_MENU_COLUMNS'), svc.indexOf('export function getSimMenuGroups'));
+  assert.deepEqual(
+    [...columns.matchAll(/'([a-z]+)'/g)].map((m) => m[1]).sort(),
+    [...groupsBlock.matchAll(/^    id: '([^']+)'/gm)].map((m) => m[1]).sort(),
+  );
   assert.match(header, /xl:grid-cols-4/);
   const drawer = fs.readFileSync(path.join(ROOT, 'src/core/ui/MobileMenuDrawer.tsx'), 'utf8');
   assert.match(drawer, /getSimMenuGroups\(\)/);

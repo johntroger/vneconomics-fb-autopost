@@ -24,7 +24,7 @@ import { cleanDisplayName } from '../../features/account/profileHelpers.ts';
 const CommandPalette = lazy(() =>
   import('./CommandPalette.tsx').then((m) => ({ default: m.CommandPalette })),
 );
-import { SIM_MENU_ITEMS, getSimMenuGroups } from '../../features/sim/simLabsService.ts';
+import { SIM_MENU_ITEMS, getSimMenuColumns } from '../../features/sim/simLabsService.ts';
 import { MARKET_MENU_ITEMS, getMarketMenuGroups } from '../../features/market/marketFeedService.ts';
 import { useWalletSession } from '../../features/web3/useWalletSession.ts';
 import { tx } from '../i18n/i18nService.ts';
@@ -235,7 +235,7 @@ export const Header: React.FC = () => {
     location.pathname.startsWith('/du-bao') ||
     location.pathname.startsWith('/web3-hub') ||
     SIM_MENU_ITEMS.some((m) => location.pathname.startsWith(m.to));
-  const simGroups = getSimMenuGroups();
+  const simColumns = getSimMenuColumns();
   const marketOverview = MARKET_MENU_ITEMS.find((m) => m.type === 'overview');
   const pickLang = (o: { vi: string; en: string; zh: string }) => (lang === 'zh' ? o.zh : isEn ? o.en : o.vi);
 
@@ -704,36 +704,40 @@ export const Header: React.FC = () => {
                   className="absolute right-0 mt-2 w-[min(calc(100vw-2rem),38rem)] xl:w-[min(calc(100vw-2rem),60rem)] max-h-[calc(100vh-6rem)] overflow-y-auto rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 shadow-xl p-3 z-50"
                 >
                   <div className="grid grid-cols-2 xl:grid-cols-4 gap-x-3 gap-y-4">
-                    {simGroups.map((group) => (
-                      <div key={group.id} role="group" aria-labelledby={`sim-group-${group.id}`} className="min-w-0">
-                        <p
-                          id={`sim-group-${group.id}`}
-                          className="px-2.5 pb-1.5 mb-1 border-b border-paper-200 dark:border-ink-800 text-[10.5px] font-bold uppercase tracking-wide text-ink-500 dark:text-ink-400"
-                        >
-                          {lang === 'zh' ? group.titleZh : isEn ? group.titleEn : group.titleVi}
-                        </p>
-                        {group.items.map((item) => (
-                          <NavLink
-                            key={item.slug}
-                            to={item.to}
-                            role="menuitem"
-                            onClick={() => setSimOpen(false)}
-                            className={({ isActive }) =>
-                              `flex items-start gap-2 px-2.5 py-1.5 text-xs leading-snug rounded-lg transition-colors ${
-                                isActive
-                                  ? 'bg-[#146EBE]/10 text-[#146EBE] dark:text-sky-300 font-bold'
-                                  : 'text-ink-800 dark:text-paper-200 hover:bg-paper-100 dark:hover:bg-ink-800'
-                              }`
-                            }
-                          >
-                            <span
-                              className="mt-[5px] w-2 h-2 rounded-full shrink-0"
-                              style={{ backgroundColor: item.accentColor }}
-                            />
-                            <span className="font-semibold">
-                              {lang === 'zh' ? item.titleZh : isEn ? item.titleEn : item.titleVi}
-                            </span>
-                          </NavLink>
+                    {simColumns.map((column) => (
+                      <div key={column[0].id} className="min-w-0 space-y-4">
+                        {column.map((group) => (
+                          <div key={group.id} role="group" aria-labelledby={`sim-group-${group.id}`} className="min-w-0">
+                            <p
+                              id={`sim-group-${group.id}`}
+                              className="px-2.5 pb-1.5 mb-1 border-b border-paper-200 dark:border-ink-800 text-[10.5px] font-bold uppercase tracking-wide text-ink-500 dark:text-ink-400"
+                            >
+                              {lang === 'zh' ? group.titleZh : isEn ? group.titleEn : group.titleVi}
+                            </p>
+                            {group.items.map((item) => (
+                              <NavLink
+                                key={item.slug}
+                                to={item.to}
+                                role="menuitem"
+                                onClick={() => setSimOpen(false)}
+                                className={({ isActive }) =>
+                                  `flex items-start gap-2 px-2.5 py-1.5 text-xs leading-snug rounded-lg transition-colors ${
+                                    isActive
+                                      ? 'bg-[#146EBE]/10 text-[#146EBE] dark:text-sky-300 font-bold'
+                                      : 'text-ink-800 dark:text-paper-200 hover:bg-paper-100 dark:hover:bg-ink-800'
+                                  }`
+                                }
+                              >
+                                <span
+                                  className="mt-[5px] w-2 h-2 rounded-full shrink-0"
+                                  style={{ backgroundColor: item.accentColor }}
+                                />
+                                <span className="font-semibold">
+                                  {lang === 'zh' ? item.titleZh : isEn ? item.titleEn : item.titleVi}
+                                </span>
+                              </NavLink>
+                            ))}
+                          </div>
                         ))}
                       </div>
                     ))}
