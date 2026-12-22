@@ -84,7 +84,6 @@ import {
 } from './profileHelpers.ts';
 import { ProfileSettingsTab } from './ProfileSettingsTab.tsx';
 import {
-  deriveHandleFromEmail,
   ensureUserProfileRegistered,
   fetchPublicProfileByHandle,
   getAllPublicProfiles,
@@ -431,9 +430,11 @@ export const PublicProfilePage: React.FC<PublicProfilePageProps> = ({ forcedHand
 
   const handleAuthSuccess = (saved: UserAccountProfile) => {
     setCurrentUser(saved);
-    const derived = deriveHandleFromEmail(saved.email, saved.displayName, saved.uid);
-    void ensureUserProfileRegistered(saved, collectLocalProfileStats({ ownedNftCount: ownerNfts.length }));
-    navigate(getPublicProfilePath(derived), { replace: true });
+    // Chờ máy chủ cấp handle: phần trước @ của email có thể đã thuộc về người khác
+    void ensureUserProfileRegistered(saved, collectLocalProfileStats({ ownedNftCount: ownerNfts.length })).then(
+      (registered) =>
+        navigate(getPublicProfilePath(registered?.custom_handle || getCurrentUserOriginalHandle()), { replace: true }),
+    );
   };
 
   // Respect private profile visibility when viewed by another visitor

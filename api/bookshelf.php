@@ -8,6 +8,7 @@ declare(strict_types=1);
  */
 
 require_once __DIR__ . '/core/bootstrap.php';
+require_once __DIR__ . '/core/profile_identity.php';
 
 vneBootstrapApi();
 vneEnforceRateLimit('bookshelf', 45, 60);
@@ -62,37 +63,22 @@ function ensureBookshelfSocialTables(PDO $pdo): void {
 }
 
 function resolveUserPublicHandle(PDO $pdo, array $userRow): array {
-    $email = (string)($userRow['email'] ?? '');
-    $origHandle = '';
-    if ($email !== '' && str_contains($email, '@')) {
-        $origHandle = strtolower((string)preg_replace('/[^a-z0-9_-]/i', '', explode('@', $email)[0]));
-    }
-    if ($origHandle === '') {
-        $origHandle = strtolower((string)preg_replace('/[^a-z0-9_-]/i', '', (string)($userRow['slug'] ?? 'reader-' . $userRow['id'])));
-    }
+    $pRow = null;
+    try {
+        $pRow = vneFindProfileByUid($pdo, (string)($userRow['firebase_uid'] ?? ''));
+    } catch (PDOException $e) {}
+    $slug = vneSanitizeProfileHandle((string)($userRow['slug'] ?? ''));
+    $origHandle = strtolower((string)($pRow['original_handle'] ?? '')) ?: ($slug !== '' ? $slug : 'reader-' . $userRow['id']);
 
     $customHandle = $origHandle;
     $displayName = (string)($userRow['display_name'] ?? 'Độc giả VNEconomics');
     $avatarUrl = (string)($userRow['avatar_url'] ?? '');
 
-    try {
-        $pStmt = $pdo->prepare(
-            "SELECT custom_handle, display_name, avatar_url FROM vne_public_profiles WHERE original_handle = :oh LIMIT 1"
-        );
-        $pStmt->execute([':oh' => $origHandle]);
-        $pRow = $pStmt->fetch();
-        if ($pRow) {
-            if (!empty($pRow['custom_handle'])) {
-                $customHandle = strtolower((string)$pRow['custom_handle']);
-            }
-            if (!empty($pRow['display_name'])) {
-                $displayName = (string)$pRow['display_name'];
-            }
-            if (!empty($pRow['avatar_url'])) {
-                $avatarUrl = (string)$pRow['avatar_url'];
-            }
-        }
-    } catch (PDOException $e) {}
+    if ($pRow) {
+        $customHandle = strtolower((string)($pRow['custom_handle'] ?? '')) ?: $customHandle;
+        $displayName = (string)($pRow['display_name'] ?? '') ?: $displayName;
+        $avatarUrl = (string)($pRow['avatar_url'] ?? '') ?: $avatarUrl;
+    }
 
     return [
         'handle' => $customHandle ?: $origHandle,
@@ -164,39 +150,35 @@ if ($method === 'GET' && isset($_GET['handle']) && trim((string)$_GET['handle'])
         vneJsonError('Handle không hợp lệ.', 400, 'INVALID_HANDLE');
     }
 
-    $ownerProfile = null;
-    if ($pdo) {
-        try {
-            $pStmt = $pdo->prepare(
-                "SELECT original_handle, custom_handle, display_name, bio, location, specialty_tag, avatar_url
-                 FROM vne_public_profiles
-                 WHERE custom_handle = :h1 OR original_handle = :h2 LIMIT 1"
-            );
-            $pStmt->execute([':h1' => $handle, ':h2' => $handle]);
-            $pRow = $pStmt->fetch();
-            if ($pRow) {
-                $ownerProfile = $pRow;
-            }
-        } catch (PDOException $e) {
-            error_log('Public bookshelf profile lookup error: ' . $e->getMessage());
-        }
+    try {
+        $ownerProfile = vneFindProfileByHandle($pdo, $handle);
+    } catch (PDOException $e) {
+        // Không đọc được chế độ riêng tư thì không trả tủ sách
+        error_log('Public bookshelf profile lookup error: ' . $e->getMessage());
+        vneJsonError('Không thể tải tủ sách lúc này.', 503, 'DB_UNAVAILABLE');
     }
 
-    if (!$ownerProfile) {
-        $profilesFile = dirname(__DIR__) . '/data/public_profiles.json';
-        if (file_exists($profilesFile)) {
-            $decoded = json_decode((string)@file_get_contents($profilesFile), true);
-            if (is_array($decoded)) {
-                foreach ($decoded as $cfg) {
-                    if (
-                        strtolower((string)($cfg['custom_handle'] ?? '')) === $handle ||
-                        strtolower((string)($cfg['original_handle'] ?? '')) === $handle
-                    ) {
-                        $ownerProfile = $cfg;
-                        break;
-                    }
-                }
-            }
+    if ($ownerProfile !== null && array_key_exists('is_public', $ownerProfile) && empty($ownerProfile['is_public'])) {
+        $bearer = vneGetBearerToken();
+        $viewer = $bearer !== '' ? vneVerifyFirebaseToken($bearer) : null;
+        if (!$viewer || !vneClaimsOwnProfile($pdo, $viewer, $ownerProfile)) {
+            vneJsonSuccess([
+                'found' => true,
+                'isPrivate' => true,
+                'owner' => [
+                    'handle' => strtolower((string)($ownerProfile['custom_handle'] ?? $handle)),
+                    'originalHandle' => strtolower((string)($ownerProfile['original_handle'] ?? $handle)),
+                    'displayName' => (string)($ownerProfile['display_name'] ?? '@' . $handle),
+                    'bio' => '',
+                    'location' => '',
+                    'specialtyTag' => '',
+                    'avatarUrl' => '',
+                ],
+                'books' => [],
+                'notes' => [],
+                'discussionsByNote' => (object)[],
+                'likesByNote' => (object)[],
+            ]);
         }
     }
 
@@ -210,14 +192,13 @@ if ($method === 'GET' && isset($_GET['handle']) && trim((string)$_GET['handle'])
     if ($pdo) {
         try {
             ensureBookshelfSocialTables($pdo);
+            // Tủ sách đi theo UID của hồ sơ; hồ sơ cũ chưa có UID thì theo đường dẫn đã đăng ký
+            $ownerUid = (string)($ownerProfile['firebase_uid'] ?? '');
             $uStmt = $pdo->prepare(
-                "SELECT id, display_name, avatar_url, bio
-                 FROM users
-                 WHERE slug = :slug
-                    OR LOWER(SUBSTRING_INDEX(COALESCE(email, ''), '@', 1)) = :orig
-                 LIMIT 1"
+                "SELECT id, display_name, avatar_url, bio FROM users
+                 WHERE " . ($ownerUid !== '' ? 'firebase_uid = :a' : 'slug IN (:a, :b)') . " ORDER BY id ASC LIMIT 1"
             );
-            $uStmt->execute([':slug' => $handle, ':orig' => $origHandle]);
+            $uStmt->execute($ownerUid !== '' ? [':a' => $ownerUid] : [':a' => $origHandle, ':b' => $effectiveHandle]);
             $userRow = $uStmt->fetch() ?: null;
 
             if ($userRow) {
@@ -273,7 +254,7 @@ if (!$pdo) {
 ensureBookshelfSocialTables($pdo);
 
 $uid = (string)$claims['sub'];
-$userStmt = $pdo->prepare("SELECT id, email, slug, display_name, avatar_url FROM users WHERE firebase_uid = :uid LIMIT 1");
+$userStmt = $pdo->prepare("SELECT id, firebase_uid, slug, display_name, avatar_url FROM users WHERE firebase_uid = :uid LIMIT 1");
 $userStmt->execute([':uid' => $uid]);
 $user = $userStmt->fetch();
 if (!$user) {
