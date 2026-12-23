@@ -1,30 +1,35 @@
 #!/usr/bin/env bash
 # Tải dist-delta/ (và dist/index.html sau cùng) lên Plesk qua FTPS. Dùng chung cho deploy và quay lui.
 #   ftps-upload.sh <co-index: true|false>
-# Cần: PLESK_FTP_SERVER, PLESK_FTP_USERNAME, PLESK_FTP_PASSWORD. Tùy chọn: PLESK_TLS_NAME (tên trên chứng chỉ).
+# Cần: PLESK_FTP_SERVER, PLESK_FTP_USERNAME, PLESK_FTP_PASSWORD.
 set -uo pipefail
 WITH_INDEX="${1:-true}"
 FTP_HOST="${PLESK_FTP_SERVER#ftp://}"
 FTP_HOST="${FTP_HOST#ftps://}"
 FTP_HOST="${FTP_HOST%/}"
 
-# Tìm tên mà chứng chỉ của máy chủ xác nhận (chỉ bắt tay TLS, không đăng nhập)
+# Tên máy chủ được tin, lưu dạng SHA-256 vì kho mã công khai. Đổi hosting thì thêm: printf 'ten.may.chu' | sha256sum
+TRUSTED="262cfd1c48c1df5bb7648ca18ebf8f3f8932177c4e9e7c6bbea6a60a5189dcbf a5d255c8c61f0798fcdfe179ca5724cf8a40a87f56aa51dbc47945f1655e7ad1"
+
+# Tìm tên được tin trong chứng chỉ, rồi bắt tay lại và buộc chứng chỉ hợp lệ với đúng tên đó (chưa đăng nhập)
 FTP_NAME=""
-for name in "${PLESK_TLS_NAME:-}" "$FTP_HOST" vneconomics.com; do
-  [ -z "$name" ] && continue
+NAMES=$(timeout 30 openssl s_client -starttls ftp -connect "$FTP_HOST:21" </dev/null 2>/dev/null \
+  | openssl x509 -noout -ext subjectAltName 2>/dev/null | grep -o 'DNS:[^, ]*' | cut -d: -f2)
+for name in $NAMES; do
+  case " $TRUSTED " in *" $(printf '%s' "$name" | sha256sum | cut -d' ' -f1) "*) ;; *) continue ;; esac
+  name="${name/#\*/ftp}"
   if timeout 30 openssl s_client -starttls ftp -connect "$FTP_HOST:21" -servername "$name" \
-      -verify_hostname "$name" -verify_return_error </dev/null >/dev/null 2>tls.log; then
+      -verify_hostname "$name" -verify_return_error </dev/null >/dev/null 2>&1; then
     FTP_NAME="$name"; break
   fi
-  echo "Một tên không khớp chứng chỉ: $(grep -m1 -o 'verify error.*' tls.log || echo 'không bắt tay được')"
 done
-rm -f tls.log
 if [ -n "$FTP_NAME" ]; then
-  echo "Chứng chỉ FTPS hợp lệ."
+  echo "::add-mask::$FTP_NAME"
+  echo "Chứng chỉ FTPS hợp lệ, tên máy chủ khớp."
   TLS=(--ssl-reqd --connect-to "$FTP_NAME:21:$FTP_HOST:21")
   LFTP_VERIFY=true
 else
-  echo "::warning::Chưa xác minh được chứng chỉ FTPS của máy chủ."
+  echo "::warning::Chưa xác minh được chứng chỉ FTPS của máy chủ ($(echo "$NAMES" | grep -c .) tên trong chứng chỉ)."
   FTP_NAME="$FTP_HOST"
   TLS=(--ssl-reqd --insecure)
   LFTP_VERIFY=false

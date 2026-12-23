@@ -34,7 +34,6 @@ jobs:
       PLESK_FTP_SERVER: ${{ secrets.PLESK_FTP_SERVER }}
       PLESK_FTP_USERNAME: ${{ secrets.PLESK_FTP_USERNAME }}
       PLESK_FTP_PASSWORD: ${{ secrets.PLESK_FTP_PASSWORD }}
-      PLESK_TLS_NAME: ${{ secrets.PLESK_TLS_NAME }}
       PLESK_WEBHOOK: ${{ secrets.PLESK_GIT_WEBHOOK_URL }}
       VNE_ADMIN_TOKEN: ${{ secrets.VNE_ADMIN_TOKEN }}
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
