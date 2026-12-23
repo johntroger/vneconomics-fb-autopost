@@ -3,7 +3,7 @@
  * BẢN THỬ TRƯỚC KHI GỘP MÃ: dựng cả trang trên máy này (PHP + MySQL + bản build), mở các trang bằng
  * trình duyệt thật, rồi sao lưu, phá dữ liệu và khôi phục. Không chạm trang thật, không gọi ra ngoài.
  *   DB_HOST=127.0.0.1 DB_PORT=3306 DB_USER=root DB_PASS=root node scripts/site-check.mjs [--dist=dist]
- * Cần: php, bản build trong dist/, gói playwright có Chromium.
+ * Cần: php, bản build trong dist/, gói playwright và Chromium (hoặc BROWSER_CHANNEL=chrome).
  */
 import { execFile, spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
@@ -52,7 +52,7 @@ const PAGES = [
 
 async function browse() {
   const { chromium } = createRequire(import.meta.url)('playwright');
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL });
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   await context.route((u) => u.hostname !== 'localhost', (r) => r.abort());
   const queue = [...PAGES];

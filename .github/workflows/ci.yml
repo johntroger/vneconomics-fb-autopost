@@ -47,11 +47,11 @@ jobs:
           sudo systemctl start mysql
           npx vite build &
           BUILD=$!
-          npm install --no-save --no-audit --no-fund playwright@1.56.1
-          npx playwright install --with-deps chromium-headless-shell
+          npm install --no-save --no-audit --no-fund --ignore-scripts playwright@1.56.1
           wait "$BUILD"
       - name: Mở trang, sao lưu, khôi phục
         env:
           DB_USER: root
           DB_PASS: root
+          BROWSER_CHANNEL: chrome # Chrome có sẵn trên máy GitHub
         run: node scripts/site-check.mjs
