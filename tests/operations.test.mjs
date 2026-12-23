@@ -137,3 +137,23 @@ test('Each release is kept on the production branch so a rollback has something 
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('Deploy never sends the FTPS password without a verified certificate', () => {
+  const sh = fs.readFileSync(path.join(ROOT, 'scripts/deploy/ftps-upload.sh'), 'utf8');
+  assert.doesNotMatch(sh, /--insecure|verify-certificate false|curl[^\n]* -k/);
+  // Máy chủ không có chứng chỉ được tin: dừng, không gọi curl
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'vne-tls-'));
+  try {
+    for (const [name, body] of [['openssl', 'exit 1'], ['sleep', 'exit 0'], ['curl', `touch ${dir}/curl-da-chay`]]) {
+      fs.writeFileSync(path.join(dir, name), `#!/bin/sh\n${body}\n`, { mode: 0o755 });
+    }
+    const r = spawnSync('bash', [path.join(ROOT, 'scripts/deploy/ftps-upload.sh'), 'true'], {
+      cwd: dir, encoding: 'utf8', env: { PATH: `${dir}:${process.env.PATH}`, PLESK_FTP_SERVER: 'may-chu.test', PLESK_FTP_USERNAME: 'u', PLESK_FTP_PASSWORD: 'p' },
+    });
+    assert.equal(r.status, 1, r.stdout);
+    assert.match(r.stdout, /dừng trước khi gửi mật khẩu/);
+    assert.ok(!fs.existsSync(path.join(dir, 'curl-da-chay')));
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
