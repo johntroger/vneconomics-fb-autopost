@@ -115,6 +115,19 @@ try {
   const bot = await get('/', { headers: { 'User-Agent': 'Googlebot' } });
   check('Trang chủ cho bot có dữ liệu cấu trúc', bot.body.includes('application/ld+json'), bot.body.slice(0, 200));
 
+  // Hồ sơ riêng tư đang nằm trong JSON phải giữ riêng tư khi thêm cột vào MySQL
+  await sql(`ALTER TABLE vne_public_profiles ${['firebase_uid', 'role_label', 'target_goal', 'organization', 'cover_theme', 'social_links_json', 'stats_json', 'is_public', 'created_at'].map((c) => `DROP COLUMN ${c}`).join(', ')}`);
+  await sql("INSERT INTO vne_public_profiles (original_handle, custom_handle, display_name, bio) VALUES ('kin', 'kin', 'Hồ sơ kín', 'bí mật'), ('mo', 'mo', 'Hồ sơ mở', 'ai cũng xem')");
+  fs.mkdirSync(path.join(site, 'data'), { recursive: true });
+  const saved = (handle, isPublic) => ({ original_handle: handle, custom_handle: handle, firebase_uid: `uid-${handle}`, display_name: handle, role_label: 'Giảng viên', social_links: { website: 'https://example.test' }, stats: {}, is_public: isPublic, created_at: '2026-03-04' });
+  fs.writeFileSync(path.join(site, 'data/public_profiles.json'), JSON.stringify({ kin: saved('kin', false), mo: saved('mo', true) }));
+  const moved = await php('api/migrate.php', '--apply');
+  const rows = await sql('SELECT original_handle, firebase_uid, role_label, is_public, DATE(created_at) AS d FROM vne_public_profiles ORDER BY original_handle');
+  check('Chép hồ sơ từ JSON sang cột mới', moved.code === 0 && /chép 2 hồ sơ/.test(moved.out) && JSON.stringify(rows).includes('uid-kin') && JSON.stringify(rows).includes('Giảng viên') && JSON.stringify(rows).includes('2026-03-0'), moved.err + moved.out + JSON.stringify(rows));
+  const hidden = await get('/api/profiles.php?handle=kin');
+  const shown = await get('/api/profiles.php?handle=mo');
+  check('Hồ sơ riêng tư vẫn riêng tư', !hidden.body.includes('bí mật') && shown.body.includes('ai cũng xem'), hidden.body.slice(0, 200) + shown.body.slice(0, 200));
+
   await browse();
 
   // Lỗi trình duyệt được ghi lại, không kèm email và mã dài
