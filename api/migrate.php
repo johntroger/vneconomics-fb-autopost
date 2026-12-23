@@ -15,6 +15,7 @@ if (PHP_SAPI !== 'cli') {
 require_once __DIR__ . '/core/bootstrap.php';
 require_once __DIR__ . '/core/db_backup.php';
 require_once __DIR__ . '/core/migrations.php';
+require_once __DIR__ . '/core/profile_identity.php';
 @set_time_limit(0);
 umask(0077);
 
@@ -49,6 +50,10 @@ try {
                 $backedUp = true;
             }
             $note = ' -> đã chạy ' . vneApplyMigration($pdo, $name, $s['steps']) . ' lệnh';
+            // Cột mới mang giá trị mặc định là công khai, còn lựa chọn thật của người dùng đang nằm trong tệp JSON
+            if (in_array('vne_public_profiles.is_public', $s['missing'], true)) {
+                $note .= ', chép ' . vneCopyProfilesFromJson($pdo) . ' hồ sơ';
+            }
         }
         echo str_pad($name, 42) . $labels[$s['state']] . ($s['missing'] ? ' (' . implode(', ', $s['missing']) . ')' : '') . $note . "\n";
     }
