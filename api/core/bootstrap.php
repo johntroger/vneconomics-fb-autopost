@@ -13,6 +13,9 @@ require_once __DIR__ . '/cache.php';
 require_once __DIR__ . '/rate_limit.php';
 require_once __DIR__ . '/sanitizer.php';
 require_once __DIR__ . '/jwt_verify.php';
+require_once __DIR__ . '/ops.php';
+
+vneOpsWatchFatalErrors();
 
 function vneBootstrapApi(): array {
     $host = $_SERVER['HTTP_HOST'] ?? '';

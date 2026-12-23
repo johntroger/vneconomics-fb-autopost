@@ -1,0 +1,79 @@
+name: Quay lui trang thật
+
+# Actions > "Quay lui trang thật" > Run workflow. Đưa vneconomics.com về bản trước đó.
+# Chỉ đổi mã và tệp tĩnh; không đổi cơ sở dữ liệu. Lần push kế tiếp lên main vẫn deploy như thường,
+# nên sau khi quay lui cần sửa hoặc revert thay đổi gây lỗi trên main.
+on:
+  workflow_dispatch:
+    inputs:
+      steps:
+        description: 'Lùi mấy bản (1 = bản ngay trước)'
+        required: true
+        default: '1'
+      dry_run:
+        description: 'Chỉ xem sẽ đổi gì, không tải lên'
+        type: boolean
+        default: true
+
+concurrency:
+  group: deploy-plesk-vneconomics
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      STEPS: ${{ inputs.steps }}
+      DRY_RUN: ${{ inputs.dry_run }}
+      PLESK_FTP_SERVER: ${{ secrets.PLESK_FTP_SERVER }}
+      PLESK_FTP_USERNAME: ${{ secrets.PLESK_FTP_USERNAME }}
+      PLESK_FTP_PASSWORD: ${{ secrets.PLESK_FTP_PASSWORD }}
+      PLESK_TLS_NAME: ${{ secrets.PLESK_TLS_NAME }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Chọn bản cần về
+        run: |
+          case "$STEPS" in ''|*[!0-9]*|0) echo "::error::Số bản phải là số nguyên từ 1."; exit 1;; esac
+          git fetch -q --depth="$((STEPS + 1))" origin production
+          CURRENT=$(git rev-parse FETCH_HEAD)
+          if ! TARGET=$(git rev-parse -q --verify "FETCH_HEAD~$STEPS"); then
+            echo "::error::Nhánh production chưa có đủ $STEPS bản cũ."; exit 1
+          fi
+          echo "Đang chạy: $(git log -1 --format='%cd %s' "$CURRENT")"
+          echo "Quay về:   $(git log -1 --format='%cd %s' "$TARGET")"
+          mkdir -p dist "$RUNNER_TEMP/now"
+          git archive "$TARGET" | tar -x -C dist
+          git archive "$CURRENT" | tar -x -C "$RUNNER_TEMP/now"
+          node scripts/prepare-ftps-delta.mjs ./dist "$RUNNER_TEMP/now" ./dist-delta
+          (cd dist-delta && find . -type f | head -50)
+          echo "TARGET_NOTE=$(git log -1 --format=%s "$TARGET")" >> "$GITHUB_ENV"
+      - name: Đưa lên trang thật
+        if: ${{ !inputs.dry_run }}
+        run: |
+          rm -rf dist-cdn && mkdir -p dist-cdn
+          for d in assets posts-content products-content course-lessons; do
+            [ -d "dist/$d" ] && cp -r "dist/$d" "dist-cdn/$d"
+          done
+          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then npx --yes wrangler@latest deploy; fi
+          scripts/deploy/ftps-upload.sh true
+      - name: Ghi lại bản đang chạy
+        if: ${{ !inputs.dry_run }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          scripts/deploy/record-production.sh dist replace "rollback: ${TARGET_NOTE}"
+      - name: Kiểm tra trang thật
+        if: ${{ !inputs.dry_run }}
+        run: |
+          code=0
+          node scripts/smoke-test.mjs || code=$?
+          [ "$code" = 0 ] || [ "$code" = 75 ]

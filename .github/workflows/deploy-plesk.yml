@@ -34,6 +34,7 @@ jobs:
       PLESK_FTP_SERVER: ${{ secrets.PLESK_FTP_SERVER }}
       PLESK_FTP_USERNAME: ${{ secrets.PLESK_FTP_USERNAME }}
       PLESK_FTP_PASSWORD: ${{ secrets.PLESK_FTP_PASSWORD }}
+      PLESK_TLS_NAME: ${{ secrets.PLESK_TLS_NAME }}
       PLESK_WEBHOOK: ${{ secrets.PLESK_GIT_WEBHOOK_URL }}
       VNE_ADMIN_TOKEN: ${{ secrets.VNE_ADMIN_TOKEN }}
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -179,61 +180,10 @@ jobs:
             node scripts/prepare-ftps-delta.mjs ./dist "$PREV_DIR" ./dist-delta
           fi
 
-          DELTA_COUNT=$(find ./dist-delta -type f | wc -l)
-          echo "Uploading $DELTA_COUNT changed file(s) to Plesk (php_only=$PHP_ONLY)..."
-
-          FTP_HOST="${PLESK_FTP_SERVER#ftp://}"
-          FTP_HOST="${FTP_HOST#ftps://}"
-          FTP_HOST="${FTP_HOST%/}"
-
-          upload_fast_curl() {
-            if [ "$DELTA_COUNT" -gt 0 ]; then
-              (cd ./dist-delta && find . -type f -printf '%P\n') \
-                | grep -Ev '^(api/config\.php|api/cache/|api/data/|uploads/|\.well-known/)' \
-                | xargs -r -n1 -P 4 -I{} bash -c '
-                    rel="$1"
-                    curl --silent --show-error --fail --ssl-reqd --insecure --ftp-create-dirs \
-                      --connect-timeout 20 --max-time 60 --retry 3 --retry-delay 3 \
-                      -u "$PLESK_FTP_USERNAME:$PLESK_FTP_PASSWORD" \
-                      -T "./dist-delta/$rel" "ftp://$FTP_HOST/$rel"
-                  ' _ {} || return 1
-            fi
-            if [ "$PHP_ONLY" != "true" ] && [ -f "./dist/index.html" ]; then
-              curl --silent --show-error --fail --ssl-reqd --insecure \
-                --connect-timeout 20 --max-time 60 --retry 3 --retry-delay 3 \
-                -u "$PLESK_FTP_USERNAME:$PLESK_FTP_PASSWORD" \
-                -T "./dist/index.html" "ftp://$FTP_HOST/index.html" || return 1
-            fi
-          }
-
-          upload_lftp() {
-            command -v lftp >/dev/null 2>&1 || sudo apt-get install -y -qq --no-install-recommends lftp || (sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends lftp)
-          lftp -u "$PLESK_FTP_USERNAME","$PLESK_FTP_PASSWORD" "$PLESK_FTP_SERVER" <<LFTP_EOF
-          set cmd:fail-exit true
-          set ftp:ssl-allow true
-          set ftp:ssl-force true
-          set ftp:ssl-protect-data true
-          set ssl:verify-certificate false
-          set net:timeout 30
-          set net:max-retries 5
-          set net:reconnect-interval-base 3
-          $( [ "$DELTA_COUNT" -gt 0 ] && echo "mirror --reverse --no-perms --parallel=4 --verbose --exclude ^api/config\.php$ --exclude ^api/cache/ --exclude ^api/data/ --exclude ^uploads/ --exclude ^\.well-known/ ./dist-delta /" || echo "echo No non-index delta files" )
-          $( [ "$PHP_ONLY" != "true" ] && echo "put ./dist/index.html -o /index.html" || echo "echo PHP-only mode: keeping index.html" )
-          bye
-          LFTP_EOF
-          }
-
-          export FTP_HOST PLESK_FTP_USERNAME PLESK_FTP_PASSWORD
           UPLOAD_OK=0
-          for attempt in 1 2 3; do
-            if [ "$DELTA_COUNT" -le 120 ]; then
-              if upload_fast_curl; then UPLOAD_OK=1; break; fi
-            else
-              if upload_lftp; then UPLOAD_OK=1; break; fi
-            fi
-            echo "FTPS lượt $attempt/3 không xong."
-            if [ "$attempt" -lt 3 ]; then sleep $((attempt * 15)); fi
-          done
+          WITH_INDEX=true
+          [ "$PHP_ONLY" = "true" ] && WITH_INDEX=false
+          if scripts/deploy/ftps-upload.sh "$WITH_INDEX"; then UPLOAD_OK=1; fi
 
           if [ -n "$CF_PID" ]; then
             CF_STATUS=0
@@ -245,21 +195,19 @@ jobs:
             fi
           fi
 
-          if [ "$UPLOAD_OK" -ne 1 ]; then
-            echo "::error::Không tải được lên Plesk qua FTPS sau 3 lượt."
-            exit 1
-          fi
+          [ "$UPLOAD_OK" = 1 ]
 
-      - name: 9. Sync 'production' Branch (Git Release Archive)
-        if: steps.scope.outputs.php_only != 'true'
+      # Giữ lịch sử từng bản đã lên trang thật; workflow "Quay lui" dùng nhánh này
+      - name: 9. Record release on the 'production' branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PHP_ONLY: ${{ steps.scope.outputs.php_only }}
         run: |
-          cd dist
-          git init -b production
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git commit -m "deploy: sync production build to Plesk (${GITHUB_SHA::7})"
-          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" production
+          if [ "$PHP_ONLY" = "true" ]; then
+            scripts/deploy/record-production.sh dist-delta overlay "deploy: ${GITHUB_SHA::7} (chỉ PHP)"
+          else
+            scripts/deploy/record-production.sh dist replace "deploy: ${GITHUB_SHA::7}"
+          fi
 
       - name: 10. Trigger Plesk Git Webhook (Fallback when FTPS not configured)
         if: env.PLESK_FTP_SERVER == '' && env.PLESK_WEBHOOK != ''

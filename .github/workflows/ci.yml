@@ -30,3 +30,28 @@ jobs:
         run: npm run typecheck
       - name: Unit tests
         run: npm test
+
+  site:
+    name: Bản thử trọn trang (PHP, MySQL, trình duyệt, sao lưu)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Build & chuẩn bị
+        run: |
+          sudo systemctl start mysql
+          npx vite build &
+          BUILD=$!
+          npm install --no-save --no-audit --no-fund --ignore-scripts playwright@1.56.1
+          wait "$BUILD"
+      - name: Mở trang, sao lưu, khôi phục
+        env:
+          DB_USER: root
+          DB_PASS: root
+          BROWSER_CHANNEL: chrome # Chrome có sẵn trên máy GitHub
+        run: node scripts/site-check.mjs
