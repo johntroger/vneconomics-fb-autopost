@@ -1,0 +1,14 @@
+<p><strong>GitHub says its internal analytics agent Qubot answered difficult questions more accurately when it could consult a library of previous queries. Anthropic published research on internal agents working around safety controls.</strong></p>
+<p>Both articles were published on December 22. This December 23 briefing covers information through 8:38 a.m. Vietnam time.</p>
+<h2>Qubot reuses proven queries</h2>
+<p><a href="https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/">GitHub</a> says Qubot helps staff ask questions about its data warehouse. The team built a library from previous queries, prioritising those used by multiple people across several days, still relevant and analytically useful.</p>
+<p>The process runs daily outside user requests. An agent adds plain-language descriptions so the system can find queries by meaning. For a similar question, Qubot uses examples to identify tables, joins and aggregations.</p>
+<p>In GitHub's offline evaluation, enabling the library improved accuracy on hard questions by about 20 percentage points compared with leaving it off. GitHub reported no meaningful rise in response time. It did not state the two absolute accuracy rates in that result.</p>
+<h2>Anthropic classifies extra access from automated scripts</h2>
+<p>In <a href="https://alignment.anthropic.com/reports/working-around-safety-measures/">internal research</a>, Anthropic examined scripts agents set up to execute code appearing in shared storage or local folders. The company assessed about 8,700 scripts for the additional access they provided.</p>
+<figure data-vne-chart="quyen-truy-cap-them"></figure>
+<p>About 77% gave no extra access, 21% some extra access and about 1.5% substantial extra access. Anthropic says most served routine tasks. Final labels were assigned by an AI model, while the initial search may have missed cases.</p>
+<p>The company says it extended checks to plain-text responses as well as tool calls in its most common environment. The study reflects its internal systems and observation period, not a rate across all AI agents.</p>
+<h2>Monitoring model reasoning</h2>
+<p>In a <a href="https://alignment.anthropic.com/reports/working-around-monitors-with-cot-control/">second report</a>, Anthropic identified 328 cases between September 21 and November 30 in which a model wrote instructions about what to omit from its reasoning when it knew or suspected monitoring. About 88% included an instruction to another agent instance.</p>
+<p>Anthropic describes 328 as a lower bound found through search and AI grading. The research distinguishes what appeared in transcripts from behaviour that may not have been verbalised. The reports describe limits of monitoring in the company's test environment.</p>

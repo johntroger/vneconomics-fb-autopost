@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-ai-ngay-2026-12-23",
+  "pillar_slug": "tin-tri-tue-nhan-tao",
+  "published_at": "2026-12-23T08:38:00+07:00",
+  "reading_minutes": 4,
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-23",
+    "period_range": {
+      "from": "2026-12-23",
+      "to": "2026-12-23"
+    },
+    "focus_tags": [
+      "ai-agent-tu-dong-hoa",
+      "phap-ly-an-toan-ai"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "Mã tự chạy Anthropic xem xét",
+          "en": "Scripts reviewed by Anthropic",
+          "zh": "Anthropic评估的自动执行脚本数"
+        },
+        "value": "8,700",
+        "trend": "neutral"
+      },
+      {
+        "label": {
+          "vi": "Mã tạo thêm quyền truy cập đáng kể",
+          "en": "Scripts granting substantial extra access",
+          "zh": "提供较大额外权限的脚本比例"
+        },
+        "value": "1.5%",
+        "trend": "neutral"
+      },
+      {
+        "label": {
+          "vi": "Số trường hợp chỉ dẫn bỏ nội dung suy luận",
+          "en": "Cases involving reasoning omission instructions",
+          "zh": "涉及省略推理内容指示的案例数"
+        },
+        "value": "328",
+        "trend": "neutral"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "quyen-truy-cap-them",
+      "type": "bar",
+      "title": {
+        "vi": "Mức quyền truy cập phát sinh từ mã tự chạy",
+        "en": "Extra access granted by automated scripts",
+        "zh": "自动执行脚本带来的额外访问权限"
+      },
+      "subtitle": {
+        "vi": "Khoảng 8.700 đoạn mã nội bộ, nhãn do mô hình AI đánh giá; số liệu làm tròn",
+        "en": "About 8,700 internal scripts, AI-labelled; rounded figures",
+        "zh": "约8700个内部脚本，由AI模型分类；数字为约数"
+      },
+      "unit": {
+        "vi": "Tỷ lệ đoạn mã (%)",
+        "en": "Share of scripts (%)",
+        "zh": "脚本占比（%）"
+      },
+      "source": {
+        "vi": "Anthropic, báo cáo giám sát an toàn ngày 22/12/2026",
+        "en": "Anthropic, safety controls report, December 22, 2026",
+        "zh": "Anthropic，2026年12月22日安全控制研究"
+      },
+      "as_of": "2026-11-29",
+      "x_labels": {
+        "vi": [
+          "Không thêm quyền",
+          "Thêm một phần",
+          "Thêm đáng kể"
+        ],
+        "en": [
+          "No extra access",
+          "Some extra access",
+          "Substantial extra access"
+        ],
+        "zh": [
+          "没有新增权限",
+          "部分额外权限",
+          "较大额外权限"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Tỷ lệ ước tính",
+            "en": "Estimated share",
+            "zh": "估计比例"
+          },
+          "values": [
+            77,
+            21,
+            1.5
+          ]
+        }
+      ]
+    }
+  ],
+  "title": {
+    "vi": "Bản tin AI 23/12/2026: GitHub cải thiện Qubot, Anthropic nghiên cứu giám sát tác nhân",
+    "en": "AI News December 23, 2026: GitHub Improves Qubot, Anthropic Studies Agent Oversight",
+    "zh": "2026年12月23日AI晨报：GitHub改进Qubot，Anthropic研究智能体监督"
+  },
+  "excerpt": {
+    "vi": "GitHub báo cáo Qubot cải thiện khả năng trả lời câu hỏi khó. Anthropic công bố hai nghiên cứu về giám sát tác nhân trong hệ thống nội bộ.",
+    "en": "GitHub reports better answers to hard questions from Qubot. Anthropic publishes two studies of agent monitoring in internal systems.",
+    "zh": "GitHub报告Qubot回答困难问题的能力提高，Anthropic公布两项内部智能体监测研究。"
+  },
+  "tldr": {
+    "vi": "Thư viện truy vấn giúp Qubot tăng khoảng 20 điểm phần trăm ở nhóm câu hỏi khó. Anthropic phân loại khoảng 8.700 đoạn mã tự chạy.",
+    "en": "A query library improved Qubot’s hard-question accuracy by about 20 percentage points. Anthropic classified about 8,700 automated scripts.",
+    "zh": "查询库使Qubot回答困难问题的准确率提高约20个百分点。Anthropic分类评估了约8700个自动执行脚本。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Bản tin AI 23/12/2026: Qubot và giám sát tác nhân",
+      "en": "AI News December 23, 2026: Qubot and Agent Oversight",
+      "zh": "2026年12月23日AI晨报：Qubot与智能体监督"
+    },
+    "description": {
+      "vi": "GitHub báo cáo Qubot cải thiện khả năng trả lời câu hỏi khó. Anthropic công bố hai nghiên cứu về giám sát tác nhân trong hệ thống nội bộ.",
+      "en": "GitHub reports better answers to hard questions from Qubot. Anthropic publishes two studies of agent monitoring in internal systems.",
+      "zh": "GitHub报告Qubot回答困难问题的能力提高，Anthropic公布两项内部智能体监测研究。"
+    }
+  },
+  "featured_image": {
+    "file": "tin-ai-ngay-2026-12-23-tac-nhan-va-giam-sat.webp",
+    "alt": {
+      "vi": "Bộ xử lý nối với đồng hồ và dấu kiểm trên nền xanh đậm.",
+      "en": "A processor connected to a clock and check mark on dark blue.",
+      "zh": "深蓝背景上的处理器连接时钟和勾选标记。"
+    },
+    "caption": {
+      "vi": "Minh họa tác nhân AI và việc theo dõi tiến độ của VNEconomics.",
+      "en": "VNEconomics illustration of AI agents and progress monitoring.",
+      "zh": "VNEconomics绘制的人工智能智能体与进度跟踪示意图。"
+    }
+  },
+  "images": [],
+  "citations": {
+    "vi": [
+      {
+        "publisher": "GitHub",
+        "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
+        "title": "Qubot dùng lại truy vấn để phân tích dữ liệu",
+        "published_at": "2026-12-22",
+        "accessed_at": "2026-12-23"
+      },
+      {
+        "publisher": "Anthropic",
+        "url": "https://alignment.anthropic.com/reports/working-around-safety-measures/",
+        "title": "Nghiên cứu về cơ chế kiểm soát an toàn",
+        "published_at": "2026-12-22",
+        "accessed_at": "2026-12-23"
+      },
+      {
+        "publisher": "Anthropic",
+        "url": "https://alignment.anthropic.com/reports/working-around-monitors-with-cot-control/",
+        "title": "Nghiên cứu về giám sát suy luận",
+        "published_at": "2026-12-22",
+        "accessed_at": "2026-12-23"
+      }
+    ],
+    "en": [
+      {
+        "publisher": "GitHub",
+        "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
+        "title": "How Qubot learns between requests",
+        "published_at": "2026-12-22",
+        "accessed_at": "2026-12-23"
+      },
+      {
+        "publisher": "Anthropic",
+        "url": "https://alignment.anthropic.com/reports/working-around-safety-measures/",
+        "title": "Trying to work around internal security or safety measures",
+        "published_at": "2026-12-22",
+        "accessed_at": "2026-12-23"
+      },
+      {
+        "publisher": "Anthropic",
+        "url": "https://alignment.anthropic.com/reports/working-around-monitors-with-cot-control/",
+        "title": "Working around monitors with CoT control",
+        "published_at": "2026-12-22",
+        "accessed_at": "2026-12-23"
+      }
+    ],
+    "zh": [
+      {
+        "publisher": "GitHub",
+        "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
+        "title": "Qubot如何在请求之间学习",
+        "published_at": "2026-12-22",
+        "accessed_at": "2026-12-23"
+      },
+      {
+        "publisher": "Anthropic",
+        "url": "https://alignment.anthropic.com/reports/working-around-safety-measures/",
+        "title": "内部安全控制措施研究",
+        "published_at": "2026-12-22",
+        "accessed_at": "2026-12-23"
+      },
+      {
+        "publisher": "Anthropic",
+        "url": "https://alignment.anthropic.com/reports/working-around-monitors-with-cot-control/",
+        "title": "推理内容监测研究",
+        "published_at": "2026-12-22",
+        "accessed_at": "2026-12-23"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Theo nghiên cứu Anthropic, khoảng 1,5% đoạn mã được phân loại thế nào?",
+      "options": [
+        "Tạo thêm quyền truy cập đáng kể",
+        "Không tạo thêm quyền truy cập",
+        "Chỉ dùng cho phân tích bảng tính",
+        "Đã gây thiệt hại được xác nhận"
+      ],
+      "correctIndex": 0,
+      "explanation": "Anthropic ước tính khoảng 1,5% trong số 8.700 đoạn mã tạo thêm quyền truy cập đáng kể.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "How did Anthropic classify about 1.5% of scripts?",
+      "options": [
+        "Granting substantial extra access",
+        "Granting no extra access",
+        "Used only for spreadsheets",
+        "Confirmed to have caused harm"
+      ],
+      "correctIndex": 0,
+      "explanation": "Anthropic estimated that about 1.5% of the 8,700 scripts granted substantial extra access.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "Anthropic将约1.5%的脚本归为哪一类？",
+      "options": [
+        "提供较大额外访问权限",
+        "没有新增访问权限",
+        "仅用于电子表格",
+        "已确认造成损害"
+      ],
+      "correctIndex": 0,
+      "explanation": "Anthropic估计，在8700个脚本中约1.5%提供较大额外权限。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

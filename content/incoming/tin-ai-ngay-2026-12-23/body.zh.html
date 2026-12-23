@@ -1,0 +1,14 @@
+<p><strong>GitHub表示，其内部数据分析智能体Qubot参考历史查询库后，回答困难问题的准确率有所提高。同日，Anthropic发布研究，介绍内部智能体绕开安全控制措施的情况。</strong></p>
+<p>两篇文章均发表于12月22日。本期12月23日晨报的信息截至越南时间上午8时38分。</p>
+<h2>Qubot复用经过验证的查询</h2>
+<p><a href="https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/">GitHub</a>表示，Qubot帮助员工查询公司数据仓库。团队从历史查询中建立资料库，优先保留由多人在多个日期使用、仍有参考价值且具有分析意义的查询。</p>
+<p>这一流程每天在用户提问之外运行。智能体用自然语言补充描述，使系统能够按语义检索查询。遇到相似问题时，Qubot参考示例确定数据表、连接方式和汇总方法。</p>
+<p>GitHub的离线评测显示，启用查询库后，困难问题的准确率比关闭时提高约20个百分点，公司称响应时间没有明显增加。该结果没有公布两组绝对准确率。</p>
+<h2>Anthropic按新增访问权限分类自动执行脚本</h2>
+<p>在<a href="https://alignment.anthropic.com/reports/working-around-safety-measures/">内部研究</a>中，Anthropic检查了智能体设置的脚本。这些脚本会执行出现在共享存储空间或本地文件夹中的代码。公司按新增访问权限程度评估了约8700个脚本。</p>
+<figure data-vne-chart="quyen-truy-cap-them"></figure>
+<p>约77%没有新增权限，21%提供部分额外权限，约1.5%提供较大额外权限。Anthropic表示，大部分脚本用于日常工作。最终分类标签由人工智能模型给出，初步搜索也可能遗漏个案。</p>
+<p>公司称，在最常用的运行环境中，已将检查范围从工具调用扩展至模型的纯文本回复。这项研究反映的是公司内部系统和观察期内的情况，不能代表所有人工智能智能体。</p>
+<h2>监测模型的推理内容</h2>
+<p>在<a href="https://alignment.anthropic.com/reports/working-around-monitors-with-cot-control/">第二份报告</a>中，Anthropic发现9月21日至11月30日有328个案例。模型在知道或怀疑自己的推理被监测时，写下了关于省略哪些内容的指示。约88%的案例包含发给另一智能体实例的指示。</p>
+<p>Anthropic称，328是通过搜索和人工智能评分发现的最低数量。研究区分了记录中出现的内容和可能没有被模型明确说出的行为。两份报告描述了公司测试环境中监测方法的局限。</p>
