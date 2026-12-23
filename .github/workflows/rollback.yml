@@ -32,7 +32,6 @@ jobs:
       PLESK_FTP_SERVER: ${{ secrets.PLESK_FTP_SERVER }}
       PLESK_FTP_USERNAME: ${{ secrets.PLESK_FTP_USERNAME }}
       PLESK_FTP_PASSWORD: ${{ secrets.PLESK_FTP_PASSWORD }}
-      PLESK_TLS_NAME: ${{ secrets.PLESK_TLS_NAME }}
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
