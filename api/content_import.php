@@ -7,6 +7,7 @@
  * Nội dung HTML đã được pipeline kiểm tra ở CI (cấm script/style/on*), nên không sanitize lại để giữ <figure>.
  */
 require_once __DIR__ . '/core/bootstrap.php';
+require_once __DIR__ . '/core/post_cover.php';
 
 vneBootstrapApi();
 header('Content-Type: application/json; charset=utf-8');
@@ -152,7 +153,7 @@ try {
             ':faq_json'        => isset($p['faq_json']) ? json_encode($p['faq_json'], JSON_UNESCAPED_UNICODE) : null,
             ':citations_json'  => isset($p['citations_json']) ? json_encode($p['citations_json'], JSON_UNESCAPED_UNICODE) : null,
             ':pillar_id'       => (int)$pid,
-            ':featured_image'  => mb_substr((string)($p['featured_image'] ?? '/logo-vneconomics.png'), 0, 500, 'UTF-8'),
+            ':featured_image'  => mb_substr(vnePostCover($p['featured_image'] ?? null, $slug, $pillar), 0, 500, 'UTF-8'),
             ':seo_title'       => mb_substr((string)($p['seo_title'] ?? $title), 0, 255, 'UTF-8'),
             ':seo_desc'        => mb_substr((string)($p['seo_desc'] ?? ''), 0, 500, 'UTF-8'),
             ':reading_minutes' => max(1, min(60, (int)($p['reading_minutes'] ?? 5))),

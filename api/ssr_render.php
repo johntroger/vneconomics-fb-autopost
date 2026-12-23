@@ -8,6 +8,7 @@
 require_once __DIR__ . '/core/bootstrap.php';
 require_once __DIR__ . '/ssr/helpers.php';
 require_once __DIR__ . '/core/market_pages.php';
+require_once __DIR__ . '/core/post_cover.php';
 
 $baseUrl = 'https://vneconomics.com';
 $rawRoute = trim((string)($_GET['route'] ?? ''), '/');
@@ -3254,7 +3255,7 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
         $post = null;
         if ($pdo) {
             $stmt = $pdo->prepare(
-                "SELECT p.*, u.display_name AS author_name FROM posts p LEFT JOIN users u ON p.author_id = u.id WHERE p.slug = :s AND p.status = 'published' LIMIT 1"
+                "SELECT p.*, pl.slug AS pillar_slug, u.display_name AS author_name FROM posts p LEFT JOIN pillars pl ON p.pillar_id = pl.id LEFT JOIN users u ON p.author_id = u.id WHERE p.slug = :s AND p.status = 'published' LIMIT 1"
             );
             $stmt->execute([':s' => $slug]);
             $post = $stmt->fetch() ?: null;
@@ -3315,9 +3316,8 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
 
             $title = $pSeoTitle;
             $desc = $pSeoDesc;
-            if (!empty($post['featured_image'])) {
-                $ogImage = str_starts_with($post['featured_image'], 'http') ? $post['featured_image'] : $baseUrl . $post['featured_image'];
-            }
+            $cover = vnePostCover($post['featured_image'] ?? null, $slug, $post['pillar_slug'] ?? null);
+            $ogImage = str_starts_with($cover, 'http') ? $cover : $baseUrl . $cover;
             $tldr = $pTldr !== ''
                 ? '<section aria-label="' . $tldrHeading . '"><h2>' . $tldrHeading . '</h2><p>' . htmlspecialchars($pTldr, ENT_QUOTES, 'UTF-8') . '</p></section>'
                 : '';
