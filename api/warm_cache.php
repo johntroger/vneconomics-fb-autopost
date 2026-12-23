@@ -70,5 +70,14 @@ foreach ($jobs as [$feed, $params]) {
     if ($ms > 1000) $slow[$feed] = $ms;
 }
 
+// Nguồn nào hỏng liên tục từ lúc nào, để ops_check.php cảnh báo khi kéo dài
+$previous = vneOpsReadJson('warm.json')['failingSince'] ?? [];
+$failingSince = [];
+foreach ($failed as $item) {
+    $name = explode(':', $item)[0];
+    $failingSince[$name] = $previous[$name] ?? time();
+}
+vneOpsMark('warm', ['done' => $done, 'failingSince' => $failingSince]);
+
 flock($lock, LOCK_UN);
 echo json_encode(['ok' => true, 'done' => $done, 'failed' => $failed, 'slowMs' => $slow, 'seconds' => round(microtime(true) - $started, 1)], JSON_UNESCAPED_UNICODE) . "\n";

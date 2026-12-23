@@ -1,5 +1,6 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
 import { getLanguage, tx, withLocalePrefix } from '../i18n/i18nService.ts';
+import { reportError } from '../utils/errorReporter.ts';
 
 interface ErrorBoundaryProps {
   children: ReactNode;
@@ -55,7 +56,9 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
   public componentDidCatch(error: Error, _info: ErrorInfo): void {
     if (isChunkLoadError(error)) {
       triggerSafeReloadOnce();
+      return;
     }
+    reportError(error);
   }
 
   private handleReload = (): void => {
