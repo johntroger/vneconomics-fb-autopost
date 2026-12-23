@@ -1,4 +1,5 @@
 import { getLanguage, tx } from '../../core/i18n/i18nService.ts';
+import { MARKET_ROOT_SLUGS } from '../market/marketPages.ts';
 import {
   getFirebaseIdToken,
   getSavedProfile,
@@ -74,14 +75,8 @@ export const RESERVED_VNE_ROUTES = [
   'tin-tai-san-so',
   'tin-tri-tue-nhan-tao',
   'tin-quoc-te',
-  'thi-truong',
+  ...MARKET_ROOT_SLUGS,
   'du-bao',
-  'gia-vang',
-  'gia-crypto',
-  'ty-gia-ngoai-te',
-  'lai-suat-ngan-hang',
-  'lai-suat-vay-ngan-hang',
-  'gia-chung-khoan', 'quy-mo-etf-trai-phieu', 'gia-xang-dau',
   'learn-and-earn',
   'mo-phong',
   'luyen-tap',

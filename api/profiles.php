@@ -17,6 +17,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/core/bootstrap.php';
 require_once __DIR__ . '/core/profile_identity.php';
+require_once __DIR__ . '/core/market_pages.php';
 
 $config = vneBootstrapApi();
 $pdo = getDbConnection();
@@ -54,13 +55,12 @@ function vneReservedProfileHandles(): array {
     return [
         'user', 'u', 'admin', 'api', 'tai-khoan', 'tu-sach-cua-toi', 'tu-sach-cong-cong',
         'thu-vien-sach', 'nguon-hoc-lieu-mo', 'product', 'hoc-vien', 'course', 'luyen-tap',
-        'tu-dien', 'ai-skills', 'san-cong-nghe', 'thi-truong', 'mo-phong', 'du-bao',
+        'tu-dien', 'ai-skills', 'san-cong-nghe', 'mo-phong', 'du-bao',
         'learn-and-earn', 'cardano-hub', 'web3-hub', 'verify', 'ai-lab', 'founder', 'blog', 'shop',
         'login', 'register', 'settings', 'profile', 'kinh-te-so', 'blockchain-tai-san-so',
         'ai-cong-nghe', 'digital-marketing', 'nghien-cuu-khoa-hoc', 'tin-quoc-te',
         'tin-kinh-te-viet-nam', 'tin-tai-san-so', 'tin-tri-tue-nhan-tao',
-        'gia-vang', 'gia-crypto', 'ty-gia-ngoai-te', 'lai-suat-ngan-hang',
-        'lai-suat-vay-ngan-hang', 'gia-chung-khoan', 'quy-mo-etf-trai-phieu', 'gia-xang-dau', 'gia-nong-san', 've-chung-toi', 'contact',
+        ...vneMarketRootSlugs(), 've-chung-toi', 'contact',
         'hop-tac-dang-bai', 'bao-gia-quang-cao', 'terms-of-use', 'privacy-and-cookie-policy',
     ];
 }

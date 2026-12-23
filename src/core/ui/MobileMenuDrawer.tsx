@@ -4,7 +4,7 @@ import { ChevronDown, Coins, Moon, Sparkles, Sun, User, Wallet, X } from 'lucide
 import { useTheme } from '../context/ThemeContext.tsx';
 import { getLocalizedPillar, NEWS_MENU_LINKS, TOPIC_MENU_COLUMN_TITLES, TOPIC_PILLARS } from '../config/pillars.ts';
 import { useTranslation } from '../i18n/index.ts';
-import { MARKET_MENU_ITEMS, getMarketMenuGroups, type MarketMenuItem } from '../../features/market/marketFeedService.ts';
+import { MARKET_MENU_ITEMS, getMarketMenuGroups, type MarketMenuItem } from '../../features/market/marketPages.ts';
 import { getSimMenuGroups } from '../../features/sim/simLabsService.ts';
 import { tx } from '../i18n/i18nService.ts';
 

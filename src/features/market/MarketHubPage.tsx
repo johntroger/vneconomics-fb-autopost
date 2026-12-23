@@ -1,23 +1,20 @@
 import React, { Suspense, lazy, useEffect, useMemo, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import {
-  ArrowLeft,
-  RefreshCw,
-  Sparkles,
-} from 'lucide-react';
+import { useLocation } from 'react-router-dom';
+import { RefreshCw } from 'lucide-react';
 import { PageSkeleton } from '../../core/ui/Skeleton.tsx';
 import { useSEO } from '../../core/seo/useSEO.ts';
 import { useTranslation } from '../../core/i18n/index.ts';
-import { callUserAI } from '../ai/userAIService.ts';
 import type { MarketType } from '../../core/types/index.ts';
 import {
   FALLBACK_MARKET_BUNDLE,
-  MARKET_MENU_ITEMS,
   fetchMarketBundle,
   getCachedMarketBundle,
   subscribeBinanceRealtime,
   type MarketBundle,
 } from './marketFeedService.ts';
+import { MARKET_MENU_ITEMS, marketPage, marketText } from './marketPages.ts';
+import { MarketHeader } from './shared/MarketHeader.tsx';
+import { marketJsonLd } from './shared/marketSeo.ts';
 import { buildOverviewFaq } from './overview/overviewContent.ts';
 import { EMPTY_SNAPSHOT, overviewSeoDescription, type OverviewSnapshot } from './overview/overviewModel.ts';
 import { MarketSidebarWidgets } from './MarketSidebarWidgets.tsx';
@@ -113,14 +110,14 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
   }, [marketType, location.pathname]);
 
   const lang = getLanguage();
-  const activeSpec = MARKET_MENU_ITEMS.find((m) => m.type === activeType) || MARKET_MENU_ITEMS[0];
+  const activeSpec = marketPage(activeType);
   const [bundle, setBundle] = useState<MarketBundle>(() => getCachedMarketBundle());
   const todayLabel = vnTodayLabel();
   const baseTitle = activeType === 'overview'
     ? tx({ vi: 'Thị trường hôm nay', en: 'Markets Today', zh: '今日市场' })
-    : lang === 'zh' ? activeSpec.titleZh : isEn ? activeSpec.titleEn : activeSpec.titleVi;
-  const specTitle = activeType === 'agri' || activeType === 'overview' || activeType === 'defi' || activeType === 'fuel' || activeType === 'macro' || activeType === 'gold' || activeType === 'crypto' || activeType === 'stock' || activeType === 'funds' || activeType === 'interest_rate' || activeType === 'forex' ? `${baseTitle} ${todayLabel}` : baseTitle;
-  const specDesc = lang === 'zh' ? activeSpec.descZh : isEn ? activeSpec.descEn : activeSpec.descVi;
+    : marketText(activeSpec, 'title', lang);
+  const specTitle = `${baseTitle} ${todayLabel}`;
+  const specDesc = marketText(activeSpec, 'desc', lang);
 
   // Live gold figures shared by the FAQ (visible + JSON-LD) and the SEO description
   const goldFaqInput = useMemo(() => {
@@ -602,292 +599,43 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
   const [principal, setPrincipal] = useState(100000000);
   const [years, setYears] = useState(5);
 
-  // AI BYOK analysis
-  const [aiAnalysis, setAiAnalysis] = useState('');
-  const [aiLoading, setAiLoading] = useState(false);
-  const [aiError, setAiError] = useState('');
-
+  const activeFaq = (() => {
+    switch (activeType) {
+      case 'gold': return goldFaq;
+      case 'crypto': return cryptoFaq;
+      case 'forex': return fxFaq;
+      case 'interest_rate': return ratesFaq;
+      case 'funds': return fundsFaq;
+      case 'stock': return stockFaq;
+      case 'macro': return macroFaq;
+      case 'fuel': return fuelFaq;
+      case 'agri': return agri.faq;
+      case 'defi': return defiFaq;
+      default: return overviewFaq;
+    }
+  })();
   const seoJsonLd = useMemo(() => {
-    const datasetSchema = {
-      '@context': 'https://schema.org',
-      '@type': 'Dataset',
-      name: specTitle,
-      description: specDesc,
-      creator: { '@type': 'Organization', name: 'VNEconomics' },
-      url: `https://vneconomics.com${activeSpec.path}`,
-    };
-    if (activeType === 'gold') {
-      return [
-        datasetSchema,
-        {
-          '@context': 'https://schema.org',
-          '@type': 'FAQPage',
-          mainEntity: goldFaq.map((f) => ({
-            '@type': 'Question',
-            name: f.q,
-            acceptedAnswer: { '@type': 'Answer', text: f.a },
-          })),
-        },
-        {
-          '@context': 'https://schema.org',
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'VNEconomics', item: 'https://vneconomics.com/' },
-            { '@type': 'ListItem', position: 2, name: tx({ vi: 'Thị trường', en: 'Markets', zh: '市场' }), item: 'https://vneconomics.com/thi-truong/' },
-            { '@type': 'ListItem', position: 3, name: baseTitle, item: 'https://vneconomics.com/gia-vang/' },
-          ],
-        },
-      ];
-    }
-    if (activeType === 'crypto') {
-      return [
-        datasetSchema,
-        {
-          '@context': 'https://schema.org',
-          '@type': 'FAQPage',
-          mainEntity: cryptoFaq.map((f) => ({
-            '@type': 'Question',
-            name: f.q,
-            acceptedAnswer: { '@type': 'Answer', text: f.a },
-          })),
-        },
-        {
-          '@context': 'https://schema.org',
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'VNEconomics', item: 'https://vneconomics.com/' },
-            { '@type': 'ListItem', position: 2, name: tx({ vi: 'Thị trường', en: 'Markets', zh: '市场' }), item: 'https://vneconomics.com/thi-truong/' },
-            { '@type': 'ListItem', position: 3, name: baseTitle, item: 'https://vneconomics.com/gia-crypto/' },
-          ],
-        },
-      ];
-    }
-    if (activeType === 'forex') {
-      return [
-        datasetSchema,
-        {
-          '@context': 'https://schema.org',
-          '@type': 'FAQPage',
-          mainEntity: fxFaq.map((f) => ({
-            '@type': 'Question',
-            name: f.q,
-            acceptedAnswer: { '@type': 'Answer', text: f.a },
-          })),
-        },
-        {
-          '@context': 'https://schema.org',
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'VNEconomics', item: 'https://vneconomics.com/' },
-            { '@type': 'ListItem', position: 2, name: tx({ vi: 'Thị trường', en: 'Markets', zh: '市场' }), item: 'https://vneconomics.com/thi-truong/' },
-            { '@type': 'ListItem', position: 3, name: baseTitle, item: 'https://vneconomics.com/ty-gia-ngoai-te/' },
-          ],
-        },
-      ];
-    }
-    if (activeType === 'interest_rate') {
-      return [
-        { ...datasetSchema, isAccessibleForFree: true, temporalCoverage: todayLabel, url: 'https://vneconomics.com/lai-suat-ngan-hang/' },
-        {
-          '@context': 'https://schema.org',
-          '@type': 'FAQPage',
-          mainEntity: ratesFaq.map((f) => ({
-            '@type': 'Question',
-            name: f.q,
-            acceptedAnswer: { '@type': 'Answer', text: f.a },
-          })),
-        },
-        {
-          '@context': 'https://schema.org',
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'VNEconomics', item: 'https://vneconomics.com/' },
-            { '@type': 'ListItem', position: 2, name: tx({ vi: 'Thị trường', en: 'Markets', zh: '市场' }), item: 'https://vneconomics.com/thi-truong/' },
-            { '@type': 'ListItem', position: 3, name: baseTitle, item: 'https://vneconomics.com/lai-suat-ngan-hang/' },
-          ],
-        },
-      ];
-    }
-    if (activeType === 'funds') {
-      return [
-        { ...datasetSchema, isAccessibleForFree: true, temporalCoverage: todayLabel, url: 'https://vneconomics.com/quy-mo-etf-trai-phieu/' },
-        {
-          '@context': 'https://schema.org',
-          '@type': 'FAQPage',
-          mainEntity: fundsFaq.map((f) => ({
-            '@type': 'Question',
-            name: f.q,
-            acceptedAnswer: { '@type': 'Answer', text: f.a },
-          })),
-        },
-        {
-          '@context': 'https://schema.org',
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'VNEconomics', item: 'https://vneconomics.com/' },
-            { '@type': 'ListItem', position: 2, name: tx({ vi: 'Thị trường', en: 'Markets', zh: '市场' }), item: 'https://vneconomics.com/thi-truong/' },
-            { '@type': 'ListItem', position: 3, name: baseTitle, item: 'https://vneconomics.com/quy-mo-etf-trai-phieu/' },
-          ],
-        },
-      ];
-    }
-    if (activeType === 'macro') {
-      return [
-        { ...datasetSchema, isAccessibleForFree: true, temporalCoverage: todayLabel },
-        {
-          '@context': 'https://schema.org',
-          '@type': 'FAQPage',
-          mainEntity: macroFaq.map((f) => ({
-            '@type': 'Question',
-            name: f.q,
-            acceptedAnswer: { '@type': 'Answer', text: f.a },
-          })),
-        },
-        {
-          '@context': 'https://schema.org',
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'VNEconomics', item: 'https://vneconomics.com/' },
-            { '@type': 'ListItem', position: 2, name: tx({ vi: 'Thị trường', en: 'Markets', zh: '市场' }), item: 'https://vneconomics.com/thi-truong/' },
-            { '@type': 'ListItem', position: 3, name: baseTitle, item: 'https://vneconomics.com/thi-truong/vi-mo-hang-hoa/' },
-          ],
-        },
-      ];
-    }
-    if (activeType === 'fuel') {
-      return [
-        { ...datasetSchema, isAccessibleForFree: true, temporalCoverage: todayLabel },
-        {
-          '@context': 'https://schema.org',
-          '@type': 'FAQPage',
-          mainEntity: fuelFaq.map((f) => ({
-            '@type': 'Question',
-            name: f.q,
-            acceptedAnswer: { '@type': 'Answer', text: f.a },
-          })),
-        },
-        {
-          '@context': 'https://schema.org',
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'VNEconomics', item: 'https://vneconomics.com/' },
-            { '@type': 'ListItem', position: 2, name: tx({ vi: 'Thị trường', en: 'Markets', zh: '市场' }), item: 'https://vneconomics.com/thi-truong/' },
-            { '@type': 'ListItem', position: 3, name: baseTitle, item: 'https://vneconomics.com/gia-xang-dau/' },
-          ],
-        },
-      ];
-    }
-    if (activeType === 'agri') {
-      return [
-        { ...datasetSchema, isAccessibleForFree: true, temporalCoverage: todayLabel },
-        {
-          '@context': 'https://schema.org',
-          '@type': 'FAQPage',
-          mainEntity: agri.faq.map((f) => ({
-            '@type': 'Question',
-            name: f.q,
-            acceptedAnswer: { '@type': 'Answer', text: f.a },
-          })),
-        },
-        {
-          '@context': 'https://schema.org',
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'VNEconomics', item: 'https://vneconomics.com/' },
-            { '@type': 'ListItem', position: 2, name: tx({ vi: 'Thị trường', en: 'Markets', zh: '市场' }), item: 'https://vneconomics.com/thi-truong/' },
-            { '@type': 'ListItem', position: 3, name: baseTitle, item: 'https://vneconomics.com/gia-nong-san/' },
-          ],
-        },
-      ];
-    }
-    if (activeType === 'defi') {
-      return [
-        { ...datasetSchema, isAccessibleForFree: true, temporalCoverage: todayLabel, license: 'https://defillama.com/docs/api' },
-        {
-          '@context': 'https://schema.org',
-          '@type': 'FAQPage',
-          mainEntity: defiFaq.map((f) => ({
-            '@type': 'Question',
-            name: f.q,
-            acceptedAnswer: { '@type': 'Answer', text: f.a },
-          })),
-        },
-        {
-          '@context': 'https://schema.org',
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'VNEconomics', item: 'https://vneconomics.com/' },
-            { '@type': 'ListItem', position: 2, name: tx({ vi: 'Thị trường', en: 'Markets', zh: '市场' }), item: 'https://vneconomics.com/thi-truong/' },
-            { '@type': 'ListItem', position: 3, name: baseTitle, item: 'https://vneconomics.com/thi-truong/defi-onchain/' },
-          ],
-        },
-      ];
-    }
-    if (activeType === 'stock') {
-      return [
-        datasetSchema,
-        {
-          '@context': 'https://schema.org',
-          '@type': 'FAQPage',
-          mainEntity: stockFaq.map((f) => ({
-            '@type': 'Question',
-            name: f.q,
-            acceptedAnswer: { '@type': 'Answer', text: f.a },
-          })),
-        },
-        {
-          '@context': 'https://schema.org',
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'VNEconomics', item: 'https://vneconomics.com/' },
-            { '@type': 'ListItem', position: 2, name: tx({ vi: 'Thị trường', en: 'Markets', zh: '市场' }), item: 'https://vneconomics.com/thi-truong/' },
-            { '@type': 'ListItem', position: 3, name: baseTitle, item: 'https://vneconomics.com/gia-chung-khoan/' },
-          ],
-        },
-      ];
-    }
-    if (activeType !== 'overview') {
-      return datasetSchema;
-    }
+    const dataset = { temporalCoverage: todayLabel, ...(activeType === 'defi' ? { license: 'https://defillama.com/docs/api' } : {}) };
+    const blocks = marketJsonLd(activeSpec, lang, { name: specTitle, crumb: baseTitle, description: specDesc, faq: activeFaq, dataset });
+    if (activeType !== 'overview') return blocks;
     const subItems = MARKET_MENU_ITEMS.filter((m) => m.type !== 'overview').map((m, idx) => ({
       '@type': 'ListItem',
       position: idx + 1,
-      name: lang === 'zh' ? m.titleZh : isEn ? m.titleEn : m.titleVi,
+      name: marketText(m, 'title', lang),
       url: `https://vneconomics.com${m.path}`,
     }));
     return [
-      { ...datasetSchema, isAccessibleForFree: true, temporalCoverage: todayLabel },
-      {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: overviewFaq.map((f) => ({
-          '@type': 'Question',
-          name: f.q,
-          acceptedAnswer: { '@type': 'Answer', text: f.a },
-        })),
-      },
-      {
-        '@context': 'https://schema.org',
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'VNEconomics', item: 'https://vneconomics.com/' },
-          { '@type': 'ListItem', position: 2, name: tx({ vi: 'Thị trường', en: 'Markets', zh: '市场' }), item: 'https://vneconomics.com/thi-truong/' },
-        ],
-      },
+      ...blocks,
       {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
         name: specTitle,
         description: specDesc,
         url: 'https://vneconomics.com/thi-truong/',
-        mainEntity: {
-          '@type': 'ItemList',
-          numberOfItems: subItems.length,
-          itemListElement: subItems,
-        },
+        mainEntity: { '@type': 'ItemList', numberOfItems: subItems.length, itemListElement: subItems },
       },
     ];
-  }, [activeType, activeSpec.path, isEn, lang, specDesc, specTitle, goldFaq, cryptoFaq, fxFaq, stockFaq, ratesFaq, macroFaq, fuelFaq, agri.faq, defiFaq, fundsFaq, overviewFaq, todayLabel, baseTitle]);
+  }, [activeType, activeSpec, lang, specDesc, specTitle, activeFaq, todayLabel, baseTitle]);
 
   const goldSeoDesc = (() => {
     if (activeType === 'agri') return agri.seoDesc;
@@ -1085,33 +833,10 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
     return () => unsub();
   }, []);
 
-  const handleAnalyzeMarket = async () => {
-    setAiLoading(true);
-    setAiError('');
-    setAiAnalysis('');
-    try {
-      const btc = bundle.crypto.tickers.BTCUSDT?.price ?? 0;
-      const ada = bundle.crypto.tickers.ADAUSDT?.price ?? 0;
-      const xau = bundle.gold.xauUsd ?? 0;
-      const usdVnd = bundle.forex.usdVnd ?? 25450;
-      const contextStr = `BTC=${formatUsd(btc)}, ADA=${formatUsd(ada, 4)}, XAU=${formatUsd(xau)}, USD/VND=${usdVnd}`;
-      const reply = await callUserAI({
-        prompt: isEn
-          ? `Provide a concise analytical framework in English for "${activeSpec.titleEn}" (${activeSpec.descEn}). Live snapshot: ${contextStr}. Include 3 key macroeconomic indicators investors should watch and 2 practical risk management scenarios.`
-          : `Hãy đưa ra khung phân tích nhanh cho chuyên mục "${activeSpec.titleVi}" (${activeSpec.descVi}). Số liệu hiện tại: ${contextStr}. Trình bày 3 chỉ báo vĩ mô nhà đầu tư Việt Nam cần theo dõi hiện nay và 2 kịch bản quản trị rủi ro ngắn gọn.`,
-      });
-      setAiAnalysis(reply);
-    } catch (err) {
-      setAiError(
-        err instanceof Error
-          ? err.message
-          : tx({ vi: "Chưa kết nối API Key AI cá nhân.", en: "Personal AI Key is not configured yet.", zh: "个人 AI 密钥尚未配置。" }),
-      );
-    } finally {
-      setAiLoading(false);
-    }
+  const aiContext = () => {
+    const px = bundle.crypto.tickers;
+    return `BTC=${formatUsd(px.BTCUSDT?.price ?? 0)}, ADA=${formatUsd(px.ADAUSDT?.price ?? 0, 4)}, XAU=${formatUsd(bundle.gold.xauUsd ?? 0)}, USD/VND=${bundle.forex.usdVnd ?? 25450}`;
   };
-
 
   const fngLatest = bundle.crypto.fearAndGreed?.[0];
 
@@ -1183,100 +908,7 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
         </button>
       </div>
 
-      {/* Header + 8 Market Tabs */}
-      <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 sm:p-8 space-y-5">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="space-y-1.5">
-            <div className="flex flex-wrap items-center gap-2">
-              {activeType !== 'overview' && (
-                <Link
-                  to="/thi-truong/"
-                  className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-paper-200/80 dark:bg-ink-800 text-[11px] font-bold text-ink-700 dark:text-paper-200 hover:text-[#146EBE] transition-colors"
-                >
-                  <ArrowLeft className="w-3 h-3" />
-                  {tx({ vi: "Tổng quan Thị trường", en: "Market Hub", zh: "市场中心" })}
-                </Link>
-              )}
-              <span className="text-xs font-semibold uppercase tracking-wider text-editorial-teal">
-                {tx({ vi: "Nguồn", en: "Sources", zh: "来源" })}: {activeSpec.sourceLabel}
-              </span>
-            </div>
-            <h1 className="font-serif text-2xl sm:text-3xl font-bold text-ink-950 dark:text-paper-50">
-              {specTitle}
-            </h1>
-            <p className="text-sm text-ink-600 dark:text-ink-400 max-w-3xl">{specDesc}</p>
-          </div>
-          <button
-            type="button"
-            onClick={handleAnalyzeMarket}
-            disabled={aiLoading}
-            className="shrink-0 px-4 py-2.5 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-all active:scale-[0.98]"
-          >
-            <Sparkles className="w-4 h-4" />
-            {aiLoading
-              ? tx({ vi: "Đang phân tích...", en: "Analyzing...", zh: "分析中..." })
-              : tx({ vi: "Phân tích bằng Trợ lý AI", en: "Analyze with Personal AI", zh: "使用个人 AI 分析" })}
-          </button>
-        </div>
-
-        {/* Sub-navigation across the overview and every market page */}
-        <nav
-          aria-label={tx({ vi: "Chuyên mục dữ liệu thị trường", en: "Market data categories", zh: "市场数据分类" })}
-          className="pt-4 border-t border-paper-200 dark:border-ink-800 flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5"
-        >
-          {MARKET_MENU_ITEMS.map((item) => {
-            const isTabActive = activeType === item.type;
-            const shortLabels: Record<MarketType, { vi: string; en: string; zh: string }> = {
-              overview: { vi: 'Tổng quan', en: 'Overview', zh: '总览' },
-              gold: { vi: 'Giá vàng', en: 'Gold', zh: '金价' },
-              crypto: { vi: 'Giá Crypto', en: 'Crypto', zh: '加密货币' },
-              forex: { vi: 'Tỷ giá FX', en: 'FX Rates', zh: '汇率' },
-              stock: { vi: 'Chứng khoán', en: 'Equities', zh: '股票' },
-              funds: { vi: 'Quỹ, ETF & Trái phiếu', en: 'Funds & Bonds', zh: '基金与债券' },
-              interest_rate: { vi: 'Lãi suất & Vay', en: 'Bank Rates & Loan', zh: '利率与贷款' },
-              agri: { vi: 'Nông sản', en: 'Farm Prices', zh: '农产品' },
-              macro: { vi: 'Vĩ mô & Hàng hóa', en: 'Macro & Oil', zh: '宏观与大宗商品' },
-              fuel: { vi: 'Xăng dầu', en: 'Fuel', zh: '油价' },
-              defi: { vi: 'DeFi On-chain', en: 'On-chain DeFi', zh: '链上 DeFi' },
-            };
-            const tabLabel = lang === 'zh' ? shortLabels[item.type].zh : isEn ? shortLabels[item.type].en : shortLabels[item.type].vi;
-            return (
-              <Link
-                key={item.type}
-                to={item.path}
-                aria-current={isTabActive ? 'page' : undefined}
-                className={`shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold border transition-all duration-150 ${
-                  isTabActive
-                    ? 'bg-[#146EBE] text-white border-[#146EBE] shadow-xs'
-                    : 'bg-paper-100/80 dark:bg-ink-950 border-paper-300 dark:border-ink-800 text-ink-700 dark:text-paper-200 hover:border-[#146EBE]'
-                }`}
-              >
-                <span
-                  className="w-2 h-2 rounded-full shrink-0"
-                  style={{ backgroundColor: isTabActive ? '#FFFFFF' : item.accentColor }}
-                />
-                <span>{tabLabel}</span>
-              </Link>
-            );
-          })}
-        </nav>
-      </div>
-
-      {aiError && (
-        <div className="p-4 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-900 text-xs text-rose-700 dark:text-rose-300 flex items-center justify-between">
-          <span>{aiError}</span>
-          <Link to="/ai-lab/" className="font-bold underline">{tx({ vi: "Cài đặt AI Key →", en: "Configure AI Key →", zh: "配置 AI 密钥 →" })}</Link>
-        </div>
-      )}
-
-      {aiAnalysis && (
-        <div className="p-6 rounded-2xl border border-editorial-teal/40 bg-paper-50 dark:bg-ink-900 space-y-2">
-          <div className="text-xs font-bold uppercase tracking-wider text-editorial-teal">
-            {isEn ? `Personal AI Analysis for ${specTitle}` : `Nhận định Trợ lý AI cho ${specTitle}`}
-          </div>
-          <div className="text-sm whitespace-pre-wrap leading-relaxed">{aiAnalysis}</div>
-        </div>
-      )}
+      <MarketHeader type={activeType} title={specTitle} aiContext={aiContext} />
 
       {/* 1. OVERVIEW HUB (Full-width Asymmetric Bento Showcase of All 7 Subpages + CTAs) */}
       {activeType === 'overview' ? (

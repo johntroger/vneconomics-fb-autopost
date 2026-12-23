@@ -243,13 +243,13 @@ test('server: feeds wired, parsers work, SSR reads cache only', () => {
 test('page wiring: section, FAQ JSON-LD, dated title and menu copy', () => {
   const page = fs.readFileSync(path.join(ROOT, 'src/features/market/MarketHubPage.tsx'), 'utf8');
   assert.ok(page.includes('<MacroSection'));
-  assert.ok(page.includes('macroFaq.map'));
-  assert.ok(page.includes("activeType === 'macro' || activeType === 'gold'"), 'dated H1/title');
+  assert.ok(page.includes('return macroFaq;'));
+  assert.ok(page.includes('const specTitle = `${baseTitle} ${todayLabel}`'), 'dated H1/title');
   assert.ok(!page.includes('TVC%3AUKOIL'), 'old TradingView iframe removed');
   const section = fs.readFileSync(path.join(ROOT, 'src/features/market/macro/MacroSection.tsx'), 'utf8');
   for (const id of ['mc-headline', 'mc-official', 'mc-board', 'mc-chart', 'mc-heat', 'mc-fuel', 'mc-macro', 'mc-peers', 'mc-why', 'mc-faq']) {
     assert.ok(section.includes(`id="${id}"`), `section has ${id}`);
   }
-  const svc = fs.readFileSync(path.join(ROOT, 'src/features/market/marketFeedService.ts'), 'utf8');
+  const svc = fs.readFileSync(path.join(ROOT, 'api/core/market_pages.json'), 'utf8');
   assert.ok(svc.includes('Giá hàng hóa & vĩ mô Việt Nam hôm nay'));
 });

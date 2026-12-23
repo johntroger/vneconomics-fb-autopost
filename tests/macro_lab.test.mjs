@@ -279,7 +279,7 @@ test('Macro Lab lesson slugs match SSR and sitemap; feed is registered; old pane
     assert.ok(sitemap.includes(`'/mo-phong/san-vi-mo/${m.slug}/'`), `sitemap ${m.slug}`);
   }
   const feed = fs.readFileSync(path.join(ROOT, 'api/market_feed.php'), 'utf8');
-  assert.match(feed, /'macro_lab'\]/);
+  assert.match(feed, /\$allowedFeeds = \[.*'macro_lab'/);
   assert.match(feed, /require_once __DIR__ \. '\/core\/macro_lab\.php'/);
   const app = fs.readFileSync(path.join(ROOT, 'src/App.tsx'), 'utf8');
   assert.ok(app.indexOf('/mo-phong/san-vi-mo/*') < app.indexOf('/mo-phong/:labSlug/*'));

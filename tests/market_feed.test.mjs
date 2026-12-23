@@ -4,11 +4,10 @@ import path from 'node:path';
 import test from 'node:test';
 import {
   FALLBACK_MARKET_BUNDLE,
-  MARKET_MENU_ITEMS,
-  MARKET_MENU_GROUPS,
   computeLivePaperPrices,
   localizeGoldProductName,
 } from '../src/features/market/marketFeedService.ts';
+import { MARKET_MENU_GROUPS, MARKET_MENU_ITEMS } from '../src/features/market/marketPages.ts';
 import {
   estimateMaxSafeLoan,
   simulateLoanSchedule,
@@ -101,7 +100,7 @@ test('Market overview covers all 7 child market subpages with links, pure EN str
   const showcasePath = path.resolve(import.meta.dirname, '..', 'src', 'features', 'market', 'overview', 'MarketOverviewSection.tsx');
   const showcaseSrc = fs.readFileSync(showcasePath, 'utf8');
   for (const sub of MARKET_MENU_ITEMS.filter((m) => m.type !== 'overview')) {
-    assert.ok(showcaseSrc.includes(`'${sub.path}'`), `Missing link to '${sub.path}' in MarketOverviewSection.tsx`);
+    assert.ok(showcaseSrc.includes(`"${sub.path}"`) || showcaseSrc.includes(`'${sub.path}'`), `Missing link to '${sub.path}' in MarketOverviewSection.tsx`);
   }
 
   // Verify zero Vietnamese characters inside en: '...' literals of the overview
@@ -115,7 +114,8 @@ test('Market overview covers all 7 child market subpages with links, pure EN str
   const ssrPath = path.resolve(import.meta.dirname, '..', 'api', 'ssr_render.php');
   const ssrSrc = fs.readFileSync(ssrPath, 'utf8');
   for (const m of MARKET_MENU_ITEMS) {
-    assert.ok(ssrSrc.includes(`'${m.path}'`), `Missing SSR route '${m.path}' in api/ssr_render.php`);
+    const own = m.ssr && fs.readFileSync(path.resolve(import.meta.dirname, '..', 'api', 'core', m.ssr.file), 'utf8').includes(`function ${m.ssr.fn}(`);
+    assert.ok(own || ssrSrc.includes(`'${m.path}'`), `Missing SSR route '${m.path}' in api/ssr_render.php`);
   }
 });
 

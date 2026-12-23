@@ -5,6 +5,7 @@
 
 require_once __DIR__ . '/core/bootstrap.php';
 require_once __DIR__ . '/ssr/glossary.php';
+require_once __DIR__ . '/core/market_pages.php';
 
 header('Content-Type: application/xml; charset=utf-8');
 header('Cache-Control: public, max-age=1800');
@@ -68,16 +69,8 @@ if ($type === 'en' || $type === 'zh') {
         ...vneGlossaryPaths(false),
         ...vneGlossaryPaths(true),
         '/ai-lab/',
-        '/thi-truong/',
+        ...vneMarketPaths(),
         '/du-bao/',
-        '/gia-vang/',
-        '/gia-crypto/',
-        '/ty-gia-ngoai-te/',
-        '/lai-suat-ngan-hang/',
-        '/gia-chung-khoan/',
-        '/quy-mo-etf-trai-phieu/',
-        '/gia-xang-dau/',
-        '/gia-nong-san/',
         '/mo-phong/san-vi-mo/',
         '/mo-phong/san-vi-mo/loi-suat-rui-ro-tuong-quan/',
         '/mo-phong/san-vi-mo/bien-hieu-qua-markowitz/',
@@ -263,21 +256,7 @@ if ($type === 'en' || $type === 'zh') {
 }
 
 if ($type === 'market') {
-    $marketPaths = [
-        '/thi-truong/',
-        '/du-bao/',
-        '/gia-vang/',
-        '/gia-crypto/',
-        '/ty-gia-ngoai-te/',
-        '/lai-suat-ngan-hang/',
-        '/lai-suat-vay-ngan-hang/',
-        '/gia-chung-khoan/',
-        '/quy-mo-etf-trai-phieu/',
-        '/gia-xang-dau/',
-        '/gia-nong-san/',
-        '/thi-truong/vi-mo-hang-hoa/',
-        '/thi-truong/defi-onchain/',
-    ];
+    $marketPaths = [...vneMarketPaths(true), '/du-bao/'];
     foreach ($marketPaths as $p) {
         echo "  <url><loc>{$baseUrl}{$p}</loc><changefreq>hourly</changefreq><priority>0.9</priority></url>\n";
     }

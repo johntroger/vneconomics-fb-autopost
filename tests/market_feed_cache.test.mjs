@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { marketFeedNames } from './helpers/marketFeeds.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const hasPhp = spawnSync('php', ['-v']).status === 0;
@@ -50,10 +51,10 @@ test('vneCacheGetOrBuild refreshes a stale entry after the response', { skip: !h
 
 test('Every feed without parameters is served ready-made and warmed on schedule', () => {
   const php = fs.readFileSync(path.join(ROOT, 'api/market_feed.php'), 'utf8');
-  const all = [...php.match(/\$allowedFeeds = \[([^\]]+)\]/)[1].matchAll(/'([a-z_]+)'/g)].map((m) => m[1]);
+  const all = marketFeedNames(php);
   const swr = [...php.match(/const VNE_FEED_SWR = \[([\s\S]*?)\n\];/)[1].matchAll(/'([a-z_]+)' => \[(\d+), (\d+)\]/g)];
   const names = swr.map((m) => m[1]);
-  const withParams = ['crypto_history', 'fx_history', 'stock_history', 'stock_quote', 'gold_history', 'rates_history', 'commodity_history', 'commodity_candles', 'forex_candles', 'carbon_candles', 'defi_chain_history', 'fund_history', 'fund_detail', 'agri_history'];
+  const withParams = ['crypto_history', 'fx_history', 'stock_history', 'stock_quote', 'gold_history', 'rates_history', 'commodity_history', 'commodity_candles', 'forex_candles', 'carbon_candles', 'defi_chain_history', 'fund_history', 'fund_detail', 'agri_history', 'world_history', 'silver_history'];
   const checks = ['source_check', 'funds_source_check'];
   assert.deepEqual([...names, ...withParams, ...checks].sort(), [...all].sort());
   for (const [, name, soft, max] of swr) assert.ok(Number(soft) < Number(max), name);

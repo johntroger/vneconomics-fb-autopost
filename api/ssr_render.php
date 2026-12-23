@@ -7,6 +7,7 @@
 
 require_once __DIR__ . '/core/bootstrap.php';
 require_once __DIR__ . '/ssr/helpers.php';
+require_once __DIR__ . '/core/market_pages.php';
 
 $baseUrl = 'https://vneconomics.com';
 $rawRoute = trim((string)($_GET['route'] ?? ''), '/');
@@ -35,11 +36,7 @@ if (is_string($cachedHtml) && $cachedHtml !== '') {
 
 // Chỉ nạp 11 module thị trường / mô phỏng khi route thực sự cần dữ liệu thị trường
 $firstSeg = $rawRoute === '' ? '' : explode('/', $rawRoute)[0];
-$marketSsrPrefixes = [
-    'thi-truong', 'gia-vang', 'gia-crypto', 'ty-gia-ngoai-te',
-    'lai-suat-ngan-hang', 'lai-suat-vay-ngan-hang', 'gia-chung-khoan', 'quy-mo-etf-trai-phieu', 'gia-xang-dau', 'gia-nong-san',
-    'du-bao', 'mo-phong',
-];
+$marketSsrPrefixes = [...vneMarketRootSlugs(), 'du-bao', 'mo-phong'];
 if (in_array($firstSeg, $marketSsrPrefixes, true)) {
     require_once __DIR__ . '/core/gold_prices.php';
     require_once __DIR__ . '/core/crypto_prices.php';
@@ -48,7 +45,6 @@ if (in_array($firstSeg, $marketSsrPrefixes, true)) {
     require_once __DIR__ . '/core/interest_rates.php';
     require_once __DIR__ . '/core/funds_bonds.php';
     require_once __DIR__ . '/core/macro_commodities.php';
-    require_once __DIR__ . '/core/agri_prices.php';
     require_once __DIR__ . '/core/commodity_sim.php';
     require_once __DIR__ . '/core/forex_sim.php';
     require_once __DIR__ . '/core/carbon_sim.php';
@@ -791,7 +787,7 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             ['UK ETS (11/2026)', '£63.52/t'],
             ['California CCA (18/11/2026)', '$32.88/t'],
             ['China CEA (11/2026)', '¥91.33/t'],
-            ['CBAM Q3/2026', '€82.32/t'],
+            ...array_map(static fn($c) => ['CBAM ' . $c['quarter'], '€' . number_format((float)$c['eur'], 2) . '/t'], array_slice(vneCbamPrices(), -1)),
             ['CORSIA (18/11/2026)', '$13.00/t'],
         ];
         foreach ($refs as [$k, $v]) {
@@ -2327,63 +2323,9 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             'temporalCoverage' => $todayVn,
         ];
     }
-    // 4h. Trung tâm Dữ liệu Thị trường (/thi-truong/) & 7 Chuyên trang Dữ liệu Con
-    elseif (in_array($baseCleanPath, [
-        '/thi-truong/',
-        '/gia-vang/',
-        '/gia-crypto/',
-        '/ty-gia-ngoai-te/',
-        '/gia-chung-khoan/',
-        '/quy-mo-etf-trai-phieu/',
-        '/lai-suat-ngan-hang/',
-        '/lai-suat-vay-ngan-hang/',
-        '/gia-xang-dau/',
-        '/gia-nong-san/',
-        '/thi-truong/vi-mo-hang-hoa/',
-        '/thi-truong/defi-onchain/',
-    ], true)) {
-        $marketSubpages = [
-            '/gia-vang/' => [
-                'name' => 'Giá vàng hôm nay',
-                'desc' => 'Giá vàng SJC, nhẫn 9999, PNJ từ nguồn chính thức, biểu đồ 7 ngày đến 1 năm so với vàng thế giới quy đổi, máy tính hòa vốn mua vàng.',
-            ],
-            '/gia-xang-dau/' => [
-                'name' => 'Giá xăng dầu hôm nay',
-                'desc' => 'Giá xăng E10 RON 95, E5 RON 92, dầu diesel, dầu hỏa Petrolimex vùng 1 và vùng 2, mức tăng giảm từng kỳ điều hành, biểu đồ gần 2 năm, máy tính tiền xăng hằng tháng và tính thử thuế từ 1/1/2027.',
-            ],
-            '/gia-crypto/' => [
-                'name' => 'Giá Bitcoin & tiền mã hóa hôm nay',
-                'desc' => 'Giá Bitcoin, Ethereum và 100 đồng lớn nhất cập nhật từng giây, quy đổi ra tiền đồng, giá USDT P2P, biểu đồ 24 giờ đến 1 năm, bản đồ nhiệt và chỉ số Sợ hãi & Tham lam.',
-            ],
-            '/ty-gia-ngoai-te/' => [
-                'name' => 'Tỷ giá ngoại tệ hôm nay',
-                'desc' => 'Tỷ giá USD, Euro, Yên và hơn 20 ngoại tệ tại Vietcombank, BIDV, Techcombank, Eximbank; tìm nơi mua bán được giá nhất, biểu đồ 7 ngày đến 1 năm và máy tính quy đổi.',
-            ],
-            '/gia-chung-khoan/' => [
-                'name' => 'Giá chứng khoán hôm nay',
-                'desc' => 'VN-Index, VN30, HNX, UPCoM trực tiếp; bảng giá toàn bộ cổ phiếu HOSE và HNX, top tăng giảm, khối ngoại mua bán, bản đồ nhiệt theo ngành, biểu đồ 1 ngày đến 5 năm và máy tính lãi lỗ sau phí.',
-            ],
-            '/quy-mo-etf-trai-phieu/' => [
-                'name' => 'Quỹ mở, ETF và trái phiếu hôm nay',
-                'desc' => 'So sánh hơn 70 quỹ mở và 21 ETF Việt Nam theo mức tăng giảm, phí và thanh khoản; lợi suất trái phiếu Chính phủ, lãi suất trái phiếu doanh nghiệp.',
-            ],
-            '/lai-suat-ngan-hang/' => [
-                'name' => 'Lãi suất ngân hàng hôm nay',
-                'desc' => 'So sánh lãi suất tiết kiệm hơn 30 ngân hàng kỳ hạn 1 đến 36 tháng tại quầy và online, xếp hạng theo kỳ hạn, máy tính tiền lãi, lãi suất điều hành và liên ngân hàng của NHNN, mô phỏng vay mua nhà.',
-            ],
-            '/gia-nong-san/' => [
-                'name' => 'Giá nông sản hôm nay',
-                'desc' => 'Giá cà phê, hồ tiêu theo tỉnh, lúa gạo, sầu riêng, trái cây và rau củ trong nước, biểu đồ nhiều năm và so với giá thế giới.',
-            ],
-            '/thi-truong/vi-mo-hang-hoa/' => [
-                'name' => 'Giá hàng hóa & vĩ mô Việt Nam hôm nay',
-                'desc' => 'Giá dầu Brent, WTI, vàng, đồng, cà phê, gạo và 20 hàng hóa thế giới quy đổi tiền đồng, giá xăng dầu Petrolimex, GDP, CPI, xuất khẩu, FDI mới nhất, dự báo IMF và so sánh ASEAN.',
-            ],
-            '/thi-truong/defi-onchain/' => [
-                'name' => 'DeFi & On-chain hôm nay',
-                'desc' => 'Tổng giá trị khóa (TVL) DeFi toàn cầu, xếp hạng 60 blockchain và 150 giao thức, khối lượng DEX, phí giao thức, cung stablecoin, lợi suất DeFi so với lãi tiết kiệm, phí gas Ethereum và phí Bitcoin.',
-            ],
-        ];
+    // 4h. Trung tâm Dữ liệu Thị trường (/thi-truong/) và các trang con trong api/core/market_pages.json
+    elseif (($marketPage = vneMarketPageByPath($baseCleanPath)) !== null) {
+        $marketSubpages = vneMarketSubpages($isZh ? 2 : ($isEn ? 1 : 0));
 
         if ($baseCleanPath === '/thi-truong/') {
             // Trang Tổng quan: bảng điện 8 thị trường cho bot (chỉ đọc cache, không gọi mạng khi SSR)
@@ -2482,7 +2424,7 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             $bodyHtml = '<section><h1>' . $escO($h1) . '</h1>'
                 . '<p>' . $escO($desc) . '</p>'
                 . $tableHtml
-                . '<h2>' . $escO($L('7 chuyên trang dữ liệu thị trường', 'Seven market data pages', '七个市场数据专页')) . '</h2><ul>' . $linksHtml . '</ul></section>';
+                . '<h2>' . $escO($L(count($marketSubpages) . ' chuyên trang dữ liệu thị trường', count($marketSubpages) . ' market data pages', count($marketSubpages) . ' 个市场数据专页')) . '</h2><ul>' . $linksHtml . '</ul></section>';
             $schemas[] = [
                 '@context' => 'https://schema.org',
                 '@type' => 'CollectionPage',
@@ -2925,17 +2867,18 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
                 'isAccessibleForFree' => true,
                 'temporalCoverage' => $todayVn,
             ];
-        } elseif ($baseCleanPath === '/gia-nong-san/') {
-            // Trang Giá nông sản: bảng giá cho bot (chỉ đọc cache hoặc seed, không gọi mạng khi SSR)
+        } elseif (isset($marketPage['ssr'])) {
+            // Trang có hàm SSR riêng khai trong market_pages.json: bảng số liệu cho bot (chỉ đọc cache, không gọi mạng)
             $todayVn = (new DateTimeImmutable('now', new DateTimeZone('Asia/Ho_Chi_Minh')))->format('d/m/Y');
-            $agri = vneAgriSsr($isZh ? 2 : ($isEn ? 1 : 0), $todayVn, $baseUrl . $localePrefix . '/thi-truong/');
-            $title = $agri['title'];
-            $desc = $agri['desc'];
-            $bodyHtml = $agri['html'];
+            require_once __DIR__ . '/core/' . basename($marketPage['ssr']['file']);
+            $ssrPage = $marketPage['ssr']['fn']($isZh ? 2 : ($isEn ? 1 : 0), $todayVn, $baseUrl . $localePrefix . '/thi-truong/');
+            $title = $ssrPage['title'];
+            $desc = $ssrPage['desc'];
+            $bodyHtml = $ssrPage['html'];
             $schemas[] = [
                 '@context' => 'https://schema.org',
                 '@type' => 'Dataset',
-                'name' => $agri['h1'],
+                'name' => $ssrPage['h1'],
                 'description' => $desc,
                 'creator' => ['@type' => 'Organization', 'name' => 'VNEconomics'],
                 'url' => $canonical,
@@ -3414,7 +3357,7 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             $knownRoutes = [
                 'kinh-te-so', 'blockchain-tai-san-so', 'ai-cong-nghe', 'digital-marketing', 'nghien-cuu-khoa-hoc', 'tin-kinh-te-viet-nam', 'tin-tai-san-so', 'tin-tri-tue-nhan-tao',
                 'thu-vien-sach', 'nguon-hoc-lieu-mo', 'tu-sach-cong-cong', 'tu-sach-cua-toi', 'hoc-vien', 'tu-dien', 'thi-truong', 'du-bao', 'mo-phong', 'tin-quoc-te',
-                'gia-vang', 'gia-crypto', 'ty-gia-ngoai-te', 'lai-suat-ngan-hang', 'lai-suat-vay-ngan-hang', 'gia-chung-khoan', 'quy-mo-etf-trai-phieu', 'gia-xang-dau', 'gia-nong-san',
+                ...vneMarketRootSlugs(),
                 'learn-and-earn', 'luyen-tap', 'tai-khoan', 'user', 'web3-hub', 'ai-lab', 'ai-skills',
                 've-chung-toi', 'contact', 'hop-tac-dang-bai', 'bao-gia-quang-cao', 'terms-of-use', 'privacy-and-cookie-policy', 'founder',
             ];

@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { MARKET_MENU_ITEMS, MARKET_MENU_GROUPS } from '../src/features/market/marketFeedService.ts';
+import { MARKET_MENU_ITEMS, MARKET_MENU_GROUPS } from '../src/features/market/marketPages.ts';
 import { agriMovers, averageChange, averagePrice, byGroup, cnyHalfKgToVndKg, coffeeBasis, formatDay, formatDelta, harvestResult, rangePct, seasonPeaks } from '../src/features/market/agri/agriModel.ts';
 import { AGRI_DISCLAIMER, AGRI_SOURCES, agriSeoDescription, buildAgriFaq } from '../src/features/market/agri/agriContent.ts';
 
@@ -41,9 +41,6 @@ test('page is wired: menu, route, feed, SSR, sitemap, reserved handle', () => {
   assert.ok(!VI.test(item.titleEn + item.descEn + item.titleZh + item.descZh) && !CJK.test(item.titleVi + item.descVi));
   assert.match(read('src/App.tsx'), /path="\/gia-nong-san\/\*"/);
   for (const f of ['agri_prices', 'agri_history']) assert.ok(read('api/market_feed.php').includes(`'${f}'`));
-  assert.match(read('api/ssr_render.php'), /core\/agri_prices\.php/);
-  assert.equal(read('api/sitemap.php').split("'/gia-nong-san/'").length, 3);
-  assert.ok(read('api/profiles.php').includes("'gia-nong-san'"));
 });
 
 test('PHP: coffee, pepper and VFA parsers read the source markup', opt, () => {

@@ -601,6 +601,8 @@ export const MarketOverviewSection: React.FC<Props> = (p) => {
               </div>
             )}
             <MoreLink to="/gia-chung-khoan/" label={t({ vi: 'Bảng giá toàn bộ cổ phiếu', en: 'Full price board', zh: '完整股票行情' })} />
+            <MoreLink to="/chung-khoan-the-gioi/" label={t({ vi: 'Chứng khoán Mỹ, châu Á, châu Âu', en: 'US, Asian and European indices', zh: '美国、亚洲与欧洲股指' })} />
+            <MoreLink to="/lich-kinh-te/" label={t({ vi: 'Lịch kinh tế: Fed, CPI, đáo hạn phái sinh', en: 'Economic calendar: Fed, CPI, futures expiry', zh: '财经日历：美联储、CPI、期货到期' })} />
           </article>
 
           {/* Gold */}
@@ -651,6 +653,7 @@ export const MarketOverviewSection: React.FC<Props> = (p) => {
               </div>
             )}
             <MoreLink to="/gia-vang/" label={t({ vi: 'Biểu đồ và máy tính hòa vốn', en: 'Charts and break-even calculator', zh: '走势与保本计算器' })} />
+            <MoreLink to="/gia-bac/" label={t({ vi: 'Giá bạc trong nước và thế giới', en: 'Silver prices in Vietnam and abroad', zh: '越南与国际银价' })} />
           </article>
 
           {/* Crypto */}
@@ -754,7 +757,8 @@ export const MarketOverviewSection: React.FC<Props> = (p) => {
               {interbank.length > 0 && s.interbankOn > 0 && <span>{t({ vi: 'Liên NH qua đêm', en: 'Interbank O/N', zh: '银行间隔夜' })}: <strong className="tabular-nums">{formatRate(s.interbankOn, lang)}</strong></span>}
             </div>
             <MoreLink to="/lai-suat-ngan-hang/" label={t({ vi: 'So sánh mọi kỳ hạn và máy tính tiền lãi', en: 'All terms and savings calculator', zh: '全部期限与利息计算器' })} />
-            <MoreLink to='/quy-mo-etf-trai-phieu/' label={t({ vi: 'Quỹ mở, ETF và trái phiếu: năm qua lãi hay lỗ', en: 'Funds, ETFs and bonds: who gained this year', zh: '基金、ETF 与债券：过去一年盈亏' })} />
+            <MoreLink to="/quy-mo-etf-trai-phieu/" label={t({ vi: 'Quỹ mở, ETF và trái phiếu: năm qua lãi hay lỗ', en: 'Funds, ETFs and bonds: who gained this year', zh: '基金、ETF 与债券：过去一年盈亏' })} />
+            <MoreLink to="/gia-bat-dong-san/" label={t({ vi: 'Giá chung cư theo quý và máy tính mua nhà', en: 'Quarterly apartment prices and home calculator', zh: '公寓季度价格与购房计算器' })} />
           </article>
 
           {/* Macro & commodities */}
@@ -795,7 +799,7 @@ export const MarketOverviewSection: React.FC<Props> = (p) => {
                 </div>
               </div>
             )}
-            <MoreLink to={'/gia-xang-dau/'} label={t({ vi: 'Giá xăng dầu từng kỳ và máy tính chi phí', en: 'Fuel price reviews and cost calculator', zh: '历次油价与油费计算器' })} />
+            <MoreLink to="/gia-xang-dau/" label={t({ vi: 'Giá xăng dầu từng kỳ và máy tính chi phí', en: 'Fuel price reviews and cost calculator', zh: '历次油价与油费计算器' })} />
             {(s.gdpThisYear !== null || s.cpi !== null) && (
               <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-600 dark:text-ink-300">
                 {s.gdpThisYear !== null && <span>{t({ vi: `GDP ${s.thisYear} (IMF)`, en: `GDP ${s.thisYear} (IMF)`, zh: `${s.thisYear} 年 GDP（IMF）` })}: <strong>{formatPct(s.gdpThisYear, lang, 1)}</strong></span>}
@@ -803,7 +807,8 @@ export const MarketOverviewSection: React.FC<Props> = (p) => {
               </div>
             )}
             <MoreLink to="/thi-truong/vi-mo-hang-hoa/" label={t({ vi: '20 hàng hóa và số liệu vĩ mô', en: '20 commodities and macro data', zh: '20 种商品与宏观数据' })} />
-            <MoreLink to={'/gia-nong-san/'} label={t({ vi: 'Giá cà phê, hồ tiêu, lúa gạo, sầu riêng trong nước', en: 'Vietnamese coffee, pepper, rice and durian prices', zh: '越南国内咖啡、胡椒、大米与榴莲价格' })} />
+            <MoreLink to="/gia-nong-san/" label={t({ vi: 'Giá cà phê, hồ tiêu, lúa gạo, sầu riêng trong nước', en: 'Vietnamese coffee, pepper, rice and durian prices', zh: '越南国内咖啡、胡椒、大米与榴莲价格' })} />
+            <MoreLink to="/gia-tin-chi-carbon/" label={t({ vi: 'Giá tín chỉ carbon và máy tính CBAM', en: 'Carbon prices and CBAM calculator', zh: '碳价与 CBAM 计算器' })} />
           </article>
 
           {/* DeFi */}

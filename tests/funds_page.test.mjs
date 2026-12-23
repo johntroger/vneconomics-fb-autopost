@@ -197,11 +197,8 @@ test('FAQ: eight answers per language, live numbers inside, no Vietnamese in EN 
 test('page wiring: menu, route, sitemap, SSR, reserved handle, FAQ JSON-LD', () => {
   for (const [f, s] of [
     ['src/App.tsx', '/quy-mo-etf-trai-phieu/*'],
-    ['api/sitemap.php', "'/quy-mo-etf-trai-phieu/'"],
-    ['api/profiles.php', "'quy-mo-etf-trai-phieu'"],
-    ['src/features/account/publicProfileService.ts', "'quy-mo-etf-trai-phieu'"],
     ['api/ssr_render.php', 'vneGetOpenFunds(false)'],
-    ['src/features/market/MarketHubPage.tsx', 'fundsFaq.map'],
+    ['src/features/market/MarketHubPage.tsx', 'return fundsFaq;'],
   ]) assert.ok(readSrc(f).includes(s), `${f} has ${s}`);
 });
 

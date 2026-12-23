@@ -197,8 +197,8 @@ test('server: rates module, SBV feed, daily history and SSR wiring', () => {
 test('page wiring: section, FAQ JSON-LD and dated title', () => {
   const page = fs.readFileSync(path.join(ROOT, 'src/features/market/MarketHubPage.tsx'), 'utf8');
   assert.ok(page.includes('<RatesSection'));
-  assert.ok(page.includes('ratesFaq.map'));
-  assert.ok(page.includes("activeType === 'interest_rate' || activeType === 'forex' ? `${baseTitle} ${todayLabel}`"), 'dated H1/title');
+  assert.ok(page.includes('return ratesFaq;'));
+  assert.ok(page.includes("const specTitle = `${baseTitle} ${todayLabel}`"), 'dated H1/title');
   const section = fs.readFileSync(path.join(ROOT, 'src/features/market/rates/RatesSection.tsx'), 'utf8');
   for (const id of ['rates-rank-title', 'rates-calc-title', 'rates-table-title', 'rates-curve-title', 'rates-history-title', 'rates-sbv-title', 'rates-faq-title']) {
     assert.ok(section.includes(id), `section has ${id}`);

@@ -94,7 +94,6 @@ test('PHP seed history is ordered, plausible and merges only real changes', { sk
 test('page is wired into router, sitemap, SSR and the macro page', () => {
   const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
   assert.match(read('src/App.tsx'), /path="\/gia-xang-dau\/\*"/);
-  assert.equal(read('api/sitemap.php').split("'/gia-xang-dau/'").length - 1, 2);
   assert.match(read('api/ssr_render.php'), /\$baseCleanPath === '\/gia-xang-dau\/'/);
   assert.match(read('src/features/market/macro/MacroSection.tsx'), /to="\/gia-xang-dau\/"/);
 });

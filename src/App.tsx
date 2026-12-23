@@ -45,6 +45,11 @@ const PracticeArenaPage = lazy(() => import('./features/practice/PracticeArenaPa
 const AILabPage = lazy(() => import('./features/ai/AILabPage.tsx').then((m) => ({ default: m.AILabPage })));
 const AdminPage = lazy(() => import('./features/admin/AdminPage.tsx').then((m) => ({ default: m.AdminPage })));
 const MarketHubPage = lazy(() => import('./features/market/MarketHubPage.tsx').then((m) => ({ default: m.MarketHubPage })));
+const WorldPage = lazy(() => import('./features/market/world/WorldPage.tsx').then((m) => ({ default: m.WorldPage })));
+const SilverPage = lazy(() => import('./features/market/silver/SilverPage.tsx').then((m) => ({ default: m.SilverPage })));
+const CalendarPage = lazy(() => import('./features/market/calendar/CalendarPage.tsx').then((m) => ({ default: m.CalendarPage })));
+const RealEstatePage = lazy(() => import('./features/market/realestate/RealEstatePage.tsx').then((m) => ({ default: m.RealEstatePage })));
+const CarbonPage = lazy(() => import('./features/market/carbon/CarbonPage.tsx').then((m) => ({ default: m.CarbonPage })));
 const PredictionMarketPage = lazy(() => import('./features/predictions/PredictionMarketPage.tsx').then((m) => ({ default: m.PredictionMarketPage })));
 const InternationalNewsPage = lazy(() => import('./features/news/InternationalNewsPage.tsx').then((m) => ({ default: m.InternationalNewsPage })));
 const VietnamEconomicNewsPage = lazy(() => import('./features/news/VietnamEconomicNewsPage.tsx').then((m) => ({ default: m.VietnamEconomicNewsPage })));
@@ -181,6 +186,11 @@ export default function App() {
             <Route path="/lai-suat-vay-ngan-hang/*" element={<MarketHubPage marketType="interest_rate" />} />
             <Route path="/gia-xang-dau/*" element={<MarketHubPage marketType="fuel" />} />
             <Route path="/gia-chung-khoan/*" element={<MarketHubPage marketType="stock" />} />
+            <Route path="/chung-khoan-the-gioi/*" element={<WorldPage />} />
+            <Route path="/gia-bac/*" element={<SilverPage />} />
+            <Route path="/lich-kinh-te/*" element={<CalendarPage />} />
+            <Route path="/gia-bat-dong-san/*" element={<RealEstatePage />} />
+            <Route path="/gia-tin-chi-carbon/*" element={<CarbonPage />} />
             <Route path="/du-bao/*" element={<PredictionMarketPage />} />
 
             {/* Game, Sim Labs, Testnet Swap, Web3 Multi-chain, AI BYOK & Verify */}
