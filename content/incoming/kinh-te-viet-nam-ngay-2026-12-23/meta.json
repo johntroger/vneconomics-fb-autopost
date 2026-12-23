@@ -1,0 +1,348 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "kinh-te-viet-nam-ngay-2026-12-23",
+  "pillar_slug": "tin-kinh-te-viet-nam",
+  "published_at": "2026-12-23T08:39:00+07:00",
+  "reading_minutes": 4,
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-23",
+    "period_range": {
+      "from": "2026-12-23",
+      "to": "2026-12-23"
+    },
+    "focus_tags": [
+      "chung-khoan-bds",
+      "lam-phat-gia-ca",
+      "doanh-nghiep-chinh-sach",
+      "vi-mo-gdp"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "VN-Index chốt 22/12",
+          "en": "VN-Index, 22 Dec close",
+          "zh": "VN指数12月22日收盘"
+        },
+        "value": "1,619.59",
+        "change": {
+          "vi": "Tăng 0,93 điểm",
+          "en": "Up 0.93 points",
+          "zh": "上涨0.93点"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "Brent lúc 07:38",
+          "en": "Brent at 07:38",
+          "zh": "07:38布伦特原油"
+        },
+        "value": "93.74 USD/bbl"
+      },
+      {
+        "label": {
+          "vi": "SJC bán ra lúc 08:35",
+          "en": "SJC offer at 08:35",
+          "zh": "08:35 SJC金条卖价"
+        },
+        "value": "134.5M VND"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "vnindex-16-22-12",
+      "type": "line",
+      "title": {
+        "vi": "VN-Index qua năm phiên đến ngày 22/12",
+        "en": "Five VN-Index closes through 22 December",
+        "zh": "截至12月22日的五个交易日VN指数收盘走势"
+      },
+      "unit": {
+        "vi": "Điểm",
+        "en": "Points",
+        "zh": "指数点位"
+      },
+      "x_labels": {
+        "vi": [
+          "16/12",
+          "17/12",
+          "18/12",
+          "21/12",
+          "22/12"
+        ],
+        "en": [
+          "16 Dec",
+          "17 Dec",
+          "18 Dec",
+          "21 Dec",
+          "22 Dec"
+        ],
+        "zh": [
+          "12月16日",
+          "12月17日",
+          "12月18日",
+          "12月21日",
+          "12月22日"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Đóng cửa",
+            "en": "Closing level",
+            "zh": "收盘点位"
+          },
+          "values": [
+            1657.6,
+            1648.63,
+            1643.33,
+            1618.66,
+            1619.59
+          ]
+        }
+      ],
+      "source": {
+        "vi": "VNSignal, đối chiếu phiên 22/12 với VNDIRECT",
+        "en": "VNSignal, 22 December checked against VNDIRECT",
+        "zh": "VNSignal数据，12月22日与VNDIRECT核对"
+      },
+      "as_of": "2026-12-22"
+    }
+  ],
+  "title": {
+    "vi": "Kinh tế 23/12: VN-Index nhích lên, Brent vượt 93 USD",
+    "en": "Vietnam, 23 December: VN-Index edges up, Brent tops $93",
+    "zh": "越南12月23日经济晨报：VN指数微涨，布伦特突破93美元"
+  },
+  "excerpt": {
+    "vi": "VN-Index dứt chuỗi năm phiên giảm dù số mã giảm vẫn nhiều hơn số mã tăng. Cập nhật giá vàng, USD, dầu và quy định xử phạt hàng giả.",
+    "en": "The VN-Index snapped a five-session losing streak even as decliners outnumbered gainers. Plus gold, the dollar, oil and new rules on counterfeit goods.",
+    "zh": "VN指数结束连续五日下跌，但下跌家数仍多于上涨家数。另附黄金、美元、原油行情及假货处罚新规。"
+  },
+  "tldr": {
+    "vi": "VN-Index tăng 0,93 điểm lên 1.619,59 trong phiên 22/12. Sáng 23/12, Brent được ghi nhận ở 93,74 USD/thùng và vàng SJC tại TP.HCM bán 134,5 triệu đồng/lượng.",
+    "en": "The VN-Index rose 0.93 points to 1,619.59 on 22 December. The next morning Brent was quoted at $93.74 and SJC gold in Ho Chi Minh City at VND 134.5 million per tael on the selling side.",
+    "zh": "12月22日VN指数上涨0.93点至1,619.59点。次晨布伦特每桶报93.74美元，胡志明市SJC金条每越南两卖价为1.345亿越南盾。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Kinh tế 23/12: VN-Index nhích lên, Brent vượt 93 USD",
+      "en": "Vietnam, 23 December: VN-Index edges up, Brent tops $93",
+      "zh": "越南12月23日经济晨报：VN指数微涨，布伦特突破93美元"
+    },
+    "description": {
+      "vi": "VN-Index dứt chuỗi năm phiên giảm dù số mã giảm vẫn nhiều hơn số mã tăng. Cập nhật giá vàng, USD, dầu và quy định xử phạt hàng giả.",
+      "en": "The VN-Index snapped a five-session losing streak even as decliners outnumbered gainers. Plus gold, the dollar, oil and new rules on counterfeit goods.",
+      "zh": "VN指数结束连续五日下跌，但下跌家数仍多于上涨家数。另附黄金、美元、原油行情及假货处罚新规。"
+    }
+  },
+  "featured_image": {
+    "file": "kinh-te-viet-nam-ngay-2026-12-23-cover.png",
+    "alt": {
+      "vi": "Minh họa khái niệm đô thị, cầu và cảng hàng hóa cho bản tin kinh tế Việt Nam.",
+      "en": "Conceptual illustration of a city, bridge and cargo port for a Vietnam economy briefing.",
+      "zh": "越南经济简报的城市、桥梁与货运港口概念插图。"
+    },
+    "caption": {
+      "vi": "Minh họa đồ họa: VNEconomics; không mô tả một dự án thực tế và không chứa số liệu.",
+      "en": "Graphic illustration by VNEconomics; not a depiction of an actual project and contains no data.",
+      "zh": "VNEconomics绘制的概念插图，不代表实际项目，也不包含统计数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Giá vàng và tỷ giá được đọc theo chiều nào?",
+        "a": "Mua vào là doanh nghiệp hoặc ngân hàng mua từ khách hàng; bán ra là họ bán cho khách hàng. Một lượng vàng Việt Nam tương đương 37,5 gram."
+      }
+    ],
+    "en": [
+      {
+        "q": "Whose perspective do buying and selling quotes use?",
+        "a": "Buying means the dealer or bank buys from the customer; selling means it sells to the customer. One Vietnamese gold tael equals 37.5 grams."
+      }
+    ],
+    "zh": [
+      {
+        "q": "买入价和卖出价采用谁的视角？",
+        "a": "买入是商家或银行向客户买入；卖出是向客户出售。一越南两黄金等于37.5克。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "url": "https://vnsignal.vn/chi-so/vnindex/lich-su-gia",
+        "publisher": "VNSignal",
+        "title": "Lịch sử VN-Index",
+        "accessed_at": "2026-12-23"
+      },
+      {
+        "url": "https://www.vndirect.com.vn/https-www-vndirect-com-vn-vie_vietnam_daily_market_recap_december-22-pdf/",
+        "publisher": "VNDIRECT",
+        "title": "Tổng kết phiên 22/12",
+        "accessed_at": "2026-12-23"
+      },
+      {
+        "url": "https://webgia.com/gia-vang/sjc/23-12-2026.html",
+        "publisher": "Webgia",
+        "title": "Vàng SJC lúc 08:35",
+        "accessed_at": "2026-12-23"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "publisher": "Vietcombank",
+        "title": "Tỷ giá lúc 08:37",
+        "accessed_at": "2026-12-23"
+      },
+      {
+        "url": "https://dantocphattrien.vietnamnet.vn/gia-xang-dau/the-gioi",
+        "publisher": "VietNamNet",
+        "title": "Dầu thô lúc 07:38",
+        "accessed_at": "2026-12-23"
+      },
+      {
+        "url": "https://moit.gov.vn/tin-tuc/cong-thuong-cong-luan/mot-so-thong-tin-ve-viec-dieu-hanh-gia-xang-dau.html",
+        "publisher": "Bộ Công Thương",
+        "title": "Điều hành xăng dầu 17/12",
+        "accessed_at": "2026-12-23"
+      },
+      {
+        "url": "https://baochinhphu.vn/chi-dao-dieu-hanh-cua-chinh-phu-thu-tuong-chinh-phu-ngay-22-12-2026-102261222173130521.htm",
+        "publisher": "Cổng Thông tin điện tử Chính phủ",
+        "title": "Chỉ đạo điều hành ngày 22/12",
+        "accessed_at": "2026-12-23"
+      }
+    ],
+    "en": [
+      {
+        "url": "https://vnsignal.vn/chi-so/vnindex/lich-su-gia",
+        "publisher": "VNSignal",
+        "title": "VN-Index history",
+        "accessed_at": "2026-12-23"
+      },
+      {
+        "url": "https://www.vndirect.com.vn/https-www-vndirect-com-vn-vie_vietnam_daily_market_recap_december-22-pdf/",
+        "publisher": "VNDIRECT",
+        "title": "22 December market recap",
+        "accessed_at": "2026-12-23"
+      },
+      {
+        "url": "https://webgia.com/gia-vang/sjc/23-12-2026.html",
+        "publisher": "Webgia",
+        "title": "SJC gold at 08:35",
+        "accessed_at": "2026-12-23"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "publisher": "Vietcombank",
+        "title": "Dollar quotes at 08:37",
+        "accessed_at": "2026-12-23"
+      },
+      {
+        "url": "https://dantocphattrien.vietnamnet.vn/gia-xang-dau/the-gioi",
+        "publisher": "VietNamNet",
+        "title": "Crude prices at 07:38",
+        "accessed_at": "2026-12-23"
+      },
+      {
+        "url": "https://moit.gov.vn/tin-tuc/cong-thuong-cong-luan/mot-so-thong-tin-ve-viec-dieu-hanh-gia-xang-dau.html",
+        "publisher": "Ministry of Industry and Trade",
+        "title": "17 December fuel price review",
+        "accessed_at": "2026-12-23"
+      },
+      {
+        "url": "https://baochinhphu.vn/chi-dao-dieu-hanh-cua-chinh-phu-thu-tuong-chinh-phu-ngay-22-12-2026-102261222173130521.htm",
+        "publisher": "Vietnam Government Portal",
+        "title": "Government decisions on 22 December",
+        "accessed_at": "2026-12-23"
+      }
+    ],
+    "zh": [
+      {
+        "url": "https://vnsignal.vn/chi-so/vnindex/lich-su-gia",
+        "publisher": "VNSignal",
+        "title": "VN指数历史数据",
+        "accessed_at": "2026-12-23"
+      },
+      {
+        "url": "https://www.vndirect.com.vn/https-www-vndirect-com-vn-vie_vietnam_daily_market_recap_december-22-pdf/",
+        "publisher": "VNDIRECT",
+        "title": "12月22日股市综述",
+        "accessed_at": "2026-12-23"
+      },
+      {
+        "url": "https://webgia.com/gia-vang/sjc/23-12-2026.html",
+        "publisher": "Webgia",
+        "title": "08:35 SJC金价",
+        "accessed_at": "2026-12-23"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "publisher": "Vietcombank",
+        "title": "08:37美元牌价",
+        "accessed_at": "2026-12-23"
+      },
+      {
+        "url": "https://dantocphattrien.vietnamnet.vn/gia-xang-dau/the-gioi",
+        "publisher": "VietNamNet",
+        "title": "07:38原油行情",
+        "accessed_at": "2026-12-23"
+      },
+      {
+        "url": "https://moit.gov.vn/tin-tuc/cong-thuong-cong-luan/mot-so-thong-tin-ve-viec-dieu-hanh-gia-xang-dau.html",
+        "publisher": "越南工贸部",
+        "title": "12月17日成品油调价",
+        "accessed_at": "2026-12-23"
+      },
+      {
+        "url": "https://baochinhphu.vn/chi-dao-dieu-hanh-cua-chinh-phu-thu-tuong-chinh-phu-ngay-22-12-2026-102261222173130521.htm",
+        "publisher": "越南政府门户网",
+        "title": "12月22日政府决定",
+        "accessed_at": "2026-12-23"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Phiên 22/12, VN-Index tăng nhẹ. Số cổ phiếu HOSE đi xuống so với số đi lên thế nào?",
+      "options": [
+        "Ít hơn",
+        "Nhiều hơn",
+        "Bằng nhau",
+        "Không có mã giảm"
+      ],
+      "correctIndex": 1,
+      "explanation": "VNDIRECT ghi nhận 156 mã giảm và 138 mã tăng trên HOSE.",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    },
+    "en": {
+      "prompt": "The VN-Index edged up on 22 December. How did HOSE decliners compare with gainers?",
+      "options": [
+        "Fewer fell than rose",
+        "More fell than rose",
+        "The counts were equal",
+        "No stocks fell"
+      ],
+      "correctIndex": 1,
+      "explanation": "VNDIRECT counted 156 decliners and 138 gainers on HOSE.",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    },
+    "zh": {
+      "prompt": "12月22日VN指数微涨，胡志明市证券交易所下跌家数与上涨家数相比如何？",
+      "options": [
+        "下跌家数更少",
+        "下跌家数更多",
+        "两者相同",
+        "没有股票下跌"
+      ],
+      "correctIndex": 1,
+      "explanation": "VNDIRECT统计胡志明市证券交易所有156只股票下跌、138只上涨。",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    }
+  }
+}
