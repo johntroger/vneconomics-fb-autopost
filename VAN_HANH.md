@@ -29,6 +29,10 @@ Bản sao lưu nằm trong `vne-backups`, cạnh thư mục web nên không tả
 2. Sau khi deploy, xem: `php api/migrate.php`
 3. Chạy: `php api/migrate.php --apply`. Công cụ sao lưu trước, bỏ qua phần đã có, rồi ghi vào `migrations_history`.
 
+## Triển khai
+
+Đẩy lên `main` là tự triển khai. Trước khi gửi mật khẩu, `scripts/deploy/ftps-upload.sh` kiểm tra chứng chỉ FTPS. Nếu lượt chạy đỏ vì chứng chỉ: chứng chỉ của nhà cung cấp hết hạn (báo họ gia hạn), hoặc đã đổi máy chủ (thêm SHA-256 của tên máy chủ mới vào `TRUSTED`).
+
 ## Quay lui
 
 GitHub → Actions → **Quay lui trang thật** → Run workflow. Để `dry_run` bật để xem trước, tắt để làm thật. Cơ sở dữ liệu không đổi. Sau đó revert thay đổi gây lỗi trên `main`, nếu không lần deploy kế tiếp sẽ đưa lỗi trở lại.

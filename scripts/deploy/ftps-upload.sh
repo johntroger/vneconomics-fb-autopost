@@ -13,6 +13,7 @@ TRUSTED="262cfd1c48c1df5bb7648ca18ebf8f3f8932177c4e9e7c6bbea6a60a5189dcbf a5d255
 
 # Tìm tên được tin trong chứng chỉ, rồi bắt tay lại và buộc chứng chỉ hợp lệ với đúng tên đó (chưa đăng nhập)
 FTP_NAME=""
+for try in 1 2 3; do
 NAMES=$(timeout 30 openssl s_client -starttls ftp -connect "$FTP_HOST:21" </dev/null 2>/dev/null \
   | openssl x509 -noout -ext subjectAltName 2>/dev/null | grep -o 'DNS:[^, ]*' | cut -d: -f2)
 for name in $NAMES; do
@@ -20,20 +21,18 @@ for name in $NAMES; do
   name="${name/#\*/ftp}"
   if timeout 30 openssl s_client -starttls ftp -connect "$FTP_HOST:21" -servername "$name" \
       -verify_hostname "$name" -verify_return_error </dev/null >/dev/null 2>&1; then
-    FTP_NAME="$name"; break
+    FTP_NAME="$name"; break 2
   fi
 done
-if [ -n "$FTP_NAME" ]; then
-  echo "::add-mask::$FTP_NAME"
-  echo "Chứng chỉ FTPS hợp lệ, tên máy chủ khớp."
-  TLS=(--ssl-reqd --connect-to "$FTP_NAME:21:$FTP_HOST:21")
-  LFTP_VERIFY=true
-else
-  echo "::warning::Chưa xác minh được chứng chỉ FTPS của máy chủ ($(echo "$NAMES" | grep -c .) tên trong chứng chỉ)."
-  FTP_NAME="$FTP_HOST"
-  TLS=(--ssl-reqd --insecure)
-  LFTP_VERIFY=false
+[ "$try" -lt 3 ] && sleep 15
+done
+if [ -z "$FTP_NAME" ]; then
+  echo "::error::Chứng chỉ FTPS không hợp lệ hoặc không đúng máy chủ được tin; dừng trước khi gửi mật khẩu. Xem mục Triển khai trong VAN_HANH.md."
+  exit 1
 fi
+echo "::add-mask::$FTP_NAME"
+echo "Chứng chỉ FTPS hợp lệ, tên máy chủ khớp."
+TLS=(--ssl-reqd --connect-to "$FTP_NAME:21:$FTP_HOST:21")
 
 EXCLUDE='^(api/config\.php|api/cache/|api/data/|data/|uploads/|\.well-known/)'
 COUNT=$(find ./dist-delta -type f | wc -l)
@@ -73,7 +72,7 @@ set cmd:fail-exit true
 set ftp:ssl-allow true
 set ftp:ssl-force true
 set ftp:ssl-protect-data true
-set ssl:verify-certificate $LFTP_VERIFY
+set ssl:verify-certificate true
 set net:timeout 30
 set net:max-retries 5
 set net:reconnect-interval-base 3
