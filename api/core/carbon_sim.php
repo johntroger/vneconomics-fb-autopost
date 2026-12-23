@@ -33,6 +33,11 @@ const VNE_SIM_CARBON_CANDLE_IDS = ['EUA', 'KCCA', 'KRBN'];
 const VNE_SIM_CARBON_TTL = 60;
 const VNE_SIM_CARBON_LAST_GOOD_TTL = 7 * 86400;
 
+/** Giá chứng chỉ CBAM đã công bố: [['quarter', 'eur', 'published'], ...], quý mới nhất ở cuối. */
+function vneCbamPrices(): array {
+    return json_decode((string)file_get_contents(__DIR__ . '/carbon_reference.json'), true)['cbam'] ?? [];
+}
+
 /** Pure: parse every Yahoo payload in the board order. */
 function vneCarbonBuildItems(array $raw, int $now): array {
     $out = [];

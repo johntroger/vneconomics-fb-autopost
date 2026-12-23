@@ -1,0 +1,8 @@
+{
+  "ghiChu": "Giá chứng chỉ CBAM do Ủy ban châu Âu công bố (euro/tấn CO2). Dùng chung cho sàn mô phỏng, trang giá và SSR.",
+  "cbam": [
+    { "quarter": "Q1/2026", "eur": 75.36, "published": "2026-04-07" },
+    { "quarter": "Q2/2026", "eur": 75.28, "published": "2026-07-06" },
+    { "quarter": "Q3/2026", "eur": 82.32, "published": "2026-10-05" }
+  ]
+}

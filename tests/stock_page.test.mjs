@@ -216,7 +216,7 @@ test('server exposes stock_board and stock_history and renders a real table for 
 test('page wires the new section, FAQ schema and dated title, without the broken Simplize widget', () => {
   const hub = fs.readFileSync(path.join(ROOT, 'src/features/market/MarketHubPage.tsx'), 'utf8');
   assert.match(hub, /<StockMarketSection/);
-  assert.match(hub, /mainEntity: stockFaq\.map/);
+  assert.match(hub, /case 'stock': return stockFaq;/);
   assert.match(hub, /activeType === 'stock'/);
   assert.ok(!hub.includes('SimplizeChartWidget'), 'the paused Simplize embed is gone from the stock page');
 });

@@ -25,7 +25,7 @@ const CommandPalette = lazy(() =>
   import('./CommandPalette.tsx').then((m) => ({ default: m.CommandPalette })),
 );
 import { SIM_MENU_ITEMS, getSimMenuColumns } from '../../features/sim/simLabsService.ts';
-import { MARKET_MENU_ITEMS, getMarketMenuGroups } from '../../features/market/marketFeedService.ts';
+import { MARKET_MENU_ITEMS, getMarketMenuGroups } from '../../features/market/marketPages.ts';
 import { useWalletSession } from '../../features/web3/useWalletSession.ts';
 import { tx } from '../i18n/i18nService.ts';
 
@@ -460,7 +460,7 @@ export const Header: React.FC = () => {
                 <div
                   ref={marketsPanelRef}
                   role="menu"
-                  className="absolute left-0 mt-2 w-[min(calc(100vw-2rem),46rem)] max-h-[calc(100vh-6rem)] overflow-y-auto rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 shadow-xl p-3 z-50"
+                  className="absolute left-0 mt-2 w-[min(calc(100vw-2rem),60rem)] max-h-[calc(100vh-6rem)] overflow-y-auto rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 shadow-xl p-3 z-50"
                 >
                   {marketOverview && (
                     <NavLink
@@ -482,7 +482,7 @@ export const Header: React.FC = () => {
                       </span>
                     </NavLink>
                   )}
-                  <div className="grid grid-cols-3 gap-x-3">
+                  <div className="grid grid-cols-4 gap-x-3">
                     {getMarketMenuGroups().map((group) => (
                       <div key={group.id} role="group" aria-labelledby={`market-group-${group.id}`} className="min-w-0">
                         <p

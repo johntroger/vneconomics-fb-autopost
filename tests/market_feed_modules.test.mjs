@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFile, spawnSync } from 'node:child_process';
+import { marketFeedNames } from './helpers/marketFeeds.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const hasPhp = spawnSync('php', ['-v']).status === 0;
@@ -18,7 +19,7 @@ test('Every market feed loads the PHP modules it calls', { skip: !hasPhp && 'php
       filter: (src) => !/[\\/]api[\\/](cache|config\.php)/.test(src),
     });
     const source = fs.readFileSync(path.join(dir, 'api/market_feed.php'), 'utf8');
-    const feeds = [...source.match(/\$allowedFeeds = \[([^\]]+)\]/)[1].matchAll(/'([a-z_]+)'/g)].map((m) => m[1]);
+    const feeds = marketFeedNames(source);
     assert.ok(feeds.length > 40);
 
     const params = {

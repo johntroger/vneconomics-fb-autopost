@@ -180,6 +180,6 @@ test('server exposes fx_banks and fx_history and renders a real table for bots',
 test('page wires the new section, FAQ schema and dated title', () => {
   const hub = fs.readFileSync(path.join(ROOT, 'src/features/market/MarketHubPage.tsx'), 'utf8');
   assert.match(hub, /<FxRateSection /);
-  assert.match(hub, /mainEntity: fxFaq\.map/);
-  assert.match(hub, /activeType === 'forex' \? `\$\{baseTitle\} \$\{todayLabel\}`/);
+  assert.match(hub, /case 'forex': return fxFaq;/);
+  assert.match(hub, /const specTitle = `\$\{baseTitle\} \$\{todayLabel\}`/);
 });

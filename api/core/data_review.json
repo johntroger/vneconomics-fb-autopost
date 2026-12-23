@@ -3,11 +3,13 @@
   "items": [
     { "due": "2027-01-02", "page": "/gia-xang-dau/", "file": "src/features/market/fuel/fuelContent.ts", "what": "Thuế môi trường và VAT xăng dầu hết ưu đãi ngày 31/12/2026: sửa phần hỏi đáp về thuế" },
     { "due": "2027-01-04", "page": "/quy-mo-etf-trai-phieu/", "file": "api/core/funds_bonds.php", "what": "Chứng chỉ của hnx.vn hết hạn ngày 03/01/2027: kiểm tra nguồn trái phiếu còn chạy" },
-    { "due": "2027-01-06", "page": "/mo-phong/san-tin-chi-carbon/", "file": "src/features/sim/carbon/carbonSimModel.ts", "what": "Giá CBAM quý 4/2026 công bố ngày 04/01/2027, từ 2027 công bố theo tuần" },
+    { "due": "2027-01-04", "page": "/lich-kinh-te/", "file": "api/core/econ_calendar.json", "what": "Lịch nghỉ giao dịch chính thức năm 2027 của HOSE và HNX" },
+    { "due": "2027-01-06", "page": "/gia-tin-chi-carbon/", "file": "api/core/carbon_reference.json", "what": "Giá CBAM quý 4/2026 công bố ngày 04/01/2027, từ 2027 công bố theo tuần (sàn mô phỏng dùng chung tệp này)" },
     { "due": "2027-01-08", "page": "/du-bao/", "file": "src/features/predictions/houseMarkets.ts", "what": "Phân xử kèo GDP và CPI 2026 theo số của Cục Thống kê" },
     { "due": "2027-01-08", "page": "/mo-phong/chinh-sach-tien-te/", "file": "src/features/sim/monetary/mpData.ts", "what": "Thêm GDP, CPI, lãi suất tái cấp vốn cả năm 2026" },
     { "due": "2027-01-08", "page": "/mo-phong/tai-chinh-ca-nhan/", "file": "src/features/sim/finance/pfData.ts", "what": "Thay CPI 11 tháng bằng CPI cả năm 2026" },
     { "due": "2027-01-08", "page": "/mo-phong/san-vi-mo/", "file": "src/features/sim/macro/macroData.ts", "what": "Thêm năm 2026 vào FALLBACK_YEARS, sửa DEPOSIT_RATE_LATEST" },
+    { "due": "2027-01-20", "page": "/gia-bat-dong-san/", "file": "api/core/real_estate.json", "what": "Thêm số quý 4/2026 của VARS, VARS IRE và Bộ Xây dựng" },
     { "due": "2027-01-29", "page": "/mo-phong/san-ngoai-hoi/", "file": "src/features/sim/forex/forexSimModel.ts", "what": "Lãi suất điều hành sau các cuộc họp tháng 1; phân xử kèo Fed ở trang Dự báo" },
     { "due": "2027-03-01", "page": "/mo-phong/kinh-te-nen-tang/", "file": "src/features/sim/platform/pfData.ts", "what": "Thị phần sàn TMĐT quý 4/2026 và thị phần gọi xe" },
     { "due": "2027-03-29", "page": "/du-bao/", "file": "src/features/predictions/houseMarkets.ts", "what": "Thay bộ kèo quý 1 hết hạn ngày 31/03/2027" },
@@ -20,6 +22,7 @@
     { "due": "2027-03-31", "page": "/quy-mo-etf-trai-phieu/", "file": "api/core/funds_bonds.php", "what": "Danh sách ETF và quy định thuế chứng chỉ quỹ" },
     { "due": "2027-05-31", "page": "/mo-phong/khoi-nghiep-goi-von/", "file": "src/features/sim/startup/suData.ts", "what": "Vốn mạo hiểm Việt Nam năm 2026 (báo cáo ra khoảng tháng 5)" },
     { "due": "2027-06-28", "page": "/mo-phong/ly-thuyet-tro-choi-dau-gia/", "file": "src/features/sim/gametheory/gtData.ts", "what": "Luật Đấu giá tài sản sửa đổi có hiệu lực ngày 01/07/2027" },
-    { "due": "2027-06-28", "page": "/mo-phong/kinh-te-nen-tang/", "file": "src/features/sim/platform/pfData.ts", "what": "Luật Cạnh tranh sửa đổi có hiệu lực ngày 01/07/2027" }
+    { "due": "2027-06-28", "page": "/mo-phong/kinh-te-nen-tang/", "file": "src/features/sim/platform/pfData.ts", "what": "Luật Cạnh tranh sửa đổi có hiệu lực ngày 01/07/2027" },
+    { "due": "2027-11-30", "page": "/lich-kinh-te/", "file": "api/core/econ_calendar.json", "what": "Thêm lịch năm 2028 của Fed, ECB, BoJ, BoE, BLS, BEA, Cục Thống kê" }
   ]
 }

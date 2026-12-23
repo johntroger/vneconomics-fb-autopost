@@ -15,6 +15,7 @@
  * so a foreign allowance's VNE price also moves with EUR/VND, as it would for a Vietnamese buyer.
  * No React, DOM or storage here: everything is unit-tested in tests/carbon_exchange_sim.test.mjs.
  */
+import reference from '../../../../api/core/carbon_reference.json' with { type: 'json' };
 import type { OrderSide } from '../simExchangeService.ts';
 import { scheduleStatus, type Schedule, type SessionStatus } from '../commodity/commoditySimModel.ts';
 
@@ -307,11 +308,7 @@ export function isLegacySymbol(symbol: string): boolean {
 }
 
 /** CBAM certificate prices published by the European Commission (EUR/tCO2e). */
-export const CBAM_PRICES: Array<{ quarter: string; eur: number; published: string }> = [
-  { quarter: 'Q1/2026', eur: 75.36, published: '2026-04-07' },
-  { quarter: 'Q2/2026', eur: 75.28, published: '2026-07-06' },
-  { quarter: 'Q3/2026', eur: 82.32, published: '2026-10-05' },
-];
+export const CBAM_PRICES: Array<{ quarter: string; eur: number; published: string }> = reference.cbam;
 
 /** Fallback VND per unit, Yahoo Finance 18–19/12/2026, until the live rates arrive. */
 export const DEFAULT_FX_VND: Record<CarbonCurrency, number> = { VND: 1, USD: 26045, EUR: 27771, GBP: 33256, CNY: 3884 };

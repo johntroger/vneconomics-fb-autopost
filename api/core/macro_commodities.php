@@ -262,22 +262,30 @@ function vneSummariseCommodity(string $symbol, array $pts, array $meta, int $now
     ];
 }
 
+/** Bảng giá nhiều mã Yahoo từ một năm giá đóng cửa: [mã => tóm tắt]. $eachPts nhận (mã, điểm giá) nếu cần tính thêm. */
+function vneYahooBoard(array $symbols, ?callable $eachPts = null): array {
+    $urls = [];
+    foreach ($symbols as $s) $urls[$s] = vneYahooChartUrl($s, '1y', '1d');
+    $raw = vneMacroFetchMany($urls, 10);
+    $items = [];
+    $now = time();
+    foreach ($symbols as $s) {
+        [$pts, $meta] = vneYahooCloses($raw[$s] ?? null);
+        $sum = vneSummariseCommodity($s, $pts, $meta, $now);
+        if ($sum === null) continue;
+        $items[$s] = $sum;
+        if ($eachPts) $eachPts($s, $pts);
+    }
+    return $items;
+}
+
 function vneGetCommodities(bool $allowNetwork = true): array {
     $cached = vneCacheGet('market_commodities_v1', VNE_COMMODITY_TTL, 'market');
     if (is_array($cached) && !empty($cached['items'])) return $cached;
 
     $recentFail = $allowNetwork ? vneCacheGet('market_commodities_fail', 600, 'market') : null;
     if ($allowNetwork && !is_array($recentFail)) {
-        $urls = [];
-        foreach (VNE_COMMODITY_SYMBOLS as $s) $urls[$s] = vneYahooChartUrl($s, '1y', '1d');
-        $raw = vneMacroFetchMany($urls, 10);
-        $items = [];
-        $now = time();
-        foreach (VNE_COMMODITY_SYMBOLS as $s) {
-            [$pts, $meta] = vneYahooCloses($raw[$s] ?? null);
-            $sum = vneSummariseCommodity($s, $pts, $meta, $now);
-            if ($sum !== null) $items[] = $sum;
-        }
+        $items = array_values(vneYahooBoard(VNE_COMMODITY_SYMBOLS));
         if (count($items) >= 8) {
             $out = ['items' => $items, 'live' => true, 'updatedAt' => gmdate('c'), 'source' => 'Yahoo Finance (CME, ICE, NYMEX, COMEX, CBOT futures)'];
             vneCacheSet('market_commodities_v1', $out, 'market', VNE_COMMODITY_TTL);
@@ -297,9 +305,14 @@ function vneGetCommodities(bool $allowNetwork = true): array {
 function vneGetCommodityHistory(string $symbol, string $range): array {
     $symbol = strtoupper(trim($symbol));
     if (!in_array($symbol, VNE_COMMODITY_SYMBOLS, true)) $symbol = 'BZ=F';
+    return vneYahooHistory($symbol, $range, 'market_commodity_hist_v1_');
+}
+
+/** Lịch sử giá đóng cửa một mã Yahoo; nơi gọi phải kiểm mã trong danh sách cho phép trước. */
+function vneYahooHistory(string $symbol, string $range, string $keyPrefix): array {
     if (!isset(VNE_COMMODITY_HISTORY_RANGES[$range])) $range = '1y';
     $spec = VNE_COMMODITY_HISTORY_RANGES[$range];
-    $key = 'market_commodity_hist_v1_' . preg_replace('/[^A-Z0-9]/', '_', $symbol) . '_' . $range;
+    $key = $keyPrefix . preg_replace('/[^A-Z0-9]/', '_', $symbol) . '_' . $range;
     $cached = vneCacheGet($key, $spec['ttl'], 'market');
     if (is_array($cached) && !empty($cached['points'])) return $cached;
     $raw = vneMacroFetchMany(['h' => vneYahooChartUrl($symbol, $spec['range'], $spec['interval'])], 10)['h'];

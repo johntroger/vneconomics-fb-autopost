@@ -62,6 +62,8 @@ export default defineConfig({
       '/api': {
         target: 'http://127.0.0.1:8080',
         changeOrigin: true,
+        // JSON dùng chung với máy chủ (api/core/*.json) là mã nguồn, để Vite tự phục vụ
+        bypass: (req) => (/^\/api\/core\/\w+\.json/.test(req.url || '') ? req.url : undefined),
       },
     },
   },

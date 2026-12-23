@@ -224,7 +224,12 @@ export type MarketType =
   | 'macro'
   | 'fuel'
   | 'agri'
-  | 'defi';
+  | 'defi'
+  | 'world_stock'
+  | 'silver'
+  | 'real_estate'
+  | 'calendar'
+  | 'carbon';
 
 export interface MarketSnapshot {
   marketType: MarketType;

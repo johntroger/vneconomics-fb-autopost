@@ -45,7 +45,8 @@ const sql = async (query, database = db.database) => {
 
 const PAGES = [
   '/', '/thi-truong/', '/gia-vang/', '/gia-crypto/', '/ty-gia-ngoai-te/', '/lai-suat-ngan-hang/', '/gia-chung-khoan/',
-  '/gia-xang-dau/', '/gia-nong-san/', '/quy-mo-etf-trai-phieu/', '/tu-dien/', '/luyen-tap/', '/learn-and-earn/',
+  '/gia-xang-dau/', '/gia-nong-san/', '/quy-mo-etf-trai-phieu/', '/chung-khoan-the-gioi/', '/lich-kinh-te/',
+  '/gia-bac/', '/gia-bat-dong-san/', '/gia-tin-chi-carbon/', '/tu-dien/', '/luyen-tap/', '/learn-and-earn/',
   '/san-cong-nghe/', '/ai-skills/', '/web3-hub/', '/du-bao/', '/mo-phong/san-crypto/', '/mo-phong/san-ngoai-hoi/',
   '/mo-phong/blockchain/', '/mo-phong/marketing-sim/', '/mo-phong/tokenomics/', '/kinh-te-so/', '/en/', '/zh/', '/en/gia-vang/',
 ];

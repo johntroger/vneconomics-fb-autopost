@@ -1,0 +1,50 @@
+{
+  "ghiChu": "Số liệu bất động sản theo quý cho trang /gia-bat-dong-san/, viết tay, dùng chung cho máy chủ và giao diện. Kiểm ngày 23/12/2026. Số của Bộ Xây dựng lấy qua báo chí. null là quý không tìm được số công bố, không nội suy. Cách thêm quý mới: thêm một phần tử vào quarters.",
+  "latest": "2026Q3",
+  "cities": [
+    { "id": "hn", "color": "#B91C1C", "vi": "Hà Nội", "en": "Hanoi", "zh": "河内" },
+    { "id": "hcm", "color": "#1D4ED8", "vi": "TP.HCM", "en": "Ho Chi Minh City", "zh": "胡志明市" },
+    { "id": "dn", "color": "#0F766E", "vi": "Đà Nẵng", "en": "Da Nang", "zh": "岘港" }
+  ],
+  "quarters": [
+    { "q": "2025Q1", "price": { "hn": 70.2, "hcm": 71.8, "dn": 62.0 }, "vs2019": { "hn": 77.6, "hcm": 35.0, "dn": 58.6 }, "supply": 27000, "absorption": 45, "src": ["vars-q1-25"] },
+    { "q": "2025Q2", "price": null, "vs2019": null },
+    { "q": "2025Q3", "price": { "hn": 78.9, "hcm": 81.6, "dn": 67.4 }, "vs2019": { "hn": 96.2, "hcm": 56.9, "dn": 72.6 }, "src": ["vars-q3-25"] },
+    { "q": "2025Q4", "price": null, "vs2019": null },
+    { "q": "2026Q1", "price": null, "vs2019": null, "deals": { "total": 139867, "homes": 30855, "land": 109012 }, "src": ["moc-q3-26"] },
+    { "q": "2026Q2", "price": null, "vs2019": null, "deals": { "total": 100005, "homes": 26567, "land": 73438 }, "supply": 34000, "absorption": 58, "src": ["moc-q2-26", "vars-q2-26"] },
+    { "q": "2026Q3", "price": { "hn": 79.3, "hcm": 88.3, "dn": 68.9 }, "vs2019": { "hn": 97.0, "hcm": 69.8, "dn": 76.2 }, "deals": { "total": 92004, "homes": 22847, "land": 69157 }, "supply": 31844, "absorption": 39.3, "src": ["vars-q3-26", "moc-q3-26"] }
+  ],
+  "primary": {
+    "q": "2026Q2", "src": ["press-primary", "press-primary-2"],
+    "rows": [
+      { "vi": "Hà Nội", "en": "Hanoi", "zh": "河内", "price": 123 },
+      { "vi": "TP.HCM", "en": "Ho Chi Minh City", "zh": "胡志明市", "price": 108 },
+      { "vi": "Đà Nẵng", "en": "Da Nang", "zh": "岘港", "price": 91 },
+      { "vi": "Hưng Yên", "en": "Hung Yen", "zh": "兴安", "price": 69 },
+      { "vi": "Bình Dương", "en": "Binh Duong", "zh": "平阳", "price": 58 },
+      { "vi": "Cả nước", "en": "Nationwide", "zh": "全国", "price": 80 }
+    ]
+  },
+  "inventory": {
+    "q": "2026Q3", "src": ["moc-q3-26"],
+    "rows": [
+      { "id": "apt", "vi": "Chung cư", "en": "Apartments", "zh": "公寓", "units": 15319, "qoq": 19.5 },
+      { "id": "house", "vi": "Nhà riêng lẻ", "en": "Houses", "zh": "独立住宅", "units": 17089, "qoq": 11.6 },
+      { "id": "land", "vi": "Đất nền", "en": "Land plots", "zh": "地块", "units": 19542, "qoq": 75.3 }
+    ]
+  },
+  "credit": { "asOf": "2026-08-31", "total": 5.21, "ytd": 9.49, "share": 25.39, "business": 2.59, "businessYtd": 19.59, "home": 2.61, "homeYtd": 1.02, "npl": 2.4, "src": ["moc-q3-26-b"] },
+  "loan": { "prefLow": 8.5, "prefHigh": 11, "floatLow": 13, "floatHigh": 15 },
+  "sources": {
+    "vars-q1-25": { "label": "VARS, quý 1/2025 (vietnambiz.vn)", "url": "https://vietnambiz.vn/co-cau-nguon-cung-chua-can-doi-mat-bang-gia-bat-dong-san-van-neo-cao-202541214838855.htm" },
+    "vars-q3-25": { "label": "VARS, quý 3/2025 (cafebiz.vn)", "url": "https://cafebiz.vn/sep-vars-da-lau-lam-roi-chung-toi-khong-thay-can-ho-binh-dan-176251017074715262.chn" },
+    "vars-q2-26": { "label": "VARS, quý 2/2026", "url": "https://vars.com.vn/tin-tuc/hoi-thao-cong-bo-bao-cao-thi-truong-bat-dong-san-viet-nam-quy-2-va-06-thang-dau-nam-2026-qua-trinh-thanh-loc-va-tai-dinh-vi-gia-tri-theo-nhu-cau-thuc-n2748" },
+    "vars-q3-26": { "label": "VARS IRE, quý 3/2026", "url": "https://varsvietnam.vn/vars-ire-cong-bo-bao-cao-thi-truong-bat-dong-san-viet-nam-quy-iii-2026-d185.html" },
+    "moc-q2-26": { "label": "Bộ Xây dựng, quý 2/2026 (vov.vn)", "url": "https://vov.vn/kinh-te/thi-truong-bat-dong-san-luong-giao-dich-giam-sau-gia-nha-van-o-muc-cao-post1342677.vov" },
+    "moc-q3-26": { "label": "Bộ Xây dựng, quý 3/2026 (baodauthau.vn)", "url": "https://baodauthau.vn/ton-kho-bat-dong-san-tang-quy-iii2026-ghi-nhan-khoang-92004-giao-dich-thanh-cong-post209850.html" },
+    "moc-q3-26-b": { "label": "Bộ Xây dựng, tín dụng và tồn kho quý 3/2026 (doanhnghiephoinhap.vn)", "url": "https://doanhnghiephoinhap.vn/giao-dich-giam-8-ton-kho-dat-nen-tang-753-trong-quy-3-153835.html" },
+    "press-primary": { "label": "Giá sơ cấp quý 2/2026 (cafebiz.vn)", "url": "https://cafebiz.vn/chung-cu-ha-noi-cham-moc-123-trieu-dong-m2-giao-dich-bat-dong-san-ca-nuoc-dong-loat-giam-manh-176260821133911156.chn" },
+    "press-primary-2": { "label": "Giá bán căn hộ quý 2/2026 (tinnhanhchungkhoan.vn)", "url": "https://www.tinnhanhchungkhoan.vn/gia-ban-can-ho-chung-cu-binh-quan-tai-ha-noi-khoang-123-trieu-dongm-post396318.html" }
+  }
+}
