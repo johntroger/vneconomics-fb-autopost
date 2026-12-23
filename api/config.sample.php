@@ -32,6 +32,8 @@ return [
     'firebase' => [
         'project_id' => 'YOUR_FIREBASE_PROJECT_ID'
     ],
+    // Tùy chọn. Mặc định sao lưu vào thư mục vne-backups cạnh thư mục web.
+    // 'ops' => ['backup_dir' => '/duong/dan/ngoai/web'],
     'turnstile' => [
         'enabled'    => false,
         'secret_key' => 'YOUR_CLOUDFLARE_TURNSTILE_SECRET_KEY'
