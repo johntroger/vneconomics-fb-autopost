@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { AI_NEWS_PILLAR, DIGITAL_ASSET_NEWS_PILLAR, getLocalizedPillar, TOPIC_PILLARS, VN_ECONOMIC_NEWS_PILLAR } from '../../core/config/pillars.ts';
 import type { CatalogPost } from '../../core/data/catalogTypes.ts';
-import { coverImageProps, handleCoverImageError, resolveMediaUrl } from '../../core/data/media.ts';
+import { coverImageProps, handlePostCoverError, postCoverUrl } from '../../core/data/media.ts';
 import { tx } from '../../core/i18n/i18nService.ts';
 import { useTranslation } from '../../core/i18n/index.ts';
 import { FOCUS, LINK, SectionHead, WRAP } from './HomeSection.tsx';
@@ -48,11 +48,9 @@ export const HomeNews: React.FC<{ posts: CatalogPost[] }> = ({ posts }) => {
       {lead && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10">
           <Link to={`/${lead.slug}/`} className={`group lg:col-span-7 block rounded-2xl ${FOCUS}`}>
-            {resolveMediaUrl(lead.featured_image) && (
-              <div className="aspect-[16/9] rounded-2xl overflow-hidden bg-paper-200 dark:bg-ink-800">
-                <img {...coverImageProps(resolveMediaUrl(lead.featured_image), '(min-width: 1024px) 760px, 94vw')} alt="" onError={handleCoverImageError} className="w-full h-full object-cover" />
-              </div>
-            )}
+            <div className="aspect-[16/9] rounded-2xl overflow-hidden bg-paper-200 dark:bg-ink-800">
+              <img {...coverImageProps(postCoverUrl(lead), '(min-width: 1024px) 760px, 94vw')} alt="" onError={handlePostCoverError(lead)} className="w-full h-full object-cover" />
+            </div>
             <h3 className={`${TITLE} mt-4 text-2xl sm:text-[2rem] leading-[1.2] [text-wrap:balance]`}>{lead.title}</h3>
             <p className="mt-2 text-[15px] sm:text-base leading-relaxed text-ink-700 dark:text-paper-300 line-clamp-3 max-w-[68ch]">{lead.tldr_summary || lead.excerpt}</p>
             <p className={`mt-2 ${META}`}>{meta(lead)}</p>
@@ -60,7 +58,7 @@ export const HomeNews: React.FC<{ posts: CatalogPost[] }> = ({ posts }) => {
 
           <ul className="lg:col-span-5 flex flex-col divide-y divide-paper-300 dark:divide-ink-800">
             {rest.map((p) => {
-              const img = resolveMediaUrl(p.featured_image);
+              const img = postCoverUrl(p);
               return (
                 <li key={p.slug} className="flex-1 py-4 first:pt-0 last:pb-0">
                   <Link to={`/${p.slug}/`} className={`group flex items-start gap-4 rounded-lg ${FOCUS}`}>
@@ -68,11 +66,9 @@ export const HomeNews: React.FC<{ posts: CatalogPost[] }> = ({ posts }) => {
                       <h3 className={`${TITLE} text-[17px] sm:text-xl leading-snug line-clamp-3`}>{p.title}</h3>
                       <p className={`mt-1.5 ${META}`}>{meta(p)}</p>
                     </div>
-                    {img && (
-                      <div className="w-24 sm:w-32 shrink-0 aspect-[4/3] rounded-lg overflow-hidden bg-paper-200 dark:bg-ink-800">
-                        <img {...coverImageProps(img, '128px')} alt="" onError={handleCoverImageError} className="w-full h-full object-cover" />
-                      </div>
-                    )}
+                    <div className="w-24 sm:w-32 shrink-0 aspect-[4/3] rounded-lg overflow-hidden bg-paper-200 dark:bg-ink-800">
+                      <img {...coverImageProps(img, '128px')} alt="" onError={handlePostCoverError(p)} className="w-full h-full object-cover" />
+                    </div>
                   </Link>
                 </li>
               );

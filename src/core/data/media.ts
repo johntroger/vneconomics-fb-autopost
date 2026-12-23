@@ -34,6 +34,39 @@ export function handleCoverImageError(e: { currentTarget: HTMLImageElement }) {
   e.currentTarget.className = 'w-full h-full object-contain p-5';
 }
 
+const COVER_PILLARS = [
+  'kinh-te-so', 'blockchain-tai-san-so', 'ai-cong-nghe', 'digital-marketing', 'nghien-cuu-khoa-hoc',
+  'tin-kinh-te-viet-nam', 'tin-tai-san-so', 'tin-tri-tue-nhan-tao',
+];
+
+type PostCoverInput = { slug: string; pillar_slug?: string | null; featured_image?: string | null };
+
+/** Hình dự phòng của chuyên mục: 3 bản màu, chọn cố định theo slug. Giống hệt vnePostCover trong api/core/post_cover.php. */
+export function pillarCoverUrl({ slug, pillar_slug }: PostCoverInput): string {
+  const pillar = pillar_slug && COVER_PILLARS.includes(pillar_slug) ? pillar_slug : 'kinh-te-so';
+  const sum = new TextEncoder().encode(slug).reduce((a, b) => a + b, 0);
+  return `/post-covers/chuyen-muc-${pillar}-${(sum % 3) + 1}.webp`;
+}
+
+/** Ảnh bìa của bài viết; bài chưa có ảnh (hoặc chỉ có logo) dùng hình của chuyên mục. */
+export function postCoverUrl(post: PostCoverInput): string {
+  const img = post.featured_image?.trim();
+  // Ảnh trong /post-covers/ nằm cùng bản build, không cần lấy từ vneconomics.com khi chạy local
+  if (img?.startsWith('/post-covers/')) return img;
+  if (img && !img.endsWith(VNECONOMICS_LOGO_FALLBACK)) return resolveMediaUrl(img)!;
+  return pillarCoverUrl(post);
+}
+
+/** Ảnh bìa tải lỗi thì thay bằng hình của chuyên mục, giữ nguyên khung và cách cắt ảnh. */
+export function handlePostCoverError(post: PostCoverInput) {
+  return (e: { currentTarget: HTMLImageElement }) => {
+    if (e.currentTarget.dataset.fallbackApplied === '1') return;
+    e.currentTarget.dataset.fallbackApplied = '1';
+    e.currentTarget.removeAttribute('srcset');
+    e.currentTarget.src = pillarCoverUrl(post);
+  };
+}
+
 const COVER_WIDTHS = [400, 800, 1200];
 
 /**
