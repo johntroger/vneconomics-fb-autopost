@@ -1,0 +1,1 @@
+import{g as s,a as t,i}from"./vendor-firebase-F0wcdiup.js";import{G as p,c as u,o as d,s as g,b as h,d as A,u as l}from"./vendor-firebase-F0wcdiup.js";function o(a){return s(t()[0]??i(a))}export{p as GoogleAuthProvider,u as createUserWithEmailAndPassword,d as onAuthStateChanged,o as openAuth,g as signInWithEmailAndPassword,h as signInWithPopup,A as signOut,l as updateProfile};
