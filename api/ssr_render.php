@@ -122,6 +122,10 @@ if ($rawRoute === '') {
         'ai-skills/' => ['Sàn AI Skills', 'AI Skills', 'AI Skills'],
         'tu-dien/' => ['Từ điển thuật ngữ', 'Glossary', '术语词典'],
     ];
+    // Trang chủ liệt kê đủ trang thị trường, bản cho bot cũng vậy
+    foreach (vneMarketPages() as $p) {
+        if ($p['type'] !== 'overview') $homeLinks[ltrim($p['path'], '/')] = [$p['titleVi'], $p['titleEn'], $p['titleZh']];
+    }
     $bodyHtml = '<h1>' . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . '</h1><p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p><ul>';
     foreach ($homeLinks as $path => $t) {
         $bodyHtml .= '<li><a href="' . $homeUrl . $path . '">' . htmlspecialchars($t[$isZh ? 2 : ($isEn ? 1 : 0)], ENT_QUOTES, 'UTF-8') . '</a></li>';
