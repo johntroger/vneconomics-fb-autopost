@@ -36,6 +36,41 @@ function vneReadProfilesJson(): array {
     return is_array($decoded) ? array_filter($decoded, 'is_array') : [];
 }
 
+/** Chép các trường chỉ có trong JSON sang cột MySQL vừa thêm (migration 017), nhất là chế độ riêng tư. */
+function vneCopyProfilesFromJson(PDO $pdo): int {
+    $json = static fn($v) => json_encode($v ?: new stdClass(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    $stmt = $pdo->prepare(
+        "UPDATE vne_public_profiles SET is_public = :pub, firebase_uid = :uid, role_label = :role, target_goal = :goal,
+            organization = :org, cover_theme = :theme, social_links_json = :soc, stats_json = :stats,
+            created_at = COALESCE(:made, created_at), updated_at = updated_at
+         WHERE original_handle = :o"
+    );
+    $n = 0;
+    $pdo->beginTransaction();
+    try {
+        foreach (vneReadProfilesJson() as $k => $row) {
+            $stmt->execute([
+                ':pub' => ($row['is_public'] ?? true) ? 1 : 0,
+                ':uid' => ($row['firebase_uid'] ?? '') ?: null,
+                ':role' => $row['role_label'] ?? 'Sinh viên',
+                ':goal' => $row['target_goal'] ?? '',
+                ':org' => $row['organization'] ?? '',
+                ':theme' => $row['cover_theme'] ?? 'navy',
+                ':soc' => $json($row['social_links'] ?? null),
+                ':stats' => $json($row['stats'] ?? null),
+                ':made' => ($row['created_at'] ?? '') ?: null,
+                ':o' => $row['original_handle'] ?? $k,
+            ]);
+            $n += $stmt->rowCount();
+        }
+        $pdo->commit();
+    } catch (\Throwable $e) {
+        $pdo->rollBack();
+        throw $e;
+    }
+    return $n;
+}
+
 /** Ghép bản JSON và bản MySQL của một hồ sơ; MySQL thắng, trừ các cột còn trống UID. */
 function vneMergeProfileSources(?array $dbRow, ?array $jsonRow): ?array {
     if ($dbRow === null || $jsonRow === null) {
