@@ -41,6 +41,8 @@ const VNE_WARM_HISTORIES = [
     ['crypto_history', ['symbol' => 'BTC', 'range' => '7d', 'id' => 'bitcoin']],
     ['fx_history', ['code' => 'USD', 'days' => 30]],
     ['commodity_history', ['symbol' => 'BZ=F', 'range' => '1y']],
+    ['world_history', ['symbol' => '^GSPC', 'range' => '1y']],
+    ['silver_history', ['days' => 90]],
     ['defi_chain_history', ['chain' => 'Ethereum']],
 ];
 

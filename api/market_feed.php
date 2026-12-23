@@ -47,6 +47,11 @@
  *   - ?feed=predictions_live : xác suất Polymarket (kinh tế, crypto, hàng hóa, AI) + đường lãi suất Fed Kalshi + chỉ báo thật cho trang /du-bao/
  *   - ?feed=agri_prices : giá nông sản trong nước (Bộ NN&MT, chocaphe.vn, giatieu.com, VFA)
  *   - ?feed=agri_history&series=cf-dak-lak&range=3mo|1y|5y|max : lịch sử một chuỗi giá nông sản + mùa vụ
+ *   - ?feed=world_indices : 28 chỉ số và mã thế giới (Yahoo) + VN-Index (VPS), kèm tương quan 52 tuần với VN-Index
+ *   - ?feed=world_history&symbol=^GSPC&range=1mo|3mo|6mo|1y|5y : lịch sử một chỉ số
+ *   - ?feed=silver_vn : giá bạc Phú Quý + bạc thế giới quy đổi
+ *   - ?feed=silver_history&days=7|30|90|365 : lịch sử mua bán bạc Phú Quý
+ *   - ?feed=econ_calendar : lịch kinh tế quốc tế tuần này (Forex Factory)
  *   - ?feed=funds_open : hơn 70 quỹ mở (Fmarket): NAV, phí quản lý, tăng trưởng 1 tháng đến 5 năm
  *   - ?feed=fund_history&id=28 / fund_detail&id=28 : lịch sử NAV / danh mục, ngành, biểu phí một quỹ
  *   - ?feed=etf_board : 21 ETF nội địa trên HOSE (VPS): giá, thanh khoản, khối ngoại, hiệu suất
@@ -58,7 +63,7 @@
 
 require_once __DIR__ . '/core/bootstrap.php';
 $feed = strtolower(trim((string)($_GET['feed'] ?? 'all')));
-$allowedFeeds = ['all', 'crypto', 'crypto_markets', 'crypto_history', 'forex', 'fx_banks', 'fx_history', 'stock_board', 'stock_history', 'stock_quote', 'gold', 'gold_history', 'macro', 'defi', 'rates', 'rates_sbv', 'rates_history', 'commodities', 'commodity_history', 'commodity_quotes', 'commodity_candles', 'forex_quotes', 'forex_candles', 'carbon_quotes', 'carbon_candles', 'fuel_vn', 'macro_vn', 'source_check', 'defi_overview', 'defi_chain_history', 'defi_activity', 'defi_stablecoins', 'defi_yields', 'onchain_network', 'btc_live', 'predictions_live', 'governance_live', 'ai_lab', 'funds_open', 'fund_history', 'fund_detail', 'etf_board', 'bond_curve', 'bond_market', 'funds_source_check', 'agri_prices', 'agri_history', 'marketing_lab', 'macro_lab'];
+$allowedFeeds = ['all', 'crypto', 'crypto_markets', 'crypto_history', 'forex', 'fx_banks', 'fx_history', 'stock_board', 'stock_history', 'stock_quote', 'gold', 'gold_history', 'macro', 'defi', 'rates', 'rates_sbv', 'rates_history', 'commodities', 'commodity_history', 'commodity_quotes', 'commodity_candles', 'forex_quotes', 'forex_candles', 'carbon_quotes', 'carbon_candles', 'fuel_vn', 'macro_vn', 'source_check', 'defi_overview', 'defi_chain_history', 'defi_activity', 'defi_stablecoins', 'defi_yields', 'onchain_network', 'btc_live', 'predictions_live', 'governance_live', 'ai_lab', 'funds_open', 'fund_history', 'fund_detail', 'etf_board', 'bond_curve', 'bond_market', 'funds_source_check', 'marketing_lab', 'macro_lab', ...array_keys(vneFeedTable())];
 
 if (!defined('VNE_FEED_WARM')) {
     vneBootstrapApi();
@@ -71,8 +76,30 @@ if (!defined('VNE_FEED_WARM')) {
     }
 }
 
+/**
+ * Feed khai theo bảng: tên => [module cần nạp, hàm dựng nhận tham số]. Feed mới thêm vào đây.
+ * Feed không có tham số thì thêm thời hạn ở VNE_FEED_SWR.
+ */
+function vneFeedTable(): array {
+    return [
+        'agri_prices' => [['fx_rates', 'agri_prices'], static fn() => vneGetAgriPrices(true)],
+        'agri_history' => [['fx_rates', 'agri_prices'], static function (array $q) {
+            $series = strtolower((string)($q['series'] ?? ''));
+            return preg_match('/^[a-z0-9-]{4,90}$/', $series) ? vneGetAgriHistory($series, (string)($q['range'] ?? '1y')) : null;
+        }],
+        'world_indices' => [['fx_rates', 'stock_prices', 'macro_commodities', 'market_pages', 'world_indices'], static fn() => vneGetWorldIndices(true)],
+        'world_history' => [['fx_rates', 'stock_prices', 'macro_commodities', 'market_pages', 'world_indices'], static fn(array $q) => vneGetWorldHistory((string)($q['symbol'] ?? '^GSPC'), strtolower((string)($q['range'] ?? '1y')))],
+        'silver_vn' => [['fx_rates', 'macro_commodities', 'market_pages', 'silver_prices'], static fn() => vneGetSilverVn(true)],
+        'silver_history' => [['macro_commodities', 'market_pages', 'silver_prices'], static fn(array $q) => vneGetSilverHistory((int)($q['days'] ?? 30))],
+        'econ_calendar' => [['macro_commodities', 'market_pages', 'econ_calendar'], static fn() => vneGetEconCalendar(true)],
+    ];
+}
+
 // Lazy-load đúng các module core cần thiết cho từng feed thay vì nạp toàn bộ 11 tệp mỗi request
 function vneLoadMarketFeedModules(string $feed): void {
+    foreach (vneFeedTable()[$feed][0] ?? [] as $module) {
+        require_once __DIR__ . '/core/' . $module . '.php';
+    }
     if (in_array($feed, ['all', 'gold', 'gold_history', 'predictions_live'], true)) {
         require_once __DIR__ . '/core/gold_prices.php';
     }
@@ -103,10 +130,6 @@ function vneLoadMarketFeedModules(string $feed): void {
     }
     if (in_array($feed, ['all', 'defi', 'defi_overview', 'defi_chain_history', 'defi_activity', 'defi_stablecoins', 'defi_yields', 'onchain_network', 'btc_live', 'predictions_live'], true)) {
         require_once __DIR__ . '/core/defi_onchain.php';
-    }
-    if (in_array($feed, ['agri_prices', 'agri_history'], true)) {
-        require_once __DIR__ . '/core/fx_rates.php';
-        require_once __DIR__ . '/core/agri_prices.php';
     }
     if ($feed === 'predictions_live') {
         require_once __DIR__ . '/core/prediction_markets.php';
@@ -141,9 +164,9 @@ const VNE_FEED_SWR = [
     // Cập nhật vài phút một lần
     'crypto_markets' => [60, 1800], 'forex' => [60, 1800], 'fx_banks' => [60, 1800], 'gold' => [60, 1800],
     'onchain_network' => [60, 1800], 'predictions_live' => [60, 1800], 'etf_board' => [30, 1800],
-    'governance_live' => [120, 1800], 'commodities' => [60, 1800],
+    'governance_live' => [120, 1800], 'commodities' => [60, 1800], 'world_indices' => [60, 1800], 'silver_vn' => [60, 1800],
     // Cập nhật theo giờ hoặc theo ngày
-    'agri_prices' => [300, 21600], 'fuel_vn' => [300, 21600], 'rates' => [300, 21600], 'rates_sbv' => [300, 21600],
+    'agri_prices' => [300, 21600], 'econ_calendar' => [300, 21600], 'fuel_vn' => [300, 21600], 'rates' => [300, 21600], 'rates_sbv' => [300, 21600],
     'defi' => [300, 21600], 'defi_overview' => [300, 21600], 'defi_activity' => [300, 21600], 'defi_stablecoins' => [300, 21600],
     'defi_yields' => [300, 21600], 'funds_open' => [300, 21600], 'bond_curve' => [300, 21600], 'bond_market' => [300, 21600],
     'macro' => [600, 86400], 'macro_vn' => [600, 86400], 'macro_lab' => [600, 86400], 'ai_lab' => [600, 86400], 'marketing_lab' => [600, 86400],
@@ -429,6 +452,9 @@ function vneGetMacroFeed(): array {
 /** Dựng dữ liệu một feed. null = tham số không hợp lệ. */
 function vneBuildMarketFeed(string $feed, array $q): ?array {
     vneLoadMarketFeedModules($feed);
+    if (isset(vneFeedTable()[$feed])) {
+        return vneFeedTable()[$feed][1]($q);
+    }
     if ($feed === 'crypto') {
         return vneGetCryptoFeed();
     }
@@ -539,15 +565,6 @@ function vneBuildMarketFeed(string $feed, array $q): ?array {
     if ($feed === 'fuel_vn') {
         return vneGetFuelPrices(true);
     }
-    if ($feed === 'agri_prices') {
-        return vneGetAgriPrices(true);
-    }
-    if ($feed === 'agri_history') {
-        $series = strtolower((string)($q['series'] ?? ''));
-        $hist = preg_match('/^[a-z0-9-]{4,90}$/', $series) ? vneGetAgriHistory($series, (string)($q['range'] ?? '1y')) : null;
-        return $hist;
-    }
-
     if ($feed === 'macro_vn') {
         return vneGetMacroVn(true);
     }
