@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Clock, Search } from 'lucide-react';
 import { getLocalizedPillar, resolvePillarBySlug } from '../../core/config/pillars.ts';
-import { coverImageProps, resolveMediaUrl } from '../../core/data/media.ts';
+import { coverImageProps, handlePostCoverError, postCoverUrl } from '../../core/data/media.ts';
 import { getPosts } from '../../core/data/posts.ts';
 import { useTranslation } from '../../core/i18n/index.ts';
 import { useSEO } from '../../core/seo/useSEO.ts';
@@ -65,18 +65,16 @@ export const PillarPage: React.FC<{ pillarSlug: PillarSlug }> = ({ pillarSlug })
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
         {paged.map((post, index) => {
-          const img = resolveMediaUrl(post.featured_image);
+          const img = postCoverUrl(post);
           return (
             <Link
               key={post.slug}
               to={`/${post.slug}/`}
               className="group rounded-xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 overflow-hidden hover:border-editorial-teal flex flex-col"
             >
-              {img && (
-                <div className="h-44 bg-paper-200 dark:bg-ink-800 overflow-hidden">
-                  <img {...coverImageProps(img, '(min-width: 1280px) 300px, (min-width: 1024px) 31vw, (min-width: 768px) 46vw, 92vw', index === 0)} alt={post.title} className="w-full h-full object-cover" />
-                </div>
-              )}
+              <div className="h-44 bg-paper-200 dark:bg-ink-800 overflow-hidden">
+                <img {...coverImageProps(img, '(min-width: 1280px) 300px, (min-width: 1024px) 31vw, (min-width: 768px) 46vw, 92vw', index === 0)} alt={post.title} onError={handlePostCoverError(post)} className="w-full h-full object-cover" />
+              </div>
               <div className="p-5 flex-1 flex flex-col justify-between gap-3">
                 <div className="space-y-2">
                   <div className="flex items-center justify-between text-[11px] text-ink-500 tabular-nums">

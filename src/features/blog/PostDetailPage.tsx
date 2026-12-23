@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, BookOpen, Check, CheckCircle2, Clock, Coins, Copy, Globe, HelpCircle, List, Sparkles, TrendingDown, TrendingUp, XCircle } from 'lucide-react';
 import { getLocalizedPillar, resolvePillarBySlug } from '../../core/config/pillars.ts';
-import { coverImageProps, resolveMediaUrl } from '../../core/data/media.ts';
+import { coverImageProps, handlePostCoverError, postCoverUrl } from '../../core/data/media.ts';
 import { getPostBySlug, getPosts } from '../../core/data/posts.ts';
 import { useTranslation } from '../../core/i18n/index.ts';
 import { useSEO } from '../../core/seo/useSEO.ts';
@@ -542,7 +542,7 @@ export const PostDetailPage: React.FC = () => {
     if (idx < 0) return { prev: undefined, next: undefined };
     return { prev: sameCadence[idx - 1], next: sameCadence[idx + 1] };
   })();
-  const coverUrl = resolveMediaUrl(post.featured_image);
+  const coverUrl = postCoverUrl(post);
   const activeQuiz: ArticleQuizLocale | undefined = isZh
     ? articleQuiz?.zh || articleQuiz?.en
     : isEn
@@ -631,9 +631,7 @@ export const PostDetailPage: React.FC = () => {
             </section>
           )}
 
-          {coverUrl && (
-            <img {...coverImageProps(coverUrl, '(min-width: 1024px) 800px, 94vw', true)} alt={post.title} className="w-full rounded-xl border border-paper-300 dark:border-ink-800" />
-          )}
+          <img key={coverUrl} {...coverImageProps(coverUrl, '(min-width: 1024px) 800px, 94vw', true)} alt={post.title} onError={handlePostCoverError(post)} className="w-full rounded-xl border border-paper-300 dark:border-ink-800" />
 
           {/* Sanitized Article Content */}
           {loadingBody ? (

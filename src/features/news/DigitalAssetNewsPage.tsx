@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, BarChart3, Calendar, ChevronRight, Clock, Coins, Search, TrendingDown, TrendingUp } from 'lucide-react';
 import type { CatalogPost } from '../../core/data/catalogTypes.ts';
-import { coverImageProps, resolveMediaUrl } from '../../core/data/media.ts';
+import { coverImageProps, handlePostCoverError, postCoverUrl } from '../../core/data/media.ts';
 import { getPosts } from '../../core/data/posts.ts';
 import { useTranslation } from '../../core/i18n/index.ts';
 import { tx } from '../../core/i18n/i18nService.ts';
@@ -466,7 +466,7 @@ export const DigitalAssetNewsPage: React.FC<{ cadenceFilter?: NewsCadence }> = (
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {filteredPosts.map((post, index) => {
-            const img = resolveMediaUrl(post.featured_image);
+            const img = postCoverUrl(post);
             const nm = post.news_meta;
             const cadMeta = nm?.cadence ? CADENCE_META[nm.cadence] : undefined;
             return (
@@ -475,11 +475,9 @@ export const DigitalAssetNewsPage: React.FC<{ cadenceFilter?: NewsCadence }> = (
                 to={`/${post.slug}/`}
                 className="group rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 overflow-hidden hover:border-[#0284C7] flex flex-col transition-colors"
               >
-                {img && (
-                  <div className="h-44 bg-paper-200 dark:bg-ink-800 overflow-hidden">
-                    <img {...coverImageProps(img, '(min-width: 1024px) 380px, (min-width: 768px) 46vw, 92vw', index === 0)} alt={post.title} className="w-full h-full object-cover" />
-                  </div>
-                )}
+                <div className="h-44 bg-paper-200 dark:bg-ink-800 overflow-hidden">
+                  <img {...coverImageProps(img, '(min-width: 1024px) 380px, (min-width: 768px) 46vw, 92vw', index === 0)} alt={post.title} onError={handlePostCoverError(post)} className="w-full h-full object-cover" />
+                </div>
                 <div className="p-5 flex-1 flex flex-col justify-between gap-3">
                   <div className="space-y-2.5">
                     <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-ink-500 tabular-nums">

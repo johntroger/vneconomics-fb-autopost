@@ -4,6 +4,7 @@
  */
 
 require_once __DIR__ . '/core/bootstrap.php';
+require_once __DIR__ . '/core/post_cover.php';
 
 vneBootstrapApi();
 $pdo = getDbConnection();
@@ -150,7 +151,7 @@ if ($method === 'POST') {
         ':html' => $contentHtml,
         ':quiz' => $quizEncoded,
         ':pid' => $pillarId,
-        ':img' => $featuredImage ?: '/logo-vneconomics.png',
+        ':img' => vnePostCover($featuredImage, $slug, $pillarSlug),
         ':seot' => "{$title} | VNEconomics",
         ':seod' => mb_substr($tldr ?: strip_tags($contentHtml), 0, 240, 'UTF-8'),
         ':mins' => $readingMinutes,
@@ -184,7 +185,9 @@ if ($slug !== '') {
              LIMIT 1"
         );
         $stmt->execute([':slug' => $slug]);
-        return $stmt->fetch() ?: null;
+        $row = $stmt->fetch() ?: null;
+        if ($row) $row['featured_image'] = vnePostCover($row['featured_image'], $row['slug'], $row['pillar_slug']);
+        return $row;
     });
 
     if (!$post) {
@@ -233,6 +236,8 @@ $sql = "SELECT p.id, p.wp_id, p.slug, p.title, p.tldr_summary, p.excerpt{$conten
 $stmt = $pdo->prepare($sql);
 $stmt->execute($params);
 $items = $stmt->fetchAll();
+foreach ($items as &$item) $item['featured_image'] = vnePostCover($item['featured_image'], $item['slug'], $item['pillar_slug']);
+unset($item);
 
 $meta = [
     'page'        => $page,
