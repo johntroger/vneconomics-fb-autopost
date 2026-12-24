@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import {
@@ -151,4 +153,46 @@ test('market feed exposes official SJC/PNJ boards and gold history; SSR renders 
   assert.ok(gold.includes('edge-api.pnj.io'), 'PNJ endpoint');
   assert.ok(gold.includes("'+85 days'"), 'SJC history must be chunked under the 90-day limit');
   assert.ok(ssr.includes("$baseCleanPath === '/gia-vang/'") && ssr.includes('vneGetDomesticGoldBrands(false)'), 'SSR gold table must read cache only');
+});
+
+test('SJC history has no holes even though the source cuts long answers', () => {
+  const file = path.join(os.tmpdir(), `gold-${process.pid}.php`);
+  fs.writeFileSync(file, `<?php
+define('VNE_APP', 1);
+require '${path.join(ROOT, 'api/core/gold_prices.php').replace(/\\/g, '/')}';
+$calls = 0;
+// Nguồn giả: 2 dòng mỗi ngày, nghỉ 9 ngày giữa kỳ, mỗi lần trả tối đa 100 dòng đầu
+$fetch = function (array $p) use (&$calls) {
+    $calls++;
+    $tz = new DateTimeZone('Asia/Ho_Chi_Minh');
+    $a = DateTimeImmutable::createFromFormat('!d/m/Y', $p['fromDate'], $tz);
+    $b = DateTimeImmutable::createFromFormat('!d/m/Y', $p['toDate'], $tz);
+    if ($a->diff($b)->days >= 90) return ['success' => false];
+    $holiday = (new DateTimeImmutable('now', $tz))->modify('-200 days')->setTime(0, 0)->getTimestamp();
+    $rows = [];
+    for ($d = $a; $d <= $b; $d = $d->modify('+1 day')) foreach ([9, 15] as $h) {
+        $t = $d->setTime($h, 0)->getTimestamp();
+        if ($t > time() || ($t > $holiday && $t < $holiday + 9 * 86400)) continue;
+        $rows[] = ['GroupDate' => '/Date(' . $t . '000)/', 'BuyValue' => $h, 'SellValue' => 100 + $h];
+    }
+    return ['success' => true, 'data' => array_slice($rows, 0, 100)];
+};
+$p = vneGoldDailyClose(vneFetchSjcHistory(1, 365, $fetch));
+$gap = 0; $partial = 0;
+foreach ($p as $i => $x) { if ($i) $gap = max($gap, $x['t'] - $p[$i - 1]['t']); if ($i < count($p) - 1 && $x['sell'] !== 115) $partial++; }
+$n = $calls; $calls = 0;
+$none = vneFetchSjcHistory(1, 365, function () use (&$calls) { $calls++; return null; });
+echo json_encode(['days' => count($p), 'gap' => $gap / 86400, 'partial' => $partial, 'calls' => $n, 'none' => count($none), 'noneCalls' => $calls]);
+`);
+  try {
+    const r = JSON.parse(execFileSync('php', [file], { encoding: 'utf8' }));
+    assert.ok(r.days >= 354, `days ${r.days}`);
+    assert.ok(r.gap <= 10.1, `gap ${r.gap}`);
+    assert.equal(r.partial, 0);
+    assert.ok(r.calls <= 12, `calls ${r.calls}`);
+    assert.equal(r.none, 0);
+    assert.ok(r.noneCalls <= 6);
+  } finally {
+    fs.unlinkSync(file);
+  }
 });

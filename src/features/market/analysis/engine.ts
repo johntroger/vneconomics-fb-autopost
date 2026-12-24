@@ -278,6 +278,8 @@ export function runMarketAnalysis(p: MarketInput): MarketResult {
         none ? `${nm} shows no clear link with the chosen markets. The closest is ${c.info.name}, weekly correlation ${f(k.r, 2)}.` : `${nm} moves most clearly ${k.r > 0 ? 'with' : 'against'} ${c.info.name}: weekly correlation ${f(k.r, 2)} (confidence range ${f(k.lo, 2)} to ${f(k.hi, 2)}).`,
         none ? `${nm}与所选市场没有明显联动。最接近的是${c.info.name}，周相关系数 ${f(k.r, 2)}。` : `${nm}与${c.info.name}${k.r > 0 ? '同向' : '反向'}最明显：周相关系数 ${f(k.r, 2)}（置信区间 ${f(k.lo, 2)} 至 ${f(k.hi, 2)}）。`);
     }
+    const holes = s.pts.slice(1).filter((x, i) => x.t - s.pts[i].t > Math.max(20, (8 * 365) / s.ppy) * 86_400).length;
+    if (holes) add('warn', `Nguồn thiếu giá ở ${holes} quãng dài trong khung, nên mức dao động và đường trung bình kém chính xác hơn.`, `The source has ${holes} long ${holes === 1 ? 'gap' : 'gaps'} in this window, so volatility and averages are less accurate.`, `数据源在该区间有 ${holes} 段较长缺口，波动率与均线准确性较低。`);
     if (s.ageDays > Math.max(7, (3 * 365) / s.ppy)) add('warn', `Giá mới nhất đã ${s.ageDays} ngày tuổi, có thể nguồn đang chậm.`, `The latest price is ${s.ageDays} days old; the source may be delayed.`, `最新价格已是 ${s.ageDays} 天前，数据源可能延迟。`);
   }
   if (p.missing.length) add('warn', `Không tải được: ${p.missing.join(', ')}. Các phần khác vẫn tính bình thường.`, `Could not load: ${p.missing.join(', ')}. The rest was computed as usual.`, `无法加载：${p.missing.join('、')}。其余部分正常计算。`);
