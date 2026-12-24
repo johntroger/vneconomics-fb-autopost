@@ -31,6 +31,7 @@ function htmlBlock(b: Block, d: ReportDoc): string {
   if (b.t === 'p') return `<p${b.muted ? ' class="m"' : ''}>${esc(b.text)}</p>`;
   if (b.t === 'list') return `<ul>${b.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
   if (b.t === 'callout') return `<p class="c" style="background:#${TONES[b.tone].bg};border-color:#${TONES[b.tone].line}">${esc(b.text)}</p>`;
+  if (b.t === 'table' && b.only) return '';
   if (b.t === 'chart')
     return `<figure><figcaption>${esc(b.title)}</figcaption><img src="${esc(svgUri(b.svg))}" width="${Math.round(b.width)}" alt="${esc(b.title)}">${b.legend?.length ? `<div class="l">${b.legend.map((x) => `<span><i style="background:${esc(x.color)}"></i>${esc(x.label)}</span>`).join('')}</div>` : ''}</figure>`;
   return `<div class="t"><table>${b.title ? `<caption>${esc(b.title)}</caption>` : ''}${hasHead(b.head) ? `<thead><tr>${b.head.map((x) => `<th>${esc(x)}</th>`).join('')}</tr></thead>` : ''}<tbody>${b.rows.map((r) => `<tr>${r.map((c) => `<td${typeof c === 'number' ? ' class="n"' : ''}>${esc(show(c, d))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
@@ -76,10 +77,11 @@ export function toDocx(d: ReportDoc, images: (Png | null)[]): Uint8Array<ArrayBu
     if (b.t === 'p') return para(run(b.text, b.muted ? '<w:color w:val="64748B"/><w:sz w:val="20"/>' : ''));
     if (b.t === 'list') return b.items.map((x) => para(run(`•\u00a0 ${x}`), '<w:ind w:left="360" w:hanging="240"/>')).join('');
     if (b.t === 'callout') return para(run(b.text), `<w:pBdr><w:left w:val="single" w:sz="24" w:space="6" w:color="${TONES[b.tone].line}"/></w:pBdr><w:shd w:val="clear" w:color="auto" w:fill="${TONES[b.tone].bg}"/><w:ind w:left="160"/>`);
+    if (b.t === 'table' && b.only) return '';
     if (b.t === 'table') return (b.title ? para(run(b.title, '<w:b/>'), '<w:keepNext/>') : '') + docxTable(b.head, b.rows, d);
     const png = images[chartNo++];
     const title = para(run(b.title, '<w:b/>'), '<w:keepNext/>');
-    const legend = b.legend?.length ? para(b.legend.map((x) => run(`■ ${x.label}   `, `<w:color w:val="${hex(x.color)}"/><w:sz w:val="18"/>`)).join('')) : '';
+    const legend = b.legend?.length ? para(b.legend.map((x) => run('■ ', `<w:color w:val="${hex(x.color)}"/><w:sz w:val="18"/>`) + run(`${x.label}   `, '<w:color w:val="334155"/><w:sz w:val="18"/>')).join('')) : '';
     if (!png) return title + legend;
     const id = media.length + 1;
     media.push({ name: `chart${id}.png`, data: png.data });

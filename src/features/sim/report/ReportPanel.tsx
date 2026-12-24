@@ -32,6 +32,14 @@ interface Props {
   /** Nhận xét AI lấy từ khung hỏi AI có sẵn của trang; bỏ trống thì khung này tự có nút hỏi AI. */
   advice?: { text: string; stale: boolean } | null;
   ownAi?: boolean;
+  /** Câu hỏi gửi AI; bỏ trống thì dùng câu dành cho bài mô phỏng. */
+  aiPrompt?: (report: string, language: string) => string;
+  /** Biểu đồ, bảng hiện ngay trên trang, dưới phần kết luận. */
+  preview?: React.ReactNode;
+  /** Các ô chọn đặt trước nút phân tích. */
+  controls?: React.ReactNode;
+  /** Tên trong câu hỏi về lớp, đơn vị; mặc định dành cho sinh viên. */
+  groupLabel?: string;
 }
 
 // Nhớ tên và lớp giữa các bài trong lúc mở trang; không ghi xuống bộ nhớ trình duyệt vì máy phòng học dùng chung
@@ -54,12 +62,12 @@ export function docToPrompt(d: ReportDoc, max = 7000): string {
     if (b.t === 'h') out.push(`\n## ${b.text}`);
     else if (b.t === 'p' || b.t === 'callout') out.push(b.text);
     else if (b.t === 'list') out.push(...b.items.map((x) => `- ${x}`));
-    else if (b.t === 'table') out.push(`${b.title}: ${b.head.join(' | ')}`, ...b.rows.slice(0, 20).map((r) => r.join(' | ')));
+    else if (b.t === 'table' && !b.only) out.push(`${b.title}: ${b.head.join(' | ')}`, ...b.rows.slice(0, 20).map((r) => r.join(' | ')));
   }
   return out.join('\n').slice(0, max);
 }
 
-export const ReportPanel: React.FC<Props> = ({ fileName, intro, buttonLabel, busy, result, stale, onRun, disabledReason, advice, ownAi }) => {
+export const ReportPanel: React.FC<Props> = ({ fileName, intro, buttonLabel, busy, result, stale, onRun, disabledReason, advice, ownAi, aiPrompt, preview, controls, groupLabel }) => {
   const lang = getLanguage() as ReportLang;
   const [name, setName] = useState(remembered.name);
   const [group, setGroup] = useState(remembered.group);
@@ -110,7 +118,7 @@ export const ReportPanel: React.FC<Props> = ({ fileName, intro, buttonLabel, bus
       const doc = result.build({ learner: { name: '', group: '', comment: '' }, ai: null });
       const text = await callUserAI({
         maxTokens: 1500,
-        prompt: `You are a careful lecturer reviewing a student's simulation report on VNEconomics. Reply in ${t3('tiếng Việt', 'English', '简体中文')}, under 300 words, plain text with short numbered points, no markdown.
+        prompt: aiPrompt ? aiPrompt(docToPrompt(doc), t3('tiếng Việt', 'English', '简体中文')) : `You are a careful lecturer reviewing a student's simulation report on VNEconomics. Reply in ${t3('tiếng Việt', 'English', '简体中文')}, under 300 words, plain text with short numbered points, no markdown.
 The report below was computed by the simulator, not by you:
 ${docToPrompt(doc)}
 
@@ -127,6 +135,13 @@ Do not repeat the report, do not invent numbers and do not give investment recom
     }
   };
 
+  const runButton = (
+    <button type="button" onClick={onRun} disabled={Boolean(busy || disabledReason)} className="inline-flex items-center gap-1.5 rounded-xl bg-[#146EBE] hover:bg-[#0f5a9c] disabled:opacity-60 text-white text-sm font-bold px-4 py-2.5">
+      {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
+      {busy ? (busy.total ? t3(`Đang thử thông số ${Math.min(busy.done + 1, busy.total)}/${busy.total}`, `Testing setting ${Math.min(busy.done + 1, busy.total)}/${busy.total}`, `正在测试参数 ${Math.min(busy.done + 1, busy.total)}/${busy.total}`) : t3('Đang phân tích', 'Analysing', '分析中')) : result ? t3('Phân tích lại', 'Analyse again', '重新分析') : buttonLabel}
+    </button>
+  );
+
   return (
     <section data-rp-ignore className="rounded-2xl border border-sky-200 dark:border-sky-900 bg-sky-50/50 dark:bg-sky-950/20 p-4 sm:p-5 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -136,11 +151,14 @@ Do not repeat the report, do not invent numbers and do not give investment recom
           </h2>
           <p className="text-xs sm:text-sm text-ink-600 dark:text-ink-400">{intro}</p>
         </div>
-        <button type="button" onClick={onRun} disabled={Boolean(busy || disabledReason)} className="inline-flex items-center gap-1.5 rounded-xl bg-[#146EBE] hover:bg-[#0f5a9c] disabled:opacity-60 text-white text-sm font-bold px-4 py-2.5">
-          {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
-          {busy ? (busy.total ? t3(`Đang thử thông số ${Math.min(busy.done + 1, busy.total)}/${busy.total}`, `Testing setting ${Math.min(busy.done + 1, busy.total)}/${busy.total}`, `正在测试参数 ${Math.min(busy.done + 1, busy.total)}/${busy.total}`) : t3('Đang phân tích', 'Analysing', '分析中')) : result ? t3('Phân tích lại', 'Analyse again', '重新分析') : buttonLabel}
-        </button>
+        {!controls && runButton}
       </div>
+      {controls && (
+        <>
+          {controls}
+          <div>{runButton}</div>
+        </>
+      )}
       {disabledReason && <p className="text-xs text-ink-500">{disabledReason}</p>}
 
       {result && (
@@ -176,11 +194,13 @@ Do not repeat the report, do not invent numbers and do not give investment recom
             </div>
           )}
 
+          {preview}
+
           <div className="rounded-xl border border-paper-300 dark:border-ink-800 bg-white dark:bg-ink-950 p-3 sm:p-4 space-y-3">
             <h3 className="text-sm font-bold">{t3('Tải báo cáo về máy', 'Save the report to your device', '将报告保存到本机')}</h3>
             <div className="grid sm:grid-cols-2 gap-2">
               <input value={name} maxLength={80} onChange={(e) => { remembered.name = e.target.value; setName(e.target.value); }} aria-label={t3('Họ tên', 'Name', '姓名')} placeholder={t3('Họ tên (không bắt buộc)', 'Name (optional)', '姓名（可选）')} className={field} autoComplete="off" />
-              <input value={group} maxLength={80} onChange={(e) => { remembered.group = e.target.value; setGroup(e.target.value); }} aria-label={t3('Lớp hoặc mã số sinh viên', 'Class or student ID', '班级或学号')} placeholder={t3('Lớp, mã số sinh viên (không bắt buộc)', 'Class or student ID (optional)', '班级、学号（可选）')} className={field} autoComplete="off" />
+              <input value={group} maxLength={80} onChange={(e) => { remembered.group = e.target.value; setGroup(e.target.value); }} aria-label={groupLabel ?? t3('Lớp hoặc mã số sinh viên', 'Class or student ID', '班级或学号')} placeholder={groupLabel ?? t3('Lớp, mã số sinh viên (không bắt buộc)', 'Class or student ID (optional)', '班级、学号（可选）')} className={field} autoComplete="off" />
             </div>
             <textarea value={comment} maxLength={3000} onChange={(e) => setComment(e.target.value)} rows={2} aria-label={t3('Nhận định của bạn', 'Your own assessment', '你的看法')} placeholder={t3('Nhận định của bạn về kết quả này (không bắt buộc, sẽ có mục riêng trong báo cáo)', 'Your own reading of this result (optional, gets its own section)', '你对结果的看法（可选，将在报告中单独列出）')} className={field} />
             {ownAi && (
