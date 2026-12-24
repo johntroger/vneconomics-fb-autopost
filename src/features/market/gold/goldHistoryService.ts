@@ -2,7 +2,7 @@ import type { GoldHistory, GoldRangeDays } from './goldModel.ts';
 
 const memo = new Map<number, { at: number; data: GoldHistory }>();
 const TTL_MS = 10 * 60_000;
-const STORAGE_PREFIX = 'vne_gold_history_v2_';
+const STORAGE_PREFIX = 'vne_gold_history_v3_';
 
 function isUsable(h: GoldHistory | null | undefined): h is GoldHistory {
   return Boolean(h && (h.sjcBar?.length || h.world?.length));

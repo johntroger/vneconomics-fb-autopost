@@ -113,6 +113,13 @@ test('a report without a price series still carries the page figures', () => {
   assert.match(html, /Số liệu trang/);
 });
 
+test('long gaps in the source are reported, holidays are not', () => {
+  const all = pts(walk(366, 0.01));
+  const said = (points) => runMarketAnalysis(input({ main: series([], { points }) })).findings.some((f) => /quãng dài/.test(f.text));
+  assert.ok(said(all.filter((_, i) => i < 100 || i > 135)));
+  assert.ok(!said(all.filter((_, i) => i < 100 || i > 110)));
+});
+
 // Luật Chứng khoán: chỉ tổ chức có giấy phép mới được khuyến nghị mua, bán, nắm giữ
 const ADVICE = /nên mua|nên bán|nên nắm giữ|khuyến nghị (mua|bán|nắm giữ) (cổ|mã)|giá mục tiêu|điểm mua|điểm bán|cắt lỗ tại|you should (buy|sell|hold)|strong buy|price target|目标价|建议买入|建议卖出/i;
 const DISCLAIMER = { vi: /không phải (là )?khuyến nghị/i, en: /not .*(advice|recommendation)/i, zh: /不构成/ };
