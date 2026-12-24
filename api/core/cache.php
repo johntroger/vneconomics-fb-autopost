@@ -77,15 +77,22 @@ function vneCacheSet(string $key, $value, string $sub = 'data', int $ttlSeconds 
         $saved = @file_put_contents($path, $json, LOCK_EX) !== false;
     }
 
-    // Dọn rác định kỳ theo xác suất (1/300) để tránh phình số lượng file/inode trong api/cache/*
+    // Dọn rác định kỳ theo xác suất (1/150) để tránh phình số lượng file/inode trong api/cache/*
     if ($saved && in_array($sub, ['market', 'data', 'ssr'], true)) {
         try {
-            if (random_int(1, 300) === 1) {
+            if (random_int(1, 150) === 1) {
                 $dir = vneGetCacheDir($sub);
-                $cutoff = time() - 259200; // 72 giờ
+                // SSR HTML chỉ cache 5 phút -> dọn file quá 6 giờ; cache data/market giữ tối đa 24 giờ
+                $maxAge = $sub === 'ssr' ? 21600 : 86400;
+                $cutoff = time() - $maxAge;
                 foreach (@glob($dir . '/*.json') ?: [] as $oldFile) {
                     if (@filemtime($oldFile) < $cutoff) {
                         @unlink($oldFile);
+                    }
+                }
+                foreach (@glob($dir . '/*.lock') ?: [] as $oldLock) {
+                    if (@filemtime($oldLock) < time() - 3600) {
+                        @unlink($oldLock);
                     }
                 }
             }
