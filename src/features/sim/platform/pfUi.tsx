@@ -55,6 +55,8 @@ export const CompareTable: React.FC<{ head: string[]; rows: (string | React.Reac
 export const Verdict: React.FC<{ tone: 'good' | 'bad' | 'warn'; children: React.ReactNode }> = ({ tone, children }) => (
   <p
     role="status"
+    data-rp="note"
+    data-tone={tone}
     className={`text-sm font-semibold rounded-lg px-3 py-2 border ${
       tone === 'good'
         ? 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-900 text-emerald-900 dark:text-emerald-200'

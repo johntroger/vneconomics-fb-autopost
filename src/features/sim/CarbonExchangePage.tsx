@@ -24,6 +24,7 @@ import {
 } from './simExchangeService.ts';
 import { computeAccountSummary, formatVne } from './crypto/cryptoTerminalModel.ts';
 import { CryptoPortfolio } from './crypto/CryptoPortfolio.tsx';
+import { TradeReport } from './report/TradeReport.tsx';
 import {
   CARBON_INSTRUMENTS,
   allQuotes,
@@ -488,7 +489,7 @@ export const CarbonExchangePage: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
-          <div className="xl:col-span-7">
+          <div className="xl:col-span-7 space-y-4">
             <CryptoPortfolio
               lang={lang}
               positions={positions}
@@ -509,6 +510,7 @@ export const CarbonExchangePage: React.FC = () => {
               }}
               csvName="vneconomics-san-tin-chi-carbon"
             />
+            <TradeReport kind="carbon" history={history} positions={positions} marks={priceMap} />
           </div>
           <div className="xl:col-span-5">
             <CarbonPriceMap lang={lang} quotes={quotes} eurVnd={fx.EUR} />

@@ -7,10 +7,27 @@ const KEY_API = 'vne_ai_key';
 const KEY_STORAGE_MODE = 'vne_ai_storage_mode';
 
 export const DEFAULT_MODELS: Record<AIProvider, string> = {
-  gemini: 'gemini-2.5-flash',
-  openai: 'gpt-4o-mini',
+  gemini: 'gemini-3.5-flash-lite',
+  openai: 'gpt-6-luna',
   openrouter: 'google/gemini-2.5-flash',
 };
+
+/**
+ * Model đã bị nhà cung cấp ngừng: cấu hình cũ trên máy người dùng được chuyển sang model thay thế.
+ * gpt-4o-mini ngừng ngày 14/01/2027 (developers.openai.com/api/docs/deprecations). Gemini 2.5 chỉ còn cho tài khoản từng dùng.
+ */
+const RETIRED_MODELS: Record<string, string> = { 'gpt-4o-mini': 'gpt-6-luna', 'gemini-2.0-flash': 'gemini-3.5-flash-lite' };
+const liveModel = (provider: AIProvider, model: string | null): string => {
+  const m = model?.trim() || DEFAULT_MODELS[provider];
+  return RETIRED_MODELS[m] ?? m;
+};
+
+/** Phần thân yêu cầu cho OpenAI: từ GPT-5 trở đi dùng max_completion_tokens và không nhận temperature khi có suy luận. */
+export function openAiLimits(model: string, maxTokens: number): Record<string, unknown> {
+  if (!/^(gpt-([5-9]|\d\d)|o\d)/.test(model)) return { temperature: 0.4, max_tokens: maxTokens };
+  // Dòng GPT-6 tắt được suy luận; các dòng khác tính cả phần suy luận vào hạn mức nên cần chừa thêm
+  return /^gpt-6/.test(model) ? { reasoning_effort: 'none', max_completion_tokens: maxTokens } : { max_completion_tokens: maxTokens + 4000 };
+}
 
 export const AI_UPDATED_EVENT = 'vne:ai-config-updated';
 
@@ -33,7 +50,7 @@ export function getUserAIConfig(): UserAIConfig {
       const provider = (window.sessionStorage.getItem(KEY_PROVIDER) as AIProvider) || 'gemini';
       return {
         provider,
-        model: window.sessionStorage.getItem(KEY_MODEL) || DEFAULT_MODELS[provider],
+        model: liveModel(provider, window.sessionStorage.getItem(KEY_MODEL)),
         apiKey: sessionKey,
         storageMode: 'session',
       };
@@ -42,7 +59,7 @@ export function getUserAIConfig(): UserAIConfig {
     const provider = (window.localStorage.getItem(KEY_PROVIDER) as AIProvider) || 'gemini';
     return {
       provider,
-      model: window.localStorage.getItem(KEY_MODEL) || DEFAULT_MODELS[provider],
+      model: liveModel(provider, window.localStorage.getItem(KEY_MODEL)),
       apiKey: window.localStorage.getItem(KEY_API) || '',
       storageMode: (window.localStorage.getItem(KEY_STORAGE_MODE) as 'local' | 'session') || 'local',
     };
@@ -119,17 +136,23 @@ export async function callUserAI(params: {
         systemInstruction: { parts: [{ text: systemText }] },
         contents: [{ parts: [{ text: params.prompt }] }],
         generationConfig: {
-          temperature: 0.4,
-          maxOutputTokens: params.maxTokens ?? 1200,
+          // Từ Gemini 3 trở đi Google khuyên bỏ temperature; phần suy luận tính vào hạn mức nên chừa thêm
+          ...(/^gemini-(1|2)/.test(model) ? { temperature: 0.4 } : {}),
+          maxOutputTokens: (params.maxTokens ?? 1200) + (/^gemini-(1|2\.0)/.test(model) ? 0 : 2000),
         },
       }),
     });
 
     const json = await res.json().catch(() => ({}));
+    if (res.status === 404 && model !== DEFAULT_MODELS.gemini) {
+      // Model cũ không còn mở cho tài khoản này: dùng model mặc định
+      return callUserAI({ ...params, configOverride: { ...cfg, model: DEFAULT_MODELS.gemini } });
+    }
     if (!res.ok) {
       throw new Error(json?.error?.message || `Gemini HTTP ${res.status}`);
     }
-    const text = json?.candidates?.[0]?.content?.parts?.[0]?.text;
+    const parts: { text?: string; thought?: boolean }[] = json?.candidates?.[0]?.content?.parts ?? [];
+    const text = parts.filter((p) => p.text && !p.thought).map((p) => p.text).join('');
     if (!text) throw new Error(en ? 'Gemini returned an empty response.' : 'Gemini không trả về nội dung.');
     return String(text);
   }
@@ -157,8 +180,7 @@ export async function callUserAI(params: {
         { role: 'system', content: systemText },
         { role: 'user', content: params.prompt },
       ],
-      temperature: 0.4,
-      max_tokens: params.maxTokens ?? 1200,
+      ...(cfg.provider === 'openai' ? openAiLimits(model, params.maxTokens ?? 1200) : { temperature: 0.4, max_tokens: params.maxTokens ?? 1200 }),
     }),
   });
 

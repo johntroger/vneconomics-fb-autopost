@@ -19,7 +19,7 @@ const PRESETS: Record<PresetId, { months: number; downPct: number; flatPct: numb
 
 const DEBTS0 = [
   { balance: 25e6, aprPct: 33, minPay: 1.25e6 },
-  { balance: 12e6, aprPct: 24, minPay: 0.8e6 },
+  { balance: 12e6, aprPct: 24, minPay: 0.84e6 },
   { balance: 60e6, aprPct: 14, minPay: 1.8e6 },
 ];
 

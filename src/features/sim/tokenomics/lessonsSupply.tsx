@@ -47,7 +47,7 @@ export const AllocationLesson: React.FC<LessonProps> = ({ design: d, setDesign, 
         <div className="grid lg:grid-cols-2 gap-4">
           <div className="grid sm:grid-cols-2 gap-2 content-start">
             {GROUP_IDS.map((g) => (
-              <Slider key={g} label={groupName(g)} value={Math.round(d.pct[g] * 10) / 10} min={0} max={80} onChange={(v) => setDesign({ ...d, pct: setShare(d.pct, g, v) })} display={pc(d.pct[g])} />
+              <Slider key={g} label={groupName(g)} value={Math.round(d.pct[g] * 1e6) / 1e6} min={0} max={80} onChange={(v) => setDesign({ ...d, pct: setShare(d.pct, g, v) })} display={pc(d.pct[g])} />
             ))}
             <p className="sm:col-span-2 text-[11px] text-ink-500">{t3('Tổng luôn bằng 100%: kéo một nhóm thì các nhóm khác tự co lại theo tỷ lệ.', 'The total stays at 100%: moving one group rescales the others.', '总和恒为 100%：拖动一组时，其他组按比例调整。')}</p>
           </div>

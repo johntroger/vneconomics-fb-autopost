@@ -37,6 +37,7 @@ import { CryptoOrderBook } from './crypto/CryptoOrderBook.tsx';
 import { CryptoChartPanel } from './crypto/CryptoChartPanel.tsx';
 import { CryptoOrderForm, type OrderSubmit } from './crypto/CryptoOrderForm.tsx';
 import { CryptoPortfolio } from './crypto/CryptoPortfolio.tsx';
+import { TradeReport } from './report/TradeReport.tsx';
 import { CryptoLearnSection } from './crypto/CryptoLearnSection.tsx';
 import { FAQ, pick } from './crypto/cryptoExchangeContent.ts';
 
@@ -468,6 +469,7 @@ export const CryptoExchangePage: React.FC = () => {
           syncAll();
         }}
       />
+      <TradeReport kind="crypto" history={history} positions={positions} marks={priceMap} />
 
       <CryptoLearnSection lang={lang} />
 

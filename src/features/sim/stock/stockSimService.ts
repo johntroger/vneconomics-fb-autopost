@@ -184,6 +184,7 @@ export function sellFromLot(positionId: string, qty: number, price: number, reas
     qty: sellQty,
     reason,
     settledAt: new Date().toISOString(),
+    openedAt: pos.openedAt,
   };
   const hist = readJson<SimTradeSettlement[]>(KEY_TRADE_HISTORY, []);
   writeJson(KEY_TRADE_HISTORY, [st, ...hist].slice(0, 120));

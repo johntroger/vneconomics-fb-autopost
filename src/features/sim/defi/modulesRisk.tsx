@@ -114,7 +114,7 @@ export const CrisisModule: React.FC<ModuleProps> = ({ live, done, onPass, onSumm
               {playing ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
               {playing ? tx({ vi: 'Tạm dừng', en: 'Pause', zh: '暂停' }) : tx({ vi: 'Phát lại', en: 'Replay', zh: '重放' })}
             </button>
-            <input type="range" min={0} max={lastIdx} value={step} onChange={(e) => { setPlaying(false); setStep(Number(e.target.value)); }} className="flex-1 min-w-[8rem] accent-red-600" aria-label={tx({ vi: 'Mốc thời gian', en: 'Timeline', zh: '时间轴' })} />
+            <input type="range" data-rp-nosweep min={0} max={lastIdx} value={step} onChange={(e) => { setPlaying(false); setStep(Number(e.target.value)); }} className="flex-1 min-w-[8rem] accent-red-600" aria-label={tx({ vi: 'Mốc thời gian', en: 'Timeline', zh: '时间轴' })} />
             <span className="text-xs tabular-nums text-ink-500">
               {tx({ vi: 'Mốc', en: 'Step', zh: '阶段' })} {step + 1}/{lastIdx + 1}
             </span>
@@ -246,7 +246,7 @@ export const MevModule: React.FC<ModuleProps> = ({ live, done, onPass, onSummary
   const [spread, setSpread] = useState(1.2);
   const [flashTvl, setFlashTvl] = useState(50_000_000);
   const [dexFee, setDexFee] = useState<number>(0.05);
-  const [ran, setRan] = useState(false);
+  const [ranFor, setRanFor] = useState('');
 
   const swapGas = gasCostUsd(SWAP_GAS_UNITS, live.gwei, live.prices.ETH);
   const attackerGas = swapGas * 2;
@@ -271,7 +271,9 @@ export const MevModule: React.FC<ModuleProps> = ({ live, done, onPass, onSummary
     });
   }, [loan, flash.optimalLoanUsd, spread, flashTvl, dexFee, flashGas]);
 
-  useEffect(() => setRan(false), [loan, spread, flashTvl, dexFee]);
+  // Kết quả chạy gắn với đúng bộ thông số: đổi thông số thì ẩn, đưa về như cũ thì hiện lại
+  const runKey = [loan, spread, flashTvl, dexFee].join('|');
+  const ran = ranFor === runKey;
 
   useEffect(() => {
     onSummary(
@@ -362,7 +364,7 @@ export const MevModule: React.FC<ModuleProps> = ({ live, done, onPass, onSummary
               <Seg size="xs" value={dexFee} onChange={setDexFee} options={[0.01, 0.05, 0.3].map((f) => ({ id: f, label: `${f}%` }))} />
             </div>
           </div>
-          <button type="button" onClick={() => setRan(true)} className="w-full rounded-lg bg-amber-500 hover:bg-amber-400 text-ink-950 text-xs font-bold py-2.5 inline-flex items-center justify-center gap-1.5">
+          <button type="button" onClick={() => setRanFor(runKey)} className="w-full rounded-lg bg-amber-500 hover:bg-amber-400 text-ink-950 text-xs font-bold py-2.5 inline-flex items-center justify-center gap-1.5">
             <Zap className="w-4 h-4" /> {tx({ vi: 'Gửi giao dịch nguyên tử (1 khối)', en: 'Send the atomic transaction (1 block)', zh: '发送原子交易（1 个区块）' })}
           </button>
           {ran && (

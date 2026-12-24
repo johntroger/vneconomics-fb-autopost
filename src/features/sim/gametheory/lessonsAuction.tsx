@@ -185,7 +185,7 @@ export const SealedLesson: React.FC<LessonProps> = ({ done, onPass, onSummary })
       >
         <div className="flex flex-wrap gap-3 items-center">
           <Seg options={[{ id: 'first' as SealedFormat, label: t3('Trả đúng giá mình ghi', 'Pay your own bid', '付自己的出价') }, { id: 'second' as SealedFormat, label: t3('Trả giá cao thứ nhì', 'Pay the second price', '付第二高价') }]} value={format} onChange={(f) => { setFormat(f); restart(); }} />
-          <div className="w-56"><Slider label={t3('Số người dự', 'Bidders', '竞拍人数')} value={n} min={2} max={8} onChange={(v) => { setN(v); restart(); }} display={String(n)} /></div>
+          <div className="w-56"><Slider label={t3('Số người dự', 'Bidders', '竞拍人数')} value={n} min={2} max={8} onChange={(v) => { setN(v); restart(); }} resets display={String(n)} /></div>
         </div>
         <div className="grid lg:grid-cols-2 gap-4 items-start">
           <div className="space-y-3">
@@ -500,7 +500,7 @@ export const CurseLesson: React.FC<LessonProps> = ({ done, onPass, onSummary }) 
       >
         <div className="grid lg:grid-cols-2 gap-4 items-start">
           <div className="space-y-3">
-            <Slider label={t3('Số người dự', 'Bidders', '竞拍人数')} value={n} min={2} max={12} onChange={(v) => { setN(v); restart(); }} display={String(n)} />
+            <Slider label={t3('Số người dự', 'Bidders', '竞拍人数')} value={n} min={2} max={12} onChange={(v) => { setN(v); restart(); }} resets display={String(n)} />
             {!over && (
               <>
                 <Stat label={t3('Ước tính của bạn', 'Your estimate', '你的估计')} value={m(mySignal)} hint={t3(`giá trị thật nằm trong ±${err} triệu quanh số này`, `the true value is within ±${err}M of this`, `真实价值在此数 ±${err} 百万以内`)} />

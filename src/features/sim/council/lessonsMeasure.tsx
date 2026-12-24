@@ -19,11 +19,13 @@ export const ScaleLesson: React.FC<LessonProps> = ({ done, onPass, onSummary }) 
   const [method, setMethod] = useState(0);
   const [weak, setWeak] = useState(0);
   const [cut, setCut] = useState<0.85 | 0.9>(0.85);
-  const [ci, setCi] = useState<ReturnType<typeof bootstrapHtmt> | null>(null);
+  const [boot, setBoot] = useState<{ key: string; own: ScaleData | undefined; ci: ReturnType<typeof bootstrapHtmt> } | null>(null);
 
   const data = useMemo(() => own?.data ?? simulateLikert({ n, itemsPer, loading, corr, method, weakItems: weak, seed: 21 }), [own, n, itemsPer, loading, corr, method, weak]);
   const rep = useMemo(() => analyseScale(data), [data]);
-  useEffect(() => setCi(null), [data]);
+  // Khoảng tin cậy gắn với đúng bộ dữ liệu: đổi thông số thì ẩn, đưa về như cũ thì hiện lại
+  const bootKey = [n, itemsPer, loading, corr, method, weak].join('|');
+  const ci = boot && boot.own === own?.data && (own || boot.key === bootKey) ? boot.ci : null;
 
   const pairs = useMemo(() => {
     const out: { a: number; b: number; v: number }[] = [];
@@ -156,7 +158,7 @@ export const ScaleLesson: React.FC<LessonProps> = ({ done, onPass, onSummary }) 
                 );
               })}
             </ul>
-            <button type="button" onClick={() => setCi(bootstrapHtmt(data, data.rows.length * data.items.length ** 2 > 400_000 ? 200 : 1000))} className={btnGhost}>
+            <button type="button" onClick={() => setBoot({ key: bootKey, own: own?.data, ci: bootstrapHtmt(data, data.rows.length * data.items.length ** 2 > 400_000 ? 200 : 1000) })} className={btnGhost}>
               <Shuffle className="w-3.5 h-3.5" /> {tx({ vi: 'Tính khoảng tin cậy bootstrap', en: 'Bootstrap confidence interval', zh: '计算自助法置信区间' })}
             </button>
             {ci && <p className="text-xs text-ink-500">{tx({ vi: 'Khoảng phân vị 90% hai phía. Phân biệt được khi cận trên nằm dưới ngưỡng (kiểm định một phía 5%).', en: '90% two-sided percentile interval. Discriminant validity holds when the upper bound is below the threshold (one-sided 5% test).', zh: '90% 双侧百分位区间。上限低于阈值时区分效度成立（5% 单侧检验）。' })}</p>}

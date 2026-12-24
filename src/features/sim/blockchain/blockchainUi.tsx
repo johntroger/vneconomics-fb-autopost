@@ -123,14 +123,14 @@ export function fmtDuration(seconds: number): string {
 /* --------------------------------- Khung chung --------------------------------- */
 
 export const Explain: React.FC<{ title: string; children: React.ReactNode }> = ({ title, children }) => (
-  <div className="rounded-xl border border-sky-200 dark:border-sky-900 bg-sky-50 dark:bg-sky-950/40 p-4 space-y-2 text-sm text-ink-800 dark:text-paper-200 leading-relaxed">
+  <div data-rp="explain" className="rounded-xl border border-sky-200 dark:border-sky-900 bg-sky-50 dark:bg-sky-950/40 p-4 space-y-2 text-sm text-ink-800 dark:text-paper-200 leading-relaxed">
     <h2 className="font-bold text-base sm:text-lg text-[#146EBE] dark:text-sky-300">{title}</h2>
     {children}
   </div>
 );
 
 export const TryIt: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <p className="flex items-start gap-1.5 text-xs rounded-lg bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 px-3 py-2 text-amber-900 dark:text-amber-200">
+  <p data-rp="tryit" className="flex items-start gap-1.5 text-xs rounded-lg bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 px-3 py-2 text-amber-900 dark:text-amber-200">
     <Lightbulb className="w-4 h-4 shrink-0 mt-px" />
     <span>{children}</span>
   </p>
@@ -144,7 +144,7 @@ export const Panel: React.FC<{ title?: React.ReactNode; children: React.ReactNod
 );
 
 export const Stat: React.FC<{ label: string; value: React.ReactNode; hint?: React.ReactNode; tone?: 'default' | 'good' | 'bad' }> = ({ label, value, hint, tone = 'default' }) => (
-  <div className="rounded-lg border border-paper-200 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 px-3 py-2 min-w-0">
+  <div data-rp="stat" data-tone={tone} className="rounded-lg border border-paper-200 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 px-3 py-2 min-w-0">
     <div className="text-[10px] uppercase tracking-wide text-ink-500 font-semibold truncate">{label}</div>
     <div className={`text-sm sm:text-base font-bold tabular-nums truncate ${tone === 'good' ? 'text-emerald-700 dark:text-emerald-400' : tone === 'bad' ? 'text-red-700 dark:text-red-400' : ''}`}>{value}</div>
     {hint && <div className="text-[10px] text-ink-500 truncate">{hint}</div>}
@@ -190,7 +190,7 @@ export const Quiz: React.FC<{ items: QuizItem[]; onPass?: () => void; done?: boo
   }, [allSolved, onPass]);
 
   return (
-    <div className="rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 p-4 space-y-4">
+    <div data-rp="quiz" className="rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 p-4 space-y-4">
       <div className="flex flex-wrap items-center gap-2">
         <h3 className="font-bold text-sm">{tx({ vi: 'Kiểm tra nhanh', en: 'Quick check', zh: '快速测验' })}</h3>
         <span className="text-[11px] text-ink-500">
