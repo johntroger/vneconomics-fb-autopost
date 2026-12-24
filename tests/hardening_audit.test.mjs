@@ -16,7 +16,7 @@ test('Backend API hardening: market_feed rate limit + lazy-load, SSR HTML cache,
   assert.match(ssrPhp, /\$marketSsrPrefixes\s*=/);
 
   const cachePhp = fs.readFileSync(path.join(ROOT, 'api/core/cache.php'), 'utf8');
-  assert.match(cachePhp, /random_int\(1,\s*300\)/);
+  assert.match(cachePhp, /random_int\(1,\s*150\)/);
 
   const profilesPhp = fs.readFileSync(path.join(ROOT, 'api/profiles.php'), 'utf8');
   const productsPhp = fs.readFileSync(path.join(ROOT, 'api/products.php'), 'utf8');
