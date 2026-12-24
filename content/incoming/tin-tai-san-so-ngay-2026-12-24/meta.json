@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-tai-san-so-ngay-2026-12-24",
+  "pillar_slug": "tin-tai-san-so",
+  "published_at": "2026-12-24T07:50:00+07:00",
+  "reading_minutes": 4,
+  "title": {
+    "vi": "Tài sản số 24/12 – Bitcoin giảm 2,06%, SBI đề xuất hợp tác",
+    "en": "Digital assets Dec 24 – Bitcoin falls 2.06%, SBI proposes cooperation",
+    "zh": "12月24日数字资产早报：比特币下跌2.06%，SBI提出合作"
+  },
+  "excerpt": {
+    "vi": "Bitcoin chốt ở 47.004,74 USD. SBI Holdings đề xuất cùng FPT và đối tác trong nước tham gia xây dựng sàn tài sản mã hóa tại Việt Nam.",
+    "en": "Bitcoin closed at $47,004.74. SBI Holdings proposed working with FPT and local partners on a crypto asset exchange in Vietnam.",
+    "zh": "比特币收于47,004.74美元。SBI Holdings提出与FPT及当地伙伴合作建设越南加密资产交易平台。"
+  },
+  "tldr": {
+    "vi": "Bitcoin giảm 2,06% trong ngày 23/12. SBI Holdings bày tỏ mong muốn hợp tác xây dựng sàn, kế hoạch sẽ tiếp tục được hoàn thiện để xem xét.",
+    "en": "Bitcoin fell 2.06% on December 23. SBI Holdings proposed exchange cooperation and the parties will continue preparing a detailed plan.",
+    "zh": "比特币12月23日下跌2.06%。SBI Holdings提出交易平台合作，各方将继续完善详细方案。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Tài sản số 24/12 – Bitcoin giảm 2,06%, SBI đề xuất hợp tác",
+      "en": "Digital assets Dec 24 – Bitcoin falls 2.06%, SBI proposes cooperation",
+      "zh": "12月24日数字资产早报：比特币下跌2.06%，SBI提出合作"
+    },
+    "description": {
+      "vi": "Bitcoin chốt ở 47.004,74 USD. SBI Holdings đề xuất cùng FPT và đối tác trong nước tham gia xây dựng sàn tài sản mã hóa tại Việt Nam.",
+      "en": "Bitcoin closed at $47,004.74. SBI Holdings proposed working with FPT and local partners on a crypto asset exchange in Vietnam.",
+      "zh": "比特币收于47,004.74美元。SBI Holdings提出与FPT及当地伙伴合作建设越南加密资产交易平台。"
+    }
+  },
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-24",
+    "period_range": {
+      "from": "2026-12-24",
+      "to": "2026-12-24"
+    },
+    "focus_tags": [
+      "thi-truong-btc-eth",
+      "phap-ly-tai-san-so"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "Bitcoin chốt 23/12",
+          "en": "Bitcoin Dec 23 close",
+          "zh": "比特币12月23日收盘"
+        },
+        "value": "$47,004.74",
+        "change": {
+          "vi": "-2,06% trong ngày",
+          "en": "-2.06% daily",
+          "zh": "当日 -2.06%"
+        },
+        "trend": "down"
+      },
+      {
+        "label": {
+          "vi": "Giá trị giao dịch Bitcoin",
+          "en": "Bitcoin trading volume",
+          "zh": "比特币成交额"
+        },
+        "value": "$11.87B",
+        "change": {
+          "vi": "-32% so với 22/12",
+          "en": "-32% from Dec 22",
+          "zh": "较12月22日下降32%"
+        },
+        "trend": "down"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "gia-btc-ba-ngay",
+      "type": "line",
+      "title": {
+        "vi": "Giá chốt Bitcoin trong ba ngày UTC",
+        "en": "Bitcoin daily UTC closes",
+        "zh": "比特币协调世界时每日收盘价"
+      },
+      "unit": {
+        "vi": "USD",
+        "en": "USD",
+        "zh": "美元每枚"
+      },
+      "x_labels": {
+        "vi": [
+          "21/12",
+          "22/12",
+          "23/12"
+        ],
+        "en": [
+          "Dec 21",
+          "Dec 22",
+          "Dec 23"
+        ],
+        "zh": [
+          "12月21日",
+          "12月22日",
+          "12月23日"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Giá Bitcoin",
+            "en": "Bitcoin price",
+            "zh": "比特币价格"
+          },
+          "values": [
+            44996.03,
+            47993.4,
+            47004.74
+          ]
+        }
+      ],
+      "source": {
+        "vi": "VNEconomics tính từ giá chốt UTC của CoinPaprika",
+        "en": "VNEconomics calculations from CoinPaprika UTC closes",
+        "zh": "VNEconomics 根据 CoinPaprika 世界时收盘价计算"
+      },
+      "as_of": "2026-12-23"
+    }
+  ],
+  "images": [],
+  "citations": {
+    "vi": [
+      {
+        "url": "https://coinpaprika.com/coin/btc-bitcoin/",
+        "title": "Lịch sử giá Bitcoin",
+        "publisher": "CoinPaprika",
+        "accessed_at": "2026-12-24"
+      },
+      {
+        "url": "https://mof.gov.vn/tin-tuc-tai-chinh/tin-tuc-su-kien-8/bo-truong-ngo-van-tuan-lam-viec-voi-lanh-dao-tap-doan-sbi-holdings-va-fpt",
+        "title": "Bộ Tài chính làm việc với SBI Holdings và FPT",
+        "publisher": "Bộ Tài chính",
+        "accessed_at": "2026-12-24"
+      },
+      {
+        "url": "https://coin68.com/sbi-holdings-muon-cung-fpt-xay-dung-san-giao-dich-crypto-tai-viet-nam/",
+        "title": "SBI Holdings đề xuất hợp tác sàn tại Việt Nam",
+        "publisher": "Coin68",
+        "accessed_at": "2026-12-24"
+      },
+      {
+        "url": "https://znews.vn/dai-gia-nhat-ban-de-xuat-cung-fpt-lam-san-giao-dich-tai-san-ma-hoa-post1705190.html",
+        "title": "SBI Holdings và FPT đề xuất hợp tác",
+        "publisher": "Znews",
+        "accessed_at": "2026-12-24"
+      },
+      {
+        "url": "https://vanban.chinhphu.vn/?docid=220182&pageid=27160",
+        "title": "Thông tư 165/2026/TT-BTC",
+        "publisher": "Bộ Tài chính",
+        "accessed_at": "2026-12-24"
+      },
+      {
+        "url": "https://vanban.org/van-ban/thong-tu-165-2026-tt-btc-che-do-bao-cao-cong-bo-thong-tin-thi-truong-tai-san-ma/dieu-7",
+        "title": "Điều 7 về công bố thông tin giao dịch",
+        "publisher": "Cơ sở dữ liệu văn bản",
+        "accessed_at": "2026-12-24"
+      }
+    ],
+    "en": [
+      {
+        "url": "https://coinpaprika.com/coin/btc-bitcoin/",
+        "title": "Bitcoin historical prices",
+        "publisher": "CoinPaprika",
+        "accessed_at": "2026-12-24"
+      },
+      {
+        "url": "https://mof.gov.vn/tin-tuc-tai-chinh/tin-tuc-su-kien-8/bo-truong-ngo-van-tuan-lam-viec-voi-lanh-dao-tap-doan-sbi-holdings-va-fpt",
+        "title": "Finance Ministry meets SBI Holdings and FPT",
+        "publisher": "Vietnam Ministry of Finance",
+        "accessed_at": "2026-12-24"
+      },
+      {
+        "url": "https://coin68.com/sbi-holdings-muon-cung-fpt-xay-dung-san-giao-dich-crypto-tai-viet-nam/",
+        "title": "SBI Holdings proposes exchange cooperation in Vietnam",
+        "publisher": "Coin68",
+        "accessed_at": "2026-12-24"
+      },
+      {
+        "url": "https://znews.vn/dai-gia-nhat-ban-de-xuat-cung-fpt-lam-san-giao-dich-tai-san-ma-hoa-post1705190.html",
+        "title": "SBI Holdings and FPT discuss cooperation",
+        "publisher": "Znews",
+        "accessed_at": "2026-12-24"
+      },
+      {
+        "url": "https://vanban.chinhphu.vn/?docid=220182&pageid=27160",
+        "title": "Circular 165/2026/TT-BTC",
+        "publisher": "Vietnam Ministry of Finance",
+        "accessed_at": "2026-12-24"
+      },
+      {
+        "url": "https://vanban.org/van-ban/thong-tu-165-2026-tt-btc-che-do-bao-cao-cong-bo-thong-tin-thi-truong-tai-san-ma/dieu-7",
+        "title": "Article 7 on trading disclosures",
+        "publisher": "Legal documents database",
+        "accessed_at": "2026-12-24"
+      }
+    ],
+    "zh": [
+      {
+        "url": "https://coinpaprika.com/coin/btc-bitcoin/",
+        "title": "比特币历史价格",
+        "publisher": "CoinPaprika",
+        "accessed_at": "2026-12-24"
+      },
+      {
+        "url": "https://mof.gov.vn/tin-tuc-tai-chinh/tin-tuc-su-kien-8/bo-truong-ngo-van-tuan-lam-viec-voi-lanh-dao-tap-doan-sbi-holdings-va-fpt",
+        "title": "越南财政部会见SBI Holdings与FPT",
+        "publisher": "越南财政部",
+        "accessed_at": "2026-12-24"
+      },
+      {
+        "url": "https://coin68.com/sbi-holdings-muon-cung-fpt-xay-dung-san-giao-dich-crypto-tai-viet-nam/",
+        "title": "SBI Holdings提出越南交易平台合作",
+        "publisher": "Coin68",
+        "accessed_at": "2026-12-24"
+      },
+      {
+        "url": "https://znews.vn/dai-gia-nhat-ban-de-xuat-cung-fpt-lam-san-giao-dich-tai-san-ma-hoa-post1705190.html",
+        "title": "SBI Holdings与FPT提出合作",
+        "publisher": "Znews",
+        "accessed_at": "2026-12-24"
+      },
+      {
+        "url": "https://vanban.chinhphu.vn/?docid=220182&pageid=27160",
+        "title": "第165/2026/TT-BTC号通知",
+        "publisher": "越南财政部",
+        "accessed_at": "2026-12-24"
+      },
+      {
+        "url": "https://vanban.org/van-ban/thong-tu-165-2026-tt-btc-che-do-bao-cao-cong-bo-thong-tin-thi-truong-tai-san-ma/dieu-7",
+        "title": "第7条交易信息披露",
+        "publisher": "法律文件数据库",
+        "accessed_at": "2026-12-24"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Bitcoin chốt ngày 23/12 theo UTC ở mức nào?",
+      "options": [
+        "42.527,05 USD",
+        "44.996,03 USD",
+        "47.004,74 USD",
+        "49.257,65 USD"
+      ],
+      "correctIndex": 2,
+      "explanation": "CoinPaprika ghi nhận giá chốt 47.004,74 USD.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "What was Bitcoin’s December 23 UTC closing price?",
+      "options": [
+        "$42,527.05",
+        "$44,996.03",
+        "$47,004.74",
+        "$49,257.65"
+      ],
+      "correctIndex": 2,
+      "explanation": "CoinPaprika recorded a $47,004.74 close.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "比特币12月23日协调世界时收盘价是多少？",
+      "options": [
+        "42,527.05美元",
+        "44,996.03美元",
+        "47,004.74美元",
+        "49,257.65美元"
+      ],
+      "correctIndex": 2,
+      "explanation": "CoinPaprika记录的收盘价为47,004.74美元。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  },
+  "featured_image": {
+    "file": "tin-tai-san-so-ngay-2026-12-24-bitcoin.jpg",
+    "alt": {
+      "vi": "Đồng xu Bitcoin màu vàng trước mạng lưới kết nối toàn cầu",
+      "en": "A gold Bitcoin coin in front of a global network",
+      "zh": "全球互联网络前的一枚金色比特币硬币"
+    },
+    "caption": {
+      "vi": "Minh họa thị trường tài sản số toàn cầu.",
+      "en": "Illustration of the global digital asset market.",
+      "zh": "全球数字资产市场示意图。"
+    }
+  }
+}
+
