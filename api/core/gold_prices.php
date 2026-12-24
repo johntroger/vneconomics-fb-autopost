@@ -208,23 +208,29 @@ function vneFindGoldItem(array $brands, string $brandId, string $group): ?array 
     return null;
 }
 
-/** Lịch sử SJC (goldPriceId=1: miếng 1L; 49: nhẫn 1-5 chỉ), chia đoạn < 90 ngày. */
-function vneFetchSjcHistory(int $goldPriceId, int $days): array {
+/** Lịch sử SJC (goldPriceId=1: miếng 1L; 49: nhẫn 1-5 chỉ), chia đoạn < 90 ngày.
+ * SJC cắt bớt phần cuối khi đoạn có quá nhiều dòng (thường chỉ trả khoảng 45 ngày đầu), nên phải hỏi tiếp từ ngày cuối nhận được.
+ * $fetch chỉ dùng để kiểm thử.
+ */
+function vneFetchSjcHistory(int $goldPriceId, int $days, ?callable $fetch = null): array {
+    $fetch ??= static fn(array $post) => vneGoldJson(VNE_SJC_PRICE_URL, $post, 10);
+    $deadline = microtime(true) + 25;
     $points = [];
     $tz = new DateTimeZone('Asia/Ho_Chi_Minh');
     $end = new DateTimeImmutable('now', $tz);
     $start = $end->modify('-' . $days . ' days');
     $cursor = $start;
     $guard = 0;
-    while ($cursor < $end && $guard++ < 8) {
+    while ($cursor < $end && $guard++ < 24 && microtime(true) < $deadline) {
         $chunkEnd = $cursor->modify('+85 days');
         if ($chunkEnd > $end) $chunkEnd = $end;
-        $raw = vneGoldJson(VNE_SJC_PRICE_URL, [
+        $raw = $fetch([
             'method' => 'GetGoldPriceHistory',
             'goldPriceId' => (string)$goldPriceId,
             'fromDate' => $cursor->format('d/m/Y'),
             'toDate' => $chunkEnd->format('d/m/Y'),
-        ], 10);
+        ]);
+        $lastTs = 0;
         if (is_array($raw) && !empty($raw['success']) && is_array($raw['data'] ?? null)) {
             foreach ($raw['data'] as $row) {
                 if (!is_array($row)) continue;
@@ -234,9 +240,12 @@ function vneFetchSjcHistory(int $goldPriceId, int $days): array {
                 $sell = (int)round((float)($row['SellValue'] ?? 0));
                 if ($ts <= 0 || $sell <= 0) continue;
                 $points[$ts] = ['t' => $ts, 'buy' => $buy, 'sell' => $sell];
+                $lastTs = max($lastTs, $ts);
             }
         }
-        $cursor = $chunkEnd->modify('+1 day');
+        // Bị cắt: hỏi lại từ ngày của dòng cuối, vì ngày đó có thể mới nhận một phần. Đoạn trống (nghỉ lễ, lỗi): sang đoạn kế.
+        $cut = $lastTs > $cursor->getTimestamp() - 86400 && $lastTs < $chunkEnd->getTimestamp() - 3 * 86400;
+        $cursor = $cut ? max($cursor->modify('+1 day'), $cursor->setTimestamp($lastTs)) : $chunkEnd->modify('+1 day');
     }
     ksort($points);
     return array_values($points);
@@ -280,7 +289,7 @@ function vneFetchWorldGoldHistory(int $days, float $usdVnd): array {
 function vneGetGoldHistory(int $days, float $usdVnd): array {
     $days = in_array($days, [7, 30, 90, 365], true) ? $days : 30;
     $ttl = $days <= 7 ? 900 : ($days <= 90 ? 3600 : 21600);
-    $key = 'gold_history_v2_' . $days;
+    $key = 'gold_history_v3_' . $days;
     return vneCacheGetOrBuild($key, $ttl, static function () use ($days, $usdVnd) {
         $bar = vneFetchSjcHistory(1, $days);
         $ring = vneFetchSjcHistory(49, $days);
