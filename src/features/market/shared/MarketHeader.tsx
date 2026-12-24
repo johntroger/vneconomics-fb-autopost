@@ -1,10 +1,15 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowLeft, Sparkles } from 'lucide-react';
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { ArrowLeft, ClipboardList, Loader2, Sparkles } from 'lucide-react';
 import { getLanguage, tx } from '../../../core/i18n/i18nService.ts';
 import type { MarketType } from '../../../core/types/index.ts';
 import { MARKET_MENU_ITEMS, marketPage, marketText } from '../marketPages.ts';
 import { plainLatin } from './text.ts';
+
+// Chỉ tải khi người dùng bấm phân tích
+const MarketAnalysis = lazy(() => import('../analysis/MarketAnalysis.tsx').then((m) => ({ default: m.MarketAnalysis })));
+/** Mở thẳng khung phân tích từ liên kết, ví dụ /gia-vang/#phan-tich */
+const HASH = '#phan-tich';
 
 interface Props {
   type: MarketType;
@@ -18,6 +23,10 @@ export const MarketHeader: React.FC<Props> = ({ type, title, aiContext }) => {
   const lang = getLanguage();
   const page = marketPage(type);
   const [ai, setAi] = useState<{ loading: boolean; text: string; error: string }>({ loading: false, text: '', error: '' });
+  const { hash } = useLocation();
+  const [open, setOpen] = useState(hash === HASH);
+  const panelRef = useRef<HTMLDivElement>(null);
+  useEffect(() => setOpen(hash === HASH), [type, hash]);
   const navRef = useRef<HTMLElement>(null);
 
   // Hàng thẻ dài hơn màn hình: đưa thẻ đang mở vào tầm nhìn, không cuộn cả trang
@@ -68,15 +77,29 @@ export const MarketHeader: React.FC<Props> = ({ type, title, aiContext }) => {
             <h1 className="font-serif text-2xl sm:text-3xl font-bold text-ink-950 dark:text-paper-50">{title}</h1>
             <p className="text-sm text-ink-700 dark:text-ink-400 max-w-3xl">{marketText(page, 'desc', lang)}</p>
           </div>
-          <button
-            type="button"
-            onClick={() => void analyze()}
-            disabled={ai.loading}
-            className="shrink-0 px-4 py-2.5 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-all active:scale-[0.98]"
-          >
-            <Sparkles className="w-4 h-4" />
-            {ai.loading ? tx({ vi: 'Đang phân tích...', en: 'Analyzing...', zh: '分析中...' }) : tx({ vi: 'Phân tích bằng Trợ lý AI', en: 'Analyze with Personal AI', zh: '使用个人 AI 分析' })}
-          </button>
+          <div className="shrink-0 flex flex-col sm:flex-row md:flex-col gap-2">
+            <button
+              type="button"
+              aria-expanded={open}
+              onClick={() => {
+                setOpen(true);
+                requestAnimationFrame(() => panelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+              }}
+              className="px-4 py-2.5 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-all active:scale-[0.98]"
+            >
+              <ClipboardList className="w-4 h-4" />
+              {tx({ vi: 'Phân tích và tải báo cáo', en: 'Analyse and save a report', zh: '分析并下载报告' })}
+            </button>
+            <button
+              type="button"
+              onClick={() => void analyze()}
+              disabled={ai.loading}
+              className="px-4 py-2.5 rounded-xl border border-violet-300 dark:border-violet-800 text-violet-800 dark:text-violet-300 hover:bg-violet-50 dark:hover:bg-violet-950/40 text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-all active:scale-[0.98]"
+            >
+              <Sparkles className="w-4 h-4" />
+              {ai.loading ? tx({ vi: 'Đang phân tích...', en: 'Analyzing...', zh: '分析中...' }) : tx({ vi: 'Phân tích bằng Trợ lý AI', en: 'Analyze with Personal AI', zh: '使用个人 AI 分析' })}
+            </button>
+          </div>
         </div>
 
         <nav
@@ -103,6 +126,14 @@ export const MarketHeader: React.FC<Props> = ({ type, title, aiContext }) => {
             );
           })}
         </nav>
+      </div>
+
+      <div ref={panelRef} className="scroll-mt-24 empty:hidden">
+        {open && (
+          <Suspense fallback={<div className="p-6 flex justify-center"><Loader2 className="w-5 h-5 animate-spin text-[#146EBE]" /></div>}>
+            <MarketAnalysis key={type} type={type} pageTitle={title} />
+          </Suspense>
+        )}
       </div>
 
       {ai.error && (

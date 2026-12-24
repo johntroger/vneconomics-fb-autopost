@@ -74,7 +74,7 @@ export type Block =
   | { t: 'p'; text: string; muted?: boolean }
   | { t: 'list'; items: string[]; ordered?: boolean }
   | { t: 'callout'; tone: Tone; text: string }
-  | { t: 'table'; title: string; head: string[]; rows: Cell[][] }
+  | { t: 'table'; title: string; head: string[]; rows: Cell[][]; /** chỉ có trong tệp Excel, ví dụ dữ liệu gốc dài hàng trăm dòng */ only?: 'xlsx' }
   | { t: 'chart'; title: string; svg: string; width: number; height: number; legend?: { label: string; color: string }[] };
 
 export interface ReportDoc {
