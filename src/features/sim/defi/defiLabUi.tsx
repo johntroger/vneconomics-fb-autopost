@@ -49,11 +49,13 @@ export const Slider: React.FC<{
   onChange: (v: number) => void;
   display?: string;
   hint?: string;
-}> = ({ label, value, min, max, step = 1, onChange, display, hint }) => (
-  <label className="block rounded-lg bg-paper-100 dark:bg-ink-900 border border-paper-200 dark:border-ink-800 px-3 py-2 space-y-1">
+  /** Đổi thanh này sẽ xóa ván chơi hoặc kết quả đang có: bộ phân tích báo cáo không tự kéo. */
+  resets?: boolean;
+}> = ({ label, value, min, max, step = 1, onChange, display, hint, resets }) => (
+  <label data-rp-nosweep={resets ? '' : undefined} className="block rounded-lg bg-paper-100 dark:bg-ink-900 border border-paper-200 dark:border-ink-800 px-3 py-2 space-y-1">
     <span className="flex justify-between gap-2 text-xs font-semibold">
       <span className="text-ink-600 dark:text-ink-300">{label}</span>
-      <span className="tabular-nums text-ink-900 dark:text-paper-50">{display ?? fmtNum(value)}</span>
+      <span data-rp-val className="tabular-nums text-ink-900 dark:text-paper-50">{display ?? fmtNum(value)}</span>
     </span>
     <input type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} className="w-full accent-[#146EBE]" aria-label={label} />
     {hint && <span className="block text-[10px] text-ink-500">{hint}</span>}

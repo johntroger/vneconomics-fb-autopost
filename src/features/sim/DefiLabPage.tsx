@@ -30,6 +30,7 @@ import { useTranslation } from '../../core/i18n/index.ts';
 import { tx } from '../../core/i18n/i18nService.ts';
 import { useSEO } from '../../core/seo/useSEO.ts';
 import { callUserAI } from '../ai/userAIService.ts';
+import { LabReport, type LabAdvice } from './report/LabReport.tsx';
 import { getPointsState, POINTS_UPDATED_EVENT, recordLearningActivity } from '../game/vneGameService.ts';
 import { DEFI_DISCLAIMER, DEFI_FAQ, DEFI_MODULES, moduleBySlug, moduleIndex, type DefiModuleId, type DefiModuleMeta } from './defi/defiLabContent.ts';
 import { fmtNum, fmtPct, fmtUsd, fmtUsdCompact, LiveBadge } from './defi/defiLabUi.tsx';
@@ -153,7 +154,7 @@ const LiveStrip: React.FC<{ live: DefiLive }> = ({ live }) => {
   );
 };
 
-const AiAdvisor: React.FC<{ summary: string; moduleTitle: string }> = ({ summary, moduleTitle }) => {
+const AiAdvisor: React.FC<{ summary: string; moduleTitle: string; onAdvice: (a: LabAdvice) => void }> = ({ summary, moduleTitle, onAdvice }) => {
   const [advice, setAdvice] = useState('');
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
@@ -175,7 +176,9 @@ ${summary || '(no data yet)'}
 2) Name the single biggest risk in this setup.
 3) Give 3 concrete, practical actions to reduce that risk.
 Do not give investment advice about specific tokens.`;
-      setAdvice(await callUserAI({ prompt }));
+      const text = await callUserAI({ prompt });
+      setAdvice(text);
+      onAdvice({ text, summary });
     } catch (e) {
       setErr(e instanceof Error ? e.message : tx({ vi: 'Hãy kết nối khóa AI cá nhân tại Trợ lý AI để dùng Cố vấn rủi ro.', en: 'Connect your personal AI key in the AI Lab to use the Risk Advisor.', zh: '请在 AI 实验室连接个人 AI 密钥以使用风险顾问。' }));
     } finally {
@@ -416,11 +419,13 @@ const ModuleView: React.FC<{ m: DefiModuleMeta; done: Set<DefiModuleId>; mark: (
   const next = DEFI_MODULES[idx + 1];
   const Body = MODULE_COMPONENTS[m.id];
   const [summary, setSummary] = useState('');
+  const [advice, setAdvice] = useState<LabAdvice | null>(null);
   const onPass = useCallback(() => mark(m.id), [mark, m.id]);
 
   useEffect(() => {
     window.scrollTo({ top: 0 });
     setSummary('');
+    setAdvice(null);
   }, [m.id]);
 
   return (
@@ -466,9 +471,10 @@ const ModuleView: React.FC<{ m: DefiModuleMeta; done: Set<DefiModuleId>; mark: (
 
       <LiveStrip live={live} />
 
-      <Body live={live} done={done.has(m.id)} onPass={onPass} onSummary={setSummary} />
-
-      <AiAdvisor summary={summary} moduleTitle={tx(m.title)} />
+      <LabReport path={`${BASE}${m.slug}`.replace('/mo-phong/', '')} labName={tx({ vi: 'Phòng Thí nghiệm DeFi', en: 'DeFi Lab', zh: 'DeFi 实验室' })} lessonTitle={tx(m.title)} passed={done.has(m.id)} summary={summary} advice={advice}>
+        <Body live={live} done={done.has(m.id)} onPass={onPass} onSummary={setSummary} />
+      </LabReport>
+      <AiAdvisor summary={summary} moduleTitle={tx(m.title)} onAdvice={setAdvice} />
 
       <div className="flex flex-wrap items-center gap-2 pt-1">
         {prev ? (

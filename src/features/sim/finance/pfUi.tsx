@@ -172,7 +172,7 @@ export const MoneyInput: React.FC<{ label: string; value: number; min: number; m
 };
 
 export const Stat: React.FC<{ label: string; value: React.ReactNode; hint?: React.ReactNode; tone?: 'default' | 'good' | 'bad' }> = ({ label, value, hint, tone = 'default' }) => (
-  <div className="rounded-lg border border-paper-200 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 px-3 py-2 min-w-0">
+  <div data-rp="stat" data-tone={tone} className="rounded-lg border border-paper-200 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 px-3 py-2 min-w-0">
     <div className="text-[11px] leading-snug text-ink-600 dark:text-ink-400 font-semibold">{label}</div>
     <div className={`text-base sm:text-lg font-bold tabular-nums leading-tight mt-0.5 ${tone === 'good' ? 'text-emerald-700 dark:text-emerald-400' : tone === 'bad' ? 'text-red-700 dark:text-red-400' : ''}`}>{value}</div>
     {hint && <div className="text-[11px] leading-snug text-ink-500 mt-0.5">{hint}</div>}
@@ -181,6 +181,8 @@ export const Stat: React.FC<{ label: string; value: React.ReactNode; hint?: Reac
 
 export const Note: React.FC<{ tone?: 'info' | 'warn' | 'good'; children: React.ReactNode }> = ({ tone = 'info', children }) => (
   <p
+    data-rp="note"
+    data-tone={tone}
     className={`text-sm leading-relaxed rounded-lg px-3 py-2 ${
       tone === 'warn'
         ? 'bg-red-50 dark:bg-red-950/30 text-red-900 dark:text-red-200'

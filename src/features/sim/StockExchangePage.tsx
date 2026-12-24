@@ -53,6 +53,7 @@ import { useStockSimFeed } from './stock/useStockSimFeed.ts';
 import { StockSimOrderBook } from './stock/StockSimOrderBook.tsx';
 import { StockSimOrderForm, type StockOrderSubmit } from './stock/StockSimOrderForm.tsx';
 import { StockSimPortfolio } from './stock/StockSimPortfolio.tsx';
+import { TradeReport } from './report/TradeReport.tsx';
 import { StockSimLearn } from './stock/StockSimLearn.tsx';
 import { COMPANY_NAMES, DEFAULT_WATCHLIST, FAQ, companyName } from './stock/stockSimContent.ts';
 
@@ -621,6 +622,7 @@ export const StockExchangePage: React.FC = () => {
           syncAll();
         }}
       />
+      <TradeReport kind="stock" history={sales} positions={positions} marks={marks} />
 
       <StockSimLearn lang={lang} nowHm={now.hm} tradingDay={isTradingDay(now.date)} />
 

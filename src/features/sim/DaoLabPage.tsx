@@ -32,6 +32,7 @@ import { useTranslation } from '../../core/i18n/index.ts';
 import { tx } from '../../core/i18n/i18nService.ts';
 import { useSEO } from '../../core/seo/useSEO.ts';
 import { callUserAI } from '../ai/userAIService.ts';
+import { LabReport, type LabAdvice } from './report/LabReport.tsx';
 import { getPointsState, POINTS_UPDATED_EVENT, recordLearningActivity } from '../game/vneGameService.ts';
 import { CARDANO_GOV_MILESTONES, DAO_BASE as BASE, DAO_DISCLAIMER, DAO_FAQ, DAO_MODULES, moduleBySlug, moduleIndex, type DaoModuleId, type DaoModuleMeta } from './dao/daoContent.ts';
 import { epochAt, epochStartDate } from './dao/daoModels.ts';
@@ -166,7 +167,7 @@ const GovStrip: React.FC<{ live: GovernanceLive | null }> = ({ live }) => {
   );
 };
 
-const AiAdvisor: React.FC<{ summary: string; moduleTitle: string }> = ({ summary, moduleTitle }) => {
+const AiAdvisor: React.FC<{ summary: string; moduleTitle: string; onAdvice: (a: LabAdvice) => void }> = ({ summary, moduleTitle, onAdvice }) => {
   const [advice, setAdvice] = useState('');
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
@@ -188,7 +189,9 @@ ${summary || '(no data yet)'}
 2) Name the single biggest governance risk or design flaw in this setup.
 3) Give 3 concrete improvements (rules, thresholds, participation, safeguards).
 Stay neutral: do not recommend any specific DRep, project or token.`;
-      setAdvice(await callUserAI({ prompt }));
+      const text = await callUserAI({ prompt });
+      setAdvice(text);
+      onAdvice({ text, summary });
     } catch (e) {
       setErr(e instanceof Error ? e.message : tx({ vi: 'Hãy kết nối khóa AI cá nhân tại Trợ lý AI để dùng Cố vấn.', en: 'Connect your personal AI key in the AI Lab to use the advisor.', zh: '请在 AI 实验室连接个人 AI 密钥以使用顾问。' }));
     } finally {
@@ -441,11 +444,13 @@ const ModuleView: React.FC<{ m: DaoModuleMeta; done: Set<DaoModuleId>; mark: (id
   const next = DAO_MODULES[idx + 1];
   const Body = MODULE_COMPONENTS[m.id];
   const [summary, setSummary] = useState('');
+  const [advice, setAdvice] = useState<LabAdvice | null>(null);
   const onPass = useCallback(() => mark(m.id), [mark, m.id]);
 
   useEffect(() => {
     window.scrollTo({ top: 0 });
     setSummary('');
+    setAdvice(null);
   }, [m.id]);
 
   return (
@@ -491,9 +496,10 @@ const ModuleView: React.FC<{ m: DaoModuleMeta; done: Set<DaoModuleId>; mark: (id
 
       <GovStrip live={live} />
 
-      <Body live={live} done={done.has(m.id)} onPass={onPass} onSummary={setSummary} />
-
-      <AiAdvisor summary={summary} moduleTitle={tx(m.title)} />
+      <LabReport path={`${BASE}${m.slug}`.replace('/mo-phong/', '')} labName={tx({ vi: 'Phòng Thí nghiệm DAO & DRep', en: 'DAO & DRep Lab', zh: 'DAO 与 DRep 实验室' })} lessonTitle={tx(m.title)} passed={done.has(m.id)} summary={summary} advice={advice}>
+        <Body live={live} done={done.has(m.id)} onPass={onPass} onSummary={setSummary} />
+      </LabReport>
+      <AiAdvisor summary={summary} moduleTitle={tx(m.title)} onAdvice={setAdvice} />
 
       <div className="flex flex-wrap items-center gap-2 pt-1">
         {prev ? (

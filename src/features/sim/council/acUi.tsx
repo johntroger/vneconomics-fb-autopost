@@ -55,6 +55,6 @@ const TONES: Record<Tone, string> = {
   bad: 'border-red-300 dark:border-red-800 bg-red-50 dark:bg-red-950/30 text-red-900 dark:text-red-200',
   info: 'border-sky-300 dark:border-sky-800 bg-sky-50 dark:bg-sky-950/30 text-sky-900 dark:text-sky-200',
 };
-export const Note: React.FC<{ tone: Tone; children: React.ReactNode }> = ({ tone, children }) => <div className={`rounded-lg border px-3 py-2.5 text-sm leading-relaxed ${TONES[tone]}`}>{children}</div>;
+export const Note: React.FC<{ tone: Tone; children: React.ReactNode }> = ({ tone, children }) => <div data-rp="note" data-tone={tone} className={`rounded-lg border px-3 py-2.5 text-sm leading-relaxed ${TONES[tone]}`}>{children}</div>;
 
 export const Pill: React.FC<{ tone: Tone; children: React.ReactNode }> = ({ tone, children }) => <span className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-bold whitespace-nowrap ${TONES[tone]}`}>{children}</span>;

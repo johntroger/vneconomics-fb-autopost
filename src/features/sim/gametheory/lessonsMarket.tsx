@@ -136,7 +136,7 @@ export const PriceWarLesson: React.FC<LessonProps> = ({ done, onPass, onSummary 
 
       <SectionCard title={t3('Vì sao giá cứ tụt xuống?', 'Why do prices keep sliding?', '为什么价格不断下滑？')} icon={<Scale className="w-5 h-5 text-[#BE123C]" />}>
         <div className="max-w-md">
-          <Slider label={t3('Hai quán giống nhau đến đâu', 'How alike the shops are', '两店相似程度')} value={d} min={0} max={3.5} step={0.5} onChange={(v) => { setD(v); restart(); }} display={`${fmtNum((d / m.b) * 100, 0)}%`} hint={t3('phần khách mất đi khi tăng giá sẽ chạy sang quán kia; đổi mức này sẽ chơi lại từ tuần 1', 'share of customers lost to a price rise who go next door; changing it restarts the game', '涨价流失的顾客中转向对面的比例；更改将重新开始')} />
+          <Slider label={t3('Hai quán giống nhau đến đâu', 'How alike the shops are', '两店相似程度')} value={d} min={0} max={3.5} step={0.5} onChange={(v) => { setD(v); restart(); }} resets display={`${fmtNum((d / m.b) * 100, 0)}%`} hint={t3('phần khách mất đi khi tăng giá sẽ chạy sang quán kia; đổi mức này sẽ chơi lại từ tuần 1', 'share of customers lost to a price rise who go next door; changing it restarts the game', '涨价流失的顾客中转向对面的比例；更改将重新开始')} />
         </div>
         <div className="grid lg:grid-cols-2 gap-4">
           <LineChart
@@ -418,8 +418,8 @@ const Haggle: React.FC = () => {
     <SectionCard title={t3('Mặc cả khi chiếc bánh nhỏ dần', 'Haggling while the pie shrinks', '蛋糕缩小时的讨价还价')} icon={<Scale className="w-5 h-5 text-[#BE123C]" />} right={<ModeSeg value={mode} onChange={(x) => { setMode(x); reset(); }} />}>
       <p className="text-sm">{t3('Hai bên thay nhau đề nghị. Mỗi lần từ chối, số tiền co lại, như hàng để lâu mất giá hay kiện tụng tốn phí. Hết vòng cuối mà chưa xong thì cả hai không được gì.', 'The sides take turns to propose. Each refusal shrinks the money, like goods losing value or legal fees piling up. No deal after the last round means nothing for either.', '双方轮流出价。每次拒绝都会使金额缩水，就像货物贬值或诉讼费累积。最后一轮仍未达成则双方都一无所获。')}</p>
       <div className="grid sm:grid-cols-2 gap-2 max-w-2xl">
-        <Slider label={t3('Số vòng tối đa', 'Maximum rounds', '最多轮数')} value={rounds} min={1} max={8} onChange={(v) => { setRounds(v); reset(); }} display={String(rounds)} />
-        <Slider label={t3('Còn lại sau mỗi lần từ chối', 'Left after each refusal', '每次拒绝后剩余')} value={delta} min={30} max={95} step={5} onChange={(v) => { setDelta(v); reset(); }} display={`${delta}%`} />
+        <Slider label={t3('Số vòng tối đa', 'Maximum rounds', '最多轮数')} value={rounds} min={1} max={8} onChange={(v) => { setRounds(v); reset(); }} resets display={String(rounds)} />
+        <Slider label={t3('Còn lại sau mỗi lần từ chối', 'Left after each refusal', '每次拒绝后剩余')} value={delta} min={30} max={95} step={5} onChange={(v) => { setDelta(v); reset(); }} resets display={`${delta}%`} />
       </div>
       <div className="grid lg:grid-cols-2 gap-4 items-start">
         <div className="space-y-3">

@@ -35,6 +35,7 @@ import { useTranslation } from '../../core/i18n/index.ts';
 import { tx } from '../../core/i18n/i18nService.ts';
 import { useSEO } from '../../core/seo/useSEO.ts';
 import { callUserAI } from '../ai/userAIService.ts';
+import { LabReport, type LabAdvice } from './report/LabReport.tsx';
 import { getPointsState, placePaperTrade, POINTS_UPDATED_EVENT, recordLearningActivity } from '../game/vneGameService.ts';
 import { loadPaperPrices } from '../game/paperPrices.ts';
 import { fetchMarketBundle, getCachedMarketBundle, subscribeBinanceRealtime, type MarketBundle } from '../market/marketFeedService.ts';
@@ -241,7 +242,7 @@ const LiveStrip: React.FC<{ bundle: MarketBundle; wsLive: boolean; hist: MacroHi
   );
 };
 
-const AiAdvisor: React.FC<{ summary: string; moduleTitle: string }> = ({ summary, moduleTitle }) => {
+const AiAdvisor: React.FC<{ summary: string; moduleTitle: string; onAdvice: (a: LabAdvice) => void }> = ({ summary, moduleTitle, onAdvice }) => {
   const [advice, setAdvice] = useState('');
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
@@ -263,7 +264,9 @@ ${summary || '(no data yet)'}
 2) Name the single biggest risk or modelling caveat here.
 3) Give 3 concrete rebalancing or risk-management ideas, with reasons.
 Do not recommend specific stocks or coins; remind them past returns do not guarantee the future.`;
-      setAdvice(await callUserAI({ prompt }));
+      const text = await callUserAI({ prompt });
+      setAdvice(text);
+      onAdvice({ text, summary });
     } catch (e) {
       setErr(e instanceof Error ? e.message : tx({ vi: 'Hãy kết nối khóa AI cá nhân tại Trợ lý AI để dùng Cố vấn.', en: 'Connect your personal AI key in the AI Lab to use the Advisor.', zh: '请在 AI 实验室连接个人 AI 密钥以使用顾问。' }));
     } finally {
@@ -437,6 +440,7 @@ export const MacroLabPage: React.FC = () => {
   const [saved, setSaved] = useState<SavedPortfolio>(() => readPortfolio());
   const [notice, setNotice] = useState<{ ok: boolean; msg: string } | null>(null);
   const [summary, setSummary] = useState('');
+  const [advice, setAdvice] = useState<LabAdvice | null>(null);
 
   useEffect(() => {
     try {
@@ -465,6 +469,7 @@ export const MacroLabPage: React.FC = () => {
   useEffect(() => {
     window.scrollTo({ top: 0 });
     setSummary('');
+    setAdvice(null);
   }, [mod?.id]);
 
   const seoTitle = mod
@@ -597,10 +602,12 @@ export const MacroLabPage: React.FC = () => {
           </nav>
         </div>
         <LiveStrip bundle={bundle} wsLive={wsLive} hist={hist} />
-        {portfolioPanel(false)}
-        {mod.id !== 'stress' && windowBar}
-        <Body {...ctx} done={done.has(mod.id)} onPass={() => mark(mod.id)} onSummary={setSummary} />
-        <AiAdvisor summary={summary} moduleTitle={tx(mod.title)} />
+        <LabReport path={`${BASE}${mod.slug}`.replace('/mo-phong/', '')} labName={tx({ vi: 'Phòng Định lượng & Danh mục Vĩ mô', en: 'Quantitative Macro Portfolio Lab', zh: '量化宏观投资组合实验室' })} lessonTitle={tx(mod.title)} passed={done.has(mod.id)} summary={summary} advice={advice}>
+          {portfolioPanel(false)}
+          {mod.id !== 'stress' && windowBar}
+          <Body {...ctx} done={done.has(mod.id)} onPass={() => mark(mod.id)} onSummary={setSummary} />
+        </LabReport>
+        <AiAdvisor summary={summary} moduleTitle={tx(mod.title)} onAdvice={setAdvice} />
         <div className="flex flex-wrap items-center gap-2 pt-1">
           {prev ? (
             <button type="button" onClick={() => navigate(`${BASE}${prev.slug}/`)} className="inline-flex items-center gap-1.5 rounded-xl border border-paper-300 dark:border-ink-700 hover:border-[#146EBE] px-4 py-2.5 text-sm font-semibold">

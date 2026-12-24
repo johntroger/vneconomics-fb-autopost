@@ -27,7 +27,7 @@ export const HBars: React.FC<{ rows: { label: string; value: number; color?: str
   const max = Math.max(1e-12, ...rows.map((r) => Math.abs(r.value)));
   const hasNeg = rows.some((r) => r.value < 0);
   return (
-    <div className="space-y-1.5" role="img" aria-label={ariaLabel}>
+    <div data-rp="bars" className="space-y-1.5" role="img" aria-label={ariaLabel}>
       {rows.map((r, i) => {
         const w = (Math.abs(r.value) / max) * (hasNeg ? 50 : 100);
         const color = r.color ?? (r.value >= 0 ? '#146EBE' : '#DC2626');

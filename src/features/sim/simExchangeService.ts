@@ -211,6 +211,8 @@ export interface SimTradeSettlement {
   feeVne: number;
   reason: 'manual' | 'take_profit' | 'stop_loss' | 'liquidated';
   settledAt: string;
+  /** Giờ mở lệnh, có từ 24/12/2026; dùng tính thời gian giữ lệnh trong báo cáo. */
+  openedAt?: string;
   /** Stock sales: shares sold and the 0.1% sell tax */
   qty?: number;
   taxVne?: number;
@@ -614,6 +616,7 @@ export function closeExchangePosition(params: {
     feeVne,
     reason: params.reason || 'manual',
     settledAt: new Date().toISOString(),
+    openedAt: target.openedAt,
   };
   const hist = readJson<SimTradeSettlement[]>(KEY_TRADE_HISTORY, []);
   writeJson(KEY_TRADE_HISTORY, [settlement, ...hist].slice(0, 60));

@@ -21,6 +21,7 @@ import {
 } from './simExchangeService.ts';
 import { computeAccountSummary, formatVne } from './crypto/cryptoTerminalModel.ts';
 import { CryptoPortfolio } from './crypto/CryptoPortfolio.tsx';
+import { TradeReport } from './report/TradeReport.tsx';
 import {
   FX_PAIRS,
   currencyVnd,
@@ -490,7 +491,7 @@ export const ForexExchangePage: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
-        <div className="xl:col-span-8 order-2 xl:order-1">
+        <div className="xl:col-span-8 order-2 xl:order-1 space-y-4">
           <CryptoPortfolio
             lang={lang}
             positions={positions}
@@ -513,6 +514,7 @@ export const ForexExchangePage: React.FC = () => {
             formatPrice={formatPortfolioPrice}
             priceUnit=""
           />
+          <TradeReport kind="forex" history={history} positions={positions} marks={priceMap} />
         </div>
         <div className="xl:col-span-4 order-1 xl:order-2">
           <ForexPairCard lang={lang} x={x} q={q} vnd={vnd} banks={feed.banks} now={now} />

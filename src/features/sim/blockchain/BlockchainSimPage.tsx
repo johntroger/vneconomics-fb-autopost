@@ -35,6 +35,7 @@ import { recordLearningActivity } from '../../game/vneGameService.ts';
 import { DEFAULT_DIFFICULTY, MAX_DIFFICULTY, MIN_DIFFICULTY } from './blockchainSimService.ts';
 import { BLOCKCHAIN_FAQ, BLOCKCHAIN_LESSONS, LESSON_GROUPS, lessonBySlug, lessonIndex, type LessonId, type LessonMeta } from './blockchainContent.ts';
 import { useMiner } from './blockchainUi.tsx';
+import { LabReport } from '../report/LabReport.tsx';
 import { BitcoinLivePanel } from './BitcoinLivePanel.tsx';
 import { BlockLesson, ChainLesson, DistributedLesson, HashLesson, type LessonProps } from './lessonsFoundation.tsx';
 import { CoinbaseLesson, KeysLesson, MerkleLesson, TokensLesson } from './lessonsCrypto.tsx';
@@ -342,9 +343,11 @@ const LessonView: React.FC<{ lesson: LessonMeta; done: Set<LessonId>; mark: (id:
         </div>
       )}
 
-      <div key={`${lesson.id}-${resetKey}`}>
-        <Body difficulty={difficulty} miner={miner} live={live.data} done={done.has(lesson.id)} onPass={onPass} />
-      </div>
+      <LabReport path={`blockchain/${lesson.slug}`} labName={tx({ vi: 'Mô phỏng Blockchain', en: 'Blockchain Simulator', zh: '区块链模拟器' })} lessonTitle={tx(lesson.title)} passed={done.has(lesson.id)} ownAi>
+        <div key={`${lesson.id}-${resetKey}`}>
+          <Body difficulty={difficulty} miner={miner} live={live.data} done={done.has(lesson.id)} onPass={onPass} />
+        </div>
+      </LabReport>
 
       <div className="flex flex-wrap items-center gap-2 pt-2">
         {prev ? (

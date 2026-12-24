@@ -266,11 +266,11 @@ export const ConsensusLesson: React.FC<LessonProps> = ({ done, onPass }) => {
         <Panel title={tx({ vi: 'Cuộc đua đào', en: 'The mining race', zh: '挖矿竞赛' })}>
           <label className="block text-xs font-semibold">
             {tx({ vi: 'Sức đào của kẻ gian', en: 'Attacker share of hash power', zh: '攻击者算力占比' })}: <span className="tabular-nums">{qPct}%</span>
-            <input type="range" min={1} max={60} value={qPct} onChange={(e) => { setQPct(Number(e.target.value)); reset(); setMc(null); }} className="w-full mt-1 accent-red-600" />
+            <input type="range" data-rp-nosweep min={1} max={60} value={qPct} onChange={(e) => { setQPct(Number(e.target.value)); reset(); setMc(null); }} className="w-full mt-1 accent-red-600" />
           </label>
           <label className="block text-xs font-semibold">
             {tx({ vi: 'Người bán chờ số xác nhận (z)', en: 'Confirmations the merchant waits for (z)', zh: '商家等待的确认数（z）' })}: <span className="tabular-nums">{z}</span>
-            <input type="range" min={0} max={10} value={z} onChange={(e) => { setZ(Number(e.target.value)); reset(); setMc(null); }} className="w-full mt-1 accent-[#146EBE]" />
+            <input type="range" data-rp-nosweep min={0} max={10} value={z} onChange={(e) => { setZ(Number(e.target.value)); reset(); setMc(null); }} className="w-full mt-1 accent-[#146EBE]" />
           </label>
           <div className="space-y-2 rounded-lg bg-paper-50 dark:bg-ink-900 p-3">
             <ChainRow label={tx({ vi: 'Chuỗi trung thực', en: 'Honest chain', zh: '诚实链' })} count={race.honest} color="#059669" />

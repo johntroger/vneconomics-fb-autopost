@@ -12,6 +12,7 @@ import { useTranslation } from '../../core/i18n/index.ts';
 import { tx } from '../../core/i18n/i18nService.ts';
 import { useSEO } from '../../core/seo/useSEO.ts';
 import { callUserAI } from '../ai/userAIService.ts';
+import { LabReport, type LabAdvice } from './report/LabReport.tsx';
 import { getPointsState, POINTS_UPDATED_EVENT, recordLearningActivity } from '../game/vneGameService.ts';
 import { SE_DISCLAIMER, SE_FAQ, SE_MODULES, SE_NAME, SE_SEO_DESC, SE_SEO_TITLE, moduleBySlug, moduleIndex, type SeModuleId, type SeModuleMeta } from './seo/seContent.ts';
 import { AIO_DROP, CITED_FROM, PEW, SE_SOURCES, SE_UPDATED } from './seo/seData.ts';
@@ -87,7 +88,7 @@ const ProgressBar: React.FC<{ done: number; total: number }> = ({ done, total })
   </div>
 );
 
-const AiAdvisor: React.FC<{ summary: string; moduleTitle: string }> = ({ summary, moduleTitle }) => {
+const AiAdvisor: React.FC<{ summary: string; moduleTitle: string; onAdvice: (a: LabAdvice) => void }> = ({ summary, moduleTitle, onAdvice }) => {
   const [advice, setAdvice] = useState('');
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
@@ -109,7 +110,9 @@ ${summary || '(no data yet)'}
 2) Name the single biggest methodological pitfall or caveat in this set-up.
 3) Suggest 3 concrete next experiments or actions for a Vietnamese website, with reasons.
 Be precise and do not invent numbers or claim to know Google's private ranking weights.`;
-      setAdvice(await callUserAI({ prompt }));
+      const text = await callUserAI({ prompt });
+      setAdvice(text);
+      onAdvice({ text, summary });
     } catch (e) {
       setErr(e instanceof Error ? e.message : tx({ vi: 'Hãy kết nối khóa AI cá nhân tại Trợ lý AI để dùng Cố vấn.', en: 'Connect your personal AI key in the AI Lab to use the Advisor.', zh: '请在 AI 实验室连接个人 AI 密钥以使用顾问。' }));
     } finally {
@@ -244,10 +247,12 @@ export const SeoLabPage: React.FC = () => {
   const { done, mark, reset } = useProgress();
   const points = useVnePoints();
   const [summary, setSummary] = useState('');
+  const [advice, setAdvice] = useState<LabAdvice | null>(null);
 
   useEffect(() => {
     window.scrollTo({ top: 0 });
     setSummary('');
+    setAdvice(null);
   }, [mod?.id]);
 
   const labName = tx(SE_NAME);
@@ -344,8 +349,10 @@ export const SeoLabPage: React.FC = () => {
             })}
           </nav>
         </div>
-        <Body done={done.has(mod.id)} onPass={() => mark(mod.id)} onSummary={setSummary} />
-        <AiAdvisor summary={summary} moduleTitle={tx(mod.title)} />
+        <LabReport path={`${BASE}${mod.slug}`.replace('/mo-phong/', '')} labName={labName} lessonTitle={tx(mod.title)} passed={done.has(mod.id)} summary={summary} advice={advice}>
+          <Body done={done.has(mod.id)} onPass={() => mark(mod.id)} onSummary={setSummary} />
+        </LabReport>
+        <AiAdvisor summary={summary} moduleTitle={tx(mod.title)} onAdvice={setAdvice} />
         <div className="flex flex-wrap items-center gap-2 pt-1">
           {prev ? (
             <button type="button" onClick={() => navigate(`${BASE}${prev.slug}/`)} className="inline-flex items-center gap-1.5 rounded-xl border border-paper-300 dark:border-ink-700 hover:border-[#4338ca] px-4 py-2.5 text-sm font-semibold max-w-full">

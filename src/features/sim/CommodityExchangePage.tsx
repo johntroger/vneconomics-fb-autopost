@@ -23,6 +23,7 @@ import {
 import { computeAccountSummary, formatQty, formatVne, type TerminalBook } from './crypto/cryptoTerminalModel.ts';
 import { CryptoOrderForm, type OrderSubmit } from './crypto/CryptoOrderForm.tsx';
 import { CryptoPortfolio } from './crypto/CryptoPortfolio.tsx';
+import { TradeReport } from './report/TradeReport.tsx';
 import {
   COMMODITY_CONTRACTS,
   contractCode,
@@ -537,7 +538,7 @@ export const CommodityExchangePage: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
-        <div className="xl:col-span-8 order-2 xl:order-1">
+        <div className="xl:col-span-8 order-2 xl:order-1 space-y-4">
           <CryptoPortfolio
             lang={lang}
             positions={positions}
@@ -558,6 +559,7 @@ export const CommodityExchangePage: React.FC = () => {
             }}
             csvName="vneconomics-san-hang-hoa"
           />
+          <TradeReport kind="commodity" history={history} positions={positions} marks={priceMap} />
         </div>
         <div className="xl:col-span-4 order-1 xl:order-2">
           {status && <CommodityContractCard lang={lang} c={c} q={q} usdVnd={usdVnd} status={status} now={new Date(minuteKey * 60000)} />}

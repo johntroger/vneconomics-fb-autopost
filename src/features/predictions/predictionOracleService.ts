@@ -1,5 +1,5 @@
 import { getLanguage } from '../../core/i18n/i18nService.ts';
-import { getUserAIConfig } from '../ai/userAIService.ts';
+import { DEFAULT_MODELS, getUserAIConfig, openAiLimits } from '../ai/userAIService.ts';
 import type {
   AiMarketModerationEval,
   AiOracleResolutionEval,
@@ -311,7 +311,7 @@ async function callStructuredAIJson<T>(params: {
   if (!apiKey) return null;
 
   if (cfg.provider === 'gemini') {
-    const models = [cfg.model, 'gemini-2.5-flash', 'gemini-2.0-flash'].filter(
+    const models = [cfg.model, DEFAULT_MODELS.gemini, 'gemini-2.5-flash'].filter(
       (m, i, arr) => Boolean(m) && arr.indexOf(m) === i,
     );
     for (const model of models) {
@@ -363,7 +363,7 @@ async function callStructuredAIJson<T>(params: {
           { role: 'system', content: params.systemPrompt },
           { role: 'user', content: params.userPrompt },
         ],
-        temperature: 0.15,
+        ...(cfg.provider === 'openai' ? openAiLimits(cfg.model, 2000) : { temperature: 0.15 }),
         response_format: { type: 'json_object' },
       }),
     });

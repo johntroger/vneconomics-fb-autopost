@@ -266,7 +266,7 @@ export const Cip1694Module: React.FC<ModuleProps> = ({ live, done, onPass, onSum
           </Panel>
         </div>
 
-        <div className={`rounded-xl border-2 p-4 space-y-2.5 ${res.ratified ? 'border-emerald-400 bg-emerald-50/70 dark:bg-emerald-950/25' : 'border-amber-300 bg-amber-50/60 dark:bg-amber-950/20'}`}>
+        <div data-rp="note" data-tone={res.ratified ? 'good' : 'warn'} className={`rounded-xl border-2 p-4 space-y-2.5 ${res.ratified ? 'border-emerald-400 bg-emerald-50/70 dark:bg-emerald-950/25' : 'border-amber-300 bg-amber-50/60 dark:bg-amber-950/20'}`}>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className={`font-bold text-sm ${res.ratified ? 'text-emerald-800 dark:text-emerald-300' : 'text-amber-800 dark:text-amber-300'}`}>
               {res.ratified ? tx({ vi: 'ĐƯỢC PHÊ CHUẨN ở ranh giới epoch tới', en: 'RATIFIED at the next epoch boundary', zh: '将在下一纪元边界获批准' }) : tx({ vi: 'CHƯA ĐƯỢC PHÊ CHUẨN', en: 'NOT RATIFIED', zh: '未获批准' })}
