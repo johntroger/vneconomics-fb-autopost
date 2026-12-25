@@ -1,0 +1,342 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "kinh-te-viet-nam-ngay-2026-12-25",
+  "pillar_slug": "tin-kinh-te-viet-nam",
+  "published_at": "2026-12-25T07:45:00+07:00",
+  "reading_minutes": 4,
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-25",
+    "period_range": {
+      "from": "2026-12-25",
+      "to": "2026-12-25"
+    },
+    "focus_tags": [
+      "tien-te-ngan-hang",
+      "lam-phat-gia-ca",
+      "chung-khoan-bds",
+      "vi-mo-gdp"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "VN-Index chốt 24/12",
+          "en": "VN-Index, 24 Dec close",
+          "zh": "VN指数12月24日收盘"
+        },
+        "value": "1,571.11",
+        "change": {
+          "vi": "-2,15% (-34,48 điểm)",
+          "en": "-2.15% (-34.48 pts)",
+          "zh": "-2.15% (-34.48点)"
+        },
+        "trend": "down"
+      },
+      {
+        "label": {
+          "vi": "Xăng E10 RON95-III",
+          "en": "E10 RON95-III cap",
+          "zh": "E10 RON95-III上限"
+        },
+        "value": "18,631 VND/l",
+        "change": {
+          "vi": "+587 đồng/lít",
+          "en": "+587 VND/liter",
+          "zh": "+587越南盾/升"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "USD bán Vietcombank",
+          "en": "Vietcombank USD sell",
+          "zh": "越南外贸银行美元卖价"
+        },
+        "value": "26,150 VND",
+        "change": {
+          "vi": "-100 đồng so với 24/12",
+          "en": "-100 VND vs 24 Dec",
+          "zh": "较12月24日降100盾"
+        },
+        "trend": "down"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "vnindex-18-24-12",
+      "type": "line",
+      "title": {
+        "vi": "VN-Index qua năm phiên đến 24/12",
+        "en": "Five VN-Index closes through 24 December",
+        "zh": "截至12月24日的五个交易日VN指数收盘走势"
+      },
+      "unit": {
+        "vi": "Điểm",
+        "en": "Points",
+        "zh": "指数点位"
+      },
+      "x_labels": {
+        "vi": [
+          "18/12",
+          "21/12",
+          "22/12",
+          "23/12",
+          "24/12"
+        ],
+        "en": [
+          "18 Dec",
+          "21 Dec",
+          "22 Dec",
+          "23 Dec",
+          "24 Dec"
+        ],
+        "zh": [
+          "12月18日",
+          "12月21日",
+          "12月22日",
+          "12月23日",
+          "12月24日"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Đóng cửa",
+            "en": "Closing level",
+            "zh": "收盘点位"
+          },
+          "values": [
+            1643.33,
+            1618.66,
+            1619.59,
+            1605.59,
+            1571.11
+          ]
+        }
+      ],
+      "source": {
+        "vi": "VNSignal và Báo Tin tức, chốt phiên 24/12/2026",
+        "en": "VNSignal and Vietnam News Agency (Bao Tin Tuc), 24 December 2026 close",
+        "zh": "VNSignal与越通社《新闻报》，2026年12月24日收盘数据"
+      },
+      "as_of": "2026-12-24"
+    }
+  ],
+  "title": {
+    "vi": "Kinh tế 25/12: Xăng dầu tăng giá, VN-Index rời mốc 1.600 điểm",
+    "en": "Vietnam, 25 December: Fuel prices rise, VN-Index slips below 1,600",
+    "zh": "越南12月25日经济晨报：成品油上调，VN指数跌破1,600点"
+  },
+  "excerpt": {
+    "vi": "Giá bán lẻ xăng dầu đồng loạt tăng từ chiều 24/12. VN-Index giảm 34,48 điểm xuống 1.571,11 điểm; ngành ngân hàng tổng kết năm 2026 với tăng trưởng tín dụng 15,5%.",
+    "en": "Retail fuel caps rose on the afternoon of 24 December. The VN-Index dropped 34.48 points to 1,571.11 as the banking sector reviewed 2026 with 15.5% credit growth.",
+    "zh": "越南成品油零售上限于12月24日下午上调。VN指数下跌34.48点至1,571.11点，银行业总结2026年工作并公布全年信贷增长15.5%。"
+  },
+  "tldr": {
+    "vi": "Liên Bộ Công Thương – Tài chính nâng giá trần xăng dầu từ 15 giờ ngày 24/12. VN-Index lùi về 1.571,11 điểm; vàng SJC bán 135,5 triệu đồng/lượng, USD Vietcombank giảm 100 đồng.",
+    "en": "Retail fuel caps rose from 3 p.m. on 24 December. The VN-Index closed at 1,571.11, SJC gold offered at VND 135.5 million per tael, and Vietcombank USD eased by VND 100.",
+    "zh": "工贸部与财政部自12月24日15时起上调成品油限价。VN指数收于1,571.11点，SJC金条卖价1.355亿越盾/两，越南外贸银行美元汇率下调100盾。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Kinh tế 25/12: Xăng dầu tăng, VN-Index lùi về 1.571 điểm",
+      "en": "Vietnam, 25 Dec: Fuel caps rise, VN-Index drops to 1,571",
+      "zh": "越南12月25日经济晨报：油价上调，VN指数跌至1,571点"
+    },
+    "description": {
+      "vi": "Xăng E10 RON95-III tăng lên 18.631 đồng/lít. VN-Index chốt 1.571,11 điểm, vàng SJC bán 135,5 triệu đồng/lượng, tín dụng ngân hàng năm 2026 tăng 15,5%.",
+      "en": "E10 RON95-III rose to VND 18,631 per liter. The VN-Index closed at 1,571.11, SJC gold stood at VND 135.5 million per tael, and 2026 bank credit grew 15.5%.",
+      "zh": "E10 RON95-III汽油升至18,631越盾/升。VN指数收于1,571.11点，SJC金条卖价1.355亿越盾/两，2026年银行业信贷增长15.5%。"
+    }
+  },
+  "featured_image": {
+    "file": "kinh-te-viet-nam-ngay-2026-12-25-cover.png",
+    "alt": {
+      "vi": "Minh họa khái niệm đô thị, cầu và cảng hàng hóa cho bản tin kinh tế Việt Nam.",
+      "en": "Conceptual illustration of a city, bridge and cargo port for a Vietnam economy briefing.",
+      "zh": "越南经济简报的城市、桥梁与货运港口概念插图。"
+    },
+    "caption": {
+      "vi": "Minh họa đồ họa: VNEconomics; không mô tả một dự án thực tế và không chứa số liệu.",
+      "en": "Graphic illustration by VNEconomics; not a depiction of an actual project and contains no data.",
+      "zh": "VNEconomics绘制的概念插图，不代表实际项目，也不包含统计数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Giá trần xăng dầu mới áp dụng từ thời điểm nào?",
+        "a": "Kỳ điều hành của liên Bộ Công Thương – Tài chính có hiệu lực từ 15 giờ ngày 24/12/2026, nâng giá E5 RON92 lên 17.903 đồng/lít và E10 RON95-III lên 18.631 đồng/lít."
+      }
+    ],
+    "en": [
+      {
+        "q": "When did the updated retail fuel price caps take effect?",
+        "a": "The joint adjustment by the Ministries of Industry and Trade and Finance took effect at 3:00 p.m. on 24 December 2026, setting E5 RON92 at VND 17,903 and E10 RON95-III at VND 18,631 per liter."
+      }
+    ],
+    "zh": [
+      {
+        "q": "新版成品油零售限价何时生效？",
+        "a": "工贸部与财政部联合调价自2026年12月24日15时起生效，E5 RON92上限为17,903越盾/升，E10 RON95-III上限为18,631越盾/升。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "url": "https://baochinhphu.vn/dieu-chinh-gia-xang-dau-tu-15h-ngay-24-12-102261224144919781.htm",
+        "publisher": "Cổng Thông tin điện tử Chính phủ",
+        "title": "Điều chỉnh giá xăng dầu từ 15h ngày 24/12",
+        "accessed_at": "2026-12-25"
+      },
+      {
+        "url": "https://baochinhphu.vn/thach-thuc-cua-nganh-ngan-hang-can-vuot-qua-de-thuc-hien-muc-tieu-kep-102261224215308725.htm",
+        "publisher": "Cổng Thông tin điện tử Chính phủ",
+        "title": "Hội nghị tổng kết ngành ngân hàng năm 2026 và nhiệm vụ năm 2027",
+        "accessed_at": "2026-12-25"
+      },
+      {
+        "url": "https://baotintuc.vn/vn-index-giam-hon-34-diem-trong-phien-2412-post1413740.html",
+        "publisher": "Báo Tin tức (TTXVN)",
+        "title": "VN-Index giảm hơn 34 điểm trong phiên 24/12",
+        "accessed_at": "2026-12-25"
+      },
+      {
+        "url": "https://webgia.com/gia-vang/sjc/",
+        "publisher": "Webgia",
+        "title": "Giá vàng SJC ngày 25/12/2026",
+        "accessed_at": "2026-12-25"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "publisher": "Vietcombank",
+        "title": "Tỷ giá USD sáng 25/12/2026",
+        "accessed_at": "2026-12-25"
+      },
+      {
+        "url": "https://dangcongsan.vn/ninhbinh/tin-tuc-hoat-dong/gia-dau-hom-nay-25-12-di-ngang-huong-toi-muc-tang-40-trong-nam.html",
+        "publisher": "Báo Điện tử Đảng Cộng sản Việt Nam",
+        "title": "Giá dầu thế giới ngày 25/12/2026",
+        "accessed_at": "2026-12-25"
+      }
+    ],
+    "en": [
+      {
+        "url": "https://baochinhphu.vn/dieu-chinh-gia-xang-dau-tu-15h-ngay-24-12-102261224144919781.htm",
+        "publisher": "Vietnam Government Portal",
+        "title": "Retail fuel price adjustment from 3 p.m. on 24 December",
+        "accessed_at": "2026-12-25"
+      },
+      {
+        "url": "https://baochinhphu.vn/thach-thuc-cua-nganh-ngan-hang-can-vuot-qua-de-thuc-hien-muc-tieu-kep-102261224215308725.htm",
+        "publisher": "Vietnam Government Portal",
+        "title": "Banking sector 2026 review and 2027 tasks conference",
+        "accessed_at": "2026-12-25"
+      },
+      {
+        "url": "https://baotintuc.vn/vn-index-giam-hon-34-diem-trong-phien-2412-post1413740.html",
+        "publisher": "Vietnam News Agency (Bao Tin Tuc)",
+        "title": "VN-Index falls more than 34 points on 24 December",
+        "accessed_at": "2026-12-25"
+      },
+      {
+        "url": "https://webgia.com/gia-vang/sjc/",
+        "publisher": "Webgia",
+        "title": "SJC gold prices on 25 December 2026",
+        "accessed_at": "2026-12-25"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "publisher": "Vietcombank",
+        "title": "USD exchange rate on 25 December 2026",
+        "accessed_at": "2026-12-25"
+      },
+      {
+        "url": "https://dangcongsan.vn/ninhbinh/tin-tuc-hoat-dong/gia-dau-hom-nay-25-12-di-ngang-huong-toi-muc-tang-40-trong-nam.html",
+        "publisher": "Communist Party of Vietnam Online Newspaper",
+        "title": "Global crude oil prices on 25 December 2026",
+        "accessed_at": "2026-12-25"
+      }
+    ],
+    "zh": [
+      {
+        "url": "https://baochinhphu.vn/dieu-chinh-gia-xang-dau-tu-15h-ngay-24-12-102261224144919781.htm",
+        "publisher": "越南政府电子信息门户",
+        "title": "12月24日15时成品油调价公告",
+        "accessed_at": "2026-12-25"
+      },
+      {
+        "url": "https://baochinhphu.vn/thach-thuc-cua-nganh-ngan-hang-can-vuot-qua-de-thuc-hien-muc-tieu-kep-102261224215308725.htm",
+        "publisher": "越南政府电子信息门户",
+        "title": "银行业2026年总结与2027年任务部署会议",
+        "accessed_at": "2026-12-25"
+      },
+      {
+        "url": "https://baotintuc.vn/vn-index-giam-hon-34-diem-trong-phien-2412-post1413740.html",
+        "publisher": "越通社《新闻报》",
+        "title": "12月24日VN指数下跌逾34点",
+        "accessed_at": "2026-12-25"
+      },
+      {
+        "url": "https://webgia.com/gia-vang/sjc/",
+        "publisher": "Webgia",
+        "title": "2026年12月25日SJC黄金价格",
+        "accessed_at": "2026-12-25"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "publisher": "越南外贸银行",
+        "title": "2026年12月25日美元汇率",
+        "accessed_at": "2026-12-25"
+      },
+      {
+        "url": "https://dangcongsan.vn/ninhbinh/tin-tuc-hoat-dong/gia-dau-hom-nay-25-12-di-ngang-huong-toi-muc-tang-40-trong-nam.html",
+        "publisher": "越南共产党电子报",
+        "title": "2026年12月25日国际油价",
+        "accessed_at": "2026-12-25"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Trong kỳ điều hành từ 15 giờ ngày 24/12/2026, giá trần xăng E10 RON95-III được ấn định ở mức nào?",
+      "options": [
+        "17.903 đồng/lít",
+        "18.044 đồng/lít",
+        "18.631 đồng/lít",
+        "22.357 đồng/lít"
+      ],
+      "correctIndex": 2,
+      "explanation": "Từ 15 giờ ngày 24/12/2026, giá trần E10 RON95-III tăng 587 đồng lên 18.631 đồng/lít.",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    },
+    "en": {
+      "prompt": "Under the adjustment effective 3:00 p.m. on 24 December 2026, what is the retail price cap for E10 RON95-III?",
+      "options": [
+        "VND 17,903 per liter",
+        "VND 18,044 per liter",
+        "VND 18,631 per liter",
+        "VND 22,357 per liter"
+      ],
+      "correctIndex": 2,
+      "explanation": "From 3:00 p.m. on 24 December 2026, E10 RON95-III rose by VND 587 to VND 18,631 per liter.",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    },
+    "zh": {
+      "prompt": "自2026年12月24日15时起生效的调价中，E10 RON95-III汽油零售上限是多少？",
+      "options": [
+        "17,903越南盾/升",
+        "18,044越南盾/升",
+        "18,631越南盾/升",
+        "22,357越南盾/升"
+      ],
+      "correctIndex": 2,
+      "explanation": "自2026年12月24日15时起，E10 RON95-III汽油每升上调587盾至18,631越南盾。",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    }
+  }
+}

@@ -1,0 +1,318 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-tai-san-so-ngay-2026-12-25",
+  "pillar_slug": "tin-tai-san-so",
+  "published_at": "2026-12-25T07:50:00+07:00",
+  "reading_minutes": 4,
+  "title": {
+    "vi": "Tài sản số 25/12 – Bitcoin tăng 4,81%, đáo hạn quyền chọn Giáng sinh",
+    "en": "Digital assets Dec 25 – Bitcoin rises 4.81% ahead of options expiry",
+    "zh": "12月25日数字资产早报：比特币涨4.81%，迎圣诞期权到期"
+  },
+  "excerpt": {
+    "vi": "Bitcoin chốt ngày 24/12 ở 49.264,21 USD, thanh khoản tăng 62%. Thị trường bước vào đợt đáo hạn quyền chọn lớn ngày 25/12; Hà Nội hội thảo về cơ chế tài sản mã hóa.",
+    "en": "Bitcoin closed December 24 at $49,264.21 as turnover jumped 62%. Markets face a major Christmas options expiry while Hanoi hosts a policy forum on digital assets.",
+    "zh": "比特币12月24日收于49,264.21美元，成交额增长62%。市场迎来圣诞节大规模期权到期，河内同日举行数字资产财务政策研讨会。"
+  },
+  "tldr": {
+    "vi": "Bitcoin tăng 4,81% lên 49.264,21 USD và Ether chốt 1.562,33 USD trước đợt đáo hạn quyền chọn quy mô hơn 11 tỷ USD ngày 25/12. Tại Việt Nam, hội thảo quốc gia bàn khung tài chính cho tài sản số.",
+    "en": "Bitcoin climbed 4.81% to $49,264.21 and Ether closed at $1,562.33 ahead of over $11 billion in Christmas options expiring. Vietnam held a national forum on digital asset policy.",
+    "zh": "比特币上涨4.81%至49,264.21美元，以太坊收于1,562.33美元，市场面临逾110亿美元圣诞期权到期。越南同日举行数字资产政策研讨会。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Tài sản số 25/12 – Bitcoin 49.264 USD, đáo hạn quyền chọn",
+      "en": "Digital assets Dec 25 – Bitcoin $49,264, Christmas options expiry",
+      "zh": "12月25日数字资产早报：比特币49,264美元与期权到期"
+    },
+    "description": {
+      "vi": "Bitcoin chốt 49.264,21 USD (+4,81%), khối lượng đạt 19,26 tỷ USD trước đợt đáo hạn quyền chọn Giáng sinh và hội thảo cơ chế tài sản mã hóa tại Hà Nội.",
+      "en": "Bitcoin closed at $49,264.21 (+4.81%) with $19.26B turnover ahead of Christmas options expiry and a Hanoi policy conference on crypto asset regulation.",
+      "zh": "比特币收于49,264.21美元（+4.81%），成交额192.6亿美元，市场聚焦圣诞期权到期与河内加密资产政策研讨会。"
+    }
+  },
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-25",
+    "period_range": {
+      "from": "2026-12-25",
+      "to": "2026-12-25"
+    },
+    "focus_tags": [
+      "thi-truong-btc-eth",
+      "phap-ly-tai-san-so"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "Bitcoin chốt 24/12",
+          "en": "Bitcoin Dec 24 close",
+          "zh": "比特币12月24日收盘"
+        },
+        "value": "$49,264.21",
+        "change": {
+          "vi": "+4,81% trong ngày",
+          "en": "+4.81% daily",
+          "zh": "当日 +4.81%"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "Giá trị giao dịch Bitcoin",
+          "en": "Bitcoin trading volume",
+          "zh": "比特币成交额"
+        },
+        "value": "$19.26B",
+        "change": {
+          "vi": "+62,2% so với 23/12",
+          "en": "+62.2% vs Dec 23",
+          "zh": "较12月23日增62.2%"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "Ether chốt 24/12",
+          "en": "Ether Dec 24 close",
+          "zh": "以太坊12月24日收盘"
+        },
+        "value": "$1,562.33",
+        "change": {
+          "vi": "+2,51% từ giá mở cửa",
+          "en": "+2.51% from open",
+          "zh": "较开盘涨2.51%"
+        },
+        "trend": "up"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "gia-btc-bon-ngay",
+      "type": "line",
+      "title": {
+        "vi": "Giá chốt Bitcoin trong bốn ngày UTC đến 24/12",
+        "en": "Bitcoin daily UTC closes through December 24",
+        "zh": "截至12月24日比特币连续四日世界时收盘价"
+      },
+      "unit": {
+        "vi": "USD",
+        "en": "USD",
+        "zh": "美元每枚"
+      },
+      "x_labels": {
+        "vi": [
+          "21/12",
+          "22/12",
+          "23/12",
+          "24/12"
+        ],
+        "en": [
+          "Dec 21",
+          "Dec 22",
+          "Dec 23",
+          "Dec 24"
+        ],
+        "zh": [
+          "12月21日",
+          "12月22日",
+          "12月23日",
+          "12月24日"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Giá Bitcoin",
+            "en": "Bitcoin price",
+            "zh": "比特币价格"
+          },
+          "values": [
+            44996.03,
+            47993.4,
+            47004.74,
+            49264.21
+          ]
+        }
+      ],
+      "source": {
+        "vi": "VNEconomics tổng hợp từ giá chốt UTC của CoinPaprika",
+        "en": "VNEconomics calculations from CoinPaprika UTC closes",
+        "zh": "VNEconomics根据CoinPaprika世界时收盘价整理"
+      },
+      "as_of": "2026-12-24"
+    }
+  ],
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Vì sao đợt đáo hạn quyền chọn ngày 25/12 được thị trường chú ý?",
+        "a": "Đợt đáo hạn trùng kỳ nghỉ Giáng sinh khi các thị trường tài chính truyền thống đóng cửa, thanh khoản mỏng hơn nên việc tất toán và tái cân bằng phòng hộ có thể làm biên độ giá ngắn hạn mở rộng."
+      }
+    ],
+    "en": [
+      {
+        "q": "Why are traders watching the December 25 options expiry closely?",
+        "a": "Because settlement falls on Christmas Day when traditional markets are closed, thinner order books can amplify short-term volatility as market makers unwind hedges."
+      }
+    ],
+    "zh": [
+      {
+        "q": "市场为何高度关注12月25日的期权到期？",
+        "a": "到期日恰逢圣诞节传统金融市场休市，盘口流动性偏薄，做市商平仓与调整对冲头寸可能放大短期价格波动。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "url": "https://coinpaprika.com/coin/btc-bitcoin/",
+        "title": "Dữ liệu giá và khối lượng Bitcoin",
+        "publisher": "CoinPaprika",
+        "accessed_at": "2026-12-25"
+      },
+      {
+        "url": "https://coinpaprika.com/coin/eth-ethereum/",
+        "title": "Dữ liệu giá và khối lượng Ethereum",
+        "publisher": "CoinPaprika",
+        "accessed_at": "2026-12-25"
+      },
+      {
+        "url": "https://www.tradingview.com/news/binance_news:95cc94b89094b:0-about-12-6-billion-in-bitcoin-options-expire-on-christmas/",
+        "title": "Đợt đáo hạn quyền chọn Bitcoin dịp Giáng sinh",
+        "publisher": "TradingView / Binance News",
+        "accessed_at": "2026-12-25"
+      },
+      {
+        "url": "https://crypto.news/bitcoin-42000-christmas-options-expiry/",
+        "title": "Rủi ro thanh khoản kỳ nghỉ quanh đợt đáo hạn quyền chọn",
+        "publisher": "Crypto.news",
+        "accessed_at": "2026-12-25"
+      },
+      {
+        "url": "https://tapchikinhtetaichinh.vn/hoan-thien-co-che-tai-chinh-cho-phat-trien-kinh-te-tam-thap-va-tai-san-ma-hoa-176356.html",
+        "title": "Hoàn thiện cơ chế tài chính cho kinh tế tầm thấp và tài sản mã hóa",
+        "publisher": "Tạp chí Kinh tế - Tài chính",
+        "accessed_at": "2026-12-25"
+      }
+    ],
+    "en": [
+      {
+        "url": "https://coinpaprika.com/coin/btc-bitcoin/",
+        "title": "Bitcoin price and volume data",
+        "publisher": "CoinPaprika",
+        "accessed_at": "2026-12-25"
+      },
+      {
+        "url": "https://coinpaprika.com/coin/eth-ethereum/",
+        "title": "Ethereum price and volume data",
+        "publisher": "CoinPaprika",
+        "accessed_at": "2026-12-25"
+      },
+      {
+        "url": "https://www.tradingview.com/news/binance_news:95cc94b89094b:0-about-12-6-billion-in-bitcoin-options-expire-on-christmas/",
+        "title": "Christmas Bitcoin options expiry overview",
+        "publisher": "TradingView / Binance News",
+        "accessed_at": "2026-12-25"
+      },
+      {
+        "url": "https://crypto.news/bitcoin-42000-christmas-options-expiry/",
+        "title": "Holiday liquidity risks around options expiry",
+        "publisher": "Crypto.news",
+        "accessed_at": "2026-12-25"
+      },
+      {
+        "url": "https://tapchikinhtetaichinh.vn/hoan-thien-co-che-tai-chinh-cho-phat-trien-kinh-te-tam-thap-va-tai-san-ma-hoa-176356.html",
+        "title": "Financial mechanisms for low-altitude economy and crypto assets",
+        "publisher": "Economics and Finance Review",
+        "accessed_at": "2026-12-25"
+      }
+    ],
+    "zh": [
+      {
+        "url": "https://coinpaprika.com/coin/btc-bitcoin/",
+        "title": "比特币价格与成交量数据",
+        "publisher": "CoinPaprika",
+        "accessed_at": "2026-12-25"
+      },
+      {
+        "url": "https://coinpaprika.com/coin/eth-ethereum/",
+        "title": "以太坊价格与成交量数据",
+        "publisher": "CoinPaprika",
+        "accessed_at": "2026-12-25"
+      },
+      {
+        "url": "https://www.tradingview.com/news/binance_news:95cc94b89094b:0-about-12-6-billion-in-bitcoin-options-expire-on-christmas/",
+        "title": "圣诞节比特币期权到期概览",
+        "publisher": "TradingView / Binance News",
+        "accessed_at": "2026-12-25"
+      },
+      {
+        "url": "https://crypto.news/bitcoin-42000-christmas-options-expiry/",
+        "title": "假期流动性与期权到期波动风险",
+        "publisher": "Crypto.news",
+        "accessed_at": "2026-12-25"
+      },
+      {
+        "url": "https://tapchikinhtetaichinh.vn/hoan-thien-co-che-tai-chinh-cho-phat-trien-kinh-te-tam-thap-va-tai-san-ma-hoa-176356.html",
+        "title": "完善低空经济与加密资产发展的财务机制",
+        "publisher": "越南经济财政杂志",
+        "accessed_at": "2026-12-25"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Bitcoin chốt ngày 24/12/2026 theo giờ UTC ở mức nào trên CoinPaprika?",
+      "options": [
+        "44.996,03 USD",
+        "47.004,74 USD",
+        "47.993,40 USD",
+        "49.264,21 USD"
+      ],
+      "correctIndex": 3,
+      "explanation": "CoinPaprika ghi nhận giá chốt UTC ngày 24/12 của Bitcoin là 49.264,21 USD, tăng 4,81% so với ngày 23/12.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "What was Bitcoin’s December 24, 2026 UTC closing price on CoinPaprika?",
+      "options": [
+        "$44,996.03",
+        "$47,004.74",
+        "$47,993.40",
+        "$49,264.21"
+      ],
+      "correctIndex": 3,
+      "explanation": "CoinPaprika recorded a December 24 UTC close of $49,264.21, up 4.81% from December 23.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "CoinPaprika记录的比特币2026年12月24日世界时收盘价是多少？",
+      "options": [
+        "44,996.03美元",
+        "47,004.74美元",
+        "47,993.40美元",
+        "49,264.21美元"
+      ],
+      "correctIndex": 3,
+      "explanation": "CoinPaprika数据显示，比特币12月24日世界时收于49,264.21美元，较前日上涨4.81%。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  },
+  "featured_image": {
+    "file": "tin-tai-san-so-ngay-2026-12-25-bitcoin.jpg",
+    "alt": {
+      "vi": "Đồng xu Bitcoin màu vàng trước mạng lưới kết nối toàn cầu",
+      "en": "A gold Bitcoin coin in front of a global network",
+      "zh": "全球互联网络前的一枚金色比特币硬币"
+    },
+    "caption": {
+      "vi": "Minh họa thị trường tài sản số toàn cầu.",
+      "en": "Illustration of the global digital asset market.",
+      "zh": "全球数字资产市场示意图。"
+    }
+  }
+}
