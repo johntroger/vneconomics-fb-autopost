@@ -202,9 +202,7 @@ export const MyBookshelfPage: React.FC = () => {
 
   useSEO({
     title: isPublicView
-      ? isEn
-        ? `${ownerDisplay.displayName}'s Personal Bookshelf | VNEconomics`
-        : `Tủ Sách Cá Nhân của ${ownerDisplay.displayName} | VNEconomics`
+      ? tx({ vi: `Tủ Sách Cá Nhân của ${ownerDisplay.displayName} | VNEconomics`, en: `${ownerDisplay.displayName}'s Personal Bookshelf | VNEconomics`, zh: `${ownerDisplay.displayName} 的个人书架 | VNEconomics` })
       : tx({ vi: "Tủ Sách Cá Nhân & Cảm Nhận Đọc Sách | VNEconomics", en: "Personal Bookshelf & Reading Reflections | VNEconomics", zh: "个人书架与阅读感悟 | VNEconomics" }),
     description: ownerDisplay.bio,
     canonicalPath: isPublicView ? `/tu-sach-cua-toi/${publicHandle}` : '/tu-sach-cua-toi/',
@@ -263,8 +261,13 @@ export const MyBookshelfPage: React.FC = () => {
   }, [lang, isPublicView]);
 
   const activeBooks = useMemo(
-    () => (isPublicView ? publicPayload?.books ?? [] : books),
-    [isPublicView, publicPayload, books],
+    () =>
+      // Tên sách và chuyên mục đi theo ngôn ngữ đang xem, không theo ngôn ngữ lúc lưu vào tủ.
+      (isPublicView ? publicPayload?.books ?? [] : books).map((b) => {
+        const product = b.bookSlug ? getProductBySlug(b.bookSlug, lang) : undefined;
+        return product ? { ...b, title: product.title, authorOrCategory: product.category_name } : b;
+      }),
+    [isPublicView, publicPayload, books, lang],
   );
   const activeNotes = useMemo(
     () => (isPublicView ? publicPayload?.notes ?? [] : notes),
@@ -370,9 +373,7 @@ export const MyBookshelfPage: React.FC = () => {
     setQuests(res.quests);
     setToast({
       ok: true,
-      msg: isEn
-        ? `+15% reading progress recorded (+${res.gainedExp} Reading EXP)!`
-        : `Đã cập nhật +15% tiến độ đọc (+${res.gainedExp} Reading EXP)!`,
+      msg: tx({ vi: `Đã cập nhật +15% tiến độ đọc (+${res.gainedExp} Reading EXP)!`, en: `+15% reading progress recorded (+${res.gainedExp} Reading EXP)!`, zh: `已记录 +15% 阅读进度（+${res.gainedExp} 阅读 EXP）！` }),
     });
   };
 
@@ -395,7 +396,7 @@ export const MyBookshelfPage: React.FC = () => {
       setBooks(syncBookshelfWithOwnedResources(lang));
       setToast({
         ok: true,
-        msg: isEn ? `Added "${target.title}" to your shelf!` : `Đã thêm "${target.title}" vào Tủ sách cá nhân!`,
+        msg: tx({ vi: `Đã thêm "${target.title}" vào Tủ sách cá nhân!`, en: `Added "${target.title}" to your shelf!`, zh: `已将《${target.title}》加入个人书架！` }),
       });
     } else {
       if (!customTitle.trim()) return;
@@ -408,7 +409,7 @@ export const MyBookshelfPage: React.FC = () => {
       setBooks(syncBookshelfWithOwnedResources(lang));
       setToast({
         ok: true,
-        msg: isEn ? `Added "${customTitle}" to your shelf!` : `Đã thêm "${customTitle}" vào Tủ sách cá nhân!`,
+        msg: tx({ vi: `Đã thêm "${customTitle}" vào Tủ sách cá nhân!`, en: `Added "${customTitle}" to your shelf!`, zh: `已将《${customTitle}》加入个人书架！` }),
       });
     }
     setCustomTitle('');
@@ -709,9 +710,7 @@ export const MyBookshelfPage: React.FC = () => {
             }`}
           >
             <MessageSquare className="w-4 h-4" />
-            {isEn
-              ? `Shelf & Reading Reflections (${activeNotes.length})`
-              : `Tủ sách & Cảm nhận Độc giả (${activeNotes.length})`}
+            {tx({ vi: `Tủ sách & Cảm nhận Độc giả (${activeNotes.length})`, en: `Shelf & Reading Reflections (${activeNotes.length})`, zh: `书架与阅读感悟（${activeNotes.length}）` })}
           </button>
           <button
             type="button"
@@ -723,9 +722,7 @@ export const MyBookshelfPage: React.FC = () => {
             }`}
           >
             <Award className="w-4 h-4" />
-            {isEn
-              ? `Collected 1/1 NFTs (${ownerMintedNfts.length})`
-              : `NFT Sách Độc bản sở hữu (${ownerMintedNfts.length})`}
+            {tx({ vi: `NFT Sách Độc bản sở hữu (${ownerMintedNfts.length})`, en: `Collected 1/1 NFTs (${ownerMintedNfts.length})`, zh: `已收藏的 1/1 图书 NFT（${ownerMintedNfts.length}）` })}
           </button>
         </div>
 
@@ -748,7 +745,7 @@ export const MyBookshelfPage: React.FC = () => {
             <div className="flex items-center justify-between gap-2">
               <h2 className="font-serif text-base font-bold text-ink-950 dark:text-paper-50 flex items-center gap-2">
                 <BookOpen className="w-4 h-4 text-[#146EBE]" />
-                {isEn ? `Books in Shelf (${activeBooks.length})` : `Kệ sách cá nhân (${activeBooks.length})`}
+                {tx({ vi: `Kệ sách cá nhân (${activeBooks.length})`, en: `Books in Shelf (${activeBooks.length})`, zh: `个人书架藏书（${activeBooks.length}）` })}
               </h2>
               {canManageShelf && (
                 <button
@@ -964,9 +961,7 @@ export const MyBookshelfPage: React.FC = () => {
                 </h2>
                 <p className="text-xs text-ink-500">
                   {selectedBookObj
-                    ? isEn
-                      ? `Showing reflections for "${selectedBookObj.title}"`
-                      : `Đang lọc cảm nhận của cuốn "${selectedBookObj.title}"`
+                    ? tx({ vi: `Đang lọc cảm nhận của cuốn "${selectedBookObj.title}"`, en: `Showing reflections for "${selectedBookObj.title}"`, zh: `正在显示《${selectedBookObj.title}》的阅读感悟` })
                     : tx({ vi: "Bên trái lưu giữ cảm nhận cá nhân sau khi đọc sách — bên cạnh là không gian trao đổi trực tiếp với các độc giả khác.", en: "Personal book thoughts on the left — live exchanges with fellow readers right beside each post.", zh: "左侧为个人阅读感悟 — 右侧与书友实时交流。" })}
                 </p>
               </div>
@@ -1234,9 +1229,7 @@ export const MyBookshelfPage: React.FC = () => {
                                 setCommentDrafts((prev) => ({ ...prev, [entry.id]: e.target.value }))
                               }
                               placeholder={
-                                isEn
-                                  ? `Reply as @${myPublicHandle || myOrigHandle}...`
-                                  : `Trao đổi dưới tên @${myPublicHandle || myOrigHandle}...`
+                                tx({ vi: `Trao đổi dưới tên @${myPublicHandle || myOrigHandle}...`, en: `Reply as @${myPublicHandle || myOrigHandle}...`, zh: `以 @${myPublicHandle || myOrigHandle} 的身份回复...` })
                               }
                               className="flex-1 px-3 py-1.5 rounded-xl border border-paper-300 dark:border-ink-700 bg-white dark:bg-ink-900 text-xs focus:outline-none focus:border-[#146EBE]"
                             />

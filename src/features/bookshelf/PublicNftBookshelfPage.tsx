@@ -452,9 +452,7 @@ export const PublicNftBookshelfPage: React.FC = () => {
         <div className="flex-1 min-w-0 w-full space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 px-4 py-3">
             <div className="text-xs font-semibold text-ink-700 dark:text-paper-200">
-              {isEn
-                ? `Showing ${filteredItems.length} of ${bookNfts.length} minted 1-of-1 Book NFTs`
-                : `Hiển thị ${filteredItems.length} / ${bookNfts.length} đầu sách đã được đúc NFT 1/1`}
+              {tx({ vi: `Hiển thị ${filteredItems.length} / ${bookNfts.length} đầu sách đã được đúc NFT 1/1`, en: `Showing ${filteredItems.length} of ${bookNfts.length} minted 1-of-1 Book NFTs`, zh: `显示 ${filteredItems.length} / ${bookNfts.length} 本已铸造 1/1 NFT 的图书` })}
             </div>
             <div className="flex items-center gap-2 text-xs">
               <span className="text-ink-500 font-medium">{tx({ vi: "Sắp xếp:", en: "Sort by:", zh: "排序方式：" })}</span>
@@ -593,7 +591,7 @@ export const PublicNftBookshelfPage: React.FC = () => {
                                 className="py-1.5 px-2.5 rounded-lg bg-[#146EBE]/10 hover:bg-[#146EBE]/20 text-[#146EBE] dark:text-sky-300 font-bold inline-flex items-center justify-center gap-1 transition-colors"
                               >
                                 <span className="truncate">
-                                  {isEn ? 'Personal Shelf →' : 'Xem Tủ sách →'}
+                                  {tx({ vi: 'Xem Tủ sách →', en: 'Personal Shelf →', zh: '查看书架 →' })}
                                 </span>
                               </Link>
                             </div>

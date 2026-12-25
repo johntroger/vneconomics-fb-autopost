@@ -14,6 +14,9 @@ export function syncAllIndexes(rootDir = ROOT) {
   const catVi = JSON.parse(fs.readFileSync(path.join(rootDir, 'src', 'data', 'catalog.json'), 'utf8'));
   const catEn = JSON.parse(fs.readFileSync(path.join(rootDir, 'src', 'data', 'catalog.en.json'), 'utf8'));
 
+  const catZh = JSON.parse(fs.readFileSync(path.join(rootDir, 'src', 'data', 'catalog.zh.json'), 'utf8'));
+
+  const zhProducts = new Map((catZh.products || []).map((p) => [p.slug, p]));
   const enPosts = new Map((catEn.posts || []).map((p) => [p.slug, p]));
   const enProducts = new Map((catEn.products || []).map((p) => [p.slug, p]));
   const enCourses = new Map((catEn.courses || []).map((c) => [c.slug, c]));
@@ -35,6 +38,7 @@ export function syncAllIndexes(rootDir = ROOT) {
       k: 'product',
       t: p.title,
       te: enProducts.get(p.slug)?.title || p.title,
+      tz: zhProducts.get(p.slug)?.title || p.title,
       u: `/product/${p.slug}/`,
     });
   }
@@ -77,6 +81,16 @@ export function syncAllIndexes(rootDir = ROOT) {
       title: p.title,
       short_description: p.short_description || '',
       cover_image: p.cover_image || '',
+      category_name: p.category_name || '',
+      // SSR trang sách bản Anh/Trung lấy chữ từ đây; bài đầy đủ ở products-content/<slug>.<lang>.json
+      ...Object.fromEntries(
+        [['en', enProducts], ['zh', zhProducts]].flatMap(([l, m]) => {
+          const x = m.get(p.slug);
+          return x
+            ? [[`title_${l}`, x.title], [`short_description_${l}`, x.short_description || ''], [`category_name_${l}`, x.category_name || '']]
+            : [];
+        }),
+      ),
     })),
     courses: (catVi.courses || []).map((c) => ({
       slug: c.slug,

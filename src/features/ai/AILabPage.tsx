@@ -373,7 +373,7 @@ export const AILabPage: React.FC = () => {
             <form onSubmit={handleAskCopilot} className="space-y-4">
               <div className="space-y-1.5">
                 <label className="text-xs font-semibold text-ink-700 dark:text-ink-400">
-                  {tx({ vi: "Hỏi bất kỳ điều gì trên kho 216 bài viết, 59 sách, 10 khóa học & 219 thuật ngữ", en: "Ask anything across 216 articles, 59 books, 10 courses & 219 lexicon terms", zh: "检索 216 篇文章、59 本图书、10 门课程和 219 个词条" })}
+                  {tx({ vi: "Hỏi bất kỳ điều gì trên kho 216 bài viết, 129 sách, 10 khóa học & 219 thuật ngữ", en: "Ask anything across 216 articles, 129 books, 10 courses & 219 lexicon terms", zh: "检索 216 篇文章、129 本图书、10 门课程和 219 个词条" })}
                 </label>
                 <div className="flex gap-2">
                   <input

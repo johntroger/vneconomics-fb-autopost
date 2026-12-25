@@ -36,7 +36,7 @@ export const vi = {
     complianceHeading: 'Minh bạch & Chuẩn hóa',
     marketData: 'Dữ liệu Thị trường Live',
     techMallLink: 'Sàn Công nghệ (Hardware & Tech)',
-    libraryLink: 'Thư viện 59 Sách & AI Skills',
+    libraryLink: 'Thư viện Sách & AI Skills',
     academyLink: 'Học viện 10 Khóa học',
     glossaryLink: 'Từ điển thuật ngữ',
     web3HubLink: 'Web3 Hub',

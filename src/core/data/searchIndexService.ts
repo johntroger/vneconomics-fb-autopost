@@ -6,6 +6,8 @@ interface CompactSearchRow {
   k: 'post' | 'product' | 'course' | 'glossary' | 'tech';
   t: string;
   te: string;
+  /** Tên tiếng Trung, hiện có cho sách. */
+  tz?: string;
   u: string;
 }
 
@@ -32,6 +34,7 @@ const INDEX_WITH_NORM = [
   ...row,
   normVi: normalizeVi(row.t),
   normEn: row.te.toLowerCase(),
+  normZh: `${row.tz ?? ''} ${row.te}`.toLowerCase(),
 }));
 
 export function searchHeaderIndex(
@@ -49,7 +52,7 @@ export function searchHeaderIndex(
   const results: HeaderSearchItem[] = [];
   const useNonVi = lang !== 'vi';
   for (const item of INDEX_WITH_NORM) {
-    const hay = useNonVi ? item.normEn : item.normVi;
+    const hay = lang === 'zh' ? item.normZh : useNonVi ? item.normEn : item.normVi;
     let score = 0;
     for (const tk of tokens) {
       if (hay.includes(tk)) score += 3;
@@ -57,7 +60,7 @@ export function searchHeaderIndex(
     if (score > 0) {
       results.push({
         kind: item.k,
-        title: useNonVi ? item.te : item.t,
+        title: (lang === 'zh' && item.tz) || (useNonVi ? item.te : item.t),
         url: item.u,
         score,
       });

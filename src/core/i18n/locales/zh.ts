@@ -38,7 +38,7 @@ export const zh: LocaleDictionary = {
     complianceHeading: '透明与合规标准',
     marketData: '实时市场数据看板',
     techMallLink: '科技严选商城（硬件与科技）',
-    libraryLink: '数字图书馆（59 本电子书与 AI 技能）',
+    libraryLink: '数字图书馆（电子书与 AI 技能）',
     academyLink: '学院（10 门精选课程）',
     glossaryLink: '术语词典',
     web3HubLink: 'Web3 Hub',

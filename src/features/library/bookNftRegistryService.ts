@@ -1,5 +1,5 @@
 import { encodeFunctionData } from 'viem';
-import { getLanguage } from '../../core/i18n/i18nService.ts';
+import { tx } from '../../core/i18n/i18nService.ts';
 import { getFirebaseIdToken, getSavedProfile } from '../account/accountService.ts';
 import { awardPracticePoints } from '../game/vneGameService.ts';
 import {
@@ -33,8 +33,6 @@ export interface BookNftRecord {
   is_onchain: boolean;
   status: 'ACTIVE_ORIGINAL';
 }
-
-const isEnLang = () => getLanguage() === 'en';
 
 export function normalizeBookKey(slug: string): string {
   return slug
@@ -128,7 +126,6 @@ export async function mintExclusiveBookNft(params: {
   cardanoWalletId?: string;
   customOwnerName?: string;
 }): Promise<{ ok: boolean; message: string; record?: BookNftRecord; existingOwner?: BookNftRecord }> {
-  const en = isEnLang();
   const bookKey = normalizeBookKey(params.bookSlug);
 
   // 1. Strict First-to-Mint Exclusivity Check (Local + Server)
@@ -137,9 +134,7 @@ export async function mintExclusiveBookNft(params: {
     return {
       ok: false,
       existingOwner: localExisting,
-      message: en
-        ? `This book is already exclusively owned by ${localExisting.owner_name} (${formatShortWallet(localExisting.owner_address)}).`
-        : `Sách này đã thuộc sở hữu Độc bản của ${localExisting.owner_name} (${formatShortWallet(localExisting.owner_address)}).`,
+      message: tx({ vi: `Sách này đã thuộc sở hữu Độc bản của ${localExisting.owner_name} (${formatShortWallet(localExisting.owner_address)}).`, en: `This book is already exclusively owned by ${localExisting.owner_name} (${formatShortWallet(localExisting.owner_address)}).`, zh: `这本书已由 ${localExisting.owner_name}（${formatShortWallet(localExisting.owner_address)}）独家拥有。` }),
     };
   }
 
@@ -147,7 +142,7 @@ export async function mintExclusiveBookNft(params: {
   const ownerName = (
     params.customOwnerName?.trim() ||
     profile?.displayName ||
-    (en ? 'VNEconomics Pioneer' : 'Độc giả Tiên phong VNE')
+    (tx({ vi: 'Độc giả Tiên phong VNE', en: 'VNEconomics Pioneer', zh: 'VNE 先锋读者' }))
   ).slice(0, 24);
 
   let evmState: EvmWalletState | null = null;
@@ -162,9 +157,7 @@ export async function mintExclusiveBookNft(params: {
     if (evmState.isMainnetDanger || !evmState.isTestnet) {
       return {
         ok: false,
-        message: en
-          ? 'TESTNET SAFETY: Please switch your EVM wallet to Base Sepolia or Ethereum Sepolia (Mainnet is blocked).'
-          : 'AN TOÀN TESTNET: Vui lòng chuyển ví EVM sang Base Sepolia hoặc Ethereum Sepolia (chặn Mainnet).',
+        message: tx({ vi: 'AN TOÀN TESTNET: Vui lòng chuyển ví EVM sang Base Sepolia hoặc Ethereum Sepolia (chặn Mainnet).', en: 'TESTNET SAFETY: Please switch your EVM wallet to Base Sepolia or Ethereum Sepolia (Mainnet is blocked).', zh: '测试网安全：请将 EVM 钱包切换到 Base Sepolia 或 Ethereum Sepolia（已阻止主网）。' }),
       };
     }
     ownerAddress = evmState.address;
@@ -176,9 +169,7 @@ export async function mintExclusiveBookNft(params: {
     if (cardanoState.isMainnetDanger) {
       return {
         ok: false,
-        message: en
-          ? 'TESTNET SAFETY: Cardano wallet is on Mainnet. Switch to Preprod Testnet.'
-          : 'AN TOÀN TESTNET: Ví Cardano đang ở Mainnet. Vui lòng chuyển sang Preprod Testnet.',
+        message: tx({ vi: 'AN TOÀN TESTNET: Ví Cardano đang ở Mainnet. Vui lòng chuyển sang Preprod Testnet.', en: 'TESTNET SAFETY: Cardano wallet is on Mainnet. Switch to Preprod Testnet.', zh: '测试网安全：Cardano 钱包当前在主网，请切换到 Preprod 测试网。' }),
       };
     }
     ownerAddress = cardanoState.addressHex;
@@ -187,9 +178,7 @@ export async function mintExclusiveBookNft(params: {
   } else {
     return {
       ok: false,
-      message: en
-        ? 'Minting requires a real Testnet wallet (MetaMask / Rabby on Ethereum or Base Sepolia, or Cardano Preprod).'
-        : 'Đúc NFT bắt buộc phải kết nối ví Testnet thật (MetaMask / Rabby trên Ethereum hoặc Base Sepolia, hoặc ví Cardano Preprod).',
+      message: tx({ vi: 'Đúc NFT bắt buộc phải kết nối ví Testnet thật (MetaMask / Rabby trên Ethereum hoặc Base Sepolia, hoặc ví Cardano Preprod).', en: 'Minting requires a real Testnet wallet (MetaMask / Rabby on Ethereum or Base Sepolia, or Cardano Preprod).', zh: '铸造 NFT 必须连接真实的测试网钱包（Ethereum 或 Base Sepolia 上的 MetaMask / Rabby，或 Cardano Preprod 钱包）。' }),
     };
   }
 
@@ -234,17 +223,13 @@ export async function mintExclusiveBookNft(params: {
     if (!evmState || !window.ethereum) {
       return {
         ok: false,
-        message: en
-          ? 'Please connect an EVM Testnet wallet (MetaMask / Rabby) first.'
-          : 'Vui lòng kết nối ví EVM Testnet (MetaMask / Rabby) trước khi đúc NFT.',
+        message: tx({ vi: 'Vui lòng kết nối ví EVM Testnet (MetaMask / Rabby) trước khi đúc NFT.', en: 'Please connect an EVM Testnet wallet (MetaMask / Rabby) first.', zh: '请先连接 EVM 测试网钱包（MetaMask / Rabby），再铸造 NFT。' }),
       };
     }
     if (!realContract.startsWith('0x') || realContract.length !== 42) {
       return {
         ok: false,
-        message: en
-          ? `VNECertificateNFT smart contract is not configured yet for ${evmState.networkName}. Deploy contracts/VNECertificateNFT.sol and set VITE_VNE_NFT_CONTRACT_SEPOLIA.`
-          : `Chưa cấu hình địa chỉ Smart Contract VNECertificateNFT cho mạng ${evmState.networkName}. Cần deploy contracts/VNECertificateNFT.sol lên Sepolia và khai báo VITE_VNE_NFT_CONTRACT_SEPOLIA.`,
+        message: tx({ vi: `Chưa cấu hình địa chỉ Smart Contract VNECertificateNFT cho mạng ${evmState.networkName}. Cần deploy contracts/VNECertificateNFT.sol lên Sepolia và khai báo VITE_VNE_NFT_CONTRACT_SEPOLIA.`, en: `VNECertificateNFT smart contract is not configured yet for ${evmState.networkName}. Deploy contracts/VNECertificateNFT.sol and set VITE_VNE_NFT_CONTRACT_SEPOLIA.`, zh: `尚未为 ${evmState.networkName} 配置 VNECertificateNFT 智能合约。请部署 contracts/VNECertificateNFT.sol 并设置 VITE_VNE_NFT_CONTRACT_SEPOLIA。` }),
       };
     }
 
@@ -331,9 +316,7 @@ export async function mintExclusiveBookNft(params: {
       return {
         ok: false,
         existingOwner: winner,
-        message: en
-          ? 'Another reader just claimed this Book NFT moments ago! First-to-mint ownership applies.'
-          : 'Một độc giả khác vừa đúc NFT sách này trước bạn! Nguyên tắc ai đúc trước sở hữu trước.',
+        message: tx({ vi: 'Một độc giả khác vừa đúc NFT sách này trước bạn! Nguyên tắc ai đúc trước sở hữu trước.', en: 'Another reader just claimed this Book NFT moments ago! First-to-mint ownership applies.', zh: '刚刚有另一位读者抢先铸造了这本书的 NFT！先铸造者先拥有。' }),
       };
     }
   } catch {
@@ -342,13 +325,11 @@ export async function mintExclusiveBookNft(params: {
 
   const current = safeReadRegistry();
   safeWriteRegistry([...current, record]);
-  awardPracticePoints(15, en ? `Claimed 1-of-1 Book NFT: ${params.bookTitle}` : `Sở hữu NFT Sách Độc bản: ${params.bookTitle}`);
+  awardPracticePoints(15, tx({ vi: `Sở hữu NFT Sách Độc bản: ${params.bookTitle}`, en: `Claimed 1-of-1 Book NFT: ${params.bookTitle}`, zh: `拥有 1/1 独家图书 NFT：${params.bookTitle}` }));
 
   return {
     ok: true,
     record,
-    message: en
-      ? `Congratulations! You are the first & exclusive NFT owner of "${params.bookTitle}" (+15 VNE Points).`
-      : `Chúc mừng! Bạn là chủ sở hữu NFT Độc bản đầu tiên của cuốn "${params.bookTitle}" (+15 VNE Points).`,
+    message: tx({ vi: `Chúc mừng! Bạn là chủ sở hữu NFT Độc bản đầu tiên của cuốn "${params.bookTitle}" (+15 VNE Points).`, en: `Congratulations! You are the first & exclusive NFT owner of "${params.bookTitle}" (+15 VNE Points).`, zh: `恭喜！您是《${params.bookTitle}》首位且唯一的 NFT 所有者（+15 VNE 积分）。` }),
   };
 }
