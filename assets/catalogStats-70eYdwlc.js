@@ -1,0 +1,1 @@
+import{aE as t}from"./index-B_A6RUbm.js";const a=JSON.parse('{"posts":216,"pages":58,"products":129,"courses":10,"glossary_terms":487,"comments":0,"media":579,"exam_banks":3,"redirects":21}'),e=a;function r(s){return t("stats",e,s)}export{r as g};

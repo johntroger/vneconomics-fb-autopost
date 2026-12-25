@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-24T02:41:45.703Z",
+  "updatedAt": "2026-12-25T00:48:52.756Z",
   "items": [
     {
       "slug": "wfp-building-blocks-phoi-hop-cuu-tro",
@@ -280,6 +280,53 @@
           ],
           "correctIndex": 1,
           "explanation": "8.093亿美元减去2.38亿美元，净流入5.713亿美元。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "tin-tai-san-so-ngay-2026-12-25",
+      "pillar_slug": "tin-tai-san-so",
+      "title": {
+        "vi": "Tài sản số 25/12 – Bitcoin tăng 4,81%, đáo hạn quyền chọn Giáng sinh",
+        "en": "Digital assets Dec 25 – Bitcoin rises 4.81% ahead of options expiry",
+        "zh": "12月25日数字资产早报：比特币涨4.81%，迎圣诞期权到期"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Bitcoin chốt ngày 24/12/2026 theo giờ UTC ở mức nào trên CoinPaprika?",
+          "options": [
+            "44.996,03 USD",
+            "47.004,74 USD",
+            "47.993,40 USD",
+            "49.264,21 USD"
+          ],
+          "correctIndex": 3,
+          "explanation": "CoinPaprika ghi nhận giá chốt UTC ngày 24/12 của Bitcoin là 49.264,21 USD, tăng 4,81% so với ngày 23/12.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "What was Bitcoin’s December 24, 2026 UTC closing price on CoinPaprika?",
+          "options": [
+            "$44,996.03",
+            "$47,004.74",
+            "$47,993.40",
+            "$49,264.21"
+          ],
+          "correctIndex": 3,
+          "explanation": "CoinPaprika recorded a December 24 UTC close of $49,264.21, up 4.81% from December 23.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "CoinPaprika记录的比特币2026年12月24日世界时收盘价是多少？",
+          "options": [
+            "44,996.03美元",
+            "47,004.74美元",
+            "47,993.40美元",
+            "49,264.21美元"
+          ],
+          "correctIndex": 3,
+          "explanation": "CoinPaprika数据显示，比特币12月24日世界时收于49,264.21美元，较前日上涨4.81%。",
           "diagnosticTag": "nham-lan-khai-niem"
         }
       }
@@ -1127,6 +1174,53 @@
           "correctIndex": 2,
           "explanation": "Robin将明确任务交给Sol，开放式任务交给Opus，平均成本从1.94美元降至1.13美元。",
           "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "tin-ai-ngay-2026-12-25",
+      "pillar_slug": "tin-tri-tue-nhan-tao",
+      "title": {
+        "vi": "Bản tin AI 25/12/2026: Tác nhân chiếm 76% sản lượng doanh nghiệp, 4 bang Mỹ kiện 9 hãng AI",
+        "en": "AI News Dec 25, 2026: Agents Hit 76% of Enterprise Output, 4 U.S. States Sue 9 AI Labs",
+        "zh": "2026年12月25日AI晨报：智能体占企业输出76%，美国四州起诉九家AI机构"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Theo báo cáo Enterprise Signals của OpenAI, sản phẩm tác nhân chiếm bao nhiêu phần trăm lượng token đầu ra của khách hàng doanh nghiệp vào cuối tháng 11/2026?",
+          "options": [
+            "38%",
+            "62%",
+            "76%",
+            "82%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Báo cáo ghi nhận mức trung bình toàn khối doanh nghiệp đạt 76% vào cuối tháng 11/2026, tăng gấp đôi từ mức 38% sáu tháng trước đó.",
+          "diagnosticTag": "ngu-canh-vi-mo"
+        },
+        "en": {
+          "prompt": "According to OpenAI’s Enterprise Signals report, what share of enterprise output tokens came from agentic products by late November 2026?",
+          "options": [
+            "38%",
+            "62%",
+            "76%",
+            "82%"
+          ],
+          "correctIndex": 2,
+          "explanation": "OpenAI reported an overall enterprise average of 76% by late November 2026, doubling from 38% six months earlier.",
+          "diagnosticTag": "ngu-canh-vi-mo"
+        },
+        "zh": {
+          "prompt": "根据OpenAI《Enterprise Signals》报告，截至2026年11月底，智能体产品占企业输出token的比例是多少？",
+          "options": [
+            "38%",
+            "62%",
+            "76%",
+            "82%"
+          ],
+          "correctIndex": 2,
+          "explanation": "报告显示企业整体平均占比达到76%，较六个月前的38%翻了一倍。",
+          "diagnosticTag": "ngu-canh-vi-mo"
         }
       }
     },
@@ -2348,6 +2442,53 @@
           ],
           "explanation": "两个周五收盘点位分别为1,659.55和1,660.10，相差0.55点。",
           "correctIndex": 1,
+          "diagnosticTag": "ngu-canh-vi-mo"
+        }
+      }
+    },
+    {
+      "slug": "kinh-te-viet-nam-ngay-2026-12-25",
+      "pillar_slug": "tin-kinh-te-viet-nam",
+      "title": {
+        "vi": "Kinh tế 25/12: Xăng dầu tăng giá, VN-Index rời mốc 1.600 điểm",
+        "en": "Vietnam, 25 December: Fuel prices rise, VN-Index slips below 1,600",
+        "zh": "越南12月25日经济晨报：成品油上调，VN指数跌破1,600点"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Trong kỳ điều hành từ 15 giờ ngày 24/12/2026, giá trần xăng E10 RON95-III được ấn định ở mức nào?",
+          "options": [
+            "17.903 đồng/lít",
+            "18.044 đồng/lít",
+            "18.631 đồng/lít",
+            "22.357 đồng/lít"
+          ],
+          "correctIndex": 2,
+          "explanation": "Từ 15 giờ ngày 24/12/2026, giá trần E10 RON95-III tăng 587 đồng lên 18.631 đồng/lít.",
+          "diagnosticTag": "ngu-canh-vi-mo"
+        },
+        "en": {
+          "prompt": "Under the adjustment effective 3:00 p.m. on 24 December 2026, what is the retail price cap for E10 RON95-III?",
+          "options": [
+            "VND 17,903 per liter",
+            "VND 18,044 per liter",
+            "VND 18,631 per liter",
+            "VND 22,357 per liter"
+          ],
+          "correctIndex": 2,
+          "explanation": "From 3:00 p.m. on 24 December 2026, E10 RON95-III rose by VND 587 to VND 18,631 per liter.",
+          "diagnosticTag": "ngu-canh-vi-mo"
+        },
+        "zh": {
+          "prompt": "自2026年12月24日15时起生效的调价中，E10 RON95-III汽油零售上限是多少？",
+          "options": [
+            "17,903越南盾/升",
+            "18,044越南盾/升",
+            "18,631越南盾/升",
+            "22,357越南盾/升"
+          ],
+          "correctIndex": 2,
+          "explanation": "自2026年12月24日15时起，E10 RON95-III汽油每升上调587盾至18,631越南盾。",
           "diagnosticTag": "ngu-canh-vi-mo"
         }
       }
