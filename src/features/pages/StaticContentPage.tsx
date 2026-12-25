@@ -236,8 +236,8 @@ export const StaticContentPage: React.FC<{ forcedSlug?: string }> = ({ forcedSlu
             }),
             desc: tx({
               vi: 'Học miễn phí 10 khóa học chuyên sâu kèm slide PPT/PDF và chứng chỉ NFT Testnet.',
-              en: 'Access 10 structured courses with PPT/PDF decks and 59+ free digital resources.',
-              zh: '畅学 10 门结构化专业课程（含 PPT/PDF 讲义）与 59+ 开放数字馆藏。',
+              en: 'Access 10 structured courses with PPT/PDF decks and 129 free digital resources.',
+              zh: '畅学 10 门结构化专业课程（含 PPT/PDF 讲义）与 129 种开放数字馆藏。',
             }),
             btn: tx({
               vi: 'Vào Học viện VNEconomics →',

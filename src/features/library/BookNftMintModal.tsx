@@ -38,7 +38,7 @@ export const BookNftMintModal: React.FC<BookNftMintModalProps> = ({
   onClose,
   onClaimed,
 }) => {
-  const { isEn } = useTranslation();
+  useTranslation();
   const profile = getSavedProfile();
 
   const [ownerName, setOwnerName] = useState(() => (profile?.displayName || '').slice(0, 24));
@@ -163,7 +163,7 @@ export const BookNftMintModal: React.FC<BookNftMintModalProps> = ({
           <div className="p-3.5 rounded-xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 text-xs text-amber-900 dark:text-amber-200 flex items-start gap-2.5">
             <ShieldCheck className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
             <span>
-              {tx({ vi: "Nguyên tắc Độc bản 1-of-1: Mỗi cuốn sách trong thư viện VNEconomics chỉ có DUY NHẤT 1 NFT gốc. Ai đúc NFT trước sẽ trở thành chủ sở hữu đầu tiên và duy nhất trong thế giới VNEconomics.", en: "1-of-1 Exclusivity Rule: Every book in VNEconomics has only ONE Master NFT. Whoever mints first holds permanent exclusive ownership in the VNEconomics registry.", zh: "1-of-1 专属规则：VNEconomics 中的每本书只有 ONE 个主 NFT。谁先铸造，谁就拥有 VNEconomics 注册表中的永久专属所有权。" })}
+              {tx({ vi: "Nguyên tắc Độc bản 1-of-1: Mỗi cuốn sách trong thư viện VNEconomics chỉ có DUY NHẤT 1 NFT gốc. Ai đúc NFT trước sẽ trở thành chủ sở hữu đầu tiên và duy nhất trong thế giới VNEconomics.", en: "1-of-1 Exclusivity Rule: Every book in VNEconomics has only ONE Master NFT. Whoever mints first holds permanent exclusive ownership in the VNEconomics registry.", zh: "1/1 独家规则：VNEconomics 图书馆中的每本书只有唯一一枚原始 NFT。谁先铸造，谁就成为 VNEconomics 登记册中首位且唯一的永久所有者。" })}
             </span>
           </div>
 
@@ -271,7 +271,7 @@ export const BookNftMintModal: React.FC<BookNftMintModalProps> = ({
                   )}
                   {mintingMode === 'evm'
                     ? tx({ vi: "Đang xác nhận đúc On-Chain trên ví Testnet...", en: "Confirming On-Chain Mint in Wallet...", zh: "正在钱包中确认链上铸造..." })
-                    : tx({ vi: "Đúc NFT Sách On-Chain qua Ví EVM Testnet (Sepolia)", en: "Mint 1-of-1 Book NFT via EVM Testnet (Sepolia)", zh: "通过 EVM 测试网 (Sepolia) 铸造 1-of-1 图书 NFT" })}
+                    : tx({ vi: "Đúc NFT Sách On-Chain qua Ví EVM Testnet (Sepolia)", en: "Mint 1-of-1 Book NFT via EVM Testnet (Sepolia)", zh: "通过 EVM 测试网 (Sepolia) 铸造 1/1 图书 NFT" })}
                 </button>
 
                 {cardanoWallets.length > 0 ? (
@@ -282,9 +282,11 @@ export const BookNftMintModal: React.FC<BookNftMintModalProps> = ({
                     className="w-full py-2.5 px-3 rounded-xl border border-slate-300 dark:border-ink-700 bg-slate-50 dark:bg-ink-800 hover:border-[#146EBE] text-xs font-semibold inline-flex items-center justify-center gap-1.5 disabled:opacity-50"
                   >
                     <Sparkles className="w-3.5 h-3.5 text-editorial-navy dark:text-sky-400" />
-                    {isEn
-                      ? `Mint via Cardano Preprod (${cardanoWallets[0].toUpperCase()})`
-                      : `Đúc qua Ví Cardano Preprod (${cardanoWallets[0].toUpperCase()})`}
+                    {tx({
+                      vi: `Đúc qua Ví Cardano Preprod (${cardanoWallets[0].toUpperCase()})`,
+                      en: `Mint via Cardano Preprod (${cardanoWallets[0].toUpperCase()})`,
+                      zh: `通过 Cardano Preprod 铸造（${cardanoWallets[0].toUpperCase()}）`,
+                    })}
                   </button>
                 ) : (
                   <Link

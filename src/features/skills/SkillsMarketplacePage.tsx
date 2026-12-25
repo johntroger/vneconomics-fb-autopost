@@ -1473,7 +1473,7 @@ export const SkillsMarketplacePage: React.FC = () => {
                       {tx({ vi: "Thư viện Sách & Giáo trình", en: "Ebook & Curriculum Library", zh: "电子书与课程库" })} <ChevronRight className="w-3.5 h-3.5" />
                     </div>
                     <p className="text-[11px] text-ink-500 dark:text-ink-400 mt-1">
-                      {tx({ vi: "60+ sách Kinh tế số, Blockchain, AI & Digital Marketing 0đ.", en: "59+ free ($0) Digital Economy, Blockchain, AI & Digital Marketing books.", zh: "59+ 本免费（¥0）数字经济、区块链、AI 与数字营销书籍。" })}
+                      {tx({ vi: "129 sách Kinh tế số, Blockchain, AI & Digital Marketing 0đ.", en: "129 free ($0) Digital Economy, Blockchain, AI & Digital Marketing books.", zh: "129 本免费（¥0）数字经济、区块链、AI 与数字营销书籍。" })}
                     </p>
                   </Link>
 

@@ -21,7 +21,7 @@ echo "- [Digital Marketing & Tăng trưởng](https://vneconomics.com/digital-ma
 echo "- [Nghiên cứu Khoa học & Học thuật](https://vneconomics.com/nghien-cuu-khoa-hoc/)\n\n";
 echo "## Phân hệ Dữ liệu & Học liệu Mở\n";
 echo "- [Trung tâm Dữ liệu Thị trường](https://vneconomics.com/thi-truong/) (Giá vàng, Crypto, Tỷ giá, Lãi suất, Chứng khoán)\n";
-echo "- [Thư viện 59+ Sách & AI Skills](https://vneconomics.com/thu-vien-sach/)\n";
+echo "- [Thư viện 129 Sách & AI Skills](https://vneconomics.com/thu-vien-sach/)\n";
 echo "- [Sàn Công nghệ — Phần cứng Thương mại & Giải pháp](https://vneconomics.com/san-cong-nghe/) (Flycam, Robot, Ví cứng, Máy in 3D, DLT, Lượng tử, Cloud, Zero Trust)\n";
 echo "- [Sàn AI Skills cho AI Agents](https://vneconomics.com/ai-skills/) (Kho SKILL.md Make-in-VNE & Top GitHub Repos)\n";
 echo "- [Luyện tập](https://vneconomics.com/luyen-tap/) (luyện tập miễn phí 5 lĩnh vực: trắc nghiệm có khai mức tự tin, 25 dạng bài tính toán có lời giải, thẻ ghi nhớ xếp lịch FSRS, kho câu sai, thi thử có tính giờ)\n";

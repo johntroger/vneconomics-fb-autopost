@@ -581,10 +581,12 @@ export const AcademyPage: React.FC = () => {
                     <div className="py-16 text-center space-y-2 text-xs text-ink-500">
                       <FileText className="w-10 h-10 mx-auto text-ink-400" />
                       <p>
-                        {isEn ? (
-                          <>No public PPT/PDF slides attached to this course yet. Explore more books in our <Link to="/thu-vien-sach/" className="text-[#146EBE] underline font-semibold">59+ Books &amp; PDF Library</Link>.</>
+                        {lang === 'zh' ? (
+                          <>本课程暂未附公开的 PPT/PDF 课件。您可以前往<Link to="/thu-vien-sach/" className="text-[#146EBE] underline font-semibold">图书与 PDF 资料库</Link>查找更多资料。</>
+                        ) : isEn ? (
+                          <>No public PPT/PDF slides attached to this course yet. Explore more books in our <Link to="/thu-vien-sach/" className="text-[#146EBE] underline font-semibold">Books &amp; PDF Library</Link>.</>
                         ) : (
-                          <>Khóa học này chưa có tệp PPT/PDF gắn sẵn ở mô tả công khai. Bạn có thể tải thêm tài liệu ở <Link to="/thu-vien-sach/" className="text-[#146EBE] underline font-semibold">Thư viện 59+ Sách &amp; PDF</Link>.</>
+                          <>Khóa học này chưa có tệp PPT/PDF gắn sẵn ở mô tả công khai. Bạn có thể tải thêm tài liệu ở <Link to="/thu-vien-sach/" className="text-[#146EBE] underline font-semibold">Thư viện Sách &amp; PDF</Link>.</>
                         )}
                       </p>
                     </div>

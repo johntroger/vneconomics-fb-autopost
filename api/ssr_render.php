@@ -139,7 +139,7 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
 
     // 2. Chi tiết Sản phẩm (/product/<slug>/)
     if (count($segments) >= 2 && $segments[0] === 'product') {
-        $resolved = vneSsrResolveProduct($pdo, vneSanitizeSlug($segments[1]), $baseUrl, $canonical, $desc);
+        $resolved = vneSsrResolveProduct($pdo, vneSanitizeSlug($segments[1]), $baseUrl, $canonical, $desc, $isZh ? 'zh' : ($isEn ? 'en' : 'vi'));
         if ($resolved) {
             $title = $resolved['title'];
             $desc = $resolved['desc'];
@@ -147,6 +147,14 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             $bodyHtml = $resolved['bodyHtml'];
             $schemas[] = $resolved['schema'];
         }
+    }
+    // 2b. Trang danh sách Thư viện sách (/thu-vien-sach/)
+    elseif ($rawRoute === 'thu-vien-sach') {
+        $lib = vneSsrLibrary($isZh ? 'zh' : ($isEn ? 'en' : 'vi'), $baseUrl . $localePrefix, $canonical);
+        $title = $lib['title'];
+        $desc = $lib['desc'];
+        $bodyHtml = $lib['bodyHtml'];
+        $schemas[] = $lib['schema'];
     }
     // 3. Chi tiết Khóa học (/course/<slug>/)
     elseif (count($segments) >= 2 && $segments[0] === 'course') {

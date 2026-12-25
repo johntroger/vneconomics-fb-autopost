@@ -38,7 +38,7 @@ export const en: LocaleDictionary = {
     complianceHeading: 'Standards & Transparency',
     marketData: 'Live Market Data Hub',
     techMallLink: 'Tech Mall (Hardware & Solutions)',
-    libraryLink: '59 Books & AI Skills Library',
+    libraryLink: 'Books & AI Skills Library',
     academyLink: '10 Free Academy Courses',
     glossaryLink: 'Glossary',
     web3HubLink: 'Web3 Hub',
