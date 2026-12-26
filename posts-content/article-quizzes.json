@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26T00:29:55.482Z",
+  "updatedAt": "2026-12-26T11:00:44.803Z",
   "items": [
     {
       "slug": "wfp-building-blocks-phoi-hop-cuu-tro",
@@ -97,6 +97,53 @@
       }
     },
     {
+      "slug": "uu-dai-khach-hang-quay-lai",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "Khách ngừng mua: Khi nào nên gửi ưu đãi quay lại?",
+        "en": "When Should You Send a Win-Back Offer to Inactive Customers?",
+        "zh": "顾客停止购买后，什么时候该发送回购优惠？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Nhóm ưu đãi mua lại nhiều hơn nhưng đóng góp thấp hơn đối chứng thì nên hiểu thế nào?",
+          "options": [
+            "Chắc chắn nên tăng ưu đãi",
+            "Chưa có cơ sở mở rộng chỉ từ tỷ lệ mua lại",
+            "Nhóm đối chứng không cần thiết",
+            "Chỉ cần đếm người mở email"
+          ],
+          "correctIndex": 1,
+          "explanation": "Quyết định cần dựa trên đóng góp tăng thêm và độ bất định, không chỉ số người mua lại.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "An offer increases repeat purchases but lowers contribution versus control. What follows?",
+          "options": [
+            "Increase the discount immediately",
+            "Repeat rate alone does not justify scaling",
+            "A control group is unnecessary",
+            "Only email opens matter"
+          ],
+          "correctIndex": 1,
+          "explanation": "The decision requires incremental contribution and uncertainty, rather than returning-buyer counts alone.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "优惠组回购更多但贡献低于对照组，应如何理解？",
+          "options": [
+            "立即扩大优惠",
+            "不能仅凭回购率决定扩大",
+            "不需要对照组",
+            "只看邮件打开数"
+          ],
+          "correctIndex": 1,
+          "explanation": "应根据增量贡献和不确定性决定，而不是只看回购人数。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
       "slug": "ups-orion-toi-uu-tuyen-giao-hang",
       "pillar_slug": "kinh-te-so",
       "title": {
@@ -186,6 +233,53 @@
           ],
           "correctIndex": 2,
           "explanation": "价值需要可问责的行动。改变决策权限和流程是转型能力的一部分。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "tong-chi-phi-phan-mem-thue-bao",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "Phần mềm thuê bao rẻ nhưng triển khai đắt: Tính tổng chi phí thế nào?",
+        "en": "Cheap Subscription, Costly Rollout: Calculate Software Ownership Cost",
+        "zh": "订阅便宜，实施却很贵：如何计算软件总成本？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Vì sao không thể chọn phần mềm chỉ bằng giá thuê bao mỗi tháng?",
+          "options": [
+            "Vì gói đắt luôn tốt hơn",
+            "Vì triển khai, vận hành và rời hệ thống cũng tạo chi phí",
+            "Vì không cần xét số người dùng",
+            "Vì đào tạo luôn miễn phí"
+          ],
+          "correctIndex": 1,
+          "explanation": "Tổng chi phí cần bao gồm toàn bộ khoản liên quan trên cùng phạm vi và thời hạn, rồi cân nhắc khả năng đáp ứng nhu cầu.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "Why is monthly subscription price insufficient for selecting software?",
+          "options": [
+            "The expensive option is always better",
+            "Implementation, operations and exit also create costs",
+            "User numbers never matter",
+            "Training is always free"
+          ],
+          "correctIndex": 1,
+          "explanation": "Compare the full relevant cost over the same scope and horizon, then assess whether each option meets the need.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "为什么不能只按每月订阅价格选择软件？",
+          "options": [
+            "越贵一定越好",
+            "实施、运行和退出也会产生费用",
+            "用户数量不重要",
+            "培训总是免费"
+          ],
+          "correctIndex": 1,
+          "explanation": "应在相同范围和期限内比较完整相关成本，再判断是否满足需求。",
           "diagnosticTag": "nham-lan-khai-niem"
         }
       }
@@ -2071,6 +2165,53 @@
       }
     },
     {
+      "slug": "thong-nhat-chi-so-doanh-thu",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "Dashboard báo doanh thu khác nhau: Thống nhất chỉ số từ đâu?",
+        "en": "Dashboards Disagree on Revenue: Where Should Reconciliation Start?",
+        "zh": "看板收入不一致：从哪里开始统一指标？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Một đơn được nối với hai giao dịch thanh toán có thể gây lỗi gì?",
+          "options": [
+            "Luôn giảm doanh thu còn một nửa",
+            "Nhân đôi tiền hàng nếu cộng trên dữ liệu sau nối",
+            "Không có rủi ro nào",
+            "Tự động loại đơn hủy"
+          ],
+          "correctIndex": 1,
+          "explanation": "Nếu mức chi tiết không được kiểm soát, giá trị đơn có thể bị lặp trên nhiều dòng thanh toán và bị cộng nhiều lần.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "What can happen when one order is joined to two payment transactions?",
+          "options": [
+            "Revenue always halves",
+            "Order value can be counted twice in a later sum",
+            "There is no risk",
+            "Canceled orders disappear automatically"
+          ],
+          "correctIndex": 1,
+          "explanation": "An uncontrolled grain change can repeat order value across payment rows and lead to double counting.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "一个订单连接两笔付款后可能发生什么？",
+          "options": [
+            "收入一定减半",
+            "后续求和时订单金额可能重复计算",
+            "没有任何风险",
+            "取消订单会自动消失"
+          ],
+          "correctIndex": 1,
+          "explanation": "粒度变化失控会使订单金额在多行付款记录重复，造成多次累加。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
       "slug": "tai-lap-nghien-cuu-kiem-tra-ket-qua",
       "pillar_slug": "nghien-cuu-khoa-hoc",
       "title": {
@@ -2301,6 +2442,53 @@
           ],
           "correctIndex": 2,
           "explanation": "产量和运营条件会影响总消耗量。在将改进归因于数字化之前，需要确保在可比条件下进行评估。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "roas-cao-loi-nhuan-thap",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "ROAS cao nhưng lợi nhuận thấp: Kiểm tra chi phí nào?",
+        "en": "High ROAS, Low Profit: Which Costs Should You Check?",
+        "zh": "ROAS很高，利润却很低：应该检查哪些成本？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "ROAS bằng 5 có đủ để kết luận chiến dịch có lãi không?",
+          "options": [
+            "Có, vì lớn hơn 1",
+            "Chưa; cần trừ các chi phí và giảm trừ phù hợp",
+            "Có, nếu doanh thu tăng",
+            "Chỉ cần xem lượt nhấp"
+          ],
+          "correctIndex": 1,
+          "explanation": "ROAS chỉ so sánh giá trị ghi nhận với chi phí quảng cáo; phần đóng góp còn phụ thuộc doanh thu thuần, giá vốn và chi phí phục vụ.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "Does a ROAS of five establish that a campaign is profitable?",
+          "options": [
+            "Yes, because it exceeds one",
+            "No; reconcile revenue reductions and relevant costs",
+            "Yes, if revenue is growing",
+            "Only click counts matter"
+          ],
+          "correctIndex": 1,
+          "explanation": "ROAS compares recorded value with advertising cost; contribution also depends on net revenue, product costs and fulfillment expenses.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "ROAS为五能否证明广告盈利？",
+          "options": [
+            "能，因为大于一",
+            "不能，还需核对收入扣减和相关成本",
+            "能，只要收入增长",
+            "只看点击量即可"
+          ],
+          "correctIndex": 1,
+          "explanation": "ROAS比较记录价值和广告费用；贡献还取决于净收入、商品成本和履约费用。",
           "diagnosticTag": "nham-lan-khai-niem"
         }
       }
@@ -3528,6 +3716,100 @@
       }
     },
     {
+      "slug": "khao-sat-khach-cu-khach-moi",
+      "pillar_slug": "nghien-cuu-khoa-hoc",
+      "title": {
+        "vi": "Khảo sát khách hàng cũ có đại diện cho khách hàng mới?",
+        "en": "Can a Survey of Existing Customers Represent New Customers?",
+        "zh": "老顾客问卷能代表新顾客吗？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Tăng phản hồi từ cùng danh sách khách cũ có tự làm mẫu đại diện cho người mới chưa mua không?",
+          "options": [
+            "Có, nếu vượt 400 phản hồi",
+            "Không; nhóm mục tiêu vẫn có thể nằm ngoài khung mời",
+            "Có, nếu bảng hỏi ngắn",
+            "Chỉ cần thêm câu hỏi nhân khẩu học"
+          ],
+          "correctIndex": 1,
+          "explanation": "Nhiều phản hồi hơn không tự khắc phục việc nhóm cần nghiên cứu không có cơ hội được mời hoặc trả lời.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "Do more responses from the same existing-customer list automatically represent new nonbuyers?",
+          "options": [
+            "Yes, after 400 responses",
+            "No; the target group may remain outside the invitation frame",
+            "Yes, with a shorter questionnaire",
+            "Adding demographics is sufficient"
+          ],
+          "correctIndex": 1,
+          "explanation": "A larger response count does not automatically correct the exclusion of the group the research needs to understand.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "同一老客名单增加回答，能自动代表尚未购买的新访客吗？",
+          "options": [
+            "超过四百份就能",
+            "不能，目标群体可能仍不在邀请范围",
+            "问卷短就能",
+            "增加人口统计题即可"
+          ],
+          "correctIndex": 1,
+          "explanation": "更多回答不能自动纠正研究目标群体没有被邀请或参与机会的问题。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "khach-mua-lan-dau-co-lai-khong",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "Khách mua lần đầu có lãi không? Tính sau giảm giá và hoàn hàng",
+        "en": "Are First-Time Customers Profitable After Discounts and Returns?",
+        "zh": "首次购买的顾客赚钱吗？扣除折扣与退货后再计算"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Nhóm 100 khách đóng góp 15 triệu trước thu hút và tốn 18 triệu để thu hút thì kết quả là gì?",
+          "options": [
+            "Lãi 15 triệu",
+            "Âm 3 triệu sau thu hút, trước chi phí cố định",
+            "Lãi 3 triệu",
+            "Không cần tính chi phí thu hút"
+          ],
+          "correctIndex": 1,
+          "explanation": "Phần đóng góp sau thu hút bằng 15 − 18 = âm 3 triệu đồng; chưa trừ các chi phí cố định.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "A cohort contributes 15 million before acquisition, which costs 18 million. What remains?",
+          "options": [
+            "A profit of 15 million",
+            "Negative 3 million after acquisition, before fixed costs",
+            "A profit of 3 million",
+            "Acquisition costs can be ignored"
+          ],
+          "correctIndex": 1,
+          "explanation": "Contribution after acquisition is 15 − 18 = negative 3 million, before fixed overhead.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "获客前贡献一千五百万，获客费用一千八百万，结果是什么？",
+          "options": [
+            "盈利一千五百万",
+            "获客后贡献负三百万，尚未扣固定费用",
+            "盈利三百万",
+            "不用考虑获客费用"
+          ],
+          "correctIndex": 1,
+          "explanation": "获客后贡献为15 − 18 = 负三百万，尚未扣除固定管理费用。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
       "slug": "graphcast-du-bao-thoi-tiet-quyet-dinh",
       "pillar_slug": "ai-cong-nghe",
       "title": {
@@ -3664,6 +3946,100 @@
           ],
           "correctIndex": 2,
           "explanation": "应比较不同条件下的总结果。仅凭付费点击无法确定是否产生了额外销售。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "diem-hai-long-thay-doi-nguoi-tra-loi",
+      "pillar_slug": "nghien-cuu-khoa-hoc",
+      "title": {
+        "vi": "Điểm hài lòng tăng: Do dịch vụ tốt hơn hay người trả lời thay đổi?",
+        "en": "Satisfaction Scores Rise: Better Service or Different Respondents?",
+        "zh": "满意度上升：服务改善，还是回答者变了？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Vì sao điểm chung tăng từ 3,3 lên 4,2 trong ví dụ dù điểm từng nhóm giữ nguyên?",
+          "options": [
+            "Do mọi khách đều hài lòng hơn",
+            "Do tỷ trọng khách cũ có điểm cao tăng trong mẫu trả lời",
+            "Do thang điểm đổi sang 10",
+            "Do chứng minh được quan hệ nhân quả"
+          ],
+          "correctIndex": 1,
+          "explanation": "Trung bình chung thay đổi do tỷ trọng hai nhóm thay đổi; riêng điểm trong mỗi nhóm vẫn giữ nguyên.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "Why does the example overall score rise from 3.3 to 4.2 while group scores stay unchanged?",
+          "options": [
+            "Every customer became more satisfied",
+            "Higher-scoring existing customers became a larger share of respondents",
+            "The scale changed to ten",
+            "The result proves causality"
+          ],
+          "correctIndex": 1,
+          "explanation": "The group weights changed while each group mean remained constant.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "组内分数不变，总分为何从3.3上升至4.2？",
+          "options": [
+            "所有顾客都更满意",
+            "高分老客在回答者中占比提高",
+            "改为十分量表",
+            "已经证明因果关系"
+          ],
+          "correctIndex": 1,
+          "explanation": "两个群体的权重改变，而每个群体的平均分保持不变。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "chon-quy-trinh-tu-dong-hoa",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "Chọn quy trình nào để tự động hóa trước?",
+        "en": "Which Business Process Should You Automate First?",
+        "zh": "应该先自动化哪个业务流程？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Trong ví dụ, giải phóng 56,67 giờ có đồng nghĩa tiết kiệm ngay tiền lương không?",
+          "options": [
+            "Có, luôn giảm đúng số tiền đó",
+            "Không; cần phân biệt công suất với tiền mặt tránh chi",
+            "Có, miễn có phần mềm",
+            "Chỉ cần đếm hồ sơ tự động"
+          ],
+          "correctIndex": 1,
+          "explanation": "Giờ được giải phóng là công suất; tiền mặt chỉ giảm nếu thực sự tránh được khoản chi hoặc sử dụng nguồn lực theo mục tiêu rõ ràng.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "Does releasing 56.67 working hours automatically save that amount in wages?",
+          "options": [
+            "Yes, always",
+            "No; released capacity differs from avoidable cash spending",
+            "Yes, if software is installed",
+            "Only automated case counts matter"
+          ],
+          "correctIndex": 1,
+          "explanation": "Released hours are capacity. Cash spending falls only when an expense is actually avoided; redeployment needs an explicit operational objective.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "释放56.67小时是否等于立即节省相应工资？",
+          "options": [
+            "始终等于",
+            "不等于，应区分产能与可避免现金支出",
+            "安装软件就等于",
+            "只看自动处理数量"
+          ],
+          "correctIndex": 1,
+          "explanation": "释放工时代表产能；只有真正避免支出才形成现金节省，重新分配资源也需明确目标。",
           "diagnosticTag": "nham-lan-khai-niem"
         }
       }
@@ -3853,6 +4229,100 @@
           "correctIndex": 2,
           "explanation": "组间对比可能包含了被置换的需求。推广效果的评估需要采用适合市场关联性的设计。",
           "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "ai-trich-xuat-hoa-don-kiem-tra",
+      "pillar_slug": "ai-cong-nghe",
+      "title": {
+        "vi": "AI trích xuất hóa đơn: Khi nào cần người kiểm tra lại?",
+        "en": "AI Invoice Extraction: When Should a Human Check the Result?",
+        "zh": "AI提取发票信息：什么时候需要人工复核？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Hệ thống cho 180 hóa đơn đi thẳng nhưng 3 hóa đơn sai tổng tiền. Cần theo dõi gì?",
+          "options": [
+            "Chỉ tỷ lệ đi thẳng 90%",
+            "Lỗi lọt qua trong nhánh đi thẳng và hậu quả của chúng",
+            "Chỉ tốc độ đọc chữ",
+            "Chỉ số hóa đơn bị đánh dấu"
+          ],
+          "correctIndex": 1,
+          "explanation": "Tỷ lệ sai quan sát là 3 / 180; cần xem loại lỗi và hậu quả, đồng thời tiếp tục kiểm tra dữ liệu mới.",
+          "diagnosticTag": "ao-giac-ai"
+        },
+        "en": {
+          "prompt": "Three of 180 accepted invoices have incorrect totals. What should be monitored?",
+          "options": [
+            "Only the 90% acceptance rate",
+            "Escaped errors and their consequences in the accepted branch",
+            "Only reading speed",
+            "Only flagged invoice counts"
+          ],
+          "correctIndex": 1,
+          "explanation": "The observed error rate is 3 / 180. Examine error types and consequences and continue evaluating new documents.",
+          "diagnosticTag": "ao-giac-ai"
+        },
+        "zh": {
+          "prompt": "一百八十份自动接受发票中三份总额错误，应监控什么？",
+          "options": [
+            "只看90%通过率",
+            "自动接受分支漏错及其后果",
+            "只看识字速度",
+            "只看被标记数量"
+          ],
+          "correctIndex": 1,
+          "explanation": "观察错误率为3 / 180，还应分析错误类型和后果，并持续检查新文件。",
+          "diagnosticTag": "ao-giac-ai"
+        }
+      }
+    },
+    {
+      "slug": "ai-phan-loai-phan-hoi-khach-hang",
+      "pillar_slug": "ai-cong-nghe",
+      "title": {
+        "vi": "AI phân loại phản hồi khách hàng: Kiểm tra độ chính xác thế nào?",
+        "en": "AI Customer Feedback Classification: How Should Accuracy Be Tested?",
+        "zh": "AI给客户反馈分类：应该怎样检验准确性？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Mô hình gán tất cả phản hồi thành thông thường trong bộ có 50 khiếu nại khẩn cấp thì recall khẩn cấp là bao nhiêu?",
+          "options": [
+            "95%",
+            "0%",
+            "50%",
+            "100%"
+          ],
+          "correctIndex": 1,
+          "explanation": "Không nhận ra bất kỳ khiếu nại khẩn cấp nào nên recall bằng 0 / 50 = 0%, dù độ chính xác tổng thể có thể đạt 95%.",
+          "diagnosticTag": "ao-giac-ai"
+        },
+        "en": {
+          "prompt": "A model labels every comment routine and misses all 50 urgent complaints. What is urgent recall?",
+          "options": [
+            "95%",
+            "0%",
+            "50%",
+            "100%"
+          ],
+          "correctIndex": 1,
+          "explanation": "Urgent recall is 0 / 50 = 0%, even though overall accuracy may be 95%.",
+          "diagnosticTag": "ao-giac-ai"
+        },
+        "zh": {
+          "prompt": "模型把所有评论判为普通，漏掉五十条紧急投诉，紧急召回率是多少？",
+          "options": [
+            "95%",
+            "0%",
+            "50%",
+            "100%"
+          ],
+          "correctIndex": 1,
+          "explanation": "紧急召回率为0 / 50 = 0%，即使总体准确率可能达到95%。",
+          "diagnosticTag": "ao-giac-ai"
         }
       }
     },
