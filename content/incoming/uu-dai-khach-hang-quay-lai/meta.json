@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "uu-dai-khach-hang-quay-lai",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2026-12-26T17:55:02+07:00",
+  "reading_minutes": 4,
+  "title": {
+    "vi": "Khách ngừng mua: Khi nào nên gửi ưu đãi quay lại?",
+    "en": "When Should You Send a Win-Back Offer to Inactive Customers?",
+    "zh": "顾客停止购买后，什么时候该发送回购优惠？"
+  },
+  "excerpt": {
+    "vi": "Thiết kế thử nghiệm ưu đãi khách quay lại theo chu kỳ mua. Đo phần đóng góp tăng thêm và tránh giảm giá cho người vốn sẽ tự mua lại.",
+    "en": "Test win-back offers against an appropriate control group. Use product purchase cycles and incremental contribution instead of relying on repeat-order counts.",
+    "zh": "按产品购买周期识别沉默顾客，通过对照组测试回购优惠，检查增量贡献，避免向本来就会再次购买的人过度让利。"
+  },
+  "tldr": {
+    "vi": "Ưu đãi quay lại chỉ đáng mở rộng khi tạo thêm phần đóng góp so với cách chăm sóc hiện tại. Hãy xác định khách chậm mua theo chu kỳ sản phẩm và thử với một nhóm đối chứng.",
+    "en": "Scale a win-back offer only when it adds contribution relative to existing customer care. Define inactivity using purchase cycles and evaluate eligible customers against a control group.",
+    "zh": "回购优惠只有相对现有维护方式增加贡献时才值得扩大。应按产品周期定义沉默客户，预设观察期，并与对照组比较。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Ưu đãi khách quay lại: Đo phần đóng góp tăng thêm",
+      "en": "Win-Back Offers: Measure Incremental Contribution",
+      "zh": "回购优惠：用增量贡献评估效果"
+    },
+    "description": {
+      "vi": "Thiết kế thử nghiệm ưu đãi khách quay lại theo chu kỳ mua. Đo phần đóng góp tăng thêm và tránh giảm giá cho người vốn sẽ tự mua lại.",
+      "en": "Test win-back offers against an appropriate control group. Use product purchase cycles and incremental contribution instead of relying on repeat-order counts.",
+      "zh": "按产品购买周期识别沉默顾客，通过对照组测试回购优惠，检查增量贡献，避免向本来就会再次购买的人过度让利。"
+    }
+  },
+  "featured_image": {
+    "file": "uu-dai-khach-hang-quay-lai-cover.webp",
+    "alt": {
+      "vi": "Chủ cửa hàng xem các nhóm thẻ khách hàng và một thẻ ưu đãi quay lại.",
+      "en": "A shopkeeper reviewing customer card groups and a single win-back offer card.",
+      "zh": "店主查看不同客户卡片组和一张回购优惠卡。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Nhóm ưu đãi mua lại nhiều hơn nhưng đóng góp thấp hơn đối chứng thì nên hiểu thế nào?",
+        "a": "Quyết định cần dựa trên đóng góp tăng thêm và độ bất định, không chỉ số người mua lại."
+      }
+    ],
+    "en": [
+      {
+        "q": "An offer increases repeat purchases but lowers contribution versus control. What follows?",
+        "a": "The decision requires incremental contribution and uncertainty, rather than returning-buyer counts alone."
+      }
+    ],
+    "zh": [
+      {
+        "q": "优惠组回购更多但贡献低于对照组，应如何理解？",
+        "a": "应根据增量贡献和不确定性决定，而不是只看回购人数。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Nhóm đối chứng toàn cục và đo tác động thông điệp",
+        "publisher": "Braze",
+        "url": "https://www.braze.com/docs/user_guide/audience/global_control_group",
+        "accessed_at": "2026-12-26"
+      }
+    ],
+    "en": [
+      {
+        "title": "Global Control Group",
+        "publisher": "Braze",
+        "url": "https://www.braze.com/docs/user_guide/audience/global_control_group",
+        "accessed_at": "2026-12-26"
+      }
+    ],
+    "zh": [
+      {
+        "title": "全局对照组与消息效果测量",
+        "publisher": "Braze",
+        "url": "https://www.braze.com/docs/user_guide/audience/global_control_group",
+        "accessed_at": "2026-12-26"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Nhóm ưu đãi mua lại nhiều hơn nhưng đóng góp thấp hơn đối chứng thì nên hiểu thế nào?",
+      "options": [
+        "Chắc chắn nên tăng ưu đãi",
+        "Chưa có cơ sở mở rộng chỉ từ tỷ lệ mua lại",
+        "Nhóm đối chứng không cần thiết",
+        "Chỉ cần đếm người mở email"
+      ],
+      "correctIndex": 1,
+      "explanation": "Quyết định cần dựa trên đóng góp tăng thêm và độ bất định, không chỉ số người mua lại.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "An offer increases repeat purchases but lowers contribution versus control. What follows?",
+      "options": [
+        "Increase the discount immediately",
+        "Repeat rate alone does not justify scaling",
+        "A control group is unnecessary",
+        "Only email opens matter"
+      ],
+      "correctIndex": 1,
+      "explanation": "The decision requires incremental contribution and uncertainty, rather than returning-buyer counts alone.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "优惠组回购更多但贡献低于对照组，应如何理解？",
+      "options": [
+        "立即扩大优惠",
+        "不能仅凭回购率决定扩大",
+        "不需要对照组",
+        "只看邮件打开数"
+      ],
+      "correctIndex": 1,
+      "explanation": "应根据增量贡献和不确定性决定，而不是只看回购人数。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

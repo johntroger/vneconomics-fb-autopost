@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "chon-quy-trinh-tu-dong-hoa",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2026-12-26T17:55:02+07:00",
+  "reading_minutes": 4,
+  "title": {
+    "vi": "Chọn quy trình nào để tự động hóa trước?",
+    "en": "Which Business Process Should You Automate First?",
+    "zh": "应该先自动化哪个业务流程？"
+  },
+  "excerpt": {
+    "vi": "Chọn quy trình tự động hóa theo khối lượng, thời gian, ngoại lệ và chi phí duy trì. Ví dụ giả định giúp tránh ưu tiên công việc chỉ vì trông hiện đại.",
+    "en": "Assess volume, stability, exceptions and maintenance before choosing automation. A worked example separates released capacity from immediate cash savings.",
+    "zh": "根据业务量、规则稳定性、例外处理和维护费用选择自动化流程。用假设案例区分释放工作时间与立即节省现金，避免高估收益。"
+  },
+  "tldr": {
+    "vi": "Nên thử tự động hóa trước ở quy trình có đầu vào đủ ổn định, quy tắc rõ, người chịu trách nhiệm và lợi ích đo được sau khi tính cả xử lý ngoại lệ lẫn chi phí duy trì.",
+    "en": "Start with a bounded process that has stable inputs, clear rules, an accountable owner and measurable benefits after exception handling and maintenance.",
+    "zh": "优先试点应具备稳定输入、明确规则、责任人，以及扣除例外处理和维护后仍可测量的收益，并保留人工接管方式。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Chọn quy trình tự động hóa: Đo lợi ích và ngoại lệ",
+      "en": "Choosing a Process to Automate: Benefits and Exceptions",
+      "zh": "选择自动化流程：计算收益与例外成本"
+    },
+    "description": {
+      "vi": "Chọn quy trình tự động hóa theo khối lượng, thời gian, ngoại lệ và chi phí duy trì. Ví dụ giả định giúp tránh ưu tiên công việc chỉ vì trông hiện đại.",
+      "en": "Assess volume, stability, exceptions and maintenance before choosing automation. A worked example separates released capacity from immediate cash savings.",
+      "zh": "根据业务量、规则稳定性、例外处理和维护费用选择自动化流程。用假设案例区分释放工作时间与立即节省现金，避免高估收益。"
+    }
+  },
+  "featured_image": {
+    "file": "chon-quy-trinh-tu-dong-hoa-cover.webp",
+    "alt": {
+      "vi": "Người vận hành chọn giữa luồng công việc đều đặn và luồng nhiều nhánh ngoại lệ.",
+      "en": "An operator choosing between an orderly workflow and one with exception branches.",
+      "zh": "操作人员在整齐流程与多分支例外流程之间选择。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Trong ví dụ, giải phóng 56,67 giờ có đồng nghĩa tiết kiệm ngay tiền lương không?",
+        "a": "Giờ được giải phóng là công suất; tiền mặt chỉ giảm nếu thực sự tránh được khoản chi hoặc sử dụng nguồn lực theo mục tiêu rõ ràng."
+      }
+    ],
+    "en": [
+      {
+        "q": "Does releasing 56.67 working hours automatically save that amount in wages?",
+        "a": "Released hours are capacity. Cash spending falls only when an expense is actually avoided; redeployment needs an explicit operational objective."
+      }
+    ],
+    "zh": [
+      {
+        "q": "释放56.67小时是否等于立即节省相应工资？",
+        "a": "释放工时代表产能；只有真正避免支出才形成现金节省，重新分配资源也需明确目标。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Tự động hóa quy trình công việc là gì?",
+        "publisher": "UiPath",
+        "url": "https://www.uipath.com/automation/workflow-automation",
+        "accessed_at": "2026-12-26"
+      }
+    ],
+    "en": [
+      {
+        "title": "What is Workflow Automation?",
+        "publisher": "UiPath",
+        "url": "https://www.uipath.com/automation/workflow-automation",
+        "accessed_at": "2026-12-26"
+      }
+    ],
+    "zh": [
+      {
+        "title": "什么是工作流自动化？",
+        "publisher": "UiPath",
+        "url": "https://www.uipath.com/automation/workflow-automation",
+        "accessed_at": "2026-12-26"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Trong ví dụ, giải phóng 56,67 giờ có đồng nghĩa tiết kiệm ngay tiền lương không?",
+      "options": [
+        "Có, luôn giảm đúng số tiền đó",
+        "Không; cần phân biệt công suất với tiền mặt tránh chi",
+        "Có, miễn có phần mềm",
+        "Chỉ cần đếm hồ sơ tự động"
+      ],
+      "correctIndex": 1,
+      "explanation": "Giờ được giải phóng là công suất; tiền mặt chỉ giảm nếu thực sự tránh được khoản chi hoặc sử dụng nguồn lực theo mục tiêu rõ ràng.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "Does releasing 56.67 working hours automatically save that amount in wages?",
+      "options": [
+        "Yes, always",
+        "No; released capacity differs from avoidable cash spending",
+        "Yes, if software is installed",
+        "Only automated case counts matter"
+      ],
+      "correctIndex": 1,
+      "explanation": "Released hours are capacity. Cash spending falls only when an expense is actually avoided; redeployment needs an explicit operational objective.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "释放56.67小时是否等于立即节省相应工资？",
+      "options": [
+        "始终等于",
+        "不等于，应区分产能与可避免现金支出",
+        "安装软件就等于",
+        "只看自动处理数量"
+      ],
+      "correctIndex": 1,
+      "explanation": "释放工时代表产能；只有真正避免支出才形成现金节省，重新分配资源也需明确目标。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

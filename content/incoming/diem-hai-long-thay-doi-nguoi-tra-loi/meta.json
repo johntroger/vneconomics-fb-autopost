@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "diem-hai-long-thay-doi-nguoi-tra-loi",
+  "pillar_slug": "nghien-cuu-khoa-hoc",
+  "published_at": "2026-12-26T17:55:02+07:00",
+  "reading_minutes": 4,
+  "title": {
+    "vi": "Điểm hài lòng tăng: Do dịch vụ tốt hơn hay người trả lời thay đổi?",
+    "en": "Satisfaction Scores Rise: Better Service or Different Respondents?",
+    "zh": "满意度上升：服务改善，还是回答者变了？"
+  },
+  "excerpt": {
+    "vi": "Kiểm tra thay đổi điểm hài lòng bằng cơ cấu người trả lời và kết quả trong từng nhóm. Ví dụ giả định giúp tránh gán nhầm cải thiện cho dịch vụ.",
+    "en": "Separate changes in satisfaction from changes in respondent composition. A worked example compares overall scores, group scores and a fixed-mix calculation.",
+    "zh": "把满意度变化与回答者构成变化分开。通过假设案例比较总体均值、组内均值和固定构成结果，避免把样本变化误当服务改善。"
+  },
+  "tldr": {
+    "vi": "Điểm hài lòng chung có thể tăng chỉ vì nhóm khách hài lòng hơn chiếm tỷ trọng lớn hơn trong số người trả lời. Cần kiểm tra cả cách hỏi, cách mời và kết quả trong từng nhóm.",
+    "en": "Overall satisfaction can rise because higher-scoring customers form a larger share of respondents. Check measurement consistency and within-group results before crediting better service.",
+    "zh": "总体满意度可能仅因高分顾客占回答者比例上升而提高。解释服务改善前，应检查测量一致性、样本构成和各组内部变化。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Điểm hài lòng tăng: Kiểm tra cơ cấu người trả lời",
+      "en": "Rising Satisfaction: Check Who Responded",
+      "zh": "满意度上升：检查回答者构成是否变化"
+    },
+    "description": {
+      "vi": "Kiểm tra thay đổi điểm hài lòng bằng cơ cấu người trả lời và kết quả trong từng nhóm. Ví dụ giả định giúp tránh gán nhầm cải thiện cho dịch vụ.",
+      "en": "Separate changes in satisfaction from changes in respondent composition. A worked example compares overall scores, group scores and a fixed-mix calculation.",
+      "zh": "把满意度变化与回答者构成变化分开。通过假设案例比较总体均值、组内均值和固定构成结果，避免把样本变化误当服务改善。"
+    }
+  },
+  "featured_image": {
+    "file": "diem-hai-long-thay-doi-nguoi-tra-loi-cover.webp",
+    "alt": {
+      "vi": "Hai lọ khảo sát có tỷ lệ thẻ người trả lời khác nhau được đặt cạnh nhau để so sánh.",
+      "en": "Two survey jars containing different mixtures of respondent cards being compared.",
+      "zh": "两个调查容器中不同颜色回答者卡片的比例不同，研究者正比较它们。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Vì sao điểm chung tăng từ 3,3 lên 4,2 trong ví dụ dù điểm từng nhóm giữ nguyên?",
+        "a": "Trung bình chung thay đổi do tỷ trọng hai nhóm thay đổi; riêng điểm trong mỗi nhóm vẫn giữ nguyên."
+      }
+    ],
+    "en": [
+      {
+        "q": "Why does the example overall score rise from 3.3 to 4.2 while group scores stay unchanged?",
+        "a": "The group weights changed while each group mean remained constant."
+      }
+    ],
+    "zh": [
+      {
+        "q": "组内分数不变，总分为何从3.3上升至4.2？",
+        "a": "两个群体的权重改变，而每个群体的平均分保持不变。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Thiết kế câu hỏi khảo sát và so sánh theo thời gian",
+        "publisher": "Pew Research Center",
+        "url": "https://www.pewresearch.org/writing-survey-questions/",
+        "accessed_at": "2026-12-26"
+      },
+      {
+        "title": "Thực hành tốt trong nghiên cứu khảo sát",
+        "publisher": "AAPOR",
+        "url": "https://aapor.org/standards-and-ethics/best-practices/",
+        "accessed_at": "2026-12-26"
+      }
+    ],
+    "en": [
+      {
+        "title": "Writing Survey Questions",
+        "publisher": "Pew Research Center",
+        "url": "https://www.pewresearch.org/writing-survey-questions/",
+        "accessed_at": "2026-12-26"
+      },
+      {
+        "title": "Best Practices for Survey Research",
+        "publisher": "AAPOR",
+        "url": "https://aapor.org/standards-and-ethics/best-practices/",
+        "accessed_at": "2026-12-26"
+      }
+    ],
+    "zh": [
+      {
+        "title": "设计问卷与跨期比较",
+        "publisher": "Pew Research Center",
+        "url": "https://www.pewresearch.org/writing-survey-questions/",
+        "accessed_at": "2026-12-26"
+      },
+      {
+        "title": "调查研究最佳实践",
+        "publisher": "AAPOR",
+        "url": "https://aapor.org/standards-and-ethics/best-practices/",
+        "accessed_at": "2026-12-26"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Vì sao điểm chung tăng từ 3,3 lên 4,2 trong ví dụ dù điểm từng nhóm giữ nguyên?",
+      "options": [
+        "Do mọi khách đều hài lòng hơn",
+        "Do tỷ trọng khách cũ có điểm cao tăng trong mẫu trả lời",
+        "Do thang điểm đổi sang 10",
+        "Do chứng minh được quan hệ nhân quả"
+      ],
+      "correctIndex": 1,
+      "explanation": "Trung bình chung thay đổi do tỷ trọng hai nhóm thay đổi; riêng điểm trong mỗi nhóm vẫn giữ nguyên.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "Why does the example overall score rise from 3.3 to 4.2 while group scores stay unchanged?",
+      "options": [
+        "Every customer became more satisfied",
+        "Higher-scoring existing customers became a larger share of respondents",
+        "The scale changed to ten",
+        "The result proves causality"
+      ],
+      "correctIndex": 1,
+      "explanation": "The group weights changed while each group mean remained constant.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "组内分数不变，总分为何从3.3上升至4.2？",
+      "options": [
+        "所有顾客都更满意",
+        "高分老客在回答者中占比提高",
+        "改为十分量表",
+        "已经证明因果关系"
+      ],
+      "correctIndex": 1,
+      "explanation": "两个群体的权重改变，而每个群体的平均分保持不变。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

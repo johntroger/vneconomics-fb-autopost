@@ -1,0 +1,6 @@
+<p><strong>两个收入看板不同不一定代表有一个算错。先统一确认事件、扣减、日期、货币与数据粒度，再修改计算公式。</strong></p>
+<h2>每个数字回答什么问题？</h2><p>销售看板可能统计创建订单，财务按自身收入确认政策处理，现金报告则统计收款。Shopify指出，时间与报告逻辑会造成差异。不同概念不应被强制合成一个总数。</p><p>每项指标应记录用途、公式、来源、纳入的交易状态、日期字段、时区、货币、刷新时间和责任人，并注明已包含哪些扣减。</p><h2>假设差异调节表</h2><p>A看板显示本期创建订单一亿二千万越南盾。按选定管理口径，扣除取消的一千万和未交付的五百万，剩一亿零五百万；再扣同批订单折扣八百万、退货七百万，得到九千万。</p><p>如果B使用完全相同调整，两个数字都可能正确。这是内部管理示例，不是通用会计规则。如果退货按另一期处理日期记录，应另列时间差异。</p><h2>先检查粒度再求和</h2><p>Microsoft建模指引强调事实表粒度一致。一个订单连接两笔付款后，如果直接累加订单金额，可能重复统计。总订单金额重复在每个商品行上，也不能当作行级收入求和。</p><ol><li>选几个差异订单追溯源记录。</li><li>确认每行代表订单、商品、付款还是退款事件。</li><li>比较连接前后总额，检查重复键。</li><li>统一刷新时间，解释剩余差异。</li></ol><h2>给指标定义加版本</h2><p>记录新定义生效日期。规则改变历史序列时，应重算或标记断点。概念统一后，再检查公式、缺失数据和同步延迟。应选择适合决策的指标，而不是选择数字更好看的看板。</p>
+<h2>延伸阅读</h2>
+<ul><li><a href="https://vneconomics.com/zh/roas-cao-loi-nhuan-thap/">ROAS很高，利润却很低：应该检查哪些成本？</a></li><li><a href="https://vneconomics.com/zh/tong-chi-phi-phan-mem-thue-bao/">订阅便宜，实施却很贵：如何计算软件总成本？</a></li></ul>
+<h2>参考来源</h2>
+<ol><li><a href="https://help.shopify.com/en/manual/reports-and-analytics/discrepancies/sales-discrepancies">销售分析中的数据差异</a> — Shopify Help Center</li><li><a href="https://learn.microsoft.com/en-us/power-bi/guidance/star-schema">星型模型与数据粒度</a> — Microsoft Learn</li></ol>

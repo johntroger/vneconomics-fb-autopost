@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "thong-nhat-chi-so-doanh-thu",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2026-12-26T17:55:02+07:00",
+  "reading_minutes": 4,
+  "title": {
+    "vi": "Dashboard báo doanh thu khác nhau: Thống nhất chỉ số từ đâu?",
+    "en": "Dashboards Disagree on Revenue: Where Should Reconciliation Start?",
+    "zh": "看板收入不一致：从哪里开始统一指标？"
+  },
+  "excerpt": {
+    "vi": "Đối soát dashboard bằng định nghĩa doanh thu, thời điểm ghi nhận và mức chi tiết dữ liệu. Dùng bảng nối chênh lệch trước khi sửa công thức.",
+    "en": "Reconcile revenue dashboards through recognition events, adjustments, dates and data grain. Build a difference bridge before changing formulas.",
+    "zh": "从确认事件、收入扣减、时间和数据粒度核对收入看板，先建立差异调节表，再判断公式是否有错，避免重复汇总订单金额。"
+  },
+  "tldr": {
+    "vi": "Hai dashboard lệch doanh thu chưa chắc có bên tính sai. Hãy thống nhất sự kiện ghi nhận, khoản giảm trừ, thời gian, tiền tệ và mức chi tiết trước khi sửa báo cáo.",
+    "en": "Different revenue totals do not necessarily mean one dashboard is wrong. Align the recognition event, reductions, dates, currency and data grain before changing calculations.",
+    "zh": "两个收入看板不同不一定代表有一个算错。先统一确认事件、扣减、日期、货币与数据粒度，再修改计算公式。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Dashboard lệch doanh thu: Thống nhất định nghĩa chỉ số",
+      "en": "Revenue Dashboard Differences: Define the Metric First",
+      "zh": "收入看板不一致：先统一指标定义与数据粒度"
+    },
+    "description": {
+      "vi": "Đối soát dashboard bằng định nghĩa doanh thu, thời điểm ghi nhận và mức chi tiết dữ liệu. Dùng bảng nối chênh lệch trước khi sửa công thức.",
+      "en": "Reconcile revenue dashboards through recognition events, adjustments, dates and data grain. Build a difference bridge before changing formulas.",
+      "zh": "从确认事件、收入扣减、时间和数据粒度核对收入看板，先建立差异调节表，再判断公式是否有错，避免重复汇总订单金额。"
+    }
+  },
+  "featured_image": {
+    "file": "thong-nhat-chi-so-doanh-thu-cover.webp",
+    "alt": {
+      "vi": "Hai màn hình có cột số liệu khác nhau được đối chiếu qua một sổ dữ liệu chung.",
+      "en": "Two displays with different bars reconciled through a shared ledger and data cards.",
+      "zh": "两个柱形显示不同的屏幕通过共同账本和数据卡片核对。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Một đơn được nối với hai giao dịch thanh toán có thể gây lỗi gì?",
+        "a": "Nếu mức chi tiết không được kiểm soát, giá trị đơn có thể bị lặp trên nhiều dòng thanh toán và bị cộng nhiều lần."
+      }
+    ],
+    "en": [
+      {
+        "q": "What can happen when one order is joined to two payment transactions?",
+        "a": "An uncontrolled grain change can repeat order value across payment rows and lead to double counting."
+      }
+    ],
+    "zh": [
+      {
+        "q": "一个订单连接两笔付款后可能发生什么？",
+        "a": "粒度变化失控会使订单金额在多行付款记录重复，造成多次累加。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Chênh lệch số liệu bán hàng trong báo cáo",
+        "publisher": "Shopify Help Center",
+        "url": "https://help.shopify.com/en/manual/reports-and-analytics/discrepancies/sales-discrepancies",
+        "accessed_at": "2026-12-26"
+      },
+      {
+        "title": "Mô hình hình sao và mức chi tiết dữ liệu",
+        "publisher": "Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/guidance/star-schema",
+        "accessed_at": "2026-12-26"
+      }
+    ],
+    "en": [
+      {
+        "title": "Sales discrepancies in Shopify Analytics",
+        "publisher": "Shopify Help Center",
+        "url": "https://help.shopify.com/en/manual/reports-and-analytics/discrepancies/sales-discrepancies",
+        "accessed_at": "2026-12-26"
+      },
+      {
+        "title": "Understand star schema and the importance for Power BI",
+        "publisher": "Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/guidance/star-schema",
+        "accessed_at": "2026-12-26"
+      }
+    ],
+    "zh": [
+      {
+        "title": "销售分析中的数据差异",
+        "publisher": "Shopify Help Center",
+        "url": "https://help.shopify.com/en/manual/reports-and-analytics/discrepancies/sales-discrepancies",
+        "accessed_at": "2026-12-26"
+      },
+      {
+        "title": "星型模型与数据粒度",
+        "publisher": "Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/power-bi/guidance/star-schema",
+        "accessed_at": "2026-12-26"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Một đơn được nối với hai giao dịch thanh toán có thể gây lỗi gì?",
+      "options": [
+        "Luôn giảm doanh thu còn một nửa",
+        "Nhân đôi tiền hàng nếu cộng trên dữ liệu sau nối",
+        "Không có rủi ro nào",
+        "Tự động loại đơn hủy"
+      ],
+      "correctIndex": 1,
+      "explanation": "Nếu mức chi tiết không được kiểm soát, giá trị đơn có thể bị lặp trên nhiều dòng thanh toán và bị cộng nhiều lần.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "What can happen when one order is joined to two payment transactions?",
+      "options": [
+        "Revenue always halves",
+        "Order value can be counted twice in a later sum",
+        "There is no risk",
+        "Canceled orders disappear automatically"
+      ],
+      "correctIndex": 1,
+      "explanation": "An uncontrolled grain change can repeat order value across payment rows and lead to double counting.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "一个订单连接两笔付款后可能发生什么？",
+      "options": [
+        "收入一定减半",
+        "后续求和时订单金额可能重复计算",
+        "没有任何风险",
+        "取消订单会自动消失"
+      ],
+      "correctIndex": 1,
+      "explanation": "粒度变化失控会使订单金额在多行付款记录重复，造成多次累加。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "khach-mua-lan-dau-co-lai-khong",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2026-12-26T17:55:02+07:00",
+  "reading_minutes": 4,
+  "title": {
+    "vi": "Khách mua lần đầu có lãi không? Tính sau giảm giá và hoàn hàng",
+    "en": "Are First-Time Customers Profitable After Discounts and Returns?",
+    "zh": "首次购买的顾客赚钱吗？扣除折扣与退货后再计算"
+  },
+  "excerpt": {
+    "vi": "Tính phần đóng góp của nhóm khách mua lần đầu sau giảm giá, hoàn hàng và chi phí thu hút. Tránh nhầm doanh thu đơn đầu với lợi nhuận khách hàng.",
+    "en": "Calculate first-order contribution after discounts, returns and acquisition costs. Use consistent customer cohorts instead of treating order revenue as profit.",
+    "zh": "按同一批首次购买顾客计算折扣、退货、履约和获客费用后的贡献，区分首单收入与客户盈利，避免观察期不同造成误判。"
+  },
+  "tldr": {
+    "vi": "Muốn biết khách mua lần đầu có tạo phần đóng góp dương, hãy theo dõi cả nhóm khách từ lúc phát sinh đơn đầu đến hết kỳ hoàn trả, rồi trừ chi phí thu hút theo cùng phạm vi.",
+    "en": "Measure first-time customer contribution using a consistent cohort, a return observation period and acquisition costs matched to the same customer group.",
+    "zh": "判断首购顾客是否带来正贡献，需要跟踪同一客户群至一致的退货观察期，并扣除范围匹配的获客费用。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Khách mua lần đầu có lãi không? Cách tính theo nhóm",
+      "en": "First-Time Customer Profitability: A Cohort Calculation",
+      "zh": "首次购买顾客是否盈利：按客户群计算贡献"
+    },
+    "description": {
+      "vi": "Tính phần đóng góp của nhóm khách mua lần đầu sau giảm giá, hoàn hàng và chi phí thu hút. Tránh nhầm doanh thu đơn đầu với lợi nhuận khách hàng.",
+      "en": "Calculate first-order contribution after discounts, returns and acquisition costs. Use consistent customer cohorts instead of treating order revenue as profit.",
+      "zh": "按同一批首次购买顾客计算折扣、退货、履约和获客费用后的贡献，区分首单收入与客户盈利，避免观察期不同造成误判。"
+    }
+  },
+  "featured_image": {
+    "file": "khach-mua-lan-dau-co-lai-khong-cover.webp",
+    "alt": {
+      "vi": "Kiện hàng thương mại điện tử cạnh thẻ ưu đãi, kiện trả lại và các khoản chi.",
+      "en": "An ecommerce parcel beside a discount card, a returned parcel and cost tokens.",
+      "zh": "电商包裹旁放着优惠卡、退货包裹和成本筹码。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Nhóm 100 khách đóng góp 15 triệu trước thu hút và tốn 18 triệu để thu hút thì kết quả là gì?",
+        "a": "Phần đóng góp sau thu hút bằng 15 − 18 = âm 3 triệu đồng; chưa trừ các chi phí cố định."
+      }
+    ],
+    "en": [
+      {
+        "q": "A cohort contributes 15 million before acquisition, which costs 18 million. What remains?",
+        "a": "Contribution after acquisition is 15 − 18 = negative 3 million, before fixed overhead."
+      }
+    ],
+    "zh": [
+      {
+        "q": "获客前贡献一千五百万，获客费用一千八百万，结果是什么？",
+        "a": "获客后贡献为15 − 18 = 负三百万，尚未扣除固定管理费用。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Báo cáo bán hàng và các định nghĩa doanh thu",
+        "publisher": "Shopify Help Center",
+        "url": "https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/sales-report",
+        "accessed_at": "2026-12-26"
+      }
+    ],
+    "en": [
+      {
+        "title": "Sales reports and common sales report terms",
+        "publisher": "Shopify Help Center",
+        "url": "https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/sales-report",
+        "accessed_at": "2026-12-26"
+      }
+    ],
+    "zh": [
+      {
+        "title": "销售报告及常见收入定义",
+        "publisher": "Shopify Help Center",
+        "url": "https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/sales-report",
+        "accessed_at": "2026-12-26"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Nhóm 100 khách đóng góp 15 triệu trước thu hút và tốn 18 triệu để thu hút thì kết quả là gì?",
+      "options": [
+        "Lãi 15 triệu",
+        "Âm 3 triệu sau thu hút, trước chi phí cố định",
+        "Lãi 3 triệu",
+        "Không cần tính chi phí thu hút"
+      ],
+      "correctIndex": 1,
+      "explanation": "Phần đóng góp sau thu hút bằng 15 − 18 = âm 3 triệu đồng; chưa trừ các chi phí cố định.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "A cohort contributes 15 million before acquisition, which costs 18 million. What remains?",
+      "options": [
+        "A profit of 15 million",
+        "Negative 3 million after acquisition, before fixed costs",
+        "A profit of 3 million",
+        "Acquisition costs can be ignored"
+      ],
+      "correctIndex": 1,
+      "explanation": "Contribution after acquisition is 15 − 18 = negative 3 million, before fixed overhead.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "获客前贡献一千五百万，获客费用一千八百万，结果是什么？",
+      "options": [
+        "盈利一千五百万",
+        "获客后贡献负三百万，尚未扣固定费用",
+        "盈利三百万",
+        "不用考虑获客费用"
+      ],
+      "correctIndex": 1,
+      "explanation": "获客后贡献为15 − 18 = 负三百万，尚未扣除固定管理费用。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

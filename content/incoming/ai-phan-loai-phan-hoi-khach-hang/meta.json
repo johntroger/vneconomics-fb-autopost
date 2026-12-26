@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ai-phan-loai-phan-hoi-khach-hang",
+  "pillar_slug": "ai-cong-nghe",
+  "published_at": "2026-12-26T17:55:02+07:00",
+  "reading_minutes": 4,
+  "title": {
+    "vi": "AI phân loại phản hồi khách hàng: Kiểm tra độ chính xác thế nào?",
+    "en": "AI Customer Feedback Classification: How Should Accuracy Be Tested?",
+    "zh": "AI给客户反馈分类：应该怎样检验准确性？"
+  },
+  "excerpt": {
+    "vi": "Kiểm tra AI phân loại phản hồi bằng bộ dữ liệu giữ riêng, precision, recall và lỗi theo từng nhãn. Tránh bị đánh lừa bởi độ chính xác tổng thể cao.",
+    "en": "Use a held-out dataset, per-label precision and recall, and a review route to evaluate AI feedback classification beyond headline accuracy.",
+    "zh": "使用独立测试集、逐类精确率和召回率评估AI反馈分类，检查少数重要标签的漏判，避免被很高的总体准确率误导。"
+  },
+  "tldr": {
+    "vi": "Đánh giá AI phân loại phản hồi cần bộ đáp án có quy tắc rõ và dữ liệu giữ riêng. Ngoài tỷ lệ đúng tổng thể, phải xem mô hình bỏ sót hoặc gán nhầm từng loại phản hồi nào.",
+    "en": "Evaluate feedback classification with clear label rules and held-out examples. Overall accuracy must be supplemented by which categories the model misses or assigns incorrectly.",
+    "zh": "评估反馈分类，需要明确标签规则和独立保留数据。除总体正确率，还应检查各类反馈被漏掉或误分的情况，并保留人工复核路径。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Đánh giá AI phân loại phản hồi khách hàng theo từng nhãn",
+      "en": "Evaluate AI Feedback Classification by Label",
+      "zh": "按标签评估AI客户反馈分类效果"
+    },
+    "description": {
+      "vi": "Kiểm tra AI phân loại phản hồi bằng bộ dữ liệu giữ riêng, precision, recall và lỗi theo từng nhãn. Tránh bị đánh lừa bởi độ chính xác tổng thể cao.",
+      "en": "Use a held-out dataset, per-label precision and recall, and a review route to evaluate AI feedback classification beyond headline accuracy.",
+      "zh": "使用独立测试集、逐类精确率和召回率评估AI反馈分类，检查少数重要标签的漏判，避免被很高的总体准确率误导。"
+    }
+  },
+  "featured_image": {
+    "file": "ai-phan-loai-phan-hoi-khach-hang-cover.webp",
+    "alt": {
+      "vi": "Các thẻ phản hồi được chia vào khay chủ đề, một thẻ mơ hồ dành cho người kiểm tra.",
+      "en": "Feedback cards sorted into topic trays, with an ambiguous card reserved for review.",
+      "zh": "反馈卡片按主题放入托盘，一张含义模糊的卡片等待人工复核。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Mô hình gán tất cả phản hồi thành thông thường trong bộ có 50 khiếu nại khẩn cấp thì recall khẩn cấp là bao nhiêu?",
+        "a": "Không nhận ra bất kỳ khiếu nại khẩn cấp nào nên recall bằng 0 / 50 = 0%, dù độ chính xác tổng thể có thể đạt 95%."
+      }
+    ],
+    "en": [
+      {
+        "q": "A model labels every comment routine and misses all 50 urgent complaints. What is urgent recall?",
+        "a": "Urgent recall is 0 / 50 = 0%, even though overall accuracy may be 95%."
+      }
+    ],
+    "zh": [
+      {
+        "q": "模型把所有评论判为普通，漏掉五十条紧急投诉，紧急召回率是多少？",
+        "a": "紧急召回率为0 / 50 = 0%，即使总体准确率可能达到95%。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Báo cáo đánh giá mô hình phân loại",
+        "publisher": "scikit-learn",
+        "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html",
+        "accessed_at": "2026-12-26"
+      }
+    ],
+    "en": [
+      {
+        "title": "classification_report: classification metrics",
+        "publisher": "scikit-learn",
+        "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html",
+        "accessed_at": "2026-12-26"
+      }
+    ],
+    "zh": [
+      {
+        "title": "分类报告与分类评估指标",
+        "publisher": "scikit-learn",
+        "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html",
+        "accessed_at": "2026-12-26"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Mô hình gán tất cả phản hồi thành thông thường trong bộ có 50 khiếu nại khẩn cấp thì recall khẩn cấp là bao nhiêu?",
+      "options": [
+        "95%",
+        "0%",
+        "50%",
+        "100%"
+      ],
+      "correctIndex": 1,
+      "explanation": "Không nhận ra bất kỳ khiếu nại khẩn cấp nào nên recall bằng 0 / 50 = 0%, dù độ chính xác tổng thể có thể đạt 95%.",
+      "diagnosticTag": "ao-giac-ai"
+    },
+    "en": {
+      "prompt": "A model labels every comment routine and misses all 50 urgent complaints. What is urgent recall?",
+      "options": [
+        "95%",
+        "0%",
+        "50%",
+        "100%"
+      ],
+      "correctIndex": 1,
+      "explanation": "Urgent recall is 0 / 50 = 0%, even though overall accuracy may be 95%.",
+      "diagnosticTag": "ao-giac-ai"
+    },
+    "zh": {
+      "prompt": "模型把所有评论判为普通，漏掉五十条紧急投诉，紧急召回率是多少？",
+      "options": [
+        "95%",
+        "0%",
+        "50%",
+        "100%"
+      ],
+      "correctIndex": 1,
+      "explanation": "紧急召回率为0 / 50 = 0%，即使总体准确率可能达到95%。",
+      "diagnosticTag": "ao-giac-ai"
+    }
+  }
+}

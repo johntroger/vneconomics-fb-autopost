@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tong-chi-phi-phan-mem-thue-bao",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2026-12-26T17:55:02+07:00",
+  "reading_minutes": 4,
+  "title": {
+    "vi": "Phần mềm thuê bao rẻ nhưng triển khai đắt: Tính tổng chi phí thế nào?",
+    "en": "Cheap Subscription, Costly Rollout: Calculate Software Ownership Cost",
+    "zh": "订阅便宜，实施却很贵：如何计算软件总成本？"
+  },
+  "excerpt": {
+    "vi": "Lập tổng chi phí phần mềm thuê bao gồm triển khai, dữ liệu, tích hợp, đào tạo và vận hành. So sánh phương án trên cùng thời hạn sử dụng.",
+    "en": "Compare subscription software over the same horizon, including migration, integration, training and operations. A hypothetical example shows hidden rollout costs.",
+    "zh": "在相同时限和使用范围内比较软件订阅、数据迁移、集成、培训及运行费用，通过假设案例识别便宜套餐背后的额外成本。"
+  },
+  "tldr": {
+    "vi": "Giá thuê bao chỉ là một phần chi phí. Khi chọn phần mềm, cần so sánh toàn bộ tiền chi và công sức triển khai trên cùng thời hạn, quy mô và mức dịch vụ.",
+    "en": "Subscription price is only one cost component. Compare cash spending and implementation effort over the same time horizon, usage scope and service level.",
+    "zh": "订阅价格只是成本的一部分。应在相同时间、使用范围和服务要求下，比较现金支出、内部投入以及退出系统的费用。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Tổng chi phí phần mềm thuê bao: Tính đủ trước khi mua",
+      "en": "Software Subscription TCO: Count the Whole Rollout",
+      "zh": "订阅软件总成本：购买前计算实施与运行费用"
+    },
+    "description": {
+      "vi": "Lập tổng chi phí phần mềm thuê bao gồm triển khai, dữ liệu, tích hợp, đào tạo và vận hành. So sánh phương án trên cùng thời hạn sử dụng.",
+      "en": "Compare subscription software over the same horizon, including migration, integration, training and operations. A hypothetical example shows hidden rollout costs.",
+      "zh": "在相同时限和使用范围内比较软件订阅、数据迁移、集成、培训及运行费用，通过假设案例识别便宜套餐背后的额外成本。"
+    }
+  },
+  "featured_image": {
+    "file": "tong-chi-phi-phan-mem-thue-bao-cover.webp",
+    "alt": {
+      "vi": "Biểu tượng thuê bao nhỏ phía trên các lớp dữ liệu, đào tạo, tích hợp và hỗ trợ.",
+      "en": "A small subscription symbol above layers of migration, training, integration and support.",
+      "zh": "小型订阅图标下方堆叠数据迁移、培训、集成和支持物件。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Vì sao không thể chọn phần mềm chỉ bằng giá thuê bao mỗi tháng?",
+        "a": "Tổng chi phí cần bao gồm toàn bộ khoản liên quan trên cùng phạm vi và thời hạn, rồi cân nhắc khả năng đáp ứng nhu cầu."
+      }
+    ],
+    "en": [
+      {
+        "q": "Why is monthly subscription price insufficient for selecting software?",
+        "a": "Compare the full relevant cost over the same scope and horizon, then assess whether each option meets the need."
+      }
+    ],
+    "zh": [
+      {
+        "q": "为什么不能只按每月订阅价格选择软件？",
+        "a": "应在相同范围和期限内比较完整相关成本，再判断是否满足需求。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Xây dựng luận chứng kinh doanh sơ bộ cho chuyển đổi đám mây",
+        "publisher": "AWS Prescriptive Guidance",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/application-portfolio-assessment-guide/directional-business-case.html",
+        "accessed_at": "2026-12-26"
+      }
+    ],
+    "en": [
+      {
+        "title": "Creating a directional business case",
+        "publisher": "AWS Prescriptive Guidance",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/application-portfolio-assessment-guide/directional-business-case.html",
+        "accessed_at": "2026-12-26"
+      }
+    ],
+    "zh": [
+      {
+        "title": "构建初步商业论证",
+        "publisher": "AWS Prescriptive Guidance",
+        "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/application-portfolio-assessment-guide/directional-business-case.html",
+        "accessed_at": "2026-12-26"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Vì sao không thể chọn phần mềm chỉ bằng giá thuê bao mỗi tháng?",
+      "options": [
+        "Vì gói đắt luôn tốt hơn",
+        "Vì triển khai, vận hành và rời hệ thống cũng tạo chi phí",
+        "Vì không cần xét số người dùng",
+        "Vì đào tạo luôn miễn phí"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tổng chi phí cần bao gồm toàn bộ khoản liên quan trên cùng phạm vi và thời hạn, rồi cân nhắc khả năng đáp ứng nhu cầu.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "Why is monthly subscription price insufficient for selecting software?",
+      "options": [
+        "The expensive option is always better",
+        "Implementation, operations and exit also create costs",
+        "User numbers never matter",
+        "Training is always free"
+      ],
+      "correctIndex": 1,
+      "explanation": "Compare the full relevant cost over the same scope and horizon, then assess whether each option meets the need.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "为什么不能只按每月订阅价格选择软件？",
+      "options": [
+        "越贵一定越好",
+        "实施、运行和退出也会产生费用",
+        "用户数量不重要",
+        "培训总是免费"
+      ],
+      "correctIndex": 1,
+      "explanation": "应在相同范围和期限内比较完整相关成本，再判断是否满足需求。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "Use case: illustration-story. Asset type: editorial website article banner. Primary request: A thoughtful shopkeeper looking at three small groups of customer order cards and one restrained coupon, a return path visual motif, no readable interfaces. Style: refined contemporary editorial illustration, tactile paper and subtle three-dimensional objects, warm off-white background, deep navy and restrained teal and coral accents, clear distinct subject. Wide landscape approximately 1.9:1, important objects within central safe area, polished crisp details readable at thumbnail size. No words, numbers, letters, logos, watermark, fake chart labels or claims. One coherent scene.",
+  "output": "images/uu-dai-khach-hang-quay-lai-cover.webp",
+  "format": "WebP",
+  "width": 1200,
+  "height": 630,
+  "quality": 85,
+  "bytes": 157262,
+  "purpose": "Conceptual editorial illustration; not empirical evidence"
+}

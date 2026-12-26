@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ai-trich-xuat-hoa-don-kiem-tra",
+  "pillar_slug": "ai-cong-nghe",
+  "published_at": "2026-12-26T17:55:02+07:00",
+  "reading_minutes": 4,
+  "title": {
+    "vi": "AI trích xuất hóa đơn: Khi nào cần người kiểm tra lại?",
+    "en": "AI Invoice Extraction: When Should a Human Check the Result?",
+    "zh": "AI提取发票信息：什么时候需要人工复核？"
+  },
+  "excerpt": {
+    "vi": "Kiểm tra AI đọc hóa đơn theo từng trường dữ liệu, hậu quả sai và quy tắc đối soát. Thiết kế hàng chờ kiểm tra thay vì chỉ chọn một ngưỡng tin cậy.",
+    "en": "Evaluate invoice extraction by field, error consequence and reconciliation rules. Design a review queue instead of relying on one confidence threshold.",
+    "zh": "按字段、错误后果和业务核对规则评估AI发票提取。通过假设案例检查自动通过分支的漏错，避免只依赖单一置信度阈值。"
+  },
+  "tldr": {
+    "vi": "Nên đưa hóa đơn sang người kiểm tra khi trường quan trọng thiếu, dữ liệu không khớp quy tắc, biểu mẫu lạ hoặc hậu quả sai vượt mức chấp nhận; điểm tin cậy chỉ là một tín hiệu.",
+    "en": "Route an invoice for review when critical fields are missing, checks fail, layouts are unfamiliar or error consequences exceed tolerance. Confidence is one signal, not the whole decision.",
+    "zh": "关键字段缺失、业务核对失败、版式陌生或错误后果超过容忍范围时，应转人工复核。置信度只是决策信号之一。"
+  },
+  "seo": {
+    "title": {
+      "vi": "AI trích xuất hóa đơn: Thiết kế bước kiểm tra của người",
+      "en": "AI Invoice Extraction: Design Human Review",
+      "zh": "AI发票提取：设计人工复核与异常队列"
+    },
+    "description": {
+      "vi": "Kiểm tra AI đọc hóa đơn theo từng trường dữ liệu, hậu quả sai và quy tắc đối soát. Thiết kế hàng chờ kiểm tra thay vì chỉ chọn một ngưỡng tin cậy.",
+      "en": "Evaluate invoice extraction by field, error consequence and reconciliation rules. Design a review queue instead of relying on one confidence threshold.",
+      "zh": "按字段、错误后果和业务核对规则评估AI发票提取。通过假设案例检查自动通过分支的漏错，避免只依赖单一置信度阈值。"
+    }
+  },
+  "featured_image": {
+    "file": "ai-trich-xuat-hoa-don-kiem-tra-cover.webp",
+    "alt": {
+      "vi": "Máy quét hóa đơn và bàn tay dùng kính lúp kiểm tra trường số tiền.",
+      "en": "An invoice scanner beside a human hand inspecting an amount field with a magnifier.",
+      "zh": "发票扫描仪旁，人工用放大镜检查金额字段。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Hệ thống cho 180 hóa đơn đi thẳng nhưng 3 hóa đơn sai tổng tiền. Cần theo dõi gì?",
+        "a": "Tỷ lệ sai quan sát là 3 / 180; cần xem loại lỗi và hậu quả, đồng thời tiếp tục kiểm tra dữ liệu mới."
+      }
+    ],
+    "en": [
+      {
+        "q": "Three of 180 accepted invoices have incorrect totals. What should be monitored?",
+        "a": "The observed error rate is 3 / 180. Examine error types and consequences and continue evaluating new documents."
+      }
+    ],
+    "zh": [
+      {
+        "q": "一百八十份自动接受发票中三份总额错误，应监控什么？",
+        "a": "观察错误率为3 / 180，还应分析错误类型和后果，并持续检查新文件。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Diễn giải độ chính xác và điểm tin cậy khi trích xuất tài liệu",
+        "publisher": "Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/concept-accuracy-confidence",
+        "accessed_at": "2026-12-26"
+      }
+    ],
+    "en": [
+      {
+        "title": "Interpret and improve model accuracy and confidence scores",
+        "publisher": "Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/concept-accuracy-confidence",
+        "accessed_at": "2026-12-26"
+      }
+    ],
+    "zh": [
+      {
+        "title": "理解文档提取准确率与置信度",
+        "publisher": "Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/concept-accuracy-confidence",
+        "accessed_at": "2026-12-26"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Hệ thống cho 180 hóa đơn đi thẳng nhưng 3 hóa đơn sai tổng tiền. Cần theo dõi gì?",
+      "options": [
+        "Chỉ tỷ lệ đi thẳng 90%",
+        "Lỗi lọt qua trong nhánh đi thẳng và hậu quả của chúng",
+        "Chỉ tốc độ đọc chữ",
+        "Chỉ số hóa đơn bị đánh dấu"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tỷ lệ sai quan sát là 3 / 180; cần xem loại lỗi và hậu quả, đồng thời tiếp tục kiểm tra dữ liệu mới.",
+      "diagnosticTag": "ao-giac-ai"
+    },
+    "en": {
+      "prompt": "Three of 180 accepted invoices have incorrect totals. What should be monitored?",
+      "options": [
+        "Only the 90% acceptance rate",
+        "Escaped errors and their consequences in the accepted branch",
+        "Only reading speed",
+        "Only flagged invoice counts"
+      ],
+      "correctIndex": 1,
+      "explanation": "The observed error rate is 3 / 180. Examine error types and consequences and continue evaluating new documents.",
+      "diagnosticTag": "ao-giac-ai"
+    },
+    "zh": {
+      "prompt": "一百八十份自动接受发票中三份总额错误，应监控什么？",
+      "options": [
+        "只看90%通过率",
+        "自动接受分支漏错及其后果",
+        "只看识字速度",
+        "只看被标记数量"
+      ],
+      "correctIndex": 1,
+      "explanation": "观察错误率为3 / 180，还应分析错误类型和后果，并持续检查新文件。",
+      "diagnosticTag": "ao-giac-ai"
+    }
+  }
+}

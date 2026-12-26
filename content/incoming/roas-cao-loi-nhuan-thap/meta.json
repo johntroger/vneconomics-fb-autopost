@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "roas-cao-loi-nhuan-thap",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2026-12-26T17:55:02+07:00",
+  "reading_minutes": 4,
+  "title": {
+    "vi": "ROAS cao nhưng lợi nhuận thấp: Kiểm tra chi phí nào?",
+    "en": "High ROAS, Low Profit: Which Costs Should You Check?",
+    "zh": "ROAS很高，利润却很低：应该检查哪些成本？"
+  },
+  "excerpt": {
+    "vi": "Đọc ROAS cùng doanh thu thuần, giá vốn và chi phí biến đổi. Ví dụ giả định giúp kiểm tra phần đóng góp trước khi tăng ngân sách quảng cáo.",
+    "en": "Reconcile ROAS with net revenue, product costs and variable expenses. A hypothetical example shows why strong ad returns can conceal a negative contribution.",
+    "zh": "结合净收入、商品成本和订单变动费用解读ROAS。通过假设案例，检查广告回报率背后的真实贡献，再决定是否增加预算。"
+  },
+  "tldr": {
+    "vi": "ROAS cao chưa đủ để kết luận quảng cáo có lãi. Cần đối chiếu giá trị chuyển đổi với doanh thu thuần thực nhận và các chi phí phục vụ đơn hàng trước khi tăng ngân sách.",
+    "en": "High ROAS alone does not establish profitability. Reconcile recorded conversion value with net revenue and order-level costs before increasing advertising spend.",
+    "zh": "ROAS较高不足以证明广告盈利。增加预算前，应把转化价值与净收入、商品成本及履约费用核对，并明确是否扣除了固定成本。"
+  },
+  "seo": {
+    "title": {
+      "vi": "ROAS cao nhưng lợi nhuận thấp: Cách kiểm tra chi phí",
+      "en": "High ROAS, Low Profit: A Practical Cost Check",
+      "zh": "ROAS很高却不赚钱：广告成本核对方法"
+    },
+    "description": {
+      "vi": "Đọc ROAS cùng doanh thu thuần, giá vốn và chi phí biến đổi. Ví dụ giả định giúp kiểm tra phần đóng góp trước khi tăng ngân sách quảng cáo.",
+      "en": "Reconcile ROAS with net revenue, product costs and variable expenses. A hypothetical example shows why strong ad returns can conceal a negative contribution.",
+      "zh": "结合净收入、商品成本和订单变动费用解读ROAS。通过假设案例，检查广告回报率背后的真实贡献，再决定是否增加预算。"
+    }
+  },
+  "featured_image": {
+    "file": "roas-cao-loi-nhuan-thap-cover.webp",
+    "alt": {
+      "vi": "Chồng hóa đơn bán hàng cạnh các khay chi phí và phần tiền còn lại.",
+      "en": "Sales receipts beside expense trays and a small remaining pile of money.",
+      "zh": "销售收据旁摆放费用托盘和少量剩余钱币。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "ROAS bằng 5 có đủ để kết luận chiến dịch có lãi không?",
+        "a": "ROAS chỉ so sánh giá trị ghi nhận với chi phí quảng cáo; phần đóng góp còn phụ thuộc doanh thu thuần, giá vốn và chi phí phục vụ."
+      }
+    ],
+    "en": [
+      {
+        "q": "Does a ROAS of five establish that a campaign is profitable?",
+        "a": "ROAS compares recorded value with advertising cost; contribution also depends on net revenue, product costs and fulfillment expenses."
+      }
+    ],
+    "zh": [
+      {
+        "q": "ROAS为五能否证明广告盈利？",
+        "a": "ROAS比较记录价值和广告费用；贡献还取决于净收入、商品成本和履约费用。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Giới thiệu chiến lược ROAS mục tiêu",
+        "publisher": "Google Ads Help",
+        "url": "https://support.google.com/google-ads/answer/6268637?hl=en",
+        "accessed_at": "2026-12-26"
+      }
+    ],
+    "en": [
+      {
+        "title": "About Target ROAS bidding",
+        "publisher": "Google Ads Help",
+        "url": "https://support.google.com/google-ads/answer/6268637?hl=en",
+        "accessed_at": "2026-12-26"
+      }
+    ],
+    "zh": [
+      {
+        "title": "目标广告支出回报率简介",
+        "publisher": "Google Ads Help",
+        "url": "https://support.google.com/google-ads/answer/6268637?hl=en",
+        "accessed_at": "2026-12-26"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "ROAS bằng 5 có đủ để kết luận chiến dịch có lãi không?",
+      "options": [
+        "Có, vì lớn hơn 1",
+        "Chưa; cần trừ các chi phí và giảm trừ phù hợp",
+        "Có, nếu doanh thu tăng",
+        "Chỉ cần xem lượt nhấp"
+      ],
+      "correctIndex": 1,
+      "explanation": "ROAS chỉ so sánh giá trị ghi nhận với chi phí quảng cáo; phần đóng góp còn phụ thuộc doanh thu thuần, giá vốn và chi phí phục vụ.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "Does a ROAS of five establish that a campaign is profitable?",
+      "options": [
+        "Yes, because it exceeds one",
+        "No; reconcile revenue reductions and relevant costs",
+        "Yes, if revenue is growing",
+        "Only click counts matter"
+      ],
+      "correctIndex": 1,
+      "explanation": "ROAS compares recorded value with advertising cost; contribution also depends on net revenue, product costs and fulfillment expenses.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "ROAS为五能否证明广告盈利？",
+      "options": [
+        "能，因为大于一",
+        "不能，还需核对收入扣减和相关成本",
+        "能，只要收入增长",
+        "只看点击量即可"
+      ],
+      "correctIndex": 1,
+      "explanation": "ROAS比较记录价值和广告费用；贡献还取决于净收入、商品成本和履约费用。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

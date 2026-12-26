@@ -1,0 +1,11 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "Use case: illustration-story. Asset type: editorial website article banner. Primary request: A researcher comparing a small cluster of recurring customer tokens with a larger diverse cluster outside the sampling frame, physical cards and circles. Style: refined contemporary editorial illustration, tactile paper and subtle three-dimensional objects, warm off-white background, deep navy and restrained teal and coral accents, clear distinct subject. Wide landscape approximately 1.9:1, important objects within central safe area, polished crisp details readable at thumbnail size. No words, numbers, letters, logos, watermark, fake chart labels or claims. One coherent scene.",
+  "output": "images/khao-sat-khach-cu-khach-moi-cover.webp",
+  "format": "WebP",
+  "width": 1200,
+  "height": 630,
+  "quality": 85,
+  "bytes": 138142,
+  "purpose": "Conceptual editorial illustration; not empirical evidence"
+}

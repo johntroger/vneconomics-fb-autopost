@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "khao-sat-khach-cu-khach-moi",
+  "pillar_slug": "nghien-cuu-khoa-hoc",
+  "published_at": "2026-12-26T17:55:02+07:00",
+  "reading_minutes": 4,
+  "title": {
+    "vi": "Khảo sát khách hàng cũ có đại diện cho khách hàng mới?",
+    "en": "Can a Survey of Existing Customers Represent New Customers?",
+    "zh": "老顾客问卷能代表新顾客吗？"
+  },
+  "excerpt": {
+    "vi": "Xác định tổng thể, khung mẫu và người trả lời trước khi suy rộng khảo sát khách hàng. Nhiều phản hồi từ khách cũ chưa chắc mô tả đúng khách mới.",
+    "en": "Identify the target population, invitation frame and respondents before generalizing customer surveys. More existing-customer responses do not fill coverage gaps.",
+    "zh": "先明确目标总体、邀请名单和实际回答者，再推论顾客调查。老客回答再多，也不会自动补上新客或未购买访客缺失的信息。"
+  },
+  "tldr": {
+    "vi": "Khảo sát khách cũ mô tả những người nằm trong phạm vi tuyển chọn và trả lời. Muốn kết luận về khách mới, cần có cách tiếp cận khách mới và kiểm tra khác biệt giữa hai nhóm.",
+    "en": "An existing-customer survey describes people within its recruitment and response scope. Conclusions about new customers require a way to reach them and an assessment of group differences.",
+    "zh": "老顾客调查描述的是招募和回应范围内的人。要对新顾客作结论，需要接触新顾客的方法，并检查两组的差异。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Khảo sát khách cũ có đại diện cho khách mới không?",
+      "en": "Can Existing-Customer Surveys Represent New Customers?",
+      "zh": "老顾客调查能否代表新客：先检查抽样范围"
+    },
+    "description": {
+      "vi": "Xác định tổng thể, khung mẫu và người trả lời trước khi suy rộng khảo sát khách hàng. Nhiều phản hồi từ khách cũ chưa chắc mô tả đúng khách mới.",
+      "en": "Identify the target population, invitation frame and respondents before generalizing customer surveys. More existing-customer responses do not fill coverage gaps.",
+      "zh": "先明确目标总体、邀请名单和实际回答者，再推论顾客调查。老客回答再多，也不会自动补上新客或未购买访客缺失的信息。"
+    }
+  },
+  "featured_image": {
+    "file": "khao-sat-khach-cu-khach-moi-cover.webp",
+    "alt": {
+      "vi": "Nhà nghiên cứu so sánh nhóm khách quen trong khung mẫu với nhóm khách đa dạng bên ngoài.",
+      "en": "A researcher comparing recurring customers within a frame with diverse customers outside it.",
+      "zh": "研究者比较抽样框内老顾客与框外更多样的新顾客群。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Tăng phản hồi từ cùng danh sách khách cũ có tự làm mẫu đại diện cho người mới chưa mua không?",
+        "a": "Nhiều phản hồi hơn không tự khắc phục việc nhóm cần nghiên cứu không có cơ hội được mời hoặc trả lời."
+      }
+    ],
+    "en": [
+      {
+        "q": "Do more responses from the same existing-customer list automatically represent new nonbuyers?",
+        "a": "A larger response count does not automatically correct the exclusion of the group the research needs to understand."
+      }
+    ],
+    "zh": [
+      {
+        "q": "同一老客名单增加回答，能自动代表尚未购买的新访客吗？",
+        "a": "更多回答不能自动纠正研究目标群体没有被邀请或参与机会的问题。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Tiêu chuẩn công bố phương pháp khảo sát",
+        "publisher": "AAPOR",
+        "url": "https://aapor.org/standards-and-ethics/disclosure-standards/",
+        "accessed_at": "2026-12-26"
+      }
+    ],
+    "en": [
+      {
+        "title": "Disclosure Standards",
+        "publisher": "AAPOR",
+        "url": "https://aapor.org/standards-and-ethics/disclosure-standards/",
+        "accessed_at": "2026-12-26"
+      }
+    ],
+    "zh": [
+      {
+        "title": "调查方法披露标准",
+        "publisher": "AAPOR",
+        "url": "https://aapor.org/standards-and-ethics/disclosure-standards/",
+        "accessed_at": "2026-12-26"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Tăng phản hồi từ cùng danh sách khách cũ có tự làm mẫu đại diện cho người mới chưa mua không?",
+      "options": [
+        "Có, nếu vượt 400 phản hồi",
+        "Không; nhóm mục tiêu vẫn có thể nằm ngoài khung mời",
+        "Có, nếu bảng hỏi ngắn",
+        "Chỉ cần thêm câu hỏi nhân khẩu học"
+      ],
+      "correctIndex": 1,
+      "explanation": "Nhiều phản hồi hơn không tự khắc phục việc nhóm cần nghiên cứu không có cơ hội được mời hoặc trả lời.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "Do more responses from the same existing-customer list automatically represent new nonbuyers?",
+      "options": [
+        "Yes, after 400 responses",
+        "No; the target group may remain outside the invitation frame",
+        "Yes, with a shorter questionnaire",
+        "Adding demographics is sufficient"
+      ],
+      "correctIndex": 1,
+      "explanation": "A larger response count does not automatically correct the exclusion of the group the research needs to understand.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "同一老客名单增加回答，能自动代表尚未购买的新访客吗？",
+      "options": [
+        "超过四百份就能",
+        "不能，目标群体可能仍不在邀请范围",
+        "问卷短就能",
+        "增加人口统计题即可"
+      ],
+      "correctIndex": 1,
+      "explanation": "更多回答不能自动纠正研究目标群体没有被邀请或参与机会的问题。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}
