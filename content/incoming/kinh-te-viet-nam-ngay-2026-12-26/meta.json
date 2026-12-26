@@ -1,0 +1,342 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "kinh-te-viet-nam-ngay-2026-12-26",
+  "pillar_slug": "tin-kinh-te-viet-nam",
+  "published_at": "2026-12-26T07:35:00+07:00",
+  "reading_minutes": 4,
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-26",
+    "period_range": {
+      "from": "2026-12-26",
+      "to": "2026-12-26"
+    },
+    "focus_tags": [
+      "chung-khoan-bds",
+      "vi-mo-gdp",
+      "doanh-nghiep-chinh-sach",
+      "tien-te-ngan-hang"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "VN-Index chốt 25/12",
+          "en": "VN-Index, 25 Dec close",
+          "zh": "VN指数12月25日收盘"
+        },
+        "value": "1,573.14",
+        "change": {
+          "vi": "+0,13% (+2,03 điểm)",
+          "en": "+0.13% (+2.03 pts)",
+          "zh": "+0.13% (+2.03点)"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "Nhà ở xã hội năm 2026",
+          "en": "2026 social housing units",
+          "zh": "2026年保障房完工数"
+        },
+        "value": "107,255",
+        "change": {
+          "vi": "Đạt 110% kế hoạch năm",
+          "en": "110% of annual target",
+          "zh": "完成年度目标110%"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "USD bán Vietcombank",
+          "en": "Vietcombank USD sell",
+          "zh": "越南外贸银行美元卖价"
+        },
+        "value": "26,100 VND",
+        "change": {
+          "vi": "-50 đồng so với 25/12",
+          "en": "-50 VND vs 25 Dec",
+          "zh": "较12月25日降50盾"
+        },
+        "trend": "down"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "vnindex-21-25-12",
+      "type": "line",
+      "title": {
+        "vi": "VN-Index qua năm phiên tuần 21–25/12/2026",
+        "en": "VN-Index daily closes for the week of 21–25 December 2026",
+        "zh": "2026年12月21日至25日五个交易日VN指数收盘走势"
+      },
+      "unit": {
+        "vi": "Điểm",
+        "en": "Points",
+        "zh": "指数点位"
+      },
+      "x_labels": {
+        "vi": [
+          "21/12",
+          "22/12",
+          "23/12",
+          "24/12",
+          "25/12"
+        ],
+        "en": [
+          "21 Dec",
+          "22 Dec",
+          "23 Dec",
+          "24 Dec",
+          "25 Dec"
+        ],
+        "zh": [
+          "12月21日",
+          "12月22日",
+          "12月23日",
+          "12月24日",
+          "12月25日"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Đóng cửa",
+            "en": "Closing level",
+            "zh": "收盘点位"
+          },
+          "values": [
+            1618.66,
+            1619.59,
+            1605.59,
+            1571.11,
+            1573.14
+          ]
+        }
+      ],
+      "source": {
+        "vi": "HOSE và CafeF, tổng hợp chốt phiên 25/12/2026",
+        "en": "HOSE and CafeF, 25 December 2026 closing data",
+        "zh": "胡志明市交易所与CafeF，2026年12月25日收盘数据"
+      },
+      "as_of": "2026-12-25"
+    }
+  ],
+  "title": {
+    "vi": "Kinh tế 26/12: Nhà ở xã hội vượt 10% chỉ tiêu, VN-Index hồi nhẹ",
+    "en": "Vietnam, 26 December: Social housing exceeds target by 10%, VN-Index edges up",
+    "zh": "越南12月26日经济晨报：保障性住房超额完成10%，VN指数小幅回升"
+  },
+  "excerpt": {
+    "vi": "Bộ Xây dựng công bố cả nước hoàn thành 107.255 căn nhà ở xã hội năm 2026, vượt 10% chỉ tiêu. VN-Index nhích lên 1.573,14 điểm; USD Vietcombank giảm thêm 50 đồng.",
+    "en": "Vietnam completed 107,255 social housing units in 2026, beating the annual target by 10%. The VN-Index edged up to 1,573.14 while Vietcombank trimmed USD quotes by VND 50.",
+    "zh": "越南建设部公布2026年全国建成107,255套保障性住房，超额完成年度目标10%。VN指数微升至1,573.14点，越南外贸银行美元卖价再降50越盾。"
+  },
+  "tldr": {
+    "vi": "Ngành xây dựng tăng trưởng trên 11,8% và hoàn thành 107.255 căn nhà ở xã hội năm 2026. VN-Index đảo chiều tăng 2,03 điểm lên 1.573,14 điểm; vàng SJC giữ 135,5 triệu đồng/lượng, USD bán ra còn 26.100 đồng.",
+    "en": "Construction grew over 11.8% with 107,255 social housing units completed in 2026. The VN-Index gained 2.03 points to 1,573.14, SJC gold held at VND 135.5m per tael, and USD sell quotes eased to VND 26,100.",
+    "zh": "2026年越南建筑业增长超11.8%，完成107,255套保障性住房。VN指数反弹2.03点至1,573.14点，SJC金条持稳于1.355亿越盾/两，美元卖价回落至26,100越盾。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Kinh tế 26/12: Nhà ở xã hội vượt chỉ tiêu, VN-Index hồi nhẹ",
+      "en": "Vietnam, 26 Dec: Social housing beats target, VN-Index edges up",
+      "zh": "越南12月26日经济晨报：保障房超额完工，VN指数微升"
+    },
+    "description": {
+      "vi": "Cả nước hoàn thành 107.255 căn nhà ở xã hội năm 2026, đạt 110% kế hoạch. VN-Index chốt 1.573,14 điểm, vàng SJC đi ngang 135,5 triệu đồng/lượng, USD giảm còn 26.100 đồng.",
+      "en": "Vietnam completed 107,255 social housing units in 2026 (110% of target). VN-Index closed at 1,573.14, SJC gold held at VND 135.5m per tael, and USD eased to VND 26,100.",
+      "zh": "越南2026年建成107,255套保障房，达年度计划110%。VN指数收于1,573.14点，SJC金条持平于1.355亿越盾/两，美元汇率降至26,100越盾。"
+    }
+  },
+  "featured_image": {
+    "file": "kinh-te-viet-nam-ngay-2026-12-26-cover.png",
+    "alt": {
+      "vi": "Minh họa khái niệm đô thị, cầu và cảng hàng hóa cho bản tin kinh tế Việt Nam.",
+      "en": "Conceptual illustration of a city, bridge and cargo port for a Vietnam economy briefing.",
+      "zh": "越南经济简报的城市、桥梁与货运港口概念插图。"
+    },
+    "caption": {
+      "vi": "Minh họa đồ họa: VNEconomics; không mô tả một dự án thực tế và không chứa số liệu.",
+      "en": "Graphic illustration by VNEconomics; not a depiction of an actual project and contains no data.",
+      "zh": "VNEconomics绘制的概念插图，不代表实际项目，也不包含统计数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Tiến độ Đề án 1 triệu căn nhà ở xã hội giai đoạn 2021–2030 đến cuối năm 2026 ra sao?",
+        "a": "Theo Bộ Xây dựng công bố ngày 25/12/2026, lũy kế cả nước có 987 dự án với quy mô 938.198 căn, đạt 93,8% mục tiêu của Đề án; riêng năm 2026 hoàn thành 107.255 căn, vượt 10% chỉ tiêu năm."
+      }
+    ],
+    "en": [
+      {
+        "q": "How far along is Vietnam's 1-million social housing program as of late 2026?",
+        "a": "According to the Ministry of Construction on 25 December 2026, cumulative pipeline reached 987 projects totaling 938,198 units (93.8% of the 2021–2030 goal), with 107,255 units completed in 2026 alone."
+      }
+    ],
+    "zh": [
+      {
+        "q": "截至2026年底，越南百万套保障性住房计划进展如何？",
+        "a": "据建设部2026年12月25日公布，全国累计推进987个项目共938,198套，达2021–2030年总体目标的93.8%，其中2026年单年完工107,255套，超额完成年度计划10%。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "url": "https://bnews.vn/ca-nuoc-hoan-thanh-hon-107-000-can-nha-o-xa-hoi-va-nha-o-cho-thue-vuot-chi-tieu-chinh-phu-giao/468671.html",
+        "publisher": "BNEWS (TTXVN)",
+        "title": "Cả nước hoàn thành 107.255 căn nhà ở xã hội năm 2026",
+        "accessed_at": "2026-12-26"
+      },
+      {
+        "url": "https://baotintuc.vn/diem-tin-kinh-te-viet-nam-noi-bat-ngay-25122026-post1414067.html",
+        "publisher": "Báo Tin tức (TTXVN)",
+        "title": "Điểm tin kinh tế Việt Nam nổi bật ngày 25/12/2026",
+        "accessed_at": "2026-12-26"
+      },
+      {
+        "url": "https://cafef.vn/du-lieu/HOSE-3050186/hose-diem-tin-giao-dich-ngay-25122026.chn?utm_source=du-lieu",
+        "publisher": "CafeF",
+        "title": "Điểm tin giao dịch sàn HOSE ngày 25/12/2026",
+        "accessed_at": "2026-12-26"
+      },
+      {
+        "url": "https://congdongdoanhnghiep.vn/tin-tuc/chung-khoan-hom-nay-25-12-2026.html",
+        "publisher": "Cộng đồng Doanh nghiệp",
+        "title": "VN-Index đóng cửa 1.573,14 điểm phiên 25/12/2026",
+        "accessed_at": "2026-12-26"
+      },
+      {
+        "url": "https://baolaocai.vn/gia-vang-hom-nay-2612-vang-nhan-va-vang-mieng-se-dien-bien-ra-sao-post918537.html",
+        "publisher": "Báo Lào Cai",
+        "title": "Giá vàng SJC và vàng nhẫn ngày 26/12/2026",
+        "accessed_at": "2026-12-26"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "publisher": "Vietcombank",
+        "title": "Tỷ giá USD sáng 26/12/2026",
+        "accessed_at": "2026-12-26"
+      }
+    ],
+    "en": [
+      {
+        "url": "https://bnews.vn/ca-nuoc-hoan-thanh-hon-107-000-can-nha-o-xa-hoi-va-nha-o-cho-thue-vuot-chi-tieu-chinh-phu-giao/468671.html",
+        "publisher": "BNEWS (Vietnam News Agency)",
+        "title": "Vietnam completes 107,255 social housing units in 2026",
+        "accessed_at": "2026-12-26"
+      },
+      {
+        "url": "https://baotintuc.vn/diem-tin-kinh-te-viet-nam-noi-bat-ngay-25122026-post1414067.html",
+        "publisher": "Vietnam News Agency (Bao Tin Tuc)",
+        "title": "Vietnam economic highlights for 25 December 2026",
+        "accessed_at": "2026-12-26"
+      },
+      {
+        "url": "https://cafef.vn/du-lieu/HOSE-3050186/hose-diem-tin-giao-dich-ngay-25122026.chn?utm_source=du-lieu",
+        "publisher": "CafeF",
+        "title": "HOSE trading summary for 25 December 2026",
+        "accessed_at": "2026-12-26"
+      },
+      {
+        "url": "https://congdongdoanhnghiep.vn/tin-tuc/chung-khoan-hom-nay-25-12-2026.html",
+        "publisher": "Business Community Portal",
+        "title": "VN-Index closes at 1,573.14 on 25 December 2026",
+        "accessed_at": "2026-12-26"
+      },
+      {
+        "url": "https://baolaocai.vn/gia-vang-hom-nay-2612-vang-nhan-va-vang-mieng-se-dien-bien-ra-sao-post918537.html",
+        "publisher": "Lao Cai Newspaper",
+        "title": "SJC gold bar and ring prices on 26 December 2026",
+        "accessed_at": "2026-12-26"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "publisher": "Vietcombank",
+        "title": "USD exchange rate on 26 December 2026",
+        "accessed_at": "2026-12-26"
+      }
+    ],
+    "zh": [
+      {
+        "url": "https://bnews.vn/ca-nuoc-hoan-thanh-hon-107-000-can-nha-o-xa-hoi-va-nha-o-cho-thue-vuot-chi-tieu-chinh-phu-giao/468671.html",
+        "publisher": "越通社BNEWS",
+        "title": "2026年全国完成107,255套保障性住房与租赁住房",
+        "accessed_at": "2026-12-26"
+      },
+      {
+        "url": "https://baotintuc.vn/diem-tin-kinh-te-viet-nam-noi-bat-ngay-25122026-post1414067.html",
+        "publisher": "越通社《新闻报》",
+        "title": "2026年12月25日越南经济要闻综述",
+        "accessed_at": "2026-12-26"
+      },
+      {
+        "url": "https://cafef.vn/du-lieu/HOSE-3050186/hose-diem-tin-giao-dich-ngay-25122026.chn?utm_source=du-lieu",
+        "publisher": "CafeF",
+        "title": "2026年12月25日胡志明市交易所成交简报",
+        "accessed_at": "2026-12-26"
+      },
+      {
+        "url": "https://congdongdoanhnghiep.vn/tin-tuc/chung-khoan-hom-nay-25-12-2026.html",
+        "publisher": "越南企业界门户",
+        "title": "2026年12月25日VN指数收于1,573.14点",
+        "accessed_at": "2026-12-26"
+      },
+      {
+        "url": "https://baolaocai.vn/gia-vang-hom-nay-2612-vang-nhan-va-vang-mieng-se-dien-bien-ra-sao-post918537.html",
+        "publisher": "老街报",
+        "title": "2026年12月26日SJC金条与金戒指行情",
+        "accessed_at": "2026-12-26"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "publisher": "越南外贸银行",
+        "title": "2026年12月26日早间美元牌价",
+        "accessed_at": "2026-12-26"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Trong năm 2026, cả nước hoàn thành bao nhiêu căn nhà ở xã hội và nhà ở cho thuê đủ điều kiện bán theo công bố của Bộ Xây dựng?",
+      "options": [
+        "87.500 căn",
+        "98.700 căn",
+        "107.255 căn",
+        "120.000 căn"
+      ],
+      "correctIndex": 2,
+      "explanation": "Bộ Xây dựng công bố năm 2026 hoàn thành 107.255 căn thuộc 183 dự án, đạt 110% chỉ tiêu Chính phủ giao.",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    },
+    "en": {
+      "prompt": "How many social and rental housing units did Vietnam complete in 2026 according to the Ministry of Construction?",
+      "options": [
+        "87,500 units",
+        "98,700 units",
+        "107,255 units",
+        "120,000 units"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Ministry of Construction reported 107,255 completed units across 183 projects in 2026, reaching 110% of the annual target.",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    },
+    "zh": {
+      "prompt": "根据越南建设部公布的数据，2026年全国完工并具备销售条件的保障性住房与租赁住房有多少套？",
+      "options": [
+        "87,500套",
+        "98,700套",
+        "107,255套",
+        "120,000套"
+      ],
+      "correctIndex": 2,
+      "explanation": "越南建设部公布2026年共完工107,255套（涉及183个项目），完成政府年度目标的110%。",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    }
+  }
+}

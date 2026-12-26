@@ -1,0 +1,12 @@
+<p><strong>年末最后一周，长上下文AI智能体向本地消费级硬件下沉的趋势明显提速，Meta将30B开源权重模型Muse Glimmer 1.5的上下文扩展至逾100万token。与此同时，开发者正适配Anthropic Claude 5.6系列更严格的输出规范，而韩国涉及86万名旅客的疑似AI助推数据泄露事件再次敲响网络安全警钟。</strong></p>
+<p>本早报信息截至越南时间2026年12月26日7时42分。</p>
+<h2>Meta将百万token上下文带入本地30B开源权重模型</h2>
+<p>据<a href="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-NVFP4">Hugging Face模型卡</a>及<a href="https://emergent.sh/news/meta-muse-glimmer-1-5-local-coding-agents">Emergent</a>分析，Meta发布的开源权重模型Muse Glimmer 1.5（300亿参数）将官方最大上下文窗口提升至1,048,576 token，较2026年8月推出的1.0版（131,072 token）扩大了8倍。</p>
+<figure data-vne-chart="ngu-canh-muse-glimmer"></figure>
+<p>为避免长序列导致显存激增，该模型采用混合注意力架构，将2,048 token滑动窗口层与全局注意力层交替排布。在4-bit量化（INT4/NVFP4）下，模型权重仅占约18至22 GB显存，使开发团队能够在单张24–32 GB显卡或统一内存Mac设备上本地运行私有代码库智能体，免去云端API费用。</p>
+<h2>Claude 5.6升级引发开发者适配关注</h2>
+<p><a href="https://realpython.com/ai-news-weekly-2026-12-25/">Real Python在12月25日周报</a>中汇总了Anthropic推出Claude Opus 5.6与Sonnet 5.6后的社区反馈。其中Sonnet 5.6内置默认开启的自推理机制，调用方无法在应用层将其关闭。</p>
+<p>除了强化多小时自主编程循环外，新版本在密码学和生物学等高风险领域收紧了合规过滤，并对结构化输出提出了更严格约束。基于5.5系列构建的存量应用在全面切换至生产环境前，需重新验证解析器与提示词模板的兼容性。</p>
+<h2>韩国调查疑似AI助推的86万旅客数据泄露</h2>
+<p>网络安全方面，<a href="https://www.aljazeera.com/news/2026/12/25/suspected-ai-hack-compromises-data-of-860000-travellers-to-south-korea">半岛电视台12月25日</a>报道，一场疑似借助AI实施的网络攻击波及约86万名赴韩旅客的海关相关数据。事件凸显自动化智能体正在大幅压缩漏洞发现到被利用之间的时间窗口。</p>
+<p>迈向2027年，企业在部署本地或云端自主智能体时，必须同步落实数据隔离、最小权限控制与常态化应急演练。</p>

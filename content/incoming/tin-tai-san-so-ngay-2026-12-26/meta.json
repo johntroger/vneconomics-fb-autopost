@@ -1,0 +1,307 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-tai-san-so-ngay-2026-12-26",
+  "pillar_slug": "tin-tai-san-so",
+  "published_at": "2026-12-26T07:40:00+07:00",
+  "reading_minutes": 4,
+  "title": {
+    "vi": "Tài sản số 26/12 – Bitcoin áp sát 50.000 USD sau đợt đáo hạn 9 tỷ USD",
+    "en": "Digital assets Dec 26 – Bitcoin nears $50,000 after $9B options expiry",
+    "zh": "12月26日数字资产早报：90亿美元期权到期后比特币逼近50,000美元"
+  },
+  "excerpt": {
+    "vi": "Bitcoin chốt ngày 25/12 ở 49.907,12 USD (+1,41%), từng vượt 50.700 USD sau khi hơn 9 tỷ USD quyền chọn trên Deribit tất toán. Ether lên 1.589,23 USD giữa thanh khoản nghỉ lễ mỏng.",
+    "en": "Bitcoin closed December 25 at $49,907.12 (+1.41%), briefly topping $50,700 after over $9B in Deribit options expired. Ether rose to $1,589.23 amid thin holiday liquidity.",
+    "zh": "Deribit逾90亿美元期权交割后，比特币12月25日收于49,907.12美元（+1.41%），盘中一度突破50,700美元；以太坊在假期清淡交投中升至1,589.23美元。"
+  },
+  "tldr": {
+    "vi": "Sau khi đợt đáo hạn quyền chọn Giáng sinh trên Deribit gỡ bỏ áp lực phòng hộ, Bitcoin vượt mốc 50.000 USD trong phiên và chốt UTC ngày 25/12 ở 49.907,12 USD. Thị trường chờ dòng tiền ETF Mỹ mở lại vào thứ Hai 28/12.",
+    "en": "After Deribit’s Christmas options expiry lifted hedging pressure, Bitcoin topped $50,000 intraday and closed December 25 UTC at $49,907.12 as traders await U.S. ETF reopening on Monday.",
+    "zh": "Deribit圣诞期权交割解除对冲压制后，比特币盘中突破50,000美元并收于49,907.12美元，市场等待美国现货ETF周一恢复交易。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Tài sản số 26/12 – Bitcoin 49.907 USD sau đáo hạn quyền chọn",
+      "en": "Digital assets Dec 26 – Bitcoin $49,907 after options expiry",
+      "zh": "12月26日数字资产早报：期权交割后比特币报49,907美元"
+    },
+    "description": {
+      "vi": "Bitcoin chốt 49.907,12 USD (+1,41%), đỉnh phiên 50.704 USD sau đáo hạn 9 tỷ USD quyền chọn Deribit; Ether lên 1.589,23 USD khi ETF Mỹ nghỉ lễ.",
+      "en": "Bitcoin closed at $49,907.12 (+1.41%) after testing $50,704 post-Deribit expiry; Ether rose to $1,589.23 with U.S. spot ETFs closed for Christmas.",
+      "zh": "Deribit 90亿美元期权到期后，比特币收于49,907.12美元（+1.41%），盘中触及50,704美元，以太坊涨至1,589.23美元。"
+    }
+  },
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-26",
+    "period_range": {
+      "from": "2026-12-26",
+      "to": "2026-12-26"
+    },
+    "focus_tags": [
+      "thi-truong-btc-eth",
+      "etf-dong-tien-to-chuc"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "Bitcoin chốt 25/12",
+          "en": "Bitcoin Dec 25 close",
+          "zh": "比特币12月25日收盘"
+        },
+        "value": "$49,907.12",
+        "change": {
+          "vi": "+1,41% trong ngày",
+          "en": "+1.41% daily",
+          "zh": "当日 +1.41%"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "Đỉnh phiên 25/12 (BTC)",
+          "en": "Bitcoin Dec 25 high",
+          "zh": "比特币12月25日高点"
+        },
+        "value": "$50,704.68",
+        "change": {
+          "vi": "Vượt mốc 50.000 USD",
+          "en": "Cleared $50,000 level",
+          "zh": "突破50,000美元关口"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "Ether chốt 25/12",
+          "en": "Ether Dec 25 close",
+          "zh": "以太坊12月25日收盘"
+        },
+        "value": "$1,589.23",
+        "change": {
+          "vi": "+1,81% trong ngày",
+          "en": "+1.81% daily",
+          "zh": "当日 +1.81%"
+        },
+        "trend": "up"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "gia-btc-nam-ngay-25-12",
+      "type": "line",
+      "title": {
+        "vi": "Giá chốt Bitcoin theo ngày UTC trên Binance (21–25/12/2026)",
+        "en": "Bitcoin daily UTC closes on Binance (21–25 December 2026)",
+        "zh": "2026年12月21日至25日币安比特币世界时收盘价"
+      },
+      "unit": {
+        "vi": "USDT",
+        "en": "USDT",
+        "zh": "USDT每枚"
+      },
+      "x_labels": {
+        "vi": [
+          "21/12",
+          "22/12",
+          "23/12",
+          "24/12",
+          "25/12"
+        ],
+        "en": [
+          "Dec 21",
+          "Dec 22",
+          "Dec 23",
+          "Dec 24",
+          "Dec 25"
+        ],
+        "zh": [
+          "12月21日",
+          "12月22日",
+          "12月23日",
+          "12月24日",
+          "12月25日"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Giá chốt BTC/USDT",
+            "en": "BTC/USDT close",
+            "zh": "BTC/USDT收盘价"
+          },
+          "values": [
+            45047.52,
+            48033.77,
+            47067.71,
+            49212.94,
+            49907.12
+          ]
+        }
+      ],
+      "source": {
+        "vi": "VNEconomics tổng hợp từ nến ngày UTC của Binance",
+        "en": "VNEconomics compilation from Binance daily UTC candles",
+        "zh": "VNEconomics根据币安世界时日线收盘价整理"
+      },
+      "as_of": "2026-12-25"
+    }
+  ],
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Vì sao Bitcoin bật tăng vượt 50.000 USD ngay sau khi quyền chọn Giáng sinh đáo hạn?",
+        "a": "Trước giờ tất toán 08:00 UTC ngày 25/12, hoạt động phòng hộ của các nhà tạo lập thị trường giữ giá quanh vùng ghim. Khi hơn 9 tỷ USD hợp đồng trên Deribit hết hạn, áp lực phòng hộ được giải phóng giúp giá vượt lên 50.704 USD."
+      }
+    ],
+    "en": [
+      {
+        "q": "Why did Bitcoin pop above $50,000 right after the Christmas options expiry?",
+        "a": "Ahead of the 08:00 UTC settlement on December 25, dealer hedging kept spot prices pinned. Once more than $9 billion in Deribit contracts expired, that pinning pressure lifted and BTC reached $50,704."
+      }
+    ],
+    "zh": [
+      {
+        "q": "为何圣诞节期权到期后比特币迅速突破50,000美元？",
+        "a": "在12月25日世界时08:00交割前，做市商的对冲头寸对现货价格形成钉住压制。随着Deribit逾90亿美元期权到期解除束缚，比特币盘中冲上50,704美元。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "url": "https://www.binance.com/en/trade/BTC_USDT",
+        "title": "Dữ liệu nến ngày UTC cặp BTC/USDT và ETH/USDT",
+        "publisher": "Binance",
+        "accessed_at": "2026-12-26"
+      },
+      {
+        "url": "https://www.fxleaders.com/news/2026/12/25/bitcoin-price-tests-50000-after-9bn-christmas-options-expiry/",
+        "title": "Bitcoin kiểm tra mốc 50.000 USD sau đợt đáo hạn quyền chọn 9 tỷ USD",
+        "publisher": "FXLeaders",
+        "published_at": "2026-12-25",
+        "accessed_at": "2026-12-26"
+      },
+      {
+        "url": "https://www.businesstimes.com.sg/companies-markets/battered-bitcoin-braces-us9-billion-christmas-options-expiry",
+        "title": "Đợt đáo hạn quyền chọn Giáng sinh và dòng tiền rút khỏi ETF Mỹ trong tháng 12",
+        "publisher": "The Business Times",
+        "accessed_at": "2026-12-26"
+      },
+      {
+        "url": "https://financefeeds.com/bitcoin-christmas-options-expiry-settlement/",
+        "title": "Diễn biến tất toán quyền chọn Bitcoin ngày 25/12/2026",
+        "publisher": "FinanceFeeds",
+        "accessed_at": "2026-12-26"
+      }
+    ],
+    "en": [
+      {
+        "url": "https://www.binance.com/en/trade/BTC_USDT",
+        "title": "Daily UTC candle data for BTC/USDT and ETH/USDT",
+        "publisher": "Binance",
+        "accessed_at": "2026-12-26"
+      },
+      {
+        "url": "https://www.fxleaders.com/news/2026/12/25/bitcoin-price-tests-50000-after-9bn-christmas-options-expiry/",
+        "title": "Bitcoin price tests $50,000 after $9B Christmas options expiry",
+        "publisher": "FXLeaders",
+        "published_at": "2026-12-25",
+        "accessed_at": "2026-12-26"
+      },
+      {
+        "url": "https://www.businesstimes.com.sg/companies-markets/battered-bitcoin-braces-us9-billion-christmas-options-expiry",
+        "title": "Christmas options expiry and December U.S. spot ETF outflows",
+        "publisher": "The Business Times",
+        "accessed_at": "2026-12-26"
+      },
+      {
+        "url": "https://financefeeds.com/bitcoin-christmas-options-expiry-settlement/",
+        "title": "Bitcoin Christmas options expiry settlement overview",
+        "publisher": "FinanceFeeds",
+        "accessed_at": "2026-12-26"
+      }
+    ],
+    "zh": [
+      {
+        "url": "https://www.binance.com/en/trade/BTC_USDT",
+        "title": "BTC/USDT与ETH/USDT世界时日线数据",
+        "publisher": "Binance",
+        "accessed_at": "2026-12-26"
+      },
+      {
+        "url": "https://www.fxleaders.com/news/2026/12/25/bitcoin-price-tests-50000-after-9bn-christmas-options-expiry/",
+        "title": "90亿美元圣诞期权到期后比特币测试50,000美元",
+        "publisher": "FXLeaders",
+        "published_at": "2026-12-25",
+        "accessed_at": "2026-12-26"
+      },
+      {
+        "url": "https://www.businesstimes.com.sg/companies-markets/battered-bitcoin-braces-us9-billion-christmas-options-expiry",
+        "title": "圣诞期权到期与12月美国比特币现货ETF资金流出",
+        "publisher": "The Business Times",
+        "accessed_at": "2026-12-26"
+      },
+      {
+        "url": "https://financefeeds.com/bitcoin-christmas-options-expiry-settlement/",
+        "title": "2026年12月25日比特币圣诞期权交割综述",
+        "publisher": "FinanceFeeds",
+        "accessed_at": "2026-12-26"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Trong phiên giao dịch ngày 25/12/2026 theo giờ UTC trên Binance, giá Bitcoin đã chạm đỉnh trong ngày ở vùng nào sau khi quyền chọn Giáng sinh tất toán?",
+      "options": [
+        "47.067,71 USD",
+        "49.100,00 USD",
+        "49.907,12 USD",
+        "50.704,68 USD"
+      ],
+      "correctIndex": 3,
+      "explanation": "Nến ngày 25/12 theo UTC trên Binance ghi nhận đỉnh trong ngày của BTC/USDT đạt 50.704,68 USDT trước khi đóng cửa ở 49.907,12 USDT.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "On Binance’s December 25, 2026 UTC daily candle, what intraday high did Bitcoin reach after the Christmas options settlement?",
+      "options": [
+        "$47,067.71",
+        "$49,100.00",
+        "$49,907.12",
+        "$50,704.68"
+      ],
+      "correctIndex": 3,
+      "explanation": "Binance’s December 25 UTC candle recorded an intraday high of 50,704.68 USDT before BTC/USDT closed at 49,907.12 USDT.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "在币安2026年12月25日世界时日线中，圣诞期权交割后比特币盘中最高触及哪个价位？",
+      "options": [
+        "47,067.71美元",
+        "49,100.00美元",
+        "49,907.12美元",
+        "50,704.68美元"
+      ],
+      "correctIndex": 3,
+      "explanation": "币安12月25日世界时日线显示，BTC/USDT盘中最高触及50,704.68 USDT，随后收于49,907.12 USDT。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  },
+  "featured_image": {
+    "file": "tin-tai-san-so-ngay-2026-12-26-bitcoin.jpg",
+    "alt": {
+      "vi": "Đồng xu Bitcoin màu vàng trước mạng lưới kết nối toàn cầu",
+      "en": "A gold Bitcoin coin in front of a global network",
+      "zh": "全球互联网络前的一枚金色比特币硬币"
+    },
+    "caption": {
+      "vi": "Minh họa thị trường tài sản số toàn cầu.",
+      "en": "Illustration of the global digital asset market.",
+      "zh": "全球数字资产市场示意图。"
+    }
+  }
+}
