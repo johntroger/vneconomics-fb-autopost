@@ -1,6 +1,6 @@
 import React, { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Wallet, Sun, Moon, Sparkles, Coins, Search, User, ChevronDown, Menu } from 'lucide-react';
+import { Wallet, Sun, Moon, Sparkles, Coins, Search, User, ChevronDown, Menu, ExternalLink } from 'lucide-react';
 import { MobileMenuDrawer } from './MobileMenuDrawer.tsx';
 import { useTheme } from '../context/ThemeContext.tsx';
 import { useTranslation } from '../i18n/index.ts';
@@ -611,26 +611,42 @@ export const Header: React.FC = () => {
                   className="absolute left-0 mt-2 w-64 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 shadow-xl py-1.5 z-50"
                 >
                   {[
-                    { to: '/thu-vien-sach/', label: tx({ vi: "Thư viện Sách & Tài liệu", en: "Digital Book Library", zh: "数字图书库" }), color: '#146EBE' },
-                    { to: '/nguon-hoc-lieu-mo/', label: tx({ vi: "Nguồn Học liệu Mở", en: "Open Educational Resources", zh: "开放教育资源" }), color: '#0EA5E9' },
-                    { to: '/tu-sach-cong-cong/', label: tx({ vi: "Tủ sách Công cộng (NFT)", en: "Public NFT Bookshelf", zh: "公共 NFT 书架" }), color: '#F59E0B' },
-                    { to: '/tu-sach-cua-toi/', label: tx({ vi: "Tủ sách Cá nhân", en: "Personal Bookshelf", zh: "个人书架" }), color: '#10B981' },
-                  ].map((item) => (
-                    <NavLink
-                      key={item.to}
-                      to={item.to}
-                      className={({ isActive }) =>
-                        `flex items-center gap-2.5 px-3.5 py-2 text-xs transition-colors ${
-                          isActive
-                            ? 'bg-[#146EBE]/10 text-[#146EBE] dark:text-sky-300 font-bold'
-                            : 'text-ink-800 dark:text-paper-200 hover:bg-paper-100 dark:hover:bg-ink-800'
-                        }`
-                      }
-                    >
-                      <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: item.color }} />
-                      <span className="font-semibold">{item.label}</span>
-                    </NavLink>
-                  ))}
+                    { to: '/thu-vien-sach/', label: tx({ vi: "Thư viện Sách & Tài liệu", en: "Digital Book Library", zh: "数字图书库" }), color: '#146EBE', external: false },
+                    { to: '/nguon-hoc-lieu-mo/', label: tx({ vi: "Nguồn Học liệu Mở", en: "Open Educational Resources", zh: "开放教育资源" }), color: '#0EA5E9', external: false },
+                    { to: 'https://vnresearch-dictionary.vercel.app/data', label: tx({ vi: "Kho dữ liệu mở", en: "Open Data Repository", zh: "开放数据仓库" }), color: '#6366F1', external: true },
+                    { to: '/tu-sach-cong-cong/', label: tx({ vi: "Tủ sách Công cộng (NFT)", en: "Public NFT Bookshelf", zh: "公共 NFT 书架" }), color: '#F59E0B', external: false },
+                    { to: '/tu-sach-cua-toi/', label: tx({ vi: "Tủ sách Cá nhân", en: "Personal Bookshelf", zh: "个人书架" }), color: '#10B981', external: false },
+                  ].map((item) =>
+                    item.external ? (
+                      <a
+                        key={item.to}
+                        href={item.to}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => setLibraryOpen(false)}
+                        className="flex items-center gap-2.5 px-3.5 py-2 text-xs transition-colors text-ink-800 dark:text-paper-200 hover:bg-paper-100 dark:hover:bg-ink-800"
+                      >
+                        <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: item.color }} />
+                        <span className="font-semibold flex-1">{item.label}</span>
+                        <ExternalLink className="w-3 h-3 text-ink-400 shrink-0" aria-hidden="true" />
+                      </a>
+                    ) : (
+                      <NavLink
+                        key={item.to}
+                        to={item.to}
+                        className={({ isActive }) =>
+                          `flex items-center gap-2.5 px-3.5 py-2 text-xs transition-colors ${
+                            isActive
+                              ? 'bg-[#146EBE]/10 text-[#146EBE] dark:text-sky-300 font-bold'
+                              : 'text-ink-800 dark:text-paper-200 hover:bg-paper-100 dark:hover:bg-ink-800'
+                          }`
+                        }
+                      >
+                        <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: item.color }} />
+                        <span className="font-semibold">{item.label}</span>
+                      </NavLink>
+                    ),
+                  )}
                 </div>
               )}
             </div>

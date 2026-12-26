@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { ChevronDown, Coins, Moon, Sparkles, Sun, User, Wallet, X } from 'lucide-react';
+import { ChevronDown, Coins, ExternalLink, Moon, Sparkles, Sun, User, Wallet, X } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext.tsx';
 import { getLocalizedPillar, NEWS_MENU_LINKS, TOPIC_MENU_COLUMN_TITLES, TOPIC_PILLARS } from '../config/pillars.ts';
 import { useTranslation } from '../i18n/index.ts';
@@ -33,6 +33,7 @@ interface DrawerLink {
   color: string;
   end?: boolean;
   section?: string;
+  external?: boolean;
 }
 
 interface DrawerGroup {
@@ -132,6 +133,7 @@ export const MobileMenuDrawer: React.FC<MobileMenuDrawerProps> = ({
       links: [
         { to: '/thu-vien-sach/', label: tx({ vi: "Thư viện Sách & Tài liệu", en: "Digital Book Library", zh: "数字图书库" }), color: '#146EBE' },
         { to: '/nguon-hoc-lieu-mo/', label: tx({ vi: "Nguồn Học liệu Mở", en: "Open Educational Resources", zh: "开放教育资源" }), color: '#0EA5E9' },
+        { to: 'https://vnresearch-dictionary.vercel.app/data', label: tx({ vi: "Kho dữ liệu mở", en: "Open Data Repository", zh: "开放数据仓库" }), color: '#6366F1', external: true },
         { to: '/tu-sach-cong-cong/', label: tx({ vi: "Tủ sách Công cộng (NFT)", en: "Public NFT Bookshelf", zh: "公共 NFT 书架" }), color: '#F59E0B' },
         { to: '/tu-sach-cua-toi/', label: tx({ vi: "Tủ sách Cá nhân", en: "Personal Bookshelf", zh: "个人书架" }), color: '#10B981' },
       ],
@@ -290,10 +292,24 @@ export const MobileMenuDrawer: React.FC<MobileMenuDrawerProps> = ({
                             {item.section}
                           </p>
                         )}
-                        <NavLink to={item.to} end={item.end} className={linkClass}>
-                          <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: item.color }} />
-                          <span className="font-medium">{item.label}</span>
-                        </NavLink>
+                        {item.external ? (
+                          <a
+                            href={item.to}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={onClose}
+                            className="flex items-center gap-3 pl-4 pr-3 py-2.5 text-[13px] rounded-lg transition-colors text-ink-800 dark:text-paper-200 active:bg-paper-100 dark:active:bg-ink-800"
+                          >
+                            <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: item.color }} />
+                            <span className="font-medium flex-1">{item.label}</span>
+                            <ExternalLink className="w-3.5 h-3.5 text-ink-400 shrink-0" aria-hidden="true" />
+                          </a>
+                        ) : (
+                          <NavLink to={item.to} end={item.end} className={linkClass}>
+                            <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: item.color }} />
+                            <span className="font-medium">{item.label}</span>
+                          </NavLink>
+                        )}
                       </React.Fragment>
                     ))}
                   </div>
