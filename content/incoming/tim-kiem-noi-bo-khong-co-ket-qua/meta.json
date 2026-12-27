@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tim-kiem-noi-bo-khong-co-ket-qua",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2026-12-27T14:36:59+07:00",
+  "reading_minutes": 4,
+  "title": {
+    "vi": "Khách tìm kiếm nhưng không thấy sản phẩm: Website cần sửa gì?",
+    "en": "Customers Search but Cannot Find Products: What Should Change?",
+    "zh": "顾客搜索却找不到商品：网站该改哪里？"
+  },
+  "excerpt": {
+    "vi": "Phân biệt truy vấn không có kết quả với có kết quả nhưng không được nhấp. Dùng nhật ký tìm kiếm để sửa từ đồng nghĩa, dữ liệu và cách hiển thị.",
+    "en": "Separate no-result searches from results receiving no clicks. Use query evidence to improve synonyms, catalog data and relevance rather than adding arbitrary results.",
+    "zh": "区分搜索无结果、有结果但不点击与点击后不购买，利用查询记录改进同义词、目录信息和排序，而非随意塞入不相关商品。"
+  },
+  "tldr": {
+    "vi": "Nhật ký tìm kiếm nội bộ giúp phát hiện khoảng cách giữa cách khách gọi sản phẩm và cách cửa hàng tổ chức dữ liệu. Cần tách không có kết quả, có kết quả không nhấp và nhấp nhưng không mua để chọn cách sửa.",
+    "en": "Internal search logs reveal gaps between customer language and catalog organization. Separate no results, no clicks and clicks without purchases before choosing a fix.",
+    "zh": "站内搜索记录能揭示顾客用语与商品目录组织之间的差距。先区分无结果、不点击及点击后不购买，再决定如何修改。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Tìm kiếm nội bộ không có kết quả: Website cần sửa gì?",
+      "en": "Internal Search With No Results: What Should Change?",
+      "zh": "站内搜索无结果：先找词汇与目录之间的缺口"
+    },
+    "description": {
+      "vi": "Phân biệt truy vấn không có kết quả với có kết quả nhưng không được nhấp. Dùng nhật ký tìm kiếm để sửa từ đồng nghĩa, dữ liệu và cách hiển thị.",
+      "en": "Separate no-result searches from results receiving no clicks. Use query evidence to improve synonyms, catalog data and relevance rather than adding arbitrary results.",
+      "zh": "区分搜索无结果、有结果但不点击与点击后不购买，利用查询记录改进同义词、目录信息和排序，而非随意塞入不相关商品。"
+    }
+  },
+  "featured_image": {
+    "file": "tim-kiem-noi-bo-khong-co-ket-qua-cover.webp",
+    "alt": {
+      "vi": "Kính lúp soi khay tìm kiếm trống, cạnh các thẻ sản phẩm chưa được kết nối đúng.",
+      "en": "A magnifier over an empty search tray beside product cards not yet connected to it.",
+      "zh": "放大镜查看空搜索托盘，旁边摆放尚未正确关联的商品卡片。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Có 180 lượt không nhấp trong 880 lượt tìm có kết quả. Tỷ lệ không nhấp trong nhóm có kết quả là bao nhiêu?",
+        "a": "Với mẫu số là lượt có kết quả, tỷ lệ bằng 180 / 880, xấp xỉ 20,5%."
+      }
+    ],
+    "en": [
+      {
+        "q": "Among 880 searches with results, 180 receive no clicks. What is the no-click rate within that group?",
+        "a": "With searches returning results as the denominator, 180 / 880 is approximately 20.5%."
+      }
+    ],
+    "zh": [
+      {
+        "q": "八百八十次有结果搜索中一百八十次未点击，该组无点击率是多少？",
+        "a": "以有结果搜索为分母，180 / 880约等于20.5%。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Báo cáo và phân tích tìm kiếm trong cửa hàng",
+        "publisher": "Shopify Help Center",
+        "url": "https://help.shopify.com/en/manual/online-store/storefront-search/search-and-discovery-analytics",
+        "accessed_at": "2026-12-27"
+      }
+    ],
+    "en": [
+      {
+        "title": "Shopify Search & Discovery reports and analytics",
+        "publisher": "Shopify Help Center",
+        "url": "https://help.shopify.com/en/manual/online-store/storefront-search/search-and-discovery-analytics",
+        "accessed_at": "2026-12-27"
+      }
+    ],
+    "zh": [
+      {
+        "title": "店内搜索与发现报告",
+        "publisher": "Shopify Help Center",
+        "url": "https://help.shopify.com/en/manual/online-store/storefront-search/search-and-discovery-analytics",
+        "accessed_at": "2026-12-27"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Có 180 lượt không nhấp trong 880 lượt tìm có kết quả. Tỷ lệ không nhấp trong nhóm có kết quả là bao nhiêu?",
+      "options": [
+        "18%",
+        "Khoảng 20,5%",
+        "12%",
+        "88%"
+      ],
+      "correctIndex": 1,
+      "explanation": "Với mẫu số là lượt có kết quả, tỷ lệ bằng 180 / 880, xấp xỉ 20,5%.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "Among 880 searches with results, 180 receive no clicks. What is the no-click rate within that group?",
+      "options": [
+        "18%",
+        "Approximately 20.5%",
+        "12%",
+        "88%"
+      ],
+      "correctIndex": 1,
+      "explanation": "With searches returning results as the denominator, 180 / 880 is approximately 20.5%.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "八百八十次有结果搜索中一百八十次未点击，该组无点击率是多少？",
+      "options": [
+        "18%",
+        "约20.5%",
+        "12%",
+        "88%"
+      ],
+      "correctIndex": 1,
+      "explanation": "以有结果搜索为分母，180 / 880约等于20.5%。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

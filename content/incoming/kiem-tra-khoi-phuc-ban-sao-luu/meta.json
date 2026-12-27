@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "kiem-tra-khoi-phuc-ban-sao-luu",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2026-12-27T14:36:59+07:00",
+  "reading_minutes": 4,
+  "title": {
+    "vi": "Có bản sao lưu rồi: Doanh nghiệp đã sẵn sàng khôi phục chưa?",
+    "en": "You Have Backups: Is the Business Ready to Recover?",
+    "zh": "已有备份，企业就能恢复业务了吗？"
+  },
+  "excerpt": {
+    "vi": "Diễn tập khôi phục để kiểm tra dữ liệu, ứng dụng và thời gian gián đoạn. Phân biệt sao lưu thành công với dịch vụ có thể hoạt động trở lại.",
+    "en": "Rehearse recovery of data, applications and business workflows. Measure downtime and recoverable data rather than relying on a successful backup notification.",
+    "zh": "在隔离环境演练数据、应用和关键流程恢复，分别测量停机和可恢复数据时间点，而不是只依赖备份任务成功通知。"
+  },
+  "tldr": {
+    "vi": "Một thông báo sao lưu thành công chưa chứng minh dịch vụ khôi phục được. Cần thử phục hồi trong môi trường tách biệt, kiểm tra dữ liệu và đo thời gian đến khi người dùng làm được công việc cần thiết.",
+    "en": "A successful backup notification does not prove recoverability. Restore in an isolated environment, validate data and measure when users can complete essential work again.",
+    "zh": "备份任务成功不证明业务可恢复。应在隔离环境恢复、验证数据，并测量用户何时能重新完成关键工作。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Có sao lưu chưa đủ: Kiểm tra khả năng khôi phục dữ liệu",
+      "en": "Backups Are Not Enough: Test Actual Recovery",
+      "zh": "备份不等于可恢复：演练数据与业务恢复"
+    },
+    "description": {
+      "vi": "Diễn tập khôi phục để kiểm tra dữ liệu, ứng dụng và thời gian gián đoạn. Phân biệt sao lưu thành công với dịch vụ có thể hoạt động trở lại.",
+      "en": "Rehearse recovery of data, applications and business workflows. Measure downtime and recoverable data rather than relying on a successful backup notification.",
+      "zh": "在隔离环境演练数据、应用和关键流程恢复，分别测量停机和可恢复数据时间点，而不是只依赖备份任务成功通知。"
+    }
+  },
+  "featured_image": {
+    "file": "kiem-tra-khoi-phuc-ban-sao-luu-cover.webp",
+    "alt": {
+      "vi": "Bộ lưu trữ dự phòng, đồng hồ và tài liệu phục hồi được đối chiếu trong buổi diễn tập.",
+      "en": "Backup storage, a clock and recovered documents being checked during a recovery rehearsal.",
+      "zh": "备份存储、时钟和恢复文件在演练中被核对。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Sự cố 10:30, điểm phục hồi 09:00 và vận hành lại 15:00 cho kết quả nào?",
+        "a": "Từ 09:00 đến 10:30 là 1,5 giờ; từ 10:30 đến 15:00 là 4,5 giờ. Phải kiểm tra cả hai mục tiêu."
+      }
+    ],
+    "en": [
+      {
+        "q": "Failure is at 10:30, recovery data is from 09:00 and operations resume at 15:00. What follows?",
+        "a": "09:00 to 10:30 is 1.5 hours; 10:30 to 15:00 is 4.5 hours. Evaluate both objectives."
+      }
+    ],
+    "zh": [
+      {
+        "q": "10:30故障、09:00恢复点、15:00恢复业务，结果是什么？",
+        "a": "09:00至10:30为1.5小时，10:30至15:00为4.5小时，两项目标都要检查。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Hướng dẫn phòng ngừa và ứng phó mã độc tống tiền",
+        "publisher": "CISA & MS-ISAC",
+        "url": "https://www.cisa.gov/sites/default/files/publications/CISA_MS-ISAC_Ransomware%20Guide_S508C.pdf",
+        "accessed_at": "2026-12-27"
+      }
+    ],
+    "en": [
+      {
+        "title": "Ransomware Guide",
+        "publisher": "CISA & MS-ISAC",
+        "url": "https://www.cisa.gov/sites/default/files/publications/CISA_MS-ISAC_Ransomware%20Guide_S508C.pdf",
+        "accessed_at": "2026-12-27"
+      }
+    ],
+    "zh": [
+      {
+        "title": "勒索软件防范与响应指南",
+        "publisher": "CISA & MS-ISAC",
+        "url": "https://www.cisa.gov/sites/default/files/publications/CISA_MS-ISAC_Ransomware%20Guide_S508C.pdf",
+        "accessed_at": "2026-12-27"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Sự cố 10:30, điểm phục hồi 09:00 và vận hành lại 15:00 cho kết quả nào?",
+      "options": [
+        "Mất tối đa 1 giờ, gián đoạn 4 giờ",
+        "Có thể mất 1,5 giờ dữ liệu và gián đoạn 4,5 giờ",
+        "Không mất dữ liệu vì có bản sao lưu",
+        "Chỉ cần xem giờ tải tệp xong"
+      ],
+      "correctIndex": 1,
+      "explanation": "Từ 09:00 đến 10:30 là 1,5 giờ; từ 10:30 đến 15:00 là 4,5 giờ. Phải kiểm tra cả hai mục tiêu.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "Failure is at 10:30, recovery data is from 09:00 and operations resume at 15:00. What follows?",
+      "options": [
+        "One hour of potential loss and four hours downtime",
+        "1.5 hours of potential data loss and 4.5 hours downtime",
+        "Backups guarantee no data loss",
+        "Only file-transfer completion time matters"
+      ],
+      "correctIndex": 1,
+      "explanation": "09:00 to 10:30 is 1.5 hours; 10:30 to 15:00 is 4.5 hours. Evaluate both objectives.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "10:30故障、09:00恢复点、15:00恢复业务，结果是什么？",
+      "options": [
+        "可能损失一小时，停机四小时",
+        "可能损失1.5小时数据，停机4.5小时",
+        "有备份就无损失",
+        "只看下载完成时间"
+      ],
+      "correctIndex": 1,
+      "explanation": "09:00至10:30为1.5小时，10:30至15:00为4.5小时，两项目标都要检查。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

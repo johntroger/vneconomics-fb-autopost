@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "khach-bo-do-thanh-toan",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2026-12-27T14:36:59+07:00",
+  "reading_minutes": 4,
+  "title": {
+    "vi": "Khách bỏ dở thanh toán: Tìm điểm vướng trước khi giảm giá",
+    "en": "Checkout Abandonment: Find the Friction Before Discounting",
+    "zh": "顾客放弃结账：先找阻力，再考虑降价"
+  },
+  "excerpt": {
+    "vi": "Đọc từng bước thanh toán, kiểm tra lỗi đo lường và tìm điểm vướng trước khi giảm giá. Ví dụ giả định giúp chọn đúng bước cần kiểm tra.",
+    "en": "Inspect checkout steps and measurement errors before offering discounts. A hypothetical funnel helps locate friction without assuming why customers leave.",
+    "zh": "先检查结账步骤与测量错误，再决定是否优惠。通过假设漏斗定位排查重点，区分技术问题、额外费用和顾客购买意愿。"
+  },
+  "tldr": {
+    "vi": "Khi khách bỏ dở thanh toán, hãy xác nhận dữ liệu rồi tìm bước rơi nhiều và nguyên nhân có thể kiểm chứng. Giảm giá ngay có thể không giải quyết được biểu mẫu lỗi hoặc phương thức thanh toán không dùng được.",
+    "en": "Validate measurement, locate the checkout transition losing customers and test an explanation. A discount may not fix a broken form or an unusable payment method.",
+    "zh": "顾客放弃结账时，应先验证数据、定位流失步骤，再检验原因。折扣未必能修复表单故障或无法使用的付款方式。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Khách bỏ dở thanh toán: Tìm đúng điểm vướng",
+      "en": "Checkout Abandonment: Find the Actual Friction",
+      "zh": "结账流失：先定位真正的流程阻力"
+    },
+    "description": {
+      "vi": "Đọc từng bước thanh toán, kiểm tra lỗi đo lường và tìm điểm vướng trước khi giảm giá. Ví dụ giả định giúp chọn đúng bước cần kiểm tra.",
+      "en": "Inspect checkout steps and measurement errors before offering discounts. A hypothetical funnel helps locate friction without assuming why customers leave.",
+      "zh": "先检查结账步骤与测量错误，再决定是否优惠。通过假设漏斗定位排查重点，区分技术问题、额外费用和顾客购买意愿。"
+    }
+  },
+  "featured_image": {
+    "file": "khach-bo-do-thanh-toan-cover.webp",
+    "alt": {
+      "vi": "Các bước mua hàng nối nhau, một khoảng đứt ở bước thanh toán được kiểm tra.",
+      "en": "Physical checkout steps connected by bridges, with a gap near payment being inspected.",
+      "zh": "购物流程台阶相互连接，付款附近的断点正在接受检查。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Trong ví dụ, 450 người mua trên 1.000 người bắt đầu thanh toán cho tỷ lệ hoàn tất bao nhiêu?",
+        "a": "Tỷ lệ hoàn tất từ đầu bằng 450 / 1.000 = 45%; đây chưa phải bằng chứng về nguyên nhân bỏ dở."
+      }
+    ],
+    "en": [
+      {
+        "q": "What is completion when 450 of 1,000 checkout starters purchase?",
+        "a": "Overall completion is 450 / 1,000 = 45%; the rate alone does not establish why others abandoned."
+      }
+    ],
+    "zh": [
+      {
+        "q": "一千人开始结账，四百五十人购买，完成率是多少？",
+        "a": "完成率为450 / 1,000 = 45%，但比例本身不说明放弃的原因。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Báo cáo hành trình thanh toán trong GA4",
+        "publisher": "Google Analytics Help",
+        "url": "https://support.google.com/analytics/answer/14000977?hl=en",
+        "accessed_at": "2026-12-27"
+      }
+    ],
+    "en": [
+      {
+        "title": "Checkout journey report",
+        "publisher": "Google Analytics Help",
+        "url": "https://support.google.com/analytics/answer/14000977?hl=en",
+        "accessed_at": "2026-12-27"
+      }
+    ],
+    "zh": [
+      {
+        "title": "GA4结账历程报告",
+        "publisher": "Google Analytics Help",
+        "url": "https://support.google.com/analytics/answer/14000977?hl=en",
+        "accessed_at": "2026-12-27"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Trong ví dụ, 450 người mua trên 1.000 người bắt đầu thanh toán cho tỷ lệ hoàn tất bao nhiêu?",
+      "options": [
+        "55%",
+        "45%",
+        "90%",
+        "28,6%"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tỷ lệ hoàn tất từ đầu bằng 450 / 1.000 = 45%; đây chưa phải bằng chứng về nguyên nhân bỏ dở.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "What is completion when 450 of 1,000 checkout starters purchase?",
+      "options": [
+        "55%",
+        "45%",
+        "90%",
+        "28.6%"
+      ],
+      "correctIndex": 1,
+      "explanation": "Overall completion is 450 / 1,000 = 45%; the rate alone does not establish why others abandoned.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "一千人开始结账，四百五十人购买，完成率是多少？",
+      "options": [
+        "55%",
+        "45%",
+        "90%",
+        "28.6%"
+      ],
+      "correctIndex": 1,
+      "explanation": "完成率为450 / 1,000 = 45%，但比例本身不说明放弃的原因。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

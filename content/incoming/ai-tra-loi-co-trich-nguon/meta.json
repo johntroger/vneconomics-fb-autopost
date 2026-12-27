@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ai-tra-loi-co-trich-nguon",
+  "pillar_slug": "ai-cong-nghe",
+  "published_at": "2026-12-27T14:36:59+07:00",
+  "reading_minutes": 4,
+  "title": {
+    "vi": "AI trả lời có trích nguồn: Đã đủ để tin chưa?",
+    "en": "An AI Answer Has Citations: Is That Enough to Trust It?",
+    "zh": "AI回答附了来源，就足够可信吗？"
+  },
+  "excerpt": {
+    "vi": "Kiểm tra liên kết, nội dung hỗ trợ và hiệu lực tài liệu trong câu trả lời AI. Có nguồn thật chưa chắc kết luận đúng hoặc phù hợp câu hỏi.",
+    "en": "Check citation access, claim support and document validity. A real source does not guarantee that an AI answer is correct or applicable to the question.",
+    "zh": "核对链接访问、论点支持关系及文档有效性。真实来源不保证AI结论正确，也不保证旧规则或例外适用于当前问题。"
+  },
+  "tldr": {
+    "vi": "Một liên kết có thật chưa đủ chứng minh câu trả lời AI đúng. Cần kiểm tra nguồn hỗ trợ chính xác phát biểu nào, còn hiệu lực không và có áp dụng cho đối tượng đang hỏi hay không.",
+    "en": "A working citation does not establish a correct AI answer. Check which claim it supports, whether the document remains valid and whether its scope fits the question.",
+    "zh": "链接真实不等于AI回答正确。应检查它支持哪个论点、文档是否仍有效，以及范围是否适合当前问题。"
+  },
+  "seo": {
+    "title": {
+      "vi": "AI có trích nguồn: Kiểm tra trước khi tin câu trả lời",
+      "en": "AI Answers With Citations: Check the Evidence First",
+      "zh": "AI回答有引用：先检查证据是否真正支持结论"
+    },
+    "description": {
+      "vi": "Kiểm tra liên kết, nội dung hỗ trợ và hiệu lực tài liệu trong câu trả lời AI. Có nguồn thật chưa chắc kết luận đúng hoặc phù hợp câu hỏi.",
+      "en": "Check citation access, claim support and document validity. A real source does not guarantee that an AI answer is correct or applicable to the question.",
+      "zh": "核对链接访问、论点支持关系及文档有效性。真实来源不保证AI结论正确，也不保证旧规则或例外适用于当前问题。"
+    }
+  },
+  "featured_image": {
+    "file": "ai-tra-loi-co-trich-nguon-cover.webp",
+    "alt": {
+      "vi": "Người phân tích lần theo các liên kết trích dẫn từ thẻ trả lời AI tới tài liệu nguồn.",
+      "en": "An analyst tracing citation links from an AI answer card to source documents.",
+      "zh": "分析人员从AI回答卡片沿引用线追溯到来源文件。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "18 trong 20 câu có liên kết mở được, nhưng 4 liên kết không hỗ trợ kết luận. Tỷ lệ có bằng chứng hỗ trợ theo ví dụ là bao nhiêu?",
+        "a": "Có 18 − 4 = 14 câu được hỗ trợ; 14 / 20 = 70%. Đây chưa phải độ chính xác đầy đủ nếu chưa kiểm tra hiệu lực và phạm vi nguồn."
+      }
+    ],
+    "en": [
+      {
+        "q": "Eighteen of 20 answers have working links, but four do not support the claims. What share meets this support criterion?",
+        "a": "18 − 4 = 14 supported answers, or 70% of 20. Authority and document validity still require checking."
+      }
+    ],
+    "zh": [
+      {
+        "q": "二十个回答十八个链接有效，其中四个不支持结论，支持率是多少？",
+        "a": "18 − 4 = 14，14 / 20 = 70%；来源权威与有效性仍需检查。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Đánh giá hệ thống truy xuất và tạo câu trả lời có căn cứ",
+        "publisher": "Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators",
+        "accessed_at": "2026-12-27"
+      }
+    ],
+    "en": [
+      {
+        "title": "Retrieval-Augmented Generation evaluators",
+        "publisher": "Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators",
+        "accessed_at": "2026-12-27"
+      }
+    ],
+    "zh": [
+      {
+        "title": "检索增强生成系统评估",
+        "publisher": "Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rag-evaluators",
+        "accessed_at": "2026-12-27"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "18 trong 20 câu có liên kết mở được, nhưng 4 liên kết không hỗ trợ kết luận. Tỷ lệ có bằng chứng hỗ trợ theo ví dụ là bao nhiêu?",
+      "options": [
+        "90%",
+        "70%",
+        "20%",
+        "100%"
+      ],
+      "correctIndex": 1,
+      "explanation": "Có 18 − 4 = 14 câu được hỗ trợ; 14 / 20 = 70%. Đây chưa phải độ chính xác đầy đủ nếu chưa kiểm tra hiệu lực và phạm vi nguồn.",
+      "diagnosticTag": "ao-giac-ai"
+    },
+    "en": {
+      "prompt": "Eighteen of 20 answers have working links, but four do not support the claims. What share meets this support criterion?",
+      "options": [
+        "90%",
+        "70%",
+        "20%",
+        "100%"
+      ],
+      "correctIndex": 1,
+      "explanation": "18 − 4 = 14 supported answers, or 70% of 20. Authority and document validity still require checking.",
+      "diagnosticTag": "ao-giac-ai"
+    },
+    "zh": {
+      "prompt": "二十个回答十八个链接有效，其中四个不支持结论，支持率是多少？",
+      "options": [
+        "90%",
+        "70%",
+        "20%",
+        "100%"
+      ],
+      "correctIndex": 1,
+      "explanation": "18 − 4 = 14，14 / 20 = 70%；来源权威与有效性仍需检查。",
+      "diagnosticTag": "ao-giac-ai"
+    }
+  }
+}

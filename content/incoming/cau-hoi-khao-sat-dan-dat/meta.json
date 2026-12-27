@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "cau-hoi-khao-sat-dan-dat",
+  "pillar_slug": "nghien-cuu-khoa-hoc",
+  "published_at": "2026-12-27T14:36:59+07:00",
+  "reading_minutes": 4,
+  "title": {
+    "vi": "Câu hỏi khảo sát dẫn dắt: Sửa thế nào để không gợi sẵn đáp án?",
+    "en": "Leading Survey Questions: How Can You Remove the Suggested Answer?",
+    "zh": "调查问题在暗示答案？如何改成中性问法"
+  },
+  "excerpt": {
+    "vi": "Nhận diện câu hỏi khen sẵn, gộp nhiều ý và ép người chưa trải nghiệm trả lời. Ví dụ sửa bảng hỏi và cách thử trước khi khảo sát chính thức.",
+    "en": "Identify praise embedded in questions, multiple concepts and forced responses. Rewrite survey items and test understanding before collecting large-scale data.",
+    "zh": "识别预设赞美、一个问题问多件事和强迫未体验者评价，分开概念并预试理解，避免把问法变化当作服务质量变化。"
+  },
+  "tldr": {
+    "vi": "Câu hỏi khảo sát nên giúp người trả lời mô tả trải nghiệm, không ngầm khen sản phẩm hoặc gộp các điều họ có thể đánh giá khác nhau. Cần thử cách hiểu trước khi thu thập trên diện rộng.",
+    "en": "Survey questions should elicit experience rather than praise a service in advance or combine dimensions that respondents may judge differently. Test interpretation before broad collection.",
+    "zh": "问卷应让人描述体验，而不是预先赞美服务或把可能不同的评价合成一题。大规模收集前，应先测试实际理解。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Sửa câu hỏi khảo sát dẫn dắt: Ví dụ trước và sau",
+      "en": "Fix Leading Survey Questions: Before-and-After Examples",
+      "zh": "修正引导性问卷：修改前后的具体例子"
+    },
+    "description": {
+      "vi": "Nhận diện câu hỏi khen sẵn, gộp nhiều ý và ép người chưa trải nghiệm trả lời. Ví dụ sửa bảng hỏi và cách thử trước khi khảo sát chính thức.",
+      "en": "Identify praise embedded in questions, multiple concepts and forced responses. Rewrite survey items and test understanding before collecting large-scale data.",
+      "zh": "识别预设赞美、一个问题问多件事和强迫未体验者评价，分开概念并预试理解，避免把问法变化当作服务质量变化。"
+    }
+  },
+  "featured_image": {
+    "file": "cau-hoi-khao-sat-dan-dat-cover.webp",
+    "alt": {
+      "vi": "Người nghiên cứu sửa thẻ câu hỏi thiên lệch thành câu hỏi có lựa chọn cân bằng.",
+      "en": "A researcher replacing a leading survey card with balanced response choices.",
+      "zh": "研究者把引导性问题卡片改为选项均衡的调查卡片。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Câu hỏi vừa khen dịch vụ nhanh chóng vừa tận tâm có vấn đề chính nào?",
+        "a": "Người trả lời có thể thấy tốc độ và thái độ khác nhau; lời khen sẵn cùng câu hỏi gộp làm khó phản ánh trải nghiệm thật."
+      }
+    ],
+    "en": [
+      {
+        "q": "What is wrong with a question praising service as both fast and caring?",
+        "a": "Respondents may judge speed and attitude differently. Embedded praise and a combined question can distort how they express experience."
+      }
+    ],
+    "zh": [
+      {
+        "q": "把服务称作快速又贴心再问满意度，主要问题是什么？",
+        "a": "速度和态度可能评价不同；预设赞美与合并问题会影响真实体验表达。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Thiết kế câu hỏi khảo sát",
+        "publisher": "Pew Research Center",
+        "url": "https://www.pewresearch.org/writing-survey-questions/",
+        "accessed_at": "2026-12-27"
+      }
+    ],
+    "en": [
+      {
+        "title": "Writing Survey Questions",
+        "publisher": "Pew Research Center",
+        "url": "https://www.pewresearch.org/writing-survey-questions/",
+        "accessed_at": "2026-12-27"
+      }
+    ],
+    "zh": [
+      {
+        "title": "设计调查问题",
+        "publisher": "Pew Research Center",
+        "url": "https://www.pewresearch.org/writing-survey-questions/",
+        "accessed_at": "2026-12-27"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Câu hỏi vừa khen dịch vụ nhanh chóng vừa tận tâm có vấn đề chính nào?",
+      "options": [
+        "Luôn làm khảo sát chính xác hơn",
+        "Gợi sẵn đánh giá và gộp hai khía cạnh có thể khác nhau",
+        "Chỉ thiếu dấu chấm câu",
+        "Chỉ cần tăng số người trả lời"
+      ],
+      "correctIndex": 1,
+      "explanation": "Người trả lời có thể thấy tốc độ và thái độ khác nhau; lời khen sẵn cùng câu hỏi gộp làm khó phản ánh trải nghiệm thật.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "What is wrong with a question praising service as both fast and caring?",
+      "options": [
+        "It always improves accuracy",
+        "It suggests an evaluation and combines dimensions that may differ",
+        "It only needs punctuation",
+        "A larger response count fixes it"
+      ],
+      "correctIndex": 1,
+      "explanation": "Respondents may judge speed and attitude differently. Embedded praise and a combined question can distort how they express experience.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "把服务称作快速又贴心再问满意度，主要问题是什么？",
+      "options": [
+        "总能提高准确性",
+        "暗示评价，并合并可能不同的维度",
+        "只缺标点",
+        "增加样本量就能修复"
+      ],
+      "correctIndex": 1,
+      "explanation": "速度和态度可能评价不同；预设赞美与合并问题会影响真实体验表达。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

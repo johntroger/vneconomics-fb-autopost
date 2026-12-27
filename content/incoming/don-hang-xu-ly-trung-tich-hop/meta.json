@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "don-hang-xu-ly-trung-tich-hop",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2026-12-27T14:36:59+07:00",
+  "reading_minutes": 4,
+  "title": {
+    "vi": "Đơn hàng bị xử lý hai lần: Kiểm soát lỗi tích hợp thế nào?",
+    "en": "An Order Is Processed Twice: How Should Integrations Prevent It?",
+    "zh": "订单被处理两次：如何控制系统集成中的重复？"
+  },
+  "excerpt": {
+    "vi": "Phân biệt thông báo gửi lại với đơn mua mới. Tìm hiểu khóa chống lặp, trạng thái xử lý và đối soát để tránh giao hàng hoặc ghi nhận hai lần.",
+    "en": "Distinguish retried notifications from genuine new orders. Use suitable identifiers, business-action controls and reconciliation to prevent duplicate processing.",
+    "zh": "区分重发通知和真实新订单，使用适当事件标识、业务动作控制与状态对账，避免重复发货，也避免误删合法订单。"
+  },
+  "tldr": {
+    "vi": "Thông báo gửi lại không nhất thiết là một đơn hàng mới. Tích hợp cần nhận diện sự kiện đã xử lý, kiểm soát hành động nghiệp vụ và có cách đối soát khi không biết lần trước đã thành công hay chưa.",
+    "en": "A repeated notification is not necessarily a new order. Integrations need event identification, business-action controls and reconciliation when the earlier result is uncertain.",
+    "zh": "再次收到通知不一定意味着新订单。集成应识别事件、控制业务动作，并在上次结果不明时对账，而非再次创建动作。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Đơn hàng xử lý hai lần: Chống lặp trong tích hợp",
+      "en": "Duplicate Order Processing: Control Integration Retries",
+      "zh": "重复订单处理：控制通知重试与业务动作"
+    },
+    "description": {
+      "vi": "Phân biệt thông báo gửi lại với đơn mua mới. Tìm hiểu khóa chống lặp, trạng thái xử lý và đối soát để tránh giao hàng hoặc ghi nhận hai lần.",
+      "en": "Distinguish retried notifications from genuine new orders. Use suitable identifiers, business-action controls and reconciliation to prevent duplicate processing.",
+      "zh": "区分重发通知和真实新订单，使用适当事件标识、业务动作控制与状态对账，避免重复发货，也避免误删合法订单。"
+    }
+  },
+  "featured_image": {
+    "file": "don-hang-xu-ly-trung-tich-hop-cover.webp",
+    "alt": {
+      "vi": "Hai thông báo đơn giống nhau tới một cổng kiểm soát, chỉ một kiện hàng được đi qua.",
+      "en": "Two identical order messages reach a controlled gate that releases one parcel.",
+      "zh": "两封相同订单通知进入控制关口，只放行一个包裹。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Hai thông báo có cùng số tiền có đủ để kết luận đó là một đơn trùng không?",
+        "a": "Các đơn thật có thể cùng số tiền; nhận diện trùng cần dựa trên định danh và ngữ cảnh, tránh bỏ mất đơn hợp lệ."
+      }
+    ],
+    "en": [
+      {
+        "q": "Is the same amount sufficient to identify two notifications as a duplicate order?",
+        "a": "Genuine orders can have equal amounts. Deduplication needs identifiers and context to avoid dropping legitimate orders."
+      }
+    ],
+    "zh": [
+      {
+        "q": "通知金额相同，足以认定同一重复订单吗？",
+        "a": "真实订单也可能金额相同；需要标识和语境，避免丢失合法订单。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Webhook và hành vi gửi sự kiện",
+        "publisher": "Shopify Developers",
+        "url": "https://shopify.dev/docs/apps/build/webhooks",
+        "accessed_at": "2026-12-27"
+      },
+      {
+        "title": "Yêu cầu có tính lặp an toàn",
+        "publisher": "Shopify Developers",
+        "url": "https://shopify.dev/docs/api/usage/idempotent-requests",
+        "accessed_at": "2026-12-27"
+      }
+    ],
+    "en": [
+      {
+        "title": "About webhooks",
+        "publisher": "Shopify Developers",
+        "url": "https://shopify.dev/docs/apps/build/webhooks",
+        "accessed_at": "2026-12-27"
+      },
+      {
+        "title": "Idempotent requests",
+        "publisher": "Shopify Developers",
+        "url": "https://shopify.dev/docs/api/usage/idempotent-requests",
+        "accessed_at": "2026-12-27"
+      }
+    ],
+    "zh": [
+      {
+        "title": "Webhook与事件投递行为",
+        "publisher": "Shopify Developers",
+        "url": "https://shopify.dev/docs/apps/build/webhooks",
+        "accessed_at": "2026-12-27"
+      },
+      {
+        "title": "幂等请求",
+        "publisher": "Shopify Developers",
+        "url": "https://shopify.dev/docs/api/usage/idempotent-requests",
+        "accessed_at": "2026-12-27"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Hai thông báo có cùng số tiền có đủ để kết luận đó là một đơn trùng không?",
+      "options": [
+        "Có, tiền giống nhau là đủ",
+        "Không; cần mã sự kiện và ngữ cảnh hành động nghiệp vụ",
+        "Có, nếu đến cùng ngày",
+        "Cứ bỏ thông báo thứ hai"
+      ],
+      "correctIndex": 1,
+      "explanation": "Các đơn thật có thể cùng số tiền; nhận diện trùng cần dựa trên định danh và ngữ cảnh, tránh bỏ mất đơn hợp lệ.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "Is the same amount sufficient to identify two notifications as a duplicate order?",
+      "options": [
+        "Yes, matching amounts are sufficient",
+        "No; use event identity and business-action context",
+        "Yes, if received on the same day",
+        "Always discard the second message"
+      ],
+      "correctIndex": 1,
+      "explanation": "Genuine orders can have equal amounts. Deduplication needs identifiers and context to avoid dropping legitimate orders.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "通知金额相同，足以认定同一重复订单吗？",
+      "options": [
+        "足以",
+        "不足，应结合事件标识和业务动作语境",
+        "同一天就足以",
+        "总是丢弃第二条"
+      ],
+      "correctIndex": 1,
+      "explanation": "真实订单也可能金额相同；需要标识和语境，避免丢失合法订单。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

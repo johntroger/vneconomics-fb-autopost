@@ -1,0 +1,11 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "Use case: illustration-story. Asset type: editorial web article banner for VNEconomics. Primary request: Two identical incoming order envelopes converge at a controlled processing gate that allows just one parcel through; a repeated-message loop visible behind the gate; orderly business operations, no text. Style: refined tactile paper and subtle 3D editorial illustration, crisp coherent objects, warm off-white background, deep navy, teal and restrained coral, high quality and thoughtful rather than cartoonish. Wide landscape about 1.9:1; preserve main subjects inside central crop-safe area, readable at small thumbnail size. No words, letters, numbers, logos, watermark or fabricated data. One distinct scene, not a collage.",
+  "output": "images/don-hang-xu-ly-trung-tich-hop-cover.webp",
+  "format": "WebP",
+  "width": 1200,
+  "height": 630,
+  "quality": 85,
+  "bytes": 118796,
+  "purpose": "Conceptual editorial illustration; not empirical evidence"
+}

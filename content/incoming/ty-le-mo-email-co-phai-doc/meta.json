@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ty-le-mo-email-co-phai-doc",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2026-12-27T14:36:59+07:00",
+  "reading_minutes": 4,
+  "title": {
+    "vi": "Tỷ lệ mở email tăng: Có chắc người nhận đọc nhiều hơn?",
+    "en": "Email Open Rates Rise: Are More People Actually Reading?",
+    "zh": "邮件打开率上升，真的代表更多人阅读吗？"
+  },
+  "excerpt": {
+    "vi": "Phân biệt tín hiệu mở email với việc người nhận đọc thật. Dùng ví dụ để xem lượt nhấp, hành động sau email và giới hạn của từng chỉ số.",
+    "en": "Separate email-open signals from actual reading. Compare delivered-email click rates, downstream actions and the limits of each metric before judging a campaign.",
+    "zh": "区分邮件打开信号与真实阅读，结合送达后点击、网站行动和业务结果判断效果，避免因测量机制变化误判内容吸引力。"
+  },
+  "tldr": {
+    "vi": "Tỷ lệ mở email là tín hiệu đo lường, không phải số người chắc chắn đã đọc. Cần xem cách hệ thống ghi nhận và đối chiếu với nhấp, hành động trên website cùng kết quả kinh doanh.",
+    "en": "An email-open rate is a measurement signal, not a verified reader count. Examine how it is recorded alongside clicks, website actions and business outcomes.",
+    "zh": "打开率是测量信号，不是已验证的阅读人数。应检查记录方式，并结合点击、后续行动和业务结果解读。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Tỷ lệ mở email tăng có đồng nghĩa người đọc tăng?",
+      "en": "Do Higher Email Open Rates Mean More Readers?",
+      "zh": "打开率提高是否意味着邮件读者增加？"
+    },
+    "description": {
+      "vi": "Phân biệt tín hiệu mở email với việc người nhận đọc thật. Dùng ví dụ để xem lượt nhấp, hành động sau email và giới hạn của từng chỉ số.",
+      "en": "Separate email-open signals from actual reading. Compare delivered-email click rates, downstream actions and the limits of each metric before judging a campaign.",
+      "zh": "区分邮件打开信号与真实阅读，结合送达后点击、网站行动和业务结果判断效果，避免因测量机制变化误判内容吸引力。"
+    }
+  },
+  "featured_image": {
+    "file": "ty-le-mo-email-co-phai-doc-cover.webp",
+    "alt": {
+      "vi": "Phong bì được che bởi biểu tượng riêng tư, cạnh người đọc và tín hiệu tải nền.",
+      "en": "An envelope behind a privacy shield beside a reader and a background-loading signal.",
+      "zh": "隐私盾牌遮挡信封，旁边是阅读者和后台加载信号。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Trong ví dụ 10.000 email giao và 300 người nhấp, tỷ lệ nhấp trên email giao là bao nhiêu?",
+        "a": "Tỷ lệ là 300 / 10.000 = 3%; 6% dùng một mẫu số khác là 5.000 người có tín hiệu mở."
+      }
+    ],
+    "en": [
+      {
+        "q": "What is the delivered-email click rate for 300 clickers among 10,000 delivered messages?",
+        "a": "It is 300 / 10,000 = 3%. The 6% figure uses a different denominator: 5,000 recipients with open signals."
+      }
+    ],
+    "zh": [
+      {
+        "q": "一万封送达、三百人点击，按送达计算点击率是多少？",
+        "a": "300 / 10,000 = 3%；6%使用的是五千位有打开信号者作为分母。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Bảo vệ quyền riêng tư trong Mail",
+        "publisher": "Apple",
+        "url": "https://www.apple.com/legal/privacy/data/en/mail-privacy-protection/",
+        "accessed_at": "2026-12-27"
+      }
+    ],
+    "en": [
+      {
+        "title": "Mail Privacy Protection & Privacy",
+        "publisher": "Apple",
+        "url": "https://www.apple.com/legal/privacy/data/en/mail-privacy-protection/",
+        "accessed_at": "2026-12-27"
+      }
+    ],
+    "zh": [
+      {
+        "title": "邮件隐私保护与隐私",
+        "publisher": "Apple",
+        "url": "https://www.apple.com/legal/privacy/data/en/mail-privacy-protection/",
+        "accessed_at": "2026-12-27"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Trong ví dụ 10.000 email giao và 300 người nhấp, tỷ lệ nhấp trên email giao là bao nhiêu?",
+      "options": [
+        "6%",
+        "3%",
+        "50%",
+        "30%"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tỷ lệ là 300 / 10.000 = 3%; 6% dùng một mẫu số khác là 5.000 người có tín hiệu mở.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "What is the delivered-email click rate for 300 clickers among 10,000 delivered messages?",
+      "options": [
+        "6%",
+        "3%",
+        "50%",
+        "30%"
+      ],
+      "correctIndex": 1,
+      "explanation": "It is 300 / 10,000 = 3%. The 6% figure uses a different denominator: 5,000 recipients with open signals.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "一万封送达、三百人点击，按送达计算点击率是多少？",
+      "options": [
+        "6%",
+        "3%",
+        "50%",
+        "30%"
+      ],
+      "correctIndex": 1,
+      "explanation": "300 / 10,000 = 3%；6%使用的是五千位有打开信号者作为分母。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

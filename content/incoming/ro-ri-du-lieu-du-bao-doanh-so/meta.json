@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ro-ri-du-lieu-du-bao-doanh-so",
+  "pillar_slug": "ai-cong-nghe",
+  "published_at": "2026-12-27T14:36:59+07:00",
+  "reading_minutes": 4,
+  "title": {
+    "vi": "AI dự báo doanh số: Kiểm tra rò rỉ dữ liệu trước khi tin kết quả",
+    "en": "AI Sales Forecasts: Check Data Leakage Before Trusting the Score",
+    "zh": "AI销售预测：相信分数前，先检查数据泄漏"
+  },
+  "excerpt": {
+    "vi": "Kiểm tra thời điểm dữ liệu sẵn có, chia tập theo thời gian và tách bước tiền xử lý. Kết quả dự báo đẹp có thể đến từ thông tin tương lai.",
+    "en": "Check data availability times, chronological evaluation and training-only preprocessing. A strong forecast score may depend on information unavailable in real use.",
+    "zh": "检查数据可用时点、按时间划分评估与仅在训练集拟合的预处理。漂亮分数可能依赖真实预测时尚不存在的信息。"
+  },
+  "tldr": {
+    "vi": "Đánh giá dự báo phải mô phỏng đúng thông tin có ở thời điểm ra quyết định. Nếu dữ liệu tương lai lọt vào đặc trưng, cách chia tập hoặc bước tiền xử lý, sai số thử nghiệm có thể đẹp hơn khả năng dùng thật.",
+    "en": "Forecast evaluation must reproduce information available at the decision time. Future data entering features, splits or preprocessing can make test scores unrealistically strong.",
+    "zh": "预测评估必须重现决策时可用的信息。未来数据进入特征、划分或预处理，会让测试表现优于真实使用能力。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Rò rỉ dữ liệu trong AI dự báo doanh số: Cách kiểm tra",
+      "en": "Data Leakage in AI Sales Forecasts: What to Check",
+      "zh": "AI销售预测的数据泄漏：从可用时间开始检查"
+    },
+    "description": {
+      "vi": "Kiểm tra thời điểm dữ liệu sẵn có, chia tập theo thời gian và tách bước tiền xử lý. Kết quả dự báo đẹp có thể đến từ thông tin tương lai.",
+      "en": "Check data availability times, chronological evaluation and training-only preprocessing. A strong forecast score may depend on information unavailable in real use.",
+      "zh": "检查数据可用时点、按时间划分评估与仅在训练集拟合的预处理。漂亮分数可能依赖真实预测时尚不存在的信息。"
+    }
+  },
+  "featured_image": {
+    "file": "ro-ri-du-lieu-du-bao-doanh-so-cover.webp",
+    "alt": {
+      "vi": "Dòng thời gian dữ liệu có vách ngăn quá khứ và tương lai, một khối đi ngược bị phát hiện.",
+      "en": "Past and future data blocks separated by a divider, with a future block moving backward detected.",
+      "zh": "过去和未来数据之间有隔板，一块向过去移动的未来数据被发现。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Cần dự báo sáng thứ Hai; dùng tổng trả hàng đã chốt của tuần sắp tới làm đầu vào có hợp lệ không?",
+        "a": "Tính hợp lệ phụ thuộc thời điểm thông tin sẵn có. Kết quả cuối tuần tương lai không thể dùng cho dự báo đầu tuần."
+      }
+    ],
+    "en": [
+      {
+        "q": "Can a Monday forecast use finalized returns for the coming week as an input?",
+        "a": "Eligibility depends on when information was available. Future finalized returns cannot be used in an earlier forecast."
+      }
+    ],
+    "zh": [
+      {
+        "q": "周一预测能用未来一周已结算的退货总额作输入吗？",
+        "a": "是否可用取决于当时的信息时间；未来结算结果不能用于更早预测。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Chia tập kiểm tra theo thứ tự thời gian",
+        "publisher": "scikit-learn",
+        "url": "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html",
+        "accessed_at": "2026-12-27"
+      },
+      {
+        "title": "Các lỗi thường gặp và rò rỉ dữ liệu",
+        "publisher": "scikit-learn",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html",
+        "accessed_at": "2026-12-27"
+      }
+    ],
+    "en": [
+      {
+        "title": "TimeSeriesSplit",
+        "publisher": "scikit-learn",
+        "url": "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html",
+        "accessed_at": "2026-12-27"
+      },
+      {
+        "title": "Common pitfalls and recommended practices",
+        "publisher": "scikit-learn",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html",
+        "accessed_at": "2026-12-27"
+      }
+    ],
+    "zh": [
+      {
+        "title": "时间序列数据划分",
+        "publisher": "scikit-learn",
+        "url": "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html",
+        "accessed_at": "2026-12-27"
+      },
+      {
+        "title": "常见问题与数据泄漏防范",
+        "publisher": "scikit-learn",
+        "url": "https://scikit-learn.org/stable/common_pitfalls.html",
+        "accessed_at": "2026-12-27"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Cần dự báo sáng thứ Hai; dùng tổng trả hàng đã chốt của tuần sắp tới làm đầu vào có hợp lệ không?",
+      "options": [
+        "Có, vì bảng hiện tại có sẵn",
+        "Không; thông tin đó chưa có ở thời điểm dự báo",
+        "Có, nếu giúp giảm sai số",
+        "Chỉ cần bỏ tên ngày khỏi cột"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tính hợp lệ phụ thuộc thời điểm thông tin sẵn có. Kết quả cuối tuần tương lai không thể dùng cho dự báo đầu tuần.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "Can a Monday forecast use finalized returns for the coming week as an input?",
+      "options": [
+        "Yes, because a current export contains them",
+        "No; they were unavailable at forecast time",
+        "Yes, if they reduce error",
+        "Removing the date column is enough"
+      ],
+      "correctIndex": 1,
+      "explanation": "Eligibility depends on when information was available. Future finalized returns cannot be used in an earlier forecast.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "周一预测能用未来一周已结算的退货总额作输入吗？",
+      "options": [
+        "能，因为当前表里已有",
+        "不能，预测时信息尚不可用",
+        "降低误差就能",
+        "删掉日期列即可"
+      ],
+      "correctIndex": 1,
+      "explanation": "是否可用取决于当时的信息时间；未来结算结果不能用于更早预测。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

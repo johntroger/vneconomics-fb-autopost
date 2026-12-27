@@ -1,0 +1,11 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "Use case: illustration-story. Asset type: editorial web article banner for VNEconomics. Primary request: Three customer profile cards with matching portrait symbols being carefully linked into a unified customer folder; a fourth clearly different profile remains separate, preserving distinct identities; human hands reviewing matches. Style: refined tactile paper and subtle 3D editorial illustration, crisp coherent objects, warm off-white background, deep navy, teal and restrained coral, high quality and thoughtful rather than cartoonish. Wide landscape about 1.9:1; preserve main subjects inside central crop-safe area, readable at small thumbnail size. No words, letters, numbers, logos, watermark or fabricated data. One distinct scene, not a collage. Edit target: this editorial banner about merging duplicate records of ONE customer. Preserve the warm paper style, wide composition, profile cards, teal linking arrows, navy folder, lighting and all other details. Critical corrections: replace the portraits on the FIRST THREE cards (the linked left three cards with green checks) with the EXACT SAME portrait repeated three times, using the first card's young man with dark hair, navy jacket and white shirt. These three cards represent duplicate records of one identical individual, not three different people. Keep the fourth card on the right as the distinct woman in coral, unlinked and separate. Replace the group-of-three-people icon on the navy folder with a SINGLE-person silhouette. No readable text, logos or numbers. Do not change the rest of the image.",
+  "output": "images/gop-ho-so-khach-hang-trung-cover.webp",
+  "format": "WebP",
+  "width": 1200,
+  "height": 630,
+  "quality": 85,
+  "bytes": 93664,
+  "purpose": "Conceptual editorial illustration; not empirical evidence"
+}

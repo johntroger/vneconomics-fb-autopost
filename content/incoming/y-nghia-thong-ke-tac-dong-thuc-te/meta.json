@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "y-nghia-thong-ke-tac-dong-thuc-te",
+  "pillar_slug": "nghien-cuu-khoa-hoc",
+  "published_at": "2026-12-27T14:36:59+07:00",
+  "reading_minutes": 4,
+  "title": {
+    "vi": "Có ý nghĩa thống kê nhưng tác động nhỏ: Có đáng triển khai?",
+    "en": "Statistically Significant but Small: Is the Change Worth Deploying?",
+    "zh": "统计显著但影响很小：值得上线吗？"
+  },
+  "excerpt": {
+    "vi": "Phân biệt bằng chứng thống kê với giá trị áp dụng. Ví dụ giả định kết hợp chênh lệch chuyển đổi, khoảng tin cậy và ngưỡng lợi ích tối thiểu.",
+    "en": "Separate statistical evidence from deployment value. A hypothetical example combines conversion lift, uncertainty and a predefined minimum useful effect.",
+    "zh": "区分统计证据与上线价值，用假设案例结合转化差异、置信区间和预先设定的最低有用效果，避免仅凭p值决策。"
+  },
+  "tldr": {
+    "vi": "Ý nghĩa thống kê không tự cho biết một thay đổi đáng triển khai. Cần xem độ lớn tác động, khoảng bất định, ngưỡng lợi ích tối thiểu và chi phí áp dụng theo cùng mục tiêu.",
+    "en": "Statistical significance does not establish deployment value. Assess effect size, uncertainty, the minimum useful benefit and implementation costs against the same objective.",
+    "zh": "统计显著不自动代表值得实施。应结合效果大小、不确定性、最低有用收益和实施成本，并使用一致目标。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Ý nghĩa thống kê và tác động thực tế: Đừng nhầm lẫn",
+      "en": "Statistical Significance Versus Practical Value",
+      "zh": "统计显著与实际价值：不要混为一谈"
+    },
+    "description": {
+      "vi": "Phân biệt bằng chứng thống kê với giá trị áp dụng. Ví dụ giả định kết hợp chênh lệch chuyển đổi, khoảng tin cậy và ngưỡng lợi ích tối thiểu.",
+      "en": "Separate statistical evidence from deployment value. A hypothetical example combines conversion lift, uncertainty and a predefined minimum useful effect.",
+      "zh": "区分统计证据与上线价值，用假设案例结合转化差异、置信区间和预先设定的最低有用效果，避免仅凭p值决策。"
+    }
+  },
+  "featured_image": {
+    "file": "y-nghia-thong-ke-tac-dong-thuc-te-cover.webp",
+    "alt": {
+      "vi": "Người ra quyết định cân một cải thiện nhỏ với dụng cụ và nguồn lực triển khai.",
+      "en": "A decision maker weighing a tiny improvement against implementation tools and resources.",
+      "zh": "决策者把微小改善与实施工具及资源放在天平两侧。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Kết quả có ý nghĩa thống kê nhưng thấp hơn ngưỡng lợi ích đã đặt trước nên được hiểu thế nào?",
+        "a": "Ý nghĩa thống kê và mức lợi ích thực tế trả lời hai câu hỏi khác nhau; cần đối chiếu độ lớn và độ bất định với tiêu chí áp dụng."
+      }
+    ],
+    "en": [
+      {
+        "q": "How should a significant result below a predefined useful-effect threshold be interpreted?",
+        "a": "Statistical evidence and practical value answer different questions. Compare effect size and uncertainty with the deployment criterion."
+      }
+    ],
+    "zh": [
+      {
+        "q": "统计显著但低于预设收益门槛，应该怎样理解？",
+        "a": "统计证据与实际价值回答不同问题，应把大小和不确定性与实施标准比较。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Tuyên bố về ý nghĩa thống kê và giá trị p",
+        "publisher": "American Statistical Association",
+        "url": "https://www.amstat.org/asa/files/pdfs/P-ValueStatement.pdf",
+        "accessed_at": "2026-12-27"
+      }
+    ],
+    "en": [
+      {
+        "title": "Statement on Statistical Significance and P-Values",
+        "publisher": "American Statistical Association",
+        "url": "https://www.amstat.org/asa/files/pdfs/P-ValueStatement.pdf",
+        "accessed_at": "2026-12-27"
+      }
+    ],
+    "zh": [
+      {
+        "title": "统计显著性与p值声明",
+        "publisher": "American Statistical Association",
+        "url": "https://www.amstat.org/asa/files/pdfs/P-ValueStatement.pdf",
+        "accessed_at": "2026-12-27"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Kết quả có ý nghĩa thống kê nhưng thấp hơn ngưỡng lợi ích đã đặt trước nên được hiểu thế nào?",
+      "options": [
+        "Chắc chắn phải triển khai",
+        "Có bằng chứng khác biệt nhưng chưa đạt tiêu chí lợi ích của quyết định",
+        "Không có bất kỳ khác biệt nào",
+        "Giá trị p đo trực tiếp lợi nhuận"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ý nghĩa thống kê và mức lợi ích thực tế trả lời hai câu hỏi khác nhau; cần đối chiếu độ lớn và độ bất định với tiêu chí áp dụng.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "How should a significant result below a predefined useful-effect threshold be interpreted?",
+      "options": [
+        "Deployment is mandatory",
+        "There is evidence of a difference, but the chosen benefit criterion is unmet",
+        "There is certainly no difference",
+        "The p-value directly measures profit"
+      ],
+      "correctIndex": 1,
+      "explanation": "Statistical evidence and practical value answer different questions. Compare effect size and uncertainty with the deployment criterion.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "统计显著但低于预设收益门槛，应该怎样理解？",
+      "options": [
+        "必须上线",
+        "有差异证据，但未达到选定收益标准",
+        "确定没有差异",
+        "p值直接衡量利润"
+      ],
+      "correctIndex": 1,
+      "explanation": "统计证据与实际价值回答不同问题，应把大小和不确定性与实施标准比较。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

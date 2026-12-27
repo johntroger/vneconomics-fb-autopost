@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "gop-ho-so-khach-hang-trung",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2026-12-27T14:36:59+07:00",
+  "reading_minutes": 4,
+  "title": {
+    "vi": "Một khách hàng, nhiều hồ sơ: Khi nào nên gộp dữ liệu?",
+    "en": "One Customer, Several Profiles: When Should Records Be Merged?",
+    "zh": "同一顾客有多个档案：什么时候应该合并？"
+  },
+  "excerpt": {
+    "vi": "Phân biệt hồ sơ trùng với khách dùng chung thông tin liên hệ. Thiết kế bước xác nhận, chọn dữ liệu giữ lại và bảo toàn lịch sử trước khi gộp.",
+    "en": "Distinguish duplicate records from shared contact details. Plan confirmation, field survivorship and history preservation before merging customer data.",
+    "zh": "区分重复档案和共享联系方式，设计确认、字段保留及历史关系核对流程，避免为减少记录数量而合并不同顾客。"
+  },
+  "tldr": {
+    "vi": "Chỉ gộp khi có đủ bằng chứng các hồ sơ đại diện cùng một đối tượng trong cùng ngữ cảnh. Trùng tên, email hay điện thoại có thể là tín hiệu kiểm tra, chưa tự động là lý do xóa hoặc nhập hồ sơ.",
+    "en": "Merge only when sufficient evidence identifies the same entity in the same context. Shared names, emails or phone numbers are investigation signals, not automatic reasons to combine records.",
+    "zh": "只有证据足以确认相同对象和相同业务语境时才合并。姓名、邮箱或电话相同是排查信号，不是自动删除或合并的依据。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Gộp hồ sơ khách hàng trùng: Tránh nhận diện nhầm",
+      "en": "Merge Duplicate Customer Profiles Without Misidentifying People",
+      "zh": "合并重复客户档案：先避免认错人"
+    },
+    "description": {
+      "vi": "Phân biệt hồ sơ trùng với khách dùng chung thông tin liên hệ. Thiết kế bước xác nhận, chọn dữ liệu giữ lại và bảo toàn lịch sử trước khi gộp.",
+      "en": "Distinguish duplicate records from shared contact details. Plan confirmation, field survivorship and history preservation before merging customer data.",
+      "zh": "区分重复档案和共享联系方式，设计确认、字段保留及历史关系核对流程，避免为减少记录数量而合并不同顾客。"
+    }
+  },
+  "featured_image": {
+    "file": "gop-ho-so-khach-hang-trung-cover.webp",
+    "alt": {
+      "vi": "Các thẻ cùng khách được nối vào một hồ sơ, một thẻ khác được giữ riêng.",
+      "en": "Matching profile cards linked into one folder while a different customer remains separate.",
+      "zh": "相同客户卡片连接到一个档案，不同客户的卡片保持独立。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Quy tắc đề xuất 50 cặp và 45 cặp được xác nhận đúng cho biết điều gì?",
+        "a": "45 / 50 = 90% mô tả độ đúng của đề xuất trong mẫu, không cho biết số hồ sơ trùng bị bỏ sót."
+      }
+    ],
+    "en": [
+      {
+        "q": "What does 45 confirmed matches out of 50 proposed pairs establish?",
+        "a": "45 / 50 = 90% describes proposal precision in the sample, not the number of missed duplicates."
+      }
+    ],
+    "zh": [
+      {
+        "q": "五十对候选四十五对确认正确，说明什么？",
+        "a": "45 / 50 = 90%描述样本中的候选正确率，不能说明漏掉多少重复。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Nhận diện và quản lý hồ sơ trùng hoặc rời rạc",
+        "publisher": "Salesforce Trailhead",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/data-cleanup-fundamentals/identify-and-manage-duplicate-and-disconnected-records",
+        "accessed_at": "2026-12-27"
+      }
+    ],
+    "en": [
+      {
+        "title": "Identify and Manage Duplicate and Disconnected Records",
+        "publisher": "Salesforce Trailhead",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/data-cleanup-fundamentals/identify-and-manage-duplicate-and-disconnected-records",
+        "accessed_at": "2026-12-27"
+      }
+    ],
+    "zh": [
+      {
+        "title": "识别与管理重复及分散记录",
+        "publisher": "Salesforce Trailhead",
+        "url": "https://trailhead.salesforce.com/content/learn/modules/data-cleanup-fundamentals/identify-and-manage-duplicate-and-disconnected-records",
+        "accessed_at": "2026-12-27"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Quy tắc đề xuất 50 cặp và 45 cặp được xác nhận đúng cho biết điều gì?",
+      "options": [
+        "Đã tìm hết mọi hồ sơ trùng",
+        "90% các cặp được đề xuất là đúng trong mẫu kiểm tra",
+        "Có thể gộp tự động mọi cặp về sau",
+        "Chỉ còn 5 khách hàng trong hệ thống"
+      ],
+      "correctIndex": 1,
+      "explanation": "45 / 50 = 90% mô tả độ đúng của đề xuất trong mẫu, không cho biết số hồ sơ trùng bị bỏ sót.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "What does 45 confirmed matches out of 50 proposed pairs establish?",
+      "options": [
+        "Every duplicate has been found",
+        "90% of proposed pairs were correct in the reviewed sample",
+        "All future pairs can be merged automatically",
+        "Only five customers remain"
+      ],
+      "correctIndex": 1,
+      "explanation": "45 / 50 = 90% describes proposal precision in the sample, not the number of missed duplicates.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "五十对候选四十五对确认正确，说明什么？",
+      "options": [
+        "所有重复都已找到",
+        "该样本中候选正确率90%",
+        "今后所有候选可自动合并",
+        "系统只剩五位顾客"
+      ],
+      "correctIndex": 1,
+      "explanation": "45 / 50 = 90%描述样本中的候选正确率，不能说明漏掉多少重复。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}
