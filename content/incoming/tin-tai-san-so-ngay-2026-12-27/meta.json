@@ -1,0 +1,307 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-tai-san-so-ngay-2026-12-27",
+  "pillar_slug": "tin-tai-san-so",
+  "published_at": "2026-12-27T09:20:00+07:00",
+  "reading_minutes": 4,
+  "title": {
+    "vi": "Tài sản số 27/12 – Bitcoin lùi về 49.345 USD cuối tuần, Coinbase xác nhận sự cố nạp tiền",
+    "en": "Digital assets Dec 27 – Bitcoin slips to $49,345 over weekend, Coinbase confirms bug",
+    "zh": "12月27日数字资产早报：周末比特币回落至49,345美元，Coinbase确认充值漏洞"
+  },
+  "excerpt": {
+    "vi": "Bitcoin chốt ngày 26/12 ở 49.345,75 USD (-1,12%) khi thanh khoản cuối tuần giảm 38%. Thị trường chú ý dòng vốn 281,7 triệu USD vào ETF trước lễ và thông báo sự cố kỹ thuật của Coinbase.",
+    "en": "Bitcoin closed December 26 at $49,345.75 (-1.12%) as weekend volume fell 38%. Markets weigh $281.7M in pre-holiday ETF inflows alongside Coinbase’s deposit-bug disclosure.",
+    "zh": "周末成交量萎缩38%，比特币12月26日收于49,345.75美元（-1.12%）。市场关注节前ETF净流入2.817亿美元及Coinbase披露的充值处理漏洞。"
+  },
+  "tldr": {
+    "vi": "Trong phiên cuối tuần 26/12 với thanh khoản mỏng, Bitcoin điều chỉnh 1,12% về 49.345,75 USD và Ether còn 1.579,52 USD. Tâm lý thị trường ở mức sợ hãi cực độ (15/100) trước khi ETF Mỹ mở lại ngày 28/12.",
+    "en": "In thin weekend trading on December 26, Bitcoin eased 1.12% to $49,345.75 and Ether slipped to $1,579.52. Sentiment sits in Extreme Fear (15/100) ahead of Monday’s U.S. ETF reopening.",
+    "zh": "12月26日周末清淡交投中，比特币回调1.12%至49,345.75美元，以太坊回落至1,579.52美元。市场情绪处于极度恐惧（15/100），静待周一美股ETF复市。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Tài sản số 27/12 – Bitcoin 49.345 USD, ETF hút 281,7 triệu USD",
+      "en": "Digital assets Dec 27 – Bitcoin $49,345, Coinbase bug & ETF flows",
+      "zh": "12月27日数字资产早报：比特币49,345美元与Coinbase漏洞"
+    },
+    "description": {
+      "vi": "Bitcoin chốt 49.345,75 USD (-1,12%), Ether 1.579,52 USD. ETF Mỹ hút 281,7 triệu USD trước lễ nhưng cả tháng vẫn rút ròng; Coinbase xác nhận sự cố nạp tiền.",
+      "en": "Bitcoin closed at $49,345.75 (-1.12%) and Ether at $1,579.52. U.S. spot ETFs drew $281.7M on Christmas Eve while Coinbase confirmed a minor deposit exploit.",
+      "zh": "比特币收于49,345.75美元（-1.12%），以太坊报1,579.52美元。圣诞前夜美现货ETF净流入2.817亿美元，Coinbase确认充值漏洞未波及客户资产。"
+    }
+  },
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-27",
+    "period_range": {
+      "from": "2026-12-27",
+      "to": "2026-12-27"
+    },
+    "focus_tags": [
+      "thi-truong-btc-eth",
+      "etf-dong-tien-to-chuc"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "Bitcoin chốt 26/12",
+          "en": "Bitcoin Dec 26 close",
+          "zh": "比特币12月26日收盘"
+        },
+        "value": "$49,345.75",
+        "change": {
+          "vi": "-1,12% trong ngày",
+          "en": "-1.12% daily",
+          "zh": "当日 -1.12%"
+        },
+        "trend": "down"
+      },
+      {
+        "label": {
+          "vi": "Vào ròng ETF ngày 24/12",
+          "en": "Dec 24 spot ETF inflows",
+          "zh": "12月24日ETF净流入"
+        },
+        "value": "$281.7M",
+        "change": {
+          "vi": "FBTC & IBIT chiếm ~98%",
+          "en": "FBTC & IBIT ~98% share",
+          "zh": "FBTC与IBIT占约98%"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "Chỉ số Sợ hãi & Tham lam",
+          "en": "Fear & Greed Index",
+          "zh": "恐惧与贪婪指数"
+        },
+        "value": "15 / 100",
+        "change": {
+          "vi": "Vùng Sợ hãi cực độ",
+          "en": "Extreme Fear zone",
+          "zh": "极度恐惧区间"
+        },
+        "trend": "down"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "gia-btc-nam-ngay-26-12",
+      "type": "line",
+      "title": {
+        "vi": "Giá chốt Bitcoin theo ngày UTC trên Binance (22–26/12/2026)",
+        "en": "Bitcoin daily UTC closes on Binance (22–26 December 2026)",
+        "zh": "2026年12月22日至26日币安比特币世界时收盘价"
+      },
+      "unit": {
+        "vi": "USDT",
+        "en": "USDT",
+        "zh": "USDT每枚"
+      },
+      "x_labels": {
+        "vi": [
+          "22/12",
+          "23/12",
+          "24/12",
+          "25/12",
+          "26/12"
+        ],
+        "en": [
+          "Dec 22",
+          "Dec 23",
+          "Dec 24",
+          "Dec 25",
+          "Dec 26"
+        ],
+        "zh": [
+          "12月22日",
+          "12月23日",
+          "12月24日",
+          "12月25日",
+          "12月26日"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Giá chốt BTC/USDT",
+            "en": "BTC/USDT close",
+            "zh": "BTC/USDT收盘价"
+          },
+          "values": [
+            48033.77,
+            47067.71,
+            49212.94,
+            49907.12,
+            49345.75
+          ]
+        }
+      ],
+      "source": {
+        "vi": "VNEconomics tổng hợp từ nến ngày UTC của Binance",
+        "en": "VNEconomics compilation from Binance daily UTC candles",
+        "zh": "VNEconomics根据币安世界时日线收盘价整理"
+      },
+      "as_of": "2026-12-26"
+    }
+  ],
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Sự cố kỹ thuật ngày Giáng sinh tại Coinbase có ảnh hưởng đến tài sản khách hàng không?",
+        "a": "Theo xác nhận của Coinbase, lỗ hổng trong quy trình xử lý nạp tiền khiến một phần nhỏ quỹ của chính công ty bị rút trái phép, nhưng toàn bộ tài sản của khách hàng vẫn an toàn và không bị ảnh hưởng."
+      }
+    ],
+    "en": [
+      {
+        "q": "Did Coinbase’s Christmas Day deposit-processing exploit affect customer funds?",
+        "a": "According to Coinbase, a bug in deposit processing allowed unauthorized actors to drain a small amount of company funds, while customer funds remained completely unaffected."
+      }
+    ],
+    "zh": [
+      {
+        "q": "Coinbase圣诞节充值处理漏洞是否波及客户资产？",
+        "a": "据Coinbase确认，充值处理程序漏洞仅导致公司自有资金蒙受小额损失，所有客户资金均完好无损、未受影响。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "url": "https://www.binance.com/en/trade/BTC_USDT",
+        "title": "Dữ liệu nến ngày UTC cặp BTC/USDT và ETH/USDT",
+        "publisher": "Binance",
+        "accessed_at": "2026-12-27"
+      },
+      {
+        "url": "https://financefeeds.com/bitcoin-etfs-attract-281-7-million-on-christmas-eve-but-december-outflows-remain-near-1-7-billion/",
+        "title": "ETF Bitcoin Mỹ hút 281,7 triệu USD trước lễ nhưng cả tháng 12 vẫn rút ròng gần 1,7 tỷ USD",
+        "publisher": "FinanceFeeds",
+        "accessed_at": "2026-12-27"
+      },
+      {
+        "url": "https://cointelegraph.com/news/bitcoin-etfs-281m-christmas-reverse-weekly-losses",
+        "title": "Dòng tiền ETF Bitcoin dịp Giáng sinh đảo chiều đà giảm trong tuần",
+        "publisher": "Cointelegraph",
+        "accessed_at": "2026-12-27"
+      },
+      {
+        "url": "https://cryptoticker.io/en/crypto-market-december-26-2026/",
+        "title": "Diễn biến thị trường tài sản số cuối tuần 26/12 và xác nhận sự cố của Coinbase",
+        "publisher": "CryptoTicker",
+        "published_at": "2026-12-26",
+        "accessed_at": "2026-12-27"
+      }
+    ],
+    "en": [
+      {
+        "url": "https://www.binance.com/en/trade/BTC_USDT",
+        "title": "Daily UTC candle data for BTC/USDT and ETH/USDT",
+        "publisher": "Binance",
+        "accessed_at": "2026-12-27"
+      },
+      {
+        "url": "https://financefeeds.com/bitcoin-etfs-attract-281-7-million-on-christmas-eve-but-december-outflows-remain-near-1-7-billion/",
+        "title": "Bitcoin ETFs attract $281.7M on Christmas Eve while December outflows stay near $1.7B",
+        "publisher": "FinanceFeeds",
+        "accessed_at": "2026-12-27"
+      },
+      {
+        "url": "https://cointelegraph.com/news/bitcoin-etfs-281m-christmas-reverse-weekly-losses",
+        "title": "Bitcoin ETFs post $281M Christmas Eve inflows",
+        "publisher": "Cointelegraph",
+        "accessed_at": "2026-12-27"
+      },
+      {
+        "url": "https://cryptoticker.io/en/crypto-market-december-26-2026/",
+        "title": "Crypto market update for December 26 and Coinbase exploit confirmation",
+        "publisher": "CryptoTicker",
+        "published_at": "2026-12-26",
+        "accessed_at": "2026-12-27"
+      }
+    ],
+    "zh": [
+      {
+        "url": "https://www.binance.com/en/trade/BTC_USDT",
+        "title": "BTC/USDT与ETH/USDT世界时日线数据",
+        "publisher": "Binance",
+        "accessed_at": "2026-12-27"
+      },
+      {
+        "url": "https://financefeeds.com/bitcoin-etfs-attract-281-7-million-on-christmas-eve-but-december-outflows-remain-near-1-7-billion/",
+        "title": "圣诞前夜比特币ETF净流入2.817亿美元，但12月累计净流出仍近17亿美元",
+        "publisher": "FinanceFeeds",
+        "accessed_at": "2026-12-27"
+      },
+      {
+        "url": "https://cointelegraph.com/news/bitcoin-etfs-281m-christmas-reverse-weekly-losses",
+        "title": "比特币现货ETF节前单日净流入2.81亿美元",
+        "publisher": "Cointelegraph",
+        "accessed_at": "2026-12-27"
+      },
+      {
+        "url": "https://cryptoticker.io/en/crypto-market-december-26-2026/",
+        "title": "2026年12月26日加密市场与Coinbase漏洞披露",
+        "publisher": "CryptoTicker",
+        "published_at": "2026-12-26",
+        "accessed_at": "2026-12-27"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Trong phiên giao dịch trước kỳ nghỉ Giáng sinh (24/12/2026), các quỹ ETF Bitcoin giao ngay tại Mỹ ghi nhận mức vào ròng bao nhiêu?",
+      "options": [
+        "19,8 triệu USD",
+        "135,7 triệu USD",
+        "281,7 triệu USD",
+        "1,7 tỷ USD"
+      ],
+      "correctIndex": 2,
+      "explanation": "Các quỹ ETF Bitcoin giao ngay tại Mỹ thu hút 281,7 triệu USD vào ròng ngày 24/12, trong đó Fidelity FBTC (140,8 triệu) và BlackRock IBIT (135,7 triệu) chiếm khoảng 98%.",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    },
+    "en": {
+      "prompt": "How much net inflow did U.S. spot Bitcoin ETFs record on Christmas Eve (December 24, 2026)?",
+      "options": [
+        "$19.8 million",
+        "$135.7 million",
+        "$281.7 million",
+        "$1.7 billion"
+      ],
+      "correctIndex": 2,
+      "explanation": "U.S. spot Bitcoin ETFs posted $281.7 million in net inflows on December 24, led by Fidelity’s FBTC ($140.8M) and BlackRock’s IBIT ($135.7M).",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    },
+    "zh": {
+      "prompt": "2026年12月24日圣诞前夜，美国比特币现货ETF合计录得多少净流入？",
+      "options": [
+        "1,980万美元",
+        "1.357亿美元",
+        "2.817亿美元",
+        "17亿美元"
+      ],
+      "correctIndex": 2,
+      "explanation": "12月24日美国比特币现货ETF净流入2.817亿美元，其中富达FBTC（1.408亿美元）与贝莱德IBIT（1.357亿美元）合计占约98%。",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    }
+  },
+  "featured_image": {
+    "file": "tin-tai-san-so-ngay-2026-12-27-bitcoin.jpg",
+    "alt": {
+      "vi": "Đồng xu Bitcoin màu vàng trước mạng lưới kết nối toàn cầu",
+      "en": "A gold Bitcoin coin in front of a global network",
+      "zh": "全球互联网络前的一枚金色比特币硬币"
+    },
+    "caption": {
+      "vi": "Minh họa thị trường tài sản số toàn cầu.",
+      "en": "Illustration of the global digital asset market.",
+      "zh": "全球数字资产市场示意图。"
+    }
+  }
+}

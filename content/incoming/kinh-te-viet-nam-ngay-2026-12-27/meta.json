@@ -1,0 +1,315 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "kinh-te-viet-nam-ngay-2026-12-27",
+  "pillar_slug": "tin-kinh-te-viet-nam",
+  "published_at": "2026-12-27T09:15:00+07:00",
+  "reading_minutes": 4,
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-27",
+    "period_range": {
+      "from": "2026-12-27",
+      "to": "2026-12-27"
+    },
+    "focus_tags": [
+      "lam-phat-gia-ca",
+      "tien-te-ngan-hang",
+      "chung-khoan-bds"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "Vàng SJC bán ra",
+          "en": "SJC gold bar sell",
+          "zh": "SJC金条卖出价"
+        },
+        "value": "135.5M VND",
+        "change": {
+          "vi": "Cao hơn thế giới ~21 triệu",
+          "en": "~21M VND above global",
+          "zh": "高于国际价约2,100万盾"
+        },
+        "trend": "neutral"
+      },
+      {
+        "label": {
+          "vi": "USD bán Vietcombank",
+          "en": "Vietcombank USD sell",
+          "zh": "越南外贸银行美元卖价"
+        },
+        "value": "26,100 VND",
+        "change": {
+          "vi": "Đi ngang cuối tuần",
+          "en": "Flat over weekend",
+          "zh": "周末持平"
+        },
+        "trend": "neutral"
+      },
+      {
+        "label": {
+          "vi": "Kỳ điều hành xăng dầu tới",
+          "en": "Next fuel price review",
+          "zh": "下轮成品油调价日"
+        },
+        "value": "31/12/2026",
+        "trend": "neutral"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "chenh-lech-vang-sjc-the-gioi",
+      "type": "bar",
+      "title": {
+        "vi": "So sánh giá vàng thế giới quy đổi và vàng miếng SJC ngày 27/12/2026",
+        "en": "Converted global gold vs SJC gold bar quotes on 27 December 2026",
+        "zh": "2026年12月27日国际金价折算与SJC金条报价对比"
+      },
+      "subtitle": {
+        "vi": "Đơn vị triệu đồng/lượng; giá thế giới 3.637 USD/ounce quy đổi theo tỷ giá Vietcombank chưa gồm thuế, phí",
+        "en": "In million VND per tael; global spot ($3,637/oz) converted at Vietcombank rate excluding taxes and fees",
+        "zh": "单位百万越南盾/两；国际现货3,637美元/盎司按外贸银行汇率折算，不含税费"
+      },
+      "unit": {
+        "vi": "Triệu đồng/lượng",
+        "en": "Million VND/tael",
+        "zh": "百万越盾/两"
+      },
+      "x_labels": {
+        "vi": [
+          "Thế giới quy đổi",
+          "SJC mua vào",
+          "SJC bán ra"
+        ],
+        "en": [
+          "Global converted",
+          "SJC buy quote",
+          "SJC sell quote"
+        ],
+        "zh": [
+          "国际金价折算",
+          "SJC买入价",
+          "SJC卖出价"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Mức giá ngày 27/12",
+            "en": "27 December level",
+            "zh": "12月27日价格"
+          },
+          "values": [
+            114.5,
+            131.5,
+            135.5
+          ]
+        }
+      ],
+      "source": {
+        "vi": "Tổng hợp từ Báo Lào Cai, VietnamBiz và tỷ giá Vietcombank sáng 27/12/2026",
+        "en": "Compiled from Lao Cai Newspaper, VietnamBiz, and Vietcombank FX on 27 December 2026",
+        "zh": "综合老街报、VietnamBiz与越南外贸银行2026年12月27日早间汇率"
+      },
+      "as_of": "2026-12-27"
+    }
+  ],
+  "title": {
+    "vi": "Kinh tế 27/12: Vàng SJC giữ chênh lệch 21 triệu, chờ kỳ điều hành xăng dầu cuối năm",
+    "en": "Vietnam, 27 December: SJC gold holds 21M VND premium ahead of year-end fuel review",
+    "zh": "越南12月27日经济晨报：SJC金条溢价维持2,100万盾，市场聚焦年末调油"
+  },
+  "excerpt": {
+    "vi": "Thị trường tài chính bước vào ngày nghỉ cuối tuần ổn định: vàng SJC đi ngang 131,5 – 135,5 triệu đồng/lượng, cao hơn thế giới khoảng 21 triệu đồng; tỷ giá USD giữ 26.100 đồng.",
+    "en": "Domestic markets stay steady over the weekend: SJC gold bars hold at VND 131.5m–135.5m per tael (~VND 21m above global spot), while Vietcombank USD remains at VND 26,100.",
+    "zh": "周末越南金融市场运行平稳：SJC金条持稳于1.315亿至1.355亿越盾/两，较国际折算价高约2,100万越盾；美元卖价维持26,100越盾。"
+  },
+  "tldr": {
+    "vi": "Sáng Chủ nhật 27/12, vàng miếng SJC đi ngang 135,5 triệu đồng/lượng và cao hơn giá quy đổi thế giới khoảng 21 triệu đồng. Xăng dầu áp dụng mức trần mới đến kỳ điều hành cuối năm ngày 31/12; chứng khoán chờ phiên mở cửa thứ Hai 28/12.",
+    "en": "On Sunday 27 December, SJC gold bars held at VND 135.5m per tael—about VND 21m above converted global spot. Retail fuel caps remain in place until the 31 December review, while stocks await Monday’s open.",
+    "zh": "12月27日周日早间，SJC金条稳于1.355亿越盾/两，高于国际折算价约2,100万越盾。成品油沿用现行限价至12月31日年末调价，股市等待周一开盘。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Kinh tế 27/12: Vàng SJC chênh 21 triệu, chờ điều hành xăng dầu",
+      "en": "Vietnam, 27 Dec: SJC gold 21M premium & year-end fuel review",
+      "zh": "越南12月27日经济晨报：SJC金条溢价2,100万盾与年末油价"
+    },
+    "description": {
+      "vi": "Vàng SJC giữ 131,5 – 135,5 triệu đồng/lượng, cao hơn thế giới khoảng 21 triệu đồng; USD Vietcombank đứng 26.100 đồng và xăng dầu chờ kỳ điều hành 31/12.",
+      "en": "SJC gold holds at VND 131.5m–135.5m per tael (~VND 21m above world spot), Vietcombank USD stays at VND 26,100, and fuel markets eye the 31 December review.",
+      "zh": "SJC金条持平于1.315亿至1.355亿越盾/两，高出国际价约2,100万越盾；外贸银行美元报26,100越盾，油市静待12月31日调价。"
+    }
+  },
+  "featured_image": {
+    "file": "kinh-te-viet-nam-ngay-2026-12-27-cover.png",
+    "alt": {
+      "vi": "Minh họa khái niệm đô thị, cầu và cảng hàng hóa cho bản tin kinh tế Việt Nam.",
+      "en": "Conceptual illustration of a city, bridge and cargo port for a Vietnam economy briefing.",
+      "zh": "越南经济简报的城市、桥梁与货运港口概念插图。"
+    },
+    "caption": {
+      "vi": "Minh họa đồ họa: VNEconomics; không mô tả một dự án thực tế và không chứa số liệu.",
+      "en": "Graphic illustration by VNEconomics; not a depiction of an actual project and contains no data.",
+      "zh": "VNEconomics绘制的概念插图，不代表实际项目，也不包含统计数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Kỳ điều hành giá xăng dầu cuối cùng của năm 2026 dự kiến diễn ra vào ngày nào?",
+        "a": "Theo lịch điều hành định kỳ thứ Năm hàng tuần của liên Bộ Công Thương – Tài chính, kỳ điều hành tiếp theo dự kiến rơi vào ngày 31/12/2026."
+      }
+    ],
+    "en": [
+      {
+        "q": "When is Vietnam's final retail fuel price review of 2026 scheduled?",
+        "a": "Under the weekly Thursday review schedule of the Ministries of Industry and Trade and Finance, the next adjustment is expected on 31 December 2026."
+      }
+    ],
+    "zh": [
+      {
+        "q": "2026年越南最后一轮成品油调价预计在何时举行？",
+        "a": "按照工贸部与财政部每周四例行调价机制，下一次调价预计安排在2026年12月31日。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "url": "https://baolaocai.vn/gia-vang-hom-nay-27122026-cho-bien-dong-trong-tuan-cuoi-nam-post918622.html",
+        "publisher": "Báo Lào Cai",
+        "title": "Giá vàng ngày 27/12/2026 chờ biến động trong tuần cuối năm",
+        "accessed_at": "2026-12-27"
+      },
+      {
+        "url": "https://vietnambiz.vn/bang-gia-vang-hom-nay-2712-gia-vang-sjc-hut-hoi-vang-nhan-pnj-nguoc-dong-giua-sac-do-thi-truong-2026122615343372.htm",
+        "publisher": "VietnamBiz",
+        "title": "Bảng giá vàng SJC và vàng nhẫn ngày 27/12/2026",
+        "accessed_at": "2026-12-27"
+      },
+      {
+        "url": "https://doanhnghiepkinhtexanh.vn/gia-xang-dau-hom-nay-27122026-cho-ky-dieu-hanh-cuoi-nam-2026-a58207.html",
+        "publisher": "Doanh nghiệp Kinh tế Xanh",
+        "title": "Giá xăng dầu ngày 27/12/2026 chờ kỳ điều hành cuối năm",
+        "accessed_at": "2026-12-27"
+      },
+      {
+        "url": "https://hangthat.thuonghieucongluan.com.vn/gia-xang-dau-hom-nay-27-12-dau-the-gioi-di-ngang-xang-trong-nuoc-tang-manh-a296406.html",
+        "publisher": "Thương hiệu & Công luận",
+        "title": "Diễn biến giá dầu thế giới Brent, WTI và xăng trong nước 27/12",
+        "accessed_at": "2026-12-27"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "publisher": "Vietcombank",
+        "title": "Tỷ giá USD sáng 27/12/2026",
+        "accessed_at": "2026-12-27"
+      }
+    ],
+    "en": [
+      {
+        "url": "https://baolaocai.vn/gia-vang-hom-nay-27122026-cho-bien-dong-trong-tuan-cuoi-nam-post918622.html",
+        "publisher": "Lao Cai Newspaper",
+        "title": "Gold prices on 27 December 2026 ahead of the final week of the year",
+        "accessed_at": "2026-12-27"
+      },
+      {
+        "url": "https://vietnambiz.vn/bang-gia-vang-hom-nay-2712-gia-vang-sjc-hut-hoi-vang-nhan-pnj-nguoc-dong-giua-sac-do-thi-truong-2026122615343372.htm",
+        "publisher": "VietnamBiz",
+        "title": "SJC gold bar and ring price table on 27 December 2026",
+        "accessed_at": "2026-12-27"
+      },
+      {
+        "url": "https://doanhnghiepkinhtexanh.vn/gia-xang-dau-hom-nay-27122026-cho-ky-dieu-hanh-cuoi-nam-2026-a58207.html",
+        "publisher": "Green Economy Business",
+        "title": "Vietnam retail fuel prices on 27 December ahead of year-end review",
+        "accessed_at": "2026-12-27"
+      },
+      {
+        "url": "https://hangthat.thuonghieucongluan.com.vn/gia-xang-dau-hom-nay-27-12-dau-the-gioi-di-ngang-xang-trong-nuoc-tang-manh-a296406.html",
+        "publisher": "Brand and Public Opinion",
+        "title": "Global Brent, WTI and domestic fuel prices on 27 December",
+        "accessed_at": "2026-12-27"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "publisher": "Vietcombank",
+        "title": "USD exchange rate on 27 December 2026",
+        "accessed_at": "2026-12-27"
+      }
+    ],
+    "zh": [
+      {
+        "url": "https://baolaocai.vn/gia-vang-hom-nay-27122026-cho-bien-dong-trong-tuan-cuoi-nam-post918622.html",
+        "publisher": "老街报",
+        "title": "2026年12月27日金价走势与年末最后一周展望",
+        "accessed_at": "2026-12-27"
+      },
+      {
+        "url": "https://vietnambiz.vn/bang-gia-vang-hom-nay-2712-gia-vang-sjc-hut-hoi-vang-nhan-pnj-nguoc-dong-giua-sac-do-thi-truong-2026122615343372.htm",
+        "publisher": "VietnamBiz",
+        "title": "2026年12月27日SJC金条与金戒指牌价表",
+        "accessed_at": "2026-12-27"
+      },
+      {
+        "url": "https://doanhnghiepkinhtexanh.vn/gia-xang-dau-hom-nay-27122026-cho-ky-dieu-hanh-cuoi-nam-2026-a58207.html",
+        "publisher": "越南绿色经济企业网",
+        "title": "2026年12月27日成品油价格静待年末调价周期",
+        "accessed_at": "2026-12-27"
+      },
+      {
+        "url": "https://hangthat.thuonghieucongluan.com.vn/gia-xang-dau-hom-nay-27-12-dau-the-gioi-di-ngang-xang-trong-nuoc-tang-manh-a296406.html",
+        "publisher": "品牌与舆论报",
+        "title": "12月27日布伦特与WTI原油及越南成品油行情",
+        "accessed_at": "2026-12-27"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "publisher": "越南外贸银行",
+        "title": "2026年12月27日早间美元牌价",
+        "accessed_at": "2026-12-27"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Tính theo tỷ giá Vietcombank sáng 27/12/2026 (chưa thuế, phí), giá vàng miếng SJC bán ra 135,5 triệu đồng/lượng đang cao hơn giá vàng thế giới quy đổi khoảng bao nhiêu?",
+      "options": [
+        "Khoảng 5 triệu đồng/lượng",
+        "Khoảng 11 triệu đồng/lượng",
+        "Khoảng 21 triệu đồng/lượng",
+        "Khoảng 31 triệu đồng/lượng"
+      ],
+      "correctIndex": 2,
+      "explanation": "Với giá thế giới quanh 3.637 USD/ounce (quy đổi khoảng 114,5 triệu đồng/lượng), giá bán vàng miếng SJC 135,5 triệu đồng/lượng đang cao hơn khoảng 21 triệu đồng/lượng.",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    },
+    "en": {
+      "prompt": "At Vietcombank's 27 December 2026 FX rate (excluding taxes and fees), roughly how much higher is the VND 135.5m SJC gold bar selling price than converted global spot gold?",
+      "options": [
+        "About VND 5 million per tael",
+        "About VND 11 million per tael",
+        "About VND 21 million per tael",
+        "About VND 31 million per tael"
+      ],
+      "correctIndex": 2,
+      "explanation": "Global gold near $3,637/oz converts to roughly VND 114.5 million per tael, leaving SJC bars at VND 135.5 million about VND 21 million higher.",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    },
+    "zh": {
+      "prompt": "按2026年12月27日越南外贸银行汇率折算（不含税费），每两1.355亿越盾的SJC金条卖出价约比国际现货折算价高出多少？",
+      "options": [
+        "约500万越南盾/两",
+        "约1,100万越南盾/两",
+        "约2,100万越南盾/两",
+        "约3,100万越南盾/两"
+      ],
+      "correctIndex": 2,
+      "explanation": "国际金价约3,637美元/盎司折合每两约1.145亿越盾，因此1.355亿越盾的SJC金条卖价高出约2,100万越盾。",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    }
+  }
+}
