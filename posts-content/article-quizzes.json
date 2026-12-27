@@ -1,7 +1,54 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T03:55:46.404Z",
+  "updatedAt": "2026-12-27T11:51:52.671Z",
   "items": [
+    {
+      "slug": "y-nghia-thong-ke-tac-dong-thuc-te",
+      "pillar_slug": "nghien-cuu-khoa-hoc",
+      "title": {
+        "vi": "Có ý nghĩa thống kê nhưng tác động nhỏ: Có đáng triển khai?",
+        "en": "Statistically Significant but Small: Is the Change Worth Deploying?",
+        "zh": "统计显著但影响很小：值得上线吗？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Kết quả có ý nghĩa thống kê nhưng thấp hơn ngưỡng lợi ích đã đặt trước nên được hiểu thế nào?",
+          "options": [
+            "Chắc chắn phải triển khai",
+            "Có bằng chứng khác biệt nhưng chưa đạt tiêu chí lợi ích của quyết định",
+            "Không có bất kỳ khác biệt nào",
+            "Giá trị p đo trực tiếp lợi nhuận"
+          ],
+          "correctIndex": 1,
+          "explanation": "Ý nghĩa thống kê và mức lợi ích thực tế trả lời hai câu hỏi khác nhau; cần đối chiếu độ lớn và độ bất định với tiêu chí áp dụng.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "How should a significant result below a predefined useful-effect threshold be interpreted?",
+          "options": [
+            "Deployment is mandatory",
+            "There is evidence of a difference, but the chosen benefit criterion is unmet",
+            "There is certainly no difference",
+            "The p-value directly measures profit"
+          ],
+          "correctIndex": 1,
+          "explanation": "Statistical evidence and practical value answer different questions. Compare effect size and uncertainty with the deployment criterion.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "统计显著但低于预设收益门槛，应该怎样理解？",
+          "options": [
+            "必须上线",
+            "有差异证据，但未达到选定收益标准",
+            "确定没有差异",
+            "p值直接衡量利润"
+          ],
+          "correctIndex": 1,
+          "explanation": "统计证据与实际价值回答不同问题，应把大小和不确定性与实施标准比较。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
     {
       "slug": "wfp-building-blocks-phoi-hop-cuu-tro",
       "pillar_slug": "blockchain-tai-san-so",
@@ -187,6 +234,53 @@
           "correctIndex": 2,
           "explanation": "路线必须服务于整个配送流程。距离只是目标的一部分。",
           "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
+      "slug": "ty-le-mo-email-co-phai-doc",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "Tỷ lệ mở email tăng: Có chắc người nhận đọc nhiều hơn?",
+        "en": "Email Open Rates Rise: Are More People Actually Reading?",
+        "zh": "邮件打开率上升，真的代表更多人阅读吗？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Trong ví dụ 10.000 email giao và 300 người nhấp, tỷ lệ nhấp trên email giao là bao nhiêu?",
+          "options": [
+            "6%",
+            "3%",
+            "50%",
+            "30%"
+          ],
+          "correctIndex": 1,
+          "explanation": "Tỷ lệ là 300 / 10.000 = 3%; 6% dùng một mẫu số khác là 5.000 người có tín hiệu mở.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "What is the delivered-email click rate for 300 clickers among 10,000 delivered messages?",
+          "options": [
+            "6%",
+            "3%",
+            "50%",
+            "30%"
+          ],
+          "correctIndex": 1,
+          "explanation": "It is 300 / 10,000 = 3%. The 6% figure uses a different denominator: 5,000 recipients with open signals.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "一万封送达、三百人点击，按送达计算点击率是多少？",
+          "options": [
+            "6%",
+            "3%",
+            "50%",
+            "30%"
+          ],
+          "correctIndex": 1,
+          "explanation": "300 / 10,000 = 3%；6%使用的是五千位有打开信号者作为分母。",
+          "diagnosticTag": "nham-lan-khai-niem"
         }
       }
     },
@@ -2259,6 +2353,53 @@
       }
     },
     {
+      "slug": "tim-kiem-noi-bo-khong-co-ket-qua",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "Khách tìm kiếm nhưng không thấy sản phẩm: Website cần sửa gì?",
+        "en": "Customers Search but Cannot Find Products: What Should Change?",
+        "zh": "顾客搜索却找不到商品：网站该改哪里？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Có 180 lượt không nhấp trong 880 lượt tìm có kết quả. Tỷ lệ không nhấp trong nhóm có kết quả là bao nhiêu?",
+          "options": [
+            "18%",
+            "Khoảng 20,5%",
+            "12%",
+            "88%"
+          ],
+          "correctIndex": 1,
+          "explanation": "Với mẫu số là lượt có kết quả, tỷ lệ bằng 180 / 880, xấp xỉ 20,5%.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "Among 880 searches with results, 180 receive no clicks. What is the no-click rate within that group?",
+          "options": [
+            "18%",
+            "Approximately 20.5%",
+            "12%",
+            "88%"
+          ],
+          "correctIndex": 1,
+          "explanation": "With searches returning results as the denominator, 180 / 880 is approximately 20.5%.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "八百八十次有结果搜索中一百八十次未点击，该组无点击率是多少？",
+          "options": [
+            "18%",
+            "约20.5%",
+            "12%",
+            "88%"
+          ],
+          "correctIndex": 1,
+          "explanation": "以有结果搜索为分母，180 / 880约等于20.5%。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
       "slug": "thong-nhat-chi-so-doanh-thu",
       "pillar_slug": "kinh-te-so",
       "title": {
@@ -2584,6 +2725,53 @@
           "correctIndex": 1,
           "explanation": "ROAS比较记录价值和广告费用；贡献还取决于净收入、商品成本和履约费用。",
           "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "ro-ri-du-lieu-du-bao-doanh-so",
+      "pillar_slug": "ai-cong-nghe",
+      "title": {
+        "vi": "AI dự báo doanh số: Kiểm tra rò rỉ dữ liệu trước khi tin kết quả",
+        "en": "AI Sales Forecasts: Check Data Leakage Before Trusting the Score",
+        "zh": "AI销售预测：相信分数前，先检查数据泄漏"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Cần dự báo sáng thứ Hai; dùng tổng trả hàng đã chốt của tuần sắp tới làm đầu vào có hợp lệ không?",
+          "options": [
+            "Có, vì bảng hiện tại có sẵn",
+            "Không; thông tin đó chưa có ở thời điểm dự báo",
+            "Có, nếu giúp giảm sai số",
+            "Chỉ cần bỏ tên ngày khỏi cột"
+          ],
+          "correctIndex": 1,
+          "explanation": "Tính hợp lệ phụ thuộc thời điểm thông tin sẵn có. Kết quả cuối tuần tương lai không thể dùng cho dự báo đầu tuần.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "Can a Monday forecast use finalized returns for the coming week as an input?",
+          "options": [
+            "Yes, because a current export contains them",
+            "No; they were unavailable at forecast time",
+            "Yes, if they reduce error",
+            "Removing the date column is enough"
+          ],
+          "correctIndex": 1,
+          "explanation": "Eligibility depends on when information was available. Future finalized returns cannot be used in an earlier forecast.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "周一预测能用未来一周已结算的退货总额作输入吗？",
+          "options": [
+            "能，因为当前表里已有",
+            "不能，预测时信息尚不可用",
+            "降低误差就能",
+            "删掉日期列即可"
+          ],
+          "correctIndex": 1,
+          "explanation": "是否可用取决于当时的信息时间；未来结算结果不能用于更早预测。",
+          "diagnosticTag": "bay-ky-thuat"
         }
       }
     },
@@ -3857,6 +4045,53 @@
       }
     },
     {
+      "slug": "kiem-tra-khoi-phuc-ban-sao-luu",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "Có bản sao lưu rồi: Doanh nghiệp đã sẵn sàng khôi phục chưa?",
+        "en": "You Have Backups: Is the Business Ready to Recover?",
+        "zh": "已有备份，企业就能恢复业务了吗？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Sự cố 10:30, điểm phục hồi 09:00 và vận hành lại 15:00 cho kết quả nào?",
+          "options": [
+            "Mất tối đa 1 giờ, gián đoạn 4 giờ",
+            "Có thể mất 1,5 giờ dữ liệu và gián đoạn 4,5 giờ",
+            "Không mất dữ liệu vì có bản sao lưu",
+            "Chỉ cần xem giờ tải tệp xong"
+          ],
+          "correctIndex": 1,
+          "explanation": "Từ 09:00 đến 10:30 là 1,5 giờ; từ 10:30 đến 15:00 là 4,5 giờ. Phải kiểm tra cả hai mục tiêu.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "Failure is at 10:30, recovery data is from 09:00 and operations resume at 15:00. What follows?",
+          "options": [
+            "One hour of potential loss and four hours downtime",
+            "1.5 hours of potential data loss and 4.5 hours downtime",
+            "Backups guarantee no data loss",
+            "Only file-transfer completion time matters"
+          ],
+          "correctIndex": 1,
+          "explanation": "09:00 to 10:30 is 1.5 hours; 10:30 to 15:00 is 4.5 hours. Evaluate both objectives.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "10:30故障、09:00恢复点、15:00恢复业务，结果是什么？",
+          "options": [
+            "可能损失一小时，停机四小时",
+            "可能损失1.5小时数据，停机4.5小时",
+            "有备份就无损失",
+            "只看下载完成时间"
+          ],
+          "correctIndex": 1,
+          "explanation": "09:00至10:30为1.5小时，10:30至15:00为4.5小时，两项目标都要检查。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
       "slug": "khao-sat-khach-cu-khach-moi",
       "pillar_slug": "nghien-cuu-khoa-hoc",
       "title": {
@@ -3951,6 +4186,53 @@
       }
     },
     {
+      "slug": "khach-bo-do-thanh-toan",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "Khách bỏ dở thanh toán: Tìm điểm vướng trước khi giảm giá",
+        "en": "Checkout Abandonment: Find the Friction Before Discounting",
+        "zh": "顾客放弃结账：先找阻力，再考虑降价"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Trong ví dụ, 450 người mua trên 1.000 người bắt đầu thanh toán cho tỷ lệ hoàn tất bao nhiêu?",
+          "options": [
+            "55%",
+            "45%",
+            "90%",
+            "28,6%"
+          ],
+          "correctIndex": 1,
+          "explanation": "Tỷ lệ hoàn tất từ đầu bằng 450 / 1.000 = 45%; đây chưa phải bằng chứng về nguyên nhân bỏ dở.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "What is completion when 450 of 1,000 checkout starters purchase?",
+          "options": [
+            "55%",
+            "45%",
+            "90%",
+            "28.6%"
+          ],
+          "correctIndex": 1,
+          "explanation": "Overall completion is 450 / 1,000 = 45%; the rate alone does not establish why others abandoned.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "一千人开始结账，四百五十人购买，完成率是多少？",
+          "options": [
+            "55%",
+            "45%",
+            "90%",
+            "28.6%"
+          ],
+          "correctIndex": 1,
+          "explanation": "完成率为450 / 1,000 = 45%，但比例本身不说明放弃的原因。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
       "slug": "graphcast-du-bao-thoi-tiet-quyet-dinh",
       "pillar_slug": "ai-cong-nghe",
       "title": {
@@ -3994,6 +4276,53 @@
           "correctIndex": 3,
           "explanation": "平均准确性无法替代针对特定应用场景的阈值验证。",
           "diagnosticTag": "ao-giac-ai"
+        }
+      }
+    },
+    {
+      "slug": "gop-ho-so-khach-hang-trung",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "Một khách hàng, nhiều hồ sơ: Khi nào nên gộp dữ liệu?",
+        "en": "One Customer, Several Profiles: When Should Records Be Merged?",
+        "zh": "同一顾客有多个档案：什么时候应该合并？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Quy tắc đề xuất 50 cặp và 45 cặp được xác nhận đúng cho biết điều gì?",
+          "options": [
+            "Đã tìm hết mọi hồ sơ trùng",
+            "90% các cặp được đề xuất là đúng trong mẫu kiểm tra",
+            "Có thể gộp tự động mọi cặp về sau",
+            "Chỉ còn 5 khách hàng trong hệ thống"
+          ],
+          "correctIndex": 1,
+          "explanation": "45 / 50 = 90% mô tả độ đúng của đề xuất trong mẫu, không cho biết số hồ sơ trùng bị bỏ sót.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "What does 45 confirmed matches out of 50 proposed pairs establish?",
+          "options": [
+            "Every duplicate has been found",
+            "90% of proposed pairs were correct in the reviewed sample",
+            "All future pairs can be merged automatically",
+            "Only five customers remain"
+          ],
+          "correctIndex": 1,
+          "explanation": "45 / 50 = 90% describes proposal precision in the sample, not the number of missed duplicates.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "五十对候选四十五对确认正确，说明什么？",
+          "options": [
+            "所有重复都已找到",
+            "该样本中候选正确率90%",
+            "今后所有候选可自动合并",
+            "系统只剩五位顾客"
+          ],
+          "correctIndex": 1,
+          "explanation": "45 / 50 = 90%描述样本中的候选正确率，不能说明漏掉多少重复。",
+          "diagnosticTag": "nham-lan-khai-niem"
         }
       }
     },
@@ -4092,6 +4421,53 @@
       }
     },
     {
+      "slug": "don-hang-xu-ly-trung-tich-hop",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "Đơn hàng bị xử lý hai lần: Kiểm soát lỗi tích hợp thế nào?",
+        "en": "An Order Is Processed Twice: How Should Integrations Prevent It?",
+        "zh": "订单被处理两次：如何控制系统集成中的重复？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Hai thông báo có cùng số tiền có đủ để kết luận đó là một đơn trùng không?",
+          "options": [
+            "Có, tiền giống nhau là đủ",
+            "Không; cần mã sự kiện và ngữ cảnh hành động nghiệp vụ",
+            "Có, nếu đến cùng ngày",
+            "Cứ bỏ thông báo thứ hai"
+          ],
+          "correctIndex": 1,
+          "explanation": "Các đơn thật có thể cùng số tiền; nhận diện trùng cần dựa trên định danh và ngữ cảnh, tránh bỏ mất đơn hợp lệ.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "Is the same amount sufficient to identify two notifications as a duplicate order?",
+          "options": [
+            "Yes, matching amounts are sufficient",
+            "No; use event identity and business-action context",
+            "Yes, if received on the same day",
+            "Always discard the second message"
+          ],
+          "correctIndex": 1,
+          "explanation": "Genuine orders can have equal amounts. Deduplication needs identifiers and context to avoid dropping legitimate orders.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "通知金额相同，足以认定同一重复订单吗？",
+          "options": [
+            "足以",
+            "不足，应结合事件标识和业务动作语境",
+            "同一天就足以",
+            "总是丢弃第二条"
+          ],
+          "correctIndex": 1,
+          "explanation": "真实订单也可能金额相同；需要标识和语境，避免丢失合法订单。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
       "slug": "diem-hai-long-thay-doi-nguoi-tra-loi",
       "pillar_slug": "nghien-cuu-khoa-hoc",
       "title": {
@@ -4181,6 +4557,53 @@
           ],
           "correctIndex": 1,
           "explanation": "释放工时代表产能；只有真正避免支出才形成现金节省，重新分配资源也需明确目标。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "cau-hoi-khao-sat-dan-dat",
+      "pillar_slug": "nghien-cuu-khoa-hoc",
+      "title": {
+        "vi": "Câu hỏi khảo sát dẫn dắt: Sửa thế nào để không gợi sẵn đáp án?",
+        "en": "Leading Survey Questions: How Can You Remove the Suggested Answer?",
+        "zh": "调查问题在暗示答案？如何改成中性问法"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Câu hỏi vừa khen dịch vụ nhanh chóng vừa tận tâm có vấn đề chính nào?",
+          "options": [
+            "Luôn làm khảo sát chính xác hơn",
+            "Gợi sẵn đánh giá và gộp hai khía cạnh có thể khác nhau",
+            "Chỉ thiếu dấu chấm câu",
+            "Chỉ cần tăng số người trả lời"
+          ],
+          "correctIndex": 1,
+          "explanation": "Người trả lời có thể thấy tốc độ và thái độ khác nhau; lời khen sẵn cùng câu hỏi gộp làm khó phản ánh trải nghiệm thật.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "What is wrong with a question praising service as both fast and caring?",
+          "options": [
+            "It always improves accuracy",
+            "It suggests an evaluation and combines dimensions that may differ",
+            "It only needs punctuation",
+            "A larger response count fixes it"
+          ],
+          "correctIndex": 1,
+          "explanation": "Respondents may judge speed and attitude differently. Embedded praise and a combined question can distort how they express experience.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "把服务称作快速又贴心再问满意度，主要问题是什么？",
+          "options": [
+            "总能提高准确性",
+            "暗示评价，并合并可能不同的维度",
+            "只缺标点",
+            "增加样本量就能修复"
+          ],
+          "correctIndex": 1,
+          "explanation": "速度和态度可能评价不同；预设赞美与合并问题会影响真实体验表达。",
           "diagnosticTag": "nham-lan-khai-niem"
         }
       }
@@ -4416,6 +4839,53 @@
           ],
           "correctIndex": 1,
           "explanation": "观察错误率为3 / 180，还应分析错误类型和后果，并持续检查新文件。",
+          "diagnosticTag": "ao-giac-ai"
+        }
+      }
+    },
+    {
+      "slug": "ai-tra-loi-co-trich-nguon",
+      "pillar_slug": "ai-cong-nghe",
+      "title": {
+        "vi": "AI trả lời có trích nguồn: Đã đủ để tin chưa?",
+        "en": "An AI Answer Has Citations: Is That Enough to Trust It?",
+        "zh": "AI回答附了来源，就足够可信吗？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "18 trong 20 câu có liên kết mở được, nhưng 4 liên kết không hỗ trợ kết luận. Tỷ lệ có bằng chứng hỗ trợ theo ví dụ là bao nhiêu?",
+          "options": [
+            "90%",
+            "70%",
+            "20%",
+            "100%"
+          ],
+          "correctIndex": 1,
+          "explanation": "Có 18 − 4 = 14 câu được hỗ trợ; 14 / 20 = 70%. Đây chưa phải độ chính xác đầy đủ nếu chưa kiểm tra hiệu lực và phạm vi nguồn.",
+          "diagnosticTag": "ao-giac-ai"
+        },
+        "en": {
+          "prompt": "Eighteen of 20 answers have working links, but four do not support the claims. What share meets this support criterion?",
+          "options": [
+            "90%",
+            "70%",
+            "20%",
+            "100%"
+          ],
+          "correctIndex": 1,
+          "explanation": "18 − 4 = 14 supported answers, or 70% of 20. Authority and document validity still require checking.",
+          "diagnosticTag": "ao-giac-ai"
+        },
+        "zh": {
+          "prompt": "二十个回答十八个链接有效，其中四个不支持结论，支持率是多少？",
+          "options": [
+            "90%",
+            "70%",
+            "20%",
+            "100%"
+          ],
+          "correctIndex": 1,
+          "explanation": "18 − 4 = 14，14 / 20 = 70%；来源权威与有效性仍需检查。",
           "diagnosticTag": "ao-giac-ai"
         }
       }
