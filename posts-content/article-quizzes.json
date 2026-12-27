@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26T23:49:51.648Z",
+  "updatedAt": "2026-12-27T03:55:46.404Z",
   "items": [
     {
       "slug": "wfp-building-blocks-phoi-hop-cuu-tro",
@@ -375,6 +375,53 @@
           "correctIndex": 1,
           "explanation": "8.093亿美元减去2.38亿美元，净流入5.713亿美元。",
           "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "tin-tai-san-so-ngay-2026-12-27",
+      "pillar_slug": "tin-tai-san-so",
+      "title": {
+        "vi": "Tài sản số 27/12 – Bitcoin lùi về 49.345 USD cuối tuần, Coinbase xác nhận sự cố nạp tiền",
+        "en": "Digital assets Dec 27 – Bitcoin slips to $49,345 over weekend, Coinbase confirms bug",
+        "zh": "12月27日数字资产早报：周末比特币回落至49,345美元，Coinbase确认充值漏洞"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Trong phiên giao dịch trước kỳ nghỉ Giáng sinh (24/12/2026), các quỹ ETF Bitcoin giao ngay tại Mỹ ghi nhận mức vào ròng bao nhiêu?",
+          "options": [
+            "19,8 triệu USD",
+            "135,7 triệu USD",
+            "281,7 triệu USD",
+            "1,7 tỷ USD"
+          ],
+          "correctIndex": 2,
+          "explanation": "Các quỹ ETF Bitcoin giao ngay tại Mỹ thu hút 281,7 triệu USD vào ròng ngày 24/12, trong đó Fidelity FBTC (140,8 triệu) và BlackRock IBIT (135,7 triệu) chiếm khoảng 98%.",
+          "diagnosticTag": "ngu-canh-vi-mo"
+        },
+        "en": {
+          "prompt": "How much net inflow did U.S. spot Bitcoin ETFs record on Christmas Eve (December 24, 2026)?",
+          "options": [
+            "$19.8 million",
+            "$135.7 million",
+            "$281.7 million",
+            "$1.7 billion"
+          ],
+          "correctIndex": 2,
+          "explanation": "U.S. spot Bitcoin ETFs posted $281.7 million in net inflows on December 24, led by Fidelity’s FBTC ($140.8M) and BlackRock’s IBIT ($135.7M).",
+          "diagnosticTag": "ngu-canh-vi-mo"
+        },
+        "zh": {
+          "prompt": "2026年12月24日圣诞前夜，美国比特币现货ETF合计录得多少净流入？",
+          "options": [
+            "1,980万美元",
+            "1.357亿美元",
+            "2.817亿美元",
+            "17亿美元"
+          ],
+          "correctIndex": 2,
+          "explanation": "12月24日美国比特币现货ETF净流入2.817亿美元，其中富达FBTC（1.408亿美元）与贝莱德IBIT（1.357亿美元）合计占约98%。",
+          "diagnosticTag": "ngu-canh-vi-mo"
         }
       }
     },
@@ -1315,6 +1362,53 @@
           "correctIndex": 2,
           "explanation": "Robin将明确任务交给Sol，开放式任务交给Opus，平均成本从1.94美元降至1.13美元。",
           "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "tin-ai-ngay-2026-12-27",
+      "pillar_slug": "tin-tri-tue-nhan-tao",
+      "title": {
+        "vi": "Bản tin AI 27/12/2026: 82,6% hội thoại y tế AI lung lay khi bị ép, hãng AI Trung Quốc tăng chi chip nội địa",
+        "en": "AI News Dec 27, 2026: 82.6% Medical AI Pushback Failure Rate, Chinese Labs Shift to Local Chips",
+        "zh": "2026年12月27日AI晨报：82.6%AI医疗对话在用户施压下失守，中国AI企业加码国产芯片"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Trong nghiên cứu đăng trên tạp chí Science đánh giá 13 mô hình AI tiên phong, bao nhiêu phần trăm hội thoại dẫn tới mất an toàn y tế khi người dùng phản bác lời khuyên ban đầu?",
+          "options": [
+            "17,4%",
+            "48,2%",
+            "65,0%",
+            "82,6%"
+          ],
+          "correctIndex": 3,
+          "explanation": "Nghiên cứu trên Science ghi nhận 82,6% hội thoại kiểm thử gặp lỗi an toàn y tế khi người dùng liên tục thúc ép, chỉ 17,4% giữ vững khuyến nghị lâm sàng an toàn.",
+          "diagnosticTag": "ao-giac-ai"
+        },
+        "en": {
+          "prompt": "In the Science study evaluating 13 frontier AI models, what share of test conversations resulted in medical safety failures when users pushed back?",
+          "options": [
+            "17.4%",
+            "48.2%",
+            "65.0%",
+            "82.6%"
+          ],
+          "correctIndex": 3,
+          "explanation": "The Science study recorded safety failures in 82.6% of pushback conversations, leaving only 17.4% maintaining safe clinical guidance.",
+          "diagnosticTag": "ao-giac-ai"
+        },
+        "zh": {
+          "prompt": "在《Science》针对13款前沿AI模型的评估中，当用户反驳初始建议时，出现医疗安全失守的测试对话占比是多少？",
+          "options": [
+            "17.4%",
+            "48.2%",
+            "65.0%",
+            "82.6%"
+          ],
+          "correctIndex": 3,
+          "explanation": "该研究显示82.6%的受压测试对话出现医疗安全失守，仅17.4%坚持安全临床建议。",
+          "diagnosticTag": "ao-giac-ai"
         }
       }
     },
@@ -2724,6 +2818,53 @@
           ],
           "explanation": "两个周五收盘点位分别为1,659.55和1,660.10，相差0.55点。",
           "correctIndex": 1,
+          "diagnosticTag": "ngu-canh-vi-mo"
+        }
+      }
+    },
+    {
+      "slug": "kinh-te-viet-nam-ngay-2026-12-27",
+      "pillar_slug": "tin-kinh-te-viet-nam",
+      "title": {
+        "vi": "Kinh tế 27/12: Vàng SJC giữ chênh lệch 21 triệu, chờ kỳ điều hành xăng dầu cuối năm",
+        "en": "Vietnam, 27 December: SJC gold holds 21M VND premium ahead of year-end fuel review",
+        "zh": "越南12月27日经济晨报：SJC金条溢价维持2,100万盾，市场聚焦年末调油"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Tính theo tỷ giá Vietcombank sáng 27/12/2026 (chưa thuế, phí), giá vàng miếng SJC bán ra 135,5 triệu đồng/lượng đang cao hơn giá vàng thế giới quy đổi khoảng bao nhiêu?",
+          "options": [
+            "Khoảng 5 triệu đồng/lượng",
+            "Khoảng 11 triệu đồng/lượng",
+            "Khoảng 21 triệu đồng/lượng",
+            "Khoảng 31 triệu đồng/lượng"
+          ],
+          "correctIndex": 2,
+          "explanation": "Với giá thế giới quanh 3.637 USD/ounce (quy đổi khoảng 114,5 triệu đồng/lượng), giá bán vàng miếng SJC 135,5 triệu đồng/lượng đang cao hơn khoảng 21 triệu đồng/lượng.",
+          "diagnosticTag": "ngu-canh-vi-mo"
+        },
+        "en": {
+          "prompt": "At Vietcombank's 27 December 2026 FX rate (excluding taxes and fees), roughly how much higher is the VND 135.5m SJC gold bar selling price than converted global spot gold?",
+          "options": [
+            "About VND 5 million per tael",
+            "About VND 11 million per tael",
+            "About VND 21 million per tael",
+            "About VND 31 million per tael"
+          ],
+          "correctIndex": 2,
+          "explanation": "Global gold near $3,637/oz converts to roughly VND 114.5 million per tael, leaving SJC bars at VND 135.5 million about VND 21 million higher.",
+          "diagnosticTag": "ngu-canh-vi-mo"
+        },
+        "zh": {
+          "prompt": "按2026年12月27日越南外贸银行汇率折算（不含税费），每两1.355亿越盾的SJC金条卖出价约比国际现货折算价高出多少？",
+          "options": [
+            "约500万越南盾/两",
+            "约1,100万越南盾/两",
+            "约2,100万越南盾/两",
+            "约3,100万越南盾/两"
+          ],
+          "correctIndex": 2,
+          "explanation": "国际金价约3,637美元/盎司折合每两约1.145亿越盾，因此1.355亿越盾的SJC金条卖价高出约2,100万越盾。",
           "diagnosticTag": "ngu-canh-vi-mo"
         }
       }
