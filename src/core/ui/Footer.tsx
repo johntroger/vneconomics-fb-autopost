@@ -105,8 +105,28 @@ export const Footer: React.FC = () => {
         </div>
       </div>
 
-      <div className="border-t border-paper-300 dark:border-ink-800 py-4 text-center text-xs text-ink-500 dark:text-ink-400">
-        © {new Date().getFullYear()} {t('footer.copyright')}
+      <div className="border-t border-paper-300 dark:border-ink-800 py-4 px-4 text-center text-xs text-ink-500 dark:text-ink-400 space-y-1.5">
+        <p>© {new Date().getFullYear()} {t('footer.copyright')}</p>
+        <p>
+          {tx({
+            vi: 'Trừ khi có ghi chú khác, nội dung của website này được cấp phép theo giấy phép ',
+            en: 'Unless otherwise noted, content on this website is licensed under ',
+            zh: '除非另有说明，本网站内容依据 ',
+          })}
+          <a
+            href="https://creativecommons.org/licenses/by/4.0/"
+            target="_blank"
+            rel="license noopener noreferrer"
+            className="font-medium text-editorial-teal hover:underline"
+          >
+            CC BY 4.0
+          </a>
+          {tx({
+            vi: ' (Creative Commons Ghi nhận công 4.0 Quốc tế).',
+            en: ' (Creative Commons Attribution 4.0 International).',
+            zh: '（知识共享署名 4.0 国际许可协议）发布。',
+          })}
+        </p>
       </div>
     </footer>
   );
