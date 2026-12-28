@@ -134,6 +134,7 @@ export const MobileMenuDrawer: React.FC<MobileMenuDrawerProps> = ({
         { to: '/thu-vien-sach/', label: tx({ vi: "Thư viện Sách & Tài liệu", en: "Digital Book Library", zh: "数字图书库" }), color: '#146EBE' },
         { to: '/nguon-hoc-lieu-mo/', label: tx({ vi: "Nguồn Học liệu Mở", en: "Open Educational Resources", zh: "开放教育资源" }), color: '#0EA5E9' },
         { to: 'https://vnresearch-dictionary.vercel.app/data', label: tx({ vi: "Kho dữ liệu mở", en: "Open Data Repository", zh: "开放数据仓库" }), color: '#6366F1', external: true },
+        { to: 'https://vnresearch-dictionary.vercel.app/', label: tx({ vi: "Nghiên cứu khoa học", en: "Scientific Research", zh: "科学研究" }), color: '#8B5CF6', external: true },
         { to: 'https://staging-store.vneconomics.com/lms', label: tx({ vi: "Khóa học mở", en: "Open Courses", zh: "开放课程" }), color: '#EC4899', external: true },
         { to: '/tu-sach-cong-cong/', label: tx({ vi: "Tủ sách Công cộng (NFT)", en: "Public NFT Bookshelf", zh: "公共 NFT 书架" }), color: '#F59E0B' },
         { to: '/tu-sach-cua-toi/', label: tx({ vi: "Tủ sách Cá nhân", en: "Personal Bookshelf", zh: "个人书架" }), color: '#10B981' },
