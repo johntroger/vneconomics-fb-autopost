@@ -1,0 +1,408 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-tai-san-so-tuan-52-2026",
+  "pillar_slug": "tin-tai-san-so",
+  "published_at": "2026-12-28T09:32:00+07:00",
+  "reading_minutes": 7,
+  "news_meta": {
+    "cadence": "weekly",
+    "period_key": "2026-W52",
+    "period_range": {
+      "from": "2026-12-21",
+      "to": "2026-12-27"
+    },
+    "focus_tags": [
+      "thi-truong-btc-eth",
+      "etf-dong-tien-to-chuc",
+      "phap-ly-tai-san-so",
+      "onchain-defi-layer1"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "Bitcoin chốt tuần 52",
+          "en": "Bitcoin W52 close",
+          "zh": "第52周比特币收盘"
+        },
+        "value": "$49,282.20",
+        "change": {
+          "vi": "+9,40% so với 21/12",
+          "en": "+9.40% vs Dec 21",
+          "zh": "较12月21日涨9.40%"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "Ether chốt tuần 52",
+          "en": "Ether W52 close",
+          "zh": "第52周以太坊收盘"
+        },
+        "value": "$1,578.97",
+        "change": {
+          "vi": "+6,15% so với 21/12",
+          "en": "+6.15% vs Dec 21",
+          "zh": "较12月21日涨6.15%"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "Quyền chọn Deribit 25/12",
+          "en": "Dec 25 Deribit expiry",
+          "zh": "12月25日Deribit到期"
+        },
+        "value": "$9B+",
+        "trend": "neutral"
+      },
+      {
+        "label": {
+          "vi": "Độ khó đào BTC 27/12",
+          "en": "Dec 27 BTC difficulty",
+          "zh": "12月27日挖矿难度"
+        },
+        "value": "-5.94%",
+        "change": {
+          "vi": "Cả năm 2026: -14,6%",
+          "en": "2026 YTD: -14.6%",
+          "zh": "2026年累计 -14.6%"
+        },
+        "trend": "down"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "btc-tuan-52-2026",
+      "type": "line",
+      "title": {
+        "vi": "Giá chốt Bitcoin theo ngày UTC trong tuần 52/2026 (21–27/12)",
+        "en": "Bitcoin daily UTC closes in Week 52/2026 (21–27 December)",
+        "zh": "2026年第52周（12月21日至27日）比特币世界时日收盘价"
+      },
+      "unit": {
+        "vi": "USDT",
+        "en": "USDT",
+        "zh": "USDT每枚"
+      },
+      "x_labels": {
+        "vi": [
+          "21/12",
+          "22/12",
+          "23/12",
+          "24/12",
+          "25/12",
+          "26/12",
+          "27/12"
+        ],
+        "en": [
+          "Dec 21",
+          "Dec 22",
+          "Dec 23",
+          "Dec 24",
+          "Dec 25",
+          "Dec 26",
+          "Dec 27"
+        ],
+        "zh": [
+          "12月21日",
+          "12月22日",
+          "12月23日",
+          "12月24日",
+          "12月25日",
+          "12月26日",
+          "12月27日"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "BTC/USDT chốt ngày",
+            "en": "BTC/USDT close",
+            "zh": "BTC/USDT收盘价"
+          },
+          "values": [
+            45047.52,
+            48033.77,
+            47067.71,
+            49212.94,
+            49907.12,
+            49345.75,
+            49282.2
+          ]
+        }
+      ],
+      "source": {
+        "vi": "VNEconomics tổng hợp từ nến ngày UTC của Binance",
+        "en": "VNEconomics compilation from Binance daily UTC candles",
+        "zh": "VNEconomics根据币安世界时日线收盘价整理"
+      },
+      "as_of": "2026-12-27"
+    },
+    {
+      "id": "eth-tuan-52-2026",
+      "type": "line",
+      "title": {
+        "vi": "Giá chốt Ether theo ngày UTC trong tuần 52/2026 (21–27/12)",
+        "en": "Ether daily UTC closes in Week 52/2026 (21–27 December)",
+        "zh": "2026年第52周（12月21日至27日）以太坊世界时日收盘价"
+      },
+      "unit": {
+        "vi": "USDT",
+        "en": "USDT",
+        "zh": "USDT每枚"
+      },
+      "x_labels": {
+        "vi": [
+          "21/12",
+          "22/12",
+          "23/12",
+          "24/12",
+          "25/12",
+          "26/12",
+          "27/12"
+        ],
+        "en": [
+          "Dec 21",
+          "Dec 22",
+          "Dec 23",
+          "Dec 24",
+          "Dec 25",
+          "Dec 26",
+          "Dec 27"
+        ],
+        "zh": [
+          "12月21日",
+          "12月22日",
+          "12月23日",
+          "12月24日",
+          "12月25日",
+          "12月26日",
+          "12月27日"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "ETH/USDT chốt ngày",
+            "en": "ETH/USDT close",
+            "zh": "ETH/USDT收盘价"
+          },
+          "values": [
+            1487.46,
+            1546.79,
+            1526.26,
+            1560.9,
+            1589.23,
+            1579.52,
+            1578.97
+          ]
+        }
+      ],
+      "source": {
+        "vi": "VNEconomics tổng hợp từ nến ngày UTC của Binance",
+        "en": "VNEconomics compilation from Binance daily UTC candles",
+        "zh": "VNEconomics根据币安世界时日线收盘价整理"
+      },
+      "as_of": "2026-12-27"
+    }
+  ],
+  "title": {
+    "vi": "Tài sản số tuần 52/2026: Bitcoin hồi 9,4% sau đáo hạn 9 tỷ USD, SBI đề xuất lập sàn tại Việt Nam",
+    "en": "Digital Assets Week 52/2026: Bitcoin Rebounds 9.4% After $9B Options Expiry, SBI Proposes Vietnam Exchange",
+    "zh": "数字资产2026年第52周报：90亿美元期权到期后比特币反弹9.4%，SBI提议在越合建交易平台"
+  },
+  "excerpt": {
+    "vi": "Tuần 21–27/12 ghi nhận Bitcoin hồi 9,4% lên 49.282 USD sau đợt đáo hạn quyền chọn Giáng sinh, ETF Mỹ hút 281,7 triệu USD trước lễ nhưng cả năm vẫn rút ròng, và SBI Holdings làm việc với Bộ Tài chính Việt Nam.",
+    "en": "Week 52 (21–27 Dec) saw Bitcoin rebound 9.4% to $49,282 post-Christmas options expiry, $281.7M in pre-holiday ETF inflows amid annual redemptions, and SBI Holdings proposing exchange cooperation in Vietnam.",
+    "zh": "第52周（12月21–27日），圣诞期权交割后比特币反弹9.4%至49,282美元，美现货ETF节前净流入2.817亿美元，SBI Holdings与越南财政部洽谈合作建交易所。"
+  },
+  "tldr": {
+    "vi": "Bitcoin phục hồi từ 45.047 USD lên 49.282 USD (+9,40%) và Ether tăng 6,15% lên 1.578 USD trong tuần Giáng sinh. Tuy nhiên, độ khó đào giảm 5,94% và dòng tiền rút ròng ETF cả năm (~7,5 tỷ USD) giữ tâm lý thận trọng bước vào tuần cuối 2026.",
+    "en": "Bitcoin rallied from $45,047 to $49,282 (+9.40%) and Ether rose 6.15% to $1,578 over Christmas week, though a 5.94% difficulty drop and ~$7.5B in 2026 ETF outflows kept sentiment cautious.",
+    "zh": "圣诞周比特币自45,047美元回升至49,282美元（+9.40%），以太坊涨6.15%至1,578美元；但挖矿难度降5.94%与全年ETF净流出约75亿美元令情绪仍偏谨慎。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Tài sản số tuần 52/2026: Bitcoin +9,4%, đáo hạn quyền chọn & SBI",
+      "en": "Digital Assets Week 52/2026: BTC +9.4%, $9B Expiry & ETF Flows",
+      "zh": "数字资产2026年第52周报：比特币涨9.4%与圣诞期权交割"
+    },
+    "description": {
+      "vi": "Tổng kết tuần 52/2026: Bitcoin hồi 9,4% lên 49.282 USD, Ether 1.578 USD, đáo hạn 9 tỷ USD quyền chọn Deribit, độ khó đào giảm 5,94% và SBI đề xuất sàn tại Việt Nam.",
+      "en": "Week 52/2026 crypto recap: Bitcoin rebounds 9.4% to $49,282, Ether hits $1,578, $9B Deribit expiry settles, difficulty drops 5.94%, and SBI pitches Vietnam exchange.",
+      "zh": "2026年第52周数字资产综述：比特币涨9.4%至49,282美元、以太坊报1,578美元、Deribit 90亿美元期权到期、挖矿难度降5.94%及SBI越南合作提案。"
+    }
+  },
+  "featured_image": {
+    "file": "tin-tai-san-so-tuan-52-2026-bitcoin.jpg",
+    "alt": {
+      "vi": "Đồng xu Bitcoin màu vàng trước mạng lưới kết nối toàn cầu cho bản tin tuần tài sản số.",
+      "en": "A gold Bitcoin coin in front of a global network for the weekly digital assets briefing.",
+      "zh": "数字资产周报的全球互联网络与金色比特币硬币示意图。"
+    },
+    "caption": {
+      "vi": "Minh họa thị trường tài sản số tuần 52/2026.",
+      "en": "Illustration of the digital asset market for Week 52/2026.",
+      "zh": "2026年第52周全球数字资产市场示意图。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Động lực chính giúp Bitcoin tăng 9,4% trong tuần 52/2026 là gì?",
+        "a": "Nhịp hồi phục được thúc đẩy bởi 281,7 triệu USD vào ròng ETF Bitcoin Mỹ ngày 24/12 và việc gỡ bỏ lực ghim phòng hộ sau khi hơn 9 tỷ USD quyền chọn trên Deribit đáo hạn sáng 25/12."
+      }
+    ],
+    "en": [
+      {
+        "q": "What drove Bitcoin’s 9.4% rebound during Week 52 of 2026?",
+        "a": "The bounce was propelled by $281.7 million in U.S. spot ETF net inflows on December 24 and the release of dealer hedging pressure after over $9 billion in Deribit options expired on December 25."
+      }
+    ],
+    "zh": [
+      {
+        "q": "推动比特币在2026年第52周反弹9.4%的主要因素是什么？",
+        "a": "反弹受12月24日美国现货ETF单日净流入2.817亿美元以及12月25日Deribit逾90亿美元期权到期后对冲压制解除共同推动。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "url": "https://www.binance.com/en/trade/BTC_USDT",
+        "title": "Dữ liệu nến ngày UTC BTC/USDT và ETH/USDT tuần 21–27/12/2026",
+        "publisher": "Binance",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "url": "https://www.fxleaders.com/news/2026/12/25/bitcoin-price-tests-50000-after-9bn-christmas-options-expiry/",
+        "title": "Tất toán hơn 9 tỷ USD quyền chọn Bitcoin dịp Giáng sinh",
+        "publisher": "FXLeaders",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "url": "https://www.forbes.com/sites/murtuza-merchant/2026/12/25/bitcoin-etfs-just-had-their-first-losing-year-now-what/",
+        "title": "ETF Bitcoin Mỹ hướng tới năm rút ròng đầu tiên khoảng 7,5 tỷ USD",
+        "publisher": "Forbes",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "url": "https://mof.gov.vn/tin-tuc-tai-chinh/tin-tuc-su-kien-8/bo-truong-ngo-van-tuan-lam-viec-voi-lanh-dao-tap-doan-sbi-holdings-va-fpt",
+        "title": "Bộ Tài chính làm việc với lãnh đạo SBI Holdings và FPT",
+        "publisher": "Bộ Tài chính",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "url": "https://pluang.com/en/news-feed/sinyal-dasar-bitcoin-metrik-onchain-dan-rencana-beli",
+        "title": "Độ khó đào Bitcoin giảm 5,94% ngày 27/12",
+        "publisher": "Pluang",
+        "accessed_at": "2026-12-28"
+      }
+    ],
+    "en": [
+      {
+        "url": "https://www.binance.com/en/trade/BTC_USDT",
+        "title": "BTC/USDT and ETH/USDT daily UTC candles for 21–27 December 2026",
+        "publisher": "Binance",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "url": "https://www.fxleaders.com/news/2026/12/25/bitcoin-price-tests-50000-after-9bn-christmas-options-expiry/",
+        "title": "Over $9B in Christmas Bitcoin options expire on Deribit",
+        "publisher": "FXLeaders",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "url": "https://www.forbes.com/sites/murtuza-merchant/2026/12/25/bitcoin-etfs-just-had-their-first-losing-year-now-what/",
+        "title": "U.S. spot Bitcoin ETFs face first net outflow year (~$7.5B)",
+        "publisher": "Forbes",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "url": "https://mof.gov.vn/tin-tuc-tai-chinh/tin-tuc-su-kien-8/bo-truong-ngo-van-tuan-lam-viec-voi-lanh-dao-tap-doan-sbi-holdings-va-fpt",
+        "title": "Vietnam Ministry of Finance meets SBI Holdings and FPT leaders",
+        "publisher": "Vietnam Ministry of Finance",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "url": "https://pluang.com/en/news-feed/sinyal-dasar-bitcoin-metrik-onchain-dan-rencana-beli",
+        "title": "Bitcoin mining difficulty falls 5.94% on December 27",
+        "publisher": "Pluang",
+        "accessed_at": "2026-12-28"
+      }
+    ],
+    "zh": [
+      {
+        "url": "https://www.binance.com/en/trade/BTC_USDT",
+        "title": "2026年12月21日至27日BTC/USDT与ETH/USDT日线数据",
+        "publisher": "Binance",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "url": "https://www.fxleaders.com/news/2026/12/25/bitcoin-price-tests-50000-after-9bn-christmas-options-expiry/",
+        "title": "Deribit逾90亿美元圣诞比特币期权到期交割",
+        "publisher": "FXLeaders",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "url": "https://www.forbes.com/sites/murtuza-merchant/2026/12/25/bitcoin-etfs-just-had-their-first-losing-year-now-what/",
+        "title": "美国比特币现货ETF迎来首个年度净流出（约75亿美元）",
+        "publisher": "Forbes",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "url": "https://mof.gov.vn/tin-tuc-tai-chinh/tin-tuc-su-kien-8/bo-truong-ngo-van-tuan-lam-viec-voi-lanh-dao-tap-doan-sbi-holdings-va-fpt",
+        "title": "越南财政部会见SBI Holdings与FPT高层",
+        "publisher": "越南财政部",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "url": "https://pluang.com/en/news-feed/sinyal-dasar-bitcoin-metrik-onchain-dan-rencana-beli",
+        "title": "12月27日比特币挖矿难度下调5.94%",
+        "publisher": "Pluang",
+        "accessed_at": "2026-12-28"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Trong tuần 52/2026 (21–27/12), Bitcoin chốt tuần ở 49.282,20 USD đã tăng khoảng bao nhiêu phần trăm so với mức chốt ngày 21/12 (45.047,52 USD)?",
+      "options": [
+        "Tăng 2,50%",
+        "Tăng 6,15%",
+        "Tăng 9,40%",
+        "Tăng 14,60%"
+      ],
+      "correctIndex": 2,
+      "explanation": "Từ 45.047,52 USDT ngày 21/12 lên 49.282,20 USDT ngày 27/12, Bitcoin tăng 4.234,68 USDT (+9,40%).",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "In Week 52/2026 (21–27 December), closing at $49,282.20 represented roughly what percentage gain for Bitcoin from its December 21 close ($45,047.52)?",
+      "options": [
+        "Up 2.50%",
+        "Up 6.15%",
+        "Up 9.40%",
+        "Up 14.60%"
+      ],
+      "correctIndex": 2,
+      "explanation": "Rising from 45,047.52 USDT on December 21 to 49,282.20 USDT on December 27 equates to a +9.40% gain.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "2026年第52周（12月21日至27日），比特币收于49,282.20美元，较12月21日收盘（45,047.52美元）累计上涨约多少？",
+      "options": [
+        "上涨2.50%",
+        "上涨6.15%",
+        "上涨9.40%",
+        "上涨14.60%"
+      ],
+      "correctIndex": 2,
+      "explanation": "从12月21日的45,047.52 USDT升至12月27日的49,282.20 USDT，涨幅为9.40%。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

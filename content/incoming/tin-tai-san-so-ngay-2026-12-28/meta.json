@@ -1,0 +1,314 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-tai-san-so-ngay-2026-12-28",
+  "pillar_slug": "tin-tai-san-so",
+  "published_at": "2026-12-28T09:24:00+07:00",
+  "reading_minutes": 4,
+  "title": {
+    "vi": "Tài sản số 28/12 – Độ khó đào Bitcoin giảm 5,94%, IBIT chiếm 87,8% giao dịch ngoài giờ",
+    "en": "Digital assets Dec 28 – Bitcoin mining difficulty drops 5.94%, IBIT leads extended hours",
+    "zh": "12月28日数字资产早报：比特币挖矿难度下调5.94%，IBIT主导盘后成交"
+  },
+  "excerpt": {
+    "vi": "Bitcoin chốt ngày 27/12 ở 49.282,20 USD (-0,13%) khi độ khó khai thác giảm 5,94%, đưa tổng mức giảm năm 2026 lên 14,6%. BlackRock IBIT chiếm 87,8% thanh khoản ngoài giờ ETF.",
+    "en": "Bitcoin closed December 27 at $49,282.20 (-0.13%) as mining difficulty fell 5.94%, bringing 2026’s drop near 14.6%. BlackRock’s IBIT captured 87.8% of extended-hours ETF volume.",
+    "zh": "比特币12月27日收于49,282.20美元（-0.13%），挖矿难度下调5.94%，全年累计降幅约14.6%。贝莱德IBIT占据12月美ETF盘后成交量的87.8%。"
+  },
+  "tldr": {
+    "vi": "Bitcoin đi ngang quanh 49.282 USD trước khi sàn Mỹ mở cửa đầu tuần, trong khi độ khó khai thác giảm 5,94% ngày 27/12 và quỹ ETF giao ngay Mỹ hướng tới năm rút ròng đầu tiên kể từ 2024.",
+    "en": "Bitcoin hovered near $49,282 ahead of Monday’s U.S. open as mining difficulty fell 5.94% on December 27 and U.S. spot ETFs headed for their first annual net outflow since 2024.",
+    "zh": "周一美市复市前比特币持稳于49,282美元附近，12月27日全网挖矿难度下调5.94%，美国现货ETF面临2024年上市以来首个年度净流出。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Tài sản số 28/12 – Độ khó Bitcoin giảm 5,94%, IBIT thống trị",
+      "en": "Digital assets Dec 28 – BTC difficulty -5.94%, IBIT 87.8% share",
+      "zh": "12月28日数字资产早报：比特币难度降5.94%与IBIT主导"
+    },
+    "description": {
+      "vi": "Bitcoin chốt 49.282,20 USD, độ khó đào giảm 5,94% (cả năm -14,6%). IBIT chiếm 87,8% khối lượng ngoài giờ ETF; Robinhood đặt mục tiêu chống lượng tử cuối 2027.",
+      "en": "Bitcoin closed at $49,282.20 as difficulty fell 5.94% (-14.6% YTD). IBIT holds 87.8% of extended-hours ETF turnover while Robinhood sets a 2027 quantum-defense goal.",
+      "zh": "比特币收于49,282.20美元，挖矿难度降5.94%（年内-14.6%）。IBIT占盘后ETF成交87.8%，Robinhood设定2027年底抗量子防御目标。"
+    }
+  },
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-28",
+    "period_range": {
+      "from": "2026-12-28",
+      "to": "2026-12-28"
+    },
+    "focus_tags": [
+      "thi-truong-btc-eth",
+      "etf-dong-tien-to-chuc",
+      "onchain-defi-layer1"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "Bitcoin chốt 27/12",
+          "en": "Bitcoin Dec 27 close",
+          "zh": "比特币12月27日收盘"
+        },
+        "value": "$49,282.20",
+        "change": {
+          "vi": "-0,13% trong ngày",
+          "en": "-0.13% daily",
+          "zh": "当日 -0.13%"
+        },
+        "trend": "down"
+      },
+      {
+        "label": {
+          "vi": "Điều chỉnh độ khó 27/12",
+          "en": "Dec 27 difficulty shift",
+          "zh": "12月27日挖矿难度调整"
+        },
+        "value": "-5.94%",
+        "change": {
+          "vi": "Lũy kế năm 2026: -14,6%",
+          "en": "2026 YTD: -14.6%",
+          "zh": "2026年累计 -14.6%"
+        },
+        "trend": "down"
+      },
+      {
+        "label": {
+          "vi": "Thị phần ngoài giờ IBIT",
+          "en": "IBIT extended-hours share",
+          "zh": "IBIT盘后成交占比"
+        },
+        "value": "87.8%",
+        "trend": "up"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "thi-phan-ngoai-gio-ibit-thang-12",
+      "type": "bar",
+      "title": {
+        "vi": "Thị phần khối lượng giao dịch ngoài giờ của ETF Bitcoin giao ngay Mỹ tháng 12/2026",
+        "en": "U.S. spot Bitcoin ETF extended-hours trading volume share in December 2026",
+        "zh": "2026年12月美国比特币现货ETF延长时段成交量份额"
+      },
+      "subtitle": {
+        "vi": "Tỷ trọng phần trăm khối lượng phiên qua đêm: BlackRock IBIT áp đảo phần còn lại",
+        "en": "Percentage share of overnight session volume: BlackRock IBIT vs all other U.S. spot BTC ETFs",
+        "zh": "盘后夜盘成交占比：贝莱德IBIT与其他美国现货比特币ETF对比"
+      },
+      "unit": {
+        "vi": "%",
+        "en": "%",
+        "zh": "百分比"
+      },
+      "x_labels": {
+        "vi": [
+          "BlackRock IBIT",
+          "Các quỹ ETF Bitcoin Mỹ khác"
+        ],
+        "en": [
+          "BlackRock IBIT",
+          "All other U.S. spot BTC ETFs"
+        ],
+        "zh": [
+          "贝莱德 IBIT",
+          "其他美国现货比特币ETF"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Thị phần khối lượng ngoài giờ",
+            "en": "Extended-hours volume share",
+            "zh": "延长时段成交占比"
+          },
+          "values": [
+            87.8,
+            12.2
+          ]
+        }
+      ],
+      "source": {
+        "vi": "BitKE, tổng hợp dữ liệu giao dịch ETF Bitcoin tháng 12/2026",
+        "en": "BitKE, December 2026 U.S. spot Bitcoin ETF trading data",
+        "zh": "BitKE，2026年12月美国比特币现货ETF交易数据"
+      },
+      "as_of": "2026-12-27"
+    }
+  ],
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Mức giảm độ khó khai thác Bitcoin năm 2026 có ý nghĩa lịch sử gì?",
+        "a": "Sau đợt giảm 5,94% ngày 27/12, tổng mức giảm độ khó cả năm 2026 lên khoảng 14,6%, đưa năm 2026 trở thành năm dương lịch đầu tiên trong lịch sử Bitcoin kết thúc với độ khó thấp hơn đầu năm."
+      }
+    ],
+    "en": [
+      {
+        "q": "Why is Bitcoin’s 2026 mining difficulty decline historically notable?",
+        "a": "Following the 5.94% drop on December 27, 2026’s cumulative decline reached roughly 14.6%, putting Bitcoin on track for its first calendar year ever to end with lower mining difficulty than it began."
+      }
+    ],
+    "zh": [
+      {
+        "q": "2026年比特币挖矿难度下滑为何具有历史意义？",
+        "a": "12月27日下调5.94%后，2026年累计降幅达约14.6%，有望成为比特币历史上首个年末挖矿难度低于年初的完整自然年。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "url": "https://www.binance.com/en/trade/BTC_USDT",
+        "title": "Dữ liệu nến ngày UTC cặp BTC/USDT và ETH/USDT",
+        "publisher": "Binance",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "url": "https://www.forbes.com/sites/murtuza-merchant/2026/12/25/bitcoin-etfs-just-had-their-first-losing-year-now-what/",
+        "title": "Quỹ ETF Bitcoin Mỹ đối mặt năm rút ròng đầu tiên khoảng 7,5 tỷ USD",
+        "publisher": "Forbes",
+        "published_at": "2026-12-25",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "url": "https://bitcoinke.io/2026/12/ibit-dominates-bitcoin-etf-trading-in-december-2026/",
+        "title": "IBIT chiếm 87,8% khối lượng giao dịch ngoài giờ ETF Bitcoin tháng 12",
+        "publisher": "BitKE",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "url": "https://pluang.com/en/news-feed/sinyal-dasar-bitcoin-metrik-onchain-dan-rencana-beli",
+        "title": "Độ khó khai thác Bitcoin giảm 5,94% ngày 27/12",
+        "publisher": "Pluang",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "url": "https://news.bitcoin.com/featured/bitcoins-rally-fades-as-us-inflation-hits-3-4-robinhood-sets-2027-quantum-defense-target-and-more-weekly-recap/",
+        "title": "Robinhood đặt mục tiêu bảo mật chống lượng tử vào cuối năm 2027",
+        "publisher": "Bitcoin.com News",
+        "accessed_at": "2026-12-28"
+      }
+    ],
+    "en": [
+      {
+        "url": "https://www.binance.com/en/trade/BTC_USDT",
+        "title": "Daily UTC candle data for BTC/USDT and ETH/USDT",
+        "publisher": "Binance",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "url": "https://www.forbes.com/sites/murtuza-merchant/2026/12/25/bitcoin-etfs-just-had-their-first-losing-year-now-what/",
+        "title": "Bitcoin ETFs face their first net outflow year (~$7.5B)",
+        "publisher": "Forbes",
+        "published_at": "2026-12-25",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "url": "https://bitcoinke.io/2026/12/ibit-dominates-bitcoin-etf-trading-in-december-2026/",
+        "title": "IBIT commands 87.8% of December extended-hours Bitcoin ETF volume",
+        "publisher": "BitKE",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "url": "https://pluang.com/en/news-feed/sinyal-dasar-bitcoin-metrik-onchain-dan-rencana-beli",
+        "title": "Bitcoin mining difficulty drops 5.94% on December 27",
+        "publisher": "Pluang",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "url": "https://news.bitcoin.com/featured/bitcoins-rally-fades-as-us-inflation-hits-3-4-robinhood-sets-2027-quantum-defense-target-and-more-weekly-recap/",
+        "title": "Robinhood sets end-of-2027 quantum-resistant defense target",
+        "publisher": "Bitcoin.com News",
+        "accessed_at": "2026-12-28"
+      }
+    ],
+    "zh": [
+      {
+        "url": "https://www.binance.com/en/trade/BTC_USDT",
+        "title": "BTC/USDT与ETH/USDT世界时日线数据",
+        "publisher": "Binance",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "url": "https://www.forbes.com/sites/murtuza-merchant/2026/12/25/bitcoin-etfs-just-had-their-first-losing-year-now-what/",
+        "title": "美国比特币现货ETF迎来首个净流出年度（约75亿美元）",
+        "publisher": "Forbes",
+        "published_at": "2026-12-25",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "url": "https://bitcoinke.io/2026/12/ibit-dominates-bitcoin-etf-trading-in-december-2026/",
+        "title": "12月贝莱德IBIT占据美比特币ETF延长时段成交量87.8%",
+        "publisher": "BitKE",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "url": "https://pluang.com/en/news-feed/sinyal-dasar-bitcoin-metrik-onchain-dan-rencana-beli",
+        "title": "12月27日比特币挖矿难度下调5.94%",
+        "publisher": "Pluang",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "url": "https://news.bitcoin.com/featured/bitcoins-rally-fades-as-us-inflation-hits-3-4-robinhood-sets-2027-quantum-defense-target-and-more-weekly-recap/",
+        "title": "Robinhood设定2027年底平台加密资产抗量子防御目标",
+        "publisher": "Bitcoin.com News",
+        "accessed_at": "2026-12-28"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Trong tháng 12/2026, quỹ IBIT của BlackRock chiếm khoảng bao nhiêu phần trăm khối lượng giao dịch ngoài giờ của nhóm ETF Bitcoin giao ngay tại Mỹ?",
+      "options": [
+        "41,0%",
+        "62,5%",
+        "76,0%",
+        "87,8%"
+      ],
+      "correctIndex": 3,
+      "explanation": "Dữ liệu giao dịch tháng 12/2026 ghi nhận IBIT của BlackRock chiếm khoảng 87,8% tổng khối lượng phiên qua đêm của các quỹ ETF Bitcoin giao ngay tại Mỹ.",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    },
+    "en": {
+      "prompt": "In December 2026, roughly what share of U.S. spot Bitcoin ETF extended-hours trading volume did BlackRock’s IBIT capture?",
+      "options": [
+        "41.0%",
+        "62.5%",
+        "76.0%",
+        "87.8%"
+      ],
+      "correctIndex": 3,
+      "explanation": "December 2026 trading data shows BlackRock’s IBIT accounted for roughly 87.8% of overnight U.S. spot Bitcoin ETF volume.",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    },
+    "zh": {
+      "prompt": "2026年12月，贝莱德IBIT约占美国比特币现货ETF延长时段成交量的多少比例？",
+      "options": [
+        "41.0%",
+        "62.5%",
+        "76.0%",
+        "87.8%"
+      ],
+      "correctIndex": 3,
+      "explanation": "2026年12月交易数据显示，贝莱德IBIT占据美国比特币现货ETF夜盘成交量的约87.8%。",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    }
+  },
+  "featured_image": {
+    "file": "tin-tai-san-so-ngay-2026-12-28-bitcoin.jpg",
+    "alt": {
+      "vi": "Đồng xu Bitcoin màu vàng trước mạng lưới kết nối toàn cầu",
+      "en": "A gold Bitcoin coin in front of a global network",
+      "zh": "全球互联网络前的一枚金色比特币硬币"
+    },
+    "caption": {
+      "vi": "Minh họa thị trường tài sản số toàn cầu.",
+      "en": "Illustration of the global digital asset market.",
+      "zh": "全球数字资产市场示意图。"
+    }
+  }
+}

@@ -1,0 +1,335 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "kinh-te-viet-nam-ngay-2026-12-28",
+  "pillar_slug": "tin-kinh-te-viet-nam",
+  "published_at": "2026-12-28T09:20:00+07:00",
+  "reading_minutes": 4,
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-28",
+    "period_range": {
+      "from": "2026-12-28",
+      "to": "2026-12-28"
+    },
+    "focus_tags": [
+      "chung-khoan-bds",
+      "vi-mo-gdp",
+      "thuong-mai-fdi",
+      "lam-phat-gia-ca"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "Bảng Prime / Standard HOSE",
+          "en": "HOSE Prime / Standard",
+          "zh": "HOSE主板与标准板"
+        },
+        "value": "153 / 559",
+        "change": {
+          "vi": "Hợp nhất từ 28/12/2026",
+          "en": "Unified from 28 Dec 2026",
+          "zh": "12月28日正式合并"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "Dầu Brent sáng 28/12",
+          "en": "Brent crude, 28 Dec",
+          "zh": "12月28日布伦特原油"
+        },
+        "value": "87.5 USD/bbl",
+        "change": {
+          "vi": "Hạ nhiệt từ mốc 90,8 USD",
+          "en": "Down from $90.80 close",
+          "zh": "较90.8美元回落"
+        },
+        "trend": "down"
+      },
+      {
+        "label": {
+          "vi": "USD bán Vietcombank",
+          "en": "Vietcombank USD sell",
+          "zh": "越南外贸银行美元卖价"
+        },
+        "value": "26,090 VND",
+        "change": {
+          "vi": "-10 đồng so với cuối tuần",
+          "en": "-10 VND vs weekend",
+          "zh": "较周末降10盾"
+        },
+        "trend": "down"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "co-cau-bang-niem-yet-hose-28-12",
+      "type": "bar",
+      "title": {
+        "vi": "Cơ cấu phân bảng cổ phiếu trên HOSE sau hợp nhất ngày 28/12/2026",
+        "en": "HOSE two-tier equity board structure effective 28 December 2026",
+        "zh": "2026年12月28日合并后胡志明市交易所股票分板结构"
+      },
+      "subtitle": {
+        "vi": "Số lượng mã cổ phiếu niêm yết sau khi HOSE tiếp nhận gần 300 mã từ HNX",
+        "en": "Number of listed stocks after HOSE absorbed nearly 300 equities from HNX",
+        "zh": "HOSE承接河内交易所近300只股票后的上市数量分布"
+      },
+      "unit": {
+        "vi": "Số mã cổ phiếu",
+        "en": "Listed stocks",
+        "zh": "上市公司数"
+      },
+      "x_labels": {
+        "vi": [
+          "Prime Board (Bảng chính)",
+          "Standard Board (Bảng tiêu chuẩn)"
+        ],
+        "en": [
+          "Prime Board",
+          "Standard Board"
+        ],
+        "zh": [
+          "主板（Prime Board）",
+          "标准板（Standard Board）"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Số mã niêm yết",
+            "en": "Listed equities",
+            "zh": "挂牌股票数量"
+          },
+          "values": [
+            153,
+            559
+          ]
+        }
+      ],
+      "source": {
+        "vi": "Vietstock và 24HMoney, dữ liệu phân bảng HOSE ngày 28/12/2026",
+        "en": "Vietstock and 24HMoney, HOSE board structure on 28 December 2026",
+        "zh": "Vietstock与24HMoney，2026年12月28日HOSE分板数据"
+      },
+      "as_of": "2026-12-28"
+    }
+  ],
+  "title": {
+    "vi": "Kinh tế 28/12: HOSE chính thức hợp nhất cổ phiếu từ HNX, dầu Brent hạ về 87 USD",
+    "en": "Vietnam, 28 December: HOSE merges HNX listed stocks, Brent crude eases to $87",
+    "zh": "越南12月28日经济晨报：HOSE正式承接HNX上市股票，布伦特原油回落至87美元"
+  },
+  "excerpt": {
+    "vi": "Ngày 28/12, HOSE tiếp nhận gần 300 cổ phiếu từ HNX và vận hành hai bảng Prime (153 mã) và Standard (559 mã). Dầu Brent hạ về quanh 87,5 USD/thùng; tỷ giá USD Vietcombank giảm còn 26.090 đồng.",
+    "en": "On 28 December, HOSE absorbed nearly 300 equities from HNX under a new Prime (153 stocks) and Standard (559 stocks) board structure. Brent eased near $87.5/bbl while Vietcombank USD slipped to VND 26,090.",
+    "zh": "12月28日，HOSE正式接收HNX近300只股票并启用主板（153只）与标准板（559只）双层架构。布伦特原油回落至87.5美元附近，外贸银行美元卖价降至26,090越盾。"
+  },
+  "tldr": {
+    "vi": "Thị trường chứng khoán Việt Nam đánh dấu cột mốc lịch sử ngày 28/12 khi hợp nhất cổ phiếu niêm yết về HOSE với cấu trúc Prime và Standard Board. Cùng sáng đầu tuần, dầu thế giới hạ nhiệt, vàng SJC đi ngang 135,5 triệu đồng/lượng và USD giảm tiếp về 26.090 đồng.",
+    "en": "Vietnam’s stock market hit a historic milestone on 28 December by unifying listed equities on HOSE under Prime and Standard Boards. Global oil cooled, SJC gold held at VND 135.5m/tael, and USD fell to VND 26,090.",
+    "zh": "12月28日越南股市迎来历史性合并，上市股票统一归口HOSE主板与标准板。早间国际油价降温，SJC金条持平于1.355亿越盾/两，美元汇率降至26,090越盾。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Kinh tế 28/12: HOSE hợp nhất HNX, mở hai bảng Prime & Standard",
+      "en": "Vietnam, 28 Dec: HOSE unifies HNX stocks under Prime & Standard",
+      "zh": "越南12月28日经济晨报：HOSE合并HNX股票与双板新架构"
+    },
+    "description": {
+      "vi": "HOSE tiếp nhận gần 300 mã từ HNX với 153 mã Prime Board và 559 mã Standard Board. Dầu Brent hạ về 87,5 USD/thùng, USD Vietcombank còn 26.090 đồng.",
+      "en": "HOSE absorbs nearly 300 HNX equities into 153 Prime Board and 559 Standard Board listings. Brent crude eases near $87.5/bbl as Vietcombank USD dips to VND 26,090.",
+      "zh": "HOSE接收HNX近300只股票并划分为153只主板与559只标准板。布伦特原油跌至87.5美元附近，外贸银行美元卖价报26,090越盾。"
+    }
+  },
+  "featured_image": {
+    "file": "kinh-te-viet-nam-ngay-2026-12-28-cover.png",
+    "alt": {
+      "vi": "Minh họa khái niệm đô thị, cầu và cảng hàng hóa cho bản tin kinh tế Việt Nam.",
+      "en": "Conceptual illustration of a city, bridge and cargo port for a Vietnam economy briefing.",
+      "zh": "越南经济简报的城市、桥梁与货运港口概念插图。"
+    },
+    "caption": {
+      "vi": "Minh họa đồ họa: VNEconomics; không mô tả một dự án thực tế và không chứa số liệu.",
+      "en": "Graphic illustration by VNEconomics; not a depiction of an actual project and contains no data.",
+      "zh": "VNEconomics绘制的概念插图，不代表实际项目，也不包含统计数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Cấu trúc bảng giao dịch cổ phiếu trên HOSE thay đổi thế nào từ ngày 28/12/2026?",
+        "a": "Sau khi tiếp nhận gần 300 cổ phiếu niêm yết từ HNX, HOSE vận hành hai bảng phân loại mới gồm Prime Board (Bảng chính, 153 mã) và Standard Board (Bảng tiêu chuẩn, 559 mã)."
+      }
+    ],
+    "en": [
+      {
+        "q": "How does HOSE’s equity board structure change starting 28 December 2026?",
+        "a": "After absorbing nearly 300 listed stocks from HNX, HOSE operates two listing tiers: the Prime Board with 153 stocks and the Standard Board with 559 stocks."
+      }
+    ],
+    "zh": [
+      {
+        "q": "自2026年12月28日起，HOSE股票交易分板结构有何变化？",
+        "a": "在接收河内交易所近300只上市股票后，HOSE正式实行两层分板制度，包括153只股票的主板（Prime Board）与559只股票的标准板（Standard Board）。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "url": "https://vietstock.vn/2026/12/2812-doc-gi-truoc-gio-giao-dich-chung-khoan-830-1528152.htm",
+        "publisher": "Vietstock",
+        "title": "HOSE tiếp nhận cổ phiếu từ HNX và triển khai hai bảng giao dịch ngày 28/12",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "url": "https://24hmoney.vn/news/bao-cao-nhanh-tom-tat-cac-su-kien-dang-chu-y-ngay-28-12-2026-lien-quan-thi-truong-chung-khoan-c30a2875324.html",
+        "publisher": "24HMoney",
+        "title": "Tóm tắt cấu trúc Prime Board và Standard Board ngày 28/12/2026",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "url": "https://baochinhphu.vn/hop-tac-kinh-te-thuong-mai-viet-nam-trung-quoc-con-nhieu-du-dia-va-dong-luc-moi-102261227002224974.htm",
+        "publisher": "Cổng Thông tin điện tử Chính phủ",
+        "title": "Hợp tác kinh tế thương mại và Hội nghị cấp cao Mekong - Lan Thương lần thứ 5",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "url": "https://thanhnien.vn/gia-xang-dau-hom-nay-28122026-giam-nhe-sang-dau-tuan-185261228082839018.htm",
+        "publisher": "Báo Thanh Niên",
+        "title": "Giá dầu thế giới Brent và WTI sáng 28/12/2026",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "url": "https://doanhnhan.congly.vn/gia-vang-nhan-phan-hoa-manh-chenh-gan-5-trieu-dong-luong-giua-cac-thuong-hieu.html",
+        "publisher": "Báo Công Lý",
+        "title": "Giá vàng miếng SJC và vàng nhẫn sáng 28/12/2026",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "publisher": "Vietcombank",
+        "title": "Tỷ giá USD sáng 28/12/2026",
+        "accessed_at": "2026-12-28"
+      }
+    ],
+    "en": [
+      {
+        "url": "https://vietstock.vn/2026/12/2812-doc-gi-truoc-gio-giao-dich-chung-khoan-830-1528152.htm",
+        "publisher": "Vietstock",
+        "title": "HOSE absorbs HNX equities and launches two-tier board structure on 28 December",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "url": "https://24hmoney.vn/news/bao-cao-nhanh-tom-tat-cac-su-kien-dang-chu-y-ngay-28-12-2026-lien-quan-thi-truong-chung-khoan-c30a2875324.html",
+        "publisher": "24HMoney",
+        "title": "Summary of Prime Board and Standard Board launch on 28 December 2026",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "url": "https://baochinhphu.vn/hop-tac-kinh-te-thuong-mai-viet-nam-trung-quoc-con-nhieu-du-dia-va-dong-luc-moi-102261227002224974.htm",
+        "publisher": "Vietnam Government Portal",
+        "title": "Vietnam-China trade ties and 5th Mekong-Lancang Cooperation Summit",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "url": "https://thanhnien.vn/gia-xang-dau-hom-nay-28122026-giam-nhe-sang-dau-tuan-185261228082839018.htm",
+        "publisher": "Thanh Nien Newspaper",
+        "title": "Global Brent and WTI crude oil prices on 28 December 2026",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "url": "https://doanhnhan.congly.vn/gia-vang-nhan-phan-hoa-manh-chenh-gan-5-trieu-dong-luong-giua-cac-thuong-hieu.html",
+        "publisher": "Cong Ly Newspaper",
+        "title": "SJC gold bar and 9999 ring prices on 28 December 2026",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "publisher": "Vietcombank",
+        "title": "USD exchange rate on 28 December 2026",
+        "accessed_at": "2026-12-28"
+      }
+    ],
+    "zh": [
+      {
+        "url": "https://vietstock.vn/2026/12/2812-doc-gi-truoc-gio-giao-dich-chung-khoan-830-1528152.htm",
+        "publisher": "Vietstock",
+        "title": "12月28日HOSE承接HNX上市股票并启用双板交易",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "url": "https://24hmoney.vn/news/bao-cao-nhanh-tom-tat-cac-su-kien-dang-chu-y-ngay-28-12-2026-lien-quan-thi-truong-chung-khoan-c30a2875324.html",
+        "publisher": "24HMoney",
+        "title": "2026年12月28日主板与标准板启动简报",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "url": "https://baochinhphu.vn/hop-tac-kinh-te-thuong-mai-viet-nam-trung-quoc-con-nhieu-du-dia-va-dong-luc-moi-102261227002224974.htm",
+        "publisher": "越南政府电子信息门户",
+        "title": "越中经贸合作与第五届澜湄合作领导人会议",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "url": "https://thanhnien.vn/gia-xang-dau-hom-nay-28122026-giam-nhe-sang-dau-tuan-185261228082839018.htm",
+        "publisher": "青年报",
+        "title": "2026年12月28日早间国际原油行情",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "url": "https://doanhnhan.congly.vn/gia-vang-nhan-phan-hoa-manh-chenh-gan-5-trieu-dong-luong-giua-cac-thuong-hieu.html",
+        "publisher": "公理报",
+        "title": "2026年12月28日SJC金条与金戒指价格",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "publisher": "越南外贸银行",
+        "title": "2026年12月28日早间美元牌价",
+        "accessed_at": "2026-12-28"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Từ ngày 28/12/2026, sau khi hợp nhất cổ phiếu niêm yết từ HNX, HOSE phân chia danh mục thành hai bảng nào?",
+      "options": [
+        "VN30 và VNMID",
+        "Prime Board (153 mã) và Standard Board (559 mã)",
+        "Large Cap và Small Cap",
+        "Main Market và UPCoM"
+      ],
+      "correctIndex": 1,
+      "explanation": "Từ 28/12/2026, HOSE triển khai hai bảng mới gồm Prime Board (153 mã) và Standard Board (559 mã) sau khi tiếp nhận gần 300 mã từ HNX.",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    },
+    "en": {
+      "prompt": "Starting 28 December 2026, after absorbing HNX listed equities, into which two boards does HOSE classify listed stocks?",
+      "options": [
+        "VN30 and VNMID",
+        "Prime Board (153 stocks) and Standard Board (559 stocks)",
+        "Large Cap and Small Cap",
+        "Main Market and UPCoM"
+      ],
+      "correctIndex": 1,
+      "explanation": "Effective 28 December 2026, HOSE operates the Prime Board (153 stocks) and Standard Board (559 stocks) following the HNX transfer.",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    },
+    "zh": {
+      "prompt": "自2026年12月28日接收HNX上市股票后，HOSE将挂牌股票划分为哪两个板块？",
+      "options": [
+        "VN30与VNMID",
+        "主板Prime Board（153只）与标准板Standard Board（559只）",
+        "大盘股与小盘股",
+        "主市场与UPCoM"
+      ],
+      "correctIndex": 1,
+      "explanation": "自2026年12月28日起，HOSE正式启用153只股票的主板与559只股票的标准板架构。",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    }
+  }
+}

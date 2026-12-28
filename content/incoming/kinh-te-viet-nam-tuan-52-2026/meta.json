@@ -1,0 +1,405 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "kinh-te-viet-nam-tuan-52-2026",
+  "pillar_slug": "tin-kinh-te-viet-nam",
+  "published_at": "2026-12-28T09:30:00+07:00",
+  "reading_minutes": 7,
+  "news_meta": {
+    "cadence": "weekly",
+    "period_key": "2026-W52",
+    "period_range": {
+      "from": "2026-12-21",
+      "to": "2026-12-27"
+    },
+    "focus_tags": [
+      "chung-khoan-bds",
+      "lam-phat-gia-ca",
+      "tien-te-ngan-hang",
+      "vi-mo-gdp"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "VN-Index cuối tuần 52",
+          "en": "VN-Index W52 close",
+          "zh": "第52周VN指数收盘"
+        },
+        "value": "1,573.14",
+        "change": {
+          "vi": "Giảm 4,27% cả tuần",
+          "en": "Down 4.27% WoW",
+          "zh": "周跌4.27%"
+        },
+        "trend": "down"
+      },
+      {
+        "label": {
+          "vi": "Tăng trưởng tín dụng 2026",
+          "en": "2026 credit growth",
+          "zh": "2026年信贷增速"
+        },
+        "value": "15.5%",
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "Nhà ở xã hội hoàn thành",
+          "en": "Social housing completed",
+          "zh": "保障房完工数量"
+        },
+        "value": "107,255",
+        "change": {
+          "vi": "Vượt 10% chỉ tiêu năm",
+          "en": "110% of annual target",
+          "zh": "超额完成目标10%"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "Xăng E10 RON95-III",
+          "en": "E10 RON95-III cap",
+          "zh": "E10 RON95-III限价"
+        },
+        "value": "18,631 VND/L",
+        "change": {
+          "vi": "+587 đồng ngày 24/12",
+          "en": "+587 VND on 24 Dec",
+          "zh": "12月24日涨587盾"
+        },
+        "trend": "up"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "vnindex-tuan-52-2026",
+      "type": "line",
+      "title": {
+        "vi": "VN-Index tuần 52 (21–25/12) và phiên chốt tuần 51",
+        "en": "VN-Index in Week 52 (21–25 Dec) and prior Friday close",
+        "zh": "第52周（12月21日至25日）VN指数及前一周五收盘"
+      },
+      "unit": {
+        "vi": "Điểm",
+        "en": "Points",
+        "zh": "指数点位"
+      },
+      "x_labels": {
+        "vi": [
+          "18/12",
+          "21/12",
+          "22/12",
+          "23/12",
+          "24/12",
+          "25/12"
+        ],
+        "en": [
+          "18 Dec",
+          "21 Dec",
+          "22 Dec",
+          "23 Dec",
+          "24 Dec",
+          "25 Dec"
+        ],
+        "zh": [
+          "12月18日",
+          "12月21日",
+          "12月22日",
+          "12月23日",
+          "12月24日",
+          "12月25日"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Đóng cửa VN-Index",
+            "en": "VN-Index close",
+            "zh": "VN指数收盘"
+          },
+          "values": [
+            1643.33,
+            1618.66,
+            1619.59,
+            1605.59,
+            1571.11,
+            1573.14
+          ]
+        }
+      ],
+      "source": {
+        "vi": "HOSE, VNSignal và CafeF, tổng hợp tuần 52/2026",
+        "en": "HOSE, VNSignal, and CafeF, Week 52 2026 summary",
+        "zh": "胡志明市交易所、VNSignal与CafeF，2026年第52周汇总"
+      },
+      "as_of": "2026-12-25"
+    },
+    {
+      "id": "gia-xang-dau-tuan-52-2026",
+      "type": "grouped_bar",
+      "title": {
+        "vi": "Giá trần nhiên liệu trước và sau kỳ điều hành ngày 24/12/2026",
+        "en": "Vietnam retail fuel ceilings before and after the 24 December 2026 review",
+        "zh": "2026年12月24日调价前后越南成品油零售限价对比"
+      },
+      "subtitle": {
+        "vi": "Đơn vị đồng/lít; so sánh kỳ 17/12 với kỳ 24/12 của liên Bộ Công Thương – Tài chính",
+        "en": "In VND per liter; comparing 17 December caps with 24 December caps",
+        "zh": "单位越南盾/升；对比12月17日与12月24日两轮限价"
+      },
+      "unit": {
+        "vi": "Đồng/lít",
+        "en": "VND/liter",
+        "zh": "越盾/升"
+      },
+      "x_labels": {
+        "vi": [
+          "E5 RON92",
+          "E10 RON95-III",
+          "Diesel 0.05S"
+        ],
+        "en": [
+          "E5 RON92",
+          "E10 RON95-III",
+          "Diesel 0.05S"
+        ],
+        "zh": [
+          "E5 RON92汽油",
+          "E10 RON95-III汽油",
+          "0.05S柴油"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Kỳ 17/12",
+            "en": "17 Dec cap",
+            "zh": "12月17日限价"
+          },
+          "values": [
+            17342,
+            18044,
+            22188
+          ]
+        },
+        {
+          "name": {
+            "vi": "Kỳ 24/12",
+            "en": "24 Dec cap",
+            "zh": "12月24日限价"
+          },
+          "values": [
+            17903,
+            18631,
+            22357
+          ]
+        }
+      ],
+      "source": {
+        "vi": "Cổng Thông tin điện tử Chính phủ, kỳ điều hành 17/12 và 24/12/2026",
+        "en": "Vietnam Government Portal, 17 Dec and 24 Dec 2026 fuel reviews",
+        "zh": "越南政府电子信息门户，2026年12月17日及24日调价公告"
+      },
+      "as_of": "2026-12-24"
+    }
+  ],
+  "title": {
+    "vi": "Kinh tế Việt Nam tuần 52/2026: Tín dụng tăng 15,5%, nhà ở xã hội vượt kế hoạch, VN-Index giảm 4,27%",
+    "en": "Vietnam Economy Week 52/2026: Credit Grows 15.5%, Social Housing Beats Target, VN-Index Drops 4.27%",
+    "zh": "越南经济2026年第52周报：信贷增长15.5%，保障房超额完成，VN指数周跌4.27%"
+  },
+  "excerpt": {
+    "vi": "Tuần 21–27/12/2026 ghi nhận tổng kết tín dụng ngân hàng đạt 15,5%, nhà ở xã hội hoàn thành 107.255 căn, giá xăng dầu tăng trở lại ngày 24/12 và VN-Index lùi 4,27% về 1.573,14 điểm.",
+    "en": "Week 52 (21–27 Dec 2026) saw 15.5% bank credit growth, 107,255 completed social housing units, a 24 December retail fuel hike, and a 4.27% weekly drop in the VN-Index to 1,573.14.",
+    "zh": "2026年第52周（12月21日至27日），越南银行业公布全年信贷增长15.5%，保障房完工107,255套，12月24日成品油上调，VN指数全周下跌4.27%至1,573.14点。"
+  },
+  "tldr": {
+    "vi": "Trong tuần 52/2026, khu vực thực nổi bật với tăng trưởng xây dựng trên 11,8%, tín dụng cả năm 15,5% và ưu đãi thuế 0% linh kiện xe máy điện xuất khẩu. Trái chiều, VN-Index giảm 4,27% mất mốc 1.600 điểm còn giá xăng tăng 561–587 đồng/lít.",
+    "en": "In Week 52/2026, real-economy metrics shone with over 11.8% construction growth, 15.5% annual credit expansion, and 0% import-duty incentives for exported e-motorcycle parts, while the VN-Index fell 4.27% and fuel caps rose.",
+    "zh": "2026年第52周，越南实体经济亮点频现，建筑业增速超11.8%、全年信贷增15.5%、出口电动摩托车零件享0%关税优惠；市场端VN指数跌破1,600点周挫4.27%，成品油同步上调。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Kinh tế Việt Nam tuần 52/2026: Tín dụng 15,5%, VN-Index -4,27%",
+      "en": "Vietnam Economy Week 52/2026: 15.5% Credit, VN-Index -4.27%",
+      "zh": "越南经济2026年第52周报：信贷增15.5%，VN指数跌4.27%"
+    },
+    "description": {
+      "vi": "Tổng kết tuần 21–27/12/2026: tín dụng tăng 15,5%, hoàn thành 107.255 căn nhà ở xã hội, xăng dầu tăng giá 24/12, USD hạ nhiệt và VN-Index lùi về 1.573,14 điểm.",
+      "en": "Week 52/2026 recap (21–27 Dec): 15.5% credit growth, 107,255 social housing units, 24 Dec fuel price hike, softer USD quotes, and VN-Index down 4.27% to 1,573.14.",
+      "zh": "2026年第52周（12月21–27日）综述：信贷增长15.5%、保障房完工107,255套、油价上调、美元回落与VN指数收于1,573.14点。"
+    }
+  },
+  "featured_image": {
+    "file": "kinh-te-viet-nam-tuan-52-2026-cover.png",
+    "alt": {
+      "vi": "Minh họa khái niệm đô thị, cầu và cảng hàng hóa cho bản tin tuần kinh tế Việt Nam.",
+      "en": "Conceptual illustration of a city, bridge and cargo port for the Vietnam economy weekly briefing.",
+      "zh": "越南经济周报的城市、桥梁与货运港口概念插图。"
+    },
+    "caption": {
+      "vi": "Minh họa đồ họa: VNEconomics; tổng hợp kinh tế Việt Nam tuần 52/2026.",
+      "en": "Graphic illustration by VNEconomics; Vietnam economy Week 52/2026 summary.",
+      "zh": "VNEconomics绘制的概念插图；越南经济2026年第52周综述。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "VN-Index biến động bao nhiêu trong tuần 52/2026?",
+        "a": "So với mức đóng cửa 1.643,33 điểm ngày 18/12, VN-Index chốt tuần 52 ở 1.573,14 điểm vào ngày 25/12, giảm 70,19 điểm tương đương 4,27%."
+      }
+    ],
+    "en": [
+      {
+        "q": "How much did the VN-Index move during Week 52 of 2026?",
+        "a": "From its 18 December close of 1,643.33, the VN-Index ended Week 52 at 1,573.14 on 25 December, falling 70.19 points or 4.27%."
+      }
+    ],
+    "zh": [
+      {
+        "q": "2026年第52周VN指数整体涨跌幅是多少？",
+        "a": "较12月18日1,643.33点的收盘位，VN指数于12月25日收于1,573.14点，全周下跌70.19点，跌幅4.27%。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "url": "https://baochinhphu.vn/thach-thuc-cua-nganh-ngan-hang-can-vuot-qua-de-thuc-hien-muc-tieu-kep-102261224215308725.htm",
+        "publisher": "Cổng Thông tin điện tử Chính phủ",
+        "title": "Tổng kết ngành ngân hàng năm 2026 với tăng trưởng tín dụng 15,5%",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "url": "https://baochinhphu.vn/dieu-chinh-gia-xang-dau-tu-15h-ngay-24-12-102261224144919781.htm",
+        "publisher": "Cổng Thông tin điện tử Chính phủ",
+        "title": "Điều chỉnh giá xăng dầu từ 15h ngày 24/12/2026",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "url": "https://bnews.vn/ca-nuoc-hoan-thanh-hon-107-000-can-nha-o-xa-hoi-va-nha-o-cho-thue-vuot-chi-tieu-chinh-phu-giao/468671.html",
+        "publisher": "BNEWS (TTXVN)",
+        "title": "Cả nước hoàn thành 107.255 căn nhà ở xã hội năm 2026",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "url": "https://baochinhphu.vn/uu-dai-thue-nhap-khau-linh-kien-de-san-xuat-xe-may-dien-chay-pin-xuat-khau-102261223165743835.htm",
+        "publisher": "Cổng Thông tin điện tử Chính phủ",
+        "title": "Nghị định 448/2026 ưu đãi thuế linh kiện xe máy điện xuất khẩu",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "url": "https://cafef.vn/du-lieu/HOSE-3050186/hose-diem-tin-giao-dich-ngay-25122026.chn?utm_source=du-lieu",
+        "publisher": "CafeF",
+        "title": "Dữ liệu giao dịch HOSE chốt tuần 25/12/2026",
+        "accessed_at": "2026-12-28"
+      }
+    ],
+    "en": [
+      {
+        "url": "https://baochinhphu.vn/thach-thuc-cua-nganh-ngan-hang-can-vuot-qua-de-thuc-hien-muc-tieu-kep-102261224215308725.htm",
+        "publisher": "Vietnam Government Portal",
+        "title": "Banking sector 2026 review with 15.5% credit growth",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "url": "https://baochinhphu.vn/dieu-chinh-gia-xang-dau-tu-15h-ngay-24-12-102261224144919781.htm",
+        "publisher": "Vietnam Government Portal",
+        "title": "Retail fuel price adjustment from 3 p.m. on 24 December 2026",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "url": "https://bnews.vn/ca-nuoc-hoan-thanh-hon-107-000-can-nha-o-xa-hoi-va-nha-o-cho-thue-vuot-chi-tieu-chinh-phu-giao/468671.html",
+        "publisher": "BNEWS (Vietnam News Agency)",
+        "title": "Vietnam completes 107,255 social housing units in 2026",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "url": "https://baochinhphu.vn/uu-dai-thue-nhap-khau-linh-kien-de-san-xuat-xe-may-dien-chay-pin-xuat-khau-102261223165743835.htm",
+        "publisher": "Vietnam Government Portal",
+        "title": "Decree 448/2026 on 0% tariff incentives for exported e-motorcycle parts",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "url": "https://cafef.vn/du-lieu/HOSE-3050186/hose-diem-tin-giao-dich-ngay-25122026.chn?utm_source=du-lieu",
+        "publisher": "CafeF",
+        "title": "HOSE weekly closing trading data for 25 December 2026",
+        "accessed_at": "2026-12-28"
+      }
+    ],
+    "zh": [
+      {
+        "url": "https://baochinhphu.vn/thach-thuc-cua-nganh-ngan-hang-can-vuot-qua-de-thuc-hien-muc-tieu-kep-102261224215308725.htm",
+        "publisher": "越南政府电子信息门户",
+        "title": "2026年银行业总结与15.5%信贷增长数据",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "url": "https://baochinhphu.vn/dieu-chinh-gia-xang-dau-tu-15h-ngay-24-12-102261224144919781.htm",
+        "publisher": "越南政府电子信息门户",
+        "title": "2026年12月24日15时成品油调价公告",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "url": "https://bnews.vn/ca-nuoc-hoan-thanh-hon-107-000-can-nha-o-xa-hoi-va-nha-o-cho-thue-vuot-chi-tieu-chinh-phu-giao/468671.html",
+        "publisher": "越通社BNEWS",
+        "title": "2026年全国完成107,255套保障性住房",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "url": "https://baochinhphu.vn/uu-dai-thue-nhap-khau-linh-kien-de-san-xuat-xe-may-dien-chay-pin-xuat-khau-102261223165743835.htm",
+        "publisher": "越南政府电子信息门户",
+        "title": "第448/2026号政令出口电动摩托车零件0%关税优惠",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "url": "https://cafef.vn/du-lieu/HOSE-3050186/hose-diem-tin-giao-dich-ngay-25122026.chn?utm_source=du-lieu",
+        "publisher": "CafeF",
+        "title": "2026年12月25日胡志明市交易所周收盘数据",
+        "accessed_at": "2026-12-28"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Trong tuần 52/2026 (21–25/12), VN-Index giảm bao nhiêu phần trăm so với phiên chốt tuần 51 (1.643,33 điểm)?",
+      "options": [
+        "Giảm 1,01%",
+        "Giảm 2,15%",
+        "Giảm 4,27%",
+        "Giảm 6,50%"
+      ],
+      "correctIndex": 2,
+      "explanation": "VN-Index lùi từ 1.643,33 điểm ngày 18/12 xuống 1.573,14 điểm ngày 25/12, tương đương giảm 70,19 điểm (-4,27%).",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    },
+    "en": {
+      "prompt": "During Week 52 of 2026 (21–25 December), how much did the VN-Index fall from its Week 51 close of 1,643.33?",
+      "options": [
+        "Down 1.01%",
+        "Down 2.15%",
+        "Down 4.27%",
+        "Down 6.50%"
+      ],
+      "correctIndex": 2,
+      "explanation": "The VN-Index declined 70.19 points (-4.27%) from 1,643.33 on 18 December to 1,573.14 on 25 December.",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    },
+    "zh": {
+      "prompt": "2026年第52周（12月21日至25日），VN指数较第51周收盘位（1,643.33点）下跌了多少？",
+      "options": [
+        "下跌1.01%",
+        "下跌2.15%",
+        "下跌4.27%",
+        "下跌6.50%"
+      ],
+      "correctIndex": 2,
+      "explanation": "VN指数由12月18日的1,643.33点回落至12月25日的1,573.14点，全周下跌70.19点（-4.27%）。",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    }
+  }
+}
