@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T12:01:15.181Z",
+  "updatedAt": "2026-12-28T22:14:08.343Z",
   "items": [
     {
       "slug": "y-nghia-thong-ke-tac-dong-thuc-te",
@@ -327,6 +327,53 @@
           ],
           "correctIndex": 1,
           "explanation": "300 / 10,000 = 3%；6%使用的是五千位有打开信号者作为分母。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "ty-le-khach-hang-roi-bo",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "Doanh thu tăng vì sao vẫn cần đo tỷ lệ khách hàng rời bỏ?",
+        "en": "Why measure customer churn when revenue is rising?",
+        "zh": "收入增长时为什么仍要衡量客户流失率？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Trong ví dụ đầu, bao nhiêu phần trăm khách đầu kỳ còn lại?",
+          "options": [
+            "10%",
+            "85%",
+            "15%",
+            "110%"
+          ],
+          "correctIndex": 1,
+          "explanation": "Có 85 trong 100 người ban đầu ở lại. Khách mới được theo dõi riêng.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "What percentage of opening customers stayed in the first example?",
+          "options": [
+            "10%",
+            "85%",
+            "15%",
+            "110%"
+          ],
+          "correctIndex": 1,
+          "explanation": "85 of the original 100 stayed. New arrivals are tracked separately.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "第一个例子中期初客户留存率是多少？",
+          "options": [
+            "10%",
+            "85%",
+            "15%",
+            "110%"
+          ],
+          "correctIndex": 1,
+          "explanation": "原有100人中留下85人，新增客户另计。",
           "diagnosticTag": "nham-lan-khai-niem"
         }
       }
@@ -2682,6 +2729,53 @@
       }
     },
     {
+      "slug": "thien-lech-song-sot",
+      "pillar_slug": "nghien-cuu-khoa-hoc",
+      "title": {
+        "vi": "Thiên lệch sống sót khi chỉ học từ doanh nghiệp thành công",
+        "en": "Survivorship bias: What successful firms cannot tell us",
+        "zh": "只研究成功企业如何产生幸存者偏差？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Trong 90 cửa hàng mở rộng sớm, tỷ lệ còn hoạt động xấp xỉ bao nhiêu?",
+          "options": [
+            "15%",
+            "50%",
+            "75%",
+            "16,7%"
+          ],
+          "correctIndex": 3,
+          "explanation": "15 chia 90 xấp xỉ 16,7%. Tỷ lệ 75% dùng mẫu số là 20 cửa hàng còn hoạt động.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "Roughly what share of the 90 early expanders survived?",
+          "options": [
+            "15%",
+            "50%",
+            "75%",
+            "16.7%"
+          ],
+          "correctIndex": 3,
+          "explanation": "15 divided by 90 is about 16.7%. The 75% figure uses all 20 survivors as its denominator.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "90家早期扩张店铺的存活率约为多少？",
+          "options": [
+            "15%",
+            "50%",
+            "75%",
+            "16.7%"
+          ],
+          "correctIndex": 3,
+          "explanation": "15除以90约为16.7%。75%的分母是20家幸存店铺。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
       "slug": "tai-lap-nghien-cuu-kiem-tra-ket-qua",
       "pillar_slug": "nghien-cuu-khoa-hoc",
       "title": {
@@ -3105,6 +3199,53 @@
       }
     },
     {
+      "slug": "phan-tich-gio-hang",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "Phân tích giỏ hàng để chọn sản phẩm bán kèm",
+        "en": "Market basket analysis: Which products belong together?",
+        "zh": "购物篮分析如何选择搭配推荐的商品？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Nếu bắt đầu từ đơn có giấy lọc, tỷ lệ có thêm cà phê là bao nhiêu?",
+          "options": [
+            "12%",
+            "30%",
+            "60%",
+            "40%"
+          ],
+          "correctIndex": 3,
+          "explanation": "Trong 300 đơn có giấy lọc, 120 đơn có cà phê, tương ứng 40%.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "Among orders containing filters, what share also contains coffee?",
+          "options": [
+            "12%",
+            "30%",
+            "60%",
+            "40%"
+          ],
+          "correctIndex": 3,
+          "explanation": "Of 300 filter orders, 120 contain coffee, giving 40%.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "购买滤纸的订单中有多少也买咖啡？",
+          "options": [
+            "12%",
+            "30%",
+            "60%",
+            "40%"
+          ],
+          "correctIndex": 3,
+          "explanation": "300笔滤纸订单中120笔有咖啡，占40%。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
       "slug": "nhieu-nhom-phan-tich-cung-du-lieu",
       "pillar_slug": "nghien-cuu-khoa-hoc",
       "title": {
@@ -3152,6 +3293,53 @@
       }
     },
     {
+      "slug": "nhieu-kiem-dinh-thong-ke",
+      "pillar_slug": "nghien-cuu-khoa-hoc",
+      "title": {
+        "vi": "Nhiều kiểm định thống kê làm tăng nguy cơ dương tính giả ra sao?",
+        "en": "Multiple testing: How easily can a false positive appear?",
+        "zh": "多重检验如何增加假阳性风险？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Ngưỡng Bonferroni cho 20 phép thử với mức chung 0,05 là bao nhiêu?",
+          "options": [
+            "0,05",
+            "0,025",
+            "0,0025",
+            "0,0005"
+          ],
+          "correctIndex": 2,
+          "explanation": "Chia mức chung 0,05 cho 20 được 0,0025.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "What is the Bonferroni threshold for 20 tests at a family level of 0.05?",
+          "options": [
+            "0.05",
+            "0.025",
+            "0.0025",
+            "0.0005"
+          ],
+          "correctIndex": 2,
+          "explanation": "Divide 0.05 by 20 to obtain 0.0025.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "20次检验的总体水平为0.05时，邦费罗尼阈值是多少？",
+          "options": [
+            "0.05",
+            "0.025",
+            "0.0025",
+            "0.0005"
+          ],
+          "correctIndex": 2,
+          "explanation": "0.05除以20得到0.0025。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
       "slug": "mpesa-mang-luoi-dai-ly-tai-chinh-so",
       "pillar_slug": "kinh-te-so",
       "title": {
@@ -3194,6 +3382,100 @@
           ],
           "correctIndex": 1,
           "explanation": "服务的价值取决于其实际可用性，包括现金获取和异常处理。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "model-drift-sau-trien-khai",
+      "pillar_slug": "ai-cong-nghe",
+      "title": {
+        "vi": "Model drift khiến AI dự đoán sai sau triển khai như thế nào?",
+        "en": "Model drift: Why do AI predictions change after deployment?",
+        "zh": "模型上线后预测为何变差？识别不同类型的漂移"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Từ 85% xuống 70%, độ bao phủ giảm bao nhiêu điểm phần trăm?",
+          "options": [
+            "15",
+            "5",
+            "30",
+            "70"
+          ],
+          "correctIndex": 0,
+          "explanation": "85 trừ 70 bằng 15 điểm phần trăm. Cần xem kết quả thật để đo chỉ số này.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "How many percentage points did recall lose from 85% to 70%?",
+          "options": [
+            "15",
+            "5",
+            "30",
+            "70"
+          ],
+          "correctIndex": 0,
+          "explanation": "85 minus 70 equals 15 percentage points. Recall requires observed outcomes.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "召回率从85%降到70%，下降几个百分点？",
+          "options": [
+            "15",
+            "5",
+            "30",
+            "70"
+          ],
+          "correctIndex": 0,
+          "explanation": "85减70等于15个百分点，计算时需要真实结果。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
+      "slug": "met-moi-quang-cao",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "Quảng cáo giảm hiệu quả có phải vì người xem đã thấy quá nhiều?",
+        "en": "Ad fatigue: Are viewers seeing the same video too often?",
+        "zh": "广告效果下降，是观众看得太多了吗？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Chi phí cho một đơn ở tuần thứ hai là bao nhiêu nghìn đồng?",
+          "options": [
+            "200",
+            "100",
+            "120",
+            "250"
+          ],
+          "correctIndex": 0,
+          "explanation": "Hai triệu đồng chia cho 10 đơn bằng 200 nghìn đồng mỗi đơn.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "What was the second week’s cost per order in thousands of VND?",
+          "options": [
+            "200",
+            "100",
+            "120",
+            "250"
+          ],
+          "correctIndex": 0,
+          "explanation": "Two million divided by ten orders is 200 thousand per order.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "第二周每单成本是多少千越南盾？",
+          "options": [
+            "200",
+            "100",
+            "120",
+            "250"
+          ],
+          "correctIndex": 0,
+          "explanation": "200万除以10单，等于每单20万越南盾。",
           "diagnosticTag": "nham-lan-khai-niem"
         }
       }
@@ -4891,6 +5173,53 @@
       }
     },
     {
+      "slug": "finops-chi-phi-dam-may",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "FinOps giúp kiểm soát chi phí đám mây trên mỗi đơn hàng ra sao?",
+        "en": "FinOps: What does the cloud cost per completed order?",
+        "zh": "FinOps如何衡量每笔完成订单的云成本？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Theo đơn giá cũ, 22.000 đơn cần bao nhiêu triệu đồng?",
+          "options": [
+            "40",
+            "50",
+            "55",
+            "44"
+          ],
+          "correctIndex": 3,
+          "explanation": "22.000 nhân 2.000 đồng bằng 44 triệu. Chênh lệch chưa phải khoản chắc chắn tiết kiệm được.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "How many million VND would 22,000 orders cost at the original rate?",
+          "options": [
+            "40",
+            "50",
+            "55",
+            "44"
+          ],
+          "correctIndex": 3,
+          "explanation": "22,000 times 2,000 gives 44 million. The gap represents potential investigation, not guaranteed savings.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "按原单价，22000笔订单需要多少百万越南盾？",
+          "options": [
+            "40",
+            "50",
+            "55",
+            "44"
+          ],
+          "correctIndex": 3,
+          "explanation": "22000乘2000等于4400万越南盾。差额未必都能节省。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
       "slug": "facebook-do-luong-quang-cao-thuc-nghiem",
       "pillar_slug": "digital-marketing",
       "title": {
@@ -5075,6 +5404,53 @@
           "correctIndex": 1,
           "explanation": "9.7减去结转的1.2，得到8.5百万越南盾。",
           "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "do-tre-p95",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "Website trung bình rất nhanh, vì sao vẫn cần xem độ trễ P95?",
+        "en": "Why a fast average can hide slow requests at P95",
+        "zh": "网站平均响应很快，为什么还要看P95延迟？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Yêu cầu thứ 95 sau khi sắp xếp mất bao nhiêu mili giây?",
+          "options": [
+            "100",
+            "186",
+            "800",
+            "3.000"
+          ],
+          "correctIndex": 2,
+          "explanation": "Các vị trí từ 95 đến 98 đều mất 800 mili giây.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "How many milliseconds does the 95th sorted request take?",
+          "options": [
+            "100",
+            "186",
+            "800",
+            "3,000"
+          ],
+          "correctIndex": 2,
+          "explanation": "Positions 95 through 98 all take 800 milliseconds.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "排序后第95个请求耗时多少毫秒？",
+          "options": [
+            "100",
+            "186",
+            "800",
+            "3000"
+          ],
+          "correctIndex": 2,
+          "explanation": "第95至98个请求均耗时800毫秒。",
+          "diagnosticTag": "bay-ky-thuat"
         }
       }
     },
@@ -5267,6 +5643,53 @@
       }
     },
     {
+      "slug": "chatbot-chuyen-nhan-vien",
+      "pillar_slug": "ai-cong-nghe",
+      "title": {
+        "vi": "Khi nào chatbot AI nên chuyển cuộc trò chuyện cho nhân viên?",
+        "en": "When should an AI chatbot hand a conversation to a person?",
+        "zh": "AI客服何时应该把对话转给人工？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Tính trên mọi yêu cầu chuyển, tỷ lệ được trả lời trong năm phút là bao nhiêu?",
+          "options": [
+            "10%",
+            "72%",
+            "80%",
+            "90%"
+          ],
+          "correctIndex": 1,
+          "explanation": "72 cuộc được trả lời trên tổng số 100 yêu cầu. Chia cho 90 chỉ phản ánh các cuộc đã vào hàng đợi.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "What share of all handoff requests received a reply within five minutes?",
+          "options": [
+            "10%",
+            "72%",
+            "80%",
+            "90%"
+          ],
+          "correctIndex": 1,
+          "explanation": "72 of 100 requests received timely replies. Dividing by 90 covers only queued conversations.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "全部转人工请求中五分钟内获回复的比例是多少？",
+          "options": [
+            "10%",
+            "72%",
+            "80%",
+            "90%"
+          ],
+          "correctIndex": 1,
+          "explanation": "100次中72次及时回复。以90为分母只覆盖已入队的对话。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
       "slug": "chat-luong-khach-hang-tiem-nang",
       "pillar_slug": "digital-marketing",
       "title": {
@@ -5357,6 +5780,53 @@
           "correctIndex": 1,
           "explanation": "速度和态度可能评价不同；预设赞美与合并问题会影响真实体验表达。",
           "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "canh-tranh-tu-khoa-seo",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "Hai trang cùng lên hạng có phải đang cạnh tranh từ khóa?",
+        "en": "Do two ranking pages mean keyword cannibalization?",
+        "zh": "两个网页同时上榜就是关键词内耗吗？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Tổng lượt nhấp của hai trang ở kỳ sau là bao nhiêu?",
+          "options": [
+            "80",
+            "120",
+            "130",
+            "170"
+          ],
+          "correctIndex": 2,
+          "explanation": "50 cộng 80 bằng 130. Một trang mất lượt nhấp chưa đủ chứng minh cả nhóm bị thiệt.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "How many clicks did both pages receive in the second period?",
+          "options": [
+            "80",
+            "120",
+            "130",
+            "170"
+          ],
+          "correctIndex": 2,
+          "explanation": "50 plus 80 gives 130. One page losing clicks does not establish a loss for the group.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "第二期两个页面共有多少次点击？",
+          "options": [
+            "80",
+            "120",
+            "130",
+            "170"
+          ],
+          "correctIndex": 2,
+          "explanation": "50加80等于130，单页下降不足以说明整体受损。",
+          "diagnosticTag": "bay-ky-thuat"
         }
       }
     },
