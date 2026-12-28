@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "hreflang-website-da-ngon-ngu",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2026-12-29T05:31:23+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Hreflang giúp Google chọn bản ngôn ngữ nào cho website?",
+    "en": "Hreflang for multilingual sites: Which page should appear?",
+    "zh": "多语言网站如何用hreflang标记对应网页？"
+  },
+  "excerpt": {
+    "vi": "Kiểm tra liên kết hai chiều, mã ngôn ngữ và canonical trên ba phiên bản của một bài viết để phát hiện lỗi SEO đa ngôn ngữ.",
+    "en": "Audit reciprocal links, language codes and canonical URLs across three translations of an article to find common international SEO issues.",
+    "zh": "用三种语言的文章检查双向链接、语言代码和规范网址，发现多语言搜索优化中常见的页面对应问题。"
+  },
+  "tldr": {
+    "vi": "Khách tìm hướng dẫn sửa xe bằng tiếng Việt nhưng mở ra trang tiếng Anh. Nút đổi ngôn ngữ có thể giúp họ đọc tiếp. Để kiểm tra cách công cụ tìm kiếm hiểu quan hệ giữa các bản dịch, hãy xem các địa chỉ mà mỗi trang khai báo trong mã nguồn.",
+    "en": "A reader searches for bicycle repair instructions in Vietnamese and lands on the English edition. A language switcher helps the reader. To see how search engines discover relationships between translations, inspect the addresses each page declares in its source.",
+    "zh": "读者用越南语搜索修车指南，却打开英文版。语言切换按钮能帮助阅读。要了解搜索引擎如何发现译文之间的关系，还应查看每个页面源代码中声明的网址。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Hreflang giúp Google chọn bản ngôn ngữ nào cho website?",
+      "en": "Hreflang for multilingual sites: Which page should appear?",
+      "zh": "多语言网站如何用hreflang标记对应网页？"
+    },
+    "description": {
+      "vi": "Kiểm tra liên kết hai chiều, mã ngôn ngữ và canonical trên ba phiên bản của một bài viết để phát hiện lỗi SEO đa ngôn ngữ.",
+      "en": "Audit reciprocal links, language codes and canonical URLs across three translations of an article to find common international SEO issues.",
+      "zh": "用三种语言的文章检查双向链接、语言代码和规范网址，发现多语言搜索优化中常见的页面对应问题。"
+    }
+  },
+  "featured_image": {
+    "file": "hreflang-website-da-ngon-ngu-cover.webp",
+    "alt": {
+      "vi": "Ba trang xe đạp kết nối với quả địa cầu.",
+      "en": "Three bicycle pages connected to a globe.",
+      "zh": "三个自行车网页连接到地球。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Ba trang mỗi trang khai báo ba phiên bản thì có bao nhiêu vị trí cần kiểm tra?",
+        "a": "Ba hàng nhân ba cột bằng chín, tính cả tham chiếu tới chính mỗi trang."
+      }
+    ],
+    "en": [
+      {
+        "q": "How many entries should you inspect across three pages listing three editions each?",
+        "a": "Three rows times three columns gives nine, including each page’s self-reference."
+      }
+    ],
+    "zh": [
+      {
+        "q": "三页各列三个版本，共检查几处？",
+        "a": "三行三列共九处，包括页面自身。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Khai báo các bản địa hóa",
+        "publisher": "Google Search Central",
+        "url": "https://developers.google.com/search/docs/specialty/international/localized-versions",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "en": [
+      {
+        "title": "Localized versions of pages",
+        "publisher": "Google Search Central",
+        "url": "https://developers.google.com/search/docs/specialty/international/localized-versions",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "zh": [
+      {
+        "title": "多语言页面",
+        "publisher": "Google Search Central",
+        "url": "https://developers.google.com/search/docs/specialty/international/localized-versions",
+        "accessed_at": "2026-12-29"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Ba trang mỗi trang khai báo ba phiên bản thì có bao nhiêu vị trí cần kiểm tra?",
+      "options": [
+        "3",
+        "6",
+        "9",
+        "12"
+      ],
+      "correctIndex": 2,
+      "explanation": "Ba hàng nhân ba cột bằng chín, tính cả tham chiếu tới chính mỗi trang.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "How many entries should you inspect across three pages listing three editions each?",
+      "options": [
+        "3",
+        "6",
+        "9",
+        "12"
+      ],
+      "correctIndex": 2,
+      "explanation": "Three rows times three columns gives nine, including each page’s self-reference.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "三页各列三个版本，共检查几处？",
+      "options": [
+        "3",
+        "6",
+        "9",
+        "12"
+      ],
+      "correctIndex": 2,
+      "explanation": "三行三列共九处，包括页面自身。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

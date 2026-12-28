@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "diem-sao-va-so-luot-danh-gia",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2026-12-29T05:31:23+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Sản phẩm 4,9 sao có thực sự tốt hơn sản phẩm 4,6 sao?",
+    "en": "Is a 4.9-star product really better than a 4.6-star one?",
+    "zh": "评分4.9的商品一定比4.6的好吗？"
+  },
+  "excerpt": {
+    "vi": "So sánh số lượt đánh giá, phân bố số sao và độ nhạy của điểm trung bình khi một người mua mới gửi nhận xét tiêu cực.",
+    "en": "Compare review counts, star distributions and the sensitivity of an average when one more shopper leaves a one-star rating.",
+    "zh": "通过新增一条一星评价，比较评价数量、星级分布和平均分的敏感程度，再判断哪些买家反馈适合自己的需要。"
+  },
+  "tldr": {
+    "vi": "Hai chiếc cốc cùng giá. Mẫu A có 4,9 sao từ 10 lượt đánh giá. Mẫu B có 4,6 sao từ 500 lượt. Nếu bạn dùng cốc trên xe, một nhận xét về nắp rò nước có thể đáng đọc hơn hàng chục lời khen màu sắc.",
+    "en": "Two travel mugs cost the same. A averages 4.9 stars from ten ratings. B averages 4.6 from 500. For a commuter, one account of a leaking lid might matter more than dozens of compliments about color.",
+    "zh": "两个随行杯价格相同。甲有10条评价，均分4.9。乙有500条，均分4.6。通勤时，一条关于杯盖漏水的反馈可能比几十条颜色好评更有用。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Sản phẩm 4,9 sao có thực sự tốt hơn sản phẩm 4,6 sao?",
+      "en": "Is a 4.9-star product really better than a 4.6-star one?",
+      "zh": "评分4.9的商品一定比4.6的好吗？"
+    },
+    "description": {
+      "vi": "So sánh số lượt đánh giá, phân bố số sao và độ nhạy của điểm trung bình khi một người mua mới gửi nhận xét tiêu cực.",
+      "en": "Compare review counts, star distributions and the sensitivity of an average when one more shopper leaves a one-star rating.",
+      "zh": "通过新增一条一星评价，比较评价数量、星级分布和平均分的敏感程度，再判断哪些买家反馈适合自己的需要。"
+    }
+  },
+  "featured_image": {
+    "file": "diem-sao-va-so-luot-danh-gia-cover.webp",
+    "alt": {
+      "vi": "Hai cốc giống nhau với số thẻ nhận xét khác nhau.",
+      "en": "Two similar mugs with different stacks of reviews.",
+      "zh": "两个相似的杯子旁放着数量不同的评价卡片。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Sau một lượt một sao, điểm mẫu A xấp xỉ bao nhiêu?",
+        "a": "Tổng mới 50 chia 11 được khoảng 4,55 điểm."
+      }
+    ],
+    "en": [
+      {
+        "q": "What does A average after one more one-star review?",
+        "a": "The new total of 50 divided by eleven gives approximately 4.55."
+      }
+    ],
+    "zh": [
+      {
+        "q": "甲新增一条一星评价后均分约多少？",
+        "a": "总分50除以11约为4.55。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Giá trị của đánh giá trực tuyến",
+        "publisher": "Journal of Consumer Research",
+        "url": "https://www.colorado.edu/business/sites/default/files/attached-files/jcr_2016_de_langhe_fernbach_lichtenstein_0.pdf",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "en": [
+      {
+        "title": "The validity of online user ratings",
+        "publisher": "Journal of Consumer Research",
+        "url": "https://www.colorado.edu/business/sites/default/files/attached-files/jcr_2016_de_langhe_fernbach_lichtenstein_0.pdf",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "zh": [
+      {
+        "title": "在线评分的有效性",
+        "publisher": "Journal of Consumer Research",
+        "url": "https://www.colorado.edu/business/sites/default/files/attached-files/jcr_2016_de_langhe_fernbach_lichtenstein_0.pdf",
+        "accessed_at": "2026-12-29"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Sau một lượt một sao, điểm mẫu A xấp xỉ bao nhiêu?",
+      "options": [
+        "4,55",
+        "4,60",
+        "4,90",
+        "5,00"
+      ],
+      "correctIndex": 0,
+      "explanation": "Tổng mới 50 chia 11 được khoảng 4,55 điểm.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "What does A average after one more one-star review?",
+      "options": [
+        "4.55",
+        "4.60",
+        "4.90",
+        "5.00"
+      ],
+      "correctIndex": 0,
+      "explanation": "The new total of 50 divided by eleven gives approximately 4.55.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "甲新增一条一星评价后均分约多少？",
+      "options": [
+        "4.55",
+        "4.60",
+        "4.90",
+        "5.00"
+      ],
+      "correctIndex": 0,
+      "explanation": "总分50除以11约为4.55。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

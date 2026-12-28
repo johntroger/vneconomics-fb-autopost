@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "chi-phi-ai-moi-tac-vu",
+  "pillar_slug": "ai-cong-nghe",
+  "published_at": "2026-12-29T05:31:23+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Mô hình AI giá rẻ có giảm chi phí mỗi tác vụ thành công?",
+    "en": "Does a cheaper AI model cost less per successful task?",
+    "zh": "低价AI模型能降低每个成功任务的成本吗？"
+  },
+  "excerpt": {
+    "vi": "So chi phí mỗi kết quả AI được chấp nhận khi tính cả lượt chạy lại, thời gian kiểm duyệt và những yêu cầu không đạt tiêu chuẩn.",
+    "en": "Compare accepted AI outputs after accounting for retries, human review time and spending on tasks that fail the quality check.",
+    "zh": "把重试、人工审核和失败任务支出计入总成本，按验收通过的结果比较模型，并考虑交付剩余任务的成本。"
+  },
+  "tldr": {
+    "vi": "Nhóm vận hành cần chuẩn hóa 100 mô tả sản phẩm. Một mô hình tính phí thấp nhưng hay bỏ mất đơn vị đo, buộc nhân viên sửa thủ công. Nếu chỉ so giá token, người mua dịch vụ sẽ không thấy phần việc chuyển sang đội biên tập.",
+    "en": "An operations team needs 100 standardized product descriptions. A low-priced model often drops measurement units, leaving editors to repair its drafts. Comparing token prices alone hides the work transferred to people.",
+    "zh": "运营团队需要统一100条商品描述。低价模型经常漏掉计量单位，需要编辑补写。只比较词元价格会忽视转给人工的工作。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Mô hình AI giá rẻ có giảm chi phí mỗi tác vụ thành công?",
+      "en": "Does a cheaper AI model cost less per successful task?",
+      "zh": "低价AI模型能降低每个成功任务的成本吗？"
+    },
+    "description": {
+      "vi": "So chi phí mỗi kết quả AI được chấp nhận khi tính cả lượt chạy lại, thời gian kiểm duyệt và những yêu cầu không đạt tiêu chuẩn.",
+      "en": "Compare accepted AI outputs after accounting for retries, human review time and spending on tasks that fail the quality check.",
+      "zh": "把重试、人工审核和失败任务支出计入总成本，按验收通过的结果比较模型，并考虑交付剩余任务的成本。"
+    }
+  },
+  "featured_image": {
+    "file": "chi-phi-ai-moi-tac-vu-cover.webp",
+    "alt": {
+      "vi": "Hai chip AI cạnh tiền xu và người kiểm tra kết quả.",
+      "en": "Two AI chips beside coins and a person checking results.",
+      "zh": "两枚芯片旁放着硬币，工作人员正在审核结果。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Chi phí mỗi mô tả đạt chuẩn của B là bao nhiêu đồng?",
+        "a": "Tổng 180.000 đồng chia cho 90 kết quả được chấp nhận bằng 2.000 đồng."
+      }
+    ],
+    "en": [
+      {
+        "q": "How many VND does B spend per accepted description?",
+        "a": "Divide total spending of 180,000 by 90 accepted results to obtain 2,000."
+      }
+    ],
+    "zh": [
+      {
+        "q": "乙每条合格描述成本是多少越南盾？",
+        "a": "总成本180000除以90，得到2000。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Quản lý chi phí token AI",
+        "publisher": "FinOps Foundation",
+        "url": "https://www.finops.org/wg/token-economics-saas/",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "en": [
+      {
+        "title": "Managing AI token costs",
+        "publisher": "FinOps Foundation",
+        "url": "https://www.finops.org/wg/token-economics-saas/",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "zh": [
+      {
+        "title": "管理人工智能词元成本",
+        "publisher": "FinOps Foundation",
+        "url": "https://www.finops.org/wg/token-economics-saas/",
+        "accessed_at": "2026-12-29"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Chi phí mỗi mô tả đạt chuẩn của B là bao nhiêu đồng?",
+      "options": [
+        "1.000",
+        "2.000",
+        "1.800",
+        "2.500"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tổng 180.000 đồng chia cho 90 kết quả được chấp nhận bằng 2.000 đồng.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "How many VND does B spend per accepted description?",
+      "options": [
+        "1,000",
+        "2,000",
+        "1,800",
+        "2,500"
+      ],
+      "correctIndex": 1,
+      "explanation": "Divide total spending of 180,000 by 90 accepted results to obtain 2,000.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "乙每条合格描述成本是多少越南盾？",
+      "options": [
+        "1000",
+        "2000",
+        "1800",
+        "2500"
+      ],
+      "correctIndex": 1,
+      "explanation": "总成本180000除以90，得到2000。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

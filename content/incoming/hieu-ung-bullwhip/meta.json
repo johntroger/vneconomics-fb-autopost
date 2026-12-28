@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "hieu-ung-bullwhip",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2026-12-29T05:31:23+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Hiệu ứng Bullwhip khiến đơn đặt hàng biến động mạnh ra sao?",
+    "en": "The bullwhip effect: Why orders swing more than sales",
+    "zh": "牛鞭效应为何让订单比销售波动更大？"
+  },
+  "excerpt": {
+    "vi": "Đối chiếu lượng bán lẻ và đơn bổ sung hàng theo tuần để tìm nguyên nhân dao động bị khuếch đại từ cửa hàng tới nhà máy.",
+    "en": "Compare weekly retail sales with replenishment orders to locate demand amplification between a shop, its warehouse and the factory.",
+    "zh": "按周对照零售销量和补货订单，追踪从商店、仓库到工厂的波动放大现象，检查批量订货的作用。"
+  },
+  "tldr": {
+    "vi": "Khách mua thêm vài thùng sữa nhưng nhà máy nhận lịch sản xuất tăng mạnh rồi giảm đột ngột. Giữa hai đầu chuỗi có nhiều quyết định riêng. Cửa hàng muốn đủ hàng cuối tuần, kho muốn gom đủ chuyến và nhà máy chỉ thấy lịch đặt của kho.",
+    "en": "Shoppers buy a few extra cartons of milk. The factory receives a production request that surges and then collapses. A store wants weekend coverage, a warehouse wants full truckloads and a factory sees only the warehouse orders.",
+    "zh": "顾客只多买几箱牛奶，工厂生产计划却突然增加又下降。商店希望周末有货，仓库希望凑满整车，工厂只能看到仓库订单。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Hiệu ứng Bullwhip khiến đơn đặt hàng biến động mạnh ra sao?",
+      "en": "The bullwhip effect: Why orders swing more than sales",
+      "zh": "牛鞭效应为何让订单比销售波动更大？"
+    },
+    "description": {
+      "vi": "Đối chiếu lượng bán lẻ và đơn bổ sung hàng theo tuần để tìm nguyên nhân dao động bị khuếch đại từ cửa hàng tới nhà máy.",
+      "en": "Compare weekly retail sales with replenishment orders to locate demand amplification between a shop, its warehouse and the factory.",
+      "zh": "按周对照零售销量和补货订单，追踪从商店、仓库到工厂的波动放大现象，检查批量订货的作用。"
+    }
+  },
+  "featured_image": {
+    "file": "hieu-ung-bullwhip-cover.webp",
+    "alt": {
+      "vi": "Các chồng thùng hàng cao dần từ cửa hàng qua kho tới nhà máy.",
+      "en": "Box stacks grow from shop to warehouse to factory.",
+      "zh": "从商店到仓库再到工厂，纸箱逐渐堆高。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Tổng lượng đặt trong bốn tuần là bao nhiêu thùng?",
+        "a": "80 cộng 140 cộng 60 cộng 120 bằng 400, dù lượng đặt từng tuần biến động mạnh."
+      }
+    ],
+    "en": [
+      {
+        "q": "How many cartons were ordered across four weeks?",
+        "a": "80 plus 140 plus 60 plus 120 gives 400 despite the weekly swings."
+      }
+    ],
+    "zh": [
+      {
+        "q": "四周共订多少箱？",
+        "a": "80加140加60加120等于400。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Hiệu ứng Bullwhip trong chuỗi cung ứng",
+        "publisher": "MIT Sloan Management Review",
+        "url": "https://shop.sloanreview.mit.edu/store/the-bullwhip-effect-in-supply-chains",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "en": [
+      {
+        "title": "The bullwhip effect in supply chains",
+        "publisher": "MIT Sloan Management Review",
+        "url": "https://shop.sloanreview.mit.edu/store/the-bullwhip-effect-in-supply-chains",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "zh": [
+      {
+        "title": "供应链中的牛鞭效应",
+        "publisher": "MIT Sloan Management Review",
+        "url": "https://shop.sloanreview.mit.edu/store/the-bullwhip-effect-in-supply-chains",
+        "accessed_at": "2026-12-29"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Tổng lượng đặt trong bốn tuần là bao nhiêu thùng?",
+      "options": [
+        "380",
+        "420",
+        "400",
+        "480"
+      ],
+      "correctIndex": 2,
+      "explanation": "80 cộng 140 cộng 60 cộng 120 bằng 400, dù lượng đặt từng tuần biến động mạnh.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "How many cartons were ordered across four weeks?",
+      "options": [
+        "380",
+        "420",
+        "400",
+        "480"
+      ],
+      "correctIndex": 2,
+      "explanation": "80 plus 140 plus 60 plus 120 gives 400 despite the weekly swings.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "四周共订多少箱？",
+      "options": [
+        "380",
+        "420",
+        "400",
+        "480"
+      ],
+      "correctIndex": 2,
+      "explanation": "80加140加60加120等于400。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

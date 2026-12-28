@@ -1,0 +1,10 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "VNEconomics editorial illustration, wide panoramic landscape 1.91:1. two AI chips next to coin stacks, looping retry arrows and a human checking completed documents. Exquisite layered cut paper diorama, ivory background, navy teal coral palette, soft shadows, clear silhouettes at thumbnail size. Keep key objects center crop safe. No words letters numbers logos or watermark.",
+  "output": "images/chi-phi-ai-moi-tac-vu-cover.webp",
+  "width": 1200,
+  "height": 630,
+  "quality": 86,
+  "bytes": 127156,
+  "format": "WebP"
+}

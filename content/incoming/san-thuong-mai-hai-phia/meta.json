@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "san-thuong-mai-hai-phia",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2026-12-29T05:31:23+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Sàn mới nên thu hút người bán hay người mua trước?",
+    "en": "Should a new marketplace recruit sellers or buyers first?",
+    "zh": "新平台应该先吸引卖家还是买家？"
+  },
+  "excerpt": {
+    "vi": "Đo số nhu cầu được đáp ứng trong một khu vực nhỏ để quyết định nên tuyển thêm nhà cung cấp hay thu hút khách cho nền tảng hai phía.",
+    "en": "Track unmet requests in one location and time slot to decide which side of a marketplace needs support before expanding acquisition.",
+    "zh": "在具体地区和时段衡量未被满足的需求，通过报价、预约和完成率判断双边平台应先支持哪一方。"
+  },
+  "tldr": {
+    "vi": "Một sàn đặt thợ sửa xe có 200 thợ đăng ký nhưng khách đặt lịch tối vẫn không tìm được người. Thêm hàng nghìn khách mới lúc này có thể chỉ làm nhiều người thất vọng hơn. Điểm cần đo là khả năng gặp nhau đúng địa điểm và thời gian.",
+    "en": "A repair marketplace has 200 registered mechanics, yet evening customers cannot book anyone. Recruiting thousands more buyers could leave more people disappointed. Measure whether the two sides can meet at the right place and time.",
+    "zh": "维修平台登记了200名技师，顾客晚上仍约不到人。继续大量拉新可能让更多人失望。关键在于供需双方能否在同一地点和时间匹配。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Sàn mới nên thu hút người bán hay người mua trước?",
+      "en": "Should a new marketplace recruit sellers or buyers first?",
+      "zh": "新平台应该先吸引卖家还是买家？"
+    },
+    "description": {
+      "vi": "Đo số nhu cầu được đáp ứng trong một khu vực nhỏ để quyết định nên tuyển thêm nhà cung cấp hay thu hút khách cho nền tảng hai phía.",
+      "en": "Track unmet requests in one location and time slot to decide which side of a marketplace needs support before expanding acquisition.",
+      "zh": "在具体地区和时段衡量未被满足的需求，通过报价、预约和完成率判断双边平台应先支持哪一方。"
+    }
+  },
+  "featured_image": {
+    "file": "san-thuong-mai-hai-phia-cover.webp",
+    "alt": {
+      "vi": "Cầu nối người bán và người mua qua một sàn trên điện thoại.",
+      "en": "A bridge connects sellers and shoppers through a mobile marketplace.",
+      "zh": "移动平台连接桥两侧的商家和顾客。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Bao nhiêu yêu cầu không có báo giá hợp lệ?",
+        "a": "Trong 100 yêu cầu có 60 yêu cầu nhận báo giá, còn 40 chưa được đáp ứng."
+      }
+    ],
+    "en": [
+      {
+        "q": "How many requests received no valid quote?",
+        "a": "Sixty of 100 received a quote, leaving 40 without one."
+      }
+    ],
+    "zh": [
+      {
+        "q": "多少次请求没有有效报价？",
+        "a": "100次中60次收到报价，剩余40次。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Cạnh tranh trên thị trường hai phía",
+        "publisher": "Toulouse School of Economics",
+        "url": "https://publications.ut-capitole.fr/id/eprint/1189/1/platform.pdf",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "en": [
+      {
+        "title": "Platform competition in two-sided markets",
+        "publisher": "Toulouse School of Economics",
+        "url": "https://publications.ut-capitole.fr/id/eprint/1189/1/platform.pdf",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "zh": [
+      {
+        "title": "双边市场的平台竞争",
+        "publisher": "Toulouse School of Economics",
+        "url": "https://publications.ut-capitole.fr/id/eprint/1189/1/platform.pdf",
+        "accessed_at": "2026-12-29"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Bao nhiêu yêu cầu không có báo giá hợp lệ?",
+      "options": [
+        "15",
+        "40",
+        "36",
+        "60"
+      ],
+      "correctIndex": 1,
+      "explanation": "Trong 100 yêu cầu có 60 yêu cầu nhận báo giá, còn 40 chưa được đáp ứng.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "How many requests received no valid quote?",
+      "options": [
+        "15",
+        "40",
+        "36",
+        "60"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sixty of 100 received a quote, leaving 40 without one.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "多少次请求没有有效报价？",
+      "options": [
+        "15",
+        "40",
+        "36",
+        "60"
+      ],
+      "correctIndex": 1,
+      "explanation": "100次中60次收到报价，剩余40次。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "VNEconomics editorial illustration, wide panoramic landscape 1.91:1. tiny shop left, warehouse center and factory right, growing stacks of cardboard boxes from left to right, widening waves. Exquisite layered cut paper diorama, ivory background, navy teal coral palette, soft shadows, clear silhouettes at thumbnail size. Keep key objects center crop safe. No words letters numbers logos or watermark.",
+  "output": "images/hieu-ung-bullwhip-cover.webp",
+  "width": 1200,
+  "height": 630,
+  "quality": 86,
+  "bytes": 96384,
+  "format": "WebP"
+}

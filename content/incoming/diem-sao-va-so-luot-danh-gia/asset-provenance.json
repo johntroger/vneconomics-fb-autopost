@@ -1,0 +1,10 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "VNEconomics editorial illustration, wide panoramic landscape 1.91:1. two identical ceramic coffee mugs with golden star badges, one with a few customer review cards and one with a tall stack. Exquisite layered cut paper diorama, ivory background, navy teal coral palette, soft shadows, clear silhouettes at thumbnail size. Keep key objects center crop safe. No words letters numbers logos or watermark.",
+  "output": "images/diem-sao-va-so-luot-danh-gia-cover.webp",
+  "width": 1200,
+  "height": 630,
+  "quality": 86,
+  "bytes": 97934,
+  "format": "WebP"
+}

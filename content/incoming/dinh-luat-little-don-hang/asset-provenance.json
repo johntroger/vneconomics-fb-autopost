@@ -1,0 +1,10 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "VNEconomics editorial illustration, wide panoramic landscape 1.91:1. warehouse packing line with many boxes queuing before one packing station, large clock. Exquisite layered cut paper diorama, ivory background, navy teal coral palette, soft shadows, clear silhouettes at thumbnail size. Keep key objects center crop safe. No words letters numbers logos or watermark.",
+  "output": "images/dinh-luat-little-don-hang-cover.webp",
+  "width": 1200,
+  "height": 630,
+  "quality": 86,
+  "bytes": 130016,
+  "format": "WebP"
+}

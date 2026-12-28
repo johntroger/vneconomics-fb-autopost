@@ -1,0 +1,7 @@
+<p>Một nhân viên thấy đơn hàng được gắn xác suất giao đúng hẹn 90%. Đơn ấy cuối cùng lại trễ. Một lần trễ chưa đủ để kết luận hệ thống sai về xác suất. Hãy xem điều gì xảy ra trên nhiều đơn nhận mức dự báo tương tự.</p>
+<h2>So nhóm 90% với kết quả đã biết</h2>
+<p>Giả sử trong tập kiểm tra độc lập, 100 đơn đều được dự báo xác suất đúng hẹn là 0,90. Chỉ 78 đơn đến đúng giờ. Khoảng cách quan sát là 12 điểm phần trăm. Trên biểu đồ hiệu chỉnh theo hướng dẫn scikit-learn, điểm có hoành độ 0,90 và tung độ 0,78 nằm dưới đường chéo. Với nhóm này, dự báo có vẻ quá lạc quan. Cần xem thêm cỡ mẫu và các kỳ khác trước khi khái quát.</p>
+<h2>Cách kiểm tra</h2>
+<p>Gán giá trị 1 cho đúng hẹn và 0 cho trễ. Điểm Brier nhị phân là trung bình bình phương chênh lệch giữa xác suất và kết quả. Trong ví dụ, 78 lần sai lệch bình phương 0,01 và 22 lần 0,81 cho điểm 0,186. Điểm này còn phản ánh khả năng phân biệt giữa các trường hợp. Nếu học hàm hiệu chỉnh, hãy dùng dữ liệu riêng rồi đánh giá lại trên tập chưa dùng, theo từng tuyến và nhóm xác suất.</p>
+<h2>Đọc thêm</h2>
+<ul><li><a href="https://vneconomics.com/chi-phi-ai-moi-tac-vu/">Mô hình AI giá rẻ có giảm chi phí mỗi tác vụ thành công?</a></li><li><a href="https://vneconomics.com/ai-sang-loc-tai-lieu-khoa-hoc/">AI sàng lọc tài liệu khoa học có bỏ sót nghiên cứu phù hợp?</a></li></ul>

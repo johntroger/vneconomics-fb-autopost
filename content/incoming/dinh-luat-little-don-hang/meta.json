@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "dinh-luat-little-don-hang",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2026-12-29T05:31:23+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Định luật Little giúp ước tính thời gian xử lý đơn hàng",
+    "en": "Little’s law: How long does an order spend in the warehouse?",
+    "zh": "用利特尔定律估算订单在仓库停留多久"
+  },
+  "excerpt": {
+    "vi": "Dùng số đơn đang xử lý và tốc độ hoàn tất để ước tính thời gian từ khi nhận đơn tới bàn giao, đồng thời kiểm tra giới hạn của phép tính.",
+    "en": "Use average work in progress and throughput to estimate order time from acceptance to dispatch and check when a steady estimate breaks down.",
+    "zh": "根据平均在制订单量和吞吐率估算从接单到交运的时间，区分等待与操作时间，并检查系统是否稳定。"
+  },
+  "tldr": {
+    "vi": "Mỗi nhân viên chỉ mất vài phút để đóng một kiện hàng. Vì sao một đơn lại nằm trong kho tới nhiều giờ? Đồng hồ của khách chạy cả khi đơn đang chờ lấy hàng, chờ kiểm tra và chờ đến lượt đóng gói.",
+    "en": "Packing a parcel takes minutes, yet the order spends hours in the warehouse. The customer’s clock keeps running while the order waits for picking, inspection and a place at the packing bench.",
+    "zh": "打包只要几分钟，为什么订单会在仓库停留几小时？等待拣货、检查和包装时，顾客的时钟仍在走。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Định luật Little giúp ước tính thời gian xử lý đơn hàng",
+      "en": "Little’s law: How long does an order spend in the warehouse?",
+      "zh": "用利特尔定律估算订单在仓库停留多久"
+    },
+    "description": {
+      "vi": "Dùng số đơn đang xử lý và tốc độ hoàn tất để ước tính thời gian từ khi nhận đơn tới bàn giao, đồng thời kiểm tra giới hạn của phép tính.",
+      "en": "Use average work in progress and throughput to estimate order time from acceptance to dispatch and check when a steady estimate breaks down.",
+      "zh": "根据平均在制订单量和吞吐率估算从接单到交运的时间，区分等待与操作时间，并检查系统是否稳定。"
+    }
+  },
+  "featured_image": {
+    "file": "dinh-luat-little-don-hang-cover.webp",
+    "alt": {
+      "vi": "Kiện hàng chờ trước bàn đóng gói dưới đồng hồ lớn.",
+      "en": "Parcels waiting at a packing station under a large clock.",
+      "zh": "包裹在大钟下的包装台前排队。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Với trung bình 120 đơn và 30 đơn hoàn tất mỗi giờ, thời gian trung bình là mấy giờ?",
+        "a": "120 đơn chia cho 30 đơn mỗi giờ bằng bốn giờ, tính cả thời gian chờ."
+      }
+    ],
+    "en": [
+      {
+        "q": "With 120 orders on average and 30 departures per hour, how many hours does an order spend inside on average?",
+        "a": "Dividing 120 orders by 30 orders per hour gives four hours including waiting."
+      }
+    ],
+    "zh": [
+      {
+        "q": "平均120单，每小时完成30单，平均停留几小时？",
+        "a": "120除以30等于四小时，包括等待时间。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Định luật Little",
+        "publisher": "Little and Graves",
+        "url": "https://web.eng.ucsd.edu/~massimo/ECE158A/Handouts_files/Little.pdf",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "en": [
+      {
+        "title": "Little’s law",
+        "publisher": "Little and Graves",
+        "url": "https://web.eng.ucsd.edu/~massimo/ECE158A/Handouts_files/Little.pdf",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "zh": [
+      {
+        "title": "利特尔定律",
+        "publisher": "Little and Graves",
+        "url": "https://web.eng.ucsd.edu/~massimo/ECE158A/Handouts_files/Little.pdf",
+        "accessed_at": "2026-12-29"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Với trung bình 120 đơn và 30 đơn hoàn tất mỗi giờ, thời gian trung bình là mấy giờ?",
+      "options": [
+        "2",
+        "3",
+        "5",
+        "4"
+      ],
+      "correctIndex": 3,
+      "explanation": "120 đơn chia cho 30 đơn mỗi giờ bằng bốn giờ, tính cả thời gian chờ.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "With 120 orders on average and 30 departures per hour, how many hours does an order spend inside on average?",
+      "options": [
+        "2",
+        "3",
+        "5",
+        "4"
+      ],
+      "correctIndex": 3,
+      "explanation": "Dividing 120 orders by 30 orders per hour gives four hours including waiting.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "平均120单，每小时完成30单，平均停留几小时？",
+      "options": [
+        "2",
+        "3",
+        "5",
+        "4"
+      ],
+      "correctIndex": 3,
+      "explanation": "120除以30等于四小时，包括等待时间。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

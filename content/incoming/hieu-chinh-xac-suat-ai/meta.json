@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "hieu-chinh-xac-suat-ai",
+  "pillar_slug": "ai-cong-nghe",
+  "published_at": "2026-12-29T05:31:23+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "AI dự báo xác suất 90% thì nên hiểu thế nào?",
+    "en": "What does a 90% AI probability mean?",
+    "zh": "AI预测概率为90%意味着什么？"
+  },
+  "excerpt": {
+    "vi": "Kiểm tra hiệu chỉnh xác suất bằng cách gom các dự báo gần nhau, đối chiếu tần suất thực tế và đọc điểm Brier cho kết quả nhị phân.",
+    "en": "Group similar predictions, compare observed frequencies with predicted probabilities and calculate a binary Brier score for on-time deliveries.",
+    "zh": "将相似预测分组，对照实际发生频率，阅读概率校准图，并用准时送达案例计算二分类布里尔分数。"
+  },
+  "tldr": {
+    "vi": "Một nhân viên thấy đơn hàng được gắn xác suất giao đúng hẹn 90%. Đơn ấy cuối cùng lại trễ. Một lần trễ chưa đủ để kết luận hệ thống sai về xác suất. Hãy xem điều gì xảy ra trên nhiều đơn nhận mức dự báo tương tự.",
+    "en": "A shipment gets a 90% chance of arriving on time. It arrives late. A single delay cannot establish whether the probability was calibrated. Examine outcomes across many orders given comparable forecasts.",
+    "zh": "系统预测一单准时送达的概率为90%，结果却迟到。单次迟到无法判断概率是否校准。应查看大量预测相近的订单。"
+  },
+  "seo": {
+    "title": {
+      "vi": "AI dự báo xác suất 90% thì nên hiểu thế nào?",
+      "en": "What does a 90% AI probability mean?",
+      "zh": "AI预测概率为90%意味着什么？"
+    },
+    "description": {
+      "vi": "Kiểm tra hiệu chỉnh xác suất bằng cách gom các dự báo gần nhau, đối chiếu tần suất thực tế và đọc điểm Brier cho kết quả nhị phân.",
+      "en": "Group similar predictions, compare observed frequencies with predicted probabilities and calculate a binary Brier score for on-time deliveries.",
+      "zh": "将相似预测分组，对照实际发生频率，阅读概率校准图，并用准时送达案例计算二分类布里尔分数。"
+    }
+  },
+  "featured_image": {
+    "file": "hieu-chinh-xac-suat-ai-cover.webp",
+    "alt": {
+      "vi": "Cán cân đặt đồng hồ xác suất đối diện các kết quả quan sát.",
+      "en": "A scale compares a probability dial with observed outcomes.",
+      "zh": "天平两侧分别是概率表盘和观测结果。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Chênh lệch giữa xác suất dự báo và tỷ lệ đúng hẹn là bao nhiêu điểm phần trăm?",
+        "a": "90% trừ 78% bằng 12 điểm phần trăm trong nhóm quan sát."
+      }
+    ],
+    "en": [
+      {
+        "q": "How many percentage points separate the forecast from observed timely arrivals?",
+        "a": "90% minus 78% gives a gap of 12 percentage points in this group."
+      }
+    ],
+    "zh": [
+      {
+        "q": "预测与实际准时率相差几个百分点？",
+        "a": "90%减78%等于12个百分点。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Hiệu chỉnh xác suất",
+        "publisher": "scikit-learn",
+        "url": "https://scikit-learn.org/stable/modules/calibration.html",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "en": [
+      {
+        "title": "Probability calibration",
+        "publisher": "scikit-learn",
+        "url": "https://scikit-learn.org/stable/modules/calibration.html",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "zh": [
+      {
+        "title": "概率校准",
+        "publisher": "scikit-learn",
+        "url": "https://scikit-learn.org/stable/modules/calibration.html",
+        "accessed_at": "2026-12-29"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Chênh lệch giữa xác suất dự báo và tỷ lệ đúng hẹn là bao nhiêu điểm phần trăm?",
+      "options": [
+        "12",
+        "10",
+        "22",
+        "78"
+      ],
+      "correctIndex": 0,
+      "explanation": "90% trừ 78% bằng 12 điểm phần trăm trong nhóm quan sát.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "How many percentage points separate the forecast from observed timely arrivals?",
+      "options": [
+        "12",
+        "10",
+        "22",
+        "78"
+      ],
+      "correctIndex": 0,
+      "explanation": "90% minus 78% gives a gap of 12 percentage points in this group.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "预测与实际准时率相差几个百分点？",
+      "options": [
+        "12",
+        "10",
+        "22",
+        "78"
+      ],
+      "correctIndex": 0,
+      "explanation": "90%减78%等于12个百分点。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

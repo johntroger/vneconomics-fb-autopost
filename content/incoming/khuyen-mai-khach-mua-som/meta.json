@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "khuyen-mai-khach-mua-som",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2026-12-29T05:31:23+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Khuyến mãi tăng nhu cầu hay chỉ khiến khách mua sớm hơn?",
+    "en": "Do discounts create demand or bring purchases forward?",
+    "zh": "促销增加了需求，还是让顾客提前购买？"
+  },
+  "excerpt": {
+    "vi": "Đo doanh số cả trước, trong và sau đợt giảm giá để nhận ra hiện tượng khách mua tích trữ và kiểm tra phần lợi nhuận thực sự tăng thêm.",
+    "en": "Compare sales before, during and after a promotion to spot stockpiling and estimate whether the campaign added contribution over a buying cycle.",
+    "zh": "对照促销前后多个星期的销量，判断顾客是否囤货，并按实际成交价格估算一个复购周期内的贡献利润。"
+  },
+  "tldr": {
+    "vi": "Một cửa hàng bán hết nước giặt ngay cuối tuần giảm giá. Ba tuần sau, quầy hàng gần như vắng khách. Với sản phẩm dùng dần, một lần mua nhiều có thể thay thế lần mua kế tiếp. Nghiên cứu của Aschersleben và Steiner xem xét cả tác động tích trữ khi phân tích khuyến mãi.",
+    "en": "Laundry detergent sells out over a discount weekend. The aisle stays quiet for three weeks. For goods used gradually, buying extra today may replace the next trip. Aschersleben and Steiner consider stockpiling when analyzing promotional effects.",
+    "zh": "洗衣液在促销周末卖光，随后三周货架前却很冷清。对逐渐消耗的商品，一次多买可能代替下次购买。相关促销研究也考虑了囤货效应。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Khuyến mãi tăng nhu cầu hay chỉ khiến khách mua sớm hơn?",
+      "en": "Do discounts create demand or bring purchases forward?",
+      "zh": "促销增加了需求，还是让顾客提前购买？"
+    },
+    "description": {
+      "vi": "Đo doanh số cả trước, trong và sau đợt giảm giá để nhận ra hiện tượng khách mua tích trữ và kiểm tra phần lợi nhuận thực sự tăng thêm.",
+      "en": "Compare sales before, during and after a promotion to spot stockpiling and estimate whether the campaign added contribution over a buying cycle.",
+      "zh": "对照促销前后多个星期的销量，判断顾客是否囤货，并按实际成交价格估算一个复购周期内的贡献利润。"
+    }
+  },
+  "featured_image": {
+    "file": "khuyen-mai-khach-mua-som-cover.webp",
+    "alt": {
+      "vi": "Giỏ hàng đầy sản phẩm giảm giá bên cạnh các tờ lịch.",
+      "en": "A cart of discounted household goods beside calendar pages.",
+      "zh": "装满折扣商品的购物车和日历。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Cả bốn tuần cửa hàng khuyến mãi bán vượt bao nhiêu chai?",
+        "a": "Tổng 410 chai so với 400 chai của cửa hàng đối chứng, chênh 10 chai."
+      }
+    ],
+    "en": [
+      {
+        "q": "How many more bottles did the promoted shop sell over four weeks?",
+        "a": "The promoted store sold 410 against 400 at the comparison store, a difference of ten."
+      }
+    ],
+    "zh": [
+      {
+        "q": "促销店四周一共多卖多少瓶？",
+        "a": "促销店410瓶，对照店400瓶，相差10瓶。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Tác động của khuyến mãi và tích trữ",
+        "publisher": "EconStor",
+        "url": "https://www.econstor.eu/bitstream/10419/309850/1/s11573-022-01083-y.pdf",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "en": [
+      {
+        "title": "Promotional effects and stockpiling",
+        "publisher": "EconStor",
+        "url": "https://www.econstor.eu/bitstream/10419/309850/1/s11573-022-01083-y.pdf",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "zh": [
+      {
+        "title": "促销与囤货研究",
+        "publisher": "EconStor",
+        "url": "https://www.econstor.eu/bitstream/10419/309850/1/s11573-022-01083-y.pdf",
+        "accessed_at": "2026-12-29"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Cả bốn tuần cửa hàng khuyến mãi bán vượt bao nhiêu chai?",
+      "options": [
+        "70",
+        "80",
+        "180",
+        "10"
+      ],
+      "correctIndex": 3,
+      "explanation": "Tổng 410 chai so với 400 chai của cửa hàng đối chứng, chênh 10 chai.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "How many more bottles did the promoted shop sell over four weeks?",
+      "options": [
+        "70",
+        "80",
+        "180",
+        "10"
+      ],
+      "correctIndex": 3,
+      "explanation": "The promoted store sold 410 against 400 at the comparison store, a difference of ten.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "促销店四周一共多卖多少瓶？",
+      "options": [
+        "70",
+        "80",
+        "180",
+        "10"
+      ],
+      "correctIndex": 3,
+      "explanation": "促销店410瓶，对照店400瓶，相差10瓶。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

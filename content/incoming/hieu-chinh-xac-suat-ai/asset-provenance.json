@@ -1,0 +1,10 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "VNEconomics editorial illustration, wide panoramic landscape 1.91:1. AI chip beside a balance scale weighing a probability dial against observed outcomes represented by a tray of teal and coral counters. Exquisite layered cut paper diorama, ivory background, navy teal coral palette, soft shadows, clear silhouettes at thumbnail size. Keep key objects center crop safe. No words letters numbers logos or watermark.",
+  "output": "images/hieu-chinh-xac-suat-ai-cover.webp",
+  "width": 1200,
+  "height": 630,
+  "quality": 86,
+  "bytes": 121222,
+  "format": "WebP"
+}
