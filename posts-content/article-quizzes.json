@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T22:14:08.343Z",
+  "updatedAt": "2026-12-28T22:34:24.037Z",
   "items": [
     {
       "slug": "y-nghia-thong-ke-tac-dong-thuc-te",
@@ -3058,6 +3058,53 @@
       }
     },
     {
+      "slug": "san-thuong-mai-hai-phia",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "Sàn mới nên thu hút người bán hay người mua trước?",
+        "en": "Should a new marketplace recruit sellers or buyers first?",
+        "zh": "新平台应该先吸引卖家还是买家？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Bao nhiêu yêu cầu không có báo giá hợp lệ?",
+          "options": [
+            "15",
+            "40",
+            "36",
+            "60"
+          ],
+          "correctIndex": 1,
+          "explanation": "Trong 100 yêu cầu có 60 yêu cầu nhận báo giá, còn 40 chưa được đáp ứng.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "How many requests received no valid quote?",
+          "options": [
+            "15",
+            "40",
+            "36",
+            "60"
+          ],
+          "correctIndex": 1,
+          "explanation": "Sixty of 100 received a quote, leaving 40 without one.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "多少次请求没有有效报价？",
+          "options": [
+            "15",
+            "40",
+            "36",
+            "60"
+          ],
+          "correctIndex": 1,
+          "explanation": "100次中60次收到报价，剩余40次。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
       "slug": "roi-nha-cung-cap-phan-mem",
       "pillar_slug": "kinh-te-so",
       "title": {
@@ -4891,6 +4938,53 @@
       }
     },
     {
+      "slug": "khuyen-mai-khach-mua-som",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "Khuyến mãi tăng nhu cầu hay chỉ khiến khách mua sớm hơn?",
+        "en": "Do discounts create demand or bring purchases forward?",
+        "zh": "促销增加了需求，还是让顾客提前购买？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Cả bốn tuần cửa hàng khuyến mãi bán vượt bao nhiêu chai?",
+          "options": [
+            "70",
+            "80",
+            "180",
+            "10"
+          ],
+          "correctIndex": 3,
+          "explanation": "Tổng 410 chai so với 400 chai của cửa hàng đối chứng, chênh 10 chai.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "How many more bottles did the promoted shop sell over four weeks?",
+          "options": [
+            "70",
+            "80",
+            "180",
+            "10"
+          ],
+          "correctIndex": 3,
+          "explanation": "The promoted store sold 410 against 400 at the comparison store, a difference of ten.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "促销店四周一共多卖多少瓶？",
+          "options": [
+            "70",
+            "80",
+            "180",
+            "10"
+          ],
+          "correctIndex": 3,
+          "explanation": "促销店410瓶，对照店400瓶，相差10瓶。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
       "slug": "khao-sat-khach-cu-khach-moi",
       "pillar_slug": "nghien-cuu-khoa-hoc",
       "title": {
@@ -5028,6 +5122,147 @@
           "correctIndex": 1,
           "explanation": "完成率为450 / 1,000 = 45%，但比例本身不说明放弃的原因。",
           "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "hreflang-website-da-ngon-ngu",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "Hreflang giúp Google chọn bản ngôn ngữ nào cho website?",
+        "en": "Hreflang for multilingual sites: Which page should appear?",
+        "zh": "多语言网站如何用hreflang标记对应网页？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Ba trang mỗi trang khai báo ba phiên bản thì có bao nhiêu vị trí cần kiểm tra?",
+          "options": [
+            "3",
+            "6",
+            "9",
+            "12"
+          ],
+          "correctIndex": 2,
+          "explanation": "Ba hàng nhân ba cột bằng chín, tính cả tham chiếu tới chính mỗi trang.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "How many entries should you inspect across three pages listing three editions each?",
+          "options": [
+            "3",
+            "6",
+            "9",
+            "12"
+          ],
+          "correctIndex": 2,
+          "explanation": "Three rows times three columns gives nine, including each page’s self-reference.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "三页各列三个版本，共检查几处？",
+          "options": [
+            "3",
+            "6",
+            "9",
+            "12"
+          ],
+          "correctIndex": 2,
+          "explanation": "三行三列共九处，包括页面自身。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
+      "slug": "hieu-ung-bullwhip",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "Hiệu ứng Bullwhip khiến đơn đặt hàng biến động mạnh ra sao?",
+        "en": "The bullwhip effect: Why orders swing more than sales",
+        "zh": "牛鞭效应为何让订单比销售波动更大？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Tổng lượng đặt trong bốn tuần là bao nhiêu thùng?",
+          "options": [
+            "380",
+            "420",
+            "400",
+            "480"
+          ],
+          "correctIndex": 2,
+          "explanation": "80 cộng 140 cộng 60 cộng 120 bằng 400, dù lượng đặt từng tuần biến động mạnh.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "How many cartons were ordered across four weeks?",
+          "options": [
+            "380",
+            "420",
+            "400",
+            "480"
+          ],
+          "correctIndex": 2,
+          "explanation": "80 plus 140 plus 60 plus 120 gives 400 despite the weekly swings.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "四周共订多少箱？",
+          "options": [
+            "380",
+            "420",
+            "400",
+            "480"
+          ],
+          "correctIndex": 2,
+          "explanation": "80加140加60加120等于400。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "hieu-chinh-xac-suat-ai",
+      "pillar_slug": "ai-cong-nghe",
+      "title": {
+        "vi": "AI dự báo xác suất 90% thì nên hiểu thế nào?",
+        "en": "What does a 90% AI probability mean?",
+        "zh": "AI预测概率为90%意味着什么？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Chênh lệch giữa xác suất dự báo và tỷ lệ đúng hẹn là bao nhiêu điểm phần trăm?",
+          "options": [
+            "12",
+            "10",
+            "22",
+            "78"
+          ],
+          "correctIndex": 0,
+          "explanation": "90% trừ 78% bằng 12 điểm phần trăm trong nhóm quan sát.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "How many percentage points separate the forecast from observed timely arrivals?",
+          "options": [
+            "12",
+            "10",
+            "22",
+            "78"
+          ],
+          "correctIndex": 0,
+          "explanation": "90% minus 78% gives a gap of 12 percentage points in this group.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "预测与实际准时率相差几个百分点？",
+          "options": [
+            "12",
+            "10",
+            "22",
+            "78"
+          ],
+          "correctIndex": 0,
+          "explanation": "90%减78%等于12个百分点。",
+          "diagnosticTag": "bay-ky-thuat"
         }
       }
     },
@@ -5502,6 +5737,100 @@
       }
     },
     {
+      "slug": "dinh-luat-little-don-hang",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "Định luật Little giúp ước tính thời gian xử lý đơn hàng",
+        "en": "Little’s law: How long does an order spend in the warehouse?",
+        "zh": "用利特尔定律估算订单在仓库停留多久"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Với trung bình 120 đơn và 30 đơn hoàn tất mỗi giờ, thời gian trung bình là mấy giờ?",
+          "options": [
+            "2",
+            "3",
+            "5",
+            "4"
+          ],
+          "correctIndex": 3,
+          "explanation": "120 đơn chia cho 30 đơn mỗi giờ bằng bốn giờ, tính cả thời gian chờ.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "With 120 orders on average and 30 departures per hour, how many hours does an order spend inside on average?",
+          "options": [
+            "2",
+            "3",
+            "5",
+            "4"
+          ],
+          "correctIndex": 3,
+          "explanation": "Dividing 120 orders by 30 orders per hour gives four hours including waiting.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "平均120单，每小时完成30单，平均停留几小时？",
+          "options": [
+            "2",
+            "3",
+            "5",
+            "4"
+          ],
+          "correctIndex": 3,
+          "explanation": "120除以30等于四小时，包括等待时间。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
+      "slug": "diem-sao-va-so-luot-danh-gia",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "Sản phẩm 4,9 sao có thực sự tốt hơn sản phẩm 4,6 sao?",
+        "en": "Is a 4.9-star product really better than a 4.6-star one?",
+        "zh": "评分4.9的商品一定比4.6的好吗？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Sau một lượt một sao, điểm mẫu A xấp xỉ bao nhiêu?",
+          "options": [
+            "4,55",
+            "4,60",
+            "4,90",
+            "5,00"
+          ],
+          "correctIndex": 0,
+          "explanation": "Tổng mới 50 chia 11 được khoảng 4,55 điểm.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "What does A average after one more one-star review?",
+          "options": [
+            "4.55",
+            "4.60",
+            "4.90",
+            "5.00"
+          ],
+          "correctIndex": 0,
+          "explanation": "The new total of 50 divided by eleven gives approximately 4.55.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "甲新增一条一星评价后均分约多少？",
+          "options": [
+            "4.55",
+            "4.60",
+            "4.90",
+            "5.00"
+          ],
+          "correctIndex": 0,
+          "explanation": "总分50除以11约为4.55。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
       "slug": "diem-hai-long-thay-doi-nguoi-tra-loi",
       "pillar_slug": "nghien-cuu-khoa-hoc",
       "title": {
@@ -5639,6 +5968,53 @@
           "correctIndex": 1,
           "explanation": "运费25000加验货10000和包装5000，合计40000。",
           "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "chi-phi-ai-moi-tac-vu",
+      "pillar_slug": "ai-cong-nghe",
+      "title": {
+        "vi": "Mô hình AI giá rẻ có giảm chi phí mỗi tác vụ thành công?",
+        "en": "Does a cheaper AI model cost less per successful task?",
+        "zh": "低价AI模型能降低每个成功任务的成本吗？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Chi phí mỗi mô tả đạt chuẩn của B là bao nhiêu đồng?",
+          "options": [
+            "1.000",
+            "2.000",
+            "1.800",
+            "2.500"
+          ],
+          "correctIndex": 1,
+          "explanation": "Tổng 180.000 đồng chia cho 90 kết quả được chấp nhận bằng 2.000 đồng.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "How many VND does B spend per accepted description?",
+          "options": [
+            "1,000",
+            "2,000",
+            "1,800",
+            "2,500"
+          ],
+          "correctIndex": 1,
+          "explanation": "Divide total spending of 180,000 by 90 accepted results to obtain 2,000.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "乙每条合格描述成本是多少越南盾？",
+          "options": [
+            "1000",
+            "2000",
+            "1800",
+            "2500"
+          ],
+          "correctIndex": 1,
+          "explanation": "总成本180000除以90，得到2000。",
+          "diagnosticTag": "bay-ky-thuat"
         }
       }
     },
@@ -6109,6 +6485,100 @@
           "correctIndex": 1,
           "explanation": "18 − 4 = 14，14 / 20 = 70%；来源权威与有效性仍需检查。",
           "diagnosticTag": "ao-giac-ai"
+        }
+      }
+    },
+    {
+      "slug": "ai-tim-khoang-trong-nghien-cuu",
+      "pillar_slug": "nghien-cuu-khoa-hoc",
+      "title": {
+        "vi": "Dùng AI tìm khoảng trống nghiên cứu mà không bỏ sót bằng chứng",
+        "en": "Using AI to find a research gap: Test the claim first",
+        "zh": "用AI寻找研究空白，如何核实证据？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Trong ví dụ, bao nhiêu bài trong tập 12 bài ban đầu đo khả năng tự viết sau bốn tuần?",
+          "options": [
+            "1",
+            "4",
+            "8",
+            "0"
+          ],
+          "correctIndex": 3,
+          "explanation": "Không bài nào trong tập ban đầu đo kết quả đó. Kết luận chỉ có hiệu lực trong phạm vi tìm kiếm đã mô tả.",
+          "diagnosticTag": "ao-giac-ai"
+        },
+        "en": {
+          "prompt": "How many of the original twelve papers tested independent writing after four weeks?",
+          "options": [
+            "1",
+            "4",
+            "8",
+            "0"
+          ],
+          "correctIndex": 3,
+          "explanation": "None in the initial set measured that outcome. The search scope limits the conclusion.",
+          "diagnosticTag": "ao-giac-ai"
+        },
+        "zh": {
+          "prompt": "最初12篇中有几篇测量四周后的独立写作能力？",
+          "options": [
+            "1",
+            "4",
+            "8",
+            "0"
+          ],
+          "correctIndex": 3,
+          "explanation": "原始集合中没有论文测量这一结果，结论仅限已说明的检索范围。",
+          "diagnosticTag": "ao-giac-ai"
+        }
+      }
+    },
+    {
+      "slug": "ai-sang-loc-tai-lieu-khoa-hoc",
+      "pillar_slug": "nghien-cuu-khoa-hoc",
+      "title": {
+        "vi": "AI sàng lọc tài liệu khoa học có bỏ sót nghiên cứu phù hợp?",
+        "en": "AI screening for systematic reviews: What did the tool miss?",
+        "zh": "AI筛选系统综述文献时会漏掉哪些研究？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Bao nhiêu bản cần đọc toàn văn đã bị AI đề nghị loại?",
+          "options": [
+            "10",
+            "14",
+            "4",
+            "36"
+          ],
+          "correctIndex": 2,
+          "explanation": "Người duyệt chọn 40 bản, AI giữ được 36 trong số đó nên bỏ sót bốn bản.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "How many records needing full text did AI propose excluding?",
+          "options": [
+            "10",
+            "14",
+            "4",
+            "36"
+          ],
+          "correctIndex": 2,
+          "explanation": "Reviewers selected 40. The tool retained 36 of them and missed four.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "AI建议排除的记录中有多少应继续阅读全文？",
+          "options": [
+            "10",
+            "14",
+            "4",
+            "36"
+          ],
+          "correctIndex": 2,
+          "explanation": "人工选了40条，AI保留其中36条，漏掉4条。",
+          "diagnosticTag": "nham-lan-khai-niem"
         }
       }
     },
