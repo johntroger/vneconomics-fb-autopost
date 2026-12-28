@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T03:20:30.741Z",
+  "updatedAt": "2026-12-28T12:01:15.181Z",
   "items": [
     {
       "slug": "y-nghia-thong-ke-tac-dong-thuc-te",
@@ -46,6 +46,53 @@
           "correctIndex": 1,
           "explanation": "统计证据与实际价值回答不同问题，应把大小和不确定性与实施标准比较。",
           "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "xu-ly-du-lieu-thieu",
+      "pillar_slug": "nghien-cuu-khoa-hoc",
+      "title": {
+        "vi": "Xử lý dữ liệu thiếu có nên xóa mọi dòng chưa đầy đủ?",
+        "en": "Missing data: Should you drop every incomplete row?",
+        "zh": "处理缺失数据时应该删除所有不完整记录吗？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Nếu nhóm thiếu chi trung bình 700 nghìn đồng, mức trung bình chung tính bằng nghìn đồng là bao nhiêu?",
+          "options": [
+            "460",
+            "500",
+            "540",
+            "600"
+          ],
+          "correctIndex": 2,
+          "explanation": "Lấy 80 nhân 500 cộng 20 nhân 700 rồi chia 100, được 540 nghìn đồng.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "If the missing group averages 700 thousand VND, what is the overall mean in thousands?",
+          "options": [
+            "460",
+            "500",
+            "540",
+            "600"
+          ],
+          "correctIndex": 2,
+          "explanation": "Multiply 80 by 500 and 20 by 700, add and divide by 100 to obtain 540.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "若缺失组均值为700千越南盾，总体均值为多少千越南盾？",
+          "options": [
+            "460",
+            "500",
+            "540",
+            "600"
+          ],
+          "correctIndex": 2,
+          "explanation": "80乘500加20乘700，再除以100，得到540。",
+          "diagnosticTag": "bay-ky-thuat"
         }
       }
     },
@@ -2823,6 +2870,53 @@
       }
     },
     {
+      "slug": "seo-san-pham-het-hang",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "SEO sản phẩm hết hàng nên giữ hay xóa trang?",
+        "en": "Out-of-stock SEO: Should you keep the product page?",
+        "zh": "商品缺货时，应该保留还是删除页面？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Có bốn cỡ, một cỡ hết tạm thời. Bao nhiêu cỡ còn được đặt ngay?",
+          "options": [
+            "0",
+            "1",
+            "3",
+            "4"
+          ],
+          "correctIndex": 2,
+          "explanation": "Ba cỡ còn hàng vẫn bán được. Trạng thái cần áp dụng đúng biến thể.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "Of four sizes, one is temporarily unavailable. How many can ship now?",
+          "options": [
+            "0",
+            "1",
+            "3",
+            "4"
+          ],
+          "correctIndex": 2,
+          "explanation": "Three sizes remain available. Apply stock status to the affected variant.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "四个尺码中一个暂时缺货，几个可以立即购买？",
+          "options": [
+            "0",
+            "1",
+            "3",
+            "4"
+          ],
+          "correctIndex": 2,
+          "explanation": "剩余三个仍可购买，应按具体规格标记库存。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
       "slug": "schneider-du-lieu-kinh-te-tuan-hoan",
       "pillar_slug": "kinh-te-so",
       "title": {
@@ -2866,6 +2960,53 @@
           "correctIndex": 2,
           "explanation": "产量和运营条件会影响总消耗量。在将改进归因于数字化之前，需要确保在可比条件下进行评估。",
           "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "roi-nha-cung-cap-phan-mem",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "Vendor lock-in có thể lộ ra sau lần xuất dữ liệu đầu tiên",
+        "en": "Vendor lock-in: Can your team work after a data export?",
+        "zh": "供应商锁定：导出数据后还能继续工作吗？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Có bao nhiêu phiếu cần tệp nhưng chưa mở được tệp?",
+          "options": [
+            "8",
+            "12",
+            "20",
+            "80"
+          ],
+          "correctIndex": 0,
+          "explanation": "Trong 20 phiếu cần tệp, 12 phiếu mở được, còn 8 phiếu cần sửa.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "How many tickets requiring attachments still lack working files?",
+          "options": [
+            "8",
+            "12",
+            "20",
+            "80"
+          ],
+          "correctIndex": 0,
+          "explanation": "Of 20 relevant tickets, 12 work and eight need repair.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "需要附件却无法打开的工单有几张？",
+          "options": [
+            "8",
+            "12",
+            "20",
+            "80"
+          ],
+          "correctIndex": 0,
+          "explanation": "20张中有12张可用，另外8张需要修复。",
+          "diagnosticTag": "bay-ky-thuat"
         }
       }
     },
@@ -4374,6 +4515,100 @@
       }
     },
     {
+      "slug": "kiem-tra-bien-ban-hop-ai",
+      "pillar_slug": "ai-cong-nghe",
+      "title": {
+        "vi": "AI ghi biên bản họp, ai kiểm tra quyết định và thời hạn?",
+        "en": "AI meeting notes: Who checks decisions and deadlines?",
+        "zh": "AI会议纪要由谁核对决定和截止时间？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Trong ba ý nêu trên, có bao nhiêu việc được giao đích danh và có hạn rõ ràng?",
+          "options": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "correctIndex": 1,
+          "explanation": "Chỉ có Minh nhận gọi kho trước 15 giờ. Việc giao hàng còn phụ thuộc phản hồi.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "How many tasks have both a named owner and a firm deadline?",
+          "options": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "correctIndex": 1,
+          "explanation": "Only the warehouse call is assigned and due by 3 pm. Delivery awaits confirmation.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "有几项任务同时具备明确负责人和期限？",
+          "options": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "correctIndex": 1,
+          "explanation": "只有小明下午三点前致电仓库这一项，送货还要等待确认。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "kiem-soat-thuat-ngu-dich-ai",
+      "pillar_slug": "ai-cong-nghe",
+      "title": {
+        "vi": "Kiểm soát thuật ngữ khi dịch bằng AI trong doanh nghiệp",
+        "en": "How to control terminology in AI translation",
+        "zh": "企业如何控制AI翻译中的术语偏差？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Nếu cả 12 câu đều dùng cùng một thuật ngữ sai nghĩa, bao nhiêu câu cần sửa?",
+          "options": [
+            "0",
+            "1",
+            "6",
+            "12"
+          ],
+          "correctIndex": 3,
+          "explanation": "Cần sửa cả 12 câu vì sự nhất quán không bảo đảm đúng nghĩa.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "If all 12 sentences consistently use the wrong meaning, how many need correction?",
+          "options": [
+            "0",
+            "1",
+            "6",
+            "12"
+          ],
+          "correctIndex": 3,
+          "explanation": "All 12 require correction because consistency alone cannot establish accuracy.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "12句都采用同一错误译法，需要修改几句？",
+          "options": [
+            "0",
+            "1",
+            "6",
+            "12"
+          ],
+          "correctIndex": 3,
+          "explanation": "全部12句都要改，一致性无法保证含义正确。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
       "slug": "khao-sat-khach-cu-khach-moi",
       "pillar_slug": "nghien-cuu-khoa-hoc",
       "title": {
@@ -4609,6 +4844,53 @@
       }
     },
     {
+      "slug": "gan-utm-sai",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "Gắn UTM sai làm lệch báo cáo marketing như thế nào?",
+        "en": "How UTM tagging mistakes split a campaign in GA4",
+        "zh": "UTM标记错误如何拆分同一场营销活动？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Chỉ lọc partner đã bỏ sót bao nhiêu phần trăm số phiên?",
+          "options": [
+            "20%",
+            "40%",
+            "60%",
+            "80%"
+          ],
+          "correctIndex": 1,
+          "explanation": "80 trong 200 phiên nằm dưới nhãn Partner. Chỉ gộp khi sổ chiến dịch xác nhận hai nhãn cùng nguồn.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "What share of sessions does the lowercase filter miss?",
+          "options": [
+            "20%",
+            "40%",
+            "60%",
+            "80%"
+          ],
+          "correctIndex": 1,
+          "explanation": "Partner accounts for 80 of 200 sessions. Merge only after confirming a common source in the campaign register.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "只筛选小写来源会漏掉多少会话？",
+          "options": [
+            "20%",
+            "40%",
+            "60%",
+            "80%"
+          ],
+          "correctIndex": 1,
+          "explanation": "200次中有80次使用大写开头的标签。合并前须确认两者确属同一来源。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
       "slug": "facebook-do-luong-quang-cao-thuc-nghiem",
       "pillar_slug": "digital-marketing",
       "title": {
@@ -4750,6 +5032,100 @@
       }
     },
     {
+      "slug": "doi-soat-doanh-thu-san",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "Vì sao doanh thu trên sàn khác tiền về ngân hàng?",
+        "en": "Why marketplace sales differ from bank deposits",
+        "zh": "为什么电商平台销售额与银行到账金额不同？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Khoản chuyển dự kiến là bao nhiêu triệu đồng?",
+          "options": [
+            "7,3",
+            "8,5",
+            "9,7",
+            "10"
+          ],
+          "correctIndex": 1,
+          "explanation": "Số dư trước chuyển 9,7 triệu trừ 1,2 triệu giữ lại còn 8,5 triệu.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "What is the expected payout in millions of VND?",
+          "options": [
+            "7.3",
+            "8.5",
+            "9.7",
+            "10"
+          ],
+          "correctIndex": 1,
+          "explanation": "Subtract the 1.2 million carried forward from 9.7 million to get 8.5 million.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "本期应到账多少百万越南盾？",
+          "options": [
+            "7.3",
+            "8.5",
+            "9.7",
+            "10"
+          ],
+          "correctIndex": 1,
+          "explanation": "9.7减去结转的1.2，得到8.5百万越南盾。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "do-nhat-tri-giua-nguoi-danh-gia",
+      "pillar_slug": "nghien-cuu-khoa-hoc",
+      "title": {
+        "vi": "Hai người cùng đánh giá, đo độ nhất trí bằng Kappa hay ICC?",
+        "en": "Two raters, one dataset: When to use kappa or ICC",
+        "zh": "两人评价同一批数据，该用Kappa还是ICC？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Kappa xấp xỉ bao nhiêu khi nhất trí quan sát là 0,90 và kỳ vọng là 0,82?",
+          "options": [
+            "0,08",
+            "0,44",
+            "0,82",
+            "0,90"
+          ],
+          "correctIndex": 1,
+          "explanation": "Chia phần vượt kỳ vọng 0,08 cho khoảng còn lại 0,18 được khoảng 0,44.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "What is kappa for observed agreement of 0.90 and expected agreement of 0.82?",
+          "options": [
+            "0.08",
+            "0.44",
+            "0.82",
+            "0.90"
+          ],
+          "correctIndex": 1,
+          "explanation": "Divide excess agreement of 0.08 by the remaining possible gain of 0.18 to get about 0.44.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "观察一致率0.90，预期0.82，卡帕系数约为多少？",
+          "options": [
+            "0.08",
+            "0.44",
+            "0.82",
+            "0.90"
+          ],
+          "correctIndex": 1,
+          "explanation": "超出预期的0.08除以剩余空间0.18，约为0.44。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
       "slug": "diem-hai-long-thay-doi-nguoi-tra-loi",
       "pillar_slug": "nghien-cuu-khoa-hoc",
       "title": {
@@ -4839,6 +5215,100 @@
           ],
           "correctIndex": 1,
           "explanation": "释放工时代表产能；只有真正避免支出才形成现金节省，重新分配资源也需明确目标。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "chi-phi-logistics-nguoc",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "Chi phí logistics ngược của một chiếc áo bị trả lại",
+        "en": "Reverse logistics: What does a returned jacket cost?",
+        "zh": "逆向物流成本怎么算？跟踪一件退回的外套"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Chi phí trực tiếp mỗi áo trước khi xét phần mất giá là bao nhiêu?",
+          "options": [
+            "25.000",
+            "40.000",
+            "60.000",
+            "100.000"
+          ],
+          "correctIndex": 1,
+          "explanation": "Cộng cước 25.000, kiểm hàng 10.000 và đóng gói 5.000 đồng.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "What is the direct cost in VND before any markdown?",
+          "options": [
+            "25,000",
+            "40,000",
+            "60,000",
+            "100,000"
+          ],
+          "correctIndex": 1,
+          "explanation": "Freight of 25,000 plus inspection of 10,000 and packaging of 5,000 totals 40,000.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "折价前每件直接成本为多少越南盾？",
+          "options": [
+            "25000",
+            "40000",
+            "60000",
+            "100000"
+          ],
+          "correctIndex": 1,
+          "explanation": "运费25000加验货10000和包装5000，合计40000。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "chat-luong-khach-hang-tiem-nang",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "Nhiều khách hàng tiềm năng nhưng ít đơn, vướng ở đâu?",
+        "en": "Many leads, few orders: Where does the handoff break?",
+        "zh": "潜在客户多却订单少，问题出在哪一步？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Trong số người đã trao đổi, bao nhiêu phần trăm phù hợp?",
+          "options": [
+            "18%",
+            "24%",
+            "40%",
+            "60%"
+          ],
+          "correctIndex": 2,
+          "explanation": "36 chia 90 bằng 40%. Mẫu số là số người đã trao đổi.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "What percentage of people reached qualified?",
+          "options": [
+            "18%",
+            "24%",
+            "40%",
+            "60%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Divide 36 by the 90 people reached to get 40%.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "已接通的客户中多少符合条件？",
+          "options": [
+            "18%",
+            "24%",
+            "40%",
+            "60%"
+          ],
+          "correctIndex": 2,
+          "explanation": "36除以90等于40%，分母是实际接通的人数。",
           "diagnosticTag": "nham-lan-khai-niem"
         }
       }
