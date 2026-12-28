@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T23:10:45.536Z",
+  "updatedAt": "2026-12-28T02:30:14.523Z",
   "items": [
     {
       "slug": "y-nghia-thong-ke-tac-dong-thuc-te",
@@ -379,6 +379,53 @@
       }
     },
     {
+      "slug": "tin-tai-san-so-tuan-52-2026",
+      "pillar_slug": "tin-tai-san-so",
+      "title": {
+        "vi": "Tài sản số tuần 52/2026: Bitcoin hồi 9,4% sau đáo hạn 9 tỷ USD, SBI đề xuất lập sàn tại Việt Nam",
+        "en": "Digital Assets Week 52/2026: Bitcoin Rebounds 9.4% After $9B Options Expiry, SBI Proposes Vietnam Exchange",
+        "zh": "数字资产2026年第52周报：90亿美元期权到期后比特币反弹9.4%，SBI提议在越合建交易平台"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Trong tuần 52/2026 (21–27/12), Bitcoin chốt tuần ở 49.282,20 USD đã tăng khoảng bao nhiêu phần trăm so với mức chốt ngày 21/12 (45.047,52 USD)?",
+          "options": [
+            "Tăng 2,50%",
+            "Tăng 6,15%",
+            "Tăng 9,40%",
+            "Tăng 14,60%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Từ 45.047,52 USDT ngày 21/12 lên 49.282,20 USDT ngày 27/12, Bitcoin tăng 4.234,68 USDT (+9,40%).",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "In Week 52/2026 (21–27 December), closing at $49,282.20 represented roughly what percentage gain for Bitcoin from its December 21 close ($45,047.52)?",
+          "options": [
+            "Up 2.50%",
+            "Up 6.15%",
+            "Up 9.40%",
+            "Up 14.60%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Rising from 45,047.52 USDT on December 21 to 49,282.20 USDT on December 27 equates to a +9.40% gain.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "2026年第52周（12月21日至27日），比特币收于49,282.20美元，较12月21日收盘（45,047.52美元）累计上涨约多少？",
+          "options": [
+            "上涨2.50%",
+            "上涨6.15%",
+            "上涨9.40%",
+            "上涨14.60%"
+          ],
+          "correctIndex": 2,
+          "explanation": "从12月21日的45,047.52 USDT升至12月27日的49,282.20 USDT，涨幅为9.40%。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
       "slug": "tin-tai-san-so-tuan-51-2026",
       "pillar_slug": "tin-tai-san-so",
       "title": {
@@ -469,6 +516,53 @@
           "correctIndex": 1,
           "explanation": "8.093亿美元减去2.38亿美元，净流入5.713亿美元。",
           "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "tin-tai-san-so-ngay-2026-12-28",
+      "pillar_slug": "tin-tai-san-so",
+      "title": {
+        "vi": "Tài sản số 28/12 – Độ khó đào Bitcoin giảm 5,94%, IBIT chiếm 87,8% giao dịch ngoài giờ",
+        "en": "Digital assets Dec 28 – Bitcoin mining difficulty drops 5.94%, IBIT leads extended hours",
+        "zh": "12月28日数字资产早报：比特币挖矿难度下调5.94%，IBIT主导盘后成交"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Trong tháng 12/2026, quỹ IBIT của BlackRock chiếm khoảng bao nhiêu phần trăm khối lượng giao dịch ngoài giờ của nhóm ETF Bitcoin giao ngay tại Mỹ?",
+          "options": [
+            "41,0%",
+            "62,5%",
+            "76,0%",
+            "87,8%"
+          ],
+          "correctIndex": 3,
+          "explanation": "Dữ liệu giao dịch tháng 12/2026 ghi nhận IBIT của BlackRock chiếm khoảng 87,8% tổng khối lượng phiên qua đêm của các quỹ ETF Bitcoin giao ngay tại Mỹ.",
+          "diagnosticTag": "ngu-canh-vi-mo"
+        },
+        "en": {
+          "prompt": "In December 2026, roughly what share of U.S. spot Bitcoin ETF extended-hours trading volume did BlackRock’s IBIT capture?",
+          "options": [
+            "41.0%",
+            "62.5%",
+            "76.0%",
+            "87.8%"
+          ],
+          "correctIndex": 3,
+          "explanation": "December 2026 trading data shows BlackRock’s IBIT accounted for roughly 87.8% of overnight U.S. spot Bitcoin ETF volume.",
+          "diagnosticTag": "ngu-canh-vi-mo"
+        },
+        "zh": {
+          "prompt": "2026年12月，贝莱德IBIT约占美国比特币现货ETF延长时段成交量的多少比例？",
+          "options": [
+            "41.0%",
+            "62.5%",
+            "76.0%",
+            "87.8%"
+          ],
+          "correctIndex": 3,
+          "explanation": "2026年12月交易数据显示，贝莱德IBIT占据美国比特币现货ETF夜盘成交量的约87.8%。",
+          "diagnosticTag": "ngu-canh-vi-mo"
         }
       }
     },
@@ -1366,6 +1460,53 @@
       }
     },
     {
+      "slug": "tin-ai-tuan-52-2026",
+      "pillar_slug": "tin-tri-tue-nhan-tao",
+      "title": {
+        "vi": "Bản tin AI tuần 52/2026: Tác nhân áp đảo doanh nghiệp, 4 bang Mỹ kiện 9 hãng AI và cảnh báo an toàn y tế",
+        "en": "AI News Week 52/2026: Agents Dominate Enterprise Output, 4 U.S. States Sue 9 Labs, Medical Safety Warning",
+        "zh": "AI周报2026年第52周：智能体主导企业输出，美四州起诉九家AI机构，医疗安全警示"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Trong tuần 52/2026, ngành nào ghi nhận tỷ trọng sản phẩm tác nhân cao nhất (82%) trong báo cáo Enterprise Signals của OpenAI?",
+          "options": [
+            "Tài chính – Bảo hiểm",
+            "Sản xuất",
+            "Bán lẻ",
+            "Giáo dục"
+          ],
+          "correctIndex": 1,
+          "explanation": "Báo cáo Enterprise Signals ghi nhận khối lượng công việc tác nhân dao động từ 62% ở tài chính – bảo hiểm lên tới 82% trong ngành sản xuất.",
+          "diagnosticTag": "ngu-canh-vi-mo"
+        },
+        "en": {
+          "prompt": "In OpenAI’s Enterprise Signals report highlighted during Week 52/2026, which sector recorded the highest agentic workload share at 82%?",
+          "options": [
+            "Finance and insurance",
+            "Manufacturing",
+            "Retail",
+            "Education"
+          ],
+          "correctIndex": 1,
+          "explanation": "OpenAI reported agentic workloads ranging from 62% in finance and insurance up to 82% in manufacturing.",
+          "diagnosticTag": "ngu-canh-vi-mo"
+        },
+        "zh": {
+          "prompt": "在第52周重点关注的OpenAI《Enterprise Signals》报告中，哪个行业的智能体工作负载占比最高（达82%）？",
+          "options": [
+            "金融与保险",
+            "制造业",
+            "零售业",
+            "教育行业"
+          ],
+          "correctIndex": 1,
+          "explanation": "报告显示各行业智能体占比从金融保险业的62%延伸至制造业的82%。",
+          "diagnosticTag": "ngu-canh-vi-mo"
+        }
+      }
+    },
+    {
       "slug": "tin-ai-tuan-51-2026",
       "pillar_slug": "tin-tri-tue-nhan-tao",
       "title": {
@@ -1456,6 +1597,53 @@
           "correctIndex": 2,
           "explanation": "Robin将明确任务交给Sol，开放式任务交给Opus，平均成本从1.94美元降至1.13美元。",
           "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "tin-ai-ngay-2026-12-28",
+      "pillar_slug": "tin-tri-tue-nhan-tao",
+      "title": {
+        "vi": "Bản tin AI 28/12/2026: Bài toán bộ nhớ, vốn và điện năng năm 2027, Nvidia đẩy mạnh Vera Rubin",
+        "en": "AI News Dec 28, 2026: 2027 Reality Check on Memory, Money & Megawatts as Nvidia Scales Vera Rubin",
+        "zh": "2026年12月28日AI晨报：2027年面临内存资金电力三重考验，英伟达推进Vera Rubin"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Theo phân tích triển vọng năm 2027 trên South China Morning Post, ba nút thắt cốt lõi nào đang chi phối đà mở rộng của ngành AI toàn cầu?",
+          "options": [
+            "Ngôn ngữ lập trình, cáp quang biển và tên miền",
+            "Bộ nhớ (HBM4), vốn đầu tư và công suất điện (megawatts)",
+            "Cảm biến camera, pin lithium và màn hình OLED",
+            "Thuế tiêu thụ đặc biệt, vận tải biển và kho lạnh"
+          ],
+          "correctIndex": 1,
+          "explanation": "SCMP nhận định năm 2027 sẽ là bài kiểm tra thực tế về nguồn cung bộ nhớ cao cấp (HBM4/HBM4E), tính bền vững của dòng vốn và công suất điện cho trung tâm dữ liệu.",
+          "diagnosticTag": "ngu-canh-vi-mo"
+        },
+        "en": {
+          "prompt": "According to the South China Morning Post’s 2027 outlook, what are the three primary bottlenecks shaping the next phase of the AI boom?",
+          "options": [
+            "Programming languages, subsea cables, and domain names",
+            "Advanced memory (HBM4), capital sustainability, and data center power (megawatts)",
+            "Camera sensors, lithium batteries, and OLED panels",
+            "Excise taxes, maritime freight, and cold storage"
+          ],
+          "correctIndex": 1,
+          "explanation": "SCMP frames 2027 around three core constraints: memory (HBM4/HBM4E), money (capital returns), and megawatts (data center power capacity).",
+          "diagnosticTag": "ngu-canh-vi-mo"
+        },
+        "zh": {
+          "prompt": "根据《南华早报》的2027年展望，决定全球AI热潮下一阶段扩张的三大核心瓶颈是什么？",
+          "options": [
+            "编程语言、海底光缆与域名资源",
+            "高带宽内存（HBM4）、资本可持续性与数据中心电力（兆瓦）",
+            "摄像头传感器、锂电池与OLED屏幕",
+            "消费税、海运物流与冷链仓储"
+          ],
+          "correctIndex": 1,
+          "explanation": "《南华早报》将2027年AI现实考验归纳为内存（HBM4/HBM4E）、资金回报与兆瓦级电力供应三大瓶颈。",
+          "diagnosticTag": "ngu-canh-vi-mo"
         }
       }
     },
@@ -2917,6 +3105,53 @@
       }
     },
     {
+      "slug": "kinh-te-viet-nam-tuan-52-2026",
+      "pillar_slug": "tin-kinh-te-viet-nam",
+      "title": {
+        "vi": "Kinh tế Việt Nam tuần 52/2026: Tín dụng tăng 15,5%, nhà ở xã hội vượt kế hoạch, VN-Index giảm 4,27%",
+        "en": "Vietnam Economy Week 52/2026: Credit Grows 15.5%, Social Housing Beats Target, VN-Index Drops 4.27%",
+        "zh": "越南经济2026年第52周报：信贷增长15.5%，保障房超额完成，VN指数周跌4.27%"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Trong tuần 52/2026 (21–25/12), VN-Index giảm bao nhiêu phần trăm so với phiên chốt tuần 51 (1.643,33 điểm)?",
+          "options": [
+            "Giảm 1,01%",
+            "Giảm 2,15%",
+            "Giảm 4,27%",
+            "Giảm 6,50%"
+          ],
+          "correctIndex": 2,
+          "explanation": "VN-Index lùi từ 1.643,33 điểm ngày 18/12 xuống 1.573,14 điểm ngày 25/12, tương đương giảm 70,19 điểm (-4,27%).",
+          "diagnosticTag": "ngu-canh-vi-mo"
+        },
+        "en": {
+          "prompt": "During Week 52 of 2026 (21–25 December), how much did the VN-Index fall from its Week 51 close of 1,643.33?",
+          "options": [
+            "Down 1.01%",
+            "Down 2.15%",
+            "Down 4.27%",
+            "Down 6.50%"
+          ],
+          "correctIndex": 2,
+          "explanation": "The VN-Index declined 70.19 points (-4.27%) from 1,643.33 on 18 December to 1,573.14 on 25 December.",
+          "diagnosticTag": "ngu-canh-vi-mo"
+        },
+        "zh": {
+          "prompt": "2026年第52周（12月21日至25日），VN指数较第51周收盘位（1,643.33点）下跌了多少？",
+          "options": [
+            "下跌1.01%",
+            "下跌2.15%",
+            "下跌4.27%",
+            "下跌6.50%"
+          ],
+          "correctIndex": 2,
+          "explanation": "VN指数由12月18日的1,643.33点回落至12月25日的1,573.14点，全周下跌70.19点（-4.27%）。",
+          "diagnosticTag": "ngu-canh-vi-mo"
+        }
+      }
+    },
+    {
       "slug": "kinh-te-viet-nam-tuan-51-2026",
       "pillar_slug": "tin-kinh-te-viet-nam",
       "title": {
@@ -3006,6 +3241,53 @@
           ],
           "explanation": "两个周五收盘点位分别为1,659.55和1,660.10，相差0.55点。",
           "correctIndex": 1,
+          "diagnosticTag": "ngu-canh-vi-mo"
+        }
+      }
+    },
+    {
+      "slug": "kinh-te-viet-nam-ngay-2026-12-28",
+      "pillar_slug": "tin-kinh-te-viet-nam",
+      "title": {
+        "vi": "Kinh tế 28/12: HOSE chính thức hợp nhất cổ phiếu từ HNX, dầu Brent hạ về 87 USD",
+        "en": "Vietnam, 28 December: HOSE merges HNX listed stocks, Brent crude eases to $87",
+        "zh": "越南12月28日经济晨报：HOSE正式承接HNX上市股票，布伦特原油回落至87美元"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Từ ngày 28/12/2026, sau khi hợp nhất cổ phiếu niêm yết từ HNX, HOSE phân chia danh mục thành hai bảng nào?",
+          "options": [
+            "VN30 và VNMID",
+            "Prime Board (153 mã) và Standard Board (559 mã)",
+            "Large Cap và Small Cap",
+            "Main Market và UPCoM"
+          ],
+          "correctIndex": 1,
+          "explanation": "Từ 28/12/2026, HOSE triển khai hai bảng mới gồm Prime Board (153 mã) và Standard Board (559 mã) sau khi tiếp nhận gần 300 mã từ HNX.",
+          "diagnosticTag": "ngu-canh-vi-mo"
+        },
+        "en": {
+          "prompt": "Starting 28 December 2026, after absorbing HNX listed equities, into which two boards does HOSE classify listed stocks?",
+          "options": [
+            "VN30 and VNMID",
+            "Prime Board (153 stocks) and Standard Board (559 stocks)",
+            "Large Cap and Small Cap",
+            "Main Market and UPCoM"
+          ],
+          "correctIndex": 1,
+          "explanation": "Effective 28 December 2026, HOSE operates the Prime Board (153 stocks) and Standard Board (559 stocks) following the HNX transfer.",
+          "diagnosticTag": "ngu-canh-vi-mo"
+        },
+        "zh": {
+          "prompt": "自2026年12月28日接收HNX上市股票后，HOSE将挂牌股票划分为哪两个板块？",
+          "options": [
+            "VN30与VNMID",
+            "主板Prime Board（153只）与标准板Standard Board（559只）",
+            "大盘股与小盘股",
+            "主市场与UPCoM"
+          ],
+          "correctIndex": 1,
+          "explanation": "自2026年12月28日起，HOSE正式启用153只股票的主板与559只股票的标准板架构。",
           "diagnosticTag": "ngu-canh-vi-mo"
         }
       }
