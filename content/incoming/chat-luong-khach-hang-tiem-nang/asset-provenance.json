@@ -1,0 +1,10 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "VNEconomics editorial illustration. A sales rep sorting a stack of different prospect cards into two trays, phone headset nearby. Landscape wide 1.91:1, premium tactile cut paper diorama, warm ivory background, navy teal coral, soft shadows, legible at thumbnail size, central crop safe, no text letters numbers logos or watermark.",
+  "output": "images/chat-luong-khach-hang-tiem-nang-cover.webp",
+  "width": 1200,
+  "height": 630,
+  "quality": 85,
+  "bytes": 104454,
+  "format": "WebP"
+}

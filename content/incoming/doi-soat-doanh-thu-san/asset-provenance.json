@@ -1,0 +1,10 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "VNEconomics editorial illustration. An accountant matching online shop receipts against bank deposits using a calculator, coin stacks. Landscape wide 1.91:1, premium tactile cut paper diorama, warm ivory background, navy teal coral, soft shadows, legible at thumbnail size, central crop safe, no text letters numbers logos or watermark.",
+  "output": "images/doi-soat-doanh-thu-san-cover.webp",
+  "width": 1200,
+  "height": 630,
+  "quality": 83,
+  "bytes": 139800,
+  "format": "WebP"
+}

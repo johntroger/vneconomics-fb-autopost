@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "gan-utm-sai",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2026-12-28T18:58:20+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Gắn UTM sai làm lệch báo cáo marketing như thế nào?",
+    "en": "How UTM tagging mistakes split a campaign in GA4",
+    "zh": "UTM标记错误如何拆分同一场营销活动？"
+  },
+  "excerpt": {
+    "vi": "Cách đặt utm_source, utm_medium và utm_campaign nhất quán, thử đường dẫn qua chuyển hướng và kiểm tra số phiên bị tách trong GA4.",
+    "en": "Learn how to name campaign sources, test redirects and reconcile session counts when one email campaign appears under two labels in GA4.",
+    "zh": "通过邮件推广案例学习统一来源、媒介与活动名称，检查跳转链接，并在GA4中核对因大小写不同而分开的会话。"
+  },
+  "tldr": {
+    "vi": "Một email chỉ có một nút mua hàng nhưng báo cáo lại hiện hai nguồn. Trước khi so sánh đối tác, hãy mở đường dẫn người nhận đã bấm. Google Analytics phân biệt chữ hoa và chữ thường trong giá trị tham số chiến dịch.",
+    "en": "One email campaign appears to have two referral partners. Before comparing their performance, open the links in the messages that recipients actually received. Google Analytics treats campaign parameter values as case sensitive.",
+    "zh": "同一次邮件推广出现两个合作来源。比较绩效前，先打开收件人实际收到的链接。谷歌分析会区分活动参数值的大小写。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Gắn UTM sai làm lệch báo cáo marketing như thế nào?",
+      "en": "How UTM tagging mistakes split a campaign in GA4",
+      "zh": "UTM标记错误如何拆分同一场营销活动？"
+    },
+    "description": {
+      "vi": "Cách đặt utm_source, utm_medium và utm_campaign nhất quán, thử đường dẫn qua chuyển hướng và kiểm tra số phiên bị tách trong GA4.",
+      "en": "Learn how to name campaign sources, test redirects and reconcile session counts when one email campaign appears under two labels in GA4.",
+      "zh": "通过邮件推广案例学习统一来源、媒介与活动名称，检查跳转链接，并在GA4中核对因大小写不同而分开的会话。"
+    }
+  },
+  "featured_image": {
+    "file": "gan-utm-sai-cover.webp",
+    "alt": {
+      "vi": "Kính lúp soi các nhãn chiến dịch dẫn về trang web.",
+      "en": "A magnifier over campaign tags leading to a website.",
+      "zh": "放大镜下指向网站的活动标签。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Chỉ lọc partner đã bỏ sót bao nhiêu phần trăm số phiên?",
+        "a": "80 trong 200 phiên nằm dưới nhãn Partner. Chỉ gộp khi sổ chiến dịch xác nhận hai nhãn cùng nguồn."
+      }
+    ],
+    "en": [
+      {
+        "q": "What share of sessions does the lowercase filter miss?",
+        "a": "Partner accounts for 80 of 200 sessions. Merge only after confirming a common source in the campaign register."
+      }
+    ],
+    "zh": [
+      {
+        "q": "只筛选小写来源会漏掉多少会话？",
+        "a": "200次中有80次使用大写开头的标签。合并前须确认两者确属同一来源。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Nguồn truy cập và gắn thẻ",
+        "publisher": "Google Analytics",
+        "url": "https://support.google.com/analytics/answer/11242870?hl=en",
+        "accessed_at": "2026-12-28"
+      }
+    ],
+    "en": [
+      {
+        "title": "Traffic sources and tagging",
+        "publisher": "Google Analytics",
+        "url": "https://support.google.com/analytics/answer/11242870?hl=en",
+        "accessed_at": "2026-12-28"
+      }
+    ],
+    "zh": [
+      {
+        "title": "流量来源和标记",
+        "publisher": "Google Analytics",
+        "url": "https://support.google.com/analytics/answer/11242870?hl=en",
+        "accessed_at": "2026-12-28"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Chỉ lọc partner đã bỏ sót bao nhiêu phần trăm số phiên?",
+      "options": [
+        "20%",
+        "40%",
+        "60%",
+        "80%"
+      ],
+      "correctIndex": 1,
+      "explanation": "80 trong 200 phiên nằm dưới nhãn Partner. Chỉ gộp khi sổ chiến dịch xác nhận hai nhãn cùng nguồn.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "What share of sessions does the lowercase filter miss?",
+      "options": [
+        "20%",
+        "40%",
+        "60%",
+        "80%"
+      ],
+      "correctIndex": 1,
+      "explanation": "Partner accounts for 80 of 200 sessions. Merge only after confirming a common source in the campaign register.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "只筛选小写来源会漏掉多少会话？",
+      "options": [
+        "20%",
+        "40%",
+        "60%",
+        "80%"
+      ],
+      "correctIndex": 1,
+      "explanation": "200次中有80次使用大写开头的标签。合并前须确认两者确属同一来源。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

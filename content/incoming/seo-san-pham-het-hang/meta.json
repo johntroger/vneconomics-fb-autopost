@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "seo-san-pham-het-hang",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2026-12-28T18:58:20+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "SEO sản phẩm hết hàng nên giữ hay xóa trang?",
+    "en": "Out-of-stock SEO: Should you keep the product page?",
+    "zh": "商品缺货时，应该保留还是删除页面？"
+  },
+  "excerpt": {
+    "vi": "Chọn cách xử lý URL theo tình trạng từng biến thể, khả năng nhập lại và giá trị tra cứu của trang sản phẩm khi hàng đã ngừng bán.",
+    "en": "Decide whether to keep, redirect or retire a product URL by checking variant inventory, restocking plans and the page’s remaining reference value.",
+    "zh": "从具体规格、补货计划和查询价值出发，判断何时保留商品网址、设置跳转或移除页面，并核对库存标记。"
+  },
+  "tldr": {
+    "vi": "Một đôi giày đã hết cỡ 39 nhưng cỡ 40 vẫn còn. Nếu cửa hàng xóa cả trang, người cần cỡ 40 cũng mất đường mua. Trước khi đổi URL, cần xác nhận biến thể nào hết và có kế hoạch nhập lại hay chưa.",
+    "en": "A shopper wants size 40. Size 39 sold out yesterday. Removing the whole product page closes the door on both shoppers. Ask inventory staff which variant ran out and whether another shipment is confirmed before changing the URL.",
+    "zh": "一款鞋的39码售罄，40码还有库存。删除整个页面会让需要40码的顾客也无法购买。调整网址前，先向仓库确认具体缺货规格和补货计划。"
+  },
+  "seo": {
+    "title": {
+      "vi": "SEO sản phẩm hết hàng nên giữ hay xóa trang?",
+      "en": "Out-of-stock SEO: Should you keep the product page?",
+      "zh": "商品缺货时，应该保留还是删除页面？"
+    },
+    "description": {
+      "vi": "Chọn cách xử lý URL theo tình trạng từng biến thể, khả năng nhập lại và giá trị tra cứu của trang sản phẩm khi hàng đã ngừng bán.",
+      "en": "Decide whether to keep, redirect or retire a product URL by checking variant inventory, restocking plans and the page’s remaining reference value.",
+      "zh": "从具体规格、补货计划和查询价值出发，判断何时保留商品网址、设置跳转或移除页面，并核对库存标记。"
+    }
+  },
+  "featured_image": {
+    "file": "seo-san-pham-het-hang-cover.webp",
+    "alt": {
+      "vi": "Kệ giày trống với đồng hồ và kiện hàng sắp đến.",
+      "en": "An empty shoe display with a clock and incoming parcel.",
+      "zh": "空鞋架旁的时钟和即将送达的包裹。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Có bốn cỡ, một cỡ hết tạm thời. Bao nhiêu cỡ còn được đặt ngay?",
+        "a": "Ba cỡ còn hàng vẫn bán được. Trạng thái cần áp dụng đúng biến thể."
+      }
+    ],
+    "en": [
+      {
+        "q": "Of four sizes, one is temporarily unavailable. How many can ship now?",
+        "a": "Three sizes remain available. Apply stock status to the affected variant."
+      }
+    ],
+    "zh": [
+      {
+        "q": "四个尺码中一个暂时缺货，几个可以立即购买？",
+        "a": "剩余三个仍可购买，应按具体规格标记库存。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Dữ liệu sản phẩm",
+        "publisher": "Google Search Central",
+        "url": "https://developers.google.com/search/docs/appearance/structured-data/product-snippet",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "title": "Xử lý trang đã gỡ",
+        "publisher": "Google Search Central",
+        "url": "https://developers.google.com/search/help/office-hours/2024/august",
+        "accessed_at": "2026-12-28"
+      }
+    ],
+    "en": [
+      {
+        "title": "Product snippets",
+        "publisher": "Google Search Central",
+        "url": "https://developers.google.com/search/docs/appearance/structured-data/product-snippet",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "title": "Search office hours",
+        "publisher": "Google Search Central",
+        "url": "https://developers.google.com/search/help/office-hours/2024/august",
+        "accessed_at": "2026-12-28"
+      }
+    ],
+    "zh": [
+      {
+        "title": "商品结构化数据",
+        "publisher": "Google Search Central",
+        "url": "https://developers.google.com/search/docs/appearance/structured-data/product-snippet",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "title": "搜索答疑",
+        "publisher": "Google Search Central",
+        "url": "https://developers.google.com/search/help/office-hours/2024/august",
+        "accessed_at": "2026-12-28"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Có bốn cỡ, một cỡ hết tạm thời. Bao nhiêu cỡ còn được đặt ngay?",
+      "options": [
+        "0",
+        "1",
+        "3",
+        "4"
+      ],
+      "correctIndex": 2,
+      "explanation": "Ba cỡ còn hàng vẫn bán được. Trạng thái cần áp dụng đúng biến thể.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "Of four sizes, one is temporarily unavailable. How many can ship now?",
+      "options": [
+        "0",
+        "1",
+        "3",
+        "4"
+      ],
+      "correctIndex": 2,
+      "explanation": "Three sizes remain available. Apply stock status to the affected variant.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "四个尺码中一个暂时缺货，几个可以立即购买？",
+      "options": [
+        "0",
+        "1",
+        "3",
+        "4"
+      ],
+      "correctIndex": 2,
+      "explanation": "剩余三个仍可购买，应按具体规格标记库存。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

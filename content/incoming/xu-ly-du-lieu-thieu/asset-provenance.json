@@ -1,0 +1,10 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "VNEconomics editorial illustration. A grid of small square teal tiles in neat rows, a few visibly empty square slots spread across the grid, one loose tile held by tweezers. Landscape wide 1.91:1, premium tactile cut paper diorama, warm ivory background, navy teal coral, soft shadows, legible at thumbnail size, central crop safe, no text letters numbers logos or watermark.",
+  "output": "images/xu-ly-du-lieu-thieu-cover.webp",
+  "width": 1200,
+  "height": 630,
+  "quality": 85,
+  "bytes": 146118,
+  "format": "WebP"
+}

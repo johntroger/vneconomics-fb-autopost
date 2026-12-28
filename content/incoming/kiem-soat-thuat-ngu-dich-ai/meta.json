@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "kiem-soat-thuat-ngu-dich-ai",
+  "pillar_slug": "ai-cong-nghe",
+  "published_at": "2026-12-28T18:58:20+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Kiểm soát thuật ngữ khi dịch bằng AI trong doanh nghiệp",
+    "en": "How to control terminology in AI translation",
+    "zh": "企业如何控制AI翻译中的术语偏差？"
+  },
+  "excerpt": {
+    "vi": "Lập bảng thuật ngữ theo ngữ cảnh, kiểm tra cách dịch tên nút và phân loại lỗi theo tác động đến việc thực hiện hướng dẫn.",
+    "en": "Build a context-aware glossary, test translated button labels and prioritize terminology errors by their effect on what readers actually do.",
+    "zh": "按语境建立术语表，核对按钮名称，通过实际操作检验译文，并根据错误对用户行为的影响安排修订优先级。"
+  },
+  "tldr": {
+    "vi": "Khách đọc hướng dẫn yêu cầu “đóng tài khoản” trong khi màn hình chỉ có nút “đóng yêu cầu”. Bản dịch trôi chảy vẫn có thể hướng người dùng tới một thao tác khác. Muốn kiểm tra nhanh, hãy bắt đầu bằng những từ làm thay đổi hành động.",
+    "en": "An instruction tells a customer to close an account when the screen offers a button to close a support ticket. Fluent wording can still send a reader to the wrong control. Start the review with terms that change what someone does.",
+    "zh": "说明要求客户关闭账户，屏幕上却只有关闭工单的按钮。译文即使流畅，也可能让读者执行错误操作。审校应从影响操作的词语开始。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Kiểm soát thuật ngữ khi dịch bằng AI trong doanh nghiệp",
+      "en": "How to control terminology in AI translation",
+      "zh": "企业如何控制AI翻译中的术语偏差？"
+    },
+    "description": {
+      "vi": "Lập bảng thuật ngữ theo ngữ cảnh, kiểm tra cách dịch tên nút và phân loại lỗi theo tác động đến việc thực hiện hướng dẫn.",
+      "en": "Build a context-aware glossary, test translated button labels and prioritize terminology errors by their effect on what readers actually do.",
+      "zh": "按语境建立术语表，核对按钮名称，通过实际操作检验译文，并根据错误对用户行为的影响安排修订优先级。"
+    }
+  },
+  "featured_image": {
+    "file": "kiem-soat-thuat-ngu-dich-ai-cover.webp",
+    "alt": {
+      "vi": "Từ điển mở cạnh hai tài liệu được đánh dấu đối chiếu.",
+      "en": "An open glossary beside two highlighted pages.",
+      "zh": "打开的词典和两份标记了重点的文档。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Nếu cả 12 câu đều dùng cùng một thuật ngữ sai nghĩa, bao nhiêu câu cần sửa?",
+        "a": "Cần sửa cả 12 câu vì sự nhất quán không bảo đảm đúng nghĩa."
+      }
+    ],
+    "en": [
+      {
+        "q": "If all 12 sentences consistently use the wrong meaning, how many need correction?",
+        "a": "All 12 require correction because consistency alone cannot establish accuracy."
+      }
+    ],
+    "zh": [
+      {
+        "q": "12句都采用同一错误译法，需要修改几句？",
+        "a": "全部12句都要改，一致性无法保证含义正确。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Phân loại lỗi dịch",
+        "publisher": "MQM Council",
+        "url": "https://new.themqm.org/mqm-pillars/the-mqm-full-typology/",
+        "accessed_at": "2026-12-28"
+      }
+    ],
+    "en": [
+      {
+        "title": "MQM full typology",
+        "publisher": "MQM Council",
+        "url": "https://new.themqm.org/mqm-pillars/the-mqm-full-typology/",
+        "accessed_at": "2026-12-28"
+      }
+    ],
+    "zh": [
+      {
+        "title": "翻译错误分类",
+        "publisher": "MQM Council",
+        "url": "https://new.themqm.org/mqm-pillars/the-mqm-full-typology/",
+        "accessed_at": "2026-12-28"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Nếu cả 12 câu đều dùng cùng một thuật ngữ sai nghĩa, bao nhiêu câu cần sửa?",
+      "options": [
+        "0",
+        "1",
+        "6",
+        "12"
+      ],
+      "correctIndex": 3,
+      "explanation": "Cần sửa cả 12 câu vì sự nhất quán không bảo đảm đúng nghĩa.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "If all 12 sentences consistently use the wrong meaning, how many need correction?",
+      "options": [
+        "0",
+        "1",
+        "6",
+        "12"
+      ],
+      "correctIndex": 3,
+      "explanation": "All 12 require correction because consistency alone cannot establish accuracy.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "12句都采用同一错误译法，需要修改几句？",
+      "options": [
+        "0",
+        "1",
+        "6",
+        "12"
+      ],
+      "correctIndex": 3,
+      "explanation": "全部12句都要改，一致性无法保证含义正确。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

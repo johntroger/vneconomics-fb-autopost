@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "doi-soat-doanh-thu-san",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2026-12-28T18:58:20+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Vì sao doanh thu trên sàn khác tiền về ngân hàng?",
+    "en": "Why marketplace sales differ from bank deposits",
+    "zh": "为什么电商平台销售额与银行到账金额不同？"
+  },
+  "excerpt": {
+    "vi": "Đối soát doanh thu sàn theo mã giao dịch và kỳ chuyển tiền để tách phí, khoản hoàn, ưu đãi và số dư chưa thanh toán cho người bán.",
+    "en": "Reconcile a marketplace payout by matching transaction IDs, refunds, discounts, fees and balances carried into the following settlement period.",
+    "zh": "按交易编号和结算批次核对销售额、退款、优惠券、费用及结转余额，找出平台销售与实际到账之间的差额。"
+  },
+  "tldr": {
+    "vi": "Đơn chốt tối Chủ nhật có thể nằm trong báo cáo bán hàng tuần này nhưng tiền lại về tuần sau. Muốn biết sàn có chuyển thiếu hay không, hãy bắt đầu từ mã đợt chuyển tiền và lần ngược các giao dịch tạo thành khoản đó.",
+    "en": "A sale late on Sunday may appear in this week’s sales report while the money arrives next week. To investigate a short payment, start with the payout reference and work back to its individual entries.",
+    "zh": "周日晚的订单可能计入本周销售额，下周才到账。要判断是否少付，先找到结算批次，再逐笔追溯构成该笔款项的交易。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Vì sao doanh thu trên sàn khác tiền về ngân hàng?",
+      "en": "Why marketplace sales differ from bank deposits",
+      "zh": "为什么电商平台销售额与银行到账金额不同？"
+    },
+    "description": {
+      "vi": "Đối soát doanh thu sàn theo mã giao dịch và kỳ chuyển tiền để tách phí, khoản hoàn, ưu đãi và số dư chưa thanh toán cho người bán.",
+      "en": "Reconcile a marketplace payout by matching transaction IDs, refunds, discounts, fees and balances carried into the following settlement period.",
+      "zh": "按交易编号和结算批次核对销售额、退款、优惠券、费用及结转余额，找出平台销售与实际到账之间的差额。"
+    }
+  },
+  "featured_image": {
+    "file": "doi-soat-doanh-thu-san-cover.webp",
+    "alt": {
+      "vi": "Người bán đối chiếu biên lai với giao dịch ngân hàng.",
+      "en": "A seller matching receipts to bank deposits.",
+      "zh": "卖家核对收据和银行入账记录。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Khoản chuyển dự kiến là bao nhiêu triệu đồng?",
+        "a": "Số dư trước chuyển 9,7 triệu trừ 1,2 triệu giữ lại còn 8,5 triệu."
+      }
+    ],
+    "en": [
+      {
+        "q": "What is the expected payout in millions of VND?",
+        "a": "Subtract the 1.2 million carried forward from 9.7 million to get 8.5 million."
+      }
+    ],
+    "zh": [
+      {
+        "q": "本期应到账多少百万越南盾？",
+        "a": "9.7减去结转的1.2，得到8.5百万越南盾。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Cách tính tiền chuyển cho người bán",
+        "publisher": "Etsy",
+        "url": "https://help.etsy.com/hc/en-gb/articles/360016389113-How-to-Calculate-Your-Etsy-Payments-Deposit-Amount",
+        "accessed_at": "2026-12-28"
+      }
+    ],
+    "en": [
+      {
+        "title": "Calculating a deposit",
+        "publisher": "Etsy",
+        "url": "https://help.etsy.com/hc/en-gb/articles/360016389113-How-to-Calculate-Your-Etsy-Payments-Deposit-Amount",
+        "accessed_at": "2026-12-28"
+      }
+    ],
+    "zh": [
+      {
+        "title": "计算到账金额",
+        "publisher": "Etsy",
+        "url": "https://help.etsy.com/hc/en-gb/articles/360016389113-How-to-Calculate-Your-Etsy-Payments-Deposit-Amount",
+        "accessed_at": "2026-12-28"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Khoản chuyển dự kiến là bao nhiêu triệu đồng?",
+      "options": [
+        "7,3",
+        "8,5",
+        "9,7",
+        "10"
+      ],
+      "correctIndex": 1,
+      "explanation": "Số dư trước chuyển 9,7 triệu trừ 1,2 triệu giữ lại còn 8,5 triệu.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "What is the expected payout in millions of VND?",
+      "options": [
+        "7.3",
+        "8.5",
+        "9.7",
+        "10"
+      ],
+      "correctIndex": 1,
+      "explanation": "Subtract the 1.2 million carried forward from 9.7 million to get 8.5 million.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "本期应到账多少百万越南盾？",
+      "options": [
+        "7.3",
+        "8.5",
+        "9.7",
+        "10"
+      ],
+      "correctIndex": 1,
+      "explanation": "9.7减去结转的1.2，得到8.5百万越南盾。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "do-nhat-tri-giua-nguoi-danh-gia",
+  "pillar_slug": "nghien-cuu-khoa-hoc",
+  "published_at": "2026-12-28T18:58:20+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Hai người cùng đánh giá, đo độ nhất trí bằng Kappa hay ICC?",
+    "en": "Two raters, one dataset: When to use kappa or ICC",
+    "zh": "两人评价同一批数据，该用Kappa还是ICC？"
+  },
+  "excerpt": {
+    "vi": "Tính Cohen’s Kappa từ bảng phân loại hai người, phân biệt nhất trí với tương quan và chọn dạng ICC cho điểm số liên tục.",
+    "en": "Calculate Cohen’s kappa from two reviewers’ classifications and choose an intraclass correlation model for continuous scores.",
+    "zh": "从两位评审的分类结果计算科恩卡帕系数，区分一致程度与相关性，并为连续评分选择合适的组内相关系数。"
+  },
+  "tldr": {
+    "vi": "Hai người cùng chấm 100 sản phẩm và trùng kết luận ở 90 trường hợp. Trước khi công nhận quy trình ổn định, hãy xem họ có thường xuyên chọn cùng một nhãn chỉ vì nhãn ấy chiếm đa số hay không.",
+    "en": "Two inspectors assess 100 products and agree on 90. Before treating the process as reliable, check how often both might select the same label simply because one category dominates.",
+    "zh": "两人检查100件产品，90件结论相同。判断流程是否可靠前，先看某类标签占比过高是否会让两人碰巧给出相同判断。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Hai người cùng đánh giá, đo độ nhất trí bằng Kappa hay ICC?",
+      "en": "Two raters, one dataset: When to use kappa or ICC",
+      "zh": "两人评价同一批数据，该用Kappa还是ICC？"
+    },
+    "description": {
+      "vi": "Tính Cohen’s Kappa từ bảng phân loại hai người, phân biệt nhất trí với tương quan và chọn dạng ICC cho điểm số liên tục.",
+      "en": "Calculate Cohen’s kappa from two reviewers’ classifications and choose an intraclass correlation model for continuous scores.",
+      "zh": "从两位评审的分类结果计算科恩卡帕系数，区分一致程度与相关性，并为连续评分选择合适的组内相关系数。"
+    }
+  },
+  "featured_image": {
+    "file": "do-nhat-tri-giua-nguoi-danh-gia-cover.webp",
+    "alt": {
+      "vi": "Hai người độc lập đánh giá cùng nhóm sản phẩm.",
+      "en": "Two reviewers independently assessing the same products.",
+      "zh": "两人独立评估同一批产品。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Kappa xấp xỉ bao nhiêu khi nhất trí quan sát là 0,90 và kỳ vọng là 0,82?",
+        "a": "Chia phần vượt kỳ vọng 0,08 cho khoảng còn lại 0,18 được khoảng 0,44."
+      }
+    ],
+    "en": [
+      {
+        "q": "What is kappa for observed agreement of 0.90 and expected agreement of 0.82?",
+        "a": "Divide excess agreement of 0.08 by the remaining possible gain of 0.18 to get about 0.44."
+      }
+    ],
+    "zh": [
+      {
+        "q": "观察一致率0.90，预期0.82，卡帕系数约为多少？",
+        "a": "超出预期的0.08除以剩余空间0.18，约为0.44。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Độ nhất trí giữa người đánh giá",
+        "publisher": "McHugh",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/pmid/23092060/",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "title": "Chọn và báo cáo ICC",
+        "publisher": "Koo and Li",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4913118/",
+        "accessed_at": "2026-12-28"
+      }
+    ],
+    "en": [
+      {
+        "title": "Interrater reliability: the kappa statistic",
+        "publisher": "McHugh",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/pmid/23092060/",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "title": "Selecting and reporting ICC",
+        "publisher": "Koo and Li",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4913118/",
+        "accessed_at": "2026-12-28"
+      }
+    ],
+    "zh": [
+      {
+        "title": "评审者间一致性",
+        "publisher": "McHugh",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/pmid/23092060/",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "title": "组内相关系数的选择和报告",
+        "publisher": "Koo and Li",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4913118/",
+        "accessed_at": "2026-12-28"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Kappa xấp xỉ bao nhiêu khi nhất trí quan sát là 0,90 và kỳ vọng là 0,82?",
+      "options": [
+        "0,08",
+        "0,44",
+        "0,82",
+        "0,90"
+      ],
+      "correctIndex": 1,
+      "explanation": "Chia phần vượt kỳ vọng 0,08 cho khoảng còn lại 0,18 được khoảng 0,44.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "What is kappa for observed agreement of 0.90 and expected agreement of 0.82?",
+      "options": [
+        "0.08",
+        "0.44",
+        "0.82",
+        "0.90"
+      ],
+      "correctIndex": 1,
+      "explanation": "Divide excess agreement of 0.08 by the remaining possible gain of 0.18 to get about 0.44.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "观察一致率0.90，预期0.82，卡帕系数约为多少？",
+      "options": [
+        "0.08",
+        "0.44",
+        "0.82",
+        "0.90"
+      ],
+      "correctIndex": 1,
+      "explanation": "超出预期的0.08除以剩余空间0.18，约为0.44。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

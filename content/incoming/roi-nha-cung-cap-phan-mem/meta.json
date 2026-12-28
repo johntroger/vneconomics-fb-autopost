@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "roi-nha-cung-cap-phan-mem",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2026-12-28T18:58:20+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Vendor lock-in có thể lộ ra sau lần xuất dữ liệu đầu tiên",
+    "en": "Vendor lock-in: Can your team work after a data export?",
+    "zh": "供应商锁定：导出数据后还能继续工作吗？"
+  },
+  "excerpt": {
+    "vi": "Thử chuyển hồ sơ, tệp đính kèm và quy trình sang hệ thống khác để phát hiện mức độ phụ thuộc vào nhà cung cấp phần mềm trước khi gia hạn.",
+    "en": "Test records, attachments and approval workflows in another system before renewing a software contract to expose hidden switching costs.",
+    "zh": "续约前试着将记录、附件和审批流程迁往另一套系统，检查数据能否实际使用，识别隐藏的切换成本。"
+  },
+  "tldr": {
+    "vi": "Nhà cung cấp cho phép tải toàn bộ bảng khách hàng. Khi mở trên phần mềm mới, nhân viên thấy tên khách nhưng không biết yêu cầu nào còn chờ giải quyết. Khả năng rời hệ thống phụ thuộc vào việc người tiếp nhận có thể tiếp tục công việc hay không.",
+    "en": "The provider lets you download every customer row. In the new application, staff can see the names but cannot tell which requests still need attention. A practical exit test asks whether a colleague can resume the work.",
+    "zh": "供应商允许下载全部客户表。新系统里能看到姓名，却看不出哪些请求仍待处理。检验能否退出，关键是接手者能否继续工作。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Vendor lock-in có thể lộ ra sau lần xuất dữ liệu đầu tiên",
+      "en": "Vendor lock-in: Can your team work after a data export?",
+      "zh": "供应商锁定：导出数据后还能继续工作吗？"
+    },
+    "description": {
+      "vi": "Thử chuyển hồ sơ, tệp đính kèm và quy trình sang hệ thống khác để phát hiện mức độ phụ thuộc vào nhà cung cấp phần mềm trước khi gia hạn.",
+      "en": "Test records, attachments and approval workflows in another system before renewing a software contract to expose hidden switching costs.",
+      "zh": "续约前试着将记录、附件和审批流程迁往另一套系统，检查数据能否实际使用，识别隐藏的切换成本。"
+    }
+  },
+  "featured_image": {
+    "file": "roi-nha-cung-cap-phan-mem-cover.webp",
+    "alt": {
+      "vi": "Xe hồ sơ đi qua cầu giữa hai tủ dữ liệu đám mây.",
+      "en": "A file trolley crossing between two cloud cabinets.",
+      "zh": "文件车通过两座云端文件柜之间的桥梁。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Có bao nhiêu phiếu cần tệp nhưng chưa mở được tệp?",
+        "a": "Trong 20 phiếu cần tệp, 12 phiếu mở được, còn 8 phiếu cần sửa."
+      }
+    ],
+    "en": [
+      {
+        "q": "How many tickets requiring attachments still lack working files?",
+        "a": "Of 20 relevant tickets, 12 work and eight need repair."
+      }
+    ],
+    "zh": [
+      {
+        "q": "需要附件却无法打开的工单有几张？",
+        "a": "20张中有12张可用，另外8张需要修复。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Quản lý phụ thuộc công nghệ",
+        "publisher": "GOV.UK",
+        "url": "https://www.gov.uk/guidance/managing-technical-lock-in-in-the-cloud",
+        "accessed_at": "2026-12-28"
+      }
+    ],
+    "en": [
+      {
+        "title": "Managing technical lock-in in the cloud",
+        "publisher": "GOV.UK",
+        "url": "https://www.gov.uk/guidance/managing-technical-lock-in-in-the-cloud",
+        "accessed_at": "2026-12-28"
+      }
+    ],
+    "zh": [
+      {
+        "title": "管理云端技术锁定",
+        "publisher": "GOV.UK",
+        "url": "https://www.gov.uk/guidance/managing-technical-lock-in-in-the-cloud",
+        "accessed_at": "2026-12-28"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Có bao nhiêu phiếu cần tệp nhưng chưa mở được tệp?",
+      "options": [
+        "8",
+        "12",
+        "20",
+        "80"
+      ],
+      "correctIndex": 0,
+      "explanation": "Trong 20 phiếu cần tệp, 12 phiếu mở được, còn 8 phiếu cần sửa.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "How many tickets requiring attachments still lack working files?",
+      "options": [
+        "8",
+        "12",
+        "20",
+        "80"
+      ],
+      "correctIndex": 0,
+      "explanation": "Of 20 relevant tickets, 12 work and eight need repair.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "需要附件却无法打开的工单有几张？",
+      "options": [
+        "8",
+        "12",
+        "20",
+        "80"
+      ],
+      "correctIndex": 0,
+      "explanation": "20张中有12张可用，另外8张需要修复。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

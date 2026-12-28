@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "chat-luong-khach-hang-tiem-nang",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2026-12-28T18:58:20+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Nhiều khách hàng tiềm năng nhưng ít đơn, vướng ở đâu?",
+    "en": "Many leads, few orders: Where does the handoff break?",
+    "zh": "潜在客户多却订单少，问题出在哪一步？"
+  },
+  "excerpt": {
+    "vi": "Tách chất lượng khách hàng tiềm năng khỏi tốc độ phản hồi bằng cách theo dõi từng bước từ điền biểu mẫu đến xác nhận nhu cầu mua.",
+    "en": "Separate lead quality from response delays by tracking each step between form submission, first contact and confirmation of a buying need.",
+    "zh": "从提交表单到首次联系和确认需求，逐步核对销售线索，区分客户质量与响应速度对成交的影响。"
+  },
+  "tldr": {
+    "vi": "Một chiến dịch kéo về gấp đôi số biểu mẫu nhưng lịch hẹn vẫn trống. Trưởng nhóm muốn đổi đối tượng quảng cáo. Nhân viên bán hàng lại nói danh sách được chuyển quá muộn. Muốn kiểm tra cả hai nhận định, cần biết từng hồ sơ dừng ở đâu.",
+    "en": "Form submissions doubled, yet the appointment calendar looks empty. Marketing wants a new audience. Sales says the list arrived too late. To test both explanations, find the last completed step for each prospect.",
+    "zh": "表单数量翻倍，预约却没有增加。营销团队想换目标人群，销售团队认为名单来得太晚。要检验这两种解释，先看每条线索停在哪一步。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Nhiều khách hàng tiềm năng nhưng ít đơn, vướng ở đâu?",
+      "en": "Many leads, few orders: Where does the handoff break?",
+      "zh": "潜在客户多却订单少，问题出在哪一步？"
+    },
+    "description": {
+      "vi": "Tách chất lượng khách hàng tiềm năng khỏi tốc độ phản hồi bằng cách theo dõi từng bước từ điền biểu mẫu đến xác nhận nhu cầu mua.",
+      "en": "Separate lead quality from response delays by tracking each step between form submission, first contact and confirmation of a buying need.",
+      "zh": "从提交表单到首次联系和确认需求，逐步核对销售线索，区分客户质量与响应速度对成交的影响。"
+    }
+  },
+  "featured_image": {
+    "file": "chat-luong-khach-hang-tiem-nang-cover.webp",
+    "alt": {
+      "vi": "Nhân viên phân loại thẻ khách hàng vào hai khay.",
+      "en": "A sales representative sorting lead cards into two trays.",
+      "zh": "销售人员将客户卡片分入两个托盘。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Trong số người đã trao đổi, bao nhiêu phần trăm phù hợp?",
+        "a": "36 chia 90 bằng 40%. Mẫu số là số người đã trao đổi."
+      }
+    ],
+    "en": [
+      {
+        "q": "What percentage of people reached qualified?",
+        "a": "Divide 36 by the 90 people reached to get 40%."
+      }
+    ],
+    "zh": [
+      {
+        "q": "已接通的客户中多少符合条件？",
+        "a": "36除以90等于40%，分母是实际接通的人数。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Giai đoạn vòng đời khách hàng",
+        "publisher": "HubSpot",
+        "url": "https://knowledge.hubspot.com/records/use-lifecycle-stages",
+        "accessed_at": "2026-12-28"
+      }
+    ],
+    "en": [
+      {
+        "title": "Lifecycle stages",
+        "publisher": "HubSpot",
+        "url": "https://knowledge.hubspot.com/records/use-lifecycle-stages",
+        "accessed_at": "2026-12-28"
+      }
+    ],
+    "zh": [
+      {
+        "title": "客户生命周期阶段",
+        "publisher": "HubSpot",
+        "url": "https://knowledge.hubspot.com/records/use-lifecycle-stages",
+        "accessed_at": "2026-12-28"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Trong số người đã trao đổi, bao nhiêu phần trăm phù hợp?",
+      "options": [
+        "18%",
+        "24%",
+        "40%",
+        "60%"
+      ],
+      "correctIndex": 2,
+      "explanation": "36 chia 90 bằng 40%. Mẫu số là số người đã trao đổi.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "What percentage of people reached qualified?",
+      "options": [
+        "18%",
+        "24%",
+        "40%",
+        "60%"
+      ],
+      "correctIndex": 2,
+      "explanation": "Divide 36 by the 90 people reached to get 40%.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "已接通的客户中多少符合条件？",
+      "options": [
+        "18%",
+        "24%",
+        "40%",
+        "60%"
+      ],
+      "correctIndex": 2,
+      "explanation": "36除以90等于40%，分母是实际接通的人数。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

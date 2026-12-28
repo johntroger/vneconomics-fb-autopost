@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "kiem-tra-bien-ban-hop-ai",
+  "pillar_slug": "ai-cong-nghe",
+  "published_at": "2026-12-28T18:58:20+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "AI ghi biên bản họp, ai kiểm tra quyết định và thời hạn?",
+    "en": "AI meeting notes: Who checks decisions and deadlines?",
+    "zh": "AI会议纪要由谁核对决定和截止时间？"
+  },
+  "excerpt": {
+    "vi": "Cách kiểm tra biên bản họp do AI tạo bằng cách đối chiếu phát biểu gốc, điều kiện phê duyệt, người phụ trách và hạn hoàn thành.",
+    "en": "Check AI meeting notes against original remarks, approval conditions, named owners and deadlines before turning a summary into assigned tasks.",
+    "zh": "将AI会议纪要与原话、审批条件、责任人和完成期限逐一对照，避免把有条件的建议写成已经确定的任务。"
+  },
+  "tldr": {
+    "vi": "“Nếu kho xác nhận hôm nay, thứ Sáu có thể giao” trở thành “Giao thứ Sáu” trong bản tóm tắt giả định. Chỉ mất vài từ, một dự kiến đã thành lời hứa. Microsoft lưu ý người dùng kiểm tra lại kết quả tóm tắt cuộc họp bằng AI.",
+    "en": "“If the warehouse confirms today, Friday might work” becomes “Deliver Friday” in a hypothetical summary. Losing a few words turns an estimate into a promise. Microsoft advises users to verify AI meeting recap results.",
+    "zh": "“如果仓库今天确认，周五也许能送货”在假设的摘要中变成了“周五送货”。少了几个字，预计就变成承诺。微软提醒用户核实AI会议摘要。"
+  },
+  "seo": {
+    "title": {
+      "vi": "AI ghi biên bản họp, ai kiểm tra quyết định và thời hạn?",
+      "en": "AI meeting notes: Who checks decisions and deadlines?",
+      "zh": "AI会议纪要由谁核对决定和截止时间？"
+    },
+    "description": {
+      "vi": "Cách kiểm tra biên bản họp do AI tạo bằng cách đối chiếu phát biểu gốc, điều kiện phê duyệt, người phụ trách và hạn hoàn thành.",
+      "en": "Check AI meeting notes against original remarks, approval conditions, named owners and deadlines before turning a summary into assigned tasks.",
+      "zh": "将AI会议纪要与原话、审批条件、责任人和完成期限逐一对照，避免把有条件的建议写成已经确定的任务。"
+    }
+  },
+  "featured_image": {
+    "file": "kiem-tra-bien-ban-hop-ai-cover.webp",
+    "alt": {
+      "vi": "Micro trên bàn họp nối với bảng việc cần kiểm tra.",
+      "en": "A conference microphone linked to a checklist.",
+      "zh": "会议桌上的麦克风与任务清单。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Trong ba ý nêu trên, có bao nhiêu việc được giao đích danh và có hạn rõ ràng?",
+        "a": "Chỉ có Minh nhận gọi kho trước 15 giờ. Việc giao hàng còn phụ thuộc phản hồi."
+      }
+    ],
+    "en": [
+      {
+        "q": "How many tasks have both a named owner and a firm deadline?",
+        "a": "Only the warehouse call is assigned and due by 3 pm. Delivery awaits confirmation."
+      }
+    ],
+    "zh": [
+      {
+        "q": "有几项任务同时具备明确负责人和期限？",
+        "a": "只有小明下午三点前致电仓库这一项，送货还要等待确认。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Tóm tắt cuộc họp",
+        "publisher": "Microsoft",
+        "url": "https://support.microsoft.com/en-us/teams/meetings-events/recap-a-teams-meeting",
+        "accessed_at": "2026-12-28"
+      }
+    ],
+    "en": [
+      {
+        "title": "Recap a Teams meeting",
+        "publisher": "Microsoft",
+        "url": "https://support.microsoft.com/en-us/teams/meetings-events/recap-a-teams-meeting",
+        "accessed_at": "2026-12-28"
+      }
+    ],
+    "zh": [
+      {
+        "title": "会议回顾",
+        "publisher": "Microsoft",
+        "url": "https://support.microsoft.com/en-us/teams/meetings-events/recap-a-teams-meeting",
+        "accessed_at": "2026-12-28"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Trong ba ý nêu trên, có bao nhiêu việc được giao đích danh và có hạn rõ ràng?",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "correctIndex": 1,
+      "explanation": "Chỉ có Minh nhận gọi kho trước 15 giờ. Việc giao hàng còn phụ thuộc phản hồi.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "How many tasks have both a named owner and a firm deadline?",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "correctIndex": 1,
+      "explanation": "Only the warehouse call is assigned and due by 3 pm. Delivery awaits confirmation.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "有几项任务同时具备明确负责人和期限？",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "correctIndex": 1,
+      "explanation": "只有小明下午三点前致电仓库这一项，送货还要等待确认。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

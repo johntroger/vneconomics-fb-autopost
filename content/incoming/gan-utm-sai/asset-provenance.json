@@ -1,0 +1,10 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "VNEconomics editorial illustration. A magnifier over colored campaign tags attached by threads to a browser window, two near identical tags split into different paths. Landscape wide 1.91:1, premium tactile cut paper diorama, warm ivory background, navy teal coral, soft shadows, legible at thumbnail size, central crop safe, no text letters numbers logos or watermark.",
+  "output": "images/gan-utm-sai-cover.webp",
+  "width": 1200,
+  "height": 630,
+  "quality": 83,
+  "bytes": 133020,
+  "format": "WebP"
+}

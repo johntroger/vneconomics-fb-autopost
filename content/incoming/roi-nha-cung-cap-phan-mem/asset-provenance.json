@@ -1,0 +1,10 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "VNEconomics editorial illustration. A bridge between two cloud shaped filing cabinets with a trolley carrying data folders across. Landscape wide 1.91:1, premium tactile cut paper diorama, warm ivory background, navy teal coral, soft shadows, legible at thumbnail size, central crop safe, no text letters numbers logos or watermark.",
+  "output": "images/roi-nha-cung-cap-phan-mem-cover.webp",
+  "width": 1200,
+  "height": 630,
+  "quality": 85,
+  "bytes": 132940,
+  "format": "WebP"
+}

@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "xu-ly-du-lieu-thieu",
+  "pillar_slug": "nghien-cuu-khoa-hoc",
+  "published_at": "2026-12-28T18:58:20+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Xử lý dữ liệu thiếu có nên xóa mọi dòng chưa đầy đủ?",
+    "en": "Missing data: Should you drop every incomplete row?",
+    "zh": "处理缺失数据时应该删除所有不完整记录吗？"
+  },
+  "excerpt": {
+    "vi": "Phân biệt MCAR, MAR và MNAR qua khảo sát chi tiêu, thử các giả định về người bỏ câu hỏi và đánh giá độ nhạy của số trung bình.",
+    "en": "Explore MCAR, MAR and MNAR with a spending survey and test how alternative assumptions about nonrespondents change the overall mean.",
+    "zh": "通过消费调查区分完全随机缺失、随机缺失和非随机缺失，比较不同假设下总体均值的变化，检验结论是否稳健。"
+  },
+  "tldr": {
+    "vi": "Trong 100 khách được khảo sát, 80 người khai mức chi trung bình 500.000 đồng. Có thể dùng con số đó cho cả nhóm không? Câu trả lời phụ thuộc vào nguyên nhân 20 người còn lại bỏ trống, kể cả khi tỷ lệ thiếu giống nhau giữa hai lần khảo sát.",
+    "en": "Of 100 customers surveyed, 80 report average spending of VND 500,000. Can that figure stand for everyone? The answer depends on why the other 20 skipped the question, even if two surveys show identical missing rates.",
+    "zh": "调查100名顾客，80人报告的平均支出为50万越南盾。这个数字能代表所有人吗？即使两次调查缺失率相同，也要看其余20人为何跳过问题。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Xử lý dữ liệu thiếu có nên xóa mọi dòng chưa đầy đủ?",
+      "en": "Missing data: Should you drop every incomplete row?",
+      "zh": "处理缺失数据时应该删除所有不完整记录吗？"
+    },
+    "description": {
+      "vi": "Phân biệt MCAR, MAR và MNAR qua khảo sát chi tiêu, thử các giả định về người bỏ câu hỏi và đánh giá độ nhạy của số trung bình.",
+      "en": "Explore MCAR, MAR and MNAR with a spending survey and test how alternative assumptions about nonrespondents change the overall mean.",
+      "zh": "通过消费调查区分完全随机缺失、随机缺失和非随机缺失，比较不同假设下总体均值的变化，检验结论是否稳健。"
+    }
+  },
+  "featured_image": {
+    "file": "xu-ly-du-lieu-thieu-cover.webp",
+    "alt": {
+      "vi": "Nhíp gắp một ô vuông phía trên bảng dữ liệu có chỗ trống.",
+      "en": "Tweezers holding a tile over a grid with missing cells.",
+      "zh": "镊子夹着方块，下方网格有多个空位。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Nếu nhóm thiếu chi trung bình 700 nghìn đồng, mức trung bình chung tính bằng nghìn đồng là bao nhiêu?",
+        "a": "Lấy 80 nhân 500 cộng 20 nhân 700 rồi chia 100, được 540 nghìn đồng."
+      }
+    ],
+    "en": [
+      {
+        "q": "If the missing group averages 700 thousand VND, what is the overall mean in thousands?",
+        "a": "Multiply 80 by 500 and 20 by 700, add and divide by 100 to obtain 540."
+      }
+    ],
+    "zh": [
+      {
+        "q": "若缺失组均值为700千越南盾，总体均值为多少千越南盾？",
+        "a": "80乘500加20乘700，再除以100，得到540。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Dữ liệu thiếu",
+        "publisher": "University of Melbourne",
+        "url": "https://scc.ms.unimelb.edu.au/resources/preparing-your-data/missing-data",
+        "accessed_at": "2026-12-28"
+      }
+    ],
+    "en": [
+      {
+        "title": "Missing data",
+        "publisher": "University of Melbourne",
+        "url": "https://scc.ms.unimelb.edu.au/resources/preparing-your-data/missing-data",
+        "accessed_at": "2026-12-28"
+      }
+    ],
+    "zh": [
+      {
+        "title": "缺失数据",
+        "publisher": "University of Melbourne",
+        "url": "https://scc.ms.unimelb.edu.au/resources/preparing-your-data/missing-data",
+        "accessed_at": "2026-12-28"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Nếu nhóm thiếu chi trung bình 700 nghìn đồng, mức trung bình chung tính bằng nghìn đồng là bao nhiêu?",
+      "options": [
+        "460",
+        "500",
+        "540",
+        "600"
+      ],
+      "correctIndex": 2,
+      "explanation": "Lấy 80 nhân 500 cộng 20 nhân 700 rồi chia 100, được 540 nghìn đồng.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "If the missing group averages 700 thousand VND, what is the overall mean in thousands?",
+      "options": [
+        "460",
+        "500",
+        "540",
+        "600"
+      ],
+      "correctIndex": 2,
+      "explanation": "Multiply 80 by 500 and 20 by 700, add and divide by 100 to obtain 540.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "若缺失组均值为700千越南盾，总体均值为多少千越南盾？",
+      "options": [
+        "460",
+        "500",
+        "540",
+        "600"
+      ],
+      "correctIndex": 2,
+      "explanation": "80乘500加20乘700，再除以100，得到540。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}
