@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "phan-tich-gio-hang",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2026-12-29T05:10:38+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Phân tích giỏ hàng để chọn sản phẩm bán kèm",
+    "en": "Market basket analysis: Which products belong together?",
+    "zh": "购物篮分析如何选择搭配推荐的商品？"
+  },
+  "excerpt": {
+    "vi": "Tính Support, Confidence và Lift cho cà phê và giấy lọc, sau đó kiểm tra gợi ý mua kèm có thực sự tạo thêm lợi nhuận hay không.",
+    "en": "Calculate support, confidence and lift for coffee and filters, then design a test to see whether a cross-sell recommendation adds profit.",
+    "zh": "用咖啡和滤纸计算支持度、置信度和提升度，再设计对照实验，检验搭配推荐能否增加每个购物篮的贡献利润。"
+  },
+  "tldr": {
+    "vi": "Có 60% đơn mua cà phê kèm giấy lọc. Nếu hầu hết khách đều mua giấy lọc thì con số này chưa chắc đặc biệt. Phân tích giỏ hàng bằng luật kết hợp, như IBM mô tả, bắt đầu từ danh sách sản phẩm thuộc từng giao dịch.",
+    "en": "Sixty percent of coffee orders include filters. That might be unremarkable if almost everyone buys filters anyway. Market basket analysis with association rules, as described by IBM, starts with the items recorded in each transaction.",
+    "zh": "六成咖啡订单包含滤纸。若大多数人本来就买滤纸，这个比例未必突出。IBM介绍的关联规则分析从每笔交易的商品清单入手。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Phân tích giỏ hàng để chọn sản phẩm bán kèm",
+      "en": "Market basket analysis: Which products belong together?",
+      "zh": "购物篮分析如何选择搭配推荐的商品？"
+    },
+    "description": {
+      "vi": "Tính Support, Confidence và Lift cho cà phê và giấy lọc, sau đó kiểm tra gợi ý mua kèm có thực sự tạo thêm lợi nhuận hay không.",
+      "en": "Calculate support, confidence and lift for coffee and filters, then design a test to see whether a cross-sell recommendation adds profit.",
+      "zh": "用咖啡和滤纸计算支持度、置信度和提升度，再设计对照实验，检验搭配推荐能否增加每个购物篮的贡献利润。"
+    }
+  },
+  "featured_image": {
+    "file": "phan-tich-gio-hang-cover.webp",
+    "alt": {
+      "vi": "Giỏ cà phê, giấy lọc và phễu pha được nối với nhau.",
+      "en": "Coffee, paper filters and a dripper linked in a basket.",
+      "zh": "购物篮里的咖啡、滤纸和滤杯相互连接。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Nếu bắt đầu từ đơn có giấy lọc, tỷ lệ có thêm cà phê là bao nhiêu?",
+        "a": "Trong 300 đơn có giấy lọc, 120 đơn có cà phê, tương ứng 40%."
+      }
+    ],
+    "en": [
+      {
+        "q": "Among orders containing filters, what share also contains coffee?",
+        "a": "Of 300 filter orders, 120 contain coffee, giving 40%."
+      }
+    ],
+    "zh": [
+      {
+        "q": "购买滤纸的订单中有多少也买咖啡？",
+        "a": "300笔滤纸订单中120笔有咖啡，占40%。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Ứng dụng luật kết hợp",
+        "publisher": "IBM",
+        "url": "https://www.ibm.com/docs/en/ias?topic=rules-usage",
+        "accessed_at": "2026-12-28"
+      }
+    ],
+    "en": [
+      {
+        "title": "Usage of association rules",
+        "publisher": "IBM",
+        "url": "https://www.ibm.com/docs/en/ias?topic=rules-usage",
+        "accessed_at": "2026-12-28"
+      }
+    ],
+    "zh": [
+      {
+        "title": "关联规则的应用",
+        "publisher": "IBM",
+        "url": "https://www.ibm.com/docs/en/ias?topic=rules-usage",
+        "accessed_at": "2026-12-28"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Nếu bắt đầu từ đơn có giấy lọc, tỷ lệ có thêm cà phê là bao nhiêu?",
+      "options": [
+        "12%",
+        "30%",
+        "60%",
+        "40%"
+      ],
+      "correctIndex": 3,
+      "explanation": "Trong 300 đơn có giấy lọc, 120 đơn có cà phê, tương ứng 40%.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "Among orders containing filters, what share also contains coffee?",
+      "options": [
+        "12%",
+        "30%",
+        "60%",
+        "40%"
+      ],
+      "correctIndex": 3,
+      "explanation": "Of 300 filter orders, 120 contain coffee, giving 40%.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "购买滤纸的订单中有多少也买咖啡？",
+      "options": [
+        "12%",
+        "30%",
+        "60%",
+        "40%"
+      ],
+      "correctIndex": 3,
+      "explanation": "300笔滤纸订单中120笔有咖啡，占40%。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

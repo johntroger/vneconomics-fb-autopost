@@ -1,0 +1,10 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "VNEconomics editorial illustration, panoramic landscape 1.91:1. grocery shopping basket with coffee beans, paper coffee filters and a pour over coffee dripper linked by dotted arcs. Premium tactile layered paper diorama, warm ivory backdrop, navy teal and coral palette, soft shadows. Center crop safe, simple clear focal point. No text, letters, numbers, logos or watermark.",
+  "output": "images/phan-tich-gio-hang-cover.webp",
+  "width": 1200,
+  "height": 630,
+  "quality": 86,
+  "bytes": 119602,
+  "format": "WebP"
+}

@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "model-drift-sau-trien-khai",
+  "pillar_slug": "ai-cong-nghe",
+  "published_at": "2026-12-29T05:10:38+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Model drift khiến AI dự đoán sai sau triển khai như thế nào?",
+    "en": "Model drift: Why do AI predictions change after deployment?",
+    "zh": "模型上线后预测为何变差？识别不同类型的漂移"
+  },
+  "excerpt": {
+    "vi": "Phân biệt thay đổi dữ liệu đầu vào, thay đổi quan hệ dự báo và suy giảm độ chính xác bằng ví dụ giao hàng trễ có kết quả đến muộn.",
+    "en": "Separate input drift, changing relationships and performance loss using delivery alerts whose true outcomes arrive later than predictions.",
+    "zh": "以配送延误预警为例，区分输入分布变化、预测关系变化和实际表现下降，并在结果回传后检查召回率。"
+  },
+  "tldr": {
+    "vi": "Một mô hình cảnh báo giao trễ bỗng phát nhiều cảnh báo hơn. Đội giao vận vừa mở tuyến mới. Tín hiệu này có thể phản ánh thay đổi thật trong đơn hàng, lỗi nhập dữ liệu hoặc thay đổi quan hệ giữa quãng đường và thời gian giao.",
+    "en": "A late-delivery model suddenly sends more warnings. Operations just opened a new route. The signal could reflect different orders, an input error or a change in how distance relates to delivery time.",
+    "zh": "配送延误模型突然发出更多预警，团队刚好开通了新线路。原因可能是订单变化、输入错误，或距离与配送时间之间的关系发生变化。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Model drift khiến AI dự đoán sai sau triển khai như thế nào?",
+      "en": "Model drift: Why do AI predictions change after deployment?",
+      "zh": "模型上线后预测为何变差？识别不同类型的漂移"
+    },
+    "description": {
+      "vi": "Phân biệt thay đổi dữ liệu đầu vào, thay đổi quan hệ dự báo và suy giảm độ chính xác bằng ví dụ giao hàng trễ có kết quả đến muộn.",
+      "en": "Separate input drift, changing relationships and performance loss using delivery alerts whose true outcomes arrive later than predictions.",
+      "zh": "以配送延误预警为例，区分输入分布变化、预测关系变化和实际表现下降，并在结果回传后检查召回率。"
+    }
+  },
+  "featured_image": {
+    "file": "model-drift-sau-trien-khai-cover.webp",
+    "alt": {
+      "vi": "Hai đường trên màn hình giám sát mô hình dần tách xa nhau.",
+      "en": "Two curves diverge on a model monitoring screen.",
+      "zh": "模型监控屏幕上的两条曲线逐渐分开。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Từ 85% xuống 70%, độ bao phủ giảm bao nhiêu điểm phần trăm?",
+        "a": "85 trừ 70 bằng 15 điểm phần trăm. Cần xem kết quả thật để đo chỉ số này."
+      }
+    ],
+    "en": [
+      {
+        "q": "How many percentage points did recall lose from 85% to 70%?",
+        "a": "85 minus 70 equals 15 percentage points. Recall requires observed outcomes."
+      }
+    ],
+    "zh": [
+      {
+        "q": "召回率从85%降到70%，下降几个百分点？",
+        "a": "85减70等于15个百分点，计算时需要真实结果。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Giám sát mô hình sau triển khai",
+        "publisher": "Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/azure/machine-learning/concept-model-monitoring",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "title": "Phát hiện thay đổi quan hệ dự báo",
+        "publisher": "Evidently",
+        "url": "https://www.evidentlyai.com/ml-in-production/concept-drift",
+        "accessed_at": "2026-12-28"
+      }
+    ],
+    "en": [
+      {
+        "title": "Model monitoring in production",
+        "publisher": "Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/azure/machine-learning/concept-model-monitoring",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "title": "Concept drift in machine learning",
+        "publisher": "Evidently",
+        "url": "https://www.evidentlyai.com/ml-in-production/concept-drift",
+        "accessed_at": "2026-12-28"
+      }
+    ],
+    "zh": [
+      {
+        "title": "生产模型监控",
+        "publisher": "Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/azure/machine-learning/concept-model-monitoring",
+        "accessed_at": "2026-12-28"
+      },
+      {
+        "title": "机器学习概念漂移",
+        "publisher": "Evidently",
+        "url": "https://www.evidentlyai.com/ml-in-production/concept-drift",
+        "accessed_at": "2026-12-28"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Từ 85% xuống 70%, độ bao phủ giảm bao nhiêu điểm phần trăm?",
+      "options": [
+        "15",
+        "5",
+        "30",
+        "70"
+      ],
+      "correctIndex": 0,
+      "explanation": "85 trừ 70 bằng 15 điểm phần trăm. Cần xem kết quả thật để đo chỉ số này.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "How many percentage points did recall lose from 85% to 70%?",
+      "options": [
+        "15",
+        "5",
+        "30",
+        "70"
+      ],
+      "correctIndex": 0,
+      "explanation": "85 minus 70 equals 15 percentage points. Recall requires observed outcomes.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "召回率从85%降到70%，下降几个百分点？",
+      "options": [
+        "15",
+        "5",
+        "30",
+        "70"
+      ],
+      "correctIndex": 0,
+      "explanation": "85减70等于15个百分点，计算时需要真实结果。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

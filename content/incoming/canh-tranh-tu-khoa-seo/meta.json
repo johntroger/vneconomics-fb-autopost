@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "canh-tranh-tu-khoa-seo",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2026-12-29T05:10:38+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Hai trang cùng lên hạng có phải đang cạnh tranh từ khóa?",
+    "en": "Do two ranking pages mean keyword cannibalization?",
+    "zh": "两个网页同时上榜就是关键词内耗吗？"
+  },
+  "excerpt": {
+    "vi": "Dùng Search Console đối chiếu truy vấn và trang đích để quyết định nên gộp hai bài hay tách rõ nhu cầu tìm hiểu và mua hàng.",
+    "en": "Use Search Console queries and landing pages to decide whether to consolidate overlapping content or separate shopping and research needs.",
+    "zh": "利用搜索控制台对比查询和落地页，判断应合并相似内容，还是分别满足了解商品和购买商品的需求。"
+  },
+  "tldr": {
+    "vi": "Một cửa hàng thấy cả bài hướng dẫn chọn giày và trang bán giày xuất hiện cho cùng truy vấn. Xóa một trang có thể khiến khách mất thông tin về cỡ chân. Hãy kiểm tra xem hai trang có thực sự cản trở nhau trong việc đáp ứng nhu cầu tìm kiếm hay không.",
+    "en": "A retailer sees its shoe fitting guide and product page appear for the same query. Removing the guide might leave buyers without sizing advice. Investigate whether the overlap actually prevents readers from completing their intended task.",
+    "zh": "一家鞋店发现选鞋指南和商品页同时出现在同一查询下。删除指南可能让顾客失去尺码建议。先判断两个页面是否真的妨碍用户完成目标。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Hai trang cùng lên hạng có phải đang cạnh tranh từ khóa?",
+      "en": "Do two ranking pages mean keyword cannibalization?",
+      "zh": "两个网页同时上榜就是关键词内耗吗？"
+    },
+    "description": {
+      "vi": "Dùng Search Console đối chiếu truy vấn và trang đích để quyết định nên gộp hai bài hay tách rõ nhu cầu tìm hiểu và mua hàng.",
+      "en": "Use Search Console queries and landing pages to decide whether to consolidate overlapping content or separate shopping and research needs.",
+      "zh": "利用搜索控制台对比查询和落地页，判断应合并相似内容，还是分别满足了解商品和购买商品的需求。"
+    }
+  },
+  "featured_image": {
+    "file": "canh-tranh-tu-khoa-seo-cover.webp",
+    "alt": {
+      "vi": "Hai trang về giày cùng hướng tới kính lúp tìm kiếm.",
+      "en": "Two shoe pages converge on a search magnifier.",
+      "zh": "两个鞋类页面指向同一个放大镜。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Tổng lượt nhấp của hai trang ở kỳ sau là bao nhiêu?",
+        "a": "50 cộng 80 bằng 130. Một trang mất lượt nhấp chưa đủ chứng minh cả nhóm bị thiệt."
+      }
+    ],
+    "en": [
+      {
+        "q": "How many clicks did both pages receive in the second period?",
+        "a": "50 plus 80 gives 130. One page losing clicks does not establish a loss for the group."
+      }
+    ],
+    "zh": [
+      {
+        "q": "第二期两个页面共有多少次点击？",
+        "a": "50加80等于130，单页下降不足以说明整体受损。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Báo cáo hiệu suất tìm kiếm",
+        "publisher": "Google Search Console",
+        "url": "https://support.google.com/webmasters/answer/17010961",
+        "accessed_at": "2026-12-28"
+      }
+    ],
+    "en": [
+      {
+        "title": "Search performance report",
+        "publisher": "Google Search Console",
+        "url": "https://support.google.com/webmasters/answer/17010961",
+        "accessed_at": "2026-12-28"
+      }
+    ],
+    "zh": [
+      {
+        "title": "搜索效果报告",
+        "publisher": "Google Search Console",
+        "url": "https://support.google.com/webmasters/answer/17010961",
+        "accessed_at": "2026-12-28"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Tổng lượt nhấp của hai trang ở kỳ sau là bao nhiêu?",
+      "options": [
+        "80",
+        "120",
+        "130",
+        "170"
+      ],
+      "correctIndex": 2,
+      "explanation": "50 cộng 80 bằng 130. Một trang mất lượt nhấp chưa đủ chứng minh cả nhóm bị thiệt.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "How many clicks did both pages receive in the second period?",
+      "options": [
+        "80",
+        "120",
+        "130",
+        "170"
+      ],
+      "correctIndex": 2,
+      "explanation": "50 plus 80 gives 130. One page losing clicks does not establish a loss for the group.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "第二期两个页面共有多少次点击？",
+      "options": [
+        "80",
+        "120",
+        "130",
+        "170"
+      ],
+      "correctIndex": 2,
+      "explanation": "50加80等于130，单页下降不足以说明整体受损。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "chatbot-chuyen-nhan-vien",
+  "pillar_slug": "ai-cong-nghe",
+  "published_at": "2026-12-29T05:10:38+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Khi nào chatbot AI nên chuyển cuộc trò chuyện cho nhân viên?",
+    "en": "When should an AI chatbot hand a conversation to a person?",
+    "zh": "AI客服何时应该把对话转给人工？"
+  },
+  "excerpt": {
+    "vi": "Chọn điều kiện chuyển tiếp, gửi đúng ngữ cảnh và đo số cuộc trò chuyện thực sự được nhân viên tiếp nhận thay vì chỉ đếm yêu cầu.",
+    "en": "Define escalation triggers, preserve context and measure how many chatbot handoff requests actually receive a timely human response.",
+    "zh": "设定转人工条件，保留必要的对话背景，并从顾客提出请求开始衡量实际获得人工回复的比例和等待时间。"
+  },
+  "tldr": {
+    "vi": "Khách đã báo nhận sai hàng hai lần nhưng chatbot vẫn gửi hướng dẫn theo dõi đơn. Đến khi gặp nhân viên, khách lại phải kể từ đầu. Muốn sửa trải nghiệm này, cần thiết kế cả thời điểm dừng trả lời tự động và cách người tiếp theo nhận việc.",
+    "en": "A shopper reports the wrong item twice. The bot keeps offering delivery tracking. When a person finally joins, the shopper repeats the story. Fixing this requires both a stopping rule for automation and a way to confirm that someone took ownership.",
+    "zh": "顾客两次说明收到错误商品，机器人仍在提供物流查询。终于接通人工后，顾客又得从头讲起。改善体验需要明确自动回复何时停止，以及谁来接手。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Khi nào chatbot AI nên chuyển cuộc trò chuyện cho nhân viên?",
+      "en": "When should an AI chatbot hand a conversation to a person?",
+      "zh": "AI客服何时应该把对话转给人工？"
+    },
+    "description": {
+      "vi": "Chọn điều kiện chuyển tiếp, gửi đúng ngữ cảnh và đo số cuộc trò chuyện thực sự được nhân viên tiếp nhận thay vì chỉ đếm yêu cầu.",
+      "en": "Define escalation triggers, preserve context and measure how many chatbot handoff requests actually receive a timely human response.",
+      "zh": "设定转人工条件，保留必要的对话背景，并从顾客提出请求开始衡量实际获得人工回复的比例和等待时间。"
+    }
+  },
+  "featured_image": {
+    "file": "chatbot-chuyen-nhan-vien-cover.webp",
+    "alt": {
+      "vi": "Chatbot chuyển lời nhắn cho nhân viên đeo tai nghe.",
+      "en": "A chatbot passes a speech bubble to a headset operator.",
+      "zh": "聊天机器人把对话气泡交给戴耳机的客服。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Tính trên mọi yêu cầu chuyển, tỷ lệ được trả lời trong năm phút là bao nhiêu?",
+        "a": "72 cuộc được trả lời trên tổng số 100 yêu cầu. Chia cho 90 chỉ phản ánh các cuộc đã vào hàng đợi."
+      }
+    ],
+    "en": [
+      {
+        "q": "What share of all handoff requests received a reply within five minutes?",
+        "a": "72 of 100 requests received timely replies. Dividing by 90 covers only queued conversations."
+      }
+    ],
+    "zh": [
+      {
+        "q": "全部转人工请求中五分钟内获回复的比例是多少？",
+        "a": "100次中72次及时回复。以90为分母只覆盖已入队的对话。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Chuyển cuộc trò chuyện cho nhân viên",
+        "publisher": "Google Cloud",
+        "url": "https://docs.cloud.google.com/dialogflow/cx/docs/concept/fulfillment",
+        "accessed_at": "2026-12-28"
+      }
+    ],
+    "en": [
+      {
+        "title": "Fulfillments and live agent handoff",
+        "publisher": "Google Cloud",
+        "url": "https://docs.cloud.google.com/dialogflow/cx/docs/concept/fulfillment",
+        "accessed_at": "2026-12-28"
+      }
+    ],
+    "zh": [
+      {
+        "title": "转人工信号",
+        "publisher": "Google Cloud",
+        "url": "https://docs.cloud.google.com/dialogflow/cx/docs/concept/fulfillment",
+        "accessed_at": "2026-12-28"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Tính trên mọi yêu cầu chuyển, tỷ lệ được trả lời trong năm phút là bao nhiêu?",
+      "options": [
+        "10%",
+        "72%",
+        "80%",
+        "90%"
+      ],
+      "correctIndex": 1,
+      "explanation": "72 cuộc được trả lời trên tổng số 100 yêu cầu. Chia cho 90 chỉ phản ánh các cuộc đã vào hàng đợi.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "What share of all handoff requests received a reply within five minutes?",
+      "options": [
+        "10%",
+        "72%",
+        "80%",
+        "90%"
+      ],
+      "correctIndex": 1,
+      "explanation": "72 of 100 requests received timely replies. Dividing by 90 covers only queued conversations.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "全部转人工请求中五分钟内获回复的比例是多少？",
+      "options": [
+        "10%",
+        "72%",
+        "80%",
+        "90%"
+      ],
+      "correctIndex": 1,
+      "explanation": "100次中72次及时回复。以90为分母只覆盖已入队的对话。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "finops-chi-phi-dam-may",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2026-12-29T05:10:38+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "FinOps giúp kiểm soát chi phí đám mây trên mỗi đơn hàng ra sao?",
+    "en": "FinOps: What does the cloud cost per completed order?",
+    "zh": "FinOps如何衡量每笔完成订单的云成本？"
+  },
+  "excerpt": {
+    "vi": "Khi hóa đơn đám mây tăng nhanh hơn doanh thu, hãy tính chi phí mỗi đơn hoàn tất và kiểm tra cách phân bổ tài nguyên dùng chung.",
+    "en": "When cloud bills outpace revenue, calculate infrastructure cost per completed order and inspect shared allocations before reducing capacity.",
+    "zh": "云账单增长快于收入时，按完成订单计算单位成本，检查共享资源分摊规则，并结合错误率和延迟评估调整效果。"
+  },
+  "tldr": {
+    "vi": "Doanh thu tăng 10% nhưng hóa đơn hạ tầng tăng 25%. Có nên yêu cầu mọi nhóm cắt một phần tư tài nguyên? Trước khi chọn dịch vụ cần giảm, hãy xác định hệ thống đã xử lý thêm bao nhiêu công việc và chất lượng phục vụ thay đổi thế nào.",
+    "en": "Revenue rose 10% while infrastructure spending rose 25%. Should every team cut a quarter of its capacity? Before choosing services to shrink, determine how much work the system handled and whether service quality changed.",
+    "zh": "收入增长10%，基础设施支出增长25%。是否要求所有团队削减四分之一的容量？先了解系统增加了多少工作量，服务质量发生了什么变化。"
+  },
+  "seo": {
+    "title": {
+      "vi": "FinOps giúp kiểm soát chi phí đám mây trên mỗi đơn hàng ra sao?",
+      "en": "FinOps: What does the cloud cost per completed order?",
+      "zh": "FinOps如何衡量每笔完成订单的云成本？"
+    },
+    "description": {
+      "vi": "Khi hóa đơn đám mây tăng nhanh hơn doanh thu, hãy tính chi phí mỗi đơn hoàn tất và kiểm tra cách phân bổ tài nguyên dùng chung.",
+      "en": "When cloud bills outpace revenue, calculate infrastructure cost per completed order and inspect shared allocations before reducing capacity.",
+      "zh": "云账单增长快于收入时，按完成订单计算单位成本，检查共享资源分摊规则，并结合错误率和延迟评估调整效果。"
+    }
+  },
+  "featured_image": {
+    "file": "finops-chi-phi-dam-may-cover.webp",
+    "alt": {
+      "vi": "Máy chủ đám mây cạnh đồng hồ đo, tiền xu và kiện hàng.",
+      "en": "A cloud server, usage gauge, coins and parcels.",
+      "zh": "云服务器旁的仪表、硬币和包裹。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Theo đơn giá cũ, 22.000 đơn cần bao nhiêu triệu đồng?",
+        "a": "22.000 nhân 2.000 đồng bằng 44 triệu. Chênh lệch chưa phải khoản chắc chắn tiết kiệm được."
+      }
+    ],
+    "en": [
+      {
+        "q": "How many million VND would 22,000 orders cost at the original rate?",
+        "a": "22,000 times 2,000 gives 44 million. The gap represents potential investigation, not guaranteed savings."
+      }
+    ],
+    "zh": [
+      {
+        "q": "按原单价，22000笔订单需要多少百万越南盾？",
+        "a": "22000乘2000等于4400万越南盾。差额未必都能节省。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Kinh tế học đơn vị trên đám mây",
+        "publisher": "FinOps Foundation",
+        "url": "https://www.finops.org/wg/introduction-cloud-unit-economics/",
+        "accessed_at": "2026-12-28"
+      }
+    ],
+    "en": [
+      {
+        "title": "Introduction to cloud unit economics",
+        "publisher": "FinOps Foundation",
+        "url": "https://www.finops.org/wg/introduction-cloud-unit-economics/",
+        "accessed_at": "2026-12-28"
+      }
+    ],
+    "zh": [
+      {
+        "title": "云单位经济分析",
+        "publisher": "FinOps Foundation",
+        "url": "https://www.finops.org/wg/introduction-cloud-unit-economics/",
+        "accessed_at": "2026-12-28"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Theo đơn giá cũ, 22.000 đơn cần bao nhiêu triệu đồng?",
+      "options": [
+        "40",
+        "50",
+        "55",
+        "44"
+      ],
+      "correctIndex": 3,
+      "explanation": "22.000 nhân 2.000 đồng bằng 44 triệu. Chênh lệch chưa phải khoản chắc chắn tiết kiệm được.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "How many million VND would 22,000 orders cost at the original rate?",
+      "options": [
+        "40",
+        "50",
+        "55",
+        "44"
+      ],
+      "correctIndex": 3,
+      "explanation": "22,000 times 2,000 gives 44 million. The gap represents potential investigation, not guaranteed savings.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "按原单价，22000笔订单需要多少百万越南盾？",
+      "options": [
+        "40",
+        "50",
+        "55",
+        "44"
+      ],
+      "correctIndex": 3,
+      "explanation": "22000乘2000等于4400万越南盾。差额未必都能节省。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

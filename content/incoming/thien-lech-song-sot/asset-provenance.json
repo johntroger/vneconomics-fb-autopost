@@ -1,0 +1,10 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "VNEconomics editorial illustration, panoramic landscape 1.91:1. one colorful thriving small shop in front of a row of shuttered closed shopfronts, a researcher observing. Premium tactile layered paper diorama, warm ivory backdrop, navy teal and coral palette, soft shadows. Center crop safe, simple clear focal point. No text, letters, numbers, logos or watermark.",
+  "output": "images/thien-lech-song-sot-cover.webp",
+  "width": 1200,
+  "height": 630,
+  "quality": 84,
+  "bytes": 147602,
+  "format": "WebP"
+}

@@ -1,0 +1,10 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "VNEconomics editorial illustration, panoramic landscape 1.91:1. model monitoring dashboard with two smooth curves that start together then drift apart, small AI chip. Premium tactile layered paper diorama, warm ivory backdrop, navy teal and coral palette, soft shadows. Center crop safe, simple clear focal point. No text, letters, numbers, logos or watermark.",
+  "output": "images/model-drift-sau-trien-khai-cover.webp",
+  "width": 1200,
+  "height": 630,
+  "quality": 86,
+  "bytes": 138562,
+  "format": "WebP"
+}

@@ -1,0 +1,10 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "VNEconomics editorial illustration, panoramic landscape 1.91:1. two overlapping webpage cards each with identical hiking boot illustration, converging on one magnifying glass. Premium tactile layered paper diorama, warm ivory backdrop, navy teal and coral palette, soft shadows. Center crop safe, simple clear focal point. No text, letters, numbers, logos or watermark.",
+  "output": "images/canh-tranh-tu-khoa-seo-cover.webp",
+  "width": 1200,
+  "height": 630,
+  "quality": 84,
+  "bytes": 136096,
+  "format": "WebP"
+}

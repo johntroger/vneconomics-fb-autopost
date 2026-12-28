@@ -1,0 +1,10 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "VNEconomics editorial illustration, panoramic landscape 1.91:1. several small stopwatches clustered together, one contrasting coral stopwatch trailing far behind them along a winding lane. Premium tactile layered paper diorama, warm ivory backdrop, navy teal and coral palette, soft shadows. Center crop safe, simple clear focal point. No text, letters, numbers, logos or watermark.",
+  "output": "images/do-tre-p95-cover.webp",
+  "width": 1200,
+  "height": 630,
+  "quality": 86,
+  "bytes": 123622,
+  "format": "WebP"
+}

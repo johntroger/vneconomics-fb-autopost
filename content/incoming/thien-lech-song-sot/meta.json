@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "thien-lech-song-sot",
+  "pillar_slug": "nghien-cuu-khoa-hoc",
+  "published_at": "2026-12-29T05:10:38+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Thiên lệch sống sót khi chỉ học từ doanh nghiệp thành công",
+    "en": "Survivorship bias: What successful firms cannot tell us",
+    "zh": "只研究成功企业如何产生幸存者偏差？"
+  },
+  "excerpt": {
+    "vi": "Dựng lại nhóm doanh nghiệp ban đầu để xem vì sao chiến lược phổ biến ở các cửa hàng còn hoạt động có thể dẫn đến kết luận sai.",
+    "en": "Rebuild the starting population to see why a strategy common among surviving stores may look very different when closures enter the analysis.",
+    "zh": "重建最初开业的企业名单，把退出市场的店铺纳入分析，理解幸存企业的常见策略为何未必适用于所有创业者。"
+  },
+  "tldr": {
+    "vi": "Một nhóm phỏng vấn 20 cửa hàng còn hoạt động sau ba năm. Có 15 chủ cửa hàng cho biết họ mở chi nhánh ngay năm đầu. Liệu người mới kinh doanh có nên làm theo? Câu trả lời đòi hỏi tìm cả những người đã thử cách đó rồi rời thị trường.",
+    "en": "Researchers interview 20 shops still operating after three years. Fifteen owners opened a branch in their first year. Should new founders follow their lead? The answer requires finding owners who tried the same approach and left the market.",
+    "zh": "研究者采访三年后仍营业的20家店，其中15家第一年就开了分店。新创业者是否应该照做？还需找到采用相同策略却退出市场的人。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Thiên lệch sống sót khi chỉ học từ doanh nghiệp thành công",
+      "en": "Survivorship bias: What successful firms cannot tell us",
+      "zh": "只研究成功企业如何产生幸存者偏差？"
+    },
+    "description": {
+      "vi": "Dựng lại nhóm doanh nghiệp ban đầu để xem vì sao chiến lược phổ biến ở các cửa hàng còn hoạt động có thể dẫn đến kết luận sai.",
+      "en": "Rebuild the starting population to see why a strategy common among surviving stores may look very different when closures enter the analysis.",
+      "zh": "重建最初开业的企业名单，把退出市场的店铺纳入分析，理解幸存企业的常见策略为何未必适用于所有创业者。"
+    }
+  },
+  "featured_image": {
+    "file": "thien-lech-song-sot-cover.webp",
+    "alt": {
+      "vi": "Nhà nghiên cứu nhìn cửa hàng đang mở giữa các cửa hàng đóng cửa.",
+      "en": "A researcher observes an open store among shuttered shops.",
+      "zh": "研究者观察一排关门店铺中仍营业的商店。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Trong 90 cửa hàng mở rộng sớm, tỷ lệ còn hoạt động xấp xỉ bao nhiêu?",
+        "a": "15 chia 90 xấp xỉ 16,7%. Tỷ lệ 75% dùng mẫu số là 20 cửa hàng còn hoạt động."
+      }
+    ],
+    "en": [
+      {
+        "q": "Roughly what share of the 90 early expanders survived?",
+        "a": "15 divided by 90 is about 16.7%. The 75% figure uses all 20 survivors as its denominator."
+      }
+    ],
+    "zh": [
+      {
+        "q": "90家早期扩张店铺的存活率约为多少？",
+        "a": "15除以90约为16.7%。75%的分母是20家幸存店铺。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Denrell và những bài học từ thất bại bị bỏ sót",
+        "publisher": "Stanford Graduate School of Business",
+        "url": "https://www.gsb.stanford.edu/faculty-research/publications/vicarious-learning-undersampling-failure-myths-management",
+        "accessed_at": "2026-12-28"
+      }
+    ],
+    "en": [
+      {
+        "title": "Vicarious learning, undersampling of failure, and the myths of management",
+        "publisher": "Stanford Graduate School of Business",
+        "url": "https://www.gsb.stanford.edu/faculty-research/publications/vicarious-learning-undersampling-failure-myths-management",
+        "accessed_at": "2026-12-28"
+      }
+    ],
+    "zh": [
+      {
+        "title": "失败样本不足与管理误区",
+        "publisher": "Stanford Graduate School of Business",
+        "url": "https://www.gsb.stanford.edu/faculty-research/publications/vicarious-learning-undersampling-failure-myths-management",
+        "accessed_at": "2026-12-28"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Trong 90 cửa hàng mở rộng sớm, tỷ lệ còn hoạt động xấp xỉ bao nhiêu?",
+      "options": [
+        "15%",
+        "50%",
+        "75%",
+        "16,7%"
+      ],
+      "correctIndex": 3,
+      "explanation": "15 chia 90 xấp xỉ 16,7%. Tỷ lệ 75% dùng mẫu số là 20 cửa hàng còn hoạt động.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "Roughly what share of the 90 early expanders survived?",
+      "options": [
+        "15%",
+        "50%",
+        "75%",
+        "16.7%"
+      ],
+      "correctIndex": 3,
+      "explanation": "15 divided by 90 is about 16.7%. The 75% figure uses all 20 survivors as its denominator.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "90家早期扩张店铺的存活率约为多少？",
+      "options": [
+        "15%",
+        "50%",
+        "75%",
+        "16.7%"
+      ],
+      "correctIndex": 3,
+      "explanation": "15除以90约为16.7%。75%的分母是20家幸存店铺。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

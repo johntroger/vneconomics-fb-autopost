@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "nhieu-kiem-dinh-thong-ke",
+  "pillar_slug": "nghien-cuu-khoa-hoc",
+  "published_at": "2026-12-29T05:10:38+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Nhiều kiểm định thống kê làm tăng nguy cơ dương tính giả ra sao?",
+    "en": "Multiple testing: How easily can a false positive appear?",
+    "zh": "多重检验如何增加假阳性风险？"
+  },
+  "excerpt": {
+    "vi": "Tính xác suất có ít nhất một dương tính giả trong 20 kiểm định độc lập và phân biệt mục tiêu của Bonferroni với kiểm soát FDR.",
+    "en": "Calculate the chance of at least one false positive in 20 independent tests and distinguish Bonferroni control from false discovery rate control.",
+    "zh": "计算20次独立检验中至少出现一次假阳性的概率，区分邦费罗尼校正与错误发现率控制的目标。"
+  },
+  "tldr": {
+    "vi": "Nhóm nghiên cứu thử 20 chỉ số rồi chỉ đưa vào báo cáo chỉ số có giá trị p nhỏ nhất. Người đọc thấy p bằng 0,03 nhưng không biết kết quả đã được chọn từ bao nhiêu phép thử. Thông tin bị bỏ qua ấy làm thay đổi cách diễn giải.",
+    "en": "A team tests 20 outcomes and reports only the smallest p-value. Readers see 0.03 without knowing how many chances the researchers had to find a small value. That selection changes how the result should be interpreted.",
+    "zh": "研究团队检验20个指标，只报告最小的p值。读者看到0.03，却不知道研究者有多少次机会找到小数值。选择过程会改变结果的解释。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Nhiều kiểm định thống kê làm tăng nguy cơ dương tính giả ra sao?",
+      "en": "Multiple testing: How easily can a false positive appear?",
+      "zh": "多重检验如何增加假阳性风险？"
+    },
+    "description": {
+      "vi": "Tính xác suất có ít nhất một dương tính giả trong 20 kiểm định độc lập và phân biệt mục tiêu của Bonferroni với kiểm soát FDR.",
+      "en": "Calculate the chance of at least one false positive in 20 independent tests and distinguish Bonferroni control from false discovery rate control.",
+      "zh": "计算20次独立检验中至少出现一次假阳性的概率，区分邦费罗尼校正与错误发现率控制的目标。"
+    }
+  },
+  "featured_image": {
+    "file": "nhieu-kiem-dinh-thong-ke-cover.webp",
+    "alt": {
+      "vi": "Nhà nghiên cứu soi một điểm nổi bật giữa nhiều biểu đồ.",
+      "en": "A researcher examines a standout point among many plots.",
+      "zh": "研究者在多张散点图中观察一个突出点。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Ngưỡng Bonferroni cho 20 phép thử với mức chung 0,05 là bao nhiêu?",
+        "a": "Chia mức chung 0,05 cho 20 được 0,0025."
+      }
+    ],
+    "en": [
+      {
+        "q": "What is the Bonferroni threshold for 20 tests at a family level of 0.05?",
+        "a": "Divide 0.05 by 20 to obtain 0.0025."
+      }
+    ],
+    "zh": [
+      {
+        "q": "20次检验的总体水平为0.05时，邦费罗尼阈值是多少？",
+        "a": "0.05除以20得到0.0025。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Hiệu chỉnh giá trị p khi so sánh nhiều lần",
+        "publisher": "R Documentation",
+        "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/p.adjust.html",
+        "accessed_at": "2026-12-28"
+      }
+    ],
+    "en": [
+      {
+        "title": "Adjust p-values for multiple comparisons",
+        "publisher": "R Documentation",
+        "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/p.adjust.html",
+        "accessed_at": "2026-12-28"
+      }
+    ],
+    "zh": [
+      {
+        "title": "多重比较的概率值校正",
+        "publisher": "R Documentation",
+        "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/p.adjust.html",
+        "accessed_at": "2026-12-28"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Ngưỡng Bonferroni cho 20 phép thử với mức chung 0,05 là bao nhiêu?",
+      "options": [
+        "0,05",
+        "0,025",
+        "0,0025",
+        "0,0005"
+      ],
+      "correctIndex": 2,
+      "explanation": "Chia mức chung 0,05 cho 20 được 0,0025.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "What is the Bonferroni threshold for 20 tests at a family level of 0.05?",
+      "options": [
+        "0.05",
+        "0.025",
+        "0.0025",
+        "0.0005"
+      ],
+      "correctIndex": 2,
+      "explanation": "Divide 0.05 by 20 to obtain 0.0025.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "20次检验的总体水平为0.05时，邦费罗尼阈值是多少？",
+      "options": [
+        "0.05",
+        "0.025",
+        "0.0025",
+        "0.0005"
+      ],
+      "correctIndex": 2,
+      "explanation": "0.05除以20得到0.0025。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

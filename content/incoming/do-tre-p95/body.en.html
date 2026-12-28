@@ -1,0 +1,7 @@
+<p>Checkout reports an average response below 200 milliseconds. Customers still send screenshots showing waits near three seconds. Both observations can be correct even when measuring only server processing for the same request type.</p>
+<h2>Sort 100 requests by duration</h2>
+<p>Suppose 94 requests take 100 milliseconds, four take 800 and two take 3,000. The mean is 186 milliseconds. Sort ascending and use the nearest-rank convention, rounding the percentile fraction times sample size upward. P50 is 100, P95 is 800 and P99 is 3,000 milliseconds. Six slow requests might come from a single customer. Request counts cannot establish how many people experienced delays.</p>
+<h2>How to check</h2>
+<p>Google’s SRE monitoring guidance discusses percentiles for latency distributions. Separate successes from errors, account for timeouts and inspect individual operations such as shipping quotes. Compare equivalent time windows before and after a fix. For a daily P95, aggregate the underlying observations or merge histograms with compatible buckets. Averaging hourly percentiles can give a misleading daily figure.</p>
+<h2>Related reading</h2>
+<ul><li><a href="https://vneconomics.com/en/finops-chi-phi-dam-may/">FinOps: What does the cloud cost per completed order?</a></li><li><a href="https://vneconomics.com/en/chatbot-chuyen-nhan-vien/">When should an AI chatbot hand a conversation to a person?</a></li></ul>

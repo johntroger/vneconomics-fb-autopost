@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "met-moi-quang-cao",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2026-12-29T05:10:38+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Quảng cáo giảm hiệu quả có phải vì người xem đã thấy quá nhiều?",
+    "en": "Ad fatigue: Are viewers seeing the same video too often?",
+    "zh": "广告效果下降，是观众看得太多了吗？"
+  },
+  "excerpt": {
+    "vi": "Kiểm tra dấu hiệu mệt mỏi vì quảng cáo qua tần suất, tỷ lệ nhấp và chi phí mỗi đơn, rồi thử mẫu mới trên các nhóm tương đương.",
+    "en": "Compare frequency, click rates and cost per order, then test a new opening scene while holding the offer and landing page constant.",
+    "zh": "结合展示频次、点击率和每单成本识别广告疲劳，在相同优惠和落地页条件下测试新的开场画面。"
+  },
+  "tldr": {
+    "vi": "Một video bán giày vẫn tiêu hết ngân sách nhưng số đơn giảm. Nhóm sáng tạo muốn quay lại từ đầu. Trước khi chi tiền, cần tách phản ứng với nội dung khỏi thay đổi về đối tượng, vị trí hiển thị và trải nghiệm sau cú nhấp.",
+    "en": "A shoe video spends the full budget but generates fewer orders. The creative team wants a new shoot. Before committing, separate audience response to the video from changes in targeting, placement and the experience after the click.",
+    "zh": "鞋类视频花完预算，订单却减少了。创意团队想重新拍摄。花钱之前，先区分内容反应、受众变化、版位变化和点击后体验。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Quảng cáo giảm hiệu quả có phải vì người xem đã thấy quá nhiều?",
+      "en": "Ad fatigue: Are viewers seeing the same video too often?",
+      "zh": "广告效果下降，是观众看得太多了吗？"
+    },
+    "description": {
+      "vi": "Kiểm tra dấu hiệu mệt mỏi vì quảng cáo qua tần suất, tỷ lệ nhấp và chi phí mỗi đơn, rồi thử mẫu mới trên các nhóm tương đương.",
+      "en": "Compare frequency, click rates and cost per order, then test a new opening scene while holding the offer and landing page constant.",
+      "zh": "结合展示频次、点击率和每单成本识别广告疲劳，在相同优惠和落地页条件下测试新的开场画面。"
+    }
+  },
+  "featured_image": {
+    "file": "met-moi-quang-cao-cover.webp",
+    "alt": {
+      "vi": "Người xem gặp lại cùng một quảng cáo giày trên điện thoại.",
+      "en": "A shopper sees the same shoe advertisement repeatedly.",
+      "zh": "顾客在手机上反复看到相同的鞋类广告。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Chi phí cho một đơn ở tuần thứ hai là bao nhiêu nghìn đồng?",
+        "a": "Hai triệu đồng chia cho 10 đơn bằng 200 nghìn đồng mỗi đơn."
+      }
+    ],
+    "en": [
+      {
+        "q": "What was the second week’s cost per order in thousands of VND?",
+        "a": "Two million divided by ten orders is 200 thousand per order."
+      }
+    ],
+    "zh": [
+      {
+        "q": "第二周每单成本是多少千越南盾？",
+        "a": "200万除以10单，等于每单20万越南盾。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Tần suất hiển thị trung bình",
+        "publisher": "Google Ads",
+        "url": "https://support.google.com/google-ads/answer/9507337?hl=en",
+        "accessed_at": "2026-12-28"
+      }
+    ],
+    "en": [
+      {
+        "title": "Average impression frequency",
+        "publisher": "Google Ads",
+        "url": "https://support.google.com/google-ads/answer/9507337?hl=en",
+        "accessed_at": "2026-12-28"
+      }
+    ],
+    "zh": [
+      {
+        "title": "平均展示频次",
+        "publisher": "Google Ads",
+        "url": "https://support.google.com/google-ads/answer/9507337?hl=en",
+        "accessed_at": "2026-12-28"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Chi phí cho một đơn ở tuần thứ hai là bao nhiêu nghìn đồng?",
+      "options": [
+        "200",
+        "100",
+        "120",
+        "250"
+      ],
+      "correctIndex": 0,
+      "explanation": "Hai triệu đồng chia cho 10 đơn bằng 200 nghìn đồng mỗi đơn.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "What was the second week’s cost per order in thousands of VND?",
+      "options": [
+        "200",
+        "100",
+        "120",
+        "250"
+      ],
+      "correctIndex": 0,
+      "explanation": "Two million divided by ten orders is 200 thousand per order.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "第二周每单成本是多少千越南盾？",
+      "options": [
+        "200",
+        "100",
+        "120",
+        "250"
+      ],
+      "correctIndex": 0,
+      "explanation": "200万除以10单，等于每单20万越南盾。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

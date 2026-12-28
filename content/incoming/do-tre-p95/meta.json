@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "do-tre-p95",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2026-12-29T05:10:38+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Website trung bình rất nhanh, vì sao vẫn cần xem độ trễ P95?",
+    "en": "Why a fast average can hide slow requests at P95",
+    "zh": "网站平均响应很快，为什么还要看P95延迟？"
+  },
+  "excerpt": {
+    "vi": "So sánh trung bình, P50, P95 và P99 trên 100 yêu cầu để tìm nhóm phản hồi chậm và kiểm tra ảnh hưởng tới bước thanh toán.",
+    "en": "Compare mean latency, P50, P95 and P99 across 100 requests and trace the slowest responses to specific checkout operations.",
+    "zh": "用100个请求比较平均值和P50、P95、P99，识别缓慢响应，并排查结账过程中耗时较长的具体操作。"
+  },
+  "tldr": {
+    "vi": "Trang thanh toán báo thời gian phản hồi trung bình dưới 200 mili giây. Khách vẫn gửi ảnh màn hình chờ gần ba giây. Cả hai số đo có thể đúng, ngay cả khi chỉ tính thời gian máy chủ xử lý cùng một loại yêu cầu.",
+    "en": "Checkout reports an average response below 200 milliseconds. Customers still send screenshots showing waits near three seconds. Both observations can be correct even when measuring only server processing for the same request type.",
+    "zh": "结账页面显示平均响应不到200毫秒，顾客却反映等了近三秒。即使只测同类请求的服务器处理时间，两种情况也能并存。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Website trung bình rất nhanh, vì sao vẫn cần xem độ trễ P95?",
+      "en": "Why a fast average can hide slow requests at P95",
+      "zh": "网站平均响应很快，为什么还要看P95延迟？"
+    },
+    "description": {
+      "vi": "So sánh trung bình, P50, P95 và P99 trên 100 yêu cầu để tìm nhóm phản hồi chậm và kiểm tra ảnh hưởng tới bước thanh toán.",
+      "en": "Compare mean latency, P50, P95 and P99 across 100 requests and trace the slowest responses to specific checkout operations.",
+      "zh": "用100个请求比较平均值和P50、P95、P99，识别缓慢响应，并排查结账过程中耗时较长的具体操作。"
+    }
+  },
+  "featured_image": {
+    "file": "do-tre-p95-cover.webp",
+    "alt": {
+      "vi": "Các đồng hồ bấm giờ nằm cách xa nhau trên đường uốn lượn.",
+      "en": "Stopwatches spread along a winding road.",
+      "zh": "弯曲道路上分散着几只秒表。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Yêu cầu thứ 95 sau khi sắp xếp mất bao nhiêu mili giây?",
+        "a": "Các vị trí từ 95 đến 98 đều mất 800 mili giây."
+      }
+    ],
+    "en": [
+      {
+        "q": "How many milliseconds does the 95th sorted request take?",
+        "a": "Positions 95 through 98 all take 800 milliseconds."
+      }
+    ],
+    "zh": [
+      {
+        "q": "排序后第95个请求耗时多少毫秒？",
+        "a": "第95至98个请求均耗时800毫秒。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Giám sát hệ thống",
+        "publisher": "Google SRE",
+        "url": "https://sre.google/workbook/monitoring/",
+        "accessed_at": "2026-12-28"
+      }
+    ],
+    "en": [
+      {
+        "title": "Monitoring",
+        "publisher": "Google SRE",
+        "url": "https://sre.google/workbook/monitoring/",
+        "accessed_at": "2026-12-28"
+      }
+    ],
+    "zh": [
+      {
+        "title": "系统监控",
+        "publisher": "Google SRE",
+        "url": "https://sre.google/workbook/monitoring/",
+        "accessed_at": "2026-12-28"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Yêu cầu thứ 95 sau khi sắp xếp mất bao nhiêu mili giây?",
+      "options": [
+        "100",
+        "186",
+        "800",
+        "3.000"
+      ],
+      "correctIndex": 2,
+      "explanation": "Các vị trí từ 95 đến 98 đều mất 800 mili giây.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "How many milliseconds does the 95th sorted request take?",
+      "options": [
+        "100",
+        "186",
+        "800",
+        "3,000"
+      ],
+      "correctIndex": 2,
+      "explanation": "Positions 95 through 98 all take 800 milliseconds.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "排序后第95个请求耗时多少毫秒？",
+      "options": [
+        "100",
+        "186",
+        "800",
+        "3000"
+      ],
+      "correctIndex": 2,
+      "explanation": "第95至98个请求均耗时800毫秒。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}
