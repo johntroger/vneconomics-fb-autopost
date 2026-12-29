@@ -1,0 +1,10 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "VNEconomics editorial illustration wide landscape 1.91:1. folded city map with three miniature cafes and route from a customer to the closest cafe. Premium tactile layered paper diorama, warm ivory backdrop, navy teal coral, natural soft shadows, strong composition readable as thumbnail. Keep key objects central crop safe. No text letters numbers logos or watermark.",
+  "output": "images/local-seo-nhieu-chi-nhanh-cover.webp",
+  "width": 1200,
+  "height": 630,
+  "quality": 86,
+  "bytes": 147902,
+  "format": "WebP"
+}

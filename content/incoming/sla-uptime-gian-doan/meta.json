@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "sla-uptime-gian-doan",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2026-12-29T07:09:16+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "SLA 99,9% cho phép hệ thống gián đoạn bao lâu?",
+    "en": "How much downtime fits a 99.9% uptime SLA?",
+    "zh": "可用率99.9%的服务每月能中断多久？"
+  },
+  "excerpt": {
+    "vi": "Quy đổi uptime 99%, 99,9% và 99,99% sang phút trong tháng 30 ngày, rồi đối chiếu cách đo với trải nghiệm thanh toán thực tế.",
+    "en": "Convert three availability targets into minutes in a 30-day month and compare the measurement boundary with a customer’s checkout experience.",
+    "zh": "把三种可用率目标换算成30天内的分钟数，核对服务范围、例外情况与顾客实际完成支付的体验。"
+  },
+  "tldr": {
+    "vi": "Hệ thống đặt vé ngừng nhận thanh toán trong 20 phút đầu mở bán. Báo cáo tháng vẫn ghi mức sẵn sàng trên 99,9%. Hai thông tin có thể cùng đúng vì tỷ lệ theo thời gian coi mỗi phút trong tháng có trọng số như nhau.",
+    "en": "Ticket payments fail for the first 20 minutes of a major sale. Monthly availability still exceeds 99.9%. Both observations can hold because a time-based metric gives every minute the same weight.",
+    "zh": "售票开始后20分钟无法付款，月度可用率仍超过99.9%。两者可以同时成立，因为按时长计量时每分钟权重相同。"
+  },
+  "seo": {
+    "title": {
+      "vi": "SLA 99,9% cho phép hệ thống gián đoạn bao lâu?",
+      "en": "How much downtime fits a 99.9% uptime SLA?",
+      "zh": "可用率99.9%的服务每月能中断多久？"
+    },
+    "description": {
+      "vi": "Quy đổi uptime 99%, 99,9% và 99,99% sang phút trong tháng 30 ngày, rồi đối chiếu cách đo với trải nghiệm thanh toán thực tế.",
+      "en": "Convert three availability targets into minutes in a 30-day month and compare the measurement boundary with a customer’s checkout experience.",
+      "zh": "把三种可用率目标换算成30天内的分钟数，核对服务范围、例外情况与顾客实际完成支付的体验。"
+    }
+  },
+  "featured_image": {
+    "file": "sla-uptime-gian-doan-cover.webp",
+    "alt": {
+      "vi": "Kỹ thuật viên cạnh máy chủ và đồng hồ đánh dấu thời gian gián đoạn.",
+      "en": "A technician beside servers and a clock with an outage marker.",
+      "zh": "技术人员身旁是服务器和标出中断时段的时钟。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Với giả định trên, mức 99,9% tương ứng bao nhiêu phút gián đoạn?",
+        "a": "43.200 phút nhân 0,001 bằng 43,2 phút, tức 43 phút 12 giây."
+      }
+    ],
+    "en": [
+      {
+        "q": "Under these assumptions, how many minutes correspond to 99.9% uptime?",
+        "a": "43,200 times 0.001 equals 43.2 minutes, or 43 minutes and 12 seconds."
+      }
+    ],
+    "zh": [
+      {
+        "q": "按示例假设，99.9%对应多少分钟？",
+        "a": "43200乘0.001等于43.2分钟，即43分12秒。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Cam kết mức dịch vụ điện toán",
+        "publisher": "Amazon Web Services",
+        "url": "https://aws.amazon.com/compute/sla/",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "en": [
+      {
+        "title": "Amazon Compute Service Level Agreement",
+        "publisher": "Amazon Web Services",
+        "url": "https://aws.amazon.com/compute/sla/",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "zh": [
+      {
+        "title": "计算服务等级协议",
+        "publisher": "Amazon Web Services",
+        "url": "https://aws.amazon.com/compute/sla/",
+        "accessed_at": "2026-12-29"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Với giả định trên, mức 99,9% tương ứng bao nhiêu phút gián đoạn?",
+      "options": [
+        "4,32",
+        "20",
+        "43,2",
+        "432"
+      ],
+      "correctIndex": 2,
+      "explanation": "43.200 phút nhân 0,001 bằng 43,2 phút, tức 43 phút 12 giây.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "Under these assumptions, how many minutes correspond to 99.9% uptime?",
+      "options": [
+        "4.32",
+        "20",
+        "43.2",
+        "432"
+      ],
+      "correctIndex": 2,
+      "explanation": "43,200 times 0.001 equals 43.2 minutes, or 43 minutes and 12 seconds.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "按示例假设，99.9%对应多少分钟？",
+      "options": [
+        "4.32",
+        "20",
+        "43.2",
+        "432"
+      ],
+      "correctIndex": 2,
+      "explanation": "43200乘0.001等于43.2分钟，即43分12秒。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

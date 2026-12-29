@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "seo-bo-loc-san-pham",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2026-12-29T07:09:16+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Bộ lọc sản phẩm ảnh hưởng đến SEO website bán hàng ra sao?",
+    "en": "Faceted navigation: Which filter URLs deserve search traffic?",
+    "zh": "电商网站的商品筛选如何影响搜索优化？"
+  },
+  "excerpt": {
+    "vi": "Kiểm kê URL từ bộ lọc màu, cỡ và giá để chọn trang đáng lập chỉ mục và hạn chế việc thu thập những tổ hợp không có ích.",
+    "en": "Inventory color, size and price combinations to decide which filtered pages merit indexing and where to limit unnecessary crawling.",
+    "zh": "清点颜色、尺码和价格组合生成的网址，选择值得索引的落地页，减少无效筛选组合带来的抓取负担。"
+  },
+  "tldr": {
+    "vi": "Khách chỉ cần vài lần bấm để tìm áo xanh cỡ M. Với máy thu thập dữ liệu, mỗi cách kết hợp bộ lọc lại có thể dẫn đến một địa chỉ khác. Đội SEO cần biết những địa chỉ nào trả lời một nhu cầu riêng và những địa chỉ nào chỉ thay đổi cách xem cùng danh sách.",
+    "en": "A shopper needs a few clicks to find a blue shirt in medium. A crawler may encounter a different address for every combination. The SEO team needs to distinguish pages serving distinct buying needs from different ways to view the same list.",
+    "zh": "顾客点几次就能找到蓝色中码衬衫。对于抓取程序，每种组合都可能对应不同网址。需要分清哪些页面满足独立需求，哪些只是同一列表的不同展示方式。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Bộ lọc sản phẩm ảnh hưởng đến SEO website bán hàng ra sao?",
+      "en": "Faceted navigation: Which filter URLs deserve search traffic?",
+      "zh": "电商网站的商品筛选如何影响搜索优化？"
+    },
+    "description": {
+      "vi": "Kiểm kê URL từ bộ lọc màu, cỡ và giá để chọn trang đáng lập chỉ mục và hạn chế việc thu thập những tổ hợp không có ích.",
+      "en": "Inventory color, size and price combinations to decide which filtered pages merit indexing and where to limit unnecessary crawling.",
+      "zh": "清点颜色、尺码和价格组合生成的网址，选择值得索引的落地页，减少无效筛选组合带来的抓取负担。"
+    }
+  },
+  "featured_image": {
+    "file": "seo-bo-loc-san-pham-cover.webp",
+    "alt": {
+      "vi": "Bộ lọc trên trang bán áo phân nhánh thành nhiều thẻ sản phẩm.",
+      "en": "Shirt filters branch into several product cards.",
+      "zh": "服装网页的筛选器分出多张商品卡片。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Có bao nhiêu tổ hợp nếu mỗi bộ lọc phải chọn một giá trị?",
+        "a": "Nhân 8 màu với 5 cỡ và 4 khoảng giá được 160 tổ hợp."
+      }
+    ],
+    "en": [
+      {
+        "q": "How many combinations result from one choice in each filter?",
+        "a": "Eight colors times five sizes times four price bands gives 160."
+      }
+    ],
+    "zh": [
+      {
+        "q": "每项各选一个值，共多少组合？",
+        "a": "8乘5乘4等于160。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Quản lý thu thập URL bộ lọc",
+        "publisher": "Google Search Central",
+        "url": "https://developers.google.com/crawling/docs/faceted-navigation?hl=en",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "en": [
+      {
+        "title": "Managing crawling of faceted navigation URLs",
+        "publisher": "Google Search Central",
+        "url": "https://developers.google.com/crawling/docs/faceted-navigation?hl=en",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "zh": [
+      {
+        "title": "管理筛选网址的抓取",
+        "publisher": "Google Search Central",
+        "url": "https://developers.google.com/crawling/docs/faceted-navigation?hl=en",
+        "accessed_at": "2026-12-29"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Có bao nhiêu tổ hợp nếu mỗi bộ lọc phải chọn một giá trị?",
+      "options": [
+        "17",
+        "40",
+        "160",
+        "320"
+      ],
+      "correctIndex": 2,
+      "explanation": "Nhân 8 màu với 5 cỡ và 4 khoảng giá được 160 tổ hợp.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "How many combinations result from one choice in each filter?",
+      "options": [
+        "17",
+        "40",
+        "160",
+        "320"
+      ],
+      "correctIndex": 2,
+      "explanation": "Eight colors times five sizes times four price bands gives 160.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "每项各选一个值，共多少组合？",
+      "options": [
+        "17",
+        "40",
+        "160",
+        "320"
+      ],
+      "correctIndex": 2,
+      "explanation": "8乘5乘4等于160。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

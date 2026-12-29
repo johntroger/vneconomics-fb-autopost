@@ -1,0 +1,7 @@
+<p>Ticket payments fail for the first 20 minutes of a major sale. Monthly availability still exceeds 99.9%. Both observations can hold because a time-based metric gives every minute the same weight.</p>
+<h2>Turn percentages into minutes</h2>
+<p>Assume continuous measurement for 30 days, no maintenance exclusions and all unavailable time counted. The month contains 43,200 minutes. Multiply by the gap from full availability to obtain 432 minutes at 99%, 43.2 minutes at 99.9% and 4.32 minutes at 99.99%. If the only outage lasted 20 minutes, availability would be about 99.954%.</p>
+<h2>How to check</h2>
+<p>For an actual agreement, inspect the covered service, outage definition, measurement period and exclusions. Amazon Compute, for example, distinguishes regional and individual instance commitments. For the ticket site, monitor a test journey from seat selection through confirmation and record failed transactions by time slot. Compare those logs with the provider report to identify customer steps that its metric leaves uncovered.</p>
+<h2>Related reading</h2>
+<ul><li><a href="https://vneconomics.com/en/do-tre-p95/">Why a fast average can hide slow requests at P95</a></li><li><a href="https://vneconomics.com/en/kiem-tra-khoi-phuc-ban-sao-luu/">You Have Backups: Is the Business Ready to Recover?</a></li></ul>

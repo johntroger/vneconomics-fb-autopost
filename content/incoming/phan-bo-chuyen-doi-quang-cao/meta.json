@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "phan-bo-chuyen-doi-quang-cao",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2026-12-29T07:09:16+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Facebook và Google cùng ghi nhận một đơn, tính doanh thu cho ai?",
+    "en": "One order in Facebook and Google reports: Who gets credit?",
+    "zh": "同一订单被两个广告平台记录，收入归给谁？"
+  },
+  "excerpt": {
+    "vi": "Đối chiếu mã đơn với báo cáo quảng cáo, thống nhất cửa sổ chuyển đổi và so hai cách phân bổ doanh thu giữa các điểm chạm.",
+    "en": "Reconcile order IDs with ad reports, define a lookback window and compare two ways of sharing revenue across customer touchpoints.",
+    "zh": "用订单编号核对广告报表，明确转化回溯窗口，对比末次点击和平均分配两种归因方式，避免重复计算收入。"
+  },
+  "tldr": {
+    "vi": "Thứ Hai khách bấm quảng cáo Facebook. Thứ Tư họ tìm tên cửa hàng, bấm quảng cáo Google và mua một chiếc đèn giá một triệu đồng. Giả sử cả hai báo cáo đều tính lượt mua này theo quy tắc riêng. Cộng hai cột sẽ khiến một chiếc đèn mang về hai triệu trên bảng marketing.",
+    "en": "On Monday a shopper clicks a Facebook ad. On Wednesday she searches for the shop, clicks a Google ad and buys a lamp for VND 1 million. Suppose both reports count the purchase under their own rules. Adding the columns turns one lamp into two million on the marketing dashboard.",
+    "zh": "顾客周一点击脸书广告，周三搜索店名，点击谷歌广告并花100万越南盾买灯。假设两个平台按各自规则都记录了这笔购买，直接相加会让一盏灯产生200万的报表收入。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Facebook và Google cùng ghi nhận một đơn, tính doanh thu cho ai?",
+      "en": "One order in Facebook and Google reports: Who gets credit?",
+      "zh": "同一订单被两个广告平台记录，收入归给谁？"
+    },
+    "description": {
+      "vi": "Đối chiếu mã đơn với báo cáo quảng cáo, thống nhất cửa sổ chuyển đổi và so hai cách phân bổ doanh thu giữa các điểm chạm.",
+      "en": "Reconcile order IDs with ad reports, define a lookback window and compare two ways of sharing revenue across customer touchpoints.",
+      "zh": "用订单编号核对广告报表，明确转化回溯窗口，对比末次点击和平均分配两种归因方式，避免重复计算收入。"
+    }
+  },
+  "featured_image": {
+    "file": "phan-bo-chuyen-doi-quang-cao-cover.webp",
+    "alt": {
+      "vi": "Biểu tượng mạng xã hội và tìm kiếm cùng hướng về một giỏ hàng.",
+      "en": "Social and search icons point to a single shopping basket.",
+      "zh": "社交媒体和搜索图标指向同一个购物篮。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Nếu chia đều một triệu cho hai lượt nhấp, mỗi kênh được phân bổ bao nhiêu nghìn đồng?",
+        "a": "Mỗi kênh nhận 500 nghìn đồng trong bảng phân bổ. Cửa hàng chỉ bán một chiếc đèn."
+      }
+    ],
+    "en": [
+      {
+        "q": "With equal allocation, how many thousand VND does each channel receive?",
+        "a": "Each receives 500 thousand in the report. The shop sold one lamp."
+      }
+    ],
+    "zh": [
+      {
+        "q": "平均分配时每个渠道获得多少千越南盾？",
+        "a": "每个渠道分到50万越南盾，店里只卖了一盏灯。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Cửa sổ ghi nhận sự kiện chính",
+        "publisher": "Google Analytics",
+        "url": "https://support.google.com/analytics/answer/16291704",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "en": [
+      {
+        "title": "Key event lookback window",
+        "publisher": "Google Analytics",
+        "url": "https://support.google.com/analytics/answer/16291704",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "zh": [
+      {
+        "title": "关键事件回溯窗口",
+        "publisher": "Google Analytics",
+        "url": "https://support.google.com/analytics/answer/16291704",
+        "accessed_at": "2026-12-29"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Nếu chia đều một triệu cho hai lượt nhấp, mỗi kênh được phân bổ bao nhiêu nghìn đồng?",
+      "options": [
+        "500",
+        "250",
+        "1000",
+        "2000"
+      ],
+      "correctIndex": 0,
+      "explanation": "Mỗi kênh nhận 500 nghìn đồng trong bảng phân bổ. Cửa hàng chỉ bán một chiếc đèn.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "With equal allocation, how many thousand VND does each channel receive?",
+      "options": [
+        "500",
+        "250",
+        "1000",
+        "2000"
+      ],
+      "correctIndex": 0,
+      "explanation": "Each receives 500 thousand in the report. The shop sold one lamp.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "平均分配时每个渠道获得多少千越南盾？",
+      "options": [
+        "500",
+        "250",
+        "1000",
+        "2000"
+      ],
+      "correctIndex": 0,
+      "explanation": "每个渠道分到50万越南盾，店里只卖了一盏灯。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "local-seo-nhieu-chi-nhanh",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2026-12-29T07:09:16+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Local SEO cho nhiều chi nhánh để khách tìm đúng cửa hàng",
+    "en": "Local SEO for multiple locations: Help customers reach the right shop",
+    "zh": "多门店本地搜索优化如何帮顾客找到正确门店？"
+  },
+  "excerpt": {
+    "vi": "Kiểm tra ghim bản đồ, giờ mở cửa và đường dẫn của từng chi nhánh để giảm trường hợp khách gọi nhầm hoặc đi sai địa chỉ.",
+    "en": "Audit map pins, opening hours and booking links for every branch to reduce wrong calls and misdirected visits from local search.",
+    "zh": "逐店核对地图定位、营业时间、电话和预订链接，减少顾客从本地搜索进入后打错电话或走错地址的情况。"
+  },
+  "tldr": {
+    "vi": "Khách bấm chỉ đường tới quán gần nhà, nhưng khi gọi xác nhận lại gặp nhân viên ở đầu kia thành phố. Trang bản đồ có thể đặt đúng ghim trong khi nút gọi và liên kết đặt bàn vẫn đưa về cơ sở cũ.",
+    "en": "A customer requests directions to a nearby cafe but reaches staff across town when calling to confirm. The map pin may be correct while a phone button or reservation link still points to an older location.",
+    "zh": "顾客导航到附近的咖啡馆，打电话确认时却联系到城另一头的店员。地图位置可能正确，但电话按钮或订座链接仍指向旧店。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Local SEO cho nhiều chi nhánh để khách tìm đúng cửa hàng",
+      "en": "Local SEO for multiple locations: Help customers reach the right shop",
+      "zh": "多门店本地搜索优化如何帮顾客找到正确门店？"
+    },
+    "description": {
+      "vi": "Kiểm tra ghim bản đồ, giờ mở cửa và đường dẫn của từng chi nhánh để giảm trường hợp khách gọi nhầm hoặc đi sai địa chỉ.",
+      "en": "Audit map pins, opening hours and booking links for every branch to reduce wrong calls and misdirected visits from local search.",
+      "zh": "逐店核对地图定位、营业时间、电话和预订链接，减少顾客从本地搜索进入后打错电话或走错地址的情况。"
+    }
+  },
+  "featured_image": {
+    "file": "local-seo-nhieu-chi-nhanh-cover.webp",
+    "alt": {
+      "vi": "Khách lần theo đường dẫn tới một trong ba quán trên bản đồ.",
+      "en": "A customer follows a route to one of three cafes on a map.",
+      "zh": "顾客沿地图路线前往三家咖啡馆中的一家。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Tỷ lệ gọi nhầm trong ví dụ là bao nhiêu?",
+        "a": "18 cuộc gọi nhầm chia 120 cuộc bằng 15%."
+      }
+    ],
+    "en": [
+      {
+        "q": "What percentage of calls reached the wrong cafe?",
+        "a": "18 wrong calls divided by 120 gives 15%."
+      }
+    ],
+    "zh": [
+      {
+        "q": "打错门店的电话占多少？",
+        "a": "18除以120等于15%。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Cải thiện thứ hạng địa phương",
+        "publisher": "Google Business Profile",
+        "url": "https://support.google.com/business/answer/7091?hl=en",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "en": [
+      {
+        "title": "Tips to improve local ranking",
+        "publisher": "Google Business Profile",
+        "url": "https://support.google.com/business/answer/7091?hl=en",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "zh": [
+      {
+        "title": "改善本地排名",
+        "publisher": "Google Business Profile",
+        "url": "https://support.google.com/business/answer/7091?hl=en",
+        "accessed_at": "2026-12-29"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Tỷ lệ gọi nhầm trong ví dụ là bao nhiêu?",
+      "options": [
+        "10%",
+        "18%",
+        "20%",
+        "15%"
+      ],
+      "correctIndex": 3,
+      "explanation": "18 cuộc gọi nhầm chia 120 cuộc bằng 15%.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "What percentage of calls reached the wrong cafe?",
+      "options": [
+        "10%",
+        "18%",
+        "20%",
+        "15%"
+      ],
+      "correctIndex": 3,
+      "explanation": "18 wrong calls divided by 120 gives 15%.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "打错门店的电话占多少？",
+      "options": [
+        "10%",
+        "18%",
+        "20%",
+        "15%"
+      ],
+      "correctIndex": 3,
+      "explanation": "18除以120等于15%。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

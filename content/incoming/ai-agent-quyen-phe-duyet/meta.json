@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ai-agent-quyen-phe-duyet",
+  "pillar_slug": "ai-cong-nghe",
+  "published_at": "2026-12-29T07:09:16+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "AI Agent được tự làm gì và khi nào cần người phê duyệt?",
+    "en": "AI agents: Which actions need human approval?",
+    "zh": "AI智能体执行哪些操作前需要人工审批？"
+  },
+  "excerpt": {
+    "vi": "Phân quyền cho tác nhân AI theo từng bước đặt hàng, kiểm tra thay đổi sau phê duyệt và lưu dấu vết từ đề xuất đến thực hiện.",
+    "en": "Map approval rights across purchasing tasks, handle changes after authorization and keep a record linking each draft to its execution.",
+    "zh": "按采购流程划分智能体权限，检查批准后的订单变动，并记录从草稿、审批到实际发送的完整过程。"
+  },
+  "tldr": {
+    "vi": "Một trợ lý mua hàng tìm thấy giấy in cùng quy cách với giá thấp hơn. Nó có thể so sánh báo giá, lập đơn nháp và gửi đơn cho nhà cung cấp. Ba bước có hậu quả khác nhau. Người quản lý cần quyết định ở bước nào đề xuất bắt đầu trở thành cam kết của doanh nghiệp.",
+    "en": "A purchasing assistant finds cheaper paper with matching specifications. It can compare quotes, draft an order and send it to a supplier. Each step has different consequences. Managers need to identify when a recommendation becomes a business commitment.",
+    "zh": "采购助手找到规格相同而价格更低的纸张。它能比较报价、拟订订单并发送给供应商。每一步后果不同，管理者需要明确建议在哪一步变成企业承诺。"
+  },
+  "seo": {
+    "title": {
+      "vi": "AI Agent được tự làm gì và khi nào cần người phê duyệt?",
+      "en": "AI agents: Which actions need human approval?",
+      "zh": "AI智能体执行哪些操作前需要人工审批？"
+    },
+    "description": {
+      "vi": "Phân quyền cho tác nhân AI theo từng bước đặt hàng, kiểm tra thay đổi sau phê duyệt và lưu dấu vết từ đề xuất đến thực hiện.",
+      "en": "Map approval rights across purchasing tasks, handle changes after authorization and keep a record linking each draft to its execution.",
+      "zh": "按采购流程划分智能体权限，检查批准后的订单变动，并记录从草稿、审批到实际发送的完整过程。"
+    }
+  },
+  "featured_image": {
+    "file": "ai-agent-quyen-phe-duyet-cover.webp",
+    "alt": {
+      "vi": "Trợ lý AI đưa đề nghị đặt hàng cho quản lý phê duyệt.",
+      "en": "An AI assistant presents a purchase request to a manager.",
+      "zh": "智能助手将采购申请交给经理审批。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Sau vòng xét đầu tiên có bao nhiêu đề xuất được duyệt nguyên trạng?",
+        "a": "Tám bản được duyệt, ba bản phải sửa và một bản bị từ chối. Duyệt xong chưa có nghĩa là đã gửi."
+      }
+    ],
+    "en": [
+      {
+        "q": "How many proposals passed unchanged in the first round?",
+        "a": "Eight passed, three needed revision and one was rejected. Approval alone does not confirm dispatch."
+      }
+    ],
+    "zh": [
+      {
+        "q": "首轮有几份提案无需修改便获批？",
+        "a": "8份获批，3份待改，1份被拒。批准不等于已发送。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Hướng dẫn xây dựng tác nhân AI",
+        "publisher": "OpenAI",
+        "url": "https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "en": [
+      {
+        "title": "A practical guide to building AI agents",
+        "publisher": "OpenAI",
+        "url": "https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "zh": [
+      {
+        "title": "智能体开发实践指南",
+        "publisher": "OpenAI",
+        "url": "https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/",
+        "accessed_at": "2026-12-29"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Sau vòng xét đầu tiên có bao nhiêu đề xuất được duyệt nguyên trạng?",
+      "options": [
+        "3",
+        "8",
+        "11",
+        "12"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tám bản được duyệt, ba bản phải sửa và một bản bị từ chối. Duyệt xong chưa có nghĩa là đã gửi.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "How many proposals passed unchanged in the first round?",
+      "options": [
+        "3",
+        "8",
+        "11",
+        "12"
+      ],
+      "correctIndex": 1,
+      "explanation": "Eight passed, three needed revision and one was rejected. Approval alone does not confirm dispatch.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "首轮有几份提案无需修改便获批？",
+      "options": [
+        "3",
+        "8",
+        "11",
+        "12"
+      ],
+      "correctIndex": 1,
+      "explanation": "8份获批，3份待改，1份被拒。批准不等于已发送。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

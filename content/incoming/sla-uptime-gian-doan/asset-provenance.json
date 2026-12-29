@@ -1,0 +1,10 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "VNEconomics editorial illustration wide landscape 1.91:1. server racks and prominent big circular clock with a small coral outage segment and a technician. Premium tactile layered paper diorama, warm ivory backdrop, navy teal coral, natural soft shadows, strong composition readable as thumbnail. Keep key objects central crop safe. No text letters numbers logos or watermark.",
+  "output": "images/sla-uptime-gian-doan-cover.webp",
+  "width": 1200,
+  "height": 630,
+  "quality": 86,
+  "bytes": 141480,
+  "format": "WebP"
+}

@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "mot-don-nhieu-kien",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2026-12-29T07:09:16+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Một đơn giao nhiều kiện có đáng trả thêm phí vận chuyển?",
+    "en": "Split shipments: Is earlier delivery worth the extra cost?",
+    "zh": "一单多包裹值得多付运费吗？"
+  },
+  "excerpt": {
+    "vi": "So sánh giao tách kiện với gom hàng theo chi phí đóng gói, vận chuyển, điều chuyển kho và ngày khách thực sự nhận đủ đơn.",
+    "en": "Compare packing, freight and warehouse transfers with the date the customer receives every item in a split or consolidated order.",
+    "zh": "把拆单和合单的包装、运输、调仓费用与顾客收齐全部商品的日期放在一起比较，判断何时应分开发货。"
+  },
+  "tldr": {
+    "vi": "Một khách mua máy ảnh và thẻ nhớ để đi du lịch. Máy có thể giao hôm nay nhưng thẻ nằm ở kho khác. Nếu khách cần cả hai trước khi lên đường, báo cáo chỉ ghi ngày giao kiện đầu tiên sẽ khiến đội vận hành đánh giá quá cao dịch vụ.",
+    "en": "A customer buys a camera and memory card for a trip. The camera can ship today but the card sits elsewhere. If both are needed before departure, measuring only the first arrival overstates service quality.",
+    "zh": "顾客为旅行购买相机和存储卡。相机今天能发，存储卡却在另一座仓库。如果出发前两件都要用，只看首件送达时间就会高估服务。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Một đơn giao nhiều kiện có đáng trả thêm phí vận chuyển?",
+      "en": "Split shipments: Is earlier delivery worth the extra cost?",
+      "zh": "一单多包裹值得多付运费吗？"
+    },
+    "description": {
+      "vi": "So sánh giao tách kiện với gom hàng theo chi phí đóng gói, vận chuyển, điều chuyển kho và ngày khách thực sự nhận đủ đơn.",
+      "en": "Compare packing, freight and warehouse transfers with the date the customer receives every item in a split or consolidated order.",
+      "zh": "把拆单和合单的包装、运输、调仓费用与顾客收齐全部商品的日期放在一起比较，判断何时应分开发货。"
+    }
+  },
+  "featured_image": {
+    "file": "mot-don-nhieu-kien-cover.webp",
+    "alt": {
+      "vi": "Hai kho gửi hai kiện hàng tới cùng một ngôi nhà.",
+      "en": "Two warehouses send separate parcels to one home.",
+      "zh": "两个仓库向同一住宅发送包裹。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Giao tách đắt hơn bao nhiêu nghìn đồng?",
+        "a": "65 nghìn trừ 53 nghìn còn 12 nghìn đồng cho một ngày giao đủ sớm hơn."
+      }
+    ],
+    "en": [
+      {
+        "q": "How many thousand VND extra does split delivery cost?",
+        "a": "65 minus 53 gives 12 thousand for completion one day earlier."
+      }
+    ],
+    "zh": [
+      {
+        "q": "拆单多花多少千越南盾？",
+        "a": "65减53等于12，提前一天收齐。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Giao hàng nhiều kiện",
+        "publisher": "Shopify",
+        "url": "https://help.shopify.com/en/manual/checkout-settings/split-shipping",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "en": [
+      {
+        "title": "Split shipping in Shopify Checkout",
+        "publisher": "Shopify",
+        "url": "https://help.shopify.com/en/manual/checkout-settings/split-shipping",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "zh": [
+      {
+        "title": "拆分配送",
+        "publisher": "Shopify",
+        "url": "https://help.shopify.com/en/manual/checkout-settings/split-shipping",
+        "accessed_at": "2026-12-29"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Giao tách đắt hơn bao nhiêu nghìn đồng?",
+      "options": [
+        "6",
+        "12",
+        "10",
+        "20"
+      ],
+      "correctIndex": 1,
+      "explanation": "65 nghìn trừ 53 nghìn còn 12 nghìn đồng cho một ngày giao đủ sớm hơn.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "How many thousand VND extra does split delivery cost?",
+      "options": [
+        "6",
+        "12",
+        "10",
+        "20"
+      ],
+      "correctIndex": 1,
+      "explanation": "65 minus 53 gives 12 thousand for completion one day earlier.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "拆单多花多少千越南盾？",
+      "options": [
+        "6",
+        "12",
+        "10",
+        "20"
+      ],
+      "correctIndex": 1,
+      "explanation": "65减53等于12，提前一天收齐。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

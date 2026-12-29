@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "freemium-chuyen-doi-tra-phi",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2026-12-29T07:09:16+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Freemium nên cho dùng miễn phí đến mức nào?",
+    "en": "Freemium: How much should users get for free?",
+    "zh": "免费增值模式应该开放多少免费功能？"
+  },
+  "excerpt": {
+    "vi": "Thử hai hạn mức miễn phí và so tỷ lệ nâng cấp, số người hoàn thành tác vụ đầu tiên cùng chi phí phục vụ trong 30 ngày.",
+    "en": "Test two free limits and compare upgrades, first-task completion and the cost of supporting free use during the first 30 days.",
+    "zh": "比较两种免费额度下的付费转化、首次任务完成率和30天内的服务成本，再判断用户是否有机会体验产品价值。"
+  },
+  "tldr": {
+    "vi": "Một ứng dụng thiết kế cho phép xuất năm tệp miễn phí mỗi tháng. Giảm xuống hai tệp có thể khiến người dùng nâng cấp sớm, nhưng cũng có thể khiến họ rời đi trước khi hoàn thành dự án đầu tiên. Câu hỏi về tính năng nên cho dùng thử là một trọng tâm trong phân tích Freemium của Vineet Kumar.",
+    "en": "A design app offers five free exports a month. Cutting the allowance to two could prompt upgrades or drive beginners away before they finish a project. Which features to offer free is a central question in Vineet Kumar’s discussion of freemium.",
+    "zh": "设计应用每月允许免费导出五次。改成两次可能让人提前付费，也可能让新手在完成首个项目前离开。库马尔讨论免费增值模式时也提出了哪些功能应免费的问题。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Freemium nên cho dùng miễn phí đến mức nào?",
+      "en": "Freemium: How much should users get for free?",
+      "zh": "免费增值模式应该开放多少免费功能？"
+    },
+    "description": {
+      "vi": "Thử hai hạn mức miễn phí và so tỷ lệ nâng cấp, số người hoàn thành tác vụ đầu tiên cùng chi phí phục vụ trong 30 ngày.",
+      "en": "Test two free limits and compare upgrades, first-task completion and the cost of supporting free use during the first 30 days.",
+      "zh": "比较两种免费额度下的付费转化、首次任务完成率和30天内的服务成本，再判断用户是否有机会体验产品价值。"
+    }
+  },
+  "featured_image": {
+    "file": "freemium-chuyen-doi-tra-phi-cover.webp",
+    "alt": {
+      "vi": "Hai giao diện phần mềm với bộ công cụ cơ bản và nâng cao.",
+      "en": "Basic and advanced software toolkits with an upgrade key.",
+      "zh": "基础和进阶软件工具面板与升级钥匙。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Nhóm hai lượt xuất còn bao nhiêu triệu đồng sau chi phí miễn phí?",
+        "a": "50 người nhân 100.000 đồng rồi trừ một triệu đồng còn bốn triệu trước chi phí cố định."
+      }
+    ],
+    "en": [
+      {
+        "q": "How many million VND remain for the two-export group after free usage costs?",
+        "a": "Fifty times 100,000 less one million leaves four million before fixed costs."
+      }
+    ],
+    "zh": [
+      {
+        "q": "两次组扣除免费使用成本后剩多少百万越南盾？",
+        "a": "50乘10万再减100万，剩400万越南盾。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Vận hành mô hình Freemium",
+        "publisher": "Harvard Business Review",
+        "url": "https://hbr.org/2014/05/making-freemium-work",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "en": [
+      {
+        "title": "Making Freemium Work",
+        "publisher": "Harvard Business Review",
+        "url": "https://hbr.org/2014/05/making-freemium-work",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "zh": [
+      {
+        "title": "免费增值模式的运营",
+        "publisher": "Harvard Business Review",
+        "url": "https://hbr.org/2014/05/making-freemium-work",
+        "accessed_at": "2026-12-29"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Nhóm hai lượt xuất còn bao nhiêu triệu đồng sau chi phí miễn phí?",
+      "options": [
+        "1",
+        "2,5",
+        "5",
+        "4"
+      ],
+      "correctIndex": 3,
+      "explanation": "50 người nhân 100.000 đồng rồi trừ một triệu đồng còn bốn triệu trước chi phí cố định.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "How many million VND remain for the two-export group after free usage costs?",
+      "options": [
+        "1",
+        "2.5",
+        "5",
+        "4"
+      ],
+      "correctIndex": 3,
+      "explanation": "Fifty times 100,000 less one million leaves four million before fixed costs.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "两次组扣除免费使用成本后剩多少百万越南盾？",
+      "options": [
+        "1",
+        "2.5",
+        "5",
+        "4"
+      ],
+      "correctIndex": 3,
+      "explanation": "50乘10万再减100万，剩400万越南盾。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

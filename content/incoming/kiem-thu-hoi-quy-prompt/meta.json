@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "kiem-thu-hoi-quy-prompt",
+  "pillar_slug": "ai-cong-nghe",
+  "published_at": "2026-12-29T07:09:16+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Đổi một câu trong prompt, kiểm thử hồi quy AI thế nào?",
+    "en": "Prompt regression testing: What broke after one small edit?",
+    "zh": "提示词只改一句，如何做AI回归测试？"
+  },
+  "excerpt": {
+    "vi": "So đầu ra của hai phiên bản prompt trên cùng tập tình huống để phát hiện lỗi mới ẩn sau tỷ lệ đạt cao hơn và đặt điều kiện phát hành.",
+    "en": "Compare two prompts on matched cases, uncover regressions hidden by a higher pass rate and define a release rule for required information.",
+    "zh": "在相同样本上对比两版提示词，找出总通过率上升时被掩盖的新错误，并为必要信息设定发布条件。"
+  },
+  "tldr": {
+    "vi": "Nhóm hỗ trợ thêm câu “Trả lời trong hai dòng” vào hướng dẫn cho AI. Thư ngắn hơn, nhưng một số thư đã bỏ mất điều kiện đổi hàng. Kiểm thử hồi quy giúp chỉ ra những trường hợp từng đạt yêu cầu nay lại thất bại.",
+    "en": "Support adds “Answer in two lines” to an AI instruction. Emails become shorter but some omit return conditions. A regression test identifies requests that previously passed and now fail.",
+    "zh": "客服团队增加一句“两行内回答”。邮件更短了，有些却漏掉换货条件。回归测试要找出原本通过而现在失败的请求。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Đổi một câu trong prompt, kiểm thử hồi quy AI thế nào?",
+      "en": "Prompt regression testing: What broke after one small edit?",
+      "zh": "提示词只改一句，如何做AI回归测试？"
+    },
+    "description": {
+      "vi": "So đầu ra của hai phiên bản prompt trên cùng tập tình huống để phát hiện lỗi mới ẩn sau tỷ lệ đạt cao hơn và đặt điều kiện phát hành.",
+      "en": "Compare two prompts on matched cases, uncover regressions hidden by a higher pass rate and define a release rule for required information.",
+      "zh": "在相同样本上对比两版提示词，找出总通过率上升时被掩盖的新错误，并为必要信息设定发布条件。"
+    }
+  },
+  "featured_image": {
+    "file": "kiem-thu-hoi-quy-prompt-cover.webp",
+    "alt": {
+      "vi": "Người đánh giá so hai bảng kết quả bằng kính lúp.",
+      "en": "An evaluator compares two checklists with a magnifier.",
+      "zh": "评审者用放大镜比较两份检查表。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Bản mới làm hỏng bao nhiêu ca từng đạt yêu cầu?",
+        "a": "Trong 90 ca từng đạt, bốn ca chuyển thành lỗi. Tám ca sửa được là một nhóm khác."
+      }
+    ],
+    "en": [
+      {
+        "q": "How many previously passing cases did the revision break?",
+        "a": "Four of the original 90 successes became failures. The eight fixes belong to another group."
+      }
+    ],
+    "zh": [
+      {
+        "q": "新版让几条原本正确的请求出错？",
+        "a": "原来90条中有4条变成错误，修复的8条属于另一组。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Hướng dẫn đánh giá mô hình",
+        "publisher": "OpenAI",
+        "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "en": [
+      {
+        "title": "Evaluation best practices",
+        "publisher": "OpenAI",
+        "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "zh": [
+      {
+        "title": "评估实践指南",
+        "publisher": "OpenAI",
+        "url": "https://developers.openai.com/api/docs/guides/evaluation-best-practices",
+        "accessed_at": "2026-12-29"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Bản mới làm hỏng bao nhiêu ca từng đạt yêu cầu?",
+      "options": [
+        "4",
+        "2",
+        "8",
+        "10"
+      ],
+      "correctIndex": 0,
+      "explanation": "Trong 90 ca từng đạt, bốn ca chuyển thành lỗi. Tám ca sửa được là một nhóm khác.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "How many previously passing cases did the revision break?",
+      "options": [
+        "4",
+        "2",
+        "8",
+        "10"
+      ],
+      "correctIndex": 0,
+      "explanation": "Four of the original 90 successes became failures. The eight fixes belong to another group.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "新版让几条原本正确的请求出错？",
+      "options": [
+        "4",
+        "2",
+        "8",
+        "10"
+      ],
+      "correctIndex": 0,
+      "explanation": "原来90条中有4条变成错误，修复的8条属于另一组。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

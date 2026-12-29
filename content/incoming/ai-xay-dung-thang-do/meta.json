@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ai-xay-dung-thang-do",
+  "pillar_slug": "nghien-cuu-khoa-hoc",
+  "published_at": "2026-12-29T07:09:16+07:00",
+  "reading_minutes": 3,
+  "title": {
+    "vi": "Dùng AI xây dựng thang đo và kiểm tra giá trị nội dung",
+    "en": "Using AI to draft scale items and assess content validity",
+    "zh": "用AI编制量表时如何检验内容效度？"
+  },
+  "excerpt": {
+    "vi": "Từ định nghĩa khái niệm đến câu hỏi thử nghiệm, xem cách dùng AI đề xuất biến quan sát, tính I-CVI và kiểm tra cách người trả lời hiểu câu hỏi.",
+    "en": "Draft survey items with AI, calculate an item-level content validity index and use cognitive interviews to test how respondents interpret the wording.",
+    "zh": "从概念定义出发，让AI辅助拟题，计算条目内容效度指数，并通过认知访谈了解受访者如何理解题意。"
+  },
+  "tldr": {
+    "vi": "“Tôi dùng AI thường xuyên và luôn kiểm tra nguồn.” Một sinh viên dùng AI hằng ngày nhưng hiếm khi kiểm tra nguồn sẽ chọn mức nào? Câu hỏi giả định gộp tần suất sử dụng và hành vi kiểm chứng. Trước khi nhờ AI viết thêm, hãy xác định thang đo cần phản ánh điều gì.",
+    "en": "“I use AI often and always verify sources.” What should a daily user who rarely checks references select? This fictional item combines frequency of use with verification behavior. Define the construct before asking AI for more items.",
+    "zh": "“我经常使用AI并且总会核实来源。”每天使用却很少核查的学生该怎么选？这个假设条目混合了使用频率与核查行为。先明确测量构念，再让AI拟题。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Dùng AI xây dựng thang đo và kiểm tra giá trị nội dung",
+      "en": "Using AI to draft scale items and assess content validity",
+      "zh": "用AI编制量表时如何检验内容效度？"
+    },
+    "description": {
+      "vi": "Từ định nghĩa khái niệm đến câu hỏi thử nghiệm, xem cách dùng AI đề xuất biến quan sát, tính I-CVI và kiểm tra cách người trả lời hiểu câu hỏi.",
+      "en": "Draft survey items with AI, calculate an item-level content validity index and use cognitive interviews to test how respondents interpret the wording.",
+      "zh": "从概念定义出发，让AI辅助拟题，计算条目内容效度指数，并通过认知访谈了解受访者如何理解题意。"
+    }
+  },
+  "featured_image": {
+    "file": "ai-xay-dung-thang-do-cover.webp",
+    "alt": {
+      "vi": "Nhà nghiên cứu rà soát thẻ câu hỏi cạnh sách và chip AI.",
+      "en": "A researcher reviews questionnaire cards beside books and an AI chip.",
+      "zh": "研究人员在书籍和芯片旁审阅问卷卡片。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Có 5 trong 6 chuyên gia đánh giá câu hỏi phù hợp. I-CVI gần bằng bao nhiêu?",
+        "a": "I-CVI bằng 5 chia 6. Mức 0,83 phản ánh đánh giá về câu này, chưa xác lập giá trị của toàn thang đo."
+      }
+    ],
+    "en": [
+      {
+        "q": "Five of six experts endorse an item. What is its approximate I-CVI?",
+        "a": "Five divided by six gives 0.83. This reflects item relevance and cannot validate the whole scale."
+      }
+    ],
+    "zh": [
+      {
+        "q": "六名专家中五名认可，条目内容效度指数约为多少？",
+        "a": "五除以六约为0.83，只反映该条目的相关性。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Tạo biến quan sát và đánh giá giá trị nội dung",
+        "publisher": "PubMed Central",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12410852/",
+        "accessed_at": "2026-12-29"
+      },
+      {
+        "title": "Hướng dẫn báo cáo và giải thích giá trị nội dung",
+        "publisher": "COSMIN",
+        "url": "https://www.cosmin.nl/wp-content/uploads/EE-document_final-version-website.pdf",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "en": [
+      {
+        "title": "Item generation and establishing face and content validity of a rating scale",
+        "publisher": "PubMed Central",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12410852/",
+        "accessed_at": "2026-12-29"
+      },
+      {
+        "title": "Explanation of the COSMIN Reporting Guideline 2.0",
+        "publisher": "COSMIN",
+        "url": "https://www.cosmin.nl/wp-content/uploads/EE-document_final-version-website.pdf",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "zh": [
+      {
+        "title": "条目编制与内容效度",
+        "publisher": "PubMed Central",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12410852/",
+        "accessed_at": "2026-12-29"
+      },
+      {
+        "title": "测量工具报告指南说明",
+        "publisher": "COSMIN",
+        "url": "https://www.cosmin.nl/wp-content/uploads/EE-document_final-version-website.pdf",
+        "accessed_at": "2026-12-29"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Có 5 trong 6 chuyên gia đánh giá câu hỏi phù hợp. I-CVI gần bằng bao nhiêu?",
+      "options": [
+        "0,17",
+        "0,50",
+        "1,00",
+        "0,83"
+      ],
+      "correctIndex": 3,
+      "explanation": "I-CVI bằng 5 chia 6. Mức 0,83 phản ánh đánh giá về câu này, chưa xác lập giá trị của toàn thang đo.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "Five of six experts endorse an item. What is its approximate I-CVI?",
+      "options": [
+        "0.17",
+        "0.50",
+        "1.00",
+        "0.83"
+      ],
+      "correctIndex": 3,
+      "explanation": "Five divided by six gives 0.83. This reflects item relevance and cannot validate the whole scale.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "六名专家中五名认可，条目内容效度指数约为多少？",
+      "options": [
+        "0.17",
+        "0.50",
+        "1.00",
+        "0.83"
+      ],
+      "correctIndex": 3,
+      "explanation": "五除以六约为0.83，只反映该条目的相关性。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

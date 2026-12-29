@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ai-phan-tich-phong-van-dinh-tinh",
+  "pillar_slug": "nghien-cuu-khoa-hoc",
+  "published_at": "2026-12-29T07:09:16+07:00",
+  "reading_minutes": 3,
+  "title": {
+    "vi": "Dùng AI phân tích phỏng vấn mà không áp đặt chủ đề",
+    "en": "AI in interview analysis: How to avoid imposing themes",
+    "zh": "用AI分析访谈时如何避免预设主题？"
+  },
+  "excerpt": {
+    "vi": "Thử mã hóa một đoạn phỏng vấn, đối chiếu gợi ý của AI với lời người tham gia và ghi nhật ký phản tư khi phân tích chủ đề.",
+    "en": "Code an interview excerpt, challenge AI suggestions with the participant’s words and keep a reflexive record of interpretive decisions.",
+    "zh": "通过一段模拟访谈练习编码，依据参与者原话质疑AI建议，并在反思性主题分析中记录解释过程。"
+  },
+  "tldr": {
+    "vi": "“Tôi nộp bài nhanh hơn từ khi dùng AI. Nhưng hôm nào thầy hỏi vì sao chọn cách đó, tôi lại phải đọc từ đầu.” Nếu chỉ giữ mã “tiết kiệm thời gian”, nhóm nghiên cứu sẽ bỏ mất điều gì? Đoạn phỏng vấn giả định này cho thấy một nhận xét có thể chứa hai trải nghiệm trái chiều.",
+    "en": "“I submit faster with AI. But when my teacher asks why I chose that approach, I have to read everything again.” What disappears if the only code is “time saved”? This fictional excerpt contains two experiences that pull in different directions.",
+    "zh": "“用了AI以后交作业更快了。可是老师问为什么选这个方法时，我又得从头读一遍。”如果只保留“节省时间”这个编码，会遗漏什么？这段虚构访谈呈现了两种相反的体验。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Dùng AI phân tích phỏng vấn mà không áp đặt chủ đề",
+      "en": "AI in interview analysis: How to avoid imposing themes",
+      "zh": "用AI分析访谈时如何避免预设主题？"
+    },
+    "description": {
+      "vi": "Thử mã hóa một đoạn phỏng vấn, đối chiếu gợi ý của AI với lời người tham gia và ghi nhật ký phản tư khi phân tích chủ đề.",
+      "en": "Code an interview excerpt, challenge AI suggestions with the participant’s words and keep a reflexive record of interpretive decisions.",
+      "zh": "通过一段模拟访谈练习编码，依据参与者原话质疑AI建议，并在反思性主题分析中记录解释过程。"
+    }
+  },
+  "featured_image": {
+    "file": "ai-phan-tich-phong-van-dinh-tinh-cover.webp",
+    "alt": {
+      "vi": "Nhà nghiên cứu đối chiếu âm thanh, bản chép lời và các nhóm ghi chú màu.",
+      "en": "A researcher compares audio, transcript passages and colored notes.",
+      "zh": "研究者对照音频、访谈文本与彩色便签。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Chi tiết nào khiến mã “tiết kiệm thời gian” chưa đủ?",
+        "a": "Người tham gia phải đọc lại để giải thích. Đoạn này chưa cho biết tổng thời gian hay điểm số."
+      }
+    ],
+    "en": [
+      {
+        "q": "Which detail makes “time saved” incomplete?",
+        "a": "The participant rereads to explain a decision. Overall time and grades remain unknown."
+      }
+    ],
+    "zh": [
+      {
+        "q": "哪项细节说明只写“节省时间”不够？",
+        "a": "参与者需要重读才能解释选择，总时间和成绩仍不清楚。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Phân tích chủ đề phản tư",
+        "publisher": "University of the West of England",
+        "url": "https://uwe-repository.worktribe.com/output/16788730",
+        "accessed_at": "2026-12-29"
+      },
+      {
+        "title": "Ứng dụng ChatGPT trong phân tích chủ đề",
+        "publisher": "PubMed Central",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11179012/",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "en": [
+      {
+        "title": "Reflexive thematic analysis",
+        "publisher": "University of the West of England",
+        "url": "https://uwe-repository.worktribe.com/output/16788730",
+        "accessed_at": "2026-12-29"
+      },
+      {
+        "title": "Harnessing ChatGPT for Thematic Analysis: Are We Ready?",
+        "publisher": "PubMed Central",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11179012/",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "zh": [
+      {
+        "title": "反思性主题分析",
+        "publisher": "University of the West of England",
+        "url": "https://uwe-repository.worktribe.com/output/16788730",
+        "accessed_at": "2026-12-29"
+      },
+      {
+        "title": "利用人工智能进行主题分析",
+        "publisher": "PubMed Central",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11179012/",
+        "accessed_at": "2026-12-29"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Chi tiết nào khiến mã “tiết kiệm thời gian” chưa đủ?",
+      "options": [
+        "Nộp sớm",
+        "Dùng máy tính",
+        "Đọc lại từ đầu",
+        "Điểm cao"
+      ],
+      "correctIndex": 2,
+      "explanation": "Người tham gia phải đọc lại để giải thích. Đoạn này chưa cho biết tổng thời gian hay điểm số.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "Which detail makes “time saved” incomplete?",
+      "options": [
+        "Early submission",
+        "Computer use",
+        "Rereading everything",
+        "Higher grades"
+      ],
+      "correctIndex": 2,
+      "explanation": "The participant rereads to explain a decision. Overall time and grades remain unknown.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "哪项细节说明只写“节省时间”不够？",
+      "options": [
+        "提前提交",
+        "使用电脑",
+        "从头重读",
+        "成绩提高"
+      ],
+      "correctIndex": 2,
+      "explanation": "参与者需要重读才能解释选择，总时间和成绩仍不清楚。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}
