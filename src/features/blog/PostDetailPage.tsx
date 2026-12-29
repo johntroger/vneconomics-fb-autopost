@@ -1,11 +1,17 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, BookOpen, Check, CheckCircle2, Clock, Coins, Copy, Globe, HelpCircle, List, Sparkles, TrendingDown, TrendingUp, XCircle } from 'lucide-react';
 import { getLocalizedPillar, resolvePillarBySlug } from '../../core/config/pillars.ts';
 import { coverImageProps, handlePostCoverError, postCoverUrl } from '../../core/data/media.ts';
 import { getPostBySlug, getPosts } from '../../core/data/posts.ts';
 import { useTranslation } from '../../core/i18n/index.ts';
 import { useSEO } from '../../core/seo/useSEO.ts';
+import {
+  handleInternalLinkClick,
+  useAutoLinkedHtml,
+  useInternalLinks,
+} from '../../core/seo/internalLinkClient.ts';
+import { RelatedCrossSiloPanel } from '../../core/ui/RelatedCrossSiloPanel.tsx';
 import type { LocalizedArticleChartSpec, LocalizedNewsMeta } from '../../core/types/index.ts';
 import { sanitizeHtmlContent } from '../../core/utils/sanitize.ts';
 import { VneArticleChart } from './VneArticleChart.tsx';
@@ -161,6 +167,7 @@ function stripDuplicateLeadingCover(html: string, featuredImage?: string | null)
 
 export const PostDetailPage: React.FC = () => {
   const { slug = '' } = useParams<{ slug: string }>();
+  const navigate = useNavigate();
   const { lang, isEn, isZh, setLanguage } = useTranslation();
   const isNonVi = isEn || isZh;
   const catalogPost = getPostBySlug(slug, lang);
@@ -170,6 +177,8 @@ export const PostDetailPage: React.FC = () => {
   const pillar = rawPillar ? getLocalizedPillar(rawPillar, lang) : undefined;
 
   const [bodyHtml, setBodyHtml] = useState<string>('');
+  const linkedBodyHtml = useAutoLinkedHtml(bodyHtml, `/${slug}/`, lang, { maxLinksPerDoc: 4, maxLinksPerBlock: 2 });
+  const internalLinks = useInternalLinks(`/${slug}/`, lang);
   const [rawSourceHtml, setRawSourceHtml] = useState<string>('');
   const [hasFullEnglishBody, setHasFullEnglishBody] = useState(false);
   const [loadingBody, setLoadingBody] = useState(true);
@@ -530,7 +539,13 @@ export const PostDetailPage: React.FC = () => {
   };
 
   const apaCitation = `${post.author_name} (${post.published_at.slice(0, 4)}). ${post.title}. VNEconomics. https://vneconomics.com/${post.slug}/`;
-  const related = getPosts(post.pillar_slug, lang).filter((p) => p.slug !== post.slug).slice(0, 3);
+  const fallbackRelated = getPosts(post.pillar_slug, lang).filter((p) => p.slug !== post.slug).slice(0, 4);
+  const related = internalLinks.related.length > 0
+    ? internalLinks.related.map((item) => ({
+        slug: item.path.replace(/^\/|\/$/g, ''),
+        title: item.title,
+      }))
+    : fallbackRelated;
   const periodSiblings = (() => {
     if ((post.pillar_slug !== 'tin-kinh-te-viet-nam' && post.pillar_slug !== 'tin-tai-san-so' && post.pillar_slug !== 'tin-tri-tue-nhan-tao') || !articleNewsMeta?.cadence) {
       return { prev: undefined, next: undefined };
@@ -641,8 +656,12 @@ export const PostDetailPage: React.FC = () => {
               <div className="h-4 bg-paper-300 dark:bg-ink-800 rounded w-4/6" />
             </div>
           ) : (
-            <div ref={articleBodyRef} className="space-y-5">
-              {renderHtmlWithCharts(bodyHtml, articleCharts)}
+            <div
+              ref={articleBodyRef}
+              onClick={(e) => handleInternalLinkClick(e, navigate)}
+              className="space-y-5"
+            >
+              {renderHtmlWithCharts(linkedBodyHtml, articleCharts)}
 
               {(periodSiblings.prev || periodSiblings.next) && (
                 <nav className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4 border-t border-paper-200 dark:border-ink-800">
@@ -963,7 +982,7 @@ export const PostDetailPage: React.FC = () => {
           {related.length > 0 && (
             <section className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-3">
               <h2 className="font-serif text-lg font-bold">
-                {tx({ vi: "Bài viết cùng chuyên mục", en: "Related Articles in This Pillar", zh: "本专栏相关文章" })}
+                {tx({ vi: "Bài viết liên quan", en: "Related Articles", zh: "相关文章" })}
               </h2>
               <div className="space-y-2.5">
                 {related.map((r) => (
@@ -978,6 +997,8 @@ export const PostDetailPage: React.FC = () => {
               </div>
             </section>
           )}
+
+          <RelatedCrossSiloPanel items={internalLinks.crossSilo} compact />
         </aside>
       </div>
     </>

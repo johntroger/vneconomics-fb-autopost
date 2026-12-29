@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   Award,
   CheckCircle2,
@@ -25,6 +25,12 @@ import { getProductBySlug, getProducts } from '../../core/data/products.ts';
 import { useTranslation } from '../../core/i18n/index.ts';
 import { sanitizeHtmlContent } from '../../core/utils/sanitize.ts';
 import { useSEO } from '../../core/seo/useSEO.ts';
+import {
+  handleInternalLinkClick,
+  useAutoLinkedHtml,
+  useInternalLinks,
+} from '../../core/seo/internalLinkClient.ts';
+import { RelatedCrossSiloPanel } from '../../core/ui/RelatedCrossSiloPanel.tsx';
 import { getPointsState, getResourcePointCost, isItemUnlocked, unlockItemWithPoints } from '../game/vneGameService.ts';
 import { BookNftMintModal } from './BookNftMintModal.tsx';
 import { addCatalogBookToShelf, isBookInShelf } from '../bookshelf/bookshelfService.ts';
@@ -123,6 +129,26 @@ export const LibraryPage: React.FC = () => {
   const [bookNfts, setBookNfts] = useState<BookNftRecord[]>(() => getAllBookNfts());
   const [nftModalBook, setNftModalBook] = useState<CatalogProduct | null>(null);
   const [lazyProductHtml, setLazyProductHtml] = useState('');
+  const navigate = useNavigate();
+  const productPath = activeProduct ? `/product/${activeProduct.slug}/` : '/thu-vien-sach/';
+  const internalLinks = useInternalLinks(productPath, lang);
+  const sanitizedProductHtml = useMemo(
+    () =>
+      sanitizeHtmlContent(
+        activeProduct?.description_html ||
+          lazyProductHtml ||
+          tx({
+            vi: '<p>Tài liệu chuyên ngành Kinh tế số, Tài sản số &amp; Marketing tại VNEconomics.</p>',
+            en: '<p>Digital Economy, Digital Assets &amp; Marketing publication curated by VNEconomics.</p>',
+            zh: '<p>VNEconomics 精选的数字经济、数字资产与营销专业资料。</p>',
+          }),
+      ),
+    [activeProduct?.description_html, lazyProductHtml, lang],
+  );
+  const linkedProductHtml = useAutoLinkedHtml(sanitizedProductHtml, productPath, lang, {
+    maxLinksPerDoc: 3,
+    maxLinksPerBlock: 2,
+  });
 
   useEffect(() => {
     if (!activeProduct || activeProduct.description_html) {
@@ -274,9 +300,19 @@ export const LibraryPage: React.FC = () => {
     const bookInfoHref = directExternalHref || extractedDescHref;
     const isDirectPdf = Boolean(directExternalHref && /\.pdf(\?|$)/i.test(directExternalHref));
     const meta = getBookMeta(activeProduct);
-    const relatedBooks = products
-      .filter((p) => p.category_slug === activeProduct.category_slug && p.slug !== activeProduct.slug)
-      .slice(0, 5);
+    const productBySlug = new Map(products.map((p) => [p.slug, p]));
+    const graphRelatedBooks = internalLinks.related
+      .map((item) => {
+        const relSlug = item.path.replace(/^\/product\/|\/$/g, '');
+        return productBySlug.get(relSlug);
+      })
+      .filter((p): p is CatalogProduct => Boolean(p && p.slug !== activeProduct.slug));
+    const relatedBooks =
+      graphRelatedBooks.length > 0
+        ? graphRelatedBooks
+        : products
+            .filter((p) => p.category_slug === activeProduct.category_slug && p.slug !== activeProduct.slug)
+            .slice(0, 5);
 
     return (
       <div className="w-full px-4 sm:px-6 lg:px-8 py-6 space-y-8">
@@ -581,17 +617,10 @@ export const LibraryPage: React.FC = () => {
                   </div>
                 ) : (
                   <div
-                    className="text-sm text-ink-700 dark:text-ink-300 leading-relaxed space-y-3"
+                    onClick={(e) => handleInternalLinkClick(e, navigate)}
+                    className="text-sm text-ink-700 dark:text-ink-300 leading-relaxed space-y-3 [&_a]:text-editorial-teal [&_a]:underline"
                     dangerouslySetInnerHTML={{
-                      __html: sanitizeHtmlContent(
-                        activeProduct.description_html ||
-                          lazyProductHtml ||
-                          tx({
-                            vi: '<p>Tài liệu chuyên ngành Kinh tế số, Tài sản số &amp; Marketing tại VNEconomics.</p>',
-                            en: '<p>Digital Economy, Digital Assets &amp; Marketing publication curated by VNEconomics.</p>',
-                            zh: '<p>VNEconomics 精选的数字经济、数字资产与营销专业资料。</p>',
-                          }),
-                      ),
+                      __html: linkedProductHtml,
                     }}
                   />
                 )
@@ -651,6 +680,8 @@ export const LibraryPage: React.FC = () => {
             </div>
           </section>
         )}
+        <RelatedCrossSiloPanel items={internalLinks.crossSilo} />
+
         <BookNftMintModal
           book={nftModalBook}
           isOpen={Boolean(nftModalBook)}

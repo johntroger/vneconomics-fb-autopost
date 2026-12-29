@@ -20,6 +20,8 @@
     "sync:startup-ssr": "node scripts/sync-startup-ssr.mjs",
     "sync:glossary": "node scripts/sync-glossary.mjs",
     "sync:skills-seo": "node scripts/sync-skills-seo-index.mjs",
+    "sync:internal-links": "node scripts/sync-internal-links.mjs",
+    "audit:internal-links": "node scripts/audit-internal-links.mjs",
     "export:plesk": "powershell -ExecutionPolicy Bypass -File scripts/prepare-plesk-package.ps1",
     "sync:plesk": "powershell -ExecutionPolicy Bypass -File scripts/sync-plesk-git.ps1"
   },

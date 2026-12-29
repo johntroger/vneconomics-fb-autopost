@@ -7,6 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { syncInternalLinks } from './sync-internal-links.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -105,7 +106,13 @@ export function syncAllIndexes(rootDir = ROOT) {
   };
 
   fs.writeFileSync(path.join(rootDir, 'public', 'seo-index.json'), JSON.stringify(seoIndex));
-  return { searchCount: searchIndex.length, posts: seoIndex.posts.length, products: seoIndex.products.length };
+  let internalLinks = null;
+  try {
+    internalLinks = syncInternalLinks(rootDir);
+  } catch {
+    // Non-fatal in minimal test sandboxes missing full catalog
+  }
+  return { searchCount: searchIndex.length, posts: seoIndex.posts.length, products: seoIndex.products.length, internalLinks };
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {

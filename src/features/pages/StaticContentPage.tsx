@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Link, useLocation, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
   ArrowRight,
@@ -18,6 +18,12 @@ import rawPagesData from '../../data/staticPages.json';
 import { useTranslation } from '../../core/i18n/index.ts';
 import { useSEO } from '../../core/seo/useSEO.ts';
 import { sanitizeHtmlContent } from '../../core/utils/sanitize.ts';
+import {
+  handleInternalLinkClick,
+  useAutoLinkedHtml,
+  useInternalLinks,
+} from '../../core/seo/internalLinkClient.ts';
+import { RelatedCrossSiloPanel } from '../../core/ui/RelatedCrossSiloPanel.tsx';
 import { callUserAI } from '../ai/userAIService.ts';
 import { tx } from '../../core/i18n/i18nService.ts';
 
@@ -66,7 +72,8 @@ const PROSE_CLASSES =
 export const StaticContentPage: React.FC<{ forcedSlug?: string }> = ({ forcedSlug }) => {
   const { slug: paramSlug } = useParams<{ slug?: string }>();
   const location = useLocation();
-  const { isEn, isZh } = useTranslation();
+  const navigate = useNavigate();
+  const { lang, isEn, isZh } = useTranslation();
   const isNonVi = isEn || isZh;
 
   const resolvedSlug = useMemo(() => {
@@ -81,6 +88,18 @@ export const StaticContentPage: React.FC<{ forcedSlug?: string }> = ({ forcedSlu
   const [aiLoading, setAiLoading] = useState(false);
   const [aiError, setAiError] = useState('');
   const [lazyContentHtmlVi, setLazyContentHtmlVi] = useState('');
+  const internalLinks = useInternalLinks(`/${resolvedSlug}/`, lang);
+  const sanitizedStaticHtml = useMemo(
+    () =>
+      sanitizeHtmlContent(
+        page?.contentHtmlVi || lazyContentHtmlVi || '<p>Nội dung trang đang được cập nhật.</p>',
+      ),
+    [page?.contentHtmlVi, lazyContentHtmlVi],
+  );
+  const linkedStaticHtml = useAutoLinkedHtml(sanitizedStaticHtml, `/${resolvedSlug}/`, 'vi', {
+    maxLinksPerDoc: 4,
+    maxLinksPerBlock: 2,
+  });
 
   useEffect(() => {
     setAiTranslation('');
@@ -383,11 +402,10 @@ export const StaticContentPage: React.FC<{ forcedSlug?: string }> = ({ forcedSlu
             </div>
           ) : (
             <div
+              onClick={(e) => handleInternalLinkClick(e, navigate)}
               className={PROSE_CLASSES}
               dangerouslySetInnerHTML={{
-                __html: sanitizeHtmlContent(
-                  page.contentHtmlVi || lazyContentHtmlVi || '<p>Nội dung trang đang được cập nhật.</p>',
-                ),
+                __html: linkedStaticHtml,
               }}
             />
           )}
@@ -420,6 +438,8 @@ export const StaticContentPage: React.FC<{ forcedSlug?: string }> = ({ forcedSlu
               </div>
             </div>
           )}
+
+          <RelatedCrossSiloPanel items={internalLinks.crossSilo} compact />
 
           <div className="rounded-2xl border border-[#146EBE]/30 bg-[#CAE5EC]/40 dark:bg-ink-900 p-5 space-y-3">
             <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#146EBE] dark:text-sky-400">

@@ -7,6 +7,7 @@
 
 require_once __DIR__ . '/core/bootstrap.php';
 require_once __DIR__ . '/ssr/helpers.php';
+require_once __DIR__ . '/ssr/internal_links.php';
 require_once __DIR__ . '/core/market_pages.php';
 require_once __DIR__ . '/core/post_cover.php';
 
@@ -3329,8 +3330,10 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             $tldr = $pTldr !== ''
                 ? '<section aria-label="' . $tldrHeading . '"><h2>' . $tldrHeading . '</h2><p>' . htmlspecialchars($pTldr, ENT_QUOTES, 'UTF-8') . '</p></section>'
                 : '';
+            $ssrLang = $isZh ? 'zh' : ($isEn ? 'en' : 'vi');
+            $linkedBody = vneSsrAutoLinkHtml(vneSanitizeHtml($pBody), $baseCleanPath, $ssrLang, $baseUrl, $localePrefix);
             $bodyHtml = '<article><h1>' . htmlspecialchars($pTitle, ENT_QUOTES, 'UTF-8') . '</h1>'
-                . $tldr . vneSanitizeHtml($pBody) . '</article>';
+                . $tldr . $linkedBody . '</article>';
 
             $schemas[] = [
                 '@context'      => 'https://schema.org',
@@ -3426,6 +3429,10 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
     }
 }
 
+$ssrLangFinal = $isZh ? 'zh' : ($isEn ? 'en' : 'vi');
+if ($bodyHtml !== '' && http_response_code() !== 404) {
+    $bodyHtml .= vneSsrRenderInternalLinksSection($baseCleanPath, $ssrLangFinal, $baseUrl, $localePrefix);
+}
 $safeTitle = htmlspecialchars($title, ENT_QUOTES, 'UTF-8');
 $safeDesc = htmlspecialchars(mb_substr(strip_tags($desc), 0, 300, 'UTF-8'), ENT_QUOTES, 'UTF-8');
 $safeCanonical = htmlspecialchars($canonical, ENT_QUOTES, 'UTF-8');

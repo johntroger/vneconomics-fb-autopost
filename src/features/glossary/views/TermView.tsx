@@ -11,12 +11,15 @@ import { apaCitation, fetchDomainTerms, fold, pushRecent, shortName, speak } fro
 import { comparePath, domainMeta, GLOSSARY_BASE, termPath, type TermDetail } from '../glossaryMeta.ts';
 import { CalculatorCard, DomainPill, LINK, LinkedText, LoadFailed, tri, useComparisons, type ViewProps } from './glossaryUi.tsx';
 import { VietnamSeries } from './VietnamSeries.tsx';
+import { useInternalLinks } from '../../../core/seo/internalLinkClient.ts';
+import { RelatedCrossSiloPanel } from '../../../core/ui/RelatedCrossSiloPanel.tsx';
 
 export const TermView: React.FC<ViewProps & { entry: LexiconEntry }> = ({ entry, lang, entries, saved, onToggleSave }) => {
   const [state, setState] = useState<{ d: TermDetail | null; failed: boolean }>({ d: null, failed: false });
   const [copied, setCopied] = useState<'link' | 'apa' | null>(null);
   const meta = domainMeta(entry.domain)!;
   const { list: pairs } = useComparisons(lang);
+  const internalLinks = useInternalLinks(termPath(entry.slug), lang);
 
   useEffect(() => {
     let on = true;
@@ -64,7 +67,18 @@ export const TermView: React.FC<ViewProps & { entry: LexiconEntry }> = ({ entry,
     );
   };
 
-  const links: [string, string][] = d ? [...d.rel, ...d.back] : [];
+  const links: [string, string][] = useMemo(() => {
+    const base: [string, string][] = d ? [...d.rel, ...d.back] : [];
+    const seen = new Set(base.map(([s]) => s));
+    for (const item of internalLinks.related) {
+      const s = item.path.replace(/^\/tu-dien\/|\/$/g, '');
+      if (s && s !== entry.slug && !seen.has(s)) {
+        seen.add(s);
+        base.push([s, item.title]);
+      }
+    }
+    return base;
+  }, [d, internalLinks.related, entry.slug]);
   const used = new Set<string>([entry.slug]);
   const others = d ? ([d.n[lang === 'vi' ? 1 : 0], d.n[lang === 'zh' ? 1 : 2]] as const).filter((x) => x && x !== entry.name) : entry.term !== entry.name ? [entry.term] : [];
   const cmp = (pairs ?? []).filter((c) => c.a === entry.slug || c.b === entry.slug);
@@ -203,6 +217,7 @@ export const TermView: React.FC<ViewProps & { entry: LexiconEntry }> = ({ entry,
               </ul>
             </section>
           )}
+          <RelatedCrossSiloPanel items={internalLinks.crossSilo} compact />
         </aside>
       </div>
 
