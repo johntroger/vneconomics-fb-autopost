@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T00:11:11.670Z",
+  "updatedAt": "2026-12-29T00:29:44.980Z",
   "items": [
     {
       "slug": "y-nghia-thong-ke-tac-dong-thuc-te",
@@ -609,6 +609,53 @@
           ],
           "correctIndex": 1,
           "explanation": "8.093亿美元减去2.38亿美元，净流入5.713亿美元。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "tin-tai-san-so-ngay-2026-12-29",
+      "pillar_slug": "tin-tai-san-so",
+      "title": {
+        "vi": "Tài sản số 29/12 – Việt Nam cấp phép sàn tài sản mã hóa đầu tiên (SCEX), Bitcoin giữ 49.024 USD",
+        "en": "Digital assets Dec 29 – Vietnam licenses first crypto exchange (SCEX), Bitcoin holds $49,024",
+        "zh": "12月29日数字资产早报：越南颁发首张加密交易所牌照（SCEX），比特币守住49,024美元"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Đơn vị nào vừa trở thành sàn giao dịch tài sản mã hóa đầu tiên tại Việt Nam nhận Giấy phép số 01/GP-BTC của Bộ Tài chính?",
+          "options": [
+            "Công ty Cổ phần Sàn Giao dịch Tài sản Mã hóa Sacom (SCEX)",
+            "Sở Giao dịch Chứng khoán Hà Nội (HNX)",
+            "Tập đoàn SBI Holdings",
+            "Sàn phái sinh Deribit"
+          ],
+          "correctIndex": 0,
+          "explanation": "SCEX (vốn điều lệ 10.000 tỷ đồng) là doanh nghiệp đầu tiên được Bộ Tài chính cấp Giấy phép số 01/GP-BTC theo Nghị quyết 05/2025/NQ-CP.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "Which entity became Vietnam’s first licensed crypto asset exchange under Ministry of Finance License No. 01/GP-BTC?",
+          "options": [
+            "Sacom Crypto Asset Exchange JSC (SCEX)",
+            "Hanoi Stock Exchange (HNX)",
+            "SBI Holdings",
+            "Deribit"
+          ],
+          "correctIndex": 0,
+          "explanation": "SCEX, with VND 10 trillion in charter capital, received License No. 01/GP-BTC under pilot Resolution 05/2025/NQ-CP.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "哪家机构获颁越南财政部第01/GP-BTC号牌照，成为越南首家合法加密资产交易所？",
+          "options": [
+            "Sacom加密资产交易股份公司（SCEX）",
+            "河内证券交易所（HNX）",
+            "SBI Holdings集团",
+            "Deribit衍生品交易所"
+          ],
+          "correctIndex": 0,
+          "explanation": "注册资本10万亿越盾的SCEX依据第05/2025/NQ-CP号决议获颁第01/GP-BTC号首张牌照。",
           "diagnosticTag": "nham-lan-khai-niem"
         }
       }
@@ -1691,6 +1738,53 @@
           "correctIndex": 2,
           "explanation": "Robin将明确任务交给Sol，开放式任务交给Opus，平均成本从1.94美元降至1.13美元。",
           "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "tin-ai-ngay-2026-12-29",
+      "pillar_slug": "tin-tri-tue-nhan-tao",
+      "title": {
+        "vi": "Bản tin AI 29/12/2026: Google cấm dùng Gemini bẻ khóa mật mã, Singapore truy tố vụ chip Nvidia 161,8 triệu USD",
+        "en": "AI News Dec 29, 2026: Google Bans Gemini Encryption Cracking, Singapore Charges Firm Over Nvidia Servers",
+        "zh": "2026年12月29日AI晨报：谷歌禁止用Gemini破解加密，新加坡起诉1.618亿美元英伟达芯片案"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Ngày 29/12/2026, cơ quan chức năng Singapore truy tố Megaspeed International bao nhiêu cáo buộc liên quan tới chuyển nhượng gian lận máy chủ chip AI Nvidia?",
+          "options": [
+            "12 cáo buộc",
+            "162 cáo buộc",
+            "299 cáo buộc",
+            "576 cáo buộc"
+          ],
+          "correctIndex": 3,
+          "explanation": "Singapore truy tố Megaspeed International 576 cáo buộc liên quan tới các lô máy chủ chứa chip AI Nvidia trị giá ước tính 161,8 triệu USD.",
+          "diagnosticTag": "ngu-canh-vi-mo"
+        },
+        "en": {
+          "prompt": "On December 29, 2026, how many alleged fraudulent transfer charges did Singapore authorities file against Megaspeed International over Nvidia AI servers?",
+          "options": [
+            "12 charges",
+            "162 charges",
+            "299 charges",
+            "576 charges"
+          ],
+          "correctIndex": 3,
+          "explanation": "Singapore charged Megaspeed International with 576 alleged fraudulent transfers of servers packed with Nvidia AI chips valued at roughly $161.8 million.",
+          "diagnosticTag": "ngu-canh-vi-mo"
+        },
+        "zh": {
+          "prompt": "2026年12月29日，新加坡当局就涉嫌欺诈转移英伟达AI服务器对Megaspeed International提出了多少项指控？",
+          "options": [
+            "12项",
+            "162项",
+            "299项",
+            "576项"
+          ],
+          "correctIndex": 3,
+          "explanation": "新加坡就估值约1.618亿美元的英伟达AI芯片服务器案，对Megaspeed International提出了576项涉嫌欺诈转移指控。",
+          "diagnosticTag": "ngu-canh-vi-mo"
         }
       }
     },
@@ -3946,6 +4040,53 @@
           ],
           "explanation": "两个周五收盘点位分别为1,659.55和1,660.10，相差0.55点。",
           "correctIndex": 1,
+          "diagnosticTag": "ngu-canh-vi-mo"
+        }
+      }
+    },
+    {
+      "slug": "kinh-te-viet-nam-ngay-2026-12-29",
+      "pillar_slug": "tin-kinh-te-viet-nam",
+      "title": {
+        "vi": "Kinh tế 29/12: VN-Index giảm 16,2 điểm ngày đầu hợp nhất HOSE, vàng SJC hạ 1,1 triệu đồng",
+        "en": "Vietnam, 29 December: VN-Index drops 16.2 pts on HOSE merger debut, SJC gold falls 1.1M VND",
+        "zh": "越南12月29日经济晨报：HOSE合并首日VN指数跌16.2点，SJC金条下调110万盾"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Trong phiên giao dịch ngày 28/12/2026 – ngày đầu tiên HOSE tiếp nhận 299 cổ phiếu từ HNX, VN-Index đóng cửa ở mức nào?",
+          "options": [
+            "1.556,94 điểm",
+            "1.571,11 điểm",
+            "1.573,14 điểm",
+            "1.605,59 điểm"
+          ],
+          "correctIndex": 0,
+          "explanation": "Phiên 28/12/2026, VN-Index giảm 16,20 điểm (-1,03%) xuống đóng cửa tại 1.556,94 điểm.",
+          "diagnosticTag": "ngu-canh-vi-mo"
+        },
+        "en": {
+          "prompt": "Where did the VN-Index close on 28 December 2026, the first trading day after HOSE absorbed 299 HNX stocks?",
+          "options": [
+            "1,556.94 points",
+            "1,571.11 points",
+            "1,573.14 points",
+            "1,605.59 points"
+          ],
+          "correctIndex": 0,
+          "explanation": "On 28 December 2026, the VN-Index fell 16.20 points (-1.03%) to close at 1,556.94.",
+          "diagnosticTag": "ngu-canh-vi-mo"
+        },
+        "zh": {
+          "prompt": "在2026年12月28日HOSE承接HNX 299只股票的首个交易日，VN指数收于多少点？",
+          "options": [
+            "1,556.94点",
+            "1,571.11点",
+            "1,573.14点",
+            "1,605.59点"
+          ],
+          "correctIndex": 0,
+          "explanation": "2026年12月28日，VN指数下跌16.20点（-1.03%），收于1,556.94点。",
           "diagnosticTag": "ngu-canh-vi-mo"
         }
       }
