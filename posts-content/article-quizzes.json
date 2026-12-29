@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T00:29:44.980Z",
+  "updatedAt": "2026-12-29T05:44:39.084Z",
   "items": [
     {
       "slug": "y-nghia-thong-ke-tac-dong-thuc-te",
@@ -140,6 +140,53 @@
           "correctIndex": 3,
           "explanation": "身份匹配并不代表存在不正当的重复领取。决策必须以项目规则和异常处理流程为指导。",
           "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "wer-nhan-dang-giong-noi",
+      "pillar_slug": "ai-cong-nghe",
+      "title": {
+        "vi": "Đo sai số AI chuyển giọng nói thành văn bản bằng WER",
+        "en": "Measuring AI transcription errors with word error rate",
+        "zh": "如何用词错误率衡量AI语音转写质量？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Chín lỗi trên 100 đơn vị chuẩn cho WER bao nhiêu?",
+          "options": [
+            "2%",
+            "9%",
+            "7%",
+            "91%"
+          ],
+          "correctIndex": 1,
+          "explanation": "Bốn lần thay, ba lần xóa và hai lần chèn cộng thành chín lỗi, chia 100 được 9%.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "What WER corresponds to nine errors across 100 reference units?",
+          "options": [
+            "2%",
+            "9%",
+            "7%",
+            "91%"
+          ],
+          "correctIndex": 1,
+          "explanation": "Four substitutions plus three deletions and two insertions gives nine errors per hundred, or 9%.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "100个参考单位中9个错误对应多少错误率？",
+          "options": [
+            "2%",
+            "9%",
+            "7%",
+            "91%"
+          ],
+          "correctIndex": 1,
+          "explanation": "4次替换加3次删除和2次插入，共9次，除以100得到9%。",
+          "diagnosticTag": "bay-ky-thuat"
         }
       }
     },
@@ -2776,6 +2823,53 @@
       }
     },
     {
+      "slug": "thue-bao-hay-tra-theo-su-dung",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "Thuê bao cố định hay trả theo mức sử dụng dịch vụ số?",
+        "en": "Flat subscription or usage pricing for digital services?",
+        "zh": "数字服务选固定订阅还是按量付费？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Gói C tốn bao nhiêu nghìn đồng khi tạo 600 ảnh?",
+          "options": [
+            "150",
+            "300",
+            "210",
+            "330"
+          ],
+          "correctIndex": 2,
+          "explanation": "Phí nền 150 nghìn cộng 200 ảnh vượt mức nhân 300 đồng bằng 210 nghìn.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "How many thousand VND does C cost at 600 images?",
+          "options": [
+            "150",
+            "300",
+            "210",
+            "330"
+          ],
+          "correctIndex": 2,
+          "explanation": "Add 200 extra images at 300 each to the 150 thousand base fee.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "600张时丙需多少千越南盾？",
+          "options": [
+            "150",
+            "300",
+            "210",
+            "330"
+          ],
+          "correctIndex": 2,
+          "explanation": "基础费15万加200张各300，合计21万。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
       "slug": "thong-nhat-chi-so-doanh-thu",
       "pillar_slug": "kinh-te-so",
       "title": {
@@ -3617,6 +3711,53 @@
           ],
           "correctIndex": 2,
           "explanation": "0.05除以20得到0.0025。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "nguong-mien-phi-van-chuyen",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "Miễn phí vận chuyển từ bao nhiêu để giữ lãi mỗi đơn?",
+        "en": "How high should a free shipping threshold be?",
+        "zh": "包邮门槛设多高才能保住每单利润？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Cần mua thêm bao nhiêu nghìn đồng để bù đủ cước?",
+          "options": [
+            "40",
+            "60",
+            "100",
+            "80"
+          ],
+          "correctIndex": 3,
+          "explanation": "80 nghìn đồng nhân 30% tạo ra 24 nghìn đồng, bằng phần cước tăng thêm.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "How many thousand VND in extra purchases cover freight?",
+          "options": [
+            "40",
+            "60",
+            "100",
+            "80"
+          ],
+          "correctIndex": 3,
+          "explanation": "Thirty percent of 80 thousand covers the additional 24 thousand.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "需要加购多少千越南盾才能抵消运费？",
+          "options": [
+            "40",
+            "60",
+            "100",
+            "80"
+          ],
+          "correctIndex": 3,
+          "explanation": "8万的30%为24000，正好抵消新增运费。",
           "diagnosticTag": "nham-lan-khai-niem"
         }
       }
@@ -6207,6 +6348,53 @@
       }
     },
     {
+      "slug": "do-moi-du-lieu-dashboard",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "Dashboard vừa cập nhật nhưng dữ liệu đã cũ bao lâu?",
+        "en": "How fresh is the data behind a refreshed dashboard?",
+        "zh": "仪表盘刚刷新，背后的数据有多旧？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Từ lần nạp lúc 8 giờ 20 đến 10 giờ là bao nhiêu phút?",
+          "options": [
+            "5",
+            "60",
+            "105",
+            "100"
+          ],
+          "correctIndex": 3,
+          "explanation": "Một giờ bốn mươi phút bằng 100 phút. Thời điểm tải lại báo cáo không làm thay đổi mốc nạp.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "How many minutes elapsed between the 8:20 load and ten?",
+          "options": [
+            "5",
+            "60",
+            "105",
+            "100"
+          ],
+          "correctIndex": 3,
+          "explanation": "One hour and forty minutes equals 100 minutes. Reloading the dashboard does not advance the ingestion timestamp.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "八点二十入库到十点相隔几分钟？",
+          "options": [
+            "5",
+            "60",
+            "105",
+            "100"
+          ],
+          "correctIndex": 3,
+          "explanation": "一小时四十分钟等于100分钟，刷新报表不会改变入库时间。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
       "slug": "dinh-luat-little-don-hang",
       "pillar_slug": "kinh-te-so",
       "title": {
@@ -6348,6 +6536,53 @@
       }
     },
     {
+      "slug": "content-decay-mat-luot-truy-cap",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "Content Decay hay nhu cầu tìm kiếm giảm? Cách kiểm tra bài cũ",
+        "en": "Content decay or falling demand? Diagnose traffic loss",
+        "zh": "旧文章流量下滑是内容过时还是需求下降？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Tỷ lệ nhấp ở kỳ thứ hai là bao nhiêu?",
+          "options": [
+            "3%",
+            "8%",
+            "5%",
+            "40%"
+          ],
+          "correctIndex": 2,
+          "explanation": "600 chia 12.000 bằng 5%. Chỉ số này không thay đổi dù số lượt nhấp giảm.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "What is the second period’s click rate?",
+          "options": [
+            "3%",
+            "8%",
+            "5%",
+            "40%"
+          ],
+          "correctIndex": 2,
+          "explanation": "600 divided by 12,000 equals 5%. The rate held steady as clicks declined.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "第二期点击率是多少？",
+          "options": [
+            "3%",
+            "8%",
+            "5%",
+            "40%"
+          ],
+          "correctIndex": 2,
+          "explanation": "600除以12000等于5%，点击量减少但点击率没变。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
       "slug": "chon-quy-trinh-tu-dong-hoa",
       "pillar_slug": "kinh-te-so",
       "title": {
@@ -6437,6 +6672,53 @@
           ],
           "correctIndex": 1,
           "explanation": "运费25000加验货10000和包装5000，合计40000。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "chi-phi-giao-hang-cod-that-bai",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "Khách không nhận hàng COD, cửa hàng mất bao nhiêu tiền?",
+        "en": "What does a failed cash-on-delivery order cost?",
+        "zh": "货到付款被拒收，商家实际损失多少？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Tám đơn thất bại tốn bao nhiêu nghìn đồng chi phí trực tiếp?",
+          "options": [
+            "65",
+            "520",
+            "400",
+            "500"
+          ],
+          "correctIndex": 1,
+          "explanation": "Tám nhân 65 nghìn bằng 520 nghìn đồng. Hàng còn nguyên được nhập lại kho.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "How many thousand VND do eight failures cost directly?",
+          "options": [
+            "65",
+            "520",
+            "400",
+            "500"
+          ],
+          "correctIndex": 1,
+          "explanation": "Eight times 65 thousand equals 520 thousand. Intact goods return to stock.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "八笔失败订单的直接成本是多少千越南盾？",
+          "options": [
+            "65",
+            "520",
+            "400",
+            "500"
+          ],
+          "correctIndex": 1,
+          "explanation": "8乘65000等于52万越南盾，完好商品重新入库。",
           "diagnosticTag": "nham-lan-khai-niem"
         }
       }
@@ -6912,6 +7194,53 @@
       }
     },
     {
+      "slug": "ai-xac-dinh-co-mau",
+      "pillar_slug": "nghien-cuu-khoa-hoc",
+      "title": {
+        "vi": "Dùng AI tính cỡ mẫu nghiên cứu và kiểm tra lại bằng R",
+        "en": "AI sample size estimates: Check the answer in R",
+        "zh": "用AI估算样本量后如何用R复核？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Cần mời bao nhiêu người cho cả hai nhóm nếu dự kiến 80% phiếu hợp lệ?",
+          "options": [
+            "64",
+            "80",
+            "128",
+            "160"
+          ],
+          "correctIndex": 3,
+          "explanation": "Mỗi nhóm cần mời 80 người để kỳ vọng có 64 phiếu hợp lệ, tổng cộng 160 người.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "How many invitations are planned across both groups at 80% usable response?",
+          "options": [
+            "64",
+            "80",
+            "128",
+            "160"
+          ],
+          "correctIndex": 3,
+          "explanation": "Eighty invitations per group yield an expected 64 usable responses each, for 160 invitations overall.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "有效回收率预计80%，两组共需邀请多少人？",
+          "options": [
+            "64",
+            "80",
+            "128",
+            "160"
+          ],
+          "correctIndex": 3,
+          "explanation": "每组邀请80人，预计得到64份有效数据，两组共邀请160人。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
       "slug": "ai-trich-xuat-hoa-don-kiem-tra",
       "pillar_slug": "ai-cong-nghe",
       "title": {
@@ -7194,6 +7523,53 @@
       }
     },
     {
+      "slug": "ai-lam-sach-du-lieu-khao-sat",
+      "pillar_slug": "nghien-cuu-khoa-hoc",
+      "title": {
+        "vi": "Dùng AI làm sạch dữ liệu khảo sát và kiểm tra biến đảo chiều",
+        "en": "AI-assisted survey cleaning: Verify reverse-coded items",
+        "zh": "用AI清洗问卷数据时如何检查反向计分？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Điểm gốc 2 trên thang từ 1 đến 5 sẽ thành bao nhiêu sau đảo chiều?",
+          "options": [
+            "1",
+            "2",
+            "4",
+            "3"
+          ],
+          "correctIndex": 2,
+          "explanation": "Lấy tổng hai đầu thang là 6 trừ 2 được 4. Không áp dụng công thức cho mã thiếu.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "What does an original score of two become on a reversed one-to-five scale?",
+          "options": [
+            "1",
+            "2",
+            "4",
+            "3"
+          ],
+          "correctIndex": 2,
+          "explanation": "The endpoints sum to six. Subtract two to get four. Missing codes are excluded.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "原始2分在1至5分量表中反向后是多少？",
+          "options": [
+            "1",
+            "2",
+            "4",
+            "3"
+          ],
+          "correctIndex": 2,
+          "explanation": "两端之和为6，减去2得到4。缺失代码不参与运算。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
       "slug": "ai-dieu-khien-lam-mat-trung-tam-du-lieu",
       "pillar_slug": "ai-cong-nghe",
       "title": {
@@ -7241,6 +7617,53 @@
       }
     },
     {
+      "slug": "ai-bo-sot-giua-tai-lieu",
+      "pillar_slug": "ai-cong-nghe",
+      "title": {
+        "vi": "AI đọc tài liệu dài có bỏ sót thông tin ở giữa không?",
+        "en": "Does AI overlook evidence in the middle of long documents?",
+        "zh": "AI阅读长文档会遗漏中间的信息吗？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Khi bằng chứng ở giữa, tỷ lệ trả lời và trích đúng là bao nhiêu?",
+          "options": [
+            "60%",
+            "12%",
+            "85%",
+            "90%"
+          ],
+          "correctIndex": 0,
+          "explanation": "12 trong 20 câu đạt cả hai điều kiện, tương ứng 60% trong ví dụ.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "What share passed both checks with evidence in the middle?",
+          "options": [
+            "60%",
+            "12%",
+            "85%",
+            "90%"
+          ],
+          "correctIndex": 0,
+          "explanation": "Twelve of twenty met both criteria, or 60% in this example.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "证据在中间时两项均通过的比例是多少？",
+          "options": [
+            "60%",
+            "12%",
+            "85%",
+            "90%"
+          ],
+          "correctIndex": 0,
+          "explanation": "20题中12题通过，即60%。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
       "slug": "ai-agent-quyen-phe-duyet",
       "pillar_slug": "ai-cong-nghe",
       "title": {
@@ -7284,6 +7707,53 @@
           "correctIndex": 1,
           "explanation": "8份获批，3份待改，1份被拒。批准不等于已发送。",
           "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
+      "slug": "affiliate-khach-hang-moi",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "Affiliate mang về khách mới hay nhận công ở bước cuối?",
+        "en": "Do affiliates bring new buyers or collect the last click?",
+        "zh": "联盟营销带来新客还是获得最后一次点击？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Có bao nhiêu khách mới chưa bắt đầu thanh toán trước khi bấm liên kết?",
+          "options": [
+            "15",
+            "20",
+            "35",
+            "65"
+          ],
+          "correctIndex": 0,
+          "explanation": "35 trừ 20 còn 15. Trình tự này chưa chứng minh quan hệ nhân quả.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "How many new buyers had not started checkout before clicking?",
+          "options": [
+            "15",
+            "20",
+            "35",
+            "65"
+          ],
+          "correctIndex": 0,
+          "explanation": "35 minus 20 leaves 15. Sequence alone cannot establish causation.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "点击前尚未开始结账的新客有几人？",
+          "options": [
+            "15",
+            "20",
+            "35",
+            "65"
+          ],
+          "correctIndex": 0,
+          "explanation": "35减20等于15，先后顺序不能证明因果关系。",
+          "diagnosticTag": "nham-lan-khai-niem"
         }
       }
     },
