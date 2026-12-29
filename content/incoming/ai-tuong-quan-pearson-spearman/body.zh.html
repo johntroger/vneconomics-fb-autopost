@@ -1,0 +1,48 @@
+<p>AI写道“提高感知价值会使客户继续使用”。先问哪些证据支持这个因果判断。相关表描述关联，确定因果方向还需要研究设计。</p>
+<h2>一份数据，两种度量</h2>
+<p>沿用因子分析练习的240条模拟记录。A为易用性，B为支持，C为感知价值，Y为持续使用意愿。先用6减原始A3，再分别计算四个条目的均值。文末代码生成新增的C与Y。关联已写入模拟过程，不能当作真实顾客的调查发现。</p>
+<h2>核查方法</h2>
+<p>皮尔逊衡量线性关联，斯皮尔曼用秩考察单调关系。C与Y的皮尔逊系数为0.464，费舍尔变换的近似95%置信区间为0.358至0.557，常规双侧检验p小于0.001。并列取平均秩后斯皮尔曼系数为0.447。逐条排除观测后皮尔逊系数在0.452至0.474之间。提示AI“解释散点重合并提出其他可能解释，避免推断因果”，再用代码复核。</p>
+<table><thead><tr><th>Pearson</th><th>A</th><th>B</th><th>C</th><th>Y</th></tr></thead><tbody><tr><td>A</td><td>1.000</td><td>0.040</td><td>0.318</td><td>0.346</td></tr><tr><td>B</td><td>0.040</td><td>1.000</td><td>0.251</td><td>0.431</td></tr><tr><td>C</td><td>0.318</td><td>0.251</td><td>1.000</td><td>0.464</td></tr><tr><td>Y</td><td>0.346</td><td>0.431</td><td>0.464</td><td>1.000</td></tr></tbody></table><table><thead><tr><th>Spearman</th><th>A</th><th>B</th><th>C</th><th>Y</th></tr></thead><tbody><tr><td>A</td><td>1.000</td><td>0.028</td><td>0.321</td><td>0.346</td></tr><tr><td>B</td><td>0.028</td><td>1.000</td><td>0.225</td><td>0.404</td></tr><tr><td>C</td><td>0.321</td><td>0.225</td><td>1.000</td><td>0.447</td></tr><tr><td>Y</td><td>0.346</td><td>0.404</td><td>0.447</td><td>1.000</td></tr></tbody></table><figure><img src="images/ai-tuong-quan-pearson-spearman-scatter.webp" alt="点的面积表示具有相同C和Y坐标的记录数。"><figcaption>点的面积表示具有相同C和Y坐标的记录数。</figcaption></figure><h3>用R复现</h3><p>模拟数据。代码会写入demo9.csv，请在新目录运行。A使用正向分数，导出文件保留原始A3。</p><pre><code>s = 17
+noise = function(seed){
+  u = numeric(14400)
+  for(i in seq_along(u)){
+    seed = (16807*seed) %% 2147483647
+    u[i] = seed/2147483647
+  }
+  matrix(colSums(matrix(u,6))-3,240)
+}
+clip = function(x){
+  x = round(x)
+  x[x &lt; 1] = 1
+  x[x &gt; 5] = 5
+  x
+}
+Z = noise(s)
+X = Z[,rep(1:2,each=4)]
+X[,4] = 0.32*X[,4]
+X = clip(3+1.25*(X+0.7*Z[,3:10]))
+A = rowMeans(X[,1:4])
+B = rowMeans(X[,5:8])
+W = noise(29)
+C4 = clip(3+0.35*(A-3)+0.25*(B-3)+
+  W[,1]+0.8*W[,3:6])
+C = rowMeans(C4)
+Y4 = clip(3+0.2*(A-3)+0.3*(B-3)+
+  0.5*(C-3)+W[,2]+0.8*W[,7:10])
+Y = rowMeans(Y4)
+raw = cbind(X,C4,Y4)
+raw[,3] = 6-raw[,3]
+colnames(raw) = paste0(rep(c("A","B","C","Y"),
+  each=4),1:4)
+write.csv(raw,"demo9.csv",row.names=FALSE)
+D = data.frame(A,B,C,Y)
+cor(D)
+cor(D,method="spearman")
+cor.test(C,Y)
+cor.test(C,Y,method="spearman",exact=FALSE)
+plot(C,Y)
+range(sapply(seq_along(Y),function(j)
+  cor(C[-j],Y[-j])))</code></pre>
+<h2>相关阅读</h2>
+<ul><li><a href="https://vneconomics.com/zh/ai-hoi-quy-tuyen-tinh/">用AI解读多元线性回归时哪个变量最突出？</a></li><li><a href="https://vneconomics.com/zh/ai-phan-tich-nhan-to-efa/">用AI解读探索性因子分析时应保留几个因子？</a></li></ul>

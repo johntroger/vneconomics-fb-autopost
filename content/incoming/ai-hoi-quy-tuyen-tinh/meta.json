@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ai-hoi-quy-tuyen-tinh",
+  "pillar_slug": "nghien-cuu-khoa-hoc",
+  "published_at": "2026-12-30T04:54:47+07:00",
+  "reading_minutes": 4,
+  "title": {
+    "vi": "AI đọc hồi quy tuyến tính bội, biến nào thực sự nổi bật?",
+    "en": "AI and multiple linear regression: Which predictor stands out?",
+    "zh": "用AI解读多元线性回归时哪个变量最突出？"
+  },
+  "excerpt": {
+    "vi": "Đối chiếu hệ số gốc, Beta chuẩn hóa, VIF và phần dư của mô hình ba biến để kiểm tra nhận xét của AI trên dữ liệu giả lập.",
+    "en": "Check raw coefficients, standardized betas, variance inflation and residuals before accepting an AI interpretation of a three-predictor model.",
+    "zh": "用模拟数据核对三变量模型的原始系数、标准化系数、方差膨胀因子和残差，检查人工智能给出的解释。"
+  },
+  "tldr": {
+    "vi": "Trong bài tương quan, giá trị cảm nhận C liên hệ mạnh nhất với ý định tiếp tục dùng Y trong ba biến. Đưa cả ba biến vào hồi quy, hệ số chuẩn hóa lớn nhất lại thuộc về hỗ trợ B. Hai bảng trả lời hai câu hỏi khác nhau.",
+    "en": "In the correlation exercise perceived value C had the strongest pairwise link to intention Y. In multiple regression support B has the largest standardized coefficient. The tables answer different questions.",
+    "zh": "在相关分析中，感知价值C与持续使用意愿Y的简单相关最高。三个变量一起进入回归后，支持服务B的标准化系数最大。两张表回答不同问题。"
+  },
+  "seo": {
+    "title": {
+      "vi": "AI đọc hồi quy tuyến tính bội, biến nào thực sự nổi bật?",
+      "en": "AI and multiple linear regression: Which predictor stands out?",
+      "zh": "用AI解读多元线性回归时哪个变量最突出？"
+    },
+    "description": {
+      "vi": "Đối chiếu hệ số gốc, Beta chuẩn hóa, VIF và phần dư của mô hình ba biến để kiểm tra nhận xét của AI trên dữ liệu giả lập.",
+      "en": "Check raw coefficients, standardized betas, variance inflation and residuals before accepting an AI interpretation of a three-predictor model.",
+      "zh": "用模拟数据核对三变量模型的原始系数、标准化系数、方差膨胀因子和残差，检查人工智能给出的解释。"
+    }
+  },
+  "featured_image": {
+    "file": "ai-hoi-quy-tuyen-tinh-cover.webp",
+    "alt": {
+      "vi": "Nhà nghiên cứu xem đường hồi quy và các điểm quan sát trên màn hình.",
+      "en": "A researcher examines observations around a fitted line.",
+      "zh": "研究者查看拟合直线附近的观测点。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [
+    {
+      "file": "ai-hoi-quy-tuyen-tinh-resid.webp",
+      "alt": {
+        "vi": "Phần dư theo giá trị dự báo. Đường ngang đánh dấu mức 0.",
+        "en": "Residuals against fitted values. The horizontal line marks zero.",
+        "zh": "残差与拟合值，横线表示零。"
+      },
+      "caption": {
+        "vi": "Phần dư theo giá trị dự báo. Đường ngang đánh dấu mức 0.",
+        "en": "Residuals against fitted values. The horizontal line marks zero.",
+        "zh": "残差与拟合值，横线表示零。"
+      }
+    },
+    {
+      "file": "ai-hoi-quy-tuyen-tinh-qq.webp",
+      "alt": {
+        "vi": "Biểu đồ Q-Q của phần dư chuẩn hóa so với phân vị chuẩn.",
+        "en": "Normal Q-Q plot of standardized residuals.",
+        "zh": "标准化残差与正态分位数的对比图。"
+      },
+      "caption": {
+        "vi": "Biểu đồ Q-Q của phần dư chuẩn hóa so với phân vị chuẩn.",
+        "en": "Normal Q-Q plot of standardized residuals.",
+        "zh": "标准化残差与正态分位数的对比图。"
+      }
+    }
+  ],
+  "faq": {
+    "vi": [
+      {
+        "q": "Biến nào có Beta chuẩn hóa lớn nhất trong mô hình?",
+        "a": "B đạt 0,346, cao hơn C và A. Y là biến phụ thuộc."
+      }
+    ],
+    "en": [
+      {
+        "q": "Which predictor has the largest standardized beta?",
+        "a": "B reaches 0.346, above C and A. Y is the outcome."
+      }
+    ],
+    "zh": [
+      {
+        "q": "哪个预测变量的标准化系数最大？",
+        "a": "B为0.346，高于C和A，Y是因变量。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Tóm tắt hồi quy",
+        "publisher": "R Documentation",
+        "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/help/summary.lm.html",
+        "accessed_at": "2026-12-30"
+      },
+      {
+        "title": "Chẩn đoán hồi quy",
+        "publisher": "UCLA",
+        "url": "https://stats.oarc.ucla.edu/sas/webbooks/reg/chapter2/regressionwith-saschapter-2-regression-diagnostics/",
+        "accessed_at": "2026-12-30"
+      }
+    ],
+    "en": [
+      {
+        "title": "Summarizing linear model fits",
+        "publisher": "R Documentation",
+        "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/help/summary.lm.html",
+        "accessed_at": "2026-12-30"
+      },
+      {
+        "title": "Regression diagnostics",
+        "publisher": "UCLA",
+        "url": "https://stats.oarc.ucla.edu/sas/webbooks/reg/chapter2/regressionwith-saschapter-2-regression-diagnostics/",
+        "accessed_at": "2026-12-30"
+      }
+    ],
+    "zh": [
+      {
+        "title": "线性模型汇总",
+        "publisher": "R Documentation",
+        "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/help/summary.lm.html",
+        "accessed_at": "2026-12-30"
+      },
+      {
+        "title": "回归诊断",
+        "publisher": "UCLA",
+        "url": "https://stats.oarc.ucla.edu/sas/webbooks/reg/chapter2/regressionwith-saschapter-2-regression-diagnostics/",
+        "accessed_at": "2026-12-30"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Biến nào có Beta chuẩn hóa lớn nhất trong mô hình?",
+      "options": [
+        "A",
+        "C",
+        "B",
+        "Y"
+      ],
+      "correctIndex": 2,
+      "explanation": "B đạt 0,346, cao hơn C và A. Y là biến phụ thuộc.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "Which predictor has the largest standardized beta?",
+      "options": [
+        "A",
+        "C",
+        "B",
+        "Y"
+      ],
+      "correctIndex": 2,
+      "explanation": "B reaches 0.346, above C and A. Y is the outcome.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "哪个预测变量的标准化系数最大？",
+      "options": [
+        "A",
+        "C",
+        "B",
+        "Y"
+      ],
+      "correctIndex": 2,
+      "explanation": "B为0.346，高于C和A，Y是因变量。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

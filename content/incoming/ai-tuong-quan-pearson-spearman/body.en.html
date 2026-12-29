@@ -1,0 +1,48 @@
+<p>AI writes “Increasing perceived value will cause customers to stay.” Ask what evidence warrants “cause”. A correlation describes association. Directional causal claims require a defensible study design.</p>
+<h2>One dataset, two measures</h2>
+<p>This example extends the EFA exercise with 240 synthetic rows. A represents ease of use, B support, C perceived value and Y intention to continue. Average four items scored one to five for each construct after reversing A3 by subtracting its raw score from six. The code adds C and Y. Their associations are built into the simulation and cannot establish findings about real customers.</p>
+<h2>How to check</h2>
+<p>Pearson measures linear association. Spearman uses ranks to examine monotonic patterns. For C and Y, Pearson is 0.464 with an approximate Fisher 95% interval of 0.358 to 0.557 and conventional two-sided p below 0.001. Spearman is 0.447 with average ranks for ties. Removing one observation at a time puts Pearson between 0.452 and 0.474. Prompt AI to “Read the plot, explain ties and suggest another explanation for the association without claiming causation.” Verify the tables with the code below.</p>
+<table><thead><tr><th>Pearson</th><th>A</th><th>B</th><th>C</th><th>Y</th></tr></thead><tbody><tr><td>A</td><td>1.000</td><td>0.040</td><td>0.318</td><td>0.346</td></tr><tr><td>B</td><td>0.040</td><td>1.000</td><td>0.251</td><td>0.431</td></tr><tr><td>C</td><td>0.318</td><td>0.251</td><td>1.000</td><td>0.464</td></tr><tr><td>Y</td><td>0.346</td><td>0.431</td><td>0.464</td><td>1.000</td></tr></tbody></table><table><thead><tr><th>Spearman</th><th>A</th><th>B</th><th>C</th><th>Y</th></tr></thead><tbody><tr><td>A</td><td>1.000</td><td>0.028</td><td>0.321</td><td>0.346</td></tr><tr><td>B</td><td>0.028</td><td>1.000</td><td>0.225</td><td>0.404</td></tr><tr><td>C</td><td>0.321</td><td>0.225</td><td>1.000</td><td>0.447</td></tr><tr><td>Y</td><td>0.346</td><td>0.404</td><td>0.447</td><td>1.000</td></tr></tbody></table><figure><img src="images/ai-tuong-quan-pearson-spearman-scatter.webp" alt="Dot area represents the number of rows sharing C and Y coordinates."><figcaption>Dot area represents the number of rows sharing C and Y coordinates.</figcaption></figure><h3>Reproduce in R</h3><p>Simulated data. Use a fresh folder as this writes demo9.csv. A uses corrected scores while the export retains original A3.</p><pre><code>s = 17
+noise = function(seed){
+  u = numeric(14400)
+  for(i in seq_along(u)){
+    seed = (16807*seed) %% 2147483647
+    u[i] = seed/2147483647
+  }
+  matrix(colSums(matrix(u,6))-3,240)
+}
+clip = function(x){
+  x = round(x)
+  x[x &lt; 1] = 1
+  x[x &gt; 5] = 5
+  x
+}
+Z = noise(s)
+X = Z[,rep(1:2,each=4)]
+X[,4] = 0.32*X[,4]
+X = clip(3+1.25*(X+0.7*Z[,3:10]))
+A = rowMeans(X[,1:4])
+B = rowMeans(X[,5:8])
+W = noise(29)
+C4 = clip(3+0.35*(A-3)+0.25*(B-3)+
+  W[,1]+0.8*W[,3:6])
+C = rowMeans(C4)
+Y4 = clip(3+0.2*(A-3)+0.3*(B-3)+
+  0.5*(C-3)+W[,2]+0.8*W[,7:10])
+Y = rowMeans(Y4)
+raw = cbind(X,C4,Y4)
+raw[,3] = 6-raw[,3]
+colnames(raw) = paste0(rep(c("A","B","C","Y"),
+  each=4),1:4)
+write.csv(raw,"demo9.csv",row.names=FALSE)
+D = data.frame(A,B,C,Y)
+cor(D)
+cor(D,method="spearman")
+cor.test(C,Y)
+cor.test(C,Y,method="spearman",exact=FALSE)
+plot(C,Y)
+range(sapply(seq_along(Y),function(j)
+  cor(C[-j],Y[-j])))</code></pre>
+<h2>Related reading</h2>
+<ul><li><a href="https://vneconomics.com/en/ai-hoi-quy-tuyen-tinh/">AI and multiple linear regression: Which predictor stands out?</a></li><li><a href="https://vneconomics.com/en/ai-phan-tich-nhan-to-efa/">Using AI to interpret EFA: How many factors should you keep?</a></li></ul>

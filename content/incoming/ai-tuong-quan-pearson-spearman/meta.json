@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ai-tuong-quan-pearson-spearman",
+  "pillar_slug": "nghien-cuu-khoa-hoc",
+  "published_at": "2026-12-30T04:54:47+07:00",
+  "reading_minutes": 4,
+  "title": {
+    "vi": "Dùng AI đọc tương quan Pearson và Spearman cho đúng",
+    "en": "Using AI to interpret Pearson and Spearman correlations",
+    "zh": "如何用AI解读皮尔逊和斯皮尔曼相关？"
+  },
+  "excerpt": {
+    "vi": "So sánh hai ma trận tương quan, biểu đồ phân tán và khoảng tin cậy trên 240 dòng giả lập trước khi chấp nhận diễn giải của AI.",
+    "en": "Compare two correlation matrices, a scatter plot and a confidence interval on 240 simulated records before accepting an AI interpretation.",
+    "zh": "用240条模拟记录对照两种相关矩阵、散点图和置信区间，检查AI是否把统计关联误读成因果关系。"
+  },
+  "tldr": {
+    "vi": "AI viết “Tăng giá trị cảm nhận sẽ khiến khách tiếp tục sử dụng”. Hãy hỏi mô hình bằng chứng nào cho phép dùng chữ “khiến”. Một bảng tương quan mô tả mối liên hệ, còn chiều nhân quả cần lập luận và thiết kế nghiên cứu riêng.",
+    "en": "AI writes “Increasing perceived value will cause customers to stay.” Ask what evidence warrants “cause”. A correlation describes association. Directional causal claims require a defensible study design.",
+    "zh": "AI写道“提高感知价值会使客户继续使用”。先问哪些证据支持这个因果判断。相关表描述关联，确定因果方向还需要研究设计。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Dùng AI đọc tương quan Pearson và Spearman cho đúng",
+      "en": "Using AI to interpret Pearson and Spearman correlations",
+      "zh": "如何用AI解读皮尔逊和斯皮尔曼相关？"
+    },
+    "description": {
+      "vi": "So sánh hai ma trận tương quan, biểu đồ phân tán và khoảng tin cậy trên 240 dòng giả lập trước khi chấp nhận diễn giải của AI.",
+      "en": "Compare two correlation matrices, a scatter plot and a confidence interval on 240 simulated records before accepting an AI interpretation.",
+      "zh": "用240条模拟记录对照两种相关矩阵、散点图和置信区间，检查AI是否把统计关联误读成因果关系。"
+    }
+  },
+  "featured_image": {
+    "file": "ai-tuong-quan-pearson-spearman-cover.webp",
+    "alt": {
+      "vi": "Nhà nghiên cứu và chip AI bên biểu đồ phân tán.",
+      "en": "A researcher and an AI chip beside a scatter plot.",
+      "zh": "研究者和人工智能芯片旁的散点图。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [
+    {
+      "file": "ai-tuong-quan-pearson-spearman-scatter.webp",
+      "alt": {
+        "vi": "Độ lớn của chấm biểu thị số dòng trùng tọa độ C và Y.",
+        "en": "Dot area represents the number of rows sharing C and Y coordinates.",
+        "zh": "点的面积表示具有相同C和Y坐标的记录数。"
+      },
+      "caption": {
+        "vi": "Độ lớn của chấm biểu thị số dòng trùng tọa độ C và Y.",
+        "en": "Dot area represents the number of rows sharing C and Y coordinates.",
+        "zh": "点的面积表示具有相同C和Y坐标的记录数。"
+      }
+    }
+  ],
+  "faq": {
+    "vi": [
+      {
+        "q": "Trong hai ma trận, tương quan Spearman giữa C và Y xấp xỉ bao nhiêu?",
+        "a": "Ô C và Y trong bảng Spearman là 0,447. Giá trị 0,464 thuộc bảng Pearson."
+      }
+    ],
+    "en": [
+      {
+        "q": "What is the approximate Spearman correlation between C and Y?",
+        "a": "The Spearman cell reads 0.447. The Pearson matrix gives 0.464."
+      }
+    ],
+    "zh": [
+      {
+        "q": "C与Y的斯皮尔曼相关约为多少？",
+        "a": "斯皮尔曼矩阵为0.447，皮尔逊矩阵为0.464。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Kiểm định tương quan",
+        "publisher": "R Documentation",
+        "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/cor.test.html",
+        "accessed_at": "2026-12-30"
+      }
+    ],
+    "en": [
+      {
+        "title": "Correlation tests",
+        "publisher": "R Documentation",
+        "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/cor.test.html",
+        "accessed_at": "2026-12-30"
+      }
+    ],
+    "zh": [
+      {
+        "title": "相关检验",
+        "publisher": "R Documentation",
+        "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/cor.test.html",
+        "accessed_at": "2026-12-30"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Trong hai ma trận, tương quan Spearman giữa C và Y xấp xỉ bao nhiêu?",
+      "options": [
+        "0,318",
+        "0,464",
+        "0,557",
+        "0,447"
+      ],
+      "correctIndex": 3,
+      "explanation": "Ô C và Y trong bảng Spearman là 0,447. Giá trị 0,464 thuộc bảng Pearson.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "What is the approximate Spearman correlation between C and Y?",
+      "options": [
+        "0.318",
+        "0.464",
+        "0.557",
+        "0.447"
+      ],
+      "correctIndex": 3,
+      "explanation": "The Spearman cell reads 0.447. The Pearson matrix gives 0.464.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "C与Y的斯皮尔曼相关约为多少？",
+      "options": [
+        "0.318",
+        "0.464",
+        "0.557",
+        "0.447"
+      ],
+      "correctIndex": 3,
+      "explanation": "斯皮尔曼矩阵为0.447，皮尔逊矩阵为0.464。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

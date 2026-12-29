@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tim-kiem-ngu-nghia",
+  "pillar_slug": "ai-cong-nghe",
+  "published_at": "2026-12-30T04:54:47+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Tìm kiếm ngữ nghĩa có tìm đúng sản phẩm hơn từ khóa?",
+    "en": "Does semantic search beat keywords for product discovery?",
+    "zh": "语义搜索比关键词更容易找到合适的商品吗？"
+  },
+  "excerpt": {
+    "vi": "So sánh tìm kiếm từ khóa, embedding và tìm kiếm kết hợp bằng bộ truy vấn có mã hàng, nhu cầu sử dụng và tiêu chí chấm rõ ràng.",
+    "en": "Compare keyword, vector and hybrid retrieval with a labeled test set covering exact product codes, everyday needs and synonyms.",
+    "zh": "用商品编号、使用需求和同义表达建立测试集，对比关键词检索、向量检索与混合检索的效果。"
+  },
+  "tldr": {
+    "vi": "Khách gõ “giày đi làm phải đứng cả ngày” trong khi mô tả sản phẩm ghi “đế êm, hỗ trợ bàn chân”. Tìm kiếm ngữ nghĩa dùng mô hình embedding để biểu diễn câu hỏi và mô tả thành các vectơ có thể so sánh.",
+    "en": "A shopper types “shoes for standing all day at work” while the catalog says “cushioned sole with foot support.” Semantic search uses an embedding model to turn the request and product descriptions into comparable vectors.",
+    "zh": "顾客输入“上班整天站着穿的鞋”，商品说明却写着“缓震鞋底，支撑足部”。语义搜索利用嵌入模型把问题和商品描述转换为可以比较的向量。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Tìm kiếm ngữ nghĩa có tìm đúng sản phẩm hơn từ khóa?",
+      "en": "Does semantic search beat keywords for product discovery?",
+      "zh": "语义搜索比关键词更容易找到合适的商品吗？"
+    },
+    "description": {
+      "vi": "So sánh tìm kiếm từ khóa, embedding và tìm kiếm kết hợp bằng bộ truy vấn có mã hàng, nhu cầu sử dụng và tiêu chí chấm rõ ràng.",
+      "en": "Compare keyword, vector and hybrid retrieval with a labeled test set covering exact product codes, everyday needs and synonyms.",
+      "zh": "用商品编号、使用需求和同义表达建立测试集，对比关键词检索、向量检索与混合检索的效果。"
+    }
+  },
+  "featured_image": {
+    "file": "tim-kiem-ngu-nghia-cover.webp",
+    "alt": {
+      "vi": "Kính lúp trên giày thể thao nối với các biểu tượng vận động",
+      "en": "Magnifying glass over a sneaker connected to activity icons",
+      "zh": "放大镜下的运动鞋与多个运动图标相连"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Với truy vấn RUN-204 nên ưu tiên tín hiệu nào?",
+        "a": "Khách đã chỉ rõ mã hàng nên cần kiểm tra khớp mã trước khi xếp các sản phẩm tương tự."
+      }
+    ],
+    "en": [
+      {
+        "q": "Which signal should take priority for RUN-204?",
+        "a": "The shopper supplied a specific identifier, so check that identifier before ranking similar alternatives."
+      }
+    ],
+    "zh": [
+      {
+        "q": "输入RUN-204时应优先考虑什么？",
+        "a": "顾客已经提供明确编号，应先核对该编号，再排列类似商品。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Truy vấn kết hợp",
+        "publisher": "Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/azure/search/hybrid-search-how-to-query",
+        "accessed_at": "2026-12-30"
+      }
+    ],
+    "en": [
+      {
+        "title": "Hybrid search",
+        "publisher": "Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/azure/search/hybrid-search-how-to-query",
+        "accessed_at": "2026-12-30"
+      }
+    ],
+    "zh": [
+      {
+        "title": "混合检索",
+        "publisher": "Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/azure/search/hybrid-search-how-to-query",
+        "accessed_at": "2026-12-30"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Với truy vấn RUN-204 nên ưu tiên tín hiệu nào?",
+      "options": [
+        "Mã khớp chính xác",
+        "Màu phổ biến",
+        "Lượt xem",
+        "Giá cao"
+      ],
+      "correctIndex": 0,
+      "explanation": "Khách đã chỉ rõ mã hàng nên cần kiểm tra khớp mã trước khi xếp các sản phẩm tương tự.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "Which signal should take priority for RUN-204?",
+      "options": [
+        "Exact code match",
+        "Popular color",
+        "Page views",
+        "High price"
+      ],
+      "correctIndex": 0,
+      "explanation": "The shopper supplied a specific identifier, so check that identifier before ranking similar alternatives.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "输入RUN-204时应优先考虑什么？",
+      "options": [
+        "货号完全匹配",
+        "热门颜色",
+        "浏览次数",
+        "高价"
+      ],
+      "correctIndex": 0,
+      "explanation": "顾客已经提供明确编号，应先核对该编号，再排列类似商品。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

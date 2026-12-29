@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "doi-ten-mien-giu-seo",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2026-12-30T04:54:47+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Đổi tên miền thế nào để hạn chế mất lưu lượng SEO?",
+    "en": "How to move domains and limit SEO traffic loss",
+    "zh": "更换域名时如何减少自然搜索流量损失"
+  },
+  "excerpt": {
+    "vi": "Lập bảng chuyển hướng 301, kiểm tra canonical và theo dõi lượt nhấp theo từng cặp URL khi chuyển website sang tên miền mới.",
+    "en": "Map permanent redirects, check canonical URLs and measure search clicks across both domains to spot migration errors by product.",
+    "zh": "建立网址映射表，检查永久重定向和规范网址，合并新旧页面的点击量来判断流量损失。"
+  },
+  "tldr": {
+    "vi": "Một cửa hàng đổi tên miền và thấy lượt nhấp vào trang cũ giảm 80%. Muốn biết có mất khách hay không, hãy cộng lượt nhấp của cả hai địa chỉ ứng với cùng một sản phẩm trong cùng kỳ.",
+    "en": "An online store changes its domain and sees clicks to an old page drop by 80%. To estimate the loss for that product, count clicks to both addresses over the same period.",
+    "zh": "网店更换域名后，旧页面的搜索点击量下降了八成。要判断某款商品究竟流失多少流量，需要把同一时期新旧两个网址的点击量加起来。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Đổi tên miền thế nào để hạn chế mất lưu lượng SEO?",
+      "en": "How to move domains and limit SEO traffic loss",
+      "zh": "更换域名时如何减少自然搜索流量损失"
+    },
+    "description": {
+      "vi": "Lập bảng chuyển hướng 301, kiểm tra canonical và theo dõi lượt nhấp theo từng cặp URL khi chuyển website sang tên miền mới.",
+      "en": "Map permanent redirects, check canonical URLs and measure search clicks across both domains to spot migration errors by product.",
+      "zh": "建立网址映射表，检查永久重定向和规范网址，合并新旧页面的点击量来判断流量损失。"
+    }
+  },
+  "featured_image": {
+    "file": "doi-ten-mien-giu-seo-cover.webp",
+    "alt": {
+      "vi": "Khách đi từ cửa hàng trực tuyến cũ sang cửa hàng mới",
+      "en": "Shoppers walking between two online storefronts",
+      "zh": "顾客从旧网店走向新网店"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Lượt nhấp gộp giảm bao nhiêu?",
+        "a": "Hai địa chỉ nhận tổng cộng 470 lượt nhấp, giảm 30 trên 500 lượt, tương đương 6%."
+      }
+    ],
+    "en": [
+      {
+        "q": "How far did combined clicks fall?",
+        "a": "The two addresses received 470 clicks in total. Losing 30 out of 500 is a 6% decline."
+      }
+    ],
+    "zh": [
+      {
+        "q": "合并后的点击量下降了多少？",
+        "a": "两个网址共有470次点击，比原来的500次少30次，降幅为6%。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Đổi tên miền",
+        "publisher": "Google Search Central",
+        "url": "https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes",
+        "accessed_at": "2026-12-30"
+      }
+    ],
+    "en": [
+      {
+        "title": "Site moves with URL changes",
+        "publisher": "Google Search Central",
+        "url": "https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes",
+        "accessed_at": "2026-12-30"
+      }
+    ],
+    "zh": [
+      {
+        "title": "网站迁移",
+        "publisher": "Google Search Central",
+        "url": "https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes",
+        "accessed_at": "2026-12-30"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Lượt nhấp gộp giảm bao nhiêu?",
+      "options": [
+        "20%",
+        "74%",
+        "6%",
+        "80%"
+      ],
+      "correctIndex": 2,
+      "explanation": "Hai địa chỉ nhận tổng cộng 470 lượt nhấp, giảm 30 trên 500 lượt, tương đương 6%.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "How far did combined clicks fall?",
+      "options": [
+        "20%",
+        "74%",
+        "6%",
+        "80%"
+      ],
+      "correctIndex": 2,
+      "explanation": "The two addresses received 470 clicks in total. Losing 30 out of 500 is a 6% decline.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "合并后的点击量下降了多少？",
+      "options": [
+        "20%",
+        "74%",
+        "6%",
+        "80%"
+      ],
+      "correctIndex": 2,
+      "explanation": "两个网址共有470次点击，比原来的500次少30次，降幅为6%。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

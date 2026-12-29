@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "du-lieu-tong-hop-ai",
+  "pillar_slug": "ai-cong-nghe",
+  "published_at": "2026-12-30T04:54:47+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Dữ liệu tổng hợp có thể thay dữ liệu thật để huấn luyện AI?",
+    "en": "Can synthetic data replace real records for AI training?",
+    "zh": "合成数据可以替代真实数据训练人工智能吗？"
+  },
+  "excerpt": {
+    "vi": "Kiểm tra dữ liệu tổng hợp trên tập thật giữ riêng, đo sai lệch ở nhóm hiếm và xem xét nguy cơ lộ thông tin trước khi chia sẻ.",
+    "en": "Evaluate synthetic training data on a real holdout, measure errors in rare groups and review disclosure risks before sharing.",
+    "zh": "用独立的真实测试集评估合成数据，检查少数群体的识别偏差，并在共享前评估信息泄露风险。"
+  },
+  "tldr": {
+    "vi": "Đội chăm sóc khách hàng muốn tạo thêm yêu cầu đổi trả để huấn luyện bộ phân loại. Dữ liệu tổng hợp có thể bắt chước cách viết phổ biến nhưng lại bỏ sót cách khách mô tả một đơn hàng bị giao thiếu nhiều lần.",
+    "en": "A support team wants to generate more return requests to train a ticket classifier. Synthetic records may imitate common phrases while missing the ways customers describe repeated shortages in a delivery.",
+    "zh": "客服团队想生成更多退换货工单来训练分类模型。合成数据可以模仿常见措辞，却可能遗漏顾客描述连续几次收到货物数量不足时使用的说法。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Dữ liệu tổng hợp có thể thay dữ liệu thật để huấn luyện AI?",
+      "en": "Can synthetic data replace real records for AI training?",
+      "zh": "合成数据可以替代真实数据训练人工智能吗？"
+    },
+    "description": {
+      "vi": "Kiểm tra dữ liệu tổng hợp trên tập thật giữ riêng, đo sai lệch ở nhóm hiếm và xem xét nguy cơ lộ thông tin trước khi chia sẻ.",
+      "en": "Evaluate synthetic training data on a real holdout, measure errors in rare groups and review disclosure risks before sharing.",
+      "zh": "用独立的真实测试集评估合成数据，检查少数群体的识别偏差，并在共享前评估信息泄露风险。"
+    }
+  },
+  "featured_image": {
+    "file": "du-lieu-tong-hop-ai-cover.webp",
+    "alt": {
+      "vi": "Cân so sánh ảnh tự nhiên với bộ ảnh minh họa do máy tạo",
+      "en": "A scale comparing natural scenes with machine generated illustrations",
+      "zh": "天平两端分别放着自然场景和机器生成的插图"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Phát hiện 18 trong 40 ca thật cho recall bao nhiêu?",
+        "a": "Recall lấy số ca phát hiện đúng chia cho tổng số ca thực sự thuộc nhóm, tức 18 chia 40 bằng 45%."
+      }
+    ],
+    "en": [
+      {
+        "q": "What is recall when 18 of 40 real cases are detected?",
+        "a": "Recall divides correctly detected cases by all actual cases in the group. Here 18 divided by 40 gives 45%."
+      }
+    ],
+    "zh": [
+      {
+        "q": "40个真实案例中识别出18个，召回率是多少？",
+        "a": "召回率等于正确识别数除以实际案例总数，18除以40得到45%。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Công nghệ bảo vệ quyền riêng tư",
+        "publisher": "ICO",
+        "url": "https://ico.org.uk/media/for-organisations/uk-gdpr-guidance-and-resources/data-sharing/privacy-enhancing-technologies-1-0.pdf",
+        "accessed_at": "2026-12-30"
+      }
+    ],
+    "en": [
+      {
+        "title": "Privacy enhancing technologies",
+        "publisher": "ICO",
+        "url": "https://ico.org.uk/media/for-organisations/uk-gdpr-guidance-and-resources/data-sharing/privacy-enhancing-technologies-1-0.pdf",
+        "accessed_at": "2026-12-30"
+      }
+    ],
+    "zh": [
+      {
+        "title": "隐私增强技术",
+        "publisher": "ICO",
+        "url": "https://ico.org.uk/media/for-organisations/uk-gdpr-guidance-and-resources/data-sharing/privacy-enhancing-technologies-1-0.pdf",
+        "accessed_at": "2026-12-30"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Phát hiện 18 trong 40 ca thật cho recall bao nhiêu?",
+      "options": [
+        "18%",
+        "45%",
+        "75%",
+        "92%"
+      ],
+      "correctIndex": 1,
+      "explanation": "Recall lấy số ca phát hiện đúng chia cho tổng số ca thực sự thuộc nhóm, tức 18 chia 40 bằng 45%.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "What is recall when 18 of 40 real cases are detected?",
+      "options": [
+        "18%",
+        "45%",
+        "75%",
+        "92%"
+      ],
+      "correctIndex": 1,
+      "explanation": "Recall divides correctly detected cases by all actual cases in the group. Here 18 divided by 40 gives 45%.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "40个真实案例中识别出18个，召回率是多少？",
+      "options": [
+        "18%",
+        "45%",
+        "75%",
+        "92%"
+      ],
+      "correctIndex": 1,
+      "explanation": "召回率等于正确识别数除以实际案例总数，18除以40得到45%。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

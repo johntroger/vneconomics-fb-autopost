@@ -1,0 +1,52 @@
+<p>In the correlation exercise perceived value C had the strongest pairwise link to intention Y. In multiple regression support B has the largest standardized coefficient. The tables answer different questions.</p>
+<h2>Hold the other predictors constant</h2>
+<p>Reuse the 240 synthetic records, averaging four items per construct after reversing A3. A measures ease of use. Holding A and C constant, one additional point of B corresponds to 0.361 more predicted points of Y. In standard deviation units B has beta 0.346 and C has 0.302. This gap does not establish a statistically significant difference between coefficients or the best intervention.</p>
+<h2>How to check</h2>
+<p>The model gives R² of 0.371, adjusted R² of 0.363 and F(3,236) of 46.31 with p below 0.001. Maximum VIF is about 1.19. Inspect residuals for curvature and changing spread, and examine both tails of the Q-Q plot. Row 131 has the largest Cook’s distance at about 0.034. Temporarily excluding it changes the coefficient for B from 0.361 to 0.365. This sensitivity check does not justify deletion. Prompt AI to “Distinguish raw and standardized coefficients, identify unchecked assumptions and avoid causal claims.” Review sampling to assess independence.</p>
+<table><thead><tr><th>Term</th><th>B</th><th>SE</th><th>Beta</th><th>VIF</th></tr></thead><tbody><tr><td>Intercept</td><td>0.111</td><td>0.260</td><td>—</td><td>—</td></tr><tr><td>A</td><td>0.274</td><td>0.063</td><td>0.236</td><td>1.115</td></tr><tr><td>B</td><td>0.361</td><td>0.056</td><td>0.346</td><td>1.069</td></tr><tr><td>C</td><td>0.325</td><td>0.061</td><td>0.302</td><td>1.188</td></tr></tbody></table><table><thead><tr><th>Source</th><th>Sum of squares</th><th>df</th></tr></thead><tbody><tr><td>Regression</td><td>76.972</td><td>3</td></tr><tr><td>Residual</td><td>130.765</td><td>236</td></tr></tbody></table><figure><img src="images/ai-hoi-quy-tuyen-tinh-resid.webp" alt="Residuals against fitted values. The horizontal line marks zero."><figcaption>Residuals against fitted values. The horizontal line marks zero.</figcaption></figure><figure><img src="images/ai-hoi-quy-tuyen-tinh-qq.webp" alt="Normal Q-Q plot of standardized residuals."><figcaption>Normal Q-Q plot of standardized residuals.</figcaption></figure><h3>Reproduce in R</h3><p>Simulated data. Use a fresh folder as this writes demo9.csv. A uses corrected scores while the export retains original A3.</p><pre><code>s = 17
+noise = function(seed){
+  u = numeric(14400)
+  for(i in seq_along(u)){
+    seed = (16807*seed) %% 2147483647
+    u[i] = seed/2147483647
+  }
+  matrix(colSums(matrix(u,6))-3,240)
+}
+clip = function(x){
+  x = round(x)
+  x[x &lt; 1] = 1
+  x[x &gt; 5] = 5
+  x
+}
+Z = noise(s)
+X = Z[,rep(1:2,each=4)]
+X[,4] = 0.32*X[,4]
+X = clip(3+1.25*(X+0.7*Z[,3:10]))
+A = rowMeans(X[,1:4])
+B = rowMeans(X[,5:8])
+W = noise(29)
+C4 = clip(3+0.35*(A-3)+0.25*(B-3)+
+  W[,1]+0.8*W[,3:6])
+C = rowMeans(C4)
+Y4 = clip(3+0.2*(A-3)+0.3*(B-3)+
+  0.5*(C-3)+W[,2]+0.8*W[,7:10])
+Y = rowMeans(Y4)
+raw = cbind(X,C4,Y4)
+raw[,3] = 6-raw[,3]
+colnames(raw) = paste0(rep(c("A","B","C","Y"),
+  each=4),1:4)
+write.csv(raw,"demo9.csv",row.names=FALSE)
+D = data.frame(A,B,C,Y)
+fit = lm(Y ~ A+B+C,data=D)
+summary(fit)
+anova(lm(Y~1,data=D),fit)
+coef(lm(Y~A+B+C,data=as.data.frame(scale(D))))
+diag(solve(cor(D[,1:3])))
+which.max(cooks.distance(fit))
+plot(fitted(fit),resid(fit))
+abline(h=0)
+qqnorm(rstandard(fit))
+abline(0,1)
+summary(update(fit,data=D[-131,]))</code></pre>
+<h2>Related reading</h2>
+<ul><li><a href="https://vneconomics.com/en/ai-tuong-quan-pearson-spearman/">Using AI to interpret Pearson and Spearman correlations</a></li><li><a href="https://vneconomics.com/en/ai-cronbach-alpha/">Should you drop an item when AI says alpha will rise?</a></li></ul>

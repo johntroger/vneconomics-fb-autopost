@@ -1,0 +1,48 @@
+<p>AI viết “Tăng giá trị cảm nhận sẽ khiến khách tiếp tục sử dụng”. Hãy hỏi mô hình bằng chứng nào cho phép dùng chữ “khiến”. Một bảng tương quan mô tả mối liên hệ, còn chiều nhân quả cần lập luận và thiết kế nghiên cứu riêng.</p>
+<h2>Một bộ dữ liệu, hai cách đo</h2>
+<p>Ví dụ nối tiếp bài EFA với 240 dòng giả lập. A là mức dễ sử dụng, B là hỗ trợ, C là giá trị cảm nhận và Y là ý định tiếp tục dùng. Mỗi điểm là trung bình bốn câu từ 1 đến 5 sau khi đảo A3 bằng 6 trừ điểm gốc. C và Y được tạo thêm theo công thức ở cuối bài. Các liên hệ đã được đưa vào mô phỏng nên không thể coi đây là phát hiện về khách hàng thật.</p>
+<h2>Cách kiểm tra</h2>
+<p>Pearson đo quan hệ tuyến tính, còn Spearman dùng thứ hạng để xét xu hướng đơn điệu. Với C và Y, Pearson đạt 0,464, khoảng tin cậy 95% xấp xỉ từ 0,358 đến 0,557 theo biến đổi Fisher, p dưới 0,001 theo kiểm định hai phía thông thường. Spearman đạt 0,447 khi tính hạng trung bình cho điểm bằng nhau. Bỏ lần lượt từng dòng cho Pearson từ 0,452 đến 0,474. Thử lệnh “Đọc biểu đồ, nêu vai trò điểm trùng và giải thích khác cho liên hệ giữa C và Y. Không suy ra nguyên nhân.” Kiểm tra bảng và câu trả lời bằng mã dưới đây.</p>
+<table><thead><tr><th>Pearson</th><th>A</th><th>B</th><th>C</th><th>Y</th></tr></thead><tbody><tr><td>A</td><td>1.000</td><td>0.040</td><td>0.318</td><td>0.346</td></tr><tr><td>B</td><td>0.040</td><td>1.000</td><td>0.251</td><td>0.431</td></tr><tr><td>C</td><td>0.318</td><td>0.251</td><td>1.000</td><td>0.464</td></tr><tr><td>Y</td><td>0.346</td><td>0.431</td><td>0.464</td><td>1.000</td></tr></tbody></table><table><thead><tr><th>Spearman</th><th>A</th><th>B</th><th>C</th><th>Y</th></tr></thead><tbody><tr><td>A</td><td>1.000</td><td>0.028</td><td>0.321</td><td>0.346</td></tr><tr><td>B</td><td>0.028</td><td>1.000</td><td>0.225</td><td>0.404</td></tr><tr><td>C</td><td>0.321</td><td>0.225</td><td>1.000</td><td>0.447</td></tr><tr><td>Y</td><td>0.346</td><td>0.404</td><td>0.447</td><td>1.000</td></tr></tbody></table><figure><img src="images/ai-tuong-quan-pearson-spearman-scatter.webp" alt="Độ lớn của chấm biểu thị số dòng trùng tọa độ C và Y."><figcaption>Độ lớn của chấm biểu thị số dòng trùng tọa độ C và Y.</figcaption></figure><h3>Tái tạo bằng R</h3><p>Dữ liệu mô phỏng. Chạy trong thư mục mới vì mã ghi demo9.csv. A đã dùng điểm đúng chiều, tệp xuất giữ A3 gốc.</p><pre><code>s = 17
+noise = function(seed){
+  u = numeric(14400)
+  for(i in seq_along(u)){
+    seed = (16807*seed) %% 2147483647
+    u[i] = seed/2147483647
+  }
+  matrix(colSums(matrix(u,6))-3,240)
+}
+clip = function(x){
+  x = round(x)
+  x[x &lt; 1] = 1
+  x[x &gt; 5] = 5
+  x
+}
+Z = noise(s)
+X = Z[,rep(1:2,each=4)]
+X[,4] = 0.32*X[,4]
+X = clip(3+1.25*(X+0.7*Z[,3:10]))
+A = rowMeans(X[,1:4])
+B = rowMeans(X[,5:8])
+W = noise(29)
+C4 = clip(3+0.35*(A-3)+0.25*(B-3)+
+  W[,1]+0.8*W[,3:6])
+C = rowMeans(C4)
+Y4 = clip(3+0.2*(A-3)+0.3*(B-3)+
+  0.5*(C-3)+W[,2]+0.8*W[,7:10])
+Y = rowMeans(Y4)
+raw = cbind(X,C4,Y4)
+raw[,3] = 6-raw[,3]
+colnames(raw) = paste0(rep(c("A","B","C","Y"),
+  each=4),1:4)
+write.csv(raw,"demo9.csv",row.names=FALSE)
+D = data.frame(A,B,C,Y)
+cor(D)
+cor(D,method="spearman")
+cor.test(C,Y)
+cor.test(C,Y,method="spearman",exact=FALSE)
+plot(C,Y)
+range(sapply(seq_along(Y),function(j)
+  cor(C[-j],Y[-j])))</code></pre>
+<h2>Đọc thêm</h2>
+<ul><li><a href="https://vneconomics.com/ai-hoi-quy-tuyen-tinh/">AI đọc hồi quy tuyến tính bội, biến nào thực sự nổi bật?</a></li><li><a href="https://vneconomics.com/ai-phan-tich-nhan-to-efa/">Dùng AI đọc kết quả EFA nên giữ lại bao nhiêu nhân tố?</a></li></ul>

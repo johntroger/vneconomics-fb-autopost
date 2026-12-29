@@ -1,0 +1,10 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "VNEconomics editorial illustration wide landscape 1.91:1. magnifying glass and three clusters of connected concept nodes with a running shoe and sports icons. Premium tactile layered paper diorama, warm ivory backdrop, navy teal coral, natural soft shadows, strong composition readable as thumbnail. Keep key objects central crop safe. No text letters numbers logos or watermark.",
+  "output": "images/tim-kiem-ngu-nghia-cover.webp",
+  "width": 1200,
+  "height": 630,
+  "quality": 86,
+  "bytes": 143226,
+  "format": "WebP"
+}

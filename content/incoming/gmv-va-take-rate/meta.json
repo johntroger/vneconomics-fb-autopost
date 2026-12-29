@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "gmv-va-take-rate",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2026-12-30T04:54:47+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "GMV tăng nhưng doanh thu sàn giảm, đọc take rate thế nào?",
+    "en": "Why GMV can rise while marketplace revenue falls",
+    "zh": "成交额增长，平台收入为何反而下降？"
+  },
+  "excerpt": {
+    "vi": "Tính take rate từ giá trị giao dịch và doanh thu nền tảng, tách hoa hồng khỏi quảng cáo và kiểm tra cách xử lý đơn hoàn.",
+    "en": "Calculate a marketplace take rate, separate commissions from advertising and check how returns affect transaction volume.",
+    "zh": "用两个月的交易数据计算平台变现率，区分佣金和广告收入，并检查退货与品类结构的影响。"
+  },
+  "tldr": {
+    "vi": "Một sàn có thể bán được nhiều hàng hơn trong khi doanh thu từ phí lại giảm. Để giải thích, hãy ghi rõ GMV đo giá trị hàng giao dịch nào và khoản thu nào của sàn được đưa vào tử số khi tính take rate.",
+    "en": "A marketplace can sell more goods and collect less commission. To understand how, write down which transactions count toward gross merchandise value (GMV) and which revenue streams enter the numerator of the take rate.",
+    "zh": "平台卖出的商品更多，收到的佣金却可能更少。要解释这个现象，先写清楚成交总额包含哪些交易，再确认计算平台变现率时分子包含哪些收入。"
+  },
+  "seo": {
+    "title": {
+      "vi": "GMV tăng nhưng doanh thu sàn giảm, đọc take rate thế nào?",
+      "en": "Why GMV can rise while marketplace revenue falls",
+      "zh": "成交额增长，平台收入为何反而下降？"
+    },
+    "description": {
+      "vi": "Tính take rate từ giá trị giao dịch và doanh thu nền tảng, tách hoa hồng khỏi quảng cáo và kiểm tra cách xử lý đơn hoàn.",
+      "en": "Calculate a marketplace take rate, separate commissions from advertising and check how returns affect transaction volume.",
+      "zh": "用两个月的交易数据计算平台变现率，区分佣金和广告收入，并检查退货与品类结构的影响。"
+    }
+  },
+  "featured_image": {
+    "file": "gmv-va-take-rate-cover.webp",
+    "alt": {
+      "vi": "Dòng tiền từ giao dịch được chia giữa người bán và sàn",
+      "en": "Marketplace proceeds divided between the seller and the platform",
+      "zh": "平台与卖家分配交易款项"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Tỷ lệ riêng của hoa hồng tháng sau là bao nhiêu?",
+        "a": "Lấy 720 triệu chia cho 12 tỷ được 6%. Tiền quảng cáo nằm ngoài tử số của phép tính này."
+      }
+    ],
+    "en": [
+      {
+        "q": "What is the second month's commission rate alone?",
+        "a": "Dividing 720 million by 12 billion gives 6%. Advertising is excluded from this numerator."
+      }
+    ],
+    "zh": [
+      {
+        "q": "次月单算佣金的费率是多少？",
+        "a": "用7.2亿除以120亿得到6%，广告收入不计入本次计算的分子。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Báo cáo năm 2025",
+        "publisher": "Etsy",
+        "url": "https://investors.etsy.com/sec-filings/all-sec-filings/content/0001370637-26-000019/etsy-20251231.htm",
+        "accessed_at": "2026-12-30"
+      }
+    ],
+    "en": [
+      {
+        "title": "Annual report 2025",
+        "publisher": "Etsy",
+        "url": "https://investors.etsy.com/sec-filings/all-sec-filings/content/0001370637-26-000019/etsy-20251231.htm",
+        "accessed_at": "2026-12-30"
+      }
+    ],
+    "zh": [
+      {
+        "title": "年度报告",
+        "publisher": "Etsy",
+        "url": "https://investors.etsy.com/sec-filings/all-sec-filings/content/0001370637-26-000019/etsy-20251231.htm",
+        "accessed_at": "2026-12-30"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Tỷ lệ riêng của hoa hồng tháng sau là bao nhiêu?",
+      "options": [
+        "8%",
+        "6%",
+        "10%",
+        "12%"
+      ],
+      "correctIndex": 1,
+      "explanation": "Lấy 720 triệu chia cho 12 tỷ được 6%. Tiền quảng cáo nằm ngoài tử số của phép tính này.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "What is the second month's commission rate alone?",
+      "options": [
+        "8%",
+        "6%",
+        "10%",
+        "12%"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dividing 720 million by 12 billion gives 6%. Advertising is excluded from this numerator.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "次月单算佣金的费率是多少？",
+      "options": [
+        "8%",
+        "6%",
+        "10%",
+        "12%"
+      ],
+      "correctIndex": 1,
+      "explanation": "用7.2亿除以120亿得到6%，广告收入不计入本次计算的分子。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

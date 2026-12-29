@@ -1,0 +1,10 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "VNEconomics editorial illustration wide landscape 1.91:1. balanced comparison of a collection of natural data cards and a synthetic card collection created by a microchip. Premium tactile layered paper diorama, warm ivory backdrop, navy teal coral, natural soft shadows, strong composition readable as thumbnail. Keep key objects central crop safe. No text letters numbers logos or watermark.",
+  "output": "images/du-lieu-tong-hop-ai-cover.webp",
+  "width": 1200,
+  "height": 630,
+  "quality": 80,
+  "bytes": 141458,
+  "format": "WebP"
+}

@@ -1,0 +1,8 @@
+<p>A shopper types “shoes for standing all day at work” while the catalog says “cushioned sole with foot support.” Semantic search uses an embedding model to turn the request and product descriptions into comparable vectors.</p>
+<h2>When a shopper remembers the exact code</h2>
+<p>Another shopper enters RUN-204. The description of RUN-205 is nearly identical and vector similarity alone could rank it highly. Test a separate exact code lookup. For natural language queries, run keyword and vector retrieval in parallel and merge their ranked lists. Apply hard constraints such as available shoe size separately.</p>
+<h2>How to check</h2>
+<p>Prepare 60 queries held out from tuning, evenly divided among codes, needs and synonyms. Have two reviewers label acceptable products before seeing the rankings. Run all three approaches against the same catalog. Count queries with at least one relevant result in the first five positions. Report each group separately alongside response times. If exact matches keep slipping down the list, reserve the first position for a matching code.</p>
+
+<h2>Related reading</h2>
+<ul><li><a href="https://vneconomics.com/en/chia-doan-tai-lieu-rag/">RAG chunking: Can your AI retrieve the whole rule?</a></li><li><a href="https://vneconomics.com/en/tim-kiem-noi-bo-khong-co-ket-qua/">Customers Search but Cannot Find Products: What Should Change?</a></li></ul>

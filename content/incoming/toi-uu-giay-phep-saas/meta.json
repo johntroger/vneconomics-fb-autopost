@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "toi-uu-giay-phep-saas",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2026-12-30T04:54:47+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Rà soát giấy phép SaaS trước kỳ gia hạn để tránh trả thừa",
+    "en": "How to review unused SaaS licenses before renewal",
+    "zh": "续约前如何排查闲置的软件订阅席位？"
+  },
+  "excerpt": {
+    "vi": "Từ báo cáo sử dụng đến hóa đơn gia hạn, phân biệt tài khoản ít hoạt động, giấy phép có thể thu hồi và số tiền thực sự tiết kiệm.",
+    "en": "Use activity reports and contract minimums to separate reclaimable software seats from savings that will appear on the next invoice.",
+    "zh": "结合应用使用记录和合同最低采购量，区分可回收的账号与下期账单真正能减少的费用。"
+  },
+  "tldr": {
+    "vi": "Báo cáo phần mềm cho thấy 30 người không hoạt động trong tháng qua. Nếu bộ phận mua hàng nhân ngay 30 với đơn giá, con số tiết kiệm dự kiến có thể cao hơn nhiều so với mức giảm trên hóa đơn.",
+    "en": "A software report shows 30 people with no activity last month. Multiplying that count by the subscription price can leave procurement expecting a much larger saving than the next invoice will show.",
+    "zh": "软件报告显示上个月有30人没有活动记录。如果采购人员直接用30乘以订阅单价，预期节省的金额可能远高于实际账单降幅。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Rà soát giấy phép SaaS trước kỳ gia hạn để tránh trả thừa",
+      "en": "How to review unused SaaS licenses before renewal",
+      "zh": "续约前如何排查闲置的软件订阅席位？"
+    },
+    "description": {
+      "vi": "Từ báo cáo sử dụng đến hóa đơn gia hạn, phân biệt tài khoản ít hoạt động, giấy phép có thể thu hồi và số tiền thực sự tiết kiệm.",
+      "en": "Use activity reports and contract minimums to separate reclaimable software seats from savings that will appear on the next invoice.",
+      "zh": "结合应用使用记录和合同最低采购量，区分可回收的账号与下期账单真正能减少的费用。"
+    }
+  },
+  "featured_image": {
+    "file": "toi-uu-giay-phep-saas-cover.webp",
+    "alt": {
+      "vi": "Quản trị viên kiểm tra các vị trí còn trống trên bảng tài khoản",
+      "en": "Administrator checking empty seats on a user dashboard",
+      "zh": "管理员查看用户面板上的空余席位"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Số tiền giảm mỗi tháng sau gia hạn là bao nhiêu?",
+        "a": "Hợp đồng cho giảm từ 100 xuống 90 chỗ. Mười chỗ nhân 12 USD bằng 120 USD mỗi tháng."
+      }
+    ],
+    "en": [
+      {
+        "q": "How much does the monthly bill fall after renewal?",
+        "a": "The minimum allows a cut from 100 to 90 seats. Ten seats at USD 12 save USD 120 per month."
+      }
+    ],
+    "zh": [
+      {
+        "q": "续约后每月账单减少多少？",
+        "a": "最低采购量允许从100个减到90个，每个12美元，每月节省120美元。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Báo cáo sử dụng",
+        "publisher": "Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/activity-reports",
+        "accessed_at": "2026-12-30"
+      }
+    ],
+    "en": [
+      {
+        "title": "Microsoft 365 usage reports",
+        "publisher": "Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/activity-reports",
+        "accessed_at": "2026-12-30"
+      }
+    ],
+    "zh": [
+      {
+        "title": "使用情况报告",
+        "publisher": "Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/activity-reports",
+        "accessed_at": "2026-12-30"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Số tiền giảm mỗi tháng sau gia hạn là bao nhiêu?",
+      "options": [
+        "216 USD",
+        "360 USD",
+        "1.440 USD",
+        "120 USD"
+      ],
+      "correctIndex": 3,
+      "explanation": "Hợp đồng cho giảm từ 100 xuống 90 chỗ. Mười chỗ nhân 12 USD bằng 120 USD mỗi tháng.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "How much does the monthly bill fall after renewal?",
+      "options": [
+        "USD 216",
+        "USD 360",
+        "USD 1,440",
+        "USD 120"
+      ],
+      "correctIndex": 3,
+      "explanation": "The minimum allows a cut from 100 to 90 seats. Ten seats at USD 12 save USD 120 per month.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "续约后每月账单减少多少？",
+      "options": [
+        "216美元",
+        "360美元",
+        "1440美元",
+        "120美元"
+      ],
+      "correctIndex": 3,
+      "explanation": "最低采购量允许从100个减到90个，每个12美元，每月节省120美元。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

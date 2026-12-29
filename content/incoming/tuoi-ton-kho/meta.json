@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tuoi-ton-kho",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2026-12-30T04:54:47+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Tuổi tồn kho cho biết bao nhiêu vốn đang nằm trên kệ?",
+    "en": "Inventory aging and the capital tied up on the shelf",
+    "zh": "库存账龄能看出多少资金压在货架上？"
+  },
+  "excerpt": {
+    "vi": "Chia tồn kho theo tuổi từng lô nhập, tính giá trị hàng trên 90 ngày bằng FIFO và chọn cách xử lý trước lần đặt hàng tiếp theo.",
+    "en": "Reconstruct receipt layers using FIFO, value stock older than 90 days and decide whether to transfer goods or pause replenishment.",
+    "zh": "按先进先出法还原入库批次，计算超过九十天的库存成本，为调货、暂停补货或降价提供依据。"
+  },
+  "tldr": {
+    "vi": "Hai cửa hàng cùng còn 70 chiếc ba lô. Một bên vừa nhập hôm qua, bên kia có hàng nằm trên kệ hơn ba tháng. Báo cáo tuổi tồn kho giúp người mua hàng phân biệt hai tình huống trước khi ký đơn nhập tiếp.",
+    "en": "Two shops each have 70 backpacks left. One received them yesterday. The other still holds goods delivered more than three months ago. An inventory aging report helps a buyer distinguish the two situations before approving another order.",
+    "zh": "两家店各剩70个背包。一家昨天才到货，另一家还有三个多月前入库的商品。采购人员可以在批准下一张订单前，通过库存账龄报告区分这两种情况。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Tuổi tồn kho cho biết bao nhiêu vốn đang nằm trên kệ?",
+      "en": "Inventory aging and the capital tied up on the shelf",
+      "zh": "库存账龄能看出多少资金压在货架上？"
+    },
+    "description": {
+      "vi": "Chia tồn kho theo tuổi từng lô nhập, tính giá trị hàng trên 90 ngày bằng FIFO và chọn cách xử lý trước lần đặt hàng tiếp theo.",
+      "en": "Reconstruct receipt layers using FIFO, value stock older than 90 days and decide whether to transfer goods or pause replenishment.",
+      "zh": "按先进先出法还原入库批次，计算超过九十天的库存成本，为调货、暂停补货或降价提供依据。"
+    }
+  },
+  "featured_image": {
+    "file": "tuoi-ton-kho-cover.webp",
+    "alt": {
+      "vi": "Nhân viên kho kiểm tra kiện hàng có nhãn thời gian bên cạnh lịch",
+      "en": "Warehouse worker checking dated cartons beside a calendar",
+      "zh": "仓库员工在日历旁核对带有时间标签的纸箱"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Bao nhiêu chiếc thuộc nhóm trên 90 ngày theo FIFO?",
+        "a": "Lô cũ có 100 chiếc và được phân bổ toàn bộ 80 chiếc đã bán nên còn 20 chiếc."
+      }
+    ],
+    "en": [
+      {
+        "q": "How many units are over 90 days old under FIFO?",
+        "a": "The older receipt contained 100 units. Allocating all 80 sales to it leaves 20 units."
+      }
+    ],
+    "zh": [
+      {
+        "q": "按先进先出法，超过90天的背包有几个？",
+        "a": "第一批100个扣除售出的80个，还剩20个。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Tuổi hàng tồn",
+        "publisher": "Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/inventory-aging-report",
+        "accessed_at": "2026-12-30"
+      }
+    ],
+    "en": [
+      {
+        "title": "Inventory aging report",
+        "publisher": "Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/inventory-aging-report",
+        "accessed_at": "2026-12-30"
+      }
+    ],
+    "zh": [
+      {
+        "title": "库存账龄",
+        "publisher": "Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/dynamics365/supply-chain/cost-management/inventory-aging-report",
+        "accessed_at": "2026-12-30"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Bao nhiêu chiếc thuộc nhóm trên 90 ngày theo FIFO?",
+      "options": [
+        "50",
+        "70",
+        "20",
+        "100"
+      ],
+      "correctIndex": 2,
+      "explanation": "Lô cũ có 100 chiếc và được phân bổ toàn bộ 80 chiếc đã bán nên còn 20 chiếc.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "How many units are over 90 days old under FIFO?",
+      "options": [
+        "50",
+        "70",
+        "20",
+        "100"
+      ],
+      "correctIndex": 2,
+      "explanation": "The older receipt contained 100 units. Allocating all 80 sales to it leaves 20 units.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "按先进先出法，超过90天的背包有几个？",
+      "options": [
+        "50",
+        "70",
+        "20",
+        "100"
+      ],
+      "correctIndex": 2,
+      "explanation": "第一批100个扣除售出的80个，还剩20个。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "san-pham-google-shopping",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2026-12-30T04:54:47+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Vì sao sản phẩm không hiện trên Google Shopping?",
+    "en": "Why is my product missing from Google Shopping?",
+    "zh": "商品为什么没有出现在 Google 购物中？"
+  },
+  "excerpt": {
+    "vi": "Lần theo một mã hàng từ Merchant Center đến trang thanh toán để tìm lỗi giá, tồn kho, mã GTIN và đường dẫn biến thể.",
+    "en": "Trace one item from Merchant Center through checkout to uncover variant, price, availability and GTIN mismatches.",
+    "zh": "从商品中心追踪到结账页面，核对款式链接、售价、库存和商品条码，区分审核问题与曝光问题。"
+  },
+  "tldr": {
+    "vi": "Khi một đôi giày biến mất khỏi Google Shopping, hãy chọn đúng mã hàng, quốc gia và hình thức hiển thị trong Merchant Center. Sản phẩm bị từ chối và sản phẩm đủ điều kiện nhưng chưa có lượt hiển thị cần hai cách xử lý khác nhau.",
+    "en": "When a shoe disappears from Google Shopping, select its item ID, target country and listing method in Merchant Center. A disapproved item calls for a different investigation from an eligible item with zero impressions.",
+    "zh": "一款鞋在谷歌购物中消失时，先在商品中心选定商品编号、目标国家和展示方式。审核未通过与具备展示资格却没有曝光，需要分开排查。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Vì sao sản phẩm không hiện trên Google Shopping?",
+      "en": "Why is my product missing from Google Shopping?",
+      "zh": "商品为什么没有出现在 Google 购物中？"
+    },
+    "description": {
+      "vi": "Lần theo một mã hàng từ Merchant Center đến trang thanh toán để tìm lỗi giá, tồn kho, mã GTIN và đường dẫn biến thể.",
+      "en": "Trace one item from Merchant Center through checkout to uncover variant, price, availability and GTIN mismatches.",
+      "zh": "从商品中心追踪到结账页面，核对款式链接、售价、库存和商品条码，区分审核问题与曝光问题。"
+    }
+  },
+  "featured_image": {
+    "file": "san-pham-google-shopping-cover.webp",
+    "alt": {
+      "vi": "Người bán đối chiếu màu giày trên máy tính với danh mục hàng",
+      "en": "Seller comparing shoe colors on a laptop and in a catalog",
+      "zh": "商家核对电脑和目录里的鞋子颜色"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Liên kết của đôi xanh cỡ 40 nên mở gì?",
+        "a": "Trang đích cần chọn sẵn đúng biến thể để khách thấy giá và tình trạng hàng đã gửi."
+      }
+    ],
+    "en": [
+      {
+        "q": "What should the blue size 40 link open?",
+        "a": "Preselect the advertised variant so its price and availability match the submitted data."
+      }
+    ],
+    "zh": [
+      {
+        "q": "蓝色40码的链接应默认打开什么？",
+        "a": "页面预选的款式应与提交的商品一致，才能显示对应的价格和库存。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Dữ liệu sản phẩm",
+        "publisher": "Google Merchant Center",
+        "url": "https://support.google.com/merchants/answer/16488801",
+        "accessed_at": "2026-12-30"
+      },
+      {
+        "title": "Đặc tả dữ liệu sản phẩm",
+        "publisher": "Google Merchant Center",
+        "url": "https://support.google.com/merchants/answer/7052112?hl=en",
+        "accessed_at": "2026-12-30"
+      }
+    ],
+    "en": [
+      {
+        "title": "Product data",
+        "publisher": "Google Merchant Center",
+        "url": "https://support.google.com/merchants/answer/16488801",
+        "accessed_at": "2026-12-30"
+      },
+      {
+        "title": "Product data specification",
+        "publisher": "Google Merchant Center",
+        "url": "https://support.google.com/merchants/answer/7052112?hl=en",
+        "accessed_at": "2026-12-30"
+      }
+    ],
+    "zh": [
+      {
+        "title": "商品数据",
+        "publisher": "Google Merchant Center",
+        "url": "https://support.google.com/merchants/answer/16488801",
+        "accessed_at": "2026-12-30"
+      },
+      {
+        "title": "商品数据规范",
+        "publisher": "Google Merchant Center",
+        "url": "https://support.google.com/merchants/answer/7052112?hl=en",
+        "accessed_at": "2026-12-30"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Liên kết của đôi xanh cỡ 40 nên mở gì?",
+      "options": [
+        "Đôi xanh cỡ 40",
+        "Trang chủ",
+        "Đôi đen cỡ 39",
+        "Giỏ hàng trống"
+      ],
+      "correctIndex": 0,
+      "explanation": "Trang đích cần chọn sẵn đúng biến thể để khách thấy giá và tình trạng hàng đã gửi.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "What should the blue size 40 link open?",
+      "options": [
+        "Blue size 40",
+        "Home page",
+        "Black size 39",
+        "Empty cart"
+      ],
+      "correctIndex": 0,
+      "explanation": "Preselect the advertised variant so its price and availability match the submitted data.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "蓝色40码的链接应默认打开什么？",
+      "options": [
+        "蓝色40码",
+        "首页",
+        "黑色39码",
+        "空购物车"
+      ],
+      "correctIndex": 0,
+      "explanation": "页面预选的款式应与提交的商品一致，才能显示对应的价格和库存。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}
