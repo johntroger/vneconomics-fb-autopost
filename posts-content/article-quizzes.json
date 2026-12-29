@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T22:34:24.037Z",
+  "updatedAt": "2026-12-29T00:11:11.670Z",
   "items": [
     {
       "slug": "y-nghia-thong-ke-tac-dong-thuc-te",
@@ -2964,6 +2964,53 @@
       }
     },
     {
+      "slug": "sla-uptime-gian-doan",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "SLA 99,9% cho phép hệ thống gián đoạn bao lâu?",
+        "en": "How much downtime fits a 99.9% uptime SLA?",
+        "zh": "可用率99.9%的服务每月能中断多久？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Với giả định trên, mức 99,9% tương ứng bao nhiêu phút gián đoạn?",
+          "options": [
+            "4,32",
+            "20",
+            "43,2",
+            "432"
+          ],
+          "correctIndex": 2,
+          "explanation": "43.200 phút nhân 0,001 bằng 43,2 phút, tức 43 phút 12 giây.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "Under these assumptions, how many minutes correspond to 99.9% uptime?",
+          "options": [
+            "4.32",
+            "20",
+            "43.2",
+            "432"
+          ],
+          "correctIndex": 2,
+          "explanation": "43,200 times 0.001 equals 43.2 minutes, or 43 minutes and 12 seconds.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "按示例假设，99.9%对应多少分钟？",
+          "options": [
+            "4.32",
+            "20",
+            "43.2",
+            "432"
+          ],
+          "correctIndex": 2,
+          "explanation": "43200乘0.001等于43.2分钟，即43分12秒。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
       "slug": "seo-san-pham-het-hang",
       "pillar_slug": "digital-marketing",
       "title": {
@@ -3006,6 +3053,53 @@
           ],
           "correctIndex": 2,
           "explanation": "剩余三个仍可购买，应按具体规格标记库存。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
+      "slug": "seo-bo-loc-san-pham",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "Bộ lọc sản phẩm ảnh hưởng đến SEO website bán hàng ra sao?",
+        "en": "Faceted navigation: Which filter URLs deserve search traffic?",
+        "zh": "电商网站的商品筛选如何影响搜索优化？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Có bao nhiêu tổ hợp nếu mỗi bộ lọc phải chọn một giá trị?",
+          "options": [
+            "17",
+            "40",
+            "160",
+            "320"
+          ],
+          "correctIndex": 2,
+          "explanation": "Nhân 8 màu với 5 cỡ và 4 khoảng giá được 160 tổ hợp.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "How many combinations result from one choice in each filter?",
+          "options": [
+            "17",
+            "40",
+            "160",
+            "320"
+          ],
+          "correctIndex": 2,
+          "explanation": "Eight colors times five sizes times four price bands gives 160.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "每项各选一个值，共多少组合？",
+          "options": [
+            "17",
+            "40",
+            "160",
+            "320"
+          ],
+          "correctIndex": 2,
+          "explanation": "8乘5乘4等于160。",
           "diagnosticTag": "bay-ky-thuat"
         }
       }
@@ -3293,6 +3387,53 @@
       }
     },
     {
+      "slug": "phan-bo-chuyen-doi-quang-cao",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "Facebook và Google cùng ghi nhận một đơn, tính doanh thu cho ai?",
+        "en": "One order in Facebook and Google reports: Who gets credit?",
+        "zh": "同一订单被两个广告平台记录，收入归给谁？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Nếu chia đều một triệu cho hai lượt nhấp, mỗi kênh được phân bổ bao nhiêu nghìn đồng?",
+          "options": [
+            "500",
+            "250",
+            "1000",
+            "2000"
+          ],
+          "correctIndex": 0,
+          "explanation": "Mỗi kênh nhận 500 nghìn đồng trong bảng phân bổ. Cửa hàng chỉ bán một chiếc đèn.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "With equal allocation, how many thousand VND does each channel receive?",
+          "options": [
+            "500",
+            "250",
+            "1000",
+            "2000"
+          ],
+          "correctIndex": 0,
+          "explanation": "Each receives 500 thousand in the report. The shop sold one lamp.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "平均分配时每个渠道获得多少千越南盾？",
+          "options": [
+            "500",
+            "250",
+            "1000",
+            "2000"
+          ],
+          "correctIndex": 0,
+          "explanation": "每个渠道分到50万越南盾，店里只卖了一盏灯。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
       "slug": "nhieu-nhom-phan-tich-cung-du-lieu",
       "pillar_slug": "nghien-cuu-khoa-hoc",
       "title": {
@@ -3434,6 +3575,53 @@
       }
     },
     {
+      "slug": "mot-don-nhieu-kien",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "Một đơn giao nhiều kiện có đáng trả thêm phí vận chuyển?",
+        "en": "Split shipments: Is earlier delivery worth the extra cost?",
+        "zh": "一单多包裹值得多付运费吗？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Giao tách đắt hơn bao nhiêu nghìn đồng?",
+          "options": [
+            "6",
+            "12",
+            "10",
+            "20"
+          ],
+          "correctIndex": 1,
+          "explanation": "65 nghìn trừ 53 nghìn còn 12 nghìn đồng cho một ngày giao đủ sớm hơn.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "How many thousand VND extra does split delivery cost?",
+          "options": [
+            "6",
+            "12",
+            "10",
+            "20"
+          ],
+          "correctIndex": 1,
+          "explanation": "65 minus 53 gives 12 thousand for completion one day earlier.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "拆单多花多少千越南盾？",
+          "options": [
+            "6",
+            "12",
+            "10",
+            "20"
+          ],
+          "correctIndex": 1,
+          "explanation": "65减53等于12，提前一天收齐。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
       "slug": "model-drift-sau-trien-khai",
       "pillar_slug": "ai-cong-nghe",
       "title": {
@@ -3570,6 +3758,53 @@
           ],
           "correctIndex": 3,
           "explanation": "共享记录不能取代业务规则和争议处理。资格认定必须参考交易时有效的规则。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "local-seo-nhieu-chi-nhanh",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "Local SEO cho nhiều chi nhánh để khách tìm đúng cửa hàng",
+        "en": "Local SEO for multiple locations: Help customers reach the right shop",
+        "zh": "多门店本地搜索优化如何帮顾客找到正确门店？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Tỷ lệ gọi nhầm trong ví dụ là bao nhiêu?",
+          "options": [
+            "10%",
+            "18%",
+            "20%",
+            "15%"
+          ],
+          "correctIndex": 3,
+          "explanation": "18 cuộc gọi nhầm chia 120 cuộc bằng 15%.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "What percentage of calls reached the wrong cafe?",
+          "options": [
+            "10%",
+            "18%",
+            "20%",
+            "15%"
+          ],
+          "correctIndex": 3,
+          "explanation": "18 wrong calls divided by 120 gives 15%.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "打错门店的电话占多少？",
+          "options": [
+            "10%",
+            "18%",
+            "20%",
+            "15%"
+          ],
+          "correctIndex": 3,
+          "explanation": "18除以120等于15%。",
           "diagnosticTag": "nham-lan-khai-niem"
         }
       }
@@ -4891,6 +5126,53 @@
       }
     },
     {
+      "slug": "kiem-thu-hoi-quy-prompt",
+      "pillar_slug": "ai-cong-nghe",
+      "title": {
+        "vi": "Đổi một câu trong prompt, kiểm thử hồi quy AI thế nào?",
+        "en": "Prompt regression testing: What broke after one small edit?",
+        "zh": "提示词只改一句，如何做AI回归测试？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Bản mới làm hỏng bao nhiêu ca từng đạt yêu cầu?",
+          "options": [
+            "4",
+            "2",
+            "8",
+            "10"
+          ],
+          "correctIndex": 0,
+          "explanation": "Trong 90 ca từng đạt, bốn ca chuyển thành lỗi. Tám ca sửa được là một nhóm khác.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "How many previously passing cases did the revision break?",
+          "options": [
+            "4",
+            "2",
+            "8",
+            "10"
+          ],
+          "correctIndex": 0,
+          "explanation": "Four of the original 90 successes became failures. The eight fixes belong to another group.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "新版让几条原本正确的请求出错？",
+          "options": [
+            "4",
+            "2",
+            "8",
+            "10"
+          ],
+          "correctIndex": 0,
+          "explanation": "原来90条中有4条变成错误，修复的8条属于另一组。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
       "slug": "kiem-soat-thuat-ngu-dich-ai",
       "pillar_slug": "ai-cong-nghe",
       "title": {
@@ -5404,6 +5686,53 @@
           "correctIndex": 1,
           "explanation": "200次中有80次使用大写开头的标签。合并前须确认两者确属同一来源。",
           "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
+      "slug": "freemium-chuyen-doi-tra-phi",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "Freemium nên cho dùng miễn phí đến mức nào?",
+        "en": "Freemium: How much should users get for free?",
+        "zh": "免费增值模式应该开放多少免费功能？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Nhóm hai lượt xuất còn bao nhiêu triệu đồng sau chi phí miễn phí?",
+          "options": [
+            "1",
+            "2,5",
+            "5",
+            "4"
+          ],
+          "correctIndex": 3,
+          "explanation": "50 người nhân 100.000 đồng rồi trừ một triệu đồng còn bốn triệu trước chi phí cố định.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "How many million VND remain for the two-export group after free usage costs?",
+          "options": [
+            "1",
+            "2.5",
+            "5",
+            "4"
+          ],
+          "correctIndex": 3,
+          "explanation": "Fifty times 100,000 less one million leaves four million before fixed costs.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "两次组扣除免费使用成本后剩多少百万越南盾？",
+          "options": [
+            "1",
+            "2.5",
+            "5",
+            "4"
+          ],
+          "correctIndex": 3,
+          "explanation": "50乘10万再减100万，剩400万越南盾。",
+          "diagnosticTag": "nham-lan-khai-niem"
         }
       }
     },
@@ -6395,6 +6724,53 @@
       }
     },
     {
+      "slug": "ai-xay-dung-thang-do",
+      "pillar_slug": "nghien-cuu-khoa-hoc",
+      "title": {
+        "vi": "Dùng AI xây dựng thang đo và kiểm tra giá trị nội dung",
+        "en": "Using AI to draft scale items and assess content validity",
+        "zh": "用AI编制量表时如何检验内容效度？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Có 5 trong 6 chuyên gia đánh giá câu hỏi phù hợp. I-CVI gần bằng bao nhiêu?",
+          "options": [
+            "0,17",
+            "0,50",
+            "1,00",
+            "0,83"
+          ],
+          "correctIndex": 3,
+          "explanation": "I-CVI bằng 5 chia 6. Mức 0,83 phản ánh đánh giá về câu này, chưa xác lập giá trị của toàn thang đo.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "Five of six experts endorse an item. What is its approximate I-CVI?",
+          "options": [
+            "0.17",
+            "0.50",
+            "1.00",
+            "0.83"
+          ],
+          "correctIndex": 3,
+          "explanation": "Five divided by six gives 0.83. This reflects item relevance and cannot validate the whole scale.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "六名专家中五名认可，条目内容效度指数约为多少？",
+          "options": [
+            "0.17",
+            "0.50",
+            "1.00",
+            "0.83"
+          ],
+          "correctIndex": 3,
+          "explanation": "五除以六约为0.83，只反映该条目的相关性。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
       "slug": "ai-trich-xuat-hoa-don-kiem-tra",
       "pillar_slug": "ai-cong-nghe",
       "title": {
@@ -6583,6 +6959,53 @@
       }
     },
     {
+      "slug": "ai-phan-tich-phong-van-dinh-tinh",
+      "pillar_slug": "nghien-cuu-khoa-hoc",
+      "title": {
+        "vi": "Dùng AI phân tích phỏng vấn mà không áp đặt chủ đề",
+        "en": "AI in interview analysis: How to avoid imposing themes",
+        "zh": "用AI分析访谈时如何避免预设主题？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Chi tiết nào khiến mã “tiết kiệm thời gian” chưa đủ?",
+          "options": [
+            "Nộp sớm",
+            "Dùng máy tính",
+            "Đọc lại từ đầu",
+            "Điểm cao"
+          ],
+          "correctIndex": 2,
+          "explanation": "Người tham gia phải đọc lại để giải thích. Đoạn này chưa cho biết tổng thời gian hay điểm số.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "Which detail makes “time saved” incomplete?",
+          "options": [
+            "Early submission",
+            "Computer use",
+            "Rereading everything",
+            "Higher grades"
+          ],
+          "correctIndex": 2,
+          "explanation": "The participant rereads to explain a decision. Overall time and grades remain unknown.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "哪项细节说明只写“节省时间”不够？",
+          "options": [
+            "提前提交",
+            "使用电脑",
+            "从头重读",
+            "成绩提高"
+          ],
+          "correctIndex": 2,
+          "explanation": "参与者需要重读才能解释选择，总时间和成绩仍不清楚。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
       "slug": "ai-phan-loai-phan-hoi-khach-hang",
       "pillar_slug": "ai-cong-nghe",
       "title": {
@@ -6673,6 +7096,53 @@
           "correctIndex": 1,
           "explanation": "负载和天气可能是能耗变化的原因。应在保持运行约束的同时，对比相似条件下的数据。",
           "diagnosticTag": "ao-giac-ai"
+        }
+      }
+    },
+    {
+      "slug": "ai-agent-quyen-phe-duyet",
+      "pillar_slug": "ai-cong-nghe",
+      "title": {
+        "vi": "AI Agent được tự làm gì và khi nào cần người phê duyệt?",
+        "en": "AI agents: Which actions need human approval?",
+        "zh": "AI智能体执行哪些操作前需要人工审批？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Sau vòng xét đầu tiên có bao nhiêu đề xuất được duyệt nguyên trạng?",
+          "options": [
+            "3",
+            "8",
+            "11",
+            "12"
+          ],
+          "correctIndex": 1,
+          "explanation": "Tám bản được duyệt, ba bản phải sửa và một bản bị từ chối. Duyệt xong chưa có nghĩa là đã gửi.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "How many proposals passed unchanged in the first round?",
+          "options": [
+            "3",
+            "8",
+            "11",
+            "12"
+          ],
+          "correctIndex": 1,
+          "explanation": "Eight passed, three needed revision and one was rejected. Approval alone does not confirm dispatch.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "首轮有几份提案无需修改便获批？",
+          "options": [
+            "3",
+            "8",
+            "11",
+            "12"
+          ],
+          "correctIndex": 1,
+          "explanation": "8份获批，3份待改，1份被拒。批准不等于已发送。",
+          "diagnosticTag": "bay-ky-thuat"
         }
       }
     },
