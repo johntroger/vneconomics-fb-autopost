@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T14:16:17.761Z",
+  "updatedAt": "2026-12-29T21:56:31.695Z",
   "items": [
     {
       "slug": "y-nghia-thong-ke-tac-dong-thuc-te",
@@ -426,6 +426,100 @@
       }
     },
     {
+      "slug": "ty-le-giu-chan-video",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "Video nhiều lượt xem nhưng vì sao khán giả rời đi sớm?",
+        "en": "Why viewers leave a video in the first few seconds",
+        "zh": "视频播放量很高，观众为什么在开头就离开？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Từ 82% xuống 54% giảm bao nhiêu điểm phần trăm?",
+          "options": [
+            "34",
+            "54",
+            "82",
+            "28"
+          ],
+          "correctIndex": 3,
+          "explanation": "Lấy 82 trừ 54 được 28 điểm phần trăm. Mức giảm tương đối mới xấp xỉ 34%.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "How many percentage points separate 82% and 54%?",
+          "options": [
+            "34",
+            "54",
+            "82",
+            "28"
+          ],
+          "correctIndex": 3,
+          "explanation": "Subtracting 54 from 82 gives 28 percentage points. The relative decline is about 34%.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "从82%降至54%相差多少个百分点？",
+          "options": [
+            "34",
+            "54",
+            "82",
+            "28"
+          ],
+          "correctIndex": 3,
+          "explanation": "两者相减得到28个百分点，相对降幅则约为34%。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "tuoi-ton-kho",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "Tuổi tồn kho cho biết bao nhiêu vốn đang nằm trên kệ?",
+        "en": "Inventory aging and the capital tied up on the shelf",
+        "zh": "库存账龄能看出多少资金压在货架上？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Bao nhiêu chiếc thuộc nhóm trên 90 ngày theo FIFO?",
+          "options": [
+            "50",
+            "70",
+            "20",
+            "100"
+          ],
+          "correctIndex": 2,
+          "explanation": "Lô cũ có 100 chiếc và được phân bổ toàn bộ 80 chiếc đã bán nên còn 20 chiếc.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "How many units are over 90 days old under FIFO?",
+          "options": [
+            "50",
+            "70",
+            "20",
+            "100"
+          ],
+          "correctIndex": 2,
+          "explanation": "The older receipt contained 100 units. Allocating all 80 sales to it leaves 20 units.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "按先进先出法，超过90天的背包有几个？",
+          "options": [
+            "50",
+            "70",
+            "20",
+            "100"
+          ],
+          "correctIndex": 2,
+          "explanation": "第一批100个扣除售出的80个，还剩20个。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
       "slug": "tronderenergi-nang-luc-chuyen-doi-so",
       "pillar_slug": "kinh-te-so",
       "title": {
@@ -609,6 +703,53 @@
           ],
           "correctIndex": 1,
           "explanation": "1.645乘40为65.8，向上取整为66，466是再订货点。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "toi-uu-giay-phep-saas",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "Rà soát giấy phép SaaS trước kỳ gia hạn để tránh trả thừa",
+        "en": "How to review unused SaaS licenses before renewal",
+        "zh": "续约前如何排查闲置的软件订阅席位？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Số tiền giảm mỗi tháng sau gia hạn là bao nhiêu?",
+          "options": [
+            "216 USD",
+            "360 USD",
+            "1.440 USD",
+            "120 USD"
+          ],
+          "correctIndex": 3,
+          "explanation": "Hợp đồng cho giảm từ 100 xuống 90 chỗ. Mười chỗ nhân 12 USD bằng 120 USD mỗi tháng.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "How much does the monthly bill fall after renewal?",
+          "options": [
+            "USD 216",
+            "USD 360",
+            "USD 1,440",
+            "USD 120"
+          ],
+          "correctIndex": 3,
+          "explanation": "The minimum allows a cut from 100 to 90 seats. Ten seats at USD 12 save USD 120 per month.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "续约后每月账单减少多少？",
+          "options": [
+            "216美元",
+            "360美元",
+            "1440美元",
+            "120美元"
+          ],
+          "correctIndex": 3,
+          "explanation": "最低采购量允许从100个减到90个，每个12美元，每月节省120美元。",
           "diagnosticTag": "nham-lan-khai-niem"
         }
       }
@@ -2917,6 +3058,53 @@
       }
     },
     {
+      "slug": "tim-kiem-ngu-nghia",
+      "pillar_slug": "ai-cong-nghe",
+      "title": {
+        "vi": "Tìm kiếm ngữ nghĩa có tìm đúng sản phẩm hơn từ khóa?",
+        "en": "Does semantic search beat keywords for product discovery?",
+        "zh": "语义搜索比关键词更容易找到合适的商品吗？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Với truy vấn RUN-204 nên ưu tiên tín hiệu nào?",
+          "options": [
+            "Mã khớp chính xác",
+            "Màu phổ biến",
+            "Lượt xem",
+            "Giá cao"
+          ],
+          "correctIndex": 0,
+          "explanation": "Khách đã chỉ rõ mã hàng nên cần kiểm tra khớp mã trước khi xếp các sản phẩm tương tự.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "Which signal should take priority for RUN-204?",
+          "options": [
+            "Exact code match",
+            "Popular color",
+            "Page views",
+            "High price"
+          ],
+          "correctIndex": 0,
+          "explanation": "The shopper supplied a specific identifier, so check that identifier before ranking similar alternatives.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "输入RUN-204时应优先考虑什么？",
+          "options": [
+            "货号完全匹配",
+            "热门颜色",
+            "浏览次数",
+            "高价"
+          ],
+          "correctIndex": 0,
+          "explanation": "顾客已经提供明确编号，应先核对该编号，再排列类似商品。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
       "slug": "thue-bao-hay-tra-theo-su-dung",
       "pillar_slug": "kinh-te-so",
       "title": {
@@ -3524,6 +3712,53 @@
           "correctIndex": 1,
           "explanation": "100次中60次收到报价，剩余40次。",
           "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "san-pham-google-shopping",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "Vì sao sản phẩm không hiện trên Google Shopping?",
+        "en": "Why is my product missing from Google Shopping?",
+        "zh": "商品为什么没有出现在 Google 购物中？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Liên kết của đôi xanh cỡ 40 nên mở gì?",
+          "options": [
+            "Đôi xanh cỡ 40",
+            "Trang chủ",
+            "Đôi đen cỡ 39",
+            "Giỏ hàng trống"
+          ],
+          "correctIndex": 0,
+          "explanation": "Trang đích cần chọn sẵn đúng biến thể để khách thấy giá và tình trạng hàng đã gửi.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "What should the blue size 40 link open?",
+          "options": [
+            "Blue size 40",
+            "Home page",
+            "Black size 39",
+            "Empty cart"
+          ],
+          "correctIndex": 0,
+          "explanation": "Preselect the advertised variant so its price and availability match the submitted data.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "蓝色40码的链接应默认打开什么？",
+          "options": [
+            "蓝色40码",
+            "首页",
+            "黑色39码",
+            "空购物车"
+          ],
+          "correctIndex": 0,
+          "explanation": "页面预选的款式应与提交的商品一致，才能显示对应的价格和库存。",
+          "diagnosticTag": "bay-ky-thuat"
         }
       }
     },
@@ -6113,6 +6348,53 @@
       }
     },
     {
+      "slug": "gmv-va-take-rate",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "GMV tăng nhưng doanh thu sàn giảm, đọc take rate thế nào?",
+        "en": "Why GMV can rise while marketplace revenue falls",
+        "zh": "成交额增长，平台收入为何反而下降？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Tỷ lệ riêng của hoa hồng tháng sau là bao nhiêu?",
+          "options": [
+            "8%",
+            "6%",
+            "10%",
+            "12%"
+          ],
+          "correctIndex": 1,
+          "explanation": "Lấy 720 triệu chia cho 12 tỷ được 6%. Tiền quảng cáo nằm ngoài tử số của phép tính này.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "What is the second month's commission rate alone?",
+          "options": [
+            "8%",
+            "6%",
+            "10%",
+            "12%"
+          ],
+          "correctIndex": 1,
+          "explanation": "Dividing 720 million by 12 billion gives 6%. Advertising is excluded from this numerator.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "次月单算佣金的费率是多少？",
+          "options": [
+            "8%",
+            "6%",
+            "10%",
+            "12%"
+          ],
+          "correctIndex": 1,
+          "explanation": "用7.2亿除以120亿得到6%，广告收入不计入本次计算的分子。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
       "slug": "gia-han-thanh-toan-that-bai",
       "pillar_slug": "kinh-te-so",
       "title": {
@@ -6442,6 +6724,53 @@
       }
     },
     {
+      "slug": "du-lieu-tong-hop-ai",
+      "pillar_slug": "ai-cong-nghe",
+      "title": {
+        "vi": "Dữ liệu tổng hợp có thể thay dữ liệu thật để huấn luyện AI?",
+        "en": "Can synthetic data replace real records for AI training?",
+        "zh": "合成数据可以替代真实数据训练人工智能吗？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Phát hiện 18 trong 40 ca thật cho recall bao nhiêu?",
+          "options": [
+            "18%",
+            "45%",
+            "75%",
+            "92%"
+          ],
+          "correctIndex": 1,
+          "explanation": "Recall lấy số ca phát hiện đúng chia cho tổng số ca thực sự thuộc nhóm, tức 18 chia 40 bằng 45%.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "What is recall when 18 of 40 real cases are detected?",
+          "options": [
+            "18%",
+            "45%",
+            "75%",
+            "92%"
+          ],
+          "correctIndex": 1,
+          "explanation": "Recall divides correctly detected cases by all actual cases in the group. Here 18 divided by 40 gives 45%.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "40个真实案例中识别出18个，召回率是多少？",
+          "options": [
+            "18%",
+            "45%",
+            "75%",
+            "92%"
+          ],
+          "correctIndex": 1,
+          "explanation": "召回率等于正确识别数除以实际案例总数，18除以40得到45%。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
       "slug": "don-hang-xu-ly-trung-tich-hop",
       "pillar_slug": "kinh-te-so",
       "title": {
@@ -6484,6 +6813,53 @@
           ],
           "correctIndex": 1,
           "explanation": "真实订单也可能金额相同；需要标识和语境，避免丢失合法订单。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
+      "slug": "doi-ten-mien-giu-seo",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "Đổi tên miền thế nào để hạn chế mất lưu lượng SEO?",
+        "en": "How to move domains and limit SEO traffic loss",
+        "zh": "更换域名时如何减少自然搜索流量损失"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Lượt nhấp gộp giảm bao nhiêu?",
+          "options": [
+            "20%",
+            "74%",
+            "6%",
+            "80%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Hai địa chỉ nhận tổng cộng 470 lượt nhấp, giảm 30 trên 500 lượt, tương đương 6%.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "How far did combined clicks fall?",
+          "options": [
+            "20%",
+            "74%",
+            "6%",
+            "80%"
+          ],
+          "correctIndex": 2,
+          "explanation": "The two addresses received 470 clicks in total. Losing 30 out of 500 is a 6% decline.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "合并后的点击量下降了多少？",
+          "options": [
+            "20%",
+            "74%",
+            "6%",
+            "80%"
+          ],
+          "correctIndex": 2,
+          "explanation": "两个网址共有470次点击，比原来的500次少30次，降幅为6%。",
           "diagnosticTag": "bay-ky-thuat"
         }
       }
@@ -7570,6 +7946,53 @@
       }
     },
     {
+      "slug": "ai-tuong-quan-pearson-spearman",
+      "pillar_slug": "nghien-cuu-khoa-hoc",
+      "title": {
+        "vi": "Dùng AI đọc tương quan Pearson và Spearman cho đúng",
+        "en": "Using AI to interpret Pearson and Spearman correlations",
+        "zh": "如何用AI解读皮尔逊和斯皮尔曼相关？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Trong hai ma trận, tương quan Spearman giữa C và Y xấp xỉ bao nhiêu?",
+          "options": [
+            "0,318",
+            "0,464",
+            "0,557",
+            "0,447"
+          ],
+          "correctIndex": 3,
+          "explanation": "Ô C và Y trong bảng Spearman là 0,447. Giá trị 0,464 thuộc bảng Pearson.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "What is the approximate Spearman correlation between C and Y?",
+          "options": [
+            "0.318",
+            "0.464",
+            "0.557",
+            "0.447"
+          ],
+          "correctIndex": 3,
+          "explanation": "The Spearman cell reads 0.447. The Pearson matrix gives 0.464.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "C与Y的斯皮尔曼相关约为多少？",
+          "options": [
+            "0.318",
+            "0.464",
+            "0.557",
+            "0.447"
+          ],
+          "correctIndex": 3,
+          "explanation": "斯皮尔曼矩阵为0.447，皮尔逊矩阵为0.464。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
       "slug": "ai-trich-xuat-hoa-don-kiem-tra",
       "pillar_slug": "ai-cong-nghe",
       "title": {
@@ -7941,6 +8364,53 @@
           ],
           "correctIndex": 2,
           "explanation": "两端之和为6，减去2得到4。缺失代码不参与运算。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
+      "slug": "ai-hoi-quy-tuyen-tinh",
+      "pillar_slug": "nghien-cuu-khoa-hoc",
+      "title": {
+        "vi": "AI đọc hồi quy tuyến tính bội, biến nào thực sự nổi bật?",
+        "en": "AI and multiple linear regression: Which predictor stands out?",
+        "zh": "用AI解读多元线性回归时哪个变量最突出？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Biến nào có Beta chuẩn hóa lớn nhất trong mô hình?",
+          "options": [
+            "A",
+            "C",
+            "B",
+            "Y"
+          ],
+          "correctIndex": 2,
+          "explanation": "B đạt 0,346, cao hơn C và A. Y là biến phụ thuộc.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "Which predictor has the largest standardized beta?",
+          "options": [
+            "A",
+            "C",
+            "B",
+            "Y"
+          ],
+          "correctIndex": 2,
+          "explanation": "B reaches 0.346, above C and A. Y is the outcome.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "哪个预测变量的标准化系数最大？",
+          "options": [
+            "A",
+            "C",
+            "B",
+            "Y"
+          ],
+          "correctIndex": 2,
+          "explanation": "B为0.346，高于C和A，Y是因变量。",
           "diagnosticTag": "bay-ky-thuat"
         }
       }
