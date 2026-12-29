@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "chi-phi-giao-hang-cod-that-bai",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2026-12-29T12:42:00+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Khách không nhận hàng COD, cửa hàng mất bao nhiêu tiền?",
+    "en": "What does a failed cash-on-delivery order cost?",
+    "zh": "货到付款被拒收，商家实际损失多少？"
+  },
+  "excerpt": {
+    "vi": "Tách cước đi, cước hoàn, đóng gói và kiểm hàng để tính chi phí đơn COD thất bại mà không tính trùng giá trị hàng còn bán được.",
+    "en": "Separate outbound freight, return fees, packing and inspection without counting the selling price of recoverable inventory as a loss.",
+    "zh": "分开计算发货、退运、包装和验货成本，避免把仍可销售商品的零售价重复算成货到付款失败的损失。"
+  },
+  "tldr": {
+    "vi": "Một đơn thu tiền khi giao có giá bán 500.000 đồng quay về kho nguyên vẹn. Cửa hàng chưa thu được tiền, nhưng chiếc áo vẫn có thể bán cho người khác. Nếu đưa cả giá bán vào chi phí thất bại, người quản lý sẽ đánh giá sai số tiền đã chi.",
+    "en": "A cash-on-delivery order priced at VND 500,000 comes back intact. The shop collected nothing, but the jacket can still sell to another customer. Treating its retail price as an expense would distort the cost of failure.",
+    "zh": "售价50万越南盾的货到付款订单完好退回。店铺没有收款，但外套还能再卖。把零售价全部当作费用会高估实际支出。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Khách không nhận hàng COD, cửa hàng mất bao nhiêu tiền?",
+      "en": "What does a failed cash-on-delivery order cost?",
+      "zh": "货到付款被拒收，商家实际损失多少？"
+    },
+    "description": {
+      "vi": "Tách cước đi, cước hoàn, đóng gói và kiểm hàng để tính chi phí đơn COD thất bại mà không tính trùng giá trị hàng còn bán được.",
+      "en": "Separate outbound freight, return fees, packing and inspection without counting the selling price of recoverable inventory as a loss.",
+      "zh": "分开计算发货、退运、包装和验货成本，避免把仍可销售商品的零售价重复算成货到付款失败的损失。"
+    }
+  },
+  "featured_image": {
+    "file": "chi-phi-giao-hang-cod-that-bai-cover.webp",
+    "alt": {
+      "vi": "Nhân viên giao hàng mang kiện chưa giao được về kho.",
+      "en": "A courier returns an undelivered parcel to the warehouse.",
+      "zh": "配送员把未送达的包裹带回仓库。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Tám đơn thất bại tốn bao nhiêu nghìn đồng chi phí trực tiếp?",
+        "a": "Tám nhân 65 nghìn bằng 520 nghìn đồng. Hàng còn nguyên được nhập lại kho."
+      }
+    ],
+    "en": [
+      {
+        "q": "How many thousand VND do eight failures cost directly?",
+        "a": "Eight times 65 thousand equals 520 thousand. Intact goods return to stock."
+      }
+    ],
+    "zh": [
+      {
+        "q": "八笔失败订单的直接成本是多少千越南盾？",
+        "a": "8乘65000等于52万越南盾，完好商品重新入库。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Xác nhận địa chỉ giao hàng",
+        "publisher": "DHL Express",
+        "url": "https://www.shopify.com/by/international/managed/resources/dhl-express-report/download#page=13",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "en": [
+      {
+        "title": "Address validation",
+        "publisher": "DHL Express",
+        "url": "https://www.shopify.com/by/international/managed/resources/dhl-express-report/download#page=13",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "zh": [
+      {
+        "title": "配送地址核实",
+        "publisher": "DHL Express",
+        "url": "https://www.shopify.com/by/international/managed/resources/dhl-express-report/download#page=13",
+        "accessed_at": "2026-12-29"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Tám đơn thất bại tốn bao nhiêu nghìn đồng chi phí trực tiếp?",
+      "options": [
+        "65",
+        "520",
+        "400",
+        "500"
+      ],
+      "correctIndex": 1,
+      "explanation": "Tám nhân 65 nghìn bằng 520 nghìn đồng. Hàng còn nguyên được nhập lại kho.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "How many thousand VND do eight failures cost directly?",
+      "options": [
+        "65",
+        "520",
+        "400",
+        "500"
+      ],
+      "correctIndex": 1,
+      "explanation": "Eight times 65 thousand equals 520 thousand. Intact goods return to stock.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "八笔失败订单的直接成本是多少千越南盾？",
+      "options": [
+        "65",
+        "520",
+        "400",
+        "500"
+      ],
+      "correctIndex": 1,
+      "explanation": "8乘65000等于52万越南盾，完好商品重新入库。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "do-moi-du-lieu-dashboard",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2026-12-29T12:42:00+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Dashboard vừa cập nhật nhưng dữ liệu đã cũ bao lâu?",
+    "en": "How fresh is the data behind a refreshed dashboard?",
+    "zh": "仪表盘刚刷新，背后的数据有多旧？"
+  },
+  "excerpt": {
+    "vi": "Phân biệt thời điểm phát sinh, nạp dữ liệu và làm mới báo cáo để đặt cảnh báo phù hợp với quyết định tồn kho của từng cửa hàng.",
+    "en": "Separate event, ingestion and refresh times to set useful alerts before promising inventory availability across multiple stores.",
+    "zh": "区分交易发生、数据入库和报表刷新的时间，为各门店设置时效提醒，避免依据过期库存作出配送承诺。"
+  },
+  "tldr": {
+    "vi": "Lúc 10 giờ, quản lý mở bảng tồn kho thấy dòng “vừa cập nhật” và quyết định nhận thêm đơn. Màn hình đã tải lại, nhưng tệp từ chi nhánh có thể vẫn là tệp đầu ca. Muốn biết có thể hứa giao hàng hay không, cần lần theo ba mốc thời gian.",
+    "en": "At ten a manager opens an inventory dashboard marked “just refreshed” and accepts another order. The screen has reloaded, but the branch file might still be from the opening shift. Trace three timestamps before promising delivery.",
+    "zh": "十点，经理打开标有刚刷新的库存报表并接单。屏幕重新加载了，分店文件却可能仍是早班那份。承诺交付前应核对三个时间。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Dashboard vừa cập nhật nhưng dữ liệu đã cũ bao lâu?",
+      "en": "How fresh is the data behind a refreshed dashboard?",
+      "zh": "仪表盘刚刷新，背后的数据有多旧？"
+    },
+    "description": {
+      "vi": "Phân biệt thời điểm phát sinh, nạp dữ liệu và làm mới báo cáo để đặt cảnh báo phù hợp với quyết định tồn kho của từng cửa hàng.",
+      "en": "Separate event, ingestion and refresh times to set useful alerts before promising inventory availability across multiple stores.",
+      "zh": "区分交易发生、数据入库和报表刷新的时间，为各门店设置时效提醒，避免依据过期库存作出配送承诺。"
+    }
+  },
+  "featured_image": {
+    "file": "do-moi-du-lieu-dashboard-cover.webp",
+    "alt": {
+      "vi": "Nhân viên đối chiếu đồng hồ với bảng báo cáo có cảnh báo dữ liệu cũ.",
+      "en": "An analyst compares a clock with a stale dashboard warning.",
+      "zh": "分析人员对照时钟和报表上的过期警告。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Từ lần nạp lúc 8 giờ 20 đến 10 giờ là bao nhiêu phút?",
+        "a": "Một giờ bốn mươi phút bằng 100 phút. Thời điểm tải lại báo cáo không làm thay đổi mốc nạp."
+      }
+    ],
+    "en": [
+      {
+        "q": "How many minutes elapsed between the 8:20 load and ten?",
+        "a": "One hour and forty minutes equals 100 minutes. Reloading the dashboard does not advance the ingestion timestamp."
+      }
+    ],
+    "zh": [
+      {
+        "q": "八点二十入库到十点相隔几分钟？",
+        "a": "一小时四十分钟等于100分钟，刷新报表不会改变入库时间。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Độ mới của dữ liệu",
+        "publisher": "dbt",
+        "url": "https://docs.getdbt.com/reference/resource-configs/freshness",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "en": [
+      {
+        "title": "Freshness configuration",
+        "publisher": "dbt",
+        "url": "https://docs.getdbt.com/reference/resource-configs/freshness",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "zh": [
+      {
+        "title": "数据时效配置",
+        "publisher": "dbt",
+        "url": "https://docs.getdbt.com/reference/resource-configs/freshness",
+        "accessed_at": "2026-12-29"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Từ lần nạp lúc 8 giờ 20 đến 10 giờ là bao nhiêu phút?",
+      "options": [
+        "5",
+        "60",
+        "105",
+        "100"
+      ],
+      "correctIndex": 3,
+      "explanation": "Một giờ bốn mươi phút bằng 100 phút. Thời điểm tải lại báo cáo không làm thay đổi mốc nạp.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "How many minutes elapsed between the 8:20 load and ten?",
+      "options": [
+        "5",
+        "60",
+        "105",
+        "100"
+      ],
+      "correctIndex": 3,
+      "explanation": "One hour and forty minutes equals 100 minutes. Reloading the dashboard does not advance the ingestion timestamp.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "八点二十入库到十点相隔几分钟？",
+      "options": [
+        "5",
+        "60",
+        "105",
+        "100"
+      ],
+      "correctIndex": 3,
+      "explanation": "一小时四十分钟等于100分钟，刷新报表不会改变入库时间。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

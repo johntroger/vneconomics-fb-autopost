@@ -1,0 +1,17 @@
+<p>只允许1到5分的一列出现99。若让AI直接对整列做减法，99会变成−93。未核对编码表就计算均值，会把错误带入分析。</p>
+<h2>新建变量并记录处理原因</h2>
+<p>假设Q3为“我常常难以找到信息”。1代表非常不同意，5代表非常同意，99代表未回答。总量表衡量易用性，按评分方案反向处理Q3。合法分数采用Q3R = 6 − Q3。下表为模拟数据，99记为缺失，7需核实原始问卷，不能擅自改成5。</p>
+<h2>核查方法</h2>
+<p>提示词示例：“仅根据编码表和模拟数据，给出Q3R与原因列的生成规则。保留Q3，不猜测修正值，列出边界和缺失测试。”可用SPSS重新编码为不同变量或下方R代码。核对行数、频数及有效配对的两列之和。自称未使用服务却评价体验的记录应先标记复查。保存代码版本、决定与审核人。本练习只向AI提供模拟数据。</p>
+<table><thead><tr><th>原始Q3</th><th>Q3R</th><th>处理</th></tr></thead><tbody><tr><td>1</td><td>5</td><td>反向</td></tr><tr><td>2</td><td>4</td><td>反向</td></tr><tr><td>5</td><td>1</td><td>反向</td></tr><tr><td>99</td><td>NA</td><td>缺失</td></tr><tr><td>7</td><td>NA</td><td>复核</td></tr></tbody></table>
+<h3>用R复核</h3>
+<pre><code>Q3 = c(1, 2, 5, 99, 7)
+ok = Q3 %in% 1:5
+Q3R = rep(NA_real_, length(Q3))
+Q3R[ok] = 6 - Q3[ok]
+reason = ifelse(ok, "reverse",
+  ifelse(is.na(Q3) | Q3 == 99, "missing", "review"))
+stopifnot(all(Q3[ok] + Q3R[ok] == 6))
+data.frame(Q3, Q3R, reason)</code></pre>
+<h2>相关阅读</h2>
+<ul><li><a href="https://vneconomics.com/zh/ai-xac-dinh-co-mau/">用AI估算样本量后如何用R复核？</a></li><li><a href="https://vneconomics.com/zh/ai-xay-dung-thang-do/">用AI编制量表时如何检验内容效度？</a></li></ul>

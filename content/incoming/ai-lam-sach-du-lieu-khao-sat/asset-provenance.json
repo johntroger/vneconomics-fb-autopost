@@ -1,0 +1,10 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "VNEconomics editorial illustration wide landscape 1.91:1. researcher auditing a spreadsheet grid with two highlighted erroneous cells, clipboard and small AI chip. Premium tactile layered paper diorama, warm ivory backdrop, navy teal coral, natural soft shadows, strong composition readable as thumbnail. Keep key objects central crop safe. No text letters numbers logos or watermark.",
+  "output": "images/ai-lam-sach-du-lieu-khao-sat-cover.webp",
+  "width": 1200,
+  "height": 630,
+  "quality": 86,
+  "bytes": 138954,
+  "format": "WebP"
+}

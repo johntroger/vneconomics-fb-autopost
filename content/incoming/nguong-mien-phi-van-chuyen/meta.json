@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "nguong-mien-phi-van-chuyen",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2026-12-29T12:42:00+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Miễn phí vận chuyển từ bao nhiêu để giữ lãi mỗi đơn?",
+    "en": "How high should a free shipping threshold be?",
+    "zh": "包邮门槛设多高才能保住每单利润？"
+  },
+  "excerpt": {
+    "vi": "Tính giá trị hàng khách cần mua thêm để bù cước giao và thử ngưỡng miễn phí theo lãi đóng góp trên mỗi lượt ghé cửa hàng.",
+    "en": "Calculate how much extra merchandise covers delivery and test thresholds using contribution per visitor, including abandoned baskets.",
+    "zh": "从加购商品的贡献率计算抵消运费所需金额，再把放弃购物的顾客也纳入每位访客的贡献利润比较。"
+  },
+  "tldr": {
+    "vi": "Một cửa hàng muốn tặng phí giao cho khách mua từ 300.000 đồng. Khách đang có giỏ 260.000 đồng chỉ cần thêm 40.000 đồng là đủ. Liệu phần hàng mua thêm có bù được số tiền cửa hàng phải trả thay khách?",
+    "en": "A store offers free delivery from VND 300,000. Someone with a basket worth 260,000 needs just 40,000 more to qualify. Will those extra items cover the shipping charge the store absorbs?",
+    "zh": "商家准备满30万越南盾包邮。购物篮已有26万，再买4万就够了。这些商品的贡献能抵消商家承担的运费吗？"
+  },
+  "seo": {
+    "title": {
+      "vi": "Miễn phí vận chuyển từ bao nhiêu để giữ lãi mỗi đơn?",
+      "en": "How high should a free shipping threshold be?",
+      "zh": "包邮门槛设多高才能保住每单利润？"
+    },
+    "description": {
+      "vi": "Tính giá trị hàng khách cần mua thêm để bù cước giao và thử ngưỡng miễn phí theo lãi đóng góp trên mỗi lượt ghé cửa hàng.",
+      "en": "Calculate how much extra merchandise covers delivery and test thresholds using contribution per visitor, including abandoned baskets.",
+      "zh": "从加购商品的贡献率计算抵消运费所需金额，再把放弃购物的顾客也纳入每位访客的贡献利润比较。"
+    }
+  },
+  "featured_image": {
+    "file": "nguong-mien-phi-van-chuyen-cover.webp",
+    "alt": {
+      "vi": "Cân thăng bằng giữa giỏ hàng và xe giao hàng.",
+      "en": "A basket balances against a delivery truck.",
+      "zh": "购物篮和送货车放在天平两侧。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Cần mua thêm bao nhiêu nghìn đồng để bù đủ cước?",
+        "a": "80 nghìn đồng nhân 30% tạo ra 24 nghìn đồng, bằng phần cước tăng thêm."
+      }
+    ],
+    "en": [
+      {
+        "q": "How many thousand VND in extra purchases cover freight?",
+        "a": "Thirty percent of 80 thousand covers the additional 24 thousand."
+      }
+    ],
+    "zh": [
+      {
+        "q": "需要加购多少千越南盾才能抵消运费？",
+        "a": "8万的30%为24000，正好抵消新增运费。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Chiến lược vận chuyển",
+        "publisher": "Shopify",
+        "url": "https://www.shopify.com/blog/shipping-strategy",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "en": [
+      {
+        "title": "Shipping strategies for online stores",
+        "publisher": "Shopify",
+        "url": "https://www.shopify.com/blog/shipping-strategy",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "zh": [
+      {
+        "title": "网店配送策略",
+        "publisher": "Shopify",
+        "url": "https://www.shopify.com/blog/shipping-strategy",
+        "accessed_at": "2026-12-29"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Cần mua thêm bao nhiêu nghìn đồng để bù đủ cước?",
+      "options": [
+        "40",
+        "60",
+        "100",
+        "80"
+      ],
+      "correctIndex": 3,
+      "explanation": "80 nghìn đồng nhân 30% tạo ra 24 nghìn đồng, bằng phần cước tăng thêm.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "How many thousand VND in extra purchases cover freight?",
+      "options": [
+        "40",
+        "60",
+        "100",
+        "80"
+      ],
+      "correctIndex": 3,
+      "explanation": "Thirty percent of 80 thousand covers the additional 24 thousand.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "需要加购多少千越南盾才能抵消运费？",
+      "options": [
+        "40",
+        "60",
+        "100",
+        "80"
+      ],
+      "correctIndex": 3,
+      "explanation": "8万的30%为24000，正好抵消新增运费。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

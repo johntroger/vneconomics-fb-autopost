@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "affiliate-khach-hang-moi",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2026-12-29T12:42:00+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Affiliate mang về khách mới hay nhận công ở bước cuối?",
+    "en": "Do affiliates bring new buyers or collect the last click?",
+    "zh": "联盟营销带来新客还是获得最后一次点击？"
+  },
+  "excerpt": {
+    "vi": "Đối chiếu khách mua lần đầu, thời điểm nhập mã và đơn tăng thêm để đánh giá hiệu quả hoa hồng tiếp thị liên kết.",
+    "en": "Compare first purchases, coupon timing and incremental orders to assess whether affiliate commissions reflect additional business.",
+    "zh": "核对首次购买、优惠码使用时间和增量订单，判断联盟佣金对应的实际业务价值，并设计优惠对照试验。"
+  },
+  "tldr": {
+    "vi": "Khách đã chọn hàng, mở một trang tìm mã giảm giá rồi quay lại thanh toán. Đối tác được ghi nhận lượt nhấp cuối. Một khách khác biết đến cửa hàng lần đầu nhờ video hướng dẫn của đối tác. Báo cáo hoa hồng có thể đặt cả hai vào cùng một cột.",
+    "en": "A shopper fills a cart, visits a coupon site and returns to pay. The partner receives last-click credit. Another shopper discovers the store through a partner tutorial. A commission report may put both purchases in one column.",
+    "zh": "顾客选好商品，去优惠网站找代码后回来付款，合作方获得末次点击归因。另一名顾客通过教学视频首次认识店铺。佣金报表可能把两种订单列在一起。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Affiliate mang về khách mới hay nhận công ở bước cuối?",
+      "en": "Do affiliates bring new buyers or collect the last click?",
+      "zh": "联盟营销带来新客还是获得最后一次点击？"
+    },
+    "description": {
+      "vi": "Đối chiếu khách mua lần đầu, thời điểm nhập mã và đơn tăng thêm để đánh giá hiệu quả hoa hồng tiếp thị liên kết.",
+      "en": "Compare first purchases, coupon timing and incremental orders to assess whether affiliate commissions reflect additional business.",
+      "zh": "核对首次购买、优惠码使用时间和增量订单，判断联盟佣金对应的实际业务价值，并设计优惠对照试验。"
+    }
+  },
+  "featured_image": {
+    "file": "affiliate-khach-hang-moi-cover.webp",
+    "alt": {
+      "vi": "Người giới thiệu kết nối khách với cửa hàng qua mắt xích và đồng xu.",
+      "en": "A creator connects a shopper to an online store through a link and coin.",
+      "zh": "创作者通过链接和硬币连接顾客与网店。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Có bao nhiêu khách mới chưa bắt đầu thanh toán trước khi bấm liên kết?",
+        "a": "35 trừ 20 còn 15. Trình tự này chưa chứng minh quan hệ nhân quả."
+      }
+    ],
+    "en": [
+      {
+        "q": "How many new buyers had not started checkout before clicking?",
+        "a": "35 minus 20 leaves 15. Sequence alone cannot establish causation."
+      }
+    ],
+    "zh": [
+      {
+        "q": "点击前尚未开始结账的新客有几人？",
+        "a": "35减20等于15，先后顺序不能证明因果关系。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Đánh giá phần tăng thêm",
+        "publisher": "impact.com",
+        "url": "https://help.impact.com/brand/what-would-you-like-to-learn-about/platform-features/cross-channel-performance-insights/optimize-reports/incrementality-faq",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "en": [
+      {
+        "title": "Incrementality FAQ",
+        "publisher": "impact.com",
+        "url": "https://help.impact.com/brand/what-would-you-like-to-learn-about/platform-features/cross-channel-performance-insights/optimize-reports/incrementality-faq",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "zh": [
+      {
+        "title": "增量评估常见问题",
+        "publisher": "impact.com",
+        "url": "https://help.impact.com/brand/what-would-you-like-to-learn-about/platform-features/cross-channel-performance-insights/optimize-reports/incrementality-faq",
+        "accessed_at": "2026-12-29"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Có bao nhiêu khách mới chưa bắt đầu thanh toán trước khi bấm liên kết?",
+      "options": [
+        "15",
+        "20",
+        "35",
+        "65"
+      ],
+      "correctIndex": 0,
+      "explanation": "35 trừ 20 còn 15. Trình tự này chưa chứng minh quan hệ nhân quả.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "How many new buyers had not started checkout before clicking?",
+      "options": [
+        "15",
+        "20",
+        "35",
+        "65"
+      ],
+      "correctIndex": 0,
+      "explanation": "35 minus 20 leaves 15. Sequence alone cannot establish causation.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "点击前尚未开始结账的新客有几人？",
+      "options": [
+        "15",
+        "20",
+        "35",
+        "65"
+      ],
+      "correctIndex": 0,
+      "explanation": "35减20等于15，先后顺序不能证明因果关系。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

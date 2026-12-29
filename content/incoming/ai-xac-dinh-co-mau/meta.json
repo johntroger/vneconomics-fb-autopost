@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ai-xac-dinh-co-mau",
+  "pillar_slug": "nghien-cuu-khoa-hoc",
+  "published_at": "2026-12-29T12:42:00+07:00",
+  "reading_minutes": 3,
+  "title": {
+    "vi": "Dùng AI tính cỡ mẫu nghiên cứu và kiểm tra lại bằng R",
+    "en": "AI sample size estimates: Check the answer in R",
+    "zh": "用AI估算样本量后如何用R复核？"
+  },
+  "excerpt": {
+    "vi": "Kiểm tra cỡ mẫu cho hai nhóm độc lập bằng R, phân biệt số người mỗi nhóm với tổng mẫu và tính dự phòng cho phiếu không hợp lệ.",
+    "en": "Verify a two-group sample size in R, distinguish per-group counts from the total and budget for unusable responses before recruitment.",
+    "zh": "用两独立样本均值比较演示如何核对每组人数、总样本量和检验功效，并按预期有效回收率计算邀请人数。"
+  },
+  "tldr": {
+    "vi": "“Cần 64 người” có thể khiến một đề cương thiếu một nửa số quan sát. Trước khi nhận con số từ AI, hãy hỏi đơn vị là mỗi nhóm hay toàn nghiên cứu. Ví dụ giả định sau so sánh điểm trung bình của hai nhóm độc lập, phân bổ đều, với phân phối chuẩn và phương sai bằng nhau.",
+    "en": "“You need 64 participants” could leave a project with half the required observations. Ask whether the answer applies to each group or the whole study. This hypothetical example compares means in two independent, equally sized groups under normality and equal variances.",
+    "zh": "“需要64人”可能让研究少收一半样本。先问清是每组还是全研究人数。假设比较两个独立组的均值，等量分组，满足正态和方差相等假设。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Dùng AI tính cỡ mẫu nghiên cứu và kiểm tra lại bằng R",
+      "en": "AI sample size estimates: Check the answer in R",
+      "zh": "用AI估算样本量后如何用R复核？"
+    },
+    "description": {
+      "vi": "Kiểm tra cỡ mẫu cho hai nhóm độc lập bằng R, phân biệt số người mỗi nhóm với tổng mẫu và tính dự phòng cho phiếu không hợp lệ.",
+      "en": "Verify a two-group sample size in R, distinguish per-group counts from the total and budget for unusable responses before recruitment.",
+      "zh": "用两独立样本均值比较演示如何核对每组人数、总样本量和检验功效，并按预期有效回收率计算邀请人数。"
+    }
+  },
+  "featured_image": {
+    "file": "ai-xac-dinh-co-mau-cover.webp",
+    "alt": {
+      "vi": "Nhà nghiên cứu chọn nhóm mẫu từ một quần thể với sự hỗ trợ của AI.",
+      "en": "A researcher selects a sample from a larger population with AI support.",
+      "zh": "研究者借助人工智能从总体中选择样本。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Cần mời bao nhiêu người cho cả hai nhóm nếu dự kiến 80% phiếu hợp lệ?",
+        "a": "Mỗi nhóm cần mời 80 người để kỳ vọng có 64 phiếu hợp lệ, tổng cộng 160 người."
+      }
+    ],
+    "en": [
+      {
+        "q": "How many invitations are planned across both groups at 80% usable response?",
+        "a": "Eighty invitations per group yield an expected 64 usable responses each, for 160 invitations overall."
+      }
+    ],
+    "zh": [
+      {
+        "q": "有效回收率预计80%，两组共需邀请多少人？",
+        "a": "每组邀请80人，预计得到64份有效数据，两组共邀请160人。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Tính lực kiểm định và cỡ mẫu",
+        "publisher": "R Documentation",
+        "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/power.t.test.html",
+        "accessed_at": "2026-12-29"
+      },
+      {
+        "title": "Các hàm tính lực kiểm định",
+        "publisher": "CRAN",
+        "url": "https://cran.r-project.org/web/packages/pwr/pwr.pdf",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "en": [
+      {
+        "title": "Power calculations for one and two sample t tests",
+        "publisher": "R Documentation",
+        "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/power.t.test.html",
+        "accessed_at": "2026-12-29"
+      },
+      {
+        "title": "Basic functions for power analysis",
+        "publisher": "CRAN",
+        "url": "https://cran.r-project.org/web/packages/pwr/pwr.pdf",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "zh": [
+      {
+        "title": "检验功效与样本量",
+        "publisher": "R Documentation",
+        "url": "https://stat.ethz.ch/R-manual/R-devel/library/stats/html/power.t.test.html",
+        "accessed_at": "2026-12-29"
+      },
+      {
+        "title": "功效分析函数",
+        "publisher": "CRAN",
+        "url": "https://cran.r-project.org/web/packages/pwr/pwr.pdf",
+        "accessed_at": "2026-12-29"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Cần mời bao nhiêu người cho cả hai nhóm nếu dự kiến 80% phiếu hợp lệ?",
+      "options": [
+        "64",
+        "80",
+        "128",
+        "160"
+      ],
+      "correctIndex": 3,
+      "explanation": "Mỗi nhóm cần mời 80 người để kỳ vọng có 64 phiếu hợp lệ, tổng cộng 160 người.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "How many invitations are planned across both groups at 80% usable response?",
+      "options": [
+        "64",
+        "80",
+        "128",
+        "160"
+      ],
+      "correctIndex": 3,
+      "explanation": "Eighty invitations per group yield an expected 64 usable responses each, for 160 invitations overall.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "有效回收率预计80%，两组共需邀请多少人？",
+      "options": [
+        "64",
+        "80",
+        "128",
+        "160"
+      ],
+      "correctIndex": 3,
+      "explanation": "每组邀请80人，预计得到64份有效数据，两组共邀请160人。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

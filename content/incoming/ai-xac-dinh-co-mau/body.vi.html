@@ -1,0 +1,18 @@
+<p>“Cần 64 người” có thể khiến một đề cương thiếu một nửa số quan sát. Trước khi nhận con số từ AI, hãy hỏi đơn vị là mỗi nhóm hay toàn nghiên cứu. Ví dụ giả định sau so sánh điểm trung bình của hai nhóm độc lập, phân bổ đều, với phân phối chuẩn và phương sai bằng nhau.</p>
+<h2>Viết câu hỏi có đủ giả định</h2>
+<p>Thử lệnh “Hãy lập bảng tham số cho kiểm định t hai phía. Chênh lệch tối thiểu đáng quan tâm là 5 điểm, độ lệch chuẩn chung dự kiến 10 điểm, alpha 0,05 và lực kiểm định 0,80. Ghi số mỗi nhóm, tổng mẫu và lệnh R để kiểm chứng. Không tự điền dữ liệu thiếu.” Tỷ số 5/10 cho kích thước hiệu ứng chuẩn hóa 0,5. Trong đề cương thật, giải thích lý do chọn 5 điểm và nguồn ước lượng độ lệch chuẩn.</p>
+<h2>Cách kiểm tra</h2>
+<p>Đối chiếu với hàm power.t.test của R và làm tròn lên. Bảng dưới dùng phân phối t không trung tâm để kiểm tra độc lập hai cỡ mẫu liền kề. Nếu AI đề xuất 64 người tổng cộng, yêu cầu nó chỉ ra định nghĩa của n. Cần 128 quan sát hợp lệ. Giả sử thu được 80% phiếu hợp lệ, dự kiến mời 64/0,8 = 80 người mỗi nhóm. Dự phòng này không bảo đảm đủ mẫu hay khắc phục sai lệch không phản hồi. Với lớp học được phân theo cụm hoặc số đo lặp, cần tính lại theo thiết kế.</p>
+<table><thead><tr><th>Mỗi nhóm</th><th>Tổng mẫu</th><th>Lực kiểm định</th></tr></thead><tbody><tr><td>63</td><td>126</td><td>79.52%</td></tr><tr><td>64</td><td>128</td><td>80.15%</td></tr></tbody></table>
+<h3>Kiểm tra bằng R</h3>
+<pre><code>p = function(n = NULL, power = NULL) {
+  power.t.test(n = n, delta = 5, sd = 10,
+    sig.level = 0.05, power = power,
+    type = "two.sample",
+    alternative = "two.sided", strict = TRUE)
+}
+ceiling(p(power = 0.80)$n)
+p(n = 63)$power
+p(n = 64)$power</code></pre>
+<h2>Đọc thêm</h2>
+<ul><li><a href="https://vneconomics.com/ai-lam-sach-du-lieu-khao-sat/">Dùng AI làm sạch dữ liệu khảo sát và kiểm tra biến đảo chiều</a></li><li><a href="https://vneconomics.com/y-nghia-thong-ke-tac-dong-thuc-te/">Có ý nghĩa thống kê nhưng tác động nhỏ: Có đáng triển khai?</a></li></ul>

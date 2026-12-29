@@ -1,0 +1,18 @@
+<p>“You need 64 participants” could leave a project with half the required observations. Ask whether the answer applies to each group or the whole study. This hypothetical example compares means in two independent, equally sized groups under normality and equal variances.</p>
+<h2>Give the prompt a study design</h2>
+<p>Try “List inputs for a two-sided t test. The smallest meaningful difference is five points, expected common standard deviation ten, alpha 0.05 and target power 0.80. Give counts per group, total recruitment and R code for verification. Flag missing details.” Dividing five by ten gives a standardized effect of 0.5. In a real protocol, justify the five-point difference and identify evidence for the expected variability.</p>
+<h2>How to check</h2>
+<p>Check R’s power.t.test and round up. The table independently checks adjacent sample sizes using the noncentral t distribution. If AI proposes 64 in total, ask it to identify what n means. The design needs 128 usable observations. With an expected usable response rate of 80%, plan for 64/0.8 or 80 invitations per group. This allowance cannot guarantee enough responses or repair nonresponse bias. Cluster allocation and repeated measurements require design-specific calculations.</p>
+<table><thead><tr><th>Per group</th><th>Total</th><th>Power</th></tr></thead><tbody><tr><td>63</td><td>126</td><td>79.52%</td></tr><tr><td>64</td><td>128</td><td>80.15%</td></tr></tbody></table>
+<h3>Check in R</h3>
+<pre><code>p = function(n = NULL, power = NULL) {
+  power.t.test(n = n, delta = 5, sd = 10,
+    sig.level = 0.05, power = power,
+    type = "two.sample",
+    alternative = "two.sided", strict = TRUE)
+}
+ceiling(p(power = 0.80)$n)
+p(n = 63)$power
+p(n = 64)$power</code></pre>
+<h2>Related reading</h2>
+<ul><li><a href="https://vneconomics.com/en/ai-lam-sach-du-lieu-khao-sat/">AI-assisted survey cleaning: Verify reverse-coded items</a></li><li><a href="https://vneconomics.com/en/y-nghia-thong-ke-tac-dong-thuc-te/">Statistically Significant but Small: Is the Change Worth Deploying?</a></li></ul>

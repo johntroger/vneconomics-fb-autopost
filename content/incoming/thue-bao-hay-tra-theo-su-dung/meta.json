@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "thue-bao-hay-tra-theo-su-dung",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2026-12-29T12:42:00+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Thuê bao cố định hay trả theo mức sử dụng dịch vụ số?",
+    "en": "Flat subscription or usage pricing for digital services?",
+    "zh": "数字服务选固定订阅还是按量付费？"
+  },
+  "excerpt": {
+    "vi": "Tìm điểm giao giữa ba bảng giá phần mềm và thử lại bằng số lượt sử dụng từng tháng để thấy tác động của mùa cao điểm.",
+    "en": "Compare three software plans at different volumes and replay monthly demand to see how seasonal peaks change the cheapest option.",
+    "zh": "比较三套软件价格在不同使用量下的支出，用逐月需求重算费用，了解旺季和未用完额度对选择的影响。"
+  },
+  "tldr": {
+    "vi": "Một nhóm thiết kế tạo 200 ảnh trong tháng thường và 1.200 ảnh khi mở chiến dịch. Nhân giá một lượt với mức dùng trung bình có vẻ nhanh, nhưng cách đó dễ bỏ qua phần hạn mức chưa dùng hết nếu gói tính tiền lại từ đầu mỗi tháng.",
+    "en": "A studio produces 200 images in a quiet month and 1,200 during a campaign. Multiplying an average volume by one rate can obscure unused allowances when the meter resets every month.",
+    "zh": "设计团队淡季制作200张图，活动月制作1200张。若每月重置额度，直接用平均用量估算可能忽略未使用的额度。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Thuê bao cố định hay trả theo mức sử dụng dịch vụ số?",
+      "en": "Flat subscription or usage pricing for digital services?",
+      "zh": "数字服务选固定订阅还是按量付费？"
+    },
+    "description": {
+      "vi": "Tìm điểm giao giữa ba bảng giá phần mềm và thử lại bằng số lượt sử dụng từng tháng để thấy tác động của mùa cao điểm.",
+      "en": "Compare three software plans at different volumes and replay monthly demand to see how seasonal peaks change the cheapest option.",
+      "zh": "比较三套软件价格在不同使用量下的支出，用逐月需求重算费用，了解旺季和未用完额度对选择的影响。"
+    }
+  },
+  "featured_image": {
+    "file": "thue-bao-hay-tra-theo-su-dung-cover.webp",
+    "alt": {
+      "vi": "Lịch thuê bao và đồng hồ đo mức sử dụng cạnh tiền xu.",
+      "en": "A subscription calendar and usage meter beside coins.",
+      "zh": "订阅日历和用量仪表旁放着硬币。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Gói C tốn bao nhiêu nghìn đồng khi tạo 600 ảnh?",
+        "a": "Phí nền 150 nghìn cộng 200 ảnh vượt mức nhân 300 đồng bằng 210 nghìn."
+      }
+    ],
+    "en": [
+      {
+        "q": "How many thousand VND does C cost at 600 images?",
+        "a": "Add 200 extra images at 300 each to the 150 thousand base fee."
+      }
+    ],
+    "zh": [
+      {
+        "q": "600张时丙需多少千越南盾？",
+        "a": "基础费15万加200张各300，合计21万。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Các mô hình giá định kỳ",
+        "publisher": "Stripe",
+        "url": "https://docs.stripe.com/products-prices/pricing-models",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "en": [
+      {
+        "title": "Recurring pricing models",
+        "publisher": "Stripe",
+        "url": "https://docs.stripe.com/products-prices/pricing-models",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "zh": [
+      {
+        "title": "周期定价模式",
+        "publisher": "Stripe",
+        "url": "https://docs.stripe.com/products-prices/pricing-models",
+        "accessed_at": "2026-12-29"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Gói C tốn bao nhiêu nghìn đồng khi tạo 600 ảnh?",
+      "options": [
+        "150",
+        "300",
+        "210",
+        "330"
+      ],
+      "correctIndex": 2,
+      "explanation": "Phí nền 150 nghìn cộng 200 ảnh vượt mức nhân 300 đồng bằng 210 nghìn.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "How many thousand VND does C cost at 600 images?",
+      "options": [
+        "150",
+        "300",
+        "210",
+        "330"
+      ],
+      "correctIndex": 2,
+      "explanation": "Add 200 extra images at 300 each to the 150 thousand base fee.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "600张时丙需多少千越南盾？",
+      "options": [
+        "150",
+        "300",
+        "210",
+        "330"
+      ],
+      "correctIndex": 2,
+      "explanation": "基础费15万加200张各300，合计21万。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

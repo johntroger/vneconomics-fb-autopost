@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "content-decay-mat-luot-truy-cap",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2026-12-29T12:42:00+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Content Decay hay nhu cầu tìm kiếm giảm? Cách kiểm tra bài cũ",
+    "en": "Content decay or falling demand? Diagnose traffic loss",
+    "zh": "旧文章流量下滑是内容过时还是需求下降？"
+  },
+  "excerpt": {
+    "vi": "Tách lượt hiển thị, tỷ lệ nhấp và vị trí theo truy vấn để quyết định khi nào nên cập nhật bài viết đang mất truy cập từ Google.",
+    "en": "Separate impressions, click rate and query positions before deciding whether an older article losing Google traffic needs an update.",
+    "zh": "拆分展示量、点击率和查询排名，比较相同季节的表现，再决定是否更新来自谷歌搜索的旧文章。"
+  },
+  "tldr": {
+    "vi": "Bài hướng dẫn chọn vali từng dẫn đầu lượt truy cập vào mùa hè. Sang tháng Chín, lượng khách từ Google giảm gần một nửa. Trước khi viết lại, hãy kiểm tra người đọc còn tìm câu hỏi đó nhiều như trước hay không.",
+    "en": "A suitcase buying guide led summer traffic. In September, visits from Google almost halved. Before rewriting it, investigate whether people still search for the same question as often.",
+    "zh": "行李箱选购指南在暑期流量领先，九月来自谷歌的访问量却接近减半。重写之前，先确认读者是否还像以前一样经常搜索同一问题。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Content Decay hay nhu cầu tìm kiếm giảm? Cách kiểm tra bài cũ",
+      "en": "Content decay or falling demand? Diagnose traffic loss",
+      "zh": "旧文章流量下滑是内容过时还是需求下降？"
+    },
+    "description": {
+      "vi": "Tách lượt hiển thị, tỷ lệ nhấp và vị trí theo truy vấn để quyết định khi nào nên cập nhật bài viết đang mất truy cập từ Google.",
+      "en": "Separate impressions, click rate and query positions before deciding whether an older article losing Google traffic needs an update.",
+      "zh": "拆分展示量、点击率和查询排名，比较相同季节的表现，再决定是否更新来自谷歌搜索的旧文章。"
+    }
+  },
+  "featured_image": {
+    "file": "content-decay-mat-luot-truy-cap-cover.webp",
+    "alt": {
+      "vi": "Kính lúp soi đường biểu diễn lượt truy cập giảm bên cạnh bài viết.",
+      "en": "A magnifier examines a declining traffic line beside an article.",
+      "zh": "放大镜查看文章旁下降的访问趋势线。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Tỷ lệ nhấp ở kỳ thứ hai là bao nhiêu?",
+        "a": "600 chia 12.000 bằng 5%. Chỉ số này không thay đổi dù số lượt nhấp giảm."
+      }
+    ],
+    "en": [
+      {
+        "q": "What is the second period’s click rate?",
+        "a": "600 divided by 12,000 equals 5%. The rate held steady as clicks declined."
+      }
+    ],
+    "zh": [
+      {
+        "q": "第二期点击率是多少？",
+        "a": "600除以12000等于5%，点击量减少但点击率没变。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Kiểm tra nguyên nhân giảm truy cập",
+        "publisher": "Google Search Central",
+        "url": "https://developers.google.com/search/docs/monitor-debug/debugging-search-traffic-drops",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "en": [
+      {
+        "title": "Debug Google Search traffic drops",
+        "publisher": "Google Search Central",
+        "url": "https://developers.google.com/search/docs/monitor-debug/debugging-search-traffic-drops",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "zh": [
+      {
+        "title": "排查搜索流量下滑",
+        "publisher": "Google Search Central",
+        "url": "https://developers.google.com/search/docs/monitor-debug/debugging-search-traffic-drops",
+        "accessed_at": "2026-12-29"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Tỷ lệ nhấp ở kỳ thứ hai là bao nhiêu?",
+      "options": [
+        "3%",
+        "8%",
+        "5%",
+        "40%"
+      ],
+      "correctIndex": 2,
+      "explanation": "600 chia 12.000 bằng 5%. Chỉ số này không thay đổi dù số lượt nhấp giảm.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "What is the second period’s click rate?",
+      "options": [
+        "3%",
+        "8%",
+        "5%",
+        "40%"
+      ],
+      "correctIndex": 2,
+      "explanation": "600 divided by 12,000 equals 5%. The rate held steady as clicks declined.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "第二期点击率是多少？",
+      "options": [
+        "3%",
+        "8%",
+        "5%",
+        "40%"
+      ],
+      "correctIndex": 2,
+      "explanation": "600除以12000等于5%，点击量减少但点击率没变。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

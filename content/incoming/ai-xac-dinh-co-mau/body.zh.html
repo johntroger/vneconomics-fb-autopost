@@ -1,0 +1,18 @@
+<p>“需要64人”可能让研究少收一半样本。先问清是每组还是全研究人数。假设比较两个独立组的均值，等量分组，满足正态和方差相等假设。</p>
+<h2>在提示词中明确设计</h2>
+<p>可输入“列出双侧t检验参数。最小有意义差异为5分，预计共同标准差10分，显著性水平0.05，目标功效0.80。给出每组人数、总人数及复核用R代码，不要补造缺失信息。”标准化效应量为5除以10，即0.5。实际方案需说明为何选择5分及标准差依据。</p>
+<h2>核查方法</h2>
+<p>按R函数的定义核对并向上取整。下表用非中心t分布独立检验两个相邻样本量。若AI给出总计64人，请它解释参数n。实际需要128份有效观测。若预计有效回收率为80%，每组邀请64除以0.8即80人。预留人数无法保证回收量或消除无应答偏差。整群分配和重复测量需要按设计另算。</p>
+<table><thead><tr><th>每组人数</th><th>总人数</th><th>检验功效</th></tr></thead><tbody><tr><td>63</td><td>126</td><td>79.52%</td></tr><tr><td>64</td><td>128</td><td>80.15%</td></tr></tbody></table>
+<h3>用R复核</h3>
+<pre><code>p = function(n = NULL, power = NULL) {
+  power.t.test(n = n, delta = 5, sd = 10,
+    sig.level = 0.05, power = power,
+    type = "two.sample",
+    alternative = "two.sided", strict = TRUE)
+}
+ceiling(p(power = 0.80)$n)
+p(n = 63)$power
+p(n = 64)$power</code></pre>
+<h2>相关阅读</h2>
+<ul><li><a href="https://vneconomics.com/zh/ai-lam-sach-du-lieu-khao-sat/">用AI清洗问卷数据时如何检查反向计分？</a></li><li><a href="https://vneconomics.com/zh/y-nghia-thong-ke-tac-dong-thuc-te/">统计显著但影响很小：值得上线吗？</a></li></ul>

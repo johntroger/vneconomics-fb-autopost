@@ -1,0 +1,8 @@
+<p>At ten a manager opens an inventory dashboard marked “just refreshed” and accepts another order. The screen has reloaded, but the branch file might still be from the opening shift. Trace three timestamps before promising delivery.</p>
+<h2>Which clock is running?</h2>
+<p>Suppose the latest sale shown occurred at 8:15, its record arrived at 8:20 and the dashboard reloaded at 9:59. At ten the event is 105 minutes old and the latest load is 100 minutes old. The five-minute gap measures latency for that particular record. A quiet shop might simply have no recent sales.</p>
+<h2>How to check</h2>
+<p>The dbt documentation describes freshness thresholds using load timestamps. If a file is expected every 15 minutes even without sales, compare dispatch and receipt logs for each branch. Checking only the newest timestamp across all stores can hide one disconnected location. Display the last period confirmed complete and direct staff to check physical stock when it expires.</p>
+
+<h2>Related reading</h2>
+<ul><li><a href="https://vneconomics.com/en/sla-uptime-gian-doan/">How much downtime fits a 99.9% uptime SLA?</a></li><li><a href="https://vneconomics.com/en/thong-nhat-chi-so-doanh-thu/">Dashboards Disagree on Revenue: Where Should Reconciliation Start?</a></li></ul>

@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "wer-nhan-dang-giong-noi",
+  "pillar_slug": "ai-cong-nghe",
+  "published_at": "2026-12-29T12:42:00+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Đo sai số AI chuyển giọng nói thành văn bản bằng WER",
+    "en": "Measuring AI transcription errors with word error rate",
+    "zh": "如何用词错误率衡量AI语音转写质量？"
+  },
+  "excerpt": {
+    "vi": "Tính tỷ lệ lỗi từ do thay thế, bỏ sót và chèn thêm, rồi kiểm tra riêng số tiền, tên người và từ phủ định trong bản ghi tiếng Việt.",
+    "en": "Calculate WER from substitutions, deletions and insertions, then audit amounts, names and negations in Vietnamese transcripts separately.",
+    "zh": "计算替换、删除和插入造成的词错误率，统一越南语分词规则，并单独检查金额、姓名和否定词的识别结果。"
+  },
+  "tldr": {
+    "vi": "Một bản chép lời ghi “đồng ý giao hàng” trong khi người nói bảo “không đồng ý giao hàng”. Chỉ một từ bị mất có thể đảo nghĩa câu. Muốn so sánh hai công cụ, cần vừa đếm lỗi theo quy tắc thống nhất vừa đọc những đoạn ảnh hưởng tới quyết định.",
+    "en": "A transcript says “agree to delivery” when the speaker said “do not agree to delivery”. Losing a negation can reverse the decision. Compare tools using consistent counting rules and a separate review of consequential passages.",
+    "zh": "说话者说“不同意送货”，转写却成了“同意送货”。漏掉一个否定词就能改变决定。比较工具时既要统一计数，也要单独检查影响决策的片段。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Đo sai số AI chuyển giọng nói thành văn bản bằng WER",
+      "en": "Measuring AI transcription errors with word error rate",
+      "zh": "如何用词错误率衡量AI语音转写质量？"
+    },
+    "description": {
+      "vi": "Tính tỷ lệ lỗi từ do thay thế, bỏ sót và chèn thêm, rồi kiểm tra riêng số tiền, tên người và từ phủ định trong bản ghi tiếng Việt.",
+      "en": "Calculate WER from substitutions, deletions and insertions, then audit amounts, names and negations in Vietnamese transcripts separately.",
+      "zh": "计算替换、删除和插入造成的词错误率，统一越南语分词规则，并单独检查金额、姓名和否定词的识别结果。"
+    }
+  },
+  "featured_image": {
+    "file": "wer-nhan-dang-giong-noi-cover.webp",
+    "alt": {
+      "vi": "Micro nối sóng âm với các đoạn văn bản được đánh dấu lỗi.",
+      "en": "A microphone waveform connects to highlighted transcription errors.",
+      "zh": "麦克风波形连接标有错误的转写片段。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Chín lỗi trên 100 đơn vị chuẩn cho WER bao nhiêu?",
+        "a": "Bốn lần thay, ba lần xóa và hai lần chèn cộng thành chín lỗi, chia 100 được 9%."
+      }
+    ],
+    "en": [
+      {
+        "q": "What WER corresponds to nine errors across 100 reference units?",
+        "a": "Four substitutions plus three deletions and two insertions gives nine errors per hundred, or 9%."
+      }
+    ],
+    "zh": [
+      {
+        "q": "100个参考单位中9个错误对应多少错误率？",
+        "a": "4次替换加3次删除和2次插入，共9次，除以100得到9%。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Cách tính tỷ lệ lỗi từ",
+        "publisher": "Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/faq-stt",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "en": [
+      {
+        "title": "Speech to text FAQ and word error rate",
+        "publisher": "Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/faq-stt",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "zh": [
+      {
+        "title": "语音转写与词错误率",
+        "publisher": "Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/faq-stt",
+        "accessed_at": "2026-12-29"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Chín lỗi trên 100 đơn vị chuẩn cho WER bao nhiêu?",
+      "options": [
+        "2%",
+        "9%",
+        "7%",
+        "91%"
+      ],
+      "correctIndex": 1,
+      "explanation": "Bốn lần thay, ba lần xóa và hai lần chèn cộng thành chín lỗi, chia 100 được 9%.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "What WER corresponds to nine errors across 100 reference units?",
+      "options": [
+        "2%",
+        "9%",
+        "7%",
+        "91%"
+      ],
+      "correctIndex": 1,
+      "explanation": "Four substitutions plus three deletions and two insertions gives nine errors per hundred, or 9%.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "100个参考单位中9个错误对应多少错误率？",
+      "options": [
+        "2%",
+        "9%",
+        "7%",
+        "91%"
+      ],
+      "correctIndex": 1,
+      "explanation": "4次替换加3次删除和2次插入，共9次，除以100得到9%。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

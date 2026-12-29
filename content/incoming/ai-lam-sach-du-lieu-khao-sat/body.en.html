@@ -1,0 +1,17 @@
+<p>A column accepting scores from one to five contains 99. Ask AI to reverse every row with subtraction and 99 becomes −93. That value could enter a mean if nobody checks the codebook first.</p>
+<h2>Create a new variable and record each decision</h2>
+<p>Suppose Q3 reads “I often struggle to find information”. One means strongly disagree, five means strongly agree and 99 means no response. The overall scale measures ease of use, so reverse Q3 according to the scoring plan. For valid scores, Q3R = 6 − Q3. The synthetic table below treats 99 as missing. Check seven against the original response instead of guessing five.</p>
+<h2>How to check</h2>
+<p>Try “Use only the codebook and synthetic examples. Create rules for Q3R and a reason field. Preserve Q3, never guess corrections and test both endpoints and missing codes.” Use SPSS recoding into a different variable or the R example below. Compare row counts, frequencies and Q3 + Q3R on valid pairs. Flag contradictions such as nonusers rating their experience for review before excluding records. Save the code version, decision and reviewer. Share only synthetic examples with AI in this exercise.</p>
+<table><thead><tr><th>Original Q3</th><th>Q3R</th><th>Action</th></tr></thead><tbody><tr><td>1</td><td>5</td><td>Reverse</td></tr><tr><td>2</td><td>4</td><td>Reverse</td></tr><tr><td>5</td><td>1</td><td>Reverse</td></tr><tr><td>99</td><td>NA</td><td>Missing</td></tr><tr><td>7</td><td>NA</td><td>Review</td></tr></tbody></table>
+<h3>Check in R</h3>
+<pre><code>Q3 = c(1, 2, 5, 99, 7)
+ok = Q3 %in% 1:5
+Q3R = rep(NA_real_, length(Q3))
+Q3R[ok] = 6 - Q3[ok]
+reason = ifelse(ok, "reverse",
+  ifelse(is.na(Q3) | Q3 == 99, "missing", "review"))
+stopifnot(all(Q3[ok] + Q3R[ok] == 6))
+data.frame(Q3, Q3R, reason)</code></pre>
+<h2>Related reading</h2>
+<ul><li><a href="https://vneconomics.com/en/ai-xac-dinh-co-mau/">AI sample size estimates: Check the answer in R</a></li><li><a href="https://vneconomics.com/en/ai-xay-dung-thang-do/">Using AI to draft scale items and assess content validity</a></li></ul>

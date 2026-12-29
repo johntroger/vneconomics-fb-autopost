@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ai-lam-sach-du-lieu-khao-sat",
+  "pillar_slug": "nghien-cuu-khoa-hoc",
+  "published_at": "2026-12-29T12:42:00+07:00",
+  "reading_minutes": 3,
+  "title": {
+    "vi": "Dùng AI làm sạch dữ liệu khảo sát và kiểm tra biến đảo chiều",
+    "en": "AI-assisted survey cleaning: Verify reverse-coded items",
+    "zh": "用AI清洗问卷数据时如何检查反向计分？"
+  },
+  "excerpt": {
+    "vi": "Lập bảng mã, tách giá trị thiếu khỏi lỗi nhập liệu và kiểm tra phép đảo điểm Likert trên dữ liệu giả định mà vẫn giữ nguyên biến gốc.",
+    "en": "Build a codebook, distinguish missing codes from invalid entries and test Likert reversal on synthetic data while preserving the original variable.",
+    "zh": "用模拟数据建立编码表，区分缺失代码与录入错误，在保留原变量的情况下检验李克特量表的反向计分。"
+  },
+  "tldr": {
+    "vi": "Một cột trả lời chỉ nhận điểm từ 1 đến 5 lại có giá trị 99. Nếu nhờ AI đảo cả cột bằng phép trừ, 99 trở thành −93. Sai sót ấy có thể đi thẳng vào điểm trung bình nếu không đối chiếu bảng mã trước khi chạy.",
+    "en": "A column accepting scores from one to five contains 99. Ask AI to reverse every row with subtraction and 99 becomes −93. That value could enter a mean if nobody checks the codebook first.",
+    "zh": "只允许1到5分的一列出现99。若让AI直接对整列做减法，99会变成−93。未核对编码表就计算均值，会把错误带入分析。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Dùng AI làm sạch dữ liệu khảo sát và kiểm tra biến đảo chiều",
+      "en": "AI-assisted survey cleaning: Verify reverse-coded items",
+      "zh": "用AI清洗问卷数据时如何检查反向计分？"
+    },
+    "description": {
+      "vi": "Lập bảng mã, tách giá trị thiếu khỏi lỗi nhập liệu và kiểm tra phép đảo điểm Likert trên dữ liệu giả định mà vẫn giữ nguyên biến gốc.",
+      "en": "Build a codebook, distinguish missing codes from invalid entries and test Likert reversal on synthetic data while preserving the original variable.",
+      "zh": "用模拟数据建立编码表，区分缺失代码与录入错误，在保留原变量的情况下检验李克特量表的反向计分。"
+    }
+  },
+  "featured_image": {
+    "file": "ai-lam-sach-du-lieu-khao-sat-cover.webp",
+    "alt": {
+      "vi": "Nhà nghiên cứu xem các ô được đánh dấu trong bảng khảo sát.",
+      "en": "A researcher reviews highlighted cells in a survey grid.",
+      "zh": "研究人员检查调查表中标出的单元格。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Điểm gốc 2 trên thang từ 1 đến 5 sẽ thành bao nhiêu sau đảo chiều?",
+        "a": "Lấy tổng hai đầu thang là 6 trừ 2 được 4. Không áp dụng công thức cho mã thiếu."
+      }
+    ],
+    "en": [
+      {
+        "q": "What does an original score of two become on a reversed one-to-five scale?",
+        "a": "The endpoints sum to six. Subtract two to get four. Missing codes are excluded."
+      }
+    ],
+    "zh": [
+      {
+        "q": "原始2分在1至5分量表中反向后是多少？",
+        "a": "两端之和为6，减去2得到4。缺失代码不参与运算。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Mã hóa lại thành biến khác",
+        "publisher": "IBM SPSS",
+        "url": "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=transformations-recode-into-different-variables",
+        "accessed_at": "2026-12-29"
+      },
+      {
+        "title": "Tài liệu mô tả dữ liệu",
+        "publisher": "UK Data Service",
+        "url": "https://ukdataservice.ac.uk/help/new-users/data-documentation/",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "en": [
+      {
+        "title": "Recode into different variables",
+        "publisher": "IBM SPSS",
+        "url": "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=transformations-recode-into-different-variables",
+        "accessed_at": "2026-12-29"
+      },
+      {
+        "title": "Data documentation",
+        "publisher": "UK Data Service",
+        "url": "https://ukdataservice.ac.uk/help/new-users/data-documentation/",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "zh": [
+      {
+        "title": "重新编码为不同变量",
+        "publisher": "IBM SPSS",
+        "url": "https://www.ibm.com/docs/en/spss-statistics/32.0.0?topic=transformations-recode-into-different-variables",
+        "accessed_at": "2026-12-29"
+      },
+      {
+        "title": "数据文档",
+        "publisher": "UK Data Service",
+        "url": "https://ukdataservice.ac.uk/help/new-users/data-documentation/",
+        "accessed_at": "2026-12-29"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Điểm gốc 2 trên thang từ 1 đến 5 sẽ thành bao nhiêu sau đảo chiều?",
+      "options": [
+        "1",
+        "2",
+        "4",
+        "3"
+      ],
+      "correctIndex": 2,
+      "explanation": "Lấy tổng hai đầu thang là 6 trừ 2 được 4. Không áp dụng công thức cho mã thiếu.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "What does an original score of two become on a reversed one-to-five scale?",
+      "options": [
+        "1",
+        "2",
+        "4",
+        "3"
+      ],
+      "correctIndex": 2,
+      "explanation": "The endpoints sum to six. Subtract two to get four. Missing codes are excluded.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "原始2分在1至5分量表中反向后是多少？",
+      "options": [
+        "1",
+        "2",
+        "4",
+        "3"
+      ],
+      "correctIndex": 2,
+      "explanation": "两端之和为6，减去2得到4。缺失代码不参与运算。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

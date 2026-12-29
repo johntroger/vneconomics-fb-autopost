@@ -1,0 +1,17 @@
+<p>Một cột trả lời chỉ nhận điểm từ 1 đến 5 lại có giá trị 99. Nếu nhờ AI đảo cả cột bằng phép trừ, 99 trở thành −93. Sai sót ấy có thể đi thẳng vào điểm trung bình nếu không đối chiếu bảng mã trước khi chạy.</p>
+<h2>Tạo biến mới và giữ lý do cho từng thay đổi</h2>
+<p>Giả sử Q3 là câu “Tôi thường thấy khó tìm thông tin”. Bảng mã quy định 1 là hoàn toàn không đồng ý, 5 là hoàn toàn đồng ý, 99 là không trả lời. Thang tổng đo mức dễ sử dụng nên chỉ đảo Q3 theo hướng đã định. Với điểm hợp lệ, Q3R = 6 − Q3. Trong bảng giả định dưới đây, mã 99 được ghi thiếu. Giá trị 7 cần đối chiếu phiếu gốc, không tự sửa thành 5.</p>
+<h2>Cách kiểm tra</h2>
+<p>Thử lệnh “Dựa duy nhất vào bảng mã và ví dụ giả lập, viết quy tắc tạo Q3R và cột lý do. Không thay Q3, không đoán giá trị sai. Nêu ca kiểm thử cho điểm biên và mã thiếu.” Dùng chức năng tạo biến khác trong SPSS hoặc đoạn R bên dưới. So số dòng, bảng tần số và tổng Q3 + Q3R trên các cặp hợp lệ. Nếu người chọn chưa dùng dịch vụ vẫn đánh giá trải nghiệm, gắn cờ kiểm tra logic thay vì xóa phiếu. Lưu phiên bản mã, quyết định và người duyệt. Chỉ gửi dữ liệu giả lập cho AI trong bài thực hành này.</p>
+<table><thead><tr><th>Q3 gốc</th><th>Q3R</th><th>Xử lý</th></tr></thead><tbody><tr><td>1</td><td>5</td><td>Đảo điểm</td></tr><tr><td>2</td><td>4</td><td>Đảo điểm</td></tr><tr><td>5</td><td>1</td><td>Đảo điểm</td></tr><tr><td>99</td><td>NA</td><td>Thiếu</td></tr><tr><td>7</td><td>NA</td><td>Cần kiểm tra</td></tr></tbody></table>
+<h3>Kiểm tra bằng R</h3>
+<pre><code>Q3 = c(1, 2, 5, 99, 7)
+ok = Q3 %in% 1:5
+Q3R = rep(NA_real_, length(Q3))
+Q3R[ok] = 6 - Q3[ok]
+reason = ifelse(ok, "reverse",
+  ifelse(is.na(Q3) | Q3 == 99, "missing", "review"))
+stopifnot(all(Q3[ok] + Q3R[ok] == 6))
+data.frame(Q3, Q3R, reason)</code></pre>
+<h2>Đọc thêm</h2>
+<ul><li><a href="https://vneconomics.com/ai-xac-dinh-co-mau/">Dùng AI tính cỡ mẫu nghiên cứu và kiểm tra lại bằng R</a></li><li><a href="https://vneconomics.com/ai-xay-dung-thang-do/">Dùng AI xây dựng thang đo và kiểm tra giá trị nội dung</a></li></ul>
