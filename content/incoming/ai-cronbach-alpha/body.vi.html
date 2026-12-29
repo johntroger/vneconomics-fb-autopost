@@ -1,0 +1,34 @@
+<p>“Bỏ A4 vì Alpha sẽ tăng.” Nếu chỉ yêu cầu AI tối đa hóa một con số, bạn có thể mất câu duy nhất hỏi người dùng có dễ tìm lại tài liệu cũ hay không. Hãy bắt đầu bằng ý nghĩa từng câu và chiều điểm của nó.</p>
+<h2>Kiểm tra mã trước khi đánh giá thang đo</h2>
+<p>Bộ dữ liệu giả lập có 240 dòng, mỗi câu từ 1 đến 5. Nhóm A mô phỏng mức dễ sử dụng, nhóm B mô phỏng hỗ trợ. A3 diễn đạt khó khăn nên phải đảo theo bảng mã. Trong nhóm A, Alpha thô trước khi đảo là −0,235. Sau khi lấy 6 trừ điểm A3, Alpha đạt 0,794. Xóa A4 đưa hệ số lên 0,827 nhưng tương quan giữa A4 và tổng ba câu còn lại vẫn là 0,402.</p>
+<h2>Cách kiểm tra</h2>
+<p>Thử lệnh “Đọc bảng dưới, phân biệt lỗi mã hóa với khác biệt nội dung. Nêu bằng chứng phản bác việc loại A4 và thông tin còn thiếu.” Kiểm tra khả năng A4 đo khía cạnh riêng bằng phỏng vấn thử và phân tích nhân tố. Alpha không chứng minh thang đo đơn hướng. Khi tải nhân tố khác nhau, có thể đối chiếu Omega theo mô hình phù hợp thay vì mặc định hệ số lớn hơn là tốt hơn. Báo cáo cả quyết định giữ hay sửa câu và lý do.</p>
+<table><thead><tr><th>Câu</th><th>Tương quan biến tổng đã hiệu chỉnh</th><th>Alpha nếu bỏ</th></tr></thead><tbody><tr><td>A1</td><td>0.686</td><td>0.7</td></tr><tr><td>A2</td><td>0.705</td><td>0.689</td></tr><tr><td>A3</td><td>0.645</td><td>0.722</td></tr><tr><td>A4</td><td>0.402</td><td>0.827</td></tr></tbody></table><h3>Tái tạo dữ liệu và kiểm tra bằng R</h3><p>Cần gói psych. Chạy trong thư mục mới vì mã ghi tệp demo.csv.</p><pre><code>s = 17
+u = numeric(14400)
+for(i in seq_along(u)){
+  s = (16807*s) %% 2147483647
+  u[i] = s/2147483647
+}
+Z = matrix(colSums(matrix(u,6))-3,240)
+X = Z[,rep(1:2, each=4)]
+X[,4] = 0.32*X[,4]
+X = round(3+1.25*(X+0.7*Z[,3:10]))
+X[X &lt; 1] = 1
+X[X &gt; 5] = 5
+colnames(X) = c(paste0("A",1:4),paste0("B",1:4))
+raw = X
+raw[,3] = 6-X[,3]
+write.csv(raw,"demo.csv",row.names=FALSE)
+X[,3] = 6-raw[,3]
+A = X[,1:4]
+alpha = function(x){
+  k = ncol(x)
+  k/(k-1)*(1-sum(diag(cov(x)))/var(rowSums(x)))
+}
+alpha(raw[,1:4])
+alpha(A)
+sapply(1:4,function(j) c(
+  cor(A[,j],rowSums(A[,-j])),alpha(A[,-j])))
+psych::omega(A,nfactors=1,plot=FALSE)$omega.tot</code></pre>
+<h2>Đọc thêm</h2>
+<ul><li><a href="https://vneconomics.com/ai-phan-tich-nhan-to-efa/">Dùng AI đọc kết quả EFA nên giữ lại bao nhiêu nhân tố?</a></li><li><a href="https://vneconomics.com/ai-lam-sach-du-lieu-khao-sat/">Dùng AI làm sạch dữ liệu khảo sát và kiểm tra biến đảo chiều</a></li></ul>

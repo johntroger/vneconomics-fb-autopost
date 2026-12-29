@@ -1,0 +1,40 @@
+<p>Một trợ lý AI thấy hai giá trị riêng lớn hơn một và đề nghị giữ hai nhân tố. Để kiểm tra, hãy yêu cầu nó chỉ rõ ma trận nào tạo ra các giá trị đó. PCA xét tổng phương sai, còn phân tích nhân tố khám phá tìm cấu trúc phương sai chung.</p>
+<h2>Đối chiếu ba nguồn bằng chứng</h2>
+<p>Dùng lại 240 dòng và tám biến đã chỉnh chiều ở bài Alpha. Với tương quan Pearson, KMO bằng 0,791 và kiểm định Bartlett cho χ² xấp xỉ 710,36 với 28 bậc tự do, p nhỏ hơn 0,001. Các chỉ số này không quyết định số nhân tố. Trên ma trận đầy đủ, hai giá trị riêng đầu là 2,81 và 2,44 rồi giảm xuống 0,77. Trong phân tích song song, thay đường chéo bằng bình phương tương quan bội, hoán vị độc lập từng cột 500 lần. Chỉ hai giá trị riêng đầu vượt phân vị 95% tương ứng.</p>
+<h2>Cách kiểm tra</h2>
+<p>Trích hai nhân tố bằng phương pháp trục chính và xoay Varimax không chuẩn hóa Kaiser vì ví dụ tạo hai nguồn độc lập. Nếu lý thuyết cho phép liên hệ, thử xoay xiên. Đọc cả hai tải trên mỗi hàng để phát hiện tải chéo. Thử lệnh “Nêu biến hỗ trợ từng nhân tố, điểm yếu và cách đặt tên khác. Không suy ra ý nghĩa từ mã biến.” Nhóm A mô phỏng dễ sử dụng, nhóm B là hỗ trợ. A4 có tải thấp hơn các câu cùng nhóm. Với dữ liệu thứ bậc thực, nên kiểm tra độ nhạy theo loại tương quan trước khi kết luận.</p>
+<figure><img src="images/ai-phan-tich-nhan-to-efa-scree.webp" alt="Biểu đồ Scree giảm mạnh sau vị trí hai"><figcaption>Trục ngang là thứ tự, trục dọc là giá trị riêng của ma trận tương quan đầy đủ. Dữ liệu giả lập.</figcaption></figure><table><thead><tr><th>Vị trí</th><th>Quan sát</th><th>Phân vị 95%</th></tr></thead><tbody><tr><td>1</td><td>2.295</td><td>0.425</td></tr><tr><td>2</td><td>1.899</td><td>0.281</td></tr><tr><td>3</td><td>0.005</td><td>0.187</td></tr><tr><td>4</td><td>-0.052</td><td>0.096</td></tr><tr><td>5</td><td>-0.100</td><td>0.028</td></tr><tr><td>6</td><td>-0.120</td><td>-0.038</td></tr><tr><td>7</td><td>-0.152</td><td>-0.101</td></tr><tr><td>8</td><td>-0.182</td><td>-0.169</td></tr></tbody></table><table><thead><tr><th>Biến</th><th>Nhân tố 1</th><th>Nhân tố 2</th></tr></thead><tbody><tr><td>A1</td><td>0.796</td><td>0.064</td></tr><tr><td>A2</td><td>0.826</td><td>-0.008</td></tr><tr><td>A3</td><td>0.732</td><td>-0.010</td></tr><tr><td>A4</td><td>0.441</td><td>0.030</td></tr><tr><td>B1</td><td>-0.017</td><td>0.782</td></tr><tr><td>B2</td><td>0.038</td><td>0.753</td></tr><tr><td>B3</td><td>0.023</td><td>0.784</td></tr><tr><td>B4</td><td>0.026</td><td>0.757</td></tr></tbody></table><p>Mã R dùng bộ sinh hoán vị khác nên ngưỡng có thể dao động nhẹ. Thứ tự và dấu của các cột tải có thể đổi.</p><h3>Tái tạo dữ liệu và kiểm tra bằng R</h3><p>Cần gói psych. Chạy trong thư mục mới vì mã ghi tệp demo.csv.</p><pre><code>s = 17
+u = numeric(14400)
+for(i in seq_along(u)){
+  s = (16807*s) %% 2147483647
+  u[i] = s/2147483647
+}
+Z = matrix(colSums(matrix(u,6))-3,240)
+X = Z[,rep(1:2, each=4)]
+X[,4] = 0.32*X[,4]
+X = round(3+1.25*(X+0.7*Z[,3:10]))
+X[X &lt; 1] = 1
+X[X &gt; 5] = 5
+colnames(X) = c(paste0("A",1:4),paste0("B",1:4))
+raw = X
+raw[,3] = 6-X[,3]
+write.csv(raw,"demo.csv",row.names=FALSE)
+X[,3] = 6-raw[,3]
+R = cor(X)
+psych::KMO(R)
+psych::cortest.bartlett(R,n=240)
+plot(eigen(R)$values,type="b")
+ev = function(x){
+  m = cor(x)
+  diag(m) = 1-1/diag(solve(m))
+  eigen(m,symmetric=TRUE)$values
+}
+set.seed(78)
+b = replicate(500,ev(apply(X,2,sample)))
+cbind(ev(X),apply(b,1,quantile,0.95))
+fit = psych::fa(R, nfactors=2, n.obs=240,
+  fm="pa",rotate="none",max.iter=500)
+stats::varimax(unclass(fit$loadings),
+  normalize=FALSE)$loadings</code></pre>
+<h2>Đọc thêm</h2>
+<ul><li><a href="https://vneconomics.com/ai-cronbach-alpha/">AI đề nghị loại biến để tăng Cronbach’s Alpha, có nên làm theo?</a></li><li><a href="https://vneconomics.com/ai-xay-dung-thang-do/">Dùng AI xây dựng thang đo và kiểm tra giá trị nội dung</a></li></ul>

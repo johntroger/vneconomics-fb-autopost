@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "gia-han-thanh-toan-that-bai",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2026-12-29T18:46:40+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Gia hạn thất bại có đồng nghĩa với mất khách thuê bao?",
+    "en": "Does a failed renewal mean a lost subscriber?",
+    "zh": "续费扣款失败是否意味着客户流失？"
+  },
+  "excerpt": {
+    "vi": "Theo dõi từng hóa đơn từ lần thu tiền thất bại đến khi thanh toán lại, hủy dịch vụ hoặc hết thời gian xử lý để đo tỷ lệ phục hồi.",
+    "en": "Track individual invoices through retries, payment updates and cancellation to measure recovery without counting repeated attempts twice.",
+    "zh": "跟踪每张账单的重试、更新付款方式及取消情况，计算恢复率，避免把多次扣款尝试重复算作流失。"
+  },
+  "tldr": {
+    "vi": "Một khách vẫn muốn dùng phần mềm nhưng thẻ đã hết hạn. Người khác chủ động tắt gia hạn. Nếu chỉ nhìn số thuê bao ngừng hoạt động cuối tháng, doanh nghiệp khó biết nên sửa trải nghiệm thanh toán hay cải thiện sản phẩm.",
+    "en": "One subscriber wants to keep using the software but has an expired card. Another deliberately turns off renewal. A month-end count of inactive subscriptions cannot tell the team whether to fix checkout or improve the product.",
+    "zh": "一位用户仍想使用软件，但卡已过期。另一位主动关闭续费。只看月底停用人数，难以判断应该改善付款体验还是产品本身。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Gia hạn thất bại có đồng nghĩa với mất khách thuê bao?",
+      "en": "Does a failed renewal mean a lost subscriber?",
+      "zh": "续费扣款失败是否意味着客户流失？"
+    },
+    "description": {
+      "vi": "Theo dõi từng hóa đơn từ lần thu tiền thất bại đến khi thanh toán lại, hủy dịch vụ hoặc hết thời gian xử lý để đo tỷ lệ phục hồi.",
+      "en": "Track individual invoices through retries, payment updates and cancellation to measure recovery without counting repeated attempts twice.",
+      "zh": "跟踪每张账单的重试、更新付款方式及取消情况，计算恢复率，避免把多次扣款尝试重复算作流失。"
+    }
+  },
+  "featured_image": {
+    "file": "gia-han-thanh-toan-that-bai-cover.webp",
+    "alt": {
+      "vi": "Lịch gia hạn, thẻ thanh toán và mũi tên thử lại.",
+      "en": "A renewal calendar, payment card and retry arrows.",
+      "zh": "续费日历、支付卡和重试箭头。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Có bao nhiêu hóa đơn được thanh toán trong bảy ngày?",
+        "a": "45 hóa đơn sau thử lại cộng 15 sau cập nhật phương thức bằng 60 hóa đơn riêng biệt."
+      }
+    ],
+    "en": [
+      {
+        "q": "How many invoices were paid within seven days?",
+        "a": "Forty-five after retries plus fifteen after updates gives sixty distinct invoices."
+      }
+    ],
+    "zh": [
+      {
+        "q": "七天内结清多少张账单？",
+        "a": "重试成功45张，更新后15张，合计60张。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Thử lại thanh toán",
+        "publisher": "Stripe",
+        "url": "https://docs.stripe.com/billing/revenue-recovery/smart-retries",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "en": [
+      {
+        "title": "Automate payment retries",
+        "publisher": "Stripe",
+        "url": "https://docs.stripe.com/billing/revenue-recovery/smart-retries",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "zh": [
+      {
+        "title": "自动重试支付",
+        "publisher": "Stripe",
+        "url": "https://docs.stripe.com/billing/revenue-recovery/smart-retries",
+        "accessed_at": "2026-12-29"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Có bao nhiêu hóa đơn được thanh toán trong bảy ngày?",
+      "options": [
+        "15",
+        "40",
+        "60",
+        "45"
+      ],
+      "correctIndex": 2,
+      "explanation": "45 hóa đơn sau thử lại cộng 15 sau cập nhật phương thức bằng 60 hóa đơn riêng biệt.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "How many invoices were paid within seven days?",
+      "options": [
+        "15",
+        "40",
+        "60",
+        "45"
+      ],
+      "correctIndex": 2,
+      "explanation": "Forty-five after retries plus fifteen after updates gives sixty distinct invoices.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "七天内结清多少张账单？",
+      "options": [
+        "15",
+        "40",
+        "60",
+        "45"
+      ],
+      "correctIndex": 2,
+      "explanation": "重试成功45张，更新后15张，合计60张。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

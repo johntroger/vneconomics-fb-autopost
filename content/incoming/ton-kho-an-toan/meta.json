@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ton-kho-an-toan",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2026-12-29T18:46:40+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Tồn kho an toàn và điểm đặt hàng lại khác nhau thế nào?",
+    "en": "Safety stock and reorder points: How much should you hold?",
+    "zh": "安全库存与再订货点有什么区别？"
+  },
+  "excerpt": {
+    "vi": "Tính lượng dự phòng khi thời gian giao cố định và kiểm tra thời điểm đặt hàng bằng số tồn thực tế, hàng đang về và đơn còn nợ.",
+    "en": "Calculate a buffer for fixed lead times and check the reorder decision against on-hand stock, outstanding purchases and backorders.",
+    "zh": "在交货期固定时计算安全库存，结合在手库存、在途采购和积欠订单判断是否需要补货。"
+  },
+  "tldr": {
+    "vi": "Kho còn 450 hộp, mỗi ngày thường bán 100 hộp và nhà cung cấp giao sau bốn ngày. Có nên đặt ngay? Câu trả lời còn phụ thuộc vào mức dao động của nhu cầu và những lô hàng đã đặt trước đó.",
+    "en": "A warehouse has 450 boxes, sells about 100 daily and receives supplies after four days. Should it reorder? Demand variability and outstanding purchases can change the decision.",
+    "zh": "仓库还有450盒，平均每天卖100盒，供应商四天交货。是否立即订货还取决于需求波动和已经下达的订单。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Tồn kho an toàn và điểm đặt hàng lại khác nhau thế nào?",
+      "en": "Safety stock and reorder points: How much should you hold?",
+      "zh": "安全库存与再订货点有什么区别？"
+    },
+    "description": {
+      "vi": "Tính lượng dự phòng khi thời gian giao cố định và kiểm tra thời điểm đặt hàng bằng số tồn thực tế, hàng đang về và đơn còn nợ.",
+      "en": "Calculate a buffer for fixed lead times and check the reorder decision against on-hand stock, outstanding purchases and backorders.",
+      "zh": "在交货期固定时计算安全库存，结合在手库存、在途采购和积欠订单判断是否需要补货。"
+    }
+  },
+  "featured_image": {
+    "file": "ton-kho-an-toan-cover.webp",
+    "alt": {
+      "vi": "Nhân viên kiểm tra dãy thùng dự phòng trong kho.",
+      "en": "A worker checks reserve cartons on a warehouse shelf.",
+      "zh": "仓库人员检查货架上的备用纸箱。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Trong ví dụ, cần dự phòng bao nhiêu hộp?",
+        "a": "1,645 nhân 40 bằng 65,8, làm tròn lên 66. Mốc 466 là điểm đặt lại."
+      }
+    ],
+    "en": [
+      {
+        "q": "How many boxes form the safety buffer?",
+        "a": "1.645 times forty gives 65.8, rounded up to 66. The reorder point is 466."
+      }
+    ],
+    "zh": [
+      {
+        "q": "安全库存是多少盒？",
+        "a": "1.645乘40为65.8，向上取整为66，466是再订货点。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Peter King về tồn kho an toàn",
+        "publisher": "APICS",
+        "url": "https://web.mit.edu/2.810/www/files/readings/King_SafetyStock.pdf",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "en": [
+      {
+        "title": "Crack the code on safety stock",
+        "publisher": "APICS",
+        "url": "https://web.mit.edu/2.810/www/files/readings/King_SafetyStock.pdf",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "zh": [
+      {
+        "title": "安全库存计算",
+        "publisher": "APICS",
+        "url": "https://web.mit.edu/2.810/www/files/readings/King_SafetyStock.pdf",
+        "accessed_at": "2026-12-29"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Trong ví dụ, cần dự phòng bao nhiêu hộp?",
+      "options": [
+        "40",
+        "66",
+        "400",
+        "466"
+      ],
+      "correctIndex": 1,
+      "explanation": "1,645 nhân 40 bằng 65,8, làm tròn lên 66. Mốc 466 là điểm đặt lại.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "How many boxes form the safety buffer?",
+      "options": [
+        "40",
+        "66",
+        "400",
+        "466"
+      ],
+      "correctIndex": 1,
+      "explanation": "1.645 times forty gives 65.8, rounded up to 66. The reorder point is 466.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "安全库存是多少盒？",
+      "options": [
+        "40",
+        "66",
+        "400",
+        "466"
+      ],
+      "correctIndex": 1,
+      "explanation": "1.645乘40为65.8，向上取整为66，466是再订货点。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

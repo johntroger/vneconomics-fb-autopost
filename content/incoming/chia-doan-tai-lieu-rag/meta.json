@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "chia-doan-tai-lieu-rag",
+  "pillar_slug": "ai-cong-nghe",
+  "published_at": "2026-12-29T18:46:40+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Chia đoạn tài liệu RAG thế nào để AI tìm đủ bằng chứng?",
+    "en": "RAG chunking: Can your AI retrieve the whole rule?",
+    "zh": "RAG如何切分文档才能找全证据？"
+  },
+  "excerpt": {
+    "vi": "So sánh cách chia theo độ dài và theo tiêu đề bằng cùng bộ câu hỏi để phát hiện ngoại lệ bị tách khỏi quy tắc khi truy xuất.",
+    "en": "Compare fixed-length and heading-based chunks on matched questions to catch exceptions separated from the rules they qualify.",
+    "zh": "用同一批问题比较固定长度和按标题切分的效果，检查检索时是否把例外条款与主要规则分开。"
+  },
+  "tldr": {
+    "vi": "Quy định đổi hàng nằm cuối trang, còn ngoại lệ dành cho sản phẩm đặt riêng nằm đầu trang sau. Nếu hệ thống chỉ lấy đoạn chứa quy tắc chính, mô hình có thể đưa ra câu trả lời thiếu điều kiện dù tài liệu gốc rất rõ.",
+    "en": "A returns rule sits at the bottom of a page. Its custom-product exception starts on the next page. If retrieval brings back only the general rule, the answer may omit an important condition despite clear source material.",
+    "zh": "退换货规则在页尾，定制商品的例外在下一页开头。若只取回一般规则，即使原文清楚，回答也可能缺少重要条件。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Chia đoạn tài liệu RAG thế nào để AI tìm đủ bằng chứng?",
+      "en": "RAG chunking: Can your AI retrieve the whole rule?",
+      "zh": "RAG如何切分文档才能找全证据？"
+    },
+    "description": {
+      "vi": "So sánh cách chia theo độ dài và theo tiêu đề bằng cùng bộ câu hỏi để phát hiện ngoại lệ bị tách khỏi quy tắc khi truy xuất.",
+      "en": "Compare fixed-length and heading-based chunks on matched questions to catch exceptions separated from the rules they qualify.",
+      "zh": "用同一批问题比较固定长度和按标题切分的效果，检查检索时是否把例外条款与主要规则分开。"
+    }
+  },
+  "featured_image": {
+    "file": "chia-doan-tai-lieu-rag-cover.webp",
+    "alt": {
+      "vi": "Các phần tài liệu được nối với chip AI và kính lúp.",
+      "en": "Document sections connect to an AI chip and magnifier.",
+      "zh": "多个文档片段连接到芯片和放大镜。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Cách B tìm đủ bằng chứng cho bao nhiêu phần trăm câu hỏi?",
+        "a": "16 chia 20 bằng 80%. Đây là tỷ lệ truy xuất đủ bằng chứng trong bộ thử."
+      }
+    ],
+    "en": [
+      {
+        "q": "What percentage of questions had complete evidence under B?",
+        "a": "Sixteen out of twenty gives 80% retrieval coverage on this test."
+      }
+    ],
+    "zh": [
+      {
+        "q": "乙有多少比例的问题证据齐全？",
+        "a": "16除以20等于80%，衡量的是此次检索覆盖率。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Chia đoạn tài liệu trong RAG",
+        "publisher": "Microsoft Learn",
+        "url": "https://learn.microsoft.com/azure/architecture/ai-ml/guide/rag/rag-chunking-phase",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "en": [
+      {
+        "title": "RAG chunking phase",
+        "publisher": "Microsoft Learn",
+        "url": "https://learn.microsoft.com/azure/architecture/ai-ml/guide/rag/rag-chunking-phase",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "zh": [
+      {
+        "title": "文档切分阶段",
+        "publisher": "Microsoft Learn",
+        "url": "https://learn.microsoft.com/azure/architecture/ai-ml/guide/rag/rag-chunking-phase",
+        "accessed_at": "2026-12-29"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Cách B tìm đủ bằng chứng cho bao nhiêu phần trăm câu hỏi?",
+      "options": [
+        "80%",
+        "16%",
+        "60%",
+        "75%"
+      ],
+      "correctIndex": 0,
+      "explanation": "16 chia 20 bằng 80%. Đây là tỷ lệ truy xuất đủ bằng chứng trong bộ thử.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "What percentage of questions had complete evidence under B?",
+      "options": [
+        "80%",
+        "16%",
+        "60%",
+        "75%"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sixteen out of twenty gives 80% retrieval coverage on this test.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "乙有多少比例的问题证据齐全？",
+      "options": [
+        "80%",
+        "16%",
+        "60%",
+        "75%"
+      ],
+      "correctIndex": 0,
+      "explanation": "16除以20等于80%，衡量的是此次检索覆盖率。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

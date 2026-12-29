@@ -1,0 +1,34 @@
+<p>“Remove A4 to increase alpha.” Asking AI to maximize one number could discard the only question about finding older documents. Start with what each item measures and which direction its scores should run.</p>
+<h2>Check coding before judging the scale</h2>
+<p>The synthetic dataset has 240 rows with scores from one to five. Group A represents ease of use and B represents support. A3 describes difficulty and requires reversal by design. Raw alpha for A before reversal is −0.235. Subtracting A3 from six brings alpha to 0.794. Dropping A4 raises it to 0.827, yet A4 still correlates 0.402 with the sum of the other three items.</p>
+<h2>How to check</h2>
+<p>Try this prompt. “Separate coding errors from content differences in this table. Give evidence against dropping A4 and identify missing information.” Explore whether A4 captures a distinct facet through pilot interviews and factor analysis. Alpha cannot establish unidimensionality. When loadings differ, compare omega under a suitable model. Document the rationale for keeping or revising the item instead of automatically preferring the larger coefficient.</p>
+<table><thead><tr><th>Item</th><th>Corrected item-total</th><th>Alpha if removed</th></tr></thead><tbody><tr><td>A1</td><td>0.686</td><td>0.7</td></tr><tr><td>A2</td><td>0.705</td><td>0.689</td></tr><tr><td>A3</td><td>0.645</td><td>0.722</td></tr><tr><td>A4</td><td>0.402</td><td>0.827</td></tr></tbody></table><h3>Reproduce in R</h3><p>Requires psych. Run in a new folder because the script writes demo.csv.</p><pre><code>s = 17
+u = numeric(14400)
+for(i in seq_along(u)){
+  s = (16807*s) %% 2147483647
+  u[i] = s/2147483647
+}
+Z = matrix(colSums(matrix(u,6))-3,240)
+X = Z[,rep(1:2, each=4)]
+X[,4] = 0.32*X[,4]
+X = round(3+1.25*(X+0.7*Z[,3:10]))
+X[X &lt; 1] = 1
+X[X &gt; 5] = 5
+colnames(X) = c(paste0("A",1:4),paste0("B",1:4))
+raw = X
+raw[,3] = 6-X[,3]
+write.csv(raw,"demo.csv",row.names=FALSE)
+X[,3] = 6-raw[,3]
+A = X[,1:4]
+alpha = function(x){
+  k = ncol(x)
+  k/(k-1)*(1-sum(diag(cov(x)))/var(rowSums(x)))
+}
+alpha(raw[,1:4])
+alpha(A)
+sapply(1:4,function(j) c(
+  cor(A[,j],rowSums(A[,-j])),alpha(A[,-j])))
+psych::omega(A,nfactors=1,plot=FALSE)$omega.tot</code></pre>
+<h2>Related reading</h2>
+<ul><li><a href="https://vneconomics.com/en/ai-phan-tich-nhan-to-efa/">Using AI to interpret EFA: How many factors should you keep?</a></li><li><a href="https://vneconomics.com/en/ai-lam-sach-du-lieu-khao-sat/">AI-assisted survey cleaning: Verify reverse-coded items</a></li></ul>

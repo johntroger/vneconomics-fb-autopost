@@ -1,0 +1,40 @@
+<p>An AI assistant sees two eigenvalues above one and recommends two factors. Ask which matrix produced those numbers. PCA considers total variance, whereas exploratory factor analysis seeks a structure in shared variance.</p>
+<h2>Compare three sources of evidence</h2>
+<p>Reuse the 240 rows and eight direction-corrected items from the alpha example. Pearson correlations give KMO 0.791 and Bartlett’s approximate chi-square of 710.36 on 28 degrees of freedom, p below 0.001. Neither determines factor count. The full matrix starts at 2.81 and 2.44 before dropping to 0.77. For parallel analysis replace diagonal entries with squared multiple correlations and independently permute columns 500 times. Only two observed reduced eigenvalues exceed their respective 95th percentiles.</p>
+<h2>How to check</h2>
+<p>Extract two principal axis factors and apply varimax without Kaiser normalization because this example generates independent sources. Try oblique rotation if theory allows correlated factors. Inspect both loadings per row for cross-loadings. Prompt AI to “Identify supporting items, weaknesses and alternative labels. Never infer meaning from item codes.” A simulates ease of use and B support. A4 loads less strongly than its peers. With actual ordinal data, check sensitivity to correlation choice.</p>
+<figure><img src="images/ai-phan-tich-nhan-to-efa-scree.webp" alt="Scree plot drops after position two"><figcaption>Rank on the horizontal axis and full correlation eigenvalues on the vertical axis. Synthetic data.</figcaption></figure><table><thead><tr><th>Rank</th><th>Observed</th><th>95th percentile</th></tr></thead><tbody><tr><td>1</td><td>2.295</td><td>0.425</td></tr><tr><td>2</td><td>1.899</td><td>0.281</td></tr><tr><td>3</td><td>0.005</td><td>0.187</td></tr><tr><td>4</td><td>-0.052</td><td>0.096</td></tr><tr><td>5</td><td>-0.100</td><td>0.028</td></tr><tr><td>6</td><td>-0.120</td><td>-0.038</td></tr><tr><td>7</td><td>-0.152</td><td>-0.101</td></tr><tr><td>8</td><td>-0.182</td><td>-0.169</td></tr></tbody></table><table><thead><tr><th>Item</th><th>Factor 1</th><th>Factor 2</th></tr></thead><tbody><tr><td>A1</td><td>0.796</td><td>0.064</td></tr><tr><td>A2</td><td>0.826</td><td>-0.008</td></tr><tr><td>A3</td><td>0.732</td><td>-0.010</td></tr><tr><td>A4</td><td>0.441</td><td>0.030</td></tr><tr><td>B1</td><td>-0.017</td><td>0.782</td></tr><tr><td>B2</td><td>0.038</td><td>0.753</td></tr><tr><td>B3</td><td>0.023</td><td>0.784</td></tr><tr><td>B4</td><td>0.026</td><td>0.757</td></tr></tbody></table><p>R uses a different permutation generator, so thresholds may vary slightly. Loading columns may swap or reverse sign.</p><h3>Reproduce in R</h3><p>Requires psych. Run in a new folder because the script writes demo.csv.</p><pre><code>s = 17
+u = numeric(14400)
+for(i in seq_along(u)){
+  s = (16807*s) %% 2147483647
+  u[i] = s/2147483647
+}
+Z = matrix(colSums(matrix(u,6))-3,240)
+X = Z[,rep(1:2, each=4)]
+X[,4] = 0.32*X[,4]
+X = round(3+1.25*(X+0.7*Z[,3:10]))
+X[X &lt; 1] = 1
+X[X &gt; 5] = 5
+colnames(X) = c(paste0("A",1:4),paste0("B",1:4))
+raw = X
+raw[,3] = 6-X[,3]
+write.csv(raw,"demo.csv",row.names=FALSE)
+X[,3] = 6-raw[,3]
+R = cor(X)
+psych::KMO(R)
+psych::cortest.bartlett(R,n=240)
+plot(eigen(R)$values,type="b")
+ev = function(x){
+  m = cor(x)
+  diag(m) = 1-1/diag(solve(m))
+  eigen(m,symmetric=TRUE)$values
+}
+set.seed(78)
+b = replicate(500,ev(apply(X,2,sample)))
+cbind(ev(X),apply(b,1,quantile,0.95))
+fit = psych::fa(R, nfactors=2, n.obs=240,
+  fm="pa",rotate="none",max.iter=500)
+stats::varimax(unclass(fit$loadings),
+  normalize=FALSE)$loadings</code></pre>
+<h2>Related reading</h2>
+<ul><li><a href="https://vneconomics.com/en/ai-cronbach-alpha/">Should you drop an item when AI says alpha will rise?</a></li><li><a href="https://vneconomics.com/en/ai-xay-dung-thang-do/">Using AI to draft scale items and assess content validity</a></li></ul>

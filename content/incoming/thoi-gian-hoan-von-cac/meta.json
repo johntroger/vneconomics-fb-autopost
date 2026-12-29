@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "thoi-gian-hoan-von-cac",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2026-12-29T18:46:40+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Mất bao lâu để thu hồi chi phí thu hút khách hàng mới?",
+    "en": "CAC payback: When does a customer group recover its cost?",
+    "zh": "获客成本需要几个月才能收回？"
+  },
+  "excerpt": {
+    "vi": "Tính CAC Payback theo lãi đóng góp tích lũy của cùng nhóm khách và so với phép chia nhanh khi có người rời dịch vụ.",
+    "en": "Compare a simple acquisition payback ratio with cumulative monthly contribution from the same customers as subscribers leave.",
+    "zh": "跟踪同一批客户的累计贡献，比较简单回收期与部分客户退出后的实际结果，区分贡献和收款时间。"
+  },
+  "tldr": {
+    "vi": "Một dịch vụ chi 60 triệu đồng để có 100 khách trả phí. Mỗi khách mang về 150.000 đồng mỗi tháng sau chi phí phục vụ trực tiếp. Phép chia nhanh cho kết quả bốn tháng. Nhưng điều gì xảy ra khi một số người ngừng dùng từ tháng thứ hai?",
+    "en": "A service spends VND 60 million to acquire 100 paying customers. Each contributes 150,000 monthly after direct service costs. Simple division suggests four months. What happens when some customers leave from month two onward?",
+    "zh": "企业花6000万越南盾获得100位付费客户，每人扣除直接服务成本后每月贡献15万。简单计算需要四个月。若第二个月开始有人离开呢？"
+  },
+  "seo": {
+    "title": {
+      "vi": "Mất bao lâu để thu hồi chi phí thu hút khách hàng mới?",
+      "en": "CAC payback: When does a customer group recover its cost?",
+      "zh": "获客成本需要几个月才能收回？"
+    },
+    "description": {
+      "vi": "Tính CAC Payback theo lãi đóng góp tích lũy của cùng nhóm khách và so với phép chia nhanh khi có người rời dịch vụ.",
+      "en": "Compare a simple acquisition payback ratio with cumulative monthly contribution from the same customers as subscribers leave.",
+      "zh": "跟踪同一批客户的累计贡献，比较简单回收期与部分客户退出后的实际结果，区分贡献和收款时间。"
+    }
+  },
+  "featured_image": {
+    "file": "thoi-gian-hoan-von-cac-cover.webp",
+    "alt": {
+      "vi": "Các chồng tiền theo thời gian tiến tới mục tiêu hoàn vốn.",
+      "en": "Coin stacks rise toward a payback target beside a calendar.",
+      "zh": "逐渐增加的硬币堆接近日历旁的回收目标。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Cuối tháng nào lãi đóng góp tích lũy lần đầu vượt 60 triệu đồng?",
+        "a": "Cuối tháng bốn đạt 51,75 triệu và cuối tháng năm đạt 62,25 triệu."
+      }
+    ],
+    "en": [
+      {
+        "q": "Which month first closes above 60 million in cumulative contribution?",
+        "a": "Month four closes at 51.75 million and month five at 62.25 million."
+      }
+    ],
+    "zh": [
+      {
+        "q": "哪个月底累计贡献首次超过6000万？",
+        "a": "第四个月底为5175万，第五个月底为6225万。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Thời gian hoàn vốn thu hút khách hàng",
+        "publisher": "Stripe",
+        "url": "https://stripe.com/resources/more/what-is-the-cac-payback-period",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "en": [
+      {
+        "title": "What is the CAC payback period?",
+        "publisher": "Stripe",
+        "url": "https://stripe.com/resources/more/what-is-the-cac-payback-period",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "zh": [
+      {
+        "title": "获客成本回收期",
+        "publisher": "Stripe",
+        "url": "https://stripe.com/resources/more/what-is-the-cac-payback-period",
+        "accessed_at": "2026-12-29"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Cuối tháng nào lãi đóng góp tích lũy lần đầu vượt 60 triệu đồng?",
+      "options": [
+        "3",
+        "4",
+        "6",
+        "5"
+      ],
+      "correctIndex": 3,
+      "explanation": "Cuối tháng bốn đạt 51,75 triệu và cuối tháng năm đạt 62,25 triệu.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "Which month first closes above 60 million in cumulative contribution?",
+      "options": [
+        "3",
+        "4",
+        "6",
+        "5"
+      ],
+      "correctIndex": 3,
+      "explanation": "Month four closes at 51.75 million and month five at 62.25 million.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "哪个月底累计贡献首次超过6000万？",
+      "options": [
+        "3",
+        "4",
+        "6",
+        "5"
+      ],
+      "correctIndex": 3,
+      "explanation": "第四个月底为5175万，第五个月底为6225万。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

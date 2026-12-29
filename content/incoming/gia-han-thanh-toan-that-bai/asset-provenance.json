@@ -1,0 +1,10 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "VNEconomics editorial illustration wide landscape 1.91:1. subscription calendar, payment card with a small warning mark and retry arrows. Premium tactile layered paper diorama, warm ivory backdrop, navy teal coral, natural soft shadows, strong composition readable as thumbnail. Keep key objects central crop safe. No text letters numbers logos or watermark.",
+  "output": "images/gia-han-thanh-toan-that-bai-cover.webp",
+  "width": 1200,
+  "height": 630,
+  "quality": 86,
+  "bytes": 129420,
+  "format": "WebP"
+}

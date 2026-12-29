@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "email-vao-hop-thu-den",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2026-12-29T18:46:40+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Email báo gửi thành công, vì sao khách vẫn không thấy thư?",
+    "en": "Email marked delivered but missing from the inbox?",
+    "zh": "邮件显示已送达，顾客为何仍找不到？"
+  },
+  "excerpt": {
+    "vi": "Phân biệt thư được máy chủ chấp nhận với thư vào hộp thư đến và kiểm tra từng bước khi khách hàng báo không nhận được email.",
+    "en": "Separate server acceptance from inbox placement and trace a missing welcome message through delivery logs and recipient folders.",
+    "zh": "区分收件服务器接收与实际进入收件箱，沿发送日志和邮件文件夹排查欢迎邮件未被看见的原因。"
+  },
+  "tldr": {
+    "vi": "Khách vừa đăng ký nhưng không tìm thấy thư chào mừng. Phần mềm gửi thư lại báo đã giao. Hãy xác định chính xác trạng thái này được ghi nhận ở bước nào trước khi gửi thêm một bản giống hệt.",
+    "en": "A new subscriber cannot find the welcome message. Your sending platform marks it delivered. Establish exactly which event triggered that status before sending an identical copy.",
+    "zh": "新用户找不到欢迎邮件，发送平台却显示送达。再次发送前，先确定这个状态究竟对应哪个步骤。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Email báo gửi thành công, vì sao khách vẫn không thấy thư?",
+      "en": "Email marked delivered but missing from the inbox?",
+      "zh": "邮件显示已送达，顾客为何仍找不到？"
+    },
+    "description": {
+      "vi": "Phân biệt thư được máy chủ chấp nhận với thư vào hộp thư đến và kiểm tra từng bước khi khách hàng báo không nhận được email.",
+      "en": "Separate server acceptance from inbox placement and trace a missing welcome message through delivery logs and recipient folders.",
+      "zh": "区分收件服务器接收与实际进入收件箱，沿发送日志和邮件文件夹排查欢迎邮件未被看见的原因。"
+    }
+  },
+  "featured_image": {
+    "file": "email-vao-hop-thu-den-cover.webp",
+    "alt": {
+      "vi": "Phong thư phía trên hai khay phân loại có dấu kiểm và cảnh báo.",
+      "en": "An envelope above two sorting trays marked with a check and a warning.",
+      "zh": "邮件位于带有对勾和警告标记的两个分拣盒上方。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Bao nhiêu thư đang chờ thử lại?",
+        "a": "Có 20 thư đang chờ. Chưa thể cộng chúng vào nhóm được chấp nhận."
+      }
+    ],
+    "en": [
+      {
+        "q": "How many messages are still awaiting another attempt?",
+        "a": "Twenty remain pending and cannot yet count as accepted."
+      }
+    ],
+    "zh": [
+      {
+        "q": "有多少邮件仍在等待重试？",
+        "a": "20封尚未完成，不能算入已接收邮件。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Hướng dẫn người gửi thư",
+        "publisher": "Google",
+        "url": "https://support.google.com/mail/answer/81126",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "en": [
+      {
+        "title": "Email sender guidelines",
+        "publisher": "Google",
+        "url": "https://support.google.com/mail/answer/81126",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "zh": [
+      {
+        "title": "邮件发送指南",
+        "publisher": "Google",
+        "url": "https://support.google.com/mail/answer/81126",
+        "accessed_at": "2026-12-29"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Bao nhiêu thư đang chờ thử lại?",
+      "options": [
+        "20",
+        "30",
+        "50",
+        "950"
+      ],
+      "correctIndex": 0,
+      "explanation": "Có 20 thư đang chờ. Chưa thể cộng chúng vào nhóm được chấp nhận.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "How many messages are still awaiting another attempt?",
+      "options": [
+        "20",
+        "30",
+        "50",
+        "950"
+      ],
+      "correctIndex": 0,
+      "explanation": "Twenty remain pending and cannot yet count as accepted.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "有多少邮件仍在等待重试？",
+      "options": [
+        "20",
+        "30",
+        "50",
+        "950"
+      ],
+      "correctIndex": 0,
+      "explanation": "20封尚未完成，不能算入已接收邮件。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

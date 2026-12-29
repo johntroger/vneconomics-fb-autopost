@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ai-cham-diem-ai",
+  "pillar_slug": "ai-cong-nghe",
+  "published_at": "2026-12-29T18:46:40+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Dùng AI chấm AI, đổi thứ tự câu trả lời có làm đổi kết quả?",
+    "en": "AI as a judge: Does answer order change the winner?",
+    "zh": "用AI给AI打分，调换顺序会改变赢家吗？"
+  },
+  "excerpt": {
+    "vi": "Kiểm tra thiên lệch vị trí và độ dài khi dùng mô hình ngôn ngữ làm giám khảo, rồi đối chiếu các cặp bất đồng với người chấm.",
+    "en": "Test position and length bias in model-based evaluation, then compare unstable pairs and a sample of stable decisions with human judgments.",
+    "zh": "检查语言模型评审中的位置和篇幅偏差，请人工复核结果变化的样本及部分稳定样本，分开报告正确性与一致性。"
+  },
+  "tldr": {
+    "vi": "Hai nhóm đưa cùng một cặp câu trả lời cho giám khảo AI. Nhóm thứ nhất đặt câu A trước và A thắng. Nhóm thứ hai đảo vị trí thì B thắng. Muốn biết lỗi nằm ở đâu, hãy lưu cả nội dung được chọn lẫn vị trí nó xuất hiện.",
+    "en": "Two teams give an AI judge the same pair of answers. With A first, A wins. Reversing the order gives B the win. Record both the selected answer identity and where it appeared to understand the discrepancy.",
+    "zh": "两个团队把同一对回答交给AI评审。甲放前面时甲胜，换序后乙胜。要分析差异，必须同时记录获选回答的编号和位置。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Dùng AI chấm AI, đổi thứ tự câu trả lời có làm đổi kết quả?",
+      "en": "AI as a judge: Does answer order change the winner?",
+      "zh": "用AI给AI打分，调换顺序会改变赢家吗？"
+    },
+    "description": {
+      "vi": "Kiểm tra thiên lệch vị trí và độ dài khi dùng mô hình ngôn ngữ làm giám khảo, rồi đối chiếu các cặp bất đồng với người chấm.",
+      "en": "Test position and length bias in model-based evaluation, then compare unstable pairs and a sample of stable decisions with human judgments.",
+      "zh": "检查语言模型评审中的位置和篇幅偏差，请人工复核结果变化的样本及部分稳定样本，分开报告正确性与一致性。"
+    }
+  },
+  "featured_image": {
+    "file": "ai-cham-diem-ai-cover.webp",
+    "alt": {
+      "vi": "Robot cân hai thẻ trả lời trên hai đĩa cân.",
+      "en": "A robot weighs two answer cards on a balance scale.",
+      "zh": "机器人在天平上比较两张回答卡片。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Có bao nhiêu cặp đổi người thắng sau khi đảo vị trí?",
+        "a": "30 cặp trừ 24 cặp ổn định còn sáu cặp. Cần thử lặp để giải thích nguyên nhân."
+      }
+    ],
+    "en": [
+      {
+        "q": "How many pairs switched winners after reversal?",
+        "a": "Thirty minus 24 stable pairs leaves six switches. Repeated trials help investigate the cause."
+      }
+    ],
+    "zh": [
+      {
+        "q": "换序后有几对改变赢家？",
+        "a": "30减24等于6，仍需重复试验才能分析原因。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Đánh giá giám khảo AI",
+        "publisher": "Zheng et al.",
+        "url": "https://arxiv.org/abs/2306.05685",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "en": [
+      {
+        "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena",
+        "publisher": "Zheng et al.",
+        "url": "https://arxiv.org/abs/2306.05685",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "zh": [
+      {
+        "title": "语言模型评审研究",
+        "publisher": "Zheng et al.",
+        "url": "https://arxiv.org/abs/2306.05685",
+        "accessed_at": "2026-12-29"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Có bao nhiêu cặp đổi người thắng sau khi đảo vị trí?",
+      "options": [
+        "12",
+        "6",
+        "24",
+        "30"
+      ],
+      "correctIndex": 1,
+      "explanation": "30 cặp trừ 24 cặp ổn định còn sáu cặp. Cần thử lặp để giải thích nguyên nhân.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "How many pairs switched winners after reversal?",
+      "options": [
+        "12",
+        "6",
+        "24",
+        "30"
+      ],
+      "correctIndex": 1,
+      "explanation": "Thirty minus 24 stable pairs leaves six switches. Repeated trials help investigate the cause.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "换序后有几对改变赢家？",
+      "options": [
+        "12",
+        "6",
+        "24",
+        "30"
+      ],
+      "correctIndex": 1,
+      "explanation": "30减24等于6，仍需重复试验才能分析原因。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "roas-can-bien",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2026-12-29T18:46:40+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Tăng gấp đôi ngân sách quảng cáo, hãy tính ROAS cận biên",
+    "en": "Doubling ad spend? Check the return on the next increment",
+    "zh": "广告预算翻倍前先算边际广告回报"
+  },
+  "excerpt": {
+    "vi": "So doanh thu tăng thêm với phần ngân sách tăng thêm và dùng biên đóng góp để đánh giá quyết định mở rộng chiến dịch.",
+    "en": "Compare additional revenue with additional advertising spend and use contribution margins to decide whether scaling a campaign pays.",
+    "zh": "比较追加广告费和新增收入，再结合贡献率判断扩大投放能否增加收益，区分平均回报与边际回报。"
+  },
+  "tldr": {
+    "vi": "Chiến dịch đang tạo năm đồng doanh thu cho mỗi đồng quảng cáo. Giám đốc muốn tăng gấp đôi ngân sách. Để quyết định, đội marketing cần ước tính những đồng chi tiếp theo mang về bao nhiêu khi nhóm khách dễ tiếp cận đã thấy quảng cáo.",
+    "en": "A campaign generates five dollars in revenue per advertising dollar. Management wants to double spending. What can the next dollars achieve once the easiest audiences have already seen the campaign?",
+    "zh": "每花一元广告费带来五元收入，管理者想把预算翻倍。容易触达的顾客已经看过广告，下一笔钱能带来多少收益？"
+  },
+  "seo": {
+    "title": {
+      "vi": "Tăng gấp đôi ngân sách quảng cáo, hãy tính ROAS cận biên",
+      "en": "Doubling ad spend? Check the return on the next increment",
+      "zh": "广告预算翻倍前先算边际广告回报"
+    },
+    "description": {
+      "vi": "So doanh thu tăng thêm với phần ngân sách tăng thêm và dùng biên đóng góp để đánh giá quyết định mở rộng chiến dịch.",
+      "en": "Compare additional revenue with additional advertising spend and use contribution margins to decide whether scaling a campaign pays.",
+      "zh": "比较追加广告费和新增收入，再结合贡献率判断扩大投放能否增加收益，区分平均回报与边际回报。"
+    }
+  },
+  "featured_image": {
+    "file": "roas-can-bien-cover.webp",
+    "alt": {
+      "vi": "Các chồng tiền tăng dần bên cạnh đường doanh thu dần nằm ngang.",
+      "en": "Rising coin stacks beside a revenue curve that flattens.",
+      "zh": "金币堆逐渐升高，收入曲线趋于平缓。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "ROAS trên phần chi tăng thêm trong ví dụ là bao nhiêu lần?",
+        "a": "Doanh thu tăng 15 triệu chia ngân sách tăng 10 triệu bằng 1,5 lần."
+      }
+    ],
+    "en": [
+      {
+        "q": "What is the return across the additional spend?",
+        "a": "Divide fifteen million of additional revenue by ten million of additional spend."
+      }
+    ],
+    "zh": [
+      {
+        "q": "追加部分回报是多少倍？",
+        "a": "新增收入1500万除以追加费用1000万，得到1.5倍。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Thuật ngữ hiệu quả cận biên",
+        "publisher": "Google Meridian",
+        "url": "https://developers.google.com/meridian/docs/basics/glossary",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "en": [
+      {
+        "title": "Meridian glossary",
+        "publisher": "Google Meridian",
+        "url": "https://developers.google.com/meridian/docs/basics/glossary",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "zh": [
+      {
+        "title": "边际回报术语",
+        "publisher": "Google Meridian",
+        "url": "https://developers.google.com/meridian/docs/basics/glossary",
+        "accessed_at": "2026-12-29"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "ROAS trên phần chi tăng thêm trong ví dụ là bao nhiêu lần?",
+      "options": [
+        "3,25",
+        "5",
+        "6,5",
+        "1,5"
+      ],
+      "correctIndex": 3,
+      "explanation": "Doanh thu tăng 15 triệu chia ngân sách tăng 10 triệu bằng 1,5 lần.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "What is the return across the additional spend?",
+      "options": [
+        "3.25",
+        "5",
+        "6.5",
+        "1.5"
+      ],
+      "correctIndex": 3,
+      "explanation": "Divide fifteen million of additional revenue by ten million of additional spend.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "追加部分回报是多少倍？",
+      "options": [
+        "3.25",
+        "5",
+        "6.5",
+        "1.5"
+      ],
+      "correctIndex": 3,
+      "explanation": "新增收入1500万除以追加费用1000万，得到1.5倍。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

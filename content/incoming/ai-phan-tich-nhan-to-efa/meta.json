@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ai-phan-tich-nhan-to-efa",
+  "pillar_slug": "nghien-cuu-khoa-hoc",
+  "published_at": "2026-12-29T18:46:40+07:00",
+  "reading_minutes": 4,
+  "title": {
+    "vi": "Dùng AI đọc kết quả EFA nên giữ lại bao nhiêu nhân tố?",
+    "en": "Using AI to interpret EFA: How many factors should you keep?",
+    "zh": "用AI解读探索性因子分析时应保留几个因子？"
+  },
+  "excerpt": {
+    "vi": "Đối chiếu biểu đồ Scree, phân tích song song và ma trận tải nhân tố bằng dữ liệu giả lập để kiểm tra đề xuất của AI.",
+    "en": "Check an AI recommendation against a scree plot, parallel analysis and factor loadings computed from a reproducible synthetic dataset.",
+    "zh": "用可复现模拟数据对照碎石图、平行分析和因子载荷，检查人工智能建议的因子数量是否有证据支持。"
+  },
+  "tldr": {
+    "vi": "Một trợ lý AI thấy hai giá trị riêng lớn hơn một và đề nghị giữ hai nhân tố. Để kiểm tra, hãy yêu cầu nó chỉ rõ ma trận nào tạo ra các giá trị đó. PCA xét tổng phương sai, còn phân tích nhân tố khám phá tìm cấu trúc phương sai chung.",
+    "en": "An AI assistant sees two eigenvalues above one and recommends two factors. Ask which matrix produced those numbers. PCA considers total variance, whereas exploratory factor analysis seeks a structure in shared variance.",
+    "zh": "AI看到两个特征值大于一便建议保留两个因子。先问它用了哪个矩阵。主成分分析考虑总方差，探索性因子分析关注共同方差结构。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Dùng AI đọc kết quả EFA nên giữ lại bao nhiêu nhân tố?",
+      "en": "Using AI to interpret EFA: How many factors should you keep?",
+      "zh": "用AI解读探索性因子分析时应保留几个因子？"
+    },
+    "description": {
+      "vi": "Đối chiếu biểu đồ Scree, phân tích song song và ma trận tải nhân tố bằng dữ liệu giả lập để kiểm tra đề xuất của AI.",
+      "en": "Check an AI recommendation against a scree plot, parallel analysis and factor loadings computed from a reproducible synthetic dataset.",
+      "zh": "用可复现模拟数据对照碎石图、平行分析和因子载荷，检查人工智能建议的因子数量是否有证据支持。"
+    }
+  },
+  "featured_image": {
+    "file": "ai-phan-tich-nhan-to-efa-cover.webp",
+    "alt": {
+      "vi": "Nhà nghiên cứu xem các biến quan sát được xếp thành hai nhóm.",
+      "en": "A researcher examines observed variables grouped into two clusters.",
+      "zh": "研究者查看分为两组的观测变量。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [
+    {
+      "file": "ai-phan-tich-nhan-to-efa-scree.webp",
+      "alt": {
+        "vi": "Biểu đồ Scree của tám biến giả lập",
+        "en": "Scree plot for eight simulated items",
+        "zh": "八个模拟条目的碎石图"
+      },
+      "caption": {
+        "vi": "Giá trị riêng của ma trận tương quan đầy đủ",
+        "en": "Full correlation matrix eigenvalues",
+        "zh": "完整相关矩阵特征值"
+      }
+    }
+  ],
+  "faq": {
+    "vi": [
+      {
+        "q": "Bao nhiêu giá trị riêng của ma trận rút gọn vượt ngưỡng mô phỏng?",
+        "a": "Hai vị trí đầu vượt ngưỡng. Kết quả chỉ minh họa trên bộ dữ liệu giả lập."
+      }
+    ],
+    "en": [
+      {
+        "q": "How many reduced eigenvalues exceed the simulated thresholds?",
+        "a": "Only positions one and two exceed the thresholds in this simulation."
+      }
+    ],
+    "zh": [
+      {
+        "q": "几个约化矩阵特征值超过模拟阈值？",
+        "a": "本例只有前两项超过阈值。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Xác định số nhân tố trong EFA",
+        "publisher": "PubMed Central",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7047263/",
+        "accessed_at": "2026-12-29"
+      },
+      {
+        "title": "Tài liệu gói psych",
+        "publisher": "CRAN",
+        "url": "https://cran.r-project.org/web/packages/psych/psych.pdf",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "en": [
+      {
+        "title": "Factor retention in exploratory factor analysis",
+        "publisher": "PubMed Central",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7047263/",
+        "accessed_at": "2026-12-29"
+      },
+      {
+        "title": "Psychometric procedures in R",
+        "publisher": "CRAN",
+        "url": "https://cran.r-project.org/web/packages/psych/psych.pdf",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "zh": [
+      {
+        "title": "探索性因子分析中的因子保留",
+        "publisher": "PubMed Central",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7047263/",
+        "accessed_at": "2026-12-29"
+      },
+      {
+        "title": "心理测量统计工具",
+        "publisher": "CRAN",
+        "url": "https://cran.r-project.org/web/packages/psych/psych.pdf",
+        "accessed_at": "2026-12-29"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Bao nhiêu giá trị riêng của ma trận rút gọn vượt ngưỡng mô phỏng?",
+      "options": [
+        "1",
+        "3",
+        "2",
+        "8"
+      ],
+      "correctIndex": 2,
+      "explanation": "Hai vị trí đầu vượt ngưỡng. Kết quả chỉ minh họa trên bộ dữ liệu giả lập.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "How many reduced eigenvalues exceed the simulated thresholds?",
+      "options": [
+        "1",
+        "3",
+        "2",
+        "8"
+      ],
+      "correctIndex": 2,
+      "explanation": "Only positions one and two exceed the thresholds in this simulation.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "几个约化矩阵特征值超过模拟阈值？",
+      "options": [
+        "1",
+        "3",
+        "2",
+        "8"
+      ],
+      "correctIndex": 2,
+      "explanation": "本例只有前两项超过阈值。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "trang-mo-coi-seo",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2026-12-29T18:46:40+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Trang mồ côi trong SEO nằm ở đâu trên website của bạn?",
+    "en": "Find orphan pages that readers cannot reach from your homepage",
+    "zh": "如何找出网站中没有内部链接的孤立页面？"
+  },
+  "excerpt": {
+    "vi": "So sánh sitemap với kết quả lần theo liên kết nội bộ để tìm bài người đọc khó tiếp cận và quyết định có nên nối lại đường dẫn.",
+    "en": "Compare a sitemap with an internal link crawl to identify isolated articles and decide where to restore useful navigation paths.",
+    "zh": "对照站点地图和从首页沿链接抓取的结果，找到读者难以访问的文章，判断应从哪个页面恢复入口。"
+  },
+  "tldr": {
+    "vi": "Một bài hướng dẫn vẫn mở được khi dán địa chỉ vào trình duyệt. Nhưng người đọc bắt đầu từ trang chủ không thể lần theo bất kỳ liên kết nào để tới đó. Trang như vậy có thể đã mất đường dẫn khi website đổi danh mục.",
+    "en": "A tutorial loads when someone pastes its address into a browser. Yet a reader starting on the homepage cannot reach it through any link. A category redesign may have removed its only route.",
+    "zh": "粘贴网址可以打开教程，从首页却找不到通往它的链接。改版时可能删掉了唯一入口。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Trang mồ côi trong SEO nằm ở đâu trên website của bạn?",
+      "en": "Find orphan pages that readers cannot reach from your homepage",
+      "zh": "如何找出网站中没有内部链接的孤立页面？"
+    },
+    "description": {
+      "vi": "So sánh sitemap với kết quả lần theo liên kết nội bộ để tìm bài người đọc khó tiếp cận và quyết định có nên nối lại đường dẫn.",
+      "en": "Compare a sitemap with an internal link crawl to identify isolated articles and decide where to restore useful navigation paths.",
+      "zh": "对照站点地图和从首页沿链接抓取的结果，找到读者难以访问的文章，判断应从哪个页面恢复入口。"
+    }
+  },
+  "featured_image": {
+    "file": "trang-mo-coi-seo-cover.webp",
+    "alt": {
+      "vi": "Kính lúp soi một trang đứng riêng bên cạnh sơ đồ website.",
+      "en": "A magnifier highlights a page outside the site tree.",
+      "zh": "放大镜突出网站结构之外的一个页面。"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Sau khi tìm lại 12 trang, còn bao nhiêu địa chỉ cần kiểm tra?",
+        "a": "500 trừ 470 rồi trừ 12 còn 18 địa chỉ. Cần kiểm tra trước khi kết luận."
+      }
+    ],
+    "en": [
+      {
+        "q": "How many candidates remain after recovering twelve pages?",
+        "a": "Subtract 470 and then twelve from 500 to obtain eighteen candidates."
+      }
+    ],
+    "zh": [
+      {
+        "q": "找回12页后还有多少网址待查？",
+        "a": "500减470再减12，剩18个候选网址。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Tìm trang mồ côi",
+        "publisher": "Screaming Frog",
+        "url": "https://www.screamingfrog.co.uk/seo-spider/tutorials/find-orphan-pages/",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "en": [
+      {
+        "title": "How to find orphan pages",
+        "publisher": "Screaming Frog",
+        "url": "https://www.screamingfrog.co.uk/seo-spider/tutorials/find-orphan-pages/",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "zh": [
+      {
+        "title": "查找孤立页面",
+        "publisher": "Screaming Frog",
+        "url": "https://www.screamingfrog.co.uk/seo-spider/tutorials/find-orphan-pages/",
+        "accessed_at": "2026-12-29"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Sau khi tìm lại 12 trang, còn bao nhiêu địa chỉ cần kiểm tra?",
+      "options": [
+        "12",
+        "30",
+        "18",
+        "42"
+      ],
+      "correctIndex": 2,
+      "explanation": "500 trừ 470 rồi trừ 12 còn 18 địa chỉ. Cần kiểm tra trước khi kết luận.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "How many candidates remain after recovering twelve pages?",
+      "options": [
+        "12",
+        "30",
+        "18",
+        "42"
+      ],
+      "correctIndex": 2,
+      "explanation": "Subtract 470 and then twelve from 500 to obtain eighteen candidates.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "找回12页后还有多少网址待查？",
+      "options": [
+        "12",
+        "30",
+        "18",
+        "42"
+      ],
+      "correctIndex": 2,
+      "explanation": "500减470再减12，剩18个候选网址。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}
