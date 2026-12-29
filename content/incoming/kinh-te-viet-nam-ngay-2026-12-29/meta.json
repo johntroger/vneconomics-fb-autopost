@@ -1,0 +1,342 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "kinh-te-viet-nam-ngay-2026-12-29",
+  "pillar_slug": "tin-kinh-te-viet-nam",
+  "published_at": "2026-12-29T07:35:00+07:00",
+  "reading_minutes": 4,
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-29",
+    "period_range": {
+      "from": "2026-12-29",
+      "to": "2026-12-29"
+    },
+    "focus_tags": [
+      "chung-khoan-bds",
+      "lam-phat-gia-ca",
+      "tien-te-ngan-hang",
+      "doanh-nghiep-chinh-sach"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "VN-Index chốt 28/12",
+          "en": "VN-Index, 28 Dec close",
+          "zh": "VN指数12月28日收盘"
+        },
+        "value": "1,556.94",
+        "change": {
+          "vi": "-1,03% (-16,20 điểm)",
+          "en": "-1.03% (-16.20 pts)",
+          "zh": "-1.03% (-16.20点)"
+        },
+        "trend": "down"
+      },
+      {
+        "label": {
+          "vi": "Vàng SJC bán ra",
+          "en": "SJC gold bar sell",
+          "zh": "SJC金条卖出价"
+        },
+        "value": "134.4M VND",
+        "change": {
+          "vi": "-1,1 triệu đồng/lượng",
+          "en": "-1.1M VND per tael",
+          "zh": "每两跌110万越盾"
+        },
+        "trend": "down"
+      },
+      {
+        "label": {
+          "vi": "USD bán Vietcombank",
+          "en": "Vietcombank USD sell",
+          "zh": "越南外贸银行美元卖价"
+        },
+        "value": "26,160 VND",
+        "change": {
+          "vi": "+70 đồng so với 28/12",
+          "en": "+70 VND vs 28 Dec",
+          "zh": "较12月28日涨70盾"
+        },
+        "trend": "up"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "vnindex-22-28-12",
+      "type": "line",
+      "title": {
+        "vi": "VN-Index qua năm phiên đến ngày hợp nhất HOSE 28/12/2026",
+        "en": "Five VN-Index closes through the 28 December 2026 HOSE merger session",
+        "zh": "截至2026年12月28日HOSE合并首日的五个交易日VN指数走势"
+      },
+      "unit": {
+        "vi": "Điểm",
+        "en": "Points",
+        "zh": "指数点位"
+      },
+      "x_labels": {
+        "vi": [
+          "22/12",
+          "23/12",
+          "24/12",
+          "25/12",
+          "28/12"
+        ],
+        "en": [
+          "22 Dec",
+          "23 Dec",
+          "24 Dec",
+          "25 Dec",
+          "28 Dec"
+        ],
+        "zh": [
+          "12月22日",
+          "12月23日",
+          "12月24日",
+          "12月25日",
+          "12月28日"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Đóng cửa VN-Index",
+            "en": "VN-Index close",
+            "zh": "VN指数收盘"
+          },
+          "values": [
+            1619.59,
+            1605.59,
+            1571.11,
+            1573.14,
+            1556.94
+          ]
+        }
+      ],
+      "source": {
+        "vi": "HOSE và Báo Tin tức, chốt phiên 28/12/2026",
+        "en": "HOSE and Vietnam News Agency (Bao Tin Tuc), 28 December 2026 close",
+        "zh": "胡志明市交易所与越通社《新闻报》，2026年12月28日收盘数据"
+      },
+      "as_of": "2026-12-28"
+    }
+  ],
+  "title": {
+    "vi": "Kinh tế 29/12: VN-Index giảm 16,2 điểm ngày đầu hợp nhất HOSE, vàng SJC hạ 1,1 triệu đồng",
+    "en": "Vietnam, 29 December: VN-Index drops 16.2 pts on HOSE merger debut, SJC gold falls 1.1M VND",
+    "zh": "越南12月29日经济晨报：HOSE合并首日VN指数跌16.2点，SJC金条下调110万盾"
+  },
+  "excerpt": {
+    "vi": "Phiên đầu tiên HOSE đón 299 cổ phiếu từ HNX, VN-Index giảm 16,20 điểm xuống 1.556,94 điểm dù khối ngoại mua ròng 177 tỷ đồng. Sáng 29/12, vàng SJC giảm 1,1 triệu đồng còn USD tăng 70 đồng.",
+    "en": "In HOSE’s first session with 299 transferred HNX stocks, the VN-Index fell 16.20 points to 1,556.94 despite VND 177B in foreign net buying. SJC gold fell VND 1.1m/tael while USD rose VND 70.",
+    "zh": "HOSE接收HNX 299只股票首日，VN指数下跌16.20点至1,556.94点，外资净买入1,770亿越盾。12月29日早间SJC金条跌110万盾，美元涨70盾。"
+  },
+  "tldr": {
+    "vi": "VN-Index đóng cửa 1.556,94 điểm (-1,03%) trong phiên đầu vận hành 712 mã cổ phiếu hợp nhất trên HOSE; khối ngoại và tự doanh đều mua ròng. Sáng 29/12, vàng SJC giảm mạnh về 130,4 – 134,4 triệu đồng/lượng, còn USD Vietcombank tăng 70 đồng lên 26.160 đồng.",
+    "en": "The VN-Index closed at 1,556.94 (-1.03%) on the debut of HOSE’s unified 712-stock board as foreign and proprietary desks bought net. On 29 December, SJC gold dropped to VND 130.4m–134.4m while Vietcombank USD rose VND 70 to VND 26,160.",
+    "zh": "HOSE合并712只股票首日VN指数收于1,556.94点（-1.03%），外资与自营同步净买入。29日早间SJC金条跌至1.304亿–1.344亿越盾/两，外贸银行美元涨70盾至26,160越盾。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Kinh tế 29/12: VN-Index 1.556,94 điểm, vàng SJC giảm 1,1 triệu",
+      "en": "Vietnam, 29 Dec: VN-Index 1,556.94, SJC gold drops 1.1M VND",
+      "zh": "越南12月29日经济晨报：VN指数1,556.94点，SJC金条跌110万盾"
+    },
+    "description": {
+      "vi": "VN-Index lùi về 1.556,94 điểm ngày đầu hợp nhất HOSE – HNX, thanh khoản 13.802 tỷ đồng. Vàng SJC giảm về 134,4 triệu đồng/lượng, USD Vietcombank lên 26.160 đồng.",
+      "en": "VN-Index slips to 1,556.94 on HOSE–HNX merger debut with VND 13,802B turnover. SJC gold drops to VND 134.4m/tael while Vietcombank USD rises to VND 26,160.",
+      "zh": "HOSE合并首日VN指数跌至1,556.94点，成交138,020亿越盾。SJC金条降至1.344亿越盾/两，外贸银行美元升至26,160越盾。"
+    }
+  },
+  "featured_image": {
+    "file": "kinh-te-viet-nam-ngay-2026-12-29-cover.png",
+    "alt": {
+      "vi": "Minh họa khái niệm đô thị, cầu và cảng hàng hóa cho bản tin kinh tế Việt Nam.",
+      "en": "Conceptual illustration of a city, bridge and cargo port for a Vietnam economy briefing.",
+      "zh": "越南经济简报的城市、桥梁与货运港口概念插图。"
+    },
+    "caption": {
+      "vi": "Minh họa đồ họa: VNEconomics; không mô tả một dự án thực tế và không chứa số liệu.",
+      "en": "Graphic illustration by VNEconomics; not a depiction of an actual project and contains no data.",
+      "zh": "VNEconomics绘制的概念插图，不代表实际项目，也不包含统计数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Khối ngoại và tự doanh giao dịch thế nào trong phiên hợp nhất HOSE ngày 28/12/2026?",
+        "a": "Dù VN-Index giảm 16,20 điểm, cả hai nhóm tổ chức đều quay lại mua ròng: khối ngoại mua ròng khoảng 177 tỷ đồng trên HOSE (hơn 188 tỷ toàn thị trường) và tự doanh mua ròng hơn 285 tỷ đồng."
+      }
+    ],
+    "en": [
+      {
+        "q": "How did foreign and proprietary investors trade during the 28 December HOSE merger debut?",
+        "a": "Despite the 16.20-point drop in the VN-Index, both institutional groups were net buyers: foreign investors bought roughly VND 177B net on HOSE and proprietary desks bought over VND 285B net."
+      }
+    ],
+    "zh": [
+      {
+        "q": "12月28日HOSE合并首日外资与券商自营表现如何？",
+        "a": "尽管VN指数下跌16.20点，两类机构均呈净买入：外资在HOSE净买入约1,770亿越盾，券商自营净买入逾2,850亿越盾。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "url": "https://baotintuc.vn/vn-index-giam-hon-16-diem-trong-ngay-dau-hose-tiep-nhan-co-phieu-tu-hnx-post1414594.html",
+        "publisher": "Báo Tin tức (TTXVN)",
+        "title": "VN-Index giảm hơn 16 điểm ngày đầu HOSE tiếp nhận cổ phiếu từ HNX",
+        "accessed_at": "2026-12-29"
+      },
+      {
+        "url": "https://kinhtexaydung.petrotimes.vn/tin-nhanh-chung-khoan-ngay-28-12-vn-index-mat-hon-16-diem-trong-ngay-hose-don-299-co-phieu-tu-hnx-750029.html",
+        "publisher": "PetroTimes",
+        "title": "Diễn biến phiên 28/12 khi HOSE đón 299 cổ phiếu từ HNX",
+        "accessed_at": "2026-12-29"
+      },
+      {
+        "url": "https://baotintuc.vn/diem-tin-kinh-te-viet-nam-noi-bat-ngay-28122026-post1414673.html",
+        "publisher": "Báo Tin tức (TTXVN)",
+        "title": "Điểm tin kinh tế Việt Nam nổi bật ngày 28/12/2026",
+        "accessed_at": "2026-12-29"
+      },
+      {
+        "url": "https://baodanang.vn/gia-vang-hom-nay-29-12-2026-vang-mieng-sjc-nhan-tron-9999-btmc-va-vang-the-gioi-3363033.html",
+        "publisher": "Báo Đà Nẵng",
+        "title": "Giá vàng miếng SJC và vàng nhẫn ngày 29/12/2026",
+        "accessed_at": "2026-12-29"
+      },
+      {
+        "url": "https://hangthat.thuonghieucongluan.com.vn/gia-xang-dau-hom-nay-29-12-dau-brent-giam-gia-nhe-a296477.html",
+        "publisher": "Thương hiệu & Công luận",
+        "title": "Giá dầu thế giới Brent và WTI sáng 29/12/2026",
+        "accessed_at": "2026-12-29"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "publisher": "Vietcombank",
+        "title": "Tỷ giá USD sáng 29/12/2026",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "en": [
+      {
+        "url": "https://baotintuc.vn/vn-index-giam-hon-16-diem-trong-ngay-dau-hose-tiep-nhan-co-phieu-tu-hnx-post1414594.html",
+        "publisher": "Vietnam News Agency (Bao Tin Tuc)",
+        "title": "VN-Index falls over 16 points on first day of HOSE–HNX merger",
+        "accessed_at": "2026-12-29"
+      },
+      {
+        "url": "https://kinhtexaydung.petrotimes.vn/tin-nhanh-chung-khoan-ngay-28-12-vn-index-mat-hon-16-diem-trong-ngay-hose-don-299-co-phieu-tu-hnx-750029.html",
+        "publisher": "PetroTimes",
+        "title": "Market wrap for 28 December as HOSE welcomes 299 HNX stocks",
+        "accessed_at": "2026-12-29"
+      },
+      {
+        "url": "https://baotintuc.vn/diem-tin-kinh-te-viet-nam-noi-bat-ngay-28122026-post1414673.html",
+        "publisher": "Vietnam News Agency (Bao Tin Tuc)",
+        "title": "Vietnam economic highlights on 28 December 2026",
+        "accessed_at": "2026-12-29"
+      },
+      {
+        "url": "https://baodanang.vn/gia-vang-hom-nay-29-12-2026-vang-mieng-sjc-nhan-tron-9999-btmc-va-vang-the-gioi-3363033.html",
+        "publisher": "Da Nang Newspaper",
+        "title": "SJC gold bar and 9999 ring quotes on 29 December 2026",
+        "accessed_at": "2026-12-29"
+      },
+      {
+        "url": "https://hangthat.thuonghieucongluan.com.vn/gia-xang-dau-hom-nay-29-12-dau-brent-giam-gia-nhe-a296477.html",
+        "publisher": "Brand and Public Opinion",
+        "title": "Global Brent and WTI crude oil prices on 29 December 2026",
+        "accessed_at": "2026-12-29"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "publisher": "Vietcombank",
+        "title": "USD exchange rate on 29 December 2026",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "zh": [
+      {
+        "url": "https://baotintuc.vn/vn-index-giam-hon-16-diem-trong-ngay-dau-hose-tiep-nhan-co-phieu-tu-hnx-post1414594.html",
+        "publisher": "越通社《新闻报》",
+        "title": "HOSE接收HNX股票首日VN指数下跌逾16点",
+        "accessed_at": "2026-12-29"
+      },
+      {
+        "url": "https://kinhtexaydung.petrotimes.vn/tin-nhanh-chung-khoan-ngay-28-12-vn-index-mat-hon-16-diem-trong-ngay-hose-don-299-co-phieu-tu-hnx-750029.html",
+        "publisher": "PetroTimes",
+        "title": "12月28日HOSE承接299只HNX股票盘面速览",
+        "accessed_at": "2026-12-29"
+      },
+      {
+        "url": "https://baotintuc.vn/diem-tin-kinh-te-viet-nam-noi-bat-ngay-28122026-post1414673.html",
+        "publisher": "越通社《新闻报》",
+        "title": "2026年12月28日越南经济要闻综述",
+        "accessed_at": "2026-12-29"
+      },
+      {
+        "url": "https://baodanang.vn/gia-vang-hom-nay-29-12-2026-vang-mieng-sjc-nhan-tron-9999-btmc-va-vang-the-gioi-3363033.html",
+        "publisher": "岘港报",
+        "title": "2026年12月29日SJC金条与9999金戒指行情",
+        "accessed_at": "2026-12-29"
+      },
+      {
+        "url": "https://hangthat.thuonghieucongluan.com.vn/gia-xang-dau-hom-nay-29-12-dau-brent-giam-gia-nhe-a296477.html",
+        "publisher": "品牌与舆论报",
+        "title": "2026年12月29日布伦特与WTI国际油价",
+        "accessed_at": "2026-12-29"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "publisher": "越南外贸银行",
+        "title": "2026年12月29日早间美元牌价",
+        "accessed_at": "2026-12-29"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Trong phiên giao dịch ngày 28/12/2026 – ngày đầu tiên HOSE tiếp nhận 299 cổ phiếu từ HNX, VN-Index đóng cửa ở mức nào?",
+      "options": [
+        "1.556,94 điểm",
+        "1.571,11 điểm",
+        "1.573,14 điểm",
+        "1.605,59 điểm"
+      ],
+      "correctIndex": 0,
+      "explanation": "Phiên 28/12/2026, VN-Index giảm 16,20 điểm (-1,03%) xuống đóng cửa tại 1.556,94 điểm.",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    },
+    "en": {
+      "prompt": "Where did the VN-Index close on 28 December 2026, the first trading day after HOSE absorbed 299 HNX stocks?",
+      "options": [
+        "1,556.94 points",
+        "1,571.11 points",
+        "1,573.14 points",
+        "1,605.59 points"
+      ],
+      "correctIndex": 0,
+      "explanation": "On 28 December 2026, the VN-Index fell 16.20 points (-1.03%) to close at 1,556.94.",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    },
+    "zh": {
+      "prompt": "在2026年12月28日HOSE承接HNX 299只股票的首个交易日，VN指数收于多少点？",
+      "options": [
+        "1,556.94点",
+        "1,571.11点",
+        "1,573.14点",
+        "1,605.59点"
+      ],
+      "correctIndex": 0,
+      "explanation": "2026年12月28日，VN指数下跌16.20点（-1.03%），收于1,556.94点。",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    }
+  }
+}

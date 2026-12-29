@@ -1,0 +1,323 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-tai-san-so-ngay-2026-12-29",
+  "pillar_slug": "tin-tai-san-so",
+  "published_at": "2026-12-29T07:40:00+07:00",
+  "reading_minutes": 4,
+  "title": {
+    "vi": "Tài sản số 29/12 – Việt Nam cấp phép sàn tài sản mã hóa đầu tiên (SCEX), Bitcoin giữ 49.024 USD",
+    "en": "Digital assets Dec 29 – Vietnam licenses first crypto exchange (SCEX), Bitcoin holds $49,024",
+    "zh": "12月29日数字资产早报：越南颁发首张加密交易所牌照（SCEX），比特币守住49,024美元"
+  },
+  "excerpt": {
+    "vi": "Bộ Tài chính cấp Giấy phép 01/GP-BTC cho SCEX (vốn điều lệ 10.000 tỷ đồng) theo Nghị quyết 05/2025/NQ-CP. Trên thị trường toàn cầu, Bitcoin chốt 49.024,35 USD (-0,52%) khi ETF Mỹ rút ròng 7,4 tỷ USD cả năm.",
+    "en": "Vietnam’s Finance Ministry issued License 01/GP-BTC to SCEX (VND 10 trillion charter capital) under Resolution 05/2025/NQ-CP. Globally, Bitcoin closed at $49,024.35 (-0.52%) amid $7.4B in 2026 ETF outflows.",
+    "zh": "越南财政部依据第05/2025/NQ-CP号决议向SCEX（注册资本10万亿越盾）颁发第01/GP-BTC号首张牌照。国际市场上比特币收于49,024.35美元（-0.52%），美现货ETF全年净流出约74亿美元。"
+  },
+  "tldr": {
+    "vi": "Sàn Giao dịch Tài sản Mã hóa Sacom (SCEX) trở thành đơn vị đầu tiên tại Việt Nam được Bộ Tài chính cấp phép thí điểm (01/GP-BTC). Quốc tế, Bitcoin lùi nhẹ 0,52% về 49.024,35 USD sau cú nhúng 47.676 USD đầu tuần.",
+    "en": "Sacom Crypto Asset Exchange (SCEX) became Vietnam’s first licensed crypto exchange under pilot License 01/GP-BTC. Globally, Bitcoin slipped 0.52% to $49,024.35 after an intraday dip to $47,676.",
+    "zh": "Sacom加密资产交易所（SCEX）获颁越南首张试点牌照01/GP-BTC。全球盘面上，比特币盘中下探47,676美元后收跌0.52%至49,024.35美元。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Tài sản số 29/12 – Cấp phép sàn SCEX, Bitcoin giữ 49.024 USD",
+      "en": "Digital assets Dec 29 – Vietnam licenses SCEX, BTC holds $49,024",
+      "zh": "12月29日数字资产早报：越南批设SCEX，比特币报49,024美元"
+    },
+    "description": {
+      "vi": "SCEX nhận Giấy phép 01/GP-BTC vốn 10.000 tỷ đồng cho 4 dịch vụ tài sản mã hóa. Bitcoin chốt 49.024,35 USD, Ether 1.574,69 USD khi ETF Mỹ rút ròng 7,4 tỷ USD năm 2026.",
+      "en": "SCEX receives License 01/GP-BTC with VND 10T capital across four crypto services. Bitcoin closes at $49,024.35 and Ether at $1,574.69 amid $7.4B in 2026 ETF outflows.",
+      "zh": "SCEX以10万亿越盾注册资本获批四项加密资产业务牌照。比特币收于49,024.35美元，以太坊报1,574.69美元，美ETF全年净流出约74亿美元。"
+    }
+  },
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-29",
+    "period_range": {
+      "from": "2026-12-29",
+      "to": "2026-12-29"
+    },
+    "focus_tags": [
+      "phap-ly-tai-san-so",
+      "thi-truong-btc-eth",
+      "etf-dong-tien-to-chuc"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "Vốn điều lệ sàn SCEX",
+          "en": "SCEX charter capital",
+          "zh": "SCEX注册资本"
+        },
+        "value": "10,000B VND",
+        "change": {
+          "vi": "Giấy phép số 01/GP-BTC",
+          "en": "License No. 01/GP-BTC",
+          "zh": "牌照号 01/GP-BTC"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "Bitcoin chốt 28/12",
+          "en": "Bitcoin Dec 28 close",
+          "zh": "比特币12月28日收盘"
+        },
+        "value": "$49,024.35",
+        "change": {
+          "vi": "-0,52% (đáy 47.676 USD)",
+          "en": "-0.52% (low $47,676)",
+          "zh": "-0.52%（低点47,676）"
+        },
+        "trend": "down"
+      },
+      {
+        "label": {
+          "vi": "Rút ròng ETF Mỹ năm 2026",
+          "en": "2026 U.S. BTC ETF net flow",
+          "zh": "2026年美ETF累计净流出"
+        },
+        "value": "-$7.4B",
+        "change": {
+          "vi": "Hơn 133.000 BTC bán ròng",
+          "en": "Over 133,000 BTC sold net",
+          "zh": "净卖出逾13.3万枚BTC"
+        },
+        "trend": "down"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "gia-btc-nam-ngay-28-12",
+      "type": "line",
+      "title": {
+        "vi": "Giá chốt Bitcoin theo ngày UTC trên Binance (24–28/12/2026)",
+        "en": "Bitcoin daily UTC closes on Binance (24–28 December 2026)",
+        "zh": "2026年12月24日至28日币安比特币世界时收盘价"
+      },
+      "unit": {
+        "vi": "USDT",
+        "en": "USDT",
+        "zh": "USDT每枚"
+      },
+      "x_labels": {
+        "vi": [
+          "24/12",
+          "25/12",
+          "26/12",
+          "27/12",
+          "28/12"
+        ],
+        "en": [
+          "Dec 24",
+          "Dec 25",
+          "Dec 26",
+          "Dec 27",
+          "Dec 28"
+        ],
+        "zh": [
+          "12月24日",
+          "12月25日",
+          "12月26日",
+          "12月27日",
+          "12月28日"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Giá chốt BTC/USDT",
+            "en": "BTC/USDT close",
+            "zh": "BTC/USDT收盘价"
+          },
+          "values": [
+            49212.94,
+            49907.12,
+            49345.75,
+            49282.2,
+            49024.35
+          ]
+        }
+      ],
+      "source": {
+        "vi": "VNEconomics tổng hợp từ nến ngày UTC của Binance",
+        "en": "VNEconomics compilation from Binance daily UTC candles",
+        "zh": "VNEconomics根据币安世界时日线收盘价整理"
+      },
+      "as_of": "2026-12-28"
+    }
+  ],
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Sàn SCEX được cấp phép cung cấp những dịch vụ tài sản mã hóa nào?",
+        "a": "Theo Giấy phép số 01/GP-BTC của Bộ Tài chính, SCEX được thực hiện 4 nhóm dịch vụ: tổ chức thị trường giao dịch, tự doanh, lưu ký và cung cấp nền tảng phát hành tài sản mã hóa."
+      }
+    ],
+    "en": [
+      {
+        "q": "Which four crypto asset services is SCEX authorized to provide under License 01/GP-BTC?",
+        "a": "Under Ministry of Finance License 01/GP-BTC, SCEX is licensed for trading market operation, proprietary trading, crypto custody, and operating a crypto asset issuance platform."
+      }
+    ],
+    "zh": [
+      {
+        "q": "SCEX依据第01/GP-BTC号牌照获准开展哪四项加密资产业务？",
+      "a": "根据越南财政部第01/GP-BTC号牌照，SCEX获准开展加密资产交易市场组织、自营交易、托管以及发行平台服务四项核心业务。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "url": "https://thoibaotaichinhvietnam.vn/viet-nam-chinh-thuc-co-san-giao-dich-tai-san-ma-hoa-duoc-cap-phep-209193.html",
+        "title": "Việt Nam chính thức có sàn giao dịch tài sản mã hóa được cấp phép (SCEX)",
+        "publisher": "Thời báo Tài chính Việt Nam",
+        "accessed_at": "2026-12-29"
+      },
+      {
+        "url": "https://www.binance.com/en/trade/BTC_USDT",
+        "title": "Dữ liệu nến ngày UTC cặp BTC/USDT và ETH/USDT",
+        "publisher": "Binance",
+        "accessed_at": "2026-12-29"
+      },
+      {
+        "url": "https://www.businesstimes.com.sg/companies-markets/banking-finance/bitcoin-slips-under-us50000-china-chip-curbs-dent-appetite",
+        "title": "Bitcoin lùi dưới 50.000 USD khi lo ngại kiểm soát chip ảnh hưởng khẩu vị rủi ro",
+        "publisher": "The Business Times",
+        "accessed_at": "2026-12-29"
+      },
+      {
+        "url": "https://www.mexc.com/learn/article/mexc-on-chain-daily-report-bitcoin-etf-7-4-billion-net-outflows",
+        "title": "Báo cáo on-chain: ETF Bitcoin Mỹ rút ròng 7,4 tỷ USD trong năm 2026",
+        "publisher": "MEXC Learn",
+        "accessed_at": "2026-12-29"
+      },
+      {
+        "url": "https://cryptonews.com/news/us-spot-bitcoin-etfs-first-annual-net-outflow-2026/",
+        "title": "ETF Bitcoin giao ngay Mỹ chốt năm rút ròng đầu tiên với hơn 133.000 BTC",
+        "publisher": "Cryptonews",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "en": [
+      {
+        "url": "https://thoibaotaichinhvietnam.vn/viet-nam-chinh-thuc-co-san-giao-dich-tai-san-ma-hoa-duoc-cap-phep-209193.html",
+        "title": "Vietnam officially licenses its first crypto asset exchange (SCEX)",
+        "publisher": "Vietnam Financial Times",
+        "accessed_at": "2026-12-29"
+      },
+      {
+        "url": "https://www.binance.com/en/trade/BTC_USDT",
+        "title": "Daily UTC candle data for BTC/USDT and ETH/USDT",
+        "publisher": "Binance",
+        "accessed_at": "2026-12-29"
+      },
+      {
+        "url": "https://www.businesstimes.com.sg/companies-markets/banking-finance/bitcoin-slips-under-us50000-china-chip-curbs-dent-appetite",
+        "title": "Bitcoin slips under $50,000 as chip export curbs dent risk appetite",
+        "publisher": "The Business Times",
+        "accessed_at": "2026-12-29"
+      },
+      {
+        "url": "https://www.mexc.com/learn/article/mexc-on-chain-daily-report-bitcoin-etf-7-4-billion-net-outflows",
+        "title": "On-chain daily report: Bitcoin ETFs see $7.4B in 2026 net outflows",
+        "publisher": "MEXC Learn",
+        "accessed_at": "2026-12-29"
+      },
+      {
+        "url": "https://cryptonews.com/news/us-spot-bitcoin-etfs-first-annual-net-outflow-2026/",
+        "title": "U.S. spot Bitcoin ETFs log first annual net outflow above 133,000 BTC",
+        "publisher": "Cryptonews",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "zh": [
+      {
+        "url": "https://thoibaotaichinhvietnam.vn/viet-nam-chinh-thuc-co-san-giao-dich-tai-san-ma-hoa-duoc-cap-phep-209193.html",
+        "title": "越南正式批准首家持牌加密资产交易所（SCEX）",
+        "publisher": "越南财经时报",
+        "accessed_at": "2026-12-29"
+      },
+      {
+        "url": "https://www.binance.com/en/trade/BTC_USDT",
+        "title": "BTC/USDT与ETH/USDT世界时日线数据",
+        "publisher": "Binance",
+        "accessed_at": "2026-12-29"
+      },
+      {
+        "url": "https://www.businesstimes.com.sg/companies-markets/banking-finance/bitcoin-slips-under-us50000-china-chip-curbs-dent-appetite",
+        "title": "芯片出口管制打压风险偏好，比特币跌回50,000美元下方",
+        "publisher": "The Business Times",
+        "accessed_at": "2026-12-29"
+      },
+      {
+        "url": "https://www.mexc.com/learn/article/mexc-on-chain-daily-report-bitcoin-etf-7-4-billion-net-outflows",
+        "title": "链上日报：2026年比特币ETF累计净流出74亿美元",
+        "publisher": "MEXC Learn",
+        "accessed_at": "2026-12-29"
+      },
+      {
+        "url": "https://cryptonews.com/news/us-spot-bitcoin-etfs-first-annual-net-outflow-2026/",
+        "title": "美国比特币现货ETF迎首个年度净流出，净卖出逾13.3万枚BTC",
+        "publisher": "Cryptonews",
+        "accessed_at": "2026-12-29"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Đơn vị nào vừa trở thành sàn giao dịch tài sản mã hóa đầu tiên tại Việt Nam nhận Giấy phép số 01/GP-BTC của Bộ Tài chính?",
+      "options": [
+        "Công ty Cổ phần Sàn Giao dịch Tài sản Mã hóa Sacom (SCEX)",
+        "Sở Giao dịch Chứng khoán Hà Nội (HNX)",
+        "Tập đoàn SBI Holdings",
+        "Sàn phái sinh Deribit"
+      ],
+      "correctIndex": 0,
+      "explanation": "SCEX (vốn điều lệ 10.000 tỷ đồng) là doanh nghiệp đầu tiên được Bộ Tài chính cấp Giấy phép số 01/GP-BTC theo Nghị quyết 05/2025/NQ-CP.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "Which entity became Vietnam’s first licensed crypto asset exchange under Ministry of Finance License No. 01/GP-BTC?",
+      "options": [
+        "Sacom Crypto Asset Exchange JSC (SCEX)",
+        "Hanoi Stock Exchange (HNX)",
+        "SBI Holdings",
+        "Deribit"
+      ],
+      "correctIndex": 0,
+      "explanation": "SCEX, with VND 10 trillion in charter capital, received License No. 01/GP-BTC under pilot Resolution 05/2025/NQ-CP.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "哪家机构获颁越南财政部第01/GP-BTC号牌照，成为越南首家合法加密资产交易所？",
+      "options": [
+        "Sacom加密资产交易股份公司（SCEX）",
+        "河内证券交易所（HNX）",
+        "SBI Holdings集团",
+        "Deribit衍生品交易所"
+      ],
+      "correctIndex": 0,
+      "explanation": "注册资本10万亿越盾的SCEX依据第05/2025/NQ-CP号决议获颁第01/GP-BTC号首张牌照。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  },
+  "featured_image": {
+    "file": "tin-tai-san-so-ngay-2026-12-29-bitcoin.jpg",
+    "alt": {
+      "vi": "Đồng xu Bitcoin màu vàng trước mạng lưới kết nối toàn cầu",
+      "en": "A gold Bitcoin coin in front of a global network",
+      "zh": "全球互联网络前的一枚金色比特币硬币"
+    },
+    "caption": {
+      "vi": "Minh họa thị trường tài sản số toàn cầu.",
+      "en": "Illustration of the global digital asset market.",
+      "zh": "全球数字资产市场示意图。"
+    }
+  }
+}

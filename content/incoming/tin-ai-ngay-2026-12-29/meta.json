@@ -1,0 +1,286 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-ai-ngay-2026-12-29",
+  "pillar_slug": "tin-tri-tue-nhan-tao",
+  "published_at": "2026-12-29T07:45:00+07:00",
+  "reading_minutes": 4,
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-29",
+    "period_range": {
+      "from": "2026-12-29",
+      "to": "2026-12-29"
+    },
+    "focus_tags": [
+      "phap-ly-an-toan-ai",
+      "ha-tang-chip-compute",
+      "mo-hinh-nen-tang"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "Cáo buộc vụ chip Nvidia tại Singapore",
+          "en": "Singapore chip-diversion charges",
+          "zh": "新加坡英伟达芯片案指控数"
+        },
+        "value": "576",
+        "change": {
+          "vi": "Trị giá ~161,8 triệu USD",
+          "en": "Valued at ~$161.8M",
+          "zh": "涉案约1.618亿美元"
+        },
+        "trend": "down"
+      },
+      {
+        "label": {
+          "vi": "Vụ khai thác lỗ hổng AI tìm thấy",
+          "en": "AI-found bugs exploited in 2026",
+          "zh": "2026年AI发现漏洞遭利用次数"
+        },
+        "value": "12",
+        "change": {
+          "vi": "Theo thống kê CSO Online",
+          "en": "Tracked by CSO Online",
+          "zh": "CSO Online年度统计"
+        },
+        "trend": "down"
+      },
+      {
+        "label": {
+          "vi": "Chính sách mật mã Gemini",
+          "en": "Gemini crypto safeguard",
+          "zh": "Gemini加密防护政策"
+        },
+        "value": "28/12/2026",
+        "change": {
+          "vi": "Cấm bẻ khóa mã hóa phổ biến",
+          "en": "Bans breaking common ciphers",
+          "zh": "禁止破解主流加密算法"
+        },
+        "trend": "neutral"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "vu-an-chip-nvidia-megaspeed-singapore",
+      "type": "bar",
+      "title": {
+        "vi": "Quy mô vụ truy tố chuyển nhượng máy chủ chip AI Nvidia tại Singapore ngày 29/12/2026",
+        "en": "Scale of Singapore’s 29 December 2026 Nvidia AI server fraud charges against Megaspeed",
+        "zh": "2026年12月29日新加坡起诉Megaspeed英伟达AI服务器案核心数据"
+      },
+      "subtitle": {
+        "vi": "Số lượng cáo buộc chuyển nhượng gian lận (576) và giá trị lô máy chủ ước tính (161,8 triệu USD)",
+        "en": "Number of alleged fraudulent transfer charges (576) and estimated server value ($161.8M)",
+        "zh": "涉嫌欺诈转移指控数（576项）与涉案服务器估值（1.618亿美元）"
+      },
+      "unit": {
+        "vi": "Số lượng / Triệu USD",
+        "en": "Count / Million USD",
+        "zh": "项数 / 百万美元"
+      },
+      "source": {
+        "vi": "CommonWealth Magazine (Đài Loan), đưa tin ngày 29/12/2026",
+        "en": "CommonWealth Magazine, 29 December 2026",
+        "zh": "《天下杂志》（CommonWealth），2026年12月29日报道"
+      },
+      "as_of": "2026-12-29",
+      "x_labels": {
+        "vi": [
+          "Số cáo buộc gian lận",
+          "Giá trị lô máy chủ (triệu USD)"
+        ],
+        "en": [
+          "Fraudulent transfer charges",
+          "Estimated value (USD millions)"
+        ],
+        "zh": [
+          "欺诈转移指控（项）",
+          "涉案估值（百万美元）"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Megaspeed International",
+            "en": "Megaspeed International",
+            "zh": "Megaspeed涉案数据"
+          },
+          "values": [
+            576,
+            161.8
+          ]
+        }
+      ]
+    }
+  ],
+  "title": {
+    "vi": "Bản tin AI 29/12/2026: Google cấm dùng Gemini bẻ khóa mật mã, Singapore truy tố vụ chip Nvidia 161,8 triệu USD",
+    "en": "AI News Dec 29, 2026: Google Bans Gemini Encryption Cracking, Singapore Charges Firm Over Nvidia Servers",
+    "zh": "2026年12月29日AI晨报：谷歌禁止用Gemini破解加密，新加坡起诉1.618亿美元英伟达芯片案"
+  },
+  "excerpt": {
+    "vi": "Google cập nhật chính sách ngày 28/12 cấm dùng Gemini phá vỡ các hệ mã hóa phổ biến. Tại Singapore, Megaspeed International bị truy tố 576 tội danh liên quan lô máy chủ chip Nvidia trị giá 161,8 triệu USD.",
+    "en": "Google updated its policy on December 28 to ban using Gemini to break widely used encryption. In Singapore, Megaspeed International faces 576 fraud charges over $161.8M in Nvidia AI servers.",
+    "zh": "谷歌12月28日更新政策，禁止使用Gemini破解主流加密体系。新加坡同日以576项欺诈转移罪名起诉Megaspeed International，涉案英伟达AI服务器估值1.618亿美元。"
+  },
+  "tldr": {
+    "vi": "An ninh mật mã và kiểm soát xuất khẩu chip AI trở thành tâm điểm cuối năm: Google siết hàng rào chống bẻ khóa trên Gemini, CSO Online ghi nhận 12 lần tin tặc khai thác lỗ hổng do AI tìm ra trong năm 2026, còn Singapore truy tố vụ chuyển dịch chip Nvidia 161,8 triệu USD.",
+    "en": "Cryptographic safeguards and chip export enforcement dominate year-end AI news: Google barred offensive cipher cracking on Gemini, CSO Online counted 12 exploited AI-found bugs in 2026, and Singapore charged Megaspeed over $161.8M in Nvidia servers.",
+    "zh": "加密防护与芯片出口执法成为年末焦点：谷歌收紧Gemini防破解红线，CSO Online统计2026年有12起AI发现漏洞遭黑客利用，新加坡起诉涉资1.618亿美元的英伟达服务器转移案。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Bản tin AI 29/12: Google cấm bẻ khóa mật mã, vụ chip Nvidia 161,8M$",
+      "en": "AI News Dec 29: Google Encryption Ban & $161.8M Nvidia Server Case",
+      "zh": "12月29日AI晨报：谷歌加密禁令与1.618亿美元英伟达芯片案"
+    },
+    "description": {
+      "vi": "Google cấm dùng Gemini phá mã hóa; Singapore truy tố Megaspeed 576 cáo buộc máy chủ Nvidia 161,8 triệu USD; 12 lỗ hổng AI bị khai thác năm 2026.",
+      "en": "Google bans Gemini encryption cracking; Singapore charges Megaspeed with 576 counts over $161.8M Nvidia servers; 12 AI-found bugs exploited in 2026.",
+      "zh": "谷歌禁止用Gemini破解加密；新加坡对Megaspeed涉1.618亿美元英伟达服务器案提出576项指控；2026年12起AI发现漏洞遭利用。"
+    }
+  },
+  "featured_image": {
+    "file": "tin-ai-ngay-2026-12-29-tac-nhan-va-giam-sat.webp",
+    "alt": {
+      "vi": "Bộ xử lý nối với đồng hồ và dấu kiểm trên nền xanh đậm.",
+      "en": "A processor connected to a clock and check mark on dark blue.",
+      "zh": "深蓝背景上的处理器连接时钟和勾选标记。"
+    },
+    "caption": {
+      "vi": "Minh họa kiểm soát an ninh mật mã và hạ tầng chip AI của VNEconomics.",
+      "en": "VNEconomics illustration of cryptographic safeguards and AI chip governance.",
+      "zh": "VNEconomics绘制的加密安全防护与AI芯片监管示意图。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Chính sách cấm bẻ khóa mật mã mới của Google có chặn nghiên cứu phòng thủ hậu lượng tử không?",
+        "a": "Không. Trong bản cập nhật ngày 28/12, Google miễn trừ rõ cho nghiên cứu an ninh mạng phòng thủ và hoạt động chuyển đổi hệ thống sang mật mã hậu lượng tử (post-quantum cryptography)."
+      }
+    ],
+    "en": [
+      {
+        "q": "Does Google’s new Gemini encryption ban block defensive or post-quantum research?",
+        "a": "No. Google’s December 28 policy update explicitly exempts defensive cybersecurity research and migrations to post-quantum cryptography."
+      }
+    ],
+    "zh": [
+      {
+        "q": "谷歌最新的Gemini加密破解禁令是否会限制防御性及后量子密码研究？",
+        "a": "不会。谷歌在12月28日的政策更新中明确豁免了防御性网络安全研究以及向后量子密码体系迁移的相关工作。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "publisher": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/google-bans-use-of-gemini-to-crack.html",
+        "title": "Google cấm dùng Gemini bẻ khóa hoặc làm suy yếu các hệ mã hóa phổ biến",
+        "published_at": "2026-12-28",
+        "accessed_at": "2026-12-29"
+      },
+      {
+        "publisher": "CommonWealth Magazine",
+        "url": "https://english.cw.com.tw/article/article.action?id=5231",
+        "title": "Singapore truy tố Megaspeed International với 576 cáo buộc chuyển nhượng máy chủ chip Nvidia",
+        "published_at": "2026-12-29",
+        "accessed_at": "2026-12-29"
+      },
+      {
+        "publisher": "CSO Online",
+        "url": "https://www.csoonline.com/article/4265401/12-times-attackers-exploited-critical-ai-discovered-bugs-in-2026.html",
+        "title": "12 lần tin tặc khai thác các lỗ hổng nghiêm trọng do AI phát hiện trong năm 2026",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "en": [
+      {
+        "publisher": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/google-bans-use-of-gemini-to-crack.html",
+        "title": "Google bans use of Gemini to crack widely used encryption schemes",
+        "published_at": "2026-12-28",
+        "accessed_at": "2026-12-29"
+      },
+      {
+        "publisher": "CommonWealth Magazine",
+        "url": "https://english.cw.com.tw/article/article.action?id=5231",
+        "title": "Singapore charges Megaspeed International with 576 counts over $161.8M Nvidia AI servers",
+        "published_at": "2026-12-29",
+        "accessed_at": "2026-12-29"
+      },
+      {
+        "publisher": "CSO Online",
+        "url": "https://www.csoonline.com/article/4265401/12-times-attackers-exploited-critical-ai-discovered-bugs-in-2026.html",
+        "title": "12 times attackers exploited critical AI-discovered bugs in 2026",
+        "accessed_at": "2026-12-29"
+      }
+    ],
+    "zh": [
+      {
+        "publisher": "The Hacker News",
+        "url": "https://thehackernews.com/2026/12/google-bans-use-of-gemini-to-crack.html",
+        "title": "谷歌禁止使用Gemini破解或削弱主流加密方案",
+        "published_at": "2026-12-28",
+        "accessed_at": "2026-12-29"
+      },
+      {
+        "publisher": "天下杂志",
+        "url": "https://english.cw.com.tw/article/article.action?id=5231",
+        "title": "新加坡对Megaspeed International提出576项指控，涉1.618亿美元英伟达AI服务器",
+        "published_at": "2026-12-29",
+        "accessed_at": "2026-12-29"
+      },
+      {
+        "publisher": "CSO Online",
+        "url": "https://www.csoonline.com/article/4265401/12-times-attackers-exploited-critical-ai-discovered-bugs-in-2026.html",
+        "title": "2026年攻击者利用AI发现的高危漏洞的12起典型事件",
+        "accessed_at": "2026-12-29"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Ngày 29/12/2026, cơ quan chức năng Singapore truy tố Megaspeed International bao nhiêu cáo buộc liên quan tới chuyển nhượng gian lận máy chủ chip AI Nvidia?",
+      "options": [
+        "12 cáo buộc",
+        "162 cáo buộc",
+        "299 cáo buộc",
+        "576 cáo buộc"
+      ],
+      "correctIndex": 3,
+      "explanation": "Singapore truy tố Megaspeed International 576 cáo buộc liên quan tới các lô máy chủ chứa chip AI Nvidia trị giá ước tính 161,8 triệu USD.",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    },
+    "en": {
+      "prompt": "On December 29, 2026, how many alleged fraudulent transfer charges did Singapore authorities file against Megaspeed International over Nvidia AI servers?",
+      "options": [
+        "12 charges",
+        "162 charges",
+        "299 charges",
+        "576 charges"
+      ],
+      "correctIndex": 3,
+      "explanation": "Singapore charged Megaspeed International with 576 alleged fraudulent transfers of servers packed with Nvidia AI chips valued at roughly $161.8 million.",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    },
+    "zh": {
+      "prompt": "2026年12月29日，新加坡当局就涉嫌欺诈转移英伟达AI服务器对Megaspeed International提出了多少项指控？",
+      "options": [
+        "12项",
+        "162项",
+        "299项",
+        "576项"
+      ],
+      "correctIndex": 3,
+      "explanation": "新加坡就估值约1.618亿美元的英伟达AI芯片服务器案，对Megaspeed International提出了576项涉嫌欺诈转移指控。",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    }
+  }
+}
