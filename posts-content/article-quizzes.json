@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T21:56:31.695Z",
+  "updatedAt": "2026-12-30T03:23:52.593Z",
   "items": [
     {
       "slug": "y-nghia-thong-ke-tac-dong-thuc-te",
@@ -891,6 +891,53 @@
           ],
           "correctIndex": 1,
           "explanation": "8.093亿美元减去2.38亿美元，净流入5.713亿美元。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "tin-tai-san-so-ngay-2026-12-30",
+      "pillar_slug": "tin-tai-san-so",
+      "title": {
+        "vi": "Tài sản số 30/12 – SCEX công bố 16 tài sản niêm yết đầu tiên, Bitcoin lùi về 48.074 USD",
+        "en": "Digital assets Dec 30 – SCEX lists first 16 crypto assets, Bitcoin slips to $48,074",
+        "zh": "12月30日数字资产早报：SCEX公布首批16种上市加密资产，比特币回落至48,074美元"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Ngay sau khi nhận giấy phép thí điểm, sàn SCEX tại Việt Nam đã công bố danh mục giao dịch ban đầu gồm bao nhiêu tài sản mã hóa?",
+          "options": [
+            "8 tài sản",
+            "12 tài sản",
+            "16 tài sản",
+            "32 tài sản"
+          ],
+          "correctIndex": 2,
+          "explanation": "SCEX công bố 16 tài sản mã hóa đầu tiên gồm nhóm Layer-1 (BTC, ETH, SOL...), stablecoin (USDT, USDC), token vàng (XAUT, PAXG) và nhóm DeFi.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "How many crypto assets are included in the initial trading lineup announced by Vietnam’s licensed exchange SCEX?",
+          "options": [
+            "8 assets",
+            "12 assets",
+            "16 assets",
+            "32 assets"
+          ],
+          "correctIndex": 2,
+          "explanation": "SCEX announced 16 initial assets spanning Layer-1 coins (BTC, ETH, SOL), stablecoins (USDT, USDC), gold-backed tokens (XAUT, PAXG), and DeFi tokens.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "越南首家持牌交易所SCEX公布的首批上线交易加密资产共有多少种？",
+          "options": [
+            "8种",
+            "12种",
+            "16种",
+            "32种"
+          ],
+          "correctIndex": 2,
+          "explanation": "SCEX公布了首批16种资产，涵盖公链（BTC、ETH、SOL等）、稳定币（USDT、USDC）、黄金代币（XAUT、PAXG）及DeFi类别。",
           "diagnosticTag": "nham-lan-khai-niem"
         }
       }
@@ -2020,6 +2067,53 @@
           "correctIndex": 2,
           "explanation": "Robin将明确任务交给Sol，开放式任务交给Opus，平均成本从1.94美元降至1.13美元。",
           "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "tin-ai-ngay-2026-12-30",
+      "pillar_slug": "tin-tri-tue-nhan-tao",
+      "title": {
+        "vi": "Bản tin AI 30/12/2026: Tranh cãi quyền riêng tư Claude Desktop, chuẩn vá lỗ hổng 72 giờ trước AI Agent",
+        "en": "AI News Dec 30, 2026: Claude Desktop Privacy Scrutiny, 72-Hour Patching Push & Vietnam Data Center Boom",
+        "zh": "2026年12月30日AI晨报：Claude桌面端隐私风波、72小时漏洞修复标准与越南数据中心扩张"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Theo báo cáo chiến lược hạ tầng số công bố cuối tháng 12/2026, tổng công suất thị trường trung tâm dữ liệu (Data Center) Việt Nam dự kiến đạt khoảng bao nhiêu vào năm 2030?",
+          "options": [
+            "75 MW",
+            "120 MW",
+            "202 MW (tăng gần 2,7 lần hiện tại)",
+            "450 MW"
+          ],
+          "correctIndex": 2,
+          "explanation": "Báo cáo dự báo tổng công suất trung tâm dữ liệu Việt Nam đạt khoảng 202 MW vào năm 2030, tăng gần 2,7 lần so với mức hiện hữu để đáp ứng nhu cầu AI và đám mây.",
+          "diagnosticTag": "ngu-canh-vi-mo"
+        },
+        "en": {
+          "prompt": "According to Vietnam’s digital infrastructure outlook reported in late December 2026, what total data center capacity is projected by 2030?",
+          "options": [
+            "75 MW",
+            "120 MW",
+            "202 MW (nearly 2.7x current capacity)",
+            "450 MW"
+          ],
+          "correctIndex": 2,
+          "explanation": "The report forecasts Vietnam’s data center capacity reaching roughly 202 MW by 2030—nearly 2.7 times current levels—to serve AI and cloud workloads.",
+          "diagnosticTag": "ngu-canh-vi-mo"
+        },
+        "zh": {
+          "prompt": "根据2026年12月底公布的越南数字基础设施展望，到2030年越南数据中心总容量预计达到多少？",
+          "options": [
+            "75兆瓦",
+            "120兆瓦",
+            "202兆瓦（较当前增长近2.7倍）",
+            "450兆瓦"
+          ],
+          "correctIndex": 2,
+          "explanation": "报告预计到2030年越南数据中心总容量将达约202兆瓦，较现有规模增长近2.7倍，以满足AI与云计算需求。",
+          "diagnosticTag": "ngu-canh-vi-mo"
         }
       }
     },
@@ -4604,6 +4698,53 @@
           ],
           "explanation": "两个周五收盘点位分别为1,659.55和1,660.10，相差0.55点。",
           "correctIndex": 1,
+          "diagnosticTag": "ngu-canh-vi-mo"
+        }
+      }
+    },
+    {
+      "slug": "kinh-te-viet-nam-ngay-2026-12-30",
+      "pillar_slug": "tin-kinh-te-viet-nam",
+      "title": {
+        "vi": "Kinh tế 30/12: Thu ngân sách ước đạt 3,134 triệu tỷ, VN-Index bật tăng gần 15 điểm, vàng SJC giảm 2 triệu",
+        "en": "Vietnam, 30 December: 2026 State Revenue Hits VND 3,134T, VN-Index Jumps 15 Pts, SJC Gold Drops 2M",
+        "zh": "越南12月30日经济晨报：2026年财政收入预计3,134万亿盾，VN指数涨近15点，SJC金条大跌200万盾"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Tại Hội nghị tổng kết ngành tài chính ngày 29/12/2026, thu ngân sách nhà nước cả năm 2026 ước đạt khoảng bao nhiêu?",
+          "options": [
+            "2.530 nghìn tỷ đồng",
+            "2.850 nghìn tỷ đồng",
+            "3.134 nghìn tỷ đồng (123,9% dự toán)",
+            "3.600 nghìn tỷ đồng"
+          ],
+          "correctIndex": 2,
+          "explanation": "Tính đến 27/12 thu ngân sách đạt 3.005 nghìn tỷ đồng và ước cả năm 2026 đạt khoảng 3.134 nghìn tỷ đồng, bằng 123,9% dự toán.",
+          "diagnosticTag": "ngu-canh-vi-mo"
+        },
+        "en": {
+          "prompt": "At the Ministry of Finance’s 29 December 2026 review conference, what is Vietnam’s full-year 2026 state budget revenue projected to reach?",
+          "options": [
+            "VND 2,530 trillion",
+            "VND 2,850 trillion",
+            "VND 3,134 trillion (123.9% of estimate)",
+            "VND 3,600 trillion"
+          ],
+          "correctIndex": 2,
+          "explanation": "Collections reached VND 3,005 trillion by 27 December and are estimated at VND 3,134 trillion for full-year 2026, or 123.9% of target.",
+          "diagnosticTag": "ngu-canh-vi-mo"
+        },
+        "zh": {
+          "prompt": "在2026年12月29日越南财政部总结会议上，预计2026年全年国家财政收入将达到多少？",
+          "options": [
+            "2,530万亿越南盾",
+            "2,850万亿越南盾",
+            "3,134万亿越南盾（预算的123.9%）",
+            "3,600万亿越南盾"
+          ],
+          "correctIndex": 2,
+          "explanation": "截至12月27日财政收入已达3,005万亿越盾，预计全年达3,134万亿越盾，相当于预算的123.9%。",
           "diagnosticTag": "ngu-canh-vi-mo"
         }
       }
