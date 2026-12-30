@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T03:23:52.593Z",
+  "updatedAt": "2026-12-30T05:06:41.743Z",
   "items": [
     {
       "slug": "y-nghia-thong-ke-tac-dong-thuc-te",
@@ -516,6 +516,53 @@
           "correctIndex": 2,
           "explanation": "第一批100个扣除售出的80个，还剩20个。",
           "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "tu-khoa-phu-dinh-google-ads",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "Google Ads thu hút sai khách? Kiểm tra từ khóa phủ định",
+        "en": "Google Ads attracting the wrong customers? Check negative keywords",
+        "zh": "谷歌广告吸引了错误客户？检查否定关键词"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Kiểu nào chỉ loại đúng truy vấn sửa giày?",
+          "options": [
+            "Phủ định rộng",
+            "Phủ định cụm từ",
+            "Phủ định chính xác",
+            "Tăng giá thầu"
+          ],
+          "correctIndex": 2,
+          "explanation": "Phủ định chính xác dùng ngoặc vuông và vẫn cho phép truy vấn có thêm từ tham gia đấu giá nếu đáp ứng điều kiện khác.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "Which option excludes only the exact query shoe repair?",
+          "options": [
+            "Negative broad match",
+            "Negative phrase match",
+            "Negative exact match",
+            "Higher bid"
+          ],
+          "correctIndex": 2,
+          "explanation": "Square brackets specify a negative exact match. Searches with additional words can still qualify if other conditions are met.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "只排除完整查询“修鞋”应选哪种方式？",
+          "options": [
+            "广泛否定匹配",
+            "词组否定匹配",
+            "完全否定匹配",
+            "提高出价"
+          ],
+          "correctIndex": 2,
+          "explanation": "完全否定匹配用方括号表示，增加其他词的查询仍可能符合投放条件。",
+          "diagnosticTag": "bay-ky-thuat"
         }
       }
     },
@@ -3669,6 +3716,53 @@
       }
     },
     {
+      "slug": "seo-hinh-anh-google-images",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "SEO hình ảnh sản phẩm để khách tìm thấy trên Google Images",
+        "en": "Product image SEO for Google Images",
+        "zh": "商品图片如何优化才能在谷歌图片搜索中被发现？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Alt cho ảnh ngăn có đệm nên mô tả gì?",
+          "options": [
+            "Nội dung nhìn thấy",
+            "Giá đối thủ",
+            "Danh sách từ khóa",
+            "Mã chiến dịch"
+          ],
+          "correctIndex": 0,
+          "explanation": "Mô tả chi tiết nhìn thấy giúp người dùng hiểu công dụng của góc chụp đó.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "What should the alternative text describe?",
+          "options": [
+            "Visible content",
+            "Competitor prices",
+            "A keyword list",
+            "Campaign codes"
+          ],
+          "correctIndex": 0,
+          "explanation": "Describing the visible detail helps people understand what this particular view contributes.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "隔层图片的替代文本应描述什么？",
+          "options": [
+            "画面可见内容",
+            "竞争对手的价格",
+            "关键词列表",
+            "广告编号"
+          ],
+          "correctIndex": 0,
+          "explanation": "描述可见细节有助于用户理解这个角度展示了什么。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
       "slug": "seo-bo-loc-san-pham",
       "pillar_slug": "digital-marketing",
       "title": {
@@ -4134,6 +4228,53 @@
           ],
           "correctIndex": 0,
           "explanation": "每个渠道分到50万越南盾，店里只卖了一盏灯。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "otif-giao-dung-hen-du-hang",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "Đúng hẹn nhưng thiếu hàng có được tính vào OTIF?",
+        "en": "Does an on-time delivery count toward OTIF if items are missing?",
+        "zh": "准时到货却少了商品，能计入OTIF吗？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Bao nhiêu đơn đạt OTIF trong ví dụ?",
+          "options": [
+            "92",
+            "90",
+            "95",
+            "87"
+          ],
+          "correctIndex": 1,
+          "explanation": "Có mười đơn vi phạm ít nhất một điều kiện sau khi loại phần đếm trùng.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "How many orders meet OTIF in this example?",
+          "options": [
+            "92",
+            "90",
+            "95",
+            "87"
+          ],
+          "correctIndex": 1,
+          "explanation": "Ten distinct orders miss at least one condition after removing the overlap.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "有多少张订单满足两个条件？",
+          "options": [
+            "92",
+            "90",
+            "95",
+            "87"
+          ],
+          "correctIndex": 1,
+          "explanation": "扣除重复计数后，共有10张订单至少违反一项条件。",
           "diagnosticTag": "nham-lan-khai-niem"
         }
       }
@@ -6630,6 +6771,53 @@
       }
     },
     {
+      "slug": "ga4-do-luong-lien-mien",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "GA4 có nhận ra khách khi họ sang tên miền thanh toán?",
+        "en": "Can GA4 follow a shopper across checkout domains?",
+        "zh": "跳转到支付域名后，GA4还能识别原来的顾客吗？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Tham số nào cần kiểm tra khi chuyển miền?",
+          "options": [
+            "utm_term",
+            "page_title",
+            "currency",
+            "_gl"
+          ],
+          "correctIndex": 3,
+          "explanation": "Tham số _gl chuyển thông tin liên kết giữa hai miền được cấu hình khi điều kiện đo lường cho phép.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "Which parameter should you check during navigation?",
+          "options": [
+            "utm_term",
+            "page_title",
+            "currency",
+            "_gl"
+          ],
+          "correctIndex": 3,
+          "explanation": "The _gl parameter carries linker information between configured domains when measurement conditions allow it.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "跨域时应检查哪个参数？",
+          "options": [
+            "utm_term",
+            "page_title",
+            "currency",
+            "_gl"
+          ],
+          "correctIndex": 3,
+          "explanation": "在允许衡量时，_gl参数可在已配置的域名之间传递关联信息。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
       "slug": "freemium-chuyen-doi-tra-phi",
       "pillar_slug": "kinh-te-so",
       "title": {
@@ -7241,6 +7429,53 @@
       }
     },
     {
+      "slug": "dinh-gia-combo",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "Bán combo có thực sự giúp cửa hàng tăng lợi nhuận?",
+        "en": "Does selling a bundle actually improve profit?",
+        "zh": "组合销售真的能让店铺赚得更多吗？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Lãi góp một combo là bao nhiêu nghìn đồng?",
+          "options": [
+            "90",
+            "110",
+            "70",
+            "180"
+          ],
+          "correctIndex": 2,
+          "explanation": "Giá bán 180 trừ chi phí biến đổi 70 và 40 còn 70 nghìn đồng.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "What does one bundle contribute in thousands of dong?",
+          "options": [
+            "90",
+            "110",
+            "70",
+            "180"
+          ],
+          "correctIndex": 2,
+          "explanation": "The price of 180 less variable costs of 70 and 40 leaves 70.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "每份套餐贡献多少千越南盾？",
+          "options": [
+            "90",
+            "110",
+            "70",
+            "180"
+          ],
+          "correctIndex": 2,
+          "explanation": "售价180减去两项变动成本70和40，剩下70。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
       "slug": "diem-sao-va-so-luot-danh-gia",
       "pillar_slug": "digital-marketing",
       "title": {
@@ -7565,6 +7800,53 @@
           ],
           "correctIndex": 1,
           "explanation": "8乘65000等于52万越南盾，完好商品重新入库。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "chi-phi-chuyen-doi-phan-mem",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "Vì sao doanh nghiệp khó đổi phần mềm dù giá thuê tăng?",
+        "en": "Why switching software can be hard even when fees rise",
+        "zh": "软件订阅涨价后，企业为什么仍难以更换供应商？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Nếu tiết kiệm tám triệu mỗi tháng thì cần bao nhiêu tháng?",
+          "options": [
+            "10",
+            "8",
+            "12",
+            "15"
+          ],
+          "correctIndex": 3,
+          "explanation": "Chi phí ban đầu 120 triệu chia cho tám triệu tiết kiệm ròng mỗi tháng bằng 15 tháng.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "How many months are needed at eight million in monthly savings?",
+          "options": [
+            "10",
+            "8",
+            "12",
+            "15"
+          ],
+          "correctIndex": 3,
+          "explanation": "Divide the initial 120 million by eight million in net monthly savings to get 15 months.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "每月净节省800万时需几个月收回成本？",
+          "options": [
+            "10",
+            "8",
+            "12",
+            "15"
+          ],
+          "correctIndex": 3,
+          "explanation": "用初始成本1.2亿除以每月净节省800万，得到15个月。",
           "diagnosticTag": "nham-lan-khai-niem"
         }
       }
@@ -8322,6 +8604,53 @@
       }
     },
     {
+      "slug": "ai-phat-hien-anh-trung",
+      "pillar_slug": "ai-cong-nghe",
+      "title": {
+        "vi": "AI phát hiện ảnh sản phẩm gần trùng nhau bằng cách nào?",
+        "en": "How AI finds near-duplicate product images",
+        "zh": "人工智能如何找出近似重复的商品图片？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "85 cặp đúng trong 100 cặp được đánh dấu cho precision bao nhiêu?",
+          "options": [
+            "85%",
+            "15%",
+            "100%",
+            "50%"
+          ],
+          "correctIndex": 0,
+          "explanation": "Mẫu số của precision là toàn bộ số cặp được hệ thống đánh dấu.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "What is precision with 85 true duplicates among 100 flagged pairs?",
+          "options": [
+            "85%",
+            "15%",
+            "100%",
+            "50%"
+          ],
+          "correctIndex": 0,
+          "explanation": "Precision uses all flagged pairs as its denominator.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "标出的100对中有85对正确，查准率是多少？",
+          "options": [
+            "85%",
+            "15%",
+            "100%",
+            "50%"
+          ],
+          "correctIndex": 0,
+          "explanation": "查准率的分母是系统标出的全部图片对。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
       "slug": "ai-phan-tich-phong-van-dinh-tinh",
       "pillar_slug": "nghien-cuu-khoa-hoc",
       "title": {
@@ -8416,6 +8745,100 @@
       }
     },
     {
+      "slug": "ai-phan-tich-bien-trung-gian",
+      "pillar_slug": "nghien-cuu-khoa-hoc",
+      "title": {
+        "vi": "Dùng AI phân tích biến trung gian và kiểm tra kết quả Bootstrap",
+        "en": "Using AI to check mediation and bootstrap intervals",
+        "zh": "用人工智能辅助中介分析并核对自助法区间"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Ước lượng gián tiếp ab gần giá trị nào nhất?",
+          "options": [
+            "0,134",
+            "0,429",
+            "0,580",
+            "0,295"
+          ],
+          "correctIndex": 3,
+          "explanation": "Nhân hệ số từ X đến M với hệ số của M khi đã đưa X vào mô hình Y.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "Which value is closest to the indirect estimate ab?",
+          "options": [
+            "0.134",
+            "0.429",
+            "0.580",
+            "0.295"
+          ],
+          "correctIndex": 3,
+          "explanation": "Multiply the slope from X to M by the coefficient of M in the outcome equation that includes X.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "间接项ab最接近哪个值？",
+          "options": [
+            "0.134",
+            "0.429",
+            "0.580",
+            "0.295"
+          ],
+          "correctIndex": 3,
+          "explanation": "将X预测M的系数乘以控制X之后M预测Y的系数。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "ai-phan-tich-bien-dieu-tiet",
+      "pillar_slug": "nghien-cuu-khoa-hoc",
+      "title": {
+        "vi": "Dùng AI phân tích biến điều tiết và đọc đồ thị tương tác",
+        "en": "Using AI to interpret moderation and simple slopes",
+        "zh": "用人工智能分析调节变量并解读交互图"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Khi W bằng 0, độ dốc của X là bao nhiêu?",
+          "options": [
+            "0,089",
+            "0,228",
+            "0,417",
+            "0,051"
+          ],
+          "correctIndex": 2,
+          "explanation": "Độ dốc bằng 0,417 cộng 0,228 nhân W nên tại W bằng 0 chỉ còn 0,417.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "What is the slope of X at W equal to zero?",
+          "options": [
+            "0.089",
+            "0.228",
+            "0.417",
+            "0.051"
+          ],
+          "correctIndex": 2,
+          "explanation": "The slope is 0.417 plus 0.228 times W. At zero only 0.417 remains.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "W为零时X的斜率是多少？",
+          "options": [
+            "0.089",
+            "0.228",
+            "0.417",
+            "0.051"
+          ],
+          "correctIndex": 2,
+          "explanation": "斜率等于0.417加上0.228乘以W，因此W为零时结果为0.417。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
       "slug": "ai-phan-loai-phan-hoi-khach-hang",
       "pillar_slug": "ai-cong-nghe",
       "title": {
@@ -8459,6 +8882,53 @@
           "correctIndex": 1,
           "explanation": "紧急召回率为0 / 50 = 0%，即使总体准确率可能达到95%。",
           "diagnosticTag": "ao-giac-ai"
+        }
+      }
+    },
+    {
+      "slug": "ai-phan-biet-nguoi-noi",
+      "pillar_slug": "ai-cong-nghe",
+      "title": {
+        "vi": "AI làm sao biết ai đang nói trong cuộc họp?",
+        "en": "How does AI tell who is speaking in a meeting?",
+        "zh": "人工智能怎样区分会议中不同的发言人？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "30 giây gán sai trong 600 giây chiếm bao nhiêu?",
+          "options": [
+            "20%",
+            "5%",
+            "30%",
+            "50%"
+          ],
+          "correctIndex": 1,
+          "explanation": "Chia 30 cho 600 được 5%. Đây chỉ là thành phần nhầm người nói.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "What share of 600 seconds is assigned incorrectly if 30 seconds are wrong?",
+          "options": [
+            "20%",
+            "5%",
+            "30%",
+            "50%"
+          ],
+          "correctIndex": 1,
+          "explanation": "Dividing 30 by 600 gives 5%. This measures only speaker confusion.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "600秒中有30秒分错人，占多少？",
+          "options": [
+            "20%",
+            "5%",
+            "30%",
+            "50%"
+          ],
+          "correctIndex": 1,
+          "explanation": "30除以600得到5%，这只衡量说话人混淆部分。",
+          "diagnosticTag": "bay-ky-thuat"
         }
       }
     },
