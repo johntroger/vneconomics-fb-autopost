@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ai-phan-tich-bien-dieu-tiet",
+  "pillar_slug": "nghien-cuu-khoa-hoc",
+  "published_at": "2026-12-30T12:04:34+07:00",
+  "reading_minutes": 4,
+  "title": {
+    "vi": "Dùng AI phân tích biến điều tiết và đọc đồ thị tương tác",
+    "en": "Using AI to interpret moderation and simple slopes",
+    "zh": "用人工智能分析调节变量并解读交互图"
+  },
+  "excerpt": {
+    "vi": "Ước lượng tương tác giữa chất lượng dịch vụ và kinh nghiệm, tính ba độ dốc đơn giản và kiểm tra diễn giải của AI bằng R.",
+    "en": "Estimate an interaction between service quality and experience, calculate three simple slopes and check the AI interpretation in R.",
+    "zh": "估计服务质量与使用经验的交互项，计算三条简单斜率，并用统计代码核对人工智能的解读。"
+  },
+  "tldr": {
+    "vi": "Khi kinh nghiệm W thay đổi, mối liên hệ giữa chất lượng dịch vụ X và ý định tiếp tục dùng Y có thay đổi theo không? Dùng lại 300 quan sát mô phỏng của bài trung gian. Lần này ta xét quan hệ tổng thể theo W, không đưa sự hài lòng M vào phương trình.",
+    "en": "Does the association between service quality X and continued use intention Y vary with experience W? Reuse the 300 simulated observations from the mediation exercise. Here we examine the overall association at different experience levels, leaving satisfaction M out of the equation.",
+    "zh": "服务质量X与持续使用意愿Y之间的关联是否随使用经验W变化？继续使用中介分析中的300条模拟记录。这次考察不同经验水平下的总体关联，方程中不加入满意度M。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Dùng AI phân tích biến điều tiết và đọc đồ thị tương tác",
+      "en": "Using AI to interpret moderation and simple slopes",
+      "zh": "用人工智能分析调节变量并解读交互图"
+    },
+    "description": {
+      "vi": "Ước lượng tương tác giữa chất lượng dịch vụ và kinh nghiệm, tính ba độ dốc đơn giản và kiểm tra diễn giải của AI bằng R.",
+      "en": "Estimate an interaction between service quality and experience, calculate three simple slopes and check the AI interpretation in R.",
+      "zh": "估计服务质量与使用经验的交互项，计算三条简单斜率，并用统计代码核对人工智能的解读。"
+    }
+  },
+  "featured_image": {
+    "file": "ai-phan-tich-bien-dieu-tiet-cover.webp",
+    "alt": {
+      "vi": "Nhà phân tích nhìn hai đường có độ dốc khác nhau",
+      "en": "Analyst examining lines with different slopes",
+      "zh": "分析人员观察斜率不同的两条线"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [
+    {
+      "file": "ai-phan-tich-bien-dieu-tiet-plot.webp",
+      "alt": {
+        "vi": "Giá trị Y dự báo theo X tại ba mức kinh nghiệm W.",
+        "en": "Predicted Y against X at three experience levels W.",
+        "zh": "三个经验水平下，预测值随服务质量的变化。"
+      },
+      "caption": {
+        "vi": "Giá trị Y dự báo theo X tại ba mức kinh nghiệm W.",
+        "en": "Predicted Y against X at three experience levels W.",
+        "zh": "三个经验水平下，预测值随服务质量的变化。"
+      }
+    }
+  ],
+  "faq": {
+    "vi": [
+      {
+        "q": "Khi W bằng 0, độ dốc của X là bao nhiêu?",
+        "a": "Độ dốc bằng 0,417 cộng 0,228 nhân W nên tại W bằng 0 chỉ còn 0,417."
+      }
+    ],
+    "en": [
+      {
+        "q": "What is the slope of X at W equal to zero?",
+        "a": "The slope is 0.417 plus 0.228 times W. At zero only 0.417 remains."
+      }
+    ],
+    "zh": [
+      {
+        "q": "W为零时X的斜率是多少？",
+        "a": "斜率等于0.417加上0.228乘以W，因此W为零时结果为0.417。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Tương tác giữa hai biến liên tục",
+        "publisher": "UCLA",
+        "url": "https://stats.oarc.ucla.edu/r/faq/how-can-i-explain-a-continuous-by-continuous-interaction/",
+        "accessed_at": "2026-12-30"
+      }
+    ],
+    "en": [
+      {
+        "title": "Continuous interaction",
+        "publisher": "UCLA",
+        "url": "https://stats.oarc.ucla.edu/r/faq/how-can-i-explain-a-continuous-by-continuous-interaction/",
+        "accessed_at": "2026-12-30"
+      }
+    ],
+    "zh": [
+      {
+        "title": "连续变量交互",
+        "publisher": "UCLA",
+        "url": "https://stats.oarc.ucla.edu/r/faq/how-can-i-explain-a-continuous-by-continuous-interaction/",
+        "accessed_at": "2026-12-30"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Khi W bằng 0, độ dốc của X là bao nhiêu?",
+      "options": [
+        "0,089",
+        "0,228",
+        "0,417",
+        "0,051"
+      ],
+      "correctIndex": 2,
+      "explanation": "Độ dốc bằng 0,417 cộng 0,228 nhân W nên tại W bằng 0 chỉ còn 0,417.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "What is the slope of X at W equal to zero?",
+      "options": [
+        "0.089",
+        "0.228",
+        "0.417",
+        "0.051"
+      ],
+      "correctIndex": 2,
+      "explanation": "The slope is 0.417 plus 0.228 times W. At zero only 0.417 remains.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "W为零时X的斜率是多少？",
+      "options": [
+        "0.089",
+        "0.228",
+        "0.417",
+        "0.051"
+      ],
+      "correctIndex": 2,
+      "explanation": "斜率等于0.417加上0.228乘以W，因此W为零时结果为0.417。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

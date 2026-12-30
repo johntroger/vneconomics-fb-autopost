@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "otif-giao-dung-hen-du-hang",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2026-12-30T12:04:34+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Đúng hẹn nhưng thiếu hàng có được tính vào OTIF?",
+    "en": "Does an on-time delivery count toward OTIF if items are missing?",
+    "zh": "准时到货却少了商品，能计入OTIF吗？"
+  },
+  "excerpt": {
+    "vi": "Tính OTIF theo đơn hàng, xử lý đơn giao nhiều đợt và phân biệt tỷ lệ giao đúng hẹn với tỷ lệ vừa đúng hẹn vừa đủ hàng.",
+    "en": "Calculate order-level OTIF, reconcile split shipments and separate timely deliveries from orders received both on time and in full.",
+    "zh": "按订单计算准时足量交付率，处理分批发货，并区分单纯准时和同时满足时间与数量要求的订单。"
+  },
+  "tldr": {
+    "vi": "Siêu thị đặt 100 thùng sữa để kịp mở quầy sáng thứ hai. Xe đến đúng giờ nhưng chỉ chở 95 thùng. Nếu hai bên chấm OTIF theo đơn và yêu cầu đủ toàn bộ số lượng trong khung giờ, đơn này không đạt.",
+    "en": "A supermarket needs 100 cases of milk for a Monday display. The truck arrives on time with only 95. Under an order-level rule requiring the full quantity within the agreed window, this order fails OTIF.",
+    "zh": "超市订了100箱牛奶，周一早晨要上架。货车准时到达却只送来95箱。如果双方约定以整张订单为单位，要求在规定时间内足量交付，这张订单就不达标。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Đúng hẹn nhưng thiếu hàng có được tính vào OTIF?",
+      "en": "Does an on-time delivery count toward OTIF if items are missing?",
+      "zh": "准时到货却少了商品，能计入OTIF吗？"
+    },
+    "description": {
+      "vi": "Tính OTIF theo đơn hàng, xử lý đơn giao nhiều đợt và phân biệt tỷ lệ giao đúng hẹn với tỷ lệ vừa đúng hẹn vừa đủ hàng.",
+      "en": "Calculate order-level OTIF, reconcile split shipments and separate timely deliveries from orders received both on time and in full.",
+      "zh": "按订单计算准时足量交付率，处理分批发货，并区分单纯准时和同时满足时间与数量要求的订单。"
+    }
+  },
+  "featured_image": {
+    "file": "otif-giao-dung-hen-du-hang-cover.webp",
+    "alt": {
+      "vi": "Nhân viên giao kiện hàng bên đồng hồ và dấu kiểm",
+      "en": "Courier carrying packages beside a clock and a check mark",
+      "zh": "快递员拿着包裹，旁边有时钟和对勾"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Bao nhiêu đơn đạt OTIF trong ví dụ?",
+        "a": "Có mười đơn vi phạm ít nhất một điều kiện sau khi loại phần đếm trùng."
+      }
+    ],
+    "en": [
+      {
+        "q": "How many orders meet OTIF in this example?",
+        "a": "Ten distinct orders miss at least one condition after removing the overlap."
+      }
+    ],
+    "zh": [
+      {
+        "q": "有多少张订单满足两个条件？",
+        "a": "扣除重复计数后，共有10张订单至少违反一项条件。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Định nghĩa OTIF",
+        "publisher": "McKinsey",
+        "url": "https://www.mckinsey.com/capabilities/operations/our-insights/defining-on-time-in-full-in-the-consumer-sector",
+        "accessed_at": "2026-12-30"
+      }
+    ],
+    "en": [
+      {
+        "title": "Defining OTIF",
+        "publisher": "McKinsey",
+        "url": "https://www.mckinsey.com/capabilities/operations/our-insights/defining-on-time-in-full-in-the-consumer-sector",
+        "accessed_at": "2026-12-30"
+      }
+    ],
+    "zh": [
+      {
+        "title": "准时足量交付",
+        "publisher": "McKinsey",
+        "url": "https://www.mckinsey.com/capabilities/operations/our-insights/defining-on-time-in-full-in-the-consumer-sector",
+        "accessed_at": "2026-12-30"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Bao nhiêu đơn đạt OTIF trong ví dụ?",
+      "options": [
+        "92",
+        "90",
+        "95",
+        "87"
+      ],
+      "correctIndex": 1,
+      "explanation": "Có mười đơn vi phạm ít nhất một điều kiện sau khi loại phần đếm trùng.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "How many orders meet OTIF in this example?",
+      "options": [
+        "92",
+        "90",
+        "95",
+        "87"
+      ],
+      "correctIndex": 1,
+      "explanation": "Ten distinct orders miss at least one condition after removing the overlap.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "有多少张订单满足两个条件？",
+      "options": [
+        "92",
+        "90",
+        "95",
+        "87"
+      ],
+      "correctIndex": 1,
+      "explanation": "扣除重复计数后，共有10张订单至少违反一项条件。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

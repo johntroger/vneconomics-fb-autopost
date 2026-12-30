@@ -1,0 +1,10 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "Wide 1.91:1 editorial illustration, Team moving file boxes between two cloud platforms across a toll bridge. Premium layered cut paper illustration, warm ivory backdrop navy teal coral amber, subtle grain, soft dimensional shadows. Center crop safe. No lettering, numbers, logos or watermark.",
+  "output": "images/chi-phi-chuyen-doi-phan-mem-cover.webp",
+  "width": 1200,
+  "height": 630,
+  "quality": 80,
+  "bytes": 137540,
+  "format": "WebP"
+}

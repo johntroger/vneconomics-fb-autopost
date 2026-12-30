@@ -1,0 +1,21 @@
+<p>服务质量X与持续使用意愿Y之间的关联是否随使用经验W变化？继续使用中介分析中的300条模拟记录。这次考察不同经验水平下的总体关联，方程中不加入满意度M。</p>
+<h2>在正确的参照点解读系数</h2>
+<p>预测值为0.051加0.417X加0.089W加0.228XW。系数0.417表示W为零时X的斜率。W每增加一个单位，拟合斜率增加约0.228。使用未四舍五入的系数，把W分别设为负一、零和一，得到斜率0.189、0.417和0.646。</p>
+<h2>核查方法</h2>
+<p>请人工智能计算三个位置的简单斜率，保留两个主项并报告交互项的置信区间。通过移动W的原点并重新拟合模型进行核对。图中三条线代表连续量表三个位置上的预测值，并没有把参与者分成三组。判断差异前应检查交互项的不确定性。模拟记录只用于演示方法。</p>
+<figure><img src="images/ai-phan-tich-bien-dieu-tiet-plot.webp" alt="三个经验水平下，预测值随服务质量的变化。"><figcaption>三个经验水平下，预测值随服务质量的变化。</figcaption></figure>
+<h2>用R练习</h2><p><a href="https://raw.githubusercontent.com/johntroger/vneconomics-fb-autopost/main/content/incoming/ai-phan-tich-bien-trung-gian/demo10.csv">下载模拟数据 demo10.csv</a></p><pre><code>D = read.csv("demo10.csv")
+fit = lm(Y ~ X * W, D)
+coef(fit)
+confint(fit, "X:W")
+for (w in c(-1,0,1)) {
+  F1 = lm(Y ~ X * I(W-w), D)
+  print(c(w,coef(F1)["X"],confint(F1,"X")))
+}
+x = seq(-1.5,1.5,length.out=100)
+y = sapply(c(-1,0,1), function(w)
+  predict(fit, data.frame(X=x,W=w)))
+matplot(x,y,type="l",xlab="X",ylab="Y")
+legend("topleft",c("-1","0","1"),col=1:3,lty=1:3)</code></pre>
+<h2>相关阅读</h2>
+<ul><li><a href="https://vneconomics.com/zh/ai-phan-tich-bien-trung-gian/">用人工智能辅助中介分析并核对自助法区间</a></li><li><a href="https://vneconomics.com/zh/ai-tuong-quan-pearson-spearman/">如何用AI解读皮尔逊和斯皮尔曼相关？</a></li></ul>

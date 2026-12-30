@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ai-phat-hien-anh-trung",
+  "pillar_slug": "ai-cong-nghe",
+  "published_at": "2026-12-30T12:04:34+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "AI phát hiện ảnh sản phẩm gần trùng nhau bằng cách nào?",
+    "en": "How AI finds near-duplicate product images",
+    "zh": "人工智能如何找出近似重复的商品图片？"
+  },
+  "excerpt": {
+    "vi": "So sánh băm cảm nhận và vectơ ảnh, chọn ngưỡng rà soát và tránh gộp nhầm hai sản phẩm chỉ khác một chi tiết nhỏ.",
+    "en": "Compare perceptual hashes and image embeddings, set review thresholds and protect product variants that differ in small details.",
+    "zh": "比较感知哈希与图像向量，设置人工复核阈值，避免误删只在细节上有差异的商品款式。"
+  },
+  "tldr": {
+    "vi": "Một nhà bán hàng gửi lại ảnh đã nén và cắt viền. Nhà bán khác chụp chiếc túi cùng kiểu nhưng khóa màu bạc thay vì vàng. Hệ thống cần tìm ảnh đăng lại mà vẫn giữ được chi tiết phân biệt hai phiên bản.",
+    "en": "One seller resubmits a compressed photo with trimmed edges. Another photographs a similar bag with a silver clasp instead of a gold one. The catalog team wants to catch repeated photos while preserving the detail that distinguishes the variants.",
+    "zh": "一个卖家重新上传了压缩并裁边的照片。另一位卖家拍了相似的包，但锁扣由金色变成银色。平台既要找出重复照片，也要保留区分款式的细节。"
+  },
+  "seo": {
+    "title": {
+      "vi": "AI phát hiện ảnh sản phẩm gần trùng nhau bằng cách nào?",
+      "en": "How AI finds near-duplicate product images",
+      "zh": "人工智能如何找出近似重复的商品图片？"
+    },
+    "description": {
+      "vi": "So sánh băm cảm nhận và vectơ ảnh, chọn ngưỡng rà soát và tránh gộp nhầm hai sản phẩm chỉ khác một chi tiết nhỏ.",
+      "en": "Compare perceptual hashes and image embeddings, set review thresholds and protect product variants that differ in small details.",
+      "zh": "比较感知哈希与图像向量，设置人工复核阈值，避免误删只在细节上有差异的商品款式。"
+    }
+  },
+  "featured_image": {
+    "file": "ai-phat-hien-anh-trung-cover.webp",
+    "alt": {
+      "vi": "Hai ảnh phong cảnh được cắt khác nhau dưới kính lúp",
+      "en": "Magnifier over two differently cropped mountain photographs",
+      "zh": "放大镜下两张裁切方式不同的山景照片"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "85 cặp đúng trong 100 cặp được đánh dấu cho precision bao nhiêu?",
+        "a": "Mẫu số của precision là toàn bộ số cặp được hệ thống đánh dấu."
+      }
+    ],
+    "en": [
+      {
+        "q": "What is precision with 85 true duplicates among 100 flagged pairs?",
+        "a": "Precision uses all flagged pairs as its denominator."
+      }
+    ],
+    "zh": [
+      {
+        "q": "标出的100对中有85对正确，查准率是多少？",
+        "a": "查准率的分母是系统标出的全部图片对。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Băm cảm nhận PDQ",
+        "publisher": "Meta",
+        "url": "https://github.com/meta/ThreatExchange/blob/main/pdq/README.md",
+        "accessed_at": "2026-12-30"
+      },
+      {
+        "title": "Vectơ đa phương thức",
+        "publisher": "Google Cloud",
+        "url": "https://docs.cloud.google.com/gemini/platform/models/embeddings/get-multimodal-embeddings",
+        "accessed_at": "2026-12-30"
+      }
+    ],
+    "en": [
+      {
+        "title": "PDQ perceptual hashing",
+        "publisher": "Meta",
+        "url": "https://github.com/meta/ThreatExchange/blob/main/pdq/README.md",
+        "accessed_at": "2026-12-30"
+      },
+      {
+        "title": "Multimodal embeddings",
+        "publisher": "Google Cloud",
+        "url": "https://docs.cloud.google.com/gemini/platform/models/embeddings/get-multimodal-embeddings",
+        "accessed_at": "2026-12-30"
+      }
+    ],
+    "zh": [
+      {
+        "title": "感知哈希",
+        "publisher": "Meta",
+        "url": "https://github.com/meta/ThreatExchange/blob/main/pdq/README.md",
+        "accessed_at": "2026-12-30"
+      },
+      {
+        "title": "多模态向量",
+        "publisher": "Google Cloud",
+        "url": "https://docs.cloud.google.com/gemini/platform/models/embeddings/get-multimodal-embeddings",
+        "accessed_at": "2026-12-30"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "85 cặp đúng trong 100 cặp được đánh dấu cho precision bao nhiêu?",
+      "options": [
+        "85%",
+        "15%",
+        "100%",
+        "50%"
+      ],
+      "correctIndex": 0,
+      "explanation": "Mẫu số của precision là toàn bộ số cặp được hệ thống đánh dấu.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "What is precision with 85 true duplicates among 100 flagged pairs?",
+      "options": [
+        "85%",
+        "15%",
+        "100%",
+        "50%"
+      ],
+      "correctIndex": 0,
+      "explanation": "Precision uses all flagged pairs as its denominator.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "标出的100对中有85对正确，查准率是多少？",
+      "options": [
+        "85%",
+        "15%",
+        "100%",
+        "50%"
+      ],
+      "correctIndex": 0,
+      "explanation": "查准率的分母是系统标出的全部图片对。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

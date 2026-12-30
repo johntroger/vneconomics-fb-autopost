@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ai-phan-tich-bien-trung-gian",
+  "pillar_slug": "nghien-cuu-khoa-hoc",
+  "published_at": "2026-12-30T12:04:34+07:00",
+  "reading_minutes": 4,
+  "title": {
+    "vi": "Dùng AI phân tích biến trung gian và kiểm tra kết quả Bootstrap",
+    "en": "Using AI to check mediation and bootstrap intervals",
+    "zh": "用人工智能辅助中介分析并核对自助法区间"
+  },
+  "excerpt": {
+    "vi": "Thực hành phân tích vai trò trung gian của sự hài lòng trên 300 quan sát mô phỏng, tính tích hệ số và kiểm tra khoảng Bootstrap bằng R.",
+    "en": "Estimate an indirect association through satisfaction using 300 simulated observations and check bootstrap intervals in R.",
+    "zh": "利用三百条模拟记录估计满意度的间接关联，通过系数乘积与重复抽样检查模型解释。"
+  },
+  "tldr": {
+    "vi": "Chất lượng dịch vụ X liên hệ với ý định tiếp tục dùng Y qua sự hài lòng M đến mức nào? Hãy yêu cầu AI viết hai phương trình trước khi cho nó đọc kết quả. Cả bốn biến trong tệp là điểm mô phỏng quanh 0. W là kinh nghiệm và được dành cho bài điều tiết.",
+    "en": "How much of the association between service quality X and continued use intention Y runs through satisfaction M in a linear model? Ask AI to write the two equations before showing it the estimates. All four scores are simulated around zero. Experience W is reserved for the moderation exercise.",
+    "zh": "服务质量X与持续使用意愿Y的关联中，有多少在模型中经过满意度M？先请人工智能写出两个方程，再提供估计结果。四项模拟得分都围绕零分布，经验W留给调节分析使用。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Dùng AI phân tích biến trung gian và kiểm tra kết quả Bootstrap",
+      "en": "Using AI to check mediation and bootstrap intervals",
+      "zh": "用人工智能辅助中介分析并核对自助法区间"
+    },
+    "description": {
+      "vi": "Thực hành phân tích vai trò trung gian của sự hài lòng trên 300 quan sát mô phỏng, tính tích hệ số và kiểm tra khoảng Bootstrap bằng R.",
+      "en": "Estimate an indirect association through satisfaction using 300 simulated observations and check bootstrap intervals in R.",
+      "zh": "利用三百条模拟记录估计满意度的间接关联，通过系数乘积与重复抽样检查模型解释。"
+    }
+  },
+  "featured_image": {
+    "file": "ai-phan-tich-bien-trung-gian-cover.webp",
+    "alt": {
+      "vi": "Cầu trực tiếp và lối đi qua các phiến đá trung gian",
+      "en": "A direct bridge and an alternative route across stepping stones",
+      "zh": "直达桥梁和经过多块踏脚石的路线"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [
+    {
+      "file": "ai-phan-tich-bien-trung-gian-plot.webp",
+      "alt": {
+        "vi": "Phân phối tích ab qua 5.000 mẫu Bootstrap. Hai vạch cam đánh dấu khoảng 95%.",
+        "en": "Distribution of ab across 5,000 bootstrap samples. Orange lines mark the 95% interval.",
+        "zh": "五千次自助抽样的系数乘积分布，橙线表示95%区间。"
+      },
+      "caption": {
+        "vi": "Phân phối tích ab qua 5.000 mẫu Bootstrap. Hai vạch cam đánh dấu khoảng 95%.",
+        "en": "Distribution of ab across 5,000 bootstrap samples. Orange lines mark the 95% interval.",
+        "zh": "五千次自助抽样的系数乘积分布，橙线表示95%区间。"
+      }
+    }
+  ],
+  "faq": {
+    "vi": [
+      {
+        "q": "Ước lượng gián tiếp ab gần giá trị nào nhất?",
+        "a": "Nhân hệ số từ X đến M với hệ số của M khi đã đưa X vào mô hình Y."
+      }
+    ],
+    "en": [
+      {
+        "q": "Which value is closest to the indirect estimate ab?",
+        "a": "Multiply the slope from X to M by the coefficient of M in the outcome equation that includes X."
+      }
+    ],
+    "zh": [
+      {
+        "q": "间接项ab最接近哪个值？",
+        "a": "将X预测M的系数乘以控制X之后M预测Y的系数。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Mô hình trung gian",
+        "publisher": "lavaan",
+        "url": "https://lavaan.ugent.be/tutorial/mediation.html",
+        "accessed_at": "2026-12-30"
+      }
+    ],
+    "en": [
+      {
+        "title": "Mediation",
+        "publisher": "lavaan",
+        "url": "https://lavaan.ugent.be/tutorial/mediation.html",
+        "accessed_at": "2026-12-30"
+      }
+    ],
+    "zh": [
+      {
+        "title": "中介模型",
+        "publisher": "lavaan",
+        "url": "https://lavaan.ugent.be/tutorial/mediation.html",
+        "accessed_at": "2026-12-30"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Ước lượng gián tiếp ab gần giá trị nào nhất?",
+      "options": [
+        "0,134",
+        "0,429",
+        "0,580",
+        "0,295"
+      ],
+      "correctIndex": 3,
+      "explanation": "Nhân hệ số từ X đến M với hệ số của M khi đã đưa X vào mô hình Y.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "Which value is closest to the indirect estimate ab?",
+      "options": [
+        "0.134",
+        "0.429",
+        "0.580",
+        "0.295"
+      ],
+      "correctIndex": 3,
+      "explanation": "Multiply the slope from X to M by the coefficient of M in the outcome equation that includes X.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "间接项ab最接近哪个值？",
+      "options": [
+        "0.134",
+        "0.429",
+        "0.580",
+        "0.295"
+      ],
+      "correctIndex": 3,
+      "explanation": "将X预测M的系数乘以控制X之后M预测Y的系数。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+<p>服务质量X与持续使用意愿Y的关联中，有多少在模型中经过满意度M？先请人工智能写出两个方程，再提供估计结果。四项模拟得分都围绕零分布，经验W留给调节分析使用。</p>
+<h2>先复算再解释</h2>
+<p>用X预测M得到系数a为0.508。用X和M预测Y，得到M的系数b为0.580，X的直接系数为0.134。间接项ab约为0.295，加上0.134得到0.429，与简单回归系数四舍五入后一致。两个模型使用相同的300行数据，未加入X与M的交互项。</p>
+<h2>核查方法</h2>
+<p>每次有放回地抽取300整行，重新拟合两个方程并保存乘积。用Python重复5000次，第2.5和97.5百分位数为0.226和0.368。下方R代码的随机数生成方式不同，区间可能略有差异。请人工智能区分统计证据和关于时间顺序、混杂因素的假设。区间不含零本身无法证明因果机制。</p>
+<figure><img src="images/ai-phan-tich-bien-trung-gian-plot.webp" alt="五千次自助抽样的系数乘积分布，橙线表示95%区间。"><figcaption>五千次自助抽样的系数乘积分布，橙线表示95%区间。</figcaption></figure>
+<h2>用R练习</h2><p><a href="https://raw.githubusercontent.com/johntroger/vneconomics-fb-autopost/main/content/incoming/ai-phan-tich-bien-trung-gian/demo10.csv">下载模拟数据 demo10.csv</a></p><pre><code>D = read.csv("demo10.csv")
+set.seed(102)
+ab = function(d) {
+  a = coef(lm(M ~ X, d))[2]
+  b = coef(lm(Y ~ X + M, d))[3]
+  unname(a*b)
+}
+ab(D)
+coef(lm(Y ~ X + M, D))
+coef(lm(Y ~ X, D))
+B = replicate(5000, {
+  j = sample.int(nrow(D), replace=TRUE)
+  ab(D[j, ])
+})
+quantile(B, c(.025,.975))
+hist(B, breaks=36)</code></pre>
+<h2>相关阅读</h2>
+<ul><li><a href="https://vneconomics.com/zh/ai-phan-tich-bien-dieu-tiet/">用人工智能分析调节变量并解读交互图</a></li><li><a href="https://vneconomics.com/zh/ai-hoi-quy-tuyen-tinh/">用AI解读多元线性回归时哪个变量最突出？</a></li></ul>

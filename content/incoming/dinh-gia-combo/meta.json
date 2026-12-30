@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "dinh-gia-combo",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2026-12-30T12:04:34+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Bán combo có thực sự giúp cửa hàng tăng lợi nhuận?",
+    "en": "Does selling a bundle actually improve profit?",
+    "zh": "组合销售真的能让店铺赚得更多吗？"
+  },
+  "excerpt": {
+    "vi": "Tính lãi góp của gói cà phê và cốc, xác định lượng bán hòa vốn khi giảm giá và kiểm tra doanh số bán lẻ bị thay thế.",
+    "en": "Calculate contribution on a coffee and mug bundle, estimate break-even upgrades and check how many full-price sales it replaces.",
+    "zh": "计算咖啡与杯子组合的边际贡献，估算抵消折扣所需的升级购买人数，并检查原价销售受到的影响。"
+  },
+  "tldr": {
+    "vi": "Khách vốn mua cả cốc và cà phê nay trả ít hơn nhờ combo. Khách chỉ định mua cà phê lại có thể mua thêm cốc. Muốn biết gói mới có lợi hay không, cần ước tính số người thuộc từng nhóm.",
+    "en": "A customer who already buys a mug and coffee pays less under a bundle offer. Someone planning to buy coffee alone might add a mug. The economics depend on how many buyers fall into each group.",
+    "zh": "原本就买杯子和咖啡的顾客选套餐后付款变少，只打算买咖啡的人却可能多买一个杯子。判断套餐是否划算，要估计这两类顾客分别有多少。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Bán combo có thực sự giúp cửa hàng tăng lợi nhuận?",
+      "en": "Does selling a bundle actually improve profit?",
+      "zh": "组合销售真的能让店铺赚得更多吗？"
+    },
+    "description": {
+      "vi": "Tính lãi góp của gói cà phê và cốc, xác định lượng bán hòa vốn khi giảm giá và kiểm tra doanh số bán lẻ bị thay thế.",
+      "en": "Calculate contribution on a coffee and mug bundle, estimate break-even upgrades and check how many full-price sales it replaces.",
+      "zh": "计算咖啡与杯子组合的边际贡献，估算抵消折扣所需的升级购买人数，并检查原价销售受到的影响。"
+    }
+  },
+  "featured_image": {
+    "file": "dinh-gia-combo-cover.webp",
+    "alt": {
+      "vi": "Cốc và túi cà phê buộc ruy băng bên các món bán lẻ",
+      "en": "Ribbon around a mug and coffee pack beside individual products",
+      "zh": "丝带系住的咖啡和杯子组合旁摆着单品"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Lãi góp một combo là bao nhiêu nghìn đồng?",
+        "a": "Giá bán 180 trừ chi phí biến đổi 70 và 40 còn 70 nghìn đồng."
+      }
+    ],
+    "en": [
+      {
+        "q": "What does one bundle contribute in thousands of dong?",
+        "a": "The price of 180 less variable costs of 70 and 40 leaves 70."
+      }
+    ],
+    "zh": [
+      {
+        "q": "每份套餐贡献多少千越南盾？",
+        "a": "售价180减去两项变动成本70和40，剩下70。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Định giá danh mục sản phẩm",
+        "publisher": "Stripe",
+        "url": "https://stripe.com/en-mx/resources/more/product-mix-pricing-strategies-for-growth",
+        "accessed_at": "2026-12-30"
+      }
+    ],
+    "en": [
+      {
+        "title": "Product mix pricing",
+        "publisher": "Stripe",
+        "url": "https://stripe.com/en-mx/resources/more/product-mix-pricing-strategies-for-growth",
+        "accessed_at": "2026-12-30"
+      }
+    ],
+    "zh": [
+      {
+        "title": "产品组合定价",
+        "publisher": "Stripe",
+        "url": "https://stripe.com/en-mx/resources/more/product-mix-pricing-strategies-for-growth",
+        "accessed_at": "2026-12-30"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Lãi góp một combo là bao nhiêu nghìn đồng?",
+      "options": [
+        "90",
+        "110",
+        "70",
+        "180"
+      ],
+      "correctIndex": 2,
+      "explanation": "Giá bán 180 trừ chi phí biến đổi 70 và 40 còn 70 nghìn đồng.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "What does one bundle contribute in thousands of dong?",
+      "options": [
+        "90",
+        "110",
+        "70",
+        "180"
+      ],
+      "correctIndex": 2,
+      "explanation": "The price of 180 less variable costs of 70 and 40 leaves 70.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "每份套餐贡献多少千越南盾？",
+      "options": [
+        "90",
+        "110",
+        "70",
+        "180"
+      ],
+      "correctIndex": 2,
+      "explanation": "售价180减去两项变动成本70和40，剩下70。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

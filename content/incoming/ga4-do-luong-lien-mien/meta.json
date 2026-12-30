@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ga4-do-luong-lien-mien",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2026-12-30T12:04:34+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "GA4 có nhận ra khách khi họ sang tên miền thanh toán?",
+    "en": "Can GA4 follow a shopper across checkout domains?",
+    "zh": "跳转到支付域名后，GA4还能识别原来的顾客吗？"
+  },
+  "excerpt": {
+    "vi": "Kiểm tra đo lường liên miền trong GA4, theo dấu tham số _gl và phân biệt trang thanh toán tự quản với cổng của bên thứ ba.",
+    "en": "Test cross-domain measurement in GA4, trace the _gl parameter and distinguish owned checkout pages from external payment gateways.",
+    "zh": "跟踪跨域参数，检查跳转过程，并区分自营结账网页与无法部署标签的第三方支付页面。"
+  },
+  "tldr": {
+    "vi": "Khách đến từ quảng cáo, chọn áo rồi chuyển sang tên miền khác để trả tiền. Khi báo cáo xuất hiện một lượt truy cập mới từ chính cửa hàng, hãy thử đi hết hành trình với một đơn thử nghiệm.",
+    "en": "A shopper follows an ad, selects a shirt and moves to another domain to pay. When a fresh visit appears to come from your own store, follow the complete journey with a test order.",
+    "zh": "顾客点击广告，选好衬衫后前往另一域名付款。如果报告把自家店铺记录为一次新访问的来源，可以用测试订单走完购物流程。"
+  },
+  "seo": {
+    "title": {
+      "vi": "GA4 có nhận ra khách khi họ sang tên miền thanh toán?",
+      "en": "Can GA4 follow a shopper across checkout domains?",
+      "zh": "跳转到支付域名后，GA4还能识别原来的顾客吗？"
+    },
+    "description": {
+      "vi": "Kiểm tra đo lường liên miền trong GA4, theo dấu tham số _gl và phân biệt trang thanh toán tự quản với cổng của bên thứ ba.",
+      "en": "Test cross-domain measurement in GA4, trace the _gl parameter and distinguish owned checkout pages from external payment gateways.",
+      "zh": "跟踪跨域参数，检查跳转过程，并区分自营结账网页与无法部署标签的第三方支付页面。"
+    }
+  },
+  "featured_image": {
+    "file": "ga4-do-luong-lien-mien-cover.webp",
+    "alt": {
+      "vi": "Người mua đi qua cầu nối cửa hàng và trang thanh toán",
+      "en": "Shopper crossing a bridge between a store and checkout",
+      "zh": "顾客走过连接网店和支付页面的桥"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Tham số nào cần kiểm tra khi chuyển miền?",
+        "a": "Tham số _gl chuyển thông tin liên kết giữa hai miền được cấu hình khi điều kiện đo lường cho phép."
+      }
+    ],
+    "en": [
+      {
+        "q": "Which parameter should you check during navigation?",
+        "a": "The _gl parameter carries linker information between configured domains when measurement conditions allow it."
+      }
+    ],
+    "zh": [
+      {
+        "q": "跨域时应检查哪个参数？",
+        "a": "在允许衡量时，_gl参数可在已配置的域名之间传递关联信息。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Đo lường liên miền",
+        "publisher": "Google Analytics",
+        "url": "https://support.google.com/analytics/answer/10071811?hl=en",
+        "accessed_at": "2026-12-30"
+      }
+    ],
+    "en": [
+      {
+        "title": "Cross-domain measurement",
+        "publisher": "Google Analytics",
+        "url": "https://support.google.com/analytics/answer/10071811?hl=en",
+        "accessed_at": "2026-12-30"
+      }
+    ],
+    "zh": [
+      {
+        "title": "跨域衡量",
+        "publisher": "Google Analytics",
+        "url": "https://support.google.com/analytics/answer/10071811?hl=en",
+        "accessed_at": "2026-12-30"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Tham số nào cần kiểm tra khi chuyển miền?",
+      "options": [
+        "utm_term",
+        "page_title",
+        "currency",
+        "_gl"
+      ],
+      "correctIndex": 3,
+      "explanation": "Tham số _gl chuyển thông tin liên kết giữa hai miền được cấu hình khi điều kiện đo lường cho phép.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "Which parameter should you check during navigation?",
+      "options": [
+        "utm_term",
+        "page_title",
+        "currency",
+        "_gl"
+      ],
+      "correctIndex": 3,
+      "explanation": "The _gl parameter carries linker information between configured domains when measurement conditions allow it.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "跨域时应检查哪个参数？",
+      "options": [
+        "utm_term",
+        "page_title",
+        "currency",
+        "_gl"
+      ],
+      "correctIndex": 3,
+      "explanation": "在允许衡量时，_gl参数可在已配置的域名之间传递关联信息。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

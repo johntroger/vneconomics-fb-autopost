@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ai-phan-biet-nguoi-noi",
+  "pillar_slug": "ai-cong-nghe",
+  "published_at": "2026-12-30T12:04:34+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "AI làm sao biết ai đang nói trong cuộc họp?",
+    "en": "How does AI tell who is speaking in a meeting?",
+    "zh": "人工智能怎样区分会议中不同的发言人？"
+  },
+  "excerpt": {
+    "vi": "Phân biệt tách lượt người nói với nhận dạng lời nói, kiểm tra đoạn hội thoại chồng tiếng và đo thời lượng bị gán nhầm.",
+    "en": "Separate speaker diarization from transcription, review overlapping voices and measure the duration assigned to the wrong speaker.",
+    "zh": "区分说话人分段与文字转录，检查多人同时讲话的片段，并计算被错误分配给他人的发言时长。"
+  },
+  "tldr": {
+    "vi": "Bản chép lời ghi đúng câu “Tôi sẽ gửi báo giá” nhưng gán cho người mua thay vì người bán. Chỉ kiểm tra chính tả sẽ bỏ sót lỗi làm thay đổi người chịu trách nhiệm.",
+    "en": "A transcript captures “I will send the quote” perfectly but attributes the promise to the buyer instead of the seller. A spelling review would miss a mistake that changes who is responsible.",
+    "zh": "转录稿准确写出“我会发报价单”，却把说话人从卖家标成了买家。只检查文字就会漏掉这个改变责任归属的错误。"
+  },
+  "seo": {
+    "title": {
+      "vi": "AI làm sao biết ai đang nói trong cuộc họp?",
+      "en": "How does AI tell who is speaking in a meeting?",
+      "zh": "人工智能怎样区分会议中不同的发言人？"
+    },
+    "description": {
+      "vi": "Phân biệt tách lượt người nói với nhận dạng lời nói, kiểm tra đoạn hội thoại chồng tiếng và đo thời lượng bị gán nhầm.",
+      "en": "Separate speaker diarization from transcription, review overlapping voices and measure the duration assigned to the wrong speaker.",
+      "zh": "区分说话人分段与文字转录，检查多人同时讲话的片段，并计算被错误分配给他人的发言时长。"
+    }
+  },
+  "featured_image": {
+    "file": "ai-phan-biet-nguoi-noi-cover.webp",
+    "alt": {
+      "vi": "Ba người trao đổi quanh micro với các dải sóng âm khác màu",
+      "en": "Three people around a microphone with distinct colored sound waves",
+      "zh": "三人围着麦克风，声波颜色各不相同"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "30 giây gán sai trong 600 giây chiếm bao nhiêu?",
+        "a": "Chia 30 cho 600 được 5%. Đây chỉ là thành phần nhầm người nói."
+      }
+    ],
+    "en": [
+      {
+        "q": "What share of 600 seconds is assigned incorrectly if 30 seconds are wrong?",
+        "a": "Dividing 30 by 600 gives 5%. This measures only speaker confusion."
+      }
+    ],
+    "zh": [
+      {
+        "q": "600秒中有30秒分错人，占多少？",
+        "a": "30除以600得到5%，这只衡量说话人混淆部分。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Phân tách người nói",
+        "publisher": "Google Cloud",
+        "url": "https://docs.cloud.google.com/speech-to-text/docs/multiple-voices",
+        "accessed_at": "2026-12-30"
+      },
+      {
+        "title": "Đo lỗi phân tách",
+        "publisher": "pyannoteAI",
+        "url": "https://www.pyannote.ai/benchmark",
+        "accessed_at": "2026-12-30"
+      }
+    ],
+    "en": [
+      {
+        "title": "Speaker diarization",
+        "publisher": "Google Cloud",
+        "url": "https://docs.cloud.google.com/speech-to-text/docs/multiple-voices",
+        "accessed_at": "2026-12-30"
+      },
+      {
+        "title": "Diarization errors",
+        "publisher": "pyannoteAI",
+        "url": "https://www.pyannote.ai/benchmark",
+        "accessed_at": "2026-12-30"
+      }
+    ],
+    "zh": [
+      {
+        "title": "说话人分段",
+        "publisher": "Google Cloud",
+        "url": "https://docs.cloud.google.com/speech-to-text/docs/multiple-voices",
+        "accessed_at": "2026-12-30"
+      },
+      {
+        "title": "说话人分段错误",
+        "publisher": "pyannoteAI",
+        "url": "https://www.pyannote.ai/benchmark",
+        "accessed_at": "2026-12-30"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "30 giây gán sai trong 600 giây chiếm bao nhiêu?",
+      "options": [
+        "20%",
+        "5%",
+        "30%",
+        "50%"
+      ],
+      "correctIndex": 1,
+      "explanation": "Chia 30 cho 600 được 5%. Đây chỉ là thành phần nhầm người nói.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "What share of 600 seconds is assigned incorrectly if 30 seconds are wrong?",
+      "options": [
+        "20%",
+        "5%",
+        "30%",
+        "50%"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dividing 30 by 600 gives 5%. This measures only speaker confusion.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "600秒中有30秒分错人，占多少？",
+      "options": [
+        "20%",
+        "5%",
+        "30%",
+        "50%"
+      ],
+      "correctIndex": 1,
+      "explanation": "30除以600得到5%，这只衡量说话人混淆部分。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

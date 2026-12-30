@@ -1,0 +1,24 @@
+<p>How much of the association between service quality X and continued use intention Y runs through satisfaction M in a linear model? Ask AI to write the two equations before showing it the estimates. All four scores are simulated around zero. Experience W is reserved for the moderation exercise.</p>
+<h2>Recalculate before accepting an interpretation</h2>
+<p>Regressing M on X gives a slope a of 0.508. Regressing Y on X and M gives a coefficient b of 0.580 for M and a direct coefficient of 0.134 for X. Their indirect product ab is about 0.295. Adding 0.134 gives 0.429, matching the simple slope of Y on X after rounding. Both equations use the same 300 rows without an interaction between X and M.</p>
+<h2>How to check</h2>
+<p>Resample 300 whole rows with replacement, refit both equations and save ab each time. Across 5,000 Python draws the 2.5th and 97.5th percentiles were 0.226 and 0.368. The R generator below can produce slightly different limits. Ask AI to separate statistical evidence from assumptions about timing and confounding. An interval excluding zero cannot establish a causal mechanism on its own.</p>
+<figure><img src="images/ai-phan-tich-bien-trung-gian-plot.webp" alt="Distribution of ab across 5,000 bootstrap samples. Orange lines mark the 95% interval."><figcaption>Distribution of ab across 5,000 bootstrap samples. Orange lines mark the 95% interval.</figcaption></figure>
+<h2>Practice in R</h2><p><a href="https://raw.githubusercontent.com/johntroger/vneconomics-fb-autopost/main/content/incoming/ai-phan-tich-bien-trung-gian/demo10.csv">Download simulated data as demo10.csv</a></p><pre><code>D = read.csv("demo10.csv")
+set.seed(102)
+ab = function(d) {
+  a = coef(lm(M ~ X, d))[2]
+  b = coef(lm(Y ~ X + M, d))[3]
+  unname(a*b)
+}
+ab(D)
+coef(lm(Y ~ X + M, D))
+coef(lm(Y ~ X, D))
+B = replicate(5000, {
+  j = sample.int(nrow(D), replace=TRUE)
+  ab(D[j, ])
+})
+quantile(B, c(.025,.975))
+hist(B, breaks=36)</code></pre>
+<h2>Related reading</h2>
+<ul><li><a href="https://vneconomics.com/en/ai-phan-tich-bien-dieu-tiet/">Using AI to interpret moderation and simple slopes</a></li><li><a href="https://vneconomics.com/en/ai-hoi-quy-tuyen-tinh/">AI and multiple linear regression: Which predictor stands out?</a></li></ul>

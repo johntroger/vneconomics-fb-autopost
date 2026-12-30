@@ -1,0 +1,24 @@
+<p>Chất lượng dịch vụ X liên hệ với ý định tiếp tục dùng Y qua sự hài lòng M đến mức nào? Hãy yêu cầu AI viết hai phương trình trước khi cho nó đọc kết quả. Cả bốn biến trong tệp là điểm mô phỏng quanh 0. W là kinh nghiệm và được dành cho bài điều tiết.</p>
+<h2>Tính lại trước khi tin phần diễn giải</h2>
+<p>Hồi quy M theo X cho hệ số a bằng 0,508. Hồi quy Y theo X và M cho hệ số b của M bằng 0,580 và hệ số trực tiếp của X bằng 0,134. Tích ab xấp xỉ 0,295. Cộng với 0,134 được 0,429, khớp hệ số hồi quy đơn Y theo X sau làm tròn. Hai phương trình dùng cùng 300 dòng và không có tương tác giữa X và M.</p>
+<h2>Cách kiểm tra</h2>
+<p>Lấy mẫu lại 300 dòng có hoàn lại, ước lượng lại cả hai phương trình trong mỗi lần và lưu tích ab. Với 5.000 lần bằng Python, phân vị 2,5% và 97,5% là 0,226 và 0,368. Mã R bên dưới dùng bộ sinh số khác nên có thể chênh nhẹ. Thử yêu cầu AI “Tách bằng chứng thống kê khỏi giả định về thứ tự thời gian và yếu tố gây nhiễu”. Khoảng không chứa 0 chưa chứng minh cơ chế nhân quả.</p>
+<figure><img src="images/ai-phan-tich-bien-trung-gian-plot.webp" alt="Phân phối tích ab qua 5.000 mẫu Bootstrap. Hai vạch cam đánh dấu khoảng 95%."><figcaption>Phân phối tích ab qua 5.000 mẫu Bootstrap. Hai vạch cam đánh dấu khoảng 95%.</figcaption></figure>
+<h2>Thực hành bằng R</h2><p><a href="https://raw.githubusercontent.com/johntroger/vneconomics-fb-autopost/main/content/incoming/ai-phan-tich-bien-trung-gian/demo10.csv">Tải dữ liệu mô phỏng demo10.csv</a></p><pre><code>D = read.csv("demo10.csv")
+set.seed(102)
+ab = function(d) {
+  a = coef(lm(M ~ X, d))[2]
+  b = coef(lm(Y ~ X + M, d))[3]
+  unname(a*b)
+}
+ab(D)
+coef(lm(Y ~ X + M, D))
+coef(lm(Y ~ X, D))
+B = replicate(5000, {
+  j = sample.int(nrow(D), replace=TRUE)
+  ab(D[j, ])
+})
+quantile(B, c(.025,.975))
+hist(B, breaks=36)</code></pre>
+<h2>Đọc thêm</h2>
+<ul><li><a href="https://vneconomics.com/ai-phan-tich-bien-dieu-tiet/">Dùng AI phân tích biến điều tiết và đọc đồ thị tương tác</a></li><li><a href="https://vneconomics.com/ai-hoi-quy-tuyen-tinh/">AI đọc hồi quy tuyến tính bội, biến nào thực sự nổi bật?</a></li></ul>

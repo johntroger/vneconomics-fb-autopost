@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tu-khoa-phu-dinh-google-ads",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2026-12-30T12:04:34+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Google Ads thu hút sai khách? Kiểm tra từ khóa phủ định",
+    "en": "Google Ads attracting the wrong customers? Check negative keywords",
+    "zh": "谷歌广告吸引了错误客户？检查否定关键词"
+  },
+  "excerpt": {
+    "vi": "Cách đọc cụm từ tìm kiếm, chọn kiểu phủ định và kiểm tra xem quảng cáo có bỏ sót người muốn mua hàng hay không.",
+    "en": "Review search terms, choose a negative match type and check whether a new exclusion could also block shoppers ready to buy.",
+    "zh": "从搜索词报告识别无效点击，选择否定匹配方式，并检查是否误伤有购买意愿的顾客。"
+  },
+  "tldr": {
+    "vi": "Cửa hàng bán giày chạy bộ mới nhận nhiều cuộc gọi hỏi sửa giày. Trước khi giảm giá thầu, hãy xem người gọi đã gõ gì. Từ khóa bạn mua và cụm từ khách thực sự tìm có thể rất khác nhau.",
+    "en": "A store selling new running shoes gets calls about repairs. Before lowering bids, check what callers actually typed. The keyword you bid on and the words people enter can express very different intentions.",
+    "zh": "一家只卖新跑鞋的店经常接到修鞋咨询。降低出价之前，先看看顾客实际输入的词。广告主选择的关键词和顾客的搜索内容可能表达不同意图。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Google Ads thu hút sai khách? Kiểm tra từ khóa phủ định",
+      "en": "Google Ads attracting the wrong customers? Check negative keywords",
+      "zh": "谷歌广告吸引了错误客户？检查否定关键词"
+    },
+    "description": {
+      "vi": "Cách đọc cụm từ tìm kiếm, chọn kiểu phủ định và kiểm tra xem quảng cáo có bỏ sót người muốn mua hàng hay không.",
+      "en": "Review search terms, choose a negative match type and check whether a new exclusion could also block shoppers ready to buy.",
+      "zh": "从搜索词报告识别无效点击，选择否定匹配方式，并检查是否误伤有购买意愿的顾客。"
+    }
+  },
+  "featured_image": {
+    "file": "tu-khoa-phu-dinh-google-ads-cover.webp",
+    "alt": {
+      "vi": "Phễu lọc các truy vấn trước cửa hàng giày",
+      "en": "A funnel filtering searches for a shoe store",
+      "zh": "漏斗为鞋店筛选搜索请求"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Kiểu nào chỉ loại đúng truy vấn sửa giày?",
+        "a": "Phủ định chính xác dùng ngoặc vuông và vẫn cho phép truy vấn có thêm từ tham gia đấu giá nếu đáp ứng điều kiện khác."
+      }
+    ],
+    "en": [
+      {
+        "q": "Which option excludes only the exact query shoe repair?",
+        "a": "Square brackets specify a negative exact match. Searches with additional words can still qualify if other conditions are met."
+      }
+    ],
+    "zh": [
+      {
+        "q": "只排除完整查询“修鞋”应选哪种方式？",
+        "a": "完全否定匹配用方括号表示，增加其他词的查询仍可能符合投放条件。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Từ khóa phủ định",
+        "publisher": "Google Ads",
+        "url": "https://support.google.com/google-ads/answer/2453972/about-negative-keywords",
+        "accessed_at": "2026-12-30"
+      }
+    ],
+    "en": [
+      {
+        "title": "Negative keywords",
+        "publisher": "Google Ads",
+        "url": "https://support.google.com/google-ads/answer/2453972/about-negative-keywords",
+        "accessed_at": "2026-12-30"
+      }
+    ],
+    "zh": [
+      {
+        "title": "否定关键词",
+        "publisher": "Google Ads",
+        "url": "https://support.google.com/google-ads/answer/2453972/about-negative-keywords",
+        "accessed_at": "2026-12-30"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Kiểu nào chỉ loại đúng truy vấn sửa giày?",
+      "options": [
+        "Phủ định rộng",
+        "Phủ định cụm từ",
+        "Phủ định chính xác",
+        "Tăng giá thầu"
+      ],
+      "correctIndex": 2,
+      "explanation": "Phủ định chính xác dùng ngoặc vuông và vẫn cho phép truy vấn có thêm từ tham gia đấu giá nếu đáp ứng điều kiện khác.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "Which option excludes only the exact query shoe repair?",
+      "options": [
+        "Negative broad match",
+        "Negative phrase match",
+        "Negative exact match",
+        "Higher bid"
+      ],
+      "correctIndex": 2,
+      "explanation": "Square brackets specify a negative exact match. Searches with additional words can still qualify if other conditions are met.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "只排除完整查询“修鞋”应选哪种方式？",
+      "options": [
+        "广泛否定匹配",
+        "词组否定匹配",
+        "完全否定匹配",
+        "提高出价"
+      ],
+      "correctIndex": 2,
+      "explanation": "完全否定匹配用方括号表示，增加其他词的查询仍可能符合投放条件。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

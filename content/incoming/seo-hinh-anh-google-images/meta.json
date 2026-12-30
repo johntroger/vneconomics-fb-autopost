@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "seo-hinh-anh-google-images",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2026-12-30T12:04:34+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "SEO hình ảnh sản phẩm để khách tìm thấy trên Google Images",
+    "en": "Product image SEO for Google Images",
+    "zh": "商品图片如何优化才能在谷歌图片搜索中被发现？"
+  },
+  "excerpt": {
+    "vi": "Tối ưu ảnh sản phẩm từ tên tệp, văn bản thay thế đến dữ liệu có cấu trúc và theo dõi lượt nhấp từ tìm kiếm hình ảnh.",
+    "en": "Improve filenames, alternative text and product markup, then measure clicks from image search for the pages you changed.",
+    "zh": "从文件名、替代文本到商品结构化数据逐项优化，并跟踪图片搜索带来的展示和点击。"
+  },
+  "tldr": {
+    "vi": "Một cửa hàng chụp cả mặt trước lẫn ngăn laptop của ba lô, nhưng đặt cùng mô tả “ba lô đẹp” cho mọi ảnh. Người tìm chỗ đựng máy tính cần biết điều gì xuất hiện trong từng góc chụp.",
+    "en": "A retailer photographs both the front of a backpack and its laptop compartment but calls every photo “beautiful backpack”. A shopper looking for laptop protection needs to know what each view actually shows.",
+    "zh": "商家拍了背包正面和电脑隔层，却把所有照片都描述为“漂亮背包”。想了解电脑保护效果的买家需要知道每个角度具体展示了什么。"
+  },
+  "seo": {
+    "title": {
+      "vi": "SEO hình ảnh sản phẩm để khách tìm thấy trên Google Images",
+      "en": "Product image SEO for Google Images",
+      "zh": "商品图片如何优化才能在谷歌图片搜索中被发现？"
+    },
+    "description": {
+      "vi": "Tối ưu ảnh sản phẩm từ tên tệp, văn bản thay thế đến dữ liệu có cấu trúc và theo dõi lượt nhấp từ tìm kiếm hình ảnh.",
+      "en": "Improve filenames, alternative text and product markup, then measure clicks from image search for the pages you changed.",
+      "zh": "从文件名、替代文本到商品结构化数据逐项优化，并跟踪图片搜索带来的展示和点击。"
+    }
+  },
+  "featured_image": {
+    "file": "seo-hinh-anh-google-images-cover.webp",
+    "alt": {
+      "vi": "Kính lúp soi ảnh ba lô vàng trong lưới kết quả",
+      "en": "Magnifier over a yellow backpack in an image grid",
+      "zh": "放大镜突出图片网格中的黄色背包"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Alt cho ảnh ngăn có đệm nên mô tả gì?",
+        "a": "Mô tả chi tiết nhìn thấy giúp người dùng hiểu công dụng của góc chụp đó."
+      }
+    ],
+    "en": [
+      {
+        "q": "What should the alternative text describe?",
+        "a": "Describing the visible detail helps people understand what this particular view contributes."
+      }
+    ],
+    "zh": [
+      {
+        "q": "隔层图片的替代文本应描述什么？",
+        "a": "描述可见细节有助于用户理解这个角度展示了什么。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "SEO hình ảnh",
+        "publisher": "Google Search Central",
+        "url": "https://developers.google.com/search/docs/appearance/google-images/",
+        "accessed_at": "2026-12-30"
+      }
+    ],
+    "en": [
+      {
+        "title": "Image SEO",
+        "publisher": "Google Search Central",
+        "url": "https://developers.google.com/search/docs/appearance/google-images/",
+        "accessed_at": "2026-12-30"
+      }
+    ],
+    "zh": [
+      {
+        "title": "图片优化",
+        "publisher": "Google Search Central",
+        "url": "https://developers.google.com/search/docs/appearance/google-images/",
+        "accessed_at": "2026-12-30"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Alt cho ảnh ngăn có đệm nên mô tả gì?",
+      "options": [
+        "Nội dung nhìn thấy",
+        "Giá đối thủ",
+        "Danh sách từ khóa",
+        "Mã chiến dịch"
+      ],
+      "correctIndex": 0,
+      "explanation": "Mô tả chi tiết nhìn thấy giúp người dùng hiểu công dụng của góc chụp đó.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "What should the alternative text describe?",
+      "options": [
+        "Visible content",
+        "Competitor prices",
+        "A keyword list",
+        "Campaign codes"
+      ],
+      "correctIndex": 0,
+      "explanation": "Describing the visible detail helps people understand what this particular view contributes.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "隔层图片的替代文本应描述什么？",
+      "options": [
+        "画面可见内容",
+        "竞争对手的价格",
+        "关键词列表",
+        "广告编号"
+      ],
+      "correctIndex": 0,
+      "explanation": "描述可见细节有助于用户理解这个角度展示了什么。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

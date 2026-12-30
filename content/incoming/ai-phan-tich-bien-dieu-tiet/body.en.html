@@ -1,0 +1,21 @@
+<p>Does the association between service quality X and continued use intention Y vary with experience W? Reuse the 300 simulated observations from the mediation exercise. Here we examine the overall association at different experience levels, leaving satisfaction M out of the equation.</p>
+<h2>Read the coefficient at its reference point</h2>
+<p>Predicted Y equals 0.051 + 0.417X + 0.089W + 0.228XW. The coefficient 0.417 describes the slope of X at W equal to zero. Each additional unit of W increases the fitted slope by about 0.228. Substituting −1, 0 and 1 for W using unrounded estimates yields slopes of 0.189, 0.417 and 0.646.</p>
+<h2>How to check</h2>
+<p>Ask AI to calculate slopes at three values of W, retain both main terms and report a confidence interval for the interaction. Check by shifting the origin of W and refitting in R. The three lines represent predictions at specific points on a continuous scale. They do not divide participants into groups. Inspect uncertainty around the interaction before claiming a difference. Simulated observations illustrate the method only.</p>
+<figure><img src="images/ai-phan-tich-bien-dieu-tiet-plot.webp" alt="Predicted Y against X at three experience levels W."><figcaption>Predicted Y against X at three experience levels W.</figcaption></figure>
+<h2>Practice in R</h2><p><a href="https://raw.githubusercontent.com/johntroger/vneconomics-fb-autopost/main/content/incoming/ai-phan-tich-bien-trung-gian/demo10.csv">Download simulated data as demo10.csv</a></p><pre><code>D = read.csv("demo10.csv")
+fit = lm(Y ~ X * W, D)
+coef(fit)
+confint(fit, "X:W")
+for (w in c(-1,0,1)) {
+  F1 = lm(Y ~ X * I(W-w), D)
+  print(c(w,coef(F1)["X"],confint(F1,"X")))
+}
+x = seq(-1.5,1.5,length.out=100)
+y = sapply(c(-1,0,1), function(w)
+  predict(fit, data.frame(X=x,W=w)))
+matplot(x,y,type="l",xlab="X",ylab="Y")
+legend("topleft",c("-1","0","1"),col=1:3,lty=1:3)</code></pre>
+<h2>Related reading</h2>
+<ul><li><a href="https://vneconomics.com/en/ai-phan-tich-bien-trung-gian/">Using AI to check mediation and bootstrap intervals</a></li><li><a href="https://vneconomics.com/en/ai-tuong-quan-pearson-spearman/">Using AI to interpret Pearson and Spearman correlations</a></li></ul>

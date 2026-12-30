@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "chi-phi-chuyen-doi-phan-mem",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2026-12-30T12:04:34+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Vì sao doanh nghiệp khó đổi phần mềm dù giá thuê tăng?",
+    "en": "Why switching software can be hard even when fees rise",
+    "zh": "软件订阅涨价后，企业为什么仍难以更换供应商？"
+  },
+  "excerpt": {
+    "vi": "Ước tính chi phí chuyển đổi phần mềm qua một lần xuất thử dữ liệu, đo công đào tạo và tìm thời điểm thu hồi chi phí di chuyển.",
+    "en": "Estimate switching costs with a trial export, measure retraining effort and calculate how long migration savings take to recover.",
+    "zh": "通过试迁移估算数据整理、接口改造和培训费用，再计算切换系统需要多久才能收回成本。"
+  },
+  "tldr": {
+    "vi": "Nhà cung cấp mới báo giá thấp hơn 12 triệu đồng mỗi tháng. Nhưng khi xuất thử hồ sơ khách hàng, đội vận hành nhận ra tệp đính kèm và lịch sử phê duyệt nằm ở hai nơi khác nhau. Ai sẽ ghép chúng lại?",
+    "en": "A competing vendor quotes a monthly saving of VND 12 million. A trial export reveals that customer attachments and approval history live in separate places. Who will reconnect them after the move?",
+    "zh": "另一家供应商报价每月可以节省1200万越南盾。试导出客户档案时，运营人员发现附件和审批记录分别存放。迁移之后，由谁把它们重新关联起来？"
+  },
+  "seo": {
+    "title": {
+      "vi": "Vì sao doanh nghiệp khó đổi phần mềm dù giá thuê tăng?",
+      "en": "Why switching software can be hard even when fees rise",
+      "zh": "软件订阅涨价后，企业为什么仍难以更换供应商？"
+    },
+    "description": {
+      "vi": "Ước tính chi phí chuyển đổi phần mềm qua một lần xuất thử dữ liệu, đo công đào tạo và tìm thời điểm thu hồi chi phí di chuyển.",
+      "en": "Estimate switching costs with a trial export, measure retraining effort and calculate how long migration savings take to recover.",
+      "zh": "通过试迁移估算数据整理、接口改造和培训费用，再计算切换系统需要多久才能收回成本。"
+    }
+  },
+  "featured_image": {
+    "file": "chi-phi-chuyen-doi-phan-mem-cover.webp",
+    "alt": {
+      "vi": "Nhóm nhân viên chuyển hồ sơ giữa hai nền tảng đám mây",
+      "en": "Staff carrying files between two cloud platforms",
+      "zh": "员工在两座云平台之间搬运文件"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Nếu tiết kiệm tám triệu mỗi tháng thì cần bao nhiêu tháng?",
+        "a": "Chi phí ban đầu 120 triệu chia cho tám triệu tiết kiệm ròng mỗi tháng bằng 15 tháng."
+      }
+    ],
+    "en": [
+      {
+        "q": "How many months are needed at eight million in monthly savings?",
+        "a": "Divide the initial 120 million by eight million in net monthly savings to get 15 months."
+      }
+    ],
+    "zh": [
+      {
+        "q": "每月净节省800万时需几个月收回成本？",
+        "a": "用初始成本1.2亿除以每月净节省800万，得到15个月。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Sự phụ thuộc công nghệ",
+        "publisher": "GOV.UK",
+        "url": "https://www.gov.uk/guidance/managing-technical-lock-in-in-the-cloud",
+        "accessed_at": "2026-12-30"
+      }
+    ],
+    "en": [
+      {
+        "title": "Technical lock-in",
+        "publisher": "GOV.UK",
+        "url": "https://www.gov.uk/guidance/managing-technical-lock-in-in-the-cloud",
+        "accessed_at": "2026-12-30"
+      }
+    ],
+    "zh": [
+      {
+        "title": "技术锁定",
+        "publisher": "GOV.UK",
+        "url": "https://www.gov.uk/guidance/managing-technical-lock-in-in-the-cloud",
+        "accessed_at": "2026-12-30"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Nếu tiết kiệm tám triệu mỗi tháng thì cần bao nhiêu tháng?",
+      "options": [
+        "10",
+        "8",
+        "12",
+        "15"
+      ],
+      "correctIndex": 3,
+      "explanation": "Chi phí ban đầu 120 triệu chia cho tám triệu tiết kiệm ròng mỗi tháng bằng 15 tháng.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "How many months are needed at eight million in monthly savings?",
+      "options": [
+        "10",
+        "8",
+        "12",
+        "15"
+      ],
+      "correctIndex": 3,
+      "explanation": "Divide the initial 120 million by eight million in net monthly savings to get 15 months.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "每月净节省800万时需几个月收回成本？",
+      "options": [
+        "10",
+        "8",
+        "12",
+        "15"
+      ],
+      "correctIndex": 3,
+      "explanation": "用初始成本1.2亿除以每月净节省800万，得到15个月。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}
