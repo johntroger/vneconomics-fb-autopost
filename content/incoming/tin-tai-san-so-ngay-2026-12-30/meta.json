@@ -1,0 +1,308 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-tai-san-so-ngay-2026-12-30",
+  "pillar_slug": "tin-tai-san-so",
+  "published_at": "2026-12-30T10:22:00+07:00",
+  "reading_minutes": 4,
+  "title": {
+    "vi": "Tài sản số 30/12 – SCEX công bố 16 tài sản niêm yết đầu tiên, Bitcoin lùi về 48.074 USD",
+    "en": "Digital assets Dec 30 – SCEX lists first 16 crypto assets, Bitcoin slips to $48,074",
+    "zh": "12月30日数字资产早报：SCEX公布首批16种上市加密资产，比特币回落至48,074美元"
+  },
+  "excerpt": {
+    "vi": "Sàn SCEX công bố 16 tài sản mã hóa đầu tiên gồm BTC, ETH, SOL, USDT, USDC và token vàng XAUT, PAXG. Quốc tế, Bitcoin giảm 1,94% về 48.074,98 USD; Seoul cảnh báo tin tặc Triều Tiên đánh cắp kỷ lục 7 tỷ USD năm 2026.",
+    "en": "Vietnam’s SCEX announced its first 16 listed assets including BTC, ETH, SOL, USDT, USDC, and gold tokens XAUT and PAXG. Globally, Bitcoin fell 1.94% to $48,074.98 as Seoul flagged a record $7B North Korean crypto theft tally.",
+    "zh": "越南首家持牌交易所SCEX公布首批16种交易资产，涵盖BTC、ETH、SOL、USDT、USDC及黄金代币XAUT、PAXG。全球盘面比特币跌1.94%至48,074.98美元，首尔通报2026年朝鲜黑客窃取加密资产创纪录达70亿美元。"
+  },
+  "tldr": {
+    "vi": "SCEX công bố danh mục 16 tài sản mã hóa giao dịch đầu tiên tại Việt Nam. Bitcoin chốt 29/12 ở 48.074,98 USD (-1,94%) khi chỉ số Sợ hãi giảm về 12/100, còn cơ quan tình báo Hàn Quốc ước tính tin tặc Triều Tiên lấy cắp kỷ lục 7 tỷ USD năm 2026.",
+    "en": "SCEX unveiled its initial 16-asset lineup in Vietnam. Bitcoin closed December 29 at $48,074.98 (-1.94%) with Fear & Greed at 12/100 as South Korea reported a record $7B in 2026 North Korean crypto heists.",
+    "zh": "SCEX公布越南首批16种挂牌加密资产。12月29日比特币收跌1.94%至48,074.98美元，恐惧指数降至12/100，韩国情报机构披露2026年朝鲜黑客窃币达创纪录的70亿美元。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Tài sản số 30/12 – SCEX niêm yết 16 mã, Bitcoin về 48.074 USD",
+      "en": "Digital assets Dec 30 – SCEX 16 Assets, BTC Drops to $48,074",
+      "zh": "12月30日数字资产早报：SCEX首批16种资产与比特币48,074美元"
+    },
+    "description": {
+      "vi": "SCEX công bố 16 tài sản gồm BTC, ETH, SOL, USDT, XAUT. Bitcoin chốt 48.074,98 USD (-1,94%), ETF Mỹ hút 449 triệu USD 3 phiên, Hàn Quốc cảnh báo vụ trộm 7 tỷ USD.",
+      "en": "SCEX unveils 16 assets including BTC, ETH, SOL, USDT, XAUT. Bitcoin falls 1.94% to $48,074.98, U.S. ETFs add $449M over 3 days, Seoul flags $7B crypto heists.",
+      "zh": "SCEX公布含BTC、ETH、SOL、USDT、XAUT的首批16种资产。比特币跌1.94%至48,074.98美元，美ETF三日流入4.49亿美元，韩国预警70亿美元窃币案。"
+    }
+  },
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-30",
+    "period_range": {
+      "from": "2026-12-30",
+      "to": "2026-12-30"
+    },
+    "focus_tags": [
+      "phap-ly-tai-san-so",
+      "thi-truong-btc-eth",
+      "etf-dong-tien-to-chuc"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "Danh mục đầu tiên của SCEX",
+          "en": "SCEX initial asset list",
+          "zh": "SCEX首批上线资产数"
+        },
+        "value": "16",
+        "change": {
+          "vi": "Gồm Layer-1, stablecoin, vàng",
+          "en": "L1s, stablecoins & gold",
+          "zh": "含公链、稳定币与黄金币"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "Bitcoin chốt 29/12",
+          "en": "Bitcoin Dec 29 close",
+          "zh": "比特币12月29日收盘"
+        },
+        "value": "$48,074.98",
+        "change": {
+          "vi": "-1,94% trong ngày",
+          "en": "-1.94% daily",
+          "zh": "当日 -1.94%"
+        },
+        "trend": "down"
+      },
+      {
+        "label": {
+          "vi": "Vào ròng ETF 3 phiên cuối năm",
+          "en": "3-session U.S. ETF inflow",
+          "zh": "美ETF连续三日净流入"
+        },
+        "value": "+$449M",
+        "change": {
+          "vi": "IBIT & FBTC chiếm 98,6%",
+          "en": "IBIT & FBTC 98.6% share",
+          "zh": "IBIT与FBTC占98.6%"
+        },
+        "trend": "up"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "gia-btc-nam-ngay-29-12",
+      "type": "line",
+      "title": {
+        "vi": "Giá chốt Bitcoin theo ngày UTC trên Binance (25–29/12/2026)",
+        "en": "Bitcoin daily UTC closes on Binance (25–29 December 2026)",
+        "zh": "2026年12月25日至29日币安比特币世界时收盘价"
+      },
+      "unit": {
+        "vi": "USDT",
+        "en": "USDT",
+        "zh": "USDT每枚"
+      },
+      "x_labels": {
+        "vi": [
+          "25/12",
+          "26/12",
+          "27/12",
+          "28/12",
+          "29/12"
+        ],
+        "en": [
+          "Dec 25",
+          "Dec 26",
+          "Dec 27",
+          "Dec 28",
+          "Dec 29"
+        ],
+        "zh": [
+          "12月25日",
+          "12月26日",
+          "12月27日",
+          "12月28日",
+          "12月29日"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Giá chốt BTC/USDT",
+            "en": "BTC/USDT close",
+            "zh": "BTC/USDT收盘价"
+          },
+          "values": [
+            49907.12,
+            49345.75,
+            49282.2,
+            49024.35,
+            48074.98
+          ]
+        }
+      ],
+      "source": {
+        "vi": "VNEconomics tổng hợp từ nến ngày UTC của Binance",
+        "en": "VNEconomics compilation from Binance daily UTC candles",
+        "zh": "VNEconomics根据币安世界时日线收盘价整理"
+      },
+      "as_of": "2026-12-29"
+    }
+  ],
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Danh mục 16 tài sản mã hóa đầu tiên của sàn SCEX gồm những nhóm nào?",
+        "a": "Theo công bố ngày 29/12/2026, danh mục gồm nhóm blockchain nền tảng (BTC, ETH, SOL...), stablecoin (USDT, USDC), token gắn với vàng vật chất (XAUT, PAXG) và nhóm tài chính phi tập trung (DeFi)."
+      }
+    ],
+    "en": [
+      {
+        "q": "Which asset categories are included in SCEX’s initial 16-token lineup?",
+        "a": "Announced on December 29, 2026, the lineup spans Layer-1 blockchains (BTC, ETH, SOL), stablecoins (USDT, USDC), gold-backed tokens (XAUT, PAXG), and DeFi assets."
+      }
+    ],
+    "zh": [
+      {
+        "q": "SCEX公布的首批16种加密资产涵盖哪些类别？",
+        "a": "根据2026年12月29日公告，首批名单涵盖基础公链（BTC、ETH、SOL等）、稳定币（USDT、USDC）、实物黄金锚定代币（XAUT、PAXG）及DeFi资产。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "url": "https://baotintuc.vn/diem-tin-kinh-te-viet-nam-noi-bat-ngay-29122026-post1414911.html",
+        "title": "SCEX công bố danh mục 16 tài sản mã hóa đầu tiên đưa vào giao dịch",
+        "publisher": "Báo Tin tức (TTXVN)",
+        "accessed_at": "2026-12-30"
+      },
+      {
+        "url": "https://www.binance.com/en/trade/BTC_USDT",
+        "title": "Dữ liệu nến ngày UTC cặp BTC/USDT và ETH/USDT",
+        "publisher": "Binance",
+        "accessed_at": "2026-12-30"
+      },
+      {
+        "url": "https://financefeeds.com/bitcoin-etfs-attract-449-million-in-three-sessions-but-face-first-annual-outflows-as-blackrocks-fund-assets-halve/",
+        "title": "ETF Bitcoin Mỹ hút 449 triệu USD trong ba phiên cuối tháng 12",
+        "publisher": "FinanceFeeds",
+        "accessed_at": "2026-12-30"
+      },
+      {
+        "url": "https://www.thehindu.com/news/international/north-korea-stole-record-7-billion-in-cryptocurrency-in-2026-seoul/article71871154.ece",
+        "title": "Hàn Quốc ước tính tin tặc Triều Tiên đánh cắp kỷ lục 7 tỷ USD tiền mã hóa năm 2026",
+        "publisher": "The Hindu",
+        "published_at": "2026-12-30",
+        "accessed_at": "2026-12-30"
+      }
+    ],
+    "en": [
+      {
+        "url": "https://baotintuc.vn/diem-tin-kinh-te-viet-nam-noi-bat-ngay-29122026-post1414911.html",
+        "title": "SCEX unveils its first 16 listed crypto assets in Vietnam",
+        "publisher": "Vietnam News Agency (Bao Tin Tuc)",
+        "accessed_at": "2026-12-30"
+      },
+      {
+        "url": "https://www.binance.com/en/trade/BTC_USDT",
+        "title": "Daily UTC candle data for BTC/USDT and ETH/USDT",
+        "publisher": "Binance",
+        "accessed_at": "2026-12-30"
+      },
+      {
+        "url": "https://financefeeds.com/bitcoin-etfs-attract-449-million-in-three-sessions-but-face-first-annual-outflows-as-blackrocks-fund-assets-halve/",
+        "title": "Bitcoin ETFs attract $449M in three sessions amid first annual outflow year",
+        "publisher": "FinanceFeeds",
+        "accessed_at": "2026-12-30"
+      },
+      {
+        "url": "https://www.thehindu.com/news/international/north-korea-stole-record-7-billion-in-cryptocurrency-in-2026-seoul/article71871154.ece",
+        "title": "North Korea stole record $7 billion in cryptocurrency in 2026, Seoul says",
+        "publisher": "The Hindu",
+        "published_at": "2026-12-30",
+        "accessed_at": "2026-12-30"
+      }
+    ],
+    "zh": [
+      {
+        "url": "https://baotintuc.vn/diem-tin-kinh-te-viet-nam-noi-bat-ngay-29122026-post1414911.html",
+        "title": "越南SCEX公布首批16种上市交易加密资产名单",
+        "publisher": "越通社《新闻报》",
+        "accessed_at": "2026-12-30"
+      },
+      {
+        "url": "https://www.binance.com/en/trade/BTC_USDT",
+        "title": "BTC/USDT与ETH/USDT世界时日线数据",
+        "publisher": "Binance",
+        "accessed_at": "2026-12-30"
+      },
+      {
+        "url": "https://financefeeds.com/bitcoin-etfs-attract-449-million-in-three-sessions-but-face-first-annual-outflows-as-blackrocks-fund-assets-halve/",
+        "title": "比特币现货ETF三个交易日吸引4.49亿美元净流入",
+        "publisher": "FinanceFeeds",
+        "accessed_at": "2026-12-30"
+      },
+      {
+        "url": "https://www.thehindu.com/news/international/north-korea-stole-record-7-billion-in-cryptocurrency-in-2026-seoul/article71871154.ece",
+        "title": "韩国称朝鲜黑客2026年窃取创纪录70亿美元加密货币",
+        "publisher": "印度教徒报",
+        "published_at": "2026-12-30",
+        "accessed_at": "2026-12-30"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Ngay sau khi nhận giấy phép thí điểm, sàn SCEX tại Việt Nam đã công bố danh mục giao dịch ban đầu gồm bao nhiêu tài sản mã hóa?",
+      "options": [
+        "8 tài sản",
+        "12 tài sản",
+        "16 tài sản",
+        "32 tài sản"
+      ],
+      "correctIndex": 2,
+      "explanation": "SCEX công bố 16 tài sản mã hóa đầu tiên gồm nhóm Layer-1 (BTC, ETH, SOL...), stablecoin (USDT, USDC), token vàng (XAUT, PAXG) và nhóm DeFi.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "How many crypto assets are included in the initial trading lineup announced by Vietnam’s licensed exchange SCEX?",
+      "options": [
+        "8 assets",
+        "12 assets",
+        "16 assets",
+        "32 assets"
+      ],
+      "correctIndex": 2,
+      "explanation": "SCEX announced 16 initial assets spanning Layer-1 coins (BTC, ETH, SOL), stablecoins (USDT, USDC), gold-backed tokens (XAUT, PAXG), and DeFi tokens.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "越南首家持牌交易所SCEX公布的首批上线交易加密资产共有多少种？",
+      "options": [
+        "8种",
+        "12种",
+        "16种",
+        "32种"
+      ],
+      "correctIndex": 2,
+      "explanation": "SCEX公布了首批16种资产，涵盖公链（BTC、ETH、SOL等）、稳定币（USDT、USDC）、黄金代币（XAUT、PAXG）及DeFi类别。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  },
+  "featured_image": {
+    "file": "tin-tai-san-so-ngay-2026-12-30-bitcoin.jpg",
+    "alt": {
+      "vi": "Đồng xu Bitcoin màu vàng trước mạng lưới kết nối toàn cầu",
+      "en": "A gold Bitcoin coin in front of a global network",
+      "zh": "全球互联网络前的一枚金色比特币硬币"
+    },
+    "caption": {
+      "vi": "Minh họa thị trường tài sản số toàn cầu.",
+      "en": "Illustration of the global digital asset market.",
+      "zh": "全球数字资产市场示意图。"
+    }
+  }
+}

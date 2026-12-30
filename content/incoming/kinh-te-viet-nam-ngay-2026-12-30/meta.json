@@ -1,0 +1,360 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "kinh-te-viet-nam-ngay-2026-12-30",
+  "pillar_slug": "tin-kinh-te-viet-nam",
+  "published_at": "2026-12-30T10:20:00+07:00",
+  "reading_minutes": 4,
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2026-12-30",
+    "period_range": {
+      "from": "2026-12-30",
+      "to": "2026-12-30"
+    },
+    "focus_tags": [
+      "tai-khoa-dau-tu-cong",
+      "chung-khoan-bds",
+      "lam-phat-gia-ca",
+      "tien-te-ngan-hang"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "Thu ngân sách ước 2026",
+          "en": "2026 est. state revenue",
+          "zh": "2026年预计财政收入"
+        },
+        "value": "3,134T VND",
+        "change": {
+          "vi": "Đạt 123,9% dự toán năm",
+          "en": "123.9% of annual estimate",
+          "zh": "完成年度预算123.9%"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "VN-Index chốt 29/12",
+          "en": "VN-Index, 29 Dec close",
+          "zh": "VN指数12月29日收盘"
+        },
+        "value": "1,571.66",
+        "change": {
+          "vi": "+0,95% (+14,72 điểm)",
+          "en": "+0.95% (+14.72 pts)",
+          "zh": "+0.95% (+14.72点)"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "Vàng SJC bán ra",
+          "en": "SJC gold bar sell",
+          "zh": "SJC金条卖出价"
+        },
+        "value": "132.4M VND",
+        "change": {
+          "vi": "-2,0 triệu đồng/lượng",
+          "en": "-2.0M VND per tael",
+          "zh": "每两跌200万越盾"
+        },
+        "trend": "down"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "vnindex-23-29-12",
+      "type": "line",
+      "title": {
+        "vi": "VN-Index qua năm phiên đến 29/12/2026",
+        "en": "Five VN-Index closes through 29 December 2026",
+        "zh": "截至2026年12月29日的五个交易日VN指数走势"
+      },
+      "unit": {
+        "vi": "Điểm",
+        "en": "Points",
+        "zh": "指数点位"
+      },
+      "x_labels": {
+        "vi": [
+          "23/12",
+          "24/12",
+          "25/12",
+          "28/12",
+          "29/12"
+        ],
+        "en": [
+          "23 Dec",
+          "24 Dec",
+          "25 Dec",
+          "28 Dec",
+          "29 Dec"
+        ],
+        "zh": [
+          "12月23日",
+          "12月24日",
+          "12月25日",
+          "12月28日",
+          "12月29日"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Đóng cửa VN-Index",
+            "en": "VN-Index close",
+            "zh": "VN指数收盘"
+          },
+          "values": [
+            1605.59,
+            1571.11,
+            1573.14,
+            1556.94,
+            1571.66
+          ]
+        }
+      ],
+      "source": {
+        "vi": "HOSE, Thời báo Tài chính Việt Nam và Báo Nhân Dân, chốt phiên 29/12/2026",
+        "en": "HOSE, Vietnam Financial Times, and Nhan Dan, 29 December 2026 close",
+        "zh": "胡志明市交易所、越南财经时报与人民报，2026年12月29日收盘数据"
+      },
+      "as_of": "2026-12-29"
+    }
+  ],
+  "title": {
+    "vi": "Kinh tế 30/12: Thu ngân sách ước đạt 3,134 triệu tỷ, VN-Index bật tăng gần 15 điểm, vàng SJC giảm 2 triệu",
+    "en": "Vietnam, 30 December: 2026 State Revenue Hits VND 3,134T, VN-Index Jumps 15 Pts, SJC Gold Drops 2M",
+    "zh": "越南12月30日经济晨报：2026年财政收入预计3,134万亿盾，VN指数涨近15点，SJC金条大跌200万盾"
+  },
+  "excerpt": {
+    "vi": "Hội nghị tổng kết ngành tài chính ước thu ngân sách năm 2026 đạt 3.134 nghìn tỷ đồng (123,9% dự toán). VN-Index hồi mạnh lên 1.571,66 điểm; vàng SJC giảm 2 triệu đồng về 132,4 triệu đồng/lượng.",
+    "en": "Vietnam’s Finance Ministry projects 2026 state revenue at VND 3,134 trillion (123.9% of target). The VN-Index rebounded to 1,571.66 while SJC gold fell VND 2m per tael to VND 132.4m.",
+    "zh": "越南财政部预计2026年全年财政收入达3,134万亿越盾（完成预算123.9%）。VN指数反弹至1,571.66点，SJC金条每两大跌200万盾至1.324亿越盾。"
+  },
+  "tldr": {
+    "vi": "Thu ngân sách cả năm 2026 ước đạt 3.134 nghìn tỷ đồng, vượt 23,9% dự toán. Phiên 29/12, VN-Index bật tăng 14,72 điểm lên 1.571,66 điểm với khối ngoại mua ròng 556,6 tỷ đồng; sáng 30/12 vàng SJC giảm sâu còn 128,4 – 132,4 triệu đồng/lượng, USD lên 26.210 đồng.",
+    "en": "Full-year 2026 state budget revenue is projected at VND 3,134 trillion (123.9% of estimate). On 29 December, the VN-Index rose 14.72 points to 1,571.66 on VND 556.6B in foreign net buying; SJC gold fell to VND 128.4m–132.4m while USD reached VND 26,210.",
+    "zh": "2026年越南财政收入预计达3,134万亿越盾（超预算23.9%）。12月29日VN指数涨14.72点至1,571.66点、外资净买入5,566亿越盾；30日早间SJC金条跌至1.284亿–1.324亿越盾/两，美元卖价升至26,210越盾。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Kinh tế 30/12: Thu ngân sách 3.134 nghìn tỷ, vàng SJC giảm 2 triệu",
+      "en": "Vietnam, 30 Dec: VND 3,134T Revenue, VN-Index Up, SJC Gold -2M",
+      "zh": "越南12月30日经济晨报：财政收入3,134万亿盾与SJC金条大跌"
+    },
+    "description": {
+      "vi": "Thu ngân sách 2026 ước đạt 3.134 nghìn tỷ đồng (123,9% dự toán). VN-Index hồi lên 1.571,66 điểm, vàng SJC giảm về 132,4 triệu đồng/lượng, USD lên 26.210 đồng.",
+      "en": "2026 state budget revenue is estimated at VND 3,134T (123.9% of plan). VN-Index rallies to 1,571.66, SJC gold drops to VND 132.4m/tael, USD rises to VND 26,210.",
+      "zh": "2026年越南财政收入预计3,134万亿越盾（123.9%预算）。VN指数回升至1,571.66点，SJC金条降至1.324亿越盾/两，美元报26,210越盾。"
+    }
+  },
+  "featured_image": {
+    "file": "kinh-te-viet-nam-ngay-2026-12-30-cover.png",
+    "alt": {
+      "vi": "Minh họa khái niệm đô thị, cầu và cảng hàng hóa cho bản tin kinh tế Việt Nam.",
+      "en": "Conceptual illustration of a city, bridge and cargo port for a Vietnam economy briefing.",
+      "zh": "越南经济简报的城市、桥梁与货运港口概念插图。"
+    },
+    "caption": {
+      "vi": "Minh họa đồ họa: VNEconomics; không mô tả một dự án thực tế và không chứa số liệu.",
+      "en": "Graphic illustration by VNEconomics; not a depiction of an actual project and contains no data.",
+      "zh": "VNEconomics绘制的概念插图，不代表实际项目，也不包含统计数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Thu ngân sách nhà nước Việt Nam năm 2026 ước đạt bao nhiêu phần trăm dự toán?",
+        "a": "Theo báo cáo tại Hội nghị tổng kết ngành tài chính ngày 29/12/2026, thu ngân sách đến 27/12 đạt 3.005 nghìn tỷ đồng (118,81%) và ước cả năm đạt 3.134 nghìn tỷ đồng, bằng 123,9% dự toán."
+      }
+    ],
+    "en": [
+      {
+        "q": "How much of the 2026 budget target is Vietnam’s state revenue projected to reach?",
+        "a": "According to the Ministry of Finance’s 29 December review, collections hit VND 3,005 trillion by 27 December (118.81%) and are projected at VND 3,134 trillion for the full year, or 123.9% of estimate."
+      }
+    ],
+    "zh": [
+      {
+        "q": "2026年越南国家财政收入预计完成年度预算的多少比例？",
+        "a": "据12月29日财政部总结会议报告，截至12月27日财政收入已达3,005万亿越盾（118.81%），预计全年达3,134万亿越盾，为预算的123.9%。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "url": "https://baochinhphu.vn/thu-tuong-du-hoi-nghi-tong-ket-cong-tac-nam-2026-trien-khai-nhiem-vu-nam-2027-nganh-tai-chinh-102261230081456329.htm",
+        "publisher": "Cổng Thông tin điện tử Chính phủ",
+        "title": "Thủ tướng dự Hội nghị tổng kết năm 2026 và nhiệm vụ năm 2027 ngành Tài chính",
+        "accessed_at": "2026-12-30"
+      },
+      {
+        "url": "https://baotintuc.vn/diem-tin-kinh-te-viet-nam-noi-bat-ngay-29122026-post1414911.html",
+        "publisher": "Báo Tin tức (TTXVN)",
+        "title": "Thu ngân sách 2026 ước đạt 3.134 nghìn tỷ đồng và điểm tin kinh tế 29/12",
+        "accessed_at": "2026-12-30"
+      },
+      {
+        "url": "https://thoibaotaichinhvietnam.vn/chung-khoan-ngay-29-12-luc-mua-tro-lai-vn-index-bat-tang-gan-15-diem-209254.html",
+        "publisher": "Thời báo Tài chính Việt Nam",
+        "title": "VN-Index bật tăng gần 15 điểm lên 1.571,66 điểm phiên 29/12",
+        "accessed_at": "2026-12-30"
+      },
+      {
+        "url": "https://nhandan.vn/infographic-chung-khoan-ngay-2912-vn-index-hoi-1476-diem-khoi-ngoai-mua-rong-hon-550-ty-dong-post1014155.html",
+        "publisher": "Báo Nhân Dân",
+        "title": "Khối ngoại mua ròng hơn 550 tỷ đồng trên HOSE phiên 29/12",
+        "accessed_at": "2026-12-30"
+      },
+      {
+        "url": "https://baonghean.vn/cap-nhat-0914-sang-30122026-gia-vang-dong-loat-giam-072-trieu-dong-sjc-giam-2-trieu-dong-10358932.html",
+        "publisher": "Báo Nghệ An",
+        "title": "Giá vàng SJC giảm 2 triệu đồng/lượng sáng 30/12/2026",
+        "accessed_at": "2026-12-30"
+      },
+      {
+        "url": "https://baoangiang.com.vn/gia-xang-dau-hom-nay-30-12-gia-dau-the-gioi-giam-a506531.html",
+        "publisher": "Báo An Giang",
+        "title": "Giá dầu thế giới Brent và WTI sáng 30/12/2026",
+        "accessed_at": "2026-12-30"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "publisher": "Vietcombank",
+        "title": "Tỷ giá USD sáng 30/12/2026",
+        "accessed_at": "2026-12-30"
+      }
+    ],
+    "en": [
+      {
+        "url": "https://baochinhphu.vn/thu-tuong-du-hoi-nghi-tong-ket-cong-tac-nam-2026-trien-khai-nhiem-vu-nam-2027-nganh-tai-chinh-102261230081456329.htm",
+        "publisher": "Vietnam Government Portal",
+        "title": "PM attends Finance sector 2026 review and 2027 tasks conference",
+        "accessed_at": "2026-12-30"
+      },
+      {
+        "url": "https://baotintuc.vn/diem-tin-kinh-te-viet-nam-noi-bat-ngay-29122026-post1414911.html",
+        "publisher": "Vietnam News Agency (Bao Tin Tuc)",
+        "title": "2026 state budget revenue projected at VND 3,134 trillion",
+        "accessed_at": "2026-12-30"
+      },
+      {
+        "url": "https://thoibaotaichinhvietnam.vn/chung-khoan-ngay-29-12-luc-mua-tro-lai-vn-index-bat-tang-gan-15-diem-209254.html",
+        "publisher": "Vietnam Financial Times",
+        "title": "VN-Index rebounds nearly 15 points to 1,571.66 on 29 December",
+        "accessed_at": "2026-12-30"
+      },
+      {
+        "url": "https://nhandan.vn/infographic-chung-khoan-ngay-2912-vn-index-hoi-1476-diem-khoi-ngoai-mua-rong-hon-550-ty-dong-post1014155.html",
+        "publisher": "Nhan Dan Newspaper",
+        "title": "Foreign investors buy over VND 550B net on HOSE on 29 December",
+        "accessed_at": "2026-12-30"
+      },
+      {
+        "url": "https://baonghean.vn/cap-nhat-0914-sang-30122026-gia-vang-dong-loat-giam-072-trieu-dong-sjc-giam-2-trieu-dong-10358932.html",
+        "publisher": "Nghe An Newspaper",
+        "title": "SJC gold bars drop VND 2 million per tael on 30 December 2026",
+        "accessed_at": "2026-12-30"
+      },
+      {
+        "url": "https://baoangiang.com.vn/gia-xang-dau-hom-nay-30-12-gia-dau-the-gioi-giam-a506531.html",
+        "publisher": "An Giang Newspaper",
+        "title": "Global Brent and WTI crude prices ease on 30 December 2026",
+        "accessed_at": "2026-12-30"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "publisher": "Vietcombank",
+        "title": "USD exchange rate on 30 December 2026",
+        "accessed_at": "2026-12-30"
+      }
+    ],
+    "zh": [
+      {
+        "url": "https://baochinhphu.vn/thu-tuong-du-hoi-nghi-tong-ket-cong-tac-nam-2026-trien-khai-nhiem-vu-nam-2027-nganh-tai-chinh-102261230081456329.htm",
+        "publisher": "越南政府电子信息门户",
+        "title": "总理出席2026年财政工作总结暨2027年任务部署会议",
+        "accessed_at": "2026-12-30"
+      },
+      {
+        "url": "https://baotintuc.vn/diem-tin-kinh-te-viet-nam-noi-bat-ngay-29122026-post1414911.html",
+        "publisher": "越通社《新闻报》",
+        "title": "2026年越南财政收入预计达3,134万亿越盾",
+        "accessed_at": "2026-12-30"
+      },
+      {
+        "url": "https://thoibaotaichinhvietnam.vn/chung-khoan-ngay-29-12-luc-mua-tro-lai-vn-index-bat-tang-gan-15-diem-209254.html",
+        "publisher": "越南财经时报",
+        "title": "12月29日VN指数反弹近15点收报1,571.66点",
+        "accessed_at": "2026-12-30"
+      },
+      {
+        "url": "https://nhandan.vn/infographic-chung-khoan-ngay-2912-vn-index-hoi-1476-diem-khoi-ngoai-mua-rong-hon-550-ty-dong-post1014155.html",
+        "publisher": "人民报",
+        "title": "12月29日外资在HOSE净买入逾5,500亿越盾",
+        "accessed_at": "2026-12-30"
+      },
+      {
+        "url": "https://baonghean.vn/cap-nhat-0914-sang-30122026-gia-vang-dong-loat-giam-072-trieu-dong-sjc-giam-2-trieu-dong-10358932.html",
+        "publisher": "乂安报",
+        "title": "2026年12月30日早间SJC金条大跌200万越盾/两",
+        "accessed_at": "2026-12-30"
+      },
+      {
+        "url": "https://baoangiang.com.vn/gia-xang-dau-hom-nay-30-12-gia-dau-the-gioi-giam-a506531.html",
+        "publisher": "安江报",
+        "title": "2026年12月30日国际原油价格回落",
+        "accessed_at": "2026-12-30"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "publisher": "越南外贸银行",
+        "title": "2026年12月30日美元牌价",
+        "accessed_at": "2026-12-30"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Tại Hội nghị tổng kết ngành tài chính ngày 29/12/2026, thu ngân sách nhà nước cả năm 2026 ước đạt khoảng bao nhiêu?",
+      "options": [
+        "2.530 nghìn tỷ đồng",
+        "2.850 nghìn tỷ đồng",
+        "3.134 nghìn tỷ đồng (123,9% dự toán)",
+        "3.600 nghìn tỷ đồng"
+      ],
+      "correctIndex": 2,
+      "explanation": "Tính đến 27/12 thu ngân sách đạt 3.005 nghìn tỷ đồng và ước cả năm 2026 đạt khoảng 3.134 nghìn tỷ đồng, bằng 123,9% dự toán.",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    },
+    "en": {
+      "prompt": "At the Ministry of Finance’s 29 December 2026 review conference, what is Vietnam’s full-year 2026 state budget revenue projected to reach?",
+      "options": [
+        "VND 2,530 trillion",
+        "VND 2,850 trillion",
+        "VND 3,134 trillion (123.9% of estimate)",
+        "VND 3,600 trillion"
+      ],
+      "correctIndex": 2,
+      "explanation": "Collections reached VND 3,005 trillion by 27 December and are estimated at VND 3,134 trillion for full-year 2026, or 123.9% of target.",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    },
+    "zh": {
+      "prompt": "在2026年12月29日越南财政部总结会议上，预计2026年全年国家财政收入将达到多少？",
+      "options": [
+        "2,530万亿越南盾",
+        "2,850万亿越南盾",
+        "3,134万亿越南盾（预算的123.9%）",
+        "3,600万亿越南盾"
+      ],
+      "correctIndex": 2,
+      "explanation": "截至12月27日财政收入已达3,005万亿越盾，预计全年达3,134万亿越盾，相当于预算的123.9%。",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    }
+  }
+}
