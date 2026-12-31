@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T05:06:41.743Z",
+  "updatedAt": "2026-12-31T00:51:18.486Z",
   "items": [
     {
       "slug": "y-nghia-thong-ke-tac-dong-thuc-te",
@@ -938,6 +938,53 @@
           ],
           "correctIndex": 1,
           "explanation": "8.093亿美元减去2.38亿美元，净流入5.713亿美元。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "tin-tai-san-so-ngay-2026-12-31",
+      "pillar_slug": "tin-tai-san-so",
+      "title": {
+        "vi": "Tài sản số 31/12 – Bitcoin bật tăng 4% vượt lại 50.000 USD sau biên bản Fed, khép lại năm 2026 biến động",
+        "en": "Digital assets Dec 31 – Bitcoin Jumps 4% Back Over $50,000 After Fed Minutes as 2026 Closes",
+        "zh": "12月31日数字资产早报：美联储纪要后比特币大涨4%重返50,000美元上方"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Trong phiên 30/12/2026 theo giờ UTC trên Binance, Bitcoin đã bật tăng bao nhiêu phần trăm để đóng cửa sát mốc 50.000 USD?",
+          "options": [
+            "Tăng 1,15%",
+            "Tăng 2,40%",
+            "Tăng 4,00%",
+            "Tăng 6,80%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Bitcoin bật từ 48.074,98 USDT ngày 29/12 lên chốt 49.999,98 USDT ngày 30/12 (+4,00%), rồi tiếp tục vượt 51.100 USDT trong sáng 31/12.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "On Binance’s December 30, 2026 UTC daily candle, by what percentage did Bitcoin rally to close right at $49,999.98?",
+          "options": [
+            "Up 1.15%",
+            "Up 2.40%",
+            "Up 4.00%",
+            "Up 6.80%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Bitcoin jumped 4.00% from 48,074.98 USDT on December 29 to close at 49,999.98 USDT on December 30 before clearing 51,100 USDT early December 31.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "在币安2026年12月30日世界时日线中，比特币单日上涨多少幅度并收于49,999.98美元？",
+          "options": [
+            "上涨1.15%",
+            "上涨2.40%",
+            "上涨4.00%",
+            "上涨6.80%"
+          ],
+          "correctIndex": 2,
+          "explanation": "比特币由12月29日的48,074.98 USDT飙升4.00%至12月30日收盘的49,999.98 USDT，并于31日早盘突破51,100 USDT。",
           "diagnosticTag": "nham-lan-khai-niem"
         }
       }
@@ -2114,6 +2161,53 @@
           "correctIndex": 2,
           "explanation": "Robin将明确任务交给Sol，开放式任务交给Opus，平均成本从1.94美元降至1.13美元。",
           "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "tin-ai-ngay-2026-12-31",
+      "pillar_slug": "tin-tri-tue-nhan-tao",
+      "title": {
+        "vi": "Bản tin AI 31/12/2026: Google xác nhận lộ mã thử nghiệm Gemini 4, Oracle thu xếp 16 tỷ USD cho chip OpenAI",
+        "en": "AI News Dec 31, 2026: Google Discloses Gemini 4 Test Code Breach, Oracle Lines Up $16B for OpenAI Chips",
+        "zh": "2026年12月31日AI晨报：谷歌披露Gemini 4测试代码遭窃，甲骨文为OpenAI芯片筹资160亿美元"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Theo ước tính cuối năm 2026 của tổ chức nghiên cứu Epoch AI, Nvidia đang nắm khoảng bao nhiêu phần trăm thị phần bộ tăng tốc AI toàn cầu?",
+          "options": [
+            "37%",
+            "50%",
+            "63%",
+            "88%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Dữ liệu cuối năm 2026 của Epoch AI ước tính Nvidia giữ khoảng 63% thị phần bộ tăng tốc AI, dù các tập đoàn đám mây đẩy mạnh chip tự thiết kế.",
+          "diagnosticTag": "ngu-canh-vi-mo"
+        },
+        "en": {
+          "prompt": "According to year-end 2026 data from Epoch AI, roughly what share of the global AI accelerator market does Nvidia hold?",
+          "options": [
+            "37%",
+            "50%",
+            "63%",
+            "88%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Epoch AI’s year-end 2026 figures put Nvidia’s global AI accelerator market share at roughly 63% despite rising hyperscaler custom silicon.",
+          "diagnosticTag": "ngu-canh-vi-mo"
+        },
+        "zh": {
+          "prompt": "根据研究机构Epoch AI 2026年末数据，英伟达在全球AI加速器市场中约占多少份额？",
+          "options": [
+            "37%",
+            "50%",
+            "63%",
+            "88%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Epoch AI年末数据显示，尽管云巨头扩大自研芯片部署，英伟达仍占据约63%的全球AI加速器市场份额。",
+          "diagnosticTag": "ngu-canh-vi-mo"
         }
       }
     },
@@ -4839,6 +4933,53 @@
           ],
           "explanation": "两个周五收盘点位分别为1,659.55和1,660.10，相差0.55点。",
           "correctIndex": 1,
+          "diagnosticTag": "ngu-canh-vi-mo"
+        }
+      }
+    },
+    {
+      "slug": "kinh-te-viet-nam-ngay-2026-12-31",
+      "pillar_slug": "tin-kinh-te-viet-nam",
+      "title": {
+        "vi": "Kinh tế 31/12: Loạt chính sách thuế, lương tối thiểu áp dụng từ 1/1/2027, dầu Brent giảm mạnh",
+        "en": "Vietnam, 31 December: New Tax and Wage Rules Take Effect Jan 1, Brent Crude Falls Sharply",
+        "zh": "越南12月31日经济晨报：元旦起实施多项财税与最低工资新政，布伦特原油大跌"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Từ ngày 01/01/2027, theo Nghị định 399/2026/NĐ-CP, mức lương tối thiểu tháng tại vùng I được điều chỉnh lên mức nào?",
+          "options": [
+            "4,96 triệu đồng/tháng",
+            "5,30 triệu đồng/tháng",
+            "5,70 triệu đồng/tháng",
+            "6,20 triệu đồng/tháng"
+          ],
+          "correctIndex": 2,
+          "explanation": "Nghị định 399/2026/NĐ-CP có hiệu lực từ 01/01/2027 điều chỉnh tăng lương tối thiểu vùng, trong đó vùng I tăng lên 5,7 triệu đồng/tháng.",
+          "diagnosticTag": "ngu-canh-vi-mo"
+        },
+        "en": {
+          "prompt": "Under Decree 399/2026/ND-CP effective 1 January 2027, what is the updated monthly minimum wage for Region I in Vietnam?",
+          "options": [
+            "VND 4.96 million per month",
+            "VND 5.30 million per month",
+            "VND 5.70 million per month",
+            "VND 6.20 million per month"
+          ],
+          "correctIndex": 2,
+          "explanation": "Decree 399/2026/ND-CP raises regional minimum wages from 1 January 2027, lifting Region I to VND 5.7 million per month.",
+          "diagnosticTag": "ngu-canh-vi-mo"
+        },
+        "zh": {
+          "prompt": "根据2027年1月1日生效的第399/2026/ND-CP号政令，越南一区月最低工资标准上调至多少？",
+          "options": [
+            "496万越南盾/月",
+            "530万越南盾/月",
+            "570万越南盾/月",
+            "620万越南盾/月"
+          ],
+          "correctIndex": 2,
+          "explanation": "第399/2026/ND-CP号政令自2027年1月1日起上调区域最低工资，其中一区升至570万越南盾/月。",
           "diagnosticTag": "ngu-canh-vi-mo"
         }
       }
