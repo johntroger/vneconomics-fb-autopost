@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tim-kiem-san-pham-bang-anh",
+  "pillar_slug": "ai-cong-nghe",
+  "published_at": "2027-01-01T16:29:01+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Tìm kiếm sản phẩm bằng hình ảnh hoạt động như thế nào?",
+    "en": "How visual product search turns a photo into recommendations",
+    "zh": "拍照搜商品是怎样工作的？"
+  },
+  "excerpt": {
+    "vi": "Từ ảnh khách chụp đến danh sách sản phẩm tương tự, tìm hiểu vector ảnh và cách tính Recall@K khi có nhiều kết quả phù hợp.",
+    "en": "Follow an image through vector retrieval and measure Recall at K when several products in a catalogue match a shopper’s request.",
+    "zh": "从顾客照片到相似商品列表，了解图像向量检索，并在多个商品符合需求时计算前五名的召回率。"
+  },
+  "tldr": {
+    "vi": "Khách chụp đôi giày ở quán cà phê và muốn tìm mẫu có đế tương tự. Hệ thống lại trả về toàn giày cùng màu. Để biết bộ tìm kiếm sai ở đâu, hãy xác định trước thế nào là một kết quả phù hợp.",
+    "en": "A shopper photographs a sneaker in a cafe and wants a similar sole. The search engine returns shoes of the same colour. Before diagnosing the failure, define what a relevant result looks like.",
+    "zh": "顾客在咖啡馆拍下一双鞋，想找鞋底相似的款式，系统却只返回同色鞋。排查之前需要先定义什么是相关结果。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Tìm kiếm sản phẩm bằng hình ảnh hoạt động như thế nào?",
+      "en": "How visual product search turns a photo into recommendations",
+      "zh": "拍照搜商品是怎样工作的？"
+    },
+    "description": {
+      "vi": "Từ ảnh khách chụp đến danh sách sản phẩm tương tự, tìm hiểu vector ảnh và cách tính Recall@K khi có nhiều kết quả phù hợp.",
+      "en": "Follow an image through vector retrieval and measure Recall at K when several products in a catalogue match a shopper’s request.",
+      "zh": "从顾客照片到相似商品列表，了解图像向量检索，并在多个商品符合需求时计算前五名的召回率。"
+    }
+  },
+  "featured_image": {
+    "file": "tim-kiem-san-pham-bang-anh-cover.webp",
+    "alt": {
+      "vi": "Điện thoại chụp giày màu cam và hiển thị các mẫu tương tự",
+      "en": "Phone photographing a coral sneaker and displaying similar styles",
+      "zh": "手机拍摄橙色运动鞋并展示相似鞋款"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Mẫu số của Recall@5 trong ví dụ là gì?",
+        "a": "Recall đo phần sản phẩm phù hợp đã tìm lại được trong số tất cả sản phẩm phù hợp đã xác định."
+      }
+    ],
+    "en": [
+      {
+        "q": "What is the denominator of Recall@5 here?",
+        "a": "Recall measures the share of all known relevant products recovered by the search."
+      }
+    ],
+    "zh": [
+      {
+        "q": "示例中前五名召回率的分母是什么？",
+        "a": "召回率衡量所有已知相关商品中被找回的比例。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Tìm sản phẩm bằng hình ảnh",
+        "publisher": "Google Cloud",
+        "url": "https://docs.cloud.google.com/vision/product-search/docs",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Vision API Product Search",
+        "publisher": "Google Cloud",
+        "url": "https://docs.cloud.google.com/vision/product-search/docs",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "商品图像检索",
+        "publisher": "Google Cloud",
+        "url": "https://docs.cloud.google.com/vision/product-search/docs",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Mẫu số của Recall@5 trong ví dụ là gì?",
+      "options": [
+        "Năm kết quả đầu",
+        "Bốn mã phù hợp",
+        "Ba mã tìm được",
+        "Tổng số ảnh"
+      ],
+      "correctIndex": 1,
+      "explanation": "Recall đo phần sản phẩm phù hợp đã tìm lại được trong số tất cả sản phẩm phù hợp đã xác định.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "What is the denominator of Recall@5 here?",
+      "options": [
+        "Five results",
+        "Four relevant codes",
+        "Three retrieved matches",
+        "All photos"
+      ],
+      "correctIndex": 1,
+      "explanation": "Recall measures the share of all known relevant products recovered by the search.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "示例中前五名召回率的分母是什么？",
+      "options": [
+        "前五个结果",
+        "四个相关货号",
+        "找到的三个货号",
+        "全部照片"
+      ],
+      "correctIndex": 1,
+      "explanation": "召回率衡量所有已知相关商品中被找回的比例。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

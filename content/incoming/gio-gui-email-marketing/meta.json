@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "gio-gui-email-marketing",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2027-01-01T16:29:01+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Gửi email marketing vào giờ nào? Cách thử trên chính tệp khách",
+    "en": "What time should you send marketing emails? Test your audience",
+    "zh": "营销邮件几点发送更有效？用自己的客户做测试"
+  },
+  "excerpt": {
+    "vi": "So sánh giờ gửi bằng phân nhóm ngẫu nhiên, đo lượt nhấp và đơn hàng trong cùng khoảng theo dõi để chọn lịch cho từng nhóm khách.",
+    "en": "Randomize send times and compare unique clicks and purchases over equal follow-up windows before changing your email schedule.",
+    "zh": "随机分配发送时间，在相同观察时长内比较独立点击人数与购买人数，再为不同客户选择发送时段。"
+  },
+  "tldr": {
+    "vi": "Gửi lúc 8 giờ sáng mang lại nhiều lượt nhấp hơn, nhưng thư lúc 8 giờ tối có nhiều người mua hơn. Để chọn giờ gửi, hãy xác định trước hành động mà chiến dịch cần tạo ra.",
+    "en": "An 8 am email generates more clicks while the 8 pm version attracts more buyers. Decide which action matters to the campaign before choosing a winner.",
+    "zh": "早上八点的邮件点击更多，晚上八点却有更多人购买。先确定活动希望带来什么行动，再选时间。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Gửi email marketing vào giờ nào? Cách thử trên chính tệp khách",
+      "en": "What time should you send marketing emails? Test your audience",
+      "zh": "营销邮件几点发送更有效？用自己的客户做测试"
+    },
+    "description": {
+      "vi": "So sánh giờ gửi bằng phân nhóm ngẫu nhiên, đo lượt nhấp và đơn hàng trong cùng khoảng theo dõi để chọn lịch cho từng nhóm khách.",
+      "en": "Randomize send times and compare unique clicks and purchases over equal follow-up windows before changing your email schedule.",
+      "zh": "随机分配发送时间，在相同观察时长内比较独立点击人数与购买人数，再为不同客户选择发送时段。"
+    }
+  },
+  "featured_image": {
+    "file": "gio-gui-email-marketing-cover.webp",
+    "alt": {
+      "vi": "Phong bì giữa hai đồng hồ tượng trưng cho buổi sáng và buổi tối",
+      "en": "Envelope between clocks representing morning and evening",
+      "zh": "信封两侧的时钟分别代表早晨和夜晚"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Vì sao cần tính 48 giờ riêng từ mỗi lần gửi?",
+        "a": "Nếu cùng chốt lúc nửa đêm, người nhận buổi sáng có thêm 12 giờ để hành động."
+      }
+    ],
+    "en": [
+      {
+        "q": "Why start the 48 hours at each send?",
+        "a": "A shared midnight cutoff gives morning recipients twelve extra hours to act."
+      }
+    ],
+    "zh": [
+      {
+        "q": "为何分别从发送时刻起算48小时？",
+        "a": "若统一在午夜截止，早间组会多出十二小时。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Tạo thử nghiệm A/B",
+        "publisher": "Mailchimp",
+        "url": "https://mailchimp.com/help/create-ab-tests/",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Create an A/B test",
+        "publisher": "Mailchimp",
+        "url": "https://mailchimp.com/help/create-ab-tests/",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "创建对照实验",
+        "publisher": "Mailchimp",
+        "url": "https://mailchimp.com/help/create-ab-tests/",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Vì sao cần tính 48 giờ riêng từ mỗi lần gửi?",
+      "options": [
+        "Để tăng số người nhận",
+        "Để bỏ đơn buổi tối",
+        "Để xóa thư lỗi",
+        "Để hai nhóm có thời gian phản hồi bằng nhau"
+      ],
+      "correctIndex": 3,
+      "explanation": "Nếu cùng chốt lúc nửa đêm, người nhận buổi sáng có thêm 12 giờ để hành động.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "Why start the 48 hours at each send?",
+      "options": [
+        "More recipients",
+        "Exclude evening orders",
+        "Erase failed deliveries",
+        "Equal response time"
+      ],
+      "correctIndex": 3,
+      "explanation": "A shared midnight cutoff gives morning recipients twelve extra hours to act.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "为何分别从发送时刻起算48小时？",
+      "options": [
+        "增加人数",
+        "排除晚间订单",
+        "删除退信",
+        "保证反应时间相同"
+      ],
+      "correctIndex": 3,
+      "explanation": "若统一在午夜截止，早间组会多出十二小时。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

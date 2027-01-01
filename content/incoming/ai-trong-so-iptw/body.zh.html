@@ -1,0 +1,40 @@
+<p>一家未采用人工智能的企业若与采用者非常相似，应该在对照组中占多大比重？除了逐一配对，还可以给所有对照企业赋权。</p>
+<h2>与匹配研究保持同一目标</h2>
+<p>估计ATT时，每家采用企业权重为1。倾向得分为p的对照企业权重为p/(1−p)。得分0.8对应权重4，得分0.2对应0.25。这样让对照组的特征接近采用组。若换成针对全体企业的权重，比较的问题就变了。</p>
+<h2>核查方法</h2>
+<p>最大对照权重为4.473。有效样本量等于权重之和的平方除以权重平方之和，1499家对照的有效样本量为889.55。加权后差距为6.236分，匹配后为6.540分。把对照权重限制在第99百分位2.637时，有效样本量增至914.87，但估计变为6.353，预算的绝对标准化差异从0.0265升至0.0292。应同时报告两组结果。</p>
+<p>两种方法都针对1001家采用者。采用组最高分0.852超过对照组的0.817，加权无法补出缺失的对照。点估计未体现不确定性。因果解释还要求足够的重叠和调整后不存在未测量混杂。</p><table><tr><th>方法</th><th>得分差</th></tr><tr><td>原始</td><td>12.011</td></tr><tr><td>PSM</td><td>6.540</td></tr><tr><td>IPTW</td><td>6.236</td></tr><tr><td>截尾上限P99</td><td>6.353</td></tr></table>
+<figure><img src="images/ai-trong-so-iptw-model.webp" alt="五项基线变量的平衡图。空心圆为原始差距，三角形为匹配，实心点为加权。竖线位于0.1。"><figcaption>五项基线变量的平衡图。空心圆为原始差距，三角形为匹配，实心点为加权。竖线位于0.1。</figcaption></figure>
+<h2>用R练习</h2><p><a href="https://raw.githubusercontent.com/johntroger/vneconomics-fb-autopost/main/content/incoming/ai-ghep-cap-psm/demo20.csv">下载模拟数据 demo20.csv</a></p><p>每行是一家模拟中小企业。id为编号，staff为员工数，retail为零售业标记，零售记1，服务业记0。budget为每月营销预算，单位百万越南盾，digital为数字能力得分。before和after为前后期经营指数。ai为采用标记，采用记1，否则记0。</p><p>将文件放入R工作目录并运行以下代码。</p><pre><code>d = read.csv("demo20.csv")
+stopifnot(nrow(d)==2500, !anyNA(d), !anyDuplicated(d$id))
+x = d[c("staff","retail","budget","digital","before")]
+p = fitted(glm(ai ~ staff+retail+budget+digital+before,
+               family=binomial(),data=d))
+A = which(d$ai==1)
+C = which(d$ai==0)
+j = sapply(A,function(i) C[which.min(abs(p[C]-p[i]))])
+w0 = rep(1,length(C))
+wm = tabulate(match(j,C),nbins=length(C))
+gap = function(v,w) mean(v[A])-weighted.mean(v[C],w)
+bal = function(w) sapply(x,function(v) abs(gap(v,w))/sd(v[A]))
+att = function(w) gap(d$after,w)
+print(c(users=length(A),controls=length(C),matched=sum(wm&gt;0),
+        max_gap=max(abs(p[A]-p[j])),raw=att(w0),PSM=att(wm)))
+print(sapply(list(A,C),function(i) range(p[i])))
+print(cbind(raw=bal(w0),PSM=bal(wm)))
+w = p[C]/(1-p[C])
+ess = function(v) sum(v)^2/sum(v^2)
+wc = pmin(w,quantile(w,.99))
+print(c(IPTW=att(w),max_w=max(w),ESS=ess(w),
+        cap=unname(quantile(w,.99)),capped=att(wc),ESS_cap=ess(wc)))
+B = cbind(raw=bal(w0),PSM=bal(wm),IPTW=bal(w),cap=bal(wc))
+print(round(B,4))
+par(mar=c(4,7,1,1),las=1)
+matplot(B[,1:3],1:5,type="n",yaxt="n",xlim=c(0,max(B)+.06),
+        xlab="|SMD|",ylab="")
+axis(2,at=1:5,labels=rownames(B))
+abline(v=.1,lty=2)
+for(k in 1:3) points(B[,k],1:5+(k-2)*.13,pch=c(1,17,16)[k],
+                     col=c("#444444","#C24620","#096876")[k],cex=1.4)</code></pre><h2>人工智能复核提示</h2><p>请人工智能写出ATT权重公式并用0.8验证，再分析限制权重对有效样本量、平衡和结果的影响。对照R中的加权列和限制列。</p>
+<h2>相关阅读</h2>
+<ul><li><a href="https://vneconomics.com/zh/ai-ghep-cap-psm/">用人工智能辅助在R中进行倾向得分匹配</a></li><li><a href="https://vneconomics.com/zh/ai-bien-cong-cu-2sls/">用人工智能辅助理解内生性与两阶段最小二乘法</a></li></ul>
