@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T00:07:43.408Z",
+  "updatedAt": "2027-01-01T00:12:05.065Z",
   "items": [
     {
       "slug": "y-nghia-thong-ke-tac-dong-thuc-te",
@@ -562,6 +562,53 @@
           ],
           "correctIndex": 2,
           "explanation": "完全否定匹配用方括号表示，增加其他词的查询仍可能符合投放条件。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
+      "slug": "trong-luong-quy-doi",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "Vì sao kiện hàng nặng 2 kg lại bị tính cước 5 kg?",
+        "en": "Why a 2 kg parcel can be billed at 5 kg",
+        "zh": "为什么实重两公斤的包裹按五公斤收费？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Thùng 50 × 25 × 16 cm quy đổi được bao nhiêu với hệ số 5.000?",
+          "options": [
+            "2 kg",
+            "4 kg",
+            "5 kg",
+            "8 kg"
+          ],
+          "correctIndex": 1,
+          "explanation": "Thể tích 20.000 cm³ chia cho 5.000 được 4 kg theo quy ước của ví dụ.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "What dimensional weight does a 50 × 25 × 16 cm box yield at a divisor of 5,000?",
+          "options": [
+            "2 kg",
+            "4 kg",
+            "5 kg",
+            "8 kg"
+          ],
+          "correctIndex": 1,
+          "explanation": "The volume of 20,000 cubic centimeters divided by 5,000 gives 4 kg under these assumptions.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "尺寸为50、25、16厘米，除数为5000时体积重是多少？",
+          "options": [
+            "2公斤",
+            "4公斤",
+            "5公斤",
+            "8公斤"
+          ],
+          "correctIndex": 1,
+          "explanation": "体积为20000立方厘米，除以5000得到四公斤。",
           "diagnosticTag": "bay-ky-thuat"
         }
       }
@@ -3763,6 +3810,53 @@
       }
     },
     {
+      "slug": "so-luong-dat-hang-toi-thieu-moq",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "Đơn hàng tối thiểu MOQ cao, mua nhiều có thực sự rẻ?",
+        "en": "Does a larger minimum order quantity really save money?",
+        "zh": "最低订购量很高，买得更多真的更便宜吗？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Nếu bỏ toàn bộ túi dư, phương án A tốn bao nhiêu cho mỗi túi phát ra?",
+          "options": [
+            "18.000 đồng",
+            "23.000 đồng",
+            "30.000 đồng",
+            "10.500 đồng"
+          ],
+          "correctIndex": 2,
+          "explanation": "Chia tổng chi chín triệu cho 300 túi thực sự phát ra, được 30.000 đồng mỗi túi.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "What does each distributed bag cost under A if all surplus is discarded?",
+          "options": [
+            "18,000 dong",
+            "23,000 dong",
+            "30,000 dong",
+            "10,500 dong"
+          ],
+          "correctIndex": 2,
+          "explanation": "Divide the nine million spent by the 300 bags actually distributed to obtain 30,000 each.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "如果剩余袋子全部作废，甲厂方案每个实际发出的袋子花费多少？",
+          "options": [
+            "18000越南盾",
+            "23000越南盾",
+            "30000越南盾",
+            "10500越南盾"
+          ],
+          "correctIndex": 2,
+          "explanation": "总支出900万除以实际发出的300个，得到每个30000越南盾。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
       "slug": "smart-contract-nghiem-thu-nha-thau",
       "pillar_slug": "blockchain-tai-san-so",
       "title": {
@@ -3993,6 +4087,53 @@
           ],
           "correctIndex": 2,
           "explanation": "8乘5乘4等于160。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
+      "slug": "semantic-cache-chatbot",
+      "pillar_slug": "ai-cong-nghe",
+      "title": {
+        "vi": "Semantic cache giúp chatbot trả lời nhanh hơn khi nào?",
+        "en": "When does a semantic cache make a chatbot faster?",
+        "zh": "语义缓存什么时候能让聊天机器人回答得更快？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Chi phí tra cứu và gọi mô hình trong ví dụ là bao nhiêu?",
+          "options": [
+            "75.000 đồng",
+            "70.000 đồng",
+            "30.000 đồng",
+            "5.000 đồng"
+          ],
+          "correctIndex": 0,
+          "explanation": "Cả nghìn câu đều phải tra cứu và 700 câu cần gọi mô hình.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "What is the combined cost of lookups and model calls?",
+          "options": [
+            "75,000 units",
+            "70,000 units",
+            "30,000 units",
+            "5,000 units"
+          ],
+          "correctIndex": 0,
+          "explanation": "All 1,000 questions incur a lookup and 700 also require a model call.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "查询与模型调用合计花费多少单位？",
+          "options": [
+            "75000",
+            "70000",
+            "30000",
+            "5000"
+          ],
+          "correctIndex": 0,
+          "explanation": "全部1000个问题都要查询，其中700个还需调用模型。",
           "diagnosticTag": "bay-ky-thuat"
         }
       }
@@ -4323,6 +4464,147 @@
           "correctIndex": 1,
           "explanation": "是否可用取决于当时的信息时间；未来结算结果不能用于更早预测。",
           "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
+      "slug": "quang-cao-viewability",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "Một triệu lượt hiển thị quảng cáo, bao nhiêu lượt đủ nhìn thấy?",
+        "en": "How many of a million ad impressions were viewable?",
+        "zh": "一百万次广告展示中有多少达到可见标准？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Viewability trong ví dụ là bao nhiêu?",
+          "options": [
+            "60%",
+            "48%",
+            "80%",
+            "100%"
+          ],
+          "correctIndex": 0,
+          "explanation": "Chỉ 800.000 lượt đo được đi vào mẫu số, trong đó 480.000 lượt đạt chuẩn.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "What is viewability in this example?",
+          "options": [
+            "60%",
+            "48%",
+            "80%",
+            "100%"
+          ],
+          "correctIndex": 0,
+          "explanation": "Of the 800,000 measurable impressions in the denominator, 480,000 qualified as viewable.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "示例中的可见率是多少？",
+          "options": [
+            "60%",
+            "48%",
+            "80%",
+            "100%"
+          ],
+          "correctIndex": 0,
+          "explanation": "分母是80万次可测量展示，其中48万次达到可见标准。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
+      "slug": "phan-trang-cuon-vo-han-seo",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "Phân trang hay cuộn vô hạn để tối ưu SEO cho danh mục?",
+        "en": "Pagination or infinite scroll for product category SEO?",
+        "zh": "商品目录用分页还是无限滚动更利于搜索？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Trang tám có danh sách riêng nên đặt canonical về đâu?",
+          "options": [
+            "Trang chủ",
+            "Trang đầu",
+            "Chính trang tám",
+            "Trang giỏ hàng"
+          ],
+          "correctIndex": 2,
+          "explanation": "Trang tám chứa sản phẩm khác trang đầu nên cần địa chỉ chuẩn riêng để phân biệt nội dung.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "Which canonical should a distinct page eight use?",
+          "options": [
+            "Home page",
+            "Page one",
+            "Page eight itself",
+            "Shopping cart"
+          ],
+          "correctIndex": 2,
+          "explanation": "Page eight contains a different set of products and needs its own canonical address.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "内容独立的第八页应指向哪个规范网址？",
+          "options": [
+            "网站首页",
+            "第一页",
+            "第八页自身",
+            "购物车"
+          ],
+          "correctIndex": 2,
+          "explanation": "第八页的商品组合与第一页不同，需要独立的规范网址。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
+      "slug": "phan-tich-rfm",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "Phân tích RFM để nhận diện khách hàng giá trị cao",
+        "en": "RFM analysis for identifying high-value customers",
+        "zh": "如何用RFM分析识别高价值顾客？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Minh có sáu đơn với 14 dòng sản phẩm thì F bằng bao nhiêu?",
+          "options": [
+            "14",
+            "60",
+            "180",
+            "6"
+          ],
+          "correctIndex": 3,
+          "explanation": "F đếm mã đơn khác nhau nên nhiều mặt hàng trong một đơn vẫn chỉ tính một lần.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "What is frequency for six orders containing 14 product lines?",
+          "options": [
+            "14",
+            "60",
+            "180",
+            "6"
+          ],
+          "correctIndex": 3,
+          "explanation": "Frequency counts distinct orders, so multiple items on one order count once.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "六张订单包含十四行商品，购买频率是多少？",
+          "options": [
+            "14",
+            "60",
+            "180",
+            "6"
+          ],
+          "correctIndex": 3,
+          "explanation": "购买频率按不同订单编号计算，同一订单的多个商品只计一次。",
+          "diagnosticTag": "nham-lan-khai-niem"
         }
       }
     },
@@ -6625,6 +6907,53 @@
           ],
           "correctIndex": 1,
           "explanation": "获客后贡献为15 − 18 = 负三百万，尚未扣除固定管理费用。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "khach-dat-lich-khong-den",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "Khách đặt lịch nhưng không đến, cửa hàng mất bao nhiêu tiền?",
+        "en": "What does a missed appointment really cost a business?",
+        "zh": "顾客预约后没来，门店究竟损失多少钱？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Có bao nhiêu khung giờ thực sự trống do bỏ hẹn?",
+          "options": [
+            "8",
+            "3",
+            "100",
+            "5"
+          ],
+          "correctIndex": 3,
+          "explanation": "Tám lịch bỏ hẹn trừ ba chỗ đã có khách thay còn năm khung giờ trống.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "How many slots actually remained empty because of no-shows?",
+          "options": [
+            "8",
+            "3",
+            "100",
+            "5"
+          ],
+          "correctIndex": 3,
+          "explanation": "Eight missed appointments less three replacement visits leave five empty slots.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "爽约后实际留下多少个空位？",
+          "options": [
+            "8个",
+            "3个",
+            "100个",
+            "5个"
+          ],
+          "correctIndex": 3,
+          "explanation": "八次爽约扣除三个已补上的位置，还剩五个空位。",
           "diagnosticTag": "nham-lan-khai-niem"
         }
       }
@@ -9027,6 +9356,53 @@
       }
     },
     {
+      "slug": "ai-phan-tich-nhan-to-cfa",
+      "pillar_slug": "nghien-cuu-khoa-hoc",
+      "title": {
+        "vi": "Dùng AI hỗ trợ phân tích nhân tố khẳng định CFA với lavaan",
+        "en": "AI-assisted confirmatory factor analysis with lavaan",
+        "zh": "用人工智能辅助完成验证性因子分析"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "AVE của nhân tố hài lòng S bằng bao nhiêu?",
+          "options": [
+            "0,836",
+            "0,654",
+            "0,997",
+            "0,562"
+          ],
+          "correctIndex": 3,
+          "explanation": "Trung bình bình phương bốn tải chuẩn hóa của S xấp xỉ 0,562. Giá trị 0,836 là độ tin cậy tổng hợp CR.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "What is the AVE for satisfaction S?",
+          "options": [
+            "0.836",
+            "0.654",
+            "0.997",
+            "0.562"
+          ],
+          "correctIndex": 3,
+          "explanation": "Averaging the four squared standardized loadings gives about 0.562. The value 0.836 is composite reliability.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "满意度因子的平均方差提取量是多少？",
+          "options": [
+            "0.836",
+            "0.654",
+            "0.997",
+            "0.562"
+          ],
+          "correctIndex": 3,
+          "explanation": "四个标准化载荷的平方取平均约为0.562，0.836是组合信度。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
       "slug": "ai-phan-tich-bien-trung-gian",
       "pillar_slug": "nghien-cuu-khoa-hoc",
       "title": {
@@ -9309,6 +9685,53 @@
       }
     },
     {
+      "slug": "ai-doc-bang-pdf",
+      "pillar_slug": "ai-cong-nghe",
+      "title": {
+        "vi": "Vì sao AI đọc đúng số trong PDF nhưng lại ghép sai hàng, cột?",
+        "en": "Why AI reads PDF numbers correctly but swaps rows and columns",
+        "zh": "人工智能读对了PDF里的数字，为什么还会排错行列？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Nếu đảo 120 và 150, phép kiểm tra nào vẫn cho kết quả cũ?",
+          "options": [
+            "Tốc độ tăng",
+            "Tổng hai ô",
+            "Dấu chênh lệch",
+            "Giá trị năm nay"
+          ],
+          "correctIndex": 1,
+          "explanation": "Đổi vị trí hai số vẫn cho tổng 270, dù hướng biến động đã đổi.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "Which check stays unchanged if 120 and 150 switch places?",
+          "options": [
+            "Growth rate",
+            "Sum of both cells",
+            "Direction of change",
+            "Current year value"
+          ],
+          "correctIndex": 1,
+          "explanation": "Swapping the two numbers preserves their sum of 270 even though the direction of change reverses.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "对调120和150后哪项结果不变？",
+          "options": [
+            "增长率",
+            "两格之和",
+            "变化方向",
+            "今年的数值"
+          ],
+          "correctIndex": 1,
+          "explanation": "两数交换位置后合计仍为270，变化方向却已经反转。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
       "slug": "ai-dieu-khien-lam-mat-trung-tam-du-lieu",
       "pillar_slug": "ai-cong-nghe",
       "title": {
@@ -9493,6 +9916,53 @@
           "correctIndex": 0,
           "explanation": "20题中12题通过，即60%。",
           "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
+      "slug": "ai-bat-bien-thang-do",
+      "pillar_slug": "nghien-cuu-khoa-hoc",
+      "title": {
+        "vi": "Dùng AI kiểm định tính bất biến thang đo giữa hai nhóm",
+        "en": "Using AI to test measurement invariance across two groups",
+        "zh": "借助人工智能检验两个群体的测量不变性"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Mô hình P cho phép tham số nào khác nhau?",
+          "options": [
+            "Tất cả hệ số tải",
+            "Phương sai của mọi sai số bằng 0",
+            "Hệ số chặn T3",
+            "Số nhóm"
+          ],
+          "correctIndex": 2,
+          "explanation": "P nới ràng buộc hệ số chặn của T3, giữ các tải và hệ số chặn còn lại bằng nhau giữa nhóm.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "Which parameter does P specifically free across groups?",
+          "options": [
+            "All loadings",
+            "All error variances fixed at zero",
+            "T3 intercept",
+            "Number of groups"
+          ],
+          "correctIndex": 2,
+          "explanation": "P frees the T3 intercept while retaining equal loadings and equality of the remaining intercepts.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "模型P单独放宽了哪个参数的相等约束？",
+          "options": [
+            "全部载荷",
+            "所有误差方差固定为零",
+            "T3截距",
+            "组数"
+          ],
+          "correctIndex": 2,
+          "explanation": "模型P允许T3截距不同，保留载荷和其余截距相等的约束。",
+          "diagnosticTag": "nham-lan-khai-niem"
         }
       }
     },
