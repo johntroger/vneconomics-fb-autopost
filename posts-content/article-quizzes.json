@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T08:11:04.089Z",
+  "updatedAt": "2027-01-01T08:46:38.544Z",
   "items": [
     {
       "slug": "y-nghia-thong-ke-tac-dong-thuc-te",
@@ -703,6 +703,53 @@
           ],
           "correctIndex": 3,
           "explanation": "固定费用6000万加变动费用4000万，再加额外班次1500万。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "tu-nhan-hang-thong-minh",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "Tủ nhận hàng thông minh có giảm chi phí giao chặng cuối?",
+        "en": "Do parcel lockers lower last-mile delivery costs?",
+        "zh": "智能快递柜能降低末端配送成本吗？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Với 9 triệu đồng cố định và tiết kiệm 10.000 đồng mỗi kiện, cần bao nhiêu kiện?",
+          "options": [
+            "600",
+            "900",
+            "1.200",
+            "90"
+          ],
+          "correctIndex": 1,
+          "explanation": "Chia 9 triệu cho 10.000 được 900 kiện thành công mỗi tháng.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "How many parcels cover nine million in fixed costs at 10,000 saved per parcel?",
+          "options": [
+            "600",
+            "900",
+            "1,200",
+            "90"
+          ],
+          "correctIndex": 1,
+          "explanation": "Nine million divided by 10,000 yields 900 successful parcels per month.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "固定成本900万，每件节约1万，需多少件才能持平？",
+          "options": [
+            "600件",
+            "900件",
+            "1200件",
+            "90件"
+          ],
+          "correctIndex": 1,
+          "explanation": "900万除以1万得到每月900件。",
           "diagnosticTag": "nham-lan-khai-niem"
         }
       }
@@ -3857,6 +3904,53 @@
       }
     },
     {
+      "slug": "thue-bao-nam-hay-thang",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "Gói thuê bao năm giảm 20% có lợi hơn thu tiền hằng tháng?",
+        "en": "Is a 20% annual subscription discount worth offering?",
+        "zh": "年付打八折比按月收费更划算吗？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Giá năm 960.000 đồng tương đương bao nhiêu tháng giá thường?",
+          "options": [
+            "10 tháng",
+            "12 tháng",
+            "8 tháng",
+            "9,6 tháng"
+          ],
+          "correctIndex": 3,
+          "explanation": "Chia giá năm cho giá tháng. Kết quả là mốc so tiền thu trước phí trong năm đầu.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "How many full-price months equal 960,000 dong?",
+          "options": [
+            "10 months",
+            "12 months",
+            "8 months",
+            "9.6 months"
+          ],
+          "correctIndex": 3,
+          "explanation": "Divide the annual price by the monthly fee to find the first-year cash threshold before costs.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "96万年费相当于几个月原价？",
+          "options": [
+            "10个月",
+            "12个月",
+            "8个月",
+            "9.6个月"
+          ],
+          "correctIndex": 3,
+          "explanation": "年费除以月费得到首年扣费前的回款比较基准。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
       "slug": "thue-bao-hay-tra-theo-su-dung",
       "pillar_slug": "kinh-te-so",
       "title": {
@@ -5074,6 +5168,53 @@
           ],
           "correctIndex": 0,
           "explanation": "分母是80万次可测量展示，其中48万次达到可见标准。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
+      "slug": "prompt-caching",
+      "pillar_slug": "ai-cong-nghe",
+      "title": {
+        "vi": "Prompt Caching là gì? Cách tính chi phí khi lặp lại câu lệnh AI",
+        "en": "Prompt caching and the cost of repeated AI instructions",
+        "zh": "提示词缓存能节省多少重复输入费用？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Phần nào nên đặt trước để tăng khả năng dùng lại?",
+          "options": [
+            "Hướng dẫn ổn định",
+            "Mã yêu cầu ngẫu nhiên",
+            "Thời điểm hiện tại",
+            "Nội dung từng hợp đồng"
+          ],
+          "correctIndex": 0,
+          "explanation": "Phần đầu giống nhau giúp hệ thống nhận ra đoạn đã xử lý. Thay đổi sớm có thể làm mất cơ hội dùng lại.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "What should come first to improve reuse?",
+          "options": [
+            "Stable instructions",
+            "Random request ID",
+            "Current timestamp",
+            "Individual contract"
+          ],
+          "correctIndex": 0,
+          "explanation": "An identical prefix helps the system recognize previous work. Early changes can break the match.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "为提高复用机会，应先放什么？",
+          "options": [
+            "固定说明",
+            "随机请求编号",
+            "当前时间",
+            "各份合同正文"
+          ],
+          "correctIndex": 0,
+          "explanation": "相同前缀便于复用已完成的计算，过早改变内容会中断匹配。",
           "diagnosticTag": "bay-ky-thuat"
         }
       }
@@ -7758,6 +7899,53 @@
       }
     },
     {
+      "slug": "khoang-du-bao-doanh-so",
+      "pillar_slug": "ai-cong-nghe",
+      "title": {
+        "vi": "AI dự báo bán 1.000 sản phẩm, vì sao cần khoảng dự báo?",
+        "en": "Why an AI sales forecast of 1,000 units needs an interval",
+        "zh": "人工智能预测销量一千件，为什么还需要预测区间？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Có 36 tuần nằm trong khoảng trên 40 tuần, độ phủ là bao nhiêu?",
+          "options": [
+            "75%",
+            "90%",
+            "36%",
+            "40%"
+          ],
+          "correctIndex": 1,
+          "explanation": "Độ phủ quan sát bằng số lần giá trị thực nằm trong khoảng chia cho số dự báo đã kiểm tra.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "What coverage do 36 hits in 40 weeks give?",
+          "options": [
+            "75%",
+            "90%",
+            "36%",
+            "40%"
+          ],
+          "correctIndex": 1,
+          "explanation": "Divide the number of actual values inside their intervals by the number of forecasts evaluated.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "40周中有36周落在预测区间内，覆盖率是多少？",
+          "options": [
+            "75%",
+            "90%",
+            "36%",
+            "40%"
+          ],
+          "correctIndex": 1,
+          "explanation": "用实际值落在区间内的次数除以检查的预测次数。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
       "slug": "khao-sat-khach-cu-khach-moi",
       "pillar_slug": "nghien-cuu-khoa-hoc",
       "title": {
@@ -7941,6 +8129,53 @@
           ],
           "correctIndex": 1,
           "explanation": "完成率为450 / 1,000 = 45%，但比例本身不说明放弃的原因。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "huy-don-truoc-khi-giao",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "Khách hủy đơn trước khi giao, doanh nghiệp mất bao nhiêu?",
+        "en": "What does a cancellation before dispatch really cost?",
+        "zh": "顾客发货前取消订单，商家损失多少？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Chi phí trực tiếp bình quân trên 50 đơn hủy là bao nhiêu?",
+          "options": [
+            "400 đồng",
+            "32.000 đồng",
+            "8.000 đồng",
+            "800.000 đồng"
+          ],
+          "correctIndex": 2,
+          "explanation": "Chia 400.000 đồng cho 50 đơn hủy. Chia cho toàn bộ 1.000 đơn sẽ ra chi phí phân bổ trên mỗi đơn xác nhận.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "What is the average direct cost across 50 cancellations?",
+          "options": [
+            "400 dong",
+            "32,000 dong",
+            "8,000 dong",
+            "800,000 dong"
+          ],
+          "correctIndex": 2,
+          "explanation": "Divide 400,000 by 50 cancelled orders. Dividing by all 1,000 gives cost per confirmed order.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "50笔取消的平均直接成本是多少？",
+          "options": [
+            "400越南盾",
+            "32000越南盾",
+            "8000越南盾",
+            "80万越南盾"
+          ],
+          "correctIndex": 2,
+          "explanation": "40万除以50笔取消得到8000，除以1000则是每笔确认订单分摊的成本。",
           "diagnosticTag": "nham-lan-khai-niem"
         }
       }
@@ -8181,6 +8416,53 @@
       }
     },
     {
+      "slug": "google-trends-nhu-cau",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "Đọc Google Trends thế nào để không hiểu sai nhu cầu thị trường?",
+        "en": "How to read Google Trends without overstating demand",
+        "zh": "如何用谷歌趋势判断需求并避免误读？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Điểm 100 trong chuỗi của một từ khóa nghĩa là gì?",
+          "options": [
+            "100 lượt tìm",
+            "100 khách mua",
+            "Mức quan tâm tương đối cao nhất",
+            "Toàn bộ thị trường"
+          ],
+          "correctIndex": 2,
+          "explanation": "Điểm 100 đánh dấu đỉnh trong phạm vi so sánh đã chọn. Đổi thời gian có thể làm thay đổi thang điểm.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "What does 100 mean for one term in a series?",
+          "options": [
+            "100 searches",
+            "100 customers",
+            "Peak relative interest",
+            "The entire market"
+          ],
+          "correctIndex": 2,
+          "explanation": "It marks the peak within the chosen comparison. Changing the time range can rescale the series.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "单个关键词曲线中的100表示什么？",
+          "options": [
+            "搜索一百次",
+            "一百名顾客",
+            "相对热度最高点",
+            "全部市场"
+          ],
+          "correctIndex": 2,
+          "explanation": "它表示所选范围内的相对峰值，改变时段可能改变刻度。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
       "slug": "google-sitelinks",
       "pillar_slug": "digital-marketing",
       "title": {
@@ -8223,6 +8505,53 @@
           ],
           "correctIndex": 2,
           "explanation": "清晰导航有助于理解页面，实际展示取决于查询和搜索系统。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
+      "slug": "google-meta-description",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "Vì sao Google hiển thị mô tả khác với Meta Description?",
+        "en": "Why Google shows a different snippet from your meta description",
+        "zh": "为什么谷歌显示的摘要与网页元描述不同？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Vì sao cùng URL có hai đoạn trích?",
+          "options": [
+            "Truy vấn khác nhau",
+            "Trang chắc chắn bị phạt",
+            "Thiếu quảng cáo",
+            "Tên miền hết hạn"
+          ],
+          "correctIndex": 0,
+          "explanation": "Google có thể chọn các phần khác nhau của trang để đáp ứng từng truy vấn.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "Why can one URL have two snippets?",
+          "options": [
+            "Different queries",
+            "A definite penalty",
+            "No advertising",
+            "Expired domain"
+          ],
+          "correctIndex": 0,
+          "explanation": "Google can select different passages to match different questions.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "同一网址为何会有两种摘要？",
+          "options": [
+            "查询问题不同",
+            "一定受罚",
+            "没有投广告",
+            "域名到期"
+          ],
+          "correctIndex": 0,
+          "explanation": "谷歌可以按不同查询选择页面中的不同段落。",
           "diagnosticTag": "bay-ky-thuat"
         }
       }
@@ -8928,6 +9257,53 @@
           ],
           "correctIndex": 1,
           "explanation": "召回率等于正确识别数除以实际案例总数，18除以40得到45%。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
+      "slug": "double-opt-in",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "Double Opt-in là gì? Có nên xác nhận đăng ký email hai bước?",
+        "en": "Double opt-in or single opt-in for email signups?",
+        "zh": "邮件订阅是否需要双重确认？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Có 700 xác nhận trên 1.000 lượt gửi, tỷ lệ là bao nhiêu?",
+          "options": [
+            "14%",
+            "30%",
+            "100%",
+            "70%"
+          ],
+          "correctIndex": 3,
+          "explanation": "Chia số người xác nhận cho số đăng ký ban đầu đã loại trùng trong cùng kỳ.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "What is the confirmation rate for 700 confirmations from 1,000 submissions?",
+          "options": [
+            "14%",
+            "30%",
+            "100%",
+            "70%"
+          ],
+          "correctIndex": 3,
+          "explanation": "Divide confirmations by unique original signups for the same cohort.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "1000份注册中有700人确认，确认率是多少？",
+          "options": [
+            "14%",
+            "30%",
+            "100%",
+            "70%"
+          ],
+          "correctIndex": 3,
+          "explanation": "用同一批确认人数除以去重后的初始注册人数。",
           "diagnosticTag": "bay-ky-thuat"
         }
       }
@@ -12688,6 +13064,100 @@
           ],
           "correctIndex": 0,
           "explanation": "20题中12题通过，即60%。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
+      "slug": "ai-bien-cong-cu-yeu",
+      "pillar_slug": "nghien-cuu-khoa-hoc",
+      "title": {
+        "vi": "Dùng AI kiểm tra biến công cụ yếu trong hồi quy 2SLS",
+        "en": "Checking weak instruments in 2SLS with AI and R",
+        "zh": "用人工智能与R检查两阶段回归中的弱工具变量"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "F rất lớn có xác nhận giả định loại trừ không?",
+          "options": [
+            "Có, luôn đúng",
+            "Chỉ khi F vượt 10",
+            "Không, cần lập luận riêng",
+            "Chỉ cần mẫu lớn"
+          ],
+          "correctIndex": 2,
+          "explanation": "F phản ánh quan hệ ở bước một. Lời mời vẫn có thể ảnh hưởng trực tiếp đến năng suất qua một kênh khác.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "Does a large F establish exclusion?",
+          "options": [
+            "Yes, always",
+            "Only above ten",
+            "No, justify it separately",
+            "A large sample suffices"
+          ],
+          "correctIndex": 2,
+          "explanation": "F measures first-stage relevance. Invitations may still affect productivity through another channel.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "很大的F值能证明排除限制吗？",
+          "options": [
+            "一定能",
+            "超过10就能",
+            "不能，须另行论证",
+            "样本大即可"
+          ],
+          "correctIndex": 2,
+          "explanation": "F反映第一阶段关联，邀请仍可能通过其他渠道影响生产率。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "ai-bien-cong-cu-2sls",
+      "pillar_slug": "nghien-cuu-khoa-hoc",
+      "title": {
+        "vi": "Dùng AI hỗ trợ xử lý nội sinh bằng biến công cụ và 2SLS",
+        "en": "Using AI to explore endogeneity and instrumental variables in R",
+        "zh": "用人工智能辅助理解内生性与两阶段最小二乘法"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Biến nào đóng vai trò công cụ?",
+          "options": [
+            "Năng suất sau triển khai",
+            "Việc dùng AI thực tế",
+            "Mã doanh nghiệp",
+            "Kết quả bốc thăm lời mời"
+          ],
+          "correctIndex": 3,
+          "explanation": "Lời mời được phân bổ ngẫu nhiên và làm thay đổi khả năng dùng AI trong kịch bản A. Diễn giải nhân quả còn cần các giả định bổ sung.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "Which variable serves as the instrument?",
+          "options": [
+            "Final productivity",
+            "Actual adoption",
+            "Firm ID",
+            "Random invitation assignment"
+          ],
+          "correctIndex": 3,
+          "explanation": "Random invitations change adoption in scenario A. A causal interpretation requires additional assumptions.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "哪个变量充当工具变量？",
+          "options": [
+            "最终生产率",
+            "实际采用状态",
+            "企业编号",
+            "随机邀请结果"
+          ],
+          "correctIndex": 3,
+          "explanation": "随机邀请改变了情景甲中的采用率。因果解释还需要其他假设。",
           "diagnosticTag": "bay-ky-thuat"
         }
       }
