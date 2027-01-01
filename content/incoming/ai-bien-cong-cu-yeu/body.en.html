@@ -1,0 +1,38 @@
+<p>With a simulated productivity gain of five points, scenario B yields an instrumental variable estimate near minus 150. Before asking AI to explain the sign, examine how much invitations actually change behaviour.</p>
+<h2>A denominator near zero</h2>
+<p>In sample B, 33.3% of invited firms adopt AI against 33.6% of other firms. Dividing the productivity gap of 0.44886 by −0.003 gives about −149.62. Just a few different decisions could reverse the sign. The conventional first-stage F is 0.020 versus 288.347 in A. With one instrument and an intercept this tests a zero invitation coefficient. Ten is only a rule of thumb.</p>
+<h2>How to check</h2>
+<p>For each proposed effect β, subtract β times adoption from productivity. Compare the adjusted means by invitation. The code uses a large-sample normal Anderson–Rubin procedure with separate variance estimates for two independent groups. At 5%, on a grid from −30 to 40 by 0.1, A retains values from 3.9 to 8.7. B rejects none of the tested values. The analyst set the grid endpoints. Behaviour beyond them remains unknown.</p>
+<p>The table reports p-values for effects of zero and five points. B cannot distinguish these values here. Sampling variation can produce a negative first stage even though the simulation only increases adoption probability with an invitation.</p><table><tr><th>Scenario</th><th>F</th><th>p(β=0)</th><th>p(β=5)</th></tr><tr><td>A</td><td>288.347</td><td>0.0000026</td><td>0.296</td></tr><tr><td>B</td><td>0.020</td><td>0.353</td><td>0.296</td></tr></table>
+<figure><img src="images/ai-bien-cong-cu-yeu-model.webp" alt="P-values by hypothesized effect. Solid for A, dashed for B, horizontal line at 0.05."><figcaption>P-values by hypothesized effect. Solid for A, dashed for B, horizontal line at 0.05.</figcaption></figure>
+<h2>Practice in R</h2><p><a href="https://raw.githubusercontent.com/johntroger/vneconomics-fb-autopost/main/content/incoming/ai-bien-cong-cu-2sls/demo18.csv">Download simulated data as demo18.csv</a></p><p>Each row is a simulated firm. id identifies it and z equals 1 for an invitation and 0 otherwise. Both scenarios use the same firms and lottery. Adoption indicators a and b equal 1 for use and 0 otherwise. Corresponding productivity scores are ya and yb. ΔX and ΔY compare adoption rates and mean scores for invited versus uninvited firms.</p><p>Save the file in the R working directory and run the following code.</p><pre><code>d = read.csv("demo18.csv")
+stopifnot(nrow(d)==2000, !anyNA(d), !anyDuplicated(d$id))
+z = d$z
+delta = function(x) mean(x[z==1])-mean(x[z==0])
+iv = function(x,y) {
+  first = lm(x ~ z)
+  second = lm(y ~ fitted(first))
+  c(rate0=mean(x[z==0]),rate1=mean(x[z==1]),
+    first=delta(x), reduced=delta(y),
+    OLS=unname(coef(lm(y ~ x))[2]),
+    IV=unname(coef(second)[2]),
+    Wald=delta(y)/delta(x),
+    F=unname(summary(first)$fstatistic[1]))
+}
+m = rbind(A=iv(d$a,d$ya),B=iv(d$b,d$yb))
+print(round(m,5))
+ar = function(beta,x,y) {
+  r = y-beta*x
+  se = sqrt(var(r[z==1])/sum(z==1)+var(r[z==0])/sum(z==0))
+  2*pnorm(-abs(delta(r)/se))
+}
+grid = seq(-30,40,by=.1)
+P = cbind(A=sapply(grid,ar,x=d$a,y=d$ya),
+          B=sapply(grid,ar,x=d$b,y=d$yb))
+print(apply(P,2,function(p) range(grid[p&gt;=.05])))
+print(P[grid %in% c(0,5),])
+matplot(grid,P,type="l",lwd=3,lty=1:2,
+        col=c("#126B78","#C64824"),xlab="beta",ylab="p")
+abline(h=.05,lty=3)</code></pre><h2>Prompts for AI review</h2><p>Ask AI “Separate instrument strength from exclusion. Recalculate B and explain why the negative sign alone cannot show that AI reduces productivity.” Expand the grid in R and inspect the p-values before accepting the answer.</p>
+<h2>Related reading</h2>
+<ul><li><a href="https://vneconomics.com/en/ai-bien-cong-cu-2sls/">Using AI to explore endogeneity and instrumental variables in R</a></li><li><a href="https://vneconomics.com/en/ai-hoi-quy-gian-doan/">AI-assisted regression discontinuity in R</a></li></ul>

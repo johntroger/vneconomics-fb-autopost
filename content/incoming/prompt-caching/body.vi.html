@@ -1,0 +1,8 @@
+<p>Một nhóm phân tích 100 hợp đồng bằng cùng bộ hướng dẫn dài 4.000 token. Mỗi hợp đồng thêm 1.000 token riêng. Nếu đặt mã hợp đồng ở đầu mỗi yêu cầu, phần trùng khớp liên tục có thể kết thúc ngay từ dòng đầu.</p>
+<h2>Đặt phần ổn định ở đâu?</h2>
+<p>Với mô hình hỗ trợ Prompt Caching, giữ nguyên phần hướng dẫn, ví dụ và cấu trúc đầu ra ở đầu câu lệnh. Đặt dữ liệu từng hợp đồng sau đó. Hệ thống có thể dùng lại kết quả xử lý phần đầu khớp chính xác và vẫn tạo câu trả lời riêng. Kiểm tra độ dài tối thiểu, thời hạn lưu và cách đặt điểm lưu theo từng dịch vụ.</p>
+<h2>Cách kiểm tra</h2>
+<p>Giả sử mỗi nghìn token đầu vào thường tốn 1 đơn vị, ghi bộ nhớ đệm tốn 1,25 và đọc tốn 0,1. Không lưu thì tốn 500 đơn vị. Nếu ghi phần chung một lần và đọc thành công 99 lần, chi phí là 4 × 1,25 + 99 × 4 × 0,1 + 100 = 144,6 đơn vị. Mức giảm 71,08% chỉ áp dụng cho đầu vào theo giá giả định. Đối chiếu token đọc, ghi và token thường trên hóa đơn. Tách phí đầu ra trước khi báo mức tiết kiệm.</p>
+
+<h2>Đọc thêm</h2>
+<ul><li><a href="https://vneconomics.com/semantic-cache-chatbot/">Semantic cache giúp chatbot trả lời nhanh hơn khi nào?</a></li><li><a href="https://vneconomics.com/token-tieng-viet-ai/">Vì sao cùng một ý, tiếng Việt có thể tốn nhiều token hơn?</a></li></ul>

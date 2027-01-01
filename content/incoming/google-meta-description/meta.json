@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "google-meta-description",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2027-01-01T15:44:44+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Vì sao Google hiển thị mô tả khác với Meta Description?",
+    "en": "Why Google shows a different snippet from your meta description",
+    "zh": "为什么谷歌显示的摘要与网页元描述不同？"
+  },
+  "excerpt": {
+    "vi": "Kiểm tra đoạn trích theo từng truy vấn, đối chiếu nội dung trang và viết mô tả riêng để khách tìm được đúng thông tin.",
+    "en": "Compare snippets across queries, locate the source text on your page and write a useful description for each product.",
+    "zh": "对比不同查询下的搜索摘要，定位网页中的对应文字，为每件商品撰写准确、便于理解的元描述。"
+  },
+  "tldr": {
+    "vi": "Trang bán bình giữ nhiệt có thẻ mô tả giới thiệu dung tích và màu sắc. Khi khách tìm “bình 750 ml có rửa bằng máy được không”, Google lại trích hướng dẫn vệ sinh. Đoạn trích đó có thể hữu ích hơn cho người đang hỏi.",
+    "en": "A bottle page describes capacity and colours in its meta description. For “is the 750 ml bottle dishwasher safe” Google shows a cleaning instruction. That excerpt may answer the shopper’s question more directly.",
+    "zh": "保温杯页面的元描述介绍容量和颜色。顾客搜索“750毫升杯子可以放洗碗机吗”时，谷歌却显示清洁说明。这段话可能更符合顾客的需要。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Vì sao Google hiển thị mô tả khác với Meta Description?",
+      "en": "Why Google shows a different snippet from your meta description",
+      "zh": "为什么谷歌显示的摘要与网页元描述不同？"
+    },
+    "description": {
+      "vi": "Kiểm tra đoạn trích theo từng truy vấn, đối chiếu nội dung trang và viết mô tả riêng để khách tìm được đúng thông tin.",
+      "en": "Compare snippets across queries, locate the source text on your page and write a useful description for each product.",
+      "zh": "对比不同查询下的搜索摘要，定位网页中的对应文字，为每件商品撰写准确、便于理解的元描述。"
+    }
+  },
+  "featured_image": {
+    "file": "google-meta-description-cover.webp",
+    "alt": {
+      "vi": "Đoạn văn được chọn từ trang nội dung để hiển thị dưới kết quả tìm kiếm",
+      "en": "Highlighted text moving from an article into a search result",
+      "zh": "从网页中选取一段文字放入搜索摘要"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Vì sao cùng URL có hai đoạn trích?",
+        "a": "Google có thể chọn các phần khác nhau của trang để đáp ứng từng truy vấn."
+      }
+    ],
+    "en": [
+      {
+        "q": "Why can one URL have two snippets?",
+        "a": "Google can select different passages to match different questions."
+      }
+    ],
+    "zh": [
+      {
+        "q": "同一网址为何会有两种摘要？",
+        "a": "谷歌可以按不同查询选择页面中的不同段落。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Đoạn trích và thẻ mô tả",
+        "publisher": "Google Search Central",
+        "url": "https://developers.google.com/search/docs/appearance/snippet",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "How to write meta descriptions",
+        "publisher": "Google Search Central",
+        "url": "https://developers.google.com/search/docs/appearance/snippet",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "摘要与元描述",
+        "publisher": "Google Search Central",
+        "url": "https://developers.google.com/search/docs/appearance/snippet",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Vì sao cùng URL có hai đoạn trích?",
+      "options": [
+        "Truy vấn khác nhau",
+        "Trang chắc chắn bị phạt",
+        "Thiếu quảng cáo",
+        "Tên miền hết hạn"
+      ],
+      "correctIndex": 0,
+      "explanation": "Google có thể chọn các phần khác nhau của trang để đáp ứng từng truy vấn.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "Why can one URL have two snippets?",
+      "options": [
+        "Different queries",
+        "A definite penalty",
+        "No advertising",
+        "Expired domain"
+      ],
+      "correctIndex": 0,
+      "explanation": "Google can select different passages to match different questions.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "同一网址为何会有两种摘要？",
+      "options": [
+        "查询问题不同",
+        "一定受罚",
+        "没有投广告",
+        "域名到期"
+      ],
+      "correctIndex": 0,
+      "explanation": "谷歌可以按不同查询选择页面中的不同段落。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

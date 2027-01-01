@@ -1,0 +1,8 @@
+<p>A team reviews 100 contracts with the same 4,000 tokens of instructions. Each contract adds 1,000 unique tokens. Putting a contract ID first can break the shared prefix on the first line.</p>
+<h2>Where should stable content go?</h2>
+<p>For a supported model, keep instructions, examples and output structure identical at the beginning. Append each contract afterwards. The system can reuse computation for the matching prefix while generating a fresh answer. Check the service’s minimum length, cache lifetime and checkpoint rules.</p>
+<h2>How to check</h2>
+<p>Assume a thousand ordinary input tokens cost one unit, writes cost 1.25 and reads cost 0.1. Uncached input costs 500 units. With one prefix write and 99 successful reads, the bill is 4 × 1.25 + 99 × 4 × 0.1 + 100 = 144.6 units. The 71.08% saving covers only input at these illustrative prices. Reconcile read, write and ordinary token counts with billing records. Separate output charges before quoting savings to the team.</p>
+
+<h2>Related reading</h2>
+<ul><li><a href="https://vneconomics.com/en/semantic-cache-chatbot/">When does a semantic cache make a chatbot faster?</a></li><li><a href="https://vneconomics.com/en/token-tieng-viet-ai/">Why the same request can use more tokens in Vietnamese</a></li></ul>

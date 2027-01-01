@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "double-opt-in",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2027-01-01T15:44:44+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Double Opt-in là gì? Có nên xác nhận đăng ký email hai bước?",
+    "en": "Double opt-in or single opt-in for email signups?",
+    "zh": "邮件订阅是否需要双重确认？"
+  },
+  "excerpt": {
+    "vi": "Tính tỷ lệ xác nhận và chi phí trên người đăng ký có tương tác để so sánh hiệu quả giữa quy trình email một bước và hai bước.",
+    "en": "Calculate confirmation rate and cost per engaged subscriber before choosing between one-step and two-step email signup flows.",
+    "zh": "计算确认率和每名有效订阅者的获取成本，对比一步订阅与双重确认流程在三十天内的实际效果。"
+  },
+  "tldr": {
+    "vi": "Một cửa hàng chi 3 triệu đồng để thu 1.000 lượt gửi biểu mẫu. Chỉ 700 người bấm xác nhận trong thư. Nếu dừng ở chi phí mỗi địa chỉ, đội tiếp thị dễ bỏ qua chất lượng danh sách sau một tháng.",
+    "en": "A retailer spends three million dong for 1,000 form submissions. Only 700 people confirm by email. Looking only at cost per address can obscure what those subscribers do over the following month.",
+    "zh": "一家店花300万越南盾获得1000份注册表，只有700人点击邮件确认。只看每个地址的成本容易忽略订阅者之后一个月的行为。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Double Opt-in là gì? Có nên xác nhận đăng ký email hai bước?",
+      "en": "Double opt-in or single opt-in for email signups?",
+      "zh": "邮件订阅是否需要双重确认？"
+    },
+    "description": {
+      "vi": "Tính tỷ lệ xác nhận và chi phí trên người đăng ký có tương tác để so sánh hiệu quả giữa quy trình email một bước và hai bước.",
+      "en": "Calculate confirmation rate and cost per engaged subscriber before choosing between one-step and two-step email signup flows.",
+      "zh": "计算确认率和每名有效订阅者的获取成本，对比一步订阅与双重确认流程在三十天内的实际效果。"
+    }
+  },
+  "featured_image": {
+    "file": "double-opt-in-cover.webp",
+    "alt": {
+      "vi": "Phong bì có dấu xác nhận trên máy tính và điện thoại",
+      "en": "Confirmed envelopes on a laptop and a phone",
+      "zh": "电脑和手机上的信封都带有确认标记"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Có 700 xác nhận trên 1.000 lượt gửi, tỷ lệ là bao nhiêu?",
+        "a": "Chia số người xác nhận cho số đăng ký ban đầu đã loại trùng trong cùng kỳ."
+      }
+    ],
+    "en": [
+      {
+        "q": "What is the confirmation rate for 700 confirmations from 1,000 submissions?",
+        "a": "Divide confirmations by unique original signups for the same cohort."
+      }
+    ],
+    "zh": [
+      {
+        "q": "1000份注册中有700人确认，确认率是多少？",
+        "a": "用同一批确认人数除以去重后的初始注册人数。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Xác nhận đăng ký hai bước",
+        "publisher": "Mailchimp",
+        "url": "https://mailchimp.com/help/about-double-opt-in/",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "About double opt-in",
+        "publisher": "Mailchimp",
+        "url": "https://mailchimp.com/help/about-double-opt-in/",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "双重确认订阅",
+        "publisher": "Mailchimp",
+        "url": "https://mailchimp.com/help/about-double-opt-in/",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Có 700 xác nhận trên 1.000 lượt gửi, tỷ lệ là bao nhiêu?",
+      "options": [
+        "14%",
+        "30%",
+        "100%",
+        "70%"
+      ],
+      "correctIndex": 3,
+      "explanation": "Chia số người xác nhận cho số đăng ký ban đầu đã loại trùng trong cùng kỳ.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "What is the confirmation rate for 700 confirmations from 1,000 submissions?",
+      "options": [
+        "14%",
+        "30%",
+        "100%",
+        "70%"
+      ],
+      "correctIndex": 3,
+      "explanation": "Divide confirmations by unique original signups for the same cohort.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "1000份注册中有700人确认，确认率是多少？",
+      "options": [
+        "14%",
+        "30%",
+        "100%",
+        "70%"
+      ],
+      "correctIndex": 3,
+      "explanation": "用同一批确认人数除以去重后的初始注册人数。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

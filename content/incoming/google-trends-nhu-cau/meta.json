@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "google-trends-nhu-cau",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2027-01-01T15:44:44+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Đọc Google Trends thế nào để không hiểu sai nhu cầu thị trường?",
+    "en": "How to read Google Trends without overstating demand",
+    "zh": "如何用谷歌趋势判断需求并避免误读？"
+  },
+  "excerpt": {
+    "vi": "Hiểu thang điểm 0–100, so từ khóa trong cùng biểu đồ và kiểm tra mùa vụ bằng đơn hàng trước khi quyết định nhập hàng.",
+    "en": "Interpret the 0–100 scale, compare terms on one chart and check seasonal search patterns against orders before buying inventory.",
+    "zh": "理解零至一百的相对刻度，在同一张图比较关键词，并对照订单和缺货记录判断季节性需求。"
+  },
+  "tldr": {
+    "vi": "Một cửa hàng thấy từ khóa “áo mưa” đạt 100 điểm ở hai tỉnh và định chia đều hàng. Nếu mỗi tỉnh được tra riêng, cả hai có thể cùng đạt đỉnh dù số người tìm kiếm rất khác nhau.",
+    "en": "A retailer sees “raincoat” hit 100 in two provinces and plans to split stock equally. Separate searches can each show a peak even when the provinces generate very different numbers of searches.",
+    "zh": "店主发现两个省的雨衣搜索指数都达到100，准备平均分货。若分开查询，即使搜索次数相差很大，两地也都能达到各自的峰值。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Đọc Google Trends thế nào để không hiểu sai nhu cầu thị trường?",
+      "en": "How to read Google Trends without overstating demand",
+      "zh": "如何用谷歌趋势判断需求并避免误读？"
+    },
+    "description": {
+      "vi": "Hiểu thang điểm 0–100, so từ khóa trong cùng biểu đồ và kiểm tra mùa vụ bằng đơn hàng trước khi quyết định nhập hàng.",
+      "en": "Interpret the 0–100 scale, compare terms on one chart and check seasonal search patterns against orders before buying inventory.",
+      "zh": "理解零至一百的相对刻度，在同一张图比较关键词，并对照订单和缺货记录判断季节性需求。"
+    }
+  },
+  "featured_image": {
+    "file": "google-trends-nhu-cau-cover.webp",
+    "alt": {
+      "vi": "Kính lúp soi hai đường xu hướng tìm kiếm giữa biểu tượng bốn mùa",
+      "en": "Magnifier over two search curves surrounded by seasonal symbols",
+      "zh": "放大镜下的两条搜索曲线和四季图案"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Điểm 100 trong chuỗi của một từ khóa nghĩa là gì?",
+        "a": "Điểm 100 đánh dấu đỉnh trong phạm vi so sánh đã chọn. Đổi thời gian có thể làm thay đổi thang điểm."
+      }
+    ],
+    "en": [
+      {
+        "q": "What does 100 mean for one term in a series?",
+        "a": "It marks the peak within the chosen comparison. Changing the time range can rescale the series."
+      }
+    ],
+    "zh": [
+      {
+        "q": "单个关键词曲线中的100表示什么？",
+        "a": "它表示所选范围内的相对峰值，改变时段可能改变刻度。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Cách chuẩn hóa dữ liệu xu hướng",
+        "publisher": "Google Trends",
+        "url": "https://support.google.com/trends/answer/4365533?hl=en",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "FAQ about Google Trends data",
+        "publisher": "Google Trends",
+        "url": "https://support.google.com/trends/answer/4365533?hl=en",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "谷歌趋势数据说明",
+        "publisher": "Google Trends",
+        "url": "https://support.google.com/trends/answer/4365533?hl=en",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Điểm 100 trong chuỗi của một từ khóa nghĩa là gì?",
+      "options": [
+        "100 lượt tìm",
+        "100 khách mua",
+        "Mức quan tâm tương đối cao nhất",
+        "Toàn bộ thị trường"
+      ],
+      "correctIndex": 2,
+      "explanation": "Điểm 100 đánh dấu đỉnh trong phạm vi so sánh đã chọn. Đổi thời gian có thể làm thay đổi thang điểm.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "What does 100 mean for one term in a series?",
+      "options": [
+        "100 searches",
+        "100 customers",
+        "Peak relative interest",
+        "The entire market"
+      ],
+      "correctIndex": 2,
+      "explanation": "It marks the peak within the chosen comparison. Changing the time range can rescale the series.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "单个关键词曲线中的100表示什么？",
+      "options": [
+        "搜索一百次",
+        "一百名顾客",
+        "相对热度最高点",
+        "全部市场"
+      ],
+      "correctIndex": 2,
+      "explanation": "它表示所选范围内的相对峰值，改变时段可能改变刻度。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

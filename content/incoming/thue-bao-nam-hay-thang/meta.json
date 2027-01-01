@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "thue-bao-nam-hay-thang",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2027-01-01T15:44:44+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Gói thuê bao năm giảm 20% có lợi hơn thu tiền hằng tháng?",
+    "en": "Is a 20% annual subscription discount worth offering?",
+    "zh": "年付打八折比按月收费更划算吗？"
+  },
+  "excerpt": {
+    "vi": "So sánh tiền thu trước với số tháng trả phí kỳ vọng, thử hai mức duy trì khách hàng và kiểm tra chi phí phục vụ trước khi giảm giá.",
+    "en": "Compare upfront cash with expected paid months under two renewal rates and account for service costs before discounting a subscription.",
+    "zh": "比较预收款和预期付费月数，测试两种续费率下的首年回款，并在决定折扣前核算服务成本。"
+  },
+  "tldr": {
+    "vi": "Một ứng dụng thu 100.000 đồng mỗi tháng hoặc 960.000 đồng cho cả năm. Với khách chắc chắn ở lại 12 tháng, doanh nghiệp nhường 240.000 đồng. Nhưng một khách mới sẽ thực sự trả tiền bao nhiêu tháng?",
+    "en": "An app charges 100,000 dong monthly or 960,000 for a year. For someone certain to stay twelve months, the provider gives up 240,000 dong. How many payments will a new customer actually make?",
+    "zh": "应用月费10万越南盾，年费96万。若顾客一定会用满12个月，商家让利24万。但一名新顾客实际会付几个月？"
+  },
+  "seo": {
+    "title": {
+      "vi": "Gói thuê bao năm giảm 20% có lợi hơn thu tiền hằng tháng?",
+      "en": "Is a 20% annual subscription discount worth offering?",
+      "zh": "年付打八折比按月收费更划算吗？"
+    },
+    "description": {
+      "vi": "So sánh tiền thu trước với số tháng trả phí kỳ vọng, thử hai mức duy trì khách hàng và kiểm tra chi phí phục vụ trước khi giảm giá.",
+      "en": "Compare upfront cash with expected paid months under two renewal rates and account for service costs before discounting a subscription.",
+      "zh": "比较预收款和预期付费月数，测试两种续费率下的首年回款，并在决定折扣前核算服务成本。"
+    }
+  },
+  "featured_image": {
+    "file": "thue-bao-nam-hay-thang-cover.webp",
+    "alt": {
+      "vi": "Lịch năm và chồng lịch tháng trên cân cạnh đồng tiền",
+      "en": "An annual calendar balanced against monthly pages beside coins",
+      "zh": "年历和月历放在天平两侧，旁边有硬币"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Giá năm 960.000 đồng tương đương bao nhiêu tháng giá thường?",
+        "a": "Chia giá năm cho giá tháng. Kết quả là mốc so tiền thu trước phí trong năm đầu."
+      }
+    ],
+    "en": [
+      {
+        "q": "How many full-price months equal 960,000 dong?",
+        "a": "Divide the annual price by the monthly fee to find the first-year cash threshold before costs."
+      }
+    ],
+    "zh": [
+      {
+        "q": "96万年费相当于几个月原价？",
+        "a": "年费除以月费得到首年扣费前的回款比较基准。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Thanh toán theo năm và tháng",
+        "publisher": "Stripe",
+        "url": "https://stripe.com/resources/more/annual-vs-monthly-billing",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Annual vs. monthly billing",
+        "publisher": "Stripe",
+        "url": "https://stripe.com/resources/more/annual-vs-monthly-billing",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "按年与按月计费",
+        "publisher": "Stripe",
+        "url": "https://stripe.com/resources/more/annual-vs-monthly-billing",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Giá năm 960.000 đồng tương đương bao nhiêu tháng giá thường?",
+      "options": [
+        "10 tháng",
+        "12 tháng",
+        "8 tháng",
+        "9,6 tháng"
+      ],
+      "correctIndex": 3,
+      "explanation": "Chia giá năm cho giá tháng. Kết quả là mốc so tiền thu trước phí trong năm đầu.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "How many full-price months equal 960,000 dong?",
+      "options": [
+        "10 months",
+        "12 months",
+        "8 months",
+        "9.6 months"
+      ],
+      "correctIndex": 3,
+      "explanation": "Divide the annual price by the monthly fee to find the first-year cash threshold before costs.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "96万年费相当于几个月原价？",
+      "options": [
+        "10个月",
+        "12个月",
+        "8个月",
+        "9.6个月"
+      ],
+      "correctIndex": 3,
+      "explanation": "年费除以月费得到首年扣费前的回款比较基准。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

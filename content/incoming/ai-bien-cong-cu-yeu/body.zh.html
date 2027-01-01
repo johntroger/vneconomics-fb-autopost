@@ -1,0 +1,38 @@
+<p>模拟中生产率提高5分，情景乙的工具变量估计却接近负150分。请人工智能解释负号之前，先看邀请究竟改变了多少企业的行为。</p>
+<h2>接近零的分母</h2>
+<p>乙样本中受邀组采用率为33.3%，其余为33.6%。用生产率差0.44886除以−0.003得到约−149.62。少数企业改变选择就可能使比值变号。常规第一阶段F统计量为0.020，甲为288.347。只有一个工具变量和常数项时，它检验邀请系数是否为零。数值10只是经验参考。</p>
+<h2>核查方法</h2>
+<p>对每个假定效果β，用生产率减去β乘以采用状态，比较两组调整后的均值。代码按两个独立组分别估计方差，使用大样本正态近似的安德森—鲁宾检验。在5%水平下，从−30到40每隔0.1分检验，甲未拒绝3.9至8.7的取值，乙未拒绝网格内任何值。网格端点由研究者指定，不能据此确定网格外的界限。</p>
+<p>表中列出假设效果为0和5分时的概率值。乙的数据不足以区分这两者。即使模拟规定邀请只会提高采用概率，抽样波动也可能使样本第一阶段出现负号。</p><table><tr><th>情景</th><th>F</th><th>p(β=0)</th><th>p(β=5)</th></tr><tr><td>A</td><td>288.347</td><td>0.0000026</td><td>0.296</td></tr><tr><td>B</td><td>0.020</td><td>0.353</td><td>0.296</td></tr></table>
+<figure><img src="images/ai-bien-cong-cu-yeu-model.webp" alt="不同假定效果对应的概率值，实线为甲，虚线为乙，横线为0.05。"><figcaption>不同假定效果对应的概率值，实线为甲，虚线为乙，横线为0.05。</figcaption></figure>
+<h2>用R练习</h2><p><a href="https://raw.githubusercontent.com/johntroger/vneconomics-fb-autopost/main/content/incoming/ai-bien-cong-cu-2sls/demo18.csv">下载模拟数据 demo18.csv</a></p><p>每行代表一家模拟企业。id为编号，z为邀请状态，受邀记1，否则记0。两种情景共用企业和抽签结果。甲（A）和乙（B）的采用状态分别为a和b，采用记1，否则记0。对应生产率得分为ya和yb。ΔX和ΔY分别为受邀组减未受邀组的采用率差和平均得分差。</p><p>将文件放入R工作目录并运行以下代码。</p><pre><code>d = read.csv("demo18.csv")
+stopifnot(nrow(d)==2000, !anyNA(d), !anyDuplicated(d$id))
+z = d$z
+delta = function(x) mean(x[z==1])-mean(x[z==0])
+iv = function(x,y) {
+  first = lm(x ~ z)
+  second = lm(y ~ fitted(first))
+  c(rate0=mean(x[z==0]),rate1=mean(x[z==1]),
+    first=delta(x), reduced=delta(y),
+    OLS=unname(coef(lm(y ~ x))[2]),
+    IV=unname(coef(second)[2]),
+    Wald=delta(y)/delta(x),
+    F=unname(summary(first)$fstatistic[1]))
+}
+m = rbind(A=iv(d$a,d$ya),B=iv(d$b,d$yb))
+print(round(m,5))
+ar = function(beta,x,y) {
+  r = y-beta*x
+  se = sqrt(var(r[z==1])/sum(z==1)+var(r[z==0])/sum(z==0))
+  2*pnorm(-abs(delta(r)/se))
+}
+grid = seq(-30,40,by=.1)
+P = cbind(A=sapply(grid,ar,x=d$a,y=d$ya),
+          B=sapply(grid,ar,x=d$b,y=d$yb))
+print(apply(P,2,function(p) range(grid[p&gt;=.05])))
+print(P[grid %in% c(0,5),])
+matplot(grid,P,type="l",lwd=3,lty=1:2,
+        col=c("#126B78","#C64824"),xlab="beta",ylab="p")
+abline(h=.05,lty=3)</code></pre><h2>人工智能复核提示</h2><p>请人工智能区分工具强度和排除限制，重算乙的比率并解释为何负号不足以说明人工智能降低生产率。扩大网格范围，核对概率值后再评价回答。</p>
+<h2>相关阅读</h2>
+<ul><li><a href="https://vneconomics.com/zh/ai-bien-cong-cu-2sls/">用人工智能辅助理解内生性与两阶段最小二乘法</a></li><li><a href="https://vneconomics.com/zh/ai-hoi-quy-gian-doan/">用人工智能辅助在R中进行断点回归分析</a></li></ul>

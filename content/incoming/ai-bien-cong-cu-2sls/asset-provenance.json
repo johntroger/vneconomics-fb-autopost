@@ -1,0 +1,10 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "Wide landscape 1.91:1 editorial illustration of a researcher drawing a path of arrows connecting a lottery ticket, a laptop with AI chip, and a productive factory. Premium layered cut paper illustration, warm ivory navy teal coral amber, subtle grain, soft dimensional shadows. Center crop safe. No words, numbers, logos or watermark.",
+  "output": "images/ai-bien-cong-cu-2sls-cover.webp",
+  "width": 1200,
+  "height": 630,
+  "quality": 81,
+  "bytes": 146956,
+  "format": "WebP"
+}

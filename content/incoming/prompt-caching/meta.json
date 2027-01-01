@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "prompt-caching",
+  "pillar_slug": "ai-cong-nghe",
+  "published_at": "2027-01-01T15:44:44+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Prompt Caching là gì? Cách tính chi phí khi lặp lại câu lệnh AI",
+    "en": "Prompt caching and the cost of repeated AI instructions",
+    "zh": "提示词缓存能节省多少重复输入费用？"
+  },
+  "excerpt": {
+    "vi": "Tách phần đầu dùng chung khỏi dữ liệu thay đổi, tính phí ghi và đọc bộ nhớ đệm rồi kiểm tra mức tiết kiệm trên nhật ký token.",
+    "en": "Separate a stable prefix from changing inputs, calculate cache write and read costs and verify savings against actual token usage.",
+    "zh": "分离固定前缀和变化内容，计算缓存写入与读取费用，再用实际词元账单核实节省幅度。"
+  },
+  "tldr": {
+    "vi": "Một nhóm phân tích 100 hợp đồng bằng cùng bộ hướng dẫn dài 4.000 token. Mỗi hợp đồng thêm 1.000 token riêng. Nếu đặt mã hợp đồng ở đầu mỗi yêu cầu, phần trùng khớp liên tục có thể kết thúc ngay từ dòng đầu.",
+    "en": "A team reviews 100 contracts with the same 4,000 tokens of instructions. Each contract adds 1,000 unique tokens. Putting a contract ID first can break the shared prefix on the first line.",
+    "zh": "团队用同一套4000个词元的说明审阅100份合同，每份合同另有1000个独有词元。若先放合同编号，共同前缀可能在第一行就中断。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Prompt Caching là gì? Cách tính chi phí khi lặp lại câu lệnh AI",
+      "en": "Prompt caching and the cost of repeated AI instructions",
+      "zh": "提示词缓存能节省多少重复输入费用？"
+    },
+    "description": {
+      "vi": "Tách phần đầu dùng chung khỏi dữ liệu thay đổi, tính phí ghi và đọc bộ nhớ đệm rồi kiểm tra mức tiết kiệm trên nhật ký token.",
+      "en": "Separate a stable prefix from changing inputs, calculate cache write and read costs and verify savings against actual token usage.",
+      "zh": "分离固定前缀和变化内容，计算缓存写入与读取费用，再用实际词元账单核实节省幅度。"
+    }
+  },
+  "featured_image": {
+    "file": "prompt-caching-cover.webp",
+    "alt": {
+      "vi": "Các dãy token có phần đầu giống nhau và phần cuối phân nhánh cạnh chip AI",
+      "en": "Matching token sequences branching into different endings beside an AI chip",
+      "zh": "芯片旁多排词元开头相同，末尾分别延伸"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Phần nào nên đặt trước để tăng khả năng dùng lại?",
+        "a": "Phần đầu giống nhau giúp hệ thống nhận ra đoạn đã xử lý. Thay đổi sớm có thể làm mất cơ hội dùng lại."
+      }
+    ],
+    "en": [
+      {
+        "q": "What should come first to improve reuse?",
+        "a": "An identical prefix helps the system recognize previous work. Early changes can break the match."
+      }
+    ],
+    "zh": [
+      {
+        "q": "为提高复用机会，应先放什么？",
+        "a": "相同前缀便于复用已完成的计算，过早改变内容会中断匹配。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Bộ nhớ đệm câu lệnh",
+        "publisher": "AWS",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Prompt caching for faster model inference",
+        "publisher": "AWS",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "提示词缓存",
+        "publisher": "AWS",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Phần nào nên đặt trước để tăng khả năng dùng lại?",
+      "options": [
+        "Hướng dẫn ổn định",
+        "Mã yêu cầu ngẫu nhiên",
+        "Thời điểm hiện tại",
+        "Nội dung từng hợp đồng"
+      ],
+      "correctIndex": 0,
+      "explanation": "Phần đầu giống nhau giúp hệ thống nhận ra đoạn đã xử lý. Thay đổi sớm có thể làm mất cơ hội dùng lại.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "What should come first to improve reuse?",
+      "options": [
+        "Stable instructions",
+        "Random request ID",
+        "Current timestamp",
+        "Individual contract"
+      ],
+      "correctIndex": 0,
+      "explanation": "An identical prefix helps the system recognize previous work. Early changes can break the match.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "为提高复用机会，应先放什么？",
+      "options": [
+        "固定说明",
+        "随机请求编号",
+        "当前时间",
+        "各份合同正文"
+      ],
+      "correctIndex": 0,
+      "explanation": "相同前缀便于复用已完成的计算，过早改变内容会中断匹配。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

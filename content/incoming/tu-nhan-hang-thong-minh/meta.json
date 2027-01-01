@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tu-nhan-hang-thong-minh",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2027-01-01T15:44:44+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Tủ nhận hàng thông minh có giảm chi phí giao chặng cuối?",
+    "en": "Do parcel lockers lower last-mile delivery costs?",
+    "zh": "智能快递柜能降低末端配送成本吗？"
+  },
+  "excerpt": {
+    "vi": "Tính số kiện hòa vốn của tủ nhận hàng từ chi phí cố định, phí mỗi kiện và thời gian khách chiếm ngăn trước khi lấy hàng.",
+    "en": "Estimate the break-even volume for a parcel locker using fixed costs, handling costs and the time customers take to collect parcels.",
+    "zh": "结合设备分摊、单件费用和取件等待时间，估算快递柜的盈亏平衡件数，并检查实际周转能力。"
+  },
+  "tldr": {
+    "vi": "Một tủ 60 ngăn phục vụ khu chung cư. Đơn vị vận chuyển muốn gom nhiều điểm giao về một nơi. Câu hỏi đầu tiên là mỗi ngày có bao nhiêu ngăn được giải phóng để đón kiện tiếp theo.",
+    "en": "A carrier plans to replace multiple apartment stops with one bank of 60 lockers. How many compartments will customers free up each day for the next delivery?",
+    "zh": "承运商想用一组60格的快递柜替代多处上门配送。每天有多少格能及时腾出来接收下一批包裹？"
+  },
+  "seo": {
+    "title": {
+      "vi": "Tủ nhận hàng thông minh có giảm chi phí giao chặng cuối?",
+      "en": "Do parcel lockers lower last-mile delivery costs?",
+      "zh": "智能快递柜能降低末端配送成本吗？"
+    },
+    "description": {
+      "vi": "Tính số kiện hòa vốn của tủ nhận hàng từ chi phí cố định, phí mỗi kiện và thời gian khách chiếm ngăn trước khi lấy hàng.",
+      "en": "Estimate the break-even volume for a parcel locker using fixed costs, handling costs and the time customers take to collect parcels.",
+      "zh": "结合设备分摊、单件费用和取件等待时间，估算快递柜的盈亏平衡件数，并检查实际周转能力。"
+    }
+  },
+  "featured_image": {
+    "file": "tu-nhan-hang-thong-minh-cover.webp",
+    "alt": {
+      "vi": "Khách lấy bưu kiện từ tủ thông minh cạnh xe đạp chở hàng",
+      "en": "Customer collecting a parcel from a locker beside a cargo bike",
+      "zh": "顾客在货运自行车旁从智能柜取出包裹"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Với 9 triệu đồng cố định và tiết kiệm 10.000 đồng mỗi kiện, cần bao nhiêu kiện?",
+        "a": "Chia 9 triệu cho 10.000 được 900 kiện thành công mỗi tháng."
+      }
+    ],
+    "en": [
+      {
+        "q": "How many parcels cover nine million in fixed costs at 10,000 saved per parcel?",
+        "a": "Nine million divided by 10,000 yields 900 successful parcels per month."
+      }
+    ],
+    "zh": [
+      {
+        "q": "固定成本900万，每件节约1万，需多少件才能持平？",
+        "a": "900万除以1万得到每月900件。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Chi phí tủ nhận hàng tại Barcelona",
+        "publisher": "Transportation Research Procedia",
+        "url": "https://www.sciencedirect.com/science/article/pii/S2352146525003102",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Parcel locker costs in Barcelona",
+        "publisher": "Transportation Research Procedia",
+        "url": "https://www.sciencedirect.com/science/article/pii/S2352146525003102",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "巴塞罗那快递柜成本研究",
+        "publisher": "Transportation Research Procedia",
+        "url": "https://www.sciencedirect.com/science/article/pii/S2352146525003102",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Với 9 triệu đồng cố định và tiết kiệm 10.000 đồng mỗi kiện, cần bao nhiêu kiện?",
+      "options": [
+        "600",
+        "900",
+        "1.200",
+        "90"
+      ],
+      "correctIndex": 1,
+      "explanation": "Chia 9 triệu cho 10.000 được 900 kiện thành công mỗi tháng.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "How many parcels cover nine million in fixed costs at 10,000 saved per parcel?",
+      "options": [
+        "600",
+        "900",
+        "1,200",
+        "90"
+      ],
+      "correctIndex": 1,
+      "explanation": "Nine million divided by 10,000 yields 900 successful parcels per month.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "固定成本900万，每件节约1万，需多少件才能持平？",
+      "options": [
+        "600件",
+        "900件",
+        "1200件",
+        "90件"
+      ],
+      "correctIndex": 1,
+      "explanation": "900万除以1万得到每月900件。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}
