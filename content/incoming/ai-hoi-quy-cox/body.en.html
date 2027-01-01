@@ -1,0 +1,27 @@
+<p>If AI claims that 38.1% of customers will never cancel because the hazard ratio is 0.619, ask which time horizon and baseline probability it used. The Cox coefficient alone supplies neither quantity.</p>
+<h2>Identify the reference group and units</h2>
+<p>Reuse the 1,000 simulated customers followed for up to 24 months from signup. The event indicator equals one for cancellation and zero for right censoring. Compare Plus with Basic while holding initial satisfaction and support quality scores from one to five and initial weekly usage from one to ten constant. Among customers still active at the same time, the estimated instantaneous cancellation rate for Plus is about 38.1% lower than for Basic. The 95% confidence interval for the hazard ratio runs from 0.523 to 0.732.</p>
+<h2>How to check</h2>
+<p>Use cox.zph to examine the association between scaled Schoenfeld residuals and transformed time. The global test gives p near 0.646, providing little evidence against proportional hazards. Inspect each trend and uncertainty late in follow-up. The specification assumes a constant change in log hazard for each additional score point. Ask AI how the hazard ratio differs from a 12-month cancellation probability and what else a prediction requires. An absolute probability needs baseline survival and a customer profile. The simulated data are for practice.</p>
+<table><tr><th>X</th><th>HR</th><th>2.5%</th><th>97.5%</th></tr><tr><td>P</td><td>0.619</td><td>0.523</td><td>0.732</td></tr><tr><td>S</td><td>0.860</td><td>0.810</td><td>0.913</td></tr><tr><td>U</td><td>0.911</td><td>0.884</td><td>0.939</td></tr><tr><td>Q</td><td>0.879</td><td>0.828</td><td>0.933</td></tr></table>
+<figure><img src="images/ai-hoi-quy-cox-model.webp" alt="Hazard ratios and 95% intervals. P compares Plus with Basic, S is satisfaction, U weekly usage and Q support quality."><figcaption>Hazard ratios and 95% intervals. P compares Plus with Basic, S is satisfaction, U weekly usage and Q support quality.</figcaption></figure>
+<h2>Practice in R</h2><p><a href="https://raw.githubusercontent.com/johntroger/vneconomics-fb-autopost/main/content/incoming/ai-kaplan-meier/demo14.csv">Download simulated data as demo14.csv</a></p><p>Save the file in the R working directory. If needed, run install.packages("survival") once.</p><pre><code>library(survival)
+d = read.csv("demo14.csv")
+d$plan = factor(d$plan,levels=c("Basic","Plus"))
+stopifnot(nrow(d)==1000,all(d$time&gt;0),max(d$time)&lt;=24)
+print(table(d$plan,d$event))
+fit = coxph(Surv(time,event) ~ plan + satisfaction +
+              usage + support,data=d,x=TRUE)
+hr = exp(cbind(coef(fit),confint(fit)))
+print(round(hr,4))
+z = cox.zph(fit)
+print(z)
+plot(z)
+y = 4:1
+plot(hr[,1],y,log="x",xlim=range(hr,1),
+     yaxt="n",ylab="",xlab="HR",pch=19)
+axis(2,at=y,labels=c("P","S","U","Q"),las=1)
+segments(hr[,2],y,hr[,3],y)
+abline(v=1,lty=2)</code></pre>
+<h2>Related reading</h2>
+<ul><li><a href="https://vneconomics.com/en/ai-kaplan-meier/">AI-assisted Kaplan–Meier analysis of customer retention</a></li><li><a href="https://vneconomics.com/en/ai-hoi-quy-tuyen-tinh/">AI and multiple linear regression: Which predictor stands out?</a></li></ul>

@@ -1,0 +1,11 @@
+<p>“我想更改收货地址。”使用tiktoken 0.14.0对这句话编码，保留句号并去掉引号，用cl100k_base得到九个词元，用o200k_base得到八个。越南语译文分别需要十六个和九个。</p>
+<h2>保持句子不变，更换编码</h2>
+<p>一个词元可以表示词的一部分、整个词或标点。不同编码对常见序列的合并规则不同。这句话的英语译文在两种编码下均为八个词元。打开本文其他语言版本即可复制开头的例句。单个样本无法代表所有语言之间的成本比例。</p>
+<h2>核查方法</h2>
+<p>从实际请求中去除个人信息，按语言和任务类型分组。选择部署模型对应的编码，分别统计指令、对话历史、附加文本和生成答案的词元。将估算与实际用量核对。尝试缩短重复指令，检查答案准确性后再计算节省金额。预算中应分别计算输入和输出费用。</p>
+<table><tr><th>ISO</th><th>cl100k_base</th><th>o200k_base</th></tr><tr><td>VI</td><td>16</td><td>9</td></tr><tr><td>EN</td><td>8</td><td>8</td></tr><tr><td>ZH</td><td>9</td><td>8</td></tr></table><pre><code>import tiktoken
+s = "我想更改收货地址。"
+for name in ["cl100k_base", "o200k_base"]:
+    print(name, len(tiktoken.get_encoding(name).encode(s)))</code></pre>
+<h2>相关阅读</h2>
+<ul><li><a href="https://vneconomics.com/zh/chi-phi-ai-moi-tac-vu/">低价AI模型能降低每个成功任务的成本吗？</a></li><li><a href="https://vneconomics.com/zh/dinh-tuyen-mo-hinh-ai/">聊天机器人每次都需要最强的模型吗？</a></li></ul>

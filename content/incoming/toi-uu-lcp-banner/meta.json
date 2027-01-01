@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "toi-uu-lcp-banner",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2027-01-01T09:21:58+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Banner có làm website tải chậm? Cách kiểm tra và tối ưu LCP",
+    "en": "Is your banner slowing down Largest Contentful Paint?",
+    "zh": "横幅图片拖慢网页了吗？如何检查并优化LCP"
+  },
+  "excerpt": {
+    "vi": "Xác định phần tử LCP trên điện thoại, kiểm tra lúc trình duyệt tìm thấy ảnh và thử nén WebP, ưu tiên tải hoặc preload đúng chỗ.",
+    "en": "Identify the mobile LCP element, check when the browser discovers it and test WebP compression, fetch priority and selective preloading.",
+    "zh": "定位手机首屏的最大内容元素，检查图片发现时间，再测试图片压缩、加载优先级和预加载策略。"
+  },
+  "tldr": {
+    "vi": "Bạn nén banner từ 450 KB xuống 140 KB nhưng trang vẫn mất gần bốn giây mới hiện ảnh chính. Hãy xem trình duyệt bắt đầu tải ảnh lúc nào. Một tệp nhẹ vẫn có thể phải đợi đoạn mã tạo giao diện chạy xong.",
+    "en": "You compressed a banner from 450 KB to 140 KB, yet the main image still takes almost four seconds to appear. Check when the browser starts downloading it. Even a small file may wait for a script to build the interface.",
+    "zh": "横幅从450KB压缩到140KB，主图却仍要接近四秒才出现。先看看浏览器何时开始下载图片。即使文件很小，也可能一直在等待脚本生成页面。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Banner có làm website tải chậm? Cách kiểm tra và tối ưu LCP",
+      "en": "Is your banner slowing down Largest Contentful Paint?",
+      "zh": "横幅图片拖慢网页了吗？如何检查并优化LCP"
+    },
+    "description": {
+      "vi": "Xác định phần tử LCP trên điện thoại, kiểm tra lúc trình duyệt tìm thấy ảnh và thử nén WebP, ưu tiên tải hoặc preload đúng chỗ.",
+      "en": "Identify the mobile LCP element, check when the browser discovers it and test WebP compression, fetch priority and selective preloading.",
+      "zh": "定位手机首屏的最大内容元素，检查图片发现时间，再测试图片压缩、加载优先级和预加载策略。"
+    }
+  },
+  "featured_image": {
+    "file": "toi-uu-lcp-banner-cover.webp",
+    "alt": {
+      "vi": "Điện thoại hiển thị ảnh phong cảnh bên đồng hồ tốc độ",
+      "en": "Phone displaying a landscape banner beside a speed gauge",
+      "zh": "手机风景横幅旁的速度表"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Nếu biểu đồ đánh dấu tiêu đề là phần tử LCP, nên xem gì trước?",
+        "a": "Tiêu đề là phần tử quyết định mốc LCP trong lần đo này nên cần kiểm tra điều gì khiến chữ hiển thị muộn."
+      }
+    ],
+    "en": [
+      {
+        "q": "If the heading is the LCP element, what should you inspect first?",
+        "a": "The heading sets the LCP timestamp in this recording, so investigate what delays its appearance."
+      }
+    ],
+    "zh": [
+      {
+        "q": "如果标题是最大内容元素，先检查什么？",
+        "a": "本次记录由标题决定最大内容绘制时间，需要找出文字延迟出现的原因。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Tối ưu LCP",
+        "publisher": "web.dev",
+        "url": "https://web.dev/articles/optimize-lcp",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Optimize LCP",
+        "publisher": "web.dev",
+        "url": "https://web.dev/articles/optimize-lcp",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "优化最大内容绘制",
+        "publisher": "web.dev",
+        "url": "https://web.dev/articles/optimize-lcp",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Nếu biểu đồ đánh dấu tiêu đề là phần tử LCP, nên xem gì trước?",
+      "options": [
+        "Giá quảng cáo",
+        "Số đơn hàng",
+        "Phông chữ và thời điểm dựng chữ",
+        "Ảnh chân trang"
+      ],
+      "correctIndex": 2,
+      "explanation": "Tiêu đề là phần tử quyết định mốc LCP trong lần đo này nên cần kiểm tra điều gì khiến chữ hiển thị muộn.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "If the heading is the LCP element, what should you inspect first?",
+      "options": [
+        "Ad bids",
+        "Order count",
+        "Font loading and text rendering",
+        "Footer images"
+      ],
+      "correctIndex": 2,
+      "explanation": "The heading sets the LCP timestamp in this recording, so investigate what delays its appearance.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "如果标题是最大内容元素，先检查什么？",
+      "options": [
+        "广告出价",
+        "订单数量",
+        "字体加载与文字渲染",
+        "页脚图片"
+      ],
+      "correctIndex": 2,
+      "explanation": "本次记录由标题决定最大内容绘制时间，需要找出文字延迟出现的原因。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

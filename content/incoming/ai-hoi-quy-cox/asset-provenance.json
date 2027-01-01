@@ -1,0 +1,10 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "Wide 1.91:1 editorial illustration, Analyst comparing a forest plot of horizontal intervals with center dots beside customer profile cards. Premium layered cut paper illustration, warm ivory backdrop navy teal coral amber, subtle grain, soft dimensional shadows. Center crop safe. No lettering, numbers, logos or watermark.",
+  "output": "images/ai-hoi-quy-cox-cover.webp",
+  "width": 1200,
+  "height": 630,
+  "quality": 86,
+  "bytes": 130756,
+  "format": "WebP"
+}

@@ -1,0 +1,22 @@
+<p>Một khách còn dùng dịch vụ khi nghiên cứu kết thúc ở tháng thứ 18. Ghi người này là đã rời bỏ vào tháng 18 sẽ làm sai kết quả. Xóa hẳn dòng đó lại bỏ phí 18 tháng có thông tin. Kaplan–Meier cho phép giữ phần thời gian đã quan sát.</p>
+<h2>Đọc dữ liệu trước khi nhờ AI diễn giải</h2>
+<p>Tệp mô phỏng có 500 khách Basic và 500 khách Plus, theo dõi từ lúc đăng ký tối đa 24 tháng. Cột time ghi số tháng đến khi rời bỏ hoặc kết thúc quan sát. Cột event bằng 1 cho 560 lượt rời bỏ và bằng 0 cho 440 trường hợp kiểm duyệt phải. Tại mỗi thời điểm có người rời đi, nhân xác suất duy trì trước đó với một trừ tỷ lệ rời đi trong số người còn được theo dõi ngay trước mốc ấy. Kiểm duyệt làm giảm số người được theo dõi về sau.</p>
+<h2>Cách kiểm tra</h2>
+<p>Tháng 12, tỷ lệ duy trì ước tính là 55,2% ở Basic và 69,0% ở Plus. Trung vị là thời điểm đường duy trì lần đầu xuống 50% hoặc thấp hơn, lần lượt khoảng 13,8 và 22,0 tháng. Cận trên khoảng tin cậy 95% của trung vị Plus chưa xác định được. Kiểm định log-rank so toàn bộ hai đường cho χ² xấp xỉ 25 với một bậc tự do, p dưới 0,001. Hãy hỏi AI “Còn bao nhiêu người được theo dõi ở tháng 24 và điều gì xảy ra nếu khách sắp hủy dễ mất liên lạc hơn?”. Khi kiểm duyệt phụ thuộc nguy cơ rời bỏ trong từng nhóm, ước lượng có thể lệch. So sánh này chưa xác lập tác động nhân quả của gói.</p>
+<table><tr><th>t</th><th>Basic</th><th>N(Basic)</th><th>Plus</th><th>N(Plus)</th></tr><tr><td>6</td><td>75,2%</td><td>376</td><td>81,4%</td><td>407</td></tr><tr><td>12</td><td>55,2%</td><td>276</td><td>69,0%</td><td>345</td></tr><tr><td>18</td><td>40,6%</td><td>162</td><td>57,5%</td><td>226</td></tr><tr><td>24</td><td>33,2%</td><td>76</td><td>47,5%</td><td>113</td></tr></table>
+<figure><img src="images/ai-kaplan-meier-model.webp" alt="Tỷ lệ duy trì S(t) theo tháng. N là số khách còn trong tập nguy cơ ngay trước mỗi mốc."><figcaption>Tỷ lệ duy trì S(t) theo tháng. N là số khách còn trong tập nguy cơ ngay trước mỗi mốc.</figcaption></figure>
+<h2>Thực hành bằng R</h2><p><a href="https://raw.githubusercontent.com/johntroger/vneconomics-fb-autopost/main/content/incoming/ai-kaplan-meier/demo14.csv">Tải dữ liệu mô phỏng demo14.csv</a></p><p>Lưu tệp vào thư mục làm việc của R. Nếu chưa có gói, chạy install.packages("survival") một lần.</p><pre><code>library(survival)
+d = read.csv("demo14.csv")
+d$plan = factor(d$plan,levels=c("Basic","Plus"))
+stopifnot(nrow(d)==1000,all(d$time&gt;0),max(d$time)&lt;=24)
+print(table(d$plan,d$event))
+km = survfit(Surv(time,event) ~ plan,data=d)
+print(km)
+print(summary(km,times=c(6,12,18,24)))
+test = survdiff(Surv(time,event) ~ plan,data=d)
+print(test)
+plot(km,col=c("navy","coral"),mark.time=TRUE,
+     xlab="t",ylab="S(t)")
+legend("bottomleft",levels(d$plan),col=c("navy","coral"),lty=1)</code></pre>
+<h2>Đọc thêm</h2>
+<ul><li><a href="https://vneconomics.com/ai-hoi-quy-cox/">Dùng AI đọc hồi quy Cox về thời điểm khách hàng rời bỏ</a></li><li><a href="https://vneconomics.com/ty-le-khach-hang-roi-bo/">Doanh thu tăng vì sao vẫn cần đo tỷ lệ khách hàng rời bỏ?</a></li></ul>

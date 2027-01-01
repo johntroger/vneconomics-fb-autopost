@@ -1,0 +1,10 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "Wide 1.91:1 editorial illustration, Split scene of small business packing boxes and large warehouse with delivery van. Premium layered cut paper illustration, warm ivory backdrop navy teal coral amber, subtle grain, soft dimensional shadows. Center crop safe. No lettering, numbers, logos or watermark.",
+  "output": "images/tu-van-hanh-kho-hay-3pl-cover.webp",
+  "width": 1200,
+  "height": 630,
+  "quality": 82,
+  "bytes": 136898,
+  "format": "WebP"
+}

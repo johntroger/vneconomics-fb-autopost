@@ -1,0 +1,11 @@
+<p>“Tôi muốn đổi địa chỉ giao hàng.” Câu này có bảy phần nếu tách theo khoảng trắng. Khi dùng tiktoken 0.14.0 để mã hóa đúng câu trên, gồm dấu chấm và bỏ ngoặc kép, kết quả là 16 token với cl100k_base và 9 token với o200k_base.</p>
+<h2>Đổi bộ mã, giữ nguyên câu</h2>
+<p>Một token có thể chứa một phần từ, cả từ hoặc dấu câu. Mỗi bộ mã có danh sách các chuỗi thường được ghép lại khác nhau. Với bản dịch tiếng Anh, hai bộ mã đều cho tám token. Bản tiếng Trung lần lượt cho chín và tám. Mở các bản ngôn ngữ của bài để lấy nguyên câu đầu tiên. Một ví dụ không đại diện cho mọi văn bản tiếng Việt.</p>
+<h2>Cách kiểm tra</h2>
+<p>Lấy mẫu câu hỏi thật đã loại thông tin cá nhân, chia theo ngôn ngữ và loại yêu cầu. Dùng đúng bộ mã của mô hình đang chạy. Ghi riêng số token của hướng dẫn, lịch sử trò chuyện, dữ liệu đính kèm dạng văn bản và câu trả lời. Đối chiếu với số liệu sử dụng thực tế. Thử rút gọn đoạn hướng dẫn lặp rồi kiểm tra độ chính xác trước khi tính khoản tiết kiệm.</p>
+<table><tr><th>ISO</th><th>cl100k_base</th><th>o200k_base</th></tr><tr><td>VI</td><td>16</td><td>9</td></tr><tr><td>EN</td><td>8</td><td>8</td></tr><tr><td>ZH</td><td>9</td><td>8</td></tr></table><pre><code>import tiktoken
+s = "Tôi muốn đổi địa chỉ giao hàng."
+for name in ["cl100k_base", "o200k_base"]:
+    print(name, len(tiktoken.get_encoding(name).encode(s)))</code></pre>
+<h2>Đọc thêm</h2>
+<ul><li><a href="https://vneconomics.com/chi-phi-ai-moi-tac-vu/">Mô hình AI giá rẻ có giảm chi phí mỗi tác vụ thành công?</a></li><li><a href="https://vneconomics.com/dinh-tuyen-mo-hinh-ai/">Chatbot có cần dùng mô hình AI mạnh nhất cho mọi câu hỏi?</a></li></ul>

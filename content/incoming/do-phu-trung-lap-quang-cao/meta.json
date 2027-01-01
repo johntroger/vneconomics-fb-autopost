@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "do-phu-trung-lap-quang-cao",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2027-01-01T09:21:58+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Quảng cáo đa kênh tiếp cận trùng bao nhiêu người?",
+    "en": "How much audience overlap exists across ad channels?",
+    "zh": "跨平台广告究竟重复触达了多少人？"
+  },
+  "excerpt": {
+    "vi": "Tính độ phủ không trùng lặp và phần tiếp cận tăng thêm khi có dữ liệu giao nhau giữa hai kênh quảng cáo.",
+    "en": "Calculate deduplicated reach and the additional audience from a second channel when a common source measures overlap.",
+    "zh": "利用共同测量来源估计两个渠道的重叠受众，计算去重覆盖人数和第二个渠道带来的新增触达。"
+  },
+  "tldr": {
+    "vi": "Kênh A báo tiếp cận 60.000 người và kênh B báo 45.000 người. Cộng hai con số rồi ghi 105.000 người vào báo cáo có thể khiến đội marketing đánh giá quá cao khả năng mở rộng tệp khách.",
+    "en": "Channel A reports reaching 60,000 people and channel B reports 45,000. Adding them together and reporting 105,000 people can overstate how far the campaign expanded its audience.",
+    "zh": "渠道A覆盖6万人，渠道B覆盖4.5万人。如果直接相加并在报告里写成10.5万人，团队可能高估了广告拓展受众的能力。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Quảng cáo đa kênh tiếp cận trùng bao nhiêu người?",
+      "en": "How much audience overlap exists across ad channels?",
+      "zh": "跨平台广告究竟重复触达了多少人？"
+    },
+    "description": {
+      "vi": "Tính độ phủ không trùng lặp và phần tiếp cận tăng thêm khi có dữ liệu giao nhau giữa hai kênh quảng cáo.",
+      "en": "Calculate deduplicated reach and the additional audience from a second channel when a common source measures overlap.",
+      "zh": "利用共同测量来源估计两个渠道的重叠受众，计算去重覆盖人数和第二个渠道带来的新增触达。"
+    }
+  },
+  "featured_image": {
+    "file": "do-phu-trung-lap-quang-cao-cover.webp",
+    "alt": {
+      "vi": "Chân dung khách hàng trong hai vòng tròn giao nhau",
+      "en": "Customer portraits inside two overlapping circles",
+      "zh": "两个交叉圆圈内的顾客头像"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Khi đã có A, kênh B bổ sung bao nhiêu người trong ví dụ?",
+        "a": "Trong 45.000 người của B đã có 20.000 người thuộc A, còn lại 25.000 người mới so với A."
+      }
+    ],
+    "en": [
+      {
+        "q": "How many additional people does B reach beyond A in the example?",
+        "a": "Of the 45,000 people reached by B, 20,000 already appear in A, leaving 25,000 additional people."
+      }
+    ],
+    "zh": [
+      {
+        "q": "已经投放A时，B新增多少人？",
+        "a": "渠道B的4.5万人中有2万人也在A中，新增人数为2.5万。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Độ phủ trùng lặp",
+        "publisher": "Google Campaign Manager 360",
+        "url": "https://support.google.com/campaignmanager/answer/15864603",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Duplicate reach",
+        "publisher": "Google Campaign Manager 360",
+        "url": "https://support.google.com/campaignmanager/answer/15864603",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "重复覆盖",
+        "publisher": "Google Campaign Manager 360",
+        "url": "https://support.google.com/campaignmanager/answer/15864603",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Khi đã có A, kênh B bổ sung bao nhiêu người trong ví dụ?",
+      "options": [
+        "45.000",
+        "20.000",
+        "85.000",
+        "25.000"
+      ],
+      "correctIndex": 3,
+      "explanation": "Trong 45.000 người của B đã có 20.000 người thuộc A, còn lại 25.000 người mới so với A.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "How many additional people does B reach beyond A in the example?",
+      "options": [
+        "45,000",
+        "20,000",
+        "85,000",
+        "25,000"
+      ],
+      "correctIndex": 3,
+      "explanation": "Of the 45,000 people reached by B, 20,000 already appear in A, leaving 25,000 additional people.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "已经投放A时，B新增多少人？",
+      "options": [
+        "4.5万",
+        "2万",
+        "8.5万",
+        "2.5万"
+      ],
+      "correctIndex": 3,
+      "explanation": "渠道B的4.5万人中有2万人也在A中，新增人数为2.5万。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

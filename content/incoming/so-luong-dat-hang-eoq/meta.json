@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "so-luong-dat-hang-eoq",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2027-01-01T09:21:58+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Mỗi lần nên nhập bao nhiêu hàng? Tính EOQ qua một ví dụ",
+    "en": "How much stock should you order at once? An EOQ example",
+    "zh": "每次该进多少货？用实例计算经济订货批量"
+  },
+  "excerpt": {
+    "vi": "Cân đối phí đặt hàng và chi phí lưu kho bằng mô hình EOQ, kiểm tra độ nhạy khi phí thay đổi và thử làm tròn theo quy cách đóng thùng.",
+    "en": "Balance ordering and holding costs with economic order quantity, test a fee change and compare feasible carton sizes.",
+    "zh": "平衡订货和持有成本，测试费用变化对经济订货量的影响，再按实际装箱规格比较可行方案。"
+  },
+  "tldr": {
+    "vi": "Đặt nhiều đơn nhỏ khiến nhân viên liên tục làm thủ tục nhận hàng. Đặt cả năm một lần lại chiếm hết chỗ trong kho. Mô hình lượng đặt hàng kinh tế EOQ tìm điểm cân bằng giữa hai khoản chi này.",
+    "en": "Many small orders keep staff busy processing deliveries. Buying a full year of stock at once fills the warehouse. Economic order quantity finds a balance between ordering and holding costs.",
+    "zh": "频繁下小单会让员工不断办理收货手续。一次性采购全年库存又会占满仓库。经济订货批量模型用于平衡订货与库存持有费用。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Mỗi lần nên nhập bao nhiêu hàng? Tính EOQ qua một ví dụ",
+      "en": "How much stock should you order at once? An EOQ example",
+      "zh": "每次该进多少货？用实例计算经济订货批量"
+    },
+    "description": {
+      "vi": "Cân đối phí đặt hàng và chi phí lưu kho bằng mô hình EOQ, kiểm tra độ nhạy khi phí thay đổi và thử làm tròn theo quy cách đóng thùng.",
+      "en": "Balance ordering and holding costs with economic order quantity, test a fee change and compare feasible carton sizes.",
+      "zh": "平衡订货和持有成本，测试费用变化对经济订货量的影响，再按实际装箱规格比较可行方案。"
+    }
+  },
+  "featured_image": {
+    "file": "so-luong-dat-hang-eoq-cover.webp",
+    "alt": {
+      "vi": "Chủ cửa hàng cân nhắc một kiện lớn và nhiều kiện nhỏ",
+      "en": "Store owner balancing one large parcel against several smaller deliveries",
+      "zh": "店主在一件大包裹和多件小包裹之间权衡"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "EOQ ban đầu là bao nhiêu sản phẩm mỗi đơn?",
+        "a": "Căn bậc hai của 360.000 là 600. Con số 300 là tồn kho chu kỳ bình quân."
+      }
+    ],
+    "en": [
+      {
+        "q": "How many units are in the original economic order quantity?",
+        "a": "The square root of 360,000 is 600. The figure of 300 represents average cycle stock."
+      }
+    ],
+    "zh": [
+      {
+        "q": "原方案每次订购多少件？",
+        "a": "360000的平方根为600，300代表平均周期库存。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Lượng đặt hàng kinh tế",
+        "publisher": "Corporate Finance Institute",
+        "url": "https://corporatefinanceinstitute.com/resources/accounting/what-is-eoq-formula/",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Economic order quantity",
+        "publisher": "Corporate Finance Institute",
+        "url": "https://corporatefinanceinstitute.com/resources/accounting/what-is-eoq-formula/",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "经济订货批量",
+        "publisher": "Corporate Finance Institute",
+        "url": "https://corporatefinanceinstitute.com/resources/accounting/what-is-eoq-formula/",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "EOQ ban đầu là bao nhiêu sản phẩm mỗi đơn?",
+      "options": [
+        "300",
+        "500",
+        "600",
+        "1.200"
+      ],
+      "correctIndex": 2,
+      "explanation": "Căn bậc hai của 360.000 là 600. Con số 300 là tồn kho chu kỳ bình quân.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "How many units are in the original economic order quantity?",
+      "options": [
+        "300",
+        "500",
+        "600",
+        "1,200"
+      ],
+      "correctIndex": 2,
+      "explanation": "The square root of 360,000 is 600. The figure of 300 represents average cycle stock.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "原方案每次订购多少件？",
+      "options": [
+        "300",
+        "500",
+        "600",
+        "1200"
+      ],
+      "correctIndex": 2,
+      "explanation": "360000的平方根为600，300代表平均周期库存。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

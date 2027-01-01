@@ -1,0 +1,10 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "Wide 1.91:1 editorial illustration, Three colored speech bubbles breaking into different numbers of colored tiles beside a friendly robot. Premium layered cut paper illustration, warm ivory backdrop navy teal coral amber, subtle grain, soft dimensional shadows. Center crop safe. No lettering, numbers, logos or watermark.",
+  "output": "images/token-tieng-viet-ai-cover.webp",
+  "width": 1200,
+  "height": 630,
+  "quality": 88,
+  "bytes": 130550,
+  "format": "WebP"
+}

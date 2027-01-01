@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "chu-ky-chuyen-doi-tien",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2027-01-01T09:21:58+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Bán hàng có lãi nhưng vẫn thiếu tiền mặt, vì sao?",
+    "en": "Why profitable sales can still leave a business short of cash",
+    "zh": "销售有利润，企业为什么仍然缺现金？"
+  },
+  "excerpt": {
+    "vi": "Tính chu kỳ chuyển đổi tiền từ số ngày tồn kho, thu nợ và trả nhà cung cấp để xác định vốn đang nằm ở khâu nào.",
+    "en": "Use inventory, collection and payment days to calculate the cash conversion cycle and locate working capital tied up in operations.",
+    "zh": "用库存天数、收款天数和付款天数计算现金转换周期，找出营运资金被占用的环节。"
+  },
+  "tldr": {
+    "vi": "Cửa hàng đã giao một lô hàng có lãi. Khách được trả chậm, trong khi nhà cung cấp yêu cầu thanh toán trước khi tiền bán hàng về. Khoảng cách giữa hai thời điểm có thể khiến cửa hàng thiếu tiền cho lô tiếp theo.",
+    "en": "A shop delivers a profitable order. The customer has time to pay, while the supplier expects payment before the sales proceeds arrive. The gap can leave the shop short of cash for its next order.",
+    "zh": "商店刚交付一笔有利润的订单。顾客可以延期付款，供应商却要求在销售款到账之前结清货款。两个日期之间的空档可能让商店没钱采购下一批货。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Bán hàng có lãi nhưng vẫn thiếu tiền mặt, vì sao?",
+      "en": "Why profitable sales can still leave a business short of cash",
+      "zh": "销售有利润，企业为什么仍然缺现金？"
+    },
+    "description": {
+      "vi": "Tính chu kỳ chuyển đổi tiền từ số ngày tồn kho, thu nợ và trả nhà cung cấp để xác định vốn đang nằm ở khâu nào.",
+      "en": "Use inventory, collection and payment days to calculate the cash conversion cycle and locate working capital tied up in operations.",
+      "zh": "用库存天数、收款天数和付款天数计算现金转换周期，找出营运资金被占用的环节。"
+    }
+  },
+  "featured_image": {
+    "file": "chu-ky-chuyen-doi-tien-cover.webp",
+    "alt": {
+      "vi": "Thùng hàng, hóa đơn và tiền xu nối thành vòng quanh tờ lịch",
+      "en": "Box, invoice and coins moving around a calendar",
+      "zh": "货箱、发票和硬币环绕日历"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Chu kỳ ban đầu dài bao nhiêu ngày?",
+        "a": "Cộng 45 ngày tồn kho với 30 ngày chờ thu rồi trừ 20 ngày được trả chậm."
+      }
+    ],
+    "en": [
+      {
+        "q": "How many days are in the original cycle?",
+        "a": "Add 45 inventory days and 30 collection days, then subtract the 20 days of supplier credit."
+      }
+    ],
+    "zh": [
+      {
+        "q": "原来的现金转换周期是多少天？",
+        "a": "库存45天加收款30天，再减去供应商提供的20天账期。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Chu kỳ chuyển đổi tiền",
+        "publisher": "Corporate Finance Institute",
+        "url": "https://corporatefinanceinstitute.com/resources/accounting/cash-conversion-cycle/",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Cash conversion cycle",
+        "publisher": "Corporate Finance Institute",
+        "url": "https://corporatefinanceinstitute.com/resources/accounting/cash-conversion-cycle/",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "现金转换周期",
+        "publisher": "Corporate Finance Institute",
+        "url": "https://corporatefinanceinstitute.com/resources/accounting/cash-conversion-cycle/",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Chu kỳ ban đầu dài bao nhiêu ngày?",
+      "options": [
+        "75",
+        "55",
+        "95",
+        "25"
+      ],
+      "correctIndex": 1,
+      "explanation": "Cộng 45 ngày tồn kho với 30 ngày chờ thu rồi trừ 20 ngày được trả chậm.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "How many days are in the original cycle?",
+      "options": [
+        "75",
+        "55",
+        "95",
+        "25"
+      ],
+      "correctIndex": 1,
+      "explanation": "Add 45 inventory days and 30 collection days, then subtract the 20 days of supplier credit.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "原来的现金转换周期是多少天？",
+      "options": [
+        "75",
+        "55",
+        "95",
+        "25"
+      ],
+      "correctIndex": 1,
+      "explanation": "库存45天加收款30天，再减去供应商提供的20天账期。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

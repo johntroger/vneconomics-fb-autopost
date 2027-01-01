@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "luot-nhap-google-ads-phien-ga4",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2027-01-01T09:21:58+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Google Ads có 1.000 lượt nhấp, vì sao GA4 chỉ có 700 phiên?",
+    "en": "Why 1,000 Google Ads clicks can show up as 700 GA4 sessions",
+    "zh": "谷歌广告有一千次点击，为什么GA4只有七百次会话？"
+  },
+  "excerpt": {
+    "vi": "Đối chiếu lượt nhấp và phiên theo chiến dịch, kiểm tra chuyển hướng, thời điểm tải thẻ và nguyên nhân chênh lệch trên di động.",
+    "en": "Compare clicks and sessions by campaign, trace redirects and check when analytics tags load on mobile landing pages.",
+    "zh": "按广告系列核对点击与会话，检查手机落地页的重定向、点击标识和分析标签加载时间。"
+  },
+  "tldr": {
+    "vi": "Báo cáo quảng cáo ghi 1.000 lượt nhấp trong khi GA4 chỉ ghi nhận 700 phiên từ chiến dịch. Chênh lệch 300 có nghĩa là 300 khách đã rời trang trước khi đọc nội dung không? Hai báo cáo đếm những hành động khác nhau.",
+    "en": "An ad report shows 1,000 clicks while GA4 attributes 700 sessions to the campaign. Does the gap mean that 300 customers left before reading the page? The two reports count different actions.",
+    "zh": "广告报表显示1000次点击，分析工具却只记录到来自该广告系列的700次会话。相差300就意味着有300名顾客没看内容就离开了吗？两份报表统计的行为不同。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Google Ads có 1.000 lượt nhấp, vì sao GA4 chỉ có 700 phiên?",
+      "en": "Why 1,000 Google Ads clicks can show up as 700 GA4 sessions",
+      "zh": "谷歌广告有一千次点击，为什么GA4只有七百次会话？"
+    },
+    "description": {
+      "vi": "Đối chiếu lượt nhấp và phiên theo chiến dịch, kiểm tra chuyển hướng, thời điểm tải thẻ và nguyên nhân chênh lệch trên di động.",
+      "en": "Compare clicks and sessions by campaign, trace redirects and check when analytics tags load on mobile landing pages.",
+      "zh": "按广告系列核对点击与会话，检查手机落地页的重定向、点击标识和分析标签加载时间。"
+    }
+  },
+  "featured_image": {
+    "file": "luot-nhap-google-ads-phien-ga4-cover.webp",
+    "alt": {
+      "vi": "Người phân tích so sánh các con trỏ nhấp với thẻ phiên truy cập",
+      "en": "Analyst comparing click pointers with a stack of session cards",
+      "zh": "分析人员对照点击指针和会话卡片"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Có thể suy ra bao nhiêu khách đã rời trang từ chênh lệch 300?",
+        "a": "Một phiên có thể gồm nhiều lượt nhấp. Cần kiểm tra thêm dữ liệu hành vi và đo lường trước khi kết luận."
+      }
+    ],
+    "en": [
+      {
+        "q": "How many visitors left early based on the gap alone?",
+        "a": "Multiple clicks can share a session. Behavioral and measurement evidence is needed before drawing a conclusion."
+      }
+    ],
+    "zh": [
+      {
+        "q": "仅凭相差300能判断多少人提前离开吗？",
+        "a": "一次会话可能包含多次点击，需要结合行为和测量数据判断。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Chênh lệch lượt nhấp và phiên",
+        "publisher": "Google Analytics",
+        "url": "https://support.google.com/analytics/answer/14452452",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Clicks and sessions",
+        "publisher": "Google Analytics",
+        "url": "https://support.google.com/analytics/answer/14452452",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "点击与会话差异",
+        "publisher": "Google Analytics",
+        "url": "https://support.google.com/analytics/answer/14452452",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Có thể suy ra bao nhiêu khách đã rời trang từ chênh lệch 300?",
+      "options": [
+        "Chưa đủ dữ liệu",
+        "Đúng 300 khách",
+        "Đúng 700 khách",
+        "Đúng 1.000 khách"
+      ],
+      "correctIndex": 0,
+      "explanation": "Một phiên có thể gồm nhiều lượt nhấp. Cần kiểm tra thêm dữ liệu hành vi và đo lường trước khi kết luận.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "How many visitors left early based on the gap alone?",
+      "options": [
+        "Insufficient information",
+        "Exactly 300",
+        "Exactly 700",
+        "Exactly 1,000"
+      ],
+      "correctIndex": 0,
+      "explanation": "Multiple clicks can share a session. Behavioral and measurement evidence is needed before drawing a conclusion.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "仅凭相差300能判断多少人提前离开吗？",
+      "options": [
+        "信息不足",
+        "正好300人",
+        "正好700人",
+        "正好1000人"
+      ],
+      "correctIndex": 0,
+      "explanation": "一次会话可能包含多次点击，需要结合行为和测量数据判断。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

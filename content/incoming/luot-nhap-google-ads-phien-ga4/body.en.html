@@ -1,0 +1,8 @@
+<p>An ad report shows 1,000 clicks while GA4 attributes 700 sessions to the campaign. Does the gap mean that 300 customers left before reading the page? The two reports count different actions.</p>
+<h2>Follow one visitor before adding totals</h2>
+<p>A shopper clicks an ad, returns to search and clicks again while the original GA4 session remains active. Both clicks can fall within one session. Another shopper closes the tab before the measurement tag runs. That click may have no corresponding session at all.</p>
+<h2>How to check</h2>
+<p>Align dates, time zones and campaigns, using a session-level dimension in GA4. Break down the results by device and landing page. If the gap clusters around one mobile page, follow each redirect, check whether the click identifier survives and verify that the tag runs when permitted. Compare load times with a page showing a smaller gap. Record missing attribution separately from cases where no event arrives.</p>
+
+<h2>Related reading</h2>
+<ul><li><a href="https://vneconomics.com/en/gan-utm-sai/">How UTM tagging mistakes split a campaign in GA4</a></li><li><a href="https://vneconomics.com/en/ga4-do-luong-lien-mien/">Can GA4 follow a shopper across checkout domains?</a></li></ul>

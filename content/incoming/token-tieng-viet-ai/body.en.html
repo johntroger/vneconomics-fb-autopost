@@ -1,0 +1,11 @@
+<p>“I want to change the delivery address.” Encoding exactly this sentence with tiktoken 0.14.0, including the period and excluding quotation marks, gives eight tokens with both cl100k_base and o200k_base. Its Vietnamese translation yields 16 and nine respectively.</p>
+<h2>Change the encoding and keep the sentence fixed</h2>
+<p>A token can represent part of a word, a whole word or punctuation. Each encoding has its own rules for merging common sequences. The Chinese translation takes nine tokens with the first encoding and eight with the second. Open the other language editions to copy their opening sentences. One example cannot establish a universal cost ratio across languages.</p>
+<h2>How to check</h2>
+<p>Sample real requests after removing personal information. Group them by language and task. Use the encoding associated with the deployed model. Count instructions, conversation history, attached text and generated answers separately. Reconcile the estimate with reported usage. Try shortening repetitive instructions and check answer accuracy before calculating savings. Include input and output prices separately in the budget.</p>
+<table><tr><th>ISO</th><th>cl100k_base</th><th>o200k_base</th></tr><tr><td>VI</td><td>16</td><td>9</td></tr><tr><td>EN</td><td>8</td><td>8</td></tr><tr><td>ZH</td><td>9</td><td>8</td></tr></table><pre><code>import tiktoken
+s = "I want to change the delivery address."
+for name in ["cl100k_base", "o200k_base"]:
+    print(name, len(tiktoken.get_encoding(name).encode(s)))</code></pre>
+<h2>Related reading</h2>
+<ul><li><a href="https://vneconomics.com/en/chi-phi-ai-moi-tac-vu/">Does a cheaper AI model cost less per successful task?</a></li><li><a href="https://vneconomics.com/en/dinh-tuyen-mo-hinh-ai/">Does every chatbot request need the strongest AI model?</a></li></ul>

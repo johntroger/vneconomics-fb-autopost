@@ -1,0 +1,8 @@
+<p>Một cửa hàng có 10.000 ảnh sản phẩm chưa phân loại và chỉ đủ thời gian xem 500 ảnh. Nếu mô hình thường nhầm giày đi bộ với giày chạy, nên gửi những ảnh nào cho nhân viên xem trước?</p>
+<h2>Chọn mẫu ở nơi mô hình phân vân</h2>
+<p>Bắt đầu với một tập nhỏ đã được gán nhãn. Trong bài toán hai lớp, một ảnh được mô hình chấm 51% cho giày chạy và 49% cho giày đi bộ đáng xem xét hơn ảnh có tỷ lệ 99% và 1% nếu tiêu chí là độ bất định. Tuy nhiên, một trăm ảnh gần giống nhau của cùng một đôi giày có thể chiếm hết lượt kiểm tra.</p>
+<h2>Cách kiểm tra</h2>
+<p>Giữ riêng một tập kiểm tra đại diện đã có nhãn trước khi chọn mẫu. Dùng cùng mô hình ban đầu cho hai cách. Mỗi vòng, một bên chọn ngẫu nhiên 100 ảnh, bên kia chọn 80 ảnh khó sau khi loại ảnh trùng và 20 ảnh ngẫu nhiên. Huấn luyện lại sau mỗi vòng. Sau năm vòng, so F1 từng lớp và số phút gán nhãn. Xem thêm lỗi mô hình tự tin nhưng sai vì chọn toàn ảnh khó dễ bỏ sót nhóm này.</p>
+
+<h2>Đọc thêm</h2>
+<ul><li><a href="https://vneconomics.com/ai-phan-loai-phan-hoi-khach-hang/">AI phân loại phản hồi khách hàng: Kiểm tra độ chính xác thế nào?</a></li><li><a href="https://vneconomics.com/hieu-chinh-xac-suat-ai/">AI dự báo xác suất 90% thì nên hiểu thế nào?</a></li></ul>

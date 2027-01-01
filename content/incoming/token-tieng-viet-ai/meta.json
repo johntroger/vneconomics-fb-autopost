@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "token-tieng-viet-ai",
+  "pillar_slug": "ai-cong-nghe",
+  "published_at": "2027-01-01T09:21:58+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Vì sao cùng một ý, tiếng Việt có thể tốn nhiều token hơn?",
+    "en": "Why the same request can use more tokens in Vietnamese",
+    "zh": "同样的意思，越南语为什么可能消耗更多词元？"
+  },
+  "excerpt": {
+    "vi": "Đo cùng một yêu cầu bằng tiếng Việt, Anh, Trung với hai bộ mã tiktoken và ước tính chi phí AI từ dữ liệu thực tế của doanh nghiệp.",
+    "en": "Measure one request in Vietnamese, English and Chinese with two tiktoken encodings and use real workloads to estimate AI costs.",
+    "zh": "使用两种编码测量越南语、英语和中文表达同一请求时的词元数量，再结合实际业务估算成本。"
+  },
+  "tldr": {
+    "vi": "“Tôi muốn đổi địa chỉ giao hàng.” Câu này có bảy phần nếu tách theo khoảng trắng. Khi dùng tiktoken 0.14.0 để mã hóa đúng câu trên, gồm dấu chấm và bỏ ngoặc kép, kết quả là 16 token với cl100k_base và 9 token với o200k_base.",
+    "en": "“I want to change the delivery address.” Encoding exactly this sentence with tiktoken 0.14.0, including the period and excluding quotation marks, gives eight tokens with both cl100k_base and o200k_base. Its Vietnamese translation yields 16 and nine respectively.",
+    "zh": "“我想更改收货地址。”使用tiktoken 0.14.0对这句话编码，保留句号并去掉引号，用cl100k_base得到九个词元，用o200k_base得到八个。越南语译文分别需要十六个和九个。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Vì sao cùng một ý, tiếng Việt có thể tốn nhiều token hơn?",
+      "en": "Why the same request can use more tokens in Vietnamese",
+      "zh": "同样的意思，越南语为什么可能消耗更多词元？"
+    },
+    "description": {
+      "vi": "Đo cùng một yêu cầu bằng tiếng Việt, Anh, Trung với hai bộ mã tiktoken và ước tính chi phí AI từ dữ liệu thực tế của doanh nghiệp.",
+      "en": "Measure one request in Vietnamese, English and Chinese with two tiktoken encodings and use real workloads to estimate AI costs.",
+      "zh": "使用两种编码测量越南语、英语和中文表达同一请求时的词元数量，再结合实际业务估算成本。"
+    }
+  },
+  "featured_image": {
+    "file": "token-tieng-viet-ai-cover.webp",
+    "alt": {
+      "vi": "Robot cạnh ba bong bóng hội thoại được tách thành các ô màu",
+      "en": "Robot beside three speech bubbles split into colored tiles",
+      "zh": "机器人旁的三个对话气泡被拆成彩色小块"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Câu tiếng Việt trong ví dụ có bao nhiêu token với o200k_base?",
+        "a": "Kết quả đo cho câu tiếng Việt là 9 token với o200k_base và 16 với cl100k_base."
+      }
+    ],
+    "en": [
+      {
+        "q": "How many tokens does the Vietnamese example use with o200k_base?",
+        "a": "The Vietnamese sentence takes nine tokens under o200k_base and 16 under cl100k_base."
+      }
+    ],
+    "zh": [
+      {
+        "q": "越南语例句使用o200k_base时有几个词元？",
+        "a": "越南语例句用o200k_base得到九个词元，用cl100k_base得到十六个。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Bộ tách token tiktoken",
+        "publisher": "OpenAI",
+        "url": "https://github.com/openai/tiktoken",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "The tiktoken tokenizer",
+        "publisher": "OpenAI",
+        "url": "https://github.com/openai/tiktoken",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "分词工具",
+        "publisher": "OpenAI",
+        "url": "https://github.com/openai/tiktoken",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Câu tiếng Việt trong ví dụ có bao nhiêu token với o200k_base?",
+      "options": [
+        "9",
+        "8",
+        "16",
+        "7"
+      ],
+      "correctIndex": 0,
+      "explanation": "Kết quả đo cho câu tiếng Việt là 9 token với o200k_base và 16 với cl100k_base.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "How many tokens does the Vietnamese example use with o200k_base?",
+      "options": [
+        "9",
+        "8",
+        "16",
+        "7"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Vietnamese sentence takes nine tokens under o200k_base and 16 under cl100k_base.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "越南语例句使用o200k_base时有几个词元？",
+      "options": [
+        "9",
+        "8",
+        "16",
+        "7"
+      ],
+      "correctIndex": 0,
+      "explanation": "越南语例句用o200k_base得到九个词元，用cl100k_base得到十六个。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

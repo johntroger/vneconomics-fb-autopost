@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ai-kaplan-meier",
+  "pillar_slug": "nghien-cuu-khoa-hoc",
+  "published_at": "2027-01-01T09:21:58+07:00",
+  "reading_minutes": 5,
+  "title": {
+    "vi": "Dùng AI phân tích thời gian duy trì bằng Kaplan–Meier",
+    "en": "AI-assisted Kaplan–Meier analysis of customer retention",
+    "zh": "借助人工智能用生存曲线分析客户留存时间"
+  },
+  "excerpt": {
+    "vi": "Thực hành Kaplan–Meier trong R với 1.000 khách hàng mô phỏng, đọc dữ liệu kiểm duyệt phải, trung vị thời gian duy trì và kiểm định log-rank.",
+    "en": "Use R and 1,000 simulated customers to read right-censored observations, median retention times and a log-rank comparison.",
+    "zh": "用一千名模拟客户的数据在R中估计留存曲线，理解右删失、中位留存时间和对数秩检验。"
+  },
+  "tldr": {
+    "vi": "Một khách còn dùng dịch vụ khi nghiên cứu kết thúc ở tháng thứ 18. Ghi người này là đã rời bỏ vào tháng 18 sẽ làm sai kết quả. Xóa hẳn dòng đó lại bỏ phí 18 tháng có thông tin. Kaplan–Meier cho phép giữ phần thời gian đã quan sát.",
+    "en": "A customer still uses the service when observation ends at month 18. Recording a cancellation at month 18 misstates the outcome. Removing the row discards 18 months of useful information. Kaplan–Meier retains the observed follow-up.",
+    "zh": "一位客户在第18个月结束观察时仍在使用服务。如果把这一天记作流失日期，就会误判结果。直接删除该行又会丢掉18个月的有效信息。卡普兰迈耶法可以利用已经观察到的时间。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Dùng AI phân tích thời gian duy trì bằng Kaplan–Meier",
+      "en": "AI-assisted Kaplan–Meier analysis of customer retention",
+      "zh": "借助人工智能用生存曲线分析客户留存时间"
+    },
+    "description": {
+      "vi": "Thực hành Kaplan–Meier trong R với 1.000 khách hàng mô phỏng, đọc dữ liệu kiểm duyệt phải, trung vị thời gian duy trì và kiểm định log-rank.",
+      "en": "Use R and 1,000 simulated customers to read right-censored observations, median retention times and a log-rank comparison.",
+      "zh": "用一千名模拟客户的数据在R中估计留存曲线，理解右删失、中位留存时间和对数秩检验。"
+    }
+  },
+  "featured_image": {
+    "file": "ai-kaplan-meier-cover.webp",
+    "alt": {
+      "vi": "Nhà nghiên cứu quan sát hai đường duy trì dạng bậc thang bên lịch",
+      "en": "Researcher examining two stepwise retention curves beside a calendar",
+      "zh": "研究人员在日历旁观察两条阶梯状留存曲线"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [
+    {
+      "file": "ai-kaplan-meier-model.webp",
+      "alt": {
+        "vi": "Tỷ lệ duy trì S(t) theo tháng. N là số khách còn trong tập nguy cơ ngay trước mỗi mốc.",
+        "en": "Retention S(t) by month. N counts customers at risk immediately before each time point.",
+        "zh": "各月的留存率。N表示每个时间点前仍在风险集中的人数。"
+      },
+      "caption": {
+        "vi": "Tỷ lệ duy trì S(t) theo tháng. N là số khách còn trong tập nguy cơ ngay trước mỗi mốc.",
+        "en": "Retention S(t) by month. N counts customers at risk immediately before each time point.",
+        "zh": "各月的留存率。N表示每个时间点前仍在风险集中的人数。"
+      }
+    }
+  ],
+  "faq": {
+    "vi": [
+      {
+        "q": "Khách vẫn sử dụng dịch vụ khi kết thúc quan sát ở tháng 18 được ghi thế nào?",
+        "a": "Giữ đủ 18 tháng đã quan sát và đánh dấu kiểm duyệt phải vì chưa ghi nhận rời bỏ."
+      }
+    ],
+    "en": [
+      {
+        "q": "How should a customer still active at last observation in month 18 be recorded?",
+        "a": "Keep all 18 months of follow-up and mark the record as right-censored because cancellation was unobserved."
+      }
+    ],
+    "zh": [
+      {
+        "q": "客户在第18个月结束观察时仍在使用服务，如何记录？",
+        "a": "保留18个月的观察时间，尚未发现流失，因此标为右删失。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Đường cong duy trì",
+        "publisher": "R survival",
+        "url": "https://stat.ethz.ch/R-manual/R-devel/library/survival/html/survfit.formula.html",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "Kiểm định log-rank",
+        "publisher": "R survival",
+        "url": "https://stat.ethz.ch/R-manual/R-devel/library/survival/html/survdiff.html",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Survival curves",
+        "publisher": "R survival",
+        "url": "https://stat.ethz.ch/R-manual/R-devel/library/survival/html/survfit.formula.html",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "Log-rank test",
+        "publisher": "R survival",
+        "url": "https://stat.ethz.ch/R-manual/R-devel/library/survival/html/survdiff.html",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "生存曲线",
+        "publisher": "R survival",
+        "url": "https://stat.ethz.ch/R-manual/R-devel/library/survival/html/survfit.formula.html",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "对数秩检验",
+        "publisher": "R survival",
+        "url": "https://stat.ethz.ch/R-manual/R-devel/library/survival/html/survdiff.html",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Khách vẫn sử dụng dịch vụ khi kết thúc quan sát ở tháng 18 được ghi thế nào?",
+      "options": [
+        "time = 18, event = 1",
+        "time = 24, event = 1",
+        "Xóa dòng",
+        "time = 18, event = 0"
+      ],
+      "correctIndex": 3,
+      "explanation": "Giữ đủ 18 tháng đã quan sát và đánh dấu kiểm duyệt phải vì chưa ghi nhận rời bỏ.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "How should a customer still active at last observation in month 18 be recorded?",
+      "options": [
+        "time = 18, event = 1",
+        "time = 24, event = 1",
+        "Delete the row",
+        "time = 18, event = 0"
+      ],
+      "correctIndex": 3,
+      "explanation": "Keep all 18 months of follow-up and mark the record as right-censored because cancellation was unobserved.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "客户在第18个月结束观察时仍在使用服务，如何记录？",
+      "options": [
+        "time = 18, event = 1",
+        "time = 24, event = 1",
+        "删除记录",
+        "time = 18, event = 0"
+      ],
+      "correctIndex": 3,
+      "explanation": "保留18个月的观察时间，尚未发现流失，因此标为右删失。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

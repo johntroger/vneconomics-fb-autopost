@@ -1,0 +1,8 @@
+<p>You compressed a banner from 450 KB to 140 KB, yet the main image still takes almost four seconds to appear. Check when the browser starts downloading it. Even a small file may wait for a script to build the interface.</p>
+<h2>Find the largest visible content element</h2>
+<p>Largest Contentful Paint records when the largest eligible content element in the viewport is painted. Record a mobile page load in the Chrome Performance panel and select the LCP marker. If the highlighted element is a heading, investigate font delivery and text rendering before compressing images again.</p>
+<h2>How to check</h2>
+<p>If the banner is the LCP element, expose its URL in the initial HTML, supply suitable sizes through srcset and avoid lazy loading that image. Test a high fetch priority. For a background image discovered late through CSS, consider preloading the matching resource and check for duplicate downloads. Repeat measurements with consistent device, network and cache conditions. Review real visitor performance at the 75th percentile as well.</p>
+
+<h2>Related reading</h2>
+<ul><li><a href="https://vneconomics.com/en/seo-hinh-anh-google-images/">Product image SEO for Google Images</a></li><li><a href="https://vneconomics.com/en/soft-404-seo/">Why Google reports a soft 404 when your page still opens</a></li></ul>

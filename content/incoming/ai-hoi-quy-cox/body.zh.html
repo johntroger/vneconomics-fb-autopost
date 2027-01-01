@@ -1,0 +1,27 @@
+<p>如果人工智能看到风险比为0.619就说“38.1%的客户永远不会取消”，请它指出采用的时间范围和基准概率。单独一个回归系数无法给出这两项信息。</p>
+<h2>确认参照组和变化单位</h2>
+<p>沿用1000名模拟客户的数据，从注册起最多跟踪24个月。发生流失时event为1，右删失时为0。比较升级套餐与基础套餐时，固定初始满意度和支持质量评分以及初始每周使用次数。前两项为一至五分，使用次数为一至十次。在同一时点仍使用服务的客户中，升级套餐的估计瞬时流失率比基础套餐低约38.1%。风险比的95%置信区间为0.523至0.732。</p>
+<h2>核查方法</h2>
+<p>运行cox.zph检查缩放后的舍恩费尔德残差与变换时间的关系。整体检验概率值约为0.646，尚无明显证据表明比例风险假设受到违反。还应查看每个变量的趋势及观察后期的不确定性。模型假定评分每增加一分，对数风险的变化相同。请人工智能区分风险比和十二个月内的流失概率。预测绝对概率需要基线生存曲线和客户特征。数据仅供模拟练习。</p>
+<table><tr><th>X</th><th>HR</th><th>2.5%</th><th>97.5%</th></tr><tr><td>P</td><td>0.619</td><td>0.523</td><td>0.732</td></tr><tr><td>S</td><td>0.860</td><td>0.810</td><td>0.913</td></tr><tr><td>U</td><td>0.911</td><td>0.884</td><td>0.939</td></tr><tr><td>Q</td><td>0.879</td><td>0.828</td><td>0.933</td></tr></table>
+<figure><img src="images/ai-hoi-quy-cox-model.webp" alt="风险比与95%置信区间。P为升级套餐相对基础套餐，S为满意度，U为每周使用次数，Q为支持质量。"><figcaption>风险比与95%置信区间。P为升级套餐相对基础套餐，S为满意度，U为每周使用次数，Q为支持质量。</figcaption></figure>
+<h2>用R练习</h2><p><a href="https://raw.githubusercontent.com/johntroger/vneconomics-fb-autopost/main/content/incoming/ai-kaplan-meier/demo14.csv">下载模拟数据 demo14.csv</a></p><p>将文件放入R工作目录。如尚未安装软件包，先运行一次 install.packages("survival")。</p><pre><code>library(survival)
+d = read.csv("demo14.csv")
+d$plan = factor(d$plan,levels=c("Basic","Plus"))
+stopifnot(nrow(d)==1000,all(d$time&gt;0),max(d$time)&lt;=24)
+print(table(d$plan,d$event))
+fit = coxph(Surv(time,event) ~ plan + satisfaction +
+              usage + support,data=d,x=TRUE)
+hr = exp(cbind(coef(fit),confint(fit)))
+print(round(hr,4))
+z = cox.zph(fit)
+print(z)
+plot(z)
+y = 4:1
+plot(hr[,1],y,log="x",xlim=range(hr,1),
+     yaxt="n",ylab="",xlab="HR",pch=19)
+axis(2,at=y,labels=c("P","S","U","Q"),las=1)
+segments(hr[,2],y,hr[,3],y)
+abline(v=1,lty=2)</code></pre>
+<h2>相关阅读</h2>
+<ul><li><a href="https://vneconomics.com/zh/ai-kaplan-meier/">借助人工智能用生存曲线分析客户留存时间</a></li><li><a href="https://vneconomics.com/zh/ai-hoi-quy-tuyen-tinh/">用AI解读多元线性回归时哪个变量最突出？</a></li></ul>

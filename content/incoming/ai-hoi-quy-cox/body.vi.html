@@ -1,0 +1,27 @@
+<p>Nếu AI kết luận “38,1% khách hàng sẽ không hủy gói” từ HR bằng 0,619, hãy yêu cầu nó chỉ ra mốc thời gian và xác suất nền đã dùng. Hệ số của mô hình Cox không cung cấp trực tiếp hai thông tin đó.</p>
+<h2>Xác định nhóm tham chiếu và đơn vị thay đổi</h2>
+<p>Dùng lại 1.000 khách hàng mô phỏng, theo dõi tối đa 24 tháng từ lúc đăng ký. Biến event bằng 1 khi rời bỏ và bằng 0 nếu kết thúc theo dõi trước khi ghi nhận rời bỏ. Mô hình so gói Plus với Basic, giữ cố định điểm hài lòng và chất lượng hỗ trợ ban đầu từ 1 đến 5 cùng số lần sử dụng mỗi tuần từ 1 đến 10. Với những khách vẫn còn sử dụng ở cùng thời điểm, tỷ suất rời bỏ tức thời ước tính của Plus thấp hơn khoảng 38,1% so với Basic. Khoảng tin cậy 95% của HR là 0,523 đến 0,732.</p>
+<h2>Cách kiểm tra</h2>
+<p>Chạy cox.zph để kiểm tra quan hệ giữa phần dư Schoenfeld đã điều chỉnh và thời gian biến đổi. Kiểm định chung cho p xấp xỉ 0,646. Chưa có bằng chứng rõ về vi phạm giả định nguy cơ tỷ lệ. Xem thêm đường xu hướng từng biến và độ bất định ở cuối kỳ. Mô hình đang giả định mỗi điểm tăng thêm có cùng mức thay đổi trên thang log nguy cơ. Hãy hỏi AI “HR khác xác suất hủy trong 12 tháng ở đâu, và cần thêm gì để dự báo?”. Muốn có xác suất cụ thể cần đường sống nền và hồ sơ khách. Dữ liệu mô phỏng chỉ dùng để thực hành.</p>
+<table><tr><th>X</th><th>HR</th><th>2,5%</th><th>97,5%</th></tr><tr><td>P</td><td>0,619</td><td>0,523</td><td>0,732</td></tr><tr><td>S</td><td>0,860</td><td>0,810</td><td>0,913</td></tr><tr><td>U</td><td>0,911</td><td>0,884</td><td>0,939</td></tr><tr><td>Q</td><td>0,879</td><td>0,828</td><td>0,933</td></tr></table>
+<figure><img src="images/ai-hoi-quy-cox-model.webp" alt="Tỷ số nguy cơ và khoảng tin cậy 95%. P là Plus so với Basic, S là hài lòng, U là lượt dùng mỗi tuần, Q là chất lượng hỗ trợ."><figcaption>Tỷ số nguy cơ và khoảng tin cậy 95%. P là Plus so với Basic, S là hài lòng, U là lượt dùng mỗi tuần, Q là chất lượng hỗ trợ.</figcaption></figure>
+<h2>Thực hành bằng R</h2><p><a href="https://raw.githubusercontent.com/johntroger/vneconomics-fb-autopost/main/content/incoming/ai-kaplan-meier/demo14.csv">Tải dữ liệu mô phỏng demo14.csv</a></p><p>Lưu tệp vào thư mục làm việc của R. Nếu chưa có gói, chạy install.packages("survival") một lần.</p><pre><code>library(survival)
+d = read.csv("demo14.csv")
+d$plan = factor(d$plan,levels=c("Basic","Plus"))
+stopifnot(nrow(d)==1000,all(d$time&gt;0),max(d$time)&lt;=24)
+print(table(d$plan,d$event))
+fit = coxph(Surv(time,event) ~ plan + satisfaction +
+              usage + support,data=d,x=TRUE)
+hr = exp(cbind(coef(fit),confint(fit)))
+print(round(hr,4))
+z = cox.zph(fit)
+print(z)
+plot(z)
+y = 4:1
+plot(hr[,1],y,log="x",xlim=range(hr,1),
+     yaxt="n",ylab="",xlab="HR",pch=19)
+axis(2,at=y,labels=c("P","S","U","Q"),las=1)
+segments(hr[,2],y,hr[,3],y)
+abline(v=1,lty=2)</code></pre>
+<h2>Đọc thêm</h2>
+<ul><li><a href="https://vneconomics.com/ai-kaplan-meier/">Dùng AI phân tích thời gian duy trì bằng Kaplan–Meier</a></li><li><a href="https://vneconomics.com/ai-hoi-quy-tuyen-tinh/">AI đọc hồi quy tuyến tính bội, biến nào thực sự nổi bật?</a></li></ul>
