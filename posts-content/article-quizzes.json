@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T07:45:04.776Z",
+  "updatedAt": "2027-01-01T08:11:04.089Z",
   "items": [
     {
       "slug": "y-nghia-thong-ke-tac-dong-thuc-te",
@@ -985,6 +985,53 @@
           ],
           "correctIndex": 1,
           "explanation": "应在相同范围和期限内比较完整相关成本，再判断是否满足需求。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "ton-kho-ao",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "Tồn kho ảo là gì? Hệ thống báo còn hàng nhưng kệ đã trống",
+        "en": "Phantom inventory explained when the shelf is empty",
+        "zh": "什么是虚库存？系统显示有货为何货架已空？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Sổ ghi sáu, đếm được hai đã giữ chỗ. Tồn sổ cao hơn bao nhiêu?",
+          "options": [
+            "6 hộp",
+            "4 hộp",
+            "2 hộp",
+            "0 hộp"
+          ],
+          "correctIndex": 1,
+          "explanation": "Hai hộp giữ chỗ vẫn có mặt trong kho nên chênh lệch vật lý là bốn hộp.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "Six recorded and two physically reserved means what overstatement?",
+          "options": [
+            "Six boxes",
+            "Four boxes",
+            "Two boxes",
+            "Zero boxes"
+          ],
+          "correctIndex": 1,
+          "explanation": "Both reserved boxes are physically present. The records exceed the count by four.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "账面六盒，实物两盒均被预留，账面多了多少？",
+          "options": [
+            "六盒",
+            "四盒",
+            "两盒",
+            "零盒"
+          ],
+          "correctIndex": 1,
+          "explanation": "预留的两盒仍在仓库，实物差额为四盒。",
           "diagnosticTag": "nham-lan-khai-niem"
         }
       }
@@ -8134,6 +8181,53 @@
       }
     },
     {
+      "slug": "google-sitelinks",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "Google Sitelinks là gì? Cách tổ chức liên kết con cho website",
+        "en": "Google sitelinks and how to organize your site for them",
+        "zh": "谷歌站点链接是什么？如何安排网站内部导航？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Có thể ấn định bốn liên kết con tự nhiên không?",
+          "options": [
+            "Mua bốn vị trí",
+            "Đặt thứ tự trong sitemap",
+            "Google tự lựa chọn",
+            "Thêm bốn từ khóa"
+          ],
+          "correctIndex": 2,
+          "explanation": "Cấu trúc rõ ràng giúp Google hiểu các trang. Số lượng và thứ tự hiển thị phụ thuộc truy vấn và hệ thống tìm kiếm.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "Can a site specify four organic sitelinks?",
+          "options": [
+            "Buy four slots",
+            "Order the sitemap",
+            "Google chooses them",
+            "Add four keywords"
+          ],
+          "correctIndex": 2,
+          "explanation": "Clear navigation helps Google interpret pages. The search system and query determine which shortcuts appear.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "能指定四个自然站点链接吗？",
+          "options": [
+            "购买四个位置",
+            "给站点地图排序",
+            "由谷歌自动选择",
+            "添加四个关键词"
+          ],
+          "correctIndex": 2,
+          "explanation": "清晰导航有助于理解页面，实际展示取决于查询和搜索系统。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
       "slug": "google-doi-tieu-de-seo",
       "pillar_slug": "digital-marketing",
       "title": {
@@ -8882,6 +8976,53 @@
           "correctIndex": 1,
           "explanation": "真实订单也可能金额相同；需要标识和语境，避免丢失合法订单。",
           "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
+      "slug": "doi-tra-sai-kich-co",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "Giảm đổi trả quần áo do sai kích cỡ từ đâu?",
+        "en": "How to reduce clothing returns caused by poor fit",
+        "zh": "如何减少服装尺码不合带来的退换货？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Cỡ nào có tỷ lệ đổi cao hơn?",
+          "options": [
+            "M",
+            "Hai cỡ bằng nhau",
+            "L",
+            "Chưa có mẫu số"
+          ],
+          "correctIndex": 2,
+          "explanation": "Cỡ L có 12 trên 100 áo đổi, cao hơn mức 20 trên 400 của cỡ M.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "Which size has the higher exchange rate?",
+          "options": [
+            "Medium",
+            "Equal rates",
+            "Large",
+            "Missing denominators"
+          ],
+          "correctIndex": 2,
+          "explanation": "Large has 12 exchanges per 100 shirts compared with 20 per 400 for medium.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "哪个尺码的换货率更高？",
+          "options": [
+            "中码",
+            "一样高",
+            "大码",
+            "缺少分母"
+          ],
+          "correctIndex": 2,
+          "explanation": "大码每100件换12件，高于中码每400件换20件。",
+          "diagnosticTag": "nham-lan-khai-niem"
         }
       }
     },
@@ -10390,6 +10531,100 @@
       }
     },
     {
+      "slug": "call-tracking",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "Call Tracking giúp đo hiệu quả quảng cáo qua cuộc gọi ra sao?",
+        "en": "How call tracking measures advertising leads",
+        "zh": "如何用来电追踪衡量广告带来的有效商机？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Mẫu số khi tính chi phí một cơ hội đủ điều kiện là gì?",
+          "options": [
+            "30 nhu cầu mới",
+            "120 lượt bấm",
+            "80 cuộc kết nối",
+            "15 cuộc gọi lại"
+          ],
+          "correctIndex": 0,
+          "explanation": "Một nhu cầu mới đúng dịch vụ và địa bàn chỉ được tính một lần dù khách gọi nhiều lần.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "Which denominator gives cost per qualified lead?",
+          "options": [
+            "30 new enquiries",
+            "120 taps",
+            "80 connected calls",
+            "15 repeat calls"
+          ],
+          "correctIndex": 0,
+          "explanation": "Count each new request for an available service within the coverage area once, even when the customer calls repeatedly.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "计算每条有效商机成本时分母是多少？",
+          "options": [
+            "30条新需求",
+            "120次点击",
+            "80次接通",
+            "15次重复来电"
+          ],
+          "correctIndex": 0,
+          "explanation": "符合服务和地区条件的新需求只计一次，即使顾客多次来电。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
+      "slug": "brand-lift",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "Brand Lift là gì? Đo mức tăng nhận biết thương hiệu ra sao?",
+        "en": "How Brand Lift measures changes in brand awareness",
+        "zh": "如何用品牌提升度衡量广告带来的认知变化？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Từ 30% lên 36% là tăng tuyệt đối bao nhiêu?",
+          "options": [
+            "20 điểm phần trăm",
+            "36 điểm phần trăm",
+            "30 điểm phần trăm",
+            "6 điểm phần trăm"
+          ],
+          "correctIndex": 3,
+          "explanation": "Lấy 36% trừ 30% được 6 điểm phần trăm. Mức 20% dùng tỷ lệ nền làm mẫu số.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "What is the absolute lift from 30% to 36%?",
+          "options": [
+            "20 percentage points",
+            "36 percentage points",
+            "30 percentage points",
+            "6 percentage points"
+          ],
+          "correctIndex": 3,
+          "explanation": "Subtract 30% from 36% for six percentage points. Relative lift uses baseline awareness as the denominator.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "从30%升至36%的绝对提升是多少？",
+          "options": [
+            "20个百分点",
+            "36个百分点",
+            "30个百分点",
+            "6个百分点"
+          ],
+          "correctIndex": 3,
+          "explanation": "36%减去30%等于6个百分点，相对提升才以原有认知率作分母。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
       "slug": "bo-do-bieu-mau",
       "pillar_slug": "digital-marketing",
       "title": {
@@ -10484,6 +10719,53 @@
       }
     },
     {
+      "slug": "batch-inference",
+      "pillar_slug": "ai-cong-nghe",
+      "title": {
+        "vi": "Batch Inference là gì? Khi nào nên xử lý AI theo lô?",
+        "en": "Batch inference or real time? How to choose for AI tasks",
+        "zh": "什么是批量推理？哪些人工智能任务可以等待？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Ghép kết quả theo cách nào khi thứ tự đầu ra thay đổi?",
+          "options": [
+            "Theo mã yêu cầu",
+            "Theo vị trí dòng",
+            "Theo độ dài",
+            "Theo thứ tự chữ cái"
+          ],
+          "correctIndex": 0,
+          "explanation": "Mã riêng giúp ghép đúng yêu cầu và giới hạn phần cần chạy lại.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "How should reordered results be matched?",
+          "options": [
+            "Request ID",
+            "Row position",
+            "Text length",
+            "Alphabetical order"
+          ],
+          "correctIndex": 0,
+          "explanation": "Unique identifiers connect results to requests and isolate the records that need another attempt.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "输出顺序改变时依据什么匹配？",
+          "options": [
+            "请求编号",
+            "行的位置",
+            "文字长度",
+            "字母顺序"
+          ],
+          "correctIndex": 0,
+          "explanation": "唯一编号能对应原始请求并识别需要重试的记录。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
       "slug": "bao-bi-tai-su-dung",
       "pillar_slug": "kinh-te-so",
       "title": {
@@ -10573,6 +10855,53 @@
           ],
           "correctIndex": 3,
           "explanation": "取消45份后剩余255份。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "aov-gia-tri-don-hang",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "AOV tăng có đồng nghĩa với kinh doanh hiệu quả hơn?",
+        "en": "Does a higher average order value mean better performance?",
+        "zh": "平均订单金额上升就意味着经营改善吗？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Tuần sau lãi góp mỗi đơn là bao nhiêu?",
+          "options": [
+            "500.000 đồng",
+            "120.000 đồng",
+            "400.000 đồng",
+            "100.000 đồng"
+          ],
+          "correctIndex": 3,
+          "explanation": "Lấy 8 triệu đồng lãi góp chia 80 đơn. AOV chưa trừ biến phí.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "What is contribution per order in week two?",
+          "options": [
+            "500,000 dong",
+            "120,000 dong",
+            "400,000 dong",
+            "100,000 dong"
+          ],
+          "correctIndex": 3,
+          "explanation": "Divide eight million by 80 orders. AOV has yet to account for variable costs.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "次周每单贡献毛益是多少？",
+          "options": [
+            "50万越南盾",
+            "12万越南盾",
+            "40万越南盾",
+            "10万越南盾"
+          ],
+          "correctIndex": 3,
+          "explanation": "800万除以80单得到10万，平均订单金额尚未扣除变动成本。",
           "diagnosticTag": "nham-lan-khai-niem"
         }
       }
@@ -10997,6 +11326,53 @@
           "correctIndex": 3,
           "explanation": "原始集合中没有论文测量这一结果，结论仅限已说明的检索范围。",
           "diagnosticTag": "ao-giac-ai"
+        }
+      }
+    },
+    {
+      "slug": "ai-synthetic-control",
+      "pillar_slug": "nghien-cuu-khoa-hoc",
+      "title": {
+        "vi": "Dùng AI hỗ trợ phương pháp đối chứng tổng hợp bằng R",
+        "en": "AI-assisted synthetic control in R",
+        "zh": "用人工智能辅助在R中构建合成控制组"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Dữ liệu nào dùng để ước lượng trọng số?",
+          "options": [
+            "Tháng 37–60",
+            "Chỉ tháng 60",
+            "Cả 60 tháng",
+            "Tháng 1–36"
+          ],
+          "correctIndex": 3,
+          "explanation": "Dùng giai đoạn trước chính sách để tránh chọn trọng số theo kết quả sau triển khai.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "Which observations determine the weights?",
+          "options": [
+            "Months 37–60",
+            "Only month 60",
+            "All 60 months",
+            "Months 1–36"
+          ],
+          "correctIndex": 3,
+          "explanation": "Fitting before the intervention keeps post-policy outcomes out of the weight selection process.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "用哪个时期的数据确定权重？",
+          "options": [
+            "第37至60个月",
+            "仅第60个月",
+            "全部60个月",
+            "第1至36个月"
+          ],
+          "correctIndex": 3,
+          "explanation": "只用干预前的数据拟合，避免根据政策实施后的结果挑选权重。",
+          "diagnosticTag": "bay-ky-thuat"
         }
       }
     },
@@ -11565,6 +11941,53 @@
       }
     },
     {
+      "slug": "ai-kiem-tra-synthetic-control",
+      "pillar_slug": "nghien-cuu-khoa-hoc",
+      "title": {
+        "vi": "Dùng AI kiểm tra độ tin cậy của Synthetic Control",
+        "en": "How to stress-test a synthetic control with AI and R",
+        "zh": "如何用人工智能与R检验合成控制结果的稳健性？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Vì sao cần xem RMSPE trước can thiệp?",
+          "options": [
+            "Để đổi đơn vị tiền",
+            "Để tăng số tháng",
+            "Mẫu số nhỏ có thể làm tỷ số lớn",
+            "Để thay ngày triển khai"
+          ],
+          "correctIndex": 2,
+          "explanation": "Tỷ số có thể cao khi đối chứng khớp rất sát ở kỳ đầu. Cần đọc cả hai sai số và đồ thị chênh lệch.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "Why inspect pre-intervention RMSPE?",
+          "options": [
+            "To convert currencies",
+            "To add more months",
+            "Small denominators can inflate ratios",
+            "To change the start date"
+          ],
+          "correctIndex": 2,
+          "explanation": "An exceptionally close initial fit can yield a large ratio. Read both errors alongside the gap plot.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "为什么要检查干预前的预测均方根误差？",
+          "options": [
+            "换算货币",
+            "增加月份",
+            "分母小可能放大比值",
+            "改变实施日期"
+          ],
+          "correctIndex": 2,
+          "explanation": "前期拟合特别好也会导致比值较大，应结合两个时期的误差和差距图判断。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
       "slug": "ai-kiem-tra-rdd",
       "pillar_slug": "nghien-cuu-khoa-hoc",
       "title": {
@@ -11889,6 +12312,53 @@
           ],
           "correctIndex": 2,
           "explanation": "第13个月是相对时间零，因此前一个月即第12个月为参照。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "ai-doc-bieu-do",
+      "pillar_slug": "ai-cong-nghe",
+      "title": {
+        "vi": "AI đọc biểu đồ có chính xác không? Cách kiểm tra số liệu",
+        "en": "Can AI read charts accurately? How to verify the numbers",
+        "zh": "人工智能读图准确吗？如何核对图表数据？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Từ 2% lên 2,4% tăng bao nhiêu điểm phần trăm?",
+          "options": [
+            "20",
+            "0,4",
+            "2,4",
+            "0,2"
+          ],
+          "correctIndex": 1,
+          "explanation": "Hiệu hai tỷ lệ là 0,4 điểm phần trăm. Chia mức tăng cho 2% mới cho mức tăng tương đối 20%.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "How many percentage points separate 2% and 2.4%?",
+          "options": [
+            "20",
+            "0.4",
+            "2.4",
+            "0.2"
+          ],
+          "correctIndex": 1,
+          "explanation": "Subtraction gives 0.4 percentage points. Dividing that change by the initial rate gives 20% relative growth.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "从2%升至2.4%提高了几个百分点？",
+          "options": [
+            "20",
+            "0.4",
+            "2.4",
+            "0.2"
+          ],
+          "correctIndex": 1,
+          "explanation": "相减得到0.4个百分点，再除以原始比率才得到20%的相对增长。",
           "diagnosticTag": "nham-lan-khai-niem"
         }
       }
