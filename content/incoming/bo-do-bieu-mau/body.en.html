@@ -1,0 +1,8 @@
+<p>A consultation form records 600 starts and 360 successful registrations. Before removing the phone field, find out where people struggle along the way.</p>
+<h2>Follow the same attempt through every step</h2>
+<p>Suppose 600 distinct attempts have reached the end of their observation window. Of these, 510 pass basic details, 390 reach confirmation and 360 are accepted by the server. Abandonment is 40%. The largest numerical drop occurs between 510 and 390. That count alone cannot identify the field responsible.</p>
+<h2>How to check</h2>
+<p>Compare GA4 form_start and form_submit events with successful server responses. A visitor may press submit several times. Deduplicate with a random attempt identifier and record field names and error categories without capturing entered values. Break down results by device. If phone formatting errors cluster on mobile, try an example format and a numeric keyboard. Track completion and lead quality together. Keep the observation window unchanged so people returning later have the same opportunity to finish.</p>
+
+<h2>Related reading</h2>
+<ul><li><a href="https://vneconomics.com/en/chat-luong-khach-hang-tiem-nang/">Many leads, few orders: Where does the handoff break?</a></li><li><a href="https://vneconomics.com/en/khach-bo-do-thanh-toan/">Checkout Abandonment: Find the Friction Before Discounting</a></li></ul>

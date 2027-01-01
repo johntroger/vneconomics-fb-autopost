@@ -1,0 +1,22 @@
+<p>Average monthly revenue rose by 36.13 million dong in stores adopting a chatbot. Over the same period the comparison group gained 12.71 million. Before asking AI for a conclusion, calculate the difference between those two changes.</p>
+<h2>Four means behind one estimate</h2>
+<p>The simulated panel follows 100 stores for 24 months. The 50 stores in D = 1 all adopt the chatbot in month 13. The 50 in D = 0 never adopt it. Average monthly revenue in adopting stores rises from 134.81 to 170.94 million dong. In comparison stores it rises from 131.45 to 144.16 million. Subtracting the second change from the first gives about 23.42 million dong per store per month.</p>
+<h2>How to check</h2>
+<p>Fit store and month fixed effects and cluster standard errors by store to allow dependence across months within a store. The interaction estimate is 23.424 million, with a standard error of 1.210 and a 95% interval from 21.024 to 25.825 million. A causal reading requires a credible argument that revenue would have followed parallel trends without the chatbot. Examine anticipation, spillovers into comparison stores and other changes such as exclusive discounts. Ask AI what the coefficient combines if only adopting stores introduce discounts in month 13. These simulated results cannot forecast actual revenue.</p>
+<table><tr><th>D</th><th>t=1–12</th><th>t=13–24</th></tr><tr><td>0</td><td>131.45</td><td>144.16</td></tr><tr><td>1</td><td>134.81</td><td>170.94</td></tr></table>
+<figure><img src="images/ai-difference-in-differences-model.webp" alt="Average monthly revenue in millions of dong. D=1 adopts in month 13, D=0 is the comparison group."><figcaption>Average monthly revenue in millions of dong. D=1 adopts in month 13, D=0 is the comparison group.</figcaption></figure>
+<h2>Practice in R</h2><p><a href="https://raw.githubusercontent.com/johntroger/vneconomics-fb-autopost/main/content/incoming/ai-difference-in-differences/demo15.csv">Download simulated data as demo15.csv</a></p><p>Each row covers one store (1–100) in one month (1–24). treatment is 1 for stores 1–50 and 0 otherwise. post switches from 0 to 1 in month 13 for both groups. Revenue and marketing spend are in millions of dong per store per month. The conversion rate is 100 × orders / visits. Orders and conversion may respond to the chatbot, so keep them out of the baseline controls.</p><p>Save the file in the R working directory. If needed, run install.packages("fixest") once.</p><pre><code>library(fixest)
+d = read.csv("demo15.csv")
+stopifnot(nrow(d)==2400, all(table(d$store,d$month)==1))
+d$k = d$month - 13
+print(aggregate(revenue ~ treatment + post,d,mean))
+m = feols(revenue ~ treatment:post | store + month,
+          data=d,vcov=~store)
+print(coeftable(m))
+print(confint(m))
+a = with(d,tapply(revenue,list(month,treatment),mean))
+matplot(1:24,a,type="l",xlab="t",ylab="Revenue")
+abline(v=12.5,lty=3)
+legend("topleft",c("0","1"),col=1:2,lty=1:2)</code></pre>
+<h2>Related reading</h2>
+<ul><li><a href="https://vneconomics.com/en/ai-event-study/">Reading a monthly event study with AI and fixest</a></li><li><a href="https://vneconomics.com/en/ai-hoi-quy-tuyen-tinh/">AI and multiple linear regression: Which predictor stands out?</a></li></ul>

@@ -1,0 +1,22 @@
+<p>Shoppers see a price of 890,000 dong and a score of 4.6 from 80 ratings on a shoe page. Search results show only the title. Before adding markup, check whether the page and its structured data describe the same item.</p>
+<h2>Read three parts of a product listing</h2>
+<p>In the example below, Product identifies the shoe, Offer describes price and currency, and AggregateRating summarizes scores. The count of 80 belongs to this model. A storewide service score does not belong on every pair of shoes. For an unrated product omit the rating section instead of copying sample numbers.</p>
+<h2>How to check</h2>
+<p>Replace every sample value with information visible on the page. Place the JSON-LD in a script element of type application/ld+json on the product page. Run the URL through the Rich Results Test, fix required fields and repeat after price changes. Monitor Search Console reports. Valid markup supports eligibility, while Google determines which features appear for each query.</p>
+<pre><code>{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Red sneakers",
+  "offers": {
+    "@type": "Offer",
+    "price": 890000,
+    "priceCurrency": "VND"
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": 4.6,
+    "ratingCount": 80
+  }
+}</code></pre>
+<h2>Related reading</h2>
+<ul><li><a href="https://vneconomics.com/en/san-pham-google-shopping/">Why is my product missing from Google Shopping?</a></li><li><a href="https://vneconomics.com/en/seo-hinh-anh-google-images/">Product image SEO for Google Images</a></li></ul>

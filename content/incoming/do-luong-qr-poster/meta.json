@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "do-luong-qr-poster",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2027-01-01T14:17:31+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Đo hiệu quả mã QR trên poster theo từng địa điểm",
+    "en": "How to measure QR poster performance by location",
+    "zh": "怎样按地点评估海报二维码的效果？"
+  },
+  "excerpt": {
+    "vi": "Tạo liên kết riêng cho từng poster, đối chiếu lượt mở, phiên truy cập và đơn hàng để chọn vị trí quảng cáo hiệu quả.",
+    "en": "Give each printed poster its own link and compare opens, website sessions and orders before buying more placements.",
+    "zh": "给不同地点的海报设置独立链接，核对打开次数、访问会话与订单，再决定后续投放位置。"
+  },
+  "tldr": {
+    "vi": "Hai poster cùng quảng bá một loại cà phê. Tấm ở sảnh văn phòng có nhiều lượt mở hơn, còn tấm cạnh quầy thanh toán mang về nhiều đơn hơn. Muốn biết nên in thêm tấm nào, hãy gắn mã riêng trước khi in.",
+    "en": "Two posters promote the same coffee. The office lobby generates more link opens while the checkout counter generates more orders. Give each placement a distinct code before printing to learn where another poster might help.",
+    "zh": "两张海报推广同一款咖啡。办公楼大厅的链接打开次数更多，收银台旁的海报却带来更多订单。印刷前先为每个位置制作独立二维码。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Đo hiệu quả mã QR trên poster theo từng địa điểm",
+      "en": "How to measure QR poster performance by location",
+      "zh": "怎样按地点评估海报二维码的效果？"
+    },
+    "description": {
+      "vi": "Tạo liên kết riêng cho từng poster, đối chiếu lượt mở, phiên truy cập và đơn hàng để chọn vị trí quảng cáo hiệu quả.",
+      "en": "Give each printed poster its own link and compare opens, website sessions and orders before buying more placements.",
+      "zh": "给不同地点的海报设置独立链接，核对打开次数、访问会话与订单，再决定后续投放位置。"
+    }
+  },
+  "featured_image": {
+    "file": "do-luong-qr-poster-cover.webp",
+    "alt": {
+      "vi": "Khách dùng điện thoại quét mã trên poster cà phê",
+      "en": "Shopper scanning a code on a coffee poster",
+      "zh": "顾客用手机扫描咖啡海报上的二维码"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Tỷ lệ phiên mua hàng tại quầy là bao nhiêu?",
+        "a": "Có 15 phiên mua trong 150 phiên ở quầy, tương ứng 10%."
+      }
+    ],
+    "en": [
+      {
+        "q": "What is the purchase session rate at checkout?",
+        "a": "Fifteen purchasing sessions out of 150 at the counter yield 10%."
+      }
+    ],
+    "zh": [
+      {
+        "q": "收银台的会话购买率是多少？",
+        "a": "150次会话中有15次购买，比例为10%。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Đường dẫn chiến dịch",
+        "publisher": "Google Analytics",
+        "url": "https://support.google.com/analytics/answer/10917952",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Campaign URLs",
+        "publisher": "Google Analytics",
+        "url": "https://support.google.com/analytics/answer/10917952",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "广告系列网址",
+        "publisher": "Google Analytics",
+        "url": "https://support.google.com/analytics/answer/10917952",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Tỷ lệ phiên mua hàng tại quầy là bao nhiêu?",
+      "options": [
+        "4%",
+        "5%",
+        "15%",
+        "10%"
+      ],
+      "correctIndex": 3,
+      "explanation": "Có 15 phiên mua trong 150 phiên ở quầy, tương ứng 10%.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "What is the purchase session rate at checkout?",
+      "options": [
+        "4%",
+        "5%",
+        "15%",
+        "10%"
+      ],
+      "correctIndex": 3,
+      "explanation": "Fifteen purchasing sessions out of 150 at the counter yield 10%.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "收银台的会话购买率是多少？",
+      "options": [
+        "4%",
+        "5%",
+        "15%",
+        "10%"
+      ],
+      "correctIndex": 3,
+      "explanation": "150次会话中有15次购买，比例为10%。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

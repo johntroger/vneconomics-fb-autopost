@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "knowledge-distillation-ai",
+  "pillar_slug": "ai-cong-nghe",
+  "published_at": "2027-01-01T14:17:31+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Mô hình AI nhỏ học từ mô hình lớn bằng cách nào?",
+    "en": "How a smaller AI model learns from a larger teacher",
+    "zh": "小型人工智能模型怎样向大型模型学习？"
+  },
+  "excerpt": {
+    "vi": "Tìm hiểu chưng cất tri thức qua ví dụ phân loại yêu cầu hỗ trợ, so nhãn mềm với nhãn cứng và đánh giá chi phí triển khai.",
+    "en": "Explore knowledge distillation with a support classification example, compare soft and hard labels and evaluate deployment costs.",
+    "zh": "通过客服请求分类理解知识蒸馏，比较软标签与硬标签，并衡量小模型部署后的成本与质量。"
+  },
+  "tldr": {
+    "vi": "Khách viết “Tôi muốn đổi màu áo trước khi giao”. Người gán nhãn chọn mục sửa đơn. Mô hình lớn lại phân bổ điểm xác suất 70% cho sửa đơn, 25% cho đổi hàng và 5% cho hủy đơn. Phần thông tin ngoài đáp án đứng đầu có ích gì?",
+    "en": "A shopper writes “I want to change the shirt color before delivery”. A reviewer selects edit order. A larger model assigns 70% to editing, 25% to exchange and 5% to cancellation. What can a smaller model learn from the scores below first place?",
+    "zh": "顾客留言“发货前想换一下衬衫颜色”。人工标注选择修改订单。大模型则给修改订单70%、换货25%、取消订单5%。排名靠后的分数能给小模型提供什么信息？"
+  },
+  "seo": {
+    "title": {
+      "vi": "Mô hình AI nhỏ học từ mô hình lớn bằng cách nào?",
+      "en": "How a smaller AI model learns from a larger teacher",
+      "zh": "小型人工智能模型怎样向大型模型学习？"
+    },
+    "description": {
+      "vi": "Tìm hiểu chưng cất tri thức qua ví dụ phân loại yêu cầu hỗ trợ, so nhãn mềm với nhãn cứng và đánh giá chi phí triển khai.",
+      "en": "Explore knowledge distillation with a support classification example, compare soft and hard labels and evaluate deployment costs.",
+      "zh": "通过客服请求分类理解知识蒸馏，比较软标签与硬标签，并衡量小模型部署后的成本与质量。"
+    }
+  },
+  "featured_image": {
+    "file": "knowledge-distillation-ai-cover.webp",
+    "alt": {
+      "vi": "Robot lớn hướng dẫn robot nhỏ phân biệt các hình màu",
+      "en": "Large teacher robot showing colored shapes to a smaller robot",
+      "zh": "大型机器人教小型机器人辨认彩色图形"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Nhãn mềm trong ví dụ cung cấp thêm điều gì?",
+        "a": "Phân bố cho biết giáo viên đánh giá từng khả năng ra sao, kể cả các lớp không đứng đầu."
+      }
+    ],
+    "en": [
+      {
+        "q": "What extra information does the soft target provide?",
+        "a": "The distribution describes how the teacher scores each alternative, including classes below first place."
+      }
+    ],
+    "zh": [
+      {
+        "q": "软标签额外提供了什么信息？",
+        "a": "分布反映教师对各个选项的评分，也包含未排在第一位的类别。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Chưng cất tri thức",
+        "publisher": "Hinton, Vinyals & Dean",
+        "url": "https://arxiv.org/abs/1503.02531",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Distilling knowledge",
+        "publisher": "Hinton, Vinyals & Dean",
+        "url": "https://arxiv.org/abs/1503.02531",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "知识蒸馏",
+        "publisher": "Hinton, Vinyals & Dean",
+        "url": "https://arxiv.org/abs/1503.02531",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Nhãn mềm trong ví dụ cung cấp thêm điều gì?",
+      "options": [
+        "Số khách hàng thật",
+        "Phân bố điểm giữa các lớp",
+        "Dung lượng bộ nhớ",
+        "Giá dịch vụ"
+      ],
+      "correctIndex": 1,
+      "explanation": "Phân bố cho biết giáo viên đánh giá từng khả năng ra sao, kể cả các lớp không đứng đầu.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "What extra information does the soft target provide?",
+      "options": [
+        "Actual customer count",
+        "Scores across classes",
+        "Memory capacity",
+        "Service price"
+      ],
+      "correctIndex": 1,
+      "explanation": "The distribution describes how the teacher scores each alternative, including classes below first place.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "软标签额外提供了什么信息？",
+      "options": [
+        "实际顾客数量",
+        "各类别的分数分布",
+        "内存容量",
+        "服务价格"
+      ],
+      "correctIndex": 1,
+      "explanation": "分布反映教师对各个选项的评分，也包含未排在第一位的类别。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}
