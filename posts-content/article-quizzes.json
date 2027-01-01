@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T00:43:48.005Z",
+  "updatedAt": "2027-01-01T02:24:08.883Z",
   "items": [
     {
       "slug": "y-nghia-thong-ke-tac-dong-thuc-te",
@@ -614,6 +614,53 @@
       }
     },
     {
+      "slug": "tu-van-hanh-kho-hay-3pl",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "Tự vận hành kho hay thuê 3PL? Tính điểm hòa vốn theo số đơn",
+        "en": "In-house warehouse or 3PL? Find the break-even order volume",
+        "zh": "自营仓库还是外包给第三方物流？算出订单平衡点"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Ở 5.000 đơn và phải thêm ca, tự làm tốn bao nhiêu?",
+          "options": [
+            "100 triệu",
+            "112 triệu",
+            "92 triệu",
+            "115 triệu"
+          ],
+          "correctIndex": 3,
+          "explanation": "Cộng 60 triệu cố định, 40 triệu biến phí và 15 triệu cho ca bổ sung.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "What does internal fulfillment cost at 5,000 orders with the extra shift?",
+          "options": [
+            "100 million",
+            "112 million",
+            "92 million",
+            "115 million"
+          ],
+          "correctIndex": 3,
+          "explanation": "Add 60 million in fixed costs, 40 million in variable costs and 15 million for the additional shift.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "5000单且增加班次时自营成本是多少？",
+          "options": [
+            "1亿",
+            "1.12亿",
+            "9200万",
+            "1.15亿"
+          ],
+          "correctIndex": 3,
+          "explanation": "固定费用6000万加变动费用4000万，再加额外班次1500万。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
       "slug": "tu-khoa-phu-dinh-google-ads",
       "pillar_slug": "digital-marketing",
       "title": {
@@ -892,6 +939,100 @@
           "correctIndex": 1,
           "explanation": "1.645乘40为65.8，向上取整为66，466是再订货点。",
           "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "token-tieng-viet-ai",
+      "pillar_slug": "ai-cong-nghe",
+      "title": {
+        "vi": "Vì sao cùng một ý, tiếng Việt có thể tốn nhiều token hơn?",
+        "en": "Why the same request can use more tokens in Vietnamese",
+        "zh": "同样的意思，越南语为什么可能消耗更多词元？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Câu tiếng Việt trong ví dụ có bao nhiêu token với o200k_base?",
+          "options": [
+            "9",
+            "8",
+            "16",
+            "7"
+          ],
+          "correctIndex": 0,
+          "explanation": "Kết quả đo cho câu tiếng Việt là 9 token với o200k_base và 16 với cl100k_base.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "How many tokens does the Vietnamese example use with o200k_base?",
+          "options": [
+            "9",
+            "8",
+            "16",
+            "7"
+          ],
+          "correctIndex": 0,
+          "explanation": "The Vietnamese sentence takes nine tokens under o200k_base and 16 under cl100k_base.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "越南语例句使用o200k_base时有几个词元？",
+          "options": [
+            "9",
+            "8",
+            "16",
+            "7"
+          ],
+          "correctIndex": 0,
+          "explanation": "越南语例句用o200k_base得到九个词元，用cl100k_base得到十六个。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
+      "slug": "toi-uu-lcp-banner",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "Banner có làm website tải chậm? Cách kiểm tra và tối ưu LCP",
+        "en": "Is your banner slowing down Largest Contentful Paint?",
+        "zh": "横幅图片拖慢网页了吗？如何检查并优化LCP"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Nếu biểu đồ đánh dấu tiêu đề là phần tử LCP, nên xem gì trước?",
+          "options": [
+            "Giá quảng cáo",
+            "Số đơn hàng",
+            "Phông chữ và thời điểm dựng chữ",
+            "Ảnh chân trang"
+          ],
+          "correctIndex": 2,
+          "explanation": "Tiêu đề là phần tử quyết định mốc LCP trong lần đo này nên cần kiểm tra điều gì khiến chữ hiển thị muộn.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "If the heading is the LCP element, what should you inspect first?",
+          "options": [
+            "Ad bids",
+            "Order count",
+            "Font loading and text rendering",
+            "Footer images"
+          ],
+          "correctIndex": 2,
+          "explanation": "The heading sets the LCP timestamp in this recording, so investigate what delays its appearance.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "如果标题是最大内容元素，先检查什么？",
+          "options": [
+            "广告出价",
+            "订单数量",
+            "字体加载与文字渲染",
+            "页脚图片"
+          ],
+          "correctIndex": 2,
+          "explanation": "本次记录由标题决定最大内容绘制时间，需要找出文字延迟出现的原因。",
+          "diagnosticTag": "bay-ky-thuat"
         }
       }
     },
@@ -3998,6 +4139,53 @@
       }
     },
     {
+      "slug": "so-luong-dat-hang-eoq",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "Mỗi lần nên nhập bao nhiêu hàng? Tính EOQ qua một ví dụ",
+        "en": "How much stock should you order at once? An EOQ example",
+        "zh": "每次该进多少货？用实例计算经济订货批量"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "EOQ ban đầu là bao nhiêu sản phẩm mỗi đơn?",
+          "options": [
+            "300",
+            "500",
+            "600",
+            "1.200"
+          ],
+          "correctIndex": 2,
+          "explanation": "Căn bậc hai của 360.000 là 600. Con số 300 là tồn kho chu kỳ bình quân.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "How many units are in the original economic order quantity?",
+          "options": [
+            "300",
+            "500",
+            "600",
+            "1,200"
+          ],
+          "correctIndex": 2,
+          "explanation": "The square root of 360,000 is 600. The figure of 300 represents average cycle stock.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "原方案每次订购多少件？",
+          "options": [
+            "300",
+            "500",
+            "600",
+            "1200"
+          ],
+          "correctIndex": 2,
+          "explanation": "360000的平方根为600，300代表平均周期库存。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
       "slug": "smart-contract-nghiem-thu-nha-thau",
       "pillar_slug": "blockchain-tai-san-so",
       "title": {
@@ -5357,6 +5545,53 @@
           "correctIndex": 3,
           "explanation": "共享记录不能取代业务规则和争议处理。资格认定必须参考交易时有效的规则。",
           "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "luot-nhap-google-ads-phien-ga4",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "Google Ads có 1.000 lượt nhấp, vì sao GA4 chỉ có 700 phiên?",
+        "en": "Why 1,000 Google Ads clicks can show up as 700 GA4 sessions",
+        "zh": "谷歌广告有一千次点击，为什么GA4只有七百次会话？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Có thể suy ra bao nhiêu khách đã rời trang từ chênh lệch 300?",
+          "options": [
+            "Chưa đủ dữ liệu",
+            "Đúng 300 khách",
+            "Đúng 700 khách",
+            "Đúng 1.000 khách"
+          ],
+          "correctIndex": 0,
+          "explanation": "Một phiên có thể gồm nhiều lượt nhấp. Cần kiểm tra thêm dữ liệu hành vi và đo lường trước khi kết luận.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "How many visitors left early based on the gap alone?",
+          "options": [
+            "Insufficient information",
+            "Exactly 300",
+            "Exactly 700",
+            "Exactly 1,000"
+          ],
+          "correctIndex": 0,
+          "explanation": "Multiple clicks can share a session. Behavioral and measurement evidence is needed before drawing a conclusion.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "仅凭相差300能判断多少人提前离开吗？",
+          "options": [
+            "信息不足",
+            "正好300人",
+            "正好700人",
+            "正好1000人"
+          ],
+          "correctIndex": 0,
+          "explanation": "一次会话可能包含多次点击，需要结合行为和测量数据判断。",
+          "diagnosticTag": "bay-ky-thuat"
         }
       }
     },
@@ -8322,6 +8557,53 @@
       }
     },
     {
+      "slug": "do-phu-trung-lap-quang-cao",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "Quảng cáo đa kênh tiếp cận trùng bao nhiêu người?",
+        "en": "How much audience overlap exists across ad channels?",
+        "zh": "跨平台广告究竟重复触达了多少人？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Khi đã có A, kênh B bổ sung bao nhiêu người trong ví dụ?",
+          "options": [
+            "45.000",
+            "20.000",
+            "85.000",
+            "25.000"
+          ],
+          "correctIndex": 3,
+          "explanation": "Trong 45.000 người của B đã có 20.000 người thuộc A, còn lại 25.000 người mới so với A.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "How many additional people does B reach beyond A in the example?",
+          "options": [
+            "45,000",
+            "20,000",
+            "85,000",
+            "25,000"
+          ],
+          "correctIndex": 3,
+          "explanation": "Of the 45,000 people reached by B, 20,000 already appear in A, leaving 25,000 additional people.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "已经投放A时，B新增多少人？",
+          "options": [
+            "4.5万",
+            "2万",
+            "8.5万",
+            "2.5万"
+          ],
+          "correctIndex": 3,
+          "explanation": "渠道B的4.5万人中有2万人也在A中，新增人数为2.5万。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
       "slug": "do-nhat-tri-giua-nguoi-danh-gia",
       "pillar_slug": "nghien-cuu-khoa-hoc",
       "title": {
@@ -8835,6 +9117,53 @@
           "correctIndex": 3,
           "explanation": "分母是15张实际小票，40次预约属于另一个环节。",
           "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
+      "slug": "chu-ky-chuyen-doi-tien",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "Bán hàng có lãi nhưng vẫn thiếu tiền mặt, vì sao?",
+        "en": "Why profitable sales can still leave a business short of cash",
+        "zh": "销售有利润，企业为什么仍然缺现金？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Chu kỳ ban đầu dài bao nhiêu ngày?",
+          "options": [
+            "75",
+            "55",
+            "95",
+            "25"
+          ],
+          "correctIndex": 1,
+          "explanation": "Cộng 45 ngày tồn kho với 30 ngày chờ thu rồi trừ 20 ngày được trả chậm.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "How many days are in the original cycle?",
+          "options": [
+            "75",
+            "55",
+            "95",
+            "25"
+          ],
+          "correctIndex": 1,
+          "explanation": "Add 45 inventory days and 30 collection days, then subtract the 20 days of supplier credit.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "原来的现金转换周期是多少天？",
+          "options": [
+            "75",
+            "55",
+            "95",
+            "25"
+          ],
+          "correctIndex": 1,
+          "explanation": "库存45天加收款30天，再减去供应商提供的20天账期。",
+          "diagnosticTag": "nham-lan-khai-niem"
         }
       }
     },
@@ -10484,6 +10813,53 @@
       }
     },
     {
+      "slug": "ai-kaplan-meier",
+      "pillar_slug": "nghien-cuu-khoa-hoc",
+      "title": {
+        "vi": "Dùng AI phân tích thời gian duy trì bằng Kaplan–Meier",
+        "en": "AI-assisted Kaplan–Meier analysis of customer retention",
+        "zh": "借助人工智能用生存曲线分析客户留存时间"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Khách vẫn sử dụng dịch vụ khi kết thúc quan sát ở tháng 18 được ghi thế nào?",
+          "options": [
+            "time = 18, event = 1",
+            "time = 24, event = 1",
+            "Xóa dòng",
+            "time = 18, event = 0"
+          ],
+          "correctIndex": 3,
+          "explanation": "Giữ đủ 18 tháng đã quan sát và đánh dấu kiểm duyệt phải vì chưa ghi nhận rời bỏ.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "How should a customer still active at last observation in month 18 be recorded?",
+          "options": [
+            "time = 18, event = 1",
+            "time = 24, event = 1",
+            "Delete the row",
+            "time = 18, event = 0"
+          ],
+          "correctIndex": 3,
+          "explanation": "Keep all 18 months of follow-up and mark the record as right-censored because cancellation was unobserved.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "客户在第18个月结束观察时仍在使用服务，如何记录？",
+          "options": [
+            "time = 18, event = 1",
+            "time = 24, event = 1",
+            "删除记录",
+            "time = 18, event = 0"
+          ],
+          "correctIndex": 3,
+          "explanation": "保留18个月的观察时间，尚未发现流失，因此标为右删失。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
       "slug": "ai-json-schema",
       "pillar_slug": "ai-cong-nghe",
       "title": {
@@ -10574,6 +10950,53 @@
           "correctIndex": 2,
           "explanation": "B为0.346，高于C和A，Y是因变量。",
           "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
+      "slug": "ai-hoi-quy-cox",
+      "pillar_slug": "nghien-cuu-khoa-hoc",
+      "title": {
+        "vi": "Dùng AI đọc hồi quy Cox về thời điểm khách hàng rời bỏ",
+        "en": "Using AI to interpret a Cox model of customer churn",
+        "zh": "借助人工智能解读客户流失时间的考克斯回归"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "HR bằng 0,619 của Plus được hiểu thế nào khi giữ các biến khác cố định?",
+          "options": [
+            "61,9% khách đã hủy",
+            "Giảm 38,1 điểm phần trăm xác suất hủy",
+            "Tỷ suất rời bỏ tức thời thấp hơn 38,1%",
+            "Thời gian duy trì tăng 61,9%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Một trừ 0,619 bằng 0,381. Đây là mức giảm tương đối của tỷ suất tức thời trong tập khách còn nguy cơ.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "How should the adjusted hazard ratio of 0.619 for Plus be read?",
+          "options": [
+            "61.9% have canceled",
+            "A 38.1 percentage point drop in probability",
+            "A 38.1% lower instantaneous cancellation rate",
+            "61.9% longer retention"
+          ],
+          "correctIndex": 2,
+          "explanation": "One minus 0.619 equals 0.381, a relative reduction in the instantaneous rate among customers still at risk.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "控制其他变量后，升级套餐风险比0.619代表什么？",
+          "options": [
+            "已有61.9%的客户取消",
+            "流失概率下降38.1个百分点",
+            "瞬时流失率低38.1%",
+            "留存时间增长61.9%"
+          ],
+          "correctIndex": 2,
+          "explanation": "一减去0.619等于0.381，表示仍在风险集中的客户瞬时流失率相对降低的幅度。",
+          "diagnosticTag": "nham-lan-khai-niem"
         }
       }
     },
@@ -10996,6 +11419,53 @@
           ],
           "correctIndex": 0,
           "explanation": "35减20等于15，先后顺序不能证明因果关系。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "active-learning-gan-nhan",
+      "pillar_slug": "ai-cong-nghe",
+      "title": {
+        "vi": "Học chủ động giúp AI chọn dữ liệu cần người gán nhãn thế nào?",
+        "en": "How active learning selects examples for human labeling",
+        "zh": "主动学习如何帮人工智能挑选需要人工标注的数据？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Trong hai lớp, ảnh nào có độ bất định cao nhất theo xác suất dự báo?",
+          "options": [
+            "99% và 1%",
+            "51% và 49%",
+            "90% và 10%",
+            "75% và 25%"
+          ],
+          "correctIndex": 1,
+          "explanation": "Cặp 51% và 49% có khoảng cách nhỏ nhất giữa hai dự báo nên mô hình khó chọn lớp hơn.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "Which pair of predicted probabilities indicates the most uncertainty here?",
+          "options": [
+            "99% and 1%",
+            "51% and 49%",
+            "90% and 10%",
+            "75% and 25%"
+          ],
+          "correctIndex": 1,
+          "explanation": "The 51% and 49% pair has the narrowest gap between competing predictions.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "哪组预测概率表示模型最不确定？",
+          "options": [
+            "99%和1%",
+            "51%和49%",
+            "90%和10%",
+            "75%和25%"
+          ],
+          "correctIndex": 1,
+          "explanation": "51%和49%之间的差距最小，模型最难做出选择。",
           "diagnosticTag": "nham-lan-khai-niem"
         }
       }
