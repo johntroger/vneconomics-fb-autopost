@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T00:51:18.486Z",
+  "updatedAt": "2027-01-01T00:07:43.408Z",
   "items": [
     {
       "slug": "y-nghia-thong-ke-tac-dong-thuc-te",
@@ -938,6 +938,53 @@
           ],
           "correctIndex": 1,
           "explanation": "8.093亿美元减去2.38亿美元，净流入5.713亿美元。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "tin-tai-san-so-ngay-2027-01-01",
+      "pillar_slug": "tin-tai-san-so",
+      "title": {
+        "vi": "Tài sản số 1/1/2027 – Bitcoin chốt năm 2026 ở 49.383 USD sau nhịp chạm 51.692 USD, chờ chất xúc tác tháng 1",
+        "en": "Digital Assets Jan 1, 2027 – Bitcoin Closes 2026 at $49,383 After $51,692 Spike as January Catalysts Loom",
+        "zh": "2027年1月1日数字资产早报：比特币冲高51,692美元后收于49,383美元，静待1月催化"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Trong phiên giao dịch cuối năm 31/12/2026 theo giờ UTC trên Binance, Bitcoin đã chạm đỉnh trong ngày quanh mức nào trước khi lùi về đóng cửa ở 49.382,95 USD?",
+          "options": [
+            "50.150 USD",
+            "51.692 USD",
+            "54.200 USD",
+            "58.000 USD"
+          ],
+          "correctIndex": 1,
+          "explanation": "Nến ngày 31/12/2026 theo giờ UTC trên Binance ghi nhận Bitcoin bật lên đỉnh 51.691,63 USDT với khối lượng giao dịch tăng vọt lên 1,38 tỷ USD trước khi chốt năm tại 49.382,95 USDT.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "On Binance’s December 31, 2026 UTC daily candle, what intraday peak did Bitcoin reach before pulling back to close at $49,382.95?",
+          "options": [
+            "$50,150",
+            "$51,692",
+            "$54,200",
+            "$58,000"
+          ],
+          "correctIndex": 1,
+          "explanation": "Binance’s December 31 UTC candle showed Bitcoin spiking to an intraday high of 51,691.63 USDT on $1.38B spot volume before settling at 49,382.95 USDT.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "在币安2026年12月31日世界时日线中，比特币盘中最高触及哪一价位后回落收于49,382.95美元？",
+          "options": [
+            "50,150美元",
+            "51,692美元",
+            "54,200美元",
+            "58,000美元"
+          ],
+          "correctIndex": 1,
+          "explanation": "币安12月31日世界时日线显示，比特币在13.8亿美元成交额推动下一度冲高至51,691.63 USDT，随后回落收于49,382.95 USDT。",
           "diagnosticTag": "nham-lan-khai-niem"
         }
       }
@@ -2161,6 +2208,53 @@
           "correctIndex": 2,
           "explanation": "Robin将明确任务交给Sol，开放式任务交给Opus，平均成本从1.94美元降至1.13美元。",
           "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "tin-ai-ngay-2027-01-01",
+      "pillar_slug": "tin-tri-tue-nhan-tao",
+      "title": {
+        "vi": "Bản tin AI 1/1/2027: Anthropic đàm phán mua 17 tỷ USD chip Nvidia, áp lực chứng minh ROI năm 2027",
+        "en": "AI News Jan 1, 2027: Anthropic Eyes $17B Nvidia Chip Deal as 2027 Brings Enterprise ROI Test",
+        "zh": "2027年1月1日AI晨报：Anthropic洽购170亿美元英伟达芯片，2027年聚焦企业ROI大考"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Theo Bloomberg dẫn lại trên Investing.com, Anthropic đang đàm phán gói thu xếp tài chính quy mô khoảng bao nhiêu để mua chip AI của Nvidia bước vào năm 2027?",
+          "options": [
+            "8 tỷ USD",
+            "12 tỷ USD",
+            "17 tỷ USD",
+            "25 tỷ USD"
+          ],
+          "correctIndex": 2,
+          "explanation": "Bloomberg đưa tin Anthropic đang đàm phán gói thu xếp khoảng 17 tỷ USD với sự tham gia của Goldman Sachs và Blackstone nhằm bảo đảm nguồn cung chip Nvidia thế hệ mới.",
+          "diagnosticTag": "ngu-canh-vi-mo"
+        },
+        "en": {
+          "prompt": "According to Bloomberg via Investing.com, roughly how large is the financing package Anthropic is negotiating to buy Nvidia AI chips entering 2027?",
+          "options": [
+            "$8 billion",
+            "$12 billion",
+            "$17 billion",
+            "$25 billion"
+          ],
+          "correctIndex": 2,
+          "explanation": "Bloomberg reported Anthropic is in talks on a roughly $17 billion deal backed by Goldman Sachs and Blackstone to secure advanced Nvidia hardware.",
+          "diagnosticTag": "ngu-canh-vi-mo"
+        },
+        "zh": {
+          "prompt": "据Investing.com援引彭博报道，Anthropic正洽谈多大金额的融资方案用于采购英伟达AI芯片？",
+          "options": [
+            "80亿美元",
+            "120亿美元",
+            "170亿美元",
+            "250亿美元"
+          ],
+          "correctIndex": 2,
+          "explanation": "彭博报道称，Anthropic正与高盛、黑石等机构推进约170亿美元的融资方案，以锁定先进的英伟达算力芯片供应。",
+          "diagnosticTag": "ngu-canh-vi-mo"
         }
       }
     },
@@ -4933,6 +5027,53 @@
           ],
           "explanation": "两个周五收盘点位分别为1,659.55和1,660.10，相差0.55点。",
           "correctIndex": 1,
+          "diagnosticTag": "ngu-canh-vi-mo"
+        }
+      }
+    },
+    {
+      "slug": "kinh-te-viet-nam-ngay-2027-01-01",
+      "pillar_slug": "tin-kinh-te-viet-nam",
+      "title": {
+        "vi": "Kinh tế 1/1/2027: Giá xăng dầu đồng loạt tăng khi VAT về 10%, VN-Index chốt năm 2026 ở 1.579,95 điểm",
+        "en": "Vietnam, 1 January 2027: Fuel Prices Jump as 10% VAT Returns, VN-Index Closes 2026 at 1,579.95",
+        "zh": "越南2027年1月1日经济晨报：增值税恢复10%推高油价，VN指数以1,579.95点收官2026"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Kết thúc phiên giao dịch cuối cùng của năm 2026 (ngày 31/12/2026), chỉ số VN-Index đóng cửa ở mức nào?",
+          "options": [
+            "1.556,94 điểm",
+            "1.574,46 điểm",
+            "1.579,95 điểm",
+            "1.784,49 điểm"
+          ],
+          "correctIndex": 2,
+          "explanation": "VN-Index tăng 5,49 điểm (+0,35%) trong phiên 31/12/2026 để chốt năm tại 1.579,95 điểm, giảm 11,46% so với cuối năm 2025 (1.784,49 điểm).",
+          "diagnosticTag": "ngu-canh-vi-mo"
+        },
+        "en": {
+          "prompt": "At what level did the VN-Index close on the final trading session of 2026 (31 December 2026)?",
+          "options": [
+            "1,556.94 points",
+            "1,574.46 points",
+            "1,579.95 points",
+            "1,784.49 points"
+          ],
+          "correctIndex": 2,
+          "explanation": "The VN-Index gained 5.49 points (+0.35%) on 31 December 2026 to end the year at 1,579.95, down 11.46% from its 2025 close of 1,784.49.",
+          "diagnosticTag": "ngu-canh-vi-mo"
+        },
+        "zh": {
+          "prompt": "在2026年最后一个交易日（12月31日），越南VN指数收于多少点？",
+          "options": [
+            "1,556.94点",
+            "1,574.46点",
+            "1,579.95点",
+            "1,784.49点"
+          ],
+          "correctIndex": 2,
+          "explanation": "VN指数于2026年12月31日上涨5.49点（+0.35%），最终收报1,579.95点，较2025年末的1,784.49点全年下跌11.46%。",
           "diagnosticTag": "ngu-canh-vi-mo"
         }
       }
