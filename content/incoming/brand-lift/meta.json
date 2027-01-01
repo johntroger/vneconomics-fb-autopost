@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "brand-lift",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2027-01-01T15:08:41+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Brand Lift là gì? Đo mức tăng nhận biết thương hiệu ra sao?",
+    "en": "How Brand Lift measures changes in brand awareness",
+    "zh": "如何用品牌提升度衡量广告带来的认知变化？"
+  },
+  "excerpt": {
+    "vi": "So sánh khảo sát giữa hai nhóm ngẫu nhiên, phân biệt điểm phần trăm với mức tăng tương đối và đọc độ bất định của Brand Lift.",
+    "en": "Compare two randomized survey groups, distinguish percentage points from relative lift and read uncertainty in a brand awareness test.",
+    "zh": "通过随机分组调查区分品牌认知与广告回忆，计算绝对提升、相对提升和置信区间，并检查调查偏差。"
+  },
+  "tldr": {
+    "vi": "Sau chiến dịch, 36% người được hỏi nhận ra nhãn trà mới. Để biết quảng cáo đóng góp bao nhiêu, cần biết tỷ lệ nhận ra nhãn trà khi không chạy chiến dịch trong cùng thời gian.",
+    "en": "After a campaign, 36% of respondents recognize a new tea brand. To estimate the contribution of advertising, ask how many would recognize it during the same period without the campaign.",
+    "zh": "活动后有36%的受访者认得新茶品牌。要判断广告的贡献，需要知道同期不投放广告时会有多少人认得它。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Brand Lift là gì? Đo mức tăng nhận biết thương hiệu ra sao?",
+      "en": "How Brand Lift measures changes in brand awareness",
+      "zh": "如何用品牌提升度衡量广告带来的认知变化？"
+    },
+    "description": {
+      "vi": "So sánh khảo sát giữa hai nhóm ngẫu nhiên, phân biệt điểm phần trăm với mức tăng tương đối và đọc độ bất định của Brand Lift.",
+      "en": "Compare two randomized survey groups, distinguish percentage points from relative lift and read uncertainty in a brand awareness test.",
+      "zh": "通过随机分组调查区分品牌认知与广告回忆，计算绝对提升、相对提升和置信区间，并检查调查偏差。"
+    }
+  },
+  "featured_image": {
+    "file": "brand-lift-cover.webp",
+    "alt": {
+      "vi": "Hai nhóm khách hàng nhận diện bao bì có ngôi sao vàng",
+      "en": "Two groups of shoppers identifying a pack with a gold star",
+      "zh": "两组顾客辨认带金色星星的包装"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Từ 30% lên 36% là tăng tuyệt đối bao nhiêu?",
+        "a": "Lấy 36% trừ 30% được 6 điểm phần trăm. Mức 20% dùng tỷ lệ nền làm mẫu số."
+      }
+    ],
+    "en": [
+      {
+        "q": "What is the absolute lift from 30% to 36%?",
+        "a": "Subtract 30% from 36% for six percentage points. Relative lift uses baseline awareness as the denominator."
+      }
+    ],
+    "zh": [
+      {
+        "q": "从30%升至36%的绝对提升是多少？",
+        "a": "36%减去30%等于6个百分点，相对提升才以原有认知率作分母。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Chỉ số đo lường mức tăng",
+        "publisher": "Google Ads",
+        "url": "https://support.google.com/google-ads/answer/12383701?hl=en",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Lift measurement metrics",
+        "publisher": "Google Ads",
+        "url": "https://support.google.com/google-ads/answer/12383701?hl=en",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "提升度衡量指标",
+        "publisher": "Google Ads",
+        "url": "https://support.google.com/google-ads/answer/12383701?hl=en",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Từ 30% lên 36% là tăng tuyệt đối bao nhiêu?",
+      "options": [
+        "20 điểm phần trăm",
+        "36 điểm phần trăm",
+        "30 điểm phần trăm",
+        "6 điểm phần trăm"
+      ],
+      "correctIndex": 3,
+      "explanation": "Lấy 36% trừ 30% được 6 điểm phần trăm. Mức 20% dùng tỷ lệ nền làm mẫu số.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "What is the absolute lift from 30% to 36%?",
+      "options": [
+        "20 percentage points",
+        "36 percentage points",
+        "30 percentage points",
+        "6 percentage points"
+      ],
+      "correctIndex": 3,
+      "explanation": "Subtract 30% from 36% for six percentage points. Relative lift uses baseline awareness as the denominator.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "从30%升至36%的绝对提升是多少？",
+      "options": [
+        "20个百分点",
+        "36个百分点",
+        "30个百分点",
+        "6个百分点"
+      ],
+      "correctIndex": 3,
+      "explanation": "36%减去30%等于6个百分点，相对提升才以原有认知率作分母。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

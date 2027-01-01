@@ -1,0 +1,35 @@
+<p>Địa phương 1 hỗ trợ doanh nghiệp bán hàng trực tuyến từ tháng 37. Doanh thu sau đó tăng, nhưng các nơi khác cũng tăng theo mùa. Nếu không triển khai chương trình, doanh thu địa phương 1 có thể đi theo quỹ đạo nào?</p>
+<h2>Ghép đối chứng từ 36 tháng đầu</h2>
+<p>Trong bài tập, 29 địa phương khác không triển khai chính sách. Chỉ dùng doanh thu tháng 1–36 để chọn trọng số không âm có tổng bằng 1 sao cho tổng bình phương sai lệch nhỏ nhất. Mỗi tháng có vai trò ngang nhau. Đây là phiên bản đơn giản dùng lịch sử doanh thu làm biến dự báo. Khóa trọng số trước khi xem tháng 37–60. Địa phương 2 chiếm 45,50% trong tổ hợp. Con số này mô tả cách ghép chuỗi doanh thu, không đo phần đóng góp vào tác động.</p>
+<h2>Cách kiểm tra</h2>
+<p>Trong 24 tháng sau, doanh thu bình quân quan sát là 126,338 tỷ đồng mỗi tháng, đối chứng tổng hợp là 118,091 tỷ. Lấy trung bình chênh lệch từng tháng trước khi làm tròn được 8,246 tỷ. Mô phỏng cộng sẵn 8 tỷ mỗi tháng và có nhiễu. Với dữ liệu thật, rà lại thay đổi cách ghi nhận doanh thu, cú sốc chỉ xảy ra ở địa phương 1 và khả năng khách chuyển mua từ địa phương lân cận. Nếu chính sách ảnh hưởng đến nhóm đối chứng, quỹ đạo dùng để so sánh cũng thay đổi.</p>
+<table><tr><th>Địa phương</th><th>Trọng số</th></tr><tr><td>2</td><td>0,4550</td></tr><tr><td>3</td><td>0,3573</td></tr><tr><td>4</td><td>0,1662</td></tr><tr><td>7</td><td>0,0070</td></tr><tr><td>8</td><td>0,0145</td></tr></table>
+<figure><img src="images/ai-synthetic-control-model.webp" alt="Doanh thu theo tháng, tỷ đồng. Đường liền là địa phương 1, đường đứt là đối chứng. Chính sách bắt đầu ở tháng 37."><figcaption>Doanh thu theo tháng, tỷ đồng. Đường liền là địa phương 1, đường đứt là đối chứng. Chính sách bắt đầu ở tháng 37.</figcaption></figure>
+<h2>Thực hành bằng R</h2><p><a href="https://raw.githubusercontent.com/johntroger/vneconomics-fb-autopost/main/content/incoming/ai-synthetic-control/demo17.csv">Tải dữ liệu mô phỏng demo17.csv</a></p><p>Tệp mô phỏng có 1.800 dòng. Mỗi dòng ghi địa phương (region từ 1 đến 30), tháng (month từ 1 đến 60) và doanh thu thương mại điện tử (sales, tỷ đồng). Chỉ địa phương 1 triển khai hỗ trợ từ tháng 37.</p><p>Lưu tệp vào thư mục làm việc của R. Nếu cần, cài gói một lần bằng <code>install.packages("quadprog")</code>.</p><pre><code>library(quadprog)
+d = read.csv("demo17.csv")
+stopifnot(nrow(d)==1800, all(table(d$month,d$region)==1))
+Y = matrix(d$sales[order(d$region,d$month)],60,30)
+pre = 1:36
+post = 37:60
+sc = function(i, pool) {
+  X = Y[pre,pool,drop=FALSE]
+  k = length(pool)
+  w = solve.QP(crossprod(X), drop(crossprod(X,Y[pre,i])),
+               cbind(rep(1,k),diag(k)),c(1,rep(0,k)),meq=1)$solution
+  stopifnot(min(w)&gt; -1e-7, abs(sum(w)-1)&lt;1e-7)
+  synth = drop(Y[,pool,drop=FALSE] %*% w)
+  gap = Y[,i]-synth
+  rms = function(t) sqrt(mean(gap[t]^2))
+  list(w=setNames(w,pool), synth=synth, gap=gap,
+       avg=mean(gap[post]), before=rms(pre), after=rms(post),
+       ratio=rms(post)/rms(pre))
+}
+fit = sc(1,2:30)
+print(round(fit$w[fit$w&gt;1e-6],4))
+print(unlist(fit[c("avg","before","after","ratio")]))
+print(c(observed=mean(Y[post,1]), synthetic=mean(fit$synth[post])))
+matplot(1:60,cbind(Y[,1],fit$synth),lwd=3,type="l",lty=1:2,
+        col=c("coral","navy"),xlab="month",ylab="sales")
+abline(v=36.5,lty=3)</code></pre><h2>Câu lệnh gợi ý cho AI</h2><p>Trước khi chạy, hỏi AI “Chỉ ra chính xác những dòng dùng để học trọng số. Dữ liệu sau chính sách có lọt vào bước này không?”. Sau khi chạy, yêu cầu “Kiểm tra tổng trọng số và giải thích vì sao khớp tốt trước tháng 37 chưa loại trừ cú sốc riêng sau đó”. Dùng số chưa làm tròn để kiểm tra lại trong R.</p>
+<h2>Đọc thêm</h2>
+<ul><li><a href="https://vneconomics.com/ai-kiem-tra-synthetic-control/">Dùng AI kiểm tra độ tin cậy của Synthetic Control</a></li><li><a href="https://vneconomics.com/ai-difference-in-differences/">Dùng AI hỗ trợ phân tích khác biệt kép DiD với R</a></li></ul>

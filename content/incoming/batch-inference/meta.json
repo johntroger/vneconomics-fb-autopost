@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "batch-inference",
+  "pillar_slug": "ai-cong-nghe",
+  "published_at": "2027-01-01T15:08:41+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Batch Inference là gì? Khi nào nên xử lý AI theo lô?",
+    "en": "Batch inference or real time? How to choose for AI tasks",
+    "zh": "什么是批量推理？哪些人工智能任务可以等待？"
+  },
+  "excerpt": {
+    "vi": "Tính thời gian chờ và chi phí chạy lại để chọn xử lý AI theo lô hay theo thời gian thực cho từng công việc của doanh nghiệp.",
+    "en": "Estimate queue time, deadlines and retry costs to decide which AI jobs can wait for a batch and which need immediate responses.",
+    "zh": "从交付时限倒推排队、执行与检查时间，再计入失败重试费用，选择批量推理或实时处理方式。"
+  },
+  "tldr": {
+    "vi": "Mười nghìn nhận xét sản phẩm cần được phân loại trước tám giờ sáng. Khách đang chat lại muốn biết ngay đơn hàng ở đâu. Cùng một mô hình có thể phục vụ hai công việc với lịch chạy khác nhau.",
+    "en": "Ten thousand reviews need labels by eight tomorrow morning. A shopper in live chat wants an order update now. One model could handle both tasks on different schedules.",
+    "zh": "一万条商品评论要在早上八点前分类，在线顾客却想立刻知道订单在哪里。同一个模型可以采用两种处理时间表。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Batch Inference là gì? Khi nào nên xử lý AI theo lô?",
+      "en": "Batch inference or real time? How to choose for AI tasks",
+      "zh": "什么是批量推理？哪些人工智能任务可以等待？"
+    },
+    "description": {
+      "vi": "Tính thời gian chờ và chi phí chạy lại để chọn xử lý AI theo lô hay theo thời gian thực cho từng công việc của doanh nghiệp.",
+      "en": "Estimate queue time, deadlines and retry costs to decide which AI jobs can wait for a batch and which need immediate responses.",
+      "zh": "从交付时限倒推排队、执行与检查时间，再计入失败重试费用，选择批量推理或实时处理方式。"
+    }
+  },
+  "featured_image": {
+    "file": "batch-inference-cover.webp",
+    "alt": {
+      "vi": "Băng chuyền đưa các nhóm thẻ dữ liệu vào chip AI bên đồng hồ",
+      "en": "Conveyor carrying bundles of data cards toward an AI chip and clock",
+      "zh": "传送带把成组的数据卡送往芯片，旁边放着时钟"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Ghép kết quả theo cách nào khi thứ tự đầu ra thay đổi?",
+        "a": "Mã riêng giúp ghép đúng yêu cầu và giới hạn phần cần chạy lại."
+      }
+    ],
+    "en": [
+      {
+        "q": "How should reordered results be matched?",
+        "a": "Unique identifiers connect results to requests and isolate the records that need another attempt."
+      }
+    ],
+    "zh": [
+      {
+        "q": "输出顺序改变时依据什么匹配？",
+        "a": "唯一编号能对应原始请求并识别需要重试的记录。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Xử lý nhiều yêu cầu theo lô",
+        "publisher": "AWS",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference.html",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Process multiple prompts with batch inference",
+        "publisher": "AWS",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference.html",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "批量推理",
+        "publisher": "AWS",
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference.html",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Ghép kết quả theo cách nào khi thứ tự đầu ra thay đổi?",
+      "options": [
+        "Theo mã yêu cầu",
+        "Theo vị trí dòng",
+        "Theo độ dài",
+        "Theo thứ tự chữ cái"
+      ],
+      "correctIndex": 0,
+      "explanation": "Mã riêng giúp ghép đúng yêu cầu và giới hạn phần cần chạy lại.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "How should reordered results be matched?",
+      "options": [
+        "Request ID",
+        "Row position",
+        "Text length",
+        "Alphabetical order"
+      ],
+      "correctIndex": 0,
+      "explanation": "Unique identifiers connect results to requests and isolate the records that need another attempt.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "输出顺序改变时依据什么匹配？",
+      "options": [
+        "请求编号",
+        "行的位置",
+        "文字长度",
+        "字母顺序"
+      ],
+      "correctIndex": 0,
+      "explanation": "唯一编号能对应原始请求并识别需要重试的记录。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

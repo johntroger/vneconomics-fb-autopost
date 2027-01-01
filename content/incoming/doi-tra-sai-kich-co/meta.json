@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "doi-tra-sai-kich-co",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2027-01-01T15:08:41+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Giảm đổi trả quần áo do sai kích cỡ từ đâu?",
+    "en": "How to reduce clothing returns caused by poor fit",
+    "zh": "如何减少服装尺码不合带来的退换货？"
+  },
+  "excerpt": {
+    "vi": "Dùng dữ liệu đổi trả theo mẫu và cỡ để sửa bảng số đo, rồi thử nghiệm hướng dẫn chọn size với những đơn đã hết hạn đổi trả.",
+    "en": "Compare fit problems by style and size, clarify garment measurements and test a revised size chart after the return window closes.",
+    "zh": "按款式和尺码计算退换比例，区分衣服尺寸与人体尺寸，在退换期结束后评估新尺码表的实际效果。"
+  },
+  "tldr": {
+    "vi": "Áo cỡ M bị đổi 20 chiếc, cỡ L chỉ 12 chiếc. Nhóm sản phẩm định sửa cỡ M trước. Nhưng tháng đó shop giao 400 áo M và chỉ 100 áo L.",
+    "en": "Shoppers exchanged 20 medium shirts and only 12 large shirts. The merchandising team wants to fix medium first. But the store delivered 400 medium shirts and only 100 large ones.",
+    "zh": "中码换了20件，大码只换12件，团队打算先改中码。但当月发出中码400件，大码只有100件。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Giảm đổi trả quần áo do sai kích cỡ từ đâu?",
+      "en": "How to reduce clothing returns caused by poor fit",
+      "zh": "如何减少服装尺码不合带来的退换货？"
+    },
+    "description": {
+      "vi": "Dùng dữ liệu đổi trả theo mẫu và cỡ để sửa bảng số đo, rồi thử nghiệm hướng dẫn chọn size với những đơn đã hết hạn đổi trả.",
+      "en": "Compare fit problems by style and size, clarify garment measurements and test a revised size chart after the return window closes.",
+      "zh": "按款式和尺码计算退换比例，区分衣服尺寸与人体尺寸，在退换期结束后评估新尺码表的实际效果。"
+    }
+  },
+  "featured_image": {
+    "file": "doi-tra-sai-kich-co-cover.webp",
+    "alt": {
+      "vi": "Hai áo khác kích cỡ bên thước dây và hộp hàng trả lại",
+      "en": "Two shirts of different sizes beside a tape measure and return box",
+      "zh": "两件大小不同的衬衫旁放着软尺和退货箱"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Cỡ nào có tỷ lệ đổi cao hơn?",
+        "a": "Cỡ L có 12 trên 100 áo đổi, cao hơn mức 20 trên 400 của cỡ M."
+      }
+    ],
+    "en": [
+      {
+        "q": "Which size has the higher exchange rate?",
+        "a": "Large has 12 exchanges per 100 shirts compared with 20 per 400 for medium."
+      }
+    ],
+    "zh": [
+      {
+        "q": "哪个尺码的换货率更高？",
+        "a": "大码每100件换12件，高于中码每400件换20件。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Xây dựng bảng kích cỡ",
+        "publisher": "Shopify",
+        "url": "https://www.shopify.com/blog/why-your-retail-store-needs-a-sizing-guide-and-how-to-create-one",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "How to make a size chart",
+        "publisher": "Shopify",
+        "url": "https://www.shopify.com/blog/why-your-retail-store-needs-a-sizing-guide-and-how-to-create-one",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "制作尺码表",
+        "publisher": "Shopify",
+        "url": "https://www.shopify.com/blog/why-your-retail-store-needs-a-sizing-guide-and-how-to-create-one",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Cỡ nào có tỷ lệ đổi cao hơn?",
+      "options": [
+        "M",
+        "Hai cỡ bằng nhau",
+        "L",
+        "Chưa có mẫu số"
+      ],
+      "correctIndex": 2,
+      "explanation": "Cỡ L có 12 trên 100 áo đổi, cao hơn mức 20 trên 400 của cỡ M.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "Which size has the higher exchange rate?",
+      "options": [
+        "Medium",
+        "Equal rates",
+        "Large",
+        "Missing denominators"
+      ],
+      "correctIndex": 2,
+      "explanation": "Large has 12 exchanges per 100 shirts compared with 20 per 400 for medium.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "哪个尺码的换货率更高？",
+      "options": [
+        "中码",
+        "一样高",
+        "大码",
+        "缺少分母"
+      ],
+      "correctIndex": 2,
+      "explanation": "大码每100件换12件，高于中码每400件换20件。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

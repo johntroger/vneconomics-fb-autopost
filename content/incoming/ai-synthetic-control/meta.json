@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ai-synthetic-control",
+  "pillar_slug": "nghien-cuu-khoa-hoc",
+  "published_at": "2027-01-01T15:08:41+07:00",
+  "reading_minutes": 5,
+  "title": {
+    "vi": "Dùng AI hỗ trợ phương pháp đối chứng tổng hợp bằng R",
+    "en": "AI-assisted synthetic control in R",
+    "zh": "用人工智能辅助在R中构建合成控制组"
+  },
+  "excerpt": {
+    "vi": "Xây dựng Synthetic Control từ 29 địa phương, kiểm tra trọng số và ước lượng chênh lệch doanh thu thương mại điện tử sau chính sách.",
+    "en": "Build a synthetic control from 29 regions, inspect donor weights and estimate the monthly e-commerce sales gap after a policy starts.",
+    "zh": "用二十九个地区构建合成对照，检查权重和政策实施前的拟合情况，估计电商扶持计划实施后的月销售额差距。"
+  },
+  "tldr": {
+    "vi": "Địa phương 1 hỗ trợ doanh nghiệp bán hàng trực tuyến từ tháng 37. Doanh thu sau đó tăng, nhưng các nơi khác cũng tăng theo mùa. Nếu không triển khai chương trình, doanh thu địa phương 1 có thể đi theo quỹ đạo nào?",
+    "en": "Region 1 starts helping firms sell online in month 37. Sales rise, but seasonal growth also lifts other regions. What path might sales have taken without the programme?",
+    "zh": "地区1从第37个月开始扶持企业网上销售。当地销售额随后上升，其他地方也因季节因素增长。若没有这项计划，当地销售额可能怎样变化？"
+  },
+  "seo": {
+    "title": {
+      "vi": "Dùng AI hỗ trợ phương pháp đối chứng tổng hợp bằng R",
+      "en": "AI-assisted synthetic control in R",
+      "zh": "用人工智能辅助在R中构建合成控制组"
+    },
+    "description": {
+      "vi": "Xây dựng Synthetic Control từ 29 địa phương, kiểm tra trọng số và ước lượng chênh lệch doanh thu thương mại điện tử sau chính sách.",
+      "en": "Build a synthetic control from 29 regions, inspect donor weights and estimate the monthly e-commerce sales gap after a policy starts.",
+      "zh": "用二十九个地区构建合成对照，检查权重和政策实施前的拟合情况，估计电商扶持计划实施后的月销售额差距。"
+    }
+  },
+  "featured_image": {
+    "file": "ai-synthetic-control-cover.webp",
+    "alt": {
+      "vi": "Các mảnh bản đồ ghép lại bên hai đường xu hướng tách dần",
+      "en": "Map puzzle pieces beside two diverging trend lines",
+      "zh": "地图拼块旁两条趋势线逐渐分开"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [
+    {
+      "file": "ai-synthetic-control-model.webp",
+      "alt": {
+        "vi": "Doanh thu theo tháng, tỷ đồng. Đường liền là địa phương 1, đường đứt là đối chứng. Chính sách bắt đầu ở tháng 37.",
+        "en": "Monthly sales in billions of dong. Solid line for region 1, dashed for its control. Intervention begins in month 37.",
+        "zh": "月销售额以十亿越南盾计。实线为地区1，虚线为合成对照，政策从第37个月开始。"
+      },
+      "caption": {
+        "vi": "Doanh thu theo tháng, tỷ đồng. Đường liền là địa phương 1, đường đứt là đối chứng. Chính sách bắt đầu ở tháng 37.",
+        "en": "Monthly sales in billions of dong. Solid line for region 1, dashed for its control. Intervention begins in month 37.",
+        "zh": "月销售额以十亿越南盾计。实线为地区1，虚线为合成对照，政策从第37个月开始。"
+      }
+    }
+  ],
+  "faq": {
+    "vi": [
+      {
+        "q": "Dữ liệu nào dùng để ước lượng trọng số?",
+        "a": "Dùng giai đoạn trước chính sách để tránh chọn trọng số theo kết quả sau triển khai."
+      }
+    ],
+    "en": [
+      {
+        "q": "Which observations determine the weights?",
+        "a": "Fitting before the intervention keeps post-policy outcomes out of the weight selection process."
+      }
+    ],
+    "zh": [
+      {
+        "q": "用哪个时期的数据确定权重？",
+        "a": "只用干预前的数据拟合，避免根据政策实施后的结果挑选权重。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Abadie (2021), Phương pháp đối chứng tổng hợp",
+        "publisher": "Journal of Economic Literature",
+        "url": "https://conference.nber.org/confer/2021/SI2021/Abadie_2021.pdf",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "Tối ưu hóa bậc hai",
+        "publisher": "CRAN",
+        "url": "https://cran.r-project.org/package=quadprog",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Abadie (2021), Using Synthetic Controls",
+        "publisher": "Journal of Economic Literature",
+        "url": "https://conference.nber.org/confer/2021/SI2021/Abadie_2021.pdf",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "Quadratic programming",
+        "publisher": "CRAN",
+        "url": "https://cran.r-project.org/package=quadprog",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "阿巴迪（2021），合成控制法",
+        "publisher": "Journal of Economic Literature",
+        "url": "https://conference.nber.org/confer/2021/SI2021/Abadie_2021.pdf",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "二次规划",
+        "publisher": "CRAN",
+        "url": "https://cran.r-project.org/package=quadprog",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Dữ liệu nào dùng để ước lượng trọng số?",
+      "options": [
+        "Tháng 37–60",
+        "Chỉ tháng 60",
+        "Cả 60 tháng",
+        "Tháng 1–36"
+      ],
+      "correctIndex": 3,
+      "explanation": "Dùng giai đoạn trước chính sách để tránh chọn trọng số theo kết quả sau triển khai.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "Which observations determine the weights?",
+      "options": [
+        "Months 37–60",
+        "Only month 60",
+        "All 60 months",
+        "Months 1–36"
+      ],
+      "correctIndex": 3,
+      "explanation": "Fitting before the intervention keeps post-policy outcomes out of the weight selection process.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "用哪个时期的数据确定权重？",
+      "options": [
+        "第37至60个月",
+        "仅第60个月",
+        "全部60个月",
+        "第1至36个月"
+      ],
+      "correctIndex": 3,
+      "explanation": "只用干预前的数据拟合，避免根据政策实施后的结果挑选权重。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}
