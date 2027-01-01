@@ -1,0 +1,10 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "Wide landscape 1.91:1 editorial illustration of researcher using magnifying glass to inspect histogram bars near a vertical dotted threshold line, university arch in distance. Premium layered cut paper illustration, warm ivory navy teal coral amber, subtle grain, soft dimensional shadows. Center crop safe. No words, numbers, logos or watermark.",
+  "output": "images/ai-kiem-tra-rdd-cover.webp",
+  "width": 1200,
+  "height": 630,
+  "quality": 82,
+  "bytes": 147382,
+  "format": "WebP"
+}

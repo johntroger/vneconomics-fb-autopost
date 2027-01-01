@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ga4-luu-luong-noi-bo",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2027-01-01T14:43:36+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Cách loại trừ lưu lượng nội bộ khỏi GA4 an toàn",
+    "en": "How to exclude internal web traffic in GA4 safely",
+    "zh": "如何在GA4中安全排除内部网站流量？"
+  },
+  "excerpt": {
+    "vi": "Thiết lập quy tắc IP cho luồng web GA4, thử bộ lọc bằng hai mạng và kiểm tra dữ liệu trước khi loại trừ truy cập của nhân viên.",
+    "en": "Define internal traffic for a GA4 web stream and run a two-network test before activating a permanent exclusion filter.",
+    "zh": "从网站数据流设置员工网络规则，使用两个网络测试匹配结果，避免永久排除真实顾客的访问和订单。"
+  },
+  "tldr": {
+    "vi": "Nhân viên kiểm thử trang đặt hàng 40 lần trong buổi sáng. Nếu văn phòng và khách dùng chung Wi-Fi, loại toàn bộ IP có thể làm biến mất cả lượt mua thật.",
+    "en": "The team tests checkout 40 times in a morning. If shoppers share the office Wi-Fi, excluding the entire public IP can remove genuine purchases too.",
+    "zh": "员工一个上午测试了40次结账流程。如果顾客与员工共用无线网络，排除整个公网地址也可能丢掉真实订单。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Cách loại trừ lưu lượng nội bộ khỏi GA4 an toàn",
+      "en": "How to exclude internal web traffic in GA4 safely",
+      "zh": "如何在GA4中安全排除内部网站流量？"
+    },
+    "description": {
+      "vi": "Thiết lập quy tắc IP cho luồng web GA4, thử bộ lọc bằng hai mạng và kiểm tra dữ liệu trước khi loại trừ truy cập của nhân viên.",
+      "en": "Define internal traffic for a GA4 web stream and run a two-network test before activating a permanent exclusion filter.",
+      "zh": "从网站数据流设置员工网络规则，使用两个网络测试匹配结果，避免永久排除真实顾客的访问和订单。"
+    }
+  },
+  "featured_image": {
+    "file": "ga4-luu-luong-noi-bo-cover.webp",
+    "alt": {
+      "vi": "Mạng văn phòng và nhà riêng kết nối với phễu lọc dữ liệu",
+      "en": "Office and home networks feeding an analytics funnel",
+      "zh": "办公室和家庭网络连接数据过滤漏斗"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Nên dùng trạng thái nào khi thử hai mạng?",
+        "a": "Testing cho phép xem sự kiện khớp mà vẫn giữ dữ liệu để đối chiếu."
+      }
+    ],
+    "en": [
+      {
+        "q": "Which state allows a two-network trial?",
+        "a": "Testing labels matching events while preserving the data for comparison."
+      }
+    ],
+    "zh": [
+      {
+        "q": "测试两个网络时用什么状态？",
+        "a": "测试状态会标记匹配事件并保留数据，以便核对。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Lọc lưu lượng nội bộ",
+        "publisher": "Google",
+        "url": "https://support.google.com/analytics/answer/10104470?hl=en",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Filter out internal traffic",
+        "publisher": "Google",
+        "url": "https://support.google.com/analytics/answer/10104470?hl=en",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "排除内部流量",
+        "publisher": "Google",
+        "url": "https://support.google.com/analytics/answer/10104470?hl=en",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Nên dùng trạng thái nào khi thử hai mạng?",
+      "options": [
+        "Active",
+        "Inactive",
+        "Xóa bộ lọc",
+        "Testing"
+      ],
+      "correctIndex": 3,
+      "explanation": "Testing cho phép xem sự kiện khớp mà vẫn giữ dữ liệu để đối chiếu.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "Which state allows a two-network trial?",
+      "options": [
+        "Active",
+        "Inactive",
+        "Delete the filter",
+        "Testing"
+      ],
+      "correctIndex": 3,
+      "explanation": "Testing labels matching events while preserving the data for comparison.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "测试两个网络时用什么状态？",
+      "options": [
+        "已激活",
+        "停用",
+        "删除过滤器",
+        "测试"
+      ],
+      "correctIndex": 3,
+      "explanation": "测试状态会标记匹配事件并保留数据，以便核对。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

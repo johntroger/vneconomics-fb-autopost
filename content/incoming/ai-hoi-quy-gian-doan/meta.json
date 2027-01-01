@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ai-hoi-quy-gian-doan",
+  "pillar_slug": "nghien-cuu-khoa-hoc",
+  "published_at": "2027-01-01T14:43:36+07:00",
+  "reading_minutes": 5,
+  "title": {
+    "vi": "Dùng AI hỗ trợ phân tích hồi quy gián đoạn RDD bằng R",
+    "en": "AI-assisted regression discontinuity in R",
+    "zh": "用人工智能辅助在R中进行断点回归分析"
+  },
+  "excerpt": {
+    "vi": "Thực hành RDD với 3.000 hồ sơ học bổng mô phỏng, chọn khoảng điểm quanh ngưỡng và đọc ước lượng hiệu chỉnh độ chệch trong R.",
+    "en": "Use 3,000 simulated scholarship records to check sharp assignment, select a bandwidth and read robust inference from rdrobust in R.",
+    "zh": "用三千条模拟奖学金记录检验分配规则，理解带宽选择，读取局部线性估计和偏差校正后的稳健置信区间。"
+  },
+  "tldr": {
+    "vi": "Sinh viên đạt từ 80 điểm tuyển sinh được cấp học bổng. Nếu nhóm này tích lũy nhiều tín chỉ hơn, một phần khác biệt có thể đến từ năng lực sẵn có. Hồi quy gián đoạn tập trung vào những người ngay hai bên mốc 80.",
+    "en": "Students scoring at least 80 receive a scholarship. If they earn more credits, prior achievement may explain part of the difference. Regression discontinuity focuses on students just either side of 80.",
+    "zh": "入学成绩达到80分就能获得奖学金。获奖者修得更多学分，也可能与原有能力有关。断点回归关注刚好位于80分两侧的学生。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Dùng AI hỗ trợ phân tích hồi quy gián đoạn RDD bằng R",
+      "en": "AI-assisted regression discontinuity in R",
+      "zh": "用人工智能辅助在R中进行断点回归分析"
+    },
+    "description": {
+      "vi": "Thực hành RDD với 3.000 hồ sơ học bổng mô phỏng, chọn khoảng điểm quanh ngưỡng và đọc ước lượng hiệu chỉnh độ chệch trong R.",
+      "en": "Use 3,000 simulated scholarship records to check sharp assignment, select a bandwidth and read robust inference from rdrobust in R.",
+      "zh": "用三千条模拟奖学金记录检验分配规则，理解带宽选择，读取局部线性估计和偏差校正后的稳健置信区间。"
+    }
+  },
+  "featured_image": {
+    "file": "ai-hoi-quy-gian-doan-cover.webp",
+    "alt": {
+      "vi": "Sinh viên cầm thư học bổng cạnh đồ thị có bước nhảy tại ngưỡng",
+      "en": "Graduate holding a scholarship letter next to a jump in a scatterplot",
+      "zh": "毕业生手持奖学金通知书，旁边的散点图在门槛处跳跃"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [
+    {
+      "file": "ai-hoi-quy-gian-doan-model.webp",
+      "alt": {
+        "vi": "Điểm tuyển sinh và số tín chỉ trung bình theo nhóm điểm. Hai đường hồi quy cục bộ cho thấy bước nhảy tại 80 trước hiệu chỉnh.",
+        "en": "Admission scores and mean credits by bin. Local lines show the jump at 80 before bias correction.",
+        "zh": "入学分数与分组平均学分。两条局部拟合线显示校正前在80分处的跳跃。"
+      },
+      "caption": {
+        "vi": "Điểm tuyển sinh và số tín chỉ trung bình theo nhóm điểm. Hai đường hồi quy cục bộ cho thấy bước nhảy tại 80 trước hiệu chỉnh.",
+        "en": "Admission scores and mean credits by bin. Local lines show the jump at 80 before bias correction.",
+        "zh": "入学分数与分组平均学分。两条局部拟合线显示校正前在80分处的跳跃。"
+      }
+    }
+  ],
+  "faq": {
+    "vi": [
+      {
+        "q": "Kết quả này áp dụng trực tiếp cho nhóm nào?",
+        "a": "Bước nhảy so sánh hai giới hạn tại mốc 80. Suy rộng sang nhóm xa mốc cần thêm giả định."
+      }
+    ],
+    "en": [
+      {
+        "q": "Who does the estimate directly describe?",
+        "a": "The jump compares limits at 80. Extending the estimate farther away requires additional assumptions."
+      }
+    ],
+    "zh": [
+      {
+        "q": "该估计直接描述哪个群体？",
+        "a": "估计比较80分处的左右极限，推广到远离门槛的人群需要额外假设。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Ước lượng hồi quy gián đoạn",
+        "publisher": "RD Packages",
+        "url": "https://rdpackages.github.io/rdrobust/",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "Cattaneo, Idrobo và Titiunik (2020), Thiết kế hồi quy gián đoạn",
+        "publisher": "Cambridge University Press",
+        "url": "https://rdpackages.github.io/references/Cattaneo-Idrobo-Titiunik_2020_CUP.pdf",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Local polynomial estimation with rdrobust",
+        "publisher": "RD Packages",
+        "url": "https://rdpackages.github.io/rdrobust/",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "Cattaneo, Idrobo and Titiunik (2020), A Practical Introduction to Regression Discontinuity Designs",
+        "publisher": "Cambridge University Press",
+        "url": "https://rdpackages.github.io/references/Cattaneo-Idrobo-Titiunik_2020_CUP.pdf",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "局部多项式估计",
+        "publisher": "RD Packages",
+        "url": "https://rdpackages.github.io/rdrobust/",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "卡塔尼奥等（2020），断点回归设计实用入门",
+        "publisher": "Cambridge University Press",
+        "url": "https://rdpackages.github.io/references/Cattaneo-Idrobo-Titiunik_2020_CUP.pdf",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Kết quả này áp dụng trực tiếp cho nhóm nào?",
+      "options": [
+        "Mọi sinh viên",
+        "Chỉ người đạt 100",
+        "Toàn bộ người không nhận",
+        "Sinh viên sát mốc 80"
+      ],
+      "correctIndex": 3,
+      "explanation": "Bước nhảy so sánh hai giới hạn tại mốc 80. Suy rộng sang nhóm xa mốc cần thêm giả định.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "Who does the estimate directly describe?",
+      "options": [
+        "All students",
+        "Only perfect scorers",
+        "All nonrecipients",
+        "Students near 80"
+      ],
+      "correctIndex": 3,
+      "explanation": "The jump compares limits at 80. Extending the estimate farther away requires additional assumptions.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "该估计直接描述哪个群体？",
+      "options": [
+        "所有学生",
+        "仅满分学生",
+        "全部未获奖者",
+        "接近80分的学生"
+      ],
+      "correctIndex": 3,
+      "explanation": "估计比较80分处的左右极限，推广到远离门槛的人群需要额外假设。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+<p>Hai chatbot cùng hoàn tất câu trả lời sau bốn giây. Một bên hiện chữ sau nửa giây, bên kia im lặng ba giây. Để hiểu trải nghiệm này, hãy đo lúc câu trả lời bắt đầu xuất hiện.</p>
+<h2>Đặt đồng hồ ở đâu?</h2>
+<p>Với phản hồi truyền dần, tính TTFT phía máy khách từ lúc gửi yêu cầu đến lúc nhận phần nội dung đầu tiên. Bỏ qua thông báo giữ kết nối rỗng. Giả sử nội dung đến sau 1,2 giây, giao diện hiện chữ ở giây 1,5 và token thứ 101 đến ở giây 3,7. Tốc độ sau token đầu là 100 chia 2,5, tức 40 token mỗi giây. Giao diện đã thêm 0,3 giây chờ.</p>
+<h2>Cách kiểm tra</h2>
+<p>Gắn cùng mã yêu cầu cho các mốc gửi, truy xuất tài liệu, nhận nội dung và vẽ chữ. Nếu gọi mô hình sau khi tìm tài liệu, đồng hồ tại API mô hình sẽ bỏ qua phần tìm kiếm. So trung vị và phân vị 95 ở cùng độ dài đầu vào và tải đồng thời. Nếu máy chủ gửi sớm mà màn hình hiện muộn, thử kiểm tra bộ đệm trung gian và lịch cập nhật giao diện trước khi đổi mô hình.</p>
+
+<h2>Đọc thêm</h2>
+<ul><li><a href="https://vneconomics.com/do-tre-p95/">Website trung bình rất nhanh, vì sao vẫn cần xem độ trễ P95?</a></li><li><a href="https://vneconomics.com/token-tieng-viet-ai/">Vì sao cùng một ý, tiếng Việt có thể tốn nhiều token hơn?</a></li></ul>

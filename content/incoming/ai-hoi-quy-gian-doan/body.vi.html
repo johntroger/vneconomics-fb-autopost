@@ -1,0 +1,26 @@
+<p>Sinh viên đạt từ 80 điểm tuyển sinh được cấp học bổng. Nếu nhóm này tích lũy nhiều tín chỉ hơn, một phần khác biệt có thể đến từ năng lực sẵn có. Hồi quy gián đoạn tập trung vào những người ngay hai bên mốc 80.</p>
+<h2>Từ quy tắc cấp học bổng đến mô hình</h2>
+<p>Trong ví dụ mô phỏng, tất cả người đủ điểm đều nhận và không ai dưới ngưỡng nhận. Đây là RDD sắc nét. Hãy kiểm tra quy tắc bằng dữ liệu trước khi ước lượng. Nếu xác suất nhận chỉ tăng một phần tại 80, cần xem xét thiết kế mờ. Để diễn giải nhân quả, kỳ vọng của từng kết quả tiềm năng phải liên tục tại ngưỡng. Cần điều tra khả năng can thiệp điểm và quyền lợi khác cùng bắt đầu ở 80.</p>
+<h2>Cách kiểm tra</h2>
+<p>Lệnh rdrobust khớp đường thẳng riêng mỗi bên với trọng số tam giác, ưu tiên điểm gần mốc. Khoảng h do thuật toán chọn rộng 7,406 điểm mỗi bên, gồm 526 hồ sơ bên trái và 562 bên phải. Khoảng b = 11,063 dùng để ước lượng độ chệch. Khoảng h hẹp hơn giảm phạm vi ngoại suy cục bộ nhưng có thể làm tăng nhiễu. Ước lượng thông thường là 2,763 tín chỉ. Sau hiệu chỉnh là 2,728 với khoảng tin cậy 95% vững từ 1,307 đến 4,149. Mô phỏng đặt mức tăng ba tín chỉ trước khi làm tròn. Kết quả mẫu có thể khác giá trị đó.</p>
+<p>Mỗi dòng là một sinh viên. score là điểm tuyển sinh, award bằng 1 khi nhận học bổng và 0 nếu không, prior là điểm học tập trước xét tuyển, credits là số tín chỉ hoàn thành năm đầu. Bảng ghi số quan sát trong cửa sổ h, ước lượng đã hiệu chỉnh và khoảng tin cậy 95% vững.</p><table><tr><th>h</th><th>b</th><th>n</th><th>τ</th><th>95%</th></tr><tr><td>7,406</td><td>11,063</td><td>1088</td><td>2,728</td><td>[1,307–4,149]</td></tr></table>
+<figure><img src="images/ai-hoi-quy-gian-doan-model.webp" alt="Điểm tuyển sinh và số tín chỉ trung bình theo nhóm điểm. Hai đường hồi quy cục bộ cho thấy bước nhảy tại 80 trước hiệu chỉnh."><figcaption>Điểm tuyển sinh và số tín chỉ trung bình theo nhóm điểm. Hai đường hồi quy cục bộ cho thấy bước nhảy tại 80 trước hiệu chỉnh.</figcaption></figure>
+<h2>Thực hành bằng R</h2><p><a href="https://raw.githubusercontent.com/johntroger/vneconomics-fb-autopost/main/content/incoming/ai-hoi-quy-gian-doan/demo16.csv">Tải dữ liệu mô phỏng demo16.csv</a></p><p>Lưu tệp vào thư mục làm việc của R. Nếu cần, cài gói một lần bằng <code>install.packages(c("rdrobust","rddensity"))</code>.</p><pre><code>library(rdrobust)
+d = read.csv("demo16.csv")
+stopifnot(nrow(d)==3000, all(d$award==(d$score&gt;=80)))
+x = d$score
+y = d$credits
+fit = rdrobust(y, x, c=80, p=1, kernel="triangular")
+h = fit$bws[1,1]
+showRD = function(m) {
+  round(c(h=m$bws[1,1], n=sum(m$N_h), tau=m$coef[3,1],
+          low=m$ci[3,1], high=m$ci[3,2], p=m$pv[3,1]),5)
+}
+print(showRD(fit))
+print(fit$bws)
+print(fit$N_h)
+print(fit$coef)
+rdplot(y, x, c=80, p=1, h=h, kernel="triangular",
+       subset=abs(x-80)&lt;h, nbins=c(10,10))</code></pre><h2>Câu lệnh gợi ý cho AI</h2><p>Trước khi chạy, hỏi AI “Hãy viết phép kiểm tra xem award có khớp quy tắc từ 80 điểm và liệt kê trường hợp ngoại lệ”. Sau khi chạy, đưa bảng kết quả và hỏi “Chỉ ra dòng dùng để báo cáo ước lượng hiệu chỉnh và khoảng tin cậy vững. Vì sao không thể nói mọi sinh viên đều tăng chừng ấy tín chỉ?”. Đối chiếu với dòng Robust.</p>
+<h2>Đọc thêm</h2>
+<ul><li><a href="https://vneconomics.com/ai-kiem-tra-rdd/">Dùng AI kiểm tra độ tin cậy của hồi quy gián đoạn RDD</a></li><li><a href="https://vneconomics.com/ai-difference-in-differences/">Dùng AI hỗ trợ phân tích khác biệt kép DiD với R</a></li></ul>

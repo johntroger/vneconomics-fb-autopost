@@ -1,0 +1,8 @@
+<p>Bản quét đọc đúng gần hết hóa đơn nhưng sai một chữ số trong mã đơn. Để biết có thể dùng kết quả ở đâu, cần đo cả lỗi ký tự và tỷ lệ trường khớp hoàn toàn.</p>
+<h2>Đếm số phép sửa tối thiểu</h2>
+<p>Chuẩn hóa cả văn bản chuẩn và kết quả OCR về Unicode NFC. Quy định trước có giữ dấu cách, chữ hoa và dấu câu hay không. Với chuỗi chuẩn “Mã 123” và kết quả “Ma 13”, tính cả khoảng trắng, có sáu ký tự chuẩn. Một phép thay ã bằng a và một phép xóa số 2 cho CER bằng 2 chia 6, tức 33,3%. Giữ dấu tiếng Việt nếu mục tiêu là đọc đúng tên.</p>
+<h2>Cách kiểm tra</h2>
+<p>CER bằng tổng số phép thay, xóa và chèn tối thiểu chia cho số ký tự chuẩn. Khi gộp nhiều trang, cộng số lỗi rồi chia cho tổng độ dài chuẩn. Báo riêng trang chuẩn rỗng để tránh chia cho 0. Lấy mẫu cả ảnh nghiêng, giấy mờ và bản in rõ. Với mã đơn, kiểm tra khớp toàn bộ chuỗi và chuyển trường không khớp sang đối chiếu thủ công.</p>
+
+<h2>Đọc thêm</h2>
+<ul><li><a href="https://vneconomics.com/wer-nhan-dang-giong-noi/">Đo sai số AI chuyển giọng nói thành văn bản bằng WER</a></li><li><a href="https://vneconomics.com/ai-trich-xuat-hoa-don-kiem-tra/">AI trích xuất hóa đơn: Khi nào cần người kiểm tra lại?</a></li></ul>

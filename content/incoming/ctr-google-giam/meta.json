@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ctr-google-giam",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2027-01-01T14:43:36+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Vị trí Google không đổi, vì sao CTR vẫn giảm?",
+    "en": "Why Google CTR can fall at the same average position",
+    "zh": "谷歌搜索排名没变，点击率为何下降？"
+  },
+  "excerpt": {
+    "vi": "Tách lượt hiển thị theo truy vấn và thiết bị trong Search Console để tìm nguyên nhân CTR giảm trước khi sửa tiêu đề trang.",
+    "en": "Use query and device segments in Search Console to separate a change in impression mix from a real drop in clicks within a segment.",
+    "zh": "按查询词和设备拆解搜索展示量，用原有点击率估算预期点击次数，判断是否需要修改网页标题。"
+  },
+  "tldr": {
+    "vi": "Một trang vẫn đứng thứ tư trên Google. Tỷ lệ nhấp giảm từ 6% xuống 3,6%, nhưng số lượt nhấp lại tăng. Đội SEO nên sửa tiêu đề ngay hay xem lại những người đang tìm thấy trang?",
+    "en": "A page still ranks fourth. Its click-through rate falls from 6% to 3.6%, yet it attracts more clicks. Before rewriting the title, check who is seeing the page.",
+    "zh": "网页仍排第四，点击率却从6%降到3.6%，点击次数反而增加了。先看哪些人看到了网页，再决定是否改标题。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Vị trí Google không đổi, vì sao CTR vẫn giảm?",
+      "en": "Why Google CTR can fall at the same average position",
+      "zh": "谷歌搜索排名没变，点击率为何下降？"
+    },
+    "description": {
+      "vi": "Tách lượt hiển thị theo truy vấn và thiết bị trong Search Console để tìm nguyên nhân CTR giảm trước khi sửa tiêu đề trang.",
+      "en": "Use query and device segments in Search Console to separate a change in impression mix from a real drop in clicks within a segment.",
+      "zh": "按查询词和设备拆解搜索展示量，用原有点击率估算预期点击次数，判断是否需要修改网页标题。"
+    }
+  },
+  "featured_image": {
+    "file": "ctr-google-giam-cover.webp",
+    "alt": {
+      "vi": "Kính lúp trên kết quả tìm kiếm cạnh đường biểu diễn đi xuống",
+      "en": "Magnifier over search results beside a declining line",
+      "zh": "放大镜下的搜索结果与下降的折线"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "CTR chung kỳ sau là bao nhiêu?",
+        "a": "Chia 90 lượt nhấp cho 2.500 lượt hiển thị. Trung bình cộng hai tỷ lệ bỏ qua quy mô từng nhóm."
+      }
+    ],
+    "en": [
+      {
+        "q": "What is the new overall CTR?",
+        "a": "Divide 90 clicks by 2,500 impressions. A simple mean gives both groups equal weight despite different volumes."
+      }
+    ],
+    "zh": [
+      {
+        "q": "次月总体点击率是多少？",
+        "a": "90次点击除以2500次展示得到3.6%。简单平均会忽略两组展示量的差异。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Báo cáo hiệu suất tìm kiếm",
+        "publisher": "Google",
+        "url": "https://support.google.com/webmasters/answer/17010961",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Search performance report",
+        "publisher": "Google",
+        "url": "https://support.google.com/webmasters/answer/17010961",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "搜索效果报告",
+        "publisher": "Google",
+        "url": "https://support.google.com/webmasters/answer/17010961",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "CTR chung kỳ sau là bao nhiêu?",
+      "options": [
+        "6%",
+        "10%",
+        "3,6%",
+        "2%"
+      ],
+      "correctIndex": 2,
+      "explanation": "Chia 90 lượt nhấp cho 2.500 lượt hiển thị. Trung bình cộng hai tỷ lệ bỏ qua quy mô từng nhóm.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "What is the new overall CTR?",
+      "options": [
+        "6%",
+        "10%",
+        "3.6%",
+        "2%"
+      ],
+      "correctIndex": 2,
+      "explanation": "Divide 90 clicks by 2,500 impressions. A simple mean gives both groups equal weight despite different volumes.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "次月总体点击率是多少？",
+      "options": [
+        "6%",
+        "10%",
+        "3.6%",
+        "2%"
+      ],
+      "correctIndex": 2,
+      "explanation": "90次点击除以2500次展示得到3.6%。简单平均会忽略两组展示量的差异。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

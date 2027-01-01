@@ -1,0 +1,8 @@
+<p>Two chatbots finish in four seconds. One shows text after half a second while the other stays blank for three. Record when the answer starts to understand that difference.</p>
+<h2>Where does the clock start?</h2>
+<p>For a streaming response, measure client TTFT from request dispatch to the first content chunk. Ignore empty keepalives. Suppose content arrives at 1.2 seconds, text appears at 1.5 and token 101 arrives at 3.7. After the first token, throughput is 100 divided by 2.5, or 40 tokens per second. Rendering adds 0.3 seconds of waiting.</p>
+<h2>How to check</h2>
+<p>Use one request ID for dispatch, retrieval, first content and first paint. If retrieval precedes the model call, a timer on the model API misses that work. Compare median and 95th percentile under similar input lengths and concurrency. If the server streams early but text appears late, inspect proxy buffering and rendering schedules before switching models.</p>
+
+<h2>Related reading</h2>
+<ul><li><a href="https://vneconomics.com/en/do-tre-p95/">Why a fast average can hide slow requests at P95</a></li><li><a href="https://vneconomics.com/en/token-tieng-viet-ai/">Why the same request can use more tokens in Vietnamese</a></li></ul>

@@ -1,0 +1,29 @@
+<p>Ước lượng tăng 2,73 tín chỉ có thể khiến AI viết rằng học bổng chắc chắn hiệu quả. Trước khi chấp nhận câu này, hãy tìm những dấu hiệu có thể làm suy yếu cách diễn giải nhân quả.</p>
+<h2>Điều gì đã khác trước khi cấp học bổng?</h2>
+<p>Trước tiên, vẽ phân bố điểm gốc và hỏi ai có quyền phúc khảo. Kiểm định rddensity ở 80 cho p = 0,6945. Dữ liệu chưa cho thấy bước nhảy mật độ rõ ràng. Tiếp theo, thay tín chỉ bằng điểm học tập trước xét tuyển. Ước lượng chênh lệch 0,302 điểm, khoảng 95% từ −1,763 đến 2,367. Khoảng này vẫn cho phép có khác biệt đáng kể về thực chất. Nếu điểm bị làm tròn nhiều, cần xem lại cách kiểm định cho biến rời rạc.</p>
+<h2>Cách kiểm tra</h2>
+<p>Chọn trước ngưỡng giả 70 và chỉ giữ điểm dưới 80 để tránh lẫn học bổng thật. Ước lượng là 0,846 tín chỉ, khoảng 95% từ −1,285 đến 2,976. Sau đó trở lại ngưỡng thật, nhân cả h và b với 0,75, 1 và 1,25. Cả ba ước lượng đều dương nhưng độ lớn thay đổi. Báo đủ ba kết quả vì chúng dùng nhiều quan sát trùng nhau. Nếu một cửa sổ làm đảo dấu, hãy kiểm tra ngoại lệ, độ cong và quy tắc cấp trước khi kết luận.</p>
+<p>Mỗi dòng là một sinh viên. score là điểm tuyển sinh, award bằng 1 khi nhận học bổng và 0 nếu không, prior là điểm học tập trước xét tuyển, credits là số tín chỉ hoàn thành năm đầu. Bảng ghi số quan sát trong cửa sổ h, ước lượng đã hiệu chỉnh và khoảng tin cậy 95% vững.</p><table><tr><th>h</th><th>n</th><th>τ</th><th>95%</th></tr><tr><td>5,554</td><td>819</td><td>3,204</td><td>[1,561–4,848]</td></tr><tr><td>7,406</td><td>1088</td><td>2,728</td><td>[1,307–4,149]</td></tr><tr><td>9,257</td><td>1361</td><td>2,846</td><td>[1,588–4,104]</td></tr></table>
+<figure><img src="images/ai-kiem-tra-rdd-model.webp" alt="Ước lượng số tín chỉ tăng thêm và khoảng tin cậy 95% tại ba độ rộng h, đường đứt biểu thị mức 0."><figcaption>Ước lượng số tín chỉ tăng thêm và khoảng tin cậy 95% tại ba độ rộng h, đường đứt biểu thị mức 0.</figcaption></figure>
+<h2>Thực hành bằng R</h2><p><a href="https://raw.githubusercontent.com/johntroger/vneconomics-fb-autopost/main/content/incoming/ai-hoi-quy-gian-doan/demo16.csv">Tải dữ liệu mô phỏng demo16.csv</a></p><p>Lưu tệp vào thư mục làm việc của R. Nếu cần, cài gói một lần bằng <code>install.packages(c("rdrobust","rddensity"))</code>.</p><pre><code>library(rdrobust)
+d = read.csv("demo16.csv")
+stopifnot(nrow(d)==3000, all(d$award==(d$score&gt;=80)))
+x = d$score
+y = d$credits
+fit = rdrobust(y, x, c=80, p=1, kernel="triangular")
+h = fit$bws[1,1]
+showRD = function(m) {
+  round(c(h=m$bws[1,1], n=sum(m$N_h), tau=m$coef[3,1],
+          low=m$ci[3,1], high=m$ci[3,2], p=m$pv[3,1]),5)
+}
+print(showRD(fit))
+library(rddensity)
+density_fit = rddensity(x, c=80)
+summary(density_fit)
+print(showRD(rdrobust(d$prior, x, c=80)))
+left = x&lt;80
+print(showRD(rdrobust(y[left], x[left], c=70)))
+print(t(sapply(c(0.75,1,1.25), function(s)
+  showRD(rdrobust(y,x,c=80,h=s*h,b=s*fit$bws[2,1])))))</code></pre><h2>Câu lệnh gợi ý cho AI</h2><p>Trước khi xem kết quả, hỏi AI “Lập bảng giả định, phép kiểm tra và dấu hiệu cần điều tra cho từng giả định”. Sau đó yêu cầu “Tách điều quan sát được khỏi điều chưa thể kết luận, đặc biệt khi p lớn”. So với hồ sơ xét tuyển vì kiểm định mật độ không phát hiện được mọi thay đổi chính sách.</p>
+<h2>Đọc thêm</h2>
+<ul><li><a href="https://vneconomics.com/ai-hoi-quy-gian-doan/">Dùng AI hỗ trợ phân tích hồi quy gián đoạn RDD bằng R</a></li><li><a href="https://vneconomics.com/nhieu-kiem-dinh-thong-ke/">Nhiều kiểm định thống kê làm tăng nguy cơ dương tính giả ra sao?</a></li></ul>
