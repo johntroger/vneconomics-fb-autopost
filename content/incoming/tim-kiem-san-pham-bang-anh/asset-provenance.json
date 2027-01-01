@@ -1,0 +1,10 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "Wide landscape 1.91:1 editorial illustration of smartphone camera scanning a coral sneaker and returning a neat row of similar sneaker images. Premium layered cut paper illustration, warm ivory navy teal coral amber, subtle grain, soft dimensional shadows. Center crop safe. No words, numbers, logos or watermark.",
+  "output": "images/tim-kiem-san-pham-bang-anh-cover.webp",
+  "width": 1200,
+  "height": 630,
+  "quality": 87,
+  "bytes": 148532,
+  "format": "WebP"
+}

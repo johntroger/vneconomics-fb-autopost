@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "edge-ai-thiet-bi",
+  "pillar_slug": "ai-cong-nghe",
+  "published_at": "2027-01-01T16:29:01+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Edge AI là gì? Khi nào nên chạy AI ngay trên thiết bị?",
+    "en": "Edge AI or cloud inference? When to run a model locally",
+    "zh": "边缘人工智能是什么？何时在设备上运行模型？"
+  },
+  "excerpt": {
+    "vi": "So độ trễ, chi phí, khả năng chạy ngoại tuyến và chất lượng dự đoán giữa camera xử lý tại chỗ và dịch vụ AI đám mây.",
+    "en": "Compare end-to-end latency, offline operation, prediction quality and cost for a smart camera and a cloud inference service.",
+    "zh": "以智能相机为例，比较本地推理和云端服务的端到端延迟、离线能力、识别质量和运行费用。"
+  },
+  "tldr": {
+    "vi": "Băng chuyền chỉ cho phép 200 mili giây từ lúc chụp ảnh đến khi gạt kiện sai nhãn. Một mô hình chạy nhanh trên máy chủ vẫn có thể trả kết quả sau khi kiện hàng đã đi qua.",
+    "en": "A conveyor allows 200 milliseconds between photographing a parcel and issuing a diversion command. A fast server model can still answer after a mislabelled box has passed the gate.",
+    "zh": "传送带只留200毫秒从拍照到发出分拣指令。即使服务器推理很快，结果返回时贴错标签的包裹也可能已经通过。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Edge AI là gì? Khi nào nên chạy AI ngay trên thiết bị?",
+      "en": "Edge AI or cloud inference? When to run a model locally",
+      "zh": "边缘人工智能是什么？何时在设备上运行模型？"
+    },
+    "description": {
+      "vi": "So độ trễ, chi phí, khả năng chạy ngoại tuyến và chất lượng dự đoán giữa camera xử lý tại chỗ và dịch vụ AI đám mây.",
+      "en": "Compare end-to-end latency, offline operation, prediction quality and cost for a smart camera and a cloud inference service.",
+      "zh": "以智能相机为例，比较本地推理和云端服务的端到端延迟、离线能力、识别质量和运行费用。"
+    }
+  },
+  "featured_image": {
+    "file": "edge-ai-thiet-bi-cover.webp",
+    "alt": {
+      "vi": "Camera có chip xử lý kiểm tra kiện hàng khi mất kết nối đám mây",
+      "en": "Smart camera inspecting parcels locally during a cloud outage",
+      "zh": "智能相机断开云端连接后仍在本地检查包裹"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Chỉ số nào cho biết hệ thống có kịp gạt kiện?",
+        "a": "Hạn xử lý bao gồm chuẩn bị, truyền dữ liệu, suy luận và gửi lệnh cho thiết bị."
+      }
+    ],
+    "en": [
+      {
+        "q": "Which measure tells you whether the gate can act in time?",
+        "a": "The deadline includes preparation, communication, inference and command delivery."
+      }
+    ],
+    "zh": [
+      {
+        "q": "哪个指标能判断分拣是否及时？",
+        "a": "完整时限包括准备、通信、推理和发送指令。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Suy luận tại thiết bị biên",
+        "publisher": "AWS",
+        "url": "https://aws.amazon.com/what-is/edge-inference/",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "What is edge inference?",
+        "publisher": "AWS",
+        "url": "https://aws.amazon.com/what-is/edge-inference/",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "边缘推理原理",
+        "publisher": "AWS",
+        "url": "https://aws.amazon.com/what-is/edge-inference/",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Chỉ số nào cho biết hệ thống có kịp gạt kiện?",
+      "options": [
+        "Thời gian từ chụp đến lệnh",
+        "Chỉ thời gian suy luận",
+        "Số tham số",
+        "Kích thước ảnh"
+      ],
+      "correctIndex": 0,
+      "explanation": "Hạn xử lý bao gồm chuẩn bị, truyền dữ liệu, suy luận và gửi lệnh cho thiết bị.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "Which measure tells you whether the gate can act in time?",
+      "options": [
+        "Capture-to-command time",
+        "Inference alone",
+        "Parameter count",
+        "Image dimensions"
+      ],
+      "correctIndex": 0,
+      "explanation": "The deadline includes preparation, communication, inference and command delivery.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "哪个指标能判断分拣是否及时？",
+      "options": [
+        "拍照至发出指令的时间",
+        "仅推理时间",
+        "参数量",
+        "图片大小"
+      ],
+      "correctIndex": 0,
+      "explanation": "完整时限包括准备、通信、推理和发送指令。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "mua-chung-group-buying",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2027-01-01T16:29:01+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Mua chung giúp giảm giá thế nào? Tính số đơn để đủ nhóm",
+    "en": "How group buying lowers prices and when an order breaks even",
+    "zh": "团购为何能降价？多少订单才能保本？"
+  },
+  "excerpt": {
+    "vi": "Tính ngưỡng mua chung từ giá nhập, chi phí gom hàng và số người thanh toán để biết khi nào cả khách lẫn người bán cùng có lợi.",
+    "en": "Calculate the minimum paid volume using wholesale terms, packing costs and shared delivery expenses before opening a group order.",
+    "zh": "根据批发条件、分装成本和共同配送费用计算成团数量，判断实际付款人数是否足以覆盖费用。"
+  },
+  "tldr": {
+    "vi": "Một nhóm cư dân đặt cam theo hộp, giá 85.000 đồng thay vì 100.000 đồng khi mua lẻ. Nhà vườn chỉ áp dụng giá sỉ từ 30 hộp. Đủ 30 người đặt liệu đã bù được chi phí gom hàng?",
+    "en": "Residents can order oranges at 85,000 dong a box instead of the retail price of 100,000. The farm offers wholesale terms from 30 boxes. Will 30 orders cover the cost of pooling them?",
+    "zh": "居民团购橙子每盒8.5万越南盾，零售价10万。果园要求至少30盒才给批发价。30人下单够不够支付组织费用？"
+  },
+  "seo": {
+    "title": {
+      "vi": "Mua chung giúp giảm giá thế nào? Tính số đơn để đủ nhóm",
+      "en": "How group buying lowers prices and when an order breaks even",
+      "zh": "团购为何能降价？多少订单才能保本？"
+    },
+    "description": {
+      "vi": "Tính ngưỡng mua chung từ giá nhập, chi phí gom hàng và số người thanh toán để biết khi nào cả khách lẫn người bán cùng có lợi.",
+      "en": "Calculate the minimum paid volume using wholesale terms, packing costs and shared delivery expenses before opening a group order.",
+      "zh": "根据批发条件、分装成本和共同配送费用计算成团数量，判断实际付款人数是否足以覆盖费用。"
+    }
+  },
+  "featured_image": {
+    "file": "mua-chung-group-buying-cover.webp",
+    "alt": {
+      "vi": "Ba người gom cam vào một thùng lớn ở chợ",
+      "en": "Three neighbours pooling oranges into a large box at a market",
+      "zh": "三位邻居在市场把橙子集中装入大箱"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Cần bán bao nhiêu hộp để bù 540.000 đồng?",
+        "a": "Lấy 540.000 chia 15.000 được 36 hộp, cao hơn ngưỡng nhận giá sỉ."
+      }
+    ],
+    "en": [
+      {
+        "q": "How many boxes cover 540,000 dong?",
+        "a": "Dividing 540,000 by 15,000 gives 36 boxes, above the wholesale threshold."
+      }
+    ],
+    "zh": [
+      {
+        "q": "要分摊54万固定成本需卖多少盒？",
+        "a": "54万除以1.5万得到36盒，高于批发门槛。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Ngưỡng kích hoạt ưu đãi mua chung",
+        "publisher": "International Journal of Research in Marketing",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0167811616300507",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "The tipping point feature of social coupons",
+        "publisher": "International Journal of Research in Marketing",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0167811616300507",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "团购优惠的成团门槛",
+        "publisher": "International Journal of Research in Marketing",
+        "url": "https://www.sciencedirect.com/science/article/pii/S0167811616300507",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Cần bán bao nhiêu hộp để bù 540.000 đồng?",
+      "options": [
+        "30 hộp",
+        "36 hộp",
+        "40 hộp",
+        "15 hộp"
+      ],
+      "correctIndex": 1,
+      "explanation": "Lấy 540.000 chia 15.000 được 36 hộp, cao hơn ngưỡng nhận giá sỉ.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "How many boxes cover 540,000 dong?",
+      "options": [
+        "30 boxes",
+        "36 boxes",
+        "40 boxes",
+        "15 boxes"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dividing 540,000 by 15,000 gives 36 boxes, above the wholesale threshold.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "要分摊54万固定成本需卖多少盒？",
+      "options": [
+        "30盒",
+        "36盒",
+        "40盒",
+        "15盒"
+      ],
+      "correctIndex": 1,
+      "explanation": "54万除以1.5万得到36盒，高于批发门槛。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

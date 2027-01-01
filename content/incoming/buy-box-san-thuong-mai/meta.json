@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "buy-box-san-thuong-mai",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2027-01-01T16:29:01+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Buy Box là gì? Vì sao giá thấp nhất chưa chắc được ưu tiên?",
+    "en": "What is the Buy Box and why can the lowest price lose?",
+    "zh": "什么是购物车推荐报价？为什么最低标价未必胜出？"
+  },
+  "excerpt": {
+    "vi": "So sánh tổng giá khách trả, tốc độ giao và tình trạng còn hàng để tìm nguyên nhân một nhà bán mất vị trí nổi bật trên Amazon.",
+    "en": "Compare delivered prices, stock availability and fulfilment performance to investigate a lost Amazon Featured Offer position.",
+    "zh": "比较含运费总价、库存和履约表现，排查同一商品页面中卖家失去亚马逊推荐报价位置的原因。"
+  },
+  "tldr": {
+    "vi": "Ba cửa hàng bán cùng mẫu ấm đun nước trên một trang sản phẩm. Khi khách bấm thêm vào giỏ, đơn gắn với đề nghị đang được chọn. Người bán có giá niêm yết thấp nhất vẫn có thể đứng ngoài vị trí đó.",
+    "en": "Three sellers list the same kettle on one product page. When a customer adds it to the basket, the selected offer determines the seller. The lowest sticker price can still miss that placement.",
+    "zh": "三家店在同一商品页卖相同水壶。顾客点击加入购物车时，当前选中的报价决定卖家。标价最低的店也可能没有这个位置。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Buy Box là gì? Vì sao giá thấp nhất chưa chắc được ưu tiên?",
+      "en": "What is the Buy Box and why can the lowest price lose?",
+      "zh": "什么是购物车推荐报价？为什么最低标价未必胜出？"
+    },
+    "description": {
+      "vi": "So sánh tổng giá khách trả, tốc độ giao và tình trạng còn hàng để tìm nguyên nhân một nhà bán mất vị trí nổi bật trên Amazon.",
+      "en": "Compare delivered prices, stock availability and fulfilment performance to investigate a lost Amazon Featured Offer position.",
+      "zh": "比较含运费总价、库存和履约表现，排查同一商品页面中卖家失去亚马逊推荐报价位置的原因。"
+    }
+  },
+  "featured_image": {
+    "file": "buy-box-san-thuong-mai-cover.webp",
+    "alt": {
+      "vi": "Ba người bán cùng mẫu ấm đun nước, một đề nghị được đánh dấu nổi bật",
+      "en": "Three sellers offering identical kettles with one offer highlighted",
+      "zh": "三家店铺销售同款水壶，其中一家报价被突出显示"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Vì sao B có thể hấp dẫn hơn A?",
+        "a": "Khách trả 470.000 đồng cho B và 490.000 đồng cho A. Điều kiện giao hàng cũng khác nhau."
+      }
+    ],
+    "en": [
+      {
+        "q": "Why might B appeal more than A?",
+        "a": "B costs 470,000 delivered against 490,000 for A and has an earlier promised arrival."
+      }
+    ],
+    "zh": [
+      {
+        "q": "乙为什么可能比甲更吸引人？",
+        "a": "乙含运费47万，甲为49万，承诺到达时间也不同。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Ưu đãi nổi bật trên Amazon",
+        "publisher": "Amazon",
+        "url": "https://sell.amazon.com/blog/buy-box-featured-offer",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Amazon Featured Offer",
+        "publisher": "Amazon",
+        "url": "https://sell.amazon.com/blog/buy-box-featured-offer",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "亚马逊推荐报价",
+        "publisher": "Amazon",
+        "url": "https://sell.amazon.com/blog/buy-box-featured-offer",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Vì sao B có thể hấp dẫn hơn A?",
+      "options": [
+        "Giá niêm yết thấp hơn",
+        "Cửa hàng có tên ngắn hơn",
+        "C hết hàng nên B chắc thắng",
+        "Tổng giá thấp hơn và giao sớm hơn"
+      ],
+      "correctIndex": 3,
+      "explanation": "Khách trả 470.000 đồng cho B và 490.000 đồng cho A. Điều kiện giao hàng cũng khác nhau.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "Why might B appeal more than A?",
+      "options": [
+        "Lower sticker price",
+        "Shorter store name",
+        "C being unavailable guarantees selection",
+        "Lower total and faster delivery"
+      ],
+      "correctIndex": 3,
+      "explanation": "B costs 470,000 delivered against 490,000 for A and has an earlier promised arrival.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "乙为什么可能比甲更吸引人？",
+      "options": [
+        "标价更低",
+        "店名更短",
+        "丙缺货就一定选乙",
+        "总价更低且更快送达"
+      ],
+      "correctIndex": 3,
+      "explanation": "乙含运费47万，甲为49万，承诺到达时间也不同。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "geo-experiment-quang-cao",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2027-01-01T16:29:01+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Geo Experiment là gì? Đo doanh thu quảng cáo theo khu vực",
+    "en": "Geo experiments for measuring incremental advertising revenue",
+    "zh": "如何用地理实验衡量广告带来的增量销售额？"
+  },
+  "excerpt": {
+    "vi": "Ghép các thị trường tương đồng, phân bổ quảng cáo ngẫu nhiên và ước tính doanh thu tăng thêm sau khi trừ biến động ở nhóm đối chứng.",
+    "en": "Pair comparable markets, randomize the extra ad spend and estimate incremental sales after accounting for changes in control areas.",
+    "zh": "先配对相似市场，再随机分配新增广告预算，对照其他地区的销售变化估计增量收入。"
+  },
+  "tldr": {
+    "vi": "Chuỗi bán lẻ tăng quảng cáo ở một số tỉnh và thấy doanh thu tăng 15%. Cùng kỳ, nhóm tỉnh giữ nguyên ngân sách cũng tăng 9%. Bao nhiêu doanh thu thực sự tăng thêm nhờ khoản chi mới?",
+    "en": "A chain raises ad spending in selected regions and sales grow 15%. Regions with unchanged budgets grow 9% over the same period. How much extra revenue can the campaign plausibly claim?",
+    "zh": "连锁店在部分地区增加广告后，销售额上升15%。同期预算不变的地区也增长9%。新增广告究竟带来多少收入？"
+  },
+  "seo": {
+    "title": {
+      "vi": "Geo Experiment là gì? Đo doanh thu quảng cáo theo khu vực",
+      "en": "Geo experiments for measuring incremental advertising revenue",
+      "zh": "如何用地理实验衡量广告带来的增量销售额？"
+    },
+    "description": {
+      "vi": "Ghép các thị trường tương đồng, phân bổ quảng cáo ngẫu nhiên và ước tính doanh thu tăng thêm sau khi trừ biến động ở nhóm đối chứng.",
+      "en": "Pair comparable markets, randomize the extra ad spend and estimate incremental sales after accounting for changes in control areas.",
+      "zh": "先配对相似市场，再随机分配新增广告预算，对照其他地区的销售变化估计增量收入。"
+    }
+  },
+  "featured_image": {
+    "file": "geo-experiment-quang-cao-cover.webp",
+    "alt": {
+      "vi": "Nhà phân tích so sánh hai vùng trên bản đồ cạnh loa quảng cáo",
+      "en": "Analyst comparing two regions on a map beside a campaign megaphone",
+      "zh": "分析人员在广告喇叭旁比较地图上的两个区域"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Vì sao không lấy toàn bộ 300 triệu đồng tăng trưởng?",
+        "a": "Nhóm đối chứng tăng 180 triệu đồng, nên phần chênh lệch tăng trưởng là 120 triệu trong ví dụ."
+      }
+    ],
+    "en": [
+      {
+        "q": "Why avoid crediting the entire 300 million increase?",
+        "a": "Control sales rose 180 million, leaving a difference in growth of 120 million."
+      }
+    ],
+    "zh": [
+      {
+        "q": "为什么不能把实验组增加的3亿全部归于广告？",
+        "a": "对照组增长1.8亿，两组增量相差1.2亿。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Đo hiệu quả quảng cáo theo khu vực",
+        "publisher": "Google Research",
+        "url": "https://research.google/blog/measuring-ad-effectiveness-using-geo-experiments/",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Measuring ad effectiveness using geo experiments",
+        "publisher": "Google Research",
+        "url": "https://research.google/blog/measuring-ad-effectiveness-using-geo-experiments/",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "用地理实验评估广告效果",
+        "publisher": "Google Research",
+        "url": "https://research.google/blog/measuring-ad-effectiveness-using-geo-experiments/",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Vì sao không lấy toàn bộ 300 triệu đồng tăng trưởng?",
+      "options": [
+        "Nhóm đối chứng cũng tăng",
+        "Vì quảng cáo miễn phí",
+        "Vì doanh thu bằng lợi nhuận",
+        "Vì mọi tỉnh đều giống nhau"
+      ],
+      "correctIndex": 0,
+      "explanation": "Nhóm đối chứng tăng 180 triệu đồng, nên phần chênh lệch tăng trưởng là 120 triệu trong ví dụ.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "Why avoid crediting the entire 300 million increase?",
+      "options": [
+        "Controls also grew",
+        "Ads were free",
+        "Revenue equals profit",
+        "All markets are identical"
+      ],
+      "correctIndex": 0,
+      "explanation": "Control sales rose 180 million, leaving a difference in growth of 120 million.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "为什么不能把实验组增加的3亿全部归于广告？",
+      "options": [
+        "对照组也增长了",
+        "广告免费",
+        "收入等于利润",
+        "各地完全相同"
+      ],
+      "correctIndex": 0,
+      "explanation": "对照组增长1.8亿，两组增量相差1.2亿。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ai-trong-so-iptw",
+  "pillar_slug": "nghien-cuu-khoa-hoc",
+  "published_at": "2027-01-01T16:29:01+07:00",
+  "reading_minutes": 5,
+  "title": {
+    "vi": "Dùng AI hỗ trợ tính trọng số IPTW và kiểm tra cân bằng bằng R",
+    "en": "AI-assisted IPTW and covariate balance checks in R",
+    "zh": "用人工智能辅助在R中计算逆概率权重并检查平衡"
+  },
+  "excerpt": {
+    "vi": "Tính trọng số cho ATT, kiểm tra cỡ mẫu hiệu dụng, đọc Love Plot và đối chiếu IPTW với ghép cặp trên cùng 2.500 doanh nghiệp.",
+    "en": "Compute ATT weights, inspect effective sample size and a Love plot, and compare weighting with matching on the same 2,500 firms.",
+    "zh": "计算采用者平均处理效应的权重，检查有效样本量与平衡图，在同一批2500家企业中比较加权和匹配。"
+  },
+  "tldr": {
+    "vi": "Nếu một doanh nghiệp chưa dùng AI có đặc điểm rất giống nhóm đã dùng, nó nên đóng góp bao nhiêu vào nhóm so sánh? Thay vì chọn từng cặp, ta có thể gán trọng số cho toàn bộ đối chứng.",
+    "en": "How much should a non-adopter count if it looks very similar to firms already using AI? Instead of selecting individual pairs, we can weight every control in the comparison group.",
+    "zh": "一家未采用人工智能的企业若与采用者非常相似，应该在对照组中占多大比重？除了逐一配对，还可以给所有对照企业赋权。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Dùng AI hỗ trợ tính trọng số IPTW và kiểm tra cân bằng bằng R",
+      "en": "AI-assisted IPTW and covariate balance checks in R",
+      "zh": "用人工智能辅助在R中计算逆概率权重并检查平衡"
+    },
+    "description": {
+      "vi": "Tính trọng số cho ATT, kiểm tra cỡ mẫu hiệu dụng, đọc Love Plot và đối chiếu IPTW với ghép cặp trên cùng 2.500 doanh nghiệp.",
+      "en": "Compute ATT weights, inspect effective sample size and a Love plot, and compare weighting with matching on the same 2,500 firms.",
+      "zh": "计算采用者平均处理效应的权重，检查有效样本量与平衡图，在同一批2500家企业中比较加权和匹配。"
+    }
+  },
+  "featured_image": {
+    "file": "ai-trong-so-iptw-cover.webp",
+    "alt": {
+      "vi": "Nhà nghiên cứu cân hai nhóm doanh nghiệp cạnh đồ thị điểm",
+      "en": "Researcher balancing groups of firms beside a dot plot",
+      "zh": "研究人员在点图旁平衡两组企业"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [
+    {
+      "file": "ai-trong-so-iptw-model.webp",
+      "alt": {
+        "vi": "Love Plot của năm biến nền. Vòng tròn rỗng là ban đầu, tam giác là PSM, chấm đặc là IPTW. Đường dọc ở 0,1.",
+        "en": "Love plot of five baseline variables. Open circles show raw gaps, triangles PSM and solid dots IPTW. Vertical guide at 0.1.",
+        "zh": "五项基线变量的平衡图。空心圆为原始差距，三角形为匹配，实心点为加权。竖线位于0.1。"
+      },
+      "caption": {
+        "vi": "Love Plot của năm biến nền. Vòng tròn rỗng là ban đầu, tam giác là PSM, chấm đặc là IPTW. Đường dọc ở 0,1.",
+        "en": "Love plot of five baseline variables. Open circles show raw gaps, triangles PSM and solid dots IPTW. Vertical guide at 0.1.",
+        "zh": "五项基线变量的平衡图。空心圆为原始差距，三角形为匹配，实心点为加权。竖线位于0.1。"
+      }
+    }
+  ],
+  "faq": {
+    "vi": [
+      {
+        "q": "Đối chứng có điểm xu hướng 0,8 nhận trọng số ATT bao nhiêu?",
+        "a": "Chia 0,8 cho 0,2 được 4. Trọng số lớn hơn làm doanh nghiệp này ảnh hưởng nhiều hơn đến trung bình đối chứng."
+      }
+    ],
+    "en": [
+      {
+        "q": "What ATT weight does a control with a score of 0.8 receive?",
+        "a": "Dividing 0.8 by 0.2 gives four. Higher weights increase influence on the control mean."
+      }
+    ],
+    "zh": [
+      {
+        "q": "得分0.8的对照企业获得多少ATT权重？",
+        "a": "0.8除以0.2得到4，权重越大，对对照组均值的影响越大。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Các phương pháp ghép cặp",
+        "publisher": "MatchIt",
+        "url": "https://stat.ethz.ch/CRAN/web/packages/MatchIt/vignettes/matching-methods.html",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "Cỡ mẫu hiệu dụng",
+        "publisher": "WeightIt",
+        "url": "https://ngreifer.github.io/WeightIt/reference/ESS.html",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "Chẩn đoán cân bằng biến nền",
+        "publisher": "cobalt",
+        "url": "https://ngreifer.github.io/cobalt/",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "Phương pháp trọng số",
+        "publisher": "WeightIt",
+        "url": "https://ngreifer.github.io/WeightIt/articles/weighting-methods.html",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Matching methods",
+        "publisher": "MatchIt",
+        "url": "https://stat.ethz.ch/CRAN/web/packages/MatchIt/vignettes/matching-methods.html",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "Effective sample size",
+        "publisher": "WeightIt",
+        "url": "https://ngreifer.github.io/WeightIt/reference/ESS.html",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "Covariate balance tables and plots",
+        "publisher": "cobalt",
+        "url": "https://ngreifer.github.io/cobalt/",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "Weighting methods",
+        "publisher": "WeightIt",
+        "url": "https://ngreifer.github.io/WeightIt/articles/weighting-methods.html",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "匹配方法",
+        "publisher": "MatchIt",
+        "url": "https://stat.ethz.ch/CRAN/web/packages/MatchIt/vignettes/matching-methods.html",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "有效样本量",
+        "publisher": "WeightIt",
+        "url": "https://ngreifer.github.io/WeightIt/reference/ESS.html",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "协变量平衡图表",
+        "publisher": "cobalt",
+        "url": "https://ngreifer.github.io/cobalt/",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "加权方法",
+        "publisher": "WeightIt",
+        "url": "https://ngreifer.github.io/WeightIt/articles/weighting-methods.html",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Đối chứng có điểm xu hướng 0,8 nhận trọng số ATT bao nhiêu?",
+      "options": [
+        "1",
+        "0,25",
+        "4",
+        "5"
+      ],
+      "correctIndex": 2,
+      "explanation": "Chia 0,8 cho 0,2 được 4. Trọng số lớn hơn làm doanh nghiệp này ảnh hưởng nhiều hơn đến trung bình đối chứng.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "What ATT weight does a control with a score of 0.8 receive?",
+      "options": [
+        "1",
+        "0.25",
+        "4",
+        "5"
+      ],
+      "correctIndex": 2,
+      "explanation": "Dividing 0.8 by 0.2 gives four. Higher weights increase influence on the control mean.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "得分0.8的对照企业获得多少ATT权重？",
+      "options": [
+        "1",
+        "0.25",
+        "4",
+        "5"
+      ],
+      "correctIndex": 2,
+      "explanation": "0.8除以0.2得到4，权重越大，对对照组均值的影响越大。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

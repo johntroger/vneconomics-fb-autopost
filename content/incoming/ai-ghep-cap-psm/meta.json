@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ai-ghep-cap-psm",
+  "pillar_slug": "nghien-cuu-khoa-hoc",
+  "published_at": "2027-01-01T16:29:01+07:00",
+  "reading_minutes": 5,
+  "title": {
+    "vi": "Dùng AI hỗ trợ ghép cặp điểm xu hướng PSM bằng R",
+    "en": "AI-assisted propensity score matching in R",
+    "zh": "用人工智能辅助在R中进行倾向得分匹配"
+  },
+  "excerpt": {
+    "vi": "Thực hành ghép cặp 1:1 có hoàn lại trên 2.500 doanh nghiệp mô phỏng, kiểm tra vùng chồng lấp và cân bằng trước khi ước lượng ATT.",
+    "en": "Match 2,500 simulated businesses with replacement and check propensity score overlap and baseline balance before interpreting the ATT.",
+    "zh": "用2500家模拟企业练习一对一有放回匹配，检查得分重叠与基线平衡，再估计采用者的平均处理效应。"
+  },
+  "tldr": {
+    "vi": "Nhóm dùng AI trong marketing có chỉ số kinh doanh kỳ sau cao hơn 12,01 điểm. Nhưng họ cũng có năng lực số tốt hơn từ đầu. Ghép cặp điểm xu hướng giúp tìm nhóm so sánh có đặc điểm ban đầu gần hơn.",
+    "en": "Firms using AI in marketing score 12.01 points higher on a subsequent business performance index. They also started with stronger digital capabilities. Propensity score matching builds a comparison group with more similar baseline characteristics.",
+    "zh": "在营销中使用人工智能的企业，后期经营指数平均高12.01分。但它们原有的数字能力也较强。倾向得分匹配可以构造基线特征更接近的对照组。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Dùng AI hỗ trợ ghép cặp điểm xu hướng PSM bằng R",
+      "en": "AI-assisted propensity score matching in R",
+      "zh": "用人工智能辅助在R中进行倾向得分匹配"
+    },
+    "description": {
+      "vi": "Thực hành ghép cặp 1:1 có hoàn lại trên 2.500 doanh nghiệp mô phỏng, kiểm tra vùng chồng lấp và cân bằng trước khi ước lượng ATT.",
+      "en": "Match 2,500 simulated businesses with replacement and check propensity score overlap and baseline balance before interpreting the ATT.",
+      "zh": "用2500家模拟企业练习一对一有放回匹配，检查得分重叠与基线平衡，再估计采用者的平均处理效应。"
+    }
+  },
+  "featured_image": {
+    "file": "ai-ghep-cap-psm-cover.webp",
+    "alt": {
+      "vi": "Nhà nghiên cứu nối từng cặp doanh nghiệp giữa hai nhóm",
+      "en": "Researcher connecting pairs of firms across two columns",
+      "zh": "研究人员将两列企业逐一配对"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [
+    {
+      "file": "ai-ghep-cap-psm-model.webp",
+      "alt": {
+        "vi": "Phân phối điểm xu hướng trước ghép (trái) và sau ghép (phải). Đường liền là nhóm dùng AI, đường đứt là đối chứng.",
+        "en": "Score distributions before matching on the left and after matching on the right. Solid for adopters and dashed for controls.",
+        "zh": "左图为匹配前，右图为匹配后。实线为采用组，虚线为对照组。"
+      },
+      "caption": {
+        "vi": "Phân phối điểm xu hướng trước ghép (trái) và sau ghép (phải). Đường liền là nhóm dùng AI, đường đứt là đối chứng.",
+        "en": "Score distributions before matching on the left and after matching on the right. Solid for adopters and dashed for controls.",
+        "zh": "左图为匹配前，右图为匹配后。实线为采用组，虚线为对照组。"
+      }
+    }
+  ],
+  "faq": {
+    "vi": [
+      {
+        "q": "Vì sao 1.001 cặp chỉ cần 567 đối chứng khác nhau?",
+        "a": "Ghép có hoàn lại cho phép một đối chứng gần nhất phục vụ nhiều cặp. Khi tính trung bình, mỗi lần được chọn đều có trọng số."
+      }
+    ],
+    "en": [
+      {
+        "q": "Why do 1,001 pairs use only 567 distinct controls?",
+        "a": "Matching with replacement allows one control to serve several adopters. Its weight counts each selection."
+      }
+    ],
+    "zh": [
+      {
+        "q": "为什么1001对只用了567家不同的对照？",
+        "a": "有放回匹配允许一家对照企业服务多个采用者，权重记录被选次数。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Các phương pháp ghép cặp",
+        "publisher": "MatchIt",
+        "url": "https://stat.ethz.ch/CRAN/web/packages/MatchIt/vignettes/matching-methods.html",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "Chẩn đoán cân bằng biến nền",
+        "publisher": "cobalt",
+        "url": "https://ngreifer.github.io/cobalt/",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Matching methods",
+        "publisher": "MatchIt",
+        "url": "https://stat.ethz.ch/CRAN/web/packages/MatchIt/vignettes/matching-methods.html",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "Covariate balance tables and plots",
+        "publisher": "cobalt",
+        "url": "https://ngreifer.github.io/cobalt/",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "匹配方法",
+        "publisher": "MatchIt",
+        "url": "https://stat.ethz.ch/CRAN/web/packages/MatchIt/vignettes/matching-methods.html",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "协变量平衡图表",
+        "publisher": "cobalt",
+        "url": "https://ngreifer.github.io/cobalt/",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Vì sao 1.001 cặp chỉ cần 567 đối chứng khác nhau?",
+      "options": [
+        "Dữ liệu mất 434 dòng",
+        "Mọi công ty đều dùng AI",
+        "Mỗi cặp có ba bên",
+        "Có thể chọn lại một đối chứng"
+      ],
+      "correctIndex": 3,
+      "explanation": "Ghép có hoàn lại cho phép một đối chứng gần nhất phục vụ nhiều cặp. Khi tính trung bình, mỗi lần được chọn đều có trọng số.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "Why do 1,001 pairs use only 567 distinct controls?",
+      "options": [
+        "434 records disappeared",
+        "Every firm adopted",
+        "Each pair contains three firms",
+        "Controls can be reused"
+      ],
+      "correctIndex": 3,
+      "explanation": "Matching with replacement allows one control to serve several adopters. Its weight counts each selection.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "为什么1001对只用了567家不同的对照？",
+      "options": [
+        "丢失434行",
+        "所有企业都采用了",
+        "每对有三家",
+        "允许重复选择"
+      ],
+      "correctIndex": 3,
+      "explanation": "有放回匹配允许一家对照企业服务多个采用者，权重记录被选次数。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

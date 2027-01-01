@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "phu-phi-don-hang-nho",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2027-01-01T16:29:01+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Vì sao ứng dụng giao đồ ăn thu phụ phí đơn hàng nhỏ?",
+    "en": "Why food delivery apps charge a small order fee",
+    "zh": "外卖平台为什么收小额订单附加费？"
+  },
+  "excerpt": {
+    "vi": "Tách chi phí theo đơn và khoản thu theo giá món để hiểu phụ phí, rồi so tổng tiền trước và sau khi thêm món vào giỏ.",
+    "en": "Separate order-level costs from revenue tied to food prices and compare checkout totals before adding an item to remove a fee.",
+    "zh": "拆分每单成本与按餐价计算的收入，再比较加购前后总金额，判断免除附加费能否省钱。"
+  },
+  "tldr": {
+    "vi": "Giỏ hàng có phần cơm 45.000 đồng và phụ phí đơn nhỏ 8.000 đồng. Ứng dụng gợi ý thêm món 15.000 đồng để bỏ phụ phí. Người mua sẽ trả ít hơn hay chỉ nhận thêm đồ ăn?",
+    "en": "A rice bowl costs 45,000 dong and carries an 8,000 small order fee. The app suggests adding a 15,000 side to remove the fee. Will the customer pay less or simply receive more food?",
+    "zh": "一份饭4.5万越南盾，另收8000小额订单费。平台建议加购1.5万的小菜免掉费用。顾客最终会少付钱吗？"
+  },
+  "seo": {
+    "title": {
+      "vi": "Vì sao ứng dụng giao đồ ăn thu phụ phí đơn hàng nhỏ?",
+      "en": "Why food delivery apps charge a small order fee",
+      "zh": "外卖平台为什么收小额订单附加费？"
+    },
+    "description": {
+      "vi": "Tách chi phí theo đơn và khoản thu theo giá món để hiểu phụ phí, rồi so tổng tiền trước và sau khi thêm món vào giỏ.",
+      "en": "Separate order-level costs from revenue tied to food prices and compare checkout totals before adding an item to remove a fee.",
+      "zh": "拆分每单成本与按餐价计算的收入，再比较加购前后总金额，判断免除附加费能否省钱。"
+    }
+  },
+  "featured_image": {
+    "file": "phu-phi-don-hang-nho-cover.webp",
+    "alt": {
+      "vi": "Túi thức ăn nhỏ trên cân cạnh tiền xu và xe giao hàng",
+      "en": "Small takeaway bag on scales beside coins and a delivery scooter",
+      "zh": "天平上的外卖袋旁有硬币和配送车"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Thêm món 15.000 đồng và bỏ phụ phí 8.000 đồng làm tổng tiền thay đổi thế nào?",
+        "a": "Chi thêm 15.000 đồng nhưng tiết kiệm 8.000 đồng phí, chênh lệch ròng là 7.000 đồng."
+      }
+    ],
+    "en": [
+      {
+        "q": "How does adding 15,000 and removing an 8,000 fee change the bill?",
+        "a": "The extra item costs 15,000 and removes 8,000 in fees, leaving an increase of 7,000."
+      }
+    ],
+    "zh": [
+      {
+        "q": "加购1.5万并免除8000费用后总额怎样变化？",
+        "a": "新增餐费减去免除的费用，净增加7000越南盾。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Các khoản phí áp dụng cho đơn hàng",
+        "publisher": "Uber Eats",
+        "url": "https://help.uber.com/en-GB/ubereats/stores/article/what-fees-may-apply-to-my-order?nodeId=09aa192c-e457-49de-9c96-77c0e5a13a9c",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "What fees may apply to my order?",
+        "publisher": "Uber Eats",
+        "url": "https://help.uber.com/en-GB/ubereats/stores/article/what-fees-may-apply-to-my-order?nodeId=09aa192c-e457-49de-9c96-77c0e5a13a9c",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "订单可能涉及的费用",
+        "publisher": "Uber Eats",
+        "url": "https://help.uber.com/en-GB/ubereats/stores/article/what-fees-may-apply-to-my-order?nodeId=09aa192c-e457-49de-9c96-77c0e5a13a9c",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Thêm món 15.000 đồng và bỏ phụ phí 8.000 đồng làm tổng tiền thay đổi thế nào?",
+      "options": [
+        "Giảm 8.000 đồng",
+        "Không đổi",
+        "Tăng 7.000 đồng",
+        "Tăng 15.000 đồng"
+      ],
+      "correctIndex": 2,
+      "explanation": "Chi thêm 15.000 đồng nhưng tiết kiệm 8.000 đồng phí, chênh lệch ròng là 7.000 đồng.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "How does adding 15,000 and removing an 8,000 fee change the bill?",
+      "options": [
+        "Down 8,000",
+        "No change",
+        "Up 7,000",
+        "Up 15,000"
+      ],
+      "correctIndex": 2,
+      "explanation": "The extra item costs 15,000 and removes 8,000 in fees, leaving an increase of 7,000.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "加购1.5万并免除8000费用后总额怎样变化？",
+      "options": [
+        "减少8000",
+        "不变",
+        "增加7000",
+        "增加15000"
+      ],
+      "correctIndex": 2,
+      "explanation": "新增餐费减去免除的费用，净增加7000越南盾。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

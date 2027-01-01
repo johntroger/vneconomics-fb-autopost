@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "breadcrumb-seo",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2027-01-01T16:29:01+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Breadcrumb là gì? Cách tạo đường dẫn điều hướng hỗ trợ SEO",
+    "en": "How breadcrumbs help shoppers navigate a site and support SEO",
+    "zh": "面包屑导航是什么？如何兼顾浏览体验和搜索优化？"
+  },
+  "excerpt": {
+    "vi": "Tổ chức đường dẫn phân cấp cho trang sản phẩm, khai báo BreadcrumbList và kiểm tra liên kết để khách quay lại đúng danh mục.",
+    "en": "Design a useful category trail, add BreadcrumbList markup and test the links customers use to compare related products.",
+    "zh": "设计商品分类路径，配置面包屑结构化数据并检查每一级链接，让顾客方便地返回同类商品页面。"
+  },
+  "tldr": {
+    "vi": "Khách vào thẳng trang một đôi giày từ Google. Họ muốn xem các mẫu cùng loại nhưng nút quay lại đưa họ về kết quả tìm kiếm. Một dãy liên kết ngắn ngay trên tên sản phẩm có thể giải quyết việc này.",
+    "en": "A shopper lands on a running shoe from Google. They want to compare similar models, but the back button returns them to search results. A short trail above the product name gives them another route.",
+    "zh": "顾客从谷歌直接进入一双跑鞋的详情页，想比较同类款式，按返回却回到了搜索结果。商品名称上方的导航路径能提供另一个入口。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Breadcrumb là gì? Cách tạo đường dẫn điều hướng hỗ trợ SEO",
+      "en": "How breadcrumbs help shoppers navigate a site and support SEO",
+      "zh": "面包屑导航是什么？如何兼顾浏览体验和搜索优化？"
+    },
+    "description": {
+      "vi": "Tổ chức đường dẫn phân cấp cho trang sản phẩm, khai báo BreadcrumbList và kiểm tra liên kết để khách quay lại đúng danh mục.",
+      "en": "Design a useful category trail, add BreadcrumbList markup and test the links customers use to compare related products.",
+      "zh": "设计商品分类路径，配置面包屑结构化数据并检查每一级链接，让顾客方便地返回同类商品页面。"
+    }
+  },
+  "featured_image": {
+    "file": "breadcrumb-seo-cover.webp",
+    "alt": {
+      "vi": "Đường dẫn từ trang chủ qua danh mục giày đến một đôi giày thể thao",
+      "en": "A trail from a home icon through a shoe category to a sneaker",
+      "zh": "从首页经鞋类目录到运动鞋的导航路径"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Cấp ngay trước Mẫu A nên đưa khách đến đâu?",
+        "a": "Cấp cha gần nhất giúp người xem so sánh các sản phẩm cùng loại."
+      }
+    ],
+    "en": [
+      {
+        "q": "Where should the parent link above Model A lead?",
+        "a": "The nearest parent helps shoppers compare other products of the same type."
+      }
+    ],
+    "zh": [
+      {
+        "q": "甲款的直接上级链接应指向哪里？",
+        "a": "最近一级分类便于顾客比较同类商品。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Đánh dấu đường dẫn phân cấp",
+        "publisher": "Google Search Central",
+        "url": "https://developers.google.com/search/docs/appearance/structured-data/breadcrumb",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Breadcrumb structured data",
+        "publisher": "Google Search Central",
+        "url": "https://developers.google.com/search/docs/appearance/structured-data/breadcrumb",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "面包屑导航结构化数据",
+        "publisher": "Google Search Central",
+        "url": "https://developers.google.com/search/docs/appearance/structured-data/breadcrumb",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Cấp ngay trước Mẫu A nên đưa khách đến đâu?",
+      "options": [
+        "Lịch sử trình duyệt",
+        "Trang thanh toán",
+        "Danh mục giày chạy bộ",
+        "Mã quảng cáo"
+      ],
+      "correctIndex": 2,
+      "explanation": "Cấp cha gần nhất giúp người xem so sánh các sản phẩm cùng loại.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "Where should the parent link above Model A lead?",
+      "options": [
+        "Browser history",
+        "Checkout",
+        "Running shoes category",
+        "Campaign code"
+      ],
+      "correctIndex": 2,
+      "explanation": "The nearest parent helps shoppers compare other products of the same type.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "甲款的直接上级链接应指向哪里？",
+      "options": [
+        "浏览历史",
+        "结账页",
+        "跑鞋分类",
+        "广告编号"
+      ],
+      "correctIndex": 2,
+      "explanation": "最近一级分类便于顾客比较同类商品。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

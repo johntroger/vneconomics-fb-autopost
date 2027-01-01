@@ -1,0 +1,10 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "Wide landscape 1.91:1 editorial illustration of a researcher balancing different sized groups of small shop icons on scales with an abstract dot plot behind. Premium layered cut paper illustration, warm ivory navy teal coral amber, subtle grain, soft dimensional shadows. Center crop safe. No words, numbers, logos or watermark.",
+  "output": "images/ai-trong-so-iptw-cover.webp",
+  "width": 1200,
+  "height": 630,
+  "quality": 83,
+  "bytes": 149398,
+  "format": "WebP"
+}

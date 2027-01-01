@@ -1,0 +1,40 @@
+<p>How much should a non-adopter count if it looks very similar to firms already using AI? Instead of selecting individual pairs, we can weight every control in the comparison group.</p>
+<h2>Keep the matching study’s target</h2>
+<p>For the ATT, assign every adopter weight one. A control with propensity score p receives p/(1−p). A score of 0.8 gives weight four, while 0.2 gives 0.25. These odds weights target the adopter population. Switching to full-population weights would change the question when comparing results with matching.</p>
+<h2>How to check</h2>
+<p>The largest control weight is 4.473. Effective sample size equals the squared sum of weights divided by the sum of squared weights. It reaches 889.55 among 1,499 controls. The weighted gap is 6.236 points compared with 6.540 after matching. Cap control weights at their 99th percentile of 2.637 as a sensitivity check. Effective size rises to 914.87, but the estimate moves to 6.353 and the absolute standardized budget difference rises from 0.0265 to 0.0292. Report both specifications.</p>
+<p>Both methods target the ATT for 1,001 adopters. Their highest score of 0.852 exceeds the control maximum of 0.817. Weighting cannot supply missing controls. These point estimates do not quantify uncertainty. Causal interpretation also requires adequate overlap and no residual unmeasured confounding after adjustment.</p><table><tr><th>Method</th><th>Score_gap</th></tr><tr><td>Raw</td><td>12.011</td></tr><tr><td>PSM</td><td>6.540</td></tr><tr><td>IPTW</td><td>6.236</td></tr><tr><td>Capped_P99</td><td>6.353</td></tr></table>
+<figure><img src="images/ai-trong-so-iptw-model.webp" alt="Love plot of five baseline variables. Open circles show raw gaps, triangles PSM and solid dots IPTW. Vertical guide at 0.1."><figcaption>Love plot of five baseline variables. Open circles show raw gaps, triangles PSM and solid dots IPTW. Vertical guide at 0.1.</figcaption></figure>
+<h2>Practice in R</h2><p><a href="https://raw.githubusercontent.com/johntroger/vneconomics-fb-autopost/main/content/incoming/ai-ghep-cap-psm/demo20.csv">Download simulated data as demo20.csv</a></p><p>Each row is a simulated small or medium firm. id identifies the firm, staff counts employees, retail is one for retail and zero for services, budget is monthly marketing spend in millions of dong and digital measures digital capability. The business index is recorded before and after adoption. The ai flag equals one for adopters and zero otherwise.</p><p>Save the file in the R working directory and run the following code.</p><pre><code>d = read.csv("demo20.csv")
+stopifnot(nrow(d)==2500, !anyNA(d), !anyDuplicated(d$id))
+x = d[c("staff","retail","budget","digital","before")]
+p = fitted(glm(ai ~ staff+retail+budget+digital+before,
+               family=binomial(),data=d))
+A = which(d$ai==1)
+C = which(d$ai==0)
+j = sapply(A,function(i) C[which.min(abs(p[C]-p[i]))])
+w0 = rep(1,length(C))
+wm = tabulate(match(j,C),nbins=length(C))
+gap = function(v,w) mean(v[A])-weighted.mean(v[C],w)
+bal = function(w) sapply(x,function(v) abs(gap(v,w))/sd(v[A]))
+att = function(w) gap(d$after,w)
+print(c(users=length(A),controls=length(C),matched=sum(wm&gt;0),
+        max_gap=max(abs(p[A]-p[j])),raw=att(w0),PSM=att(wm)))
+print(sapply(list(A,C),function(i) range(p[i])))
+print(cbind(raw=bal(w0),PSM=bal(wm)))
+w = p[C]/(1-p[C])
+ess = function(v) sum(v)^2/sum(v^2)
+wc = pmin(w,quantile(w,.99))
+print(c(IPTW=att(w),max_w=max(w),ESS=ess(w),
+        cap=unname(quantile(w,.99)),capped=att(wc),ESS_cap=ess(wc)))
+B = cbind(raw=bal(w0),PSM=bal(wm),IPTW=bal(w),cap=bal(wc))
+print(round(B,4))
+par(mar=c(4,7,1,1),las=1)
+matplot(B[,1:3],1:5,type="n",yaxt="n",xlim=c(0,max(B)+.06),
+        xlab="|SMD|",ylab="")
+axis(2,at=1:5,labels=rownames(B))
+abline(v=.1,lty=2)
+for(k in 1:3) points(B[,k],1:5+(k-2)*.13,pch=c(1,17,16)[k],
+                     col=c("#444444","#C24620","#096876")[k],cex=1.4)</code></pre><h2>Prompts for AI review</h2><p>Ask AI for the ATT weights and verify them at p = 0.8. Then ask how the 99th percentile cap changes effective size, balance and the estimated gap. Check the IPTW and cap columns in R.</p>
+<h2>Related reading</h2>
+<ul><li><a href="https://vneconomics.com/en/ai-ghep-cap-psm/">AI-assisted propensity score matching in R</a></li><li><a href="https://vneconomics.com/en/ai-bien-cong-cu-2sls/">Using AI to explore endogeneity and instrumental variables in R</a></li></ul>

@@ -1,0 +1,34 @@
+<p>Firms using AI in marketing score 12.01 points higher on a subsequent business performance index. They also started with stronger digital capabilities. Propensity score matching builds a comparison group with more similar baseline characteristics.</p>
+<h2>Select covariates before inspecting outcomes</h2>
+<p>The target is the average treatment effect on the treated, or ATT, for 1,001 adopters. A logistic regression estimates adoption probabilities using five pre-adoption characteristics. Exclude the later outcome. For each adopter choose the closest probability among 1,499 controls. Allow controls to be reused. This produces 1,001 pairs but only 567 distinct controls.</p>
+<h2>How to check</h2>
+<p>Scores range from 0.080 to 0.852 among adopters and 0.059 to 0.817 among controls. Some adopters exceed the control range. The largest within-pair distance is 0.0345. This exercise uses no distance cutoff to retain all adopters. In an applied study inspect distant pairs and explain how restricting the sample changes the target population. The mean matched gap is 6.54 points.</p>
+<p>The table reports absolute standardized mean differences (SMD), dividing each mean gap by the original adopter standard deviation, including for the binary indicator. Use 0.1 as a screening guide. The simulated effect is six points. Good balance cannot rule out unmeasured confounding such as management quality.</p><table><tr><th>Variable</th><th>Raw</th><th>PSM</th></tr><tr><td>staff</td><td>0.3213</td><td>0.0452</td></tr><tr><td>retail</td><td>0.1968</td><td>0.0510</td></tr><tr><td>budget</td><td>0.2522</td><td>0.0525</td></tr><tr><td>digital</td><td>0.5303</td><td>0.0031</td></tr><tr><td>before</td><td>0.2678</td><td>0.0302</td></tr></table>
+<figure><img src="images/ai-ghep-cap-psm-model.webp" alt="Score distributions before matching on the left and after matching on the right. Solid for adopters and dashed for controls."><figcaption>Score distributions before matching on the left and after matching on the right. Solid for adopters and dashed for controls.</figcaption></figure>
+<h2>Practice in R</h2><p><a href="https://raw.githubusercontent.com/johntroger/vneconomics-fb-autopost/main/content/incoming/ai-ghep-cap-psm/demo20.csv">Download simulated data as demo20.csv</a></p><p>Each row is a simulated small or medium firm. id identifies the firm, staff counts employees, retail is one for retail and zero for services, budget is monthly marketing spend in millions of dong and digital measures digital capability. The business index is recorded before and after adoption. The ai flag equals one for adopters and zero otherwise.</p><p>Save the file in the R working directory and run the following code.</p><pre><code>d = read.csv("demo20.csv")
+stopifnot(nrow(d)==2500, !anyNA(d), !anyDuplicated(d$id))
+x = d[c("staff","retail","budget","digital","before")]
+p = fitted(glm(ai ~ staff+retail+budget+digital+before,
+               family=binomial(),data=d))
+A = which(d$ai==1)
+C = which(d$ai==0)
+j = sapply(A,function(i) C[which.min(abs(p[C]-p[i]))])
+w0 = rep(1,length(C))
+wm = tabulate(match(j,C),nbins=length(C))
+gap = function(v,w) mean(v[A])-weighted.mean(v[C],w)
+bal = function(w) sapply(x,function(v) abs(gap(v,w))/sd(v[A]))
+att = function(w) gap(d$after,w)
+print(c(users=length(A),controls=length(C),matched=sum(wm&gt;0),
+        max_gap=max(abs(p[A]-p[j])),raw=att(w0),PSM=att(wm)))
+print(sapply(list(A,C),function(i) range(p[i])))
+print(cbind(raw=bal(w0),PSM=bal(wm)))
+bins = seq(0,1,.05)
+share = function(i) hist(p[i],breaks=bins,plot=FALSE)$counts/length(i)
+par(mfrow=c(1,2))
+for(g in list(C,j)){
+  matplot(bins[-1]-.025,cbind(share(A),share(g)),type="b",
+          pch=c(16,1),lty=1:2,lwd=2,col=c("#096876","#C24620"),
+          xlim=c(0,1),ylim=c(0,.2),xlab="Score",ylab="Share")
+}</code></pre><h2>Prompts for AI review</h2><p>Ask AI to classify variables by measurement time and flag any that should stay out of matching. Then ask which variable remains most imbalanced and why repeated controls matter. Check the PSM column and distinct control count.</p>
+<h2>Related reading</h2>
+<ul><li><a href="https://vneconomics.com/en/ai-trong-so-iptw/">AI-assisted IPTW and covariate balance checks in R</a></li><li><a href="https://vneconomics.com/en/ai-hoi-quy-tuyen-tinh/">AI and multiple linear regression: Which predictor stands out?</a></li></ul>
