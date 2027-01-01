@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T00:12:05.065Z",
+  "updatedAt": "2027-01-01T00:27:23.773Z",
   "items": [
     {
       "slug": "y-nghia-thong-ke-tac-dong-thuc-te",
@@ -468,6 +468,53 @@
           ],
           "correctIndex": 3,
           "explanation": "两者相减得到28个百分点，相对降幅则约为34%。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "ty-le-ban-het-sell-through",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "Nhập 1.000 sản phẩm, bán 700 có phải là thành công?",
+        "en": "Is selling 700 of 1,000 units a success?",
+        "zh": "进货一千件卖掉七百件就算成功吗？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Nhóm cỡ phổ biến bán được bao nhiêu phần trăm?",
+          "options": [
+            "70%",
+            "32,5%",
+            "95%",
+            "58,3%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Nhóm này bán 570 trên 600 đôi, tương ứng 95%.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "What is sell-through for the popular sizes?",
+          "options": [
+            "70%",
+            "32.5%",
+            "95%",
+            "58.3%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Selling 570 of the 600 pairs in this group gives 95%.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "热门尺码售罄率是多少？",
+          "options": [
+            "70%",
+            "32.5%",
+            "95%",
+            "58.3%"
+          ],
+          "correctIndex": 2,
+          "explanation": "该组600双卖出570双，售罄率为95%。",
           "diagnosticTag": "nham-lan-khai-niem"
         }
       }
@@ -5126,6 +5173,53 @@
       }
     },
     {
+      "slug": "luong-tu-hoa-mo-hinh-ai",
+      "pillar_slug": "ai-cong-nghe",
+      "title": {
+        "vi": "Vì sao mô hình AI 7 tỷ tham số có thể chạy trên máy cá nhân?",
+        "en": "How a seven-billion-parameter AI model can run on a laptop",
+        "zh": "七十亿参数的人工智能模型为什么能在电脑上运行？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Bảy tỷ trọng số 4 bit chiếm tối thiểu bao nhiêu GB theo phép tính lý tưởng?",
+          "options": [
+            "3,5 GB",
+            "7 GB",
+            "14 GB",
+            "28 GB"
+          ],
+          "correctIndex": 0,
+          "explanation": "Bảy tỷ nhân bốn bit rồi chia tám bằng 3,5 tỷ byte, chưa tính bộ nhớ phụ.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "How much idealized storage do seven billion four-bit weights require?",
+          "options": [
+            "3.5 GB",
+            "7 GB",
+            "14 GB",
+            "28 GB"
+          ],
+          "correctIndex": 0,
+          "explanation": "Seven billion times four bits divided by eight gives 3.5 billion bytes before overhead.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "七十亿个四位权重的理想存储空间是多少？",
+          "options": [
+            "3.5GB",
+            "7GB",
+            "14GB",
+            "28GB"
+          ],
+          "correctIndex": 0,
+          "explanation": "七十亿乘四再除以八等于三十五亿字节，尚未计入额外开销。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
       "slug": "local-seo-nhieu-chi-nhanh",
       "pillar_slug": "digital-marketing",
       "title": {
@@ -7241,6 +7335,53 @@
       }
     },
     {
+      "slug": "google-doi-tieu-de-seo",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "Vì sao Google đổi tiêu đề bài viết trên kết quả tìm kiếm?",
+        "en": "Why Google changes your title in search results",
+        "zh": "为什么谷歌搜索结果会改写网页标题？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Khi tiêu đề hiển thị vẫn là khuyến mãi cũ, nên kiểm tra gì đầu tiên?",
+          "options": [
+            "Màu chân trang",
+            "Giá quảng cáo",
+            "H1 và chữ nổi bật",
+            "Số đơn hàng"
+          ],
+          "correctIndex": 2,
+          "explanation": "H1 và chữ nổi bật có thể vẫn chứa thông điệp cũ dù thẻ title đã đổi.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "Where should you look first when an old offer persists?",
+          "options": [
+            "Footer color",
+            "Advertising bids",
+            "H1 and prominent text",
+            "Order count"
+          ],
+          "correctIndex": 2,
+          "explanation": "The main heading and prominent text can retain the old message after the title element changes.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "旧促销标题仍然出现时先检查什么？",
+          "options": [
+            "页脚颜色",
+            "广告出价",
+            "一级标题和醒目文字",
+            "订单数量"
+          ],
+          "correctIndex": 2,
+          "explanation": "即使标题元素已经更新，一级标题和醒目文字仍可能留有旧信息。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
       "slug": "gmv-va-take-rate",
       "pillar_slug": "kinh-te-so",
       "title": {
@@ -7899,6 +8040,53 @@
       }
     },
     {
+      "slug": "do-tre-chuyen-doi",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "Quảng cáo hôm nay chưa ra đơn, có nên tắt ngay?",
+        "en": "Should you stop an ad with no orders on its first day?",
+        "zh": "广告首日没有订单，应该立即停投吗？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Chi phí mỗi đơn sau bảy ngày trong ví dụ là bao nhiêu?",
+          "options": [
+            "200.000 đồng",
+            "500.000 đồng",
+            "2 triệu đồng",
+            "100.000 đồng"
+          ],
+          "correctIndex": 0,
+          "explanation": "Hai triệu đồng chia mười đơn của cùng nhóm lượt nhấp bằng 200.000 đồng mỗi đơn.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "What is cost per order at day seven?",
+          "options": [
+            "200,000 dong",
+            "500,000 dong",
+            "Two million dong",
+            "100,000 dong"
+          ],
+          "correctIndex": 0,
+          "explanation": "Two million dong divided by ten orders from the same click cohort gives 200,000 per order.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "示例中第七天每单成本是多少？",
+          "options": [
+            "20万越南盾",
+            "50万越南盾",
+            "200万越南盾",
+            "10万越南盾"
+          ],
+          "correctIndex": 0,
+          "explanation": "同一组点击花费200万，除以十单得到每单20万。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
       "slug": "do-nhat-tri-giua-nguoi-danh-gia",
       "pillar_slug": "nghien-cuu-khoa-hoc",
       "title": {
@@ -8228,6 +8416,53 @@
       }
     },
     {
+      "slug": "chuyen-doi-ngoai-tuyen",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "Khách nhấp quảng cáo rồi mua tại cửa hàng, đo thế nào?",
+        "en": "How to measure ad clicks that lead to in-store purchases",
+        "zh": "顾客点击广告后到店购买，如何衡量线下转化？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Ghép được 12 trong 15 hóa đơn thì tỷ lệ ghép là bao nhiêu?",
+          "options": [
+            "30%",
+            "37,5%",
+            "100%",
+            "80%"
+          ],
+          "correctIndex": 3,
+          "explanation": "Mẫu số là 15 hóa đơn thực tế. Bốn mươi lịch hẹn thuộc một bước khác.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "What is the match rate for 12 of 15 receipts?",
+          "options": [
+            "30%",
+            "37.5%",
+            "100%",
+            "80%"
+          ],
+          "correctIndex": 3,
+          "explanation": "The denominator is the 15 actual receipts. The 40 appointments belong to a different stage.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "15张小票中匹配12张，匹配率是多少？",
+          "options": [
+            "30%",
+            "37.5%",
+            "100%",
+            "80%"
+          ],
+          "correctIndex": 3,
+          "explanation": "分母是15张实际小票，40次预约属于另一个环节。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
       "slug": "chon-quy-trinh-tu-dong-hoa",
       "pillar_slug": "kinh-te-so",
       "title": {
@@ -8318,6 +8553,53 @@
           "correctIndex": 0,
           "explanation": "16除以20等于80%，衡量的是此次检索覆盖率。",
           "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
+      "slug": "chi-phi-tich-diem",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "Chương trình tích điểm khách hàng thực sự tốn bao nhiêu?",
+        "en": "What does a customer loyalty program actually cost?",
+        "zh": "顾客积分奖励计划究竟要花多少钱？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Bao nhiêu điểm đã thực sự hết hạn tại ngày chốt?",
+          "options": [
+            "40.000",
+            "10.000",
+            "30.000",
+            "60.000"
+          ],
+          "correctIndex": 1,
+          "explanation": "Trong 40.000 điểm chưa đổi, 30.000 vẫn còn hiệu lực nên mới có 10.000 điểm hết hạn.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "How many points have actually expired on the reporting date?",
+          "options": [
+            "40,000",
+            "10,000",
+            "30,000",
+            "60,000"
+          ],
+          "correctIndex": 1,
+          "explanation": "Of 40,000 unredeemed points, 30,000 are still valid, leaving 10,000 expired.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "统计日真正过期的积分有多少？",
+          "options": [
+            "4万",
+            "1万",
+            "3万",
+            "6万"
+          ],
+          "correctIndex": 1,
+          "explanation": "未兑换的4万分中还有3万分有效，因此只有1万分已到期。",
+          "diagnosticTag": "nham-lan-khai-niem"
         }
       }
     },
@@ -8745,6 +9027,53 @@
       }
     },
     {
+      "slug": "ban-hang-dat-truoc",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "Bán hàng đặt trước giúp giảm rủi ro sản xuất thế nào?",
+        "en": "How preorders can reduce production risk",
+        "zh": "预售怎样帮助商家降低生产风险？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Nếu 15% trong 300 đơn bị hủy thì còn bao nhiêu đơn?",
+          "options": [
+            "285",
+            "300",
+            "45",
+            "255"
+          ],
+          "correctIndex": 3,
+          "explanation": "Có 45 đơn hủy nên số đơn còn lại là 255.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "How many orders remain if 15% of 300 cancel?",
+          "options": [
+            "285",
+            "300",
+            "45",
+            "255"
+          ],
+          "correctIndex": 3,
+          "explanation": "There are 45 cancellations, leaving 255 orders.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "300份订单取消15%后剩多少份？",
+          "options": [
+            "285",
+            "300",
+            "45",
+            "255"
+          ],
+          "correctIndex": 3,
+          "explanation": "取消45份后剩余255份。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
       "slug": "an-do-the-sinh-trac-chi-tra-cong",
       "pillar_slug": "kinh-te-so",
       "title": {
@@ -9168,6 +9497,53 @@
       }
     },
     {
+      "slug": "ai-sem-da-nhom",
+      "pillar_slug": "nghien-cuu-khoa-hoc",
+      "title": {
+        "vi": "SEM đa nhóm với AI: So sánh hệ số đường dẫn bằng lavaan",
+        "en": "AI-assisted multigroup SEM to compare path coefficients",
+        "zh": "借助人工智能比较多组结构方程模型的路径系数"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Cần áp thêm ràng buộc nào để kiểm định riêng H4?",
+          "options": [
+            "Khóa cả năm đường",
+            "Xóa biến S",
+            "Cho hai hệ số T → I bằng nhau",
+            "Gộp hai nhóm"
+          ],
+          "correctIndex": 2,
+          "explanation": "Hai mô hình giữ cùng phần đo lường và chỉ khác một ràng buộc về hệ số gốc T → I.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "Which additional constraint tests H4 alone?",
+          "options": [
+            "Constrain all five paths",
+            "Remove S",
+            "Equal T → I coefficients",
+            "Pool both groups"
+          ],
+          "correctIndex": 2,
+          "explanation": "The models share the same measurement constraints and differ only in equality of the unstandardized T → I coefficient.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "只检验第四条路径应增加什么约束？",
+          "options": [
+            "约束全部五条路径",
+            "删除满意度",
+            "两组信任到意愿的系数相等",
+            "合并两组"
+          ],
+          "correctIndex": 2,
+          "explanation": "两个模型保持相同的测量约束，只改变信任到意愿的原始系数是否相等。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
       "slug": "ai-sang-loc-tai-lieu-khoa-hoc",
       "pillar_slug": "nghien-cuu-khoa-hoc",
       "title": {
@@ -9258,6 +9634,53 @@
           "correctIndex": 0,
           "explanation": "查准率的分母是系统标出的全部图片对。",
           "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
+      "slug": "ai-phan-tich-sem",
+      "pillar_slug": "nghien-cuu-khoa-hoc",
+      "title": {
+        "vi": "Dùng AI phân tích mô hình cấu trúc tuyến tính SEM với lavaan",
+        "en": "AI-assisted structural equation modeling with lavaan",
+        "zh": "用人工智能辅助拟合与解读结构方程模型"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Hệ số chuẩn hóa của đường S tới I là bao nhiêu?",
+          "options": [
+            "0,459",
+            "0,464",
+            "0,272",
+            "0,478"
+          ],
+          "correctIndex": 3,
+          "explanation": "H5 có β bằng 0,478. Giá trị 0,459 là hệ số chưa chuẩn hóa và 0,464 là R² của I.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "What is the standardized path coefficient from S to I?",
+          "options": [
+            "0.459",
+            "0.464",
+            "0.272",
+            "0.478"
+          ],
+          "correctIndex": 3,
+          "explanation": "H5 has a standardized coefficient of 0.478. The raw estimate is 0.459 and the R² for I is 0.464.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "从满意度到持续使用意愿的标准化系数是多少？",
+          "options": [
+            "0.459",
+            "0.464",
+            "0.272",
+            "0.478"
+          ],
+          "correctIndex": 3,
+          "explanation": "第五条路径的标准化系数为0.478，原始系数为0.459，结果变量的解释率为0.464。",
+          "diagnosticTag": "nham-lan-khai-niem"
         }
       }
     },
@@ -9633,6 +10056,53 @@
           ],
           "correctIndex": 2,
           "explanation": "两端之和为6，减去2得到4。缺失代码不参与运算。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
+      "slug": "ai-json-schema",
+      "pillar_slug": "ai-cong-nghe",
+      "title": {
+        "vi": "Dùng JSON Schema để phần mềm đọc được kết quả AI",
+        "en": "Using JSON Schema to make AI output usable by software",
+        "zh": "如何用JSON Schema让软件读取人工智能的输出？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Điều gì phát hiện được quy cách nhập sai dù cả hai trường là số nguyên?",
+          "options": [
+            "Chỉ kiểm tra cú pháp JSON",
+            "Đối chiếu danh mục hàng",
+            "Đổi thứ tự khóa",
+            "Đổi tên tệp"
+          ],
+          "correctIndex": 1,
+          "explanation": "Đối chiếu quy cách trong danh mục với đơn vị khách yêu cầu giúp phát hiện sai nghĩa mà kiểm tra kiểu bỏ qua.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "Which check can catch an incorrect pack size when both fields contain integers?",
+          "options": [
+            "Check JSON syntax only",
+            "Compare with the catalog",
+            "Reorder the keys",
+            "Rename the file"
+          ],
+          "correctIndex": 1,
+          "explanation": "Matching catalog packaging with the requested unit catches meaning errors that a type check misses.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "两个字段都是整数时，哪项检查能发现规格错误？",
+          "options": [
+            "仅检查语法",
+            "核对商品目录",
+            "调整键顺序",
+            "修改文件名"
+          ],
+          "correctIndex": 1,
+          "explanation": "对照商品目录中的包装规格和顾客要求的单位，可以发现类型校验遗漏的语义错误。",
           "diagnosticTag": "bay-ky-thuat"
         }
       }
