@@ -1,0 +1,46 @@
+<p>Region 1 exceeds its synthetic control by about 8.25 billion dong per month. Could untreated regions show similar gaps? How much does the estimate depend on any single donor?</p>
+<h2>Assign a placebo to each of 29 regions</h2>
+<p>For each region from 2 to 30, pretend the programme began in month 37. Refit using the other 28 untreated regions, excluding region 1 to keep the intervention out of placebo controls. Root mean squared prediction error is the square root of the average squared gap. For region 1 it rises from 0.818 to 8.288 billion dong. The unrounded post-to-pre ratio is 10.135 versus a maximum of 2.218 across placebos.</p>
+<h2>How to check</h2>
+<p>Including region 1, one of 30 ratios meets or exceeds the observed value. Treat this as a descriptive rank. The simulation constructs region 1 differently and donor pools are asymmetric. The rank gives no 3.33% probability that the policy failed. Tiny denominators can also inflate ratios. Next remove each donor with weight above 0.000001 in turn and refit all weights. Average gaps range from 7.768 to 9.019 billion dong monthly. Removing region 3 deteriorates pre-policy fit the most.</p>
+<table><tr><th>Omitted</th><th>Pre RMSPE</th><th>Mean post gap</th></tr><tr><td>2</td><td>1.303</td><td>9.019</td></tr><tr><td>3</td><td>1.339</td><td>7.768</td></tr><tr><td>4</td><td>0.905</td><td>8.569</td></tr><tr><td>7</td><td>0.818</td><td>8.170</td></tr><tr><td>8</td><td>0.820</td><td>8.323</td></tr></table>
+<figure><img src="images/ai-kiem-tra-synthetic-control-model.webp" alt="Monthly gaps in billions of dong for region 1 in red and 29 placebos in grey."><figcaption>Monthly gaps in billions of dong for region 1 in red and 29 placebos in grey.</figcaption></figure>
+<h2>Practice in R</h2><p><a href="https://raw.githubusercontent.com/johntroger/vneconomics-fb-autopost/main/content/incoming/ai-synthetic-control/demo17.csv">Download simulated data as demo17.csv</a></p><p>The simulated file has 1,800 rows. Each records a region (1–30), month (1–60) and e-commerce sales in billions of dong. Only region 1 adopts the policy from month 37.</p><p>Save the file in the R working directory. If needed, install the package once with <code>install.packages("quadprog")</code>.</p><pre><code>library(quadprog)
+d = read.csv("demo17.csv")
+stopifnot(nrow(d)==1800, all(table(d$month,d$region)==1))
+Y = matrix(d$sales[order(d$region,d$month)],60,30)
+pre = 1:36
+post = 37:60
+sc = function(i, pool) {
+  X = Y[pre,pool,drop=FALSE]
+  k = length(pool)
+  w = solve.QP(crossprod(X), drop(crossprod(X,Y[pre,i])),
+               cbind(rep(1,k),diag(k)),c(1,rep(0,k)),meq=1)$solution
+  stopifnot(min(w)&gt; -1e-7, abs(sum(w)-1)&lt;1e-7)
+  synth = drop(Y[,pool,drop=FALSE] %*% w)
+  gap = Y[,i]-synth
+  rms = function(t) sqrt(mean(gap[t]^2))
+  list(w=setNames(w,pool), synth=synth, gap=gap,
+       avg=mean(gap[post]), before=rms(pre), after=rms(post),
+       ratio=rms(post)/rms(pre))
+}
+fit = sc(1,2:30)
+print(round(fit$w[fit$w&gt;1e-6],4))
+print(unlist(fit[c("avg","before","after","ratio")]))
+fake = lapply(2:30,function(i) sc(i,setdiff(2:30,i)))
+ratios = sapply(fake,function(z) z$ratio)
+print(c(max_placebo=max(ratios),
+        rank_share=(1+sum(ratios&gt;=fit$ratio))/30))
+ids = as.integer(names(fit$w)[fit$w&gt;1e-6])
+loo = t(sapply(ids,function(j) {
+  z = sc(1,setdiff(2:30,j))
+  c(omit=j, pre=z$before, avg=z$avg)
+}))
+print(loo)
+matplot(1:60,sapply(fake,function(z) z$gap),type="l",
+        col="grey65",lty=1,ylim=range(c(fit$gap,unlist(lapply(fake,function(z) z$gap)))),
+        xlab="month",ylab="gap")
+lines(fit$gap,col="red",lwd=4)
+abline(v=36.5,lty=3)</code></pre><h2>Prompts for AI review</h2><p>Ask AI “Which IDs leave the donor pool in each placebo run?” Then ask “Which omission hurts pre-fit most? Explain why the rank cannot be treated as a causal probability.” Compare with the table and the setdiff calls.</p>
+<h2>Related reading</h2>
+<ul><li><a href="https://vneconomics.com/en/ai-synthetic-control/">AI-assisted synthetic control in R</a></li><li><a href="https://vneconomics.com/en/ai-event-study/">Reading a monthly event study with AI and fixest</a></li></ul>

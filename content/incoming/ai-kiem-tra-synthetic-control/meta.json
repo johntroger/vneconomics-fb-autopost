@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ai-kiem-tra-synthetic-control",
+  "pillar_slug": "nghien-cuu-khoa-hoc",
+  "published_at": "2027-01-01T15:08:41+07:00",
+  "reading_minutes": 5,
+  "title": {
+    "vi": "Dùng AI kiểm tra độ tin cậy của Synthetic Control",
+    "en": "How to stress-test a synthetic control with AI and R",
+    "zh": "如何用人工智能与R检验合成控制结果的稳健性？"
+  },
+  "excerpt": {
+    "vi": "Thực hành giả dược theo không gian, so tỷ số RMSPE và lần lượt bỏ từng địa phương để kiểm tra độ nhạy của đối chứng tổng hợp.",
+    "en": "Run in-space placebos, compare RMSPE ratios and refit after removing individual donors to assess the sensitivity of a synthetic control.",
+    "zh": "逐个地区实施空间安慰剂检验，比较干预前后预测误差之比，再逐一剔除对照地区并重新拟合权重。"
+  },
+  "tldr": {
+    "vi": "Doanh thu địa phương 1 cao hơn đối chứng tổng hợp khoảng 8,25 tỷ đồng mỗi tháng. Hai câu hỏi cần đặt ra là nơi không áp dụng chính sách có chênh lệch tương tự không và kết quả phụ thuộc bao nhiêu vào một địa phương cụ thể?",
+    "en": "Region 1 exceeds its synthetic control by about 8.25 billion dong per month. Could untreated regions show similar gaps? How much does the estimate depend on any single donor?",
+    "zh": "地区1的月销售额比合成对照高约82.5亿越南盾。未实施政策的地区会不会出现类似差距？估计又在多大程度上依赖某一个对照地区？"
+  },
+  "seo": {
+    "title": {
+      "vi": "Dùng AI kiểm tra độ tin cậy của Synthetic Control",
+      "en": "How to stress-test a synthetic control with AI and R",
+      "zh": "如何用人工智能与R检验合成控制结果的稳健性？"
+    },
+    "description": {
+      "vi": "Thực hành giả dược theo không gian, so tỷ số RMSPE và lần lượt bỏ từng địa phương để kiểm tra độ nhạy của đối chứng tổng hợp.",
+      "en": "Run in-space placebos, compare RMSPE ratios and refit after removing individual donors to assess the sensitivity of a synthetic control.",
+      "zh": "逐个地区实施空间安慰剂检验，比较干预前后预测误差之比，再逐一剔除对照地区并重新拟合权重。"
+    }
+  },
+  "featured_image": {
+    "file": "ai-kiem-tra-synthetic-control-cover.webp",
+    "alt": {
+      "vi": "Nhà nghiên cứu soi đường chênh lệch nổi bật giữa các đường giả dược",
+      "en": "Analyst inspecting a prominent gap against multiple placebo paths",
+      "zh": "研究人员观察多条安慰剂曲线中的突出差距"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [
+    {
+      "file": "ai-kiem-tra-synthetic-control-model.webp",
+      "alt": {
+        "vi": "Chênh lệch doanh thu theo tháng, tỷ đồng. Đỏ là địa phương 1, xám là 29 trường hợp giả dược.",
+        "en": "Monthly gaps in billions of dong for region 1 in red and 29 placebos in grey.",
+        "zh": "月销售额差距以十亿越南盾计，红线代表地区1，灰线为29条安慰剂曲线。"
+      },
+      "caption": {
+        "vi": "Chênh lệch doanh thu theo tháng, tỷ đồng. Đỏ là địa phương 1, xám là 29 trường hợp giả dược.",
+        "en": "Monthly gaps in billions of dong for region 1 in red and 29 placebos in grey.",
+        "zh": "月销售额差距以十亿越南盾计，红线代表地区1，灰线为29条安慰剂曲线。"
+      }
+    }
+  ],
+  "faq": {
+    "vi": [
+      {
+        "q": "Vì sao cần xem RMSPE trước can thiệp?",
+        "a": "Tỷ số có thể cao khi đối chứng khớp rất sát ở kỳ đầu. Cần đọc cả hai sai số và đồ thị chênh lệch."
+      }
+    ],
+    "en": [
+      {
+        "q": "Why inspect pre-intervention RMSPE?",
+        "a": "An exceptionally close initial fit can yield a large ratio. Read both errors alongside the gap plot."
+      }
+    ],
+    "zh": [
+      {
+        "q": "为什么要检查干预前的预测均方根误差？",
+        "a": "前期拟合特别好也会导致比值较大，应结合两个时期的误差和差距图判断。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Abadie (2021), Phương pháp đối chứng tổng hợp",
+        "publisher": "Journal of Economic Literature",
+        "url": "https://conference.nber.org/confer/2021/SI2021/Abadie_2021.pdf",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "Tối ưu hóa bậc hai",
+        "publisher": "CRAN",
+        "url": "https://cran.r-project.org/package=quadprog",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Abadie (2021), Using Synthetic Controls",
+        "publisher": "Journal of Economic Literature",
+        "url": "https://conference.nber.org/confer/2021/SI2021/Abadie_2021.pdf",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "Quadratic programming",
+        "publisher": "CRAN",
+        "url": "https://cran.r-project.org/package=quadprog",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "阿巴迪（2021），合成控制法",
+        "publisher": "Journal of Economic Literature",
+        "url": "https://conference.nber.org/confer/2021/SI2021/Abadie_2021.pdf",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "二次规划",
+        "publisher": "CRAN",
+        "url": "https://cran.r-project.org/package=quadprog",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Vì sao cần xem RMSPE trước can thiệp?",
+      "options": [
+        "Để đổi đơn vị tiền",
+        "Để tăng số tháng",
+        "Mẫu số nhỏ có thể làm tỷ số lớn",
+        "Để thay ngày triển khai"
+      ],
+      "correctIndex": 2,
+      "explanation": "Tỷ số có thể cao khi đối chứng khớp rất sát ở kỳ đầu. Cần đọc cả hai sai số và đồ thị chênh lệch.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "Why inspect pre-intervention RMSPE?",
+      "options": [
+        "To convert currencies",
+        "To add more months",
+        "Small denominators can inflate ratios",
+        "To change the start date"
+      ],
+      "correctIndex": 2,
+      "explanation": "An exceptionally close initial fit can yield a large ratio. Read both errors alongside the gap plot.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "为什么要检查干预前的预测均方根误差？",
+      "options": [
+        "换算货币",
+        "增加月份",
+        "分母小可能放大比值",
+        "改变实施日期"
+      ],
+      "correctIndex": 2,
+      "explanation": "前期拟合特别好也会导致比值较大，应结合两个时期的误差和差距图判断。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

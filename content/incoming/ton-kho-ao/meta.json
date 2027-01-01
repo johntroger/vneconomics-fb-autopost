@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ton-kho-ao",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2027-01-01T15:08:41+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Tồn kho ảo là gì? Hệ thống báo còn hàng nhưng kệ đã trống",
+    "en": "Phantom inventory explained when the shelf is empty",
+    "zh": "什么是虚库存？系统显示有货为何货架已空？"
+  },
+  "excerpt": {
+    "vi": "Đối chiếu tồn sổ và tồn thực tế theo từng mã hàng, vị trí và thời điểm để tìm nguyên nhân thiếu hàng trước khi điều chỉnh số liệu.",
+    "en": "Reconcile recorded and physical stock by item, location and time before correcting a balance or accepting more online orders.",
+    "zh": "按商品、库位和时间核对账面库存与实物数量，区分已预留商品和真实短缺，避免重复调整库存。"
+  },
+  "tldr": {
+    "vi": "Ứng dụng bán hàng báo còn sáu hộp cà phê. Nhân viên không tìm thấy hộp nào tại kệ. Nếu vội chỉnh tồn về 0, cửa hàng có thể đặt thêm hàng trong lúc sáu hộp vẫn nằm ở khu nhận hàng.",
+    "en": "The shopping app lists six boxes of coffee. A picker finds none on the shelf. Resetting the balance to zero could trigger another purchase while six boxes are still sitting in receiving.",
+    "zh": "购物应用显示还有六盒咖啡，拣货员却在货架上找不到。若立即清零，六盒货可能还在收货区，系统却已触发补货。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Tồn kho ảo là gì? Hệ thống báo còn hàng nhưng kệ đã trống",
+      "en": "Phantom inventory explained when the shelf is empty",
+      "zh": "什么是虚库存？系统显示有货为何货架已空？"
+    },
+    "description": {
+      "vi": "Đối chiếu tồn sổ và tồn thực tế theo từng mã hàng, vị trí và thời điểm để tìm nguyên nhân thiếu hàng trước khi điều chỉnh số liệu.",
+      "en": "Reconcile recorded and physical stock by item, location and time before correcting a balance or accepting more online orders.",
+      "zh": "按商品、库位和时间核对账面库存与实物数量，区分已预留商品和真实短缺，避免重复调整库存。"
+    }
+  },
+  "featured_image": {
+    "file": "ton-kho-ao-cover.webp",
+    "alt": {
+      "vi": "Nhân viên so kệ trống với máy tính bảng hiển thị một kiện hàng",
+      "en": "Worker comparing an empty shelf with a tablet showing a box",
+      "zh": "员工对照空货架和显示有货的平板电脑"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Sổ ghi sáu, đếm được hai đã giữ chỗ. Tồn sổ cao hơn bao nhiêu?",
+        "a": "Hai hộp giữ chỗ vẫn có mặt trong kho nên chênh lệch vật lý là bốn hộp."
+      }
+    ],
+    "en": [
+      {
+        "q": "Six recorded and two physically reserved means what overstatement?",
+        "a": "Both reserved boxes are physically present. The records exceed the count by four."
+      }
+    ],
+    "zh": [
+      {
+        "q": "账面六盒，实物两盒均被预留，账面多了多少？",
+        "a": "预留的两盒仍在仓库，实物差额为四盒。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Kiểm tra kệ hàng và tồn kho ảo",
+        "publisher": "Production and Operations Management",
+        "url": "https://doi.org/10.1111/poms.13310",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Fixing Phantom Stockouts",
+        "publisher": "Production and Operations Management",
+        "url": "https://doi.org/10.1111/poms.13310",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "虚假库存与货架检查",
+        "publisher": "Production and Operations Management",
+        "url": "https://doi.org/10.1111/poms.13310",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Sổ ghi sáu, đếm được hai đã giữ chỗ. Tồn sổ cao hơn bao nhiêu?",
+      "options": [
+        "6 hộp",
+        "4 hộp",
+        "2 hộp",
+        "0 hộp"
+      ],
+      "correctIndex": 1,
+      "explanation": "Hai hộp giữ chỗ vẫn có mặt trong kho nên chênh lệch vật lý là bốn hộp.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "Six recorded and two physically reserved means what overstatement?",
+      "options": [
+        "Six boxes",
+        "Four boxes",
+        "Two boxes",
+        "Zero boxes"
+      ],
+      "correctIndex": 1,
+      "explanation": "Both reserved boxes are physically present. The records exceed the count by four.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "账面六盒，实物两盒均被预留，账面多了多少？",
+      "options": [
+        "六盒",
+        "四盒",
+        "两盒",
+        "零盒"
+      ],
+      "correctIndex": 1,
+      "explanation": "预留的两盒仍在仓库，实物差额为四盒。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

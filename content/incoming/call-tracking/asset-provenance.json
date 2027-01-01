@@ -1,0 +1,10 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "Wide landscape 1.91:1 editorial illustration of coral telephone handset connecting three colorful ad cards to one storefront. Premium layered cut paper illustration, warm ivory navy teal coral amber, subtle grain, soft dimensional shadows. Center crop safe. No words, numbers, logos or watermark.",
+  "output": "images/call-tracking-cover.webp",
+  "width": 1200,
+  "height": 630,
+  "quality": 87,
+  "bytes": 142846,
+  "format": "WebP"
+}

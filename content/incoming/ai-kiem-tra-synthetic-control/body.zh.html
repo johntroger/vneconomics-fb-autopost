@@ -1,0 +1,46 @@
+<p>地区1的月销售额比合成对照高约82.5亿越南盾。未实施政策的地区会不会出现类似差距？估计又在多大程度上依赖某一个对照地区？</p>
+<h2>依次给29个地区设定虚拟政策</h2>
+<p>对地区2至30逐一假设第37个月开始干预。每次用其余28个未干预地区重新拟合，始终排除地区1，避免真实干预混入对照。预测均方根误差为各月差值平方平均数的平方根。地区1的误差从8.18亿升至82.88亿越南盾。用未取整数值算得后期与前期之比为10.135，而29次安慰剂检验的最大值为2.218。</p>
+<h2>核查方法</h2>
+<p>包括地区1在内，30个比值中只有一个达到或超过观测值。模拟单独构造了地区1，且对照集合并不对称，因此这一排名只作描述，不能解释为政策失败的概率为3.33%。分母过小也会放大比值。随后每次去掉一个权重大于0.000001的地区并重新估计全部权重。月均差距在77.68亿至90.19亿越南盾之间。剔除地区3对干预前拟合影响最大。</p>
+<table><tr><th>剔除地区</th><th>前期误差</th><th>后期平均差距</th></tr><tr><td>2</td><td>1.303</td><td>9.019</td></tr><tr><td>3</td><td>1.339</td><td>7.768</td></tr><tr><td>4</td><td>0.905</td><td>8.569</td></tr><tr><td>7</td><td>0.818</td><td>8.170</td></tr><tr><td>8</td><td>0.820</td><td>8.323</td></tr></table>
+<figure><img src="images/ai-kiem-tra-synthetic-control-model.webp" alt="月销售额差距以十亿越南盾计，红线代表地区1，灰线为29条安慰剂曲线。"><figcaption>月销售额差距以十亿越南盾计，红线代表地区1，灰线为29条安慰剂曲线。</figcaption></figure>
+<h2>用R练习</h2><p><a href="https://raw.githubusercontent.com/johntroger/vneconomics-fb-autopost/main/content/incoming/ai-synthetic-control/demo17.csv">下载模拟数据 demo17.csv</a></p><p>模拟数据共1800行。每行列出地区编号（region，1至30）、月份（month，1至60）和电商销售额（sales）。文件、表格及图中金额均以十亿越南盾为单位。只有地区1从第37个月实施政策。</p><p>将文件放入R工作目录。如需安装软件包，运行一次 <code>install.packages("quadprog")</code>.</p><pre><code>library(quadprog)
+d = read.csv("demo17.csv")
+stopifnot(nrow(d)==1800, all(table(d$month,d$region)==1))
+Y = matrix(d$sales[order(d$region,d$month)],60,30)
+pre = 1:36
+post = 37:60
+sc = function(i, pool) {
+  X = Y[pre,pool,drop=FALSE]
+  k = length(pool)
+  w = solve.QP(crossprod(X), drop(crossprod(X,Y[pre,i])),
+               cbind(rep(1,k),diag(k)),c(1,rep(0,k)),meq=1)$solution
+  stopifnot(min(w)&gt; -1e-7, abs(sum(w)-1)&lt;1e-7)
+  synth = drop(Y[,pool,drop=FALSE] %*% w)
+  gap = Y[,i]-synth
+  rms = function(t) sqrt(mean(gap[t]^2))
+  list(w=setNames(w,pool), synth=synth, gap=gap,
+       avg=mean(gap[post]), before=rms(pre), after=rms(post),
+       ratio=rms(post)/rms(pre))
+}
+fit = sc(1,2:30)
+print(round(fit$w[fit$w&gt;1e-6],4))
+print(unlist(fit[c("avg","before","after","ratio")]))
+fake = lapply(2:30,function(i) sc(i,setdiff(2:30,i)))
+ratios = sapply(fake,function(z) z$ratio)
+print(c(max_placebo=max(ratios),
+        rank_share=(1+sum(ratios&gt;=fit$ratio))/30))
+ids = as.integer(names(fit$w)[fit$w&gt;1e-6])
+loo = t(sapply(ids,function(j) {
+  z = sc(1,setdiff(2:30,j))
+  c(omit=j, pre=z$before, avg=z$avg)
+}))
+print(loo)
+matplot(1:60,sapply(fake,function(z) z$gap),type="l",
+        col="grey65",lty=1,ylim=range(c(fit$gap,unlist(lapply(fake,function(z) z$gap)))),
+        xlab="month",ylab="gap")
+lines(fit$gap,col="red",lwd=4)
+abline(v=36.5,lty=3)</code></pre><h2>人工智能复核提示</h2><p>请人工智能列出每次安慰剂检验排除的地区编号。再问：“剔除哪个地区最影响前期拟合？为什么排名不能解释为因果概率？”对照表格和代码中的集合差运算复核。</p>
+<h2>相关阅读</h2>
+<ul><li><a href="https://vneconomics.com/zh/ai-synthetic-control/">用人工智能辅助在R中构建合成控制组</a></li><li><a href="https://vneconomics.com/zh/ai-event-study/">用人工智能解读事件研究中的逐月变化</a></li></ul>

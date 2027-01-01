@@ -1,0 +1,10 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "Wide landscape 1.91:1 editorial illustration of two shopping baskets of contrasting sizes on a balance scale, coins and shopping receipt. Premium layered cut paper illustration, warm ivory navy teal coral amber, subtle grain, soft dimensional shadows. Center crop safe. No words, numbers, logos or watermark.",
+  "output": "images/aov-gia-tri-don-hang-cover.webp",
+  "width": 1200,
+  "height": 630,
+  "quality": 85,
+  "bytes": 149388,
+  "format": "WebP"
+}

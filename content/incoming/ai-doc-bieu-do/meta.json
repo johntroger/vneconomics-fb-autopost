@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ai-doc-bieu-do",
+  "pillar_slug": "ai-cong-nghe",
+  "published_at": "2027-01-01T15:08:41+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "AI đọc biểu đồ có chính xác không? Cách kiểm tra số liệu",
+    "en": "Can AI read charts accurately? How to verify the numbers",
+    "zh": "人工智能读图准确吗？如何核对图表数据？"
+  },
+  "excerpt": {
+    "vi": "Kiểm tra trục kép, đơn vị và nhãn dữ liệu trước khi dùng câu trả lời của AI để tính phần trăm thay đổi từ biểu đồ.",
+    "en": "Check dual axes, labels and units before accepting an AI-generated chart summary or using extracted values to calculate growth.",
+    "zh": "核对双轴图的图例、单位、刻度和数据标签，区分明确标注与估算数值，避免把百分点误当成增长率。"
+  },
+  "tldr": {
+    "vi": "AI nhìn hai đường cắt nhau và kết luận tỷ lệ chuyển đổi đã vượt doanh thu. Hai đại lượng khác đơn vị có thể gặp nhau trên hình chỉ vì người vẽ chọn hai thang đo khác nhau.",
+    "en": "An AI assistant sees two lines cross and announces that conversion has overtaken revenue. Two series in different units can meet on the page simply because the designer chose different scales.",
+    "zh": "人工智能看到两条线交叉就说转化率超过了收入。两个单位不同的指标可能仅因绘图者选择了不同刻度而在画面上相遇。"
+  },
+  "seo": {
+    "title": {
+      "vi": "AI đọc biểu đồ có chính xác không? Cách kiểm tra số liệu",
+      "en": "Can AI read charts accurately? How to verify the numbers",
+      "zh": "人工智能读图准确吗？如何核对图表数据？"
+    },
+    "description": {
+      "vi": "Kiểm tra trục kép, đơn vị và nhãn dữ liệu trước khi dùng câu trả lời của AI để tính phần trăm thay đổi từ biểu đồ.",
+      "en": "Check dual axes, labels and units before accepting an AI-generated chart summary or using extracted values to calculate growth.",
+      "zh": "核对双轴图的图例、单位、刻度和数据标签，区分明确标注与估算数值，避免把百分点误当成增长率。"
+    }
+  },
+  "featured_image": {
+    "file": "ai-doc-bieu-do-cover.webp",
+    "alt": {
+      "vi": "Robot dùng kính lúp kiểm tra đường và cột trên biểu đồ hai trục",
+      "en": "Robot inspecting a dual-axis line and column chart with a magnifier",
+      "zh": "机器人用放大镜检查双轴图上的折线和柱形"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Từ 2% lên 2,4% tăng bao nhiêu điểm phần trăm?",
+        "a": "Hiệu hai tỷ lệ là 0,4 điểm phần trăm. Chia mức tăng cho 2% mới cho mức tăng tương đối 20%."
+      }
+    ],
+    "en": [
+      {
+        "q": "How many percentage points separate 2% and 2.4%?",
+        "a": "Subtraction gives 0.4 percentage points. Dividing that change by the initial rate gives 20% relative growth."
+      }
+    ],
+    "zh": [
+      {
+        "q": "从2%升至2.4%提高了几个百分点？",
+        "a": "相减得到0.4个百分点，再除以原始比率才得到20%的相对增长。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "ChartQA và suy luận trên biểu đồ",
+        "publisher": "ACL",
+        "url": "https://aclanthology.org/2022.findings-acl.177/",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "ChartQA visual and logical reasoning",
+        "publisher": "ACL",
+        "url": "https://aclanthology.org/2022.findings-acl.177/",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "图表问答与推理",
+        "publisher": "ACL",
+        "url": "https://aclanthology.org/2022.findings-acl.177/",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Từ 2% lên 2,4% tăng bao nhiêu điểm phần trăm?",
+      "options": [
+        "20",
+        "0,4",
+        "2,4",
+        "0,2"
+      ],
+      "correctIndex": 1,
+      "explanation": "Hiệu hai tỷ lệ là 0,4 điểm phần trăm. Chia mức tăng cho 2% mới cho mức tăng tương đối 20%.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "How many percentage points separate 2% and 2.4%?",
+      "options": [
+        "20",
+        "0.4",
+        "2.4",
+        "0.2"
+      ],
+      "correctIndex": 1,
+      "explanation": "Subtraction gives 0.4 percentage points. Dividing that change by the initial rate gives 20% relative growth.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "从2%升至2.4%提高了几个百分点？",
+      "options": [
+        "20",
+        "0.4",
+        "2.4",
+        "0.2"
+      ],
+      "correctIndex": 1,
+      "explanation": "相减得到0.4个百分点，再除以原始比率才得到20%的相对增长。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

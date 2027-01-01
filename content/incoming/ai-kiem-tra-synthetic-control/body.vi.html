@@ -1,0 +1,46 @@
+<p>Doanh thu địa phương 1 cao hơn đối chứng tổng hợp khoảng 8,25 tỷ đồng mỗi tháng. Hai câu hỏi cần đặt ra là nơi không áp dụng chính sách có chênh lệch tương tự không và kết quả phụ thuộc bao nhiêu vào một địa phương cụ thể?</p>
+<h2>Lần lượt gán chính sách giả cho 29 địa phương</h2>
+<p>Với mỗi nơi từ 2 đến 30, giả sử chương trình bắt đầu ở tháng 37. Ghép lại đối chứng từ 28 nơi còn lại, luôn bỏ địa phương 1 để tránh đưa tác động thật vào đường so sánh. RMSPE là căn bậc hai của trung bình bình phương chênh lệch. Tại địa phương 1, RMSPE tăng từ 0,818 lên 8,288 tỷ đồng. Tỷ số sau chia trước tính từ số chưa làm tròn là 10,135. Mức cao nhất trong 29 trường hợp giả chỉ là 2,218.</p>
+<h2>Cách kiểm tra</h2>
+<p>Tính cả địa phương 1, tỷ phần có tỷ số ít nhất bằng mức quan sát là 1 trên 30. Đây là thứ hạng mô tả trong mô phỏng có cách tạo địa phương 1 riêng và tập đối chứng không đối xứng. Không thể suy ra xác suất chính sách sai là 3,33%. Mẫu số rất nhỏ cũng dễ đẩy tỷ số lên cao. Tiếp theo, bỏ lần lượt từng nơi có trọng số trên 0,000001 và ước lượng lại toàn bộ trọng số. Chênh lệch bình quân dao động từ 7,768 đến 9,019 tỷ mỗi tháng. Bỏ địa phương 3 làm sai số trước chính sách tăng mạnh nhất.</p>
+<table><tr><th>Loại</th><th>RMSPE trước</th><th>Chênh lệch sau bình quân</th></tr><tr><td>2</td><td>1,303</td><td>9,019</td></tr><tr><td>3</td><td>1,339</td><td>7,768</td></tr><tr><td>4</td><td>0,905</td><td>8,569</td></tr><tr><td>7</td><td>0,818</td><td>8,170</td></tr><tr><td>8</td><td>0,820</td><td>8,323</td></tr></table>
+<figure><img src="images/ai-kiem-tra-synthetic-control-model.webp" alt="Chênh lệch doanh thu theo tháng, tỷ đồng. Đỏ là địa phương 1, xám là 29 trường hợp giả dược."><figcaption>Chênh lệch doanh thu theo tháng, tỷ đồng. Đỏ là địa phương 1, xám là 29 trường hợp giả dược.</figcaption></figure>
+<h2>Thực hành bằng R</h2><p><a href="https://raw.githubusercontent.com/johntroger/vneconomics-fb-autopost/main/content/incoming/ai-synthetic-control/demo17.csv">Tải dữ liệu mô phỏng demo17.csv</a></p><p>Tệp mô phỏng có 1.800 dòng. Mỗi dòng ghi địa phương (region từ 1 đến 30), tháng (month từ 1 đến 60) và doanh thu thương mại điện tử (sales, tỷ đồng). Chỉ địa phương 1 triển khai hỗ trợ từ tháng 37.</p><p>Lưu tệp vào thư mục làm việc của R. Nếu cần, cài gói một lần bằng <code>install.packages("quadprog")</code>.</p><pre><code>library(quadprog)
+d = read.csv("demo17.csv")
+stopifnot(nrow(d)==1800, all(table(d$month,d$region)==1))
+Y = matrix(d$sales[order(d$region,d$month)],60,30)
+pre = 1:36
+post = 37:60
+sc = function(i, pool) {
+  X = Y[pre,pool,drop=FALSE]
+  k = length(pool)
+  w = solve.QP(crossprod(X), drop(crossprod(X,Y[pre,i])),
+               cbind(rep(1,k),diag(k)),c(1,rep(0,k)),meq=1)$solution
+  stopifnot(min(w)&gt; -1e-7, abs(sum(w)-1)&lt;1e-7)
+  synth = drop(Y[,pool,drop=FALSE] %*% w)
+  gap = Y[,i]-synth
+  rms = function(t) sqrt(mean(gap[t]^2))
+  list(w=setNames(w,pool), synth=synth, gap=gap,
+       avg=mean(gap[post]), before=rms(pre), after=rms(post),
+       ratio=rms(post)/rms(pre))
+}
+fit = sc(1,2:30)
+print(round(fit$w[fit$w&gt;1e-6],4))
+print(unlist(fit[c("avg","before","after","ratio")]))
+fake = lapply(2:30,function(i) sc(i,setdiff(2:30,i)))
+ratios = sapply(fake,function(z) z$ratio)
+print(c(max_placebo=max(ratios),
+        rank_share=(1+sum(ratios&gt;=fit$ratio))/30))
+ids = as.integer(names(fit$w)[fit$w&gt;1e-6])
+loo = t(sapply(ids,function(j) {
+  z = sc(1,setdiff(2:30,j))
+  c(omit=j, pre=z$before, avg=z$avg)
+}))
+print(loo)
+matplot(1:60,sapply(fake,function(z) z$gap),type="l",
+        col="grey65",lty=1,ylim=range(c(fit$gap,unlist(lapply(fake,function(z) z$gap)))),
+        xlab="month",ylab="gap")
+lines(fit$gap,col="red",lwd=4)
+abline(v=36.5,lty=3)</code></pre><h2>Câu lệnh gợi ý cho AI</h2><p>Hỏi AI “Với từng trường hợp giả, hãy liệt kê các mã bị loại khỏi tập đối chứng”. Sau khi chạy, hỏi “Bỏ nơi nào làm sai số trước tăng nhiều nhất? Hãy nêu lý do không thể diễn giải thứ hạng như xác suất nhân quả”. So câu trả lời với bảng và quy tắc setdiff trong mã.</p>
+<h2>Đọc thêm</h2>
+<ul><li><a href="https://vneconomics.com/ai-synthetic-control/">Dùng AI hỗ trợ phương pháp đối chứng tổng hợp bằng R</a></li><li><a href="https://vneconomics.com/ai-event-study/">Dùng AI đọc Event Study để đánh giá tác động theo tháng</a></li></ul>

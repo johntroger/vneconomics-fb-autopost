@@ -1,0 +1,10 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "Wide landscape 1.91:1 editorial illustration of a warehouse worker comparing an empty shelf against tablet showing a box in that position. Premium layered cut paper illustration, warm ivory navy teal coral amber, subtle grain, soft dimensional shadows. Center crop safe. No words, numbers, logos or watermark.",
+  "output": "images/ton-kho-ao-cover.webp",
+  "width": 1200,
+  "height": 630,
+  "quality": 88,
+  "bytes": 141334,
+  "format": "WebP"
+}

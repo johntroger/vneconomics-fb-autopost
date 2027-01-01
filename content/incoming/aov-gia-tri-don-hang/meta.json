@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "aov-gia-tri-don-hang",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2027-01-01T15:08:41+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "AOV tăng có đồng nghĩa với kinh doanh hiệu quả hơn?",
+    "en": "Does a higher average order value mean better performance?",
+    "zh": "平均订单金额上升就意味着经营改善吗？"
+  },
+  "excerpt": {
+    "vi": "Tính giá trị đơn hàng trung bình cùng lãi góp trên đơn và tổng lãi góp để nhận ra tác động của cơ cấu đơn và chiết khấu.",
+    "en": "Compare average order value with contribution per order and total contribution to uncover the effects of discounts and order mix.",
+    "zh": "把平均订单金额与每单贡献毛益、总贡献毛益放在一起看，识别订单结构变化和折扣对经营表现的影响。"
+  },
+  "tldr": {
+    "vi": "Sau khi tung gói quà lớn, cửa hàng báo giá trị đơn hàng trung bình tăng 25%. Cùng lúc, số đơn giảm và phần tiền còn lại để trả chi phí cố định cũng giảm. Hãy kiểm tra cả ba con số trên cùng kỳ bán.",
+    "en": "After introducing larger gift packs, a shop reports a 25% increase in average order value. Orders fall and less money remains to cover fixed costs. Reconcile all three numbers over equal periods.",
+    "zh": "推出大礼包后，店铺平均订单金额上涨25%，但订单减少，能用来支付固定成本的钱也变少了。需要在同样长的周期内核对这些数字。"
+  },
+  "seo": {
+    "title": {
+      "vi": "AOV tăng có đồng nghĩa với kinh doanh hiệu quả hơn?",
+      "en": "Does a higher average order value mean better performance?",
+      "zh": "平均订单金额上升就意味着经营改善吗？"
+    },
+    "description": {
+      "vi": "Tính giá trị đơn hàng trung bình cùng lãi góp trên đơn và tổng lãi góp để nhận ra tác động của cơ cấu đơn và chiết khấu.",
+      "en": "Compare average order value with contribution per order and total contribution to uncover the effects of discounts and order mix.",
+      "zh": "把平均订单金额与每单贡献毛益、总贡献毛益放在一起看，识别订单结构变化和折扣对经营表现的影响。"
+    }
+  },
+  "featured_image": {
+    "file": "aov-gia-tri-don-hang-cover.webp",
+    "alt": {
+      "vi": "Hai giỏ hàng khác kích thước trên cân cạnh hóa đơn và tiền xu",
+      "en": "Two different shopping baskets on scales beside coins and a receipt",
+      "zh": "天平上两个大小不同的购物篮，旁边有硬币和小票"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Tuần sau lãi góp mỗi đơn là bao nhiêu?",
+        "a": "Lấy 8 triệu đồng lãi góp chia 80 đơn. AOV chưa trừ biến phí."
+      }
+    ],
+    "en": [
+      {
+        "q": "What is contribution per order in week two?",
+        "a": "Divide eight million by 80 orders. AOV has yet to account for variable costs."
+      }
+    ],
+    "zh": [
+      {
+        "q": "次周每单贡献毛益是多少？",
+        "a": "800万除以80单得到10万，平均订单金额尚未扣除变动成本。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Giá trị đơn hàng trung bình",
+        "publisher": "Shopify",
+        "url": "https://www.shopify.com/blog/average-order-value",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Average order value",
+        "publisher": "Shopify",
+        "url": "https://www.shopify.com/blog/average-order-value",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "平均订单金额",
+        "publisher": "Shopify",
+        "url": "https://www.shopify.com/blog/average-order-value",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Tuần sau lãi góp mỗi đơn là bao nhiêu?",
+      "options": [
+        "500.000 đồng",
+        "120.000 đồng",
+        "400.000 đồng",
+        "100.000 đồng"
+      ],
+      "correctIndex": 3,
+      "explanation": "Lấy 8 triệu đồng lãi góp chia 80 đơn. AOV chưa trừ biến phí.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "What is contribution per order in week two?",
+      "options": [
+        "500,000 dong",
+        "120,000 dong",
+        "400,000 dong",
+        "100,000 dong"
+      ],
+      "correctIndex": 3,
+      "explanation": "Divide eight million by 80 orders. AOV has yet to account for variable costs.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "次周每单贡献毛益是多少？",
+      "options": [
+        "50万越南盾",
+        "12万越南盾",
+        "40万越南盾",
+        "10万越南盾"
+      ],
+      "correctIndex": 3,
+      "explanation": "800万除以80单得到10万，平均订单金额尚未扣除变动成本。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

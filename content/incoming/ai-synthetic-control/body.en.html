@@ -1,0 +1,35 @@
+<p>Region 1 starts helping firms sell online in month 37. Sales rise, but seasonal growth also lifts other regions. What path might sales have taken without the programme?</p>
+<h2>Fit weights on the first 36 months</h2>
+<p>The other 29 simulated regions stay untreated. Using only months 1–36, choose nonnegative weights that sum to one and minimize squared differences in sales. Each month carries equal importance. This simplified specification uses past outcomes as predictors. Freeze the weights before examining months 37–60. Region 2 receives 45.50% of the weight. That figure describes the combination of sales histories and carries no attribution of policy impact.</p>
+<h2>How to check</h2>
+<p>Across the next 24 months observed sales average 126.338 billion dong per month against 118.091 billion for the synthetic control. Averaging the monthly gaps before rounding yields 8.246 billion. The simulation adds eight billion per month plus noise. In real data investigate changes in reporting, shocks specific to region 1 and purchases diverted from nearby regions. Spillovers into donors can change the comparison path itself.</p>
+<table><tr><th>Region</th><th>Weight</th></tr><tr><td>2</td><td>0.4550</td></tr><tr><td>3</td><td>0.3573</td></tr><tr><td>4</td><td>0.1662</td></tr><tr><td>7</td><td>0.0070</td></tr><tr><td>8</td><td>0.0145</td></tr></table>
+<figure><img src="images/ai-synthetic-control-model.webp" alt="Monthly sales in billions of dong. Solid line for region 1, dashed for its control. Intervention begins in month 37."><figcaption>Monthly sales in billions of dong. Solid line for region 1, dashed for its control. Intervention begins in month 37.</figcaption></figure>
+<h2>Practice in R</h2><p><a href="https://raw.githubusercontent.com/johntroger/vneconomics-fb-autopost/main/content/incoming/ai-synthetic-control/demo17.csv">Download simulated data as demo17.csv</a></p><p>The simulated file has 1,800 rows. Each records a region (1–30), month (1–60) and e-commerce sales in billions of dong. Only region 1 adopts the policy from month 37.</p><p>Save the file in the R working directory. If needed, install the package once with <code>install.packages("quadprog")</code>.</p><pre><code>library(quadprog)
+d = read.csv("demo17.csv")
+stopifnot(nrow(d)==1800, all(table(d$month,d$region)==1))
+Y = matrix(d$sales[order(d$region,d$month)],60,30)
+pre = 1:36
+post = 37:60
+sc = function(i, pool) {
+  X = Y[pre,pool,drop=FALSE]
+  k = length(pool)
+  w = solve.QP(crossprod(X), drop(crossprod(X,Y[pre,i])),
+               cbind(rep(1,k),diag(k)),c(1,rep(0,k)),meq=1)$solution
+  stopifnot(min(w)&gt; -1e-7, abs(sum(w)-1)&lt;1e-7)
+  synth = drop(Y[,pool,drop=FALSE] %*% w)
+  gap = Y[,i]-synth
+  rms = function(t) sqrt(mean(gap[t]^2))
+  list(w=setNames(w,pool), synth=synth, gap=gap,
+       avg=mean(gap[post]), before=rms(pre), after=rms(post),
+       ratio=rms(post)/rms(pre))
+}
+fit = sc(1,2:30)
+print(round(fit$w[fit$w&gt;1e-6],4))
+print(unlist(fit[c("avg","before","after","ratio")]))
+print(c(observed=mean(Y[post,1]), synthetic=mean(fit$synth[post])))
+matplot(1:60,cbind(Y[,1],fit$synth),lwd=3,type="l",lty=1:2,
+        col=c("coral","navy"),xlab="month",ylab="sales")
+abline(v=36.5,lty=3)</code></pre><h2>Prompts for AI review</h2><p>Before running, ask AI “Which rows train the weights? Can later outcomes leak into the fit?” Then ask “Check the sum of weights and explain why a good fit before month 37 cannot rule out a later local shock.” Verify using unrounded values in R.</p>
+<h2>Related reading</h2>
+<ul><li><a href="https://vneconomics.com/en/ai-kiem-tra-synthetic-control/">How to stress-test a synthetic control with AI and R</a></li><li><a href="https://vneconomics.com/en/ai-difference-in-differences/">AI-assisted difference-in-differences with R</a></li></ul>

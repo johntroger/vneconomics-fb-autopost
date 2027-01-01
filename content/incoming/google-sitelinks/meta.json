@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "google-sitelinks",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2027-01-01T15:08:41+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Google Sitelinks là gì? Cách tổ chức liên kết con cho website",
+    "en": "Google sitelinks and how to organize your site for them",
+    "zh": "谷歌站点链接是什么？如何安排网站内部导航？"
+  },
+  "excerpt": {
+    "vi": "Rà soát menu, tiêu đề và liên kết nội bộ để người tìm thương hiệu đến đúng trang cần thiết và hiểu cách Google chọn sitelinks.",
+    "en": "Audit navigation, titles and internal links to help brand searchers reach useful pages and understand how Google selects sitelinks.",
+    "zh": "检查导航菜单、页面标题和内部链接，帮助搜索品牌的顾客直达所需页面，了解谷歌如何选择站点链接。"
+  },
+  "tldr": {
+    "vi": "Khách tìm tên cửa hàng để tra bảo hành. Bên dưới trang chủ lại hiện liên kết đến chương trình hè đã kết thúc. Muốn cải thiện đường đi của khách, hãy bắt đầu từ các trang vẫn đang dẫn họ đến ưu đãi cũ.",
+    "en": "A shopper searches for your store to check a warranty. Under the home page sits a link to last summer’s promotion. Start by tracing the paths that still send customers to the old offer.",
+    "zh": "顾客搜索店名想查保修，首页下方却出现去年夏季的促销页面。先检查哪些入口仍把顾客引向旧活动。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Google Sitelinks là gì? Cách tổ chức liên kết con cho website",
+      "en": "Google sitelinks and how to organize your site for them",
+      "zh": "谷歌站点链接是什么？如何安排网站内部导航？"
+    },
+    "description": {
+      "vi": "Rà soát menu, tiêu đề và liên kết nội bộ để người tìm thương hiệu đến đúng trang cần thiết và hiểu cách Google chọn sitelinks.",
+      "en": "Audit navigation, titles and internal links to help brand searchers reach useful pages and understand how Google selects sitelinks.",
+      "zh": "检查导航菜单、页面标题和内部链接，帮助搜索品牌的顾客直达所需页面，了解谷歌如何选择站点链接。"
+    }
+  },
+  "featured_image": {
+    "file": "google-sitelinks-cover.webp",
+    "alt": {
+      "vi": "Kính lúp cạnh kết quả tìm kiếm có bốn liên kết con",
+      "en": "Magnifier beside a search result with four child links",
+      "zh": "放大镜旁的搜索结果下有四个子链接"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Có thể ấn định bốn liên kết con tự nhiên không?",
+        "a": "Cấu trúc rõ ràng giúp Google hiểu các trang. Số lượng và thứ tự hiển thị phụ thuộc truy vấn và hệ thống tìm kiếm."
+      }
+    ],
+    "en": [
+      {
+        "q": "Can a site specify four organic sitelinks?",
+        "a": "Clear navigation helps Google interpret pages. The search system and query determine which shortcuts appear."
+      }
+    ],
+    "zh": [
+      {
+        "q": "能指定四个自然站点链接吗？",
+        "a": "清晰导航有助于理解页面，实际展示取决于查询和搜索系统。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Liên kết trang web",
+        "publisher": "Google Search Central",
+        "url": "https://developers.google.com/search/docs/appearance/sitelinks",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Sitelinks",
+        "publisher": "Google Search Central",
+        "url": "https://developers.google.com/search/docs/appearance/sitelinks",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "站点链接",
+        "publisher": "Google Search Central",
+        "url": "https://developers.google.com/search/docs/appearance/sitelinks",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Có thể ấn định bốn liên kết con tự nhiên không?",
+      "options": [
+        "Mua bốn vị trí",
+        "Đặt thứ tự trong sitemap",
+        "Google tự lựa chọn",
+        "Thêm bốn từ khóa"
+      ],
+      "correctIndex": 2,
+      "explanation": "Cấu trúc rõ ràng giúp Google hiểu các trang. Số lượng và thứ tự hiển thị phụ thuộc truy vấn và hệ thống tìm kiếm.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "Can a site specify four organic sitelinks?",
+      "options": [
+        "Buy four slots",
+        "Order the sitemap",
+        "Google chooses them",
+        "Add four keywords"
+      ],
+      "correctIndex": 2,
+      "explanation": "Clear navigation helps Google interpret pages. The search system and query determine which shortcuts appear.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "能指定四个自然站点链接吗？",
+      "options": [
+        "购买四个位置",
+        "给站点地图排序",
+        "由谷歌自动选择",
+        "添加四个关键词"
+      ],
+      "correctIndex": 2,
+      "explanation": "清晰导航有助于理解页面，实际展示取决于查询和搜索系统。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}
