@@ -1,0 +1,10 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "Wide landscape 1.91:1 editorial illustration of a magnifying glass over two colored seasonal search trend curves beside four seasonal leaves. Premium layered cut paper illustration, warm ivory navy teal coral amber, subtle grain, soft dimensional shadows. Center crop safe. No words, numbers, logos or watermark.",
+  "output": "images/google-trends-nhu-cau-cover.webp",
+  "width": 1200,
+  "height": 630,
+  "quality": 85,
+  "bytes": 139660,
+  "format": "WebP"
+}

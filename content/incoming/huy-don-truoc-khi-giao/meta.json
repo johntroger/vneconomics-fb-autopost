@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "huy-don-truoc-khi-giao",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2027-01-01T15:44:44+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Khách hủy đơn trước khi giao, doanh nghiệp mất bao nhiêu?",
+    "en": "What does a cancellation before dispatch really cost?",
+    "zh": "顾客发货前取消订单，商家损失多少？"
+  },
+  "excerpt": {
+    "vi": "Tách chi phí hủy đơn theo thời điểm lấy hàng và đóng gói, trừ phần thu hồi để ước tính thiệt hại trực tiếp của cửa hàng.",
+    "en": "Group cancelled orders by picking and packing stage, deduct recoveries and estimate direct costs before handing parcels to a carrier.",
+    "zh": "按拣货和打包进度划分取消订单，扣除可回收部分，计算交给承运商之前产生的直接成本。"
+  },
+  "tldr": {
+    "vi": "Một đơn hàng trị giá 800.000 đồng bị hủy ngay trước khi bàn giao cho hãng vận chuyển. Nếu sản phẩm còn nguyên và bán lại được, ghi cả 800.000 đồng vào chi phí hủy sẽ làm sai báo cáo.",
+    "en": "A customer cancels an 800,000 dong order just before carrier handoff. Charging the entire order value to cancellations would distort the report if the item can still sell at full price.",
+    "zh": "一笔80万越南盾的订单在交给快递员前取消。如果商品完好并能原价再卖，把全部订单金额记作取消成本就会高估损失。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Khách hủy đơn trước khi giao, doanh nghiệp mất bao nhiêu?",
+      "en": "What does a cancellation before dispatch really cost?",
+      "zh": "顾客发货前取消订单，商家损失多少？"
+    },
+    "description": {
+      "vi": "Tách chi phí hủy đơn theo thời điểm lấy hàng và đóng gói, trừ phần thu hồi để ước tính thiệt hại trực tiếp của cửa hàng.",
+      "en": "Group cancelled orders by picking and packing stage, deduct recoveries and estimate direct costs before handing parcels to a carrier.",
+      "zh": "按拣货和打包进度划分取消订单，扣除可回收部分，计算交给承运商之前产生的直接成本。"
+    }
+  },
+  "featured_image": {
+    "file": "huy-don-truoc-khi-giao-cover.webp",
+    "alt": {
+      "vi": "Nhân viên dừng đóng hàng khi điện thoại báo hủy đơn",
+      "en": "Packer pausing at a cancellation alert beside an open parcel",
+      "zh": "员工看到手机取消提示后暂停打包"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Chi phí trực tiếp bình quân trên 50 đơn hủy là bao nhiêu?",
+        "a": "Chia 400.000 đồng cho 50 đơn hủy. Chia cho toàn bộ 1.000 đơn sẽ ra chi phí phân bổ trên mỗi đơn xác nhận."
+      }
+    ],
+    "en": [
+      {
+        "q": "What is the average direct cost across 50 cancellations?",
+        "a": "Divide 400,000 by 50 cancelled orders. Dividing by all 1,000 gives cost per confirmed order."
+      }
+    ],
+    "zh": [
+      {
+        "q": "50笔取消的平均直接成本是多少？",
+        "a": "40万除以50笔取消得到8000，除以1000则是每笔确认订单分摊的成本。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Hủy đơn hàng",
+        "publisher": "Shopify",
+        "url": "https://help.shopify.com/en/manual/fulfillment/managing-orders/canceling-orders",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Canceling orders",
+        "publisher": "Shopify",
+        "url": "https://help.shopify.com/en/manual/fulfillment/managing-orders/canceling-orders",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "取消订单",
+        "publisher": "Shopify",
+        "url": "https://help.shopify.com/en/manual/fulfillment/managing-orders/canceling-orders",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Chi phí trực tiếp bình quân trên 50 đơn hủy là bao nhiêu?",
+      "options": [
+        "400 đồng",
+        "32.000 đồng",
+        "8.000 đồng",
+        "800.000 đồng"
+      ],
+      "correctIndex": 2,
+      "explanation": "Chia 400.000 đồng cho 50 đơn hủy. Chia cho toàn bộ 1.000 đơn sẽ ra chi phí phân bổ trên mỗi đơn xác nhận.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "What is the average direct cost across 50 cancellations?",
+      "options": [
+        "400 dong",
+        "32,000 dong",
+        "8,000 dong",
+        "800,000 dong"
+      ],
+      "correctIndex": 2,
+      "explanation": "Divide 400,000 by 50 cancelled orders. Dividing by all 1,000 gives cost per confirmed order.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "50笔取消的平均直接成本是多少？",
+      "options": [
+        "400越南盾",
+        "32000越南盾",
+        "8000越南盾",
+        "80万越南盾"
+      ],
+      "correctIndex": 2,
+      "explanation": "40万除以50笔取消得到8000，除以1000则是每笔确认订单分摊的成本。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

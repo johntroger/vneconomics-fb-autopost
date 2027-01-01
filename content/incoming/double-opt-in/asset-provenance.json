@@ -1,0 +1,10 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "Wide landscape 1.91:1 editorial illustration of an envelope with a checkmark on a laptop and a second confirmation envelope on a phone. Premium layered cut paper illustration, warm ivory navy teal coral amber, subtle grain, soft dimensional shadows. Center crop safe. No words, numbers, logos or watermark.",
+  "output": "images/double-opt-in-cover.webp",
+  "width": 1200,
+  "height": 630,
+  "quality": 85,
+  "bytes": 146356,
+  "format": "WebP"
+}

@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ai-bien-cong-cu-2sls",
+  "pillar_slug": "nghien-cuu-khoa-hoc",
+  "published_at": "2027-01-01T15:44:44+07:00",
+  "reading_minutes": 5,
+  "title": {
+    "vi": "Dùng AI hỗ trợ xử lý nội sinh bằng biến công cụ và 2SLS",
+    "en": "Using AI to explore endogeneity and instrumental variables in R",
+    "zh": "用人工智能辅助理解内生性与两阶段最小二乘法"
+  },
+  "excerpt": {
+    "vi": "Thực hành hồi quy hai giai đoạn bằng R với 2.000 doanh nghiệp mô phỏng, so sánh OLS và IV khi đo tác động của AI đến năng suất.",
+    "en": "Compare OLS and two-stage least squares on 2,000 simulated firms to study how AI adoption relates to productivity.",
+    "zh": "利用两千家模拟企业的数据，在R中比较普通最小二乘法和工具变量估计，分析人工智能应用对生产率的影响。"
+  },
+  "tldr": {
+    "vi": "Doanh nghiệp có năng lực quản lý tốt vừa dễ áp dụng AI vừa có năng suất cao. Nếu bỏ sót năng lực đó, chênh lệch giữa nhóm dùng AI và nhóm còn lại có thể gồm cả lợi thế sẵn có. Đây là một nguồn nội sinh.",
+    "en": "Well-managed firms may adopt AI more readily and produce more per worker. If management quality goes unmeasured, the difference between adopters and other firms can include that prior advantage. This is one source of endogeneity.",
+    "zh": "管理能力强的企业可能更容易采用人工智能，劳动生产率也更高。若没有测量管理能力，使用者和其他企业的差异就可能包含原有优势。这是内生性的一个来源。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Dùng AI hỗ trợ xử lý nội sinh bằng biến công cụ và 2SLS",
+      "en": "Using AI to explore endogeneity and instrumental variables in R",
+      "zh": "用人工智能辅助理解内生性与两阶段最小二乘法"
+    },
+    "description": {
+      "vi": "Thực hành hồi quy hai giai đoạn bằng R với 2.000 doanh nghiệp mô phỏng, so sánh OLS và IV khi đo tác động của AI đến năng suất.",
+      "en": "Compare OLS and two-stage least squares on 2,000 simulated firms to study how AI adoption relates to productivity.",
+      "zh": "利用两千家模拟企业的数据，在R中比较普通最小二乘法和工具变量估计，分析人工智能应用对生产率的影响。"
+    }
+  },
+  "featured_image": {
+    "file": "ai-bien-cong-cu-2sls-cover.webp",
+    "alt": {
+      "vi": "Nhà nghiên cứu nối biểu tượng bốc thăm, máy tính và nhà máy",
+      "en": "Researcher linking a lottery ticket to a computer and a factory",
+      "zh": "研究人员把抽签凭证、电脑和工厂连接起来"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [
+    {
+      "file": "ai-bien-cong-cu-2sls-model.webp",
+      "alt": {
+        "vi": "Ước lượng OLS và IV ở kịch bản A. Đường đứt là mức tăng 5 điểm đặt trước trong mô phỏng.",
+        "en": "OLS and IV estimates in A. The dashed line marks the simulated gain of five points.",
+        "zh": "情景甲的普通最小二乘和工具变量估计，虚线表示模拟设定的5分。"
+      },
+      "caption": {
+        "vi": "Ước lượng OLS và IV ở kịch bản A. Đường đứt là mức tăng 5 điểm đặt trước trong mô phỏng.",
+        "en": "OLS and IV estimates in A. The dashed line marks the simulated gain of five points.",
+        "zh": "情景甲的普通最小二乘和工具变量估计，虚线表示模拟设定的5分。"
+      }
+    }
+  ],
+  "faq": {
+    "vi": [
+      {
+        "q": "Biến nào đóng vai trò công cụ?",
+        "a": "Lời mời được phân bổ ngẫu nhiên và làm thay đổi khả năng dùng AI trong kịch bản A. Diễn giải nhân quả còn cần các giả định bổ sung."
+      }
+    ],
+    "en": [
+      {
+        "q": "Which variable serves as the instrument?",
+        "a": "Random invitations change adoption in scenario A. A causal interpretation requires additional assumptions."
+      }
+    ],
+    "zh": [
+      {
+        "q": "哪个变量充当工具变量？",
+        "a": "随机邀请改变了情景甲中的采用率。因果解释还需要其他假设。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Angrist, Imbens và Rubin, Nhận dạng tác động bằng biến công cụ",
+        "publisher": "JASA",
+        "url": "https://doi.org/10.1080/01621459.1996.10476902",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "Andrews, Stock và Sun, Biến công cụ yếu trong hồi quy",
+        "publisher": "Annual Review of Economics",
+        "url": "https://www.annualreviews.org/content/journals/10.1146/annurev-economics-080218-025643",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Angrist, Imbens and Rubin, Identification of Causal Effects Using Instrumental Variables",
+        "publisher": "JASA",
+        "url": "https://doi.org/10.1080/01621459.1996.10476902",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "Andrews, Stock and Sun, Weak Instruments in Instrumental Variables Regression",
+        "publisher": "Annual Review of Economics",
+        "url": "https://www.annualreviews.org/content/journals/10.1146/annurev-economics-080218-025643",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "利用工具变量识别因果效应",
+        "publisher": "JASA",
+        "url": "https://doi.org/10.1080/01621459.1996.10476902",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "工具变量回归中的弱工具问题",
+        "publisher": "Annual Review of Economics",
+        "url": "https://www.annualreviews.org/content/journals/10.1146/annurev-economics-080218-025643",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Biến nào đóng vai trò công cụ?",
+      "options": [
+        "Năng suất sau triển khai",
+        "Việc dùng AI thực tế",
+        "Mã doanh nghiệp",
+        "Kết quả bốc thăm lời mời"
+      ],
+      "correctIndex": 3,
+      "explanation": "Lời mời được phân bổ ngẫu nhiên và làm thay đổi khả năng dùng AI trong kịch bản A. Diễn giải nhân quả còn cần các giả định bổ sung.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "Which variable serves as the instrument?",
+      "options": [
+        "Final productivity",
+        "Actual adoption",
+        "Firm ID",
+        "Random invitation assignment"
+      ],
+      "correctIndex": 3,
+      "explanation": "Random invitations change adoption in scenario A. A causal interpretation requires additional assumptions.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "哪个变量充当工具变量？",
+      "options": [
+        "最终生产率",
+        "实际采用状态",
+        "企业编号",
+        "随机邀请结果"
+      ],
+      "correctIndex": 3,
+      "explanation": "随机邀请改变了情景甲中的采用率。因果解释还需要其他假设。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

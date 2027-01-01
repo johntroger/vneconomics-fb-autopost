@@ -1,0 +1,29 @@
+<p>Doanh nghiệp có năng lực quản lý tốt vừa dễ áp dụng AI vừa có năng suất cao. Nếu bỏ sót năng lực đó, chênh lệch giữa nhóm dùng AI và nhóm còn lại có thể gồm cả lợi thế sẵn có. Đây là một nguồn nội sinh.</p>
+<h2>Tận dụng lời mời được phân bổ ngẫu nhiên</h2>
+<p>Trong kịch bản A, bốc thăm chọn 1.000 trong 2.000 doanh nghiệp được mời tiếp cận phần mềm AI. Một số nơi không nhận lời, một số tự dùng dù không được mời. Giai đoạn một hồi quy việc sử dụng AI theo lời mời. Tỷ lệ dùng là 69,1% ở nhóm được mời và 33,6% ở nhóm còn lại. Giai đoạn hai hồi quy điểm năng suất theo giá trị sử dụng dự báo ở bước đầu.</p>
+<h2>Cách kiểm tra</h2>
+<p>OLS cho chênh lệch 8,957 điểm. Với một công cụ nhị phân và hằng số, có thể kiểm tra 2SLS bằng tỷ số Wald. Lấy chênh lệch năng suất theo lời mời 2,239 chia cho chênh lệch tỷ lệ dùng 0,355, được khoảng 6,307 điểm. Mô phỏng đặt tác động ở 5 điểm, ước lượng mẫu còn chịu nhiễu. Mã hai bước minh họa cách tính hệ số. Không dùng sai số chuẩn mặc định của hồi quy bước hai để suy luận.</p>
+<p>Muốn diễn giải tác động cục bộ cho những doanh nghiệp chỉ dùng AI vì được mời, cần phân bổ độc lập với kết quả tiềm năng, lời mời có tác dụng lên việc dùng, không có tác động trực tiếp khác và không làm ai từ bỏ AI họ vốn sẽ dùng. Cũng cần loại trừ ảnh hưởng chéo giữa các doanh nghiệp. Nếu thư mời kèm tư vấn quản lý giúp cả nơi không dùng AI, giả định loại trừ đáng ngờ.</p><table><tr><th>Kịch_bản</th><th>ΔX</th><th>ΔY</th><th>OLS</th><th>2SLS</th></tr><tr><td>A</td><td>0,355</td><td>2,23886</td><td>8,957</td><td>6,307</td></tr><tr><td>B</td><td>−0,003</td><td>0,44886</td><td>10,742</td><td>−149,621</td></tr></table>
+<figure><img src="images/ai-bien-cong-cu-2sls-model.webp" alt="Ước lượng OLS và IV ở kịch bản A. Đường đứt là mức tăng 5 điểm đặt trước trong mô phỏng."><figcaption>Ước lượng OLS và IV ở kịch bản A. Đường đứt là mức tăng 5 điểm đặt trước trong mô phỏng.</figcaption></figure>
+<h2>Thực hành bằng R</h2><p><a href="https://raw.githubusercontent.com/johntroger/vneconomics-fb-autopost/main/content/incoming/ai-bien-cong-cu-2sls/demo18.csv">Tải dữ liệu mô phỏng demo18.csv</a></p><p>Mỗi dòng là một doanh nghiệp mô phỏng. id là mã, z bằng 1 nếu được mời, 0 nếu không. Hai kịch bản dùng cùng doanh nghiệp và kết quả bốc thăm. a và b ghi việc dùng AI (1 có, 0 không), ya và yb là điểm năng suất tương ứng. ΔX và ΔY là chênh lệch tỷ lệ dùng và điểm bình quân giữa nhóm được mời và nhóm còn lại.</p><p>Lưu tệp vào thư mục làm việc của R rồi chạy đoạn mã sau.</p><pre><code>d = read.csv("demo18.csv")
+stopifnot(nrow(d)==2000, !anyNA(d), !anyDuplicated(d$id))
+z = d$z
+delta = function(x) mean(x[z==1])-mean(x[z==0])
+iv = function(x,y) {
+  first = lm(x ~ z)
+  second = lm(y ~ fitted(first))
+  c(rate0=mean(x[z==0]),rate1=mean(x[z==1]),
+    first=delta(x), reduced=delta(y),
+    OLS=unname(coef(lm(y ~ x))[2]),
+    IV=unname(coef(second)[2]),
+    Wald=delta(y)/delta(x),
+    F=unname(summary(first)$fstatistic[1]))
+}
+m = rbind(A=iv(d$a,d$ya),B=iv(d$b,d$yb))
+print(round(m,5))
+stopifnot(max(abs(m[,"IV"]-m[,"Wald"]))&lt;1e-6)
+barplot(m["A",c("OLS","IV")],col=c("#126B78","#C64824"),
+        ylab="Points",ylim=c(0,15))
+abline(h=5,lty=2)</code></pre><h2>Câu lệnh gợi ý cho AI</h2><p>Hỏi AI “Vẽ các đường tác động từ lời mời đến năng suất. Kênh nào không đi qua việc dùng AI?”. Sau đó yêu cầu “Từ chênh lệch hai nhóm, tính lại tỷ số Wald và nêu nhóm doanh nghiệp mà hệ số mô tả”. Đối chiếu với cột IV trong R.</p>
+<h2>Đọc thêm</h2>
+<ul><li><a href="https://vneconomics.com/ai-bien-cong-cu-yeu/">Dùng AI kiểm tra biến công cụ yếu trong hồi quy 2SLS</a></li><li><a href="https://vneconomics.com/ai-hoi-quy-tuyen-tinh/">AI đọc hồi quy tuyến tính bội, biến nào thực sự nổi bật?</a></li></ul>

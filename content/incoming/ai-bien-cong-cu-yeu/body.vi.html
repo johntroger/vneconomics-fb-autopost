@@ -1,0 +1,38 @@
+<p>Cùng tác động mô phỏng tăng 5 điểm năng suất, hồi quy biến công cụ ở kịch bản B lại cho kết quả âm gần 150 điểm. Trước khi nhờ AI giải thích dấu âm, hãy xem lời mời có làm thay đổi hành vi đủ nhiều để đo tác động hay không.</p>
+<h2>Một mẫu số gần bằng 0</h2>
+<p>Trong mẫu B, tỷ lệ dùng AI là 33,3% ở nhóm được mời và 33,6% ở nhóm còn lại. Lấy chênh lệch năng suất 0,44886 chia cho −0,003 cho kết quả khoảng −149,62. Chỉ vài doanh nghiệp thay đổi quyết định cũng có thể đảo dấu tỷ số. Thống kê F thông thường ở bước một là 0,020 so với 288,347 ở A. Với một công cụ và hằng số, đây là kiểm định hệ số lời mời bằng 0. Mốc 10 chỉ là kinh nghiệm tham khảo.</p>
+<h2>Cách kiểm tra</h2>
+<p>Thử từng tác động giả định β. Lấy năng suất trừ β nhân với trạng thái dùng AI, rồi so trung bình phần còn lại giữa hai nhóm lời mời. Mã dùng dạng Anderson–Rubin xấp xỉ chuẩn với phương sai riêng từng nhóm độc lập. Ở mức 5%, trong lưới từ −30 đến 40 cách nhau 0,1 điểm, A không bác bỏ các giá trị từ 3,9 đến 8,7. B không bác bỏ điểm nào trên lưới. Hai đầu lưới do người phân tích chọn, chưa xác định được giới hạn ngoài lưới.</p>
+<p>Bảng ghi giá trị p khi thử tác động 0 và 5 điểm. Ở B, dữ liệu chưa đủ để phân biệt hai giá trị này. Dấu âm của chênh lệch tỷ lệ dùng trong mẫu có thể do biến động lấy mẫu dù quy tắc mô phỏng chỉ tăng cơ hội dùng khi được mời.</p><table><tr><th>Kịch_bản</th><th>F</th><th>p(β=0)</th><th>p(β=5)</th></tr><tr><td>A</td><td>288,347</td><td>0,0000026</td><td>0,296</td></tr><tr><td>B</td><td>0,020</td><td>0,353</td><td>0,296</td></tr></table>
+<figure><img src="images/ai-bien-cong-cu-yeu-model.webp" alt="Giá trị p theo tác động giả định. Đường liền là A, đường đứt là B, đường ngang ở 0,05."><figcaption>Giá trị p theo tác động giả định. Đường liền là A, đường đứt là B, đường ngang ở 0,05.</figcaption></figure>
+<h2>Thực hành bằng R</h2><p><a href="https://raw.githubusercontent.com/johntroger/vneconomics-fb-autopost/main/content/incoming/ai-bien-cong-cu-2sls/demo18.csv">Tải dữ liệu mô phỏng demo18.csv</a></p><p>Mỗi dòng là một doanh nghiệp mô phỏng. id là mã, z bằng 1 nếu được mời, 0 nếu không. Hai kịch bản dùng cùng doanh nghiệp và kết quả bốc thăm. a và b ghi việc dùng AI (1 có, 0 không), ya và yb là điểm năng suất tương ứng. ΔX và ΔY là chênh lệch tỷ lệ dùng và điểm bình quân giữa nhóm được mời và nhóm còn lại.</p><p>Lưu tệp vào thư mục làm việc của R rồi chạy đoạn mã sau.</p><pre><code>d = read.csv("demo18.csv")
+stopifnot(nrow(d)==2000, !anyNA(d), !anyDuplicated(d$id))
+z = d$z
+delta = function(x) mean(x[z==1])-mean(x[z==0])
+iv = function(x,y) {
+  first = lm(x ~ z)
+  second = lm(y ~ fitted(first))
+  c(rate0=mean(x[z==0]),rate1=mean(x[z==1]),
+    first=delta(x), reduced=delta(y),
+    OLS=unname(coef(lm(y ~ x))[2]),
+    IV=unname(coef(second)[2]),
+    Wald=delta(y)/delta(x),
+    F=unname(summary(first)$fstatistic[1]))
+}
+m = rbind(A=iv(d$a,d$ya),B=iv(d$b,d$yb))
+print(round(m,5))
+ar = function(beta,x,y) {
+  r = y-beta*x
+  se = sqrt(var(r[z==1])/sum(z==1)+var(r[z==0])/sum(z==0))
+  2*pnorm(-abs(delta(r)/se))
+}
+grid = seq(-30,40,by=.1)
+P = cbind(A=sapply(grid,ar,x=d$a,y=d$ya),
+          B=sapply(grid,ar,x=d$b,y=d$yb))
+print(apply(P,2,function(p) range(grid[p&gt;=.05])))
+print(P[grid %in% c(0,5),])
+matplot(grid,P,type="l",lwd=3,lty=1:2,
+        col=c("#126B78","#C64824"),xlab="beta",ylab="p")
+abline(h=.05,lty=3)</code></pre><h2>Câu lệnh gợi ý cho AI</h2><p>Hỏi AI “Tách bằng chứng về độ mạnh khỏi giả định loại trừ. Tính lại tỷ số ở B, giải thích vì sao dấu âm chưa cho thấy AI làm giảm năng suất”. Kiểm tra câu trả lời bằng cách tăng phạm vi grid và xem giá trị p thay đổi ra sao.</p>
+<h2>Đọc thêm</h2>
+<ul><li><a href="https://vneconomics.com/ai-bien-cong-cu-2sls/">Dùng AI hỗ trợ xử lý nội sinh bằng biến công cụ và 2SLS</a></li><li><a href="https://vneconomics.com/ai-hoi-quy-gian-doan/">Dùng AI hỗ trợ phân tích hồi quy gián đoạn RDD bằng R</a></li></ul>

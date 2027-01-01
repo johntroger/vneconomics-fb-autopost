@@ -1,0 +1,29 @@
+<p>管理能力强的企业可能更容易采用人工智能，劳动生产率也更高。若没有测量管理能力，使用者和其他企业的差异就可能包含原有优势。这是内生性的一个来源。</p>
+<h2>利用随机分配的邀请</h2>
+<p>情景甲从2000家企业中抽取1000家，邀请它们使用人工智能软件。有些企业拒绝，也有未受邀者自行采用。第一阶段用邀请状态解释实际采用情况，受邀组采用率为69.1%，其余为33.6%。第二阶段用第一阶段拟合的采用值解释生产率得分。</p>
+<h2>核查方法</h2>
+<p>普通最小二乘法得到8.957分的差异。在只有一个二元工具变量和常数项时，可以用瓦尔德比率核对两阶段估计。把邀请组间生产率差2.239除以采用率差0.355，得到约6.307分。模拟设定的效果为5分，样本仍有随机波动。手动两步回归用来演示系数计算，不能直接采用第二步的普通标准误进行推断。</p>
+<p>若要解释因邀请才采用的企业的局部效应，需要独立分配、相关性、排除限制和单调性。邀请必须影响采用，不能另行改变生产率，也不能阻止原本会采用者使用。还应排除企业间溢出。邀请附带管理培训可能使未采用者也受益，从而违反排除限制。</p><table><tr><th>情景</th><th>ΔX</th><th>ΔY</th><th>OLS</th><th>2SLS</th></tr><tr><td>A</td><td>0.355</td><td>2.23886</td><td>8.957</td><td>6.307</td></tr><tr><td>B</td><td>−0.003</td><td>0.44886</td><td>10.742</td><td>−149.621</td></tr></table>
+<figure><img src="images/ai-bien-cong-cu-2sls-model.webp" alt="情景甲的普通最小二乘和工具变量估计，虚线表示模拟设定的5分。"><figcaption>情景甲的普通最小二乘和工具变量估计，虚线表示模拟设定的5分。</figcaption></figure>
+<h2>用R练习</h2><p><a href="https://raw.githubusercontent.com/johntroger/vneconomics-fb-autopost/main/content/incoming/ai-bien-cong-cu-2sls/demo18.csv">下载模拟数据 demo18.csv</a></p><p>每行代表一家模拟企业。id为编号，z为邀请状态，受邀记1，否则记0。两种情景共用企业和抽签结果。甲（A）和乙（B）的采用状态分别为a和b，采用记1，否则记0。对应生产率得分为ya和yb。ΔX和ΔY分别为受邀组减未受邀组的采用率差和平均得分差。</p><p>将文件放入R工作目录并运行以下代码。</p><pre><code>d = read.csv("demo18.csv")
+stopifnot(nrow(d)==2000, !anyNA(d), !anyDuplicated(d$id))
+z = d$z
+delta = function(x) mean(x[z==1])-mean(x[z==0])
+iv = function(x,y) {
+  first = lm(x ~ z)
+  second = lm(y ~ fitted(first))
+  c(rate0=mean(x[z==0]),rate1=mean(x[z==1]),
+    first=delta(x), reduced=delta(y),
+    OLS=unname(coef(lm(y ~ x))[2]),
+    IV=unname(coef(second)[2]),
+    Wald=delta(y)/delta(x),
+    F=unname(summary(first)$fstatistic[1]))
+}
+m = rbind(A=iv(d$a,d$ya),B=iv(d$b,d$yb))
+print(round(m,5))
+stopifnot(max(abs(m[,"IV"]-m[,"Wald"]))&lt;1e-6)
+barplot(m["A",c("OLS","IV")],col=c("#126B78","#C64824"),
+        ylab="Points",ylim=c(0,15))
+abline(h=5,lty=2)</code></pre><h2>人工智能复核提示</h2><p>请人工智能画出邀请到生产率的路径，指出哪些绕过采用行为。再要求根据组间差计算瓦尔德比率并说明适用企业，最后与R中的工具变量列核对。</p>
+<h2>相关阅读</h2>
+<ul><li><a href="https://vneconomics.com/zh/ai-bien-cong-cu-yeu/">用人工智能与R检查两阶段回归中的弱工具变量</a></li><li><a href="https://vneconomics.com/zh/ai-hoi-quy-tuyen-tinh/">用AI解读多元线性回归时哪个变量最突出？</a></li></ul>

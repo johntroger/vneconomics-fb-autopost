@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ai-bien-cong-cu-yeu",
+  "pillar_slug": "nghien-cuu-khoa-hoc",
+  "published_at": "2027-01-01T15:44:44+07:00",
+  "reading_minutes": 5,
+  "title": {
+    "vi": "Dùng AI kiểm tra biến công cụ yếu trong hồi quy 2SLS",
+    "en": "Checking weak instruments in 2SLS with AI and R",
+    "zh": "用人工智能与R检查两阶段回归中的弱工具变量"
+  },
+  "excerpt": {
+    "vi": "Đọc thống kê F giai đoạn một, so hai kịch bản và dùng kiểm định Anderson–Rubin trong R để tránh diễn giải sai hệ số IV bất ổn.",
+    "en": "Read first-stage F statistics and use an Anderson–Rubin test across two scenarios to investigate unstable instrumental variable estimates.",
+    "zh": "比较两个情景的第一阶段统计量，用安德森—鲁宾检验分析工具变量估计为什么会出现极端负值。"
+  },
+  "tldr": {
+    "vi": "Cùng tác động mô phỏng tăng 5 điểm năng suất, hồi quy biến công cụ ở kịch bản B lại cho kết quả âm gần 150 điểm. Trước khi nhờ AI giải thích dấu âm, hãy xem lời mời có làm thay đổi hành vi đủ nhiều để đo tác động hay không.",
+    "en": "With a simulated productivity gain of five points, scenario B yields an instrumental variable estimate near minus 150. Before asking AI to explain the sign, examine how much invitations actually change behaviour.",
+    "zh": "模拟中生产率提高5分，情景乙的工具变量估计却接近负150分。请人工智能解释负号之前，先看邀请究竟改变了多少企业的行为。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Dùng AI kiểm tra biến công cụ yếu trong hồi quy 2SLS",
+      "en": "Checking weak instruments in 2SLS with AI and R",
+      "zh": "用人工智能与R检查两阶段回归中的弱工具变量"
+    },
+    "description": {
+      "vi": "Đọc thống kê F giai đoạn một, so hai kịch bản và dùng kiểm định Anderson–Rubin trong R để tránh diễn giải sai hệ số IV bất ổn.",
+      "en": "Read first-stage F statistics and use an Anderson–Rubin test across two scenarios to investigate unstable instrumental variable estimates.",
+      "zh": "比较两个情景的第一阶段统计量，用安德森—鲁宾检验分析工具变量估计为什么会出现极端负值。"
+    }
+  },
+  "featured_image": {
+    "file": "ai-bien-cong-cu-yeu-cover.webp",
+    "alt": {
+      "vi": "Nhà nghiên cứu so sánh một đám điểm có xu hướng rõ với một đám điểm phân tán",
+      "en": "Researcher comparing a clear trend with a diffuse scatterplot",
+      "zh": "研究人员对比趋势明显和高度分散的两幅散点图"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [
+    {
+      "file": "ai-bien-cong-cu-yeu-model.webp",
+      "alt": {
+        "vi": "Giá trị p theo tác động giả định. Đường liền là A, đường đứt là B, đường ngang ở 0,05.",
+        "en": "P-values by hypothesized effect. Solid for A, dashed for B, horizontal line at 0.05.",
+        "zh": "不同假定效果对应的概率值，实线为甲，虚线为乙，横线为0.05。"
+      },
+      "caption": {
+        "vi": "Giá trị p theo tác động giả định. Đường liền là A, đường đứt là B, đường ngang ở 0,05.",
+        "en": "P-values by hypothesized effect. Solid for A, dashed for B, horizontal line at 0.05.",
+        "zh": "不同假定效果对应的概率值，实线为甲，虚线为乙，横线为0.05。"
+      }
+    }
+  ],
+  "faq": {
+    "vi": [
+      {
+        "q": "F rất lớn có xác nhận giả định loại trừ không?",
+        "a": "F phản ánh quan hệ ở bước một. Lời mời vẫn có thể ảnh hưởng trực tiếp đến năng suất qua một kênh khác."
+      }
+    ],
+    "en": [
+      {
+        "q": "Does a large F establish exclusion?",
+        "a": "F measures first-stage relevance. Invitations may still affect productivity through another channel."
+      }
+    ],
+    "zh": [
+      {
+        "q": "很大的F值能证明排除限制吗？",
+        "a": "F反映第一阶段关联，邀请仍可能通过其他渠道影响生产率。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Angrist, Imbens và Rubin, Nhận dạng tác động bằng biến công cụ",
+        "publisher": "JASA",
+        "url": "https://doi.org/10.1080/01621459.1996.10476902",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "Andrews, Stock và Sun, Biến công cụ yếu trong hồi quy",
+        "publisher": "Annual Review of Economics",
+        "url": "https://www.annualreviews.org/content/journals/10.1146/annurev-economics-080218-025643",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "Suy luận khi công cụ yếu",
+        "publisher": "Stata",
+        "url": "https://www.stata.com/new-in-stata/inference-robust-to-weak-instruments/",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Angrist, Imbens and Rubin, Identification of Causal Effects Using Instrumental Variables",
+        "publisher": "JASA",
+        "url": "https://doi.org/10.1080/01621459.1996.10476902",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "Andrews, Stock and Sun, Weak Instruments in Instrumental Variables Regression",
+        "publisher": "Annual Review of Economics",
+        "url": "https://www.annualreviews.org/content/journals/10.1146/annurev-economics-080218-025643",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "Inference robust to weak instruments",
+        "publisher": "Stata",
+        "url": "https://www.stata.com/new-in-stata/inference-robust-to-weak-instruments/",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "利用工具变量识别因果效应",
+        "publisher": "JASA",
+        "url": "https://doi.org/10.1080/01621459.1996.10476902",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "工具变量回归中的弱工具问题",
+        "publisher": "Annual Review of Economics",
+        "url": "https://www.annualreviews.org/content/journals/10.1146/annurev-economics-080218-025643",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "弱工具变量稳健推断",
+        "publisher": "Stata",
+        "url": "https://www.stata.com/new-in-stata/inference-robust-to-weak-instruments/",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "F rất lớn có xác nhận giả định loại trừ không?",
+      "options": [
+        "Có, luôn đúng",
+        "Chỉ khi F vượt 10",
+        "Không, cần lập luận riêng",
+        "Chỉ cần mẫu lớn"
+      ],
+      "correctIndex": 2,
+      "explanation": "F phản ánh quan hệ ở bước một. Lời mời vẫn có thể ảnh hưởng trực tiếp đến năng suất qua một kênh khác.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "Does a large F establish exclusion?",
+      "options": [
+        "Yes, always",
+        "Only above ten",
+        "No, justify it separately",
+        "A large sample suffices"
+      ],
+      "correctIndex": 2,
+      "explanation": "F measures first-stage relevance. Invitations may still affect productivity through another channel.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "很大的F值能证明排除限制吗？",
+      "options": [
+        "一定能",
+        "超过10就能",
+        "不能，须另行论证",
+        "样本大即可"
+      ],
+      "correctIndex": 2,
+      "explanation": "F反映第一阶段关联，邀请仍可能通过其他渠道影响生产率。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}
