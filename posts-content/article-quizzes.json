@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T00:27:23.773Z",
+  "updatedAt": "2027-01-01T00:43:48.005Z",
   "items": [
     {
       "slug": "y-nghia-thong-ke-tac-dong-thuc-te",
@@ -422,6 +422,53 @@
           "correctIndex": 1,
           "explanation": "原有100人中留下85人，新增客户另计。",
           "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "ty-le-hien-thi-google-ads",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "Google Ads bỏ lỡ bao nhiêu cơ hội hiển thị quảng cáo?",
+        "en": "How many search impressions are your Google Ads missing?",
+        "zh": "谷歌广告错过了多少次搜索展示机会？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Mất 15% vì ngân sách tương ứng bao nhiêu cơ hội trong ví dụ?",
+          "options": [
+            "1.500",
+            "900",
+            "2.500",
+            "4.000"
+          ],
+          "correctIndex": 0,
+          "explanation": "Áp dụng 15% lên 10.000 lượt đủ điều kiện ước tính, được 1.500 cơ hội hiển thị.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "How many opportunities does a 15% budget loss represent here?",
+          "options": [
+            "1,500",
+            "900",
+            "2,500",
+            "4,000"
+          ],
+          "correctIndex": 0,
+          "explanation": "Apply 15% to the estimated 10,000 eligible impressions to obtain 1,500 opportunities.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "示例中预算造成的15%损失对应多少次机会？",
+          "options": [
+            "1500",
+            "900",
+            "2500",
+            "4000"
+          ],
+          "correctIndex": 0,
+          "explanation": "用估计的10000次合格展示乘以15%，得到1500次机会。",
+          "diagnosticTag": "bay-ky-thuat"
         }
       }
     },
@@ -3857,6 +3904,53 @@
       }
     },
     {
+      "slug": "soft-404-seo",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "Website vẫn mở được, vì sao Google báo lỗi Soft 404?",
+        "en": "Why Google reports a soft 404 when your page still opens",
+        "zh": "网页还能打开，为什么谷歌报告软404？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Trang đã xóa vĩnh viễn và không có nội dung thay thế nên trả gì?",
+          "options": [
+            "200 với trang trống",
+            "301 về trang chủ",
+            "404 hoặc 410",
+            "200 kèm logo"
+          ],
+          "correctIndex": 2,
+          "explanation": "Mã 404 hoặc 410 cho biết tài nguyên không còn ở địa chỉ đó. Vẫn có thể hiển thị hướng dẫn hữu ích cho khách.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "What should a permanently removed page with no replacement return?",
+          "options": [
+            "200 with an empty page",
+            "301 to the home page",
+            "404 or 410",
+            "200 with a logo"
+          ],
+          "correctIndex": 2,
+          "explanation": "A 404 or 410 communicates that the resource is unavailable there. The page can still offer useful navigation.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "永久删除且无替代内容的网页应返回什么？",
+          "options": [
+            "空白页返回200",
+            "跳转到首页",
+            "404或410",
+            "只显示标志并返回200"
+          ],
+          "correctIndex": 2,
+          "explanation": "404或410表明资源在该地址已不可用，页面仍可提供有用的导航。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
       "slug": "so-luong-dat-hang-toi-thieu-moq",
       "pillar_slug": "kinh-te-so",
       "title": {
@@ -4181,6 +4275,53 @@
           ],
           "correctIndex": 0,
           "explanation": "全部1000个问题都要查询，其中700个还需调用模型。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
+      "slug": "sem-likert-wlsmv",
+      "pillar_slug": "nghien-cuu-khoa-hoc",
+      "title": {
+        "vi": "Dùng AI phân tích SEM với thang Likert khi nào cần WLSMV?",
+        "en": "AI-assisted SEM with Likert items and WLSMV",
+        "zh": "借助人工智能分析李克特量表时何时选择WLSMV？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Phương pháp nào trong ví dụ khai báo chỉ báo có thứ tự?",
+          "options": [
+            "ML",
+            "MLR",
+            "Pearson",
+            "WLSMV"
+          ],
+          "correctIndex": 3,
+          "explanation": "Mã R truyền tên các chỉ báo qua ordered khi chạy WLSMV để mô hình hóa ngưỡng của từng câu.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "Which approach explicitly declares ordered items in this example?",
+          "options": [
+            "ML",
+            "MLR",
+            "Pearson",
+            "WLSMV"
+          ],
+          "correctIndex": 3,
+          "explanation": "The WLSMV call passes indicator names through the ordered argument to model item thresholds.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "本例哪种方法明确指定了有序指标？",
+          "options": [
+            "ML",
+            "MLR",
+            "Pearson",
+            "WLSMV"
+          ],
+          "correctIndex": 3,
+          "explanation": "调用WLSMV时通过ordered参数传入指标名称，以估计各题阈值。",
           "diagnosticTag": "bay-ky-thuat"
         }
       }
@@ -4792,6 +4933,53 @@
           ],
           "correctIndex": 1,
           "explanation": "扣除重复计数后，共有10张订单至少违反一项条件。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "nrr-doanh-thu-thue-bao",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "Khách thuê bao giảm nhưng doanh thu tăng, đọc NRR thế nào?",
+        "en": "How can subscription revenue rise while customer count falls?",
+        "zh": "订阅客户减少，收入为何还能增长？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "NRR của nhóm đầu kỳ sau khi có thêm khách mới là bao nhiêu?",
+          "options": [
+            "125%",
+            "90%",
+            "105%",
+            "88%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Nhóm đầu kỳ giữ 105 triệu trên nền 100 triệu. Khoản 20 triệu của khách mới được theo dõi riêng.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "What is NRR for the opening cohort after new accounts arrive?",
+          "options": [
+            "125%",
+            "90%",
+            "105%",
+            "88%"
+          ],
+          "correctIndex": 2,
+          "explanation": "The original accounts generate 105 million against a starting base of 100 million. New sales of 20 million are tracked separately.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "新增客户加入后，原客户群的净收入留存率是多少？",
+          "options": [
+            "125%",
+            "90%",
+            "105%",
+            "88%"
+          ],
+          "correctIndex": 2,
+          "explanation": "原客户群以一亿为基数贡献一亿零五百万，新增客户的2000万另行统计。",
           "diagnosticTag": "nham-lan-khai-niem"
         }
       }
@@ -7429,6 +7617,53 @@
       }
     },
     {
+      "slug": "gmroi-von-ton-kho",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "GMROI đo hiệu quả vốn tồn kho như thế nào?",
+        "en": "How GMROI measures the return on inventory investment",
+        "zh": "如何用GMROI衡量库存资金的使用效率？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Kệ có lãi gộp 120 triệu và tồn kho bình quân 60 triệu đạt GMROI bao nhiêu?",
+          "options": [
+            "1,2",
+            "2,0",
+            "0,5",
+            "0,6"
+          ],
+          "correctIndex": 1,
+          "explanation": "Lấy 120 triệu chia 60 triệu được 2,0 trong kỳ đang xét.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "What is GMROI for 120 million in gross profit and 60 million in average inventory at cost?",
+          "options": [
+            "1.2",
+            "2.0",
+            "0.5",
+            "0.6"
+          ],
+          "correctIndex": 1,
+          "explanation": "Dividing 120 million by 60 million yields 2.0 for this period.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "毛利1.2亿、平均库存成本6000万，回报率是多少？",
+          "options": [
+            "1.2",
+            "2.0",
+            "0.5",
+            "0.6"
+          ],
+          "correctIndex": 1,
+          "explanation": "同一时期的1.2亿除以6000万得到2.0。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
       "slug": "gia-han-thanh-toan-that-bai",
       "pillar_slug": "kinh-te-so",
       "title": {
@@ -8181,6 +8416,53 @@
       }
     },
     {
+      "slug": "dinh-tuyen-mo-hinh-ai",
+      "pillar_slug": "ai-cong-nghe",
+      "title": {
+        "vi": "Chatbot có cần dùng mô hình AI mạnh nhất cho mọi câu hỏi?",
+        "en": "Does every chatbot request need the strongest AI model?",
+        "zh": "聊天机器人每次都需要最强的模型吗？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Mô hình lớn xử lý tổng cộng bao nhiêu lượt?",
+          "options": [
+            "350",
+            "300",
+            "700",
+            "50"
+          ],
+          "correctIndex": 0,
+          "explanation": "Ngoài 300 lượt chuyển trực tiếp còn có 50 lượt chuyển tiếp từ mô hình nhỏ.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "How many calls does the large model handle in total?",
+          "options": [
+            "350",
+            "300",
+            "700",
+            "50"
+          ],
+          "correctIndex": 0,
+          "explanation": "The large model receives 300 direct requests and 50 escalations from the smaller model.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "大模型共处理多少次请求？",
+          "options": [
+            "350次",
+            "300次",
+            "700次",
+            "50次"
+          ],
+          "correctIndex": 0,
+          "explanation": "除了直接收到的300次，还包括从小模型转来的50次。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
       "slug": "dinh-luat-little-don-hang",
       "pillar_slug": "kinh-te-so",
       "title": {
@@ -8369,6 +8651,53 @@
       }
     },
     {
+      "slug": "deep-link-ung-dung",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "Nhấp quảng cáo sản phẩm, vì sao ứng dụng lại mở trang chủ?",
+        "en": "Why a product ad opens the app home screen",
+        "zh": "点击商品广告后为什么应用只打开首页？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Ứng dụng đã nhận đúng mã nhưng hiện trang chủ, cần kiểm tra gì?",
+          "options": [
+            "Giá thầu",
+            "Độ sáng màn hình",
+            "Chi phí vận chuyển",
+            "Quy tắc chọn màn hình"
+          ],
+          "correctIndex": 3,
+          "explanation": "Mã hàng đã tới ứng dụng, nên cần xem cách xử lý đường dẫn và khôi phục điểm đến sau đăng nhập.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "What should you check if the app receives the right code but opens home?",
+          "options": [
+            "Advertising bids",
+            "Screen brightness",
+            "Shipping cost",
+            "Screen routing"
+          ],
+          "correctIndex": 3,
+          "explanation": "The code reached the app, so inspect route handling and restoration of the intended destination after sign-in.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "应用已收到正确编号却打开首页，应检查什么？",
+          "options": [
+            "广告出价",
+            "屏幕亮度",
+            "运费",
+            "页面路由规则"
+          ],
+          "correctIndex": 3,
+          "explanation": "编号已经传入应用，需要检查路径处理以及登录后如何恢复目标页面。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
       "slug": "content-decay-mat-luot-truy-cap",
       "pillar_slug": "digital-marketing",
       "title": {
@@ -8412,6 +8741,53 @@
           "correctIndex": 2,
           "explanation": "600除以12000等于5%，点击量减少但点击率没变。",
           "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
+      "slug": "cold-start-goi-y",
+      "pillar_slug": "ai-cong-nghe",
+      "title": {
+        "vi": "AI gợi ý gì cho khách chưa từng mua hàng?",
+        "en": "How can AI recommend products to a first-time shopper?",
+        "zh": "新顾客从未买过东西，人工智能如何推荐商品？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Hai tỷ lệ thêm vào giỏ chênh nhau bao nhiêu điểm phần trăm?",
+          "options": [
+            "15",
+            "3",
+            "37,5",
+            "11"
+          ],
+          "correctIndex": 1,
+          "explanation": "Lấy 11% trừ 8% được ba điểm phần trăm. Con số 15 là chênh lệch số phiên.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "How many percentage points separate the two cart rates?",
+          "options": [
+            "15",
+            "3",
+            "37.5",
+            "11"
+          ],
+          "correctIndex": 1,
+          "explanation": "Subtract 8% from 11% to get three percentage points. Fifteen is the difference in session counts.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "两组加购率相差几个百分点？",
+          "options": [
+            "15",
+            "3",
+            "37.5",
+            "11"
+          ],
+          "correctIndex": 1,
+          "explanation": "11%减去8%得到三个百分点，15是访问次数的差。",
+          "diagnosticTag": "nham-lan-khai-niem"
         }
       }
     },
@@ -9023,6 +9399,53 @@
           "correctIndex": 0,
           "explanation": "仿真结果取决于输入和假设。物理适用性和工程检查仍然是必要的。",
           "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
+      "slug": "bao-bi-tai-su-dung",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "Bao bì tái sử dụng cần quay vòng bao nhiêu lần để hòa vốn?",
+        "en": "How many trips does reusable packaging need to break even?",
+        "zh": "周转包装要使用多少次才能收回成本？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Với chi phí đã cho, sau bao nhiêu lượt dùng hai phương án bằng tiền nhau?",
+          "options": [
+            "8",
+            "11",
+            "20",
+            "10"
+          ],
+          "correctIndex": 3,
+          "explanation": "Chia 80.000 đồng cho khoản tiết kiệm 8.000 đồng mỗi lượt được mười lượt sử dụng.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "After how many uses do both options cost the same?",
+          "options": [
+            "8",
+            "11",
+            "20",
+            "10"
+          ],
+          "correctIndex": 3,
+          "explanation": "Divide 80,000 dong by the saving of 8,000 per use to get ten uses.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "按示例成本计算，使用多少次后两种方案费用相同？",
+          "options": [
+            "8次",
+            "11次",
+            "20次",
+            "10次"
+          ],
+          "correctIndex": 3,
+          "explanation": "用80000除以每次节省的8000，得到十次。",
+          "diagnosticTag": "nham-lan-khai-niem"
         }
       }
     },
@@ -10245,6 +10668,53 @@
           "correctIndex": 1,
           "explanation": "负载和天气可能是能耗变化的原因。应在保持运行约束的同时，对比相似条件下的数据。",
           "diagnosticTag": "ao-giac-ai"
+        }
+      }
+    },
+    {
+      "slug": "ai-dieu-chinh-mo-hinh-sem",
+      "pillar_slug": "nghien-cuu-khoa-hoc",
+      "title": {
+        "vi": "AI đề xuất sửa mô hình SEM, khi nào nên làm theo?",
+        "en": "When should you accept an AI suggestion to modify an SEM?",
+        "zh": "人工智能建议修改结构方程模型时该不该采纳？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Mẫu nào được giữ riêng để kiểm tra đề xuất đã chốt?",
+          "options": [
+            "Mẫu A",
+            "Hai mẫu gộp",
+            "Mẫu B",
+            "Mười dòng đầu của A"
+          ],
+          "correctIndex": 2,
+          "explanation": "A dùng để phát hiện đề xuất. B kiểm tra đúng thay đổi đó mà không tham gia bước lựa chọn.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "Which sample was reserved to test the locked change?",
+          "options": [
+            "Sample A",
+            "Pooled samples",
+            "Sample B",
+            "First ten rows of A"
+          ],
+          "correctIndex": 2,
+          "explanation": "A generated the suggestion. B tested that specific change without influencing its selection.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "哪个样本专门用于检验预先确定的修改？",
+          "options": [
+            "样本A",
+            "合并样本",
+            "样本B",
+            "样本A前十行"
+          ],
+          "correctIndex": 2,
+          "explanation": "用A提出建议，B只检验已经选定的修改。",
+          "diagnosticTag": "nham-lan-khai-niem"
         }
       }
     },

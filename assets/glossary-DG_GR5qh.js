@@ -1,1 +1,0 @@
-import{r as e}from"./vne-catalog-glossary-BYN04Od1.js";import{aE as o}from"./index-BAomcsTm.js";import"./vendor-react-D6MMph2j.js";import"./vendor-ui-ff8DX6uS.js";const t=e;function c(r){return o("glossary",t,r)}function g(r,s){return o("glossary",t,s).find(a=>a.slug===r)}export{g as getGlossaryTermBySlug,c as getGlossaryTerms};
