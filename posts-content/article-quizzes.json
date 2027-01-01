@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T08:46:38.544Z",
+  "updatedAt": "2027-01-01T09:05:34.654Z",
   "items": [
     {
       "slug": "y-nghia-thong-ke-tac-dong-thuc-te",
@@ -4515,6 +4515,53 @@
       }
     },
     {
+      "slug": "seo-video-google",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "SEO video là gì? Vì sao Google chưa hiển thị video trên web?",
+        "en": "Video SEO and why Google may miss a video on your site",
+        "zh": "网站视频为什么没有出现在谷歌搜索中？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Điều gì nên là nội dung chính của trang xem?",
+          "options": [
+            "Bảng giá toàn cửa hàng",
+            "Danh sách bài liên quan",
+            "Video cần xem",
+            "Biểu mẫu nhận tin"
+          ],
+          "correctIndex": 2,
+          "explanation": "Trang xem giúp người truy cập tìm và phát ngay video cụ thể mà họ đang tìm.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "What should dominate a watch page?",
+          "options": [
+            "Storewide pricing",
+            "Related articles",
+            "The intended video",
+            "An email signup form"
+          ],
+          "correctIndex": 2,
+          "explanation": "A dedicated watch page makes one specific video easy to find and play.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "观看页的主要内容应是什么？",
+          "options": [
+            "全店价格表",
+            "相关文章",
+            "目标视频",
+            "订阅表单"
+          ],
+          "correctIndex": 2,
+          "explanation": "观看页应让用户方便地找到并播放所需视频。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
       "slug": "seo-san-pham-het-hang",
       "pillar_slug": "digital-marketing",
       "title": {
@@ -8228,6 +8275,53 @@
       }
     },
     {
+      "slug": "hoan-tien-mot-phan",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "Hoàn tiền một phần hay nhận lại hàng, cách nào ít tốn hơn?",
+        "en": "Partial refund or product return? Compare the costs",
+        "zh": "部分退款还是收回商品？如何比较成本？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Khoản nào làm giảm chi phí nhận lại hàng?",
+          "options": [
+            "Phí vận chuyển về",
+            "Phí kiểm hàng",
+            "Tiền ròng thu từ bán lại",
+            "Tiền hoàn toàn bộ"
+          ],
+          "correctIndex": 2,
+          "explanation": "Tiền bán lại bù một phần tiền hoàn và chi phí xử lý phát sinh.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "What reduces the cost of a return?",
+          "options": [
+            "Return freight",
+            "Inspection fees",
+            "Net resale proceeds",
+            "Full refund"
+          ],
+          "correctIndex": 2,
+          "explanation": "Resale proceeds offset part of the refund and handling costs.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "哪一项能降低退货成本？",
+          "options": [
+            "退运费",
+            "检查费",
+            "再售净收入",
+            "全额退款"
+          ],
+          "correctIndex": 2,
+          "explanation": "再售收入可抵扣部分退款和处理费用。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
       "slug": "hieu-ung-bullwhip",
       "pillar_slug": "kinh-te-so",
       "title": {
@@ -8792,6 +8886,53 @@
       }
     },
     {
+      "slug": "gia-goi-xe-cao-diem",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "Vì sao giá gọi xe tăng vào giờ cao điểm?",
+        "en": "Why do ride fares rise at peak times?",
+        "zh": "为什么高峰时段打车价格会上涨？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Sau khi 20 khách chờ và 10 xe đến, còn thiếu bao nhiêu xe?",
+          "options": [
+            "20 xe",
+            "30 xe",
+            "40 xe",
+            "10 xe"
+          ],
+          "correctIndex": 3,
+          "explanation": "Có 100 yêu cầu và 90 xe sẵn sàng, nên tối thiểu 10 yêu cầu chưa được đáp ứng trong khung giờ đó.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "What shortage remains after 20 riders wait and ten cars arrive?",
+          "options": [
+            "20 cars",
+            "30 cars",
+            "40 cars",
+            "10 cars"
+          ],
+          "correctIndex": 3,
+          "explanation": "With 100 requests and 90 available cars, at least ten requests remain unserved in that window.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "20人等待且增加10辆车后还缺多少辆？",
+          "options": [
+            "20辆",
+            "30辆",
+            "40辆",
+            "10辆"
+          ],
+          "correctIndex": 3,
+          "explanation": "100个请求对应90辆可用车，至少还有10个请求无法满足。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
       "slug": "gan-utm-sai",
       "pillar_slug": "digital-marketing",
       "title": {
@@ -8834,6 +8975,53 @@
           ],
           "correctIndex": 1,
           "explanation": "200次中有80次使用大写开头的标签。合并前须确认两者确属同一来源。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
+      "slug": "ga4-trung-don-hang",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "GA4 ghi nhận trùng đơn hàng, kiểm tra từ đâu?",
+        "en": "How to investigate duplicate purchase events in GA4",
+        "zh": "GA4重复记录订单时如何排查？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Khi gửi lại cùng đơn A104 nên dùng mã nào?",
+          "options": [
+            "A104",
+            "Mã ngẫu nhiên mới",
+            "Chuỗi rỗng",
+            "Giờ tải lại"
+          ],
+          "correctIndex": 0,
+          "explanation": "Mã ổn định cho phép nhận diện cùng giao dịch. Tạo mã mới sau mỗi lần tải lại làm mất dấu liên kết.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "Which ID should a retry of order A104 use?",
+          "options": [
+            "A104",
+            "A new random ID",
+            "An empty string",
+            "Reload time"
+          ],
+          "correctIndex": 0,
+          "explanation": "A stable ID identifies the original transaction. Generating a new one on every load breaks that link.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "重新发送订单A104时该用什么编号？",
+          "options": [
+            "A104",
+            "新随机编号",
+            "空字符串",
+            "刷新时间"
+          ],
+          "correctIndex": 0,
+          "explanation": "固定编号能识别同一笔交易，每次刷新都换号会破坏关联。",
           "diagnosticTag": "bay-ky-thuat"
         }
       }
@@ -9163,6 +9351,53 @@
           ],
           "correctIndex": 0,
           "explanation": "20封尚未完成，不能算入已接收邮件。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
+      "slug": "email-khach-khong-tuong-tac",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "Có nên gửi email cho khách đã lâu không tương tác?",
+        "en": "Should you keep emailing inactive subscribers?",
+        "zh": "长期不互动的订阅者还要继续发邮件吗？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Nên chọn mốc ít tương tác dựa vào đâu?",
+          "options": [
+            "Một lần không mở thư",
+            "Tên miền email",
+            "Ngày sinh",
+            "Chu kỳ mua và hành vi"
+          ],
+          "correctIndex": 3,
+          "explanation": "Chu kỳ mua giúp phân biệt khách theo mùa với người đã ngừng quan tâm.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "What should guide the inactivity cutoff?",
+          "options": [
+            "One unopened email",
+            "Email domain",
+            "Birthday",
+            "Buying cycle and behaviour"
+          ],
+          "correctIndex": 3,
+          "explanation": "Buying patterns help distinguish seasonal shoppers from subscribers who have lost interest.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "如何确定不活跃期限？",
+          "options": [
+            "一次未打开",
+            "邮箱域名",
+            "生日",
+            "购买周期与行为"
+          ],
+          "correctIndex": 3,
+          "explanation": "购买周期有助于区分季节性顾客和已失去兴趣的人。",
           "diagnosticTag": "bay-ky-thuat"
         }
       }
@@ -10057,6 +10292,53 @@
           "correctIndex": 3,
           "explanation": "编号已经传入应用，需要检查路径处理以及登录后如何恢复目标页面。",
           "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
+      "slug": "danh-gia-giong-noi-ai",
+      "pillar_slug": "ai-cong-nghe",
+      "title": {
+        "vi": "Đánh giá giọng nói AI bằng MOS và thử nghiệm nghe mù",
+        "en": "How to evaluate AI voices with MOS and blind listening",
+        "zh": "如何用平均意见分和盲听评估人工智能语音？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "MOS cao có bảo đảm đọc đúng mọi con số không?",
+          "options": [
+            "Có nếu trên 4",
+            "Không, cần kiểm tra riêng",
+            "Có khi giọng chậm",
+            "Có nếu câu ngắn"
+          ],
+          "correctIndex": 1,
+          "explanation": "MOS tổng hợp đánh giá chủ quan. Chép lại số tiền là cách kiểm tra trực tiếp nội dung người nghe nhận được.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "Does a high MOS guarantee correct numbers?",
+          "options": [
+            "Yes above four",
+            "No, test them separately",
+            "Yes for slow speech",
+            "Yes for short phrases"
+          ],
+          "correctIndex": 1,
+          "explanation": "MOS summarizes subjective judgements. Transcribing amounts directly checks what listeners understood.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "高分能保证所有数字都读对吗？",
+          "options": [
+            "超过四分就能",
+            "不能，需要单测",
+            "慢速就能",
+            "短句就能"
+          ],
+          "correctIndex": 1,
+          "explanation": "平均意见分概括主观感受，听写金额能直接检查听到的信息。",
+          "diagnosticTag": "nham-lan-khai-niem"
         }
       }
     },
@@ -11189,6 +11471,53 @@
       }
     },
     {
+      "slug": "ban-hang-ky-gui",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "Ký gửi hay mua đứt hàng hóa, cửa hàng nên chọn cách nào?",
+        "en": "Consignment or outright purchase for a retail store?",
+        "zh": "零售店选择寄售还是买断？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Bán 60 chiếc theo hợp đồng ký gửi, cửa hàng được bao nhiêu?",
+          "options": [
+            "6 triệu đồng",
+            "7,5 triệu đồng",
+            "30 triệu đồng",
+            "12 triệu đồng"
+          ],
+          "correctIndex": 1,
+          "explanation": "Cửa hàng hưởng 125.000 đồng mỗi chiếc bán được, nhân với 60 chiếc.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "How much commission does the shop earn on 60 sales?",
+          "options": [
+            "6 million dong",
+            "7.5 million dong",
+            "30 million dong",
+            "12 million dong"
+          ],
+          "correctIndex": 1,
+          "explanation": "Each sale earns 125,000 dong. Multiply by 60 bags.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "寄售卖出60个能得多少佣金？",
+          "options": [
+            "600万越南盾",
+            "750万越南盾",
+            "3000万越南盾",
+            "1200万越南盾"
+          ],
+          "correctIndex": 1,
+          "explanation": "每件提成12.5万，乘以60件得到750万。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
       "slug": "ban-hang-dat-truoc",
       "pillar_slug": "kinh-te-so",
       "title": {
@@ -11561,6 +11890,100 @@
           "correctIndex": 3,
           "explanation": "斯皮尔曼矩阵为0.447，皮尔逊矩阵为0.464。",
           "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "ai-tu-tuong-quan-its",
+      "pillar_slug": "nghien-cuu-khoa-hoc",
+      "title": {
+        "vi": "Dùng AI kiểm tra tự tương quan trong mô hình ITS bằng R",
+        "en": "Checking autocorrelation in interrupted time series with AI and R",
+        "zh": "用人工智能与R检查中断时间序列的自相关"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Thay ma trận hiệp phương sai bằng Newey–West làm thay đổi gì khi giữ nguyên hồi quy?",
+          "options": [
+            "Tuần triển khai",
+            "Hệ số ước lượng",
+            "Sai số chuẩn",
+            "Số tuần quan sát"
+          ],
+          "correctIndex": 2,
+          "explanation": "Newey–West thay cách ước lượng độ bất định. Hệ số của cùng mô hình OLS vẫn giữ nguyên.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "What changes when using a Newey–West covariance matrix for the same regression?",
+          "options": [
+            "Launch date",
+            "Coefficient estimates",
+            "Standard errors",
+            "Number of weeks"
+          ],
+          "correctIndex": 2,
+          "explanation": "The covariance estimator changes uncertainty estimates while the fitted OLS coefficients stay fixed.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "保持回归不变，更换协方差估计会改变什么？",
+          "options": [
+            "上线周次",
+            "估计系数",
+            "标准误",
+            "观测周数"
+          ],
+          "correctIndex": 2,
+          "explanation": "调整的是不确定性估计，同一普通最小二乘模型的系数保持不变。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "ai-tu-choi-tra-loi",
+      "pillar_slug": "ai-cong-nghe",
+      "title": {
+        "vi": "Khi nào AI nên từ chối dự đoán và chuyển cho người kiểm tra?",
+        "en": "When should AI abstain and ask a person to review?",
+        "zh": "人工智能何时应该放弃预测并转交人工？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Với ngưỡng B, mẫu số tính tỷ lệ sai của AI là gì?",
+          "options": [
+            "600 phiếu tự xử lý",
+            "1.000 phiếu",
+            "400 phiếu chuyển người",
+            "12 phiếu sai"
+          ],
+          "correctIndex": 0,
+          "explanation": "Tỷ lệ sai có điều kiện lấy 12 lỗi chia cho 600 dự đoán mà hệ thống chấp nhận.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "Which denominator gives B’s error rate among accepted predictions?",
+          "options": [
+            "600 automated tickets",
+            "1,000 tickets",
+            "400 referrals",
+            "12 errors"
+          ],
+          "correctIndex": 0,
+          "explanation": "Divide 12 errors by the 600 predictions the system accepted.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "乙的自动部分错误率应以什么作分母？",
+          "options": [
+            "自动处理的600张",
+            "全部1000张",
+            "转人工的400张",
+            "错分的12张"
+          ],
+          "correctIndex": 0,
+          "explanation": "把12次错误除以系统接受的600次预测。",
+          "diagnosticTag": "bay-ky-thuat"
         }
       }
     },
@@ -12971,6 +13394,53 @@
           "correctIndex": 3,
           "explanation": "四题为0.794，删除A4才是0.827。",
           "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "ai-chuoi-thoi-gian-gian-doan",
+      "pillar_slug": "nghien-cuu-khoa-hoc",
+      "title": {
+        "vi": "Dùng AI hỗ trợ phân tích chuỗi thời gian gián đoạn bằng R",
+        "en": "AI-assisted interrupted time series analysis in R",
+        "zh": "用人工智能辅助在R中分析中断时间序列"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Hệ số nào đo thay đổi ngay ở tuần 105?",
+          "options": [
+            "ramp",
+            "t",
+            "s",
+            "post"
+          ],
+          "correctIndex": 3,
+          "explanation": "Tại tuần 105, post bằng 1 và ramp bằng 0. Do đó chênh lệch với đường phản thực tại mốc chính là hệ số post.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "Which coefficient measures the immediate change in week 105?",
+          "options": [
+            "ramp",
+            "t",
+            "s",
+            "post"
+          ],
+          "correctIndex": 3,
+          "explanation": "At launch post equals one and ramp equals zero. The immediate difference from the counterfactual equals the post coefficient.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "哪个系数表示第105周的即时变化？",
+          "options": [
+            "ramp",
+            "t",
+            "s",
+            "post"
+          ],
+          "correctIndex": 3,
+          "explanation": "上线时post为1，ramp为0，与反事实曲线的即时差异等于post系数。",
+          "diagnosticTag": "bay-ky-thuat"
         }
       }
     },
