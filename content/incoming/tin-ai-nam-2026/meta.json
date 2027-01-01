@@ -1,0 +1,500 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-ai-nam-2026",
+  "pillar_slug": "tin-tri-tue-nhan-tao",
+  "published_at": "2027-01-02T07:10:00+07:00",
+  "reading_minutes": 7,
+  "news_meta": {
+    "cadence": "yearly",
+    "period_key": "2026",
+    "period_range": {
+      "from": "2026-01-01",
+      "to": "2026-12-31"
+    },
+    "focus_tags": [
+      "dau-tu-thi-truong-ai",
+      "ha-tang-chip-compute",
+      "ai-agent-tu-dong-hoa",
+      "ai-ma-nguon-mo-nghien-cuu"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "Đầu tư AI toàn cầu 2026",
+          "en": "Global AI investment 2026",
+          "zh": "2026年全球AI投资规模"
+        },
+        "value": "~$1T",
+        "change": {
+          "vi": "Hyperscaler vượt 730–800 tỷ USD",
+          "en": "Hyperscalers topped $730B–$800B",
+          "zh": "云巨头资本开支超7300–8000亿"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "Doanh thu AI đám mây 2026",
+          "en": "Cloud AI annualized rev",
+          "zh": "云厂AI年化归因营收"
+        },
+        "value": "$100B–$130B",
+        "change": {
+          "vi": "Khoảng trống lớn so với capex",
+          "en": "Wide gap vs capex buildout",
+          "zh": "与资本开支仍存明显缺口"
+        },
+        "trend": "neutral"
+      },
+      {
+        "label": {
+          "vi": "Thị phần chip AI Nvidia cuối 2026",
+          "en": "Nvidia AI chip share",
+          "zh": "英伟达年末AI芯片份额"
+        },
+        "value": "63%",
+        "change": {
+          "vi": "TPU & ASIC chiếm dần 37% còn lại",
+          "en": "Custom TPUs/ASICs gain ground",
+          "zh": "TPU与定制ASIC抢占剩余份额"
+        },
+        "trend": "neutral"
+      },
+      {
+        "label": {
+          "vi": "Mức dùng tác nhân AI doanh nghiệp",
+          "en": "Enterprise AI agent usage",
+          "zh": "企业AI智能体采用率"
+        },
+        "value": ">2x",
+        "change": {
+          "vi": "Chuyển từ chatbot sang tác nhân",
+          "en": "Shifted from chat to agents",
+          "zh": "由对话助手迈向自主智能体"
+        },
+        "trend": "up"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "capex-vs-doanh-thu-ai-2026",
+      "type": "bar",
+      "title": {
+        "vi": "Chênh lệch giữa quy mô đầu tư hạ tầng và doanh thu AI quy đổi năm 2026",
+        "en": "2026 AI infrastructure investment vs. annualized cloud AI revenue",
+        "zh": "2026年AI算力资本开支与云端AI年化营收规模对比"
+      },
+      "subtitle": {
+        "vi": "Đơn vị tỷ USD: tổng đầu tư toàn cầu (~1.000 tỷ), capex nhóm đám mây lớn (~800 tỷ) và doanh thu AI quy đổi (~130 tỷ)",
+        "en": "In USD billions: global AI investment (~$1,000B), hyperscaler capex (~$800B), and cloud AI revenue (~$130B)",
+        "zh": "单位十亿美元：全球AI投资（约1万亿）、云巨头开支（约8,000亿）与云AI年化营收（约1,300亿）"
+      },
+      "unit": {
+        "vi": "Tỷ USD",
+        "en": "USD billions",
+        "zh": "十亿美元"
+      },
+      "x_labels": {
+        "vi": [
+          "Đầu tư AI toàn cầu",
+          "Capex đám mây lớn",
+          "Doanh thu AI đám mây"
+        ],
+        "en": [
+          "Global AI investment",
+          "Hyperscaler capex",
+          "Cloud AI revenue"
+        ],
+        "zh": [
+          "全球AI投资",
+          "云巨头资本开支",
+          "云AI年化营收"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Ước tính cuối năm 2026",
+            "en": "Late-2026 estimate",
+            "zh": "2026年末估算"
+          },
+          "values": [
+            1000,
+            800,
+            130
+          ]
+        }
+      ],
+      "source": {
+        "vi": "Goldman Sachs và tổng hợp phân tích thị trường cuối năm 2026",
+        "en": "Goldman Sachs and late-2026 market research compilations",
+        "zh": "高盛及2026年末市场研究机构汇总"
+      },
+      "as_of": "2026-12-31"
+    },
+    {
+      "id": "doanh-thu-uoc-tinh-phong-lab-2026",
+      "type": "bar",
+      "title": {
+        "vi": "Tốc độ doanh thu năm (run-rate) ước tính cuối 2026 của Anthropic và OpenAI",
+        "en": "Reported late-2026 annualized revenue run-rate: Anthropic vs. OpenAI",
+        "zh": "2026年末Anthropic与OpenAI报道年化营收规模对比"
+      },
+      "subtitle": {
+        "vi": "Đơn vị tỷ USD theo các báo cáo thị trường cuối năm 2026 khi Anthropic IPO và OpenAI đẩy nhanh lộ trình niêm yết",
+        "en": "In USD billions per late-2026 market reports as Anthropic went public and OpenAI prepared its IPO",
+        "zh": "单位十亿美元，据2026年末市场报道整理（Anthropic上市、OpenAI筹备IPO）"
+      },
+      "unit": {
+        "vi": "Tỷ USD",
+        "en": "USD billions",
+        "zh": "十亿美元"
+      },
+      "x_labels": {
+        "vi": [
+          "Anthropic",
+          "OpenAI"
+        ],
+        "en": [
+          "Anthropic",
+          "OpenAI"
+        ],
+        "zh": [
+          "Anthropic公司",
+          "OpenAI公司"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Run-rate cuối 2026",
+            "en": "Late-2026 run-rate",
+            "zh": "2026年末年化营收"
+          },
+          "values": [
+            80,
+            50
+          ]
+        }
+      ],
+      "source": {
+        "vi": "Tổng hợp báo cáo phân tích thị trường AI cuối năm 2026",
+        "en": "Compilation of late-2026 AI market reports",
+        "zh": "2026年末AI行业分析报告汇总"
+      },
+      "as_of": "2026-12-31"
+    },
+    {
+      "id": "thi-phan-chip-ai-cuoi-2026",
+      "type": "bar",
+      "title": {
+        "vi": "Thị phần bộ tăng tốc AI toàn cầu cuối năm 2026 theo Epoch AI",
+        "en": "Global AI accelerator market share at year-end 2026 (Epoch AI)",
+        "zh": "2026年末全球AI加速器市场份额（Epoch AI）"
+      },
+      "subtitle": {
+        "vi": "Nvidia dẫn đầu ở mức 63%, nhưng Google TPU và chip tự thiết kế đã mở rộng lên 37%",
+        "en": "Nvidia leads at 63%, while Google TPUs and custom ASIC rivals have grown to 37%",
+        "zh": "英伟达以63%领跑，但谷歌TPU与云厂商自研芯片已扩至37%"
+      },
+      "unit": {
+        "vi": "%",
+        "en": "%",
+        "zh": "百分比"
+      },
+      "x_labels": {
+        "vi": [
+          "Nvidia",
+          "TPU, ASIC & đối thủ khác"
+        ],
+        "en": [
+          "Nvidia",
+          "TPUs, ASICs & rivals"
+        ],
+        "zh": [
+          "英伟达(Nvidia)",
+          "TPU、ASIC及其他"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Thị phần cuối 2026",
+            "en": "Year-end 2026 share",
+            "zh": "2026年末份额"
+          },
+          "values": [
+            63,
+            37
+          ]
+        }
+      ],
+      "source": {
+        "vi": "Epoch AI, số liệu cuối năm 2026",
+        "en": "Epoch AI year-end 2026 data",
+        "zh": "Epoch AI 2026年末统计"
+      },
+      "as_of": "2026-12-30"
+    },
+    {
+      "id": "cac-goi-tai-tro-chip-ai-cuoi-2026",
+      "type": "bar",
+      "title": {
+        "vi": "Hai gói thu xếp tài chính chip AI lớn nhất dịp khép năm 2026",
+        "en": "Two largest AI chip financing packages closing out 2026",
+        "zh": "2026年末两笔最大规模AI芯片融资方案"
+      },
+      "subtitle": {
+        "vi": "Đơn vị tỷ USD: đàm phán chip Nvidia của Anthropic (17 tỷ USD) và gói vay Oracle cho chip OpenAI (16 tỷ USD)",
+        "en": "In USD billions: Anthropic’s Nvidia hardware talks ($17B) and Oracle’s OpenAI chip loan ($16B)",
+        "zh": "单位十亿美元：Anthropic英伟达芯片谈判（170亿）与甲骨文OpenAI芯片贷款（160亿）"
+      },
+      "unit": {
+        "vi": "Tỷ USD",
+        "en": "USD billions",
+        "zh": "十亿美元"
+      },
+      "x_labels": {
+        "vi": [
+          "Anthropic (chip Nvidia)",
+          "Oracle (chip OpenAI)"
+        ],
+        "en": [
+          "Anthropic (Nvidia chips)",
+          "Oracle (OpenAI chips)"
+        ],
+        "zh": [
+          "Anthropic（英伟达芯片）",
+          "甲骨文（OpenAI芯片）"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Quy mô thu xếp",
+            "en": "Reported deal size",
+            "zh": "报道融资规模"
+          },
+          "values": [
+            17,
+            16
+          ]
+        }
+      ],
+      "source": {
+        "vi": "Bloomberg và AI Weekly, cuối tháng 12/2026",
+        "en": "Bloomberg and AI Weekly, late December 2026",
+        "zh": "彭博与AI Weekly，2026年12月末"
+      },
+      "as_of": "2026-12-31"
+    }
+  ],
+  "title": {
+    "vi": "Tổng hợp AI năm 2026: Siêu chu kỳ đầu tư gần 1.000 tỷ USD, kỷ nguyên tác nhân tự chủ và bài toán ROI",
+    "en": "AI 2026 Year in Review: The ~$1T Capex Supercycle, Autonomous Agents, and the 2027 ROI Test",
+    "zh": "2026年AI年度总结：近万亿美元算力投资超级周期、自主智能体崛起与ROI大考"
+  },
+  "excerpt": {
+    "vi": "Năm 2026 đánh dấu siêu chu kỳ đầu tư AI gần 1.000 tỷ USD, bước nhảy từ chatbot sang tác nhân tự chủ (agentic AI) và thương vụ IPO của Anthropic. Tuy nhiên, khoảng cách giữa capex và doanh thu buộc ngành AI bước vào bài kiểm tra ROI khốc liệt năm 2027.",
+    "en": "2026 delivered a near-$1T AI capex supercycle, the shift from chatbots to autonomous agents, and Anthropic’s landmark IPO. Yet a widening capex-to-revenue gap sets up a decisive enterprise ROI test in 2027.",
+    "zh": "2026年见证了近万亿美元AI资本开支超级周期、从聊天助手向自主智能体的跃迁以及Anthropic重磅上市。但投入与营收的落差正倒逼行业在2027年直面严苛的ROI考验。"
+  },
+  "tldr": {
+    "vi": "Năm 2026 là bước ngoặt bản lề của trí tuệ nhân tạo: chi tiêu hạ tầng toàn cầu tiến sát 1.000 tỷ USD, ứng dụng tác nhân AI tại doanh nghiệp tăng hơn gấp đôi, Anthropic IPO thành công với tốc độ doanh thu dẫn đầu còn DeepSeek thúc đẩy làn sóng mô hình trọng số mở chi phí thấp. Khi bước sang 2027, áp lực dòng tiền và cuộc cạnh tranh chip suy luận (TPU/ASIC với Nvidia) sẽ quyết định ai thực sự thu về lợi nhuận bền vững.",
+    "en": "2026 reshaped AI across four fronts: global infrastructure spending neared $1 trillion, enterprise AI agent adoption more than doubled, Anthropic went public on surging enterprise revenue, and DeepSeek amplified low-cost open-weight competition. Entering 2027, cash-flow discipline and custom inference silicon will test who captures durable profits.",
+    "zh": "2026年重塑了全球AI版图：算力基础设施投资逼近1万亿美元，企业AI智能体采用率翻倍，Anthropic凭借高增长企业营收成功上市，DeepSeek等低成本开源权重模型改写定价逻辑。步入2027年，现金流纪律与推理芯片竞争将决定谁能实现持续盈利。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Tổng hợp AI năm 2026: Siêu chu kỳ 1.000 tỷ USD & tác nhân tự chủ",
+      "en": "AI 2026 Review: ~$1T Capex Supercycle, Agents & Open Weights",
+      "zh": "2026年AI年度总结：近万亿美元算力周期与自主智能体崛起"
+    },
+    "description": {
+      "vi": "Nhìn lại ngành AI năm 2026: đầu tư toàn cầu tiến sát 1.000 tỷ USD, bùng nổ tác nhân tự chủ, IPO của Anthropic, sức ép từ DeepSeek và thị phần 63% của Nvidia.",
+      "en": "2026 AI year in review: near-$1T global capex, enterprise autonomous agents, Anthropic’s IPO, OpenAI’s roadmap, DeepSeek open weights, and Nvidia’s 63% chip share.",
+      "zh": "回顾2026年全球AI行业：近万亿美元资本开支、企业级自主智能体爆发、Anthropic上市、DeepSeek开源冲击与英伟达63%加速器市占率。"
+    }
+  },
+  "featured_image": {
+    "file": "tin-ai-nam-2026-tac-nhan-va-giam-sat.webp",
+    "alt": {
+      "vi": "Bộ xử lý nối với đồng hồ và dấu kiểm trên nền xanh đậm cho bản tin tổng hợp AI năm 2026.",
+      "en": "A processor connected to a clock and check mark on dark blue for the 2026 AI annual review.",
+      "zh": "2026年AI年度总结的深蓝背景处理器连接时钟与勾选标记插图。"
+    },
+    "caption": {
+      "vi": "Minh họa tổng hợp ngành trí tuệ nhân tạo toàn cầu năm 2026 của VNEconomics.",
+      "en": "VNEconomics illustration for the 2026 global artificial intelligence review.",
+      "zh": "VNEconomics绘制的2026年全球人工智能年度总结示意图。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Điểm nghẽn tài chính lớn nhất mà ngành AI toàn cầu phải đối mặt khi khép lại năm 2026 là gì?",
+        "a": "Đó là khoảng cách lớn giữa chi tiêu hạ tầng khổng lồ (730–800 tỷ USD từ các hãng đám mây lớn, gần 1.000 tỷ USD toàn cầu) với doanh thu quy đổi trực tiếp từ AI đám mây (khoảng 100–130 tỷ USD), buộc các tập đoàn phải chứng minh ROI định lượng trong năm 2027."
+      }
+    ],
+    "en": [
+      {
+        "q": "What is the biggest financial tension facing the AI industry at the end of 2026?",
+        "a": "A wide gap between massive infrastructure outlays ($730B–$800B by hyperscalers and nearly $1T globally) and estimated cloud AI-attributable annualized revenue ($100B–$130B), raising the stakes for enterprise ROI in 2027."
+      }
+    ],
+    "zh": [
+      {
+        "q": "2026年末全球AI行业面临的最大财务张力是什么？",
+        "a": "超大规模基础设施投入（云巨头达7,300亿至8,000亿美元，全球逼近1万亿美元）与云端AI直接年化营收（约1,000亿至1,300亿美元）之间仍存在显著缺口，迫使行业在2027年证明可持续ROI。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "url": "https://www.goldmansachs.com/insights/articles/global-investment-is-forecast-to-exceed-1-trillion-in-2026",
+        "publisher": "Goldman Sachs",
+        "title": "Đầu tư hạ tầng AI toàn cầu tiến sát và vượt mốc 1.000 tỷ USD năm 2026",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "url": "https://investingnews.com/ai-forecast-q1-2026/",
+        "title": "Chuyển dịch từ chatbot sang tác nhân tự chủ và áp lực kiếm tiền của ngành AI",
+        "publisher": "Investing News Network",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropics-ongoing-privacy-firestorm-tests-the-case-for-locally-run-ai-2027-sets-the-stage-for-a-fierce-battle-between-open-weights-and-cloud-models",
+        "title": "Cạnh tranh phần cứng TPU, bộ nhớ HBM4 và cuộc đua mô hình trọng số mở – đám mây",
+        "publisher": "Tom's Hardware",
+        "published_at": "2027-01-01",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "url": "https://www.chosun.com/english/industry-en/2027/01/01/WCQCPMLOIZELTC3A5BATPVEIPU/",
+        "title": "DeepSeek, chip suy luận tự thiết kế và bước chuyển sang Hồi 2 của ngành AI",
+        "publisher": "Chosun Daily",
+        "published_at": "2027-01-01",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "url": "https://au.investing.com/news/stock-market-news/anthropic-in-talks-to-buy-17-bln-nvidia-chips-bloomberg-4839996",
+        "title": "Anthropic đàm phán gói 17 tỷ USD mua chip Nvidia sau thương vụ IPO cuối năm 2026",
+        "publisher": "Investing.com / Bloomberg",
+        "published_at": "2026-12-31",
+        "accessed_at": "2027-01-02"
+      }
+    ],
+    "en": [
+      {
+        "url": "https://www.goldmansachs.com/insights/articles/global-investment-is-forecast-to-exceed-1-trillion-in-2026",
+        "publisher": "Goldman Sachs",
+        "title": "Global AI infrastructure investment approaches the $1 trillion threshold in 2026",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "url": "https://investingnews.com/ai-forecast-q1-2026/",
+        "title": "From chatbots to autonomous agents: AI monetization pressures entering 2027",
+        "publisher": "Investing News Network",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropics-ongoing-privacy-firestorm-tests-the-case-for-locally-run-ai-2027-sets-the-stage-for-a-fierce-battle-between-open-weights-and-cloud-models",
+        "title": "Custom TPUs, HBM4 constraints, and the open-weights vs. cloud battle entering 2027",
+        "publisher": "Tom's Hardware",
+        "published_at": "2027-01-01",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "url": "https://www.chosun.com/english/industry-en/2027/01/01/WCQCPMLOIZELTC3A5BATPVEIPU/",
+        "title": "DeepSeek, custom inference silicon, and AI’s shift into Act 2",
+        "publisher": "Chosun Daily",
+        "published_at": "2027-01-01",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "url": "https://au.investing.com/news/stock-market-news/anthropic-in-talks-to-buy-17-bln-nvidia-chips-bloomberg-4839996",
+        "title": "Anthropic in talks for $17B Nvidia chip package following late-2026 IPO",
+        "publisher": "Investing.com / Bloomberg",
+        "published_at": "2026-12-31",
+        "accessed_at": "2027-01-02"
+      }
+    ],
+    "zh": [
+      {
+        "url": "https://www.goldmansachs.com/insights/articles/global-investment-is-forecast-to-exceed-1-trillion-in-2026",
+        "publisher": "高盛Goldman Sachs",
+        "title": "2026年全球AI基础设施投资逼近并突破1万亿美元大关",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "url": "https://investingnews.com/ai-forecast-q1-2026/",
+        "title": "从聊天机器人走向自主智能体：AI行业迈入商业变现大考",
+        "publisher": "Investing News Network",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropics-ongoing-privacy-firestorm-tests-the-case-for-locally-run-ai-2027-sets-the-stage-for-a-fierce-battle-between-open-weights-and-cloud-models",
+        "title": "定制TPU、HBM4供应瓶颈与2027年开源权重对比云端模型激战",
+        "publisher": "Tom's Hardware",
+        "published_at": "2027-01-01",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "url": "https://www.chosun.com/english/industry-en/2027/01/01/WCQCPMLOIZELTC3A5BATPVEIPU/",
+        "title": "DeepSeek与定制推理芯片推动AI迈入“第二幕”",
+        "publisher": "朝鲜日报",
+        "published_at": "2027-01-01",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "url": "https://au.investing.com/news/stock-market-news/anthropic-in-talks-to-buy-17-bln-nvidia-chips-bloomberg-4839996",
+        "title": "Anthropic上市后正洽谈170亿美元英伟达芯片采购方案",
+        "publisher": "Investing.com / 彭博",
+        "published_at": "2026-12-31",
+        "accessed_at": "2027-01-02"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Trong siêu chu kỳ hạ tầng AI năm 2026, tổng chi tiêu vốn (capex) của nhóm tập đoàn đám mây lớn được ước tính đạt khoảng bao nhiêu?",
+      "options": [
+        "100–130 tỷ USD",
+        "250–300 tỷ USD",
+        "730–800 tỷ USD",
+        "2.000 tỷ USD"
+      ],
+      "correctIndex": 2,
+      "explanation": "Năm 2026 chứng kiến capex hạ tầng AI của nhóm tập đoàn đám mây lớn vượt 730–800 tỷ USD (toàn cầu tiến sát 1.000 tỷ USD), trong khi doanh thu quy đổi trực tiếp từ AI đám mây mới đạt khoảng 100–130 tỷ USD.",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    },
+    "en": {
+      "prompt": "During the 2026 AI infrastructure supercycle, roughly how much did major hyperscalers commit in capital expenditures?",
+      "options": [
+        "$100B–$130B",
+        "$250B–$300B",
+        "$730B–$800B",
+        "$2 trillion"
+      ],
+      "correctIndex": 2,
+      "explanation": "Major hyperscaler AI capex surpassed $730B–$800B in 2026 (pushing global totals near $1 trillion), far outpacing the estimated $100B–$130B in cloud AI-attributable annualized revenue.",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    },
+    "zh": {
+      "prompt": "在2026年AI算力投资超级周期中，主要超大规模云厂商的资本开支大约达到多少？",
+      "options": [
+        "1,000亿至1,300亿美元",
+        "2,500亿至3,000亿美元",
+        "7,300亿至8,000亿美元",
+        "2万亿美元"
+      ],
+      "correctIndex": 2,
+      "explanation": "2026年主要云厂商AI资本开支突破7,300亿至8,000亿美元（全球逼近1万亿美元），远超同期约1,000亿至1,300亿美元的云AI直接年化营收。",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    }
+  }
+}

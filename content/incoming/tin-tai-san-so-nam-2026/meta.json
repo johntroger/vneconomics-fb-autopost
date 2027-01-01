@@ -1,0 +1,614 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-tai-san-so-nam-2026",
+  "pillar_slug": "tin-tai-san-so",
+  "published_at": "2027-01-02T07:05:00+07:00",
+  "reading_minutes": 7,
+  "news_meta": {
+    "cadence": "yearly",
+    "period_key": "2026",
+    "period_range": {
+      "from": "2026-01-01",
+      "to": "2026-12-31"
+    },
+    "focus_tags": [
+      "thi-truong-btc-eth",
+      "etf-dong-tien-to-chuc",
+      "stablecoin-thanh-khoan",
+      "phap-ly-tai-san-so"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "Bitcoin cả năm 2026",
+          "en": "Bitcoin full-year 2026",
+          "zh": "比特币2026年全年"
+        },
+        "value": "$49,383",
+        "change": {
+          "vi": "-43,66% (mở đầu $87.648)",
+          "en": "-43.66% (opened $87,648)",
+          "zh": "全年-43.66%（年初87,648）"
+        },
+        "trend": "down"
+      },
+      {
+        "label": {
+          "vi": "Ether cả năm 2026",
+          "en": "Ether full-year 2026",
+          "zh": "以太坊2026年全年"
+        },
+        "value": "$1,600",
+        "change": {
+          "vi": "-46,16% (mở đầu $2.972)",
+          "en": "-46.16% (opened $2,972)",
+          "zh": "全年-46.16%（年初2,972）"
+        },
+        "trend": "down"
+      },
+      {
+        "label": {
+          "vi": "Vốn hóa stablecoin cuối 2026",
+          "en": "Stablecoin market cap",
+          "zh": "2026年末稳定币市值"
+        },
+        "value": "~$281B",
+        "change": {
+          "vi": "Hạ tầng thanh toán toàn cầu",
+          "en": "Global settlement rail",
+          "zh": "跃升全球机构清算通道"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "Vốn hóa crypto cuối 2026",
+          "en": "Total crypto market cap",
+          "zh": "2026年末加密总市值"
+        },
+        "value": "~$1.81T",
+        "change": {
+          "vi": "Tái định giá theo vĩ mô & Fed",
+          "en": "Macro & Fed repricing year",
+          "zh": "宏观与美联储周期重定价"
+        },
+        "trend": "down"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "btc-theo-thang-nam-2026",
+      "type": "line",
+      "title": {
+        "vi": "Diễn biến giá đóng cửa theo tháng của Bitcoin (BTC/USDT) trong năm 2026",
+        "en": "Bitcoin (BTC/USDT) monthly closing prices across 2026",
+        "zh": "2026年比特币（BTC/USDT）月度收盘价走势"
+      },
+      "subtitle": {
+        "vi": "Mở năm tại 87.648 USD (đỉnh tháng 1 đạt 97.924 USD), phục hồi tháng 9 lên 83.624 USD rồi chốt năm ở 49.383 USD",
+        "en": "Opened 2026 at $87,648 (Jan high $97,924), rallied to $83,624 in Sep, and closed Dec at $49,383",
+        "zh": "年初开盘87,648美元（1月最高97,924美元），9月反弹至83,624美元，年末收于49,383美元"
+      },
+      "unit": {
+        "vi": "USDT",
+        "en": "USDT",
+        "zh": "USDT每枚"
+      },
+      "x_labels": {
+        "vi": [
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5",
+          "T6",
+          "T7",
+          "T8",
+          "T9",
+          "T10",
+          "T11",
+          "T12"
+        ],
+        "en": [
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May",
+          "Jun",
+          "Jul",
+          "Aug",
+          "Sep",
+          "Oct",
+          "Nov",
+          "Dec"
+        ],
+        "zh": [
+          "1月",
+          "2月",
+          "3月",
+          "4月",
+          "5月",
+          "6月",
+          "7月",
+          "8月",
+          "9月",
+          "10月",
+          "11月",
+          "12月"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Đóng cửa tháng BTC/USDT",
+            "en": "BTC/USDT monthly close",
+            "zh": "BTC/USDT月收盘"
+          },
+          "values": [
+            78741,
+            66973,
+            68284,
+            76347,
+            73674,
+            58625,
+            62888,
+            78581,
+            83624,
+            77582,
+            59613,
+            49383
+          ]
+        }
+      ],
+      "source": {
+        "vi": "VNEconomics tổng hợp từ nến tháng UTC trên Binance (2026)",
+        "en": "VNEconomics compilation from Binance 2026 monthly UTC candles",
+        "zh": "VNEconomics根据币安2026年世界时月线整理"
+      },
+      "as_of": "2026-12-31"
+    },
+    {
+      "id": "eth-theo-thang-nam-2026",
+      "type": "line",
+      "title": {
+        "vi": "Diễn biến giá đóng cửa theo tháng của Ether (ETH/USDT) trong năm 2026",
+        "en": "Ether (ETH/USDT) monthly closing prices across 2026",
+        "zh": "2026年以太坊（ETH/USDT）月度收盘价走势"
+      },
+      "subtitle": {
+        "vi": "Mở năm tại 2.972 USD (đỉnh tháng 1 đạt 3.403 USD), bật lên 2.686 USD tháng 9 rồi chốt năm tại 1.600 USD",
+        "en": "Opened 2026 at $2,972 (Jan high $3,403), rebounded to $2,686 in Sep, and closed Dec at $1,600",
+        "zh": "年初开盘2,972美元（1月最高3,403美元），9月反弹至2,686美元，年末收于1,600美元"
+      },
+      "unit": {
+        "vi": "USDT",
+        "en": "USDT",
+        "zh": "USDT每枚"
+      },
+      "x_labels": {
+        "vi": [
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5",
+          "T6",
+          "T7",
+          "T8",
+          "T9",
+          "T10",
+          "T11",
+          "T12"
+        ],
+        "en": [
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May",
+          "Jun",
+          "Jul",
+          "Aug",
+          "Sep",
+          "Oct",
+          "Nov",
+          "Dec"
+        ],
+        "zh": [
+          "1月",
+          "2月",
+          "3月",
+          "4月",
+          "5月",
+          "6月",
+          "7月",
+          "8月",
+          "9月",
+          "10月",
+          "11月",
+          "12月"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Đóng cửa tháng ETH/USDT",
+            "en": "ETH/USDT monthly close",
+            "zh": "ETH/USDT月收盘"
+          },
+          "values": [
+            2452,
+            1965,
+            2105,
+            2258,
+            2007,
+            1572,
+            1863,
+            2468,
+            2686,
+            2256,
+            1665,
+            1600
+          ]
+        }
+      ],
+      "source": {
+        "vi": "VNEconomics tổng hợp từ nến tháng UTC trên Binance (2026)",
+        "en": "VNEconomics compilation from Binance 2026 monthly UTC candles",
+        "zh": "VNEconomics根据币安2026年世界时月线整理"
+      },
+      "as_of": "2026-12-31"
+    },
+    {
+      "id": "sol-theo-thang-nam-2026",
+      "type": "line",
+      "title": {
+        "vi": "Diễn biến giá đóng cửa theo tháng của Solana (SOL/USDT) trong năm 2026",
+        "en": "Solana (SOL/USDT) monthly closing prices across 2026",
+        "zh": "2026年Solana（SOL/USDT）月度收盘价走势"
+      },
+      "subtitle": {
+        "vi": "Mở năm tại 125 USD (đỉnh tháng 1 đạt 149 USD), phục hồi tháng 9 lên 118 USD trước khi chốt năm tại 60 USD",
+        "en": "Opened 2026 at $125 (Jan high $149), rallied to $118 in Sep, and closed Dec at $60",
+        "zh": "年初开盘125美元（1月最高149美元），9月反弹至118美元，年末收于60美元"
+      },
+      "unit": {
+        "vi": "USDT",
+        "en": "USDT",
+        "zh": "USDT每枚"
+      },
+      "x_labels": {
+        "vi": [
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5",
+          "T6",
+          "T7",
+          "T8",
+          "T9",
+          "T10",
+          "T11",
+          "T12"
+        ],
+        "en": [
+          "Jan",
+          "Feb",
+          "Mar",
+          "Apr",
+          "May",
+          "Jun",
+          "Jul",
+          "Aug",
+          "Sep",
+          "Oct",
+          "Nov",
+          "Dec"
+        ],
+        "zh": [
+          "1月",
+          "2月",
+          "3月",
+          "4月",
+          "5月",
+          "6月",
+          "7月",
+          "8月",
+          "9月",
+          "10月",
+          "11月",
+          "12月"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Đóng cửa tháng SOL/USDT",
+            "en": "SOL/USDT monthly close",
+            "zh": "SOL/USDT月收盘"
+          },
+          "values": [
+            106,
+            84,
+            83,
+            83,
+            82,
+            74,
+            73,
+            103,
+            118,
+            96,
+            73,
+            60
+          ]
+        }
+      ],
+      "source": {
+        "vi": "VNEconomics tổng hợp từ nến tháng UTC trên Binance (2026)",
+        "en": "VNEconomics compilation from Binance 2026 monthly UTC candles",
+        "zh": "VNEconomics根据币安2026年世界时月线整理"
+      },
+      "as_of": "2026-12-31"
+    },
+    {
+      "id": "hieu-suat-tai-san-so-2026",
+      "type": "bar",
+      "title": {
+        "vi": "Mức giảm giá cả năm 2026 của ba tài sản số vốn hóa lớn (từ mở cửa 01/01 đến chốt 31/12)",
+        "en": "Full-year 2026 price drawdown across top digital assets (Jan 1 open to Dec 31 close)",
+        "zh": "2026年三大主流数字资产全年涨跌幅对比（1月1日开盘至12月31日收盘）"
+      },
+      "subtitle": {
+        "vi": "Đơn vị %: Bitcoin -43,66%, Ether -46,16% và Solana -52,00%",
+        "en": "In percent: Bitcoin -43.66%, Ether -46.16%, and Solana -52.00%",
+        "zh": "单位百分比：比特币-43.66%、以太坊-46.16%、Solana -52.00%"
+      },
+      "unit": {
+        "vi": "%",
+        "en": "%",
+        "zh": "百分比"
+      },
+      "x_labels": {
+        "vi": [
+          "Bitcoin (BTC)",
+          "Ether (ETH)",
+          "Solana (SOL)"
+        ],
+        "en": [
+          "Bitcoin (BTC)",
+          "Ether (ETH)",
+          "Solana (SOL)"
+        ],
+        "zh": [
+          "比特币(BTC)",
+          "以太坊(ETH)",
+          "索拉纳(SOL)"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Biến động cả năm 2026",
+            "en": "2026 annual change",
+            "zh": "2026年全年涨跌幅"
+          },
+          "values": [
+            -43.66,
+            -46.16,
+            -52
+          ]
+        }
+      ],
+      "source": {
+        "vi": "VNEconomics tính từ dữ liệu nến tháng Binance (01/01 – 31/12/2026)",
+        "en": "VNEconomics calculation from Binance monthly candles (1 Jan – 31 Dec 2026)",
+        "zh": "VNEconomics依据币安2026年月线数据测算"
+      },
+      "as_of": "2026-12-31"
+    }
+  ],
+  "title": {
+    "vi": "Tổng hợp Tài sản số năm 2026: Chu kỳ tái định giá -44% của Bitcoin, bước ngoặt stablecoin và pháp lý toàn cầu",
+    "en": "Digital Assets 2026 Year in Review: Bitcoin’s 44% Macro Reset, $281B Stablecoins, and Global Regulation",
+    "zh": "2026年数字资产年度总结：比特币宏观回调44%、2810亿美元稳定币与全球监管落地"
+  },
+  "excerpt": {
+    "vi": "Năm 2026 khép lại như giai đoạn thanh lọc vĩ mô của tài sản số: Bitcoin giảm 43,66% (từ 87.648 về 49.383 USD), Ether giảm 46,16% và Solana giảm 52%. Bù lại, vốn hóa stablecoin chạm 281 tỷ USD và khung pháp lý MiCA, GENIUS Act định hình trật tự mới.",
+    "en": "2026 proved a sobering macro reset for digital assets: Bitcoin fell 43.66% (from $87,648 to $49,383), Ether lost 46.16%, and Solana shed 52%. Yet stablecoins reached ~$281B as MiCA and the U.S. GENIUS Act matured global compliance.",
+    "zh": "2026年成为数字资产的宏观重定价之年：比特币全年跌43.66%（由87,648跌至49,383美元），以太坊跌46.16%，Solana跌52%。与此同时，稳定币市值站上2,810亿美元，MiCA与美国GENIUS法案重塑合规格局。"
+  },
+  "tldr": {
+    "vi": "Trái với hưng phấn giai đoạn 2024–2025, năm 2026 chứng minh thể chế hóa không xóa bỏ chu kỳ giảm: Bitcoin giảm 43,66% chốt 49.383 USD, Ether giảm 46,16% về 1.600 USD và Solana giảm 52% về 60 USD. Dòng vốn ETF Bitcoin giao ngay tại Mỹ chuyển sang hai chiều và ghi nhận năm rút ròng đầu tiên, nhưng hạ tầng thanh toán stablecoin (~281 tỷ USD) cùng chuẩn pháp lý MiCA và Đạo luật GENIUS đã trưởng thành vượt bậc.",
+    "en": "Unlike 2024–2025’s euphoria, 2026 proved institutionalization does not erase bear cycles: Bitcoin fell 43.66% to $49,383, Ether slid 46.16% to $1,600, and Solana dropped 52% to $60. U.S. spot Bitcoin ETFs logged their first annual net outflow, while $281B in stablecoins, Europe’s MiCA, and the U.S. GENIUS Act cemented regulated payment rails.",
+    "zh": "与2024至2025年的狂热不同，2026年证明机构化并未消除周期回调：比特币全年跌43.66%收于49,383美元，以太坊跌46.16%至1,600美元，Solana跌52%至60美元。美国比特币现货ETF迎来首个年度净流出，但2,810亿美元稳定币支付基础设施及欧美MiCA、GENIUS监管框架走向成熟。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Tổng hợp Tài sản số 2026: Bitcoin -43,7%, stablecoin 281 tỷ USD",
+      "en": "Digital Assets 2026 Review: Bitcoin -43.7% & $281B Stablecoins",
+      "zh": "2026年数字资产年度总结：比特币跌43.7%与2810亿美元稳定币"
+    },
+    "description": {
+      "vi": "Nhìn lại thị trường tài sản số năm 2026: diễn biến 12 tháng của BTC (-43,66%), ETH (-46,16%), SOL (-52%), dòng tiền ETF phân hóa, stablecoin 281 tỷ USD và pháp lý MiCA.",
+      "en": "2026 digital assets review: 12-month Binance price paths for BTC (-43.66%), ETH (-46.16%), and SOL (-52%), two-way ETF flows, $281B stablecoins, MiCA, and the GENIUS Act.",
+      "zh": "回顾2026年数字资产市场：币安12个月BTC（-43.66%）、ETH（-46.16%）、SOL（-52%）走势、ETF资金分化、2810亿美元稳定币及MiCA与GENIUS法案。"
+    }
+  },
+  "featured_image": {
+    "file": "tin-tai-san-so-nam-2026-bitcoin.jpg",
+    "alt": {
+      "vi": "Đồng xu Bitcoin màu vàng trước mạng lưới kết nối toàn cầu cho bản tin tổng hợp tài sản số năm 2026",
+      "en": "A gold Bitcoin coin in front of a global network for the 2026 digital assets annual review",
+      "zh": "2026年数字资产年度总结的全球互联网络前金色比特币硬币"
+    },
+    "caption": {
+      "vi": "Minh họa tổng hợp thị trường tài sản số toàn cầu năm 2026.",
+      "en": "Illustration for the 2026 global digital asset market review.",
+      "zh": "2026年全球数字资产市场年度总结示意图。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Vì sao năm 2026 được gọi là năm tái định giá vĩ mô và trưởng thành cấu trúc của tài sản số?",
+        "a": "Mặc dù giá các tài sản lớn giảm từ 43% đến 52% dưới áp lực lợi suất trái phiếu Mỹ và dòng vốn ETF hai chiều, hạ tầng stablecoin vẫn mở rộng lên khoảng 281 tỷ USD và các khung pháp lý lớn như MiCA (châu Âu) hay Đạo luật GENIUS (Mỹ) chính thức định hình tiêu chuẩn tuân thủ."
+      }
+    ],
+    "en": [
+      {
+        "q": "Why is 2026 described as both a macro reset and a structural maturation year for crypto?",
+        "a": "Although major token prices dropped 43%–52% amid higher U.S. Treasury yields and two-way ETF outflows, stablecoin capitalization reached ~$281B for global payments and landmark frameworks like Europe’s MiCA and the U.S. GENIUS Act institutionalized compliance."
+      }
+    ],
+    "zh": [
+      {
+        "q": "为何2026年被称为数字资产的宏观重定价与结构成熟之年？",
+        "a": "尽管受美债收益率高企及ETF双向波动拖累，主流币种全年回调43%至52%，但稳定币市值仍增至约2,810亿美元并成为机构级清算通道，欧盟MiCA与美国GENIUS法案也确立了清晰的合规框架。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "url": "https://www.binance.com/en/trade/BTC_USDT",
+        "title": "Dữ liệu nến tháng UTC năm 2026 của BTC/USDT, ETH/USDT và SOL/USDT",
+        "publisher": "Binance",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "url": "https://cointelegraph.com/magazine/where-cryptos-biggest-predictions-went-wrong-2026",
+        "title": "Nhìn lại năm 2026: Vì sao nhiều dự báo lạc quan nhất của thị trường crypto không thành hiện thực",
+        "publisher": "Cointelegraph",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "url": "https://reap.global/blog/stablecoin-statistics-2026",
+        "title": "Thống kê stablecoin năm 2026: Quy mô 281 tỷ USD và vai trò hạ tầng thanh toán tổ chức",
+        "publisher": "Reap",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "url": "https://decrypt.co/385785/year-crypto-etfs-2026-wall-street-built-more-doors-investors-head-exits",
+        "title": "Nhìn lại năm 2026 của thị trường ETF tiền mã hóa trên Phố Wall",
+        "publisher": "Decrypt",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "url": "https://www.theblock.co/news/markets/2026-12-31-cryptoquant-says-bitcoin-price-could-hit-99000-in-2027-depending-on-fed-and-quantum-developments-458106",
+        "title": "Triển vọng Bitcoin 2027 từ CryptoQuant: phụ thuộc Fed và tiến độ hậu lượng tử",
+        "publisher": "The Block",
+        "published_at": "2026-12-31",
+        "accessed_at": "2027-01-02"
+      }
+    ],
+    "en": [
+      {
+        "url": "https://www.binance.com/en/trade/BTC_USDT",
+        "title": "Full-year 2026 monthly UTC candle data for BTC/USDT, ETH/USDT, and SOL/USDT",
+        "publisher": "Binance",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "url": "https://cointelegraph.com/magazine/where-cryptos-biggest-predictions-went-wrong-2026",
+        "title": "Where crypto’s biggest predictions went wrong in 2026",
+        "publisher": "Cointelegraph",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "url": "https://reap.global/blog/stablecoin-statistics-2026",
+        "title": "Stablecoin statistics 2026: $281B market cap and institutional settlement rails",
+        "publisher": "Reap",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "url": "https://decrypt.co/385785/year-crypto-etfs-2026-wall-street-built-more-doors-investors-head-exits",
+        "title": "The year in crypto ETFs 2026: Wall Street built more doors as investors headed for exits",
+        "publisher": "Decrypt",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "url": "https://www.theblock.co/news/markets/2026-12-31-cryptoquant-says-bitcoin-price-could-hit-99000-in-2027-depending-on-fed-and-quantum-developments-458106",
+        "title": "CryptoQuant 2027 Bitcoin outlook tied to Fed policy and post-quantum security",
+        "publisher": "The Block",
+        "published_at": "2026-12-31",
+        "accessed_at": "2027-01-02"
+      }
+    ],
+    "zh": [
+      {
+        "url": "https://www.binance.com/en/trade/BTC_USDT",
+        "title": "2026年全年BTC/USDT、ETH/USDT与SOL/USDT世界时月线数据",
+        "publisher": "Binance",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "url": "https://cointelegraph.com/magazine/where-cryptos-biggest-predictions-went-wrong-2026",
+        "title": "复盘2026：为何加密市场诸多乐观预测落空",
+        "publisher": "Cointelegraph",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "url": "https://reap.global/blog/stablecoin-statistics-2026",
+        "title": "2026年稳定币统计：2810亿美元市值与机构支付清算基础设施",
+        "publisher": "Reap",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "url": "https://decrypt.co/385785/year-crypto-etfs-2026-wall-street-built-more-doors-investors-head-exits",
+        "title": "2026年加密货币ETF年度回顾：华尔街扩容与资金撤离并存",
+        "publisher": "Decrypt",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "url": "https://www.theblock.co/news/markets/2026-12-31-cryptoquant-says-bitcoin-price-could-hit-99000-in-2027-depending-on-fed-and-quantum-developments-458106",
+        "title": "CryptoQuant 2027年比特币展望：美联储政策与抗量子路线图成关键",
+        "publisher": "The Block",
+        "published_at": "2026-12-31",
+        "accessed_at": "2027-01-02"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Theo dữ liệu nến tháng UTC trên Binance, trong ba tài sản số vốn hóa lớn (BTC, ETH, SOL), mức giảm cả năm 2026 của Bitcoin là bao nhiêu?",
+      "options": [
+        "-21,50%",
+        "-33,40%",
+        "-43,66%",
+        "-58,10%"
+      ],
+      "correctIndex": 2,
+      "explanation": "Bitcoin mở đầu năm 2026 tại 87.648 USDT và đóng cửa ngày 31/12/2026 tại 49.383 USDT, tương đương mức giảm -43,66% cả năm (so với -46,16% của Ether và -52,00% của Solana).",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "Based on Binance’s 2026 monthly UTC candles, what was Bitcoin’s full-year percentage change from its January 1 open to December 31 close?",
+      "options": [
+        "-21.50%",
+        "-33.40%",
+        "-43.66%",
+        "-58.10%"
+      ],
+      "correctIndex": 2,
+      "explanation": "Bitcoin opened 2026 at $87,648 and closed December 31 at $49,383, a -43.66% annual decline (compared with -46.16% for Ether and -52.00% for Solana).",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "根据币安2026年世界时月线数据，比特币从1月1日开盘至12月31日收盘的全年涨跌幅是多少？",
+      "options": [
+        "-21.50%",
+        "-33.40%",
+        "-43.66%",
+        "-58.10%"
+      ],
+      "correctIndex": 2,
+      "explanation": "比特币2026年开盘于87,648 USDT、年末收于49,383 USDT，全年下跌43.66%（以太坊跌46.16%，Solana跌52.00%）。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

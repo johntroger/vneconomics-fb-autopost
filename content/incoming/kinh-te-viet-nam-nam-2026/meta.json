@@ -1,0 +1,528 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "kinh-te-viet-nam-nam-2026",
+  "pillar_slug": "tin-kinh-te-viet-nam",
+  "published_at": "2027-01-02T07:00:00+07:00",
+  "reading_minutes": 7,
+  "news_meta": {
+    "cadence": "yearly",
+    "period_key": "2026",
+    "period_range": {
+      "from": "2026-01-01",
+      "to": "2026-12-31"
+    },
+    "focus_tags": [
+      "vi-mo-gdp",
+      "thuong-mai-fdi",
+      "lam-phat-gia-ca",
+      "chung-khoan-bds"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "GDP quý III/2026",
+          "en": "Q3 2026 GDP growth",
+          "zh": "2026年三季度GDP增速"
+        },
+        "value": "+9.95%",
+        "change": {
+          "vi": "Tăng tốc từ 8,15% (Q1) & 8,81% (Q2)",
+          "en": "Up from 8.15% (Q1) & 8.81% (Q2)",
+          "zh": "由Q1的8.15%与Q2的8.81%提速"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "Tổng xuất nhập khẩu 2026",
+          "en": "2026 total trade turnover",
+          "zh": "2026年进出口总额"
+        },
+        "value": "~$1,255B",
+        "change": {
+          "vi": "Kỷ lục lịch sử; xuất khẩu +31,3%",
+          "en": "All-time high; exports +31.3%",
+          "zh": "创历史新高，出口增31.3%"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "Vốn FDI đăng ký (11T/2026)",
+          "en": "Registered FDI (11M 2026)",
+          "zh": "2026年前11月注册FDI"
+        },
+        "value": "$58.1B+",
+        "change": {
+          "vi": "+72,5% YoY, cao nhất từ 2009",
+          "en": "+72.5% YoY, highest since 2009",
+          "zh": "同比大增72.5%，2009年来新高"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "VN-Index chốt năm 2026",
+          "en": "VN-Index 2026 close",
+          "zh": "VN指数2026年收盘"
+        },
+        "value": "1,579.95",
+        "change": {
+          "vi": "-11,46% so với cuối năm 2025",
+          "en": "-11.46% vs end-2025 (1,784.49)",
+          "zh": "较2025年末跌11.46%"
+        },
+        "trend": "down"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "gdp-viet-nam-theo-quy-2026",
+      "type": "bar",
+      "title": {
+        "vi": "Đà tăng tốc tăng trưởng GDP Việt Nam qua các quý năm 2026",
+        "en": "Vietnam quarterly GDP growth acceleration across 2026",
+        "zh": "2026年越南各季度GDP增速加速趋势"
+      },
+      "subtitle": {
+        "vi": "Đơn vị % so với cùng kỳ năm trước; nhiều đầu tàu như Hà Nội, TP.HCM đạt tăng trưởng hai chữ số",
+        "en": "Year-on-year % growth; Hanoi (~10.26%) and Ho Chi Minh City (~10.12%) posted double-digit GRDP",
+        "zh": "同比增速（%）；河内与胡志明市等核心引擎全年GRDP均突破两位数"
+      },
+      "unit": {
+        "vi": "% YoY",
+        "en": "% YoY",
+        "zh": "同比%"
+      },
+      "x_labels": {
+        "vi": [
+          "Quý I/2026",
+          "Quý II/2026",
+          "Quý III/2026"
+        ],
+        "en": [
+          "Q1 2026",
+          "Q2 2026",
+          "Q3 2026"
+        ],
+        "zh": [
+          "2026年Q1",
+          "2026年Q2",
+          "2026年Q3"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Tăng trưởng GDP",
+            "en": "GDP growth",
+            "zh": "GDP增速"
+          },
+          "values": [
+            8.15,
+            8.81,
+            9.95
+          ]
+        }
+      ],
+      "source": {
+        "vi": "Tạp chí Kinh tế - Tài chính và tổng hợp số liệu vĩ mô 2026",
+        "en": "Vietnam Financial Review and 2026 macro statistical roundups",
+        "zh": "越南经济财政杂志与2026年宏观统计汇总"
+      },
+      "as_of": "2026-12-31"
+    },
+    {
+      "id": "xuat-nhap-khau-viet-nam-2026",
+      "type": "bar",
+      "title": {
+        "vi": "Quy mô xuất khẩu, nhập khẩu và tổng kim ngạch thương mại Việt Nam năm 2026",
+        "en": "Vietnam 2026 exports, imports, and record total merchandise trade",
+        "zh": "2026年越南出口、进口与创纪录贸易总额规模"
+      },
+      "subtitle": {
+        "vi": "Đơn vị tỷ USD (số ước tính cuối năm 2026: xuất khẩu ~624 tỷ USD, nhập khẩu ~631 tỷ USD)",
+        "en": "In USD billions (year-end 2026 estimates: exports ~$624B, imports ~$631B, total ~$1,255B)",
+        "zh": "单位十亿美元（2026年末估算：出口约6,240亿、进口约6,310亿、总额约1.255万亿）"
+      },
+      "unit": {
+        "vi": "Tỷ USD",
+        "en": "USD billions",
+        "zh": "十亿美元"
+      },
+      "x_labels": {
+        "vi": [
+          "Xuất khẩu",
+          "Nhập khẩu",
+          "Tổng kim ngạch"
+        ],
+        "en": [
+          "Exports",
+          "Imports",
+          "Total trade"
+        ],
+        "zh": [
+          "出口额",
+          "进口额",
+          "进出口总额"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Ước thực hiện 2026",
+            "en": "2026 estimate",
+            "zh": "2026年估算"
+          },
+          "values": [
+            624,
+            631,
+            1255
+          ]
+        }
+      ],
+      "source": {
+        "vi": "Thời báo Tài chính Việt Nam, tổng kết 10 sự kiện kinh tế 2026",
+        "en": "Vietnam Financial Times, 2026 annual economic review",
+        "zh": "越南财经时报2026年经济年度总结"
+      },
+      "as_of": "2026-12-31"
+    },
+    {
+      "id": "vn-index-moc-chinh-nam-2026",
+      "type": "line",
+      "title": {
+        "vi": "Các mốc điểm chính của VN-Index trong năm 2026",
+        "en": "Key VN-Index milestones across full-year 2026",
+        "zh": "2026年越南VN指数关键点位走势"
+      },
+      "subtitle": {
+        "vi": "Lập đỉnh lịch sử ngắn hạn vượt 1.927 điểm tháng 5/2026 trước khi điều chỉnh chốt năm tại 1.579,95 điểm",
+        "en": "Peaked above 1,927 in May 2026 before retreating to close the year at 1,579.95 (-11.46%)",
+        "zh": "2026年5月一度突破1,927点创阶段新高，随后回调至年末收报1,579.95点（-11.46%）"
+      },
+      "unit": {
+        "vi": "Điểm",
+        "en": "Points",
+        "zh": "指数点位"
+      },
+      "x_labels": {
+        "vi": [
+          "Chốt 2025",
+          "Đỉnh tháng 5/2026",
+          "Chốt 2026"
+        ],
+        "en": [
+          "End-2025",
+          "May 2026 peak",
+          "End-2026"
+        ],
+        "zh": [
+          "2025年末",
+          "2026年5月高点",
+          "2026年末"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Chỉ số VN-Index",
+            "en": "VN-Index",
+            "zh": "VN指数"
+          },
+          "values": [
+            1784.49,
+            1927,
+            1579.95
+          ]
+        }
+      ],
+      "source": {
+        "vi": "HOSE, VnExpress và VietnamPlus, chốt năm 31/12/2026",
+        "en": "HOSE, VnExpress, and VietnamPlus, 31 December 2026",
+        "zh": "胡志明市交易所、VnExpress与越通社，2026年12月31日"
+      },
+      "as_of": "2026-12-31"
+    },
+    {
+      "id": "du-bao-gdp-viet-nam-2027",
+      "type": "bar",
+      "title": {
+        "vi": "Dự báo tăng trưởng GDP Việt Nam năm 2027 của các định chế quốc tế",
+        "en": "International institutions’ 2027 Vietnam GDP growth forecasts",
+        "zh": "国际机构对2027年越南GDP增速的预测"
+      },
+      "subtitle": {
+        "vi": "Đơn vị %: ADB (8,2%), Ngân hàng Thế giới WB (8,6%) và UOB (8,8%)",
+        "en": "In percent: ADB (8.2%), World Bank (8.6%), and UOB (8.8%)",
+        "zh": "单位百分比：亚开行（8.2%）、世界银行（8.6%）与大华银行（8.8%）"
+      },
+      "unit": {
+        "vi": "%",
+        "en": "%",
+        "zh": "百分比"
+      },
+      "x_labels": {
+        "vi": [
+          "ADB",
+          "World Bank",
+          "UOB"
+        ],
+        "en": [
+          "ADB",
+          "World Bank",
+          "UOB"
+        ],
+        "zh": [
+          "亚开行(ADB)",
+          "世界银行(WB)",
+          "大华银行(UOB)"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Dự báo GDP 2027",
+            "en": "2027 GDP forecast",
+            "zh": "2027年GDP预测"
+          },
+          "values": [
+            8.2,
+            8.6,
+            8.8
+          ]
+        }
+      ],
+      "source": {
+        "vi": "Tạp chí Kinh tế - Tài chính, tổng hợp dự báo cuối 2026",
+        "en": "Vietnam Financial Review, late-2026 forecast compilation",
+        "zh": "越南经济财政杂志2026年末预测汇总"
+      },
+      "as_of": "2026-12-31"
+    }
+  ],
+  "title": {
+    "vi": "Tổng hợp Kinh tế Việt Nam năm 2026: GDP tiệm cận hai chữ số, xuất nhập khẩu 1.255 tỷ USD và FDI kỷ lục",
+    "en": "Vietnam Economy 2026 Year in Review: Near-Double-Digit GDP, Record $1,255B Trade, and Surging FDI",
+    "zh": "2026年越南经济年度总结：GDP逼近两位数增长、外贸破1.255万亿美元与FDI创纪录"
+  },
+  "excerpt": {
+    "vi": "Năm 2026 mở đầu kế hoạch 5 năm 2026–2030 bằng loạt kỷ lục: GDP tăng tốc từ 8,15% quý I lên 9,95% quý III, xuất nhập khẩu chạm 1.255 tỷ USD, FDI 11 tháng vượt 58,1 tỷ USD (+72,5%) và CPI kiểm soát quanh 4,5%, dù VN-Index điều chỉnh -11,46%.",
+    "en": "Vietnam kicked off its 2026–2030 five-year plan with historic records: quarterly GDP accelerated from 8.15% in Q1 to 9.95% in Q3, trade hit ~$1,255B, 11M FDI surged 72.5% to $58.1B+, and CPI stayed near 4.5%, even as the VN-Index fell 11.46%.",
+    "zh": "2026年作为越南2026至2030五年规划开局之年连创纪录：GDP由一季度8.15%提速至三季度9.95%，进出口总额达1.255万亿美元，前11月FDI激增72.5%破581亿美元，通胀控于4.5%以内，惟VN指数全年回调11.46%。"
+  },
+  "tldr": {
+    "vi": "Năm 2026 khẳng định sức bật vượt trội của kinh tế thực Việt Nam với GDP tăng tốc qua từng quý (Q1 8,15%, Q2 8,81%, Q3 9,95%), kim ngạch xuất nhập khẩu lần đầu vượt 1.255 tỷ USD, FDI đăng ký 11 tháng vượt 58,1 tỷ USD và CPI được giữ trong giới hạn mục tiêu 4,5%. Điểm trừ lớn là thị trường chứng khoán điều chỉnh -11,46% (VN-Index về 1.579,95 điểm) và áp lực chi phí vốn, năng lượng bước sang 2027.",
+    "en": "Vietnam’s real economy surged in 2026 as GDP accelerated every quarter (8.15% Q1, 8.81% Q2, 9.95% Q3), merchandise trade topped $1,255B, 11-month registered FDI jumped 72.5% to over $58.1B, and inflation stayed within the 4.5% target. Key headwinds entering 2027 include an 11.46% VN-Index pullback, higher energy costs, and the 10% VAT reset.",
+    "zh": "2026年越南实体经济展现强劲动能：GDP逐季攀升（Q1 8.15%、Q2 8.81%、Q3 9.95%），进出口首次突破1.255万亿美元，前11月FDI注册额破581亿美元，CPI控制在4.5%目标内。主要挑战在于VN指数全年跌11.46%收于1,579.95点，以及2027年初能源与财税成本上升。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Tổng hợp Kinh tế Việt Nam 2026: GDP bứt phá, XNK 1.255 tỷ USD",
+      "en": "Vietnam Economy 2026 Review: Surging GDP, $1,255B Trade & FDI",
+      "zh": "2026年越南经济年度总结：GDP高增、外贸1.255万亿美元与FDI飙升"
+    },
+    "description": {
+      "vi": "Nhìn lại kinh tế Việt Nam năm 2026: GDP quý III đạt 9,95%, xuất nhập khẩu kỷ lục 1.255 tỷ USD, FDI 11 tháng vượt 58,1 tỷ USD, CPI ~4,44%, VN-Index chốt 1.579,95 điểm.",
+      "en": "Vietnam 2026 economic review: Q3 GDP hit 9.95%, trade reached a record $1,255B, 11M FDI exceeded $58.1B (+72.5%), CPI stayed controlled, and VN-Index closed at 1,579.95.",
+      "zh": "回顾2026年越南经济：三季度GDP达9.95%，外贸创1.255万亿美元纪录，前11月FDI超581亿美元，通胀受控，VN指数收于1,579.95点，国际机构看好2027年增长。"
+    }
+  },
+  "featured_image": {
+    "file": "kinh-te-viet-nam-nam-2026-cover.png",
+    "alt": {
+      "vi": "Minh họa khái niệm đô thị, cầu và cảng hàng hóa cho bản tin tổng hợp kinh tế Việt Nam năm 2026.",
+      "en": "Conceptual illustration of a city, bridge and cargo port for the 2026 Vietnam economy annual review.",
+      "zh": "2026年越南经济年度总结的城市、桥梁与货运港口概念插图。"
+    },
+    "caption": {
+      "vi": "Minh họa đồ họa: VNEconomics; không mô tả một dự án thực tế và không chứa số liệu.",
+      "en": "Graphic illustration by VNEconomics; not a depiction of an actual project and contains no data.",
+      "zh": "VNEconomics绘制的概念插图，不代表实际项目，也不包含统计数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Đâu là hai cột mốc kỷ lục lớn nhất của kinh tế thực Việt Nam trong năm 2026?",
+        "a": "Tổng kim ngạch xuất nhập khẩu lần đầu tiên vượt mốc 1.255 tỷ USD (xuất khẩu tăng 31,3%) và vốn FDI đăng ký 11 tháng đạt hơn 58,1 tỷ USD (tăng 72,5% so với cùng kỳ, cao nhất kể từ năm 2009)."
+      }
+    ],
+    "en": [
+      {
+        "q": "What were the two biggest real-economy records for Vietnam in 2026?",
+        "a": "Total merchandise trade surpassed $1,255 billion for the first time (with exports up 31.3%), and 11-month registered FDI jumped 72.5% year-on-year to over $58.1 billion—the highest level since 2009."
+      }
+    ],
+    "zh": [
+      {
+        "q": "2026年越南实体经济最突出的两项历史纪录是什么？",
+        "a": "货物进出口总额首次突破1.255万亿美元（出口同比大增31.3%），同时前11个月注册FDI飙升72.5%至581亿美元以上，创2009年以来新高。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "url": "https://www.vietnamplus.vn/kinh-te-2026-du-bao-2027-buoc-ngoat-tang-truong-tu-quyet-sach-chien-luoc-post1157118.vnp",
+        "publisher": "VietnamPlus",
+        "title": "Kinh tế 2026, dự báo 2027: Bước ngoặt tăng trưởng từ quyết sách chiến lược",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "url": "https://tapchikinhtetaichinh.vn/cac-to-chuc-quoc-te-lac-quan-ve-trien-vong-tang-truong-kinh-te-viet-nam-nam-2027-176992.html",
+        "publisher": "Tạp chí Kinh tế - Tài chính",
+        "title": "Các tổ chức quốc tế lạc quan về triển vọng tăng trưởng kinh tế Việt Nam năm 2027",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "url": "https://tuoitre.vn/nhin-lai-kinh-te-viet-nam-giua-nhung-bien-dong-toan-cau-nam-2026-100261229165110979.htm",
+        "publisher": "Báo Tuổi Trẻ",
+        "title": "Nhìn lại kinh tế Việt Nam giữa những biến động toàn cầu năm 2026",
+        "published_at": "2026-12-29",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "url": "https://daibieunhandan.vn/vung-diem-tua-mo-da-tang-truong-moi-10449991.html",
+        "publisher": "Báo Đại biểu Nhân dân",
+        "title": "Vững điểm tựa, mở đà tăng trưởng mới với dòng vốn FDI kỷ lục năm 2026",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "url": "https://thoibaotaichinhvietnam.vn/10-su-kien-noi-bat-cua-kinh-te-viet-nam-nam-2026-209366.html",
+        "publisher": "Thời báo Tài chính Việt Nam",
+        "title": "10 sự kiện nổi bật của kinh tế Việt Nam năm 2026",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "url": "https://vnexpress.net/chung-khoan-giam-gan-205-diem-trong-nam-2026-5162366.html",
+        "publisher": "VnExpress",
+        "title": "Chứng khoán giảm gần 205 điểm trong năm 2026",
+        "published_at": "2026-12-31",
+        "accessed_at": "2027-01-02"
+      }
+    ],
+    "en": [
+      {
+        "url": "https://www.vietnamplus.vn/kinh-te-2026-du-bao-2027-buoc-ngoat-tang-truong-tu-quyet-sach-chien-luoc-post1157118.vnp",
+        "publisher": "VietnamPlus",
+        "title": "Economy 2026 and 2027 outlook: A growth turning point from strategic reforms",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "url": "https://tapchikinhtetaichinh.vn/cac-to-chuc-quoc-te-lac-quan-ve-trien-vong-tang-truong-kinh-te-viet-nam-nam-2027-176992.html",
+        "publisher": "Vietnam Financial Review",
+        "title": "International institutions turn upbeat on Vietnam’s 2027 growth outlook",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "url": "https://tuoitre.vn/nhin-lai-kinh-te-viet-nam-giua-nhung-bien-dong-toan-cau-nam-2026-100261229165110979.htm",
+        "publisher": "Tuoi Tre Newspaper",
+        "title": "Looking back at Vietnam’s economy amid global turbulence in 2026",
+        "published_at": "2026-12-29",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "url": "https://daibieunhandan.vn/vung-diem-tua-mo-da-tang-truong-moi-10449991.html",
+        "publisher": "People's Representative Newspaper",
+        "title": "Record 2026 FDI inflows anchor Vietnam’s next growth phase",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "url": "https://thoibaotaichinhvietnam.vn/10-su-kien-noi-bat-cua-kinh-te-viet-nam-nam-2026-209366.html",
+        "publisher": "Vietnam Financial Times",
+        "title": "Top 10 milestones of Vietnam’s economy in 2026",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "url": "https://vnexpress.net/chung-khoan-giam-gan-205-diem-trong-nam-2026-5162366.html",
+        "publisher": "VnExpress",
+        "title": "VN-Index sheds nearly 205 points across full-year 2026",
+        "published_at": "2026-12-31",
+        "accessed_at": "2027-01-02"
+      }
+    ],
+    "zh": [
+      {
+        "url": "https://www.vietnamplus.vn/kinh-te-2026-du-bao-2027-buoc-ngoat-tang-truong-tu-quyet-sach-chien-luoc-post1157118.vnp",
+        "publisher": "越通社VietnamPlus",
+        "title": "2026年经济回顾与2027年展望：战略决策开启增长拐点",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "url": "https://tapchikinhtetaichinh.vn/cac-to-chuc-quoc-te-lac-quan-ve-trien-vong-tang-truong-kinh-te-viet-nam-nam-2027-176992.html",
+        "publisher": "越南经济财政杂志",
+        "title": "国际机构普遍看好2027年越南经济增长前景",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "url": "https://tuoitre.vn/nhin-lai-kinh-te-viet-nam-giua-nhung-bien-dong-toan-cau-nam-2026-100261229165110979.htm",
+        "publisher": "青年报Tuoi Tre",
+        "title": "回顾2026年全球动荡背景下的越南经济表现",
+        "published_at": "2026-12-29",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "url": "https://daibieunhandan.vn/vung-diem-tua-mo-da-tang-truong-moi-10449991.html",
+        "publisher": "人民代表报",
+        "title": "2026年创纪录FDI流入夯实越南新一轮增长根基",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "url": "https://thoibaotaichinhvietnam.vn/10-su-kien-noi-bat-cua-kinh-te-viet-nam-nam-2026-209366.html",
+        "publisher": "越南财经时报",
+        "title": "2026年越南经济十大标志性事件",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "url": "https://vnexpress.net/chung-khoan-giam-gan-205-diem-trong-nam-2026-5162366.html",
+        "publisher": "VnExpress",
+        "title": "2026年越南股市全年回落近205点",
+        "published_at": "2026-12-31",
+        "accessed_at": "2027-01-02"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Trong năm 2026, tốc độ tăng trưởng GDP quý III của Việt Nam đạt mức nào khi tăng tốc so với hai quý đầu năm?",
+      "options": [
+        "7,25%",
+        "8,15%",
+        "8,81%",
+        "9,95%"
+      ],
+      "correctIndex": 3,
+      "explanation": "GDP Việt Nam năm 2026 tăng tốc rõ rệt qua từng quý: quý I đạt 8,15%, quý II đạt 8,81% và quý III bứt phá lên 9,95%, tiệm cận ngưỡng hai chữ số.",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    },
+    "en": {
+      "prompt": "What year-on-year GDP growth rate did Vietnam achieve in Q3 2026 as economic momentum accelerated?",
+      "options": [
+        "7.25%",
+        "8.15%",
+        "8.81%",
+        "9.95%"
+      ],
+      "correctIndex": 3,
+      "explanation": "Vietnam’s quarterly GDP growth accelerated steadily across 2026: 8.15% in Q1, 8.81% in Q2, and 9.95% in Q3.",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    },
+    "zh": {
+      "prompt": "2026年第三季度，随着增长动能持续提速，越南GDP同比增速达到多少？",
+      "options": [
+        "7.25%",
+        "8.15%",
+        "8.81%",
+        "9.95%"
+      ],
+      "correctIndex": 3,
+      "explanation": "2026年越南GDP增速逐季加快：一季度8.15%、二季度8.81%、三季度跃升至9.95%，逼近两位数。"
+      ,
+      "diagnosticTag": "ngu-canh-vi-mo"
+    }
+  }
+}

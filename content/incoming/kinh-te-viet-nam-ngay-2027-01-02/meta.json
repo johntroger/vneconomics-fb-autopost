@@ -1,0 +1,337 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "kinh-te-viet-nam-ngay-2027-01-02",
+  "pillar_slug": "tin-kinh-te-viet-nam",
+  "published_at": "2027-01-02T06:40:00+07:00",
+  "reading_minutes": 4,
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2027-01-02",
+    "period_range": {
+      "from": "2027-01-02",
+      "to": "2027-01-02"
+    },
+    "focus_tags": [
+      "lam-phat-gia-ca",
+      "tien-te-ngan-hang",
+      "chung-khoan-bds",
+      "doanh-nghiep-chinh-sach"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "Dầu Brent sáng 2/1/2027",
+          "en": "Brent crude, 2 Jan 2027",
+          "zh": "1月2日布伦特原油"
+        },
+        "value": "$90.15",
+        "change": {
+          "vi": "Bật tăng ~7% đầu năm",
+          "en": "Surged ~7% on Mideast risk",
+          "zh": "受中东局势推动涨近7%"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "Vàng SJC bán ra sáng 2/1",
+          "en": "SJC gold bar sell, 2 Jan",
+          "zh": "1月2日SJC金条卖价"
+        },
+        "value": "133.1M VND",
+        "change": {
+          "vi": "Đi ngang; vàng thế giới $3.578",
+          "en": "Steady; spot gold ~$3,578/oz",
+          "zh": "持稳；国际金价约3,578美元"
+        },
+        "trend": "neutral"
+      },
+      {
+        "label": {
+          "vi": "USD bán Vietcombank",
+          "en": "Vietcombank USD sell",
+          "zh": "越南外贸银行美元卖价"
+        },
+        "value": "26,200 VND",
+        "change": {
+          "vi": "Trung tâm 25.706 VND/USD",
+          "en": "Central rate 25,706 VND/USD",
+          "zh": "央行中间价25,706越盾"
+        },
+        "trend": "neutral"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "ty-gia-ngoai-te-vietcombank-2-1-2027",
+      "type": "bar",
+      "title": {
+        "vi": "Giá bán ra một số ngoại tệ chủ chốt tại Vietcombank sáng 02/01/2027",
+        "en": "Vietcombank sell exchange rates for major currencies, 2 January 2027",
+        "zh": "2027年1月2日越南外贸银行主要外币卖出牌价"
+      },
+      "subtitle": {
+        "vi": "Đơn vị nghìn đồng trên một đơn vị ngoại tệ (cập nhật lúc 06:24 ngày 02/01/2027)",
+        "en": "In thousand VND per currency unit (as of 06:24 Vietnam time on 2 January 2027)",
+        "zh": "单位千越盾/每单位外币（截至2027年1月2日06:24越南时间）"
+      },
+      "unit": {
+        "vi": "Nghìn VND",
+        "en": "Thousand VND",
+        "zh": "千越盾"
+      },
+      "x_labels": {
+        "vi": [
+          "GBP",
+          "EUR",
+          "USD",
+          "CNY"
+        ],
+        "en": [
+          "GBP",
+          "EUR",
+          "USD",
+          "CNY"
+        ],
+        "zh": [
+          "英镑(GBP)",
+          "欧元(EUR)",
+          "美元(USD)",
+          "人民币(CNY)"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Giá bán ra (nghìn đồng)",
+            "en": "Sell rate (thousand VND)",
+            "zh": "卖出价（千越盾）"
+          },
+          "values": [
+            33.51,
+            28.22,
+            26.2,
+            3.96
+          ]
+        }
+      ],
+      "source": {
+        "vi": "Vietcombank XML tỷ giá, cập nhật 06:24 ngày 02/01/2027",
+        "en": "Vietcombank official FX XML feed, 06:24 on 2 January 2027",
+        "zh": "越南外贸银行官方外汇牌价，2027年1月2日06:24"
+      },
+      "as_of": "2027-01-02"
+    }
+  ],
+  "title": {
+    "vi": "Kinh tế 2/1/2027: Dầu Brent vượt 90 USD vì căng thẳng Trung Đông, vàng SJC giữ 133,1 triệu đồng",
+    "en": "Vietnam, 2 January 2027: Brent Crude Tops $90 on Middle East Risks, SJC Gold Holds VND 133.1m",
+    "zh": "越南2027年1月2日经济晨报：中东局势推高布伦特油价破90美元，SJC金条守稳1.331亿越盾"
+  },
+  "excerpt": {
+    "vi": "Sáng 2/1/2027, giá dầu Brent vọt gần 7% lên vùng 90,15–90,33 USD/thùng do lo ngại gián đoạn nguồn cung Trung Đông. Trong nước, vàng miếng SJC đi ngang ở 129,1–133,1 triệu đồng/lượng, còn USD bán ra tại Vietcombank giữ 26.200 đồng.",
+    "en": "On 2 January 2027, Brent crude surged nearly 7% to $90.15–$90.33/bbl amid Middle East supply risks. Domestically, SJC gold bars held at VND 129.1m–133.1m/tael and Vietcombank USD sell stayed at VND 26,200.",
+    "zh": "2027年1月2日早盘，受中东供应风险影响布伦特原油大涨近7%至90.15至90.33美元/桶。越南国内SJC金条持稳于1.291亿至1.331亿越盾/两，外贸银行美元卖价报26,200越盾。"
+  },
+  "tldr": {
+    "vi": "Thị trường năng lượng nóng trở lại ngay đầu năm 2027 khi dầu Brent bật lên trên 90 USD/thùng và WTI vượt 80,6 USD/thùng do căng thẳng Mỹ–Iran quanh eo biển Hormuz, tạo thêm áp lực chi phí đầu vào sau khi thuế VAT 10% có hiệu lực. Vàng SJC giữ 133,1 triệu đồng/lượng, USD Vietcombank 26.200 đồng, và chứng khoán chờ phiên khai xuân với vùng hỗ trợ 1.540 – kháng cự 1.600 điểm.",
+    "en": "Energy markets heated up entering 2027 as Brent climbed above $90/bbl and WTI topped $80.60/bbl on U.S.–Iran tensions near the Strait of Hormuz, adding cost pressure right after Vietnam’s 10% VAT reset. SJC gold stayed at VND 133.1m/tael, Vietcombank USD held at VND 26,200, and equities eye the 1,540–1,600 range.",
+    "zh": "2027年开年能源市场升温，美伊在霍尔木兹海峡附近紧张局势推动布伦特原油突破90美元、WTI站上80.6美元，在10%增值税恢复后增添输入性成本压力。SJC金条报1.331亿越盾，外贸银行美元报26,200越盾，股市节后关注1,540至1,600点区间。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Kinh tế 2/1/2027: Dầu Brent vượt 90 USD, vàng SJC 133,1 triệu đồng",
+      "en": "Vietnam, 2 Jan 2027: Brent Tops $90, SJC Gold Holds VND 133.1m",
+      "zh": "越南2027年1月2日经济晨报：布伦特油价破90美元，金价持稳"
+    },
+    "description": {
+      "vi": "Dầu Brent tăng gần 7% lên hơn 90 USD/thùng sáng 2/1/2027; vàng SJC giữ 129,1–133,1 triệu đồng/lượng; USD Vietcombank 26.200 đồng; VN-Index theo dõi vùng 1.540–1.600.",
+      "en": "Brent crude jumps nearly 7% above $90/bbl on 2 Jan 2027; SJC gold bars hold VND 129.1m–133.1m/tael; Vietcombank USD stays at VND 26,200 ahead of the first 2027 session.",
+      "zh": "1月2日布伦特原油大涨近7%站上90美元，SJC金条守稳1.291亿至1.331亿越盾/两，外贸银行美元卖价报26,200越盾，市场关注节后VN指数1,540至1,600点区间。"
+    }
+  },
+  "featured_image": {
+    "file": "kinh-te-viet-nam-ngay-2027-01-02-cover.png",
+    "alt": {
+      "vi": "Minh họa khái niệm đô thị, cầu và cảng hàng hóa cho bản tin kinh tế Việt Nam.",
+      "en": "Conceptual illustration of a city, bridge and cargo port for a Vietnam economy briefing.",
+      "zh": "越南经济简报的城市、桥梁与货运港口概念插图。"
+    },
+    "caption": {
+      "vi": "Minh họa đồ họa: VNEconomics; không mô tả một dự án thực tế và không chứa số liệu.",
+      "en": "Graphic illustration by VNEconomics; not a depiction of an actual project and contains no data.",
+      "zh": "VNEconomics绘制的概念插图，不代表实际项目，也不包含统计数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Vì sao giá dầu Brent bất ngờ vượt 90 USD/thùng ngay đầu năm 2027?",
+        "a": "Lo ngại rủi ro gián đoạn vận chuyển qua eo biển Hormuz do căng thẳng Mỹ–Iran leo thang đã kích hoạt lực mua mạnh trên thị trường năng lượng, kéo dầu Brent tăng gần 7% lên vùng 90,15–90,33 USD/thùng."
+      }
+    ],
+    "en": [
+      {
+        "q": "Why did Brent crude surge above $90 per barrel at the start of 2027?",
+        "a": "Escalating U.S.–Iran tensions and fears of shipping disruptions through the Strait of Hormuz drove energy markets sharply higher, lifting Brent nearly 7% to $90.15–$90.33/bbl."
+      }
+    ],
+    "zh": [
+      {
+        "q": "为何布伦特原油在2027年开年骤涨突破90美元/桶？",
+        "a": "美伊紧张局势升温引发市场对霍尔木兹海峡航运受阻的担忧，推动能源买盘涌入，布伦特原油大涨近7%至90.15至90.33美元/桶。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "url": "https://vov.vn/thi-truong/gia-xang-dau-hom-nay-11-gia-dau-tang-7-truoc-cang-thang-my-iran-post1802565.vov",
+        "publisher": "VOV",
+        "title": "Giá dầu thế giới tăng gần 7%, Brent vượt 90 USD trước căng thẳng Mỹ–Iran",
+        "published_at": "2027-01-01",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "url": "https://baodanang.vn/gia-vang-hom-nay-2-1-2027-vang-mieng-sjc-nhan-tron-9999-btmc-va-vang-the-gioi-3363368.html",
+        "publisher": "Báo Đà Nẵng",
+        "title": "Giá vàng hôm nay 2/1/2027: Vàng miếng SJC giữ 129,1–133,1 triệu đồng/lượng",
+        "published_at": "2027-01-02",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "url": "https://thoibaotaichinhvietnam.vn/gia-vang-hom-nay-ngay-2-1-vang-mieng-vang-nhan-bien-dong-trai-chieu-209404.html",
+        "publisher": "Thời báo Tài chính Việt Nam",
+        "title": "Giá vàng ngày 2/1/2027: Vàng thế giới neo quanh 3.578 USD/ounce, DXY ở mức 107,4",
+        "published_at": "2027-01-02",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "url": "https://baoangiang.com.vn/ty-gia-usd-hom-nay-1-1-2027-dong-usd-khep-lai-nam-2026-voi-muc-tang-manh-nhat-trong-hon-mot-thap--a506798.html",
+        "publisher": "Báo An Giang",
+        "title": "Tỷ giá trung tâm USD giữ mức 25.706 VND/USD, DXY neo vùng cao đầu năm 2027",
+        "published_at": "2027-01-01",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "publisher": "Vietcombank",
+        "title": "Bảng tỷ giá ngoại tệ sáng 02/01/2027",
+        "accessed_at": "2027-01-02"
+      }
+    ],
+    "en": [
+      {
+        "url": "https://vov.vn/thi-truong/gia-xang-dau-hom-nay-11-gia-dau-tang-7-truoc-cang-thang-my-iran-post1802565.vov",
+        "publisher": "VOV",
+        "title": "Global crude prices jump nearly 7% with Brent above $90 on U.S.–Iran tensions",
+        "published_at": "2027-01-01",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "url": "https://baodanang.vn/gia-vang-hom-nay-2-1-2027-vang-mieng-sjc-nhan-tron-9999-btmc-va-vang-the-gioi-3363368.html",
+        "publisher": "Da Nang Newspaper",
+        "title": "Gold prices on 2 January 2027: SJC bars hold VND 129.1m–133.1m/tael",
+        "published_at": "2027-01-02",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "url": "https://thoibaotaichinhvietnam.vn/gia-vang-hom-nay-ngay-2-1-vang-mieng-vang-nhan-bien-dong-trai-chieu-209404.html",
+        "publisher": "Vietnam Financial Times",
+        "title": "Gold on 2 January 2027: Spot gold near $3,578/oz as DXY stays at 107.4",
+        "published_at": "2027-01-02",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "url": "https://baoangiang.com.vn/ty-gia-usd-hom-nay-1-1-2027-dong-usd-khep-lai-nam-2026-voi-muc-tang-manh-nhat-trong-hon-mot-thap--a506798.html",
+        "publisher": "An Giang Newspaper",
+        "title": "SBV central rate holds at 25,706 VND/USD as the U.S. dollar enters 2027 elevated",
+        "published_at": "2027-01-01",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "publisher": "Vietcombank",
+        "title": "Official FX rates on 2 January 2027",
+        "accessed_at": "2027-01-02"
+      }
+    ],
+    "zh": [
+      {
+        "url": "https://vov.vn/thi-truong/gia-xang-dau-hom-nay-11-gia-dau-tang-7-truoc-cang-thang-my-iran-post1802565.vov",
+        "publisher": "越南之声VOV",
+        "title": "美伊局势推高国际油价涨近7%，布伦特原油突破90美元",
+        "published_at": "2027-01-01",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "url": "https://baodanang.vn/gia-vang-hom-nay-2-1-2027-vang-mieng-sjc-nhan-tron-9999-btmc-va-vang-the-gioi-3363368.html",
+        "publisher": "岘港报",
+        "title": "2027年1月2日金价：SJC金条持稳于1.291亿至1.331亿越盾/两",
+        "published_at": "2027-01-02",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "url": "https://thoibaotaichinhvietnam.vn/gia-vang-hom-nay-ngay-2-1-vang-mieng-vang-nhan-bien-dong-trai-chieu-209404.html",
+        "publisher": "越南财经时报",
+        "title": "1月2日金价动态：国际现货金稳守3,578美元/盎司，美元指数报107.4",
+        "published_at": "2027-01-02",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "url": "https://baoangiang.com.vn/ty-gia-usd-hom-nay-1-1-2027-dong-usd-khep-lai-nam-2026-voi-muc-tang-manh-nhat-trong-hon-mot-thap--a506798.html",
+        "publisher": "安江报",
+        "title": "越南央行美元中间价维持25,706越盾，美元强势迈入2027年",
+        "published_at": "2027-01-01",
+        "accessed_at": "2027-01-02"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "publisher": "越南外贸银行",
+        "title": "2027年1月2日早间官方外汇牌价",
+        "accessed_at": "2027-01-02"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Sáng ngày 02/01/2027, tỷ giá bán ra USD niêm yết tại Vietcombank đang ở mức nào?",
+      "options": [
+        "25.706 VND/USD",
+        "25.820 VND/USD",
+        "26.140 VND/USD",
+        "26.200 VND/USD"
+      ],
+      "correctIndex": 3,
+      "explanation": "Sáng 02/01/2027, Vietcombank niêm yết mua tiền mặt 25.790, chuyển khoản 25.820 và bán ra 26.200 VND/USD, trong khi tỷ giá trung tâm của NHNN ở mức 25.706 VND/USD.",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    },
+    "en": {
+      "prompt": "On the morning of 2 January 2027, what is Vietcombank’s listed USD sell exchange rate?",
+      "options": [
+        "25,706 VND/USD",
+        "25,820 VND/USD",
+        "26,140 VND/USD",
+        "26,200 VND/USD"
+      ],
+      "correctIndex": 3,
+      "explanation": "On 2 January 2027, Vietcombank quoted USD at 25,790 cash buy, 25,820 transfer buy, and 26,200 VND/USD sell, versus the SBV central rate of 25,706 VND/USD.",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    },
+    "zh": {
+      "prompt": "2027年1月2日早间，越南外贸银行（Vietcombank）公布的美元卖出价为多少？",
+      "options": [
+        "25,706越盾/美元",
+        "25,820越盾/美元",
+        "26,140越盾/美元",
+        "26,200越盾/美元"
+      ],
+      "correctIndex": 3,
+      "explanation": "2027年1月2日早间，越南外贸银行美元现钞买入价报25,790、现汇买入价25,820、卖出价26,200越盾/美元，央行中间价为25,706越盾。",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    }
+  }
+}
