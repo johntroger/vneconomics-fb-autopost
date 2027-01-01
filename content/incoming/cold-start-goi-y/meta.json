@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "cold-start-goi-y",
+  "pillar_slug": "ai-cong-nghe",
+  "published_at": "2027-01-01T07:41:36+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "AI gợi ý gì cho khách chưa từng mua hàng?",
+    "en": "How can AI recommend products to a first-time shopper?",
+    "zh": "新顾客从未买过东西，人工智能如何推荐商品？"
+  },
+  "excerpt": {
+    "vi": "Xử lý bài toán cold start bằng sở thích tự chọn, thuộc tính sản phẩm và tín hiệu đầu phiên rồi đo hiệu quả với khách mới.",
+    "en": "Address the cold start problem with optional preferences, product attributes and early session signals, then evaluate new visitors separately.",
+    "zh": "利用自选偏好、商品属性和首次访问的行为解决冷启动问题，再单独评估新顾客的使用效果。"
+  },
+  "tldr": {
+    "vi": "Một người vừa vào cửa hàng trực tuyến lần đầu đã thấy mười đôi giày bán chạy. Nếu họ đang tìm quà tặng cho người thích đọc sách, cả mười vị trí đều có thể bị lãng phí. Đó là lúc hệ thống gợi ý cần học từ rất ít tín hiệu.",
+    "en": "A first-time visitor sees ten bestselling sneakers. If they are looking for a gift for a reader, every slot may be wasted. This is the cold start challenge of making recommendations with very little evidence.",
+    "zh": "一名新访客刚进网店就看到十双畅销运动鞋。如果他想给爱读书的人挑礼物，十个位置可能全都浪费了。这就是推荐系统在信息很少时遇到的冷启动问题。"
+  },
+  "seo": {
+    "title": {
+      "vi": "AI gợi ý gì cho khách chưa từng mua hàng?",
+      "en": "How can AI recommend products to a first-time shopper?",
+      "zh": "新顾客从未买过东西，人工智能如何推荐商品？"
+    },
+    "description": {
+      "vi": "Xử lý bài toán cold start bằng sở thích tự chọn, thuộc tính sản phẩm và tín hiệu đầu phiên rồi đo hiệu quả với khách mới.",
+      "en": "Address the cold start problem with optional preferences, product attributes and early session signals, then evaluate new visitors separately.",
+      "zh": "利用自选偏好、商品属性和首次访问的行为解决冷启动问题，再单独评估新顾客的使用效果。"
+    }
+  },
+  "featured_image": {
+    "file": "cold-start-goi-y-cover.webp",
+    "alt": {
+      "vi": "Khách lần đầu chọn giữa thẻ giày, sách và cây cảnh",
+      "en": "First-time shopper choosing among shoes, books and plant cards",
+      "zh": "首次到店的顾客在鞋子、书籍和植物卡片中选择"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Hai tỷ lệ thêm vào giỏ chênh nhau bao nhiêu điểm phần trăm?",
+        "a": "Lấy 11% trừ 8% được ba điểm phần trăm. Con số 15 là chênh lệch số phiên."
+      }
+    ],
+    "en": [
+      {
+        "q": "How many percentage points separate the two cart rates?",
+        "a": "Subtract 8% from 11% to get three percentage points. Fifteen is the difference in session counts."
+      }
+    ],
+    "zh": [
+      {
+        "q": "两组加购率相差几个百分点？",
+        "a": "11%减去8%得到三个百分点，15是访问次数的差。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Dữ liệu mới và gợi ý",
+        "publisher": "Amazon Personalize",
+        "url": "https://docs.aws.amazon.com/personalize/latest/dg/how-new-data-influences-recommendations.html",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "New data and recommendations",
+        "publisher": "Amazon Personalize",
+        "url": "https://docs.aws.amazon.com/personalize/latest/dg/how-new-data-influences-recommendations.html",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "新数据与推荐",
+        "publisher": "Amazon Personalize",
+        "url": "https://docs.aws.amazon.com/personalize/latest/dg/how-new-data-influences-recommendations.html",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Hai tỷ lệ thêm vào giỏ chênh nhau bao nhiêu điểm phần trăm?",
+      "options": [
+        "15",
+        "3",
+        "37,5",
+        "11"
+      ],
+      "correctIndex": 1,
+      "explanation": "Lấy 11% trừ 8% được ba điểm phần trăm. Con số 15 là chênh lệch số phiên.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "How many percentage points separate the two cart rates?",
+      "options": [
+        "15",
+        "3",
+        "37.5",
+        "11"
+      ],
+      "correctIndex": 1,
+      "explanation": "Subtract 8% from 11% to get three percentage points. Fifteen is the difference in session counts.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "两组加购率相差几个百分点？",
+      "options": [
+        "15",
+        "3",
+        "37.5",
+        "11"
+      ],
+      "correctIndex": 1,
+      "explanation": "11%减去8%得到三个百分点，15是访问次数的差。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

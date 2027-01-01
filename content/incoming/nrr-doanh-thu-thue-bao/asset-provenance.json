@@ -1,0 +1,10 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "Wide 1.91:1 editorial illustration, Fewer subscriber avatar cards on right but larger growing stacks of gold coins, software dashboard. Premium layered cut paper illustration, warm ivory backdrop navy teal coral amber, subtle grain, soft dimensional shadows. Center crop safe. No lettering, numbers, logos or watermark.",
+  "output": "images/nrr-doanh-thu-thue-bao-cover.webp",
+  "width": 1200,
+  "height": 630,
+  "quality": 82,
+  "bytes": 137504,
+  "format": "WebP"
+}

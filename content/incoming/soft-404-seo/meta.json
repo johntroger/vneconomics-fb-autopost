@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "soft-404-seo",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2027-01-01T07:41:36+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Website vẫn mở được, vì sao Google báo lỗi Soft 404?",
+    "en": "Why Google reports a soft 404 when your page still opens",
+    "zh": "网页还能打开，为什么谷歌报告软404？"
+  },
+  "excerpt": {
+    "vi": "Kiểm tra trạng thái HTTP và nội dung Google nhìn thấy để phân biệt trang đã xóa với trang thật bị lỗi khi tải dữ liệu.",
+    "en": "Check the HTTP response and rendered content to distinguish a deleted product page from a live page with a loading failure.",
+    "zh": "检查服务器状态码和渲染后的主要内容，区分已删除的商品页和因加载失败而空白的在售商品页。"
+  },
+  "tldr": {
+    "vi": "Bạn mở một đường dẫn, thấy logo và thanh điều hướng nhưng giữa trang chỉ có dòng “Không tìm thấy sản phẩm”. Máy chủ vẫn trả mã 200 báo thành công. Sự lệch nhau giữa mã phản hồi và nội dung có thể khiến Google xem đây là Soft 404.",
+    "en": "You open a link and see a logo and navigation bar, but the main area says “Product not found”. The server still returns a successful 200 response. That mismatch can lead Google to classify the page as a soft 404.",
+    "zh": "打开链接后能看到标志和导航栏，中间却只显示“找不到商品”。服务器仍返回表示成功的200状态码。这种差异可能让谷歌把网页判为软404。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Website vẫn mở được, vì sao Google báo lỗi Soft 404?",
+      "en": "Why Google reports a soft 404 when your page still opens",
+      "zh": "网页还能打开，为什么谷歌报告软404？"
+    },
+    "description": {
+      "vi": "Kiểm tra trạng thái HTTP và nội dung Google nhìn thấy để phân biệt trang đã xóa với trang thật bị lỗi khi tải dữ liệu.",
+      "en": "Check the HTTP response and rendered content to distinguish a deleted product page from a live page with a loading failure.",
+      "zh": "检查服务器状态码和渲染后的主要内容，区分已删除的商品页和因加载失败而空白的在售商品页。"
+    }
+  },
+  "featured_image": {
+    "file": "soft-404-seo-cover.webp",
+    "alt": {
+      "vi": "Kính lúp kiểm tra cửa sổ trình duyệt trống có dấu cảnh báo",
+      "en": "Magnifier inspecting an empty browser window with a warning icon",
+      "zh": "放大镜检查带有警告图标的空白浏览器窗口"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Trang đã xóa vĩnh viễn và không có nội dung thay thế nên trả gì?",
+        "a": "Mã 404 hoặc 410 cho biết tài nguyên không còn ở địa chỉ đó. Vẫn có thể hiển thị hướng dẫn hữu ích cho khách."
+      }
+    ],
+    "en": [
+      {
+        "q": "What should a permanently removed page with no replacement return?",
+        "a": "A 404 or 410 communicates that the resource is unavailable there. The page can still offer useful navigation."
+      }
+    ],
+    "zh": [
+      {
+        "q": "永久删除且无替代内容的网页应返回什么？",
+        "a": "404或410表明资源在该地址已不可用，页面仍可提供有用的导航。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Lỗi thu thập dữ liệu",
+        "publisher": "Google Search Central",
+        "url": "https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Crawling errors",
+        "publisher": "Google Search Central",
+        "url": "https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "抓取错误",
+        "publisher": "Google Search Central",
+        "url": "https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Trang đã xóa vĩnh viễn và không có nội dung thay thế nên trả gì?",
+      "options": [
+        "200 với trang trống",
+        "301 về trang chủ",
+        "404 hoặc 410",
+        "200 kèm logo"
+      ],
+      "correctIndex": 2,
+      "explanation": "Mã 404 hoặc 410 cho biết tài nguyên không còn ở địa chỉ đó. Vẫn có thể hiển thị hướng dẫn hữu ích cho khách.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "What should a permanently removed page with no replacement return?",
+      "options": [
+        "200 with an empty page",
+        "301 to the home page",
+        "404 or 410",
+        "200 with a logo"
+      ],
+      "correctIndex": 2,
+      "explanation": "A 404 or 410 communicates that the resource is unavailable there. The page can still offer useful navigation.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "永久删除且无替代内容的网页应返回什么？",
+      "options": [
+        "空白页返回200",
+        "跳转到首页",
+        "404或410",
+        "只显示标志并返回200"
+      ],
+      "correctIndex": 2,
+      "explanation": "404或410表明资源在该地址已不可用，页面仍可提供有用的导航。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

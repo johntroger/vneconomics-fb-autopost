@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "nrr-doanh-thu-thue-bao",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2027-01-01T07:41:36+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Khách thuê bao giảm nhưng doanh thu tăng, đọc NRR thế nào?",
+    "en": "How can subscription revenue rise while customer count falls?",
+    "zh": "订阅客户减少，收入为何还能增长？"
+  },
+  "excerpt": {
+    "vi": "Tính tỷ lệ duy trì doanh thu thuần từ khách đầu kỳ, tách phần nâng cấp, hạ gói và hủy dịch vụ khỏi doanh thu khách mới.",
+    "en": "Calculate net revenue retention for an opening cohort and separate expansion, downgrades and cancellations from new sales.",
+    "zh": "计算期初客户的净收入留存率，分别核对升级、降级和取消订阅，并将新客户收入单独列出。"
+  },
+  "tldr": {
+    "vi": "Một công ty phần mềm bắt đầu tháng với 100 khách trả phí. Cuối tháng còn 90 khách trong nhóm này, nhưng số tiền thuê bao hằng tháng của họ lại cao hơn trước. Để giải thích, hãy theo dõi từng khoản thay đổi trên chính danh sách đầu tháng.",
+    "en": "A software company starts the month with 100 paying accounts. Only 90 of them remain at month end, yet their monthly recurring revenue has increased. Trace each change against the original account list to understand the difference.",
+    "zh": "软件公司月初有100名付费客户。月底这批客户只剩90名，每月经常性收入却比以前高。要理解原因，需要根据月初名单逐项追踪变化。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Khách thuê bao giảm nhưng doanh thu tăng, đọc NRR thế nào?",
+      "en": "How can subscription revenue rise while customer count falls?",
+      "zh": "订阅客户减少，收入为何还能增长？"
+    },
+    "description": {
+      "vi": "Tính tỷ lệ duy trì doanh thu thuần từ khách đầu kỳ, tách phần nâng cấp, hạ gói và hủy dịch vụ khỏi doanh thu khách mới.",
+      "en": "Calculate net revenue retention for an opening cohort and separate expansion, downgrades and cancellations from new sales.",
+      "zh": "计算期初客户的净收入留存率，分别核对升级、降级和取消订阅，并将新客户收入单独列出。"
+    }
+  },
+  "featured_image": {
+    "file": "nrr-doanh-thu-thue-bao-cover.webp",
+    "alt": {
+      "vi": "Bảng doanh thu thuê bao với hồ sơ khách và các chồng tiền tăng dần",
+      "en": "Subscription dashboard with customer cards and growing coin stacks",
+      "zh": "订阅收入面板旁的客户卡片和逐渐增高的硬币堆"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "NRR của nhóm đầu kỳ sau khi có thêm khách mới là bao nhiêu?",
+        "a": "Nhóm đầu kỳ giữ 105 triệu trên nền 100 triệu. Khoản 20 triệu của khách mới được theo dõi riêng."
+      }
+    ],
+    "en": [
+      {
+        "q": "What is NRR for the opening cohort after new accounts arrive?",
+        "a": "The original accounts generate 105 million against a starting base of 100 million. New sales of 20 million are tracked separately."
+      }
+    ],
+    "zh": [
+      {
+        "q": "新增客户加入后，原客户群的净收入留存率是多少？",
+        "a": "原客户群以一亿为基数贡献一亿零五百万，新增客户的2000万另行统计。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Chỉ số phần mềm thuê bao",
+        "publisher": "Stripe",
+        "url": "https://stripe.com/resources/more/essential-saas-metrics",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "SaaS metrics",
+        "publisher": "Stripe",
+        "url": "https://stripe.com/resources/more/essential-saas-metrics",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "订阅软件指标",
+        "publisher": "Stripe",
+        "url": "https://stripe.com/resources/more/essential-saas-metrics",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "NRR của nhóm đầu kỳ sau khi có thêm khách mới là bao nhiêu?",
+      "options": [
+        "125%",
+        "90%",
+        "105%",
+        "88%"
+      ],
+      "correctIndex": 2,
+      "explanation": "Nhóm đầu kỳ giữ 105 triệu trên nền 100 triệu. Khoản 20 triệu của khách mới được theo dõi riêng.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "What is NRR for the opening cohort after new accounts arrive?",
+      "options": [
+        "125%",
+        "90%",
+        "105%",
+        "88%"
+      ],
+      "correctIndex": 2,
+      "explanation": "The original accounts generate 105 million against a starting base of 100 million. New sales of 20 million are tracked separately.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "新增客户加入后，原客户群的净收入留存率是多少？",
+      "options": [
+        "125%",
+        "90%",
+        "105%",
+        "88%"
+      ],
+      "correctIndex": 2,
+      "explanation": "原客户群以一亿为基数贡献一亿零五百万，新增客户的2000万另行统计。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

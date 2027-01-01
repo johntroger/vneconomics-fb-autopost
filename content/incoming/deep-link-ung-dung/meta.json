@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "deep-link-ung-dung",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2027-01-01T07:41:36+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Nhấp quảng cáo sản phẩm, vì sao ứng dụng lại mở trang chủ?",
+    "en": "Why a product ad opens the app home screen",
+    "zh": "点击商品广告后为什么应用只打开首页？"
+  },
+  "excerpt": {
+    "vi": "Kiểm tra deep link qua Android App Links và Universal Links trên iOS để giữ đúng mã hàng từ quảng cáo tới màn hình sản phẩm.",
+    "en": "Test deep links through Android App Links and iOS Universal Links to preserve the product code from ad click to product detail.",
+    "zh": "测试安卓应用链接和苹果通用链接，逐次核对跳转路径，确保广告中的商品编号能传到详情页。"
+  },
+  "tldr": {
+    "vi": "Khách nhấp vào đôi giày màu cam. Điện thoại mở đúng ứng dụng nhưng khách phải gõ lại tên giày. Để tìm lỗi, hãy tách hai bước. Điện thoại có chuyển liên kết cho ứng dụng không? Ứng dụng nhận được địa chỉ nào?",
+    "en": "A shopper taps an orange sneaker and the right app opens, yet they have to search for the shoe again. Separate two questions. Did the phone pass the link to the app? Which address did the app receive?",
+    "zh": "顾客点击橙色运动鞋，手机打开了正确的应用，却还要重新搜索鞋名。排查时分两步，手机有没有把链接交给应用？应用最终收到了什么地址？"
+  },
+  "seo": {
+    "title": {
+      "vi": "Nhấp quảng cáo sản phẩm, vì sao ứng dụng lại mở trang chủ?",
+      "en": "Why a product ad opens the app home screen",
+      "zh": "点击商品广告后为什么应用只打开首页？"
+    },
+    "description": {
+      "vi": "Kiểm tra deep link qua Android App Links và Universal Links trên iOS để giữ đúng mã hàng từ quảng cáo tới màn hình sản phẩm.",
+      "en": "Test deep links through Android App Links and iOS Universal Links to preserve the product code from ad click to product detail.",
+      "zh": "测试安卓应用链接和苹果通用链接，逐次核对跳转路径，确保广告中的商品编号能传到详情页。"
+    }
+  },
+  "featured_image": {
+    "file": "deep-link-ung-dung-cover.webp",
+    "alt": {
+      "vi": "Mũi tên nối quảng cáo giày trên điện thoại với trang chi tiết cùng mẫu",
+      "en": "Arrow linking a shoe ad to its product page on another phone",
+      "zh": "箭头连接手机上的鞋子广告和另一台手机的商品详情"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Ứng dụng đã nhận đúng mã nhưng hiện trang chủ, cần kiểm tra gì?",
+        "a": "Mã hàng đã tới ứng dụng, nên cần xem cách xử lý đường dẫn và khôi phục điểm đến sau đăng nhập."
+      }
+    ],
+    "en": [
+      {
+        "q": "What should you check if the app receives the right code but opens home?",
+        "a": "The code reached the app, so inspect route handling and restoration of the intended destination after sign-in."
+      }
+    ],
+    "zh": [
+      {
+        "q": "应用已收到正确编号却打开首页，应检查什么？",
+        "a": "编号已经传入应用，需要检查路径处理以及登录后如何恢复目标页面。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Thiết lập App Links",
+        "publisher": "Android Developers",
+        "url": "https://developer.android.com/training/app-links/add-applinks",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "Liên kết ứng dụng",
+        "publisher": "Apple Developer",
+        "url": "https://developer.apple.com/documentation/safariservices/sfuniversallink",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "App Links",
+        "publisher": "Android Developers",
+        "url": "https://developer.android.com/training/app-links/add-applinks",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "Universal links",
+        "publisher": "Apple Developer",
+        "url": "https://developer.apple.com/documentation/safariservices/sfuniversallink",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "应用链接",
+        "publisher": "Android Developers",
+        "url": "https://developer.android.com/training/app-links/add-applinks",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "通用链接",
+        "publisher": "Apple Developer",
+        "url": "https://developer.apple.com/documentation/safariservices/sfuniversallink",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Ứng dụng đã nhận đúng mã nhưng hiện trang chủ, cần kiểm tra gì?",
+      "options": [
+        "Giá thầu",
+        "Độ sáng màn hình",
+        "Chi phí vận chuyển",
+        "Quy tắc chọn màn hình"
+      ],
+      "correctIndex": 3,
+      "explanation": "Mã hàng đã tới ứng dụng, nên cần xem cách xử lý đường dẫn và khôi phục điểm đến sau đăng nhập.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "What should you check if the app receives the right code but opens home?",
+      "options": [
+        "Advertising bids",
+        "Screen brightness",
+        "Shipping cost",
+        "Screen routing"
+      ],
+      "correctIndex": 3,
+      "explanation": "The code reached the app, so inspect route handling and restoration of the intended destination after sign-in.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "应用已收到正确编号却打开首页，应检查什么？",
+      "options": [
+        "广告出价",
+        "屏幕亮度",
+        "运费",
+        "页面路由规则"
+      ],
+      "correctIndex": 3,
+      "explanation": "编号已经传入应用，需要检查路径处理以及登录后如何恢复目标页面。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

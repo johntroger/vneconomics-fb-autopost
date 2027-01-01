@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "gmroi-von-ton-kho",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2027-01-01T07:41:36+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "GMROI đo hiệu quả vốn tồn kho như thế nào?",
+    "en": "How GMROI measures the return on inventory investment",
+    "zh": "如何用GMROI衡量库存资金的使用效率？"
+  },
+  "excerpt": {
+    "vi": "So sánh lợi nhuận gộp trên mỗi đồng vốn tồn kho bình quân để quyết định nên dành thêm vốn cho nhóm hàng nào.",
+    "en": "Compare gross profit per unit of average inventory at cost to decide which category deserves a trial increase in stock.",
+    "zh": "比较平均库存成本每投入一元能带来多少毛利，结合缺货天数决定哪些品类值得增加投入。"
+  },
+  "tldr": {
+    "vi": "Hai kệ hàng cùng tạo ra 120 triệu đồng lợi nhuận gộp trong năm. Một kệ cần bình quân 60 triệu đồng tiền hàng, kệ còn lại cần 100 triệu. Nếu vốn nhập hàng có hạn, kệ nào đang sử dụng vốn hiệu quả hơn?",
+    "en": "Two shelves each produce 120 million dong in annual gross profit. One requires 60 million dong in average stock at cost and the other requires 100 million. Which shelf uses limited purchasing capital more efficiently?",
+    "zh": "两组货架每年各产生1.2亿越南盾毛利。第一组平均占用6000万越南盾的库存资金，第二组占用1亿。采购预算有限时，哪组货架的资金使用效率更高？"
+  },
+  "seo": {
+    "title": {
+      "vi": "GMROI đo hiệu quả vốn tồn kho như thế nào?",
+      "en": "How GMROI measures the return on inventory investment",
+      "zh": "如何用GMROI衡量库存资金的使用效率？"
+    },
+    "description": {
+      "vi": "So sánh lợi nhuận gộp trên mỗi đồng vốn tồn kho bình quân để quyết định nên dành thêm vốn cho nhóm hàng nào.",
+      "en": "Compare gross profit per unit of average inventory at cost to decide which category deserves a trial increase in stock.",
+      "zh": "比较平均库存成本每投入一元能带来多少毛利，结合缺货天数决定哪些品类值得增加投入。"
+    }
+  },
+  "featured_image": {
+    "file": "gmroi-von-ton-kho-cover.webp",
+    "alt": {
+      "vi": "Quản lý so sánh các chồng tiền bên hai kệ hàng",
+      "en": "Manager comparing piles of coins beside two shelves",
+      "zh": "经理在两组货架旁比较成堆的硬币"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Kệ có lãi gộp 120 triệu và tồn kho bình quân 60 triệu đạt GMROI bao nhiêu?",
+        "a": "Lấy 120 triệu chia 60 triệu được 2,0 trong kỳ đang xét."
+      }
+    ],
+    "en": [
+      {
+        "q": "What is GMROI for 120 million in gross profit and 60 million in average inventory at cost?",
+        "a": "Dividing 120 million by 60 million yields 2.0 for this period."
+      }
+    ],
+    "zh": [
+      {
+        "q": "毛利1.2亿、平均库存成本6000万，回报率是多少？",
+        "a": "同一时期的1.2亿除以6000万得到2.0。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Hiệu quả vốn tồn kho",
+        "publisher": "Shopify",
+        "url": "https://www.shopify.com/blog/gmroi",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "GMROI",
+        "publisher": "Shopify",
+        "url": "https://www.shopify.com/blog/gmroi",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "库存投资毛利回报",
+        "publisher": "Shopify",
+        "url": "https://www.shopify.com/blog/gmroi",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Kệ có lãi gộp 120 triệu và tồn kho bình quân 60 triệu đạt GMROI bao nhiêu?",
+      "options": [
+        "1,2",
+        "2,0",
+        "0,5",
+        "0,6"
+      ],
+      "correctIndex": 1,
+      "explanation": "Lấy 120 triệu chia 60 triệu được 2,0 trong kỳ đang xét.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "What is GMROI for 120 million in gross profit and 60 million in average inventory at cost?",
+      "options": [
+        "1.2",
+        "2.0",
+        "0.5",
+        "0.6"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dividing 120 million by 60 million yields 2.0 for this period.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "毛利1.2亿、平均库存成本6000万，回报率是多少？",
+      "options": [
+        "1.2",
+        "2.0",
+        "0.5",
+        "0.6"
+      ],
+      "correctIndex": 1,
+      "explanation": "同一时期的1.2亿除以6000万得到2.0。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

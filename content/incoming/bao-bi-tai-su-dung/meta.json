@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "bao-bi-tai-su-dung",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2027-01-01T07:41:36+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Bao bì tái sử dụng cần quay vòng bao nhiêu lần để hòa vốn?",
+    "en": "How many trips does reusable packaging need to break even?",
+    "zh": "周转包装要使用多少次才能收回成本？"
+  },
+  "excerpt": {
+    "vi": "Tính chi phí mỗi lượt dùng hộp hoàn trả, đưa phí thu hồi, vệ sinh và thất thoát vào phép so với bao bì dùng một lần.",
+    "en": "Calculate cost per use for returnable boxes, allowing for collection, cleaning and losses when comparing disposable packaging.",
+    "zh": "计算可回收周转箱每次使用的成本，将回收、清洗和遗失费用纳入与一次性包装的比较。"
+  },
+  "tldr": {
+    "vi": "Một hộp giao hàng dùng một lần tốn 12.000 đồng. Hộp tái sử dụng giá 80.000 đồng, nhà sản xuất cho biết có thể dùng nhiều lần. Điều chủ cửa hàng cần biết là mỗi hộp thực sự phục vụ được bao nhiêu đơn trước khi hỏng hoặc thất lạc.",
+    "en": "A disposable shipping box costs 12,000 dong. A reusable box costs 80,000 and its maker promises many trips. What matters to the store is how many deliveries each box actually completes before damage or loss.",
+    "zh": "一次性快递箱每个12000越南盾。周转箱售价80000越南盾，厂商声称能使用很多次。店主真正需要知道的是，每个箱子损坏或遗失前实际完成了多少单。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Bao bì tái sử dụng cần quay vòng bao nhiêu lần để hòa vốn?",
+      "en": "How many trips does reusable packaging need to break even?",
+      "zh": "周转包装要使用多少次才能收回成本？"
+    },
+    "description": {
+      "vi": "Tính chi phí mỗi lượt dùng hộp hoàn trả, đưa phí thu hồi, vệ sinh và thất thoát vào phép so với bao bì dùng một lần.",
+      "en": "Calculate cost per use for returnable boxes, allowing for collection, cleaning and losses when comparing disposable packaging.",
+      "zh": "计算可回收周转箱每次使用的成本，将回收、清洗和遗失费用纳入与一次性包装的比较。"
+    }
+  },
+  "featured_image": {
+    "file": "bao-bi-tai-su-dung-cover.webp",
+    "alt": {
+      "vi": "Thùng xanh luân chuyển giữa cửa hàng và nhà khách",
+      "en": "Green shipping crate circulating between a store and a home",
+      "zh": "绿色周转箱在商店和顾客家之间循环使用"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Với chi phí đã cho, sau bao nhiêu lượt dùng hai phương án bằng tiền nhau?",
+        "a": "Chia 80.000 đồng cho khoản tiết kiệm 8.000 đồng mỗi lượt được mười lượt sử dụng."
+      }
+    ],
+    "en": [
+      {
+        "q": "After how many uses do both options cost the same?",
+        "a": "Divide 80,000 dong by the saving of 8,000 per use to get ten uses."
+      }
+    ],
+    "zh": [
+      {
+        "q": "按示例成本计算，使用多少次后两种方案费用相同？",
+        "a": "用80000除以每次节省的8000，得到十次。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Mở rộng bao bì hoàn trả",
+        "publisher": "Ellen MacArthur Foundation",
+        "url": "https://content.ellenmacarthurfoundation.org/m/791a4013fead211e/original/Unlocking-a-reuse-revolution-Scaling-Returnable-Packaging.pdf#page=24",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Scaling returnable packaging",
+        "publisher": "Ellen MacArthur Foundation",
+        "url": "https://content.ellenmacarthurfoundation.org/m/791a4013fead211e/original/Unlocking-a-reuse-revolution-Scaling-Returnable-Packaging.pdf#page=24",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "推广可回收周转包装",
+        "publisher": "Ellen MacArthur Foundation",
+        "url": "https://content.ellenmacarthurfoundation.org/m/791a4013fead211e/original/Unlocking-a-reuse-revolution-Scaling-Returnable-Packaging.pdf#page=24",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Với chi phí đã cho, sau bao nhiêu lượt dùng hai phương án bằng tiền nhau?",
+      "options": [
+        "8",
+        "11",
+        "20",
+        "10"
+      ],
+      "correctIndex": 3,
+      "explanation": "Chia 80.000 đồng cho khoản tiết kiệm 8.000 đồng mỗi lượt được mười lượt sử dụng.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "After how many uses do both options cost the same?",
+      "options": [
+        "8",
+        "11",
+        "20",
+        "10"
+      ],
+      "correctIndex": 3,
+      "explanation": "Divide 80,000 dong by the saving of 8,000 per use to get ten uses.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "按示例成本计算，使用多少次后两种方案费用相同？",
+      "options": [
+        "8次",
+        "11次",
+        "20次",
+        "10次"
+      ],
+      "correctIndex": 3,
+      "explanation": "用80000除以每次节省的8000，得到十次。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+<p>从同意到非常同意的距离，是否等于前两个选项之间的距离？如果人工智能仅凭五个选项就建议使用极大似然法，请它解释等距假设并检查各题分布。</p>
+<h2>一个样本和三种估计方法</h2>
+<p>模拟数据包含两个独立样本，各400行，本次只使用样本A。Q代表服务质量，T代表信任，S代表满意度，I代表持续使用意愿。每个因子有四个指标。Q1从一级到五级的频数依次为28、68、112、87和105。Q1和Q2的皮尔逊相关为0.575，两个潜在连续反应之间的多分相关估计为0.628。</p>
+<h2>核查方法</h2>
+<p>这里ML和MLR把得分视为连续变量。MLR调整标准误和检验统计量，但没有建立回答阈值模型。WLSMV指定有序指标，估计阈值并用对角权重拟合。控制信任后，满意度到持续使用意愿的标准化系数分别为0.344、0.344和0.360。请人工智能指出稀疏单元格、假设变化和结论稳定性。检查两两交叉表、收敛警告和量表设计。需要解释阈值时优先考虑有序模型，不能仅凭系数大小选择方法。</p>
+<table><tr><th>A</th><th>β</th><th>SE</th><th>2.5%</th><th>97.5%</th></tr><tr><td>ML</td><td>0.344</td><td>0.060</td><td>0.228</td><td>0.461</td></tr><tr><td>MLR</td><td>0.344</td><td>0.060</td><td>0.226</td><td>0.463</td></tr><tr><td>WLSMV</td><td>0.360</td><td>0.058</td><td>0.247</td><td>0.473</td></tr></table>
+<figure><img src="images/sem-likert-wlsmv-model.webp" alt="样本A中从满意度到使用意愿的标准化系数与95%置信区间。"><figcaption>样本A中从满意度到使用意愿的标准化系数与95%置信区间。</figcaption></figure>
+<h2>用R练习</h2><p><a href="https://raw.githubusercontent.com/johntroger/vneconomics-fb-autopost/main/content/incoming/sem-likert-wlsmv/demo13.csv">下载模拟数据 demo13.csv</a></p><p>将文件放入R工作目录。如尚未安装软件包，先运行一次 install.packages("lavaan")。</p><pre><code>library(lavaan)
+d = read.csv("demo13.csv")
+items = names(d)[-1]
+A = d[d$sample=="A",items]
+B = d[d$sample=="B",items]
+stopifnot(nrow(A)==400,nrow(B)==400)
+model = '
+Q =~ Q1 + Q2 + Q3 + Q4
+T =~ T1 + T2 + T3 + T4
+S =~ S1 + S2 + S3 + S4
+I =~ I1 + I2 + I3 + I4
+T ~ Q
+S ~ Q + T
+I ~ T + S
+'
+ord = function(x,m=model)
+  sem(m,data=x,ordered=items,estimator="WLSMV")
+print(sapply(A,table))
+ml = sem(model,data=A,estimator="ML")
+mlr = sem(model,data=A,estimator="MLR")
+w = ord(A)
+print(lavInspect(w,"sampstat")$cov["Q1","Q2"])
+print(cor(A$Q1,A$Q2))
+report = function(f) {
+  z = standardizedSolution(f)
+  print(z[z$lhs=="I" &amp; z$op=="~" &amp; z$rhs=="S",
+    c("est.std","se","ci.lower","ci.upper")])
+}
+invisible(lapply(list(ml,mlr,w),report))</code></pre>
+<h2>相关阅读</h2>
+<ul><li><a href="https://vneconomics.com/zh/ai-dieu-chinh-mo-hinh-sem/">人工智能建议修改结构方程模型时该不该采纳？</a></li><li><a href="https://vneconomics.com/zh/ai-phan-tich-sem/">用人工智能辅助拟合与解读结构方程模型</a></li></ul>

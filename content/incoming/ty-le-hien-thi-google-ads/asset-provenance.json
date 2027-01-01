@@ -1,0 +1,10 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "Wide 1.91:1 editorial illustration, Ad manager studying a pie chart with a missing sector beside coins and a small megaphone. Premium layered cut paper illustration, warm ivory backdrop navy teal coral amber, subtle grain, soft dimensional shadows. Center crop safe. No lettering, numbers, logos or watermark.",
+  "output": "images/ty-le-hien-thi-google-ads-cover.webp",
+  "width": 1200,
+  "height": 630,
+  "quality": 84,
+  "bytes": 142776,
+  "format": "WebP"
+}

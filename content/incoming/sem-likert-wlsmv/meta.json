@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "sem-likert-wlsmv",
+  "pillar_slug": "nghien-cuu-khoa-hoc",
+  "published_at": "2027-01-01T07:41:36+07:00",
+  "reading_minutes": 5,
+  "title": {
+    "vi": "Dùng AI phân tích SEM với thang Likert khi nào cần WLSMV?",
+    "en": "AI-assisted SEM with Likert items and WLSMV",
+    "zh": "借助人工智能分析李克特量表时何时选择WLSMV？"
+  },
+  "excerpt": {
+    "vi": "So sánh ML, MLR và WLSMV bằng R trên cùng 400 quan sát Likert năm mức, kiểm tra tương quan đa phân và khoảng tin cậy của hệ số chuẩn hóa.",
+    "en": "Compare ML, MLR and WLSMV in R on 400 simulated five-category responses and check polychoric correlations and standardized paths.",
+    "zh": "在同一批四百条模拟记录上比较三种结构方程估计方法，核查多分相关和标准化路径的置信区间。"
+  },
+  "tldr": {
+    "vi": "Khoảng cách giữa “đồng ý” và “rất đồng ý” có bằng khoảng cách giữa hai lựa chọn đầu không? Nếu AI đề xuất ML chỉ vì mỗi câu có năm mức, hãy yêu cầu nó giải thích giả định về khoảng cách và kiểm tra phân bố từng câu.",
+    "en": "Is the distance from agree to strongly agree the same as the gap between the first two choices? If AI recommends ML simply because each question has five categories, ask it to explain the spacing assumption and inspect each distribution.",
+    "zh": "从同意到非常同意的距离，是否等于前两个选项之间的距离？如果人工智能仅凭五个选项就建议使用极大似然法，请它解释等距假设并检查各题分布。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Dùng AI phân tích SEM với thang Likert khi nào cần WLSMV?",
+      "en": "AI-assisted SEM with Likert items and WLSMV",
+      "zh": "借助人工智能分析李克特量表时何时选择WLSMV？"
+    },
+    "description": {
+      "vi": "So sánh ML, MLR và WLSMV bằng R trên cùng 400 quan sát Likert năm mức, kiểm tra tương quan đa phân và khoảng tin cậy của hệ số chuẩn hóa.",
+      "en": "Compare ML, MLR and WLSMV in R on 400 simulated five-category responses and check polychoric correlations and standardized paths.",
+      "zh": "在同一批四百条模拟记录上比较三种结构方程估计方法，核查多分相关和标准化路径的置信区间。"
+    }
+  },
+  "featured_image": {
+    "file": "sem-likert-wlsmv-cover.webp",
+    "alt": {
+      "vi": "Nhà nghiên cứu sắp xếp năm mức trả lời cạnh đường cong phân phối",
+      "en": "Researcher arranging five response levels beside a distribution curve",
+      "zh": "研究人员在分布曲线旁排列五个回答等级"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [
+    {
+      "file": "sem-likert-wlsmv-model.webp",
+      "alt": {
+        "vi": "Hệ số chuẩn hóa từ S tới I và khoảng tin cậy 95% trên mẫu A.",
+        "en": "Standardized path from S to I and 95% confidence intervals in sample A.",
+        "zh": "样本A中从满意度到使用意愿的标准化系数与95%置信区间。"
+      },
+      "caption": {
+        "vi": "Hệ số chuẩn hóa từ S tới I và khoảng tin cậy 95% trên mẫu A.",
+        "en": "Standardized path from S to I and 95% confidence intervals in sample A.",
+        "zh": "样本A中从满意度到使用意愿的标准化系数与95%置信区间。"
+      }
+    }
+  ],
+  "faq": {
+    "vi": [
+      {
+        "q": "Phương pháp nào trong ví dụ khai báo chỉ báo có thứ tự?",
+        "a": "Mã R truyền tên các chỉ báo qua ordered khi chạy WLSMV để mô hình hóa ngưỡng của từng câu."
+      }
+    ],
+    "en": [
+      {
+        "q": "Which approach explicitly declares ordered items in this example?",
+        "a": "The WLSMV call passes indicator names through the ordered argument to model item thresholds."
+      }
+    ],
+    "zh": [
+      {
+        "q": "本例哪种方法明确指定了有序指标？",
+        "a": "调用WLSMV时通过ordered参数传入指标名称，以估计各题阈值。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Dữ liệu phân loại",
+        "publisher": "lavaan",
+        "url": "https://www.lavaan.ugent.be/tutorial/cat.html",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "Phương pháp ước lượng",
+        "publisher": "lavaan",
+        "url": "https://www.lavaan.ugent.be/tutorial/est.html",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "Chỉ báo thứ bậc và liên tục",
+        "publisher": "Psychological Methods",
+        "url": "https://psychmodels.ucdavis.edu/sites/g/files/dgvnsk12156/files/inline-files/rhemtullabrosseauliardsavalei_pm.pdf#page=1",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Categorical data",
+        "publisher": "lavaan",
+        "url": "https://www.lavaan.ugent.be/tutorial/cat.html",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "Estimators",
+        "publisher": "lavaan",
+        "url": "https://www.lavaan.ugent.be/tutorial/est.html",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "Ordinal and continuous indicators",
+        "publisher": "Psychological Methods",
+        "url": "https://psychmodels.ucdavis.edu/sites/g/files/dgvnsk12156/files/inline-files/rhemtullabrosseauliardsavalei_pm.pdf#page=1",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "分类数据",
+        "publisher": "lavaan",
+        "url": "https://www.lavaan.ugent.be/tutorial/cat.html",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "估计方法",
+        "publisher": "lavaan",
+        "url": "https://www.lavaan.ugent.be/tutorial/est.html",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "有序与连续指标",
+        "publisher": "Psychological Methods",
+        "url": "https://psychmodels.ucdavis.edu/sites/g/files/dgvnsk12156/files/inline-files/rhemtullabrosseauliardsavalei_pm.pdf#page=1",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Phương pháp nào trong ví dụ khai báo chỉ báo có thứ tự?",
+      "options": [
+        "ML",
+        "MLR",
+        "Pearson",
+        "WLSMV"
+      ],
+      "correctIndex": 3,
+      "explanation": "Mã R truyền tên các chỉ báo qua ordered khi chạy WLSMV để mô hình hóa ngưỡng của từng câu.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "Which approach explicitly declares ordered items in this example?",
+      "options": [
+        "ML",
+        "MLR",
+        "Pearson",
+        "WLSMV"
+      ],
+      "correctIndex": 3,
+      "explanation": "The WLSMV call passes indicator names through the ordered argument to model item thresholds.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "本例哪种方法明确指定了有序指标？",
+      "options": [
+        "ML",
+        "MLR",
+        "Pearson",
+        "WLSMV"
+      ],
+      "correctIndex": 3,
+      "explanation": "调用WLSMV时通过ordered参数传入指标名称，以估计各题阈值。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

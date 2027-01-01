@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ai-dieu-chinh-mo-hinh-sem",
+  "pillar_slug": "nghien-cuu-khoa-hoc",
+  "published_at": "2027-01-01T07:41:36+07:00",
+  "reading_minutes": 5,
+  "title": {
+    "vi": "AI đề xuất sửa mô hình SEM, khi nào nên làm theo?",
+    "en": "When should you accept an AI suggestion to modify an SEM?",
+    "zh": "人工智能建议修改结构方程模型时该不该采纳？"
+  },
+  "excerpt": {
+    "vi": "Đọc Modification Indices và EPC trong lavaan, kiểm tra tương quan phần dư trên mẫu độc lập trước khi chấp nhận đề xuất của AI.",
+    "en": "Read modification indices and expected parameter changes in lavaan, then test a proposed residual correlation in an independent sample.",
+    "zh": "解读修正指数和预期参数变化量，使用独立样本验证残差相关，再决定是否接受人工智能的建议。"
+  },
+  "tldr": {
+    "vi": "AI thấy chỉ số điều chỉnh lớn nhất và đề nghị nối phần dư của S3 với S4. Trước khi chạy lại, hãy hỏi hai câu có dùng chung cách diễn đạt hay cùng tình huống khiến chúng giống nhau ngoài yếu tố hài lòng hay không.",
+    "en": "AI identifies the largest modification index and suggests correlating the residuals of S3 and S4. Before refitting, ask whether shared wording or a repeated scenario might make these items similar beyond the satisfaction factor.",
+    "zh": "人工智能发现最大的修正指数，建议允许S3和S4的残差相关。重新拟合之前，先检查两道题是否使用了相似措辞或相同情境，使它们在满意度因子之外仍有共同变化。"
+  },
+  "seo": {
+    "title": {
+      "vi": "AI đề xuất sửa mô hình SEM, khi nào nên làm theo?",
+      "en": "When should you accept an AI suggestion to modify an SEM?",
+      "zh": "人工智能建议修改结构方程模型时该不该采纳？"
+    },
+    "description": {
+      "vi": "Đọc Modification Indices và EPC trong lavaan, kiểm tra tương quan phần dư trên mẫu độc lập trước khi chấp nhận đề xuất của AI.",
+      "en": "Read modification indices and expected parameter changes in lavaan, then test a proposed residual correlation in an independent sample.",
+      "zh": "解读修正指数和预期参数变化量，使用独立样本验证残差相关，再决定是否接受人工智能的建议。"
+    }
+  },
+  "featured_image": {
+    "file": "ai-dieu-chinh-mo-hinh-sem-cover.webp",
+    "alt": {
+      "vi": "Nhà phân tích đối chiếu hai sơ đồ đường dẫn qua kính lúp",
+      "en": "Analyst comparing two path diagrams with a magnifier",
+      "zh": "研究人员用放大镜对照两张路径图"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [
+    {
+      "file": "ai-dieu-chinh-mo-hinh-sem-model.webp",
+      "alt": {
+        "vi": "Phần đo lường S. Mẫu A gợi ý nối hai phần dư, mẫu B ước lượng tương quan. Số 0 và 1 trong bảng chỉ mô hình trước và sau chỉnh sửa.",
+        "en": "Measurement of S. A suggests the residual link and B estimates the correlation. Labels 0 and 1 denote original and modified models.",
+        "zh": "满意度测量模型。样本A提示残差关联，样本B估计相关系数。表中零和一分别代表原模型和修改后的模型。"
+      },
+      "caption": {
+        "vi": "Phần đo lường S. Mẫu A gợi ý nối hai phần dư, mẫu B ước lượng tương quan. Số 0 và 1 trong bảng chỉ mô hình trước và sau chỉnh sửa.",
+        "en": "Measurement of S. A suggests the residual link and B estimates the correlation. Labels 0 and 1 denote original and modified models.",
+        "zh": "满意度测量模型。样本A提示残差关联，样本B估计相关系数。表中零和一分别代表原模型和修改后的模型。"
+      }
+    }
+  ],
+  "faq": {
+    "vi": [
+      {
+        "q": "Mẫu nào được giữ riêng để kiểm tra đề xuất đã chốt?",
+        "a": "A dùng để phát hiện đề xuất. B kiểm tra đúng thay đổi đó mà không tham gia bước lựa chọn."
+      }
+    ],
+    "en": [
+      {
+        "q": "Which sample was reserved to test the locked change?",
+        "a": "A generated the suggestion. B tested that specific change without influencing its selection."
+      }
+    ],
+    "zh": [
+      {
+        "q": "哪个样本专门用于检验预先确定的修改？",
+        "a": "用A提出建议，B只检验已经选定的修改。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Chỉ số điều chỉnh",
+        "publisher": "lavaan",
+        "url": "https://lavaan.ugent.be/tutorial/modindices.html",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "Dữ liệu phân loại",
+        "publisher": "lavaan",
+        "url": "https://www.lavaan.ugent.be/tutorial/cat.html",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Modification indices",
+        "publisher": "lavaan",
+        "url": "https://lavaan.ugent.be/tutorial/modindices.html",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "Categorical data",
+        "publisher": "lavaan",
+        "url": "https://www.lavaan.ugent.be/tutorial/cat.html",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "修正指数",
+        "publisher": "lavaan",
+        "url": "https://lavaan.ugent.be/tutorial/modindices.html",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "分类数据",
+        "publisher": "lavaan",
+        "url": "https://www.lavaan.ugent.be/tutorial/cat.html",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Mẫu nào được giữ riêng để kiểm tra đề xuất đã chốt?",
+      "options": [
+        "Mẫu A",
+        "Hai mẫu gộp",
+        "Mẫu B",
+        "Mười dòng đầu của A"
+      ],
+      "correctIndex": 2,
+      "explanation": "A dùng để phát hiện đề xuất. B kiểm tra đúng thay đổi đó mà không tham gia bước lựa chọn.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "Which sample was reserved to test the locked change?",
+      "options": [
+        "Sample A",
+        "Pooled samples",
+        "Sample B",
+        "First ten rows of A"
+      ],
+      "correctIndex": 2,
+      "explanation": "A generated the suggestion. B tested that specific change without influencing its selection.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "哪个样本专门用于检验预先确定的修改？",
+      "options": [
+        "样本A",
+        "合并样本",
+        "样本B",
+        "样本A前十行"
+      ],
+      "correctIndex": 2,
+      "explanation": "用A提出建议，B只检验已经选定的修改。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

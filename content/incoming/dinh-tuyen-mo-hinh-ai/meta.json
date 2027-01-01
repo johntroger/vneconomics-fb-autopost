@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "dinh-tuyen-mo-hinh-ai",
+  "pillar_slug": "ai-cong-nghe",
+  "published_at": "2027-01-01T07:41:36+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Chatbot có cần dùng mô hình AI mạnh nhất cho mọi câu hỏi?",
+    "en": "Does every chatbot request need the strongest AI model?",
+    "zh": "聊天机器人每次都需要最强的模型吗？"
+  },
+  "excerpt": {
+    "vi": "Thử định tuyến yêu cầu giữa hai mô hình, tính chi phí chuyển tiếp và đo tỷ lệ trả lời đúng cùng độ trễ ở từng nhóm tác vụ.",
+    "en": "Test model routing, count escalations and compare answer quality and tail latency across different types of customer requests.",
+    "zh": "测试不同模型之间的请求路由，计入转交成本，并分任务比较答案质量和较慢请求的响应时间。"
+  },
+  "tldr": {
+    "vi": "“Đơn hàng đang ở đâu?” có thể chỉ cần đọc trạng thái vận chuyển. “Tôi đổi địa chỉ sau khi kiện hàng bị hoàn thì xử lý thế nào?” lại cần đối chiếu nhiều điều kiện. Có nên gửi mọi câu hỏi tới cùng một mô hình?",
+    "en": "“Where is my order?” might require a simple shipping status lookup. “How can I change the address after my parcel was returned?” requires checking several conditions. Should both requests go to the same model?",
+    "zh": "“我的订单在哪里”可能只需查询运输状态。“包裹被退回后如何更改地址”却要核对多项条件。两类问题都要交给同一个模型吗？"
+  },
+  "seo": {
+    "title": {
+      "vi": "Chatbot có cần dùng mô hình AI mạnh nhất cho mọi câu hỏi?",
+      "en": "Does every chatbot request need the strongest AI model?",
+      "zh": "聊天机器人每次都需要最强的模型吗？"
+    },
+    "description": {
+      "vi": "Thử định tuyến yêu cầu giữa hai mô hình, tính chi phí chuyển tiếp và đo tỷ lệ trả lời đúng cùng độ trễ ở từng nhóm tác vụ.",
+      "en": "Test model routing, count escalations and compare answer quality and tail latency across different types of customer requests.",
+      "zh": "测试不同模型之间的请求路由，计入转交成本，并分任务比较答案质量和较慢请求的响应时间。"
+    }
+  },
+  "featured_image": {
+    "file": "dinh-tuyen-mo-hinh-ai-cover.webp",
+    "alt": {
+      "vi": "Điều phối viên chuyển câu hỏi tới các robot lớn nhỏ",
+      "en": "Dispatcher routing questions to small and large robots",
+      "zh": "调度员把问题分给大小不同的机器人"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Mô hình lớn xử lý tổng cộng bao nhiêu lượt?",
+        "a": "Ngoài 300 lượt chuyển trực tiếp còn có 50 lượt chuyển tiếp từ mô hình nhỏ."
+      }
+    ],
+    "en": [
+      {
+        "q": "How many calls does the large model handle in total?",
+        "a": "The large model receives 300 direct requests and 50 escalations from the smaller model."
+      }
+    ],
+    "zh": [
+      {
+        "q": "大模型共处理多少次请求？",
+        "a": "除了直接收到的300次，还包括从小模型转来的50次。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Định tuyến mô hình",
+        "publisher": "Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-router-how-it-works",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Model routing",
+        "publisher": "Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-router-how-it-works",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "模型路由",
+        "publisher": "Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-router-how-it-works",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Mô hình lớn xử lý tổng cộng bao nhiêu lượt?",
+      "options": [
+        "350",
+        "300",
+        "700",
+        "50"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ngoài 300 lượt chuyển trực tiếp còn có 50 lượt chuyển tiếp từ mô hình nhỏ.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "How many calls does the large model handle in total?",
+      "options": [
+        "350",
+        "300",
+        "700",
+        "50"
+      ],
+      "correctIndex": 0,
+      "explanation": "The large model receives 300 direct requests and 50 escalations from the smaller model.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "大模型共处理多少次请求？",
+      "options": [
+        "350次",
+        "300次",
+        "700次",
+        "50次"
+      ],
+      "correctIndex": 0,
+      "explanation": "除了直接收到的300次，还包括从小模型转来的50次。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

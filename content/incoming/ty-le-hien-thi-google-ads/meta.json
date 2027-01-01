@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ty-le-hien-thi-google-ads",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2027-01-01T07:41:36+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Google Ads bỏ lỡ bao nhiêu cơ hội hiển thị quảng cáo?",
+    "en": "How many search impressions are your Google Ads missing?",
+    "zh": "谷歌广告错过了多少次搜索展示机会？"
+  },
+  "excerpt": {
+    "vi": "Đọc tỷ lệ hiển thị trên mạng tìm kiếm, tách phần mất do ngân sách và thứ hạng để chọn cách thử nghiệm phù hợp.",
+    "en": "Read search impression share and separate budget losses from rank losses before choosing your next campaign experiment.",
+    "zh": "解读搜索广告展示份额，区分预算不足和排名造成的损失，再选择适合的投放测试。"
+  },
+  "tldr": {
+    "vi": "Chiến dịch có 6.000 lượt hiển thị và tỷ lệ hiển thị trên mạng tìm kiếm là 60%. Có thể kết luận bạn đã bỏ lỡ 4.000 khách hàng không? Muốn trả lời, hãy xác định Google đang đếm cơ hội nào.",
+    "en": "A campaign earns 6,000 impressions and reports a search impression share of 60%. Does that mean you missed 4,000 customers? Start by identifying exactly what the denominator counts.",
+    "zh": "广告系列获得6000次展示，搜索展示份额为60%。这是否意味着错过了4000名顾客？先看看分母究竟统计什么。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Google Ads bỏ lỡ bao nhiêu cơ hội hiển thị quảng cáo?",
+      "en": "How many search impressions are your Google Ads missing?",
+      "zh": "谷歌广告错过了多少次搜索展示机会？"
+    },
+    "description": {
+      "vi": "Đọc tỷ lệ hiển thị trên mạng tìm kiếm, tách phần mất do ngân sách và thứ hạng để chọn cách thử nghiệm phù hợp.",
+      "en": "Read search impression share and separate budget losses from rank losses before choosing your next campaign experiment.",
+      "zh": "解读搜索广告展示份额，区分预算不足和排名造成的损失，再选择适合的投放测试。"
+    }
+  },
+  "featured_image": {
+    "file": "ty-le-hien-thi-google-ads-cover.webp",
+    "alt": {
+      "vi": "Người quản lý quảng cáo xem biểu đồ thiếu một phần bên cạnh đồng xu",
+      "en": "Advertising manager reviewing a chart with a missing slice and coins",
+      "zh": "广告经理查看缺少一块的饼图和硬币"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Mất 15% vì ngân sách tương ứng bao nhiêu cơ hội trong ví dụ?",
+        "a": "Áp dụng 15% lên 10.000 lượt đủ điều kiện ước tính, được 1.500 cơ hội hiển thị."
+      }
+    ],
+    "en": [
+      {
+        "q": "How many opportunities does a 15% budget loss represent here?",
+        "a": "Apply 15% to the estimated 10,000 eligible impressions to obtain 1,500 opportunities."
+      }
+    ],
+    "zh": [
+      {
+        "q": "示例中预算造成的15%损失对应多少次机会？",
+        "a": "用估计的10000次合格展示乘以15%，得到1500次机会。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Tỷ lệ hiển thị",
+        "publisher": "Google Ads",
+        "url": "https://support.google.com/google-ads/answer/7103314",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Impression share",
+        "publisher": "Google Ads",
+        "url": "https://support.google.com/google-ads/answer/7103314",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "展示份额",
+        "publisher": "Google Ads",
+        "url": "https://support.google.com/google-ads/answer/7103314",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Mất 15% vì ngân sách tương ứng bao nhiêu cơ hội trong ví dụ?",
+      "options": [
+        "1.500",
+        "900",
+        "2.500",
+        "4.000"
+      ],
+      "correctIndex": 0,
+      "explanation": "Áp dụng 15% lên 10.000 lượt đủ điều kiện ước tính, được 1.500 cơ hội hiển thị.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "How many opportunities does a 15% budget loss represent here?",
+      "options": [
+        "1,500",
+        "900",
+        "2,500",
+        "4,000"
+      ],
+      "correctIndex": 0,
+      "explanation": "Apply 15% to the estimated 10,000 eligible impressions to obtain 1,500 opportunities.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "示例中预算造成的15%损失对应多少次机会？",
+      "options": [
+        "1500",
+        "900",
+        "2500",
+        "4000"
+      ],
+      "correctIndex": 0,
+      "explanation": "用估计的10000次合格展示乘以15%，得到1500次机会。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

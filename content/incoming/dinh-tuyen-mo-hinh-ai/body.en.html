@@ -1,0 +1,8 @@
+<p>“Where is my order?” might require a simple shipping status lookup. “How can I change the address after my parcel was returned?” requires checking several conditions. Should both requests go to the same model?</p>
+<h2>Count work that has to be repeated</h2>
+<p>In a test of 1,000 requests, a router sends 700 to a small model costing one unit per call and 300 to a large model costing six. Fifty small model requests also require a second pass through the large model. Routing costs 0.2 units per request. Total cost is 700 + 350 × 6 + 200 = 3,000 units, half the cost of using the large model throughout.</p>
+<h2>How to check</h2>
+<p>Prepare questions with answers verified by the responsible team. Run the same set through both approaches. Compare errors on exceptions, escalation rates and the 95th percentile of response time. Set quality requirements before examining cost. If errors cluster around order changes, route those requests directly to a workflow with permission checks and confirmation.</p>
+
+<h2>Related reading</h2>
+<ul><li><a href="https://vneconomics.com/en/chi-phi-ai-moi-tac-vu/">Does a cheaper AI model cost less per successful task?</a></li><li><a href="https://vneconomics.com/en/semantic-cache-chatbot/">When does a semantic cache make a chatbot faster?</a></li></ul>

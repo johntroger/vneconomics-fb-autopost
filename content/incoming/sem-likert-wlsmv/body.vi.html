@@ -1,0 +1,38 @@
+<p>Khoảng cách giữa “đồng ý” và “rất đồng ý” có bằng khoảng cách giữa hai lựa chọn đầu không? Nếu AI đề xuất ML chỉ vì mỗi câu có năm mức, hãy yêu cầu nó giải thích giả định về khoảng cách và kiểm tra phân bố từng câu.</p>
+<h2>Cùng một mẫu, ba cách ước lượng</h2>
+<p>Bộ dữ liệu mô phỏng có hai mẫu độc lập A và B, mỗi mẫu 400 dòng. Chỉ dùng A ở bước này. Q là chất lượng dịch vụ, T là niềm tin, S là hài lòng và I là ý định tiếp tục dùng. Mỗi nhân tố có bốn chỉ báo. Q1 có số lượt chọn từ mức 1 đến 5 lần lượt là 28, 68, 112, 87 và 105. Tương quan Pearson giữa Q1 và Q2 là 0,575. Tương quan đa phân ước lượng giữa hai đáp ứng liên tục tiềm ẩn là 0,628.</p>
+<h2>Cách kiểm tra</h2>
+<p>Ở đây ML và MLR coi điểm là liên tục. MLR điều chỉnh sai số chuẩn và thống kê kiểm định nhưng không mô hình hóa các ngưỡng trả lời. WLSMV dùng chỉ báo có thứ tự, ước lượng ngưỡng và dùng trọng số đường chéo khi khớp mô hình. Với đường S tới I khi giữ T cố định, β lần lượt là 0,344, 0,344 và 0,360. Hãy hỏi AI “Các ô tần số nào thưa, giả định nào thay đổi và kết luận có bền không?”. Xem bảng chéo từng cặp, cảnh báo hội tụ và cách tạo thang đo. Ưu tiên mô hình thứ bậc khi cần diễn giải ngưỡng. Không chọn phương pháp theo hệ số lớn nhất.</p>
+<table><tr><th>A</th><th>β</th><th>SE</th><th>2,5%</th><th>97,5%</th></tr><tr><td>ML</td><td>0,344</td><td>0,060</td><td>0,228</td><td>0,461</td></tr><tr><td>MLR</td><td>0,344</td><td>0,060</td><td>0,226</td><td>0,463</td></tr><tr><td>WLSMV</td><td>0,360</td><td>0,058</td><td>0,247</td><td>0,473</td></tr></table>
+<figure><img src="images/sem-likert-wlsmv-model.webp" alt="Hệ số chuẩn hóa từ S tới I và khoảng tin cậy 95% trên mẫu A."><figcaption>Hệ số chuẩn hóa từ S tới I và khoảng tin cậy 95% trên mẫu A.</figcaption></figure>
+<h2>Thực hành bằng R</h2><p><a href="https://raw.githubusercontent.com/johntroger/vneconomics-fb-autopost/main/content/incoming/sem-likert-wlsmv/demo13.csv">Tải dữ liệu mô phỏng demo13.csv</a></p><p>Lưu tệp vào thư mục làm việc của R. Nếu chưa có gói, chạy install.packages("lavaan") một lần.</p><pre><code>library(lavaan)
+d = read.csv("demo13.csv")
+items = names(d)[-1]
+A = d[d$sample=="A",items]
+B = d[d$sample=="B",items]
+stopifnot(nrow(A)==400,nrow(B)==400)
+model = '
+Q =~ Q1 + Q2 + Q3 + Q4
+T =~ T1 + T2 + T3 + T4
+S =~ S1 + S2 + S3 + S4
+I =~ I1 + I2 + I3 + I4
+T ~ Q
+S ~ Q + T
+I ~ T + S
+'
+ord = function(x,m=model)
+  sem(m,data=x,ordered=items,estimator="WLSMV")
+print(sapply(A,table))
+ml = sem(model,data=A,estimator="ML")
+mlr = sem(model,data=A,estimator="MLR")
+w = ord(A)
+print(lavInspect(w,"sampstat")$cov["Q1","Q2"])
+print(cor(A$Q1,A$Q2))
+report = function(f) {
+  z = standardizedSolution(f)
+  print(z[z$lhs=="I" &amp; z$op=="~" &amp; z$rhs=="S",
+    c("est.std","se","ci.lower","ci.upper")])
+}
+invisible(lapply(list(ml,mlr,w),report))</code></pre>
+<h2>Đọc thêm</h2>
+<ul><li><a href="https://vneconomics.com/ai-dieu-chinh-mo-hinh-sem/">AI đề xuất sửa mô hình SEM, khi nào nên làm theo?</a></li><li><a href="https://vneconomics.com/ai-phan-tich-sem/">Dùng AI phân tích mô hình cấu trúc tuyến tính SEM với lavaan</a></li></ul>
