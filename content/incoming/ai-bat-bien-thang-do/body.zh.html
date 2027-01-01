@@ -1,0 +1,32 @@
+<p>老顾客在某道信任题上的评分较高，就说明他们更信任服务吗？模拟时我们单独给老顾客的T3加了0.75，以检验分析能否发现测量差异。</p>
+<h2>逐步增加约束</h2>
+<p>沿用验证性因子分析的500行数据和16个连续指标。Q代表质量，T代表信任，S代表满意度，I代表持续使用意愿。每组250人。模型A保持相同因子结构。模型B增加载荷相等的约束。模型C进一步要求截距相等。从A到B，卡方差为14.781，自由度差为12，概率值约为0.254。从B到C，卡方差增至83.985，自由度差为12，概率值小于0.001。CFI从0.991降至0.971。</p>
+<h2>核查方法</h2>
+<p>由于知道模拟设计，部分截距不变模型P允许T3的截距不同。比较P与B，概率值约为0.763。其余三道信任题作为锚点。以新顾客为参照，按首个指标的尺度估计老顾客的信任潜在均值为0.033。仅凭点估计无法判断差异是否显著。请人工智能指出放宽了哪条约束及其依据。真实研究还要核对题目措辞，并用独立样本验证。</p>
+<table><tr><th>M</th><th>CFI</th><th>TLI</th><th>RMSEA</th><th>SRMR</th></tr><tr><td>A</td><td>0.991</td><td>0.989</td><td>0.025</td><td>0.036</td></tr><tr><td>B</td><td>0.991</td><td>0.989</td><td>0.026</td><td>0.041</td></tr><tr><td>C</td><td>0.971</td><td>0.969</td><td>0.044</td><td>0.048</td></tr><tr><td>P</td><td>0.992</td><td>0.991</td><td>0.024</td><td>0.042</td></tr></table>
+<figure><img src="images/ai-bat-bien-thang-do-model.webp" alt="各模型的拟合指标。模型C约束截距相等，模型P放宽T3截距约束。"><figcaption>各模型的拟合指标。模型C约束截距相等，模型P放宽T3截距约束。</figcaption></figure>
+<h2>用R练习</h2><p><a href="https://raw.githubusercontent.com/johntroger/vneconomics-fb-autopost/main/content/incoming/ai-phan-tich-nhan-to-cfa/demo11.csv">下载模拟数据 demo11.csv</a></p><p>将文件放入R工作目录。如尚未安装软件包，先运行一次 install.packages("lavaan")。</p><pre><code>library(lavaan)
+d = read.csv("demo11.csv")
+stopifnot(nrow(d)==500, all(table(d$group)==250))
+model = '
+Q =~ Q1 + Q2 + Q3 + Q4
+T =~ T1 + T2 + T3 + T4
+S =~ S1 + S2 + S3 + S4
+I =~ I1 + I2 + I3 + I4
+'
+idx = c("cfi","tli","rmsea","srmr")
+run = function(eq=character(0), free=character(0))
+  cfa(model, data=d, group="group",
+    group.equal=eq, group.partial=free)
+eq = c("loadings","intercepts")
+A = run()
+B = run("loadings")
+C = run(eq)
+P = run(eq,"T3~1")
+print(round(sapply(list(A=A,B=B,C=C,P=P),
+  function(f) fitMeasures(f,idx)),3))
+print(lavTestLRT(A,B,C))
+print(lavTestLRT(B,P))
+print(lavInspect(P,"mean.lv"))</code></pre>
+<h2>相关阅读</h2>
+<ul><li><a href="https://vneconomics.com/zh/ai-phan-tich-nhan-to-cfa/">用人工智能辅助完成验证性因子分析</a></li><li><a href="https://vneconomics.com/zh/khao-sat-khach-cu-khach-moi/">老顾客问卷能代表新顾客吗？</a></li></ul>

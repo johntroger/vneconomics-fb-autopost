@@ -1,0 +1,10 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "Wide 1.91:1 editorial illustration, Shop owner considering whether to buy a huge pallet of cartons with a discount tag. Premium layered cut paper illustration, warm ivory backdrop navy teal coral amber, subtle grain, soft dimensional shadows. Center crop safe. No lettering, numbers, logos or watermark.",
+  "output": "images/so-luong-dat-hang-toi-thieu-moq-cover.webp",
+  "width": 1200,
+  "height": 630,
+  "quality": 84,
+  "bytes": 139530,
+  "format": "WebP"
+}

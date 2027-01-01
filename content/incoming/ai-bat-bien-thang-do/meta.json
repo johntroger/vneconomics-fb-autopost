@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ai-bat-bien-thang-do",
+  "pillar_slug": "nghien-cuu-khoa-hoc",
+  "published_at": "2027-01-01T07:05:40+07:00",
+  "reading_minutes": 5,
+  "title": {
+    "vi": "Dùng AI kiểm định tính bất biến thang đo giữa hai nhóm",
+    "en": "Using AI to test measurement invariance across two groups",
+    "zh": "借助人工智能检验两个群体的测量不变性"
+  },
+  "excerpt": {
+    "vi": "Thực hành CFA đa nhóm với lavaan, kiểm tra bất biến cấu hình, hệ số tải và hệ số chặn trước khi so sánh trung bình nhân tố.",
+    "en": "Run multigroup CFA in lavaan and check configural, metric and scalar invariance before comparing latent means across customer groups.",
+    "zh": "用多组验证性因子分析依次检验构型、载荷和截距不变性，再评估能否比较顾客群体的潜在均值。"
+  },
+  "tldr": {
+    "vi": "Nếu khách lâu năm cho điểm cao hơn ở một câu hỏi về niềm tin, liệu họ thực sự tin tưởng hơn? Trong dữ liệu mô phỏng, chúng tôi cộng 0,75 vào riêng chỉ báo T3 của nhóm này để kiểm tra khả năng phát hiện chênh lệch đo lường.",
+    "en": "If returning customers score higher on one trust item, do they really trust the service more? In the simulated data we added 0.75 to T3 alone for returning customers to test whether the analysis could detect a measurement difference.",
+    "zh": "老顾客在某道信任题上的评分较高，就说明他们更信任服务吗？模拟时我们单独给老顾客的T3加了0.75，以检验分析能否发现测量差异。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Dùng AI kiểm định tính bất biến thang đo giữa hai nhóm",
+      "en": "Using AI to test measurement invariance across two groups",
+      "zh": "借助人工智能检验两个群体的测量不变性"
+    },
+    "description": {
+      "vi": "Thực hành CFA đa nhóm với lavaan, kiểm tra bất biến cấu hình, hệ số tải và hệ số chặn trước khi so sánh trung bình nhân tố.",
+      "en": "Run multigroup CFA in lavaan and check configural, metric and scalar invariance before comparing latent means across customer groups.",
+      "zh": "用多组验证性因子分析依次检验构型、载荷和截距不变性，再评估能否比较顾客群体的潜在均值。"
+    }
+  },
+  "featured_image": {
+    "file": "ai-bat-bien-thang-do-cover.webp",
+    "alt": {
+      "vi": "Hai nhóm khách hàng bên cân và thước đo chung",
+      "en": "Two customer groups beside a balance and shared ruler",
+      "zh": "两组顾客站在天平和共用量尺两侧"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [
+    {
+      "file": "ai-bat-bien-thang-do-model.webp",
+      "alt": {
+        "vi": "CFI và RMSEA theo mô hình. C áp đặt hệ số chặn bằng nhau, P nới ràng buộc ở T3.",
+        "en": "CFI and RMSEA by model. C imposes equal intercepts and P frees the T3 intercept.",
+        "zh": "各模型的拟合指标。模型C约束截距相等，模型P放宽T3截距约束。"
+      },
+      "caption": {
+        "vi": "CFI và RMSEA theo mô hình. C áp đặt hệ số chặn bằng nhau, P nới ràng buộc ở T3.",
+        "en": "CFI and RMSEA by model. C imposes equal intercepts and P frees the T3 intercept.",
+        "zh": "各模型的拟合指标。模型C约束截距相等，模型P放宽T3截距约束。"
+      }
+    }
+  ],
+  "faq": {
+    "vi": [
+      {
+        "q": "Mô hình P cho phép tham số nào khác nhau?",
+        "a": "P nới ràng buộc hệ số chặn của T3, giữ các tải và hệ số chặn còn lại bằng nhau giữa nhóm."
+      }
+    ],
+    "en": [
+      {
+        "q": "Which parameter does P specifically free across groups?",
+        "a": "P frees the T3 intercept while retaining equal loadings and equality of the remaining intercepts."
+      }
+    ],
+    "zh": [
+      {
+        "q": "模型P单独放宽了哪个参数的相等约束？",
+        "a": "模型P允许T3截距不同，保留载荷和其余截距相等的约束。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Phân tích nhiều nhóm",
+        "publisher": "lavaan",
+        "url": "https://www.lavaan.ugent.be/tutorial/groups.html",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "Ví dụ phân tích CFA",
+        "publisher": "lavaan",
+        "url": "https://www.lavaan.ugent.be/tutorial/cfa.html",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Multiple groups",
+        "publisher": "lavaan",
+        "url": "https://www.lavaan.ugent.be/tutorial/groups.html",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "A CFA example",
+        "publisher": "lavaan",
+        "url": "https://www.lavaan.ugent.be/tutorial/cfa.html",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "多组分析",
+        "publisher": "lavaan",
+        "url": "https://www.lavaan.ugent.be/tutorial/groups.html",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "验证性因子分析示例",
+        "publisher": "lavaan",
+        "url": "https://www.lavaan.ugent.be/tutorial/cfa.html",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Mô hình P cho phép tham số nào khác nhau?",
+      "options": [
+        "Tất cả hệ số tải",
+        "Phương sai của mọi sai số bằng 0",
+        "Hệ số chặn T3",
+        "Số nhóm"
+      ],
+      "correctIndex": 2,
+      "explanation": "P nới ràng buộc hệ số chặn của T3, giữ các tải và hệ số chặn còn lại bằng nhau giữa nhóm.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "Which parameter does P specifically free across groups?",
+      "options": [
+        "All loadings",
+        "All error variances fixed at zero",
+        "T3 intercept",
+        "Number of groups"
+      ],
+      "correctIndex": 2,
+      "explanation": "P frees the T3 intercept while retaining equal loadings and equality of the remaining intercepts.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "模型P单独放宽了哪个参数的相等约束？",
+      "options": [
+        "全部载荷",
+        "所有误差方差固定为零",
+        "T3截距",
+        "组数"
+      ],
+      "correctIndex": 2,
+      "explanation": "模型P允许T3截距不同，保留载荷和其余截距相等的约束。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

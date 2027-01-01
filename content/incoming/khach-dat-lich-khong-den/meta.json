@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "khach-dat-lich-khong-den",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2027-01-01T07:05:40+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Khách đặt lịch nhưng không đến, cửa hàng mất bao nhiêu tiền?",
+    "en": "What does a missed appointment really cost a business?",
+    "zh": "顾客预约后没来，门店究竟损失多少钱？"
+  },
+  "excerpt": {
+    "vi": "Tính tỷ lệ bỏ hẹn, trừ các khung giờ đã có khách thay thế và đo lãi góp bị mất trước khi thử chính sách đặt cọc.",
+    "en": "Calculate the no-show rate, account for replacement bookings and estimate lost contribution before testing a deposit policy.",
+    "zh": "计算爽约率，扣除已经由其他顾客补上的时段，估计损失的边际贡献，再考虑是否收取订金。"
+  },
+  "tldr": {
+    "vi": "Một tiệm tóc có tám khách bỏ hẹn trong tuần. Nhân tám với giá dịch vụ sẽ phóng đại thiệt hại nếu một số ghế đã được lấp bởi khách vãng lai hoặc tiệm tiết kiệm được vật tư.",
+    "en": "A barber reports eight missed appointments in a week. Multiplying eight by the service price overstates the loss if walk-ins filled some chairs or the shop avoided spending money on supplies.",
+    "zh": "理发店本周有八位顾客爽约。如果临时到店的顾客补上了部分空位，或门店节省了耗材，直接用八乘以服务价格就会高估损失。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Khách đặt lịch nhưng không đến, cửa hàng mất bao nhiêu tiền?",
+      "en": "What does a missed appointment really cost a business?",
+      "zh": "顾客预约后没来，门店究竟损失多少钱？"
+    },
+    "description": {
+      "vi": "Tính tỷ lệ bỏ hẹn, trừ các khung giờ đã có khách thay thế và đo lãi góp bị mất trước khi thử chính sách đặt cọc.",
+      "en": "Calculate the no-show rate, account for replacement bookings and estimate lost contribution before testing a deposit policy.",
+      "zh": "计算爽约率，扣除已经由其他顾客补上的时段，估计损失的边际贡献，再考虑是否收取订金。"
+    }
+  },
+  "featured_image": {
+    "file": "khach-dat-lich-khong-den-cover.webp",
+    "alt": {
+      "vi": "Thợ cắt tóc chờ bên ghế trống, đồng hồ và lịch hẹn",
+      "en": "Barber waiting beside an empty chair, clock and calendar",
+      "zh": "理发师在空椅子、时钟和预约日历旁等待"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Có bao nhiêu khung giờ thực sự trống do bỏ hẹn?",
+        "a": "Tám lịch bỏ hẹn trừ ba chỗ đã có khách thay còn năm khung giờ trống."
+      }
+    ],
+    "en": [
+      {
+        "q": "How many slots actually remained empty because of no-shows?",
+        "a": "Eight missed appointments less three replacement visits leave five empty slots."
+      }
+    ],
+    "zh": [
+      {
+        "q": "爽约后实际留下多少个空位？",
+        "a": "八次爽约扣除三个已补上的位置，还剩五个空位。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Nghiên cứu về bỏ hẹn trong y tế",
+        "publisher": "PubMed Central",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10408071/",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Study of missed health appointments",
+        "publisher": "PubMed Central",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10408071/",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "医疗预约爽约研究",
+        "publisher": "PubMed Central",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10408071/",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Có bao nhiêu khung giờ thực sự trống do bỏ hẹn?",
+      "options": [
+        "8",
+        "3",
+        "100",
+        "5"
+      ],
+      "correctIndex": 3,
+      "explanation": "Tám lịch bỏ hẹn trừ ba chỗ đã có khách thay còn năm khung giờ trống.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "How many slots actually remained empty because of no-shows?",
+      "options": [
+        "8",
+        "3",
+        "100",
+        "5"
+      ],
+      "correctIndex": 3,
+      "explanation": "Eight missed appointments less three replacement visits leave five empty slots.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "爽约后实际留下多少个空位？",
+      "options": [
+        "8个",
+        "3个",
+        "100个",
+        "5个"
+      ],
+      "correctIndex": 3,
+      "explanation": "八次爽约扣除三个已补上的位置，还剩五个空位。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

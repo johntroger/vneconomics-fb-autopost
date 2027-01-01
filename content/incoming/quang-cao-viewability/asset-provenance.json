@@ -1,0 +1,10 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "Wide 1.91:1 editorial illustration, Giant eye looking at a colorful shoe ad partly hidden below the bottom edge of a browser window. Premium layered cut paper illustration, warm ivory backdrop navy teal coral amber, subtle grain, soft dimensional shadows. Center crop safe. No lettering, numbers, logos or watermark.",
+  "output": "images/quang-cao-viewability-cover.webp",
+  "width": 1200,
+  "height": 630,
+  "quality": 82,
+  "bytes": 148284,
+  "format": "WebP"
+}

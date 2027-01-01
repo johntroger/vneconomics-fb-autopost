@@ -1,0 +1,10 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "Wide 1.91:1 editorial illustration, Barber waiting beside an empty barber chair, calendar and clock. Premium layered cut paper illustration, warm ivory backdrop navy teal coral amber, subtle grain, soft dimensional shadows. Center crop safe. No lettering, numbers, logos or watermark.",
+  "output": "images/khach-dat-lich-khong-den-cover.webp",
+  "width": 1200,
+  "height": 630,
+  "quality": 84,
+  "bytes": 135680,
+  "format": "WebP"
+}

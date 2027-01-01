@@ -1,0 +1,27 @@
+<p>Nếu AI đề nghị xóa câu hỏi có hệ số tải thấp nhất, hãy yêu cầu giải thích câu hỏi đó đo phần nào của khái niệm. Phân tích nhân tố khẳng định (CFA) bắt đầu từ cấu trúc giả thuyết đã xác định trước khi xem kết quả.</p>
+<h2>Đọc mô hình từ dòng dữ liệu đầu tiên</h2>
+<p>Tệp có 500 dòng, gồm 250 khách mới và 250 khách lâu năm. Mỗi nhân tố có bốn chỉ báo liên tục mô phỏng. Q là chất lượng dịch vụ số, T là niềm tin, S là sự hài lòng, I là ý định tiếp tục sử dụng. Ước lượng hợp lý cực đại trên mẫu gộp cho CFI 0,997 và TLI 0,996 khi so với mô hình cơ sở. RMSEA 0,016 phản ánh sai số xấp xỉ có xét bậc tự do. SRMR 0,026 tóm tắt chênh lệch chuẩn hóa giữa dữ liệu và mô hình.</p>
+<h2>Cách kiểm tra</h2>
+<p>S4 có tải 0,654, thấp nhất bảng. Với nghiệm chuẩn hóa, mỗi chỉ báo chỉ tải lên một nhân tố và sai số không tương quan, AVE là trung bình bình phương các tải. CR lấy bình phương tổng tải chia cho chính nó cộng tổng phương sai sai số. Với S, CR bằng 0,836 và AVE bằng 0,562. Thử lệnh “Đối chiếu S4 với bảng, nêu thông tin còn thiếu trước khi đề xuất xóa”. Tệp chỉ chứa số, nên AI chưa thể đánh giá nội dung câu hỏi. Cần xem cả phần dư và kiểm tra riêng từng nhóm trước khi so sánh.</p>
+<table><tr><th>F</th><th>λ1</th><th>λ2</th><th>λ3</th><th>λ4</th><th>CR</th><th>AVE</th></tr><tr><td>Q</td><td>0,837</td><td>0,772</td><td>0,727</td><td>0,722</td><td>0,850</td><td>0,586</td></tr><tr><td>T</td><td>0,849</td><td>0,786</td><td>0,722</td><td>0,704</td><td>0,851</td><td>0,589</td></tr><tr><td>S</td><td>0,858</td><td>0,781</td><td>0,690</td><td>0,654</td><td>0,836</td><td>0,562</td></tr><tr><td>I</td><td>0,848</td><td>0,819</td><td>0,712</td><td>0,685</td><td>0,852</td><td>0,592</td></tr></table>
+<figure><img src="images/ai-phan-tich-nhan-to-cfa-model.webp" alt="Hệ số tải chuẩn hóa. Sơ đồ lược bỏ tương quan giữa nhân tố và sai số đo lường."><figcaption>Hệ số tải chuẩn hóa. Sơ đồ lược bỏ tương quan giữa nhân tố và sai số đo lường.</figcaption></figure>
+<h2>Thực hành bằng R</h2><p><a href="https://raw.githubusercontent.com/johntroger/vneconomics-fb-autopost/main/content/incoming/ai-phan-tich-nhan-to-cfa/demo11.csv">Tải dữ liệu mô phỏng demo11.csv</a></p><p>Lưu tệp vào thư mục làm việc của R. Nếu chưa có gói, chạy install.packages("lavaan") một lần.</p><pre><code>library(lavaan)
+d = read.csv("demo11.csv")
+stopifnot(nrow(d)==500, all(table(d$group)==250))
+model = '
+Q =~ Q1 + Q2 + Q3 + Q4
+T =~ T1 + T2 + T3 + T4
+S =~ S1 + S2 + S3 + S4
+I =~ I1 + I2 + I3 + I4
+'
+idx = c("cfi","tli","rmsea","srmr")
+fit = cfa(model, data=d, estimator="ML")
+print(fitMeasures(fit, idx))
+z = standardizedSolution(fit)
+print(round(t(sapply(c("Q","T","S","I"), function(f){
+  a = z$est.std[z$op=="=~" &amp; z$lhs==f]
+  cr = sum(a)^2/(sum(a)^2+sum(1-a^2))
+  c(a,CR=cr,AVE=mean(a^2))
+})),3))</code></pre>
+<h2>Đọc thêm</h2>
+<ul><li><a href="https://vneconomics.com/ai-bat-bien-thang-do/">Dùng AI kiểm định tính bất biến thang đo giữa hai nhóm</a></li><li><a href="https://vneconomics.com/ai-phan-tich-nhan-to-efa/">Dùng AI đọc kết quả EFA nên giữ lại bao nhiêu nhân tố?</a></li></ul>

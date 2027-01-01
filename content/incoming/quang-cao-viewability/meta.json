@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "quang-cao-viewability",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2027-01-01T07:05:40+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Một triệu lượt hiển thị quảng cáo, bao nhiêu lượt đủ nhìn thấy?",
+    "en": "How many of a million ad impressions were viewable?",
+    "zh": "一百万次广告展示中有多少达到可见标准？"
+  },
+  "excerpt": {
+    "vi": "Phân biệt lượt phân phối, lượt đo được và lượt đủ điều kiện nhìn thấy để tính viewability và chi phí vCPM theo vị trí.",
+    "en": "Separate served, measurable and viewable impressions to calculate viewability and cost per thousand viewable impressions by placement.",
+    "zh": "区分已投放、可测量和符合可见标准的展示次数，计算各广告位的可见率和每千次可见展示成本。"
+  },
+  "tldr": {
+    "vi": "Quảng cáo cuối trang có thể đã tải xong khi độc giả rời đi ngay sau tiêu đề. Trước khi báo cáo độ phủ, hãy tách số lần quảng cáo được phân phối khỏi số lần nó có cơ hội được nhìn thấy.",
+    "en": "An advertisement near the footer may finish loading just as a reader leaves after the headline. Before reporting reach, separate the number of ads served from the opportunities people had to see them.",
+    "zh": "读者看完标题就离开时，页脚广告可能刚加载完。汇报覆盖情况之前，先把广告投放次数与具备被看到机会的次数分开。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Một triệu lượt hiển thị quảng cáo, bao nhiêu lượt đủ nhìn thấy?",
+      "en": "How many of a million ad impressions were viewable?",
+      "zh": "一百万次广告展示中有多少达到可见标准？"
+    },
+    "description": {
+      "vi": "Phân biệt lượt phân phối, lượt đo được và lượt đủ điều kiện nhìn thấy để tính viewability và chi phí vCPM theo vị trí.",
+      "en": "Separate served, measurable and viewable impressions to calculate viewability and cost per thousand viewable impressions by placement.",
+      "zh": "区分已投放、可测量和符合可见标准的展示次数，计算各广告位的可见率和每千次可见展示成本。"
+    }
+  },
+  "featured_image": {
+    "file": "quang-cao-viewability-cover.webp",
+    "alt": {
+      "vi": "Mắt người nhìn quảng cáo giày bị khuất một phần trên màn hình",
+      "en": "Eye facing a shoe ad partly below the screen edge",
+      "zh": "眼睛看着部分被屏幕边缘遮挡的鞋类广告"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Viewability trong ví dụ là bao nhiêu?",
+        "a": "Chỉ 800.000 lượt đo được đi vào mẫu số, trong đó 480.000 lượt đạt chuẩn."
+      }
+    ],
+    "en": [
+      {
+        "q": "What is viewability in this example?",
+        "a": "Of the 800,000 measurable impressions in the denominator, 480,000 qualified as viewable."
+      }
+    ],
+    "zh": [
+      {
+        "q": "示例中的可见率是多少？",
+        "a": "分母是80万次可测量展示，其中48万次达到可见标准。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Khả năng hiển thị quảng cáo",
+        "publisher": "Google Active View",
+        "url": "https://support.google.com/displayvideo/answer/3214556",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Ad viewability",
+        "publisher": "Google Active View",
+        "url": "https://support.google.com/displayvideo/answer/3214556",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "广告可见度",
+        "publisher": "Google Active View",
+        "url": "https://support.google.com/displayvideo/answer/3214556",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Viewability trong ví dụ là bao nhiêu?",
+      "options": [
+        "60%",
+        "48%",
+        "80%",
+        "100%"
+      ],
+      "correctIndex": 0,
+      "explanation": "Chỉ 800.000 lượt đo được đi vào mẫu số, trong đó 480.000 lượt đạt chuẩn.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "What is viewability in this example?",
+      "options": [
+        "60%",
+        "48%",
+        "80%",
+        "100%"
+      ],
+      "correctIndex": 0,
+      "explanation": "Of the 800,000 measurable impressions in the denominator, 480,000 qualified as viewable.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "示例中的可见率是多少？",
+      "options": [
+        "60%",
+        "48%",
+        "80%",
+        "100%"
+      ],
+      "correctIndex": 0,
+      "explanation": "分母是80万次可测量展示，其中48万次达到可见标准。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

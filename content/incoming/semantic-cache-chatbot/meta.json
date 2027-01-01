@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "semantic-cache-chatbot",
+  "pillar_slug": "ai-cong-nghe",
+  "published_at": "2027-01-01T07:05:40+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Semantic cache giúp chatbot trả lời nhanh hơn khi nào?",
+    "en": "When does a semantic cache make a chatbot faster?",
+    "zh": "语义缓存什么时候能让聊天机器人回答得更快？"
+  },
+  "excerpt": {
+    "vi": "Tính chi phí mỗi lần tra bộ nhớ đệm ngữ nghĩa, thử ngưỡng tương đồng và kiểm tra nguy cơ dùng lại câu trả lời sai ngữ cảnh.",
+    "en": "Count lookup costs, test similarity thresholds and check when a cached chatbot response might apply the wrong policy.",
+    "zh": "把查询成本计入节省金额，测试相似度阈值，并检查重复使用旧回答时是否套用了错误的政策。"
+  },
+  "tldr": {
+    "vi": "“Đổi giày trong mấy ngày?” và “Tôi có bao lâu để đổi giày?” có thể dùng chung câu trả lời. Chỉ cần thêm cụm “hàng thanh lý”, chính sách có thể khác dù hai câu vẫn rất gần nhau về nghĩa.",
+    "en": "“How many days do I have to exchange shoes?” and “What is the exchange window for shoes?” may share an answer. Adding the word “clearance” could change the policy even though the questions remain very similar.",
+    "zh": "“鞋子几天内能换”和“换鞋期限是多久”可能共用一个答案。只要加上“清仓”两个字，适用规则就可能改变，即使两个问题的语义仍然接近。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Semantic cache giúp chatbot trả lời nhanh hơn khi nào?",
+      "en": "When does a semantic cache make a chatbot faster?",
+      "zh": "语义缓存什么时候能让聊天机器人回答得更快？"
+    },
+    "description": {
+      "vi": "Tính chi phí mỗi lần tra bộ nhớ đệm ngữ nghĩa, thử ngưỡng tương đồng và kiểm tra nguy cơ dùng lại câu trả lời sai ngữ cảnh.",
+      "en": "Count lookup costs, test similarity thresholds and check when a cached chatbot response might apply the wrong policy.",
+      "zh": "把查询成本计入节省金额，测试相似度阈值，并检查重复使用旧回答时是否套用了错误的政策。"
+    }
+  },
+  "featured_image": {
+    "file": "semantic-cache-chatbot-cover.webp",
+    "alt": {
+      "vi": "Robot lấy bong bóng hội thoại từ ngăn lưu câu trả lời",
+      "en": "Robot retrieving a conversation bubble from a drawer",
+      "zh": "机器人从抽屉里取出对话气泡"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Chi phí tra cứu và gọi mô hình trong ví dụ là bao nhiêu?",
+        "a": "Cả nghìn câu đều phải tra cứu và 700 câu cần gọi mô hình."
+      }
+    ],
+    "en": [
+      {
+        "q": "What is the combined cost of lookups and model calls?",
+        "a": "All 1,000 questions incur a lookup and 700 also require a model call."
+      }
+    ],
+    "zh": [
+      {
+        "q": "查询与模型调用合计花费多少单位？",
+        "a": "全部1000个问题都要查询，其中700个还需调用模型。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Bộ nhớ đệm ngữ nghĩa",
+        "publisher": "Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/gen-ai/semantic-cache",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Semantic cache",
+        "publisher": "Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/gen-ai/semantic-cache",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "语义缓存",
+        "publisher": "Microsoft Learn",
+        "url": "https://learn.microsoft.com/en-us/azure/cosmos-db/gen-ai/semantic-cache",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Chi phí tra cứu và gọi mô hình trong ví dụ là bao nhiêu?",
+      "options": [
+        "75.000 đồng",
+        "70.000 đồng",
+        "30.000 đồng",
+        "5.000 đồng"
+      ],
+      "correctIndex": 0,
+      "explanation": "Cả nghìn câu đều phải tra cứu và 700 câu cần gọi mô hình.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "What is the combined cost of lookups and model calls?",
+      "options": [
+        "75,000 units",
+        "70,000 units",
+        "30,000 units",
+        "5,000 units"
+      ],
+      "correctIndex": 0,
+      "explanation": "All 1,000 questions incur a lookup and 700 also require a model call.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "查询与模型调用合计花费多少单位？",
+      "options": [
+        "75000",
+        "70000",
+        "30000",
+        "5000"
+      ],
+      "correctIndex": 0,
+      "explanation": "全部1000个问题都要查询，其中700个还需调用模型。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "trong-luong-quy-doi",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2027-01-01T07:05:40+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Vì sao kiện hàng nặng 2 kg lại bị tính cước 5 kg?",
+    "en": "Why a 2 kg parcel can be billed at 5 kg",
+    "zh": "为什么实重两公斤的包裹按五公斤收费？"
+  },
+  "excerpt": {
+    "vi": "Tính trọng lượng quy đổi từ kích thước thùng, đối chiếu quy tắc làm tròn và thử phương án giảm khoảng trống trong bao bì.",
+    "en": "Calculate dimensional weight, check carrier rounding rules and test whether reducing empty space actually lowers shipping costs.",
+    "zh": "根据纸箱尺寸计算体积重量，核对承运商进位规则，并测试缩小包装能否降低实际运费。"
+  },
+  "tldr": {
+    "vi": "Một cửa hàng bán gối cân kiện hàng được 2 kg. Hóa đơn vận chuyển lại ghi 5 kg. Trước khi khiếu nại, hãy đo chiếc thùng sau khi dán kín, kể cả phần nắp phồng lên.",
+    "en": "A pillow retailer weighs a packed order at 2 kg. The carrier invoice shows 5 kg. Before disputing the bill, measure the sealed box, including any bulge where the flaps meet.",
+    "zh": "一家枕头店称出包裹重两公斤，物流账单却按五公斤收费。提出异议前，先测量封箱后的外部尺寸，连箱盖鼓起的部分也要算进去。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Vì sao kiện hàng nặng 2 kg lại bị tính cước 5 kg?",
+      "en": "Why a 2 kg parcel can be billed at 5 kg",
+      "zh": "为什么实重两公斤的包裹按五公斤收费？"
+    },
+    "description": {
+      "vi": "Tính trọng lượng quy đổi từ kích thước thùng, đối chiếu quy tắc làm tròn và thử phương án giảm khoảng trống trong bao bì.",
+      "en": "Calculate dimensional weight, check carrier rounding rules and test whether reducing empty space actually lowers shipping costs.",
+      "zh": "根据纸箱尺寸计算体积重量，核对承运商进位规则，并测试缩小包装能否降低实际运费。"
+    }
+  },
+  "featured_image": {
+    "file": "trong-luong-quy-doi-cover.webp",
+    "alt": {
+      "vi": "Thùng giấy trên cân được bao quanh bởi thước dây",
+      "en": "Cardboard parcel on a scale with measuring tape",
+      "zh": "纸箱放在秤上，外面围着卷尺"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Thùng 50 × 25 × 16 cm quy đổi được bao nhiêu với hệ số 5.000?",
+        "a": "Thể tích 20.000 cm³ chia cho 5.000 được 4 kg theo quy ước của ví dụ."
+      }
+    ],
+    "en": [
+      {
+        "q": "What dimensional weight does a 50 × 25 × 16 cm box yield at a divisor of 5,000?",
+        "a": "The volume of 20,000 cubic centimeters divided by 5,000 gives 4 kg under these assumptions."
+      }
+    ],
+    "zh": [
+      {
+        "q": "尺寸为50、25、16厘米，除数为5000时体积重是多少？",
+        "a": "体积为20000立方厘米，除以5000得到四公斤。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Đo kiện hàng",
+        "publisher": "UPS",
+        "url": "https://assets.ups.com/adobe/assets/urn%3Aaaid%3Aaem%3A26347c38-6492-49f4-b4df-be1916815e2a/original/as/packaging-guide-it-en.pdf#page=6",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Measuring a parcel",
+        "publisher": "UPS",
+        "url": "https://assets.ups.com/adobe/assets/urn%3Aaaid%3Aaem%3A26347c38-6492-49f4-b4df-be1916815e2a/original/as/packaging-guide-it-en.pdf#page=6",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "包裹测量",
+        "publisher": "UPS",
+        "url": "https://assets.ups.com/adobe/assets/urn%3Aaaid%3Aaem%3A26347c38-6492-49f4-b4df-be1916815e2a/original/as/packaging-guide-it-en.pdf#page=6",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Thùng 50 × 25 × 16 cm quy đổi được bao nhiêu với hệ số 5.000?",
+      "options": [
+        "2 kg",
+        "4 kg",
+        "5 kg",
+        "8 kg"
+      ],
+      "correctIndex": 1,
+      "explanation": "Thể tích 20.000 cm³ chia cho 5.000 được 4 kg theo quy ước của ví dụ.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "What dimensional weight does a 50 × 25 × 16 cm box yield at a divisor of 5,000?",
+      "options": [
+        "2 kg",
+        "4 kg",
+        "5 kg",
+        "8 kg"
+      ],
+      "correctIndex": 1,
+      "explanation": "The volume of 20,000 cubic centimeters divided by 5,000 gives 4 kg under these assumptions.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "尺寸为50、25、16厘米，除数为5000时体积重是多少？",
+      "options": [
+        "2公斤",
+        "4公斤",
+        "5公斤",
+        "8公斤"
+      ],
+      "correctIndex": 1,
+      "explanation": "体积为20000立方厘米，除以5000得到四公斤。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "phan-trang-cuon-vo-han-seo",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2027-01-01T07:05:40+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Phân trang hay cuộn vô hạn để tối ưu SEO cho danh mục?",
+    "en": "Pagination or infinite scroll for product category SEO?",
+    "zh": "商品目录用分页还是无限滚动更利于搜索？"
+  },
+  "excerpt": {
+    "vi": "Thiết kế danh mục vừa thuận tiện khi cuộn vừa có đường dẫn đến từng trang, rồi kiểm tra sản phẩm nằm sâu trong danh sách.",
+    "en": "Give each product list a reachable address, preserve scrolling for shoppers and test whether deep products can be found through links.",
+    "zh": "为每组商品提供独立网址，同时保留顺畅滚动体验，并通过链接测试能否找到列表深处的商品。"
+  },
+  "tldr": {
+    "vi": "Một cửa hàng có 240 sản phẩm và tải 24 món mỗi lần. Khách có thể cuộn đến món cuối cùng, nhưng công cụ tìm kiếm sẽ đi đường nào nếu danh sách chỉ nối dài khi người dùng chạm đáy màn hình?",
+    "en": "A shop lists 240 products and loads 24 at a time. Shoppers can scroll to the last item. What path can a crawler follow if the list only grows when someone reaches the bottom of the screen?",
+    "zh": "网店有240件商品，每次加载24件。顾客能一直滑到最后一件。如果必须滑到页面底部才能加载更多，搜索工具该沿着哪条路径找到后面的商品？"
+  },
+  "seo": {
+    "title": {
+      "vi": "Phân trang hay cuộn vô hạn để tối ưu SEO cho danh mục?",
+      "en": "Pagination or infinite scroll for product category SEO?",
+      "zh": "商品目录用分页还是无限滚动更利于搜索？"
+    },
+    "description": {
+      "vi": "Thiết kế danh mục vừa thuận tiện khi cuộn vừa có đường dẫn đến từng trang, rồi kiểm tra sản phẩm nằm sâu trong danh sách.",
+      "en": "Give each product list a reachable address, preserve scrolling for shoppers and test whether deep products can be found through links.",
+      "zh": "为每组商品提供独立网址，同时保留顺畅滚动体验，并通过链接测试能否找到列表深处的商品。"
+    }
+  },
+  "featured_image": {
+    "file": "phan-trang-cuon-vo-han-seo-cover.webp",
+    "alt": {
+      "vi": "Các trang danh mục đặt cạnh dải sản phẩm cuộn dài",
+      "en": "Catalog pages next to a long scrolling product list",
+      "zh": "分页目录与连续滚动的商品列表"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Trang tám có danh sách riêng nên đặt canonical về đâu?",
+        "a": "Trang tám chứa sản phẩm khác trang đầu nên cần địa chỉ chuẩn riêng để phân biệt nội dung."
+      }
+    ],
+    "en": [
+      {
+        "q": "Which canonical should a distinct page eight use?",
+        "a": "Page eight contains a different set of products and needs its own canonical address."
+      }
+    ],
+    "zh": [
+      {
+        "q": "内容独立的第八页应指向哪个规范网址？",
+        "a": "第八页的商品组合与第一页不同，需要独立的规范网址。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Phân trang và tải dần",
+        "publisher": "Google Search Central",
+        "url": "https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Pagination and incremental loading",
+        "publisher": "Google Search Central",
+        "url": "https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "分页与增量加载",
+        "publisher": "Google Search Central",
+        "url": "https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Trang tám có danh sách riêng nên đặt canonical về đâu?",
+      "options": [
+        "Trang chủ",
+        "Trang đầu",
+        "Chính trang tám",
+        "Trang giỏ hàng"
+      ],
+      "correctIndex": 2,
+      "explanation": "Trang tám chứa sản phẩm khác trang đầu nên cần địa chỉ chuẩn riêng để phân biệt nội dung.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "Which canonical should a distinct page eight use?",
+      "options": [
+        "Home page",
+        "Page one",
+        "Page eight itself",
+        "Shopping cart"
+      ],
+      "correctIndex": 2,
+      "explanation": "Page eight contains a different set of products and needs its own canonical address.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "内容独立的第八页应指向哪个规范网址？",
+      "options": [
+        "网站首页",
+        "第一页",
+        "第八页自身",
+        "购物车"
+      ],
+      "correctIndex": 2,
+      "explanation": "第八页的商品组合与第一页不同，需要独立的规范网址。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

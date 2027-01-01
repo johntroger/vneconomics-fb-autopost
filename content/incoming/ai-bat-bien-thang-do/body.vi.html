@@ -1,0 +1,32 @@
+<p>Nếu khách lâu năm cho điểm cao hơn ở một câu hỏi về niềm tin, liệu họ thực sự tin tưởng hơn? Trong dữ liệu mô phỏng, chúng tôi cộng 0,75 vào riêng chỉ báo T3 của nhóm này để kiểm tra khả năng phát hiện chênh lệch đo lường.</p>
+<h2>Thêm từng ràng buộc vào mô hình</h2>
+<p>Dùng lại 500 dòng và 16 chỉ báo liên tục của bài CFA. Q là chất lượng, T là niềm tin, S là hài lòng và I là ý định tiếp tục dùng. Mỗi nhóm có 250 người. Mô hình A giữ cùng cấu trúc nhân tố. B thêm ràng buộc tải bằng nhau. C giữ cả tải lẫn hệ số chặn bằng nhau. Từ A sang B, chênh lệch chi bình phương 14,781 với 12 bậc tự do, p xấp xỉ 0,254. Từ B sang C, chênh lệch lên 83,985 với 12 bậc tự do, p dưới 0,001. CFI giảm từ 0,991 xuống 0,971.</p>
+<h2>Cách kiểm tra</h2>
+<p>Mô hình P cho phép riêng hệ số chặn T3 khác nhau vì biết trước cách mô phỏng. So P với B cho p xấp xỉ 0,763. Ba chỉ báo niềm tin còn lại làm mốc. Với nhóm mới làm chuẩn, trung bình tiềm ẩn T ước tính của nhóm lâu năm là 0,033 theo thang của chỉ báo đầu. Đây là ước lượng điểm, chưa kết luận khác biệt. Hãy hỏi AI “Ràng buộc nào được nới và bằng chứng nào biện minh cho lựa chọn đó?”. Với dữ liệu thật, xem nội dung câu hỏi và kiểm tra lại trên mẫu độc lập.</p>
+<table><tr><th>M</th><th>CFI</th><th>TLI</th><th>RMSEA</th><th>SRMR</th></tr><tr><td>A</td><td>0,991</td><td>0,989</td><td>0,025</td><td>0,036</td></tr><tr><td>B</td><td>0,991</td><td>0,989</td><td>0,026</td><td>0,041</td></tr><tr><td>C</td><td>0,971</td><td>0,969</td><td>0,044</td><td>0,048</td></tr><tr><td>P</td><td>0,992</td><td>0,991</td><td>0,024</td><td>0,042</td></tr></table>
+<figure><img src="images/ai-bat-bien-thang-do-model.webp" alt="CFI và RMSEA theo mô hình. C áp đặt hệ số chặn bằng nhau, P nới ràng buộc ở T3."><figcaption>CFI và RMSEA theo mô hình. C áp đặt hệ số chặn bằng nhau, P nới ràng buộc ở T3.</figcaption></figure>
+<h2>Thực hành bằng R</h2><p><a href="https://raw.githubusercontent.com/johntroger/vneconomics-fb-autopost/main/content/incoming/ai-phan-tich-nhan-to-cfa/demo11.csv">Tải dữ liệu mô phỏng demo11.csv</a></p><p>Lưu tệp vào thư mục làm việc của R. Nếu chưa có gói, chạy install.packages("lavaan") một lần.</p><pre><code>library(lavaan)
+d = read.csv("demo11.csv")
+stopifnot(nrow(d)==500, all(table(d$group)==250))
+model = '
+Q =~ Q1 + Q2 + Q3 + Q4
+T =~ T1 + T2 + T3 + T4
+S =~ S1 + S2 + S3 + S4
+I =~ I1 + I2 + I3 + I4
+'
+idx = c("cfi","tli","rmsea","srmr")
+run = function(eq=character(0), free=character(0))
+  cfa(model, data=d, group="group",
+    group.equal=eq, group.partial=free)
+eq = c("loadings","intercepts")
+A = run()
+B = run("loadings")
+C = run(eq)
+P = run(eq,"T3~1")
+print(round(sapply(list(A=A,B=B,C=C,P=P),
+  function(f) fitMeasures(f,idx)),3))
+print(lavTestLRT(A,B,C))
+print(lavTestLRT(B,P))
+print(lavInspect(P,"mean.lv"))</code></pre>
+<h2>Đọc thêm</h2>
+<ul><li><a href="https://vneconomics.com/ai-phan-tich-nhan-to-cfa/">Dùng AI hỗ trợ phân tích nhân tố khẳng định CFA với lavaan</a></li><li><a href="https://vneconomics.com/khao-sat-khach-cu-khach-moi/">Khảo sát khách hàng cũ có đại diện cho khách hàng mới?</a></li></ul>

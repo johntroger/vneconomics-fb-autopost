@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "phan-tich-rfm",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2027-01-01T07:05:40+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Phân tích RFM để nhận diện khách hàng giá trị cao",
+    "en": "RFM analysis for identifying high-value customers",
+    "zh": "如何用RFM分析识别高价值顾客？"
+  },
+  "excerpt": {
+    "vi": "Tính điểm theo lần mua gần nhất, số đơn và chi tiêu ròng để phân nhóm khách hàng và thử chính sách chăm sóc phù hợp.",
+    "en": "Score customers by recency, order frequency and net spending, then test different follow-up strategies within each segment.",
+    "zh": "按最近购买时间、订单频率和净消费金额评分，在不同客群中测试适合的后续服务。"
+  },
+  "tldr": {
+    "vi": "Lan mua hôm qua một đơn ba triệu đồng. Minh cũng chi ba triệu nhưng mua sáu lần và đã vắng mặt hai tháng. Doanh thu như nhau che khuất hai nhu cầu chăm sóc khác nhau.",
+    "en": "One customer spent three million dong yesterday in a single purchase. Another spent the same amount across six orders and has been absent for two months. Equal revenue hides two different needs for follow-up.",
+    "zh": "一位顾客昨天一次花了300万越南盾。另一位顾客分六次花了相同金额，最近两个月却没有购买。收入相同，两人需要的后续服务可能不同。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Phân tích RFM để nhận diện khách hàng giá trị cao",
+      "en": "RFM analysis for identifying high-value customers",
+      "zh": "如何用RFM分析识别高价值顾客？"
+    },
+    "description": {
+      "vi": "Tính điểm theo lần mua gần nhất, số đơn và chi tiêu ròng để phân nhóm khách hàng và thử chính sách chăm sóc phù hợp.",
+      "en": "Score customers by recency, order frequency and net spending, then test different follow-up strategies within each segment.",
+      "zh": "按最近购买时间、订单频率和净消费金额评分，在不同客群中测试适合的后续服务。"
+    }
+  },
+  "featured_image": {
+    "file": "phan-tich-rfm-cover.webp",
+    "alt": {
+      "vi": "Chủ cửa hàng phân loại thẻ khách bên lịch, giỏ hàng và tiền xu",
+      "en": "Shopkeeper sorting customer cards by a calendar, basket and coins",
+      "zh": "店主在日历、购物篮和硬币旁整理客户卡片"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Minh có sáu đơn với 14 dòng sản phẩm thì F bằng bao nhiêu?",
+        "a": "F đếm mã đơn khác nhau nên nhiều mặt hàng trong một đơn vẫn chỉ tính một lần."
+      }
+    ],
+    "en": [
+      {
+        "q": "What is frequency for six orders containing 14 product lines?",
+        "a": "Frequency counts distinct orders, so multiple items on one order count once."
+      }
+    ],
+    "zh": [
+      {
+        "q": "六张订单包含十四行商品，购买频率是多少？",
+        "a": "购买频率按不同订单编号计算，同一订单的多个商品只计一次。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Phân tích RFM",
+        "publisher": "IBM SPSS",
+        "url": "https://www.ibm.com/docs/en/spss-modeler/18.6.0?topic=nodes-rfm-analysis-node",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "RFM analysis",
+        "publisher": "IBM SPSS",
+        "url": "https://www.ibm.com/docs/en/spss-modeler/18.6.0?topic=nodes-rfm-analysis-node",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "RFM分析",
+        "publisher": "IBM SPSS",
+        "url": "https://www.ibm.com/docs/en/spss-modeler/18.6.0?topic=nodes-rfm-analysis-node",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Minh có sáu đơn với 14 dòng sản phẩm thì F bằng bao nhiêu?",
+      "options": [
+        "14",
+        "60",
+        "180",
+        "6"
+      ],
+      "correctIndex": 3,
+      "explanation": "F đếm mã đơn khác nhau nên nhiều mặt hàng trong một đơn vẫn chỉ tính một lần.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "What is frequency for six orders containing 14 product lines?",
+      "options": [
+        "14",
+        "60",
+        "180",
+        "6"
+      ],
+      "correctIndex": 3,
+      "explanation": "Frequency counts distinct orders, so multiple items on one order count once.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "六张订单包含十四行商品，购买频率是多少？",
+      "options": [
+        "14",
+        "60",
+        "180",
+        "6"
+      ],
+      "correctIndex": 3,
+      "explanation": "购买频率按不同订单编号计算，同一订单的多个商品只计一次。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

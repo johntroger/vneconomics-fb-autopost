@@ -1,0 +1,8 @@
+<p>A shop lists 240 products and loads 24 at a time. Shoppers can scroll to the last item. What path can a crawler follow if the list only grows when someone reaches the bottom of the screen?</p>
+<h2>Open page eight directly</h2>
+<p>With a fixed order, page eight contains items 169 through 192. Copy its address and open it in a fresh window. If you see only the first 24 items and have to scroll again, the interface lacks a shareable address for that selection.</p>
+<h2>How to check</h2>
+<p>Divide the catalog into ten pages with distinct URLs such as ?page=8. Connect each page to the next with an HTML link containing an href attribute. Give each distinct page a canonical pointing to itself. Add automatic scrolling for shoppers who prefer it. Follow links from the first page to product 192 and record any missing steps. On a phone, open a product and use the back button to check whether shoppers return to their previous position.</p>
+
+<h2>Related reading</h2>
+<ul><li><a href="https://vneconomics.com/en/seo-bo-loc-san-pham/">Faceted navigation: Which filter URLs deserve search traffic?</a></li><li><a href="https://vneconomics.com/en/trang-mo-coi-seo/">Find orphan pages that readers cannot reach from your homepage</a></li></ul>

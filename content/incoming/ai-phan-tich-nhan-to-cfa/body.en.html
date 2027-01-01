@@ -1,0 +1,27 @@
+<p>If AI suggests dropping the item with the lowest loading, ask which aspect of the construct that item measures. Confirmatory factor analysis starts with a hypothesized structure specified before examining results.</p>
+<h2>Read the model from the first row</h2>
+<p>The file contains 250 new and 250 returning customers. Each factor has four simulated continuous indicators. Q represents digital service quality, T trust, S satisfaction and I intention to continue. Maximum likelihood estimation on the pooled sample gives a CFI of 0.997 and TLI of 0.996 relative to a baseline model. RMSEA of 0.016 measures approximate misfit accounting for degrees of freedom. SRMR of 0.026 summarizes standardized discrepancies between observed and fitted relationships.</p>
+<h2>How to check</h2>
+<p>S4 has the lowest loading at 0.654. With standardized indicators, one loading per item and uncorrelated errors, AVE is the mean squared loading. Composite reliability divides the squared sum of loadings by that quantity plus the sum of error variances. For S, CR is 0.836 and AVE is 0.562. Ask AI to check S4 against the table and identify missing evidence before recommending deletion. The file contains scores only, so the wording cannot be assessed. Inspect residuals and test group comparability separately.</p>
+<table><tr><th>F</th><th>λ1</th><th>λ2</th><th>λ3</th><th>λ4</th><th>CR</th><th>AVE</th></tr><tr><td>Q</td><td>0.837</td><td>0.772</td><td>0.727</td><td>0.722</td><td>0.850</td><td>0.586</td></tr><tr><td>T</td><td>0.849</td><td>0.786</td><td>0.722</td><td>0.704</td><td>0.851</td><td>0.589</td></tr><tr><td>S</td><td>0.858</td><td>0.781</td><td>0.690</td><td>0.654</td><td>0.836</td><td>0.562</td></tr><tr><td>I</td><td>0.848</td><td>0.819</td><td>0.712</td><td>0.685</td><td>0.852</td><td>0.592</td></tr></table>
+<figure><img src="images/ai-phan-tich-nhan-to-cfa-model.webp" alt="Standardized loadings. Factor correlations and measurement errors are omitted for clarity."><figcaption>Standardized loadings. Factor correlations and measurement errors are omitted for clarity.</figcaption></figure>
+<h2>Practice in R</h2><p><a href="https://raw.githubusercontent.com/johntroger/vneconomics-fb-autopost/main/content/incoming/ai-phan-tich-nhan-to-cfa/demo11.csv">Download simulated data as demo11.csv</a></p><p>Save the file in the R working directory. If needed, run install.packages("lavaan") once.</p><pre><code>library(lavaan)
+d = read.csv("demo11.csv")
+stopifnot(nrow(d)==500, all(table(d$group)==250))
+model = '
+Q =~ Q1 + Q2 + Q3 + Q4
+T =~ T1 + T2 + T3 + T4
+S =~ S1 + S2 + S3 + S4
+I =~ I1 + I2 + I3 + I4
+'
+idx = c("cfi","tli","rmsea","srmr")
+fit = cfa(model, data=d, estimator="ML")
+print(fitMeasures(fit, idx))
+z = standardizedSolution(fit)
+print(round(t(sapply(c("Q","T","S","I"), function(f){
+  a = z$est.std[z$op=="=~" &amp; z$lhs==f]
+  cr = sum(a)^2/(sum(a)^2+sum(1-a^2))
+  c(a,CR=cr,AVE=mean(a^2))
+})),3))</code></pre>
+<h2>Related reading</h2>
+<ul><li><a href="https://vneconomics.com/en/ai-bat-bien-thang-do/">Using AI to test measurement invariance across two groups</a></li><li><a href="https://vneconomics.com/en/ai-phan-tich-nhan-to-efa/">Using AI to interpret EFA: How many factors should you keep?</a></li></ul>

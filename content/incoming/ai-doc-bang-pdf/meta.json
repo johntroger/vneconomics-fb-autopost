@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ai-doc-bang-pdf",
+  "pillar_slug": "ai-cong-nghe",
+  "published_at": "2027-01-01T07:05:40+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Vì sao AI đọc đúng số trong PDF nhưng lại ghép sai hàng, cột?",
+    "en": "Why AI reads PDF numbers correctly but swaps rows and columns",
+    "zh": "人工智能读对了PDF里的数字，为什么还会排错行列？"
+  },
+  "excerpt": {
+    "vi": "Kiểm tra cấu trúc bảng PDF có ô gộp, tiêu đề nhiều tầng và trang nối tiếp trước khi nhập số liệu vào bảng tính.",
+    "en": "Check merged cells, nested headers and page breaks before importing extracted PDF tables into a spreadsheet.",
+    "zh": "检查合并单元格、多层表头和跨页结构，在导入电子表格之前验证每个数字所属的行与列。"
+  },
+  "tldr": {
+    "vi": "Một bảng doanh số có hai cột cùng tên “Tháng 1”. Cột đầu thuộc năm trước, cột sau thuộc năm nay. Công cụ có thể nhận đúng mọi chữ số nhưng vẫn đảo năm nếu bỏ qua hàng tiêu đề gộp phía trên.",
+    "en": "A sales report has two columns both labeled January. The first belongs to last year and the second to this year. A tool can read every digit correctly and still reverse the years if it misses a merged header above them.",
+    "zh": "一张销售表里有两列都叫“一月”，第一列属于去年，第二列属于今年。如果工具漏掉上方合并的年份标题，即使每个数字都读对了，也可能把年份颠倒。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Vì sao AI đọc đúng số trong PDF nhưng lại ghép sai hàng, cột?",
+      "en": "Why AI reads PDF numbers correctly but swaps rows and columns",
+      "zh": "人工智能读对了PDF里的数字，为什么还会排错行列？"
+    },
+    "description": {
+      "vi": "Kiểm tra cấu trúc bảng PDF có ô gộp, tiêu đề nhiều tầng và trang nối tiếp trước khi nhập số liệu vào bảng tính.",
+      "en": "Check merged cells, nested headers and page breaks before importing extracted PDF tables into a spreadsheet.",
+      "zh": "检查合并单元格、多层表头和跨页结构，在导入电子表格之前验证每个数字所属的行与列。"
+    }
+  },
+  "featured_image": {
+    "file": "ai-doc-bang-pdf-cover.webp",
+    "alt": {
+      "vi": "Kính lúp trên các ô của bảng kéo dài qua hai trang tài liệu",
+      "en": "Magnifier over table cells spanning two document pages",
+      "zh": "放大镜下的表格跨越两页文档"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Nếu đảo 120 và 150, phép kiểm tra nào vẫn cho kết quả cũ?",
+        "a": "Đổi vị trí hai số vẫn cho tổng 270, dù hướng biến động đã đổi."
+      }
+    ],
+    "en": [
+      {
+        "q": "Which check stays unchanged if 120 and 150 switch places?",
+        "a": "Swapping the two numbers preserves their sum of 270 even though the direction of change reverses."
+      }
+    ],
+    "zh": [
+      {
+        "q": "对调120和150后哪项结果不变？",
+        "a": "两数交换位置后合计仍为270，变化方向却已经反转。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Cấu trúc bảng",
+        "publisher": "Amazon Textract",
+        "url": "https://docs.aws.amazon.com/textract/latest/dg/how-it-works-tables.html",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Table structure",
+        "publisher": "Amazon Textract",
+        "url": "https://docs.aws.amazon.com/textract/latest/dg/how-it-works-tables.html",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "表格结构",
+        "publisher": "Amazon Textract",
+        "url": "https://docs.aws.amazon.com/textract/latest/dg/how-it-works-tables.html",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Nếu đảo 120 và 150, phép kiểm tra nào vẫn cho kết quả cũ?",
+      "options": [
+        "Tốc độ tăng",
+        "Tổng hai ô",
+        "Dấu chênh lệch",
+        "Giá trị năm nay"
+      ],
+      "correctIndex": 1,
+      "explanation": "Đổi vị trí hai số vẫn cho tổng 270, dù hướng biến động đã đổi.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "Which check stays unchanged if 120 and 150 switch places?",
+      "options": [
+        "Growth rate",
+        "Sum of both cells",
+        "Direction of change",
+        "Current year value"
+      ],
+      "correctIndex": 1,
+      "explanation": "Swapping the two numbers preserves their sum of 270 even though the direction of change reverses.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "对调120和150后哪项结果不变？",
+      "options": [
+        "增长率",
+        "两格之和",
+        "变化方向",
+        "今年的数值"
+      ],
+      "correctIndex": 1,
+      "explanation": "两数交换位置后合计仍为270，变化方向却已经反转。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

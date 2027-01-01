@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ai-phan-tich-nhan-to-cfa",
+  "pillar_slug": "nghien-cuu-khoa-hoc",
+  "published_at": "2027-01-01T07:05:40+07:00",
+  "reading_minutes": 5,
+  "title": {
+    "vi": "Dùng AI hỗ trợ phân tích nhân tố khẳng định CFA với lavaan",
+    "en": "AI-assisted confirmatory factor analysis with lavaan",
+    "zh": "用人工智能辅助完成验证性因子分析"
+  },
+  "excerpt": {
+    "vi": "Chạy CFA bốn nhân tố trong R trên 500 quan sát mô phỏng, đọc CFI, TLI, RMSEA, SRMR và kiểm tra CR, AVE từ hệ số tải chuẩn hóa.",
+    "en": "Fit a four-factor CFA in R using 500 simulated records, read model fit and check reliability and variance extracted from standardized loadings.",
+    "zh": "使用五百条模拟记录在R中拟合四因子模型，解读拟合指标，并从标准化载荷复核组合信度与平均方差提取量。"
+  },
+  "tldr": {
+    "vi": "Nếu AI đề nghị xóa câu hỏi có hệ số tải thấp nhất, hãy yêu cầu giải thích câu hỏi đó đo phần nào của khái niệm. Phân tích nhân tố khẳng định (CFA) bắt đầu từ cấu trúc giả thuyết đã xác định trước khi xem kết quả.",
+    "en": "If AI suggests dropping the item with the lowest loading, ask which aspect of the construct that item measures. Confirmatory factor analysis starts with a hypothesized structure specified before examining results.",
+    "zh": "如果人工智能建议删除载荷最低的题项，先请它说明该题衡量了概念的哪个方面。验证性因子分析从查看结果前已经提出的结构假设出发。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Dùng AI hỗ trợ phân tích nhân tố khẳng định CFA với lavaan",
+      "en": "AI-assisted confirmatory factor analysis with lavaan",
+      "zh": "用人工智能辅助完成验证性因子分析"
+    },
+    "description": {
+      "vi": "Chạy CFA bốn nhân tố trong R trên 500 quan sát mô phỏng, đọc CFI, TLI, RMSEA, SRMR và kiểm tra CR, AVE từ hệ số tải chuẩn hóa.",
+      "en": "Fit a four-factor CFA in R using 500 simulated records, read model fit and check reliability and variance extracted from standardized loadings.",
+      "zh": "使用五百条模拟记录在R中拟合四因子模型，解读拟合指标，并从标准化载荷复核组合信度与平均方差提取量。"
+    }
+  },
+  "featured_image": {
+    "file": "ai-phan-tich-nhan-to-cfa-cover.webp",
+    "alt": {
+      "vi": "Nhà nghiên cứu quan sát sơ đồ các nhân tố và chỉ báo",
+      "en": "Researcher reviewing a diagram of factors and indicators",
+      "zh": "研究人员查看因子和观测指标之间的关系图"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [
+    {
+      "file": "ai-phan-tich-nhan-to-cfa-model.webp",
+      "alt": {
+        "vi": "Hệ số tải chuẩn hóa. Sơ đồ lược bỏ tương quan giữa nhân tố và sai số đo lường.",
+        "en": "Standardized loadings. Factor correlations and measurement errors are omitted for clarity.",
+        "zh": "标准化载荷。图中省略了因子间相关和测量误差。"
+      },
+      "caption": {
+        "vi": "Hệ số tải chuẩn hóa. Sơ đồ lược bỏ tương quan giữa nhân tố và sai số đo lường.",
+        "en": "Standardized loadings. Factor correlations and measurement errors are omitted for clarity.",
+        "zh": "标准化载荷。图中省略了因子间相关和测量误差。"
+      }
+    }
+  ],
+  "faq": {
+    "vi": [
+      {
+        "q": "AVE của nhân tố hài lòng S bằng bao nhiêu?",
+        "a": "Trung bình bình phương bốn tải chuẩn hóa của S xấp xỉ 0,562. Giá trị 0,836 là độ tin cậy tổng hợp CR."
+      }
+    ],
+    "en": [
+      {
+        "q": "What is the AVE for satisfaction S?",
+        "a": "Averaging the four squared standardized loadings gives about 0.562. The value 0.836 is composite reliability."
+      }
+    ],
+    "zh": [
+      {
+        "q": "满意度因子的平均方差提取量是多少？",
+        "a": "四个标准化载荷的平方取平均约为0.562，0.836是组合信度。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Ví dụ phân tích CFA",
+        "publisher": "lavaan",
+        "url": "https://www.lavaan.ugent.be/tutorial/cfa.html",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "Độ tin cậy và phương sai trích",
+        "publisher": "semTools",
+        "url": "https://rdrr.io/cran/semTools/src/R/reliability.R",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "A CFA example",
+        "publisher": "lavaan",
+        "url": "https://www.lavaan.ugent.be/tutorial/cfa.html",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "Reliability and variance extracted",
+        "publisher": "semTools",
+        "url": "https://rdrr.io/cran/semTools/src/R/reliability.R",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "验证性因子分析示例",
+        "publisher": "lavaan",
+        "url": "https://www.lavaan.ugent.be/tutorial/cfa.html",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "信度与提取方差",
+        "publisher": "semTools",
+        "url": "https://rdrr.io/cran/semTools/src/R/reliability.R",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "AVE của nhân tố hài lòng S bằng bao nhiêu?",
+      "options": [
+        "0,836",
+        "0,654",
+        "0,997",
+        "0,562"
+      ],
+      "correctIndex": 3,
+      "explanation": "Trung bình bình phương bốn tải chuẩn hóa của S xấp xỉ 0,562. Giá trị 0,836 là độ tin cậy tổng hợp CR.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "What is the AVE for satisfaction S?",
+      "options": [
+        "0.836",
+        "0.654",
+        "0.997",
+        "0.562"
+      ],
+      "correctIndex": 3,
+      "explanation": "Averaging the four squared standardized loadings gives about 0.562. The value 0.836 is composite reliability.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "满意度因子的平均方差提取量是多少？",
+      "options": [
+        "0.836",
+        "0.654",
+        "0.997",
+        "0.562"
+      ],
+      "correctIndex": 3,
+      "explanation": "四个标准化载荷的平方取平均约为0.562，0.836是组合信度。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}
