@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "seo-video-google",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2027-01-01T16:03:11+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "SEO video là gì? Vì sao Google chưa hiển thị video trên web?",
+    "en": "Video SEO and why Google may miss a video on your site",
+    "zh": "网站视频为什么没有出现在谷歌搜索中？"
+  },
+  "excerpt": {
+    "vi": "Kiểm tra trang xem, ảnh thu nhỏ, dữ liệu VideoObject và báo cáo lập chỉ mục video trong Search Console theo từng bước.",
+    "en": "Check the watch page, thumbnail access, VideoObject markup and video indexing report in Search Console before changing your embed.",
+    "zh": "检查视频观看页、缩略图访问权限和结构化数据，再用搜索控制台的索引报告定位问题。"
+  },
+  "tldr": {
+    "vi": "Một cửa hàng nhúng video hướng dẫn lắp ghế ở cuối trang bán hàng. Google đã lập chỉ mục trang sản phẩm nhưng khách tìm video vẫn chưa thấy đoạn hướng dẫn. Hãy kiểm tra riêng trang và video.",
+    "en": "A shop embeds a chair assembly tutorial at the bottom of a product page. Google indexes the page, yet video searchers cannot find the tutorial. Check the page and the video separately.",
+    "zh": "商家在商品页底部嵌入折叠椅安装教程。谷歌已收录商品页，用户却搜不到视频。网页和视频需要分别检查。"
+  },
+  "seo": {
+    "title": {
+      "vi": "SEO video là gì? Vì sao Google chưa hiển thị video trên web?",
+      "en": "Video SEO and why Google may miss a video on your site",
+      "zh": "网站视频为什么没有出现在谷歌搜索中？"
+    },
+    "description": {
+      "vi": "Kiểm tra trang xem, ảnh thu nhỏ, dữ liệu VideoObject và báo cáo lập chỉ mục video trong Search Console theo từng bước.",
+      "en": "Check the watch page, thumbnail access, VideoObject markup and video indexing report in Search Console before changing your embed.",
+      "zh": "检查视频观看页、缩略图访问权限和结构化数据，再用搜索控制台的索引报告定位问题。"
+    }
+  },
+  "featured_image": {
+    "file": "seo-video-google-cover.webp",
+    "alt": {
+      "vi": "Kính lúp soi trình phát video trên trang web",
+      "en": "Magnifier over a video player on a web page",
+      "zh": "放大镜对准网页上的视频播放器"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Điều gì nên là nội dung chính của trang xem?",
+        "a": "Trang xem giúp người truy cập tìm và phát ngay video cụ thể mà họ đang tìm."
+      }
+    ],
+    "en": [
+      {
+        "q": "What should dominate a watch page?",
+        "a": "A dedicated watch page makes one specific video easy to find and play."
+      }
+    ],
+    "zh": [
+      {
+        "q": "观看页的主要内容应是什么？",
+        "a": "观看页应让用户方便地找到并播放所需视频。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "SEO cho video",
+        "publisher": "Google Search Central",
+        "url": "https://developers.google.com/search/docs/appearance/video",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "Dữ liệu có cấu trúc cho video",
+        "publisher": "Google Search Central",
+        "url": "https://developers.google.com/search/docs/appearance/structured-data/video",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Video SEO best practices",
+        "publisher": "Google Search Central",
+        "url": "https://developers.google.com/search/docs/appearance/video",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "Video structured data",
+        "publisher": "Google Search Central",
+        "url": "https://developers.google.com/search/docs/appearance/structured-data/video",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "视频搜索优化",
+        "publisher": "Google Search Central",
+        "url": "https://developers.google.com/search/docs/appearance/video",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "视频结构化数据",
+        "publisher": "Google Search Central",
+        "url": "https://developers.google.com/search/docs/appearance/structured-data/video",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Điều gì nên là nội dung chính của trang xem?",
+      "options": [
+        "Bảng giá toàn cửa hàng",
+        "Danh sách bài liên quan",
+        "Video cần xem",
+        "Biểu mẫu nhận tin"
+      ],
+      "correctIndex": 2,
+      "explanation": "Trang xem giúp người truy cập tìm và phát ngay video cụ thể mà họ đang tìm.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "What should dominate a watch page?",
+      "options": [
+        "Storewide pricing",
+        "Related articles",
+        "The intended video",
+        "An email signup form"
+      ],
+      "correctIndex": 2,
+      "explanation": "A dedicated watch page makes one specific video easy to find and play.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "观看页的主要内容应是什么？",
+      "options": [
+        "全店价格表",
+        "相关文章",
+        "目标视频",
+        "订阅表单"
+      ],
+      "correctIndex": 2,
+      "explanation": "观看页应让用户方便地找到并播放所需视频。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

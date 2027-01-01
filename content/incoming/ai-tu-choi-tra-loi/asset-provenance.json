@@ -1,0 +1,10 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "Wide landscape 1.91:1 editorial illustration of a friendly small robot pausing at a fork with a checkmark path and a question bubble path to a human operator. Premium layered cut paper illustration, warm ivory navy teal coral amber, subtle grain, soft dimensional shadows. Center crop safe. No words, numbers, logos or watermark.",
+  "output": "images/ai-tu-choi-tra-loi-cover.webp",
+  "width": 1200,
+  "height": 630,
+  "quality": 83,
+  "bytes": 146040,
+  "format": "WebP"
+}

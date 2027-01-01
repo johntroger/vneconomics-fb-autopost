@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ban-hang-ky-gui",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2027-01-01T16:03:11+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Ký gửi hay mua đứt hàng hóa, cửa hàng nên chọn cách nào?",
+    "en": "Consignment or outright purchase for a retail store?",
+    "zh": "零售店选择寄售还是买断？"
+  },
+  "excerpt": {
+    "vi": "So sánh vốn ứng trước, khoản thu trên mỗi sản phẩm và giá thanh lý hàng tồn để chọn mô hình hợp tác với nhà cung cấp.",
+    "en": "Compare upfront capital, commission and the recovery value of unsold goods to decide when buying stock beats consignment.",
+    "zh": "把垫付资金、销售佣金和剩余库存清仓价值放在一起计算，找出买断收益超过寄售的销量。"
+  },
+  "tldr": {
+    "vi": "Một cửa hàng nhận bán 100 túi giá 500.000 đồng mỗi chiếc. Nhà cung cấp cho chọn hưởng 25% giá bán khi ký gửi hoặc mua đứt giá 300.000 đồng. Khoản chênh trên mỗi chiếc bán được mới kể một nửa câu chuyện.",
+    "en": "A shop can sell 100 bags at 500,000 dong each. The supplier offers a 25% consignment commission or an outright purchase price of 300,000. Margin per sale tells only part of the story.",
+    "zh": "店铺可以销售100个单价50万越南盾的包。供应商提供两种方案，寄售提成25%，或每个30万买断。只看售出一件赚多少还不够。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Ký gửi hay mua đứt hàng hóa, cửa hàng nên chọn cách nào?",
+      "en": "Consignment or outright purchase for a retail store?",
+      "zh": "零售店选择寄售还是买断？"
+    },
+    "description": {
+      "vi": "So sánh vốn ứng trước, khoản thu trên mỗi sản phẩm và giá thanh lý hàng tồn để chọn mô hình hợp tác với nhà cung cấp.",
+      "en": "Compare upfront capital, commission and the recovery value of unsold goods to decide when buying stock beats consignment.",
+      "zh": "把垫付资金、销售佣金和剩余库存清仓价值放在一起计算，找出买断收益超过寄售的销量。"
+    }
+  },
+  "featured_image": {
+    "file": "ban-hang-ky-gui-cover.webp",
+    "alt": {
+      "vi": "Hai người bàn giao túi xách tại quầy hàng cạnh ví và tiền xu",
+      "en": "Two merchants handing over a handbag beside a wallet and coins",
+      "zh": "两位商家在柜台交接手提包，旁边有钱包和硬币"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Bán 60 chiếc theo hợp đồng ký gửi, cửa hàng được bao nhiêu?",
+        "a": "Cửa hàng hưởng 125.000 đồng mỗi chiếc bán được, nhân với 60 chiếc."
+      }
+    ],
+    "en": [
+      {
+        "q": "How much commission does the shop earn on 60 sales?",
+        "a": "Each sale earns 125,000 dong. Multiply by 60 bags."
+      }
+    ],
+    "zh": [
+      {
+        "q": "寄售卖出60个能得多少佣金？",
+        "a": "每件提成12.5万，乘以60件得到750万。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Quản lý hàng ký gửi",
+        "publisher": "Shopify",
+        "url": "https://www.shopify.com/blog/consignment-inventory",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Consignment inventory",
+        "publisher": "Shopify",
+        "url": "https://www.shopify.com/blog/consignment-inventory",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "寄售库存管理",
+        "publisher": "Shopify",
+        "url": "https://www.shopify.com/blog/consignment-inventory",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Bán 60 chiếc theo hợp đồng ký gửi, cửa hàng được bao nhiêu?",
+      "options": [
+        "6 triệu đồng",
+        "7,5 triệu đồng",
+        "30 triệu đồng",
+        "12 triệu đồng"
+      ],
+      "correctIndex": 1,
+      "explanation": "Cửa hàng hưởng 125.000 đồng mỗi chiếc bán được, nhân với 60 chiếc.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "How much commission does the shop earn on 60 sales?",
+      "options": [
+        "6 million dong",
+        "7.5 million dong",
+        "30 million dong",
+        "12 million dong"
+      ],
+      "correctIndex": 1,
+      "explanation": "Each sale earns 125,000 dong. Multiply by 60 bags.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "寄售卖出60个能得多少佣金？",
+      "options": [
+        "600万越南盾",
+        "750万越南盾",
+        "3000万越南盾",
+        "1200万越南盾"
+      ],
+      "correctIndex": 1,
+      "explanation": "每件提成12.5万，乘以60件得到750万。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

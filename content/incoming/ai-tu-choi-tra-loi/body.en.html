@@ -1,0 +1,8 @@
+<p>A classifier routes support tickets to departments. Operations wants to raise accuracy from 95% to 98%. To judge the value of that improvement, count the tickets people must handle instead.</p>
+<h2>Read error rates alongside coverage</h2>
+<p>On 1,000 labelled tickets, threshold A automatically routes 900 and makes 45 mistakes. Coverage is 90% and the error rate among accepted predictions is 5%. Threshold B accepts 600 and makes 12 mistakes. Coverage falls to 60% and the error rate to 2%. Compare both thresholds on the same tickets.</p>
+<h2>How to check</h2>
+<p>Assume a wrong route costs 40,000 dong and a manual review costs 5,000 with no reviewer errors. A costs 2.3 million dong and B costs 2.48 million. B prevents 33 errors but adds 300 reviews. More expensive errors could reverse the decision. Select the threshold on validation data and evaluate it on an independent test set. Inspect rare categories and waiting times in the manual queue separately.</p>
+
+<h2>Related reading</h2>
+<ul><li><a href="https://vneconomics.com/en/hieu-chinh-xac-suat-ai/">What does a 90% AI probability mean?</a></li><li><a href="https://vneconomics.com/en/chatbot-chuyen-nhan-vien/">When should an AI chatbot hand a conversation to a person?</a></li></ul>

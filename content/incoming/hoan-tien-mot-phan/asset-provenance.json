@@ -1,0 +1,10 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "Wide landscape 1.91:1 editorial illustration of a blue ceramic vase with a small cosmetic scratch beside an open return box and a partial stack of refunded coins. Premium layered cut paper illustration, warm ivory navy teal coral amber, subtle grain, soft dimensional shadows. Center crop safe. No words, numbers, logos or watermark.",
+  "output": "images/hoan-tien-mot-phan-cover.webp",
+  "width": 1200,
+  "height": 630,
+  "quality": 82,
+  "bytes": 148398,
+  "format": "WebP"
+}

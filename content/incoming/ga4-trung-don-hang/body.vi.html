@@ -1,0 +1,8 @@
+<p>Cửa hàng nhận một khoản thanh toán 650.000 đồng, nhưng trình gỡ lỗi hiện hai sự kiện purchase. Trước khi trừ tiền khỏi báo cáo, hãy xác định hai lần gửi có cùng mã giao dịch và doanh thu đã xử lý có thật sự tăng gấp đôi không.</p>
+<h2>Thử lại bằng một đơn kiểm tra</h2>
+<p>Trên môi trường thử, ghi mã đơn A104, số tiền và tiền tệ. Mở công cụ xem trước của trình quản lý thẻ. Hoàn tất giao dịch, tải lại trang cảm ơn rồi quay lại từ lịch sử trình duyệt. Nếu mỗi lần đều phát purchase, tìm thẻ chạy theo lượt xem trang. Nếu hai lần phát ngay khi trả tiền, kiểm tra cả mô-đun cửa hàng và thẻ tự cài.</p>
+<h2>Cách kiểm tra</h2>
+<p>Với luồng web, GA4 có thể loại giao dịch lặp cùng transaction_id của cùng người dùng. Lấy mã ổn định từ hệ thống đơn hàng, giữ A104 khi gửi lại và cấp mã mới cho đơn khác. Tránh chuỗi rỗng vì nhiều giao dịch có thể bị gộp. Chọn một nơi chịu trách nhiệm gửi khi đơn được xác nhận. Sau xử lý, đối chiếu mã và số tiền với đơn đã thanh toán cùng múi giờ, tách hoàn tiền và phí vận chuyển.</p>
+
+<h2>Đọc thêm</h2>
+<ul><li><a href="https://vneconomics.com/ga4-do-luong-lien-mien/">GA4 có nhận ra khách khi họ sang tên miền thanh toán?</a></li><li><a href="https://vneconomics.com/doi-soat-doanh-thu-san/">Vì sao doanh thu trên sàn khác tiền về ngân hàng?</a></li></ul>

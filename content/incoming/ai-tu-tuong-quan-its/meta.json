@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ai-tu-tuong-quan-its",
+  "pillar_slug": "nghien-cuu-khoa-hoc",
+  "published_at": "2027-01-01T16:03:11+07:00",
+  "reading_minutes": 5,
+  "title": {
+    "vi": "Dùng AI kiểm tra tự tương quan trong mô hình ITS bằng R",
+    "en": "Checking autocorrelation in interrupted time series with AI and R",
+    "zh": "用人工智能与R检查中断时间序列的自相关"
+  },
+  "excerpt": {
+    "vi": "Đọc ACF, kiểm định Ljung–Box và so sai số chuẩn Newey–West ở ba độ trễ trước khi kết luận về xu hướng sau triển khai chatbot.",
+    "en": "Read the residual ACF, run a Ljung–Box diagnostic and compare Newey–West standard errors across three lag choices in R.",
+    "zh": "读取残差自相关图，进行联合检验，并比较三种滞后长度下的稳健标准误，判断趋势变化的证据是否稳定。"
+  },
+  "tldr": {
+    "vi": "Trong mô hình chuỗi thời gian gián đoạn, độ dốc thay đổi −0,01548 phút mỗi tuần. Sai số chuẩn thông thường là 0,00757. Liệu nhận định về xu hướng có giữ được khi sai lệch tuần trước còn liên quan đến tuần sau?",
+    "en": "A segmented regression estimates a slope change of −0.01548 minutes per week with a conventional standard error of 0.00757. Does the interpretation survive when errors in neighbouring weeks are related?",
+    "zh": "分段回归估计每周斜率变化为−0.01548分钟，常规标准误为0.00757。若相邻周的误差存在关联，原来的判断还能成立吗？"
+  },
+  "seo": {
+    "title": {
+      "vi": "Dùng AI kiểm tra tự tương quan trong mô hình ITS bằng R",
+      "en": "Checking autocorrelation in interrupted time series with AI and R",
+      "zh": "用人工智能与R检查中断时间序列的自相关"
+    },
+    "description": {
+      "vi": "Đọc ACF, kiểm định Ljung–Box và so sai số chuẩn Newey–West ở ba độ trễ trước khi kết luận về xu hướng sau triển khai chatbot.",
+      "en": "Read the residual ACF, run a Ljung–Box diagnostic and compare Newey–West standard errors across three lag choices in R.",
+      "zh": "读取残差自相关图，进行联合检验，并比较三种滞后长度下的稳健标准误，判断趋势变化的证据是否稳定。"
+    }
+  },
+  "featured_image": {
+    "file": "ai-tu-tuong-quan-its-cover.webp",
+    "alt": {
+      "vi": "Nhà nghiên cứu đối chiếu phần dư theo tuần và biểu đồ tự tương quan",
+      "en": "Researcher comparing weekly residuals with an autocorrelation plot",
+      "zh": "研究人员对照每周残差和自相关图"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [
+    {
+      "file": "ai-tu-tuong-quan-its-model.webp",
+      "alt": {
+        "vi": "ACF phần dư đến 24 tuần, tương quan ở độ trễ một tuần là 0,584.",
+        "en": "Residual ACF through 24 weeks with lag-one correlation of 0.584.",
+        "zh": "残差自相关图显示前24阶，一阶相关为0.584。"
+      },
+      "caption": {
+        "vi": "ACF phần dư đến 24 tuần, tương quan ở độ trễ một tuần là 0,584.",
+        "en": "Residual ACF through 24 weeks with lag-one correlation of 0.584.",
+        "zh": "残差自相关图显示前24阶，一阶相关为0.584。"
+      }
+    }
+  ],
+  "faq": {
+    "vi": [
+      {
+        "q": "Thay ma trận hiệp phương sai bằng Newey–West làm thay đổi gì khi giữ nguyên hồi quy?",
+        "a": "Newey–West thay cách ước lượng độ bất định. Hệ số của cùng mô hình OLS vẫn giữ nguyên."
+      }
+    ],
+    "en": [
+      {
+        "q": "What changes when using a Newey–West covariance matrix for the same regression?",
+        "a": "The covariance estimator changes uncertainty estimates while the fitted OLS coefficients stay fixed."
+      }
+    ],
+    "zh": [
+      {
+        "q": "保持回归不变，更换协方差估计会改变什么？",
+        "a": "调整的是不确定性估计，同一普通最小二乘模型的系数保持不变。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Bernal và cộng sự, Hồi quy chuỗi thời gian gián đoạn",
+        "publisher": "International Journal of Epidemiology",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/pmid/27283160/",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "Kiểm định Ljung–Box",
+        "publisher": "R Project",
+        "url": "https://stat.ethz.ch/R-manual/R-patched/library/stats/html/box.test.html",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "Ước lượng hiệp phương sai Newey–West",
+        "publisher": "sandwich",
+        "url": "https://sandwich.r-forge.r-project.org/reference/NeweyWest.html",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Bernal et al., Interrupted time series regression tutorial",
+        "publisher": "International Journal of Epidemiology",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/pmid/27283160/",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "Ljung–Box test",
+        "publisher": "R Project",
+        "url": "https://stat.ethz.ch/R-manual/R-patched/library/stats/html/box.test.html",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "Newey–West covariance estimation",
+        "publisher": "sandwich",
+        "url": "https://sandwich.r-forge.r-project.org/reference/NeweyWest.html",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "中断时间序列回归教程",
+        "publisher": "International Journal of Epidemiology",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/pmid/27283160/",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "序列相关检验",
+        "publisher": "R Project",
+        "url": "https://stat.ethz.ch/R-manual/R-patched/library/stats/html/box.test.html",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "协方差矩阵估计",
+        "publisher": "sandwich",
+        "url": "https://sandwich.r-forge.r-project.org/reference/NeweyWest.html",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Thay ma trận hiệp phương sai bằng Newey–West làm thay đổi gì khi giữ nguyên hồi quy?",
+      "options": [
+        "Tuần triển khai",
+        "Hệ số ước lượng",
+        "Sai số chuẩn",
+        "Số tuần quan sát"
+      ],
+      "correctIndex": 2,
+      "explanation": "Newey–West thay cách ước lượng độ bất định. Hệ số của cùng mô hình OLS vẫn giữ nguyên.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "What changes when using a Newey–West covariance matrix for the same regression?",
+      "options": [
+        "Launch date",
+        "Coefficient estimates",
+        "Standard errors",
+        "Number of weeks"
+      ],
+      "correctIndex": 2,
+      "explanation": "The covariance estimator changes uncertainty estimates while the fitted OLS coefficients stay fixed.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "保持回归不变，更换协方差估计会改变什么？",
+      "options": [
+        "上线周次",
+        "估计系数",
+        "标准误",
+        "观测周数"
+      ],
+      "correctIndex": 2,
+      "explanation": "调整的是不确定性估计，同一普通最小二乘模型的系数保持不变。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

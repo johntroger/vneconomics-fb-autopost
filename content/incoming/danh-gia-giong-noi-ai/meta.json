@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "danh-gia-giong-noi-ai",
+  "pillar_slug": "ai-cong-nghe",
+  "published_at": "2027-01-01T16:03:11+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Đánh giá giọng nói AI bằng MOS và thử nghiệm nghe mù",
+    "en": "How to evaluate AI voices with MOS and blind listening",
+    "zh": "如何用平均意见分和盲听评估人工智能语音？"
+  },
+  "excerpt": {
+    "vi": "Thiết kế bài nghe giấu tên hệ thống, tính điểm MOS và kiểm tra riêng lỗi thanh điệu, tên riêng và số tiền trong tiếng Việt.",
+    "en": "Run a blind listening test, calculate mean opinion scores and check Vietnamese tones, names and amounts separately for accuracy.",
+    "zh": "隐藏系统名称进行听测，计算平均意见分，并单独检查越南语声调、地名、时间和金额的准确性。"
+  },
+  "tldr": {
+    "vi": "Giọng tổng hợp nghe tự nhiên nhưng đọc sai một chữ số trong số tiền thanh toán. Điểm nghe dễ chịu có thể vẫn cao. Vì vậy, khi chọn giọng cho tổng đài, hãy đo riêng cảm nhận và khả năng truyền đúng thông tin.",
+    "en": "A synthetic voice sounds natural but gets one digit wrong in a payment amount. Listeners may still rate it highly. When choosing a voice for a call centre, measure perceived quality and information accuracy separately.",
+    "zh": "合成语音听起来自然，却把付款金额读错了一位。听众仍可能给出高分。为客服选择声音时，需要分别评估听感和信息准确性。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Đánh giá giọng nói AI bằng MOS và thử nghiệm nghe mù",
+      "en": "How to evaluate AI voices with MOS and blind listening",
+      "zh": "如何用平均意见分和盲听评估人工智能语音？"
+    },
+    "description": {
+      "vi": "Thiết kế bài nghe giấu tên hệ thống, tính điểm MOS và kiểm tra riêng lỗi thanh điệu, tên riêng và số tiền trong tiếng Việt.",
+      "en": "Run a blind listening test, calculate mean opinion scores and check Vietnamese tones, names and amounts separately for accuracy.",
+      "zh": "隐藏系统名称进行听测，计算平均意见分，并单独检查越南语声调、地名、时间和金额的准确性。"
+    }
+  },
+  "featured_image": {
+    "file": "danh-gia-giong-noi-ai-cover.webp",
+    "alt": {
+      "vi": "Người nghe đeo tai nghe trước hai dạng sóng âm thanh",
+      "en": "Listener wearing headphones in front of two audio waveforms",
+      "zh": "听众戴着耳机面对两组声波"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "MOS cao có bảo đảm đọc đúng mọi con số không?",
+        "a": "MOS tổng hợp đánh giá chủ quan. Chép lại số tiền là cách kiểm tra trực tiếp nội dung người nghe nhận được."
+      }
+    ],
+    "en": [
+      {
+        "q": "Does a high MOS guarantee correct numbers?",
+        "a": "MOS summarizes subjective judgements. Transcribing amounts directly checks what listeners understood."
+      }
+    ],
+    "zh": [
+      {
+        "q": "高分能保证所有数字都读对吗？",
+        "a": "平均意见分概括主观感受，听写金额能直接检查听到的信息。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "P.85, Đánh giá chủ quan chất lượng tiếng nói tổng hợp",
+        "publisher": "ITU-T",
+        "url": "https://www.itu.int/ITU-T/recommendations/rec.aspx?lang=en&rec=1774",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "P.85 Subjective performance assessment of speech output devices",
+        "publisher": "ITU-T",
+        "url": "https://www.itu.int/ITU-T/recommendations/rec.aspx?lang=en&rec=1774",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "语音输出设备的主观质量评估",
+        "publisher": "ITU-T",
+        "url": "https://www.itu.int/ITU-T/recommendations/rec.aspx?lang=en&rec=1774",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "MOS cao có bảo đảm đọc đúng mọi con số không?",
+      "options": [
+        "Có nếu trên 4",
+        "Không, cần kiểm tra riêng",
+        "Có khi giọng chậm",
+        "Có nếu câu ngắn"
+      ],
+      "correctIndex": 1,
+      "explanation": "MOS tổng hợp đánh giá chủ quan. Chép lại số tiền là cách kiểm tra trực tiếp nội dung người nghe nhận được.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "Does a high MOS guarantee correct numbers?",
+      "options": [
+        "Yes above four",
+        "No, test them separately",
+        "Yes for slow speech",
+        "Yes for short phrases"
+      ],
+      "correctIndex": 1,
+      "explanation": "MOS summarizes subjective judgements. Transcribing amounts directly checks what listeners understood.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "高分能保证所有数字都读对吗？",
+      "options": [
+        "超过四分就能",
+        "不能，需要单测",
+        "慢速就能",
+        "短句就能"
+      ],
+      "correctIndex": 1,
+      "explanation": "平均意见分概括主观感受，听写金额能直接检查听到的信息。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

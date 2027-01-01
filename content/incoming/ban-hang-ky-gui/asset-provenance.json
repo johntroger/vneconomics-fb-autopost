@@ -1,0 +1,10 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "Wide landscape 1.91:1 editorial illustration of two merchants passing a boxed leather handbag across a store counter, wallet and coins nearby. Premium layered cut paper illustration, warm ivory navy teal coral amber, subtle grain, soft dimensional shadows. Center crop safe. No words, numbers, logos or watermark.",
+  "output": "images/ban-hang-ky-gui-cover.webp",
+  "width": 1200,
+  "height": 630,
+  "quality": 76,
+  "bytes": 142454,
+  "format": "WebP"
+}

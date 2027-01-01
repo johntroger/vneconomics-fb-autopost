@@ -1,0 +1,27 @@
+<p>A company adds a chatbot in week 105. Handling times were already rising and fluctuate seasonally. Comparing two period averages mixes several changes. Estimate the path expected if the previous trend continued.</p>
+<h2>Centre time on launch week</h2>
+<p>There are 104 weeks before launch and 52 from launch onward. Set t to week minus 105. The post indicator switches to one in week 105. The ramp stays zero through week 105 and increases by one each subsequent week. A sine and cosine pair represents a 52-week seasonal cycle. The post coefficient captures the immediate step and ramp measures the change in weekly slope.</p>
+<h2>How to check</h2>
+<p>After seasonal adjustment the previous trend rises by 0.02606 minutes per week. The estimated step is −3.678 minutes. A slope change of −0.01548 leaves a positive trend of about 0.01058 minutes weekly. To construct the counterfactual, preserve time and seasonality while setting post and ramp to zero. In week 156 the gap equals −3.6783 plus 51 times the ramp coefficient, about −4.468 minutes. The first intervention week counts as zero elapsed weeks.</p>
+<p>The simulation sets a step of −3 minutes and a slope change of −0.035 minutes per week with serially correlated noise. Check for staffing changes, revised timers or a switch to measuring only escalated tickets at launch. These can confound attribution to the chatbot.</p><table><tr><th>Week</th><th>Gap_(minutes)</th></tr><tr><td>105</td><td>−3.6783</td></tr><tr><td>130</td><td>−4.0652</td></tr><tr><td>156</td><td>−4.4676</td></tr></table>
+<figure><img src="images/ai-chuoi-thoi-gian-gian-doan-model.webp" alt="Weekly mean handling time. Grey dots are simulated data, solid line is fitted, dashed line is counterfactual after week 104."><figcaption>Weekly mean handling time. Grey dots are simulated data, solid line is fitted, dashed line is counterfactual after week 104.</figcaption></figure>
+<h2>Practice in R</h2><p><a href="https://raw.githubusercontent.com/johntroger/vneconomics-fb-autopost/main/content/incoming/ai-chuoi-thoi-gian-gian-doan/demo19.csv">Download simulated data as demo19.csv</a></p><p>The 156 simulated rows contain week numbers and minutes of handling time averaged per request each week. Weeks receive equal weight.</p><p>Save the file in the R working directory and run the following code.</p><pre><code>d = read.csv("demo19.csv")
+stopifnot(nrow(d)==156, all(d$week==1:156), !anyNA(d))
+d$t = d$week-105
+d$post = as.integer(d$t&gt;=0)
+d$ramp = pmax(0,d$t)
+d$s = sin(2*pi*d$week/52)
+d$c = cos(2*pi*d$week/52)
+m = lm(minutes ~ t + post + ramp + s + c, data=d)
+b = coef(m)
+print(round(b,5))
+cf = predict(m,transform(d,post=0,ramp=0))
+print(round(b["t"]+b["ramp"],5))
+print(round((fitted(m)-cf)[c(105,130,156)],4))
+plot(d$week,d$minutes,ylim=range(c(d$minutes,cf,fitted(m))),pch=16,col="grey55",
+     xlab="Week",ylab="Minutes")
+lines(d$week,cf,col="#CA4925",lwd=3,lty=2)
+lines(d$week,fitted(m),col="#006677",lwd=3)
+abline(v=104.5,lty=3)</code></pre><h2>Prompts for AI review</h2><p>Ask AI “Tabulate t, post and ramp for weeks 104, 105 and 106. Calculate the week 156 gap and explain why the later slope stays positive.” Verify by subtracting the two paths in R.</p>
+<h2>Related reading</h2>
+<ul><li><a href="https://vneconomics.com/en/ai-tu-tuong-quan-its/">Checking autocorrelation in interrupted time series with AI and R</a></li><li><a href="https://vneconomics.com/en/ai-event-study/">Reading a monthly event study with AI and fixest</a></li></ul>

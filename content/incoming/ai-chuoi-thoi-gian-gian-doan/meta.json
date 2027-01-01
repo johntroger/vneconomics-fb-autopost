@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ai-chuoi-thoi-gian-gian-doan",
+  "pillar_slug": "nghien-cuu-khoa-hoc",
+  "published_at": "2027-01-01T16:03:11+07:00",
+  "reading_minutes": 5,
+  "title": {
+    "vi": "Dùng AI hỗ trợ phân tích chuỗi thời gian gián đoạn bằng R",
+    "en": "AI-assisted interrupted time series analysis in R",
+    "zh": "用人工智能辅助在R中分析中断时间序列"
+  },
+  "excerpt": {
+    "vi": "Thực hành hồi quy phân đoạn trên 156 tuần mô phỏng để tách thay đổi tức thời và thay đổi xu hướng sau khi triển khai chatbot AI.",
+    "en": "Fit a segmented regression to 156 simulated weeks and separate the immediate change from the slope change after chatbot deployment.",
+    "zh": "利用156周模拟客服数据做分段回归，区分聊天机器人上线后的即时变化和趋势变化，并绘制反事实曲线。"
+  },
+  "tldr": {
+    "vi": "Tuần 105, doanh nghiệp đưa chatbot vào bộ phận hỗ trợ. Nếu thời gian xử lý vốn tăng dần và còn dao động theo mùa, so trung bình hai giai đoạn sẽ trộn lẫn nhiều thay đổi. Hãy ước lượng đường đi dự kiến nếu xu hướng cũ tiếp tục.",
+    "en": "A company adds a chatbot in week 105. Handling times were already rising and fluctuate seasonally. Comparing two period averages mixes several changes. Estimate the path expected if the previous trend continued.",
+    "zh": "企业在第105周上线聊天机器人。处理时间原本逐渐上升，还有季节波动。直接比较前后平均值会混合多种变化，可以先估计原趋势延续时的路径。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Dùng AI hỗ trợ phân tích chuỗi thời gian gián đoạn bằng R",
+      "en": "AI-assisted interrupted time series analysis in R",
+      "zh": "用人工智能辅助在R中分析中断时间序列"
+    },
+    "description": {
+      "vi": "Thực hành hồi quy phân đoạn trên 156 tuần mô phỏng để tách thay đổi tức thời và thay đổi xu hướng sau khi triển khai chatbot AI.",
+      "en": "Fit a segmented regression to 156 simulated weeks and separate the immediate change from the slope change after chatbot deployment.",
+      "zh": "利用156周模拟客服数据做分段回归，区分聊天机器人上线后的即时变化和趋势变化，并绘制反事实曲线。"
+    }
+  },
+  "featured_image": {
+    "file": "ai-chuoi-thoi-gian-gian-doan-cover.webp",
+    "alt": {
+      "vi": "Nhân viên hỗ trợ và chatbot cạnh đường thời gian giảm tại mốc can thiệp",
+      "en": "Support agent and chatbot beside a time series with a downward step",
+      "zh": "客服人员和聊天机器人旁的时间曲线在干预点下降"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [
+    {
+      "file": "ai-chuoi-thoi-gian-gian-doan-model.webp",
+      "alt": {
+        "vi": "Thời gian xử lý trung bình theo tuần. Chấm xám là dữ liệu mô phỏng, đường liền là mô hình, đường đứt là phản thực sau tuần 104.",
+        "en": "Weekly mean handling time. Grey dots are simulated data, solid line is fitted, dashed line is counterfactual after week 104.",
+        "zh": "每周平均处理时间。灰点为模拟观测，实线为拟合值，虚线为第104周之后的反事实路径。"
+      },
+      "caption": {
+        "vi": "Thời gian xử lý trung bình theo tuần. Chấm xám là dữ liệu mô phỏng, đường liền là mô hình, đường đứt là phản thực sau tuần 104.",
+        "en": "Weekly mean handling time. Grey dots are simulated data, solid line is fitted, dashed line is counterfactual after week 104.",
+        "zh": "每周平均处理时间。灰点为模拟观测，实线为拟合值，虚线为第104周之后的反事实路径。"
+      }
+    }
+  ],
+  "faq": {
+    "vi": [
+      {
+        "q": "Hệ số nào đo thay đổi ngay ở tuần 105?",
+        "a": "Tại tuần 105, post bằng 1 và ramp bằng 0. Do đó chênh lệch với đường phản thực tại mốc chính là hệ số post."
+      }
+    ],
+    "en": [
+      {
+        "q": "Which coefficient measures the immediate change in week 105?",
+        "a": "At launch post equals one and ramp equals zero. The immediate difference from the counterfactual equals the post coefficient."
+      }
+    ],
+    "zh": [
+      {
+        "q": "哪个系数表示第105周的即时变化？",
+        "a": "上线时post为1，ramp为0，与反事实曲线的即时差异等于post系数。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Bernal và cộng sự, Hồi quy chuỗi thời gian gián đoạn",
+        "publisher": "International Journal of Epidemiology",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/pmid/27283160/",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Bernal et al., Interrupted time series regression tutorial",
+        "publisher": "International Journal of Epidemiology",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/pmid/27283160/",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "中断时间序列回归教程",
+        "publisher": "International Journal of Epidemiology",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/pmid/27283160/",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Hệ số nào đo thay đổi ngay ở tuần 105?",
+      "options": [
+        "ramp",
+        "t",
+        "s",
+        "post"
+      ],
+      "correctIndex": 3,
+      "explanation": "Tại tuần 105, post bằng 1 và ramp bằng 0. Do đó chênh lệch với đường phản thực tại mốc chính là hệ số post.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "Which coefficient measures the immediate change in week 105?",
+      "options": [
+        "ramp",
+        "t",
+        "s",
+        "post"
+      ],
+      "correctIndex": 3,
+      "explanation": "At launch post equals one and ramp equals zero. The immediate difference from the counterfactual equals the post coefficient.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "哪个系数表示第105周的即时变化？",
+      "options": [
+        "ramp",
+        "t",
+        "s",
+        "post"
+      ],
+      "correctIndex": 3,
+      "explanation": "上线时post为1，ramp为0，与反事实曲线的即时差异等于post系数。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+<p>Tuần 105, doanh nghiệp đưa chatbot vào bộ phận hỗ trợ. Nếu thời gian xử lý vốn tăng dần và còn dao động theo mùa, so trung bình hai giai đoạn sẽ trộn lẫn nhiều thay đổi. Hãy ước lượng đường đi dự kiến nếu xu hướng cũ tiếp tục.</p>
+<h2>Đặt gốc thời gian ở tuần triển khai</h2>
+<p>Dữ liệu gồm 104 tuần trước và 52 tuần sau. Đặt t bằng tuần trừ 105. Biến post chuyển từ 0 sang 1 ở tuần 105. Biến ramp bằng 0 đến hết tuần 105 và tăng một đơn vị mỗi tuần tiếp theo. Thêm cặp sin và cos chu kỳ 52 tuần để mô tả mùa vụ. Hệ số post đo bước nhảy ngay tại mốc. Hệ số ramp đo mức thay đổi độ dốc mỗi tuần.</p>
+<h2>Cách kiểm tra</h2>
+<p>Sau khi tách mùa vụ, xu hướng trước là tăng 0,02606 phút mỗi tuần. Bước nhảy ước lượng là −3,678 phút. Độ dốc thay đổi −0,01548 nên xu hướng sau vẫn tăng khoảng 0,01058 phút mỗi tuần. Để dựng đường phản thực, giữ nguyên thời gian và mùa vụ, đặt post và ramp bằng 0. Tại tuần 156, chênh lệch là −3,6783 cộng 51 lần hệ số ramp, xấp xỉ −4,468 phút. Dùng 51 vì tuần đầu sau triển khai có ramp bằng 0.</p>
+<p>Mô phỏng đặt bước nhảy −3 phút và thay đổi độ dốc −0,035 phút mỗi tuần, kèm nhiễu tự tương quan. Với dữ liệu thật, kiểm tra có tăng nhân sự, đổi cách tính giờ hay chỉ tính yêu cầu chuyển cho người thật từ tuần 105 hay không. Những thay đổi đó có thể làm sai lệch kết luận về chatbot.</p><table><tr><th>Tuần</th><th>Chênh_lệch_(phút)</th></tr><tr><td>105</td><td>−3,6783</td></tr><tr><td>130</td><td>−4,0652</td></tr><tr><td>156</td><td>−4,4676</td></tr></table>
+<figure><img src="images/ai-chuoi-thoi-gian-gian-doan-model.webp" alt="Thời gian xử lý trung bình theo tuần. Chấm xám là dữ liệu mô phỏng, đường liền là mô hình, đường đứt là phản thực sau tuần 104."><figcaption>Thời gian xử lý trung bình theo tuần. Chấm xám là dữ liệu mô phỏng, đường liền là mô hình, đường đứt là phản thực sau tuần 104.</figcaption></figure>
+<h2>Thực hành bằng R</h2><p><a href="https://raw.githubusercontent.com/johntroger/vneconomics-fb-autopost/main/content/incoming/ai-chuoi-thoi-gian-gian-doan/demo19.csv">Tải dữ liệu mô phỏng demo19.csv</a></p><p>Tệp mô phỏng có 156 dòng. week là số thứ tự tuần, minutes là số phút xử lý trung bình mỗi yêu cầu trong tuần. Mỗi tuần có trọng số bằng nhau.</p><p>Lưu tệp vào thư mục làm việc của R rồi chạy đoạn mã sau.</p><pre><code>d = read.csv("demo19.csv")
+stopifnot(nrow(d)==156, all(d$week==1:156), !anyNA(d))
+d$t = d$week-105
+d$post = as.integer(d$t&gt;=0)
+d$ramp = pmax(0,d$t)
+d$s = sin(2*pi*d$week/52)
+d$c = cos(2*pi*d$week/52)
+m = lm(minutes ~ t + post + ramp + s + c, data=d)
+b = coef(m)
+print(round(b,5))
+cf = predict(m,transform(d,post=0,ramp=0))
+print(round(b["t"]+b["ramp"],5))
+print(round((fitted(m)-cf)[c(105,130,156)],4))
+plot(d$week,d$minutes,ylim=range(c(d$minutes,cf,fitted(m))),pch=16,col="grey55",
+     xlab="Week",ylab="Minutes")
+lines(d$week,cf,col="#CA4925",lwd=3,lty=2)
+lines(d$week,fitted(m),col="#006677",lwd=3)
+abline(v=104.5,lty=3)</code></pre><h2>Câu lệnh gợi ý cho AI</h2><p>Hỏi AI “Lập bảng t, post và ramp ở các tuần 104, 105, 106. Hãy tính chênh lệch ở tuần 156 và giải thích vì sao độ dốc sau can thiệp vẫn dương”. Kiểm tra kết quả bằng cách trừ hai đường dự báo trong R.</p>
+<h2>Đọc thêm</h2>
+<ul><li><a href="https://vneconomics.com/ai-tu-tuong-quan-its/">Dùng AI kiểm tra tự tương quan trong mô hình ITS bằng R</a></li><li><a href="https://vneconomics.com/ai-event-study/">Dùng AI đọc Event Study để đánh giá tác động theo tháng</a></li></ul>

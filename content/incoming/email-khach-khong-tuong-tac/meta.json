@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "email-khach-khong-tuong-tac",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2027-01-01T16:03:11+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Có nên gửi email cho khách đã lâu không tương tác?",
+    "en": "Should you keep emailing inactive subscribers?",
+    "zh": "长期不互动的订阅者还要继续发邮件吗？"
+  },
+  "excerpt": {
+    "vi": "Phân nhóm người đăng ký theo chu kỳ mua, thử một chiến dịch tái tương tác và đặt tiêu chí tạm dừng gửi thư tiếp thị.",
+    "en": "Segment subscribers by buying cycle, test one re-engagement message against a holdout and decide when to pause promotional email.",
+    "zh": "按照购买周期和行为划分订阅者，设置对照组测试唤回邮件，确定何时暂停营销邮件。"
+  },
+  "tldr": {
+    "vi": "Ba tháng không nhấp email là khoảng nghỉ dài với khách đặt cà phê hằng tuần. Với khách mua quà Tết mỗi năm, khoảng nghỉ đó lại bình thường. Một mốc chung dễ khiến cửa hàng bỏ nhầm người còn quan tâm.",
+    "en": "Three months without a click is a long time for a weekly coffee buyer. For someone who purchases holiday gifts once a year it may be normal. A single cutoff risks dropping interested customers.",
+    "zh": "每周买咖啡的人三个月没点击邮件值得留意，每年春节买一次礼物的人却很正常。统一期限可能误删仍有兴趣的顾客。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Có nên gửi email cho khách đã lâu không tương tác?",
+      "en": "Should you keep emailing inactive subscribers?",
+      "zh": "长期不互动的订阅者还要继续发邮件吗？"
+    },
+    "description": {
+      "vi": "Phân nhóm người đăng ký theo chu kỳ mua, thử một chiến dịch tái tương tác và đặt tiêu chí tạm dừng gửi thư tiếp thị.",
+      "en": "Segment subscribers by buying cycle, test one re-engagement message against a holdout and decide when to pause promotional email.",
+      "zh": "按照购买周期和行为划分订阅者，设置对照组测试唤回邮件，确定何时暂停营销邮件。"
+    }
+  },
+  "featured_image": {
+    "file": "email-khach-khong-tuong-tac-cover.webp",
+    "alt": {
+      "vi": "Phong bì đang ngủ cạnh đồng hồ báo thức và thư mới",
+      "en": "Sleeping envelope beside an alarm clock and a new message",
+      "zh": "熟睡的信封旁放着闹钟和新邮件"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Nên chọn mốc ít tương tác dựa vào đâu?",
+        "a": "Chu kỳ mua giúp phân biệt khách theo mùa với người đã ngừng quan tâm."
+      }
+    ],
+    "en": [
+      {
+        "q": "What should guide the inactivity cutoff?",
+        "a": "Buying patterns help distinguish seasonal shoppers from subscribers who have lost interest."
+      }
+    ],
+    "zh": [
+      {
+        "q": "如何确定不活跃期限？",
+        "a": "购买周期有助于区分季节性顾客和已失去兴趣的人。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Kết nối lại với người đăng ký ít tương tác",
+        "publisher": "Mailchimp",
+        "url": "https://mailchimp.com/help/re-engage-inactive-subscribers/",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Re-engage inactive subscribed contacts",
+        "publisher": "Mailchimp",
+        "url": "https://mailchimp.com/help/re-engage-inactive-subscribers/",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "重新联系不活跃的订阅者",
+        "publisher": "Mailchimp",
+        "url": "https://mailchimp.com/help/re-engage-inactive-subscribers/",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Nên chọn mốc ít tương tác dựa vào đâu?",
+      "options": [
+        "Một lần không mở thư",
+        "Tên miền email",
+        "Ngày sinh",
+        "Chu kỳ mua và hành vi"
+      ],
+      "correctIndex": 3,
+      "explanation": "Chu kỳ mua giúp phân biệt khách theo mùa với người đã ngừng quan tâm.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "What should guide the inactivity cutoff?",
+      "options": [
+        "One unopened email",
+        "Email domain",
+        "Birthday",
+        "Buying cycle and behaviour"
+      ],
+      "correctIndex": 3,
+      "explanation": "Buying patterns help distinguish seasonal shoppers from subscribers who have lost interest.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "如何确定不活跃期限？",
+      "options": [
+        "一次未打开",
+        "邮箱域名",
+        "生日",
+        "购买周期与行为"
+      ],
+      "correctIndex": 3,
+      "explanation": "购买周期有助于区分季节性顾客和已失去兴趣的人。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

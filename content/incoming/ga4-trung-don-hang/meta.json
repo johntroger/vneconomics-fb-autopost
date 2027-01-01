@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ga4-trung-don-hang",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2027-01-01T16:03:11+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "GA4 ghi nhận trùng đơn hàng, kiểm tra từ đâu?",
+    "en": "How to investigate duplicate purchase events in GA4",
+    "zh": "GA4重复记录订单时如何排查？"
+  },
+  "excerpt": {
+    "vi": "Lần theo sự kiện purchase và transaction_id khi tải lại trang cảm ơn để phân biệt gửi lặp với doanh thu thực sự bị ghi trùng.",
+    "en": "Trace purchase events and transaction IDs through a confirmation page reload, then reconcile processed revenue against paid orders.",
+    "zh": "通过刷新付款成功页追踪购买事件和交易编号，再与已付款订单核对，判断收入是否被重复计算。"
+  },
+  "tldr": {
+    "vi": "Cửa hàng nhận một khoản thanh toán 650.000 đồng, nhưng trình gỡ lỗi hiện hai sự kiện purchase. Trước khi trừ tiền khỏi báo cáo, hãy xác định hai lần gửi có cùng mã giao dịch và doanh thu đã xử lý có thật sự tăng gấp đôi không.",
+    "en": "A shop receives one payment of 650,000 dong, but its debugger shows two purchase events. Before adjusting revenue, check whether both sends carry the same transaction ID and whether processed sales actually doubled.",
+    "zh": "店铺只收到一笔65万越南盾的付款，调试器却显示两次购买事件。先检查两次发送的交易编号及处理后的收入是否真的翻倍。"
+  },
+  "seo": {
+    "title": {
+      "vi": "GA4 ghi nhận trùng đơn hàng, kiểm tra từ đâu?",
+      "en": "How to investigate duplicate purchase events in GA4",
+      "zh": "GA4重复记录订单时如何排查？"
+    },
+    "description": {
+      "vi": "Lần theo sự kiện purchase và transaction_id khi tải lại trang cảm ơn để phân biệt gửi lặp với doanh thu thực sự bị ghi trùng.",
+      "en": "Trace purchase events and transaction IDs through a confirmation page reload, then reconcile processed revenue against paid orders.",
+      "zh": "通过刷新付款成功页追踪购买事件和交易编号，再与已付款订单核对，判断收入是否被重复计算。"
+    }
+  },
+  "featured_image": {
+    "file": "ga4-trung-don-hang-cover.webp",
+    "alt": {
+      "vi": "Một kiện hàng bên dưới hai hóa đơn giống nhau",
+      "en": "One parcel below two identical purchase receipts",
+      "zh": "一个包裹上方出现两张相同的购物凭证"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Khi gửi lại cùng đơn A104 nên dùng mã nào?",
+        "a": "Mã ổn định cho phép nhận diện cùng giao dịch. Tạo mã mới sau mỗi lần tải lại làm mất dấu liên kết."
+      }
+    ],
+    "en": [
+      {
+        "q": "Which ID should a retry of order A104 use?",
+        "a": "A stable ID identifies the original transaction. Generating a new one on every load breaks that link."
+      }
+    ],
+    "zh": [
+      {
+        "q": "重新发送订单A104时该用什么编号？",
+        "a": "固定编号能识别同一笔交易，每次刷新都换号会破坏关联。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Giảm giao dịch trùng bằng mã giao dịch",
+        "publisher": "Google Analytics",
+        "url": "https://support.google.com/analytics/answer/12313109?hl=en",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Minimize duplicate key events with transaction IDs",
+        "publisher": "Google Analytics",
+        "url": "https://support.google.com/analytics/answer/12313109?hl=en",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "使用交易编号减少重复事件",
+        "publisher": "Google Analytics",
+        "url": "https://support.google.com/analytics/answer/12313109?hl=en",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Khi gửi lại cùng đơn A104 nên dùng mã nào?",
+      "options": [
+        "A104",
+        "Mã ngẫu nhiên mới",
+        "Chuỗi rỗng",
+        "Giờ tải lại"
+      ],
+      "correctIndex": 0,
+      "explanation": "Mã ổn định cho phép nhận diện cùng giao dịch. Tạo mã mới sau mỗi lần tải lại làm mất dấu liên kết.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "Which ID should a retry of order A104 use?",
+      "options": [
+        "A104",
+        "A new random ID",
+        "An empty string",
+        "Reload time"
+      ],
+      "correctIndex": 0,
+      "explanation": "A stable ID identifies the original transaction. Generating a new one on every load breaks that link.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "重新发送订单A104时该用什么编号？",
+      "options": [
+        "A104",
+        "新随机编号",
+        "空字符串",
+        "刷新时间"
+      ],
+      "correctIndex": 0,
+      "explanation": "固定编号能识别同一笔交易，每次刷新都换号会破坏关联。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}
