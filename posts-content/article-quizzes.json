@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T02:24:08.883Z",
+  "updatedAt": "2027-01-01T07:20:01.481Z",
   "items": [
     {
       "slug": "y-nghia-thong-ke-tac-dong-thuc-te",
@@ -4844,6 +4844,53 @@
       }
     },
     {
+      "slug": "reranker-rag",
+      "pillar_slug": "ai-cong-nghe",
+      "title": {
+        "vi": "RAG tìm đúng tài liệu nhưng AI trả lời sai, có cần reranker?",
+        "en": "When does a RAG system need a reranker?",
+        "zh": "检索到正确文档却答错，何时需要重排模型？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Chỉ xếp hạng lại 20 ứng viên có thể sửa bao nhiêu trong năm câu thiếu đoạn đúng?",
+          "options": [
+            "0",
+            "3",
+            "5",
+            "20"
+          ],
+          "correctIndex": 0,
+          "explanation": "Bộ xếp hạng chỉ đổi thứ tự các đoạn đã lấy được, nên không thể bổ sung đoạn bị thiếu.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "How many of the five missing passages can reranking the same candidates recover?",
+          "options": [
+            "0",
+            "3",
+            "5",
+            "20"
+          ],
+          "correctIndex": 0,
+          "explanation": "Reordering existing passages cannot add evidence missing from the candidate set.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "只重新排列原有候选段落能找回五个缺失段落中的几个？",
+          "options": [
+            "0",
+            "3",
+            "5",
+            "20"
+          ],
+          "correctIndex": 0,
+          "explanation": "重排只能改变已有段落的顺序，无法补入未检索到的证据。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
       "slug": "quang-cao-viewability",
       "pillar_slug": "digital-marketing",
       "title": {
@@ -4887,6 +4934,100 @@
           "correctIndex": 0,
           "explanation": "分母是80万次可测量展示，其中48万次达到可见标准。",
           "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
+      "slug": "product-schema-google",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "Cách khai báo giá và đánh giá sao cho sản phẩm trên Google",
+        "en": "How to mark up product prices and star ratings for Google",
+        "zh": "如何为谷歌搜索标记商品价格和星级评分？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Điểm sao của mẫu giày nên lấy từ đâu?",
+          "options": [
+            "Điểm chung của cửa hàng",
+            "Điểm đối thủ",
+            "Đánh giá của chính mẫu giày",
+            "Số liệu tự đặt"
+          ],
+          "correctIndex": 2,
+          "explanation": "Điểm và số lượt chấm phải phản ánh đánh giá thực tế của sản phẩm đang được mô tả.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "Where should the shoe rating come from?",
+          "options": [
+            "Storewide score",
+            "Competitor ratings",
+            "Ratings for that shoe",
+            "Invented figures"
+          ],
+          "correctIndex": 2,
+          "explanation": "The score and count must reflect actual ratings for the product being described.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "鞋款星级应来自哪里？",
+          "options": [
+            "全店评分",
+            "竞争对手评分",
+            "该鞋款的实际评分",
+            "虚构数据"
+          ],
+          "correctIndex": 2,
+          "explanation": "评分及其数量应反映当前商品的真实评价。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
+      "slug": "phi-cong-thanh-toan",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "Phí cổng thanh toán cố định hay theo phần trăm rẻ hơn?",
+        "en": "Flat fee or percentage pricing for a payment gateway?",
+        "zh": "支付网关按笔收费还是按比例收费更划算？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Giá trị nào khiến hai phí giao dịch ban đầu bằng nhau?",
+          "options": [
+            "80.000 đồng",
+            "500.000 đồng",
+            "200.000 đồng",
+            "164.000 đồng"
+          ],
+          "correctIndex": 2,
+          "explanation": "Lấy 1,5% của 200.000 đồng được 3.000 đồng, đúng bằng phí cố định.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "Which transaction value makes the initial fees equal?",
+          "options": [
+            "80,000 dong",
+            "500,000 dong",
+            "200,000 dong",
+            "164,000 dong"
+          ],
+          "correctIndex": 2,
+          "explanation": "Taking 1.5% of 200,000 gives 3,000 dong, equal to the flat fee.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "初始交易费在哪个金额相等？",
+          "options": [
+            "8万越南盾",
+            "50万越南盾",
+            "20万越南盾",
+            "16.4万越南盾"
+          ],
+          "correctIndex": 2,
+          "explanation": "20万越南盾乘以1.5%等于固定费用3000越南盾。",
+          "diagnosticTag": "nham-lan-khai-niem"
         }
       }
     },
@@ -5549,6 +5690,53 @@
       }
     },
     {
+      "slug": "ma-tran-abc-xyz",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "Ma trận ABC–XYZ giúp chọn cách quản lý từng mặt hàng",
+        "en": "How the ABC–XYZ matrix guides inventory decisions",
+        "zh": "如何用ABC与XYZ九宫格管理不同库存？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Mã A có trung bình 100 và độ lệch chuẩn 90 thuộc ô nào?",
+          "options": [
+            "AX",
+            "AZ",
+            "AY",
+            "CZ"
+          ],
+          "correctIndex": 1,
+          "explanation": "Hệ số biến thiên 90% vượt ngưỡng 75% nên mã thuộc AZ.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "Where does an A item with mean 100 and standard deviation 90 belong?",
+          "options": [
+            "AX",
+            "AZ",
+            "AY",
+            "CZ"
+          ],
+          "correctIndex": 1,
+          "explanation": "Its coefficient of variation is 90%, above the example threshold of 75%, placing it in AZ.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "均值100、标准差90的A类商品属于哪一格？",
+          "options": [
+            "AX",
+            "AZ",
+            "AY",
+            "CZ"
+          ],
+          "correctIndex": 1,
+          "explanation": "变异系数为90%，超过示例中的75%界限，因此属于AZ。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
       "slug": "luot-nhap-google-ads-phien-ga4",
       "pillar_slug": "digital-marketing",
       "title": {
@@ -5685,6 +5873,53 @@
           ],
           "correctIndex": 3,
           "explanation": "18除以120等于15%。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "knowledge-distillation-ai",
+      "pillar_slug": "ai-cong-nghe",
+      "title": {
+        "vi": "Mô hình AI nhỏ học từ mô hình lớn bằng cách nào?",
+        "en": "How a smaller AI model learns from a larger teacher",
+        "zh": "小型人工智能模型怎样向大型模型学习？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Nhãn mềm trong ví dụ cung cấp thêm điều gì?",
+          "options": [
+            "Số khách hàng thật",
+            "Phân bố điểm giữa các lớp",
+            "Dung lượng bộ nhớ",
+            "Giá dịch vụ"
+          ],
+          "correctIndex": 1,
+          "explanation": "Phân bố cho biết giáo viên đánh giá từng khả năng ra sao, kể cả các lớp không đứng đầu.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "What extra information does the soft target provide?",
+          "options": [
+            "Actual customer count",
+            "Scores across classes",
+            "Memory capacity",
+            "Service price"
+          ],
+          "correctIndex": 1,
+          "explanation": "The distribution describes how the teacher scores each alternative, including classes below first place.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "软标签额外提供了什么信息？",
+          "options": [
+            "实际顾客数量",
+            "各类别的分数分布",
+            "内存容量",
+            "服务价格"
+          ],
+          "correctIndex": 1,
+          "explanation": "分布反映教师对各个选项的评分，也包含未排在第一位的类别。",
           "diagnosticTag": "nham-lan-khai-niem"
         }
       }
@@ -8698,6 +8933,53 @@
       }
     },
     {
+      "slug": "do-luong-qr-poster",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "Đo hiệu quả mã QR trên poster theo từng địa điểm",
+        "en": "How to measure QR poster performance by location",
+        "zh": "怎样按地点评估海报二维码的效果？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Tỷ lệ phiên mua hàng tại quầy là bao nhiêu?",
+          "options": [
+            "4%",
+            "5%",
+            "15%",
+            "10%"
+          ],
+          "correctIndex": 3,
+          "explanation": "Có 15 phiên mua trong 150 phiên ở quầy, tương ứng 10%.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "What is the purchase session rate at checkout?",
+          "options": [
+            "4%",
+            "5%",
+            "15%",
+            "10%"
+          ],
+          "correctIndex": 3,
+          "explanation": "Fifteen purchasing sessions out of 150 at the counter yield 10%.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "收银台的会话购买率是多少？",
+          "options": [
+            "4%",
+            "5%",
+            "15%",
+            "10%"
+          ],
+          "correctIndex": 3,
+          "explanation": "150次会话中有15次购买，比例为10%。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
       "slug": "dinh-tuyen-mo-hinh-ai",
       "pillar_slug": "ai-cong-nghe",
       "title": {
@@ -8976,6 +9258,53 @@
           "correctIndex": 3,
           "explanation": "编号已经传入应用，需要检查路径处理以及登录后如何恢复目标页面。",
           "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
+      "slug": "cross-docking",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "Cross-docking là gì? Khi nào hàng có thể đi thẳng qua kho?",
+        "en": "When can cross-docking move goods straight through a warehouse?",
+        "zh": "什么是越库作业？货物何时可以直接转运？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Nếu xe vào trễ 25 phút thì chuyến đầu chậm bao lâu theo giả định trên?",
+          "options": [
+            "15 phút",
+            "25 phút",
+            "75 phút",
+            "10 phút"
+          ],
+          "correctIndex": 3,
+          "explanation": "Kho có 15 phút dự phòng nên 25 phút đến muộn làm trễ chuyến mười phút.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "How late is the first departure after a 25-minute inbound delay?",
+          "options": [
+            "15 minutes",
+            "25 minutes",
+            "75 minutes",
+            "10 minutes"
+          ],
+          "correctIndex": 3,
+          "explanation": "Subtracting the 15-minute buffer from the inbound delay leaves ten minutes.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "来车晚到25分钟，首班车会迟发多久？",
+          "options": [
+            "15分钟",
+            "25分钟",
+            "75分钟",
+            "10分钟"
+          ],
+          "correctIndex": 3,
+          "explanation": "延误25分钟扣除15分钟缓冲，剩下十分钟。",
+          "diagnosticTag": "nham-lan-khai-niem"
         }
       }
     },
@@ -9680,6 +10009,53 @@
           ],
           "correctIndex": 2,
           "explanation": "50加80等于130，单页下降不足以说明整体受损。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
+      "slug": "bo-do-bieu-mau",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "Khách bỏ dở biểu mẫu ở đâu? Đo tỷ lệ hoàn thành từng bước",
+        "en": "Where do visitors abandon your form?",
+        "zh": "访客在哪一步放弃填写表单？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Tỷ lệ bỏ dở khi có 360 lượt thành công trên 600 lượt bắt đầu là bao nhiêu?",
+          "options": [
+            "40%",
+            "60%",
+            "20%",
+            "65%"
+          ],
+          "correctIndex": 0,
+          "explanation": "Có 240 lượt chưa hoàn tất trong 600 lượt bắt đầu, tương đương 40%.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "What is abandonment with 360 successes from 600 starts?",
+          "options": [
+            "40%",
+            "60%",
+            "20%",
+            "65%"
+          ],
+          "correctIndex": 0,
+          "explanation": "There are 240 incomplete attempts out of 600 starts, giving 40%.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "600次开始填写，360次成功，放弃率是多少？",
+          "options": [
+            "40%",
+            "60%",
+            "20%",
+            "65%"
+          ],
+          "correctIndex": 0,
+          "explanation": "600次中有240次未完成，占40%。",
           "diagnosticTag": "bay-ky-thuat"
         }
       }
@@ -11001,6 +11377,53 @@
       }
     },
     {
+      "slug": "ai-event-study",
+      "pillar_slug": "nghien-cuu-khoa-hoc",
+      "title": {
+        "vi": "Dùng AI đọc Event Study để đánh giá tác động theo tháng",
+        "en": "Reading a monthly event study with AI and fixest",
+        "zh": "用人工智能解读事件研究中的逐月变化"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Tháng nào được chọn làm mốc tham chiếu?",
+          "options": [
+            "Tháng 13",
+            "Tháng 1",
+            "Tháng 12",
+            "Tháng 24"
+          ],
+          "correctIndex": 2,
+          "explanation": "Tháng 13 là k = 0 nên tháng ngay trước đó, tháng 12, là k = −1.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "Which calendar month is the reference?",
+          "options": [
+            "Month 13",
+            "Month 1",
+            "Month 12",
+            "Month 24"
+          ],
+          "correctIndex": 2,
+          "explanation": "Month 13 is k = 0, making the previous month, month 12, the reference at k = −1.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "哪个月是参照期？",
+          "options": [
+            "第13个月",
+            "第1个月",
+            "第12个月",
+            "第24个月"
+          ],
+          "correctIndex": 2,
+          "explanation": "第13个月是相对时间零，因此前一个月即第12个月为参照。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
       "slug": "ai-doc-bang-pdf",
       "pillar_slug": "ai-cong-nghe",
       "title": {
@@ -11043,6 +11466,53 @@
           ],
           "correctIndex": 1,
           "explanation": "两数交换位置后合计仍为270，变化方向却已经反转。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
+      "slug": "ai-difference-in-differences",
+      "pillar_slug": "nghien-cuu-khoa-hoc",
+      "title": {
+        "vi": "Dùng AI hỗ trợ phân tích khác biệt kép DiD với R",
+        "en": "AI-assisted difference-in-differences with R",
+        "zh": "用人工智能辅助在R中进行双重差分分析"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Vì sao ước lượng DiD nhỏ hơn mức tăng của nhóm dùng chatbot?",
+          "options": [
+            "Đã trừ toàn bộ doanh thu",
+            "Chỉ xét tháng 13",
+            "Đã bỏ nhóm đối chứng",
+            "Đã trừ mức tăng của nhóm đối chứng"
+          ],
+          "correctIndex": 3,
+          "explanation": "Nhóm đối chứng cũng tăng doanh thu. DiD lấy chênh lệch giữa hai mức thay đổi trong cùng kỳ.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "Why is the DiD estimate smaller than the gain in adopting stores?",
+          "options": [
+            "It subtracts all revenue",
+            "It uses only month 13",
+            "It drops comparison stores",
+            "It subtracts the comparison group gain"
+          ],
+          "correctIndex": 3,
+          "explanation": "Comparison stores also gained revenue. DiD subtracts their change over the same period.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "为什么双重差分估计小于试点组自身的增量？",
+          "options": [
+            "扣除了所有收入",
+            "只看第13个月",
+            "删除了对照组",
+            "扣除了对照组的增量"
+          ],
+          "correctIndex": 3,
+          "explanation": "对照组的收入也有增长，双重差分扣除了同期对照组的变化。",
           "diagnosticTag": "bay-ky-thuat"
         }
       }
