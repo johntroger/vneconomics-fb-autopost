@@ -1,0 +1,313 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "tin-tai-san-so-ngay-2027-01-01",
+  "pillar_slug": "tin-tai-san-so",
+  "published_at": "2027-01-01T07:10:00+07:00",
+  "reading_minutes": 4,
+  "title": {
+    "vi": "Tài sản số 1/1/2027 – Bitcoin chốt năm 2026 ở 49.383 USD sau nhịp chạm 51.692 USD, chờ chất xúc tác tháng 1",
+    "en": "Digital Assets Jan 1, 2027 – Bitcoin Closes 2026 at $49,383 After $51,692 Spike as January Catalysts Loom",
+    "zh": "2027年1月1日数字资产早报：比特币冲高51,692美元后收于49,383美元，静待1月催化"
+  },
+  "excerpt": {
+    "vi": "Bitcoin bật chạm đỉnh 51.691,63 USD trong phiên cuối năm 31/12 trước khi hạ nhiệt chốt 2026 ở 49.382,95 USD (-1,23%), còn Ether giữ mốc 1.600 USD. Tháng 1/2027 tập trung vào Đạo luật GENIUS (18/1), nâng cấp Glamsterdam (26/1) và đề xuất hậu lượng tử.",
+    "en": "Bitcoin briefly surged to $51,691.63 on December 31 before cooling to close 2026 at $49,382.95 (-1.23%), while Ether held near $1,600. January 2027 brings the GENIUS Act (Jan 18), Glamsterdam upgrade (Jan 26), and Bitcoin post-quantum proposals.",
+    "zh": "12月31日比特币盘中一度飙升至51,691.63美元，随后回落并以49,382.95美元（-1.23%）收官2026年，以太坊站稳1,600美元。2027年1月将迎来GENIUS法案生效（18日）、Glamsterdam升级（26日）与比特币抗量子提案。"
+  },
+  "tldr": {
+    "vi": "Phiên giao dịch cuối năm 31/12/2026 chứng kiến biến động mạnh khi Bitcoin vọt lên 51.691,63 USD rồi lùi về đóng cửa ở 49.382,95 USD (-1,23%), mở đầu sáng 1/1/2027 quanh 49.374 USD. Ether chốt năm ở 1.599,62 USD (+0,22%) và hướng tới hai mốc lớn trong tháng 1: Đạo luật GENIUS (18/1) và nâng cấp Glamsterdam (26/1).",
+    "en": "Volatile year-end trading saw Bitcoin spike to $51,691.63 on December 31 before settling at $49,382.95 (-1.23%) and opening 2027 near $49,374. Ether closed at $1,599.62 (+0.22%) ahead of two dated January catalysts: the GENIUS Act (Jan 18) and the Glamsterdam upgrade (Jan 26).",
+    "zh": "2026年收官日行情剧烈波动，比特币盘中触及51,691.63美元后回落收于49,382.95美元（-1.23%），2027年元旦开盘报49,374美元附近。以太坊收报1,599.62美元（+0.22%），1月将迎来GENIUS法案（18日）与Glamsterdam升级（26日）两大节点。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Tài sản số 1/1/2027 – BTC chốt 49.383 USD, chờ GENIUS & Glamsterdam",
+      "en": "Digital Assets Jan 1, 2027 – BTC Ends 2026 at $49.4k, Jan Catalysts",
+      "zh": "2027年1月1日数字资产早报：比特币收于49,383美元，聚焦1月重大节点"
+    },
+    "description": {
+      "vi": "Bitcoin chốt năm 2026 ở 49.382,95 USD sau khi chạm 51.691,63 USD, Ether giữ 1.600 USD. Tháng 1/2027 tập trung vào Đạo luật GENIUS, Glamsterdam và hậu lượng tử.",
+      "en": "Bitcoin closes 2026 at $49,382.95 after hitting $51,691.63; Ether holds $1,600 ahead of the Jan 18 GENIUS Act, Jan 26 Glamsterdam upgrade, and quantum proposals.",
+      "zh": "比特币盘中冲高51,691.63美元后以49,382.95美元收官2026年，以太坊守稳1,600美元。市场聚焦1月18日GENIUS法案、1月26日Glamsterdam升级及抗量子提案。"
+    }
+  },
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2027-01-01",
+    "period_range": {
+      "from": "2027-01-01",
+      "to": "2027-01-01"
+    },
+    "focus_tags": [
+      "thi-truong-btc-eth",
+      "etf-dong-tien-to-chuc"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "Bitcoin chốt năm 31/12",
+          "en": "Bitcoin 2026 close (31 Dec)",
+          "zh": "比特币2026年收盘"
+        },
+        "value": "$49,382.95",
+        "change": {
+          "vi": "-1,23% ngày 31/12 (đỉnh $51.692)",
+          "en": "-1.23% on Dec 31 (high $51,692)",
+          "zh": "31日-1.23%（盘中最高51,692）"
+        },
+        "trend": "down"
+      },
+      {
+        "label": {
+          "vi": "Ether chốt năm 31/12",
+          "en": "Ether 2026 close (31 Dec)",
+          "zh": "以太坊2026年收盘"
+        },
+        "value": "$1,599.62",
+        "change": {
+          "vi": "+0,22% ngày 31/12 (đỉnh $1.660)",
+          "en": "+0.22% on Dec 31 (high $1,660)",
+          "zh": "31日+0.22%（盘中最高1,660）"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "Mục tiêu BTC 2027 (CryptoQuant)",
+          "en": "CryptoQuant 2027 BTC range",
+          "zh": "CryptoQuant 2027年BTC目标"
+        },
+        "value": "$74k–$99k",
+        "change": {
+          "vi": "Tùy thuộc Fed & nâng cấp lượng tử",
+          "en": "Depends on Fed & quantum roadmap",
+          "zh": "取决于美联储与抗量子进展"
+        },
+        "trend": "neutral"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "gia-btc-nam-ngay-31-12-2026",
+      "type": "line",
+      "title": {
+        "vi": "Giá chốt Bitcoin theo ngày UTC trên Binance (27–31/12/2026)",
+        "en": "Bitcoin daily UTC closes on Binance (27–31 December 2026)",
+        "zh": "2026年12月27日至31日币安比特币世界时收盘价"
+      },
+      "unit": {
+        "vi": "USDT",
+        "en": "USDT",
+        "zh": "USDT每枚"
+      },
+      "x_labels": {
+        "vi": [
+          "27/12",
+          "28/12",
+          "29/12",
+          "30/12",
+          "31/12"
+        ],
+        "en": [
+          "Dec 27",
+          "Dec 28",
+          "Dec 29",
+          "Dec 30",
+          "Dec 31"
+        ],
+        "zh": [
+          "12月27日",
+          "12月28日",
+          "12月29日",
+          "12月30日",
+          "12月31日"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Giá chốt BTC/USDT",
+            "en": "BTC/USDT close",
+            "zh": "BTC/USDT收盘价"
+          },
+          "values": [
+            49282.2,
+            49024.35,
+            48074.98,
+            49999.98,
+            49382.95
+          ]
+        }
+      ],
+      "source": {
+        "vi": "VNEconomics tổng hợp từ nến ngày UTC của Binance",
+        "en": "VNEconomics compilation from Binance daily UTC candles",
+        "zh": "VNEconomics根据币安世界时日线收盘价整理"
+      },
+      "as_of": "2026-12-31"
+    }
+  ],
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Hai sự kiện có ngày ấn định lớn nhất với hệ sinh thái Ethereum trong tháng 1/2027 là gì?",
+        "a": "Đó là thời điểm Đạo luật stablecoin GENIUS của Mỹ bắt đầu có hiệu lực ngày 18/01/2027 và bản nâng cấp mở rộng xử lý giao dịch Glamsterdam của Ethereum dự kiến kích hoạt ngày 26/01/2027."
+      }
+    ],
+    "en": [
+      {
+        "q": "What are the two firm-dated January 2027 catalysts for the Ethereum ecosystem?",
+        "a": "The U.S. GENIUS Act stablecoin framework takes effect on January 18, 2027, followed by Ethereum’s Glamsterdam scaling upgrade scheduled for January 26, 2027."
+      }
+    ],
+    "zh": [
+      {
+        "q": "2027年1月以太坊生态最受关注的两个明确日期节点是什么？",
+        "a": "一是1月18日美国稳定币监管框架《GENIUS法案》正式生效，二是1月26日以太坊旨在提升交易处理能力的Glamsterdam升级计划落地。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "url": "https://www.binance.com/en/trade/BTC_USDT",
+        "title": "Dữ liệu nến ngày UTC cặp BTC/USDT, ETH/USDT và SOL/USDT",
+        "publisher": "Binance",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "url": "https://www.nasdaq.com/articles/crypto-market-today-dec-31-bitcoins-rally-fizzles-prices-slip-below-50000-can-crypto",
+        "title": "Đà tăng của Bitcoin hạ nhiệt dưới mốc 50.000 USD cuối ngày 31/12",
+        "publisher": "Nasdaq",
+        "published_at": "2026-12-31",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "url": "https://investinglive.com/cryptocurrency/ether-is-outpacing-bitcoin-4-catalysts-for-2027-but-only-2-have-firm-dates/",
+        "title": "Ether vượt trội Bitcoin cuối năm và hai chất xúc tác có ngày ấn định trong tháng 1/2027",
+        "publisher": "InvestingLive",
+        "published_at": "2026-12-31",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "url": "https://www.theblock.co/news/markets/2026-12-31-cryptoquant-says-bitcoin-price-could-hit-99000-in-2027-depending-on-fed-and-quantum-developments-458106",
+        "title": "CryptoQuant dự báo kịch bản Bitcoin 2027 đạt 74.000–99.000 USD tùy thuộc Fed và tiến độ hậu lượng tử",
+        "publisher": "The Block",
+        "published_at": "2026-12-31",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "url": "https://www.binance.com/en/trade/BTC_USDT",
+        "title": "Daily UTC candle data for BTC/USDT, ETH/USDT, and SOL/USDT",
+        "publisher": "Binance",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "url": "https://www.nasdaq.com/articles/crypto-market-today-dec-31-bitcoins-rally-fizzles-prices-slip-below-50000-can-crypto",
+        "title": "Crypto market today Dec 31: Bitcoin’s rally fizzles as prices slip below $50,000",
+        "publisher": "Nasdaq",
+        "published_at": "2026-12-31",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "url": "https://investinglive.com/cryptocurrency/ether-is-outpacing-bitcoin-4-catalysts-for-2027-but-only-2-have-firm-dates/",
+        "title": "Ether is outpacing Bitcoin: 4 catalysts for 2027, with 2 firm dates in January",
+        "publisher": "InvestingLive",
+        "published_at": "2026-12-31",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "url": "https://www.theblock.co/news/markets/2026-12-31-cryptoquant-says-bitcoin-price-could-hit-99000-in-2027-depending-on-fed-and-quantum-developments-458106",
+        "title": "CryptoQuant says Bitcoin could hit $74,000–$99,000 in 2027 depending on Fed and quantum progress",
+        "publisher": "The Block",
+        "published_at": "2026-12-31",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "url": "https://www.binance.com/en/trade/BTC_USDT",
+        "title": "BTC/USDT、ETH/USDT与SOL/USDT世界时日线数据",
+        "publisher": "Binance",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "url": "https://www.nasdaq.com/articles/crypto-market-today-dec-31-bitcoins-rally-fizzles-prices-slip-below-50000-can-crypto",
+        "title": "12月31日加密市场：比特币涨势降温并回落至50,000美元下方",
+        "publisher": "Nasdaq",
+        "published_at": "2026-12-31",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "url": "https://investinglive.com/cryptocurrency/ether-is-outpacing-bitcoin-4-catalysts-for-2027-but-only-2-have-firm-dates/",
+        "title": "以太坊跑赢比特币：2027年四大催化因素及1月两大明确节点",
+        "publisher": "InvestingLive",
+        "published_at": "2026-12-31",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "url": "https://www.theblock.co/news/markets/2026-12-31-cryptoquant-says-bitcoin-price-could-hit-99000-in-2027-depending-on-fed-and-quantum-developments-458106",
+        "title": "CryptoQuant称2027年比特币或触及74,000至99,000美元，取决于美联储与抗量子进展",
+        "publisher": "The Block",
+        "published_at": "2026-12-31",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Trong phiên giao dịch cuối năm 31/12/2026 theo giờ UTC trên Binance, Bitcoin đã chạm đỉnh trong ngày quanh mức nào trước khi lùi về đóng cửa ở 49.382,95 USD?",
+      "options": [
+        "50.150 USD",
+        "51.692 USD",
+        "54.200 USD",
+        "58.000 USD"
+      ],
+      "correctIndex": 1,
+      "explanation": "Nến ngày 31/12/2026 theo giờ UTC trên Binance ghi nhận Bitcoin bật lên đỉnh 51.691,63 USDT với khối lượng giao dịch tăng vọt lên 1,38 tỷ USD trước khi chốt năm tại 49.382,95 USDT.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "On Binance’s December 31, 2026 UTC daily candle, what intraday peak did Bitcoin reach before pulling back to close at $49,382.95?",
+      "options": [
+        "$50,150",
+        "$51,692",
+        "$54,200",
+        "$58,000"
+      ],
+      "correctIndex": 1,
+      "explanation": "Binance’s December 31 UTC candle showed Bitcoin spiking to an intraday high of 51,691.63 USDT on $1.38B spot volume before settling at 49,382.95 USDT.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "在币安2026年12月31日世界时日线中，比特币盘中最高触及哪一价位后回落收于49,382.95美元？",
+      "options": [
+        "50,150美元",
+        "51,692美元",
+        "54,200美元",
+        "58,000美元"
+      ],
+      "correctIndex": 1,
+      "explanation": "币安12月31日世界时日线显示，比特币在13.8亿美元成交额推动下一度冲高至51,691.63 USDT，随后回落收于49,382.95 USDT。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  },
+  "featured_image": {
+    "file": "tin-tai-san-so-ngay-2027-01-01-bitcoin.jpg",
+    "alt": {
+      "vi": "Đồng xu Bitcoin màu vàng trước mạng lưới kết nối toàn cầu",
+      "en": "A gold Bitcoin coin in front of a global network",
+      "zh": "全球互联网络前的一枚金色比特币硬币"
+    },
+    "caption": {
+      "vi": "Minh họa thị trường tài sản số toàn cầu.",
+      "en": "Illustration of the global digital asset market.",
+      "zh": "全球数字资产市场示意图。"
+    }
+  }
+}

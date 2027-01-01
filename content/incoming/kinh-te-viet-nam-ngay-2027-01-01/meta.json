@@ -1,0 +1,354 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "kinh-te-viet-nam-ngay-2027-01-01",
+  "pillar_slug": "tin-kinh-te-viet-nam",
+  "published_at": "2027-01-01T07:05:00+07:00",
+  "reading_minutes": 4,
+  "news_meta": {
+    "cadence": "daily",
+    "period_key": "2027-01-01",
+    "period_range": {
+      "from": "2027-01-01",
+      "to": "2027-01-01"
+    },
+    "focus_tags": [
+      "doanh-nghiep-chinh-sach",
+      "chung-khoan-bds",
+      "lam-phat-gia-ca",
+      "tien-te-ngan-hang"
+    ],
+    "kpi_strip": [
+      {
+        "label": {
+          "vi": "VN-Index chốt năm 2026",
+          "en": "VN-Index, 2026 close",
+          "zh": "VN指数2026年收盘"
+        },
+        "value": "1,579.95",
+        "change": {
+          "vi": "+0,35% phiên 31/12; -11,46% cả năm",
+          "en": "+0.35% Dec 31; -11.46% full year",
+          "zh": "12月31日+0.35%；全年-11.46%"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "Xăng E10RON95-III từ 0h 1/1",
+          "en": "E10RON95-III cap from Jan 1",
+          "zh": "元旦零时起E10RON95-III上限"
+        },
+        "value": "20,795 VND/l",
+        "change": {
+          "vi": "+1.891 đồng/lít khi VAT về 10%",
+          "en": "+1,891 VND/L as VAT hits 10%",
+          "zh": "增值税恢复10%涨1,891越盾"
+        },
+        "trend": "up"
+      },
+      {
+        "label": {
+          "vi": "USD bán Vietcombank",
+          "en": "Vietcombank USD sell",
+          "zh": "越南外贸银行美元卖价"
+        },
+        "value": "26,200 VND",
+        "change": {
+          "vi": "+60 đồng so với sáng 31/12",
+          "en": "+60 VND vs 31 Dec morning",
+          "zh": "较12月31日早盘升60盾"
+        },
+        "trend": "up"
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "vnindex-25-31-12-2026",
+      "type": "line",
+      "title": {
+        "vi": "VN-Index năm phiên cuối năm 2026 (25–31/12/2026)",
+        "en": "VN-Index closes across the final five sessions of 2026 (25–31 Dec)",
+        "zh": "2026年最后五个交易日VN指数收盘走势（12月25日至31日）"
+      },
+      "unit": {
+        "vi": "Điểm",
+        "en": "Points",
+        "zh": "指数点位"
+      },
+      "x_labels": {
+        "vi": [
+          "25/12",
+          "28/12",
+          "29/12",
+          "30/12",
+          "31/12"
+        ],
+        "en": [
+          "25 Dec",
+          "28 Dec",
+          "29 Dec",
+          "30 Dec",
+          "31 Dec"
+        ],
+        "zh": [
+          "12月25日",
+          "12月28日",
+          "12月29日",
+          "12月30日",
+          "12月31日"
+        ]
+      },
+      "series": [
+        {
+          "name": {
+            "vi": "Đóng cửa VN-Index",
+            "en": "VN-Index close",
+            "zh": "VN指数收盘"
+          },
+          "values": [
+            1573.14,
+            1556.94,
+            1571.66,
+            1574.46,
+            1579.95
+          ]
+        }
+      ],
+      "source": {
+        "vi": "HOSE, VietnamPlus và VnExpress, chốt phiên 31/12/2026",
+        "en": "HOSE, VietnamPlus, and VnExpress, 31 December 2026 close",
+        "zh": "胡志明市交易所、VietnamPlus与VnExpress，2026年12月31日收盘"
+      },
+      "as_of": "2026-12-31"
+    }
+  ],
+  "title": {
+    "vi": "Kinh tế 1/1/2027: Giá xăng dầu đồng loạt tăng khi VAT về 10%, VN-Index chốt năm 2026 ở 1.579,95 điểm",
+    "en": "Vietnam, 1 January 2027: Fuel Prices Jump as 10% VAT Returns, VN-Index Closes 2026 at 1,579.95",
+    "zh": "越南2027年1月1日经济晨报：增值税恢复10%推高油价，VN指数以1,579.95点收官2026"
+  },
+  "excerpt": {
+    "vi": "Từ 0h ngày 1/1/2027, thuế VAT quay lại 10% kéo giá xăng E10RON95-III lên tối đa 20.795 đồng/lít và dầu diesel lên 23.664 đồng/lít, cùng lúc lương tối thiểu vùng mới có hiệu lực. VN-Index chốt năm 2026 tại 1.579,95 điểm.",
+    "en": "From midnight on 1 January 2027, Vietnam’s return to 10% VAT lifted E10RON95-III fuel to VND 20,795/L and diesel to VND 23,664/L alongside higher regional minimum wages. VN-Index closed 2026 at 1,579.95.",
+    "zh": "2027年1月1日零时起越南恢复10%增值税，E10RON95-III汽油上限升至20,795越盾/升，柴油升至23,664越盾/升，区域最低工资同步上调。VN指数以1,579.95点结束2026年。"
+  },
+  "tldr": {
+    "vi": "Bước sang 1/1/2027, giá bán lẻ xăng dầu đồng loạt tăng 1.760–2.152 đồng/lít/kg do thuế VAT trở lại mức 10%, trong khi lương tối thiểu vùng tăng theo Nghị định 399/2026/NĐ-CP và giá gas tăng 20.000 đồng/bình 12kg. Trước kỳ nghỉ Tết Dương lịch, VN-Index chốt năm 2026 tại 1.579,95 điểm (+0,35% phiên cuối; -11,46% cả năm), còn vàng SJC sáng đầu năm lên 133,1 triệu đồng/lượng.",
+    "en": "On 1 January 2027, retail fuel prices jumped VND 1,760–2,152 per liter/kg as the 10% VAT rate took effect alongside higher regional minimum wages under Decree 399/2026/ND-CP and a VND 20,000 cooking gas hike. VN-Index closed 2026 at 1,579.95 (-11.46% for the year), while SJC gold rose to VND 133.1m/tael.",
+    "zh": "2027年元旦起，随着10%增值税恢复实施，越南成品油零售价全面上调1,760至2,152越盾，区域最低工资同步上调且12公斤装液化气涨价2万越盾。节前VN指数收报1,579.95点（全年跌11.46%），元旦早盘SJC金条卖价升至1.331亿越盾/两。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Kinh tế 1/1/2027: Xăng dầu tăng mạnh theo VAT 10%, VN-Index 1.579,95",
+      "en": "Vietnam, 1 Jan 2027: Fuel Hikes on 10% VAT, VN-Index at 1,579.95",
+      "zh": "越南2027年1月1日经济晨报：油价随10%增值税大涨，VN指数收于1,579.95"
+    },
+    "description": {
+      "vi": "Từ 0h ngày 1/1/2027, giá xăng E10RON95-III tăng lên 20.795 đồng/lít khi VAT về 10%; VN-Index chốt năm 2026 ở 1.579,95 điểm; vàng SJC lên 133,1 triệu đồng/lượng.",
+      "en": "Retail fuel prices jump on 1 Jan 2027 as 10% VAT returns (E10RON95-III at VND 20,795/L); VN-Index closes 2026 at 1,579.95; Vietcombank USD rises to VND 26,200.",
+      "zh": "2027年1月1日零时起越南成品油因恢复10%增值税大幅调涨，VN指数收于1,579.95点结束2026年，SJC金条卖价报1.331亿越盾，外贸银行美元报26,200越盾。"
+    }
+  },
+  "featured_image": {
+    "file": "kinh-te-viet-nam-ngay-2027-01-01-cover.png",
+    "alt": {
+      "vi": "Minh họa khái niệm đô thị, cầu và cảng hàng hóa cho bản tin kinh tế Việt Nam.",
+      "en": "Conceptual illustration of a city, bridge and cargo port for a Vietnam economy briefing.",
+      "zh": "越南经济简报的城市、桥梁与货运港口概念插图。"
+    },
+    "caption": {
+      "vi": "Minh họa đồ họa: VNEconomics; không mô tả một dự án thực tế và không chứa số liệu.",
+      "en": "Graphic illustration by VNEconomics; not a depiction of an actual project and contains no data.",
+      "zh": "VNEconomics绘制的概念插图，不代表实际项目，也不包含统计数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Vì sao giá xăng dầu trong nước đồng loạt tăng mạnh ngay từ 0h ngày 01/01/2027?",
+        "a": "Chính sách giảm 2% thuế giá trị gia tăng (VAT) kết thúc vào hết 31/12/2026 khiến thuế VAT trở lại mức 10% từ 0h ngày 01/01/2027, làm giá trần bán lẻ xăng E10RON95-III tăng 1.891 đồng/lít lên 20.795 đồng/lít và dầu diesel tăng 2.152 đồng/lít lên 23.664 đồng/lít."
+      }
+    ],
+    "en": [
+      {
+        "q": "Why did retail fuel prices in Vietnam rise sharply at midnight on 1 January 2027?",
+        "a": "The temporary 2% VAT reduction expired at the end of 31 December 2026, restoring the standard 10% VAT rate at 00:00 on 1 January 2027 and raising retail caps by VND 1,891/L for E10RON95-III and VND 2,152/L for diesel."
+      }
+    ],
+    "zh": [
+      {
+        "q": "为何越南成品油零售价在2027年1月1日零时起大幅上调？",
+        "a": "阶段性2%增值税减免于2026年12月31日到期，2027年1月1日零时起恢复10%标准税率，推动E10RON95-III汽油上限涨1,891越盾/升，柴油上限涨2,152越盾/升。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "url": "https://thanhnien.vn/gia-xang-dau-moi-nhat-ap-dung-tu-0-gio-ngay-112027-185261231225940243.htm",
+        "publisher": "Báo Thanh Niên",
+        "title": "Giá xăng dầu mới nhất áp dụng từ 0 giờ ngày 1/1/2027",
+        "published_at": "2026-12-31",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/chung-khoan-khep-nam-2026-trong-sac-xanh-vn-index-van-mat-hon-11-post1157732.vnp",
+        "publisher": "VietnamPlus",
+        "title": "Chứng khoán khép năm 2026 trong sắc xanh, VN-Index vẫn mất hơn 11%",
+        "published_at": "2026-12-31",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "url": "https://vnexpress.net/chung-khoan-giam-gan-205-diem-trong-nam-2026-5162366.html",
+        "publisher": "VnExpress",
+        "title": "Chứng khoán giảm gần 205 điểm trong năm 2026",
+        "published_at": "2026-12-31",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "url": "https://thoibaotaichinhvietnam.vn/10-su-kien-noi-bat-cua-kinh-te-viet-nam-nam-2026-209366.html",
+        "publisher": "Thời báo Tài chính Việt Nam",
+        "title": "10 sự kiện nổi bật của kinh tế Việt Nam năm 2026 và mốc xuất nhập khẩu 1.255 tỷ USD",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "url": "https://ngoisao.vn/theo-dong-su-kien/tin-nong-trong-ngay/gia-vang-hom-nay-1-1-2027-bat-tang-11-trieu-dong-luong-d498617.html",
+        "publisher": "Ngôi Sao",
+        "title": "Giá vàng hôm nay 1/1/2027 bật tăng 1,1 triệu đồng/lượng",
+        "published_at": "2027-01-01",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "publisher": "Vietcombank",
+        "title": "Tỷ giá USD sáng 01/01/2027",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "url": "https://thanhnien.vn/gia-xang-dau-moi-nhat-ap-dung-tu-0-gio-ngay-112027-185261231225940243.htm",
+        "publisher": "Thanh Nien Newspaper",
+        "title": "Updated retail fuel prices effective 00:00 on 1 January 2027",
+        "published_at": "2026-12-31",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/chung-khoan-khep-nam-2026-trong-sac-xanh-vn-index-van-mat-hon-11-post1157732.vnp",
+        "publisher": "VietnamPlus",
+        "title": "Vietnam equities end 2026 in the green, though VN-Index loses over 11% for the year",
+        "published_at": "2026-12-31",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "url": "https://vnexpress.net/chung-khoan-giam-gan-205-diem-trong-nam-2026-5162366.html",
+        "publisher": "VnExpress",
+        "title": "VN-Index drops nearly 205 points across full-year 2026",
+        "published_at": "2026-12-31",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "url": "https://thoibaotaichinhvietnam.vn/10-su-kien-noi-bat-cua-kinh-te-viet-nam-nam-2026-209366.html",
+        "publisher": "Vietnam Financial Times",
+        "title": "Top 10 milestones of Vietnam’s economy in 2026 and the $1,255B trade record",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "url": "https://ngoisao.vn/theo-dong-su-kien/tin-nong-trong-ngay/gia-vang-hom-nay-1-1-2027-bat-tang-11-trieu-dong-luong-d498617.html",
+        "publisher": "Ngoisao",
+        "title": "Domestic gold prices jump VND 1.1 million per tael on 1 January 2027",
+        "published_at": "2027-01-01",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "publisher": "Vietcombank",
+        "title": "USD exchange rate on 1 January 2027",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "url": "https://thanhnien.vn/gia-xang-dau-moi-nhat-ap-dung-tu-0-gio-ngay-112027-185261231225940243.htm",
+        "publisher": "青年报",
+        "title": "2027年1月1日零时起执行的最新成品油零售限价",
+        "published_at": "2026-12-31",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "url": "https://www.vietnamplus.vn/chung-khoan-khep-nam-2026-trong-sac-xanh-vn-index-van-mat-hon-11-post1157732.vnp",
+        "publisher": "越通社VietnamPlus",
+        "title": "越南股市以红盘收官2026年，VN指数全年仍跌逾11%",
+        "published_at": "2026-12-31",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "url": "https://vnexpress.net/chung-khoan-giam-gan-205-diem-trong-nam-2026-5162366.html",
+        "publisher": "VnExpress",
+        "title": "2026年越南股市全年下跌近205点",
+        "published_at": "2026-12-31",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "url": "https://thoibaotaichinhvietnam.vn/10-su-kien-noi-bat-cua-kinh-te-viet-nam-nam-2026-209366.html",
+        "publisher": "越南财经时报",
+        "title": "2026年越南经济十大事件及1.255万亿美元进出口纪录",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "url": "https://ngoisao.vn/theo-dong-su-kien/tin-nong-trong-ngay/gia-vang-hom-nay-1-1-2027-bat-tang-11-trieu-dong-luong-d498617.html",
+        "publisher": "Ngoisao",
+        "title": "2027年1月1日越南国内金价跳涨110万越盾/两",
+        "published_at": "2027-01-01",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "url": "https://portal.vietcombank.com.vn/Usercontrols/TVPortal.TyGia/pXML.aspx",
+        "publisher": "越南外贸银行",
+        "title": "2027年1月1日早间美元牌价",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Kết thúc phiên giao dịch cuối cùng của năm 2026 (ngày 31/12/2026), chỉ số VN-Index đóng cửa ở mức nào?",
+      "options": [
+        "1.556,94 điểm",
+        "1.574,46 điểm",
+        "1.579,95 điểm",
+        "1.784,49 điểm"
+      ],
+      "correctIndex": 2,
+      "explanation": "VN-Index tăng 5,49 điểm (+0,35%) trong phiên 31/12/2026 để chốt năm tại 1.579,95 điểm, giảm 11,46% so với cuối năm 2025 (1.784,49 điểm).",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    },
+    "en": {
+      "prompt": "At what level did the VN-Index close on the final trading session of 2026 (31 December 2026)?",
+      "options": [
+        "1,556.94 points",
+        "1,574.46 points",
+        "1,579.95 points",
+        "1,784.49 points"
+      ],
+      "correctIndex": 2,
+      "explanation": "The VN-Index gained 5.49 points (+0.35%) on 31 December 2026 to end the year at 1,579.95, down 11.46% from its 2025 close of 1,784.49.",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    },
+    "zh": {
+      "prompt": "在2026年最后一个交易日（12月31日），越南VN指数收于多少点？",
+      "options": [
+        "1,556.94点",
+        "1,574.46点",
+        "1,579.95点",
+        "1,784.49点"
+      ],
+      "correctIndex": 2,
+      "explanation": "VN指数于2026年12月31日上涨5.49点（+0.35%），最终收报1,579.95点，较2025年末的1,784.49点全年下跌11.46%。",
+      "diagnosticTag": "ngu-canh-vi-mo"
+    }
+  }
+}
