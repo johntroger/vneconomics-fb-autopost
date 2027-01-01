@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ttft-chatbot",
+  "pillar_slug": "ai-cong-nghe",
+  "published_at": "2027-01-01T14:43:36+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "TTFT là gì? Vì sao chatbot AI chậm hiện câu trả lời?",
+    "en": "Why does a chatbot take so long to start replying?",
+    "zh": "聊天机器人为何迟迟不开口？如何测量首个词元延迟？"
+  },
+  "excerpt": {
+    "vi": "Tách thời gian chờ token đầu tiên, tốc độ sinh văn bản và độ trễ giao diện để tìm đúng nguyên nhân chatbot phản hồi chậm.",
+    "en": "Measure time to first token, generation speed and display delay separately to locate the bottleneck in a streaming chatbot.",
+    "zh": "分别记录首个词元到达、后续生成速度和界面显示时间，定位流式聊天机器人开始回复缓慢的原因。"
+  },
+  "tldr": {
+    "vi": "Hai chatbot cùng hoàn tất câu trả lời sau bốn giây. Một bên hiện chữ sau nửa giây, bên kia im lặng ba giây. Để hiểu trải nghiệm này, hãy đo lúc câu trả lời bắt đầu xuất hiện.",
+    "en": "Two chatbots finish in four seconds. One shows text after half a second while the other stays blank for three. Record when the answer starts to understand that difference.",
+    "zh": "两款机器人都在四秒内答完，一个半秒就显示文字，另一个空白三秒。要解释体验差异，需要记录答案何时开始出现。"
+  },
+  "seo": {
+    "title": {
+      "vi": "TTFT là gì? Vì sao chatbot AI chậm hiện câu trả lời?",
+      "en": "Why does a chatbot take so long to start replying?",
+      "zh": "聊天机器人为何迟迟不开口？如何测量首个词元延迟？"
+    },
+    "description": {
+      "vi": "Tách thời gian chờ token đầu tiên, tốc độ sinh văn bản và độ trễ giao diện để tìm đúng nguyên nhân chatbot phản hồi chậm.",
+      "en": "Measure time to first token, generation speed and display delay separately to locate the bottleneck in a streaming chatbot.",
+      "zh": "分别记录首个词元到达、后续生成速度和界面显示时间，定位流式聊天机器人开始回复缓慢的原因。"
+    }
+  },
+  "featured_image": {
+    "file": "ttft-chatbot-cover.webp",
+    "alt": {
+      "vi": "Đồng hồ bấm giờ bên bong bóng chat có token đầu tiên sáng lên",
+      "en": "Stopwatch next to a chat bubble with a glowing first token",
+      "zh": "秒表旁的对话框亮起首个词元"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "TTFT tại máy khách trong ví dụ là bao nhiêu?",
+        "a": "Nội dung đầu tiên đến sau 1,2 giây. Mốc 1,5 giây đo thời gian đến khi người dùng nhìn thấy chữ."
+      }
+    ],
+    "en": [
+      {
+        "q": "What is client TTFT here?",
+        "a": "The client receives content at 1.2 seconds. The 1.5 second mark measures visibility."
+      }
+    ],
+    "zh": [
+      {
+        "q": "例子中客户端首个词元延迟是多少？",
+        "a": "客户端在1.2秒时收到内容，1.5秒是用户看见文字的时刻。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Chỉ số AIPerf",
+        "publisher": "NVIDIA",
+        "url": "https://docs.nvidia.com/aiperf/reference/ai-perf-metrics-reference",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "AIPerf metrics reference",
+        "publisher": "NVIDIA",
+        "url": "https://docs.nvidia.com/aiperf/reference/ai-perf-metrics-reference",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "性能指标说明",
+        "publisher": "NVIDIA",
+        "url": "https://docs.nvidia.com/aiperf/reference/ai-perf-metrics-reference",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "TTFT tại máy khách trong ví dụ là bao nhiêu?",
+      "options": [
+        "1,2 giây",
+        "0,3 giây",
+        "1,5 giây",
+        "3,7 giây"
+      ],
+      "correctIndex": 0,
+      "explanation": "Nội dung đầu tiên đến sau 1,2 giây. Mốc 1,5 giây đo thời gian đến khi người dùng nhìn thấy chữ.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "What is client TTFT here?",
+      "options": [
+        "1.2 seconds",
+        "0.3 seconds",
+        "1.5 seconds",
+        "3.7 seconds"
+      ],
+      "correctIndex": 0,
+      "explanation": "The client receives content at 1.2 seconds. The 1.5 second mark measures visibility.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "例子中客户端首个词元延迟是多少？",
+      "options": [
+        "1.2秒",
+        "0.3秒",
+        "1.5秒",
+        "3.7秒"
+      ],
+      "correctIndex": 0,
+      "explanation": "客户端在1.2秒时收到内容，1.5秒是用户看见文字的时刻。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

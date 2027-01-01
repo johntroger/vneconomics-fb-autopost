@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ai-kiem-tra-rdd",
+  "pillar_slug": "nghien-cuu-khoa-hoc",
+  "published_at": "2027-01-01T14:43:36+07:00",
+  "reading_minutes": 5,
+  "title": {
+    "vi": "Dùng AI kiểm tra độ tin cậy của hồi quy gián đoạn RDD",
+    "en": "How to check a regression discontinuity design with AI",
+    "zh": "如何用人工智能辅助检验断点回归的可信度？"
+  },
+  "excerpt": {
+    "vi": "Kiểm tra mật độ điểm, cân bằng biến nền, ngưỡng giả và độ nhạy theo băng thông bằng R trên dữ liệu học bổng mô phỏng.",
+    "en": "Run density, baseline balance, placebo cutoff and bandwidth checks in R before interpreting a simulated scholarship effect.",
+    "zh": "在R中用模拟奖学金数据检验分数密度、基线平衡、虚假门槛和带宽敏感性，识别因果解释的局限。"
+  },
+  "tldr": {
+    "vi": "Ước lượng tăng 2,73 tín chỉ có thể khiến AI viết rằng học bổng chắc chắn hiệu quả. Trước khi chấp nhận câu này, hãy tìm những dấu hiệu có thể làm suy yếu cách diễn giải nhân quả.",
+    "en": "An estimate of 2.73 additional credits might prompt an AI assistant to declare the scholarship effective. First look for evidence that could undermine a causal interpretation.",
+    "zh": "看到学分增加2.73，人工智能可能直接写成奖学金肯定有效。接受这一结论前，先寻找可能削弱因果解释的证据。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Dùng AI kiểm tra độ tin cậy của hồi quy gián đoạn RDD",
+      "en": "How to check a regression discontinuity design with AI",
+      "zh": "如何用人工智能辅助检验断点回归的可信度？"
+    },
+    "description": {
+      "vi": "Kiểm tra mật độ điểm, cân bằng biến nền, ngưỡng giả và độ nhạy theo băng thông bằng R trên dữ liệu học bổng mô phỏng.",
+      "en": "Run density, baseline balance, placebo cutoff and bandwidth checks in R before interpreting a simulated scholarship effect.",
+      "zh": "在R中用模拟奖学金数据检验分数密度、基线平衡、虚假门槛和带宽敏感性，识别因果解释的局限。"
+    }
+  },
+  "featured_image": {
+    "file": "ai-kiem-tra-rdd-cover.webp",
+    "alt": {
+      "vi": "Nhà nghiên cứu soi các cột tần suất ở hai bên ngưỡng điểm",
+      "en": "Researcher inspecting histogram bars around a score threshold",
+      "zh": "研究人员用放大镜观察分数门槛两侧的直方图"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [
+    {
+      "file": "ai-kiem-tra-rdd-model.webp",
+      "alt": {
+        "vi": "Ước lượng số tín chỉ tăng thêm và khoảng tin cậy 95% tại ba độ rộng h, đường đứt biểu thị mức 0.",
+        "en": "Additional credits and 95% intervals for three bandwidths h. The dashed line marks zero.",
+        "zh": "三种带宽下增加的学分及95%置信区间，虚线为零。"
+      },
+      "caption": {
+        "vi": "Ước lượng số tín chỉ tăng thêm và khoảng tin cậy 95% tại ba độ rộng h, đường đứt biểu thị mức 0.",
+        "en": "Additional credits and 95% intervals for three bandwidths h. The dashed line marks zero.",
+        "zh": "三种带宽下增加的学分及95%置信区间，虚线为零。"
+      }
+    }
+  ],
+  "faq": {
+    "vi": [
+      {
+        "q": "Giá trị p lớn trong kiểm định mật độ cho biết gì?",
+        "a": "Kiểm định chỉ xem xét một dấu hiệu của thao túng và có thể thiếu lực để phát hiện chênh lệch nhỏ."
+      }
+    ],
+    "en": [
+      {
+        "q": "What does a large density test p-value tell us?",
+        "a": "The test examines one possible sign of manipulation and may lack power to detect small differences."
+      }
+    ],
+    "zh": [
+      {
+        "q": "密度检验的概率值较大意味着什么？",
+        "a": "检验仅考察一种可能的操纵迹象，也可能缺乏检出微小差异的能力。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Ước lượng hồi quy gián đoạn",
+        "publisher": "RD Packages",
+        "url": "https://rdpackages.github.io/rdrobust/",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "Kiểm định mật độ",
+        "publisher": "RD Packages",
+        "url": "https://rdpackages.github.io/rddensity/",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "Cattaneo, Idrobo và Titiunik (2020), Thiết kế hồi quy gián đoạn",
+        "publisher": "Cambridge University Press",
+        "url": "https://rdpackages.github.io/references/Cattaneo-Idrobo-Titiunik_2020_CUP.pdf",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Local polynomial estimation with rdrobust",
+        "publisher": "RD Packages",
+        "url": "https://rdpackages.github.io/rdrobust/",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "Density testing with rddensity",
+        "publisher": "RD Packages",
+        "url": "https://rdpackages.github.io/rddensity/",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "Cattaneo, Idrobo and Titiunik (2020), A Practical Introduction to Regression Discontinuity Designs",
+        "publisher": "Cambridge University Press",
+        "url": "https://rdpackages.github.io/references/Cattaneo-Idrobo-Titiunik_2020_CUP.pdf",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "局部多项式估计",
+        "publisher": "RD Packages",
+        "url": "https://rdpackages.github.io/rdrobust/",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "密度检验",
+        "publisher": "RD Packages",
+        "url": "https://rdpackages.github.io/rddensity/",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "卡塔尼奥等（2020），断点回归设计实用入门",
+        "publisher": "Cambridge University Press",
+        "url": "https://rdpackages.github.io/references/Cattaneo-Idrobo-Titiunik_2020_CUP.pdf",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Giá trị p lớn trong kiểm định mật độ cho biết gì?",
+      "options": [
+        "Chắc chắn không có thao túng",
+        "Học bổng chắc chắn hiệu quả",
+        "Chưa đủ bằng chứng bác bỏ tính liên tục",
+        "Hai nhóm giống hệt nhau"
+      ],
+      "correctIndex": 2,
+      "explanation": "Kiểm định chỉ xem xét một dấu hiệu của thao túng và có thể thiếu lực để phát hiện chênh lệch nhỏ.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "What does a large density test p-value tell us?",
+      "options": [
+        "Manipulation is impossible",
+        "The award definitely works",
+        "Insufficient evidence against continuity",
+        "Both groups are identical"
+      ],
+      "correctIndex": 2,
+      "explanation": "The test examines one possible sign of manipulation and may lack power to detect small differences.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "密度检验的概率值较大意味着什么？",
+      "options": [
+        "绝无操纵",
+        "奖学金一定有效",
+        "拒绝连续性的证据不足",
+        "两组完全相同"
+      ],
+      "correctIndex": 2,
+      "explanation": "检验仅考察一种可能的操纵迹象，也可能缺乏检出微小差异的能力。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

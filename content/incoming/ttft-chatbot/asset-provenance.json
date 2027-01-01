@@ -1,0 +1,10 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "Wide landscape 1.91:1 editorial illustration of large stopwatch beside a chat bubble with one bright token block and three dim waiting dots, midnight blue background. Premium layered cut paper illustration, warm ivory navy teal coral amber, subtle grain, soft dimensional shadows. Center crop safe. No words, numbers, logos or watermark.",
+  "output": "images/ttft-chatbot-cover.webp",
+  "width": 1200,
+  "height": 630,
+  "quality": 89,
+  "bytes": 138740,
+  "format": "WebP"
+}

@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "cer-ocr",
+  "pillar_slug": "ai-cong-nghe",
+  "published_at": "2027-01-01T14:43:36+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Đánh giá OCR tiếng Việt bằng tỷ lệ lỗi ký tự CER",
+    "en": "How to evaluate OCR with character error rate",
+    "zh": "如何用字符错误率评估文字识别质量？"
+  },
+  "excerpt": {
+    "vi": "Tính CER từ lỗi thay, xóa và chèn ký tự, chuẩn hóa dấu tiếng Việt và kiểm tra riêng các trường dữ liệu quan trọng sau OCR.",
+    "en": "Calculate CER from substitutions, deletions and insertions, normalize accented text and verify critical fields with exact matches.",
+    "zh": "计算替换、删除和插入造成的字符错误率，统一带音标文字的编码，并单独检查订单号等关键字段。"
+  },
+  "tldr": {
+    "vi": "Bản quét đọc đúng gần hết hóa đơn nhưng sai một chữ số trong mã đơn. Để biết có thể dùng kết quả ở đâu, cần đo cả lỗi ký tự và tỷ lệ trường khớp hoàn toàn.",
+    "en": "An invoice looks nearly perfect except for one wrong digit in the order ID. Measure both character errors and exact field matches before deciding which values to use.",
+    "zh": "发票几乎全部识别正确，订单号却错了一位。判断哪些数据可以直接使用时，需要同时看字符错误率和字段完全匹配率。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Đánh giá OCR tiếng Việt bằng tỷ lệ lỗi ký tự CER",
+      "en": "How to evaluate OCR with character error rate",
+      "zh": "如何用字符错误率评估文字识别质量？"
+    },
+    "description": {
+      "vi": "Tính CER từ lỗi thay, xóa và chèn ký tự, chuẩn hóa dấu tiếng Việt và kiểm tra riêng các trường dữ liệu quan trọng sau OCR.",
+      "en": "Calculate CER from substitutions, deletions and insertions, normalize accented text and verify critical fields with exact matches.",
+      "zh": "计算替换、删除和插入造成的字符错误率，统一带音标文字的编码，并单独检查订单号等关键字段。"
+    }
+  },
+  "featured_image": {
+    "file": "cer-ocr-cover.webp",
+    "alt": {
+      "vi": "Kính lúp soi một ký tự trên tài liệu vừa quét",
+      "en": "Magnifying glass over a single character on a scanned page",
+      "zh": "放大镜聚焦扫描文件中的单个字符"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Có ba lỗi chèn trên mười ký tự chuẩn, CER là bao nhiêu?",
+        "a": "Mẫu số là mười ký tự chuẩn, không phải mười ba ký tự mà OCR trả về."
+      }
+    ],
+    "en": [
+      {
+        "q": "Three insertions for ten reference characters give what CER?",
+        "a": "The denominator is the ten reference characters, even though OCR returned thirteen."
+      }
+    ],
+    "zh": [
+      {
+        "q": "标准文本十个字符，多插入三个字符，错误率是多少？",
+        "a": "分母是标准文本的十个字符，识别结果的十三个字符不能作分母。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Tỷ lệ lỗi ký tự",
+        "publisher": "Hugging Face",
+        "url": "https://huggingface.co/metrics",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Character error rate",
+        "publisher": "Hugging Face",
+        "url": "https://huggingface.co/metrics",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "字符错误率",
+        "publisher": "Hugging Face",
+        "url": "https://huggingface.co/metrics",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Có ba lỗi chèn trên mười ký tự chuẩn, CER là bao nhiêu?",
+      "options": [
+        "23,1%",
+        "30%",
+        "3%",
+        "0%"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mẫu số là mười ký tự chuẩn, không phải mười ba ký tự mà OCR trả về.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "Three insertions for ten reference characters give what CER?",
+      "options": [
+        "23.1%",
+        "30%",
+        "3%",
+        "0%"
+      ],
+      "correctIndex": 1,
+      "explanation": "The denominator is the ten reference characters, even though OCR returned thirteen.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "标准文本十个字符，多插入三个字符，错误率是多少？",
+      "options": [
+        "23.1%",
+        "30%",
+        "3%",
+        "0%"
+      ],
+      "correctIndex": 1,
+      "explanation": "分母是标准文本的十个字符，识别结果的十三个字符不能作分母。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

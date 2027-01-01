@@ -1,0 +1,10 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "Wide landscape 1.91:1 editorial illustration of office building with laptops and a house connected by dotted paths to a funnel filtering analytics dots. Premium layered cut paper illustration, warm ivory navy teal coral amber, subtle grain, soft dimensional shadows. Center crop safe. No words, numbers, logos or watermark.",
+  "output": "images/ga4-luu-luong-noi-bo-cover.webp",
+  "width": 1200,
+  "height": 630,
+  "quality": 88,
+  "bytes": 148924,
+  "format": "WebP"
+}

@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "fill-rate-don-hang",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2027-01-01T14:43:36+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Fill Rate là gì? Vì sao kho còn hàng mà đơn vẫn thiếu?",
+    "en": "What is fill rate and why can orders still be short?",
+    "zh": "仓库有货为何还缺件？三种订单满足率怎么算？"
+  },
+  "excerpt": {
+    "vi": "Tính tỷ lệ đáp ứng theo đơn, dòng hàng và số lượng từ cùng một phiếu xuất để phát hiện mã hàng khiến nhiều đơn bị thiếu.",
+    "en": "Calculate order, line and unit fill rates from the same first shipment to find shortages hidden by high volume items.",
+    "zh": "通过同一批首次出库记录，分别计算整单、订单行和件数满足率，找出大批量商品掩盖的小件缺货问题。"
+  },
+  "tldr": {
+    "vi": "Kho xuất ngay được 98% số sản phẩm khách đặt. Vậy mà chỉ một trong hai khách nhận đủ đơn. Cả hai con số đều đúng nếu xét cùng một lần xuất hàng.",
+    "en": "A warehouse immediately supplies 98% of requested units. Only one of two customers gets a complete order. Both figures describe the same shipment.",
+    "zh": "仓库立即发出了需求件数的98%，但两名顾客中只有一人收齐货物。这两个数字可以同时成立。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Fill Rate là gì? Vì sao kho còn hàng mà đơn vẫn thiếu?",
+      "en": "What is fill rate and why can orders still be short?",
+      "zh": "仓库有货为何还缺件？三种订单满足率怎么算？"
+    },
+    "description": {
+      "vi": "Tính tỷ lệ đáp ứng theo đơn, dòng hàng và số lượng từ cùng một phiếu xuất để phát hiện mã hàng khiến nhiều đơn bị thiếu.",
+      "en": "Calculate order, line and unit fill rates from the same first shipment to find shortages hidden by high volume items.",
+      "zh": "通过同一批首次出库记录，分别计算整单、订单行和件数满足率，找出大批量商品掩盖的小件缺货问题。"
+    }
+  },
+  "featured_image": {
+    "file": "fill-rate-don-hang-cover.webp",
+    "alt": {
+      "vi": "Hộp đựng tám chiếc cốc xanh còn hai ô trống",
+      "en": "Eight blue mugs packed in a box with two empty slots",
+      "zh": "装有八个蓝杯子的纸箱还空着两个格子"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Nếu đơn A có hai dòng đủ và đơn B có một dòng thiếu, tỷ lệ dòng đủ là bao nhiêu?",
+        "a": "Có hai dòng đủ trong ba dòng đặt. Dòng cốc thiếu vẫn tính vào mẫu số."
+      }
+    ],
+    "en": [
+      {
+        "q": "Two complete lines and one short line give what line fill rate?",
+        "a": "Two of three requested lines ship in full. The short line stays in the denominator."
+      }
+    ],
+    "zh": [
+      {
+        "q": "两行发齐一行缺货，行满足率是多少？",
+        "a": "三行中有两行发齐，缺货行仍计入分母。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Tỷ lệ đáp ứng",
+        "publisher": "Shopify",
+        "url": "https://www.shopify.com/blog/fill-rate",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Fill rate",
+        "publisher": "Shopify",
+        "url": "https://www.shopify.com/blog/fill-rate",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "订单满足率",
+        "publisher": "Shopify",
+        "url": "https://www.shopify.com/blog/fill-rate",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Nếu đơn A có hai dòng đủ và đơn B có một dòng thiếu, tỷ lệ dòng đủ là bao nhiêu?",
+      "options": [
+        "98%",
+        "50%",
+        "66,7%",
+        "100%"
+      ],
+      "correctIndex": 2,
+      "explanation": "Có hai dòng đủ trong ba dòng đặt. Dòng cốc thiếu vẫn tính vào mẫu số.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "Two complete lines and one short line give what line fill rate?",
+      "options": [
+        "98%",
+        "50%",
+        "66.7%",
+        "100%"
+      ],
+      "correctIndex": 2,
+      "explanation": "Two of three requested lines ship in full. The short line stays in the denominator.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "两行发齐一行缺货，行满足率是多少？",
+      "options": [
+        "98%",
+        "50%",
+        "66.7%",
+        "100%"
+      ],
+      "correctIndex": 2,
+      "explanation": "三行中有两行发齐，缺货行仍计入分母。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

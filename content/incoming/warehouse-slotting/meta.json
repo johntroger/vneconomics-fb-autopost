@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "warehouse-slotting",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2027-01-01T14:43:36+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Warehouse Slotting giúp rút ngắn đường lấy hàng thế nào?",
+    "en": "How warehouse slotting shortens picking routes",
+    "zh": "怎样通过货位规划缩短仓库拣货路线？"
+  },
+  "excerpt": {
+    "vi": "Dùng số lượt lấy hàng và khoảng cách đến bàn đóng gói để thử đổi vị trí hai mã hàng, rồi kiểm tra thời gian bổ sung kệ.",
+    "en": "Estimate the distance saved by swapping two pick locations and check whether extra replenishment consumes the time saved.",
+    "zh": "根据拣货次数和货位距离模拟调换两种商品的位置，并把补货时间纳入计算，判断调整是否真正节约工时。"
+  },
+  "tldr": {
+    "vi": "Một thùng chứa 100 sản phẩm có thể chỉ cần một lượt lấy. Một phụ kiện bán lẻ 40 chiếc lại cần 40 lượt. Mã nào nên ở gần bàn đóng gói hơn?",
+    "en": "One case of 100 items may take one visit. Forty individually ordered accessories may require 40 visits. Which product deserves the space beside the packing bench?",
+    "zh": "整箱100件商品也许只需取一次，分散在不同订单里的40件配件却可能要取40次。哪个更适合放在打包台旁？"
+  },
+  "seo": {
+    "title": {
+      "vi": "Warehouse Slotting giúp rút ngắn đường lấy hàng thế nào?",
+      "en": "How warehouse slotting shortens picking routes",
+      "zh": "怎样通过货位规划缩短仓库拣货路线？"
+    },
+    "description": {
+      "vi": "Dùng số lượt lấy hàng và khoảng cách đến bàn đóng gói để thử đổi vị trí hai mã hàng, rồi kiểm tra thời gian bổ sung kệ.",
+      "en": "Estimate the distance saved by swapping two pick locations and check whether extra replenishment consumes the time saved.",
+      "zh": "根据拣货次数和货位距离模拟调换两种商品的位置，并把补货时间纳入计算，判断调整是否真正节约工时。"
+    }
+  },
+  "featured_image": {
+    "file": "warehouse-slotting-cover.webp",
+    "alt": {
+      "vi": "Nhân viên đẩy xe theo đường ngắn đến bàn đóng gói",
+      "en": "Picker pushing a cart toward a packing bench along a short route",
+      "zh": "员工推车沿短路线前往打包台"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Đổi vị trí trong ví dụ tiết kiệm bao nhiêu mét mỗi ngày?",
+        "a": "Lấy 1.650 m trừ 600 m, đã tính cả lượt đi và về."
+      }
+    ],
+    "en": [
+      {
+        "q": "How much daily walking does the swap save?",
+        "a": "Subtract 600 metres from 1,650. Both figures include the return trip."
+      }
+    ],
+    "zh": [
+      {
+        "q": "调换货位后每天少走多少米？",
+        "a": "1650米减去600米，两者都已包含返程。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Tần suất lấy hàng và bố trí kho",
+        "publisher": "Mecalux",
+        "url": "https://www.mecalux.com/blog/sku-velocity-slotting",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "SKU velocity and warehouse slotting",
+        "publisher": "Mecalux",
+        "url": "https://www.mecalux.com/blog/sku-velocity-slotting",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "拣货频率与货位规划",
+        "publisher": "Mecalux",
+        "url": "https://www.mecalux.com/blog/sku-velocity-slotting",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Đổi vị trí trong ví dụ tiết kiệm bao nhiêu mét mỗi ngày?",
+      "options": [
+        "600 m",
+        "1.650 m",
+        "525 m",
+        "1.050 m"
+      ],
+      "correctIndex": 3,
+      "explanation": "Lấy 1.650 m trừ 600 m, đã tính cả lượt đi và về.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "How much daily walking does the swap save?",
+      "options": [
+        "600 m",
+        "1,650 m",
+        "525 m",
+        "1,050 m"
+      ],
+      "correctIndex": 3,
+      "explanation": "Subtract 600 metres from 1,650. Both figures include the return trip.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "调换货位后每天少走多少米？",
+      "options": [
+        "600米",
+        "1650米",
+        "525米",
+        "1050米"
+      ],
+      "correctIndex": 3,
+      "explanation": "1650米减去600米，两者都已包含返程。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

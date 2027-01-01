@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "luot-nhap-bot-email",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2027-01-01T14:43:36+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Email có nhiều lượt nhấp, bao nhiêu đến từ bot?",
+    "en": "How many email clicks come from bots?",
+    "zh": "邮件点击中有多少来自自动程序？"
+  },
+  "excerpt": {
+    "vi": "Đối chiếu lượt nhấp email trước và sau lọc bot với hành vi trên trang đích để tránh đánh giá quá cao số khách hàng quan tâm.",
+    "en": "Compare unique clickers before and after bot filtering with landing page activity and confirmed signups for the same campaign.",
+    "zh": "对照过滤前后的独立点击人数、落地页互动与最终报名记录，判断邮件活动是否高估了真实兴趣。"
+  },
+  "tldr": {
+    "vi": "Một email mời dự hội thảo vừa gửi đi đã có người nhấp cả lịch trình, bản đồ và chính sách riêng tư trong một giây. Có thể phần mềm bảo vệ hộp thư đang kiểm tra các liên kết.",
+    "en": "Someone clicks the agenda, map and privacy policy within a second of receiving a webinar invitation. A mailbox scanner may be checking every link.",
+    "zh": "研讨会邀请刚发出，就有人在一秒内点击了议程、地图和隐私政策。可能是邮箱安全程序在逐一检查链接。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Email có nhiều lượt nhấp, bao nhiêu đến từ bot?",
+      "en": "How many email clicks come from bots?",
+      "zh": "邮件点击中有多少来自自动程序？"
+    },
+    "description": {
+      "vi": "Đối chiếu lượt nhấp email trước và sau lọc bot với hành vi trên trang đích để tránh đánh giá quá cao số khách hàng quan tâm.",
+      "en": "Compare unique clickers before and after bot filtering with landing page activity and confirmed signups for the same campaign.",
+      "zh": "对照过滤前后的独立点击人数、落地页互动与最终报名记录，判断邮件活动是否高估了真实兴趣。"
+    }
+  },
+  "featured_image": {
+    "file": "luot-nhap-bot-email-cover.webp",
+    "alt": {
+      "vi": "Robot nhấn vào hàng phong bì cạnh đồng hồ bấm giờ",
+      "en": "Robot clicking a row of envelopes beside a stopwatch",
+      "zh": "机器人快速点击信封，旁边放着秒表"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "560 người còn lại có chắc đều là người thật?",
+        "a": "Bộ lọc chỉ phân loại theo dấu hiệu. Cần xem thêm hành vi sau nhấp và kết quả đăng ký."
+      }
+    ],
+    "en": [
+      {
+        "q": "Are all 560 remaining recipients verified humans?",
+        "a": "Filters infer activity from signals. Check subsequent engagement and confirmed signups as separate evidence."
+      }
+    ],
+    "zh": [
+      {
+        "q": "剩下的560人都能确认为真人吗？",
+        "a": "过滤器依据信号分类，还需参考后续互动和报名结果。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Hoạt động của bot",
+        "publisher": "Mailchimp",
+        "url": "https://mailchimp.com/help/about-bot-activity/",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "About bot activity",
+        "publisher": "Mailchimp",
+        "url": "https://mailchimp.com/help/about-bot-activity/",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "自动程序活动",
+        "publisher": "Mailchimp",
+        "url": "https://mailchimp.com/help/about-bot-activity/",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "560 người còn lại có chắc đều là người thật?",
+      "options": [
+        "Chưa thể xác nhận",
+        "Chắc chắn có",
+        "Đều là bot",
+        "Đều đã đăng ký"
+      ],
+      "correctIndex": 0,
+      "explanation": "Bộ lọc chỉ phân loại theo dấu hiệu. Cần xem thêm hành vi sau nhấp và kết quả đăng ký.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "Are all 560 remaining recipients verified humans?",
+      "options": [
+        "Still uncertain",
+        "Definitely yes",
+        "All are bots",
+        "All registered"
+      ],
+      "correctIndex": 0,
+      "explanation": "Filters infer activity from signals. Check subsequent engagement and confirmed signups as separate evidence.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "剩下的560人都能确认为真人吗？",
+      "options": [
+        "还不能确定",
+        "一定是",
+        "全是程序",
+        "全部已报名"
+      ],
+      "correctIndex": 0,
+      "explanation": "过滤器依据信号分类，还需参考后续互动和报名结果。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "giam-gia-thanh-ly",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2027-01-01T14:43:36+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Giảm giá thanh lý hàng tồn kho bao nhiêu là hợp lý?",
+    "en": "How deep should a clearance markdown be?",
+    "zh": "库存清仓降价多少才合算？"
+  },
+  "excerpt": {
+    "vi": "So sánh hai mức giảm giá áo khoác dựa trên số bán dự kiến, giá thu hồi cuối mùa và phí lưu kho để tính mức bán hòa vốn.",
+    "en": "Compare two markdowns on winter coats using expected sales, storage cost and residual value to find the break-even volume.",
+    "zh": "以冬装清仓为例，把零售销量、仓储费和季末回收价值放进同一笔账，找出两种折扣的收支平衡销量。"
+  },
+  "tldr": {
+    "vi": "Còn 100 áo khoác giá niêm yết 500.000 đồng mỗi chiếc. Giảm 30% có thể bán nhiều hơn giảm 20%, nhưng cửa hàng phải bán thêm bao nhiêu áo để bù phần giá mất đi?",
+    "en": "A shop has 100 coats listed at 500,000 dong each. A 30% markdown could move more units than a 20% cut. How many extra sales would cover the lower price?",
+    "zh": "店里还有100件原价50万越南盾的外套。七折可能比八折卖得更多，但多卖几件才能弥补降价损失？"
+  },
+  "seo": {
+    "title": {
+      "vi": "Giảm giá thanh lý hàng tồn kho bao nhiêu là hợp lý?",
+      "en": "How deep should a clearance markdown be?",
+      "zh": "库存清仓降价多少才合算？"
+    },
+    "description": {
+      "vi": "So sánh hai mức giảm giá áo khoác dựa trên số bán dự kiến, giá thu hồi cuối mùa và phí lưu kho để tính mức bán hòa vốn.",
+      "en": "Compare two markdowns on winter coats using expected sales, storage cost and residual value to find the break-even volume.",
+      "zh": "以冬装清仓为例，把零售销量、仓储费和季末回收价值放进同一笔账，找出两种折扣的收支平衡销量。"
+    }
+  },
+  "featured_image": {
+    "file": "giam-gia-thanh-ly-cover.webp",
+    "alt": {
+      "vi": "Áo khoác mùa đông gắn thẻ giảm giá bên dưới đồng hồ",
+      "en": "Winter coats with discount tags below a clock",
+      "zh": "时钟下挂着带折扣牌的冬季外套"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Bán bao nhiêu áo ở giá 350.000 đồng để thu ngang 28 triệu?",
+        "a": "Mỗi áo bán lẻ mang thêm 250.000 đồng so với thu hồi. Cần bù 18 triệu đồng nên phải bán 72 chiếc."
+      }
+    ],
+    "en": [
+      {
+        "q": "How many coats at 350,000 match 28 million in proceeds?",
+        "a": "Each retail sale adds 250,000 over recovery value. Closing an 18 million gap takes 72 sales."
+      }
+    ],
+    "zh": [
+      {
+        "q": "以35万出售多少件可达到2800万回款？",
+        "a": "每件零售比回收多得25万，补足1800万需要72件。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Giảm giá thanh lý",
+        "publisher": "Oracle",
+        "url": "https://docs.oracle.com/en/industries/retail/retail-pricing-cloud/latest/rprcl/clearance-overview.htm",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Clearance overview",
+        "publisher": "Oracle",
+        "url": "https://docs.oracle.com/en/industries/retail/retail-pricing-cloud/latest/rprcl/clearance-overview.htm",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "清仓降价概述",
+        "publisher": "Oracle",
+        "url": "https://docs.oracle.com/en/industries/retail/retail-pricing-cloud/latest/rprcl/clearance-overview.htm",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Bán bao nhiêu áo ở giá 350.000 đồng để thu ngang 28 triệu?",
+      "options": [
+        "60",
+        "72",
+        "65",
+        "80"
+      ],
+      "correctIndex": 1,
+      "explanation": "Mỗi áo bán lẻ mang thêm 250.000 đồng so với thu hồi. Cần bù 18 triệu đồng nên phải bán 72 chiếc.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "How many coats at 350,000 match 28 million in proceeds?",
+      "options": [
+        "60",
+        "72",
+        "65",
+        "80"
+      ],
+      "correctIndex": 1,
+      "explanation": "Each retail sale adds 250,000 over recovery value. Closing an 18 million gap takes 72 sales.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "以35万出售多少件可达到2800万回款？",
+      "options": [
+        "60件",
+        "72件",
+        "65件",
+        "80件"
+      ],
+      "correctIndex": 1,
+      "explanation": "每件零售比回收多得25万，补足1800万需要72件。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

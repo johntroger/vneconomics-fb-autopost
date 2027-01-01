@@ -1,0 +1,8 @@
+<p>An invoice looks nearly perfect except for one wrong digit in the order ID. Measure both character errors and exact field matches before deciding which values to use.</p>
+<h2>Count the minimum edits</h2>
+<p>Normalize reference and OCR text to Unicode NFC. Decide in advance how to treat spaces, case and punctuation. Compare the reference “ID 123” with “1D 13”. Including the space gives six reference characters. Replacing I with 1 and deleting 2 takes two edits, giving 2 divided by 6 or 33.3%. For Vietnamese names, preserve diacritics when spelling matters.</p>
+<h2>How to check</h2>
+<p>CER divides the minimum total substitutions, deletions and insertions by reference length. Pool pages by summing errors and reference characters separately before division. Report empty references separately to avoid division by zero. Sample tilted scans, faded receipts and clear prints. Check order IDs against the entire reference string and route mismatches for manual review.</p>
+
+<h2>Related reading</h2>
+<ul><li><a href="https://vneconomics.com/en/wer-nhan-dang-giong-noi/">Measuring AI transcription errors with word error rate</a></li><li><a href="https://vneconomics.com/en/ai-trich-xuat-hoa-don-kiem-tra/">AI Invoice Extraction: When Should a Human Check the Result?</a></li></ul>

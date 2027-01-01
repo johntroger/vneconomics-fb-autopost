@@ -1,0 +1,8 @@
+<p>Nhân viên kiểm thử trang đặt hàng 40 lần trong buổi sáng. Nếu văn phòng và khách dùng chung Wi-Fi, loại toàn bộ IP có thể làm biến mất cả lượt mua thật.</p>
+<h2>Đánh dấu lưu lượng từ mạng cần lọc</h2>
+<p>Với quyền chỉnh sửa thuộc tính, mở Quản trị, chọn Luồng dữ liệu và luồng web. Vào phần cấu hình thẻ, mở danh sách đầy đủ và chọn xác định lưu lượng nội bộ. Tạo quy tắc cho IP công cộng của mạng nhân viên, đặt traffic_type là internal. Xác minh cả đường ra của VPN nếu có. Quy tắc nhận diện mạng, không nhận diện chức danh người dùng.</p>
+<h2>Cách kiểm tra</h2>
+<p>Trong Bộ lọc dữ liệu, tạo bộ lọc lưu lượng nội bộ, chọn loại trừ đúng giá trị internal và để trạng thái Testing. Truy cập hai đường dẫn thử riêng từ Wi-Fi nhân viên và mạng di động ngoài VPN. Sau khi xử lý dữ liệu, xem đường dẫn, số sự kiện và chiều Test data filter name trong Khám phá. Chỉ chuyển sang Active khi đúng nhóm được đánh dấu. Sự kiện bị loại sau khi kích hoạt không thể khôi phục trong GA4. Với mạng dùng chung, cân nhắc lọc ở báo cáo.</p>
+
+<h2>Đọc thêm</h2>
+<ul><li><a href="https://vneconomics.com/ga4-do-luong-lien-mien/">GA4 có nhận ra khách khi họ sang tên miền thanh toán?</a></li><li><a href="https://vneconomics.com/luot-nhap-google-ads-phien-ga4/">Google Ads có 1.000 lượt nhấp, vì sao GA4 chỉ có 700 phiên?</a></li></ul>

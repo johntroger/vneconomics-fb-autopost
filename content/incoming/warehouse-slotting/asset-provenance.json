@@ -1,0 +1,10 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "Wide landscape 1.91:1 editorial illustration of isometric warehouse shelves, bright dotted short route to packing station, worker pushing trolley. Premium layered cut paper illustration, warm ivory navy teal coral amber, subtle grain, soft dimensional shadows. Center crop safe. No words, numbers, logos or watermark.",
+  "output": "images/warehouse-slotting-cover.webp",
+  "width": 1200,
+  "height": 630,
+  "quality": 83,
+  "bytes": 143352,
+  "format": "WebP"
+}
