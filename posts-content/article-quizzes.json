@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T07:20:01.481Z",
+  "updatedAt": "2027-01-01T07:45:04.776Z",
   "items": [
     {
       "slug": "y-nghia-thong-ke-tac-dong-thuc-te",
@@ -187,6 +187,53 @@
           "correctIndex": 1,
           "explanation": "4次替换加3次删除和2次插入，共9次，除以100得到9%。",
           "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
+      "slug": "warehouse-slotting",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "Warehouse Slotting giúp rút ngắn đường lấy hàng thế nào?",
+        "en": "How warehouse slotting shortens picking routes",
+        "zh": "怎样通过货位规划缩短仓库拣货路线？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Đổi vị trí trong ví dụ tiết kiệm bao nhiêu mét mỗi ngày?",
+          "options": [
+            "600 m",
+            "1.650 m",
+            "525 m",
+            "1.050 m"
+          ],
+          "correctIndex": 3,
+          "explanation": "Lấy 1.650 m trừ 600 m, đã tính cả lượt đi và về.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "How much daily walking does the swap save?",
+          "options": [
+            "600 m",
+            "1,650 m",
+            "525 m",
+            "1,050 m"
+          ],
+          "correctIndex": 3,
+          "explanation": "Subtract 600 metres from 1,650. Both figures include the return trip.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "调换货位后每天少走多少米？",
+          "options": [
+            "600米",
+            "1650米",
+            "525米",
+            "1050米"
+          ],
+          "correctIndex": 3,
+          "explanation": "1650米减去600米，两者都已包含返程。",
+          "diagnosticTag": "nham-lan-khai-niem"
         }
       }
     },
@@ -703,6 +750,53 @@
           ],
           "correctIndex": 2,
           "explanation": "完全否定匹配用方括号表示，增加其他词的查询仍可能符合投放条件。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
+      "slug": "ttft-chatbot",
+      "pillar_slug": "ai-cong-nghe",
+      "title": {
+        "vi": "TTFT là gì? Vì sao chatbot AI chậm hiện câu trả lời?",
+        "en": "Why does a chatbot take so long to start replying?",
+        "zh": "聊天机器人为何迟迟不开口？如何测量首个词元延迟？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "TTFT tại máy khách trong ví dụ là bao nhiêu?",
+          "options": [
+            "1,2 giây",
+            "0,3 giây",
+            "1,5 giây",
+            "3,7 giây"
+          ],
+          "correctIndex": 0,
+          "explanation": "Nội dung đầu tiên đến sau 1,2 giây. Mốc 1,5 giây đo thời gian đến khi người dùng nhìn thấy chữ.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "What is client TTFT here?",
+          "options": [
+            "1.2 seconds",
+            "0.3 seconds",
+            "1.5 seconds",
+            "3.7 seconds"
+          ],
+          "correctIndex": 0,
+          "explanation": "The client receives content at 1.2 seconds. The 1.5 second mark measures visibility.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "例子中客户端首个词元延迟是多少？",
+          "options": [
+            "1.2秒",
+            "0.3秒",
+            "1.5秒",
+            "3.7秒"
+          ],
+          "correctIndex": 0,
+          "explanation": "客户端在1.2秒时收到内容，1.5秒是用户看见文字的时刻。",
           "diagnosticTag": "bay-ky-thuat"
         }
       }
@@ -5784,6 +5878,53 @@
       }
     },
     {
+      "slug": "luot-nhap-bot-email",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "Email có nhiều lượt nhấp, bao nhiêu đến từ bot?",
+        "en": "How many email clicks come from bots?",
+        "zh": "邮件点击中有多少来自自动程序？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "560 người còn lại có chắc đều là người thật?",
+          "options": [
+            "Chưa thể xác nhận",
+            "Chắc chắn có",
+            "Đều là bot",
+            "Đều đã đăng ký"
+          ],
+          "correctIndex": 0,
+          "explanation": "Bộ lọc chỉ phân loại theo dấu hiệu. Cần xem thêm hành vi sau nhấp và kết quả đăng ký.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "Are all 560 remaining recipients verified humans?",
+          "options": [
+            "Still uncertain",
+            "Definitely yes",
+            "All are bots",
+            "All registered"
+          ],
+          "correctIndex": 0,
+          "explanation": "Filters infer activity from signals. Check subsequent engagement and confirmed signups as separate evidence.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "剩下的560人都能确认为真人吗？",
+          "options": [
+            "还不能确定",
+            "一定是",
+            "全是程序",
+            "全部已报名"
+          ],
+          "correctIndex": 0,
+          "explanation": "过滤器依据信号分类，还需参考后续互动和报名结果。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
       "slug": "luong-tu-hoa-mo-hinh-ai",
       "pillar_slug": "ai-cong-nghe",
       "title": {
@@ -8134,6 +8275,53 @@
       }
     },
     {
+      "slug": "giam-gia-thanh-ly",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "Giảm giá thanh lý hàng tồn kho bao nhiêu là hợp lý?",
+        "en": "How deep should a clearance markdown be?",
+        "zh": "库存清仓降价多少才合算？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Bán bao nhiêu áo ở giá 350.000 đồng để thu ngang 28 triệu?",
+          "options": [
+            "60",
+            "72",
+            "65",
+            "80"
+          ],
+          "correctIndex": 1,
+          "explanation": "Mỗi áo bán lẻ mang thêm 250.000 đồng so với thu hồi. Cần bù 18 triệu đồng nên phải bán 72 chiếc.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "How many coats at 350,000 match 28 million in proceeds?",
+          "options": [
+            "60",
+            "72",
+            "65",
+            "80"
+          ],
+          "correctIndex": 1,
+          "explanation": "Each retail sale adds 250,000 over recovery value. Closing an 18 million gap takes 72 sales.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "以35万出售多少件可达到2800万回款？",
+          "options": [
+            "60件",
+            "72件",
+            "65件",
+            "80件"
+          ],
+          "correctIndex": 1,
+          "explanation": "每件零售比回收多得25万，补足1800万需要72件。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
       "slug": "gia-han-thanh-toan-that-bai",
       "pillar_slug": "kinh-te-so",
       "title": {
@@ -8223,6 +8411,53 @@
           ],
           "correctIndex": 1,
           "explanation": "200次中有80次使用大写开头的标签。合并前须确认两者确属同一来源。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
+      "slug": "ga4-luu-luong-noi-bo",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "Cách loại trừ lưu lượng nội bộ khỏi GA4 an toàn",
+        "en": "How to exclude internal web traffic in GA4 safely",
+        "zh": "如何在GA4中安全排除内部网站流量？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Nên dùng trạng thái nào khi thử hai mạng?",
+          "options": [
+            "Active",
+            "Inactive",
+            "Xóa bộ lọc",
+            "Testing"
+          ],
+          "correctIndex": 3,
+          "explanation": "Testing cho phép xem sự kiện khớp mà vẫn giữ dữ liệu để đối chiếu.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "Which state allows a two-network trial?",
+          "options": [
+            "Active",
+            "Inactive",
+            "Delete the filter",
+            "Testing"
+          ],
+          "correctIndex": 3,
+          "explanation": "Testing labels matching events while preserving the data for comparison.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "测试两个网络时用什么状态？",
+          "options": [
+            "已激活",
+            "停用",
+            "删除过滤器",
+            "测试"
+          ],
+          "correctIndex": 3,
+          "explanation": "测试状态会标记匹配事件并保留数据，以便核对。",
           "diagnosticTag": "bay-ky-thuat"
         }
       }
@@ -8365,6 +8600,53 @@
           "correctIndex": 3,
           "explanation": "22000乘2000等于4400万越南盾。差额未必都能节省。",
           "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
+      "slug": "fill-rate-don-hang",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "Fill Rate là gì? Vì sao kho còn hàng mà đơn vẫn thiếu?",
+        "en": "What is fill rate and why can orders still be short?",
+        "zh": "仓库有货为何还缺件？三种订单满足率怎么算？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Nếu đơn A có hai dòng đủ và đơn B có một dòng thiếu, tỷ lệ dòng đủ là bao nhiêu?",
+          "options": [
+            "98%",
+            "50%",
+            "66,7%",
+            "100%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Có hai dòng đủ trong ba dòng đặt. Dòng cốc thiếu vẫn tính vào mẫu số.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "Two complete lines and one short line give what line fill rate?",
+          "options": [
+            "98%",
+            "50%",
+            "66.7%",
+            "100%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Two of three requested lines ship in full. The short line stays in the denominator.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "两行发齐一行缺货，行满足率是多少？",
+          "options": [
+            "98%",
+            "50%",
+            "66.7%",
+            "100%"
+          ],
+          "correctIndex": 2,
+          "explanation": "三行中有两行发齐，缺货行仍计入分母。",
+          "diagnosticTag": "nham-lan-khai-niem"
         }
       }
     },
@@ -9262,6 +9544,53 @@
       }
     },
     {
+      "slug": "ctr-google-giam",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "Vị trí Google không đổi, vì sao CTR vẫn giảm?",
+        "en": "Why Google CTR can fall at the same average position",
+        "zh": "谷歌搜索排名没变，点击率为何下降？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "CTR chung kỳ sau là bao nhiêu?",
+          "options": [
+            "6%",
+            "10%",
+            "3,6%",
+            "2%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Chia 90 lượt nhấp cho 2.500 lượt hiển thị. Trung bình cộng hai tỷ lệ bỏ qua quy mô từng nhóm.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "What is the new overall CTR?",
+          "options": [
+            "6%",
+            "10%",
+            "3.6%",
+            "2%"
+          ],
+          "correctIndex": 2,
+          "explanation": "Divide 90 clicks by 2,500 impressions. A simple mean gives both groups equal weight despite different volumes.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "次月总体点击率是多少？",
+          "options": [
+            "6%",
+            "10%",
+            "3.6%",
+            "2%"
+          ],
+          "correctIndex": 2,
+          "explanation": "90次点击除以2500次展示得到3.6%。简单平均会忽略两组展示量的差异。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
       "slug": "cross-docking",
       "pillar_slug": "kinh-te-so",
       "title": {
@@ -9915,6 +10244,53 @@
           ],
           "correctIndex": 2,
           "explanation": "36除以90等于40%，分母是实际接通的人数。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "cer-ocr",
+      "pillar_slug": "ai-cong-nghe",
+      "title": {
+        "vi": "Đánh giá OCR tiếng Việt bằng tỷ lệ lỗi ký tự CER",
+        "en": "How to evaluate OCR with character error rate",
+        "zh": "如何用字符错误率评估文字识别质量？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Có ba lỗi chèn trên mười ký tự chuẩn, CER là bao nhiêu?",
+          "options": [
+            "23,1%",
+            "30%",
+            "3%",
+            "0%"
+          ],
+          "correctIndex": 1,
+          "explanation": "Mẫu số là mười ký tự chuẩn, không phải mười ba ký tự mà OCR trả về.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "Three insertions for ten reference characters give what CER?",
+          "options": [
+            "23.1%",
+            "30%",
+            "3%",
+            "0%"
+          ],
+          "correctIndex": 1,
+          "explanation": "The denominator is the ten reference characters, even though OCR returned thirteen.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "标准文本十个字符，多插入三个字符，错误率是多少？",
+          "options": [
+            "23.1%",
+            "30%",
+            "3%",
+            "0%"
+          ],
+          "correctIndex": 1,
+          "explanation": "分母是标准文本的十个字符，识别结果的十三个字符不能作分母。",
           "diagnosticTag": "nham-lan-khai-niem"
         }
       }
@@ -11189,6 +11565,53 @@
       }
     },
     {
+      "slug": "ai-kiem-tra-rdd",
+      "pillar_slug": "nghien-cuu-khoa-hoc",
+      "title": {
+        "vi": "Dùng AI kiểm tra độ tin cậy của hồi quy gián đoạn RDD",
+        "en": "How to check a regression discontinuity design with AI",
+        "zh": "如何用人工智能辅助检验断点回归的可信度？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Giá trị p lớn trong kiểm định mật độ cho biết gì?",
+          "options": [
+            "Chắc chắn không có thao túng",
+            "Học bổng chắc chắn hiệu quả",
+            "Chưa đủ bằng chứng bác bỏ tính liên tục",
+            "Hai nhóm giống hệt nhau"
+          ],
+          "correctIndex": 2,
+          "explanation": "Kiểm định chỉ xem xét một dấu hiệu của thao túng và có thể thiếu lực để phát hiện chênh lệch nhỏ.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "What does a large density test p-value tell us?",
+          "options": [
+            "Manipulation is impossible",
+            "The award definitely works",
+            "Insufficient evidence against continuity",
+            "Both groups are identical"
+          ],
+          "correctIndex": 2,
+          "explanation": "The test examines one possible sign of manipulation and may lack power to detect small differences.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "密度检验的概率值较大意味着什么？",
+          "options": [
+            "绝无操纵",
+            "奖学金一定有效",
+            "拒绝连续性的证据不足",
+            "两组完全相同"
+          ],
+          "correctIndex": 2,
+          "explanation": "检验仅考察一种可能的操纵迹象，也可能缺乏检出微小差异的能力。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
       "slug": "ai-kaplan-meier",
       "pillar_slug": "nghien-cuu-khoa-hoc",
       "title": {
@@ -11325,6 +11748,53 @@
           ],
           "correctIndex": 2,
           "explanation": "B为0.346，高于C和A，Y是因变量。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
+      "slug": "ai-hoi-quy-gian-doan",
+      "pillar_slug": "nghien-cuu-khoa-hoc",
+      "title": {
+        "vi": "Dùng AI hỗ trợ phân tích hồi quy gián đoạn RDD bằng R",
+        "en": "AI-assisted regression discontinuity in R",
+        "zh": "用人工智能辅助在R中进行断点回归分析"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Kết quả này áp dụng trực tiếp cho nhóm nào?",
+          "options": [
+            "Mọi sinh viên",
+            "Chỉ người đạt 100",
+            "Toàn bộ người không nhận",
+            "Sinh viên sát mốc 80"
+          ],
+          "correctIndex": 3,
+          "explanation": "Bước nhảy so sánh hai giới hạn tại mốc 80. Suy rộng sang nhóm xa mốc cần thêm giả định.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "Who does the estimate directly describe?",
+          "options": [
+            "All students",
+            "Only perfect scorers",
+            "All nonrecipients",
+            "Students near 80"
+          ],
+          "correctIndex": 3,
+          "explanation": "The jump compares limits at 80. Extending the estimate farther away requires additional assumptions.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "该估计直接描述哪个群体？",
+          "options": [
+            "所有学生",
+            "仅满分学生",
+            "全部未获奖者",
+            "接近80分的学生"
+          ],
+          "correctIndex": 3,
+          "explanation": "估计比较80分处的左右极限，推广到远离门槛的人群需要额外假设。",
           "diagnosticTag": "bay-ky-thuat"
         }
       }
