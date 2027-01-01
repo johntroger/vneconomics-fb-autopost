@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T09:05:34.654Z",
+  "updatedAt": "2027-01-01T09:31:06.460Z",
   "items": [
     {
       "slug": "y-nghia-thong-ke-tac-dong-thuc-te",
@@ -3810,6 +3810,53 @@
       }
     },
     {
+      "slug": "tim-kiem-san-pham-bang-anh",
+      "pillar_slug": "ai-cong-nghe",
+      "title": {
+        "vi": "Tìm kiếm sản phẩm bằng hình ảnh hoạt động như thế nào?",
+        "en": "How visual product search turns a photo into recommendations",
+        "zh": "拍照搜商品是怎样工作的？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Mẫu số của Recall@5 trong ví dụ là gì?",
+          "options": [
+            "Năm kết quả đầu",
+            "Bốn mã phù hợp",
+            "Ba mã tìm được",
+            "Tổng số ảnh"
+          ],
+          "correctIndex": 1,
+          "explanation": "Recall đo phần sản phẩm phù hợp đã tìm lại được trong số tất cả sản phẩm phù hợp đã xác định.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "What is the denominator of Recall@5 here?",
+          "options": [
+            "Five results",
+            "Four relevant codes",
+            "Three retrieved matches",
+            "All photos"
+          ],
+          "correctIndex": 1,
+          "explanation": "Recall measures the share of all known relevant products recovered by the search.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "示例中前五名召回率的分母是什么？",
+          "options": [
+            "前五个结果",
+            "四个相关货号",
+            "找到的三个货号",
+            "全部照片"
+          ],
+          "correctIndex": 1,
+          "explanation": "召回率衡量所有已知相关商品中被找回的比例。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
       "slug": "tim-kiem-noi-bo-khong-co-ket-qua",
       "pillar_slug": "digital-marketing",
       "title": {
@@ -5314,6 +5361,53 @@
       }
     },
     {
+      "slug": "phu-phi-don-hang-nho",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "Vì sao ứng dụng giao đồ ăn thu phụ phí đơn hàng nhỏ?",
+        "en": "Why food delivery apps charge a small order fee",
+        "zh": "外卖平台为什么收小额订单附加费？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Thêm món 15.000 đồng và bỏ phụ phí 8.000 đồng làm tổng tiền thay đổi thế nào?",
+          "options": [
+            "Giảm 8.000 đồng",
+            "Không đổi",
+            "Tăng 7.000 đồng",
+            "Tăng 15.000 đồng"
+          ],
+          "correctIndex": 2,
+          "explanation": "Chi thêm 15.000 đồng nhưng tiết kiệm 8.000 đồng phí, chênh lệch ròng là 7.000 đồng.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "How does adding 15,000 and removing an 8,000 fee change the bill?",
+          "options": [
+            "Down 8,000",
+            "No change",
+            "Up 7,000",
+            "Up 15,000"
+          ],
+          "correctIndex": 2,
+          "explanation": "The extra item costs 15,000 and removes 8,000 in fees, leaving an increase of 7,000.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "加购1.5万并免除8000费用后总额怎样变化？",
+          "options": [
+            "减少8000",
+            "不变",
+            "增加7000",
+            "增加15000"
+          ],
+          "correctIndex": 2,
+          "explanation": "新增餐费减去免除的费用，净增加7000越南盾。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
       "slug": "phi-cong-thanh-toan",
       "pillar_slug": "kinh-te-so",
       "title": {
@@ -5779,6 +5873,53 @@
           ],
           "correctIndex": 3,
           "explanation": "8万的30%为24000，正好抵消新增运费。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "mua-chung-group-buying",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "Mua chung giúp giảm giá thế nào? Tính số đơn để đủ nhóm",
+        "en": "How group buying lowers prices and when an order breaks even",
+        "zh": "团购为何能降价？多少订单才能保本？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Cần bán bao nhiêu hộp để bù 540.000 đồng?",
+          "options": [
+            "30 hộp",
+            "36 hộp",
+            "40 hộp",
+            "15 hộp"
+          ],
+          "correctIndex": 1,
+          "explanation": "Lấy 540.000 chia 15.000 được 36 hộp, cao hơn ngưỡng nhận giá sỉ.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "How many boxes cover 540,000 dong?",
+          "options": [
+            "30 boxes",
+            "36 boxes",
+            "40 boxes",
+            "15 boxes"
+          ],
+          "correctIndex": 1,
+          "explanation": "Dividing 540,000 by 15,000 gives 36 boxes, above the wholesale threshold.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "要分摊54万固定成本需卖多少盒？",
+          "options": [
+            "30盒",
+            "36盒",
+            "40盒",
+            "15盒"
+          ],
+          "correctIndex": 1,
+          "explanation": "54万除以1.5万得到36盒，高于批发门槛。",
           "diagnosticTag": "nham-lan-khai-niem"
         }
       }
@@ -8792,6 +8933,53 @@
       }
     },
     {
+      "slug": "gio-gui-email-marketing",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "Gửi email marketing vào giờ nào? Cách thử trên chính tệp khách",
+        "en": "What time should you send marketing emails? Test your audience",
+        "zh": "营销邮件几点发送更有效？用自己的客户做测试"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Vì sao cần tính 48 giờ riêng từ mỗi lần gửi?",
+          "options": [
+            "Để tăng số người nhận",
+            "Để bỏ đơn buổi tối",
+            "Để xóa thư lỗi",
+            "Để hai nhóm có thời gian phản hồi bằng nhau"
+          ],
+          "correctIndex": 3,
+          "explanation": "Nếu cùng chốt lúc nửa đêm, người nhận buổi sáng có thêm 12 giờ để hành động.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "Why start the 48 hours at each send?",
+          "options": [
+            "More recipients",
+            "Exclude evening orders",
+            "Erase failed deliveries",
+            "Equal response time"
+          ],
+          "correctIndex": 3,
+          "explanation": "A shared midnight cutoff gives morning recipients twelve extra hours to act.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "为何分别从发送时刻起算48小时？",
+          "options": [
+            "增加人数",
+            "排除晚间订单",
+            "删除退信",
+            "保证反应时间相同"
+          ],
+          "correctIndex": 3,
+          "explanation": "若统一在午夜截止，早间组会多出十二小时。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
       "slug": "giam-gia-thanh-ly",
       "pillar_slug": "kinh-te-so",
       "title": {
@@ -8929,6 +9117,53 @@
           "correctIndex": 3,
           "explanation": "100个请求对应90辆可用车，至少还有10个请求无法满足。",
           "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "geo-experiment-quang-cao",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "Geo Experiment là gì? Đo doanh thu quảng cáo theo khu vực",
+        "en": "Geo experiments for measuring incremental advertising revenue",
+        "zh": "如何用地理实验衡量广告带来的增量销售额？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Vì sao không lấy toàn bộ 300 triệu đồng tăng trưởng?",
+          "options": [
+            "Nhóm đối chứng cũng tăng",
+            "Vì quảng cáo miễn phí",
+            "Vì doanh thu bằng lợi nhuận",
+            "Vì mọi tỉnh đều giống nhau"
+          ],
+          "correctIndex": 0,
+          "explanation": "Nhóm đối chứng tăng 180 triệu đồng, nên phần chênh lệch tăng trưởng là 120 triệu trong ví dụ.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "Why avoid crediting the entire 300 million increase?",
+          "options": [
+            "Controls also grew",
+            "Ads were free",
+            "Revenue equals profit",
+            "All markets are identical"
+          ],
+          "correctIndex": 0,
+          "explanation": "Control sales rose 180 million, leaving a difference in growth of 120 million.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "为什么不能把实验组增加的3亿全部归于广告？",
+          "options": [
+            "对照组也增长了",
+            "广告免费",
+            "收入等于利润",
+            "各地完全相同"
+          ],
+          "correctIndex": 0,
+          "explanation": "对照组增长1.8亿，两组增量相差1.2亿。",
+          "diagnosticTag": "bay-ky-thuat"
         }
       }
     },
@@ -9398,6 +9633,53 @@
           ],
           "correctIndex": 3,
           "explanation": "购买周期有助于区分季节性顾客和已失去兴趣的人。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
+      "slug": "edge-ai-thiet-bi",
+      "pillar_slug": "ai-cong-nghe",
+      "title": {
+        "vi": "Edge AI là gì? Khi nào nên chạy AI ngay trên thiết bị?",
+        "en": "Edge AI or cloud inference? When to run a model locally",
+        "zh": "边缘人工智能是什么？何时在设备上运行模型？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Chỉ số nào cho biết hệ thống có kịp gạt kiện?",
+          "options": [
+            "Thời gian từ chụp đến lệnh",
+            "Chỉ thời gian suy luận",
+            "Số tham số",
+            "Kích thước ảnh"
+          ],
+          "correctIndex": 0,
+          "explanation": "Hạn xử lý bao gồm chuẩn bị, truyền dữ liệu, suy luận và gửi lệnh cho thiết bị.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "Which measure tells you whether the gate can act in time?",
+          "options": [
+            "Capture-to-command time",
+            "Inference alone",
+            "Parameter count",
+            "Image dimensions"
+          ],
+          "correctIndex": 0,
+          "explanation": "The deadline includes preparation, communication, inference and command delivery.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "哪个指标能判断分拣是否及时？",
+          "options": [
+            "拍照至发出指令的时间",
+            "仅推理时间",
+            "参数量",
+            "图片大小"
+          ],
+          "correctIndex": 0,
+          "explanation": "完整时限包括准备、通信、推理和发送指令。",
           "diagnosticTag": "bay-ky-thuat"
         }
       }
@@ -11236,6 +11518,100 @@
       }
     },
     {
+      "slug": "buy-box-san-thuong-mai",
+      "pillar_slug": "kinh-te-so",
+      "title": {
+        "vi": "Buy Box là gì? Vì sao giá thấp nhất chưa chắc được ưu tiên?",
+        "en": "What is the Buy Box and why can the lowest price lose?",
+        "zh": "什么是购物车推荐报价？为什么最低标价未必胜出？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Vì sao B có thể hấp dẫn hơn A?",
+          "options": [
+            "Giá niêm yết thấp hơn",
+            "Cửa hàng có tên ngắn hơn",
+            "C hết hàng nên B chắc thắng",
+            "Tổng giá thấp hơn và giao sớm hơn"
+          ],
+          "correctIndex": 3,
+          "explanation": "Khách trả 470.000 đồng cho B và 490.000 đồng cho A. Điều kiện giao hàng cũng khác nhau.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "Why might B appeal more than A?",
+          "options": [
+            "Lower sticker price",
+            "Shorter store name",
+            "C being unavailable guarantees selection",
+            "Lower total and faster delivery"
+          ],
+          "correctIndex": 3,
+          "explanation": "B costs 470,000 delivered against 490,000 for A and has an earlier promised arrival.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "乙为什么可能比甲更吸引人？",
+          "options": [
+            "标价更低",
+            "店名更短",
+            "丙缺货就一定选乙",
+            "总价更低且更快送达"
+          ],
+          "correctIndex": 3,
+          "explanation": "乙含运费47万，甲为49万，承诺到达时间也不同。",
+          "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "breadcrumb-seo",
+      "pillar_slug": "digital-marketing",
+      "title": {
+        "vi": "Breadcrumb là gì? Cách tạo đường dẫn điều hướng hỗ trợ SEO",
+        "en": "How breadcrumbs help shoppers navigate a site and support SEO",
+        "zh": "面包屑导航是什么？如何兼顾浏览体验和搜索优化？"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Cấp ngay trước Mẫu A nên đưa khách đến đâu?",
+          "options": [
+            "Lịch sử trình duyệt",
+            "Trang thanh toán",
+            "Danh mục giày chạy bộ",
+            "Mã quảng cáo"
+          ],
+          "correctIndex": 2,
+          "explanation": "Cấp cha gần nhất giúp người xem so sánh các sản phẩm cùng loại.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "Where should the parent link above Model A lead?",
+          "options": [
+            "Browser history",
+            "Checkout",
+            "Running shoes category",
+            "Campaign code"
+          ],
+          "correctIndex": 2,
+          "explanation": "The nearest parent helps shoppers compare other products of the same type.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "甲款的直接上级链接应指向哪里？",
+          "options": [
+            "浏览历史",
+            "结账页",
+            "跑鞋分类",
+            "广告编号"
+          ],
+          "correctIndex": 2,
+          "explanation": "最近一级分类便于顾客比较同类商品。",
+          "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
       "slug": "brand-lift",
       "pillar_slug": "digital-marketing",
       "title": {
@@ -11984,6 +12360,53 @@
           "correctIndex": 0,
           "explanation": "把12次错误除以系统接受的600次预测。",
           "diagnosticTag": "bay-ky-thuat"
+        }
+      }
+    },
+    {
+      "slug": "ai-trong-so-iptw",
+      "pillar_slug": "nghien-cuu-khoa-hoc",
+      "title": {
+        "vi": "Dùng AI hỗ trợ tính trọng số IPTW và kiểm tra cân bằng bằng R",
+        "en": "AI-assisted IPTW and covariate balance checks in R",
+        "zh": "用人工智能辅助在R中计算逆概率权重并检查平衡"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Đối chứng có điểm xu hướng 0,8 nhận trọng số ATT bao nhiêu?",
+          "options": [
+            "1",
+            "0,25",
+            "4",
+            "5"
+          ],
+          "correctIndex": 2,
+          "explanation": "Chia 0,8 cho 0,2 được 4. Trọng số lớn hơn làm doanh nghiệp này ảnh hưởng nhiều hơn đến trung bình đối chứng.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "en": {
+          "prompt": "What ATT weight does a control with a score of 0.8 receive?",
+          "options": [
+            "1",
+            "0.25",
+            "4",
+            "5"
+          ],
+          "correctIndex": 2,
+          "explanation": "Dividing 0.8 by 0.2 gives four. Higher weights increase influence on the control mean.",
+          "diagnosticTag": "nham-lan-khai-niem"
+        },
+        "zh": {
+          "prompt": "得分0.8的对照企业获得多少ATT权重？",
+          "options": [
+            "1",
+            "0.25",
+            "4",
+            "5"
+          ],
+          "correctIndex": 2,
+          "explanation": "0.8除以0.2得到4，权重越大，对对照组均值的影响越大。",
+          "diagnosticTag": "nham-lan-khai-niem"
         }
       }
     },
@@ -13065,6 +13488,53 @@
           "correctIndex": 2,
           "explanation": "一减去0.619等于0.381，表示仍在风险集中的客户瞬时流失率相对降低的幅度。",
           "diagnosticTag": "nham-lan-khai-niem"
+        }
+      }
+    },
+    {
+      "slug": "ai-ghep-cap-psm",
+      "pillar_slug": "nghien-cuu-khoa-hoc",
+      "title": {
+        "vi": "Dùng AI hỗ trợ ghép cặp điểm xu hướng PSM bằng R",
+        "en": "AI-assisted propensity score matching in R",
+        "zh": "用人工智能辅助在R中进行倾向得分匹配"
+      },
+      "quiz": {
+        "vi": {
+          "prompt": "Vì sao 1.001 cặp chỉ cần 567 đối chứng khác nhau?",
+          "options": [
+            "Dữ liệu mất 434 dòng",
+            "Mọi công ty đều dùng AI",
+            "Mỗi cặp có ba bên",
+            "Có thể chọn lại một đối chứng"
+          ],
+          "correctIndex": 3,
+          "explanation": "Ghép có hoàn lại cho phép một đối chứng gần nhất phục vụ nhiều cặp. Khi tính trung bình, mỗi lần được chọn đều có trọng số.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "en": {
+          "prompt": "Why do 1,001 pairs use only 567 distinct controls?",
+          "options": [
+            "434 records disappeared",
+            "Every firm adopted",
+            "Each pair contains three firms",
+            "Controls can be reused"
+          ],
+          "correctIndex": 3,
+          "explanation": "Matching with replacement allows one control to serve several adopters. Its weight counts each selection.",
+          "diagnosticTag": "bay-ky-thuat"
+        },
+        "zh": {
+          "prompt": "为什么1001对只用了567家不同的对照？",
+          "options": [
+            "丢失434行",
+            "所有企业都采用了",
+            "每对有三家",
+            "允许重复选择"
+          ],
+          "correctIndex": 3,
+          "explanation": "有放回匹配允许一家对照企业服务多个采用者，权重记录被选次数。",
+          "diagnosticTag": "bay-ky-thuat"
         }
       }
     },
