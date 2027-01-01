@@ -1,0 +1,8 @@
+<p>A shopper writes “I want to change the shirt color before delivery”. A reviewer selects edit order. A larger model assigns 70% to editing, 25% to exchange and 5% to cancellation. What can a smaller model learn from the scores below first place?</p>
+<h2>Learn from the teacher distribution</h2>
+<p>A hard label identifies the selected class. A soft target tells the student that the teacher also sees similarities to an exchange request. Knowledge distillation can combine an objective matching human labels with another matching the teacher distribution. A temperature parameter can soften that distribution during training. The student may also inherit teacher mistakes.</p>
+<h2>How to check</h2>
+<p>Reserve a set of human-verified requests including ambiguous cases. On the same hardware compare the teacher, a student trained only on hard labels and a distilled student. Measure per-class F1, latency and cost per thousand requests. Add the costs of generating soft targets and training when estimating how long deployment savings take to recover the investment.</p>
+
+<h2>Related reading</h2>
+<ul><li><a href="https://vneconomics.com/en/chi-phi-ai-moi-tac-vu/">Does a cheaper AI model cost less per successful task?</a></li><li><a href="https://vneconomics.com/en/luong-tu-hoa-mo-hinh-ai/">How a seven-billion-parameter AI model can run on a laptop</a></li></ul>

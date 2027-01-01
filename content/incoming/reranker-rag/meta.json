@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "reranker-rag",
+  "pillar_slug": "ai-cong-nghe",
+  "published_at": "2027-01-01T14:17:31+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "RAG tìm đúng tài liệu nhưng AI trả lời sai, có cần reranker?",
+    "en": "When does a RAG system need a reranker?",
+    "zh": "检索到正确文档却答错，何时需要重排模型？"
+  },
+  "excerpt": {
+    "vi": "Kiểm tra thứ hạng đoạn trích trong RAG, so Recall@K và nDCG trước khi thêm mô hình xếp hạng lại vào hệ thống hỏi đáp.",
+    "en": "Check passage ranks, Recall@K and nDCG before adding a cross-encoder to a retrieval-augmented question answering system.",
+    "zh": "检查检索增强生成中的段落排名，比较召回率与归一化折损累计增益，再判断是否需要增加重排步骤。"
+  },
+  "tldr": {
+    "vi": "Khách hỏi thời hạn đổi giày thanh lý. Hệ thống tìm được quy định riêng cho hàng thanh lý ở vị trí thứ tám, nhưng chỉ gửi ba đoạn đầu cho mô hình trả lời. Câu trả lời có thể đúng với hàng thường và sai với đôi giày này.",
+    "en": "A shopper asks about the return window for clearance shoes. The system retrieves the clearance policy in eighth place but sends only the top three passages to the answer model. The response may be accurate for regular stock and wrong for this pair.",
+    "zh": "顾客询问清仓鞋的换货期限。系统找到了清仓商品专用规则，却排在第八位，回答模型只收到前三段。结果可能适用于普通商品，却不适用于这双鞋。"
+  },
+  "seo": {
+    "title": {
+      "vi": "RAG tìm đúng tài liệu nhưng AI trả lời sai, có cần reranker?",
+      "en": "When does a RAG system need a reranker?",
+      "zh": "检索到正确文档却答错，何时需要重排模型？"
+    },
+    "description": {
+      "vi": "Kiểm tra thứ hạng đoạn trích trong RAG, so Recall@K và nDCG trước khi thêm mô hình xếp hạng lại vào hệ thống hỏi đáp.",
+      "en": "Check passage ranks, Recall@K and nDCG before adding a cross-encoder to a retrieval-augmented question answering system.",
+      "zh": "检查检索增强生成中的段落排名，比较召回率与归一化折损累计增益，再判断是否需要增加重排步骤。"
+    }
+  },
+  "featured_image": {
+    "file": "reranker-rag-cover.webp",
+    "alt": {
+      "vi": "Robot đưa thẻ tài liệu có ngôi sao lên đầu danh sách",
+      "en": "Robot moving a starred document card to the top of a list",
+      "zh": "机器人把带星号的文档卡片移到列表首位"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Chỉ xếp hạng lại 20 ứng viên có thể sửa bao nhiêu trong năm câu thiếu đoạn đúng?",
+        "a": "Bộ xếp hạng chỉ đổi thứ tự các đoạn đã lấy được, nên không thể bổ sung đoạn bị thiếu."
+      }
+    ],
+    "en": [
+      {
+        "q": "How many of the five missing passages can reranking the same candidates recover?",
+        "a": "Reordering existing passages cannot add evidence missing from the candidate set."
+      }
+    ],
+    "zh": [
+      {
+        "q": "只重新排列原有候选段落能找回五个缺失段落中的几个？",
+        "a": "重排只能改变已有段落的顺序，无法补入未检索到的证据。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Truy xuất và xếp hạng lại",
+        "publisher": "Sentence Transformers",
+        "url": "https://www.sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "Điểm nDCG",
+        "publisher": "scikit-learn",
+        "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.ndcg_score.html",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Retrieve and re-rank",
+        "publisher": "Sentence Transformers",
+        "url": "https://www.sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "nDCG score",
+        "publisher": "scikit-learn",
+        "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.ndcg_score.html",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "检索与重排",
+        "publisher": "Sentence Transformers",
+        "url": "https://www.sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "归一化折损累计增益",
+        "publisher": "scikit-learn",
+        "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.ndcg_score.html",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Chỉ xếp hạng lại 20 ứng viên có thể sửa bao nhiêu trong năm câu thiếu đoạn đúng?",
+      "options": [
+        "0",
+        "3",
+        "5",
+        "20"
+      ],
+      "correctIndex": 0,
+      "explanation": "Bộ xếp hạng chỉ đổi thứ tự các đoạn đã lấy được, nên không thể bổ sung đoạn bị thiếu.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "How many of the five missing passages can reranking the same candidates recover?",
+      "options": [
+        "0",
+        "3",
+        "5",
+        "20"
+      ],
+      "correctIndex": 0,
+      "explanation": "Reordering existing passages cannot add evidence missing from the candidate set.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "只重新排列原有候选段落能找回五个缺失段落中的几个？",
+      "options": [
+        "0",
+        "3",
+        "5",
+        "20"
+      ],
+      "correctIndex": 0,
+      "explanation": "重排只能改变已有段落的顺序，无法补入未检索到的证据。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

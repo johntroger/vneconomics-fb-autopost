@@ -1,0 +1,10 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "Wide 1.91:1 editorial illustration, Small robot reordering document cards to bring a relevant star marked page to the top. Premium layered cut paper illustration, warm ivory backdrop navy teal coral amber, subtle grain, soft dimensional shadows. Center crop safe. No lettering, numbers, logos or watermark.",
+  "output": "images/reranker-rag-cover.webp",
+  "width": 1200,
+  "height": 630,
+  "quality": 88,
+  "bytes": 144706,
+  "format": "WebP"
+}

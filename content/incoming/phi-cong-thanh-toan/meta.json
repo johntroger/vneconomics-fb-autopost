@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "phi-cong-thanh-toan",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2027-01-01T14:17:31+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Phí cổng thanh toán cố định hay theo phần trăm rẻ hơn?",
+    "en": "Flat fee or percentage pricing for a payment gateway?",
+    "zh": "支付网关按笔收费还是按比例收费更划算？"
+  },
+  "excerpt": {
+    "vi": "Tìm giá trị giao dịch hòa vốn giữa hai biểu phí giả định rồi kiểm tra ảnh hưởng của phí hoàn tiền và quy mô đơn hàng.",
+    "en": "Find the transaction value where two sample fee schedules meet and test how refunds and order size change total processing costs.",
+    "zh": "通过两组假设费率计算交易金额平衡点，再检验退款费用和订单金额结构对总成本的影响。"
+  },
+  "tldr": {
+    "vi": "Một cửa hàng bán cả phụ kiện giá thấp lẫn thiết bị giá cao. Cổng A thu 3.000 đồng mỗi giao dịch thành công, cổng B thu 1,5% giá trị giao dịch. Đây là hai biểu phí giả định để thử trên dữ liệu đơn hàng.",
+    "en": "A shop sells low-priced accessories and expensive devices. Gateway A charges 3,000 dong per successful transaction. Gateway B charges 1.5% of transaction value. These hypothetical prices let the shop test its order mix.",
+    "zh": "一家商店同时销售低价配件和高价设备。假设甲网关每笔成功交易收3000越南盾，乙收交易额的1.5%。可以用这两种假设报价测试实际订单组合。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Phí cổng thanh toán cố định hay theo phần trăm rẻ hơn?",
+      "en": "Flat fee or percentage pricing for a payment gateway?",
+      "zh": "支付网关按笔收费还是按比例收费更划算？"
+    },
+    "description": {
+      "vi": "Tìm giá trị giao dịch hòa vốn giữa hai biểu phí giả định rồi kiểm tra ảnh hưởng của phí hoàn tiền và quy mô đơn hàng.",
+      "en": "Find the transaction value where two sample fee schedules meet and test how refunds and order size change total processing costs.",
+      "zh": "通过两组假设费率计算交易金额平衡点，再检验退款费用和订单金额结构对总成本的影响。"
+    }
+  },
+  "featured_image": {
+    "file": "phi-cong-thanh-toan-cover.webp",
+    "alt": {
+      "vi": "Người bán so thẻ thanh toán với tiền xu và dấu phần trăm",
+      "en": "Merchant comparing a payment card with coins and a percent sign",
+      "zh": "商家比较支付卡、硬币和百分号"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Giá trị nào khiến hai phí giao dịch ban đầu bằng nhau?",
+        "a": "Lấy 1,5% của 200.000 đồng được 3.000 đồng, đúng bằng phí cố định."
+      }
+    ],
+    "en": [
+      {
+        "q": "Which transaction value makes the initial fees equal?",
+        "a": "Taking 1.5% of 200,000 gives 3,000 dong, equal to the flat fee."
+      }
+    ],
+    "zh": [
+      {
+        "q": "初始交易费在哪个金额相等？",
+        "a": "20万越南盾乘以1.5%等于固定费用3000越南盾。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Phí giao dịch",
+        "publisher": "Stripe",
+        "url": "https://stripe.com/resources/more/transaction-fees",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Transaction fees",
+        "publisher": "Stripe",
+        "url": "https://stripe.com/resources/more/transaction-fees",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "交易费用",
+        "publisher": "Stripe",
+        "url": "https://stripe.com/resources/more/transaction-fees",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Giá trị nào khiến hai phí giao dịch ban đầu bằng nhau?",
+      "options": [
+        "80.000 đồng",
+        "500.000 đồng",
+        "200.000 đồng",
+        "164.000 đồng"
+      ],
+      "correctIndex": 2,
+      "explanation": "Lấy 1,5% của 200.000 đồng được 3.000 đồng, đúng bằng phí cố định.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "Which transaction value makes the initial fees equal?",
+      "options": [
+        "80,000 dong",
+        "500,000 dong",
+        "200,000 dong",
+        "164,000 dong"
+      ],
+      "correctIndex": 2,
+      "explanation": "Taking 1.5% of 200,000 gives 3,000 dong, equal to the flat fee.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "初始交易费在哪个金额相等？",
+      "options": [
+        "8万越南盾",
+        "50万越南盾",
+        "20万越南盾",
+        "16.4万越南盾"
+      ],
+      "correctIndex": 2,
+      "explanation": "20万越南盾乘以1.5%等于固定费用3000越南盾。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

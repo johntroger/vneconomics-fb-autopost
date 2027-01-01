@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ai-event-study",
+  "pillar_slug": "nghien-cuu-khoa-hoc",
+  "published_at": "2027-01-01T14:17:31+07:00",
+  "reading_minutes": 5,
+  "title": {
+    "vi": "Dùng AI đọc Event Study để đánh giá tác động theo tháng",
+    "en": "Reading a monthly event study with AI and fixest",
+    "zh": "用人工智能解读事件研究中的逐月变化"
+  },
+  "excerpt": {
+    "vi": "Chạy Event Study bằng fixest, chọn tháng tham chiếu, đọc khoảng tin cậy 95% và kiểm định chung các hệ số trước khi triển khai chatbot.",
+    "en": "Choose a reference month, read pointwise intervals and test pre-treatment coefficients jointly in a simulated chatbot rollout.",
+    "zh": "使用固定效应模型选择参照月份，解读逐点置信区间，并联合检验聊天机器人上线前的系数。"
+  },
+  "tldr": {
+    "vi": "Ước lượng DiD bình quân là 23,42 triệu đồng mỗi cửa hàng mỗi tháng. Vì sao điểm đầu tiên sau triển khai chỉ là 15,35 triệu, còn điểm cuối gần 36 triệu? Hãy kiểm tra mốc so sánh trước khi nhờ AI mô tả diễn biến.",
+    "en": "The average DiD estimate is 23.42 million dong per store per month. Why is the first rollout estimate only 15.35 million while the last approaches 36 million? Check the comparison period before asking AI to explain the pattern.",
+    "zh": "双重差分的月均估计为每店2342万越南盾。为什么上线首月只有约1535万，最后一个月却接近3600万？请人工智能解释之前，先检查比较基准。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Dùng AI đọc Event Study để đánh giá tác động theo tháng",
+      "en": "Reading a monthly event study with AI and fixest",
+      "zh": "用人工智能解读事件研究中的逐月变化"
+    },
+    "description": {
+      "vi": "Chạy Event Study bằng fixest, chọn tháng tham chiếu, đọc khoảng tin cậy 95% và kiểm định chung các hệ số trước khi triển khai chatbot.",
+      "en": "Choose a reference month, read pointwise intervals and test pre-treatment coefficients jointly in a simulated chatbot rollout.",
+      "zh": "使用固定效应模型选择参照月份，解读逐点置信区间，并联合检验聊天机器人上线前的系数。"
+    }
+  },
+  "featured_image": {
+    "file": "ai-event-study-cover.webp",
+    "alt": {
+      "vi": "Nhà nghiên cứu đánh dấu lịch triển khai cạnh biểu đồ hệ số theo tháng",
+      "en": "Researcher marking a launch date next to monthly coefficient estimates",
+      "zh": "研究人员在月度系数图旁标记上线日期"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [
+    {
+      "file": "ai-event-study-model.webp",
+      "alt": {
+        "vi": "Hệ số theo tháng so với k = −1, triệu đồng. Thanh dọc là khoảng tin cậy 95% từng điểm.",
+        "en": "Monthly estimates relative to k = −1 in millions of dong with pointwise 95% intervals.",
+        "zh": "相对于上线前一个月的系数及逐点95%置信区间，单位为百万越南盾。"
+      },
+      "caption": {
+        "vi": "Hệ số theo tháng so với k = −1, triệu đồng. Thanh dọc là khoảng tin cậy 95% từng điểm.",
+        "en": "Monthly estimates relative to k = −1 in millions of dong with pointwise 95% intervals.",
+        "zh": "相对于上线前一个月的系数及逐点95%置信区间，单位为百万越南盾。"
+      }
+    }
+  ],
+  "faq": {
+    "vi": [
+      {
+        "q": "Tháng nào được chọn làm mốc tham chiếu?",
+        "a": "Tháng 13 là k = 0 nên tháng ngay trước đó, tháng 12, là k = −1."
+      }
+    ],
+    "en": [
+      {
+        "q": "Which calendar month is the reference?",
+        "a": "Month 13 is k = 0, making the previous month, month 12, the reference at k = −1."
+      }
+    ],
+    "zh": [
+      {
+        "q": "哪个月是参照期？",
+        "a": "第13个月是相对时间零，因此前一个月即第12个月为参照。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Ước lượng hiệu ứng cố định",
+        "publisher": "fixest",
+        "url": "https://lrberge.github.io/fixest/reference/feols.html",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "Sai số chuẩn",
+        "publisher": "fixest",
+        "url": "https://lrberge.github.io/fixest/articles/standard_errors.html",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "Kiểm định Wald",
+        "publisher": "fixest",
+        "url": "https://lrberge.github.io/fixest/reference/wald.html",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Fixed effects estimation",
+        "publisher": "fixest",
+        "url": "https://lrberge.github.io/fixest/reference/feols.html",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "Standard errors",
+        "publisher": "fixest",
+        "url": "https://lrberge.github.io/fixest/articles/standard_errors.html",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "Wald test",
+        "publisher": "fixest",
+        "url": "https://lrberge.github.io/fixest/reference/wald.html",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "固定效应估计",
+        "publisher": "fixest",
+        "url": "https://lrberge.github.io/fixest/reference/feols.html",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "标准误",
+        "publisher": "fixest",
+        "url": "https://lrberge.github.io/fixest/articles/standard_errors.html",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "瓦尔德检验",
+        "publisher": "fixest",
+        "url": "https://lrberge.github.io/fixest/reference/wald.html",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Tháng nào được chọn làm mốc tham chiếu?",
+      "options": [
+        "Tháng 13",
+        "Tháng 1",
+        "Tháng 12",
+        "Tháng 24"
+      ],
+      "correctIndex": 2,
+      "explanation": "Tháng 13 là k = 0 nên tháng ngay trước đó, tháng 12, là k = −1.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "Which calendar month is the reference?",
+      "options": [
+        "Month 13",
+        "Month 1",
+        "Month 12",
+        "Month 24"
+      ],
+      "correctIndex": 2,
+      "explanation": "Month 13 is k = 0, making the previous month, month 12, the reference at k = −1.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "哪个月是参照期？",
+      "options": [
+        "第13个月",
+        "第1个月",
+        "第12个月",
+        "第24个月"
+      ],
+      "correctIndex": 2,
+      "explanation": "第13个月是相对时间零，因此前一个月即第12个月为参照。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

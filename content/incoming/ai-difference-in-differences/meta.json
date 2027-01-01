@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ai-difference-in-differences",
+  "pillar_slug": "nghien-cuu-khoa-hoc",
+  "published_at": "2027-01-01T14:17:31+07:00",
+  "reading_minutes": 5,
+  "title": {
+    "vi": "Dùng AI hỗ trợ phân tích khác biệt kép DiD với R",
+    "en": "AI-assisted difference-in-differences with R",
+    "zh": "用人工智能辅助在R中进行双重差分分析"
+  },
+  "excerpt": {
+    "vi": "Đo thay đổi doanh thu sau triển khai chatbot bằng dữ liệu 100 cửa hàng, kiểm tra giả định xu hướng song song và sai số chuẩn phân cụm.",
+    "en": "Estimate a revenue change after chatbot rollout using 100 simulated stores, assess parallel trends and cluster standard errors by store.",
+    "zh": "利用一百家模拟门店的数据估计聊天机器人上线后的收入变化，检查平行趋势假设和门店聚类标准误。"
+  },
+  "tldr": {
+    "vi": "Sau khi triển khai chatbot, doanh thu bình quân của nhóm cửa hàng thử nghiệm tăng 36,13 triệu đồng mỗi tháng. Trong cùng thời gian nhóm đối chứng cũng tăng 12,71 triệu. Trước khi yêu cầu AI viết kết luận, hãy tự tính phần chênh lệch giữa hai mức tăng.",
+    "en": "Average monthly revenue rose by 36.13 million dong in stores adopting a chatbot. Over the same period the comparison group gained 12.71 million. Before asking AI for a conclusion, calculate the difference between those two changes.",
+    "zh": "上线聊天机器人后，试点门店月均收入增加3613万越南盾。同期对照组也增加1271万越南盾。请人工智能撰写结论之前，先计算两组增量之差。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Dùng AI hỗ trợ phân tích khác biệt kép DiD với R",
+      "en": "AI-assisted difference-in-differences with R",
+      "zh": "用人工智能辅助在R中进行双重差分分析"
+    },
+    "description": {
+      "vi": "Đo thay đổi doanh thu sau triển khai chatbot bằng dữ liệu 100 cửa hàng, kiểm tra giả định xu hướng song song và sai số chuẩn phân cụm.",
+      "en": "Estimate a revenue change after chatbot rollout using 100 simulated stores, assess parallel trends and cluster standard errors by store.",
+      "zh": "利用一百家模拟门店的数据估计聊天机器人上线后的收入变化，检查平行趋势假设和门店聚类标准误。"
+    }
+  },
+  "featured_image": {
+    "file": "ai-difference-in-differences-cover.webp",
+    "alt": {
+      "vi": "Hai cửa hàng với biểu tượng chatbot và đường doanh thu tách dần",
+      "en": "Two stores, a chatbot symbol and diverging revenue lines",
+      "zh": "两家商店旁有聊天机器人图标和逐渐分开的收入曲线"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [
+    {
+      "file": "ai-difference-in-differences-model.webp",
+      "alt": {
+        "vi": "Doanh thu tháng bình quân, triệu đồng. D=1 triển khai từ tháng 13, D=0 là đối chứng.",
+        "en": "Average monthly revenue in millions of dong. D=1 adopts in month 13, D=0 is the comparison group.",
+        "zh": "月均收入，单位百万越南盾。试点组从第13个月上线，对照组没有上线。"
+      },
+      "caption": {
+        "vi": "Doanh thu tháng bình quân, triệu đồng. D=1 triển khai từ tháng 13, D=0 là đối chứng.",
+        "en": "Average monthly revenue in millions of dong. D=1 adopts in month 13, D=0 is the comparison group.",
+        "zh": "月均收入，单位百万越南盾。试点组从第13个月上线，对照组没有上线。"
+      }
+    }
+  ],
+  "faq": {
+    "vi": [
+      {
+        "q": "Vì sao ước lượng DiD nhỏ hơn mức tăng của nhóm dùng chatbot?",
+        "a": "Nhóm đối chứng cũng tăng doanh thu. DiD lấy chênh lệch giữa hai mức thay đổi trong cùng kỳ."
+      }
+    ],
+    "en": [
+      {
+        "q": "Why is the DiD estimate smaller than the gain in adopting stores?",
+        "a": "Comparison stores also gained revenue. DiD subtracts their change over the same period."
+      }
+    ],
+    "zh": [
+      {
+        "q": "为什么双重差分估计小于试点组自身的增量？",
+        "a": "对照组的收入也有增长，双重差分扣除了同期对照组的变化。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Giả định trong DiD",
+        "publisher": "World Bank",
+        "url": "https://blogs.worldbank.org/en/impactevaluations/when-your-difference-differences-has-too-many-differences",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "Ước lượng hiệu ứng cố định",
+        "publisher": "fixest",
+        "url": "https://lrberge.github.io/fixest/reference/feols.html",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "Sai số chuẩn",
+        "publisher": "fixest",
+        "url": "https://lrberge.github.io/fixest/articles/standard_errors.html",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "DiD assumptions",
+        "publisher": "World Bank",
+        "url": "https://blogs.worldbank.org/en/impactevaluations/when-your-difference-differences-has-too-many-differences",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "Fixed effects estimation",
+        "publisher": "fixest",
+        "url": "https://lrberge.github.io/fixest/reference/feols.html",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "Standard errors",
+        "publisher": "fixest",
+        "url": "https://lrberge.github.io/fixest/articles/standard_errors.html",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "双重差分假设",
+        "publisher": "World Bank",
+        "url": "https://blogs.worldbank.org/en/impactevaluations/when-your-difference-differences-has-too-many-differences",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "固定效应估计",
+        "publisher": "fixest",
+        "url": "https://lrberge.github.io/fixest/reference/feols.html",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "标准误",
+        "publisher": "fixest",
+        "url": "https://lrberge.github.io/fixest/articles/standard_errors.html",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Vì sao ước lượng DiD nhỏ hơn mức tăng của nhóm dùng chatbot?",
+      "options": [
+        "Đã trừ toàn bộ doanh thu",
+        "Chỉ xét tháng 13",
+        "Đã bỏ nhóm đối chứng",
+        "Đã trừ mức tăng của nhóm đối chứng"
+      ],
+      "correctIndex": 3,
+      "explanation": "Nhóm đối chứng cũng tăng doanh thu. DiD lấy chênh lệch giữa hai mức thay đổi trong cùng kỳ.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "Why is the DiD estimate smaller than the gain in adopting stores?",
+      "options": [
+        "It subtracts all revenue",
+        "It uses only month 13",
+        "It drops comparison stores",
+        "It subtracts the comparison group gain"
+      ],
+      "correctIndex": 3,
+      "explanation": "Comparison stores also gained revenue. DiD subtracts their change over the same period.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "为什么双重差分估计小于试点组自身的增量？",
+      "options": [
+        "扣除了所有收入",
+        "只看第13个月",
+        "删除了对照组",
+        "扣除了对照组的增量"
+      ],
+      "correctIndex": 3,
+      "explanation": "对照组的收入也有增长，双重差分扣除了同期对照组的变化。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

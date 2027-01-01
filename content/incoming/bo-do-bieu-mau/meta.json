@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "bo-do-bieu-mau",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2027-01-01T14:17:31+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Khách bỏ dở biểu mẫu ở đâu? Đo tỷ lệ hoàn thành từng bước",
+    "en": "Where do visitors abandon your form?",
+    "zh": "访客在哪一步放弃填写表单？"
+  },
+  "excerpt": {
+    "vi": "Theo dõi lượt bắt đầu, lỗi nhập liệu và xác nhận từ máy chủ để tìm bước khiến khách rời biểu mẫu mà vẫn bảo vệ thông tin cá nhân.",
+    "en": "Track starts, validation errors and server confirmations to locate form friction without collecting the values visitors type.",
+    "zh": "结合填写开始、字段错误和服务器确认，定位表单流失环节，同时避免采集访客填写的个人内容。"
+  },
+  "tldr": {
+    "vi": "Một biểu mẫu đăng ký tư vấn nhận 600 lượt bắt đầu và 360 hồ sơ thành công. Muốn biết có nên bỏ ô số điện thoại hay không, hãy tìm xem người dùng gặp khó khăn ở bước nào trước khi sửa.",
+    "en": "A consultation form records 600 starts and 360 successful registrations. Before removing the phone field, find out where people struggle along the way.",
+    "zh": "咨询表单有600次开始填写，最终成功提交360份。决定是否删除电话号码字段之前，先找出用户在哪一步遇到了困难。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Khách bỏ dở biểu mẫu ở đâu? Đo tỷ lệ hoàn thành từng bước",
+      "en": "Where do visitors abandon your form?",
+      "zh": "访客在哪一步放弃填写表单？"
+    },
+    "description": {
+      "vi": "Theo dõi lượt bắt đầu, lỗi nhập liệu và xác nhận từ máy chủ để tìm bước khiến khách rời biểu mẫu mà vẫn bảo vệ thông tin cá nhân.",
+      "en": "Track starts, validation errors and server confirmations to locate form friction without collecting the values visitors type.",
+      "zh": "结合填写开始、字段错误和服务器确认，定位表单流失环节，同时避免采集访客填写的个人内容。"
+    }
+  },
+  "featured_image": {
+    "file": "bo-do-bieu-mau-cover.webp",
+    "alt": {
+      "vi": "Khách dừng ở một trường cảnh báo màu cam trong biểu mẫu",
+      "en": "Visitor pausing at a highlighted field in a web form",
+      "zh": "访客在带有橙色提示的表单字段前停下"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Tỷ lệ bỏ dở khi có 360 lượt thành công trên 600 lượt bắt đầu là bao nhiêu?",
+        "a": "Có 240 lượt chưa hoàn tất trong 600 lượt bắt đầu, tương đương 40%."
+      }
+    ],
+    "en": [
+      {
+        "q": "What is abandonment with 360 successes from 600 starts?",
+        "a": "There are 240 incomplete attempts out of 600 starts, giving 40%."
+      }
+    ],
+    "zh": [
+      {
+        "q": "600次开始填写，360次成功，放弃率是多少？",
+        "a": "600次中有240次未完成，占40%。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Sự kiện tự động",
+        "publisher": "Google Analytics",
+        "url": "https://support.google.com/analytics/answer/9234069",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Automatically collected events",
+        "publisher": "Google Analytics",
+        "url": "https://support.google.com/analytics/answer/9234069",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "自动收集的事件",
+        "publisher": "Google Analytics",
+        "url": "https://support.google.com/analytics/answer/9234069",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Tỷ lệ bỏ dở khi có 360 lượt thành công trên 600 lượt bắt đầu là bao nhiêu?",
+      "options": [
+        "40%",
+        "60%",
+        "20%",
+        "65%"
+      ],
+      "correctIndex": 0,
+      "explanation": "Có 240 lượt chưa hoàn tất trong 600 lượt bắt đầu, tương đương 40%.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "What is abandonment with 360 successes from 600 starts?",
+      "options": [
+        "40%",
+        "60%",
+        "20%",
+        "65%"
+      ],
+      "correctIndex": 0,
+      "explanation": "There are 240 incomplete attempts out of 600 starts, giving 40%.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "600次开始填写，360次成功，放弃率是多少？",
+      "options": [
+        "40%",
+        "60%",
+        "20%",
+        "65%"
+      ],
+      "correctIndex": 0,
+      "explanation": "600次中有240次未完成，占40%。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

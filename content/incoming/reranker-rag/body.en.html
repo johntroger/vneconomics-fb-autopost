@@ -1,0 +1,8 @@
+<p>A shopper asks about the return window for clearance shoes. The system retrieves the clearance policy in eighth place but sends only the top three passages to the answer model. The response may be accurate for regular stock and wrong for this pair.</p>
+<h2>Measure retrieval and ranking separately</h2>
+<p>Suppose each of 50 questions has exactly one labeled relevant passage. With 20 candidates per question, retrieval finds the passage for 45 questions. Mean Recall@20 is 90%. Initially only 30 questions have the right passage in the first three positions. A cross-encoder scores each question and passage together, raising that count to 40. Recall@3 rises from 60% to 80%.</p>
+<h2>How to check</h2>
+<p>Keep candidate sets fixed for the comparison. Add nDCG@3 when reviewers grade relevance and want to reward useful passages near the top. For the five questions missing evidence altogether, check source coverage and chunk boundaries. Score final answers, citations and latency separately. If sufficient evidence reaches the model and answers still fail, examine how it uses context.</p>
+
+<h2>Related reading</h2>
+<ul><li><a href="https://vneconomics.com/en/tim-kiem-ngu-nghia/">Does semantic search beat keywords for product discovery?</a></li><li><a href="https://vneconomics.com/en/chia-doan-tai-lieu-rag/">RAG chunking: Can your AI retrieve the whole rule?</a></li></ul>

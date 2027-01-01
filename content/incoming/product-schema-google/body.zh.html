@@ -1,0 +1,22 @@
+<p>顾客在鞋子页面看到价格为89万越南盾，80次评分的平均分为4.6，搜索结果却只有标题。添加代码之前，先核对页面与结构化数据是否描述同一商品。</p>
+<h2>读懂商品卡片的三个部分</h2>
+<p>下方示例用Product标识鞋款，Offer描述价格和币种，AggregateRating汇总评分。80次评分应当来自这款鞋。如果只有全店服务评分，就不要把它写到每款鞋上。商品没有评分时应省略评分部分，不能直接套用示例数字。</p>
+<h2>核查方法</h2>
+<p>将所有示例值替换为页面实际展示的信息。把代码放入商品页中类型为application/ld+json的脚本标签。使用富媒体搜索结果测试工具检查网址，修正必填字段错误，价格变化后再次检查。通过搜索控制台跟踪报告。标记正确有助于获得展示资格，具体形式仍由谷歌按查询决定。</p>
+<pre><code>{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "红色运动鞋",
+  "offers": {
+    "@type": "Offer",
+    "price": 890000,
+    "priceCurrency": "VND"
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": 4.6,
+    "ratingCount": 80
+  }
+}</code></pre>
+<h2>相关阅读</h2>
+<ul><li><a href="https://vneconomics.com/zh/san-pham-google-shopping/">商品为什么没有出现在 Google 购物中？</a></li><li><a href="https://vneconomics.com/zh/seo-hinh-anh-google-images/">商品图片如何优化才能在谷歌图片搜索中被发现？</a></li></ul>

@@ -1,0 +1,22 @@
+<p>上线聊天机器人后，试点门店月均收入增加3613万越南盾。同期对照组也增加1271万越南盾。请人工智能撰写结论之前，先计算两组增量之差。</p>
+<h2>四个均值得到一个估计量</h2>
+<p>模拟数据跟踪100家门店共24个月。试点组50家门店在第13个月同时上线，对照组50家门店始终没有上线。以百万越南盾为单位，试点组月均收入从134.81增至170.94，对照组从131.45增至144.16。两组变化相减，得到每家门店每月约23.42百万越南盾。</p>
+<h2>核查方法</h2>
+<p>加入门店和月份固定效应，按门店聚类计算标准误，以考虑同一门店各月之间的相关性。交互项估计为23.424，标准误为1.210，95%置信区间为21.024至25.825，单位均为百万越南盾。因果解释需要论证如果没有上线，两组收入会保持平行趋势。检查提前反应、对照组受到的影响和试点组独有的折扣。请人工智能解释如果只有试点组从第13个月开始打折，系数会混合哪些变化。模拟结果无法预测实际收入。</p>
+<table><tr><th>D</th><th>t=1–12</th><th>t=13–24</th></tr><tr><td>0</td><td>131.45</td><td>144.16</td></tr><tr><td>1</td><td>134.81</td><td>170.94</td></tr></table>
+<figure><img src="images/ai-difference-in-differences-model.webp" alt="月均收入，单位百万越南盾。试点组从第13个月上线，对照组没有上线。"><figcaption>月均收入，单位百万越南盾。试点组从第13个月上线，对照组没有上线。</figcaption></figure>
+<h2>用R练习</h2><p><a href="https://raw.githubusercontent.com/johntroger/vneconomics-fb-autopost/main/content/incoming/ai-difference-in-differences/demo15.csv">下载模拟数据 demo15.csv</a></p><p>每行记录一家门店（store 1–100）一个月（month 1–24）的数据。前50家门店的treatment为1，其余为0。两组的post均从第13个月起由0变为1。收入（revenue）和营销支出（marketing）以每店每月百万越南盾计。转化率 conversion = 100 × 订单数（orders）/ 访问量（visits）。订单数与转化率都可能受到聊天机器人的影响，不宜用作基线控制变量。</p><p>将文件放入R工作目录。如尚未安装软件包，先运行一次 install.packages("fixest")。</p><pre><code>library(fixest)
+d = read.csv("demo15.csv")
+stopifnot(nrow(d)==2400, all(table(d$store,d$month)==1))
+d$k = d$month - 13
+print(aggregate(revenue ~ treatment + post,d,mean))
+m = feols(revenue ~ treatment:post | store + month,
+          data=d,vcov=~store)
+print(coeftable(m))
+print(confint(m))
+a = with(d,tapply(revenue,list(month,treatment),mean))
+matplot(1:24,a,type="l",xlab="t",ylab="Revenue")
+abline(v=12.5,lty=3)
+legend("topleft",c("0","1"),col=1:2,lty=1:2)</code></pre>
+<h2>相关阅读</h2>
+<ul><li><a href="https://vneconomics.com/zh/ai-event-study/">用人工智能解读事件研究中的逐月变化</a></li><li><a href="https://vneconomics.com/zh/ai-hoi-quy-tuyen-tinh/">用AI解读多元线性回归时哪个变量最突出？</a></li></ul>

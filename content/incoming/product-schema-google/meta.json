@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "product-schema-google",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2027-01-01T14:17:31+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Cách khai báo giá và đánh giá sao cho sản phẩm trên Google",
+    "en": "How to mark up product prices and star ratings for Google",
+    "zh": "如何为谷歌搜索标记商品价格和星级评分？"
+  },
+  "excerpt": {
+    "vi": "Đối chiếu Product, Offer và AggregateRating trong JSON-LD với trang bán hàng, kiểm tra lỗi và theo dõi kết quả tìm kiếm tự nhiên.",
+    "en": "Match Product, Offer and AggregateRating in JSON-LD with the visible product page, test eligibility and monitor organic search results.",
+    "zh": "核对商品页面与结构化数据中的价格和评分，检查富媒体搜索结果资格并跟踪自然搜索表现。"
+  },
+  "tldr": {
+    "vi": "Khách vào trang giày thấy giá 890.000 đồng và điểm 4,6 từ 80 lượt đánh giá. Kết quả tìm kiếm chỉ hiện tiêu đề. Trước khi thêm đoạn mã mới, hãy xem giao diện và dữ liệu có cấu trúc đang mô tả cùng một sản phẩm hay không.",
+    "en": "Shoppers see a price of 890,000 dong and a score of 4.6 from 80 ratings on a shoe page. Search results show only the title. Before adding markup, check whether the page and its structured data describe the same item.",
+    "zh": "顾客在鞋子页面看到价格为89万越南盾，80次评分的平均分为4.6，搜索结果却只有标题。添加代码之前，先核对页面与结构化数据是否描述同一商品。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Cách khai báo giá và đánh giá sao cho sản phẩm trên Google",
+      "en": "How to mark up product prices and star ratings for Google",
+      "zh": "如何为谷歌搜索标记商品价格和星级评分？"
+    },
+    "description": {
+      "vi": "Đối chiếu Product, Offer và AggregateRating trong JSON-LD với trang bán hàng, kiểm tra lỗi và theo dõi kết quả tìm kiếm tự nhiên.",
+      "en": "Match Product, Offer and AggregateRating in JSON-LD with the visible product page, test eligibility and monitor organic search results.",
+      "zh": "核对商品页面与结构化数据中的价格和评分，检查富媒体搜索结果资格并跟踪自然搜索表现。"
+    }
+  },
+  "featured_image": {
+    "file": "product-schema-google-cover.webp",
+    "alt": {
+      "vi": "Kính lúp soi thẻ giày có giá và các ngôi sao vàng",
+      "en": "Magnifier over a sneaker card with a price tag and gold stars",
+      "zh": "放大镜下的运动鞋卡片带有价签和星级"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Điểm sao của mẫu giày nên lấy từ đâu?",
+        "a": "Điểm và số lượt chấm phải phản ánh đánh giá thực tế của sản phẩm đang được mô tả."
+      }
+    ],
+    "en": [
+      {
+        "q": "Where should the shoe rating come from?",
+        "a": "The score and count must reflect actual ratings for the product being described."
+      }
+    ],
+    "zh": [
+      {
+        "q": "鞋款星级应来自哪里？",
+        "a": "评分及其数量应反映当前商品的真实评价。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Dữ liệu sản phẩm",
+        "publisher": "Google Search Central",
+        "url": "https://developers.google.com/search/docs/appearance/structured-data/product-snippet",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Product snippets",
+        "publisher": "Google Search Central",
+        "url": "https://developers.google.com/search/docs/appearance/structured-data/product-snippet",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "商品摘要",
+        "publisher": "Google Search Central",
+        "url": "https://developers.google.com/search/docs/appearance/structured-data/product-snippet",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Điểm sao của mẫu giày nên lấy từ đâu?",
+      "options": [
+        "Điểm chung của cửa hàng",
+        "Điểm đối thủ",
+        "Đánh giá của chính mẫu giày",
+        "Số liệu tự đặt"
+      ],
+      "correctIndex": 2,
+      "explanation": "Điểm và số lượt chấm phải phản ánh đánh giá thực tế của sản phẩm đang được mô tả.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "Where should the shoe rating come from?",
+      "options": [
+        "Storewide score",
+        "Competitor ratings",
+        "Ratings for that shoe",
+        "Invented figures"
+      ],
+      "correctIndex": 2,
+      "explanation": "The score and count must reflect actual ratings for the product being described.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "鞋款星级应来自哪里？",
+      "options": [
+        "全店评分",
+        "竞争对手评分",
+        "该鞋款的实际评分",
+        "虚构数据"
+      ],
+      "correctIndex": 2,
+      "explanation": "评分及其数量应反映当前商品的真实评价。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

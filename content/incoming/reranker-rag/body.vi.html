@@ -1,0 +1,8 @@
+<p>Khách hỏi thời hạn đổi giày thanh lý. Hệ thống tìm được quy định riêng cho hàng thanh lý ở vị trí thứ tám, nhưng chỉ gửi ba đoạn đầu cho mô hình trả lời. Câu trả lời có thể đúng với hàng thường và sai với đôi giày này.</p>
+<h2>Đo hai bước riêng biệt</h2>
+<p>Giả sử có 50 câu hỏi, mỗi câu được đánh dấu đúng một đoạn cần thiết. Với 20 ứng viên mỗi câu, bộ tìm kiếm lấy được đoạn đúng cho 45 câu. Recall@20 trung bình là 90%. Ban đầu chỉ 30 câu có đoạn đúng trong ba vị trí đầu. Sau khi dùng Cross-Encoder chấm từng cặp câu hỏi và đoạn văn, con số tăng lên 40. Recall@3 tăng từ 60% lên 80%.</p>
+<h2>Cách kiểm tra</h2>
+<p>Giữ nguyên danh sách ứng viên để so sánh. Dùng thêm nDCG@3 nếu người chấm phân mức liên quan và muốn ưu tiên đoạn hữu ích nằm cao. Với năm câu thiếu đoạn đúng ngay từ đầu, rà lại nguồn và cách chia đoạn. Chấm riêng câu trả lời cuối, nguồn trích dẫn và độ trễ. Nếu đã có đủ bằng chứng mà AI vẫn trả lời sai, kiểm tra cách mô hình dùng ngữ cảnh.</p>
+
+<h2>Đọc thêm</h2>
+<ul><li><a href="https://vneconomics.com/tim-kiem-ngu-nghia/">Tìm kiếm ngữ nghĩa có tìm đúng sản phẩm hơn từ khóa?</a></li><li><a href="https://vneconomics.com/chia-doan-tai-lieu-rag/">Chia đoạn tài liệu RAG thế nào để AI tìm đủ bằng chứng?</a></li></ul>

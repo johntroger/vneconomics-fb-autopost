@@ -1,0 +1,22 @@
+<p>Sau khi triển khai chatbot, doanh thu bình quân của nhóm cửa hàng thử nghiệm tăng 36,13 triệu đồng mỗi tháng. Trong cùng thời gian nhóm đối chứng cũng tăng 12,71 triệu. Trước khi yêu cầu AI viết kết luận, hãy tự tính phần chênh lệch giữa hai mức tăng.</p>
+<h2>Bốn số trung bình cho một ước lượng</h2>
+<p>Tệp mô phỏng gồm 100 cửa hàng theo dõi 24 tháng. Nhóm D = 1 gồm 50 cửa hàng bắt đầu dùng chatbot cùng lúc ở tháng 13. Nhóm D = 0 gồm 50 cửa hàng không triển khai. Doanh thu tháng của nhóm thử nghiệm tăng từ 134,81 lên 170,94 triệu đồng. Nhóm đối chứng tăng từ 131,45 lên 144,16 triệu. Lấy mức tăng thứ nhất trừ mức tăng thứ hai được khoảng 23,42 triệu đồng mỗi cửa hàng mỗi tháng.</p>
+<h2>Cách kiểm tra</h2>
+<p>Chạy hồi quy với hiệu ứng cố định cửa hàng và tháng, phân cụm sai số chuẩn theo cửa hàng để xét sự phụ thuộc giữa các tháng của cùng một đơn vị. Hệ số tương tác là 23,424 triệu, sai số chuẩn 1,210 và khoảng tin cậy 95% từ 21,024 đến 25,825 triệu. Để diễn giải nhân quả, cần lập luận rằng nếu không có chatbot, hai nhóm sẽ có xu hướng doanh thu song song. Kiểm tra phản ứng trước triển khai, ảnh hưởng lan sang nhóm đối chứng và thay đổi riêng như chương trình giảm giá. Hỏi AI “Nếu chỉ nhóm thử nghiệm được giảm giá từ tháng 13, hệ số đang gộp những gì?”. Kết quả mô phỏng không dự báo doanh thu thực tế.</p>
+<table><tr><th>D</th><th>t=1–12</th><th>t=13–24</th></tr><tr><td>0</td><td>131,45</td><td>144,16</td></tr><tr><td>1</td><td>134,81</td><td>170,94</td></tr></table>
+<figure><img src="images/ai-difference-in-differences-model.webp" alt="Doanh thu tháng bình quân, triệu đồng. D=1 triển khai từ tháng 13, D=0 là đối chứng."><figcaption>Doanh thu tháng bình quân, triệu đồng. D=1 triển khai từ tháng 13, D=0 là đối chứng.</figcaption></figure>
+<h2>Thực hành bằng R</h2><p><a href="https://raw.githubusercontent.com/johntroger/vneconomics-fb-autopost/main/content/incoming/ai-difference-in-differences/demo15.csv">Tải dữ liệu mô phỏng demo15.csv</a></p><p>Mỗi dòng là một cửa hàng (store 1–100) trong một tháng (month 1–24). treatment bằng 1 cho cửa hàng 1–50 và 0 cho nhóm còn lại. post bằng 1 từ tháng 13 và 0 trước đó. Doanh thu (revenue) và chi phí tiếp thị (marketing) tính bằng triệu đồng mỗi cửa hàng mỗi tháng. Tỷ lệ chuyển đổi conversion = 100 × orders (đơn hàng) / visits (lượt truy cập). Chatbot có thể ảnh hưởng đến orders và conversion nên tránh dùng chúng làm biến kiểm soát ban đầu.</p><p>Lưu tệp vào thư mục làm việc của R. Nếu chưa có gói, chạy install.packages("fixest") một lần.</p><pre><code>library(fixest)
+d = read.csv("demo15.csv")
+stopifnot(nrow(d)==2400, all(table(d$store,d$month)==1))
+d$k = d$month - 13
+print(aggregate(revenue ~ treatment + post,d,mean))
+m = feols(revenue ~ treatment:post | store + month,
+          data=d,vcov=~store)
+print(coeftable(m))
+print(confint(m))
+a = with(d,tapply(revenue,list(month,treatment),mean))
+matplot(1:24,a,type="l",xlab="t",ylab="Revenue")
+abline(v=12.5,lty=3)
+legend("topleft",c("0","1"),col=1:2,lty=1:2)</code></pre>
+<h2>Đọc thêm</h2>
+<ul><li><a href="https://vneconomics.com/ai-event-study/">Dùng AI đọc Event Study để đánh giá tác động theo tháng</a></li><li><a href="https://vneconomics.com/ai-hoi-quy-tuyen-tinh/">AI đọc hồi quy tuyến tính bội, biến nào thực sự nổi bật?</a></li></ul>

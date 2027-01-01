@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ma-tran-abc-xyz",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2027-01-01T14:17:31+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Ma trận ABC–XYZ giúp chọn cách quản lý từng mặt hàng",
+    "en": "How the ABC–XYZ matrix guides inventory decisions",
+    "zh": "如何用ABC与XYZ九宫格管理不同库存？"
+  },
+  "excerpt": {
+    "vi": "Xếp nhóm theo giá trị tiêu thụ và độ biến động nhu cầu để phân bổ công kiểm kho, dự báo và bổ sung hàng cho chín nhóm sản phẩm.",
+    "en": "Combine annual consumption value and demand variability to plan counting, forecasting and replenishment across nine product groups.",
+    "zh": "结合年度消耗价值与需求波动程度，为九类商品分配盘点、预测和补货工作。"
+  },
+  "tldr": {
+    "vi": "Hai mã hàng đều tiêu thụ 1.200 chiếc mỗi năm với cùng giá vốn. Mã thứ nhất bán đều, mã thứ hai chỉ bán mạnh vài tháng. Xếp theo giá trị sẽ đặt chúng vào cùng nhóm, nhưng lịch nhập hàng cần tính thêm độ biến động.",
+    "en": "Two items each sell 1,200 units a year at the same unit cost. One sells steadily while the other peaks in a few months. A value ranking groups them together, but replenishment needs a measure of variability too.",
+    "zh": "两款商品年销量都是1200件，单位成本相同。一款均匀销售，另一款集中在几个月销售。只看价值会把它们放在同一组，安排补货时还要看波动。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Ma trận ABC–XYZ giúp chọn cách quản lý từng mặt hàng",
+      "en": "How the ABC–XYZ matrix guides inventory decisions",
+      "zh": "如何用ABC与XYZ九宫格管理不同库存？"
+    },
+    "description": {
+      "vi": "Xếp nhóm theo giá trị tiêu thụ và độ biến động nhu cầu để phân bổ công kiểm kho, dự báo và bổ sung hàng cho chín nhóm sản phẩm.",
+      "en": "Combine annual consumption value and demand variability to plan counting, forecasting and replenishment across nine product groups.",
+      "zh": "结合年度消耗价值与需求波动程度，为九类商品分配盘点、预测和补货工作。"
+    }
+  },
+  "featured_image": {
+    "file": "ma-tran-abc-xyz-cover.webp",
+    "alt": {
+      "vi": "Nhân viên kho phân loại hàng trong lưới chín ô màu",
+      "en": "Warehouse planner arranging goods in a nine-cell grid",
+      "zh": "仓库人员将商品分入彩色九宫格"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Mã A có trung bình 100 và độ lệch chuẩn 90 thuộc ô nào?",
+        "a": "Hệ số biến thiên 90% vượt ngưỡng 75% nên mã thuộc AZ."
+      }
+    ],
+    "en": [
+      {
+        "q": "Where does an A item with mean 100 and standard deviation 90 belong?",
+        "a": "Its coefficient of variation is 90%, above the example threshold of 75%, placing it in AZ."
+      }
+    ],
+    "zh": [
+      {
+        "q": "均值100、标准差90的A类商品属于哪一格？",
+        "a": "变异系数为90%，超过示例中的75%界限，因此属于AZ。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Phân tích ABC và XYZ",
+        "publisher": "SAP",
+        "url": "https://help.sap.com/saphelp_scm700_ehp02/helpdata/EN/4c/17e96656d80e0ce10000000a421392/content.htm",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "ABC and XYZ analysis",
+        "publisher": "SAP",
+        "url": "https://help.sap.com/saphelp_scm700_ehp02/helpdata/EN/4c/17e96656d80e0ce10000000a421392/content.htm",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "库存分类",
+        "publisher": "SAP",
+        "url": "https://help.sap.com/saphelp_scm700_ehp02/helpdata/EN/4c/17e96656d80e0ce10000000a421392/content.htm",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Mã A có trung bình 100 và độ lệch chuẩn 90 thuộc ô nào?",
+      "options": [
+        "AX",
+        "AZ",
+        "AY",
+        "CZ"
+      ],
+      "correctIndex": 1,
+      "explanation": "Hệ số biến thiên 90% vượt ngưỡng 75% nên mã thuộc AZ.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "Where does an A item with mean 100 and standard deviation 90 belong?",
+      "options": [
+        "AX",
+        "AZ",
+        "AY",
+        "CZ"
+      ],
+      "correctIndex": 1,
+      "explanation": "Its coefficient of variation is 90%, above the example threshold of 75%, placing it in AZ.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "均值100、标准差90的A类商品属于哪一格？",
+      "options": [
+        "AX",
+        "AZ",
+        "AY",
+        "CZ"
+      ],
+      "correctIndex": 1,
+      "explanation": "变异系数为90%，超过示例中的75%界限，因此属于AZ。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}
