@@ -1,0 +1,27 @@
+<p>企业在第105周上线聊天机器人。处理时间原本逐渐上升，还有季节波动。直接比较前后平均值会混合多种变化，可以先估计原趋势延续时的路径。</p>
+<h2>以上线周为时间原点</h2>
+<p>上线前104周，从上线起52周。令t等于周数减105。变量post在第105周从0变为1。变量ramp直到第105周仍为0，此后每周加1。用一对周期为52周的正弦和余弦项描述季节性。post系数表示即时跳跃，ramp系数表示每周斜率的变化。</p>
+<h2>核查方法</h2>
+<p>扣除季节波动后，原趋势每周增加0.02606分钟。即时变化为−3.678分钟，斜率改变−0.01548，所以上线后仍每周增加约0.01058分钟。保持时间和季节项不变，将post与ramp设为0即可得到反事实曲线。第156周的差值等于−3.6783加上51倍的斜率变化，约为−4.468分钟。上线首周的经过时间为0。</p>
+<p>模拟设定即时变化为−3分钟，斜率变化为每周−0.035分钟，并加入自相关噪声。实际数据中要核实是否同时增加人手、更改计时规则或改为只统计转人工工单，以免误判机器人效果。</p><table><tr><th>周次</th><th>差值（分钟）</th></tr><tr><td>105</td><td>−3.6783</td></tr><tr><td>130</td><td>−4.0652</td></tr><tr><td>156</td><td>−4.4676</td></tr></table>
+<figure><img src="images/ai-chuoi-thoi-gian-gian-doan-model.webp" alt="每周平均处理时间。灰点为模拟观测，实线为拟合值，虚线为第104周之后的反事实路径。"><figcaption>每周平均处理时间。灰点为模拟观测，实线为拟合值，虚线为第104周之后的反事实路径。</figcaption></figure>
+<h2>用R练习</h2><p><a href="https://raw.githubusercontent.com/johntroger/vneconomics-fb-autopost/main/content/incoming/ai-chuoi-thoi-gian-gian-doan/demo19.csv">下载模拟数据 demo19.csv</a></p><p>模拟数据共156行。week为周次，minutes为每周每条请求的平均处理分钟数。各周权重相同。</p><p>将文件放入R工作目录并运行以下代码。</p><pre><code>d = read.csv("demo19.csv")
+stopifnot(nrow(d)==156, all(d$week==1:156), !anyNA(d))
+d$t = d$week-105
+d$post = as.integer(d$t&gt;=0)
+d$ramp = pmax(0,d$t)
+d$s = sin(2*pi*d$week/52)
+d$c = cos(2*pi*d$week/52)
+m = lm(minutes ~ t + post + ramp + s + c, data=d)
+b = coef(m)
+print(round(b,5))
+cf = predict(m,transform(d,post=0,ramp=0))
+print(round(b["t"]+b["ramp"],5))
+print(round((fitted(m)-cf)[c(105,130,156)],4))
+plot(d$week,d$minutes,ylim=range(c(d$minutes,cf,fitted(m))),pch=16,col="grey55",
+     xlab="Week",ylab="Minutes")
+lines(d$week,cf,col="#CA4925",lwd=3,lty=2)
+lines(d$week,fitted(m),col="#006677",lwd=3)
+abline(v=104.5,lty=3)</code></pre><h2>人工智能复核提示</h2><p>请人工智能列出第104至106周的三个时间变量，计算第156周差距，并解释为何后期斜率仍为正。在R中将两条预测路径相减核对。</p>
+<h2>相关阅读</h2>
+<ul><li><a href="https://vneconomics.com/zh/ai-tu-tuong-quan-its/">用人工智能与R检查中断时间序列的自相关</a></li><li><a href="https://vneconomics.com/zh/ai-event-study/">用人工智能解读事件研究中的逐月变化</a></li></ul>

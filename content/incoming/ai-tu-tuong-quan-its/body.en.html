@@ -1,0 +1,31 @@
+<p>A segmented regression estimates a slope change of −0.01548 minutes per week with a conventional standard error of 0.00757. Does the interpretation survive when errors in neighbouring weeks are related?</p>
+<h2>Keep residuals in weekly order</h2>
+<p>Retain the seasonal model and extract its residuals in time order. The autocorrelation function at lag one is 0.584. A Ljung–Box test through lag 12 with fitdf set to zero gives 98.332 and a p-value below 0.001. Treat this as an approximate diagnostic on fitted residuals. It suggests serial dependence but cannot identify its cause or select a model order on its own.</p>
+<h2>How to check</h2>
+<p>Use Newey–West at lag four with prewhitening off and a sample-size adjustment. The ramp standard error rises to 0.00891. Approximate normal 95% intervals move from [−0.0303, −0.0006] to [−0.0329, 0.0020]. The latter includes zero, weakening evidence of a slope change. Compare lags two and eight as sensitivity checks. Avoid selecting a lag just because it gives a significant result.</p>
+<p>Dropping both seasonal terms moves the step from −3.678 to −1.822 minutes. This changes the mean model. Newey–West cannot repair omitted seasonality. NW2, NW4 and NW8 indicate maximum lags in weeks.</p><table><tr><th>Standard_error</th><th>OLS</th><th>NW2</th><th>NW4</th><th>NW8</th></tr><tr><td>post</td><td>0.28046</td><td>0.35081</td><td>0.37394</td><td>0.36682</td></tr><tr><td>ramp</td><td>0.00757</td><td>0.00870</td><td>0.00891</td><td>0.00879</td></tr></table>
+<figure><img src="images/ai-tu-tuong-quan-its-model.webp" alt="Residual ACF through 24 weeks with lag-one correlation of 0.584."><figcaption>Residual ACF through 24 weeks with lag-one correlation of 0.584.</figcaption></figure>
+<h2>Practice in R</h2><p><a href="https://raw.githubusercontent.com/johntroger/vneconomics-fb-autopost/main/content/incoming/ai-chuoi-thoi-gian-gian-doan/demo19.csv">Download simulated data as demo19.csv</a></p><p>The 156 simulated rows contain week numbers and minutes of handling time averaged per request each week. Weeks receive equal weight. If needed, run install.packages("sandwich") once.</p><p>Save the file in the R working directory and run the following code.</p><pre><code>d = read.csv("demo19.csv")
+stopifnot(nrow(d)==156, all(d$week==1:156), !anyNA(d))
+d$t = d$week-105
+d$post = as.integer(d$t&gt;=0)
+d$ramp = pmax(0,d$t)
+d$s = sin(2*pi*d$week/52)
+d$c = cos(2*pi*d$week/52)
+m = lm(minutes ~ t + post + ramp + s + c, data=d)
+b = coef(m)
+print(round(b,5))
+library(sandwich)
+e = residuals(m)
+a = acf(e,lag.max=24,lwd=3,col="#006677",main="ACF")
+print(a$acf[2])
+print(Box.test(e,lag=12,type="Ljung-Box",fitdf=0))
+se = function(L) sqrt(diag(NeweyWest(m,lag=L,
+     prewhite=FALSE,adjust=TRUE)))
+out = cbind(OLS=sqrt(diag(vcov(m))),NW2=se(2),
+            NW4=se(4),NW8=se(8))
+print(round(out[c("post","ramp"),],5))
+print(round(coef(lm(minutes ~ t+post+ramp,data=d)),5))
+print(b["ramp"]+outer(c(-1,1)*1.96,out["ramp",c("OLS","NW4")]))</code></pre><h2>Prompts for AI review</h2><p>Ask AI “Separate changing standard errors from dropping seasonality. Calculate 95% intervals for ramp using the estimate plus or minus 1.96 standard errors. What causal questions remain?” Check against OLS and NW4.</p>
+<h2>Related reading</h2>
+<ul><li><a href="https://vneconomics.com/en/ai-chuoi-thoi-gian-gian-doan/">AI-assisted interrupted time series analysis in R</a></li><li><a href="https://vneconomics.com/en/ai-hoi-quy-tuyen-tinh/">AI and multiple linear regression: Which predictor stands out?</a></li></ul>

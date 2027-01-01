@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "hoan-tien-mot-phan",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2027-01-01T16:03:11+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Hoàn tiền một phần hay nhận lại hàng, cách nào ít tốn hơn?",
+    "en": "Partial refund or product return? Compare the costs",
+    "zh": "部分退款还是收回商品？如何比较成本？"
+  },
+  "excerpt": {
+    "vi": "So tiền hoàn với phí vận chuyển ngược và giá trị bán lại để chọn cách xử lý sản phẩm bị lỗi ngoại quan khi khách đồng ý.",
+    "en": "Compare a partial refund with return shipping, inspection and net resale value when a customer is willing to keep a blemished item.",
+    "zh": "当顾客愿意保留外观有瑕疵的商品时，对照退款额、退运费、检查费和再次销售净收入。"
+  },
+  "tldr": {
+    "vi": "Khách nhận bình trang trí giá 400.000 đồng có vết xước nhỏ và sẵn lòng giữ nếu cửa hàng hoàn 80.000 đồng. Muốn so với nhận lại hàng, cửa hàng cần biết có thể thu về bao nhiêu sau khi kiểm tra bình.",
+    "en": "A decorative vase priced at 400,000 dong arrives with a small scratch. The buyer would keep it for an 80,000 refund. To compare that with taking it back, estimate what the shop can recover after inspection.",
+    "zh": "售价40万越南盾的装饰花瓶有轻微划痕。顾客愿意接受8万退款并保留花瓶。比较两种方案前，先估计检查后还能回收多少钱。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Hoàn tiền một phần hay nhận lại hàng, cách nào ít tốn hơn?",
+      "en": "Partial refund or product return? Compare the costs",
+      "zh": "部分退款还是收回商品？如何比较成本？"
+    },
+    "description": {
+      "vi": "So tiền hoàn với phí vận chuyển ngược và giá trị bán lại để chọn cách xử lý sản phẩm bị lỗi ngoại quan khi khách đồng ý.",
+      "en": "Compare a partial refund with return shipping, inspection and net resale value when a customer is willing to keep a blemished item.",
+      "zh": "当顾客愿意保留外观有瑕疵的商品时，对照退款额、退运费、检查费和再次销售净收入。"
+    }
+  },
+  "featured_image": {
+    "file": "hoan-tien-mot-phan-cover.webp",
+    "alt": {
+      "vi": "Bình gốm có vết xước cạnh hộp hàng trả lại và tiền xu",
+      "en": "Scratched ceramic vase next to a return box and coins",
+      "zh": "有划痕的陶瓷花瓶旁放着退货箱和硬币"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Khoản nào làm giảm chi phí nhận lại hàng?",
+        "a": "Tiền bán lại bù một phần tiền hoàn và chi phí xử lý phát sinh."
+      }
+    ],
+    "en": [
+      {
+        "q": "What reduces the cost of a return?",
+        "a": "Resale proceeds offset part of the refund and handling costs."
+      }
+    ],
+    "zh": [
+      {
+        "q": "哪一项能降低退货成本？",
+        "a": "再售收入可抵扣部分退款和处理费用。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Hoàn tiền cho đơn hàng",
+        "publisher": "Shopify",
+        "url": "https://help.shopify.com/en/manual/fulfillment/managing-orders/refunding-orders",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Refunding orders",
+        "publisher": "Shopify",
+        "url": "https://help.shopify.com/en/manual/fulfillment/managing-orders/refunding-orders",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "订单退款",
+        "publisher": "Shopify",
+        "url": "https://help.shopify.com/en/manual/fulfillment/managing-orders/refunding-orders",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Khoản nào làm giảm chi phí nhận lại hàng?",
+      "options": [
+        "Phí vận chuyển về",
+        "Phí kiểm hàng",
+        "Tiền ròng thu từ bán lại",
+        "Tiền hoàn toàn bộ"
+      ],
+      "correctIndex": 2,
+      "explanation": "Tiền bán lại bù một phần tiền hoàn và chi phí xử lý phát sinh.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "What reduces the cost of a return?",
+      "options": [
+        "Return freight",
+        "Inspection fees",
+        "Net resale proceeds",
+        "Full refund"
+      ],
+      "correctIndex": 2,
+      "explanation": "Resale proceeds offset part of the refund and handling costs.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "哪一项能降低退货成本？",
+      "options": [
+        "退运费",
+        "检查费",
+        "再售净收入",
+        "全额退款"
+      ],
+      "correctIndex": 2,
+      "explanation": "再售收入可抵扣部分退款和处理费用。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

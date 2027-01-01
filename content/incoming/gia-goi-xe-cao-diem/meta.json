@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "gia-goi-xe-cao-diem",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2027-01-01T16:03:11+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Vì sao giá gọi xe tăng vào giờ cao điểm?",
+    "en": "Why do ride fares rise at peak times?",
+    "zh": "为什么高峰时段打车价格会上涨？"
+  },
+  "excerpt": {
+    "vi": "Phân tích giá gọi xe theo cung cầu từng khu vực, phản ứng của hành khách và tài xế, cùng cách đo số chuyến ghép thành công.",
+    "en": "Compare local demand with available drivers and measure booking, pickup and completion rates when ride prices increase.",
+    "zh": "比较各区域叫车需求和可接单车辆，分析乘客与司机对价格的反应，并检查最终接到乘客的比例。"
+  },
+  "tldr": {
+    "vi": "Sau buổi hòa nhạc, nhiều người cùng mở ứng dụng ở một cổng ra. Cách đó vài phố, xe trống vẫn đợi khách. Vì sao giá cho hai điểm đón gần nhau có thể khác dù đích đến giống nhau?",
+    "en": "A concert ends and hundreds of people open their ride apps at one exit. A few streets away, empty cars wait for passengers. Why might fares differ for nearby pickups with the same destination?",
+    "zh": "演唱会散场时，许多人在同一出口打开叫车软件。几条街外却有空车等客。目的地相同，附近两个上车点为何报价不同？"
+  },
+  "seo": {
+    "title": {
+      "vi": "Vì sao giá gọi xe tăng vào giờ cao điểm?",
+      "en": "Why do ride fares rise at peak times?",
+      "zh": "为什么高峰时段打车价格会上涨？"
+    },
+    "description": {
+      "vi": "Phân tích giá gọi xe theo cung cầu từng khu vực, phản ứng của hành khách và tài xế, cùng cách đo số chuyến ghép thành công.",
+      "en": "Compare local demand with available drivers and measure booking, pickup and completion rates when ride prices increase.",
+      "zh": "比较各区域叫车需求和可接单车辆，分析乘客与司机对价格的反应，并检查最终接到乘客的比例。"
+    }
+  },
+  "featured_image": {
+    "file": "gia-goi-xe-cao-diem-cover.webp",
+    "alt": {
+      "vi": "Hành khách đợi xe giờ tan tầm bên đường giá đang tăng",
+      "en": "Passengers waiting in rush hour traffic below a rising fare curve",
+      "zh": "晚高峰候车乘客上方是一条上涨的价格曲线"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Sau khi 20 khách chờ và 10 xe đến, còn thiếu bao nhiêu xe?",
+        "a": "Có 100 yêu cầu và 90 xe sẵn sàng, nên tối thiểu 10 yêu cầu chưa được đáp ứng trong khung giờ đó."
+      }
+    ],
+    "en": [
+      {
+        "q": "What shortage remains after 20 riders wait and ten cars arrive?",
+        "a": "With 100 requests and 90 available cars, at least ten requests remain unserved in that window."
+      }
+    ],
+    "zh": [
+      {
+        "q": "20人等待且增加10辆车后还缺多少辆？",
+        "a": "100个请求对应90辆可用车，至少还有10个请求无法满足。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Cơ chế giá theo nhu cầu",
+        "publisher": "Uber",
+        "url": "https://www.uber.com/ug/en/drive/driver-app/how-surge-works/",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "How surge pricing works",
+        "publisher": "Uber",
+        "url": "https://www.uber.com/ug/en/drive/driver-app/how-surge-works/",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "动态加价机制",
+        "publisher": "Uber",
+        "url": "https://www.uber.com/ug/en/drive/driver-app/how-surge-works/",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Sau khi 20 khách chờ và 10 xe đến, còn thiếu bao nhiêu xe?",
+      "options": [
+        "20 xe",
+        "30 xe",
+        "40 xe",
+        "10 xe"
+      ],
+      "correctIndex": 3,
+      "explanation": "Có 100 yêu cầu và 90 xe sẵn sàng, nên tối thiểu 10 yêu cầu chưa được đáp ứng trong khung giờ đó.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "What shortage remains after 20 riders wait and ten cars arrive?",
+      "options": [
+        "20 cars",
+        "30 cars",
+        "40 cars",
+        "10 cars"
+      ],
+      "correctIndex": 3,
+      "explanation": "With 100 requests and 90 available cars, at least ten requests remain unserved in that window.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "20人等待且增加10辆车后还缺多少辆？",
+      "options": [
+        "20辆",
+        "30辆",
+        "40辆",
+        "10辆"
+      ],
+      "correctIndex": 3,
+      "explanation": "100个请求对应90辆可用车，至少还有10个请求无法满足。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

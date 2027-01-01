@@ -1,0 +1,8 @@
+<p>A shop receives one payment of 650,000 dong, but its debugger shows two purchase events. Before adjusting revenue, check whether both sends carry the same transaction ID and whether processed sales actually doubled.</p>
+<h2>Replay one test order</h2>
+<p>In a test environment, record order A104, its amount and currency. Open the tag manager preview. Complete checkout, refresh the confirmation page and revisit it through browser history. If each visit fires purchase, inspect page-view triggers. If two events fire immediately at checkout, look for overlap between a store integration and a manually installed tag.</p>
+<h2>How to check</h2>
+<p>For web streams, GA4 can deduplicate purchases from the same user with the same transaction_id. Keep A104 on retries and issue a distinct ID for each new order. Empty strings can collapse unrelated sales. Give one integration responsibility for sending confirmed purchases. Once processing finishes, reconcile IDs and amounts against paid orders in the same time zone, accounting separately for refunds and shipping.</p>
+
+<h2>Related reading</h2>
+<ul><li><a href="https://vneconomics.com/en/ga4-do-luong-lien-mien/">Can GA4 follow a shopper across checkout domains?</a></li><li><a href="https://vneconomics.com/en/doi-soat-doanh-thu-san/">Why marketplace sales differ from bank deposits</a></li></ul>

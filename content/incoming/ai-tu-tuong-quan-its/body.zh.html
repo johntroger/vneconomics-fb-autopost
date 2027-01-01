@@ -1,0 +1,31 @@
+<p>分段回归估计每周斜率变化为−0.01548分钟，常规标准误为0.00757。若相邻周的误差存在关联，原来的判断还能成立吗？</p>
+<h2>按周次读取残差</h2>
+<p>保留季节项，按时间顺序提取残差。一阶自相关为0.584。对前12阶进行Ljung–Box检验，fitdf设为0，统计量为98.332，概率值小于0.001。这是基于拟合残差的近似诊断，提示仍有序列相关，无法单独确定原因或模型阶数。</p>
+<h2>核查方法</h2>
+<p>使用滞后4阶的Newey–West估计，关闭预白化并做样本量调整。斜率变化的标准误增至0.00891。按正态近似计算的95%区间从[−0.0303, −0.0006]变为[−0.0329, 0.0020]。后者包含零，趋势变化的证据减弱。再比较滞后2阶和8阶的结果，不应为追求显著性挑选阶数。</p>
+<p>去掉两个季节项后，即时变化从−3.678变为−1.822分钟。此时均值模型改变了，稳健标准误无法修复遗漏的季节性。表中数字表示最大滞后周数。</p><table><tr><th>标准误</th><th>OLS</th><th>NW2</th><th>NW4</th><th>NW8</th></tr><tr><td>post</td><td>0.28046</td><td>0.35081</td><td>0.37394</td><td>0.36682</td></tr><tr><td>ramp</td><td>0.00757</td><td>0.00870</td><td>0.00891</td><td>0.00879</td></tr></table>
+<figure><img src="images/ai-tu-tuong-quan-its-model.webp" alt="残差自相关图显示前24阶，一阶相关为0.584。"><figcaption>残差自相关图显示前24阶，一阶相关为0.584。</figcaption></figure>
+<h2>用R练习</h2><p><a href="https://raw.githubusercontent.com/johntroger/vneconomics-fb-autopost/main/content/incoming/ai-chuoi-thoi-gian-gian-doan/demo19.csv">下载模拟数据 demo19.csv</a></p><p>模拟数据共156行。week为周次，minutes为每周每条请求的平均处理分钟数。各周权重相同。若未安装软件包，先运行一次install.packages("sandwich")。</p><p>将文件放入R工作目录并运行以下代码。</p><pre><code>d = read.csv("demo19.csv")
+stopifnot(nrow(d)==156, all(d$week==1:156), !anyNA(d))
+d$t = d$week-105
+d$post = as.integer(d$t&gt;=0)
+d$ramp = pmax(0,d$t)
+d$s = sin(2*pi*d$week/52)
+d$c = cos(2*pi*d$week/52)
+m = lm(minutes ~ t + post + ramp + s + c, data=d)
+b = coef(m)
+print(round(b,5))
+library(sandwich)
+e = residuals(m)
+a = acf(e,lag.max=24,lwd=3,col="#006677",main="ACF")
+print(a$acf[2])
+print(Box.test(e,lag=12,type="Ljung-Box",fitdf=0))
+se = function(L) sqrt(diag(NeweyWest(m,lag=L,
+     prewhite=FALSE,adjust=TRUE)))
+out = cbind(OLS=sqrt(diag(vcov(m))),NW2=se(2),
+            NW4=se(4),NW8=se(8))
+print(round(out[c("post","ramp"),],5))
+print(round(coef(lm(minutes ~ t+post+ramp,data=d)),5))
+print(b["ramp"]+outer(c(-1,1)*1.96,out["ramp",c("OLS","NW4")]))</code></pre><h2>人工智能复核提示</h2><p>请人工智能区分更换标准误与去掉季节项，用系数加减1.96倍标准误计算区间，说明哪些因果问题仍未解决。对照常规列与滞后4阶列。</p>
+<h2>相关阅读</h2>
+<ul><li><a href="https://vneconomics.com/zh/ai-chuoi-thoi-gian-gian-doan/">用人工智能辅助在R中分析中断时间序列</a></li><li><a href="https://vneconomics.com/zh/ai-hoi-quy-tuyen-tinh/">用AI解读多元线性回归时哪个变量最突出？</a></li></ul>

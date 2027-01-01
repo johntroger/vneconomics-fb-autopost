@@ -1,0 +1,31 @@
+<p>Trong mô hình chuỗi thời gian gián đoạn, độ dốc thay đổi −0,01548 phút mỗi tuần. Sai số chuẩn thông thường là 0,00757. Liệu nhận định về xu hướng có giữ được khi sai lệch tuần trước còn liên quan đến tuần sau?</p>
+<h2>Đọc phần dư theo đúng thứ tự tuần</h2>
+<p>Giữ nguyên mô hình có mùa vụ và lấy phần dư theo thời gian. Hàm tự tương quan ACF ở độ trễ một tuần đạt 0,584. Kiểm định Ljung–Box đến độ trễ 12 với fitdf bằng 0 cho thống kê 98,332 và p nhỏ hơn 0,001. Đây là chẩn đoán xấp xỉ trên phần dư đã ước lượng. Kết quả gợi ý còn phụ thuộc theo thời gian nhưng chưa chỉ ra nguyên nhân hay bậc mô hình cần dùng.</p>
+<h2>Cách kiểm tra</h2>
+<p>Dùng Newey–West với độ trễ 4, không lọc trước và có hiệu chỉnh cỡ mẫu. Sai số chuẩn của ramp tăng lên 0,00891. Khoảng 95% xấp xỉ theo phân phối chuẩn chuyển từ [−0,0303 đến −0,0006] sang [−0,0329 đến 0,0020]. Khoảng sau chứa 0, nên bằng chứng về thay đổi độ dốc kém rõ hơn. Thử độ trễ 2 và 8 để kiểm tra độ nhạy. Không chọn độ trễ chỉ vì cho kết quả có ý nghĩa.</p>
+<p>Nếu bỏ cả hai biến mùa vụ, bước nhảy chuyển từ −3,678 sang −1,822 phút. Đây là thay đổi mô hình trung bình. Newey–West không sửa được việc bỏ sót mùa vụ. Trong bảng, NW2, NW4 và NW8 chỉ số tuần trễ tối đa.</p><table><tr><th>Sai_số_chuẩn</th><th>OLS</th><th>NW2</th><th>NW4</th><th>NW8</th></tr><tr><td>post</td><td>0,28046</td><td>0,35081</td><td>0,37394</td><td>0,36682</td></tr><tr><td>ramp</td><td>0,00757</td><td>0,00870</td><td>0,00891</td><td>0,00879</td></tr></table>
+<figure><img src="images/ai-tu-tuong-quan-its-model.webp" alt="ACF phần dư đến 24 tuần, tương quan ở độ trễ một tuần là 0,584."><figcaption>ACF phần dư đến 24 tuần, tương quan ở độ trễ một tuần là 0,584.</figcaption></figure>
+<h2>Thực hành bằng R</h2><p><a href="https://raw.githubusercontent.com/johntroger/vneconomics-fb-autopost/main/content/incoming/ai-chuoi-thoi-gian-gian-doan/demo19.csv">Tải dữ liệu mô phỏng demo19.csv</a></p><p>Tệp mô phỏng có 156 dòng. week là số thứ tự tuần, minutes là số phút xử lý trung bình mỗi yêu cầu trong tuần. Mỗi tuần có trọng số bằng nhau. Nếu chưa cài gói, chạy install.packages("sandwich") một lần.</p><p>Lưu tệp vào thư mục làm việc của R rồi chạy đoạn mã sau.</p><pre><code>d = read.csv("demo19.csv")
+stopifnot(nrow(d)==156, all(d$week==1:156), !anyNA(d))
+d$t = d$week-105
+d$post = as.integer(d$t&gt;=0)
+d$ramp = pmax(0,d$t)
+d$s = sin(2*pi*d$week/52)
+d$c = cos(2*pi*d$week/52)
+m = lm(minutes ~ t + post + ramp + s + c, data=d)
+b = coef(m)
+print(round(b,5))
+library(sandwich)
+e = residuals(m)
+a = acf(e,lag.max=24,lwd=3,col="#006677",main="ACF")
+print(a$acf[2])
+print(Box.test(e,lag=12,type="Ljung-Box",fitdf=0))
+se = function(L) sqrt(diag(NeweyWest(m,lag=L,
+     prewhite=FALSE,adjust=TRUE)))
+out = cbind(OLS=sqrt(diag(vcov(m))),NW2=se(2),
+            NW4=se(4),NW8=se(8))
+print(round(out[c("post","ramp"),],5))
+print(round(coef(lm(minutes ~ t+post+ramp,data=d)),5))
+print(b["ramp"]+outer(c(-1,1)*1.96,out["ramp",c("OLS","NW4")]))</code></pre><h2>Câu lệnh gợi ý cho AI</h2><p>Hỏi AI “Tách ảnh hưởng của việc đổi sai số chuẩn khỏi việc bỏ mùa vụ. Tính khoảng 95% cho ramp bằng hệ số cộng trừ 1,96 lần sai số chuẩn. Điều gì chưa thể kết luận về nguyên nhân?”. Kiểm tra với hai cột OLS và NW4.</p>
+<h2>Đọc thêm</h2>
+<ul><li><a href="https://vneconomics.com/ai-chuoi-thoi-gian-gian-doan/">Dùng AI hỗ trợ phân tích chuỗi thời gian gián đoạn bằng R</a></li><li><a href="https://vneconomics.com/ai-hoi-quy-tuyen-tinh/">AI đọc hồi quy tuyến tính bội, biến nào thực sự nổi bật?</a></li></ul>

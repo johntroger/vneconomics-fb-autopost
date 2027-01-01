@@ -1,0 +1,10 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "Wide landscape 1.91:1 editorial illustration of a rush hour street with coral taxis and waiting passengers, turquoise map pins and a rising fare curve at sunset. Premium layered cut paper illustration, warm ivory navy teal coral amber, subtle grain, soft dimensional shadows. Center crop safe. No words, numbers, logos or watermark.",
+  "output": "images/gia-goi-xe-cao-diem-cover.webp",
+  "width": 1200,
+  "height": 630,
+  "quality": 80,
+  "bytes": 148980,
+  "format": "WebP"
+}

@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ai-tu-choi-tra-loi",
+  "pillar_slug": "ai-cong-nghe",
+  "published_at": "2027-01-01T16:03:11+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Khi nào AI nên từ chối dự đoán và chuyển cho người kiểm tra?",
+    "en": "When should AI abstain and ask a person to review?",
+    "zh": "人工智能何时应该放弃预测并转交人工？"
+  },
+  "excerpt": {
+    "vi": "So độ phủ, tỷ lệ sai và chi phí xử lý thủ công để chọn ngưỡng cho hệ thống AI phân loại yêu cầu hỗ trợ khách hàng.",
+    "en": "Compare coverage, error rates and manual review costs before choosing a confidence threshold for an AI support ticket classifier.",
+    "zh": "结合自动处理覆盖率、错误率和人工复核成本，为客服工单分类系统选择合适的置信度阈值。"
+  },
+  "tldr": {
+    "vi": "Một bộ phân loại tự chuyển phiếu hỗ trợ đến các phòng ban. Đội vận hành muốn nâng độ chính xác từ 95% lên 98%. Để biết thay đổi đó có đáng giá, cần đếm cả những phiếu nhân viên phải xử lý thay.",
+    "en": "A classifier routes support tickets to departments. Operations wants to raise accuracy from 95% to 98%. To judge the value of that improvement, count the tickets people must handle instead.",
+    "zh": "客服分类器自动把工单转给各部门。运营团队想把准确率从95%提高到98%。判断是否值得，还要数清转交人工的工单。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Khi nào AI nên từ chối dự đoán và chuyển cho người kiểm tra?",
+      "en": "When should AI abstain and ask a person to review?",
+      "zh": "人工智能何时应该放弃预测并转交人工？"
+    },
+    "description": {
+      "vi": "So độ phủ, tỷ lệ sai và chi phí xử lý thủ công để chọn ngưỡng cho hệ thống AI phân loại yêu cầu hỗ trợ khách hàng.",
+      "en": "Compare coverage, error rates and manual review costs before choosing a confidence threshold for an AI support ticket classifier.",
+      "zh": "结合自动处理覆盖率、错误率和人工复核成本，为客服工单分类系统选择合适的置信度阈值。"
+    }
+  },
+  "featured_image": {
+    "file": "ai-tu-choi-tra-loi-cover.webp",
+    "alt": {
+      "vi": "Robot đứng giữa hai hướng tự xử lý và chuyển cho nhân viên",
+      "en": "Robot choosing between automatic routing and a human reviewer",
+      "zh": "机器人在自动处理和人工复核之间选择"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Với ngưỡng B, mẫu số tính tỷ lệ sai của AI là gì?",
+        "a": "Tỷ lệ sai có điều kiện lấy 12 lỗi chia cho 600 dự đoán mà hệ thống chấp nhận."
+      }
+    ],
+    "en": [
+      {
+        "q": "Which denominator gives B’s error rate among accepted predictions?",
+        "a": "Divide 12 errors by the 600 predictions the system accepted."
+      }
+    ],
+    "zh": [
+      {
+        "q": "乙的自动部分错误率应以什么作分母？",
+        "a": "把12次错误除以系统接受的600次预测。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Phân loại có chọn lọc với mạng học sâu",
+        "publisher": "Geifman & El-Yaniv",
+        "url": "https://arxiv.org/abs/1705.08500",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Selective Classification for Deep Neural Networks",
+        "publisher": "Geifman & El-Yaniv",
+        "url": "https://arxiv.org/abs/1705.08500",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "深度神经网络的选择性分类",
+        "publisher": "Geifman & El-Yaniv",
+        "url": "https://arxiv.org/abs/1705.08500",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Với ngưỡng B, mẫu số tính tỷ lệ sai của AI là gì?",
+      "options": [
+        "600 phiếu tự xử lý",
+        "1.000 phiếu",
+        "400 phiếu chuyển người",
+        "12 phiếu sai"
+      ],
+      "correctIndex": 0,
+      "explanation": "Tỷ lệ sai có điều kiện lấy 12 lỗi chia cho 600 dự đoán mà hệ thống chấp nhận.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "Which denominator gives B’s error rate among accepted predictions?",
+      "options": [
+        "600 automated tickets",
+        "1,000 tickets",
+        "400 referrals",
+        "12 errors"
+      ],
+      "correctIndex": 0,
+      "explanation": "Divide 12 errors by the 600 predictions the system accepted.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "乙的自动部分错误率应以什么作分母？",
+      "options": [
+        "自动处理的600张",
+        "全部1000张",
+        "转人工的400张",
+        "错分的12张"
+      ],
+      "correctIndex": 0,
+      "explanation": "把12次错误除以系统接受的600次预测。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}
