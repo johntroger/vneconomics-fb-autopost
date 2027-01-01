@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "chi-phi-tich-diem",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2027-01-01T07:25:35+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Chương trình tích điểm khách hàng thực sự tốn bao nhiêu?",
+    "en": "What does a customer loyalty program actually cost?",
+    "zh": "顾客积分奖励计划究竟要花多少钱？"
+  },
+  "excerpt": {
+    "vi": "Ước tính chi phí đổi thưởng theo từng đợt phát điểm, phân biệt điểm còn hiệu lực với điểm hết hạn và tính thêm chi phí vận hành.",
+    "en": "Estimate reward costs by issue cohort, separate active points from expired balances and account for extra operating costs.",
+    "zh": "按积分发放批次估算兑换成本，区分有效余额和到期积分，并计入额外运营开支。"
+  },
+  "tldr": {
+    "vi": "Một quán cà phê tặng một ly khi khách dùng đủ 100 điểm. Ly này bán 45.000 đồng nhưng nguyên liệu và bao bì chỉ tốn 15.000 đồng. Khi lập ngân sách, chủ quán nên dùng con số nào?",
+    "en": "A cafe gives away a drink for 100 points. It sells for 45,000 dong but ingredients and packaging cost only 15,000. Which figure belongs in the owner’s budget?",
+    "zh": "咖啡店允许顾客每100分兑换一杯饮料。售价为45000越南盾，原料和包装只需15000越南盾。店主做预算时应该采用哪个数字？"
+  },
+  "seo": {
+    "title": {
+      "vi": "Chương trình tích điểm khách hàng thực sự tốn bao nhiêu?",
+      "en": "What does a customer loyalty program actually cost?",
+      "zh": "顾客积分奖励计划究竟要花多少钱？"
+    },
+    "description": {
+      "vi": "Ước tính chi phí đổi thưởng theo từng đợt phát điểm, phân biệt điểm còn hiệu lực với điểm hết hạn và tính thêm chi phí vận hành.",
+      "en": "Estimate reward costs by issue cohort, separate active points from expired balances and account for extra operating costs.",
+      "zh": "按积分发放批次估算兑换成本，区分有效余额和到期积分，并计入额外运营开支。"
+    }
+  },
+  "featured_image": {
+    "file": "chi-phi-tich-diem-cover.webp",
+    "alt": {
+      "vi": "Thẻ tích sao cạnh tách cà phê và các đồng xu",
+      "en": "Loyalty stamp card beside coffee and coins",
+      "zh": "咖啡杯和硬币旁的集星卡"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Bao nhiêu điểm đã thực sự hết hạn tại ngày chốt?",
+        "a": "Trong 40.000 điểm chưa đổi, 30.000 vẫn còn hiệu lực nên mới có 10.000 điểm hết hạn."
+      }
+    ],
+    "en": [
+      {
+        "q": "How many points have actually expired on the reporting date?",
+        "a": "Of 40,000 unredeemed points, 30,000 are still valid, leaving 10,000 expired."
+      }
+    ],
+    "zh": [
+      {
+        "q": "统计日真正过期的积分有多少？",
+        "a": "未兑换的4万分中还有3万分有效，因此只有1万分已到期。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Chi phí tích điểm",
+        "publisher": "KYROS",
+        "url": "https://www.kyros.com/blog/loyalty-program-cost-calculation-why-breakage-is-the-assumption-that-decides-it/",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Loyalty program costs",
+        "publisher": "KYROS",
+        "url": "https://www.kyros.com/blog/loyalty-program-cost-calculation-why-breakage-is-the-assumption-that-decides-it/",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "积分计划成本",
+        "publisher": "KYROS",
+        "url": "https://www.kyros.com/blog/loyalty-program-cost-calculation-why-breakage-is-the-assumption-that-decides-it/",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Bao nhiêu điểm đã thực sự hết hạn tại ngày chốt?",
+      "options": [
+        "40.000",
+        "10.000",
+        "30.000",
+        "60.000"
+      ],
+      "correctIndex": 1,
+      "explanation": "Trong 40.000 điểm chưa đổi, 30.000 vẫn còn hiệu lực nên mới có 10.000 điểm hết hạn.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "How many points have actually expired on the reporting date?",
+      "options": [
+        "40,000",
+        "10,000",
+        "30,000",
+        "60,000"
+      ],
+      "correctIndex": 1,
+      "explanation": "Of 40,000 unredeemed points, 30,000 are still valid, leaving 10,000 expired.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "统计日真正过期的积分有多少？",
+      "options": [
+        "4万",
+        "1万",
+        "3万",
+        "6万"
+      ],
+      "correctIndex": 1,
+      "explanation": "未兑换的4万分中还有3万分有效，因此只有1万分已到期。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

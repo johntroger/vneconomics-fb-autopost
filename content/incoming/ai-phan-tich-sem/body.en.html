@@ -1,0 +1,31 @@
+<p>Trust and satisfaction are both associated with intention to continue using a service. Which coefficient should you read when they enter the same equation? Ask AI to turn five hypotheses into a diagram before sharing the results.</p>
+<h2>Move from measurement to structural equations</h2>
+<p>The new file contains 600 simulated observations and 16 continuous indicators, four per factor. Q denotes digital service quality, T trust, S satisfaction and I intention to continue. H1 through H5 predict positive associations in the directions shown. In lavaan the operator =~ links factors to indicators. A single ~ places the outcome on the left. The model omits a direct path from Q to I.</p>
+<h2>How to check</h2>
+<p>Pooled maximum likelihood estimates give CFI and TLI of 1.000 after rounding, RMSEA of 0.000 and SRMR of 0.021. These values cannot establish a uniquely correct structure. All five 95% intervals for unstandardized coefficients B lie above zero. For H5, holding T constant, a one standard deviation increase in S corresponds to a predicted increase of 0.478 standard deviations in I. The R² values for T, S and I are 0.363, 0.491 and 0.464. Ask AI to distinguish B from β, verify the direction of H5 and explain the limits of R². In-sample fit alone establishes neither causality nor predictive accuracy on new data.</p>
+<table><tr><th>H</th><th>→</th><th>B</th><th>β</th><th>2.5%</th><th>97.5%</th></tr><tr><td>H1</td><td>Q→T</td><td>0.594</td><td>0.603</td><td>0.508</td><td>0.681</td></tr><tr><td>H2</td><td>Q→S</td><td>0.417</td><td>0.405</td><td>0.317</td><td>0.516</td></tr><tr><td>H3</td><td>T→S</td><td>0.394</td><td>0.378</td><td>0.293</td><td>0.494</td></tr><tr><td>H4</td><td>T→I</td><td>0.272</td><td>0.272</td><td>0.173</td><td>0.372</td></tr><tr><td>H5</td><td>S→I</td><td>0.459</td><td>0.478</td><td>0.361</td><td>0.557</td></tr></table>
+<figure><img src="images/ai-phan-tich-sem-model.webp" alt="SEM with five standardized coefficients β. The final two table columns give 95% confidence limits for B."><figcaption>SEM with five standardized coefficients β. The final two table columns give 95% confidence limits for B.</figcaption></figure>
+<h2>Practice in R</h2><p><a href="https://raw.githubusercontent.com/johntroger/vneconomics-fb-autopost/main/content/incoming/ai-phan-tich-sem/demo12.csv">Download simulated data as demo12.csv</a></p><p>Save the file in the R working directory. If needed, run install.packages("lavaan") once.</p><pre><code>library(lavaan)
+d = read.csv("demo12.csv")
+stopifnot(nrow(d)==600, all(table(d$group)==300))
+m = '
+Q =~ Q1 + Q2 + Q3 + Q4
+T =~ T1 + T2 + T3 + T4
+S =~ S1 + S2 + S3 + S4
+I =~ I1 + I2 + I3 + I4
+'
+s = paste(m, 'T ~ Q
+S ~ Q + T
+I ~ T + S', sep="\n")
+idx = c("cfi","tli","rmsea","srmr")
+paths = function(f) {
+  z = parameterEstimates(f, standardized=TRUE)
+  print(z[z$op=="~", intersect(c("group","lhs","rhs",
+    "est","ci.lower","ci.upper","std.all","pvalue"),names(z))])
+}
+fit = sem(s, data=d)
+print(fitMeasures(fit,idx))
+paths(fit)
+print(lavInspect(fit,"rsquare")[c("T","S","I")])</code></pre>
+<h2>Related reading</h2>
+<ul><li><a href="https://vneconomics.com/en/ai-sem-da-nhom/">AI-assisted multigroup SEM to compare path coefficients</a></li><li><a href="https://vneconomics.com/en/ai-phan-tich-nhan-to-cfa/">AI-assisted confirmatory factor analysis with lavaan</a></li></ul>

@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ban-hang-dat-truoc",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2027-01-01T07:25:35+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Bán hàng đặt trước giúp giảm rủi ro sản xuất thế nào?",
+    "en": "How preorders can reduce production risk",
+    "zh": "预售怎样帮助商家降低生产风险？"
+  },
+  "excerpt": {
+    "vi": "Từ số đơn đặt trước và tỷ lệ hủy, ước tính nhu cầu theo cỡ, kiểm tra năng lực sản xuất và lên phương án khi giao trễ.",
+    "en": "Use cancellation scenarios to forecast demand by size, check production capacity and prepare for delays before accepting more orders.",
+    "zh": "根据预售订单和取消率估计各尺码需求，核查生产能力，并为交货延迟准备应对方案。"
+  },
+  "tldr": {
+    "vi": "Một xưởng may nhận 300 đơn đặt trước áo khoác, mỗi đơn một chiếc. Chủ xưởng có nên cắt ngay 300 bộ vải? Một số khách chưa xác nhận cỡ, trong khi số khác đã thanh toán và đang chờ ngày giao.",
+    "en": "A workshop receives 300 jacket preorders for one garment each. Should the owner cut all 300 sets of fabric immediately? Some buyers have yet to confirm sizes while others have paid and expect delivery.",
+    "zh": "一家制衣厂收到300份夹克预订单，每单一件。厂主应该马上裁出300套面料吗？有的顾客还没确认尺码，有的已经付款并等待交货。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Bán hàng đặt trước giúp giảm rủi ro sản xuất thế nào?",
+      "en": "How preorders can reduce production risk",
+      "zh": "预售怎样帮助商家降低生产风险？"
+    },
+    "description": {
+      "vi": "Từ số đơn đặt trước và tỷ lệ hủy, ước tính nhu cầu theo cỡ, kiểm tra năng lực sản xuất và lên phương án khi giao trễ.",
+      "en": "Use cancellation scenarios to forecast demand by size, check production capacity and prepare for delays before accepting more orders.",
+      "zh": "根据预售订单和取消率估计各尺码需求，核查生产能力，并为交货延迟准备应对方案。"
+    }
+  },
+  "featured_image": {
+    "file": "ban-hang-dat-truoc-cover.webp",
+    "alt": {
+      "vi": "Nhà thiết kế đối chiếu phiếu đặt hàng với áo khoác mẫu",
+      "en": "Designer comparing preorder slips with a sample jacket",
+      "zh": "设计师在制衣车间核对预订单和样衣"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Nếu 15% trong 300 đơn bị hủy thì còn bao nhiêu đơn?",
+        "a": "Có 45 đơn hủy nên số đơn còn lại là 255."
+      }
+    ],
+    "en": [
+      {
+        "q": "How many orders remain if 15% of 300 cancel?",
+        "a": "There are 45 cancellations, leaving 255 orders."
+      }
+    ],
+    "zh": [
+      {
+        "q": "300份订单取消15%后剩多少份？",
+        "a": "取消45份后剩余255份。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Đơn đặt trước",
+        "publisher": "Shopify",
+        "url": "https://help.shopify.com/en/manual/products/purchase-options/pre-orders",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Pre-orders",
+        "publisher": "Shopify",
+        "url": "https://help.shopify.com/en/manual/products/purchase-options/pre-orders",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "预售订单",
+        "publisher": "Shopify",
+        "url": "https://help.shopify.com/en/manual/products/purchase-options/pre-orders",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Nếu 15% trong 300 đơn bị hủy thì còn bao nhiêu đơn?",
+      "options": [
+        "285",
+        "300",
+        "45",
+        "255"
+      ],
+      "correctIndex": 3,
+      "explanation": "Có 45 đơn hủy nên số đơn còn lại là 255.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "How many orders remain if 15% of 300 cancel?",
+      "options": [
+        "285",
+        "300",
+        "45",
+        "255"
+      ],
+      "correctIndex": 3,
+      "explanation": "There are 45 cancellations, leaving 255 orders.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "300份订单取消15%后剩多少份？",
+      "options": [
+        "285",
+        "300",
+        "45",
+        "255"
+      ],
+      "correctIndex": 3,
+      "explanation": "取消45份后剩余255份。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

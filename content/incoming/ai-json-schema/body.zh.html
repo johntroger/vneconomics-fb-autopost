@@ -1,0 +1,26 @@
+<p>顾客留言“要两盒茶，每盒十包”。人工智能返回数量20。软件收到的是有效整数，但如果仓库按盒发货，可能发出实际需求的十倍。</p>
+<h2>区分销售单位和包装规格</h2>
+<p>用boxes记录顾客购买的盒数，用packs_per_box记录每盒包数。规格未知时允许空值并转入确认流程。本例正确结果是两盒，每盒十包。即使把两个数字颠倒，结构校验仍可能通过。</p>
+<h2>核查方法</h2>
+<p>使用下方模式限制字段名称和数据类型。收到完整结果后检查数量是否为正数，根据商品目录核对包装规格，并向顾客再次显示销售单位。如果模型拒绝、结果不完整或发生错误，让订单保持待确认状态。再测试“单买两小包”，确保系统不会默认按两盒处理。</p>
+<h2>JSON Schema</h2><pre><code>{
+  "type": "object",
+  "properties": {
+    "boxes": {
+      "type": "integer"
+    },
+    "packs_per_box": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "boxes",
+    "packs_per_box"
+  ],
+  "additionalProperties": false
+}</code></pre><p>有效示例</p><pre><code>{"boxes":2,"packs_per_box":10}</code></pre>
+<h2>相关阅读</h2>
+<ul><li><a href="https://vneconomics.com/zh/ai-trich-xuat-hoa-don-kiem-tra/">AI提取发票信息：什么时候需要人工复核？</a></li><li><a href="https://vneconomics.com/zh/ai-doc-bang-pdf/">人工智能读对了PDF里的数字，为什么还会排错行列？</a></li></ul>

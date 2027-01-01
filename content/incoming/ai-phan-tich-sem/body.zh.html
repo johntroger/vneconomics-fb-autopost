@@ -1,0 +1,31 @@
+<p>信任和满意度都与持续使用意愿有关。把两者放进同一个方程后，应该看哪个系数？先让人工智能把五项假设画成路径图，再提供估计结果。</p>
+<h2>从测量模型到结构方程</h2>
+<p>新文件有600条模拟记录和16个连续指标，每个因子对应四个指标。Q表示数字服务质量，T表示信任，S表示满意度，I表示持续使用意愿。五项假设均预期沿箭头方向存在正向关联。在模型语法中，符号=~连接因子和指标，单个~左侧放被预测变量。模型没有设置从Q到I的直接路径。</p>
+<h2>核查方法</h2>
+<p>合并样本用极大似然法估计，四舍五入后CFI与TLI均为1.000，RMSEA为0.000，SRMR为0.021。这些数值无法证明结构是唯一正确的。五个非标准化系数的95%置信区间均高于零。以第五条路径为例，保持信任不变，满意度高一个标准差时，预测的持续使用意愿高0.478个标准差。三个结果变量T、S、I的解释率分别为0.363、0.491和0.464。请人工智能区分原始系数和标准化系数，检查路径方向并解释样本内拟合的局限。仅凭这些结果无法确认因果关系或样本外预测能力。</p>
+<table><tr><th>H</th><th>→</th><th>B</th><th>β</th><th>2.5%</th><th>97.5%</th></tr><tr><td>H1</td><td>Q→T</td><td>0.594</td><td>0.603</td><td>0.508</td><td>0.681</td></tr><tr><td>H2</td><td>Q→S</td><td>0.417</td><td>0.405</td><td>0.317</td><td>0.516</td></tr><tr><td>H3</td><td>T→S</td><td>0.394</td><td>0.378</td><td>0.293</td><td>0.494</td></tr><tr><td>H4</td><td>T→I</td><td>0.272</td><td>0.272</td><td>0.173</td><td>0.372</td></tr><tr><td>H5</td><td>S→I</td><td>0.459</td><td>0.478</td><td>0.361</td><td>0.557</td></tr></table>
+<figure><img src="images/ai-phan-tich-sem-model.webp" alt="五条路径的标准化系数。表格最后两列为原始系数的95%置信区间上下限。"><figcaption>五条路径的标准化系数。表格最后两列为原始系数的95%置信区间上下限。</figcaption></figure>
+<h2>用R练习</h2><p><a href="https://raw.githubusercontent.com/johntroger/vneconomics-fb-autopost/main/content/incoming/ai-phan-tich-sem/demo12.csv">下载模拟数据 demo12.csv</a></p><p>将文件放入R工作目录。如尚未安装软件包，先运行一次 install.packages("lavaan")。</p><pre><code>library(lavaan)
+d = read.csv("demo12.csv")
+stopifnot(nrow(d)==600, all(table(d$group)==300))
+m = '
+Q =~ Q1 + Q2 + Q3 + Q4
+T =~ T1 + T2 + T3 + T4
+S =~ S1 + S2 + S3 + S4
+I =~ I1 + I2 + I3 + I4
+'
+s = paste(m, 'T ~ Q
+S ~ Q + T
+I ~ T + S', sep="\n")
+idx = c("cfi","tli","rmsea","srmr")
+paths = function(f) {
+  z = parameterEstimates(f, standardized=TRUE)
+  print(z[z$op=="~", intersect(c("group","lhs","rhs",
+    "est","ci.lower","ci.upper","std.all","pvalue"),names(z))])
+}
+fit = sem(s, data=d)
+print(fitMeasures(fit,idx))
+paths(fit)
+print(lavInspect(fit,"rsquare")[c("T","S","I")])</code></pre>
+<h2>相关阅读</h2>
+<ul><li><a href="https://vneconomics.com/zh/ai-sem-da-nhom/">借助人工智能比较多组结构方程模型的路径系数</a></li><li><a href="https://vneconomics.com/zh/ai-phan-tich-nhan-to-cfa/">用人工智能辅助完成验证性因子分析</a></li></ul>

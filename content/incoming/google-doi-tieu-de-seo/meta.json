@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "google-doi-tieu-de-seo",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2027-01-01T07:25:35+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Vì sao Google đổi tiêu đề bài viết trên kết quả tìm kiếm?",
+    "en": "Why Google changes your title in search results",
+    "zh": "为什么谷歌搜索结果会改写网页标题？"
+  },
+  "excerpt": {
+    "vi": "Đối chiếu thẻ title, H1 và nội dung nổi bật để tìm lý do Google hiển thị tiêu đề khác với tiêu đề bạn đã đặt.",
+    "en": "Compare the title element with the main heading and visible page content to diagnose an unexpected title link in Google Search.",
+    "zh": "对照标题元素、主标题和页面醒目文字，排查搜索结果与编辑设置不一致的原因。"
+  },
+  "tldr": {
+    "vi": "Bạn vừa sửa thẻ title thành “Bảng giá giao hàng nội thành”, nhưng kết quả tìm kiếm vẫn ghi “Ưu đãi mùa hè”. Trước khi sửa lần nữa, hãy mở trang như một độc giả và xem dòng chữ nào đang nổi bật nhất.",
+    "en": "You change the title element to “Local delivery rates” but search results still say “Summer offers”. Before editing again, open the page as a reader and look for the most prominent line of text.",
+    "zh": "你把网页标题改成了“市内配送价格”，搜索结果却仍然显示“夏季优惠”。再次修改之前，先以读者的视角打开网页，看看哪行文字最醒目。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Vì sao Google đổi tiêu đề bài viết trên kết quả tìm kiếm?",
+      "en": "Why Google changes your title in search results",
+      "zh": "为什么谷歌搜索结果会改写网页标题？"
+    },
+    "description": {
+      "vi": "Đối chiếu thẻ title, H1 và nội dung nổi bật để tìm lý do Google hiển thị tiêu đề khác với tiêu đề bạn đã đặt.",
+      "en": "Compare the title element with the main heading and visible page content to diagnose an unexpected title link in Google Search.",
+      "zh": "对照标题元素、主标题和页面醒目文字，排查搜索结果与编辑设置不一致的原因。"
+    }
+  },
+  "featured_image": {
+    "file": "google-doi-tieu-de-seo-cover.webp",
+    "alt": {
+      "vi": "Biên tập viên so sánh tiêu đề trang và kết quả tìm kiếm",
+      "en": "Editor comparing a page headline with a search result",
+      "zh": "编辑比较网页标题与搜索结果"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Khi tiêu đề hiển thị vẫn là khuyến mãi cũ, nên kiểm tra gì đầu tiên?",
+        "a": "H1 và chữ nổi bật có thể vẫn chứa thông điệp cũ dù thẻ title đã đổi."
+      }
+    ],
+    "en": [
+      {
+        "q": "Where should you look first when an old offer persists?",
+        "a": "The main heading and prominent text can retain the old message after the title element changes."
+      }
+    ],
+    "zh": [
+      {
+        "q": "旧促销标题仍然出现时先检查什么？",
+        "a": "即使标题元素已经更新，一级标题和醒目文字仍可能留有旧信息。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Tiêu đề kết quả tìm kiếm",
+        "publisher": "Google Search Central",
+        "url": "https://developers.google.com/search/docs/appearance/title-link",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Title links",
+        "publisher": "Google Search Central",
+        "url": "https://developers.google.com/search/docs/appearance/title-link",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "搜索结果标题",
+        "publisher": "Google Search Central",
+        "url": "https://developers.google.com/search/docs/appearance/title-link",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Khi tiêu đề hiển thị vẫn là khuyến mãi cũ, nên kiểm tra gì đầu tiên?",
+      "options": [
+        "Màu chân trang",
+        "Giá quảng cáo",
+        "H1 và chữ nổi bật",
+        "Số đơn hàng"
+      ],
+      "correctIndex": 2,
+      "explanation": "H1 và chữ nổi bật có thể vẫn chứa thông điệp cũ dù thẻ title đã đổi.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "Where should you look first when an old offer persists?",
+      "options": [
+        "Footer color",
+        "Advertising bids",
+        "H1 and prominent text",
+        "Order count"
+      ],
+      "correctIndex": 2,
+      "explanation": "The main heading and prominent text can retain the old message after the title element changes.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "旧促销标题仍然出现时先检查什么？",
+      "options": [
+        "页脚颜色",
+        "广告出价",
+        "一级标题和醒目文字",
+        "订单数量"
+      ],
+      "correctIndex": 2,
+      "explanation": "即使标题元素已经更新，一级标题和醒目文字仍可能留有旧信息。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

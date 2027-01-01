@@ -1,0 +1,10 @@
+{
+  "tool": "image_gen.imagegen",
+  "prompt": "Wide 1.91:1 editorial illustration, Cafe loyalty stamp card with star stamps beside coffee mug and small pile of coins. Premium layered cut paper illustration, warm ivory backdrop navy teal coral amber, subtle grain, soft dimensional shadows. Center crop safe. No lettering, numbers, logos or watermark.",
+  "output": "images/chi-phi-tich-diem-cover.webp",
+  "width": 1200,
+  "height": 630,
+  "quality": 78,
+  "bytes": 148150,
+  "format": "WebP"
+}

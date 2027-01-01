@@ -1,0 +1,8 @@
+<p>You find a four-bit version of a model with seven billion parameters. A quick calculation gives 3.5 GB. Can a computer with exactly that much free memory handle a long conversation?</p>
+<h2>Start with bits per weight</h2>
+<p>Quantization represents weights using fewer possible values. Assuming the same width for every weight, multiply seven billion by the bit count and divide by eight to obtain bytes. In decimal gigabytes, FP16 takes 14 GB, INT8 takes 7 GB and INT4 takes 3.5 GB. Those figures cover idealized weight storage alone. Actual files also contain scales and may retain some layers at higher precision.</p>
+<h2>How to check</h2>
+<p>Measure memory after loading, then record peak usage during generation with short and long inputs. Leave space for the key and value cache and temporary computation buffers. On the same computer compare time to first token, generation speed and correct answers on a fixed question set. Choose a version that meets task accuracy requirements and remains stable at the necessary context length.</p>
+
+<h2>Related reading</h2>
+<ul><li><a href="https://vneconomics.com/en/chi-phi-ai-moi-tac-vu/">Does a cheaper AI model cost less per successful task?</a></li><li><a href="https://vneconomics.com/en/semantic-cache-chatbot/">When does a semantic cache make a chatbot faster?</a></li></ul>

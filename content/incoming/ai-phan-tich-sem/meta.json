@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ai-phan-tich-sem",
+  "pillar_slug": "nghien-cuu-khoa-hoc",
+  "published_at": "2027-01-01T07:25:35+07:00",
+  "reading_minutes": 5,
+  "title": {
+    "vi": "Dùng AI phân tích mô hình cấu trúc tuyến tính SEM với lavaan",
+    "en": "AI-assisted structural equation modeling with lavaan",
+    "zh": "用人工智能辅助拟合与解读结构方程模型"
+  },
+  "excerpt": {
+    "vi": "Chạy SEM trong R trên 600 quan sát mô phỏng, kiểm tra năm giả thuyết, hệ số đường dẫn, khoảng tin cậy và R² của từng biến.",
+    "en": "Fit a structural equation model in R using 600 simulated records and check five hypotheses, path coefficients, intervals and R².",
+    "zh": "使用六百条模拟记录在R中拟合结构方程模型，核对五项假设、路径系数、置信区间和各变量的解释率。"
+  },
+  "tldr": {
+    "vi": "Niềm tin và sự hài lòng cùng liên hệ với ý định tiếp tục dùng dịch vụ. Khi xét cả hai trong một phương trình, nên đọc hệ số nào? Hãy yêu cầu AI chuyển năm giả thuyết thành sơ đồ trước khi đưa bảng kết quả.",
+    "en": "Trust and satisfaction are both associated with intention to continue using a service. Which coefficient should you read when they enter the same equation? Ask AI to turn five hypotheses into a diagram before sharing the results.",
+    "zh": "信任和满意度都与持续使用意愿有关。把两者放进同一个方程后，应该看哪个系数？先让人工智能把五项假设画成路径图，再提供估计结果。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Dùng AI phân tích mô hình cấu trúc tuyến tính SEM với lavaan",
+      "en": "AI-assisted structural equation modeling with lavaan",
+      "zh": "用人工智能辅助拟合与解读结构方程模型"
+    },
+    "description": {
+      "vi": "Chạy SEM trong R trên 600 quan sát mô phỏng, kiểm tra năm giả thuyết, hệ số đường dẫn, khoảng tin cậy và R² của từng biến.",
+      "en": "Fit a structural equation model in R using 600 simulated records and check five hypotheses, path coefficients, intervals and R².",
+      "zh": "使用六百条模拟记录在R中拟合结构方程模型，核对五项假设、路径系数、置信区间和各变量的解释率。"
+    }
+  },
+  "featured_image": {
+    "file": "ai-phan-tich-sem-cover.webp",
+    "alt": {
+      "vi": "Nhà nghiên cứu nối bốn nhân tố trên bảng bằng các mũi tên",
+      "en": "Researcher linking four factors with arrows on a board",
+      "zh": "研究人员在白板上用箭头连接四个因子"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [
+    {
+      "file": "ai-phan-tich-sem-model.webp",
+      "alt": {
+        "vi": "Mô hình SEM với năm hệ số chuẩn hóa β. Hai cột cuối bảng là cận khoảng tin cậy 95% của B.",
+        "en": "SEM with five standardized coefficients β. The final two table columns give 95% confidence limits for B.",
+        "zh": "五条路径的标准化系数。表格最后两列为原始系数的95%置信区间上下限。"
+      },
+      "caption": {
+        "vi": "Mô hình SEM với năm hệ số chuẩn hóa β. Hai cột cuối bảng là cận khoảng tin cậy 95% của B.",
+        "en": "SEM with five standardized coefficients β. The final two table columns give 95% confidence limits for B.",
+        "zh": "五条路径的标准化系数。表格最后两列为原始系数的95%置信区间上下限。"
+      }
+    }
+  ],
+  "faq": {
+    "vi": [
+      {
+        "q": "Hệ số chuẩn hóa của đường S tới I là bao nhiêu?",
+        "a": "H5 có β bằng 0,478. Giá trị 0,459 là hệ số chưa chuẩn hóa và 0,464 là R² của I."
+      }
+    ],
+    "en": [
+      {
+        "q": "What is the standardized path coefficient from S to I?",
+        "a": "H5 has a standardized coefficient of 0.478. The raw estimate is 0.459 and the R² for I is 0.464."
+      }
+    ],
+    "zh": [
+      {
+        "q": "从满意度到持续使用意愿的标准化系数是多少？",
+        "a": "第五条路径的标准化系数为0.478，原始系数为0.459，结果变量的解释率为0.464。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Ví dụ SEM",
+        "publisher": "lavaan",
+        "url": "https://lavaan.ugent.be/tutorial/sem.html",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "SEM example",
+        "publisher": "lavaan",
+        "url": "https://lavaan.ugent.be/tutorial/sem.html",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "结构方程模型示例",
+        "publisher": "lavaan",
+        "url": "https://lavaan.ugent.be/tutorial/sem.html",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Hệ số chuẩn hóa của đường S tới I là bao nhiêu?",
+      "options": [
+        "0,459",
+        "0,464",
+        "0,272",
+        "0,478"
+      ],
+      "correctIndex": 3,
+      "explanation": "H5 có β bằng 0,478. Giá trị 0,459 là hệ số chưa chuẩn hóa và 0,464 là R² của I.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "What is the standardized path coefficient from S to I?",
+      "options": [
+        "0.459",
+        "0.464",
+        "0.272",
+        "0.478"
+      ],
+      "correctIndex": 3,
+      "explanation": "H5 has a standardized coefficient of 0.478. The raw estimate is 0.459 and the R² for I is 0.464.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "从满意度到持续使用意愿的标准化系数是多少？",
+      "options": [
+        "0.459",
+        "0.464",
+        "0.272",
+        "0.478"
+      ],
+      "correctIndex": 3,
+      "explanation": "第五条路径的标准化系数为0.478，原始系数为0.459，结果变量的解释率为0.464。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

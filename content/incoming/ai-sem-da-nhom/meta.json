@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ai-sem-da-nhom",
+  "pillar_slug": "nghien-cuu-khoa-hoc",
+  "published_at": "2027-01-01T07:25:35+07:00",
+  "reading_minutes": 5,
+  "title": {
+    "vi": "SEM đa nhóm với AI: So sánh hệ số đường dẫn bằng lavaan",
+    "en": "AI-assisted multigroup SEM to compare path coefficients",
+    "zh": "借助人工智能比较多组结构方程模型的路径系数"
+  },
+  "excerpt": {
+    "vi": "Dùng R kiểm tra bất biến hệ số tải và so sánh đường từ niềm tin đến ý định tiếp tục sử dụng giữa khách mới và khách lâu năm.",
+    "en": "Test loading invariance and compare the path from trust to continued use intention for new and returning customers in R.",
+    "zh": "使用R检验载荷不变性，再比较新老顾客从信任到持续使用意愿的路径系数是否存在差异。"
+  },
+  "tldr": {
+    "vi": "Hai nhóm đều có liên hệ dương giữa niềm tin T và ý định tiếp tục sử dụng I. Liệu liên hệ này có mạnh như nhau khi giữ sự hài lòng S cố định? Hãy yêu cầu AI viết giả thuyết hai hệ số bằng nhau trước khi đọc kết quả từng nhóm.",
+    "en": "Both groups show a positive association between trust T and continued use intention I. Is the association equally strong when satisfaction S is held constant? Ask AI to write the equality hypothesis before looking at the group estimates.",
+    "zh": "两个群体的信任T都与持续使用意愿I正相关。保持满意度S不变时，关联强度是否相同？查看各组估计之前，先让人工智能写出两个系数相等的假设。"
+  },
+  "seo": {
+    "title": {
+      "vi": "SEM đa nhóm với AI: So sánh hệ số đường dẫn bằng lavaan",
+      "en": "AI-assisted multigroup SEM to compare path coefficients",
+      "zh": "借助人工智能比较多组结构方程模型的路径系数"
+    },
+    "description": {
+      "vi": "Dùng R kiểm tra bất biến hệ số tải và so sánh đường từ niềm tin đến ý định tiếp tục sử dụng giữa khách mới và khách lâu năm.",
+      "en": "Test loading invariance and compare the path from trust to continued use intention for new and returning customers in R.",
+      "zh": "使用R检验载荷不变性，再比较新老顾客从信任到持续使用意愿的路径系数是否存在差异。"
+    }
+  },
+  "featured_image": {
+    "file": "ai-sem-da-nhom-cover.webp",
+    "alt": {
+      "vi": "Hai sơ đồ đặt cạnh nhau minh họa cách so sánh hai nhóm khách",
+      "en": "Two diagrams side by side illustrating a customer group comparison",
+      "zh": "并排的两张图展示不同顾客群体的比较"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [
+    {
+      "file": "ai-sem-da-nhom-model.webp",
+      "alt": {
+        "vi": "Hệ số gốc của H4 và khoảng tin cậy 95% ở nhóm khách mới G1 và khách lâu năm G2.",
+        "en": "Raw H4 estimates and 95% confidence intervals for new customers G1 and returning customers G2.",
+        "zh": "新顾客组和老顾客组第四条路径的原始系数及95%置信区间。"
+      },
+      "caption": {
+        "vi": "Hệ số gốc của H4 và khoảng tin cậy 95% ở nhóm khách mới G1 và khách lâu năm G2.",
+        "en": "Raw H4 estimates and 95% confidence intervals for new customers G1 and returning customers G2.",
+        "zh": "新顾客组和老顾客组第四条路径的原始系数及95%置信区间。"
+      }
+    }
+  ],
+  "faq": {
+    "vi": [
+      {
+        "q": "Cần áp thêm ràng buộc nào để kiểm định riêng H4?",
+        "a": "Hai mô hình giữ cùng phần đo lường và chỉ khác một ràng buộc về hệ số gốc T → I."
+      }
+    ],
+    "en": [
+      {
+        "q": "Which additional constraint tests H4 alone?",
+        "a": "The models share the same measurement constraints and differ only in equality of the unstandardized T → I coefficient."
+      }
+    ],
+    "zh": [
+      {
+        "q": "只检验第四条路径应增加什么约束？",
+        "a": "两个模型保持相同的测量约束，只改变信任到意愿的原始系数是否相等。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Phân tích đa nhóm",
+        "publisher": "lavaan",
+        "url": "https://lavaan.ugent.be/tutorial/groups.html",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "Ví dụ SEM",
+        "publisher": "lavaan",
+        "url": "https://lavaan.ugent.be/tutorial/sem.html",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Multiple groups",
+        "publisher": "lavaan",
+        "url": "https://lavaan.ugent.be/tutorial/groups.html",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "SEM example",
+        "publisher": "lavaan",
+        "url": "https://lavaan.ugent.be/tutorial/sem.html",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "多组分析",
+        "publisher": "lavaan",
+        "url": "https://lavaan.ugent.be/tutorial/groups.html",
+        "accessed_at": "2027-01-01"
+      },
+      {
+        "title": "结构方程模型示例",
+        "publisher": "lavaan",
+        "url": "https://lavaan.ugent.be/tutorial/sem.html",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Cần áp thêm ràng buộc nào để kiểm định riêng H4?",
+      "options": [
+        "Khóa cả năm đường",
+        "Xóa biến S",
+        "Cho hai hệ số T → I bằng nhau",
+        "Gộp hai nhóm"
+      ],
+      "correctIndex": 2,
+      "explanation": "Hai mô hình giữ cùng phần đo lường và chỉ khác một ràng buộc về hệ số gốc T → I.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "Which additional constraint tests H4 alone?",
+      "options": [
+        "Constrain all five paths",
+        "Remove S",
+        "Equal T → I coefficients",
+        "Pool both groups"
+      ],
+      "correctIndex": 2,
+      "explanation": "The models share the same measurement constraints and differ only in equality of the unstandardized T → I coefficient.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "只检验第四条路径应增加什么约束？",
+      "options": [
+        "约束全部五条路径",
+        "删除满意度",
+        "两组信任到意愿的系数相等",
+        "合并两组"
+      ],
+      "correctIndex": 2,
+      "explanation": "两个模型保持相同的测量约束，只改变信任到意愿的原始系数是否相等。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

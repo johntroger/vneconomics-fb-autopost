@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "do-tre-chuyen-doi",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2027-01-01T07:25:35+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Quảng cáo hôm nay chưa ra đơn, có nên tắt ngay?",
+    "en": "Should you stop an ad with no orders on its first day?",
+    "zh": "广告首日没有订单，应该立即停投吗？"
+  },
+  "excerpt": {
+    "vi": "Đo độ trễ chuyển đổi theo ngày nhấp và so chi phí mỗi đơn ở cùng thời điểm quan sát trước khi thay đổi ngân sách.",
+    "en": "Measure conversion lag by click date and compare acquisition costs at the same observation age before changing campaign budgets.",
+    "zh": "按点击日期衡量转化延迟，在相同观察时长下比较每单成本，再决定是否调整投放预算。"
+  },
+  "tldr": {
+    "vi": "Khách nhấp quảng cáo máy lọc nước vào thứ hai, hỏi gia đình vào thứ tư rồi mua hôm thứ sáu. Báo cáo xem ngay tối thứ hai chưa thể ghi nhận đơn đó. Đội quảng cáo cần biết khách thường mất bao lâu để quyết định.",
+    "en": "A shopper clicks a water filter ad on Monday, discusses it with family on Wednesday and buys on Friday. A Monday evening report cannot include that order yet. The advertising team needs to know how long shoppers usually take to decide.",
+    "zh": "顾客周一点击净水器广告，周三与家人商量，周五才购买。周一晚上的报表还看不到这笔订单。投放团队需要了解顾客通常花多久做决定。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Quảng cáo hôm nay chưa ra đơn, có nên tắt ngay?",
+      "en": "Should you stop an ad with no orders on its first day?",
+      "zh": "广告首日没有订单，应该立即停投吗？"
+    },
+    "description": {
+      "vi": "Đo độ trễ chuyển đổi theo ngày nhấp và so chi phí mỗi đơn ở cùng thời điểm quan sát trước khi thay đổi ngân sách.",
+      "en": "Measure conversion lag by click date and compare acquisition costs at the same observation age before changing campaign budgets.",
+      "zh": "按点击日期衡量转化延迟，在相同观察时长下比较每单成本，再决定是否调整投放预算。"
+    }
+  },
+  "featured_image": {
+    "file": "do-tre-chuyen-doi-cover.webp",
+    "alt": {
+      "vi": "Từ lượt nhấp quảng cáo qua các tờ lịch đến giỏ hàng",
+      "en": "An ad click linked to a shopping basket by calendar pages",
+      "zh": "广告点击通过日历连接到购物篮"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Chi phí mỗi đơn sau bảy ngày trong ví dụ là bao nhiêu?",
+        "a": "Hai triệu đồng chia mười đơn của cùng nhóm lượt nhấp bằng 200.000 đồng mỗi đơn."
+      }
+    ],
+    "en": [
+      {
+        "q": "What is cost per order at day seven?",
+        "a": "Two million dong divided by ten orders from the same click cohort gives 200,000 per order."
+      }
+    ],
+    "zh": [
+      {
+        "q": "示例中第七天每单成本是多少？",
+        "a": "同一组点击花费200万，除以十单得到每单20万。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Độ trễ chuyển đổi",
+        "publisher": "Google Ads",
+        "url": "https://support.google.com/google-ads/answer/9347065?hl=en",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Conversion lag",
+        "publisher": "Google Ads",
+        "url": "https://support.google.com/google-ads/answer/9347065?hl=en",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "转化延迟",
+        "publisher": "Google Ads",
+        "url": "https://support.google.com/google-ads/answer/9347065?hl=en",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Chi phí mỗi đơn sau bảy ngày trong ví dụ là bao nhiêu?",
+      "options": [
+        "200.000 đồng",
+        "500.000 đồng",
+        "2 triệu đồng",
+        "100.000 đồng"
+      ],
+      "correctIndex": 0,
+      "explanation": "Hai triệu đồng chia mười đơn của cùng nhóm lượt nhấp bằng 200.000 đồng mỗi đơn.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "What is cost per order at day seven?",
+      "options": [
+        "200,000 dong",
+        "500,000 dong",
+        "Two million dong",
+        "100,000 dong"
+      ],
+      "correctIndex": 0,
+      "explanation": "Two million dong divided by ten orders from the same click cohort gives 200,000 per order.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "示例中第七天每单成本是多少？",
+      "options": [
+        "20万越南盾",
+        "50万越南盾",
+        "200万越南盾",
+        "10万越南盾"
+      ],
+      "correctIndex": 0,
+      "explanation": "同一组点击花费200万，除以十单得到每单20万。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

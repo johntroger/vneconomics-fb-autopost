@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "luong-tu-hoa-mo-hinh-ai",
+  "pillar_slug": "ai-cong-nghe",
+  "published_at": "2027-01-01T07:25:35+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Vì sao mô hình AI 7 tỷ tham số có thể chạy trên máy cá nhân?",
+    "en": "How a seven-billion-parameter AI model can run on a laptop",
+    "zh": "七十亿参数的人工智能模型为什么能在电脑上运行？"
+  },
+  "excerpt": {
+    "vi": "Ước tính bộ nhớ cho trọng số FP16, INT8 và INT4, rồi đo thêm bộ nhớ khi chạy và kiểm tra chất lượng trên cùng bộ câu hỏi.",
+    "en": "Estimate FP16, INT8 and INT4 weight storage, measure runtime memory and compare answer quality on a fixed set of questions.",
+    "zh": "估算不同精度下的权重存储空间，测量实际运行内存，并用相同问题比较量化前后的答案质量。"
+  },
+  "tldr": {
+    "vi": "Bạn tìm thấy bản 4 bit của mô hình bảy tỷ tham số. Phép tính nhanh cho ra 3,5 GB. Máy có đúng từng ấy bộ nhớ trống liệu có chạy được đoạn hội thoại dài?",
+    "en": "You find a four-bit version of a model with seven billion parameters. A quick calculation gives 3.5 GB. Can a computer with exactly that much free memory handle a long conversation?",
+    "zh": "你找到一个七十亿参数模型的四位量化版本，粗算只需3.5GB。如果电脑恰好剩下这么多内存，能否处理很长的对话？"
+  },
+  "seo": {
+    "title": {
+      "vi": "Vì sao mô hình AI 7 tỷ tham số có thể chạy trên máy cá nhân?",
+      "en": "How a seven-billion-parameter AI model can run on a laptop",
+      "zh": "七十亿参数的人工智能模型为什么能在电脑上运行？"
+    },
+    "description": {
+      "vi": "Ước tính bộ nhớ cho trọng số FP16, INT8 và INT4, rồi đo thêm bộ nhớ khi chạy và kiểm tra chất lượng trên cùng bộ câu hỏi.",
+      "en": "Estimate FP16, INT8 and INT4 weight storage, measure runtime memory and compare answer quality on a fixed set of questions.",
+      "zh": "估算不同精度下的权重存储空间，测量实际运行内存，并用相同问题比较量化前后的答案质量。"
+    }
+  },
+  "featured_image": {
+    "file": "luong-tu-hoa-mo-hinh-ai-cover.webp",
+    "alt": {
+      "vi": "Khối dữ liệu được thu nhỏ để đưa vào máy tính xách tay",
+      "en": "Large block of data compressed into a smaller cube entering a laptop",
+      "zh": "大数据块缩小成能进入笔记本电脑的小方块"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Bảy tỷ trọng số 4 bit chiếm tối thiểu bao nhiêu GB theo phép tính lý tưởng?",
+        "a": "Bảy tỷ nhân bốn bit rồi chia tám bằng 3,5 tỷ byte, chưa tính bộ nhớ phụ."
+      }
+    ],
+    "en": [
+      {
+        "q": "How much idealized storage do seven billion four-bit weights require?",
+        "a": "Seven billion times four bits divided by eight gives 3.5 billion bytes before overhead."
+      }
+    ],
+    "zh": [
+      {
+        "q": "七十亿个四位权重的理想存储空间是多少？",
+        "a": "七十亿乘四再除以八等于三十五亿字节，尚未计入额外开销。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Lượng tử hóa",
+        "publisher": "Hugging Face",
+        "url": "https://huggingface.co/docs/transformers/main/quantization",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Quantization",
+        "publisher": "Hugging Face",
+        "url": "https://huggingface.co/docs/transformers/main/quantization",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "量化",
+        "publisher": "Hugging Face",
+        "url": "https://huggingface.co/docs/transformers/main/quantization",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Bảy tỷ trọng số 4 bit chiếm tối thiểu bao nhiêu GB theo phép tính lý tưởng?",
+      "options": [
+        "3,5 GB",
+        "7 GB",
+        "14 GB",
+        "28 GB"
+      ],
+      "correctIndex": 0,
+      "explanation": "Bảy tỷ nhân bốn bit rồi chia tám bằng 3,5 tỷ byte, chưa tính bộ nhớ phụ.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "How much idealized storage do seven billion four-bit weights require?",
+      "options": [
+        "3.5 GB",
+        "7 GB",
+        "14 GB",
+        "28 GB"
+      ],
+      "correctIndex": 0,
+      "explanation": "Seven billion times four bits divided by eight gives 3.5 billion bytes before overhead.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "七十亿个四位权重的理想存储空间是多少？",
+      "options": [
+        "3.5GB",
+        "7GB",
+        "14GB",
+        "28GB"
+      ],
+      "correctIndex": 0,
+      "explanation": "七十亿乘四再除以八等于三十五亿字节，尚未计入额外开销。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ty-le-ban-het-sell-through",
+  "pillar_slug": "kinh-te-so",
+  "published_at": "2027-01-01T07:25:35+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Nhập 1.000 sản phẩm, bán 700 có phải là thành công?",
+    "en": "Is selling 700 of 1,000 units a success?",
+    "zh": "进货一千件卖掉七百件就算成功吗？"
+  },
+  "excerpt": {
+    "vi": "Tính sell-through theo kỳ và theo cỡ, kiểm tra hàng bổ sung và lãi góp trước khi quyết định nhập thêm hay giảm giá.",
+    "en": "Calculate sell-through by period and size, account for replenishment and check contribution before reordering or discounting.",
+    "zh": "按销售周期和尺码计算售罄率，核对补货影响和边际贡献，再决定追加采购还是降价。"
+  },
+  "tldr": {
+    "vi": "Một cửa hàng bán 700 trong 1.000 đôi giày. Nếu đạt mốc đó sau hai tuần đầu mùa, quản lý có thể lo thiếu hàng. Nếu chỉ còn hai ngày trước khi kết thúc mùa, câu hỏi lại là xử lý 300 đôi còn lại thế nào.",
+    "en": "A shop sells 700 out of 1,000 pairs of shoes. Two weeks into the season, the manager might worry about running out. With two days left, the question becomes how to clear the remaining 300 pairs.",
+    "zh": "鞋店进了1000双鞋，卖掉700双。如果开季两周就达到这个数字，经理可能担心断货。如果距离季末只剩两天，就要考虑如何处理剩下的300双。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Nhập 1.000 sản phẩm, bán 700 có phải là thành công?",
+      "en": "Is selling 700 of 1,000 units a success?",
+      "zh": "进货一千件卖掉七百件就算成功吗？"
+    },
+    "description": {
+      "vi": "Tính sell-through theo kỳ và theo cỡ, kiểm tra hàng bổ sung và lãi góp trước khi quyết định nhập thêm hay giảm giá.",
+      "en": "Calculate sell-through by period and size, account for replenishment and check contribution before reordering or discounting.",
+      "zh": "按销售周期和尺码计算售罄率，核对补货影响和边际贡献，再决定追加采购还是降价。"
+    }
+  },
+  "featured_image": {
+    "file": "ty-le-ban-het-sell-through-cover.webp",
+    "alt": {
+      "vi": "Nhân viên đếm giày trên các kệ còn khoảng trống",
+      "en": "Retail worker counting shoes on partly empty shelves",
+      "zh": "店员在有空位的货架前清点鞋子"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Nhóm cỡ phổ biến bán được bao nhiêu phần trăm?",
+        "a": "Nhóm này bán 570 trên 600 đôi, tương ứng 95%."
+      }
+    ],
+    "en": [
+      {
+        "q": "What is sell-through for the popular sizes?",
+        "a": "Selling 570 of the 600 pairs in this group gives 95%."
+      }
+    ],
+    "zh": [
+      {
+        "q": "热门尺码售罄率是多少？",
+        "a": "该组600双卖出570双，售罄率为95%。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Báo cáo tồn kho",
+        "publisher": "Shopify",
+        "url": "https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/inventory-reports",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Inventory reports",
+        "publisher": "Shopify",
+        "url": "https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/inventory-reports",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "库存报告",
+        "publisher": "Shopify",
+        "url": "https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/inventory-reports",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Nhóm cỡ phổ biến bán được bao nhiêu phần trăm?",
+      "options": [
+        "70%",
+        "32,5%",
+        "95%",
+        "58,3%"
+      ],
+      "correctIndex": 2,
+      "explanation": "Nhóm này bán 570 trên 600 đôi, tương ứng 95%.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "en": {
+      "prompt": "What is sell-through for the popular sizes?",
+      "options": [
+        "70%",
+        "32.5%",
+        "95%",
+        "58.3%"
+      ],
+      "correctIndex": 2,
+      "explanation": "Selling 570 of the 600 pairs in this group gives 95%.",
+      "diagnosticTag": "nham-lan-khai-niem"
+    },
+    "zh": {
+      "prompt": "热门尺码售罄率是多少？",
+      "options": [
+        "70%",
+        "32.5%",
+        "95%",
+        "58.3%"
+      ],
+      "correctIndex": 2,
+      "explanation": "该组600双卖出570双，售罄率为95%。",
+      "diagnosticTag": "nham-lan-khai-niem"
+    }
+  }
+}

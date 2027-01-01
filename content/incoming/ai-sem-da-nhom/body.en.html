@@ -1,0 +1,39 @@
+<p>Both groups show a positive association between trust T and continued use intention I. Is the association equally strong when satisfaction S is held constant? Ask AI to write the equality hypothesis before looking at the group estimates.</p>
+<h2>Check measurement before comparing paths</h2>
+<p>Reuse the simulated SEM file. G1 contains 300 new customers and G2 contains 300 returning customers. Q denotes digital service quality. Each of Q, T, S and I has four indicators. Comparing the shared factor pattern with equal loadings gives a χ² difference of 10.40 on 12 degrees of freedom with p of 0.581. This is consistent with retaining equal loadings for path comparisons. Comparing latent means would also require attention to intercepts.</p>
+<h2>How to check</h2>
+<p>Prespecify H4 as the primary comparison. With structural paths free, the unstandardized coefficient B from T to I is 0.155 in G1 and 0.393 in G2. The confidence intervals overlap slightly. For a direct test, constrain only H4 using the label c(b,b). The χ² difference is 5.867 on one degree of freedom with p of 0.0154. At the 5% level these simulated data support different slopes. Ask AI to check whether all five paths were accidentally constrained and to distinguish B from β. The result cannot show that customer tenure caused the difference.</p>
+<table><tr><th>G</th><th>H4</th><th>B</th><th>β</th><th>2.5%</th><th>97.5%</th></tr><tr><td>G1</td><td>T→I</td><td>0.155</td><td>0.191</td><td>0.034</td><td>0.277</td></tr><tr><td>G2</td><td>T→I</td><td>0.393</td><td>0.338</td><td>0.243</td><td>0.543</td></tr></table>
+<figure><img src="images/ai-sem-da-nhom-model.webp" alt="Raw H4 estimates and 95% confidence intervals for new customers G1 and returning customers G2."><figcaption>Raw H4 estimates and 95% confidence intervals for new customers G1 and returning customers G2.</figcaption></figure>
+<h2>Practice in R</h2><p><a href="https://raw.githubusercontent.com/johntroger/vneconomics-fb-autopost/main/content/incoming/ai-phan-tich-sem/demo12.csv">Download simulated data as demo12.csv</a></p><p>Save the file in the R working directory. If needed, run install.packages("lavaan") once.</p><pre><code>library(lavaan)
+d = read.csv("demo12.csv")
+stopifnot(nrow(d)==600, all(table(d$group)==300))
+m = '
+Q =~ Q1 + Q2 + Q3 + Q4
+T =~ T1 + T2 + T3 + T4
+S =~ S1 + S2 + S3 + S4
+I =~ I1 + I2 + I3 + I4
+'
+s = paste(m, 'T ~ Q
+S ~ Q + T
+I ~ T + S', sep="\n")
+idx = c("cfi","tli","rmsea","srmr")
+paths = function(f) {
+  z = parameterEstimates(f, standardized=TRUE)
+  print(z[z$op=="~", intersect(c("group","lhs","rhs",
+    "est","ci.lower","ci.upper","std.all","pvalue"),names(z))])
+}
+groups = c("new","returning")
+A = cfa(m,data=d,group="group",group.label=groups)
+B = cfa(m,data=d,group="group",group.label=groups,
+        group.equal="loadings")
+print(sapply(list(A,B), fitMeasures, fit.measures=idx))
+print(lavTestLRT(A,B))
+run = function(form) sem(form,data=d,group="group",
+  group.label=groups,group.equal="loadings")
+free = run(s)
+same = run(sub("I ~ T","I ~ c(b,b)*T",s,fixed=TRUE))
+paths(free)
+print(lavTestLRT(free,same))</code></pre>
+<h2>Related reading</h2>
+<ul><li><a href="https://vneconomics.com/en/ai-phan-tich-sem/">AI-assisted structural equation modeling with lavaan</a></li><li><a href="https://vneconomics.com/en/ai-bat-bien-thang-do/">Using AI to test measurement invariance across two groups</a></li></ul>

@@ -1,0 +1,26 @@
+<p>Khách nhắn “Cho tôi hai hộp trà, mỗi hộp mười gói”. AI trả về số lượng 20. Phần mềm nhận được một số nguyên hợp lệ nhưng kho có thể xuất gấp mười lần nếu đơn vị bán là hộp.</p>
+<h2>Tách đơn vị bán khỏi quy cách đóng gói</h2>
+<p>Quy định boxes là số hộp khách mua và packs_per_box là số gói mỗi hộp. Khi chưa biết quy cách, cho phép giá trị null và chuyển sang bước xác nhận. Với tin nhắn trên, dữ liệu đúng là hai hộp và mười gói mỗi hộp. Trình kiểm tra cấu trúc vẫn chấp nhận hai số này nếu chúng bị đảo vị trí.</p>
+<h2>Cách kiểm tra</h2>
+<p>Dùng lược đồ bên dưới để giới hạn tên trường và kiểu dữ liệu. Sau khi nhận phản hồi hoàn chỉnh, kiểm tra số lượng dương, đối chiếu quy cách với danh mục hàng và hiển thị lại đơn vị cho người đặt. Nếu mô hình từ chối, trả thiếu dữ liệu hoặc gặp lỗi, giữ đơn ở trạng thái chờ. Thử thêm câu “hai gói lẻ” để bảo đảm hệ thống không mặc định đó là hai hộp.</p>
+<h2>JSON Schema</h2><pre><code>{
+  "type": "object",
+  "properties": {
+    "boxes": {
+      "type": "integer"
+    },
+    "packs_per_box": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "boxes",
+    "packs_per_box"
+  ],
+  "additionalProperties": false
+}</code></pre><p>Ví dụ hợp lệ</p><pre><code>{"boxes":2,"packs_per_box":10}</code></pre>
+<h2>Đọc thêm</h2>
+<ul><li><a href="https://vneconomics.com/ai-trich-xuat-hoa-don-kiem-tra/">AI trích xuất hóa đơn: Khi nào cần người kiểm tra lại?</a></li><li><a href="https://vneconomics.com/ai-doc-bang-pdf/">Vì sao AI đọc đúng số trong PDF nhưng lại ghép sai hàng, cột?</a></li></ul>

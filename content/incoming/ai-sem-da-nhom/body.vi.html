@@ -1,0 +1,39 @@
+<p>Hai nhóm đều có liên hệ dương giữa niềm tin T và ý định tiếp tục sử dụng I. Liệu liên hệ này có mạnh như nhau khi giữ sự hài lòng S cố định? Hãy yêu cầu AI viết giả thuyết hai hệ số bằng nhau trước khi đọc kết quả từng nhóm.</p>
+<h2>Kiểm tra thang đo trước khi so đường dẫn</h2>
+<p>Dùng cùng tệp mô phỏng của bài SEM, nhóm G1 gồm 300 khách mới và G2 gồm 300 khách lâu năm. Q là chất lượng dịch vụ số. Mỗi nhân tố Q, T, S và I có bốn chỉ báo. So mô hình cùng cấu trúc với mô hình buộc tải bằng nhau cho chênh lệch χ² bằng 10,40 với 12 bậc tự do và p bằng 0,581. Kết quả phù hợp với việc giữ tải bằng nhau để so sánh đường dẫn. So trung bình tiềm ẩn sẽ cần xét thêm hệ số chặn.</p>
+<h2>Cách kiểm tra</h2>
+<p>Chọn trước H4 làm phép so sánh chính. Trong mô hình tự do, hệ số chưa chuẩn hóa B từ T đến I là 0,155 ở G1 và 0,393 ở G2. Hai khoảng tin cậy có phần giao nhau. Để kiểm định trực tiếp, chỉ buộc đường H4 bằng nhau qua nhãn c(b,b). Chênh lệch χ² bằng 5,867 với một bậc tự do và p bằng 0,0154. Ở mức 5%, dữ liệu mô phỏng cho thấy hai hệ số khác nhau. Thử lệnh “Kiểm tra mô hình có vô tình khóa cả năm đường không và phân biệt B với β”. Kết quả này không chứng minh thời gian làm khách gây ra thay đổi.</p>
+<table><tr><th>G</th><th>H4</th><th>B</th><th>β</th><th>2,5%</th><th>97,5%</th></tr><tr><td>G1</td><td>T→I</td><td>0,155</td><td>0,191</td><td>0,034</td><td>0,277</td></tr><tr><td>G2</td><td>T→I</td><td>0,393</td><td>0,338</td><td>0,243</td><td>0,543</td></tr></table>
+<figure><img src="images/ai-sem-da-nhom-model.webp" alt="Hệ số gốc của H4 và khoảng tin cậy 95% ở nhóm khách mới G1 và khách lâu năm G2."><figcaption>Hệ số gốc của H4 và khoảng tin cậy 95% ở nhóm khách mới G1 và khách lâu năm G2.</figcaption></figure>
+<h2>Thực hành bằng R</h2><p><a href="https://raw.githubusercontent.com/johntroger/vneconomics-fb-autopost/main/content/incoming/ai-phan-tich-sem/demo12.csv">Tải dữ liệu mô phỏng demo12.csv</a></p><p>Lưu tệp vào thư mục làm việc của R. Nếu chưa có gói, chạy install.packages("lavaan") một lần.</p><pre><code>library(lavaan)
+d = read.csv("demo12.csv")
+stopifnot(nrow(d)==600, all(table(d$group)==300))
+m = '
+Q =~ Q1 + Q2 + Q3 + Q4
+T =~ T1 + T2 + T3 + T4
+S =~ S1 + S2 + S3 + S4
+I =~ I1 + I2 + I3 + I4
+'
+s = paste(m, 'T ~ Q
+S ~ Q + T
+I ~ T + S', sep="\n")
+idx = c("cfi","tli","rmsea","srmr")
+paths = function(f) {
+  z = parameterEstimates(f, standardized=TRUE)
+  print(z[z$op=="~", intersect(c("group","lhs","rhs",
+    "est","ci.lower","ci.upper","std.all","pvalue"),names(z))])
+}
+groups = c("new","returning")
+A = cfa(m,data=d,group="group",group.label=groups)
+B = cfa(m,data=d,group="group",group.label=groups,
+        group.equal="loadings")
+print(sapply(list(A,B), fitMeasures, fit.measures=idx))
+print(lavTestLRT(A,B))
+run = function(form) sem(form,data=d,group="group",
+  group.label=groups,group.equal="loadings")
+free = run(s)
+same = run(sub("I ~ T","I ~ c(b,b)*T",s,fixed=TRUE))
+paths(free)
+print(lavTestLRT(free,same))</code></pre>
+<h2>Đọc thêm</h2>
+<ul><li><a href="https://vneconomics.com/ai-phan-tich-sem/">Dùng AI phân tích mô hình cấu trúc tuyến tính SEM với lavaan</a></li><li><a href="https://vneconomics.com/ai-bat-bien-thang-do/">Dùng AI kiểm định tính bất biến thang đo giữa hai nhóm</a></li></ul>

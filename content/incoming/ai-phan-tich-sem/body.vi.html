@@ -1,0 +1,31 @@
+<p>Niềm tin và sự hài lòng cùng liên hệ với ý định tiếp tục dùng dịch vụ. Khi xét cả hai trong một phương trình, nên đọc hệ số nào? Hãy yêu cầu AI chuyển năm giả thuyết thành sơ đồ trước khi đưa bảng kết quả.</p>
+<h2>Đọc từ mô hình đo lường tới mô hình cấu trúc</h2>
+<p>Tệp mới gồm 600 quan sát mô phỏng và 16 chỉ báo liên tục. Mỗi nhân tố có bốn chỉ báo. Q là chất lượng dịch vụ số, T là niềm tin, S là sự hài lòng và I là ý định tiếp tục sử dụng. Giả thuyết H1 đến H5 dự kiến các liên hệ dương theo chiều mũi tên. Trong R, ký hiệu =~ nối nhân tố với chỉ báo. Dấu ~ đặt biến được dự báo bên trái. Mô hình không có đường trực tiếp từ Q tới I.</p>
+<h2>Cách kiểm tra</h2>
+<p>Ước lượng hợp lý cực đại trên mẫu gộp cho CFI và TLI cùng bằng 1,000 sau làm tròn, RMSEA bằng 0,000 và SRMR bằng 0,021. Các chỉ số này chưa chứng minh cấu trúc duy nhất đúng. Cả năm khoảng tin cậy 95% của hệ số gốc B đều nằm trên 0. Với H5, khi giữ T cố định, S cao hơn một độ lệch chuẩn tương ứng I dự báo cao hơn 0,478 độ lệch chuẩn. R² của T, S và I lần lượt là 0,363, 0,491 và 0,464. Thử lệnh “Tách B khỏi β, kiểm tra chiều H5 và giải thích giới hạn của R²”. Mức giải thích trong mẫu không cho biết tác động nhân quả hay độ chính xác ngoài mẫu.</p>
+<table><tr><th>H</th><th>→</th><th>B</th><th>β</th><th>2,5%</th><th>97,5%</th></tr><tr><td>H1</td><td>Q→T</td><td>0,594</td><td>0,603</td><td>0,508</td><td>0,681</td></tr><tr><td>H2</td><td>Q→S</td><td>0,417</td><td>0,405</td><td>0,317</td><td>0,516</td></tr><tr><td>H3</td><td>T→S</td><td>0,394</td><td>0,378</td><td>0,293</td><td>0,494</td></tr><tr><td>H4</td><td>T→I</td><td>0,272</td><td>0,272</td><td>0,173</td><td>0,372</td></tr><tr><td>H5</td><td>S→I</td><td>0,459</td><td>0,478</td><td>0,361</td><td>0,557</td></tr></table>
+<figure><img src="images/ai-phan-tich-sem-model.webp" alt="Mô hình SEM với năm hệ số chuẩn hóa β. Hai cột cuối bảng là cận khoảng tin cậy 95% của B."><figcaption>Mô hình SEM với năm hệ số chuẩn hóa β. Hai cột cuối bảng là cận khoảng tin cậy 95% của B.</figcaption></figure>
+<h2>Thực hành bằng R</h2><p><a href="https://raw.githubusercontent.com/johntroger/vneconomics-fb-autopost/main/content/incoming/ai-phan-tich-sem/demo12.csv">Tải dữ liệu mô phỏng demo12.csv</a></p><p>Lưu tệp vào thư mục làm việc của R. Nếu chưa có gói, chạy install.packages("lavaan") một lần.</p><pre><code>library(lavaan)
+d = read.csv("demo12.csv")
+stopifnot(nrow(d)==600, all(table(d$group)==300))
+m = '
+Q =~ Q1 + Q2 + Q3 + Q4
+T =~ T1 + T2 + T3 + T4
+S =~ S1 + S2 + S3 + S4
+I =~ I1 + I2 + I3 + I4
+'
+s = paste(m, 'T ~ Q
+S ~ Q + T
+I ~ T + S', sep="\n")
+idx = c("cfi","tli","rmsea","srmr")
+paths = function(f) {
+  z = parameterEstimates(f, standardized=TRUE)
+  print(z[z$op=="~", intersect(c("group","lhs","rhs",
+    "est","ci.lower","ci.upper","std.all","pvalue"),names(z))])
+}
+fit = sem(s, data=d)
+print(fitMeasures(fit,idx))
+paths(fit)
+print(lavInspect(fit,"rsquare")[c("T","S","I")])</code></pre>
+<h2>Đọc thêm</h2>
+<ul><li><a href="https://vneconomics.com/ai-sem-da-nhom/">SEM đa nhóm với AI: So sánh hệ số đường dẫn bằng lavaan</a></li><li><a href="https://vneconomics.com/ai-phan-tich-nhan-to-cfa/">Dùng AI hỗ trợ phân tích nhân tố khẳng định CFA với lavaan</a></li></ul>

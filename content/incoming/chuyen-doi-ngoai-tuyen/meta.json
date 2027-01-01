@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "chuyen-doi-ngoai-tuyen",
+  "pillar_slug": "digital-marketing",
+  "published_at": "2027-01-01T07:25:35+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Khách nhấp quảng cáo rồi mua tại cửa hàng, đo thế nào?",
+    "en": "How to measure ad clicks that lead to in-store purchases",
+    "zh": "顾客点击广告后到店购买，如何衡量线下转化？"
+  },
+  "excerpt": {
+    "vi": "Nối lượt nhấp với lịch hẹn và hóa đơn trong CRM, loại đơn trùng và kiểm tra chuyển đổi ngoại tuyến trước khi báo cáo.",
+    "en": "Connect a click to an appointment and a store receipt in a CRM, remove duplicates and check offline conversion imports.",
+    "zh": "通过客户管理系统连接广告点击、预约和收银小票，排除重复订单并核对线下转化导入结果。"
+  },
+  "tldr": {
+    "vi": "Một khách nhấp quảng cáo kính mắt, đặt lịch đo rồi thanh toán tại quầy. Website ghi nhận lịch hẹn, còn doanh thu nằm trong máy bán hàng. Nếu cộng cả hai sự kiện thành hai giao dịch mua, báo cáo sẽ phóng đại kết quả.",
+    "en": "A shopper clicks an eyewear ad, books an appointment and pays in store. The website records a booking while the register holds the revenue. Counting both events as purchases would double the sale.",
+    "zh": "顾客点击眼镜广告，预约验光后到店付款。网站记录预约，收银系统记录收入。如果把两次事件都算成购买，就会重复计算这笔交易。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Khách nhấp quảng cáo rồi mua tại cửa hàng, đo thế nào?",
+      "en": "How to measure ad clicks that lead to in-store purchases",
+      "zh": "顾客点击广告后到店购买，如何衡量线下转化？"
+    },
+    "description": {
+      "vi": "Nối lượt nhấp với lịch hẹn và hóa đơn trong CRM, loại đơn trùng và kiểm tra chuyển đổi ngoại tuyến trước khi báo cáo.",
+      "en": "Connect a click to an appointment and a store receipt in a CRM, remove duplicates and check offline conversion imports.",
+      "zh": "通过客户管理系统连接广告点击、预约和收银小票，排除重复订单并核对线下转化导入结果。"
+    }
+  },
+  "featured_image": {
+    "file": "chuyen-doi-ngoai-tuyen-cover.webp",
+    "alt": {
+      "vi": "Khách đưa mã trên điện thoại cho nhân viên thu ngân",
+      "en": "Shopper showing a phone code to a cashier",
+      "zh": "顾客向收银员展示手机上的代码"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Ghép được 12 trong 15 hóa đơn thì tỷ lệ ghép là bao nhiêu?",
+        "a": "Mẫu số là 15 hóa đơn thực tế. Bốn mươi lịch hẹn thuộc một bước khác."
+      }
+    ],
+    "en": [
+      {
+        "q": "What is the match rate for 12 of 15 receipts?",
+        "a": "The denominator is the 15 actual receipts. The 40 appointments belong to a different stage."
+      }
+    ],
+    "zh": [
+      {
+        "q": "15张小票中匹配12张，匹配率是多少？",
+        "a": "分母是15张实际小票，40次预约属于另一个环节。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Nhập chuyển đổi ngoại tuyến",
+        "publisher": "Google Ads",
+        "url": "https://support.google.com/google-ads/answer/2998031",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Offline conversion imports",
+        "publisher": "Google Ads",
+        "url": "https://support.google.com/google-ads/answer/2998031",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "导入线下转化",
+        "publisher": "Google Ads",
+        "url": "https://support.google.com/google-ads/answer/2998031",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Ghép được 12 trong 15 hóa đơn thì tỷ lệ ghép là bao nhiêu?",
+      "options": [
+        "30%",
+        "37,5%",
+        "100%",
+        "80%"
+      ],
+      "correctIndex": 3,
+      "explanation": "Mẫu số là 15 hóa đơn thực tế. Bốn mươi lịch hẹn thuộc một bước khác.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "What is the match rate for 12 of 15 receipts?",
+      "options": [
+        "30%",
+        "37.5%",
+        "100%",
+        "80%"
+      ],
+      "correctIndex": 3,
+      "explanation": "The denominator is the 15 actual receipts. The 40 appointments belong to a different stage.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "15张小票中匹配12张，匹配率是多少？",
+      "options": [
+        "30%",
+        "37.5%",
+        "100%",
+        "80%"
+      ],
+      "correctIndex": 3,
+      "explanation": "分母是15张实际小票，40次预约属于另一个环节。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}

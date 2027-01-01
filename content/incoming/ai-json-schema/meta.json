@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "status": "ready",
+  "slug": "ai-json-schema",
+  "pillar_slug": "ai-cong-nghe",
+  "published_at": "2027-01-01T07:25:35+07:00",
+  "reading_minutes": 2,
+  "title": {
+    "vi": "Dùng JSON Schema để phần mềm đọc được kết quả AI",
+    "en": "Using JSON Schema to make AI output usable by software",
+    "zh": "如何用JSON Schema让软件读取人工智能的输出？"
+  },
+  "excerpt": {
+    "vi": "Thiết kế đầu ra có cấu trúc cho đơn hàng, xử lý trường bị thiếu và phát hiện câu trả lời đúng kiểu dữ liệu nhưng sai nội dung.",
+    "en": "Design structured order data, handle missing fields and catch answers that match the schema but misrepresent the customer request.",
+    "zh": "为订单设计结构化输出，处理缺失字段，并识别类型正确却误解顾客需求的数据。"
+  },
+  "tldr": {
+    "vi": "Khách nhắn “Cho tôi hai hộp trà, mỗi hộp mười gói”. AI trả về số lượng 20. Phần mềm nhận được một số nguyên hợp lệ nhưng kho có thể xuất gấp mười lần nếu đơn vị bán là hộp.",
+    "en": "A customer writes “Two boxes of tea, ten packs in each box”. AI returns a quantity of 20. The software receives a valid integer, yet the warehouse could ship ten times too much if it sells by the box.",
+    "zh": "顾客留言“要两盒茶，每盒十包”。人工智能返回数量20。软件收到的是有效整数，但如果仓库按盒发货，可能发出实际需求的十倍。"
+  },
+  "seo": {
+    "title": {
+      "vi": "Dùng JSON Schema để phần mềm đọc được kết quả AI",
+      "en": "Using JSON Schema to make AI output usable by software",
+      "zh": "如何用JSON Schema让软件读取人工智能的输出？"
+    },
+    "description": {
+      "vi": "Thiết kế đầu ra có cấu trúc cho đơn hàng, xử lý trường bị thiếu và phát hiện câu trả lời đúng kiểu dữ liệu nhưng sai nội dung.",
+      "en": "Design structured order data, handle missing fields and catch answers that match the schema but misrepresent the customer request.",
+      "zh": "为订单设计结构化输出，处理缺失字段，并识别类型正确却误解顾客需求的数据。"
+    }
+  },
+  "featured_image": {
+    "file": "ai-json-schema-cover.webp",
+    "alt": {
+      "vi": "Robot đặt các khối màu vào ô có hình tương ứng",
+      "en": "Robot placing colored shapes into matching form slots",
+      "zh": "机器人将彩色积木放入形状相配的表格槽位"
+    },
+    "caption": {
+      "vi": "Minh họa ý tưởng do AI tạo cho VNEconomics; không phải dữ liệu thực tế.",
+      "en": "Conceptual AI-generated illustration for VNEconomics; not observed data.",
+      "zh": "为VNEconomics生成的AI概念插图，并非实际观测数据。"
+    }
+  },
+  "images": [],
+  "faq": {
+    "vi": [
+      {
+        "q": "Điều gì phát hiện được quy cách nhập sai dù cả hai trường là số nguyên?",
+        "a": "Đối chiếu quy cách trong danh mục với đơn vị khách yêu cầu giúp phát hiện sai nghĩa mà kiểm tra kiểu bỏ qua."
+      }
+    ],
+    "en": [
+      {
+        "q": "Which check can catch an incorrect pack size when both fields contain integers?",
+        "a": "Matching catalog packaging with the requested unit catches meaning errors that a type check misses."
+      }
+    ],
+    "zh": [
+      {
+        "q": "两个字段都是整数时，哪项检查能发现规格错误？",
+        "a": "对照商品目录中的包装规格和顾客要求的单位，可以发现类型校验遗漏的语义错误。"
+      }
+    ]
+  },
+  "citations": {
+    "vi": [
+      {
+        "title": "Đầu ra có cấu trúc",
+        "publisher": "OpenAI",
+        "url": "https://developers.openai.com/api/docs/guides/structured-outputs",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "en": [
+      {
+        "title": "Structured outputs",
+        "publisher": "OpenAI",
+        "url": "https://developers.openai.com/api/docs/guides/structured-outputs",
+        "accessed_at": "2027-01-01"
+      }
+    ],
+    "zh": [
+      {
+        "title": "结构化输出",
+        "publisher": "OpenAI",
+        "url": "https://developers.openai.com/api/docs/guides/structured-outputs",
+        "accessed_at": "2027-01-01"
+      }
+    ]
+  },
+  "quiz": {
+    "vi": {
+      "prompt": "Điều gì phát hiện được quy cách nhập sai dù cả hai trường là số nguyên?",
+      "options": [
+        "Chỉ kiểm tra cú pháp JSON",
+        "Đối chiếu danh mục hàng",
+        "Đổi thứ tự khóa",
+        "Đổi tên tệp"
+      ],
+      "correctIndex": 1,
+      "explanation": "Đối chiếu quy cách trong danh mục với đơn vị khách yêu cầu giúp phát hiện sai nghĩa mà kiểm tra kiểu bỏ qua.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "en": {
+      "prompt": "Which check can catch an incorrect pack size when both fields contain integers?",
+      "options": [
+        "Check JSON syntax only",
+        "Compare with the catalog",
+        "Reorder the keys",
+        "Rename the file"
+      ],
+      "correctIndex": 1,
+      "explanation": "Matching catalog packaging with the requested unit catches meaning errors that a type check misses.",
+      "diagnosticTag": "bay-ky-thuat"
+    },
+    "zh": {
+      "prompt": "两个字段都是整数时，哪项检查能发现规格错误？",
+      "options": [
+        "仅检查语法",
+        "核对商品目录",
+        "调整键顺序",
+        "修改文件名"
+      ],
+      "correctIndex": 1,
+      "explanation": "对照商品目录中的包装规格和顾客要求的单位，可以发现类型校验遗漏的语义错误。",
+      "diagnosticTag": "bay-ky-thuat"
+    }
+  }
+}
