@@ -120,6 +120,7 @@ if ($rawRoute === '') {
         'thi-truong/' => ['Dữ liệu thị trường', 'Market data', '市场数据'],
         'thu-vien-sach/' => ['Thư viện sách', 'Library', '图书馆'],
         'hoc-vien/' => ['Học viện', 'Academy', '学院'],
+        'danh-gia-nang-luc-so/' => ['Đánh giá Năng lực số (Thông tư 02/2025)', 'Digital Competence Assessment (Circular 02/2025)', '数字能力自评（02/2025通告）'],
         'san-cong-nghe/' => ['Sàn Công nghệ', 'Tech Mall', '科技商城'],
         'ai-skills/' => ['Sàn AI Skills', 'AI Skills', 'AI Skills'],
         'tu-dien/' => ['Từ điển thuật ngữ', 'Glossary', '术语词典'],
@@ -1775,6 +1776,91 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
         }
     }
     // hết 4e4
+    // 4e2b. Chuyển hướng /hoc-vien/danh-gia-nang-luc-so/ -> /danh-gia-nang-luc-so/
+    elseif (count($segments) >= 2 && $segments[0] === 'hoc-vien' && $segments[1] === 'danh-gia-nang-luc-so') {
+        header("Location: {$baseUrl}{$localePrefix}/danh-gia-nang-luc-so/", true, 301);
+        exit;
+    }
+    // 4e2c. Trang Đánh giá Năng lực số (/danh-gia-nang-luc-so/) theo Thông tư 02/2025/TT-BGDĐT
+    elseif (count($segments) >= 1 && $segments[0] === 'danh-gia-nang-luc-so') {
+        $L = static fn(string $vi, string $en, string $zh): string => $isZh ? $zh : ($isEn ? $en : $vi);
+        $li = $isZh ? 2 : ($isEn ? 1 : 0);
+        $escH = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
+        $title = $L(
+            'Đánh giá Năng lực số Cá nhân & Lộ trình Nâng cao (Chuẩn Thông tư 02/2025/TT-BGDĐT) | Học viện VNEconomics',
+            'Digital Competence Self-Assessment & Upskilling Roadmap (Circular 02/2025/TT-BGDDT) | VNEconomics Academy',
+            '个人数字能力自评与进阶路线图（依据第 02/2025/TT-BGDDT 号通告）| VNEconomics 学院'
+        );
+        $desc = $L(
+            'Công cụ tự đánh giá năng lực số miễn phí theo 6 miền, 24 năng lực thành phần và 8 bậc của Thông tư 02/2025/TT-BGDĐT. Xuất ngay báo cáo chi tiết và lộ trình 30-60-90 ngày (PDF, Word, Excel, HTML), không lưu dữ liệu trên website.',
+            'Free self-assessment across all 6 domains, 24 sub-competencies and 8 proficiency levels of Circular 02/2025/TT-BGDDT. Download your detailed report and 30-60-90 day roadmap (PDF, Word, Excel, HTML) locally with zero server storage.',
+            '依据第 02/2025/TT-BGDDT 号通告（6大能力域、24项子能力、8个等级）打造的数字能力免费自评系统。支持在浏览器本地导出详细诊断报告与 30-60-90 天学习路线图（PDF、Word、Excel、HTML），网站不保存任何个人数据。'
+        );
+        $dcDomains = [
+            ['I. Khai thác dữ liệu và thông tin (1.1 Duyệt, tìm kiếm và lọc; 1.2 Đánh giá dữ liệu; 1.3 Quản lý dữ liệu)', 'I. Information and Data Literacy (1.1 Browsing & searching; 1.2 Evaluating data; 1.3 Managing data)', 'I. 数据与信息素养（1.1 浏览检索与筛选；1.2 评估数据；1.3 管理数据）'],
+            ['II. Giao tiếp và hợp tác trong môi trường số (2.1 Tương tác; 2.2 Chia sẻ; 2.3 Trách nhiệm công dân; 2.4 Hợp tác; 2.5 Quy tắc ứng xử; 2.6 Quản lý danh tính số)', 'II. Communication and Collaboration (2.1 Interacting; 2.2 Sharing; 2.3 Digital citizenship; 2.4 Collaborating; 2.5 Netiquette; 2.6 Digital identity)', 'II. 数字沟通与协作（2.1 互动；2.2 分享；2.3 公民责任；2.4 协作；2.5 网络礼仪；2.6 数字身份管理）'],
+            ['III. Sáng tạo nội dung số (3.1 Phát triển nội dung; 3.2 Tích hợp & tạo lập lại; 3.3 Bản quyền & giấy phép; 3.4 Lập trình)', 'III. Digital Content Creation (3.1 Developing content; 3.2 Integrating & remixing; 3.3 Copyright & licenses; 3.4 Programming)', 'III. 数字内容创作（3.1 内容开发；3.2 整合与重构；3.3 版权与许可；3.4 编程）'],
+            ['IV. An toàn (4.1 Bảo vệ thiết bị; 4.2 Bảo vệ dữ liệu cá nhân & quyền riêng tư; 4.3 Bảo vệ sức khỏe & an sinh số; 4.4 Bảo vệ môi trường)', 'IV. Safety and Digital Wellbeing (4.1 Device protection; 4.2 Personal data & privacy; 4.3 Health & digital wellbeing; 4.4 Environmental protection)', 'IV. 数字安全与健康（4.1 设备安全；4.2 个人数据与隐私；4.3 身心健康与数字福祉；4.4 环境保护）'],
+            ['V. Giải quyết vấn đề (5.1 Vấn đề kỹ thuật; 5.2 Nhu cầu & giải pháp công nghệ; 5.3 Sử dụng sáng tạo; 5.4 Xác định vấn đề cần cải thiện về năng lực số)', 'V. Problem Solving (5.1 Technical troubleshooting; 5.2 Tech needs & responses; 5.3 Creative use; 5.4 Identifying digital competence gaps)', 'V. 数字问题解决（5.1 技术故障解决；5.2 需求与方案选型；5.3 创造性运用；5.4 识别数字能力短板）'],
+            ['VI. Ứng dụng trí tuệ nhân tạo (6.1 Hiểu biết về AI & Gen AI; 6.2 Sử dụng AI có đạo đức và trách nhiệm; 6.3 Đánh giá các công cụ AI)', 'VI. Artificial Intelligence Application (6.1 Understanding AI & GenAI; 6.2 Ethical & responsible AI use; 6.3 Evaluating AI tools)', 'VI. 人工智能应用（6.1 理解 AI 与生成式 AI；6.2 合乎伦理负责任地使用 AI；6.3 评估 AI 工具）'],
+        ];
+        $dcFaqs = [
+            [
+                'Bài đánh giá năng lực số này dựa trên căn cứ pháp lý và khung chuẩn nào?',
+                'Which official framework is this digital competence assessment based on?',
+                '本数字能力评估模块依据哪项官方标准框架设计？',
+                'Module được thiết kế bám sát Khung năng lực số cho người học ban hành kèm theo Thông tư số 02/2025/TT-BGDĐT ngày 24/01/2025 của Bộ Giáo dục và Đào tạo (6 miền năng lực, 24 năng lực thành phần, 4 trình độ và 8 bậc thành thạo).',
+                'It is built directly on the Learner Digital Competence Framework issued under Circular 02/2025/TT-BGDDT dated January 24, 2025 (6 domains, 24 sub-competencies, 4 tiers and 8 levels).',
+                '本模块严格依据第 02/2025/TT-BGDDT 号《学习者数字能力框架》通告构建，完整覆盖 6 大能力域、24 项子能力、4 个阶段与 8 个级别。'
+            ],
+            [
+                'Kết quả đánh giá và thông tin cá nhân của tôi có bị lưu trên website không?',
+                'Are my assessment answers or personal details stored on the website?',
+                '我的测评作答与个人信息会被保存在网站服务器上吗？',
+                'Tuyệt đối không. Toàn bộ chấm điểm, biểu đồ Radar, lộ trình 30-60-90 ngày và tệp báo cáo (PDF, Word .docx, Excel .xlsx, HTML) đều tạo 100% cục bộ trên trình duyệt của bạn, không gửi về máy chủ.',
+                'No. Scoring, radar charts, the 30-60-90 day roadmap and downloadable files (PDF, Word .docx, Excel .xlsx, HTML) are generated 100% locally in your browser with zero server storage.',
+                '完全不会。评分计算、雷达图、30-60-90天路线图及报告文件（PDF、Word .docx、Excel .xlsx、HTML）均 100% 在本地浏览器生成，服务器不保存任何记录。'
+            ],
+        ];
+        $domHtml = '<ul>';
+        foreach ($dcDomains as $dm) {
+            $domHtml .= '<li>' . $escH($dm[$li]) . '</li>';
+        }
+        $domHtml .= '</ul>';
+        $faqHtml = '';
+        $faqEntities = [];
+        foreach ($dcFaqs as $fq) {
+            $faqHtml .= '<h3>' . $escH($fq[$li]) . '</h3><p>' . $escH($fq[$li + 3]) . '</p>';
+            $faqEntities[] = [
+                '@type' => 'Question',
+                'name' => $fq[$li],
+                'acceptedAnswer' => ['@type' => 'Answer', 'text' => $fq[$li + 3]],
+            ];
+        }
+        $bodyHtml = '<article>'
+            . '<h1>' . $escH($title) . '</h1>'
+            . '<p>' . $escH($desc) . '</p>'
+            . '<h2>' . $escH($L('6 Miền & 24 Năng lực Thành phần theo Thông tư 02/2025/TT-BGDĐT', '6 Domains & 24 Sub-Competencies under Circular 02/2025/TT-BGDDT', '第 02/2025/TT-BGDDT 号通告六大能力域与 24 项子能力')) . '</h2>'
+            . $domHtml
+            . '<h2>' . $escH($L('Câu hỏi thường gặp', 'Frequently Asked Questions', '常见问题')) . '</h2>'
+            . $faqHtml
+            . '<p><a href="' . $escH($baseUrl . $localePrefix . '/hoc-vien/') . '">' . $escH($L('Quay lại Học viện VNEconomics', 'Back to VNEconomics Academy', '返回 VNEconomics 学院')) . '</a></p>'
+            . '</article>';
+        $schemas[] = [
+            '@context' => 'https://schema.org',
+            '@type' => ['WebPage', 'LearningResource'],
+            'name' => $title,
+            'description' => $desc,
+            'url' => $canonical,
+            'learningResourceType' => 'Assessment',
+            'isAccessibleForFree' => true,
+        ];
+        $schemas[] = [
+            '@context' => 'https://schema.org',
+            '@type' => 'FAQPage',
+            'mainEntity' => $faqEntities,
+        ];
+    }
     // 4e3. Trang Luyện tập (/luyen-tap/ và /luyen-tap/<mục>/).
     // Nội dung phải khớp src/features/practice/practiceContent.ts (tests/practice_page.test.mjs kiểm).
     elseif (count($segments) >= 1 && $segments[0] === 'luyen-tap') {
@@ -3515,7 +3601,7 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
 
             $knownRoutes = [
                 'kinh-te-so', 'blockchain-tai-san-so', 'ai-cong-nghe', 'digital-marketing', 'nghien-cuu-khoa-hoc', 'phap-ly-tai-san-so', 'tin-kinh-te-viet-nam', 'tin-tai-san-so', 'tin-tri-tue-nhan-tao',
-                'thu-vien-sach', 'nguon-hoc-lieu-mo', 'tu-sach-cong-cong', 'tu-sach-cua-toi', 'hoc-vien', 'tu-dien', 'thi-truong', 'du-bao', 'mo-phong', 'tin-quoc-te',
+                'thu-vien-sach', 'nguon-hoc-lieu-mo', 'tu-sach-cong-cong', 'tu-sach-cua-toi', 'hoc-vien', 'danh-gia-nang-luc-so', 'tu-dien', 'thi-truong', 'du-bao', 'mo-phong', 'tin-quoc-te',
                 ...vneMarketRootSlugs(),
                 'learn-and-earn', 'luyen-tap', 'tai-khoan', 'user', 'web3-hub', 'ai-lab', 'ai-skills',
                 've-chung-toi', 'contact', 'hop-tac-dang-bai', 'bao-gia-quang-cao', 'terms-of-use', 'privacy-and-cookie-policy', 'founder',
