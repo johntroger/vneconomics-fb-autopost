@@ -10,6 +10,7 @@ import {
   ChevronDown,
   ChevronUp,
   Clock,
+  Download,
   ExternalLink,
   FileText,
   Gavel,
@@ -19,6 +20,7 @@ import {
   ShieldAlert,
   ShieldCheck,
   Sparkles,
+  User,
 } from 'lucide-react';
 import { LeftSidebarShell, type SidebarNavGroup } from '../../core/ui/LeftSidebarShell.tsx';
 import { useSEO } from '../../core/seo/useSEO.ts';
@@ -43,9 +45,15 @@ import {
   TaxStrategyCrossoverSimulator,
   VaspLicenseSimulator,
 } from './LegalInteractiveSimulators.tsx';
+import { CitationBadge, VbplDownloadLink } from './LegalCitationLinks.tsx';
+import { PersonalLegalView } from './PersonalLegalView.tsx';
+import { OrganizationLegalView } from './OrganizationLegalView.tsx';
+import { resolvePrimaryVbpl, VBPL_FILES } from './vbplRegistry.ts';
 
 type LegalSectionKey =
   | 'overview'
+  | 'personal'
+  | 'organization'
   | 'numbers'
   | 'documents'
   | 'analysis'
@@ -74,13 +82,31 @@ const LEGAL_SECTIONS: SectionMeta[] = [
     accentColor: '#B91C1C',
   },
   {
+    key: 'personal',
+    slug: 'ca-nhan',
+    path: '/phap-ly-tai-san-so/ca-nhan/',
+    titleVi: 'Dành cho Cá nhân',
+    titleEn: 'For Individuals',
+    titleZh: '个人投资者专栏',
+    accentColor: '#0284C7',
+  },
+  {
+    key: 'organization',
+    slug: 'to-chuc',
+    path: '/phap-ly-tai-san-so/to-chuc/',
+    titleVi: 'Dành cho Tổ chức & Doanh nghiệp',
+    titleEn: 'For Organizations & VASPs',
+    titleZh: '机构与企业专栏',
+    accentColor: '#0F766E',
+  },
+  {
     key: 'numbers',
     slug: 'con-so-mo-phong',
     path: '/phap-ly-tai-san-so/con-so-mo-phong/',
     titleVi: 'Con số Pháp lý & Mô phỏng Định lượng',
     titleEn: 'Key Numbers & Quantitative Simulators',
     titleZh: '核心法定数字与定量模拟器',
-    accentColor: '#0284C7',
+    accentColor: '#1D4ED8',
   },
   {
     key: 'documents',
@@ -336,9 +362,9 @@ export const VietnamDigitalAssetLegalPage: React.FC = () => {
         {/* 4 chỉ số khung pháp lý */}
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 gap-2.5 shrink-0">
           {[
-            { label: 'Văn bản cốt lõi', value: `${LEGAL_DOCUMENTS.length}`, sub: 'Luật • NĐ • TT' },
+            { label: 'Văn bản gốc tải về', value: `${VBPL_FILES.length}`, sub: '+ 6 Bộ biểu mẫu' },
             { label: 'Thuế TNCN / bán', value: '0,1%', sub: 'Miễn GTGT (TT 32)' },
-            { label: 'Vốn sàn thí điểm', value: '10.000 tỷ', sub: 'NQ 05/2025/NQ-CP' },
+            { label: 'Vốn sàn thí điểm', value: '10.000 tỷ', sub: 'Tối đa 05 VASP' },
             { label: 'Phạt ngoài sàn', value: '30–100tr', sub: 'NĐ 284/2026/NĐ-CP' },
           ].map((stat) => (
             <div
@@ -392,6 +418,51 @@ export const VietnamDigitalAssetLegalPage: React.FC = () => {
             ============================================================ */}
         {activeSection === 'overview' && (
           <div className="space-y-6">
+            {/* Cổng tách 2 đối tượng: Cá nhân vs Tổ chức */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <Link
+                to="/phap-ly-tai-san-so/ca-nhan/"
+                className="group rounded-2xl border-2 border-sky-300/90 dark:border-sky-800 bg-gradient-to-br from-sky-50 via-white to-paper-50 dark:from-sky-950/35 dark:via-ink-900 dark:to-ink-900 p-5 sm:p-6 flex flex-col justify-between gap-4 hover:border-[#146EBE] transition-all shadow-xs"
+              >
+                <div className="space-y-2">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-sky-600/15 text-sky-800 dark:text-sky-300">
+                    <User className="w-3.5 h-3.5" />
+                    Chuyên mục 01 • Cá nhân
+                  </span>
+                  <h2 className="font-serif font-bold text-xl text-ink-950 dark:text-paper-50 group-hover:text-[#146EBE] transition-colors">
+                    Tôi là Nhà đầu tư Cá nhân
+                  </h2>
+                  <p className="text-xs sm:text-sm text-ink-700 dark:text-ink-300 leading-relaxed">
+                    Quyền sở hữu dân sự (Luật 71), lộ trình chuyển tiếp 06 tháng, thuế TNCN 0,1%/lần bán (TT 32 & 41), 15 dấu hiệu tránh khóa tài khoản (Điều 33a Luật 23/2026), khung phạt cá nhân 30–100 triệu đồng (NĐ 284) và quy định Cá nhân nước ngoài.
+                  </p>
+                </div>
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#146EBE] dark:text-sky-400">
+                  Mở Chuyên mục Cá nhân <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                </span>
+              </Link>
+
+              <Link
+                to="/phap-ly-tai-san-so/to-chuc/"
+                className="group rounded-2xl border-2 border-teal-300/90 dark:border-teal-800 bg-gradient-to-br from-teal-50 via-white to-paper-50 dark:from-teal-950/35 dark:via-ink-900 dark:to-ink-900 p-5 sm:p-6 flex flex-col justify-between gap-4 hover:border-teal-700 transition-all shadow-xs"
+              >
+                <div className="space-y-2">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-teal-700/15 text-teal-800 dark:text-teal-300">
+                    <Building2 className="w-3.5 h-3.5" />
+                    Chuyên mục 02 • Tổ chức & Doanh nghiệp
+                  </span>
+                  <h2 className="font-serif font-bold text-xl text-ink-950 dark:text-paper-50 group-hover:text-teal-700 dark:group-hover:text-teal-300 transition-colors">
+                    Tôi là Tổ chức, Doanh nghiệp, VASP hoặc Quỹ
+                  </h2>
+                  <p className="text-xs sm:text-sm text-ink-700 dark:text-ink-300 leading-relaxed">
+                    Thủ tục cấp phép sàn 10.000 tỷ (tối đa 05 VASP, QĐ 96/QĐ-BTC), phát hành RWA (Mẫu 01 Bản cáo bạch), TNDN 20% vs 0,1%, khấu trừ thuế hàng tháng (Mẫu 01/TSMH), kế toán ngoại bảng (TT 15), lưu máy chủ VN 10 năm và chế tài 200 triệu đồng.
+                  </p>
+                </div>
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-teal-700 dark:text-teal-400">
+                  Mở Chuyên mục Tổ chức <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                </span>
+              </Link>
+            </div>
+
             {/* 4 Trụ cột kiến trúc pháp lý Việt Nam 2026-2027 */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {[
@@ -585,6 +656,12 @@ export const VietnamDigitalAssetLegalPage: React.FC = () => {
         )}
 
         {/* ============================================================
+            SECTION 1A: CHUYÊN MỤC DÀNH CHO CÁ NHÂN & TỔ CHỨC
+            ============================================================ */}
+        {activeSection === 'personal' && <PersonalLegalView />}
+        {activeSection === 'organization' && <OrganizationLegalView />}
+
+        {/* ============================================================
             SECTION 1B: CON SỐ PHÁP LÝ & PHÒNG MÔ PHỎNG ĐỊNH LƯỢNG
             ============================================================ */}
         {activeSection === 'numbers' && (
@@ -776,7 +853,7 @@ export const VietnamDigitalAssetLegalPage: React.FC = () => {
                           </div>
                         </div>
 
-                        <div className="flex items-center justify-between pt-2 border-t border-paper-200 dark:border-ink-800">
+                        <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-paper-200 dark:border-ink-800">
                           <div className="flex flex-wrap gap-1.5">
                             {doc.topics.map((t) => (
                               <span
@@ -787,14 +864,32 @@ export const VietnamDigitalAssetLegalPage: React.FC = () => {
                               </span>
                             ))}
                           </div>
-                          <a
-                            href={doc.referenceUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-xs font-bold text-[#146EBE] dark:text-sky-400 hover:underline shrink-0"
-                          >
-                            Tra cứu Cổng văn bản <ExternalLink className="w-3.5 h-3.5" />
-                          </a>
+                          {(() => {
+                            const vbpl = resolvePrimaryVbpl(doc.code);
+                            if (vbpl) return <VbplDownloadLink doc={vbpl} />;
+                            if (doc.downloadUrl) {
+                              return (
+                                <a
+                                  href={doc.downloadUrl}
+                                  download
+                                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#146EBE] hover:bg-[#0F5A9E] text-white text-[11px] font-bold transition-colors"
+                                >
+                                  <Download className="w-3.5 h-3.5" />
+                                  Tải toàn văn gốc
+                                </a>
+                              );
+                            }
+                            return (
+                              <a
+                                href={doc.referenceUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 text-xs font-bold text-[#146EBE] dark:text-sky-400 hover:underline shrink-0"
+                              >
+                                Tra cứu Cổng văn bản <ExternalLink className="w-3.5 h-3.5" />
+                              </a>
+                            );
+                          })()}
                         </div>
                       </div>
                     )}
@@ -858,13 +953,7 @@ export const VietnamDigitalAssetLegalPage: React.FC = () => {
                 <p className="text-sm text-ink-600 dark:text-ink-400">{activeTheme.subtitle}</p>
                 <div className="flex flex-wrap gap-1.5 pt-1">
                   {activeTheme.legalBasis.map((basis) => (
-                    <span
-                      key={basis}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white dark:bg-ink-950 border border-paper-300 dark:border-ink-700 text-[11px] font-semibold text-ink-800 dark:text-paper-200"
-                    >
-                      <Scale className="w-3 h-3 text-[#146EBE]" />
-                      {basis}
-                    </span>
+                    <CitationBadge key={basis} text={basis} />
                   ))}
                 </div>
               </div>
@@ -890,9 +979,7 @@ export const VietnamDigitalAssetLegalPage: React.FC = () => {
                         <h4 className="font-bold text-sm sm:text-[15px] text-ink-950 dark:text-paper-50">
                           {idx + 1}. {finding.heading}
                         </h4>
-                        <span className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-paper-200 dark:bg-ink-800 text-ink-700 dark:text-paper-300">
-                          {finding.citation}
-                        </span>
+                        <CitationBadge text={finding.citation} />
                       </div>
                       <p className="text-xs sm:text-sm text-ink-700 dark:text-ink-300 leading-relaxed">
                         {finding.detail}
@@ -1269,14 +1356,9 @@ export const VietnamDigitalAssetLegalPage: React.FC = () => {
               </div>
 
               <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-paper-200 dark:border-ink-800">
-                <span className="text-xs font-semibold text-ink-500 dark:text-ink-400 mr-1">Căn cứ:</span>
+                <span className="text-xs font-semibold text-ink-500 dark:text-ink-400 mr-1">Căn cứ & tải văn bản gốc:</span>
                 {activeProfile.legalRefs.map((ref) => (
-                  <span
-                    key={ref}
-                    className="px-2.5 py-0.5 rounded-md bg-paper-200 dark:bg-ink-800 text-[11px] font-semibold text-ink-800 dark:text-paper-200"
-                  >
-                    {ref}
-                  </span>
+                  <CitationBadge key={ref} text={ref} />
                 ))}
               </div>
             </section>
@@ -1424,12 +1506,7 @@ export const VietnamDigitalAssetLegalPage: React.FC = () => {
                           <p>{faq.answer}</p>
                           <div className="flex flex-wrap gap-1.5">
                             {faq.citations.map((cit) => (
-                              <span
-                                key={cit}
-                                className="px-2 py-0.5 rounded bg-paper-200 dark:bg-ink-800 text-[11px] font-semibold text-ink-700 dark:text-paper-300"
-                              >
-                                {cit}
-                              </span>
+                              <CitationBadge key={cit} text={cit} />
                             ))}
                           </div>
                         </div>

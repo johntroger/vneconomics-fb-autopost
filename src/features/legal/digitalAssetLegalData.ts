@@ -35,6 +35,9 @@ export interface LegalDocument {
   affectedEntities: string[];
   complianceChecklist: string[];
   referenceUrl: string;
+  downloadUrl?: string;
+  formsZipUrl?: string;
+  formsLabel?: string;
 }
 
 export interface LegalAnalysisTheme {
@@ -214,6 +217,117 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
       'Phân tách doanh thu phí dịch vụ chịu thuế GTGT với hoạt động chuyển nhượng tài sản mã hóa không chịu thuế GTGT.',
     ],
     referenceUrl: 'https://mof.gov.vn/',
+    downloadUrl: '/vbpl/thong-tu-32-2026-tt-btc-thue-tai-san-ma-hoa.docx',
+  },
+  {
+    id: 'tt-41-2026-tt-btc',
+    code: 'Thông tư số 41/2026/TT-BTC',
+    shortTitle: 'Kê khai, Khấu trừ, Nộp & Quyết toán Thuế Tài sản mã hóa',
+    fullTitle: 'Thông tư hướng dẫn việc kê khai, khấu trừ, nộp thuế, quyết toán thuế trên thị trường tài sản mã hóa',
+    issuer: 'Bộ Tài chính',
+    level: 'circular',
+    issuedDate: '06/04/2026',
+    effectiveDate: '06/04/2026',
+    status: 'effective',
+    statusNote: 'Áp dụng đồng bộ cùng Thông tư 32/2026/TT-BTC; kèm 3 biểu mẫu chuẩn (01/TSMH, 01-1/BK-TSMH, 01/CTKT-TSMH)',
+    topics: ['tax_accounting', 'exchange_pilot'],
+    keyArticles: [
+      'Điều 3 khoản 2: Doanh nghiệp nội địa & VASP tạm nộp thuế TNDN hàng quý; nộp hồ sơ quyết toán thuế năm bằng phương thức điện tử chậm nhất là ngày cuối cùng của tháng thứ 3 kể từ ngày kết thúc năm dương lịch/năm tài chính.',
+      'Điều 4 khoản 1–3: VASP khấu trừ thuế 0,1% đối với cá nhân và tổ chức nước ngoài ngay tại thời điểm xác nhận giao dịch chuyển nhượng thành công; kê khai theo tháng theo Mẫu số 01/TSMH & Bảng kê chi tiết 01-1/BK-TSMH (xuất định dạng XML có mã tài sản, địa chỉ smart contract, UBO).',
+      'Điều 4 khoản 3 điểm c: Hạn nộp hồ sơ khai thuế và nộp số thuế đã khấu trừ chậm nhất là ngày thứ 20 của tháng tiếp theo tháng phát sinh nghĩa vụ thuế.',
+      'Điều 5 khoản 3: VASP cấp Chứng từ khấu trừ thuế điện tử theo năm theo Mẫu số 01/CTKT-TSMH cho nhà đầu tư.',
+    ],
+    summary:
+      'Chuẩn hóa toàn bộ quy trình hành chính thuế điện tử cho thị trường tài sản mã hóa: ấn định hạn nộp ngày 20 hàng tháng cho VASP khấu trừ thay, hạn quyết toán năm cuối tháng thứ 3 cho doanh nghiệp và cấp chứng từ điện tử năm cho cá nhân.',
+    deepAnalysis: [
+      'Bảng kê 01-1/BK-TSMH yêu cầu VASP ghi nhận đầy đủ cả Mã tài sản (BTC, ETH, USDT...), Địa chỉ hợp đồng thông minh (smart contract address), thời điểm giao dịch và thông tin Cá nhân kiểm soát thực tế (UBO) của tổ chức nước ngoài, kết xuất định dạng XML để đối soát trực tiếp với cơ quan thuế.',
+      'Với nhà đầu tư cá nhân, quy định tại Điều 4 và Điều 5 giúp đơn giản hóa tối đa thủ tục: sàn tự khấu trừ tại thời điểm khớp lệnh bán thành công và cuối năm cấp chứng từ khấu trừ điện tử Mẫu 01/CTKT-TSMH.',
+    ],
+    affectedEntities: [
+      'Tổ chức cung cấp dịch vụ tài sản mã hóa (VASP — đơn vị khấu trừ & nộp thay)',
+      'Doanh nghiệp nội địa đầu tư tài sản mã hóa',
+      'Cá nhân (cư trú & không cư trú) và Tổ chức nước ngoài giao dịch qua sàn cấp phép',
+    ],
+    complianceChecklist: [
+      'VASP lập tờ khai Mẫu 01/TSMH và Bảng kê XML 01-1/BK-TSMH nộp điện tử chậm nhất ngày 20 hàng tháng.',
+      'Cá nhân lưu trữ Chứng từ khấu trừ thuế điện tử Mẫu 01/CTKT-TSMH do sàn cấp cuối năm.',
+      'Doanh nghiệp Việt Nam tạm nộp TNDN hàng quý và quyết toán năm chậm nhất cuối tháng thứ 3 năm sau.',
+    ],
+    referenceUrl: 'https://mof.gov.vn/',
+    downloadUrl: '/vbpl/thong-tu-41-2026-tt-btc-ke-khai-khau-tru-thue-tai-san-ma-hoa.docx',
+    formsZipUrl: '/vbpl/bieu-mau/bieu-mau-thong-tu-41-2026-tt-btc.zip',
+    formsLabel: 'Tải 3 Biểu mẫu thuế gốc (TT 41/2026)',
+  },
+  {
+    id: 'luat-23-2026-qh16',
+    code: 'Luật số 23/2026/QH16',
+    shortTitle: 'Sửa đổi Luật NHNN, Luật PCRT (Điều 33a: 15 Dấu hiệu) & Luật TCTD',
+    fullTitle: 'Luật sửa đổi, bổ sung một số điều của Luật Ngân hàng Nhà nước Việt Nam, Luật Phòng, chống rửa tiền và Luật Các tổ chức tín dụng',
+    issuer: 'Quốc hội khóa XVI',
+    level: 'law',
+    issuedDate: '24/08/2026',
+    effectiveDate: '01/12/2026',
+    status: 'effective',
+    statusNote: 'Chính thức bổ sung Dịch vụ tài sản mã hóa vào Luật PCRT & ban hành Điều 33a (15 dấu hiệu đáng ngờ)',
+    topics: ['aml_kyc', 'sanctions'],
+    keyArticles: [
+      'Điều 2 khoản 2 (bổ sung điểm n khoản 1 Điều 4 Luật PCRT): Chính thức đưa "Dịch vụ tài sản mã hóa" vào nhóm đối tượng báo cáo bắt buộc của Luật Phòng, chống rửa tiền.',
+      'Điều 2 khoản 9 (bổ sung Điều 33a Luật PCRT): Luật hóa nguyên văn 15 dấu hiệu giao dịch đáng ngờ đặc thù trong lĩnh vực tài sản mã hóa (chia nhỏ lệnh né ngưỡng, dùng mixer/privacy coin, tài khoản ngủ đông, VPN/Tor, đứng tên hộ, cầu nối liên chuỗi rủi ro cao, vùng tài phán FATF...).',
+      'Điều 2 khoản 13 (sửa đổi Điều 51 Luật PCRT): Giao Bộ Tài chính chủ trì thanh tra, kiểm tra, giám sát hoạt động phòng, chống rửa tiền đối với lĩnh vực tài sản mã hóa.',
+      'Điều 1 khoản 3 (bổ sung Điều 31a Luật NHNN): Tái khẳng định nguyên tắc cấm giao dịch, thanh toán, niêm yết, quảng cáo, định giá bằng ngoại hối trên lãnh thổ Việt Nam trừ trường hợp được phép.',
+    ],
+    summary:
+      'Đạo luật nâng tầm toàn bộ nghĩa vụ phòng, chống rửa tiền cho tài sản mã hóa lên cấp Luật của Quốc hội, thiết lập bộ 15 dấu hiệu đáng ngờ tại Điều 33a và giao thẩm quyền thanh tra PCRT lĩnh vực tài sản mã hóa cho Bộ Tài chính.',
+    deepAnalysis: [
+      'Trước khi có Luật 23/2026/QH16, việc giám sát PCRT đối với dịch vụ tài sản mã hóa chủ yếu nằm ở văn bản thí điểm. Từ 01/12/2026, Điều 33a trở thành chuẩn mực luật định bắt buộc cho cả hệ thống VASP và cơ quan thanh tra.',
+      'Cả cá nhân lẫn tổ chức cần nắm kỹ 15 dấu hiệu tại Điều 33a: nhiều hành vi phổ biến của người chơi crypto cũ như dùng VPN/Tor đăng nhập sàn, chia nhỏ lệnh nạp rút, dùng tài khoản đứng tên hộ hoặc nhận crypto từ mixer/bridge rủi ro cao đều sẽ tự động kích hoạt báo cáo giao dịch đáng ngờ (STR).',
+    ],
+    affectedEntities: [
+      'Tổ chức cung cấp dịch vụ tài sản mã hóa (VASP)',
+      'Nhà đầu tư cá nhân và tổ chức giao dịch tài sản mã hóa',
+      'Ngân hàng thương mại, Bộ Tài chính và Cục PCRT (NHNN)',
+    ],
+    complianceChecklist: [
+      'VASP lập trình đủ 15 quy tắc cảnh báo Điều 33a vào hệ thống KYT và lưu hồ sơ khách hàng/giao dịch đầy đủ.',
+      'Cá nhân không dùng VPN/Tor khi giao dịch sàn nội địa, không dùng mixer, không cho mượn tài khoản đứng tên hộ.',
+    ],
+    referenceUrl: 'https://vanban.chinhphu.vn/',
+    downloadUrl: '/vbpl/luat-23-2026-qh16-sua-doi-luat-nhnn-pcrt-tctd.docx',
+  },
+  {
+    id: 'qd-96-qd-btc',
+    code: 'Quyết định số 96/QĐ-BTC',
+    shortTitle: 'Công bố 03 Thủ tục Hành chính Cấp phép Sàn Tài sản mã hóa',
+    fullTitle: 'Quyết định về việc công bố thủ tục hành chính mới ban hành triển khai thí điểm thị trường tài sản mã hóa thuộc phạm vi chức năng quản lý của Bộ Tài chính',
+    issuer: 'Bộ Tài chính',
+    level: 'circular',
+    issuedDate: '20/01/2026',
+    effectiveDate: '20/01/2026',
+    status: 'effective',
+    statusNote: 'Quy định chi tiết quy trình 5 bước nộp hồ sơ tại UBCKNN, phí/lệ phí: 0 đồng',
+    topics: ['exchange_pilot'],
+    keyArticles: [
+      'Công bố 03 thủ tục hành chính cấp trung ương do Ủy ban Chứng khoán Nhà nước tiếp nhận: (1) Cấp Giấy phép VASP, (2) Điều chỉnh Giấy phép VASP, (3) Thu hồi Giấy phép VASP.',
+      'Quy trình cấp phép 2 chặng (Điều 10 NQ 05): 20 ngày duyệt hồ sơ bước 1 → tối đa 12 tháng hoàn thiện vốn 10.000 tỷ & văn bản thẩm định ATTT Cấp độ 4 của Bộ Công an → 30 ngày Bộ Tài chính phối hợp BCA & NHNN cấp phép.',
+      'Thời hạn giải quyết Điều chỉnh Giấy phép: 07 ngày làm việc; Thu hồi theo đề nghị: 05 ngày làm việc. Phí, lệ phí giải quyết thủ tục hành chính: Không có (0 đồng).',
+    ],
+    summary:
+      'Văn bản hướng dẫn thực hành quan trọng nhất cho các doanh nghiệp, liên danh ngân hàng – chứng khoán – công nghệ chuẩn bị hồ sơ xin cấp phép sàn giao dịch tài sản mã hóa tại Bộ Tài chính / UBCKNN.',
+    deepAnalysis: [
+      'Quyết định 96/QĐ-BTC chi tiết hóa toàn bộ thành phần hồ sơ từ Mẫu số 02 đến Mẫu số 08 của Nghị quyết 05/2025/NQ-CP, giúp doanh nghiệp tránh sai sót thủ tục hành chính và tận dụng khung thời gian 12 tháng sau khi được chấp thuận bước 1 để hoàn thiện hạ tầng bảo mật Cấp độ 4 và góp đủ 10.000 tỷ đồng.',
+    ],
+    affectedEntities: [
+      'Liên danh ngân hàng, công ty chứng khoán, doanh nghiệp công nghệ xin cấp phép VASP',
+      'Tổ chức cung cấp dịch vụ tài sản mã hóa thực hiện điều chỉnh hoặc thu hồi giấy phép',
+    ],
+    complianceChecklist: [
+      'Nộp 01 bộ hồ sơ gốc bằng tiếng Việt trực tiếp tại Bộ phận Một cửa UBCKNN hoặc qua Cổng Dịch vụ công quốc gia.',
+      'Đảm bảo hoàn tất đầy đủ 10 quy trình nghiệp vụ (Khoản 6 Điều 8 NQ 05) và văn bản thẩm định ATTT Cấp độ 4 của Bộ Công an trong hạn 12 tháng.',
+    ],
+    referenceUrl: 'https://mof.gov.vn/',
+    downloadUrl: '/vbpl/quyet-dinh-96-qd-btc-thu-tuc-hanh-chinh-tai-san-ma-hoa.docx',
+    formsZipUrl: '/vbpl/bieu-mau/bieu-mau-nghi-quyet-05-2025-nq-cp.zip',
+    formsLabel: 'Tải trọn bộ Mẫu 02–08 (Hồ sơ cấp phép VASP)',
   },
   {
     id: 'tt-15-2026-tt-btc',

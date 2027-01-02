@@ -60,16 +60,16 @@ export const LEGAL_KEY_NUMBERS: LegalKeyNumberItem[] = [
   },
   {
     id: 'num-35-pct-inst',
-    figure: '≥ 35% (≥ 2 ĐCTC)',
+    figure: '> 35% (≥ 2 ĐCTC)',
     numericValue: 35,
     unit: '% Vốn điều lệ',
-    title: 'Tỷ lệ vốn tối thiểu từ ít nhất 02 Định chế Tài chính / Công nghệ',
+    title: 'Tỷ lệ vốn TRÊN 35% từ ít nhất 02 Định chế Tài chính / Công nghệ',
     category: 'capital_licensing',
-    citation: 'Nghị quyết 05/2025/NQ-CP',
+    citation: 'Điểm a Khoản 3 Điều 8 Nghị quyết 05/2025/NQ-CP',
     explanation:
-      'Ít nhất 35% vốn điều lệ phải do tối thiểu 02 tổ chức thuộc nhóm ngân hàng thương mại, công ty chứng khoán, công ty quản lý quỹ, doanh nghiệp bảo hiểm hoặc doanh nghiệp công nghệ nắm giữ.',
+      'Trong tối thiểu 65% vốn của tổ chức, phải có TRÊN 35% vốn điều lệ do ít nhất 02 tổ chức là ngân hàng thương mại, công ty chứng khoán, công ty quản lý quỹ, công ty bảo hiểm hoặc doanh nghiệp công nghệ nắm giữ; mỗi tổ chức/cá nhân chỉ được góp vốn tại 01 VASP.',
     practicalImpact:
-      'Ngăn chặn mô hình "một ông chủ đứng sau" lập công ty bình phong; buộc phải có sự giám sát chéo của ít nhất 2 định chế chuyên ngành.',
+      'Ngăn chặn mô hình "một ông chủ đứng sau" lập công ty bình phong và sở hữu chéo giữa tối đa 05 sàn được cấp phép thí điểm (Điểm đ Khoản 1 Điều 17 NQ 05).',
     relatedSimulator: 'vasp',
   },
   {
@@ -357,15 +357,15 @@ export function evaluateVaspLicenseReadiness(input: VaspReadinessInput): VaspRea
     {
       id: 'inst-share',
       label: 'Nhóm Định chế Tài chính / Công nghệ lớn',
-      targetText: '≥ 35% vốn & ≥ 02 định chế',
+      targetText: '> 35% vốn & ≥ 02 định chế',
       actualText: `${instPct.toFixed(1)}% từ ${instCount} định chế`,
-      passed: instPct >= 35 && instCount >= 2,
+      passed: instPct > 35 && instCount >= 2,
       gapNote:
-        instPct >= 35 && instCount >= 2
-          ? 'Đạt yêu cầu giám sát chéo giữa các định chế tài chính/công nghệ.'
+        instPct > 35 && instCount >= 2
+          ? 'Đạt yêu cầu Điểm a Khoản 3 Điều 8 NQ 05 (trên 35% từ ít nhất 02 định chế).'
           : instCount < 2
             ? `Cần tối thiểu 02 định chế tham gia (hiện mới có ${instCount}).`
-            : `Tỷ lệ vốn định chế còn thiếu ${(35 - instPct).toFixed(1)} điểm %.`,
+            : `Phải TRÊN 35% vốn điều lệ (hiện tại ${instPct.toFixed(1)}% chưa vượt 35%).`,
     },
     {
       id: 'fol-cap',
@@ -754,7 +754,10 @@ export function diagnoseLegalRiskAndAml(input: RiskDiagnosisInput): RiskDiagnosi
   }
 
   if (input.scenario === 'unlicensed_exchange_or_issuance' || input.scenario === 'account_data_breach_sale') {
-    const min = Math.round(150_000_000 * orgScale);
+    const isUnlicensed = input.scenario === 'unlicensed_exchange_or_issuance';
+    // Điều 7 khoản 4 NĐ 284/2026: cung cấp dịch vụ hoặc quảng cáo không phép phạt 180-200tr (tổ chức) / 90-100tr (cá nhân)
+    // Điều 11 NĐ 284/2026: mua bán/công khai trái phép dữ liệu tài khoản phạt 150-200tr (tổ chức) / 75-100tr (cá nhân)
+    const min = Math.round((isUnlicensed ? 180_000_000 : 150_000_000) * orgScale);
     const max = Math.round(200_000_000 * orgScale);
     return {
       severity: 'admin_severe',
@@ -762,21 +765,22 @@ export function diagnoseLegalRiskAndAml(input: RiskDiagnosisInput): RiskDiagnosi
       adminMinVnd: min,
       adminMaxVnd: max,
       remedialMeasures:
-        input.scenario === 'unlicensed_exchange_or_issuance'
+        isUnlicensed
           ? [
-              'Đình chỉ hoạt động; buộc hủy bỏ đợt chào bán, phát hành tài sản mã hóa trái pháp luật.',
-              'Buộc hoàn trả toàn bộ số tiền đã huy động cho nhà đầu tư và nộp lại số lợi bất hợp pháp.',
+              'Tịch thu tang vật, phương tiện vi phạm; buộc gỡ bỏ website, phần mềm, hệ thống giao dịch trái phép (Điều 7 khoản 5–6 NĐ 284/2026/NĐ-CP).',
+              'Nếu chào bán/phát hành trái phép: phạt 150–200 triệu đ (tổ chức), đình chỉ 06–12 tháng, buộc hủy đợt chào bán & hoàn trả toàn bộ tiền cho nhà đầu tư (Điều 6 NĐ 284/2026/NĐ-CP).',
+              'Lưu ý: Quảng cáo, tiếp thị liên quan đến tài sản mã hóa khi chưa có giấy phép cũng bị phạt 180–200 triệu đ (tổ chức) / 90–100 triệu đ (cá nhân) theo Điểm b Khoản 4 Điều 7 NĐ 284/2026/NĐ-CP.',
             ]
           : [
-              'Đình chỉ hoạt động giao dịch 01 – 03 tháng.',
-              'Buộc thu hồi, tiêu hủy toàn bộ dữ liệu thông tin tài khoản thu thập trái phép và nộp lại số lợi bất chính.',
+              'Đình chỉ hoạt động giao dịch tài sản mã hóa từ 01 – 03 tháng (Điều 11 khoản 2 NĐ 284/2026/NĐ-CP).',
+              'Buộc nộp lại toàn bộ số lợi bất hợp pháp có được từ hành vi vi phạm (Điều 11 khoản 3 NĐ 284/2026/NĐ-CP).',
             ],
       criminalExposureText:
-        input.scenario === 'unlicensed_exchange_or_issuance' && amtM >= 50
+        isUnlicensed && amtM >= 50
           ? 'CẢNH BÁO HÌNH SỰ: Nếu việc phát hành token / mở sàn không phép đi kèm gian dối chiếm đoạt tiền của nhà đầu tư hoặc mô hình đa cấp trái phép, hồ sơ sẽ bị chuyển cơ quan điều tra theo Điều 290 hoặc Điều 217a Bộ luật Hình sự (khung phạt tới 20 năm tù).'
           : 'Nếu xâm phạm trái phép mạng máy tính hoặc mua bán dữ liệu cá nhân quy mô lớn, có thể bị truy cứu theo Điều 288 / Điều 289 Bộ luật Hình sự.',
       amlFlags,
-      citations: ['Khoản 1 Điều 4 Nghị định 284/2026/NĐ-CP', 'Bộ luật Hình sự 2015 (sửa đổi 2017)'],
+      citations: ['Điều 6, Điều 7 & Điều 11 Nghị định 284/2026/NĐ-CP', 'Bộ luật Hình sự 2015 (sửa đổi 2017)'],
     };
   }
 

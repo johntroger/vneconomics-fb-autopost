@@ -7,7 +7,6 @@ import {
   Gavel,
   Hash,
   Radar,
-  Scale,
   Search,
   ShieldAlert,
   ShieldCheck,
@@ -24,6 +23,7 @@ import {
   type KeyNumberCategory,
   type ViolationScenarioId,
 } from './digitalAssetLegalQuantitative.ts';
+import { CitationBadge, CitationDownloadList } from './LegalCitationLinks.tsx';
 
 function fmtVnd(v: number): string {
   return `${Math.round(v).toLocaleString('vi-VN')} đ`;
@@ -130,9 +130,7 @@ export const LegalKeyNumbersAtlas: React.FC<LegalKeyNumbersAtlasProps> = ({
                   >
                     {meta.label}
                   </span>
-                  <span className="text-[10px] font-mono text-ink-500 dark:text-ink-400 text-right">
-                    {item.citation}
-                  </span>
+                  <CitationBadge text={item.citation} className="text-[10px]" />
                 </div>
 
                 <div className="font-serif font-bold text-2xl text-ink-950 dark:text-paper-50 tabular-nums tracking-tight">
@@ -1015,18 +1013,7 @@ export const LegalRiskAndAmlSimulator: React.FC = () => {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
-            <Scale className="w-3.5 h-3.5 text-[#146EBE]" />
-            <span className="text-ink-500 font-semibold">Căn cứ áp dụng:</span>
-            {diag.citations.map((c) => (
-              <span
-                key={c}
-                className="px-2 py-0.5 rounded bg-paper-200 dark:bg-ink-800 font-semibold text-ink-800 dark:text-paper-200"
-              >
-                {c}
-              </span>
-            ))}
-          </div>
+          <CitationDownloadList citations={diag.citations} label="Căn cứ áp dụng & tải văn bản gốc:" />
         </div>
       </div>
     </section>
