@@ -2,6 +2,8 @@ import { MAKE_IN_VNE_SKILLS } from './data/makeInVneSkills.ts';
 import { OPEN_SOURCE_SKILLS } from './data/openSourceSkills.ts';
 import { MARKETPLACE_FAQS } from './data/marketplaceFaqs.ts';
 import { AI_SKILLS_EN_MAP } from './data/skillsEnMap.ts';
+import openSourceExpansionRaw from './data/openSourceExpansion.json' with { type: 'json' };
+import skillsEnExpansionRaw from './data/skillsEnExpansion.json' with { type: 'json' };
 
 export type SkillCategorySlug =
   | 'all'
@@ -88,9 +90,16 @@ export const SKILL_CATEGORIES: { slug: SkillCategorySlug; label: string }[] = [
 ];
 
 
+const OPEN_SOURCE_EXPANSION = openSourceExpansionRaw as AISkillItem[];
+const AI_SKILLS_EN_FULL: Record<string, Partial<AISkillItem>> = {
+  ...AI_SKILLS_EN_MAP,
+  ...(skillsEnExpansionRaw as Record<string, Partial<AISkillItem>>),
+};
+
 export const AI_SKILLS_CATALOG: AISkillItem[] = [
   ...MAKE_IN_VNE_SKILLS,
   ...OPEN_SOURCE_SKILLS,
+  ...OPEN_SOURCE_EXPANSION,
 ];
 
 export { MARKETPLACE_FAQS };
@@ -143,6 +152,6 @@ export function getLocalizedSkills(lang: 'vi' | 'en'): AISkillItem[] {
   return AI_SKILLS_CATALOG.map((item) => ({
     ...item,
     categoryName: SKILL_CATEGORIES_EN[item.categorySlug],
-    ...(AI_SKILLS_EN_MAP[item.slug] || {}),
+    ...(AI_SKILLS_EN_FULL[item.slug] || {}),
   }));
 }

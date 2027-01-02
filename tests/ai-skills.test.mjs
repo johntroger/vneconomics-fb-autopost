@@ -30,7 +30,7 @@ test('AI Skills catalog enforces unique slugs and numeric githubStars with DD/MM
   const mod = await loadSkillsCatalog();
   const skills = mod.AI_SKILLS_CATALOG;
 
-  assert.ok(Array.isArray(skills) && skills.length >= 58, `Expected >= 58 skills, got ${skills.length}`);
+  assert.ok(Array.isArray(skills) && skills.length >= 1000, `Expected >= 1000 skills, got ${skills.length}`);
 
   const seenSlugs = new Set();
   for (const skill of skills) {
