@@ -30,6 +30,11 @@ export const PersonalLegalView: React.FC = () => {
   const [feeM, setFeeM] = useState<number>(1);
   const [trades, setTrades] = useState<number>(4);
   const [showAll15, setShowAll15] = useState<boolean>(false);
+  const [showAllDocs, setShowAllDocs] = useState<boolean>(false);
+
+  const jumpTo = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   const personalTax = useMemo(
     () =>
@@ -121,9 +126,31 @@ export const PersonalLegalView: React.FC = () => {
             Mở bảng đối chiếu 12 hành vi <ArrowRight className="w-3.5 h-3.5" />
           </span>
         </Link>
+
+        {/* Thanh nhảy nhanh trong trang cho Cá nhân */}
+        <div className="flex flex-wrap items-center gap-1.5 pt-1 border-t border-sky-200/70 dark:border-sky-900/50">
+          <span className="text-[11px] font-bold text-ink-500 mr-1">Đi nhanh tới:</span>
+          {[
+            { id: 'personal-rights', label: 'Quyền & Điều cấm' },
+            { id: 'personal-tax', label: 'Máy tính Thuế 0,1%' },
+            { id: 'personal-aml15', label: '15 Dấu hiệu AML' },
+            { id: 'personal-radar', label: 'Chẩn đoán Mức phạt' },
+            { id: 'personal-vbpl', label: 'Tải Văn bản Gốc' },
+          ].map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => jumpTo(item.id)}
+              className="px-2.5 py-1 rounded-lg bg-white/90 dark:bg-ink-950/80 border border-paper-300 dark:border-ink-700 text-[11px] font-semibold text-ink-800 dark:text-paper-200 hover:border-[#146EBE] hover:text-[#146EBE] transition-colors"
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
       </section>
 
       {/* Khối 1: Quyền lợi pháp lý & Những điều BẮT BUỘC biết theo tư cách cư trú */}
+      <div id="personal-rights" className="scroll-mt-24">
       {residency === 'vn_resident' ? (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <article className="rounded-2xl border border-emerald-300/80 dark:border-emerald-900/60 bg-emerald-50/35 dark:bg-emerald-950/15 p-5 space-y-3">
@@ -244,9 +271,10 @@ export const PersonalLegalView: React.FC = () => {
           </ul>
         </section>
       )}
+      </div>
 
       {/* Khối 2: Máy tính thuế TNCN 0,1% dành riêng cho Cá nhân */}
-      <section className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 sm:p-6 space-y-4">
+      <section id="personal-tax" className="scroll-mt-24 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 className="font-serif font-bold text-xl text-ink-950 dark:text-paper-50 flex items-center gap-2">
@@ -340,7 +368,7 @@ export const PersonalLegalView: React.FC = () => {
       </section>
 
       {/* Khối 3: 15 Dấu hiệu Giao dịch Đáng ngờ (Điều 33a Luật 23/2026/QH16) dưới góc nhìn Cá nhân */}
-      <section className="rounded-2xl border border-amber-300/80 dark:border-amber-900/60 bg-paper-50 dark:bg-ink-900 p-5 sm:p-6 space-y-4">
+      <section id="personal-aml15" className="scroll-mt-24 rounded-2xl border border-amber-300/80 dark:border-amber-900/60 bg-paper-50 dark:bg-ink-900 p-5 sm:p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h3 className="font-serif font-bold text-xl text-ink-950 dark:text-paper-50 flex items-center gap-2">
@@ -384,16 +412,29 @@ export const PersonalLegalView: React.FC = () => {
       </section>
 
       {/* Khối 4: Máy chẩn đoán rủi ro & Radar AML */}
-      <LegalRiskAndAmlSimulator />
+      <div id="personal-radar" className="scroll-mt-24">
+        <LegalRiskAndAmlSimulator />
+      </div>
 
       {/* Khối 5: Tải nhanh văn bản gốc liên quan trực tiếp đến Cá nhân */}
-      <section className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-3.5">
-        <h3 className="font-serif font-bold text-lg text-ink-950 dark:text-paper-50 flex items-center gap-2">
-          <Download className="w-5 h-5 text-[#146EBE]" />
-          Kho Văn bản Gốc dành cho Cá nhân (Tải trực tiếp)
-        </h3>
+      <section id="personal-vbpl" className="scroll-mt-24 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="font-serif font-bold text-lg text-ink-950 dark:text-paper-50 flex items-center gap-2">
+            <Download className="w-5 h-5 text-[#146EBE]" />
+            Kho Văn bản Gốc dành cho Cá nhân ({personalDocs.length} văn bản tải trực tiếp)
+          </h3>
+          {personalDocs.length > 4 && (
+            <button
+              type="button"
+              onClick={() => setShowAllDocs((v) => !v)}
+              className="text-xs font-bold text-[#146EBE] dark:text-sky-400 hover:underline"
+            >
+              {showAllDocs ? 'Thu gọn danh sách' : `Xem toàn bộ ${personalDocs.length} văn bản →`}
+            </button>
+          )}
+        </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          {personalDocs.map((doc) => (
+          {(showAllDocs ? personalDocs : personalDocs.slice(0, 4)).map((doc) => (
             <div
               key={doc.id}
               className="rounded-xl border border-paper-300 dark:border-ink-800 bg-white dark:bg-ink-950/60 p-3.5 flex flex-col justify-between gap-2.5"

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   AlertTriangle,
@@ -6,15 +6,19 @@ import {
   BookOpen,
   Building2,
   Calculator,
+  CalendarClock,
   CheckCircle2,
   ChevronDown,
+  ChevronRight,
   ChevronUp,
   Clock,
   Download,
   ExternalLink,
   FileText,
   Gavel,
+  Hash,
   Landmark,
+  Layers,
   Scale,
   Search,
   ShieldAlert,
@@ -48,7 +52,10 @@ import {
 import { CitationBadge, VbplDownloadLink } from './LegalCitationLinks.tsx';
 import { PersonalLegalView } from './PersonalLegalView.tsx';
 import { OrganizationLegalView } from './OrganizationLegalView.tsx';
-import { PersonalTransitionGuideView } from './PersonalTransitionGuideView.tsx';
+import {
+  computeTransitionCountdown,
+  PersonalTransitionGuideView,
+} from './PersonalTransitionGuideView.tsx';
 import { resolvePrimaryVbpl, VBPL_FILES } from './vbplRegistry.ts';
 
 type LegalSectionKey =
@@ -67,6 +74,7 @@ interface SectionMeta {
   key: LegalSectionKey;
   slug: string;
   path: string;
+  group: 'persona' | 'tools' | 'corpus';
   titleVi: string;
   titleEn: string;
   titleZh: string;
@@ -78,6 +86,7 @@ const LEGAL_SECTIONS: SectionMeta[] = [
     key: 'overview',
     slug: '',
     path: '/phap-ly-tai-san-so/',
+    group: 'persona',
     titleVi: 'Tổng quan Khung Pháp lý',
     titleEn: 'Legal Framework Overview',
     titleZh: '法律框架总览',
@@ -87,6 +96,7 @@ const LEGAL_SECTIONS: SectionMeta[] = [
     key: 'personal',
     slug: 'ca-nhan',
     path: '/phap-ly-tai-san-so/ca-nhan/',
+    group: 'persona',
     titleVi: 'Dành cho Cá nhân',
     titleEn: 'For Individuals',
     titleZh: '个人投资者专栏',
@@ -96,6 +106,7 @@ const LEGAL_SECTIONS: SectionMeta[] = [
     key: 'transition',
     slug: 'lo-trinh-chuyen-doi-ca-nhan',
     path: '/phap-ly-tai-san-so/lo-trinh-chuyen-doi-ca-nhan/',
+    group: 'persona',
     titleVi: 'Cá nhân: Trước & Sau 24/06/2027',
     titleEn: 'Individuals: Before & After Jun 24, 2027',
     titleZh: '个人过渡期：2027年6月24日前后对比',
@@ -105,6 +116,7 @@ const LEGAL_SECTIONS: SectionMeta[] = [
     key: 'organization',
     slug: 'to-chuc',
     path: '/phap-ly-tai-san-so/to-chuc/',
+    group: 'persona',
     titleVi: 'Dành cho Tổ chức & Doanh nghiệp',
     titleEn: 'For Organizations & VASPs',
     titleZh: '机构与企业专栏',
@@ -114,33 +126,17 @@ const LEGAL_SECTIONS: SectionMeta[] = [
     key: 'numbers',
     slug: 'con-so-mo-phong',
     path: '/phap-ly-tai-san-so/con-so-mo-phong/',
+    group: 'tools',
     titleVi: 'Con số Pháp lý & Mô phỏng Định lượng',
     titleEn: 'Key Numbers & Quantitative Simulators',
     titleZh: '核心法定数字与定量模拟器',
     accentColor: '#1D4ED8',
   },
   {
-    key: 'documents',
-    slug: 'he-thong-van-ban',
-    path: '/phap-ly-tai-san-so/he-thong-van-ban/',
-    titleVi: 'Hệ thống Luật, Nghị định & Thông tư',
-    titleEn: 'Laws, Decrees & Circulars',
-    titleZh: '法律、法令与通告库',
-    accentColor: '#1D4ED8',
-  },
-  {
-    key: 'analysis',
-    slug: 'phan-tich-chuyen-sau',
-    path: '/phap-ly-tai-san-so/phan-tich-chuyen-sau/',
-    titleVi: '6 Chuyên đề Phân tích Chuyên sâu',
-    titleEn: '6 Deep-Dive Legal Analyses',
-    titleZh: '六大深度法律解析',
-    accentColor: '#0F766E',
-  },
-  {
     key: 'tax',
     slug: 'thue-ke-toan',
     path: '/phap-ly-tai-san-so/thue-ke-toan/',
+    group: 'tools',
     titleVi: 'Thuế, Kế toán & Công cụ Ước tính',
     titleEn: 'Tax, Accounting & Estimator',
     titleZh: '税务、会计与税额测算',
@@ -150,15 +146,37 @@ const LEGAL_SECTIONS: SectionMeta[] = [
     key: 'compliance',
     slug: 'che-tai-tuan-thu',
     path: '/phap-ly-tai-san-so/che-tai-tuan-thu/',
+    group: 'tools',
     titleVi: 'Chế tài & Ma trận Tuân thủ',
     titleEn: 'Sanctions & Compliance Matrix',
     titleZh: '处罚与合规矩阵',
     accentColor: '#DC2626',
   },
   {
+    key: 'documents',
+    slug: 'he-thong-van-ban',
+    path: '/phap-ly-tai-san-so/he-thong-van-ban/',
+    group: 'corpus',
+    titleVi: 'Hệ thống Luật, Nghị định & Thông tư',
+    titleEn: 'Laws, Decrees & Circulars',
+    titleZh: '法律、法令与通告库',
+    accentColor: '#1D4ED8',
+  },
+  {
+    key: 'analysis',
+    slug: 'phan-tich-chuyen-sau',
+    path: '/phap-ly-tai-san-so/phan-tich-chuyen-sau/',
+    group: 'corpus',
+    titleVi: '6 Chuyên đề Phân tích Chuyên sâu',
+    titleEn: '6 Deep-Dive Legal Analyses',
+    titleZh: '六大深度法律解析',
+    accentColor: '#0F766E',
+  },
+  {
     key: 'timeline',
     slug: 'lo-trinh-phap-ly',
     path: '/phap-ly-tai-san-so/lo-trinh-phap-ly/',
+    group: 'corpus',
     titleVi: 'Lộ trình Lập pháp & Hỏi đáp (FAQ)',
     titleEn: 'Legislative Timeline & FAQ',
     titleZh: '立法时间线与常见问答',
@@ -188,7 +206,18 @@ export const VietnamDigitalAssetLegalPage: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedLevel, setSelectedLevel] = useState<LegalDocLevel | 'all'>('all');
   const [selectedTopic, setSelectedTopic] = useState<LegalTopicTag | 'all'>('all');
+  const [selectedAudience, setSelectedAudience] = useState<'all' | 'individual' | 'organization'>('all');
   const [expandedDocId, setExpandedDocId] = useState<string>(LEGAL_DOCUMENTS[0].id);
+
+  // Tab phòng mô phỏng định lượng (/con-so-mo-phong/)
+  const [activeSimTab, setActiveSimTab] = useState<'atlas' | 'vasp' | 'tax' | 'sanctions' | 'all'>('atlas');
+
+  // Tự động cuộn lên đầu trang khi chuyển phân khu
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [location.pathname]);
+
+  const countdown = useMemo(() => computeTransitionCountdown(new Date()), []);
 
   // Chuyên đề phân tích đang chọn
   const [activeThemeId, setActiveThemeId] = useState<string>(LEGAL_ANALYSIS_THEMES[0].id);
@@ -211,6 +240,12 @@ export const VietnamDigitalAssetLegalPage: React.FC = () => {
     return LEGAL_DOCUMENTS.filter((doc) => {
       if (selectedLevel !== 'all' && doc.level !== selectedLevel) return false;
       if (selectedTopic !== 'all' && !doc.topics.includes(selectedTopic)) return false;
+      if (selectedAudience !== 'all') {
+        const vbpl = resolvePrimaryVbpl(doc.code);
+        const aud = vbpl?.audience ?? 'both';
+        if (selectedAudience === 'individual' && aud === 'organization') return false;
+        if (selectedAudience === 'organization' && aud === 'individual') return false;
+      }
       if (!q) return true;
       const haystack = [
         doc.code,
@@ -224,7 +259,7 @@ export const VietnamDigitalAssetLegalPage: React.FC = () => {
         .toLowerCase();
       return haystack.includes(q);
     });
-  }, [searchQuery, selectedLevel, selectedTopic]);
+  }, [searchQuery, selectedLevel, selectedTopic, selectedAudience]);
 
   const taxResult = useMemo(
     () =>
@@ -278,26 +313,36 @@ export const VietnamDigitalAssetLegalPage: React.FC = () => {
     jsonLd,
   });
 
+  const mapSidebarItem = (sec: SectionMeta) => ({
+    id: sec.key,
+    to: sec.path,
+    title: tx({ vi: sec.titleVi, en: sec.titleEn, zh: sec.titleZh }),
+    accentColor: sec.accentColor,
+    active: sec.key === activeSection,
+    count:
+      sec.key === 'numbers'
+        ? LEGAL_KEY_NUMBERS.length
+        : sec.key === 'documents'
+          ? LEGAL_DOCUMENTS.length
+          : sec.key === 'analysis'
+            ? LEGAL_ANALYSIS_THEMES.length
+            : sec.key === 'timeline'
+              ? LEGAL_TIMELINE.length
+              : undefined,
+  });
+
   const sidebarGroups: SidebarNavGroup[] = [
     {
-      label: tx({ vi: 'Chuyên mục Pháp lý VN', en: 'VN Legal Hub', zh: '越南法律专栏' }),
-      items: LEGAL_SECTIONS.map((sec) => ({
-        id: sec.key,
-        to: sec.path,
-        title: tx({ vi: sec.titleVi, en: sec.titleEn, zh: sec.titleZh }),
-        accentColor: sec.accentColor,
-        active: sec.key === activeSection,
-        count:
-          sec.key === 'numbers'
-            ? LEGAL_KEY_NUMBERS.length
-            : sec.key === 'documents'
-              ? LEGAL_DOCUMENTS.length
-              : sec.key === 'analysis'
-                ? LEGAL_ANALYSIS_THEMES.length
-                : sec.key === 'timeline'
-                  ? LEGAL_TIMELINE.length
-                  : undefined,
-      })),
+      label: tx({ vi: '1. Theo Đối tượng', en: '1. By Audience', zh: '1. 按受众划分' }),
+      items: LEGAL_SECTIONS.filter((s) => s.group === 'persona').map(mapSidebarItem),
+    },
+    {
+      label: tx({ vi: '2. Số liệu & Mô phỏng', en: '2. Numbers & Simulators', zh: '2. 数据与模拟器' }),
+      items: LEGAL_SECTIONS.filter((s) => s.group === 'tools').map(mapSidebarItem),
+    },
+    {
+      label: tx({ vi: '3. Văn bản Gốc & Phân tích', en: '3. Corpus & Analysis', zh: '3. 法规库与深度分析' }),
+      items: LEGAL_SECTIONS.filter((s) => s.group === 'corpus').map(mapSidebarItem),
     },
     {
       label: tx({ vi: 'Liên kết Hệ sinh thái', en: 'Ecosystem Links', zh: '生态关联' }),
@@ -403,8 +448,8 @@ export const VietnamDigitalAssetLegalPage: React.FC = () => {
       topBanner={topBanner}
     >
       <div className="flex-1 min-w-0 space-y-6">
-        {/* Thanh chuyển nhanh phân khu trên mobile / desktop */}
-        <div className="flex flex-wrap items-center gap-1.5 border-b border-paper-300 dark:border-ink-800 pb-3">
+        {/* Mobile/Tablet: Thanh cuộn ngang 1 dòng gọn gàng (không tràn 3 dòng) */}
+        <div className="lg:hidden flex items-center gap-1.5 overflow-x-auto pb-2.5 border-b border-paper-300 dark:border-ink-800">
           {LEGAL_SECTIONS.map((sec) => {
             const isActive = sec.key === activeSection;
             return (
@@ -412,16 +457,64 @@ export const VietnamDigitalAssetLegalPage: React.FC = () => {
                 key={sec.key}
                 type="button"
                 onClick={() => navigate(sec.path)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+                className={`whitespace-nowrap shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                   isActive
                     ? 'bg-[#146EBE] text-white shadow-xs'
-                    : 'bg-paper-100 dark:bg-ink-900 text-ink-700 dark:text-paper-300 hover:bg-paper-200 dark:hover:bg-ink-800'
+                    : 'bg-paper-100 dark:bg-ink-900 text-ink-700 dark:text-paper-300'
                 }`}
               >
                 {tx({ vi: sec.titleVi, en: sec.titleEn, zh: sec.titleZh })}
               </button>
             );
           })}
+        </div>
+
+        {/* Desktop: Thanh Breadcrumb ngữ cảnh + Chuyển nhanh Đối tượng (không lặp lại 10 nút sidebar) */}
+        <div className="hidden lg:flex items-center justify-between gap-4 border-b border-paper-300 dark:border-ink-800 pb-3">
+          <div className="flex items-center gap-1.5 text-xs text-ink-600 dark:text-ink-400">
+            <Link to="/phap-ly-tai-san-so/" className="hover:text-[#146EBE] font-semibold">
+              Pháp lý Tài sản số VN
+            </Link>
+            {activeSection !== 'overview' && (
+              <>
+                <ChevronRight className="w-3.5 h-3.5 text-ink-400" />
+                <span className="font-bold text-ink-950 dark:text-paper-50">
+                  {tx({ vi: currentMeta.titleVi, en: currentMeta.titleEn, zh: currentMeta.titleZh })}
+                </span>
+              </>
+            )}
+          </div>
+
+          <div className="flex items-center gap-1.5">
+            <span className="text-[11px] text-ink-500 font-medium mr-1">Chuyển nhanh đối tượng:</span>
+            {[
+              { key: 'personal' as const, path: '/phap-ly-tai-san-so/ca-nhan/', label: 'Cá nhân', icon: User },
+              {
+                key: 'transition' as const,
+                path: '/phap-ly-tai-san-so/lo-trinh-chuyen-doi-ca-nhan/',
+                label: `Mốc 24/06/2027 (${countdown.remainingDays} ngày)`,
+                icon: CalendarClock,
+              },
+              { key: 'organization' as const, path: '/phap-ly-tai-san-so/to-chuc/', label: 'Tổ chức & VASP', icon: Building2 },
+            ].map((q) => {
+              const Icon = q.icon;
+              const isAct = activeSection === q.key;
+              return (
+                <Link
+                  key={q.key}
+                  to={q.path}
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold border transition-colors ${
+                    isAct
+                      ? 'bg-[#146EBE] text-white border-[#146EBE]'
+                      : 'bg-paper-50 dark:bg-ink-900 text-ink-700 dark:text-paper-300 border-paper-300 dark:border-ink-700 hover:border-[#146EBE]'
+                  }`}
+                >
+                  <Icon className="w-3.5 h-3.5" />
+                  <span>{q.label}</span>
+                </Link>
+              );
+            })}
+          </div>
         </div>
 
         {/* ============================================================
@@ -473,6 +566,33 @@ export const VietnamDigitalAssetLegalPage: React.FC = () => {
                 </span>
               </Link>
             </div>
+
+            {/* Thanh Spotlight Đếm ngược Mốc Chuyển tiếp 24/12/2026 -> 24/06/2027 */}
+            <Link
+              to="/phap-ly-tai-san-so/lo-trinh-chuyen-doi-ca-nhan/"
+              className="group rounded-2xl border border-amber-400/90 dark:border-amber-700 bg-gradient-to-r from-amber-50/90 via-paper-50 to-red-50/50 dark:from-amber-950/35 dark:via-ink-900 dark:to-red-950/20 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-amber-600 transition-all"
+            >
+              <div className="space-y-1">
+                <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-900 dark:text-amber-300">
+                  <CalendarClock className="w-3.5 h-3.5" />
+                  Đếm ngược 06 tháng chuyển tiếp kể từ ngày cấp phép SCEX (24/12/2026)
+                </div>
+                <h3 className="font-serif font-bold text-base sm:text-lg text-ink-950 dark:text-paper-50 group-hover:text-[#146EBE] transition-colors">
+                  Sau ngày <span className="font-mono text-red-700 dark:text-red-400">24/06/2027</span>: Hành vi nào trên sàn quốc tế bị phạt 30–100 triệu đồng?
+                </h3>
+                <p className="text-xs text-ink-700 dark:text-ink-300">
+                  Đối chiếu 12 thói quen giao dịch (Spot, Futures, P2P, Ví lạnh, DeFi, Link Ref/KOL) và công cụ tự rà soát rủi ro cá nhân.
+                </p>
+              </div>
+              <div className="flex sm:flex-col items-center sm:items-end justify-between gap-1 shrink-0 border-t sm:border-t-0 pt-2.5 sm:pt-0 border-amber-200/70 dark:border-amber-800/50">
+                <span className="font-serif font-bold text-2xl text-red-700 dark:text-red-400 tabular-nums">
+                  Còn {countdown.remainingDays} ngày
+                </span>
+                <span className="inline-flex items-center gap-1 text-xs font-bold text-amber-900 dark:text-amber-300">
+                  Tự rà soát ngay <ArrowRight className="w-3.5 h-3.5" />
+                </span>
+              </div>
+            </Link>
 
             {/* 4 Trụ cột kiến trúc pháp lý Việt Nam 2026-2027 */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -572,7 +692,10 @@ export const VietnamDigitalAssetLegalPage: React.FC = () => {
                   <tbody className="divide-y divide-paper-200 dark:divide-ink-800 text-ink-800 dark:text-paper-200">
                     <tr>
                       <td className="py-3 pr-4 font-semibold">Tài sản mã hóa (Crypto / Token blockchain)</td>
-                      <td className="py-3 pr-4">Điều 47 Luật 71/2025/QH15; NQ 05/2025/NQ-CP</td>
+                      <td className="py-3 pr-4 space-x-1 space-y-1">
+                        <CitationBadge text="Điều 47 Luật 71/2025/QH15" />
+                        <CitationBadge text="Nghị quyết 05/2025/NQ-CP" />
+                      </td>
                       <td className="py-3 pr-4">
                         <span className="inline-flex px-2 py-0.5 rounded bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-300 font-bold">
                           KHÔNG (Bị cấm)
@@ -582,7 +705,9 @@ export const VietnamDigitalAssetLegalPage: React.FC = () => {
                     </tr>
                     <tr>
                       <td className="py-3 pr-4 font-semibold">Tài sản ảo (vật phẩm số, điểm thưởng trao đổi)</td>
-                      <td className="py-3 pr-4">Điều 47 Luật 71/2025/QH15</td>
+                      <td className="py-3 pr-4">
+                        <CitationBadge text="Điều 47 Luật 71/2025/QH15" />
+                      </td>
                       <td className="py-3 pr-4">
                         <span className="inline-flex px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 font-bold">
                           Không phải tiền tệ
@@ -592,7 +717,9 @@ export const VietnamDigitalAssetLegalPage: React.FC = () => {
                     </tr>
                     <tr>
                       <td className="py-3 pr-4 font-semibold">Tiền điện tử (E-money: Ví điện tử, thẻ trả trước VNĐ)</td>
-                      <td className="py-3 pr-4">Nghị định 52/2024/NĐ-CP</td>
+                      <td className="py-3 pr-4">
+                        <CitationBadge text="Nghị định 52/2024/NĐ-CP" />
+                      </td>
                       <td className="py-3 pr-4">
                         <span className="inline-flex px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-bold">
                           CÓ (Hợp pháp 1:1 VNĐ)
@@ -602,7 +729,9 @@ export const VietnamDigitalAssetLegalPage: React.FC = () => {
                     </tr>
                     <tr>
                       <td className="py-3 pr-4 font-semibold">Chứng khoán & Công cụ tài chính truyền thống</td>
-                      <td className="py-3 pr-4">Luật Chứng khoán (Loại trừ tại Điều 47 Luật 71)</td>
+                      <td className="py-3 pr-4">
+                        <CitationBadge text="Điều 47 Luật 71/2025/QH15" />
+                      </td>
                       <td className="py-3 pr-4">
                         <span className="inline-flex px-2 py-0.5 rounded bg-paper-200 dark:bg-ink-800 text-ink-700 dark:text-paper-300 font-bold">
                           Không (Tài sản tài chính)
@@ -615,14 +744,46 @@ export const VietnamDigitalAssetLegalPage: React.FC = () => {
               </div>
             </section>
 
-            {/* Cột mốc mới nhất + 6 chuyên đề tóm tắt */}
-            <LegalKeyNumbersAtlas
-              onJumpSimulator={(sim) => {
-                if (sim === 'tax') navigate('/phap-ly-tai-san-so/thue-ke-toan/');
-                else if (sim === 'sanctions') navigate('/phap-ly-tai-san-so/che-tai-tuan-thu/');
-                else navigate('/phap-ly-tai-san-so/con-so-mo-phong/');
-              }}
-            />
+            {/* Tóm tắt 6 Con số Định lượng Trọng yếu (gọn gàng, tránh quá tải trang Tổng quan) */}
+            <section className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 className="font-serif font-bold text-xl text-ink-950 dark:text-paper-50 flex items-center gap-2">
+                    <Hash className="w-5 h-5 text-[#146EBE]" />
+                    6 Con số Pháp định Trọng yếu & 3 Phòng Mô phỏng Định lượng
+                  </h2>
+                  <p className="text-xs text-ink-600 dark:text-ink-400 mt-0.5">
+                    Trích từ bộ 18 chỉ số định lượng gốc — bấm sang phòng mô phỏng để kéo thử tham số vốn, thuế và mức phạt.
+                  </p>
+                </div>
+                <Link
+                  to="/phap-ly-tai-san-so/con-so-mo-phong/"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#146EBE] text-white text-xs font-bold hover:bg-[#0F5A9E] transition-colors"
+                >
+                  <span>Mở đủ 18 Con số & 3 Bộ Mô phỏng</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                {LEGAL_KEY_NUMBERS.slice(0, 6).map((item) => (
+                  <div
+                    key={item.id}
+                    className="rounded-xl border border-paper-300 dark:border-ink-800 bg-white dark:bg-ink-950/60 p-3.5 space-y-1.5"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <strong className="font-serif font-bold text-xl text-ink-950 dark:text-paper-50 tabular-nums">
+                        {item.figure}
+                      </strong>
+                      <CitationBadge text={item.citation} />
+                    </div>
+                    <div className="text-xs font-semibold text-ink-800 dark:text-paper-200 leading-snug">
+                      {item.title}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
 
             <section className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -674,14 +835,59 @@ export const VietnamDigitalAssetLegalPage: React.FC = () => {
         {activeSection === 'organization' && <OrganizationLegalView />}
 
         {/* ============================================================
-            SECTION 1B: CON SỐ PHÁP LÝ & PHÒNG MÔ PHỎNG ĐỊNH LƯỢNG
+            SECTION 1B: CON SỐ PHÁP LÝ & PHÒNG MÔ PHỎNG ĐỊNH LƯỢNG (TABBED WORKBENCH)
             ============================================================ */}
         {activeSection === 'numbers' && (
-          <div className="space-y-6">
-            <VaspLicenseSimulator />
-            <TaxStrategyCrossoverSimulator />
-            <LegalRiskAndAmlSimulator />
-            <LegalKeyNumbersAtlas />
+          <div className="space-y-5">
+            <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-4 flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap gap-1.5">
+                {[
+                  { id: 'atlas' as const, icon: Hash, label: `1. Từ điển ${LEGAL_KEY_NUMBERS.length} Con số` },
+                  { id: 'vasp' as const, icon: Building2, label: '2. Thẩm định Sàn 10.000 tỷ' },
+                  { id: 'tax' as const, icon: Calculator, label: '3. So sánh Thuế 0,1% vs 20%' },
+                  { id: 'sanctions' as const, icon: Gavel, label: '4. Chẩn đoán Chế tài & AML' },
+                ].map((t) => {
+                  const Icon = t.icon;
+                  const sel = activeSimTab === t.id;
+                  return (
+                    <button
+                      key={t.id}
+                      type="button"
+                      onClick={() => setActiveSimTab(t.id)}
+                      className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border transition-colors ${
+                        sel
+                          ? 'bg-[#146EBE] text-white border-[#146EBE] shadow-xs'
+                          : 'bg-white dark:bg-ink-950 text-ink-800 dark:text-paper-200 border-paper-300 dark:border-ink-700 hover:border-[#146EBE]'
+                      }`}
+                    >
+                      <Icon className="w-3.5 h-3.5" />
+                      <span>{t.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setActiveSimTab(activeSimTab === 'all' ? 'atlas' : 'all')}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-semibold text-ink-600 dark:text-ink-300 hover:bg-paper-200 dark:hover:bg-ink-800"
+              >
+                <Layers className="w-3.5 h-3.5" />
+                <span>{activeSimTab === 'all' ? 'Chế độ từng Tab gọn' : 'Mở tất cả cùng lúc'}</span>
+              </button>
+            </div>
+
+            {(activeSimTab === 'atlas' || activeSimTab === 'all') && (
+              <LegalKeyNumbersAtlas
+                onJumpSimulator={(sim) => {
+                  setActiveSimTab(sim);
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+              />
+            )}
+            {(activeSimTab === 'vasp' || activeSimTab === 'all') && <VaspLicenseSimulator />}
+            {(activeSimTab === 'tax' || activeSimTab === 'all') && <TaxStrategyCrossoverSimulator />}
+            {(activeSimTab === 'sanctions' || activeSimTab === 'all') && <LegalRiskAndAmlSimulator />}
           </div>
         )}
 
@@ -714,6 +920,16 @@ export const VietnamDigitalAssetLegalPage: React.FC = () => {
                       {LEGAL_LEVEL_META[lvl].label}
                     </option>
                   ))}
+                </select>
+                <select
+                  aria-label="Lọc theo đối tượng áp dụng"
+                  value={selectedAudience}
+                  onChange={(e) => setSelectedAudience(e.target.value as 'all' | 'individual' | 'organization')}
+                  className="px-3 py-2 rounded-xl border border-paper-300 dark:border-ink-700 bg-white dark:bg-ink-950 text-xs font-medium text-ink-800 dark:text-paper-200"
+                >
+                  <option value="all">Mọi đối tượng (Cá nhân & Tổ chức)</option>
+                  <option value="individual">Liên quan Nhà đầu tư Cá nhân</option>
+                  <option value="organization">Trọng tâm Tổ chức & VASP</option>
                 </select>
               </div>
 
@@ -754,17 +970,19 @@ export const VietnamDigitalAssetLegalPage: React.FC = () => {
               {filteredDocuments.map((doc) => {
                 const isExpanded = expandedDocId === doc.id;
                 const levelMeta = LEGAL_LEVEL_META[doc.level];
+                const headerVbpl = resolvePrimaryVbpl(doc.code);
+                const directDownloadHref = headerVbpl?.downloadUrl || doc.downloadUrl;
                 return (
                   <article
                     key={doc.id}
                     className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 overflow-hidden shadow-xs"
                   >
-                    <button
-                      type="button"
-                      onClick={() => setExpandedDocId(isExpanded ? '' : doc.id)}
-                      className="w-full text-left p-4 sm:p-5 flex items-start justify-between gap-4 hover:bg-paper-100/70 dark:hover:bg-ink-800/50 transition-colors"
-                    >
-                      <div className="space-y-2 min-w-0">
+                    <div className="p-4 sm:p-5 flex items-start justify-between gap-3 hover:bg-paper-100/70 dark:hover:bg-ink-800/50 transition-colors">
+                      <button
+                        type="button"
+                        onClick={() => setExpandedDocId(isExpanded ? '' : doc.id)}
+                        className="flex-1 text-left space-y-2 min-w-0"
+                      >
                         <div className="flex flex-wrap items-center gap-2">
                           <span
                             className="px-2 py-0.5 rounded text-[11px] font-bold"
@@ -785,11 +1003,30 @@ export const VietnamDigitalAssetLegalPage: React.FC = () => {
                         <p className="text-xs sm:text-sm text-ink-700 dark:text-ink-300 leading-relaxed">
                           {doc.summary}
                         </p>
+                      </button>
+
+                      <div className="flex items-center gap-1.5 shrink-0 mt-0.5">
+                        {directDownloadHref && (
+                          <a
+                            href={directDownloadHref}
+                            download={headerVbpl?.fileName}
+                            title={`Tải ngay văn bản gốc: ${doc.code}`}
+                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#146EBE]/10 hover:bg-[#146EBE] text-[#146EBE] hover:text-white dark:bg-sky-500/15 dark:text-sky-300 dark:hover:bg-sky-600 dark:hover:text-white text-[11px] font-bold transition-colors"
+                          >
+                            <Download className="w-3.5 h-3.5" />
+                            <span className="hidden sm:inline">Tải gốc</span>
+                          </a>
+                        )}
+                        <button
+                          type="button"
+                          aria-label={isExpanded ? 'Thu gọn chi tiết văn bản' : 'Mở rộng chi tiết văn bản'}
+                          onClick={() => setExpandedDocId(isExpanded ? '' : doc.id)}
+                          className="p-1.5 rounded-lg border border-paper-300 dark:border-ink-700 text-ink-600 dark:text-ink-300 hover:bg-paper-200 dark:hover:bg-ink-800"
+                        >
+                          {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+                        </button>
                       </div>
-                      <span className="mt-1 p-1.5 rounded-lg border border-paper-300 dark:border-ink-700 text-ink-600 dark:text-ink-300 shrink-0">
-                        {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-                      </span>
-                    </button>
+                    </div>
 
                     {isExpanded && (
                       <div className="border-t border-paper-200 dark:border-ink-800 bg-white/75 dark:bg-ink-950/50 p-4 sm:p-6 space-y-5 text-xs sm:text-sm">

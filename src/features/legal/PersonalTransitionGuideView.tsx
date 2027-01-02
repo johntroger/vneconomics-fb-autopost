@@ -8,8 +8,10 @@ import {
   ClipboardCheck,
   Info,
   Scale,
+  Search,
   ShieldAlert,
   ShieldCheck,
+  Sparkles,
   Square,
   XCircle,
 } from 'lucide-react';
@@ -255,6 +257,8 @@ export function computeTransitionCountdown(nowDate: Date = new Date()) {
 
 export const PersonalTransitionGuideView: React.FC = () => {
   const [filterStatus, setFilterStatus] = useState<ActivityPostDeadlineStatus | 'all'>('all');
+  const [filterCategory, setFilterCategory] = useState<PersonalActivityComparison['category'] | 'all'>('all');
+  const [activityQuery, setActivityQuery] = useState<string>('');
   const [checkedIds, setCheckedIds] = useState<string[]>([
     'spot-offshore',
     'p2p-offshore',
@@ -264,9 +268,29 @@ export const PersonalTransitionGuideView: React.FC = () => {
   const countdown = useMemo(() => computeTransitionCountdown(new Date()), []);
 
   const filteredActivities = useMemo(() => {
-    if (filterStatus === 'all') return PERSONAL_ACTIVITIES_MATRIX;
-    return PERSONAL_ACTIVITIES_MATRIX.filter((a) => a.statusAfter === filterStatus);
-  }, [filterStatus]);
+    const kw = activityQuery.trim().toLowerCase();
+    return PERSONAL_ACTIVITIES_MATRIX.filter((a) => {
+      if (filterStatus !== 'all' && a.statusAfter !== filterStatus) return false;
+      if (filterCategory !== 'all' && a.category !== filterCategory) return false;
+      if (!kw) return true;
+      return [a.title, a.beforeDec2026, a.duringTransition, a.afterJun24_2027, a.penaltyOrRisk]
+        .join(' ')
+        .toLowerCase()
+        .includes(kw);
+    });
+  }, [filterStatus, filterCategory, activityQuery]);
+
+  const applyProfilePreset = (preset: 'offshore_trader' | 'defi_hodler' | 'kol_affiliate' | 'clear') => {
+    if (preset === 'offshore_trader') {
+      setCheckedIds(['spot-offshore', 'p2p-offshore', 'futures-margin-offshore', 'large-fiat-onofframp']);
+    } else if (preset === 'defi_hodler') {
+      setCheckedIds(['self-custody-hodl', 'defi-dex-bridge', 'airdrop-staking-earn', 'vpn-proxy-account-sharing']);
+    } else if (preset === 'kol_affiliate') {
+      setCheckedIds(['kol-affiliate-promo', 'foreign-only-rwa-token', 'spot-offshore']);
+    } else {
+      setCheckedIds([]);
+    }
+  };
 
   const toggleCheck = (id: string) => {
     setCheckedIds((prev) =>
@@ -314,7 +338,9 @@ export const PersonalTransitionGuideView: React.FC = () => {
               Chuyên mục Đặc biệt cho NĐT Cá nhân • Mốc 06 Tháng Chuyển tiếp
             </span>
             <h2 className="font-serif font-bold text-2xl sm:text-3xl text-ink-950 dark:text-paper-50 leading-tight">
-              Được phép & Không được phép: Trước `24/12/2026`, Giai đoạn Chuyển tiếp & Sau `24/06/2027`
+              Được phép & Không được phép: Trước{' '}
+              <span className="font-mono text-amber-800 dark:text-amber-300">24/12/2026</span>, Giai đoạn Chuyển tiếp & Sau{' '}
+              <span className="font-mono text-red-700 dark:text-red-400">24/06/2027</span>
             </h2>
             <p className="text-xs sm:text-sm text-ink-700 dark:text-ink-300 leading-relaxed">
               Kể từ ngày sàn giao dịch tài sản mã hóa đầu tiên <strong>SCEX</strong> được cấp phép (<strong>24/12/2026</strong>), đồng hồ <strong>06 tháng chuyển tiếp</strong> theo{' '}
@@ -357,19 +383,54 @@ export const PersonalTransitionGuideView: React.FC = () => {
 
       {/* CÔNG CỤ TƯƠNG TÁC: BỘ TỰ RÀ SOÁT HÀNH VI CÁ NHÂN TRƯỚC MỐC 24/06/2027 */}
       <section className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 sm:p-6 space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-paper-200 dark:border-ink-800 pb-4">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-paper-200 dark:border-ink-800 pb-4">
           <div>
             <span className="text-[11px] font-bold uppercase tracking-wider text-[#146EBE] dark:text-sky-400">
               Công cụ Tương tác • Cá nhân hóa theo thói quen giao dịch của bạn
             </span>
             <h3 className="font-serif font-bold text-xl text-ink-950 dark:text-paper-50 flex items-center gap-2 mt-0.5">
               <ClipboardCheck className="w-5 h-5 text-[#146EBE]" />
-              Tự Rà soát Hành vi của Bạn trước Mốc `24/06/2027`
+              <span>
+                Tự Rà soát Hành vi của Bạn trước Mốc{' '}
+                <span className="font-mono text-red-700 dark:text-red-400">24/06/2027</span>
+              </span>
             </h3>
           </div>
-          <span className="text-xs font-mono font-bold text-ink-600 dark:text-ink-300">
-            Đã chọn {checkedIds.length} / {PERSONAL_ACTIVITIES_MATRIX.length} hành vi
-          </span>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="text-[11px] text-ink-500 font-semibold inline-flex items-center gap-1 mr-1">
+              <Sparkles className="w-3.5 h-3.5 text-[#146EBE]" /> Mẫu nhanh:
+            </span>
+            <button
+              type="button"
+              onClick={() => applyProfilePreset('offshore_trader')}
+              className="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-sky-600/12 text-sky-800 dark:text-sky-300 border border-sky-600/25 hover:bg-sky-600/20"
+            >
+              Trader Sàn quốc tế & P2P
+            </button>
+            <button
+              type="button"
+              onClick={() => applyProfilePreset('defi_hodler')}
+              className="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-violet-600/12 text-violet-800 dark:text-violet-300 border border-violet-600/25 hover:bg-violet-600/20"
+            >
+              HODL Ví lạnh & DeFi
+            </button>
+            <button
+              type="button"
+              onClick={() => applyProfilePreset('kol_affiliate')}
+              className="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-600/12 text-amber-900 dark:text-amber-300 border border-amber-600/25 hover:bg-amber-600/20"
+            >
+              KOL / Chia sẻ Link Ref
+            </button>
+            {checkedIds.length > 0 && (
+              <button
+                type="button"
+                onClick={() => applyProfilePreset('clear')}
+                className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-paper-200 dark:bg-ink-800 text-ink-600 dark:text-ink-300 hover:bg-paper-300"
+              >
+                Bỏ chọn ({checkedIds.length})
+              </button>
+            )}
+          </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
@@ -463,23 +524,40 @@ export const PersonalTransitionGuideView: React.FC = () => {
 
       {/* MA TRẬN SO SÁNH CHI TIẾT 12 HÀNH VI QUA 3 GIAI ĐOẠN THỜI GIAN */}
       <section className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 sm:p-6 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div>
             <h3 className="font-serif font-bold text-xl text-ink-950 dark:text-paper-50 flex items-center gap-2">
               <Scale className="w-5 h-5 text-[#146EBE]" />
-              Bảng Đối chiếu 12 Hoạt động Quen thuộc: Trước `24/12/2026` → Chuyển tiếp → Sau `24/06/2027`
+              <span>
+                Bảng Đối chiếu 12 Hoạt động Quen thuộc: Trước{' '}
+                <span className="font-mono">24/12/2026</span> → Chuyển tiếp → Sau{' '}
+                <span className="font-mono text-red-700 dark:text-red-400">24/06/2027</span>
+              </span>
             </h3>
             <p className="text-xs text-ink-600 dark:text-ink-400 mt-0.5">
-              Bấm trực tiếp vào từng thẻ căn cứ pháp lý để tải toàn văn gốc về đọc chi tiết.
+              Lọc theo trạng thái pháp lý, nhóm nghiệp vụ hoặc tìm nhanh hoạt động bạn quan tâm.
             </p>
           </div>
 
+          <div className="relative w-full lg:w-64 shrink-0">
+            <Search className="w-3.5 h-3.5 text-ink-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <input
+              type="search"
+              value={activityQuery}
+              onChange={(e) => setActivityQuery(e.target.value)}
+              placeholder="Tìm nhanh (P2P, Futures, ví lạnh, KOL, VPN...)"
+              className="w-full pl-8 pr-3 py-1.5 rounded-xl border border-paper-300 dark:border-ink-700 bg-white dark:bg-ink-950 text-xs text-ink-900 dark:text-paper-100"
+            />
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-1">
           <div className="flex flex-wrap gap-1.5">
             {[
               { id: 'all' as const, label: `Tất cả (${PERSONAL_ACTIVITIES_MATRIX.length})` },
-              { id: 'allowed' as const, label: 'Được phép' },
-              { id: 'caution_gap' as const, label: 'Cần lưu ý' },
-              { id: 'prohibited' as const, label: 'Không được phép' },
+              { id: 'allowed' as const, label: 'Được phép (2)' },
+              { id: 'caution_gap' as const, label: 'Cần lưu ý (3)' },
+              { id: 'prohibited' as const, label: 'Không được phép (7)' },
             ].map((f) => (
               <button
                 key={f.id}
@@ -488,10 +566,33 @@ export const PersonalTransitionGuideView: React.FC = () => {
                 className={`px-2.5 py-1 rounded-full text-[11px] font-bold transition-colors ${
                   filterStatus === f.id
                     ? 'bg-[#146EBE] text-white'
-                    : 'bg-paper-200/80 dark:bg-ink-800 text-ink-700 dark:text-paper-300'
+                    : 'bg-paper-200/80 dark:bg-ink-800 text-ink-700 dark:text-paper-300 hover:bg-paper-300/70'
                 }`}
               >
                 {f.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap gap-1">
+            {[
+              { id: 'all' as const, label: 'Mọi nhóm' },
+              { id: 'exchange' as const, label: 'Sàn & P2P' },
+              { id: 'wallet_defi' as const, label: 'Ví lạnh & DeFi' },
+              { id: 'payment_promo' as const, label: 'Thanh toán & KOL' },
+              { id: 'aml_tax' as const, label: 'AML & Ngân hàng' },
+            ].map((cat) => (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => setFilterCategory(cat.id)}
+                className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-colors ${
+                  filterCategory === cat.id
+                    ? 'bg-ink-900 text-white dark:bg-paper-100 dark:text-ink-950 border-transparent'
+                    : 'bg-white dark:bg-ink-950 text-ink-600 dark:text-ink-300 border-paper-300 dark:border-ink-700'
+                }`}
+              >
+                {cat.label}
               </button>
             ))}
           </div>

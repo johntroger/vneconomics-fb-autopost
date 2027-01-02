@@ -23,6 +23,8 @@ type OrgTabKey = 'vasp' | 'issuer_sandbox' | 'tax_accounting_fx' | 'aml_sanction
 
 export const OrganizationLegalView: React.FC = () => {
   const [activeTab, setActiveTab] = useState<OrgTabKey>('vasp');
+  const [showAllOrgDocs, setShowAllOrgDocs] = useState<boolean>(false);
+  const formBundleDocs = VBPL_FILES.filter((d) => Boolean(d.formsZipUrl));
 
   return (
     <div className="space-y-6">
@@ -378,14 +380,28 @@ export const OrganizationLegalView: React.FC = () => {
         </div>
       )}
 
-      {/* Kho tải toàn bộ văn bản gốc & biểu mẫu cho Tổ chức */}
-      <section className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-3.5">
-        <h3 className="font-serif font-bold text-lg text-ink-950 dark:text-paper-50 flex items-center gap-2">
-          <Download className="w-5 h-5 text-teal-700" />
-          Kho Văn bản Gốc & Trọn bộ Biểu mẫu dành cho Tổ chức ({VBPL_FILES.length} Văn bản + 6 Bộ Biểu mẫu)
-        </h3>
+      {/* Kho tải nhanh 6 Bộ Biểu mẫu Hành chính & Thuế + Toàn văn gốc cho Tổ chức */}
+      <section className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 className="font-serif font-bold text-lg text-ink-950 dark:text-paper-50 flex items-center gap-2">
+              <Download className="w-5 h-5 text-teal-700" />
+              Kệ Biểu mẫu Hành chính – Thuế ({formBundleDocs.length} Bộ Biểu mẫu) & {VBPL_FILES.length} Văn bản Gốc
+            </h3>
+            <p className="text-xs text-ink-600 dark:text-ink-400 mt-0.5">
+              Ưu tiên hiển thị các văn bản có kèm bộ biểu mẫu kê khai, xin phép và báo cáo định kỳ của doanh nghiệp.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setShowAllOrgDocs((v) => !v)}
+            className="px-3 py-1.5 rounded-xl border border-paper-300 dark:border-ink-700 bg-white dark:bg-ink-950 text-xs font-bold text-teal-700 dark:text-teal-400 hover:bg-paper-100"
+          >
+            {showAllOrgDocs ? 'Chỉ hiện bộ có Biểu mẫu' : `Mở đủ ${VBPL_FILES.length} văn bản gốc`}
+          </button>
+        </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          {VBPL_FILES.map((doc) => (
+          {(showAllOrgDocs ? VBPL_FILES : formBundleDocs).map((doc) => (
             <div
               key={doc.id}
               className="rounded-xl border border-paper-300 dark:border-ink-800 bg-white dark:bg-ink-950/60 p-3.5 flex flex-col justify-between gap-2.5"
