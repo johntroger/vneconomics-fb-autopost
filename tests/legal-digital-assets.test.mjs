@@ -19,6 +19,23 @@ import {
   resolvePrimaryVbpl,
   resolveVbplMatches,
 } from '../src/features/legal/vbplRegistry.ts';
+import {
+  getLegalDocuments,
+  getLegalAnalysisThemes,
+  getLegalTimeline,
+  getComplianceProfiles,
+  getLegalFaqs,
+  getLegalLevelMeta,
+  getLegalTopicMeta,
+} from '../src/features/legal/i18n/legalDataI18n.ts';
+import {
+  getKeyNumberCategoryMeta,
+  getLegalKeyNumbers,
+  getViolationScenarios,
+  getVbplFiles,
+  getArticle33aSigns,
+  getPersonalActivitiesMatrix,
+} from '../src/features/legal/i18n/legalQuantI18n.ts';
 
 const ROOT = process.cwd();
 
@@ -151,10 +168,45 @@ test('Routes, Sitemap, and SSR include Personal, Organization, and all 9 legal s
   assert.ok(ssrSrc.includes("'ca-nhan'"));
   assert.ok(ssrSrc.includes("'lo-trinh-chuyen-doi-ca-nhan'"));
   assert.ok(ssrSrc.includes("'to-chuc'"));
-  const transitionViewSrc = fs.readFileSync(
-    path.join(ROOT, 'src/features/legal/PersonalTransitionGuideView.tsx'),
+  const transitionDataSrc = fs.readFileSync(
+    path.join(ROOT, 'src/features/legal/personalTransitionData.ts'),
     'utf8',
   );
-  assert.ok(transitionViewSrc.includes('2026-12-24'));
-  assert.ok(transitionViewSrc.includes('2027-06-24'));
+  assert.ok(transitionDataSrc.includes('2026-12-24'));
+  assert.ok(transitionDataSrc.includes('2027-06-24'));
+});
+
+test('Trilingual i18n (VI/EN/ZH) covers all legal datasets and citation downloads without Vietnamese leakage', () => {
+  for (const lang of ['vi', 'en', 'zh']) {
+    assert.equal(getLegalDocuments(lang).length, 15, `docs count for ${lang}`);
+    assert.equal(getLegalAnalysisThemes(lang).length, 6, `themes count for ${lang}`);
+    assert.equal(getLegalTimeline(lang).length, 8, `timeline count for ${lang}`);
+    assert.equal(getComplianceProfiles(lang).length, 4, `profiles count for ${lang}`);
+    assert.equal(getLegalFaqs(lang).length, 6, `faqs count for ${lang}`);
+    assert.equal(getLegalKeyNumbers(lang).length, 18, `key numbers count for ${lang}`);
+    assert.equal(getViolationScenarios(lang).length, 10, `scenarios count for ${lang}`);
+    assert.equal(getVbplFiles(lang).length, 15, `vbpl count for ${lang}`);
+    assert.equal(getArticle33aSigns(lang).length, 15, `art33a count for ${lang}`);
+    assert.equal(getPersonalActivitiesMatrix(lang).length, 12, `activities count for ${lang}`);
+    assert.equal(Object.keys(getLegalLevelMeta(lang)).length, 6);
+    assert.equal(Object.keys(getLegalTopicMeta(lang)).length, 7);
+    assert.equal(Object.keys(getKeyNumberCategoryMeta(lang)).length, 5);
+  }
+
+  // EN and ZH summaries & titles must differ from VI
+  assert.notEqual(getLegalDocuments('en')[0].shortTitle, getLegalDocuments('vi')[0].shortTitle);
+  assert.notEqual(getLegalDocuments('zh')[0].shortTitle, getLegalDocuments('vi')[0].shortTitle);
+  assert.notEqual(getPersonalActivitiesMatrix('en')[0].title, getPersonalActivitiesMatrix('vi')[0].title);
+  assert.notEqual(getPersonalActivitiesMatrix('zh')[0].title, getPersonalActivitiesMatrix('vi')[0].title);
+
+  // ZH entries must contain Chinese characters
+  assert.match(getLegalDocuments('zh')[0].summary, /[\u4e00-\u9fff]/);
+  assert.match(getArticle33aSigns('zh')[0].title, /[\u4e00-\u9fff]/);
+  assert.match(getPersonalActivitiesMatrix('zh')[0].afterJun24_2027, /[\u4e00-\u9fff]/);
+
+  // Citation resolver works for EN & ZH citations too
+  assert.equal(resolvePrimaryVbpl('Decree 284/2026/ND-CP')?.id, 'nd-284-2026-nd-cp');
+  assert.equal(resolvePrimaryVbpl('Decision 96/QD-BTC')?.id, 'qd-96-qd-btc');
+  assert.equal(resolvePrimaryVbpl('Article 33a Law 23/2026/QH16')?.id, 'luat-23-2026-qh16');
+  assert.equal(resolvePrimaryVbpl('第33a条 23/2026/QH16')?.id, 'luat-23-2026-qh16');
 });

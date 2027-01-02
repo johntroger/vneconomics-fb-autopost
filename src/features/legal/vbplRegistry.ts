@@ -26,7 +26,7 @@ export const VBPL_FILES: VbplFileRecord[] = [
     fileName: 'Luat-71-2025-QH15-Cong-nghiep-cong-nghe-so.docx',
     fileFormat: 'DOCX',
     audience: 'both',
-    matchPatterns: ['71/2025/qh15', 'luật 71/2025', 'luật 71', 'luật công nghiệp công nghệ số'],
+    matchPatterns: ['71/2025/qh15', 'luật 71/2025', 'luật 71', 'law 71', '71/2025', 'luật công nghiệp công nghệ số'],
   },
   {
     id: 'nq-05-2025-nq-cp',
@@ -41,7 +41,7 @@ export const VBPL_FILES: VbplFileRecord[] = [
     formsZipUrl: '/vbpl/bieu-mau/bieu-mau-nghi-quyet-05-2025-nq-cp.zip',
     formsLabel: 'Tải 9 Biểu mẫu gốc (Mẫu 01–09 NQ 05)',
     audience: 'both',
-    matchPatterns: ['05/2025/nq-cp', 'nq 05/2025', 'nq 05', 'nghị quyết 05'],
+    matchPatterns: ['05/2025/nq-cp', 'nq 05/2025', 'nq 05', 'nghị quyết 05', 'resolution 05', '05/2025'],
   },
   {
     id: 'nd-284-2026-nd-cp',
@@ -54,7 +54,7 @@ export const VBPL_FILES: VbplFileRecord[] = [
     fileName: 'Nghi-dinh-284-2026-ND-CP-Xu-phat-tai-san-ma-hoa.docx',
     fileFormat: 'DOCX',
     audience: 'both',
-    matchPatterns: ['284/2026/nđ-cp', '284/2026', 'nđ 284', 'nghị định 284'],
+    matchPatterns: ['284/2026/nđ-cp', '284/2026/nd-cp', '284/2026', 'nđ 284', 'nghị định 284', 'decree 284'],
   },
   {
     id: 'tt-32-2026-tt-btc',
@@ -67,7 +67,7 @@ export const VBPL_FILES: VbplFileRecord[] = [
     fileName: 'Thong-tu-32-2026-TT-BTC-Thue-tai-san-ma-hoa.docx',
     fileFormat: 'DOCX',
     audience: 'both',
-    matchPatterns: ['32/2026/tt-btc', 'tt 32/2026', 'tt 32', 'thông tư 32'],
+    matchPatterns: ['32/2026/tt-btc', 'tt 32/2026', 'tt 32', 'thông tư 32', 'circular 32', '32/2026'],
   },
   {
     id: 'tt-41-2026-tt-btc',
@@ -82,7 +82,7 @@ export const VBPL_FILES: VbplFileRecord[] = [
     formsZipUrl: '/vbpl/bieu-mau/bieu-mau-thong-tu-41-2026-tt-btc.zip',
     formsLabel: 'Tải 3 Biểu mẫu thuế (01/TSMH, 01-1/BK-TSMH, 01/CTKT-TSMH)',
     audience: 'both',
-    matchPatterns: ['41/2026/tt-btc', 'tt 41/2026', 'tt 41', 'thông tư 41', '01/tsmh', '01/ctkt-tsmh'],
+    matchPatterns: ['41/2026/tt-btc', 'tt 41/2026', 'tt 41', 'thông tư 41', 'circular 41', '41/2026', '01/tsmh', '01/ctkt-tsmh'],
   },
   {
     id: 'luat-23-2026-qh16',
@@ -95,7 +95,7 @@ export const VBPL_FILES: VbplFileRecord[] = [
     fileName: 'Luat-23-2026-QH16-Sua-doi-Luat-NHNN-PCRT-TCTD.docx',
     fileFormat: 'DOCX',
     audience: 'both',
-    matchPatterns: ['23/2026/qh16', 'luật 23/2026', 'điều 33a', '15 dấu hiệu'],
+    matchPatterns: ['23/2026/qh16', 'luật 23/2026', 'law 23/2026', '23/2026', 'điều 33a', 'article 33a', '第33a条', '15 dấu hiệu'],
   },
   {
     id: 'qd-96-qd-btc',
@@ -108,7 +108,7 @@ export const VBPL_FILES: VbplFileRecord[] = [
     fileName: 'Quyet-dinh-96-QD-BTC-Thu-tuc-hanh-chinh-TSMH.docx',
     fileFormat: 'DOCX',
     audience: 'organization',
-    matchPatterns: ['96/qđ-btc', 'qđ 96', 'quyết định 96'],
+    matchPatterns: ['96/qđ-btc', '96/qd-btc', 'qđ 96', 'quyết định 96', 'decision 96'],
   },
   {
     id: 'nd-353-2025-nd-cp',
@@ -123,7 +123,7 @@ export const VBPL_FILES: VbplFileRecord[] = [
     formsZipUrl: '/vbpl/bieu-mau/bieu-mau-nghi-dinh-353-2025-nd-cp.zip',
     formsLabel: 'Tải 11 Biểu mẫu Sandbox công nghệ số (TNCNS01–11)',
     audience: 'organization',
-    matchPatterns: ['353/2025/nđ-cp', 'nđ 353', 'nghị định 353'],
+    matchPatterns: ['353/2025/nđ-cp', '353/2025/nd-cp', '353/2025', 'nđ 353', 'nghị định 353', 'decree 353'],
   },
   {
     id: 'nq-222-2025-qh15',
@@ -136,7 +136,7 @@ export const VBPL_FILES: VbplFileRecord[] = [
     fileName: 'Nghi-quyet-222-2025-QH15-Trung-tam-tai-chinh-quoc-te.docx',
     fileFormat: 'DOCX',
     audience: 'organization',
-    matchPatterns: ['222/2025/qh15', 'nq 222', 'nghị quyết 222'],
+    matchPatterns: ['222/2025/qh15', '222/2025', 'nq 222', 'nghị quyết 222', 'resolution 222'],
   },
   {
     id: 'nd-94-2025-nd-cp',
@@ -151,7 +151,7 @@ export const VBPL_FILES: VbplFileRecord[] = [
     formsZipUrl: '/vbpl/bieu-mau/bieu-mau-nghi-dinh-94-2025-nd-cp.zip',
     formsLabel: 'Tải 17 Biểu mẫu & Phụ lục Sandbox Ngân hàng',
     audience: 'organization',
-    matchPatterns: ['94/2025/nđ-cp', 'nđ 94', 'nghị định 94'],
+    matchPatterns: ['94/2025/nđ-cp', '94/2025/nd-cp', '94/2025', 'nđ 94', 'nghị định 94', 'decree 94'],
   },
   {
     id: 'nd-52-2024-nd-cp',
@@ -166,7 +166,7 @@ export const VBPL_FILES: VbplFileRecord[] = [
     formsZipUrl: '/vbpl/bieu-mau/bieu-mau-nghi-dinh-52-2024-nd-cp.zip',
     formsLabel: 'Tải 16 Biểu mẫu NĐ 52/2024/NĐ-CP',
     audience: 'both',
-    matchPatterns: ['52/2024/nđ-cp', 'nđ 52', 'nghị định 52'],
+    matchPatterns: ['52/2024/nđ-cp', '52/2024/nd-cp', '52/2024', 'nđ 52', 'nghị định 52', 'decree 52'],
   },
   {
     id: 'luat-14-2022-qh15',
@@ -179,7 +179,7 @@ export const VBPL_FILES: VbplFileRecord[] = [
     fileName: 'Luat-14-2022-QH15-Phong-chong-rua-tien.doc',
     fileFormat: 'DOC',
     audience: 'both',
-    matchPatterns: ['14/2022/qh15', 'luật pcrt', 'luật phòng, chống rửa tiền'],
+    matchPatterns: ['14/2022/qh15', '14/2022', 'luật pcrt', 'luật phòng, chống rửa tiền', 'aml law'],
   },
   {
     id: 'nd-19-2023-nd-cp',
@@ -194,7 +194,7 @@ export const VBPL_FILES: VbplFileRecord[] = [
     formsZipUrl: '/vbpl/phu-luc-danh-gia-rui-ro-quoc-gia-ve-rua-tien-nd-19-2023.docx',
     formsLabel: 'Tải Phụ lục Đánh giá Rủi ro Quốc gia về Rửa tiền',
     audience: 'organization',
-    matchPatterns: ['19/2023/nđ-cp', 'nđ 19/2023', 'nghị định 19'],
+    matchPatterns: ['19/2023/nđ-cp', '19/2023/nd-cp', '19/2023', 'nđ 19/2023', 'nghị định 19', 'decree 19'],
   },
   {
     id: 'qd-11-2023-qd-ttg',
@@ -207,7 +207,7 @@ export const VBPL_FILES: VbplFileRecord[] = [
     fileName: 'Quyet-dinh-11-2023-QD-TTg-Muc-400-trieu.doc',
     fileFormat: 'DOC',
     audience: 'both',
-    matchPatterns: ['11/2023/qđ-ttg', 'qđ 11/2023', 'quyết định 11'],
+    matchPatterns: ['11/2023/qđ-ttg', '11/2023/qd-ttg', '11/2023', 'qđ 11/2023', 'quyết định 11', 'decision 11'],
   },
   {
     id: 'tt-09-2023-tt-nhnn',
@@ -222,7 +222,7 @@ export const VBPL_FILES: VbplFileRecord[] = [
     formsZipUrl: '/vbpl/bieu-mau/bieu-mau-thong-tu-09-2023-tt-nhnn.zip',
     formsLabel: 'Tải 8 Biểu mẫu Báo cáo PCRT (Mẫu 01–07 & Phụ lục I)',
     audience: 'both',
-    matchPatterns: ['09/2023/tt-nhnn', 'tt 09/2023', 'thông tư 09'],
+    matchPatterns: ['09/2023/tt-nhnn', '09/2023', 'tt 09/2023', 'thông tư 09', 'circular 09'],
   },
 ];
 

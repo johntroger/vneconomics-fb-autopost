@@ -1,3 +1,5 @@
+import { tx } from '../../core/i18n/i18nService.ts';
+
 export type LegalDocLevel =
   | 'law'
   | 'na_resolution'
@@ -1139,13 +1141,24 @@ export function estimateDigitalAssetTax(input: TaxEstimationInput): TaxEstimatio
     return {
       vatVnd,
       incomeTaxVnd,
-      taxRateLabel: 'Thuế TNDN 20% trên thu nhập chịu thuế',
+      taxRateLabel: tx({
+        vi: 'Thuế TNDN 20% trên thu nhập chịu thuế',
+        en: '20% CIT on taxable net income',
+        zh: '按应税净所得缴纳 20% 企业所得税',
+      }),
       netProfitBeforeTaxVnd,
       netProfitAfterTaxVnd,
       effectiveRateOnProfitPct: netProfitBeforeTaxVnd > 0 ? (incomeTaxVnd / netProfitBeforeTaxVnd) * 100 : null,
-      withholdingNote:
-        'Doanh nghiệp nội địa tự hạch toán theo Thông tư 15/2026/TT-BTC & Thông tư 99/2025/TT-BTC, kê khai và quyết toán thuế TNDN 20% trên lợi nhuận ròng (được trừ giá vốn và chi phí hợp lệ).',
-      legalBasis: 'Thông tư 32/2026/TT-BTC & Thông tư 15/2026/TT-BTC',
+      withholdingNote: tx({
+        vi: 'Doanh nghiệp nội địa tự hạch toán theo Thông tư 15/2026/TT-BTC & Thông tư 99/2025/TT-BTC, kê khai và quyết toán thuế TNDN 20% trên lợi nhuận ròng (được trừ giá vốn và chi phí hợp lệ).',
+        en: 'Domestic enterprises account under Circular 15/2026/TT-BTC & Circular 99/2025/TT-BTC, make quarterly provisional CIT payments, and finalize 20% CIT on net profit (deducting cost basis and documented fees).',
+        zh: '越南境内企业依据第 15/2026/TT-BTC 号与第 99/2025/TT-BTC 号通告进行会计核算，按季预缴并按净利润（扣除成本与合规费用）汇算清缴 20% 企业所得税。',
+      }),
+      legalBasis: tx({
+        vi: 'Thông tư 32/2026/TT-BTC & Thông tư 15/2026/TT-BTC',
+        en: 'Circular 32/2026/TT-BTC & Circular 15/2026/TT-BTC',
+        zh: '第 32/2026/TT-BTC 号与第 15/2026/TT-BTC 号通告',
+      }),
     };
   }
 
@@ -1160,12 +1173,28 @@ export function estimateDigitalAssetTax(input: TaxEstimationInput): TaxEstimatio
     vatVnd,
     incomeTaxVnd,
     taxRateLabel: isForeign
-      ? 'Thuế TNDN 0,1% trên doanh thu chuyển nhượng từng lần'
-      : 'Thuế TNCN 0,1% trên giá trị chuyển nhượng từng lần',
+      ? tx({
+          vi: 'Thuế TNDN 0,1% trên doanh thu chuyển nhượng từng lần',
+          en: '0.1% CIT on transfer revenue per transaction',
+          zh: '按每次转让收入缴纳 0.1% 企业所得税',
+        })
+      : tx({
+          vi: 'Thuế TNCN 0,1% trên giá trị chuyển nhượng từng lần',
+          en: '0.1% PIT on transfer value per transaction',
+          zh: '按每次转让金额缴纳 0.1% 个人所得税',
+        }),
     netProfitBeforeTaxVnd,
     netProfitAfterTaxVnd,
     effectiveRateOnProfitPct: netProfitBeforeTaxVnd > 0 ? (incomeTaxVnd / netProfitBeforeTaxVnd) * 100 : null,
-    withholdingNote: `Sàn giao dịch được Bộ Tài chính cấp phép thực hiện khấu trừ, kê khai và nộp thuế thay ngay trong mỗi lần bán (${trades} giao dịch bán). Nghĩa vụ 0,1% phát sinh theo doanh thu chuyển nhượng kể cả khi giao dịch lỗ.`,
-    legalBasis: 'Thông tư 32/2026/TT-BTC & Thông tư 41/2026/TT-BTC',
+    withholdingNote: tx({
+      vi: `Sàn giao dịch được Bộ Tài chính cấp phép thực hiện khấu trừ, kê khai và nộp thuế thay ngay trong mỗi lần bán (${trades} giao dịch bán). Nghĩa vụ 0,1% phát sinh theo doanh thu chuyển nhượng kể cả khi giao dịch lỗ.`,
+      en: `The MOF-licensed exchange withholds, declares, and remits tax automatically upon each sell execution (${trades} sell trades). The 0.1% turnover levy applies even on losing trades.`,
+      zh: `财政部持牌交易所将在每次卖出成交时自动代扣代缴税款（共 ${trades} 笔卖出）。该 0.1% 交易额税在亏损交易中同样适用。`,
+    }),
+    legalBasis: tx({
+      vi: 'Thông tư 32/2026/TT-BTC & Thông tư 41/2026/TT-BTC',
+      en: 'Circular 32/2026/TT-BTC & Circular 41/2026/TT-BTC',
+      zh: '第 32/2026/TT-BTC 号与第 41/2026/TT-BTC 号通告',
+    }),
   };
 }

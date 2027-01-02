@@ -1,3 +1,5 @@
+import { tx } from '../../core/i18n/i18nService.ts';
+
 export type KeyNumberCategory =
   | 'capital_licensing'
   | 'tax_accounting'
@@ -331,96 +333,271 @@ export function evaluateVaspLicenseReadiness(input: VaspReadinessInput): VaspRea
   const secStaff = Math.max(0, Math.round(input.securitiesLicenseStaff));
   const ceoYrs = Math.max(0, input.ceoExperienceYears);
 
+  const capVi = cap.toLocaleString('vi-VN');
+  const capEn = cap.toLocaleString('en-US');
+  const capExcessVi = (cap - 10000).toLocaleString('vi-VN');
+  const capExcessEn = (cap - 10000).toLocaleString('en-US');
+  const capShortVi = (10000 - cap).toLocaleString('vi-VN');
+  const capShortEn = (10000 - cap).toLocaleString('en-US');
+  const corpCapVi = Math.round((cap * corpPct) / 100).toLocaleString('vi-VN');
+  const corpCapEn = Math.round((cap * corpPct) / 100).toLocaleString('en-US');
+  const folCapVi = Math.round((cap * folPct) / 100).toLocaleString('vi-VN');
+  const folCapEn = Math.round((cap * folPct) / 100).toLocaleString('en-US');
+
   const checks: VaspCriterionCheck[] = [
     {
       id: 'capital',
-      label: 'Vốn điều lệ đã góp bằng VNĐ',
-      targetText: '≥ 10.000 tỷ đồng',
-      actualText: `${cap.toLocaleString('vi-VN')} tỷ đồng`,
+      label: tx({
+        vi: 'Vốn điều lệ đã góp bằng VNĐ',
+        en: 'Paid-in Charter Capital in VND',
+        zh: '实缴越南盾注册资本',
+      }),
+      targetText: tx({
+        vi: '≥ 10.000 tỷ đồng',
+        en: '≥ 10,000B VND',
+        zh: '≥ 10,000十亿越南盾',
+      }),
+      actualText: tx({
+        vi: `${capVi} tỷ đồng`,
+        en: `${capEn}B VND`,
+        zh: `${capEn}十亿越南盾`,
+      }),
       passed: cap >= 10000,
       gapNote:
         cap >= 10000
-          ? `Đạt (dư ${(cap - 10000).toLocaleString('vi-VN')} tỷ đồng đệm vốn).`
-          : `Thiếu ${(10000 - cap).toLocaleString('vi-VN')} tỷ đồng vốn thực góp.`,
+          ? tx({
+              vi: `Đạt (dư ${capExcessVi} tỷ đồng đệm vốn).`,
+              en: `Passed (buffer of ${capExcessEn}B VND above minimum).`,
+              zh: `达标（超出最低要求${capExcessEn}十亿越南盾缓冲资本）。`,
+            })
+          : tx({
+              vi: `Thiếu ${capShortVi} tỷ đồng vốn thực góp.`,
+              en: `Short by ${capShortEn}B VND in paid-in capital.`,
+              zh: `实缴资本尚缺${capShortEn}十亿越南盾。`,
+            }),
     },
     {
       id: 'corp-share',
-      label: 'Tỷ lệ sở hữu của cổ đông Tổ chức (Pháp nhân)',
-      targetText: '≥ 65% vốn điều lệ',
-      actualText: `${corpPct.toFixed(1)}% (${Math.round((cap * corpPct) / 100).toLocaleString('vi-VN')} tỷ)`,
+      label: tx({
+        vi: 'Tỷ lệ sở hữu của cổ đông Tổ chức (Pháp nhân)',
+        en: 'Institutional (Corporate) Shareholder Ownership',
+        zh: '机构（法人）股东持股比例',
+      }),
+      targetText: tx({
+        vi: '≥ 65% vốn điều lệ',
+        en: '≥ 65% of charter capital',
+        zh: '≥ 注册资本的65%',
+      }),
+      actualText: tx({
+        vi: `${corpPct.toFixed(1)}% (${corpCapVi} tỷ)`,
+        en: `${corpPct.toFixed(1)}% (${corpCapEn}B VND)`,
+        zh: `${corpPct.toFixed(1)}%（${corpCapEn}十亿越南盾）`,
+      }),
       passed: corpPct >= 65,
       gapNote:
         corpPct >= 65
-          ? 'Đạt chuẩn cơ cấu pháp nhân có lãi 02 năm liền trước.'
-          : `Cần tăng tỷ lệ cổ đông pháp nhân thêm ${(65 - corpPct).toFixed(1)} điểm %.`,
+          ? tx({
+              vi: 'Đạt chuẩn cơ cấu pháp nhân có lãi 02 năm liền trước.',
+              en: 'Meets institutional structure requirement (profitable for 02 consecutive preceding years).',
+              zh: '符合机构股东结构要求（须连续02年盈利）。',
+            })
+          : tx({
+              vi: `Cần tăng tỷ lệ cổ đông pháp nhân thêm ${(65 - corpPct).toFixed(1)} điểm %.`,
+              en: `Need to increase institutional ownership by ${(65 - corpPct).toFixed(1)} percentage points.`,
+              zh: `机构股东持股比例需提高${(65 - corpPct).toFixed(1)}个百分点。`,
+            }),
     },
     {
       id: 'inst-share',
-      label: 'Nhóm Định chế Tài chính / Công nghệ lớn',
-      targetText: '> 35% vốn & ≥ 02 định chế',
-      actualText: `${instPct.toFixed(1)}% từ ${instCount} định chế`,
+      label: tx({
+        vi: 'Nhóm Định chế Tài chính / Công nghệ lớn',
+        en: 'Major Financial / Technology Institutions Group',
+        zh: '大型金融/科技机构股东组',
+      }),
+      targetText: tx({
+        vi: '> 35% vốn & ≥ 02 định chế',
+        en: '> 35% capital & ≥ 02 institutions',
+        zh: '> 35%资本且 ≥ 02家机构',
+      }),
+      actualText: tx({
+        vi: `${instPct.toFixed(1)}% từ ${instCount} định chế`,
+        en: `${instPct.toFixed(1)}% across ${instCount} institution(s)`,
+        zh: `${instCount}家机构共持${instPct.toFixed(1)}%`,
+      }),
       passed: instPct > 35 && instCount >= 2,
       gapNote:
         instPct > 35 && instCount >= 2
-          ? 'Đạt yêu cầu Điểm a Khoản 3 Điều 8 NQ 05 (trên 35% từ ít nhất 02 định chế).'
+          ? tx({
+              vi: 'Đạt yêu cầu Điểm a Khoản 3 Điều 8 NQ 05 (trên 35% từ ít nhất 02 định chế).',
+              en: 'Meets Point a, Clause 3, Article 8 of Res. 05 (over 35% from at least 02 institutions).',
+              zh: '符合第05号决议第8条第3款a点要求（至少02家机构持股超过35%）。',
+            })
           : instCount < 2
-            ? `Cần tối thiểu 02 định chế tham gia (hiện mới có ${instCount}).`
-            : `Phải TRÊN 35% vốn điều lệ (hiện tại ${instPct.toFixed(1)}% chưa vượt 35%).`,
+            ? tx({
+                vi: `Cần tối thiểu 02 định chế tham gia (hiện mới có ${instCount}).`,
+                en: `Requires at least 02 participating institutions (currently ${instCount}).`,
+                zh: `至少需要02家机构参与（目前仅${instCount}家）。`,
+              })
+            : tx({
+                vi: `Phải TRÊN 35% vốn điều lệ (hiện tại ${instPct.toFixed(1)}% chưa vượt 35%).`,
+                en: `Must be STRICTLY OVER 35% of charter capital (currently ${instPct.toFixed(1)}%, not above 35%).`,
+                zh: `必须严格超过注册资本的35%（当前为${instPct.toFixed(1)}%，尚未超过35%）。`,
+              }),
     },
     {
       id: 'fol-cap',
-      label: 'Trần sở hữu Nhà đầu tư Nước ngoài (FOL)',
-      targetText: '≤ 49% vốn điều lệ',
-      actualText: `${folPct.toFixed(1)}% (${Math.round((cap * folPct) / 100).toLocaleString('vi-VN')} tỷ)`,
+      label: tx({
+        vi: 'Trần sở hữu Nhà đầu tư Nước ngoài (FOL)',
+        en: 'Foreign Ownership Limit (FOL)',
+        zh: '外资持股上限（FOL）',
+      }),
+      targetText: tx({
+        vi: '≤ 49% vốn điều lệ',
+        en: '≤ 49% of charter capital',
+        zh: '≤ 注册资本的49%',
+      }),
+      actualText: tx({
+        vi: `${folPct.toFixed(1)}% (${folCapVi} tỷ)`,
+        en: `${folPct.toFixed(1)}% (${folCapEn}B VND)`,
+        zh: `${folPct.toFixed(1)}%（${folCapEn}十亿越南盾）`,
+      }),
       passed: folPct <= 49,
       gapNote:
         folPct <= 49
-          ? `Đạt (khối nội nắm ${(100 - folPct).toFixed(1)}% quyền chi phối).`
-          : `Vượt trần sở hữu nước ngoài ${(folPct - 49).toFixed(1)} điểm % — hồ sơ sẽ bị từ chối.`,
+          ? tx({
+              vi: `Đạt (khối nội nắm ${(100 - folPct).toFixed(1)}% quyền chi phối).`,
+              en: `Passed (domestic shareholders hold ${(100 - folPct).toFixed(1)}% controlling stake).`,
+              zh: `达标（本土股东持有${(100 - folPct).toFixed(1)}%控股权）。`,
+            })
+          : tx({
+              vi: `Vượt trần sở hữu nước ngoài ${(folPct - 49).toFixed(1)} điểm % — hồ sơ sẽ bị từ chối.`,
+              en: `Exceeds foreign ownership cap by ${(folPct - 49).toFixed(1)} percentage points — application will be rejected.`,
+              zh: `超出外资持股上限${(folPct - 49).toFixed(1)}个百分点——申请将被驳回。`,
+            }),
     },
     {
       id: 'infosec-level',
-      label: 'Cấp độ An toàn hệ thống thông tin',
-      targetText: '≥ Cấp độ 4 (thang 5 cấp)',
-      actualText: `Cấp độ ${secLvl} / 5`,
+      label: tx({
+        vi: 'Cấp độ An toàn hệ thống thông tin',
+        en: 'Information System Security Level',
+        zh: '信息系统安全等级',
+      }),
+      targetText: tx({
+        vi: '≥ Cấp độ 4 (thang 5 cấp)',
+        en: '≥ Level 4 (on 5-level scale)',
+        zh: '≥ 第4级（5级体系）',
+      }),
+      actualText: tx({
+        vi: `Cấp độ ${secLvl} / 5`,
+        en: `Level ${secLvl} / 5`,
+        zh: `第${secLvl}级 / 5级`,
+      }),
       passed: secLvl >= 4,
       gapNote:
         secLvl >= 4
-          ? 'Đạt chuẩn thẩm định an ninh mạng trọng yếu (Cục A05 - Bộ Công an).'
-          : `Chưa đạt: phải nâng cấp hạ tầng lưu ký ví lạnh & bảo mật lên tối thiểu Cấp độ 4.`,
+          ? tx({
+              vi: 'Đạt chuẩn thẩm định an ninh mạng trọng yếu (Cục A05 - Bộ Công an).',
+              en: 'Meets critical cybersecurity appraisal standard (Dept. A05, Ministry of Public Security).',
+              zh: '达到关键网络安全评审标准（公安部A05局）。',
+            })
+          : tx({
+              vi: `Chưa đạt: phải nâng cấp hạ tầng lưu ký ví lạnh & bảo mật lên tối thiểu Cấp độ 4.`,
+              en: `Not met: cold-wallet custody and security infrastructure must be upgraded to at least Level 4.`,
+              zh: `未达标：必须将冷钱包托管及安全基础设施升级至至少第4级。`,
+            }),
     },
     {
       id: 'it-staff',
-      label: 'Nhân sự CNTT có chứng chỉ An toàn thông tin',
-      targetText: '≥ 10 nhân sự (Điểm c K5 Đ8)',
-      actualText: `${itStaff} nhân sự`,
+      label: tx({
+        vi: 'Nhân sự CNTT có chứng chỉ An toàn thông tin',
+        en: 'IT Personnel with InfoSec Certification',
+        zh: '持有信息安全证书的IT人员',
+      }),
+      targetText: tx({
+        vi: '≥ 10 nhân sự (Điểm c K5 Đ8)',
+        en: '≥ 10 staff (Art. 8 Cl. 5c)',
+        zh: '≥ 10名人员（第8条第5款c点）',
+      }),
+      actualText: tx({
+        vi: `${itStaff} nhân sự`,
+        en: `${itStaff} staff`,
+        zh: `${itStaff}名人员`,
+      }),
       passed: itStaff >= 10,
       gapNote:
         itStaff >= 10
-          ? 'Đủ nhân sự vận hành bảo mật theo Luật ATTT mạng.'
-          : `Thiếu ${10 - itStaff} nhân sự có văn bằng/chứng chỉ ATTT mạng.`,
+          ? tx({
+              vi: 'Đủ nhân sự vận hành bảo mật theo Luật ATTT mạng.',
+              en: 'Sufficient security operations staff under the Law on Cyberinformation Security.',
+              zh: '符合《网络信息安全法》规定的安全运营人员配置。',
+            })
+          : tx({
+              vi: `Thiếu ${10 - itStaff} nhân sự có văn bằng/chứng chỉ ATTT mạng.`,
+              en: `Short by ${10 - itStaff} staff with cyberinformation security degrees/certificates.`,
+              zh: `尚缺${10 - itStaff}名持有网络信息安全学历/证书的人员。`,
+            }),
     },
     {
       id: 'sec-staff',
-      label: 'Nhân sự có chứng chỉ Hành nghề Chứng khoán',
-      targetText: '≥ 10 nhân sự (Điểm c K5 Đ8)',
-      actualText: `${secStaff} nhân sự`,
+      label: tx({
+        vi: 'Nhân sự có chứng chỉ Hành nghề Chứng khoán',
+        en: 'Staff with Securities Practicing Certificates',
+        zh: '持有证券从业资格证的人员',
+      }),
+      targetText: tx({
+        vi: '≥ 10 nhân sự (Điểm c K5 Đ8)',
+        en: '≥ 10 staff (Art. 8 Cl. 5c)',
+        zh: '≥ 10名人员（第8条第5款c点）',
+      }),
+      actualText: tx({
+        vi: `${secStaff} nhân sự`,
+        en: `${secStaff} staff`,
+        zh: `${secStaff}名人员`,
+      }),
       passed: secStaff >= 10,
       gapNote:
         secStaff >= 10
-          ? 'Đủ nhân sự nghiệp vụ vận hành thị trường giao dịch.'
-          : `Thiếu ${10 - secStaff} nhân sự có chứng chỉ hành nghề chứng khoán.`,
+          ? tx({
+              vi: 'Đủ nhân sự nghiệp vụ vận hành thị trường giao dịch.',
+              en: 'Sufficient licensed personnel for trading market operations.',
+              zh: '具备充足的交易市场运营专业持证人员。',
+            })
+          : tx({
+              vi: `Thiếu ${10 - secStaff} nhân sự có chứng chỉ hành nghề chứng khoán.`,
+              en: `Short by ${10 - secStaff} staff holding securities practicing certificates.`,
+              zh: `尚缺${10 - secStaff}名持有证券从业资格证的人员。`,
+            }),
     },
     {
       id: 'ceo-exp',
-      label: 'Kinh nghiệm quản lý của Tổng Giám đốc (CEO)',
-      targetText: '≥ 02 năm quản lý TC/NH/CN',
-      actualText: `${ceoYrs} năm`,
+      label: tx({
+        vi: 'Kinh nghiệm quản lý của Tổng Giám đốc (CEO)',
+        en: 'Chief Executive Officer (CEO) Management Experience',
+        zh: '总经理（CEO）管理经验',
+      }),
+      targetText: tx({
+        vi: '≥ 02 năm quản lý TC/NH/CN',
+        en: '≥ 02 years Finance/Banking/Tech mgmt',
+        zh: '≥ 02年金融/银行/科技管理经验',
+      }),
+      actualText: tx({
+        vi: `${ceoYrs} năm`,
+        en: `${ceoYrs} year(s)`,
+        zh: `${ceoYrs}年`,
+      }),
       passed: ceoYrs >= 2,
       gapNote:
         ceoYrs >= 2
-          ? 'Đạt tiêu chuẩn năng lực điều hành.'
-          : `CEO thiếu ${(2 - ceoYrs).toFixed(1)} năm kinh nghiệm quản lý chuyên ngành.`,
+          ? tx({
+              vi: 'Đạt tiêu chuẩn năng lực điều hành.',
+              en: 'Meets executive governance qualification standard.',
+              zh: '符合高管经营管理资质标准。',
+            })
+          : tx({
+              vi: `CEO thiếu ${(2 - ceoYrs).toFixed(1)} năm kinh nghiệm quản lý chuyên ngành.`,
+              en: `CEO is short by ${(2 - ceoYrs).toFixed(1)} years of relevant management experience.`,
+              zh: `CEO尚缺${(2 - ceoYrs).toFixed(1)}年相关专业管理经验。`,
+            }),
     },
   ];
 
@@ -502,15 +679,34 @@ export function compareTaxStrategies(input: TaxComparisonInput): TaxComparisonRe
   if (retailTaxVnd < enterpriseTaxVnd) recommendedModel = 'retail_01_pct';
   else if (enterpriseTaxVnd < retailTaxVnd) recommendedModel = 'enterprise_20_pct';
 
-  const taxDiff = Math.abs(retailTaxVnd - enterpriseTaxVnd).toLocaleString('vi-VN');
+  const taxDiffVi = Math.abs(retailTaxVnd - enterpriseTaxVnd).toLocaleString('vi-VN');
+  const taxDiffEn = Math.abs(retailTaxVnd - enterpriseTaxVnd).toLocaleString('en-US');
+  const retailTaxVi = retailTaxVnd.toLocaleString('vi-VN');
+  const retailTaxEn = retailTaxVnd.toLocaleString('en-US');
   const insightText =
     netProfitBeforeTaxVnd <= 0
-      ? `Khi giao dịch lỗ hoặc chưa bù đủ phí sàn, Cá nhân vẫn bị khấu trừ ${retailTaxVnd.toLocaleString('vi-VN')} đ (0,1% doanh thu bán qua ${turns} vòng), trong khi Doanh nghiệp nội địa nộp 0 đ thuế TNDN.`
+      ? tx({
+          vi: `Khi giao dịch lỗ hoặc chưa bù đủ phí sàn, Cá nhân vẫn bị khấu trừ ${retailTaxVi} đ (0,1% doanh thu bán qua ${turns} vòng), trong khi Doanh nghiệp nội địa nộp 0 đ thuế TNDN.`,
+          en: `When trading at a loss or not covering exchange fees, Individuals still incur ${retailTaxEn} VND withheld (0.1% of sell turnover across ${turns} cycles), whereas a Domestic Enterprise pays 0 VND CIT.`,
+          zh: `当交易亏损或未能覆盖手续费时，个人仍会被扣缴${retailTaxEn}越南盾（${turns}轮卖出成交额的0.1%），而本土企业缴纳0越南盾企业所得税。`,
+        })
       : recommendedModel === 'retail_01_pct'
-        ? `Với biên lợi nhuận tốt trên mỗi vòng giao dịch, cơ chế Cá nhân 0,1%/lần bán giúp tiết kiệm ${taxDiff} đ tiền thuế so với mức 20% TNDN của Doanh nghiệp nội địa.`
+        ? tx({
+            vi: `Với biên lợi nhuận tốt trên mỗi vòng giao dịch, cơ chế Cá nhân 0,1%/lần bán giúp tiết kiệm ${taxDiffVi} đ tiền thuế so với mức 20% TNDN của Doanh nghiệp nội địa.`,
+            en: `With a healthy profit margin per trading cycle, the Individual 0.1%/sale regime saves ${taxDiffEn} VND in taxes compared to the 20% CIT on Domestic Enterprises.`,
+            zh: `在单轮交易利润率较高的情况下，个人每次卖出0.1%税制相比本土企业20%企业所得税可节税${taxDiffEn}越南盾。`,
+          })
         : recommendedModel === 'enterprise_20_pct'
-          ? `Do tần suất quay vòng cao (${turns} vòng/năm) với biên lợi nhuận mỏng (< 0,5% doanh thu/lệnh), thuế doanh thu 0,1% của Cá nhân cộng dồn cao hơn thuế 20% lợi nhuận của Doanh nghiệp ${taxDiff} đ.`
-          : 'Nghĩa vụ thuế của hai mô hình đang ở đúng ngưỡng cân bằng toán học (biên lãi ròng ~0,5% trên doanh thu bán).';
+          ? tx({
+              vi: `Do tần suất quay vòng cao (${turns} vòng/năm) với biên lợi nhuận mỏng (< 0,5% doanh thu/lệnh), thuế doanh thu 0,1% của Cá nhân cộng dồn cao hơn thuế 20% lợi nhuận của Doanh nghiệp ${taxDiffVi} đ.`,
+              en: `Due to high turnover frequency (${turns} cycles/year) with thin margins (< 0.5% of revenue/trade), cumulative 0.1% Individual turnover tax exceeds the 20% Enterprise profit tax by ${taxDiffEn} VND.`,
+              zh: `由于周转频率高（每年${turns}轮）且单笔利润率薄（< 成交额的0.5%），个人累计0.1%交易额税比企业20%利润税多出${taxDiffEn}越南盾。`,
+            })
+          : tx({
+              vi: 'Nghĩa vụ thuế của hai mô hình đang ở đúng ngưỡng cân bằng toán học (biên lãi ròng ~0,5% trên doanh thu bán).',
+              en: 'Tax liabilities under both regimes sit right at the mathematical crossover (~0.5% net profit margin on sell revenue).',
+              zh: '两种税制的税负恰好处于数学平衡点（卖出成交额净利润率约0.5%）。',
+            });
 
   return {
     totalSellRevenueVnd,
@@ -633,49 +829,108 @@ export function diagnoseLegalRiskAndAml(input: RiskDiagnosisInput): RiskDiagnosi
   // Khoản 1 Điều 4 NĐ 284/2026/NĐ-CP: Mức phạt cá nhân = 1/2 mức phạt tổ chức đối với các khung quy định cho tổ chức
   const orgScale = isInd ? 0.5 : 1;
 
+  const amtMVi = amtM.toLocaleString('vi-VN');
+  const amtMEn = amtM.toLocaleString('en-US');
+
   const amlFlags = [
     {
       code: 'CTR-400M',
       triggered: amtM >= 400,
-      thresholdText: '≥ 400 triệu đồng (QĐ 11/2023/QĐ-TTg)',
+      thresholdText: tx({
+        vi: '≥ 400 triệu đồng (QĐ 11/2023/QĐ-TTg)',
+        en: '≥ VND 400M (Decision 11/2023/QĐ-TTg)',
+        zh: '≥ 4亿越南盾（第11/2023/QĐ-TTg号决定）',
+      }),
       detail:
         amtM >= 400
-          ? `Kích hoạt báo cáo Giao dịch giá trị lớn (${amtM.toLocaleString('vi-VN')} triệu đ ≥ 400 triệu đ) gửi Cục PCRT (NHNN).`
-          : 'Chưa chạm ngưỡng 400 triệu đồng báo cáo giao dịch giá trị lớn (lưu ý: cố tình chia nhỏ lệnh để né 400tr sẽ dính dấu hiệu đáng ngờ STR).',
+          ? tx({
+              vi: `Kích hoạt báo cáo Giao dịch giá trị lớn (${amtMVi} triệu đ ≥ 400 triệu đ) gửi Cục PCRT (NHNN).`,
+              en: `Triggers a Large-Value Transaction Report (${amtMEn}M VND ≥ 400M VND) to the AML Department (SBV).`,
+              zh: `触发大额交易报告（${amtMEn}百万越南盾 ≥ 400百万越南盾），须向越南国家银行反洗钱局申报。`,
+            })
+          : tx({
+              vi: 'Chưa chạm ngưỡng 400 triệu đồng báo cáo giao dịch giá trị lớn (lưu ý: cố tình chia nhỏ lệnh để né 400tr sẽ dính dấu hiệu đáng ngờ STR).',
+              en: 'Below the VND 400M CTR threshold (note: deliberately splitting orders to evade 400M triggers a Suspicious Transaction Report / STR).',
+              zh: '未达4亿越南盾大额交易申报门槛（注意：故意拆单规避4亿门槛将触发可疑交易报告STR）。',
+            }),
     },
     {
       code: 'EFT-DOM-500M',
       triggered: input.transferChannel === 'domestic_bank' && amtM >= 500,
-      thresholdText: '≥ 500 triệu đồng chuyển tiền ĐT nội địa (TT 09/2023/TT-NHNN)',
+      thresholdText: tx({
+        vi: '≥ 500 triệu đồng chuyển tiền ĐT nội địa (TT 09/2023/TT-NHNN)',
+        en: '≥ VND 500M domestic EFT (Circular 09/2023/TT-NHNN)',
+        zh: '≥ 5亿越南盾境内电子转账（第09/2023/TT-NHNN号通知）',
+      }),
       detail:
         input.transferChannel === 'domestic_bank' && amtM >= 500
-          ? `Kích hoạt báo cáo Chuyển tiền điện tử nội địa (${amtM.toLocaleString('vi-VN')} triệu đ ≥ 500 triệu đ).`
-          : 'Không vượt ngưỡng báo cáo chuyển tiền điện tử nội địa 500 triệu đồng.',
+          ? tx({
+              vi: `Kích hoạt báo cáo Chuyển tiền điện tử nội địa (${amtMVi} triệu đ ≥ 500 triệu đ).`,
+              en: `Triggers a Domestic Electronic Funds Transfer report (${amtMEn}M VND ≥ 500M VND).`,
+              zh: `触发境内电子资金转账报告（${amtMEn}百万越南盾 ≥ 500百万越南盾）。`,
+            })
+          : tx({
+              vi: 'Không vượt ngưỡng báo cáo chuyển tiền điện tử nội địa 500 triệu đồng.',
+              en: 'Does not exceed the VND 500M domestic EFT reporting threshold.',
+              zh: '未超过5亿越南盾境内电子转账申报门槛。',
+            }),
     },
     {
       code: 'EFT-INTL-1000USD',
       triggered: input.transferChannel === 'cross_border_wire' && amtM >= usd1000ThresholdMillionVnd,
-      thresholdText: '≥ 1.000 USD chuyển tiền ĐT quốc tế / Travel Rule (TT 09/2023/TT-NHNN)',
+      thresholdText: tx({
+        vi: '≥ 1.000 USD chuyển tiền ĐT quốc tế / Travel Rule (TT 09/2023/TT-NHNN)',
+        en: '≥ USD 1,000 cross-border EFT / Travel Rule (Circular 09/2023/TT-NHNN)',
+        zh: '≥ 1,000美元跨境电子转账/旅行规则（第09/2023/TT-NHNN号通知）',
+      }),
       detail:
         input.transferChannel === 'cross_border_wire' && amtM >= usd1000ThresholdMillionVnd
-          ? `Kích hoạt báo cáo Chuyển tiền điện tử quốc tế & Travel Rule (≥ 1.000 USD ~ 25,5 triệu đ).`
-          : 'Dưới ngưỡng 1.000 USD chuyển tiền điện tử quốc tế.',
+          ? tx({
+              vi: `Kích hoạt báo cáo Chuyển tiền điện tử quốc tế & Travel Rule (≥ 1.000 USD ~ 25,5 triệu đ).`,
+              en: 'Triggers a Cross-Border Electronic Funds Transfer & Travel Rule report (≥ USD 1,000 ≈ 25.5M VND).',
+              zh: '触发跨境电子资金转账及旅行规则（Travel Rule）申报（≥ 1,000美元 ≈ 2,550万越南盾）。',
+            })
+          : tx({
+              vi: 'Dưới ngưỡng 1.000 USD chuyển tiền điện tử quốc tế.',
+              en: 'Below the USD 1,000 cross-border EFT reporting threshold.',
+              zh: '低于1,000美元跨境电子转账申报门槛。',
+            }),
     },
   ];
 
   if (input.scenario === 'compliant_licensed_trade') {
     return {
       severity: 'safe',
-      adminFineRangeText: '0 đ (Tuân thủ đúng pháp luật)',
+      adminFineRangeText: tx({
+        vi: '0 đ (Tuân thủ đúng pháp luật)',
+        en: '0 VND (Fully Compliant)',
+        zh: '0越南盾（完全合规）',
+      }),
       adminMinVnd: 0,
       adminMaxVnd: 0,
       remedialMeasures: [
-        'Sàn cấp phép tự động khấu trừ thuế 0,1%/lần bán (đối với cá nhân/tổ chức NN) theo Thông tư 41/2026/TT-BTC.',
-        'Lưu giữ sao kê giao dịch và chứng từ nguồn tiền hợp pháp (đặc biệt khi giao dịch ≥ 400 triệu đồng).',
+        tx({
+          vi: 'Sàn cấp phép tự động khấu trừ thuế 0,1%/lần bán (đối với cá nhân/tổ chức NN) theo Thông tư 41/2026/TT-BTC.',
+          en: 'Licensed exchanges automatically withhold 0.1% tax per sale (for individuals/foreign organizations) under Circular 41/2026/TT-BTC.',
+          zh: '持牌交易所按第41/2026/TT-BTC号通知自动代扣每次卖出0.1%税款（适用于个人/外国机构）。',
+        }),
+        tx({
+          vi: 'Lưu giữ sao kê giao dịch và chứng từ nguồn tiền hợp pháp (đặc biệt khi giao dịch ≥ 400 triệu đồng).',
+          en: 'Retain trading statements and lawful source-of-funds documents (especially for transactions ≥ VND 400M).',
+          zh: '妥善保存交易对账单与合法资金来源证明（特别是单笔/单日≥4亿越南盾的交易）。',
+        }),
       ],
       criminalExposureText: null,
       amlFlags,
-      citations: ['Luật 71/2025/QH15', 'Nghị quyết 05/2025/NQ-CP', 'Thông tư 32 & 41/2026/TT-BTC'],
+      citations: [
+        tx({ vi: 'Luật 71/2025/QH15', en: 'Law 71/2025/QH15', zh: '第71/2025/QH15号法' }),
+        tx({ vi: 'Nghị quyết 05/2025/NQ-CP', en: 'Resolution 05/2025/NQ-CP', zh: '第05/2025/NQ-CP号决议' }),
+        tx({
+          vi: 'Thông tư 32 & 41/2026/TT-BTC',
+          en: 'Circulars 32 & 41/2026/TT-BTC',
+          zh: '第32及41/2026/TT-BTC号通知',
+        }),
+      ],
     };
   }
 
@@ -683,18 +938,38 @@ export function diagnoseLegalRiskAndAml(input: RiskDiagnosisInput): RiskDiagnosi
     // Khung trực tiếp cho NĐT trong nước: 30-50tr (cá nhân); nếu tổ chức vi phạm gấp đôi = 60-100tr
     const min = isInd ? 30_000_000 : 60_000_000;
     const max = isInd ? 50_000_000 : 100_000_000;
+    const minM = (min / 1e6).toFixed(0);
+    const maxM = (max / 1e6).toFixed(0);
     return {
       severity: 'admin_warning',
-      adminFineRangeText: `${(min / 1e6).toFixed(0)} – ${(max / 1e6).toFixed(0)} triệu đồng`,
+      adminFineRangeText: tx({
+        vi: `${minM} – ${maxM} triệu đồng`,
+        en: `${minM} – ${maxM} million VND`,
+        zh: `${minM} – ${maxM}百万越南盾`,
+      }),
       adminMinVnd: min,
       adminMaxVnd: max,
       remedialMeasures: [
-        'Buộc chấm dứt hành vi giao dịch qua tổ chức chưa được Bộ Tài chính cấp phép.',
-        'Buộc nộp lại số lợi bất hợp pháp (nếu có) và thực hiện đầy đủ nghĩa vụ thuế truy thu.',
+        tx({
+          vi: 'Buộc chấm dứt hành vi giao dịch qua tổ chức chưa được Bộ Tài chính cấp phép.',
+          en: 'Mandatory cessation of trading through organizations not licensed by the Ministry of Finance.',
+          zh: '责令停止通过未经财政部许可的机构进行交易。',
+        }),
+        tx({
+          vi: 'Buộc nộp lại số lợi bất hợp pháp (nếu có) và thực hiện đầy đủ nghĩa vụ thuế truy thu.',
+          en: 'Mandatory disgorgement of illegal gains (if any) and payment of all back taxes.',
+          zh: '责令上缴非法所得（如有）并全额补缴税款。',
+        }),
       ],
       criminalExposureText: null,
       amlFlags,
-      citations: ['Nghị định 284/2026/NĐ-CP (hiệu lực 01/09/2026)'],
+      citations: [
+        tx({
+          vi: 'Nghị định 284/2026/NĐ-CP (hiệu lực 01/09/2026)',
+          en: 'Decree 284/2026/NĐ-CP (effective 01/09/2026)',
+          zh: '第284/2026/NĐ-CP号议定（2026年09月01日生效）',
+        }),
+      ],
     };
   }
 
@@ -702,54 +977,109 @@ export function diagnoseLegalRiskAndAml(input: RiskDiagnosisInput): RiskDiagnosi
     // NĐT cá nhân trong nước phạt 70-100tr (trần cá nhân 100tr); tổ chức 140-200tr
     const min = isInd ? 70_000_000 : 140_000_000;
     const max = isInd ? 100_000_000 : 200_000_000;
+    const minM = (min / 1e6).toFixed(0);
+    const maxM = (max / 1e6).toFixed(0);
     return {
       severity: 'admin_severe',
-      adminFineRangeText: `${(min / 1e6).toFixed(0)} – ${(max / 1e6).toFixed(0)} triệu đồng`,
+      adminFineRangeText: tx({
+        vi: `${minM} – ${maxM} triệu đồng`,
+        en: `${minM} – ${maxM} million VND`,
+        zh: `${minM} – ${maxM}百万越南盾`,
+      }),
       adminMinVnd: min,
       adminMaxVnd: max,
       remedialMeasures: [
-        'Đình chỉ hoạt động giao dịch tài sản mã hóa có thời hạn (01 – 03 tháng).',
-        'Buộc nộp lại số lợi bất hợp pháp có được từ giao dịch tài sản không được phép.',
+        tx({
+          vi: 'Đình chỉ hoạt động giao dịch tài sản mã hóa có thời hạn (01 – 03 tháng).',
+          en: 'Fixed-term suspension of crypto-asset trading activities (01 – 03 months).',
+          zh: '限期暂停加密资产交易活动（01 – 03个月）。',
+        }),
+        tx({
+          vi: 'Buộc nộp lại số lợi bất hợp pháp có được từ giao dịch tài sản không được phép.',
+          en: 'Mandatory disgorgement of illegal gains derived from trading unauthorized assets.',
+          zh: '责令上缴因交易未获准资产取得的非法所得。',
+        }),
       ],
       criminalExposureText: null,
       amlFlags,
-      citations: ['Nghị định 284/2026/NĐ-CP', 'Nghị quyết 05/2025/NQ-CP'],
+      citations: [
+        tx({ vi: 'Nghị định 284/2026/NĐ-CP', en: 'Decree 284/2026/NĐ-CP', zh: '第284/2026/NĐ-CP号议定' }),
+        tx({ vi: 'Nghị quyết 05/2025/NQ-CP', en: 'Resolution 05/2025/NQ-CP', zh: '第05/2025/NQ-CP号决议' }),
+      ],
     };
   }
 
   if (input.scenario === 'vasp_missing_kyc') {
     const min = Math.round(50_000_000 * orgScale);
     const max = Math.round(70_000_000 * orgScale);
+    const minM = (min / 1e6).toFixed(0);
+    const maxM = (max / 1e6).toFixed(0);
     return {
       severity: 'admin_warning',
-      adminFineRangeText: `${(min / 1e6).toFixed(0)} – ${(max / 1e6).toFixed(0)} triệu đồng`,
+      adminFineRangeText: tx({
+        vi: `${minM} – ${maxM} triệu đồng`,
+        en: `${minM} – ${maxM} million VND`,
+        zh: `${minM} – ${maxM}百万越南盾`,
+      }),
       adminMinVnd: min,
       adminMaxVnd: max,
       remedialMeasures: [
-        'Buộc hoàn tất xác minh danh tính khách hàng (KYC/CDD) và báo cáo khắc phục theo Luật PCRT.',
-        'Có thể bị xử phạt đồng thời về vi phạm quy định Phòng, chống rửa tiền nếu bỏ lọt giao dịch đáng ngờ.',
+        tx({
+          vi: 'Buộc hoàn tất xác minh danh tính khách hàng (KYC/CDD) và báo cáo khắc phục theo Luật PCRT.',
+          en: 'Mandatory completion of customer identity verification (KYC/CDD) and remediation reporting under the AML Law.',
+          zh: '责令完成客户身份识别（KYC/CDD）并依《反洗钱法》提交整改报告。',
+        }),
+        tx({
+          vi: 'Có thể bị xử phạt đồng thời về vi phạm quy định Phòng, chống rửa tiền nếu bỏ lọt giao dịch đáng ngờ.',
+          en: 'Subject to concurrent AML sanctions if suspicious transactions go unreported.',
+          zh: '若漏报可疑交易，可能同时受到反洗钱违规处罚。',
+        }),
       ],
       criminalExposureText: null,
       amlFlags,
-      citations: ['Nghị định 284/2026/NĐ-CP', 'Luật PCRT 14/2022/QH15'],
+      citations: [
+        tx({ vi: 'Nghị định 284/2026/NĐ-CP', en: 'Decree 284/2026/NĐ-CP', zh: '第284/2026/NĐ-CP号议定' }),
+        tx({ vi: 'Luật PCRT 14/2022/QH15', en: 'AML Law 14/2022/QH15', zh: '第14/2022/QH15号反洗钱法' }),
+      ],
     };
   }
 
   if (input.scenario === 'vasp_late_disclosure_7d') {
     const min = Math.round(70_000_000 * orgScale);
     const max = Math.round(150_000_000 * orgScale);
+    const minM = (min / 1e6).toFixed(0);
+    const maxM = (max / 1e6).toFixed(0);
     return {
       severity: 'admin_severe',
-      adminFineRangeText: `${(min / 1e6).toFixed(0)} – ${(max / 1e6).toFixed(0)} triệu đồng`,
+      adminFineRangeText: tx({
+        vi: `${minM} – ${maxM} triệu đồng`,
+        en: `${minM} – ${maxM} million VND`,
+        zh: `${minM} – ${maxM}百万越南盾`,
+      }),
       adminMinVnd: min,
       adminMaxVnd: max,
       remedialMeasures: [
-        '70–100 triệu đ (tổ chức) nếu không công bố ngày chính thức hoạt động trong vòng 07 ngày làm việc sau khi cấp phép.',
-        '100–150 triệu đ (tổ chức) nếu cung cấp thông tin sai lệch, không đầy đủ cho cơ quan quản lý hoặc nhà đầu tư; buộc cải chính thông tin.',
+        tx({
+          vi: '70–100 triệu đ (tổ chức) nếu không công bố ngày chính thức hoạt động trong vòng 07 ngày làm việc sau khi cấp phép.',
+          en: 'VND 70–100M (organization) for failing to announce official launch date within 07 working days of licensing.',
+          zh: '获牌后07个工作日内未公告正式运营日期，处7,000万–1亿越南盾罚款（机构）。',
+        }),
+        tx({
+          vi: '100–150 triệu đ (tổ chức) nếu cung cấp thông tin sai lệch, không đầy đủ cho cơ quan quản lý hoặc nhà đầu tư; buộc cải chính thông tin.',
+          en: 'VND 100–150M (organization) for providing false or incomplete information to regulators or investors; mandatory public correction.',
+          zh: '向监管机构或投资者提供虚假、不完整信息处1亿–1.5亿越南盾罚款（机构），并责令更正信息。',
+        }),
       ],
       criminalExposureText: null,
       amlFlags,
-      citations: ['Nghị định 284/2026/NĐ-CP', 'Khoản 3 Điều 6 Nghị quyết 05/2025/NQ-CP'],
+      citations: [
+        tx({ vi: 'Nghị định 284/2026/NĐ-CP', en: 'Decree 284/2026/NĐ-CP', zh: '第284/2026/NĐ-CP号议定' }),
+        tx({
+          vi: 'Khoản 3 Điều 6 Nghị quyết 05/2025/NQ-CP',
+          en: 'Clause 3, Article 6, Resolution 05/2025/NQ-CP',
+          zh: '第05/2025/NQ-CP号决议第6条第3款',
+        }),
+      ],
     };
   }
 
@@ -759,106 +1089,255 @@ export function diagnoseLegalRiskAndAml(input: RiskDiagnosisInput): RiskDiagnosi
     // Điều 11 NĐ 284/2026: mua bán/công khai trái phép dữ liệu tài khoản phạt 150-200tr (tổ chức) / 75-100tr (cá nhân)
     const min = Math.round((isUnlicensed ? 180_000_000 : 150_000_000) * orgScale);
     const max = Math.round(200_000_000 * orgScale);
+    const minM = (min / 1e6).toFixed(0);
+    const maxM = (max / 1e6).toFixed(0);
     return {
       severity: 'admin_severe',
-      adminFineRangeText: `${(min / 1e6).toFixed(0)} – ${(max / 1e6).toFixed(0)} triệu đồng (Khung tối đa NĐ 284)`,
+      adminFineRangeText: tx({
+        vi: `${minM} – ${maxM} triệu đồng (Khung tối đa NĐ 284)`,
+        en: `${minM} – ${maxM} million VND (Decree 284 Maximum Bracket)`,
+        zh: `${minM} – ${maxM}百万越南盾（第284号议定顶格档）`,
+      }),
       adminMinVnd: min,
       adminMaxVnd: max,
       remedialMeasures:
         isUnlicensed
           ? [
-              'Tịch thu tang vật, phương tiện vi phạm; buộc gỡ bỏ website, phần mềm, hệ thống giao dịch trái phép (Điều 7 khoản 5–6 NĐ 284/2026/NĐ-CP).',
-              'Nếu chào bán/phát hành trái phép: phạt 150–200 triệu đ (tổ chức), đình chỉ 06–12 tháng, buộc hủy đợt chào bán & hoàn trả toàn bộ tiền cho nhà đầu tư (Điều 6 NĐ 284/2026/NĐ-CP).',
-              'Lưu ý: Quảng cáo, tiếp thị liên quan đến tài sản mã hóa khi chưa có giấy phép cũng bị phạt 180–200 triệu đ (tổ chức) / 90–100 triệu đ (cá nhân) theo Điểm b Khoản 4 Điều 7 NĐ 284/2026/NĐ-CP.',
+              tx({
+                vi: 'Tịch thu tang vật, phương tiện vi phạm; buộc gỡ bỏ website, phần mềm, hệ thống giao dịch trái phép (Điều 7 khoản 5–6 NĐ 284/2026/NĐ-CP).',
+                en: 'Confiscation of infringing items and instruments; mandatory takedown of unlawful websites, software, and trading systems (Art. 7 Cl. 5–6, Decree 284/2026/NĐ-CP).',
+                zh: '没收涉案物品与作案工具；强制下架非法网站、软件及交易系统（第284/2026/NĐ-CP号议定第7条第5–6款）。',
+              }),
+              tx({
+                vi: 'Nếu chào bán/phát hành trái phép: phạt 150–200 triệu đ (tổ chức), đình chỉ 06–12 tháng, buộc hủy đợt chào bán & hoàn trả toàn bộ tiền cho nhà đầu tư (Điều 6 NĐ 284/2026/NĐ-CP).',
+                en: 'For unlawful offering/issuance: VND 150–200M fine (organization), 06–12 months suspension, mandatory cancellation of offering & full refund to investors (Art. 6, Decree 284/2026/NĐ-CP).',
+                zh: '若涉及违规发售/发行：机构罚款1.5亿–2亿越南盾，停业06–12个月，强制撤销发行并全额退还投资者资金（第284/2026/NĐ-CP号议定第6条）。',
+              }),
+              tx({
+                vi: 'Lưu ý: Quảng cáo, tiếp thị liên quan đến tài sản mã hóa khi chưa có giấy phép cũng bị phạt 180–200 triệu đ (tổ chức) / 90–100 triệu đ (cá nhân) theo Điểm b Khoản 4 Điều 7 NĐ 284/2026/NĐ-CP.',
+                en: 'Note: Unlicensed advertising/marketing of crypto-assets also incurs VND 180–200M (organization) / VND 90–100M (individual) under Point b, Cl. 4, Art. 7, Decree 284/2026/NĐ-CP.',
+                zh: '注意：无牌开展加密资产广告或营销同样按第284/2026/NĐ-CP号议定第7条第4款b点处1.8亿–2亿越南盾（机构）/ 9,000万–1亿越南盾（个人）罚款。',
+              }),
             ]
           : [
-              'Đình chỉ hoạt động giao dịch tài sản mã hóa từ 01 – 03 tháng (Điều 11 khoản 2 NĐ 284/2026/NĐ-CP).',
-              'Buộc nộp lại toàn bộ số lợi bất hợp pháp có được từ hành vi vi phạm (Điều 11 khoản 3 NĐ 284/2026/NĐ-CP).',
+              tx({
+                vi: 'Đình chỉ hoạt động giao dịch tài sản mã hóa từ 01 – 03 tháng (Điều 11 khoản 2 NĐ 284/2026/NĐ-CP).',
+                en: 'Suspension of crypto-asset trading operations for 01 – 03 months (Art. 11 Cl. 2, Decree 284/2026/NĐ-CP).',
+                zh: '暂停加密资产交易业务01 – 03个月（第284/2026/NĐ-CP号议定第11条第2款）。',
+              }),
+              tx({
+                vi: 'Buộc nộp lại toàn bộ số lợi bất hợp pháp có được từ hành vi vi phạm (Điều 11 khoản 3 NĐ 284/2026/NĐ-CP).',
+                en: 'Mandatory disgorgement of all illegal gains obtained from the violation (Art. 11 Cl. 3, Decree 284/2026/NĐ-CP).',
+                zh: '责令全额上缴因违法行为获取的非法所得（第284/2026/NĐ-CP号议定第11条第3款）。',
+              }),
             ],
       criminalExposureText:
         isUnlicensed && amtM >= 50
-          ? 'CẢNH BÁO HÌNH SỰ: Nếu việc phát hành token / mở sàn không phép đi kèm gian dối chiếm đoạt tiền của nhà đầu tư hoặc mô hình đa cấp trái phép, hồ sơ sẽ bị chuyển cơ quan điều tra theo Điều 290 hoặc Điều 217a Bộ luật Hình sự (khung phạt tới 20 năm tù).'
-          : 'Nếu xâm phạm trái phép mạng máy tính hoặc mua bán dữ liệu cá nhân quy mô lớn, có thể bị truy cứu theo Điều 288 / Điều 289 Bộ luật Hình sự.',
+          ? tx({
+              vi: 'CẢNH BÁO HÌNH SỰ: Nếu việc phát hành token / mở sàn không phép đi kèm gian dối chiếm đoạt tiền của nhà đầu tư hoặc mô hình đa cấp trái phép, hồ sơ sẽ bị chuyển cơ quan điều tra theo Điều 290 hoặc Điều 217a Bộ luật Hình sự (khung phạt tới 20 năm tù).',
+              en: 'CRIMINAL WARNING: If unlicensed token issuance or exchange operation involves fraudulent appropriation of investor funds or an illegal multi-level scheme, the case will be referred for criminal investigation under Article 290 or Article 217a of the Penal Code (up to 20 years imprisonment).',
+              zh: '刑事预警：若无牌发币或开设交易所伴随诈骗侵占投资者资金或非法传销模式，案件将移交侦查机关依刑法典第290条或第217a条追究刑责（最高可判20年徒刑）。',
+            })
+          : tx({
+              vi: 'Nếu xâm phạm trái phép mạng máy tính hoặc mua bán dữ liệu cá nhân quy mô lớn, có thể bị truy cứu theo Điều 288 / Điều 289 Bộ luật Hình sự.',
+              en: 'Unlawful computer network intrusion or large-scale personal data trafficking may trigger criminal prosecution under Article 288 / Article 289 of the Penal Code.',
+              zh: '若非法侵入计算机网络或大规模买卖个人数据，可能依刑法典第288条/第289条追究刑事责任。',
+            }),
       amlFlags,
-      citations: ['Điều 6, Điều 7 & Điều 11 Nghị định 284/2026/NĐ-CP', 'Bộ luật Hình sự 2015 (sửa đổi 2017)'],
+      citations: [
+        tx({
+          vi: 'Điều 6, Điều 7 & Điều 11 Nghị định 284/2026/NĐ-CP',
+          en: 'Articles 6, 7 & 11, Decree 284/2026/NĐ-CP',
+          zh: '第284/2026/NĐ-CP号议定第6、7及11条',
+        }),
+        tx({
+          vi: 'Bộ luật Hình sự 2015 (sửa đổi 2017)',
+          en: '2015 Penal Code (amended 2017)',
+          zh: '2015年刑法典（2017年修订）',
+        }),
+      ],
     };
   }
 
   if (input.scenario === 'crypto_payment_goods') {
     let crim: string | null = null;
     if (amtVnd >= 3_000_000_000) {
-      crim = 'ĐIỀU 206 BLHS — KHUNG 4: Gây thiệt hại ≥ 3 tỷ đồng → Phạt tù từ 12 năm đến 20 năm.';
+      crim = tx({
+        vi: 'ĐIỀU 206 BLHS — KHUNG 4: Gây thiệt hại ≥ 3 tỷ đồng → Phạt tù từ 12 năm đến 20 năm.',
+        en: 'ARTICLE 206 PENAL CODE — BRACKET 4: Damage ≥ VND 3 billion → Imprisonment from 12 to 20 years.',
+        zh: '刑法典第206条 — 第4档：造成损失≥30亿越南盾 → 判处12年至20年有期徒刑。',
+      });
     } else if (amtVnd >= 1_000_000_000) {
-      crim = 'ĐIỀU 206 BLHS — KHUNG 3: Gây thiệt hại từ 1 tỷ đến dưới 3 tỷ đồng → Phạt tù từ 07 năm đến 12 năm.';
+      crim = tx({
+        vi: 'ĐIỀU 206 BLHS — KHUNG 3: Gây thiệt hại từ 1 tỷ đến dưới 3 tỷ đồng → Phạt tù từ 07 năm đến 12 năm.',
+        en: 'ARTICLE 206 PENAL CODE — BRACKET 3: Damage from VND 1 billion to under 3 billion → Imprisonment from 07 to 12 years.',
+        zh: '刑法典第206条 — 第3档：造成损失10亿至30亿越南盾以下 → 判处07年至12年有期徒刑。',
+      });
     } else if (amtVnd >= 300_000_000) {
-      crim = 'ĐIỀU 206 BLHS — KHUNG 2: Gây thiệt hại từ 300 triệu đến dưới 1 tỷ đồng → Phạt tù từ 03 năm đến 07 năm.';
+      crim = tx({
+        vi: 'ĐIỀU 206 BLHS — KHUNG 2: Gây thiệt hại từ 300 triệu đến dưới 1 tỷ đồng → Phạt tù từ 03 năm đến 07 năm.',
+        en: 'ARTICLE 206 PENAL CODE — BRACKET 2: Damage from VND 300 million to under 1 billion → Imprisonment from 03 to 07 years.',
+        zh: '刑法典第206条 — 第2档：造成损失3亿至10亿越南盾以下 → 判处03年至07年有期徒刑。',
+      });
     } else if (amtVnd >= 100_000_000) {
-      crim =
-        'ĐIỀU 206 BLHS — KHUNG 1: Gây thiệt hại từ 100 triệu đến dưới 300 triệu đồng → Phạt tiền 50–300 triệu đồng hoặc phạt tù từ 06 tháng đến 03 năm.';
+      crim = tx({
+        vi: 'ĐIỀU 206 BLHS — KHUNG 1: Gây thiệt hại từ 100 triệu đến dưới 300 triệu đồng → Phạt tiền 50–300 triệu đồng hoặc phạt tù từ 06 tháng đến 03 năm.',
+        en: 'ARTICLE 206 PENAL CODE — BRACKET 1: Damage from VND 100 million to under 300 million → Fine of VND 50–300M or imprisonment from 06 months to 03 years.',
+        zh: '刑法典第206条 — 第1档：造成损失1亿至3亿越南盾以下 → 罚金5,000万–3亿越南盾或判处06个月至03年有期徒刑。',
+      });
     } else {
-      crim =
-        'Chưa chạm ngưỡng thiệt hại 100 triệu đồng của Điều 206 BLHS, nhưng hợp đồng thanh toán bằng crypto bị vô hiệu dân sự và bị xử phạt hành chính nghiêm khắc về thanh toán không hợp pháp.';
+      crim = tx({
+        vi: 'Chưa chạm ngưỡng thiệt hại 100 triệu đồng của Điều 206 BLHS, nhưng hợp đồng thanh toán bằng crypto bị vô hiệu dân sự và bị xử phạt hành chính nghiêm khắc về thanh toán không hợp pháp.',
+        en: 'Below the VND 100M damage threshold of Article 206 Penal Code, but crypto payment contracts are civilly void and subject to strict administrative fines for unlawful payment.',
+        zh: '尚未达到刑法典第206条1亿越南盾损失门槛，但以加密资产支付的合同在民事上无效，并将因非法支付受到严厉行政处罚。',
+      });
     }
     const min = isInd ? 50_000_000 : 100_000_000;
     const max = isInd ? 100_000_000 : 200_000_000;
+    const minM = (min / 1e6).toFixed(0);
+    const maxM = (max / 1e6).toFixed(0);
     return {
       severity: amtVnd >= 100_000_000 ? 'criminal_danger' : 'admin_severe',
-      adminFineRangeText: `${(min / 1e6).toFixed(0)} – ${(max / 1e6).toFixed(0)} triệu đồng (NĐ 88/2019 & 143/2021)`,
+      adminFineRangeText: tx({
+        vi: `${minM} – ${maxM} triệu đồng (NĐ 88/2019 & 143/2021)`,
+        en: `${minM} – ${maxM} million VND (Decrees 88/2019 & 143/2021)`,
+        zh: `${minM} – ${maxM}百万越南盾（第88/2019及143/2021号议定）`,
+      }),
       adminMinVnd: min,
       adminMaxVnd: max,
       remedialMeasures: [
-        'Giao dịch thanh toán hàng hóa/dịch vụ bằng tài sản mã hóa có nguy cơ bị tuyên vô hiệu do vi phạm điều cấm của luật.',
-        'Tịch thu phương tiện vi phạm, buộc nộp lại số lợi bất hợp pháp.',
+        tx({
+          vi: 'Giao dịch thanh toán hàng hóa/dịch vụ bằng tài sản mã hóa có nguy cơ bị tuyên vô hiệu do vi phạm điều cấm của luật.',
+          en: 'Payment transactions for goods/services using crypto-assets risk being declared void for violating statutory prohibitions.',
+          zh: '以加密资产支付商品/服务的交易因违反法律禁止性规定面临被宣告无效的风险。',
+        }),
+        tx({
+          vi: 'Tịch thu phương tiện vi phạm, buộc nộp lại số lợi bất hợp pháp.',
+          en: 'Confiscation of violating instruments and mandatory disgorgement of illegal gains.',
+          zh: '没收违法工具，责令上缴非法所得。',
+        }),
       ],
       criminalExposureText: crim,
       amlFlags,
-      citations: ['Nghị định 52/2024/NĐ-CP', 'Nghị định 88/2019/NĐ-CP & 143/2021/NĐ-CP', 'Điều 206 Bộ luật Hình sự'],
+      citations: [
+        tx({ vi: 'Nghị định 52/2024/NĐ-CP', en: 'Decree 52/2024/NĐ-CP', zh: '第52/2024/NĐ-CP号议定' }),
+        tx({
+          vi: 'Nghị định 88/2019/NĐ-CP & 143/2021/NĐ-CP',
+          en: 'Decrees 88/2019/NĐ-CP & 143/2021/NĐ-CP',
+          zh: '第88/2019/NĐ-CP及143/2021/NĐ-CP号议定',
+        }),
+        tx({ vi: 'Điều 206 Bộ luật Hình sự', en: 'Article 206, Penal Code', zh: '刑法典第206条' }),
+      ],
     };
   }
 
   if (input.scenario === 'fraud_rugpull_cyber') {
-    let crim = 'ĐIỀU 290 BLHS — KHUNG 1: Cải tạo không giam giữ đến 03 năm hoặc phạt tù từ 06 tháng đến 03 năm.';
+    let crim = tx({
+      vi: 'ĐIỀU 290 BLHS — KHUNG 1: Cải tạo không giam giữ đến 03 năm hoặc phạt tù từ 06 tháng đến 03 năm.',
+      en: 'ARTICLE 290 PENAL CODE — BRACKET 1: Non-custodial reform up to 03 years or imprisonment from 06 months to 03 years.',
+      zh: '刑法典第290条 — 第1档：最高03年非监禁改造或06个月至03年有期徒刑。',
+    });
     if (amtVnd >= 500_000_000) {
-      crim = 'ĐIỀU 290 BLHS — KHUNG 4 (CAO NHẤT): Chiếm đoạt ≥ 500 triệu đồng → Phạt tù từ 12 năm đến 20 năm (+ phạt tiền bổ sung 20–100 triệu đồng).';
+      crim = tx({
+        vi: 'ĐIỀU 290 BLHS — KHUNG 4 (CAO NHẤT): Chiếm đoạt ≥ 500 triệu đồng → Phạt tù từ 12 năm đến 20 năm (+ phạt tiền bổ sung 20–100 triệu đồng).',
+        en: 'ARTICLE 290 PENAL CODE — BRACKET 4 (MAXIMUM): Appropriating ≥ VND 500M → Imprisonment from 12 to 20 years (+ additional fine of VND 20–100M).',
+        zh: '刑法典第290条 — 第4档（最高）：侵占≥5亿越南盾 → 判处12年至20年有期徒刑（另并处2,000万–1亿越南盾罚金）。',
+      });
     } else if (amtVnd >= 200_000_000) {
-      crim = 'ĐIỀU 290 BLHS — KHUNG 3: Chiếm đoạt từ 200 triệu đến dưới 500 triệu đồng → Phạt tù từ 07 năm đến 15 năm.';
+      crim = tx({
+        vi: 'ĐIỀU 290 BLHS — KHUNG 3: Chiếm đoạt từ 200 triệu đến dưới 500 triệu đồng → Phạt tù từ 07 năm đến 15 năm.',
+        en: 'ARTICLE 290 PENAL CODE — BRACKET 3: Appropriating VND 200M to under 500M → Imprisonment from 07 to 15 years.',
+        zh: '刑法典第290条 — 第3档：侵占2亿至5亿越南盾以下 → 判处07年至15年有期徒刑。',
+      });
     } else if (amtVnd >= 50_000_000) {
-      crim = 'ĐIỀU 290 BLHS — KHUNG 2: Chiếm đoạt từ 50 triệu đến dưới 200 triệu đồng (hoặc có tổ chức) → Phạt tù từ 02 năm đến 07 năm.';
+      crim = tx({
+        vi: 'ĐIỀU 290 BLHS — KHUNG 2: Chiếm đoạt từ 50 triệu đến dưới 200 triệu đồng (hoặc có tổ chức) → Phạt tù từ 02 năm đến 07 năm.',
+        en: 'ARTICLE 290 PENAL CODE — BRACKET 2: Appropriating VND 50M to under 200M (or organized) → Imprisonment from 02 to 07 years.',
+        zh: '刑法典第290条 — 第2档：侵占5,000万至2亿越南盾以下（或有组织犯罪）→ 判处02年至07年有期徒刑。',
+      });
     }
     return {
       severity: 'criminal_danger',
-      adminFineRangeText: 'Chuyển thẳng truy cứu Trách nhiệm Hình sự',
+      adminFineRangeText: tx({
+        vi: 'Chuyển thẳng truy cứu Trách nhiệm Hình sự',
+        en: 'Direct Referral for Criminal Prosecution',
+        zh: '直接移交追究刑事责任',
+      }),
       adminMinVnd: 0,
       adminMaxVnd: 0,
       remedialMeasures: [
-        'Phong tỏa tài khoản ngân hàng, truy vết và thu hồi tài sản số chiếm đoạt (theo Quy chế phối hợp BTC – BCA – NHNN 30/12/2026).',
-        'Buộc bồi thường toàn bộ thiệt hại dân sự cho bị hại theo Bộ luật Dân sự & Luật 71/2025/QH15.',
+        tx({
+          vi: 'Phong tỏa tài khoản ngân hàng, truy vết và thu hồi tài sản số chiếm đoạt (theo Quy chế phối hợp BTC – BCA – NHNN 30/12/2026).',
+          en: 'Freeze bank accounts, trace and recover appropriated digital assets (under the MOF – MPS – SBV Coordination Regulation of 30/12/2026).',
+          zh: '冻结银行账户、追踪并追缴被侵占的数字资产（依据2026年12月30日财政部–公安部–国家银行联合协作机制）。',
+        }),
+        tx({
+          vi: 'Buộc bồi thường toàn bộ thiệt hại dân sự cho bị hại theo Bộ luật Dân sự & Luật 71/2025/QH15.',
+          en: 'Mandatory full civil compensation to victims under the Civil Code & Law 71/2025/QH15.',
+          zh: '依据民法典及第71/2025/QH15号法责令向受害人全额民事赔偿。',
+        }),
       ],
       criminalExposureText: crim,
       amlFlags,
-      citations: ['Điều 290 Bộ luật Hình sự', 'Điều 46 Luật 71/2025/QH15', 'Quy chế phối hợp 30/12/2026'],
+      citations: [
+        tx({ vi: 'Điều 290 Bộ luật Hình sự', en: 'Article 290, Penal Code', zh: '刑法典第290条' }),
+        tx({ vi: 'Điều 46 Luật 71/2025/QH15', en: 'Article 46, Law 71/2025/QH15', zh: '第71/2025/QH15号法第46条' }),
+        tx({
+          vi: 'Quy chế phối hợp 30/12/2026',
+          en: 'Inter-Agency Coordination Regulation (30/12/2026)',
+          zh: '2026年12月30日三部门联合协作机制',
+        }),
+      ],
     };
   }
 
   // money_laundering_crypto
   const mlCrim =
     amtVnd >= 500_000_000
-      ? 'ĐIỀU 324 BLHS — KHUNG 3 (CAO NHẤT): Tiền/tài sản phạm tội trị giá ≥ 500 triệu đồng → Phạt tù từ 10 năm đến 15 năm (Pháp nhân thương mại có thể bị phạt tiền hàng tỷ đồng hoặc đình chỉ hoạt động).'
+      ? tx({
+          vi: 'ĐIỀU 324 BLHS — KHUNG 3 (CAO NHẤT): Tiền/tài sản phạm tội trị giá ≥ 500 triệu đồng → Phạt tù từ 10 năm đến 15 năm (Pháp nhân thương mại có thể bị phạt tiền hàng tỷ đồng hoặc đình chỉ hoạt động).',
+          en: 'ARTICLE 324 PENAL CODE — BRACKET 3 (MAXIMUM): Criminal proceeds ≥ VND 500M → Imprisonment from 10 to 15 years (Commercial legal entities face multi-billion VND fines or operational suspension).',
+          zh: '刑法典第324条 — 第3档（最高）：涉案犯罪资金/资产≥5亿越南盾 → 判处10年至15年有期徒刑（商业法人可处数十亿越南盾罚金或停业）。',
+        })
       : amtVnd >= 100_000_000
-        ? 'ĐIỀU 324 BLHS — KHUNG 2: Phạm tội có tổ chức / chuyên nghiệp / thủ đoạn tinh vi (mixer, chuỗi ví) → Phạt tù từ 05 năm đến 10 năm.'
-        : 'ĐIỀU 324 BLHS — KHUNG 1: Hành vi rửa tiền → Phạt tù từ 01 năm đến 05 năm (+ phạt tiền bổ sung 20–100 triệu đồng).';
+        ? tx({
+            vi: 'ĐIỀU 324 BLHS — KHUNG 2: Phạm tội có tổ chức / chuyên nghiệp / thủ đoạn tinh vi (mixer, chuỗi ví) → Phạt tù từ 05 năm đến 10 năm.',
+            en: 'ARTICLE 324 PENAL CODE — BRACKET 2: Organized / professional / sophisticated methods (mixers, wallet chains) → Imprisonment from 05 to 10 years.',
+            zh: '刑法典第324条 — 第2档：有组织/职业化/精密手段（混币器、钱包链）→ 判处05年至10年有期徒刑。',
+          })
+        : tx({
+            vi: 'ĐIỀU 324 BLHS — KHUNG 1: Hành vi rửa tiền → Phạt tù từ 01 năm đến 05 năm (+ phạt tiền bổ sung 20–100 triệu đồng).',
+            en: 'ARTICLE 324 PENAL CODE — BRACKET 1: Money laundering offense → Imprisonment from 01 to 05 years (+ additional fine of VND 20–100M).',
+            zh: '刑法典第324条 — 第1档：洗钱行为 → 判处01年至05年有期徒刑（另并处2,000万–1亿越南盾罚金）。',
+          });
 
   return {
     severity: 'criminal_danger',
-    adminFineRangeText: 'Chuyển thẳng truy cứu Trách nhiệm Hình sự',
+    adminFineRangeText: tx({
+      vi: 'Chuyển thẳng truy cứu Trách nhiệm Hình sự',
+      en: 'Direct Referral for Criminal Prosecution',
+      zh: '直接移交追究刑事责任',
+    }),
     adminMinVnd: 0,
     adminMaxVnd: 0,
     remedialMeasures: [
-      'Tịch thu một phần hoặc toàn bộ tài sản liên quan đến hành vi rửa tiền.',
-      'Đóng băng ngay giao dịch theo 15 dấu hiệu giao dịch đáng ngờ đặc thù tài sản mã hóa.',
+      tx({
+        vi: 'Tịch thu một phần hoặc toàn bộ tài sản liên quan đến hành vi rửa tiền.',
+        en: 'Confiscation of part or all assets connected to money laundering.',
+        zh: '没收与洗钱行为相关的部分或全部资产。',
+      }),
+      tx({
+        vi: 'Đóng băng ngay giao dịch theo 15 dấu hiệu giao dịch đáng ngờ đặc thù tài sản mã hóa.',
+        en: 'Immediate transaction freeze under the 15 crypto-specific suspicious transaction indicators.',
+        zh: '依据15项加密资产特定可疑交易特征立即冻结交易。',
+      }),
     ],
     criminalExposureText: mlCrim,
     amlFlags,
-    citations: ['Điều 324 Bộ luật Hình sự', 'Luật PCRT 14/2022/QH15', 'Nghị định 19/2023/NĐ-CP'],
+    citations: [
+      tx({ vi: 'Điều 324 Bộ luật Hình sự', en: 'Article 324, Penal Code', zh: '刑法典第324条' }),
+      tx({ vi: 'Luật PCRT 14/2022/QH15', en: 'AML Law 14/2022/QH15', zh: '第14/2022/QH15号反洗钱法' }),
+      tx({ vi: 'Nghị định 19/2023/NĐ-CP', en: 'Decree 19/2023/NĐ-CP', zh: '第19/2023/NĐ-CP号议定' }),
+    ],
   };
 }

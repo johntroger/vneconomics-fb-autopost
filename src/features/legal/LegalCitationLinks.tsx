@@ -1,5 +1,6 @@
 import React from 'react';
 import { Download, ExternalLink, FileText } from 'lucide-react';
+import { tx } from '../../core/i18n/i18nService.ts';
 import { resolvePrimaryVbpl, resolveVbplMatches, type VbplFileRecord } from './vbplRegistry.ts';
 
 interface CitationBadgeProps {
@@ -28,7 +29,11 @@ export const CitationBadge: React.FC<CitationBadgeProps> = ({ text, className = 
     <a
       href={match.downloadUrl}
       download={match.fileName}
-      title={`Tải văn bản gốc: ${match.code} — ${match.shortTitle} (${match.fileFormat})`}
+      title={tx({
+        vi: `Tải văn bản gốc: ${match.code} — ${match.shortTitle} (${match.fileFormat})`,
+        en: `Download official text (VN): ${match.code} (${match.fileFormat})`,
+        zh: `下载越南原文法规：${match.code} (${match.fileFormat})`,
+      })}
       className={`inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#146EBE]/10 hover:bg-[#146EBE]/20 dark:bg-sky-500/15 dark:hover:bg-sky-500/25 text-[11px] font-semibold text-[#146EBE] dark:text-sky-300 border border-[#146EBE]/20 transition-colors ${className}`}
     >
       <FileText className="w-3 h-3 shrink-0" />
@@ -45,8 +50,16 @@ interface CitationDownloadListProps {
 
 export const CitationDownloadList: React.FC<CitationDownloadListProps> = ({
   citations,
-  label = 'Căn cứ & tải văn bản gốc:',
+  label,
 }) => {
+  const resolvedLabel =
+    label ??
+    tx({
+      vi: 'Căn cứ & tải văn bản gốc:',
+      en: 'Legal basis & official texts:',
+      zh: '法律依据与原文下载：',
+    });
+
   const uniqueDocs = new Map<string, VbplFileRecord>();
   for (const c of citations) {
     for (const m of resolveVbplMatches(c)) {
@@ -56,7 +69,11 @@ export const CitationDownloadList: React.FC<CitationDownloadListProps> = ({
 
   return (
     <div className="flex flex-wrap items-center gap-1.5">
-      {label && <span className="text-[11px] font-semibold text-ink-500 dark:text-ink-400">{label}</span>}
+      {resolvedLabel && (
+        <span className="text-[11px] font-semibold text-ink-500 dark:text-ink-400">
+          {resolvedLabel}
+        </span>
+      )}
       {citations.map((cit) => (
         <CitationBadge key={cit} text={cit} />
       ))}
@@ -70,7 +87,13 @@ export const CitationDownloadList: React.FC<CitationDownloadListProps> = ({
             className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-600/10 hover:bg-emerald-600/20 text-[11px] font-semibold text-emerald-800 dark:text-emerald-300 border border-emerald-600/20 transition-colors"
           >
             <Download className="w-3 h-3 shrink-0" />
-            <span>{d.formsLabel || 'Tải biểu mẫu kèm theo'}</span>
+            <span>
+              {tx({
+                vi: d.formsLabel || 'Tải biểu mẫu kèm theo',
+                en: `Official Forms (${d.code})`,
+                zh: `官方附件表格 (${d.code})`,
+              })}
+            </span>
           </a>
         ))}
     </div>
@@ -90,7 +113,19 @@ export const VbplDownloadLink: React.FC<VbplDownloadLinkProps> = ({ doc, compact
       className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#146EBE] hover:bg-[#0F5A9E] text-white text-[11px] font-bold transition-colors shadow-xs"
     >
       <Download className="w-3.5 h-3.5" />
-      <span>{compact ? `Tải ${doc.fileFormat}` : `Tải toàn văn gốc (${doc.fileFormat})`}</span>
+      <span>
+        {compact
+          ? tx({
+              vi: `Tải ${doc.fileFormat}`,
+              en: `Download ${doc.fileFormat}`,
+              zh: `下载 ${doc.fileFormat}`,
+            })
+          : tx({
+              vi: `Tải toàn văn gốc (${doc.fileFormat})`,
+              en: `Download Official Text (${doc.fileFormat})`,
+              zh: `下载原文法规 (${doc.fileFormat})`,
+            })}
+      </span>
     </a>
     {doc.formsZipUrl && (
       <a
@@ -99,7 +134,14 @@ export const VbplDownloadLink: React.FC<VbplDownloadLinkProps> = ({ doc, compact
         className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-emerald-600/35 bg-emerald-50 dark:bg-emerald-950/30 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300 text-[11px] font-bold transition-colors"
       >
         <ExternalLink className="w-3 h-3" />
-        <span>{doc.formsLabel || 'Tải phụ lục biểu mẫu'}</span>
+        <span>
+          {doc.formsLabel ||
+            tx({
+              vi: 'Tải phụ lục biểu mẫu',
+              en: 'Download Official Forms',
+              zh: '下载官方表格附件',
+            })}
+        </span>
       </a>
     )}
   </div>
