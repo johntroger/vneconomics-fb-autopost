@@ -3121,6 +3121,11 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
     elseif (count($segments) >= 1 && $segments[0] === 'phap-ly-tai-san-so') {
         $subSlug = $segments[1] ?? '';
         $legalSubMap = [
+            'con-so-mo-phong' => [
+                'vi' => '18 Con số Pháp lý Cốt lõi & 3 Phòng Mô phỏng Định lượng Tài sản số VN',
+                'en' => '18 Key Statutory Numbers & 3 Quantitative Simulators for VN Digital Assets',
+                'zh' => '越南数字资产18个核心法定数字与3大定量模拟器',
+            ],
             'he-thong-van-ban' => [
                 'vi' => 'Hệ thống Luật, Nghị định & Thông tư Tài sản số Việt Nam',
                 'en' => 'Vietnam Digital Asset Laws, Decrees & Circulars',
@@ -3267,6 +3272,11 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
     elseif (count($segments) >= 1 && $segments[0] === 'phap-ly-tai-san-so') {
         $subSlug = $segments[1] ?? '';
         $legalSubMap = [
+            'con-so-mo-phong' => [
+                'vi' => '18 Con số Pháp lý Cốt lõi & 3 Phòng Mô phỏng Định lượng Tài sản số VN',
+                'en' => '18 Key Statutory Numbers & 3 Quantitative Simulators for VN Digital Assets',
+                'zh' => '越南数字资产18个核心法定数字与3大定量模拟器',
+            ],
             'he-thong-van-ban' => [
                 'vi' => 'Hệ thống Luật, Nghị định & Thông tư Tài sản số Việt Nam',
                 'en' => 'Vietnam Digital Asset Laws, Decrees & Circulars',

@@ -36,9 +36,17 @@ import {
   type LegalDocLevel,
   type LegalTopicTag,
 } from './digitalAssetLegalData.ts';
+import { LEGAL_KEY_NUMBERS } from './digitalAssetLegalQuantitative.ts';
+import {
+  LegalKeyNumbersAtlas,
+  LegalRiskAndAmlSimulator,
+  TaxStrategyCrossoverSimulator,
+  VaspLicenseSimulator,
+} from './LegalInteractiveSimulators.tsx';
 
 type LegalSectionKey =
   | 'overview'
+  | 'numbers'
   | 'documents'
   | 'analysis'
   | 'tax'
@@ -64,6 +72,15 @@ const LEGAL_SECTIONS: SectionMeta[] = [
     titleEn: 'Legal Framework Overview',
     titleZh: '法律框架总览',
     accentColor: '#B91C1C',
+  },
+  {
+    key: 'numbers',
+    slug: 'con-so-mo-phong',
+    path: '/phap-ly-tai-san-so/con-so-mo-phong/',
+    titleVi: 'Con số Pháp lý & Mô phỏng Định lượng',
+    titleEn: 'Key Numbers & Quantitative Simulators',
+    titleZh: '核心法定数字与定量模拟器',
+    accentColor: '#0284C7',
   },
   {
     key: 'documents',
@@ -234,13 +251,15 @@ export const VietnamDigitalAssetLegalPage: React.FC = () => {
         accentColor: sec.accentColor,
         active: sec.key === activeSection,
         count:
-          sec.key === 'documents'
-            ? LEGAL_DOCUMENTS.length
-            : sec.key === 'analysis'
-              ? LEGAL_ANALYSIS_THEMES.length
-              : sec.key === 'timeline'
-                ? LEGAL_TIMELINE.length
-                : undefined,
+          sec.key === 'numbers'
+            ? LEGAL_KEY_NUMBERS.length
+            : sec.key === 'documents'
+              ? LEGAL_DOCUMENTS.length
+              : sec.key === 'analysis'
+                ? LEGAL_ANALYSIS_THEMES.length
+                : sec.key === 'timeline'
+                  ? LEGAL_TIMELINE.length
+                  : undefined,
       })),
     },
     {
@@ -515,6 +534,14 @@ export const VietnamDigitalAssetLegalPage: React.FC = () => {
             </section>
 
             {/* Cột mốc mới nhất + 6 chuyên đề tóm tắt */}
+            <LegalKeyNumbersAtlas
+              onJumpSimulator={(sim) => {
+                if (sim === 'tax') navigate('/phap-ly-tai-san-so/thue-ke-toan/');
+                else if (sim === 'sanctions') navigate('/phap-ly-tai-san-so/che-tai-tuan-thu/');
+                else navigate('/phap-ly-tai-san-so/con-so-mo-phong/');
+              }}
+            />
+
             <section className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="font-serif font-bold text-xl text-ink-950 dark:text-paper-50">
@@ -554,6 +581,18 @@ export const VietnamDigitalAssetLegalPage: React.FC = () => {
                 ))}
               </div>
             </section>
+          </div>
+        )}
+
+        {/* ============================================================
+            SECTION 1B: CON SỐ PHÁP LÝ & PHÒNG MÔ PHỎNG ĐỊNH LƯỢNG
+            ============================================================ */}
+        {activeSection === 'numbers' && (
+          <div className="space-y-6">
+            <VaspLicenseSimulator />
+            <TaxStrategyCrossoverSimulator />
+            <LegalRiskAndAmlSimulator />
+            <LegalKeyNumbersAtlas />
           </div>
         )}
 
@@ -1100,6 +1139,49 @@ export const VietnamDigitalAssetLegalPage: React.FC = () => {
                 </div>
               </div>
             </section>
+
+            {/* Mô phỏng vòng quay vốn & điểm giao cắt 0,5% */}
+            <TaxStrategyCrossoverSimulator />
+
+            {/* Bảng chuẩn mực hạch toán kế toán theo Thông tư 15/2026/TT-BTC */}
+            <section className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-3.5">
+              <div>
+                <h2 className="font-serif font-bold text-xl text-ink-950 dark:text-paper-50">
+                  Ma trận Hạch toán Kế toán theo Thông tư 15/2026/TT-BTC & Thông tư 99/2025/TT-BTC
+                </h2>
+                <p className="text-xs text-ink-600 dark:text-ink-400 mt-1">
+                  Ban hành ngày 04/03/2026 — Lưu ý: Nguyên tắc kế toán độc lập với cách xác định nghĩa vụ thuế theo Thông tư 32/2026/TT-BTC.
+                </p>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs sm:text-[13px]">
+                {[
+                  {
+                    role: '1. VASP — Quản lý Tài sản Lưu ký của Khách hàng',
+                    rule: 'Bắt buộc quản lý tách biệt hoàn toàn ngoài Bảng cân đối kế toán (KHÔNG ghi nhận là tài sản của VASP). Mở sổ chi tiết theo từng khách hàng, từng mã tài sản mã hóa và thuyết minh rõ trên BCTC.',
+                  },
+                  {
+                    role: '2. VASP — Hoạt động Tự doanh & Dịch vụ Môi giới/Lưu ký',
+                    rule: 'Doanh thu phí dịch vụ ghi nhận vào TK Doanh thu bán hàng và cung cấp dịch vụ. Hoạt động tự doanh hạch toán doanh thu, chi phí và trích lập dự phòng rủi ro tương tự kinh doanh chứng khoán / đầu tư tài chính.',
+                  },
+                  {
+                    role: '3. Tổ chức Phát hành Tài sản mã hóa (gắn Tài sản thực)',
+                    rule: 'Hạch toán theo bản chất kinh tế của nghĩa vụ phát sinh đối với người nắm giữ token: nếu mang bản chất huy động vốn phải hoàn trả/cam kết nghĩa vụ thì ghi nhận tương tự khoản vay hoặc nợ phải trả.',
+                  },
+                  {
+                    role: '4. Doanh nghiệp Việt Nam Đầu tư Tài sản mã hóa',
+                    rule: 'Ghi nhận tương tự khoản đầu tư tài chính ngắn hạn hoặc dài hạn tùy mục đích nắm giữ; theo dõi đầy đủ giá gốc chứng từ trên sàn cấp phép để xác định thu nhập chịu thuế TNDN 20%.',
+                  },
+                ].map((acc) => (
+                  <div
+                    key={acc.role}
+                    className="rounded-xl border border-paper-300 dark:border-ink-800 bg-white dark:bg-ink-950/60 p-4 space-y-1.5"
+                  >
+                    <h3 className="font-bold text-ink-950 dark:text-paper-50">{acc.role}</h3>
+                    <p className="text-ink-700 dark:text-ink-300 leading-relaxed">{acc.rule}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
           </div>
         )}
 
@@ -1196,6 +1278,79 @@ export const VietnamDigitalAssetLegalPage: React.FC = () => {
                     {ref}
                   </span>
                 ))}
+              </div>
+            </section>
+
+            {/* Máy chẩn đoán chế tài & Radar AML */}
+            <LegalRiskAndAmlSimulator />
+
+            {/* Bảng bậc thang phạt tiền Nghị định 284/2026/NĐ-CP & BLHS */}
+            <section className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-4">
+              <div>
+                <h2 className="font-serif font-bold text-xl text-ink-950 dark:text-paper-50">
+                  Biểu Khung Chế tài Định lượng: Nghị định 284/2026/NĐ-CP & Bộ luật Hình sự
+                </h2>
+                <p className="text-xs text-ink-600 dark:text-ink-400 mt-1">
+                  Theo Khoản 1 Điều 4 NĐ 284/2026/NĐ-CP: Mức phạt tiền đối với Cá nhân bằng 1/2 mức phạt Tổ chức (tối đa 100 triệu đồng cá nhân / 200 triệu đồng tổ chức).
+                </p>
+              </div>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse text-xs sm:text-[13px]">
+                  <thead>
+                    <tr className="border-b border-paper-300 dark:border-ink-700 text-ink-600 dark:text-ink-400">
+                      <th className="py-2.5 pr-4 font-bold">Nhóm hành vi vi phạm</th>
+                      <th className="py-2.5 pr-4 font-bold">Khung phạt Cá nhân</th>
+                      <th className="py-2.5 pr-4 font-bold">Khung phạt Tổ chức</th>
+                      <th className="py-2.5 font-bold">Chế tài bổ sung / Hình sự</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-paper-200 dark:divide-ink-800 text-ink-800 dark:text-paper-200">
+                    <tr>
+                      <td className="py-3 pr-4 font-semibold">Giao dịch không qua VASP được Bộ Tài chính cấp phép</td>
+                      <td className="py-3 pr-4 font-mono font-bold text-amber-700 dark:text-amber-400">30 – 50 triệu đ</td>
+                      <td className="py-3 pr-4 font-mono">60 – 100 triệu đ</td>
+                      <td className="py-3">Buộc chấm dứt vi phạm, nộp lại số lợi bất hợp pháp</td>
+                    </tr>
+                    <tr>
+                      <td className="py-3 pr-4 font-semibold">VASP mở tài khoản không thực hiện xác minh KYC</td>
+                      <td className="py-3 pr-4 font-mono">25 – 35 triệu đ</td>
+                      <td className="py-3 pr-4 font-mono font-bold text-amber-700 dark:text-amber-400">50 – 70 triệu đ</td>
+                      <td className="py-3">Buộc khắc phục KYC/CDD; chế tài Luật PCRT</td>
+                    </tr>
+                    <tr>
+                      <td className="py-3 pr-4 font-semibold">Giao dịch token chưa được phép / chỉ dành cho NĐT nước ngoài</td>
+                      <td className="py-3 pr-4 font-mono font-bold text-red-700 dark:text-red-400">70 – 100 triệu đ</td>
+                      <td className="py-3 pr-4 font-mono">140 – 200 triệu đ</td>
+                      <td className="py-3">Đình chỉ giao dịch 01–03 tháng; nộp lại số lợi bất chính</td>
+                    </tr>
+                    <tr>
+                      <td className="py-3 pr-4 font-semibold">Cung cấp thông tin sai lệch / không công bố Bản cáo bạch đúng hạn</td>
+                      <td className="py-3 pr-4 font-mono">50 – 75 triệu đ</td>
+                      <td className="py-3 pr-4 font-mono font-bold text-red-700 dark:text-red-400">100 – 150 triệu đ</td>
+                      <td className="py-3">Buộc cải chính thông tin, đình chỉ đợt chào bán</td>
+                    </tr>
+                    <tr>
+                      <td className="py-3 pr-4 font-semibold">Mở sàn không phép; phát hành trái phép; mua bán dữ liệu tài khoản</td>
+                      <td className="py-3 pr-4 font-mono">75 – 100 triệu đ</td>
+                      <td className="py-3 pr-4 font-mono font-bold text-red-700 dark:text-red-400">150 – 200 triệu đ</td>
+                      <td className="py-3">Buộc hủy đợt phát hành & hoàn tiền; tiêu hủy dữ liệu</td>
+                    </tr>
+                    <tr>
+                      <td className="py-3 pr-4 font-semibold">Dùng crypto làm phương tiện thanh toán gây thiệt hại ≥ 100 triệu đ</td>
+                      <td className="py-3 pr-4 font-mono text-red-700 dark:text-red-400 font-bold" colSpan={2}>
+                        Điều 206 BLHS: 06 tháng – 20 năm tù (mốc 100tr / 300tr / 1 tỷ / 3 tỷ)
+                      </td>
+                      <td className="py-3">Dưới ngưỡng hình sự phạt hành chính theo NĐ 88/2019 & 143/2021</td>
+                    </tr>
+                    <tr>
+                      <td className="py-3 pr-4 font-semibold">Chiếm đoạt qua mạng (rug-pull, hack ví) / Rửa tiền qua crypto</td>
+                      <td className="py-3 pr-4 font-mono text-red-700 dark:text-red-400 font-bold" colSpan={2}>
+                        Điều 290 BLHS (tới 20 năm tù ở mốc ≥ 500tr) • Điều 324 BLHS (tới 15 năm tù)
+                      </td>
+                      <td className="py-3">Phong tỏa liên ngành BTC – BCA – NHNN, tịch thu tài sản</td>
+                    </tr>
+                  </tbody>
+                </table>
               </div>
             </section>
           </div>

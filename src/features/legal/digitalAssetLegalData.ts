@@ -154,9 +154,10 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
     statusNote: 'Thí điểm 5 năm (09/2025 – 09/2030); bắt đầu vận hành thực tế từ đầu năm 2027',
     topics: ['exchange_pilot', 'definition', 'aml_kyc'],
     keyArticles: [
-      'Thời hạn thí điểm 5 năm dưới sự quản lý trực tiếp của Bộ Tài chính phối hợp với Bộ Công an và Ngân hàng Nhà nước.',
-      'Điều kiện cấp phép tổ chức cung cấp dịch vụ tổ chức thị trường giao dịch tài sản mã hóa: vốn điều lệ tối thiểu 10.000 tỷ đồng, hạ tầng CNTT đạt chuẩn an toàn thông tin cấp độ cao được Cục A05 (Bộ Công an) thẩm định.',
-      'Nguyên tắc bảo vệ tài sản khách hàng: tách biệt hoàn toàn hệ thống giao dịch và hệ thống lưu ký; phần lớn tài sản nhà đầu tư phải lưu trữ ngoại tuyến bằng ví lạnh (cold wallet) đa chữ ký.',
+      'Thời hạn thí điểm 05 năm (từ 09/09/2025) dưới sự quản lý trực tiếp của Bộ Tài chính phối hợp với Bộ Công an và Ngân hàng Nhà nước.',
+      'Điều kiện vốn & cơ cấu cổ đông của VASP: Vốn điều lệ thực góp tối thiểu 10.000 tỷ đồng (VNĐ); tối thiểu 65% vốn thuộc cổ đông là tổ chức (kinh doanh có lãi 02 năm liền trước, BCTC kiểm toán chấp thuận toàn phần); trong đó ít nhất 35% vốn do tối thiểu 02 định chế tài chính/công nghệ nắm giữ; trần sở hữu nước ngoài tối đa 49%.',
+      'Điều kiện hạ tầng & nhân sự (Điểm c Khoản 5 Điều 8): Hệ thống CNTT đạt chuẩn An toàn thông tin Cấp độ 4 (thang 5 cấp); tối thiểu 10 nhân sự công nghệ có văn bằng/chứng chỉ ATTT mạng và tối thiểu 10 nhân sự nghiệp vụ có chứng chỉ hành nghề chứng khoán; Tổng giám đốc tối thiểu 02 năm kinh nghiệm quản lý.',
+      'Phát hành & Lưu ký (Khoản 3 Điều 6): Tài sản mã hóa phát hành phải dựa trên tài sản cơ sở là tài sản thực (không gồm chứng khoán, tiền pháp định); công bố Bản cáo bạch (Mẫu số 01) trước tối thiểu 15 ngày; tách biệt hoàn toàn hệ thống giao dịch – lưu ký và lưu trữ phần lớn tài sản khách hàng trên ví lạnh (cold wallet) đa chữ ký.',
     ],
     summary:
       'Văn bản trung tâm đưa thị trường giao dịch tài sản mã hóa từ "vùng xám" ra ánh sáng với mô hình quản lý thận trọng, ngưỡng vốn và an ninh mạng cực cao; cuối tháng 12/2026 UBCKNN đã cấp phép sàn đầu tiên (SCEX).',
@@ -227,9 +228,10 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
     statusNote: 'Áp dụng song hành Chế độ kế toán doanh nghiệp Thông tư 99/2025/TT-BTC',
     topics: ['tax_accounting', 'exchange_pilot'],
     keyArticles: [
-      'Đối tượng áp dụng: Tổ chức cung cấp dịch vụ tài sản mã hóa, tổ chức phát hành tài sản mã hóa, và nhà đầu tư là tổ chức thành lập theo pháp luật Việt Nam.',
-      'Tách bạch bảng cân đối: Tài sản mã hóa và tiền của khách hàng gửi lưu ký KHÔNG được ghi nhận là tài sản trên bảng cân đối kế toán của tổ chức cung cấp dịch vụ.',
-      'Tách biệt kế toán & thuế: Thông tư 15/2026/TT-BTC hướng dẫn lập báo cáo tài chính và hạch toán kế toán, KHÔNG áp dụng để xác định nghĩa vụ thuế với ngân sách nhà nước.',
+      'Đối tượng áp dụng: Tổ chức cung cấp dịch vụ tài sản mã hóa (VASP), tổ chức phát hành tài sản mã hóa, và nhà đầu tư là tổ chức thành lập theo pháp luật Việt Nam (áp dụng trên nền Chế độ kế toán doanh nghiệp Thông tư 99/2025/TT-BTC).',
+      'Tách bạch tài sản lưu ký (ngoại bảng): Tiền và tài sản mã hóa của khách hàng gửi lưu ký bắt buộc quản lý tách biệt, KHÔNG được ghi nhận là tài sản trên Bảng cân đối kế toán của VASP, chỉ theo dõi chi tiết theo từng khách hàng/từng mã tài sản và thuyết minh rõ trên BCTC.',
+      'Tự doanh, Phát hành & Đầu tư tổ chức: Tự doanh của VASP ghi nhận doanh thu, chi phí và trích lập dự phòng rủi ro tương tự kinh doanh chứng khoán/đầu tư tài chính (chỉ phục vụ mục đích kế toán); Tổ chức phát hành hạch toán theo bản chất nghĩa vụ (nếu huy động vốn thì ghi nhận như khoản vay/nợ phải trả); Nhà đầu tư tổ chức hạch toán như đầu tư tài chính ngắn hạn hoặc dài hạn.',
+      'Tách biệt kế toán & thuế: Thông tư 15/2026/TT-BTC chỉ hướng dẫn hạch toán kế toán và lập BCTC, KHÔNG áp dụng để xác định nghĩa vụ thuế với ngân sách nhà nước.',
     ],
     summary:
       'Chuẩn hóa lần đầu cách hạch toán, ghi nhận doanh thu và trình bày báo cáo tài chính đối với tài sản mã hóa tại doanh nghiệp và sàn giao dịch Việt Nam, ngăn chặn tình trạng thổi phồng tài sản lưu ký của khách hàng.',
@@ -264,10 +266,10 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
     statusNote: 'Chế tài chuyên ngành trực tiếp điều chỉnh hành vi trên thị trường thí điểm',
     topics: ['sanctions', 'exchange_pilot'],
     keyArticles: [
-      'Khung phạt tiền tối đa: 200.000.000 đồng đối với tổ chức và 100.000.000 đồng đối với cá nhân (bằng 1/2 mức phạt tổ chức cho cùng hành vi).',
-      'Xử phạt nhà đầu tư trong nước: Phạt 30 – 50 triệu đồng nếu giao dịch tài sản mã hóa không thông qua tổ chức cung cấp dịch vụ được Bộ Tài chính cấp phép.',
-      'Xử phạt giao dịch sai đối tượng: Phạt 70 – 100 triệu đồng nếu nhà đầu tư trong nước giao dịch tài sản mã hóa chỉ được chào bán, phát hành riêng cho nhà đầu tư nước ngoài.',
-      'Xử phạt tổ chức phát hành/sàn: Phạt nặng hành vi chào bán không đủ điều kiện, không công bố bản cáo bạch, hoặc vi phạm quy định vận hành/lưu ký.',
+      'Khoản 1 Điều 4 (Trần phạt tiền): Tối đa 200.000.000 đồng đối với tổ chức và 100.000.000 đồng đối với cá nhân (bằng 1/2 mức phạt tổ chức cho cùng hành vi).',
+      'Nhóm hành vi giao dịch (30 – 100 triệu đồng): Phạt 30–50 triệu đồng nếu NĐT trong nước giao dịch không qua VASP được Bộ Tài chính cấp phép (hoặc NĐT nước ngoài dùng sai tài khoản thanh toán); phạt 70–100 triệu đồng nếu giao dịch tài sản mã hóa chưa được phép hoặc chỉ dành chào bán riêng cho NĐT nước ngoài.',
+      'Nhóm hành vi vận hành VASP & CBTT (50 – 150 triệu đồng đối với tổ chức): Phạt 50–70 triệu đồng nếu không xác minh danh tính khách hàng (KYC); phạt 70–100 triệu đồng nếu không công bố ngày chính thức hoạt động trong vòng 07 ngày làm việc sau cấp phép; phạt 100–150 triệu đồng nếu cung cấp thông tin sai lệch, không đầy đủ hoặc vi phạm công bố Bản cáo bạch.',
+      'Nhóm hành vi kịch trần (150 – 200 triệu đồng đối với tổ chức): Tự ý tổ chức sàn giao dịch/cung cấp dịch vụ VASP không phép; chào bán, phát hành tài sản mã hóa trái quy định; thu thập, mua bán, công khai hóa trái phép dữ liệu tài khoản tài sản mã hóa. Đi kèm đình chỉ 01–03 tháng, buộc hủy đợt chào bán và hoàn trả toàn bộ tiền cho nhà đầu tư.',
     ],
     summary:
       'Lần đầu tiên thiết lập chế tài hành chính chuyên biệt cho thị trường tài sản mã hóa tại Việt Nam, tạo sức răn đe trực tiếp với giao dịch ngoài sàn cấp phép và hoạt động phát hành token trái phép.',
@@ -403,9 +405,9 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
     statusNote: 'Đã nâng cấp mở rộng sang tổ chức cung cấp dịch vụ tài sản mã hóa với 15 dấu hiệu đáng ngờ đặc thù',
     topics: ['aml_kyc', 'sanctions'],
     keyArticles: [
-      'Đưa tổ chức cung cấp dịch vụ tài sản mã hóa (VASP) vào nhóm đối tượng báo cáo tương đương ngân hàng và công ty chứng khoán.',
-      'Nghĩa vụ cốt lõi: nhận biết khách hàng (KYC/CDD), xác định chủ sở hữu hưởng lợi, lưu trữ hồ sơ giao dịch và báo cáo giao dịch giá trị lớn/đáng ngờ tới Cục Phòng, chống rửa tiền (NHNN).',
-      'Áp dụng bộ 15 dấu hiệu nhận biết giao dịch đáng ngờ đặc thù trong lĩnh vực tài sản mã hóa (như chia nhỏ giao dịch né ngưỡng, sử dụng mixer/tumbler, chuyển qua nhiều ví trung gian không rõ mục đích kinh tế).',
+      'Đưa tổ chức cung cấp dịch vụ tài sản mã hóa (VASP) vào nhóm đối tượng báo cáo bắt buộc tương đương ngân hàng và công ty chứng khoán; thời hạn lưu trữ hồ sơ KYC/giao dịch tối thiểu 05 năm.',
+      'Các ngưỡng định lượng bắt buộc báo cáo Cục PCRT (NHNN): Giao dịch có giá trị lớn từ 400.000.000 đồng trở lên/ngày (Quyết định 11/2023/QĐ-TTg); Giao dịch chuyển tiền điện tử nội địa từ 500.000.000 đồng trở lên và quốc tế từ 1.000 USD trở lên (Thông tư 09/2023/TT-NHNN).',
+      'Áp dụng bộ 15 dấu hiệu nhận biết giao dịch đáng ngờ đặc thù trong lĩnh vực tài sản mã hóa (chia nhỏ giao dịch né ngưỡng 400 triệu, sử dụng mixer/tumbler, luân chuyển nhanh qua nhiều ví trung gian không rõ mục đích kinh tế...).',
     ],
     summary:
       'Trụ cột pháp lý giúp Việt Nam đáp ứng Khuyến nghị số 15 của Lực lượng Đặc nhiệm Tài chính Quốc tế (FATF) và lộ trình ra khỏi Danh sách Xám, buộc các sàn và tổ chức tài sản mã hóa áp dụng chuẩn AML/KYC nghiêm ngặt.',
@@ -504,9 +506,10 @@ export const LEGAL_DOCUMENTS: LegalDocument[] = [
     statusNote: 'Nền tảng pháp lý gốc bảo vệ quyền sở hữu và răn đe tội phạm tài sản số',
     topics: ['definition', 'sanctions'],
     keyArticles: [
-      'Điều 105 & Điều 115 Bộ luật Dân sự 2015: Quy định về tài sản và quyền tài sản — nay được kết nối trực tiếp với Điều 46 Luật 71/2025/QH15 để xác lập quyền sở hữu đối với tài sản số.',
-      'Điều 206 Bộ luật Hình sự: Tội vi phạm quy định về hoạt động ngân hàng, hoạt động khác liên quan đến hoạt động ngân hàng (áp dụng khi phát hành, cung ứng, sử dụng phương tiện thanh toán không hợp pháp gây hậu quả hoặc tái phạm).',
-      'Điều 290 & Điều 324 Bộ luật Hình sự: Tội sử dụng mạng máy tính, mạng viễn thông, phương tiện điện tử thực hiện hành vi chiếm đoạt tài sản (lừa đảo dự án ma, rug-pull, hack ví) và Tội rửa tiền.',
+      'Điều 105 & Điều 115 Bộ luật Dân sự 2015: Quy định về tài sản và quyền tài sản — nay kết nối trực tiếp với Điều 46 Luật 71/2025/QH15 để xác lập quyền sở hữu, chuyển nhượng, thừa kế và bồi thường thiệt hại dân sự đối với tài sản số.',
+      'Điều 206 Bộ luật Hình sự (Phương tiện thanh toán không hợp pháp): Thiệt hại 100tr – <300tr (phạt tiền 50–300tr hoặc tù 06 tháng – 03 năm); 300tr – <1 tỷ (03–07 năm tù); 1 tỷ – <3 tỷ (07–12 năm tù); ≥ 3 tỷ đồng (12–20 năm tù). Dưới ngưỡng hình sự bị phạt hành chính 50–150 triệu đồng theo NĐ 88/2019 & 143/2021.',
+      'Điều 290 BLHS (Chiếm đoạt tài sản qua mạng — rug-pull, dự án ma, hack ví): Khung 1 (06 tháng – 03 năm tù); 50tr – <200tr (02–07 năm tù); 200tr – <500tr (07–15 năm tù); ≥ 500 triệu đồng (12–20 năm tù).',
+      'Điều 324 BLHS (Tội rửa tiền): Khung 1 (01–05 năm tù); Khung 2 có tổ chức/chuyên nghiệp (05–10 năm tù); Khung 3 tiền/tài sản phạm tội ≥ 500 triệu đồng (10–15 năm tù).',
     ],
     summary:
       'Hai bộ luật gốc tạo nên "hai mặt của tấm khiên pháp lý": Bộ luật Dân sự bảo vệ quyền sở hữu hợp pháp đối với tài sản số, còn Bộ luật Hình sự vạch ranh giới đỏ đối với hành vi thanh toán trái phép, lừa đảo dự án crypto và rửa tiền.',
