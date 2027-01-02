@@ -228,6 +228,7 @@ export const Header: React.FC = () => {
     location.pathname.startsWith('/tu-sach-cua-toi');
   const isAcademyActive =
     location.pathname.startsWith('/hoc-vien') ||
+    location.pathname.startsWith('/danh-gia-nang-luc-so') ||
     location.pathname.startsWith('/luyen-tap') ||
     location.pathname.startsWith('/tu-dien');
   const isSimActive =
@@ -677,10 +678,11 @@ export const Header: React.FC = () => {
               {academyOpen && (
                 <div
                   role="menu"
-                  className="absolute left-0 mt-2 w-64 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 shadow-xl py-1.5 z-50"
+                  className="absolute left-0 mt-2 w-72 rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 shadow-xl py-1.5 z-50"
                 >
                   {[
                     { to: '/hoc-vien/', label: tx({ vi: "Khóa học Kinh tế số", en: "Digital Economy Courses", zh: "数字经济课程" }), color: '#0EA5E9' },
+                    { to: '/danh-gia-nang-luc-so/', label: tx({ vi: "Đánh giá Năng lực số (TT 02/2025)", en: "Digital Competence Assessment", zh: "数字能力自评（02/2025通告）" }), color: '#7C3AED' },
                     { to: '/luyen-tap/', label: t('nav.practice'), color: '#F59E0B' },
                     { to: '/tu-dien/', label: t('nav.glossary'), color: '#0D9488' },
                   ].map((item) => (

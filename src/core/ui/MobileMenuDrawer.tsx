@@ -151,6 +151,7 @@ export const MobileMenuDrawer: React.FC<MobileMenuDrawerProps> = ({
       label: t('nav.academy'),
       links: [
         { to: '/hoc-vien/', label: tx({ vi: "Khóa học Kinh tế số", en: "Digital Economy Courses", zh: "数字经济课程" }), color: '#0EA5E9' },
+        { to: '/danh-gia-nang-luc-so/', label: tx({ vi: "Đánh giá Năng lực số (TT 02/2025)", en: "Digital Competence Assessment", zh: "数字能力自评（02/2025通告）" }), color: '#7C3AED' },
         { to: '/luyen-tap/', label: t('nav.practice'), color: '#F59E0B' },
         { to: '/tu-dien/', label: t('nav.glossary'), color: '#0D9488' },
       ],

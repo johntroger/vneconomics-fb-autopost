@@ -1025,6 +1025,40 @@ export const AcademyPage: React.FC = () => {
         </div>
       </div>
 
+      {/* Featured Academy Module: Digital Competence Self-Assessment (Circular 02/2025/TT-BGDĐT) */}
+      <div className="rounded-2xl border border-violet-300/70 dark:border-violet-800/80 bg-gradient-to-r from-violet-50/90 via-sky-50/80 to-paper-50 dark:from-violet-950/35 dark:via-ink-900 dark:to-ink-900 p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="space-y-1 max-w-3xl">
+          <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-violet-700 dark:text-violet-300">
+            <Sparkles className="w-3.5 h-3.5" />
+            {tx({
+              vi: 'Công cụ Học viện Mới • Chuẩn Thông tư 02/2025/TT-BGDĐT • Miễn phí & Không lưu dữ liệu',
+              en: 'New Academy Module • Circular 02/2025/TT-BGDDT Standard • Free & Zero Server Storage',
+              zh: '学院新工具 • 第 02/2025/TT-BGDDT 号通告标准 • 免费开放且零数据留存',
+            })}
+          </div>
+          <h2 className="font-serif text-base sm:text-lg font-bold text-ink-950 dark:text-paper-50">
+            {tx({
+              vi: 'Tự Đánh giá Năng lực số Cá nhân (6 Miền • 24 Năng lực • 8 Bậc) & Tải Lộ trình 30–60–90 Ngày',
+              en: 'Digital Competence Self-Assessment (6 Domains • 24 Competencies • 8 Levels) & 30-60-90 Day Roadmap',
+              zh: '个人数字能力自评（6大能力域 • 24项子能力 • 8个级别）与 30-60-90 天进阶路线图导出',
+            })}
+          </h2>
+          <p className="text-xs text-ink-600 dark:text-ink-400">
+            {tx({
+              vi: 'Chẩn đoán điểm mạnh, lỗ hổng năng lực số và xuất ngay báo cáo chi tiết (PDF, Word .docx, Excel .xlsx, HTML) kèm khóa học & phòng mô phỏng phù hợp.',
+              en: 'Diagnose your digital strengths and gaps, then download a complete report (PDF, Word .docx, Excel .xlsx, HTML) with tailored courses and labs.',
+              zh: '诊断您的数字能力优势与短板，在浏览器本地直接导出完整报告（PDF、Word .docx、Excel .xlsx、HTML）及匹配课程推荐。',
+            })}
+          </p>
+        </div>
+        <Link
+          to="/danh-gia-nang-luc-so/"
+          className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-bold shrink-0 shadow-xs transition-colors"
+        >
+          <span>{tx({ vi: 'Đánh giá Năng lực số ngay →', en: 'Take Assessment Now →', zh: '立即开始数字能力自评 →' })}</span>
+        </Link>
+      </div>
+
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <aside className="lg:col-span-3 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 space-y-5 lg:sticky lg:top-20">
           <div className="font-bold text-sm flex items-center gap-2 border-b border-paper-200 dark:border-ink-800 pb-3">

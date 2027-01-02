@@ -35,6 +35,7 @@ const QUICK_DESTINATIONS = [
   { url: '/san-cong-nghe/', icon: Cpu, vi: 'Sàn Công nghệ & Giải pháp', en: 'Tech Mall & Solutions', zh: '科技硬件与方案广场' },
   { url: '/thu-vien-sach/', icon: BookOpen, vi: 'Thư viện Sách Kinh tế số', en: 'Digital Library', zh: '数字图书馆' },
   { url: '/hoc-vien/', icon: GraduationCap, vi: 'Học viện Khóa học 0đ', en: 'Free Courses Academy', zh: '免费数字学院' },
+  { url: '/danh-gia-nang-luc-so/', icon: GraduationCap, vi: 'Đánh giá Năng lực số (Thông tư 02/2025)', en: 'Digital Competence Assessment (8 Levels)', zh: '数字能力自评（02/2025通告 8级标准）' },
   { url: '/mo-phong/hoi-dong-khoa-hoc/', icon: FileText, vi: 'Hội đồng Phản biện Khoa học Q1', en: 'Q1 Peer Review Council', zh: 'Q1 学术评审委员会' },
 ];
 
