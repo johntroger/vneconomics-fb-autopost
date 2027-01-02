@@ -13,6 +13,7 @@ dist/
 .gemini/
 *.zip
 !public/skill-packs/*.zip
+!public/vbpl/bieu-mau/*.zip
 *.log
 .DS_Store
 Thumbs.db
