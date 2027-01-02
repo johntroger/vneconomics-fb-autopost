@@ -2932,9 +2932,9 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             $h1 = $LF('Giá xăng dầu hôm nay ', 'Fuel Prices in Vietnam Today ', '越南今日油价 ') . $todayVn;
             $title = $h1 . $LF(': E10 RON 95, E5 RON 92, dầu diesel', ': E10 RON 95, E5 RON 92, diesel', '：E10 RON 95、E5 RON 92、柴油') . ' | VNEconomics';
             $desc = $LF(
-                'Xăng E10 RON 95-III ' . $fmtF($curF['ron95-iii'] ?? 0) . ' đồng/lít, E5 RON 92 ' . $fmtF($curF['ron92'] ?? 0) . ', dầu diesel ' . $fmtF($curF['do-005s'] ?? 0) . '. Mức tăng giảm từng kỳ, biểu đồ gần 2 năm, máy tính tiền xăng và tính thử thuế từ 1/1/2027.',
-                'E10 RON 95-III ' . $fmtF($curF['ron95-iii'] ?? 0) . ' VND/litre, E5 RON 92 ' . $fmtF($curF['ron92'] ?? 0) . ', diesel ' . $fmtF($curF['do-005s'] ?? 0) . '. Every price review, a chart of nearly two years, a monthly cost calculator and a 2027 tax what-if.',
-                'E10 RON 95-III 每升 ' . $fmtF($curF['ron95-iii'] ?? 0) . ' 越南盾，E5 RON 92 ' . $fmtF($curF['ron92'] ?? 0) . '，柴油 ' . $fmtF($curF['do-005s'] ?? 0) . '。历次调价涨跌、近两年走势图、每月油费计算器与 2027 年税收测算。'
+                'Xăng E10 RON 95-III ' . $fmtF($curF['ron95-iii'] ?? 0) . ' đồng/lít, E5 RON 92 ' . $fmtF($curF['ron92'] ?? 0) . ', dầu diesel ' . $fmtF($curF['do-005s'] ?? 0) . '. Mức tăng giảm từng kỳ, biểu đồ gần 2 năm, máy tính tiền xăng và tính thử khi hết ưu đãi thuế.',
+                'E10 RON 95-III ' . $fmtF($curF['ron95-iii'] ?? 0) . ' VND/litre, E5 RON 92 ' . $fmtF($curF['ron92'] ?? 0) . ', diesel ' . $fmtF($curF['do-005s'] ?? 0) . '. Every price review, a chart of nearly two years, a monthly cost calculator and a tax-relief what-if.',
+                'E10 RON 95-III 每升 ' . $fmtF($curF['ron95-iii'] ?? 0) . ' 越南盾，E5 RON 92 ' . $fmtF($curF['ron92'] ?? 0) . '，柴油 ' . $fmtF($curF['do-005s'] ?? 0) . '。历次调价涨跌、近两年走势图、每月油费计算器与税收优惠到期测算。'
             );
             $fuelNames = [
                 'ron95-v' => $LF('Xăng E10 RON 95-V', 'E10 RON 95-V petrol', 'E10 RON 95-V 汽油'),

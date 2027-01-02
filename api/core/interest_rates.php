@@ -200,7 +200,12 @@ function vneParseTechcombankRates(string $html): ?array {
     }
 
     $sourceDate = null;
-    if (preg_match('/(\d{2}\/\d{2}\/\d{4})/', $html, $dm)) $sourceDate = $dm[1];
+    if (preg_match('/(\d{2})\/(\d{2})\/(\d{4})/', $html, $dm)) {
+        $now = vneRatesNow();
+        $parsedDate = DateTimeImmutable::createFromFormat('!d/m/Y', $dm[0], new DateTimeZone('Asia/Ho_Chi_Minh'));
+        // Nguồn đôi khi gắn sẵn ngày mai theo giờ UTC vào tiêu đề; chặn không vượt quá hôm nay theo giờ VN
+        $sourceDate = ($parsedDate && $parsedDate > $now) ? $now->format('d/m/Y') : $dm[0];
+    }
 
     return [
         'updatedAt' => gmdate('c'),
@@ -214,7 +219,7 @@ function vneParseTechcombankRates(string $html): ?array {
 
 /** Bảng tiết kiệm 30+ ngân hàng. $allowNetwork=false: chỉ đọc cache (dùng khi SSR). */
 function vneGetBankRatesFeed(bool $allowNetwork = true): array {
-    $cached = vneCacheGet('market_rates_tcb_v3', VNE_RATES_TTL, 'market');
+    $cached = vneCacheGet('market_rates_tcb_v4', VNE_RATES_TTL, 'market');
     if (is_array($cached) && !empty($cached['banks'])) return $cached;
 
     $recentFail = $allowNetwork ? vneCacheGet('market_rates_tcb_fail', 900, 'market') : null;
@@ -225,7 +230,7 @@ function vneGetBankRatesFeed(bool $allowNetwork = true): array {
             vneCacheSet('market_rates_tcb_fail', ['at' => gmdate('c'), 'error' => $html === null ? (string)$GLOBALS['vneRatesLastError'] : 'parse'], 'market', 900);
         }
         if (is_array($live) && !empty($live['banks'])) {
-            vneCacheSet('market_rates_tcb_v3', $live, 'market', VNE_RATES_TTL);
+            vneCacheSet('market_rates_tcb_v4', $live, 'market', VNE_RATES_TTL);
             vneCacheSet('market_rates_tcb_last_good', $live, 'market', VNE_RATES_LAST_GOOD_TTL);
             vneRatesRecordHistory($live, null);
             return $live;

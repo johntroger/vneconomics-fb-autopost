@@ -258,9 +258,9 @@
       "shortVi": "Xăng dầu",
       "shortEn": "Fuel",
       "shortZh": "油价",
-      "descVi": "Giá xăng E10 RON 95, E5 RON 92, dầu diesel và dầu hỏa Petrolimex vùng 1, vùng 2; mức tăng giảm từng kỳ điều hành, biểu đồ gần 2 năm so với giá thế giới, máy tính tiền xăng hằng tháng và tính thử giá khi hết ưu đãi thuế.",
-      "descEn": "Petrolimex prices for E10 RON 95, E5 RON 92, diesel and kerosene in zones 1 and 2: the change at every review, a chart of nearly two years against world prices, a monthly fuel cost calculator and a what-if for the end of the tax relief.",
-      "descZh": "Petrolimex 一区与二区 E10 RON 95、E5 RON 92 汽油、柴油与煤油价格：每期调价涨跌、近两年走势与国际价格对比、每月油费计算器及税收优惠到期后的价格测算。",
+      "descVi": "Giá xăng E10 RON 95, E5 RON 92, dầu diesel và dầu hỏa Petrolimex vùng 1, vùng 2; mức tăng giảm từng kỳ điều hành, biểu đồ gần 2 năm so với giá thế giới, máy tính tiền xăng hằng tháng và tính thử giá khi hết ưu đãi thuế sau quý 1/2027.",
+      "descEn": "Petrolimex prices for E10 RON 95, E5 RON 92, diesel and kerosene in zones 1 and 2: the change at every review, a chart of nearly two years against world prices, a monthly fuel cost calculator and a what-if for the end of the Q1 2027 tax relief.",
+      "descZh": "Petrolimex 一区与二区 E10 RON 95、E5 RON 92 汽油、柴油与煤油价格：每期调价涨跌、近两年走势与国际价格对比、每月油费计算器及 2027 年一季度税收优惠到期后的价格测算。",
       "sourceLabel": "Petrolimex • Bộ Công Thương • Yahoo Finance",
       "accentColor": "#EA580C"
     },

@@ -572,8 +572,10 @@ function vneGetBondCurve(bool $allowNetwork = true): array {
         $reqs = [];
         foreach (array_slice($missing, 0, 12) as $d) $reqs[$d] = vneFbCurveReq($d);
         $ok = 0;
+        $reached = false;
         foreach (vneFbFetchHnx($reqs) as $d => $r) {
             if ($r['body'] === null) continue;
+            $reached = true;
             $c = vneFbParseCurve($r['body']);
             if ($c) {
                 $store[$d] = $c;
@@ -584,11 +586,14 @@ function vneGetBondCurve(bool $allowNetwork = true): array {
         }
         krsort($store);
         if ($store) vneCacheSet('fb_curve_store_v1', $store, 'market', VNE_FB_STORE_TTL);
-        if ($ok === 0 && vneFbCurveTooOld($store, $today)) {
+        $tooOld = vneFbCurveTooOld($store, $today);
+        if ($ok === 0 && $tooOld) {
             $adb = vneFbAdbCurve(vneFbFetchMany(['adb' => ['url' => VNE_FB_ADB]])['adb']['body']);
             if ($adb) return $adb;
         }
-        return vneFbCurvePayload($store, max(0, count($missing) - count($reqs)), $reqs && $ok === 0);
+        // Ngày nghỉ lễ / cuối tuần HNX trả bảng rỗng nhưng nguồn vẫn sống và đường cong chưa quá 6 ngày → không gắn stale
+        $isStale = $tooOld || ($reqs && !$reached);
+        return vneFbCurvePayload($store, max(0, count($missing) - count($reqs)), $isStale);
     }, 'market');
     $built = is_array($built) ? $built : vneFbCurvePayload($store, 0, true);
     // Đang lấy bù lịch sử: rút ngắn thời hạn để lần gọi sau lấy tiếp
