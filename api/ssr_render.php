@@ -3121,6 +3121,21 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
     elseif (count($segments) >= 1 && $segments[0] === 'phap-ly-tai-san-so') {
         $subSlug = $segments[1] ?? '';
         $legalSubMap = [
+            'ca-nhan' => [
+                'vi' => 'Pháp lý Tài sản số Việt Nam dành cho Cá nhân (Quyền, Thuế 0,1%, 15 Dấu hiệu AML & Chế tài)',
+                'en' => 'Vietnam Digital Asset Law for Individuals (Rights, 0.1% Tax, AML & Sanctions)',
+                'zh' => '越南数字资产法律（个人专栏：权利、0.1%个税、反洗钱与处罚）',
+            ],
+            'lo-trinh-chuyen-doi-ca-nhan' => [
+                'vi' => 'Nhà đầu tư Cá nhân: Được phép & Không được phép Trước và Sau mốc 24/06/2027 (SCEX 24/12/2026)',
+                'en' => 'Retail Crypto Investors in Vietnam: Allowed vs Prohibited Before & After June 24, 2027',
+                'zh' => '越南个人投资者指南：2027年6月24日6个月过渡期前后允许与禁止行为对比',
+            ],
+            'to-chuc' => [
+                'vi' => 'Pháp lý Tài sản số Việt Nam dành cho Tổ chức, Doanh nghiệp & Sàn VASP 10.000 tỷ',
+                'en' => 'Vietnam Digital Asset Law for Organizations, Enterprises & VASPs',
+                'zh' => '越南数字资产法律（机构、企业与持牌交易所专栏）',
+            ],
             'con-so-mo-phong' => [
                 'vi' => '18 Con số Pháp lý Cốt lõi & 3 Phòng Mô phỏng Định lượng Tài sản số VN',
                 'en' => '18 Key Statutory Numbers & 3 Quantitative Simulators for VN Digital Assets',
@@ -3272,6 +3287,21 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
     elseif (count($segments) >= 1 && $segments[0] === 'phap-ly-tai-san-so') {
         $subSlug = $segments[1] ?? '';
         $legalSubMap = [
+            'ca-nhan' => [
+                'vi' => 'Pháp lý Tài sản số Việt Nam dành cho Cá nhân (Quyền, Thuế 0,1%, 15 Dấu hiệu AML & Chế tài)',
+                'en' => 'Vietnam Digital Asset Law for Individuals (Rights, 0.1% Tax, AML & Sanctions)',
+                'zh' => '越南数字资产法律（个人专栏：权利、0.1%个税、反洗钱与处罚）',
+            ],
+            'lo-trinh-chuyen-doi-ca-nhan' => [
+                'vi' => 'Nhà đầu tư Cá nhân: Được phép & Không được phép Trước và Sau mốc 24/06/2027 (SCEX 24/12/2026)',
+                'en' => 'Retail Crypto Investors in Vietnam: Allowed vs Prohibited Before & After June 24, 2027',
+                'zh' => '越南个人投资者指南：2027年6月24日6个月过渡期前后允许与禁止行为对比',
+            ],
+            'to-chuc' => [
+                'vi' => 'Pháp lý Tài sản số Việt Nam dành cho Tổ chức, Doanh nghiệp & Sàn VASP 10.000 tỷ',
+                'en' => 'Vietnam Digital Asset Law for Organizations, Enterprises & VASPs',
+                'zh' => '越南数字资产法律（机构、企业与持牌交易所专栏）',
+            ],
             'con-so-mo-phong' => [
                 'vi' => '18 Con số Pháp lý Cốt lõi & 3 Phòng Mô phỏng Định lượng Tài sản số VN',
                 'en' => '18 Key Statutory Numbers & 3 Quantitative Simulators for VN Digital Assets',
