@@ -244,6 +244,14 @@ export function buildDigitalCompetenceReportDoc(
     },
     {
       t: 'p',
+      text: L(
+        'Lưu ý phương pháp: Bộ câu hỏi tự đánh giá này không chấm Đúng/Sai như bài thi sát hạch mà định vị bậc năng lực dựa trên thói quen xử lý công việc và mức độ tự chủ hiện tại của người học.',
+        'Methodological note: This diagnostic self-assessment has no right or wrong exam answers; placement reflects your current real-world digital habits and practical autonomy.',
+        '方法说明：本自评工具并非评判“对与错”的考核测试，而是基于您当前的真实数字工具使用习惯与自主熟练度进行等级定位。',
+      ),
+    },
+    {
+      t: 'p',
       text: pick(ev.profile.focusAdvice, lang),
     },
     {

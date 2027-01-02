@@ -1591,8 +1591,8 @@ export const SUB_COMPETENCIES: SubCompetencyMeta[] = [
     code: '6.1',
     domainId: 'D6',
     name: {
-      vi: 'Hiểu biết về AI (trong đó có Gen AI)',
-      en: 'Understanding AI (including Generative AI)',
+      vi: 'Hiểu biết về trí tuệ nhân tạo (AI & Gen AI)',
+      en: 'Understanding Artificial Intelligence (including GenAI)',
       zh: '理解人工智能（含生成式 AI）',
     },
     description: {
@@ -1632,9 +1632,9 @@ export const SUB_COMPETENCIES: SubCompetencyMeta[] = [
     code: '6.2',
     domainId: 'D6',
     name: {
-      vi: 'Sử dụng AI có đạo đức và trách nhiệm',
-      en: 'Using AI ethically and responsibly',
-      zh: '合乎伦理且负责任地使用 AI',
+      vi: 'Sử dụng trí tuệ nhân tạo có đạo đức và trách nhiệm',
+      en: 'Using Artificial Intelligence ethically and responsibly',
+      zh: '合乎伦理且负责任地使用人工智能',
     },
     description: {
       vi: 'Ứng dụng hiệu quả hệ thống AI trong học tập, công việc hằng ngày đồng thời bảo vệ dữ liệu cá nhân, tuân thủ pháp luật, minh bạch và chịu trách nhiệm về kết quả.',
@@ -1673,9 +1673,9 @@ export const SUB_COMPETENCIES: SubCompetencyMeta[] = [
     code: '6.3',
     domainId: 'D6',
     name: {
-      vi: 'Đánh giá các công cụ AI',
-      en: 'Evaluating AI tools and AI-generated outputs',
-      zh: '评估 AI 工具及其生成内容',
+      vi: 'Đánh giá trí tuệ nhân tạo',
+      en: 'Evaluating Artificial Intelligence systems and outputs',
+      zh: '评估人工智能系统及其生成内容',
     },
     description: {
       vi: 'Đánh giá, kiểm chứng và lọc thông tin do AI tạo ra hoặc xử lý; thẩm định hệ thống AI trên các khía cạnh độ chính xác, thiên kiến, minh bạch, an toàn và tác động xã hội.',
@@ -1723,6 +1723,18 @@ export const DIGITAL_COMPETENCE_FAQS: Array<{ q: L3; a: L3 }> = [
       vi: 'Module được thiết kế bám sát toàn bộ cấu trúc Khung năng lực số cho người học ban hành kèm theo Thông tư số 02/2025/TT-BGDĐT ngày 24/01/2025 của Bộ Giáo dục và Đào tạo (có hiệu lực từ ngày 11/03/2025), bao gồm 6 miền năng lực, 24 năng lực thành phần, 4 trình độ (Cơ bản, Trung cấp, Nâng cao, Chuyên sâu) và 8 bậc thành thạo.',
       en: 'It is built directly on the Learner Digital Competence Framework issued under Circular 02/2025/TT-BGDDT dated January 24, 2025 (effective March 11, 2025), covering all 6 domains, 24 sub-competencies, 4 proficiency tiers and 8 levels.',
       zh: '本模块严格依据 2025 年 1 月 24 日颁布的第 02/2025/TT-BGDDT 号《学习者数字能力框架》通告（2025 年 3 月 11 日起施行）构建，完整覆盖 6 大能力域、24 项子能力、4 个等级阶段与 8 个熟练度级别。',
+    },
+  },
+  {
+    q: {
+      vi: 'Bộ câu hỏi này có tính điểm Đúng / Sai như bài thi sát hạch không?',
+      en: 'Does this questionnaire grade answers as Right or Wrong like an exam?',
+      zh: '这套问卷会像考试一样评判答案的“对与错”吗？',
+    },
+    a: {
+      vi: 'Không. Bộ câu hỏi hoàn toàn không có đáp án đúng hay sai. Mỗi phương án mô tả một thói quen xử lý công việc và mức độ tự chủ khác nhau (từ thao tác cơ bản với công cụ quen thuộc đến thiết kế quy trình hệ thống cho nhóm). Chọn phương án phản ánh trung thực nhất thói quen hiện tại sẽ giúp thuật toán định vị chính xác điểm xuất phát và gợi ý lộ trình 30–60–90 ngày phù hợp nhất với bạn.',
+      en: 'No. There are no right or wrong answers. Each option represents a realistic current habit and degree of autonomy—ranging from basic familiar usage to designing systematic workflows. Selecting what you genuinely do today produces the most accurate baseline and tailored 30-60-90 day roadmap.',
+      zh: '不会。本评估没有任何“标准正确答案”或“错误答案”。每个选项分别对应不同阶段的数字工具使用习惯与自主程度（从熟悉工具的基础操作到系统化流程设计）。如实选择最贴近您当前日常做法的选项，才能获得最准确的起点定位与专属 30-60-90 天进阶计划。',
     },
   },
   {

@@ -64,6 +64,12 @@ test('Circular 02/2025/TT-BGDDT framework covers exact 6 domains, 24 sub-compete
     assertPureL3(lv.autonomyAnchor, `level ${lv.level} anchor`);
     assertPureL3(lv.summary, `level ${lv.level} summary`);
   }
+
+  assert.ok(F.DIGITAL_COMPETENCE_FAQS.length >= 5, 'Should include FAQ on non-right/wrong diagnostic principle');
+  for (let i = 0; i < F.DIGITAL_COMPETENCE_FAQS.length; i++) {
+    assertPureL3(F.DIGITAL_COMPETENCE_FAQS[i].q, `faq ${i} q`);
+    assertPureL3(F.DIGITAL_COMPETENCE_FAQS[i].a, `faq ${i} a`);
+  }
 });
 
 test('Question bank has 48 unique trilingual scenarios (24 core + 24 deep) with balanced shuffled options', () => {
@@ -78,9 +84,19 @@ test('Question bank has 48 unique trilingual scenarios (24 core + 24 deep) with 
     assert.equal(subQs.filter((q) => q.slot === 'deep').length, 1);
   }
 
+  // Ràng buộc nguyên tắc Tự chẩn đoán: Câu hỏi không dùng giọng văn thi trắc nghiệm Đúng/Sai ("cách nào tốt nhất / chuẩn mực nhất / chính xác nhất")
+  const EXAM_VI_RE =
+    /(tốt nhất|chuẩn mực nhất|chính xác nhất|đúng đắn nhất|an toàn nhất|khoa học nhất|chặt chẽ nhất|hiệu quả nhất)\s*\?$/i;
+  const EXAM_EN_RE =
+    /(which (approach|practice|explanation|analysis|workflow) (is |works )?(best|safest|most accurate|most systematic|soundest)|most rigorous verification workflow)\s*\?$/i;
+  const EXAM_ZH_RE = /(哪种.{0,10}最(准确|安全|科学|规范|有效|严谨))\s*[？?]$/;
+
   for (const q of bank) {
     assertPureL3(q.scenario, `${q.id} scenario`);
     assertPureL3(q.rationale, `${q.id} rationale`);
+    assert.equal(EXAM_VI_RE.test(q.scenario.vi.trim()), false, `${q.id} (vi exam-style stem): ${q.scenario.vi}`);
+    assert.equal(EXAM_EN_RE.test(q.scenario.en.trim()), false, `${q.id} (en exam-style stem): ${q.scenario.en}`);
+    assert.equal(EXAM_ZH_RE.test(q.scenario.zh.trim()), false, `${q.id} (zh exam-style stem): ${q.scenario.zh}`);
     assert.equal(q.options.length, 4);
     const weights = q.options.map((o) => o.tierWeight).sort();
     assert.deepEqual(weights, [1, 2, 3, 4], `${q.id} must have tierWeights 1..4`);

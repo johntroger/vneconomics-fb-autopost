@@ -8,8 +8,10 @@ import {
   BookOpen,
   Bot,
   CheckCircle2,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
+  ChevronUp,
   ClipboardCheck,
   Clock,
   Compass,
@@ -18,6 +20,7 @@ import {
   FileSpreadsheet,
   FileText,
   GraduationCap,
+  Info,
   Layers,
   Loader2,
   Printer,
@@ -46,11 +49,11 @@ import {
   type L3,
   type LearnerProfileId,
   type ProficiencyLevelNumber,
+  type ProficiencyTierId,
 } from './digitalCompetenceFramework.ts';
 import {
   buildAssessmentQuestions,
   evaluateDigitalCompetence,
-  type DigitalCompetenceEvaluation,
 } from './digitalCompetenceEngine.ts';
 import {
   buildDigitalCompetenceReportDoc,
@@ -59,22 +62,74 @@ import {
 
 type Stage = 'setup' | 'assess' | 'result';
 
-const AUTONOMY_CHOICES: Array<{ level: ProficiencyLevelNumber; short: L3 }> = [
-  { level: 1, short: { vi: 'Bậc 1: Cần hướng dẫn trực tiếp', en: 'Lv1: Direct guidance', zh: '1级：需直接指导' } },
-  { level: 2, short: { vi: 'Bậc 2: Tự chủ cơ bản có hỗ trợ', en: 'Lv2: Guided autonomy', zh: '2级：初步自主辅以指导' } },
-  { level: 3, short: { vi: 'Bậc 3: Tự làm tác vụ quen thuộc', en: 'Lv3: Routine solo', zh: '3级：独立完成常规任务' } },
-  { level: 4, short: { vi: 'Bậc 4: Độc lập xử lý việc mới', en: 'Lv4: Independent new', zh: '4级：独立应对非常规任务' } },
-  { level: 5, short: { vi: 'Bậc 5: Linh hoạt & chỉ dẫn người khác', en: 'Lv5: Guide others', zh: '5级：灵活运用并指导他人' } },
-  { level: 6, short: { vi: 'Bậc 6: Tối ưu bối cảnh phức tạp', en: 'Lv6: Adapt complex', zh: '6级：复杂情境定制最优方案' } },
-  { level: 7, short: { vi: 'Bậc 7: Thiết kế giải pháp chuyên sâu', en: 'Lv7: Pro solutions', zh: '7级：设计专业级复杂方案' } },
-  { level: 8, short: { vi: 'Bậc 8: Đề xuất quy trình/ý tưởng mới', en: 'Lv8: Pioneer methods', zh: '8级：开创领域新流程新标准' } },
+const AUTONOMY_CHOICES: Array<{
+  level: ProficiencyLevelNumber;
+  tier: ProficiencyTierId;
+  badge: L3;
+  short: L3;
+}> = [
+  {
+    level: 1,
+    tier: 'foundation',
+    badge: { vi: 'Bậc 1 • Cơ bản', en: 'Lv 1 • Foundation', zh: '第1级 • 基础' },
+    short: { vi: 'Thao tác đơn giản khi có người hướng dẫn trực tiếp', en: 'Simple tasks with direct step-by-step guidance', zh: '在直接指导下完成简单基础操作' },
+  },
+  {
+    level: 2,
+    tier: 'foundation',
+    badge: { vi: 'Bậc 2 • Cơ bản', en: 'Lv 2 • Foundation', zh: '第2级 • 基础' },
+    short: { vi: 'Tự làm bước đơn giản, hỏi thêm khi gặp vướng mắc', en: 'Basic steps solo, asking for help when stuck', zh: '简单步骤可初步自理，遇阻时寻求帮助' },
+  },
+  {
+    level: 3,
+    tier: 'intermediate',
+    badge: { vi: 'Bậc 3 • Trung cấp', en: 'Lv 3 • Intermediate', zh: '第3级 • 中级' },
+    short: { vi: 'Tự chủ giải quyết trọn vẹn các việc quen thuộc, rõ ràng', en: 'Independently complete routine, well-defined tasks', zh: '独立按标准流程完成常规清晰任务' },
+  },
+  {
+    level: 4,
+    tier: 'intermediate',
+    badge: { vi: 'Bậc 4 • Trung cấp', en: 'Lv 4 • Intermediate', zh: '第4级 • 中级' },
+    short: { vi: 'Độc lập chọn công cụ xử lý việc mới theo nhu cầu riêng', en: 'Independently select tools for non-routine personal needs', zh: '按自身需求独立选工具解决非常规任务' },
+  },
+  {
+    level: 5,
+    tier: 'advanced',
+    badge: { vi: 'Bậc 5 • Nâng cao', en: 'Lv 5 • Advanced', zh: '第5级 • 高级' },
+    short: { vi: 'Vận dụng linh hoạt nhiều công cụ và chỉ dẫn được người khác', en: 'Flexibly combine tools and guide peers effectively', zh: '灵活运用多种工具并能有效指导他人' },
+  },
+  {
+    level: 6,
+    tier: 'advanced',
+    badge: { vi: 'Bậc 6 • Nâng cao', en: 'Lv 6 • Advanced', zh: '第6级 • 高级' },
+    short: { vi: 'Đánh giá, tối ưu giải pháp phù hợp trong bối cảnh phức tạp', en: 'Evaluate and adapt optimal workflows in complex settings', zh: '在复杂情境下评估并定制最合适的方案' },
+  },
+  {
+    level: 7,
+    tier: 'specialized',
+    badge: { vi: 'Bậc 7 • Chuyên sâu', en: 'Lv 7 • Specialized', zh: '第7级 • 专精' },
+    short: { vi: 'Thiết kế quy trình giải quyết bài toán phức tạp cho tập thể', en: 'Design structured solutions for complex team challenges', zh: '针对复杂挑战设计专业流程并赋能团队' },
+  },
+  {
+    level: 8,
+    tier: 'specialized',
+    badge: { vi: 'Bậc 8 • Chuyên sâu', en: 'Lv 8 • Specialized', zh: '第8级 • 专精' },
+    short: { vi: 'Giải quyết bài toán đa yếu tố và đề xuất chuẩn/phương pháp mới', en: 'Solve multi-factor problems and pioneer new standards', zh: '攻克多因素交互难题并提出领域新标准' },
+  },
 ];
+
+const WEIGHT_TO_TIER_ID: Record<1 | 2 | 3 | 4, ProficiencyTierId> = {
+  1: 'foundation',
+  2: 'intermediate',
+  3: 'advanced',
+  4: 'specialized',
+};
 
 export const DigitalCompetencePage: React.FC = () => {
   const { lang } = useTranslation();
   const pick = (o: L3) => o[lang];
 
-  // Toàn bộ trạng thái chỉ nằm trong RAM của phiên trình duyệt — KHÔNG lưu localStorage/sessionStorage/server
+  // Toàn bộ trạng thái chỉ nằm trong bộ nhớ RAM của thẻ trình duyệt đang mở — tuyệt đối không ghi ra bộ nhớ trình duyệt hay máy chủ
   const [stage, setStage] = useState<Stage>('setup');
   const [profileId, setProfileId] = useState<LearnerProfileId>('undergrad');
   const [mode, setMode] = useState<AssessmentMode>('quick');
@@ -83,10 +138,11 @@ export const DigitalCompetencePage: React.FC = () => {
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [autonomyRatings, setAutonomyRatings] = useState<Record<string, ProficiencyLevelNumber>>({});
   const [validationMsg, setValidationMsg] = useState<string>('');
-  const [evaluation, setEvaluation] = useState<DigitalCompetenceEvaluation | null>(null);
+  const [assessedAtIso, setAssessedAtIso] = useState<string | null>(null);
   const [detailDomainFilter, setDetailDomainFilter] = useState<'ALL' | CompetenceDomainId>('ALL');
+  const [showAnswerReview, setShowAnswerReview] = useState<boolean>(false);
 
-  // Thông tin cá nhân tùy chọn chỉ để chèn vào file tải về máy
+  // Thông tin cá nhân tùy chọn chỉ để chèn vào tiêu đề file tải về máy
   const [fullName, setFullName] = useState('');
   const [organization, setOrganization] = useState('');
   const [personalGoal, setPersonalGoal] = useState('');
@@ -97,15 +153,27 @@ export const DigitalCompetencePage: React.FC = () => {
 
   const questions = useMemo(() => buildAssessmentQuestions(mode, sessionSeed), [mode, sessionSeed]);
 
+  const evaluation = useMemo(() => {
+    if (!assessedAtIso) return null;
+    return evaluateDigitalCompetence({
+      mode,
+      profileId,
+      questions,
+      answers,
+      autonomyRatings,
+      nowIso: assessedAtIso,
+    });
+  }, [assessedAtIso, mode, profileId, questions, answers, autonomyRatings]);
+
   const seoTitle = tx({
     vi: 'Đánh giá Năng lực số Cá nhân & Lộ trình Nâng cao (Chuẩn Thông tư 02/2025/TT-BGDĐT) | Học viện VNEconomics',
     en: 'Digital Competence Self-Assessment & Upskilling Roadmap (Circular 02/2025/TT-BGDDT) | VNEconomics Academy',
     zh: '个人数字能力自评与进阶路线图（依据第 02/2025/TT-BGDDT 号通告）| VNEconomics 学院',
   });
   const seoDesc = tx({
-    vi: 'Công cụ tự đánh giá năng lực số miễn phí theo 6 miền, 24 năng lực thành phần và 8 bậc của Thông tư 02/2025/TT-BGDĐT. Xuất ngay báo cáo chi tiết và lộ trình 30-60-90 ngày (PDF, Word, Excel, HTML), không lưu dữ liệu trên website.',
-    en: 'Free self-assessment across all 6 domains, 24 sub-competencies and 8 proficiency levels of Circular 02/2025/TT-BGDDT. Download your detailed report and 30-60-90 day roadmap (PDF, Word, Excel, HTML) locally with zero server storage.',
-    zh: '依据第 02/2025/TT-BGDDT 号通告（6大能力域、24项子能力、8个等级）打造的数字能力免费自评系统。支持在浏览器本地导出详细诊断报告与 30-60-90 天学习路线图（PDF、Word、Excel、HTML），网站不保存任何个人数据。',
+    vi: 'Công cụ tự chẩn đoán năng lực số miễn phí (không tính đúng/sai) theo 6 miền, 24 năng lực thành phần và 8 bậc của Thông tư 02/2025/TT-BGDĐT. Xuất ngay báo cáo chi tiết và lộ trình 30-60-90 ngày (PDF, Word, Excel, HTML), không lưu dữ liệu trên website.',
+    en: 'Free non-judgmental digital competence diagnostic across all 6 domains, 24 sub-competencies and 8 levels of Circular 02/2025/TT-BGDDT. Download your detailed report and 30-60-90 day roadmap (PDF, Word, Excel, HTML) locally with zero server storage.',
+    zh: '依据第 02/2025/TT-BGDDT 号通告（6大能力域、24项子能力、8个等级）打造的数字能力免费自评诊断工具（无对错评判）。支持在浏览器本地导出详细报告与 30-60-90 天学习路线图（PDF、Word、Excel、HTML），网站不保存任何个人数据。',
   });
 
   const jsonLd = useMemo(
@@ -150,6 +218,7 @@ export const DigitalCompetencePage: React.FC = () => {
     return qDone + aDone;
   }, [questions, answers, autonomyRatings, mode]);
 
+  const remainingSteps = Math.max(0, totalRequiredSteps - completedSteps);
   const progressPct = Math.round((completedSteps / Math.max(1, totalRequiredSteps)) * 100);
 
   const domainProgress = useMemo(() => {
@@ -164,41 +233,11 @@ export const DigitalCompetencePage: React.FC = () => {
     });
   }, [questions, answers, autonomyRatings, mode]);
 
-  const handleStartAssessment = () => {
-    setSeedAndResetAnswers(mode);
-    setStage('assess');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const setSeedAndResetAnswers = (_nextMode: AssessmentMode) => {
-    setSessionSeed(Math.floor(Math.random() * 1_000_000_000) + 1);
-    setAnswers({});
-    setAutonomyRatings({});
-    setActiveDomainIdx(0);
-    setValidationMsg('');
-    setEvaluation(null);
-    setAiAdvice(null);
-    setExportNotice(null);
-  };
-
-  const handleWipeSession = () => {
-    setAnswers({});
-    setAutonomyRatings({});
-    setEvaluation(null);
-    setFullName('');
-    setOrganization('');
-    setPersonalGoal('');
-    setAiAdvice(null);
-    setExportNotice(null);
-    setValidationMsg('');
-    setActiveDomainIdx(0);
-    setSessionSeed(Math.floor(Math.random() * 1_000_000_000) + 1);
-    setStage('setup');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const handleSubmitAssessment = () => {
-    // Kiểm tra câu hỏi hoặc mức tự chủ còn bỏ trống
+  const findFirstMissingTarget = (): {
+    domainIdx: number;
+    elementId: string;
+    message: string;
+  } | null => {
     for (let dIdx = 0; dIdx < COMPETENCE_DOMAINS.length; dIdx++) {
       const dom = COMPETENCE_DOMAINS[dIdx];
       const domSubs = SUB_COMPETENCIES.filter((s) => s.domainId === dom.id);
@@ -206,46 +245,93 @@ export const DigitalCompetencePage: React.FC = () => {
         const subQs = questions.filter((q) => q.competencyCode === sub.code);
         for (const q of subQs) {
           if (typeof answers[q.id] !== 'number') {
-            setActiveDomainIdx(dIdx);
-            setValidationMsg(
-              tx({
-                vi: `Bạn còn câu hỏi chưa chọn ở Năng lực ${sub.code} (${dom.shortName.vi}). Vui lòng hoàn thành để báo cáo chính xác nhất.`,
-                en: `Please answer the remaining question in Competency ${sub.code} (${dom.shortName.en}) for an accurate diagnostic report.`,
-                zh: `您在子能力 ${sub.code}（${dom.shortName.zh}）还有未作答的题目，请完成后生成准确报告。`,
+            return {
+              domainIdx: dIdx,
+              elementId: `card-${q.id}`,
+              message: tx({
+                vi: `Còn ${remainingSteps} mục chưa chọn — đang chuyển tới Năng lực ${sub.code} (${dom.shortName.vi}).`,
+                en: `${remainingSteps} item(s) remaining — scrolled to Competency ${sub.code} (${dom.shortName.en}).`,
+                zh: `还有 ${remainingSteps} 项未选择 — 已定位至子能力 ${sub.code}（${dom.shortName.zh}）。`,
               }),
-            );
-            setTimeout(() => {
-              document.getElementById(`card-${q.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            }, 80);
-            return;
+            };
           }
         }
         if (mode === 'deep' && typeof autonomyRatings[sub.code] !== 'number') {
-          setActiveDomainIdx(dIdx);
-          setValidationMsg(
-            tx({
-              vi: `Vui lòng chọn thêm Mức độ tự chủ thực tế ở Năng lực ${sub.code} (${dom.shortName.vi}).`,
-              en: `Please select your real-world Autonomy Level for Competency ${sub.code} (${dom.shortName.en}).`,
-              zh: `请为子能力 ${sub.code}（${dom.shortName.zh}）选择实际自主熟练度级别。`,
+          return {
+            domainIdx: dIdx,
+            elementId: `autonomy-${sub.code}`,
+            message: tx({
+              vi: `Vui lòng chọn thêm Mức độ tự chủ hiện tại ở Năng lực ${sub.code} (${dom.shortName.vi}).`,
+              en: `Please select your current Autonomy Level for Competency ${sub.code} (${dom.shortName.en}).`,
+              zh: `请为子能力 ${sub.code}（${dom.shortName.zh}）选择当前实际自主熟练度级别。`,
             }),
-          );
-          setTimeout(() => {
-            document.getElementById(`autonomy-${sub.code}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          }, 80);
-          return;
+          };
         }
       }
     }
+    return null;
+  };
+
+  const handleJumpToNextUnanswered = () => {
+    const target = findFirstMissingTarget();
+    if (!target) return;
+    setActiveDomainIdx(target.domainIdx);
+    setValidationMsg('');
+    setTimeout(() => {
+      document.getElementById(target.elementId)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 80);
+  };
+
+  const handleStartFreshAssessment = () => {
+    setSessionSeed(Math.floor(Math.random() * 1_000_000_000) + 1);
+    setAnswers({});
+    setAutonomyRatings({});
+    setActiveDomainIdx(0);
+    setValidationMsg('');
+    setAssessedAtIso(null);
+    setAiAdvice(null);
+    setExportNotice(null);
+    setShowAnswerReview(false);
+    setStage('assess');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleResumeAssessment = () => {
+    setValidationMsg('');
+    setStage('assess');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleWipeSession = () => {
+    setAnswers({});
+    setAutonomyRatings({});
+    setAssessedAtIso(null);
+    setFullName('');
+    setOrganization('');
+    setPersonalGoal('');
+    setAiAdvice(null);
+    setExportNotice(null);
+    setValidationMsg('');
+    setActiveDomainIdx(0);
+    setShowAnswerReview(false);
+    setSessionSeed(Math.floor(Math.random() * 1_000_000_000) + 1);
+    setStage('setup');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleSubmitAssessment = () => {
+    const missing = findFirstMissingTarget();
+    if (missing) {
+      setActiveDomainIdx(missing.domainIdx);
+      setValidationMsg(missing.message);
+      setTimeout(() => {
+        document.getElementById(missing.elementId)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 80);
+      return;
+    }
 
     setValidationMsg('');
-    const result = evaluateDigitalCompetence({
-      mode,
-      profileId,
-      questions,
-      answers,
-      autonomyRatings,
-    });
-    setEvaluation(result);
+    setAssessedAtIso(new Date().toISOString());
     setAiAdvice(null);
     setExportNotice(null);
     setStage('result');
@@ -409,9 +495,9 @@ Provide:
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-400/20 border border-emerald-300/40 text-emerald-100 text-xs font-bold">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-300" />
               {tx({
-                vi: 'Miễn phí 100% • Không lưu dữ liệu trên website',
-                en: '100% Free • Zero Website Data Storage',
-                zh: '100% 免费开放 • 网站零数据留存',
+                vi: 'Không tính Đúng/Sai • Không lưu dữ liệu trên website',
+                en: 'No Right/Wrong Grading • Zero Website Data Storage',
+                zh: '无对错评判 • 网站零数据留存',
               })}
             </span>
           </div>
@@ -420,16 +506,16 @@ Provide:
             <div className="space-y-2.5 max-w-3xl">
               <h1 className="font-serif text-2xl sm:text-4xl font-bold leading-tight">
                 {tx({
-                  vi: 'Đánh giá Năng lực số Cá nhân & Thiết kế Lộ trình Phát triển',
-                  en: 'Self-Assess Your Digital Competence & Download a Tailored Roadmap',
-                  zh: '个人数字能力全面诊断与专属进阶路线图定制',
+                  vi: 'Tự Chẩn đoán Năng lực số Cá nhân & Thiết kế Lộ trình Phát triển',
+                  en: 'Self-Diagnose Your Digital Competence & Download a Tailored Roadmap',
+                  zh: '个人数字能力真实习惯诊断与专属进阶路线图定制',
                 })}
               </h1>
               <p className="text-sm sm:text-base text-sky-100/95 leading-relaxed">
                 {tx({
-                  vi: 'Đo lường khách quan năng lực số của bạn trên toàn bộ 6 miền năng lực (từ Khai thác dữ liệu, Giao tiếp, Sáng tạo nội dung, An toàn số, Giải quyết vấn đề đến Ứng dụng Trí tuệ nhân tạo). Nhận ngay báo cáo chẩn đoán chuyên sâu kèm lộ trình nâng cao 30–60–90 ngày để tải trực tiếp về máy.',
-                  en: 'Measure your real-world digital proficiency across all 6 official domains—from Data Literacy, Collaboration, Content & Coding, and Safety to Problem Solving and Ethical AI. Get an instant diagnostic report and 30-60-90 day learning roadmap saved straight to your device.',
-                  zh: '全面诊断您在数据素养、数字协作、内容创作与编程、数字安全、问题解决及人工智能应用六大能力域的真实水平，即刻在本地生成详细评估报告与 30-60-90 天进阶学习路线图。',
+                  vi: 'Khảo sát trung thực thói quen làm việc và mức độ tự chủ hiện tại trên toàn bộ 6 miền năng lực (từ Khai thác dữ liệu, Giao tiếp, Sáng tạo nội dung, An toàn số, Giải quyết vấn đề đến Ứng dụng Trí tuệ nhân tạo). Nhận ngay hồ sơ định vị 8 bậc kèm lộ trình 30–60–90 ngày tải trực tiếp về máy.',
+                  en: 'Reflect on your current everyday digital habits and autonomy across all 6 official domains—from Data Literacy, Collaboration, Content & Coding, and Safety to Problem Solving and Applied AI. Get an instant 8-level diagnostic profile and 30-60-90 day learning roadmap saved straight to your device.',
+                  zh: '基于日常真实习惯与自主程度，全面诊断您在数据素养、数字协作、内容创作与编程、数字安全、问题解决及人工智能应用六大能力域的当前水平，即刻在本地生成 8 级定位报告与 30-60-90 天进阶路线图。',
                 })}
               </p>
             </div>
@@ -450,6 +536,29 @@ Provide:
           </div>
         </header>
 
+        {/* Nguyên tắc Tự chẩn đoán: Không có Đúng / Sai */}
+        <section className="rounded-2xl border border-sky-300/80 dark:border-sky-800/80 bg-sky-50/70 dark:bg-sky-950/25 p-4 sm:p-5 flex items-start gap-3.5">
+          <div className="w-9 h-9 rounded-xl bg-[#146EBE] text-white flex items-center justify-center shrink-0 mt-0.5">
+            <Info className="w-5 h-5" />
+          </div>
+          <div className="space-y-1 text-xs sm:text-sm">
+            <h2 className="font-bold text-ink-950 dark:text-paper-50">
+              {tx({
+                vi: 'Nguyên tắc quan trọng: Bộ câu hỏi KHÔNG có đáp án Đúng hay Sai',
+                en: 'Core Diagnostic Principle: There Are NO Right or Wrong Answers',
+                zh: '核心诊断原则：本问卷没有任何“标准正确答案”或“错误答案”',
+              })}
+            </h2>
+            <p className="text-ink-700 dark:text-ink-300 leading-relaxed">
+              {tx({
+                vi: 'Đây không phải kỳ thi sát hạch chấm đậu/trượt. Mỗi phương án mô tả một thói quen thao tác và mức độ tự chủ khác nhau từ Cơ bản đến Chuyên sâu. Hãy chọn phương án phản ánh sát nhất cách bạn ĐANG thực hiện thường ngày (không chọn theo mong muốn tương lai) để thuật toán định vị đúng điểm xuất phát và lập lộ trình 30–60–90 ngày thiết thực nhất cho bạn.',
+                en: 'This is not a pass/fail exam. Every option represents a valid real-world habit across different stages of complexity and autonomy—from Foundation to Specialized. Choose the option closest to what you ACTUALLY do today (rather than an ideal future goal) so the algorithm pinpoints your true baseline and builds a realistic 30-60-90 day roadmap.',
+                zh: '本工具并非及格考核。每个选项分别代表从基础到专精不同阶段的真实操作习惯与自主程度。请选择最贴近您“目前实际日常做法”（而非未来理想做法）的选项，以便算法精准定位起点并生成真正贴合您的 30-60-90 天提升计划。',
+              })}
+            </p>
+          </div>
+        </section>
+
         {/* Cấu hình bài đánh giá: Bước 1 & Bước 2 */}
         <section className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 sm:p-7 space-y-6 shadow-xs">
           <div className="space-y-2">
@@ -463,9 +572,9 @@ Provide:
             </h2>
             <p className="text-xs sm:text-sm text-ink-600 dark:text-ink-400">
               {tx({
-                vi: 'Hệ thống dùng nhóm bạn chọn để xác định bậc năng lực mục tiêu ở từng miền và cá nhân hóa lộ trình 30–60–90 ngày.',
-                en: 'Your profile sets recommended target levels across each domain and tailors your 30-60-90 day upskilling plan.',
-                zh: '系统将根据所选群体设定六大能力域的目标参考等级，并为您量身定制 30-60-90 天提升计划。',
+                vi: 'Nhóm đối tượng chỉ dùng để đặt vạch mục tiêu tham chiếu trên biểu đồ Radar và cá nhân hóa lộ trình (bạn vẫn có thể đổi nhóm đối chiếu ngay trên trang Kết quả).',
+                en: 'Your profile sets the target benchmark line on the Radar chart and tailors your roadmap (you can also switch profiles freely on the Result screen).',
+                zh: '所选群体用于设定雷达图上的目标参考线并定制学习路线（得出结果后您仍可随时切换对标群体查看差异）。',
               })}
             </p>
           </div>
@@ -514,7 +623,7 @@ Provide:
             <h2 className="font-serif text-xl sm:text-2xl font-bold text-ink-950 dark:text-paper-50 flex items-center gap-2">
               <ClipboardCheck className="w-5 h-5 text-[#146EBE]" />
               {tx({
-                vi: 'Bước 2: Chọn chế độ bài đánh giá',
+                vi: 'Bước 2: Chọn độ sâu khảo sát',
                 en: 'Step 2: Choose your assessment depth',
                 zh: '第二步：选择评估深度模式',
               })}
@@ -533,7 +642,7 @@ Provide:
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#146EBE] dark:text-sky-400">
                     <Clock className="w-3.5 h-3.5" />
-                    {tx({ vi: 'Khoảng 8–10 phút • 24 tình huống', en: '~8–10 mins • 24 scenarios', zh: '约 8–10 分钟 • 24 道情境题' })}
+                    {tx({ vi: 'Khoảng 8–10 phút • 24 tình huống thói quen', en: '~8–10 mins • 24 habit scenarios', zh: '约 8–10 分钟 • 24 道日常习惯情境' })}
                   </span>
                   {mode === 'quick' && <CheckCircle2 className="w-4 h-4 text-[#146EBE]" />}
                 </div>
@@ -546,9 +655,9 @@ Provide:
                 </h3>
                 <p className="text-xs text-ink-600 dark:text-ink-400 leading-relaxed">
                   {tx({
-                    vi: 'Mỗi năng lực thành phần gồm 1 câu hỏi xử lý tình huống thực tế. Phù hợp để nắm nhanh bức tranh tổng thể 6 miền và tải ngay lộ trình học tập.',
-                    en: 'One realistic situational judgment item per sub-competency. Ideal for a fast, balanced 6-domain baseline and actionable roadmap.',
-                    zh: '每项子能力配备 1 道核心实战情境题，适合快速获取六大能力域全貌并生成专属学习路线图。',
+                    vi: 'Mỗi năng lực thành phần gồm 1 tình huống thói quen cốt lõi. Phù hợp để nắm nhanh bức tranh tổng thể 6 miền và xuất ngay lộ trình học tập 30–60–90 ngày.',
+                    en: 'One core practical habit reflection per sub-competency. Ideal for a rapid, balanced 6-domain baseline and instant 30-60-90 day roadmap.',
+                    zh: '每项子能力配备 1 道核心日常习惯情境，适合快速获取六大能力域全貌并即刻生成 30-60-90 天进阶路线图。',
                   })}
                 </p>
               </button>
@@ -575,16 +684,16 @@ Provide:
                 </div>
                 <h3 className="font-bold text-base text-ink-950 dark:text-paper-50">
                   {tx({
-                    vi: 'Chế độ Đánh giá Chuyên sâu (Chuẩn chẩn đoán 8 bậc & Độ hiệu chỉnh)',
-                    en: 'Deep Diagnostic Mode (Granular 8-Level & Calibration Audit)',
-                    zh: '深度诊断模式（精准 8 级评定与自我认知偏差校准）',
+                    vi: 'Chế độ Đánh giá Chuyên sâu (Định bậc chi tiết 1–8 & Độ hiệu chỉnh)',
+                    en: 'Deep Diagnostic Mode (Granular 1-8 Placement & Calibration)',
+                    zh: '深度诊断模式（精准 1–8 级定位与自我认知校准）',
                   })}
                 </h3>
                 <p className="text-xs text-ink-600 dark:text-ink-400 leading-relaxed">
                   {tx({
-                    vi: 'Kết hợp 2 tầng tình huống (vận dụng & phức hợp) với mức tự chủ thực tế cho từng năng lực; phát hiện độ lệch giữa tự tin chủ quan và năng lực xử lý thực tế.',
-                    en: 'Combines core + complex scenario items with 8-level autonomy calibration per competency, detecting gaps between self-confidence and actual execution.',
-                    zh: '结合基础与复杂双层情境题及 8 级自主度自评，精准定位 1–8 级水平并识别主观自信与实际能力间的偏差。',
+                    vi: 'Kết hợp 2 tầng tình huống (thường ngày & chuyên sâu) với tự đánh giá mức tự chủ 8 bậc cho từng năng lực; phân tích thêm độ khớp giữa tự nhận thức và thói quen thực hành.',
+                    en: 'Combines core + complex habit scenarios with an 8-level autonomy scale per competency, adding insights comparing self-confidence with practical habits.',
+                    zh: '结合日常与进阶双层情境及 8 级自主度自评，精细核定 1–8 级水平并额外提供主观自信与实际习惯的对比分析。',
                   })}
                 </p>
               </button>
@@ -596,27 +705,56 @@ Provide:
               <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
               <span>
                 {tx({
-                  vi: 'Cam kết quyền riêng tư: Dữ liệu làm bài chỉ lưu tạm trong bộ nhớ trang đang mở để tính điểm và xuất tệp tải về máy bạn. Nếu tải lại trang hoặc đóng thẻ trình duyệt, dữ liệu sẽ tự xóa sạch.',
-                  en: 'Privacy guarantee: Answers exist strictly in memory inside this open tab to compute your downloadable report. Reloading or closing the tab clears everything automatically.',
-                  zh: '隐私承诺：作答数据仅在当前打开页面的内存中临时计算以供本地下载报告，刷新或关闭标签页即自动彻底清除。',
+                  vi: 'Cam kết quyền riêng tư: Lựa chọn của bạn chỉ lưu tạm trong bộ nhớ trang đang mở để tính toán và xuất tệp tải về máy. Khi đóng hoặc tải lại thẻ trình duyệt, dữ liệu tự động xóa sạch.',
+                  en: 'Privacy guarantee: Selections stay strictly in memory inside this open tab to compute your downloadable report. Reloading or closing the tab clears everything automatically.',
+                  zh: '隐私承诺：您的选择仅在当前打开标签页的内存中临时计算以供本地下载报告，刷新或关闭页面即自动彻底清空。',
                 })}
               </span>
             </div>
 
-            <button
-              type="button"
-              onClick={handleStartAssessment}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-sm font-bold shadow-sm transition-colors"
-            >
-              <span>
-                {tx({
-                  vi: 'Bắt đầu Tự đánh giá Năng lực số',
-                  en: 'Start Digital Competence Assessment',
-                  zh: '开始数字能力自我评估',
-                })}
-              </span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
+            <div className="w-full sm:w-auto flex flex-wrap items-center gap-2.5">
+              {completedSteps > 0 ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={handleStartFreshAssessment}
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl border border-paper-300 dark:border-ink-700 bg-white dark:bg-ink-950 hover:border-rose-400 text-ink-700 dark:text-ink-300 text-xs sm:text-sm font-bold transition-colors"
+                  >
+                    <RotateCcw className="w-4 h-4" />
+                    <span>{tx({ vi: 'Làm mới từ đầu', en: 'Start Over Fresh', zh: '重新开始' })}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleResumeAssessment}
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-sm font-bold shadow-sm transition-colors"
+                  >
+                    <span>
+                      {tx({
+                        vi: `Tiếp tục bài đang làm (${completedSteps}/${totalRequiredSteps})`,
+                        en: `Resume Progress (${completedSteps}/${totalRequiredSteps})`,
+                        zh: `继续当前评估 (${completedSteps}/${totalRequiredSteps})`,
+                      })}
+                    </span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                </>
+              ) : (
+                <button
+                  type="button"
+                  onClick={handleStartFreshAssessment}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-sm font-bold shadow-sm transition-colors"
+                >
+                  <span>
+                    {tx({
+                      vi: 'Bắt đầu Tự đánh giá Năng lực số',
+                      en: 'Start Digital Competence Self-Assessment',
+                      zh: '开始数字能力自我评估',
+                    })}
+                  </span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              )}
+            </div>
           </div>
         </section>
 
@@ -743,44 +881,65 @@ Provide:
   }
 
   // ============================================================================
-  // STAGE 2: INTERACTIVE ASSESSMENT BY 6 DOMAINS
+  // STAGE 2: INTERACTIVE SELF-REFLECTION ASSESSMENT BY 6 DOMAINS
   // ============================================================================
   if (stage === 'assess') {
     const activeDomain = COMPETENCE_DOMAINS[activeDomainIdx] ?? COMPETENCE_DOMAINS[0];
     const activeSubs = SUB_COMPETENCIES.filter((s) => s.domainId === activeDomain.id);
+    const activeDomainProg = domainProgress[activeDomainIdx] ?? { done: 0, total: 0 };
+    const isActiveDomainComplete = activeDomainProg.total > 0 && activeDomainProg.done === activeDomainProg.total;
 
     return (
       <div className="w-full px-4 sm:px-6 lg:px-8 py-6 space-y-5">
         {/* Top Sticky Progress & Domain Tabs */}
-        <div className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-4 sm:p-5 space-y-3 shadow-xs">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5">
+        <div className="sticky top-16 z-20 rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50/95 dark:bg-ink-900/95 backdrop-blur-md p-3.5 sm:p-4 space-y-2.5 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-2.5">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={() => setStage('setup')}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 text-xs font-semibold hover:border-[#146EBE]"
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 bg-white dark:bg-ink-950 text-xs font-semibold hover:border-[#146EBE]"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
-                {tx({ vi: 'Thiết lập', en: 'Setup', zh: '返回设置' })}
+                {tx({ vi: 'Thiết lập', en: 'Setup', zh: '设置' })}
               </button>
               <span className="text-xs font-bold text-ink-700 dark:text-ink-300">
                 {pick(selectedProfile.name)} •{' '}
                 {mode === 'deep'
-                  ? tx({ vi: 'Chế độ Chuyên sâu', en: 'Deep Mode', zh: '深度模式' })
-                  : tx({ vi: 'Chế độ Nhanh', en: 'Quick Mode', zh: '快速模式' })}
+                  ? tx({ vi: 'Chuyên sâu (48 câu + Tự chủ)', en: 'Deep Mode', zh: '深度模式' })
+                  : tx({ vi: 'Đánh giá Nhanh (24 câu)', en: 'Quick Mode', zh: '快速模式' })}
               </span>
             </div>
 
-            <div className="flex items-center gap-3 text-xs font-bold tabular-nums">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-bold tabular-nums">
               <span className="text-[#146EBE] dark:text-sky-400">
                 {completedSteps}/{totalRequiredSteps} ({progressPct}%)
               </span>
+
+              {remainingSteps > 0 && (
+                <button
+                  type="button"
+                  onClick={handleJumpToNextUnanswered}
+                  className="px-3 py-1.5 rounded-lg border border-[#146EBE]/50 bg-[#146EBE]/10 dark:bg-sky-500/15 text-[#146EBE] dark:text-sky-300 hover:bg-[#146EBE]/20 transition-colors"
+                >
+                  {tx({
+                    vi: `Đến mục chưa chọn (còn ${remainingSteps})`,
+                    en: `Next unanswered (${remainingSteps} left)`,
+                    zh: `定位未选项（剩 ${remainingSteps} 项）`,
+                  })}
+                </button>
+              )}
+
               <button
                 type="button"
                 onClick={handleSubmitAssessment}
-                className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition-colors"
+                className={`px-4 py-1.5 rounded-xl font-bold transition-colors ${
+                  remainingSteps === 0
+                    ? 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs'
+                    : 'border border-emerald-600/60 bg-white dark:bg-ink-950 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/30'
+                }`}
               >
-                {tx({ vi: 'Nộp bài & Xuất báo cáo', en: 'Finish & View Report', zh: '提交并生成报告' })}
+                {tx({ vi: 'Xem Báo cáo Kết quả', en: 'View Report', zh: '生成评估报告' })}
               </button>
             </div>
           </div>
@@ -793,7 +952,7 @@ Provide:
           </div>
 
           {/* 6 Domain Step Tabs */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 pt-1">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-1.5 pt-0.5">
             {COMPETENCE_DOMAINS.map((dom, idx) => {
               const prog = domainProgress[idx];
               const isCurrent = idx === activeDomainIdx;
@@ -807,22 +966,35 @@ Provide:
                     setValidationMsg('');
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className={`px-3 py-2 rounded-xl border text-left text-xs transition-all flex items-center justify-between gap-1.5 ${
+                  className={`px-2.5 py-1.5 rounded-xl border text-left text-xs transition-all flex items-center justify-between gap-1 ${
                     isCurrent
                       ? 'border-[#146EBE] bg-[#146EBE] text-white font-bold shadow-xs'
                       : isDone
-                        ? 'border-emerald-400/60 bg-emerald-50 dark:bg-emerald-950/30 text-emerald-900 dark:text-emerald-300 font-semibold'
+                        ? 'border-emerald-400/70 bg-emerald-50 dark:bg-emerald-950/35 text-emerald-900 dark:text-emerald-300 font-semibold'
                         : 'border-paper-300 dark:border-ink-700 bg-white dark:bg-ink-950 text-ink-700 dark:text-ink-300 hover:border-[#146EBE]/60'
                   }`}
                 >
                   <span className="truncate">{pick(dom.shortName)}</span>
-                  <span className="text-[10.5px] font-mono tabular-nums shrink-0">
+                  <span className="inline-flex items-center gap-0.5 text-[10.5px] font-mono tabular-nums shrink-0">
+                    {isDone && <CheckCircle2 className="w-3 h-3 shrink-0" />}
                     {prog.done}/{prog.total}
                   </span>
                 </button>
               );
             })}
           </div>
+        </div>
+
+        {/* Non-Judgmental Diagnostic Guidance Micro-Banner */}
+        <div className="rounded-xl border border-sky-200 dark:border-sky-900/70 bg-sky-50/70 dark:bg-sky-950/25 px-4 py-2.5 text-xs text-ink-700 dark:text-ink-300 flex items-center gap-2">
+          <Info className="w-4 h-4 text-[#146EBE] dark:text-sky-400 shrink-0" />
+          <span>
+            {tx({
+              vi: 'Gợi ý: Các câu hỏi không có đáp án đúng hay sai. Hãy chọn phương án mô tả sát nhất thói quen thực tế hiện nay của bạn để kết quả chẩn đoán chính xác nhất.',
+              en: 'Tip: There are no right or wrong options. Pick the description closest to your current everyday habit for the most accurate diagnostic baseline.',
+              zh: '提示：题目没有对错之分，请选择最贴合您当前真实日常做法的选项，以确保诊断与进阶路线图准确贴身。',
+            })}
+          </span>
         </div>
 
         {validationMsg && (
@@ -840,12 +1012,21 @@ Provide:
           className="rounded-2xl p-5 text-white space-y-1.5"
           style={{ backgroundColor: activeDomain.accentColor }}
         >
-          <div className="text-xs font-bold uppercase tracking-wider opacity-90">
-            {tx({
-              vi: `Chặng ${activeDomainIdx + 1}/6 • Miền năng lực ${activeDomain.roman}`,
-              en: `Part ${activeDomainIdx + 1}/6 • Domain ${activeDomain.roman}`,
-              zh: `第 ${activeDomainIdx + 1}/6 部分 • 能力域 ${activeDomain.roman}`,
-            })}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="text-xs font-bold uppercase tracking-wider opacity-90">
+              {tx({
+                vi: `Chặng ${activeDomainIdx + 1}/6 • Miền năng lực ${activeDomain.roman}`,
+                en: `Part ${activeDomainIdx + 1}/6 • Domain ${activeDomain.roman}`,
+                zh: `第 ${activeDomainIdx + 1}/6 部分 • 能力域 ${activeDomain.roman}`,
+              })}
+            </div>
+            <span className="px-2.5 py-0.5 rounded-full bg-white/20 text-xs font-bold tabular-nums">
+              {tx({
+                vi: `Hoàn thành miền này: ${activeDomainProg.done}/${activeDomainProg.total}`,
+                en: `Domain progress: ${activeDomainProg.done}/${activeDomainProg.total}`,
+                zh: `本域进度：${activeDomainProg.done}/${activeDomainProg.total}`,
+              })}
+            </span>
           </div>
           <h1 className="font-serif text-xl sm:text-2xl font-bold">{pick(activeDomain.name)}</h1>
           <p className="text-xs sm:text-sm text-white/90 max-w-3xl">{pick(activeDomain.summary)}</p>
@@ -856,16 +1037,47 @@ Provide:
           {activeSubs.map((sub) => {
             const subQs = questions.filter((q) => q.competencyCode === sub.code);
             const selectedAutonomy = autonomyRatings[sub.code];
+            const subRequired = mode === 'deep' ? subQs.length + 1 : subQs.length;
+            const subDone =
+              subQs.filter((q) => typeof answers[q.id] === 'number').length +
+              (mode === 'deep' && typeof selectedAutonomy === 'number' ? 1 : 0);
+            const isSubComplete = subDone === subRequired;
 
             return (
               <section
                 key={sub.code}
-                className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 sm:p-6 space-y-5"
+                className={`rounded-2xl border p-5 sm:p-6 space-y-5 transition-colors ${
+                  isSubComplete
+                    ? 'border-emerald-300/80 dark:border-emerald-800/70 bg-paper-50 dark:bg-ink-900'
+                    : 'border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900'
+                }`}
               >
                 <div className="border-b border-paper-200 dark:border-ink-800 pb-3 space-y-1">
-                  <div className="inline-flex items-center gap-2 text-xs font-bold text-[#146EBE] dark:text-sky-400">
-                    <span className="px-2 py-0.5 rounded bg-[#146EBE]/10 dark:bg-sky-400/15 font-mono">
-                      {tx({ vi: `Năng lực ${sub.code}`, en: `Competency ${sub.code}`, zh: `子能力 ${sub.code}` })}
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="inline-flex items-center gap-2 text-xs font-bold text-[#146EBE] dark:text-sky-400">
+                      <span className="px-2 py-0.5 rounded bg-[#146EBE]/10 dark:bg-sky-400/15 font-mono">
+                        {tx({ vi: `Năng lực ${sub.code}`, en: `Competency ${sub.code}`, zh: `子能力 ${sub.code}` })}
+                      </span>
+                    </div>
+                    <span
+                      className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
+                        isSubComplete
+                          ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                          : 'bg-paper-200 dark:bg-ink-800 text-ink-600 dark:text-ink-300'
+                      }`}
+                    >
+                      {isSubComplete ? (
+                        <>
+                          <CheckCircle2 className="w-3.5 h-3.5" />
+                          {tx({ vi: 'Đã chọn xong', en: 'Completed', zh: '已完成' })}
+                        </>
+                      ) : (
+                        tx({
+                          vi: `Đã chọn ${subDone}/${subRequired}`,
+                          en: `${subDone}/${subRequired} answered`,
+                          zh: `已选 ${subDone}/${subRequired}`,
+                        })
+                      )}
                     </span>
                   </div>
                   <h2 className="font-serif text-lg font-bold text-ink-950 dark:text-paper-50">
@@ -878,14 +1090,14 @@ Provide:
                   {subQs.map((q, qLocalIdx) => {
                     const chosenIdx = answers[q.id];
                     return (
-                      <div key={q.id} id={`card-${q.id}`} className="space-y-3">
+                      <div key={q.id} id={`card-${q.id}`} className="space-y-3 scroll-mt-44">
                         <div className="flex items-start gap-2.5">
                           <span className="mt-0.5 px-2 py-0.5 rounded bg-ink-900 dark:bg-paper-200 text-white dark:text-ink-950 text-[11px] font-bold shrink-0">
                             {mode === 'deep'
                               ? qLocalIdx === 0
-                                ? tx({ vi: 'Tình huống 1', en: 'Scenario 1', zh: '情境 1' })
-                                : tx({ vi: 'Tình huống 2', en: 'Scenario 2', zh: '情境 2' })
-                              : tx({ vi: 'Tình huống', en: 'Scenario', zh: '实战情境' })}
+                                ? tx({ vi: 'Thói quen 1', en: 'Scenario 1', zh: '情境 1' })
+                                : tx({ vi: 'Thói quen 2', en: 'Scenario 2', zh: '情境 2' })
+                              : tx({ vi: 'Tình huống thực tế', en: 'Current Habit', zh: '日常情境' })}
                           </span>
                           <p className="text-sm font-semibold text-ink-950 dark:text-paper-50 leading-relaxed">
                             {pick(q.scenario)}
@@ -900,13 +1112,14 @@ Provide:
                               <button
                                 key={oIdx}
                                 type="button"
+                                aria-pressed={isPicked}
                                 onClick={() => {
                                   setAnswers((prev) => ({ ...prev, [q.id]: oIdx }));
                                   if (validationMsg) setValidationMsg('');
                                 }}
                                 className={`text-left rounded-xl border p-3.5 text-xs sm:text-[13px] leading-relaxed transition-all flex items-start gap-2.5 ${
                                   isPicked
-                                    ? 'border-[#146EBE] ring-2 ring-[#146EBE]/20 bg-[#146EBE]/10 dark:bg-sky-500/15 text-ink-950 dark:text-paper-50 font-semibold'
+                                    ? 'border-[#146EBE] ring-2 ring-[#146EBE]/25 bg-[#146EBE]/10 dark:bg-sky-500/15 text-ink-950 dark:text-paper-50 font-semibold'
                                     : 'border-paper-300 dark:border-ink-700 bg-white dark:bg-ink-950 text-ink-800 dark:text-paper-200 hover:border-[#146EBE]/60'
                                 }`}
                               >
@@ -932,33 +1145,56 @@ Provide:
                   {mode === 'deep' && (
                     <div
                       id={`autonomy-${sub.code}`}
-                      className="rounded-xl border border-paper-200 dark:border-ink-800 bg-white dark:bg-ink-950 p-4 space-y-2.5"
+                      className="scroll-mt-44 rounded-xl border border-paper-200 dark:border-ink-800 bg-white dark:bg-ink-950 p-4 space-y-3"
                     >
-                      <p className="text-xs font-bold text-ink-900 dark:text-paper-100">
-                        {tx({
-                          vi: `Mức độ tự chủ thực tế của bạn ở Năng lực ${sub.code} hiện đang ở bậc nào (theo thang 8 bậc Thông tư 02/2025)?`,
-                          en: `Which level best reflects your real-world autonomy in Competency ${sub.code} (Circular 02/2025 8-level scale)?`,
-                          zh: `在子能力 ${sub.code} 上，您目前的实际日常自主熟练度处于哪一级别（02/2025通告 8级量表）？`,
-                        })}
-                      </p>
-                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                      <div className="space-y-0.5">
+                        <p className="text-xs font-bold text-ink-900 dark:text-paper-100">
+                          {tx({
+                            vi: `Mức độ tự chủ thường ngày của bạn ở Năng lực ${sub.code} hiện phù hợp nhất với bậc nào?`,
+                            en: `Which level best describes your everyday autonomy in Competency ${sub.code}?`,
+                            zh: `在子能力 ${sub.code} 上，您目前的日常实际自主程度最贴近哪一级别？`,
+                          })}
+                        </p>
+                        <p className="text-[11px] text-ink-500">
+                          {tx({
+                            vi: 'Chọn mức bạn thực sự tự làm được ổn định hiện nay (Thang 8 bậc Thông tư 02/2025/TT-BGDĐT).',
+                            en: 'Select the level you consistently operate at today (Circular 02/2025 8-level autonomy scale).',
+                            zh: '请选择您目前能够稳定做到的真实自主等级（02/2025 通告 8 级标准）。',
+                          })}
+                        </p>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
                         {AUTONOMY_CHOICES.map((ch) => {
                           const active = selectedAutonomy === ch.level;
+                          const tierColor = PROFICIENCY_TIERS[ch.tier].badgeColor;
                           return (
                             <button
                               key={ch.level}
                               type="button"
+                              aria-pressed={active}
                               onClick={() => {
                                 setAutonomyRatings((prev) => ({ ...prev, [sub.code]: ch.level }));
                                 if (validationMsg) setValidationMsg('');
                               }}
-                              className={`px-2.5 py-2 rounded-lg border text-left text-[11.5px] leading-snug transition-colors ${
+                              className={`p-2.5 rounded-xl border text-left transition-all space-y-1 ${
                                 active
-                                  ? 'border-[#146EBE] bg-[#146EBE] text-white font-bold'
-                                  : 'border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 text-ink-700 dark:text-ink-300 hover:border-[#146EBE]'
+                                  ? 'border-[#146EBE] ring-2 ring-[#146EBE]/25 bg-[#146EBE]/10 dark:bg-sky-500/15'
+                                  : 'border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 hover:border-[#146EBE]/60'
                               }`}
                             >
-                              {pick(ch.short)}
+                              <div className="flex items-center justify-between gap-1.5">
+                                <span
+                                  className="px-1.5 py-0.5 rounded text-[10px] font-bold text-white"
+                                  style={{ backgroundColor: tierColor }}
+                                >
+                                  {pick(ch.badge)}
+                                </span>
+                                {active && <CheckCircle2 className="w-3.5 h-3.5 text-[#146EBE] shrink-0" />}
+                              </div>
+                              <p className="text-[11.5px] leading-snug text-ink-800 dark:text-paper-200 font-medium">
+                                {pick(ch.short)}
+                              </p>
                             </button>
                           );
                         })}
@@ -980,19 +1216,32 @@ Provide:
               setActiveDomainIdx((i) => Math.max(0, i - 1));
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-paper-300 dark:border-ink-700 text-xs font-bold disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-paper-300 dark:border-ink-700 bg-white dark:bg-ink-950 text-xs font-bold disabled:opacity-40"
           >
             <ChevronLeft className="w-4 h-4" />
             {tx({ vi: 'Miền trước', en: 'Previous Domain', zh: '上一能力域' })}
           </button>
 
-          <span className="text-xs text-ink-500 font-semibold">
-            {tx({
-              vi: `Đã hoàn thành ${completedSteps}/${totalRequiredSteps} mục`,
-              en: `Completed ${completedSteps}/${totalRequiredSteps} items`,
-              zh: `已完成 ${completedSteps}/${totalRequiredSteps} 项`,
-            })}
-          </span>
+          <div className="text-xs font-semibold text-center">
+            {isActiveDomainComplete ? (
+              <span className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400">
+                <CheckCircle2 className="w-4 h-4" />
+                {tx({
+                  vi: `Đã hoàn thành trọn vẹn Miền ${activeDomain.roman} (${activeDomainProg.done}/${activeDomainProg.total})`,
+                  en: `Domain ${activeDomain.roman} complete (${activeDomainProg.done}/${activeDomainProg.total})`,
+                  zh: `已完成能力域 ${activeDomain.roman}（${activeDomainProg.done}/${activeDomainProg.total}）`,
+                })}
+              </span>
+            ) : (
+              <span className="text-ink-500">
+                {tx({
+                  vi: `Tổng tiến độ: ${completedSteps}/${totalRequiredSteps} mục`,
+                  en: `Overall progress: ${completedSteps}/${totalRequiredSteps} items`,
+                  zh: `总进度：已完成 ${completedSteps}/${totalRequiredSteps} 项`,
+                })}
+              </span>
+            )}
+          </div>
 
           {activeDomainIdx < COMPETENCE_DOMAINS.length - 1 ? (
             <button
@@ -1001,7 +1250,7 @@ Provide:
                 setActiveDomainIdx((i) => Math.min(COMPETENCE_DOMAINS.length - 1, i + 1));
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-bold"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-bold shadow-xs"
             >
               {tx({ vi: 'Tiếp tục Miền kế tiếp', en: 'Next Domain', zh: '下一能力域' })}
               <ChevronRight className="w-4 h-4" />
@@ -1036,6 +1285,11 @@ Provide:
       ? evaluation.competencies
       : evaluation.competencies.filter((c) => c.meta.domainId === detailDomainFilter);
 
+  const visibleReviewQuestions =
+    detailDomainFilter === 'ALL'
+      ? questions
+      : questions.filter((q) => q.domainId === detailDomainFilter);
+
   return (
     <div className="w-full px-4 sm:px-6 lg:px-8 py-6 space-y-7">
       {/* Top Action & Privacy Bar */}
@@ -1044,7 +1298,7 @@ Provide:
           <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
           <span>
             {tx({
-              vi: 'Báo cáo được tính toán trực tiếp trên máy bạn — VNEconomics không lưu kết quả này. Hãy tải tệp báo cáo về máy trước khi đóng trang.',
+              vi: 'Báo cáo được tính toán trực tiếp trên trình duyệt của bạn — VNEconomics không lưu kết quả này. Hãy tải tệp báo cáo về máy trước khi đóng trang.',
               en: 'Computed strictly in your browser — VNEconomics does not store this report. Download your preferred file before closing the tab.',
               zh: '报告已在您的浏览器本地生成，VNEconomics 不保存任何副本，请在关闭页面前下载文件妥善留存。',
             })}
@@ -1057,7 +1311,7 @@ Provide:
             onClick={() => setStage('assess')}
             className="px-3 py-1.5 rounded-lg border border-paper-300 dark:border-ink-700 bg-white dark:bg-ink-900 text-xs font-semibold hover:border-[#146EBE]"
           >
-            {tx({ vi: 'Xem / Sửa câu trả lời', en: 'Review Answers', zh: '查看/修改作答' })}
+            {tx({ vi: 'Xem / Điều chỉnh câu trả lời', en: 'Edit Answers', zh: '查看/调整作答' })}
           </button>
           <button
             type="button"
@@ -1077,7 +1331,7 @@ Provide:
             <span className="text-xs font-bold uppercase tracking-wider text-amber-300">
               {tx({
                 vi: 'Hồ sơ Chẩn đoán Năng lực số Cá nhân • Thông tư 02/2025/TT-BGDĐT',
-                en: 'Individual Digital Competence Report • Circular 02/2025/TT-BGDDT',
+                en: 'Individual Digital Competence Profile • Circular 02/2025/TT-BGDDT',
                 zh: '个人数字能力诊断报告 • 第 02/2025/TT-BGDDT 号通告标准',
               })}
             </span>
@@ -1105,7 +1359,7 @@ Provide:
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
           <div className="rounded-xl bg-white/10 border border-white/15 p-3.5">
             <div className="text-[11px] text-sky-200">
-              {tx({ vi: 'Bậc năng lực tổng thể', en: 'Overall Level', zh: '综合评定级别' })}
+              {tx({ vi: 'Bậc năng lực hiện tại', en: 'Current Placed Level', zh: '当前评定级别' })}
             </div>
             <div className="text-xl sm:text-2xl font-bold text-amber-300 tabular-nums mt-0.5">
               {tx({
@@ -1121,15 +1375,15 @@ Provide:
 
           <div className="rounded-xl bg-white/10 border border-white/15 p-3.5">
             <div className="text-[11px] text-sky-200">
-              {tx({ vi: 'Điểm chuẩn hóa', en: 'Normalized Score', zh: '标准化总分' })}
+              {tx({ vi: 'Chỉ số chuẩn hóa', en: 'Normalized Index', zh: '标准化指数' })}
             </div>
             <div className="text-xl sm:text-2xl font-bold tabular-nums mt-0.5">
               {evaluation.overallScore100}/100
             </div>
             <div className="text-[11px] text-sky-100 mt-0.5">
               {evaluation.mode === 'deep'
-                ? tx({ vi: '48 tình huống + tự chủ', en: '48 items + autonomy', zh: '48题 + 自主度校准' })
-                : tx({ vi: '24 tình huống cốt lõi', en: '24 core scenarios', zh: '24道核心情境题' })}
+                ? tx({ vi: '48 thói quen + tự chủ', en: '48 habits + autonomy', zh: '48题 + 自主度校准' })
+                : tx({ vi: '24 thói quen cốt lõi', en: '24 core habits', zh: '24道核心习惯情境' })}
             </div>
           </div>
 
@@ -1163,7 +1417,76 @@ Provide:
             </div>
           </div>
         </div>
+
+        {/* Live Target Benchmark Switcher right on Result Page */}
+        <div className="pt-3 border-t border-white/15 flex flex-wrap items-center justify-between gap-2.5 text-xs">
+          <span className="text-sky-100 font-semibold">
+            {tx({
+              vi: 'Đổi nhanh nhóm đối chiếu chuẩn mục tiêu:',
+              en: 'Switch target benchmark profile instantly:',
+              zh: '实时切换对标群体参考标准：',
+            })}
+          </span>
+          <div className="flex flex-wrap gap-1.5">
+            {LEARNER_PROFILES.map((p) => {
+              const active = p.id === profileId;
+              return (
+                <button
+                  key={p.id}
+                  type="button"
+                  onClick={() => setProfileId(p.id)}
+                  className={`px-3 py-1 rounded-lg font-bold transition-colors ${
+                    active
+                      ? 'bg-amber-400 text-ink-950'
+                      : 'bg-white/10 hover:bg-white/20 text-white border border-white/15'
+                  }`}
+                >
+                  {pick(p.name)}
+                </button>
+              );
+            })}
+          </div>
+        </div>
       </header>
+
+      {/* Self-Calibration Insight (Deep Mode Only) */}
+      {evaluation.mode === 'deep' && (
+        <section className="rounded-2xl border border-indigo-300/70 dark:border-indigo-800/70 bg-indigo-50/50 dark:bg-indigo-950/20 p-5 space-y-2.5">
+          <h2 className="font-serif text-base sm:text-lg font-bold text-ink-950 dark:text-paper-50 flex items-center gap-2">
+            <Sparkles className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
+            {tx({
+              vi: 'Góc nhìn Hiệu chỉnh: Tự đánh giá Mức tự chủ vs. Thói quen Xử lý Tình huống',
+              en: 'Self-Calibration Insight: Perceived Autonomy vs. Situational Habits',
+              zh: '自我认知校准：主观自主度评估 vs. 实际日常情境习惯',
+            })}
+          </h2>
+          <p className="text-xs sm:text-sm text-ink-700 dark:text-ink-300 leading-relaxed">
+            {tx({
+              vi: `Trên tổng số 24 năng lực thành phần: có ${
+                24 - evaluation.calibrationSummary.overestimatedCount - evaluation.calibrationSummary.underestimatedCount
+              } năng lực có mức tự tin khớp sát với thói quen thực hành; ${
+                evaluation.calibrationSummary.underestimatedCount
+              } năng lực bạn đang thực hành tốt hơn mức tự đánh giá ban đầu; và ${
+                evaluation.calibrationSummary.overestimatedCount
+              } năng lực bạn đánh giá mức tự chủ cao hơn thói quen xử lý tình huống hiện tại. Thuật toán đã kết hợp hài hòa cả hai chiều để định bậc khách quan nhất.`,
+              en: `Across 24 sub-competencies: ${
+                24 - evaluation.calibrationSummary.overestimatedCount - evaluation.calibrationSummary.underestimatedCount
+              } showed close alignment between self-rated autonomy and situational habits; ${
+                evaluation.calibrationSummary.underestimatedCount
+              } showed stronger practical habits than initial self-rating; and ${
+                evaluation.calibrationSummary.overestimatedCount
+              } showed higher perceived autonomy than current routine execution. Both signals are balanced for fair placement.`,
+              zh: `在全部 24 项子能力中：有 ${
+                24 - evaluation.calibrationSummary.overestimatedCount - evaluation.calibrationSummary.underestimatedCount
+              } 项的自主度自评与日常情境习惯高度一致；${
+                evaluation.calibrationSummary.underestimatedCount
+              } 项的实际操作习惯优于初步自我评估；${
+                evaluation.calibrationSummary.overestimatedCount
+              } 项的主观自主度高于当前日常情境习惯。系统已综合双向信号客观定级。`,
+            })}
+          </p>
+        </section>
+      )}
 
       {/* Radar Chart + 6 Domains Breakdown */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -1267,7 +1590,7 @@ Provide:
         <div className="rounded-2xl border border-emerald-300/70 dark:border-emerald-900 bg-emerald-50/40 dark:bg-emerald-950/20 p-5 space-y-3">
           <h2 className="font-serif text-lg font-bold text-emerald-950 dark:text-emerald-200 flex items-center gap-2">
             <TrendingUp className="w-5 h-5 text-emerald-600" />
-            {tx({ vi: 'Điểm mạnh nổi bật của bạn', en: 'Your Top Demonstrated Strengths', zh: '您的突出优势子能力' })}
+            {tx({ vi: 'Thói quen năng lực vững vàng nhất', en: 'Your Strongest Digital Habits', zh: '您当前最扎实的优势子能力' })}
           </h2>
           <ul className="space-y-2.5">
             {evaluation.strengths.map((c) => (
@@ -1297,9 +1620,9 @@ Provide:
           <h2 className="font-serif text-lg font-bold text-amber-950 dark:text-amber-200 flex items-center gap-2">
             <Compass className="w-5 h-5 text-amber-600" />
             {tx({
-              vi: 'Năng lực ưu tiên bồi dưỡng trước',
-              en: 'Priority Gaps to Strengthen First',
-              zh: '建议优先补强的重点短板',
+              vi: 'Năng lực ưu tiên bồi dưỡng tiếp theo',
+              en: 'Priority Areas to Strengthen Next',
+              zh: '建议优先进阶的重点子能力',
             })}
           </h2>
           <ul className="space-y-2.5">
@@ -1340,9 +1663,9 @@ Provide:
           </h2>
           <p className="text-xs sm:text-sm text-ink-600 dark:text-ink-400">
             {tx({
-              vi: 'Lộ trình được sắp xếp theo thứ tự ưu tiên từ kết quả bài làm của bạn và đối chiếu chuẩn đầu ra Thông tư 02/2025/TT-BGDĐT.',
-              en: 'Sequenced dynamically from your gap profile and mapped to Circular 02/2025/TT-BGDDT next-level outcomes.',
-              zh: '基于您的诊断差距动态编排，并严格对标第 02/2025/TT-BGDDT 号通告下一等级能力要求。',
+              vi: 'Lộ trình được sắp xếp theo thứ tự ưu tiên từ thói quen hiện tại của bạn và đối chiếu chuẩn đầu ra Thông tư 02/2025/TT-BGDĐT.',
+              en: 'Sequenced dynamically from your current habit baseline and mapped to Circular 02/2025/TT-BGDDT next-level outcomes.',
+              zh: '基于您的当前习惯起点动态编排，并严格对标第 02/2025/TT-BGDDT 号通告下一等级能力要求。',
             })}
           </p>
         </div>
@@ -1432,7 +1755,7 @@ Provide:
         </div>
       </section>
 
-      {/* Full 24 Sub-Competencies Table */}
+      {/* Full 24 Sub-Competencies Table + Collapsible Habit Reflection Review */}
       <section className="rounded-2xl border border-paper-300 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 p-5 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="font-serif text-lg sm:text-xl font-bold text-ink-950 dark:text-paper-50">
@@ -1477,9 +1800,9 @@ Provide:
             <thead>
               <tr className="border-b border-paper-200 dark:border-ink-800 bg-paper-100 dark:bg-ink-900 text-ink-700 dark:text-ink-300">
                 <th className="p-3 font-bold">{tx({ vi: 'Năng lực thành phần', en: 'Sub-Competency', zh: '子能力' })}</th>
-                <th className="p-3 font-bold whitespace-nowrap">{tx({ vi: 'Bậc đạt', en: 'Level', zh: '当前级别' })}</th>
-                <th className="p-3 font-bold whitespace-nowrap">{tx({ vi: 'Mục tiêu', en: 'Target', zh: '目标' })}</th>
-                <th className="p-3 font-bold">{tx({ vi: 'Chuẩn đầu ra bậc kế tiếp & Hành động gợi ý', en: 'Next-Level Descriptor & Suggested Action', zh: '下一级标准与改进建议' })}</th>
+                <th className="p-3 font-bold whitespace-nowrap">{tx({ vi: 'Bậc hiện tại', en: 'Current Level', zh: '当前级别' })}</th>
+                <th className="p-3 font-bold whitespace-nowrap">{tx({ vi: 'Mục tiêu nhóm', en: 'Target', zh: '目标标准' })}</th>
+                <th className="p-3 font-bold">{tx({ vi: 'Chuẩn đầu ra bậc kế tiếp & Hành động rèn luyện', en: 'Next-Level Descriptor & Suggested Action', zh: '下一级标准与进阶建议' })}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-paper-200 dark:divide-ink-800">
@@ -1500,8 +1823,21 @@ Provide:
                     </span>
                     <div className="text-[11px] text-ink-500 tabular-nums mt-1">{c.score100}/100</div>
                   </td>
-                  <td className="p-3 whitespace-nowrap font-semibold tabular-nums">
-                    {tx({ vi: `Bậc ${c.targetLevel}/8`, en: `Lv ${c.targetLevel}/8`, zh: `第${c.targetLevel}/8级` })}
+                  <td className="p-3 whitespace-nowrap">
+                    <div className="font-semibold tabular-nums">
+                      {tx({ vi: `Bậc ${c.targetLevel}/8`, en: `Lv ${c.targetLevel}/8`, zh: `第${c.targetLevel}/8级` })}
+                    </div>
+                    <span
+                      className={`inline-block mt-1 px-1.5 py-0.5 rounded text-[10px] font-bold ${
+                        c.gap <= 0
+                          ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                          : 'bg-amber-500/15 text-amber-800 dark:text-amber-300'
+                      }`}
+                    >
+                      {c.gap <= 0
+                        ? tx({ vi: 'Đạt chuẩn', en: 'On Target', zh: '已达标' })
+                        : tx({ vi: `Cần +${c.gap} bậc`, en: `Gap -${c.gap}`, zh: `差 ${c.gap} 级` })}
+                    </span>
                   </td>
                   <td className="p-3 min-w-[18rem] space-y-1">
                     <div className="text-ink-800 dark:text-paper-200">{pick(c.nextTargetDescriptor)}</div>
@@ -1511,6 +1847,96 @@ Provide:
               ))}
             </tbody>
           </table>
+        </div>
+
+        {/* Collapsible Habit Reflection & Next-Tier Growth Mirror */}
+        <div className="pt-2">
+          <button
+            type="button"
+            onClick={() => setShowAnswerReview((v) => !v)}
+            className="w-full flex items-center justify-between gap-3 rounded-xl border border-paper-300 dark:border-ink-700 bg-white dark:bg-ink-950 px-4 py-3 text-xs sm:text-sm font-bold text-ink-900 dark:text-paper-100 hover:border-[#146EBE] transition-colors"
+          >
+            <span>
+              {tx({
+                vi: `Xem lại thói quen bạn đã chọn & Gợi ý bước chuyển lên trình độ kế tiếp (${visibleReviewQuestions.length} tình huống)`,
+                en: `Review your selected habits & next-tier habit progression (${visibleReviewQuestions.length} scenarios)`,
+                zh: `回顾您所选的日常习惯及迈向下一阶段的习惯升级对照（${visibleReviewQuestions.length} 个情境）`,
+              })}
+            </span>
+            {showAnswerReview ? <ChevronUp className="w-4 h-4 shrink-0" /> : <ChevronDown className="w-4 h-4 shrink-0" />}
+          </button>
+
+          {showAnswerReview && (
+            <div className="mt-3 space-y-3">
+              {visibleReviewQuestions.map((q) => {
+                const pickedIdx = answers[q.id];
+                const pickedOpt = typeof pickedIdx === 'number' ? q.options[pickedIdx] : undefined;
+                const pickedTierId = pickedOpt ? WEIGHT_TO_TIER_ID[pickedOpt.tierWeight] : 'foundation';
+                const pickedTier = PROFICIENCY_TIERS[pickedTierId];
+                const nextOpt =
+                  pickedOpt && pickedOpt.tierWeight < 4
+                    ? q.options.find((o) => o.tierWeight === pickedOpt.tierWeight + 1)
+                    : undefined;
+
+                return (
+                  <div
+                    key={q.id}
+                    className="rounded-xl border border-paper-200 dark:border-ink-800 bg-white dark:bg-ink-950 p-4 space-y-2.5 text-xs"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-mono font-bold text-[#146EBE] dark:text-sky-400">
+                        {tx({
+                          vi: `Năng lực ${q.competencyCode}`,
+                          en: `Competency ${q.competencyCode}`,
+                          zh: `子能力 ${q.competencyCode}`,
+                        })}
+                      </span>
+                      <span
+                        className="px-2 py-0.5 rounded text-[11px] font-bold text-white"
+                        style={{ backgroundColor: pickedTier.badgeColor }}
+                      >
+                        {tx({
+                          vi: `Thói quen hiện tại: Trình độ ${pickedTier.name.vi}`,
+                          en: `Current habit: ${pickedTier.name.en} Tier`,
+                          zh: `当前习惯定位：${pickedTier.name.zh}`,
+                        })}
+                      </span>
+                    </div>
+
+                    <p className="font-semibold text-ink-950 dark:text-paper-50 leading-relaxed">
+                      {pick(q.scenario)}
+                    </p>
+
+                    {pickedOpt && (
+                      <div className="rounded-lg bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-900/60 p-3 space-y-1">
+                        <div className="font-bold text-[#146EBE] dark:text-sky-300">
+                          {tx({ vi: 'Mô tả bạn đã chọn:', en: 'Your selected current habit:', zh: '您选择的当前日常做法：' })}
+                        </div>
+                        <p className="text-ink-800 dark:text-paper-200 leading-relaxed">{pick(pickedOpt.text)}</p>
+                      </div>
+                    )}
+
+                    {nextOpt && (
+                      <div className="rounded-lg bg-emerald-50/60 dark:bg-emerald-950/25 border border-emerald-200 dark:border-emerald-900/60 p-3 space-y-1">
+                        <div className="font-bold text-emerald-800 dark:text-emerald-300">
+                          {tx({
+                            vi: 'Thói quen ở trình độ kế tiếp để bạn tham khảo nâng cấp:',
+                            en: 'Next-tier habit reference for progressive growth:',
+                            zh: '下一阶段进阶习惯参考：',
+                          })}
+                        </div>
+                        <p className="text-ink-800 dark:text-paper-200 leading-relaxed">{pick(nextOpt.text)}</p>
+                      </div>
+                    )}
+
+                    <p className="text-[11.5px] text-ink-500 dark:text-ink-400 leading-relaxed">
+                      {pick(q.rationale)}
+                    </p>
+                  </div>
+                );
+              })}
+            </div>
+          )}
         </div>
       </section>
 
