@@ -127,6 +127,17 @@ export const SIM_MENU_ITEMS: SimMenuEntry[] = [
     accentColor: '#0E7490',
   },
   {
+    slug: 'tinh-huong-dau-tu',
+    to: '/mo-phong/tinh-huong-dau-tu/',
+    titleVi: 'La bàn Tình huống Đầu tư Cá nhân',
+    titleEn: 'Personal Investment Scenario Compass',
+    titleZh: '个人投资情景罗盘',
+    descVi: '12+2 kênh đầu tư VN: chọn lãi suất, vàng, lạm phát, tỷ giá tăng/giảm (đơn lẻ & tổ hợp), cá nhân hóa theo nợ vay & quỹ khẩn cấp',
+    descEn: '12+2 Vietnam channels: test rising/falling rates, gold, inflation & FX (single or combined), personalized by debt & emergency fund',
+    descZh: '越南 12+2 投资渠道：利率、黄金、通胀与汇率单选或组合模拟，结合债务与应急基金个性化调整',
+    accentColor: '#0F766E',
+  },
+  {
     slug: 'khoi-nghiep-goi-von',
     to: '/mo-phong/khoi-nghiep-goi-von/',
     titleVi: 'Phòng Thí nghiệm Khởi nghiệp & Gọi vốn',
@@ -347,7 +358,7 @@ export const SIM_MENU_GROUPS: SimMenuGroup[] = [
     titleVi: 'Kinh tế & Tài chính',
     titleEn: 'Economics & Finance',
     titleZh: '经济与金融',
-    slugs: ['tai-chinh-ca-nhan', 'kinh-te-hoc-hanh-vi', 'an-toan-so', 'san-vi-mo', 'chinh-sach-tien-te', 'kinh-te-nen-tang', 'ly-thuyet-tro-choi-dau-gia', 'khoi-nghiep-goi-von'],
+    slugs: ['tai-chinh-ca-nhan', 'tinh-huong-dau-tu', 'kinh-te-hoc-hanh-vi', 'an-toan-so', 'san-vi-mo', 'chinh-sach-tien-te', 'kinh-te-nen-tang', 'ly-thuyet-tro-choi-dau-gia', 'khoi-nghiep-goi-von'],
   },
   {
     id: 'academic',

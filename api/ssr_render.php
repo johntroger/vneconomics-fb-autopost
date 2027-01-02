@@ -1310,6 +1310,42 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             $schemas[] = ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => $faqEntities];
         }
     }
+    // 4d4b. La bàn Tình huống Đầu tư Cá nhân (/mo-phong/tinh-huong-dau-tu/).
+    elseif (count($segments) >= 2 && $segments[0] === 'mo-phong' && $segments[1] === 'tinh-huong-dau-tu') {
+        $li = $isZh ? 2 : ($isEn ? 1 : 0);
+        $L = static fn(string $vi, string $en, string $zh): string => [$vi, $en, $zh][$li];
+        $escS = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
+        $scUrl = $baseUrl . $localePrefix . '/mo-phong/tinh-huong-dau-tu/';
+        $title = $L(
+            'Mô phỏng Tình huống Đầu tư Cá nhân: Lãi suất, Vàng, Lạm phát, Tỷ giá | VNEconomics',
+            'Personal Investment Scenario Simulator: Rates, Gold, Inflation & FX | VNEconomics',
+            '个人投资情景模拟器：利率、黄金、通胀与汇率 | VNEconomics'
+        );
+        $desc = $L(
+            'La bàn chiến thuật cho nhà đầu tư cá nhân Việt Nam: chọn tình huống đơn lẻ hoặc ghép tổ hợp (lãi suất, vàng, lạm phát, tỷ giá, chứng khoán, tín dụng) để xem nên tăng/giảm kênh nào trong 12 kênh đầu tư, cá nhân hóa theo nợ vay và quỹ khẩn cấp dựa trên cơ sở lý thuyết kinh tế – tài chính.',
+            'A tactical compass for Vietnamese individual investors: pick single or combined macro scenarios (rates, gold, inflation, USD/VND, equities, credit) to see what to overweight or underweight across 12 channels, personalized by debt and emergency fund and grounded in economic theory.',
+            '面向越南个人投资者的战术罗盘：选择单一或组合宏观情景（利率、黄金、通胀、汇率、股市、信贷），查看 12 类投资渠道应增配或减配的方向，并结合债务与应急基金个性化调整及经济学理论传导解释。'
+        );
+        $h1 = $L('Mô phỏng Tình huống Đầu tư Cá nhân', 'Personal Investment Scenario Simulator', '个人投资情景模拟器');
+        $bodyHtml = '<section><h1>' . $escS($h1) . '</h1><p>' . $escS($desc) . '</p>'
+            . '<h2>' . $escS($L('12 Kênh Đầu tư Cá nhân tại Việt Nam + 2 Hành động Bảng cân đối', '12 Vietnam Personal Investment Channels + 2 Balance-Sheet Actions', '越南 12 类个人投资渠道 + 2 项资产负债表行动')) . '</h2>'
+            . '<ul><li>' . $escS($L('Thanh khoản & Thu nhập cố định: Tiền gửi ngắn hạn / MMF (1–6T), Tiền gửi dài hạn (12–36T), Trái phiếu & Quỹ mở Trái phiếu.', 'Liquidity & Fixed Income: Short Deposits/MMF, Long Deposits, Bond Funds.', '流动性与固收：短期存款/货基、长期定存、债券基金。')) . '</li>'
+            . '<li>' . $escS($L('Chứng khoán VN: Quỹ mở & ETF nội địa (VN30…), Cổ phiếu Phòng thủ & Cổ tức (Net Cash), Cổ phiếu Tăng trưởng & Chu kỳ.', 'Vietnamese Equities: Domestic ETFs/Mutual Funds, Defensive Dividend Stocks, Growth & Cyclical Stocks.', '越南股票：指数 ETF、高息防御股、成长周期股。')) . '</li>'
+            . '<li>' . $escS($L('Tài sản thực & Tích trữ: Vàng (9999/SJC), Ngoại tệ mạnh (USD/EUR/JPY), BĐS Dòng tiền / Cho thuê, BĐS Đất nền.', 'Real Assets: Gold (9999/SJC), Major FX, Cash-Flow Real Estate, Land Plots.', '实物资产：黄金、强势外币、收租房产、土地。')) . '</li>'
+            . '<li>' . $escS($L('Thay thế & Hành động cá nhân: Bạc tích trữ & Hàng hóa, Crypto (BTC/ETH), Trả trước gốc nợ vay thả nổi và Đầu tư Vốn con người.', 'Alternatives & Personal Actions: Physical Silver/Commodities, Crypto, Floating-Debt Prepayment and Human Capital.', '另类与个人行动：实物白银/商品、加密货币、提前还贷与人力资本。')) . '</li></ul>'
+            . '<p><a href="' . $escS($baseUrl . $localePrefix . '/mo-phong/tai-chinh-ca-nhan/') . '">' . $escS($L('Phòng Thí nghiệm Tài chính cá nhân →', 'Personal Finance Lab →', '个人理财实验室 →')) . '</a> · '
+            . '<a href="' . $escS($baseUrl . $localePrefix . '/mo-phong/san-vi-mo/') . '">' . $escS($L('Phòng Định lượng & Danh mục Vĩ mô →', 'Macro Portfolio Lab →', '量化宏观组合实验室 →')) . '</a></p></section>';
+        $schemas[] = [
+            '@context' => 'https://schema.org',
+            '@type' => 'LearningResource',
+            'name' => $h1,
+            'description' => $desc,
+            'url' => $scUrl,
+            'learningResourceType' => 'Interactive simulation',
+            'isAccessibleForFree' => true,
+            'provider' => ['@type' => 'Organization', 'name' => 'VNEconomics', 'url' => $baseUrl . '/'],
+        ];
+    }
     // 4d5. Phòng Vận hành Thương mại điện tử (/mo-phong/van-hanh-thuong-mai-dien-tu/ và từng bài).
     // Nội dung sinh từ src/features/sim/ecomops/opContent.ts bằng `npm run sync:ecom-ops-ssr`.
     elseif (count($segments) >= 2 && $segments[0] === 'mo-phong' && $segments[1] === 'van-hanh-thuong-mai-dien-tu') {
@@ -1990,6 +2026,7 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             '/mo-phong/dao-drep/' => ['DAO & DRep', 'DAO & DRep Lab', 'DAO 与 DRep 实验室', 7],
             '/mo-phong/tokenomics/' => ['Tokenomics', 'Tokenomics Lab', '代币经济学实验室', 8],
             '/mo-phong/tai-chinh-ca-nhan/' => ['Tài chính cá nhân', 'Personal Finance Lab', '个人理财实验室', 8],
+            '/mo-phong/tinh-huong-dau-tu/' => ['La bàn Tình huống Đầu tư Cá nhân', 'Personal Investment Scenario Compass', '个人投资情景罗盘', 14],
             '/mo-phong/an-toan-so/' => ['An toàn số & Chống lừa đảo', 'Digital Safety & Scam Lab', '数字安全与反诈实验室', 8],
             '/mo-phong/khoi-nghiep-goi-von/' => ['Khởi nghiệp & Gọi vốn', 'Startup & Fundraising Lab', '创业与融资实验室', 8],
             '/mo-phong/san-vi-mo/' => ['Danh mục Vĩ mô', 'Macro Portfolio Lab', '宏观组合实验室', 7],
