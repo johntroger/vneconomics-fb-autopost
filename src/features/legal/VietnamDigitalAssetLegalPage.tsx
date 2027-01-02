@@ -48,11 +48,13 @@ import {
 import { CitationBadge, VbplDownloadLink } from './LegalCitationLinks.tsx';
 import { PersonalLegalView } from './PersonalLegalView.tsx';
 import { OrganizationLegalView } from './OrganizationLegalView.tsx';
+import { PersonalTransitionGuideView } from './PersonalTransitionGuideView.tsx';
 import { resolvePrimaryVbpl, VBPL_FILES } from './vbplRegistry.ts';
 
 type LegalSectionKey =
   | 'overview'
   | 'personal'
+  | 'transition'
   | 'organization'
   | 'numbers'
   | 'documents'
@@ -89,6 +91,15 @@ const LEGAL_SECTIONS: SectionMeta[] = [
     titleEn: 'For Individuals',
     titleZh: '个人投资者专栏',
     accentColor: '#0284C7',
+  },
+  {
+    key: 'transition',
+    slug: 'lo-trinh-chuyen-doi-ca-nhan',
+    path: '/phap-ly-tai-san-so/lo-trinh-chuyen-doi-ca-nhan/',
+    titleVi: 'Cá nhân: Trước & Sau 24/06/2027',
+    titleEn: 'Individuals: Before & After Jun 24, 2027',
+    titleZh: '个人过渡期：2027年6月24日前后对比',
+    accentColor: '#D97706',
   },
   {
     key: 'organization',
@@ -656,9 +667,10 @@ export const VietnamDigitalAssetLegalPage: React.FC = () => {
         )}
 
         {/* ============================================================
-            SECTION 1A: CHUYÊN MỤC DÀNH CHO CÁ NHÂN & TỔ CHỨC
+            SECTION 1A: CHUYÊN MỤC DÀNH CHO CÁ NHÂN, CHUYỂN ĐỔI 24/06/2027 & TỔ CHỨC
             ============================================================ */}
         {activeSection === 'personal' && <PersonalLegalView />}
+        {activeSection === 'transition' && <PersonalTransitionGuideView />}
         {activeSection === 'organization' && <OrganizationLegalView />}
 
         {/* ============================================================

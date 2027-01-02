@@ -177,6 +177,7 @@ export interface NewsMenuLink {
 
 export const FEATURED_KNOWLEDGE_LINKS: NewsMenuLink[] = [
   { to: '/phap-ly-tai-san-so/ca-nhan/', color: '#0284C7', vi: 'Pháp lý Tài sản số — Cá nhân', en: 'VN Digital Asset Law — Individuals', zh: '越南数字资产法律 — 个人专栏' },
+  { to: '/phap-ly-tai-san-so/lo-trinh-chuyen-doi-ca-nhan/', color: '#D97706', vi: 'Cá nhân: Trước & Sau 24/06/2027', en: 'Individuals: Before & After Jun 24, 2027', zh: '个人过渡期：2027年6月24日前后' },
   { to: '/phap-ly-tai-san-so/to-chuc/', color: '#0F766E', vi: 'Pháp lý Tài sản số — Tổ chức', en: 'VN Digital Asset Law — Organizations', zh: '越南数字资产法律 — 机构专栏' },
 ];
 

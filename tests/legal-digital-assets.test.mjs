@@ -137,6 +137,7 @@ test('Routes, Sitemap, and SSR include Personal, Organization, and all 9 legal s
   for (const slug of [
     '/phap-ly-tai-san-so/',
     '/phap-ly-tai-san-so/ca-nhan/',
+    '/phap-ly-tai-san-so/lo-trinh-chuyen-doi-ca-nhan/',
     '/phap-ly-tai-san-so/to-chuc/',
     '/phap-ly-tai-san-so/con-so-mo-phong/',
     '/phap-ly-tai-san-so/he-thong-van-ban/',
@@ -148,5 +149,12 @@ test('Routes, Sitemap, and SSR include Personal, Organization, and all 9 legal s
     assert.ok(sitemapSrc.includes(`'${slug}'`), `Sitemap missing ${slug}`);
   }
   assert.ok(ssrSrc.includes("'ca-nhan'"));
+  assert.ok(ssrSrc.includes("'lo-trinh-chuyen-doi-ca-nhan'"));
   assert.ok(ssrSrc.includes("'to-chuc'"));
+  const transitionViewSrc = fs.readFileSync(
+    path.join(ROOT, 'src/features/legal/PersonalTransitionGuideView.tsx'),
+    'utf8',
+  );
+  assert.ok(transitionViewSrc.includes('2026-12-24'));
+  assert.ok(transitionViewSrc.includes('2027-06-24'));
 });

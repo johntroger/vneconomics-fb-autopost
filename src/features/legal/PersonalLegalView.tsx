@@ -1,7 +1,10 @@
 import React, { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   AlertTriangle,
+  ArrowRight,
   Calculator,
+  CalendarClock,
   CheckCircle2,
   Clock,
   Download,
@@ -103,6 +106,21 @@ export const PersonalLegalView: React.FC = () => {
           ]}
           label="Văn bản gốc cá nhân cần đọc:"
         />
+
+        <Link
+          to="/phap-ly-tai-san-so/lo-trinh-chuyen-doi-ca-nhan/"
+          className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl border border-amber-400/80 dark:border-amber-700 bg-amber-50/90 dark:bg-amber-950/35 px-4 py-3 text-xs hover:border-amber-600 transition-colors"
+        >
+          <span className="flex items-center gap-2 text-amber-950 dark:text-amber-200 font-semibold">
+            <CalendarClock className="w-4 h-4 text-amber-700 dark:text-amber-400 shrink-0" />
+            <span>
+              <strong>Chuyên mục đặc biệt:</strong> Sàn SCEX cấp phép ngày <strong>24/12/2026</strong> → Hành vi nào được phép / bị cấm sau mốc 06 tháng (<strong>24/06/2027</strong>)? Tự rà soát ngay!
+            </span>
+          </span>
+          <span className="inline-flex items-center gap-1 font-bold text-amber-800 dark:text-amber-300 shrink-0">
+            Mở bảng đối chiếu 12 hành vi <ArrowRight className="w-3.5 h-3.5" />
+          </span>
+        </Link>
       </section>
 
       {/* Khối 1: Quyền lợi pháp lý & Những điều BẮT BUỘC biết theo tư cách cư trú */}
