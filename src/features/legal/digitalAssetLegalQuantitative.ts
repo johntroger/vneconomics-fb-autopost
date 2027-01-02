@@ -966,8 +966,8 @@ export function diagnoseLegalRiskAndAml(input: RiskDiagnosisInput): RiskDiagnosi
       citations: [
         tx({
           vi: 'Nghị định 284/2026/NĐ-CP (hiệu lực 01/09/2026)',
-          en: 'Decree 284/2026/NĐ-CP (effective 01/09/2026)',
-          zh: '第284/2026/NĐ-CP号议定（2026年09月01日生效）',
+          en: 'Decree 284/2026/ND-CP (effective 01/09/2026)',
+          zh: '第284/2026/ND-CP号议定（2026年09月01日生效）',
         }),
       ],
     };
@@ -1003,7 +1003,7 @@ export function diagnoseLegalRiskAndAml(input: RiskDiagnosisInput): RiskDiagnosi
       criminalExposureText: null,
       amlFlags,
       citations: [
-        tx({ vi: 'Nghị định 284/2026/NĐ-CP', en: 'Decree 284/2026/NĐ-CP', zh: '第284/2026/NĐ-CP号议定' }),
+        tx({ vi: 'Nghị định 284/2026/NĐ-CP', en: 'Decree 284/2026/ND-CP', zh: '第284/2026/ND-CP号议定' }),
         tx({ vi: 'Nghị quyết 05/2025/NQ-CP', en: 'Resolution 05/2025/NQ-CP', zh: '第05/2025/NQ-CP号决议' }),
       ],
     };
@@ -1038,7 +1038,7 @@ export function diagnoseLegalRiskAndAml(input: RiskDiagnosisInput): RiskDiagnosi
       criminalExposureText: null,
       amlFlags,
       citations: [
-        tx({ vi: 'Nghị định 284/2026/NĐ-CP', en: 'Decree 284/2026/NĐ-CP', zh: '第284/2026/NĐ-CP号议定' }),
+        tx({ vi: 'Nghị định 284/2026/NĐ-CP', en: 'Decree 284/2026/ND-CP', zh: '第284/2026/ND-CP号议定' }),
         tx({ vi: 'Luật PCRT 14/2022/QH15', en: 'AML Law 14/2022/QH15', zh: '第14/2022/QH15号反洗钱法' }),
       ],
     };
@@ -1073,7 +1073,7 @@ export function diagnoseLegalRiskAndAml(input: RiskDiagnosisInput): RiskDiagnosi
       criminalExposureText: null,
       amlFlags,
       citations: [
-        tx({ vi: 'Nghị định 284/2026/NĐ-CP', en: 'Decree 284/2026/NĐ-CP', zh: '第284/2026/NĐ-CP号议定' }),
+        tx({ vi: 'Nghị định 284/2026/NĐ-CP', en: 'Decree 284/2026/ND-CP', zh: '第284/2026/ND-CP号议定' }),
         tx({
           vi: 'Khoản 3 Điều 6 Nghị quyết 05/2025/NQ-CP',
           en: 'Clause 3, Article 6, Resolution 05/2025/NQ-CP',
@@ -1105,30 +1105,30 @@ export function diagnoseLegalRiskAndAml(input: RiskDiagnosisInput): RiskDiagnosi
           ? [
               tx({
                 vi: 'Tịch thu tang vật, phương tiện vi phạm; buộc gỡ bỏ website, phần mềm, hệ thống giao dịch trái phép (Điều 7 khoản 5–6 NĐ 284/2026/NĐ-CP).',
-                en: 'Confiscation of infringing items and instruments; mandatory takedown of unlawful websites, software, and trading systems (Art. 7 Cl. 5–6, Decree 284/2026/NĐ-CP).',
-                zh: '没收涉案物品与作案工具；强制下架非法网站、软件及交易系统（第284/2026/NĐ-CP号议定第7条第5–6款）。',
+                en: 'Confiscation of infringing items and instruments; mandatory takedown of unlawful websites, software, and trading systems (Art. 7 Cl. 5–6, Decree 284/2026/ND-CP).',
+                zh: '没收涉案物品与作案工具；强制下架非法网站、软件及交易系统（第284/2026/ND-CP号议定第7条第5–6款）。',
               }),
               tx({
                 vi: 'Nếu chào bán/phát hành trái phép: phạt 150–200 triệu đ (tổ chức), đình chỉ 06–12 tháng, buộc hủy đợt chào bán & hoàn trả toàn bộ tiền cho nhà đầu tư (Điều 6 NĐ 284/2026/NĐ-CP).',
-                en: 'For unlawful offering/issuance: VND 150–200M fine (organization), 06–12 months suspension, mandatory cancellation of offering & full refund to investors (Art. 6, Decree 284/2026/NĐ-CP).',
-                zh: '若涉及违规发售/发行：机构罚款1.5亿–2亿越南盾，停业06–12个月，强制撤销发行并全额退还投资者资金（第284/2026/NĐ-CP号议定第6条）。',
+                en: 'For unlawful offering/issuance: VND 150–200M fine (organization), 06–12 months suspension, mandatory cancellation of offering & full refund to investors (Art. 6, Decree 284/2026/ND-CP).',
+                zh: '若涉及违规发售/发行：机构罚款1.5亿–2亿越南盾，停业06–12个月，强制撤销发行并全额退还投资者资金（第284/2026/ND-CP号议定第6条）。',
               }),
               tx({
                 vi: 'Lưu ý: Quảng cáo, tiếp thị liên quan đến tài sản mã hóa khi chưa có giấy phép cũng bị phạt 180–200 triệu đ (tổ chức) / 90–100 triệu đ (cá nhân) theo Điểm b Khoản 4 Điều 7 NĐ 284/2026/NĐ-CP.',
-                en: 'Note: Unlicensed advertising/marketing of crypto-assets also incurs VND 180–200M (organization) / VND 90–100M (individual) under Point b, Cl. 4, Art. 7, Decree 284/2026/NĐ-CP.',
-                zh: '注意：无牌开展加密资产广告或营销同样按第284/2026/NĐ-CP号议定第7条第4款b点处1.8亿–2亿越南盾（机构）/ 9,000万–1亿越南盾（个人）罚款。',
+                en: 'Note: Unlicensed advertising/marketing of crypto-assets also incurs VND 180–200M (organization) / VND 90–100M (individual) under Point b, Cl. 4, Art. 7, Decree 284/2026/ND-CP.',
+                zh: '注意：无牌开展加密资产广告或营销同样按第284/2026/ND-CP号议定第7条第4款b点处1.8亿–2亿越南盾（机构）/ 9,000万–1亿越南盾（个人）罚款。',
               }),
             ]
           : [
               tx({
                 vi: 'Đình chỉ hoạt động giao dịch tài sản mã hóa từ 01 – 03 tháng (Điều 11 khoản 2 NĐ 284/2026/NĐ-CP).',
-                en: 'Suspension of crypto-asset trading operations for 01 – 03 months (Art. 11 Cl. 2, Decree 284/2026/NĐ-CP).',
-                zh: '暂停加密资产交易业务01 – 03个月（第284/2026/NĐ-CP号议定第11条第2款）。',
+                en: 'Suspension of crypto-asset trading operations for 01 – 03 months (Art. 11 Cl. 2, Decree 284/2026/ND-CP).',
+                zh: '暂停加密资产交易业务01 – 03个月（第284/2026/ND-CP号议定第11条第2款）。',
               }),
               tx({
                 vi: 'Buộc nộp lại toàn bộ số lợi bất hợp pháp có được từ hành vi vi phạm (Điều 11 khoản 3 NĐ 284/2026/NĐ-CP).',
-                en: 'Mandatory disgorgement of all illegal gains obtained from the violation (Art. 11 Cl. 3, Decree 284/2026/NĐ-CP).',
-                zh: '责令全额上缴因违法行为获取的非法所得（第284/2026/NĐ-CP号议定第11条第3款）。',
+                en: 'Mandatory disgorgement of all illegal gains obtained from the violation (Art. 11 Cl. 3, Decree 284/2026/ND-CP).',
+                zh: '责令全额上缴因违法行为获取的非法所得（第284/2026/ND-CP号议定第11条第3款）。',
               }),
             ],
       criminalExposureText:
@@ -1147,8 +1147,8 @@ export function diagnoseLegalRiskAndAml(input: RiskDiagnosisInput): RiskDiagnosi
       citations: [
         tx({
           vi: 'Điều 6, Điều 7 & Điều 11 Nghị định 284/2026/NĐ-CP',
-          en: 'Articles 6, 7 & 11, Decree 284/2026/NĐ-CP',
-          zh: '第284/2026/NĐ-CP号议定第6、7及11条',
+          en: 'Articles 6, 7 & 11, Decree 284/2026/ND-CP',
+          zh: '第284/2026/ND-CP号议定第6、7及11条',
         }),
         tx({
           vi: 'Bộ luật Hình sự 2015 (sửa đổi 2017)',
@@ -1220,11 +1220,11 @@ export function diagnoseLegalRiskAndAml(input: RiskDiagnosisInput): RiskDiagnosi
       criminalExposureText: crim,
       amlFlags,
       citations: [
-        tx({ vi: 'Nghị định 52/2024/NĐ-CP', en: 'Decree 52/2024/NĐ-CP', zh: '第52/2024/NĐ-CP号议定' }),
+        tx({ vi: 'Nghị định 52/2024/NĐ-CP', en: 'Decree 52/2024/ND-CP', zh: '第52/2024/ND-CP号议定' }),
         tx({
           vi: 'Nghị định 88/2019/NĐ-CP & 143/2021/NĐ-CP',
-          en: 'Decrees 88/2019/NĐ-CP & 143/2021/NĐ-CP',
-          zh: '第88/2019/NĐ-CP及143/2021/NĐ-CP号议定',
+          en: 'Decrees 88/2019/ND-CP & 143/2021/ND-CP',
+          zh: '第88/2019/ND-CP及143/2021/ND-CP号议定',
         }),
         tx({ vi: 'Điều 206 Bộ luật Hình sự', en: 'Article 206, Penal Code', zh: '刑法典第206条' }),
       ],
@@ -1337,7 +1337,7 @@ export function diagnoseLegalRiskAndAml(input: RiskDiagnosisInput): RiskDiagnosi
     citations: [
       tx({ vi: 'Điều 324 Bộ luật Hình sự', en: 'Article 324, Penal Code', zh: '刑法典第324条' }),
       tx({ vi: 'Luật PCRT 14/2022/QH15', en: 'AML Law 14/2022/QH15', zh: '第14/2022/QH15号反洗钱法' }),
-      tx({ vi: 'Nghị định 19/2023/NĐ-CP', en: 'Decree 19/2023/NĐ-CP', zh: '第19/2023/NĐ-CP号议定' }),
+      tx({ vi: 'Nghị định 19/2023/NĐ-CP', en: 'Decree 19/2023/ND-CP', zh: '第19/2023/ND-CP号议定' }),
     ],
   };
 }
