@@ -49,8 +49,28 @@ const VNE_WARM_HISTORIES = [
 $started = microtime(true);
 $slow = [];
 $failed = [];
+$skipped = 0;
 $done = 0;
-$jobs = array_merge(array_map(static fn($f) => [$f, null], array_keys(VNE_FEED_SWR)), VNE_WARM_HISTORIES);
+
+// Ưu tiên dựng những phản hồi chưa có tệp (miss, ví dụ ngay sau khi deploy mới) hoặc đã quá hạn hơn trước
+$swrJobs = [];
+$nowTs = time();
+foreach (VNE_FEED_SWR as $feedName => [$softTtl, $maxStale]) {
+    $respPath = vneResponseCachePath('feed_' . $feedName);
+    clearstatcache(true, $respPath);
+    $age = is_file($respPath) ? ($nowTs - (int)@filemtime($respPath)) : PHP_INT_MAX;
+    if ($age < $softTtl) {
+        $skipped++;
+        continue;
+    }
+    $swrJobs[] = [$feedName, null, $age === PHP_INT_MAX ? 1e9 : ($age / max(1, $softTtl))];
+}
+usort($swrJobs, static fn($a, $b) => $b[2] <=> $a[2]);
+
+$jobs = array_merge(
+    array_map(static fn($j) => [$j[0], $j[1]], $swrJobs),
+    VNE_WARM_HISTORIES
+);
 foreach ($jobs as [$feed, $params]) {
     if (microtime(true) - $started > 240) {
         $failed[] = $feed . ': hết giờ';
@@ -79,7 +99,7 @@ foreach ($failed as $item) {
     $name = explode(':', $item)[0];
     $failingSince[$name] = $previous[$name] ?? time();
 }
-vneOpsMark('warm', ['done' => $done, 'failingSince' => $failingSince]);
+vneOpsMark('warm', ['done' => $done, 'skippedFresh' => $skipped, 'failingSince' => $failingSince]);
 
 flock($lock, LOCK_UN);
-echo json_encode(['ok' => true, 'done' => $done, 'failed' => $failed, 'slowMs' => $slow, 'seconds' => round(microtime(true) - $started, 1)], JSON_UNESCAPED_UNICODE) . "\n";
+echo json_encode(['ok' => true, 'done' => $done, 'skippedFresh' => $skipped, 'failed' => $failed, 'slowMs' => $slow, 'seconds' => round(microtime(true) - $started, 1)], JSON_UNESCAPED_UNICODE) . "\n";

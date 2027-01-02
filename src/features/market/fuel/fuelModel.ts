@@ -177,13 +177,13 @@ export function monthlyCost(kmPerMonth: number, litresPer100: number, price: num
 /* -------------------------------- Taxes -------------------------------- */
 
 /** Fuel tax relief (0 VND environmental tax, no VAT collected) runs to the end of this day. */
-export const TAX_RELIEF_END = Date.UTC(2026, 11, 31, 17); // 00:00 1/1/2027 in Vietnam
-export const TAX_AS_OF = '22/12/2026';
+export const TAX_RELIEF_END = Date.UTC(2027, 2, 31, 17); // 00:00 1/4/2027 in Vietnam (Resolution 54/2026/NQ-CP)
+export const TAX_AS_OF = '02/01/2027';
 
 export interface TaxScenario {
   /** Share of the statutory environmental tax collected: 0, 0.5 or 1. */
   env: number;
-  /** VAT rate, %. */
+  /** VAT rate, % (default 10% since 1/1/2027). */
   vat: number;
   /** Whether the statutory excise on petrol is collected again. */
   excise: boolean;
@@ -199,15 +199,18 @@ export interface TaxResult {
 }
 
 /**
- * Add taxes on top of today's price, which carries none of the three until 31/12/2026.
- * Simplification: excise is charged on the whole pump price instead of the wholesale price.
+ * Add taxes on top of a pump price. When `vatIncluded` is true (from 1/1/2027 onwards,
+ * pump prices already include 10% VAT while environmental tax and petrol excise remain 0
+ * until 31/3/2027), strip 10% VAT first to obtain the pre-VAT price before re-applying scenario taxes.
+ * Simplification: excise is charged on the pre-VAT pump price instead of the wholesale price.
  */
-export function applyTaxes(price: number, id: string, s: TaxScenario): TaxResult {
+export function applyTaxes(price: number, id: string, s: TaxScenario, vatIncluded = false): TaxResult {
   const p = productOf(id);
-  const base = Math.max(0, price);
-  const excise = s.excise ? base * (p.excise / 100) : 0;
+  const pump = Math.max(0, price);
+  const preVat = vatIncluded ? pump / 1.1 : pump;
+  const excise = s.excise ? preVat * (p.excise / 100) : 0;
   const env = p.envTax * (1 - p.ethanol) * s.env;
-  const vat = (base + excise + env) * (s.vat / 100);
-  const total = base + excise + env + vat;
-  return { base, excise, env, vat, total, added: total - base };
+  const vat = (preVat + excise + env) * (s.vat / 100);
+  const total = preVat + excise + env + vat;
+  return { base: pump, excise, env, vat, total, added: total - pump };
 }

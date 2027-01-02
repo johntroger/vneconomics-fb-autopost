@@ -172,11 +172,19 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
   useEffect(() => {
     if (activeType !== 'forex' && activeType !== 'overview') return;
     let alive = true;
-    void fetchFxBanks().then((d) => {
-      if (alive && d) setFxBanks(d);
-    });
+    const loadFx = (force = false) => {
+      void fetchFxBanks(force).then((d) => {
+        if (alive && d) setFxBanks(d);
+      });
+    };
+    loadFx(false);
+    // Tỷ giá niêm yết 4 ngân hàng & tỷ giá quốc tế: làm mới mỗi 5 phút khi mở tab
+    const id = window.setInterval(() => {
+      if (document.visibilityState === 'visible') loadFx(true);
+    }, 5 * 60_000);
     return () => {
       alive = false;
+      window.clearInterval(id);
     };
   }, [activeType]);
   const fxFaqInput = useMemo(() => {
@@ -306,13 +314,21 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
     void fetchMacroVn().then((d) => {
       if (alive && d) setMacroVn(d);
     });
-    // Futures move all day: refresh every 5 minutes while the tab is visible
+    // Futures move all day: refresh every 5 minutes while the tab is visible; pump prices check every 15 minutes
     const id = window.setInterval(() => {
       if (document.visibilityState === 'visible') void loadCommodities(false);
     }, 5 * 60_000);
+    const fuelTimer = window.setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        void fetchFuel(true).then((d) => {
+          if (alive && d) setFuel(d);
+        });
+      }
+    }, 15 * 60_000);
     return () => {
       alive = false;
       window.clearInterval(id);
+      window.clearInterval(fuelTimer);
     };
   }, [activeType]);
   const macroFaqInput = useMemo(() => {
@@ -696,9 +712,9 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
       const d = fuelFaqInput;
       if (!d.ron95) return specDesc;
       const [r, e, o] = [d.ron95, d.e5, d.diesel].map((v) => formatMacroNum(v, lang, 0));
-      if (lang === 'zh') return `${todayLabel} 越南油价：E10 RON 95-III 每升 ${r} 越南盾，E5 RON 92 ${e}，柴油 ${o}。历次调价涨跌、近两年走势图、每月油费计算器与 2027 年税收测算。`;
-      if (isEn) return `Vietnam fuel prices ${todayLabel}: E10 RON 95-III ${r} VND/litre, E5 RON 92 ${e}, diesel ${o}. Every price review, a chart of nearly two years, a monthly cost calculator and a 2027 tax what-if.`;
-      return `Giá xăng dầu hôm nay ${todayLabel}: xăng E10 RON 95-III ${r} đồng/lít, E5 RON 92 ${e}, dầu diesel ${o}. Mức tăng giảm từng kỳ, biểu đồ gần 2 năm, máy tính tiền xăng và tính thử thuế từ 1/1/2027.`;
+      if (lang === 'zh') return `${todayLabel} 越南油价：E10 RON 95-III 每升 ${r} 越南盾，E5 RON 92 ${e}，柴油 ${o}。历次调价涨跌、近两年走势图、每月油费计算器与税收优惠到期测算。`;
+      if (isEn) return `Vietnam fuel prices ${todayLabel}: E10 RON 95-III ${r} VND/litre, E5 RON 92 ${e}, diesel ${o}. Every price review, a chart of nearly two years, a monthly cost calculator and a tax-relief what-if.`;
+      return `Giá xăng dầu hôm nay ${todayLabel}: xăng E10 RON 95-III ${r} đồng/lít, E5 RON 92 ${e}, dầu diesel ${o}. Mức tăng giảm từng kỳ, biểu đồ gần 2 năm, máy tính tiền xăng và tính thử khi hết ưu đãi thuế.`;
     }
     if (activeType === 'macro') {
       const d = macroFaqInput;
@@ -772,6 +788,11 @@ export const MarketHubPage: React.FC<{ marketType?: MarketType }> = ({ marketTyp
 
   useEffect(() => {
     void loadMarketData(false);
+    // Đồng bộ lại gói dữ liệu tổng (bảng vàng SJC/PNJ trong nước, tỷ giá VCB, Fear & Greed) mỗi 3 phút khi đang xem
+    const id = window.setInterval(() => {
+      if (document.visibilityState === 'visible') void loadMarketData(true);
+    }, 3 * 60_000);
+    return () => window.clearInterval(id);
   }, []);
 
   // Load official giavangvietnam.com widget script when viewing /gia-vang/

@@ -1,5 +1,5 @@
 {
-  "ghiChu": "Lịch kinh tế viết tay cho trang /lich-kinh-te/, dùng chung cho máy chủ và giao diện. date theo giờ địa phương của tz; time null là nguồn không nêu giờ. Kiểm nguồn ngày 23/12/2026. Lịch nghỉ giao dịch 2027 là dự kiến cho tới khi HOSE và HNX thông báo.",
+  "ghiChu": "Lịch kinh tế viết tay cho trang /lich-kinh-te/, dùng chung cho máy chủ và giao diện. date theo giờ địa phương của tz; time null là nguồn không nêu giờ. Kiểm nguồn ngày 02/01/2027. Lịch nghỉ giao dịch 2027 theo thông báo chính thức của VNX, HOSE, HNX và VSDC.",
   "through": "2027-12-31",
   "kinds": [
     { "id": "fomc", "country": "US", "impact": 3, "tz": "America/New_York", "time": "14:00",
@@ -76,18 +76,18 @@
       "source": "HNX", "url": "https://www.hnx.vn/",
       "dates": ["2027-01-21", "2027-02-18", "2027-03-18", "2027-04-15", "2027-05-20", "2027-06-17", "2027-07-15", "2027-08-19", "2027-09-16", "2027-10-21", "2027-11-18", "2027-12-16"] },
     { "id": "vn_closed", "country": "VN", "impact": 2, "tz": "Asia/Ho_Chi_Minh", "time": null, "holiday": true,
-      "name": { "vi": "Chứng khoán Việt Nam nghỉ (dự kiến)", "en": "Vietnam stock market closed (expected)", "zh": "越南股市休市（预计）" },
-      "why": { "vi": "Tính theo lịch nghỉ lễ của người lao động. HOSE và HNX chưa ra thông báo cho năm 2027, nên hãy kiểm lại khi có thông báo.", "en": "Based on public holidays. HOSE and HNX have not yet published their 2027 notice, so check again when they do.", "zh": "按法定假日推算。胡志明与河内交易所尚未公布 2027 年休市通知，届时请再核对。" },
-      "source": "Bộ Nội vụ", "url": "https://moha.gov.vn/",
-      "dates": ["2027-01-01", "2027-02-04", "2027-04-16", "2027-04-30", "2027-05-03", "2027-09-02", "2027-11-24"],
-      "ends": { "2027-02-04": "2027-02-10", "2027-09-02": "2027-09-03" },
+      "name": { "vi": "Chứng khoán Việt Nam nghỉ giao dịch", "en": "Vietnam stock market closed", "zh": "越南股市休市" },
+      "why": { "vi": "Lịch nghỉ giao dịch và thanh toán chính thức năm 2027 của HOSE, HNX và VSDC (áp dụng cho cả cổ phiếu, chứng quyền, phái sinh và UPCoM).", "en": "Official 2027 trading and settlement holidays announced by HOSE, HNX and VSDC (covering equities, covered warrants, derivatives and UPCoM).", "zh": "胡志明、河内交易所及越南证券登记结算总公司公布的 2027 年正式休市与结算安排（适用于股票、权证、衍生品与 UPCoM）。" },
+      "source": "HNX / VSDC", "url": "https://www.hnx.vn/",
+      "dates": ["2027-01-01", "2027-02-04", "2027-04-16", "2027-04-30", "2027-07-27", "2027-09-02", "2027-11-24"],
+      "ends": { "2027-02-04": "2027-02-10", "2027-04-30": "2027-05-03", "2027-09-02": "2027-09-03" },
       "notes": {
         "2027-01-01": { "vi": "Tết Dương lịch", "en": "New Year’s Day", "zh": "元旦" },
-        "2027-02-04": { "vi": "Tết Nguyên đán", "en": "Lunar New Year", "zh": "农历新年" },
+        "2027-02-04": { "vi": "Tết Nguyên đán Đinh Mùi", "en": "Lunar New Year", "zh": "农历新年" },
         "2027-04-16": { "vi": "Giỗ Tổ Hùng Vương", "en": "Hung Kings’ Commemoration Day", "zh": "雄王祭祖日" },
-        "2027-04-30": { "vi": "Ngày Giải phóng miền Nam", "en": "Reunification Day", "zh": "南方解放日" },
-        "2027-05-03": { "vi": "Nghỉ bù Quốc tế Lao động", "en": "Labour Day, day in lieu", "zh": "劳动节补休" },
-        "2027-09-02": { "vi": "Quốc khánh", "en": "National Day", "zh": "国庆节" },
+        "2027-04-30": { "vi": "Ngày Chiến thắng 30/4 và Quốc tế Lao động 1/5 (gồm nghỉ bù)", "en": "Reunification Day and Labour Day (with day in lieu)", "zh": "南方解放日与劳动节（含补休）" },
+        "2027-07-27": { "vi": "Ngày Tổ quốc tri ân & Thương binh, liệt sĩ", "en": "War Invalids and Martyrs’ Day", "zh": "伤残军人与烈士纪念日" },
+        "2027-09-02": { "vi": "Quốc khánh 2/9", "en": "National Day", "zh": "国庆节" },
         "2027-11-24": { "vi": "Ngày Văn hóa Việt Nam", "en": "Vietnam Culture Day", "zh": "越南文化日" }
       } }
   ]

@@ -14,7 +14,12 @@ export function useAgriPrices(active: boolean, lang: AgriLang, usdVnd: number, t
     setLoading(false);
   }, []);
   useEffect(() => {
-    if (active) void load(false);
+    if (!active) return;
+    void load(false);
+    const id = window.setInterval(() => {
+      if (document.visibilityState === 'visible') void load(true);
+    }, 15 * 60_000);
+    return () => window.clearInterval(id);
   }, [active, load]);
   const faq = useMemo(() => buildAgriFaq(lang, data, usdVnd), [lang, data, usdVnd]);
   const seoDesc = useMemo(() => agriSeoDescription(lang, data, today, fallbackDesc), [lang, data, today, fallbackDesc]);

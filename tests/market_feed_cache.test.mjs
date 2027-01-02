@@ -59,6 +59,6 @@ test('Every feed without parameters is served ready-made and warmed on schedule'
   assert.deepEqual([...names, ...withParams, ...checks].sort(), [...all].sort());
   for (const [, name, soft, max] of swr) assert.ok(Number(soft) < Number(max), name);
   const warm = fs.readFileSync(path.join(ROOT, 'api/warm_cache.php'), 'utf8');
-  assert.match(warm, /array_keys\(VNE_FEED_SWR\)/);
+  assert.match(warm, /VNE_FEED_SWR/);
   assert.match(warm, /hash_equals\(\$secret/);
 });

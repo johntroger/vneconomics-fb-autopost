@@ -189,6 +189,11 @@ test('FAQ embeds live figures in all three languages', () => {
   }
   const empty = buildMacroFaq('vi', { ...FAQ_INPUT, brentUsd: 0, ron95: 0 });
   assert.ok(empty[0].a.includes('USD/thùng'), 'fallback answer without live prices');
+  // In 2027+, GSO Q3/Nov figures keep their actual year (2026) instead of borrowing thisYear (2027)
+  const y2027 = buildMacroFaq('vi', { ...FAQ_INPUT, thisYear: 2027 });
+  const joined2027 = y2027.map((f) => f.a).join(' ');
+  assert.ok(joined2027.includes('quý III/2026') && joined2027.includes('tháng 11/2026'));
+  assert.ok(!joined2027.includes('quý III/2027') && !joined2027.includes('tháng 11/2027'));
 });
 
 test('server: feeds wired, parsers work, SSR reads cache only', () => {

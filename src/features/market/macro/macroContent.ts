@@ -23,6 +23,8 @@ export interface OfficialFigure {
   source: string;
 }
 
+export const OFFICIAL_DATA_YEAR = 2026;
+
 export const OFFICIAL_AS_OF: Tri = {
   vi: 'Cục Thống kê (Bộ Tài chính) công bố đầu tháng 12/2026',
   en: 'General Statistics Office (Ministry of Finance), released early December 2026',
@@ -177,11 +179,11 @@ export function buildMacroFaq(lang: MacroLang, d: MacroFaqInput): MacroFaqItem[]
       },
       {
         q: `How fast is Vietnam's economy growing in ${d.thisYear}?`,
-        a: `The General Statistics Office reported GDP growth of ${gdpQ3 ? formatPct(gdpQ3.value, lang) : '—'} in Q3 ${d.thisYear} and +9.01% for the first nine months. The IMF (${d.weo || 'World Economic Outlook'}) projects ${pct(d.gdpThisYear)} for ${d.thisYear} and ${pct(d.gdpNextYear)} for ${ny}.`,
+        a: `The General Statistics Office reported GDP growth of ${gdpQ3 ? formatPct(gdpQ3.value, lang) : '—'} in Q3 ${OFFICIAL_DATA_YEAR} and +9.01% for the first nine months of ${OFFICIAL_DATA_YEAR}. The IMF (${d.weo || 'World Economic Outlook'}) projects ${pct(d.gdpThisYear)} for ${d.thisYear} and ${pct(d.gdpNextYear)} for ${ny}.`,
       },
       {
         q: 'What is the inflation rate in Vietnam?',
-        a: `CPI rose ${cpiNov ? formatPct(cpiNov.value, lang) : '—'} year on year in November ${d.thisYear}; the 11-month average was +4.44% and core inflation +4.19%. The IMF expects average inflation of ${pct(d.cpiThisYear)} in ${d.thisYear}.`,
+        a: `CPI rose ${cpiNov ? formatPct(cpiNov.value, lang) : '—'} year on year in November ${OFFICIAL_DATA_YEAR}; the 11-month average in ${OFFICIAL_DATA_YEAR} was +4.44% and core inflation +4.19%. The IMF expects average inflation of ${pct(d.cpiThisYear)} in ${d.thisYear}.`,
       },
       {
         q: 'What is Vietnam’s GDP per capita?',
@@ -216,11 +218,11 @@ export function buildMacroFaq(lang: MacroLang, d: MacroFaqInput): MacroFaqItem[]
       },
       {
         q: `${d.thisYear} 年越南经济增长多快？`,
-        a: `越南统计局公布 ${d.thisYear} 年第三季度 GDP 增长 ${gdpQ3 ? formatPct(gdpQ3.value, lang) : '—'}，前 9 个月增长 9.01%。国际货币基金组织 (${d.weo || 'World Economic Outlook'}) 预测 ${d.thisYear} 年增长 ${pct(d.gdpThisYear)}，${ny} 年增长 ${pct(d.gdpNextYear)}。`,
+        a: `越南统计局公布 ${OFFICIAL_DATA_YEAR} 年第三季度 GDP 增长 ${gdpQ3 ? formatPct(gdpQ3.value, lang) : '—'}，${OFFICIAL_DATA_YEAR} 年前 9 个月增长 9.01%。国际货币基金组织 (${d.weo || 'World Economic Outlook'}) 预测 ${d.thisYear} 年增长 ${pct(d.gdpThisYear)}，${ny} 年增长 ${pct(d.gdpNextYear)}。`,
       },
       {
         q: '越南通胀率是多少？',
-        a: `${d.thisYear} 年 11 月 CPI 同比上涨 ${cpiNov ? formatPct(cpiNov.value, lang) : '—'}；前 11 个月平均上涨 4.44%，核心通胀 4.19%。IMF 预计 ${d.thisYear} 年平均通胀为 ${pct(d.cpiThisYear)}。`,
+        a: `${OFFICIAL_DATA_YEAR} 年 11 月 CPI 同比上涨 ${cpiNov ? formatPct(cpiNov.value, lang) : '—'}；${OFFICIAL_DATA_YEAR} 年前 11 个月平均上涨 4.44%，核心通胀 4.19%。IMF 预计 ${d.thisYear} 年平均通胀为 ${pct(d.cpiThisYear)}。`,
       },
       {
         q: '越南人均 GDP 是多少？',
@@ -254,11 +256,11 @@ export function buildMacroFaq(lang: MacroLang, d: MacroFaqInput): MacroFaqItem[]
     },
     {
       q: `Tăng trưởng GDP Việt Nam năm ${d.thisYear} là bao nhiêu?`,
-      a: `Cục Thống kê công bố GDP quý III/${d.thisYear} tăng ${gdpQ3 ? formatPct(gdpQ3.value, lang) : '—'} và 9 tháng tăng 9,01% so với cùng kỳ. IMF (${d.weo || 'World Economic Outlook'}) dự báo cả năm ${d.thisYear} tăng ${pct(d.gdpThisYear)} và năm ${ny} tăng ${pct(d.gdpNextYear)}.`,
+      a: `Cục Thống kê công bố GDP quý III/${OFFICIAL_DATA_YEAR} tăng ${gdpQ3 ? formatPct(gdpQ3.value, lang) : '—'} và 9 tháng năm ${OFFICIAL_DATA_YEAR} tăng 9,01% so với cùng kỳ. IMF (${d.weo || 'World Economic Outlook'}) dự báo cả năm ${d.thisYear} tăng ${pct(d.gdpThisYear)} và năm ${ny} tăng ${pct(d.gdpNextYear)}.`,
     },
     {
       q: 'Lạm phát Việt Nam hiện nay là bao nhiêu?',
-      a: `CPI tháng 11/${d.thisYear} tăng ${cpiNov ? formatPct(cpiNov.value, lang) : '—'} so với cùng kỳ; bình quân 11 tháng tăng 4,44%, lạm phát cơ bản tăng 4,19%. IMF dự báo lạm phát bình quân năm ${d.thisYear} khoảng ${pct(d.cpiThisYear)}.`,
+      a: `CPI tháng 11/${OFFICIAL_DATA_YEAR} tăng ${cpiNov ? formatPct(cpiNov.value, lang) : '—'} so với cùng kỳ; bình quân 11 tháng năm ${OFFICIAL_DATA_YEAR} tăng 4,44%, lạm phát cơ bản tăng 4,19%. IMF dự báo lạm phát bình quân năm ${d.thisYear} khoảng ${pct(d.cpiThisYear)}.`,
     },
     {
       q: 'GDP bình quân đầu người Việt Nam là bao nhiêu?',

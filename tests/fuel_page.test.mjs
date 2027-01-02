@@ -47,7 +47,7 @@ test('next review is Thursday 15:00 Vietnam time', () => {
 });
 
 test('tax what-if: environmental tax skips ethanol, VAT applies on top', () => {
-  assert.equal(new Date(TAX_RELIEF_END).toISOString(), '2026-12-31T17:00:00.000Z');
+  assert.equal(new Date(TAX_RELIEF_END).toISOString(), '2027-03-31T17:00:00.000Z');
   const e5 = applyTaxes(17340, 'ron92', { env: 1, vat: 10, excise: false });
   assert.equal(e5.env, 3800);
   assert.equal(Math.round(e5.total), 23254);
@@ -55,6 +55,9 @@ test('tax what-if: environmental tax skips ethanol, VAT applies on top', () => {
   assert.equal(d.excise, 0);
   assert.equal(Math.round(d.added), 4418);
   assert.equal(applyTaxes(18040, 'ron95-iii', { env: 0, vat: 0, excise: false }).added, 0);
+  // From 1/1/2027 pump prices already include 10% VAT: keeping env=0, vat=10, excise=false leaves added=0
+  assert.equal(Math.round(applyTaxes(20790, 'ron95-iii', { env: 0, vat: 10, excise: false }, true).added), 0);
+  assert.equal(Math.round(applyTaxes(20790, 'ron95-iii', { env: 1, vat: 10, excise: false }, true).added), 3960);
 });
 
 test('calculators', () => {
@@ -82,9 +85,9 @@ test('PHP seed history is ordered, plausible and merges only real changes', { sk
     if (i) assert.ok(seed[i].at > seed[i - 1].at);
     for (const id of ['ron95-iii', 'ron92', 'do-005s']) assert.ok(seed[i].prices[id] > 15000 && seed[i].prices[id] < 50000, `${seed[i].at} ${id}`);
   }
-  assert.deepEqual(seed.at(-1).prices, { 'ron95-v': 20340, 'ron95-iii': 18040, ron92: 17340, 'do-0001s': 24280, 'do-005s': 22180, kerosene: 21690 });
-  const same = `['at'=>'2026-12-22T02:00:11+07:00','prices'=>['ron95-iii'=>18040,'ron92'=>17340]]`;
-  const next = `['at'=>'2026-12-24T16:00:00+07:00','prices'=>['ron95-iii'=>18500,'ron92'=>17340]]`;
+  assert.deepEqual(seed.at(-1).prices, { 'ron95-v': 23090, 'ron95-iii': 20790, 'ron92': 19950, 'do-0001s': 25760, 'do-005s': 23660, kerosene: 23030 });
+  const same = `['at'=>'2027-01-02T02:00:11+07:00','prices'=>['ron95-iii'=>20790,'ron92'=>19950]]`;
+  const next = `['at'=>'2027-01-08T15:00:00+07:00','prices'=>['ron95-iii'=>20500,'ron92'=>19950]]`;
   assert.equal(php(`vneMergeFuelHistory([${same}])`).length, seed.length);
   const merged = php(`vneMergeFuelHistory([${same},${next}])`);
   assert.equal(merged.length, seed.length + 1);

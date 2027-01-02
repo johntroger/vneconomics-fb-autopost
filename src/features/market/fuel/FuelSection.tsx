@@ -428,13 +428,13 @@ export const FuelSection: React.FC<Props> = ({ lang, faq, fuel, commodities, usd
       {reliefOn && (
         <section className={`${card} p-4 sm:p-5 space-y-4`} aria-labelledby="fu-tax">
           <Title icon={Receipt} id="fu-tax" sub={tx({ vi: `Chính sách kiểm tra ngày ${TAX_AS_OF}. Đây là phép tính thử, không phải dự báo giá.`, en: `Policy checked on ${TAX_AS_OF}. This is a what-if, not a price forecast.`, zh: `政策核对日期 ${TAX_AS_OF}。此为测算，并非价格预测。` })}>
-            {tx({ vi: 'Nếu hết ưu đãi thuế từ 1/1/2027, giá sẽ ra sao?', en: 'What if the tax relief ends on 1 January 2027?', zh: '若 2027 年 1 月 1 日税收优惠到期，油价会怎样？' })}
+            {tx({ vi: 'Nếu hết ưu đãi thuế sau 31/3/2027, giá sẽ ra sao?', en: 'What if the tax relief ends after 31 March 2027?', zh: '若 2027 年 3 月 31 日后税收优惠到期，油价会怎样？' })}
           </Title>
           <p className="text-sm leading-relaxed">
             {tx({
-              vi: 'Đến hết 31/12/2026, giá xăng dầu không có thuế bảo vệ môi trường và không thu VAT. Nếu không gia hạn, mức thuế cũ quay lại. Bật tắt từng loại để xem giá hôm nay thay đổi thế nào.',
-              en: 'Until 31 December 2026 fuel carries no environmental tax and no VAT. Without an extension the old rates return. Switch each tax to see what it does to today’s prices.',
-              zh: '2026 年 12 月 31 日前，油价不含环保税，也不征收增值税。若不延期，原税率将恢复。切换各税种，查看对今日油价的影响。',
+              vi: 'Từ 1/1/2027 giá bán lẻ đã gồm 10% VAT, còn thuế bảo vệ môi trường và tiêu thụ đặc biệt với xăng vẫn là 0 đến hết 31/3/2027 (Nghị quyết 54/2026/NQ-CP). Bật tắt từng loại thuế để xem giá hôm nay thay đổi thế nào.',
+              en: 'Since 1 January 2027 pump prices include 10% VAT, while the environmental tax and petrol excise remain at zero through 31 March 2027 (Resolution 54/2026/NQ-CP). Switch each tax to see what it does to today’s prices.',
+              zh: '自 2027 年 1 月 1 日起零售价已含 10% 增值税，而环保税和汽油特别消费税维持零税率至 2027 年 3 月 31 日（第 54/2026/NQ-CP 号决议）。切换各税种，查看对今日油价的影响。',
             })}
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
@@ -477,7 +477,7 @@ export const FuelSection: React.FC<Props> = ({ lang, faq, fuel, commodities, usd
               </thead>
               <tbody className="divide-y divide-paper-200 dark:divide-ink-800">
                 {available.map((p) => {
-                  const r = applyTaxes(priceOf(fuel, p.id), p.id, { env, vat, excise });
+                  const r = applyTaxes(priceOf(fuel, p.id), p.id, { env, vat, excise }, true);
                   return (
                     <tr key={p.id} className="text-right">
                       <td className="py-2.5 pr-2 text-left font-semibold">{pick(p.name, lang)}</td>

@@ -106,9 +106,9 @@ export const CalendarPage: React.FC = () => {
       faq={faq}
       sources={CALENDAR_SOURCES}
       note={tx({
-        vi: 'Lịch có thể thay đổi. Sự kiện không ghi giờ là do nguồn không công bố giờ. Ngày nghỉ giao dịch 2027 là dự kiến. Lịch họp của Nhật và Anh lấy từ nguồn tổng hợp, chưa đối chiếu với trang của hai ngân hàng trung ương.',
-        en: 'Dates can change. Events without a time are those whose source gives none. The 2027 market holidays are expected dates. The Japan and UK dates come from a compiled calendar and have not been checked against the central banks’ own pages.',
-        zh: '日期可能调整。未标时间的事件是因为来源未注明时间。2027 年休市日为预计日期。日本与英国的会议日期来自汇总日历，尚未与两国央行网站核对。',
+        vi: 'Lịch có thể thay đổi. Sự kiện không ghi giờ là do nguồn không công bố giờ. Lịch nghỉ giao dịch chứng khoán Việt Nam 2027 theo thông báo chính thức của HOSE, HNX và VSDC. Lịch họp của Nhật và Anh lấy từ nguồn tổng hợp, chưa đối chiếu với trang của hai ngân hàng trung ương.',
+        en: 'Dates can change. Events without a time are those whose source gives none. Vietnam’s 2027 market holidays follow the official HOSE, HNX and VSDC notice. The Japan and UK dates come from a compiled calendar and have not been checked against the central banks’ own pages.',
+        zh: '日期可能调整。未标时间的事件是因为来源未注明时间。越南 2027 年股市休市日按 HOSE、HNX 与 VSDC 正式通知。日本与英国的会议日期来自汇总日历，尚未与两国央行网站核对。',
       })}
       related={[
         { to: '/chung-khoan-the-gioi/', title: tx({ vi: 'Chứng khoán thế giới', en: 'World stock markets', zh: '全球股市' }), desc: tx({ vi: 'Xem thị trường phản ứng sau mỗi lần công bố', en: 'See how markets react to each release', zh: '查看数据公布后的市场反应' }) },
