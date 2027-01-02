@@ -1,8 +1,10 @@
 /**
  * Phòng Mô phỏng Quyết định Nghỉ hưu Tối ưu (/mo-phong/quyet-dinh-nghi-huu/).
- * Dựa trên 8 văn bản pháp lý hiện hành năm 2027:
- * Luật BHXH 41/2024/QH15, NĐ 158/2025, NĐ 159/2025, NĐ 176/2025, NĐ 135/2020,
- * Luật Việc làm 74/2025/QH15, NĐ 28/2015 & NĐ 61/2020.
+ * Thiết kế đồng bộ chuẩn VNEconomics (Light/Dark mode, font-serif, bố cục above-the-fold):
+ * - Header gọn + nút nhảy nhanh xuống Kho 8 Văn bản Pháp lý gốc
+ * - Dải chọn nhanh 8 Tình huống Giả định (1 chạm) kèm tóm tắt có thể thu gọn
+ * - Không gian 2 cột cân đối: Trái (Sticky, 2 tab: Điều chỉnh nhanh / Hồ sơ VssID chi tiết) — Phải (Kết quả tối ưu, Cảnh báo Điểm gãy, 2 Biểu đồ tương tác hover & Bảng so sánh)
+ * - Kho 8 Văn bản Pháp lý gốc tải trực tiếp (/vbpl/) + Link nguồn Cổng TTĐT Chính phủ
  */
 import React, { useMemo, useState } from 'react';
 import {
@@ -12,6 +14,8 @@ import {
   BookOpen,
   CalendarClock,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   Download,
   ExternalLink,
   FileText,
@@ -22,6 +26,7 @@ import {
   Sliders,
   Sparkles,
   TrendingUp,
+  UserCheck,
 } from 'lucide-react';
 import { tx } from '../../core/i18n/i18nService.ts';
 import { useSEO } from '../../core/seo/useSEO.ts';
@@ -68,6 +73,9 @@ export const RetirementDecisionPage: React.FC = () => {
 
   const [activePresetId, setActivePresetId] = useState<string>(RETIREMENT_PRESETS[0].id);
   const [input, setInput] = useState<RetirementSimInput>(() => ({ ...RETIREMENT_PRESETS[0].input }));
+  const [controlTab, setControlTab] = useState<'quick' | 'profile'>('quick');
+  const [chartTab, setChartTab] = useState<'curve' | 'breakeven' | 'table'>('curve');
+  const [showStoryDetail, setShowStoryDetail] = useState(false);
   const [docFilter, setDocFilter] = useState<'all' | 'bhxh' | 'bhtn'>('all');
 
   const activePreset = useMemo(
@@ -99,78 +107,63 @@ export const RetirementDecisionPage: React.FC = () => {
 
   return (
     <SimSidebarLayout activeSlug="quyet-dinh-nghi-huu">
-      <div className="space-y-6 pb-10">
-        {/* 1. Hero Header */}
-        <section className="rounded-2xl bg-gradient-to-r from-[#0f172a] via-[#1e3a5f] to-[#0f766e] text-white p-5 sm:p-7 shadow-sm">
-          <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-teal-200 mb-2">
-            <span className="inline-flex items-center gap-1 bg-white/10 px-2.5 py-0.5 rounded-full">
-              <Scale className="w-3.5 h-3.5" />
-              {tx({ vi: 'Luật BHXH 41/2024/QH15 & Luật Việc làm 74/2025/QH15', en: 'Law 41/2024/QH15 & Law 74/2025/QH15', zh: '2024 社保法 & 2025 就业法' })}
-            </span>
-            <span className="bg-white/10 px-2.5 py-0.5 rounded-full">
-              {tx({ vi: `Cập nhật ${RETIREMENT_UPDATED}`, en: `Updated ${RETIREMENT_UPDATED}`, zh: `更新 ${RETIREMENT_UPDATED}` })}
-            </span>
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-            {tx({
-              vi: 'Phòng Mô phỏng Quyết định Nghỉ hưu Tối ưu',
-              en: 'Optimal Retirement Decision Simulator',
-              zh: '最优退休决策模拟实验室',
-            })}
-          </h1>
-          <p className="mt-2 text-sm sm:text-base text-slate-200 max-w-3xl leading-relaxed">
-            {tx({
-              vi: 'Thay đổi 10 thông số về tuổi, lịch sử đóng, khu vực lương, sức khỏe, lãi suất và mức ưu tiên tự do để tìm thời điểm dừng làm việc tối ưu nhất — tích hợp trọn vẹn Cầu nối BHTN 12 tháng, Bẫy pha loãng M_bq, điểm hòa vốn tuổi thọ và 8 văn bản pháp lý gốc.',
-              en: 'Adjust 10 parameters across age, contribution history, sector, health, discount rate, and leisure preference to find the optimal stopping age — featuring the 12-month UI bridge, M_bq dilution trap, longevity break-even, and 8 downloadable legal texts.',
-              zh: '调节年龄、缴费年限、行业、健康、折现率与闲暇偏好等 10 项参数，测算最优退休时机——完整涵盖 12 个月失业险衔接、M_bq 稀释陷阱、寿命盈亏平衡及 8 份官方法律原文。',
-            })}
-          </p>
-
-          {/* Key 2027 Statutory Data Strip */}
-          <div className="mt-4 pt-3 border-t border-white/15 flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-slate-200 tabular-nums">
-            <span>
-              {tx({ vi: 'Mức tham chiếu 2027:', en: '2027 Ref. level:', zh: '2027 基准：' })}{' '}
-              <strong className="text-white">{fmtMillions(REFERENCE_LEVEL_2027)}</strong>
-            </span>
-            <span>
-              {tx({ vi: 'Trần đóng BHXH (20×):', en: 'SI Cap (20×):', zh: '社保上限 (20×)：' })}{' '}
-              <strong className="text-white">{fmtMillions(BHXH_CAP_2027)}</strong>
-            </span>
-            <span>
-              {tx({ vi: 'Trần BHTN Vùng I (5×):', en: 'Region I UI Cap (5×):', zh: '一类区失业金上限：' })}{' '}
-              <strong className="text-white">{fmtMillions(5 * REGION_MIN_WAGE_2027[1])}</strong>
-            </span>
-            <span>
-              {tx({ vi: 'Hưu trí xã hội (75t):', en: 'Social pension (75+):', zh: '社会养老金 (75+)：' })}{' '}
-              <strong className="text-white">{(SOCIAL_PENSION_MONTHLY / 1e3).toFixed(0)}k/th</strong>
-            </span>
-          </div>
-        </section>
-
-        {/* 2. Bộ chọn 8 Tình huống Giả định (8 Persona Presets) */}
-        <section className="rounded-2xl border border-ink-200 bg-paper-50 p-4 sm:p-5 space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-[#0284C7]" />
-              <h2 className="text-sm sm:text-base font-bold text-ink-950">
-                {tx({
-                  vi: 'Chọn nhanh 8 Tình huống Giả định điển hình (hoặc tự nhập số liệu VssID bên dưới)',
-                  en: 'Quick-Load 8 Real-World Scenarios (or customize below)',
-                  zh: '快速切换 8 大典型情景（或在下方自定义参数）',
-                })}
-              </h2>
+      <div className="space-y-4 pb-10">
+        {/* 1. Compact Hero Header (chuẩn InvestmentScenarioPage — dành trọn không gian above-the-fold cho mô phỏng) */}
+        <header className="rounded-2xl bg-gradient-to-r from-[#0f172a] via-[#1e3a5f] to-[#0f766e] text-white px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="space-y-1 min-w-0">
+            <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-teal-200">
+              <span className="inline-flex items-center gap-1">
+                <Scale className="w-3.5 h-3.5" />
+                {tx({ vi: 'Luật BHXH 41/2024 & Luật Việc làm 74/2025', en: 'SI Law 41/2024 & Employment Law 74/2025', zh: '2024 社保法 & 2025 就业法' })}
+              </span>
+              <span className="opacity-60">·</span>
+              <span>{tx({ vi: `Cập nhật ${RETIREMENT_UPDATED}`, en: `Updated ${RETIREMENT_UPDATED}`, zh: `更新 ${RETIREMENT_UPDATED}` })}</span>
             </div>
+            <h1 className="font-serif text-xl sm:text-2xl font-bold leading-tight">
+              {tx({
+                vi: 'Phòng Mô phỏng Quyết định Nghỉ hưu Tối ưu',
+                en: 'Optimal Retirement Decision Simulator',
+                zh: '最优退休决策模拟实验室',
+              })}
+            </h1>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <a
+              href="#co-so-phap-ly"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold px-3 py-2 transition-colors"
+            >
+              <BookOpen className="w-3.5 h-3.5" />
+              <span>{tx({ vi: '8 Văn bản gốc ↓', en: '8 Legal Texts ↓', zh: '8 份原文 ↓' })}</span>
+            </a>
             <button
               type="button"
               onClick={() => selectPreset(activePresetId)}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-600 hover:text-ink-950 px-2.5 py-1 rounded-lg border border-ink-200 bg-white"
+              title={tx({ vi: 'Đặt lại tình huống', en: 'Reset scenario', zh: '重置情景' })}
+              className="inline-flex items-center gap-1 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold px-3 py-2 transition-colors"
             >
               <RotateCcw className="w-3.5 h-3.5" />
-              {tx({ vi: 'Đặt lại tình huống', en: 'Reset scenario', zh: '重置情景' })}
+              <span className="hidden sm:inline">{tx({ vi: 'Đặt lại', en: 'Reset', zh: '重置' })}</span>
             </button>
           </div>
+        </header>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        {/* 2. Dải chọn nhanh 8 Tình huống Giả định gọn gàng + Tóm tắt thu gọn được */}
+        <section className="rounded-2xl border border-paper-300 dark:border-ink-700 bg-white dark:bg-ink-950 p-3.5 space-y-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-ink-900 dark:text-paper-100">
+              <Sparkles className="w-3.5 h-3.5 text-[#0284C7] dark:text-sky-400" />
+              <span>{tx({ vi: '8 Tình huống Giả định:', en: '8 Scenarios:', zh: '8 大假设情景：' })}</span>
+            </div>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-ink-500 dark:text-ink-400 tabular-nums">
+              <span>{tx({ vi: 'Tham chiếu:', en: 'Ref:', zh: '基准：' })} <strong className="text-ink-900 dark:text-paper-100">{fmtMillions(REFERENCE_LEVEL_2027)}</strong></span>
+              <span>{tx({ vi: 'Trần BHXH:', en: 'SI Cap:', zh: '社保上限：' })} <strong className="text-ink-900 dark:text-paper-100">{fmtMillions(BHXH_CAP_2027)}</strong></span>
+              <span>{tx({ vi: 'Trần BHTN Vùng I:', en: 'UI Cap R1:', zh: '一类区失业上限：' })} <strong className="text-ink-900 dark:text-paper-100">{fmtMillions(5 * REGION_MIN_WAGE_2027[1])}</strong></span>
+              <span>{tx({ vi: 'Hưu XH (75t):', en: 'Social (75+):', zh: '社会养老：' })} <strong className="text-ink-900 dark:text-paper-100">{(SOCIAL_PENSION_MONTHLY / 1e3).toFixed(0)}k</strong></span>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap gap-1.5">
             {RETIREMENT_PRESETS.map((preset) => {
               const active = preset.id === activePresetId;
               return (
@@ -178,67 +171,99 @@ export const RetirementDecisionPage: React.FC = () => {
                   key={preset.id}
                   type="button"
                   onClick={() => selectPreset(preset.id)}
-                  className={`text-left rounded-xl p-2.5 border transition-all ${
+                  aria-pressed={active}
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold border transition-all ${
                     active
-                      ? 'border-[#0284C7] bg-sky-50/80 shadow-xs ring-1 ring-[#0284C7]/30'
-                      : 'border-ink-200 bg-white hover:border-ink-300'
+                      ? 'bg-[#0f172a] text-white border-[#0f172a] dark:bg-sky-500 dark:text-slate-950 dark:border-sky-500 shadow-sm'
+                      : 'bg-paper-50 dark:bg-ink-900 text-ink-800 dark:text-ink-200 border-paper-300 dark:border-ink-700 hover:border-[#0284C7]'
                   }`}
                 >
-                  <div className="flex items-center gap-1.5 mb-1">
-                    <span
-                      className="text-[10px] font-bold text-white px-1.5 py-0.5 rounded"
-                      style={{ backgroundColor: preset.badgeColor }}
-                    >
-                      {preset.code}
-                    </span>
-                    <span className="text-xs font-bold text-ink-900 truncate">{tx(preset.shortTitle)}</span>
-                  </div>
-                  <p className="text-[11px] text-ink-600 line-clamp-2 leading-snug">{tx(preset.title)}</p>
+                  <span
+                    className="text-[10px] font-extrabold text-white px-1.5 py-0.5 rounded-md leading-none"
+                    style={{ backgroundColor: preset.badgeColor }}
+                  >
+                    {preset.code}
+                  </span>
+                  <span>{tx(preset.shortTitle)}</span>
                 </button>
               );
             })}
           </div>
 
-          {/* Active Scenario Context Box */}
-          <div className="rounded-xl bg-white border border-sky-200/80 p-3.5 text-xs space-y-1.5">
-            <div className="font-bold text-ink-950 flex items-center gap-1.5">
-              <Info className="w-4 h-4 text-[#0284C7] shrink-0" />
-              <span>
-                {activePreset.code}: {tx(activePreset.title)}
-              </span>
+          {/* 1-line compact scenario summary with expandable detail */}
+          <div className="rounded-xl bg-paper-100/80 dark:bg-ink-900 border border-paper-200 dark:border-ink-800 px-3 py-2 text-xs">
+            <div className="flex items-start justify-between gap-2">
+              <div className="flex items-start gap-1.5 text-ink-800 dark:text-ink-200 leading-snug">
+                <Info className="w-3.5 h-3.5 text-[#0284C7] dark:text-sky-400 shrink-0 mt-0.5" />
+                <span>
+                  <strong className="text-ink-950 dark:text-paper-50">{activePreset.code} — {tx(activePreset.title)}:</strong>{' '}
+                  {tx(activePreset.keyQuestion)}
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowStoryDetail((v) => !v)}
+                className="inline-flex items-center gap-0.5 text-[11px] font-bold text-[#0284C7] dark:text-sky-400 shrink-0 hover:underline"
+              >
+                <span>{showStoryDetail ? tx({ vi: 'Thu gọn', en: 'Less', zh: '收起' }) : tx({ vi: 'Chi tiết', en: 'Details', zh: '详情' })}</span>
+                {showStoryDetail ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+              </button>
             </div>
-            <p className="text-ink-700 leading-relaxed">{tx(activePreset.story)}</p>
-            <p className="text-sky-900 font-medium">
-              {tx({ vi: 'Câu hỏi quyết định: ', en: 'Decision question: ', zh: '核心决策问题：' })}
-              {tx(activePreset.keyQuestion)}
-            </p>
-            <p className="text-emerald-800 bg-emerald-50/80 rounded-lg px-2.5 py-1.5">
-              <strong>{tx({ vi: 'Gợi ý thử nghiệm: ', en: 'Try this: ', zh: '实验建议：' })}</strong>
-              {tx(activePreset.tryTip)}
-            </p>
+            {showStoryDetail && (
+              <div className="mt-2 pt-2 border-t border-paper-200 dark:border-ink-800 space-y-1.5 text-ink-700 dark:text-ink-300">
+                <p>{tx(activePreset.story)}</p>
+                <p className="text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 rounded-lg px-2.5 py-1.5">
+                  <strong>{tx({ vi: 'Gợi ý thử nghiệm: ', en: 'Try this: ', zh: '实验建议：' })}</strong>
+                  {tx(activePreset.tryTip)}
+                </p>
+              </div>
+            )}
           </div>
         </section>
 
-        {/* 3. Main 2-Column Interactive Lab */}
-        <div className="grid lg:grid-cols-[360px_1fr] gap-5 items-start">
-          {/* LEFT: 10 Sensitivity Parameters */}
-          <aside className="rounded-2xl border border-ink-200 bg-white p-4 space-y-4">
-            <div className="flex items-center justify-between border-b border-ink-100 pb-2.5">
-              <div className="flex items-center gap-2 font-bold text-sm text-ink-950">
-                <Sliders className="w-4 h-4 text-[#0284C7]" />
-                <span>{tx({ vi: '10 Thông số Điều chỉnh Mô hình', en: '10 Model Parameters', zh: '10 项模型参数' })}</span>
-              </div>
-              <span className="text-[11px] font-semibold text-ink-500">
-                {tx({ vi: `Tuổi luật định: ${fmtAgeMonths(result.statutory.ageMonths)}`, en: `Stat.: ${fmtAgeMonths(result.statutory.ageMonths)}`, zh: `法定：${fmtAgeMonths(result.statutory.ageMonths)}` })}
-              </span>
+        {/* 3. Không gian Mô phỏng 2 Cột (Trái: Sticky 2-Tab Controls | Phải: Kết quả Tối ưu + Biểu đồ tương tác) */}
+        <div className="grid lg:grid-cols-12 gap-4 items-start">
+          {/* LEFT COLUMN (5/12, Sticky on desktop so sliders & results stay visible together!) */}
+          <aside className="lg:col-span-5 lg:sticky lg:top-20 rounded-2xl border border-paper-300 dark:border-ink-700 bg-white dark:bg-ink-950 p-4 space-y-3.5">
+            {/* Control Mode Switcher: Quick Levers vs. Full VssID Profile */}
+            <div className="grid grid-cols-2 rounded-xl border border-paper-300 dark:border-ink-700 p-0.5 bg-paper-100 dark:bg-ink-900">
+              <button
+                type="button"
+                onClick={() => setControlTab('quick')}
+                className={`inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold transition-colors ${
+                  controlTab === 'quick'
+                    ? 'bg-white dark:bg-ink-800 text-ink-950 dark:text-white shadow-sm'
+                    : 'text-ink-600 dark:text-ink-400'
+                }`}
+              >
+                <Sliders className="w-3.5 h-3.5" />
+                {tx({ vi: 'Điều chỉnh nhanh', en: 'Key Levers', zh: '核心参数' })}
+              </button>
+              <button
+                type="button"
+                onClick={() => setControlTab('profile')}
+                className={`inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold transition-colors ${
+                  controlTab === 'profile'
+                    ? 'bg-white dark:bg-ink-800 text-ink-950 dark:text-white shadow-sm'
+                    : 'text-ink-600 dark:text-ink-400'
+                }`}
+              >
+                <UserCheck className="w-3.5 h-3.5" />
+                {tx({ vi: 'Hồ sơ VssID & Pháp lý', en: 'VssID & Legal', zh: 'VssID 与法定档案' })}
+              </button>
             </div>
 
-            {/* Tiêu chuẩn tối ưu hóa */}
-            <div className="space-y-1.5">
-              <label className="text-xs font-bold text-ink-800 block">
-                {tx({ vi: 'Tiêu chuẩn "Tối ưu nhất"', en: 'Optimization Objective', zh: '“最优”衡量标准' })}
-              </label>
-              <div className="grid grid-cols-3 gap-1.5">
+            {/* Tiêu chuẩn tối ưu hóa — luôn hiển thị gọn ở đầu cột trái */}
+            <div className="space-y-1">
+              <div className="flex items-center justify-between text-[11px]">
+                <span className="font-bold uppercase tracking-wide text-ink-500 dark:text-ink-400">
+                  {tx({ vi: 'Tiêu chuẩn Tối ưu', en: 'Optimize For', zh: '优化目标' })}
+                </span>
+                <span className="font-semibold text-[#0284C7] dark:text-sky-400 tabular-nums">
+                  {tx({ vi: 'Luật định:', en: 'Statutory:', zh: '法定：' })} {fmtAgeMonths(result.statutory.ageMonths)}
+                </span>
+              </div>
+              <div className="grid grid-cols-3 gap-1">
                 {(
                   [
                     { id: 'utility', label: { vi: 'Hữu dụng sống', en: 'Life Utility', zh: '综合效用' } },
@@ -250,10 +275,10 @@ export const RetirementDecisionPage: React.FC = () => {
                     key={item.id}
                     type="button"
                     onClick={() => patch({ objective: item.id })}
-                    className={`px-2 py-1.5 rounded-lg text-[11px] font-semibold border transition ${
+                    className={`px-2 py-1.5 rounded-lg text-[11px] font-bold border transition ${
                       input.objective === item.id
                         ? 'bg-[#0284C7] text-white border-[#0284C7]'
-                        : 'bg-paper-50 text-ink-700 border-ink-200 hover:bg-ink-100'
+                        : 'bg-paper-50 dark:bg-ink-900 text-ink-700 dark:text-ink-300 border-paper-300 dark:border-ink-700 hover:border-[#0284C7]'
                     }`}
                   >
                     {tx(item.label)}
@@ -262,414 +287,514 @@ export const RetirementDecisionPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Nhóm 1: Nhân khẩu & Điều kiện pháp lý */}
-            <div className="space-y-2.5 pt-2 border-t border-ink-100">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-ink-500">
-                {tx({ vi: '1. Hồ sơ & Điều kiện pháp lý', en: '1. Profile & Legal Eligibility', zh: '1. 个人档案与法定条件' })}
-              </div>
-
-              <div className="grid grid-cols-2 gap-2">
+            {controlTab === 'quick' ? (
+              <div className="space-y-3 pt-2 border-t border-paper-200 dark:border-ink-800">
+                {/* 6 Thanh trượt độ nhạy mạnh nhất — vừa khít 1 màn hình */}
                 <div>
-                  <label className="text-[11px] font-semibold text-ink-700 block mb-1">
-                    {tx({ vi: 'Giới tính', en: 'Sex', zh: '性别' })}
-                  </label>
-                  <div className="grid grid-cols-2 gap-1">
-                    {(['m', 'f'] as const).map((s) => (
-                      <button
-                        key={s}
-                        type="button"
-                        onClick={() => patch({ sex: s })}
-                        className={`py-1 rounded-lg text-xs font-semibold border ${
-                          input.sex === s ? 'bg-ink-900 text-white border-ink-900' : 'bg-paper-50 text-ink-700 border-ink-200'
-                        }`}
-                      >
-                        {s === 'm' ? tx({ vi: 'Nam', en: 'Male', zh: '男' }) : tx({ vi: 'Nữ', en: 'Female', zh: '女' })}
-                      </button>
-                    ))}
+                  <div className="flex justify-between text-xs mb-1">
+                    <span className="font-semibold text-ink-800 dark:text-ink-200">{tx({ vi: 'Số năm đã đóng BHXH', en: 'Years already paid', zh: '已缴社保年限' })}</span>
+                    <strong className="tabular-nums text-ink-950 dark:text-white">
+                      {paidTotalYears} {tx({ vi: 'năm', en: 'y', zh: '年' })} {paidOddMonths} {tx({ vi: 'tháng', en: 'm', zh: '月' })}
+                    </strong>
+                  </div>
+                  <input
+                    type="range"
+                    min={12}
+                    max={456}
+                    step={1}
+                    value={input.paidCompulsoryMonths + input.paidVoluntaryMonths}
+                    onChange={(e) => {
+                      const total = Number(e.target.value);
+                      if (input.sector === 'voluntary') {
+                        patch({ paidVoluntaryMonths: total, paidCompulsoryMonths: 0 });
+                      } else {
+                        patch({ paidCompulsoryMonths: total, paidVoluntaryMonths: 0 });
+                      }
+                    }}
+                    className="w-full accent-[#0284C7]"
+                  />
+                </div>
+
+                <div>
+                  <div className="flex justify-between text-xs mb-1">
+                    <span className="font-semibold text-ink-800 dark:text-ink-200">{tx({ vi: 'Lương bình quân đã đóng (M_bq)', en: 'Average insured wage', zh: '平均缴费工资' })}</span>
+                    <strong className="tabular-nums text-ink-950 dark:text-white">{fmtMillions(input.currentMbq)}</strong>
+                  </div>
+                  <input
+                    type="range"
+                    min={2_000_000}
+                    max={BHXH_CAP_2027}
+                    step={500_000}
+                    value={input.currentMbq}
+                    onChange={(e) => patch({ currentMbq: Number(e.target.value) })}
+                    className="w-full accent-[#0284C7]"
+                  />
+                </div>
+
+                <div>
+                  <div className="flex justify-between text-xs mb-1">
+                    <span className="font-semibold text-ink-800 dark:text-ink-200">{tx({ vi: 'Lương đóng BHXH hiện tại', en: 'Current insured wage', zh: '当前缴费工资' })}</span>
+                    <strong className="tabular-nums text-ink-950 dark:text-white">{fmtMillions(input.currentInsuredWage)}</strong>
+                  </div>
+                  <input
+                    type="range"
+                    min={REFERENCE_LEVEL_2027}
+                    max={BHXH_CAP_2027}
+                    step={500_000}
+                    value={input.currentInsuredWage}
+                    onChange={(e) => {
+                      const v = Number(e.target.value);
+                      patch({ currentInsuredWage: v, currentGrossWage: Math.max(v, input.currentGrossWage) });
+                    }}
+                    className="w-full accent-[#0284C7]"
+                  />
+                </div>
+
+                <div>
+                  <div className="flex justify-between text-xs mb-1">
+                    <span className="font-semibold text-ink-800 dark:text-ink-200">{tx({ vi: 'Lãi suất chiết khấu / tự đầu tư thực (r)', en: 'Real discount / return (r)', zh: '实际折现/投资率 (r)' })}</span>
+                    <strong className="tabular-nums text-ink-950 dark:text-white">{input.discountRatePct.toFixed(1)}%/năm</strong>
+                  </div>
+                  <input
+                    type="range"
+                    min={0}
+                    max={10}
+                    step={0.5}
+                    value={input.discountRatePct}
+                    onChange={(e) => patch({ discountRatePct: Number(e.target.value) })}
+                    className="w-full accent-[#0284C7]"
+                  />
+                </div>
+
+                <div>
+                  <div className="flex justify-between text-xs mb-1">
+                    <span className="font-semibold text-ink-800 dark:text-ink-200">{tx({ vi: 'Tuổi thọ kỳ vọng', en: 'Life expectancy', zh: '预期寿命' })}</span>
+                    <strong className="tabular-nums text-ink-950 dark:text-white">{input.lifeExpectancy} {tx({ vi: 'tuổi', en: 'yrs', zh: '岁' })}</strong>
+                  </div>
+                  <input
+                    type="range"
+                    min={65}
+                    max={95}
+                    step={1}
+                    value={input.lifeExpectancy}
+                    onChange={(e) => patch({ lifeExpectancy: Number(e.target.value) })}
+                    className="w-full accent-[#0284C7]"
+                  />
+                </div>
+
+                <div>
+                  <div className="flex justify-between text-xs mb-1">
+                    <span className="font-semibold text-ink-800 dark:text-ink-200">{tx({ vi: 'Giá trị thời gian tự do / áp lực việc (θ)', en: 'Leisure value / stress (θ)', zh: '闲暇价值/压力 (θ)' })}</span>
+                    <strong className="tabular-nums text-ink-950 dark:text-white">{fmtMillions(input.leisureValueMonthly)}/th</strong>
+                  </div>
+                  <input
+                    type="range"
+                    min={0}
+                    max={40_000_000}
+                    step={1_000_000}
+                    value={input.leisureValueMonthly}
+                    onChange={(e) => patch({ leisureValueMonthly: Number(e.target.value) })}
+                    className="w-full accent-[#0284C7]"
+                  />
+                </div>
+
+                <div className="pt-1 border-t border-paper-200 dark:border-ink-800 flex items-center justify-between text-[11px] text-ink-500 dark:text-ink-400">
+                  <span>
+                    {input.sex === 'm' ? tx({ vi: 'Nam', en: 'Male', zh: '男' }) : tx({ vi: 'Nữ', en: 'Female', zh: '女' })} · T{input.birthMonth}/{input.birthYear} · {tx({ vi: `Vùng ${input.region}`, en: `R${input.region}`, zh: `${input.region}类区` })} · BHTN {input.paidUiMonths}th
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setControlTab('profile')}
+                    className="font-bold text-[#0284C7] dark:text-sky-400 hover:underline"
+                  >
+                    {tx({ vi: 'Sửa hồ sơ →', en: 'Edit profile →', zh: '修改档案 →' })}
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <div className="space-y-2.5 pt-2 border-t border-paper-200 dark:border-ink-800">
+                <div className="grid grid-cols-2 gap-2">
+                  <div>
+                    <label className="text-[11px] font-semibold text-ink-700 dark:text-ink-300 block mb-1">
+                      {tx({ vi: 'Giới tính', en: 'Sex', zh: '性别' })}
+                    </label>
+                    <div className="grid grid-cols-2 gap-1">
+                      {(['m', 'f'] as const).map((s) => (
+                        <button
+                          key={s}
+                          type="button"
+                          onClick={() => patch({ sex: s })}
+                          className={`py-1 rounded-lg text-xs font-bold border ${
+                            input.sex === s
+                              ? 'bg-[#0f172a] text-white border-[#0f172a] dark:bg-sky-500 dark:text-slate-950 dark:border-sky-500'
+                              : 'bg-paper-50 dark:bg-ink-900 text-ink-700 dark:text-ink-300 border-paper-300 dark:border-ink-700'
+                          }`}
+                        >
+                          {s === 'm' ? tx({ vi: 'Nam', en: 'Male', zh: '男' }) : tx({ vi: 'Nữ', en: 'Female', zh: '女' })}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  <div>
+                    <label className="text-[11px] font-semibold text-ink-700 dark:text-ink-300 block mb-1">
+                      {tx({ vi: 'Vùng lương tối thiểu', en: 'Min-Wage Region', zh: '最低工资地区' })}
+                    </label>
+                    <select
+                      value={input.region}
+                      onChange={(e) => patch({ region: Number(e.target.value) as WageRegion })}
+                      className="w-full rounded-lg border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 px-2 py-1 text-xs font-semibold text-ink-900 dark:text-paper-100"
+                    >
+                      <option value={1}>Vùng I (5,70 tr)</option>
+                      <option value={2}>Vùng II (5,07 tr)</option>
+                      <option value={3}>Vùng III (4,44 tr)</option>
+                      <option value={4}>Vùng IV (3,97 tr)</option>
+                    </select>
                   </div>
                 </div>
+
+                <div className="grid grid-cols-2 gap-2">
+                  <div>
+                    <label className="text-[11px] font-semibold text-ink-700 dark:text-ink-300 block mb-0.5">
+                      {tx({ vi: 'Năm sinh', en: 'Birth Year', zh: '出生年' })}: <strong>{input.birthYear}</strong>
+                    </label>
+                    <input
+                      type="range"
+                      min={1964}
+                      max={2002}
+                      value={input.birthYear}
+                      onChange={(e) => patch({ birthYear: Number(e.target.value) })}
+                      className="w-full accent-[#0284C7]"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-[11px] font-semibold text-ink-700 dark:text-ink-300 block mb-0.5">
+                      {tx({ vi: 'Tháng sinh', en: 'Birth Month', zh: '出生月' })}: <strong>T{input.birthMonth}</strong>
+                    </label>
+                    <input
+                      type="range"
+                      min={1}
+                      max={12}
+                      value={input.birthMonth}
+                      onChange={(e) => patch({ birthMonth: Number(e.target.value) })}
+                      className="w-full accent-[#0284C7]"
+                    />
+                  </div>
+                </div>
+
                 <div>
-                  <label className="text-[11px] font-semibold text-ink-700 block mb-1">
-                    {tx({ vi: 'Vùng lương tối thiểu', en: 'Min-Wage Region', zh: '最低工资地区' })}
+                  <label className="text-[11px] font-semibold text-ink-700 dark:text-ink-300 block mb-1">
+                    {tx({ vi: 'Khu vực / Loại hình đóng BHXH', en: 'Sector / SI Type', zh: '参保类型/部门' })}
                   </label>
                   <select
-                    value={input.region}
-                    onChange={(e) => patch({ region: Number(e.target.value) as WageRegion })}
-                    className="w-full rounded-lg border border-ink-200 bg-paper-50 px-2 py-1 text-xs font-semibold text-ink-900"
+                    value={input.sector}
+                    onChange={(e) => patch({ sector: e.target.value as SectorType })}
+                    className="w-full rounded-lg border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 px-2.5 py-1.5 text-xs font-semibold text-ink-900 dark:text-paper-100"
                   >
-                    <option value={1}>Vùng I (5,70 tr)</option>
-                    <option value={2}>Vùng II (5,07 tr)</option>
-                    <option value={3}>Vùng III (4,44 tr)</option>
-                    <option value={4}>Vùng IV (3,97 tr)</option>
+                    <option value="private">{tx({ vi: 'Doanh nghiệp Tư nhân (8% BHXH + 1% BHTN)', en: 'Private Sector (8% SI + 1% UI)', zh: '私营企业（8% 社保 + 1% 失业险）' })}</option>
+                    <option value="public">{tx({ vi: 'Khu vực Nhà nước (tính 5–20 năm cuối Đ72)', en: 'Public Sector (last 5–20y avg)', zh: '公职部门（末 5–20 年均薪）' })}</option>
+                    <option value="household_declared">{tx({ vi: 'Chủ hộ KD kê khai thuế (tự đóng 22%)', en: 'Household Biz - Declared (22%)', zh: '申报个体户（自缴 22%）' })}</option>
+                    <option value="voluntary">{tx({ vi: 'BHXH Tự nguyện (22% trừ hỗ trợ NSNN)', en: 'Voluntary SI (22% minus subsidy)', zh: '自愿社保（22% 减补贴）' })}</option>
                   </select>
                 </div>
-              </div>
 
-              <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-2 gap-2">
+                  <div>
+                    <label className="text-[11px] font-semibold text-ink-700 dark:text-ink-300 block mb-1">
+                      {tx({ vi: 'Điều kiện lao động', en: 'Work Condition', zh: '劳动条件' })}
+                    </label>
+                    <select
+                      value={input.workCondition}
+                      onChange={(e) => patch({ workCondition: e.target.value as WorkCondition })}
+                      className="w-full rounded-lg border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 px-2 py-1 text-xs font-semibold text-ink-900 dark:text-paper-100"
+                    >
+                      <option value="normal">{tx({ vi: 'Bình thường', en: 'Normal', zh: '正常' })}</option>
+                      <option value="hazardous">{tx({ vi: 'NNĐHNH / ĐBKK (-5t)', en: 'Hazardous (-5y)', zh: '繁重有害 (-5岁)' })}</option>
+                      <option value="underground_coal">{tx({ vi: 'Than hầm lò (-10t)', en: 'Coal mining (-10y)', zh: '井下采煤 (-10岁)' })}</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="text-[11px] font-semibold text-ink-700 dark:text-ink-300 block mb-1">
+                      {tx({ vi: 'Suy giảm KNLĐ (Đ65)', en: 'Disability (Art. 65)', zh: '劳动能力下降' })}
+                    </label>
+                    <select
+                      value={input.disability}
+                      onChange={(e) => patch({ disability: e.target.value as DisabilityLevel })}
+                      className="w-full rounded-lg border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 px-2 py-1 text-xs font-semibold text-ink-900 dark:text-paper-100"
+                    >
+                      <option value="none">{tx({ vi: 'Không (<61%)', en: 'None (<61%)', zh: '无 (<61%)' })}</option>
+                      <option value="61_80">61% – 80% (-5t)</option>
+                      <option value="81_plus">≥ 81% (-10t)</option>
+                    </select>
+                  </div>
+                </div>
+
                 <div>
-                  <label className="text-[11px] font-semibold text-ink-700 block mb-1">
-                    {tx({ vi: 'Năm sinh', en: 'Birth Year', zh: '出生年份' })}: <strong>{input.birthYear}</strong>
-                  </label>
+                  <div className="flex justify-between text-xs mb-0.5">
+                    <span className="font-semibold text-ink-700 dark:text-ink-300">{tx({ vi: 'Tháng BHTN chưa hưởng', en: 'Unused UI months', zh: '未领失业险月数' })}</span>
+                    <strong className="tabular-nums text-ink-950 dark:text-white">{input.paidUiMonths} {tx({ vi: 'tháng', en: 'm', zh: '月' })}</strong>
+                  </div>
                   <input
                     type="range"
-                    min={1964}
-                    max={2002}
-                    value={input.birthYear}
-                    onChange={(e) => patch({ birthYear: Number(e.target.value) })}
+                    min={0}
+                    max={240}
+                    step={6}
+                    value={input.paidUiMonths}
+                    onChange={(e) => patch({ paidUiMonths: Number(e.target.value) })}
                     className="w-full accent-[#0284C7]"
                   />
                 </div>
+
                 <div>
-                  <label className="text-[11px] font-semibold text-ink-700 block mb-1">
-                    {tx({ vi: 'Tháng sinh', en: 'Birth Month', zh: '出生月份' })}: <strong>T{input.birthMonth}</strong>
-                  </label>
+                  <div className="flex justify-between text-xs mb-0.5">
+                    <span className="font-semibold text-ink-700 dark:text-ink-300">{tx({ vi: 'Đóng nối BHXH tự nguyện (khi nghỉ sớm)', en: 'Voluntary continue income', zh: '早退续缴自愿社保' })}</span>
+                    <strong className="tabular-nums text-ink-950 dark:text-white">
+                      {input.voluntaryContinueIncome === 0 ? tx({ vi: 'Không đóng nối', en: 'None', zh: '不续缴' }) : fmtMillions(input.voluntaryContinueIncome)}
+                    </strong>
+                  </div>
                   <input
                     type="range"
-                    min={1}
-                    max={12}
-                    value={input.birthMonth}
-                    onChange={(e) => patch({ birthMonth: Number(e.target.value) })}
+                    min={0}
+                    max={30_000_000}
+                    step={500_000}
+                    value={input.voluntaryContinueIncome}
+                    onChange={(e) => patch({ voluntaryContinueIncome: Number(e.target.value) })}
                     className="w-full accent-[#0284C7]"
                   />
                 </div>
-              </div>
 
-              <div>
-                <label className="text-[11px] font-semibold text-ink-700 block mb-1">
-                  {tx({ vi: 'Khu vực / Loại hình đóng BHXH', en: 'Sector / SI Type', zh: '参保类型/部门' })}
-                </label>
-                <select
-                  value={input.sector}
-                  onChange={(e) => patch({ sector: e.target.value as SectorType })}
-                  className="w-full rounded-lg border border-ink-200 bg-paper-50 px-2.5 py-1.5 text-xs font-semibold text-ink-900"
-                >
-                  <option value="private">{tx({ vi: 'Doanh nghiệp Tư nhân (NLĐ đóng 8% + 1% BHTN)', en: 'Private Sector (8% SI + 1% UI)', zh: '私营企业（个人缴 8% 社保 + 1% 失业险）' })}</option>
-                  <option value="public">{tx({ vi: 'Khu vực Nhà nước (tính 5–20 năm cuối theo Đ72)', en: 'Public Sector (last 5–20y avg)', zh: '公职部门（按末 5–20 年均薪）' })}</option>
-                  <option value="household_declared">{tx({ vi: 'Chủ hộ KD kê khai thuế (tự đóng 22%, bắt buộc 2025)', en: 'Household Biz - Declared (22% self-paid)', zh: '申报个体户（自缴 22%）' })}</option>
-                  <option value="voluntary">{tx({ vi: 'BHXH Tự nguyện (22% trừ hỗ trợ NSNN)', en: 'Voluntary SI (22% minus subsidy)', zh: '自愿社保（22% 减国家补贴）' })}</option>
-                </select>
-              </div>
-
-              <div className="grid grid-cols-2 gap-2">
                 <div>
-                  <label className="text-[11px] font-semibold text-ink-700 block mb-1">
-                    {tx({ vi: 'Điều kiện lao động', en: 'Work Condition', zh: '劳动条件' })}
+                  <label className="text-[11px] font-semibold text-ink-700 dark:text-ink-300 block mb-1">
+                    {tx({ vi: 'Nhóm hỗ trợ NSNN (BHXH tự nguyện — Đ5 NĐ 159)', en: 'State Subsidy Tier (Decree 159)', zh: '自愿社保补贴等级' })}
                   </label>
                   <select
-                    value={input.workCondition}
-                    onChange={(e) => patch({ workCondition: e.target.value as WorkCondition })}
-                    className="w-full rounded-lg border border-ink-200 bg-paper-50 px-2 py-1 text-xs font-semibold text-ink-900"
+                    value={input.subsidyGroup}
+                    onChange={(e) => patch({ subsidyGroup: e.target.value as SubsidyGroup })}
+                    className="w-full rounded-lg border border-paper-300 dark:border-ink-700 bg-paper-50 dark:bg-ink-900 px-2 py-1 text-xs font-semibold text-ink-900 dark:text-paper-100"
                   >
-                    <option value="normal">{tx({ vi: 'Bình thường', en: 'Normal', zh: '正常' })}</option>
-                    <option value="hazardous">{tx({ vi: 'NNĐHNH / Vùng ĐBKK (-5t)', en: 'Hazardous (-5y)', zh: '繁重有害 (-5岁)' })}</option>
-                    <option value="underground_coal">{tx({ vi: 'Than hầm lò (-10t)', en: 'Coal mining (-10y)', zh: '井下采煤 (-10岁)' })}</option>
+                    <option value="other">{tx({ vi: 'Đối tượng khác (20%)', en: 'Standard (20%)', zh: '其他对象 (20%)' })}</option>
+                    <option value="ethnic">{tx({ vi: 'Dân tộc thiểu số (30%)', en: 'Ethnic minority (30%)', zh: '少数民族 (30%)' })}</option>
+                    <option value="near_poor">{tx({ vi: 'Hộ cận nghèo (40%, hưu XH 70t)', en: 'Near-poor (40%, 70y social)', zh: '近贫户 (40%, 70岁)' })}</option>
+                    <option value="poor_island">{tx({ vi: 'Hộ nghèo / Xã đảo, đặc khu (50%)', en: 'Poor / Island commune (50%)', zh: '贫困户/海岛特区 (50%)' })}</option>
                   </select>
                 </div>
-                <div>
-                  <label className="text-[11px] font-semibold text-ink-700 block mb-1">
-                    {tx({ vi: 'Suy giảm KNLĐ (Đ65)', en: 'Disability (Art. 65)', zh: '劳动能力下降' })}
-                  </label>
-                  <select
-                    value={input.disability}
-                    onChange={(e) => patch({ disability: e.target.value as DisabilityLevel })}
-                    className="w-full rounded-lg border border-ink-200 bg-paper-50 px-2 py-1 text-xs font-semibold text-ink-900"
-                  >
-                    <option value="none">{tx({ vi: 'Không (<61%)', en: 'None (<61%)', zh: '无 (<61%)' })}</option>
-                    <option value="61_80">61% – 80% (-5t)</option>
-                    <option value="81_plus">≥ 81% (-10t)</option>
-                  </select>
-                </div>
-              </div>
 
-              <label className="flex items-center gap-2 text-xs text-ink-800 cursor-pointer pt-0.5">
-                <input
-                  type="checkbox"
-                  checked={input.joinedBeforeJuly2025}
-                  onChange={(e) => patch({ joinedBeforeJuly2025: e.target.checked })}
-                  className="rounded border-ink-300 accent-[#0284C7]"
-                />
-                <span>
-                  {tx({
-                    vi: 'Bắt đầu đóng BHXH trước 01/07/2025 (còn quyền rút 1 lần Đ70)',
-                    en: 'Joined SI before 01/07/2025 (retains lump-sum option)',
-                    zh: '2025/07/01 前参保（保留一次性提取权）',
-                  })}
-                </span>
-              </label>
-            </div>
-
-            {/* Nhóm 2: Lịch sử đóng & Lương */}
-            <div className="space-y-2.5 pt-2 border-t border-ink-100">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-ink-500">
-                {tx({ vi: '2. Lịch sử đóng BHXH / BHTN & Lương', en: '2. Contribution History & Salary', zh: '2. 缴费历史与薪资' })}
-              </div>
-
-              <div>
-                <div className="flex justify-between text-xs mb-0.5">
-                  <span className="font-semibold text-ink-700">{tx({ vi: 'Số năm đã đóng BHXH', en: 'Years already paid', zh: '已缴社保年限' })}</span>
-                  <strong className="tabular-nums text-ink-950">
-                    {paidTotalYears} {tx({ vi: 'năm', en: 'y', zh: '年' })} {paidOddMonths} {tx({ vi: 'tháng', en: 'm', zh: '月' })}
-                  </strong>
-                </div>
-                <input
-                  type="range"
-                  min={12}
-                  max={456}
-                  step={1}
-                  value={input.paidCompulsoryMonths + input.paidVoluntaryMonths}
-                  onChange={(e) => {
-                    const total = Number(e.target.value);
-                    if (input.sector === 'voluntary') {
-                      patch({ paidVoluntaryMonths: total, paidCompulsoryMonths: 0 });
-                    } else {
-                      patch({ paidCompulsoryMonths: total, paidVoluntaryMonths: 0 });
-                    }
-                  }}
-                  className="w-full accent-[#0284C7]"
-                />
-              </div>
-
-              <div>
-                <div className="flex justify-between text-xs mb-0.5">
-                  <span className="font-semibold text-ink-700">{tx({ vi: 'Tháng BHTN chưa hưởng', en: 'Unused UI months', zh: '未领失业险月数' })}</span>
-                  <strong className="tabular-nums text-ink-950">{input.paidUiMonths} {tx({ vi: 'tháng', en: 'm', zh: '月' })}</strong>
-                </div>
-                <input
-                  type="range"
-                  min={0}
-                  max={240}
-                  step={6}
-                  value={input.paidUiMonths}
-                  onChange={(e) => patch({ paidUiMonths: Number(e.target.value) })}
-                  className="w-full accent-[#0284C7]"
-                />
-              </div>
-
-              <div>
-                <div className="flex justify-between text-xs mb-0.5">
-                  <span className="font-semibold text-ink-700">{tx({ vi: 'Lương bình quân đã đóng (M_bq)', en: 'Current M_bq', zh: '当前平均基数 M_bq' })}</span>
-                  <strong className="tabular-nums text-ink-950">{fmtMillions(input.currentMbq)}</strong>
-                </div>
-                <input
-                  type="range"
-                  min={2_000_000}
-                  max={BHXH_CAP_2027}
-                  step={500_000}
-                  value={input.currentMbq}
-                  onChange={(e) => patch({ currentMbq: Number(e.target.value) })}
-                  className="w-full accent-[#0284C7]"
-                />
-              </div>
-
-              <div>
-                <div className="flex justify-between text-xs mb-0.5">
-                  <span className="font-semibold text-ink-700">{tx({ vi: 'Lương đóng BHXH hiện tại', en: 'Current insured wage', zh: '当前缴费工资' })}</span>
-                  <strong className="tabular-nums text-ink-950">{fmtMillions(input.currentInsuredWage)}</strong>
-                </div>
-                <input
-                  type="range"
-                  min={REFERENCE_LEVEL_2027}
-                  max={BHXH_CAP_2027}
-                  step={500_000}
-                  value={input.currentInsuredWage}
-                  onChange={(e) => {
-                    const v = Number(e.target.value);
-                    patch({ currentInsuredWage: v, currentGrossWage: Math.max(v, input.currentGrossWage) });
-                  }}
-                  className="w-full accent-[#0284C7]"
-                />
-              </div>
-
-              <div>
-                <div className="flex justify-between text-xs mb-0.5">
-                  <span className="font-semibold text-ink-700">{tx({ vi: 'Đóng nối BHXH tự nguyện (nếu nghỉ sớm)', en: 'Voluntary continue income', zh: '早退续缴自愿社保基数' })}</span>
-                  <strong className="tabular-nums text-ink-950">
-                    {input.voluntaryContinueIncome === 0 ? tx({ vi: 'Không đóng nối', en: 'None', zh: '不续缴' }) : fmtMillions(input.voluntaryContinueIncome)}
-                  </strong>
-                </div>
-                <input
-                  type="range"
-                  min={0}
-                  max={30_000_000}
-                  step={500_000}
-                  value={input.voluntaryContinueIncome}
-                  onChange={(e) => patch({ voluntaryContinueIncome: Number(e.target.value) })}
-                  className="w-full accent-[#0284C7]"
-                />
-              </div>
-
-              <div>
-                <label className="text-[11px] font-semibold text-ink-700 block mb-1">
-                  {tx({ vi: 'Nhóm hỗ trợ NSNN (BHXH tự nguyện — Đ5 NĐ 159)', en: 'State Subsidy Tier (Art. 5 Decree 159)', zh: '自愿社保国家补贴等级' })}
+                <label className="flex items-center gap-2 text-xs text-ink-800 dark:text-ink-200 cursor-pointer pt-0.5">
+                  <input
+                    type="checkbox"
+                    checked={input.joinedBeforeJuly2025}
+                    onChange={(e) => patch({ joinedBeforeJuly2025: e.target.checked })}
+                    className="rounded border-paper-300 accent-[#0284C7]"
+                  />
+                  <span>
+                    {tx({
+                      vi: 'Đóng BHXH trước 01/07/2025 (còn quyền rút 1 lần Đ70)',
+                      en: 'Joined before 01/07/2025 (retains lump-sum option)',
+                      zh: '2025/07/01 前参保（保留一次性提取权）',
+                    })}
+                  </span>
                 </label>
-                <select
-                  value={input.subsidyGroup}
-                  onChange={(e) => patch({ subsidyGroup: e.target.value as SubsidyGroup })}
-                  className="w-full rounded-lg border border-ink-200 bg-paper-50 px-2 py-1 text-xs font-semibold text-ink-900"
-                >
-                  <option value="other">{tx({ vi: 'Đối tượng khác (20%)', en: 'Standard (20%)', zh: '其他对象 (20%)' })}</option>
-                  <option value="ethnic">{tx({ vi: 'Dân tộc thiểu số (30%)', en: 'Ethnic minority (30%)', zh: '少数民族 (30%)' })}</option>
-                  <option value="near_poor">{tx({ vi: 'Hộ cận nghèo (40%, hưu XH 70t)', en: 'Near-poor (40%, 70y social)', zh: '近贫户 (40%, 70岁)' })}</option>
-                  <option value="poor_island">{tx({ vi: 'Hộ nghèo / Xã đảo, đặc khu (50%)', en: 'Poor / Island commune (50%)', zh: '贫困户/海岛特区 (50%)' })}</option>
-                </select>
               </div>
-            </div>
-
-            {/* Nhóm 3: Tham số Kinh tế & Hành vi */}
-            <div className="space-y-2.5 pt-2 border-t border-ink-100">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-ink-500">
-                {tx({ vi: '3. Tham số Kinh tế & Chất lượng sống', en: '3. Economic & Lifestyle Levers', zh: '3. 经济与生活质量参数' })}
-              </div>
-
-              <div>
-                <div className="flex justify-between text-xs mb-0.5">
-                  <span className="font-semibold text-ink-700">{tx({ vi: 'Lãi suất chiết khấu / tự đầu tư thực (r)', en: 'Real discount / return (r)', zh: '实际折现/投资收益率 (r)' })}</span>
-                  <strong className="tabular-nums text-ink-950">{input.discountRatePct.toFixed(1)}%/năm</strong>
-                </div>
-                <input
-                  type="range"
-                  min={0}
-                  max={10}
-                  step={0.5}
-                  value={input.discountRatePct}
-                  onChange={(e) => patch({ discountRatePct: Number(e.target.value) })}
-                  className="w-full accent-[#0284C7]"
-                />
-              </div>
-
-              <div>
-                <div className="flex justify-between text-xs mb-0.5">
-                  <span className="font-semibold text-ink-700">{tx({ vi: 'Tuổi thọ kỳ vọng', en: 'Life expectancy', zh: '预期寿命' })}</span>
-                  <strong className="tabular-nums text-ink-950">{input.lifeExpectancy} {tx({ vi: 'tuổi', en: 'yrs', zh: '岁' })}</strong>
-                </div>
-                <input
-                  type="range"
-                  min={65}
-                  max={95}
-                  step={1}
-                  value={input.lifeExpectancy}
-                  onChange={(e) => patch({ lifeExpectancy: Number(e.target.value) })}
-                  className="w-full accent-[#0284C7]"
-                />
-              </div>
-
-              <div>
-                <div className="flex justify-between text-xs mb-0.5">
-                  <span className="font-semibold text-ink-700">{tx({ vi: 'Giá trị thời gian tự do / áp lực việc (θ)', en: 'Leisure value / work stress (θ)', zh: '闲暇价值/工作压力 (θ)' })}</span>
-                  <strong className="tabular-nums text-ink-950">{fmtMillions(input.leisureValueMonthly)}/th</strong>
-                </div>
-                <input
-                  type="range"
-                  min={0}
-                  max={40_000_000}
-                  step={1_000_000}
-                  value={input.leisureValueMonthly}
-                  onChange={(e) => patch({ leisureValueMonthly: Number(e.target.value) })}
-                  className="w-full accent-[#0284C7]"
-                />
-              </div>
-            </div>
+            )}
           </aside>
 
-          {/* RIGHT: Optimal Result, Alerts, 2 Charts & Strategy Table */}
-          <div className="space-y-5 min-w-0">
-            {/* Optimal Decision Card */}
-            <section className="rounded-2xl border-2 border-emerald-500/40 bg-gradient-to-br from-emerald-50/80 via-white to-sky-50/50 p-5 shadow-xs space-y-4">
+          {/* RIGHT COLUMN (7/12): Optimal Decision, Smart Alerts & Tabbed Charts/Table */}
+          <div className="lg:col-span-7 space-y-4 min-w-0">
+            {/* Optimal Decision Summary Card */}
+            <section className="rounded-2xl border-2 border-emerald-500/40 dark:border-emerald-500/30 bg-gradient-to-br from-emerald-50/70 via-white to-sky-50/40 dark:from-emerald-950/30 dark:via-ink-950 dark:to-sky-950/20 p-4 sm:p-5 space-y-3.5">
               <div className="flex flex-wrap items-start justify-between gap-3">
-                <div>
-                  <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-700 mb-1">
-                    <Award className="w-4 h-4" />
-                    {tx({ vi: 'Quyết định Nghỉ hưu Tối ưu Đề xuất', en: 'Recommended Optimal Retirement Decision', zh: '推荐最优退休决策' })}
+                <div className="min-w-0 flex-1">
+                  <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-1">
+                    <Award className="w-3.5 h-3.5" />
+                    {tx({ vi: 'Quyết định Nghỉ hưu Tối ưu Đề xuất', en: 'Recommended Optimal Decision', zh: '推荐最优退休决策' })}
                   </div>
-                  <h2 className="text-lg sm:text-xl font-extrabold text-ink-950">{tx(opt.label)}</h2>
-                  <p className="text-xs text-ink-600 mt-1">{tx(result.statutory.basis)}</p>
+                  <h2 className="font-serif text-lg sm:text-xl font-bold text-ink-950 dark:text-paper-50 leading-snug">
+                    {tx(opt.label)}
+                  </h2>
+                  <p className="text-[11px] text-ink-600 dark:text-ink-400 mt-0.5">{tx(result.statutory.basis)}</p>
                 </div>
-                <div className="text-right bg-white rounded-xl border border-emerald-200 px-3.5 py-2 shrink-0">
-                  <div className="text-[11px] font-semibold text-ink-500">
-                    {tx({ vi: 'Tuổi dừng làm tối ưu (R*)', en: 'Optimal Stop Age (R*)', zh: '最优停工年龄 (R*)' })}
+
+                <div className="text-right bg-white dark:bg-ink-900 rounded-xl border border-emerald-200 dark:border-emerald-800 px-3.5 py-2 shrink-0">
+                  <div className="text-[10.5px] font-bold uppercase tracking-wide text-ink-500 dark:text-ink-400">
+                    {tx({ vi: 'Tuổi dừng tối ưu (R*)', en: 'Optimal Stop (R*)', zh: '最优停工年龄' })}
                   </div>
-                  <div className="text-xl font-extrabold text-emerald-700 tabular-nums">
+                  <div className="text-xl font-extrabold text-emerald-700 dark:text-emerald-400 tabular-nums">
                     {fmtAgeMonths(opt.stopAgeMonths)}
                   </div>
-                  <div className="text-[11px] text-ink-600 tabular-nums">
-                    {tx({ vi: 'Lĩnh hưu từ:', en: 'Claim at:', zh: '起领年龄：' })} <strong>{fmtAgeMonths(opt.claimAgeMonths)}</strong>
+                  <div className="text-[11px] text-ink-600 dark:text-ink-300 tabular-nums">
+                    {tx({ vi: 'Lĩnh hưu:', en: 'Claim:', zh: '起领：' })} <strong>{fmtAgeMonths(opt.claimAgeMonths)}</strong>
                   </div>
                 </div>
               </div>
 
-              {/* 4 KPI Cards */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                <div className="rounded-xl bg-white border border-ink-200 p-3">
-                  <div className="text-[11px] font-semibold text-ink-500">
-                    {tx({ vi: 'Lương hưu / Trợ cấp tháng', en: 'Monthly Pension / Allow.', zh: '月养老金/补助' })}
+              {/* 4 Compact KPI Cards */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <div className="rounded-xl bg-white dark:bg-ink-900 border border-paper-300 dark:border-ink-700 p-2.5">
+                  <div className="text-[10.5px] font-semibold text-ink-500 dark:text-ink-400">
+                    {tx({ vi: 'Lương hưu / Tháng', en: 'Monthly Pension', zh: '月养老金' })}
                   </div>
-                  <div className="text-base sm:text-lg font-extrabold text-ink-950 tabular-nums mt-0.5">
+                  <div className="text-base font-extrabold text-ink-950 dark:text-white tabular-nums mt-0.5">
                     {opt.monthlyPension > 0
                       ? fmtMillions(opt.monthlyPension)
                       : opt.under15MonthlyAllowance > 0
                         ? `${Math.round(opt.under15MonthlyAllowance / 1e3)}k`
                         : tx({ vi: 'Rút 1 lần', en: 'Lump-sum', zh: '一次性' })}
                   </div>
-                  <div className="text-[11px] text-ink-500 tabular-nums">
+                  <div className="text-[10.5px] text-ink-500 dark:text-ink-400 tabular-nums">
                     {opt.monthlyPension > 0
-                      ? `${tx({ vi: 'Tỷ lệ', en: 'Rate', zh: '比例' })} ${(opt.pensionRate * 100).toFixed(1)}%${opt.penaltyRate > 0 ? ` (−${(opt.penaltyRate * 100).toFixed(0)}%)` : ''}`
+                      ? `${(opt.pensionRate * 100).toFixed(1)}%${opt.penaltyRate > 0 ? ` (−${(opt.penaltyRate * 100).toFixed(0)}%)` : ''}`
                       : opt.lumpSumCash > 0
                         ? fmtVndShort(opt.lumpSumCash)
                         : tx({ vi: '+ BHYT miễn phí', en: '+ Free BHYT', zh: '+ 免费医保' })}
                   </div>
                 </div>
 
-                <div className="rounded-xl bg-white border border-ink-200 p-3">
-                  <div className="text-[11px] font-semibold text-ink-500">
-                    {tx({ vi: 'Cầu nối BHTN / Thưởng 1 lần', en: 'UI Bridge / 1-Time Bonus', zh: '失业险衔接/一次性补助' })}
+                <div className="rounded-xl bg-white dark:bg-ink-900 border border-paper-300 dark:border-ink-700 p-2.5">
+                  <div className="text-[10.5px] font-semibold text-ink-500 dark:text-ink-400">
+                    {tx({ vi: 'BHTN / Trợ cấp 1 lần', en: 'UI / 1-Time Bonus', zh: '失业金/一次性' })}
                   </div>
-                  <div className="text-base sm:text-lg font-extrabold text-[#0284C7] tabular-nums mt-0.5">
+                  <div className="text-base font-extrabold text-[#0284C7] dark:text-sky-400 tabular-nums mt-0.5">
                     {fmtVndShort(opt.uiBridgeCash + opt.oneTimeRetirementBonus + opt.lumpSumCash)}
                   </div>
-                  <div className="text-[11px] text-ink-500 tabular-nums">
+                  <div className="text-[10.5px] text-ink-500 dark:text-ink-400 tabular-nums">
                     {opt.uiBridgeMonths > 0
-                      ? `${opt.uiBridgeMonths} ${tx({ vi: 'tháng BHTN', en: 'm UI', zh: '个月失业金' })}`
+                      ? `${opt.uiBridgeMonths} ${tx({ vi: 'tháng BHTN', en: 'm UI', zh: '月失业金' })}`
                       : opt.oneTimeRetirementBonus > 0
-                        ? tx({ vi: 'Trợ cấp Đ68', en: 'Art. 68 bonus', zh: '第 68 条补助' })
-                        : tx({ vi: 'Không có khoản 1 lần', en: 'No lump-sum', zh: '无一次性款' })}
+                        ? tx({ vi: 'Thưởng Đ68', en: 'Art. 68 bonus', zh: '第 68 条' })
+                        : '—'}
                   </div>
                 </div>
 
-                <div className="rounded-xl bg-white border border-ink-200 p-3">
-                  <div className="text-[11px] font-semibold text-ink-500">
-                    {tx({ vi: 'NPV ròng BHXH + BHTN', en: 'Net SI + UI NPV', zh: '社保+失业险净现值' })}
+                <div className="rounded-xl bg-white dark:bg-ink-900 border border-paper-300 dark:border-ink-700 p-2.5">
+                  <div className="text-[10.5px] font-semibold text-ink-500 dark:text-ink-400">
+                    {tx({ vi: 'NPV BHXH + BHTN', en: 'SI + UI NPV', zh: '社保+失业净现值' })}
                   </div>
-                  <div className="text-base sm:text-lg font-extrabold text-emerald-700 tabular-nums mt-0.5">
+                  <div className="text-base font-extrabold text-emerald-700 dark:text-emerald-400 tabular-nums mt-0.5">
                     {fmtVndShort(opt.npvSocialSecurity)}
                   </div>
-                  <div className="text-[11px] text-ink-500 tabular-nums">
-                    {tx({ vi: 'Chiết khấu', en: 'Disc.', zh: '折现' })} {input.discountRatePct}%/năm
+                  <div className="text-[10.5px] text-ink-500 dark:text-ink-400 tabular-nums">
+                    r = {input.discountRatePct}%/{tx({ vi: 'năm', en: 'yr', zh: '年' })}
                   </div>
                 </div>
 
-                <div className="rounded-xl bg-white border border-ink-200 p-3">
-                  <div className="text-[11px] font-semibold text-ink-500">
-                    {tx({ vi: 'Tuổi hòa vốn (Break-even)', en: 'Break-even Age', zh: '盈亏平衡年龄' })}
+                <div className="rounded-xl bg-white dark:bg-ink-900 border border-paper-300 dark:border-ink-700 p-2.5">
+                  <div className="text-[10.5px] font-semibold text-ink-500 dark:text-ink-400">
+                    {tx({ vi: 'Tuổi hòa vốn', en: 'Break-even', zh: '盈亏平衡' })}
                   </div>
-                  <div className="text-base sm:text-lg font-extrabold text-amber-700 tabular-nums mt-0.5">
+                  <div className="text-base font-extrabold text-amber-700 dark:text-amber-400 tabular-nums mt-0.5">
                     {result.breakEvenAge
                       ? `${result.breakEvenAge} ${tx({ vi: 'tuổi', en: 'yrs', zh: '岁' })}`
                       : tx({ vi: 'Thắng tuyệt đối', en: 'Dominant', zh: '绝对占优' })}
                   </div>
-                  <div className="text-[11px] text-ink-500 truncate">
-                    {tx({ vi: `Đủ tuổi luật: T${result.statutory.retireMonth}/${result.statutory.retireYear}`, en: `Stat.: ${result.statutory.retireMonth}/${result.statutory.retireYear}`, zh: `法定：${result.statutory.retireYear}/${result.statutory.retireMonth}` })}
+                  <div className="text-[10.5px] text-ink-500 dark:text-ink-400 tabular-nums">
+                    {tx({ vi: `Đủ tuổi: T${result.statutory.retireMonth}/${result.statutory.retireYear}`, en: `${result.statutory.retireMonth}/${result.statutory.retireYear}`, zh: `${result.statutory.retireYear}/${result.statutory.retireMonth}` })}
                   </div>
                 </div>
               </div>
 
               {opt.legalNotes.length > 0 && (
-                <div className="space-y-1 pt-1">
+                <div className="space-y-1">
                   {opt.legalNotes.map((n, i) => (
-                    <div key={i} className="flex items-start gap-1.5 text-xs text-ink-700">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                    <div key={i} className="flex items-start gap-1.5 text-xs text-ink-700 dark:text-ink-300">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
                       <span>{tx(n)}</span>
                     </div>
                   ))}
+                </div>
+              )}
+            </section>
+
+            {/* Tabbed Visualizations: Đường cong Tối ưu / Hòa vốn Tuổi thọ / Bảng So sánh */}
+            <section className="rounded-2xl border border-paper-300 dark:border-ink-700 bg-white dark:bg-ink-950 p-4 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-paper-200 dark:border-ink-800 pb-2.5">
+                <div className="flex flex-wrap gap-1">
+                  {(
+                    [
+                      { id: 'curve', icon: TrendingUp, label: { vi: 'Đường cong Tối ưu', en: 'Optimization Curve', zh: '优化曲线' } },
+                      { id: 'breakeven', icon: CalendarClock, label: { vi: 'Hòa vốn Tuổi thọ (50–95)', en: 'Longevity Break-even', zh: '寿命盈亏平衡' } },
+                      { id: 'table', icon: Scale, label: { vi: 'So sánh 4 Chiến lược', en: 'Compare Strategies', zh: '策略对比表' } },
+                    ] as const
+                  ).map((tab) => {
+                    const Icon = tab.icon;
+                    const active = chartTab === tab.id;
+                    return (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        onClick={() => setChartTab(tab.id)}
+                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+                          active
+                            ? 'bg-[#0f172a] text-white dark:bg-sky-500 dark:text-slate-950'
+                            : 'bg-paper-100 dark:bg-ink-900 text-ink-700 dark:text-ink-300 hover:bg-paper-200 dark:hover:bg-ink-800'
+                        }`}
+                      >
+                        <Icon className="w-3.5 h-3.5" />
+                        <span>{tx(tab.label)}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {chartTab === 'curve' && (
+                <OptimizationCurveChart
+                  points={result.ageCurve}
+                  objective={input.objective}
+                  statutoryAgeYears={result.statutory.ageMonths / 12}
+                  optimalAgeYears={opt.stopAgeMonths / 12}
+                />
+              )}
+
+              {chartTab === 'breakeven' && (
+                <LongevityBreakEvenChart
+                  strategies={result.comparedStrategies}
+                  breakEvenAge={result.breakEvenAge}
+                  lifeExpectancy={input.lifeExpectancy}
+                />
+              )}
+
+              {chartTab === 'table' && (
+                <div className="overflow-x-auto">
+                  <table className="w-full text-xs text-left border-collapse min-w-[540px]">
+                    <thead>
+                      <tr className="border-b border-paper-300 dark:border-ink-700 text-ink-500 dark:text-ink-400 uppercase text-[10.5px]">
+                        <th className="py-2 pr-3">{tx({ vi: 'Chiến lược', en: 'Strategy', zh: '策略' })}</th>
+                        <th className="py-2 px-2 text-right">{tx({ vi: 'Dừng / Lĩnh', en: 'Stop / Claim', zh: '停工 / 起领' })}</th>
+                        <th className="py-2 px-2 text-right">{tx({ vi: 'Tỷ lệ / Tháng', en: 'Rate / Month', zh: '比例 / 月领' })}</th>
+                        <th className="py-2 px-2 text-right">{tx({ vi: 'BHTN / 1 lần', en: 'UI / Lump-sum', zh: '失业金 / 一次' })}</th>
+                        <th className="py-2 px-2 text-right">{tx({ vi: 'NPV BHXH', en: 'SI NPV', zh: '社保净现值' })}</th>
+                        <th className="py-2 pl-2 text-right">{tx({ vi: 'Hữu dụng', en: 'Utility', zh: '综合效用' })}</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-paper-200 dark:divide-ink-800 tabular-nums">
+                      {result.comparedStrategies.map((s, idx) => (
+                        <tr key={s.strategyId} className={idx === 0 ? 'bg-emerald-50/60 dark:bg-emerald-950/30 font-semibold' : ''}>
+                          <td className="py-2.5 pr-3 text-ink-900 dark:text-paper-100">
+                            {idx === 0 && <span className="text-emerald-700 dark:text-emerald-400 mr-1">★</span>}
+                            {tx(s.label)}
+                          </td>
+                          <td className="py-2.5 px-2 text-right whitespace-nowrap text-ink-700 dark:text-ink-300">
+                            {fmtAgeMonths(s.stopAgeMonths)} / {fmtAgeMonths(s.claimAgeMonths)}
+                          </td>
+                          <td className="py-2.5 px-2 text-right whitespace-nowrap text-ink-900 dark:text-paper-100">
+                            {s.monthlyPension > 0
+                              ? `${(s.pensionRate * 100).toFixed(0)}% · ${fmtMillions(s.monthlyPension)}`
+                              : s.under15MonthlyAllowance > 0
+                                ? `${Math.round(s.under15MonthlyAllowance / 1e3)}k/th`
+                                : '—'}
+                          </td>
+                          <td className="py-2.5 px-2 text-right whitespace-nowrap text-[#0284C7] dark:text-sky-400">
+                            {fmtVndShort(s.uiBridgeCash + s.oneTimeRetirementBonus + s.lumpSumCash - s.buyInCost)}
+                          </td>
+                          <td className="py-2.5 px-2 text-right whitespace-nowrap text-emerald-700 dark:text-emerald-400 font-bold">
+                            {fmtVndShort(s.npvSocialSecurity)}
+                          </td>
+                          <td className="py-2.5 pl-2 text-right whitespace-nowrap text-ink-950 dark:text-white">
+                            {fmtVndShort(s.utilityScore)}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
               )}
             </section>
@@ -680,22 +805,22 @@ export const RetirementDecisionPage: React.FC = () => {
                 {result.alerts.map((al) => {
                   const style =
                     al.severity === 'danger'
-                      ? 'bg-red-50 border-red-200 text-red-900'
+                      ? 'bg-red-50/90 dark:bg-red-950/30 border-red-200 dark:border-red-800/60 text-red-950 dark:text-red-200'
                       : al.severity === 'warning'
-                        ? 'bg-amber-50 border-amber-200 text-amber-950'
-                        : 'bg-sky-50 border-sky-200 text-sky-950';
+                        ? 'bg-amber-50/90 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800/60 text-amber-950 dark:text-amber-200'
+                        : 'bg-sky-50/90 dark:bg-sky-950/30 border-sky-200 dark:border-sky-800/60 text-sky-950 dark:text-sky-200';
                   return (
                     <div key={al.id} className={`rounded-xl border p-3.5 text-xs space-y-1 ${style}`}>
-                      <div className="flex items-center justify-between gap-2 font-bold">
+                      <div className="flex flex-wrap items-center justify-between gap-2 font-bold">
                         <span className="inline-flex items-center gap-1.5">
                           {al.severity === 'danger' ? (
-                            <ShieldAlert className="w-4 h-4 shrink-0 text-red-600" />
+                            <ShieldAlert className="w-4 h-4 shrink-0 text-red-600 dark:text-red-400" />
                           ) : (
-                            <AlertTriangle className="w-4 h-4 shrink-0 text-amber-600" />
+                            <AlertTriangle className="w-4 h-4 shrink-0 text-amber-600 dark:text-amber-400" />
                           )}
                           {tx(al.title)}
                         </span>
-                        <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/70 shrink-0">
+                        <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/80 dark:bg-black/30 shrink-0">
                           {al.legalRef}
                         </span>
                       </div>
@@ -705,125 +830,25 @@ export const RetirementDecisionPage: React.FC = () => {
                 })}
               </section>
             )}
-
-            {/* Chart 1: Optimization Curve */}
-            <section className="rounded-2xl border border-ink-200 bg-white p-4 sm:p-5 space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <TrendingUp className="w-4 h-4 text-[#0284C7]" />
-                  <h3 className="text-sm sm:text-base font-bold text-ink-950">
-                    {tx({
-                      vi: 'Biểu đồ 1: Đường cong Tối ưu hóa theo Tuổi dừng làm việc',
-                      en: 'Chart 1: Optimization Curve by Stopping Age',
-                      zh: '图表 1：按停工年龄的优化曲线',
-                    })}
-                  </h3>
-                </div>
-                <span className="text-[11px] text-ink-500">
-                  {tx({ vi: 'Trục hoành: Tuổi dừng làm việc • Trục tung: Giá trị quy về hiện tại', en: 'X: Stopping age • Y: Present value', zh: '横轴：停工年龄 • 纵轴：现值' })}
-                </span>
-              </div>
-              <OptimizationCurveChart
-                points={result.ageCurve}
-                objective={input.objective}
-                statutoryAgeYears={result.statutory.ageMonths / 12}
-                optimalAgeYears={opt.stopAgeMonths / 12}
-              />
-            </section>
-
-            {/* Chart 2: Longevity Break-even */}
-            <section className="rounded-2xl border border-ink-200 bg-white p-4 sm:p-5 space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <CalendarClock className="w-4 h-4 text-amber-600" />
-                  <h3 className="text-sm sm:text-base font-bold text-ink-950">
-                    {tx({
-                      vi: 'Biểu đồ 2: Tổng tiền mặt thực nhận lũy kế theo Tuổi thọ (50–95 tuổi)',
-                      en: 'Chart 2: Cumulative Real Cash Flow by Longevity (Age 50–95)',
-                      zh: '图表 2：按寿命累计实得现金流（50–95 岁）',
-                    })}
-                  </h3>
-                </div>
-                {result.breakEvenPairLabel && (
-                  <span className="text-[11px] font-semibold text-amber-700">
-                    {tx(result.breakEvenPairLabel)}
-                  </span>
-                )}
-              </div>
-              <LongevityBreakEvenChart
-                strategies={result.comparedStrategies}
-                breakEvenAge={result.breakEvenAge}
-                lifeExpectancy={input.lifeExpectancy}
-              />
-            </section>
-
-            {/* Comparison Table */}
-            <section className="rounded-2xl border border-ink-200 bg-white p-4 sm:p-5 space-y-3 overflow-x-auto">
-              <h3 className="text-sm sm:text-base font-bold text-ink-950">
-                {tx({
-                  vi: 'Bảng So sánh Định lượng các Chiến lược Cạnh tranh',
-                  en: 'Quantitative Comparison of Competing Strategies',
-                  zh: '各竞争策略定量对比表',
-                })}
-              </h3>
-              <table className="w-full text-xs text-left border-collapse min-w-[600px]">
-                <thead>
-                  <tr className="border-b border-ink-200 text-ink-500 uppercase text-[10.5px]">
-                    <th className="py-2 pr-3">{tx({ vi: 'Chiến lược', en: 'Strategy', zh: '策略' })}</th>
-                    <th className="py-2 px-2 text-right">{tx({ vi: 'Dừng / Lĩnh', en: 'Stop / Claim', zh: '停工 / 起领' })}</th>
-                    <th className="py-2 px-2 text-right">{tx({ vi: 'Tỷ lệ / Tháng', en: 'Rate / Month', zh: '比例 / 月领' })}</th>
-                    <th className="py-2 px-2 text-right">{tx({ vi: 'BHTN / 1 lần', en: 'UI / Lump-sum', zh: '失业金 / 一次性' })}</th>
-                    <th className="py-2 px-2 text-right">{tx({ vi: 'NPV BHXH+BHTN', en: 'SI+UI NPV', zh: '社保净现值' })}</th>
-                    <th className="py-2 pl-2 text-right">{tx({ vi: 'Điểm Hữu dụng', en: 'Life Utility', zh: '综合效用' })}</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-ink-100 tabular-nums">
-                  {result.comparedStrategies.map((s, idx) => (
-                    <tr key={s.strategyId} className={idx === 0 ? 'bg-emerald-50/50 font-semibold' : ''}>
-                      <td className="py-2.5 pr-3 text-ink-900">
-                        {idx === 0 && <span className="text-emerald-700 mr-1">★</span>}
-                        {tx(s.label)}
-                      </td>
-                      <td className="py-2.5 px-2 text-right whitespace-nowrap text-ink-700">
-                        {fmtAgeMonths(s.stopAgeMonths)} / {fmtAgeMonths(s.claimAgeMonths)}
-                      </td>
-                      <td className="py-2.5 px-2 text-right whitespace-nowrap text-ink-900">
-                        {s.monthlyPension > 0
-                          ? `${(s.pensionRate * 100).toFixed(0)}% • ${fmtMillions(s.monthlyPension)}`
-                          : s.under15MonthlyAllowance > 0
-                            ? `${Math.round(s.under15MonthlyAllowance / 1e3)}k/th`
-                            : '—'}
-                      </td>
-                      <td className="py-2.5 px-2 text-right whitespace-nowrap text-[#0284C7]">
-                        {fmtVndShort(s.uiBridgeCash + s.oneTimeRetirementBonus + s.lumpSumCash - s.buyInCost)}
-                      </td>
-                      <td className="py-2.5 px-2 text-right whitespace-nowrap text-emerald-700 font-bold">
-                        {fmtVndShort(s.npvSocialSecurity)}
-                      </td>
-                      <td className="py-2.5 pl-2 text-right whitespace-nowrap text-ink-950">
-                        {fmtVndShort(s.utilityScore)}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </section>
           </div>
         </div>
 
         {/* 4. Kho 8 Văn bản Pháp lý Gốc trên Web & Link Nguồn Chính thức */}
-        <section id="co-so-phap-ly" className="rounded-2xl border border-ink-200 bg-white p-5 sm:p-6 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink-100 pb-3">
+        <section
+          id="co-so-phap-ly"
+          className="rounded-2xl border border-paper-300 dark:border-ink-700 bg-white dark:bg-ink-950 p-5 space-y-4 scroll-mt-24"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-paper-200 dark:border-ink-800 pb-3">
             <div>
-              <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#0284C7]">
-                <BookOpen className="w-4 h-4" />
-                {tx({ vi: 'Thư viện Văn bản Pháp lý Gốc (8 Văn bản)', en: 'Full Legal Documents Library (8 Texts)', zh: '官方法律文本库（8 份原文）' })}
+              <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#0284C7] dark:text-sky-400">
+                <BookOpen className="w-3.5 h-3.5" />
+                {tx({ vi: 'Thư viện Văn bản Pháp lý Gốc (8 Văn bản)', en: 'Full Legal Library (8 Texts)', zh: '官方法律文本库（8 份原文）' })}
               </div>
-              <h2 className="text-lg font-extrabold text-ink-950 mt-0.5">
+              <h2 className="font-serif text-lg font-bold text-ink-950 dark:text-paper-50 mt-0.5">
                 {tx({
-                  vi: 'Tải toàn văn Pháp lý trên VNEconomics & Dẫn link nguồn Cổng TTĐT Chính phủ',
-                  en: 'Download Full Legal Texts on VNEconomics & Official Government Portal Links',
-                  zh: '在 VNEconomics 下载完整法律文本并查阅政府门户官方来源',
+                  vi: 'Tải toàn văn trên VNEconomics & Dẫn link nguồn Cổng TTĐT Chính phủ',
+                  en: 'Download Full Texts on VNEconomics & Official Government Portal Links',
+                  zh: '在 VNEconomics 下载完整原文并查阅政府门户官方来源',
                 })}
               </h2>
             </div>
@@ -840,10 +865,10 @@ export const RetirementDecisionPage: React.FC = () => {
                   key={tab.id}
                   type="button"
                   onClick={() => setDocFilter(tab.id)}
-                  className={`px-3 py-1.5 rounded-lg font-semibold border transition ${
+                  className={`px-3 py-1.5 rounded-lg font-bold border transition ${
                     docFilter === tab.id
-                      ? 'bg-ink-900 text-white border-ink-900'
-                      : 'bg-paper-50 text-ink-700 border-ink-200 hover:bg-ink-100'
+                      ? 'bg-[#0f172a] text-white border-[#0f172a] dark:bg-sky-500 dark:text-slate-950 dark:border-sky-500'
+                      : 'bg-paper-50 dark:bg-ink-900 text-ink-700 dark:text-ink-300 border-paper-300 dark:border-ink-700 hover:border-[#0284C7]'
                   }`}
                 >
                   {tx(tab.label)}
@@ -852,38 +877,40 @@ export const RetirementDecisionPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-3.5">
+          <div className="grid md:grid-cols-2 gap-3">
             {filteredDocs.map((doc) => (
               <article
                 key={doc.id}
-                className="rounded-xl border border-ink-200 bg-paper-50/70 p-4 flex flex-col justify-between gap-3 hover:border-[#0284C7]/50 transition"
+                className="rounded-xl border border-paper-300 dark:border-ink-700 bg-paper-50/70 dark:bg-ink-900/60 p-4 flex flex-col justify-between gap-3 hover:border-[#0284C7]/60 transition"
               >
                 <div className="space-y-1.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span
                       className={`inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full ${
-                        doc.category === 'bhxh' ? 'bg-sky-100 text-sky-900' : 'bg-teal-100 text-teal-900'
+                        doc.category === 'bhxh'
+                          ? 'bg-sky-100 text-sky-900 dark:bg-sky-950 dark:text-sky-300'
+                          : 'bg-teal-100 text-teal-900 dark:bg-teal-950 dark:text-teal-300'
                       }`}
                     >
                       <FileText className="w-3 h-3" />
                       {doc.code}
                     </span>
-                    <span className="text-[11px] text-ink-500 tabular-nums">
-                      {tx({ vi: 'Hiệu lực:', en: 'Effective:', zh: '生效：' })} <strong>{doc.effectiveDate}</strong>
+                    <span className="text-[11px] text-ink-500 dark:text-ink-400 tabular-nums">
+                      {tx({ vi: 'Hiệu lực:', en: 'Effective:', zh: '生效：' })} <strong className="text-ink-800 dark:text-ink-200">{doc.effectiveDate}</strong>
                     </span>
                   </div>
-                  <h3 className="text-sm font-bold text-ink-950">{tx(doc.title)}</h3>
-                  <p className="text-[11px] text-ink-500">
-                    {tx(doc.issuer)} • {tx({ vi: 'Ban hành', en: 'Issued', zh: '颁布' })}: {doc.issuedDate}
+                  <h3 className="text-sm font-bold text-ink-950 dark:text-paper-50">{tx(doc.title)}</h3>
+                  <p className="text-[11px] text-ink-500 dark:text-ink-400">
+                    {tx(doc.issuer)} · {tx({ vi: 'Ban hành', en: 'Issued', zh: '颁布' })}: {doc.issuedDate}
                   </p>
-                  <p className="text-xs text-ink-700 leading-relaxed">{tx(doc.keyProvisions)}</p>
+                  <p className="text-xs text-ink-700 dark:text-ink-300 leading-relaxed">{tx(doc.keyProvisions)}</p>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-ink-200/70">
+                <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-paper-200 dark:border-ink-800">
                   <a
                     href={doc.localUrl}
                     download
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0284C7] hover:bg-[#0369A1] text-white text-xs font-semibold transition"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0284C7] hover:bg-[#0369A1] text-white text-xs font-bold transition"
                   >
                     <Download className="w-3.5 h-3.5" />
                     {tx({ vi: `Tải bản gốc (${doc.fileFormat})`, en: `Download (${doc.fileFormat})`, zh: `下载原文 (${doc.fileFormat})` })}
@@ -893,9 +920,9 @@ export const RetirementDecisionPage: React.FC = () => {
                     <a
                       href={doc.formsZipUrl}
                       download
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white hover:bg-ink-100 border border-ink-300 text-ink-800 text-xs font-semibold transition"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white dark:bg-ink-950 hover:bg-paper-100 dark:hover:bg-ink-800 border border-paper-300 dark:border-ink-700 text-ink-800 dark:text-ink-200 text-xs font-semibold transition"
                     >
-                      <Archive className="w-3.5 h-3.5 text-amber-600" />
+                      <Archive className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
                       {tx(doc.formsLabel)}
                     </a>
                   )}
@@ -904,7 +931,7 @@ export const RetirementDecisionPage: React.FC = () => {
                     href={doc.officialSourceUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-[#0284C7] hover:underline ml-auto"
+                    className="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-xs font-semibold text-[#0284C7] dark:text-sky-400 hover:underline ml-auto"
                   >
                     <span>{doc.officialSourceLabel}</span>
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -914,11 +941,11 @@ export const RetirementDecisionPage: React.FC = () => {
             ))}
           </div>
 
-          <p className="text-[11px] text-ink-500 leading-relaxed">
+          <p className="text-[11px] text-ink-500 dark:text-ink-400 leading-relaxed">
             {tx({
-              vi: 'Lưu ý: Công cụ mô phỏng mang tính nghiên cứu – phân tích tài chính & chính sách công theo hệ thống văn bản pháp lý hiện hành tại Việt Nam. Trước khi nộp hồ sơ hưu trí hoặc chấm dứt hợp đồng lao động, người lao động nên kiểm tra số liệu đóng thực tế trên ứng dụng VssID và xác nhận trực tiếp với cơ quan BHXH hoặc Trung tâm Dịch vụ việc làm địa phương.',
-              en: 'Disclaimer: This simulator is built for financial & public-policy education based on current Vietnamese statutory formulas. Always verify your actual contribution ledger on VssID and confirm with local Social Insurance / Employment Service authorities before filing.',
-              zh: '免责声明：本模拟器基于现行越南法律法规构建，用于个人理财与公共政策研究。正式提交退休或失业申请前，请先通过 VssID 核对实际缴费记录并向当地社保及就业服务中心确认。',
+              vi: 'Lưu ý: Công cụ mô phỏng phục vụ mục đích nghiên cứu – phân tích tài chính & chính sách công theo hệ thống văn bản pháp lý hiện hành tại Việt Nam. Trước khi nộp hồ sơ hưu trí hoặc chấm dứt hợp đồng lao động, người lao động nên đối chiếu số liệu đóng thực tế trên VssID và xác nhận trực tiếp với cơ quan BHXH hoặc Trung tâm Dịch vụ việc làm địa phương.',
+              en: 'Disclaimer: Built for financial & public-policy education using current Vietnamese statutory formulas. Always verify your actual contribution ledger on VssID and confirm with local Social Insurance / Employment Service authorities before filing.',
+              zh: '免责声明：本模拟器基于现行越南法律法规构建，仅用于财务与公共政策研究。正式提交申请前，请通过 VssID 核对实际缴费记录并向当地社保及就业服务中心确认。',
             })}
           </p>
         </section>

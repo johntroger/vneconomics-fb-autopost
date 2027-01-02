@@ -1,9 +1,10 @@
 /**
- * Hai biểu đồ SVG trực quan cho Phòng Mô phỏng Quyết định Nghỉ hưu Tối ưu:
+ * Hai biểu đồ SVG tương tác (hỗ trợ Light/Dark mode + Hover Crosshair Tooltip)
+ * cho Phòng Mô phỏng Quyết định Nghỉ hưu Tối ưu:
  * 1. OptimizationCurveChart: Đường cong tối ưu hóa theo tuổi dừng làm việc (E[NPV] / Hữu dụng).
  * 2. LongevityBreakEvenChart: Biểu đồ lũy kế dòng tiền theo tuổi thọ (50–95 tuổi) & Điểm hòa vốn.
  */
-import React from 'react';
+import React, { useState } from 'react';
 import { tx } from '../../../core/i18n/i18nService.ts';
 import type { AgeCurvePoint, OptimizeObjective, StrategyEval } from './retirementEngine.ts';
 
@@ -34,11 +35,12 @@ export const OptimizationCurveChart: React.FC<{
   statutoryAgeYears: number;
   optimalAgeYears: number;
 }> = ({ points, objective, statutoryAgeYears, optimalAgeYears }) => {
+  const [hoverIdx, setHoverIdx] = useState<number | null>(null);
   if (points.length < 2) return null;
 
   const W = 640;
-  const H = 250;
-  const pad = { top: 24, right: 20, bottom: 34, left: 66 };
+  const H = 236;
+  const pad = { top: 28, right: 20, bottom: 32, left: 66 };
   const plotW = W - pad.left - pad.right;
   const plotH = H - pad.top - pad.bottom;
 
@@ -53,7 +55,7 @@ export const OptimizationCurveChart: React.FC<{
   const yMaxRaw = Math.max(...ys);
   const ySpan = Math.max(1e6, yMaxRaw - yMinRaw);
   const yMin = yMinRaw - ySpan * 0.1;
-  const yMax = yMaxRaw + ySpan * 0.12;
+  const yMax = yMaxRaw + ySpan * 0.14;
 
   const sx = (x: number) => pad.left + ((x - xMin) / Math.max(0.5, xMax - xMin)) * plotW;
   const sy = (y: number) => pad.top + (1 - (y - yMin) / Math.max(1, yMax - yMin)) * plotH;
@@ -71,98 +73,212 @@ export const OptimizationCurveChart: React.FC<{
     xTicks.push(x);
   }
 
-  return (
-    <div className="w-full overflow-x-auto">
-      <svg
-        viewBox={`0 0 ${W} ${H}`}
-        className="w-full h-auto min-w-[420px] select-none"
-        role="img"
-        aria-label={tx({
-          vi: 'Đường cong tối ưu hóa tuổi nghỉ hưu',
-          en: 'Retirement age optimization curve',
-          zh: '退休年龄优化曲线',
-        })}
-      >
-        <defs>
-          <linearGradient id="retireOptArea" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#0284C7" stopOpacity="0.22" />
-            <stop offset="100%" stopColor="#0284C7" stopOpacity="0.02" />
-          </linearGradient>
-        </defs>
+  // Tránh đè nhãn khi Tuổi tối ưu gần sát Tuổi luật định
+  const labelsClose = Math.abs(sx(optimalAgeYears) - sx(statutoryAgeYears)) < 95;
+  const hovered = hoverIdx !== null ? points[hoverIdx] : null;
 
-        {/* Gridlines & Y labels */}
-        {yTicks.map((yv, i) => {
-          const py = sy(yv);
-          return (
-            <g key={i}>
-              <line x1={pad.left} x2={W - pad.right} y1={py} y2={py} stroke="#E2E8F0" strokeDasharray="3 3" />
-              <text x={pad.left - 8} y={py + 4} textAnchor="end" fontSize="10.5" fill="#64748B">
-                {fmtVndShort(yv)}
+  const handleMouseMove = (e: React.MouseEvent<SVGSVGElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const relX = ((e.clientX - rect.left) / rect.width) * W;
+    let bestI = 0;
+    let bestDist = Infinity;
+    for (let i = 0; i < points.length; i++) {
+      const dist = Math.abs(sx(points[i].ageYears) - relX);
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestI = i;
+      }
+    }
+    setHoverIdx(bestI);
+  };
+
+  return (
+    <div className="space-y-2">
+      {/* Live Hover Inspection Strip */}
+      <div className="min-h-[28px] flex flex-wrap items-center justify-between gap-2 rounded-lg bg-paper-100/80 dark:bg-ink-900 px-3 py-1.5 text-xs tabular-nums">
+        {hovered ? (
+          <>
+            <span className="font-bold text-ink-950 dark:text-paper-50">
+              {tx({ vi: 'Đang xem tuổi dừng:', en: 'Inspecting stop age:', zh: '当前查看停工年龄：' })}{' '}
+              <span className="text-[#0284C7] dark:text-sky-400">{fmtAgeMonths(hovered.ageMonths)}</span>
+              {hovered.milestoneTag ? ` · ${hovered.milestoneTag}` : ''}
+            </span>
+            <div className="flex flex-wrap items-center gap-3 text-ink-700 dark:text-ink-300">
+              <span>
+                {tx({ vi: 'Giá trị:', en: 'Value:', zh: '现值：' })}{' '}
+                <strong className="text-ink-950 dark:text-white">{fmtVndShort(getVal(hovered))}</strong>
+              </span>
+              {hovered.monthlyPension > 0 && (
+                <span>
+                  {tx({ vi: 'Lương hưu:', en: 'Pension:', zh: '月养老金：' })}{' '}
+                  <strong className="text-emerald-700 dark:text-emerald-400">
+                    {(hovered.monthlyPension / 1e6).toFixed(2)} {tx({ vi: 'tr/th', en: 'M/m', zh: '百万/月' })}
+                  </strong>
+                </span>
+              )}
+              {hovered.uiBridgeCash > 0 && (
+                <span>
+                  BHTN:{' '}
+                  <strong className="text-[#0284C7] dark:text-sky-400">{fmtVndShort(hovered.uiBridgeCash)}</strong>
+                </span>
+              )}
+            </div>
+          </>
+        ) : (
+          <span className="text-ink-500 dark:text-ink-400">
+            {tx({
+              vi: 'Rê chuột lên đường cong để so sánh chi tiết lương hưu, cầu nối BHTN và NPV tại từng độ tuổi.',
+              en: 'Hover along the curve to inspect pension, UI bridge, and NPV at each stopping age.',
+              zh: '将鼠标移至曲线上可查看各停工年龄的养老金、失业险衔接与净现值。',
+            })}
+          </span>
+        )}
+      </div>
+
+      <div className="w-full overflow-x-auto">
+        <svg
+          viewBox={`0 0 ${W} ${H}`}
+          className="w-full h-auto min-w-[400px] select-none cursor-crosshair"
+          onMouseMove={handleMouseMove}
+          onMouseLeave={() => setHoverIdx(null)}
+          role="img"
+          aria-label={tx({
+            vi: 'Đường cong tối ưu hóa tuổi nghỉ hưu',
+            en: 'Retirement age optimization curve',
+            zh: '退休年龄优化曲线',
+          })}
+        >
+          <defs>
+            <linearGradient id="retireOptArea" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#0284C7" stopOpacity="0.24" />
+              <stop offset="100%" stopColor="#0284C7" stopOpacity="0.02" />
+            </linearGradient>
+          </defs>
+
+          {/* Gridlines & Y labels */}
+          {yTicks.map((yv, i) => {
+            const py = sy(yv);
+            return (
+              <g key={i}>
+                <line
+                  x1={pad.left}
+                  x2={W - pad.right}
+                  y1={py}
+                  y2={py}
+                  className="stroke-paper-300 dark:stroke-ink-800"
+                  strokeDasharray="3 3"
+                />
+                <text
+                  x={pad.left - 8}
+                  y={py + 4}
+                  textAnchor="end"
+                  fontSize="10.5"
+                  className="fill-ink-500 dark:fill-ink-400"
+                >
+                  {fmtVndShort(yv)}
+                </text>
+              </g>
+            );
+          })}
+
+          {/* X ticks */}
+          {xTicks.map((xv) => (
+            <text
+              key={xv}
+              x={sx(xv)}
+              y={H - 9}
+              textAnchor="middle"
+              fontSize="10.5"
+              className="fill-ink-500 dark:fill-ink-400"
+            >
+              {xv}
+            </text>
+          ))}
+
+          {/* Statutory retirement marker */}
+          {statutoryAgeYears >= xMin && statutoryAgeYears <= xMax && (
+            <g>
+              <line
+                x1={sx(statutoryAgeYears)}
+                x2={sx(statutoryAgeYears)}
+                y1={pad.top}
+                y2={pad.top + plotH}
+                className="stroke-ink-400 dark:stroke-ink-500"
+                strokeWidth="1.2"
+                strokeDasharray="4 4"
+              />
+              <text
+                x={Math.min(W - 60, Math.max(pad.left + 50, sx(statutoryAgeYears)))}
+                y={labelsClose ? pad.top + plotH - 6 : pad.top - 9}
+                textAnchor="middle"
+                fontSize="10"
+                fontWeight="600"
+                className="fill-ink-600 dark:fill-ink-300"
+              >
+                {tx({ vi: 'Luật định', en: 'Statutory', zh: '法定' })} ({statutoryAgeYears.toFixed(1)})
               </text>
             </g>
-          );
-        })}
+          )}
 
-        {/* X ticks */}
-        {xTicks.map((xv) => (
-          <text key={xv} x={sx(xv)} y={H - 10} textAnchor="middle" fontSize="10.5" fill="#64748B">
-            {xv}
-          </text>
-        ))}
+          {/* Area & Line */}
+          <path d={areaD} fill="url(#retireOptArea)" />
+          <path d={pathD} fill="none" stroke="#0284C7" strokeWidth="2.5" strokeLinejoin="round" />
 
-        {/* Statutory retirement marker */}
-        {statutoryAgeYears >= xMin && statutoryAgeYears <= xMax && (
+          {/* Hover crosshair */}
+          {hovered && (
+            <g>
+              <line
+                x1={sx(hovered.ageYears)}
+                x2={sx(hovered.ageYears)}
+                y1={pad.top}
+                y2={pad.top + plotH}
+                stroke="#0284C7"
+                strokeWidth="1.2"
+                strokeDasharray="2 2"
+              />
+              <circle
+                cx={sx(hovered.ageYears)}
+                cy={sy(getVal(hovered))}
+                r="4.5"
+                fill="#0284C7"
+                stroke="#FFFFFF"
+                strokeWidth="2"
+              />
+            </g>
+          )}
+
+          {/* Optimal Peak Marker */}
           <g>
             <line
-              x1={sx(statutoryAgeYears)}
-              x2={sx(statutoryAgeYears)}
-              y1={pad.top}
+              x1={sx(optimalAgeYears)}
+              x2={sx(optimalAgeYears)}
+              y1={sy(getVal(optPoint))}
               y2={pad.top + plotH}
-              stroke="#64748B"
-              strokeWidth="1.2"
-              strokeDasharray="4 4"
+              stroke="#059669"
+              strokeWidth="1.5"
+              strokeDasharray="3 3"
+            />
+            <circle
+              cx={sx(optimalAgeYears)}
+              cy={sy(getVal(optPoint))}
+              r="5.5"
+              fill="#059669"
+              stroke="#FFFFFF"
+              strokeWidth="2"
             />
             <text
-              x={sx(statutoryAgeYears)}
-              y={pad.top - 7}
+              x={Math.min(W - 72, Math.max(pad.left + 64, sx(optimalAgeYears)))}
+              y={Math.max(pad.top - 9, sy(getVal(optPoint)) - 10)}
               textAnchor="middle"
-              fontSize="10"
-              fontWeight="600"
-              fill="#475569"
+              fontSize="11"
+              fontWeight="700"
+              className="fill-emerald-700 dark:fill-emerald-400"
             >
-              {tx({ vi: 'Tuổi luật định', en: 'Statutory age', zh: '法定年龄' })} ({statutoryAgeYears.toFixed(1)})
+              ★ {tx({ vi: 'Tối ưu', en: 'Optimal', zh: '最优' })}: {optimalAgeYears.toFixed(1)}
             </text>
           </g>
-        )}
-
-        {/* Area & Line */}
-        <path d={areaD} fill="url(#retireOptArea)" />
-        <path d={pathD} fill="none" stroke="#0284C7" strokeWidth="2.5" strokeLinejoin="round" />
-
-        {/* Optimal Peak Marker */}
-        <g>
-          <line
-            x1={sx(optimalAgeYears)}
-            x2={sx(optimalAgeYears)}
-            y1={sy(getVal(optPoint))}
-            y2={pad.top + plotH}
-            stroke="#059669"
-            strokeWidth="1.5"
-            strokeDasharray="3 3"
-          />
-          <circle cx={sx(optimalAgeYears)} cy={sy(getVal(optPoint))} r="5.5" fill="#059669" stroke="#FFFFFF" strokeWidth="2" />
-          <text
-            x={Math.min(W - 75, Math.max(pad.left + 55, sx(optimalAgeYears)))}
-            y={Math.max(pad.top + 14, sy(getVal(optPoint)) - 10)}
-            textAnchor="middle"
-            fontSize="11"
-            fontWeight="700"
-            fill="#047857"
-          >
-            ★ {tx({ vi: 'Tối ưu', en: 'Optimal', zh: '最优' })}: {optimalAgeYears.toFixed(1)}
-          </text>
-        </g>
-      </svg>
+        </svg>
+      </div>
     </div>
   );
 };
@@ -172,11 +288,12 @@ export const LongevityBreakEvenChart: React.FC<{
   breakEvenAge: number | null;
   lifeExpectancy: number;
 }> = ({ strategies, breakEvenAge, lifeExpectancy }) => {
+  const [hoverAge, setHoverAge] = useState<number | null>(null);
   if (strategies.length === 0) return null;
 
   const W = 640;
-  const H = 250;
-  const pad = { top: 24, right: 20, bottom: 34, left: 66 };
+  const H = 236;
+  const pad = { top: 28, right: 20, bottom: 32, left: 66 };
   const plotW = W - pad.left - pad.right;
   const plotH = H - pad.top - pad.bottom;
 
@@ -192,12 +309,56 @@ export const LongevityBreakEvenChart: React.FC<{
   const yTicks = [0, 0.25, 0.5, 0.75, 1].map((t) => yMin + t * (yMax - yMin));
   const xTicks = [50, 55, 60, 65, 70, 75, 80, 85, 90, 95];
 
+  const handleMouseMove = (e: React.MouseEvent<SVGSVGElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const relX = ((e.clientX - rect.left) / rect.width) * W;
+    const rawAge = Math.round(xMin + ((relX - pad.left) / plotW) * (xMax - xMin));
+    setHoverAge(Math.min(xMax, Math.max(xMin, rawAge)));
+  };
+
+  const labelsClose = breakEvenAge !== null && Math.abs(breakEvenAge - lifeExpectancy) <= 6;
+
   return (
     <div className="space-y-2.5">
+      {/* Live Hover Strip */}
+      <div className="min-h-[28px] flex flex-wrap items-center justify-between gap-2 rounded-lg bg-paper-100/80 dark:bg-ink-900 px-3 py-1.5 text-xs tabular-nums">
+        {hoverAge !== null ? (
+          <>
+            <span className="font-bold text-ink-950 dark:text-paper-50">
+              {tx({ vi: `Lũy kế đến tuổi ${hoverAge}:`, en: `Cumulative by age ${hoverAge}:`, zh: `至 ${hoverAge} 岁累计：` })}
+            </span>
+            <div className="flex flex-wrap items-center gap-3">
+              {strategies.map((s, idx) => {
+                const pt = s.cumulativeByAge.find((p) => p.age === hoverAge);
+                return (
+                  <span key={s.strategyId} className="inline-flex items-center gap-1 text-ink-700 dark:text-ink-300">
+                    <span
+                      className="w-2 h-2 rounded-full inline-block"
+                      style={{ backgroundColor: SERIES_COLORS[idx % SERIES_COLORS.length] }}
+                    />
+                    <strong className="text-ink-950 dark:text-white">{fmtVndShort(pt?.cumulative ?? 0)}</strong>
+                  </span>
+                );
+              })}
+            </div>
+          </>
+        ) : (
+          <span className="text-ink-500 dark:text-ink-400">
+            {tx({
+              vi: 'Rê chuột theo trục tuổi thọ (50–95) để xem tổng tiền thực nhận của từng phương án tại mỗi độ tuổi.',
+              en: 'Hover along age 50–95 to compare cumulative cash received under each strategy.',
+              zh: '在 50–95 岁横轴上移动鼠标，对比各策略在不同寿命下的累计实得金额。',
+            })}
+          </span>
+        )}
+      </div>
+
       <div className="w-full overflow-x-auto">
         <svg
           viewBox={`0 0 ${W} ${H}`}
-          className="w-full h-auto min-w-[420px] select-none"
+          className="w-full h-auto min-w-[400px] select-none cursor-crosshair"
+          onMouseMove={handleMouseMove}
+          onMouseLeave={() => setHoverAge(null)}
           role="img"
           aria-label={tx({
             vi: 'Biểu đồ lũy kế dòng tiền theo tuổi thọ và điểm hòa vốn',
@@ -209,8 +370,21 @@ export const LongevityBreakEvenChart: React.FC<{
             const py = sy(yv);
             return (
               <g key={i}>
-                <line x1={pad.left} x2={W - pad.right} y1={py} y2={py} stroke="#E2E8F0" strokeDasharray="3 3" />
-                <text x={pad.left - 8} y={py + 4} textAnchor="end" fontSize="10.5" fill="#64748B">
+                <line
+                  x1={pad.left}
+                  x2={W - pad.right}
+                  y1={py}
+                  y2={py}
+                  className="stroke-paper-300 dark:stroke-ink-800"
+                  strokeDasharray="3 3"
+                />
+                <text
+                  x={pad.left - 8}
+                  y={py + 4}
+                  textAnchor="end"
+                  fontSize="10.5"
+                  className="fill-ink-500 dark:fill-ink-400"
+                >
                   {fmtVndShort(yv)}
                 </text>
               </g>
@@ -218,7 +392,14 @@ export const LongevityBreakEvenChart: React.FC<{
           })}
 
           {xTicks.map((age) => (
-            <text key={age} x={sx(age)} y={H - 10} textAnchor="middle" fontSize="10.5" fill="#64748B">
+            <text
+              key={age}
+              x={sx(age)}
+              y={H - 9}
+              textAnchor="middle"
+              fontSize="10.5"
+              className="fill-ink-500 dark:fill-ink-400"
+            >
               {age}
             </text>
           ))}
@@ -231,10 +412,16 @@ export const LongevityBreakEvenChart: React.FC<{
                 x2={sx(lifeExpectancy)}
                 y1={pad.top}
                 y2={pad.top + plotH}
-                stroke="#94A3B8"
+                className="stroke-ink-400 dark:stroke-ink-500"
                 strokeDasharray="3 3"
               />
-              <text x={sx(lifeExpectancy)} y={pad.top - 7} textAnchor="middle" fontSize="10" fill="#64748B">
+              <text
+                x={sx(lifeExpectancy)}
+                y={pad.top - 9}
+                textAnchor="middle"
+                fontSize="10"
+                className="fill-ink-600 dark:fill-ink-300"
+              >
                 {tx({ vi: 'Kỳ vọng thọ', en: 'Life exp.', zh: '预期寿命' })} ({lifeExpectancy})
               </text>
             </g>
@@ -254,15 +441,28 @@ export const LongevityBreakEvenChart: React.FC<{
               />
               <text
                 x={sx(breakEvenAge)}
-                y={pad.top + 13}
+                y={labelsClose ? pad.top + 14 : pad.top - 9}
                 textAnchor="middle"
                 fontSize="10.5"
                 fontWeight="700"
-                fill="#B45309"
+                className="fill-amber-700 dark:fill-amber-400"
               >
                 {tx({ vi: 'Hòa vốn', en: 'Break-even', zh: '盈亏平衡' })}: {breakEvenAge}
               </text>
             </g>
+          )}
+
+          {/* Hover vertical line */}
+          {hoverAge !== null && (
+            <line
+              x1={sx(hoverAge)}
+              x2={sx(hoverAge)}
+              y1={pad.top}
+              y2={pad.top + plotH}
+              stroke="#0284C7"
+              strokeWidth="1.2"
+              strokeDasharray="2 2"
+            />
           )}
 
           {/* Strategy cumulative curves */}
@@ -271,15 +471,20 @@ export const LongevityBreakEvenChart: React.FC<{
             const d = strat.cumulativeByAge
               .map((pt, i) => `${i === 0 ? 'M' : 'L'} ${sx(pt.age).toFixed(1)} ${sy(pt.cumulative).toFixed(1)}`)
               .join(' ');
+            const hoverPt = hoverAge !== null ? strat.cumulativeByAge.find((p) => p.age === hoverAge) : null;
             return (
-              <path
-                key={strat.strategyId}
-                d={d}
-                fill="none"
-                stroke={color}
-                strokeWidth={idx === 0 ? '2.8' : '2'}
-                strokeDasharray={idx >= 2 ? '5 3' : undefined}
-              />
+              <g key={strat.strategyId}>
+                <path
+                  d={d}
+                  fill="none"
+                  stroke={color}
+                  strokeWidth={idx === 0 ? '2.8' : '2'}
+                  strokeDasharray={idx >= 2 ? '5 3' : undefined}
+                />
+                {hoverPt && (
+                  <circle cx={sx(hoverPt.age)} cy={sy(hoverPt.cumulative)} r="4" fill={color} stroke="#FFFFFF" strokeWidth="1.5" />
+                )}
+              </g>
             );
           })}
         </svg>
@@ -288,12 +493,12 @@ export const LongevityBreakEvenChart: React.FC<{
       {/* Legend */}
       <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs">
         {strategies.map((strat, idx) => (
-          <div key={strat.strategyId} className="inline-flex items-center gap-1.5 text-ink-700">
+          <div key={strat.strategyId} className="inline-flex items-center gap-1.5 text-ink-700 dark:text-ink-300">
             <span
               className="w-3 h-1.5 rounded-full inline-block shrink-0"
               style={{ backgroundColor: SERIES_COLORS[idx % SERIES_COLORS.length] }}
             />
-            <span className={idx === 0 ? 'font-semibold text-ink-950' : ''}>
+            <span className={idx === 0 ? 'font-bold text-ink-950 dark:text-paper-50' : ''}>
               {tx(strat.label)} ({fmtAgeMonths(strat.stopAgeMonths)})
             </span>
           </div>
