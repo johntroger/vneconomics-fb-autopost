@@ -1346,6 +1346,38 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             'provider' => ['@type' => 'Organization', 'name' => 'VNEconomics', 'url' => $baseUrl . '/'],
         ];
     }
+    // 4d4c. Phòng Mô phỏng Quyết định Nghỉ hưu Tối ưu (/mo-phong/quyet-dinh-nghi-huu/).
+    elseif (count($segments) >= 2 && $segments[0] === 'mo-phong' && $segments[1] === 'quyet-dinh-nghi-huu') {
+        $li = $isZh ? 2 : ($isEn ? 1 : 0);
+        $L = static fn(string $vi, string $en, string $zh): string => [$vi, $en, $zh][$li];
+        $escR = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
+        $retUrl = $baseUrl . $localePrefix . '/mo-phong/quyet-dinh-nghi-huu/';
+        $title = $L(
+            'Mô phỏng Quyết định Nghỉ hưu Tối ưu (Luật BHXH 41/2024 & Luật Việc làm 74/2025) | VNEconomics',
+            'Optimal Retirement Decision Simulator (Vietnam SI Law 41/2024 & Employment Law 74/2025) | VNEconomics',
+            '最优退休决策模拟器（越南 2024 社保法与 2025 就业法）| VNEconomics'
+        );
+        $desc = $L(
+            'Phòng mô phỏng tối ưu hóa tuổi nghỉ hưu theo Luật BHXH 41/2024/QH15, 4 Nghị định hướng dẫn và Luật Việc làm 74/2025/QH15: 8 tình huống giả định, 10 thông số độ nhạy, Cầu nối BHTN 12 tháng, Bẫy pha loãng M_bq, điểm hòa vốn tuổi thọ và kho 8 văn bản pháp lý gốc.',
+            'Interactive retirement timing optimizer under Vietnam Social Insurance Law 41/2024/QH15, 4 implementing decrees, and Employment Law 74/2025/QH15: 8 scenarios, 10 sensitivity levers, 12-month UI bridge, M_bq dilution trap, longevity break-even, and 8 full legal texts.',
+            '基于越南《2024 社会保险法》、4 项实施议定与《2025 就业法》的交互式退休时机优化模拟器：8 大假设情景、10 项灵敏度参数、12 个月失业保险衔接、均薪稀释陷阱、寿命盈亏平衡点及 8 份官方法律原文。'
+        );
+        $h1 = $L('Phòng Mô phỏng Quyết định Nghỉ hưu Tối ưu', 'Optimal Retirement Decision Simulator', '最优退休决策模拟实验室');
+        $bodyHtml = '<section><h1>' . $escR($h1) . '</h1><p>' . $escR($desc) . '</p>'
+            . '<ul><li>' . $escR($L('8 tình huống giả định: Cầu nối BHTN 12 tháng, Ngưỡng cửa 15 năm (MĐ2 vs Điều 23), FIRE & Bẫy pha loãng M_bq, Suy giảm KNLĐ (-2%/năm), Làm tiếp sau tuổi hưu (thưởng 2,0x), Công chức vs Tư nhân, Rút 1 lần mốc 01/07/2025, Chủ hộ kinh doanh.', '8 scenarios: 12m UI bridge, 15y threshold (MĐ2 vs Art. 23), FIRE & M_bq dilution trap, early disability (-2%/yr), post-retirement work (2.0x bonus), public vs private sector, 01/07/2025 lump-sum cutoff, household business owners.', '8 大情景：12 月失业险衔接、15 年门槛、FIRE 均薪稀释陷阱、健康提前退休、超龄工作 2.0x、公职对比私企、2025/07 一次性提取分界、个体工商户。')) . '</li>'
+            . '<li>' . $escR($L('Tải trực tiếp 8 văn bản pháp lý gốc: Luật 41/2024/QH15, NĐ 158/2025, NĐ 159/2025, NĐ 176/2025, NĐ 135/2020, Luật 74/2025/QH15, NĐ 28/2015 và NĐ 61/2020.', 'Download all 8 official legal texts: Law 41/2024, Decrees 158/2025, 159/2025, 176/2025, 135/2020, Law 74/2025, Decrees 28/2015 & 61/2020.', '直接下载 8 份官方原文：41/2024 号法、158/159/176/135 号议定、74/2025 号就业法及 28/61 号议定。')) . '</li></ul>'
+            . '<p><a href="' . $escR($baseUrl . $localePrefix . '/mo-phong/tai-chinh-ca-nhan/') . '">' . $escR($L('Phòng Thí nghiệm Tài chính cá nhân →', 'Personal Finance Lab →', '个人理财实验室 →')) . '</a></p></section>';
+        $schemas[] = [
+            '@context' => 'https://schema.org',
+            '@type' => 'LearningResource',
+            'name' => $h1,
+            'description' => $desc,
+            'url' => $retUrl,
+            'learningResourceType' => 'Interactive simulation',
+            'isAccessibleForFree' => true,
+            'provider' => ['@type' => 'Organization', 'name' => 'VNEconomics', 'url' => $baseUrl . '/'],
+        ];
+    }
     // 4d5. Phòng Vận hành Thương mại điện tử (/mo-phong/van-hanh-thuong-mai-dien-tu/ và từng bài).
     // Nội dung sinh từ src/features/sim/ecomops/opContent.ts bằng `npm run sync:ecom-ops-ssr`.
     elseif (count($segments) >= 2 && $segments[0] === 'mo-phong' && $segments[1] === 'van-hanh-thuong-mai-dien-tu') {
@@ -2027,6 +2059,7 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             '/mo-phong/tokenomics/' => ['Tokenomics', 'Tokenomics Lab', '代币经济学实验室', 8],
             '/mo-phong/tai-chinh-ca-nhan/' => ['Tài chính cá nhân', 'Personal Finance Lab', '个人理财实验室', 8],
             '/mo-phong/tinh-huong-dau-tu/' => ['La bàn Tình huống Đầu tư Cá nhân', 'Personal Investment Scenario Compass', '个人投资情景罗盘', 14],
+            '/mo-phong/quyet-dinh-nghi-huu/' => ['Quyết định Nghỉ hưu Tối ưu', 'Optimal Retirement Decision Lab', '最优退休决策实验室', 8],
             '/mo-phong/an-toan-so/' => ['An toàn số & Chống lừa đảo', 'Digital Safety & Scam Lab', '数字安全与反诈实验室', 8],
             '/mo-phong/khoi-nghiep-goi-von/' => ['Khởi nghiệp & Gọi vốn', 'Startup & Fundraising Lab', '创业与融资实验室', 8],
             '/mo-phong/san-vi-mo/' => ['Danh mục Vĩ mô', 'Macro Portfolio Lab', '宏观组合实验室', 7],

@@ -138,6 +138,17 @@ export const SIM_MENU_ITEMS: SimMenuEntry[] = [
     accentColor: '#0F766E',
   },
   {
+    slug: 'quyet-dinh-nghi-huu',
+    to: '/mo-phong/quyet-dinh-nghi-huu/',
+    titleVi: 'Phòng Mô phỏng Quyết định Nghỉ hưu Tối ưu',
+    titleEn: 'Optimal Retirement Decision Lab',
+    titleZh: '最优退休决策模拟实验室',
+    descVi: '8 tình huống & 10 thông số theo Luật BHXH 41/2024 & Luật Việc làm 74/2025: Cầu nối BHTN 12 tháng, Bẫy pha loãng M_bq, điểm hòa vốn & 8 văn bản gốc',
+    descEn: '8 scenarios & 10 levers under Vietnam SI Law 41/2024 & Employment Law 74/2025: 12m UI bridge, M_bq dilution trap, break-even & 8 full legal texts',
+    descZh: '基于 2024 社保法与 2025 就业法的 8 情景与 10 参数优化：12 月失业险衔接、均薪稀释陷阱、盈亏平衡点及 8 份官方原文',
+    accentColor: '#0284C7',
+  },
+  {
     slug: 'khoi-nghiep-goi-von',
     to: '/mo-phong/khoi-nghiep-goi-von/',
     titleVi: 'Phòng Thí nghiệm Khởi nghiệp & Gọi vốn',
@@ -358,7 +369,7 @@ export const SIM_MENU_GROUPS: SimMenuGroup[] = [
     titleVi: 'Kinh tế & Tài chính',
     titleEn: 'Economics & Finance',
     titleZh: '经济与金融',
-    slugs: ['tai-chinh-ca-nhan', 'tinh-huong-dau-tu', 'kinh-te-hoc-hanh-vi', 'an-toan-so', 'san-vi-mo', 'chinh-sach-tien-te', 'kinh-te-nen-tang', 'ly-thuyet-tro-choi-dau-gia', 'khoi-nghiep-goi-von'],
+    slugs: ['tai-chinh-ca-nhan', 'tinh-huong-dau-tu', 'quyet-dinh-nghi-huu', 'kinh-te-hoc-hanh-vi', 'an-toan-so', 'san-vi-mo', 'chinh-sach-tien-te', 'kinh-te-nen-tang', 'ly-thuyet-tro-choi-dau-gia', 'khoi-nghiep-goi-von'],
   },
   {
     id: 'academic',
