@@ -98,7 +98,7 @@ const PRESET_NAMES: Record<PresetId, Tri> = {
 };
 const HORIZON = 60;
 
-export const VestingLesson: React.FC<LessonProps> = ({ design: d, setDesign, done, onPass, onSummary }) => {
+export const VestingLesson: React.FC<LessonProps> = ({ design: d, setDesign, liveTokens, done, onPass, onSummary }) => {
   const [g, setG] = useState<GroupId>('team');
   const [arb, setArb] = useState(false);
   const rows = useMemo(() => unlockTable(arb ? ARB_DESIGN : d, arb ? 48 : HORIZON), [arb, d]);
@@ -167,6 +167,7 @@ export const VestingLesson: React.FC<LessonProps> = ({ design: d, setDesign, don
         {arb ? (
           <Note>
             {t3(`Lịch thật của ARB: ngày 16/3/2024, 1,11 tỷ token mở cùng lúc, bằng ${ARB_CLIFF.pct}% lượng lưu hành khi đó theo CoinDesk. Mô hình tính ra ${big(big1.newTokens, 2)} và ${p100(big1.newPct, 0)}. Sau đó mỗi tháng thêm khoảng 92,65 triệu, tới tháng 3/2027 mới hết. Ngân khố và quỹ Arbitrum không tính vào lượng lưu hành ở đây.`, `The real ARB schedule: on 16 March 2024, 1.11 billion tokens unlocked at once, ${ARB_CLIFF.pct}% of what was circulating according to CoinDesk. The model gives ${big(big1.newTokens, 2)} and ${p100(big1.newPct, 0)}. About 92.65 million more follow each month until March 2027. The Arbitrum treasury and foundation are not counted as circulating here.`, `ARB 真实时间表：2024 年 3 月 16 日一次解锁 11.1 亿枚，据 CoinDesk 相当于当时流通量的 ${ARB_CLIFF.pct}%。模型算出 ${big(big1.newTokens, 2)} 枚与 ${p100(big1.newPct, 0)}。此后每月约 9265 万枚，直到 2027 年 3 月。此处未将 Arbitrum 国库与基金会计入流通量。`)}
+            {liveTokens?.ARB ? ` ${t3(`Theo giá thị trường trực tiếp hôm nay (${price(liveTokens.ARB.price)}), mỗi đợt mở hàng tháng 92,65 triệu ARB trị giá khoảng ${usd(ARB_CLIFF.monthly * liveTokens.ARB.price, 1)}, so với khối lượng giao dịch 24h là ${usd(liveTokens.ARB.volume24h, 1)}.`, `At today live price (${price(liveTokens.ARB.price)}), each 92.65M monthly ARB unlock is worth ${usd(ARB_CLIFF.monthly * liveTokens.ARB.price, 1)}, against 24h volume of ${usd(liveTokens.ARB.volume24h, 1)}.`, `按今日实时价格（${price(liveTokens.ARB.price)}），每月解锁的 9265 万枚 ARB 价值约 ${usd(ARB_CLIFF.monthly * liveTokens.ARB.price, 1)}，对比 24 小时成交量 ${usd(liveTokens.ARB.volume24h, 1)}。`)}` : ''}
           </Note>
         ) : (
           <Note tone={big1.newPct > 0.2 ? 'warn' : 'info'}>
@@ -189,7 +190,7 @@ export const VestingLesson: React.FC<LessonProps> = ({ design: d, setDesign, don
 
 /* ─────────────── Bài 3 ─────────────── */
 
-export const FdvLesson: React.FC<LessonProps> = ({ design: d, done, onPass, onSummary }) => {
+export const FdvLesson: React.FC<LessonProps> = ({ design: d, liveTokens, done, onPass, onSummary }) => {
   const [growth, setGrowth] = useState(3);
   const [months, setMonths] = useState(24);
   const [a, setA] = useState(8);
@@ -244,6 +245,20 @@ export const FdvLesson: React.FC<LessonProps> = ({ design: d, done, onPass, onSu
         <Formula>{t3('Vốn hóa = giá × token lưu hành        FDV = giá × tổng cung\nGiá = vốn hóa ÷ token lưu hành', 'Market cap = price × circulating supply        FDV = price × total supply\nPrice = market cap ÷ circulating supply', '市值 = 价格 × 流通量        FDV = 价格 × 总供应量\n价格 = 市值 ÷ 流通量')}</Formula>
       </SectionCard>
       <SectionCard title={t3('Hai token cùng FDV 1 tỷ USD', 'Two tokens, both at $1 billion FDV', '两个 FDV 同为 10 亿美元的代币')}>
+        {(liveTokens?.HYPE || liveTokens?.ARB || liveTokens?.UNI) && (
+          <div className="flex flex-wrap gap-2 items-center">
+            {liveTokens?.HYPE && liveTokens.HYPE.fdv > 0 && (
+              <button type="button" className={btnGhost} onClick={() => setA(Math.max(3, Math.min(100, Math.round((liveTokens.HYPE!.marketCap / liveTokens.HYPE!.fdv) * 100))))}>
+                {t3(`Nạp tỷ lệ HYPE hôm nay vào A (${fmtNum((liveTokens.HYPE.marketCap / liveTokens.HYPE.fdv) * 100, 0)}%)`, `Load live HYPE float into A (${fmtNum((liveTokens.HYPE.marketCap / liveTokens.HYPE.fdv) * 100, 0)}%)`, `将今日 HYPE 流通率载入 A（${fmtNum((liveTokens.HYPE.marketCap / liveTokens.HYPE.fdv) * 100, 0)}%）`)}
+              </button>
+            )}
+            {liveTokens?.ARB && liveTokens.ARB.fdv > 0 && (
+              <button type="button" className={btnGhost} onClick={() => setB(Math.max(3, Math.min(100, Math.round((liveTokens.ARB!.marketCap / liveTokens.ARB!.fdv) * 100))))}>
+                {t3(`Nạp tỷ lệ ARB hôm nay vào B (${fmtNum((liveTokens.ARB.marketCap / liveTokens.ARB.fdv) * 100, 0)}%)`, `Load live ARB float into B (${fmtNum((liveTokens.ARB.marketCap / liveTokens.ARB.fdv) * 100, 0)}%)`, `将今日 ARB 流通率载入 B（${fmtNum((liveTokens.ARB.marketCap / liveTokens.ARB.fdv) * 100, 0)}%）`)}
+              </button>
+            )}
+          </div>
+        )}
         <div className="grid sm:grid-cols-2 gap-2">
           <Slider label={t3('Token A đang lưu hành', 'Token A circulating', '代币 A 流通比例')} value={a} min={3} max={100} onChange={setA} display={pc(a, 0)} />
           <Slider label={t3('Token B đang lưu hành', 'Token B circulating', '代币 B 流通比例')} value={b} min={3} max={100} onChange={setB} display={pc(b, 0)} />

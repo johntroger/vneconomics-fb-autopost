@@ -5,7 +5,7 @@ import { tx } from '../../../core/i18n/i18nService.ts';
 import { LineChart, LiveBadge, Seg, Slider, Stat } from '../../sim/defi/defiLabUi.tsx';
 import type { Tri } from '../hubContent.ts';
 import { dayDiff, depositValue, PAPER_FEES, PAPER_START_CASH, PAPER_SYMBOLS, quoteBuy, valuePortfolio, vnDayKey, type PaperSymbol } from '../hubModels.ts';
-import { loadPaperPrices } from '../paperPrices.ts';
+import { getLiveDepositBenchmarkRate, loadPaperPrices, subscribePaperRealtime } from '../paperPrices.ts';
 import { allPaperQuotes, paperQuote, placePaperTrade, REFERENCE_MARKET_PRICES, resetPaperPortfolio, sellPaperPosition, snapshotPortfolio } from '../vneGameService.ts';
 import { BTN, BTN_GHOST, CARD, fmt, fmtDay, fmtSigned, fmtVnd, Heading, type SectionProps } from './hubUi.tsx';
 
@@ -21,22 +21,35 @@ const QUICK = [0.1, 0.25, 0.5, 1];
 export const PortfolioSection: React.FC<SectionProps> = ({ hub, notify }) => {
   const [symbol, setSymbol] = useState<PaperSymbol>('VNINDEX');
   const [amount, setAmount] = useState(10_000_000);
-  const [rate, setRate] = useState(5.5);
+  const [rate, setRate] = useState(() => getLiveDepositBenchmarkRate() ?? 6.0);
+  const [rateEdited, setRateEdited] = useState(false);
   const [loading, setLoading] = useState(true);
   const [confirmReset, setConfirmReset] = useState(false);
   const { refresh } = hub;
 
-  const load = React.useCallback(async () => {
+  const load = React.useCallback(async (force = false) => {
     setLoading(true);
-    await loadPaperPrices();
+    await loadPaperPrices(force);
+    const liveRate = getLiveDepositBenchmarkRate();
+    if (liveRate !== null) {
+      setRate((prev) => (rateEdited ? prev : liveRate));
+    }
     snapshotPortfolio();
     refresh();
     setLoading(false);
-  }, [refresh]);
+  }, [refresh, rateEdited]);
 
   useEffect(() => {
-    void load();
-  }, [load]);
+    void load(false);
+    const unsub = subscribePaperRealtime(() => refresh());
+    const poll = window.setInterval(() => {
+      if (document.visibilityState === 'visible') void load(true);
+    }, 60_000);
+    return () => {
+      unsub();
+      window.clearInterval(poll);
+    };
+  }, [load, refresh]);
 
   const quotes = allPaperQuotes();
   const view = valuePortfolio(hub.sim.simCashVnd, hub.sim.positions, quotes);
@@ -85,7 +98,7 @@ export const PortfolioSection: React.FC<SectionProps> = ({ hub, notify }) => {
             id="p-trade"
             icon={<ArrowDownUp className="w-5 h-5 text-[#146EBE]" />}
             right={
-              <button type="button" onClick={() => void load()} disabled={loading} aria-label={tx({ vi: 'Tải lại giá', en: 'Refresh prices', zh: '刷新价格' })} className="p-2 rounded-lg hover:bg-paper-100 dark:hover:bg-ink-950">
+              <button type="button" onClick={() => void load(true)} disabled={loading} aria-label={tx({ vi: 'Tải lại giá', en: 'Refresh prices', zh: '刷新价格' })} className="p-2 rounded-lg hover:bg-paper-100 dark:hover:bg-ink-950">
                 <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
               </button>
             }
@@ -226,7 +239,19 @@ export const PortfolioSection: React.FC<SectionProps> = ({ hub, notify }) => {
         </Heading>
         <div className="grid md:grid-cols-[18rem_1fr] gap-4 items-start">
           <div className="space-y-3">
-            <Slider label={tx({ vi: 'Lãi suất mỗi năm', en: 'Annual rate', zh: '年利率' })} value={rate} min={0} max={10} step={0.1} onChange={setRate} display={`${fmt(rate, 1)}%`} />
+            <Slider
+              label={tx({ vi: 'Lãi suất mỗi năm', en: 'Annual rate', zh: '年利率' })}
+              value={rate}
+              min={0}
+              max={10}
+              step={0.1}
+              onChange={(v) => {
+                setRateEdited(true);
+                setRate(v);
+              }}
+              display={`${fmt(rate, 1)}%`}
+              hint={tx({ vi: 'Mặc định theo lãi tiết kiệm 12T bình quân 34 ngân hàng', en: 'Defaults to the 34-bank average 12M deposit rate', zh: '默认取 34 家银行 12 个月定存平均利率' })}
+            />
             <p className="text-sm">
               {tx({ vi: `Sau ${heldDays} ngày, gửi 100 triệu sẽ có`, en: `After ${heldDays} days, 100 million on deposit would be`, zh: `${heldDays} 天后，一亿存款将变为` })} <strong className="tabular-nums">{fmtVnd(deposit)}</strong>.
             </p>

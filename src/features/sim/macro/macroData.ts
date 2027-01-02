@@ -113,18 +113,21 @@ export const FALLBACK_YEARS: FallbackYear[] = [
   { year: 2023, vn: 1129.93, us: 4769.83, goldUsd: 2062.9, btcUsd: 42270, usdVnd: 24420, dep: 5.3, cpi: 3.25 },
   { year: 2024, vn: 1266.78, us: 5881.63, goldUsd: 2624.6, btcUsd: 93430, usdVnd: 25450, dep: 4.8, cpi: 3.63 },
   { year: 2025, vn: 1784.49, us: 6845.5, goldUsd: 4319.0, btcUsd: 87500, usdVnd: 26380, dep: 5.0, cpi: 3.31 },
+  { year: 2026, vn: 1579.95, us: 7265.61, goldUsd: 3596.7, btcUsd: 49938, usdVnd: 26200, dep: 5.8, cpi: 4.44 },
 ];
 
-/** Lãi suất tiết kiệm 12 tháng bình quân theo năm (%), dùng cho cả dữ liệu tháng. Năm chưa có số lấy năm gần nhất. */
-export function depositRateForYear(year: number): number {
+/** Lãi suất tiết kiệm 12 tháng bình quân theo năm (%), dùng cho cả dữ liệu tháng. Năm hiện tại ưu tiên lãi thật từ 34 ngân hàng. */
+export function depositRateForYear(year: number, liveRate?: number): number {
+  const validLive = typeof liveRate === 'number' && Number.isFinite(liveRate) && liveRate > 0.5 && liveRate < 25 ? liveRate : undefined;
+  const lastYear = FALLBACK_YEARS[FALLBACK_YEARS.length - 1].year;
+  if (year > lastYear) return validLive ?? DEPOSIT_RATE_LATEST;
   const exact = FALLBACK_YEARS.find((y) => y.year === year);
   if (exact) return exact.dep;
-  if (year > FALLBACK_YEARS[FALLBACK_YEARS.length - 1].year) return DEPOSIT_RATE_LATEST;
   return FALLBACK_YEARS[0].dep;
 }
 
-/** Lãi suất 12 tháng gần nhất (cập nhật tay khi mặt bằng lãi suất đổi; trang Lãi suất ngân hàng có số từng ngày). */
-export const DEPOSIT_RATE_LATEST = 5.2;
+/** Lãi suất 12 tháng gần nhất tại quầy bình quân 34 ngân hàng (cập nhật 02/01/2027; khi mở trang sẽ ghi đè bằng số sống từ feed=all). */
+export const DEPOSIT_RATE_LATEST = 5.98;
 
 /** Lạm phát dùng làm mặc định cho mô phỏng tương lai (%/năm), gần mục tiêu Quốc hội 4,5% và mức thực tế 3–4%. */
 export const CPI_ASSUMPTION = 3.5;
@@ -203,7 +206,7 @@ export function cleanFeedSeries(values: (number | null)[], range: [number, numbe
   return out;
 }
 
-export function levelsFromFeed(feed: MacroLabFeed | null | undefined): AssetLevels | null {
+export function levelsFromFeed(feed: MacroLabFeed | null | undefined, liveDepositRate?: number): AssetLevels | null {
   if (!feed || !Array.isArray(feed.months) || !feed.series) return null;
   const months = feed.months;
   const series = Object.fromEntries(
@@ -230,7 +233,7 @@ export function levelsFromFeed(feed: MacroLabFeed | null | undefined): AssetLeve
     levels.gold.push((series.goldUsd[i] as number) * fx);
     levels.btc.push((series.btcUsd[i] as number) * fx);
     levels.usd.push(fx);
-    if (i > start) depIdx *= 1 + depositRateForYear(Number(months[i].slice(0, 4))) / 100 / 12;
+    if (i > start) depIdx *= 1 + depositRateForYear(Number(months[i].slice(0, 4)), liveDepositRate) / 100 / 12;
     levels.dep.push(depIdx);
   }
   return { labels, levels, ppy: 12, source: 'monthly' };

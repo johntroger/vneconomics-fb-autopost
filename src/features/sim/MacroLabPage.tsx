@@ -39,7 +39,8 @@ import { LabReport, type LabAdvice } from './report/LabReport.tsx';
 import { getPointsState, placePaperTrade, POINTS_UPDATED_EVENT, recordLearningActivity } from '../game/vneGameService.ts';
 import { loadPaperPrices } from '../game/paperPrices.ts';
 import { fetchMarketBundle, getCachedMarketBundle, subscribeBinanceRealtime, type MarketBundle } from '../market/marketFeedService.ts';
-import { ASSET_KEYS, ASSET_META, DEFAULT_WEIGHTS, weightsToVec, type Weights } from './macro/macroData.ts';
+import { termStats } from '../market/rates/ratesModel.ts';
+import { ASSET_KEYS, ASSET_META, DEFAULT_WEIGHTS, DEPOSIT_RATE_LATEST, weightsToVec, type Weights } from './macro/macroData.ts';
 import { analyse, windowOptions } from './macro/macroAnalysis.ts';
 import { backtestPortfolio, portfolioReturns, portfolioStats, shockReturn, valueAtRisk } from './macro/macroModels.ts';
 import { HISTORICAL_EPISODES, MACRO_DISCLAIMER, MACRO_FAQ, MACRO_MODULES, moduleBySlug, moduleIndex, type MacroModuleId, type MacroModuleMeta } from './macro/macroContent.ts';
@@ -151,11 +152,20 @@ function useLiveBundle(): { bundle: MarketBundle; wsLive: boolean } {
   const [bundle, setBundle] = useState<MarketBundle>(() => getCachedMarketBundle());
   const [wsLive, setWsLive] = useState(false);
   useEffect(() => {
-    void fetchMarketBundle(false).then((next) => {
-      setBundle(next);
-      void loadPaperPrices();
-    });
+    let alive = true;
+    const load = (force: boolean) => {
+      void fetchMarketBundle(force).then((next) => {
+        if (!alive) return;
+        setBundle(next);
+        void loadPaperPrices();
+      });
+    };
+    load(false);
+    const poll = window.setInterval(() => {
+      if (document.visibilityState === 'visible') load(true);
+    }, 60_000);
     const unsub = subscribeBinanceRealtime(['BTCUSDT', 'PAXGUSDT'], (sym, price, pct24) => {
+      if (!alive) return;
       setWsLive(true);
       setBundle((prev) => ({
         ...prev,
@@ -169,7 +179,11 @@ function useLiveBundle(): { bundle: MarketBundle; wsLive: boolean } {
         gold: sym === 'PAXGUSDT' ? { ...prev.gold, xauUsd: price, xauChange24h: pct24 } : prev.gold,
       }));
     });
-    return () => unsub();
+    return () => {
+      alive = false;
+      window.clearInterval(poll);
+      unsub();
+    };
   }, []);
   return { bundle, wsLive };
 }
@@ -190,18 +204,24 @@ const ProgressBar: React.FC<{ done: number; total: number }> = ({ done, total })
   </div>
 );
 
-const LiveStrip: React.FC<{ bundle: MarketBundle; wsLive: boolean; hist: MacroHistory }> = ({ bundle, wsLive, hist }) => {
+const LiveStrip: React.FC<{ bundle: MarketBundle; wsLive: boolean; hist: MacroHistory; depRate: number }> = ({ bundle, wsLive, hist, depRate }) => {
   const btc = bundle.crypto.tickers.BTCUSDT;
-  const gdp = bundle.macro.indicators.gdpGrowth?.latest?.value;
-  const cpi = bundle.macro.indicators.cpiInflation?.latest?.value;
+  const gdpLatest = bundle.macro.indicators.gdpGrowth?.latest;
+  const cpiLatest = bundle.macro.indicators.cpiInflation?.latest;
   const chg = (v?: number) => (v === undefined || !Number.isFinite(v) ? null : <span className={v >= 0 ? 'text-emerald-300' : 'text-rose-300'}>{`${v >= 0 ? '+' : ''}${fmtNum(v, 2)}%`}</span>);
   const lastLabel = hist.levels.labels[hist.levels.labels.length - 1];
+  const lastVn = hist.levels.levels.vn[hist.levels.levels.vn.length - 1];
   return (
     <div className="rounded-xl bg-ink-950 text-paper-50 px-4 py-2.5 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs tabular-nums">
       <span className="inline-flex items-center gap-1.5 font-bold">
         <span className={`w-2 h-2 rounded-full ${wsLive ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}`} />
         {tx({ vi: 'THỊ TRƯỜNG THẬT', en: 'LIVE MARKET', zh: '实时市场' })}
       </span>
+      {lastVn ? (
+        <span>
+          VN-Index <strong>{fmtNum(lastVn, 2)}</strong>
+        </span>
+      ) : null}
       {btc?.price ? (
         <span>
           BTC <strong>${Math.round(btc.price).toLocaleString('en-US')}</strong> {chg(btc.changePercent24h)}
@@ -217,14 +237,17 @@ const LiveStrip: React.FC<{ bundle: MarketBundle; wsLive: boolean; hist: MacroHi
           USD/VND <strong>{Math.round(bundle.forex.usdVnd).toLocaleString('en-US')}</strong>
         </span>
       ) : null}
-      {gdp !== undefined && (
+      <span>
+        {tx({ vi: 'Tiết kiệm 12T', en: '12M Deposit', zh: '12个月存款' })} <strong className="text-emerald-300">{fmtNum(depRate, 2)}%</strong>
+      </span>
+      {gdpLatest?.value !== undefined && (
         <span>
-          {tx({ vi: 'GDP VN', en: 'VN GDP', zh: '越南 GDP' })} <strong className="text-emerald-300">{fmtNum(gdp, 2)}%</strong>
+          {tx({ vi: `GDP VN (${gdpLatest.year})`, en: `VN GDP (${gdpLatest.year})`, zh: `越南 GDP (${gdpLatest.year})` })} <strong className="text-emerald-300">{fmtNum(gdpLatest.value, 2)}%</strong>
         </span>
       )}
-      {cpi !== undefined && (
+      {cpiLatest?.value !== undefined && (
         <span>
-          CPI VN <strong className="text-amber-300">{fmtNum(cpi, 2)}%</strong>
+          {`CPI VN (${cpiLatest.year})`} <strong className="text-amber-300">{fmtNum(cpiLatest.value, 2)}%</strong>
         </span>
       )}
       <span className="inline-flex items-center gap-1 text-ink-300">
@@ -327,7 +350,7 @@ const Sources: React.FC<{ hist: MacroHistory }> = ({ hist }) => (
     {tx(MACRO_DISCLAIMER)}{' '}
     {hist.live
       ? tx({ vi: 'Dữ liệu: VN-Index từ VPS; S&P 500, vàng (GC=F), BTC-USD, USD/VND từ Yahoo Finance; giá cuối tháng, cập nhật 12 giờ một lần.', en: 'Data: VN-Index from VPS; S&P 500, gold (GC=F), BTC-USD and USD/VND from Yahoo Finance; month-end prices refreshed every 12 hours.', zh: '数据：VN 指数来自 VPS；标普 500、黄金（GC=F）、BTC-USD 与美元/越南盾来自 Yahoo Finance；月末价格，每 12 小时更新。' })
-      : tx({ vi: 'Dữ liệu: giá đóng cửa cuối năm 2013–2025 (HOSE, S&P, LBMA/COMEX, Bitcoin, Vietcombank), làm tròn.', en: 'Data: rounded year-end closes 2013–2025 (HOSE, S&P, LBMA/COMEX, Bitcoin, Vietcombank).', zh: '数据：2013–2025 年年末收盘价（HOSE、标普、LBMA/COMEX、比特币、越南外贸银行），已取整。' })}{' '}
+      : tx({ vi: 'Dữ liệu: giá đóng cửa cuối năm 2013–2026 (HOSE, S&P, LBMA/COMEX, Bitcoin, Vietcombank), làm tròn.', en: 'Data: rounded year-end closes 2013–2026 (HOSE, S&P, LBMA/COMEX, Bitcoin, Vietcombank).', zh: '数据：2013–2026 年年末收盘价（HOSE、标普、LBMA/COMEX、比特币、越南外贸银行），已取整。' })}{' '}
     {tx({ vi: 'Lãi tiết kiệm 12 tháng và CPI theo năm: NHNN, GSO.', en: '12-month deposit rates and CPI by year: State Bank of Vietnam, GSO.', zh: '12 个月定存利率与年度 CPI：越南国家银行、统计总局。' })}{' '}
     <Link to="/lai-suat-ngan-hang/" className="underline">
       {tx({ vi: 'Lãi suất hôm nay', en: "Today's deposit rates", zh: '今日存款利率' })}
@@ -435,8 +458,12 @@ export const MacroLabPage: React.FC = () => {
   const mod = moduleBySlug(slug);
   const { done, mark, reset } = useProgress();
   const points = useVnePoints();
-  const hist = useMacroHistory();
   const { bundle, wsLive } = useLiveBundle();
+  const liveDepRate = useMemo(() => {
+    const s = termStats(bundle.rates.banks, 'm12', 'counter');
+    return s.count >= 15 && s.avg > 0.5 && s.avg < 20 ? Math.round(s.avg * 100) / 100 : DEPOSIT_RATE_LATEST;
+  }, [bundle.rates.banks]);
+  const hist = useMacroHistory(liveDepRate);
   const [saved, setSaved] = useState<SavedPortfolio>(() => readPortfolio());
   const [notice, setNotice] = useState<{ ok: boolean; msg: string } | null>(null);
   const [summary, setSummary] = useState('');
@@ -601,7 +628,7 @@ export const MacroLabPage: React.FC = () => {
             })}
           </nav>
         </div>
-        <LiveStrip bundle={bundle} wsLive={wsLive} hist={hist} />
+        <LiveStrip bundle={bundle} wsLive={wsLive} hist={hist} depRate={liveDepRate} />
         <LabReport path={`${BASE}${mod.slug}`.replace('/mo-phong/', '')} labName={tx({ vi: 'Phòng Định lượng & Danh mục Vĩ mô', en: 'Quantitative Macro Portfolio Lab', zh: '量化宏观投资组合实验室' })} lessonTitle={tx(mod.title)} passed={done.has(mod.id)} summary={summary} advice={advice}>
           {portfolioPanel(false)}
           {mod.id !== 'stress' && windowBar}
@@ -672,7 +699,7 @@ export const MacroLabPage: React.FC = () => {
         </div>
       </section>
 
-      <LiveStrip bundle={bundle} wsLive={wsLive} hist={hist} />
+      <LiveStrip bundle={bundle} wsLive={wsLive} hist={hist} depRate={liveDepRate} />
 
       {all && (
         <div className="rounded-2xl border-2 border-amber-300 bg-amber-50 dark:bg-amber-950/30 p-4 flex flex-wrap items-center gap-3">

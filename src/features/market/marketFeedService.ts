@@ -161,13 +161,13 @@ const DEFAULT_BANK_RATES: BankRateItem[] = [
 export const FALLBACK_MARKET_BUNDLE: MarketBundle = {
   crypto: {
     tickers: {
-      BTCUSDT: { symbol: 'BTCUSDT', price: 94200, changePercent24h: 1.85, high24h: 95100, low24h: 92400, quoteVolume: 2150000000 },
-      ETHUSDT: { symbol: 'ETHUSDT', price: 3380, changePercent24h: 2.15, high24h: 3440, low24h: 3290, quoteVolume: 1120000000 },
-      ADAUSDT: { symbol: 'ADAUSDT', price: 0.96, changePercent24h: 3.4, high24h: 0.99, low24h: 0.91, quoteVolume: 380000000 },
-      SOLUSDT: { symbol: 'SOLUSDT', price: 235, changePercent24h: 1.2, high24h: 242, low24h: 229, quoteVolume: 740000000 },
-      BNBUSDT: { symbol: 'BNBUSDT', price: 645, changePercent24h: 0.85, high24h: 655, low24h: 634, quoteVolume: 290000000 },
-      XRPUSDT: { symbol: 'XRPUSDT', price: 1.42, changePercent24h: 4.1, high24h: 1.48, low24h: 1.33, quoteVolume: 510000000 },
-      PAXGUSDT: { symbol: 'PAXGUSDT', price: 2655, changePercent24h: 0.45, high24h: 2670, low24h: 2635, quoteVolume: 48000000 },
+      BTCUSDT: { symbol: 'BTCUSDT', price: 47160, changePercent24h: -0.5, high24h: 48200, low24h: 46500, quoteVolume: 1850000000 },
+      ETHUSDT: { symbol: 'ETHUSDT', price: 1528, changePercent24h: -0.8, high24h: 1580, low24h: 1495, quoteVolume: 920000000 },
+      ADAUSDT: { symbol: 'ADAUSDT', price: 0.118, changePercent24h: -1.1, high24h: 0.124, low24h: 0.115, quoteVolume: 145000000 },
+      SOLUSDT: { symbol: 'SOLUSDT', price: 57.7, changePercent24h: -0.9, high24h: 60.1, low24h: 56.2, quoteVolume: 410000000 },
+      BNBUSDT: { symbol: 'BNBUSDT', price: 449, changePercent24h: -0.4, high24h: 460, low24h: 442, quoteVolume: 210000000 },
+      XRPUSDT: { symbol: 'XRPUSDT', price: 0.76, changePercent24h: -0.7, high24h: 0.79, low24h: 0.74, quoteVolume: 280000000 },
+      PAXGUSDT: { symbol: 'PAXGUSDT', price: 3597, changePercent24h: 0.3, high24h: 3630, low24h: 3570, quoteVolume: 48000000 },
     },
     fearAndGreed: [
       { value: 72, classification: 'Greed', timestamp: Math.floor(Date.now() / 1000) },
@@ -189,10 +189,10 @@ export const FALLBACK_MARKET_BUNDLE: MarketBundle = {
     source: 'Binance Public API • Alternative.me • CoinGecko',
   },
   forex: {
-    usdVnd: 25450,
+    usdVnd: 26200,
     vcbDate: 'Live Reference',
     vcbRates: [
-      { code: 'USD', name: 'US DOLLAR', buyCash: 25150, buyTransfer: 25180, sell: 25450 },
+      { code: 'USD', name: 'US DOLLAR', buyCash: 25890, buyTransfer: 25920, sell: 26200 },
       { code: 'EUR', name: 'EURO', buyCash: 26350, buyTransfer: 26610, sell: 27780 },
       { code: 'GBP', name: 'BRITISH POUND', buyCash: 31580, buyTransfer: 31900, sell: 32920 },
       { code: 'JPY', name: 'JAPANESE YEN', buyCash: 161.2, buyTransfer: 162.8, sell: 170.5 },
@@ -504,10 +504,10 @@ export function subscribeBinanceRealtime(
 }
 
 export function computeLivePaperPrices(bundle: MarketBundle): Record<'SJC' | 'BTC' | 'ADA' | 'VNINDEX', number> {
-  const usdVnd = bundle.forex.usdVnd > 10000 ? bundle.forex.usdVnd : 25450;
-  const btcUsd = bundle.crypto.tickers.BTCUSDT?.price || 94200;
-  const adaUsd = bundle.crypto.tickers.ADAUSDT?.price || 0.96;
-  const sjcVnd = bundle.gold.sjcReferenceSellVnd > 1000000 ? bundle.gold.sjcReferenceSellVnd : 85200000;
+  const usdVnd = bundle.forex.usdVnd > 10000 ? bundle.forex.usdVnd : 26200;
+  const btcUsd = bundle.crypto.tickers.BTCUSDT?.price || 47160;
+  const adaUsd = bundle.crypto.tickers.ADAUSDT?.price || 0.118;
+  const sjcVnd = bundle.gold.sjcReferenceSellVnd > 1000000 ? bundle.gold.sjcReferenceSellVnd : 133500000;
 
   return {
     SJC: Math.round(sjcVnd),

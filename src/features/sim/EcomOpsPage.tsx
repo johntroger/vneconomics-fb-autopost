@@ -91,6 +91,70 @@ function useVnePoints() {
   return points;
 }
 
+interface FuelStripData {
+  live: boolean;
+  ron95: number | null;
+  diesel: number | null;
+  effectiveAt: string | null;
+}
+
+function useFuelStrip(): FuelStripData {
+  const [data, setData] = useState<FuelStripData>({ live: false, ron95: null, diesel: null, effectiveAt: null });
+  useEffect(() => {
+    let alive = true;
+    fetch('/api/market_feed.php?feed=fuel_vn')
+      .then((r) => (r.ok ? (r.json() as Promise<{ ok?: boolean; data?: { live?: boolean; effectiveAt?: string; items?: { id: string; zone1: number }[] } }>) : null))
+      .then((json) => {
+        if (!alive || !json?.ok || !json.data?.items) return;
+        const find = (id: string) => json.data!.items!.find((x) => x.id === id)?.zone1 ?? null;
+        const ron95 = find('ron95-iii');
+        const diesel = find('do-005s');
+        if (ron95 || diesel) {
+          setData({ live: Boolean(json.data.live), ron95, diesel, effectiveAt: json.data.effectiveAt?.slice(0, 10) ?? null });
+        }
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
+  return data;
+}
+
+const FuelLiveStrip: React.FC<{ fuel: FuelStripData }> = ({ fuel }) => {
+  if (!fuel.ron95 && !fuel.diesel) return null;
+  const vnd = (v: number) => `${v.toLocaleString('vi-VN')} ₫/L`;
+  return (
+    <div className="rounded-xl bg-ink-950 text-paper-50 px-4 py-2.5 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs tabular-nums">
+      <span className="inline-flex items-center gap-1.5 font-bold">
+        <span className={`w-2 h-2 rounded-full ${fuel.live ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}`} />
+        {tx({ vi: 'CHI PHÍ NHIÊN LIỆU THỰC TẾ', en: 'LIVE FUEL BENCHMARK', zh: '实时燃油基准' })}
+      </span>
+      {fuel.ron95 !== null && (
+        <span>
+          RON 95-III <strong>{vnd(fuel.ron95)}</strong>
+        </span>
+      )}
+      {fuel.diesel !== null && (
+        <span>
+          DO 0,05S <strong className="text-amber-300">{vnd(fuel.diesel)}</strong>
+        </span>
+      )}
+      <span>
+        {tx({ vi: 'Biểu cước GHTK:', en: 'GHTK tariff:', zh: 'GHTK 运费表：' })} <strong>{OP_UPDATED}</strong>
+      </span>
+      {fuel.effectiveAt && (
+        <span className="text-ink-300">
+          {tx({ vi: 'Kỳ giá xăng:', en: 'Fuel cycle:', zh: '油价周期：' })} {fuel.effectiveAt}
+        </span>
+      )}
+      <Link to="/gia-xang-dau/" className="ml-auto text-orange-300 hover:underline font-semibold">
+        {tx({ vi: 'Bảng giá xăng dầu & phụ phí →', en: 'Fuel prices & surcharge →', zh: '油价与附加费 →' })}
+      </Link>
+    </div>
+  );
+};
+
 /* ─────────────── Thành phần chung ─────────────── */
 
 const HERO = 'rounded-2xl bg-gradient-to-r from-[#431407] via-[#9A3412] to-[#C2410C] text-white';
@@ -259,6 +323,7 @@ export const EcomOpsPage: React.FC = () => {
   const mod = moduleBySlug(slug);
   const { done, mark, reset } = useProgress();
   const points = useVnePoints();
+  const fuel = useFuelStrip();
   const [summary, setSummary] = useState('');
   const [advice, setAdvice] = useState<LabAdvice | null>(null);
 
@@ -362,6 +427,7 @@ export const EcomOpsPage: React.FC = () => {
             })}
           </nav>
         </div>
+        <FuelLiveStrip fuel={fuel} />
         <LabReport path={`${BASE}${mod.slug}`.replace('/mo-phong/', '')} labName={labName} lessonTitle={tx(mod.title)} passed={done.has(mod.id)} summary={summary} advice={advice}>
           <Body done={done.has(mod.id)} onPass={() => mark(mod.id)} onSummary={setSummary} />
         </LabReport>
@@ -428,6 +494,8 @@ export const EcomOpsPage: React.FC = () => {
           </Link>
         </div>
       </section>
+
+      <FuelLiveStrip fuel={fuel} />
 
       {all && (
         <div className="rounded-2xl border-2 border-amber-300 bg-amber-50 dark:bg-amber-950/30 p-4 flex flex-wrap items-center gap-3">

@@ -183,14 +183,20 @@ export const CreditLesson: React.FC<LessonProps> = ({ done, onPass, onSummary })
 
 /* ─────────────── Bài 5 ─────────────── */
 
-export const MortgageLesson: React.FC<LessonProps> = ({ profile, patch, done, onPass, onSummary }) => {
+export const MortgageLesson: React.FC<LessonProps> = ({ profile, patch, deposit, done, onPass, onSummary }) => {
+  const bankM12 = deposit.bankM12 ?? {};
+  const estFloatOf = (id: string, disclosed: number | null) => {
+    if (disclosed !== null) return disclosed;
+    const m12 = bankM12[id];
+    return typeof m12 === 'number' && m12 > 0 ? Math.round((m12 + 3.5) * 10) / 10 : FLOAT_ASSUMPTION;
+  };
   const [offer, setOffer] = useState(HOME_LOAN_OFFERS[0].id);
   const [price, setPrice] = useState(2.5e9);
   const [down, setDown] = useState(40);
   const [years, setYears] = useState(25);
   const [promo, setPromo] = useState(HOME_LOAN_OFFERS[0].promoRate);
   const [promoM, setPromoM] = useState(HOME_LOAN_OFFERS[0].promoMonths);
-  const [flo, setFlo] = useState(FLOAT_ASSUMPTION);
+  const [flo, setFlo] = useState(() => estFloatOf(HOME_LOAN_OFFERS[0].id, HOME_LOAN_OFFERS[0].floatRate));
   const [method, setMethod] = useState<'annuity' | 'linear'>('annuity');
   const [extra, setExtra] = useState(3e6);
   const [fee, setFee] = useState(2);
@@ -228,27 +234,33 @@ export const MortgageLesson: React.FC<LessonProps> = ({ profile, patch, done, on
 
       <SectionCard title={t3('Khoản trả trước và sau ưu đãi', 'Payments before and after the teaser', '优惠期前后的月供')} icon={<Home className="w-5 h-5 text-[#146EBE]" />}>
         <div className="flex flex-wrap gap-1.5">
-          {HOME_LOAN_OFFERS.map((o) => (
-            <button
-              key={o.id}
-              type="button"
-              aria-pressed={offer === o.id}
-              onClick={() => {
-                setOffer(o.id);
-                setPromo(o.promoRate);
-                setPromoM(o.promoMonths);
-                setFlo(o.floatRate ?? FLOAT_ASSUMPTION);
-              }}
-              className={`rounded-lg border px-2.5 py-1.5 text-xs font-semibold ${offer === o.id ? 'bg-[#146EBE] text-white border-[#146EBE]' : 'border-paper-300 dark:border-ink-700 hover:border-[#146EBE]'}`}
-            >
-              {o.bank} {pc(o.promoRate)} · {o.promoMonths} {t3('th', 'mo', '个月')}
-            </button>
-          ))}
+          {HOME_LOAN_OFFERS.map((o) => {
+            const m12 = bankM12[o.id];
+            return (
+              <button
+                key={o.id}
+                type="button"
+                aria-pressed={offer === o.id}
+                onClick={() => {
+                  setOffer(o.id);
+                  setPromo(o.promoRate);
+                  setPromoM(o.promoMonths);
+                  setFlo(estFloatOf(o.id, o.floatRate));
+                }}
+                className={`rounded-lg border px-2.5 py-1.5 text-xs font-semibold ${offer === o.id ? 'bg-[#146EBE] text-white border-[#146EBE]' : 'border-paper-300 dark:border-ink-700 hover:border-[#146EBE]'}`}
+              >
+                {o.bank} {pc(o.promoRate)} · {o.promoMonths} {t3('th', 'mo', '个月')}
+                {typeof m12 === 'number' && m12 > 0 ? ` (${t3('gửi 12T', '12M dep', '12月存')} ${pc(m12)})` : ''}
+              </button>
+            );
+          })}
         </div>
         <p className="text-[11px] text-ink-500">
-          {t3('Mức lãi theo báo chí tháng 12/2026, có thể đã đổi và tùy hồ sơ.', 'Rates as reported by the press in December 2026; they may have changed and depend on your file.', '利率来自 2026 年 12 月媒体报道，可能已变动并因个人资质而异。')}{' '}
+          {t3('Mức lãi ưu đãi theo khảo sát 12/2026; lãi gửi 12T cập nhật trực tiếp từ bảng lãi suất 34 ngân hàng.', 'Teaser rates from the Dec 2026 survey; 12M deposit rates are linked live from the 34-bank table.', '优惠利率来自 2026 年 12 月调查；12 个月存款利率实时取自 34 家银行利率表。')}{' '}
           {cur && cur.floatRate === null
-            ? t3(`${cur.bank} không công bố lãi sau ưu đãi trong bài báo, nên trang dùng mức giả định ${pc(FLOAT_ASSUMPTION)}.`, `The reports give no post-teaser rate for ${cur.bank}, so the page assumes ${pc(FLOAT_ASSUMPTION)}.`, `报道未提供 ${cur.bank} 优惠期后的利率，本页假设为 ${pc(FLOAT_ASSUMPTION)}。`)
+            ? typeof bankM12[cur.id] === 'number' && bankM12[cur.id] > 0
+              ? t3(`${cur.bank} không công bố lãi thả nổi trong bài báo, nên trang ước tính theo lãi gửi 12T thật (${pc(bankM12[cur.id])}) + biên độ 3,5% = ${pc(estFloatOf(cur.id, null))}.`, `No post-teaser rate is disclosed for ${cur.bank}, so this estimate uses its live 12M deposit rate (${pc(bankM12[cur.id])}) + 3.5% margin = ${pc(estFloatOf(cur.id, null))}.`, `报道未披露 ${cur.bank} 的浮动利率，本页按其实时 12 个月定存利率（${pc(bankM12[cur.id])}）+ 3.5% 利差估算为 ${pc(estFloatOf(cur.id, null))}。`)
+              : t3(`${cur.bank} không công bố lãi sau ưu đãi trong bài báo, nên trang dùng mức giả định ${pc(FLOAT_ASSUMPTION)}.`, `The reports give no post-teaser rate for ${cur.bank}, so the page assumes ${pc(FLOAT_ASSUMPTION)}.`, `报道未提供 ${cur.bank} 优惠期后的利率，本页假设为 ${pc(FLOAT_ASSUMPTION)}。`)
             : ''}
         </p>
         <div className="grid lg:grid-cols-[20rem_1fr] gap-4">

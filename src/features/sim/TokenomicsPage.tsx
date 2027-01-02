@@ -17,9 +17,10 @@ import { callUserAI } from '../ai/userAIService.ts';
 import { LabReport, type LabAdvice } from './report/LabReport.tsx';
 import { getPointsState, POINTS_UPDATED_EVENT, recordLearningActivity } from '../game/vneGameService.ts';
 import { moduleBySlug, moduleIndex, TK_BASE, TK_DISCLAIMER, TK_FAQ, TK_MODULES, TK_NAME, TK_SEO_DESC, TK_SEO_TITLE, type TkModuleId, type TkModuleMeta } from './tokenomics/tkContent.ts';
-import { TK_SOURCES, TK_UPDATED } from './tokenomics/tkData.ts';
+import { ARB_CLIFF, HYPE, TK_SOURCES, TK_UPDATED } from './tokenomics/tkData.ts';
 import type { LessonProps } from './tokenomics/tkUi.tsx';
-import { useDesign } from './tokenomics/tkUi.tsx';
+import { fmtNum, price, usd, useDesign } from './tokenomics/tkUi.tsx';
+import { useTokenomicsLive, type TokenomicsLiveState } from './tokenomics/useTokenomicsLive.ts';
 import { AllocationLesson, EmissionLesson, FdvLesson, VestingLesson } from './tokenomics/lessonsSupply.tsx';
 import { FaucetLesson, PressureLesson, ValueLesson } from './tokenomics/lessonsMarket.tsx';
 import { GameLesson } from './tokenomics/lessonGame.tsx';
@@ -109,6 +110,51 @@ const ProgressBar: React.FC<{ done: number; total: number }> = ({ done, total })
     </div>
   </div>
 );
+
+const TokenomicsLiveStrip: React.FC<{ market: TokenomicsLiveState }> = ({ market }) => {
+  const arb = market.tokens.ARB;
+  const hype = market.tokens.HYPE;
+  const uni = market.tokens.UNI;
+  if (!arb && !hype && !uni) return null;
+  const chg = (v: number | null) =>
+    v === null ? null : <span className={v >= 0 ? 'text-emerald-300' : 'text-rose-300'}>{`${v >= 0 ? '+' : ''}${fmtNum(v, 1)}%`}</span>;
+  const floatPct = (mcap: number, fdv: number) => (fdv > 0 ? `${fmtNum((mcap / fdv) * 100, 0)}%` : '—');
+  return (
+    <div className="rounded-xl bg-ink-950 text-paper-50 px-4 py-2.5 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs tabular-nums">
+      <span className="inline-flex items-center gap-1.5 font-bold">
+        <span className={`w-2 h-2 rounded-full ${market.live ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}`} />
+        {tx({ vi: 'TOKEN MẪU TRÊN SÀN', en: 'LIVE BENCHMARK TOKENS', zh: '样本代币实时行情' })}
+      </span>
+      {arb && (
+        <span>
+          ARB <strong>{price(arb.price)}</strong> {chg(arb.ch24h)}{' '}
+          <span className="text-ink-300">
+            ({tx({ vi: 'lưu hành', en: 'float', zh: '流通' })} {floatPct(arb.marketCap, arb.fdv)} · {tx({ vi: 'mở tháng', en: 'monthly unlock', zh: '月解锁' })} {usd(ARB_CLIFF.monthly * arb.price, 1)})
+          </span>
+        </span>
+      )}
+      {hype && (
+        <span>
+          HYPE <strong>{price(hype.price)}</strong> {chg(hype.ch24h)}{' '}
+          <span className="text-ink-300">
+            ({tx({ vi: 'lưu hành', en: 'float', zh: '流通' })} {floatPct(hype.marketCap, hype.fdv)} · {tx({ vi: 'mở tháng', en: 'monthly unlock', zh: '月解锁' })} {usd(HYPE.monthlyUnlock * hype.price, 1)})
+          </span>
+        </span>
+      )}
+      {uni && (
+        <span>
+          UNI <strong>{price(uni.price)}</strong> {chg(uni.ch24h)}{' '}
+          <span className="text-ink-300">
+            (FDV {usd(uni.fdv, 1)})
+          </span>
+        </span>
+      )}
+      <Link to="/gia-crypto/" className="ml-auto text-amber-300 hover:underline font-semibold">
+        {tx({ vi: 'Bảng giá Crypto →', en: 'Live Crypto board →', zh: '加密货币行情 →' })}
+      </Link>
+    </div>
+  );
+};
 
 const AiAdvisor: React.FC<{ summary: string; moduleTitle: string; onAdvice: (a: LabAdvice) => void }> = ({ summary, moduleTitle, onAdvice }) => {
   const [advice, setAdvice] = useState('');
@@ -261,6 +307,7 @@ export const TokenomicsPage: React.FC = () => {
   const { done, mark, reset } = useProgress();
   const points = useVnePoints();
   const [design, setDesign] = useDesign();
+  const liveMarket = useTokenomicsLive();
   const [summary, setSummary] = useState('');
   const [advice, setAdvice] = useState<LabAdvice | null>(null);
 
@@ -364,8 +411,9 @@ export const TokenomicsPage: React.FC = () => {
             })}
           </nav>
         </div>
+        <TokenomicsLiveStrip market={liveMarket} />
         <LabReport path={`${BASE}${mod.slug}`.replace('/mo-phong/', '')} labName={labName} lessonTitle={tx(mod.title)} passed={done.has(mod.id)} summary={summary} advice={advice}>
-          <Body design={design} setDesign={setDesign} done={done.has(mod.id)} onPass={() => mark(mod.id)} onSummary={setSummary} />
+          <Body design={design} setDesign={setDesign} liveTokens={liveMarket.tokens} done={done.has(mod.id)} onPass={() => mark(mod.id)} onSummary={setSummary} />
         </LabReport>
         <AiAdvisor summary={summary} moduleTitle={tx(mod.title)} onAdvice={setAdvice} />
         <div className="flex flex-wrap items-center gap-2 pt-1">
@@ -426,6 +474,8 @@ export const TokenomicsPage: React.FC = () => {
           </Link>
         </div>
       </section>
+
+      <TokenomicsLiveStrip market={liveMarket} />
 
       {all && (
         <div className="rounded-2xl border-2 border-amber-300 bg-amber-50 dark:bg-amber-950/30 p-4 flex flex-wrap items-center gap-3">

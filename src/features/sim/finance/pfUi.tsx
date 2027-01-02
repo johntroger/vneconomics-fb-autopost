@@ -100,20 +100,31 @@ export function useProfile() {
   return { profile, patch };
 }
 
-/** Lãi tiết kiệm 12 tháng bình quân tại quầy, từ bảng lãi suất thật của trang. */
-export function useDepositRate(): { rate: number; live: boolean } {
+/** Lãi tiết kiệm 12 tháng bình quân tại quầy và theo từng ngân hàng, từ bảng lãi suất thật của trang. */
+export function useDepositRate(): { rate: number; live: boolean; bankM12: Record<string, number> } {
   const read = () => {
     const b = getCachedMarketBundle().rates;
     const s = termStats(b.banks, 'm12', 'counter');
-    return { avg: s.avg, count: s.count };
+    const bankM12: Record<string, number> = {};
+    for (const row of b.banks) {
+      if (row.key && typeof row.m12 === 'number' && row.m12 > 0) bankM12[row.key] = row.m12;
+    }
+    return { avg: s.avg, count: s.count, bankM12 };
   };
-  const [state, setState] = useState<{ rate: number; live: boolean }>({ rate: DEPOSIT_FALLBACK, live: false });
+  const [state, setState] = useState<{ rate: number; live: boolean; bankM12: Record<string, number> }>(() => {
+    const s = read();
+    return s.count >= 20 && s.avg > 0.5 && s.avg < 20
+      ? { rate: Math.round(s.avg * 100) / 100, live: true, bankM12: s.bankM12 }
+      : { rate: DEPOSIT_FALLBACK, live: false, bankM12: s.bankM12 };
+  });
   useEffect(() => {
     let on = true;
     fetchMarketBundle(false)
       .then(() => {
         const s = read();
-        if (on && s.count >= 20 && s.avg > 0.5 && s.avg < 20) setState({ rate: Math.round(s.avg * 100) / 100, live: true });
+        if (on && s.count >= 20 && s.avg > 0.5 && s.avg < 20) {
+          setState({ rate: Math.round(s.avg * 100) / 100, live: true, bankM12: s.bankM12 });
+        }
       })
       .catch(() => {});
     return () => {
@@ -126,7 +137,7 @@ export function useDepositRate(): { rate: number; live: boolean } {
 export interface LessonProps {
   profile: Profile;
   patch: (p: Partial<Profile>) => void;
-  deposit: { rate: number; live: boolean };
+  deposit: { rate: number; live: boolean; bankM12?: Record<string, number> };
   done: boolean;
   onPass: () => void;
   onSummary: (s: string) => void;

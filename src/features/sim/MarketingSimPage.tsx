@@ -39,6 +39,7 @@ import { useSEO } from '../../core/seo/useSEO.ts';
 import { callUserAI } from '../ai/userAIService.ts';
 import { LabReport, type LabAdvice } from './report/LabReport.tsx';
 import { getPointsState, POINTS_UPDATED_EVENT, recordLearningActivity } from '../game/vneGameService.ts';
+import { fetchMarketBundle, getCachedMarketBundle } from '../market/marketFeedService.ts';
 import { MK_DISCLAIMER, MK_FAQ, MK_MODULES, moduleBySlug, moduleIndex, type MkModuleId, type MkModuleMeta } from './marketing/mkContent.ts';
 import { ARM_NAMES, FEE_UPDATED, PLATFORM_PRESETS } from './marketing/mkData.ts';
 import { aggregateArm, twoPropTest, unitEconomics } from './marketing/mkModels.ts';
@@ -137,6 +138,16 @@ const ProgressBar: React.FC<{ done: number; total: number }> = ({ done, total })
 
 const DataStrip: React.FC<{ lab: MarketingLabState }> = ({ lab }) => {
   const { hill } = lab;
+  const [usdVnd, setUsdVnd] = useState<number>(() => getCachedMarketBundle().forex.usdVnd || 0);
+  useEffect(() => {
+    let alive = true;
+    void fetchMarketBundle(false).then((b) => {
+      if (alive && b.forex.usdVnd > 10000) setUsdVnd(Math.round(b.forex.usdVnd));
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
   return (
     <div className="rounded-xl bg-ink-950 text-paper-50 px-4 py-2.5 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs tabular-nums">
       <span className="inline-flex items-center gap-1.5 font-bold">
@@ -154,6 +165,11 @@ const DataStrip: React.FC<{ lab: MarketingLabState }> = ({ lab }) => {
       <span>
         {tx({ vi: 'Phí Shopee · TikTok Shop · Lazada', en: 'Shopee · TikTok Shop · Lazada fees', zh: 'Shopee · TikTok Shop · Lazada 费率' })} <strong>{FEE_UPDATED}</strong>
       </span>
+      {usdVnd > 10000 && (
+        <span>
+          USD/VND <strong>{fmtNum(usdVnd, 0)}</strong>
+        </span>
+      )}
       <span className="text-amber-300">{tx({ vi: 'MMM, đa điểm chạm, cohort: mô phỏng có đáp án', en: 'MMM, attribution, cohorts: simulated with known answers', zh: 'MMM、归因、同期群：已知答案的模拟' })}</span>
       <Link to="/digital-marketing/" className="ml-auto text-sky-300 hover:underline font-semibold">
         {tx({ vi: 'Chuyên mục Digital Marketing →', en: 'Digital Marketing section →', zh: '数字营销专栏 →' })}

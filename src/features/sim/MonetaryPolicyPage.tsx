@@ -36,7 +36,8 @@ import { callUserAI } from '../ai/userAIService.ts';
 import { LabReport, type LabAdvice } from './report/LabReport.tsx';
 import { getPointsState, POINTS_UPDATED_EVENT, recordLearningActivity } from '../game/vneGameService.ts';
 import { MP_DISCLAIMER, MP_FAQ, MP_MODULES, moduleBySlug, moduleIndex, type MpModuleId, type MpModuleMeta } from './monetary/mpContent.ts';
-import type { LessonProps } from './monetary/mpUi.tsx';
+import { pc, vnd, type LessonProps } from './monetary/mpUi.tsx';
+import { useMonetaryLive, type MonetaryLiveState } from './monetary/useMonetaryLive.ts';
 import { TaylorLesson, TransmissionLesson } from './monetary/lessonsRates.tsx';
 import { CreditLesson, TrilemmaLesson } from './monetary/lessonsMoney.tsx';
 import { ExpectationsLesson, ShockLesson } from './monetary/lessonsShocks.tsx';
@@ -123,6 +124,44 @@ const ProgressBar: React.FC<{ done: number; total: number }> = ({ done, total })
     <div className="h-2 rounded-full overflow-hidden bg-white/20">
       <div className="h-full rounded-full bg-amber-300 transition-all" style={{ width: `${(done / total) * 100}%` }} />
     </div>
+  </div>
+);
+
+const MonetaryLiveStrip: React.FC<{ live: MonetaryLiveState }> = ({ live }) => (
+  <div className="rounded-xl bg-ink-950 text-paper-50 px-4 py-2.5 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs tabular-nums">
+    <span className="inline-flex items-center gap-1.5 font-bold">
+      <span className={`w-2 h-2 rounded-full ${live.live ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}`} />
+      {tx({ vi: 'THỊ TRƯỜNG TIỀN TỆ THẬT', en: 'LIVE MONEY MARKET', zh: '实时货币市场' })}
+    </span>
+    <span>
+      {tx({ vi: 'Tái cấp vốn NHNN', en: 'SBV Refinancing', zh: '央行再融资' })} <strong className="text-sky-300">{pc(live.refinancingRate, 2)}</strong>
+    </span>
+    {live.interbankOn !== null && (
+      <span>
+        {tx({ vi: 'Liên ngân hàng qua đêm', en: 'Interbank O/N', zh: '同业隔夜' })} <strong className="text-emerald-300">{pc(live.interbankOn, 2)}</strong>
+      </span>
+    )}
+    {live.interbankW1 !== null && (
+      <span>
+        {tx({ vi: 'Liên ngân hàng 1 tuần', en: 'Interbank 1W', zh: '同业1周' })} <strong className="text-amber-300">{pc(live.interbankW1, 2)}</strong>
+      </span>
+    )}
+    <span>
+      {tx({ vi: 'USD bán VCB', en: 'VCB USD Sell', zh: '外贸银行美元卖出' })} <strong>{vnd(live.usdVndSell)}</strong>
+    </span>
+    {live.deposit12mAvg !== null && (
+      <span>
+        {tx({ vi: 'Tiết kiệm 12T', en: '12M Deposit', zh: '12个月存款' })} <strong>{pc(live.deposit12mAvg, 2)}</strong>
+      </span>
+    )}
+    {live.interbankDate && (
+      <span className="text-ink-300">
+        {tx({ vi: 'Kỳ công bố NHNN:', en: 'SBV session:', zh: '央行公布期：' })} {live.interbankDate}
+      </span>
+    )}
+    <Link to="/lai-suat-ngan-hang/" className="ml-auto text-sky-300 hover:underline font-semibold">
+      {tx({ vi: 'Bảng lãi suất & NHNN →', en: 'Bank & SBV rates →', zh: '银行与央行利率 →' })}
+    </Link>
   </div>
 );
 
@@ -270,6 +309,7 @@ export const MonetaryPolicyPage: React.FC = () => {
   const mod = moduleBySlug(slug);
   const { done, mark, reset } = useProgress();
   const points = useVnePoints();
+  const liveMarket = useMonetaryLive();
   const [summary, setSummary] = useState('');
   const [advice, setAdvice] = useState<LabAdvice | null>(null);
 
@@ -381,6 +421,7 @@ export const MonetaryPolicyPage: React.FC = () => {
             })}
           </nav>
         </div>
+        <MonetaryLiveStrip live={liveMarket} />
         <LabReport path={`${BASE}${mod.slug}`.replace('/mo-phong/', '')} labName={labName} lessonTitle={tx(mod.title)} passed={done.has(mod.id)} summary={summary} advice={advice}>
           <Body done={done.has(mod.id)} onPass={() => mark(mod.id)} onSummary={setSummary} />
         </LabReport>
@@ -447,6 +488,8 @@ export const MonetaryPolicyPage: React.FC = () => {
           </Link>
         </div>
       </section>
+
+      <MonetaryLiveStrip live={liveMarket} />
 
       {all && (
         <div className="rounded-2xl border-2 border-amber-300 bg-amber-50 dark:bg-amber-950/30 p-4 flex flex-wrap items-center gap-3">

@@ -3,7 +3,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Droplets, Flame, TrendingDown } from 'lucide-react';
 import { tx } from '../../../core/i18n/i18nService.ts';
 import { TK_QUIZZES } from './tkContent.ts';
-import { HYPE, KEYROCK, SLP, T, type Tri, UNI_BURN } from './tkData.ts';
+import { ARB_CLIFF, HYPE, KEYROCK, SLP, T, type Tri, UNI_BURN } from './tkData.ts';
 import { biggestUnlock, FAUCET_DEFAULT, FAUCET_START_PRICE, FAUCET_WAGE, faucetSink, sellPressure, supplyPath, unlockTable, valueCapture, type FaucetInput, type SellInput } from './tkModels.ts';
 import { Assumption, big, btnGhost, C, Explain, FactTable, fmtNum, Formula, type LessonProps, LineChart, month, Note, p100, Panel, pc, price, SectionCard, Seg, Slider, Stat, t3, TriQuiz, TryIt, usd, wholeTick } from './tkUi.tsx';
 
@@ -20,7 +20,7 @@ const WAYS: Record<Way, { name: Tri; start: number; days: number }> = {
 const WAY_IDS = Object.keys(WAYS) as Way[];
 const WAY_COLOR: Record<Way, string> = { dump: C.red, spread: C.blue, hedge: C.violet };
 
-export const PressureLesson: React.FC<LessonProps> = ({ design: d, done, onPass, onSummary }) => {
+export const PressureLesson: React.FC<LessonProps> = ({ design: d, liveTokens, done, onPass, onSummary }) => {
   const [way, setWay] = useState<Way>('dump');
   const [x, setX] = useState({ value: 20e6, sellPct: 40, volume: 4e6, sigma: 6 });
   const set = (p: Partial<SellInput>) => setX((s) => ({ ...s, ...p }));
@@ -43,9 +43,39 @@ export const PressureLesson: React.FC<LessonProps> = ({ design: d, done, onPass,
           <Slider label={t3('Giao dịch mỗi ngày', 'Daily volume', '日成交量')} value={x.volume / 1e6} min={0.5} max={100} step={0.5} onChange={(v) => set({ volume: v * 1e6 })} display={usd(x.volume)} />
           <Slider label={t3('Biến động mỗi ngày', 'Daily volatility', '日波动率')} value={x.sigma} min={1} max={15} step={0.5} onChange={(v) => set({ sigma: v })} display={pc(x.sigma)} />
         </div>
-        <button type="button" className={btnGhost} onClick={() => set({ value: Math.min(200e6, Math.max(1e6, Math.round(ownValue / 1e6) * 1e6)) })}>
-          {t3(`Lấy đợt nặng nhất của token bạn thiết kế: ${month(own.t)}, ${usd(ownValue)}`, `Use the heaviest unlock of your own token: ${month(own.t)}, ${usd(ownValue)}`, `使用你设计的代币的最大解锁：${month(own.t)}，${usd(ownValue)}`)}
-        </button>
+        <div className="flex flex-wrap gap-2">
+          <button type="button" className={btnGhost} onClick={() => set({ value: Math.min(200e6, Math.max(1e6, Math.round(ownValue / 1e6) * 1e6)) })}>
+            {t3(`Lấy đợt nặng nhất của token bạn thiết kế: ${month(own.t)}, ${usd(ownValue)}`, `Use the heaviest unlock of your own token: ${month(own.t)}, ${usd(ownValue)}`, `使用你设计的代币的最大解锁：${month(own.t)}，${usd(ownValue)}`)}
+          </button>
+          {liveTokens?.ARB && liveTokens.ARB.volume24h > 0 && (
+            <button
+              type="button"
+              className={btnGhost}
+              onClick={() =>
+                set({
+                  value: Math.min(200e6, Math.max(1e6, Math.round((ARB_CLIFF.monthly * liveTokens.ARB!.price) / 5e5) * 5e5)),
+                  volume: Math.min(100e6, Math.max(5e5, Math.round(liveTokens.ARB!.volume24h / 5e5) * 5e5)),
+                })
+              }
+            >
+              {t3(`Nạp ARB hôm nay: mở tháng ${usd(ARB_CLIFF.monthly * liveTokens.ARB.price, 1)} / KL 24h ${usd(liveTokens.ARB.volume24h, 1)}`, `Load live ARB: monthly unlock ${usd(ARB_CLIFF.monthly * liveTokens.ARB.price, 1)} / 24h vol ${usd(liveTokens.ARB.volume24h, 1)}`, `载入今日 ARB：月解锁 ${usd(ARB_CLIFF.monthly * liveTokens.ARB.price, 1)} / 24h 成交 ${usd(liveTokens.ARB.volume24h, 1)}`)}
+            </button>
+          )}
+          {liveTokens?.HYPE && liveTokens.HYPE.volume24h > 0 && (
+            <button
+              type="button"
+              className={btnGhost}
+              onClick={() =>
+                set({
+                  value: Math.min(200e6, Math.max(1e6, Math.round((HYPE.monthlyUnlock * liveTokens.HYPE!.price) / 1e6) * 1e6)),
+                  volume: Math.min(100e6, Math.max(5e5, Math.round(liveTokens.HYPE!.volume24h / 1e6) * 1e6)),
+                })
+              }
+            >
+              {t3(`Nạp HYPE hôm nay: mở tháng ${usd(HYPE.monthlyUnlock * liveTokens.HYPE.price, 1)} (giới hạn thanh kéo 200 tr)`, `Load live HYPE: monthly unlock ${usd(HYPE.monthlyUnlock * liveTokens.HYPE.price, 1)} (capped at $200M slider)`, `载入今日 HYPE：月解锁 ${usd(HYPE.monthlyUnlock * liveTokens.HYPE.price, 1)}（滑块上限 2 亿美元）`)}
+            </button>
+          )}
+        </div>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
           <Stat label={t3('Lượng bán ra', 'Amount sold', '卖出金额')} value={usd(now.total)} hint={t3(`bằng ${fmtNum(now.daysOfVolume, 1)} ngày giao dịch`, `${fmtNum(now.daysOfVolume, 1)} days of volume`, `相当于 ${fmtNum(now.daysOfVolume, 1)} 天成交量`)} />
           <Stat label={t3('Giá thấp nhất', 'Lowest price', '最低价')} value={`−${p100(now.drop)}`} hint={t3(`ngày ${now.low.day}`, `day ${now.low.day}`, `第 ${now.low.day} 天`)} tone={now.drop > 0.05 ? 'bad' : 'default'} />

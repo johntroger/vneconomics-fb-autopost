@@ -29,7 +29,7 @@ export interface MacroHistory {
   live: boolean;
 }
 
-export function useMacroHistory(): MacroHistory {
+export function useMacroHistory(liveDepositRate?: number): MacroHistory {
   const [feed, setFeed] = useState<MacroLabFeed | null>(() => readCache());
   const [loading, setLoading] = useState(true);
 
@@ -61,7 +61,7 @@ export function useMacroHistory(): MacroHistory {
   }, []);
 
   return useMemo(() => {
-    const monthly = levelsFromFeed(feed);
+    const monthly = levelsFromFeed(feed, liveDepositRate);
     return { levels: monthly ?? levelsFromFallback(), feed, loading, live: Boolean(monthly) };
-  }, [feed, loading]);
+  }, [feed, loading, liveDepositRate]);
 }

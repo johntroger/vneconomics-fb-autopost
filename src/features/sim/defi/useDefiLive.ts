@@ -10,9 +10,9 @@ import { fetchMarketBundle, getCachedMarketBundle, subscribeBinanceRealtime, typ
 import { fetchDefiYields, fetchOnchainNetwork, getCachedDefiYields, getCachedOnchainNetwork } from '../../market/defi/defiService.ts';
 import type { DefiYields, OnchainNetwork, YieldPool } from '../../market/defi/defiModel.ts';
 
-/** Giá dự phòng khi chưa tải được dữ liệu (để mô phỏng vẫn chạy). */
-export const FALLBACK_PRICES = { BTC: 90_000, ETH: 3_000, ADA: 0.7 } as const;
-export const FALLBACK_GWEI = 2;
+/** Giá dự phòng khi chưa tải được dữ liệu (để mô phỏng vẫn chạy; đồng bộ mặt bằng 01/2027). */
+export const FALLBACK_PRICES = { BTC: 47_160, ETH: 1_528, ADA: 0.118 } as const;
+export const FALLBACK_GWEI = 0.5;
 
 export interface DefiLive {
   prices: { BTC: number; ETH: number; ADA: number };

@@ -102,10 +102,10 @@ export interface CommodityPairSpec {
 }
 
 export const COMMODITY_EXCHANGE_PAIRS: CommodityPairSpec[] = [
-  { symbol: 'XAUUSD', base: 'XAU', pairLabel: 'XAU/VNE', unitLabel: 'oz', categoryVi: 'Kim loại quý', categoryEn: 'Precious Metal', nameVi: 'Vàng Quốc tế Spot', nameEn: 'Spot Gold (XAU/USD)', tvSymbol: 'OANDA:XAUUSD', defaultUsd: 2655 },
-  { symbol: 'XAGUSD', base: 'XAG', pairLabel: 'XAG/VNE', unitLabel: 'oz', categoryVi: 'Kim loại quý', categoryEn: 'Precious Metal', nameVi: 'Bạc Quốc tế', nameEn: 'Silver Spot (XAG/USD)', tvSymbol: 'TVC:SILVER', defaultUsd: 31.2 },
-  { symbol: 'UKOIL', base: 'BRENT', pairLabel: 'BRENT/VNE', unitLabel: 'bbl', categoryVi: 'Năng lượng', categoryEn: 'Energy', nameVi: 'Dầu thô Brent', nameEn: 'Brent Crude Oil', tvSymbol: 'TVC:UKOIL', defaultUsd: 73.5 },
-  { symbol: 'USOIL', base: 'WTI', pairLabel: 'WTI/VNE', unitLabel: 'bbl', categoryVi: 'Năng lượng', categoryEn: 'Energy', nameVi: 'Dầu thô WTI', nameEn: 'WTI Crude Oil', tvSymbol: 'TVC:USOIL', defaultUsd: 69.8 },
+  { symbol: 'XAUUSD', base: 'XAU', pairLabel: 'XAU/VNE', unitLabel: 'oz', categoryVi: 'Kim loại quý', categoryEn: 'Precious Metal', nameVi: 'Vàng Quốc tế Spot', nameEn: 'Spot Gold (XAU/USD)', tvSymbol: 'OANDA:XAUUSD', defaultUsd: 3597 },
+  { symbol: 'XAGUSD', base: 'XAG', pairLabel: 'XAG/VNE', unitLabel: 'oz', categoryVi: 'Kim loại quý', categoryEn: 'Precious Metal', nameVi: 'Bạc Quốc tế', nameEn: 'Silver Spot (XAG/USD)', tvSymbol: 'TVC:SILVER', defaultUsd: 42.5 },
+  { symbol: 'UKOIL', base: 'BRENT', pairLabel: 'BRENT/VNE', unitLabel: 'bbl', categoryVi: 'Năng lượng', categoryEn: 'Energy', nameVi: 'Dầu thô Brent', nameEn: 'Brent Crude Oil', tvSymbol: 'TVC:UKOIL', defaultUsd: 90.26 },
+  { symbol: 'USOIL', base: 'WTI', pairLabel: 'WTI/VNE', unitLabel: 'bbl', categoryVi: 'Năng lượng', categoryEn: 'Energy', nameVi: 'Dầu thô WTI', nameEn: 'WTI Crude Oil', tvSymbol: 'TVC:USOIL', defaultUsd: 86.5 },
   { symbol: 'NGAS', base: 'NGAS', pairLabel: 'NGAS/VNE', unitLabel: 'MMBtu', categoryVi: 'Năng lượng', categoryEn: 'Energy', nameVi: 'Khí tự nhiên', nameEn: 'Natural Gas', tvSymbol: 'TVC:NATURALGAS', defaultUsd: 3.15 },
   { symbol: 'HG1', base: 'COPPER', pairLabel: 'COPPER/VNE', unitLabel: 'lb', categoryVi: 'Kim loại CN', categoryEn: 'Industrial Metal', nameVi: 'Đồng Công nghiệp', nameEn: 'High Grade Copper', tvSymbol: 'COMEX:HG1!', defaultUsd: 4.18 },
   { symbol: 'KC1', base: 'COFFEE', pairLabel: 'COFFEE/VNE', unitLabel: 'lb', categoryVi: 'Nông sản VN', categoryEn: 'Agri Commodity', nameVi: 'Cà phê Quốc tế', nameEn: 'Coffee Futures', tvSymbol: 'ICEUS:KC1!', defaultUsd: 2.95 },
@@ -124,7 +124,7 @@ export interface ForexPairSpec {
 }
 
 export const FOREX_EXCHANGE_PAIRS: ForexPairSpec[] = [
-  { symbol: 'USDVND', code: 'USD', multiplier: 1, pairLabel: 'USD/VNE', nameVi: 'Đô la Mỹ', nameEn: 'US Dollar', tvSymbol: 'FX_IDC:USDVND', defaultVne: 25.45 },
+  { symbol: 'USDVND', code: 'USD', multiplier: 1, pairLabel: 'USD/VNE', nameVi: 'Đô la Mỹ', nameEn: 'US Dollar', tvSymbol: 'FX_IDC:USDVND', defaultVne: 26.2 },
   { symbol: 'EURVND', code: 'EUR', multiplier: 1, pairLabel: 'EUR/VNE', nameVi: 'Đồng Euro', nameEn: 'Euro', tvSymbol: 'FX_IDC:EURVND', defaultVne: 27.08 },
   { symbol: 'GBPVND', code: 'GBP', multiplier: 1, pairLabel: 'GBP/VNE', nameVi: 'Bảng Anh', nameEn: 'British Pound', tvSymbol: 'FX_IDC:GBPVND', defaultVne: 32.21 },
   { symbol: 'JPYVND', code: 'JPY', multiplier: 100, pairLabel: '100JPY/VNE', nameVi: '100 Yên Nhật', nameEn: '100 Japanese Yen', tvSymbol: 'FX_IDC:JPYVND', defaultVne: 16.61 },

@@ -5,6 +5,7 @@ import { fmtNum, t3 } from '../finance/pfUi.tsx';
 import { niceRange } from '../monetary/mpUi.tsx';
 import { T, type Tri } from './tkData.ts';
 import { clamp, DEFAULT_DESIGN, GROUP_IDS, type Design, type GroupId } from './tkModels.ts';
+import type { TokenomicsLiveMap } from './useTokenomicsLive.ts';
 
 export { btnGhost, btnPrimary, C, Explain, fmtNum, Note, Panel, pc, SectionCard, Seg, Slider, Stat, t3, TriQuiz, TryIt } from '../finance/pfUi.tsx';
 export { LineChart, wholeTick } from '../monetary/mpUi.tsx';
@@ -36,6 +37,7 @@ export const FactTable: React.FC<{ head: [string, string]; rows: [string, string
 export interface LessonProps {
   design: Design;
   setDesign: (d: Design) => void;
+  liveTokens?: TokenomicsLiveMap;
   done: boolean;
   onPass: () => void;
   onSummary: (s: string) => void;

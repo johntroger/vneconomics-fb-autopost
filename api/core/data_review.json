@@ -7,7 +7,7 @@
     { "due": "2027-01-08", "page": "/du-bao/", "file": "src/features/predictions/houseMarkets.ts", "what": "Phân xử kèo GDP và CPI 2026 theo số của Cục Thống kê" },
     { "due": "2027-01-08", "page": "/mo-phong/chinh-sach-tien-te/", "file": "src/features/sim/monetary/mpData.ts", "what": "Thêm GDP, CPI, lãi suất tái cấp vốn cả năm 2026" },
     { "due": "2027-01-08", "page": "/mo-phong/tai-chinh-ca-nhan/", "file": "src/features/sim/finance/pfData.ts", "what": "Thay CPI 11 tháng bằng CPI cả năm 2026" },
-    { "due": "2027-01-08", "page": "/mo-phong/san-vi-mo/", "file": "src/features/sim/macro/macroData.ts", "what": "Thêm năm 2026 vào FALLBACK_YEARS, sửa DEPOSIT_RATE_LATEST" },
+    { "due": "2027-01-08", "page": "/mo-phong/san-vi-mo/", "file": "src/features/sim/macro/macroData.ts", "what": "Cập nhật CPI cả năm 2026 trong FALLBACK_YEARS khi Cục Thống kê công bố (đã thêm giá đóng cửa 2026 và nối live lãi suất 12T)" },
     { "due": "2027-01-20", "page": "/gia-bat-dong-san/", "file": "api/core/real_estate.json", "what": "Thêm số quý 4/2026 của VARS, VARS IRE và Bộ Xây dựng" },
     { "due": "2027-01-29", "page": "/mo-phong/san-ngoai-hoi/", "file": "src/features/sim/forex/forexSimModel.ts", "what": "Lãi suất điều hành sau các cuộc họp tháng 1; phân xử kèo Fed ở trang Dự báo" },
     { "due": "2027-03-01", "page": "/mo-phong/kinh-te-nen-tang/", "file": "src/features/sim/platform/pfData.ts", "what": "Thị phần sàn TMĐT quý 4/2026 và thị phần gọi xe" },

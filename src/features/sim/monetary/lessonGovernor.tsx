@@ -4,7 +4,8 @@ import { ClipboardList, Download, ExternalLink, Gavel, Landmark, Newspaper, Rota
 import { tx } from '../../../core/i18n/i18nService.ts';
 import { MP_UPDATED, SCENARIOS, scenarioById, scenarioParams, SNAPSHOT, type Scenario } from './mpData.ts';
 import { autopilot, hold, initState, reserveMonths, runPath, scorePath, step, type MpDecision, type MpParams, type MpState, type ScoreCard } from './mpModels.ts';
-import { AMBER, BLUE, btnGhost, btnPrimary, GRAY, GREEN, HBars, LineChart, Note, num, pc, Pill, qAxis, quarter, RED, SectionCard, Slider, Stat, vnd, type LessonProps, type Tone } from './mpUi.tsx';
+import { AMBER, BLUE, btnGhost, btnPrimary, GRAY, GREEN, HBars, LineChart, Note, num, pc, Pill, qAxis, quarter, RED, SectionCard, Slider, Stat, Toggle, vnd, type LessonProps, type Tone } from './mpUi.tsx';
+import { useMonetaryLive, type MonetaryLiveState } from './useMonetaryLive.ts';
 
 const SAVE_KEY = 'vne_monetary_term_v1';
 const BEST_KEY = 'vne_monetary_best_v1';
@@ -14,13 +15,14 @@ export const PASS_SCORE = 65;
 interface Save {
   scenario: string;
   decisions: MpDecision[];
+  useLiveStart?: boolean;
 }
 const okDecision = (d: unknown): d is MpDecision => !!d && ['rate', 'crawl', 'sell', 'credit'].every((k) => Number.isFinite((d as Record<string, unknown>)[k]));
 function readSave(): Save | null {
   try {
     const raw = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null') as Save | null;
     if (!raw || !SCENARIOS.some((s) => s.id === raw.scenario) || !Array.isArray(raw.decisions) || !raw.decisions.every(okDecision)) return null;
-    return { scenario: raw.scenario, decisions: raw.decisions.slice(0, TERM) };
+    return { scenario: raw.scenario, decisions: raw.decisions.slice(0, TERM), useLiveStart: Boolean(raw.useLiveStart) };
   } catch {
     return null;
   }
@@ -86,19 +88,34 @@ const SCORE_ROWS: { k: keyof ScoreCard; t: { vi: string; en: string; zh: string 
   { k: 'smooth', t: { vi: 'Lãi suất dễ đoán', en: 'Predictable rates', zh: '利率可预测性' } },
 ];
 
-const Snapshot: React.FC = () => (
+const Snapshot: React.FC<{ live: MonetaryLiveState; useLive: boolean; setUseLive: (v: boolean) => void }> = ({ live, useLive, setUseLive }) => (
   <SectionCard title={tx({ vi: 'Kinh tế Việt Nam khi bạn nhận ghế', en: 'Vietnam’s economy as you take office', zh: '你上任时的越南经济' })} icon={<ClipboardList className="w-5 h-5 text-[#1D4ED8]" />} right={<span className="text-xs text-ink-500">{tx({ vi: 'Số công bố đến', en: 'Published up to', zh: '数据截至' })} {MP_UPDATED}</span>}>
     <div className="grid grid-cols-2 lg:grid-cols-3 gap-2">
-      {SNAPSHOT.map((r) => (
-        <a key={r.url + r.label.en} href={r.url} target="_blank" rel="noopener noreferrer" className="group rounded-lg border border-paper-200 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 hover:border-[#1D4ED8] px-3 py-2 min-w-0">
-          <span className="flex items-start justify-between gap-1 text-xs font-semibold text-ink-600 dark:text-ink-400">
-            {tx(r.label)} <ExternalLink className="w-3 h-3 shrink-0 mt-0.5 opacity-50 group-hover:opacity-100" />
-          </span>
-          <span className="block text-lg font-bold tabular-nums">{r.unit === 'vnd' ? vnd(r.value) : r.unit === 'range' ? `${tx({ vi: '4,00–4,25', en: '4.00–4.25', zh: '4.00–4.25' })}%` : pc(r.value)}</span>
-          <span className="block text-[11px] text-ink-500">{tx(r.note)}</span>
-        </a>
-      ))}
+      {SNAPSHOT.map((r, idx) => {
+        const isRefi = idx === 0 && live.live;
+        const val = isRefi ? live.refinancingRate : r.value;
+        return (
+          <a key={r.url + r.label.en} href={r.url} target="_blank" rel="noopener noreferrer" className="group rounded-lg border border-paper-200 dark:border-ink-800 bg-paper-50 dark:bg-ink-900 hover:border-[#1D4ED8] px-3 py-2 min-w-0">
+            <span className="flex items-start justify-between gap-1 text-xs font-semibold text-ink-600 dark:text-ink-400">
+              {tx(r.label)} <ExternalLink className="w-3 h-3 shrink-0 mt-0.5 opacity-50 group-hover:opacity-100" />
+            </span>
+            <span className="block text-lg font-bold tabular-nums">{r.unit === 'vnd' ? vnd(val) : r.unit === 'range' ? `${tx({ vi: '4,00–4,25', en: '4.00–4.25', zh: '4.00–4.25' })}%` : pc(val)}</span>
+            <span className="block text-[11px] text-ink-500">{tx(r.note)}</span>
+          </a>
+        );
+      })}
     </div>
+    {live.live && (
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900 px-3 py-2 text-xs">
+        <span>
+          {tx({ vi: 'Dữ liệu trực tiếp hôm nay: tái cấp vốn', en: 'Live market feed today: refinancing', zh: '今日实时数据：再融资' })} <strong>{pc(live.refinancingRate)}</strong>
+          {', '}
+          {tx({ vi: 'tỷ giá USD ngân hàng', en: 'bank USD rate', zh: '银行美元汇率' })} <strong>{vnd(live.usdVndSell)}</strong>
+          {live.interbankOn !== null ? ` · O/N ${pc(live.interbankOn)}` : ''}
+        </span>
+        <Toggle checked={useLive} onChange={setUseLive} label={tx({ vi: 'Dùng tỷ giá & lãi suất thật hôm nay làm điểm xuất phát', en: 'Start from today live rate and USD exchange rate', zh: '以今日实时利率与汇率为起点' })} />
+      </div>
+    )}
     <p className="text-xs text-ink-500">
       {tx({
         vi: 'Dự trữ ngoại hối (90 tỷ USD, khoảng 2 tháng nhập khẩu), nợ xấu 2%, lãi cho vay bình quân 9%, tăng trưởng tiềm năng 8,5% và lãi suất trung lập 4,5% là giả định của mô phỏng.',
@@ -133,10 +150,18 @@ const Picker: React.FC<{ onPick: (id: string) => void; best: Record<string, numb
 export const GovernorLesson: React.FC<LessonProps> = ({ onPass, onSummary }) => {
   const [save, setSave] = useState<Save | null>(readSave);
   const [best, setBest] = useState<Record<string, number>>(readBest);
+  const [useLiveStart, setUseLiveStart] = useState(true);
+  const live = useMonetaryLive();
   const topRef = useRef<HTMLDivElement>(null);
   const sc = scenarioById(save?.scenario ?? '');
   const p = useMemo(() => scenarioParams(sc), [sc]);
-  const start = useMemo(() => initState(sc.start, p), [sc, p]);
+  const start = useMemo(() => {
+    const applyLive = (save ? save.useLiveStart : useLiveStart) && live.live && sc.id !== 'y2011';
+    const baseStart = applyLive
+      ? { ...sc.start, rate: live.refinancingRate, fx: live.usdVndSell, central: Math.round(live.usdVndSell / 1.0165) }
+      : sc.start;
+    return initState(baseStart, p);
+  }, [sc, p, save, useLiveStart, live.live, live.refinancingRate, live.usdVndSell]);
   const decisions = useMemo(() => save?.decisions ?? [], [save]);
   const path = useMemo(() => runPath(start, p, sc.quarters.slice(0, decisions.length), (_, i) => decisions[i]), [start, p, sc, decisions]);
   const now = path[path.length - 1];
@@ -184,8 +209,8 @@ export const GovernorLesson: React.FC<LessonProps> = ({ onPass, onSummary }) => 
   if (!save) {
     return (
       <div className="space-y-4">
-        <Snapshot />
-        <Picker best={best} onPick={(id) => commit({ scenario: id, decisions: [] })} />
+        <Snapshot live={live} useLive={useLiveStart} setUseLive={setUseLiveStart} />
+        <Picker best={best} onPick={(id) => commit({ scenario: id, decisions: [], useLiveStart: useLiveStart && live.live && id !== 'y2011' })} />
         <Note tone="info">
           {tx({
             vi: `Điểm gồm lạm phát 35, tăng trưởng 25, tỷ giá và dự trữ 20, an toàn tín dụng 10, lãi suất dễ đoán 10. Riêng nhiệm kỳ lạm phát 2011, lạm phát chiếm 50 và tăng trưởng 10. Đạt ${PASS_SCORE} điểm ở bất kỳ kịch bản nào là hoàn thành bài.`,
