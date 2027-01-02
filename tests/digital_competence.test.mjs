@@ -221,4 +221,14 @@ test('Zero website storage guarantee & Academy navigation / SSR / Sitemap integr
 
   const sitemap = read('api/sitemap.php');
   assert.equal(sitemap.split("'/danh-gia-nang-luc-so/'").length - 1, 2, 'Must appear in localizedRoutes and corePaths in sitemap.php');
+
+  // Kiểm tra văn bản gốc Thông tư 02/2025/TT-BGDĐT đã lưu trong public/vbpl và gắn link tải về trên giao diện
+  assert.equal(F.CIRCULAR_02_2025_DOC_URL, '/vbpl/thong-tu-02-2025-tt-bgddt-khung-nang-luc-so.docx');
+  const circularDiskPath = path.join(ROOT, 'public', F.CIRCULAR_02_2025_DOC_URL.replace(/^\//, ''));
+  assert.ok(fs.existsSync(circularDiskPath), 'Official Circular 02/2025/TT-BGDDT file must exist in public/vbpl');
+  const circularBuf = fs.readFileSync(circularDiskPath);
+  assert.ok(circularBuf.byteLength > 50_000, 'Official Circular docx must be non-empty full text');
+  assert.equal(circularBuf[0], 0x50);
+  assert.equal(circularBuf[1], 0x4b);
+  assert.match(read('src/features/digital-competence/DigitalCompetencePage.tsx'), /CIRCULAR_02_2025_DOC_URL/);
 });

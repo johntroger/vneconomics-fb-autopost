@@ -37,6 +37,7 @@ import { callUserAI, getUserAIConfig } from '../ai/userAIService.ts';
 import { docToPrompt } from '../sim/report/ReportPanel.tsx';
 import type { ReportLang } from '../sim/report/reportTypes.ts';
 import {
+  CIRCULAR_02_2025_DOC_URL,
   COMPETENCE_DOMAINS,
   DIGITAL_COMPETENCE_FAQS,
   DIGITAL_COMPETENCE_PATH,
@@ -500,6 +501,18 @@ Provide:
                 zh: '无对错评判 • 网站零数据留存',
               })}
             </span>
+            <a
+              href={CIRCULAR_02_2025_DOC_URL}
+              download="Thong-tu-02-2025-TT-BGDDT-Khung-nang-luc-so.docx"
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400 hover:bg-amber-300 text-ink-950 text-xs font-extrabold shadow-xs transition-colors"
+            >
+              <Download className="w-3.5 h-3.5" />
+              {tx({
+                vi: 'Tải toàn văn Thông tư 02/2025/TT-BGDĐT (.docx)',
+                en: 'Download Official Circular 02/2025/TT-BGDDT (.docx)',
+                zh: '下载第 02/2025/TT-BGDDT 号通告全文 (.docx)',
+              })}
+            </a>
           </div>
 
           <div className="grid lg:grid-cols-[1fr_auto] gap-6 items-end">
@@ -760,22 +773,39 @@ Provide:
 
         {/* Cấu trúc 6 Miền & 24 Năng lực thành phần theo Thông tư 02/2025 */}
         <section className="space-y-4">
-          <div className="space-y-1">
-            <h2 className="font-serif text-xl sm:text-2xl font-bold text-ink-950 dark:text-paper-50 flex items-center gap-2">
-              <Layers className="w-5 h-5 text-[#146EBE]" />
-              {tx({
-                vi: 'Cấu trúc 6 Miền & 24 Năng lực Thành phần (Thông tư 02/2025/TT-BGDĐT)',
-                en: 'Structure of the 6 Domains & 24 Sub-Competencies (Circular 02/2025/TT-BGDDT)',
-                zh: '六大能力域与 24 项子能力体系（第 02/2025/TT-BGDDT 号通告）',
-              })}
-            </h2>
-            <p className="text-xs sm:text-sm text-ink-600 dark:text-ink-400">
-              {tx({
-                vi: `Đang hiển thị bậc mục tiêu tham chiếu cho nhóm: ${selectedProfile.name.vi}.`,
-                en: `Showing target benchmark levels for selected profile: ${selectedProfile.name.en}.`,
-                zh: `当前展示所选群体（${selectedProfile.name.zh}）的目标参考等级。`,
-              })}
-            </p>
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div className="space-y-1">
+              <h2 className="font-serif text-xl sm:text-2xl font-bold text-ink-950 dark:text-paper-50 flex items-center gap-2">
+                <Layers className="w-5 h-5 text-[#146EBE]" />
+                {tx({
+                  vi: 'Cấu trúc 6 Miền & 24 Năng lực Thành phần (Thông tư 02/2025/TT-BGDĐT)',
+                  en: 'Structure of the 6 Domains & 24 Sub-Competencies (Circular 02/2025/TT-BGDDT)',
+                  zh: '六大能力域与 24 项子能力体系（第 02/2025/TT-BGDDT 号通告）',
+                })}
+              </h2>
+              <p className="text-xs sm:text-sm text-ink-600 dark:text-ink-400">
+                {tx({
+                  vi: `Đang hiển thị bậc mục tiêu tham chiếu cho nhóm: ${selectedProfile.name.vi}.`,
+                  en: `Showing target benchmark levels for selected profile: ${selectedProfile.name.en}.`,
+                  zh: `当前展示所选群体（${selectedProfile.name.zh}）的目标参考等级。`,
+                })}
+              </p>
+            </div>
+
+            <a
+              href={CIRCULAR_02_2025_DOC_URL}
+              download="Thong-tu-02-2025-TT-BGDDT-Khung-nang-luc-so.docx"
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[#146EBE]/40 bg-white dark:bg-ink-900 hover:border-[#146EBE] text-[#146EBE] dark:text-sky-400 text-xs font-bold shadow-2xs transition-colors"
+            >
+              <FileText className="w-4 h-4 shrink-0" />
+              <span>
+                {tx({
+                  vi: 'Tải văn bản gốc Thông tư 02/2025/TT-BGDĐT (28 trang • .docx)',
+                  en: 'Download Full Circular 02/2025/TT-BGDDT (28 pages • .docx)',
+                  zh: '下载第 02/2025/TT-BGDDT 号通告原件（28页 • .docx）',
+                })}
+              </span>
+            </a>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
@@ -909,6 +939,14 @@ Provide:
                   ? tx({ vi: 'Chuyên sâu (48 câu + Tự chủ)', en: 'Deep Mode', zh: '深度模式' })
                   : tx({ vi: 'Đánh giá Nhanh (24 câu)', en: 'Quick Mode', zh: '快速模式' })}
               </span>
+              <a
+                href={CIRCULAR_02_2025_DOC_URL}
+                download="Thong-tu-02-2025-TT-BGDDT-Khung-nang-luc-so.docx"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-paper-300 dark:border-ink-700 bg-white dark:bg-ink-950 text-[11px] font-semibold text-[#146EBE] dark:text-sky-400 hover:border-[#146EBE]"
+              >
+                <Download className="w-3 h-3" />
+                {tx({ vi: 'Thông tư 02/2025 (.docx)', en: 'Circular (.docx)', zh: '下载通告原文' })}
+              </a>
             </div>
 
             <div className="flex flex-wrap items-center gap-2 text-xs font-bold tabular-nums">
@@ -1306,6 +1344,14 @@ Provide:
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <a
+            href={CIRCULAR_02_2025_DOC_URL}
+            download="Thong-tu-02-2025-TT-BGDDT-Khung-nang-luc-so.docx"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#146EBE]/40 bg-white dark:bg-ink-900 text-[#146EBE] dark:text-sky-400 text-xs font-bold hover:border-[#146EBE]"
+          >
+            <FileText className="w-3.5 h-3.5" />
+            {tx({ vi: 'Tải Thông tư 02/2025 (.docx)', en: 'Official Circular (.docx)', zh: '下载通告原文 (.docx)' })}
+          </a>
           <button
             type="button"
             onClick={() => setStage('assess')}

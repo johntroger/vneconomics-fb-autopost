@@ -1051,12 +1051,22 @@ export const AcademyPage: React.FC = () => {
             })}
           </p>
         </div>
-        <Link
-          to="/danh-gia-nang-luc-so/"
-          className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-bold shrink-0 shadow-xs transition-colors"
-        >
-          <span>{tx({ vi: 'Đánh giá Năng lực số ngay →', en: 'Take Assessment Now →', zh: '立即开始数字能力自评 →' })}</span>
-        </Link>
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <a
+            href="/vbpl/thong-tu-02-2025-tt-bgddt-khung-nang-luc-so.docx"
+            download="Thong-tu-02-2025-TT-BGDDT-Khung-nang-luc-so.docx"
+            className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-[#146EBE]/40 bg-white dark:bg-ink-900 hover:border-[#146EBE] text-[#146EBE] dark:text-sky-400 text-xs font-bold shadow-2xs transition-colors"
+          >
+            <Download className="w-3.5 h-3.5" />
+            <span>{tx({ vi: 'Tải Thông tư 02/2025 (.docx)', en: 'Circular 02/2025 (.docx)', zh: '下载通告原文 (.docx)' })}</span>
+          </a>
+          <Link
+            to="/danh-gia-nang-luc-so/"
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#146EBE] hover:bg-[#0f5ba0] text-white text-xs font-bold shadow-xs transition-colors"
+          >
+            <span>{tx({ vi: 'Đánh giá Năng lực số ngay →', en: 'Take Assessment Now →', zh: '立即开始数字能力自评 →' })}</span>
+          </Link>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">

@@ -64,6 +64,7 @@ export interface CompetenceDomainMeta {
 }
 
 export const DIGITAL_COMPETENCE_PATH = '/danh-gia-nang-luc-so/';
+export const CIRCULAR_02_2025_DOC_URL = '/vbpl/thong-tu-02-2025-tt-bgddt-khung-nang-luc-so.docx';
 
 export const PROFICIENCY_TIERS: Record<
   ProficiencyTierId,
@@ -1591,7 +1592,7 @@ export const SUB_COMPETENCIES: SubCompetencyMeta[] = [
     code: '6.1',
     domainId: 'D6',
     name: {
-      vi: 'Hiểu biết về trí tuệ nhân tạo (AI & Gen AI)',
+      vi: 'Hiểu biết về AI (trong đó có Gen AI)',
       en: 'Understanding Artificial Intelligence (including GenAI)',
       zh: '理解人工智能（含生成式 AI）',
     },
@@ -1632,7 +1633,7 @@ export const SUB_COMPETENCIES: SubCompetencyMeta[] = [
     code: '6.2',
     domainId: 'D6',
     name: {
-      vi: 'Sử dụng trí tuệ nhân tạo có đạo đức và trách nhiệm',
+      vi: 'Sử dụng AI có đạo đức và trách nhiệm',
       en: 'Using Artificial Intelligence ethically and responsibly',
       zh: '合乎伦理且负责任地使用人工智能',
     },
@@ -1673,7 +1674,7 @@ export const SUB_COMPETENCIES: SubCompetencyMeta[] = [
     code: '6.3',
     domainId: 'D6',
     name: {
-      vi: 'Đánh giá trí tuệ nhân tạo',
+      vi: 'Đánh giá các công cụ AI',
       en: 'Evaluating Artificial Intelligence systems and outputs',
       zh: '评估人工智能系统及其生成内容',
     },
@@ -1720,9 +1721,9 @@ export const DIGITAL_COMPETENCE_FAQS: Array<{ q: L3; a: L3 }> = [
       zh: '本数字能力评估模块依据哪项官方标准框架设计？',
     },
     a: {
-      vi: 'Module được thiết kế bám sát toàn bộ cấu trúc Khung năng lực số cho người học ban hành kèm theo Thông tư số 02/2025/TT-BGDĐT ngày 24/01/2025 của Bộ Giáo dục và Đào tạo (có hiệu lực từ ngày 11/03/2025), bao gồm 6 miền năng lực, 24 năng lực thành phần, 4 trình độ (Cơ bản, Trung cấp, Nâng cao, Chuyên sâu) và 8 bậc thành thạo.',
-      en: 'It is built directly on the Learner Digital Competence Framework issued under Circular 02/2025/TT-BGDDT dated January 24, 2025 (effective March 11, 2025), covering all 6 domains, 24 sub-competencies, 4 proficiency tiers and 8 levels.',
-      zh: '本模块严格依据 2025 年 1 月 24 日颁布的第 02/2025/TT-BGDDT 号《学习者数字能力框架》通告（2025 年 3 月 11 日起施行）构建，完整覆盖 6 大能力域、24 项子能力、4 个等级阶段与 8 个熟练度级别。',
+      vi: 'Module được thiết kế bám sát toàn bộ cấu trúc Khung năng lực số cho người học ban hành kèm theo Thông tư số 02/2025/TT-BGDĐT ngày 24/01/2025 của Bộ Giáo dục và Đào tạo (có hiệu lực từ ngày 11/03/2025), bao gồm 6 miền năng lực, 24 năng lực thành phần, 4 trình độ (Cơ bản, Trung cấp, Nâng cao, Chuyên sâu) và 8 bậc thành thạo. Bạn có thể bấm nút tải trực tiếp toàn văn Thông tư gốc (28 trang) ngay trên trang này để đối chiếu chi tiết.',
+      en: 'It is built directly on the Learner Digital Competence Framework issued under Circular 02/2025/TT-BGDDT dated January 24, 2025 (effective March 11, 2025), covering all 6 domains, 24 sub-competencies, 4 proficiency tiers and 8 levels. You can download the full 28-page official Circular text directly on this page.',
+      zh: '本模块严格依据 2025 年 1 月 24 日颁布的第 02/2025/TT-BGDDT 号《学习者数字能力框架》通告（2025 年 3 月 11 日起施行）构建，完整覆盖 6 大能力域、24 项子能力、4 个等级阶段与 8 个熟练度级别。您可在本页直接点击下载 28 页官方通告全文进行对照。',
     },
   },
   {

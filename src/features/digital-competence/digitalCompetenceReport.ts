@@ -3,7 +3,7 @@
  * để xuất báo cáo PDF, Word (.docx), Excel (.xlsx) và HTML 100% trên trình duyệt.
  */
 import type { Block, ReportDoc, ReportLang, Tone } from '../sim/report/reportTypes.ts';
-import { PROFICIENCY_TIERS, type L3 } from './digitalCompetenceFramework.ts';
+import { CIRCULAR_02_2025_DOC_URL, PROFICIENCY_TIERS, type L3 } from './digitalCompetenceFramework.ts';
 import type { DigitalCompetenceEvaluation, DomainEvaluation, SubCompetencyEvaluation } from './digitalCompetenceEngine.ts';
 
 export interface ReportPersonalMeta {
@@ -208,6 +208,10 @@ export function buildDigitalCompetenceReportDoc(
         'Circular 02/2025/TT-BGDDT dated Jan 24, 2025 on the Learner Digital Competence Framework (6 domains, 24 competencies, 8 levels)',
         '2025年1月24日第02/2025/TT-BGDDT号《学习者数字能力框架》通告（6大能力域、24项子能力、8个级别）',
       ),
+    ],
+    [
+      L('Tải văn bản gốc Thông tư', 'Official Circular Download', '官方通告原文下载'),
+      `https://vneconomics.com${CIRCULAR_02_2025_DOC_URL}`,
     ],
   );
 
