@@ -175,6 +175,10 @@ export interface NewsMenuLink {
   zh: string;
 }
 
+export const FEATURED_KNOWLEDGE_LINKS: NewsMenuLink[] = [
+  { to: '/phap-ly-tai-san-so/', color: '#B91C1C', vi: 'Pháp lý Tài sản số Việt Nam', en: 'Vietnam Digital Asset Law', zh: '越南数字资产法律专栏' },
+];
+
 export const NEWS_MENU_LINKS: NewsMenuLink[] = [
   { to: '/tin-kinh-te-viet-nam/', color: '#DC2626', vi: 'Tin tức Kinh tế Việt Nam', en: 'Vietnam Economic News', zh: '越南经济新闻' },
   { to: '/tin-tai-san-so/', color: '#0284C7', vi: 'Bản tin Tài sản số', en: 'Digital Asset News', zh: '数字资产快讯' },

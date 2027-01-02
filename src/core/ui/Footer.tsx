@@ -77,6 +77,7 @@ export const Footer: React.FC = () => {
           <ul className="space-y-2 text-xs text-ink-700 dark:text-ink-400">
             <li><Link to="/thi-truong/" className="hover:text-editorial-teal">{t('footer.marketData')}</Link></li>
             <li><Link to="/san-cong-nghe/" className="hover:text-editorial-teal">{t('footer.techMallLink')}</Link></li>
+            <li><Link to="/phap-ly-tai-san-so/" className="hover:text-editorial-teal font-medium">{tx({ vi: "Pháp lý Tài sản số Việt Nam", en: "Vietnam Digital Asset Law", zh: "越南数字资产法律" })}</Link></li>
             <li><Link to="/tin-kinh-te-viet-nam/" className="hover:text-editorial-teal">{tx({ vi: "Tin tức Kinh tế Việt Nam", en: "Vietnam Economic News", zh: "越南经济新闻" })}</Link></li>
             <li><Link to="/tin-tai-san-so/" className="hover:text-editorial-teal">{tx({ vi: "Bản tin Tài sản số", en: "Digital Asset News", zh: "数字资产快讯" })}</Link></li>
             <li><Link to="/tin-tri-tue-nhan-tao/" className="hover:text-editorial-teal">{tx({ vi: "Bản tin Trí tuệ nhân tạo", en: "AI News & Intelligence", zh: "人工智能快讯" })}</Link></li>

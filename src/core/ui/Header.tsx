@@ -4,7 +4,7 @@ import { Wallet, Sun, Moon, Sparkles, Coins, Search, User, ChevronDown, Menu, Ex
 import { MobileMenuDrawer } from './MobileMenuDrawer.tsx';
 import { useTheme } from '../context/ThemeContext.tsx';
 import { useTranslation } from '../i18n/index.ts';
-import { getLocalizedPillar, NEWS_MENU_LINKS, TOPIC_MENU_COLUMN_TITLES, TOPIC_PILLARS } from '../config/pillars.ts';
+import { FEATURED_KNOWLEDGE_LINKS, getLocalizedPillar, NEWS_MENU_LINKS, TOPIC_MENU_COLUMN_TITLES, TOPIC_PILLARS } from '../config/pillars.ts';
 import { getPointsState, POINTS_UPDATED_EVENT, syncPointsAndUnlocksFromServer } from '../../features/game/vneGameService.ts';
 import { getUserAIConfig, AI_UPDATED_EVENT } from '../../features/ai/userAIService.ts';
 import {
@@ -214,6 +214,7 @@ export const Header: React.FC = () => {
 
   const isTopicActive =
     TOPIC_PILLARS.some((p) => location.pathname.startsWith(`/${p.slug}`)) ||
+    location.pathname.startsWith('/phap-ly-tai-san-so') ||
     location.pathname.startsWith('/tin-kinh-te-viet-nam') ||
     location.pathname.startsWith('/tin-tai-san-so') ||
     location.pathname.startsWith('/tin-tri-tue-nhan-tao') ||
@@ -399,7 +400,10 @@ export const Header: React.FC = () => {
                       {
                         id: 'knowledge',
                         title: TOPIC_MENU_COLUMN_TITLES.knowledge,
-                        links: TOPIC_PILLARS.map((p) => ({ to: `/${p.slug}/`, color: p.accentColor, label: getLocalizedPillar(p, lang).name })),
+                        links: [
+                          ...TOPIC_PILLARS.map((p) => ({ to: `/${p.slug}/`, color: p.accentColor, label: getLocalizedPillar(p, lang).name })),
+                          ...FEATURED_KNOWLEDGE_LINKS.map((k) => ({ to: k.to, color: k.color, label: pickLang(k) })),
+                        ],
                       },
                       {
                         id: 'news',

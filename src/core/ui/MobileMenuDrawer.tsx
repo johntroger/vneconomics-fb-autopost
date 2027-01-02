@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { ChevronDown, Coins, ExternalLink, Moon, Sparkles, Sun, User, Wallet, X } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext.tsx';
-import { getLocalizedPillar, NEWS_MENU_LINKS, TOPIC_MENU_COLUMN_TITLES, TOPIC_PILLARS } from '../config/pillars.ts';
+import { FEATURED_KNOWLEDGE_LINKS, getLocalizedPillar, NEWS_MENU_LINKS, TOPIC_MENU_COLUMN_TITLES, TOPIC_PILLARS } from '../config/pillars.ts';
 import { useTranslation } from '../i18n/index.ts';
 import { MARKET_MENU_ITEMS, getMarketMenuGroups, type MarketMenuItem } from '../../features/market/marketPages.ts';
 import { getSimMenuGroups } from '../../features/sim/simLabsService.ts';
@@ -98,6 +98,12 @@ export const MobileMenuDrawer: React.FC<MobileMenuDrawerProps> = ({
           to: `/${p.slug}/`,
           label: getLocalizedPillar(p, lang).name,
           color: p.accentColor,
+          section: pickLang(TOPIC_MENU_COLUMN_TITLES.knowledge),
+        })),
+        ...FEATURED_KNOWLEDGE_LINKS.map((k) => ({
+          to: k.to,
+          label: pickLang(k),
+          color: k.color,
           section: pickLang(TOPIC_MENU_COLUMN_TITLES.knowledge),
         })),
         ...NEWS_MENU_LINKS.map((n) => ({

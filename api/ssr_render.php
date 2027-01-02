@@ -3117,6 +3117,58 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             'publisher' => ['@type' => 'Organization', 'name' => 'VNEconomics'],
         ];
     }
+    // 4j-bis. Chuyên mục Pháp lý Tài sản số Việt Nam (/phap-ly-tai-san-so/ và 5 phân khu con)
+    elseif (count($segments) >= 1 && $segments[0] === 'phap-ly-tai-san-so') {
+        $subSlug = $segments[1] ?? '';
+        $legalSubMap = [
+            'he-thong-van-ban' => [
+                'vi' => 'Hệ thống Luật, Nghị định & Thông tư Tài sản số Việt Nam',
+                'en' => 'Vietnam Digital Asset Laws, Decrees & Circulars',
+                'zh' => '越南数字资产法律、法令与通告库',
+            ],
+            'phan-tich-chuyen-sau' => [
+                'vi' => '6 Chuyên đề Phân tích Pháp lý Tài sản số Việt Nam',
+                'en' => '6 Deep-Dive Analyses on Vietnam Digital Asset Law',
+                'zh' => '越南数字资产六大深度法律解析',
+            ],
+            'thue-ke-toan' => [
+                'vi' => 'Thuế, Kế toán & Công cụ Ước tính Tài sản mã hóa (TT 32 & 15/2026/TT-BTC)',
+                'en' => 'Crypto Tax & Accounting Rules in Vietnam (Circulars 32 & 15/2026)',
+                'zh' => '越南加密资产税务与会计规则（32号与15号通告）',
+            ],
+            'che-tai-tuan-thu' => [
+                'vi' => 'Chế tài Xử phạt (NĐ 284/2026) & Ma trận Tuân thủ Tài sản số VN',
+                'en' => 'Sanctions (Decree 284/2026) & Compliance Matrix for VN Digital Assets',
+                'zh' => '越南数字资产处罚法令（284/2026）与合规矩阵',
+            ],
+            'lo-trinh-phap-ly' => [
+                'vi' => 'Lộ trình Lập pháp Tài sản số Việt Nam (2015–2027) & FAQ',
+                'en' => 'Vietnam Digital Asset Legislative Timeline (2015–2027) & FAQ',
+                'zh' => '越南数字资产立法时间线（2015–2027）与常见问答',
+            ],
+        ];
+        $subTitle = $legalSubMap[$subSlug] ?? [
+            'vi' => 'Pháp lý Tài sản số Việt Nam — Luật, Nghị định, Thông tư & Phân tích Chuyên sâu',
+            'en' => 'Vietnam Digital Asset Legal Framework — Laws, Decrees & Deep Analysis',
+            'zh' => '越南数字资产法律与监管框架 — 法律、法令、通告与深度解析',
+        ];
+        $pageTitleBase = $isZh ? $subTitle['zh'] : ($isEn ? $subTitle['en'] : $subTitle['vi']);
+        $title = $pageTitleBase . ' | VNEconomics';
+        $desc = $isZh
+            ? '全面梳理越南《数字技术产业法》71/2025/QH15、加密资产市场试点决议 05/2025/NQ-CP、财政部税务通告 32/2026 与会计通告 15/2026、处罚法令 284/2026/NĐ-CP 与反洗钱合规框架。'
+            : ($isEn
+                ? 'In-depth legal hub on Vietnam digital assets: Law on Digital Technology Industry 71/2025/QH15, Pilot Resolution 05/2025/NQ-CP, Tax Circular 32/2026/TT-BTC, Accounting Circular 15/2026/TT-BTC, and Sanctions Decree 284/2026/ND-CP.'
+                : 'Chuyên mục tổng hợp đầy đủ Luật Công nghiệp công nghệ số 71/2025/QH15, Nghị quyết 05/2025/NQ-CP, Thông tư Thuế 32/2026 & Kế toán 15/2026/TT-BTC, Nghị định xử phạt 284/2026/NĐ-CP và phân tích pháp lý chuyên sâu về tài sản số Việt Nam.');
+        $bodyHtml = '<main><h1>' . htmlspecialchars($pageTitleBase, ENT_QUOTES, 'UTF-8') . '</h1><p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p></main>';
+        $schemas[] = [
+            '@context' => 'https://schema.org',
+            '@type' => 'CollectionPage',
+            'name' => $pageTitleBase,
+            'description' => $desc,
+            'url' => $canonical,
+            'publisher' => ['@type' => 'Organization', 'name' => 'VNEconomics'],
+        ];
+    }
     // 4k. Chuyên mục Bản tin Trí tuệ nhân tạo (/tin-tri-tue-nhan-tao/ và 4 chu kỳ con)
     elseif (count($segments) >= 1 && $segments[0] === 'tin-tri-tue-nhan-tao') {
         $subCadence = $segments[1] ?? '';
@@ -3201,6 +3253,58 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             : ($isEn
                 ? 'Structured synthesis of digital asset markets across daily, weekly, monthly, and annual cadences: BTC, ETH, ETF flows, on-chain metrics, DeFi TVL, stablecoins, RWA, and regulation.'
                 : 'Tổng hợp và phân tích thị trường tài sản số theo Ngày, Tuần, Tháng, Năm: Bitcoin, Ethereum, dòng tiền ETF, DeFi TVL, Stablecoin, RWA và khung pháp lý kèm biểu đồ chuẩn hóa.');
+        $bodyHtml = '<main><h1>' . htmlspecialchars($pageTitleBase, ENT_QUOTES, 'UTF-8') . '</h1><p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p></main>';
+        $schemas[] = [
+            '@context' => 'https://schema.org',
+            '@type' => 'CollectionPage',
+            'name' => $pageTitleBase,
+            'description' => $desc,
+            'url' => $canonical,
+            'publisher' => ['@type' => 'Organization', 'name' => 'VNEconomics'],
+        ];
+    }
+    // 4j-bis. Chuyên mục Pháp lý Tài sản số Việt Nam (/phap-ly-tai-san-so/ và 5 phân khu con)
+    elseif (count($segments) >= 1 && $segments[0] === 'phap-ly-tai-san-so') {
+        $subSlug = $segments[1] ?? '';
+        $legalSubMap = [
+            'he-thong-van-ban' => [
+                'vi' => 'Hệ thống Luật, Nghị định & Thông tư Tài sản số Việt Nam',
+                'en' => 'Vietnam Digital Asset Laws, Decrees & Circulars',
+                'zh' => '越南数字资产法律、法令与通告库',
+            ],
+            'phan-tich-chuyen-sau' => [
+                'vi' => '6 Chuyên đề Phân tích Pháp lý Tài sản số Việt Nam',
+                'en' => '6 Deep-Dive Analyses on Vietnam Digital Asset Law',
+                'zh' => '越南数字资产六大深度法律解析',
+            ],
+            'thue-ke-toan' => [
+                'vi' => 'Thuế, Kế toán & Công cụ Ước tính Tài sản mã hóa (TT 32 & 15/2026/TT-BTC)',
+                'en' => 'Crypto Tax & Accounting Rules in Vietnam (Circulars 32 & 15/2026)',
+                'zh' => '越南加密资产税务与会计规则（32号与15号通告）',
+            ],
+            'che-tai-tuan-thu' => [
+                'vi' => 'Chế tài Xử phạt (NĐ 284/2026) & Ma trận Tuân thủ Tài sản số VN',
+                'en' => 'Sanctions (Decree 284/2026) & Compliance Matrix for VN Digital Assets',
+                'zh' => '越南数字资产处罚法令（284/2026）与合规矩阵',
+            ],
+            'lo-trinh-phap-ly' => [
+                'vi' => 'Lộ trình Lập pháp Tài sản số Việt Nam (2015–2027) & FAQ',
+                'en' => 'Vietnam Digital Asset Legislative Timeline (2015–2027) & FAQ',
+                'zh' => '越南数字资产立法时间线（2015–2027）与常见问答',
+            ],
+        ];
+        $subTitle = $legalSubMap[$subSlug] ?? [
+            'vi' => 'Pháp lý Tài sản số Việt Nam — Luật, Nghị định, Thông tư & Phân tích Chuyên sâu',
+            'en' => 'Vietnam Digital Asset Legal Framework — Laws, Decrees & Deep Analysis',
+            'zh' => '越南数字资产法律与监管框架 — 法律、法令、通告与深度解析',
+        ];
+        $pageTitleBase = $isZh ? $subTitle['zh'] : ($isEn ? $subTitle['en'] : $subTitle['vi']);
+        $title = $pageTitleBase . ' | VNEconomics';
+        $desc = $isZh
+            ? '全面梳理越南《数字技术产业法》71/2025/QH15、加密资产市场试点决议 05/2025/NQ-CP、财政部税务通告 32/2026 与会计通告 15/2026、处罚法令 284/2026/NĐ-CP 与反洗钱合规框架。'
+            : ($isEn
+                ? 'In-depth legal hub on Vietnam digital assets: Law on Digital Technology Industry 71/2025/QH15, Pilot Resolution 05/2025/NQ-CP, Tax Circular 32/2026/TT-BTC, Accounting Circular 15/2026/TT-BTC, and Sanctions Decree 284/2026/ND-CP.'
+                : 'Chuyên mục tổng hợp đầy đủ Luật Công nghiệp công nghệ số 71/2025/QH15, Nghị quyết 05/2025/NQ-CP, Thông tư Thuế 32/2026 & Kế toán 15/2026/TT-BTC, Nghị định xử phạt 284/2026/NĐ-CP và phân tích pháp lý chuyên sâu về tài sản số Việt Nam.');
         $bodyHtml = '<main><h1>' . htmlspecialchars($pageTitleBase, ENT_QUOTES, 'UTF-8') . '</h1><p>' . htmlspecialchars($desc, ENT_QUOTES, 'UTF-8') . '</p></main>';
         $schemas[] = [
             '@context' => 'https://schema.org',
@@ -3370,7 +3474,7 @@ if ($pdo || file_exists(dirname(__DIR__) . '/seo-index.json')) {
             }
 
             $knownRoutes = [
-                'kinh-te-so', 'blockchain-tai-san-so', 'ai-cong-nghe', 'digital-marketing', 'nghien-cuu-khoa-hoc', 'tin-kinh-te-viet-nam', 'tin-tai-san-so', 'tin-tri-tue-nhan-tao',
+                'kinh-te-so', 'blockchain-tai-san-so', 'ai-cong-nghe', 'digital-marketing', 'nghien-cuu-khoa-hoc', 'phap-ly-tai-san-so', 'tin-kinh-te-viet-nam', 'tin-tai-san-so', 'tin-tri-tue-nhan-tao',
                 'thu-vien-sach', 'nguon-hoc-lieu-mo', 'tu-sach-cong-cong', 'tu-sach-cua-toi', 'hoc-vien', 'tu-dien', 'thi-truong', 'du-bao', 'mo-phong', 'tin-quoc-te',
                 ...vneMarketRootSlugs(),
                 'learn-and-earn', 'luyen-tap', 'tai-khoan', 'user', 'web3-hub', 'ai-lab', 'ai-skills',

@@ -54,6 +54,7 @@ const PredictionMarketPage = lazy(() => import('./features/predictions/Predictio
 const InternationalNewsPage = lazy(() => import('./features/news/InternationalNewsPage.tsx').then((m) => ({ default: m.InternationalNewsPage })));
 const VietnamEconomicNewsPage = lazy(() => import('./features/news/VietnamEconomicNewsPage.tsx').then((m) => ({ default: m.VietnamEconomicNewsPage })));
 const DigitalAssetNewsPage = lazy(() => import('./features/news/DigitalAssetNewsPage.tsx').then((m) => ({ default: m.DigitalAssetNewsPage })));
+const VietnamDigitalAssetLegalPage = lazy(() => import('./features/legal/VietnamDigitalAssetLegalPage.tsx').then((m) => ({ default: m.VietnamDigitalAssetLegalPage })));
 const AiNewsPage = lazy(() => import('./features/news/AiNewsPage.tsx').then((m) => ({ default: m.AiNewsPage })));
 const StaticContentPage = lazy(() => import('./features/pages/StaticContentPage.tsx').then((m) => ({ default: m.StaticContentPage })));
 const FounderPage = lazy(() => import('./features/pages/FounderPage.tsx').then((m) => ({ default: m.FounderPage })));
@@ -167,6 +168,7 @@ export default function App() {
             <Route path="/tin-tai-san-so/theo-thang/*" element={<DigitalAssetNewsPage cadenceFilter="monthly" />} />
             <Route path="/tin-tai-san-so/theo-nam/*" element={<DigitalAssetNewsPage cadenceFilter="yearly" />} />
             <Route path="/tin-tai-san-so/*" element={<DigitalAssetNewsPage />} />
+            <Route path="/phap-ly-tai-san-so/*" element={<VietnamDigitalAssetLegalPage />} />
             <Route path="/tin-tri-tue-nhan-tao/theo-ngay/*" element={<AiNewsPage cadenceFilter="daily" />} />
             <Route path="/tin-tri-tue-nhan-tao/theo-tuan/*" element={<AiNewsPage cadenceFilter="weekly" />} />
             <Route path="/tin-tri-tue-nhan-tao/theo-thang/*" element={<AiNewsPage cadenceFilter="monthly" />} />
