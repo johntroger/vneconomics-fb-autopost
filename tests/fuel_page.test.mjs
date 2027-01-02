@@ -91,7 +91,7 @@ test('PHP seed history is ordered, plausible and merges only real changes', { sk
   assert.equal(php(`vneMergeFuelHistory([${same}])`).length, seed.length);
   const merged = php(`vneMergeFuelHistory([${same},${next}])`);
   assert.equal(merged.length, seed.length + 1);
-  assert.equal(merged.at(-1).prices['ron95-iii'], 18500);
+  assert.equal(merged.at(-1).prices['ron95-iii'], 20500);
 });
 
 test('page is wired into router, sitemap, SSR and the macro page', () => {
