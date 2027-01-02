@@ -126,7 +126,7 @@ export const SCENARIO_CHANNELS: ChannelMeta[] = [
     group: 'liquidity',
     color: '#0EA5E9',
     name: T('Tiền gửi ngắn hạn / Quỹ MMF (1–6 tháng)', 'Short-term Deposits / MMF (1–6m)', '短期存款 / 货币基金（1–6 个月）'),
-    shortName: T('Tiền gửi ngắn (1–6T)', 'Short Deposits', '短期存款'),
+    shortName: T('Tiền gửi ngắn (1\u20116T)', 'Short Deposits', '短期存款'),
     vnContext: T(
       'Thanh khoản cao, phù hợp làm quỹ khẩn cấp và gửi bậc thang (laddering) để đón sóng lãi suất tăng.',
       'High liquidity; ideal for emergency funds and deposit laddering when rates are rising.',
@@ -138,7 +138,7 @@ export const SCENARIO_CHANNELS: ChannelMeta[] = [
     group: 'liquidity',
     color: '#0369A1',
     name: T('Tiền gửi dài hạn (12–36 tháng)', 'Long-term Deposits (12–36m)', '长期定期存款（12–36 个月）'),
-    shortName: T('Tiền gửi dài (12–36T)', 'Long Deposits', '长期存款'),
+    shortName: T('Tiền gửi dài (12\u201136T)', 'Long Deposits', '长期存款'),
     vnContext: T(
       'Công cụ khóa lãi suất đỉnh khi ngân hàng sắp bước vào chu kỳ hạ lãi suất; tránh khóa dài lúc lãi mới bắt đầu tăng.',
       'Locks in peak deposit yields right before a rate-cutting cycle; avoid locking long at the start of a hike cycle.',

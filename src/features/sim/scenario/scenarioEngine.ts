@@ -462,18 +462,18 @@ function buildChannelReason(
       return T('Giảm biến động tổng thể nhờ tương quan thấp với cổ phiếu.', 'Dampens portfolio volatility via low equity correlation.', '与股票低相关性，有助平滑组合波动。');
 
     case 'etf':
-      if (signals.equity < 0 || signals.rate < 0) {
+      if (verdict === 'decrease' || verdict === 'strong_decrease') {
         return T(
-          'Định giá chiết khấu / chi phí vốn rẻ là thời điểm thuận lợi để tích sản định kỳ (DCA) quỹ chỉ số.',
-          'Discounted multiples and cheaper capital favor systematic DCA into broad equity ETFs.',
-          '低估值与低资金成本利于定投宽基股票 ETF。',
+          'Lãi suất tăng, tỷ giá căng hoặc định giá nóng làm co bội số P/E — tạm giảm nhịp giải ngân và giữ đệm thanh khoản.',
+          'Rising rates, FX stress or stretched multiples compress P/E — slow down buying and preserve liquidity.',
+          '加息、汇率承压或估值偏高压缩市盈率——放缓买入节奏并保留流动性。',
         );
       }
-      if (signals.equity > 0 || signals.rate > 0) {
+      if (verdict === 'increase' || verdict === 'strong_increase') {
         return T(
-          'Hạ nhịp mua đuổi khi định giá nóng hoặc lãi suất tăng làm co bội số P/E.',
-          'Ease off chasing when multiples are stretched or rising rates compress P/E.',
-          '估值偏高或加息压缩市盈率时放缓追高节奏。',
+          'Định giá chiết khấu cùng chi phí vốn thuận lợi là thời điểm tốt để tích sản định kỳ (DCA) quỹ chỉ số.',
+          'Discounted multiples and supportive capital costs favor systematic DCA into broad equity ETFs.',
+          '低估值叠加友好资金成本，利于分批定投宽基股票 ETF。',
         );
       }
       return T('Xương sống tăng trưởng dài hạn với chi phí quản lý thấp.', 'Low-cost long-term growth core.', '低成本长期增长核心配置。');
@@ -489,18 +489,18 @@ function buildChannelReason(
       return T('Lớp đệm cổ phần ổn định, giảm sụt giảm sâu khi thị trường biến động.', 'Defensive equity cushion that limits deep drawdowns.', '稳健权益缓冲层，有助控制回撤。');
 
     case 'eq_gro':
-      if (signals.rate < 0 || signals.credit > 0 || signals.equity < 0) {
+      if (verdict === 'decrease' || verdict === 'strong_decrease') {
+        return T(
+          'Thời lượng dòng tiền dài khiến cổ phiếu tăng trưởng/chu kỳ nhạy cảm âm mạnh khi lãi suất tăng, tín dụng siết hoặc P/E quá nóng.',
+          'Long equity duration makes growth/cyclical stocks vulnerable to rising rates, tight credit or stretched P/E.',
+          '现金流久期长，加息、信贷收紧或高估值下回撤压力最大。',
+        );
+      }
+      if (verdict === 'increase' || verdict === 'strong_increase') {
         return T(
           'Lãi suất hạ và tín dụng mở rộng thúc đẩy biên lợi nhuận & mở rộng định giá nhóm chu kỳ/tăng trưởng.',
           'Lower rates and looser credit boost earnings momentum and multiples for growth/cyclicals.',
           '降息与信贷扩张推动成长及周期板块盈利与估值双击。',
-        );
-      }
-      if (signals.rate > 0 || signals.equity > 0) {
-        return T(
-          'Thời lượng dòng tiền dài khiến cổ phiếu tăng trưởng nhạy cảm âm mạnh nhất khi lãi suất chiết khấu tăng.',
-          'Long equity duration makes growth stocks most vulnerable to higher discount rates.',
-          '现金流久期长，贴现率上升时估值回撤压力最大。',
         );
       }
       return T('Động lực tạo suất sinh lời vượt trội trong pha mở rộng.', 'Primary alpha driver during economic expansions.', '经济扩张期的核心超额收益来源。');

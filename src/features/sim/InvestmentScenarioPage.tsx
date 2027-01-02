@@ -1,9 +1,8 @@
 /**
  * La bàn Tình huống Đầu tư Cá nhân (/mo-phong/tinh-huong-dau-tu/).
- * - Chọn tình huống đơn lẻ đối xứng (Lãi suất tăng/giảm, Vàng tăng/giảm, Lạm phát, Tỷ giá, Chứng khoán, Tín dụng)
- *   hoặc ghép tổ hợp đa tín hiệu tự do + 6 preset thực tế tại Việt Nam.
- * - Cá nhân hóa theo 5 thông số hồ sơ (vốn, quỹ khẩn cấp, nợ vay thả nổi, kỳ hạn, khẩu vị rủi ro).
- * - Hiển thị chuyển dịch tỷ trọng 12 kênh đầu tư Việt Nam + 2 hành động bảng cân đối + chuỗi truyền dẫn lý thuyết.
+ * Bố cục 2 cột tương tác trực tiếp (Split Compass):
+ *  - Trái: Bộ chọn Tình huống theo 6 cặp đối xứng gọn gàng (hoặc Ghép Tổ hợp 5 nấc −2..+2 + 6 Preset VN).
+ *  - Phải: Kết quả TĂNG / GIẢM & Chẩn đoán Pha Vĩ mô hiển thị NGAY TRONG MÀN HÌNH ĐẦU TIÊN (above-the-fold).
  */
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -17,7 +16,6 @@ import {
   Layers,
   Loader2,
   RotateCcw,
-  Sliders,
   Sparkles,
 } from 'lucide-react';
 import { tx } from '../../core/i18n/i18nService.ts';
@@ -35,8 +33,10 @@ import {
   SIGNAL_AXES,
   SINGLE_SCENARIOS,
   type RatePhase,
+  type SignalKey,
   type SignalLevel,
   type SignalState,
+  type Tri,
 } from './scenario/scenarioData.ts';
 import {
   computeScenarioResult,
@@ -69,6 +69,67 @@ function loadProfile(): UserProfile {
   }
 }
 
+interface AxisRowSpec {
+  axis: SignalKey;
+  label: Tri;
+  items: Array<{ id: string; short: Tri }>;
+}
+
+const PAIRED_AXIS_ROWS: AxisRowSpec[] = [
+  {
+    axis: 'rate',
+    label: { vi: 'Lãi suất', en: 'Interest Rates', zh: '利率' },
+    items: [
+      { id: 'rate_up', short: { vi: 'Đang tăng ↑', en: 'Rising ↑', zh: '加息 ↑' } },
+      { id: 'rate_peak_cut', short: { vi: 'Đạt đỉnh ↘', en: 'Peaking ↘', zh: '见顶 ↘' } },
+      { id: 'rate_down', short: { vi: 'Đang giảm ↓', en: 'Falling ↓', zh: '降息 ↓' } },
+    ],
+  },
+  {
+    axis: 'gold',
+    label: { vi: 'Giá Vàng', en: 'Gold Price', zh: '黄金价格' },
+    items: [
+      { id: 'gold_up_macro', short: { vi: 'Tăng vĩ mô ↑', en: 'Macro Up ↑', zh: '宏观涨 ↑' } },
+      { id: 'gold_up_fomo', short: { vi: 'Nóng FOMO ⚠', en: 'FOMO ⚠', zh: '过热 ⚠' } },
+      { id: 'gold_down', short: { vi: 'Giảm sâu ↓', en: 'Falling ↓', zh: '深跌 ↓' } },
+    ],
+  },
+  {
+    axis: 'cpi',
+    label: { vi: 'Lạm phát (CPI)', en: 'Inflation (CPI)', zh: '通胀（CPI）' },
+    items: [
+      { id: 'cpi_up', short: { vi: 'Tăng vọt ↑', en: 'Surging ↑', zh: '飙升 ↑' } },
+      { id: 'cpi_down', short: { vi: 'Hạ nhiệt ↓', en: 'Cooling ↓', zh: '回落 ↓' } },
+    ],
+  },
+  {
+    axis: 'fx',
+    label: { vi: 'Tỷ giá USD/VND', en: 'USD/VND FX', zh: '美元/越南盾' },
+    items: [
+      { id: 'fx_up', short: { vi: 'Căng thẳng ↑', en: 'Stress ↑', zh: '承压 ↑' } },
+      { id: 'fx_down', short: { vi: 'Ổn định ↓', en: 'Stable ↓', zh: '企稳 ↓' } },
+    ],
+  },
+  {
+    axis: 'equity',
+    label: { vi: 'Chứng khoán (P/E)', en: 'Equities (P/E)', zh: '股市估值' },
+    items: [
+      { id: 'eq_euphoria', short: { vi: 'Hưng phấn ↑', en: 'Euphoric ↑', zh: '狂热 ↑' } },
+      { id: 'eq_panic', short: { vi: 'Hoảng loạn ↓', en: 'Panic ↓', zh: '恐慌 ↓' } },
+    ],
+  },
+  {
+    axis: 'credit',
+    label: { vi: 'Tín dụng BĐS', en: 'Property Credit', zh: '地产信贷' },
+    items: [
+      { id: 'credit_tight', short: { vi: 'Thắt chặt ↓', en: 'Tight ↓', zh: '收紧 ↓' } },
+      { id: 'credit_loose', short: { vi: 'Nới lỏng ↑', en: 'Easing ↑', zh: '宽松 ↑' } },
+    ],
+  },
+];
+
+const SIGNAL_STEPS: SignalLevel[] = [-2, -1, 0, 1, 2];
+
 export const InvestmentScenarioPage: React.FC = () => {
   useSEO({
     title: tx(SCENARIO_SEO_TITLE),
@@ -79,6 +140,7 @@ export const InvestmentScenarioPage: React.FC = () => {
   const [profile, setProfile] = useState<UserProfile>(() => loadProfile());
   const [mode, setMode] = useState<'single' | 'combo'>('single');
   const [activeSingleId, setActiveSingleId] = useState<string>('rate_up');
+  const [activeComboId, setActiveComboId] = useState<string>('');
   const [signals, setSignals] = useState<SignalState>(() => ({ ...SINGLE_SCENARIOS[0].signals }));
   const [ratePhase, setRatePhase] = useState<RatePhase>(SINGLE_SCENARIOS[0].ratePhase);
   const [viewMode, setViewMode] = useState<'detailed' | 'grouped'>('detailed');
@@ -105,6 +167,7 @@ export const InvestmentScenarioPage: React.FC = () => {
     const sc = SINGLE_SCENARIOS.find((s) => s.id === id);
     if (!sc) return;
     setActiveSingleId(id);
+    setActiveComboId('');
     setSignals({ ...sc.signals });
     setRatePhase(sc.ratePhase);
     setAiAdvice('');
@@ -125,6 +188,7 @@ export const InvestmentScenarioPage: React.FC = () => {
       credit: (-signals.credit) as SignalLevel,
     };
     setSignals(inverted);
+    setActiveComboId('');
     setRatePhase(ratePhase === 'rising' ? 'falling' : ratePhase === 'falling' ? 'rising' : ratePhase === 'peaking' ? 'trough' : 'peaking');
     setAiAdvice('');
   };
@@ -132,6 +196,8 @@ export const InvestmentScenarioPage: React.FC = () => {
   const applyComboPreset = (presetId: string) => {
     const p = COMBO_PRESETS.find((x) => x.id === presetId);
     if (!p) return;
+    setActiveComboId(presetId);
+    setActiveSingleId('');
     setSignals({ ...p.signals });
     setRatePhase(p.ratePhase);
     setAiAdvice('');
@@ -142,6 +208,7 @@ export const InvestmentScenarioPage: React.FC = () => {
     setSignals({ ...NEUTRAL_SIGNALS });
     setRatePhase('trough');
     setActiveSingleId('');
+    setActiveComboId('');
     setAiAdvice('');
   };
 
@@ -186,301 +253,315 @@ Debt action active: ${result.debtAction.active ? `${result.debtAction.recommende
 
   return (
     <SimSidebarLayout activeSlug="tinh-huong-dau-tu">
-      <div className="space-y-5">
-        {/* Hero */}
-        <header className="rounded-2xl bg-gradient-to-r from-[#0f172a] via-[#134e4a] to-[#0e7490] text-white p-5 sm:p-6 space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/15 text-teal-100">
+      <div className="space-y-4">
+        {/* Hero gọn gàng để dành không gian màn hình đầu tiên cho La bàn & Kết quả */}
+        <header className="rounded-2xl bg-gradient-to-r from-[#0f172a] via-[#134e4a] to-[#0e7490] text-white px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="space-y-1 min-w-0">
+            <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-teal-200">
               <Compass className="w-3.5 h-3.5" />
               {tx({
                 vi: 'La bàn Chiến thuật · 12+2 Kênh Đầu tư Cá nhân VN',
-                en: 'Tactical Compass · 12+2 Vietnam Personal Channels',
+                en: 'Tactical Compass · 12+2 Vietnam Channels',
                 zh: '战术罗盘 · 越南 12+2 个人投资渠道',
               })}
-            </span>
+            </div>
+            <h1 className="font-serif text-xl sm:text-2xl font-bold leading-tight">
+              {tx({
+                vi: 'Mô phỏng Tình huống Đầu tư Cá nhân',
+                en: 'Personal Investment Scenario Simulator',
+                zh: '个人投资情景模拟器',
+              })}
+            </h1>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={flipOpposite}
               className="inline-flex items-center gap-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold px-3.5 py-2 transition-colors"
             >
               <ArrowLeftRight className="w-3.5 h-3.5" />
-              {tx({
-                vi: 'Đảo ngược tình huống (Tăng ⇄ Giảm)',
-                en: 'Invert Scenario (Up ⇄ Down)',
-                zh: '反转情景（上升 ⇄ 下行）',
-              })}
+              {tx({ vi: 'Đảo ngược (Tăng ⇄ Giảm)', en: 'Invert (Up ⇄ Down)', zh: '反转情景' })}
+            </button>
+            <button
+              type="button"
+              onClick={resetNeutral}
+              title={tx({ vi: 'Về trung lập (SAA)', en: 'Reset to Neutral (SAA)', zh: '恢复中性基准' })}
+              className="inline-flex items-center gap-1 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-bold px-3 py-2 transition-colors"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">{tx({ vi: 'Trung lập', en: 'Reset', zh: '重置' })}</span>
             </button>
           </div>
-
-          <h1 className="font-serif text-2xl sm:text-3xl font-bold leading-tight">
-            {tx({
-              vi: 'Mô phỏng Tình huống Đầu tư Cá nhân',
-              en: 'Personal Investment Scenario Simulator',
-              zh: '个人投资情景模拟器',
-            })}
-          </h1>
-          <p className="text-sm text-sky-100/95 max-w-3xl leading-relaxed">
-            {tx({
-              vi: 'Chọn một tình huống thị trường (lãi suất tăng/giảm, vàng tăng/giảm, lạm phát, tỷ giá…) hoặc ghép tổ hợp nhiều tín hiệu cùng lúc để xem nên TĂNG kênh nào, GIẢM kênh nào — cá nhân hóa theo nợ vay, quỹ khẩn cấp và giải thích bằng lý thuyết kinh tế – tài chính.',
-              en: 'Pick a single market move (rates, gold, inflation, FX…) or combine multiple signals at once to see which of 12 channels to overweight or underweight — personalized by your debt & emergency fund and grounded in economic theory.',
-              zh: '选择单一市场情景（利率、黄金、通胀、汇率等）或自由组合多重信号，立即查看 12 类投资渠道的增减配方向，并结合个人债务、应急基金与经济学理论传导机制解析。',
-            })}
-          </p>
         </header>
 
-        {/* Tầng 1: Thanh Hồ sơ Cá nhân */}
+        {/* Thanh Hồ sơ Cá nhân gọn 1 dòng (bấm để mở rộng) */}
         <ProfileBar profile={profile} onChange={setProfile} />
 
-        {/* Tầng 2: La bàn Chọn Tình huống (Đơn lẻ / Tổ hợp) */}
-        <section className="rounded-2xl border border-paper-300 dark:border-ink-700 bg-white dark:bg-ink-950 p-4 sm:p-5 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="inline-flex rounded-xl border border-paper-300 dark:border-ink-700 p-0.5 bg-paper-100 dark:bg-ink-900">
+        {/* Không gian tương tác chính 2 cột: Trái chọn tình huống — Phải thấy kết quả ngay lập tức! */}
+        <div className="grid lg:grid-cols-12 gap-4 items-start">
+          {/* Cột Trái (5/12): Bộ Chọn Tình huống */}
+          <section className="lg:col-span-5 rounded-2xl border border-paper-300 dark:border-ink-700 bg-white dark:bg-ink-950 p-4 space-y-3">
+            <div className="grid grid-cols-2 rounded-xl border border-paper-300 dark:border-ink-700 p-0.5 bg-paper-100 dark:bg-ink-900">
               <button
                 type="button"
                 onClick={() => setMode('single')}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold transition-colors ${
+                className={`inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold transition-colors ${
                   mode === 'single'
                     ? 'bg-white dark:bg-ink-800 text-ink-950 dark:text-white shadow-sm'
                     : 'text-ink-600 dark:text-ink-400'
                 }`}
               >
                 <Compass className="w-3.5 h-3.5" />
-                {tx({ vi: 'Chọn Tình huống Đơn lẻ (Đối xứng)', en: 'Single Scenarios (Symmetric)', zh: '单一对称情景' })}
+                {tx({ vi: 'Tình huống Đơn lẻ', en: 'Single Scenario', zh: '单一情景' })}
               </button>
               <button
                 type="button"
                 onClick={() => setMode('combo')}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold transition-colors ${
+                className={`inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold transition-colors ${
                   mode === 'combo'
                     ? 'bg-white dark:bg-ink-800 text-ink-950 dark:text-white shadow-sm'
                     : 'text-ink-600 dark:text-ink-400'
                 }`}
               >
                 <Layers className="w-3.5 h-3.5" />
-                {tx({ vi: 'Ghép Tổ hợp Đa tín hiệu', en: 'Multi-Signal Combiner', zh: '多信号自由组合' })}
+                {tx({ vi: 'Ghép Tổ hợp', en: 'Multi-Signal', zh: '多信号组合' })}
               </button>
             </div>
 
-            <button
-              type="button"
-              onClick={resetNeutral}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-ink-600 dark:text-ink-400 hover:text-[#146EBE]"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-              {tx({ vi: 'Về trạng thái Trung lập (SAA)', en: 'Reset to Neutral (SAA)', zh: '恢复中性基准（SAA）' })}
-            </button>
-          </div>
+            {mode === 'single' ? (
+              <div className="space-y-2.5">
+                {PAIRED_AXIS_ROWS.map((row) => (
+                  <div key={row.axis} className="space-y-1">
+                    <div className="text-[11px] font-bold uppercase tracking-wide text-ink-500 dark:text-ink-400">
+                      {tx(row.label)}
+                    </div>
+                    <div className={`grid gap-1.5 ${row.items.length === 3 ? 'grid-cols-3' : 'grid-cols-2'}`}>
+                      {row.items.map((item) => {
+                        const selected = activeSingleId === item.id;
+                        return (
+                          <button
+                            key={item.id}
+                            type="button"
+                            onClick={() => selectSingle(item.id)}
+                            aria-pressed={selected}
+                            className={`px-2 py-2 rounded-lg text-xs font-bold border transition-all text-center leading-tight ${
+                              selected
+                                ? 'bg-[#0f172a] text-white border-[#0f172a] dark:bg-sky-500 dark:text-slate-950 dark:border-sky-500 shadow-sm'
+                                : 'bg-paper-50/70 dark:bg-ink-900/50 text-ink-800 dark:text-ink-200 border-paper-300 dark:border-ink-700 hover:border-[#0e7490]'
+                            }`}
+                          >
+                            {tx(item.short)}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ))}
 
-          {mode === 'single' ? (
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5">
-              {SINGLE_SCENARIOS.map((sc) => {
-                const selected = activeSingleId === sc.id;
-                const badgeCls =
-                  sc.direction === 'up'
-                    ? 'text-emerald-700 dark:text-emerald-400'
-                    : sc.direction === 'down'
-                      ? 'text-rose-700 dark:text-rose-400'
-                      : 'text-amber-700 dark:text-amber-400';
-                return (
-                  <button
-                    key={sc.id}
-                    type="button"
-                    onClick={() => selectSingle(sc.id)}
-                    aria-pressed={selected}
-                    className={`text-left rounded-xl border p-3 space-y-1 transition-all ${
-                      selected
-                        ? 'border-[#0e7490] bg-sky-50/80 dark:bg-sky-950/40 ring-1 ring-[#0e7490]'
-                        : 'border-paper-300 dark:border-ink-700 hover:border-[#0e7490] bg-paper-50/40 dark:bg-ink-900/30'
-                    }`}
-                  >
-                    <div className={`text-xs font-extrabold leading-snug ${badgeCls}`}>{tx(sc.title)}</div>
-                    <p className="text-[11px] text-ink-600 dark:text-ink-400 leading-relaxed">{tx(sc.subtitle)}</p>
-                  </button>
-                );
-              })}
-            </div>
-          ) : (
-            <div className="space-y-4">
-              {/* 6 Preset Tổ hợp Thực tế VN */}
-              <div className="space-y-2">
-                <div className="text-[11px] font-bold uppercase tracking-wider text-ink-500">
-                  {tx({ vi: '6 Tổ hợp Kịch bản Thực tế tại Việt Nam', en: '6 Real-World Vietnam Macro Combos', zh: '6 个越南实战宏观组合' })}
-                </div>
-                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2">
-                  {COMBO_PRESETS.map((p) => (
-                    <button
-                      key={p.id}
-                      type="button"
-                      onClick={() => applyComboPreset(p.id)}
-                      className="text-left rounded-xl border border-paper-300 dark:border-ink-700 hover:border-[#0e7490] p-3 space-y-1 bg-paper-50/40 dark:bg-ink-900/30 transition-colors"
-                    >
-                      <span className="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300">
-                        {tx(p.tag)}
-                      </span>
-                      <div className="text-xs font-bold text-ink-950 dark:text-paper-50">{tx(p.title)}</div>
-                      <p className="text-[11px] text-ink-600 dark:text-ink-400 leading-relaxed">{tx(p.desc)}</p>
-                    </button>
-                  ))}
-                </div>
+                {activeSingle && (
+                  <div className="rounded-xl bg-paper-100/80 dark:bg-ink-900 border border-paper-200 dark:border-ink-800 p-2.5 text-xs text-ink-700 dark:text-ink-300 leading-relaxed">
+                    <strong className="text-ink-950 dark:text-paper-50">{tx(activeSingle.title)}:</strong>{' '}
+                    {tx(activeSingle.subtitle)}
+                  </div>
+                )}
               </div>
-
-              {/* 6 Thanh gạt tự do */}
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-2 border-t border-paper-200 dark:border-ink-800">
-                {SIGNAL_AXES.map((ax) => {
-                  const val = signals[ax.key];
-                  return (
-                    <div key={ax.key} className="rounded-xl border border-paper-200 dark:border-ink-800 p-3 space-y-2">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-bold flex items-center gap-1.5">
-                          <Sliders className="w-3.5 h-3.5 text-ink-400" />
-                          {tx(ax.label)}
-                        </span>
-                        <span
-                          className={`text-[11px] font-extrabold tabular-nums px-2 py-0.5 rounded-full ${
-                            val > 0
-                              ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
-                              : val < 0
-                                ? 'bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300'
-                                : 'bg-paper-200 text-ink-700 dark:bg-ink-800 dark:text-ink-300'
+            ) : (
+              <div className="space-y-3">
+                {/* 6 Preset Tổ hợp Thực tế VN gọn gàng có trạng thái active rõ ràng */}
+                <div className="space-y-1.5">
+                  <div className="text-[11px] font-bold uppercase tracking-wide text-ink-500">
+                    {tx({ vi: 'Chọn nhanh Tổ hợp Thực tế VN', en: 'Vietnam Macro Presets', zh: '越南实战组合预设' })}
+                  </div>
+                  <div className="grid grid-cols-2 gap-1.5">
+                    {COMBO_PRESETS.map((p) => {
+                      const active = activeComboId === p.id;
+                      return (
+                        <button
+                          key={p.id}
+                          type="button"
+                          onClick={() => applyComboPreset(p.id)}
+                          aria-pressed={active}
+                          className={`text-left rounded-xl border p-2 transition-all space-y-0.5 ${
+                            active
+                              ? 'bg-[#0f172a] text-white border-[#0f172a] dark:bg-sky-500 dark:text-slate-950 dark:border-sky-500'
+                              : 'bg-paper-50/70 dark:bg-ink-900/50 border-paper-300 dark:border-ink-700 hover:border-[#0e7490]'
                           }`}
                         >
-                          {tx(ax.levels[val])}
-                        </span>
+                          <div className={`text-[10px] font-bold uppercase tracking-wider ${active ? 'text-amber-300 dark:text-slate-800' : 'text-[#0e7490] dark:text-sky-400'}`}>
+                            {tx(p.tag)}
+                          </div>
+                          <div className="text-[11px] font-bold leading-snug line-clamp-2">{tx(p.title)}</div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* 6 Trục tín hiệu với 5 nút nấc rõ ràng (−2, −1, 0, +1, +2) thay vì slider gây hiểu nhầm điểm giữa */}
+                <div className="space-y-2 pt-2 border-t border-paper-200 dark:border-ink-800">
+                  {SIGNAL_AXES.map((ax) => {
+                    const val = signals[ax.key];
+                    return (
+                      <div key={ax.key} className="space-y-1">
+                        <div className="flex items-center justify-between gap-2 text-xs">
+                          <span className="font-bold text-ink-900 dark:text-paper-100">{tx(ax.label)}</span>
+                          <span className="text-[11px] font-semibold text-[#0e7490] dark:text-sky-300 whitespace-nowrap">
+                            {tx(ax.levels[val])}
+                          </span>
+                        </div>
+                        <div className="grid grid-cols-5 gap-1">
+                          {SIGNAL_STEPS.map((step) => {
+                            const selected = val === step;
+                            return (
+                              <button
+                                key={step}
+                                type="button"
+                                onClick={() => {
+                                  setSignals((prev) => ({ ...prev, [ax.key]: step }));
+                                  if (ax.key === 'rate') {
+                                    setRatePhase(step > 0 ? 'rising' : step < 0 ? 'falling' : 'trough');
+                                  }
+                                  setActiveSingleId('');
+                                  setActiveComboId('');
+                                }}
+                                aria-pressed={selected}
+                                className={`py-1 rounded-md text-[11px] font-bold tabular-nums border transition-colors ${
+                                  selected
+                                    ? 'bg-[#0f172a] text-white border-[#0f172a] dark:bg-sky-500 dark:text-slate-950 dark:border-sky-500'
+                                    : 'bg-paper-50 dark:bg-ink-900 text-ink-600 dark:text-ink-400 border-paper-300 dark:border-ink-700 hover:border-[#0e7490]'
+                                }`}
+                              >
+                                {step > 0 ? `+${step}` : step}
+                              </button>
+                            );
+                          })}
+                        </div>
                       </div>
-                      <input
-                        type="range"
-                        min={-2}
-                        max={2}
-                        step={1}
-                        value={val}
-                        onChange={(e) => {
-                          const nextVal = Number(e.target.value) as SignalLevel;
-                          setSignals((prev) => ({ ...prev, [ax.key]: nextVal }));
-                          if (ax.key === 'rate') {
-                            setRatePhase(nextVal > 0 ? 'rising' : nextVal < 0 ? 'falling' : 'trough');
-                          }
-                          setActiveSingleId('');
-                        }}
-                        className="w-full accent-[#0e7490]"
-                        aria-label={tx(ax.label)}
-                      />
-                      <div className="flex justify-between text-[10px] text-ink-500">
-                        <span>{tx(ax.negLabel)}</span>
-                        <span>0</span>
-                        <span>{tx(ax.posLabel)}</span>
-                      </div>
-                    </div>
-                  );
-                })}
+                    );
+                  })}
+                </div>
+
+                {/* Pha chu kỳ lãi suất */}
+                <div className="pt-2 border-t border-paper-200 dark:border-ink-800 space-y-1">
+                  <div className="text-[11px] font-bold text-ink-500">
+                    {tx({ vi: 'Vị trí chu kỳ lãi suất:', en: 'Rate-cycle phase:', zh: '利率周期位置：' })}
+                  </div>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-1">
+                    {(
+                      [
+                        ['rising', { vi: 'Đang tăng', en: 'Rising', zh: '加息期' }],
+                        ['peaking', { vi: 'Đạt đỉnh', en: 'Peaking', zh: '见顶' }],
+                        ['falling', { vi: 'Đang giảm', en: 'Falling', zh: '降息期' }],
+                        ['trough', { vi: 'Vùng đáy', en: 'Trough', zh: '低位' }],
+                      ] as const
+                    ).map(([ph, label]) => (
+                      <button
+                        key={ph}
+                        type="button"
+                        onClick={() => setRatePhase(ph)}
+                        className={`px-2 py-1 rounded-lg text-[11px] font-semibold border transition-colors ${
+                          ratePhase === ph
+                            ? 'bg-[#0e7490] text-white border-[#0e7490]'
+                            : 'border-paper-300 dark:border-ink-700 text-ink-700 dark:text-ink-300'
+                        }`}
+                      >
+                        {tx(label)}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            )}
+          </section>
+
+          {/* Cột Phải (7/12): Kết quả Chẩn đoán & Ưu tiên TĂNG / GIẢM ngay lập tức */}
+          <div className="lg:col-span-7 space-y-3">
+            <section className="rounded-2xl border border-sky-200 dark:border-sky-900 bg-sky-50/70 dark:bg-sky-950/25 p-4 sm:p-5 space-y-3.5">
+              <div className="flex items-start justify-between gap-3">
+                <div className="space-y-1 min-w-0">
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-[#0e7490] dark:text-sky-300">
+                    {tx({ vi: 'Chẩn đoán Pha Vĩ mô', en: 'Macro Regime Diagnosis', zh: '宏观阶段诊断' })}
+                  </div>
+                  <h2 className="font-serif text-lg sm:text-xl font-bold text-ink-950 dark:text-paper-50 leading-snug">
+                    {tx(result.regime.label)}
+                  </h2>
+                </div>
+                <div className="rounded-xl bg-white dark:bg-ink-900 border border-paper-300 dark:border-ink-700 px-3 py-1.5 text-right tabular-nums shrink-0">
+                  <div className="text-[10px] font-bold uppercase text-ink-500">
+                    {tx({ vi: 'Lãi suất thực', en: 'Real Rate', zh: '实际利率' })}
+                  </div>
+                  <div className="text-sm font-extrabold text-ink-950 dark:text-white">
+                    Δr = {result.regime.realRateDelta > 0 ? `+${result.regime.realRateDelta}` : result.regime.realRateDelta}
+                  </div>
+                </div>
               </div>
 
-              {/* Pha chu kỳ lãi suất (cho quy tắc khóa kỳ hạn dài) */}
-              <div className="flex flex-wrap items-center gap-2 text-xs pt-1">
-                <span className="font-bold text-ink-600 dark:text-ink-400">
-                  {tx({ vi: 'Vị trí chu kỳ lãi suất:', en: 'Rate-cycle phase:', zh: '利率周期位置：' })}
-                </span>
-                {(
-                  [
-                    ['rising', { vi: 'Đang tăng', en: 'Rising', zh: '加息期' }],
-                    ['peaking', { vi: 'Đạt đỉnh, sắp hạ', en: 'Peaking (pivot)', zh: '见顶待降' }],
-                    ['falling', { vi: 'Đang giảm', en: 'Falling', zh: '降息期' }],
-                    ['trough', { vi: 'Vùng đáy thấp', en: 'Low trough', zh: '低位底部' }],
-                  ] as const
-                ).map(([ph, label]) => (
-                  <button
-                    key={ph}
-                    type="button"
-                    onClick={() => setRatePhase(ph)}
-                    className={`px-2.5 py-1 rounded-lg font-semibold border transition-colors ${
-                      ratePhase === ph
-                        ? 'bg-[#0e7490] text-white border-[#0e7490]'
-                        : 'border-paper-300 dark:border-ink-700 text-ink-700 dark:text-ink-300'
-                    }`}
-                  >
-                    {tx(label)}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-        </section>
+              <p className="text-xs sm:text-sm text-ink-700 dark:text-ink-300 leading-relaxed">{tx(result.regime.summary)}</p>
 
-        {/* Chẩn đoán Pha Đồng hồ Đầu tư & Tóm tắt Tăng / Giảm nhanh */}
-        <section className="rounded-2xl border border-sky-200 dark:border-sky-900 bg-sky-50/60 dark:bg-sky-950/20 p-4 sm:p-5 space-y-4">
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div className="space-y-1">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-[#0e7490] dark:text-sky-300">
-                {tx({ vi: 'Chẩn đoán Pha Vĩ mô & Lãi suất thực', en: 'Macro Regime & Real-Rate Diagnosis', zh: '宏观阶段与实际利率诊断' })}
-              </div>
-              <h2 className="font-serif text-lg font-bold text-ink-950 dark:text-paper-50">{tx(result.regime.label)}</h2>
-              <p className="text-xs sm:text-sm text-ink-700 dark:text-ink-300 leading-relaxed max-w-3xl">{tx(result.regime.summary)}</p>
-            </div>
-            <div className="rounded-xl bg-white dark:bg-ink-900 border border-paper-300 dark:border-ink-700 px-3.5 py-2 text-right tabular-nums shrink-0">
-              <div className="text-[10px] font-bold uppercase text-ink-500">
-                {tx({ vi: 'Xung lực Lãi suất thực', en: 'Real-Rate Impulse', zh: '实际利率脉冲' })}
-              </div>
-              <div className="text-base font-extrabold text-ink-950 dark:text-white">
-                Δr_real = {result.regime.realRateDelta > 0 ? `+${result.regime.realRateDelta}` : result.regime.realRateDelta}
-              </div>
-            </div>
-          </div>
-
-          {result.regime.consistencyWarning && (
-            <div className="rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 px-3.5 py-2.5 text-xs text-amber-900 dark:text-amber-200 flex items-start gap-2">
-              <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-amber-600" />
-              <span>{tx(result.regime.consistencyWarning)}</span>
-            </div>
-          )}
-
-          <div className="grid md:grid-cols-2 gap-3">
-            <div className="rounded-xl bg-white dark:bg-ink-950 border border-emerald-200 dark:border-emerald-900 p-3.5 space-y-2">
-              <div className="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 inline-flex items-center gap-1.5">
-                <ArrowUpRight className="w-4 h-4" />
-                {tx({ vi: 'Ưu tiên TĂNG tỷ trọng', en: 'Top Overweight Shifts', zh: '优先增配方向' })}
-              </div>
-              {result.topIncreases.length === 0 ? (
-                <p className="text-xs text-ink-500">{tx({ vi: 'Giữ cân bằng theo danh mục gốc SAA.', en: 'Hold balanced at your SAA baseline.', zh: '按战略基准保持均衡。' })}</p>
-              ) : (
-                <ul className="space-y-1.5 text-xs">
-                  {result.topIncreases.map((c) => (
-                    <li key={c.id} className="flex items-center justify-between gap-2 tabular-nums">
-                      <span className="font-semibold text-ink-900 dark:text-paper-100">{tx(CHANNEL_BY_ID[c.id].name)}</span>
-                      <span className="font-extrabold text-emerald-700 dark:text-emerald-400 shrink-0">
-                        {fmtPct(c.delta, true)} → {fmtPct(c.targetWeight)}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
+              {result.regime.consistencyWarning && (
+                <div className="rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/40 px-3 py-2 text-xs text-amber-900 dark:text-amber-200 flex items-start gap-2">
+                  <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-amber-600" />
+                  <span>{tx(result.regime.consistencyWarning)}</span>
+                </div>
               )}
-            </div>
 
-            <div className="rounded-xl bg-white dark:bg-ink-950 border border-rose-200 dark:border-rose-900 p-3.5 space-y-2">
-              <div className="text-xs font-extrabold uppercase tracking-wider text-rose-700 dark:text-rose-400 inline-flex items-center gap-1.5">
-                <ArrowDownRight className="w-4 h-4" />
-                {tx({ vi: 'Nên GIẢM tỷ trọng / Hạn chế', en: 'Top Underweight Shifts', zh: '建议减配 / 回避方向' })}
+              {/* 2 Cột Trả lời trực diện: NÊN TĂNG vs NÊN GIẢM */}
+              <div className="grid sm:grid-cols-2 gap-3 pt-1">
+                <div className="rounded-xl bg-white dark:bg-ink-950 border border-emerald-200 dark:border-emerald-900 p-3.5 space-y-2">
+                  <div className="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 inline-flex items-center gap-1">
+                    <ArrowUpRight className="w-4 h-4" />
+                    {tx({ vi: 'Ưu tiên TĂNG tỷ trọng', en: 'Overweight First', zh: '优先增配' })}
+                  </div>
+                  {result.topIncreases.length === 0 ? (
+                    <p className="text-xs text-ink-500">{tx({ vi: 'Giữ cân bằng theo gốc SAA.', en: 'Hold balanced at SAA.', zh: '按战略基准保持均衡。' })}</p>
+                  ) : (
+                    <ul className="space-y-2 text-xs">
+                      {result.topIncreases.map((c) => (
+                        <li key={c.id} className="flex items-center justify-between gap-2 tabular-nums">
+                          <span className="font-semibold text-ink-900 dark:text-paper-100 leading-tight">
+                            {tx(CHANNEL_BY_ID[c.id].shortName)}
+                          </span>
+                          <span className="font-extrabold text-emerald-700 dark:text-emerald-400 whitespace-nowrap">
+                            {fmtPct(c.delta, true)} <span className="text-ink-400 font-normal">→</span> {fmtPct(c.targetWeight)}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+
+                <div className="rounded-xl bg-white dark:bg-ink-950 border border-rose-200 dark:border-rose-900 p-3.5 space-y-2">
+                  <div className="text-xs font-extrabold uppercase tracking-wider text-rose-700 dark:text-rose-400 inline-flex items-center gap-1">
+                    <ArrowDownRight className="w-4 h-4" />
+                    {tx({ vi: 'Nên GIẢM / Hạn chế', en: 'Underweight / Trim', zh: '建议减配 / 回避' })}
+                  </div>
+                  {result.topDecreases.length === 0 ? (
+                    <p className="text-xs text-ink-500">{tx({ vi: 'Chưa cần hạ tỷ trọng kênh nào.', en: 'No reductions needed.', zh: '当前无需减配。' })}</p>
+                  ) : (
+                    <ul className="space-y-2 text-xs">
+                      {result.topDecreases.map((c) => (
+                        <li key={c.id} className="flex items-center justify-between gap-2 tabular-nums">
+                          <span className="font-semibold text-ink-900 dark:text-paper-100 leading-tight">
+                            {tx(CHANNEL_BY_ID[c.id].shortName)}
+                          </span>
+                          <span className="font-extrabold text-rose-700 dark:text-rose-400 whitespace-nowrap">
+                            {fmtPct(c.delta, true)} <span className="text-ink-400 font-normal">→</span> {fmtPct(c.targetWeight)}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
               </div>
-              {result.topDecreases.length === 0 ? (
-                <p className="text-xs text-ink-500">{tx({ vi: 'Chưa cần hạ tỷ trọng kênh nào.', en: 'No reductions required right now.', zh: '当前无需减配渠道。' })}</p>
-              ) : (
-                <ul className="space-y-1.5 text-xs">
-                  {result.topDecreases.map((c) => (
-                    <li key={c.id} className="flex items-center justify-between gap-2 tabular-nums">
-                      <span className="font-semibold text-ink-900 dark:text-paper-100">{tx(CHANNEL_BY_ID[c.id].name)}</span>
-                      <span className="font-extrabold text-rose-700 dark:text-rose-400 shrink-0">
-                        {fmtPct(c.delta, true)} → {fmtPct(c.targetWeight)}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
+            </section>
+
+            {/* Hành động Bảng cân đối #0 (Nợ vay thả nổi & Vốn con người) */}
+            <PersonalActionsStrip debtAction={result.debtAction} humanCapitalNote={result.humanCapitalNote} />
           </div>
-        </section>
+        </div>
 
-        {/* Hành động Bảng cân đối #0 (Nợ vay thả nổi & Vốn con người) */}
-        <PersonalActionsStrip debtAction={result.debtAction} humanCapitalNote={result.humanCapitalNote} />
-
-        {/* Tầng 3: Bản đồ 12 kênh / 4 nhóm */}
+        {/* Bản đồ 12 kênh / 4 nhóm với Thanh Delta phân kỳ */}
         <AllocationMatrix
           channels={result.channels}
           groups={result.groups}
@@ -488,7 +569,7 @@ Debt action active: ${result.debtAction.active ? `${result.debtAction.recommende
           onViewModeChange={setViewMode}
         />
 
-        {/* Tầng 4: Chuỗi Truyền dẫn Lý thuyết & Bẫy Hành vi */}
+        {/* Chuỗi Truyền dẫn Lý thuyết & Bẫy Hành vi (toàn chiều rộng) */}
         <CausalAndBehavioralSection causalChain={result.causalChain} behavioralChecks={result.behavioralChecks} />
 
         {/* 6 Trụ cột Lý thuyết Học thuật */}
@@ -535,7 +616,7 @@ Debt action active: ${result.debtAction.active ? `${result.debtAction.recommende
           )}
         </section>
 
-        {/* Liên kết chéo trong hệ sinh thái VNEconomics */}
+        {/* Liên kết chéo */}
         <section className="rounded-2xl border border-paper-300 dark:border-ink-700 bg-paper-50/70 dark:bg-ink-900/50 p-4 flex flex-wrap items-center gap-2.5 text-xs">
           <span className="font-bold text-ink-700 dark:text-ink-300">
             {tx({ vi: 'Bước tiếp theo trên VNEconomics:', en: 'Next steps on VNEconomics:', zh: 'VNEconomics 下一步工具：' })}
